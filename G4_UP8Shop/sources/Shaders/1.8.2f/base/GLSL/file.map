@@ -1,0 +1,396 @@
+;1;0;UnlitOneTextureAndVertexColorVP.glsl.vert;;
+;1;1;UnlitTexturedAlphaTestFP.glsl.frag;;
+;1;0;ForceCommitTextureFS.glsl.frag;;#define TEXTURE_TYPE 0
+;1;0;ForceCommitTextureFS.glsl.frag;;#define TEXTURE_TYPE 1
+;1;0;ForceCommitTextureFS.glsl.frag;;#define TEXTURE_TYPE 2
+;1;0;ForceCommitTextureFS.glsl.frag;;#define TEXTURE_TYPE 3
+;1;0;ForceCommitTextureFS.glsl.frag;;#define TEXTURE_TYPE 4
+;1;0;ForceCommitTextureVS.glsl.vert;;#define TEXTURE_TYPE 0
+;1;0;ForceCommitTextureVS.glsl.vert;;#define TEXTURE_TYPE 1
+;1;0;ForceCommitTextureVS.glsl.vert;;#define TEXTURE_TYPE 2
+;1;0;ForceCommitTextureVS.glsl.vert;;#define TEXTURE_TYPE 3
+;1;0;ForceCommitTextureVS.glsl.vert;;#define TEXTURE_TYPE 4
+;1;0;UnlitMaterialColorFP.glsl.frag;;
+;1;0;UnlitMaterialColorVP.glsl.vert;;
+;1;0;UnlitMultiTexturedFP.glsl.frag;;
+;1;0;UnlitMultiTexturedFP.glsl.frag;;#define SPLIT_ALPHA
+;1;0;UnlitMultiTexturedFP.glsl.frag;;#define SPLIT_ALPHA1
+;1;0;UnlitMultiTexturedFP.glsl.frag;;#define SPLIT_ALPHA2
+;1;0;UnlitOneTextureAndVertexColorVP.glsl.vert;;#define ON_FAR
+;1;0;UnlitOneTextureAndVertexColorVP.glsl.vert;;#define TEXTURE_TYPE 2^#define ON_FAR
+;1;0;UnlitTexturedBlendTextureAlphaFP.glsl.frag;;
+;1;0;UnlitTexturedBlendTextureAlphaFP.glsl.frag;;#define SPLIT_ALPHA
+;1;0;UnlitTexturedFP.glsl.frag;;
+;1;0;UnlitTexturedFP.glsl.frag;;#define SPLIT_ALPHA
+;1;0;UnlitTexturedFP.glsl.frag;;#define TEXTURE_TYPE 2
+;1;0;UnlitVertexColorFP.glsl.frag;;
+;1;0;UnlitVertexColorVP.glsl.vert;;
+;1;0;PVSTest_FP.glsl.frag;;
+;1;0;PVSTest_VP.glsl.vert;;
+;1;0;passFP.glsl.frag;;
+;1;0;passVP.glsl.vert;;
+;1;0;passVP.glsl.vert;;#define USE_POINTS
+;1;0;RadialBlurFP.glsl.frag;;
+;1;0;RadialBlurVP.glsl.vert;;
+;1;0;DepthCubeFP.glsl.frag;;
+;1;0;DepthCubeVP.glsl.vert;;
+;1;0;SSAODeferred.glsl.frag;;#define SSAO^#define FRAGMENT_SHADER
+;1;0;SSAODeferred.glsl.frag;;#define SSAO_BLUR^#define FRAGMENT_SHADER^#define SSAO_BLUR_H
+;1;0;SSAODeferred.glsl.frag;;#define SSAO_BLUR^#define FRAGMENT_SHADER^#define SSAO_BLUR_V
+;1;0;SSAODeferred.glsl.frag;;#define SSAO_CUMULATIVE^#define FRAGMENT_SHADER
+;1;0;SSAODeferred.glsl.vert;;#define SSAO^#define VERTEX_SHADER
+;1;0;SSAODeferred.glsl.vert;;#define SSAO_BLUR^#define VERTEX_SHADER
+;1;0;SSAODeferred.glsl.vert;;#define SSAO_BLUR^^#define VERTEX_SHADER
+;1;0;SSAODeferred.glsl.vert;;#define SSAO_CUMULATIVE^#define VERTEX_SHADER
+;1;0;SSDeferredShading.glsl.frag;;#define ALBEDO^#define FRAGMENT_SHADER
+;1;0;SSDeferredShading.glsl.frag;;#define CUMULATIVE^#define FRAGMENT_SHADER
+;1;0;SSDeferredShading.glsl.frag;;#define LIGHT_ACCUMULATION^#define FRAGMENT_SHADER
+;1;0;SSDeferredShading.glsl.frag;;#define LIGHT_PROJECTION^#define FRAGMENT_SHADER
+;1;0;SSDeferredShading.glsl.frag;;#define NORMAL_ENCODE^#define FRAGMENT_SHADER
+;1;0;SSDeferredShading.glsl.frag;;#define SPECULAR_ACCUMULATION^#define FRAGMENT_SHADER
+;1;0;SSDeferredShading.glsl.vert;;#define ALBEDO^#define VERTEX_SHADER
+;1;0;SSDeferredShading.glsl.vert;;#define CUMULATIVE^#define VERTEX_SHADER
+;1;0;SSDeferredShading.glsl.vert;;#define LIGHT_ACCUMULATION^#define VERTEX_SHADER
+;1;0;SSDeferredShading.glsl.vert;;#define LIGHT_PROJECTION^#define VERTEX_SHADER
+;1;0;SSDeferredShading.glsl.vert;;#define NORMAL_ENCODE^#define VERTEX_SHADER
+;1;0;SSDeferredShading.glsl.vert;;#define SPECULAR_ACCUMULATION^#define VERTEX_SHADER
+;1;0;UnlitCubeMapReflectionFP.glsl.frag;;
+;1;0;UnlitCubeMapReflectionVP.glsl.vert;;
+;1;0;UnlitCubeMapShadowFP.glsl.frag;;#define VERTEXCOLOR
+;1;0;UnlitCubeMapShadowMapFP.glsl.frag;;#define VERTEXCOLOR^#define LIGHTING
+;1;0;UnlitCubeMapShadowMapVP.glsl.vert;;#define VERTEXCOLOR^#define LIGHTING
+;1;0;UnlitCubeMapShadowVP.glsl.vert;;#define VERTEXCOLOR
+;1;0;ProfileCOMMON_emul_FS.glsl.frag;;#define TEXTURED^
+;1;0;ProfileCOMMON_emul_FS.glsl.frag;;#define TEXTURED^#define FOG^ 
+;1;0;ProfileCOMMON_emul_FS.glsl.frag;;#define TEXTURED^#define FOG^ #define LIGHTING^
+;1;0;ProfileCOMMON_emul_FS.glsl.frag;;#define TEXTURED^#define LIGHTING^
+;1;0;ProfileCOMMON_emul_FS.glsl.frag;;#define TEXTURED^#define SKINNED^
+;1;0;ProfileCOMMON_emul_VS.glsl.vert;;#define TEXTURED^
+;1;0;ProfileCOMMON_emul_VS.glsl.vert;;#define TEXTURED^#define FOG^ 
+;1;0;ProfileCOMMON_emul_VS.glsl.vert;;#define TEXTURED^#define FOG^ #define LIGHTING^
+;1;0;ProfileCOMMON_emul_VS.glsl.vert;;#define TEXTURED^#define LIGHTING^
+;1;0;ProfileCOMMON_emul_VS.glsl.vert;;#define TEXTURED^#define SKINNED^
+;1;0;ProfileCOMMON_emul_FS.glsl.frag;;
+;1;0;ProfileCOMMON_emul_FS.glsl.frag;;#define FOG^ 
+;1;0;ProfileCOMMON_emul_FS.glsl.frag;;#define FOG^ #define LIGHTING^
+;1;0;ProfileCOMMON_emul_FS.glsl.frag;;#define LIGHTING^
+;1;0;ProfileCOMMON_emul_FS.glsl.frag;;#define SKINNED^
+;1;0;ProfileCOMMON_emul_VS.glsl.vert;;
+;1;0;ProfileCOMMON_emul_VS.glsl.vert;;#define FOG^ 
+;1;0;ProfileCOMMON_emul_VS.glsl.vert;;#define FOG^ #define LIGHTING^
+;1;0;ProfileCOMMON_emul_VS.glsl.vert;;#define LIGHTING^
+;1;0;ProfileCOMMON_emul_VS.glsl.vert;;#define SKINNED^
+;1;0;AlphaEffects_FS.glsl.frag;;
+;1;0;AlphaEffects_VS.glsl.vert;;
+;1;0;CarShaderFS.glsl.frag;;#define DIFFUSE_ALPHA_REFLECTION^#define FRAME_BUFFER_REFLECTION
+;1;0;CarShaderFS.glsl.frag;;#define DIFFUSE_ALPHA_REFLECTION^#define FRAME_BUFFER_REFLECTION^#define ALPHA_BLEND
+;1;0;CarShaderFS.glsl.frag;;#define NO_REFLECTION
+;1;0;CarShaderFS.glsl.frag;;#define NO_REFLECTION^#define ALPHA_BLEND
+;1;0;CarShaderFS.glsl.frag;;#define USE_SPECULAR_LIGHTING^#define USE_STATIC_REFLECTION^#define USE_DYNAMIC_REFLECTION^#define DIFFUSE_ALPHA_REFLECTION^
+;1;0;CarShaderFS.glsl.frag;;#define USE_SPECULAR_LIGHTING^#define USE_STATIC_REFLECTION^#define USE_DYNAMIC_REFLECTION^#define DIFFUSE_ALPHA_REFLECTION^#define ALPHA_BLEND
+;1;0;CarShaderFS.glsl.frag;;#define USE_SPECULAR_LIGHTING^#define USE_STATIC_REFLECTION^#define USE_DYNAMIC_REFLECTION^#define DIFFUSE_ALPHA_REFLECTION^#define ALPHA_BLEND^#define COLOR_VAR
+;1;0;CarShaderFS.glsl.frag;;#define USE_SPECULAR_LIGHTING^#define USE_STATIC_REFLECTION^#define USE_DYNAMIC_REFLECTION^#define DIFFUSE_ALPHA_REFLECTION^#define COLOR_VAR
+;1;0;CarShaderFS.glsl.frag;;#define USE_SPECULAR_LIGHTING^#define USE_STATIC_REFLECTION^#define USE_DYNAMIC_REFLECTION^#define IS_GLASS_SHADER
+;1;0;CarShaderFS.glsl.frag;;#define USE_SPECULAR_LIGHTING^#define USE_STATIC_REFLECTION^#define USE_DYNAMIC_REFLECTION^#define IS_GLASS_SHADER^#define ALPHA_BLEND^#define BYPASS_TONE_MAPPING
+;1;0;CarShaderFS.glsl.frag;;#define USE_STATIC_REFLECTION^#define ALPHA_BLEND^#define IS_TINTED_GLASS
+;1;0;CarShaderVS.glsl.vert;;#define FRAME_BUFFER_REFLECTION
+;1;0;CarShaderVS.glsl.vert;;#define NO_REFLECTION
+;1;0;CarShaderVS.glsl.vert;;#define USE_SPECULAR_LIGHTING^#define USE_STATIC_REFLECTION^#define USE_DYNAMIC_REFLECTION
+;1;0;CarShaderVS.glsl.vert;;#define USE_SPECULAR_LIGHTING^#define USE_STATIC_REFLECTION^#define USE_DYNAMIC_REFLECTION^#define IS_GLASS_SHADER
+;1;0;CarShaderVS.glsl.vert;;#define USE_SPECULAR_LIGHTING^#define USE_STATIC_REFLECTION^#define USE_DYNAMIC_REFLECTION^#define SKINNED
+;1;0;CarShaderVS.glsl.vert;;#define USE_STATIC_REFLECTION^#define ALPHA_BLEND^#define IS_TINTED_GLASS
+;1;0;GoldFS.glsl.frag;;
+;1;0;GoldFS.glsl.frag;;#define ALPHA_BLEND
+;1;0;GoldFS.glsl.frag;;#define USE_DYNAMIC_REFLECTION^#define DIFFUSE_ALPHA_REFLECTION
+;1;0;GoldFS.glsl.frag;;#define USE_DYNAMIC_REFLECTION^#define DIFFUSE_ALPHA_REFLECTION^#define ALPHA_BLEND
+;1;0;GoldVS.glsl.vert;;
+;1;0;GoldVS.glsl.vert;;#define USE_DYNAMIC_REFLECTION
+;1;0;CarShaderFS.glsl.frag;;#define SPLIT_ALPHA^#define NO_REFLECTION
+;1;0;CarShaderFS.glsl.frag;;#define SPLIT_ALPHA^#define NO_REFLECTION^#define ALPHA_BLEND
+;1;0;CarShaderFS.glsl.frag;;#define SPLIT_ALPHA^#define USE_SPECULAR_LIGHTING^#define USE_STATIC_REFLECTION^#define USE_DYNAMIC_REFLECTION^#define IS_GLASS_SHADER
+;1;0;CarShaderFS.glsl.frag;;#define SPLIT_ALPHA^#define USE_SPECULAR_LIGHTING^#define USE_STATIC_REFLECTION^#define USE_DYNAMIC_REFLECTION^#define IS_GLASS_SHADER^#define ALPHA_BLEND^#define BYPASS_TONE_MAPPING
+;1;0;CarShaderFS.glsl.frag;;#define SPLIT_ALPHA^#define USE_SPECULAR_LIGHTING^//#define USE_STATIC_REFLECTION^//#define USE_DYNAMIC_REFLECTION^#define DIFFUSE_ALPHA_REFLECTION^#define ALPHA_BLEND^#define COLOR_VAR
+;1;0;CarShaderFS.glsl.frag;;#define SPLIT_ALPHA^#define USE_SPECULAR_LIGHTING^//#define USE_STATIC_REFLECTION^//#define USE_DYNAMIC_REFLECTION^#define DIFFUSE_ALPHA_REFLECTION^#define COLOR_VAR
+;1;0;CarShaderFS.glsl.frag;;#define SPLIT_ALPHA^//#define DIFFUSE_ALPHA_REFLECTION^//#define FRAME_BUFFER_REFLECTION
+;1;0;CarShaderFS.glsl.frag;;#define SPLIT_ALPHA^//#define DIFFUSE_ALPHA_REFLECTION^//#define FRAME_BUFFER_REFLECTION^#define ALPHA_BLEND
+;1;0;CarShaderFS.glsl.frag;;#define SPLIT_ALPHA^//#define USE_SPECULAR_LIGHTING^//#define USE_STATIC_REFLECTION^//#define USE_DYNAMIC_REFLECTION^//#define DIFFUSE_ALPHA_REFLECTION^
+;1;0;CarShaderFS.glsl.frag;;#define SPLIT_ALPHA^//#define USE_SPECULAR_LIGHTING^//#define USE_STATIC_REFLECTION^//#define USE_DYNAMIC_REFLECTION^//#define DIFFUSE_ALPHA_REFLECTION^#define ALPHA_BLEND
+;1;0;CarShaderVS.glsl.vert;;#define USE_SPECULAR_LIGHTING^//#define USE_STATIC_REFLECTION^//#define USE_DYNAMIC_REFLECTION
+;1;0;CarShaderVS.glsl.vert;;#define USE_SPECULAR_LIGHTING^//#define USE_STATIC_REFLECTION^//#define USE_DYNAMIC_REFLECTION^#define SKINNED
+;1;0;CarShaderVS.glsl.vert;;//#define FRAME_BUFFER_REFLECTION
+;1;0;CharacterHDIrradiance_FS.glsl.frag;;
+;1;0;CharacterHDIrradiance_FS.glsl.frag;;#define AL
+;1;0;CharacterHDIrradiance_VS.glsl.vert;;
+;1;0;CharacterHD_FS.glsl.frag;;#define AL^#define REQUEST_USE_BACK_LIGHT
+;1;0;CharacterHD_FS.glsl.frag;;#define REQUEST_USE_BACK_LIGHT
+;1;0;CharacterHD_VS.glsl.vert;;#define REQUEST_USE_BACK_LIGHT
+;1;0;CharacterHD_VS.glsl.vert;;#define REQUEST_USE_BACK_LIGHT^#define HEAD_SIZE_CANCELLATION
+;1;0;CharacterIrradiance_FS.glsl.frag;;
+;1;0;CharacterIrradiance_FS.glsl.frag;;#define AL
+;1;0;CharacterIrradiance_VS.glsl.vert;;
+;1;0;Character_FS.glsl.frag;;
+;1;0;Character_FS.glsl.frag;;#define AL
+;1;0;Character_VS.glsl.vert;;
+;1;0;Irradiance_FS.glsl.frag;;
+;1;0;Irradiance_VS.glsl.vert;;
+;1;0;Lit_FS.glsl.frag;;
+;1;0;Lit_FS.glsl.frag;;#define AL
+;1;1;Lit_FS.glsl.frag;;#define AT
+;1;0;Lit_FS.glsl.frag;;#define UV
+;1;0;Lit_FS.glsl.frag;;#define UV^#define AL
+;1;0;Lit_VS.glsl.vert;;
+;1;0;Lit_VS.glsl.vert;;#define NO_DIFFUSE
+;1;0;Lit_VS.glsl.vert;;#define UV
+;1;0;LowResCityBlending_FS.glsl.frag;;
+;1;0;LowResCityBlending_VS.glsl.vert;;
+;1;0;Skybox_FS.glsl.frag;;
+;1;0;Skybox_VS.glsl.vert;;
+;1;0;UnlitLightMap_FS.glsl.frag;;
+;1;0;UnlitLightMap_FS.glsl.frag;;#define AB
+;1;0;UnlitLightMap_FS.glsl.frag;;#define AL
+;1;1;UnlitLightMap_FS.glsl.frag;;#define AT
+;1;0;UnlitLightMap_VS.glsl.vert;;
+;1;0;UnlitLightMap_VS.glsl.vert;;#define AB
+;1;0;Unlit_FS.glsl.frag;;
+;1;0;Unlit_FS.glsl.frag;;#define AB
+;1;0;Unlit_FS.glsl.frag;;#define AL
+;1;0;Unlit_FS.glsl.frag;;#define AL^#define VERTEX_ALPHA
+;1;1;Unlit_FS.glsl.frag;;#define AT
+;1;0;Unlit_VS.glsl.vert;;
+;1;0;Unlit_VS.glsl.vert;;#define AB
+;1;0;Unlit_VS.glsl.vert;;#define AL
+;1;0;Unlit_VS.glsl.vert;;#define VERTEX_ALPHA^#define AL
+;1;0;Buildings_FS.glsl.frag;;
+;1;0;Buildings_VS.glsl.vert;;#define UV_SCALE_OFFSET
+;1;0;LitLightMap_FS.glsl.frag;;
+;1;0;LitLightMap_FS.glsl.frag;;#define AL
+;1;1;LitLightMap_FS.glsl.frag;;#define AT
+;1;0;LitLightMap_VS.glsl.vert;;#define UV_SCALE_OFFSET
+;1;0;Lit_VS.glsl.vert;;#define UV^#define UV_SCALE_OFFSET
+;1;0;Lit_VS.glsl.vert;;#define UV_SCALE_OFFSET
+;1;0;Tree_FS.glsl.frag;;
+;1;0;Tree_FS.glsl.frag;;#define LM
+;1;0;Tree_VS.glsl.vert;;#define NO_DIFFUSE^#define UV_SCALE_OFFSET
+;1;0;Tree_VS.glsl.vert;;#define NO_DIFFUSE^#define UV_SCALE_OFFSET^#define LM
+;1;0;UnlitLightMap_VS.glsl.vert;;#define AB^#define UV_SCALE_OFFSET
+;1;0;UnlitLightMap_VS.glsl.vert;;#define UV_SCALE_OFFSET
+;1;0;Unlit_VS.glsl.vert;;#define AB^#define UV_SCALE_OFFSET
+;1;0;Unlit_VS.glsl.vert;;#define AB^^#define FADE^#define GLOBALFADE^#define UV_SCALE_OFFSET
+;1;0;Unlit_VS.glsl.vert;;#define AL^#define UV_SCALE_OFFSET
+;1;0;Unlit_VS.glsl.vert;;#define UV_SCALE_OFFSET
+;1;0;Effects_AnimatedClouds_FS.glsl.frag;;
+;1;0;Effects_AnimatedClouds_VS.glsl.vert;;
+;1;0;Effects_AnimatedColorClouds_FS.glsl.frag;;
+;1;0;Effects_AnimatedColorClouds_VS.glsl.vert;;
+;1;0;Effects_AnimatedColorClouds_w_Stars_FS.glsl.frag;;
+;1;0;Effects_AnimatedColorClouds_w_Stars_VS.glsl.vert;;
+;1;0;Effects_MaskPanning_FS.glsl.frag;;
+;1;0;Effects_MaskPanning_FS.glsl.frag;;#define DIFFUSE_TINT
+;1;0;Effects_MaskPanning_VS.glsl.vert;;
+;1;0;Effects_MaskPanning_VS.glsl.vert;;#define DIFFUSE_TINT
+;1;0;FX_ElectricField_FS.glsl.frag;;
+;1;0;FX_ElectricField_FS.glsl.frag;;#define PREMULTIPLIED^#define DIFFUSE_TINT
+;1;0;FX_ElectricField_FS.glsl.frag;;#define SCREENBLEND^#define DIFFUSE_TINT^#define MASK2
+;1;0;FX_ElectricField_VS.glsl.vert;;
+;1;0;FX_ElectricField_VS.glsl.vert;;#define PREMULTIPLIED^#define DIFFUSE_TINT
+;1;0;FX_ElectricField_VS.glsl.vert;;#define SCREENBLEND^#define DIFFUSE_TINT^#define MASK2
+;1;0;FX_Electricity_FS.glsl.frag;;#define SCREENBLEND^#define DIFFUSE_TINT
+;1;0;FX_Electricity_FS.glsl.frag;;#define SCREENBLEND^#define DIFFUSE_TINT^#define UV^#define SPEED^#define MASK
+;1;0;FX_Electricity_FS.glsl.frag;;#define SCREENBLEND^#define DIFFUSE_TINT^#define UV^#define SPEED^#define MASK^#define MASK2
+;1;0;FX_Electricity_VS.glsl.vert;;#define SCREENBLEND^#define DIFFUSE_TINT
+;1;0;FX_Electricity_VS.glsl.vert;;#define SCREENBLEND^#define DIFFUSE_TINT^#define UV^#define SPEED^#define MASK
+;1;0;FX_Electricity_VS.glsl.vert;;#define SCREENBLEND^#define DIFFUSE_TINT^#define UV^#define SPEED^#define MASK^#define MASK2
+;1;0;FX_iPhone_FS.glsl.frag;;
+;1;0;FX_iPhone_FS.glsl.frag;;#define ADD
+;1;0;FX_iPhone_FS.glsl.frag;;#define OA
+;1;0;FX_iPhone_VS.glsl.vert;;
+;1;0;FX_iPhone_VS.glsl.vert;;#define OA
+;1;0;FX_Particles_FS.glsl.frag;;
+;1;0;FX_Particles_FS.glsl.frag;;#define ALPHA_CHOKE^#define PREMULTIPLIED
+;1;0;FX_Particles_FS.glsl.frag;;#define ALPHA_CHOKE^#define PREMULTIPLIED^#define TONED
+;1;0;FX_Particles_FS.glsl.frag;;#define DEPTH_BIAS^#define PREMULTIPLIED
+;1;0;FX_Particles_FS.glsl.frag;;#define DIFFUSE_TINT
+;1;0;FX_Particles_FS.glsl.frag;;#define DIFFUSE_TINT^#define DEPTH_BIAS^#define PREMULTIPLIED
+;1;0;FX_Particles_FS.glsl.frag;;#define DIFFUSE_TINT^#define PREMULTIPLIED
+;1;0;FX_Particles_FS.glsl.frag;;#define DIFFUSE_TINT^#define PREMULTIPLIED^#define SS
+;1;0;FX_Particles_FS.glsl.frag;;#define DL0^#define ALPHABLEND
+;1;0;FX_Particles_FS.glsl.frag;;#define DL0^#define PREMULTIPLIED
+;1;0;FX_Particles_FS.glsl.frag;;#define PREMULTIPLIED
+;1;0;FX_Particles_FS.glsl.frag;;#define PREMULTIPLIED^#define DIFFUSE_TINT^#define DEPTH_BIAS^#define PREMULTIPLIED^#define ALPHA_CHOKE^#define KEEP_UV
+;1;0;FX_Particles_FS.glsl.frag;;#define PREMULTIPLIED^#define TONED
+;1;0;FX_Particles_FS.glsl.frag;;#define UV
+;1;0;FX_Particles_FS.glsl.frag;;#define UV^#define PREMULTIPLIED
+;1;0;FX_Particles_VS.glsl.vert;;
+;1;0;FX_Particles_VS.glsl.vert;;#define ALPHA_CHOKE^#define PREMULTPLIED
+;1;0;FX_Particles_VS.glsl.vert;;#define ALPHA_CHOKE^#define PREMULTPLIED^#define TONED
+;1;0;FX_Particles_VS.glsl.vert;;#define DEPTH_BIAS^#define PREMULTIPLIED
+;1;0;FX_Particles_VS.glsl.vert;;#define DIFFUSE_TINT
+;1;0;FX_Particles_VS.glsl.vert;;#define DIFFUSE_TINT^#define DEPTH_BIAS^#define PREMULTIPLIED
+;1;0;FX_Particles_VS.glsl.vert;;#define DIFFUSE_TINT^#define DEPTH_BIAS^#define PREMULTIPLIED^#define ALPHA_CHOKE^#define KEEP_UV
+;1;0;FX_Particles_VS.glsl.vert;;#define DIFFUSE_TINT^#define PREMULTIPLIED
+;1;0;FX_Particles_VS.glsl.vert;;#define DIFFUSE_TINT^#define PREMULTIPLIED^#define SS
+;1;0;FX_Particles_VS.glsl.vert;;#define DL0^#define ALPHABLEND
+;1;0;FX_Particles_VS.glsl.vert;;#define DL0^#define PREMULTIPLIED
+;1;0;FX_Particles_VS.glsl.vert;;#define PREMULTIPLIED
+;1;0;FX_Particles_VS.glsl.vert;;#define PREMULTIPLIED^#define TONED^
+;1;0;FX_Particles_VS.glsl.vert;;#define PREMULTIPLIED^#define UV
+;1;0;FX_Particles_VS.glsl.vert;;#define UV
+;1;0;FX_ParticlesCustom_FS.glsl.frag;;#define DIFFUSE^#define DIFFUSE_TINT^#define FOURFRAMESLERP^#define PREMULTIPLIED
+;1;0;FX_ParticlesCustom_FS.glsl.frag;;#define DIFFUSE^#define FOURFRAMESLERP^#define PREMULTIPLIED
+;1;0;FX_ParticlesCustom_FS.glsl.frag;;#define DIFFUSE^#define FOURFRAMES^#define PREMULTIPLIED
+;1;0;FX_ParticlesCustom_FS.glsl.frag;;#define DIFFUSE^#define SS^#define PREMULTIPLIED
+;1;0;FX_ParticlesCustom_FS.glsl.frag;;#define DIFFUSE^#define SS^#define PREMULTIPLIED^#define DIFFUSE_TINT
+;1;0;FX_ParticlesCustom_FS.glsl.frag;;#define DIFFUSE^#define UV
+;1;0;FX_ParticlesCustom_FS.glsl.frag;;#define DIFFUSE^#define UV^#define DIFFUSE_TINT
+;1;0;FX_ParticlesCustom_FS.glsl.frag;;#define DIFFUSE^#define UV^#define PREMULTIPLIED
+;1;0;FX_ParticlesCustom_FS.glsl.frag;;#define DIFFUSE^#define UV^#define TONED
+;1;0;FX_ParticlesCustom_VS.glsl.vert;;#define DIFFUSE^#define DIFFUSE_TINT^#define FOURFRAMESLERP^#define PREMULTIPLIED
+;1;0;FX_ParticlesCustom_VS.glsl.vert;;#define DIFFUSE^#define FOURFRAMESLERP^#define PREMULTIPLIED
+;1;0;FX_ParticlesCustom_VS.glsl.vert;;#define DIFFUSE^#define FOURFRAMES^#define PREMULTIPLIED
+;1;0;FX_ParticlesCustom_VS.glsl.vert;;#define DIFFUSE^#define SS^#define PREMULTIPLIED
+;1;0;FX_ParticlesCustom_VS.glsl.vert;;#define DIFFUSE^#define SS^#define PREMULTIPLIED^#define DIFFUSE_TINT
+;1;0;FX_ParticlesCustom_VS.glsl.vert;;#define DIFFUSE^#define UV
+;1;0;FX_ParticlesCustom_VS.glsl.vert;;#define DIFFUSE^#define UV^#define DIFFUSE_TINT
+;1;0;FX_ParticlesCustom_VS.glsl.vert;;#define DIFFUSE^#define UV^#define PREMULTIPLIED
+;1;0;FX_ParticlesCustom_VS.glsl.vert;;#define DIFFUSE^#define UV^#define TONED
+;1;0;FX_Traffic_FS.glsl.frag;;#define ADDITIVE ^#define UV
+;1;0;FX_Traffic_FS.glsl.frag;;#define PREMULTIPLIED^#define DIFFUSE_TINT^#define UV^#define MASK^#define MASK2^#define COLORBYDIR
+;1;0;FX_Traffic_FS.glsl.frag;;#define PREMULTIPLIED^#define DIFFUSE_TINT^#define UV^#define MASK^#define MASK2^#define COLORBYDIR^#define SPEEDBYVC
+;1;0;FX_Traffic_FS.glsl.frag;;#define PREMULTIPLIED^#define UV^#define MASK^#define MASK2^#define COLORBYDIR^#define SPEEDBYVC
+;1;0;FX_Traffic_FS.glsl.frag;;#define PREMULTIPLIED^#define UV^#define MASK^#define MASK2^#define COLORBYDIR^#define SPEEDBYVC^#define CAMERAFADE
+;1;0;FX_Traffic_VS.glsl.vert;;#define ADDITIVE ^#define UV
+;1;0;FX_Traffic_VS.glsl.vert;;#define PREMULTIPLIED^#define DIFFUSE_TINT^#define UV^#define MASK^#define MASK2^#define COLORBYDIR
+;1;0;FX_Traffic_VS.glsl.vert;;#define PREMULTIPLIED^#define DIFFUSE_TINT^#define UV^#define MASK^#define MASK2^#define COLORBYDIR^#define SPEEDBYVC
+;1;0;FX_Traffic_VS.glsl.vert;;#define PREMULTIPLIED^#define UV^#define MASK^#define MASK2^#define COLORBYDIR^#define SPEEDBYVC
+;1;0;FX_Traffic_VS.glsl.vert;;#define PREMULTIPLIED^#define UV^#define MASK^#define MASK2^#define COLORBYDIR^#define SPEEDBYVC^#define CAMERAFADE
+;1;0;FX_UVPan_FS.glsl.frag;;#define PREMULTIPLIED^#define SPEED^#define UV ^#define DIFFUSE_TINT
+;1;0;FX_UVPan_FS.glsl.frag;;#define PREMULTIPLIED^#define SPEED^#define UV ^#define DIFFUSE_TINT^#define CUSTOMVP
+;1;0;FX_UVPan_FS.glsl.frag;;#define PREMULTIPLIED^#define SPEED^#define UV^#define DIFFUSE_TINT^#define FRESNEL
+;1;0;FX_UVPan_FS.glsl.frag;;#define PREMULTIPLIED^#define SPEED^#define UV^#define MASK^#define DIFFUSE_TINT
+;1;0;FX_UVPan_FS.glsl.frag;;#define PREMULTIPLIED^#define SPEED^#define UV^#define MASK^#define DIFFUSE_TINT^#define CUSTOMVP
+;1;0;FX_UVPan_FS.glsl.frag;;#define PREMULTIPLIED^#define SPEED^#define UV^#define MASK^#define DIFFUSE_TINT^#define FRESNEL
+;1;0;FX_UVPan_FS.glsl.frag;;#define PREMULTIPLIED^#define SPEED^#define UV^#define MASK^#define MASK2^#define DIFFUSE_TINT
+;1;0;FX_UVPan_FS.glsl.frag;;#define PREMULTIPLIED^#define SPEED^#define UV^#define MASK^#define MASK2^#define DIFFUSE_TINT^#define CUSTOMVP
+;1;0;FX_UVPan_FS.glsl.frag;;#define PREMULTIPLIED^#define SPEED^#define UV^#define MASK^#define MASK2^#define DIFFUSE_TINT^#define FRESNEL
+;1;0;FX_UVPan_FS.glsl.frag;;#define PREMULTIPLIED^#define UV
+;1;0;FX_UVPan_FS.glsl.frag;;#define PREMULTIPLIED^#define UV ^#define DIFFUSE_TINT
+;1;0;FX_UVPan_FS.glsl.frag;;#define PREMULTIPLIED^#define UV ^#define DIFFUSE_TINT^#define CUSTOMVP
+;1;0;FX_UVPan_FS.glsl.frag;;#define SCREENBLEND^#define SPEED^#define UV^#define MASK^#define DIFFUSE_TINT
+;1;0;FX_UVPan_FS.glsl.frag;;#define SCREENBLEND^#define SPEED^#define UV^#define MASK^#define DIFFUSE_TINT^#define CUSTOMVP
+;1;0;FX_UVPan_FS.glsl.frag;;#define SCREENBLEND^#define SPEED^#define UV^#define MASK^#define DIFFUSE_TINT^#define FRESNEL
+;1;0;FX_UVPan_FS.glsl.frag;;#define SCREENBLEND^#define SPEED^#define UV^#define MASK^#define MASK2^#define DIFFUSE_TINT^#define FRESNEL
+;1;0;FX_UVPan_VS.glsl.vert;;#define PREMULTIPLIED^#define SPEED^#define UV ^#define DIFFUSE_TINT
+;1;0;FX_UVPan_VS.glsl.vert;;#define PREMULTIPLIED^#define SPEED^#define UV ^#define DIFFUSE_TINT^#define CUSTOMVP
+;1;0;FX_UVPan_VS.glsl.vert;;#define PREMULTIPLIED^#define SPEED^#define UV^#define DIFFUSE_TINT^#define FRESNEL
+;1;0;FX_UVPan_VS.glsl.vert;;#define PREMULTIPLIED^#define SPEED^#define UV^#define MASK^#define DIFFUSE_TINT
+;1;0;FX_UVPan_VS.glsl.vert;;#define PREMULTIPLIED^#define SPEED^#define UV^#define MASK^#define DIFFUSE_TINT^#define CUSTOMVP
+;1;0;FX_UVPan_VS.glsl.vert;;#define PREMULTIPLIED^#define SPEED^#define UV^#define MASK^#define DIFFUSE_TINT^#define FRESNEL
+;1;0;FX_UVPan_VS.glsl.vert;;#define PREMULTIPLIED^#define SPEED^#define UV^#define MASK^#define MASK2^#define DIFFUSE_TINT
+;1;0;FX_UVPan_VS.glsl.vert;;#define PREMULTIPLIED^#define SPEED^#define UV^#define MASK^#define MASK2^#define DIFFUSE_TINT^#define CUSTOMVP
+;1;0;FX_UVPan_VS.glsl.vert;;#define PREMULTIPLIED^#define SPEED^#define UV^#define MASK^#define MASK2^#define DIFFUSE_TINT^#define FRESNEL
+;1;0;FX_UVPan_VS.glsl.vert;;#define PREMULTIPLIED^#define UV
+;1;0;FX_UVPan_VS.glsl.vert;;#define PREMULTIPLIED^#define UV ^#define DIFFUSE_TINT
+;1;0;FX_UVPan_VS.glsl.vert;;#define PREMULTIPLIED^#define UV ^#define DIFFUSE_TINT^#define CUSTOMVP
+;1;0;FX_UVPan_VS.glsl.vert;;#define SCREENBLEND^#define SPEED^#define UV^#define MASK^#define DIFFUSE_TINT
+;1;0;FX_UVPan_VS.glsl.vert;;#define SCREENBLEND^#define SPEED^#define UV^#define MASK^#define DIFFUSE_TINT^#define CUSTOMVP
+;1;0;FX_UVPan_VS.glsl.vert;;#define SCREENBLEND^#define SPEED^#define UV^#define MASK^#define DIFFUSE_TINT^#define FRESNEL
+;1;0;FX_UVPan_VS.glsl.vert;;#define SCREENBLEND^#define SPEED^#define UV^#define MASK^#define MASK2^#define DIFFUSE_TINT^#define FRESNEL
+;1;0;Unlit_FS.glsl.frag;;#define AB^#define AL
+;1;0;Unlit_VS.glsl.vert;;#define AB^#define VERTEX_ALPHA
+;1;0;Unlit_VS.glsl.vert;;#define AB^#define VERTEX_ALPHA^#define OFFSET_VIEW_SPACE_DISTANCE
+;1;0;Unlit_VS.glsl.vert;;#define AB^#define VERTEX_ALPHA^#define OFFSET_VIEW_SPACE_DISTANCE_ANAMORPHIC
+;1;0;GoldFS.glsl.frag;;#define DIFFUSE_ALPHA_REFLECTION
+;1;0;GoldFS.glsl.frag;;#define DIFFUSE_ALPHA_REFLECTION^#define ALPHA_BLEND
+;1;0;GoldFS.glsl.frag;;#define DIFFUSE_ALPHA_REFLECTION^#define USE_IRRADIANCE^#define WEAPON
+;1;0;GoldFS.glsl.frag;;#define USE_DYNAMIC_REFLECTION^#define WEAPON^#define DIFFUSE_ALPHA_REFLECTION
+;1;0;GoldFS.glsl.frag;;#define USE_DYNAMIC_REFLECTION^#define WEAPON^#define USE_NORMALMAP^#define DIFFUSE_ALPHA_REFLECTION^#define USE_HIGHT_REFLECTIONS
+;1;0;GoldVS.glsl.vert;;#define USE_DYNAMIC_REFLECTION^#define WEAPON
+;1;0;GoldVS.glsl.vert;;#define USE_DYNAMIC_REFLECTION^#define WEAPON^#define USE_NORMALMAP^#define USE_HIGHT_REFLECTIONS
+;1;0;GoldVS.glsl.vert;;#define USE_IRRADIANCE^#define WEAPON
+;1;0;GoldFS.glsl.frag;;#define WEAPON^
+;1;0;GoldFS.glsl.frag;;#define WEAPON^#define USE_IRRADIANCE
+;1;0;GoldFS.glsl.frag;;#define WEAPON^#define USE_NORMALMAP^#define USE_HIGHT_REFLECTIONS
+;1;0;GoldFS.glsl.frag;;#define WEAPON^#define USE_NORMALMAP^#define USE_HIGHT_REFLECTIONS^#define USE_IRRADIANCE
+;1;0;GoldVS.glsl.vert;;#define WEAPON^
+;1;0;GoldVS.glsl.vert;;#define WEAPON^#define USE_IRRADIANCE
+;1;0;GoldVS.glsl.vert;;#define WEAPON^#define USE_NORMALMAP^#define USE_HIGHT_REFLECTIONS
+;1;0;GoldVS.glsl.vert;;#define WEAPON^#define USE_NORMALMAP^#define USE_HIGHT_REFLECTIONS^#define USE_IRRADIANCE
+;1;0;GunsFS.glsl.frag;;
+;1;0;GunsFS.glsl.frag;;#define USE_IRRADIANCE
+;1;0;GunsFS.glsl.frag;;#define USE_NORMALMAP^//#define USE_HIGHT_REFLECTIONS
+;1;0;GunsFS.glsl.frag;;#define USE_NORMALMAP^//#define USE_HIGHT_REFLECTIONS^#define USE_IRRADIANCE
+;1;0;GunsVS.glsl.vert;;
+;1;0;GunsVS.glsl.vert;;#define USE_IRRADIANCE
+;1;0;GunsVS.glsl.vert;;#define USE_NORMALMAP^//#define USE_HIGHT_REFLECTIONS
+;1;0;GunsVS.glsl.vert;;#define USE_NORMALMAP^//#define USE_HIGHT_REFLECTIONS^#define USE_IRRADIANCE
+;1;0;LensEffects_FS.glsl.frag;;#define ADDITIVE_BLENDING^#define GLOBALFADE
+;1;0;LensEffects_FS.glsl.frag;;#define ADDITIVE_BLENDING^#define GLOBALFADE^
+;1;0;LensEffects_VS.glsl.vert;;#define ADDITIVE_BLENDING
+;1;0;LensEffects_VS.glsl.vert;;#define ADDITIVE_BLENDING^#define GLOBALFADE
+;1;0;LensEffects_VS.glsl.vert;;#define UV_SCALE_OFFSET^#define ADDITIVE_BLENDING^#define GLOBALFADE^
+;1;0;BlurFS.glsl.frag;;
+;1;0;BlurFS.glsl.frag;;#define HORIZONTAL
+;1;0;BlurVS.glsl.vert;;
+;1;0;BlurVS.glsl.vert;;#define HORIZONTAL
+;1;0;PostEffects_FinalPass_Simple_FS.glsl.frag;;
+;1;0;PostEffects_FinalPass_Simple_FS.glsl.frag;;#define SHOCK_WAVE
+;1;0;PostEffects_FinalPass_WithBloom.glsl.frag;;
+;1;0;PostEffects_FinalPass_WithBloom.glsl.frag;;#define SHOCK_WAVE
+;1;0;PostEffects_VS.glsl.vert;;
+;1;0;PostEffects_VS.glsl.vert;;#define SHOCK_WAVE
+;1;0;UnlitTexturedWithFade_FS.glsl.frag;;
+;1;0;UnlitTexturedWithFade_VS.glsl.vert;;#define FADE
+;1;0;Road_FS.glsl.frag;;#define REQUEST_USE_LIGHTMAP^#define ROAD_RF
+;1;0;Road_FS.glsl.frag;;#define REQUEST_USE_LIGHTMAP^#define ROAD_RF^#define USE_VERTEX_PAINT_DIFFUSE_MIX
+;1;0;Road_FS.glsl.frag;;#define REQUEST_USE_LIGHTMAP^#define SPECULAR
+;1;0;Road_FS.glsl.frag;;#define REQUEST_USE_LIGHTMAP^#define SPECULAR^#define ROAD_RF
+;1;0;Road_FS.glsl.frag;;#define REQUEST_USE_LIGHTMAP^#define SPECULAR^#define ROAD_RF^#define USE_VERTEX_PAINT_DIFFUSE_MIX
+;1;0;Road_FS.glsl.frag;;#define REQUEST_USE_LIGHTMAP^#define SPECULAR^#define USE_SPECULAR_SAMPLER^#define ROAD_RF
+;1;0;Road_FS.glsl.frag;;#define REQUEST_USE_LIGHTMAP^#define USE_TRANSITION_TEXTURE^#define ROAD_RF
+;1;0;Road_FS.glsl.frag;;#define ROAD_RF
+;1;0;Road_FS.glsl.frag;;#define ROAD_RF^#define USE_VERTEX_PAINT_DIFFUSE_MIX
+;1;0;Road_FS.glsl.frag;;#define SPECULAR^#define ROAD_RF
+;1;0;Road_FS.glsl.frag;;#define SPECULAR^#define ROAD_RF^#define USE_VERTEX_PAINT_DIFFUSE_MIX
+;1;0;Road_FS.glsl.frag;;#define SPECULAR^#define USE_SPECULAR_SAMPLER^#define ROAD_RF
+;1;0;Road_FS.glsl.frag;;#define USE_TRANSITION_TEXTURE^#define ROAD_RF
+;1;0;Road_VS.glsl.vert;;#define SPECULAR^#define UV_SCALE_OFFSET
+;1;0;Road_VS.glsl.vert;;#define USE_TRANSITION_TEXTURE^#define UV_SCALE_OFFSET
+;1;0;Road_VS.glsl.vert;;#define UV_SCALE_OFFSET
+;1;0;Unlit_FS.glsl.frag;;#define AB^#define ADDITIVE_BLENDING
+;1;0;Unlit_VS.glsl.vert;;#define AB^#define ADDITIVE_BLENDING^#define UV_SCALE_OFFSET
+;1;0;ScreenEffects_FS.glsl.frag;;
+;1;0;ScreenEffects_FS.glsl.frag;;#define USE_MASK
+;1;0;ScreenEffects_VS.glsl.vert;;
+;1;0;ScreenEffects_VS.glsl.vert;;#define USE_MASK
+;1;0;Unlit_FS.glsl.frag;;#define AL^#define VERTEX_ALPHA^#define VERTEX_COLOR
+;1;0;Unlit_FS.glsl.frag;;#define AL^#define VERTEX_ALPHA^#define VERTEX_COLOR^#define AB
+;1;0;Unlit_VS.glsl.vert;;#define AL^#define OFFSET_VIEW_SPACE_DISTANCE_ANAMORPHIC
+;1;0;Unlit_VS.glsl.vert;;#define AL^#define VERTEX_ALPHA^#define VERTEX_COLOR^#define AB
+;1;0;Unlit_VS.glsl.vert;;#define AL^#define VERTEX_ALPHA^#define VERTEX_COLOR^#define OFFSET_VIEW_SPACE_DISTANCE_ANAMORPHIC
+;1;0;Unlit_VS.glsl.vert;;#define AL^#define SKINNED
+;1;0;TestLighting_FS.glsl.frag;;
+;1;0;TestLighting_VS.glsl.vert;;
+;1;0;Lit_FS.glsl.frag;;#define VERTEX_ALPHA #define AL
+;1;0;Lit_VS.glsl.vert;;#define VERTEX_ALPHA^#define UNDER_WATER_COLOR
+;1;0;Unlit_VS.glsl.vert;;#define VERTEX_ALPHA^#define AL^#define UV
+;1;0;WaterShaderFS.glsl.frag;;#define HIGH_WATER
+;1;0;WaterShaderFS.glsl.frag;;#define LOW_WATER
+;1;0;WaterShaderFS.glsl.frag;;#define LOW_WATER_PASS_1
+;1;0;WaterShaderFS.glsl.frag;;#define WATER_DISTORTION^#define FADE
+;1;0;WaterShaderFS.glsl.frag;;#define WATER_MASK
+;1;0;WaterShaderVS.glsl.vert;;
+;1;0;WaterShaderVS.glsl.vert;;#define LOW_WATER
+;1;0;WaterShaderVS.glsl.vert;;#define WATER_DISTORTION^#define FADE
+;1;0;GameSWFFS.glsl.frag;;
+;1;0;GameSWFFS.glsl.frag;;#define SPLIT_ALPHA
+;1;0;GameSWFFS_alphamask.glsl.frag;;
+;1;0;GameSWFFS_blend.glsl.frag;;
+;1;0;GameSWFFS_blend.glsl.frag;;#define SPLIT_ALPHA
+;1;0;GameSWFFS_blur.glsl.frag;;#define HORIZONTAL_BLUR_5 1
+;1;0;GameSWFFS_blur.glsl.frag;;#define VERTICAL_BLUR_5 1
+;1;0;GameSWFFS_color.glsl.frag;;
+;1;0;GameSWFFS_demultiply.glsl.frag;;
+;1;0;GameSWFFS_displacement.glsl.frag;;
+;1;0;GameSWFFS_video.glsl.frag;;
+;1;0;GameSWFVS.glsl.vert;;
+;1;0;GameSWFVS_alphamask.glsl.vert;;

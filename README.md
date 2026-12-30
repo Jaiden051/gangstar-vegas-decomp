@@ -100,7 +100,7 @@ docs/                            # Static status page (index.html, status.js, st
 
 ## Assets & Binaries
 
-Zero proprietary Gameloft assets, APKs, OBBs, UI resources, shaders, audio, or binary blobs are stored in this repository. As of Phase 3 completion, **compiling `libGangstar4.so` and `libgenerator.so` requires zero extracted binary data blobs** — you only need your own legally obtained copy of Gangstar Vegas v1.8.2f for the game's runtime OBB/APK assets on the device.
+Apart from the game's v1.8.2f GLSL shaders in `G4_UP8Shop/sources/Shaders/1.8.2f/`, zero proprietary Gameloft assets, APKs, OBBs, UI resources, audio, or binary blobs are stored in this repository. As of Phase 3 completion, **compiling `libGangstar4.so` and `libgenerator.so` requires zero extracted binary data blobs** — you only need your own legally obtained copy of Gangstar Vegas v1.8.2f for the game's runtime OBB/APK assets on the device.
 
 ## Building (`armeabi-v7a`)
 

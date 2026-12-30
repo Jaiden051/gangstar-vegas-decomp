@@ -18,3 +18,4 @@ Makefile* text eol=lf
 *.bin binary
 *.ogg binary
 *.wav binary
+/G4_UP8Shop/sources/Shaders/** -text

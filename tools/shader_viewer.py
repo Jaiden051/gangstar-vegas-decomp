@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Local web page for the game's files: a WebGL viewer for shaders/src, and tools/archive.py
+"""Local web page for the game's files: a WebGL viewer for G4_UP8Shop/sources/Shaders, and tools/archive.py
 (browse, preview, find, extract, create, extract shaders) on its Archives tab.
 
   python tools/shader_viewer.py [--port 8770] [--no-open]
   python tools/shader_viewer.py --selftest
 
-Serves tools/shader_viewer.html on this computer only. Shaders are read from shaders/src and
+Serves tools/shader_viewer.html on this computer only. Shaders are read from G4_UP8Shop/sources/Shaders and
 textures from the .obb files in the repo's "* OBB" folders when the page asks for them.
 Relative paths typed on the Archives tab start at the repo folder.
 """
@@ -29,7 +29,7 @@ import archive as ar
 from archive_gui import extract_items, preview
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, "shaders", "src")
+SRC = os.path.join(ROOT, "G4_UP8Shop", "sources", "Shaders")
 PAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shader_viewer.html")
 
 

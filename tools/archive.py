@@ -12,7 +12,7 @@ ARCHIVE may point inside another archive:  main.obb/menu.zip   main.obb/shaders.
 PATTERN is a wildcard matched against the whole inner path:  "*.bdae"  "menu.zip/*.swf"
 -r also opens nested .zip/.pak/.g4/.obb archives; each becomes a folder of the same name.
 create packs the files uncompressed. Later DIRs override earlier ones, so a GPU shader pak is
-  create shaders_adreno.pak shaders/src/1.8.2f/base shaders/src/1.8.2f/adreno
+  create shaders_adreno.pak G4_UP8Shop/sources/Shaders/1.8.2f/base G4_UP8Shop/sources/Shaders/1.8.2f/adreno
 --vox writes the "Voxarch2" format of 2.8.x (.obb and .g4); the default is zip.
 shaders writes base/ (the full set) plus, per GPU or quality variant, only the files that differ.
 

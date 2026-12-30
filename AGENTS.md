@@ -54,7 +54,7 @@ G4_UP8Shop/lib/<lib>/decompiled/   engine/middleware: glf, glitch, gameswf, havo
 G4_UP8Shop/androidPort/GameSpecific/jni/  JNI bridges + RelocatedDataInit.cpp (x86 VA -> ARM fixups)
 GLLegacy_HDIDFV/                   libgenerator.so
 tools/                             archive.py (list/view/extract/create APK, OBB, .pak, .g4), archive_gui.py (window for it), shader_viewer.py (web page: shader viewer plus the archive tools), extract_data_blobs.py, deploy_arm32.sh, recover/, status_stats.py
-shaders/src/<version>/              extracted GLSL, git-ignored: base/ + per-GPU overrides (tools/archive.py shaders)
+G4_UP8Shop/sources/Shaders/<version>/  extracted GLSL, git-ignored except 1.8.2f: base/ + per-GPU overrides (tools/archive.py shaders)
 docs/                              status page (docs/status.js drives it)
 ```
 
