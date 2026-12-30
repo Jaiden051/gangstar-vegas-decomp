@@ -324,3 +324,26 @@ G4_BIND_VTABLE(off_2049400, _ZTVN6online20OnlineServiceManagerE, 32); // [ZTV] 0
 G4_BIND_VTABLE(off_2049478, _ZTV17ClanEventsManager, 8); // [ZTV] 0x2049478
 // Bound 5 in-TU GlobalSymbols off_XXXX aliases
 // === P3A_VTABLE_BIND_END ===
+
+// === P3A14_TAIL_BEGIN (Slice 3A-14: G4ClanEventSubObj 0x2049410) ===
+// 28-byte polymorphic ClanEventsManager sub-object (TU02, off_2049410 [2 slots: D1/D0], sizeof == 28, align == 4).
+// Kept distinct from G4ClanEventSubObjRaw to preserve ClanEventsManager aggregate-init and avoid double-free
+// with g4_ClanEventsManager_DestroyOwnFields().
+class G4ClanEventSubObj {
+public:
+    virtual ~G4ClanEventSubObj(); // [0] +0x00 D1 (0x553030), [1] +0x04 D0 (0x5530e0)
+
+    bool            m_flag04;  // +0x04 (+3 pad)
+    G4CowStringSlot m_str08;   // +0x08
+    G4CowStringSlot m_str0C;   // +0x0c
+    G4VectorRaw     m_entries; // +0x10..+0x1b (76-byte entries)
+};
+static_assert(sizeof(G4ClanEventSubObj) == 0x1c && alignof(G4ClanEventSubObj) == 4, "G4ClanEventSubObj layout mismatch");
+// Binary VA: 0x553030 (D1) / 0x5530e0 (D0, standard operator delete)
+G4ClanEventSubObj::~G4ClanEventSubObj()
+{
+    sub_553030(reinterpret_cast<uint32_t *>(this));
+}
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2049410, _ZTV17G4ClanEventSubObj, 8); // [ZTV_PRIMARY] 0x2049410
+// === P3A14_TAIL_END ===

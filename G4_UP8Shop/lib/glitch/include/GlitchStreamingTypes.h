@@ -31,7 +31,7 @@ struct SGeometricInfo;
 class IFrameSwappable {
 public:
     IFrameSwappable() = default;
-    virtual ~IFrameSwappable() {} // [0..1]
+    virtual ~IFrameSwappable(); // [0..1] D1: 0x8ad650, D0: 0x8ae930 (3A-14)
     virtual void swapFrame() = 0; // [2]
 };
 
@@ -39,7 +39,7 @@ public:
 class ICameraSettable {
 public:
     ICameraSettable() = default;
-    virtual ~ICameraSettable() {}                   // [0..1]
+    virtual ~ICameraSettable();                     // [0..1] D1: 0x8ad690, D0: 0x8ae8d0 (3A-14)
     virtual void setCamera(const void *camera) = 0; // [2]
     virtual const void *getCamera() const = 0;      // [3]
 };
@@ -58,7 +58,7 @@ public:
 class IStreamingManager {
 public:
     IStreamingManager() = default;
-    virtual ~IStreamingManager() {}                                                     // [0..1]
+    virtual ~IStreamingManager();                                                       // [0..1] D1: 0x8ad670, D0: 0x8ae900 (3A-14)
     virtual void slot02_pure() = 0;                                                     // [2]
     virtual void slot03_pure() = 0;                                                     // [3]
     virtual void slot04_pure() = 0;                                                     // [4]

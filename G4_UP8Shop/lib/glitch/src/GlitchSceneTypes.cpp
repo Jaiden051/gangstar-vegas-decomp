@@ -2366,3 +2366,14 @@ G4_BIND_VTABLE(off_208C664, _ZTCN6glitch5scene21CSceneManagerRootNodeE0_NS0_15CE
 G4_BIND_VTABLE(off_208C8E8, _ZTVN6glitch5scene15CTriangle3DTree20SGatherTrianglesPassE, 8); // [ZTV] 0x208c8e8
 // Bound 230 in-TU GlobalSymbols off_XXXX aliases + 7 MECH-02 STB_LOCAL exports
 // === P3A_VTABLE_BIND_END ===
+
+// === P3A14_TAIL_BEGIN (Slice 3A-14: Glitch IBillboard out-of-line dtor) ===
+namespace glitch {
+namespace scene {
+// Binary VA: 0x85a3e0 (D1) / 0x85a480 (D0, calls standard operator delete)
+IBillboard::~IBillboard() = default;
+} // namespace scene
+} // namespace glitch
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205DD08, _ZTVN6glitch5scene10IBillboardE, 8); // [ZTV_PRIMARY] 0x205dd08
+// === P3A14_TAIL_END ===

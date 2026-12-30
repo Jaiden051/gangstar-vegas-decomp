@@ -897,3 +897,18 @@ G4_BIND_VTABLE(off_206F0E8, _ZTVN6glitch9streaming6detail11CU32IdCodecE, 8); // 
 G4_BIND_VTABLE(off_206F3F8, _ZTVN6glitch9streaming9lod_cache23CStreamingStateCallbackE, 8); // [ZTV] 0x206f3f8
 // Bound 20 in-TU GlobalSymbols off_XXXX aliases
 // === P3A_VTABLE_BIND_END ===
+
+// === P3A14_TAIL_BEGIN (Slice 3A-14: Glitch streaming out-of-line dtors) ===
+namespace glitch {
+namespace streaming {
+// Binary VAs: IStreamingManager 0x8ad670/0x8ae900, IFrameSwappable 0x8ad650/0x8ae930, ICameraSettable 0x8ad690/0x8ae8d0
+IStreamingManager::~IStreamingManager() = default;
+IFrameSwappable::~IFrameSwappable() = default;
+ICameraSettable::~ICameraSettable() = default;
+} // namespace streaming
+} // namespace glitch
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_20624E8, _ZTVN6glitch9streaming17IStreamingManagerE, 8); // [ZTV_PRIMARY] 0x20624e8
+G4_BIND_VTABLE(off_2062530, _ZTVN6glitch9streaming15IFrameSwappableE, 8); // [ZTV_PRIMARY] 0x2062530
+G4_BIND_VTABLE(off_2062548, _ZTVN6glitch9streaming15ICameraSettableE, 8); // [ZTV_PRIMARY] 0x2062548
+// === P3A14_TAIL_END ===

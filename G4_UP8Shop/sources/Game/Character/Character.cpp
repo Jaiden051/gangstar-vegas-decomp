@@ -1106,3 +1106,48 @@ G4_BIND_VTABLE(off_206787C, _ZTV9Character, 764); // [ZTV] 0x206787c
 G4_BIND_VTABLE(off_206788C, _ZTV9Character, 780); // [ZTV] 0x206788c
 // Bound 3 in-TU GlobalSymbols off_XXXX aliases
 // === P3A_VTABLE_BIND_END ===
+
+// === P3A14_TAIL_BEGIN (Slice 3A-14: CharacterAnimEventUserData 0x2067ab0) ===
+#include "Game/Rendering/SceneUserDataAndGameplayMisc.h"
+
+// 124-byte refcounted CharacterAnimator animation-event user-data sub-object
+// (TU17, off_2067AB0 [4 slots], C++ base: glitch::IUserData [off_2048990], sizeof == 0x7c [124 B], align == 4).
+class CharacterAnimEventUserData : public glitch::IUserData {
+public:
+    ~CharacterAnimEventUserData() override; // [0] +0x00 D1 (0xa14f50), [1] +0x04 D0 (0xa15000)
+    void grab() override;                   // [2] +0x08 (0x542530)
+    void drop() override;                   // [3] +0x0c (0x542670)
+
+    int32_t  m_refCount;        // +0x04
+    void    *m_ownerHandle;     // +0x08
+    uint32_t m_animSlots[8][3]; // +0x0c..+0x6b (8x 12-B G4VehicleTimer12)
+    uint32_t m_tail6C[4];       // +0x6c..+0x7b (init 0, 0, 0, -1 in sub_9A1500)
+};
+static_assert(sizeof(CharacterAnimEventUserData) == 0x7c && alignof(CharacterAnimEventUserData) == 4, "CharacterAnimEventUserData layout mismatch");
+// Binary VA: 0xa14f50 (D1) / 0xa15000 (D0, standard operator delete); ~IUserData() chains automatically
+CharacterAnimEventUserData::~CharacterAnimEventUserData()
+{
+    for (int i = 7; i >= 0; --i)
+        sub_4EE520(m_animSlots[i]);
+    if (m_ownerHandle != nullptr)
+    {
+        sub_5459F0(
+            static_cast<int>(reinterpret_cast<uintptr_t>(&m_ownerHandle)),      // G4_PTR32
+            static_cast<int>(reinterpret_cast<uintptr_t>(m_ownerHandle)) + 28); // G4_PTR32
+    }
+    m_ownerHandle = nullptr;
+}
+// Binary VA: 0x542530 (void; atomic inc refCount)
+void CharacterAnimEventUserData::grab()
+{
+    sub_542530(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+}
+// Binary VA: 0x542670 (void; atomic dec refCount, vcall[1] D0 on 1->0)
+void CharacterAnimEventUserData::drop()
+{
+    sub_542670(reinterpret_cast<volatile int32_t *>(this));
+}
+
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2067AB0, _ZTV26CharacterAnimEventUserData, 8); // [ZTV_PRIMARY] 0x2067ab0
+// === P3A14_TAIL_END ===

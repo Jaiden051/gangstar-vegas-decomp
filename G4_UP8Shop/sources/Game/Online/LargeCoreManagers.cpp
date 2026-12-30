@@ -348,3 +348,55 @@ G4_BIND_VTABLE(off_205A3B0, _ZTV7MenuMgr, 8); // [ZTV] 0x205a3b0
 G4_BIND_VTABLE(off_20692B0, _ZTV9MenuDebug, 8); // [ZTV] 0x20692b0
 // Bound 4 in-TU GlobalSymbols off_XXXX aliases
 // === P3A_VTABLE_BIND_END ===
+
+// === P3A14_TAIL_BEGIN (Slice 3A-14: StoryManager sub-objects 0x204df08 & 0x204df20) ===
+#include "Game/Entity/TriggerZone.h"
+extern "C" void g4r_6778d0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
+
+// 144-byte StoryManager::m_subObj34 polymorphic sub-object (TU05, off_204DF08 [4 slots],
+// C++ base: menu::menuEventMgr::MenuEventHandler [NO virtual dtor -> D1/D0 at slots 2/3], sizeof == 144, align == 4).
+class StoryManagerMenuEventSubObj : public menu::menuEventMgr::MenuEventHandler {
+public:
+    void OnMenuEvent(int32_t eventId, int32_t param) override; // [0] +0x00 (0x6778d0 -> g4r_6778d0)
+    // [1] +0x04 inherited MenuEventHandler::WillHandleDialogClose() (0x653120 -> false)
+    virtual ~StoryManagerMenuEventSubObj();                    // [2] +0x08 D1 (0x6788a0), [3] +0x0c D0 (0x6788e0)
+
+    uint8_t     m_data04[0x70]; // +0x04..+0x73
+    G4RbTreeRaw m_map74;        // +0x74..+0x8b (24 B, erased in D1/D0)
+    int32_t     m_field8C;      // +0x8c (-1) -> sizeof == 0x90 (144 B)
+};
+static_assert(sizeof(StoryManagerMenuEventSubObj) == 0x90 && alignof(StoryManagerMenuEventSubObj) == 4, "StoryManagerMenuEventSubObj layout mismatch");
+// Binary VA: 0x6778d0 -> g4r_6778d0(this, eventId, param) [void; exact x86 stack args]
+void StoryManagerMenuEventSubObj::OnMenuEvent(int32_t eventId, int32_t param)
+{
+    g4r_6778d0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), eventId, param); // G4_PTR32
+}
+// Binary VA: 0x6788a0 (D1) / 0x6788e0 (D0, standard operator delete)
+StoryManagerMenuEventSubObj::~StoryManagerMenuEventSubObj()
+{
+    sub_6788A0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+}
+
+// 52-byte StoryManager::m_subObj38 polymorphic sub-object (TU05, off_204DF20 [2 slots: D1/D0], sizeof == 52, align == 4).
+class StoryManagerSubObj38 {
+public:
+    virtual ~StoryManagerSubObj38(); // [0] +0x00 D1 (0x674da0), [1] +0x04 D0 (0x674ea0)
+
+    void       *m_handle04;    // +0x04
+    void       *m_handle08;    // +0x08
+    uint32_t    m_words0C[4];  // +0x0c..+0x1b
+    G4VectorRaw m_handles1C;   // +0x1c..+0x27
+    uint32_t    m_words28[2];  // +0x28..+0x2f
+    uint8_t     m_flag30;      // +0x30 (+3 pad -> sizeof == 0x34 [52 B])
+};
+static_assert(sizeof(StoryManagerSubObj38) == 0x34 && alignof(StoryManagerSubObj38) == 4, "StoryManagerSubObj38 layout mismatch");
+// Binary VA: 0x674da0 (D1) / 0x674ea0 (D0, standard operator delete)
+StoryManagerSubObj38::~StoryManagerSubObj38()
+{
+    sub_674DA0(reinterpret_cast<uint32_t *>(this));
+}
+
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_204DF08, _ZTV27StoryManagerMenuEventSubObj, 8); // [ZTV_PRIMARY] 0x204df08
+G4_BIND_VTABLE(off_204DF20, _ZTV20StoryManagerSubObj38, 8); // [ZTV_PRIMARY] 0x204df20
+// === P3A14_TAIL_END ===

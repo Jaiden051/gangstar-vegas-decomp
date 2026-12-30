@@ -968,3 +968,24 @@ G4_BIND_VTABLE(off_205E7E8, _ZTV7Vehicle, 872); // [ZTV] 0x205e7e8
 G4_BIND_VTABLE(off_205E7F4, _ZTV7Vehicle, 884); // [ZTV] 0x205e7f4
 // Bound 13 in-TU GlobalSymbols off_XXXX aliases
 // === P3A_VTABLE_BIND_END ===
+
+// === P3A14_TAIL_BEGIN (Slice 3A-14: G4VehicleTimer 0x2048920) ===
+// 12-byte polymorphic timer sub-object (TU01, off_2048920 [2 slots: D1/D0], sizeof == 12, align == 4).
+// Kept distinct from POD G4VehicleTimer12 so embedded Vehicle/Boat/Hovercraft members keep exact lifecycle.
+class G4VehicleTimer {
+public:
+    G4VehicleTimer() : m_word04(0), m_word08(0) {}
+    virtual ~G4VehicleTimer(); // [0] +0x00 D1 (0x4ee520), [1] +0x04 D0 (0x4ee560)
+
+    uint32_t m_word04; // +0x04
+    uint32_t m_word08; // +0x08
+};
+static_assert(sizeof(G4VehicleTimer) == 0x0c && alignof(G4VehicleTimer) == 4, "G4VehicleTimer layout mismatch");
+// Binary VA: 0x4ee520 (D1) / 0x4ee560 (D0, standard operator delete)
+G4VehicleTimer::~G4VehicleTimer()
+{
+    sub_4EE520(reinterpret_cast<uint32_t *>(this));
+}
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2048920, _ZTV14G4VehicleTimer, 8); // [ZTV_PRIMARY] 0x2048920
+// === P3A14_TAIL_END ===

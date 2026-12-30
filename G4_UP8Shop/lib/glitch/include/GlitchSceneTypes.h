@@ -1645,7 +1645,7 @@ public:
 class IBillboard {
 public:
     IBillboard() = default;
-    virtual ~IBillboard() = default;                                                   // [0..1]
+    virtual ~IBillboard();                                                             // [0..1] D1: 0x85a3e0, D0: 0x85a480 (3A-14)
     virtual void setSize(const G4GlitchDim2f &size) = 0;                               // [2]
     virtual const G4GlitchDim2f &getSize() const = 0;                                  // [3]
     virtual void setColor(const video::SColor &overallColor) = 0;                      // [4]
