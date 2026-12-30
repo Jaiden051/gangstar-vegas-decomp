@@ -291,9 +291,9 @@ int sub_7F3B50(int a1, char a2)
 // Function: sub_7F3B70  (binary VA: 0x7f3b70)
 // Original: sub_7F3B70
 // ----------------------------------------------------------------------------
-int sub_7F3B70(int a1)
+int sub_7F3B70(void *a1)
 {
-  reinterpret_cast<LevelUpButton *>(static_cast<uintptr_t>(a1))->LevelUpButton::OnHide(); // G4_PTR32
+  reinterpret_cast<LevelUpButton *>(a1)->LevelUpButton::OnHide();
   return 0;
 }
 
@@ -301,9 +301,9 @@ int sub_7F3B70(int a1)
 // Function: sub_7F3BF0  (binary VA: 0x7f3bf0)
 // Original: sub_7F3BF0
 // ----------------------------------------------------------------------------
-int sub_7F3BF0(int a1)
+int sub_7F3BF0(void *a1)
 {
-  reinterpret_cast<Lock *>(static_cast<uintptr_t>(a1))->Lock::Poke(); // G4_PTR32
+  reinterpret_cast<Lock *>(a1)->Lock::Poke();
   return 0;
 }
 
@@ -359,9 +359,9 @@ uint32_t * sub_7F3E70(uint32_t *a1)
 // Function: sub_7F3EA0  (binary VA: 0x7f3ea0)
 // Original: sub_7F3EA0
 // ----------------------------------------------------------------------------
-int sub_7F3EA0(int a1, int a2)
+int sub_7F3EA0(void *a1, int a2)
 {
-  reinterpret_cast<StepSlider *>(static_cast<uintptr_t>(a1))->StepSlider::OnProcessTouch(a2); // G4_PTR32
+  reinterpret_cast<StepSlider *>(a1)->StepSlider::OnProcessTouch(a2);
   return 0;
 }
 
@@ -369,9 +369,9 @@ int sub_7F3EA0(int a1, int a2)
 // Function: sub_7F3F10  (binary VA: 0x7f3f10)
 // Original: sub_7F3F10
 // ----------------------------------------------------------------------------
-int sub_7F3F10(int a1)
+int sub_7F3F10(void *a1)
 {
-  reinterpret_cast<ThrowButton *>(static_cast<uintptr_t>(a1))->ThrowButton::updateFont(); // G4_PTR32
+  reinterpret_cast<ThrowButton *>(a1)->ThrowButton::updateFont();
   return 0;
 }
 
@@ -379,9 +379,9 @@ int sub_7F3F10(int a1)
 // Function: sub_7F3F30  (binary VA: 0x7f3f30)
 // Original: sub_7F3F30
 // ----------------------------------------------------------------------------
-int sub_7F3F30(int a1)
+int sub_7F3F30(void *a1)
 {
-  reinterpret_cast<ThrowButton *>(static_cast<uintptr_t>(a1))->ThrowButton::OnShow(); // G4_PTR32
+  reinterpret_cast<ThrowButton *>(a1)->ThrowButton::OnShow();
   return 0;
 }
 
@@ -389,9 +389,9 @@ int sub_7F3F30(int a1)
 // Function: sub_7F3F50  (binary VA: 0x7f3f50)
 // Original: sub_7F3F50
 // ----------------------------------------------------------------------------
-int sub_7F3F50(int a1)
+int sub_7F3F50(void *a1)
 {
-  reinterpret_cast<WantedMeter *>(static_cast<uintptr_t>(a1))->WantedMeter::CheckShowOnHUDChange(); // G4_PTR32
+  reinterpret_cast<WantedMeter *>(a1)->WantedMeter::CheckShowOnHUDChange();
   return 0;
 }
 
@@ -813,18 +813,18 @@ void sub_7F4A50(uint32_t *a1, int a2)
 // Function: sub_7F4A90  (binary VA: 0x7f4a90)
 // Original: sub_7F4A90
 // ----------------------------------------------------------------------------
-void sub_7F4A90(int a1)
+void sub_7F4A90(void *a1)
 {
-  reinterpret_cast<SprintButton *>(static_cast<uintptr_t>(a1))->SprintButton::Press(); // G4_PTR32
+  reinterpret_cast<SprintButton *>(a1)->SprintButton::Press();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_7F4B40  (binary VA: 0x7f4b40)
 // Original: sub_7F4B40
 // ----------------------------------------------------------------------------
-void sub_7F4B40(int a1)
+void sub_7F4B40(void *a1)
 {
-  reinterpret_cast<SlideControl *>(static_cast<uintptr_t>(a1))->SlideControl::Press(); // G4_PTR32
+  reinterpret_cast<SlideControl *>(a1)->SlideControl::Press();
 }
 
 // ----------------------------------------------------------------------------
@@ -840,9 +840,9 @@ int sub_7F4C00(int a1)
 // Function: sub_7F4E50  (binary VA: 0x7f4e50)
 // Original: sub_7F4E50
 // ----------------------------------------------------------------------------
-int sub_7F4E50(int a1, unsigned int a2)
+int sub_7F4E50(void *a1, unsigned int a2)
 {
-  reinterpret_cast<WeaponSelector *>(static_cast<uintptr_t>(a1))->WeaponSelector::OnProcessTouch(static_cast<int>(a2)); // G4_PTR32
+  reinterpret_cast<WeaponSelector *>(a1)->WeaponSelector::OnProcessTouch(static_cast<int>(a2)); // G4_PTR32
   return static_cast<int>(a2);
 }
 
@@ -1573,9 +1573,9 @@ int sub_7F6420(int *a1, int a2)
 // Function: sub_7F6520  (binary VA: 0x7f6520)
 // Original: sub_7F6520
 // ----------------------------------------------------------------------------
-int sub_7F6520(int a1)
+int sub_7F6520(void *a1)
 {
-  reinterpret_cast<WantedMeter *>(static_cast<uintptr_t>(a1))->WantedMeter::update(0); // G4_PTR32
+  reinterpret_cast<WantedMeter *>(a1)->WantedMeter::update(0);
   return 0;
 }
 
@@ -1810,9 +1810,9 @@ int sub_7F7620(int a1)
 // Function: sub_7F7780  (binary VA: 0x7f7780)
 // Original: sub_7F7780
 // ----------------------------------------------------------------------------
-int sub_7F7780(int a1)
+int sub_7F7780(void *a1)
 {
-  reinterpret_cast<LevelUpButton *>(static_cast<uintptr_t>(a1))->LevelUpButton::OnShow(); // G4_PTR32
+  reinterpret_cast<LevelUpButton *>(a1)->LevelUpButton::OnShow();
   return 0;
 }
 
@@ -3418,9 +3418,9 @@ gameswf::Self * sub_7FA880(int a1, int a2)
 // Function: sub_7FAED0  (binary VA: 0x7faed0)
 // Original: sub_7FAED0
 // ----------------------------------------------------------------------------
-void sub_7FAED0(int a1)
+void sub_7FAED0(void *a1)
 {
-  reinterpret_cast<WeaponSelector *>(static_cast<uintptr_t>(a1))->WeaponSelector::update(0); // G4_PTR32
+  reinterpret_cast<WeaponSelector *>(a1)->WeaponSelector::update(0);
 }
 
 // ----------------------------------------------------------------------------
@@ -4583,9 +4583,9 @@ uint8_t * sub_7FDD30(uint32_t *a1)
 // Function: sub_7FDF00  (binary VA: 0x7fdf00)
 // Original: sub_7FDF00
 // ----------------------------------------------------------------------------
-int sub_7FDF00(int a1, char a2)
+int sub_7FDF00(void *a1, char a2)
 {
-  reinterpret_cast<Lock *>(static_cast<uintptr_t>(a1))->SetVisible(a2 != 0); // G4_PTR32
+  reinterpret_cast<Lock *>(a1)->SetVisible(a2 != 0);
   return 0;
 }
 
@@ -4603,11 +4603,11 @@ int sub_7FDFC0(int a1, int a2)
 // Function: sub_7FE060  (binary VA: 0x7fe060)
 // Original: sub_7FE060
 // ----------------------------------------------------------------------------
-int sub_7FE060(int a1, int a2)
+int sub_7FE060(void *a1, int a2)
 {
   float f = 0.0f;
   std::memcpy(&f, &a2, sizeof(f));
-  reinterpret_cast<Lock *>(static_cast<uintptr_t>(a1))->SetHealthPercent(f); // G4_PTR32
+  reinterpret_cast<Lock *>(a1)->SetHealthPercent(f);
   return 0;
 }
 
@@ -4615,11 +4615,11 @@ int sub_7FE060(int a1, int a2)
 // Function: sub_7FE0B0  (binary VA: 0x7fe0b0)
 // Original: sub_7FE0B0
 // ----------------------------------------------------------------------------
-int sub_7FE0B0(int a1, int a2)
+int sub_7FE0B0(void *a1, int a2)
 {
   float f = 0.0f;
   std::memcpy(&f, &a2, sizeof(f));
-  reinterpret_cast<Lock *>(static_cast<uintptr_t>(a1))->SetPrecision(f); // G4_PTR32
+  reinterpret_cast<Lock *>(a1)->SetPrecision(f);
   return 0;
 }
 
@@ -4627,13 +4627,13 @@ int sub_7FE0B0(int a1, int a2)
 // Function: sub_7FE100  (binary VA: 0x7fe100)
 // Original: sub_7FE100
 // ----------------------------------------------------------------------------
-int sub_7FE100(int a1, int a2, int a3)
+int sub_7FE100(void *a1, int a2, int a3)
 {
   float fx = 0.0f;
   float fy = 0.0f;
   std::memcpy(&fx, &a2, sizeof(fx));
   std::memcpy(&fy, &a3, sizeof(fy));
-  reinterpret_cast<Lock *>(static_cast<uintptr_t>(a1))->SetScale(fx, fy); // G4_PTR32
+  reinterpret_cast<Lock *>(a1)->SetScale(fx, fy);
   return 0;
 }
 
@@ -10169,9 +10169,9 @@ int sub_808F10()
 // Function: sub_8092B0  (binary VA: 0x8092b0)
 // Original: sub_8092B0
 // ----------------------------------------------------------------------------
-int sub_8092B0(int a1, unsigned int a2)
+int sub_8092B0(void *a1, unsigned int a2)
 {
-  reinterpret_cast<HudScreen *>(static_cast<uintptr_t>(a1))->HudScreen::OnProcessTouchRelease(static_cast<int>(a2)); // G4_PTR32
+  reinterpret_cast<HudScreen *>(a1)->HudScreen::OnProcessTouchRelease(static_cast<int>(a2)); // G4_PTR32
   return static_cast<int>(a2);
 }
 

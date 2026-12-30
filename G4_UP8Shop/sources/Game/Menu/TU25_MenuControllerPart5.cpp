@@ -574,10 +574,10 @@ int sub_BFB320(int a1)
 // Function: sub_BFB3A0  (binary VA: 0xbfb3a0)
 // Original: FollowCamera::getCharacter()
 // ----------------------------------------------------------------------------
-int sub_BFB3A0(int a1)
+int sub_BFB3A0(void *a1)
 {
   return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<const FollowCamera *>(static_cast<uintptr_t>(a1))->getTarget())); // G4_PTR32
+      reinterpret_cast<const FollowCamera *>(a1)->getTarget()));
 }
 
 // ----------------------------------------------------------------------------

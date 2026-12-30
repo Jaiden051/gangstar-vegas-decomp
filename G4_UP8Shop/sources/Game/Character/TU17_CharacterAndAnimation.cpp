@@ -669,10 +669,10 @@ uint32_t * sub_964D60(uint32_t *a1, uint32_t *a2)
 // Function: sub_964D80  (binary VA: 0x964d80)
 // Original: Camera::getPosition() const
 // ----------------------------------------------------------------------------
-int sub_964D80(int a1)
+int sub_964D80(void *a1)
 {
   return static_cast<int>(reinterpret_cast<uintptr_t>(
-      &reinterpret_cast<const Camera *>(static_cast<uintptr_t>(a1))->Camera::getPosition())); // G4_PTR32
+      &reinterpret_cast<const Camera *>(a1)->Camera::getPosition()));
 }
 
 // ----------------------------------------------------------------------------
@@ -5644,10 +5644,10 @@ LABEL_22:
 // Function: sub_96CBC0  (binary VA: 0x96cbc0)
 // Original: sub_96CBC0
 // ----------------------------------------------------------------------------
-int sub_96CBC0(int a1)
+int sub_96CBC0(void *a1)
 {
   return static_cast<int>(reinterpret_cast<uintptr_t>(
-      &reinterpret_cast<const CinematicCamera *>(static_cast<uintptr_t>(a1))->CinematicCamera::getPosition())); // G4_PTR32
+      &reinterpret_cast<const CinematicCamera *>(a1)->CinematicCamera::getPosition()));
 }
 
 // ----------------------------------------------------------------------------
@@ -50113,10 +50113,10 @@ int sub_A03B80()
 // Function: sub_A03B90  (binary VA: 0xa03b90)
 // Original: Camera::getCameraPreset() const
 // ----------------------------------------------------------------------------
-int sub_A03B90(int a1)
+int sub_A03B90(void *a1)
 {
   return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<const Camera *>(static_cast<uintptr_t>(a1))->Camera::getCameraPreset())); // G4_PTR32
+      reinterpret_cast<const Camera *>(a1)->Camera::getCameraPreset()));
 }
 
 // ----------------------------------------------------------------------------

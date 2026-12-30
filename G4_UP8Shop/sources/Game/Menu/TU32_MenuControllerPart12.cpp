@@ -236,10 +236,10 @@ int sub_C11040(int a1)
 // Function: sub_C11050  (binary VA: 0xc11050)
 // Original: LevelObject::getAttacker() const
 // ----------------------------------------------------------------------------
-int sub_C11050(int a1)
+int sub_C11050(void *a1)
 {
   return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<const LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::getAttacker())); // G4_PTR32
+      reinterpret_cast<const LevelObject *>(a1)->LevelObject::getAttacker()));
 }
 
 // ----------------------------------------------------------------------------
@@ -491,20 +491,20 @@ int sub_C115D0(uint32_t *a1, uint32_t *a2)
 // Function: sub_C11680  (binary VA: 0xc11680)
 // Original: LevelObject::GetRotation() const
 // ----------------------------------------------------------------------------
-int sub_C11680(int a1)
+int sub_C11680(void *a1)
 {
   return static_cast<int>(reinterpret_cast<uintptr_t>(
-      &reinterpret_cast<const LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::GetRotation())); // G4_PTR32
+      &reinterpret_cast<const LevelObject *>(a1)->LevelObject::GetRotation()));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_C11730  (binary VA: 0xc11730)
 // Original: LevelObject::getBoundingBox()
 // ----------------------------------------------------------------------------
-int sub_C11730(int a1)
+int sub_C11730(void *a1)
 {
   return static_cast<int>(reinterpret_cast<uintptr_t>(
-      &reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::getBoundingBox())); // G4_PTR32
+      &reinterpret_cast<LevelObject *>(a1)->LevelObject::getBoundingBox()));
 }
 
 // ----------------------------------------------------------------------------

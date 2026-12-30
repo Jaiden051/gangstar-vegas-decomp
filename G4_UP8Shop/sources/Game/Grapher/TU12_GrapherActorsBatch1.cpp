@@ -171,10 +171,10 @@ int sub_81E660()
 // Function: sub_81E920  (binary VA: 0x81e920)
 // Original: AnalogStick::GetTargetName() const
 // ----------------------------------------------------------------------------
-int sub_81E920(int a1)
+int sub_81E920(void *a1)
 {
   return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<const AnalogStick *>(static_cast<uintptr_t>(a1))->AnalogStick::GetTargetName())); // G4_PTR32
+      reinterpret_cast<const AnalogStick *>(a1)->AnalogStick::GetTargetName()));
 }
 
 // ----------------------------------------------------------------------------
@@ -1765,9 +1765,9 @@ LABEL_9:
 // Function: sub_8221D0  (binary VA: 0x8221d0)
 // Original: sub_8221D0
 // ----------------------------------------------------------------------------
-void sub_8221D0(int a1)
+void sub_8221D0(void *a1)
 {
-  reinterpret_cast<RepairKit *>(static_cast<uintptr_t>(a1))->RepairKit::OnProcessTouchRelease(0); // G4_PTR32
+  reinterpret_cast<RepairKit *>(a1)->RepairKit::OnProcessTouchRelease(0);
 }
 
 // ----------------------------------------------------------------------------
@@ -5516,9 +5516,9 @@ int (**sub_82C6E0(uint32_t *a1, int a2, char *a3))(int)
 // Function: sub_82C750  (binary VA: 0x82c750)
 // Original: sub_82C750
 // ----------------------------------------------------------------------------
-int sub_82C750(uint32_t *a1, int a2, char *a3)
+int sub_82C750(uint32_t *a1, void *a2, char *a3)
 {
-  new (a1) FollowersHUD(reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)), a3); // G4_PTR32
+  new (a1) FollowersHUD(reinterpret_cast<GraphicHUD *>(a2), a3);
   return 0;
 }
 
@@ -5964,9 +5964,9 @@ int sub_82D5F0(uint32_t *a1)
 // Function: sub_82D640  (binary VA: 0x82d640)
 // Original: sub_82D640
 // ----------------------------------------------------------------------------
-int sub_82D640(int a1, char *a2)
+int sub_82D640(void *a1, char *a2)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) DirectionIndicator::TargetInfo(a2); // G4_PTR32
+  new (reinterpret_cast<void *>(a1)) DirectionIndicator::TargetInfo(a2);
   return 0;
 }
 
@@ -6699,10 +6699,10 @@ void sub_82F740(int a1, int a2, int a3, int a4)
 // Function: sub_82F810  (binary VA: 0x82f810)
 // Original: sub_82F810
 // ----------------------------------------------------------------------------
-int sub_82F810(int *a1, int a2)
+int sub_82F810(int *a1, void *a2)
 {
   reinterpret_cast<DirectionIndicator *>(a1)->DirectionIndicator::FreeTarget(
-      reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2))); // G4_PTR32
+      reinterpret_cast<LevelObject *>(a2));
   return 0;
 }
 

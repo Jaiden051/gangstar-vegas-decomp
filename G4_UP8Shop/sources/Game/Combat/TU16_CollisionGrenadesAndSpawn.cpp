@@ -518,10 +518,10 @@ void nullsub_346()
 // Function: sub_8DB670  (binary VA: 0x8db670)
 // Original: sub_8DB670
 // ----------------------------------------------------------------------------
-int sub_8DB670(int a1)
+int sub_8DB670(void *a1)
 {
   return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<GameObject *>(static_cast<uintptr_t>(a1))->GameObject::getSkinMesh())); // G4_PTR32
+      reinterpret_cast<GameObject *>(a1)->GameObject::getSkinMesh()));
 }
 
 // ----------------------------------------------------------------------------
@@ -754,10 +754,10 @@ uint32_t * sub_8DBA20(uint32_t *a1, uint32_t *a2)
 // Function: sub_8DBA50  (binary VA: 0x8dba50)
 // Original: sub_8DBA50
 // ----------------------------------------------------------------------------
-int sub_8DBA50(int a1)
+int sub_8DBA50(void *a1)
 {
   return static_cast<int>(reinterpret_cast<uintptr_t>(
-      &reinterpret_cast<const RioTransformation *>(static_cast<uintptr_t>(a1))->RioTransformation::GetRotation())); // G4_PTR32
+      &reinterpret_cast<const RioTransformation *>(a1)->RioTransformation::GetRotation()));
 }
 
 // ----------------------------------------------------------------------------
@@ -2283,10 +2283,10 @@ int sub_8DDA30(const void *a1)
 // Function: sub_8DDA70  (binary VA: 0x8dda70)
 // Original: sub_8DDA70
 // ----------------------------------------------------------------------------
-int sub_8DDA70(int a1)
+int sub_8DDA70(void *a1)
 {
   return static_cast<int>(reinterpret_cast<uintptr_t>(
-      &reinterpret_cast<GameObject *>(static_cast<uintptr_t>(a1))->GameObject::getBoundingBox())); // G4_PTR32
+      &reinterpret_cast<GameObject *>(a1)->GameObject::getBoundingBox()));
 }
 
 // ----------------------------------------------------------------------------

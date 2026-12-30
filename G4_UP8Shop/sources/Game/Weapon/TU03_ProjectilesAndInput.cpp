@@ -507,10 +507,10 @@ int sub_5A7C30(int a1, int a2)
 // Function: sub_5A7C60  (binary VA: 0x5a7c60)
 // Original: sub_5A7C60
 // ----------------------------------------------------------------------------
-int sub_5A7C60(int a1)
+int sub_5A7C60(void *a1)
 {
   return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<Weapon *>(static_cast<uintptr_t>(a1))->Weapon::GetSecondaryNodePointer())); // G4_PTR32
+      reinterpret_cast<Weapon *>(a1)->Weapon::GetSecondaryNodePointer()));
 }
 
 // ----------------------------------------------------------------------------
@@ -527,33 +527,33 @@ uint32_t * sub_5A7C80(int a1)
 // Function: sub_5A7CE0  (binary VA: 0x5a7ce0)
 // Original: GameObjectList::AddLo(LevelObject *, bool)
 // ----------------------------------------------------------------------------
-int sub_5A7CE0(int a1, int a2)
+int sub_5A7CE0(int a1, void *a2)
 {
   return static_cast<int>(reinterpret_cast<uintptr_t>(
       reinterpret_cast<GameObjectList *>(static_cast<uintptr_t>(a1))->GameObjectList::AddLo(
-          reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2)), false))); // G4_PTR32
+          reinterpret_cast<LevelObject *>(a2), false)));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5A7D30  (binary VA: 0x5a7d30)
 // Original: GameObjectList::RemoveLo(LevelObject *)
 // ----------------------------------------------------------------------------
-int sub_5A7D30(int a1, int a2)
+int sub_5A7D30(int a1, void *a2)
 {
   return static_cast<int>(reinterpret_cast<uintptr_t>(
       reinterpret_cast<GameObjectList *>(static_cast<uintptr_t>(a1))->GameObjectList::RemoveLo(
-          reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2))))); // G4_PTR32
+          reinterpret_cast<LevelObject *>(a2))));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5A7DB0  (binary VA: 0x5a7db0)
 // Original: GameObjectList::RemoveAndDestroy(GameObjectInterface *)
 // ----------------------------------------------------------------------------
-int sub_5A7DB0(int a1, int a2)
+int sub_5A7DB0(int a1, void *a2)
 {
   return static_cast<int>(reinterpret_cast<uintptr_t>(
       reinterpret_cast<GameObjectList *>(static_cast<uintptr_t>(a1))->GameObjectList::RemoveAndDestroy(
-          reinterpret_cast<GameObjectInterface *>(static_cast<uintptr_t>(a2))))); // G4_PTR32
+          reinterpret_cast<GameObjectInterface *>(a2))));
 }
 
 // ----------------------------------------------------------------------------
@@ -7279,12 +7279,12 @@ uint32_t * sub_5B3360(int a1, uint32_t *a2, int a3)
 // Function: sub_5B33A0  (binary VA: 0x5b33a0)
 // Original: GameObjectList::InsertAfterLo(LevelObject *, LevelObject *)
 // ----------------------------------------------------------------------------
-int sub_5B33A0(int a1, int a2, int a3)
+int sub_5B33A0(int a1, int a2, void *a3)
 {
   return static_cast<int>(reinterpret_cast<uintptr_t>(
       reinterpret_cast<GameObjectList *>(static_cast<uintptr_t>(a1))->InsertAfterLo(
           reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2)),
-          reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a3))))); // G4_PTR32
+          reinterpret_cast<LevelObject *>(a3))));
 }
 
 // ----------------------------------------------------------------------------
@@ -25778,10 +25778,10 @@ int sub_5E6330()
 // Function: sub_5E6340  (binary VA: 0x5e6340)
 // Original: LevelObject::GetName() const
 // ----------------------------------------------------------------------------
-int sub_5E6340(int a1)
+int sub_5E6340(void *a1)
 {
   return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<const LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::GetName())); // G4_PTR32
+      reinterpret_cast<const LevelObject *>(a1)->LevelObject::GetName()));
 }
 
 // ----------------------------------------------------------------------------
@@ -26127,10 +26127,10 @@ bool sub_5E66D0(int a1)
 // Function: sub_5E66F0  (binary VA: 0x5e66f0)
 // Original: sub_5E66F0
 // ----------------------------------------------------------------------------
-int sub_5E66F0(int a1)
+int sub_5E66F0(void *a1)
 {
   return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<const GameObject *>(static_cast<uintptr_t>(a1))->GameObject::GetPhysicsBody())); // G4_PTR32
+      reinterpret_cast<const GameObject *>(a1)->GameObject::GetPhysicsBody()));
 }
 
 // ----------------------------------------------------------------------------
@@ -26346,10 +26346,10 @@ uint32_t * sub_5E68F0(uint32_t *a1, uint32_t *a2)
 // Function: sub_5E6910  (binary VA: 0x5e6910)
 // Original: SoundEmitter::GetRotation() const
 // ----------------------------------------------------------------------------
-int sub_5E6910(int a1)
+int sub_5E6910(void *a1)
 {
   return static_cast<int>(reinterpret_cast<uintptr_t>(
-      &reinterpret_cast<const SoundEmitter *>(static_cast<uintptr_t>(a1))->SoundEmitter::GetRotation())); // G4_PTR32
+      &reinterpret_cast<const SoundEmitter *>(a1)->SoundEmitter::GetRotation()));
 }
 
 // ----------------------------------------------------------------------------
@@ -26413,20 +26413,20 @@ int sub_5E6980(int a1)
 // Function: sub_5E6990  (binary VA: 0x5e6990)
 // Original: SoundEmitter::GetSoundName() const
 // ----------------------------------------------------------------------------
-int sub_5E6990(int a1)
+int sub_5E6990(void *a1)
 {
   return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<const SoundEmitter *>(static_cast<uintptr_t>(a1))->SoundEmitter::GetSoundName())); // G4_PTR32
+      reinterpret_cast<const SoundEmitter *>(a1)->SoundEmitter::GetSoundName()));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E69A0  (binary VA: 0x5e69a0)
 // Original: SoundEmitter::GetSoundLabel() const
 // ----------------------------------------------------------------------------
-int sub_5E69A0(int a1)
+int sub_5E69A0(void *a1)
 {
   return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<const SoundEmitter *>(static_cast<uintptr_t>(a1))->SoundEmitter::GetSoundLabel())); // G4_PTR32
+      reinterpret_cast<const SoundEmitter *>(a1)->SoundEmitter::GetSoundLabel()));
 }
 
 // ----------------------------------------------------------------------------

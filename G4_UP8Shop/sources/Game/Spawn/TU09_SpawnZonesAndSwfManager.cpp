@@ -327,9 +327,9 @@ void nullsub_194()
 // Function: sub_714BA0  (binary VA: 0x714ba0)
 // Original: sub_714BA0
 // ----------------------------------------------------------------------------
-bool sub_714BA0(int a1)
+bool sub_714BA0(void *a1)
 {
-  return reinterpret_cast<const Collectible *>(static_cast<uintptr_t>(a1))->Collectible::IsValid(); // G4_PTR32
+  return reinterpret_cast<const Collectible *>(a1)->Collectible::IsValid();
 }
 
 // ----------------------------------------------------------------------------
@@ -402,19 +402,19 @@ void nullsub_196()
 // Function: sub_714DA0  (binary VA: 0x714da0)
 // Original: sub_714DA0
 // ----------------------------------------------------------------------------
-bool sub_714DA0(int a1)
+bool sub_714DA0(void *a1)
 {
-  return reinterpret_cast<const ItemDrop *>(static_cast<uintptr_t>(a1))->ItemDrop::IsValid(); // G4_PTR32
+  return reinterpret_cast<const ItemDrop *>(a1)->ItemDrop::IsValid();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_714DD0  (binary VA: 0x714dd0)
 // Original: sub_714DD0
 // ----------------------------------------------------------------------------
-int sub_714DD0(int a1)
+int sub_714DD0(void *a1)
 {
   return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<const ItemDrop *>(static_cast<uintptr_t>(a1))->ItemDrop::GetCollectedVisualFilename())); // G4_PTR32
+      reinterpret_cast<const ItemDrop *>(a1)->ItemDrop::GetCollectedVisualFilename()));
 }
 
 // ----------------------------------------------------------------------------
@@ -486,9 +486,9 @@ void nullsub_200()
 // Function: sub_714EE0  (binary VA: 0x714ee0)
 // Original: sub_714EE0
 // ----------------------------------------------------------------------------
-int sub_714EE0(int a1)
+int sub_714EE0(void *a1)
 {
-  return reinterpret_cast<const LocationZone *>(static_cast<uintptr_t>(a1))->GetMapIdx(); // G4_PTR32
+  return reinterpret_cast<const LocationZone *>(a1)->GetMapIdx();
 }
 
 // ----------------------------------------------------------------------------
@@ -513,18 +513,18 @@ int sub_714F00()
 // Function: sub_714F10  (binary VA: 0x714f10)
 // Original: sub_714F10
 // ----------------------------------------------------------------------------
-int sub_714F10(int a1)
+int sub_714F10(void *a1)
 {
-  return reinterpret_cast<const MissionZone *>(static_cast<uintptr_t>(a1))->GetMapIdx(); // G4_PTR32
+  return reinterpret_cast<const MissionZone *>(a1)->GetMapIdx();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_714F20  (binary VA: 0x714f20)
 // Original: sub_714F20
 // ----------------------------------------------------------------------------
-int sub_714F20(int a1)
+int sub_714F20(void *a1)
 {
-  return reinterpret_cast<const MissionZone *>(static_cast<uintptr_t>(a1))->IsSubMapId() ? 1 : 0; // G4_PTR32
+  return reinterpret_cast<const MissionZone *>(a1)->IsSubMapId() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -540,9 +540,9 @@ void nullsub_201()
 // Function: sub_714F70  (binary VA: 0x714f70)
 // Original: sub_714F70
 // ----------------------------------------------------------------------------
-int sub_714F70(int a1)
+int sub_714F70(void *a1)
 {
-  return reinterpret_cast<const RealEstateZone *>(static_cast<uintptr_t>(a1))->GetMapIdx(); // G4_PTR32
+  return reinterpret_cast<const RealEstateZone *>(a1)->GetMapIdx();
 }
 
 // ----------------------------------------------------------------------------
@@ -576,9 +576,9 @@ void nullsub_204()
 // Function: sub_714FB0  (binary VA: 0x714fb0)
 // Original: sub_714FB0
 // ----------------------------------------------------------------------------
-int sub_714FB0(int a1)
+int sub_714FB0(void *a1)
 {
-  reinterpret_cast<TriggerZone *>(static_cast<uintptr_t>(a1))->TriggerZone::grabSceneNode(false); // G4_PTR32
+  reinterpret_cast<TriggerZone *>(a1)->TriggerZone::grabSceneNode(false);
   return 0;
 }
 
@@ -615,9 +615,9 @@ int sub_715080(int *a1)
 // Function: sub_715110  (binary VA: 0x715110)
 // Original: sub_715110
 // ----------------------------------------------------------------------------
-uint16_t * sub_715110(int a1)
+uint16_t * sub_715110(void *a1)
 {
-  reinterpret_cast<ShopSpawnPoint *>(static_cast<uintptr_t>(a1))->ShopSpawnPoint::DBG_Draw(); // G4_PTR32
+  reinterpret_cast<ShopSpawnPoint *>(a1)->ShopSpawnPoint::DBG_Draw();
   return nullptr;
 }
 
@@ -625,9 +625,9 @@ uint16_t * sub_715110(int a1)
 // Function: sub_715170  (binary VA: 0x715170)
 // Original: sub_715170
 // ----------------------------------------------------------------------------
-uint16_t * sub_715170(int a1)
+uint16_t * sub_715170(void *a1)
 {
-  reinterpret_cast<RoadBlockSpawnPoint *>(static_cast<uintptr_t>(a1))->RoadBlockSpawnPoint::DBG_Draw(); // G4_PTR32
+  reinterpret_cast<RoadBlockSpawnPoint *>(a1)->RoadBlockSpawnPoint::DBG_Draw();
   return nullptr;
 }
 
@@ -635,9 +635,9 @@ uint16_t * sub_715170(int a1)
 // Function: sub_7151D0  (binary VA: 0x7151d0)
 // Original: sub_7151D0
 // ----------------------------------------------------------------------------
-uint16_t * sub_7151D0(int a1)
+uint16_t * sub_7151D0(void *a1)
 {
-  reinterpret_cast<ParkedSpawnPoint *>(static_cast<uintptr_t>(a1))->ParkedSpawnPoint::DBG_Draw(); // G4_PTR32
+  reinterpret_cast<ParkedSpawnPoint *>(a1)->ParkedSpawnPoint::DBG_Draw();
   return nullptr;
 }
 
@@ -2172,9 +2172,9 @@ void sub_716B10(int a1, uint32_t *a2)
 // Function: sub_716CC0  (binary VA: 0x716cc0)
 // Original: sub_716CC0
 // ----------------------------------------------------------------------------
-int sub_716CC0(int a1)
+int sub_716CC0(void *a1)
 {
-  reinterpret_cast<Transformation *>(static_cast<uintptr_t>(a1))->Transformation::DeclareProperties(); // G4_PTR32
+  reinterpret_cast<Transformation *>(a1)->Transformation::DeclareProperties();
   return 0;
 }
 
@@ -2623,9 +2623,9 @@ void sub_717770(uint32_t *a1)
 // Function: sub_717830  (binary VA: 0x717830)
 // Original: sub_717830
 // ----------------------------------------------------------------------------
-uint16_t * sub_717830(int a1)
+uint16_t * sub_717830(void *a1)
 {
-  reinterpret_cast<SpawnZone *>(static_cast<uintptr_t>(a1))->SpawnZone::DBG_Draw(); // G4_PTR32
+  reinterpret_cast<SpawnZone *>(a1)->SpawnZone::DBG_Draw();
   return nullptr;
 }
 
@@ -3946,9 +3946,9 @@ int sub_71BCD0(int a1, float *a2)
 // Function: sub_71BE70  (binary VA: 0x71be70)
 // Original: sub_71BE70
 // ----------------------------------------------------------------------------
-int * sub_71BE70(int a1)
+int * sub_71BE70(void *a1)
 {
-  reinterpret_cast<SpawnZone *>(static_cast<uintptr_t>(a1))->SpawnZone::PostLoad(); // G4_PTR32
+  reinterpret_cast<SpawnZone *>(a1)->SpawnZone::PostLoad();
   return nullptr;
 }
 
@@ -3956,9 +3956,9 @@ int * sub_71BE70(int a1)
 // Function: sub_71BF80  (binary VA: 0x71bf80)
 // Original: sub_71BF80
 // ----------------------------------------------------------------------------
-int sub_71BF80(int a1)
+int sub_71BF80(void *a1)
 {
-  reinterpret_cast<ShopSpawnPoint *>(static_cast<uintptr_t>(a1))->ShopSpawnPoint::DeclareProperties(); // G4_PTR32
+  reinterpret_cast<ShopSpawnPoint *>(a1)->ShopSpawnPoint::DeclareProperties();
   return 0;
 }
 
@@ -4355,9 +4355,9 @@ void sub_71D100(char *a1)
 // Function: sub_71D210  (binary VA: 0x71d210)
 // Original: Pickupable::DeclareProperties()
 // ----------------------------------------------------------------------------
-int sub_71D210(int a1)
+int sub_71D210(void *a1)
 {
-  reinterpret_cast<Pickupable *>(static_cast<uintptr_t>(a1))->Pickupable::DeclareProperties(); // G4_PTR32
+  reinterpret_cast<Pickupable *>(a1)->Pickupable::DeclareProperties();
   return 0;
 }
 
@@ -4365,9 +4365,9 @@ int sub_71D210(int a1)
 // Function: sub_71D370  (binary VA: 0x71d370)
 // Original: sub_71D370
 // ----------------------------------------------------------------------------
-int sub_71D370(int a1)
+int sub_71D370(void *a1)
 {
-  reinterpret_cast<RoadBlockSpawnPoint *>(static_cast<uintptr_t>(a1))->RoadBlockSpawnPoint::DeclareProperties(); // G4_PTR32
+  reinterpret_cast<RoadBlockSpawnPoint *>(a1)->RoadBlockSpawnPoint::DeclareProperties();
   return 0;
 }
 
@@ -4385,9 +4385,9 @@ int sub_71D6E0(int a1)
 // Function: sub_71D850  (binary VA: 0x71d850)
 // Original: RespawnPoint::DeclareProperties()
 // ----------------------------------------------------------------------------
-int sub_71D850(int a1)
+int sub_71D850(void *a1)
 {
-  reinterpret_cast<RespawnPoint *>(static_cast<uintptr_t>(a1))->RespawnPoint::DeclareProperties(); // G4_PTR32
+  reinterpret_cast<RespawnPoint *>(a1)->RespawnPoint::DeclareProperties();
   return 0;
 }
 
@@ -4395,9 +4395,9 @@ int sub_71D850(int a1)
 // Function: sub_71DAB0  (binary VA: 0x71dab0)
 // Original: sub_71DAB0
 // ----------------------------------------------------------------------------
-int sub_71DAB0(int a1)
+int sub_71DAB0(void *a1)
 {
-  reinterpret_cast<ItemDrop *>(static_cast<uintptr_t>(a1))->ItemDrop::DeclareProperties(); // G4_PTR32
+  reinterpret_cast<ItemDrop *>(a1)->ItemDrop::DeclareProperties();
   return 0;
 }
 
@@ -4405,9 +4405,9 @@ int sub_71DAB0(int a1)
 // Function: sub_71E170  (binary VA: 0x71e170)
 // Original: Collectible::DeclareProperties()
 // ----------------------------------------------------------------------------
-int sub_71E170(int a1)
+int sub_71E170(void *a1)
 {
-  reinterpret_cast<Collectible *>(static_cast<uintptr_t>(a1))->Collectible::DeclareProperties(); // G4_PTR32
+  reinterpret_cast<Collectible *>(a1)->Collectible::DeclareProperties();
   return 0;
 }
 
@@ -4415,9 +4415,9 @@ int sub_71E170(int a1)
 // Function: sub_71E450  (binary VA: 0x71e450)
 // Original: sub_71E450
 // ----------------------------------------------------------------------------
-int sub_71E450(int a1)
+int sub_71E450(void *a1)
 {
-  reinterpret_cast<SpawnPoint *>(static_cast<uintptr_t>(a1))->SpawnPoint::DeclareProperties(); // G4_PTR32
+  reinterpret_cast<SpawnPoint *>(a1)->SpawnPoint::DeclareProperties();
   return 0;
 }
 
@@ -4425,9 +4425,9 @@ int sub_71E450(int a1)
 // Function: sub_71E730  (binary VA: 0x71e730)
 // Original: sub_71E730
 // ----------------------------------------------------------------------------
-int sub_71E730(int a1)
+int sub_71E730(void *a1)
 {
-  reinterpret_cast<SpawnZone *>(static_cast<uintptr_t>(a1))->SpawnZone::DeclareProperties(); // G4_PTR32
+  reinterpret_cast<SpawnZone *>(a1)->SpawnZone::DeclareProperties();
   return 0;
 }
 
@@ -15244,9 +15244,9 @@ int sub_733F90(int *a1)
 // Function: sub_734000  (binary VA: 0x734000)
 // Original: sub_734000
 // ----------------------------------------------------------------------------
-int sub_734000(int a1)
+int sub_734000(void *a1)
 {
-  reinterpret_cast<TriggerZone *>(static_cast<uintptr_t>(a1))->TriggerZone::WarmUp(); // G4_PTR32
+  reinterpret_cast<TriggerZone *>(a1)->TriggerZone::WarmUp();
   return 0;
 }
 
@@ -20102,9 +20102,9 @@ int sub_73E410(int a1)
 // Function: sub_73EB80  (binary VA: 0x73eb80)
 // Original: sub_73EB80
 // ----------------------------------------------------------------------------
-int sub_73EB80(int a1)
+int sub_73EB80(void *a1)
 {
-  return reinterpret_cast<const TriggerZone *>(static_cast<uintptr_t>(a1))->TriggerZone::ShouldBeDisplayed() ? 1 : 0; // G4_PTR32
+  return reinterpret_cast<const TriggerZone *>(a1)->TriggerZone::ShouldBeDisplayed() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -34363,9 +34363,9 @@ int sub_765480(int a1, gameswf::Self **a2, unsigned int a3)
 // Function: sub_765990  (binary VA: 0x765990)
 // Original: sub_765990
 // ----------------------------------------------------------------------------
-int * sub_765990(int a1)
+int * sub_765990(void *a1)
 {
-  reinterpret_cast<ItemDrop *>(static_cast<uintptr_t>(a1))->ItemDrop::OnCollect(); // G4_PTR32
+  reinterpret_cast<ItemDrop *>(a1)->ItemDrop::OnCollect();
   return nullptr;
 }
 
@@ -37146,11 +37146,11 @@ LABEL_9:
 // Function: sub_76FB50  (binary VA: 0x76fb50)
 // Original: sub_76FB50
 // ----------------------------------------------------------------------------
-uint32_t * sub_76FB50(uint32_t *a1, int a2)
+uint32_t * sub_76FB50(uint32_t *a1, void *a2)
 {
   TriggerZone::PopulateSubMapIds(
       reinterpret_cast<G4ListRaw *>(a1),
-      reinterpret_cast<const TriggerZone *>(static_cast<uintptr_t>(a2))); // G4_PTR32
+      reinterpret_cast<const TriggerZone *>(a2));
   return a1;
 }
 
@@ -37158,9 +37158,9 @@ uint32_t * sub_76FB50(uint32_t *a1, int a2)
 // Function: sub_76FC50  (binary VA: 0x76fc50)
 // Original: sub_76FC50
 // ----------------------------------------------------------------------------
-int sub_76FC50(int a1)
+int sub_76FC50(void *a1)
 {
-  reinterpret_cast<MissionZone *>(static_cast<uintptr_t>(a1))->MissionZone::PostLoadProperties(); // G4_PTR32
+  reinterpret_cast<MissionZone *>(a1)->MissionZone::PostLoadProperties();
   return 0;
 }
 
@@ -39927,10 +39927,10 @@ uint32_t * sub_774190(uint32_t *a1, uint32_t *a2)
 // Function: sub_7741B0  (binary VA: 0x7741b0)
 // Original: Transformation::GetRotation() const
 // ----------------------------------------------------------------------------
-int sub_7741B0(int a1)
+int sub_7741B0(void *a1)
 {
   return static_cast<int>(reinterpret_cast<uintptr_t>(
-      &reinterpret_cast<const Transformation *>(static_cast<uintptr_t>(a1))->Transformation::GetRotation())); // G4_PTR32
+      &reinterpret_cast<const Transformation *>(a1)->Transformation::GetRotation()));
 }
 
 // ----------------------------------------------------------------------------
@@ -39946,10 +39946,10 @@ int * sub_7741C0()
 // Function: sub_7741E0  (binary VA: 0x7741e0)
 // Original: RespawnPoint::GetName() const
 // ----------------------------------------------------------------------------
-int sub_7741E0(int a1)
+int sub_7741E0(void *a1)
 {
   return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<const RespawnPoint *>(static_cast<uintptr_t>(a1))->RespawnPoint::GetName())); // G4_PTR32
+      reinterpret_cast<const RespawnPoint *>(a1)->RespawnPoint::GetName()));
 }
 
 // ----------------------------------------------------------------------------
