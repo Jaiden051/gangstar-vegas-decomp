@@ -443,7 +443,7 @@ Application::~Application() {
     g4_std::string::Destroy(self + 800);
 }
 bool Application::OnEvent(const void *e) {
-    return g4r_bab2b0(g4_ptr32(this), g4_ptr32(e)) != 0;
+    return static_cast<uint8_t>(g4r_bab2b0(g4_ptr32(this), g4_ptr32(e))) != 0;
 }
 int Application::Init(void *settings) {
     return sub_B6FDF0(reinterpret_cast<glf::App::Self *>(this), g4_ptr32(settings));

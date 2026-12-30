@@ -983,9 +983,9 @@ PhysicsHavokCharacterBody::~PhysicsHavokCharacterBody()
 // Binary VA: 0x68f170 [g4r]
 bool PhysicsHavokCharacterBody::Create(const PhysicsBodyCInfo &info)
 {
-    return g4r_68f170(
+    return static_cast<uint8_t>(g4r_68f170(
         reinterpret_cast<int32_t *>(this),
-        reinterpret_cast<float *>(const_cast<PhysicsBodyCInfo *>(&info))) != 0;
+        reinterpret_cast<float *>(const_cast<PhysicsBodyCInfo *>(&info)))) != 0;
 }
 
 // Binary VA: 0x685240

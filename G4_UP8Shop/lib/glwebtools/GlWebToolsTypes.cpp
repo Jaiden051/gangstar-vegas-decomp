@@ -212,8 +212,8 @@ UrlRequestCore::~UrlRequestCore() {
 }
 
 bool UrlRequestCore::CanDelete() const {
-    return UrlRequestCore::CanDelete(
-        reinterpret_cast<UrlRequestCore::Self *>(const_cast<UrlRequestCore *>(this))) != 0;
+    return static_cast<uint8_t>(UrlRequestCore::CanDelete(
+        reinterpret_cast<UrlRequestCore::Self *>(const_cast<UrlRequestCore *>(this)))) != 0;
 }
 
 int32_t UrlRequestCore::Grab() {
@@ -229,8 +229,8 @@ UrlConnectionCore::~UrlConnectionCore() {
 }
 
 bool UrlConnectionCore::CanDelete() const {
-    return UrlConnectionCore::CanDelete(
-        reinterpret_cast<UrlConnectionCore::Self *>(const_cast<UrlConnectionCore *>(this))) != 0;
+    return static_cast<uint8_t>(UrlConnectionCore::CanDelete(
+        reinterpret_cast<UrlConnectionCore::Self *>(const_cast<UrlConnectionCore *>(this)))) != 0;
 }
 
 int32_t UrlConnectionCore::Grab() {
@@ -246,8 +246,8 @@ GlWebToolsCore::~GlWebToolsCore() {
 }
 
 bool GlWebToolsCore::CanDelete() const {
-    return GlWebToolsCore::CanDelete(
-        reinterpret_cast<GlWebToolsCore::Self *>(const_cast<GlWebToolsCore *>(this))) != 0;
+    return static_cast<uint8_t>(GlWebToolsCore::CanDelete(
+        reinterpret_cast<GlWebToolsCore::Self *>(const_cast<GlWebToolsCore *>(this)))) != 0;
 }
 
 int32_t GlWebToolsCore::Grab() {

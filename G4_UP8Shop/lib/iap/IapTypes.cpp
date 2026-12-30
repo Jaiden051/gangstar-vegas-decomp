@@ -297,7 +297,7 @@ const char *AndroidBilling::RequestBuyProduct::vGetType() const { return Request
 // 20. iap::AndroidBilling::RequestConfirmProductV1
 AndroidBilling::RequestConfirmProductV1::~RequestConfirmProductV1() = default;
 bool AndroidBilling::RequestConfirmProductV1::vIsRunning() const { return RequestConfirmProductV1::IsRunning(reinterpret_cast<RequestConfirmProductV1::Self *>(const_cast<RequestConfirmProductV1 *>(this))); }
-bool AndroidBilling::RequestConfirmProductV1::vIsResultReady() const { return RequestConfirmProductV1::IsResultReady(reinterpret_cast<RequestConfirmProductV1::Self *>(const_cast<RequestConfirmProductV1 *>(this))) != 0; }
+bool AndroidBilling::RequestConfirmProductV1::vIsResultReady() const { return static_cast<uint8_t>(RequestConfirmProductV1::IsResultReady(reinterpret_cast<RequestConfirmProductV1::Self *>(const_cast<RequestConfirmProductV1 *>(this)))) != 0; }
 bool AndroidBilling::RequestConfirmProductV1::vIsCancelled() const { return RequestConfirmProductV1::IsCancelled(reinterpret_cast<RequestConfirmProductV1::Self *>(const_cast<RequestConfirmProductV1 *>(this))); }
 void AndroidBilling::RequestConfirmProductV1::vUpdate() { (void)RequestConfirmProductV1::Update(reinterpret_cast<RequestConfirmProductV1::Self *>(this)); }
 void AndroidBilling::RequestConfirmProductV1::vCancel() { (void)RequestConfirmProductV1::Cancel(reinterpret_cast<RequestConfirmProductV1::Self *>(this)); }
@@ -324,7 +324,7 @@ const char *AndroidBilling::RequestGetTransaction::vGetType() const { return Req
 // 23. iap::AndroidBilling::RequestLimitsValidation
 AndroidBilling::RequestLimitsValidation::~RequestLimitsValidation() = default;
 bool AndroidBilling::RequestLimitsValidation::vIsRunning() const { return RequestLimitsValidation::IsRunning(reinterpret_cast<RequestLimitsValidation::Self *>(const_cast<RequestLimitsValidation *>(this))); }
-bool AndroidBilling::RequestLimitsValidation::vIsResultReady() const { return RequestLimitsValidation::IsResultReady(reinterpret_cast<RequestLimitsValidation::Self *>(const_cast<RequestLimitsValidation *>(this))) != 0; }
+bool AndroidBilling::RequestLimitsValidation::vIsResultReady() const { return static_cast<uint8_t>(RequestLimitsValidation::IsResultReady(reinterpret_cast<RequestLimitsValidation::Self *>(const_cast<RequestLimitsValidation *>(this)))) != 0; }
 bool AndroidBilling::RequestLimitsValidation::vIsCancelled() const { return RequestLimitsValidation::IsCancelled(reinterpret_cast<RequestLimitsValidation::Self *>(const_cast<RequestLimitsValidation *>(this))); }
 void AndroidBilling::RequestLimitsValidation::vUpdate() { (void)RequestLimitsValidation::Update(reinterpret_cast<RequestLimitsValidation::Self *>(this)); }
 void AndroidBilling::RequestLimitsValidation::vCancel() { (void)RequestLimitsValidation::Cancel(); }
@@ -394,7 +394,7 @@ bool AndroidBilling::IsInitialized() const { return AndroidBilling::IsInitialize
 bool AndroidBilling::UpdateSettings(const glwebtools::CustomAttribute::Self &attr) { return g4r_1515e10(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(const_cast<glwebtools::CustomAttribute::Self *>(&attr))) != 0; }
 bool AndroidBilling::RunRequest(const char *a2, const char *a3, uint32_t a4, uint32_t &a5) { return AndroidBilling::RunRequest(reinterpret_cast<AndroidBilling::Self *>(this), a2, const_cast<char *>(a3), a4, &a5) != 0; }
 bool AndroidBilling::CancelRequest(uint32_t reqId) { return AndroidBilling::CancelRequest(reinterpret_cast<AndroidBilling::Self *>(this), reqId) != 0; }
-bool AndroidBilling::RespondToRequest(const char *resp) const { return AndroidBilling::RespondToRequest(0, reinterpret_cast<AndroidBilling::Self *>(const_cast<AndroidBilling *>(this)), resp) != 0; }
+bool AndroidBilling::RespondToRequest(const char *resp) const { return static_cast<uint8_t>(AndroidBilling::RespondToRequest(0, reinterpret_cast<AndroidBilling::Self *>(const_cast<AndroidBilling *>(this)), resp)) != 0; }
 bool AndroidBilling::IsRunning(uint32_t reqId) const { return AndroidBilling::IsRunning(reinterpret_cast<AndroidBilling::Self *>(const_cast<AndroidBilling *>(this)), reqId) != 0; }
 void AndroidBilling::Update() { AndroidBilling::Update(reinterpret_cast<glwebtools::GlWebToolsCore::Self **>(this)); }
 bool AndroidBilling::HasEvent() const { return AndroidBilling::HasEvent(reinterpret_cast<AndroidBilling::Self *>(const_cast<AndroidBilling *>(this))) != 0; }
