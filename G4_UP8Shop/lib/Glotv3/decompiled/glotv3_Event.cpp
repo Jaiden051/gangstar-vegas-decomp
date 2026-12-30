@@ -2462,43 +2462,33 @@ volatile int32_t * glotv3::Event::setRootKeysValues(glotv3::Event::Self *self)
   uint32_t *v6;
   volatile int32_t *result;
   volatile int32_t *v8;
-  typedef void *_g4_t_UTCAsSeconds;
-  typedef volatile int32_t *_g4_t_v10;
-  typedef void *_g4_t_v11[10];
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef void *_g4_t_v14[7];
-  typedef uint32_t *_g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (12u + sizeof(_g4_t_UTCAsSeconds)) > _g4_s0 ? (12u + sizeof(_g4_t_UTCAsSeconds)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v10)) > _g4_s1 ? (28u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v11)) > _g4_s2 ? (32u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (72u + sizeof(_g4_t_v12)) > _g4_s3 ? (72u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (76u + sizeof(_g4_t_v13)) > _g4_s4 ? (76u + sizeof(_g4_t_v13)) : _g4_s4,
-    _g4_s6 = (80u + sizeof(_g4_t_v14)) > _g4_s5 ? (80u + sizeof(_g4_t_v14)) : _g4_s5,
-    _g4_s7 = (108u + sizeof(_g4_t_v15)) > _g4_s6 ? (108u + sizeof(_g4_t_v15)) : _g4_s6,
-    _g4_s8 = (112u + sizeof(_g4_t_v16)) > _g4_s7 ? (112u + sizeof(_g4_t_v16)) : _g4_s7,
-    _g4_s9 = (116u + sizeof(_g4_t_v17)) > _g4_s8 ? (116u + sizeof(_g4_t_v17)) : _g4_s8,
-    _g4_s10 = (120u + sizeof(_g4_t_v18)) > _g4_s9 ? (120u + sizeof(_g4_t_v18)) : _g4_s9,
-    _g4_s11 = (124u + sizeof(_g4_t_v19)) > _g4_s10 ? (124u + sizeof(_g4_t_v19)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_UTCAsSeconds &UTCAsSeconds = *reinterpret_cast<_g4_t_UTCAsSeconds *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 32u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 72u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 76u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 80u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 108u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 112u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 116u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 120u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 124u);
+  void *UTCAsSeconds;
+  union {
+    alignas(4) uint8_t _g4_raw[52];
+    volatile int32_t *_m0;
+    struct { uint8_t _p[4]; void *_m[10]; } _s1;
+    struct { uint8_t _p[44]; int _m; } _s2;
+    struct { uint8_t _p[48]; int _m; } _s3;
+  } _g4_u0;
+  volatile int32_t *&v10 = _g4_u0._m0;
+  void *(&v11)[10] = _g4_u0._s1._m;
+  int &v12 = _g4_u0._s2._m;
+  int &v13 = _g4_u0._s3._m;
+  union {
+    alignas(16) uint8_t _g4_raw[48];
+    void *_m0[7];
+    struct { uint8_t _p[28]; uint32_t *_m; } _s1;
+    struct { uint8_t _p[32]; int _m; } _s2;
+    struct { uint8_t _p[36]; int _m; } _s3;
+    struct { uint8_t _p[40]; int _m; } _s4;
+    struct { uint8_t _p[44]; int _m; } _s5;
+  } _g4_u1;
+  void *(&v14)[7] = _g4_u1._m0;
+  uint32_t *&v15 = _g4_u1._s1._m;
+  int &v16 = _g4_u1._s2._m;
+  int &v17 = _g4_u1._s3._m;
+  int &v18 = _g4_u1._s4._m;
+  int &v19 = _g4_u1._s5._m;
 
   UTCAsSeconds = (void *)glotv3::Utils::GetUTCAsSeconds();
   v11[2] = (void *)(uintptr_t)3;

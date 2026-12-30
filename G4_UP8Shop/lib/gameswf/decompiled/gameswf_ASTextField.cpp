@@ -385,22 +385,16 @@ char * gameswf::ASTextField::getLineText(int a1)
   uint32_t *v2;
   int v3;
   char *result;
-  typedef uint8_t _g4_t_v5[8];
-  typedef gameswf::Self *_g4_t_v6;
-  typedef char _g4_t_v7;
-  typedef int *_g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v6)) > _g4_s1 ? (12u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (19u + sizeof(_g4_t_v7)) > _g4_s2 ? (19u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v8)) > _g4_s3 ? (40u + sizeof(_g4_t_v8)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 19u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 40u);
+  union {
+    alignas(16) uint8_t _g4_raw[20];
+    uint8_t _m0[8];
+    struct { uint8_t _p[12]; gameswf::Self *_m; } _s1;
+    struct { uint8_t _p[19]; char _m; } _s2;
+  } _g4_u0;
+  uint8_t (&v5)[8] = _g4_u0._m0;
+  gameswf::Self *&v6 = _g4_u0._s1._m;
+  char &v7 = _g4_u0._s2._m;
+  int *v8;
 
   v8 = &a1;
   v1 = a1;

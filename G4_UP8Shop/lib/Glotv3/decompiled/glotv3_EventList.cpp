@@ -1451,22 +1451,17 @@ int glotv3::EventList::reset(glotv3::EventList::Self *self)
 {
   void *UTCAsSeconds;
   uint32_t *v2;
-  typedef uint8_t *_g4_t_v4;
-  typedef void *_g4_t_v5[10];
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v5)) > _g4_s1 ? (16u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (56u + sizeof(_g4_t_v6)) > _g4_s2 ? (56u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (60u + sizeof(_g4_t_v7)) > _g4_s3 ? (60u + sizeof(_g4_t_v7)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 16u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 56u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 60u);
+  union {
+    alignas(4) uint8_t _g4_raw[52];
+    uint8_t *_m0;
+    struct { uint8_t _p[4]; void *_m[10]; } _s1;
+    struct { uint8_t _p[44]; int _m; } _s2;
+    struct { uint8_t _p[48]; int _m; } _s3;
+  } _g4_u0;
+  uint8_t *&v4 = _g4_u0._m0;
+  void *(&v5)[10] = _g4_u0._s1._m;
+  int &v6 = _g4_u0._s2._m;
+  int &v7 = _g4_u0._s3._m;
 
   UTCAsSeconds = (void *)glotv3::Utils::GetUTCAsSeconds();
   v5[2] = (void *)(uintptr_t)3;
