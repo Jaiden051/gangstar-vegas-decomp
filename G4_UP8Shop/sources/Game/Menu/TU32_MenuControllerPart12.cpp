@@ -4153,8 +4153,9 @@ LABEL_17:
 // Function: sub_C16F50  (binary VA: 0xc16f50)
 // Original: sub_C16F50
 // ----------------------------------------------------------------------------
-int sub_C16F50(int a1, int a2)
+int sub_C16F50(const void *a1_ptr, int a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v2;
   int result;
   int *v4;

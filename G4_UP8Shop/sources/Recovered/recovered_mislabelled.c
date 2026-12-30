@@ -183,7 +183,7 @@ extern char g4sym_735670[] __asm__("_Z10sub_735670Pj");
 extern char g4sym_76c650[] __asm__("_Z10sub_76C650i");
 extern char g4sym_76f2d0[] __asm__("_Z10sub_76F2D0PN3glf12TaskDirector4SelfE");
 extern char g4sym_76f420[] __asm__("_Z10sub_76F420PPv");
-extern char g4sym_77e4c0[] __asm__("_Z10sub_77E4C0i");
+extern char g4sym_77e4c0[] __asm__("_Z10sub_77E4C0Pv");
 extern char g4sym_789df0[] __asm__("_Z10sub_789DF0i");
 extern char g4sym_78ce20[] __asm__("_Z10sub_78CE20i");
 extern char g4sym_78dad0[] __asm__("_Z10sub_78DAD0i");

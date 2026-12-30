@@ -13478,8 +13478,9 @@ void sub_813890(const void *a1_raw, int a2, char a3)
 // Function: sub_814400  (binary VA: 0x814400)
 // Original: sub_814400
 // ----------------------------------------------------------------------------
-void sub_814400(int16_t a1, int a2, char a3)
+void sub_814400(const void *a1_ptr, int a2, char a3)
 {
+  int16_t a1 = (int16_t)(uintptr_t)a1_ptr;
   unsigned int v3;
   int v4;
   int v5;

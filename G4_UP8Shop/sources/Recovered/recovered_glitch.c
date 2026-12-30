@@ -402,7 +402,7 @@ extern char g4sym_e440b0[] __asm__("_ZN6glitch5video21IMultipleRenderTarget11SAt
 extern char g4sym_e446d0[] __asm__("_ZN6glitch5video21IMultipleRenderTarget11SAttachment8opAssignEPPViPKNS2_4SelfE");
 extern char g4sym_e465f0[] __asm__("_ZN6glitch5video15CTextureManager10addTextureEPiPcS3_ic");
 extern char g4sym_e47a00[] __asm__("_ZN6glitch5video8ITexture4bindEPNS1_4SelfEjj");
-extern char g4sym_e47d30[] __asm__("_Z10sub_E47D30Pvi");
+extern char g4sym_e47d30[] __asm__("_Z10sub_E47D30PvPKv");
 extern char g4sym_e4b900[] __asm__("_ZN6glitch5video17CMaterialRenderer7DestroyEPPPNS_4core6detail22SSharedStringHeapEntry5SData4SelfE");
 extern char g4sym_e4bab0[] __asm__("_ZN6glitch5video27CMaterialVertexAttributeMap7DestroyEPPNS1_4SelfE");
 extern char g4sym_e4bcc0[] __asm__("_ZN6glitch5video17CMaterialRenderer8allocateEPPViisPcPjtPiitS5_");

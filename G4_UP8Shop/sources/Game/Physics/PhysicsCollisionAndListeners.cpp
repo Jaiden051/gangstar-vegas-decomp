@@ -675,7 +675,7 @@ void PhysicsExplosion::VerifyLayout()
 PhysicsExplosion::~PhysicsExplosion()
 {
     sub_664630(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m_world)), // G4_PTR32
+        m_world,
         this);
 }
 
@@ -832,7 +832,7 @@ bool PhysicsRagdoll::Create(const PhysicsRagdollCInfo &info)
 {
     return sub_658600(
         this,
-        static_cast<int>(reinterpret_cast<uintptr_t>(&info))) != 0; // G4_PTR32
+        &info) != 0;
 }
 
 // Binary VA: 0x658b30

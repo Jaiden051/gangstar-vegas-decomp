@@ -332,11 +332,11 @@ void HudButtonMappingBase::registerButtonEvent(
         entry,
         btnId,
         flag,
-        static_cast<int>(reinterpret_cast<uintptr_t>(mcName)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(eventName)), // G4_PTR32
+        mcName,
+        eventName,
         0);
     sub_C22DD0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this) + listByteOffset), // G4_PTR32
+        reinterpret_cast<uint8_t *>(this) + listByteOffset,
         entry);
 }
 

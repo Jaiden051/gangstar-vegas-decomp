@@ -332,7 +332,7 @@ World::World()
     uint32_t *physicsWorld = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_6645E0()));
     sub_67A0E0(
         physicsWorld,
-        static_cast<unsigned int>(reinterpret_cast<uintptr_t>(static_cast<PhysicsBreakablePartListener *>(this)))); // G4_PTR32
+        static_cast<PhysicsBreakablePartListener *>(this));
 }
 
 // Binary VA: 0x5bee10 (D1) / 0x5bef00 (D0)

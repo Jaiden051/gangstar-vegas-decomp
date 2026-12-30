@@ -709,7 +709,7 @@ G4Mat4f PhysicsHavokRigidBody::getShapeTransform(uint32_t shapeKey) const
 {
     G4Mat4f out{};
     sub_68BBF0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&out)), // G4_PTR32
+        &out,
         this,
         static_cast<int>(shapeKey));
     return out;

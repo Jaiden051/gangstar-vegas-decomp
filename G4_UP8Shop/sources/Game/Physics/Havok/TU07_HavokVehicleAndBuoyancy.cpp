@@ -1539,8 +1539,9 @@ int sub_6BBB10(uint32_t *a1, int a2)
 // Function: sub_6BBB20  (binary VA: 0x6bbb20)
 // Original: sub_6BBB20
 // ----------------------------------------------------------------------------
-int sub_6BBB20(long double a1, uint32_t *a2, int a3)
+int sub_6BBB20(long double a1, uint32_t *a2, const void *a3_ptr)
 {
+  int a3 = (int)(uintptr_t)a3_ptr;
   int v3;
   int address;
   uint32_t *v6;

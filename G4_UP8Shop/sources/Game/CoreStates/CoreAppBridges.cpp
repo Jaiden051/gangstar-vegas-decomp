@@ -430,7 +430,7 @@ VFX::VFX()
     uint32_t *const words = reinterpret_cast<uint32_t *>(this);
     const uint32_t savedVptr = words[0];
 
-    sub_7AC2B0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_7AC2B0(this);
 
     words[0] = savedVptr;
 }

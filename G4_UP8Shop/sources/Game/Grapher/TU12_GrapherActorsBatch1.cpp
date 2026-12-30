@@ -1850,7 +1850,7 @@ void sub_822670(const void *a1_raw)
     v1 = nullptr;
     if ( byte_20D34C4 == 0 )
       v1 = (int *)(&dword_20D34C0);
-    sub_5B5CF0((unsigned int)(uintptr_t)(v1), 6);
+    sub_5B5CF0(v1, 6);
     return;
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v9[1]), "c1m03_shoptutorial", (int)(uintptr_t)(v9));
@@ -6710,9 +6710,9 @@ int sub_82F810(int *a1, void *a2)
 // Function: sub_82F8A0  (binary VA: 0x82f8a0)
 // Original: sub_82F8A0
 // ----------------------------------------------------------------------------
-uint32_t * sub_82F8A0(uint32_t *a1, int a2, char *a3)
+uint32_t * sub_82F8A0(uint32_t *a1, void *a2, char *a3)
 {
-  new (a1) DirectionIndicator(reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)), a3); // G4_PTR32
+  new (a1) DirectionIndicator(static_cast<GraphicHUD *>(a2), a3);
   return nullptr;
 }
 

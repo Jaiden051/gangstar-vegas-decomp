@@ -332,7 +332,7 @@ bool PhysicsBoatBody::Create(const PhysicsBodyCInfo &info)
 {
     return static_cast<uint8_t>(sub_683280(
         reinterpret_cast<uint32_t *>(this),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&info)))) != 0; // G4_PTR32
+        &info)) != 0;
 }
 
 // Binary VA: 0x68d170 [g4r]
@@ -613,7 +613,7 @@ bool PhysicsJetpackBody::Create(const PhysicsBodyCInfo &info)
 {
     return static_cast<uint8_t>(sub_67AE70(
         reinterpret_cast<uint32_t *>(this),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&info)))) != 0; // G4_PTR32
+        &info)) != 0;
 }
 
 // Binary VA: 0x65a110 [g4r]
@@ -1387,7 +1387,7 @@ bool PhysicsHavokCarBody::Create(const PhysicsBodyCInfo &info)
     return static_cast<uint8_t>(sub_6BBB20(
         0.0L,
         reinterpret_cast<uint32_t *>(this),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&info)))) != 0; // G4_PTR32
+        &info)) != 0;
 }
 
 // Binary VA: 0x6baa20
@@ -1943,7 +1943,7 @@ bool PhysicsHavokMotoBody::Create(const PhysicsBodyCInfo &info)
     return static_cast<uint8_t>(sub_693660(
         0.0L,
         reinterpret_cast<uint32_t *>(this),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&info)))) != 0; // G4_PTR32
+        &info)) != 0;
 }
 
 // Binary VA: 0x682730

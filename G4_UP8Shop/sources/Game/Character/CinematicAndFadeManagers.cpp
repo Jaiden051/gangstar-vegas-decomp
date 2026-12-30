@@ -246,7 +246,7 @@ CinematicManager::CinematicManager()
     , m_list100()
     , m_ref108(nullptr)
 {
-    sub_A6C280(GetEventManagerSingleton(), 13, static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_A6C280(GetEventManagerSingleton(), 13, this);
     dword_20C1800[0] = *reinterpret_cast<uint32_t *>(
         static_cast<uintptr_t>(dword_20D90F0) + 540u * dword_20BAD70 + 152u);
 }

@@ -120,8 +120,9 @@ uint32_t * sub_C22CF0(uint32_t *a1)
 // Function: sub_C22DD0  (binary VA: 0xc22dd0)
 // Original: sub_C22DD0
 // ----------------------------------------------------------------------------
-int sub_C22DD0(int a1, uint32_t *a2)
+int sub_C22DD0(const void *a1_ptr, uint32_t *a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v4;
 
   v4 = (uint32_t *)opNew(0x1Cu);

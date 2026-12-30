@@ -9326,8 +9326,9 @@ unsigned int sub_5B5CA0(unsigned int a1, int a2, int a3)
 // Function: sub_5B5CF0  (binary VA: 0x5b5cf0)
 // Original: sub_5B5CF0
 // ----------------------------------------------------------------------------
-unsigned int sub_5B5CF0(unsigned int a1, int a2)
+unsigned int sub_5B5CF0(const void *a1_ptr, int a2)
 {
+  unsigned int a1 = (unsigned int)(uintptr_t)a1_ptr;
   unsigned int result;
   int v3;
 
@@ -13338,8 +13339,10 @@ uint32_t * sub_5BC8F0(uint32_t *a1)
 // Function: sub_5BC910  (binary VA: 0x5bc910)
 // Original: sub_5BC910
 // ----------------------------------------------------------------------------
-uint32_t * sub_5BC910(uint32_t *a1, int a2, int a3, int a4, int a5, int a6)
+uint32_t * sub_5BC910(uint32_t *a1, int a2, int a3, const void *a4_ptr, const void *a5_ptr, int a6)
 {
+  int a4 = (int)(uintptr_t)a4_ptr;
+  int a5 = (int)(uintptr_t)a5_ptr;
   *a1 = a2;
   a1[1] = a3;
   a1[2] = a4;

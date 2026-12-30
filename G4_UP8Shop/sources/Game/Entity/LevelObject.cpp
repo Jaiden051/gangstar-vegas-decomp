@@ -273,7 +273,7 @@ void LevelObject::WarmUp()
 // [6] Binary VA: 0xc16f50 (kept intact in TU32)
 void LevelObject::Update(int32_t dt)
 {
-    sub_C16F50(static_cast<int>(reinterpret_cast<uintptr_t>(this)), dt); // G4_PTR32
+    sub_C16F50(this, dt);
 }
 
 // [7] Binary VA: 0x5e6220

@@ -42763,8 +42763,9 @@ LABEL_14:
 // Function: sub_A6C280  (binary VA: 0xa6c280)
 // Original: sub_A6C280
 // ----------------------------------------------------------------------------
-int sub_A6C280(int a1, int a2, int a3)
+int sub_A6C280(int a1, int a2, const void *a3_ptr)
 {
+  int a3 = (int)(uintptr_t)a3_ptr;
   uint32_t *v3;
 
   v3 = (uint32_t *)sub_4EB830(0x14u);

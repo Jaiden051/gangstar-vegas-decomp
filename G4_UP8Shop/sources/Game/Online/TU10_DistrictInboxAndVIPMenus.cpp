@@ -3271,10 +3271,9 @@ void sub_77E440(uint32_t *a1)
 // Symbol:    sub_77E4C0
 // Demangled: MenuMgr::~MenuMgr()
 // ============================================================================
-int (**sub_77E4C0(int a1))(int)
+int (**sub_77E4C0(void *a1))(int)
 {
-  auto *self = reinterpret_cast<MenuMgr *>(
-      static_cast<uintptr_t>(static_cast<uint32_t>(a1))); // G4_PTR32
+  auto *self = static_cast<MenuMgr *>(a1);
   self->MenuMgr::~MenuMgr();
   return reinterpret_cast<int (**)(int)>(*reinterpret_cast<uintptr_t *>(self));
 }
@@ -26182,8 +26181,9 @@ void sub_7AC130(int a1, unsigned int a2, int a3, char a4)
 // Function: sub_7AC2B0  (binary VA: 0x7ac2b0)
 // Original: sub_7AC2B0
 // ----------------------------------------------------------------------------
-int sub_7AC2B0(int a1)
+int sub_7AC2B0(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v1;
   int v2;
   unsigned int v3;
@@ -26360,7 +26360,7 @@ int sub_7AC760(int a1)
   int v2;
 
   v1 = sub_4EBBF0(0x14Cu, 1);
-  sub_7AC2B0(v1);
+  sub_7AC2B0((const void *)(uintptr_t)(v1));
   v2 = opNew(0xCu);
   if ( v2 != -8 )
     *(uint32_t *)(v2 + 8) = v1;
@@ -28950,7 +28950,7 @@ LABEL_9:
   s = *(char **)(v9 + 44);
 LABEL_10:
   v7 = sub_4EBBF0(0x14Cu, 1);
-  sub_7AC2B0(v7);
+  sub_7AC2B0((const void *)(uintptr_t)(v7));
   v53 = a1 + 152;
   v10 = opNew(0xCu);
   if ( v10 != -8 )

@@ -220,7 +220,7 @@ bool AchievementManager::Trophies::IsUnlockedOnLoading(int index, const StatCoun
 void AchievementManager::Trophies::Unlock(int index, bool showNotification)
 {
     sub_814400(
-        static_cast<int16_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         index,
         showNotification ? 1 : 0);
 }

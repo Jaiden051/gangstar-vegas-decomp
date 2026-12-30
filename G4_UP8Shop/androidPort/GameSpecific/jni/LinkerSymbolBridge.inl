@@ -724,7 +724,7 @@ __asm__(
   ".globl _Z10sub_529EE0z\n"
   ".type _Z10sub_529EE0z, %function\n"
   "_Z10sub_529EE0z:\n"
-  "  b _Z10sub_529EE0i\n"
+  "  b _Z10sub_529EE0Pv\n"
   ".thumb\n"
 );
 // sub_77E4C0(...) -> sub_77E4C0(int)
@@ -736,7 +736,7 @@ __asm__(
   ".globl _Z10sub_77E4C0z\n"
   ".type _Z10sub_77E4C0z, %function\n"
   "_Z10sub_77E4C0z:\n"
-  "  b _Z10sub_77E4C0i\n"
+  "  b _Z10sub_77E4C0Pv\n"
   ".thumb\n"
 );
 // sub_6467F0(...) -> sub_6467F0(int)
@@ -748,7 +748,7 @@ __asm__(
   ".globl _Z10sub_6467F0z\n"
   ".type _Z10sub_6467F0z, %function\n"
   "_Z10sub_6467F0z:\n"
-  "  b _Z10sub_6467F0i\n"
+  "  b _Z10sub_6467F0Pv\n"
   ".thumb\n"
 );
 // sub_5BEE10(...) -> sub_5BEE10(int)
@@ -928,7 +928,7 @@ __asm__(
   ".globl _Z10sub_542BE0z\n"
   ".type _Z10sub_542BE0z, %function\n"
   "_Z10sub_542BE0z:\n"
-  "  b _Z10sub_542BE0i\n"
+  "  b _Z10sub_542BE0Pv\n"
   ".thumb\n"
 );
 // sub_1891BB0(...) -> sub_1891BB0(int, int, int)

@@ -1383,8 +1383,9 @@ int sub_683270(uint32_t *a1, int a2)
 // Function: sub_683280  (binary VA: 0x683280)
 // Original: sub_683280
 // ----------------------------------------------------------------------------
-int sub_683280(uint32_t *a1, int a2)
+int sub_683280(uint32_t *a1, const void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   char *v2;
 
   a1[15] = a2 + 1984;
@@ -4003,7 +4004,7 @@ int * sub_687090(int a1, int a2)
   sub_672250(v2, a1);
   v2[20] = 0;
   *v2 = (int)(uintptr_t)(&off_20511C8);
-  if ( (uint8_t)sub_658600(v2, a2) == 0 )
+  if ( (uint8_t)sub_658600(v2, (const void *)(uintptr_t)(a2)) == 0 )
   {
     v3 = *v2;
     v5 = (size_t)v2;
@@ -6123,8 +6124,9 @@ int sub_68BBD0(int a1)
 // Function: sub_68BBF0  (binary VA: 0x68bbf0)
 // Original: sub_68BBF0
 // ----------------------------------------------------------------------------
-int sub_68BBF0(int sret, const void *self, int shapeKey)
+int sub_68BBF0(void *sret_ptr, const void *self, int shapeKey)
 {
+  int sret = (int)(uintptr_t)sret_ptr;
   if ( G4_VCALL<int>(self, 8) != 0 )
   {
     uint32_t shape = *(uint32_t *)(G4_VCALL<int>(self, 8) + 16);
@@ -10162,8 +10164,9 @@ int sub_693650(uint32_t *a1, int a2)
 // Function: sub_693660  (binary VA: 0x693660)
 // Original: sub_693660
 // ----------------------------------------------------------------------------
-int sub_693660(long double a1, uint32_t *a2, int a3)
+int sub_693660(long double a1, uint32_t *a2, const void *a3_ptr)
 {
+  int a3 = (int)(uintptr_t)a3_ptr;
   int v3;
   int address;
   int v6;

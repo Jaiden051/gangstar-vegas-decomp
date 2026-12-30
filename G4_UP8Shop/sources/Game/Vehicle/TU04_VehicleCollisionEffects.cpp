@@ -15675,10 +15675,9 @@ LABEL_40:
 // Symbol:    sub_6467F0
 // Demangled: StoryManager::~StoryManager()
 // ============================================================================
-int (**sub_6467F0(int a1))(int)
+int (**sub_6467F0(void *a1))(int)
 {
-  auto *self = reinterpret_cast<StoryManager *>(
-      static_cast<uintptr_t>(static_cast<uint32_t>(a1))); // G4_PTR32
+  auto *self = static_cast<StoryManager *>(a1);
   self->StoryManager::~StoryManager();
   return reinterpret_cast<int (**)(int)>(*reinterpret_cast<uintptr_t *>(self));
 }

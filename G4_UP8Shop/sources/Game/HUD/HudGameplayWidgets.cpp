@@ -172,7 +172,7 @@ void RepairKit::OnProcessTouchRelease(int touchId)
     }
     else
     {
-        sub_5B5CF0(static_cast<unsigned int>(reinterpret_cast<uintptr_t>(GetPlayerProfileSingleton())), 8); // G4_PTR32
+        sub_5B5CF0(GetPlayerProfileSingleton(), 8);
     }
 }
 

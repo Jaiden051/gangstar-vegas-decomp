@@ -310,7 +310,7 @@ void TRunnable<glitch::video::detail::SImageLoaderTask>::Run()
 {
     sub_E47D30(
         &m_functor,
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)));      // G4_PTR32
+        this);
 }
 
 void Runnable::VerifyLayout()

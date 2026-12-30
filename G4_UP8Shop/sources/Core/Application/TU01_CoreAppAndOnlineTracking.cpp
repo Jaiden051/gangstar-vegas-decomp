@@ -26734,10 +26734,9 @@ LABEL_23:
 // Symbol:    sub_529EE0
 // Demangled: online::socialNetwork::SocialNetworkManager::~SocialNetworkManager()
 // ============================================================================
-int (**sub_529EE0(int a1))(int)
+int (**sub_529EE0(void *a1))(int)
 {
-  auto *self = reinterpret_cast<online::socialNetwork::SocialNetworkManager *>(
-      static_cast<uintptr_t>(static_cast<uint32_t>(a1))); // G4_PTR32
+  auto *self = static_cast<online::socialNetwork::SocialNetworkManager *>(a1);
   self->online::socialNetwork::SocialNetworkManager::~SocialNetworkManager();
   return reinterpret_cast<int (**)(int)>(*reinterpret_cast<uintptr_t *>(self));
 }
@@ -27408,7 +27407,7 @@ LABEL_23:
       {
         sub_52A480((int)(uintptr_t)(&unk_20D13C0));
         _cxa_guard_release((g4_cxa_guard_t *)&byte_20D13A8);
-        __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
+        __cxa_atexit((void (*)(void *))((int (** (*)(void *))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
       }
       v9 = nullptr;
       if ( byte_20D13C4 == 0 )
@@ -27480,7 +27479,7 @@ uint32_t * sub_52C3B0(uint32_t *a1)
   {
     sub_52A480((int)(uintptr_t)(&unk_20D13C0));
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D13A8);
-    __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
+    __cxa_atexit((void (*)(void *))((int (** (*)(void *))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
   }
   v1 = nullptr;
   if ( byte_20D13C4 == 0 )
@@ -27645,7 +27644,7 @@ int sub_52D7D0(int *a1, int a2)
   {
     sub_52A480((int)(uintptr_t)(&unk_20D13C0));
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D13A8);
-    __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
+    __cxa_atexit((void (*)(void *))((int (** (*)(void *))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
   }
   if ( byte_20D13C4 == 0 && *(uint32_t *)(v7[0] - 12) != 0 )
   {
@@ -27696,7 +27695,7 @@ int sub_52D970(int a1)
   {
     sub_52A480((int)(uintptr_t)(&unk_20D13C0));
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D13A8);
-    __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
+    __cxa_atexit((void (*)(void *))((int (** (*)(void *))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
   }
   v1 = nullptr;
   v2 = 0x80000000;
@@ -27728,7 +27727,7 @@ LABEL_20:
     {
       sub_52A480((int)(uintptr_t)(&unk_20D13C0));
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D13A8);
-      __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
+      __cxa_atexit((void (*)(void *))((int (** (*)(void *))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
     }
   }
 LABEL_10:
@@ -27748,7 +27747,7 @@ LABEL_10:
   {
     sub_52A480((int)(uintptr_t)(&unk_20D13C0));
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D13A8);
-    __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
+    __cxa_atexit((void (*)(void *))((int (** (*)(void *))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
   }
   v6 = nullptr;
   if ( byte_20D13C4 == 0 )
@@ -27808,7 +27807,7 @@ int sub_52DC00(int a1)
   {
     sub_52A480((int)(uintptr_t)(&unk_20D13C0));
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D13A8);
-    __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
+    __cxa_atexit((void (*)(void *))((int (** (*)(void *))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
   }
   v1 = nullptr;
   v2 = 0x80000000;
@@ -27840,7 +27839,7 @@ LABEL_17:
     {
       sub_52A480((int)(uintptr_t)(&unk_20D13C0));
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D13A8);
-      __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
+      __cxa_atexit((void (*)(void *))((int (** (*)(void *))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
     }
   }
 LABEL_10:
@@ -28169,7 +28168,7 @@ int * sub_52E210(int *a1, int a2)
     {
       sub_52A480((int)(uintptr_t)(&unk_20D13C0));
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D13A8);
-      __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
+      __cxa_atexit((void (*)(void *))((int (** (*)(void *))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
     }
     sub_4F8100(v11, v10);
     g4_std::string::assign_str(a1, v11);
@@ -28258,7 +28257,7 @@ char sub_52F9F0(int a1, int a2)
     {
       sub_52A480((int)(uintptr_t)(&unk_20D13C0));
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D13A8);
-      __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
+      __cxa_atexit((void (*)(void *))((int (** (*)(void *))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
     }
     v4 = nullptr;
     if ( byte_20D13C4 == 0 )
@@ -28496,7 +28495,7 @@ int sub_530930(int a1, unsigned int a2, int a3, void *a4, char a5, char a6)
     {
       sub_52A480((int)(uintptr_t)(&unk_20D13C0));
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D13A8);
-      __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
+      __cxa_atexit((void (*)(void *))((int (** (*)(void *))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
       v9 = v22;
       v8 = v23;
     }
@@ -28520,7 +28519,7 @@ LABEL_5:
     {
       sub_52A480((int)(uintptr_t)(&unk_20D13C0));
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D13A8);
-      __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
+      __cxa_atexit((void (*)(void *))((int (** (*)(void *))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
     }
     v18 = nullptr;
     if ( byte_20D13C4 == 0 )
@@ -28540,7 +28539,7 @@ LABEL_55:
         {
           sub_52A480((int)(uintptr_t)(&unk_20D13C0));
           _cxa_guard_release((g4_cxa_guard_t *)&byte_20D13A8);
-          __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
+          __cxa_atexit((void (*)(void *))((int (** (*)(void *))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
         }
         v19 = nullptr;
         if ( byte_20D13C4 == 0 )
@@ -28572,7 +28571,7 @@ LABEL_10:
     {
       sub_52A480((int)(uintptr_t)(&unk_20D13C0));
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D13A8);
-      __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
+      __cxa_atexit((void (*)(void *))((int (** (*)(void *))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
     }
     v17 = nullptr;
     if ( byte_20D13C4 == 0 )
@@ -28987,7 +28986,7 @@ LABEL_11:
           {
             sub_52A480((int)(uintptr_t)(&unk_20D13C0));
             _cxa_guard_release((g4_cxa_guard_t *)&byte_20D13A8);
-            __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
+            __cxa_atexit((void (*)(void *))((int (** (*)(void *))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
           }
           v18 = nullptr;
           if ( byte_20D13C4 == 0 )
@@ -34325,10 +34324,9 @@ void sub_542B90(std::exception *a1)
 // Symbol:    sub_542BE0
 // Demangled: ProfileManager::~ProfileManager()
 // ============================================================================
-int (**sub_542BE0(int a1))(int)
+int (**sub_542BE0(void *a1))(int)
 {
-  auto *self = reinterpret_cast<ProfileManager *>(
-      static_cast<uintptr_t>(static_cast<uint32_t>(a1))); // G4_PTR32
+  auto *self = static_cast<ProfileManager *>(a1);
   self->ProfileManager::~ProfileManager();
   return reinterpret_cast<int (**)(int)>(*reinterpret_cast<uintptr_t *>(self));
 }
@@ -41398,7 +41396,7 @@ void * sub_54A7C0()
   {
     sub_52A480((int)(uintptr_t)(&unk_20D13C0));
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D13A8);
-    __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
+    __cxa_atexit((void (*)(void *))((int (** (*)(void *))(int))sub_529EE0), &unk_20D13C0, &unk_20D1280);
   }
   result = nullptr;
   if ( byte_20D13C4 == 0 )
