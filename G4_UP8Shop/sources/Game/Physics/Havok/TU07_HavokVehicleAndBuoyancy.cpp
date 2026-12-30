@@ -49,19 +49,9 @@ void g4r_6bc160(void);
 // ----------------------------------------------------------------------------
 int sub_6B9E80()
 {
-  typedef uint8_t _g4_t_v1;
-  typedef uint8_t _g4_t_v2[23];
-  typedef uint32_t _g4_t_v3[46];
-  enum : size_t {
-    _g4_s0 = 352u,
-    _g4_s1 = (4u + sizeof(_g4_t_v1)) > _g4_s0 ? (4u + sizeof(_g4_t_v1)) : _g4_s0,
-    _g4_s2 = (81u + sizeof(_g4_t_v2)) > _g4_s1 ? (81u + sizeof(_g4_t_v2)) : _g4_s1,
-    _g4_s3 = (104u + sizeof(_g4_t_v3)) > _g4_s2 ? (104u + sizeof(_g4_t_v3)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 4u);
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 81u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 104u);
+  uint8_t v1;
+  uint8_t v2[23];
+  alignas(8) uint32_t v3[46];
 
   sub_1900D70(&unk_20D6024);
   __cxa_atexit((void (*)(void *))sub_19014D0, &unk_20D6024, &unk_20D1280);

@@ -67,16 +67,8 @@ gameswf::GenericCharacter::Self * gameswf::GenericCharacter::getTopmostMouseEnti
 {
   bool v3;
   gameswf::GenericCharacter::Self *result;
-  typedef gameswf::Matrix::Self *_g4_t_v5;
-  typedef float _g4_t_v6[9];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (4u + sizeof(_g4_t_v5)) > _g4_s0 ? (4u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (56u + sizeof(_g4_t_v6)) > _g4_s1 ? (56u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 56u);
+  gameswf::Matrix::Self *v5;
+  alignas(8) float v6[9];
 
   memset(v6, 0, 0x18u);
   v5 = *((gameswf::Matrix::Self **)self + 17);

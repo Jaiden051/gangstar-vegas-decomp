@@ -1066,19 +1066,9 @@ uint32_t gameswf::Character::updateWorldMatrix(gameswf::Character::Self *self)
   uint32_t v17; // xmm5_4
   uint32_t v18; // xmm3_4
   int v19;
-  typedef float _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef uint32_t _g4_t_v23[6];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v21)) > _g4_s0 ? (8u + sizeof(_g4_t_v21)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v22)) > _g4_s1 ? (12u + sizeof(_g4_t_v22)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v23)) > _g4_s2 ? (16u + sizeof(_g4_t_v23)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 8u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 12u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 16u);
+  float v21;
+  int v22;
+  alignas(16) uint32_t v23[6];
 
   gameswf::weak_ptr_gameswf_Character_5ea15e::check_proxy((gameswf::Character::Self *)((char *)self + 52));
   v1 = (uint32_t *)(gameswf::Matrix::identity);
@@ -2706,22 +2696,10 @@ void gameswf::Character::updateMatrices(gameswf::Character::Self *self)
   uint32_t v20; // xmm5_4
   uint32_t v21; // xmm3_4
   int v22;
-  typedef int64_t _g4_t_v23;
-  typedef float _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef uint32_t _g4_t_v26[6];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v23)) > _g4_s0 ? (0u + sizeof(_g4_t_v23)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v24)) > _g4_s1 ? (24u + sizeof(_g4_t_v24)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v25)) > _g4_s2 ? (28u + sizeof(_g4_t_v25)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v26)) > _g4_s3 ? (32u + sizeof(_g4_t_v26)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 0u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 24u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 28u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 32u);
+  int64_t v23;
+  float v24;
+  int v25;
+  alignas(16) uint32_t v26[6];
 
   if ( *((uint8_t *)self + 145) == 0 )
     goto LABEL_2;

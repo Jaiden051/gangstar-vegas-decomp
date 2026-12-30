@@ -383,13 +383,7 @@ LABEL_10:
 void * glwebtools::JSONObject::opIndex(int *a1, int a2)
 {
   void *result;
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v3;
 
   glwebtools::JSONObject::Find_ea13de400((uint32_t *)(&v3), a1, a2);
   result = (void *)(v3 + 4);
@@ -404,13 +398,7 @@ void * glwebtools::JSONObject::opIndex(int *a1, int a2)
 // ----------------------------------------------------------------------------
 int glwebtools::JSONObject::Get(int *a1, int a2, int a3)
 {
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  int v4;
 
   glwebtools::JSONObject::Find_ea13de400((uint32_t *)(&v4), a1, a2);
   if ( a1[1] == v4 )

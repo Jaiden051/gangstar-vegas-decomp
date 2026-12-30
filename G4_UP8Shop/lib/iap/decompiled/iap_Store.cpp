@@ -2064,19 +2064,9 @@ int iap::Store::CompleteTransaction(iap::Store::Self *self, const char *a2)
   int result;
   uint32_t *v3;
   uint32_t *v4;
-  typedef uint32_t *_g4_t_v5;
-  typedef unsigned int _g4_t_v6;
-  typedef unsigned int _g4_t_v7[5];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v6)) > _g4_s1 ? (16u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v7)) > _g4_s2 ? (24u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 24u);
+  uint32_t *v5;
+  alignas(16) unsigned int v6;
+  alignas(8) unsigned int v7[5];
 
   v6 = 0;
   result = iap::Controller::ExecuteCommand(
@@ -2127,19 +2117,9 @@ int iap::Store::ReprocessTransaction(iap::Store::Self *self, const char *a2)
   int result;
   uint32_t *v3;
   uint32_t *v4;
-  typedef uint32_t *_g4_t_v5;
-  typedef unsigned int _g4_t_v6;
-  typedef unsigned int _g4_t_v7[5];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v6)) > _g4_s1 ? (16u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v7)) > _g4_s2 ? (24u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 24u);
+  uint32_t *v5;
+  alignas(16) unsigned int v6;
+  alignas(8) unsigned int v7[5];
 
   v6 = 0;
   result = iap::Controller::ExecuteCommand(

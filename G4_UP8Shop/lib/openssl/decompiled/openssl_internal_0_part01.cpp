@@ -4392,19 +4392,9 @@ uint32_t *sub_1953860(uint32_t *a1, int a2)
   int v9;
   uint8_t *v10;
   uint8_t *v11;
-  typedef int64_t _g4_t_v12 __attribute__((aligned(1)));
-  typedef char _g4_t_v13;
-  typedef uint8_t _g4_t_v14[29];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (13u + sizeof(_g4_t_v12)) > _g4_s0 ? (13u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v13)) > _g4_s1 ? (44u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (60u + sizeof(_g4_t_v14)) > _g4_s2 ? (60u + sizeof(_g4_t_v14)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 13u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 44u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 60u);
+  int64_t v12 __attribute__((aligned(1)));
+  char v13;
+  alignas(4) uint8_t v14[29];
 
   if ( a2 == 1 )
     return sub_1913DD0(a1);
@@ -4512,19 +4502,9 @@ uint32_t *sub_1953AA0(uint32_t *a1, int a2)
   int *v10;
   int v11;
   int *v12;
-  typedef int64_t _g4_t_v13 __attribute__((aligned(1)));
-  typedef char _g4_t_v14;
-  typedef uint8_t _g4_t_v15[29];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (13u + sizeof(_g4_t_v13)) > _g4_s0 ? (13u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v14)) > _g4_s1 ? (44u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (60u + sizeof(_g4_t_v15)) > _g4_s2 ? (60u + sizeof(_g4_t_v15)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 13u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 44u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 60u);
+  int64_t v13 __attribute__((aligned(1)));
+  char v14;
+  alignas(4) uint8_t v15[29];
 
   if ( a2 == 1 )
     return sub_1916D60(a1);
@@ -27475,22 +27455,10 @@ void sub_197B550(int a1, uint8_t **a2)
   size_t *v2;
   void *v3;
   char *v4;
-  typedef uint8_t **_g4_t_v5;
-  typedef int _g4_t_v6[2];
-  typedef DataSharing::Self *_g4_t_v7;
-  typedef size_t *_g4_t_v8[4];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (32u + sizeof(_g4_t_v6)) > _g4_s1 ? (32u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (40u + sizeof(_g4_t_v7)) > _g4_s2 ? (40u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v8)) > _g4_s3 ? (44u + sizeof(_g4_t_v8)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 32u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 40u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 44u);
+  uint8_t **v5;
+  alignas(16) int v6[2];
+  alignas(8) DataSharing::Self *v7;
+  size_t *v8[4];
 
   v8[3] = (size_t *)&a1;
   v5 = a2;

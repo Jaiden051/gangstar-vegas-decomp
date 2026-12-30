@@ -10001,43 +10001,17 @@ int png_handle_cHRM(int a1, int a2, unsigned int a3)
   float v12; // xmm5_4
   float v13; // xmm6_4
   float v14; // xmm7_4
-  typedef float _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef float _g4_t_v24;
-  typedef uint8_t _g4_t_v25[44];
-  enum : size_t {
-    _g4_s0 = 272u,
-    _g4_s1 = (12u + sizeof(_g4_t_v15)) > _g4_s0 ? (12u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (96u + sizeof(_g4_t_v16)) > _g4_s1 ? (96u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (112u + sizeof(_g4_t_v17)) > _g4_s2 ? (112u + sizeof(_g4_t_v17)) : _g4_s2,
-    _g4_s4 = (132u + sizeof(_g4_t_v18)) > _g4_s3 ? (132u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (136u + sizeof(_g4_t_v19)) > _g4_s4 ? (136u + sizeof(_g4_t_v19)) : _g4_s4,
-    _g4_s6 = (140u + sizeof(_g4_t_v20)) > _g4_s5 ? (140u + sizeof(_g4_t_v20)) : _g4_s5,
-    _g4_s7 = (144u + sizeof(_g4_t_v21)) > _g4_s6 ? (144u + sizeof(_g4_t_v21)) : _g4_s6,
-    _g4_s8 = (148u + sizeof(_g4_t_v22)) > _g4_s7 ? (148u + sizeof(_g4_t_v22)) : _g4_s7,
-    _g4_s9 = (152u + sizeof(_g4_t_v23)) > _g4_s8 ? (152u + sizeof(_g4_t_v23)) : _g4_s8,
-    _g4_s10 = (156u + sizeof(_g4_t_v24)) > _g4_s9 ? (156u + sizeof(_g4_t_v24)) : _g4_s9,
-    _g4_s11 = (160u + sizeof(_g4_t_v25)) > _g4_s10 ? (160u + sizeof(_g4_t_v25)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 96u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 112u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 132u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 136u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 140u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 144u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 148u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 152u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 156u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 160u);
+  float v15;
+  int v16;
+  int v17;
+  int v18;
+  int v19;
+  int v20;
+  int v21;
+  int v22;
+  int v23;
+  float v24;
+  alignas(16) uint8_t v25[44];
 
   v3 = *(uint32_t *)(a1 + 84);
   if ( (v3 & 1) == 0 )
@@ -11039,19 +11013,9 @@ void png_handle_sCAL(int a1, int a2, unsigned int a3)
   const char *nptr;
   long double v11; // fst7
   char *v12;
-  typedef char **_g4_t_v13;
-  typedef int64_t _g4_t_v14;
-  typedef char *_g4_t_endptr[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v13)) > _g4_s0 ? (4u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v14)) > _g4_s1 ? (8u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_endptr)) > _g4_s2 ? (28u + sizeof(_g4_t_endptr)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 4u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_endptr &endptr = *reinterpret_cast<_g4_t_endptr *>(_g4_sf + 28u);
+  char **v13;
+  int64_t v14;
+  char *endptr[4];
 
   v3 = *(uint32_t *)(a1 + 84);
   if ( (v3 & 1) == 0 )
@@ -11542,19 +11506,9 @@ int png_handle_unknown(int a1, int a2, size_t a3)
   int v7;
   bool v9;
   void *v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef char _g4_t_s2[28];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v11)) > _g4_s0 ? (4u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v12)) > _g4_s1 ? (12u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_s2)) > _g4_s2 ? (16u + sizeof(_g4_t_s2)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 4u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_s2 &s2 = *reinterpret_cast<_g4_t_s2 *>(_g4_sf + 16u);
+  int v11;
+  int v12;
+  alignas(16) char s2[28];
 
   v3 = *(uint32_t *)(a1 + 592);
   if ( v3 == 0 )

@@ -4627,25 +4627,11 @@ char * TiXmlText::Parse(TiXmlNode::Self *a1, char *a2, int *a3, int a4)
   char *v5;
   char *result;
   char *Text;
-  typedef char *_g4_t_v8;
-  typedef TiXmlString::Self *_g4_t_v9;
-  typedef int _g4_t_Document;
-  typedef char _g4_t_v11;
-  typedef void *_g4_t_v12;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v8)) > _g4_s0 ? (4u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v9)) > _g4_s1 ? (8u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_Document)) > _g4_s2 ? (12u + sizeof(_g4_t_Document)) : _g4_s2,
-    _g4_s4 = (27u + sizeof(_g4_t_v11)) > _g4_s3 ? (27u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v12)) > _g4_s4 ? (28u + sizeof(_g4_t_v12)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_Document &Document = *reinterpret_cast<_g4_t_Document *>(_g4_sf + 12u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 27u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
+  char *v8;
+  TiXmlString::Self *v9;
+  int Document;
+  char v11;
+  void *v12;
 
   v9 = (TiXmlString::Self *)((TiXmlNode::Self *)((char *)a1 + 32));
   TiXmlString::assign((TiXmlNode::Self *)((char *)a1 + 32), (const char *)&unk_1B15112, 0);

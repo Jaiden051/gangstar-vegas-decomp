@@ -631,13 +631,7 @@ int gameswf::MovieDefImpl::getLabeledFrame(gameswf::MovieDefImpl::Self *self, co
 {
   int v3;
   int v4;
-  typedef char *_g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  char *v6;
 
   v6 = (char *)a2;
   v3 = sub_10AAD10((uint32_t *)self + 26, &v6);
@@ -2313,13 +2307,7 @@ LABEL_31:
 gameswf::RefCounted::Self * gameswf::MovieDefImpl::addCharacter(gameswf::MovieDefImpl::Self *self, const int a2, gameswf::CharacterDef::Self *a3)
 {
   gameswf::RefCounted::Self *result;
-  typedef gameswf::RefCounted::Self *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
+  alignas(16) gameswf::RefCounted::Self *v4;
 
   v4 = (gameswf::RefCounted::Self *)(a3);
   if ( a3 != nullptr )
@@ -2341,13 +2329,7 @@ gameswf::RefCounted::Self * gameswf::MovieDefImpl::addCharacter(gameswf::MovieDe
 gameswf::RefCounted::Self * gameswf::MovieDefImpl::addFont(gameswf::MovieDefImpl::Self *self, const int a2, gameswf::Font::Self *a3)
 {
   gameswf::RefCounted::Self *result;
-  typedef gameswf::RefCounted::Self *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
+  alignas(16) gameswf::RefCounted::Self *v4;
 
   v4 = (gameswf::RefCounted::Self *)(a3);
   if ( a3 != nullptr )

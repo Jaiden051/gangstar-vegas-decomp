@@ -1595,16 +1595,8 @@ glwebtools::Self * iap::AndroidBilling::RequestConfirmProductV1::Update(iap::And
 {
   glwebtools::Self *result;
   iap::ItemManager::Self *Instance;
-  typedef iap::ItemManager::Self *_g4_t_v3;
-  typedef uint16_t _g4_t_v4[3];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (26u + sizeof(_g4_t_v4)) > _g4_s1 ? (26u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 26u);
+  iap::ItemManager::Self *v3;
+  uint16_t v4[3];
 
   result = *((glwebtools::Self **)self + 22);
   if ( result != nullptr )

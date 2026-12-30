@@ -1868,13 +1868,7 @@ int gameswf::ASClass::newOp(gameswf::ASClass::Self *self, gameswf::Player::Self 
 // ----------------------------------------------------------------------------
 int gameswf::ASClass::builtinMethod(gameswf::ASClass::Self *self, const gameswf::String::Self *a2, const gameswf::ASValue::Self *a3)
 {
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  int v4;
 
   v4 = (int)(uintptr_t)(gameswf::PermanentStringCache::get((int **)(*((uint32_t *)self + 4) + 48), a2));
   return gameswf::hash_gameswf_StringPointer_ga_2dbc64::add(

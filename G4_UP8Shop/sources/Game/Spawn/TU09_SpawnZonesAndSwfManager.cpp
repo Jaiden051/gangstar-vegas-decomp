@@ -2499,19 +2499,9 @@ int sub_7172B0(int a1, uint32_t *a2, const char **a3, const char **a4)
   unsigned int v12;
   void *v14;
   size_t v15;
-  typedef char *_g4_t_v16;
-  typedef uint8_t _g4_t_s[5];
-  typedef uint8_t _g4_t_v18[16];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v16)) > _g4_s0 ? (12u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (23u + sizeof(_g4_t_s)) > _g4_s1 ? (23u + sizeof(_g4_t_s)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v18)) > _g4_s2 ? (28u + sizeof(_g4_t_v18)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 23u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 28u);
+  char *v16;
+  uint8_t s[5];
+  alignas(4) uint8_t v18[16];
 
   g4_std::string::construct_from_cstr(a1, (char *)&unk_1B15112, (int)(uintptr_t)(s));
   v6 = (char *)*a3;
@@ -9123,25 +9113,11 @@ int sub_727720(int a1)
 int sub_727750(int a1)
 {
   gameswf::Player::Self *v1;
-  typedef gameswf::ASArray::Self *_g4_t_v3;
-  typedef uint32_t *_g4_t_v4;
-  typedef uint32_t *_g4_t_v5;
-  typedef uint8_t _g4_t_v6[12];
-  typedef uint8_t _g4_t_v7[24];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v3)) > _g4_s0 ? (4u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v4)) > _g4_s1 ? (8u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v5)) > _g4_s2 ? (12u + sizeof(_g4_t_v5)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v6)) > _g4_s3 ? (16u + sizeof(_g4_t_v6)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v7)) > _g4_s4 ? (28u + sizeof(_g4_t_v7)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 4u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
+  gameswf::ASArray::Self *v3;
+  alignas(8) uint32_t *v4;
+  uint32_t *v5;
+  alignas(16) uint8_t v6[12];
+  alignas(4) uint8_t v7[24];
 
   v1 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v3 = (gameswf::ASArray::Self *)sub_4EBBF0(0x4Cu, 1);
@@ -10724,25 +10700,11 @@ int sub_72A5D0(int a1)
   int v4;
   int v5;
   int v6;
-  typedef const char *_g4_t_obj;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef gameswf::ASObject::Self *_g4_t_v11;
-  typedef uint8_t _g4_t_v12[40];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_obj)) > _g4_s0 ? (4u + sizeof(_g4_t_obj)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v9)) > _g4_s1 ? (16u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v10)) > _g4_s2 ? (20u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v11)) > _g4_s3 ? (28u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (36u + sizeof(_g4_t_v12)) > _g4_s4 ? (36u + sizeof(_g4_t_v12)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_obj &obj = *reinterpret_cast<_g4_t_obj *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 20u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 36u);
+  const char *obj;
+  int v9;
+  int v10;
+  gameswf::ASObject::Self *v11;
+  alignas(4) uint8_t v12[40];
 
   if ( byte_20D13A8 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D13A8) != 0 )
   {
@@ -14352,19 +14314,9 @@ int sub_731850(int a1)
   unsigned int v2;
   unsigned int v3;
   const char *v4;
-  typedef unsigned int _g4_t_v6;
-  typedef gameswf::ASObject::Self *_g4_t_v7;
-  typedef uint8_t _g4_t_v8[40];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v6)) > _g4_s0 ? (4u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v7)) > _g4_s1 ? (12u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v8)) > _g4_s2 ? (20u + sizeof(_g4_t_v8)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 20u);
+  unsigned int v6;
+  gameswf::ASObject::Self *v7;
+  alignas(4) uint8_t v8[40];
 
   v1 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v7 = (gameswf::ASObject::Self *)sub_4EBBF0(0x4Cu, 1);
@@ -20062,19 +20014,9 @@ int sub_73DC70(int a1)
   unsigned int v4;
   int v5;
   int *v6;
-  typedef gameswf::ASObject::Self *_g4_t_v8;
-  typedef gameswf::ASObject::Self *_g4_t_v9;
-  typedef uint8_t _g4_t_v10[40];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v8)) > _g4_s0 ? (4u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v9)) > _g4_s1 ? (28u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (36u + sizeof(_g4_t_v10)) > _g4_s2 ? (36u + sizeof(_g4_t_v10)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 28u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 36u);
+  gameswf::ASObject::Self *v8;
+  gameswf::ASObject::Self *v9;
+  alignas(4) uint8_t v10[40];
 
   v1 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v9 = (gameswf::ASObject::Self *)sub_4EBBF0(0x4Cu, 1);
@@ -24806,16 +24748,8 @@ int sub_74C520(int a1)
   unsigned int v4;
   unsigned int v5;
   const char *v6;
-  typedef gameswf::ASObject::Self *_g4_t_v8;
-  typedef uint8_t _g4_t_v9[40];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v9)) > _g4_s1 ? (20u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 20u);
+  gameswf::ASObject::Self *v8;
+  alignas(4) uint8_t v9[40];
 
   v1 = (gameswf::Player::Self *)sub_718550(*(uint32_t *)(a1 + 12));
   v8 = (gameswf::ASObject::Self *)sub_4EBBF0(0x4Cu, 1);

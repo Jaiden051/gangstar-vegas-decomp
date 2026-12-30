@@ -376,16 +376,8 @@ gameswf::RefCounted::Self * gameswf::ASClassManager::registerPackage(gameswf::AS
   int index;
   gameswf::RefCounted::Self **v4;
   gameswf::RefCounted::Self *result;
-  typedef gameswf::String::Self *_g4_t_v6;
-  typedef gameswf::RefCounted::Self *_g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v7)) > _g4_s1 ? (28u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
+  gameswf::String::Self *v6;
+  gameswf::RefCounted::Self *v7;
 
   v2 = (gameswf::hash<gameswf::String::Self, gameswf::smart_ptr<gameswf::ASPackage::Self>, gameswf::string_hash_functor<gameswf::String::Self>> *)((gameswf::ASClassManager::Self *)((char *)self + 12));
   v6 = (gameswf::String::Self *)((gameswf::ASPackage::Self *)((char *)a2 + 48));

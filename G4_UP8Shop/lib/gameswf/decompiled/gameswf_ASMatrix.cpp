@@ -272,16 +272,8 @@ void gameswf::ASMatrix::scale(uint32_t *a1)
   __m128 v19;
   float v20; // xmm0_4
   float v21; // xmm3_4
-  typedef unsigned int _g4_t_v22;
-  typedef unsigned int _g4_t_v23[19];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (8u + sizeof(_g4_t_v22)) > _g4_s0 ? (8u + sizeof(_g4_t_v22)) : _g4_s0,
-    _g4_s2 = (48u + sizeof(_g4_t_v23)) > _g4_s1 ? (48u + sizeof(_g4_t_v23)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 8u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 48u);
+  unsigned int v22;
+  alignas(16) unsigned int v23[19];
 
   if ( (int)a1[4] > 1 )
   {
@@ -595,16 +587,8 @@ void gameswf::ASMatrix::concat(int a1)
   __m128 v17;
   float v18; // xmm0_4
   float v19; // xmm3_4
-  typedef int _g4_t_v20;
-  typedef float _g4_t_v21[19];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_v20)) > _g4_s0 ? (12u + sizeof(_g4_t_v20)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v21)) > _g4_s1 ? (16u + sizeof(_g4_t_v21)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 12u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 16u);
+  int v20;
+  alignas(16) float v21[19];
 
   if ( *(int *)(a1 + 16) > 0 )
   {

@@ -247,19 +247,9 @@ int gameswf::ASSprite::startDrag(int a1)
   long double v16; // fst7
   int v17;
   float v18; // xmm0_4
-  typedef gameswf::Character::Self *_g4_t_Ptr;
-  typedef bool _g4_t_v20;
-  typedef float _g4_t_v21[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_Ptr)) > _g4_s0 ? (4u + sizeof(_g4_t_Ptr)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v20)) > _g4_s1 ? (8u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v21)) > _g4_s2 ? (16u + sizeof(_g4_t_v21)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_Ptr &Ptr = *reinterpret_cast<_g4_t_Ptr *>(_g4_sf + 4u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 8u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 16u);
+  gameswf::Character::Self *Ptr;
+  bool v20;
+  alignas(16) float v21[7];
 
   v1 = false;
   Ptr = (gameswf::Character::Self *)gameswf::spriteGetPtr(a1);

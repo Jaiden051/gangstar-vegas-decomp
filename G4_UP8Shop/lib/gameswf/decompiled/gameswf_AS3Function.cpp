@@ -244,16 +244,8 @@ int gameswf::AS3Function::getProperty(gameswf::Player::Self **self, gameswf::ASV
   int result;
   gameswf::RefCounted::Self *v7;
   gameswf::ASObject::Self *v8;
-  typedef gameswf::RefCounted::Self *_g4_t_v9;
-  typedef uint8_t _g4_t_v10[24];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v9)) > _g4_s0 ? (12u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v10)) > _g4_s1 ? (20u + sizeof(_g4_t_v10)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 20u);
+  gameswf::RefCounted::Self *v9;
+  alignas(4) uint8_t v10[24];
 
   v9 = nullptr;
   if ( *(uint8_t *)a2 == 5 )

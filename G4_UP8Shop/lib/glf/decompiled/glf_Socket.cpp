@@ -747,16 +747,8 @@ int glf::Socket::IsReadable(glf::Socket::Self *self, int a2)
   unsigned int v3;
   int v4;
   int v5;
-  typedef struct timeval _g4_t_timeout;
-  typedef fd_set _g4_t_readfds;
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (8u + sizeof(_g4_t_timeout)) > _g4_s0 ? (8u + sizeof(_g4_t_timeout)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_readfds)) > _g4_s1 ? (16u + sizeof(_g4_t_readfds)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_timeout &timeout = *reinterpret_cast<_g4_t_timeout *>(_g4_sf + 8u);
-  _g4_t_readfds &readfds = *reinterpret_cast<_g4_t_readfds *>(_g4_sf + 16u);
+  alignas(8) struct timeval timeout;
+  alignas(16) fd_set readfds;
 
   if ( *((uint8_t *)self + 20) != 0 )
   {

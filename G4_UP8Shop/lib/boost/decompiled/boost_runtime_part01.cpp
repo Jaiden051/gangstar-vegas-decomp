@@ -21474,25 +21474,11 @@ static pthread_mutex_t *g4_boost_deregister_descriptor_127dce0(
   pthread_mutex_t **v22;
   uint32_t *v23;
   unsigned int count;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef uint32_t *_g4_t_v27;
-  typedef pthread_mutex_t *_g4_t_v28;
-  typedef g4_x86_epoll_event _g4_t_event;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v25)) > _g4_s0 ? (0u + sizeof(_g4_t_v25)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v26)) > _g4_s1 ? (4u + sizeof(_g4_t_v26)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v27)) > _g4_s2 ? (8u + sizeof(_g4_t_v27)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v28)) > _g4_s3 ? (12u + sizeof(_g4_t_v28)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_event)) > _g4_s4 ? (20u + sizeof(_g4_t_event)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 0u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 4u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 8u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 12u);
-  _g4_t_event &event = *reinterpret_cast<_g4_t_event *>(_g4_sf + 20u);
+  int v25;
+  int v26;
+  uint32_t *v27;
+  pthread_mutex_t *v28;
+  g4_x86_epoll_event event;
 
   result = *a3;
   if ( *a3 != nullptr )
@@ -21986,13 +21972,7 @@ static pthread_mutex_t *g4_boost_start_op_127e820(
   pthread_mutex_t **v35;
   unsigned int v36;
   int v37;
-  typedef g4_x86_epoll_event _g4_t_event;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_event)) > _g4_s0 ? (4u + sizeof(_g4_t_event)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_event &event = *reinterpret_cast<_g4_t_event *>(_g4_sf + 4u);
+  g4_x86_epoll_event event;
 
   if ( *a4 != 0 )
   {

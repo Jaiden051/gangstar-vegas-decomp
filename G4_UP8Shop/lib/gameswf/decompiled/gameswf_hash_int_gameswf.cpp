@@ -1009,34 +1009,14 @@ void gameswf::hash_int_gameswf_Matrix_games_7fc502::set_raw_capacity(gameswf::Se
   int v14;
   int *v15;
   int v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int *_g4_t_v20;
-  typedef int _g4_t_i;
-  typedef int *_g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef uint32_t _g4_t_v24[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v17)) > _g4_s0 ? (4u + sizeof(_g4_t_v17)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v18)) > _g4_s1 ? (8u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v19)) > _g4_s2 ? (12u + sizeof(_g4_t_v19)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v20)) > _g4_s3 ? (16u + sizeof(_g4_t_v20)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_i)) > _g4_s4 ? (20u + sizeof(_g4_t_i)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v22)) > _g4_s5 ? (24u + sizeof(_g4_t_v22)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v23)) > _g4_s6 ? (28u + sizeof(_g4_t_v23)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v24)) > _g4_s7 ? (32u + sizeof(_g4_t_v24)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 4u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 8u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 12u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 16u);
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 20u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 24u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 28u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 32u);
+  int v17;
+  int v18;
+  int v19;
+  int *v20;
+  int i;
+  int *v22;
+  int v23;
+  alignas(16) uint32_t v24[7];
 
   if ( a2 <= 0 )
   {
@@ -1325,34 +1305,14 @@ void gameswf::hash_int_gameswf_CxForm_games_02d26a::set_raw_capacity(gameswf::Se
   int v14;
   int *v15;
   int v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int *_g4_t_v20;
-  typedef int _g4_t_i;
-  typedef int *_g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef uint32_t _g4_t_v24[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v17)) > _g4_s0 ? (4u + sizeof(_g4_t_v17)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v18)) > _g4_s1 ? (8u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v19)) > _g4_s2 ? (12u + sizeof(_g4_t_v19)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v20)) > _g4_s3 ? (16u + sizeof(_g4_t_v20)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_i)) > _g4_s4 ? (20u + sizeof(_g4_t_i)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v22)) > _g4_s5 ? (24u + sizeof(_g4_t_v22)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v23)) > _g4_s6 ? (28u + sizeof(_g4_t_v23)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v24)) > _g4_s7 ? (32u + sizeof(_g4_t_v24)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 4u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 8u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 12u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 16u);
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 20u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 24u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 28u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 32u);
+  int v17;
+  int v18;
+  int v19;
+  int *v20;
+  int i;
+  int *v22;
+  int v23;
+  alignas(16) uint32_t v24[7];
 
   if ( a2 <= 0 )
   {
@@ -2236,19 +2196,9 @@ gameswf::hash<int, gameswf::smart_ptr<gameswf::CharacterDef::Self>, gameswf::fix
   gameswf::hash<int, gameswf::smart_ptr<gameswf::CharacterDef::Self>, gameswf::fixed_size_hash<int>> *v8;
   int i;
   int v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef gameswf::hash<int, gameswf::smart_ptr<gameswf::CharacterDef::Self>, gameswf::fixed_size_hash<int>> *_g4_t_v13;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v11)) > _g4_s0 ? (8u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v12)) > _g4_s1 ? (12u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v13)) > _g4_s2 ? (16u + sizeof(_g4_t_v13)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
+  int v11;
+  int v12;
+  alignas(16) gameswf::hash<int, gameswf::smart_ptr<gameswf::CharacterDef::Self>, gameswf::fixed_size_hash<int>> *v13;
 
   if ( a2 <= 0 )
     return gameswf::hash_int_gameswf_smart_ptr_ga_761876::clear(self);
@@ -2467,19 +2417,9 @@ gameswf::hash<int, gameswf::smart_ptr<gameswf::Font::Self>, gameswf::fixed_size_
   gameswf::hash<int, gameswf::smart_ptr<gameswf::Font::Self>, gameswf::fixed_size_hash<int>> *v8;
   int i;
   int v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef gameswf::hash<int, gameswf::smart_ptr<gameswf::Font::Self>, gameswf::fixed_size_hash<int>> *_g4_t_v13;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v11)) > _g4_s0 ? (8u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v12)) > _g4_s1 ? (12u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v13)) > _g4_s2 ? (16u + sizeof(_g4_t_v13)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
+  int v11;
+  int v12;
+  alignas(16) gameswf::hash<int, gameswf::smart_ptr<gameswf::Font::Self>, gameswf::fixed_size_hash<int>> *v13;
 
   if ( a2 <= 0 )
     return gameswf::hash_int_gameswf_smart_ptr_ga_27591b::clear(self);
@@ -2696,19 +2636,9 @@ gameswf::hash<int, gameswf::smart_ptr<gameswf::BitmapCharacterDef::Self>, gamesw
   gameswf::hash<int, gameswf::smart_ptr<gameswf::BitmapCharacterDef::Self>, gameswf::fixed_size_hash<int>> *v8;
   int i;
   int v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef gameswf::hash<int, gameswf::smart_ptr<gameswf::BitmapCharacterDef::Self>, gameswf::fixed_size_hash<int>> *_g4_t_v13;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v11)) > _g4_s0 ? (8u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v12)) > _g4_s1 ? (12u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v13)) > _g4_s2 ? (16u + sizeof(_g4_t_v13)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
+  int v11;
+  int v12;
+  alignas(16) gameswf::hash<int, gameswf::smart_ptr<gameswf::BitmapCharacterDef::Self>, gameswf::fixed_size_hash<int>> *v13;
 
   if ( a2 <= 0 )
     return gameswf::hash_int_gameswf_smart_ptr_ga_d68a93::clear(self);
@@ -2924,19 +2854,9 @@ gameswf::hash<int, gameswf::smart_ptr<gameswf::SoundSample::Self>, gameswf::fixe
   gameswf::hash<int, gameswf::smart_ptr<gameswf::SoundSample::Self>, gameswf::fixed_size_hash<int>> *v8;
   int i;
   int v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef gameswf::hash<int, gameswf::smart_ptr<gameswf::SoundSample::Self>, gameswf::fixed_size_hash<int>> *_g4_t_v13;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v11)) > _g4_s0 ? (8u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v12)) > _g4_s1 ? (12u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v13)) > _g4_s2 ? (16u + sizeof(_g4_t_v13)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
+  int v11;
+  int v12;
+  alignas(16) gameswf::hash<int, gameswf::smart_ptr<gameswf::SoundSample::Self>, gameswf::fixed_size_hash<int>> *v13;
 
   if ( a2 <= 0 )
     return gameswf::hash_int_gameswf_smart_ptr_ga_15e0f8::clear(self);
@@ -3187,19 +3107,9 @@ gameswf::hash<int, gameswf::smart_ptr<gameswf::ASFunction::Self>, gameswf::fixed
   gameswf::hash<int, gameswf::smart_ptr<gameswf::ASFunction::Self>, gameswf::fixed_size_hash<int>> *v8;
   int i;
   int v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef gameswf::hash<int, gameswf::smart_ptr<gameswf::ASFunction::Self>, gameswf::fixed_size_hash<int>> *_g4_t_v13;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v11)) > _g4_s0 ? (8u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v12)) > _g4_s1 ? (12u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v13)) > _g4_s2 ? (16u + sizeof(_g4_t_v13)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
+  int v11;
+  int v12;
+  alignas(16) gameswf::hash<int, gameswf::smart_ptr<gameswf::ASFunction::Self>, gameswf::fixed_size_hash<int>> *v13;
 
   if ( a2 <= 0 )
     return gameswf::hash_int_gameswf_smart_ptr_ga_c7a3f0::clear(self);

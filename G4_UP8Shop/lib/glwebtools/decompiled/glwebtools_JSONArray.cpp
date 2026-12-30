@@ -226,13 +226,7 @@ LABEL_16:
 void * glwebtools::JSONArray::opIndex(glwebtools::JSONArray::Self *self, unsigned int a2)
 {
   void *result;
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v3;
 
   glwebtools::JSONArray::Find_ea13de980((glwebtools::JSONArray::Self *)&v3, (unsigned int)(uintptr_t)(self), a2);
   result = (void *)(v3 + 4);
@@ -247,13 +241,7 @@ void * glwebtools::JSONArray::opIndex(glwebtools::JSONArray::Self *self, unsigne
 // ----------------------------------------------------------------------------
 int glwebtools::JSONArray::Get(glwebtools::JSONArray::Self *self, unsigned int a2, glwebtools::JSONValue::Self *a3)
 {
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  int v4;
 
   glwebtools::JSONArray::Find_ea13de980((glwebtools::JSONArray::Self *)&v4, (unsigned int)(uintptr_t)(self), a2);
   if ( *((uint32_t *)self + 1) == v4 )

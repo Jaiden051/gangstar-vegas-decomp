@@ -69,28 +69,12 @@ int gameswf::ASBitmapData::getStandardMember(int a1, int a2, gameswf::ASValue::S
 gameswf::Self ** gameswf::ASBitmapData::createClass(gameswf::ASBitmapData::Self *self)
 {
   gameswf::Self **v1;
-  typedef uint8_t _g4_t_v3[12];
-  typedef uint8_t _g4_t_v4[12];
-  typedef uint8_t _g4_t_v5[12];
-  typedef uint8_t _g4_t_v6[20];
-  typedef uint8_t _g4_t_v7[20];
-  typedef uint8_t _g4_t_v8[48];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v4)) > _g4_s1 ? (12u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v5)) > _g4_s2 ? (24u + sizeof(_g4_t_v5)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v6)) > _g4_s3 ? (36u + sizeof(_g4_t_v6)) : _g4_s3,
-    _g4_s5 = (56u + sizeof(_g4_t_v7)) > _g4_s4 ? (56u + sizeof(_g4_t_v7)) : _g4_s4,
-    _g4_s6 = (76u + sizeof(_g4_t_v8)) > _g4_s5 ? (76u + sizeof(_g4_t_v8)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 24u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 36u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 56u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 76u);
+  alignas(16) uint8_t v3[12];
+  alignas(4) uint8_t v4[12];
+  alignas(8) uint8_t v5[12];
+  alignas(4) uint8_t v6[20];
+  alignas(8) uint8_t v7[20];
+  alignas(4) uint8_t v8[48];
 
   sub_776320((gameswf::String::Self *)v6, (gameswf::Self *)"BitmapData");
   v3[0] = 0;
@@ -239,28 +223,12 @@ gameswf::Self * gameswf::ASBitmapData::draw(int a1)
   int v20;
   int v21;
   int v22;
-  typedef int _g4_t_Root;
-  typedef int _g4_t_v24;
-  typedef unsigned int _g4_t_v25[4];
-  typedef int _g4_t_v26;
-  typedef gameswf::Self *_g4_t_v27;
-  typedef gameswf::RefCounted::Self *_g4_t_v28;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_Root)) > _g4_s0 ? (8u + sizeof(_g4_t_Root)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v24)) > _g4_s1 ? (16u + sizeof(_g4_t_v24)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v25)) > _g4_s2 ? (32u + sizeof(_g4_t_v25)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v26)) > _g4_s3 ? (48u + sizeof(_g4_t_v26)) : _g4_s3,
-    _g4_s5 = (52u + sizeof(_g4_t_v27)) > _g4_s4 ? (52u + sizeof(_g4_t_v27)) : _g4_s4,
-    _g4_s6 = (56u + sizeof(_g4_t_v28)) > _g4_s5 ? (56u + sizeof(_g4_t_v28)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_Root &Root = *reinterpret_cast<_g4_t_Root *>(_g4_sf + 8u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 16u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 32u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 48u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 52u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 56u);
+  int Root;
+  alignas(16) int v24;
+  alignas(16) unsigned int v25[4];
+  int v26;
+  gameswf::Self *v27;
+  gameswf::RefCounted::Self *v28;
 
   v1 = *(gameswf::Player::Self ***)(a1 + 4);
   if ( v1 != nullptr && (*((uint8_t (**)(uint32_t, int))*v1 + 2))(*(uint32_t *)(a1 + 4), 65) == 0 )

@@ -120,19 +120,9 @@ int chatv2::Requests::IRequest::SetNextExecutionTime(chatv2::Requests::IRequest:
 {
   unsigned int v1;
   int64_t v2; // rax
-  typedef unsigned int _g4_t_v4;
-  typedef struct timespec _g4_t_tp;
-  typedef int _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v4)) > _g4_s0 ? (4u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_tp)) > _g4_s1 ? (16u + sizeof(_g4_t_tp)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v6)) > _g4_s2 ? (24u + sizeof(_g4_t_v6)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-  _g4_t_tp &tp = *reinterpret_cast<_g4_t_tp *>(_g4_sf + 16u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 24u);
+  unsigned int v4;
+  alignas(16) struct timespec tp;
+  int v6;
 
   v1 = *((uint32_t *)self + 3) + 1;
   *((uint32_t *)self + 3) = v1;

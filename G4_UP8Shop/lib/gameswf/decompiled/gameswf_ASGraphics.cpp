@@ -182,16 +182,8 @@ int gameswf::ASGraphics::beginFill(int a1)
   int v2;
   bool v3; // cc
   float v4; // xmm0_4
-  typedef double _g4_t_v6;
-  typedef uint8_t _g4_t_v7[16];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v7)) > _g4_s1 ? (16u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 16u);
+  double v6;
+  alignas(16) uint8_t v7[16];
 
   v1 = *(gameswf::Canvas::Self ***)(a1 + 4);
   if ( v1 != nullptr && (*((uint8_t (**)(uint32_t, int))*v1 + 2))(*(uint32_t *)(a1 + 4), 49) == 0 )
@@ -336,16 +328,8 @@ int gameswf::ASGraphics::lineStyle(int a1)
   bool v10; // cc
   long double v11; // fst7
   float v12; // xmm0_4
-  typedef int _g4_t_v13;
-  typedef uint8_t _g4_t_v14[16];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v13)) > _g4_s0 ? (4u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v14)) > _g4_s1 ? (16u + sizeof(_g4_t_v14)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 4u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 16u);
+  int v13;
+  alignas(16) uint8_t v14[16];
 
   v1 = *(gameswf::Canvas::Self ***)(a1 + 4);
   if ( v1 != nullptr && (*((uint8_t (**)(uint32_t, int))*v1 + 2))(*(uint32_t *)(a1 + 4), 49) == 0 )
@@ -402,64 +386,24 @@ gameswf::ASGraphics::Self * gameswf::ASGraphics::Construct(gameswf::CharacterDef
   gameswf::Canvas::Self *v3;
   gameswf::CharacterDef::Self *v4;
   gameswf::RefCounted::Self *GenericCharacter;
-  typedef uint8_t _g4_t_v7[12];
-  typedef uint8_t _g4_t_v8[12];
-  typedef uint8_t _g4_t_v9[12];
-  typedef uint8_t _g4_t_v10[12];
-  typedef uint8_t _g4_t_v11[12];
-  typedef uint8_t _g4_t_v12[12];
-  typedef uint8_t _g4_t_v13[12];
-  typedef uint8_t _g4_t_v14[12];
-  typedef uint8_t _g4_t_v15[12];
-  typedef uint8_t _g4_t_v16[20];
-  typedef uint8_t _g4_t_v17[20];
-  typedef uint8_t _g4_t_v18[20];
-  typedef uint8_t _g4_t_v19[20];
-  typedef uint8_t _g4_t_v20[20];
-  typedef uint8_t _g4_t_v21[20];
-  typedef uint8_t _g4_t_v22[20];
-  typedef uint8_t _g4_t_v23[20];
-  typedef uint8_t _g4_t_v24[48];
-  enum : size_t {
-    _g4_s0 = 384u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v8)) > _g4_s1 ? (12u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v9)) > _g4_s2 ? (24u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v10)) > _g4_s3 ? (36u + sizeof(_g4_t_v10)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v11)) > _g4_s4 ? (48u + sizeof(_g4_t_v11)) : _g4_s4,
-    _g4_s6 = (60u + sizeof(_g4_t_v12)) > _g4_s5 ? (60u + sizeof(_g4_t_v12)) : _g4_s5,
-    _g4_s7 = (72u + sizeof(_g4_t_v13)) > _g4_s6 ? (72u + sizeof(_g4_t_v13)) : _g4_s6,
-    _g4_s8 = (84u + sizeof(_g4_t_v14)) > _g4_s7 ? (84u + sizeof(_g4_t_v14)) : _g4_s7,
-    _g4_s9 = (96u + sizeof(_g4_t_v15)) > _g4_s8 ? (96u + sizeof(_g4_t_v15)) : _g4_s8,
-    _g4_s10 = (108u + sizeof(_g4_t_v16)) > _g4_s9 ? (108u + sizeof(_g4_t_v16)) : _g4_s9,
-    _g4_s11 = (128u + sizeof(_g4_t_v17)) > _g4_s10 ? (128u + sizeof(_g4_t_v17)) : _g4_s10,
-    _g4_s12 = (148u + sizeof(_g4_t_v18)) > _g4_s11 ? (148u + sizeof(_g4_t_v18)) : _g4_s11,
-    _g4_s13 = (168u + sizeof(_g4_t_v19)) > _g4_s12 ? (168u + sizeof(_g4_t_v19)) : _g4_s12,
-    _g4_s14 = (188u + sizeof(_g4_t_v20)) > _g4_s13 ? (188u + sizeof(_g4_t_v20)) : _g4_s13,
-    _g4_s15 = (208u + sizeof(_g4_t_v21)) > _g4_s14 ? (208u + sizeof(_g4_t_v21)) : _g4_s14,
-    _g4_s16 = (228u + sizeof(_g4_t_v22)) > _g4_s15 ? (228u + sizeof(_g4_t_v22)) : _g4_s15,
-    _g4_s17 = (248u + sizeof(_g4_t_v23)) > _g4_s16 ? (248u + sizeof(_g4_t_v23)) : _g4_s16,
-    _g4_s18 = (268u + sizeof(_g4_t_v24)) > _g4_s17 ? (268u + sizeof(_g4_t_v24)) : _g4_s17
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s18];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 24u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 36u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 48u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 60u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 72u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 84u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 96u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 108u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 128u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 148u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 168u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 188u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 208u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 228u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 248u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 268u);
+  alignas(16) uint8_t v7[12];
+  alignas(4) uint8_t v8[12];
+  alignas(8) uint8_t v9[12];
+  alignas(4) uint8_t v10[12];
+  alignas(16) uint8_t v11[12];
+  alignas(4) uint8_t v12[12];
+  alignas(8) uint8_t v13[12];
+  alignas(4) uint8_t v14[12];
+  alignas(16) uint8_t v15[12];
+  alignas(4) uint8_t v16[20];
+  alignas(16) uint8_t v17[20];
+  alignas(4) uint8_t v18[20];
+  alignas(8) uint8_t v19[20];
+  alignas(4) uint8_t v20[20];
+  alignas(16) uint8_t v21[20];
+  alignas(4) uint8_t v22[20];
+  alignas(8) uint8_t v23[20];
+  alignas(4) uint8_t v24[48];
 
   gameswf::ASObject::ConstructLegacy((gameswf::ASObject::Self *)self, a2);
   *self = (gameswf::CharacterDef::Self *)((uint32_t)(uintptr_t)&off_2090608);

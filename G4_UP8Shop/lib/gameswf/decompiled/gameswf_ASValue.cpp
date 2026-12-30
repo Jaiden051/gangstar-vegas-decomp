@@ -1288,16 +1288,8 @@ const char * gameswf::ASValue::typeof(gameswf::ASValue::Self *self)
 {
   int v1;
   const char *result;
-  typedef const char *_g4_t_v3;
-  typedef uint8_t _g4_t_v4[16];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v4)) > _g4_s1 ? (20u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 20u);
+  const char *v3;
+  alignas(4) uint8_t v4[16];
 
   switch ( *(uint8_t *)self )
   {
@@ -1587,16 +1579,8 @@ char gameswf::ASValue::toBool(gameswf::ASValue::Self *self)
   char *v2;
   int v3;
   int v4;
-  typedef char _g4_t_v5;
-  typedef uint8_t _g4_t_v6[16];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v6)) > _g4_s1 ? (20u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 20u);
+  char v5;
+  alignas(4) uint8_t v6[16];
 
   switch ( *(uint8_t *)self )
   {
@@ -1646,19 +1630,9 @@ long double gameswf::ASValue::toNumber(gameswf::ASValue::Self *self)
   int v2;
   double *v3;
   int v4;
-  typedef const char *_g4_t_v5;
-  typedef double _g4_t_v6;
-  typedef uint8_t _g4_t_v7[16];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (40u + sizeof(_g4_t_v6)) > _g4_s1 ? (40u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (52u + sizeof(_g4_t_v7)) > _g4_s2 ? (52u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 40u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 52u);
+  const char *v5;
+  double v6;
+  alignas(4) uint8_t v7[16];
 
   result = 0.0;
   switch ( *(uint8_t *)self )

@@ -80,16 +80,8 @@ int gaia::GameloftID::Android_IsFirstRun()
 {
   int isSharedValue;
   char *v1;
-  typedef uint8_t _g4_t_v3;
-  typedef DataSharing::Self *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v4)) > _g4_s1 ? (28u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 28u);
+  uint8_t v3;
+  DataSharing::Self *v4;
 
   gaia::GameloftID::Android_GetKeynameStore_FirstLanchMarker((gaia::GameloftID::Self *)&v4);
   isSharedValue = DataSharing_isSharedValue(v4);
@@ -112,13 +104,7 @@ DataSharing::Self * gaia::GameloftID::Android_MarkAsSecondRun()
 {
   DataSharing::Self *result;
   char *v1;
-  typedef DataSharing::Self *_g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
+  DataSharing::Self *v2;
 
   gaia::GameloftID::Android_GetKeynameStore_FirstLanchMarker((gaia::GameloftID::Self *)&v2);
   DataSharing_setSharedValue(v2, (DataSharing::Self *)"false");

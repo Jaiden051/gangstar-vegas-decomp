@@ -507,16 +507,8 @@ int iap::Controller::ProcessEvent(int ***self, const iap::Event::Self *a2)
   const char *Type;
   int Data;
   const char *v8;
-  typedef int _g4_t_v9;
-  typedef unsigned int _g4_t_v10[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v9)) > _g4_s0 ? (12u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v10)) > _g4_s1 ? (28u + sizeof(_g4_t_v10)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
+  int v9;
+  unsigned int v10[8];
 
   if ( strcmp((const char *)iap::Event::GetType(a2), "result") != 0 )
   {

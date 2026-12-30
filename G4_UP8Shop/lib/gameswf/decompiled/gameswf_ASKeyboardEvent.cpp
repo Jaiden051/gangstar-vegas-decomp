@@ -91,43 +91,17 @@ gameswf::Self ** gameswf::ASKeyboardEvent::createClass(gameswf::ASKeyboardEvent:
   gameswf::Self **v1;
   gameswf::String::Self *v2;
   gameswf::String::Self *v3;
-  typedef gameswf::ASClass::Self *_g4_t_Class;
-  typedef int *_g4_t_v6;
-  typedef uint8_t _g4_t_v7[12];
-  typedef const gameswf::String::Self *_g4_t_v8[3];
-  typedef const gameswf::String::Self *_g4_t_v9[3];
-  typedef uint8_t _g4_t_v10[20];
-  typedef uint8_t _g4_t_v11[20];
-  typedef char _g4_t_v12[20];
-  typedef uint8_t _g4_t_v13[20];
-  typedef char _g4_t_v14[20];
-  typedef uint8_t _g4_t_v15[48];
-  enum : size_t {
-    _g4_s0 = 272u,
-    _g4_s1 = (8u + sizeof(_g4_t_Class)) > _g4_s0 ? (8u + sizeof(_g4_t_Class)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v6)) > _g4_s1 ? (12u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v7)) > _g4_s2 ? (20u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v8)) > _g4_s3 ? (32u + sizeof(_g4_t_v8)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v9)) > _g4_s4 ? (44u + sizeof(_g4_t_v9)) : _g4_s4,
-    _g4_s6 = (56u + sizeof(_g4_t_v10)) > _g4_s5 ? (56u + sizeof(_g4_t_v10)) : _g4_s5,
-    _g4_s7 = (76u + sizeof(_g4_t_v11)) > _g4_s6 ? (76u + sizeof(_g4_t_v11)) : _g4_s6,
-    _g4_s8 = (96u + sizeof(_g4_t_v12)) > _g4_s7 ? (96u + sizeof(_g4_t_v12)) : _g4_s7,
-    _g4_s9 = (116u + sizeof(_g4_t_v13)) > _g4_s8 ? (116u + sizeof(_g4_t_v13)) : _g4_s8,
-    _g4_s10 = (136u + sizeof(_g4_t_v14)) > _g4_s9 ? (136u + sizeof(_g4_t_v14)) : _g4_s9,
-    _g4_s11 = (156u + sizeof(_g4_t_v15)) > _g4_s10 ? (156u + sizeof(_g4_t_v15)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_Class &Class = *reinterpret_cast<_g4_t_Class *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 20u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 44u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 56u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 76u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 96u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 116u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 136u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 156u);
+  gameswf::ASClass::Self *Class;
+  int *v6;
+  alignas(4) uint8_t v7[12];
+  alignas(16) const gameswf::String::Self *v8[3];
+  const gameswf::String::Self *v9[3];
+  alignas(8) uint8_t v10[20];
+  alignas(4) uint8_t v11[20];
+  alignas(16) char v12[20];
+  alignas(4) uint8_t v13[20];
+  alignas(8) char v14[20];
+  alignas(4) uint8_t v15[48];
 
   v6 = *((int **)self + 4);
   sub_776320((gameswf::String::Self *)v10, (gameswf::Self *)"Event");

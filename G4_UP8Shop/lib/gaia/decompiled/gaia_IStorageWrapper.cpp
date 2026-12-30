@@ -87,13 +87,7 @@ int gaia::IStorageWrapper::GetFileWithPath(int a1, void (***a2)(int *), int a3)
 int gaia::IStorageWrapper::Remove(void (***a1)(int *), int a2)
 {
   int v2;
-  typedef char *_g4_t_filename;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_filename)) > _g4_s0 ? (12u + sizeof(_g4_t_filename)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_filename &filename = *reinterpret_cast<_g4_t_filename *>(_g4_sf + 12u);
+  char *filename;
 
   v2 = -1;
   gaia::IStorageWrapper::GetFileWithPath((int)(uintptr_t)(&filename), a1, a2);
@@ -109,19 +103,9 @@ int gaia::IStorageWrapper::Remove(void (***a1)(int *), int a2)
 // ----------------------------------------------------------------------------
 int gaia::IStorageWrapper::Rename(void (***a1)(int *), int a2, int a3)
 {
-  typedef int _g4_t_v4;
-  typedef char *_g4_t_old;
-  typedef char *_g4_t_v6[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_old)) > _g4_s1 ? (24u + sizeof(_g4_t_old)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v6)) > _g4_s2 ? (28u + sizeof(_g4_t_v6)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-  _g4_t_old &old = *reinterpret_cast<_g4_t_old *>(_g4_sf + 24u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  int v4;
+  alignas(8) char *old;
+  char *v6[4];
 
   gaia::IStorageWrapper::GetFileWithPath((int)(uintptr_t)(&old), a1, a2);
   v4 = -1;
@@ -183,13 +167,7 @@ int gaia::IStorageWrapper::GetFileSize(void (***a1)(int *), int a2, __off_t *a3)
 {
   int v3;
   struct stat buf;
-  typedef char *_g4_t_file;
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_file)) > _g4_s0 ? (12u + sizeof(_g4_t_file)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_file &file = *reinterpret_cast<_g4_t_file *>(_g4_sf + 12u);
+  char *file;
 
   v3 = -1;
   gaia::IStorageWrapper::GetFileWithPath((int)(uintptr_t)(&file), a1, a2);

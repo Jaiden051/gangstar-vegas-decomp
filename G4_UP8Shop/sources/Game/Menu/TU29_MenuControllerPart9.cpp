@@ -1376,16 +1376,8 @@ uint32_t * sub_C07A50(uint32_t *a1, int a2)
   uint32_t *v4;
   uint32_t *v5;
   int v6;
-  typedef int _g4_t_v7[3];
-  typedef int _g4_t_v8[5];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v8)) > _g4_s1 ? (24u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 24u);
+  int v7[3];
+  alignas(8) int v8[5];
 
   result = nullptr;
   if ( a2 > 0 )
@@ -3490,16 +3482,8 @@ uint32_t * g4_std::map_int_int_f837c9::opIndex(std::map<int,int> *self, int *a2)
   uint32_t *v2;
   int v3;
   uint32_t *v4;
-  typedef int _g4_t_v6[3];
-  typedef int _g4_t_v7[5];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v7)) > _g4_s1 ? (24u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 24u);
+  int v6[3];
+  alignas(8) int v7[5];
 
   v2 = *((uint32_t **)self + 2);
   v3 = *a2;

@@ -913,16 +913,8 @@ Json::Value::Self * gaia::Gaia::Initialize(gaia::BaseServiceManager::Self ***a1,
 {
   Json::Value::Self *result;
   void *v8;
-  typedef Json::Value::Self *_g4_t_v9;
-  typedef int _g4_t_v10[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v9)) > _g4_s0 ? (12u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v10)) > _g4_s1 ? (28u + sizeof(_g4_t_v10)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
+  Json::Value::Self *v9;
+  int v10[4];
 
   v10[0] = (int)(uintptr_t)(&dword_213B814);
   result = gaia::Gaia::InternalInitialize(a1, a2, a3, a4, (int)(uintptr_t)(v10), a5, a6, a7);
@@ -1019,16 +1011,8 @@ Json::Value::Self * gaia::Gaia::Initialize(gaia::Gaia::Self *a1, uint32_t *a2, c
 {
   Json::Value::Self *result;
   void *v6;
-  typedef Json::Value::Self *_g4_t_v7;
-  typedef int _g4_t_v8[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v8)) > _g4_s1 ? (28u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
+  Json::Value::Self *v7;
+  int v8[4];
 
   v8[0] = (int)(uintptr_t)(&dword_213B814);
   result = gaia::Gaia::InternalInitialize(a1, a2, (int)(uintptr_t)(v8), a3, a4, a5);

@@ -165,16 +165,8 @@ int gaia::DataParser::ConvertDataToSec(gaia::DataParser::Self *self, char *a2, c
   int v6;
   int v7;
   int result;
-  typedef time_t _g4_t_timer;
-  typedef struct tm _g4_t_tp;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_timer)) > _g4_s0 ? (0u + sizeof(_g4_t_timer)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_tp)) > _g4_s1 ? (4u + sizeof(_g4_t_tp)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_timer &timer = *reinterpret_cast<_g4_t_timer *>(_g4_sf + 0u);
-  _g4_t_tp &tp = *reinterpret_cast<_g4_t_tp *>(_g4_sf + 4u);
+  alignas(16) time_t timer;
+  struct tm tp;
 
   memset(&tp, 0, sizeof(tp));
   if ( strptime(self) == 0 )

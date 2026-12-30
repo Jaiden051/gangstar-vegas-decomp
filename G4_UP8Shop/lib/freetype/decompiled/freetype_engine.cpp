@@ -4342,13 +4342,7 @@ void * ft_mem_alloc(int a1, int n, uint32_t *a3)
 {
   void *s;
   int v4;
-  typedef int _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  int v6;
 
   s = (void *)ft_mem_qalloc(a1, n, &v6);
   v4 = v6;
@@ -4369,13 +4363,7 @@ int FT_GlyphLoader_New(int a1, uint32_t *a2)
 {
   uint32_t *v2;
   int v3;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  int v5;
 
   v2 = (uint32_t *)(ft_mem_alloc(a1, 96, &v5));
   v3 = v5;
@@ -4466,16 +4454,8 @@ char * ft_mem_realloc(int a1, int a2, int a3, int a4, int a5, int *a6)
 {
   char *v6;
   int v7;
-  typedef char *_g4_t_v9;
-  typedef int _g4_t_v10[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v9)) > _g4_s0 ? (12u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v10)) > _g4_s1 ? (28u + sizeof(_g4_t_v10)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
+  char *v9;
+  int v10[4];
 
   v10[0] = 0;
   v6 = (char *)ft_mem_qrealloc(a1, a2, a3, a4, a5, v10);
@@ -4504,13 +4484,7 @@ int FT_GlyphLoader_CheckSubGlyphs(int *a1, int a2)
   unsigned int v6;
   char *v7;
   int v8;
-  typedef int _g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v9)) > _g4_s0 ? (0u + sizeof(_g4_t_v9)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 0u);
+  alignas(16) int v9;
 
   result = 0;
   v3 = a1[3];
@@ -4548,16 +4522,8 @@ int FT_GlyphLoader_CreateExtra(int a1)
   int v7;
   int v8;
   int v9;
-  typedef char *_g4_t_v11;
-  typedef int _g4_t_v12[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v11)) > _g4_s0 ? (12u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v12)) > _g4_s1 ? (28u + sizeof(_g4_t_v12)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
+  char *v11;
+  int v12[4];
 
   v1 = ft_mem_realloc(*(uint32_t *)a1, 8, 0, 2 * *(uint32_t *)(a1 + 4), 0, v12);
   v2 = v12[0];
@@ -4818,19 +4784,9 @@ int FT_Get_Sfnt_Name(int a1, unsigned int a2, int a3)
   uint16_t v5;
   char *v6;
   int v7;
-  typedef uint32_t *_g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v8)) > _g4_s0 ? (8u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v9)) > _g4_s1 ? (12u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v10)) > _g4_s2 ? (16u + sizeof(_g4_t_v10)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 16u);
+  uint32_t *v8;
+  int v9;
+  alignas(16) int v10;
 
   result = 6;
   v10 = 6;
@@ -5255,13 +5211,7 @@ int ft_glyphslot_alloc_bitmap(uint32_t *a1, size_t a2)
   int v2;
   int v3;
   int v4;
-  typedef int _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  int v6;
 
   v2 = *(uint32_t *)(a1[1] + 100);
   v3 = a1[39];
@@ -5833,16 +5783,8 @@ void FT_CMap_Done(uint32_t *a1)
   bool v11;
   int v12;
   void (*v13)(uint32_t *);
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v14)) > _g4_s0 ? (12u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v15)) > _g4_s1 ? (28u + sizeof(_g4_t_v15)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 28u);
+  int v14;
+  int v15[8];
 
   v1 = a1;
   if ( a1 != nullptr )
@@ -6273,16 +6215,8 @@ int FT_Outline_Render(int a1, int a2, int a3)
   int v3;
   int v5;
   int v6;
-  typedef char _g4_t_i;
-  typedef int _g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (15u + sizeof(_g4_t_i)) > _g4_s0 ? (15u + sizeof(_g4_t_i)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v8)) > _g4_s1 ? (16u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 15u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
+  char i;
+  alignas(16) int v8;
 
   v3 = 33;
   if ( a1 == 0 )
@@ -6346,16 +6280,8 @@ int FT_Render_Glyph_Internal(int a1, int a2, int a3)
   int v4;
   int v5;
   int v6;
-  typedef char _g4_t_i;
-  typedef uint32_t _g4_t_v9[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (15u + sizeof(_g4_t_i)) > _g4_s0 ? (15u + sizeof(_g4_t_i)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v9)) > _g4_s1 ? (16u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 15u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
+  char i;
+  alignas(16) uint32_t v9[7];
 
   v3 = 0;
   v4 = *(uint32_t *)(a2 + 72);
@@ -16769,19 +16695,9 @@ int TT_New_Context(int a1)
   int v8;
   int v9;
   int v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v11)) > _g4_s0 ? (12u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v12)) > _g4_s1 ? (24u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v13)) > _g4_s2 ? (28u + sizeof(_g4_t_v13)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 24u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 28u);
+  int v11;
+  alignas(8) int v12;
+  int v13[4];
 
   v1 = *(uint32_t *)(a1 + 28);
   v2 = *(uint32_t *)(a1 + 8);

@@ -1579,16 +1579,8 @@ char * gameswf::SpriteInstance::notifySetMember(gameswf::SpriteInstance::Self *s
   const char *v11;
   const char *v12;
   const char *v13;
-  typedef char _g4_t_v14;
-  typedef uint8_t _g4_t_v15[28];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v14)) > _g4_s0 ? (12u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v15)) > _g4_s1 ? (16u + sizeof(_g4_t_v15)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 16u);
+  char v14;
+  alignas(16) uint8_t v15[28];
 
   result = (char *)a2;
   v3 = *(uint8_t *)a2;
@@ -4363,19 +4355,9 @@ int gameswf::SpriteInstance::addScript(gameswf::SpriteInstance::Self *self, int 
   gameswf::RefCounted::Self *v11;
   int v12;
   gameswf::hash<int, gameswf::smart_ptr<gameswf::ASFunction::Self>, gameswf::fixed_size_hash<int>> *v13;
-  typedef gameswf::hash<int, gameswf::smart_ptr<gameswf::ASFunction::Self>, gameswf::fixed_size_hash<int>> *_g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v14)) > _g4_s0 ? (8u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v15)) > _g4_s1 ? (12u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v16)) > _g4_s2 ? (16u + sizeof(_g4_t_v16)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 16u);
+  gameswf::hash<int, gameswf::smart_ptr<gameswf::ASFunction::Self>, gameswf::fixed_size_hash<int>> *v14;
+  int v15;
+  alignas(16) int v16[7];
 
   result = a2;
   v4 = (gameswf::RefCounted::Self *)(a3);

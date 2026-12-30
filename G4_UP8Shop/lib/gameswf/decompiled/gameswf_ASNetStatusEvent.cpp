@@ -48,25 +48,11 @@ gameswf::Self ** gameswf::ASNetStatusEvent::createClass(gameswf::ASNetStatusEven
 {
   gameswf::Self **v1;
   gameswf::String::Self *v2;
-  typedef uint8_t _g4_t_v4[12];
-  typedef const gameswf::String::Self *_g4_t_v5[3];
-  typedef uint8_t _g4_t_v6[20];
-  typedef char _g4_t_v7[20];
-  typedef uint8_t _g4_t_v8[48];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v5)) > _g4_s1 ? (24u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (36u + sizeof(_g4_t_v6)) > _g4_s2 ? (36u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (56u + sizeof(_g4_t_v7)) > _g4_s3 ? (56u + sizeof(_g4_t_v7)) : _g4_s3,
-    _g4_s5 = (76u + sizeof(_g4_t_v8)) > _g4_s4 ? (76u + sizeof(_g4_t_v8)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 24u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 36u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 56u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 76u);
+  alignas(4) uint8_t v4[12];
+  alignas(8) const gameswf::String::Self *v5[3];
+  alignas(4) uint8_t v6[20];
+  alignas(8) char v7[20];
+  alignas(4) uint8_t v8[48];
 
   sub_776320((gameswf::String::Self *)v6, (gameswf::Self *)"NetStatusEvent");
   v4[0] = 0;

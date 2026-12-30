@@ -5024,16 +5024,8 @@ static int g4_CMotionListener_move_d89ae0(
         uint32_t *a2)
 {
   float *RelativeTransformation;
-  typedef uint32_t _g4_t_v4[16];
-  typedef float _g4_t_v5[19];
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (64u + sizeof(_g4_t_v5)) > _g4_s1 ? (64u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 64u);
+  alignas(16) uint32_t v4[16];
+  alignas(16) float v5[19];
 
   *(uint32_t *)(a1 + 56) = *a2;
   *(uint32_t *)(a1 + 60) = a2[1];

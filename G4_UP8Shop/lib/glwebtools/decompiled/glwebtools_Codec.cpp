@@ -727,19 +727,9 @@ int glwebtools::Codec::EncodeUrlRFC1738(char **a1, int a2)
   char *v2;
   int v3;
   char v4;
-  typedef int _g4_t_v6;
-  typedef char _g4_t_v7;
-  typedef char _g4_t_v8[29];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (30u + sizeof(_g4_t_v7)) > _g4_s1 ? (30u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (31u + sizeof(_g4_t_v8)) > _g4_s2 ? (31u + sizeof(_g4_t_v8)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 30u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 31u);
+  int v6;
+  alignas(2) char v7;
+  char v8[29];
 
   v2 = *a1;
   if ( *((uint32_t *)*a1 - 3) != 0 )
@@ -790,19 +780,9 @@ int glwebtools::Codec::EncodeUrlRFC3986(char **a1, int a2)
   char *v2;
   int i;
   char v4;
-  typedef int _g4_t_v6;
-  typedef char _g4_t_v7;
-  typedef char _g4_t_v8[29];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (30u + sizeof(_g4_t_v7)) > _g4_s1 ? (30u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (31u + sizeof(_g4_t_v8)) > _g4_s2 ? (31u + sizeof(_g4_t_v8)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 30u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 31u);
+  int v6;
+  alignas(2) char v7;
+  char v8[29];
 
   v2 = *a1;
   v6 = *((uint32_t *)*a1 - 3);

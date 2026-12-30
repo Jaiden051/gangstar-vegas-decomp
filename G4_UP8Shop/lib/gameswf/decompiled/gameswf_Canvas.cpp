@@ -1033,13 +1033,7 @@ int gameswf::Canvas::closePath(gameswf::Canvas::Self *self)
   int v7;
   void *v8;
   int v9;
-  typedef g4_int128_t _g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v10)) > _g4_s0 ? (0u + sizeof(_g4_t_v10)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 0u);
+  alignas(16) g4_int128_t v10;
 
   v1 = *((uint32_t *)self + 46) + 40 * *((uint32_t *)self + 36);
   result = *(uint32_t *)(v1 + 24);

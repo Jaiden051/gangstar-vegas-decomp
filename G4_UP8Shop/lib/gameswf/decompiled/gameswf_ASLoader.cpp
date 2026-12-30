@@ -704,16 +704,8 @@ gameswf::ASLoader::Self * gameswf::ASLoader::Construct(gameswf::ASLoader::Self *
   gameswf::RefCounted::Self *v4;
   int v5;
   gameswf::Self *WeakProxy;
-  typedef uint8_t _g4_t_v8[20];
-  typedef uint8_t _g4_t_v9[48];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v8)) > _g4_s0 ? (8u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v9)) > _g4_s1 ? (28u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 28u);
+  alignas(8) uint8_t v8[20];
+  alignas(4) uint8_t v9[48];
 
   gameswf::Character::Construct(self, a2, nullptr, -1, 60);
   *((uint32_t *)self + 53) = 0;

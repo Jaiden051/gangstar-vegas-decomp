@@ -7307,19 +7307,9 @@ void * SSL_load_client_CA_file(int a1)
   int subject_name;
   int v5;
   int v6;
-  typedef void *_g4_t_v7;
-  typedef void *_g4_t_v8;
-  typedef int _g4_t_v9[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v7)) > _g4_s0 ? (8u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v8)) > _g4_s1 ? (12u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v9)) > _g4_s2 ? (16u + sizeof(_g4_t_v9)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
+  void *v7;
+  void *v8;
+  alignas(16) int v9[7];
 
   v9[0] = 0;
   v7 = (void *)sk_new(sub_12F52C0);
@@ -7385,19 +7375,9 @@ int SSL_add_file_cert_subjects_to_stack(int a1, int a2)
   int subject_name;
   int v5;
   int v6;
-  typedef int _g4_t_v8;
-  typedef void *_g4_t_v9;
-  typedef int _g4_t_v10[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v8)) > _g4_s0 ? (8u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v9)) > _g4_s1 ? (12u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v10)) > _g4_s2 ? (16u + sizeof(_g4_t_v10)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 16u);
+  int v8;
+  void *v9;
+  alignas(16) int v10[7];
 
   v10[0] = 0;
   v8 = sk_set_cmp_func(a1, sub_12F52C0);
@@ -15160,13 +15140,7 @@ int SSL_use_RSAPrivateKey_ASN1(int a1, int a2, int a3)
   int v3;
   void *v4;
   int v5;
-  typedef int _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
+  int v7;
 
   v7 = a2;
   v3 = d2i_RSAPrivateKey(0, &v7, a3);
@@ -15264,13 +15238,7 @@ int SSL_use_PrivateKey_ASN1(size_t a1, int a2, int a3, int a4)
   int *v4;
   int *v5;
   int v6;
-  typedef int _g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
+  int v8;
 
   v8 = a3;
   v4 = (int *)d2i_PrivateKey(a1, 0, &v8, a4);
@@ -15455,13 +15423,7 @@ int SSL_CTX_use_RSAPrivateKey_ASN1(int a1, int a2, int a3)
   int v3;
   void *v4;
   int v5;
-  typedef int _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
+  int v7;
 
   v7 = a2;
   v3 = d2i_RSAPrivateKey(0, &v7, a3);
@@ -15555,13 +15517,7 @@ int SSL_CTX_use_PrivateKey_ASN1(size_t a1, int a2, int a3, int a4)
   int *v4;
   int *v5;
   int v6;
-  typedef int _g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
+  int v8;
 
   v8 = a3;
   v4 = (int *)d2i_PrivateKey(a1, 0, &v8, a4);
@@ -16416,16 +16372,8 @@ int tls1_cert_verify_mac(int a1, int a2, int a3)
   int v8;
   int v10;
   int v11;
-  typedef int _g4_t_v12;
-  typedef uint8_t _g4_t_v13[36];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v12)) > _g4_s0 ? (4u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v13)) > _g4_s1 ? (8u + sizeof(_g4_t_v13)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 4u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 8u);
+  int v12;
+  alignas(8) uint8_t v13[36];
 
   v3 = *(uint32_t *)(a1 + 88);
   if ( *(uint32_t *)(v3 + 376) != 0 )

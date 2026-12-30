@@ -1781,16 +1781,8 @@ int vox::FileSystemInterface::AddFileSegmentArchive(vox::FileSystemInterface::Se
 {
   int v8;
   int v9;
-  typedef vox::FileArchive::FileRange::Self *_g4_t_v11;
-  typedef uint32_t _g4_t_v12[6];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v11)) > _g4_s0 ? (0u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (68u + sizeof(_g4_t_v12)) > _g4_s1 ? (68u + sizeof(_g4_t_v12)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 0u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 68u);
+  vox::FileArchive::FileRange::Self *v11;
+  uint32_t v12[6];
 
   vox::VoxThread::GetCurThreadId(v11);
   sub_BA06A0();
@@ -1830,16 +1822,8 @@ int vox::FileSystemInterface::AddFileSegmentArchive(vox::FileSystemInterface::Se
 int vox::FileSystemInterface::AddArchive(vox::FileSystemInterface::Self *self, const char *a2, bool a3, bool a4, bool a5)
 {
   int v5;
-  typedef vox::FileArchive::FileRange::Self *_g4_t_v7;
-  typedef uint32_t _g4_t_v8[6];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (68u + sizeof(_g4_t_v8)) > _g4_s1 ? (68u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 68u);
+  vox::FileArchive::FileRange::Self *v7;
+  uint32_t v8[6];
 
   vox::VoxThread::GetCurThreadId(v7);
   sub_BA06A0();

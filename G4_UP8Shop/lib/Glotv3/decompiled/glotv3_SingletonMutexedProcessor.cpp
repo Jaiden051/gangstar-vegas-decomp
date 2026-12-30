@@ -1339,61 +1339,23 @@ glotv3::SingletonMutexedProcessor::Self *glotv3::SingletonMutexedProcessor::Fini
   volatile int32_t *v25;
   glotv3::AsyncHTTPClient::Self *v26;
   volatile int32_t *v27;
-  typedef volatile int32_t *_g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef glotv3::TrackingManager::Self *_g4_t_v31;
-  typedef volatile int32_t *_g4_t_v32;
-  typedef glotv3::AsyncHTTPClient::Self *_g4_t_v33;
-  typedef volatile int32_t *_g4_t_v34;
-  typedef glotv3::AsyncHTTPClient::Self *_g4_t_v35;
-  typedef volatile int32_t *_g4_t_v36;
-  typedef glotv3::AsyncHTTPClient::Self *_g4_t_v37;
-  typedef volatile int32_t *_g4_t_v38[2];
-  typedef volatile int32_t *_g4_t_v39;
-  typedef char _g4_t_v40[20];
-  typedef char _g4_t_v41[20];
-  typedef char _g4_t_v42[20];
-  typedef char _g4_t_v43[20];
-  typedef char _g4_t_v44[32];
-  enum : size_t {
-    _g4_s0 = 272u,
-    _g4_s1 = (8u + sizeof(_g4_t_v28)) > _g4_s0 ? (8u + sizeof(_g4_t_v28)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v29)) > _g4_s1 ? (16u + sizeof(_g4_t_v29)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v30)) > _g4_s2 ? (20u + sizeof(_g4_t_v30)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v31)) > _g4_s3 ? (24u + sizeof(_g4_t_v31)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v32)) > _g4_s4 ? (32u + sizeof(_g4_t_v32)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v33)) > _g4_s5 ? (44u + sizeof(_g4_t_v33)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v34)) > _g4_s6 ? (48u + sizeof(_g4_t_v34)) : _g4_s6,
-    _g4_s8 = (64u + sizeof(_g4_t_v35)) > _g4_s7 ? (64u + sizeof(_g4_t_v35)) : _g4_s7,
-    _g4_s9 = (68u + sizeof(_g4_t_v36)) > _g4_s8 ? (68u + sizeof(_g4_t_v36)) : _g4_s8,
-    _g4_s10 = (72u + sizeof(_g4_t_v37)) > _g4_s9 ? (72u + sizeof(_g4_t_v37)) : _g4_s9,
-    _g4_s11 = (76u + sizeof(_g4_t_v38)) > _g4_s10 ? (76u + sizeof(_g4_t_v38)) : _g4_s10,
-    _g4_s12 = (84u + sizeof(_g4_t_v39)) > _g4_s11 ? (84u + sizeof(_g4_t_v39)) : _g4_s11,
-    _g4_s13 = (88u + sizeof(_g4_t_v40)) > _g4_s12 ? (88u + sizeof(_g4_t_v40)) : _g4_s12,
-    _g4_s14 = (108u + sizeof(_g4_t_v41)) > _g4_s13 ? (108u + sizeof(_g4_t_v41)) : _g4_s13,
-    _g4_s15 = (128u + sizeof(_g4_t_v42)) > _g4_s14 ? (128u + sizeof(_g4_t_v42)) : _g4_s14,
-    _g4_s16 = (148u + sizeof(_g4_t_v43)) > _g4_s15 ? (148u + sizeof(_g4_t_v43)) : _g4_s15,
-    _g4_s17 = (168u + sizeof(_g4_t_v44)) > _g4_s16 ? (168u + sizeof(_g4_t_v44)) : _g4_s16
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s17];
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 8u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 16u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 20u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 24u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 32u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 44u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 48u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 64u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 68u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 72u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 76u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 84u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 88u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 108u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 128u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 148u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 168u);
+  volatile int32_t *v28;
+  int v29;
+  int v30;
+  glotv3::TrackingManager::Self *v31;
+  alignas(16) volatile int32_t *v32;
+  glotv3::AsyncHTTPClient::Self *v33;
+  alignas(16) volatile int32_t *v34;
+  glotv3::AsyncHTTPClient::Self *v35;
+  volatile int32_t *v36;
+  glotv3::AsyncHTTPClient::Self *v37;
+  volatile int32_t *v38[2];
+  volatile int32_t *v39;
+  alignas(8) char v40[20];
+  alignas(4) char v41[20];
+  alignas(16) char v42[20];
+  alignas(4) char v43[20];
+  alignas(8) char v44[32];
 
   do
     v2 = pthread_mutex_lock((pthread_mutex_t *)(a2 + 13340));

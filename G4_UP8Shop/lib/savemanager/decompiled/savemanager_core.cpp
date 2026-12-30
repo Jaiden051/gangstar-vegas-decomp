@@ -2011,40 +2011,16 @@ int savemanager::SaveGameManager::LoadBufferWithGLUID(FILE **self, void **a2, in
   void *v5;
   void *v6;
   unsigned int v7;
-  typedef const unsigned int *_g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef size_t _g4_t_n;
-  typedef glwebtools::Codec::Self *_g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_ptr;
-  typedef size_t _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18[8];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v9)) > _g4_s0 ? (4u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v10)) > _g4_s1 ? (16u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_n)) > _g4_s2 ? (20u + sizeof(_g4_t_n)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v12)) > _g4_s3 ? (24u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v13)) > _g4_s4 ? (28u + sizeof(_g4_t_v13)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_ptr)) > _g4_s5 ? (44u + sizeof(_g4_t_ptr)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v15)) > _g4_s6 ? (48u + sizeof(_g4_t_v15)) : _g4_s6,
-    _g4_s8 = (52u + sizeof(_g4_t_v16)) > _g4_s7 ? (52u + sizeof(_g4_t_v16)) : _g4_s7,
-    _g4_s9 = (56u + sizeof(_g4_t_v17)) > _g4_s8 ? (56u + sizeof(_g4_t_v17)) : _g4_s8,
-    _g4_s10 = (60u + sizeof(_g4_t_v18)) > _g4_s9 ? (60u + sizeof(_g4_t_v18)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 4u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 16u);
-  _g4_t_n &n = *reinterpret_cast<_g4_t_n *>(_g4_sf + 20u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 24u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 28u);
-  _g4_t_ptr &ptr = *reinterpret_cast<_g4_t_ptr *>(_g4_sf + 44u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 48u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 52u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 56u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 60u);
+  const unsigned int *v9;
+  int v10;
+  size_t n;
+  glwebtools::Codec::Self *v12;
+  int v13;
+  int ptr;
+  alignas(16) size_t v15;
+  int v16;
+  int v17;
+  int v18[8];
 
   ptr = 0;
   v15 = 0;
@@ -3157,16 +3133,8 @@ int savemanager::IStorageWrapper::Remove(void (***a1)(int *), int a2)
 {
   int result;
   char *v3;
-  typedef int _g4_t_v4;
-  typedef char *_g4_t_filename;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_filename)) > _g4_s1 ? (28u + sizeof(_g4_t_filename)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-  _g4_t_filename &filename = *reinterpret_cast<_g4_t_filename *>(_g4_sf + 28u);
+  int v4;
+  char *filename;
 
   savemanager::IStorageWrapper::GetFileWithPath((int)(uintptr_t)(&filename), a1, a2);
   result = -1;
@@ -3302,16 +3270,8 @@ int savemanager::IStorageWrapper::GetFileSize(void (***a1)(int *), int a2, __off
   int result;
   char *v4;
   struct stat buf;
-  typedef int _g4_t_v5;
-  typedef char *_g4_t_file;
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_file)) > _g4_s1 ? (28u + sizeof(_g4_t_file)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_file &file = *reinterpret_cast<_g4_t_file *>(_g4_sf + 28u);
+  int v5;
+  char *file;
 
   savemanager::IStorageWrapper::GetFileWithPath((int)(uintptr_t)(&file), a1, a2);
   result = -1;

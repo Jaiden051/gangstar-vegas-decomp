@@ -4823,19 +4823,9 @@ ssize_t hkBsdSocket::write(hkBsdSocket::Self *self, void *buf, size_t n)
 bool hkBsdSocket::canRead(hkBsdSocket::Self *self)
 {
   bool result;
-  typedef int _g4_t_nfds;
-  typedef struct timeval _g4_t_timeout;
-  typedef fd_set _g4_t_readfds;
-  enum : size_t {
-    _g4_s0 = 256u,
-    _g4_s1 = (0u + sizeof(_g4_t_nfds)) > _g4_s0 ? (0u + sizeof(_g4_t_nfds)) : _g4_s0,
-    _g4_s2 = (40u + sizeof(_g4_t_timeout)) > _g4_s1 ? (40u + sizeof(_g4_t_timeout)) : _g4_s1,
-    _g4_s3 = (48u + sizeof(_g4_t_readfds)) > _g4_s2 ? (48u + sizeof(_g4_t_readfds)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_nfds &nfds = *reinterpret_cast<_g4_t_nfds *>(_g4_sf + 0u);
-  _g4_t_timeout &timeout = *reinterpret_cast<_g4_t_timeout *>(_g4_sf + 40u);
-  _g4_t_readfds &readfds = *reinterpret_cast<_g4_t_readfds *>(_g4_sf + 48u);
+  int nfds;
+  alignas(8) struct timeval timeout;
+  alignas(16) fd_set readfds;
 
   result = false;
   if ( *((uint32_t *)self + 8) != -1 )

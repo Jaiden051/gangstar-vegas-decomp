@@ -432,16 +432,8 @@ int gameswf::String::charAtUTF8(gameswf::String::Self *self, int a2)
 {
   char *v3;
   int result;
-  typedef const char **_g4_t_v5;
-  typedef char *_g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v5)) > _g4_s0 ? (4u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v6)) > _g4_s1 ? (16u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
+  const char **v5;
+  alignas(16) char *v6;
 
   if ( *(uint8_t *)self == 0xFF )
     v3 = *((char **)self + 3);
@@ -468,16 +460,8 @@ gameswf::String::Self * gameswf::String::toUpperUTF8(gameswf::String::Self *self
   int v2;
   int v3;
   int *UnicodeCharacter;
-  typedef char **_g4_t_v6;
-  typedef uint32_t _g4_t_v7[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v6)) > _g4_s0 ? (4u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v7)) > _g4_s1 ? (28u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
+  char **v6;
+  uint32_t v7[8];
 
   if ( *(uint8_t *)a2 == 0xFF )
     v2 = *(uint32_t *)(a2 + 12);
@@ -511,16 +495,8 @@ gameswf::String::Self * gameswf::String::toLowerUTF8(gameswf::String::Self *self
   int v2;
   int v3;
   int *UnicodeCharacter;
-  typedef char **_g4_t_v6;
-  typedef uint32_t _g4_t_v7[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v6)) > _g4_s0 ? (4u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v7)) > _g4_s1 ? (28u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
+  char **v6;
+  uint32_t v7[8];
 
   if ( *(uint8_t *)a2 == 0xFF )
     v2 = *(uint32_t *)(a2 + 12);
@@ -552,16 +528,8 @@ gameswf::String::Self * gameswf::String::toLowerUTF8(gameswf::String::Self *self
 int gameswf::String::charCountUTF8(gameswf::String::Self *self, const char *a2)
 {
   int v2;
-  typedef const char **_g4_t_v4;
-  typedef gameswf::String::Self *_g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v4)) > _g4_s0 ? (4u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v5)) > _g4_s1 ? (16u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 16u);
+  const char **v4;
+  alignas(16) gameswf::String::Self *v5;
 
   v2 = 0;
   v5 = self;
@@ -594,22 +562,10 @@ gameswf::String::Self * gameswf::String::substringUTF8(gameswf::String::Self *se
   void *v11;
   char *v12;
   int v13;
-  typedef const char **_g4_t_v15;
-  typedef uint8_t *_g4_t_v16;
-  typedef uint8_t *_g4_t_v17;
-  typedef uint8_t *_g4_t_v18;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v15)) > _g4_s0 ? (4u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v16)) > _g4_s1 ? (24u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v17)) > _g4_s2 ? (28u + sizeof(_g4_t_v17)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v18)) > _g4_s3 ? (32u + sizeof(_g4_t_v18)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 4u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 24u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 28u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 32u);
+  const char **v15;
+  uint8_t *v16;
+  uint8_t *v17;
+  alignas(16) uint8_t *v18;
 
   v4 = self;
   if ( a3 == a4 )

@@ -49,34 +49,14 @@ gameswf::Self ** gameswf::ASTimerEvent::createClass(gameswf::ASTimerEvent::Self 
   gameswf::Self **v1;
   gameswf::String::Self *v2;
   gameswf::String::Self *v3;
-  typedef uint8_t _g4_t_v5[12];
-  typedef const gameswf::String::Self *_g4_t_v6[3];
-  typedef const gameswf::String::Self *_g4_t_v7[3];
-  typedef uint8_t _g4_t_v8[20];
-  typedef char _g4_t_v9[20];
-  typedef uint8_t _g4_t_v10[20];
-  typedef char _g4_t_v11[20];
-  typedef uint8_t _g4_t_v12[48];
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v6)) > _g4_s1 ? (20u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v7)) > _g4_s2 ? (32u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v8)) > _g4_s3 ? (44u + sizeof(_g4_t_v8)) : _g4_s3,
-    _g4_s5 = (64u + sizeof(_g4_t_v9)) > _g4_s4 ? (64u + sizeof(_g4_t_v9)) : _g4_s4,
-    _g4_s6 = (84u + sizeof(_g4_t_v10)) > _g4_s5 ? (84u + sizeof(_g4_t_v10)) : _g4_s5,
-    _g4_s7 = (104u + sizeof(_g4_t_v11)) > _g4_s6 ? (104u + sizeof(_g4_t_v11)) : _g4_s6,
-    _g4_s8 = (124u + sizeof(_g4_t_v12)) > _g4_s7 ? (124u + sizeof(_g4_t_v12)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 20u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 32u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 44u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 64u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 84u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 104u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 124u);
+  alignas(8) uint8_t v5[12];
+  const gameswf::String::Self *v6[3];
+  alignas(16) const gameswf::String::Self *v7[3];
+  alignas(4) uint8_t v8[20];
+  alignas(16) char v9[20];
+  alignas(4) uint8_t v10[20];
+  alignas(8) char v11[20];
+  alignas(4) uint8_t v12[48];
 
   sub_776320((gameswf::String::Self *)v8, (gameswf::Self *)"TimerEvent");
   v5[0] = 0;

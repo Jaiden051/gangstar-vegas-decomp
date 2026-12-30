@@ -8065,16 +8065,8 @@ void sub_5B3E60(int a1, int a2)
 {
   uint32_t *j;
   int v3;
-  typedef int _g4_t_i;
-  typedef uint32_t _g4_t_v5[20];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (8u + sizeof(_g4_t_i)) > _g4_s0 ? (8u + sizeof(_g4_t_i)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v5)) > _g4_s1 ? (28u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 28u);
+  int i;
+  uint32_t v5[20];
 
   glf::FileStreamImpl::Construct((glf::IOStream::Self *)v5, a2, 26);
   v5[0] = ((uint32_t)(uintptr_t)&off_2048D28);
@@ -17388,16 +17380,8 @@ uint32_t * sub_5C4D10(uint32_t *a1, int *a2, float *a3)
   int v35;
   float *v36;
   uint32_t *v37;
-  typedef int _g4_t_v39;
-  typedef int _g4_t_v40[10];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v39)) > _g4_s0 ? (8u + sizeof(_g4_t_v39)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v40)) > _g4_s1 ? (20u + sizeof(_g4_t_v40)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 8u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 20u);
+  int v39;
+  int v40[10];
 
   v3 = a2;
   v4 = a2[8];
@@ -19434,16 +19418,8 @@ int sub_5CB170(int a1, int a2)
   char *v3;
   int *v4;
   int v5;
-  typedef char *_g4_t_v6;
-  typedef uint8_t _g4_t_v7[5];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (27u + sizeof(_g4_t_v7)) > _g4_s1 ? (27u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 27u);
+  char *v6;
+  uint8_t v7[5];
 
   result = *(uint32_t *)(*(uint32_t *)(a2 + 424) - 12);
   if ( result != 0 )
@@ -19736,16 +19712,8 @@ int sub_5CB800(int a1, int a2)
   char *v3;
   int *v4;
   int v5;
-  typedef char *_g4_t_v6;
-  typedef uint8_t _g4_t_v7[5];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (27u + sizeof(_g4_t_v7)) > _g4_s1 ? (27u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 27u);
+  char *v6;
+  uint8_t v7[5];
 
   result = *(uint32_t *)(a2 + 424);
   if ( *(uint32_t *)(result - 12) != 0 )
@@ -24715,16 +24683,8 @@ int sub_5E0530(uint32_t *a1, char a2, uint8_t a3)
   int result;
   unsigned int i;
   unsigned int j;
-  typedef char *_g4_t_v6;
-  typedef char *_g4_t_v7[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v7)) > _g4_s1 ? (12u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
+  alignas(8) char *v6;
+  char *v7[8];
 
   result = a3;
   if ( a2 != 0 )
@@ -24953,16 +24913,8 @@ int * sub_5E0B20()
   int *result;
   unsigned int v3;
   int i;
-  typedef gaia::Gaia::Self *_g4_t_v5;
-  typedef char *_g4_t_v6[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v6)) > _g4_s1 ? (28u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  gaia::Gaia::Self *v5;
+  char *v6[8];
 
   Instance = gaia::Gaia::GetInstance(v5);
   StandardUserProfile = (gaia::UserProfile::Self *)gaia::Gaia_Seshat::GetStandardUserProfile(*(gaia::Gaia_Seshat::Self **)(Instance + 568));

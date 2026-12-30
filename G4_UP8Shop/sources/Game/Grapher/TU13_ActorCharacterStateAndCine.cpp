@@ -7543,16 +7543,8 @@ int sub_84BB20(uint32_t *a1, int a2)
   int v5;
   uint32_t *v6;
   uint32_t *v7;
-  typedef uint32_t *_g4_t_v9;
-  typedef int _g4_t_v10[9];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v9)) > _g4_s0 ? (12u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v10)) > _g4_s1 ? (24u + sizeof(_g4_t_v10)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 24u);
+  uint32_t *v9;
+  alignas(8) int v10[9];
 
   if ( byte_20D6700 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6700) != 0 )
   {
@@ -7632,16 +7624,8 @@ uint32_t * g4_std::map_void_grapher_ActorContex_7fce1e::opIndex(std::map<void *,
   uint32_t *v2;
   unsigned int v3;
   uint32_t *v4;
-  typedef int _g4_t_v6[3];
-  typedef int _g4_t_v7[5];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v7)) > _g4_s1 ? (24u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 24u);
+  int v6[3];
+  alignas(8) int v7[5];
 
   v2 = *((uint32_t **)self + 2);
   v3 = (unsigned int)(uintptr_t)(*a2);

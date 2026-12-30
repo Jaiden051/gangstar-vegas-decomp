@@ -2778,22 +2778,10 @@ int vox::VoxEngineInternal::GetEmitterHandles(vox::VoxEngineInternal::Self *self
   int v8;
   int i;
   int v10;
-  typedef int _g4_t_DataObject;
-  typedef int _g4_t_v13;
-  typedef uint8_t _g4_t_v14[32];
-  typedef uint8_t _g4_t_v15[60];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_DataObject)) > _g4_s0 ? (12u + sizeof(_g4_t_DataObject)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v13)) > _g4_s1 ? (28u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v14)) > _g4_s2 ? (32u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (64u + sizeof(_g4_t_v15)) > _g4_s3 ? (64u + sizeof(_g4_t_v15)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_DataObject &DataObject = *reinterpret_cast<_g4_t_DataObject *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 28u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 32u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 64u);
+  int DataObject;
+  int v13;
+  alignas(16) uint8_t v14[32];
+  alignas(16) uint8_t v15[60];
 
   v4 = 0;
   vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 76));
