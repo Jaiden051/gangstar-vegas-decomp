@@ -3772,37 +3772,14 @@ char * glitch::collada::animation_track::CVirtualEx_collada_animation_track_3271
   int v10;
   int v11;
   __m128 v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef float _g4_t_v17[5];
-  typedef float _g4_t_v18;
-  typedef __m128 _g4_t_v19;
-  typedef double _g4_t_v20 __attribute__((aligned(1)));
-  typedef double _g4_t_v21 __attribute__((aligned(1)));
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (4u + sizeof(_g4_t_v13)) > _g4_s0 ? (4u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v14)) > _g4_s1 ? (8u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v15)) > _g4_s2 ? (12u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v16)) > _g4_s3 ? (16u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v17)) > _g4_s4 ? (16u + sizeof(_g4_t_v17)) : _g4_s4,
-    _g4_s6 = (64u + sizeof(_g4_t_v18)) > _g4_s5 ? (64u + sizeof(_g4_t_v18)) : _g4_s5,
-    _g4_s7 = (112u + sizeof(_g4_t_v19)) > _g4_s6 ? (112u + sizeof(_g4_t_v19)) : _g4_s6,
-    _g4_s8 = (132u + sizeof(_g4_t_v20)) > _g4_s7 ? (132u + sizeof(_g4_t_v20)) : _g4_s7,
-    _g4_s9 = (140u + sizeof(_g4_t_v21)) > _g4_s8 ? (140u + sizeof(_g4_t_v21)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 4u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 16u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 16u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 64u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 112u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 132u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 140u);
+  int v13;
+  int v14;
+  int v15;
+  union { alignas(16) int v16; float v17[5]; };
+  float v18;
+  alignas(16) __m128 v19;
+  double v20 __attribute__((aligned(1)));
+  double v21 __attribute__((aligned(1)));
 
   v7 = *(uint32_t *)a2;
   v8 = *((uint32_t *)a2 + 1);

@@ -7856,22 +7856,10 @@ int glitch::video::CMaterialRendererManager::getMaterialTechniqueMapID(glitch::v
 {
   int result;
   glitch::core::detail::SSharedStringHeapEntry::SData::Self *v3;
-  typedef glitch::core::detail::SSharedStringHeapEntry::SData::Self *_g4_t_v4;
-  typedef bool _g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef glitch::core::detail::SSharedStringHeapEntry::SData::Self *_g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v4)) > _g4_s0 ? (4u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v5)) > _g4_s1 ? (8u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v6)) > _g4_s2 ? (28u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v7)) > _g4_s3 ? (44u + sizeof(_g4_t_v7)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 44u);
+  glitch::core::detail::SSharedStringHeapEntry::SData::Self *v4;
+  bool v5;
+  int v6;
+  glitch::core::detail::SSharedStringHeapEntry::SData::Self *v7;
 
   v7 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                 a2,
@@ -7904,28 +7892,10 @@ int glitch::video::CMaterialRendererManager::getMaterialGroupID(glitch::video::C
   int v5;
   glitch::core::detail::SSharedStringHeapEntry::SData::Self *v6;
   glitch::core::detail::SSharedStringHeapEntry::SData::Self *v7;
-  typedef glitch::core::detail::SSharedStringHeapEntry::SData::Self *_g4_t_v8;
-  typedef bool _g4_t_v9;
-  typedef bool _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef glitch::core::detail::SSharedStringHeapEntry::SData::Self *_g4_t_v13;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v8)) > _g4_s0 ? (4u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v9)) > _g4_s1 ? (8u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v10)) > _g4_s2 ? (8u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v11)) > _g4_s3 ? (28u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v12)) > _g4_s4 ? (28u + sizeof(_g4_t_v12)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v13)) > _g4_s5 ? (44u + sizeof(_g4_t_v13)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 44u);
+  glitch::core::detail::SSharedStringHeapEntry::SData::Self *v8;
+  union { bool v9; bool v10; };
+  union { int v11; int v12; };
+  glitch::core::detail::SSharedStringHeapEntry::SData::Self *v13;
 
   v2 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                 a2,
@@ -22439,22 +22409,10 @@ bool glitch::video::CTextureMemoryPoolManager::clearSpace(glitch::video::CTextur
   int v7;
   int v8;
   signed int v14;
-  typedef glitch::video::ITexture::Self *_g4_t_v10;
-  typedef glitch::video::CTextureManager::Self *_g4_t_v11;
-  typedef glf::ReadWriteSpinLock::Self *_g4_t_v12;
-  typedef glitch::video::ITexture::Self *_g4_t_v13[8];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_v10)) > _g4_s0 ? (12u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (40u + sizeof(_g4_t_v11)) > _g4_s1 ? (40u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v12)) > _g4_s2 ? (44u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (60u + sizeof(_g4_t_v13)) > _g4_s3 ? (60u + sizeof(_g4_t_v13)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 40u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 44u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 60u);
+  glitch::video::ITexture::Self *v10;
+  glitch::video::CTextureManager::Self *v11;
+  glf::ReadWriteSpinLock::Self *v12;
+  glitch::video::ITexture::Self *v13[8];
 
   v14 = a2 - glitch::video::CTextureMemoryPoolManager::getSpaceLeft((glitch::video::CTextureMemoryPoolManager::Self *)self);
   if ( v14 <= 0 )
@@ -22548,28 +22506,11 @@ int glitch::video::CTextureMemoryPoolManager::remove(glitch::video::CTextureMemo
   int v7;
   glitch::video::ITexture::Self **v8;
   glitch::video::ITexture::Self **v9;
-  typedef glitch::video::ITexture::Self *_g4_t_v11;
-  typedef glf::ReadWriteSpinLock::Self *_g4_t_v12;
-  typedef glitch::video::ITexture::Self **_g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef uint8_t _g4_t_v15;
-  typedef glitch::video::ITexture::Self *_g4_t_v16[8];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_v11)) > _g4_s0 ? (12u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (36u + sizeof(_g4_t_v12)) > _g4_s1 ? (36u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (40u + sizeof(_g4_t_v13)) > _g4_s2 ? (40u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v14)) > _g4_s3 ? (40u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (47u + sizeof(_g4_t_v15)) > _g4_s4 ? (47u + sizeof(_g4_t_v15)) : _g4_s4,
-    _g4_s6 = (60u + sizeof(_g4_t_v16)) > _g4_s5 ? (60u + sizeof(_g4_t_v16)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 36u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 40u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 40u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 47u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 60u);
+  glitch::video::ITexture::Self *v11;
+  glf::ReadWriteSpinLock::Self *v12;
+  union { glitch::video::ITexture::Self **v13; int v14; };
+  uint8_t v15;
+  glitch::video::ITexture::Self *v16[8];
 
   v12 = (glf::ReadWriteSpinLock::Self *)((glitch::video::CTextureMemoryPoolManager::Self *)((char *)self + 24));
   glf::ReadWriteSpinLock::readLockImpl((glitch::video::CTextureMemoryPoolManager::Self *)((char *)self + 24), 0xFFFFFFFF);
@@ -23066,61 +23007,17 @@ int glitch::video::CTextureManager::makeColorKeyTexture(int a1, glitch::video::I
   unsigned int v29;
   __m128i v30;
   int16_t v31;
-  typedef glitch::video::ITexture::Self *_g4_t_v32;
-  typedef glitch::video::ITexture::Self *_g4_t_v33;
-  typedef unsigned int _g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef unsigned int _g4_t_v36;
-  typedef unsigned int _g4_t_v37;
-  typedef unsigned int _g4_t_v38;
-  typedef unsigned int _g4_t_v39;
-  typedef int _g4_t_v40;
-  typedef int _g4_t_v41;
-  typedef int _g4_t_v42;
-  typedef int _g4_t_v43;
-  typedef unsigned int _g4_t_v44;
-  typedef unsigned int _g4_t_v45;
-  typedef int _g4_t_v46;
-  typedef glitch::video::ITexture::Self *_g4_t_v47;
-  typedef int _g4_t_v48;
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (0u + sizeof(_g4_t_v32)) > _g4_s0 ? (0u + sizeof(_g4_t_v32)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v33)) > _g4_s1 ? (28u + sizeof(_g4_t_v33)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v34)) > _g4_s2 ? (32u + sizeof(_g4_t_v34)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v35)) > _g4_s3 ? (32u + sizeof(_g4_t_v35)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v36)) > _g4_s4 ? (48u + sizeof(_g4_t_v36)) : _g4_s4,
-    _g4_s6 = (48u + sizeof(_g4_t_v37)) > _g4_s5 ? (48u + sizeof(_g4_t_v37)) : _g4_s5,
-    _g4_s7 = (64u + sizeof(_g4_t_v38)) > _g4_s6 ? (64u + sizeof(_g4_t_v38)) : _g4_s6,
-    _g4_s8 = (64u + sizeof(_g4_t_v39)) > _g4_s7 ? (64u + sizeof(_g4_t_v39)) : _g4_s7,
-    _g4_s9 = (84u + sizeof(_g4_t_v40)) > _g4_s8 ? (84u + sizeof(_g4_t_v40)) : _g4_s8,
-    _g4_s10 = (84u + sizeof(_g4_t_v41)) > _g4_s9 ? (84u + sizeof(_g4_t_v41)) : _g4_s9,
-    _g4_s11 = (88u + sizeof(_g4_t_v42)) > _g4_s10 ? (88u + sizeof(_g4_t_v42)) : _g4_s10,
-    _g4_s12 = (88u + sizeof(_g4_t_v43)) > _g4_s11 ? (88u + sizeof(_g4_t_v43)) : _g4_s11,
-    _g4_s13 = (92u + sizeof(_g4_t_v44)) > _g4_s12 ? (92u + sizeof(_g4_t_v44)) : _g4_s12,
-    _g4_s14 = (92u + sizeof(_g4_t_v45)) > _g4_s13 ? (92u + sizeof(_g4_t_v45)) : _g4_s13,
-    _g4_s15 = (108u + sizeof(_g4_t_v46)) > _g4_s14 ? (108u + sizeof(_g4_t_v46)) : _g4_s14,
-    _g4_s16 = (112u + sizeof(_g4_t_v47)) > _g4_s15 ? (112u + sizeof(_g4_t_v47)) : _g4_s15,
-    _g4_s17 = (116u + sizeof(_g4_t_v48)) > _g4_s16 ? (116u + sizeof(_g4_t_v48)) : _g4_s16
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s17];
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 0u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 28u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 32u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 32u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 48u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 48u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 64u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 64u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 84u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 84u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 88u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 88u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 92u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 92u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 108u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 112u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 116u);
+  glitch::video::ITexture::Self *v32;
+  glitch::video::ITexture::Self *v33;
+  union { unsigned int v34; int v35; };
+  union { unsigned int v36; unsigned int v37; };
+  union { unsigned int v38; unsigned int v39; };
+  union { int v40; int v41; };
+  union { int v42; int v43; };
+  union { unsigned int v44; unsigned int v45; };
+  int v46;
+  alignas(16) glitch::video::ITexture::Self *v47;
+  int v48;
 
   v3 = *a2;
   result = HIBYTE(a3);

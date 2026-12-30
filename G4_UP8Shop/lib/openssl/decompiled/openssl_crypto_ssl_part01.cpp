@@ -7436,13 +7436,7 @@ int ssl_load_ciphers()
   int digestbyname;
   int str;
   int result;
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
+  alignas(16) int v3;
 
   dword_2116F20 = EVP_get_cipherbyname("DES-CBC");
   dword_2116F24 = EVP_get_cipherbyname("DES-EDE3-CBC");
@@ -19649,19 +19643,8 @@ uint32_t * d2i_AutoPrivateKey(uint32_t **a1, uint32_t *a2, int a3)
   int v5;
   uint32_t *result;
   int v7;
-  typedef size_t _g4_t_v8;
-  typedef uint32_t *_g4_t_v9;
-  typedef uint32_t _g4_t_v10[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v9)) > _g4_s1 ? (12u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v10)) > _g4_s2 ? (28u + sizeof(_g4_t_v10)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
+  union { size_t v8; uint32_t *v9; };
+  uint32_t v10[4];
 
   v10[0] = *a2;
   v3 = (void *)d2i_ASN1_SEQUENCE_ANY(0, v10, a3);

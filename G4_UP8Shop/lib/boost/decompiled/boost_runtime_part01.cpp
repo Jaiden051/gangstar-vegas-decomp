@@ -6673,37 +6673,11 @@ unsigned int boost::intrusive::rbtree_algorithms_intrusive_rbtree_node_tr_88efc7
   unsigned int *v34;
   unsigned int *v35;
   unsigned int v36;
-  typedef unsigned int _g4_t_v37;
-  typedef unsigned int _g4_t_v38;
-  typedef unsigned int _g4_t_v39;
-  typedef unsigned int _g4_t_v40;
-  typedef unsigned int _g4_t_v41;
-  typedef int _g4_t_v42;
-  typedef int _g4_t_v43;
-  typedef unsigned int *_g4_t_v44;
-  typedef uint32_t *_g4_t_v45;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v37)) > _g4_s0 ? (12u + sizeof(_g4_t_v37)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v38)) > _g4_s1 ? (12u + sizeof(_g4_t_v38)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v39)) > _g4_s2 ? (16u + sizeof(_g4_t_v39)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v40)) > _g4_s3 ? (16u + sizeof(_g4_t_v40)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v41)) > _g4_s4 ? (16u + sizeof(_g4_t_v41)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v42)) > _g4_s5 ? (20u + sizeof(_g4_t_v42)) : _g4_s5,
-    _g4_s7 = (20u + sizeof(_g4_t_v43)) > _g4_s6 ? (20u + sizeof(_g4_t_v43)) : _g4_s6,
-    _g4_s8 = (28u + sizeof(_g4_t_v44)) > _g4_s7 ? (28u + sizeof(_g4_t_v44)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v45)) > _g4_s8 ? (44u + sizeof(_g4_t_v45)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 12u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 12u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 16u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 16u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 16u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 20u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 20u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 28u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 44u);
+  union { unsigned int v37; unsigned int v38; };
+  union { unsigned int v39; unsigned int v40; unsigned int v41; };
+  union { int v42; int v43; };
+  unsigned int *v44;
+  uint32_t *v45;
 
   while ( 1 )
   {

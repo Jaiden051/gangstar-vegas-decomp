@@ -143,25 +143,11 @@ int hkpShapeDisplayBuilder::buildShapeDisplay_MultiSphere(int a1, int a2, int a3
   int result;
   hkDisplaySphere::Self *v7;
   int v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_address;
-  typedef uint32_t *_g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef uint32_t _g4_t_v13[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v9)) > _g4_s0 ? (12u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_address)) > _g4_s1 ? (20u + sizeof(_g4_t_address)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v11)) > _g4_s2 ? (24u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v12)) > _g4_s3 ? (28u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v13)) > _g4_s4 ? (32u + sizeof(_g4_t_v13)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_address &address = *reinterpret_cast<_g4_t_address *>(_g4_sf + 20u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 24u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 32u);
+  int v9;
+  int address;
+  uint32_t *v11;
+  int v12;
+  alignas(16) uint32_t v13[7];
 
   v4 = (uint32_t *)(a2 + 32);
   result = *(uint32_t *)(a2 + 16);
@@ -279,28 +265,11 @@ char * hkpShapeDisplayBuilder::buildPartialShapeDisplay_MultiSphere(char *a1, in
   int v12;
   int v13;
   char v14;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_address;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef hkDisplaySphere::Self *_g4_t_v20;
-  typedef uint32_t _g4_t_v21[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v16)) > _g4_s0 ? (12u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_address)) > _g4_s1 ? (20u + sizeof(_g4_t_address)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v18)) > _g4_s2 ? (24u + sizeof(_g4_t_v18)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v19)) > _g4_s3 ? (28u + sizeof(_g4_t_v19)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v20)) > _g4_s4 ? (28u + sizeof(_g4_t_v20)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v21)) > _g4_s5 ? (32u + sizeof(_g4_t_v21)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
-  _g4_t_address &address = *reinterpret_cast<_g4_t_address *>(_g4_sf + 20u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 24u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 28u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 28u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 32u);
+  int v16;
+  int address;
+  int v18;
+  union { int v19; hkDisplaySphere::Self *v20; };
+  alignas(16) uint32_t v21[7];
 
   v8 = *(uint32_t *)(a7 + 20);
   if ( v8 == -1 )

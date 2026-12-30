@@ -255,22 +255,9 @@ gameswf::Self * gameswf::ASPackage::registerClass(gameswf::ASPackage::Self *self
   gameswf::Self *WeakProxy;
   const char *v17;
   int v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef gameswf::String::Self *_g4_t_v21;
-  typedef gameswf::RefCounted::Self *_g4_t_v22;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v19)) > _g4_s0 ? (4u + sizeof(_g4_t_v19)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v20)) > _g4_s1 ? (4u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v21)) > _g4_s2 ? (12u + sizeof(_g4_t_v21)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v22)) > _g4_s3 ? (28u + sizeof(_g4_t_v22)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 4u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 4u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 12u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 28u);
+  union { int v19; int v20; };
+  gameswf::String::Self *v21;
+  gameswf::RefCounted::Self *v22;
 
   v21 = (gameswf::String::Self *)((gameswf::ASClass::Self *)((char *)a2 + 40));
   v2 = *((uint32_t *)self + 10);

@@ -165,16 +165,8 @@ glotv3::TrackingManager::Self * glotv3::TrackingManager::GetFedAccessToken(glotv
 {
   int v2;
   int v3;
-  typedef int (**_g4_t_v5)(std::exception *);
-  typedef int (**_g4_t_v6)(std::exception *);
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v6)) > _g4_s1 ? (28u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  union { int (**v5)(std::exception *); alignas(8) uint8_t _g4_pad_v5[20]; };
+  union { int (**v6)(std::exception *); alignas(4) uint8_t _g4_pad_v6[20]; };
 
   do
     v2 = pthread_mutex_lock((pthread_mutex_t *)&glotv3::TrackingManager::s_FedAccessTokenMutex);
@@ -206,16 +198,8 @@ int glotv3::TrackingManager::SetFedAccessToken(int a1, int a2)
 {
   int v2;
   int result;
-  typedef int (**_g4_t_v4)(std::exception *);
-  typedef int (**_g4_t_v5)(std::exception *);
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v4)) > _g4_s0 ? (8u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v5)) > _g4_s1 ? (28u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 28u);
+  union { int (**v4)(std::exception *); alignas(8) uint8_t _g4_pad_v4[20]; };
+  union { int (**v5)(std::exception *); alignas(4) uint8_t _g4_pad_v5[20]; };
 
   do
     v2 = pthread_mutex_lock((pthread_mutex_t *)&glotv3::TrackingManager::s_FedAccessTokenMutex);

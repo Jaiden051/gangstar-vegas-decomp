@@ -2514,16 +2514,8 @@ int gameswf::render_handler_glitch::drawImpl(gameswf::RenderHandler::Self *a1, i
   const bool *v5;
   gameswf::BufferedRenderer::Self *v6;
   uint16_t v7;
-  typedef gameswf::Point::Self *_g4_t_v8;
-  typedef uint32_t _g4_t_v9[9];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v8)) > _g4_s0 ? (8u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v9)) > _g4_s1 ? (24u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 24u);
+  gameswf::Point::Self *v8;
+  alignas(8) uint32_t v9[9];
 
   if ( *(uint8_t *)a2 == 2 )
     return gameswf::render_handler_glitch::drawLineStrip((gameswf::render_handler_glitch::Self *)(a1), *(float **)(a2 + 4), *(uint16_t *)(a2 + 12));

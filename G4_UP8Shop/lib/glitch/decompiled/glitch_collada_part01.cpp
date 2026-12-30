@@ -11910,22 +11910,9 @@ int glitch::collada::ps::CParticleSystemBatcher::createVertexBuffer(
   glitch::video::CVertexStreams::Self *v8;
   glitch::video::CVertexStreams::Self *v9;
   glitch::video::CVertexStreams::Self *v10;
-  typedef glitch::video::CVertexStreams::Self *_g4_t_v12;
-  typedef glitch::video::CVertexStreams::Self *_g4_t_v13;
-  typedef unsigned int _g4_t_v14;
-  typedef glitch::video::CVertexStreams::Self *_g4_t_v15[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v12)) > _g4_s0 ? (8u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v13)) > _g4_s1 ? (8u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v14)) > _g4_s2 ? (12u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v15)) > _g4_s3 ? (16u + sizeof(_g4_t_v15)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 8u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 8u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 16u);
+  union { glitch::video::CVertexStreams::Self *v12; glitch::video::CVertexStreams::Self *v13; };
+  unsigned int v14;
+  alignas(16) glitch::video::CVertexStreams::Self *v15[7];
 
   v15[6] = (glitch::video::CVertexStreams::Self *)&self;
   v3 = self;

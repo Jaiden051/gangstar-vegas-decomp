@@ -196,25 +196,10 @@ char * glitch::memory::SPoolMap_SProcessBufferPoolUserAl_7950a9::get(glitch::mem
   glitch::memory::SPoolMap<glitch::core::SProcessBufferPoolUserAllocator> **v5;
   glitch::memory::SPoolMap<glitch::core::SProcessBufferPoolUserAllocator> *v6;
   char v8;
-  typedef int _g4_t_v9;
-  typedef char _g4_t_v10;
-  typedef glitch::memory::SPoolMap<glitch::core::SProcessBufferPoolUserAllocator> **_g4_t_v11;
-  typedef glitch::memory::SPoolMap<glitch::core::SProcessBufferPoolUserAllocator> *_g4_t_v12;
-  typedef glitch::memory::SPoolMap<glitch::core::SProcessBufferPoolUserAllocator> **_g4_t_v13;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v9)) > _g4_s0 ? (4u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v10)) > _g4_s1 ? (24u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v11)) > _g4_s2 ? (24u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v12)) > _g4_s3 ? (28u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v13)) > _g4_s4 ? (32u + sizeof(_g4_t_v13)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 4u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 24u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 24u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 32u);
+  int v9;
+  union { char v10; glitch::memory::SPoolMap<glitch::core::SProcessBufferPoolUserAllocator> **v11; };
+  glitch::memory::SPoolMap<glitch::core::SProcessBufferPoolUserAllocator> *v12;
+  alignas(16) glitch::memory::SPoolMap<glitch::core::SProcessBufferPoolUserAllocator> **v13;
 
   v2 = nullptr;
   v3 = *self;

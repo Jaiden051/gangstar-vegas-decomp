@@ -1354,22 +1354,9 @@ chatv2::Core::ChatLibEngine::Self * chatv2::Core::ChatLibEngine::GetResponse(cha
   int v10;
   int *v12;
   int v13;
-  typedef volatile int32_t *_g4_t_v14;
-  typedef volatile int32_t *_g4_t_v15;
-  typedef int (**_g4_t_v16)(std::exception *);
-  typedef int (**_g4_t_v17)(std::exception *);
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_v14)) > _g4_s0 ? (12u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v15)) > _g4_s1 ? (12u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v16)) > _g4_s2 ? (24u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v17)) > _g4_s3 ? (44u + sizeof(_g4_t_v17)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 24u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 44u);
+  union { volatile int32_t *v14; volatile int32_t *v15; };
+  union { int (**v16)(std::exception *); alignas(8) uint8_t _g4_pad_v16[20]; };
+  union { int (**v17)(std::exception *); alignas(4) uint8_t _g4_pad_v17[20]; };
 
   *(uint32_t *)self = 0;
   *((uint32_t *)self + 1) = 0;

@@ -626,19 +626,8 @@ void gaia::ThreadManagerService::Construct(gaia::ThreadManagerService::Self *sel
   char *dest;
   char *v6;
   void *v7;
-  typedef char *_g4_t_v8;
-  typedef char *_g4_t_v9;
-  typedef int _g4_t_v10[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v9)) > _g4_s1 ? (12u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v10)) > _g4_s2 ? (28u + sizeof(_g4_t_v10)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
+  union { char *v8; char *v9; };
+  int v10[4];
 
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2095E80);
   *((uint32_t *)self + 3) = 0;

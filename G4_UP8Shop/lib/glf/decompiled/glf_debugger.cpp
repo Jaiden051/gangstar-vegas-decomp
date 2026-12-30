@@ -1800,16 +1800,8 @@ void glf::debugger::Tweakable::LoadXML(glf::debugger::Tweakable::Self *self, glf
   int v5;
   int v6;
   void *v7;
-  typedef char *_g4_t_s;
-  typedef uint16_t _g4_t_v9[17];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_s)) > _g4_s0 ? (8u + sizeof(_g4_t_s)) : _g4_s0,
-    _g4_s2 = (26u + sizeof(_g4_t_v9)) > _g4_s1 ? (26u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 26u);
+  char *s;
+  uint16_t v9[17];
 
   G4_VCALL<void>(a2, 60, 0, 0);
   v2 = G4_VCALL<int>(a2, 52);

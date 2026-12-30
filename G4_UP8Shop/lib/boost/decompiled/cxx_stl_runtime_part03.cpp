@@ -8906,16 +8906,8 @@ const void ** sub_193A9B0(const void **a1, size_t a2, unsigned int a3, int *a4, 
   unsigned int v7;
   int v8;
   uint8_t *dest;
-  typedef char *_g4_t_v11;
-  typedef uint16_t _g4_t_v12[9];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v11)) > _g4_s0 ? (12u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (26u + sizeof(_g4_t_v12)) > _g4_s1 ? (26u + sizeof(_g4_t_v12)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 26u);
+  char *v11;
+  uint16_t v12[9];
 
   v5 = a1;
   v6 = (int *)*a1;

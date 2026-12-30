@@ -128,16 +128,8 @@ FILE * gaia::IStorageWrapper::OpenFile(void (***a1)(int *), int a2, int a3)
 {
   char *v3;
   FILE *v4;
-  typedef char *_g4_t_filename;
-  typedef char *_g4_t_modes[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_filename)) > _g4_s0 ? (8u + sizeof(_g4_t_filename)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_modes)) > _g4_s1 ? (12u + sizeof(_g4_t_modes)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_filename &filename = *reinterpret_cast<_g4_t_filename *>(_g4_sf + 8u);
-  _g4_t_modes &modes = *reinterpret_cast<_g4_t_modes *>(_g4_sf + 12u);
+  alignas(8) char *filename;
+  char *modes[4];
 
   gaia::IStorageWrapper::GetFileWithPath((int)(uintptr_t)(&filename), a1, a2);
   v3 = filename;

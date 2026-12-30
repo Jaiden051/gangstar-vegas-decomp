@@ -9517,34 +9517,12 @@ long double glitch::io::CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e::getAttri
   wchar_t *v30;
   wchar_t v31;
   const char *v32;
-  typedef int *_g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef unsigned int _g4_t_v36;
-  typedef size_t _g4_t_v37;
-  typedef unsigned int _g4_t_v38;
-  typedef wchar_t *_g4_t_v39;
-  typedef char *_g4_t_nptr[3];
-  typedef wchar_t *_g4_t_s2[5];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v34)) > _g4_s0 ? (0u + sizeof(_g4_t_v34)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v35)) > _g4_s1 ? (4u + sizeof(_g4_t_v35)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v36)) > _g4_s2 ? (20u + sizeof(_g4_t_v36)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v37)) > _g4_s3 ? (24u + sizeof(_g4_t_v37)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v38)) > _g4_s4 ? (24u + sizeof(_g4_t_v38)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v39)) > _g4_s5 ? (24u + sizeof(_g4_t_v39)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_nptr)) > _g4_s6 ? (32u + sizeof(_g4_t_nptr)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_s2)) > _g4_s7 ? (44u + sizeof(_g4_t_s2)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 0u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 4u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 20u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 24u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 24u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 24u);
-  _g4_t_nptr &nptr = *reinterpret_cast<_g4_t_nptr *>(_g4_sf + 32u);
-  _g4_t_s2 &s2 = *reinterpret_cast<_g4_t_s2 *>(_g4_sf + 44u);
+  int *v34;
+  int v35;
+  unsigned int v36;
+  union { size_t v37; unsigned int v38; wchar_t *v39; };
+  alignas(16) char *nptr[3];
+  wchar_t *s2[5];
 
   v2 = 0.0;
   if ( a2 != nullptr )

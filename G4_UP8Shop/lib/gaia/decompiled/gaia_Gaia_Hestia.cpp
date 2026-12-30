@@ -54,34 +54,11 @@ char * gaia::Gaia_Hestia::DecryptConfig(int a1, int *a2, int a3)
   int v9;
   int v10;
   void *v12;
-  typedef char *_g4_t_s2;
-  typedef char *_g4_t_s2a;
-  typedef char *_g4_t_s2b;
-  typedef char *_g4_t_s2c;
-  typedef char _g4_t_v17;
-  typedef uint8_t _g4_t_v18[7];
-  typedef int _g4_t_v19;
-  typedef char _g4_t_v20[60];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_s2)) > _g4_s0 ? (12u + sizeof(_g4_t_s2)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_s2a)) > _g4_s1 ? (12u + sizeof(_g4_t_s2a)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_s2b)) > _g4_s2 ? (12u + sizeof(_g4_t_s2b)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_s2c)) > _g4_s3 ? (12u + sizeof(_g4_t_s2c)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v17)) > _g4_s4 ? (20u + sizeof(_g4_t_v17)) : _g4_s4,
-    _g4_s6 = (21u + sizeof(_g4_t_v18)) > _g4_s5 ? (21u + sizeof(_g4_t_v18)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v19)) > _g4_s6 ? (28u + sizeof(_g4_t_v19)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v20)) > _g4_s7 ? (32u + sizeof(_g4_t_v20)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_s2 &s2 = *reinterpret_cast<_g4_t_s2 *>(_g4_sf + 12u);
-  _g4_t_s2a &s2a = *reinterpret_cast<_g4_t_s2a *>(_g4_sf + 12u);
-  _g4_t_s2b &s2b = *reinterpret_cast<_g4_t_s2b *>(_g4_sf + 12u);
-  _g4_t_s2c &s2c = *reinterpret_cast<_g4_t_s2c *>(_g4_sf + 12u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 20u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 21u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 28u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 32u);
+  union { char *s2; char *s2a; char *s2b; char *s2c; };
+  alignas(4) char v17;
+  uint8_t v18[7];
+  int v19;
+  alignas(16) char v20[60];
 
   v3 = 0;
   s = nullptr;
@@ -759,25 +736,10 @@ unsigned int gaia::Gaia_Hestia::InvalidateConfigsStartingFrom(long double a1, ga
   char **v11;
   int v12;
   char **v13;
-  typedef uint32_t *_g4_t_v14;
-  typedef uint32_t *_g4_t_v15;
-  typedef char *_g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v14)) > _g4_s0 ? (4u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v15)) > _g4_s1 ? (4u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v16)) > _g4_s2 ? (8u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v17)) > _g4_s3 ? (24u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v18)) > _g4_s4 ? (28u + sizeof(_g4_t_v18)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 4u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 4u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 8u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 24u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 28u);
+  union { uint32_t *v14; uint32_t *v15; };
+  char *v16;
+  alignas(8) int v17;
+  int v18[8];
 
   v3 = *((char ***)self + 19);
   if ( (unsigned int)a3 < *((uint32_t *)self + 21) )

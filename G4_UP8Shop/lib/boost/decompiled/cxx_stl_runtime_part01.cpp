@@ -4661,43 +4661,14 @@ uint32_t *sub_18FE850(uint32_t *a1, int a2)
   bool v10;
   int v11; // ett
   int64_t v24; // 0:edi.4,4:^2C.4
-  typedef clock_t _g4_t_tms_stime;
-  typedef int64_t _g4_t_v13;
-  typedef clock_t _g4_t_tms_utime;
-  typedef int64_t _g4_t_v15;
-  typedef int64_t _g4_t_v16;
-  typedef unsigned int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef clock_t _g4_t_v20;
-  typedef clock_t _g4_t_tms_cstime;
-  typedef uint32_t _g4_t_v22[2];
-  typedef struct tms _g4_t_buffer;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_tms_stime)) > _g4_s0 ? (0u + sizeof(_g4_t_tms_stime)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v13)) > _g4_s1 ? (0u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_tms_utime)) > _g4_s2 ? (8u + sizeof(_g4_t_tms_utime)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_v15)) > _g4_s3 ? (8u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (8u + sizeof(_g4_t_v16)) > _g4_s4 ? (8u + sizeof(_g4_t_v16)) : _g4_s4,
-    _g4_s6 = (16u + sizeof(_g4_t_v17)) > _g4_s5 ? (16u + sizeof(_g4_t_v17)) : _g4_s5,
-    _g4_s7 = (20u + sizeof(_g4_t_v18)) > _g4_s6 ? (20u + sizeof(_g4_t_v18)) : _g4_s6,
-    _g4_s8 = (28u + sizeof(_g4_t_v20)) > _g4_s7 ? (28u + sizeof(_g4_t_v20)) : _g4_s7,
-    _g4_s9 = (32u + sizeof(_g4_t_tms_cstime)) > _g4_s8 ? (32u + sizeof(_g4_t_tms_cstime)) : _g4_s8,
-    _g4_s10 = (40u + sizeof(_g4_t_v22)) > _g4_s9 ? (40u + sizeof(_g4_t_v22)) : _g4_s9,
-    _g4_s11 = (48u + sizeof(_g4_t_buffer)) > _g4_s10 ? (48u + sizeof(_g4_t_buffer)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_tms_stime &tms_stime = *reinterpret_cast<_g4_t_tms_stime *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 0u);
-  _g4_t_tms_utime &tms_utime = *reinterpret_cast<_g4_t_tms_utime *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 8u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 8u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 16u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 20u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 28u);
-  _g4_t_tms_cstime &tms_cstime = *reinterpret_cast<_g4_t_tms_cstime *>(_g4_sf + 32u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 40u);
-  _g4_t_buffer &buffer = *reinterpret_cast<_g4_t_buffer *>(_g4_sf + 48u);
+  union { alignas(8) clock_t tms_stime; int64_t v13; };
+  union { alignas(8) clock_t tms_utime; int64_t v15; int64_t v16; };
+  unsigned int v17;
+  int v18;
+  clock_t v20;
+  clock_t tms_cstime;
+  alignas(8) uint32_t v22[2];
+  alignas(16) struct tms buffer;
 
   if ( *(uint8_t *)(a2 + 24) != 0 )
   {
@@ -7091,25 +7062,9 @@ bool sub_1901D90(int a1, int a2)
   bool result;
   volatile int32_t *v5;
   volatile int32_t *v6;
-  typedef int _g4_t_v7;
-  typedef bool _g4_t_v8;
-  typedef bool _g4_t_v9;
-  typedef void *_g4_t_s1;
-  typedef void *_g4_t_s2;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v8)) > _g4_s1 ? (12u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v9)) > _g4_s2 ? (12u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_s1)) > _g4_s3 ? (24u + sizeof(_g4_t_s1)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_s2)) > _g4_s4 ? (28u + sizeof(_g4_t_s2)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_s1 &s1 = *reinterpret_cast<_g4_t_s1 *>(_g4_sf + 24u);
-  _g4_t_s2 &s2 = *reinterpret_cast<_g4_t_s2 *>(_g4_sf + 28u);
+  union { int v7; bool v8; bool v9; };
+  alignas(8) void *s1;
+  void *s2;
 
   if ( *(uint32_t *)a1 == *(uint32_t *)a2 )
     return true;
@@ -8138,16 +8093,8 @@ uint32_t *sub_1903B70(uint32_t *a1, volatile int32_t **a2)
   char *v4;
   int v6;
   uint32_t *exception;
-  typedef volatile int32_t **_g4_t_v8;
-  typedef char *_g4_t_locale[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_locale)) > _g4_s1 ? (28u + sizeof(_g4_t_locale)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_locale &locale = *reinterpret_cast<_g4_t_locale *>(_g4_sf + 28u);
+  volatile int32_t **v8;
+  char *locale[4];
 
   sub_19039D0();
   v2 = a2;

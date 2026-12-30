@@ -134,13 +134,7 @@ int gaia::GameloftID::Android_DeleteSavedGLUID_UnderKeyName(DataSharing::Self **
 unsigned int gaia::GameloftID::Android_GetSavedGLUID_UnderKeyName(int a1, DataSharing::Self **a2)
 {
   unsigned int v2;
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  int v4;
 
   DataSharing_getSharedValue((DataSharing::Self *)&v4, *a2);
   if ( (uint8_t)DataSharing_isSharedValue(*a2) != 0 )

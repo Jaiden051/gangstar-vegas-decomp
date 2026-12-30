@@ -1418,16 +1418,8 @@ char * sociallib::GetNextResponseToken(const char **a1, char *dest)
   size_t v4;
   void *v5;
   void *v7;
-  typedef uint16_t _g4_t_v8[3];
-  typedef int _g4_t_v9[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (6u + sizeof(_g4_t_v8)) > _g4_s0 ? (6u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v9)) > _g4_s1 ? (12u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 6u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
+  uint16_t v8[3];
+  int v9[4];
 
   v2 = (size_t)(uintptr_t)(sub_1937EB0(a1, 124, 0));
   v3 = v2;

@@ -49,16 +49,8 @@ int grapher::GetAttr(int a1, int a2, glf::Self *a3)
   int v4;
   char *s;
   size_t v6;
-  typedef uint32_t _g4_t_v8[4];
-  typedef uint32_t _g4_t_v9[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v9)) > _g4_s1 ? (28u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 28u);
+  uint32_t v8[4];
+  uint32_t v9[4];
 
   sub_B7C550(v9);
   pugi::xml_node::attribute(v8, (int)(uintptr_t)(&a2), a3);

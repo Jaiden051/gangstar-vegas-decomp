@@ -495,16 +495,8 @@ bool glf::Socket::Bind(int a1, int a2)
   int v2;
   int16_t v3;
   int v4;
-  typedef int _g4_t_fd;
-  typedef struct sockaddr _g4_t_addr;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_fd)) > _g4_s0 ? (0u + sizeof(_g4_t_fd)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_addr)) > _g4_s1 ? (16u + sizeof(_g4_t_addr)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_fd &fd = *reinterpret_cast<_g4_t_fd *>(_g4_sf + 0u);
-  _g4_t_addr &addr = *reinterpret_cast<_g4_t_addr *>(_g4_sf + 16u);
+  int fd;
+  alignas(16) struct sockaddr addr;
 
   addr.sa_family = 2;
   v2 = *(uint32_t *)(a1 + 28);
@@ -528,16 +520,8 @@ int glf::Socket::Connect(int a1, int a2)
   int v4;
   int LastError;
   int result;
-  typedef int _g4_t_fd;
-  typedef struct sockaddr _g4_t_addr;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_fd)) > _g4_s0 ? (0u + sizeof(_g4_t_fd)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_addr)) > _g4_s1 ? (16u + sizeof(_g4_t_addr)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_fd &fd = *reinterpret_cast<_g4_t_fd *>(_g4_sf + 0u);
-  _g4_t_addr &addr = *reinterpret_cast<_g4_t_addr *>(_g4_sf + 16u);
+  int fd;
+  alignas(16) struct sockaddr addr;
 
   addr.sa_family = 2;
   v2 = *(uint32_t **)(a1 + 28);
@@ -688,13 +672,7 @@ ssize_t glf::Socket::SendTo(int a1, int a2, void *buf, size_t n)
   uint32_t *v4;
   int fd;
   ssize_t result;
-  typedef struct sockaddr _g4_t_addr;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_addr)) > _g4_s0 ? (0u + sizeof(_g4_t_addr)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_addr &addr = *reinterpret_cast<_g4_t_addr *>(_g4_sf + 0u);
+  alignas(16) struct sockaddr addr;
 
   if ( *(uint8_t *)(a1 + 20) != 0 )
   {

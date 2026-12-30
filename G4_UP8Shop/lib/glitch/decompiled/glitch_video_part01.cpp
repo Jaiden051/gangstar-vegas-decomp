@@ -6566,19 +6566,8 @@ glitch::video::CNullShaderManager::Self * glitch::video::CNullShaderManager::cre
   glitch::video::CNullShader::Self *v10;
   uint16_t v11;
   volatile int32_t *v12;
-  typedef uint16_t _g4_t_v13;
-  typedef volatile int32_t *_g4_t_v14;
-  typedef volatile int32_t *_g4_t_v15;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v13)) > _g4_s0 ? (12u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v14)) > _g4_s1 ? (12u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v15)) > _g4_s2 ? (28u + sizeof(_g4_t_v15)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 28u);
+  union { uint16_t v13; volatile int32_t *v14; };
+  volatile int32_t *v15;
 
   Id = glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_bcb73e::getId(
          (glitch::video::IShaderManager::Self *)((char *)a2 + 4),
@@ -11503,16 +11492,8 @@ int *glitch::video::IVideoDriver::createScreenShot(
   int v7;
   int v8;
   __m128i v10; // xmm0
-  typedef uint32_t _g4_t_v11[2];
-  typedef __m128i _g4_t_v12;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v11)) > _g4_s0 ? (8u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v12)) > _g4_s1 ? (16u + sizeof(_g4_t_v12)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 16u);
+  alignas(8) uint32_t v11[2];
+  alignas(16) __m128i v12;
 
   v3 = a3[2];
   v4 = *a3;
@@ -12950,16 +12931,8 @@ volatile int32_t **glitch::video::CGLSLShaderManager::createShaderInternal(
   volatile int32_t *v6;
   volatile int32_t *v7;
   bool v8;
-  typedef volatile int32_t *_g4_t_v10;
-  typedef volatile int32_t *_g4_t_v11;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v10)) > _g4_s0 ? (12u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v11)) > _g4_s1 ? (28u + sizeof(_g4_t_v11)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
+  volatile int32_t *v10;
+  volatile int32_t *v11;
 
   glf::Thread::sIsMain();
   v5 = *((uint16_t *)a2 + 18);

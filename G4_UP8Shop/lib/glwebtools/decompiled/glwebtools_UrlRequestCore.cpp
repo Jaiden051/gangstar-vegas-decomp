@@ -705,16 +705,8 @@ int glwebtools::UrlRequestCore::SetupHandler(glwebtools::UrlRequestCore::Self *s
   int v3;
   int v4;
   void *v5;
-  typedef uint8_t _g4_t_v6;
-  typedef char _g4_t_v7[16];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (15u + sizeof(_g4_t_v6)) > _g4_s0 ? (15u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v7)) > _g4_s1 ? (28u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 15u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
+  uint8_t v6;
+  alignas(4) char v7[16];
 
   glwebtools::Mutex::Lock((glwebtools::UrlRequestCore::Self *)((char *)self + 32));
   v6 = 0;

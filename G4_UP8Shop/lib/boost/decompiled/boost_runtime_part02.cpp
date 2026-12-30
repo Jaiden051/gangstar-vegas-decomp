@@ -811,13 +811,7 @@ void boost::asio::detail::wait_handler_bi_bind_t_void_mfi_mf0_v_375cbe::do_compl
 boost::mutex::Self * boost::mutex::Construct(pthread_mutex_t *self)
 {
   boost::mutex::Self *result;
-  typedef int (**_g4_t_v2)(std::exception *);
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
+  union { int (**v2)(std::exception *); alignas(4) uint8_t _g4_pad_v2[20]; };
 
   result = (boost::mutex::Self *)pthread_mutex_init(self, nullptr);
   if ( result != nullptr )
@@ -1492,13 +1486,7 @@ int boost::asio::detail::deadline_timer_service_asio_time_traits_posix_t_ba0efa:
 pthread_mutex_t * boost::singleton_pool_pool_allocator_tag_204u_12b781::get_pool()
 {
   int v0;
-  typedef int (**_g4_t_v2)(std::exception *);
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
+  union { int (**v2)(std::exception *); alignas(4) uint8_t _g4_pad_v2[20]; };
 
   if ( g4_fnstatic_ec81e02332 == 0 )
   {
@@ -10292,34 +10280,15 @@ pthread_mutex_t *boost::asio::detail::resolver_service<boost::asio::ip::tcp>::as
   int v19;
   int v20;
   int v21;
-  typedef uint32_t *_g4_t_v22;
-  typedef uint32_t *_g4_t_v23;
-  typedef uint32_t *_g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef pthread_t *_g4_t_newthreada;
-  typedef pthread_t *_g4_t_newthread;
-  typedef int _g4_t_v29[9];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v22)) > _g4_s0 ? (8u + sizeof(_g4_t_v22)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v23)) > _g4_s1 ? (8u + sizeof(_g4_t_v23)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v24)) > _g4_s2 ? (8u + sizeof(_g4_t_v24)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_v25)) > _g4_s3 ? (8u + sizeof(_g4_t_v25)) : _g4_s3,
-    _g4_s5 = (8u + sizeof(_g4_t_v26)) > _g4_s4 ? (8u + sizeof(_g4_t_v26)) : _g4_s4,
-    _g4_s6 = (12u + sizeof(_g4_t_newthreada)) > _g4_s5 ? (12u + sizeof(_g4_t_newthreada)) : _g4_s5,
-    _g4_s7 = (12u + sizeof(_g4_t_newthread)) > _g4_s6 ? (12u + sizeof(_g4_t_newthread)) : _g4_s6,
-    _g4_s8 = (24u + sizeof(_g4_t_v29)) > _g4_s7 ? (24u + sizeof(_g4_t_v29)) : _g4_s7
+  union {
+    uint32_t *v22;
+    uint32_t *v23;
+    uint32_t *v24;
+    int v25;
+    int v26;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 8u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 8u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 8u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 8u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 8u);
-  _g4_t_newthreada &newthreada = *reinterpret_cast<_g4_t_newthreada *>(_g4_sf + 12u);
-  _g4_t_newthread &newthread = *reinterpret_cast<_g4_t_newthread *>(_g4_sf + 12u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 24u);
+  union { pthread_t *newthreada; pthread_t *newthread; };
+  alignas(8) int v29[9];
 
   v4 = *(uint32_t *)_emutls_get_address(&unk_20BABFC);
   v5 = a4;
@@ -15204,28 +15173,11 @@ int boost::this_thread::hiden::sleep_until(struct timespec *self)
   int tv_nsec;
   __time_t v5;
   int v6;
-  typedef int64_t _g4_t_v8;
-  typedef __time_t _g4_t_tv_sec;
-  typedef int _g4_t_v10;
-  typedef struct timespec _g4_t_v11;
-  typedef struct timespec _g4_t_v12;
-  typedef struct timespec _g4_t_v13[4];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_tv_sec)) > _g4_s1 ? (0u + sizeof(_g4_t_tv_sec)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v10)) > _g4_s2 ? (16u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v11)) > _g4_s3 ? (40u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v12)) > _g4_s4 ? (48u + sizeof(_g4_t_v12)) : _g4_s4,
-    _g4_s6 = (56u + sizeof(_g4_t_v13)) > _g4_s5 ? (56u + sizeof(_g4_t_v13)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_tv_sec &tv_sec = *reinterpret_cast<_g4_t_tv_sec *>(_g4_sf + 0u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 16u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 40u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 48u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 56u);
+  union { alignas(8) int64_t v8; __time_t tv_sec; };
+  int v10;
+  alignas(8) struct timespec v11;
+  alignas(16) struct timespec v12;
+  alignas(8) struct timespec v13[4];
 
   current_thread_data = (char *)boost::detail::get_current_thread_data();
   if ( current_thread_data != nullptr )
