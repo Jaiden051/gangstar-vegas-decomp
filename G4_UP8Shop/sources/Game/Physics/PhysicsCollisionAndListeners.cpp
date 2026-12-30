@@ -298,7 +298,7 @@ bool PhysicsCollision::Create(const PhysicsCollisionCInfo &info)
 // Binary VA: 0x6835f0
 void PhysicsCollision::PreUpdate()
 {
-    sub_6835F0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_6835F0(this);
 }
 
 // Binary VA: 0x68a550 [g4r]
@@ -486,7 +486,7 @@ CachedTriangleInfo::~CachedTriangleInfo()
     }
     if (m_shapeOrRef != nullptr)
     {
-        sub_6B4810(static_cast<int>(reinterpret_cast<uintptr_t>(m_shapeOrRef))); // G4_PTR32
+        sub_6B4810(m_shapeOrRef);
     }
     uint32_t *const words = reinterpret_cast<uint32_t *>(this);
     words[1] = 0;
@@ -739,8 +739,8 @@ PhysicsHavokExplosion::~PhysicsHavokExplosion()
         hkpWorld::removePhantom(world, reinterpret_cast<hkpPhantom::Self *>(m_phantom30));
         const int listenerAddr = static_cast<int>(reinterpret_cast<uintptr_t>(m_listener2C)) + 8; // G4_PTR32
         hkpWorld::removeWorldPostCollideListener(world, listenerAddr);
-        sub_6B4810(static_cast<int>(reinterpret_cast<uintptr_t>(m_phantom30))); // G4_PTR32
-        sub_6B4810(static_cast<int>(reinterpret_cast<uintptr_t>(m_listener2C))); // G4_PTR32
+        sub_6B4810(m_phantom30);
+        sub_6B4810(m_listener2C);
         hkpWorld::unlock(world);
     }
 
@@ -831,7 +831,7 @@ PhysicsRagdoll::~PhysicsRagdoll()
 bool PhysicsRagdoll::Create(const PhysicsRagdollCInfo &info)
 {
     return sub_658600(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         static_cast<int>(reinterpret_cast<uintptr_t>(&info))) != 0; // G4_PTR32
 }
 
@@ -862,7 +862,7 @@ PhysicsHavokRagdoll::~PhysicsHavokRagdoll()
     if (m_havokRagdollInstance != nullptr)
     {
         Stop();
-        sub_6B4810(static_cast<int>(reinterpret_cast<uintptr_t>(m_havokRagdollInstance))); // G4_PTR32
+        sub_6B4810(m_havokRagdollInstance);
         m_havokRagdollInstance = nullptr;
     }
 }
@@ -882,7 +882,7 @@ void PhysicsHavokRagdoll::Start()
 // Binary VA: 0x6849a0
 void PhysicsHavokRagdoll::Stop()
 {
-    sub_6849A0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_6849A0(this);
 }
 
 // Binary VA: 0x682790

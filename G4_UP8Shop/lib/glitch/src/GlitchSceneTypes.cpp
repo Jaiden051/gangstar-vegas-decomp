@@ -1339,13 +1339,13 @@ CIKTarget<boost::intrusive_ptr<ISceneNode>>::~CIKTarget()
 glitch::core::vector3d<float> CIKTarget<boost::intrusive_ptr<ISceneNode>>::getPosition() const
 {
     glitch::core::vector3d<float> out{};
-    sub_4DDB30(reinterpret_cast<float *>(&out), static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_4DDB30(reinterpret_cast<float *>(&out), this);
     return out;
 }
 G4GlitchQuat CIKTarget<boost::intrusive_ptr<ISceneNode>>::getRotation() const
 {
     G4GlitchQuat out{};
-    sub_4DE090(reinterpret_cast<float *>(&out), static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_4DE090(reinterpret_cast<float *>(&out), this);
     return out;
 }
 bool CIKTarget<boost::intrusive_ptr<ISceneNode>>::hasPosition() const { return true; }

@@ -5092,8 +5092,9 @@ int (**sub_7FF910(uint32_t *a1, int a2, char *a3, int a4, char a5))(int)
 // Function: sub_7FF990  (binary VA: 0x7ff990)
 // Original: sub_7FF990
 // ----------------------------------------------------------------------------
-int sub_7FF990(int a1, int a2)
+int sub_7FF990(void *a1_raw, int a2)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int result;
 
   result = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
@@ -7645,9 +7646,9 @@ LABEL_6:
 // Function: sub_804900  (binary VA: 0x804900)
 // Original: sub_804900
 // ----------------------------------------------------------------------------
-uint32_t * sub_804900(int a1)
+uint32_t * sub_804900(void *a1)
 {
-  auto *p = new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) LightsManager();
+  auto *p = new (a1) LightsManager();
   return static_cast<uint32_t *>(p->m_lightZones);
 }
 
@@ -8943,7 +8944,7 @@ int sub_8063C0(int a1, int a2)
   {
     if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
     {
-      sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
+      sub_5B54D0(&dword_20D34C0);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
       __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
     }
@@ -8956,7 +8957,7 @@ int sub_8063C0(int a1, int a2)
     {
       if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
       {
-        sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
+        sub_5B54D0(&dword_20D34C0);
         _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
         __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
       }
@@ -8972,7 +8973,7 @@ int sub_8063C0(int a1, int a2)
         v7 = -v6;
         if ( v15 != 0 )
         {
-          sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
+          sub_5B54D0(&dword_20D34C0);
           _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
           __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
           v7 = -v6;
@@ -8984,7 +8985,7 @@ int sub_8063C0(int a1, int a2)
       sub_5B80A0((int)(uintptr_t)(v8), 1, v7);
       if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
       {
-        sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
+        sub_5B54D0(&dword_20D34C0);
         _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
         __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
       }
@@ -14374,9 +14375,9 @@ int sub_815440(uint32_t *a1)
 // Function: sub_8155A0  (binary VA: 0x8155a0)
 // Original: sub_8155A0
 // ----------------------------------------------------------------------------
-int sub_8155A0(int a1)
+int sub_8155A0(void *a1)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) AbilityManager();
+  new (a1) AbilityManager();
   return 0;
 }
 

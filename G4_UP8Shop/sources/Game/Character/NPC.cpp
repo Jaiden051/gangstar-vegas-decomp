@@ -73,7 +73,7 @@ void NPC::DeclareProperties()
 // [1] Binary VA: 0x902ca0
 void NPC::PostLoadProperties()
 {
-    sub_902CA0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_902CA0(this);
 }
 
 // [2..3] Binary VA: 0x8df810 (D1) / 0x8e1130 (D0), -12 thunks (0x8df800 / 0x8e1120)
@@ -101,7 +101,7 @@ const void *NPC::GetRtti() const
 // [5] Binary VA: 0x8dc2b0
 void NPC::WarmUp()
 {
-    sub_8DC2B0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DC2B0(this);
 }
 
 // [6] Binary VA: 0x910b50 (g4r_910b50)
@@ -119,7 +119,7 @@ void NPC::DBG_Draw()
 // [8] Binary VA: 0x8e29c0
 void NPC::PostLoad()
 {
-    sub_8E29C0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8E29C0(this);
 }
 
 // [16] Binary VA: 0x95da80
@@ -143,7 +143,7 @@ void NPC::grabSceneNode(bool load)
 // [21] Binary VA: 0x8dd810
 void NPC::dropSceneNode()
 {
-    sub_8DD810(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DD810(this);
 }
 
 // [22] Binary VA: 0x8ee8f0
@@ -199,7 +199,7 @@ void NPC::tagForKill(bool tag)
 // [91] Binary VA: 0x8dd840
 void NPC::onSetWeapon(int32_t weaponSlot)
 {
-    sub_8DD840(static_cast<int>(reinterpret_cast<uintptr_t>(this)), weaponSlot); // G4_PTR32
+    sub_8DD840(this, weaponSlot);
 }
 
 // [105] Binary VA: 0x8dfe50 (sub_8DFE50 has phantom leading long double in TU16; pass 0.0L -> 0 PCH churn)
@@ -223,7 +223,7 @@ void NPC::initPhysic()
 // [148] Binary VA: 0x8dd3f0
 void NPC::vslot148_v182_resetWeaponInventory(bool flag)
 {
-    sub_8DD3F0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), flag ? 1u : 0u); // G4_PTR32
+    sub_8DD3F0(this, flag ? 1u : 0u);
 }
 
 // [187] Binary VA: 0x95eca0 (non-const!)

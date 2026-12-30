@@ -762,8 +762,9 @@ int sub_8DBA50(int a1)
 // Function: sub_8DBA60  (binary VA: 0x8dba60)
 // Original: sub_8DBA60
 // ----------------------------------------------------------------------------
-int sub_8DBA60(int a1)
+int sub_8DBA60(const void *a1_raw)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   if ( *(uint8_t *)(a1 + 64) == 0 )
     *(uint8_t *)(a1 + 232) = 1;
   return 1;
@@ -881,7 +882,7 @@ int sub_8DBB60(const void *a1_raw)
 // Function: sub_8DBB90  (binary VA: 0x8dbb90)
 // Original: sub_8DBB90
 // ----------------------------------------------------------------------------
-long double sub_8DBB90(int a1)
+long double sub_8DBB90(void *a1)
 {
   G4_VCALL<void>(a1, 440, 1.0f);
   return (float)1.0;
@@ -1283,7 +1284,7 @@ int sub_8DC1F0(int a1)
 // Function: sub_8DC220  (binary VA: 0x8dc220)
 // Original: sub_8DC220
 // ----------------------------------------------------------------------------
-int sub_8DC220(int a1)
+int sub_8DC220(const void *a1)
 {
   { sub_C10F50(a1); return 0; }
 }
@@ -1292,7 +1293,7 @@ int sub_8DC220(int a1)
 // Function: sub_8DC250  (binary VA: 0x8dc250)
 // Original: sub_8DC250
 // ----------------------------------------------------------------------------
-int sub_8DC250(int a1)
+int sub_8DC250(const void *a1)
 {
   { sub_C10F50(a1); return 0; }
 }
@@ -1301,7 +1302,7 @@ int sub_8DC250(int a1)
 // Function: sub_8DC280  (binary VA: 0x8dc280)
 // Original: sub_8DC280
 // ----------------------------------------------------------------------------
-int sub_8DC280(int a1)
+int sub_8DC280(const void *a1)
 {
   { sub_C10F50(a1); return 0; }
 }
@@ -1310,7 +1311,7 @@ int sub_8DC280(int a1)
 // Function: sub_8DC2B0  (binary VA: 0x8dc2b0)
 // Original: sub_8DC2B0
 // ----------------------------------------------------------------------------
-int sub_8DC2B0(int a1)
+int sub_8DC2B0(const void *a1)
 {
   { sub_C10F50(a1); return 0; }
 }
@@ -1342,7 +1343,7 @@ int sub_8DC330(int a1)
 // Function: sub_8DC370  (binary VA: 0x8dc370)
 // Original: sub_8DC370
 // ----------------------------------------------------------------------------
-int sub_8DC370(int a1, char a2)
+int sub_8DC370(void *a1, char a2)
 {
   return sub_965E30(a1, a2);
 }
@@ -1351,7 +1352,7 @@ int sub_8DC370(int a1, char a2)
 // Function: sub_8DC3A0  (binary VA: 0x8dc3a0)
 // Original: sub_8DC3A0
 // ----------------------------------------------------------------------------
-int sub_8DC3A0(int a1, char a2)
+int sub_8DC3A0(void *a1, char a2)
 {
   return sub_965E60(a1, a2);
 }
@@ -1384,7 +1385,7 @@ int sub_8DC3D0(int a1, int a2, int a3)
 // Function: sub_8DC430  (binary VA: 0x8dc430)
 // Original: sub_8DC430
 // ----------------------------------------------------------------------------
-char * sub_8DC430(int a1, char *a2, char *a3)
+char * sub_8DC430(void *a1, char *a2, char *a3)
 {
   char *result;
 
@@ -1411,7 +1412,7 @@ int sub_8DC480(int a1)
 // Function: sub_8DC4B0  (binary VA: 0x8dc4b0)
 // Original: sub_8DC4B0
 // ----------------------------------------------------------------------------
-int sub_8DC4B0(int a1)
+int sub_8DC4B0(void *a1)
 {
   return sub_9662F0(a1);
 }
@@ -1420,8 +1421,9 @@ int sub_8DC4B0(int a1)
 // Function: sub_8DC4E0  (binary VA: 0x8dc4e0)
 // Original: sub_8DC4E0
 // ----------------------------------------------------------------------------
-char * sub_8DC4E0(int a1, int a2, char a3)
+char * sub_8DC4E0(void *a1_raw, void *a2, char a3)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int v3;
   unsigned int v4;
 
@@ -1442,7 +1444,7 @@ char * sub_8DC4E0(int a1, int a2, char a3)
 // Function: sub_8DC570  (binary VA: 0x8dc570)
 // Original: sub_8DC570
 // ----------------------------------------------------------------------------
-int sub_8DC570(int a1)
+int sub_8DC570(void *a1)
 {
   return sub_9CD3F0(a1);
 }
@@ -1451,7 +1453,7 @@ int sub_8DC570(int a1)
 // Function: sub_8DC5A0  (binary VA: 0x8dc5a0)
 // Original: sub_8DC5A0
 // ----------------------------------------------------------------------------
-int sub_8DC5A0(int a1)
+int sub_8DC5A0(void *a1)
 {
   return (int)(uintptr_t)(sub_9655A0(a1));
 }
@@ -1460,7 +1462,7 @@ int sub_8DC5A0(int a1)
 // Function: sub_8DC5D0  (binary VA: 0x8dc5d0)
 // Original: sub_8DC5D0
 // ----------------------------------------------------------------------------
-int sub_8DC5D0(int a1)
+int sub_8DC5D0(void *a1)
 {
   return sub_996010(a1);
 }
@@ -1946,7 +1948,7 @@ int sub_8DD350(uint32_t *a1)
 // Function: sub_8DD390  (binary VA: 0x8dd390)
 // Original: sub_8DD390
 // ----------------------------------------------------------------------------
-int sub_8DD390(int a1)
+int sub_8DD390(void *a1)
 {
   sub_992A00(a1, 0);
   return G4_VCALL<int>(a1, 420, 1, 1);
@@ -1956,8 +1958,9 @@ int sub_8DD390(int a1)
 // Function: sub_8DD3F0  (binary VA: 0x8dd3f0)
 // Original: sub_8DD3F0
 // ----------------------------------------------------------------------------
-int sub_8DD3F0(int a1, uint8_t a2)
+int sub_8DD3F0(void *a1_raw, uint8_t a2)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   uint32_t *v2;
   int v3;
   int i;
@@ -1982,7 +1985,7 @@ int sub_8DD3F0(int a1, uint8_t a2)
 // Function: sub_8DD470  (binary VA: 0x8dd470)
 // Original: sub_8DD470
 // ----------------------------------------------------------------------------
-int sub_8DD470(int a1)
+int sub_8DD470(void *a1)
 {
   sub_A01190(a1);
   return sub_66E380(1u);
@@ -1992,7 +1995,7 @@ int sub_8DD470(int a1)
 // Function: sub_8DD4A0  (binary VA: 0x8dd4a0)
 // Original: sub_8DD4A0
 // ----------------------------------------------------------------------------
-int sub_8DD4A0(int a1)
+int sub_8DD4A0(void *a1)
 {
   sub_A00F00(a1);
   return sub_66E380(1u);
@@ -2143,7 +2146,7 @@ uint32_t * sub_8DD720(float *a1)
 // Function: sub_8DD810  (binary VA: 0x8dd810)
 // Original: sub_8DD810
 // ----------------------------------------------------------------------------
-int sub_8DD810(int a1)
+int sub_8DD810(void *a1)
 {
   return sub_9973D0(a1);
 }
@@ -2152,8 +2155,9 @@ int sub_8DD810(int a1)
 // Function: sub_8DD840  (binary VA: 0x8dd840)
 // Original: sub_8DD840
 // ----------------------------------------------------------------------------
-char sub_8DD840(int a1, int a2)
+char sub_8DD840(void *a1_raw, int a2)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int v2;
   int v3;
   int v4;
@@ -2228,7 +2232,7 @@ int sub_8DD9F0(uint32_t *a1)
 // Function: sub_8DDA30  (binary VA: 0x8dda30)
 // Original: sub_8DDA30
 // ----------------------------------------------------------------------------
-int sub_8DDA30(int a1)
+int sub_8DDA30(const void *a1)
 {
   char v1;
   int v2;
@@ -2263,8 +2267,9 @@ void sub_8DDAB0(uint8_t *a1, char a2)
 // Function: sub_8DDB10  (binary VA: 0x8ddb10)
 // Original: sub_8DDB10
 // ----------------------------------------------------------------------------
-int sub_8DDB10(int a1)
+int sub_8DDB10(void *a1_raw)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int result;
 
   result = sub_C170A0(a1);
@@ -2281,8 +2286,9 @@ int sub_8DDB10(int a1)
 // Function: sub_8DDB60  (binary VA: 0x8ddb60)
 // Original: sub_8DDB60
 // ----------------------------------------------------------------------------
-int sub_8DDB60(int a1)
+int sub_8DDB60(void *a1_raw)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int result;
   int v2;
 
@@ -2306,8 +2312,9 @@ int sub_8DDB60(int a1)
 // Function: sub_8DDBF0  (binary VA: 0x8ddbf0)
 // Original: sub_8DDBF0
 // ----------------------------------------------------------------------------
-int sub_8DDBF0(int a1)
+int sub_8DDBF0(void *a1_raw)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int result;
   int v2;
 
@@ -2434,8 +2441,10 @@ g4_m128_lane<float>(result, 0) = (float)a2 * 0.001f;
 // Function: sub_8DDFD0  (binary VA: 0x8ddfd0)
 // Original: sub_8DDFD0
 // ----------------------------------------------------------------------------
-void sub_8DDFD0(int a1, int a2, int a3)
+void sub_8DDFD0(void *a1_raw, void *a2_raw, int a3)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
+  uint8_t *a2 = static_cast<uint8_t *>(a2_raw);
   int v3;
   int v4;
   float v5; // xmm1_4
@@ -3413,8 +3422,9 @@ int sub_8DF380(uint32_t *a1, int a2)
 // Function: sub_8DF400  (binary VA: 0x8df400)
 // Original: sub_8DF400
 // ----------------------------------------------------------------------------
-void sub_8DF400(int a1, uint32_t *a2)
+void sub_8DF400(void *a1_raw, uint32_t *a2)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   uint32_t *src;
   int v4;
   int v5;
@@ -4731,7 +4741,7 @@ int sub_8E1880(const void *a1_raw)
   v4 = (float)*(int *)(dword_20D93F0 + 132 * *(uint32_t *)(a1 + 216) + 12);
   if ( byte_20D4D00 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D00) != 0 )
   {
-    sub_8155A0((int)(uintptr_t)(&unk_20D4D20));
+    sub_8155A0(&unk_20D4D20);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D00);
     __cxa_atexit((void (*)(void *))sub_7F9D00, &unk_20D4D20, &unk_20D1280);
   }
@@ -4769,7 +4779,7 @@ int sub_8E1970(int a1, char a2)
     v5 = *(uint32_t *)(a1 + 404);
     if ( byte_20D4D00 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D00) != 0 )
     {
-      sub_8155A0((int)(uintptr_t)(&unk_20D4D20));
+      sub_8155A0(&unk_20D4D20);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D00);
       __cxa_atexit((void (*)(void *))sub_7F9D00, &unk_20D4D20, &unk_20D1280);
     }
@@ -4805,7 +4815,7 @@ int sub_8E1A70(const void *a1_raw)
     v6 = (float)result;
     if ( byte_20D4D00 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D00) != 0 )
     {
-      sub_8155A0((int)(uintptr_t)(&unk_20D4D20));
+      sub_8155A0(&unk_20D4D20);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D00);
       __cxa_atexit((void (*)(void *))sub_7F9D00, &unk_20D4D20, &unk_20D1280);
     }
@@ -4820,7 +4830,7 @@ int sub_8E1A70(const void *a1_raw)
     v6 = (float)result;
     if ( byte_20D4D00 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D00) != 0 )
     {
-      sub_8155A0((int)(uintptr_t)(&unk_20D4D20));
+      sub_8155A0(&unk_20D4D20);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D00);
       __cxa_atexit((void (*)(void *))sub_7F9D00, &unk_20D4D20, &unk_20D1280);
     }
@@ -4874,8 +4884,9 @@ LABEL_5:
 // Function: sub_8E1C90  (binary VA: 0x8e1c90)
 // Original: sub_8E1C90
 // ----------------------------------------------------------------------------
-char sub_8E1C90(int a1)
+char sub_8E1C90(void *a1_raw)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int v1;
   int v2;
   int v3;
@@ -5540,8 +5551,9 @@ LABEL_4:
 // Function: sub_8E29C0  (binary VA: 0x8e29c0)
 // Original: sub_8E29C0
 // ----------------------------------------------------------------------------
-int sub_8E29C0(int a1)
+int sub_8E29C0(void *a1_raw)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int result;
   char *v2;
   int *v3;
@@ -7140,7 +7152,7 @@ int sub_8E6D80(uint32_t *a1, char a2)
 // Function: sub_8E7260  (binary VA: 0x8e7260)
 // Original: sub_8E7260
 // ----------------------------------------------------------------------------
-int sub_8E7260(int a1, int a2, char a3)
+int sub_8E7260(void *a1, int a2, char a3)
 {
   int result;
   int *v4;
@@ -7325,8 +7337,9 @@ int sub_8E77B0(int a1, char a2)
 // Function: sub_8E78F0  (binary VA: 0x8e78f0)
 // Original: sub_8E78F0
 // ----------------------------------------------------------------------------
-void sub_8E78F0(int a1, char a2)
+void sub_8E78F0(void *a1_raw, char a2)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int v2;
   int v3;
   int *v4;
@@ -7884,8 +7897,9 @@ LABEL_16:
 // Function: sub_8E84E0  (binary VA: 0x8e84e0)
 // Original: sub_8E84E0
 // ----------------------------------------------------------------------------
-int sub_8E84E0(int a1)
+int sub_8E84E0(void *a1_raw)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int result;
   float v2;
   float *v3;
@@ -7917,10 +7931,10 @@ int sub_8E84E0(int a1)
     v2 = *(float *)a1;
     v13[0] = 0.0;
     v13[1] = 0.0;
-    v3 = (float *)(*(int (**)(int))(LODWORD(v2) + 56))(a1);
+    v3 = (float *)(*(int (**)(const void *))(LODWORD(v2) + 56))(a1);
     sub_5EB270(v3, v13);
     sub_86EF90((float *)a1);
-    result = (*(int (**)(uint32_t *, int))(*(uint32_t *)a1 + 52))(v14, a1);
+    result = (*(int (**)(uint32_t *, const void *))(*(uint32_t *)a1 + 52))(v14, a1);
     v12 = v14[1];
     v4 = 0.0;
     v5 = 0.0;
@@ -10165,7 +10179,7 @@ int sub_8EBC80(int a1, int a2)
   {
     if ( byte_20D5030 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5030) != 0 )
     {
-      sub_804900((int)(uintptr_t)(&unk_20D5038));
+      sub_804900(&unk_20D5038);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5030);
       __cxa_atexit((void (*)(void *))sub_8136E0, &unk_20D5038, &unk_20D1280);
     }
@@ -10176,7 +10190,7 @@ int sub_8EBC80(int a1, int a2)
     {
       if ( byte_20D5030 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5030) != 0 )
       {
-        sub_804900((int)(uintptr_t)(&unk_20D5038));
+        sub_804900(&unk_20D5038);
         _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5030);
         __cxa_atexit((void (*)(void *))sub_8136E0, &unk_20D5038, &unk_20D1280);
       }
@@ -10232,7 +10246,7 @@ int sub_8EBE20(int a1, glf::Self **a2)
   g4_std::string::construct_copy(v3, a2);
   g4_std::string::assign_str(a1 + 64, v3);
   g4_std::string::Destroy(v3);
-  sub_AB7AC0((int)(uintptr_t)(v4), *a2);
+  sub_AB7AC0(v4, *a2);
   sub_A7C410(a1, v4[1]);
   return ((g4_std::string::Destroy(v5)), (int)0);
 }
@@ -17125,7 +17139,7 @@ int sub_8F7860(int a1, int a2, char a3)
     LOBYTE(v12) = *(uint8_t *)(v12 + 169);
     *(uint8_t *)(a1 + 60) = 0;
     *(uint8_t *)(a1 + 59) = v12;
-    sub_AB7AC0((int)(uintptr_t)(v70), *(glf::Self **)(v10 + 104));
+    sub_AB7AC0(v70, *(glf::Self **)(v10 + 104));
     *(uint32_t *)(a1 + 112) = v70[1];
     g4_std::string::assign_str(a1 + 116, v71);
     g4_std::string::Destroy(v71);
@@ -19173,7 +19187,7 @@ int sub_8FBD90(int a1, float a2, glitch::scene::ISceneNode::Self *a3, glitch::sc
   {
     if ( byte_20D5030 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5030) != 0 )
     {
-      sub_804900((int)(uintptr_t)(&unk_20D5038));
+      sub_804900(&unk_20D5038);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5030);
       __cxa_atexit((void (*)(void *))sub_8136E0, &unk_20D5038, &unk_20D1280);
     }
@@ -21779,8 +21793,9 @@ int sub_902700(uint32_t *a1)
 // Function: sub_902790  (binary VA: 0x902790)
 // Original: sub_902790
 // ----------------------------------------------------------------------------
-int sub_902790(int a1)
+int sub_902790(void *a1_raw)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   uint32_t *v1;
   uint32_t *v2;
   alignas(8) uint32_t *v4;
@@ -21912,8 +21927,9 @@ uint32_t * sub_902B40(int a1, char a2)
 // Function: sub_902CA0  (binary VA: 0x902ca0)
 // Original: sub_902CA0
 // ----------------------------------------------------------------------------
-int sub_902CA0(int a1)
+int sub_902CA0(void *a1_raw)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   char *v1;
   int v2;
   uint32_t *v3;
@@ -22611,7 +22627,7 @@ char sub_9066C0(int a1, int a2)
 
   if ( byte_20D2800 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2800) != 0 )
   {
-    sub_AABC00((int)(uintptr_t)(&dword_20D2820));
+    sub_AABC00(&dword_20D2820);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2800);
     __cxa_atexit((void (*)(void *))sub_542BE0, &dword_20D2820, &unk_20D1280);
   }
@@ -23404,7 +23420,7 @@ char sub_907F30(int a1)
   v55 = a1;
   if ( byte_20D5030 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5030) != 0 )
   {
-    sub_804900((int)(uintptr_t)(&unk_20D5038));
+    sub_804900(&unk_20D5038);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5030);
     __cxa_atexit((void (*)(void *))sub_8136E0, &unk_20D5038, &unk_20D1280);
   }
@@ -24667,7 +24683,7 @@ int sub_909BC0(int a1)
   *(uint8_t *)(a1 + 5467) = 1;
   if ( v2 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2CF0) != 0 )
   {
-    sub_6E55D0((int)(uintptr_t)(&dword_20D2D00));
+    sub_6E55D0(&dword_20D2D00);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2CF0);
     __cxa_atexit((void (*)(void *))sub_6D4BF0, &dword_20D2D00, &unk_20D1280);
   }
@@ -25086,8 +25102,9 @@ int sub_90A6B0(uint32_t *a1)
 // Function: sub_90A700  (binary VA: 0x90a700)
 // Original: sub_90A700
 // ----------------------------------------------------------------------------
-void sub_90A700(uint32_t *a1, int a2)
+void sub_90A700(uint32_t *a1, void *a2_raw)
 {
+  uint8_t *a2 = static_cast<uint8_t *>(a2_raw);
   int v2;
   int v3;
   int v4;
@@ -27471,7 +27488,7 @@ void sub_90ECC0(long double a1, uint32_t *a2)
 // Function: sub_90EE00  (binary VA: 0x90ee00)
 // Original: sub_90EE00
 // ----------------------------------------------------------------------------
-void sub_90EE00(int a1, int a2)
+void sub_90EE00(int a1, void *a2)
 {
   int v2;
   int v3;
@@ -27799,8 +27816,9 @@ void sub_90F4F0(int a1)
 // Function: sub_90F5D0  (binary VA: 0x90f5d0)
 // Original: sub_90F5D0
 // ----------------------------------------------------------------------------
-void sub_90F5D0(int a1)
+void sub_90F5D0(void *a1_raw)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int *v1;
   int *v2;
   int *v3;
@@ -32680,7 +32698,7 @@ void sub_91DB90(int a2)
       *(uint8_t *)(a2 + 5466) = 1;
       if ( v6 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2CF0) != 0 )
       {
-        sub_6E55D0((int)(uintptr_t)(&dword_20D2D00));
+        sub_6E55D0(&dword_20D2D00);
         _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2CF0);
         __cxa_atexit((void (*)(void *))sub_6D4BF0, &dword_20D2D00, &unk_20D1280);
       }
@@ -32986,7 +33004,7 @@ LABEL_28:
   {
     if ( byte_20D2CF0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2CF0) != 0 )
     {
-      sub_6E55D0((int)(uintptr_t)(&dword_20D2D00));
+      sub_6E55D0(&dword_20D2D00);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2CF0);
       __cxa_atexit((void (*)(void *))sub_6D4BF0, &dword_20D2D00, &unk_20D1280);
     }
@@ -33619,7 +33637,7 @@ void sub_91F520(uint32_t *a1, int a2)
   {
     if ( byte_20D2800 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2800) != 0 )
     {
-      sub_AABC00((int)(uintptr_t)(&dword_20D2820));
+      sub_AABC00(&dword_20D2820);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2800);
       __cxa_atexit((void (*)(void *))sub_542BE0, &dword_20D2820, &unk_20D1280);
     }
@@ -33743,7 +33761,7 @@ LABEL_15:
             }
             if ( byte_20D2CF0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2CF0) != 0 )
             {
-              sub_6E55D0((int)(uintptr_t)(&dword_20D2D00));
+              sub_6E55D0(&dword_20D2D00);
               _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2CF0);
               __cxa_atexit((void (*)(void *))sub_6D4BF0, &dword_20D2D00, &unk_20D1280);
             }
@@ -36100,7 +36118,7 @@ void sub_923CA0(uint32_t *a1, int a2, char *a3)
   g4_std::string::construct_copy(v7, &v6[1]);
   g4_std::string::assign_str(v5 + 64, v7);
   g4_std::string::Destroy(v7);
-  sub_AB7AC0((int)(uintptr_t)(v8), *(glf::Self **)&v6[1]);
+  sub_AB7AC0(v8, *(glf::Self **)&v6[1]);
   sub_A7C410(v5, v8[1]);
   g4_std::string::Destroy(v9);
   g4_std::string::Destroy(&v6[1]);
@@ -36385,7 +36403,7 @@ int sub_9274B0(int a1, int a2)
 LABEL_12:
     if ( byte_20D5030 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5030) != 0 )
     {
-      sub_804900((int)(uintptr_t)(&unk_20D5038));
+      sub_804900(&unk_20D5038);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5030);
       __cxa_atexit((void (*)(void *))sub_8136E0, &unk_20D5038, &unk_20D1280);
     }
@@ -36399,7 +36417,7 @@ LABEL_12:
       {
         if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5030) != 0 )
         {
-          sub_804900((int)(uintptr_t)(&unk_20D5038));
+          sub_804900(&unk_20D5038);
           _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5030);
           __cxa_atexit((void (*)(void *))sub_8136E0, &unk_20D5038, &unk_20D1280);
         }
@@ -37236,8 +37254,9 @@ void sub_929E40(int a1)
 // Function: sub_929FD0  (binary VA: 0x929fd0)
 // Original: sub_929FD0
 // ----------------------------------------------------------------------------
-void sub_929FD0(int a1)
+void sub_929FD0(const void *a1_raw)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   int v1;
   int *v2;
   int v3;
@@ -37671,7 +37690,7 @@ int sub_92A570(int a1)
   sub_9EE090(a1, 0);
   sub_987390(a1, 13);
   sub_9D4450(a1, 184, 1065353216, 125, 0, 0);
-  sub_AB7AC0((int)(uintptr_t)(v52), *(glf::Self **)(dword_20D9810 + (*(uint32_t *)(a1 + 2844) << 6) + 8));
+  sub_AB7AC0(v52, *(glf::Self **)(dword_20D9810 + (*(uint32_t *)(a1 + 2844) << 6) + 8));
   if ( *(uint32_t *)(v53 - 12) == 0 )
     goto LABEL_55;
   if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
@@ -40159,8 +40178,9 @@ int sub_930080(uint32_t *a1, int a2)
 // Function: sub_930340  (binary VA: 0x930340)
 // Original: sub_930340
 // ----------------------------------------------------------------------------
-unsigned int sub_930340(int a1)
+unsigned int sub_930340(void *a1_raw)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int v1;
   int v2;
   unsigned int v3;
@@ -43218,7 +43238,7 @@ int sub_940410(uint32_t *a1, glf::Self **a2, int a3, int *a4, glf::Self **a5)
   a1[7] = 0;
   a1[8] = 0;
   a1[9] = 0;
-  sub_AB7AC0((int)(uintptr_t)(v16), *a2);
+  sub_AB7AC0(v16, *a2);
   a1[2] = v16[1];
   g4_std::string::assign_str(a1 + 3, v17);
   g4_std::string::Destroy(v17);
@@ -43432,7 +43452,7 @@ int sub_940C30(uint32_t *a1, glf::Self **a2, int a3, int *a4, glf::Self **a5)
   a1[8] = 0;
   a1[9] = 0;
   v6 = a5;
-  sub_AB7AC0((int)(uintptr_t)(v18), *a2);
+  sub_AB7AC0(v18, *a2);
   v5[2] = v18[1];
   g4_std::string::assign_str(v5 + 3, v19);
   g4_std::string::Destroy(v19);
@@ -45941,8 +45961,9 @@ int sub_95B7E0(int a1, uint32_t *a2)
 // Function: sub_95B8A0  (binary VA: 0x95b8a0)
 // Original: sub_95B8A0
 // ----------------------------------------------------------------------------
-void sub_95B8A0(int a1)
+void sub_95B8A0(const void *a1_raw)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   uint32_t *v1;
   int *v2;
   uint32_t *v3;
@@ -46000,8 +46021,9 @@ LABEL_8:
 // Function: sub_95B9C0  (binary VA: 0x95b9c0)
 // Original: sub_95B9C0
 // ----------------------------------------------------------------------------
-void sub_95B9C0(int a1, int a2)
+void sub_95B9C0(const void *a1_raw, int a2)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   int v2;
   bool v3;
   int v4;
@@ -47171,7 +47193,7 @@ char * sub_95EA80(const void *a1_raw)
 // Function: sub_95EAA0  (binary VA: 0x95eaa0)
 // Original: sub_95EAA0
 // ----------------------------------------------------------------------------
-int sub_95EAA0(int a1)
+int sub_95EAA0(void *a1)
 {
   int v1;
 
@@ -47808,7 +47830,7 @@ int sub_95F0D0()
 // Function: sub_95F0E0  (binary VA: 0x95f0e0)
 // Original: sub_95F0E0
 // ----------------------------------------------------------------------------
-bool sub_95F0E0(int a1)
+bool sub_95F0E0(const void *a1)
 {
   return G4_VCALL<int>(a1, 840) == 8;
 }
@@ -48060,7 +48082,7 @@ int sub_95F370(int a1)
 // Function: sub_95F380  (binary VA: 0x95f380)
 // Original: sub_95F380
 // ----------------------------------------------------------------------------
-int sub_95F380(int a1, int a2)
+int sub_95F380(void *a1, const void *a2)
 {
   return (int)(uintptr_t)(sub_96D9B0(a1, a2));
 }
@@ -48746,7 +48768,7 @@ int sub_960060(int a1)
       result = 1;
       if ( v3 != 5 )
       {
-        sub_AB7AC0((int)(uintptr_t)(&v6), (glf::Self *)"ATV");
+        sub_AB7AC0(&v6, (glf::Self *)"ATV");
         v5 = glf::Stricmp(*(glf::Self **)(a1 + 408), v7, v4) == 0;
         g4_std::string::Destroy(&v7);
         return v5;
@@ -48811,8 +48833,9 @@ int sub_9601A0(int a1)
 // Function: sub_960200  (binary VA: 0x960200)
 // Original: sub_960200
 // ----------------------------------------------------------------------------
-int sub_960200(int a1)
+int sub_960200(void *a1_raw)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   char *v1;
   char *v2;
   void *v4;

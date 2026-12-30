@@ -4876,7 +4876,7 @@ int *sub_655C20()
 
   if ( byte_20D2800 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2800) != 0 )
   {
-    sub_AABC00((int)(uintptr_t)&dword_20D2820);
+    sub_AABC00(&dword_20D2820);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2800);
     __cxa_atexit((void (*)(void *))sub_542BE0, &dword_20D2820, &unk_20D1280);
   }

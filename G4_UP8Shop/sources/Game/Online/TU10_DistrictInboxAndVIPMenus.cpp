@@ -3300,7 +3300,7 @@ int sub_77E660()
 
   if ( byte_20D2CF0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2CF0) != 0 )
   {
-    sub_6E55D0((int)(uintptr_t)(&dword_20D2D00));
+    sub_6E55D0(&dword_20D2D00);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2CF0);
     __cxa_atexit((void (*)(void *))sub_6D4BF0, &dword_20D2D00, &unk_20D1280);
   }
@@ -3320,7 +3320,7 @@ int sub_77E700()
 
   if ( byte_20D2CF0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2CF0) != 0 )
   {
-    sub_6E55D0((int)(uintptr_t)(&dword_20D2D00));
+    sub_6E55D0(&dword_20D2D00);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2CF0);
     __cxa_atexit((void (*)(void *))sub_6D4BF0, &dword_20D2D00, &unk_20D1280);
   }
@@ -12519,7 +12519,7 @@ int sub_78CE70(int a1, int a2)
     v3 = dword_20D7E90 + 276 * a2;
     if ( *(uint32_t *)(v3 + 116) == 0 )
     {
-      sub_AB7AC0((int)(uintptr_t)(v10), *(glf::Self **)(v3 + 104));
+      sub_AB7AC0(v10, *(glf::Self **)(v3 + 104));
       if ( *(uint32_t *)(v11 - 12) != 0 )
       {
         if ( v10[1] != 0 )
@@ -14587,9 +14587,9 @@ int sub_78DC40(int a1, int a2)
 // Function: sub_793360  (binary VA: 0x793360)
 // Original: sub_793360
 // ----------------------------------------------------------------------------
-int sub_793360(int a1)
+int sub_793360(void *a1)
 {
-  auto *p = new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) menu::menuEventMgr::MenuEventManager();
+  auto *p = new (a1) menu::menuEventMgr::MenuEventManager();
   return static_cast<int>(reinterpret_cast<uintptr_t>(&p->m_mutex));
 }
 
@@ -20456,9 +20456,9 @@ void sub_79FD40(int a1)
 // Function: sub_7A0040  (binary VA: 0x7a0040)
 // Original: sub_7A0040
 // ----------------------------------------------------------------------------
-void * sub_7A0040(int a1)
+void * sub_7A0040(void *a1)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) InboxManager();
+  new (a1) InboxManager();
   return &unk_20D2460;
 }
 
@@ -23721,7 +23721,7 @@ int sub_7A6200(int a1)
     *(uint32_t *)(v3 + 140) = *(uint32_t *)(a1 + 48);
     if ( v4 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2CF0) != 0 )
     {
-      sub_6E55D0((int)(uintptr_t)(&dword_20D2D00));
+      sub_6E55D0(&dword_20D2D00);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2CF0);
       __cxa_atexit((void (*)(void *))sub_6D4BF0, &dword_20D2D00, &unk_20D1280);
     }
@@ -24020,7 +24020,7 @@ int sub_7A6F30()
   }
   if ( byte_20D2CF0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2CF0) != 0 )
   {
-    sub_6E55D0((int)(uintptr_t)(&dword_20D2D00));
+    sub_6E55D0(&dword_20D2D00);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2CF0);
     __cxa_atexit((void (*)(void *))sub_6D4BF0, &dword_20D2D00, &unk_20D1280);
   }
@@ -32224,7 +32224,7 @@ uint8_t * sub_7B7FC0(uint32_t *a1)
         g4_std::string::Destroy(&v19);
         if ( *(uint32_t *)(dword_20D7E90 + v14 + 116) == 0 )
         {
-          sub_AB7AC0((int)(uintptr_t)(v20), *(glf::Self **)(dword_20D7E90 + v14 + 104));
+          sub_AB7AC0(v20, *(glf::Self **)(dword_20D7E90 + v14 + 104));
           if ( *(uint32_t *)(v21[0] - 12) != 0 )
           {
             if ( v20[1] != 0 )
@@ -35860,9 +35860,9 @@ unsigned int sub_7BE440(uint32_t *a1)
 // Function: sub_7BE4E0  (binary VA: 0x7be4e0)
 // Original: sub_7BE4E0
 // ----------------------------------------------------------------------------
-unsigned int sub_7BE4E0(int a1)
+unsigned int sub_7BE4E0(void *a1)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) DistrictManager();
+  new (a1) DistrictManager();
   return 0;
 }
 
@@ -41472,7 +41472,7 @@ int sub_7C6010(int a1, g4_cxa_guard_t *a2)
     sub_54EF20(v34);
     if ( byte_20D2CF0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2CF0) != 0 )
     {
-      sub_6E55D0((int)(uintptr_t)(&dword_20D2D00));
+      sub_6E55D0(&dword_20D2D00);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2CF0);
       __cxa_atexit((void (*)(void *))sub_6D4BF0, &dword_20D2D00, &unk_20D1280);
     }
@@ -49362,7 +49362,7 @@ void sub_7D8100(g4_cxa_guard_t *a1, char *a2, glf::Self **a3, int a4, int a5, in
       v38 = *((uint8_t **)sub_656420() + 32);
       goto LABEL_12;
     }
-    sub_AB7AC0((int)(uintptr_t)(v51), *v37);
+    sub_AB7AC0(v51, *v37);
     if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
     {
       sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
@@ -49703,7 +49703,7 @@ char sub_7D9B40()
 
   if ( byte_20D2CF0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2CF0) != 0 )
   {
-    sub_6E55D0((int)(uintptr_t)(&dword_20D2D00));
+    sub_6E55D0(&dword_20D2D00);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2CF0);
     __cxa_atexit((void (*)(void *))sub_6D4BF0, &dword_20D2D00, &unk_20D1280);
   }
@@ -51564,7 +51564,7 @@ LABEL_63:
     case 14:
       if ( byte_20D2CF0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2CF0) != 0 )
       {
-        sub_6E55D0((int)(uintptr_t)(&dword_20D2D00));
+        sub_6E55D0(&dword_20D2D00);
         _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2CF0);
         __cxa_atexit((void (*)(void *))sub_6D4BF0, &dword_20D2D00, &unk_20D1280);
       }
@@ -52014,7 +52014,7 @@ LABEL_13:
   }
   if ( byte_20D2CF0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2CF0) != 0 )
   {
-    sub_6E55D0((int)(uintptr_t)(&dword_20D2D00));
+    sub_6E55D0(&dword_20D2D00);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2CF0);
     __cxa_atexit((void (*)(void *))sub_6D4BF0, &dword_20D2D00, &unk_20D1280);
   }
@@ -52036,7 +52036,7 @@ LABEL_13:
   {
     if ( byte_20D2CF0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2CF0) != 0 )
     {
-      sub_6E55D0((int)(uintptr_t)(&dword_20D2D00));
+      sub_6E55D0(&dword_20D2D00);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2CF0);
       __cxa_atexit((void (*)(void *))sub_6D4BF0, &dword_20D2D00, &unk_20D1280);
     }
@@ -59553,8 +59553,9 @@ char * g4_std::deque_VFX_VFXAction_82abfe::push_back(void **a1, uint32_t *a2)
 // Function: sub_7EBF60  (binary VA: 0x7ebf60)
 // Original: sub_7EBF60
 // ----------------------------------------------------------------------------
-uint32_t ** sub_7EBF60(int a1)
+uint32_t ** sub_7EBF60(void *a1_raw)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   glf::Thread::Self *Current;
   uint32_t **result;
   int v3;

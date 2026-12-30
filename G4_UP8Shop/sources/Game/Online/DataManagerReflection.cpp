@@ -309,7 +309,7 @@ void DataManager::Structure::CompileHpp(void *stream) const {
 }
 
 void DataManager::Structure::CompileBin(void *stream) const {
-    sub_ACBAB0(reinterpret_cast<uint32_t *>(const_cast<Structure *>(this)), g4_ptr32(stream));
+    sub_ACBAB0(reinterpret_cast<uint32_t *>(const_cast<Structure *>(this)), stream);
 }
 
 void DataManager::Structure::Refresh() {
@@ -410,11 +410,11 @@ void DataManager::Array::CompileHpp(void *stream) const {
 }
 
 void DataManager::Array::CompileBin(void *stream) const {
-    sub_A95100(this, g4_ptr32(stream));
+    sub_A95100(this, stream);
 }
 
 void DataManager::Array::CompileMapper(void *stream) const {
-    sub_AA08C0(this, g4_ptr32(stream));
+    sub_AA08C0(this, stream);
 }
 
 void DataManager::Array::Refresh() {
@@ -551,15 +551,15 @@ const char *DataManager::Constant::Value::GetTweakerRangeName() const {
 }
 
 double DataManager::Constant::Value::TweakerGetValue() const {
-    return static_cast<double>(sub_ABF5B0(g4_ptr32(this)));
+    return static_cast<double>(sub_ABF5B0(this));
 }
 
 void DataManager::Constant::Value::TweakerSetValue(float val) {
-    sub_AC18F0(g4_ptr32(this), val);
+    sub_AC18F0(this, val);
 }
 
 void DataManager::Constant::Value::GenerateTweaker(Tweakable &tweakable) {
-    sub_AC9830(g4_ptr32(this), g4_ptr32(&tweakable));
+    sub_AC9830(g4_ptr32(this), &tweakable);
 }
 
 DataManager::Constant::Value::~Value() {
@@ -634,13 +634,13 @@ void DataManager::Structure::Field::Clone(const Field *other) {
 }
 
 DataManager::Structure::Field *DataManager::Structure::Field::Clone() const {
-    return reinterpret_cast<Field *>(static_cast<uintptr_t>(sub_AF4A80(g4_ptr32(this))));
+    return reinterpret_cast<Field *>(static_cast<uintptr_t>(sub_AF4A80(this)));
 }
 
 void DataManager::Structure::Field::ParseParams(void *) {}
 
 bool DataManager::Structure::Field::ParseValue(const char *str) {
-    return sub_AF4AD0(g4_ptr32(this), g4_ptr32(str)) != 0;
+    return sub_AF4AD0(this, str) != 0;
 }
 
 void DataManager::Structure::Field::WriteParams(void *, void *) const {}
@@ -654,13 +654,13 @@ void DataManager::Structure::Field::CompileCppInit(void *stream) const {
 }
 
 void DataManager::Structure::Field::CompileCppLoad(void *stream) const {
-    sub_A9FD00(this, g4_ptr32(stream));
+    sub_A9FD00(this, stream);
 }
 
 void DataManager::Structure::Field::CompileCppUnload(void *) const {}
 
 void DataManager::Structure::Field::CompileHpp(void *stream) const {
-    sub_A9FC40(reinterpret_cast<uint32_t *>(const_cast<Field *>(this)), g4_ptr32(stream));
+    sub_A9FC40(reinterpret_cast<uint32_t *>(const_cast<Field *>(this)), stream);
 }
 
 void DataManager::Structure::Field::Refresh() {}
@@ -670,26 +670,26 @@ uint32_t DataManager::Structure::Field::GetSize() const {
 }
 
 void DataManager::Structure::Field::GetCompiledValue(void *outStr) const {
-    sub_AF4B30(g4_ptr32(this), g4_ptr32(outStr));
+    sub_AF4B30(this, outStr);
 }
 
 void DataManager::Structure::Field::GetCppValue(void *outStr) const {
-    sub_AF4B60(g4_ptr32(this), g4_ptr32(outStr));
+    sub_AF4B60(this, outStr);
 }
 
 void DataManager::Structure::Field::GetCppLoader(void *outStr) const {
-    sub_AFBD20(g4_ptr32(this), g4_ptr32(outStr));
+    sub_AFBD20(this, outStr);
 }
 
 void DataManager::Structure::Field::GetCppUnloader(void *) const {}
 void DataManager::Structure::Field::Resolve() {}
 
 void DataManager::Structure::Field::TweakerGetField(void *outStr) const {
-    sub_A956A0(g4_ptr32(this), g4_ptr32(outStr));
+    sub_A956A0(this, outStr);
 }
 
 void DataManager::Structure::Field::TweakerSetField(const void *inStr) {
-    sub_AC1650(g4_ptr32(this), const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(inStr)));
+    sub_AC1650(this, const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(inStr)));
 }
 
 void DataManager::Structure::Field::GenerateTweaker(Tweakable &tweakable) {
@@ -714,21 +714,21 @@ DataManager::Structure::BoolField::BoolField() : Field("bool"), m_value(false) {
 DataManager::Structure::BoolField::~BoolField() = default;
 DataManager::Structure::Field *DataManager::Structure::BoolField::CreateInstance() const { return allocFieldInstance<BoolField>(); }
 void DataManager::Structure::BoolField::CompileCppLoad(void *stream) const { g4r_a9fb40(this, stream); }
-void DataManager::Structure::BoolField::CompileBin(void *stream) const { sub_A951E0(this, g4_ptr32(stream)); }
+void DataManager::Structure::BoolField::CompileBin(void *stream) const { sub_A951E0(this, stream); }
 bool DataManager::Structure::BoolField::GetBool(uint32_t) const { return sub_AF4BB0(this) != 0; }
 int32_t DataManager::Structure::BoolField::GetInt(uint32_t) const { return sub_AF4BC0(this); }
 double DataManager::Structure::BoolField::GetFloat(uint32_t) const { return m_value ? 1.0 : 0.0; }
-void DataManager::Structure::BoolField::GetString(void *outStr, uint32_t) const { sub_AFBBD0(this, g4_ptr32(outStr)); }
+void DataManager::Structure::BoolField::GetString(void *outStr, uint32_t) const { sub_AFBBD0(this, outStr); }
 void DataManager::Structure::BoolField::SetBool(bool v, uint32_t) { sub_AF4BF0(g4_ptr32(this), static_cast<char>(v)); }
 void DataManager::Structure::BoolField::SetInt(int32_t v, uint32_t) { sub_AF4C00(g4_ptr32(this), v); }
 void DataManager::Structure::BoolField::SetFloat(float v, uint32_t) { sub_AF4C10(g4_ptr32(this), v); }
 void DataManager::Structure::BoolField::SetString(const char *v, uint32_t) { sub_A959B0(g4_ptr32(this), reinterpret_cast<glf::Self *>(const_cast<char *>(v))); }
 const char *DataManager::Structure::BoolField::GetCompiledType() const { return sub_AF4C40(); }
-void DataManager::Structure::BoolField::GetCompiledValue(void *outStr) const { sub_AFBB80(this, g4_ptr32(outStr)); }
-void DataManager::Structure::BoolField::GetCppType(void *outStr) const { sub_AFBB40(this, g4_ptr32(outStr)); }
-void DataManager::Structure::BoolField::GetCppLoader(void *outStr) const { sub_A9A330(this, g4_ptr32(outStr)); }
-void DataManager::Structure::BoolField::ExportBinary(void *stream) const { sub_A95220(this, g4_ptr32(stream)); }
-void DataManager::Structure::BoolField::GenerateTweaker(Tweakable &tweakable) { sub_AC8880(g4_ptr32(this), g4_ptr32(&tweakable)); }
+void DataManager::Structure::BoolField::GetCompiledValue(void *outStr) const { sub_AFBB80(this, outStr); }
+void DataManager::Structure::BoolField::GetCppType(void *outStr) const { sub_AFBB40(this, outStr); }
+void DataManager::Structure::BoolField::GetCppLoader(void *outStr) const { sub_A9A330(this, outStr); }
+void DataManager::Structure::BoolField::ExportBinary(void *stream) const { sub_A95220(this, stream); }
+void DataManager::Structure::BoolField::GenerateTweaker(Tweakable &tweakable) { sub_AC8880(g4_ptr32(this), &tweakable); }
 
 void DataManager::Structure::BoolField::VerifyLayout() {
     static_assert(sizeof(BoolField) == 60, "BoolField size mismatch");
@@ -745,19 +745,19 @@ void DataManager::Structure::BoolField::VerifyLayout() {
 DataManager::Structure::IntField::IntField(const char *typeName, int32_t initVal) : Field(typeName), m_value(initVal) {}
 DataManager::Structure::IntField::~IntField() = default;
 DataManager::Structure::Field *DataManager::Structure::IntField::CreateInstance() const { return allocFieldInstance<IntField>(); }
-void DataManager::Structure::IntField::CompileBin(void *stream) const { sub_A95260(this, g4_ptr32(stream)); }
+void DataManager::Structure::IntField::CompileBin(void *stream) const { sub_A95260(this, stream); }
 bool DataManager::Structure::IntField::GetBool(uint32_t) const { return sub_AF4C60(this); }
 int32_t DataManager::Structure::IntField::GetInt(uint32_t) const { return sub_AF4C70(this); }
 double DataManager::Structure::IntField::GetFloat(uint32_t) const { return static_cast<double>(m_value); }
-void DataManager::Structure::IntField::GetString(void *outStr, uint32_t) const { sub_A9A2C0(this, g4_ptr32(outStr)); }
+void DataManager::Structure::IntField::GetString(void *outStr, uint32_t) const { sub_A9A2C0(this, outStr); }
 void DataManager::Structure::IntField::SetBool(bool v, uint32_t) { sub_AF4CA0(g4_ptr32(this), static_cast<uint8_t>(v)); }
 void DataManager::Structure::IntField::SetInt(int32_t v, uint32_t) { sub_AF4CB0(g4_ptr32(this), v); }
 void DataManager::Structure::IntField::SetFloat(float v, uint32_t) { sub_AF4CC0(g4_ptr32(this), v); }
 void DataManager::Structure::IntField::SetString(const char *v, uint32_t) { sub_A95A70(g4_ptr32(this), const_cast<char *>(v)); }
 const char *DataManager::Structure::IntField::GetCompiledType() const { return sub_AF4CD0(); }
-void DataManager::Structure::IntField::GetCppType(void *outStr) const { sub_AFBB00(this, g4_ptr32(outStr)); }
-void DataManager::Structure::IntField::ExportBinary(void *stream) const { sub_A95290(this, g4_ptr32(stream)); }
-void DataManager::Structure::IntField::GenerateTweaker(Tweakable &tweakable) { sub_AC8DA0(g4_ptr32(this), g4_ptr32(&tweakable)); }
+void DataManager::Structure::IntField::GetCppType(void *outStr) const { sub_AFBB00(this, outStr); }
+void DataManager::Structure::IntField::ExportBinary(void *stream) const { sub_A95290(this, stream); }
+void DataManager::Structure::IntField::GenerateTweaker(Tweakable &tweakable) { sub_AC8DA0(g4_ptr32(this), &tweakable); }
 
 void DataManager::Structure::IntField::VerifyLayout() {
     static_assert(sizeof(IntField) == 60, "IntField size mismatch");
@@ -772,18 +772,18 @@ void DataManager::Structure::IntField::VerifyLayout() {
 DataManager::Structure::HexField::HexField() : Field("hex"), m_value(0) {}
 DataManager::Structure::HexField::~HexField() = default;
 DataManager::Structure::Field *DataManager::Structure::HexField::CreateInstance() const { return allocFieldInstance<HexField>(); }
-void DataManager::Structure::HexField::CompileBin(void *stream) const { sub_A952C0(this, g4_ptr32(stream)); }
+void DataManager::Structure::HexField::CompileBin(void *stream) const { sub_A952C0(this, stream); }
 bool DataManager::Structure::HexField::GetBool(uint32_t) const { return sub_AF4CF0(this); }
 int32_t DataManager::Structure::HexField::GetInt(uint32_t) const { return sub_AF4D00(this); }
 double DataManager::Structure::HexField::GetFloat(uint32_t) const { return static_cast<double>(sub_AF4D10(this)); }
-void DataManager::Structure::HexField::GetString(void *outStr, uint32_t) const { sub_A9A250(this, g4_ptr32(outStr)); }
+void DataManager::Structure::HexField::GetString(void *outStr, uint32_t) const { sub_A9A250(this, outStr); }
 void DataManager::Structure::HexField::SetBool(bool v, uint32_t) { sub_AF4D50(g4_ptr32(this), static_cast<uint8_t>(v)); }
 void DataManager::Structure::HexField::SetInt(int32_t v, uint32_t) { sub_AF4D60(g4_ptr32(this), v); }
 void DataManager::Structure::HexField::SetFloat(float v, uint32_t) { sub_AF4D70(g4_ptr32(this), v); }
 void DataManager::Structure::HexField::SetString(const char *v, uint32_t) { sub_A967C0(g4_ptr32(this), const_cast<char *>(v)); }
 const char *DataManager::Structure::HexField::GetCompiledType() const { return sub_AF4D80(); }
-void DataManager::Structure::HexField::GetCppType(void *outStr) const { sub_AFBAC0(this, g4_ptr32(outStr)); }
-void DataManager::Structure::HexField::ExportBinary(void *stream) const { sub_A952F0(this, g4_ptr32(stream)); }
+void DataManager::Structure::HexField::GetCppType(void *outStr) const { sub_AFBAC0(this, outStr); }
+void DataManager::Structure::HexField::ExportBinary(void *stream) const { sub_A952F0(this, stream); }
 void DataManager::Structure::HexField::GenerateTweaker(Tweakable &tweakable) { g4r_acac60(this, &tweakable); }
 
 void DataManager::Structure::HexField::VerifyLayout() {
@@ -799,21 +799,21 @@ void DataManager::Structure::HexField::VerifyLayout() {
 DataManager::Structure::FloatField::FloatField(const char *typeName) : Field(typeName), m_value(0.0f) {}
 DataManager::Structure::FloatField::~FloatField() = default;
 DataManager::Structure::Field *DataManager::Structure::FloatField::CreateInstance() const { return allocFieldInstance<FloatField>(); }
-void DataManager::Structure::FloatField::CompileBin(void *stream) const { sub_A95320(g4_ptr32(this), g4_ptr32(stream)); }
+void DataManager::Structure::FloatField::CompileBin(void *stream) const { sub_A95320(this, stream); }
 bool DataManager::Structure::FloatField::GetBool(uint32_t) const { return sub_AF4DA0(this); }
 int32_t DataManager::Structure::FloatField::GetInt(uint32_t) const { return sub_AF4DB0(this); }
 double DataManager::Structure::FloatField::GetFloat(uint32_t) const { return static_cast<double>(m_value); }
-void DataManager::Structure::FloatField::GetString(void *outStr, uint32_t) const { sub_A9A1E0(this, g4_ptr32(outStr)); }
-void DataManager::Structure::FloatField::SetBool(bool v, uint32_t) { sub_AF4DD0(g4_ptr32(this), static_cast<char>(v)); }
+void DataManager::Structure::FloatField::GetString(void *outStr, uint32_t) const { sub_A9A1E0(this, outStr); }
+void DataManager::Structure::FloatField::SetBool(bool v, uint32_t) { sub_AF4DD0(this, static_cast<char>(v)); }
 void DataManager::Structure::FloatField::SetInt(int32_t v, uint32_t) { sub_AF4DF0(g4_ptr32(this), v); }
 void DataManager::Structure::FloatField::SetFloat(float v, uint32_t) { m_value = v; }
 void DataManager::Structure::FloatField::SetString(const char *v, uint32_t) { sub_A95A30(g4_ptr32(this), const_cast<char *>(v)); }
 const char *DataManager::Structure::FloatField::GetCompiledType() const { return sub_AF4E20(); }
-void DataManager::Structure::FloatField::GetCompiledValue(void *outStr) const { sub_AFA8B0(g4_ptr32(this), g4_ptr32(outStr)); }
-void DataManager::Structure::FloatField::GetCppType(void *outStr) const { sub_AFBA80(this, g4_ptr32(outStr)); }
-void DataManager::Structure::FloatField::GetCppValue(void *outStr) const { sub_AFA850(g4_ptr32(this), g4_ptr32(outStr)); }
-void DataManager::Structure::FloatField::ExportBinary(void *stream) const { sub_A95350(g4_ptr32(this), g4_ptr32(stream)); }
-void DataManager::Structure::FloatField::GenerateTweaker(Tweakable &tweakable) { sub_AC94F0(g4_ptr32(this), g4_ptr32(&tweakable)); }
+void DataManager::Structure::FloatField::GetCompiledValue(void *outStr) const { sub_AFA8B0(this, outStr); }
+void DataManager::Structure::FloatField::GetCppType(void *outStr) const { sub_AFBA80(this, outStr); }
+void DataManager::Structure::FloatField::GetCppValue(void *outStr) const { sub_AFA850(this, outStr); }
+void DataManager::Structure::FloatField::ExportBinary(void *stream) const { sub_A95350(this, stream); }
+void DataManager::Structure::FloatField::GenerateTweaker(Tweakable &tweakable) { sub_AC94F0(g4_ptr32(this), &tweakable); }
 
 void DataManager::Structure::FloatField::VerifyLayout() {
     static_assert(sizeof(FloatField) == 60, "FloatField size mismatch");
@@ -828,10 +828,10 @@ void DataManager::Structure::FloatField::VerifyLayout() {
 DataManager::Structure::IntRangeField::IntRangeField() : IntField("irange"), m_min(0), m_max(0), m_step(0) {}
 DataManager::Structure::IntRangeField::~IntRangeField() = default;
 DataManager::Structure::Field *DataManager::Structure::IntRangeField::CreateInstance() const { return allocFieldInstance<IntRangeField>(); }
-void DataManager::Structure::IntRangeField::Clone(const Field *other) { sub_A95950(g4_ptr32(this), other); }
-void DataManager::Structure::IntRangeField::ParseParams(void *paramMap) { sub_ABBD70(g4_ptr32(this), reinterpret_cast<uint32_t *>(paramMap)); }
+void DataManager::Structure::IntRangeField::Clone(const Field *other) { sub_A95950(this, other); }
+void DataManager::Structure::IntRangeField::ParseParams(void *paramMap) { sub_ABBD70(this, reinterpret_cast<uint32_t *>(paramMap)); }
 bool DataManager::Structure::IntRangeField::ParseValue(const char *str) { return sub_AF9CF0(reinterpret_cast<uint32_t *>(this), const_cast<char *>(str)) != 0; }
-void DataManager::Structure::IntRangeField::WriteParams(void *doc, void *node) const { sub_A95E50(this, doc, g4_ptr32(node)); }
+void DataManager::Structure::IntRangeField::WriteParams(void *doc, void *node) const { sub_A95E50(this, doc, node); }
 void DataManager::Structure::IntRangeField::WriteValue(void *doc, void *node) const { g4r_a98090(reinterpret_cast<uint32_t *>(const_cast<IntRangeField *>(this)), doc, reinterpret_cast<int32_t *>(node)); }
 void DataManager::Structure::IntRangeField::SetBool(bool v, uint32_t) { sub_AF4E40(reinterpret_cast<uint32_t *>(this), static_cast<uint8_t>(v)); }
 void DataManager::Structure::IntRangeField::SetInt(int32_t v, uint32_t) { sub_AF4E60(reinterpret_cast<uint32_t *>(this), v); }
@@ -854,10 +854,10 @@ void DataManager::Structure::IntRangeField::VerifyLayout() {
 DataManager::Structure::FloatRangeField::FloatRangeField() : FloatField("frange"), m_min(0.0f), m_max(0.0f), m_step(0.0f) {}
 DataManager::Structure::FloatRangeField::~FloatRangeField() = default;
 DataManager::Structure::Field *DataManager::Structure::FloatRangeField::CreateInstance() const { return allocFieldInstance<FloatRangeField>(); }
-void DataManager::Structure::FloatRangeField::Clone(const Field *other) { sub_A958F0(g4_ptr32(this), other); }
-void DataManager::Structure::FloatRangeField::ParseParams(void *paramMap) { sub_ABBFF0(g4_ptr32(this), reinterpret_cast<uint32_t *>(paramMap)); }
+void DataManager::Structure::FloatRangeField::Clone(const Field *other) { sub_A958F0(this, other); }
+void DataManager::Structure::FloatRangeField::ParseParams(void *paramMap) { sub_ABBFF0(this, reinterpret_cast<uint32_t *>(paramMap)); }
 bool DataManager::Structure::FloatRangeField::ParseValue(const char *str) { return sub_AF9DB0(reinterpret_cast<float *>(this), const_cast<char *>(str)) != 0; }
-void DataManager::Structure::FloatRangeField::WriteParams(void *doc, void *node) const { sub_A95D60(this, doc, g4_ptr32(node)); }
+void DataManager::Structure::FloatRangeField::WriteParams(void *doc, void *node) const { sub_A95D60(this, doc, node); }
 void DataManager::Structure::FloatRangeField::WriteValue(void *doc, void *node) const { g4r_a98170(this, doc, reinterpret_cast<int32_t *>(node)); }
 void DataManager::Structure::FloatRangeField::SetBool(bool v, uint32_t) { sub_AF4EB0(reinterpret_cast<float *>(this), static_cast<char>(v)); }
 void DataManager::Structure::FloatRangeField::SetInt(int32_t v, uint32_t) { sub_AF4EF0(reinterpret_cast<float *>(this), v); }
@@ -883,23 +883,23 @@ DataManager::Structure::StringField::~StringField() {
 }
 DataManager::Structure::Field *DataManager::Structure::StringField::CreateInstance() const { return allocFieldInstance<StringField>(); }
 void DataManager::Structure::StringField::CompileCppLoad(void *stream) const { g4r_a9f960(this, stream); }
-void DataManager::Structure::StringField::CompileCppUnload(void *stream) const { sub_A9F7E0(this, g4_ptr32(stream)); }
-void DataManager::Structure::StringField::CompileBin(void *stream) const { sub_A95380(this, g4_ptr32(stream)); }
+void DataManager::Structure::StringField::CompileCppUnload(void *stream) const { sub_A9F7E0(this, stream); }
+void DataManager::Structure::StringField::CompileBin(void *stream) const { sub_A95380(this, stream); }
 bool DataManager::Structure::StringField::GetBool(uint32_t) const { return sub_AF4F30(this); }
 int32_t DataManager::Structure::StringField::GetInt(uint32_t) const { return sub_A95D20(this); }
 double DataManager::Structure::StringField::GetFloat(uint32_t) const { return static_cast<double>(sub_A95CD0(this)); }
-void DataManager::Structure::StringField::GetString(void *outStr, uint32_t) const { sub_AF6BA0(g4_ptr32(this), g4_ptr32(outStr)); }
-void DataManager::Structure::StringField::SetBool(bool v, uint32_t) { sub_AFBA30(g4_ptr32(this), static_cast<char>(v)); }
-void DataManager::Structure::StringField::SetInt(int32_t v, uint32_t) { sub_A9A170(g4_ptr32(this), v); }
-void DataManager::Structure::StringField::SetFloat(float v, uint32_t) { sub_A9A100(g4_ptr32(this), v); }
-void DataManager::Structure::StringField::SetString(const char *v, uint32_t) { sub_AFB9E0(g4_ptr32(this), const_cast<char *>(v)); }
+void DataManager::Structure::StringField::GetString(void *outStr, uint32_t) const { sub_AF6BA0(this, outStr); }
+void DataManager::Structure::StringField::SetBool(bool v, uint32_t) { sub_AFBA30(this, static_cast<char>(v)); }
+void DataManager::Structure::StringField::SetInt(int32_t v, uint32_t) { sub_A9A170(this, v); }
+void DataManager::Structure::StringField::SetFloat(float v, uint32_t) { sub_A9A100(this, v); }
+void DataManager::Structure::StringField::SetString(const char *v, uint32_t) { sub_AFB9E0(this, const_cast<char *>(v)); }
 const char *DataManager::Structure::StringField::GetCompiledType() const { return sub_AF4F40(); }
-void DataManager::Structure::StringField::GetCompiledValue(void *outStr) const { sub_AFBCA0(g4_ptr32(this), g4_ptr32(outStr)); }
-void DataManager::Structure::StringField::GetCppType(void *outStr) const { sub_AFB9A0(this, g4_ptr32(outStr)); }
-void DataManager::Structure::StringField::GetCppValue(void *outStr) const { sub_AFBC20(g4_ptr32(this), g4_ptr32(outStr)); }
-void DataManager::Structure::StringField::GetCppLoader(void *outStr) const { sub_A9A060(this, g4_ptr32(outStr)); }
-void DataManager::Structure::StringField::GetCppUnloader(void *outStr) const { sub_A99FC0(this, g4_ptr32(outStr)); }
-void DataManager::Structure::StringField::ExportBinary(void *stream) const { sub_A953E0(this, g4_ptr32(stream)); }
+void DataManager::Structure::StringField::GetCompiledValue(void *outStr) const { sub_AFBCA0(this, outStr); }
+void DataManager::Structure::StringField::GetCppType(void *outStr) const { sub_AFB9A0(this, outStr); }
+void DataManager::Structure::StringField::GetCppValue(void *outStr) const { sub_AFBC20(this, outStr); }
+void DataManager::Structure::StringField::GetCppLoader(void *outStr) const { sub_A9A060(this, outStr); }
+void DataManager::Structure::StringField::GetCppUnloader(void *outStr) const { sub_A99FC0(this, outStr); }
+void DataManager::Structure::StringField::ExportBinary(void *stream) const { sub_A953E0(this, stream); }
 
 void DataManager::Structure::StringField::VerifyLayout() {
     static_assert(sizeof(StringField) == 60, "StringField size mismatch");
@@ -926,13 +926,13 @@ void DataManager::Structure::EnumField::Refresh() { sub_AF4F60(reinterpret_cast<
 bool DataManager::Structure::EnumField::GetBool(uint32_t) const { return sub_AF4FB0(this); }
 int32_t DataManager::Structure::EnumField::GetInt(uint32_t) const { return sub_AF4FC0(this); }
 double DataManager::Structure::EnumField::GetFloat(uint32_t) const { return static_cast<double>(sub_AF4FD0(this)); }
-void DataManager::Structure::EnumField::GetString(void *outStr, uint32_t) const { sub_A98800(g4_ptr32(this), reinterpret_cast<uint32_t *>(outStr)); }
+void DataManager::Structure::EnumField::GetString(void *outStr, uint32_t) const { sub_A98800(this, reinterpret_cast<uint32_t *>(outStr)); }
 void DataManager::Structure::EnumField::SetBool(bool, uint32_t) {}
 void DataManager::Structure::EnumField::SetInt(int32_t, uint32_t) {}
 void DataManager::Structure::EnumField::SetFloat(float, uint32_t) {}
 void DataManager::Structure::EnumField::SetString(const char *v, uint32_t) { sub_ABFAE0(reinterpret_cast<uint32_t *>(this), const_cast<char *>(v)); }
-void DataManager::Structure::EnumField::GetCompiledValue(void *outStr) const { sub_AFBEE0(this, g4_ptr32(outStr)); }
-void DataManager::Structure::EnumField::GetCppValue(void *outStr) const { sub_A9A680(g4_ptr32(this), g4_ptr32(outStr)); }
+void DataManager::Structure::EnumField::GetCompiledValue(void *outStr) const { sub_AFBEE0(this, outStr); }
+void DataManager::Structure::EnumField::GetCppValue(void *outStr) const { sub_A9A680(this, outStr); }
 void DataManager::Structure::EnumField::Resolve() {}
 void DataManager::Structure::EnumField::GenerateTweaker(Tweakable &tweakable) { g4r_acb460(reinterpret_cast<uint32_t *>(this), &tweakable); }
 
@@ -979,8 +979,8 @@ void DataManager::Structure::FlagField::SetBool(bool, uint32_t) {}
 void DataManager::Structure::FlagField::SetInt(int32_t, uint32_t) {}
 void DataManager::Structure::FlagField::SetFloat(float, uint32_t) {}
 void DataManager::Structure::FlagField::SetString(const char *v, uint32_t) { sub_AC7880(reinterpret_cast<uint32_t *>(this), const_cast<char *>(v)); }
-void DataManager::Structure::FlagField::GetCompiledValue(void *outStr) const { sub_AFBE70(this, g4_ptr32(outStr)); }
-void DataManager::Structure::FlagField::GetCppValue(void *outStr) const { sub_A9A720(g4_ptr32(this), reinterpret_cast<int *>(outStr)); }
+void DataManager::Structure::FlagField::GetCompiledValue(void *outStr) const { sub_AFBE70(this, outStr); }
+void DataManager::Structure::FlagField::GetCppValue(void *outStr) const { sub_A9A720(this, reinterpret_cast<int *>(outStr)); }
 void DataManager::Structure::FlagField::Resolve() {}
 void DataManager::Structure::FlagField::GenerateTweaker(Tweakable &tweakable) { g4r_acad90(reinterpret_cast<uint32_t *>(this), &tweakable); }
 
@@ -1010,13 +1010,13 @@ void DataManager::Structure::OidField::Refresh() { sub_AF50E0(reinterpret_cast<u
 bool DataManager::Structure::OidField::GetBool(uint32_t) const { return sub_AF5130(this); }
 int32_t DataManager::Structure::OidField::GetInt(uint32_t) const { return sub_AF5140(this); }
 double DataManager::Structure::OidField::GetFloat(uint32_t) const { return static_cast<double>(sub_AF5150(this)); }
-void DataManager::Structure::OidField::GetString(void *outStr, uint32_t) const { sub_A98760(g4_ptr32(this), reinterpret_cast<uint32_t *>(outStr)); }
+void DataManager::Structure::OidField::GetString(void *outStr, uint32_t) const { sub_A98760(this, reinterpret_cast<uint32_t *>(outStr)); }
 void DataManager::Structure::OidField::SetBool(bool, uint32_t) {}
 void DataManager::Structure::OidField::SetInt(int32_t, uint32_t) {}
 void DataManager::Structure::OidField::SetFloat(float, uint32_t) {}
-void DataManager::Structure::OidField::SetString(const char *v, uint32_t) { sub_A9A5E0(g4_ptr32(this), const_cast<char *>(v)); }
-void DataManager::Structure::OidField::GetCompiledValue(void *outStr) const { sub_AFBE00(this, g4_ptr32(outStr)); }
-void DataManager::Structure::OidField::GetCppValue(void *outStr) const { sub_AFBD90(this, g4_ptr32(outStr)); }
+void DataManager::Structure::OidField::SetString(const char *v, uint32_t) { sub_A9A5E0(this, const_cast<char *>(v)); }
+void DataManager::Structure::OidField::GetCompiledValue(void *outStr) const { sub_AFBE00(this, outStr); }
+void DataManager::Structure::OidField::GetCppValue(void *outStr) const { sub_AFBD90(this, outStr); }
 void DataManager::Structure::OidField::Resolve() { sub_AC0510(reinterpret_cast<uint32_t *>(this)); }
 void DataManager::Structure::OidField::GenerateTweaker(Tweakable &tweakable) { g4r_acb020(reinterpret_cast<uint32_t *>(this), &tweakable); }
 
@@ -1056,15 +1056,15 @@ DataManager::Structure::ListField::~ListField() {
 
 DataManager::Structure::Field *DataManager::Structure::ListField::CreateInstance() const { return allocFieldInstance<ListField>(); }
 void DataManager::Structure::ListField::Clone(const Field *other) { sub_A96760(this, other); }
-void DataManager::Structure::ListField::ParseParams(void *paramMap) { sub_A95460(this, g4_ptr32(paramMap)); }
+void DataManager::Structure::ListField::ParseParams(void *paramMap) { sub_A95460(this, paramMap); }
 bool DataManager::Structure::ListField::ParseValue(const char *str) { return sub_A991E0(g4_ptr32(this), const_cast<char *>(str)) != nullptr; }
-void DataManager::Structure::ListField::WriteParams(void *doc, void *node) const { sub_AF51A0(this, g4_ptr32(doc), g4_ptr32(node)); }
+void DataManager::Structure::ListField::WriteParams(void *doc, void *node) const { sub_AF51A0(this, doc, node); }
 void DataManager::Structure::ListField::WriteValue(void *doc, void *node) const { g4r_a99cd0(this, doc, node); }
-void DataManager::Structure::ListField::CompileCppInit(void *stream) const { sub_A9F6C0(this, g4_ptr32(stream)); }
+void DataManager::Structure::ListField::CompileCppInit(void *stream) const { sub_A9F6C0(this, stream); }
 void DataManager::Structure::ListField::CompileCppLoad(void *stream) const { g4r_a9f460(reinterpret_cast<uint32_t *>(const_cast<ListField *>(this)), stream); }
 void DataManager::Structure::ListField::CompileCppUnload(void *stream) const { g4r_a9f180(this, stream); }
-void DataManager::Structure::ListField::CompileHpp(void *stream) const { sub_A9F050(reinterpret_cast<uint32_t *>(const_cast<ListField *>(this)), g4_ptr32(stream)); }
-void DataManager::Structure::ListField::CompileBin(void *stream) const { sub_A95480(this, g4_ptr32(stream)); }
+void DataManager::Structure::ListField::CompileHpp(void *stream) const { sub_A9F050(reinterpret_cast<uint32_t *>(const_cast<ListField *>(this)), stream); }
+void DataManager::Structure::ListField::CompileBin(void *stream) const { sub_A95480(this, stream); }
 void DataManager::Structure::ListField::Refresh() { sub_A954F0(this); }
 uint32_t DataManager::Structure::ListField::GetSize() const { return static_cast<uint32_t>(sub_AF51D0(this)); }
 bool DataManager::Structure::ListField::GetBool(uint32_t idx) const { return sub_AF51E0(this, static_cast<int>(idx)) != 0; }
@@ -1072,7 +1072,7 @@ int32_t DataManager::Structure::ListField::GetInt(uint32_t idx) const { return s
 double DataManager::Structure::ListField::GetFloat(uint32_t idx) const {
     return reinterpret_cast<Field *const *>(m_elements.m_start)[idx]->GetFloat(0);
 }
-void DataManager::Structure::ListField::GetString(void *outStr, uint32_t idx) const { sub_AF5270(this, g4_ptr32(outStr), static_cast<int>(idx)); }
+void DataManager::Structure::ListField::GetString(void *outStr, uint32_t idx) const { sub_AF5270(this, outStr, static_cast<int>(idx)); }
 void DataManager::Structure::ListField::SetBool(bool v, uint32_t idx) { sub_AF52A0(this, static_cast<uint8_t>(v), static_cast<int>(idx)); }
 void DataManager::Structure::ListField::SetInt(int32_t v, uint32_t idx) { sub_AF52D0(this, v, static_cast<int>(idx)); }
 void DataManager::Structure::ListField::SetFloat(float v, uint32_t idx) {
@@ -1080,11 +1080,11 @@ void DataManager::Structure::ListField::SetFloat(float v, uint32_t idx) {
 }
 void DataManager::Structure::ListField::SetString(const char *v, uint32_t idx) { sub_AF5330(this, g4_ptr32(v), static_cast<int>(idx)); }
 const char *DataManager::Structure::ListField::GetCompiledType() const { return reinterpret_cast<const char *>(static_cast<uintptr_t>(sub_AF5360(this))); }
-void DataManager::Structure::ListField::GetCppType(void *outStr) const { sub_AFA7F0(this, g4_ptr32(outStr)); }
-void DataManager::Structure::ListField::GetCppValue(void *outStr) const { sub_A99ED0(this, g4_ptr32(outStr)); }
+void DataManager::Structure::ListField::GetCppType(void *outStr) const { sub_AFA7F0(this, outStr); }
+void DataManager::Structure::ListField::GetCppValue(void *outStr) const { sub_A99ED0(this, outStr); }
 void DataManager::Structure::ListField::GetCppLoader(void *outStr) const { g4r_a9a4c0(this, reinterpret_cast<int32_t **>(outStr)); }
 void DataManager::Structure::ListField::GetCppUnloader(void *outStr) const { g4r_a9a3c0(this, reinterpret_cast<int32_t **>(outStr)); }
-void DataManager::Structure::ListField::ExportBinary(void *stream) const { sub_A95530(this, g4_ptr32(stream)); }
+void DataManager::Structure::ListField::ExportBinary(void *stream) const { sub_A95530(this, stream); }
 void DataManager::Structure::ListField::Resolve() { sub_A955A0(this); }
 void DataManager::Structure::ListField::GenerateTweaker(Tweakable &tweakable) { g4r_acaee0(this, &tweakable); }
 

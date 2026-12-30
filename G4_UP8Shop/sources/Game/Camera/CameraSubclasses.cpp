@@ -636,7 +636,7 @@ void DebugCamera::init(LevelObject *target, int /*dir*/, bool /*snap*/)
 // Binary VA: 0x9c9ba0
 void DebugCamera::update(float /*dt*/)
 {
-    sub_9C98D0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_9C98D0(this);
 
     const double pitch = static_cast<double>(m_field80);
     const float cosPitch = static_cast<float>(std::cos(pitch));
@@ -663,7 +663,7 @@ void DebugCamera::enter()
 void DebugCamera::exit()
 {
     CHudManager *hud = CHudManager::GetInstance();
-    sub_82D430(static_cast<int>(reinterpret_cast<uintptr_t>(hud)), 0); // G4_PTR32
+    sub_82D430(hud, 0);
     CameraManager::GetInstance()->setImmediateFov(50.0f);
     m_isActive = false;
 }

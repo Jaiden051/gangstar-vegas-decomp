@@ -16,7 +16,7 @@ int32_t  g4_rec_6baf00(const void *) __asm__("g4r_6baf00");
 int32_t  g4_rec_6bf040(const void *, const void *) __asm__("g4r_6bf040");
 
 // Verified legacy TU06 / TU07 / PhysicsHavokBuoyancyAction / glf / Havok helpers
-void     g4_kfn_6b4810(const void *) __asm__("_Z10sub_6B4810i");
+void     g4_kfn_6b4810(const void *) __asm__("_Z10sub_6B4810PKv");
 void     g4_kfn_6b0cc0(const void *, const void *) __asm__("_Z10sub_6B0CC0ii");
 void     g4_kfn_699f80(const void *, const void *, const void *, uint32_t, uint32_t, const void *) __asm__("_Z10sub_699F80iiPN12hkTransformf4SelfEiiPi");
 void     g4_kfn_69a370(long double, const void *, const void *, uint32_t, uint32_t, const void *, const void *) __asm__("_Z10sub_69A370eiPjiiPiS_");

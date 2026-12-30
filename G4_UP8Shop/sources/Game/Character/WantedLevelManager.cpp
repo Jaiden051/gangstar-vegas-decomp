@@ -60,7 +60,7 @@ WantedLevelManager::WantedLevelManager()
 
     if (byte_20D4D00 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4D00)) != 0)
     {
-        sub_8155A0(static_cast<int>(reinterpret_cast<uintptr_t>(&unk_20D4D20))); // G4_PTR32
+        sub_8155A0(&unk_20D4D20);
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4D00));
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_7F9D00), &unk_20D4D20, &unk_20D1280);
     }

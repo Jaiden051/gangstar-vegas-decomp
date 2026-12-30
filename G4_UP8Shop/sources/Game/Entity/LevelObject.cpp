@@ -163,7 +163,7 @@ LevelObject::LevelObject(const char *className)
     m_updateWithLowRes = false;
     m_mapZoneOid = -1;
     m_byte18D = 0xFFu;
-    sub_AB7AC0(static_cast<int>(reinterpret_cast<uintptr_t>(&m_templateId)), nullptr); // G4_PTR32
+    sub_AB7AC0(&m_templateId, nullptr);
     m_field19C = -1;
     m_field1A0 = 0;
     m_field1A4 = 0;
@@ -189,8 +189,8 @@ LevelObject::~LevelObject()
 
     if (m_attacker.ptr != nullptr)
     {
-        sub_5459F0(static_cast<int>(reinterpret_cast<uintptr_t>(&m_attacker)),
-                   static_cast<int>(reinterpret_cast<uintptr_t>(m_attacker.ptr)) + 16); // G4_PTR32
+        sub_5459F0(&m_attacker,
+                   reinterpret_cast<uint8_t *>(m_attacker.ptr) + 16);
     }
     m_attacker.ptr = nullptr;
 
@@ -204,8 +204,8 @@ LevelObject::~LevelObject()
 
     if (m_handle8C.ptr != nullptr)
     {
-        sub_5459F0(static_cast<int>(reinterpret_cast<uintptr_t>(&m_handle8C)),
-                   static_cast<int>(reinterpret_cast<uintptr_t>(m_handle8C.ptr)) + 4); // G4_PTR32
+        sub_5459F0(&m_handle8C,
+                   reinterpret_cast<uint8_t *>(m_handle8C.ptr) + 4);
     }
     m_handle8C.ptr = nullptr;
 
@@ -811,8 +811,8 @@ void LevelObject::setAttacker(Character *attacker)
     uintptr_t handleableAddr = (attacker != nullptr) ? (reinterpret_cast<uintptr_t>(attacker) + 12u) : 0u;
     if (m_attacker.ptr != nullptr)
     {
-        sub_5459F0(static_cast<int>(reinterpret_cast<uintptr_t>(&m_attacker)),
-                   static_cast<int>(reinterpret_cast<uintptr_t>(m_attacker.ptr)) + 16); // G4_PTR32
+        sub_5459F0(&m_attacker,
+                   reinterpret_cast<uint8_t *>(m_attacker.ptr) + 16);
     }
     if (handleableAddr != 0u)
     {

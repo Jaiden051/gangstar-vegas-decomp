@@ -357,7 +357,7 @@ const char * sub_963A10()
   dword_20D6FDC = 0;
   dword_20D6FE0 = 0;
   __cxa_atexit((void (*)(void *))sub_8E87E0, nullptr, &unk_20D1280);
-  sub_AB7AC0((int)(uintptr_t)(&unk_20D6F9C), nullptr);
+  sub_AB7AC0(&unk_20D6F9C, nullptr);
   __cxa_atexit((void (*)(void *))sub_95F310, &unk_20D6F9C, &unk_20D1280);
   dword_20D6F98 = (int)(uintptr_t)("StockItem");
   dword_20D6F90 = 1920234601;
@@ -1495,7 +1495,7 @@ int sub_965C50(int a1, int a2)
 // Function: sub_965D00  (binary VA: 0x965d00)
 // Original: sub_965D00
 // ----------------------------------------------------------------------------
-int sub_965D00(int a1, uint8_t a2)
+int sub_965D00(void *a1, uint8_t a2)
 {
   int result;
 
@@ -1512,10 +1512,11 @@ int sub_965D00(int a1, uint8_t a2)
 // Function: sub_965D70  (binary VA: 0x965d70)
 // Original: sub_965D70
 // ----------------------------------------------------------------------------
-int sub_965D70(int a1)
+int sub_965D70(const void *a1_raw)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   if ( *(int *)(a1 + 272) > 0 )
-    (*(void (**)(uint32_t, int, uint32_t, int, uint32_t, int, uint32_t, int))(**(uint32_t **)(*(uint32_t *)(a1 + 232) + 44)
+    (*(void (**)(uint32_t, const void *, uint32_t, const void *, uint32_t, int, uint32_t, int))(**(uint32_t **)(*(uint32_t *)(a1 + 232) + 44)
                                                                             + 8))(
       *(uint32_t *)(*(uint32_t *)(a1 + 232) + 44),
       a1,
@@ -3520,7 +3521,7 @@ int sub_969080(float *a1)
 // Function: sub_969110  (binary VA: 0x969110)
 // Original: sub_969110
 // ----------------------------------------------------------------------------
-int * sub_969110(int a1)
+int * sub_969110(void *a1)
 {
   int *v1;
   char v2;
@@ -3573,7 +3574,7 @@ int * sub_969110(int a1)
 // Function: sub_9692F0  (binary VA: 0x9692f0)
 // Original: sub_9692F0
 // ----------------------------------------------------------------------------
-int sub_9692F0(int a1)
+int sub_9692F0(void *a1)
 {
   int *v1;
 
@@ -3595,7 +3596,7 @@ int sub_9692F0(int a1)
 // Function: sub_9693D0  (binary VA: 0x9693d0)
 // Original: sub_9693D0
 // ----------------------------------------------------------------------------
-int sub_9693D0(int a1)
+int sub_9693D0(void *a1)
 {
   int *v1;
 
@@ -3970,7 +3971,7 @@ LABEL_8:
 // Function: sub_96A270  (binary VA: 0x96a270)
 // Original: sub_96A270
 // ----------------------------------------------------------------------------
-int sub_96A270(int a1)
+int sub_96A270(void *a1)
 {
   int *v1;
   int *v2;
@@ -4001,7 +4002,7 @@ int sub_96A270(int a1)
 // Function: sub_96A3B0  (binary VA: 0x96a3b0)
 // Original: sub_96A3B0
 // ----------------------------------------------------------------------------
-int * sub_96A3B0(int a1)
+int * sub_96A3B0(void *a1)
 {
   int *v1;
   int *v2;
@@ -5978,8 +5979,9 @@ long double sub_96D740(int a1)
 // Function: sub_96D790  (binary VA: 0x96d790)
 // Original: sub_96D790
 // ----------------------------------------------------------------------------
-uint32_t * sub_96D790(uint32_t *a1, int a2)
+uint32_t * sub_96D790(uint32_t *a1, const void *a2_raw)
 {
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   int v2;
   int v4;
   typedef uint8_t _g4_t_v5[48];
@@ -6017,7 +6019,7 @@ uint32_t * sub_96D790(uint32_t *a1, int a2)
     }
     else
     {
-      sub_C126E0((float *)a1, (float *)(uintptr_t)a2);
+      sub_C126E0((float *)a1, (float *)a2);
     }
   }
   return a1;
@@ -7851,7 +7853,7 @@ void sub_971D40(int a1)
   *(uint32_t *)(a1 + 108) = 0;
   if ( v1 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D00) != 0 )
   {
-    sub_8155A0((int)(uintptr_t)(&unk_20D4D20));
+    sub_8155A0(&unk_20D4D20);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D00);
     __cxa_atexit((void (*)(void *))sub_7F9D00, &unk_20D4D20, &unk_20D1280);
   }
@@ -8556,7 +8558,7 @@ int sub_972C70(int a1)
 
   if ( byte_20D4D00 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D00) != 0 )
   {
-    sub_8155A0((int)(uintptr_t)(&unk_20D4D20));
+    sub_8155A0(&unk_20D4D20);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D00);
     __cxa_atexit((void (*)(void *))sub_7F9D00, &unk_20D4D20, &unk_20D1280);
   }
@@ -10592,9 +10594,9 @@ uint32_t * sub_976070(int a1, int a2, glitch::scene::ISceneNode::Self **a3, glit
 // Function: sub_976230  (binary VA: 0x976230)
 // Original: CinematicManager::CinematicManager()
 // ----------------------------------------------------------------------------
-uint32_t * sub_976230(int a1)
+uint32_t * sub_976230(void *a1)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) CinematicManager();
+  new (a1) CinematicManager();
   return dword_20C1800;
 }
 
@@ -17784,7 +17786,7 @@ int sub_983B60(int a1, int a2)
 
   if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
   {
-    sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
+    sub_5B54D0(&dword_20D34C0);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
     __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
   }
@@ -17804,7 +17806,7 @@ int sub_983C00()
 
   if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
   {
-    sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
+    sub_5B54D0(&dword_20D34C0);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
     __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
   }
@@ -17824,7 +17826,7 @@ int sub_983CA0()
 
   if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
   {
-    sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
+    sub_5B54D0(&dword_20D34C0);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
     __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
   }
@@ -17844,7 +17846,7 @@ int sub_983D40()
 
   if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
   {
-    sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
+    sub_5B54D0(&dword_20D34C0);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
     __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
   }
@@ -19083,8 +19085,9 @@ int sub_9859D0(int *a1)
 // Function: sub_985C70  (binary VA: 0x985c70)
 // Original: sub_985C70
 // ----------------------------------------------------------------------------
-uint8_t * sub_985C70(int a1)
+uint8_t * sub_985C70(void *a1_raw)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int v1;
   unsigned int v2;
   bool v3;
@@ -19100,7 +19103,7 @@ uint8_t * sub_985C70(int a1)
   if ( v3 )
     sub_9859D0((int *)a1);
   if ( *(uint8_t *)(a1 + 2853) == 0
-    && (*(int (**)(int))(*(uint32_t *)a1 + 456))(a1) != 0
+    && (*(int (**)(const void *))(*(uint32_t *)a1 + 456))(a1) != 0
     && (*(uint8_t *)(a1 + 1873) & 8) != 0 )
   {
     G4_VCALL<void>(a1, 472);
@@ -19484,11 +19487,11 @@ bool sub_9863F0(int a1)
   {
     if ( *(uint32_t *)(*(uint32_t *)(v1 + 408) - 12) != 0 && *(uint32_t *)(v1 + 404) != 0 )
     {
-      sub_AB7AC0((int)(uintptr_t)(&v12), (glf::Self *)"TriggerZone");
+      sub_AB7AC0(&v12, (glf::Self *)"TriggerZone");
       v2 = true;
       if ( glf::Stricmp(*(glf::Self **)(v1 + 408), v13, v4) != 0 )
       {
-        sub_AB7AC0((int)(uintptr_t)(&v14), (glf::Self *)"TriggerZone_Rect");
+        sub_AB7AC0(&v14, (glf::Self *)"TriggerZone_Rect");
         v2 = glf::Stricmp(*(glf::Self **)(v1 + 408), v15, v5) == 0;
         g4_std::string::Destroy(&v15);
       }
@@ -19567,12 +19570,12 @@ bool sub_986600(int a1, float *a2)
   {
     if ( *(uint32_t *)(*(uint32_t *)(v2 + 408) - 12) != 0 && *(uint32_t *)(v2 + 404) != 0 )
     {
-      sub_AB7AC0((int)(uintptr_t)(&v14), (glf::Self *)"TriggerZone");
+      sub_AB7AC0(&v14, (glf::Self *)"TriggerZone");
       v4 = glf::Stricmp(*(glf::Self **)(v2 + 408), v15, v6);
       v5 = 1;
       if ( v4 != 0 )
       {
-        sub_AB7AC0((int)(uintptr_t)(&v16), (glf::Self *)"TriggerZone_Rect");
+        sub_AB7AC0(&v16, (glf::Self *)"TriggerZone_Rect");
         v9 = glf::Stricmp(*(glf::Self **)(v2 + 408), v17, v7) == 0;
         g4_std::string::Destroy(&v17);
         v5 = v9;
@@ -19701,11 +19704,11 @@ int sub_9868E0(int *a1)
   {
     if ( *(uint32_t *)(*(uint32_t *)(v1 + 408) - 12) != 0 && *(uint32_t *)(v1 + 404) != 0 )
     {
-      sub_AB7AC0((int)(uintptr_t)(&v15), (glf::Self *)"TriggerZone");
+      sub_AB7AC0(&v15, (glf::Self *)"TriggerZone");
       v6 = true;
       if ( glf::Stricmp(*(glf::Self **)(v1 + 408), v16, v7) != 0 )
       {
-        sub_AB7AC0((int)(uintptr_t)(&v17), (glf::Self *)"TriggerZone_Rect");
+        sub_AB7AC0(&v17, (glf::Self *)"TriggerZone_Rect");
         v6 = glf::Stricmp(*(glf::Self **)(v1 + 408), v18, v8) == 0;
         g4_std::string::Destroy(&v18);
       }
@@ -19841,7 +19844,7 @@ int sub_986CE0(int a1)
   *(uint32_t *)(a1 + 492) = 0;
   *(uint32_t *)(a1 + 496) = 0;
   *(uint32_t *)(a1 + 500) = 0;
-  sub_AB7AC0((int)(uintptr_t)(v2), (glf::Self *)"Marker");
+  sub_AB7AC0(v2, (glf::Self *)"Marker");
   sub_C16270(a1, v2);
   return ((g4_std::string::Destroy(v3)), (int)0);
 }
@@ -23323,7 +23326,7 @@ int sub_992D30(uint32_t *a1)
 // Function: sub_992D70  (binary VA: 0x992d70)
 // Original: sub_992D70
 // ----------------------------------------------------------------------------
-int sub_992D70(int a1)
+int sub_992D70(void *a1)
 {
   int result;
 
@@ -24978,7 +24981,7 @@ glitch::scene::ISceneNode::Self * sub_998DC0(int a1)
         sub_998200(v30, v29);
         if ( byte_20D5030 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5030) != 0 )
         {
-          sub_804900((int)(uintptr_t)(&unk_20D5038));
+          sub_804900(&unk_20D5038);
           _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5030);
           __cxa_atexit((void (*)(void *))sub_8136E0, &unk_20D5038, &unk_20D1280);
         }
@@ -25039,7 +25042,7 @@ int sub_99A4A0(int a1)
   {
     if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
     {
-      sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
+      sub_5B54D0(&dword_20D34C0);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
       __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
     }
@@ -25088,7 +25091,7 @@ int sub_99A610(int a1)
 
   if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
   {
-    sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
+    sub_5B54D0(&dword_20D34C0);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
     __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
   }
@@ -25101,7 +25104,7 @@ int sub_99A610(int a1)
   {
     if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
     {
-      sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
+      sub_5B54D0(&dword_20D34C0);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
       __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
     }
@@ -25146,7 +25149,7 @@ int sub_99A800(int a1)
 
   if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
   {
-    sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
+    sub_5B54D0(&dword_20D34C0);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
     __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
   }
@@ -25614,7 +25617,7 @@ int sub_99B750(long double a1, uint32_t *a2)
 // Function: sub_99B7F0  (binary VA: 0x99b7f0)
 // Original: sub_99B7F0
 // ----------------------------------------------------------------------------
-int sub_99B7F0(int a1)
+int sub_99B7F0(void *a1)
 {
   int *v1;
   char v2;
@@ -25674,7 +25677,7 @@ int sub_99B7F0(int a1)
 // Function: sub_99B9E0  (binary VA: 0x99b9e0)
 // Original: sub_99B9E0
 // ----------------------------------------------------------------------------
-int sub_99B9E0(int a1)
+int sub_99B9E0(void *a1)
 {
   int *v1;
   char v2;
@@ -27038,8 +27041,9 @@ int sub_99D0E0(int a1)
 // Function: sub_99E420  (binary VA: 0x99e420)
 // Original: sub_99E420
 // ----------------------------------------------------------------------------
-unsigned int sub_99E420(int a1, int a2)
+unsigned int sub_99E420(void *a1_raw, int a2)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int *v2;
   int v3;
   int v5;
@@ -31235,8 +31239,9 @@ void sub_9AC230(int a1, int a2)
 // Function: sub_9AC2C0  (binary VA: 0x9ac2c0)
 // Original: sub_9AC2C0
 // ----------------------------------------------------------------------------
-void sub_9AC2C0(int a1, int a2)
+void sub_9AC2C0(void *a1_raw, int a2)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int v2;
 
   v2 = 0;
@@ -32682,7 +32687,7 @@ LABEL_9:
   *(uint32_t *)(a1 + 4848) = 0;
   *(uint32_t *)(a1 + 4852) = 0;
   *(uint8_t *)(a1 + 4856) = 0;
-  sub_AB7AC0((int)(uintptr_t)(v14), (glf::Self *)"Marker");
+  sub_AB7AC0(v14, (glf::Self *)"Marker");
   sub_C16270(a1 + 4352, v14);
   g4_std::string::Destroy(v15);
   *(uint8_t *)(a1 + 4860) = 0;
@@ -37289,7 +37294,7 @@ LABEL_9:
   v26 = (float)*(int *)(a1 + 44);
   if ( byte_20D4D00 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D00) != 0 )
   {
-    sub_8155A0((int)(uintptr_t)(&unk_20D4D20));
+    sub_8155A0(&unk_20D4D20);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D00);
     __cxa_atexit((void (*)(void *))sub_7F9D00, &unk_20D4D20, &unk_20D1280);
   }
@@ -37460,7 +37465,7 @@ LABEL_26:
     v24 = (float)v2[11];
     if ( byte_20D4D00 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D00) != 0 )
     {
-      sub_8155A0((int)(uintptr_t)(&unk_20D4D20));
+      sub_8155A0(&unk_20D4D20);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D00);
       __cxa_atexit((void (*)(void *))sub_7F9D00, &unk_20D4D20, &unk_20D1280);
     }
@@ -39657,9 +39662,9 @@ int sub_9C97A0(int a1)
 // Function: sub_9C98D0  (binary VA: 0x9c98d0)
 // Original: sub_9C98D0
 // ----------------------------------------------------------------------------
-uint32_t * sub_9C98D0(int a1)
+uint32_t * sub_9C98D0(void *a1)
 {
-  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_9c98d0)((uint32_t)a1);
+  return (uint32_t *)(uintptr_t)g4_recovered_call<uint32_t, 1>(&g4r_9c98d0, a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -39676,9 +39681,9 @@ float * sub_9C9BA0(float *a1)
 // Function: sub_9C9CC0  (binary VA: 0x9c9cc0)
 // Original: sub_9C9CC0
 // ----------------------------------------------------------------------------
-int sub_9C9CC0(int a1)
+int sub_9C9CC0(void *a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_9c9cc0)((uint32_t)a1);
+  return (int)g4_recovered_call<uint32_t, 1>(&g4r_9c9cc0, a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -39880,8 +39885,9 @@ void sub_9CD230(void *a1_raw, float a2)
 // Function: sub_9CD360  (binary VA: 0x9cd360)
 // Original: sub_9CD360
 // ----------------------------------------------------------------------------
-void sub_9CD360(int a1, float a2)
+void sub_9CD360(const void *a1_raw, float a2)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   int *v2;
   int v3;
   void *v4;
@@ -41483,8 +41489,9 @@ LABEL_7:
 // Function: sub_9D4F00  (binary VA: 0x9d4f00)
 // Original: sub_9D4F00
 // ----------------------------------------------------------------------------
-int sub_9D4F00(int a1)
+int sub_9D4F00(void *a1_raw)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   *(uint32_t *)(a1 + 3780) = 0;
   *(uint32_t *)(a1 + 3804) = 10;
   *(uint8_t *)(a1 + 3374) = 1;
@@ -41666,7 +41673,7 @@ void sub_9D6090(int a1)
     v3 = v1;
     if ( v2 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D00) != 0 )
     {
-      sub_8155A0((int)(uintptr_t)(&unk_20D4D20));
+      sub_8155A0(&unk_20D4D20);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D00);
       __cxa_atexit((void (*)(void *))sub_7F9D00, &unk_20D4D20, &unk_20D1280);
     }
@@ -42376,7 +42383,7 @@ int sub_9D7500(int a1)
 // Function: sub_9D75B0  (binary VA: 0x9d75b0)
 // Original: sub_9D75B0
 // ----------------------------------------------------------------------------
-int sub_9D75B0(int a1)
+int sub_9D75B0(void *a1)
 {
   return sub_9D4450(a1, 119, 1065353216, 125, 0, 0);
 }
@@ -42385,7 +42392,7 @@ int sub_9D75B0(int a1)
 // Function: sub_9D75F0  (binary VA: 0x9d75f0)
 // Original: sub_9D75F0
 // ----------------------------------------------------------------------------
-int sub_9D75F0(int a1)
+int sub_9D75F0(void *a1)
 {
   return sub_9D4450(a1, 118, 1065353216, 125, 0, 0);
 }
@@ -48911,7 +48918,7 @@ int sub_9FF990(int a1)
 // Function: sub_9FFC40  (binary VA: 0x9ffc40)
 // Original: sub_9FFC40
 // ----------------------------------------------------------------------------
-int sub_9FFC40(int a1, int a2, int a3)
+int sub_9FFC40(int a1, const void *a2, const void *a3)
 {
   bool v3;
   int v4;
@@ -59622,7 +59629,7 @@ void * sub_A09E60()
 
   if ( byte_20D4D00 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D00) != 0 )
   {
-    sub_8155A0((int)(uintptr_t)(&unk_20D4D20));
+    sub_8155A0(&unk_20D4D20);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D00);
     __cxa_atexit((void (*)(void *))sub_7F9D00, &unk_20D4D20, &unk_20D1280);
   }

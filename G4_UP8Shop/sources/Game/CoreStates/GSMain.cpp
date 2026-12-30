@@ -119,7 +119,7 @@ void GSMain::LoadingMenu::update(GSMain * /*owner*/)
         !m_initialized)
     {
         alignas(16) uint8_t msg[68];
-        sub_6E55D0(static_cast<int>(reinterpret_cast<uintptr_t>(msg))); // G4_PTR32
+        sub_6E55D0(msg);
         sub_6E74A0();
         m_initialized = true;
         sub_6D4BF0(static_cast<int>(reinterpret_cast<uintptr_t>(msg))); // G4_PTR32
@@ -287,7 +287,7 @@ void GSMain::update(StateMachine * /*sm*/)
         {
             if (byte_20D2800 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2800)) != 0)
             {
-                sub_AABC00(static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D2820))); // G4_PTR32
+                sub_AABC00(&dword_20D2820);
                 _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2800));
                 __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_542BE0), &dword_20D2820, &unk_20D1280);
             }

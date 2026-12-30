@@ -88,11 +88,11 @@ void xml_writer_file::write(const void *data, size_t size) {
 }
 
 void xml_writer_glf_stream::write(const void *data, size_t size) {
-    sub_B65CE0(this, g4_ptr32(data), static_cast<int>(size));
+    sub_B65CE0(this, data, static_cast<int>(size));
 }
 
 void xml_writer_stream::write(const void *data, size_t size) {
-    sub_B67E60(this, g4_ptr32(data), static_cast<unsigned int>(size));
+    sub_B67E60(this, data, static_cast<unsigned int>(size));
 }
 
 bool xml_tree_walker::begin(void * /*node*/) {
@@ -122,18 +122,18 @@ VSSound::~VSSound() {
 }
 
 int32_t VSSound::Reset() {
-    return sub_B67450(g4_ptr32(this));
+    return sub_B67450(this);
 }
 
 // D1: 0xb72500 is identical to VSSound::~VSSound (empty derived dtor prevents double-free!)
 VSLayerSound::~VSLayerSound() = default;
 
 int32_t VSLayerSound::Reset() {
-    return sub_B6FBE0(g4_ptr32(this));
+    return sub_B6FBE0(this);
 }
 
 int32_t VSLayerSound::Update(int32_t a) {
-    return sub_B8F730(g4_ptr32(this), a);
+    return sub_B8F730(this, a);
 }
 
 int32_t VSLayerSound::Mix(void *buf, int32_t *out) {
@@ -145,11 +145,11 @@ int32_t VSLayerSound::Mix(void *buf, int32_t *out) {
 VSEventSound::~VSEventSound() = default;
 
 int32_t VSEventSound::Reset() {
-    return sub_B6F9D0(g4_ptr32(this));
+    return sub_B6F9D0(this);
 }
 
 int32_t VSEventSound::Update(int32_t a) {
-    return sub_B911E0(g4_ptr32(this), a);
+    return sub_B911E0(this, a);
 }
 
 int32_t VSEventSound::Mix(void *buf, int32_t *out) {
@@ -166,7 +166,7 @@ VSEvent::~VSEvent() {
 }
 
 int32_t VSEvent::GetState() {
-    return sub_B67640(g4_ptr32(this));
+    return sub_B67640(this);
 }
 
 // D1: 0xb8ec50 already frees +0x38 (m_eventFields[13]) — clear before ~VSEvent() chains!
@@ -291,31 +291,31 @@ VehicleSounds::~VehicleSounds() {
 }
 
 int VehicleSounds::GetData(int *buf, int nbSamples, int flags) {
-    return sub_B66160(this, g4_ptr32(buf), nbSamples, flags);
+    return sub_B66160(this, buf, nbSamples, flags);
 }
 
 int32_t VehicleSounds::Get3DEmitterParameters(uint32_t *out) {
-    return sub_B661A0(this, g4_ptr32(out));
+    return sub_B661A0(this, out);
 }
 
 int32_t VehicleSounds::Get3DPositionState(uint32_t *out) {
-    return sub_B661D0(this, g4_ptr32(out));
+    return sub_B661D0(this, out);
 }
 
 int32_t VehicleSounds::Get3DVelocityState(uint32_t *out) {
-    return sub_B66200(this, g4_ptr32(out));
+    return sub_B66200(this, out);
 }
 
 int32_t VehicleSounds::Set3DEmitterParameters(uint32_t *in) {
-    return sub_B66230(this, g4_ptr32(in));
+    return sub_B66230(this, in);
 }
 
 int32_t VehicleSounds::Set3DPositionState(uint32_t *in) {
-    return sub_B66260(this, g4_ptr32(in));
+    return sub_B66260(this, in);
 }
 
 int32_t VehicleSounds::Set3DVelocityState(uint32_t *in) {
-    return sub_B66290(this, g4_ptr32(in));
+    return sub_B66290(this, in);
 }
 
 } // namespace vs

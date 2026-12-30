@@ -385,7 +385,7 @@ GSFailure::~GSFailure()
     }
     if (byte_20D2B90 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2B90)) != 0)
     {
-        sub_793360(static_cast<int>(reinterpret_cast<uintptr_t>(unk_20D2B98))); // G4_PTR32
+        sub_793360(unk_20D2B98);
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2B90));
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(&sub_77D630), unk_20D2B98, &unk_20D1280);
     }
@@ -476,7 +476,7 @@ GSMissionIntro::~GSMissionIntro()
 {
     if (byte_20D5220 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5220)) != 0)
     {
-        sub_976230(static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D5240))); // G4_PTR32
+        sub_976230(&dword_20D5240);
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5220));
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(&sub_992DE0), &dword_20D5240, &unk_20D1280);
     }
@@ -657,7 +657,7 @@ void GSSpaceCheckAtStartup::dtor(const StateMachine *)
 void GSSpaceCheckAtStartup::update(StateMachine *sm)
 {
     sub_62EA90(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         reinterpret_cast<int *>(sm));
 }
 

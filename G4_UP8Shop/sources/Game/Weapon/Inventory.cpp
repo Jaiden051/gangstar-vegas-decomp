@@ -30,7 +30,7 @@ inline void *GetSaveOrModeSingleton()
 {
     if (byte_20D5030 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5030)) != 0)
     {
-        sub_804900(static_cast<int>(reinterpret_cast<uintptr_t>(&unk_20D5038))); // G4_PTR32
+        sub_804900(&unk_20D5038);
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5030));
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_8136E0), &unk_20D5038, &unk_20D1280);
     }
@@ -307,7 +307,7 @@ done_search:
 
     if (byte_20D4980 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4980)) != 0)
     {
-        sub_82DAB0(static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D49A0))); // G4_PTR32
+        sub_82DAB0(&dword_20D49A0);
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4980));
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_835490), &dword_20D49A0, &unk_20D1280);
     }

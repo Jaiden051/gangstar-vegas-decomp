@@ -204,7 +204,7 @@ TaskHandlerImpl_TU20ABase::~TaskHandlerImpl_TU20ABase() {
     g4r_bd1de0(reinterpret_cast<uint32_t *>(this));
 }
 bool TaskHandlerImpl_TU20ABase::IsEquivalent(TaskHandlerBase *other) {
-    return sub_BC2340(g4_ptr32(this), g4_ptr32(other));
+    return sub_BC2340(this, other);
 }
 void *TaskHandlerImpl_TU20ABase::GetTaskManagerPtr() {
     return reinterpret_cast<void *>(static_cast<uintptr_t>(g4r_bd1770()));
@@ -227,7 +227,7 @@ TaskHandlerImpl_AppQuitBase::~TaskHandlerImpl_AppQuitBase() {
     g4r_bd0420(reinterpret_cast<uint32_t *>(this));
 }
 bool TaskHandlerImpl_AppQuitBase::IsEquivalent(TaskHandlerBase *other) {
-    return sub_BC2380(g4_ptr32(this), g4_ptr32(other));
+    return sub_BC2380(this, other);
 }
 void *TaskHandlerImpl_AppQuitBase::GetTaskManagerPtr() {
     return reinterpret_cast<void *>(static_cast<uintptr_t>(g4r_bd0120()));
@@ -250,7 +250,7 @@ TaskHandlerImpl_TU20BBase::~TaskHandlerImpl_TU20BBase() {
     g4r_bd10b0(reinterpret_cast<uint32_t *>(this));
 }
 bool TaskHandlerImpl_TU20BBase::IsEquivalent(TaskHandlerBase *other) {
-    return sub_BC23C0(g4_ptr32(this), g4_ptr32(other));
+    return sub_BC23C0(this, other);
 }
 void *TaskHandlerImpl_TU20BBase::GetTaskManagerPtr() {
     return reinterpret_cast<void *>(static_cast<uintptr_t>(g4r_bd0b10()));

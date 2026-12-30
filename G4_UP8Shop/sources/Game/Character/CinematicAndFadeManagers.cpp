@@ -305,7 +305,7 @@ void CinematicManager::onEvent(const IEvent *evt, const EventManager *)
     {
         if (byte_20D4980 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4980)) != 0)
         {
-            sub_82DAB0(static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D49A0))); // G4_PTR32
+            sub_82DAB0(&dword_20D49A0);
             _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4980));
             __cxa_atexit(reinterpret_cast<void (*)(void *)>(&sub_835490), &dword_20D49A0, &unk_20D1280);
         }

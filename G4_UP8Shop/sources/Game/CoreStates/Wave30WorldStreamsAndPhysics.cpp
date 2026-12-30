@@ -122,10 +122,10 @@ SpawnZoneThreadRunnable::~SpawnZoneThreadRunnable() = default;
 void SpawnZoneThreadRunnable::Run() { sub_778D70(g4_ptr32(this)); }
 
 VFXSpawnThreadRunnable::~VFXSpawnThreadRunnable() = default;
-void VFXSpawnThreadRunnable::Run() { sub_7EBF60(g4_ptr32(this)); }
+void VFXSpawnThreadRunnable::Run() { sub_7EBF60(this); }
 
 AudioSpawnThreadRunnable::~AudioSpawnThreadRunnable() = default;
-void AudioSpawnThreadRunnable::Run() { sub_8B79A0(g4_ptr32(this)); }
+void AudioSpawnThreadRunnable::Run() { sub_8B79A0(this); }
 
 // ============================================================================
 // 3. Streaming / LOD Emitter Callback & Streams
@@ -140,21 +140,21 @@ void LodEmitterAddCallback::AddToEmitter(void *receiver) {
 void LodEmitterAddCallback::OnDone() {}
 
 StreamCFile::~StreamCFile() = default;
-bool     StreamCFile::CanRead() const { return sub_A862A0(g4_ptr32(this)) != 0; }
-bool     StreamCFile::CanWrite() const { return sub_A862B0(g4_ptr32(this)) != 0; }
+bool     StreamCFile::CanRead() const { return sub_A862A0(this) != 0; }
+bool     StreamCFile::CanWrite() const { return sub_A862B0(this) != 0; }
 bool     StreamCFile::CanSeek() const { return sub_A86290() != 0; }
-uint32_t StreamCFile::Size() const { return static_cast<uint32_t>(sub_A327C0(g4_ptr32(this))); }
-uint32_t StreamCFile::Tell() const { return static_cast<uint32_t>(sub_A326C0(g4_ptr32(this))); }
-int32_t  StreamCFile::Seek(uint32_t pos) { return sub_A32780(g4_ptr32(this), static_cast<int>(pos)); }
-uint32_t StreamCFile::Peek(void *buffer, uint32_t size) { return static_cast<uint32_t>(sub_A326F0(g4_ptr32(this), buffer, size)); }
-uint32_t StreamCFile::Read(void *buffer, uint32_t size) { return static_cast<uint32_t>(sub_A32670(g4_ptr32(this), buffer, size)); }
+uint32_t StreamCFile::Size() const { return static_cast<uint32_t>(sub_A327C0(this)); }
+uint32_t StreamCFile::Tell() const { return static_cast<uint32_t>(sub_A326C0(this)); }
+int32_t  StreamCFile::Seek(uint32_t pos) { return sub_A32780(this, static_cast<int>(pos)); }
+uint32_t StreamCFile::Peek(void *buffer, uint32_t size) { return static_cast<uint32_t>(sub_A326F0(this, buffer, size)); }
+uint32_t StreamCFile::Read(void *buffer, uint32_t size) { return static_cast<uint32_t>(sub_A32670(this, buffer, size)); }
 uint32_t StreamCFile::Write(const void *buffer, uint32_t size) {
     return static_cast<uint32_t>(sub_A32620(this, const_cast<void *>(buffer), size));
 }
 
-void CachedStreamState::Reset() { sub_A86040(g4_ptr32(this)); }
+void CachedStreamState::Reset() { sub_A86040(this); }
 void CachedStreamState::Ensure() { sub_A86050(reinterpret_cast<uint8_t *>(this)); }
-void CachedStreamState::Clear() { sub_A86080(g4_ptr32(this)); }
+void CachedStreamState::Clear() { sub_A86080(this); }
 
 // ============================================================================
 // 4. Wave 30D-3: IResource Subclasses & TweakerRangeTypeObject
@@ -166,7 +166,7 @@ bool GrapherFileResource::NewResourceDetected() { return sub_A998F0(this) != 0; 
 
 // D1: 0xafc6c0 is identical to IResource::~IResource() (= default avoids double-free!)
 FileDatabaseResourceEntry::~FileDatabaseResourceEntry() = default;
-bool FileDatabaseResourceEntry::NewResourceDetected() { return sub_AF47B0(g4_ptr32(this)) != 0; }
+bool FileDatabaseResourceEntry::NewResourceDetected() { return sub_AF47B0(this) != 0; }
 
 const char *TweakerRangeTypeObject::GetTweakerRangeName() const {
     return sub_8AD6F0(this);

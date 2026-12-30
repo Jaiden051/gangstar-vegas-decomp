@@ -128,7 +128,7 @@ ProjectileManager *ProjectileManager::GetInstance()
 {
     if (byte_20D4A00 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4A00)) != 0)
     {
-        sub_5BFE60(static_cast<int>(reinterpret_cast<uintptr_t>(&unk_20D4A20))); // G4_PTR32
+        sub_5BFE60(&unk_20D4A20);
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4A00));
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_5C01A0),
                      &unk_20D4A20, &unk_20D1280);

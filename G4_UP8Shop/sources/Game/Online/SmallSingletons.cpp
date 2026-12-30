@@ -20,7 +20,7 @@ static void RegisterIntXmlProperty(XmlMap *xmlMap, const char *propName, uint32_
     auto *prop = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(SimpleTypeProperty<int32_t>)))))
         SimpleTypeProperty<int32_t>(fieldOffsetFromXmlMap, label, defaultVal);
     sub_A7A910(
-        static_cast<int>(reinterpret_cast<uintptr_t>(xmlMap)), // G4_PTR32
+        xmlMap,
         const_cast<char *>(propName),
         static_cast<int>(reinterpret_cast<uintptr_t>(prop))); // G4_PTR32
 }

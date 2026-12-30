@@ -5247,7 +5247,7 @@ void sub_C38550(uint32_t *a1)
 {
   if ( a1 != nullptr )
   {
-    if ( (uint8_t)sub_C170A0((int)(uintptr_t)(a1)) != 0 )
+    if ( (uint8_t)sub_C170A0(a1) != 0 )
     {
       G4_VCALL<void>(a1, 112, 1);
     }
@@ -5448,7 +5448,7 @@ void sub_C38A60(uint32_t *a1)
 {
   if ( a1 != nullptr )
   {
-    if ( (uint8_t)sub_C170A0((int)(uintptr_t)(a1)) != 0 )
+    if ( (uint8_t)sub_C170A0(a1) != 0 )
     {
       G4_VCALL<void>(a1, 112, 1);
     }

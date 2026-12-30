@@ -582,7 +582,7 @@ void TimedRewardListener::OnTimeBasedEvent(int32_t eventId, int32_t /*param*/)
     auto *ev = reinterpret_cast<gameswf::Self *>(off_20BB7D0[0]);
     if (byte_20D2B90 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2B90)) != 0)
     {
-        sub_793360(static_cast<int>(reinterpret_cast<uintptr_t>(&unk_20D2B98))); // G4_PTR32
+        sub_793360(&unk_20D2B98);
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2B90));
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_77D630), &unk_20D2B98, &unk_20D1280);
     }

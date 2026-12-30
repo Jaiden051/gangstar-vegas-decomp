@@ -126,8 +126,9 @@ int sub_BFF300(int a1, long double a2)
 // Function: sub_BFF5C0  (binary VA: 0xbff5c0)
 // Original: sub_BFF5C0
 // ----------------------------------------------------------------------------
-int sub_BFF5C0(int a1)
+int sub_BFF5C0(void *a1_raw)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int *v1;
   int result;
   int v3;

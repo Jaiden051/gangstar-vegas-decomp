@@ -505,8 +505,8 @@ ActorContext::TCVar<G4Handle<Character>>::~TCVar()
     if (m_value.ptr != nullptr)
     {
         sub_5459F0(
-            static_cast<int>(reinterpret_cast<uintptr_t>(&m_value)), // G4_PTR32
-            static_cast<int>(reinterpret_cast<uintptr_t>(reinterpret_cast<char *>(m_value.ptr) + 0x10)));
+            &m_value,
+            reinterpret_cast<char *>(m_value.ptr) + 0x10);
     }
     m_value.ptr = nullptr;
 }

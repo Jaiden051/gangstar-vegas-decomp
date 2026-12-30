@@ -292,7 +292,7 @@ PathFindingNode *WaypointPathFindingEdge::GetNeighbor(int32_t idx, bool) const
 
 double WaypointPathFindingEdge::GetCostToNeighbor(Character *ch, int32_t idx, int32_t flags)
 {
-    return static_cast<double>(sub_6D4000(g4_ptr32(this), g4_ptr32(ch), idx, flags));
+    return static_cast<double>(sub_6D4000(this, ch, idx, flags));
 }
 
 double WaypointPathFindingEdge::GetCostToGoal() const

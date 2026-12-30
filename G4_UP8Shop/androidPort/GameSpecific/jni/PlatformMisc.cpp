@@ -8262,8 +8262,9 @@ int sub_4DDB20()
 // Function: sub_4DDB30  (binary VA: 0x4ddb30)
 // Original: sub_4DDB30
 // ----------------------------------------------------------------------------
-float * sub_4DDB30(float *a1, int a2)
+float * sub_4DDB30(float *a1, const void *a2_raw)
 {
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   int *v2;
   int v3;
   uint32_t *v4;
@@ -8580,8 +8581,9 @@ void sub_4DDED0(int a1)
 // Function: sub_4DE090  (binary VA: 0x4de090)
 // Original: sub_4DE090
 // ----------------------------------------------------------------------------
-float * sub_4DE090(float *a1, int a2)
+float * sub_4DE090(float *a1, const void *a2_raw)
 {
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   float *v2;
   float v3; // xmm1_4
   float v4; // xmm2_4

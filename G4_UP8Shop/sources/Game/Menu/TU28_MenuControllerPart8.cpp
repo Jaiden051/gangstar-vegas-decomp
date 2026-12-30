@@ -382,7 +382,7 @@ int * sub_C04F90(int a1, char a2)
   *(uint8_t *)(a1 + 32) = a2;
   if ( v2 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2800) != 0 )
   {
-    sub_AABC00((int)(uintptr_t)(&dword_20D2820));
+    sub_AABC00(&dword_20D2820);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2800);
     __cxa_atexit((void (*)(void *))sub_542BE0, &dword_20D2820, &unk_20D1280);
   }

@@ -63,7 +63,7 @@ CameraManager *CameraManager::GetInstance()
 {
     if (byte_20D4E40 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4E40)) != 0)
     {
-        sub_9C9CC0(static_cast<int>(reinterpret_cast<uintptr_t>(&unk_20D4E60))); // G4_PTR32
+        sub_9C9CC0(&unk_20D4E60);
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4E40));
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_992750), &unk_20D4E60, &unk_20D1280);
     }

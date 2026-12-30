@@ -436,7 +436,7 @@ void Persistence::BlockHashMap::Read(DataStream *stream)
             uint32_t *rightmost = reinterpret_cast<uint32_t *>(m_map.m_right);
             if (m_map.m_nodeCount == 0 || rightmost[4] >= key)
             {
-                sub_6DD3A0(static_cast<int>(reinterpret_cast<uintptr_t>(insertPair)), treeBase, entry); // G4_PTR32
+                sub_6DD3A0(insertPair, treeBase, entry);
                 pos = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(insertPair[0]));
             }
             else
@@ -465,7 +465,7 @@ void Persistence::BlockHashMap::Read(DataStream *stream)
                 uint32_t *prev = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_1904940(pos)));
                 if (key <= prev[4])
                 {
-                    sub_6DD3A0(static_cast<int>(reinterpret_cast<uintptr_t>(insertPair)), treeBase, entry); // G4_PTR32
+                    sub_6DD3A0(insertPair, treeBase, entry);
                     pos = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(insertPair[0]));
                 }
                 else if (prev[3] == 0)

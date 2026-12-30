@@ -171,7 +171,7 @@ AbilityManager *AbilityManager::GetInstance()
 {
     if (byte_20D4D00 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4D00)) != 0)
     {
-        sub_8155A0(static_cast<int>(reinterpret_cast<uintptr_t>(&unk_20D4D20))); // G4_PTR32
+        sub_8155A0(&unk_20D4D20);
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4D00));
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_7F9D00), &unk_20D4D20, &unk_20D1280);
     }
@@ -247,7 +247,7 @@ DistrictManager *DistrictManager::GetInstance()
 {
     if (byte_20D6120 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D6120)) != 0)
     {
-        sub_7BE4E0(static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D6140))); // G4_PTR32
+        sub_7BE4E0(&dword_20D6140);
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D6120));
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_780640), &dword_20D6140, &unk_20D1280);
     }
@@ -442,7 +442,7 @@ InboxManager *InboxManager::GetInstance()
 {
     if (byte_20D2C40 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2C40)) != 0)
     {
-        sub_7A0040(static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D2C60))); // G4_PTR32
+        sub_7A0040(&dword_20D2C60);
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2C40));
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_7AE4A0), &dword_20D2C60, &unk_20D1280);
     }

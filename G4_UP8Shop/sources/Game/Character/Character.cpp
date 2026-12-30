@@ -85,16 +85,16 @@ CharacterAnimator::~CharacterAnimator()
     if (m_ownerHandleB.ptr != nullptr)
     {
         sub_5459F0(
-            static_cast<int>(reinterpret_cast<uintptr_t>(&m_ownerHandleB)),       // G4_PTR32
-            static_cast<int>(reinterpret_cast<uintptr_t>(m_ownerHandleB.ptr)) + 28); // G4_PTR32
+            &m_ownerHandleB,
+            reinterpret_cast<uint8_t *>(m_ownerHandleB.ptr) + 28);
     }
     m_animEventVptr = &off_2048990;
     m_ownerHandleB.ptr = nullptr;
     if (m_ownerHandleA.ptr != nullptr)
     {
         sub_5459F0(
-            static_cast<int>(reinterpret_cast<uintptr_t>(&m_ownerHandleA)),       // G4_PTR32
-            static_cast<int>(reinterpret_cast<uintptr_t>(m_ownerHandleA.ptr)) + 28); // G4_PTR32
+            &m_ownerHandleA,
+            reinterpret_cast<uint8_t *>(m_ownerHandleA.ptr) + 28);
     }
     m_ownerHandleA.ptr = nullptr;
     if (m_vec04.m_start != nullptr)
@@ -189,14 +189,14 @@ void Character::DBG_Draw()
 G4Vec3f Character::GetPosition() const
 {
     G4Vec3f out;
-    sub_96D790(reinterpret_cast<uint32_t *>(&out), static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_96D790(reinterpret_cast<uint32_t *>(&out), this);
     return out;
 }
 
 // [15] Binary VA: 0x965d00
 void Character::loadSceneNode(bool async)
 {
-    sub_965D00(static_cast<int>(reinterpret_cast<uintptr_t>(this)), async ? 1u : 0u); // G4_PTR32
+    sub_965D00(this, async ? 1u : 0u);
 }
 
 // [16] Binary VA: 0xa02540 (g4r_a02540)
@@ -250,7 +250,7 @@ void Character::enable()
 // [26] Binary VA: 0x992d70
 void Character::disable()
 {
-    sub_992D70(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_992D70(this);
 }
 
 // [27] Binary VA: 0x965e30
@@ -381,7 +381,7 @@ void *Character::getSkinMesh()
 const G4AABBox3Df &Character::getBoundingBox()
 {
     return *reinterpret_cast<const G4AABBox3Df *>(
-        static_cast<uintptr_t>(sub_95EAA0(static_cast<int>(reinterpret_cast<uintptr_t>(this))))); // G4_PTR32
+        static_cast<uintptr_t>(sub_95EAA0(this))); // G4_PTR32
 }
 
 // [62] Binary VA: 0x95ebe0
@@ -425,8 +425,8 @@ void Character::moveTo(const G4Vec3f &pos, const G4Quatf &rot)
 {
     sub_9FFC40(
         static_cast<int>(reinterpret_cast<uintptr_t>(this)),  // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(&pos)),  // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(&rot))); // G4_PTR32
+        &pos,
+        &rot);
 }
 
 // [81] Binary VA: 0x9e9c10
@@ -651,13 +651,13 @@ void Character::vslot118_v182_added()
 // [119] Binary VA: 0x9d75f0
 void Character::fall()
 {
-    sub_9D75F0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_9D75F0(this);
 }
 
 // [120] Binary VA: 0x9d75b0
 void Character::land()
 {
-    sub_9D75B0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_9D75B0(this);
 }
 
 // [121] Binary VA: 0x95eae0 (softfp double)
@@ -740,7 +740,7 @@ void Character::notifyAttacked(LevelObject *attacker)
 // [132] Binary VA: 0x9d4f00
 void Character::SetFallingState()
 {
-    sub_9D4F00(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_9D4F00(this);
 }
 
 // [133] Binary VA: 0x9d4c70
@@ -817,7 +817,7 @@ void Character::move(float speed, float angle)
 bool Character::canDetect(LevelObject *obj)
 {
     return static_cast<uint8_t>(sub_99E420(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         static_cast<int>(reinterpret_cast<uintptr_t>(obj)))) != 0; // G4_PTR32
 }
 
@@ -982,7 +982,7 @@ bool Character::triggerExitVehicle(bool a, bool b)
 void Character::initializeExitVehicle(bool flag)
 {
     (void)flag;
-    sub_985C70(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_985C70(this);
 }
 
 // [169] Binary VA: 0xa00f00
@@ -1129,8 +1129,8 @@ CharacterAnimEventUserData::~CharacterAnimEventUserData()
     if (m_ownerHandle != nullptr)
     {
         sub_5459F0(
-            static_cast<int>(reinterpret_cast<uintptr_t>(&m_ownerHandle)),      // G4_PTR32
-            static_cast<int>(reinterpret_cast<uintptr_t>(m_ownerHandle)) + 28); // G4_PTR32
+            &m_ownerHandle,
+            reinterpret_cast<uint8_t *>(m_ownerHandle) + 28);
     }
     m_ownerHandle = nullptr;
 }

@@ -50,7 +50,7 @@ void BaseObject::DeclareProperties()
         static_cast<uint32_t>(offsetof(LevelObject, m_id)), label, tmpCopy, defaultVal);
     g4_std::string::Destroy(&tmpCopy);
 
-    sub_A7A910(static_cast<int>(reinterpret_cast<uintptr_t>(this)), "name", prop); // G4_PTR32
+    sub_A7A910(this, "name", prop);
     g4_std::string::Destroy(&defaultVal);
     g4_std::string::Destroy(&emptyStr);
     LevelObject::DeclareProperties();
@@ -136,7 +136,7 @@ void BaseObject::initSceneNode()
         return;
 
     void *node = G4_VCALL<void *>(this, 168);
-    uint8_t vis = sub_C170A0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    uint8_t vis = sub_C170A0(this);
     G4_VCALL<void>(node, 76, static_cast<uint32_t>(vis));
 
     void *worldMgr = GetWorldManagerSingleton();

@@ -162,7 +162,7 @@ void GameObject::clean()
 // [18] Binary VA: 0x90f5d0 (kept intact in TU16)
 void GameObject::UpdateAmbient3dSound()
 {
-    sub_90F5D0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_90F5D0(this);
 }
 
 // [20] Binary VA: 0x8e27b0 (kept intact in TU16)
@@ -202,7 +202,7 @@ void GameObject::OnDespawn()
 // [25] Binary VA: 0x8dca20
 void GameObject::enable()
 {
-    uint8_t wasEnabled = static_cast<uint8_t>(sub_C170A0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); // G4_PTR32
+    uint8_t wasEnabled = static_cast<uint8_t>(sub_C170A0(this));
     LevelObject::enable();
     if (wasEnabled == 0)
     {
@@ -219,7 +219,7 @@ void GameObject::enable()
 // [26] Binary VA: 0x8ddc70
 void GameObject::disable()
 {
-    if (static_cast<uint8_t>(sub_C170A0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) == 0) // G4_PTR32
+    if (static_cast<uint8_t>(sub_C170A0(this)) == 0)
         return;
 
     if ((m_goFlags & 0x10000u) != 0)

@@ -1933,8 +1933,9 @@ int sub_4F0F80(g4_cxa_guard_t **a1, char *a2)
 // Function: sub_4F11B0  (binary VA: 0x4f11b0)
 // Original: sub_4F11B0
 // ----------------------------------------------------------------------------
-void sub_4F11B0(int a1)
+void sub_4F11B0(void *a1_raw)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   char *v1;
   char *v2;
   char *v3;
@@ -31673,7 +31674,7 @@ void sub_537050(int a1)
   *(uint32_t *)(a1 + 192) = 0x40000000;
   if ( v8 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2800) != 0 )
   {
-    sub_AABC00((int)(uintptr_t)(&dword_20D2820));
+    sub_AABC00(&dword_20D2820);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2800);
     __cxa_atexit((void (*)(void *))sub_542BE0, &dword_20D2820, &unk_20D1280);
   }
@@ -35419,19 +35420,20 @@ int sub_5459C0(volatile int32_t *a1)
 // Function: sub_5459F0  (binary VA: 0x5459f0)
 // Original: sub_5459F0
 // ----------------------------------------------------------------------------
-int sub_5459F0(int a1, int a2)
+int sub_5459F0(const void *a1, void *a2_raw)
 {
-  uint32_t *v2;
-  uint32_t *dest;
+  uint8_t *a2 = static_cast<uint8_t *>(a2_raw);
+  const void **v2;
+  const void **dest;
   int v4;
   int v5;
   int result;
-  uint32_t *v7;
-  uint32_t *v8;
+  const void **v7;
+  const void **v8;
 
-  v2 = *(uint32_t **)(a2 + 4);
-  dest = *(uint32_t **)a2;
-  v4 = (int)(uintptr_t)(v2) - *(uint32_t *)a2;
+  v2 = *(const void ***)(a2 + 4);
+  dest = *(const void ***)a2;
+  v4 = (int)((const uint8_t *)v2 - (const uint8_t *)dest);
   v5 = v4 >> 4;
   result = v4 >> 2;
   if ( v5 > 0 )
@@ -35455,24 +35457,23 @@ int sub_5459F0(int a1, int a2)
         do
         {
           --v5;
-          result = (int)(uintptr_t)(dest + 4);
           dest += 4;
           if ( v5 == 0 )
           {
-            result = v2 - dest;
+            result = (int)(v2 - dest);
             goto LABEL_13;
           }
-          if ( *(uint32_t *)result == a1 )
+          if ( *dest == a1 )
             goto LABEL_17;
           v7 = dest + 1;
-          if ( *(uint32_t *)(result + 4) == a1 )
+          if ( dest[1] == a1 )
             break;
           v7 = dest + 2;
-          if ( *(uint32_t *)(result + 8) == a1 )
+          if ( dest[2] == a1 )
             break;
           v7 = dest + 3;
         }
-        while ( *(uint32_t *)(result + 12) != a1 );
+        while ( dest[3] != a1 );
         dest = v7;
       }
     }
@@ -35509,11 +35510,11 @@ LABEL_17:
     v8 = dest + 1;
     if ( v2 != dest + 1 && v2 - v8 != 0 )
     {
-      memmove(dest, dest + 1, 4 * (v2 - v8));
-      v2 = *(uint32_t **)(a2 + 4);
+      memmove(dest, dest + 1, sizeof(*dest) * (v2 - v8));
+      v2 = *(const void ***)(a2 + 4);
     }
-    result = a2;
-    *(uint32_t *)(a2 + 4) = (uint32_t)(uintptr_t)(v2 - 1);
+    result = (int)(uintptr_t)a2;
+    *(const void ***)(a2 + 4) = v2 - 1;
   }
   return result;
 }
@@ -35551,8 +35552,9 @@ Json::Value::Self * sub_545B70(Json::Value::Self *a1, int *a2)
 // Function: sub_545FA0  (binary VA: 0x545fa0)
 // Original: sub_545FA0
 // ----------------------------------------------------------------------------
-int sub_545FA0(int a1)
+int sub_545FA0(void *a1_raw)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   g4_std::string::Destroy(a1 + 68);
   g4_std::string::Destroy(a1 + 48);
   g4_std::string::Destroy(a1 + 44);

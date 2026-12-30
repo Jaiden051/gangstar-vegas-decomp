@@ -129,7 +129,7 @@ DeliverySideMission::DeliverySideMission()
 {
     uint32_t cond[4] = {};
     sub_AB7AC0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(cond)), // G4_PTR32
+        cond,
         reinterpret_cast<glf::Self *>(const_cast<char *>("CheckpointBurger")));
     sub_65BB90(
         static_cast<int>(reinterpret_cast<uintptr_t>(cond)), // G4_PTR32
@@ -204,7 +204,7 @@ AmbulanceSideMission::AmbulanceSideMission()
 {
     uint32_t cond[4] = {};
     sub_AB7AC0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(cond)), // G4_PTR32
+        cond,
         reinterpret_cast<glf::Self *>(const_cast<char *>("CheckpointHosto")));
     sub_65BB90(
         static_cast<int>(reinterpret_cast<uintptr_t>(cond)), // G4_PTR32

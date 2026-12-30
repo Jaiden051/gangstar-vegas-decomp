@@ -1558,7 +1558,7 @@ glitch::video::ITexture::Self * glitch::video::CTextureManager::applyUsagePolicy
     }
     else
     {
-      sub_E47D30((int)(uintptr_t)(&v43), v24);
+      sub_E47D30(&v43, v24);
     }
     sub_5ED480((int *)&v45);
     if ( v44 != nullptr )

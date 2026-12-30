@@ -6632,7 +6632,7 @@ void sub_723270(int a1)
   gameswf::ASArray::Construct(v14, v1);
   if ( byte_20D2800 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2800) != 0 )
   {
-    sub_AABC00((int)(uintptr_t)(&dword_20D2820));
+    sub_AABC00(&dword_20D2820);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2800);
     __cxa_atexit((void (*)(void *))sub_542BE0, &dword_20D2820, &unk_20D1280);
   }
@@ -8600,7 +8600,7 @@ int sub_726B90(gameswf::ASValue::Self **a1)
 
   if ( byte_20D2800 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2800) != 0 )
   {
-    sub_AABC00((int)(uintptr_t)(&dword_20D2820));
+    sub_AABC00(&dword_20D2820);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2800);
     __cxa_atexit((void (*)(void *))sub_542BE0, &dword_20D2820, &unk_20D1280);
   }
@@ -8669,7 +8669,7 @@ int sub_726F80()
   sub_8EC5C0(v1);
   if ( byte_20D2CF0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2CF0) != 0 )
   {
-    sub_6E55D0((int)(uintptr_t)(&dword_20D2D00));
+    sub_6E55D0(&dword_20D2D00);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2CF0);
     __cxa_atexit((void (*)(void *))sub_6D4BF0, &dword_20D2D00, &unk_20D1280);
   }
@@ -9336,7 +9336,7 @@ int sub_728010(gameswf::ASValue::Self **a1)
     v3[198] = 0;
     if ( v4 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2CF0) != 0 )
     {
-      sub_6E55D0((int)(uintptr_t)(&dword_20D2D00));
+      sub_6E55D0(&dword_20D2D00);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2CF0);
       __cxa_atexit((void (*)(void *))sub_6D4BF0, &dword_20D2D00, &unk_20D1280);
     }
@@ -9893,7 +9893,7 @@ LABEL_33:
                     }
                     if ( byte_20D2CF0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2CF0) != 0 )
                     {
-                      sub_6E55D0((int)(uintptr_t)(&dword_20D2D00));
+                      sub_6E55D0(&dword_20D2D00);
                       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2CF0);
                       __cxa_atexit((void (*)(void *))sub_6D4BF0, &dword_20D2D00, &unk_20D1280);
                     }
@@ -10845,7 +10845,7 @@ int sub_72AD70(gameswf::ASValue::Self **a1)
 
   if ( byte_20D2800 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2800) != 0 )
   {
-    sub_AABC00((int)(uintptr_t)(&dword_20D2820));
+    sub_AABC00(&dword_20D2820);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2800);
     __cxa_atexit((void (*)(void *))sub_542BE0, &dword_20D2820, &unk_20D1280);
   }
@@ -10933,7 +10933,7 @@ int sub_72AE30(gameswf::ASValue::Self **a1)
 
   if ( byte_20D2800 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2800) != 0 )
   {
-    sub_AABC00((int)(uintptr_t)(&dword_20D2820));
+    sub_AABC00(&dword_20D2820);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2800);
     __cxa_atexit((void (*)(void *))sub_542BE0, &dword_20D2820, &unk_20D1280);
   }
@@ -11682,7 +11682,7 @@ int sub_72C1E0(int a1)
   g4_std::string::Destroy((char *)&v7 + 1);
   if ( byte_20D2CF0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2CF0) != 0 )
   {
-    sub_6E55D0((int)(uintptr_t)(&dword_20D2D00));
+    sub_6E55D0(&dword_20D2D00);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2CF0);
     __cxa_atexit((void (*)(void *))sub_6D4BF0, &dword_20D2D00, &unk_20D1280);
   }
@@ -14166,7 +14166,7 @@ int sub_731AE0(gameswf::ASValue::Self **a1)
 
   if ( byte_20D2800 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2800) != 0 )
   {
-    sub_AABC00((int)(uintptr_t)(&dword_20D2820));
+    sub_AABC00(&dword_20D2820);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2800);
     __cxa_atexit((void (*)(void *))sub_542BE0, &dword_20D2820, &unk_20D1280);
   }
@@ -18849,7 +18849,7 @@ int sub_73BF80()
       *(uint8_t *)(v5 + 16) = 1;
       if ( v6 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2CF0) != 0 )
       {
-        sub_6E55D0((int)(uintptr_t)(&dword_20D2D00));
+        sub_6E55D0(&dword_20D2D00);
         _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2CF0);
         __cxa_atexit((void (*)(void *))sub_6D4BF0, &dword_20D2D00, &unk_20D1280);
       }
@@ -18889,7 +18889,7 @@ int sub_73C070(int a1)
     *(uint8_t *)(v4 + 189) = 1;
     if ( v7 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2CF0) != 0 )
     {
-      sub_6E55D0((int)(uintptr_t)(&dword_20D2D00));
+      sub_6E55D0(&dword_20D2D00);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2CF0);
       __cxa_atexit((void (*)(void *))sub_6D4BF0, &dword_20D2D00, &unk_20D1280);
     }
@@ -22750,7 +22750,7 @@ int sub_744B60(gameswf::ASValue::Self **a1)
 
   if ( byte_20D2800 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2800) != 0 )
   {
-    sub_AABC00((int)(uintptr_t)(&dword_20D2820));
+    sub_AABC00(&dword_20D2820);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2800);
     __cxa_atexit((void (*)(void *))sub_542BE0, &dword_20D2820, &unk_20D1280);
   }
@@ -22792,7 +22792,7 @@ uint8_t * sub_744C90(gameswf::ASValue::Self **a1)
 
   if ( byte_20D2800 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2800) != 0 )
   {
-    sub_AABC00((int)(uintptr_t)(&dword_20D2820));
+    sub_AABC00(&dword_20D2820);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2800);
     __cxa_atexit((void (*)(void *))sub_542BE0, &dword_20D2820, &unk_20D1280);
   }
@@ -33341,7 +33341,7 @@ char sub_75D280(int a1, int a2)
   {
     if ( byte_20D2800 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2800) != 0 )
     {
-      sub_AABC00((int)(uintptr_t)(&dword_20D2820));
+      sub_AABC00(&dword_20D2820);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2800);
       __cxa_atexit((void (*)(void *))sub_542BE0, &dword_20D2820, &unk_20D1280);
     }
@@ -36380,7 +36380,7 @@ void sub_76C800(int a1)
           v44 = (int *)(uintptr_t)(sub_655EA0());
           if ( !sub_736F80((int)(uintptr_t)(v44), v42) )
           {
-            sub_AB7AC0((int)(uintptr_t)(v69), (glf::Self *)&unk_1B15112);
+            sub_AB7AC0(v69, (glf::Self *)&unk_1B15112);
             *(uint32_t *)(a1 + 60) = v69[1];
             g4_std::string::assign_str(a1 + 64, &v70);
             g4_std::string::Destroy(&v70);
@@ -36587,7 +36587,7 @@ LABEL_33:
           if ( v32 > (int32_t)*(uint32_t *)(v53[31] + 4 * v47) )
             goto LABEL_94;
 LABEL_76:
-          sub_AB7AC0((int)(uintptr_t)(v71), (glf::Self *)&unk_1B15112);
+          sub_AB7AC0(v71, (glf::Self *)&unk_1B15112);
           *(uint32_t *)(v1 + 60) = v71[1];
           g4_std::string::assign_str(v55, &v72);
           g4_std::string::Destroy(&v72);
@@ -36612,7 +36612,7 @@ LABEL_14:
         v4 = *(uint32_t *)(v1 + 60);
         if ( v4 != 0 && (*(uint8_t (**)(uint32_t))(*(uint32_t *)v4 + 40))(*(uint32_t *)(v1 + 60)) != 0 )
         {
-          sub_AB7AC0((int)(uintptr_t)(v73), (glf::Self *)&unk_1B15112);
+          sub_AB7AC0(v73, (glf::Self *)&unk_1B15112);
           *(uint32_t *)(v1 + 60) = v73[1];
           g4_std::string::assign_str(v1 + 64, v74);
           g4_std::string::Destroy(v74);
@@ -37344,7 +37344,7 @@ int sub_76FD60(int a1)
   gameswf::ASArray::Construct(v17, v1);
   if ( byte_20D2800 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2800) != 0 )
   {
-    sub_AABC00((int)(uintptr_t)(&dword_20D2820));
+    sub_AABC00(&dword_20D2820);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2800);
     __cxa_atexit((void (*)(void *))sub_542BE0, &dword_20D2820, &unk_20D1280);
   }
@@ -40236,8 +40236,9 @@ int sub_774490()
 // Function: sub_7744A0  (binary VA: 0x7744a0)
 // Original: sub_7744A0
 // ----------------------------------------------------------------------------
-bool sub_7744A0(int a1, int a2)
+bool sub_7744A0(int a1, const void *a2_raw)
 {
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   float *v2;
 
   v2 = (float *)(*(uint32_t *)(a1 + 4) + a2);
@@ -40252,8 +40253,9 @@ bool sub_7744A0(int a1, int a2)
 // Function: sub_7744F0  (binary VA: 0x7744f0)
 // Original: sub_7744F0
 // ----------------------------------------------------------------------------
-uint32_t * sub_7744F0(uint32_t *a1, int a2)
+uint32_t * sub_7744F0(uint32_t *a1, void *a2_raw)
 {
+  uint8_t *a2 = static_cast<uint8_t *>(a2_raw);
   uint32_t *result;
 
   result = (uint32_t *)(a1[1] + a2);
@@ -40268,8 +40270,9 @@ uint32_t * sub_7744F0(uint32_t *a1, int a2)
 // Function: sub_774520  (binary VA: 0x774520)
 // Original: sub_774520
 // ----------------------------------------------------------------------------
-bool sub_774520(const void *a1_raw, int a2)
+bool sub_774520(const void *a1_raw, const void *a2_raw)
 {
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   float *v2;
 
@@ -40419,7 +40422,7 @@ void g4_std::list_SpawnZone_9ec2b7::Destroy(std::list<SpawnZone *> *self)
 // Function: sub_774790  (binary VA: 0x774790)
 // Original: sub_774790
 // ----------------------------------------------------------------------------
-int sub_774790(int a1, const void *a2_raw, int a3)
+void *sub_774790(void *a1, const void *a2_raw, int a3)
 {
   const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   int v3;
@@ -40664,8 +40667,9 @@ int sub_774E90(uint32_t *a1)
 // Function: sub_774F00  (binary VA: 0x774f00)
 // Original: sub_774F00
 // ----------------------------------------------------------------------------
-int sub_774F00(uint32_t *a1, int a2)
+int sub_774F00(uint32_t *a1, const void *a2_raw)
 {
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   const void ***v2;
   const void **v3;
   const void **v4;
@@ -41050,8 +41054,9 @@ int sub_775D10(volatile int32_t **a1)
 // Function: sub_775D50  (binary VA: 0x775d50)
 // Original: sub_775D50
 // ----------------------------------------------------------------------------
-int sub_775D50(const void *a1_raw, int a2, char *a3)
+int sub_775D50(const void *a1_raw, void *a2_raw, char *a3)
 {
+  uint8_t *a2 = static_cast<uint8_t *>(a2_raw);
   const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   uint32_t *v3;
   typedef int _g4_t_v5;
@@ -41111,8 +41116,9 @@ int sub_775D50(const void *a1_raw, int a2, char *a3)
 // Function: sub_775E90  (binary VA: 0x775e90)
 // Original: sub_775E90
 // ----------------------------------------------------------------------------
-int sub_775E90(const void *a1_raw, int a2, char *a3)
+int sub_775E90(const void *a1_raw, void *a2_raw, char *a3)
 {
+  uint8_t *a2 = static_cast<uint8_t *>(a2_raw);
   const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   uint32_t *v3;
   typedef int _g4_t_v5;
@@ -41171,7 +41177,7 @@ int sub_775E90(const void *a1_raw, int a2, char *a3)
 // Function: sub_775FD0  (binary VA: 0x775fd0)
 // Original: sub_775FD0
 // ----------------------------------------------------------------------------
-int sub_775FD0(int a1, const void *a2_raw, int a3)
+void *sub_775FD0(void *a1, const void *a2_raw, int a3)
 {
   const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   int v1 = *(uint32_t *)(a2 + 4) + a3;
@@ -41225,7 +41231,7 @@ int sub_775FD0(int a1, const void *a2_raw, int a3)
 // Function: sub_7760F0  (binary VA: 0x7760f0)
 // Original: sub_7760F0
 // ----------------------------------------------------------------------------
-int sub_7760F0(int a1, const void *a2_raw, int a3)
+void *sub_7760F0(void *a1, const void *a2_raw, int a3)
 {
   const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   int v3;
@@ -44330,8 +44336,9 @@ uint32_t * sub_779D10(int a1)
 // Function: sub_779DC0  (binary VA: 0x779dc0)
 // Original: sub_779DC0
 // ----------------------------------------------------------------------------
-std::vector<std::string, GameAllocator<std::string>> * sub_779DC0(const void *a1_raw, int a2)
+std::vector<std::string, GameAllocator<std::string>> * sub_779DC0(const void *a1_raw, void *a2_raw)
 {
+  uint8_t *a2 = static_cast<uint8_t *>(a2_raw);
   const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   return g4_std::vector_string_GameAllocator_str_742bc0::opAssign(
            (std::vector<std::string, GameAllocator<std::string>> *)(*(uint32_t *)(a1 + 4) + a2),
@@ -44342,8 +44349,9 @@ std::vector<std::string, GameAllocator<std::string>> * sub_779DC0(const void *a1
 // Function: sub_779DF0  (binary VA: 0x779df0)
 // Original: sub_779DF0
 // ----------------------------------------------------------------------------
-int sub_779DF0(const void *a1_raw, int a2, char *a3)
+int sub_779DF0(const void *a1_raw, void *a2_raw, char *a3)
 {
+  uint8_t *a2 = static_cast<uint8_t *>(a2_raw);
   const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   std::vector<std::string, GameAllocator<std::string>> *v3;
   int v4;

@@ -38,7 +38,7 @@ void Path::DeclareProperties()
 // [1] Binary VA: 0x930340
 void Path::PostLoadProperties()
 {
-    sub_930340(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_930340(this);
 }
 
 // [2..3] Binary VA: 0x8df1b0 (D1) / 0x8e00c0 (D0), -12 thunks (0x8df1a0 / 0x8e00b0)

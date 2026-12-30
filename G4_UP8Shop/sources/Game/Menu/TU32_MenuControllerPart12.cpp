@@ -4189,8 +4189,9 @@ int sub_C16F50(int a1, int a2)
 // Function: sub_C170A0  (binary VA: 0xc170a0)
 // Original: sub_C170A0
 // ----------------------------------------------------------------------------
-int sub_C170A0(int a1)
+int sub_C170A0(const void *a1_raw)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   return *(uint32_t *)(a1 + 176) & 1;
 }
 
@@ -4926,7 +4927,7 @@ unsigned int sub_C181C0(int a1)
 
   if ( byte_20D5030 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5030) != 0 )
   {
-    sub_804900((int)(uintptr_t)(&unk_20D5038));
+    sub_804900(&unk_20D5038);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5030);
     __cxa_atexit((void (*)(void *))sub_8136E0, &unk_20D5038, &unk_20D1280);
   }

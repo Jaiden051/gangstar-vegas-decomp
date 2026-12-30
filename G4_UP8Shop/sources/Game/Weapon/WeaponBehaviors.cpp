@@ -104,7 +104,7 @@ int32_t WeaponShootBehaviorDefault::vslot6_canShoot()
 G4Vec3f WeaponShootBehaviorDefault::vslot7_getMuzzlePos()
 {
     G4Vec3f out{};
-    sub_61F450(&out.x, static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_61F450(&out.x, this);
     return out;
 }
 
@@ -127,7 +127,7 @@ int32_t WeaponShootBehaviorDefault::vslot10_getSubState()
 
 void WeaponShootBehaviorDefault::vslot11_setAnimState(int32_t state, char force)
 {
-    sub_61F9C0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), state, force); // G4_PTR32
+    sub_61F9C0(this, state, force);
 }
 
 bool WeaponShootBehaviorDefault::vslot12_isAnimState(int32_t state)
@@ -867,9 +867,9 @@ uint32_t WeaponAimBehaviorType5::vslot4_aim(int32_t arg)
 int32_t WeaponAimBehaviorType5::vslot6_applyAim(int32_t a2, void *a3, void *a4, void * /*a5*/)
 {
     return sub_64AB70(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         a2,
-        static_cast<int>(reinterpret_cast<uintptr_t>(a3)), // G4_PTR32
+        a3,
         static_cast<float *>(a4));
 }
 
@@ -917,7 +917,7 @@ int32_t WeaponAimBehaviorType9::vslot6_applyAim(int32_t a2, void *a3, void *a4, 
         static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
         a2,
         static_cast<uint32_t *>(a3),
-        static_cast<int>(reinterpret_cast<uintptr_t>(a4)), // G4_PTR32
+        a4,
         static_cast<uint32_t *>(a5));
 }
 

@@ -351,7 +351,7 @@ void DP_Driving::activate()
 
 void DP_Driving::deactivate()
 {
-    sub_A8DBA0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_A8DBA0(this);
 }
 
 void DP_Driving::showHelp() {}

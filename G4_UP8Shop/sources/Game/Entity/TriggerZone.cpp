@@ -290,7 +290,7 @@ void TriggerZone::PopulateSubMapIds(G4ListRaw *out, const TriggerZone *self)
             {
                 int *mgr = reinterpret_cast<int *>(sub_655F30());
                 uint8_t flag = static_cast<uint8_t>(
-                    sub_63D5E0(static_cast<int>(reinterpret_cast<uintptr_t>(mgr)), missionId)); // G4_PTR32
+                    sub_63D5E0(mgr, missionId));
                 auto *node = static_cast<uint8_t *>(Core::Memory::AllocateTracked(0x10u, 0, 0, 1));
                 if (node != nullptr)
                 {
@@ -366,7 +366,7 @@ bool TriggerZone::ShouldBeDisplayed() const
     if (m_isAvailableDuringMission)
         return true;
     int *missionMgr = reinterpret_cast<int *>(sub_655F30());
-    return sub_631070(static_cast<int>(reinterpret_cast<uintptr_t>(missionMgr))) == 0; // G4_PTR32
+    return sub_631070(missionMgr) == 0;
 }
 
 // [98] Binary VA: 0x714f90

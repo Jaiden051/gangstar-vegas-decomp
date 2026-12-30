@@ -100,7 +100,7 @@ int32_t CheatAchievement::GetListCapacity() const {
 }
 
 void CheatAchievement::OnItemSelected(int32_t idx) {
-    sub_B68000(g4_ptr32(this), idx);
+    sub_B68000(this, idx);
 }
 
 void CheatAchievement::DoLoadItemsName() {

@@ -88,12 +88,12 @@ bool OnFootControlHandler::exiting()
 
 void OnFootControlHandler::activate()
 {
-    sub_969110(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_969110(this);
 }
 
 void OnFootControlHandler::deactivate()
 {
-    sub_9692F0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_9692F0(this);
 }
 
 void OnFootControlHandler::setTarget(LevelObject *target)
@@ -183,7 +183,7 @@ void DrivingControlHandler::activate()
 
 void DrivingControlHandler::deactivate()
 {
-    sub_9693D0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_9693D0(this);
 }
 
 void DrivingControlHandler::setTarget(LevelObject *target)
@@ -241,8 +241,8 @@ FlyingControlHandler::~FlyingControlHandler()
     if (m_target.ptr != nullptr)
     {
         sub_5459F0(
-            static_cast<int>(reinterpret_cast<uintptr_t>(&m_target)), // G4_PTR32
-            static_cast<int>(reinterpret_cast<uintptr_t>(m_target.ptr) + 16)); // G4_PTR32
+            &m_target,
+            reinterpret_cast<uint8_t *>(m_target.ptr) + 16);
     }
     m_target.ptr = nullptr;
 }
@@ -273,7 +273,7 @@ void FlyingControlHandler::activate()
 
 void FlyingControlHandler::deactivate()
 {
-    sub_BFF5C0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_BFF5C0(this);
 }
 
 void FlyingControlHandler::setTarget(LevelObject *target)
@@ -345,12 +345,12 @@ bool SniperControlHandler::exiting()
 
 void SniperControlHandler::activate()
 {
-    sub_96A3B0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_96A3B0(this);
 }
 
 void SniperControlHandler::deactivate()
 {
-    sub_99B9E0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_99B9E0(this);
 }
 
 void SniperControlHandler::setTarget(LevelObject *target)
@@ -400,7 +400,7 @@ void TurretControlHandler::onEvent(const IEvent *evt, const EventManager *)
 
 void TurretControlHandler::enter(float transitionTime, bool)
 {
-    sub_9CD360(static_cast<int>(reinterpret_cast<uintptr_t>(this)), transitionTime); // G4_PTR32
+    sub_9CD360(this, transitionTime);
 }
 
 void TurretControlHandler::exit() {}
@@ -417,12 +417,12 @@ bool TurretControlHandler::exiting()
 
 void TurretControlHandler::activate()
 {
-    sub_96A270(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_96A270(this);
 }
 
 void TurretControlHandler::deactivate()
 {
-    sub_99B7F0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_99B7F0(this);
 }
 
 void TurretControlHandler::setTarget(LevelObject *target)

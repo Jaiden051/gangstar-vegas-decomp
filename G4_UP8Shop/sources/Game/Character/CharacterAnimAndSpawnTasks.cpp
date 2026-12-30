@@ -113,10 +113,10 @@ SpawnTaskImpl::SpawnTaskImpl()
 SpawnTaskImpl::~SpawnTaskImpl()
 {
     if (m_ref78 != 0)
-        sub_5459F0(static_cast<int>(reinterpret_cast<uintptr_t>(&m_ref78)), static_cast<int>(m_ref78 + 16)); // G4_PTR32
+        sub_5459F0(&m_ref78, static_cast<int>(m_ref78 + 16));
     m_ref78 = 0;
     if (m_ref74 != 0)
-        sub_5459F0(static_cast<int>(reinterpret_cast<uintptr_t>(&m_ref74)), static_cast<int>(m_ref74 + 16)); // G4_PTR32
+        sub_5459F0(&m_ref74, static_cast<int>(m_ref74 + 16));
     m_ref74 = 0;
 
     auto *endPtr = reinterpret_cast<uint32_t *>(m_handles68.m_finish);

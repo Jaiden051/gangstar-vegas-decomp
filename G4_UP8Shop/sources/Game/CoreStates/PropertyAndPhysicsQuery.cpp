@@ -120,26 +120,26 @@ template <>
 G4StdStringSret SimpleTypePropertyCoreImpl<int32_t>::ToString(const void *obj) const
 {
     G4StdStringSret out;
-    sub_5E7F30(g4_ptr32(&out), this, g4_ptr32(obj));
+    sub_5E7F30(&out, this, obj);
     return out;
 }
 
 template <>
 void SimpleTypePropertyCoreImpl<int32_t>::FromString(void *obj, const char *str) const
 {
-    sub_5E7E70(this, g4_ptr32(obj), const_cast<char *>(str));
+    sub_5E7E70(this, obj, const_cast<char *>(str));
 }
 
 template <>
 void SimpleTypePropertyCoreImpl<int32_t>::FromVariant(void *obj, const void *val) const
 {
-    sub_5E8A70(g4_ptr32(this), g4_ptr32(obj), const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(val)));
+    sub_5E8A70(g4_ptr32(this), obj, const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(val)));
 }
 
 template <>
 bool SimpleTypePropertyCoreImpl<int32_t>::IsDefault(const void *obj) const
 {
-    return sub_5E73D0(this, g4_ptr32(obj));
+    return sub_5E73D0(this, obj);
 }
 
 template <>
@@ -168,26 +168,26 @@ template <>
 G4StdStringSret SimpleTypePropertyCoreImpl<float>::ToString(const void *obj) const
 {
     G4StdStringSret out;
-    sub_5E8230(g4_ptr32(&out), this, g4_ptr32(obj));
+    sub_5E8230(&out, this, obj);
     return out;
 }
 
 template <>
 void SimpleTypePropertyCoreImpl<float>::FromString(void *obj, const char *str) const
 {
-    sub_5E8170(this, g4_ptr32(obj), const_cast<char *>(str));
+    sub_5E8170(this, obj, const_cast<char *>(str));
 }
 
 template <>
 void SimpleTypePropertyCoreImpl<float>::FromVariant(void *obj, const void *val) const
 {
-    sub_5E8AF0(g4_ptr32(this), g4_ptr32(obj), const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(val)));
+    sub_5E8AF0(g4_ptr32(this), obj, const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(val)));
 }
 
 template <>
 bool SimpleTypePropertyCoreImpl<float>::IsDefault(const void *obj) const
 {
-    return sub_5E7350(this, g4_ptr32(obj));
+    return sub_5E7350(this, obj);
 }
 
 template <>
@@ -216,26 +216,26 @@ template <>
 G4StdStringSret SimpleTypePropertyCoreImpl<uint32_t>::ToString(const void *obj) const
 {
     G4StdStringSret out;
-    sub_5E80B0(g4_ptr32(&out), this, g4_ptr32(obj));
+    sub_5E80B0(&out, this, obj);
     return out;
 }
 
 template <>
 void SimpleTypePropertyCoreImpl<uint32_t>::FromString(void *obj, const char *str) const
 {
-    sub_5E7FF0(this, g4_ptr32(obj), const_cast<char *>(str));
+    sub_5E7FF0(this, obj, const_cast<char *>(str));
 }
 
 template <>
 void SimpleTypePropertyCoreImpl<uint32_t>::FromVariant(void *obj, const void *val) const
 {
-    sub_5E8AB0(g4_ptr32(this), g4_ptr32(obj), const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(val)));
+    sub_5E8AB0(g4_ptr32(this), obj, const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(val)));
 }
 
 template <>
 bool SimpleTypePropertyCoreImpl<uint32_t>::IsDefault(const void *obj) const
 {
-    return sub_5E7390(this, g4_ptr32(obj));
+    return sub_5E7390(this, obj);
 }
 
 template <>
@@ -264,26 +264,26 @@ template <>
 G4StdStringSret SimpleTypePropertyCoreImpl<bool>::ToString(const void *obj) const
 {
     G4StdStringSret out;
-    sub_5E7DB0(g4_ptr32(&out), this, g4_ptr32(obj));
+    sub_5E7DB0(&out, this, obj);
     return out;
 }
 
 template <>
 void SimpleTypePropertyCoreImpl<bool>::FromString(void *obj, const char *str) const
 {
-    sub_5E8860(this, g4_ptr32(obj), const_cast<char *>(str));
+    sub_5E8860(this, obj, const_cast<char *>(str));
 }
 
 template <>
 void SimpleTypePropertyCoreImpl<bool>::FromVariant(void *obj, const void *val) const
 {
-    sub_5E8BF0(g4_ptr32(this), g4_ptr32(obj), const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(val)));
+    sub_5E8BF0(g4_ptr32(this), obj, const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(val)));
 }
 
 template <>
 bool SimpleTypePropertyCoreImpl<bool>::IsDefault(const void *obj) const
 {
-    return sub_5E7410(this, g4_ptr32(obj));
+    return sub_5E7410(this, obj);
 }
 
 template <>
@@ -312,7 +312,7 @@ template <>
 G4StdStringSret SimpleTypePropertyCoreImpl<G4CowStringSlot>::ToString(const void *obj) const
 {
     G4StdStringSret out;
-    sub_5E7BA0(g4_ptr32(&out), this, g4_ptr32(obj));
+    sub_5E7BA0(&out, this, obj);
     return out;
 }
 
@@ -325,13 +325,13 @@ void SimpleTypePropertyCoreImpl<G4CowStringSlot>::FromString(void *obj, const ch
 template <>
 void SimpleTypePropertyCoreImpl<G4CowStringSlot>::FromVariant(void *obj, const void *val) const
 {
-    sub_5E8A30(g4_ptr32(this), g4_ptr32(obj), const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(val)));
+    sub_5E8A30(g4_ptr32(this), obj, const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(val)));
 }
 
 template <>
 bool SimpleTypePropertyCoreImpl<G4CowStringSlot>::IsDefault(const void *obj) const
 {
-    return sub_5E9610(this, g4_ptr32(obj));
+    return sub_5E9610(this, obj);
 }
 
 template <>
@@ -360,32 +360,32 @@ template <>
 G4StdStringSret SimpleTypePropertyCoreImpl<G4PropColor>::ToString(const void *obj) const
 {
     G4StdStringSret out;
-    sub_5E86D0(g4_ptr32(&out), this, g4_ptr32(obj));
+    sub_5E86D0(&out, this, g4_ptr32(obj));
     return out;
 }
 
 template <>
 void SimpleTypePropertyCoreImpl<G4PropColor>::FromString(void *obj, const char *str) const
 {
-    sub_5E8610(this, g4_ptr32(obj), const_cast<char *>(str));
+    sub_5E8610(this, obj, const_cast<char *>(str));
 }
 
 template <>
 void SimpleTypePropertyCoreImpl<G4PropColor>::FromVariant(void *obj, const void *val) const
 {
-    sub_5E8B70(g4_ptr32(this), g4_ptr32(obj), const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(val)));
+    sub_5E8B70(g4_ptr32(this), obj, const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(val)));
 }
 
 template <>
 bool SimpleTypePropertyCoreImpl<G4PropColor>::IsDefault(const void *obj) const
 {
-    return sub_5E6E30(this, g4_ptr32(obj));
+    return sub_5E6E30(this, obj);
 }
 
 template <>
 void SimpleTypePropertyCoreImpl<G4PropColor>::ResetToDefault(void *obj) const
 {
-    sub_5E6E50(this, g4_ptr32(obj));
+    sub_5E6E50(this, obj);
 }
 
 // 0x5e9420
@@ -408,32 +408,32 @@ template <>
 G4StdStringSret SimpleTypePropertyCoreImpl<G4PropVec3>::ToString(const void *obj) const
 {
     G4StdStringSret out;
-    sub_5E8560(g4_ptr32(&out), this, g4_ptr32(obj));
+    sub_5E8560(&out, this, g4_ptr32(obj));
     return out;
 }
 
 template <>
 void SimpleTypePropertyCoreImpl<G4PropVec3>::FromString(void *obj, const char *str) const
 {
-    sub_5E84A0(this, g4_ptr32(obj), const_cast<char *>(str));
+    sub_5E84A0(this, obj, const_cast<char *>(str));
 }
 
 template <>
 void SimpleTypePropertyCoreImpl<G4PropVec3>::FromVariant(void *obj, const void *val) const
 {
-    sub_5E8B30(g4_ptr32(this), g4_ptr32(obj), const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(val)));
+    sub_5E8B30(g4_ptr32(this), obj, const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(val)));
 }
 
 template <>
 bool SimpleTypePropertyCoreImpl<G4PropVec3>::IsDefault(const void *obj) const
 {
-    return sub_5E6E70(this, g4_ptr32(obj));
+    return sub_5E6E70(this, obj);
 }
 
 template <>
 void SimpleTypePropertyCoreImpl<G4PropVec3>::ResetToDefault(void *obj) const
 {
-    sub_5E6EB0(const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(this)), g4_ptr32(obj));
+    sub_5E6EB0(const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(this)), obj);
 }
 
 // 0x5e94b0
@@ -456,7 +456,7 @@ template <>
 G4StdStringSret SimpleTypePropertyCoreImpl<G4PropIntVec>::ToString(const void *obj) const
 {
     G4StdStringSret out;
-    sub_5E87B0(g4_ptr32(&out), this, g4_ptr32(obj));
+    sub_5E87B0(&out, this, g4_ptr32(obj));
     return out;
 }
 
@@ -469,7 +469,7 @@ void SimpleTypePropertyCoreImpl<G4PropIntVec>::FromString(void *obj, const char 
 template <>
 void SimpleTypePropertyCoreImpl<G4PropIntVec>::FromVariant(void *obj, const void *val) const
 {
-    sub_5E8BB0(g4_ptr32(this), g4_ptr32(obj), const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(val)));
+    sub_5E8BB0(g4_ptr32(this), obj, const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(val)));
 }
 
 template <>
@@ -481,7 +481,7 @@ bool SimpleTypePropertyCoreImpl<G4PropIntVec>::IsDefault(const void *obj) const
 template <>
 void SimpleTypePropertyCoreImpl<G4PropIntVec>::ResetToDefault(void *obj) const
 {
-    sub_5EAF10(const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(this)), g4_ptr32(obj));
+    sub_5EAF10(const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(this)), obj);
 }
 
 // 0x5eb090
@@ -516,14 +516,14 @@ template <>
 G4StdStringSret SimpleTypePropertyCoreImpl<G4PropGlitchQuat>::ToString(const void *obj) const
 {
     G4StdStringSret out;
-    sub_7760F0(g4_ptr32(&out), this, g4_ptr32(obj));
+    sub_7760F0(&out, this, g4_ptr32(obj));
     return out;
 }
 
 template <>
 void SimpleTypePropertyCoreImpl<G4PropGlitchQuat>::FromString(void *obj, const char *str) const
 {
-    sub_775D50(this, g4_ptr32(obj), const_cast<char *>(str));
+    sub_775D50(this, obj, const_cast<char *>(str));
 }
 
 template <>
@@ -535,13 +535,13 @@ void SimpleTypePropertyCoreImpl<G4PropGlitchQuat>::FromVariant(void *obj, const 
 template <>
 bool SimpleTypePropertyCoreImpl<G4PropGlitchQuat>::IsDefault(const void *obj) const
 {
-    return sub_7744A0(g4_ptr32(this), g4_ptr32(obj));
+    return sub_7744A0(g4_ptr32(this), obj);
 }
 
 template <>
 void SimpleTypePropertyCoreImpl<G4PropGlitchQuat>::ResetToDefault(void *obj) const
 {
-    sub_7744F0(const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(this)), g4_ptr32(obj));
+    sub_7744F0(const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(this)), obj);
 }
 
 // 0x774a10
@@ -564,14 +564,14 @@ template <>
 G4StdStringSret SimpleTypePropertyCoreImpl<G4PropGlitchVec3>::ToString(const void *obj) const
 {
     G4StdStringSret out;
-    sub_774790(g4_ptr32(&out), this, g4_ptr32(obj));
+    sub_774790(&out, this, g4_ptr32(obj));
     return out;
 }
 
 template <>
 void SimpleTypePropertyCoreImpl<G4PropGlitchVec3>::FromString(void *obj, const char *str) const
 {
-    sub_775E90(this, g4_ptr32(obj), const_cast<char *>(str));
+    sub_775E90(this, obj, const_cast<char *>(str));
 }
 
 template <>
@@ -583,7 +583,7 @@ void SimpleTypePropertyCoreImpl<G4PropGlitchVec3>::FromVariant(void *obj, const 
 template <>
 bool SimpleTypePropertyCoreImpl<G4PropGlitchVec3>::IsDefault(const void *obj) const
 {
-    return sub_774520(this, g4_ptr32(obj));
+    return sub_774520(this, obj);
 }
 
 template <>
@@ -612,14 +612,14 @@ template <>
 G4StdStringSret SimpleTypePropertyCoreImpl<G4PropStrVec>::ToString(const void *obj) const
 {
     G4StdStringSret out;
-    sub_775FD0(g4_ptr32(&out), this, g4_ptr32(obj));
+    sub_775FD0(&out, this, g4_ptr32(obj));
     return out;
 }
 
 template <>
 void SimpleTypePropertyCoreImpl<G4PropStrVec>::FromString(void *obj, const char *str) const
 {
-    sub_779DF0(this, g4_ptr32(obj), const_cast<char *>(str));
+    sub_779DF0(this, obj, const_cast<char *>(str));
 }
 
 template <>
@@ -631,13 +631,13 @@ void SimpleTypePropertyCoreImpl<G4PropStrVec>::FromVariant(void *obj, const void
 template <>
 bool SimpleTypePropertyCoreImpl<G4PropStrVec>::IsDefault(const void *obj) const
 {
-    return sub_774F00(const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(this)), g4_ptr32(obj)) != 0;
+    return sub_774F00(const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(this)), obj) != 0;
 }
 
 template <>
 void SimpleTypePropertyCoreImpl<G4PropStrVec>::ResetToDefault(void *obj) const
 {
-    sub_779DC0(this, g4_ptr32(obj));
+    sub_779DC0(this, obj);
 }
 
 // 0x779d10
@@ -665,7 +665,7 @@ SimpleTypePropertyNumericImpl<T>::~SimpleTypePropertyNumericImpl() = default;
 template <>
 void SimpleTypePropertyNumericImpl<int32_t>::FromVariant(void *obj, const void *val) const
 {
-    sub_5E8F50(const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(this)), g4_ptr32(obj), g4_ptr32(val));
+    sub_5E8F50(const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(this)), obj, val);
 }
 
 // 0x5e8e90
@@ -674,7 +674,7 @@ void SimpleTypePropertyNumericImpl<float>::FromVariant(void *obj, const void *va
 {
     sub_5E8E90(
         const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(this)),
-        g4_ptr32(obj),
+        obj,
         const_cast<int *>(reinterpret_cast<const int *>(val)));
 }
 
@@ -703,7 +703,7 @@ SimpleTypeProperty<bool>::~SimpleTypeProperty() = default;
 // 0x5e8ef0
 void SimpleTypeProperty<bool>::FromVariant(void *obj, const void *val) const
 {
-    sub_5E8EF0(const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(this)), g4_ptr32(obj), g4_ptr32(val));
+    sub_5E8EF0(const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(this)), obj, g4_ptr32(val));
 }
 
 SimpleTypeProperty<G4CowStringSlot>::SimpleTypeProperty()
@@ -726,7 +726,7 @@ SimpleTypeProperty<G4CowStringSlot>::~SimpleTypeProperty()
 G4StdStringSret SimpleTypeProperty<G4CowStringSlot>::ToString(const void *obj) const
 {
     G4StdStringSret out;
-    sub_5E8320(g4_ptr32(&out), this, g4_ptr32(obj));
+    sub_5E8320(&out, this, obj);
     return out;
 }
 
@@ -739,7 +739,7 @@ void SimpleTypeProperty<G4CowStringSlot>::FromString(void *obj, const char *str)
 // 0x5ea510
 void SimpleTypeProperty<G4CowStringSlot>::FromVariant(void *obj, const void *val) const
 {
-    sub_5EA510(this, g4_ptr32(obj), g4_ptr32(val));
+    sub_5EA510(this, g4_ptr32(obj), val);
 }
 
 // 0x5e9130

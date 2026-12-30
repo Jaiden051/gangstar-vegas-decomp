@@ -1842,7 +1842,7 @@ void sub_822670(const void *a1_raw)
   {
     if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
     {
-      sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
+      sub_5B54D0(&dword_20D34C0);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
       __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
     }
@@ -1868,7 +1868,7 @@ void sub_822670(const void *a1_raw)
   {
     if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
     {
-      sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
+      sub_5B54D0(&dword_20D34C0);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
       __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
     }
@@ -6187,9 +6187,9 @@ int sub_82D0E0(int a1, char a2)
 // Function: sub_82D430  (binary VA: 0x82d430)
 // Original: sub_82D430
 // ----------------------------------------------------------------------------
-int sub_82D430(int a1, char a2)
+int sub_82D430(void *a1, char a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_82d430)((uint32_t)a1, (uint32_t)(uint8_t)a2);
+  return (int)g4_recovered_call<uint32_t, 2>(&g4r_82d430, a1, (uint8_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -6442,9 +6442,9 @@ void sub_82DA30(int a1, int a2)
 // Function: sub_82DAB0  (binary VA: 0x82dab0)
 // Original: CHudManager::CHudManager()
 // ----------------------------------------------------------------------------
-void sub_82DAB0(int a1)
+void sub_82DAB0(void *a1)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) CHudManager();
+  new (a1) CHudManager();
 }
 
 // ----------------------------------------------------------------------------

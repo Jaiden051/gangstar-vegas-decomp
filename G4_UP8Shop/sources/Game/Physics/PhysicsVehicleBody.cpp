@@ -41,7 +41,7 @@ void releaseHkAction(void *&actionPtr)
     {
         G4_VCALL<void>(actionPtr, 56);
         G4_VCALL<void>(actionPtr, 48);
-        sub_6B4810(static_cast<int>(reinterpret_cast<uintptr_t>(actionPtr))); // G4_PTR32
+        sub_6B4810(actionPtr);
         actionPtr = nullptr;
     }
 }
@@ -303,7 +303,7 @@ uint32_t PhysicsBoatBody::GetType() const
 void PhysicsBoatBody::UpdateDriverInput(const DriverInputInfo &in, float /*dt*/)
 {
     sub_6832D0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         &in);
 }
 
@@ -312,7 +312,7 @@ void PhysicsBoatBody::getVehicleStatus(PhysicsVehicleStatus &out)
 {
     sub_6878C0(
         reinterpret_cast<uint32_t *>(this),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&out))); // G4_PTR32
+        &out);
 }
 
 // Binary VA: 0x683370
@@ -439,7 +439,7 @@ void PhysicsHelicopterBody::getVehicleStatus(PhysicsVehicleStatus &out)
 {
     sub_659F50(
         reinterpret_cast<uint32_t *>(this),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&out))); // G4_PTR32
+        &out);
 }
 
 // Binary VA: 0x658450
@@ -593,7 +593,7 @@ void PhysicsJetpackBody::getVehicleStatus(PhysicsVehicleStatus &out)
 {
     sub_659ED0(
         reinterpret_cast<uint32_t *>(this),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&out))); // G4_PTR32
+        &out);
 }
 
 // Binary VA: 0x658420
@@ -849,7 +849,7 @@ bool PhysicsAirplaneBody::isAirborne() const
 // Binary VA: 0x684d60
 bool PhysicsAirplaneBody::isTouchingGround() const
 {
-    return static_cast<uint8_t>(sub_684D60(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) != 0; // G4_PTR32
+    return static_cast<uint8_t>(sub_684D60(this)) != 0;
 }
 
 // ============================================================================
@@ -1113,7 +1113,7 @@ G4Quatf PhysicsVTOLBody::getWheelRotation(int32_t wheelIdx) const
 {
     G4Quatf out{};
     sub_659620(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&out)), // G4_PTR32
+        &out,
         this,
         wheelIdx);
     return out;
@@ -1300,7 +1300,7 @@ G4Quatf PhysicsHavokCarBody::getWheelRotation(int32_t wheelIdx) const
     G4Quatf out{};
     sub_6D32E0(
         reinterpret_cast<double *>(&out),
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         wheelIdx);
     return out;
 }
@@ -1309,7 +1309,7 @@ G4Quatf PhysicsHavokCarBody::getWheelRotation(int32_t wheelIdx) const
 int32_t PhysicsHavokCarBody::getWheelMaterialId(int32_t wheelIdx) const
 {
     return sub_6D2EF0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         static_cast<unsigned int>(wheelIdx));
 }
 
@@ -1317,7 +1317,7 @@ int32_t PhysicsHavokCarBody::getWheelMaterialId(int32_t wheelIdx) const
 const PhysicsBody *PhysicsHavokCarBody::getWheelCollideBody(int32_t wheelIdx) const
 {
     return reinterpret_cast<const PhysicsBody *>(static_cast<uintptr_t>(
-        sub_6BAD80(static_cast<int>(reinterpret_cast<uintptr_t>(this)), wheelIdx))); // G4_PTR32
+        sub_6BAD80(this, wheelIdx)));
 }
 
 // Binary VA: 0x6bad10 (sret)
@@ -1345,7 +1345,7 @@ G4Vec3f PhysicsHavokCarBody::getWheelCollideNormal(int32_t wheelIdx) const
 // Binary VA: 0x6bac70
 int32_t PhysicsHavokCarBody::getNumberOfWheelsTouchingGround() const
 {
-    return sub_6BAC70(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_6BAC70(this);
 }
 
 // Binary VA: 0x6d3100
@@ -1360,14 +1360,14 @@ bool PhysicsHavokCarBody::getWheelTyremarkPositionAndWeightList(int32_t wheelIdx
 // Binary VA: 0x6d3010
 bool PhysicsHavokCarBody::isWheelTouchingGround() const
 {
-    return static_cast<uint8_t>(sub_6D3010(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) != 0; // G4_PTR32
+    return static_cast<uint8_t>(sub_6D3010(this)) != 0;
 }
 
 // Binary VA: 0x6d2fd0
 bool PhysicsHavokCarBody::isWheelTouchingGround(int32_t wheelIdx) const
 {
     return static_cast<uint8_t>(sub_6D2FD0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         wheelIdx)) != 0;
 }
 
@@ -1393,7 +1393,7 @@ bool PhysicsHavokCarBody::Create(const PhysicsBodyCInfo &info)
 // Binary VA: 0x6baa20
 void PhysicsHavokCarBody::Destroy()
 {
-    sub_6BAA20(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_6BAA20(this);
 }
 
 // Binary VA: 0x6d2620
@@ -1416,7 +1416,7 @@ void *PhysicsHavokCarBody::getRigidbody() const
 // Binary VA: 0x6d3060
 bool PhysicsHavokCarBody::isTouchingGround() const
 {
-    return static_cast<uint8_t>(sub_6D3060(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) != 0; // G4_PTR32
+    return static_cast<uint8_t>(sub_6D3060(this)) != 0;
 }
 
 // Binary VA: 0x6d2660
@@ -1440,7 +1440,7 @@ void PhysicsHavokCarBody::setPosition(const G4Vec3f &pos, bool /*flag*/)
 void PhysicsHavokCarBody::enableCollision(bool enable)
 {
     sub_6D2F50(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         static_cast<char>(enable ? 1 : 0));
 }
 
@@ -1502,7 +1502,7 @@ bool PhysicsHavokBoatBody::isFixed() const
 // Binary VA: 0x6bcfb0
 void PhysicsHavokBoatBody::Destroy()
 {
-    sub_6BCFB0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_6BCFB0(this);
 }
 
 // Binary VA: 0x6d2550
@@ -1563,7 +1563,7 @@ bool PhysicsHavokHelicopterBody::Create(const PhysicsBodyCInfo &info)
 {
     return static_cast<uint8_t>(sub_68EF60(
         reinterpret_cast<uint32_t *>(this),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&info)))) != 0; // G4_PTR32
+        &info)) != 0;
 }
 
 // Binary VA: 0x6b14f0
@@ -1636,7 +1636,7 @@ bool PhysicsHavokJetpackBody::Create(const PhysicsBodyCInfo &info)
 {
     return static_cast<uint8_t>(sub_68ED50(
         reinterpret_cast<uint32_t *>(this),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&info)))) != 0; // G4_PTR32
+        &info)) != 0;
 }
 
 // Binary VA: 0x6b1580
@@ -1721,7 +1721,7 @@ bool PhysicsHavokAirplaneBody::isFixed() const
 // Binary VA: 0x6bd040
 void PhysicsHavokAirplaneBody::Destroy()
 {
-    sub_6BD040(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_6BD040(this);
 }
 
 // Binary VA: 0x6d24c0
@@ -2037,7 +2037,7 @@ bool PhysicsHavokVTOLBody::Create(const PhysicsBodyCInfo &info)
 {
     return static_cast<uint8_t>(sub_68DA00(
         reinterpret_cast<uint32_t *>(this),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&info)))) != 0; // G4_PTR32
+        &info)) != 0;
 }
 
 // Binary VA: 0x688c50 [g4r]

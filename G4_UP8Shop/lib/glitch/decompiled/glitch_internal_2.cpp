@@ -25027,9 +25027,9 @@ void sub_E44DB0(void *a1)
 // Function: sub_E47D30  (binary VA: 0xe47d30)
 // Original: sub_E47D30
 // ----------------------------------------------------------------------------
-volatile int32_t * sub_E47D30(int a1, int a2)
+volatile int32_t * sub_E47D30(void *a1, int a2)
 {
-  return (volatile int32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_e47d30)((uint32_t)a1, (uint32_t)a2);
+  return (volatile int32_t *)(uintptr_t)g4_recovered_call<uint32_t, 2>(&g4r_e47d30, a1, a2);
 }
 
 // ----------------------------------------------------------------------------

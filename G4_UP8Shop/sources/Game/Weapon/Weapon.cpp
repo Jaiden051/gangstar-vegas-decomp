@@ -193,8 +193,8 @@ Weapon::~Weapon()
 
     if (m_holder.ptr != nullptr)
     {
-        sub_5459F0(static_cast<int>(reinterpret_cast<uintptr_t>(&m_holder)),
-                   static_cast<int>(reinterpret_cast<uintptr_t>(m_holder.ptr)) + 16); // G4_PTR32
+        sub_5459F0(&m_holder,
+                   reinterpret_cast<uint8_t *>(m_holder.ptr) + 16);
     }
     m_holder.ptr = nullptr;
     // Base ~LevelObject() runs automatically.

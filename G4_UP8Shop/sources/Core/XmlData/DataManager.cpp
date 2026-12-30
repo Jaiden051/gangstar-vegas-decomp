@@ -5864,8 +5864,9 @@ LABEL_56:
 // Function: sub_AC18F0  (binary VA: 0xac18f0)
 // Original: sub_AC18F0
 // ----------------------------------------------------------------------------
-int sub_AC18F0(int a1, float a2)
+int sub_AC18F0(void *a1_raw, float a2)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int v2;
   int v3;
   int v4;

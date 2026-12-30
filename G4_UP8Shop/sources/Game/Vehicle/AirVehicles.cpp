@@ -89,7 +89,7 @@ const void *Helicopter::GetRttiStatic()
 
 void Helicopter::WarmUp()
 {
-    sub_8DC220(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DC220(this);
 }
 
 void Helicopter::Update(int32_t dt)
@@ -99,7 +99,7 @@ void Helicopter::Update(int32_t dt)
 
 void Helicopter::Stop()
 {
-    sub_8DDB60(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DDB60(this);
 }
 
 void Helicopter::grabSceneNode(bool load)
@@ -157,7 +157,7 @@ void Helicopter::CreateBody()
 
 void Helicopter::ResetBodyPosition()
 {
-    sub_8E84E0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8E84E0(this);
 }
 
 void Helicopter::UpdateInputs(int32_t dt)
@@ -206,7 +206,7 @@ double Helicopter::ComputeAcceleration(const Path * /*path*/, bool /*flag*/)
 
 bool Helicopter::isStopped() const
 {
-    return (static_cast<uint32_t>(sub_8DDA30(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) & 0xFFu) != 0; // G4_PTR32
+    return (static_cast<uint32_t>(sub_8DDA30(this)) & 0xFFu) != 0;
 }
 
 double Helicopter::getMaxSpeed() const
@@ -329,7 +329,7 @@ void Jetpack::Update(int32_t dt)
 
 void Jetpack::Stop()
 {
-    sub_8DDB10(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DDB10(this);
 }
 
 void Jetpack::grabSceneNode(bool load)
@@ -518,7 +518,7 @@ const void *Airplane::GetRttiStatic()
 
 void Airplane::WarmUp()
 {
-    sub_8DC280(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DC280(this);
 }
 
 void Airplane::Update(int32_t dt)
@@ -533,7 +533,7 @@ void Airplane::init()
 
 void Airplane::Stop()
 {
-    sub_8DDBF0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DDBF0(this);
 }
 
 void Airplane::grabSceneNode(bool load)
@@ -579,7 +579,7 @@ void Airplane::stopDriving()
 
 bool Airplane::isOnGround() const
 {
-    return sub_95F0E0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_95F0E0(this);
 }
 
 double Airplane::GetWheelWidth() const
@@ -628,7 +628,7 @@ double Airplane::ComputeTilt(const G4Vec3f &dir)
 
 double Airplane::ComputeAcceleration(const Path * /*path*/, bool /*flag*/)
 {
-    return static_cast<double>(sub_8DBB90(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); // G4_PTR32
+    return static_cast<double>(sub_8DBB90(this));
 }
 
 double Airplane::getMaxSpeed() const
@@ -720,7 +720,7 @@ void VTOL::DeclareProperties()
 
 void VTOL::PostLoadProperties()
 {
-    sub_89C460(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_89C460(this);
 }
 
 const void *VTOL::GetRtti() const

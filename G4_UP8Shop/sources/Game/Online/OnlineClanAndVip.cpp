@@ -748,7 +748,7 @@ OnlinePlayerProfile::OnlinePlayerProfile(const OnlinePlayerProfile &other)
 // NOTE: C++ automatically chains ~OnlineProfileBase() to destroy m_str08 and m_str04.
 OnlinePlayerProfile::~OnlinePlayerProfile()
 {
-    sub_545FA0(static_cast<int>(reinterpret_cast<uintptr_t>(this) + 44)); // G4_PTR32
+    sub_545FA0(reinterpret_cast<uint8_t *>(this) + 44);
     g4_std::string::Destroy(&m_str1C);
     g4_std::string::Destroy(&m_str18);
     g4_std::string::Destroy(&m_str10);

@@ -504,7 +504,7 @@ void nullsub_91()
 // Function: sub_61EDF0  (binary VA: 0x61edf0)
 // Original: sub_61EDF0
 // ----------------------------------------------------------------------------
-int sub_61EDF0(int a1, int a2, uint32_t *a3, int a4, uint32_t *a5)
+int sub_61EDF0(int a1, int a2, uint32_t *a3, const void *a4, uint32_t *a5)
 {
   *(uint8_t *)(a1 + 34) = 1;
   *(uint8_t *)(a1 + 33) = 0;
@@ -757,8 +757,9 @@ uint32_t * sub_61F290(int a1, uint32_t *a2)
 // Function: sub_61F450  (binary VA: 0x61f450)
 // Original: sub_61F450
 // ----------------------------------------------------------------------------
-float * sub_61F450(float *a1, int a2)
+float * sub_61F450(float *a1, void *a2_raw)
 {
+  uint8_t *a2 = static_cast<uint8_t *>(a2_raw);
   int v2;
   float *v3;
   float v4; // xmm0_4
@@ -959,10 +960,11 @@ int sub_61F990()
 // Function: sub_61F9C0  (binary VA: 0x61f9c0)
 // Original: sub_61F9C0
 // ----------------------------------------------------------------------------
-void sub_61F9C0(int a1, int a2, char a3)
+void sub_61F9C0(void *a1_raw, int a2, char a3)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   if ( *(uint32_t *)(a1 + 16) != 0
-    && ((*(uint8_t (**)(int, int))(*(uint32_t *)a1 + 48))(a1, a2) == 0 || a3 != 0) )
+    && ((*(uint8_t (**)(const void *, int))(*(uint32_t *)a1 + 48))(a1, a2) == 0 || a3 != 0) )
   {
     (*(void (**)(uint32_t, char *))(**(uint32_t **)(a1 + 16) + 56))(*(uint32_t *)(a1 + 16), (char *)(uintptr_t)(off_2030898[a2]));
     *(uint32_t *)(a1 + 20) = a2;
@@ -5755,7 +5757,7 @@ bool sub_629480()
   v0 = time(nullptr) - (*(const int *)&unk_20DDAEC);
   if ( byte_20D2800 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2800) != 0 )
   {
-    sub_AABC00((int)(uintptr_t)(&dword_20D2820));
+    sub_AABC00(&dword_20D2820);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2800);
     __cxa_atexit((void (*)(void *))sub_542BE0, &dword_20D2820, &unk_20D1280);
   }
@@ -7238,7 +7240,7 @@ int sub_62E870(int a1)
 // Function: sub_62EA90  (binary VA: 0x62ea90)
 // Original: sub_62EA90
 // ----------------------------------------------------------------------------
-int sub_62EA90(int a1, int *a2)
+int sub_62EA90(const void *a1, int *a2)
 {
   int v2;
   int v3;
@@ -8403,9 +8405,9 @@ char * sub_630B90(int a1)
 // Function: sub_630BF0  (binary VA: 0x630bf0)
 // Original: StoryManager::StoryManager()
 // ----------------------------------------------------------------------------
-int sub_630BF0(int a1)
+int sub_630BF0(void *a1)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(static_cast<uint32_t>(a1)))) StoryManager(); // G4_PTR32
+  new (a1) StoryManager();
   return 0;
 }
 
@@ -8458,8 +8460,9 @@ int sub_631060(int a1)
 // Function: sub_631070  (binary VA: 0x631070)
 // Original: sub_631070
 // ----------------------------------------------------------------------------
-bool sub_631070(int a1)
+bool sub_631070(const void *a1_raw)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   bool result;
 
   result = false;
@@ -11523,7 +11526,7 @@ int sub_6363A0(int a1, glf::Self **a2)
   int (&v3)[2] = _g4_u0._m0;
   uint8_t (&v4)[4] = _g4_u0._s1._m;
 
-  sub_AB7AC0((int)(uintptr_t)(v3), *a2);
+  sub_AB7AC0(v3, *a2);
   sub_C16270(a1, v3);
   sub_A6AA10(a1);
   sub_A7BB00(a1);
@@ -11779,7 +11782,7 @@ int sub_637420(int a1, glf::Self **a2)
   int (&v3)[2] = _g4_u0._m0;
   uint8_t (&v4)[4] = _g4_u0._s1._m;
 
-  sub_AB7AC0((int)(uintptr_t)(v3), *a2);
+  sub_AB7AC0(v3, *a2);
   sub_C16270(a1, v3);
   sub_A6AA10(a1);
   sub_A7BB00(a1);
@@ -13263,7 +13266,7 @@ LABEL_18:
 // Function: sub_63D5E0  (binary VA: 0x63d5e0)
 // Original: sub_63D5E0
 // ----------------------------------------------------------------------------
-int sub_63D5E0(int a1, int a2)
+int sub_63D5E0(const void *a1, int a2)
 {
   int v2;
   int v4;
@@ -16108,8 +16111,9 @@ int sub_64A950(int a1, uint32_t *a2)
 // Function: sub_64AB70  (binary VA: 0x64ab70)
 // Original: sub_64AB70
 // ----------------------------------------------------------------------------
-int sub_64AB70(int a1, int a2, int a3, float *a4)
+int sub_64AB70(const void *a1_raw, int a2, const void *a3, float *a4)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   uint32_t *v4;
   int v5;
   void *v6;

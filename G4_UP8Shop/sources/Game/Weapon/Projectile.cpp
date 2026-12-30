@@ -102,29 +102,29 @@ Projectile::~Projectile()
 
     if (m_vfxHandle.ptr != nullptr)
     {
-        sub_5459F0(static_cast<int>(reinterpret_cast<uintptr_t>(&m_vfxHandle)),
-                   static_cast<int>(reinterpret_cast<uintptr_t>(m_vfxHandle.ptr)) + 4); // G4_PTR32
+        sub_5459F0(&m_vfxHandle,
+                   reinterpret_cast<uint8_t *>(m_vfxHandle.ptr) + 4);
     }
     m_vfxHandle.ptr = nullptr;
 
     if (m_handle280.ptr != nullptr)
     {
-        sub_5459F0(static_cast<int>(reinterpret_cast<uintptr_t>(&m_handle280)),
-                   static_cast<int>(reinterpret_cast<uintptr_t>(m_handle280.ptr)) + 16); // G4_PTR32
+        sub_5459F0(&m_handle280,
+                   reinterpret_cast<uint8_t *>(m_handle280.ptr) + 16);
     }
     m_handle280.ptr = nullptr;
 
     if (m_handle27C.ptr != nullptr)
     {
-        sub_5459F0(static_cast<int>(reinterpret_cast<uintptr_t>(&m_handle27C)),
-                   static_cast<int>(reinterpret_cast<uintptr_t>(m_handle27C.ptr)) + 16); // G4_PTR32
+        sub_5459F0(&m_handle27C,
+                   reinterpret_cast<uint8_t *>(m_handle27C.ptr) + 16);
     }
     m_handle27C.ptr = nullptr;
 
     if (m_handle278.ptr != nullptr)
     {
-        sub_5459F0(static_cast<int>(reinterpret_cast<uintptr_t>(&m_handle278)),
-                   static_cast<int>(reinterpret_cast<uintptr_t>(m_handle278.ptr)) + 16); // G4_PTR32
+        sub_5459F0(&m_handle278,
+                   reinterpret_cast<uint8_t *>(m_handle278.ptr) + 16);
     }
     m_handle278.ptr = nullptr;
     // Base ~GameObject() runs automatically.

@@ -28,7 +28,7 @@ inline void AddIntProperty(XmlMap *obj, const char *propName, uint32_t offset, i
     const char *label = obj->m_alwaysNeedSymbols ? propName : "NonEmptyString";
     auto *desc = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(SimpleTypeProperty<int32_t>)))))
         SimpleTypeProperty<int32_t>(offset, label, defaultVal);
-    sub_A7A910(static_cast<int>(reinterpret_cast<uintptr_t>(obj)), const_cast<char *>(propName), desc); // G4_PTR32
+    sub_A7A910(obj, const_cast<char *>(propName), desc);
 }
 
 inline void AddStringProperty(XmlMap *obj, const char *propName, uint32_t offset)
@@ -43,7 +43,7 @@ inline void AddStringProperty(XmlMap *obj, const char *propName, uint32_t offset
     auto *desc = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(SimpleTypeProperty<G4CowStringSlot>)))))
         SimpleTypeProperty<G4CowStringSlot>(offset, label, tmpCopy, defaultCopy);
     g4_std::string::Destroy(&tmpCopy);
-    sub_A7A910(static_cast<int>(reinterpret_cast<uintptr_t>(obj)), const_cast<char *>(propName), desc); // G4_PTR32
+    sub_A7A910(obj, const_cast<char *>(propName), desc);
 
     g4_std::string::Destroy(&defaultCopy);
     g4_std::string::Destroy(&emptySrc);

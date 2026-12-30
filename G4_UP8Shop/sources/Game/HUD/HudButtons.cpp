@@ -34,7 +34,7 @@ inline int *GetPlayerProfileSingleton()
 {
     if (byte_20D34B0 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D34B0)) != 0)
     {
-        sub_5B54D0(static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D34C0))); // G4_PTR32
+        sub_5B54D0(&dword_20D34C0);
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D34B0));
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_5D43D0), &dword_20D34C0, &unk_20D1280);
     }
@@ -336,8 +336,8 @@ StepSlider::~StepSlider()
     if (m_vehicleHandle != nullptr)
     {
         sub_5459F0(
-            static_cast<int>(reinterpret_cast<uintptr_t>(&m_vehicleHandle)),
-            static_cast<int>(reinterpret_cast<uintptr_t>(m_vehicleHandle)) + 16); // G4_PTR32
+            &m_vehicleHandle,
+            reinterpret_cast<uint8_t *>(m_vehicleHandle) + 16);
         m_vehicleHandle = nullptr;
     }
 }

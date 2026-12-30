@@ -50,7 +50,7 @@ static void ResolveStrafePoint(const G4CowStringSlot &nameSlot, G4VectorRaw &out
     uint32_t *finish = static_cast<uint32_t *>(outVec.m_finish);
     if (finish == static_cast<uint32_t *>(outVec.m_endOfStorage))
     {
-        sub_8DF400(static_cast<int>(reinterpret_cast<uintptr_t>(&outVec)), &found); // G4_PTR32
+        sub_8DF400(&outVec, &found);
     }
     else
     {
@@ -118,8 +118,8 @@ CoverObject::~CoverObject()
     if (m_coverVehicle.ptr != nullptr)
     {
         sub_5459F0(
-            static_cast<int>(reinterpret_cast<uintptr_t>(&m_coverVehicle)), // G4_PTR32
-            static_cast<int>(reinterpret_cast<uintptr_t>(m_coverVehicle.ptr)) + 16); // G4_PTR32
+            &m_coverVehicle,
+            reinterpret_cast<uint8_t *>(m_coverVehicle.ptr) + 16);
     }
     m_coverVehicle.ptr = nullptr;
 
@@ -265,8 +265,8 @@ Exoskeleton::~Exoskeleton()
     if (m_owner.ptr != nullptr)
     {
         sub_5459F0(
-            static_cast<int>(reinterpret_cast<uintptr_t>(&m_owner)), // G4_PTR32
-            static_cast<int>(reinterpret_cast<uintptr_t>(m_owner.ptr)) + 16); // G4_PTR32
+            &m_owner,
+            reinterpret_cast<uint8_t *>(m_owner.ptr) + 16);
     }
     m_owner.ptr = nullptr;
     g4_std::string::Destroy(&m_templateName);

@@ -222,7 +222,7 @@ SpawnGroupManager::~SpawnGroupManager()
         {
             char *elem = cur;
             cur += 20;
-            sub_960200(static_cast<int>(reinterpret_cast<uintptr_t>(elem))); // G4_PTR32
+            sub_960200(elem);
         }
         while (end != cur);
         cur = static_cast<char *>(m_groups.m_start);

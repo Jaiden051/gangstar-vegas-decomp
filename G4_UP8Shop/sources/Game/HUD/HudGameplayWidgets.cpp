@@ -24,7 +24,7 @@ inline int *GetPlayerProfileSingleton()
 {
     if (byte_20D34B0 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D34B0)) != 0)
     {
-        sub_5B54D0(static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D34C0))); // G4_PTR32
+        sub_5B54D0(&dword_20D34C0);
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D34B0));
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_5D43D0), &dword_20D34C0, &unk_20D1280);
     }
@@ -216,7 +216,7 @@ void AttackButton::Poke()
 void AttackButton::OnProcessTouchRelease(int touchId)
 {
     if ((m_flags & (FLAG_VISIBLE | FLAG_USED)) == (FLAG_VISIBLE | FLAG_USED))
-        sub_7FF990(static_cast<int>(reinterpret_cast<uintptr_t>(this)), 0); // G4_PTR32
+        sub_7FF990(this, 0);
     ProgressButton::OnProcessTouchRelease(touchId);
 }
 

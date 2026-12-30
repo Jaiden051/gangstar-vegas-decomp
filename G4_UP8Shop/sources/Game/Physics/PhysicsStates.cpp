@@ -57,7 +57,7 @@ void PhysicsCharacterStateOnGround::leaveState(PhysicsContext &ctx, PhysicsState
 }
 
 void PhysicsCharacterStateOnGround::update(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6CBB80(g4_ptr32(this),
+    sub_6CBB80(this,
                reinterpret_cast<float *>(&ctx),
                const_cast<float *>(reinterpret_cast<const float *>(&in)),
                reinterpret_cast<float *>(&out));
@@ -100,11 +100,11 @@ void PhysicsCharacterStateInWater::enterState(PhysicsContext &, PhysicsStateType
 void PhysicsCharacterStateInWater::leaveState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 
 void PhysicsCharacterStateInWater::update(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6C21D0(g4_ptr32(this), g4_ptr32(&ctx), g4_ptr32(&in), reinterpret_cast<float *>(&out));
+    sub_6C21D0(this, &ctx, &in, reinterpret_cast<float *>(&out));
 }
 
 void PhysicsCharacterStateInWater::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6BB9D0(g4_ptr32(this), g4_ptr32(&ctx), g4_ptr32(&in), g4_ptr32(&out));
+    sub_6BB9D0(this, &ctx, &in, &out);
 }
 
 void PhysicsCharacterStateInWater::VerifyLayout() {
@@ -166,7 +166,7 @@ void PhysicsCharacterStateInAir::update(PhysicsContext &ctx, const PhysicsContex
 }
 
 void PhysicsCharacterStateInAir::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6D5780(this, g4_ptr32(&ctx), g4_ptr32(&in), g4_ptr32(&out));
+    sub_6D5780(this, &ctx, g4_ptr32(&in), &out);
 }
 
 void PhysicsCharacterStateInAir::VerifyLayout() {
@@ -196,11 +196,11 @@ void PhysicsCharacterStateSkydiving::enterState(PhysicsContext &, PhysicsStateTy
 void PhysicsCharacterStateSkydiving::leaveState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 
 void PhysicsCharacterStateSkydiving::update(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6C2780(g4_ptr32(this), g4_ptr32(&ctx), g4_ptr32(&in), reinterpret_cast<float *>(&out));
+    sub_6C2780(this, &ctx, &in, reinterpret_cast<float *>(&out));
 }
 
 void PhysicsCharacterStateSkydiving::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6BB3E0(g4_ptr32(this), g4_ptr32(&ctx), g4_ptr32(&in), g4_ptr32(&out));
+    sub_6BB3E0(this, &ctx, &in, &out);
 }
 
 void PhysicsCharacterStateSkydiving::VerifyLayout() {
@@ -236,11 +236,11 @@ void PhysicsCharacterStateParachute::enterState(PhysicsContext &ctx, PhysicsStat
 void PhysicsCharacterStateParachute::leaveState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 
 void PhysicsCharacterStateParachute::update(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6C3410(this, &ctx, g4_ptr32(&in), reinterpret_cast<float *>(&out));
+    sub_6C3410(this, &ctx, &in, reinterpret_cast<float *>(&out));
 }
 
 void PhysicsCharacterStateParachute::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6BB4F0(g4_ptr32(this), g4_ptr32(&ctx), g4_ptr32(&in), g4_ptr32(&out));
+    sub_6BB4F0(this, &ctx, &in, &out);
 }
 
 void PhysicsCharacterStateParachute::VerifyLayout() {
@@ -272,7 +272,7 @@ void PhysicsCharacterStateClimbing::update(PhysicsContext &ctx, const PhysicsCon
 }
 
 void PhysicsCharacterStateClimbing::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6D68E0(this, g4_ptr32(&ctx), g4_ptr32(&in), g4_ptr32(&out));
+    sub_6D68E0(this, &ctx, g4_ptr32(&in), &out);
 }
 
 void PhysicsCharacterStateClimbing::VerifyLayout() {
@@ -291,7 +291,7 @@ PhysicsStateType PhysicsCharacterStateFlying::getType() const {
 }
 
 void PhysicsCharacterStateFlying::enterState(PhysicsContext &ctx, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {
-    sub_6D4D30(g4_ptr32(this), g4_ptr32(&ctx));
+    sub_6D4D30(this, g4_ptr32(&ctx));
 }
 
 void PhysicsCharacterStateFlying::leaveState(PhysicsContext &ctx, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {
@@ -306,7 +306,7 @@ void PhysicsCharacterStateFlying::update(PhysicsContext &ctx, const PhysicsConte
 }
 
 void PhysicsCharacterStateFlying::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6D5890(this, g4_ptr32(&ctx), g4_ptr32(&in), g4_ptr32(&out));
+    sub_6D5890(this, &ctx, g4_ptr32(&in), &out);
 }
 
 void PhysicsCharacterStateFlying::VerifyLayout() {
@@ -330,7 +330,7 @@ void PhysicsAirplaneStateOnGround::update(PhysicsContext &ctx, const PhysicsCont
     sub_6DC770(this, &ctx, g4_ptr32(&in), reinterpret_cast<float *>(&out));
 }
 void PhysicsAirplaneStateOnGround::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6D5270(this, g4_ptr32(&ctx), g4_ptr32(&in), g4_ptr32(&out));
+    sub_6D5270(this, &ctx, g4_ptr32(&in), &out);
 }
 void PhysicsAirplaneStateOnGround::VerifyLayout() {
     static_assert(sizeof(PhysicsAirplaneStateOnGround) == 4, "PhysicsAirplaneStateOnGround size mismatch");
@@ -343,10 +343,10 @@ PhysicsStateType PhysicsAirplaneStateFlying::getType() const { return kPhysicsSt
 void PhysicsAirplaneStateFlying::enterState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsAirplaneStateFlying::leaveState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsAirplaneStateFlying::update(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6DA790(this, &ctx, g4_ptr32(&in), &out);
+    sub_6DA790(this, &ctx, &in, &out);
 }
 void PhysicsAirplaneStateFlying::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6D51E0(this, g4_ptr32(&ctx), g4_ptr32(&in), g4_ptr32(&out));
+    sub_6D51E0(this, &ctx, g4_ptr32(&in), &out);
 }
 void PhysicsAirplaneStateFlying::VerifyLayout() {
     static_assert(sizeof(PhysicsAirplaneStateFlying) == 4, "PhysicsAirplaneStateFlying size mismatch");
@@ -362,7 +362,7 @@ void PhysicsAirplaneStateFalling::update(PhysicsContext &ctx, const PhysicsConte
     sub_6D4F90(this, &ctx, g4_ptr32(&in), reinterpret_cast<float *>(&out));
 }
 void PhysicsAirplaneStateFalling::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6D5150(this, g4_ptr32(&ctx), g4_ptr32(&in), g4_ptr32(&out));
+    sub_6D5150(this, &ctx, g4_ptr32(&in), &out);
 }
 void PhysicsAirplaneStateFalling::_cleanup() {}
 void PhysicsAirplaneStateFalling::VerifyLayout() {
@@ -380,10 +380,10 @@ PhysicsStateType PhysicsHelicopterStateOnGround::getType() const { return kPhysi
 void PhysicsHelicopterStateOnGround::enterState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsHelicopterStateOnGround::leaveState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsHelicopterStateOnGround::update(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6BE560(g4_ptr32(this), g4_ptr32(&ctx), g4_ptr32(&in), reinterpret_cast<float *>(&out));
+    sub_6BE560(this, &ctx, &in, reinterpret_cast<float *>(&out));
 }
 void PhysicsHelicopterStateOnGround::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6BB0A0(g4_ptr32(this), g4_ptr32(&ctx), g4_ptr32(&in), g4_ptr32(&out));
+    sub_6BB0A0(this, &ctx, &in, &out);
 }
 void PhysicsHelicopterStateOnGround::VerifyLayout() {
     static_assert(sizeof(PhysicsHelicopterStateOnGround) == 4, "PhysicsHelicopterStateOnGround size mismatch");
@@ -399,7 +399,7 @@ void PhysicsHelicopterStateFlying::update(PhysicsContext &ctx, const PhysicsCont
     g4r_6cfea0(this, &ctx, &in, reinterpret_cast<float *>(&out));
 }
 void PhysicsHelicopterStateFlying::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6BB000(g4_ptr32(this), g4_ptr32(&ctx), g4_ptr32(&in), g4_ptr32(&out));
+    sub_6BB000(this, &ctx, &in, &out);
 }
 void PhysicsHelicopterStateFlying::VerifyLayout() {
     static_assert(sizeof(PhysicsHelicopterStateFlying) == 4, "PhysicsHelicopterStateFlying size mismatch");
@@ -412,10 +412,10 @@ PhysicsStateType PhysicsHelicopterStateFalling::getType() const { return kPhysic
 void PhysicsHelicopterStateFalling::enterState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsHelicopterStateFalling::leaveState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsHelicopterStateFalling::update(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6BD790(g4_ptr32(this), g4_ptr32(&ctx), g4_ptr32(&in), reinterpret_cast<float *>(&out));
+    sub_6BD790(this, &ctx, &in, reinterpret_cast<float *>(&out));
 }
 void PhysicsHelicopterStateFalling::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6BAF60(g4_ptr32(this), g4_ptr32(&ctx), g4_ptr32(&in), g4_ptr32(&out));
+    sub_6BAF60(this, &ctx, &in, &out);
 }
 void PhysicsHelicopterStateFalling::VerifyLayout() {
     static_assert(sizeof(PhysicsHelicopterStateFalling) == 4, "PhysicsHelicopterStateFalling size mismatch");
@@ -432,7 +432,7 @@ PhysicsStateType PhysicsJetpackStateOnGround::getType() const { return kPhysicsS
 void PhysicsJetpackStateOnGround::enterState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsJetpackStateOnGround::leaveState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsJetpackStateOnGround::update(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6BE1D0(g4_ptr32(this), g4_ptr32(&ctx), g4_ptr32(&in), reinterpret_cast<float *>(&out));
+    sub_6BE1D0(this, &ctx, &in, reinterpret_cast<float *>(&out));
 }
 void PhysicsJetpackStateOnGround::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
     sub_6BB280(this, &ctx, &in, &out);
@@ -450,10 +450,10 @@ PhysicsStateType PhysicsJetpackStateFlying::getType() const { return kPhysicsSta
 void PhysicsJetpackStateFlying::enterState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsJetpackStateFlying::leaveState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsJetpackStateFlying::update(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6CD2A0(g4_ptr32(this), g4_ptr32(&ctx), g4_ptr32(&in), reinterpret_cast<float *>(&out));
+    sub_6CD2A0(this, &ctx, g4_ptr32(&in), reinterpret_cast<float *>(&out));
 }
 void PhysicsJetpackStateFlying::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6BB1E0(g4_ptr32(this), g4_ptr32(&ctx), g4_ptr32(&in), g4_ptr32(&out));
+    sub_6BB1E0(this, &ctx, &in, &out);
 }
 void PhysicsJetpackStateFlying::VerifyLayout() {
     static_assert(sizeof(PhysicsJetpackStateFlying) == 12, "PhysicsJetpackStateFlying size mismatch");
@@ -469,7 +469,7 @@ void PhysicsJetpackStateFalling::enterState(PhysicsContext &, PhysicsStateType, 
 void PhysicsJetpackStateFalling::leaveState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsJetpackStateFalling::update(PhysicsContext &, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsJetpackStateFalling::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6BB140(g4_ptr32(this), g4_ptr32(&ctx), g4_ptr32(&in), g4_ptr32(&out));
+    sub_6BB140(this, &ctx, &in, &out);
 }
 void PhysicsJetpackStateFalling::VerifyLayout() {
     static_assert(sizeof(PhysicsJetpackStateFalling) == 4, "PhysicsJetpackStateFalling size mismatch");
@@ -489,7 +489,7 @@ void PhysicsBikeStateOnGround::update(PhysicsContext &ctx, const PhysicsContextI
     sub_6D7AA0(this, &ctx, g4_ptr32(&in), reinterpret_cast<float *>(&out));
 }
 void PhysicsBikeStateOnGround::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6D5420(this, g4_ptr32(&ctx), g4_ptr32(&in), g4_ptr32(&out));
+    sub_6D5420(this, &ctx, g4_ptr32(&in), &out);
 }
 void PhysicsBikeStateOnGround::VerifyLayout() {
     static_assert(sizeof(PhysicsBikeStateOnGround) == 4, "PhysicsBikeStateOnGround size mismatch");
@@ -505,7 +505,7 @@ void PhysicsBikeStateParked::update(PhysicsContext &ctx, const PhysicsContextInp
     sub_6D46F0(this, &ctx, &in, reinterpret_cast<uint32_t *>(&out));
 }
 void PhysicsBikeStateParked::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6D54B0(this, g4_ptr32(&ctx), g4_ptr32(&in), g4_ptr32(&out));
+    sub_6D54B0(this, &ctx, g4_ptr32(&in), &out);
 }
 void PhysicsBikeStateParked::VerifyLayout() {
     static_assert(sizeof(PhysicsBikeStateParked) == 4, "PhysicsBikeStateParked size mismatch");
@@ -521,7 +521,7 @@ void PhysicsBikeStateInAir::update(PhysicsContext &ctx, const PhysicsContextInpu
     sub_6DD4F0(this, &ctx, g4_ptr32(&in), reinterpret_cast<float *>(&out));
 }
 void PhysicsBikeStateInAir::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6D5390(this, g4_ptr32(&ctx), g4_ptr32(&in), g4_ptr32(&out));
+    sub_6D5390(this, &ctx, g4_ptr32(&in), &out);
 }
 void PhysicsBikeStateInAir::VerifyLayout() {
     static_assert(sizeof(PhysicsBikeStateInAir) == 4, "PhysicsBikeStateInAir size mismatch");
@@ -532,12 +532,12 @@ PhysicsBikeStateFalling::PhysicsBikeStateFalling() {}
 PhysicsBikeStateFalling::~PhysicsBikeStateFalling() = default;
 PhysicsStateType PhysicsBikeStateFalling::getType() const { return kPhysicsStateBikeFalling; }
 void PhysicsBikeStateFalling::enterState(PhysicsContext &ctx, PhysicsStateType fromState, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6D4430(this, &ctx, static_cast<int>(fromState), &in, g4_ptr32(&out));
+    sub_6D4430(this, &ctx, static_cast<int>(fromState), &in, &out);
 }
 void PhysicsBikeStateFalling::leaveState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsBikeStateFalling::update(PhysicsContext &, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsBikeStateFalling::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6D5300(this, g4_ptr32(&ctx), g4_ptr32(&in), g4_ptr32(&out));
+    sub_6D5300(this, &ctx, g4_ptr32(&in), &out);
 }
 void PhysicsBikeStateFalling::_cleanup() {}
 void PhysicsBikeStateFalling::VerifyLayout() {
@@ -556,7 +556,7 @@ void PhysicsBoatStateOnGround::enterState(PhysicsContext &, PhysicsStateType, co
 void PhysicsBoatStateOnGround::leaveState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsBoatStateOnGround::update(PhysicsContext &, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsBoatStateOnGround::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6D5660(this, g4_ptr32(&ctx), g4_ptr32(&in), g4_ptr32(&out));
+    sub_6D5660(this, &ctx, g4_ptr32(&in), &out);
 }
 void PhysicsBoatStateOnGround::VerifyLayout() {
     static_assert(sizeof(PhysicsBoatStateOnGround) == 4, "PhysicsBoatStateOnGround size mismatch");
@@ -569,10 +569,10 @@ PhysicsStateType PhysicsBoatStateOnWater::getType() const { return kPhysicsState
 void PhysicsBoatStateOnWater::enterState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsBoatStateOnWater::leaveState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsBoatStateOnWater::update(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6DBCF0(this, &ctx, g4_ptr32(&in), reinterpret_cast<float *>(&out));
+    sub_6DBCF0(this, &ctx, &in, reinterpret_cast<float *>(&out));
 }
 void PhysicsBoatStateOnWater::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6D56F0(this, g4_ptr32(&ctx), g4_ptr32(&in), g4_ptr32(&out));
+    sub_6D56F0(this, &ctx, g4_ptr32(&in), &out);
 }
 void PhysicsBoatStateOnWater::VerifyLayout() {
     static_assert(sizeof(PhysicsBoatStateOnWater) == 4, "PhysicsBoatStateOnWater size mismatch");
@@ -585,10 +585,10 @@ PhysicsStateType PhysicsBoatStateInAir::getType() const { return kPhysicsStateBo
 void PhysicsBoatStateInAir::enterState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsBoatStateInAir::leaveState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsBoatStateInAir::update(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6D7610(this, &ctx, g4_ptr32(&in), reinterpret_cast<float *>(&out));
+    sub_6D7610(this, &ctx, &in, reinterpret_cast<float *>(&out));
 }
 void PhysicsBoatStateInAir::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6D55D0(this, g4_ptr32(&ctx), g4_ptr32(&in), g4_ptr32(&out));
+    sub_6D55D0(this, &ctx, g4_ptr32(&in), &out);
 }
 void PhysicsBoatStateInAir::VerifyLayout() {
     static_assert(sizeof(PhysicsBoatStateInAir) == 4, "PhysicsBoatStateInAir size mismatch");
@@ -602,7 +602,7 @@ void PhysicsBoatStateFalling::enterState(PhysicsContext &, PhysicsStateType, con
 void PhysicsBoatStateFalling::leaveState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsBoatStateFalling::update(PhysicsContext &, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsBoatStateFalling::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    sub_6D5540(this, g4_ptr32(&ctx), g4_ptr32(&in), g4_ptr32(&out));
+    sub_6D5540(this, &ctx, g4_ptr32(&in), &out);
 }
 void PhysicsBoatStateFalling::VerifyLayout() {
     static_assert(sizeof(PhysicsBoatStateFalling) == 4, "PhysicsBoatStateFalling size mismatch");

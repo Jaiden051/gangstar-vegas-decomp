@@ -124,7 +124,7 @@ VehicleItem::VehicleItem(int32_t itemIdx)
 VehicleItem::~VehicleItem() = default;
 const void *VehicleItem::GetRtti() const { return &dword_20D6F78; }
 void VehicleItem::OnActivated() { sub_92A3A0(g4_ptr32(this)); }
-bool VehicleItem::OnBuy(Player *) { return static_cast<uint8_t>(sub_8DBA60(g4_ptr32(this))) != 0; }
+bool VehicleItem::OnBuy(Player *) { return static_cast<uint8_t>(sub_8DBA60(this)) != 0; }
 void VehicleItem::OnEquip(bool flagA, bool flagB)
 {
     sub_95CFB0(g4_ptr32(this), flagA ? 1 : 0, flagB ? 1u : 0u);
@@ -173,12 +173,12 @@ CustomItem::~CustomItem()
 
 const void *CustomItem::GetRtti() const { return &dword_20D6F6C; }
 void CustomItem::OnActivated() { sub_92A180(reinterpret_cast<uint32_t *>(this)); }
-void CustomItem::OnDeactivated() { sub_95B8A0(g4_ptr32(this)); }
+void CustomItem::OnDeactivated() { sub_95B8A0(this); }
 void CustomItem::OnEquip(bool, bool) { sub_95BB70(g4_ptr32(this)); }
-void CustomItem::SetQty(int32_t qty) { sub_95B9C0(g4_ptr32(this), qty); }
+void CustomItem::SetQty(int32_t qty) { sub_95B9C0(this, qty); }
 void CustomItem::ApplyToCharacter(Character *character)
 {
-    sub_90A700(reinterpret_cast<uint32_t *>(this), g4_ptr32(character));
+    sub_90A700(reinterpret_cast<uint32_t *>(this), character);
 }
 
 void CustomItem::VerifyLayout()
@@ -269,7 +269,7 @@ WeaponItem::WeaponItem(int32_t itemIdx)
 
 WeaponItem::~WeaponItem() = default;
 const void *WeaponItem::GetRtti() const { return &dword_20D6F84; }
-void WeaponItem::OnActivated() { sub_929FD0(g4_ptr32(this)); }
+void WeaponItem::OnActivated() { sub_929FD0(this); }
 void WeaponItem::OnDeactivated() { sub_8E0580(reinterpret_cast<int *>(this)); }
 bool WeaponItem::OnBuy(Player *player)
 {
@@ -317,7 +317,7 @@ ProjectileItem::ProjectileItem(int32_t itemIdx)
 ProjectileItem::~ProjectileItem()
 {
     if (m_projHandle != nullptr)
-        sub_5459F0(g4_ptr32(&m_projHandle), g4_ptr32(m_projHandle) + 16);
+        sub_5459F0(&m_projHandle, reinterpret_cast<uint8_t *>(m_projHandle) + 16);
     m_projHandle = nullptr;
 }
 

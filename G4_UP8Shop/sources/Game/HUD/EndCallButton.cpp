@@ -8,7 +8,7 @@ int *getMissionManager()
 {
     if (byte_20D3C30 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D3C30)) != 0)
     {
-        sub_630BF0(static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D3C40))); // G4_PTR32
+        sub_630BF0(&dword_20D3C40);
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D3C30));
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_6467F0), &dword_20D3C40, &unk_20D1280);
     }
@@ -59,7 +59,7 @@ void EndCallButton::update(int /*dt*/)
     uint8_t canHangUp = *reinterpret_cast<const uint8_t *>(
         static_cast<uintptr_t>(dword_20D9970) + 164u * static_cast<uint32_t>(missionIdx) + 144u); // G4_PTR32
     missionMgr = getMissionManager();
-    bool callActive = sub_631070(static_cast<int>(reinterpret_cast<uintptr_t>(missionMgr))); // G4_PTR32
+    bool callActive = sub_631070(missionMgr);
     if (canHangUp != 0 && callActive)
         show();
     else
@@ -70,7 +70,7 @@ void EndCallButton::update(int /*dt*/)
 void EndCallButton::OnProcessTouchRelease(int /*touchId*/)
 {
     int *missionMgr = getMissionManager();
-    bool callActive = sub_631070(static_cast<int>(reinterpret_cast<uintptr_t>(missionMgr))); // G4_PTR32
+    bool callActive = sub_631070(missionMgr);
 
     int *soundMgr = getSoundManager();
     uint8_t emitterHandle[44];

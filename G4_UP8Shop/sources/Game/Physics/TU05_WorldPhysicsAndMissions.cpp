@@ -996,8 +996,9 @@ int sub_6585D0(int a1)
 // Function: sub_658600  (binary VA: 0x658600)
 // Original: sub_658600
 // ----------------------------------------------------------------------------
-int sub_658600(int a1, int a2)
+int sub_658600(void *a1_raw, int a2)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int result;
   int v3;
 
@@ -1797,8 +1798,9 @@ void sub_6595A0(uint32_t *a1)
 // Function: sub_659620  (binary VA: 0x659620)
 // Original: sub_659620
 // ----------------------------------------------------------------------------
-int sub_659620(int a1, const void *a2_raw, int a3)
+void *sub_659620(void *a1_raw, const void *a2_raw, int a3)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   int v3;
   int v4;
@@ -2055,8 +2057,9 @@ g4_m128_lane<float>(v10, 0) = (float)(COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_an
 // Function: sub_659ED0  (binary VA: 0x659ed0)
 // Original: sub_659ED0
 // ----------------------------------------------------------------------------
-int sub_659ED0(uint32_t *a1, int a2)
+int sub_659ED0(uint32_t *a1, void *a2_raw)
 {
+  uint8_t *a2 = static_cast<uint8_t *>(a2_raw);
   int result;
   float v3; // xmm2_4
   typedef float _g4_t_v4;
@@ -2085,8 +2088,9 @@ int sub_659ED0(uint32_t *a1, int a2)
 // Function: sub_659F50  (binary VA: 0x659f50)
 // Original: sub_659F50
 // ----------------------------------------------------------------------------
-int sub_659F50(uint32_t *a1, int a2)
+int sub_659F50(uint32_t *a1, void *a2_raw)
 {
+  uint8_t *a2 = static_cast<uint8_t *>(a2_raw);
   int result;
   float v3; // xmm2_4
   typedef float _g4_t_v4;
@@ -3117,7 +3121,7 @@ int sub_65C790(const void *a1_raw, const void *a2_raw, int a3, float *a4)
     v14 = *(uint32_t *)(a2 + 4);
     v15 = *(uint32_t *)(a2 + 8);
     v27 = *(void **)a2;
-    sub_AB7AC0((int)(uintptr_t)(v34), (glf::Self *)"CheckpointDrive");
+    sub_AB7AC0(v34, (glf::Self *)"CheckpointDrive");
     v39[0] = (uint32_t)(uintptr_t)(v27);
     v39[1] = v14;
     v39[2] = v15;
@@ -11166,17 +11170,17 @@ int sub_66E470(int a1)
   v3 = result;
   if ( result != 0 )
   {
-    sub_AB7AC0((int)(uintptr_t)(&v10), (glf::Self *)"Ambulance");
+    sub_AB7AC0(&v10, (glf::Self *)"Ambulance");
     v4 = glf::Stricmp(*(glf::Self **)(v3 + 408), v11, v7);
     g4_std::string::Destroy(&v11);
     if ( v4 != 0 )
     {
-      sub_AB7AC0((int)(uintptr_t)(&v12), (glf::Self *)"Scooter");
+      sub_AB7AC0(&v12, (glf::Self *)"Scooter");
       v5 = glf::Stricmp(*(glf::Self **)(v3 + 408), v13, v8);
       g4_std::string::Destroy(&v13);
       if ( v5 != 0 )
       {
-        sub_AB7AC0((int)(uintptr_t)(&v14), (glf::Self *)"Taxi");
+        sub_AB7AC0(&v14, (glf::Self *)"Taxi");
         v6 = glf::Stricmp(*(glf::Self **)(v3 + 408), v15, v9);
         g4_std::string::Destroy(&v15);
         if ( v6 == 0 )
@@ -12118,7 +12122,7 @@ int sub_671C90()
   sub_671130(v0 + 6);
   *((uint8_t *)v0 + 28) = 0;
   v0[10] = 0;
-  sub_AB7AC0((int)(uintptr_t)(v4), (glf::Self *)"CheckpointHosto");
+  sub_AB7AC0(v4, (glf::Self *)"CheckpointHosto");
   sub_65BB90((int)(uintptr_t)(v4), v0 + 11);
   g4_std::string::Destroy(v5);
   dword_20D5E90 = (int)(uintptr_t)(v0);
@@ -12138,7 +12142,7 @@ int sub_671C90()
   v1[5] = 0;
   sub_671130(v1 + 6);
   *((uint8_t *)v1 + 28) = 0;
-  sub_AB7AC0((int)(uintptr_t)(v6), (glf::Self *)"CheckpointBurger");
+  sub_AB7AC0(v6, (glf::Self *)"CheckpointBurger");
   sub_65BB90((int)(uintptr_t)(v6), v1 + 10);
   g4_std::string::Destroy(v7);
   v1[13] = 0;

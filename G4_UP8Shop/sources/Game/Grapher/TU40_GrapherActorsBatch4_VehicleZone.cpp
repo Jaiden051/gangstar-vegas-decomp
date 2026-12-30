@@ -8137,7 +8137,7 @@ int sub_C53A80_eac53940(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
         goto LABEL_7;
       return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
     }
-    sub_AB7AC0((int)(uintptr_t)(&v45), (glf::Self *)"Player");
+    sub_AB7AC0(&v45, (glf::Self *)"Player");
     v31 = (int *)glf::Stricmp(*(glf::Self **)(v27 + 408), v46, v24);
     g4_std::string::Destroy(&v46);
     v4 = v27;
@@ -8166,7 +8166,7 @@ LABEL_7:
     {
       if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
       {
-        sub_5B54D0((int)(uintptr_t)(&dword_20D34C0));
+        sub_5B54D0(&dword_20D34C0);
         _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
         __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
       }

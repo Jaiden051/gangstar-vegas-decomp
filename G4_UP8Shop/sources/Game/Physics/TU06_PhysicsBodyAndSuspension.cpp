@@ -748,7 +748,7 @@ int sub_6827C0(uint32_t *a1)
 // Function: sub_6827D0  (binary VA: 0x6827d0)
 // Original: sub_6827D0
 // ----------------------------------------------------------------------------
-int sub_6827D0(int a1)
+int sub_6827D0(const void *a1)
 {
   int v1;
   int v2;
@@ -773,7 +773,7 @@ int sub_682800(uint32_t *a1)
 // Function: sub_682810  (binary VA: 0x682810)
 // Original: sub_682810
 // ----------------------------------------------------------------------------
-bool sub_682810(int a1)
+bool sub_682810(const void *a1)
 {
   return *(uint32_t *)(G4_VCALL<int>(a1, 8) + 8) != 0;
 }
@@ -791,7 +791,7 @@ int sub_682830(uint32_t *a1)
 // Function: sub_682850  (binary VA: 0x682850)
 // Original: sub_682850
 // ----------------------------------------------------------------------------
-int sub_682850(int a1)
+int sub_682850(const void *a1)
 {
   int v1;
   int v2;
@@ -807,7 +807,7 @@ int sub_682850(int a1)
 // Function: sub_682890  (binary VA: 0x682890)
 // Original: sub_682890
 // ----------------------------------------------------------------------------
-float * sub_682890(float *a1, int a2)
+float * sub_682890(float *a1, const void *a2)
 {
   float *v2;
   float v3; // xmm0_4
@@ -828,7 +828,7 @@ float * sub_682890(float *a1, int a2)
 // Function: sub_682920  (binary VA: 0x682920)
 // Original: sub_682920
 // ----------------------------------------------------------------------------
-uint32_t * sub_682920(uint32_t *a1, int a2)
+uint32_t * sub_682920(uint32_t *a1, const void *a2)
 {
   int v2;
   int v4;
@@ -845,7 +845,7 @@ uint32_t * sub_682920(uint32_t *a1, int a2)
 // Function: sub_6829B0  (binary VA: 0x6829b0)
 // Original: sub_6829B0
 // ----------------------------------------------------------------------------
-float * sub_6829B0(float *a1, int a2)
+float * sub_6829B0(float *a1, const void *a2)
 {
   float *v2;
   float v3; // xmm0_4
@@ -866,7 +866,7 @@ float * sub_6829B0(float *a1, int a2)
 // Function: sub_682A50  (binary VA: 0x682a50)
 // Original: sub_682A50
 // ----------------------------------------------------------------------------
-uint32_t * sub_682A50(uint32_t *a1, int a2)
+uint32_t * sub_682A50(uint32_t *a1, const void *a2)
 {
   int v3;
   int v5;
@@ -895,7 +895,7 @@ long double sub_682AD0(uint32_t *a1)
 // Function: sub_682AF0  (binary VA: 0x682af0)
 // Original: sub_682AF0
 // ----------------------------------------------------------------------------
-long double sub_682AF0(int a1)
+long double sub_682AF0(const void *a1)
 {
   return *(float *)(G4_VCALL<int>(a1, 8) + 140);
 }
@@ -913,7 +913,7 @@ long double sub_682B10(uint32_t *a1)
 // Function: sub_682B30  (binary VA: 0x682b30)
 // Original: sub_682B30
 // ----------------------------------------------------------------------------
-long double sub_682B30(int a1)
+long double sub_682B30(const void *a1)
 {
   return *(float *)(G4_VCALL<int>(a1, 8) + 144);
 }
@@ -922,7 +922,7 @@ long double sub_682B30(int a1)
 // Function: sub_682B70  (binary VA: 0x682b70)
 // Original: sub_682B70
 // ----------------------------------------------------------------------------
-uint32_t * sub_682B70(uint32_t *a1, int a2)
+uint32_t * sub_682B70(uint32_t *a1, const void *a2)
 {
   uint32_t *v2;
   int v3;
@@ -952,7 +952,7 @@ uint32_t * sub_682B70(uint32_t *a1, int a2)
 // Function: sub_682C10  (binary VA: 0x682c10)
 // Original: sub_682C10
 // ----------------------------------------------------------------------------
-float * sub_682C10(float *a1, int a2)
+float * sub_682C10(float *a1, const void *a2)
 {
   float *v2;
   float v3; // xmm2_4
@@ -989,7 +989,7 @@ int sub_682CB0(uint32_t *a1)
 // Function: sub_682CD0  (binary VA: 0x682cd0)
 // Original: sub_682CD0
 // ----------------------------------------------------------------------------
-int sub_682CD0(int a1)
+int sub_682CD0(const void *a1)
 {
   int v1;
   int v2;
@@ -1397,8 +1397,9 @@ int sub_683280(uint32_t *a1, int a2)
 // Function: sub_6832D0  (binary VA: 0x6832d0)
 // Original: sub_6832D0
 // ----------------------------------------------------------------------------
-int sub_6832D0(int a1, const void *a2_raw)
+int sub_6832D0(void *a1_raw, const void *a2_raw)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   *(uint32_t *)(a1 + 4) = *(uint32_t *)a2;
   *(uint32_t *)(a1 + 8) = *(uint32_t *)(a2 + 4);
@@ -1442,8 +1443,10 @@ int sub_683380()
 // Function: sub_683390  (binary VA: 0x683390)
 // Original: sub_683390
 // ----------------------------------------------------------------------------
-int sub_683390(int a1, int a2)
+int sub_683390(void *a1_raw, const void *a2_raw)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   *(uint32_t *)(a1 + 72) = *(uint32_t *)(a2 + 64);
   *(uint32_t *)(a1 + 68) = *(uint32_t *)(a2 + 60);
   *(uint32_t *)(a1 + 32) = *(uint32_t *)(a2 + 4);
@@ -1455,8 +1458,9 @@ int sub_683390(int a1, int a2)
 // Function: sub_6833D0  (binary VA: 0x6833d0)
 // Original: sub_6833D0
 // ----------------------------------------------------------------------------
-int sub_6833D0(int *a1, int a2)
+int sub_6833D0(int *a1, const void *a2_raw)
 {
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   float v2; // xmm1_4
   float v3; // xmm1_4
   int v4;
@@ -1516,7 +1520,7 @@ int sub_683530(void *a1_raw)
 // Function: sub_683570  (binary VA: 0x683570)
 // Original: sub_683570
 // ----------------------------------------------------------------------------
-int sub_683570(int a1)
+int sub_683570(const void *a1)
 {
   int v1;
   int result;
@@ -1536,7 +1540,7 @@ int sub_683570(int a1)
 // Function: sub_6835A0  (binary VA: 0x6835a0)
 // Original: sub_6835A0
 // ----------------------------------------------------------------------------
-bool sub_6835A0(int a1)
+bool sub_6835A0(const void *a1)
 {
   return (G4_VCALL<int>(a1, 44) & 0x1F) == 10;
 }
@@ -1545,7 +1549,7 @@ bool sub_6835A0(int a1)
 // Function: sub_6835C0  (binary VA: 0x6835c0)
 // Original: sub_6835C0
 // ----------------------------------------------------------------------------
-int sub_6835C0(int a1)
+int sub_6835C0(void *a1)
 {
   int result;
   int v2;
@@ -1563,7 +1567,7 @@ int sub_6835C0(int a1)
 // Function: sub_6835F0  (binary VA: 0x6835f0)
 // Original: sub_6835F0
 // ----------------------------------------------------------------------------
-int sub_6835F0(int a1)
+int sub_6835F0(void *a1)
 {
   G4_VCALL<void>(a1, 24);
   return G4_VCALL<int>(a1, 28);
@@ -1856,14 +1860,14 @@ int sub_6838F0(int *a1, float *a2)
 // ----------------------------------------------------------------------------
 int sub_683A00(uint32_t *a1, float a2)
 {
-  return sub_683A20((int)(uintptr_t)(a1) + *(uint32_t *)(*a1 - 200), a2);
+  return sub_683A20((uint8_t *)(a1) + *(uint32_t *)(*a1 - 200), a2);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_683A20  (binary VA: 0x683a20)
 // Original: sub_683A20
 // ----------------------------------------------------------------------------
-int sub_683A20(int a1, float a2)
+int sub_683A20(void *a1, float a2)
 {
   hkpRigidBody::Self *v2;
 
@@ -1877,14 +1881,14 @@ int sub_683A20(int a1, float a2)
 // ----------------------------------------------------------------------------
 int sub_683A60(uint32_t *a1, float a2)
 {
-  return sub_683A80((int)(uintptr_t)(a1) + *(uint32_t *)(*a1 - 184), a2);
+  return sub_683A80((uint8_t *)(a1) + *(uint32_t *)(*a1 - 184), a2);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_683A80  (binary VA: 0x683a80)
 // Original: sub_683A80
 // ----------------------------------------------------------------------------
-int sub_683A80(int a1, float a2)
+int sub_683A80(void *a1, float a2)
 {
   hkpRigidBody::Self *v2;
 
@@ -2197,7 +2201,7 @@ long double sub_6841D0(uint32_t *a1)
 // Function: sub_6841F0  (binary VA: 0x6841f0)
 // Original: sub_6841F0
 // ----------------------------------------------------------------------------
-long double sub_6841F0(int a1)
+long double sub_6841F0(const void *a1)
 {
   int v1;
 
@@ -2218,7 +2222,7 @@ int sub_684220(uint32_t *a1, int a2, int a3)
 // Function: sub_684230  (binary VA: 0x684230)
 // Original: sub_684230
 // ----------------------------------------------------------------------------
-int sub_684230(int a1, int a2, int a3)
+int sub_684230(void *a1, int a2, int a3)
 {
   int result;
   int v4;
@@ -2268,7 +2272,7 @@ int sub_6842F0(uint32_t *a1, int a2, int a3)
 // Function: sub_684300  (binary VA: 0x684300)
 // Original: sub_684300
 // ----------------------------------------------------------------------------
-int sub_684300(int a1, int a2, int a3)
+int sub_684300(void *a1, int a2, int a3)
 {
   int result;
   int v4;
@@ -2356,7 +2360,7 @@ int sub_684530(uint32_t *a1, int a2)
 // Function: sub_684540  (binary VA: 0x684540)
 // Original: sub_684540
 // ----------------------------------------------------------------------------
-int sub_684540(int a1, float *a2)
+int sub_684540(void *a1, float *a2)
 {
   int v2;
   float v4;
@@ -2381,7 +2385,7 @@ int sub_6845A0(uint32_t *a1, int a2)
 // Function: sub_6845C0  (binary VA: 0x6845c0)
 // Original: sub_6845C0
 // ----------------------------------------------------------------------------
-int sub_6845C0(int a1, float *a2)
+int sub_6845C0(void *a1, float *a2)
 {
   float v2;
   int v3;
@@ -2399,14 +2403,14 @@ int sub_6845C0(int a1, float *a2)
 // ----------------------------------------------------------------------------
 int sub_684610(uint32_t *a1, float a2)
 {
-  return sub_684630((int)(uintptr_t)(a1) + *(uint32_t *)(*a1 - 192), a2);
+  return sub_684630((uint8_t *)(a1) + *(uint32_t *)(*a1 - 192), a2);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_684630  (binary VA: 0x684630)
 // Original: sub_684630
 // ----------------------------------------------------------------------------
-int sub_684630(int a1, float a2)
+int sub_684630(void *a1, float a2)
 {
   hkpRigidBody::Self *v2;
 
@@ -2501,8 +2505,9 @@ int sub_684840(uint32_t *a1, char a2)
 // Function: sub_684850  (binary VA: 0x684850)
 // Original: sub_684850
 // ----------------------------------------------------------------------------
-int sub_684850(int a1, char a2)
+int sub_684850(void *a1_raw, char a2)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   hkpWorld::Self *v2;
   hkpEntity::Self *v3;
   uint8_t v5[13];
@@ -2535,8 +2540,9 @@ int sub_684900(uint32_t *a1, int a2)
 // Function: sub_684910  (binary VA: 0x684910)
 // Original: sub_684910
 // ----------------------------------------------------------------------------
-int sub_684910(int a1, int a2)
+int sub_684910(void *a1_raw, int a2)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int result;
   int v3;
   int v4;
@@ -2560,8 +2566,9 @@ int sub_684910(int a1, int a2)
 // Function: sub_6849A0  (binary VA: 0x6849a0)
 // Original: sub_6849A0
 // ----------------------------------------------------------------------------
-int sub_6849A0(int a1)
+int sub_6849A0(void *a1_raw)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   hkpWorld::Self *v1;
 
   v1 = *(hkpWorld::Self **)(*(uint32_t *)(a1 + 64) + 180);
@@ -2712,7 +2719,7 @@ int sub_684D40(uint32_t *a1)
 // Function: sub_684D60  (binary VA: 0x684d60)
 // Original: sub_684D60
 // ----------------------------------------------------------------------------
-int sub_684D60(int a1)
+int sub_684D60(const void *a1)
 {
   char v1;
   int v2;
@@ -2812,8 +2819,9 @@ int sub_684EC0(uint32_t **a1, int a2, int a3)
 // Function: sub_684F10  (binary VA: 0x684f10)
 // Original: sub_684F10
 // ----------------------------------------------------------------------------
-int sub_684F10(int a1, uint8_t a2)
+int sub_684F10(void *a1_raw, uint8_t a2)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   bool v2;
   int result;
   hkpWorld::Self *v4;
@@ -2884,7 +2892,7 @@ int sub_684FF0(uint32_t *a1, int a2, int a3_raw)
 // Function: sub_685010  (binary VA: 0x685010)
 // Original: sub_685010
 // ----------------------------------------------------------------------------
-int sub_685010(int a1, int a2, int a3_raw)
+int sub_685010(void *a1, int a2, int a3_raw)
 {
   uint8_t a3 = (uint8_t)a3_raw;
   int result;
@@ -3270,8 +3278,9 @@ int sub_685960(uint32_t *a1, int a2)
 // Function: sub_685A80  (binary VA: 0x685a80)
 // Original: sub_685A80
 // ----------------------------------------------------------------------------
-int sub_685A80(int a1, int a2)
+int sub_685A80(int a1, const void *a2_raw)
 {
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   int v2;
   uint32_t *v4;
   int v5;
@@ -3983,7 +3992,7 @@ int * sub_687090(int a1, int a2)
   sub_672250(v2, a1);
   v2[20] = 0;
   *v2 = (int)(uintptr_t)(&off_20511C8);
-  if ( (uint8_t)sub_658600((int)(uintptr_t)(v2), a2) == 0 )
+  if ( (uint8_t)sub_658600(v2, a2) == 0 )
   {
     v3 = *v2;
     v5 = (size_t)v2;
@@ -4076,8 +4085,9 @@ int sub_687810(int a1, float *a2, int a3)
 // Function: sub_6878C0  (binary VA: 0x6878c0)
 // Original: sub_6878C0
 // ----------------------------------------------------------------------------
-int sub_6878C0(uint32_t *a1, int a2)
+int sub_6878C0(uint32_t *a1, void *a2_raw)
 {
+  uint8_t *a2 = static_cast<uint8_t *>(a2_raw);
   int result;
   float v3; // xmm2_4
   typedef float _g4_t_v4;
@@ -4212,7 +4222,7 @@ bool sub_687A80(const void *a1_raw)
 // Function: sub_687B00  (binary VA: 0x687b00)
 // Original: sub_687B00
 // ----------------------------------------------------------------------------
-uint32_t * sub_687B00(uint32_t *a1, int a2)
+uint32_t * sub_687B00(uint32_t *a1, const void *a2)
 {
   int v2;
   void *v3;
@@ -4783,8 +4793,9 @@ int sub_689010(uint32_t *a1, int a2)
 // Function: sub_689030  (binary VA: 0x689030)
 // Original: sub_689030
 // ----------------------------------------------------------------------------
-int sub_689030(int *a1, int a2)
+int sub_689030(int *a1, const void *a2_raw)
 {
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   char v2;
   int v3;
   int v4;
@@ -5219,14 +5230,14 @@ int sub_689A70(int a1, char *a2, float *a3)
 // ----------------------------------------------------------------------------
 long double sub_689CB0(uint32_t *a1, int a2, float a3)
 {
-  return sub_689CC0((int)(uintptr_t)(a1) + *(uint32_t *)(*a1 - 80), a2, a3);
+  return sub_689CC0((const uint8_t *)(a1) + *(uint32_t *)(*a1 - 80), a2, a3);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_689CC0  (binary VA: 0x689cc0)
 // Original: sub_689CC0
 // ----------------------------------------------------------------------------
-long double sub_689CC0(int a1, int a2, float a3)
+long double sub_689CC0(const void *a1, int a2, float a3)
 {
   long double result; // fst7
   int v4;
@@ -5293,7 +5304,7 @@ int sub_689D80(uint32_t *a1, int a2, int a3)
 // Function: sub_689D90  (binary VA: 0x689d90)
 // Original: sub_689D90
 // ----------------------------------------------------------------------------
-int sub_689D90(int a1, int a2, int a3)
+int sub_689D90(const void *a1, int a2, int a3)
 {
   int v3;
   int v4;
@@ -6160,14 +6171,14 @@ int sub_68BBD0(int a1)
 // Function: sub_68BBF0  (binary VA: 0x68bbf0)
 // Original: sub_68BBF0
 // ----------------------------------------------------------------------------
-int sub_68BBF0(int sret, int self, int shapeKey)
+int sub_68BBF0(int sret, const void *self, int shapeKey)
 {
   if ( G4_VCALL<int>(self, 8) != 0 )
   {
     uint32_t shape = *(uint32_t *)(G4_VCALL<int>(self, 8) + 16);
     if ( shape == 0 || *(uint8_t *)(shape + 8) != 16 )
     {
-      (*(void (**)(int, int))(*(uint32_t *)self + 144))(sret, self);
+      (*(void (**)(int, const void *))(*(uint32_t *)self + 144))(sret, self);
       return sret;
     }
     uint32_t key = (uint32_t)shapeKey;
@@ -6347,7 +6358,7 @@ int sub_68C2C0(int *a1, uint32_t *a2, int a3, int a4, int a5, int a6, int a7, in
 // Function: sub_68C8F0  (binary VA: 0x68c8f0)
 // Original: sub_68C8F0
 // ----------------------------------------------------------------------------
-float * sub_68C8F0(float *a1, int a2, float *a3)
+float * sub_68C8F0(float *a1, const void *a2, float *a3)
 {
   float *v3;
   float v4; // xmm6_4
@@ -6796,8 +6807,9 @@ int sub_68D940(uint32_t *a1)
 // Function: sub_68D950  (binary VA: 0x68d950)
 // Original: sub_68D950
 // ----------------------------------------------------------------------------
-int sub_68D950(int a1)
+int sub_68D950(void *a1_raw)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int result;
   hkpWorld::Self *v2;
   alignas(4) char v3;
@@ -6831,8 +6843,9 @@ int sub_68D9F0(uint32_t *a1, int a2)
 // Function: sub_68DA00  (binary VA: 0x68da00)
 // Original: sub_68DA00
 // ----------------------------------------------------------------------------
-int sub_68DA00(uint32_t *a1, int a2)
+int sub_68DA00(uint32_t *a1, const void *a2_raw)
 {
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   int v2;
   int address;
   int v5;
@@ -7213,8 +7226,9 @@ int sub_68ED40(uint32_t *a1, int a2)
 // Function: sub_68ED50  (binary VA: 0x68ed50)
 // Original: sub_68ED50
 // ----------------------------------------------------------------------------
-int sub_68ED50(uint32_t *a1, int a2)
+int sub_68ED50(uint32_t *a1, const void *a2_raw)
 {
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   int v2;
   int address;
   int v5;
@@ -7304,8 +7318,9 @@ int sub_68EF50(uint32_t *a1, int a2)
 // Function: sub_68EF60  (binary VA: 0x68ef60)
 // Original: sub_68EF60
 // ----------------------------------------------------------------------------
-int sub_68EF60(uint32_t *a1, int a2)
+int sub_68EF60(uint32_t *a1, const void *a2_raw)
 {
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   int v2;
   int address;
   int v5;
@@ -24066,8 +24081,9 @@ int sub_6B4720(const void *a1_raw)
 // Function: sub_6B4810  (binary VA: 0x6b4810)
 // Original: sub_6B4810
 // ----------------------------------------------------------------------------
-int sub_6B4810(int a1)
+int sub_6B4810(const void *a1_raw)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   int32_t v1;
   int v2;
   int32_t v3;

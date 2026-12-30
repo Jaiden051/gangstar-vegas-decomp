@@ -147,8 +147,8 @@ uint32_t PhysicsBody::GetType() const
 bool PhysicsBody::Create(const PhysicsBodyCInfo &info)
 {
     return sub_683390(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(&info))) != 0; // G4_PTR32
+        this,
+        &info) != 0;
 }
 
 // Binary VA: 0x6833d0
@@ -156,7 +156,7 @@ bool PhysicsBody::PostCreate(const PhysicsBodyCInfo &info)
 {
     return sub_6833D0(
         reinterpret_cast<int *>(this),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&info))) != 0; // G4_PTR32
+        &info) != 0;
 }
 
 // Binary VA: 0x683530
@@ -168,7 +168,7 @@ void PhysicsBody::Destroy()
 // Binary VA: 0x6835c0
 void PhysicsBody::PreUpdate()
 {
-    sub_6835C0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_6835C0(this);
 }
 
 // Binary VA: 0x67d580 (nop)
@@ -197,7 +197,7 @@ double PhysicsBody::getRestitutionFactor() const
 // Binary VA: 0x683570
 bool PhysicsBody::isTouchingGround() const
 {
-    return sub_683570(static_cast<int>(reinterpret_cast<uintptr_t>(this))) != 0; // G4_PTR32
+    return sub_683570(this) != 0;
 }
 
 // Binary VA: 0x67d5c0
@@ -209,7 +209,7 @@ bool PhysicsBody::isGround() const
 // Binary VA: 0x6835a0
 bool PhysicsBody::isWater() const
 {
-    return sub_6835A0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_6835A0(this);
 }
 
 // Binary VA: 0x6b0fb0 [g4r]
@@ -235,7 +235,7 @@ bool PhysicsBody::CreateCollision(const PhysicsBodyCInfo &info)
 {
     return sub_685A80(
         static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(&info))) != 0; // G4_PTR32
+        &info) != 0;
 }
 
 // Binary VA: 0x683800
@@ -466,58 +466,58 @@ const void *PhysicsHavokRigidBody::getCRigidbody() const
 // Binary VA: 0x6827d0
 uint32_t PhysicsHavokRigidBody::getCollisionFilterInfo() const
 {
-    return static_cast<uint32_t>(sub_6827D0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); // G4_PTR32
+    return static_cast<uint32_t>(sub_6827D0(this));
 }
 
 // Binary VA: 0x684910
 void PhysicsHavokRigidBody::setCollisionFilterInfo(uint32_t info)
 {
-    sub_684910(static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<int>(info)); // G4_PTR32
+    sub_684910(this, static_cast<int>(info));
 }
 
 // Binary VA: 0x684850
 void PhysicsHavokRigidBody::enableCollision(bool enable)
 {
-    sub_684850(static_cast<int>(reinterpret_cast<uintptr_t>(this)), enable ? 1 : 0); // G4_PTR32
+    sub_684850(this, enable ? 1 : 0);
 }
 
 // Binary VA: 0x682810
 bool PhysicsHavokRigidBody::IsCollisionEnabled() const
 {
-    return sub_682810(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_682810(this);
 }
 
 // Binary VA: 0x687b00 (sret)
 G4StdStringSret PhysicsHavokRigidBody::getName() const
 {
     G4StdStringSret out{};
-    sub_687B00(reinterpret_cast<uint32_t *>(&out), static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_687B00(reinterpret_cast<uint32_t *>(&out), this);
     return out;
 }
 
 // Binary VA: 0x684300
 void PhysicsHavokRigidBody::setPropertyInt(uint32_t key, int32_t val)
 {
-    sub_684300(static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<int>(key), val); // G4_PTR32
+    sub_684300(this, static_cast<int>(key), val);
 }
 
 // Binary VA: 0x684230 (a3 takes raw IEEE-754 float bits!)
 void PhysicsHavokRigidBody::setPropertyReal(uint32_t key, float val)
 {
-    sub_684230(static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<int>(key), floatBits(val)); // G4_PTR32
+    sub_684230(this, static_cast<int>(key), floatBits(val));
 }
 
 // Binary VA: 0x689d90
 int32_t PhysicsHavokRigidBody::getPropertyInt(uint32_t key, int32_t defVal) const
 {
-    return sub_689D90(static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<int>(key), defVal); // G4_PTR32
+    return sub_689D90(this, static_cast<int>(key), defVal);
 }
 
 // Binary VA: 0x689cc0 (softfp double)
 double PhysicsHavokRigidBody::getPropertyReal(uint32_t key, float defVal) const
 {
     return static_cast<double>(sub_689CC0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         static_cast<int>(key),
         defVal));
 }
@@ -578,13 +578,13 @@ void PhysicsHavokRigidBody::Activate(bool active)
 // Binary VA: 0x682850
 int32_t PhysicsHavokRigidBody::getMotionType() const
 {
-    return sub_682850(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_682850(this);
 }
 
 // Binary VA: 0x685010
 void PhysicsHavokRigidBody::changeMotionType(int32_t motionType, bool flag)
 {
-    sub_685010(static_cast<int>(reinterpret_cast<uintptr_t>(this)), motionType, flag ? 1 : 0); // G4_PTR32
+    sub_685010(this, motionType, flag ? 1 : 0);
 }
 
 // Binary VA: 0x687de0 [g4r]
@@ -597,7 +597,7 @@ void PhysicsHavokRigidBody::setLinearVelocity(const G4Vec3f &vel)
 G4Vec3f PhysicsHavokRigidBody::getLinearVelocity() const
 {
     G4Vec3f out{};
-    sub_682890(&out.x, static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_682890(&out.x, this);
     return out;
 }
 
@@ -611,14 +611,14 @@ void PhysicsHavokRigidBody::setAngularVelocity(const G4Vec3f &vel)
 G4Vec3f PhysicsHavokRigidBody::getAngularVelocity() const
 {
     G4Vec3f out{};
-    sub_682920(reinterpret_cast<uint32_t *>(&out), static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_682920(reinterpret_cast<uint32_t *>(&out), this);
     return out;
 }
 
 // Binary VA: 0x684540
 void PhysicsHavokRigidBody::setMaxLinearVelocity(const float &maxVel)
 {
-    sub_684540(static_cast<int>(reinterpret_cast<uintptr_t>(this)), const_cast<float *>(&maxVel)); // G4_PTR32
+    sub_684540(this, const_cast<float *>(&maxVel));
 }
 
 // Binary VA: 0x684710 [g4r] (softfp double)
@@ -630,7 +630,7 @@ double PhysicsHavokRigidBody::getMaxLinearVelocity() const
 // Binary VA: 0x6845c0
 void PhysicsHavokRigidBody::setMaxAngularVelocity(const float &maxVel)
 {
-    sub_6845C0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), const_cast<float *>(&maxVel)); // G4_PTR32
+    sub_6845C0(this, const_cast<float *>(&maxVel));
 }
 
 // Binary VA: 0x684790 [g4r] (softfp double)
@@ -643,7 +643,7 @@ double PhysicsHavokRigidBody::getMaxAngularVelocity() const
 G4Vec3f PhysicsHavokRigidBody::getPointVelocity(const G4Vec3f &pt) const
 {
     G4Vec3f out{};
-    sub_68C8F0(&out.x, static_cast<int>(reinterpret_cast<uintptr_t>(this)), const_cast<float *>(&pt.x)); // G4_PTR32
+    sub_68C8F0(&out.x, this, const_cast<float *>(&pt.x));
     return out;
 }
 
@@ -651,7 +651,7 @@ G4Vec3f PhysicsHavokRigidBody::getPointVelocity(const G4Vec3f &pt) const
 G4Vec3f PhysicsHavokRigidBody::getPosition() const
 {
     G4Vec3f out{};
-    sub_6829B0(&out.x, static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_6829B0(&out.x, this);
     return out;
 }
 
@@ -665,7 +665,7 @@ void PhysicsHavokRigidBody::setPosition(const G4Vec3f &pos, bool /*flag*/)
 G4Quatf PhysicsHavokRigidBody::getRotation() const
 {
     G4Quatf out{};
-    sub_682A50(reinterpret_cast<uint32_t *>(&out), static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_682A50(reinterpret_cast<uint32_t *>(&out), this);
     return out;
 }
 
@@ -710,7 +710,7 @@ G4Mat4f PhysicsHavokRigidBody::getShapeTransform(uint32_t shapeKey) const
     G4Mat4f out{};
     sub_68BBF0(
         static_cast<int>(reinterpret_cast<uintptr_t>(&out)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         static_cast<int>(shapeKey));
     return out;
 }
@@ -730,44 +730,44 @@ G4AABBox3Df PhysicsHavokRigidBody::getShapeAabb(uint32_t shapeKey, bool flag) co
 // Binary VA: 0x683a80
 void PhysicsHavokRigidBody::setMass(float mass)
 {
-    sub_683A80(static_cast<int>(reinterpret_cast<uintptr_t>(this)), mass); // G4_PTR32
+    sub_683A80(this, mass);
 }
 
 // Binary VA: 0x6841f0 (softfp double)
 double PhysicsHavokRigidBody::getMass() const
 {
-    return static_cast<double>(sub_6841F0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); // G4_PTR32
+    return static_cast<double>(sub_6841F0(this));
 }
 
 // Binary VA: 0x684630
 void PhysicsHavokRigidBody::setFriction(float friction)
 {
-    sub_684630(static_cast<int>(reinterpret_cast<uintptr_t>(this)), friction); // G4_PTR32
+    sub_684630(this, friction);
 }
 
 // Binary VA: 0x682af0 (softfp double)
 double PhysicsHavokRigidBody::getFricton() const
 {
-    return static_cast<double>(sub_682AF0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); // G4_PTR32
+    return static_cast<double>(sub_682AF0(this));
 }
 
 // Binary VA: 0x683a20
 void PhysicsHavokRigidBody::setRestitution(float restitution)
 {
-    sub_683A20(static_cast<int>(reinterpret_cast<uintptr_t>(this)), restitution); // G4_PTR32
+    sub_683A20(this, restitution);
 }
 
 // Binary VA: 0x682b30 (softfp double)
 double PhysicsHavokRigidBody::getRestitution() const
 {
-    return static_cast<double>(sub_682B30(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); // G4_PTR32
+    return static_cast<double>(sub_682B30(this));
 }
 
 // Binary VA: 0x682b70 (sret)
 G4Quatf PhysicsHavokRigidBody::getInertiaAndMassInv() const
 {
     G4Quatf out{};
-    sub_682B70(reinterpret_cast<uint32_t *>(&out), static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_682B70(reinterpret_cast<uint32_t *>(&out), this);
     return out;
 }
 
@@ -775,7 +775,7 @@ G4Quatf PhysicsHavokRigidBody::getInertiaAndMassInv() const
 G4Vec3f PhysicsHavokRigidBody::getCenterOfMassLocal() const
 {
     G4Vec3f out{};
-    sub_682C10(&out.x, static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_682C10(&out.x, this);
     return out;
 }
 
@@ -788,7 +788,7 @@ void PhysicsHavokRigidBody::setCenterOfMassLocal(const G4Vec3f &com)
 // Binary VA: 0x682cd0
 bool PhysicsHavokRigidBody::isFixed() const
 {
-    return sub_682CD0(static_cast<int>(reinterpret_cast<uintptr_t>(this))) != 0; // G4_PTR32
+    return sub_682CD0(this) != 0;
 }
 
 // Binary VA: 0x689030
@@ -796,7 +796,7 @@ bool PhysicsHavokRigidBody::CreateWaterEnvironment(const PhysicsWaterCInfo &info
 {
     return sub_689030(
         reinterpret_cast<int *>(this),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&info))) != 0; // G4_PTR32
+        &info) != 0;
 }
 
 // Binary VA: 0x687120 [g4r] (sret; bypasses phantom long double DFD wrapper!)
@@ -866,7 +866,7 @@ PhysicsHavokBody::~PhysicsHavokBody()
 {
     if (m_rigidBody != nullptr)
     {
-        sub_684850(static_cast<int>(reinterpret_cast<uintptr_t>(this)), 0); // G4_PTR32
+        sub_684850(this, 0);
         char *const rb = static_cast<char *>(m_rigidBody);
         *reinterpret_cast<uint32_t *>(rb + 12) = 0;
         if (*reinterpret_cast<const uint16_t *>(rb + 6) != 0)
@@ -902,7 +902,7 @@ bool PhysicsHavokBody::Create(const PhysicsBodyCInfo &info)
 {
     return sub_6BB610(
         reinterpret_cast<uint32_t *>(this),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&info))) != 0; // G4_PTR32
+        &info) != 0;
 }
 
 // Binary VA: 0x6bcf20
@@ -973,7 +973,7 @@ PhysicsHavokCharacterBody::~PhysicsHavokCharacterBody()
                 reinterpret_cast<hkpWorld::Self *>(hkpCharacterRigidBody::getRigidBody(crb)));
             hkpWorld::unlock(world);
         }
-        sub_6B4810(static_cast<int>(reinterpret_cast<uintptr_t>(m_characterRigidBody))); // G4_PTR32
+        sub_6B4810(m_characterRigidBody);
         m_characterRigidBody = nullptr;
     }
 }
@@ -1007,7 +1007,7 @@ void PhysicsHavokCharacterBody::checkSupport(float dt, PhysicsSurfaceInfo &outIn
 // Binary VA: 0x684f10
 void PhysicsHavokCharacterBody::enableCrouch(bool enable)
 {
-    sub_684F10(static_cast<int>(reinterpret_cast<uintptr_t>(this)), enable ? 1u : 0u); // G4_PTR32
+    sub_684F10(this, enable ? 1u : 0u);
 }
 
 // Binary VA: 0x684ac0
@@ -1025,7 +1025,7 @@ bool PhysicsHavokCharacterBody::isFixed() const
 // Binary VA: 0x68d950
 void PhysicsHavokCharacterBody::Destroy()
 {
-    sub_68D950(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_68D950(this);
 }
 
 // Binary VA: 0x6b1150

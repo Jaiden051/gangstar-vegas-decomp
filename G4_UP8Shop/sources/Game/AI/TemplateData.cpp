@@ -63,7 +63,7 @@ TemplateData::~TemplateData()
         static_cast<uint32_t *>(m_valueMap.m_map04.m_parent));
 }
 
-void TemplateData::DeclareProperties() { sub_A7AB20(g4_ptr32(this)); }
+void TemplateData::DeclareProperties() { sub_A7AB20(this); }
 void TemplateData::PostLoadProperties() {}
 const char *TemplateData::GetName() const { return GetMetaValue("id", false); }
 const char *TemplateData::GetParentName() const { return GetMetaValue("parent-id", false); }

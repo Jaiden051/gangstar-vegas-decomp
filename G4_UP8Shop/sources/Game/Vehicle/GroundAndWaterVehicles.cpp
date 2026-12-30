@@ -356,8 +356,8 @@ void Car::_cleanupSounds(bool /*flag*/)
 void Car::SmoothRPMCurveForSound(PhysicsVehicleStatus &st, int32_t dt)
 {
     sub_8DDFD0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(&st)),  // G4_PTR32
+        this,
+        &st,
         dt);
 }
 
@@ -578,7 +578,7 @@ const void *Boat::GetRttiStatic()
 
 void Boat::WarmUp()
 {
-    sub_8DC250(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DC250(this);
 }
 
 void Boat::Update(int32_t dt)

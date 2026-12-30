@@ -105,7 +105,7 @@ void RefCountedUserData::drop() {
 
 // D1: 0x4f11b0 (non-circular; do NOT bridge sub_4F11B0 back!)
 OnlineTrackingPayload::~OnlineTrackingPayload() {
-    sub_4F11B0(g4_ptr32(this));
+    sub_4F11B0(this);
 }
 
 // D1: 0x542540 / D0: 0x542970 (chains ::DataManager::~DataManager())
@@ -193,7 +193,7 @@ void CharacterInteractionFunctor::Call() {
 IStreamWriteFunctor::IStreamWriteFunctor() = default;
 
 int32_t StreamWriteFunctor::Write(const void *p, size_t n) {
-    return sub_BC1960(this, g4_ptr32(p), static_cast<int>(n));
+    return sub_BC1960(this, p, static_cast<int>(n));
 }
 
 IExtraDataReadFunctor::IExtraDataReadFunctor() = default;
