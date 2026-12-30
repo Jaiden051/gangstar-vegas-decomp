@@ -162,7 +162,7 @@ bool PhysicsBody::PostCreate(const PhysicsBodyCInfo &info)
 // Binary VA: 0x683530
 void PhysicsBody::Destroy()
 {
-    sub_683530(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_683530(this);
 }
 
 // Binary VA: 0x6835c0
@@ -243,7 +243,7 @@ bool PhysicsBody::CreateWaterEnvironment(const PhysicsWaterCInfo &info)
 {
     return sub_683800(
         static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(&info))); // G4_PTR32
+        &info);
 }
 
 // ============================================================================
@@ -375,7 +375,7 @@ bool PhysicsCharacterBody::isTouchingGround() const
 // Binary VA: 0x6838a0
 bool PhysicsCharacterBody::isSupported() const
 {
-    return sub_6838A0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_6838A0(this);
 }
 
 // Binary VA: 0x6b1100
@@ -990,7 +990,7 @@ bool PhysicsHavokCharacterBody::Create(const PhysicsBodyCInfo &info)
 void PhysicsHavokCharacterBody::setLinearVelocity(const G4Vec3f &vel, float dt)
 {
     sub_685240(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         static_cast<int>(reinterpret_cast<uintptr_t>(&vel)), // G4_PTR32
         dt);
 }
@@ -999,7 +999,7 @@ void PhysicsHavokCharacterBody::setLinearVelocity(const G4Vec3f &vel, float dt)
 void PhysicsHavokCharacterBody::checkSupport(float dt, PhysicsSurfaceInfo &outInfo)
 {
     sub_681FB0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         dt,
         static_cast<int>(reinterpret_cast<uintptr_t>(&outInfo))); // G4_PTR32
 }
@@ -1013,7 +1013,7 @@ void PhysicsHavokCharacterBody::enableCrouch(bool enable)
 // Binary VA: 0x684ac0
 bool PhysicsHavokCharacterBody::isCrouched() const
 {
-    return sub_684AC0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_684AC0(this);
 }
 
 // Binary VA: 0x6b1310
@@ -1065,7 +1065,7 @@ void PhysicsHavokCharacterBody::setTransform(const G4Mat4f &mat)
 G4Vec3f PhysicsHavokCharacterBody::getPosition() const
 {
     G4Vec3f out{};
-    sub_684B30(&out.x, static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_684B30(&out.x, this);
     return out;
 }
 
@@ -1073,7 +1073,7 @@ G4Vec3f PhysicsHavokCharacterBody::getPosition() const
 void PhysicsHavokCharacterBody::setPosition(const G4Vec3f &pos, bool flag)
 {
     sub_6850D0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         const_cast<float *>(&pos.x),
         flag ? 1 : 0);
 }

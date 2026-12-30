@@ -1854,8 +1854,9 @@ int * sub_822540_ea822540(grapher::ActorBase::Self *a1, grapher::ActorContext::S
 // Function: sub_822670  (binary VA: 0x822670)
 // Original: sub_822670
 // ----------------------------------------------------------------------------
-void sub_822670(int a1)
+void sub_822670(const void *a1_raw)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   int *v1;
   int *v2;
   bool v3; // bp
@@ -5299,8 +5300,9 @@ int sub_82A4E0(int a1, unsigned int a2)
 // Function: sub_82A560  (binary VA: 0x82a560)
 // Original: sub_82A560
 // ----------------------------------------------------------------------------
-int sub_82A560(int a1, int a2)
+int sub_82A560(const void *a1_raw, int a2)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   int result;
   int v3;
 

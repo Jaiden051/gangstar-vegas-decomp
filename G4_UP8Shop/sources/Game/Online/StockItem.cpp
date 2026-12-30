@@ -87,7 +87,7 @@ ItemWithQuantity::~ItemWithQuantity() = default;
 int32_t ItemWithQuantity::GetQty() const
 {
     sub_BDED60(const_cast<int32_t *>(&m_quantity.m_value));
-    return sub_BDEDA0(g4_ptr32(&m_quantity));
+    return sub_BDEDA0(&m_quantity);
 }
 
 void ItemWithQuantity::SetQty(int32_t qty)
@@ -278,14 +278,14 @@ void WeaponItem::OnActivated() { sub_929FD0(g4_ptr32(this)); }
 void WeaponItem::OnDeactivated() { sub_8E0580(reinterpret_cast<int *>(this)); }
 bool WeaponItem::OnBuy(Player *player)
 {
-    return static_cast<uint8_t>(sub_909C90(reinterpret_cast<uint32_t *>(this), g4_ptr32(player))) != 0;
+    return static_cast<uint8_t>(sub_909C90(reinterpret_cast<uint32_t *>(this), player)) != 0;
 }
 bool WeaponItem::OnBuyAccessories(Player *player)
 {
-    return static_cast<uint8_t>(sub_9205E0(reinterpret_cast<uint32_t *>(this), g4_ptr32(player))) != 0;
+    return static_cast<uint8_t>(sub_9205E0(reinterpret_cast<uint32_t *>(this), player)) != 0;
 }
-void WeaponItem::OnEquip(bool, bool) { sub_91DD40(g4_ptr32(this)); }
-void WeaponItem::OnUnequip() { sub_909F70(g4_ptr32(this)); }
+void WeaponItem::OnEquip(bool, bool) { sub_91DD40(this); }
+void WeaponItem::OnUnequip() { sub_909F70(this); }
 bool WeaponItem::isFull(Player *) const { return m_isFull; }
 void WeaponItem::Full(Player *) { m_isFull = true; }
 void WeaponItem::NotFull(Player *) { m_isFull = false; }
@@ -328,13 +328,13 @@ ProjectileItem::~ProjectileItem()
 
 const void *ProjectileItem::GetRtti() const { return &dword_20D6F54; }
 void ProjectileItem::OnActivated() { sub_92B340(g4_ptr32(this)); }
-void ProjectileItem::OnDeactivated() { sub_8DBA80(g4_ptr32(this)); }
+void ProjectileItem::OnDeactivated() { sub_8DBA80(this); }
 bool ProjectileItem::OnBuyAccessories(Player *) { return static_cast<uint8_t>(sub_8DBAC0()) != 0; }
 void ProjectileItem::OnEquip(bool, bool) { sub_91D460(reinterpret_cast<uint32_t *>(this)); }
 void ProjectileItem::OnUnequip() { g4r_8dbea0(); }
-int32_t ProjectileItem::GetQty() const { return sub_922B40(g4_ptr32(this)); }
+int32_t ProjectileItem::GetQty() const { return sub_922B40(this); }
 void ProjectileItem::SetQty(int32_t qty) { sub_8DF380(reinterpret_cast<uint32_t *>(this), qty); }
-int32_t ProjectileItem::GetMaxQuantity() const { return sub_8E1880(g4_ptr32(this)); }
+int32_t ProjectileItem::GetMaxQuantity() const { return sub_8E1880(this); }
 
 void ProjectileItem::VerifyLayout()
 {
@@ -357,9 +357,9 @@ ConsumableItem::ConsumableItem(int32_t itemIdx)
 ConsumableItem::~ConsumableItem() = default;
 const void *ConsumableItem::GetRtti() const { return &dword_20D6F48; }
 void ConsumableItem::OnActivated() { sub_929E40(g4_ptr32(this)); }
-void ConsumableItem::OnEquip(bool, bool) { sub_8DDE90(g4_ptr32(this)); }
+void ConsumableItem::OnEquip(bool, bool) { sub_8DDE90(this); }
 void ConsumableItem::OnUse() { sub_91D950(reinterpret_cast<uint32_t *>(this)); }
-int32_t ConsumableItem::GetMaxQuantity() const { return sub_8E1A70(g4_ptr32(this)); }
+int32_t ConsumableItem::GetMaxQuantity() const { return sub_8E1A70(this); }
 
 void ConsumableItem::VerifyLayout()
 {

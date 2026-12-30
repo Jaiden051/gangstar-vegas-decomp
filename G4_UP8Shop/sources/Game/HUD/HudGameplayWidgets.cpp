@@ -82,7 +82,7 @@ void ArmorPack::updateFont()
 void ArmorPack::OnProcessTouchRelease(int touchId)
 {
     (void)touchId;
-    sub_822670(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_822670(this);
 }
 
 // ============================================================================
@@ -235,7 +235,7 @@ FollowersHUD::FollowersHUD(GraphicHUD *hud, const char *name)
     : HudElement(hud, name, false, nullptr, false, true)
 {
     sub_801C50(
-        static_cast<int>(reinterpret_cast<uintptr_t>(m_graphicHud)),
+        m_graphicHud,
         static_cast<int>(reinterpret_cast<uintptr_t>(m_name)),
         1u,
         0); // G4_PTR32
@@ -320,7 +320,7 @@ DirectionIndicator::DirectionIndicator(GraphicHUD *hud, const char *name)
     , m_updateTimerMs(0)
 {
     sub_801C50(
-        static_cast<int>(reinterpret_cast<uintptr_t>(m_graphicHud)),
+        m_graphicHud,
         static_cast<int>(reinterpret_cast<uintptr_t>(name)),
         1u,
         0); // G4_PTR32
@@ -403,7 +403,7 @@ void DirectionIndicator::update(int dt)
             it->m_isFree = true;
             sub_5F76C0(&it->m_targetHandle, 0);
             sub_801C50(
-                static_cast<int>(reinterpret_cast<uintptr_t>(m_graphicHud)),
+                m_graphicHud,
                 static_cast<int>(reinterpret_cast<uintptr_t>(it->m_mcName.m_data)),
                 0,
                 0); // G4_PTR32
@@ -477,7 +477,7 @@ void DirectionIndicator::FreeTarget(LevelObject *obj)
                 it->m_isFree = true;
                 sub_5F76C0(&it->m_targetHandle, 0);
                 sub_801C50(
-                    static_cast<int>(reinterpret_cast<uintptr_t>(m_graphicHud)),
+                    m_graphicHud,
                     static_cast<int>(reinterpret_cast<uintptr_t>(it->m_mcName.m_data)),
                     0,
                     0); // G4_PTR32

@@ -139,7 +139,7 @@ uint32_t StreamGlfFile::Read(void *buffer, uint32_t size)
 uint32_t StreamGlfFile::Write(const void *buffer, uint32_t size)
 {
     return static_cast<uint32_t>(sub_A46A80(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         const_cast<void *>(buffer),
         size));
 }

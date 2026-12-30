@@ -126,7 +126,7 @@ int32_t NavMeshPathFindingNode::GetNumNeighbors(bool) const { return m_neighborC
 PathFindingNode *NavMeshPathFindingNode::GetNeighbor(int32_t idx, bool) const
 {
     return reinterpret_cast<PathFindingNode *>(
-        static_cast<uintptr_t>(sub_6DDDF0(g4_ptr32(this), idx))); // G4_PTR32
+        static_cast<uintptr_t>(sub_6DDDF0(this, idx))); // G4_PTR32
 }
 
 double NavMeshPathFindingNode::GetCostToNeighbor(Character *ch, int32_t idx, int32_t flags)
@@ -136,7 +136,7 @@ double NavMeshPathFindingNode::GetCostToNeighbor(Character *ch, int32_t idx, int
 
 double NavMeshPathFindingNode::GetCostToGoal() const
 {
-    return static_cast<double>(sub_6DDC80(g4_ptr32(this)));
+    return static_cast<double>(sub_6DDC80(this));
 }
 
 int32_t NavMeshPathFindingNode::GetFlags() const { return static_cast<int32_t>(m_flags22 & 0x7FFFu); }
@@ -173,7 +173,7 @@ void NavMeshPathFindingNode::SetFlags(int32_t flags)
 
 void NavMeshPathFindingNode::AddNeighbor(uint16_t neighborId)
 {
-    sub_6D5120(g4_ptr32(this), static_cast<int16_t>(neighborId));
+    sub_6D5120(this, static_cast<int16_t>(neighborId));
 }
 
 int32_t NavMeshPathFindingNode::GetNeighborId(int32_t idx, bool) const
@@ -349,7 +349,7 @@ void WaypointPathFindingEdge::GetNeighbors(G4VectorRaw &outNeighbors, bool) cons
 
 void WaypointPathFindingEdge::SortNeighbors()
 {
-    sub_7078D0(g4_ptr32(this));
+    sub_7078D0(this);
 }
 
 void WaypointPathFindingEdge::VerifyLayout()
@@ -464,7 +464,7 @@ NavMeshPathFinding::~NavMeshPathFinding()
         opDelete(static_cast<uint32_t *>(m_navOwnedPtr94));
 }
 
-void NavMeshPathFinding::Update(int32_t dt) { sub_6D60C0(g4_ptr32(this), dt); }
+void NavMeshPathFinding::Update(int32_t dt) { sub_6D60C0(this, dt); }
 void NavMeshPathFinding::ConstructGraph() { sub_6FCD50(reinterpret_cast<int *>(this)); }
 
 void NavMeshPathFinding::VerifyLayout()

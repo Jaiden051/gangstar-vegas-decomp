@@ -449,7 +449,7 @@ void LevelObject::disable()
         G4_VCALL<void>(secNode, 132);
     }
     G4_VCALL<void>(objMgr, 8, this);
-    sub_5B4460(static_cast<int>(reinterpret_cast<uintptr_t>(objMgr)),
+    sub_5B4460(objMgr,
                static_cast<int>(reinterpret_cast<uintptr_t>(this)), 3); // G4_PTR32
     G4_VCALL<void>(this, 264, m_type);
 }

@@ -139,7 +139,7 @@ template class glf::Singleton<TU14Manager>;
 
 // D1: 0x96c350 (non-circular; do NOT bridge sub_96C350 back!)
 CharacterMaterialCache::~CharacterMaterialCache() {
-    sub_96C350(g4_ptr32(this));
+    sub_96C350(this);
 }
 
 // ============================================================================
@@ -151,7 +151,7 @@ IProjectileCallback::IProjectileCallback() = default;
 IWeaponryCallback::IWeaponryCallback() = default;
 
 void VehicleCollisionDamageFunctor::Apply(int d) {
-    sub_61ED30(g4_ptr32(this), d);
+    sub_61ED30(this, d);
 }
 
 void VehicleCollisionImpulseFunctor::Apply(int d) {
@@ -193,7 +193,7 @@ void CharacterInteractionFunctor::Call() {
 IStreamWriteFunctor::IStreamWriteFunctor() = default;
 
 int32_t StreamWriteFunctor::Write(const void *p, size_t n) {
-    return sub_BC1960(g4_ptr32(this), g4_ptr32(p), static_cast<int>(n));
+    return sub_BC1960(this, g4_ptr32(p), static_cast<int>(n));
 }
 
 IExtraDataReadFunctor::IExtraDataReadFunctor() = default;

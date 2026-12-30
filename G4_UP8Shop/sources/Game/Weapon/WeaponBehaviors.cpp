@@ -93,7 +93,7 @@ uint32_t *WeaponShootBehaviorDefault::vslot4_update()
 
 uint32_t *WeaponShootBehaviorDefault::vslot5_stop()
 {
-    return sub_625130(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_625130(this);
 }
 
 int32_t WeaponShootBehaviorDefault::vslot6_canShoot()
@@ -122,7 +122,7 @@ int32_t WeaponShootBehaviorDefault::vslot9_getState()
 
 int32_t WeaponShootBehaviorDefault::vslot10_getSubState()
 {
-    return sub_61ED40(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_61ED40(this);
 }
 
 void WeaponShootBehaviorDefault::vslot11_setAnimState(int32_t state, char force)
@@ -132,7 +132,7 @@ void WeaponShootBehaviorDefault::vslot11_setAnimState(int32_t state, char force)
 
 bool WeaponShootBehaviorDefault::vslot12_isAnimState(int32_t state)
 {
-    return sub_61ED50(static_cast<int>(reinterpret_cast<uintptr_t>(this)), state); // G4_PTR32
+    return sub_61ED50(this, state);
 }
 
 // Binary VA: 0x5e67d0 (nop)
@@ -363,7 +363,7 @@ uint32_t *WeaponShootBehaviorProjectile::vslot4_update()
 uint32_t *WeaponShootBehaviorProjectile::vslot5_stop()
 {
     return reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(
-        sub_6254C0(static_cast<int>(reinterpret_cast<uintptr_t>(this))))); // G4_PTR32
+        sub_6254C0(this))); // G4_PTR32
 }
 
 int32_t WeaponShootBehaviorProjectile::vslot6_canShoot()
@@ -380,12 +380,12 @@ G4Vec3f WeaponShootBehaviorProjectile::vslot8_getMuzzleDir()
 
 int32_t WeaponShootBehaviorProjectile::vslot9_getState()
 {
-    return sub_61FB50(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_61FB50(this);
 }
 
 int32_t WeaponShootBehaviorProjectile::vslot10_getSubState()
 {
-    return sub_61EE40(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_61EE40(this);
 }
 
 int32_t WeaponShootBehaviorProjectile::vslot13_onReload()
@@ -444,24 +444,24 @@ WeaponShootBehaviorFlag8::~WeaponShootBehaviorFlag8()
 uint32_t *WeaponShootBehaviorFlag8::vslot3_fire()
 {
     return reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(
-        sub_61EE50(static_cast<int>(reinterpret_cast<uintptr_t>(this))))); // G4_PTR32
+        sub_61EE50(this))); // G4_PTR32
 }
 
 G4Vec3f WeaponShootBehaviorFlag8::vslot7_getMuzzlePos()
 {
     G4Vec3f out{};
-    sub_61EEA0(&out.x, static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_61EEA0(&out.x, this);
     return out;
 }
 
 int32_t WeaponShootBehaviorFlag8::vslot9_getState()
 {
-    return sub_61EE90(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_61EE90(this);
 }
 
 int32_t WeaponShootBehaviorFlag8::vslot16_getExtraCount()
 {
-    return sub_6533A0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_6533A0(this);
 }
 
 int32_t WeaponShootBehaviorFlag8::vslot17_updateExtra(int32_t arg)
@@ -544,24 +544,24 @@ WeaponShootBehaviorFlag4::~WeaponShootBehaviorFlag4()
 uint32_t *WeaponShootBehaviorFlag4::vslot3_fire()
 {
     return reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(
-        sub_61F080(static_cast<int>(reinterpret_cast<uintptr_t>(this))))); // G4_PTR32
+        sub_61F080(this))); // G4_PTR32
 }
 
 G4Vec3f WeaponShootBehaviorFlag4::vslot7_getMuzzlePos()
 {
     G4Vec3f out{};
-    sub_61F010(&out.x, static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_61F010(&out.x, this);
     return out;
 }
 
 int32_t WeaponShootBehaviorFlag4::vslot9_getState()
 {
-    return sub_61EFD0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_61EFD0(this);
 }
 
 int32_t WeaponShootBehaviorFlag4::vslot16_getExtraCount()
 {
-    return sub_6533F0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_6533F0(this);
 }
 
 int32_t WeaponShootBehaviorFlag4::vslot17_updateExtra(int32_t arg)
@@ -575,7 +575,7 @@ int32_t WeaponShootBehaviorFlag4::vslot17_updateExtra(int32_t arg)
 double WeaponShootBehaviorFlag4::vslot18_getExtraTime()
 {
     return static_cast<double>(
-        sub_6533C0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); // G4_PTR32
+        sub_6533C0(this));
 }
 
 // ============================================================================
@@ -646,7 +646,7 @@ int32_t WeaponAimBehaviorFlag4::vslot3_update(int32_t arg)
 
 uint32_t WeaponAimBehaviorFlag4::vslot4_aim(int32_t arg)
 {
-    return sub_5A8D60(static_cast<int>(reinterpret_cast<uintptr_t>(this)), arg); // G4_PTR32
+    return sub_5A8D60(this, arg);
 }
 
 int32_t WeaponAimBehaviorFlag4::vslot5_isReady()
@@ -721,12 +721,12 @@ int32_t WeaponAimBehaviorFlag8::vslot2_init()
 
 int32_t WeaponAimBehaviorFlag8::vslot3_update(int32_t arg)
 {
-    return sub_61EF10(static_cast<int>(reinterpret_cast<uintptr_t>(this)), arg); // G4_PTR32
+    return sub_61EF10(this, arg);
 }
 
 uint32_t WeaponAimBehaviorFlag8::vslot4_aim(int32_t arg)
 {
-    return sub_61EF30(static_cast<int>(reinterpret_cast<uintptr_t>(this)), arg); // G4_PTR32
+    return sub_61EF30(this, arg);
 }
 
 int32_t WeaponAimBehaviorFlag8::vslot5_isReady()
@@ -908,7 +908,7 @@ int32_t WeaponAimBehaviorType9::vslot3_update(int32_t arg)
 
 int32_t WeaponAimBehaviorType9::vslot5_isReady()
 {
-    return sub_61FC50(static_cast<int>(reinterpret_cast<uintptr_t>(this))) ? 1 : 0; // G4_PTR32
+    return sub_61FC50(this) ? 1 : 0;
 }
 
 int32_t WeaponAimBehaviorType9::vslot6_applyAim(int32_t a2, void *a3, void *a4, void *a5)

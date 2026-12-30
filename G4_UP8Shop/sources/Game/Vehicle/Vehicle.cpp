@@ -119,7 +119,7 @@ static void DestroyVehicleOwnFields(Vehicle *self)
     if (v11 != nullptr)
     {
         int *mgr = sub_5F28E0();
-        sub_AB15B0(static_cast<int>(reinterpret_cast<uintptr_t>(mgr)), static_cast<int>(reinterpret_cast<uintptr_t>(v11))); // G4_PTR32
+        sub_AB15B0(mgr, static_cast<int>(reinterpret_cast<uintptr_t>(v11))); // G4_PTR32
         if (arg0[372] != 0)
             G4_VCALL<void>(arg0[372], 4);
         arg0[372] = 0;
@@ -129,7 +129,7 @@ static void DestroyVehicleOwnFields(Vehicle *self)
     if (v14 != nullptr)
     {
         int *mgr = sub_5F28E0();
-        sub_AB15B0(static_cast<int>(reinterpret_cast<uintptr_t>(mgr)), static_cast<int>(reinterpret_cast<uintptr_t>(v14))); // G4_PTR32
+        sub_AB15B0(mgr, static_cast<int>(reinterpret_cast<uintptr_t>(v14))); // G4_PTR32
         if (arg0[399] != 0)
             G4_VCALL<void>(arg0[399], 4);
         arg0[399] = 0;
@@ -170,9 +170,9 @@ static void DestroyVehicleOwnFields(Vehicle *self)
     }
 
     uint32_t *a1Timer = arg0 + 168;
-    if ((static_cast<uint32_t>(sub_520300(static_cast<int>(reinterpret_cast<uintptr_t>(a1Timer)))) & 0xFFu) != 0 && arg0[170] != 0) // G4_PTR32
+    if ((static_cast<uint32_t>(sub_520300(a1Timer)) & 0xFFu) != 0 && arg0[170] != 0)
     {
-        int v23 = sub_520290(static_cast<int>(reinterpret_cast<uintptr_t>(a1Timer))); // G4_PTR32
+        int v23 = sub_520290(a1Timer);
         G4_VCALL<void>(v23, 132);
         sub_520250(static_cast<int>(reinterpret_cast<uintptr_t>(a1Timer))); // G4_PTR32
     }

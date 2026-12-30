@@ -362,7 +362,7 @@ void FPSCamera::init(LevelObject *target, int /*dir*/, bool /*snap*/)
     {
         uint32_t *targetWords = reinterpret_cast<uint32_t *>(m_target.ptr);
         int *node = reinterpret_cast<int *>(
-            static_cast<uintptr_t>(sub_520290(static_cast<int>(reinterpret_cast<uintptr_t>(targetWords + 136))))); // G4_PTR32
+            static_cast<uintptr_t>(sub_520290(targetWords + 136))); // G4_PTR32
         G4Vec3f eyePos = { 0.0f, 0.0f, 0.0f };
         sub_5EBF20(&eyePos.x, node);
 

@@ -314,7 +314,7 @@ void sub_BDED60(int *a1)
 // Function: sub_BDEDA0  (binary VA: 0xbdeda0)
 // Original: sub_BDEDA0
 // ----------------------------------------------------------------------------
-int sub_BDEDA0(int a1)
+int sub_BDEDA0(const void *a1)
 {
   return *(uint32_t *)a1;
 }

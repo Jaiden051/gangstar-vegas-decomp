@@ -241,7 +241,7 @@ void Player::setVehicle(Vehicle *veh)
 Vehicle *Player::getVehicle() const
 {
     return reinterpret_cast<Vehicle *>(
-        static_cast<uintptr_t>(sub_8E1350(static_cast<int>(reinterpret_cast<uintptr_t>(this))))); // G4_PTR32
+        static_cast<uintptr_t>(sub_8E1350(this))); // G4_PTR32
 }
 
 // [116] Binary VA: 0x8e77b0
@@ -331,7 +331,7 @@ void Player::SetParachuteTransparency(bool enable, float a)
 // [141] Binary VA: 0x8e1c00
 bool Player::hasGun() const
 {
-    return sub_8E1C00(static_cast<int>(reinterpret_cast<uintptr_t>(this))) != 0; // G4_PTR32
+    return sub_8E1C00(this) != 0;
 }
 
 // [142] Binary VA: 0x8e7420
@@ -543,7 +543,7 @@ void Player::PlayFootstep(G4CowStringSlot &label)
 // [185] Binary VA: 0x95ec50
 bool Player::HasUnlimitedParachutes() const
 {
-    return sub_95EC50(static_cast<int>(reinterpret_cast<uintptr_t>(this))) != 0; // G4_PTR32
+    return sub_95EC50(this) != 0;
 }
 
 // [186] Binary VA: 0x95ec30
@@ -561,7 +561,7 @@ void Player::toggleInCover()
 // [188] Binary VA: 0x8db890
 bool Player::inCoverRange() const
 {
-    return sub_8DB890(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_8DB890(this);
 }
 
 // [189] Binary VA: 0x95ec60

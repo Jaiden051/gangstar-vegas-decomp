@@ -245,7 +245,7 @@ void GameObject::hide(bool /*flag*/)
     }
     G4_VCALL<void>(this, 40, 2, 0);
     G4_VCALL<void>(m_ownerList, 12, this);
-    sub_5B4460(static_cast<int>(reinterpret_cast<uintptr_t>(m_objManager)),
+    sub_5B4460(m_objManager,
                static_cast<int>(reinterpret_cast<uintptr_t>(this)), 1); // G4_PTR32
 }
 
@@ -259,7 +259,7 @@ void GameObject::show(bool /*flag*/)
     }
     G4_VCALL<void>(this, 40, 2, 1);
     G4_VCALL<void>(m_ownerList, 12, this);
-    sub_5B4460(static_cast<int>(reinterpret_cast<uintptr_t>(m_objManager)),
+    sub_5B4460(m_objManager,
                static_cast<int>(reinterpret_cast<uintptr_t>(this)), 0); // G4_PTR32
 }
 
@@ -290,7 +290,7 @@ void GameObject::resetCollisions()
 // [52] Binary VA: 0x8dd160
 bool GameObject::isDead() const
 {
-    return sub_BDEDA0(static_cast<int>(reinterpret_cast<uintptr_t>(&m_maxHealthSecure))) == 0; // G4_PTR32
+    return sub_BDEDA0(&m_maxHealthSecure) == 0;
 }
 
 // [58] Binary VA: 0x8db670

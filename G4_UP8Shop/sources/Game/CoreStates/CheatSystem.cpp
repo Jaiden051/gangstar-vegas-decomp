@@ -125,7 +125,7 @@ int32_t CheatCommand::GetListCapacity() const {
 }
 
 void CheatCommand::OnItemSelected(int32_t idx) {
-    sub_B66330(g4_ptr32(this), idx);
+    sub_B66330(this, idx);
 }
 
 void CheatCommand::DoLoadItemsName() {
@@ -150,7 +150,7 @@ int32_t CheatDebugSwitch::GetListCapacity() const {
 }
 
 void CheatDebugSwitch::OnItemSelected(int32_t idx) {
-    sub_BA4360(g4_ptr32(this), idx);
+    sub_BA4360(this, idx);
 }
 
 void CheatDebugSwitch::DoLoadItemsName() {
@@ -174,7 +174,7 @@ int32_t CheatGrapher::GetListCapacity() const {
 }
 
 void CheatGrapher::OnItemSelected(int32_t idx) {
-    sub_B925C0(g4_ptr32(this), idx);
+    sub_B925C0(this, idx);
 }
 
 void CheatGrapher::DoLoadItemsName() {
@@ -253,7 +253,7 @@ int32_t CheatStat::GetListCapacity() const {
 }
 
 void CheatStat::OnItemSelected(int32_t idx) {
-    sub_B6ED20(g4_ptr32(this), static_cast<unsigned int>(idx));
+    sub_B6ED20(this, static_cast<unsigned int>(idx));
 }
 
 void CheatStat::DoLoadItemsName() {
@@ -277,11 +277,11 @@ int32_t CheatTrace::GetListCapacity() const {
 }
 
 void CheatTrace::OnItemSelected(int32_t idx) {
-    sub_B6F7D0(g4_ptr32(this), idx);
+    sub_B6F7D0(this, idx);
 }
 
 int32_t CheatTrace::GetSubItemValue(const char *s, int32_t i) {
-    return sub_B6F280(g4_ptr32(this), const_cast<char *>(s), i);
+    return sub_B6F280(this, const_cast<char *>(s), i);
 }
 
 void CheatTrace::DoLoadItemsName() {

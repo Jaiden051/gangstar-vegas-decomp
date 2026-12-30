@@ -187,14 +187,14 @@ void GSBlockingTutorial::VerifyLayout()
 GSBlockingTutorial::GSBlockingTutorial()
 {
     int *soundMgr = sub_5F28E0();
-    sub_AB0860(static_cast<int>(reinterpret_cast<uintptr_t>(soundMgr)), 4, "sfx", 0.0); // G4_PTR32
+    sub_AB0860(soundMgr, 4, "sfx", 0.0);
 }
 
 // Binary VA: 0x637da0 (D1) / 0x6388e0 (D0)
 GSBlockingTutorial::~GSBlockingTutorial()
 {
     int *soundMgr = sub_5F28E0();
-    sub_AB0860(static_cast<int>(reinterpret_cast<uintptr_t>(soundMgr)), 8, "sfx", 0.0); // G4_PTR32
+    sub_AB0860(soundMgr, 8, "sfx", 0.0);
 }
 
 // Binary VA: 0x653260
@@ -238,14 +238,14 @@ void GSBlockingReviewPopup::VerifyLayout()
 GSBlockingReviewPopup::GSBlockingReviewPopup()
 {
     int *soundMgr = sub_5F28E0();
-    sub_AB0860(static_cast<int>(reinterpret_cast<uintptr_t>(soundMgr)), 4, "sfx", 0.0); // G4_PTR32
+    sub_AB0860(soundMgr, 4, "sfx", 0.0);
 }
 
 // Binary VA: 0x637cf0 (D1) / 0x638950 (D0)
 GSBlockingReviewPopup::~GSBlockingReviewPopup()
 {
     int *soundMgr = sub_5F28E0();
-    sub_AB0860(static_cast<int>(reinterpret_cast<uintptr_t>(soundMgr)), 8, "sfx", 0.0); // G4_PTR32
+    sub_AB0860(soundMgr, 8, "sfx", 0.0);
 }
 
 // Binary VA: 0x653280
@@ -369,7 +369,7 @@ GSFailure::GSFailure()
         G4_VCALL<void>(v3, 420);
     }
     int *soundMgr = sub_5F28E0();
-    sub_AB0860(static_cast<int>(reinterpret_cast<uintptr_t>(soundMgr)), 4, "sfx", 0.0); // G4_PTR32
+    sub_AB0860(soundMgr, 4, "sfx", 0.0);
     byte_20D1866 = 1;
 }
 
@@ -394,7 +394,7 @@ GSFailure::~GSFailure()
         : 0;
     sub_793820(v4, 0);
     int *soundMgr = sub_5F28E0();
-    sub_AB0860(static_cast<int>(reinterpret_cast<uintptr_t>(soundMgr)), 8, "sfx", 0.0); // G4_PTR32
+    sub_AB0860(soundMgr, 8, "sfx", 0.0);
     byte_20D1866 = 0;
 }
 
@@ -506,13 +506,13 @@ const void *GSMissionIntro::GetRttiStatic()
 // Binary VA: 0x637ef0
 void GSMissionIntro::ctor(const StateMachine *)
 {
-    sub_637EF0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_637EF0(this);
 }
 
 // Binary VA: 0x637bf0
 void GSMissionIntro::dtor(const StateMachine *)
 {
-    sub_637BF0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_637BF0(this);
 }
 
 // Binary VA: 0x61ec20
@@ -650,7 +650,7 @@ void GSSpaceCheckAtStartup::ctor(const StateMachine *)
 // Binary VA: 0x637a30
 void GSSpaceCheckAtStartup::dtor(const StateMachine *)
 {
-    sub_637A30(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_637A30(this);
 }
 
 // Binary VA: 0x62ea90

@@ -92,7 +92,7 @@ void BaseObject::enable()
     G4_VCALL<void>(node, 76, 1);
 
     void *worldMgr = GetWorldManagerSingleton();
-    int rootContainer = sub_5B9810(static_cast<int>(reinterpret_cast<uintptr_t>(worldMgr))); // G4_PTR32
+    int rootContainer = sub_5B9810(worldMgr);
     uint32_t *nodePtr = G4_VCALL<uint32_t *>(this, 168);
     uint32_t *nodeRef = nodePtr;
     if (nodePtr != nullptr)
@@ -140,7 +140,7 @@ void BaseObject::initSceneNode()
     G4_VCALL<void>(node, 76, static_cast<uint32_t>(vis));
 
     void *worldMgr = GetWorldManagerSingleton();
-    int rootContainer = sub_5B9810(static_cast<int>(reinterpret_cast<uintptr_t>(worldMgr))); // G4_PTR32
+    int rootContainer = sub_5B9810(worldMgr);
     uint32_t *nodePtr = G4_VCALL<uint32_t *>(this, 168);
     uint32_t *nodeRef = nodePtr;
     if (nodePtr != nullptr)

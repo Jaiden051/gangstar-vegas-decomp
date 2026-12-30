@@ -271,7 +271,7 @@ int32_t HudGamepadController::vslot0_onEventA()
 
 int32_t HudGamepadController::vslot1_onEventB(int32_t arg)
 {
-    return sub_C22BF0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), arg); // G4_PTR32
+    return sub_C22BF0(this, arg);
 }
 
 // Binary VA: 0xc22cf0 (D1) / 0xc22ee0 (D0)
@@ -474,7 +474,7 @@ int32_t HudButtonMappingSniper::vslot2_update(int32_t inputDevice)
 // Binary VA: 0xc23940
 void HudButtonMappingSniper::vslot8_sniperExtra(int32_t a3, float a4, int32_t a5_raw)
 {
-    sub_C23940(static_cast<int>(reinterpret_cast<uintptr_t>(this)), a3, a4, a5_raw); // G4_PTR32
+    sub_C23940(this, a3, a4, a5_raw);
 }
 
 void HudButtonMappingVehicle::VerifyLayout()

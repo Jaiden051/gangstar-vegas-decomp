@@ -78,7 +78,7 @@ AndroidAssetReadFile::~AndroidAssetReadFile() {
 }
 
 int32_t AndroidAssetReadFile::read(void *buffer, uint32_t sizeToRead) {
-    return static_cast<int32_t>(sub_8AF1C0(g4_ptr32(this), g4_ptr32(buffer), static_cast<int>(sizeToRead)));
+    return static_cast<int32_t>(sub_8AF1C0(this, g4_ptr32(buffer), static_cast<int>(sizeToRead)));
 }
 
 bool AndroidAssetReadFile::v_readAsync(void *buffer, uint32_t sizeToRead, AsyncReadCallback cb, void *ud) {
@@ -99,7 +99,7 @@ bool AndroidAssetReadFile::v_readAsync(void *buffer, uint32_t sizeToRead, long p
 }
 
 bool AndroidAssetReadFile::seek(long finalPos, bool relativeMovement) {
-    return sub_8AF770(g4_ptr32(this), static_cast<int>(finalPos), static_cast<char>(relativeMovement));
+    return sub_8AF770(this, static_cast<int>(finalPos), static_cast<char>(relativeMovement));
 }
 
 G4GlitchIntrusivePtrSret AndroidAssetReadFile::clone(bool keepPos) const {
@@ -114,11 +114,11 @@ long AndroidAssetReadFile::getSize() const {
 }
 
 long AndroidAssetReadFile::getPos() const {
-    return static_cast<long>(sub_8AF100(g4_ptr32(this)));
+    return static_cast<long>(sub_8AF100(this));
 }
 
 const char *AndroidAssetReadFile::getFileName() const {
-    return reinterpret_cast<const char *>(static_cast<uintptr_t>(sub_8AD580(g4_ptr32(this))));
+    return reinterpret_cast<const char *>(static_cast<uintptr_t>(sub_8AD580(this)));
 }
 
 void AndroidAssetReadFile::setFileName(const char *name) {
@@ -126,7 +126,7 @@ void AndroidAssetReadFile::setFileName(const char *name) {
 }
 
 const char *AndroidAssetReadFile::getFullPath() const {
-    return reinterpret_cast<const char *>(static_cast<uintptr_t>(sub_8AD5A0(g4_ptr32(this))));
+    return reinterpret_cast<const char *>(static_cast<uintptr_t>(sub_8AD5A0(this)));
 }
 
 void *AndroidAssetReadFile::getBuffer(long *outPos) {
@@ -147,19 +147,19 @@ bool AndroidAssetReadFile::v_openAsset(const char *path) {
 }
 
 int32_t AndroidAssetReadFile::v_closeAsset() {
-    return static_cast<int32_t>(sub_85C7C0(g4_ptr32(this)));
+    return static_cast<int32_t>(sub_85C7C0(this));
 }
 
 int32_t AndroidAssetReadFile::v_seekRelative(int32_t offset) {
-    return static_cast<int32_t>(sub_8AF180(g4_ptr32(this), static_cast<int>(offset)));
+    return static_cast<int32_t>(sub_8AF180(this, static_cast<int>(offset)));
 }
 
 int32_t AndroidAssetReadFile::v_getRemainingLength() {
-    return static_cast<int32_t>(sub_8AF150(g4_ptr32(this)));
+    return static_cast<int32_t>(sub_8AF150(this));
 }
 
 int32_t AndroidAssetReadFile::v_getLength() {
-    return static_cast<int32_t>(sub_8AF0D0(g4_ptr32(this)));
+    return static_cast<int32_t>(sub_8AF0D0(this));
 }
 
 // ============================================================================
@@ -195,7 +195,7 @@ int32_t CCustomFileSystem::v_slot30() {
 void CCustomFileSystem::v_listDirectory(const char *dir, void *outVec) {
     // sub_88D730 ignores its first parameter (a1); pass low 16 bits of this safely.
     sub_88D730(static_cast<int16_t>(reinterpret_cast<uintptr_t>(this)),
-               const_cast<char *>(dir), g4_ptr32(outVec));
+               const_cast<char *>(dir), outVec);
 }
 
 // ============================================================================
@@ -210,7 +210,7 @@ CustomTexturePolicySelector::~CustomTexturePolicySelector() = default; // D1 0x8
 
 void *CustomTexturePolicySelector::v_selectPolicy(const void *texPtr) {
     (void)texPtr;
-    return reinterpret_cast<void *>(static_cast<uintptr_t>(sub_85BB80(g4_ptr32(this))));
+    return reinterpret_cast<void *>(static_cast<uintptr_t>(sub_85BB80(this)));
 }
 
 // ============================================================================

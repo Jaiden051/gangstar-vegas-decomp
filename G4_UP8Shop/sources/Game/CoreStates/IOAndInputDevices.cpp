@@ -362,7 +362,7 @@ int32_t TouchScreenBase::onTouchDown(int32_t *pos, int32_t touchId)
 // [8] Binary VA: 0x5a80f0
 int32_t TouchScreenBase::onTouchMove(uint32_t *pos, int32_t touchId)
 {
-    return sub_5A80F0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), pos, touchId); // G4_PTR32
+    return sub_5A80F0(this, pos, touchId);
 }
 
 // [9] Binary VA: 0x5ad160
@@ -380,39 +380,39 @@ int32_t TouchScreenBase::onTouchUp(int32_t pos, int32_t touchId)
 // [11] Binary VA: 0x5a84a0
 bool TouchScreenBase::isTouchInRect(float *rect) const
 {
-    return sub_5A84A0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), rect) != 0; // G4_PTR32
+    return sub_5A84A0(this, rect) != 0;
 }
 
 // [12] Binary VA: 0x5ab3f0
 int32_t TouchScreenBase::getTouchDownInRect(float *rect) const
 {
-    return sub_5AB3F0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), rect); // G4_PTR32
+    return sub_5AB3F0(this, rect);
 }
 
 // [13] Binary VA: 0x5ab370
 int32_t TouchScreenBase::getTouchInRect(float *rect) const
 {
-    return sub_5AB370(static_cast<int>(reinterpret_cast<uintptr_t>(this)), rect); // G4_PTR32
+    return sub_5AB370(this, rect);
 }
 
 // [14] Binary VA: 0x5a81c0
 const void *TouchScreenBase::getTouchPosition(int32_t touchId) const
 {
     return reinterpret_cast<const void *>(static_cast<uintptr_t>(
-        sub_5A81C0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), touchId))); // G4_PTR32
+        sub_5A81C0(this, touchId)));
 }
 
 // [15] Binary VA: 0x5a81e0
 const void *TouchScreenBase::getTouchDownPosition(int32_t touchId) const
 {
     return reinterpret_cast<const void *>(static_cast<uintptr_t>(
-        sub_5A81E0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), touchId))); // G4_PTR32
+        sub_5A81E0(this, touchId)));
 }
 
 // [16] Binary VA: 0x5a8c90
 int32_t TouchScreenBase::getTouchCount(int32_t touchId) const
 {
-    return sub_5A8C90(static_cast<int>(reinterpret_cast<uintptr_t>(this)), touchId); // G4_PTR32
+    return sub_5A8C90(this, touchId);
 }
 
 // [17] Binary VA: 0x5a8200 (sret via G4TouchPointSret non-trivial copy ctor)
@@ -421,7 +421,7 @@ G4TouchPointSret TouchScreenBase::getTouchDisplacement(long touchId) const
     G4TouchPointSret out;
     sub_5A8200(
         reinterpret_cast<uint16_t *>(&out),
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         static_cast<int>(touchId));
     return out;
 }
@@ -429,7 +429,7 @@ G4TouchPointSret TouchScreenBase::getTouchDisplacement(long touchId) const
 // [18] Binary VA: 0x5a8cb0
 int32_t TouchScreenBase::getTouchDirection(int32_t touchId) const
 {
-    return sub_5A8CB0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), touchId); // G4_PTR32
+    return sub_5A8CB0(this, touchId);
 }
 
 // [19] Binary VA: 0x5c8360 (sret via G4ListRaw NRVO)

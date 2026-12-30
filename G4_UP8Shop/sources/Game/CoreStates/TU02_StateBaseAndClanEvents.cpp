@@ -14074,8 +14074,9 @@ uint32_t * sub_5654B0(int a1, int a2, int a3, int a4)
 // Function: sub_565620  (binary VA: 0x565620)
 // Original: sub_565620
 // ----------------------------------------------------------------------------
-uint8_t * sub_565620(int a1)
+uint8_t * sub_565620(void *a1_raw)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   uint8_t *result;
 
   *(uint8_t *)(a1 + 249) = 0;

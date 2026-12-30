@@ -40569,8 +40569,9 @@ uint32_t * sub_7744F0(uint32_t *a1, int a2)
 // Function: sub_774520  (binary VA: 0x774520)
 // Original: sub_774520
 // ----------------------------------------------------------------------------
-bool sub_774520(int a1, int a2)
+bool sub_774520(const void *a1_raw, int a2)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   float *v2;
 
   v2 = (float *)(*(uint32_t *)(a1 + 4) + a2);
@@ -40585,8 +40586,9 @@ bool sub_774520(int a1, int a2)
 // Function: sub_774560  (binary VA: 0x774560)
 // Original: sub_774560
 // ----------------------------------------------------------------------------
-int sub_774560(uint32_t *a1, int a2)
+int sub_774560(uint32_t *a1, void *a2_raw)
 {
+  uint8_t *a2 = static_cast<uint8_t *>(a2_raw);
   int v2;
   int result;
 
@@ -40602,7 +40604,7 @@ int sub_774560(uint32_t *a1, int a2)
 // Function: sub_774590  (binary VA: 0x774590)
 // Original: sub_774590
 // ----------------------------------------------------------------------------
-bool sub_774590(int a1, int a2)
+bool sub_774590(void *a1, void *a2)
 {
   int v2;
 
@@ -40718,8 +40720,9 @@ void g4_std::list_SpawnZone_9ec2b7::Destroy(std::list<SpawnZone *> *self)
 // Function: sub_774790  (binary VA: 0x774790)
 // Original: sub_774790
 // ----------------------------------------------------------------------------
-int sub_774790(int a1, int a2, int a3)
+int sub_774790(int a1, const void *a2_raw, int a3)
 {
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   int v3;
   typedef uint8_t _g4_t_v5[8];
   typedef uint8_t _g4_t_v6[4];
@@ -40762,7 +40765,7 @@ void sub_774870(glf::Task::Self *a1)
 // Function: sub_7748A0  (binary VA: 0x7748a0)
 // Original: sub_7748A0
 // ----------------------------------------------------------------------------
-int sub_7748A0(int a1, int a2, uint32_t *a3)
+int sub_7748A0(int a1, void *a2, uint32_t *a3)
 {
   int result;
 
@@ -40776,7 +40779,7 @@ int sub_7748A0(int a1, int a2, uint32_t *a3)
 // Function: sub_7748E0  (binary VA: 0x7748e0)
 // Original: sub_7748E0
 // ----------------------------------------------------------------------------
-int sub_7748E0(int a1, int a2, uint32_t *a3)
+int sub_7748E0(int a1, void *a2, uint32_t *a3)
 {
   int result;
 
@@ -40790,7 +40793,7 @@ int sub_7748E0(int a1, int a2, uint32_t *a3)
 // Function: sub_774920  (binary VA: 0x774920)
 // Original: sub_774920
 // ----------------------------------------------------------------------------
-int sub_774920(int a1, int a2, uint32_t *a3)
+int sub_774920(int a1, void *a2, uint32_t *a3)
 {
   int result;
 
@@ -41348,8 +41351,9 @@ int sub_775D10(volatile int32_t **a1)
 // Function: sub_775D50  (binary VA: 0x775d50)
 // Original: sub_775D50
 // ----------------------------------------------------------------------------
-int sub_775D50(int a1, int a2, char *a3)
+int sub_775D50(const void *a1_raw, int a2, char *a3)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   uint32_t *v3;
   typedef int _g4_t_v5;
   typedef uint32_t _g4_t_v6[2];
@@ -41408,8 +41412,9 @@ int sub_775D50(int a1, int a2, char *a3)
 // Function: sub_775E90  (binary VA: 0x775e90)
 // Original: sub_775E90
 // ----------------------------------------------------------------------------
-int sub_775E90(int a1, int a2, char *a3)
+int sub_775E90(const void *a1_raw, int a2, char *a3)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   uint32_t *v3;
   typedef int _g4_t_v5;
   typedef uint32_t _g4_t_v6[2];
@@ -41467,8 +41472,9 @@ int sub_775E90(int a1, int a2, char *a3)
 // Function: sub_775FD0  (binary VA: 0x775fd0)
 // Original: sub_775FD0
 // ----------------------------------------------------------------------------
-int sub_775FD0(int a1, int a2, int a3)
+int sub_775FD0(int a1, const void *a2_raw, int a3)
 {
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   int v1 = *(uint32_t *)(a2 + 4) + a3;
   (void)v1;
   typedef uint32_t _g4_t_v2[2];
@@ -41520,8 +41526,9 @@ int sub_775FD0(int a1, int a2, int a3)
 // Function: sub_7760F0  (binary VA: 0x7760f0)
 // Original: sub_7760F0
 // ----------------------------------------------------------------------------
-int sub_7760F0(int a1, int a2, int a3)
+int sub_7760F0(int a1, const void *a2_raw, int a3)
 {
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   int v3;
   typedef uint32_t _g4_t_v5[2];
   typedef int (**_g4_t_v6)(int);
@@ -44675,8 +44682,9 @@ uint32_t * sub_779D10(int a1)
 // Function: sub_779DC0  (binary VA: 0x779dc0)
 // Original: sub_779DC0
 // ----------------------------------------------------------------------------
-std::vector<std::string, GameAllocator<std::string>> * sub_779DC0(int a1, int a2)
+std::vector<std::string, GameAllocator<std::string>> * sub_779DC0(const void *a1_raw, int a2)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   return g4_std::vector_string_GameAllocator_str_742bc0::opAssign(
            (std::vector<std::string, GameAllocator<std::string>> *)(*(uint32_t *)(a1 + 4) + a2),
            (const std::vector<std::string, GameAllocator<std::string>> *)(a1 + 12));
@@ -44686,8 +44694,9 @@ std::vector<std::string, GameAllocator<std::string>> * sub_779DC0(int a1, int a2
 // Function: sub_779DF0  (binary VA: 0x779df0)
 // Original: sub_779DF0
 // ----------------------------------------------------------------------------
-int sub_779DF0(int a1, int a2, char *a3)
+int sub_779DF0(const void *a1_raw, int a2, char *a3)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   std::vector<std::string, GameAllocator<std::string>> *v3;
   int v4;
   typedef int _g4_t_v6;

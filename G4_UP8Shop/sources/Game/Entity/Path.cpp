@@ -79,7 +79,7 @@ double Path::getSpeed() const
 // [86] Binary VA: 0x927e80
 void Path::SnapToFloor()
 {
-    sub_927E80(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_927E80(this);
 }
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===

@@ -321,7 +321,7 @@ GameObjectInterface *GameObjectManager::Remove(GameObjectInterface *obj)
 {
     return reinterpret_cast<GameObjectInterface *>(static_cast<uintptr_t>(
         sub_5A7DF0(
-            static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+            this,
             static_cast<int>(reinterpret_cast<uintptr_t>(obj)))));
 }
 
@@ -330,7 +330,7 @@ GameObjectInterface *GameObjectManager::RemoveAndDestroy(GameObjectInterface *ob
 {
     return reinterpret_cast<GameObjectInterface *>(static_cast<uintptr_t>(
         sub_5C1160(
-            static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+            this,
             static_cast<int>(reinterpret_cast<uintptr_t>(obj)))));
 }
 
@@ -689,7 +689,7 @@ PhysicsBody *PhysicsWorld::FindBodyByName(const char *name, const char *filter) 
 {
     return reinterpret_cast<PhysicsBody *>(static_cast<uintptr_t>(
         sub_6582C0(
-            static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+            this,
             const_cast<char *>(name),
             const_cast<char *>(filter))));
 }
@@ -699,7 +699,7 @@ PhysicsBody *PhysicsWorld::FindBodyByNameInGroundList(const char *name, const ch
 {
     return reinterpret_cast<PhysicsBody *>(static_cast<uintptr_t>(
         sub_658190(
-            static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+            this,
             const_cast<char *>(name),
             const_cast<char *>(filter))));
 }
@@ -720,7 +720,7 @@ bool PhysicsWorld::SetPushControl(PhysicsBody *body, float a, float b, int32_t s
 void PhysicsWorld::RemovePushControl(PhysicsBody *body)
 {
     sub_672E60(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         static_cast<int>(reinterpret_cast<uintptr_t>(body)));
 }
 

@@ -249,7 +249,7 @@ PathFindingTweaks::~PathFindingTweaks() {
 }
 
 void PathFindingTweaks::onSetValue(const void * /*nameStr*/) {
-    sub_A86790(g4_ptr32(this));
+    sub_A86790(this);
 }
 
 void PathFindingTweaks::VerifyLayout() {
@@ -478,7 +478,7 @@ GlobalTweaks::~GlobalTweaks() {
 }
 
 void GlobalTweaks::onSetValue(const void *nameStr) {
-    sub_A89810(g4_ptr32(this), reinterpret_cast<const void **>(const_cast<void *>(nameStr)));
+    sub_A89810(this, reinterpret_cast<const void **>(const_cast<void *>(nameStr)));
 }
 
 void GlobalTweaks::VerifyLayout() {

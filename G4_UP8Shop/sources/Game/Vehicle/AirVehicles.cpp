@@ -147,7 +147,7 @@ void Helicopter::stopDriving()
 
 bool Helicopter::isOnGround() const
 {
-    return sub_95F1C0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_95F1C0(this);
 }
 
 void Helicopter::CreateBody()
@@ -211,7 +211,7 @@ bool Helicopter::isStopped() const
 
 double Helicopter::getMaxSpeed() const
 {
-    return static_cast<double>(sub_95F180(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); // G4_PTR32
+    return static_cast<double>(sub_95F180(this));
 }
 
 int32_t Helicopter::getElevation()
@@ -226,7 +226,7 @@ void Helicopter::UpdateVFX(bool flag)
 
 double Helicopter::GroundCollideRayLength()
 {
-    return static_cast<double>(sub_95F1B0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); // G4_PTR32
+    return static_cast<double>(sub_95F1B0(this));
 }
 
 void Helicopter::setMaxSpeed(const float &speed)
@@ -270,7 +270,7 @@ void Helicopter::vslot211_v182_added(int32_t dt)
 
 bool Helicopter::vslot212_v182_added() const
 {
-    return sub_8DBDE0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_8DBDE0(this);
 }
 
 void Helicopter::VerifyLayout()
@@ -344,7 +344,7 @@ void Jetpack::dropSceneNode()
 
 bool Jetpack::canDelete() const
 {
-    return (static_cast<uint32_t>(sub_8DC850(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) & 0xFFu) != 0; // G4_PTR32
+    return (static_cast<uint32_t>(sub_8DC850(this)) & 0xFFu) != 0;
 }
 
 void Jetpack::SetPosition(const G4Vec3f &pos)
@@ -446,7 +446,7 @@ void Jetpack::vslot160_v182_added(bool a2, uint8_t a3, bool a4)
 
 double Jetpack::getMaxSpeed() const
 {
-    return static_cast<double>(sub_95F2E0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); // G4_PTR32
+    return static_cast<double>(sub_95F2E0(this));
 }
 
 void Jetpack::UpdateVFX(bool flag)
@@ -467,7 +467,7 @@ void Jetpack::vslot211_v182_added(int32_t dt)
 bool Jetpack::vslot212_v182_added() const
 {
     // sub_8E66F0 writes LOBYTE(v3) while bit 0x100 of v3 is set -> MUST mask & 0xFFu!
-    return (static_cast<uint32_t>(sub_8E66F0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) & 0xFFu) != 0; // G4_PTR32
+    return (static_cast<uint32_t>(sub_8E66F0(this)) & 0xFFu) != 0;
 }
 
 void Jetpack::VerifyLayout()
@@ -584,7 +584,7 @@ bool Airplane::isOnGround() const
 
 double Airplane::GetWheelWidth() const
 {
-    return static_cast<double>(sub_8DBBD0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); // G4_PTR32
+    return static_cast<double>(sub_8DBBD0(this));
 }
 
 void Airplane::CreateBody()
@@ -633,7 +633,7 @@ double Airplane::ComputeAcceleration(const Path * /*path*/, bool /*flag*/)
 
 double Airplane::getMaxSpeed() const
 {
-    return static_cast<double>(sub_95F100(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); // G4_PTR32
+    return static_cast<double>(sub_95F100(this));
 }
 
 void Airplane::UpdateVFX(bool flag)
@@ -672,7 +672,7 @@ const char *Airplane::GetGlowMeshHintName() const
 
 int32_t Airplane::getPhysicsState() const
 {
-    return sub_8DBB60(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_8DBB60(this);
 }
 
 bool Airplane::ShouldPlayWingTipVFX() const
@@ -682,7 +682,7 @@ bool Airplane::ShouldPlayWingTipVFX() const
 
 int32_t Airplane::GetJetEngineStateId() const
 {
-    return static_cast<int32_t>(sub_8DBB30(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); // G4_PTR32
+    return static_cast<int32_t>(sub_8DBB30(this));
 }
 
 void Airplane::VerifyLayout()
@@ -746,7 +746,7 @@ bool VTOL::isOnGround() const
 
 double VTOL::GetWheelWidth() const
 {
-    return static_cast<double>(sub_85BA60(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); // G4_PTR32
+    return static_cast<double>(sub_85BA60(this));
 }
 
 void VTOL::CreateBody()
@@ -776,7 +776,7 @@ int32_t VTOL::getCameraMode() const
 
 double VTOL::getMaxSpeed() const
 {
-    return static_cast<double>(sub_8AD530(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); // G4_PTR32
+    return static_cast<double>(sub_8AD530(this));
 }
 
 void VTOL::UpdateVFX(bool flag)
@@ -786,22 +786,22 @@ void VTOL::UpdateVFX(bool flag)
 
 double VTOL::GroundCollideRayLength()
 {
-    return static_cast<double>(sub_8AD520(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); // G4_PTR32
+    return static_cast<double>(sub_8AD520(this));
 }
 
 void VTOL::UpdateMaxSpeed(bool flag)
 {
-    sub_861510(static_cast<int>(reinterpret_cast<uintptr_t>(this)), flag ? 1 : 0); // G4_PTR32
+    sub_861510(this, flag ? 1 : 0);
 }
 
 void VTOL::UpdateMaxTorque(bool flag)
 {
-    sub_861410(static_cast<int>(reinterpret_cast<uintptr_t>(this)), flag ? 1 : 0); // G4_PTR32
+    sub_861410(this, flag ? 1 : 0);
 }
 
 int32_t VTOL::getPhysicsState() const
 {
-    return sub_85BA30(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_85BA30(this);
 }
 
 bool VTOL::ShouldPlayWingTipVFX() const

@@ -294,13 +294,13 @@ void DP_Targeting::showHelp() {}
 void DP_Targeting::onKeyboardInput(const void *ev)
 {
     sub_A890B0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         static_cast<int>(reinterpret_cast<uintptr_t>(ev)));  // G4_PTR32
 }
 
 void DP_Targeting::draw(void *)
 {
-    sub_A876F0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_A876F0(this);
 }
 
 void DP_Targeting::draw2D(void *) {}
@@ -375,7 +375,7 @@ void DP_Melee::showHelp() {}
 void DP_Melee::onKeyboardInput(const void *ev)
 {
     sub_A88650(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         static_cast<int>(reinterpret_cast<uintptr_t>(ev)));  // G4_PTR32
 }
 

@@ -631,7 +631,7 @@ void CBaseStreamingManager::setStringTable(void *table, uint32_t count)
 }
 void CBaseStreamingManager::setStreamingPackage(void *pkg)
 {
-    sub_8AD6D0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+    sub_8AD6D0(this,
                static_cast<int>(reinterpret_cast<uintptr_t>(pkg))); // G4_PTR32
 }
 void CBaseStreamingManager::extractGeometricInformation(const void *b, const void *e, void *o)

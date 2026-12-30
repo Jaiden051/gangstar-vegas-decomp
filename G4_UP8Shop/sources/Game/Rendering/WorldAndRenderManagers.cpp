@@ -229,7 +229,7 @@ bool LevelDesignXMLFileDB::DoReload(const FileDatabase::FileEntry &entry) const
 {
     return sub_5CB280(
         static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(&entry))) != 0; // G4_PTR32
+        &entry) != 0;
 }
 
 // ============================================================================

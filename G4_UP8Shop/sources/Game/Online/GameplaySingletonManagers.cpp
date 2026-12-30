@@ -211,7 +211,7 @@ void AchievementManager::Trophies::TestCounterUnlock(const StatCounters &counter
 bool AchievementManager::Trophies::IsUnlockedOnLoading(int index, const StatCounters &counters)
 {
     return sub_7F4640(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         index,
         static_cast<int>(reinterpret_cast<uintptr_t>(&counters))) != 0; // G4_PTR32
 }
@@ -252,7 +252,7 @@ int AchievementManager::Tattoos::GetCount() const
 // Binary VA: 0x7f4060
 int AchievementManager::Tattoos::GetTotalUnlocked()
 {
-    return sub_7F4060(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_7F4060(this);
 }
 
 // Binary VA: 0x7f4390 -> g4r_7f4390
@@ -279,7 +279,7 @@ void AchievementManager::Tattoos::TestCounterUnlock(const StatCounters &counters
 void AchievementManager::Tattoos::Unlock(int index, bool showNotification)
 {
     sub_813890(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         index,
         showNotification ? 1 : 0);
 }

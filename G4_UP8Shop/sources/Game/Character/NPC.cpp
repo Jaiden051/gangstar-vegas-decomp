@@ -229,7 +229,7 @@ void NPC::vslot148_v182_resetWeaponInventory(bool flag)
 // [187] Binary VA: 0x95eca0 (non-const!)
 bool NPC::isTaggedForKill()
 {
-    return (static_cast<uint32_t>(sub_95ECA0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) & 0xFFu) != 0; // G4_PTR32
+    return (static_cast<uint32_t>(sub_95ECA0(this)) & 0xFFu) != 0;
 }
 
 // [188] Binary VA: 0x95f6d0

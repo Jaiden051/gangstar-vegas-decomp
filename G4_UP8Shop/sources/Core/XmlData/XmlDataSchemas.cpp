@@ -46,87 +46,87 @@ void AnimationSet::Init() {
     g4r_a18a70(g4_ptr32(this));
 }
 void AnimationSet::Load(StreamBase *stream) {
-    sub_A1A070(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A1A070(reinterpret_cast<uint8_t *>(this), stream);
 }
 void AnimationSet::Unload() {
     sub_A37670(g4_ptr32(this));
 }
 
 void AnimationDescriptor::Init() {
-    sub_A1DA40(g4_ptr32(this));
+    sub_A1DA40(this);
 }
 void AnimationDescriptor::Load(StreamBase *stream) {
-    sub_A1DA70(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A1DA70(reinterpret_cast<uint8_t *>(this), stream);
 }
 void AnimationDescriptor::Unload() {
     sub_A37650(g4_ptr32(this));
 }
 
 void BatchGenerator::Init() {
-    sub_A1DB00(g4_ptr32(this));
+    sub_A1DB00(this);
 }
 void BatchGenerator::Load(StreamBase *stream) {
-    sub_A2B610(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2B610(this, stream);
 }
 void BatchGenerator::Unload() {
     sub_A37560(g4_ptr32(this));
 }
 
 void SimpleBatchGenerator::Init() {
-    sub_A1DB40(g4_ptr32(this));
+    sub_A1DB40(this);
 }
 void SimpleBatchGenerator::Load(StreamBase *stream) {
-    sub_A2B3A0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2B3A0(this, stream);
 }
 void SimpleBatchGenerator::Unload() {
     sub_A37490(g4_ptr32(this));
 }
 
 void MasterCamera::Init() {
-    sub_A1DB80(g4_ptr32(this));
+    sub_A1DB80(this);
 }
 void MasterCamera::Load(StreamBase *stream) {
-    sub_A1DD60(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A1DD60(reinterpret_cast<uint8_t *>(this), stream);
 }
 void MasterCamera::Unload() {
     sub_A37470(g4_ptr32(this));
 }
 
 void CameraPresetGroup::Init() {
-    sub_A1E3C0(g4_ptr32(this));
+    sub_A1E3C0(this);
 }
 void CameraPresetGroup::Load(StreamBase *stream) {
-    sub_A1E3E0(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A1E3E0(reinterpret_cast<uint8_t *>(this), stream);
 }
 void CameraPresetGroup::Unload() {
     sub_A37450(g4_ptr32(this));
 }
 
 void CharacterSoundFX::Init() {
-    sub_A1E520(g4_ptr32(this));
+    sub_A1E520(this);
 }
 void CharacterSoundFX::Load(StreamBase *stream) {
-    sub_A262D0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A262D0(this, stream);
 }
 void CharacterSoundFX::Unload() {
     sub_A36DE0(g4_ptr32(this));
 }
 
 void CheatScript::Init() {
-    sub_A1E660(g4_ptr32(this));
+    sub_A1E660(this);
 }
 void CheatScript::Load(StreamBase *stream) {
-    sub_A26190(g4_ptr32(this), g4_ptr32(stream));
+    sub_A26190(this, stream);
 }
 void CheatScript::Unload() {
     sub_A36D60(g4_ptr32(this));
 }
 
 void CheatSettingsSchema::Init() {
-    sub_A1E690(g4_ptr32(this));
+    sub_A1E690(this);
 }
 void CheatSettingsSchema::Load(StreamBase *stream) {
-    sub_A2B2E0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2B2E0(this, stream);
 }
 void CheatSettingsSchema::Unload() {
     sub_A36D00(g4_ptr32(this));
@@ -136,147 +136,147 @@ void Anim_ID::Init() {
     g4r_a1e6b0(g4_ptr32(this));
 }
 void Anim_ID::Load(StreamBase *stream) {
-    sub_A1E6D0(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A1E6D0(reinterpret_cast<uint8_t *>(this), stream);
 }
 void Anim_ID::Unload() {
     sub_A36CE0(g4_ptr32(this));
 }
 
 void DialogID::Init() {
-    sub_A1E720(g4_ptr32(this));
+    sub_A1E720(this);
 }
 void DialogID::Load(StreamBase *stream) {
-    sub_A2B220(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2B220(this, stream);
 }
 void DialogID::Unload() {
     sub_A36C80(g4_ptr32(this));
 }
 
 void Dialog::Init() {
-    sub_A1E740(g4_ptr32(this));
+    sub_A1E740(this);
 }
 void Dialog::Load(StreamBase *stream) {
-    sub_A2D010(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2D010(this, stream);
 }
 void Dialog::Unload() {
     sub_A36C10(g4_ptr32(this));
 }
 
 void Faction::Init() {
-    sub_A1E7A0(g4_ptr32(this));
+    sub_A1E7A0(this);
 }
 void Faction::Load(StreamBase *stream) {
-    sub_A1E7C0(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A1E7C0(reinterpret_cast<uint8_t *>(this), stream);
 }
 void Faction::Unload() {
     sub_A36BF0(g4_ptr32(this));
 }
 
 void Reputation::Init() {
-    sub_A1E830(g4_ptr32(this));
+    sub_A1E830(this);
 }
 void Reputation::Load(StreamBase *stream) {
-    sub_A1E850(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A1E850(reinterpret_cast<uint8_t *>(this), stream);
 }
 void Reputation::Unload() {
     sub_A36BD0(g4_ptr32(this));
 }
 
 void ReputationLevel::Init() {
-    sub_A1E8C0(g4_ptr32(this));
+    sub_A1E8C0(this);
 }
 void ReputationLevel::Load(StreamBase *stream) {
-    sub_A2AF50(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2AF50(this, stream);
 }
 void ReputationLevel::Unload() {
     sub_A36B00(g4_ptr32(this));
 }
 
 void GangBattlesSchema::Init() {
-    sub_A1E920(g4_ptr32(this));
+    sub_A1E920(this);
 }
 void GangBattlesSchema::Load(StreamBase *stream) {
-    sub_A25FD0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A25FD0(this, stream);
 }
 void GangBattlesSchema::Unload() {
     sub_A36A60(g4_ptr32(this));
 }
 
 void CustomCategory::Init() {
-    sub_A1E950(g4_ptr32(this));
+    sub_A1E950(this);
 }
 void CustomCategory::Load(StreamBase *stream) {
-    sub_A25EA0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A25EA0(this, stream);
 }
 void CustomCategory::Unload() {
     sub_A369E0(g4_ptr32(this));
 }
 
 void VehicleCategory::Init() {
-    sub_A1E980(g4_ptr32(this));
+    sub_A1E980(this);
 }
 void VehicleCategory::Load(StreamBase *stream) {
-    sub_A25D70(g4_ptr32(this), g4_ptr32(stream));
+    sub_A25D70(this, stream);
 }
 void VehicleCategory::Unload() {
     sub_A36960(g4_ptr32(this));
 }
 
 void Gear::Init() {
-    sub_A1E9B0(g4_ptr32(this));
+    sub_A1E9B0(this);
 }
 void Gear::Load(StreamBase *stream) {
-    sub_A1E9D0(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A1E9D0(reinterpret_cast<uint8_t *>(this), stream);
 }
 void Gear::Unload() {
     sub_A36940(g4_ptr32(this));
 }
 
 void SPCosts::Init() {
-    sub_A1EA40(g4_ptr32(this));
+    sub_A1EA40(this);
 }
 void SPCosts::Load(StreamBase *stream) {
-    sub_A1EA70(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A1EA70(reinterpret_cast<uint8_t *>(this), stream);
 }
 void SPCosts::Unload() {
     sub_A36920(g4_ptr32(this));
 }
 
 void AbilitySections::Init() {
-    sub_A1EB10(g4_ptr32(this));
+    sub_A1EB10(this);
 }
 void AbilitySections::Load(StreamBase *stream) {
-    sub_A2AE90(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2AE90(this, stream);
 }
 void AbilitySections::Unload() {
     sub_A368D0(g4_ptr32(this));
 }
 
 void Abilities::Init() {
-    sub_A1EB40(g4_ptr32(this));
+    sub_A1EB40(this);
 }
 void Abilities::Load(StreamBase *stream) {
-    sub_A32360(g4_ptr32(this), g4_ptr32(stream));
+    sub_A32360(this, stream);
 }
 void Abilities::Unload() {
     sub_A36810(g4_ptr32(this));
 }
 
 void AbilityDefinitions::Init() {
-    sub_A1EBC0(g4_ptr32(this));
+    sub_A1EBC0(this);
 }
 void AbilityDefinitions::Load(StreamBase *stream) {
-    sub_A1EC00(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A1EC00(reinterpret_cast<uint8_t *>(this), stream);
 }
 void AbilityDefinitions::Unload() {
     sub_A367F0(g4_ptr32(this));
 }
 
 void AbilityModel::Init() {
-    sub_A1ECD0(g4_ptr32(this));
+    sub_A1ECD0(this);
 }
 void AbilityModel::Load(StreamBase *stream) {
-    sub_A322B0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A322B0(this, stream);
 }
 void AbilityModel::Unload() {
     sub_A367A0(g4_ptr32(this));
@@ -286,177 +286,177 @@ void AiProperties::Init() {
     g4r_a1ed00(g4_ptr32(this));
 }
 void AiProperties::Load(StreamBase *stream) {
-    sub_A1EDB0(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A1EDB0(reinterpret_cast<uint8_t *>(this), stream);
 }
 void AiProperties::Unload() {
     sub_A36780(g4_ptr32(this));
 }
 
 void CollectibleInfo::Init() {
-    sub_A1F050(g4_ptr32(this));
+    sub_A1F050(this);
 }
 void CollectibleInfo::Load(StreamBase *stream) {
-    sub_A2ABB0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2ABB0(this, stream);
 }
 void CollectibleInfo::Unload() {
     sub_A366C0(g4_ptr32(this));
 }
 
 void DailyGift::Init() {
-    sub_A1F0C0(g4_ptr32(this));
+    sub_A1F0C0(this);
 }
 void DailyGift::Load(StreamBase *stream) {
-    sub_A1F0E0(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A1F0E0(reinterpret_cast<uint8_t *>(this), stream);
 }
 void DailyGift::Unload() {
     sub_A366A0(g4_ptr32(this));
 }
 
 void DamageInfoStruct::Init() {
-    sub_A1F150(g4_ptr32(this));
+    sub_A1F150(this);
 }
 void DamageInfoStruct::Load(StreamBase *stream) {
-    sub_A1F180(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A1F180(reinterpret_cast<uint8_t *>(this), stream);
 }
 void DamageInfoStruct::Unload() {
     sub_A36680(g4_ptr32(this));
 }
 
 void GivDaytimeSchema::Init() {
-    sub_A1F210(g4_ptr32(this));
+    sub_A1F210(this);
 }
 void GivDaytimeSchema::Load(StreamBase *stream) {
-    sub_A1F230(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A1F230(reinterpret_cast<uint8_t *>(this), stream);
 }
 void GivDaytimeSchema::Unload() {
     sub_A36660(g4_ptr32(this));
 }
 
 void FadeInfo::Init() {
-    sub_A1F2A0(g4_ptr32(this));
+    sub_A1F2A0(this);
 }
 void FadeInfo::Load(StreamBase *stream) {
-    sub_A1F2D0(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A1F2D0(reinterpret_cast<uint8_t *>(this), stream);
 }
 void FadeInfo::Unload() {
     sub_A36640(g4_ptr32(this));
 }
 
 void InteractionPropertiesPreset::Init() {
-    sub_A1F360(g4_ptr32(this));
+    sub_A1F360(this);
 }
 void InteractionPropertiesPreset::Load(StreamBase *stream) {
-    sub_A2AA70(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2AA70(this, stream);
 }
 void InteractionPropertiesPreset::Unload() {
     sub_A365C0(g4_ptr32(this));
 }
 
 void TypeChoices::Init() {
-    sub_A1F390(g4_ptr32(this));
+    sub_A1F390(this);
 }
 void TypeChoices::Load(StreamBase *stream) {
-    sub_A321F0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A321F0(this, stream);
 }
 void TypeChoices::Unload() {
     sub_A36560(g4_ptr32(this));
 }
 
 void BestWeaponSubtype::Init() {
-    sub_A1F3B0(g4_ptr32(this));
+    sub_A1F3B0(this);
 }
 void BestWeaponSubtype::Load(StreamBase *stream) {
-    sub_A2A9B0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2A9B0(this, stream);
 }
 void BestWeaponSubtype::Unload() {
     sub_A36500(g4_ptr32(this));
 }
 
 void WeaponChoices::Init() {
-    sub_A1F3D0(g4_ptr32(this));
+    sub_A1F3D0(this);
 }
 void WeaponChoices::Load(StreamBase *stream) {
-    sub_A32130(g4_ptr32(this), g4_ptr32(stream));
+    sub_A32130(this, stream);
 }
 void WeaponChoices::Unload() {
     sub_A364A0(g4_ptr32(this));
 }
 
 void ClothChoices::Init() {
-    sub_A1F3F0(g4_ptr32(this));
+    sub_A1F3F0(this);
 }
 void ClothChoices::Load(StreamBase *stream) {
-    sub_A32070(g4_ptr32(this), g4_ptr32(stream));
+    sub_A32070(this, stream);
 }
 void ClothChoices::Unload() {
     sub_A36440(g4_ptr32(this));
 }
 
 void VehicleChoices::Init() {
-    sub_A1F410(g4_ptr32(this));
+    sub_A1F410(this);
 }
 void VehicleChoices::Load(StreamBase *stream) {
-    sub_A31FB0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A31FB0(this, stream);
 }
 void VehicleChoices::Unload() {
     sub_A363E0(g4_ptr32(this));
 }
 
 void MiscChoices::Init() {
-    sub_A1F430(g4_ptr32(this));
+    sub_A1F430(this);
 }
 void MiscChoices::Load(StreamBase *stream) {
-    sub_A31EF0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A31EF0(this, stream);
 }
 void MiscChoices::Unload() {
     sub_A36380(g4_ptr32(this));
 }
 
 void LevelChoices::Init() {
-    sub_A1F450(g4_ptr32(this));
+    sub_A1F450(this);
 }
 void LevelChoices::Load(StreamBase *stream) {
-    sub_A31E30(g4_ptr32(this), g4_ptr32(stream));
+    sub_A31E30(this, stream);
 }
 void LevelChoices::Unload() {
     sub_A36320(g4_ptr32(this));
 }
 
 void RarityChoices::Init() {
-    sub_A1F470(g4_ptr32(this));
+    sub_A1F470(this);
 }
 void RarityChoices::Load(StreamBase *stream) {
-    sub_A31D70(g4_ptr32(this), g4_ptr32(stream));
+    sub_A31D70(this, stream);
 }
 void RarityChoices::Unload() {
     sub_A362C0(g4_ptr32(this));
 }
 
 void CashChoices::Init() {
-    sub_A1F490(g4_ptr32(this));
+    sub_A1F490(this);
 }
 void CashChoices::Load(StreamBase *stream) {
-    sub_A31C30(g4_ptr32(this), g4_ptr32(stream));
+    sub_A31C30(this, stream);
 }
 void CashChoices::Unload() {
     sub_A36240(g4_ptr32(this));
 }
 
 void AmmoChoices::Init() {
-    sub_A1F4C0(g4_ptr32(this));
+    sub_A1F4C0(this);
 }
 void AmmoChoices::Load(StreamBase *stream) {
-    sub_A31AF0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A31AF0(this, stream);
 }
 void AmmoChoices::Unload() {
     sub_A361C0(g4_ptr32(this));
 }
 
 void LootTable::Init() {
-    sub_A1F4F0(g4_ptr32(this));
+    sub_A1F4F0(this);
 }
 void LootTable::Load(StreamBase *stream) {
-    sub_A1F550(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A1F550(reinterpret_cast<uint8_t *>(this), stream);
 }
 void LootTable::Unload() {
     sub_A361A0(g4_ptr32(this));
@@ -466,27 +466,27 @@ void GivLootExtraSchema::Init() {
     g4r_a1f680(g4_ptr32(this));
 }
 void GivLootExtraSchema::Load(StreamBase *stream) {
-    sub_A1F6A0(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A1F6A0(reinterpret_cast<uint8_t *>(this), stream);
 }
 void GivLootExtraSchema::Unload() {
     sub_A36180(g4_ptr32(this));
 }
 
 void PaletteChoices::Init() {
-    sub_A1F6F0(g4_ptr32(this));
+    sub_A1F6F0(this);
 }
 void PaletteChoices::Load(StreamBase *stream) {
-    sub_A319A0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A319A0(this, stream);
 }
 void PaletteChoices::Unload() {
     sub_A36100(g4_ptr32(this));
 }
 
 void CrateLoot::Init() {
-    sub_A1F720(g4_ptr32(this));
+    sub_A1F720(this);
 }
 void CrateLoot::Load(StreamBase *stream) {
-    sub_A31820(g4_ptr32(this), g4_ptr32(stream));
+    sub_A31820(this, stream);
 }
 void CrateLoot::Unload() {
     sub_A36080(g4_ptr32(this));
@@ -496,57 +496,57 @@ void GivLoyaltyPrizesSchema0::Init() {
     g4r_a1f760(g4_ptr32(this));
 }
 void GivLoyaltyPrizesSchema0::Load(StreamBase *stream) {
-    sub_A1F780(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A1F780(reinterpret_cast<uint8_t *>(this), stream);
 }
 void GivLoyaltyPrizesSchema0::Unload() {
     sub_A36060(g4_ptr32(this));
 }
 
 void GivLoyaltyPrizesSchema1::Init() {
-    sub_A1F7D0(g4_ptr32(this));
+    sub_A1F7D0(this);
 }
 void GivLoyaltyPrizesSchema1::Load(StreamBase *stream) {
-    sub_A2A8F0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2A8F0(this, stream);
 }
 void GivLoyaltyPrizesSchema1::Unload() {
     sub_A36000(g4_ptr32(this));
 }
 
 void GivLoyaltyPrizesSchema2::Init() {
-    sub_A1F7F0(g4_ptr32(this));
+    sub_A1F7F0(this);
 }
 void GivLoyaltyPrizesSchema2::Load(StreamBase *stream) {
-    sub_A1F810(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A1F810(reinterpret_cast<uint8_t *>(this), stream);
 }
 void GivLoyaltyPrizesSchema2::Unload() {
     sub_A35FE0(g4_ptr32(this));
 }
 
 void MaterialInfo::Init() {
-    sub_A1F880(g4_ptr32(this));
+    sub_A1F880(this);
 }
 void MaterialInfo::Load(StreamBase *stream) {
-    sub_A31470(g4_ptr32(this), g4_ptr32(stream));
+    sub_A31470(this, stream);
 }
 void MaterialInfo::Unload() {
     sub_A35EE0(g4_ptr32(this));
 }
 
 void MaterialSetDefinition::Init() {
-    sub_A1F920(g4_ptr32(this));
+    sub_A1F920(this);
 }
 void MaterialSetDefinition::Load(StreamBase *stream) {
-    sub_A1F970(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A1F970(reinterpret_cast<uint8_t *>(this), stream);
 }
 void MaterialSetDefinition::Unload() {
     sub_A35EC0(g4_ptr32(this));
 }
 
 void MeleeStrikes::Init() {
-    sub_A1FA70(g4_ptr32(this));
+    sub_A1FA70(this);
 }
 void MeleeStrikes::Load(StreamBase *stream) {
-    sub_A256C0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A256C0(this, stream);
 }
 void MeleeStrikes::Unload() {
     sub_A35C20(g4_ptr32(this));
@@ -556,7 +556,7 @@ void HudFeatureEnability::Init() {
     sub_A1FB00(reinterpret_cast<uint8_t *>(this));
 }
 void HudFeatureEnability::Load(StreamBase *stream) {
-    sub_A1FB20(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A1FB20(reinterpret_cast<uint8_t *>(this), stream);
 }
 void HudFeatureEnability::Unload() {
     sub_A35C00(g4_ptr32(this));
@@ -566,87 +566,87 @@ void MenuFeatureEnability::Init() {
     g4r_a1fbe0(g4_ptr32(this));
 }
 void MenuFeatureEnability::Load(StreamBase *stream) {
-    sub_A1FBF0(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A1FBF0(reinterpret_cast<uint8_t *>(this), stream);
 }
 void MenuFeatureEnability::Unload() {
     sub_A35BE0(g4_ptr32(this));
 }
 
 void MenuModel::Init() {
-    sub_A1FC50(g4_ptr32(this));
+    sub_A1FC50(this);
 }
 void MenuModel::Load(StreamBase *stream) {
-    sub_A31350(g4_ptr32(this), g4_ptr32(stream));
+    sub_A31350(this, stream);
 }
 void MenuModel::Unload() {
     sub_A35B70(g4_ptr32(this));
 }
 
 void Language::Init() {
-    sub_A1FC90(g4_ptr32(this));
+    sub_A1FC90(this);
 }
 void Language::Load(StreamBase *stream) {
-    sub_A2A840(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2A840(this, stream);
 }
 void Language::Unload() {
     sub_A35B20(g4_ptr32(this));
 }
 
 void GivMenuOptionsSchema0::Init() {
-    sub_A1FCC0(g4_ptr32(this));
+    sub_A1FCC0(this);
 }
 void GivMenuOptionsSchema0::Load(StreamBase *stream) {
-    sub_A2A760(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2A760(this, stream);
 }
 void GivMenuOptionsSchema0::Unload() {
     sub_A35AC0(g4_ptr32(this));
 }
 
 void GivMenuOptionsSchema1::Init() {
-    sub_A1FCE0(g4_ptr32(this));
+    sub_A1FCE0(this);
 }
 void GivMenuOptionsSchema1::Load(StreamBase *stream) {
-    sub_A2A580(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2A580(this, stream);
 }
 void GivMenuOptionsSchema1::Unload() {
     sub_A35A20(g4_ptr32(this));
 }
 
 void SlotMachineSetting::Init() {
-    sub_A1FD20(g4_ptr32(this));
+    sub_A1FD20(this);
 }
 void SlotMachineSetting::Load(StreamBase *stream) {
-    sub_A2A410(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2A410(this, stream);
 }
 void SlotMachineSetting::Unload() {
     sub_A35990(g4_ptr32(this));
 }
 
 void PayTableSetting::Init() {
-    sub_A1FD60(g4_ptr32(this));
+    sub_A1FD60(this);
 }
 void PayTableSetting::Load(StreamBase *stream) {
-    sub_A2A340(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2A340(this, stream);
 }
 void PayTableSetting::Unload() {
     sub_A35940(g4_ptr32(this));
 }
 
 void MissionLoadout::Init() {
-    sub_A1FDA0(g4_ptr32(this));
+    sub_A1FDA0(this);
 }
 void MissionLoadout::Load(StreamBase *stream) {
-    sub_A2A270(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2A270(this, stream);
 }
 void MissionLoadout::Unload() {
     sub_A358E0(g4_ptr32(this));
 }
 
 void RepeatableMissionGroups::Init() {
-    sub_A1FDC0(g4_ptr32(this));
+    sub_A1FDC0(this);
 }
 void RepeatableMissionGroups::Load(StreamBase *stream) {
-    sub_A1FDE0(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A1FDE0(reinterpret_cast<uint8_t *>(this), stream);
 }
 void RepeatableMissionGroups::Unload() {
     sub_A358C0(g4_ptr32(this));
@@ -664,57 +664,57 @@ void MissionSections::Unload() {
 }
 
 void MissionTypes::Init() {
-    sub_A1FE90(g4_ptr32(this));
+    sub_A1FE90(this);
 }
 void MissionTypes::Load(StreamBase *stream) {
-    sub_A1FED0(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A1FED0(reinterpret_cast<uint8_t *>(this), stream);
 }
 void MissionTypes::Unload() {
     sub_A35880(g4_ptr32(this));
 }
 
 void TraditionalRewards::Init() {
-    sub_A1FF90(g4_ptr32(this));
+    sub_A1FF90(this);
 }
 void TraditionalRewards::Load(StreamBase *stream) {
-    sub_A1FFC0(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A1FFC0(reinterpret_cast<uint8_t *>(this), stream);
 }
 void TraditionalRewards::Unload() {
     sub_A35860(g4_ptr32(this));
 }
 
 void RepeatableRewards::Init() {
-    sub_A20060(g4_ptr32(this));
+    sub_A20060(this);
 }
 void RepeatableRewards::Load(StreamBase *stream) {
-    sub_A20080(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A20080(reinterpret_cast<uint8_t *>(this), stream);
 }
 void RepeatableRewards::Unload() {
     sub_A35840(g4_ptr32(this));
 }
 
 void GIV_MissionGiver::Init() {
-    sub_A20110(g4_ptr32(this));
+    sub_A20110(this);
 }
 void GIV_MissionGiver::Load(StreamBase *stream) {
-    sub_A2A130(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2A130(this, stream);
 }
 void GIV_MissionGiver::Unload() {
     sub_A357C0(g4_ptr32(this));
 }
 
 void ChapterList::Init() {
-    sub_A20150(g4_ptr32(this));
+    sub_A20150(this);
 }
 void ChapterList::Load(StreamBase *stream) {
-    sub_A20170(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A20170(reinterpret_cast<uint8_t *>(this), stream);
 }
 void ChapterList::Unload() {
     sub_A357A0(g4_ptr32(this));
 }
 
 void MissionList::Init() {
-    sub_A201E0(g4_ptr32(this));
+    sub_A201E0(this);
 }
 void MissionList::Load(StreamBase *stream) {
     sub_A2C7B0(g4_ptr32(this), g4_ptr32(stream));
@@ -724,80 +724,80 @@ void MissionList::Unload() {
 }
 
 void GivOldUserGiftsSchema::Init() {
-    sub_A20340(g4_ptr32(this));
+    sub_A20340(this);
 }
 void GivOldUserGiftsSchema::Load(StreamBase *stream) {
-    sub_A20360(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A20360(reinterpret_cast<uint8_t *>(this), stream);
 }
 void GivOldUserGiftsSchema::Unload() {
     sub_A35590(g4_ptr32(this));
 }
 
 void SocialFriend::Init() {
-    sub_A203D0(g4_ptr32(this));
+    sub_A203D0(this);
 }
 void SocialFriend::Load(StreamBase *stream) {
-    sub_A29FF0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A29FF0(this, stream);
 }
 void SocialFriend::Unload() {
     sub_A35510(g4_ptr32(this));
 }
 
 void FakedNPC_Friend::Init() {
-    sub_A20400(g4_ptr32(this));
+    sub_A20400(this);
 }
 void FakedNPC_Friend::Load(StreamBase *stream) {
-    sub_A29EE0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A29EE0(this, stream);
 }
 void FakedNPC_Friend::Unload() {
     sub_A354A0(g4_ptr32(this));
 }
 
 void Leaderboard::Init() {
-    sub_A20430(g4_ptr32(this));
+    sub_A20430(this);
 }
 void Leaderboard::Load(StreamBase *stream) {
-    sub_A29DD0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A29DD0(this, stream);
 }
 void Leaderboard::Unload() {
     sub_A35430(g4_ptr32(this));
 }
 
 void SeshatKey::Init() {
-    sub_A20460(g4_ptr32(this));
+    sub_A20460(this);
 }
 void SeshatKey::Load(StreamBase *stream) {
-    sub_A25590(g4_ptr32(this), g4_ptr32(stream));
+    sub_A25590(this, stream);
 }
 void SeshatKey::Unload() {
     sub_A353B0(g4_ptr32(this));
 }
 
 void RewardInfo::Init() {
-    sub_A20490(g4_ptr32(this));
+    sub_A20490(this);
 }
 void RewardInfo::Load(StreamBase *stream) {
-    sub_A29D10(g4_ptr32(this), g4_ptr32(stream));
+    sub_A29D10(this, stream);
 }
 void RewardInfo::Unload() {
     sub_A35350(g4_ptr32(this));
 }
 
 void GivOnlineFederationExtraSchema::Init() {
-    sub_A204B0(g4_ptr32(this));
+    sub_A204B0(this);
 }
 void GivOnlineFederationExtraSchema::Load(StreamBase *stream) {
-    sub_A204D0(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A204D0(reinterpret_cast<uint8_t *>(this), stream);
 }
 void GivOnlineFederationExtraSchema::Unload() {
     sub_A35330(g4_ptr32(this));
 }
 
 void InAppConstant::Init() {
-    sub_A20540(g4_ptr32(this));
+    sub_A20540(this);
 }
 void InAppConstant::Load(StreamBase *stream) {
-    sub_A29B70(g4_ptr32(this), g4_ptr32(stream));
+    sub_A29B70(this, stream);
 }
 void InAppConstant::Unload() {
     sub_A35290(g4_ptr32(this));
@@ -807,87 +807,87 @@ void HelpMenuCategories::Init() {
     g4r_a20580(g4_ptr32(this));
 }
 void HelpMenuCategories::Load(StreamBase *stream) {
-    sub_A205A0(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A205A0(reinterpret_cast<uint8_t *>(this), stream);
 }
 void HelpMenuCategories::Unload() {
     sub_A35270(g4_ptr32(this));
 }
 
 void HelpMenuContentSections::Init() {
-    sub_A205F0(g4_ptr32(this));
+    sub_A205F0(this);
 }
 void HelpMenuContentSections::Load(StreamBase *stream) {
-    sub_A29A60(g4_ptr32(this), g4_ptr32(stream));
+    sub_A29A60(this, stream);
 }
 void HelpMenuContentSections::Unload() {
     sub_A35200(g4_ptr32(this));
 }
 
 void ParachuteInfo::Init() {
-    sub_A20620(g4_ptr32(this));
+    sub_A20620(this);
 }
 void ParachuteInfo::Load(StreamBase *stream) {
-    sub_A311A0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A311A0(this, stream);
 }
 void ParachuteInfo::Unload() {
     sub_A351B0(g4_ptr32(this));
 }
 
 void PawnShop::Init() {
-    sub_A206A0(g4_ptr32(this));
+    sub_A206A0(this);
 }
 void PawnShop::Load(StreamBase *stream) {
-    sub_A29960(g4_ptr32(this), g4_ptr32(stream));
+    sub_A29960(this, stream);
 }
 void PawnShop::Unload() {
     sub_A35150(g4_ptr32(this));
 }
 
 void PawnShopOverrideItems::Init() {
-    sub_A206D0(g4_ptr32(this));
+    sub_A206D0(this);
 }
 void PawnShopOverrideItems::Load(StreamBase *stream) {
-    sub_A298A0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A298A0(this, stream);
 }
 void PawnShopOverrideItems::Unload() {
     sub_A350F0(g4_ptr32(this));
 }
 
 void MoneyTrackerStat::Init() {
-    sub_A206F0(g4_ptr32(this));
+    sub_A206F0(this);
 }
 void MoneyTrackerStat::Load(StreamBase *stream) {
-    sub_A297F0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A297F0(this, stream);
 }
 void MoneyTrackerStat::Unload() {
     sub_A350A0(g4_ptr32(this));
 }
 
 void RadioAd::Init() {
-    sub_A20720(g4_ptr32(this));
+    sub_A20720(this);
 }
 void RadioAd::Load(StreamBase *stream) {
-    sub_A25480(g4_ptr32(this), g4_ptr32(stream));
+    sub_A25480(this, stream);
 }
 void RadioAd::Unload() {
     sub_A35010(g4_ptr32(this));
 }
 
 void RadioStation::Init() {
-    sub_A20740(g4_ptr32(this));
+    sub_A20740(this);
 }
 void RadioStation::Load(StreamBase *stream) {
-    sub_A2C430(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2C430(g4_ptr32(this), stream);
 }
 void RadioStation::Unload() {
     sub_A34EB0(g4_ptr32(this));
 }
 
 void Districts::Init() {
-    sub_A207A0(g4_ptr32(this));
+    sub_A207A0(this);
 }
 void Districts::Load(StreamBase *stream) {
-    sub_A296C0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A296C0(this, stream);
 }
 void Districts::Unload() {
     sub_A34E60(g4_ptr32(this));
@@ -897,57 +897,57 @@ void GivRealEstateExtraSchema::Init() {
     g4r_a207f0(g4_ptr32(this));
 }
 void GivRealEstateExtraSchema::Load(StreamBase *stream) {
-    sub_A20810(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A20810(reinterpret_cast<uint8_t *>(this), stream);
 }
 void GivRealEstateExtraSchema::Unload() {
     sub_A34E40(g4_ptr32(this));
 }
 
 void Properties::Init() {
-    sub_A20860(g4_ptr32(this));
+    sub_A20860(this);
 }
 void Properties::Load(StreamBase *stream) {
-    sub_A29540(g4_ptr32(this), g4_ptr32(stream));
+    sub_A29540(this, stream);
 }
 void Properties::Unload() {
     sub_A34DD0(g4_ptr32(this));
 }
 
 void RealEstateConstants::Init() {
-    sub_A208C0(g4_ptr32(this));
+    sub_A208C0(this);
 }
 void RealEstateConstants::Load(StreamBase *stream) {
-    sub_A253E0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A253E0(this, stream);
 }
 void RealEstateConstants::Unload() {
     sub_A34D80(g4_ptr32(this));
 }
 
 void DistrictUpgradeOrder::Init() {
-    sub_A208E0(g4_ptr32(this));
+    sub_A208E0(this);
 }
 void DistrictUpgradeOrder::Load(StreamBase *stream) {
-    sub_A29480(g4_ptr32(this), g4_ptr32(stream));
+    sub_A29480(this, stream);
 }
 void DistrictUpgradeOrder::Unload() {
     sub_A34D20(g4_ptr32(this));
 }
 
 void DistrictUpgrades::Init() {
-    sub_A20900(g4_ptr32(this));
+    sub_A20900(this);
 }
 void DistrictUpgrades::Load(StreamBase *stream) {
-    sub_A29290(g4_ptr32(this), g4_ptr32(stream));
+    sub_A29290(this, stream);
 }
 void DistrictUpgrades::Unload() {
     sub_A34C90(g4_ptr32(this));
 }
 
 void PropertySizes::Init() {
-    sub_A20950(g4_ptr32(this));
+    sub_A20950(this);
 }
 void PropertySizes::Load(StreamBase *stream) {
-    sub_A20970(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A20970(reinterpret_cast<uint8_t *>(this), stream);
 }
 void PropertySizes::Unload() {
     sub_A34C70(g4_ptr32(this));
@@ -957,37 +957,37 @@ void LevelUpRewards::Init() {
     g4r_a209e0(g4_ptr32(this));
 }
 void LevelUpRewards::Load(StreamBase *stream) {
-    sub_A20A00(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A20A00(reinterpret_cast<uint8_t *>(this), stream);
 }
 void LevelUpRewards::Unload() {
     sub_A34C50(g4_ptr32(this));
 }
 
 void RespectLevelCurve::Init() {
-    sub_A20A50(g4_ptr32(this));
+    sub_A20A50(this);
 }
 void RespectLevelCurve::Load(StreamBase *stream) {
-    sub_A20A70(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A20A70(reinterpret_cast<uint8_t *>(this), stream);
 }
 void RespectLevelCurve::Unload() {
     sub_A34C30(g4_ptr32(this));
 }
 
 void RespectActions::Init() {
-    sub_A20AE0(g4_ptr32(this));
+    sub_A20AE0(this);
 }
 void RespectActions::Load(StreamBase *stream) {
-    sub_A20B00(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A20B00(reinterpret_cast<uint8_t *>(this), stream);
 }
 void RespectActions::Unload() {
     sub_A34C10(g4_ptr32(this));
 }
 
 void TreeShaderInfo::Init() {
-    sub_A20B70(g4_ptr32(this));
+    sub_A20B70(this);
 }
 void TreeShaderInfo::Load(StreamBase *stream) {
-    sub_A31070(g4_ptr32(this), g4_ptr32(stream));
+    sub_A31070(this, stream);
 }
 void TreeShaderInfo::Unload() {
     sub_A34BB0(g4_ptr32(this));
@@ -1003,17 +1003,17 @@ void SpawnInputsPreset::Init() {
     for (int i = 5; i < 15; ++i) m_fields08[i] = 0;
 }
 void SpawnInputsPreset::Load(StreamBase *stream) {
-    sub_A28F70(g4_ptr32(this), g4_ptr32(stream));
+    sub_A28F70(this, stream);
 }
 void SpawnInputsPreset::Unload() {
     sub_A34AE0(g4_ptr32(this));
 }
 
 void SpawnInfo::Init() {
-    sub_A20C30(g4_ptr32(this));
+    sub_A20C30(this);
 }
 void SpawnInfo::Load(StreamBase *stream) {
-    sub_A20C50(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A20C50(reinterpret_cast<uint8_t *>(this), stream);
 }
 void SpawnInfo::Unload() {
     sub_A34AC0(g4_ptr32(this));
@@ -1031,70 +1031,70 @@ void StatCounter::Unload() {
 }
 
 void NPCSteeringBehavior::Init() {
-    sub_A20D00(g4_ptr32(this));
+    sub_A20D00(this);
 }
 void NPCSteeringBehavior::Load(StreamBase *stream) {
-    sub_A20D80(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A20D80(reinterpret_cast<uint8_t *>(this), stream);
 }
 void NPCSteeringBehavior::Unload() {
     sub_A34A80(g4_ptr32(this));
 }
 
 void VehicleDrivingBehavior::Init() {
-    sub_A20F20(g4_ptr32(this));
+    sub_A20F20(this);
 }
 void VehicleDrivingBehavior::Load(StreamBase *stream) {
-    sub_A21080(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A21080(reinterpret_cast<uint8_t *>(this), stream);
 }
 void VehicleDrivingBehavior::Unload() {
     sub_A34A60(g4_ptr32(this));
 }
 
 void Achievement::Init() {
-    sub_A214D0(g4_ptr32(this));
+    sub_A214D0(this);
 }
 void Achievement::Load(StreamBase *stream) {
-    sub_A2C150(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2C150(this, stream);
 }
 void Achievement::Unload() {
     sub_A349B0(g4_ptr32(this));
 }
 
 void TeleportZones::Init() {
-    sub_A21560(g4_ptr32(this));
+    sub_A21560(this);
 }
 void TeleportZones::Load(StreamBase *stream) {
-    sub_A28EB0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A28EB0(this, stream);
 }
 void TeleportZones::Unload() {
     sub_A34960(g4_ptr32(this));
 }
 
 void VehicleCover::Init() {
-    sub_A21590(g4_ptr32(this));
+    sub_A21590(this);
 }
 void VehicleCover::Load(StreamBase *stream) {
-    sub_A252F0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A252F0(this, stream);
 }
 void VehicleCover::Unload() {
     sub_A348F0(g4_ptr32(this));
 }
 
 void VehicleCoverList::Init() {
-    sub_A215C0(g4_ptr32(this));
+    sub_A215C0(this);
 }
 void VehicleCoverList::Load(StreamBase *stream) {
-    sub_A28DF0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A28DF0(this, stream);
 }
 void VehicleCoverList::Unload() {
     sub_A34890(g4_ptr32(this));
 }
 
 void VFXInfo::Init() {
-    sub_A215E0(g4_ptr32(this));
+    sub_A215E0(this);
 }
 void VFXInfo::Load(StreamBase *stream) {
-    sub_A30BF0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A30BF0(this, stream);
 }
 void VFXInfo::Unload() {
     sub_A34780(g4_ptr32(this));
@@ -1104,147 +1104,147 @@ void WantedLevel::Init() {
     g4r_a21680(g4_ptr32(this));
 }
 void WantedLevel::Load(StreamBase *stream) {
-    sub_A216F0(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A216F0(reinterpret_cast<uint8_t *>(this), stream);
 }
 void WantedLevel::Unload() {
     sub_A34760(g4_ptr32(this));
 }
 
 void MayhemAction::Init() {
-    sub_A21870(g4_ptr32(this));
+    sub_A21870(this);
 }
 void MayhemAction::Load(StreamBase *stream) {
-    sub_A28D30(g4_ptr32(this), g4_ptr32(stream));
+    sub_A28D30(this, stream);
 }
 void MayhemAction::Unload() {
     sub_A34700(g4_ptr32(this));
 }
 
 void GivWeaponConstantsSchema::Init() {
-    sub_A21890(g4_ptr32(this));
+    sub_A21890(this);
 }
 void GivWeaponConstantsSchema::Load(StreamBase *stream) {
-    sub_A218B0(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A218B0(reinterpret_cast<uint8_t *>(this), stream);
 }
 void GivWeaponConstantsSchema::Unload() {
     sub_A346E0(g4_ptr32(this));
 }
 
 void MountedWeaponInfo::Init() {
-    sub_A21920(g4_ptr32(this));
+    sub_A21920(this);
 }
 void MountedWeaponInfo::Load(StreamBase *stream) {
-    sub_A309A0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A309A0(this, stream);
 }
 void MountedWeaponInfo::Unload() {
     sub_A34630(g4_ptr32(this));
 }
 
 void WeaponPreset::Init() {
-    sub_A21970(g4_ptr32(this));
+    sub_A21970(this);
 }
 void WeaponPreset::Load(StreamBase *stream) {
-    sub_A28C60(g4_ptr32(this), g4_ptr32(stream));
+    sub_A28C60(this, stream);
 }
 void WeaponPreset::Unload() {
     sub_A345D0(g4_ptr32(this));
 }
 
 void ProjectileInfo::Init() {
-    sub_A21990(g4_ptr32(this));
+    sub_A21990(this);
 }
 void ProjectileInfo::Load(StreamBase *stream) {
-    sub_A305E0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A305E0(this, stream);
 }
 void ProjectileInfo::Unload() {
     sub_A34550(g4_ptr32(this));
 }
 
 void HighlightStruct::Init() {
-    sub_A21A50(g4_ptr32(this));
+    sub_A21A50(this);
 }
 void HighlightStruct::Load(StreamBase *stream) {
-    sub_A21A80(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A21A80(reinterpret_cast<uint8_t *>(this), stream);
 }
 void HighlightStruct::Unload() {
     sub_A34530(g4_ptr32(this));
 }
 
 void Level::Init() {
-    sub_A21B20(g4_ptr32(this));
+    sub_A21B20(this);
 }
 void Level::Load(StreamBase *stream) {
-    sub_A28AD0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A28AD0(this, stream);
 }
 void Level::Unload() {
     sub_A344A0(g4_ptr32(this));
 }
 
 void Location::Init() {
-    sub_A21B60(g4_ptr32(this));
+    sub_A21B60(this);
 }
 void Location::Load(StreamBase *stream) {
-    sub_A30110(g4_ptr32(this), g4_ptr32(stream));
+    sub_A30110(this, stream);
 }
 void Location::Unload() {
     sub_A34370(g4_ptr32(this));
 }
 
 void InfoLod::Init() {
-    sub_A21C00(g4_ptr32(this));
+    sub_A21C00(this);
 }
 void InfoLod::Load(StreamBase *stream) {
-    sub_A21C20(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A21C20(reinterpret_cast<uint8_t *>(this), stream);
 }
 void InfoLod::Unload() {
     sub_A34350(g4_ptr32(this));
 }
 
 void LodDesc::Init() {
-    sub_A21C90(g4_ptr32(this));
+    sub_A21C90(this);
 }
 void LodDesc::Load(StreamBase *stream) {
-    sub_A2FEC0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2FEC0(this, stream);
 }
 void LodDesc::Unload() {
     sub_A342A0(g4_ptr32(this));
 }
 
 void MaterialsPreloadEffectsSchema0::Init() {
-    sub_A21CE0(g4_ptr32(this));
+    sub_A21CE0(this);
 }
 void MaterialsPreloadEffectsSchema0::Load(StreamBase *stream) {
-    sub_A25200(g4_ptr32(this), g4_ptr32(stream));
+    sub_A25200(this, stream);
 }
 void MaterialsPreloadEffectsSchema0::Unload() {
     sub_A34230(g4_ptr32(this));
 }
 
 void MaterialsPreloadEffectsSchema1::Init() {
-    sub_A21D00(g4_ptr32(this));
+    sub_A21D00(this);
 }
 void MaterialsPreloadEffectsSchema1::Load(StreamBase *stream) {
-    sub_A289C0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A289C0(this, stream);
 }
 void MaterialsPreloadEffectsSchema1::Unload() {
     sub_A341C0(g4_ptr32(this));
 }
 
 void MenuConstantsExtraSchema::Init() {
-    sub_A21D30(g4_ptr32(this));
+    sub_A21D30(this);
 }
 void MenuConstantsExtraSchema::Load(StreamBase *stream) {
-    sub_A2C040(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2C040(this, stream);
 }
 void MenuConstantsExtraSchema::Unload() {
     sub_A34150(g4_ptr32(this));
 }
 
 void FlashMenuType::Init() {
-    sub_A21D60(g4_ptr32(this));
+    sub_A21D60(this);
 }
 void FlashMenuType::Load(StreamBase *stream) {
-    sub_A288F0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A288F0(this, stream);
 }
 void FlashMenuType::Unload() {
     sub_A34100(g4_ptr32(this));
@@ -1254,167 +1254,167 @@ void Map::Init() {
     sub_A21DA0(reinterpret_cast<__m128i *>(this));
 }
 void Map::Load(StreamBase *stream) {
-    sub_A2BF20(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2BF20(this, stream);
 }
 void Map::Unload() {
     sub_A340B0(g4_ptr32(this));
 }
 
 void MenuTexture::Init() {
-    sub_A21DD0(g4_ptr32(this));
+    sub_A21DD0(this);
 }
 void MenuTexture::Load(StreamBase *stream) {
-    sub_A25160(g4_ptr32(this), g4_ptr32(stream));
+    sub_A25160(this, stream);
 }
 void MenuTexture::Unload() {
     sub_A34060(g4_ptr32(this));
 }
 
 void HUDElemGroup::Init() {
-    sub_A21DF0(g4_ptr32(this));
+    sub_A21DF0(this);
 }
 void HUDElemGroup::Load(StreamBase *stream) {
-    sub_A28830(g4_ptr32(this), g4_ptr32(stream));
+    sub_A28830(this, stream);
 }
 void HUDElemGroup::Unload() {
     sub_A34000(g4_ptr32(this));
 }
 
 void MenuControlScheme::Init() {
-    sub_A21E10(g4_ptr32(this));
+    sub_A21E10(this);
 }
 void MenuControlScheme::Load(StreamBase *stream) {
-    sub_A2BDD0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2BDD0(this, stream);
 }
 void MenuControlScheme::Unload() {
     sub_A33FB0(g4_ptr32(this));
 }
 
 void MenuModelSetting::Init() {
-    sub_A21E60(g4_ptr32(this));
+    sub_A21E60(this);
 }
 void MenuModelSetting::Load(StreamBase *stream) {
-    sub_A21E80(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A21E80(reinterpret_cast<uint8_t *>(this), stream);
 }
 void MenuModelSetting::Unload() {
     sub_A33F90(g4_ptr32(this));
 }
 
 void MapTweaker::Init() {
-    sub_A21EF0(g4_ptr32(this));
+    sub_A21EF0(this);
 }
 void MapTweaker::Load(StreamBase *stream) {
-    sub_A21F40(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A21F40(reinterpret_cast<uint8_t *>(this), stream);
 }
 void MapTweaker::Unload() {
     sub_A33F70(g4_ptr32(this));
 }
 
 void HudTweaker::Init() {
-    sub_A22080(g4_ptr32(this));
+    sub_A22080(this);
 }
 void HudTweaker::Load(StreamBase *stream) {
-    sub_A220A0(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A220A0(reinterpret_cast<uint8_t *>(this), stream);
 }
 void HudTweaker::Unload() {
     sub_A33F50(g4_ptr32(this));
 }
 
 void MenuTweaker::Init() {
-    sub_A22110(g4_ptr32(this));
+    sub_A22110(this);
 }
 void MenuTweaker::Load(StreamBase *stream) {
-    sub_A22130(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A22130(reinterpret_cast<uint8_t *>(this), stream);
 }
 void MenuTweaker::Unload() {
     sub_A33F30(g4_ptr32(this));
 }
 
 void NewYearDecorationsSchema0::Init() {
-    sub_A221A0(g4_ptr32(this));
+    sub_A221A0(this);
 }
 void NewYearDecorationsSchema0::Load(StreamBase *stream) {
-    sub_A25070(g4_ptr32(this), g4_ptr32(stream));
+    sub_A25070(this, stream);
 }
 void NewYearDecorationsSchema0::Unload() {
     sub_A33EC0(g4_ptr32(this));
 }
 
 void NewYearDecorationsSchema1::Init() {
-    sub_A221C0(g4_ptr32(this));
+    sub_A221C0(this);
 }
 void NewYearDecorationsSchema1::Load(StreamBase *stream) {
-    sub_A28660(g4_ptr32(this), g4_ptr32(stream));
+    sub_A28660(this, stream);
 }
 void NewYearDecorationsSchema1::Unload() {
     sub_A33E00(g4_ptr32(this));
 }
 
 void Palette::Init() {
-    sub_A22200(g4_ptr32(this));
+    sub_A22200(this);
 }
 void Palette::Load(StreamBase *stream) {
-    sub_A22220(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A22220(reinterpret_cast<uint8_t *>(this), stream);
 }
 void Palette::Unload() {
     sub_A33DE0(g4_ptr32(this));
 }
 
 void PaletteSettings::Init() {
-    sub_A222B0(g4_ptr32(this));
+    sub_A222B0(this);
 }
 void PaletteSettings::Load(StreamBase *stream) {
-    sub_A24F80(g4_ptr32(this), g4_ptr32(stream));
+    sub_A24F80(this, stream);
 }
 void PaletteSettings::Unload() {
     sub_A33D70(g4_ptr32(this));
 }
 
 void ParametricControllersSchema::Init() {
-    sub_A222D0(g4_ptr32(this));
+    sub_A222D0(this);
 }
 void ParametricControllersSchema::Load(StreamBase *stream) {
-    sub_A222F0(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A222F0(reinterpret_cast<uint8_t *>(this), stream);
 }
 void ParametricControllersSchema::Unload() {
     sub_A33D50(g4_ptr32(this));
 }
 
 void ParamSet::Init() {
-    sub_A22340(g4_ptr32(this));
+    sub_A22340(this);
 }
 void ParamSet::Load(StreamBase *stream) {
-    sub_A24300(g4_ptr32(this), g4_ptr32(stream));
+    sub_A24300(this, stream);
 }
 void ParamSet::Unload() {
     sub_A33970(g4_ptr32(this));
 }
 
 void SoundMaxPlayback::Init() {
-    sub_A223F0(g4_ptr32(this));
+    sub_A223F0(this);
 }
 void SoundMaxPlayback::Load(StreamBase *stream) {
-    sub_A284D0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A284D0(this, stream);
 }
 void SoundMaxPlayback::Unload() {
     sub_A338C0(g4_ptr32(this));
 }
 
 void PerfProfile::Init() {
-    sub_A22420(g4_ptr32(this));
+    sub_A22420(this);
 }
 void PerfProfile::Load(StreamBase *stream) {
-    sub_A2E910(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2E910(this, stream);
 }
 void PerfProfile::Unload() {
     sub_A336F0(g4_ptr32(this));
 }
 
 void physicsObject::Init() {
-    sub_A229B0(g4_ptr32(this));
+    sub_A229B0(this);
 }
 void physicsObject::Load(StreamBase *stream) {
-    sub_A2E730(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2E730(this, stream);
 }
 void physicsObject::Unload() {
     sub_A336A0(g4_ptr32(this));
@@ -1424,157 +1424,157 @@ void PhysicRef::Init() {
     g4r_a22a40(g4_ptr32(this));
 }
 void PhysicRef::Load(StreamBase *stream) {
-    sub_A22A60(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A22A60(reinterpret_cast<uint8_t *>(this), stream);
 }
 void PhysicRef::Unload() {
     sub_A33680(g4_ptr32(this));
 }
 
 void PhysicsExport::Init() {
-    sub_A22AB0(g4_ptr32(this));
+    sub_A22AB0(this);
 }
 void PhysicsExport::Load(StreamBase *stream) {
-    sub_A2E500(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2E500(this, stream);
 }
 void PhysicsExport::Unload() {
     sub_A335D0(g4_ptr32(this));
 }
 
 void PhysicsRenameFile::Init() {
-    sub_A22B00(g4_ptr32(this));
+    sub_A22B00(this);
 }
 void PhysicsRenameFile::Load(StreamBase *stream) {
-    sub_A24260(g4_ptr32(this), g4_ptr32(stream));
+    sub_A24260(this, stream);
 }
 void PhysicsRenameFile::Unload() {
     sub_A33580(g4_ptr32(this));
 }
 
 void PhysicsWorld::Init() {
-    sub_A22B20(g4_ptr32(this));
+    sub_A22B20(this);
 }
 void PhysicsWorld::Load(StreamBase *stream) {
-    sub_A22B40(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A22B40(reinterpret_cast<uint8_t *>(this), stream);
 }
 void PhysicsWorld::Unload() {
     sub_A33560(g4_ptr32(this));
 }
 
 void Race::Init() {
-    sub_A22BB0(g4_ptr32(this));
+    sub_A22BB0(this);
 }
 void Race::Load(StreamBase *stream) {
-    sub_A24130(g4_ptr32(this), g4_ptr32(stream));
+    sub_A24130(this, stream);
 }
 void Race::Unload() {
     sub_A334E0(g4_ptr32(this));
 }
 
 void RenderLightzonesSchema::Init() {
-    sub_A22BE0(g4_ptr32(this));
+    sub_A22BE0(this);
 }
 void RenderLightzonesSchema::Load(StreamBase *stream) {
-    sub_A283C0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A283C0(this, stream);
 }
 void RenderLightzonesSchema::Unload() {
     sub_A33470(g4_ptr32(this));
 }
 
 void RenderRtSettingsSchema0::Init() {
-    sub_A22C10(g4_ptr32(this));
+    sub_A22C10(this);
 }
 void RenderRtSettingsSchema0::Load(StreamBase *stream) {
-    sub_A2BC40(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2BC40(this, stream);
 }
 void RenderRtSettingsSchema0::Unload() {
     sub_A33420(g4_ptr32(this));
 }
 
 void RenderRtSettingsSchema1::Init() {
-    sub_A22C80(g4_ptr32(this));
+    sub_A22C80(this);
 }
 void RenderRtSettingsSchema1::Load(StreamBase *stream) {
-    sub_A282F0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A282F0(this, stream);
 }
 void RenderRtSettingsSchema1::Unload() {
     sub_A333C0(g4_ptr32(this));
 }
 
 void RenderRtSettingsSchema2::Init() {
-    sub_A22CA0(g4_ptr32(this));
+    sub_A22CA0(this);
 }
 void RenderRtSettingsSchema2::Load(StreamBase *stream) {
-    sub_A28230(g4_ptr32(this), g4_ptr32(stream));
+    sub_A28230(this, stream);
 }
 void RenderRtSettingsSchema2::Unload() {
     sub_A33360(g4_ptr32(this));
 }
 
 void Skill::Init() {
-    sub_A22CC0(g4_ptr32(this));
+    sub_A22CC0(this);
 }
 void Skill::Load(StreamBase *stream) {
-    sub_A28090(g4_ptr32(this), g4_ptr32(stream));
+    sub_A28090(this, stream);
 }
 void Skill::Unload() {
     sub_A332D0(g4_ptr32(this));
 }
 
 void SpawnEntry::Init() {
-    sub_A22D00(g4_ptr32(this));
+    sub_A22D00(this);
 }
 void SpawnEntry::Load(StreamBase *stream) {
-    sub_A27EA0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A27EA0(this, stream);
 }
 void SpawnEntry::Unload() {
     sub_A33200(g4_ptr32(this));
 }
 
 void SpawnGroupName::Init() {
-    sub_A22D40(g4_ptr32(this));
+    sub_A22D40(this);
 }
 void SpawnGroupName::Load(StreamBase *stream) {
-    sub_A24090(g4_ptr32(this), g4_ptr32(stream));
+    sub_A24090(this, stream);
 }
 void SpawnGroupName::Unload() {
     sub_A331B0(g4_ptr32(this));
 }
 
 void CustomBonus::Init() {
-    sub_A22D60(g4_ptr32(this));
+    sub_A22D60(this);
 }
 void CustomBonus::Load(StreamBase *stream) {
-    sub_A22D80(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A22D80(reinterpret_cast<uint8_t *>(this), stream);
 }
 void CustomBonus::Unload() {
     sub_A33190(g4_ptr32(this));
 }
 
 void StockItem::Init() {
-    sub_A22E60(g4_ptr32(this));
+    sub_A22E60(this);
 }
 void StockItem::Load(StreamBase *stream) {
-    sub_A2DAD0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2DAD0(this, stream);
 }
 void StockItem::Unload() {
     sub_A33030(g4_ptr32(this));
 }
 
 void StockItemsExtraSchema::Init() {
-    sub_A230C0(g4_ptr32(this));
+    sub_A230C0(this);
 }
 void StockItemsExtraSchema::Load(StreamBase *stream) {
-    sub_A2D910(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2D910(this, stream);
 }
 void StockItemsExtraSchema::Unload() {
     sub_A32F90(g4_ptr32(this));
 }
 
 void StockSection::Init() {
-    sub_A23100(g4_ptr32(this));
+    sub_A23100(this);
 }
 void StockSection::Load(StreamBase *stream) {
-    sub_A2D5E0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2D5E0(this, stream);
 }
 void StockSection::Unload() {
     sub_A32F20(g4_ptr32(this));
@@ -1584,17 +1584,17 @@ void StocksExtraSchema::Init() {
     g4r_a231c0(g4_ptr32(this));
 }
 void StocksExtraSchema::Load(StreamBase *stream) {
-    sub_A231E0(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A231E0(reinterpret_cast<uint8_t *>(this), stream);
 }
 void StocksExtraSchema::Unload() {
     sub_A32F00(g4_ptr32(this));
 }
 
 void TargetFactor::Init() {
-    sub_A23230(g4_ptr32(this));
+    sub_A23230(this);
 }
 void TargetFactor::Load(StreamBase *stream) {
-    sub_A23260(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A23260(reinterpret_cast<uint8_t *>(this), stream);
 }
 void TargetFactor::Unload() {
     sub_A32EE0(g4_ptr32(this));
@@ -1604,87 +1604,87 @@ void ThreatFactor::Init() {
     g4r_a23300(g4_ptr32(this));
 }
 void ThreatFactor::Load(StreamBase *stream) {
-    sub_A23380(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A23380(reinterpret_cast<uint8_t *>(this), stream);
 }
 void ThreatFactor::Unload() {
     sub_A32EC0(g4_ptr32(this));
 }
 
 void TextureBias::Init() {
-    sub_A23500(g4_ptr32(this));
+    sub_A23500(this);
 }
 void TextureBias::Load(StreamBase *stream) {
-    sub_A27DF0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A27DF0(this, stream);
 }
 void TextureBias::Unload() {
     sub_A32E70(g4_ptr32(this));
 }
 
 void WeaponInfoStruct::Init() {
-    sub_A23530(g4_ptr32(this));
+    sub_A23530(this);
 }
 void WeaponInfoStruct::Load(StreamBase *stream) {
-    sub_A2B8D0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2B8D0(g4_ptr32(this), stream);
 }
 void WeaponInfoStruct::Unload() {
     sub_A32D70(g4_ptr32(this));
 }
 
 void WeaponDeathAnimStruct::Init() {
-    sub_A235B0(g4_ptr32(this));
+    sub_A235B0(this);
 }
 void WeaponDeathAnimStruct::Load(StreamBase *stream) {
-    sub_A27CE0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A27CE0(this, stream);
 }
 void WeaponDeathAnimStruct::Unload() {
     sub_A32D00(g4_ptr32(this));
 }
 
 void DoorsAndSeats::Init() {
-    sub_A235E0(g4_ptr32(this));
+    sub_A235E0(this);
 }
 void DoorsAndSeats::Load(StreamBase *stream) {
-    sub_A27900(g4_ptr32(this), g4_ptr32(stream));
+    sub_A27900(this, stream);
 }
 void DoorsAndSeats::Unload() {
     sub_A32B70(g4_ptr32(this));
 }
 
 void DoorSeatsAndSeatDoorsStruct::Init() {
-    sub_A23640(g4_ptr32(this));
+    sub_A23640(this);
 }
 void DoorSeatsAndSeatDoorsStruct::Load(StreamBase *stream) {
-    sub_A276D0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A276D0(this, stream);
 }
 void DoorSeatsAndSeatDoorsStruct::Unload() {
     sub_A32AC0(g4_ptr32(this));
 }
 
 void VehicleSoundSet::Init() {
-    sub_A23690(g4_ptr32(this));
+    sub_A23690(this);
 }
 void VehicleSoundSet::Load(StreamBase *stream) {
-    sub_A23C20(g4_ptr32(this), g4_ptr32(stream));
+    sub_A23C20(this, stream);
 }
 void VehicleSoundSet::Unload() {
     sub_A32950(g4_ptr32(this));
 }
 
 void VehicleSteeringSetting::Init() {
-    sub_A23720(g4_ptr32(this));
+    sub_A23720(this);
 }
 void VehicleSteeringSetting::Load(StreamBase *stream) {
-    sub_A23780(reinterpret_cast<uint8_t *>(this), g4_ptr32(stream));
+    sub_A23780(reinterpret_cast<uint8_t *>(this), stream);
 }
 void VehicleSteeringSetting::Unload() {
     sub_A32930(g4_ptr32(this));
 }
 
 void StructExample::Init() {
-    sub_A239D0(g4_ptr32(this));
+    sub_A239D0(this);
 }
 void StructExample::Load(StreamBase *stream) {
-    sub_A2D1C0(g4_ptr32(this), g4_ptr32(stream));
+    sub_A2D1C0(this, stream);
 }
 void StructExample::Unload() {
     sub_A32850(g4_ptr32(this));

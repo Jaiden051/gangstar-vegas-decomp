@@ -434,7 +434,7 @@ JetpackPhaseNode0::JetpackPhaseNode0()
 int32_t JetpackPhaseNode0::Evaluate(void *ctx)
 {
     return sub_8FD120(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)),
+        this,
         static_cast<int>(reinterpret_cast<uintptr_t>(ctx))); // G4_PTR32
 }
 
@@ -457,7 +457,7 @@ JetpackPhaseNode1::JetpackPhaseNode1()
 int32_t JetpackPhaseNode1::Evaluate(void *ctx)
 {
     return static_cast<int32_t>(reinterpret_cast<uintptr_t>(sub_8FC9D0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)),
+        this,
         static_cast<int>(reinterpret_cast<uintptr_t>(ctx))))); // G4_PTR32
 }
 
@@ -480,7 +480,7 @@ JetpackPhaseNode2::JetpackPhaseNode2()
 int32_t JetpackPhaseNode2::Evaluate(void *ctx)
 {
     return static_cast<int32_t>(reinterpret_cast<uintptr_t>(sub_8FDB80(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)),
+        this,
         static_cast<int>(reinterpret_cast<uintptr_t>(ctx))))); // G4_PTR32
 }
 
@@ -503,7 +503,7 @@ JetpackPhaseNode3::JetpackPhaseNode3()
 int32_t JetpackPhaseNode3::Evaluate(void *ctx)
 {
     return static_cast<int32_t>(reinterpret_cast<uintptr_t>(sub_8FC280(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)),
+        this,
         static_cast<int>(reinterpret_cast<uintptr_t>(ctx))))); // G4_PTR32
 }
 

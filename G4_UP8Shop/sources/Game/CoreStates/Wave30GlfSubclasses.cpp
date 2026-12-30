@@ -181,7 +181,7 @@ TaskHandlerImpl_SpawnBase::~TaskHandlerImpl_SpawnBase() {
     g4r_775500(reinterpret_cast<uint32_t *>(this));
 }
 bool TaskHandlerImpl_SpawnBase::IsEquivalent(TaskHandlerBase *other) {
-    return sub_774590(g4_ptr32(this), g4_ptr32(other));
+    return sub_774590(this, other);
 }
 void *TaskHandlerImpl_SpawnBase::GetTaskManagerPtr() {
     return reinterpret_cast<void *>(static_cast<uintptr_t>(g4r_7750b0()));
@@ -374,19 +374,19 @@ int CGlitchReadFileStream::Close() {
     return sub_7E5B90(g4_ptr32(this));
 }
 int CGlitchReadFileStream::Read(void *buf, unsigned int sz) {
-    return sub_7E48C0(g4_ptr32(this), g4_ptr32(buf), static_cast<int>(sz));
+    return sub_7E48C0(this, g4_ptr32(buf), static_cast<int>(sz));
 }
 int CGlitchReadFileStream::CanWrite() { return 0; }
 int CGlitchReadFileStream::CanRead() { return 1; }
 int CGlitchReadFileStream::GetSize() const {
-    return sub_7E4800(g4_ptr32(this));
+    return sub_7E4800(this);
 }
 int CGlitchReadFileStream::CanSeek() { return 1; }
 int CGlitchReadFileStream::Seek(int off, glf::ios::seek dir) {
     return sub_7E4830(reinterpret_cast<uint32_t **>(this), off, static_cast<int>(dir));
 }
 int CGlitchReadFileStream::Tell() const {
-    return sub_7E48A0(g4_ptr32(this));
+    return sub_7E48A0(this);
 }
 
 // [22] EmptyApp (D1 0xa86a70 only calls glf::App::Destroy -> = default!)
@@ -462,7 +462,7 @@ int  Application::GetReservedFlag16() { return 0; }
 
 // [25] glf::task_detail::TRunnable<PhysicsUpdateTaskFunctor>
 void PhysicsUpdateTaskFunctor::operator()() const {
-    sub_BC2A60(g4_ptr32(reinterpret_cast<const char *>(this) - 4));
+    sub_BC2A60(reinterpret_cast<const char *>(this) - 4);
 }
 
 namespace glf {
@@ -470,7 +470,7 @@ namespace task_detail {
 
 template <>
 void TRunnable<PhysicsUpdateTaskFunctor>::Run() {
-    sub_BC2A60(g4_ptr32(this));
+    sub_BC2A60(this);
 }
 
 template struct TRunnable<PhysicsUpdateTaskFunctor>;

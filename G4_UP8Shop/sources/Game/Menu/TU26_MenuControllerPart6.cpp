@@ -51,8 +51,9 @@ int sub_BFF090(int a1)
 // Function: sub_BFF0A0  (binary VA: 0xbff0a0)
 // Original: sub_BFF0A0
 // ----------------------------------------------------------------------------
-int sub_BFF0A0(int a1, int a2)
+int sub_BFF0A0(const void *a1_raw, int a2)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   int v2;
   int v3;
   void *v4;

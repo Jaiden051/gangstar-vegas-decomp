@@ -78,8 +78,9 @@ int sub_C22AF0()
 // Function: sub_C22BF0  (binary VA: 0xc22bf0)
 // Original: sub_C22BF0
 // ----------------------------------------------------------------------------
-int sub_C22BF0(int a1, int a2)
+int sub_C22BF0(void *a1_raw, int a2)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int result;
 
   result = *(uint32_t *)(a1 + 12);
@@ -540,8 +541,9 @@ void sub_C23850(uint32_t *a1, int a2)
 // Function: sub_C23940  (binary VA: 0xc23940)
 // Original: sub_C23940
 // ----------------------------------------------------------------------------
-void sub_C23940(int a2, int a3, float a4, int a5_raw)
+void sub_C23940(void *a2_raw, int a3, float a4, int a5_raw)
 {
+  uint8_t *a2 = static_cast<uint8_t *>(a2_raw);
   uint8_t a5 = (uint8_t)a5_raw;
   float result = 0.0f;
   unsigned int v5;

@@ -568,7 +568,7 @@ MissionTweakers::MissionExec::~MissionExec() {
 }
 
 void MissionTweakers::MissionExec::Execute() {
-    sub_AF0E90(g4_ptr32(this));
+    sub_AF0E90(this);
 }
 
 void MissionTweakers::MissionExec::VerifyLayout() {
@@ -722,7 +722,7 @@ GrapherTweakers::GrapherExecScript::~GrapherExecScript() {
 }
 
 void GrapherTweakers::GrapherExecScript::Execute() {
-    sub_BB6500(g4_ptr32(this));
+    sub_BB6500(this);
 }
 
 void GrapherTweakers::GrapherExecScript::VerifyLayout() {
@@ -798,7 +798,7 @@ LocationTweakers::LocationTweakersExec::~LocationTweakersExec() {
 }
 
 void LocationTweakers::LocationTweakersExec::Execute() {
-    sub_BC0A00(g4_ptr32(this));
+    sub_BC0A00(this);
 }
 
 void LocationTweakers::LocationTweakersExec::VerifyLayout() {

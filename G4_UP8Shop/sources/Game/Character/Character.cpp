@@ -309,13 +309,13 @@ void Character::resetCollisions()
 // [39] Binary VA: 0x965de0
 bool Character::hasCollisions() const
 {
-    return sub_965DE0(static_cast<int>(reinterpret_cast<uintptr_t>(this))) != 0; // G4_PTR32
+    return sub_965DE0(this) != 0;
 }
 
 // [40] Binary VA: 0x95e9c0
 int32_t Character::GetLastDamageFilter() const
 {
-    return sub_95E9C0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_95E9C0(this);
 }
 
 // [44] Binary VA: 0x96d610
@@ -339,13 +339,13 @@ int32_t Character::getTargetingOffset() const
 // [48] Binary VA: 0x95ea40
 int32_t Character::getSpawnType()
 {
-    return sub_95EA40(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_95EA40(this);
 }
 
 // [52] Binary VA: 0x95eac0
 bool Character::isDead() const
 {
-    return sub_95EAC0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_95EAC0(this);
 }
 
 // [53] Binary VA: 0x9656d0
@@ -387,13 +387,13 @@ const G4AABBox3Df &Character::getBoundingBox()
 // [62] Binary VA: 0x95ebe0
 bool Character::isAttacked() const
 {
-    return sub_95EBE0(static_cast<int>(reinterpret_cast<uintptr_t>(this))) != 0; // G4_PTR32
+    return sub_95EBE0(this) != 0;
 }
 
 // [64] Binary VA: 0x95e9f0
 bool Character::WasAttackedThisFrame() const
 {
-    return sub_95E9F0(static_cast<int>(reinterpret_cast<uintptr_t>(this))) != 0; // G4_PTR32
+    return sub_95E9F0(this) != 0;
 }
 
 // [66] Binary VA: 0x95ea50
@@ -405,7 +405,7 @@ void Character::setSpawnType(int32_t spawnType)
 // [67] Binary VA: 0x9658c0
 void Character::AwardRespect()
 {
-    sub_9658C0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_9658C0(this);
 }
 
 // [72] Binary VA: 0x965730
@@ -441,7 +441,7 @@ void Character::moveTo(GameObjectInterface *target)
 PhysicsBody *Character::GetPhysicsBody() const
 {
     return reinterpret_cast<PhysicsBody *>(
-        sub_95EA80(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); // G4_PTR32
+        sub_95EA80(this));
 }
 
 // [84] Binary VA: 0x9affd0 (g4r_9affd0)
@@ -523,31 +523,31 @@ void Character::vslot98_v182_detachModularMesh(const char *a)
 // [99] Binary VA: 0x965130
 void Character::accelerate(float value)
 {
-    sub_965130(static_cast<int>(reinterpret_cast<uintptr_t>(this)), FloatBits(value)); // G4_PTR32
+    sub_965130(this, FloatBits(value));
 }
 
 // [100] Binary VA: 0x965160
 void Character::brake(float value) const
 {
-    sub_965160(static_cast<int>(reinterpret_cast<uintptr_t>(this)), FloatBits(value)); // G4_PTR32
+    sub_965160(this, FloatBits(value));
 }
 
 // [101] Binary VA: 0x965190
 void Character::turn(bool right, float value)
 {
-    sub_965190(static_cast<int>(reinterpret_cast<uintptr_t>(this)), right ? 1u : 0u, FloatBits(value)); // G4_PTR32
+    sub_965190(this, right ? 1u : 0u, FloatBits(value));
 }
 
 // [102] Binary VA: 0x9651f0
 void Character::lift(float value)
 {
-    sub_9651F0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), FloatBits(value)); // G4_PTR32
+    sub_9651F0(this, FloatBits(value));
 }
 
 // [103] Binary VA: 0x965220
 void Character::tilt(float pitch, float roll)
 {
-    sub_965220(static_cast<int>(reinterpret_cast<uintptr_t>(this)), FloatBits(pitch), FloatBits(roll)); // G4_PTR32
+    sub_965220(this, FloatBits(pitch), FloatBits(roll));
 }
 
 // [104] Binary VA: 0x9a2440
@@ -613,7 +613,7 @@ void Character::setVehicle(Vehicle *veh)
 Vehicle *Character::getVehicle() const
 {
     return reinterpret_cast<Vehicle *>(
-        static_cast<uintptr_t>(sub_95EA70(static_cast<int>(reinterpret_cast<uintptr_t>(this))))); // G4_PTR32
+        static_cast<uintptr_t>(sub_95EA70(this))); // G4_PTR32
 }
 
 // [115] Binary VA: 0x997260 (g4r_997260), thunk -964 (0x997250)
@@ -684,7 +684,7 @@ double Character::GetNavMeshCostToNeighbor(NavMeshPathFindingNode *node, int32_t
     (void)b;
     return static_cast<double>(sub_9654D0(
         static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(node)), // G4_PTR32
+        node,
         a,
         cost));
 }
@@ -703,7 +703,7 @@ double Character::GetWaypointCostToNeighbor(WaypointPathFindingEdge *edge, int32
 void Character::removeCollisions(bool flag)
 {
     (void)flag;
-    sub_965280(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_965280(this);
 }
 
 // [127] Binary VA: 0x965c50
@@ -789,7 +789,7 @@ void Character::SetParachuteTransparency(bool enable, float a)
 AIController *Character::getAIController() const
 {
     return reinterpret_cast<AIController *>(
-        static_cast<uintptr_t>(sub_95EB40(static_cast<int>(reinterpret_cast<uintptr_t>(this))))); // G4_PTR32
+        static_cast<uintptr_t>(sub_95EB40(this))); // G4_PTR32
 }
 
 // [141] Binary VA: 0x96dbb0

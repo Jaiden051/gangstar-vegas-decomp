@@ -476,8 +476,9 @@ int sub_7F4030(int a1)
 // Function: sub_7F4060  (binary VA: 0x7f4060)
 // Original: sub_7F4060
 // ----------------------------------------------------------------------------
-int sub_7F4060(int a1)
+int sub_7F4060(const void *a1_raw)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   int v1;
   int v2;
   int v4;
@@ -631,7 +632,7 @@ int sub_7F44C0(uint32_t *a1)
 // Function: sub_7F4640  (binary VA: 0x7f4640)
 // Original: sub_7F4640
 // ----------------------------------------------------------------------------
-int sub_7F4640(int a1, int a2, int a3)
+int sub_7F4640(const void *a1, int a2, int a3)
 {
   uint32_t *v3;
   int result;
@@ -748,8 +749,9 @@ LABEL_3:
 // Function: sub_7F4890  (binary VA: 0x7f4890)
 // Original: sub_7F4890
 // ----------------------------------------------------------------------------
-int sub_7F4890(int a1, float *a2)
+int sub_7F4890(void *a1_raw, float *a2)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int *Root;
   float v3; // xmm2_4
   float v4; // xmm1_4
@@ -5928,8 +5930,9 @@ int sub_801C20(int a1, int a2)
 // Function: sub_801C50  (binary VA: 0x801c50)
 // Original: sub_801C50
 // ----------------------------------------------------------------------------
-int sub_801C50(int a1, int a2, uint8_t a3, int a4)
+int sub_801C50(const void *a1_raw, int a2, uint8_t a3, int a4)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   int result;
 
   result = *(uint32_t *)(a1 + 4);
@@ -5972,8 +5975,9 @@ int sub_801CC0(int a1, int a2, int a3, int a4, int a5, int a6)
 // Function: sub_801D10  (binary VA: 0x801d10)
 // Original: sub_801D10
 // ----------------------------------------------------------------------------
-int sub_801D10(int a1, int a2, uint8_t a3, int a4, int a5)
+int sub_801D10(const void *a1_raw, int a2, uint8_t a3, int a4, int a5)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   int result;
 
   result = *(uint32_t *)(a1 + 4);
@@ -7727,8 +7731,9 @@ int sub_804A10(int a1, int a2)
 // Function: sub_804A50  (binary VA: 0x804a50)
 // Original: sub_804A50
 // ----------------------------------------------------------------------------
-int sub_804A50(int a1)
+int sub_804A50(const void *a1_raw)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   return *(uint8_t *)(a1 + 20);
 }
 
@@ -13015,8 +13020,9 @@ void sub_8137B0(uint32_t *a1)
 // Function: sub_813890  (binary VA: 0x813890)
 // Original: sub_813890
 // ----------------------------------------------------------------------------
-void sub_813890(int a1, int a2, char a3)
+void sub_813890(const void *a1_raw, int a2, char a3)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   unsigned int v3;
   int v4;
   int v5;
@@ -14950,8 +14956,9 @@ LABEL_9:
 // Function: sub_8182E0  (binary VA: 0x8182e0)
 // Original: sub_8182E0
 // ----------------------------------------------------------------------------
-long double sub_8182E0(int a1, char *s, char a3)
+long double sub_8182E0(const void *a1_raw, char *s, char a3)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   int v3;
   float v4; // xmm0_4
   int v5;

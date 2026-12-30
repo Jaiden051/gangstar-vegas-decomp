@@ -78,8 +78,8 @@ int32_t WorldPartStaticMesh::m2(int32_t a) { return sub_5E6CD0(g4_ptr32(this), a
 int32_t WorldPartStaticMesh::m3(int32_t a, uint32_t b) { g4r_6055b0(this, a, b); return 0; }
 int32_t WorldPartStaticMesh::m4() { return sub_5E6CE0(g4_ptr32(this)); }
 int32_t WorldPartStaticMesh::m5() { return sub_5E6CC0(); }
-void   *WorldPartStaticMesh::m6() { return sub_5E8370(g4_ptr32(this)); }
-int32_t WorldPartStaticMesh::m7() { return sub_5E6D20(g4_ptr32(this)); }
+void   *WorldPartStaticMesh::m6() { return sub_5E8370(this); }
+int32_t WorldPartStaticMesh::m7() { return sub_5E6D20(this); }
 int32_t WorldPartStaticMesh::m8(int32_t a) { return sub_5E6D30(g4_ptr32(this), a); }
 int32_t WorldPartStaticMesh::OnMeshEvent() { return sub_5E6D10(); }
 
@@ -94,7 +94,7 @@ int32_t WorldPartDynamicMesh::m2(int32_t /*a*/) { return 0; }
 int32_t WorldPartDynamicMesh::m3(int32_t a, uint32_t /*b*/) { return g4r_61b7f0(this, a); }
 int32_t WorldPartDynamicMesh::m4() { return sub_5E6EE0(g4_ptr32(this)); }
 int32_t WorldPartDynamicMesh::m5() { return sub_5E6F00(); }
-void   *WorldPartDynamicMesh::m6() { return sub_5FB970(g4_ptr32(this)); }
+void   *WorldPartDynamicMesh::m6() { return sub_5FB970(this); }
 int32_t WorldPartDynamicMesh::m7() { return sub_5E6F10(); }
 int32_t WorldPartDynamicMesh::m8(int32_t a) { return sub_5E6F20(g4_ptr32(this), a); }
 int32_t WorldPartDynamicMesh::OnStreamA(int a) { return sub_615E50(g4_ptr32(this), a); }
@@ -116,7 +116,7 @@ void WorldPartMeshUploadRunnable::Run() { g4r_5eb8b0(this); }
 WorldPhysicsLoadRunnable::~WorldPhysicsLoadRunnable() {
     sub_67DD80(reinterpret_cast<uint32_t *>(this));
 }
-void WorldPhysicsLoadRunnable::Run() { sub_67E830(g4_ptr32(this)); }
+void WorldPhysicsLoadRunnable::Run() { sub_67E830(this); }
 
 SpawnZoneThreadRunnable::~SpawnZoneThreadRunnable() = default;
 void SpawnZoneThreadRunnable::Run() { sub_778D70(g4_ptr32(this)); }
@@ -149,7 +149,7 @@ int32_t  StreamCFile::Seek(uint32_t pos) { return sub_A32780(g4_ptr32(this), sta
 uint32_t StreamCFile::Peek(void *buffer, uint32_t size) { return static_cast<uint32_t>(sub_A326F0(g4_ptr32(this), buffer, size)); }
 uint32_t StreamCFile::Read(void *buffer, uint32_t size) { return static_cast<uint32_t>(sub_A32670(g4_ptr32(this), buffer, size)); }
 uint32_t StreamCFile::Write(const void *buffer, uint32_t size) {
-    return static_cast<uint32_t>(sub_A32620(g4_ptr32(this), const_cast<void *>(buffer), size));
+    return static_cast<uint32_t>(sub_A32620(this, const_cast<void *>(buffer), size));
 }
 
 void CachedStreamState::Reset() { sub_A86040(g4_ptr32(this)); }
@@ -162,14 +162,14 @@ void CachedStreamState::Clear() { sub_A86080(g4_ptr32(this)); }
 
 // D1: 0xafc670 is identical to IResource::~IResource() (= default avoids double-free!)
 GrapherFileResource::~GrapherFileResource() = default;
-bool GrapherFileResource::NewResourceDetected() { return sub_A998F0(g4_ptr32(this)) != 0; }
+bool GrapherFileResource::NewResourceDetected() { return sub_A998F0(this) != 0; }
 
 // D1: 0xafc6c0 is identical to IResource::~IResource() (= default avoids double-free!)
 FileDatabaseResourceEntry::~FileDatabaseResourceEntry() = default;
 bool FileDatabaseResourceEntry::NewResourceDetected() { return sub_AF47B0(g4_ptr32(this)) != 0; }
 
 const char *TweakerRangeTypeObject::GetTweakerRangeName() const {
-    return sub_8AD6F0(g4_ptr32(this));
+    return sub_8AD6F0(this);
 }
 
 // ============================================================================

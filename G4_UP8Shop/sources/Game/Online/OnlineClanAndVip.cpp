@@ -144,7 +144,7 @@ OfflineStoreManager::OfflineStoreManager()
 
 uint8_t *OfflineStoreManager::vslot0_onTimer()
 {
-    return sub_565620(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_565620(this);
 }
 
 // Binary VA: 0x54eed0 (nop)

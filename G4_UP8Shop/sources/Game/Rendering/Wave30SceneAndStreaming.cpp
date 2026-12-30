@@ -455,12 +455,12 @@ const void *CGridStreamingCuller<CustomNoStreamingFactoryConfig>::getCamera() co
 template <>
 int32_t CGridStreamingCuller<CustomNoStreamingFactoryConfig>::addGridItem(
     uint32_t gridId, void *node, uint32_t id, int32_t **weakPtr, int32_t status, int32_t flags) {
-    return sub_8B0C20(g4_ptr32(this), gridId, g4_ptr32(node), id, reinterpret_cast<int **>(weakPtr), status, flags);
+    return sub_8B0C20(this, gridId, g4_ptr32(node), id, reinterpret_cast<int **>(weakPtr), status, flags);
 }
 template <>
 int32_t CGridStreamingCuller<CustomNoStreamingFactoryConfig>::removeGridItem(
     void *node, uint32_t id, uint32_t gridId, int32_t flags) {
-    return sub_8C24B0(g4_ptr32(this), g4_ptr32(node), id, gridId, flags);
+    return sub_8C24B0(this, g4_ptr32(node), id, gridId, flags);
 }
 template class CGridStreamingCuller<CustomNoStreamingFactoryConfig>;
 
@@ -486,7 +486,7 @@ bool CGameStatic3DTree::intersectWithLeaf(uint32_t leafIdx, uint32_t count,
                                           const glitch::core::vector3d<float> &orig,
                                           const glitch::core::vector3d<float> &dir,
                                           float tMin, float tMax, void *info) const {
-    return sub_4EE5A0(g4_ptr32(this), static_cast<int>(leafIdx), static_cast<int>(count),
+    return sub_4EE5A0(this, static_cast<int>(leafIdx), static_cast<int>(count),
                       const_cast<float *>(reinterpret_cast<const float *>(&orig)),
                       const_cast<float *>(reinterpret_cast<const float *>(&dir)),
                       tMin, tMax, g4_ptr32(info));
@@ -523,24 +523,24 @@ int32_t CHiResStreamingMesh::getSegmentSlot15(int32_t, uint16_t *, uint16_t *) {
 int32_t CHiResStreamingMesh::getSegmentSlot16(int32_t, uint16_t *, uint16_t *) { return sub_5E7190(); }
 int32_t CHiResStreamingMesh::getSegmentSlot17(int32_t, uint32_t *, uint32_t *) { return sub_5E71A0(); }
 int32_t CHiResStreamingMesh::getSegmentSlot18(int32_t, uint32_t *, uint32_t *) { return sub_5E71B0(); }
-int32_t CHiResStreamingMesh::getSegmentSlot19(int32_t a2, int32_t a3) { return sub_5EAAD0(g4_ptr32(this), a2, a3); }
-bool    CHiResStreamingMesh::getSegmentSlot20(int32_t a2) { return sub_5E71C0(g4_ptr32(this), a2); }
+int32_t CHiResStreamingMesh::getSegmentSlot19(int32_t a2, int32_t a3) { return sub_5EAAD0(this, a2, a3); }
+bool    CHiResStreamingMesh::getSegmentSlot20(int32_t a2) { return sub_5E71C0(this, a2); }
 G4GlitchIntrusivePtrSret CHiResStreamingMesh::getSegmentMeshBuffer(int32_t a2) {
-    G4GlitchIntrusivePtrSret out; sub_5EAC50(reinterpret_cast<uint32_t *>(&out), g4_ptr32(this), a2); return out;
+    G4GlitchIntrusivePtrSret out; sub_5EAC50(reinterpret_cast<uint32_t *>(&out), this, a2); return out;
 }
 G4GlitchIntrusivePtrSret CHiResStreamingMesh::getSegmentMaterial(int32_t a2) {
-    G4GlitchIntrusivePtrSret out; sub_5EABA0(reinterpret_cast<uint32_t *>(&out), g4_ptr32(this), a2); return out;
+    G4GlitchIntrusivePtrSret out; sub_5EABA0(reinterpret_cast<uint32_t *>(&out), this, a2); return out;
 }
-int32_t CHiResStreamingMesh::setSegmentEnabled(int32_t a2, char enable) { return sub_5E6D70(g4_ptr32(this), a2, enable); }
-int32_t CHiResStreamingMesh::getSegmentSlot24(int32_t a2) { return sub_5E71E0(g4_ptr32(this), a2); }
-int32_t CHiResStreamingMesh::getSegmentSlot25(int32_t a2) { return sub_5E7200(g4_ptr32(this), a2); }
+int32_t CHiResStreamingMesh::setSegmentEnabled(int32_t a2, char enable) { return sub_5E6D70(this, a2, enable); }
+int32_t CHiResStreamingMesh::getSegmentSlot24(int32_t a2) { return sub_5E71E0(this, a2); }
+int32_t CHiResStreamingMesh::getSegmentSlot25(int32_t a2) { return sub_5E7200(this, a2); }
 int32_t CHiResStreamingMesh::getSegmentSlot26() { return sub_5E7220(); }
 int32_t CHiResStreamingMesh::getSegmentSlot27() { return sub_5E7230(); }
 int32_t CHiResStreamingMesh::getSegmentSlot28() { return sub_5E7240(); }
 int32_t CHiResStreamingMesh::getSegmentSlot29() { return sub_5E7250(); }
 int32_t CHiResStreamingMesh::getSegmentSlot30(int32_t, int32_t, int32_t, int32_t, uint32_t *, uint32_t *, int32_t) { return 0; }
 int32_t CHiResStreamingMesh::getSegmentSlot31(uint32_t **, uint32_t, int32_t, int32_t) { return 0; }
-int32_t CHiResStreamingMesh::getSegmentSlot32(int32_t a2) { return sub_5E7280(g4_ptr32(this), a2); }
+int32_t CHiResStreamingMesh::getSegmentSlot32(int32_t a2) { return sub_5E7280(this, a2); }
 int32_t CHiResStreamingMesh::v_hiresSlot33(int32_t a2, char a3) { return g4r_5e8cb0(g4_ptr32(this), a2, a3); }
 int32_t CHiResStreamingMesh::v_extSlot02() { return sub_5EAD20(g4_ptr32(this)); }
 void    CHiResStreamingMesh::v_extSlot03() { g4r_5ea6e0(this); }
@@ -566,13 +566,13 @@ void CCustomSceneCuller::start(glitch::scene::CSceneManager *smgr, const void *r
                const_cast<uint32_t **>(reinterpret_cast<uint32_t *const *>(rootNode)));
 }
 void CCustomSceneCuller::start(glitch::scene::CSceneManager *smgr, const void *nodeList, int32_t) {
-    sub_85BAA0(g4_ptr32(this), g4_ptr32(smgr), g4_ptr32(nodeList));
+    sub_85BAA0(this, g4_ptr32(smgr), g4_ptr32(nodeList));
 }
 void CCustomSceneCuller::notifyHierarchyChanged(glitch::scene::ISceneNode *node, glitch::scene::ISceneNode *parent) {
-    sub_85BB10(g4_ptr32(this), g4_ptr32(node), g4_ptr32(parent));
+    sub_85BB10(this, g4_ptr32(node), g4_ptr32(parent));
 }
 void CCustomSceneCuller::notifyCameraChanged(glitch::scene::CSceneManager *smgr) {
-    sub_85BB40(g4_ptr32(this), g4_ptr32(smgr));
+    sub_85BB40(this, g4_ptr32(smgr));
 }
 
 // 11. CustomTexturePolicy (0x205ee28; D1 identical to CDefaultTexturePolicy -> = default)
@@ -601,7 +601,7 @@ int32_t CGameStreamingFactoryBase::v_slot07(int32_t a2, uint32_t *a3, int32_t a4
 }
 int32_t CGameStreamingFactoryBase::v_slot15() { return sub_8ADFB0(); }
 G4StreamingSret8 CGameStreamingFactoryBase::v_createSlot16() {
-    G4StreamingSret8 out; sub_8B7540(g4_ptr32(&out), g4_ptr32(this)); return out;
+    G4StreamingSret8 out; sub_8B7540(g4_ptr32(&out), this); return out;
 }
 int32_t CGameStreamingFactoryBase::v_slot17(int32_t a2) { return sub_8ADFC0(g4_ptr32(this), a2); }
 
@@ -610,7 +610,7 @@ CGameStreamingFactory::~CGameStreamingFactory() {
     g4_drop_vbase_ref(m_ptr18, 16u);
 }
 G4StreamingSret8 CGameStreamingFactory::v_createSlot16() {
-    G4StreamingSret8 out; sub_8B7770(g4_ptr32(&out), g4_ptr32(this)); return out;
+    G4StreamingSret8 out; sub_8B7770(g4_ptr32(&out), this); return out;
 }
 
 // 14. CSegmentedMeshV2Impl (0x2062388)
@@ -620,13 +620,13 @@ G4GlitchIntrusivePtrSret CSegmentedMeshV2Impl::clone() const {
 }
 uint32_t CSegmentedMeshV2Impl::getMeshBufferCount() const { return static_cast<uint32_t>(sub_8AE1B0(g4_ptr32(this))); }
 G4GlitchIntrusivePtrSret CSegmentedMeshV2Impl::getMeshBuffer(uint32_t nr) const {
-    G4GlitchIntrusivePtrSret out; sub_8B1CE0(reinterpret_cast<int *>(&out), g4_ptr32(this), static_cast<int>(nr)); return out;
+    G4GlitchIntrusivePtrSret out; sub_8B1CE0(reinterpret_cast<int *>(&out), this, static_cast<int>(nr)); return out;
 }
 G4GlitchIntrusivePtrSret CSegmentedMeshV2Impl::getMaterial(uint32_t nr) const {
-    G4GlitchIntrusivePtrSret out; sub_8B1D50(reinterpret_cast<volatile int32_t **>(&out), g4_ptr32(this), static_cast<int>(nr)); return out;
+    G4GlitchIntrusivePtrSret out; sub_8B1D50(reinterpret_cast<volatile int32_t **>(&out), this, static_cast<int>(nr)); return out;
 }
 G4GlitchIntrusivePtrSret CSegmentedMeshV2Impl::getMaterialVertexAttributeMap(uint32_t nr) const {
-    G4GlitchIntrusivePtrSret out; sub_8B1C90(reinterpret_cast<volatile int32_t **>(&out), g4_ptr32(this), static_cast<int>(nr)); return out;
+    G4GlitchIntrusivePtrSret out; sub_8B1C90(reinterpret_cast<volatile int32_t **>(&out), this, static_cast<int>(nr)); return out;
 }
 void CSegmentedMeshV2Impl::setMaterial(uint32_t nr, const void *mat, const void *attrMap) {
     sub_8B73D0(g4_ptr32(this), nr,
@@ -678,10 +678,10 @@ int32_t CSegmentedMeshV2Impl::v_implSlot40(int32_t a2) { return sub_8AE5A0(g4_pt
 int32_t CSegmentedMeshV2Impl::v_implSlot41(int32_t a2, int32_t a3) { return sub_8AE5D0(g4_ptr32(this), a2, a3); }
 int32_t CSegmentedMeshV2Impl::v_implSlot42(int32_t a2, int32_t a3) { return sub_8AE5F0(g4_ptr32(this), a2, a3); }
 G4GlitchIntrusivePtrSret CSegmentedMeshV2Impl::v_implSlot43(int32_t a2) {
-    G4GlitchIntrusivePtrSret out; sub_8AE610(reinterpret_cast<uint32_t *>(&out), g4_ptr32(this), a2); return out;
+    G4GlitchIntrusivePtrSret out; sub_8AE610(reinterpret_cast<uint32_t *>(&out), this, a2); return out;
 }
 G4GlitchIntrusivePtrSret CSegmentedMeshV2Impl::v_implSlot44(int32_t a2) {
-    G4GlitchIntrusivePtrSret out; sub_8AE630(reinterpret_cast<uint32_t *>(&out), g4_ptr32(this), a2); return out;
+    G4GlitchIntrusivePtrSret out; sub_8AE630(reinterpret_cast<uint32_t *>(&out), this, a2); return out;
 }
 
 // 15. CCustomGridStreamingManager (0x2062448; SPLIT dtor omits CBaseGridStreamingManager!)
@@ -722,8 +722,8 @@ void CStreamingRegistererItem::operator delete(void *p) noexcept {
 }
 CStreamingRegistererItem::~CStreamingRegistererItem() = default;
 void CStreamingRegistererItem::add(void *node, uint32_t id, void *weakPtr, uint32_t status, uint32_t flags) {
-    sub_8AE680(g4_ptr32(this), g4_ptr32(node), static_cast<int>(id),
-               g4_ptr32(weakPtr), static_cast<int>(status), static_cast<int>(flags));
+    sub_8AE680(this, node, static_cast<int>(id),
+               weakPtr, static_cast<int>(status), static_cast<int>(flags));
 }
 void CStreamingRegistererItem::remove(void *node, uint32_t id, void *weakPtr, uint32_t flags) {
     sub_8AE6D0(g4_ptr32(this), g4_ptr32(node), static_cast<int>(id),
@@ -842,25 +842,25 @@ void CHiResBatchMeshSceneNode::onRegisterSceneNodeInternal(const void *ctx) {
     sub_61D2E0(__m128d{}, g4_ptr32(this), g4_ptr32(ctx));
 }
 const glitch::core::aabbox3d<float> &CHiResBatchMeshSceneNode::getBoundingBox() const {
-    return *reinterpret_cast<const glitch::core::aabbox3d<float> *>(static_cast<uintptr_t>(sub_5E6F30(g4_ptr32(this))));
+    return *reinterpret_cast<const glitch::core::aabbox3d<float> *>(static_cast<uintptr_t>(sub_5E6F30(this)));
 }
 const glitch::core::aabbox3d<float> &CHiResBatchMeshSceneNode::getTransformedBoundingBox() const {
-    return *reinterpret_cast<const glitch::core::aabbox3d<float> *>(static_cast<uintptr_t>(sub_5E6F50(g4_ptr32(this))));
+    return *reinterpret_cast<const glitch::core::aabbox3d<float> *>(static_cast<uintptr_t>(sub_5E6F50(this)));
 }
 void CHiResBatchMeshSceneNode::getTransformedBoundingBox(const void *ctx, glitch::core::aabbox3d<float> &out) const {
-    sub_5E8C30(g4_ptr32(this), g4_ptr32(ctx), reinterpret_cast<uint32_t *>(&out));
+    sub_5E8C30(this, g4_ptr32(ctx), reinterpret_cast<uint32_t *>(&out));
 }
 void CHiResBatchMeshSceneNode::getCullingData(glitch::scene::ICullingDataConsumer &consumer) {
     sub_5E6F70(g4_ptr32(this), g4_ptr32(&consumer));
 }
 G4GlitchIntrusivePtrSret CHiResBatchMeshSceneNode::getMaterial(uint32_t num) const {
-    G4GlitchIntrusivePtrSret out; sub_5E7070(g4_ptr32(&out), g4_ptr32(this), static_cast<int>(num)); return out;
+    G4GlitchIntrusivePtrSret out; sub_5E7070(g4_ptr32(&out), this, static_cast<int>(num)); return out;
 }
-int CHiResBatchMeshSceneNode::getMaterialCount() { return sub_5E70B0(g4_ptr32(this)); }
+int CHiResBatchMeshSceneNode::getMaterialCount() { return sub_5E70B0(this); }
 void CHiResBatchMeshSceneNode::setAutomaticCulling(const void *ctx, int32_t state) {
-    sub_5E70D0(g4_ptr32(this), g4_ptr32(ctx), state);
+    sub_5E70D0(g4_ptr32(this), ctx, state);
 }
-int32_t CHiResBatchMeshSceneNode::getAutomaticCulling(const void *) const { return sub_5E70F0(g4_ptr32(this)); }
+int32_t CHiResBatchMeshSceneNode::getAutomaticCulling(const void *) const { return sub_5E70F0(this); }
 int CHiResBatchMeshSceneNode::getType() { return sub_5E7100(); }
 void CHiResBatchMeshSceneNode::serializeAttributes(void *, glitch::io::SAttributeReadWriteOptions *) const {}
 void CHiResBatchMeshSceneNode::deserializeAttributes(void *, glitch::io::SAttributeReadWriteOptions *) {}
@@ -869,7 +869,7 @@ G4GlitchIntrusivePtrSret CHiResBatchMeshSceneNode::clone() const {
 }
 void CHiResBatchMeshSceneNode::setMesh(const void *) {}
 G4GlitchIntrusivePtrSret CHiResBatchMeshSceneNode::getMesh() const {
-    G4GlitchIntrusivePtrSret out; sub_5EA6A0(reinterpret_cast<uint32_t *>(&out), g4_ptr32(this)); return out;
+    G4GlitchIntrusivePtrSret out; sub_5EA6A0(reinterpret_cast<uint32_t *>(&out), this); return out;
 }
 void CHiResBatchMeshSceneNode::v_batchSlot73() {}
 
@@ -947,7 +947,7 @@ CGameNamedEmptySceneNode::~CGameNamedEmptySceneNode() {
     g4_w30_destroy_glitch_str(&m_uidString);
 }
 void *CGameNamedEmptySceneNode::getUID() {
-    return reinterpret_cast<void *>(static_cast<uintptr_t>(sub_85BB90(g4_ptr32(this))));
+    return reinterpret_cast<void *>(static_cast<uintptr_t>(sub_85BB90(this)));
 }
 
 // 26. CSkySceneNode (0x2061810; SPLIT VTT dtor omits ISceneNode::Destroy!)
@@ -1003,7 +1003,7 @@ const glitch::core::aabbox3d<float> &CSkySceneNode::getBoundingBox() const {
     return *reinterpret_cast<const glitch::core::aabbox3d<float> *>(static_cast<uintptr_t>(sub_85BC90(g4_ptr32(this))));
 }
 void CSkySceneNode::getCullingData(glitch::scene::ICullingDataConsumer &consumer) {
-    sub_85BCA0(g4_ptr32(this), g4_ptr32(&consumer));
+    sub_85BCA0(this, &consumer);
 }
 int CSkySceneNode::getMaterialCount() { return sub_85BCF0(); }
 int CSkySceneNode::getType() { return sub_8AD620(); }
@@ -1038,7 +1038,7 @@ const glitch::core::aabbox3d<float> &CStreamingGridSceneNode::getBoundingBox() c
     return *reinterpret_cast<const glitch::core::aabbox3d<float> *>(static_cast<uintptr_t>(sub_8AD9F0(g4_ptr32(this))));
 }
 void CStreamingGridSceneNode::getCullingData(glitch::scene::ICullingDataConsumer &consumer) {
-    sub_8ADA00(g4_ptr32(this), g4_ptr32(&consumer));
+    sub_8ADA00(this, &consumer);
 }
 int CStreamingGridSceneNode::getType() { return sub_8ADA30(); }
 G4GlitchIntrusivePtrSret CStreamingGridSceneNode::clone() const {
@@ -1074,23 +1074,23 @@ CStreamingBatchMeshSceneNodeA::~CStreamingBatchMeshSceneNodeA() {
 void CStreamingBatchMeshSceneNodeA::renderInternal(void *ctx) { sub_8CA440(g4_ptr32(this), g4_ptr32(ctx)); }
 void CStreamingBatchMeshSceneNodeA::onRegisterSceneNodeInternal(const void *ctx) { sub_8B6E40(g4_ptr32(this), g4_ptr32(ctx)); }
 const glitch::core::aabbox3d<float> &CStreamingBatchMeshSceneNodeA::getBoundingBox() const {
-    return *reinterpret_cast<const glitch::core::aabbox3d<float> *>(static_cast<uintptr_t>(sub_8ADFE0(g4_ptr32(this))));
+    return *reinterpret_cast<const glitch::core::aabbox3d<float> *>(static_cast<uintptr_t>(sub_8ADFE0(this)));
 }
 const glitch::core::aabbox3d<float> &CStreamingBatchMeshSceneNodeA::getTransformedBoundingBox() const {
-    return *reinterpret_cast<const glitch::core::aabbox3d<float> *>(static_cast<uintptr_t>(sub_8AE000(g4_ptr32(this))));
+    return *reinterpret_cast<const glitch::core::aabbox3d<float> *>(static_cast<uintptr_t>(sub_8AE000(this)));
 }
 void CStreamingBatchMeshSceneNodeA::getTransformedBoundingBox(const void *ctx, glitch::core::aabbox3d<float> &out) const {
-    sub_8AF880(g4_ptr32(this), g4_ptr32(ctx), reinterpret_cast<uint32_t *>(&out));
+    sub_8AF880(this, g4_ptr32(ctx), reinterpret_cast<uint32_t *>(&out));
 }
 void CStreamingBatchMeshSceneNodeA::getCullingData(glitch::scene::ICullingDataConsumer &consumer) {
-    sub_8AE020(g4_ptr32(this), g4_ptr32(&consumer));
+    sub_8AE020(this, &consumer);
 }
 G4GlitchIntrusivePtrSret CStreamingBatchMeshSceneNodeA::getMaterial(uint32_t num) const {
-    G4GlitchIntrusivePtrSret out; sub_8AE0B0(g4_ptr32(&out), g4_ptr32(this), static_cast<int>(num)); return out;
+    G4GlitchIntrusivePtrSret out; sub_8AE0B0(g4_ptr32(&out), this, static_cast<int>(num)); return out;
 }
 int CStreamingBatchMeshSceneNodeA::getMaterialCount() { return sub_8AE0F0(g4_ptr32(this)); }
 void CStreamingBatchMeshSceneNodeA::setAutomaticCulling(const void *ctx, int32_t state) {
-    sub_8AE110(g4_ptr32(this), g4_ptr32(ctx), state);
+    sub_8AE110(this, ctx, state);
 }
 int32_t CStreamingBatchMeshSceneNodeA::getAutomaticCulling(const void *) const { return sub_8AE130(g4_ptr32(this)); }
 int CStreamingBatchMeshSceneNodeA::getType() { return sub_8AE140(); }
@@ -1101,7 +1101,7 @@ G4GlitchIntrusivePtrSret CStreamingBatchMeshSceneNodeA::clone() const {
 }
 void CStreamingBatchMeshSceneNodeA::setMesh(const void *) {}
 G4GlitchIntrusivePtrSret CStreamingBatchMeshSceneNodeA::getMesh() const {
-    G4GlitchIntrusivePtrSret out; sub_8B1C30(reinterpret_cast<uint32_t *>(&out), g4_ptr32(this)); return out;
+    G4GlitchIntrusivePtrSret out; sub_8B1C30(reinterpret_cast<uint32_t *>(&out), this); return out;
 }
 void CStreamingBatchMeshSceneNodeA::v_batchSlot73() {
     g4r_8d62e0(reinterpret_cast<uint32_t *>(this));
@@ -1117,10 +1117,10 @@ void CStreamingBatchMeshSceneNodeB::onRegisterSceneNodeInternal(const void *ctx)
     sub_8D2490(__m128d{}, g4_ptr32(this), g4_ptr32(ctx));
 }
 const glitch::core::aabbox3d<float> &CStreamingBatchMeshSceneNodeB::getBoundingBox() const {
-    return *reinterpret_cast<const glitch::core::aabbox3d<float> *>(static_cast<uintptr_t>(sub_8ADAD0(g4_ptr32(this))));
+    return *reinterpret_cast<const glitch::core::aabbox3d<float> *>(static_cast<uintptr_t>(sub_8ADAD0(this)));
 }
 const glitch::core::aabbox3d<float> &CStreamingBatchMeshSceneNodeB::getTransformedBoundingBox() const {
-    return *reinterpret_cast<const glitch::core::aabbox3d<float> *>(static_cast<uintptr_t>(sub_8ADAF0(g4_ptr32(this))));
+    return *reinterpret_cast<const glitch::core::aabbox3d<float> *>(static_cast<uintptr_t>(sub_8ADAF0(this)));
 }
 void CStreamingBatchMeshSceneNodeB::getTransformedBoundingBox(const void *ctx, glitch::core::aabbox3d<float> &out) const {
     sub_8AF810(g4_ptr32(this), g4_ptr32(ctx), reinterpret_cast<uint32_t *>(&out));
@@ -1129,11 +1129,11 @@ void CStreamingBatchMeshSceneNodeB::getCullingData(glitch::scene::ICullingDataCo
     g4r_8b1570(reinterpret_cast<uint32_t *>(this), &consumer);
 }
 G4GlitchIntrusivePtrSret CStreamingBatchMeshSceneNodeB::getMaterial(uint32_t num) const {
-    G4GlitchIntrusivePtrSret out; sub_8ADB10(g4_ptr32(&out), g4_ptr32(this), static_cast<int>(num)); return out;
+    G4GlitchIntrusivePtrSret out; sub_8ADB10(g4_ptr32(&out), this, static_cast<int>(num)); return out;
 }
 int CStreamingBatchMeshSceneNodeB::getMaterialCount() { return sub_8ADB50(g4_ptr32(this)); }
 void CStreamingBatchMeshSceneNodeB::setAutomaticCulling(const void *ctx, int32_t state) {
-    sub_8ADB70(g4_ptr32(this), g4_ptr32(ctx), state);
+    sub_8ADB70(this, ctx, state);
 }
 int32_t CStreamingBatchMeshSceneNodeB::getAutomaticCulling(const void *) const { return sub_8ADB90(g4_ptr32(this)); }
 int CStreamingBatchMeshSceneNodeB::getType() { return sub_8ADBA0(); }
@@ -1144,7 +1144,7 @@ G4GlitchIntrusivePtrSret CStreamingBatchMeshSceneNodeB::clone() const {
 }
 void CStreamingBatchMeshSceneNodeB::setMesh(const void *) {}
 G4GlitchIntrusivePtrSret CStreamingBatchMeshSceneNodeB::getMesh() const {
-    G4GlitchIntrusivePtrSret out; sub_8B1C60(reinterpret_cast<uint32_t *>(&out), g4_ptr32(this)); return out;
+    G4GlitchIntrusivePtrSret out; sub_8B1C60(reinterpret_cast<uint32_t *>(&out), this); return out;
 }
 void CStreamingBatchMeshSceneNodeB::v_batchSlot73() {}
 

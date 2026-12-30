@@ -199,7 +199,7 @@ bool SwfHud::SetWorldToScreenPosition(const G4Vec3f &pos, const char *name,
 }
 
 void SwfHud::GetViewport(G4Rectf &outRect) {
-    sub_7F4890(g4_ptr32(this), reinterpret_cast<float *>(&outRect));
+    sub_7F4890(this, reinterpret_cast<float *>(&outRect));
 }
 
 // Derived-only D1 (MUST_SPLIT from g4r_8132c0): tears down the 4 RB-tree maps;

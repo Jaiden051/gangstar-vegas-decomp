@@ -152,11 +152,11 @@ GSMain::MainMenu::MainMenu()
     audioMgr[75] = 0;
 
     float listenerPos[3] = { -1000000.0f, 1000000.0f, 0.0f };
-    sub_AB1340(static_cast<int>(reinterpret_cast<uintptr_t>(getVoxListenerSingleton())), listenerPos); // G4_PTR32
+    sub_AB1340(getVoxListenerSingleton(), listenerPos);
 
     float listenerAt[3] = { 0.0f, 1.0f, 0.0f };
     float listenerUp[3] = { 0.0f, 0.0f, 1.0f };
-    sub_AB1390(static_cast<int>(reinterpret_cast<uintptr_t>(getVoxListenerSingleton())), listenerAt, listenerUp); // G4_PTR32
+    sub_AB1390(getVoxListenerSingleton(), listenerAt, listenerUp);
 }
 
 // Binary VA: 0xc0fbd0 (D1) / 0xc0ff00 (D0)

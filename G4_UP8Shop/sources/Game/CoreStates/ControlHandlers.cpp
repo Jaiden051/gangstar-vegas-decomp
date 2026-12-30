@@ -99,7 +99,7 @@ void OnFootControlHandler::deactivate()
 void OnFootControlHandler::setTarget(LevelObject *target)
 {
     sub_9A9540(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)),   // G4_PTR32
+        this,
         static_cast<int>(reinterpret_cast<uintptr_t>(target))); // G4_PTR32
 }
 
@@ -173,7 +173,7 @@ void DrivingControlHandler::enter(float, bool)
 
 void DrivingControlHandler::exit()
 {
-    sub_9C7D90(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_9C7D90(this);
 }
 
 void DrivingControlHandler::activate()
@@ -189,7 +189,7 @@ void DrivingControlHandler::deactivate()
 void DrivingControlHandler::setTarget(LevelObject *target)
 {
     sub_9AC740(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)),   // G4_PTR32
+        this,
         static_cast<int>(reinterpret_cast<uintptr_t>(target))); // G4_PTR32
 }
 
@@ -258,7 +258,7 @@ void FlyingControlHandler::enter(float transitionTime, bool)
 {
     int bits = 0;
     std::memcpy(&bits, &transitionTime, sizeof(bits));
-    sub_BFF0A0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), bits); // G4_PTR32
+    sub_BFF0A0(this, bits);
 }
 
 void FlyingControlHandler::exit()
@@ -325,12 +325,12 @@ void SniperControlHandler::onEvent(const IEvent *evt, const EventManager *)
 
 void SniperControlHandler::enter(float transitionTime, bool)
 {
-    sub_9CD230(static_cast<int>(reinterpret_cast<uintptr_t>(this)), transitionTime); // G4_PTR32
+    sub_9CD230(this, transitionTime);
 }
 
 void SniperControlHandler::exit()
 {
-    sub_9D2C40(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_9D2C40(this);
 }
 
 bool SniperControlHandler::entering()
@@ -356,7 +356,7 @@ void SniperControlHandler::deactivate()
 void SniperControlHandler::setTarget(LevelObject *target)
 {
     sub_9A9510(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)),   // G4_PTR32
+        this,
         static_cast<int>(reinterpret_cast<uintptr_t>(target))); // G4_PTR32
 }
 
@@ -394,7 +394,7 @@ void TurretControlHandler::onEvent(const IEvent *evt, const EventManager *)
 {
     sub_9ED9E0(
         0.0L,
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         reinterpret_cast<uint32_t *>(const_cast<IEvent *>(evt)));
 }
 
@@ -428,7 +428,7 @@ void TurretControlHandler::deactivate()
 void TurretControlHandler::setTarget(LevelObject *target)
 {
     sub_9AC710(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)),   // G4_PTR32
+        this,
         static_cast<int>(reinterpret_cast<uintptr_t>(target))); // G4_PTR32
 }
 

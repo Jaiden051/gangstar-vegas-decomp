@@ -37,25 +37,25 @@ IGLAds::~IGLAds() = default;
 GLAdsAndroid::~GLAdsAndroid() = default;
 
 void GLAdsAndroid::v02() { sub_B79430(); }
-int32_t GLAdsAndroid::v03(int a2, char a3) { return sub_B78EE0(g4_ptr32(this), a2, a3); }
+int32_t GLAdsAndroid::v03(int a2, char a3) { return sub_B78EE0(this, a2, a3); }
 int32_t GLAdsAndroid::v04() { return sub_B78E10(); }
-int32_t GLAdsAndroid::v05(int a2) { return sub_B78260(g4_ptr32(this), a2); }
-int32_t GLAdsAndroid::v06(int a2) { return sub_B791E0(g4_ptr32(this), a2); }
-void GLAdsAndroid::v07(int a2, int a3, int a4, int a5) { sub_B792F0(g4_ptr32(this), a2, a3, a4, a5); }
-int32_t GLAdsAndroid::v08(int a2, int a3, int a4) { return sub_B790E0(g4_ptr32(this), a2, a3, a4); }
+int32_t GLAdsAndroid::v05(int a2) { return sub_B78260(this, a2); }
+int32_t GLAdsAndroid::v06(int a2) { return sub_B791E0(this, a2); }
+void GLAdsAndroid::v07(int a2, int a3, int a4, int a5) { sub_B792F0(this, a2, a3, a4, a5); }
+int32_t GLAdsAndroid::v08(int a2, int a3, int a4) { return sub_B790E0(this, a2, a3, a4); }
 int32_t GLAdsAndroid::v09() { return sub_B79010(); }
-int32_t GLAdsAndroid::v10(int a2) { return sub_B78D00(g4_ptr32(this), a2); }
-void GLAdsAndroid::v11(int a2) { sub_B78BF0(g4_ptr32(this), a2); }
-int32_t GLAdsAndroid::v12(int a2) { return sub_B78590(g4_ptr32(this), a2); }
-int32_t GLAdsAndroid::v13(int a2) { return sub_B78480(g4_ptr32(this), a2); }
-int32_t GLAdsAndroid::v14(int a2) { return sub_B78370(g4_ptr32(this), a2); }
-void GLAdsAndroid::v15(int a2) { sub_B788C0(g4_ptr32(this), a2); }
-void GLAdsAndroid::v16(int a2) { sub_B78AE0(g4_ptr32(this), a2); }
-void GLAdsAndroid::v17(int a2) { sub_B789D0(g4_ptr32(this), a2); }
-int32_t GLAdsAndroid::v18(int a2) { return sub_B786A0(g4_ptr32(this), a2); }
-int32_t GLAdsAndroid::v19(int a2) { return sub_B787B0(g4_ptr32(this), a2); }
-void GLAdsAndroid::v20(uint8_t a2) { sub_B795E0(g4_ptr32(this), a2); }
-void GLAdsAndroid::v21(int a2) { sub_B79500(g4_ptr32(this), a2); }
+int32_t GLAdsAndroid::v10(int a2) { return sub_B78D00(this, a2); }
+void GLAdsAndroid::v11(int a2) { sub_B78BF0(this, a2); }
+int32_t GLAdsAndroid::v12(int a2) { return sub_B78590(this, a2); }
+int32_t GLAdsAndroid::v13(int a2) { return sub_B78480(this, a2); }
+int32_t GLAdsAndroid::v14(int a2) { return sub_B78370(this, a2); }
+void GLAdsAndroid::v15(int a2) { sub_B788C0(this, a2); }
+void GLAdsAndroid::v16(int a2) { sub_B78AE0(this, a2); }
+void GLAdsAndroid::v17(int a2) { sub_B789D0(this, a2); }
+int32_t GLAdsAndroid::v18(int a2) { return sub_B786A0(this, a2); }
+int32_t GLAdsAndroid::v19(int a2) { return sub_B787B0(this, a2); }
+void GLAdsAndroid::v20(uint8_t a2) { sub_B795E0(this, a2); }
+void GLAdsAndroid::v21(int a2) { sub_B79500(this, a2); }
 void GLAdsAndroid::setCb08(void *cb) { sub_B65A00(g4_ptr32(this), g4_ptr32(cb)); }
 void GLAdsAndroid::setCb04(void *cb) { sub_B659F0(g4_ptr32(this), g4_ptr32(cb)); }
 void GLAdsAndroid::setCb18(void *cb) { sub_B65A40(g4_ptr32(this), g4_ptr32(cb)); }
@@ -84,15 +84,15 @@ xml_tree_walker::~xml_tree_walker() = default;
 xpath_exception::~xpath_exception() noexcept = default;
 
 void xml_writer_file::write(const void *data, size_t size) {
-    sub_B67BA0(g4_ptr32(this), const_cast<void *>(data), size);
+    sub_B67BA0(this, const_cast<void *>(data), size);
 }
 
 void xml_writer_glf_stream::write(const void *data, size_t size) {
-    sub_B65CE0(g4_ptr32(this), g4_ptr32(data), static_cast<int>(size));
+    sub_B65CE0(this, g4_ptr32(data), static_cast<int>(size));
 }
 
 void xml_writer_stream::write(const void *data, size_t size) {
-    sub_B67E60(g4_ptr32(this), g4_ptr32(data), static_cast<unsigned int>(size));
+    sub_B67E60(this, g4_ptr32(data), static_cast<unsigned int>(size));
 }
 
 bool xml_tree_walker::begin(void * /*node*/) {
@@ -138,7 +138,7 @@ int32_t VSLayerSound::Update(int32_t a) {
 
 int32_t VSLayerSound::Mix(void *buf, int32_t *out) {
     return static_cast<int32_t>(reinterpret_cast<uintptr_t>(
-        sub_B65FC0(g4_ptr32(this), reinterpret_cast<uint32_t *>(buf), out))); // G4_PTR32
+        sub_B65FC0(this, reinterpret_cast<uint32_t *>(buf), out)));
 }
 
 // D1: 0xb72410 is identical to VSSound::~VSSound (empty derived dtor prevents double-free!)
@@ -153,7 +153,7 @@ int32_t VSEventSound::Update(int32_t a) {
 }
 
 int32_t VSEventSound::Mix(void *buf, int32_t *out) {
-    return sub_B660B0(reinterpret_cast<uint32_t *>(this), g4_ptr32(buf), out);
+    return sub_B660B0(reinterpret_cast<uint32_t *>(this), buf, out);
 }
 
 // D1: 0xbc2730 (frees +0x38 == m_eventFields[13] via VoxFreeInternal)
@@ -203,7 +203,7 @@ int32_t VSTurboDumpEvent::GetState() {
 }
 
 int32_t VSTurboDumpEvent::Process(void *a, int32_t *b) {
-    return sub_B85DA0(g4_ptr32(this), reinterpret_cast<int *>(a), g4_ptr32(b));
+    return sub_B85DA0(this, reinterpret_cast<int *>(a), b);
 }
 
 // D1: 0xb8f5d0 (g4r_b8f5d0) already frees +0x38 (m_eventFields[13]) — clear before ~VSEvent() chains!
@@ -217,7 +217,7 @@ void *VSSimpleEvent::BindSound(const char *name) {
 }
 
 int32_t VSSimpleEvent::Process(void *a, int32_t *b) {
-    return sub_B68140(g4_ptr32(this), reinterpret_cast<int *>(a), b);
+    return sub_B68140(this, reinterpret_cast<int *>(a), b);
 }
 
 // ============================================================================
@@ -291,31 +291,31 @@ VehicleSounds::~VehicleSounds() {
 }
 
 int VehicleSounds::GetData(int *buf, int nbSamples, int flags) {
-    return sub_B66160(g4_ptr32(this), g4_ptr32(buf), nbSamples, flags);
+    return sub_B66160(this, g4_ptr32(buf), nbSamples, flags);
 }
 
 int32_t VehicleSounds::Get3DEmitterParameters(uint32_t *out) {
-    return sub_B661A0(g4_ptr32(this), g4_ptr32(out));
+    return sub_B661A0(this, g4_ptr32(out));
 }
 
 int32_t VehicleSounds::Get3DPositionState(uint32_t *out) {
-    return sub_B661D0(g4_ptr32(this), g4_ptr32(out));
+    return sub_B661D0(this, g4_ptr32(out));
 }
 
 int32_t VehicleSounds::Get3DVelocityState(uint32_t *out) {
-    return sub_B66200(g4_ptr32(this), g4_ptr32(out));
+    return sub_B66200(this, g4_ptr32(out));
 }
 
 int32_t VehicleSounds::Set3DEmitterParameters(uint32_t *in) {
-    return sub_B66230(g4_ptr32(this), g4_ptr32(in));
+    return sub_B66230(this, g4_ptr32(in));
 }
 
 int32_t VehicleSounds::Set3DPositionState(uint32_t *in) {
-    return sub_B66260(g4_ptr32(this), g4_ptr32(in));
+    return sub_B66260(this, g4_ptr32(in));
 }
 
 int32_t VehicleSounds::Set3DVelocityState(uint32_t *in) {
-    return sub_B66290(g4_ptr32(this), g4_ptr32(in));
+    return sub_B66290(this, g4_ptr32(in));
 }
 
 } // namespace vs

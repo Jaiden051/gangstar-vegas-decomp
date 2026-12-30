@@ -117,14 +117,14 @@ void LevelUpButton::OnShow()
     uint32_t qtyStr[7];
     *reinterpret_cast<void **>(qtyStr) = &dword_213B814;
 
-    int skillPoints = sub_5B8020(static_cast<int>(reinterpret_cast<uintptr_t>(GetPlayerProfileSingleton())), 1); // G4_PTR32
+    int skillPoints = sub_5B8020(GetPlayerProfileSingleton(), 1);
     sub_5B82B0(
         static_cast<int>(reinterpret_cast<uintptr_t>(GetPlayerProfileSingleton())),
         static_cast<int>(reinterpret_cast<uintptr_t>(qtyStr)),
         1,
         skillPoints); // G4_PTR32
 
-    int remaining = sub_5B8020(static_cast<int>(reinterpret_cast<uintptr_t>(GetPlayerProfileSingleton())), 1); // G4_PTR32
+    int remaining = sub_5B8020(GetPlayerProfileSingleton(), 1);
     uint32_t ig = getIGraphicHud();
     if (remaining <= 0)
     {

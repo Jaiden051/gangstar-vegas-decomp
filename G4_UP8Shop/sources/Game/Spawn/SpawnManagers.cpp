@@ -84,7 +84,7 @@ PickupableManager::PickupableManager()
                          ? static_cast<void *>(&unk_20D4D80)
                          : nullptr;
     uint32_t parentNode = static_cast<uint32_t>(sub_5B9810(
-        static_cast<int>(reinterpret_cast<uintptr_t>(worldObj)))); // G4_PTR32
+        worldObj));
 
     uint32_t *createdNode = nullptr;
     addFn(&createdNode, sceneMgr, "empty", parentNode);

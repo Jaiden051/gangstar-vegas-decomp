@@ -300,7 +300,7 @@ void Car::DeclareProperties()
 
 void Car::PostLoadProperties()
 {
-    sub_8DCE70(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DCE70(this);
 }
 
 const void *Car::GetRtti() const
@@ -368,7 +368,7 @@ void Car::playDriveSfx(uint32_t /*dt*/)
 
 double Car::GetWheelWidth() const
 {
-    return static_cast<double>(sub_8DBCD0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); // G4_PTR32
+    return static_cast<double>(sub_8DBCD0(this));
 }
 
 void Car::CreateBody()
@@ -388,12 +388,12 @@ void Car::UpdateCollision(int32_t dt)
 
 void Car::PostLoad(bool flag)
 {
-    sub_8DC0E0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), flag ? 1 : 0); // G4_PTR32
+    sub_8DC0E0(this, flag ? 1 : 0);
 }
 
 double Car::getMaxSpeed() const
 {
-    return static_cast<double>(sub_95F080(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); // G4_PTR32
+    return static_cast<double>(sub_95F080(this));
 }
 
 void Car::UpdateVFX(bool flag)
@@ -521,7 +521,7 @@ bool Hovercraft::hasWheels() const
 
 double Hovercraft::getMaxSpeed() const
 {
-    return static_cast<double>(sub_95F220(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); // G4_PTR32
+    return static_cast<double>(sub_95F220(this));
 }
 
 void Hovercraft::UpdateVFX(bool flag)
@@ -609,7 +609,7 @@ int32_t Boat::getProperty(int32_t propId) const
 void Boat::SpecialUpdateStatus(PhysicsVehicleStatus &st)
 {
     sub_8DCFD0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         reinterpret_cast<float *>(&st));
 }
 
@@ -646,7 +646,7 @@ void Boat::PostLoad(bool flag)
 
 double Boat::getMaxSpeed() const
 {
-    return static_cast<double>(sub_95F030(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); // G4_PTR32
+    return static_cast<double>(sub_95F030(this));
 }
 
 void Boat::UpdateVFX(bool flag)

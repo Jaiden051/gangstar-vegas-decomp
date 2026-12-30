@@ -66,7 +66,7 @@ WantedLevelManager::WantedLevelManager()
     }
     void *tweakMgr = (byte_20D4D24 == 0) ? static_cast<void *>(&unk_20D4D20) : nullptr;
     m_policeConnectionsMod = static_cast<float>(sub_8182E0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(tweakMgr)), // G4_PTR32
+        tweakMgr,
         const_cast<char *>("Wanted_PoliceConnections"),
         0));
 }

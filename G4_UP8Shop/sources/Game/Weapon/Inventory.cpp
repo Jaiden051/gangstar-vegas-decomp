@@ -173,7 +173,7 @@ bool Inventory::InitEquipment()
     m_currentWeaponIdx = 0;
     int *profileMgr = sub_59D770();
     uint32_t *fistItem = reinterpret_cast<uint32_t *>(
-        static_cast<uintptr_t>(sub_5B5800(static_cast<int>(reinterpret_cast<uintptr_t>(profileMgr)), 126))); // G4_PTR32
+        static_cast<uintptr_t>(sub_5B5800(profileMgr, 126))); // G4_PTR32
     int *profileMgr2 = sub_59D770();
     sub_5B6CE0(profileMgr2, fistItem, 1);
 
@@ -196,7 +196,7 @@ bool Inventory::InitEquipment()
 bool Inventory::Equip(int32_t oid, bool select)
 {
     int *profileMgr = sub_59D770();
-    int32_t slot = sub_5B77D0(static_cast<int>(reinterpret_cast<uintptr_t>(profileMgr)), oid); // G4_PTR32
+    int32_t slot = sub_5B77D0(profileMgr, oid);
     if (slot < 0)
         return false;
 
@@ -221,7 +221,7 @@ bool Inventory::Equip(int32_t oid, bool select)
     if (!found)
     {
         int *profileMgr2 = sub_59D770();
-        int item = sub_5B5800(static_cast<int>(reinterpret_cast<uintptr_t>(profileMgr2)), oid); // G4_PTR32
+        int item = sub_5B5800(profileMgr2, oid);
         if (item == 0 || G4_VCALL<int>(item, 44) <= 0)
             return false;
 
@@ -231,7 +231,7 @@ bool Inventory::Equip(int32_t oid, bool select)
             return false;
 
         void *modeMgr = GetSaveOrModeSingleton();
-        char flag = sub_804A50(static_cast<int>(reinterpret_cast<uintptr_t>(modeMgr))); // G4_PTR32
+        char flag = sub_804A50(modeMgr);
         sub_5B31B0(weaponPtr, flag);
         sub_962000(&static_cast<uint32_t *>(m_weapons.m_start)[slot], weaponPtr + 12);
     }
@@ -312,7 +312,7 @@ done_search:
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_835490), &dword_20D49A0, &unk_20D1280);
     }
     int *hudMgr = (byte_20D49A8 == 0) ? reinterpret_cast<int *>(&dword_20D49A0) : nullptr;
-    sub_82A560(static_cast<int>(reinterpret_cast<uintptr_t>(hudMgr)), 6); // G4_PTR32
+    sub_82A560(hudMgr, 6);
 }
 
 // Binary VA: 0x8dc7a0
@@ -358,7 +358,7 @@ bool UnlimitedInventory::InitEquipment()
 bool UnlimitedInventory::Equip(int32_t oid, bool select)
 {
     int *profileMgr = sub_59D770();
-    int32_t slot = sub_5B77D0(static_cast<int>(reinterpret_cast<uintptr_t>(profileMgr)), oid); // G4_PTR32
+    int32_t slot = sub_5B77D0(profileMgr, oid);
     if (slot < 0)
         return false;
 
@@ -388,7 +388,7 @@ bool UnlimitedInventory::Equip(int32_t oid, bool select)
             return false;
 
         void *modeMgr = GetSaveOrModeSingleton();
-        char flag = sub_804A50(static_cast<int>(reinterpret_cast<uintptr_t>(modeMgr))); // G4_PTR32
+        char flag = sub_804A50(modeMgr);
         sub_5B31B0(weaponPtr, flag);
         sub_962000(&static_cast<uint32_t *>(m_weapons.m_start)[slot], weaponPtr + 12);
     }
@@ -429,7 +429,7 @@ bool VehicleInventory::InitEquipment()
 bool VehicleInventory::Equip(int32_t oid, bool select)
 {
     int *profileMgr = sub_59D770();
-    int32_t slot = sub_5B77D0(static_cast<int>(reinterpret_cast<uintptr_t>(profileMgr)), oid); // G4_PTR32
+    int32_t slot = sub_5B77D0(profileMgr, oid);
     if (slot < 0)
         return false;
 
@@ -459,7 +459,7 @@ bool VehicleInventory::Equip(int32_t oid, bool select)
             return false;
 
         void *modeMgr = GetSaveOrModeSingleton();
-        char flag = sub_804A50(static_cast<int>(reinterpret_cast<uintptr_t>(modeMgr))); // G4_PTR32
+        char flag = sub_804A50(modeMgr);
         sub_5B31B0(weaponPtr, flag);
         sub_962000(&static_cast<uint32_t *>(m_weapons.m_start)[slot], weaponPtr + 12);
     }

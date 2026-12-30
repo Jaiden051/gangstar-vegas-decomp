@@ -163,7 +163,7 @@ extern char g4sym_5b3af0[] __asm__("_Z10sub_5B3AF0i");
 extern char g4sym_5b4920[] __asm__("_Z10sub_5B4920i");
 extern char g4sym_5b54d0[] __asm__("_Z10sub_5B54D0i");
 extern char g4sym_5b7020[] __asm__("_Z10sub_5B7020Pj");
-extern char g4sym_5b9810[] __asm__("_Z10sub_5B9810i");
+extern char g4sym_5b9810[] __asm__("_Z10sub_5B9810PKv");
 extern char g4sym_5b9820[] __asm__("_Z10sub_5B9820Pji");
 extern char g4sym_5bfe60[] __asm__("_Z10sub_5BFE60i");
 extern char g4sym_5c0010[] __asm__("_Z10sub_5C0010i");

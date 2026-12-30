@@ -85,7 +85,7 @@ void TaxiSideMission::begin(const G4Vec3f &pos, int32_t level, int32_t &outTimeM
 bool TaxiSideMission::pickUp(const G4Vec3f &pos, int32_t &, float &, int32_t)
 {
     return (static_cast<uint8_t>(sub_659FD0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         reinterpret_cast<float *>(const_cast<G4Vec3f *>(&pos)))) != 0);
 }
 
@@ -100,7 +100,7 @@ void TaxiSideMission::end() {}
 
 void TaxiSideMission::clean()
 {
-    sub_65C1F0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_65C1F0(this);
 }
 
 int32_t TaxiSideMission::getMoneyReward() { return 3000; }
@@ -148,7 +148,7 @@ DeliverySideMission::~DeliverySideMission()
 void DeliverySideMission::begin(const G4Vec3f &pos, int32_t level, int32_t &outTimeMs, float &outMoney)
 {
     sub_66D380(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         reinterpret_cast<float *>(const_cast<G4Vec3f *>(&pos)),
         level,
         reinterpret_cast<uint32_t *>(&outTimeMs),
@@ -158,8 +158,8 @@ void DeliverySideMission::begin(const G4Vec3f &pos, int32_t level, int32_t &outT
 bool DeliverySideMission::pickUp(const G4Vec3f &pos, int32_t &outTimeMs, float &outMoney, int32_t)
 {
     return (static_cast<uint8_t>(sub_65C790(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(&pos)), // G4_PTR32
+        this,
+        &pos,
         static_cast<int>(reinterpret_cast<uintptr_t>(&outTimeMs)), // G4_PTR32
         &outMoney)) != 0);
 }
@@ -167,7 +167,7 @@ bool DeliverySideMission::pickUp(const G4Vec3f &pos, int32_t &outTimeMs, float &
 bool DeliverySideMission::dropOff(const G4Vec3f &pos, int32_t)
 {
     return (static_cast<uint8_t>(sub_65C620(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         reinterpret_cast<float *>(const_cast<G4Vec3f *>(&pos)))) != 0);
 }
 
@@ -231,19 +231,19 @@ void AmbulanceSideMission::begin(const G4Vec3f &pos, int32_t level, int32_t &out
 
 bool AmbulanceSideMission::pickUp(const G4Vec3f &, int32_t &, float &, int32_t)
 {
-    return (static_cast<uint8_t>(sub_65A930(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) != 0); // G4_PTR32
+    return (static_cast<uint8_t>(sub_65A930(this)) != 0);
 }
 
 bool AmbulanceSideMission::dropOff(const G4Vec3f &, int32_t)
 {
-    return (static_cast<uint8_t>(sub_65A0D0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) != 0); // G4_PTR32
+    return (static_cast<uint8_t>(sub_65A0D0(this)) != 0);
 }
 
 void AmbulanceSideMission::end() {}
 
 void AmbulanceSideMission::clean()
 {
-    sub_6715F0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_6715F0(this);
 }
 
 int32_t AmbulanceSideMission::getMoneyReward() { return 2000; }

@@ -68,7 +68,7 @@ void CGameColladaMeshSceneNodeA::onRegisterSceneNodeInternal(const void *ctx) {
 }
 
 void CGameColladaMeshSceneNodeA::getCullingData(glitch::scene::ICullingDataConsumer &consumer) {
-    sub_85BBA0(g4_ptr32(this), g4_ptr32(&consumer));
+    sub_85BBA0(this, &consumer);
 }
 
 // ============================================================================
@@ -102,7 +102,7 @@ void CustomRootSceneNode::onAnimate(float dt) {
 }
 
 void CustomRootSceneNode::getCullingData(glitch::scene::ICullingDataConsumer &consumer) {
-    sub_85BBE0(g4_ptr32(this), g4_ptr32(&consumer));
+    sub_85BBE0(this, &consumer);
 }
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-11: Game Rendering & Glitch Subclasses) ===
