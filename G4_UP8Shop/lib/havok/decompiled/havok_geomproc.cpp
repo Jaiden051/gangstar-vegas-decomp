@@ -211,7 +211,7 @@ namespace hkAlgorithm {
 namespace __hkMatrix4UtilAlgo {
   template <typename A1, typename A2, typename A3, typename A4> inline int *setInverse(A1 a1, A2 a2, A3 a3, A4 a4) { return hkMatrix4UtilAlgo::setInverse(g4_arg_cast<int *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<float *>(a4)); }
 }
-template <typename A1, typename A2, typename A3> static inline void *g4_HashTable_SingleEdge_insert(A1 a1, A2 a2, A3 a3) { return (void *)(uintptr_t)(uint32_t)hkGeometryProcessing::HashTable_hkgpMesh_SingleEdge_hkCo_c5ad91::insert(g4_arg_cast<int *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<uint32_t *>(a3)); } // G4_PTR32
+template <typename A1, typename A2, typename A3> static inline void *g4_HashTable_SingleEdge_insert(A1 a1, A2 a2, A3 a3) { return hkGeometryProcessing::HashTable_hkgpMesh_SingleEdge_hkCo_c5ad91::insert(g4_arg_cast<int *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<uint32_t *>(a3)); }
 namespace hkgpConvexHullImpl {
   int *clearHorizon(uint32_t *a1, int *a2, int **a3, unsigned int *a4);
 }

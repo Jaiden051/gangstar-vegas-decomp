@@ -21,7 +21,7 @@ extern "C" int32_t g4r_688c50(const void *g4p_a1);
 
 // Direct typed declaration resolving to `_Z10sub_6C13B0Pji` in Core/RecoveredDecompFuncs.inl
 // (bypasses DFD's variadic `int sub_6C13B0(...)` declaration).
-extern int sub_6C13B0(uint32_t *a1, int a2);
+extern int sub_6C13B0(uint32_t *a1, const void *a2);
 
 namespace {
 
@@ -1709,7 +1709,7 @@ bool PhysicsHavokAirplaneBody::Create(const PhysicsBodyCInfo &info)
 {
     return static_cast<uint8_t>(sub_6C13B0(
         reinterpret_cast<uint32_t *>(this),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&info)))) != 0; // G4_PTR32
+        &info)) != 0;
 }
 
 // Binary VA: 0x6d2500

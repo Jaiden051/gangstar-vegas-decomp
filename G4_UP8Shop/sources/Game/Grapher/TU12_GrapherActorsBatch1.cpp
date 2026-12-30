@@ -1886,7 +1886,7 @@ void sub_822670(const void *a1_raw)
     v6 = nullptr;
     if ( byte_20D4AC4 == 0 )
       v6 = (int *)(&dword_20D4AC0);
-    sub_AC4FE0((vox::EmitterHandle::Self *)v10, (int)(uintptr_t)(v6), (glf::Self *)"menu_pause", 1028443341);
+    sub_AC4FE0((vox::EmitterHandle::Self *)v10, v6, (glf::Self *)"menu_pause", 1028443341);
     vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v10);
     if ( (*(uint8_t *)(a1 + 58) & 0x20) != 0 )
     {

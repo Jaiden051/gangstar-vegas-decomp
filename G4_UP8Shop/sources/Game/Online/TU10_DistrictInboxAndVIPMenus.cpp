@@ -5289,7 +5289,7 @@ LABEL_28:
   }
   if ( byte_20D3530 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3530) != 0 )
   {
-    sub_ACCC60((int)(uintptr_t)(&unk_20D3540));
+    sub_ACCC60(&unk_20D3540);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3530);
     __cxa_atexit((void (*)(void *))sub_ACDC20, &unk_20D3540, &unk_20D1280);
   }
@@ -5433,7 +5433,7 @@ void sub_781B70()
   v0 = nullptr;
   if ( byte_20D4AC4 == 0 )
     v0 = (int *)(&dword_20D4AC0);
-  sub_AC4FE0((vox::EmitterHandle::Self *)v1, (int)(uintptr_t)(v0), (glf::Self *)"sfx_menu_cannot_buy", 1028443341);
+  sub_AC4FE0((vox::EmitterHandle::Self *)v1, v0, (glf::Self *)"sfx_menu_cannot_buy", 1028443341);
   vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v1);
 }
 
@@ -5455,7 +5455,7 @@ void sub_781C40()
   v0 = nullptr;
   if ( byte_20D4AC4 == 0 )
     v0 = (int *)(&dword_20D4AC0);
-  sub_AC4FE0((vox::EmitterHandle::Self *)v1, (int)(uintptr_t)(v0), (glf::Self *)"sfx_menu_map_lists_close", 1028443341);
+  sub_AC4FE0((vox::EmitterHandle::Self *)v1, v0, (glf::Self *)"sfx_menu_map_lists_close", 1028443341);
   vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v1);
 }
 
@@ -5477,7 +5477,7 @@ void sub_781D10()
   v0 = nullptr;
   if ( byte_20D4AC4 == 0 )
     v0 = (int *)(&dword_20D4AC0);
-  sub_AC4FE0((vox::EmitterHandle::Self *)v1, (int)(uintptr_t)(v0), (glf::Self *)"sfx_menu_map_lists_open", 1028443341);
+  sub_AC4FE0((vox::EmitterHandle::Self *)v1, v0, (glf::Self *)"sfx_menu_map_lists_open", 1028443341);
   vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v1);
 }
 
@@ -5499,7 +5499,7 @@ void sub_781DE0()
   v0 = nullptr;
   if ( byte_20D4AC4 == 0 )
     v0 = (int *)(&dword_20D4AC0);
-  sub_AC4FE0((vox::EmitterHandle::Self *)v1, (int)(uintptr_t)(v0), (glf::Self *)"sfx_menu_select", 1028443341);
+  sub_AC4FE0((vox::EmitterHandle::Self *)v1, v0, (glf::Self *)"sfx_menu_select", 1028443341);
   vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v1);
 }
 
@@ -5521,7 +5521,7 @@ void sub_781EB0()
   v0 = nullptr;
   if ( byte_20D4AC4 == 0 )
     v0 = (int *)(&dword_20D4AC0);
-  sub_AC4FE0((vox::EmitterHandle::Self *)v1, (int)(uintptr_t)(v0), (glf::Self *)"tutorial_close", 1028443341);
+  sub_AC4FE0((vox::EmitterHandle::Self *)v1, v0, (glf::Self *)"tutorial_close", 1028443341);
   vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v1);
 }
 
@@ -6021,7 +6021,7 @@ void sub_782FA0(long double a1, int a2)
   v7 = nullptr;
   if ( byte_20D4AC4 == 0 )
     v7 = (int *)(&dword_20D4AC0);
-  sub_AC4FE0((vox::EmitterHandle::Self *)v12, (int)(uintptr_t)(v7), (glf::Self *)"sfx_sniper_zoom", 1028443341);
+  sub_AC4FE0((vox::EmitterHandle::Self *)v12, v7, (glf::Self *)"sfx_sniper_zoom", 1028443341);
   vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v12);
 }
 
@@ -6078,7 +6078,7 @@ void sub_783180(int a1)
   sub_59CE50((int)(uintptr_t)(v8));
   if ( byte_20D3530 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3530) != 0 )
   {
-    sub_ACCC60((int)(uintptr_t)(&unk_20D3540));
+    sub_ACCC60(&unk_20D3540);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3530);
     __cxa_atexit((void (*)(void *))sub_ACDC20, &unk_20D3540, &unk_20D1280);
   }
@@ -6515,7 +6515,7 @@ void sub_7839D0(int a1)
     v2 = (int)(uintptr_t)(v6);
     if ( v4 != 0 )
     {
-      sub_ACCC60((int)(uintptr_t)(&unk_20D3540));
+      sub_ACCC60(&unk_20D3540);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3530);
       __cxa_atexit((void (*)(void *))sub_ACDC20, &unk_20D3540, &unk_20D1280);
       v2 = (int)(uintptr_t)(v6);
@@ -6714,7 +6714,7 @@ void sub_783D20(int a1)
 LABEL_9:
     if ( byte_20D3530 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3530) != 0 )
     {
-      sub_ACCC60((int)(uintptr_t)(&unk_20D3540));
+      sub_ACCC60(&unk_20D3540);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3530);
       __cxa_atexit((void (*)(void *))sub_ACDC20, &unk_20D3540, &unk_20D1280);
     }
@@ -6751,7 +6751,7 @@ LABEL_9:
     gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v36);
     if ( byte_20D3530 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3530) != 0 )
     {
-      sub_ACCC60((int)(uintptr_t)(&unk_20D3540));
+      sub_ACCC60(&unk_20D3540);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3530);
       __cxa_atexit((void (*)(void *))sub_ACDC20, &unk_20D3540, &unk_20D1280);
     }
@@ -14994,7 +14994,7 @@ int sub_793C30(int a1, int a2, int a3, int a4)
     sub_59CE50((int)(uintptr_t)(v14));
     if ( byte_20D3530 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3530) != 0 )
     {
-      sub_ACCC60((int)(uintptr_t)(&unk_20D3540));
+      sub_ACCC60(&unk_20D3540);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3530);
       __cxa_atexit((void (*)(void *))sub_ACDC20, &unk_20D3540, &unk_20D1280);
     }
@@ -15141,7 +15141,7 @@ void sub_793F20(int a1)
   sub_59CE50((int)(uintptr_t)(v10));
   if ( byte_20D3530 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3530) != 0 )
   {
-    sub_ACCC60((int)(uintptr_t)(&unk_20D3540));
+    sub_ACCC60(&unk_20D3540);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3530);
     __cxa_atexit((void (*)(void *))sub_ACDC20, &unk_20D3540, &unk_20D1280);
   }
@@ -15268,7 +15268,7 @@ void sub_794200(int a1)
   sub_59CE50((int)(uintptr_t)(v12));
   if ( byte_20D3530 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3530) != 0 )
   {
-    sub_ACCC60((int)(uintptr_t)(&unk_20D3540));
+    sub_ACCC60(&unk_20D3540);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3530);
     __cxa_atexit((void (*)(void *))sub_ACDC20, &unk_20D3540, &unk_20D1280);
   }
@@ -15337,7 +15337,7 @@ int sub_7948F0()
 
   if ( byte_20D3530 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3530) != 0 )
   {
-    sub_ACCC60((int)(uintptr_t)(&unk_20D3540));
+    sub_ACCC60(&unk_20D3540);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3530);
     __cxa_atexit((void (*)(void *))sub_ACDC20, &unk_20D3540, &unk_20D1280);
   }
@@ -21766,7 +21766,7 @@ void sub_7A2320(int a1)
   gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v34);
   if ( byte_20D3530 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3530) != 0 )
   {
-    sub_ACCC60((int)(uintptr_t)(&unk_20D3540));
+    sub_ACCC60(&unk_20D3540);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3530);
     __cxa_atexit((void (*)(void *))sub_ACDC20, &unk_20D3540, &unk_20D1280);
   }
@@ -21875,7 +21875,7 @@ void sub_7A2320(int a1)
   }
   if ( byte_20D3530 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3530) != 0 )
   {
-    sub_ACCC60((int)(uintptr_t)(&unk_20D3540));
+    sub_ACCC60(&unk_20D3540);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3530);
     __cxa_atexit((void (*)(void *))sub_ACDC20, &unk_20D3540, &unk_20D1280);
   }
@@ -24424,7 +24424,7 @@ void sub_7A90C0(long double a1, int a2)
       v5 = sub_5F28E0();
       sub_AC41A0(a1, (int)(uintptr_t)(v5), v2);
       v6 = sub_5F28E0();
-      sub_AC4FE0((vox::EmitterHandle::Self *)v9, (int)(uintptr_t)(v6), (glf::Self *)"sfx_car_radio_tune", 1028443341);
+      sub_AC4FE0((vox::EmitterHandle::Self *)v9, v6, (glf::Self *)"sfx_car_radio_tune", 1028443341);
       vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v9);
     }
     else
@@ -48818,7 +48818,7 @@ int (**sub_7D7AD0(long double a1, int a2))(int)
   v7 = nullptr;
   if ( byte_20D4AC4 == 0 )
     v7 = (int *)(&dword_20D4AC0);
-  sub_AC4FE0((vox::EmitterHandle::Self *)v11, (int)(uintptr_t)(v7), (glf::Self *)"sfx_menu_minus_plus", 1028443341);
+  sub_AC4FE0((vox::EmitterHandle::Self *)v11, v7, (glf::Self *)"sfx_menu_minus_plus", 1028443341);
   vox::EmitterHandle::opAssign((vox::EmitterHandle::Self *)&dword_20D6500, (const vox::EmitterHandle::Self *)v11);
   vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v11);
   sub_6E54B0(v10);
@@ -51599,7 +51599,7 @@ int sub_7E0BE0(int a1)
   }
   grapher::ActorManager::FireManualEvent((grapher::ActorManager::Self *)&unk_20D5B60, "CloseInGameMenu", nullptr);
   v1 = sub_5F28E0();
-  sub_AC4FE0((vox::EmitterHandle::Self *)v13, (int)(uintptr_t)(v1), (glf::Self *)"menu_unpause", 1028443341);
+  sub_AC4FE0((vox::EmitterHandle::Self *)v13, v1, (glf::Self *)"menu_unpause", 1028443341);
   vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v13);
   sub_B9D390(dword_20DDDC0, 1);
   sub_776320((gameswf::String::Self *)v11, (gameswf::Self *)&unk_1B15112);

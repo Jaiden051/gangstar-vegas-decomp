@@ -310,7 +310,7 @@ void sub_AB4920(int a2, vox::EmitterHandle::Self *a3, int a4, int a5);
 void sub_AB4ED0(int a1, vox::EmitterHandle::Self *a2, char *s);
 vox::EmitterHandle::Self * sub_AB54D0(vox::EmitterHandle::Self *a1, int a2);
 int sub_AB58B0(int a1, vox::EmitterHandle::Self *a2, char *a3);
-vox::EmitterHandle::Self * sub_AC4FE0(vox::EmitterHandle::Self *a1, int a2, glf::Self *a3, int a4);
+vox::EmitterHandle::Self * sub_AC4FE0(vox::EmitterHandle::Self *a1, const void *a2, glf::Self *a3, int a4);
 vox::EmitterHandle::Self * sub_AC50D0(vox::EmitterHandle::Self *a1, int a2, glf::Self *a3, int *a4, int a5);
 void sub_966250(vox::Handle::Self *a1, vox::Handle::Self *a2, int a3);
 void sub_977950(vox::EmitterHandle::Self *a1);

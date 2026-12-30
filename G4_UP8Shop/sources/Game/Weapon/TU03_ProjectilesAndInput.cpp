@@ -2540,10 +2540,10 @@ int * sub_5AB130(int *a1, int a2, int *a3, int *a4)
 // Function: sub_5AB200  (binary VA: 0x5ab200)
 // Original: sub_5AB200
 // ----------------------------------------------------------------------------
-int sub_5AB200()
+void *sub_5AB200()
 {
   GameObjectManager *inst = new (&dword_20D4A60) GameObjectManager();
-  return static_cast<int>(reinterpret_cast<uintptr_t>(inst->m_lists)); // G4_PTR32
+  return inst->m_lists;
 }
 
 // ----------------------------------------------------------------------------

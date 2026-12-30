@@ -19913,8 +19913,9 @@ void sub_AC4D50(long double a1, int a2)
 // Function: sub_AC4FE0  (binary VA: 0xac4fe0)
 // Original: sub_AC4FE0
 // ----------------------------------------------------------------------------
-vox::EmitterHandle::Self * sub_AC4FE0(vox::EmitterHandle::Self *a1, int a2, glf::Self *a3, int a4)
+vox::EmitterHandle::Self * sub_AC4FE0(vox::EmitterHandle::Self *a1, const void *a2_raw, glf::Self *a3, int a4)
 {
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   vox::EmitterHandle::Self *result;
   union {
     alignas(8) uint8_t _g4_raw[40];
@@ -19944,7 +19945,7 @@ vox::EmitterHandle::Self * sub_AC4FE0(vox::EmitterHandle::Self *a1, int a2, glf:
     v8 = 0;
     v9 = 0;
     v10 = 0;
-    sub_AC3450(a1, a2, 2, a3, v5);
+    sub_AC3450(a1, (int)(uintptr_t)a2, 2, a3, v5);
     return a1;
   }
   else
@@ -23947,9 +23948,9 @@ LABEL_11:
 // Function: sub_ACCC60  (binary VA: 0xaccc60)
 // Original: MenuDebug::MenuDebug()
 // ----------------------------------------------------------------------------
-int sub_ACCC60(int a1)
+int sub_ACCC60(void *a1)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(static_cast<uint32_t>(a1)))) MenuDebug(); // G4_PTR32
+  new (a1) MenuDebug();
   return 0;
 }
 
@@ -23992,7 +23993,7 @@ char * sub_ACDA70(char *a1)
 
   if ( byte_20D3530 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3530) != 0 )
   {
-    sub_ACCC60((int)(uintptr_t)(&unk_20D3540));
+    sub_ACCC60(&unk_20D3540);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3530);
     __cxa_atexit((void (*)(void *))sub_ACDC20, &unk_20D3540, &unk_20D1280);
   }

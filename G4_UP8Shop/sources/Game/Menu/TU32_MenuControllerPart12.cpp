@@ -4205,9 +4205,9 @@ int sub_C170A0(const void *a1_raw)
 // Function: sub_C170B0  (binary VA: 0xc170b0)
 // Original: sub_C170B0
 // ----------------------------------------------------------------------------
-int sub_C170B0(int a1)
+void *sub_C170B0(int a1)
 {
-  int result;
+  void *result;
   const char *v2;
   void *v3;
   uint32_t *v4;
@@ -4229,7 +4229,7 @@ int sub_C170B0(int a1)
   _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 24u);
   _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
 
-  result = G4_VCALL<int>(a1, 168);
+  result = G4_VCALL<void *>(a1, 168);
   v2 = (const char *)result;
   if ( result != 0 )
   {
@@ -4245,7 +4245,7 @@ int sub_C170B0(int a1)
     v9 = (int *)sub_5B9810((int)(uintptr_t)(v3));
     while ( 1 )
     {
-      result = (int)(uintptr_t)glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v10, v2, "gun_arrow-node"); // G4_PTR32: pointer narrowed to int (32-bit only) // (sret, node, uid)
+      result = glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)&v10, v2, "gun_arrow-node"); // (sret, node, uid)
       v4 = v10;
       if ( v10 == nullptr )
         break;

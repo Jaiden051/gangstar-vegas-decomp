@@ -444,7 +444,7 @@ void Persistence::BlockHashMap::Read(DataStream *stream)
                 uint32_t *newNode = reinterpret_cast<uint32_t *>(opNew(0x24u));
                 if (newNode != reinterpret_cast<uint32_t *>(-16))
                     std::memcpy(newNode + 4, entry, sizeof(entry));
-                sub_1904970(sentinel == rightmost ? 1 : 0, newNode, static_cast<int>(reinterpret_cast<uintptr_t>(rightmost)), sentinel); // G4_PTR32
+                sub_1904970(sentinel == rightmost ? 1 : 0, newNode, rightmost, sentinel);
                 ++m_map.m_nodeCount;
                 pos = newNode;
             }

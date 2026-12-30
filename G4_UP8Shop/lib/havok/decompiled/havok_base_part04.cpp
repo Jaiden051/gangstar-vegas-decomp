@@ -2813,9 +2813,9 @@ float * hkSimdFloat32_AdvancedInterface::unroll_setReciprocal_hkMathAccuracyMode
 // Function: hkGeometryProcessing::HashTable_hkgpMesh_SingleEdge_hkCo_c5ad91::insert  (binary VA: 0x165fc20)
 // Original: hkGeometryProcessing::HashTable<hkgpMesh::SingleEdge,hkContainerHeapAllocator>::insert
 // ----------------------------------------------------------------------------
-int hkGeometryProcessing::HashTable_hkgpMesh_SingleEdge_hkCo_c5ad91::insert(int *a1, unsigned int a2, uint32_t *a3)
+void *hkGeometryProcessing::HashTable_hkgpMesh_SingleEdge_hkCo_c5ad91::insert(int *a1, unsigned int a2, uint32_t *a3)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_165fc20)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
+  return reinterpret_cast<void *>(static_cast<uintptr_t>(reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_165fc20)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3)));
 }
 
 // ----------------------------------------------------------------------------

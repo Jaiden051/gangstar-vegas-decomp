@@ -609,7 +609,7 @@ void WeaponSelector::OpenMenu(const char *menuName, int category)
     uint8_t emitterHandle[44];
     sub_AC4FE0(
         reinterpret_cast<vox::EmitterHandle::Self *>(emitterHandle),
-        static_cast<int>(reinterpret_cast<uintptr_t>(GetSoundManagerSingleton())),
+        GetSoundManagerSingleton(),
         reinterpret_cast<glf::Self *>(const_cast<char *>("menu_pause")),
         1028443341);
     vox::EmitterHandle::Destroy(reinterpret_cast<vox::EmitterHandle::Self *>(emitterHandle));

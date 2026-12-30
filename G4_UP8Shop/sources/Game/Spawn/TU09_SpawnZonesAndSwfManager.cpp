@@ -5412,7 +5412,7 @@ int sub_721040(int a1)
   v1 = (char *)gameswf::ASValue::toCStr((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 12 * *(uint32_t *)(a1 + 20)));
   if ( byte_20D3530 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3530) != 0 )
   {
-    sub_ACCC60((int)(uintptr_t)(&unk_20D3540));
+    sub_ACCC60(&unk_20D3540);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3530);
     __cxa_atexit((void (*)(void *))sub_ACDC20, &unk_20D3540, &unk_20D1280);
   }
@@ -13648,7 +13648,7 @@ void sub_730D70(uint32_t *a2)
     v8 = (vox::EmitterHandle::Self *)v15;
     if ( byte_20D4AC4 == 0 )
       v10 = (int *)(&dword_20D4AC0);
-    sub_AC4FE0((vox::EmitterHandle::Self *)v15, (int)(uintptr_t)(v10), v9, 1028443341);
+    sub_AC4FE0((vox::EmitterHandle::Self *)v15, v10, v9, 1028443341);
   }
   else
   {
@@ -13673,7 +13673,7 @@ void sub_730D70(uint32_t *a2)
       v7 = (int *)(&dword_20D4AC0);
     v8 = (vox::EmitterHandle::Self *)v14;
     *(float *)&v4 = a1;
-    sub_AC4FE0((vox::EmitterHandle::Self *)v14, (int)(uintptr_t)(v7), v6, v4);
+    sub_AC4FE0((vox::EmitterHandle::Self *)v14, v7, v6, v4);
     if ( (int)a2[4] > 2
       && (uint8_t)gameswf::ASValue::toBool((gameswf::ASValue::Self *)(*(uint32_t *)a2[3] + 4 * (3 * a2[5] - 6))) != 0 )
     {
@@ -23015,7 +23015,7 @@ LABEL_7:
   v5 = nullptr;
   if ( byte_20D4AC4 == 0 )
     v5 = (int *)(&dword_20D4AC0);
-  sub_AC4FE0((vox::EmitterHandle::Self *)v9, (int)(uintptr_t)(v5), (glf::Self *)"sfx_menu_minus_plus", 1028443341);
+  sub_AC4FE0((vox::EmitterHandle::Self *)v9, v5, (glf::Self *)"sfx_menu_minus_plus", 1028443341);
   vox::EmitterHandle::opAssign((vox::EmitterHandle::Self *)&dword_20D62A0, (const vox::EmitterHandle::Self *)v9);
   vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v9);
   return (int (**)(int))(uintptr_t)(sub_6D4B90(v8));

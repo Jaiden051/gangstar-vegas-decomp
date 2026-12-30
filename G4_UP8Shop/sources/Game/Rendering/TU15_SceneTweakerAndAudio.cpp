@@ -27228,7 +27228,7 @@ LABEL_8:
   {
     v19 = *((glf::Self **)a1 + 509);
     v14 = sub_5F28E0();
-    sub_AC4FE0((vox::EmitterHandle::Self *)v20, (int)(uintptr_t)(v14), v19, 1028443341);
+    sub_AC4FE0((vox::EmitterHandle::Self *)v20, v14, v19, 1028443341);
     vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v20);
   }
   a1[2032] = v5;

@@ -8083,7 +8083,7 @@ __asm__(
   "  b _Z11sub_19043C0Pji\n"
   ".thumb\n"
 );
-// sub_6C13B0(...) -> sub_6C13B0(unsigned int*, int)
+// sub_6C13B0(...) -> sub_6C13B0(unsigned int*, const void*)
 __asm__(
   ".section .text.g4_bridge_662,\"ax\",%progbits\n"
   ".syntax unified\n"
@@ -8092,7 +8092,7 @@ __asm__(
   ".globl _Z10sub_6C13B0z\n"
   ".type _Z10sub_6C13B0z, %function\n"
   "_Z10sub_6C13B0z:\n"
-  "  b _Z10sub_6C13B0Pji\n"
+  "  b _Z10sub_6C13B0PjPKv\n"
   ".thumb\n"
 );
 // sub_1903DF0(...) -> sub_1903DF0(std::exception*)

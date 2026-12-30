@@ -394,7 +394,7 @@ void FPSCamera::update(float dt)
 {
     sub_9C8890(
         reinterpret_cast<float *>(this),
-        reinterpret_cast<g4_cxa_guard_t *>(static_cast<uintptr_t>(COERCE_UNSIGNED_INT(dt)))); // G4_PTR32
+        dt);
 }
 
 // Binary VA: 0x98e880

@@ -208,7 +208,7 @@ LABEL_30:
       v25 = nullptr;
       if ( byte_20D4AC4 == 0 )
         v25 = &dword_20D4AC0;
-      sub_AC4FE0((vox::EmitterHandle *)v43, (int)v25, v11, 1028443341);
+      sub_AC4FE0((vox::EmitterHandle *)v43, v25, v11, 1028443341);
       vox::EmitterHandle::~EmitterHandle((vox::EmitterHandle *)v43);
       v36 = (__guard *)v37[0];
     }

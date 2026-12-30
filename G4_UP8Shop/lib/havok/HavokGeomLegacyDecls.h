@@ -543,7 +543,7 @@ namespace hkGeometryProcessing {
     void Destroy_ea163ff20(hkGeometryProcessing::ConstFunction<hkGeometryProcessing::IFunction<hkVector4f::Self, float>> *self);
   } // namespace ConstFunction_hkGeometryProcessing_IFu_6a1646
   namespace HashTable_hkgpMesh_SingleEdge_hkCo_c5ad91 {
-    int insert(int *a1, unsigned int a2, uint32_t *a3);
+    void *insert(int *a1, unsigned int a2, uint32_t *a3);
   } // namespace HashTable_hkgpMesh_SingleEdge_hkCo_c5ad91
   namespace IFunction_hkVector4f_float_6693f1 {
     void Destroy(hkGeometryProcessing::IFunction<hkVector4f::Self, float> *self);

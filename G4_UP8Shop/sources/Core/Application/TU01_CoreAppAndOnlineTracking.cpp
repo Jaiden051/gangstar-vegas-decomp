@@ -9888,7 +9888,7 @@ int sub_502490(long double a1, int a2, int a3, int a4, char *a5)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12) + 1, a5, (int)(uintptr_t)(&v12));
   if ( byte_20D3530 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3530) != 0 )
   {
-    sub_ACCC60((int)(uintptr_t)(&unk_20D3540));
+    sub_ACCC60(&unk_20D3540);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3530);
     __cxa_atexit((void (*)(void *))sub_ACDC20, &unk_20D3540, &unk_20D1280);
   }
@@ -27143,10 +27143,9 @@ void g4_SocialNetworkManager_InitOwnFields(online::socialNetwork::SocialNetworkM
 // Function: sub_52A480  (binary VA: 0x52a480)
 // Original: online::socialNetwork::SocialNetworkManager::SocialNetworkManager()
 // ----------------------------------------------------------------------------
-int sub_52A480(int a1)
+int sub_52A480(void *a1)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(static_cast<uint32_t>(a1))))
-      online::socialNetwork::SocialNetworkManager(); // G4_PTR32
+  new (a1) online::socialNetwork::SocialNetworkManager();
   return 0;
 }
 

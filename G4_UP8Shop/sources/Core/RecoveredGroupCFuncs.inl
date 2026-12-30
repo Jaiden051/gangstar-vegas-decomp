@@ -203,7 +203,7 @@ uint32_t * sub_1942740(uint32_t *a1,
  wchar_t a6,
  char a7,
  int64_t a8);
-int sub_6C13B0(uint32_t *a1, int a2);
+int sub_6C13B0(uint32_t *a1, const void *a2);
 void sub_939820(g4_cxa_guard_t *a1, char a2);
 volatile int32_t * sub_63B030(__m128d a1, int a2);
 volatile int32_t * sub_8A2990(uint32_t *a1, uint32_t *a2);
@@ -704,8 +704,9 @@ uint32_t * sub_1942740(uint32_t *a1,
 }
 
 // Group C [sub_6C13B0] (VA 0x6c13b0)
-int sub_6C13B0(uint32_t *a1, int a2)
+int sub_6C13B0(uint32_t *a1, const void *a2_raw)
 {
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   int v2;
   uint32_t *address;
   int v5;
@@ -720,7 +721,7 @@ int sub_6C13B0(uint32_t *a1, int a2)
   if ( a1[32] == 0 )
   {
     v8 = *(uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 12) + 28);
-    if ( (uint8_t)sub_6A22C0(a1, a2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, nullptr, nullptr) != 0 )
+    if ( (uint8_t)sub_6A22C0(a1, (int)(uintptr_t)a2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, nullptr, nullptr) != 0 )
     {
       v10 = (uint32_t *)G4_VCALL<int>(v8, 160, *(uint32_t *)(a2 + 12), 0, 0, 1);
       if ( v10 != nullptr )
@@ -737,7 +738,7 @@ int sub_6C13B0(uint32_t *a1, int a2)
         hkpEntity::addEntityListener((int)(uintptr_t)v10, (int)(uintptr_t)v7 + 28);
         a1[32] = (uint32_t)(uintptr_t)(v7);
         hkStringPtr::opAssign((hkStringPtr::Self *)(v10 + 30), *(hkString::Self **)(a2 + 8));
-        if ( (uint8_t)sub_6833D0((uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 12)), a2) != 0 && v10[2] != 0 )
+        if ( (uint8_t)sub_6833D0((uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 12)), (int)(uintptr_t)a2) != 0 && v10[2] != 0 )
         {
           v2 = 1;
           G4_VCALL<void>(a1[32], 52);

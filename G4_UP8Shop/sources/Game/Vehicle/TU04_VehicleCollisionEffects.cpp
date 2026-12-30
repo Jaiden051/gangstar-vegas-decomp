@@ -4020,7 +4020,7 @@ int sub_6249C0(int a1, int a2)
   }
   if ( byte_20D3530 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3530) != 0 )
   {
-    sub_ACCC60((int)(uintptr_t)(&unk_20D3540));
+    sub_ACCC60(&unk_20D3540);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3530);
     __cxa_atexit((void (*)(void *))sub_ACDC20, &unk_20D3540, &unk_20D1280);
   }
@@ -12258,7 +12258,7 @@ void sub_637EF0(void *a1_raw)
   v4 = sub_5F28E0();
   sub_AB0F40((int)(uintptr_t)(v4), 0.0, "paused", 0.05f);
   v5 = sub_5F28E0();
-  sub_AC4FE0((vox::EmitterHandle::Self *)v6, (int)(uintptr_t)(v5), (glf::Self *)"mission_start", 1028443341);
+  sub_AC4FE0((vox::EmitterHandle::Self *)v6, v5, (glf::Self *)"mission_start", 1028443341);
   vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v6);
 }
 

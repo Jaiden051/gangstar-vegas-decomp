@@ -350,7 +350,7 @@ SpawnZone::SpawnZone(const char *className)
     uint32_t *node = reinterpret_cast<uint32_t *>(opNew(0xCu));
     if (node != nullptr)
         reinterpret_cast<void **>(node)[2] = this;
-    sub_1901920(static_cast<int>(reinterpret_cast<uintptr_t>(node)), &dword_20D6200); // G4_PTR32
+    sub_1901920(node, &dword_20D6200);
 }
 
 // Binary VA: 0x71e730

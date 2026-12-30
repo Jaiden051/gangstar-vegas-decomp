@@ -1816,13 +1816,13 @@ extern char g4sym_ab2470[] __asm__("_Z10sub_AB2470iPN3vox13EmitterHandle4SelfE")
 extern char g4sym_ab5090[] __asm__("_Z10sub_AB5090ei");
 extern char g4sym_ac2db0[] __asm__("_Z10sub_AC2DB0iiPci");
 extern char g4sym_ac4910[] __asm__("_Z10sub_AC4910eiif");
-extern char g4sym_ac4fe0[] __asm__("_Z10sub_AC4FE0PN3vox13EmitterHandle4SelfEiPN3glf4SelfEi");
+extern char g4sym_ac4fe0[] __asm__("_Z10sub_AC4FE0PN3vox13EmitterHandle4SelfEPKvPN3glf4SelfEi");
 extern char g4sym_ac50d0[] __asm__("_Z10sub_AC50D0PN3vox13EmitterHandle4SelfEiPN3glf4SelfEPii");
 extern char g4sym_ac5e50[] __asm__("_Z10sub_AC5E50Pji");
 extern char g4sym_ac71c0[] __asm__("_Z10sub_AC71C0Pji");
 extern char g4sym_ac8470[] __asm__("_Z10sub_AC8470PjiPc");
 extern char g4sym_ac8990[] __asm__("_Z10sub_AC8990PjiPc");
-extern char g4sym_accc60[] __asm__("_Z10sub_ACCC60i");
+extern char g4sym_accc60[] __asm__("_Z10sub_ACCC60Pv");
 extern char g4sym_acdc20[] __asm__("_Z10sub_ACDC20Pj");
 extern char g4sym_ace9a0[] __asm__("_Z10sub_ACE9A0Pjii");
 extern char g4sym_acf300[] __asm__("_Z10sub_ACF300ii");

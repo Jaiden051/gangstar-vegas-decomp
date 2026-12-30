@@ -27356,7 +27356,7 @@ void sub_90EE00(const void *a1_ptr, void *a2)
         v4 = *(glf::Self **)(dword_20D9BD0 + 76 * v3 + 24);
       }
       v5 = sub_5F28E0();
-      sub_AC4FE0((vox::EmitterHandle::Self *)v6, (int)(uintptr_t)(v5), v4, 1028443341);
+      sub_AC4FE0((vox::EmitterHandle::Self *)v6, v5, v4, 1028443341);
       vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v6);
     }
   }
@@ -32728,7 +32728,7 @@ int sub_91DEB0(int a1, int a2, int a3)
   if ( v5 != 0 )
     sub_4EB870(v5);
   v6 = sub_5F28E0();
-  sub_AC4FE0((vox::EmitterHandle::Self *)v51, (int)(uintptr_t)(v6), (glf::Self *)"sfx_level_up", 1028443341);
+  sub_AC4FE0((vox::EmitterHandle::Self *)v51, v6, (glf::Self *)"sfx_level_up", 1028443341);
   v7 = 1;
   vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v51);
   v34 = nullptr;
