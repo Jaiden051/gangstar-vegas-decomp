@@ -26548,7 +26548,7 @@ int sub_99D0E0(const void *a1_ptr)
   alignas(8) uint8_t v123[4];
   alignas(4) uint8_t v124[32];
 
-  sub_C12D00(a1);
+  sub_C12D00((const void *)(uintptr_t)(a1));
   HIDWORD(v116) = (uint32_t)(uintptr_t)(&dword_213B814);
   g4_std::string::construct_copy(v119, (char *)&v116 + 4);
   v102 = (uint32_t *)opNew(0x14u);

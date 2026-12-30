@@ -1291,8 +1291,9 @@ float * sub_C12C00(float *a1, int a2)
 // Function: sub_C12D00  (binary VA: 0xc12d00)
 // Original: sub_C12D00
 // ----------------------------------------------------------------------------
-int sub_C12D00(int a1)
+int sub_C12D00(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v1;
   bool v2;
   uint32_t *v3;

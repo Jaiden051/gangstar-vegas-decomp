@@ -6259,8 +6259,9 @@ bool sub_5B19D0(int a1)
 // Function: sub_5B1A00  (binary VA: 0x5b1a00)
 // Original: sub_5B1A00
 // ----------------------------------------------------------------------------
-int sub_5B1A00(int a1)
+int sub_5B1A00(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   return *(uint8_t *)(dword_20D7D90 + (*(uint32_t *)(a1 + 496) << 6) + 28);
 }
 
@@ -15701,7 +15702,7 @@ int sub_5C23F0(const void *a1_ptr)
   alignas(8) uint32_t *v79;
   uint32_t v80[8];
 
-  sub_C12D00(a1);
+  sub_C12D00((const void *)(uintptr_t)(a1));
   sub_5F1C10(a1, "weaponInfoID", a1 + 496, 0);
   sub_5F1C10(a1, "damageFilterFlags", a1 + 596, 0);
   sub_5F1C10(a1, "damageFilterFlagsMelee", a1 + 604, 0);

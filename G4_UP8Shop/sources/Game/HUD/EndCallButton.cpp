@@ -83,7 +83,7 @@ void EndCallButton::OnProcessTouchRelease(int /*touchId*/)
     if (callActive)
     {
         missionMgr = getMissionManager();
-        sub_631310(static_cast<int>(reinterpret_cast<uintptr_t>(missionMgr)), 0, 0); // G4_PTR32
+        sub_631310(missionMgr, 0, 0);
     }
     hide();
 }

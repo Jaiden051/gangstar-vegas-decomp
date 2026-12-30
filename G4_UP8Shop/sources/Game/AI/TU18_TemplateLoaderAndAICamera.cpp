@@ -20934,9 +20934,10 @@ const gameswf::String::Self ** sub_A3BB70(int a1)
 // Function: sub_A3C1E0  (binary VA: 0xa3c1e0)
 // Original: sub_A3C1E0
 // ----------------------------------------------------------------------------
-int sub_A3C1E0(int a1)
+int (**sub_A3C1F0(void *a1))(int);
+int (**sub_A3C1E0(void *a1))(int)
 {
-  return sub_A3C1F0(a1 - 8);
+  return sub_A3C1F0(static_cast<uint8_t *>(a1) - 8);
 }
 
 
@@ -20946,9 +20947,9 @@ int sub_A3C1E0(int a1)
 // Symbol:    sub_A3C1F0
 // Demangled: ServerTimer::~ServerTimer()
 // ============================================================================
-int (**sub_A3C1F0(unsigned int a1))(int)
+int (**sub_A3C1F0(void *a1))(int)
 {
-  auto *self = reinterpret_cast<ServerTimer *>(static_cast<uintptr_t>(a1)); // G4_PTR32
+  auto *self = static_cast<ServerTimer *>(a1);
   self->ServerTimer::~ServerTimer();
   return reinterpret_cast<int (**)(int)>(*reinterpret_cast<uintptr_t *>(self));
 }
@@ -43261,8 +43262,9 @@ int sub_A6CAF0(int a1)
 // Function: sub_A6CB40  (binary VA: 0xa6cb40)
 // Original: sub_A6CB40
 // ----------------------------------------------------------------------------
-int sub_A6CB40(int a1, int a2)
+int sub_A6CB40(const void *a1_ptr, int a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   *(uint32_t *)(a1 + 112) = a2;
   return a1;
 }
@@ -43271,8 +43273,9 @@ int sub_A6CB40(int a1, int a2)
 // Function: sub_A6CB50  (binary VA: 0xa6cb50)
 // Original: sub_A6CB50
 // ----------------------------------------------------------------------------
-unsigned int sub_A6CB50(int a1, unsigned int a2)
+unsigned int sub_A6CB50(const void *a1_ptr, unsigned int a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   unsigned int result;
   unsigned int v3;
   int v4;
@@ -43376,8 +43379,9 @@ int sub_A6CC70(int a1, uint8_t a2)
 // Function: sub_A6CC90  (binary VA: 0xa6cc90)
 // Original: sub_A6CC90
 // ----------------------------------------------------------------------------
-int sub_A6CC90(int a1, int a2, int a3, int a4, int a5)
+int sub_A6CC90(const void *a1_ptr, int a2, int a3, int a4, int a5)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int result;
 
   result = a1;
@@ -43401,8 +43405,9 @@ int sub_A6CC90(int a1, int a2, int a3, int a4, int a5)
 // Function: sub_A6CCE0  (binary VA: 0xa6cce0)
 // Original: sub_A6CCE0
 // ----------------------------------------------------------------------------
-int sub_A6CCE0(int a1, int a2, int a3)
+int sub_A6CCE0(const void *a1_ptr, int a2, int a3)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   *(uint32_t *)(a1 + 128) = a2;
   *(uint32_t *)(a1 + 132) = a3;
   *(uint8_t *)(a1 + 144) = 1;

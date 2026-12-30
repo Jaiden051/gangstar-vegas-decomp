@@ -3325,7 +3325,7 @@ int sub_6235D0(const void *a1_ptr)
   alignas(8) uint8_t v34[4];
   alignas(4) uint8_t v35[32];
 
-  sub_C12D00(a1);
+  sub_C12D00((const void *)(uintptr_t)(a1));
   v1 = (uint32_t *)opNew(0x10u);
   v2 = *(uint8_t *)(a1 + 4) == 0;
   v3 = v1;
@@ -3563,7 +3563,7 @@ int sub_623B20(const void *a1_ptr)
   alignas(8) uint8_t v94[4];
   alignas(4) uint8_t v95[32];
 
-  sub_C12D00(a1);
+  sub_C12D00((const void *)(uintptr_t)(a1));
   HIDWORD(v87) = (uint32_t)(uintptr_t)(&dword_213B814);
   g4_std::string::construct_copy(v88, (char *)&v87 + 4);
   v75 = (uint32_t *)opNew(0x14u);
@@ -8523,8 +8523,9 @@ int sub_6310F0(int a1, int a2, int a3, char a4, char a5)
 // Function: sub_631310  (binary VA: 0x631310)
 // Original: sub_631310
 // ----------------------------------------------------------------------------
-int sub_631310(int a1, char a2, char a3)
+int sub_631310(const void *a1_ptr, char a2, char a3)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int result;
   int v4;
   int v5;

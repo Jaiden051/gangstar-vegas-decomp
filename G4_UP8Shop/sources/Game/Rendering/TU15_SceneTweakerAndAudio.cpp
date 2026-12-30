@@ -19748,7 +19748,7 @@ int sub_881310(const void *a1_ptr)
   _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 88u);
   _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 92u);
 
-  sub_C12D00(a1);
+  sub_C12D00((const void *)(uintptr_t)(a1));
   sub_5F1C10(a1, "numberOfWheels", a1 + 1324, 4);
   v1 = (uint32_t *)opNew(0x10u);
   v2 = *(uint8_t *)(a1 + 4) == 0;

@@ -27955,8 +27955,9 @@ int sub_59CF10(int a1)
 // Function: sub_59D040  (binary VA: 0x59d040)
 // Original: sub_59D040
 // ----------------------------------------------------------------------------
-int sub_59D040(void *a1_raw, int a2)
+int sub_59D040(void *a1_raw, const void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   *(uint8_t *)a1 = *(uint8_t *)a2;
   *(uint32_t *)(a1 + 4) = *(uint32_t *)(a2 + 4);

@@ -250,7 +250,7 @@ const void *LevelObject::GetRttiStatic()
 // [0] Binary VA: 0xc12d00 (kept intact in TU32)
 void LevelObject::DeclareProperties()
 {
-    sub_C12D00(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_C12D00(this);
 }
 
 // [1] Binary VA: 0xc166a0 (kept intact in TU32)

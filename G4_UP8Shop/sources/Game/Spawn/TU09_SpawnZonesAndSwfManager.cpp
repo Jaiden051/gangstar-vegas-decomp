@@ -4554,7 +4554,7 @@ int sub_71EDC0(const void *a1_ptr)
   sub_A7A910(a1, "name", v58);
   g4_std::string::Destroy(&v72);
   g4_std::string::Destroy(v71);
-  sub_C12D00(a1);
+  sub_C12D00((const void *)(uintptr_t)(a1));
   v3 = (uint32_t *)opNew(0x10u);
   v4 = *(uint8_t *)(a1 + 4) == 0;
   v5 = v3;

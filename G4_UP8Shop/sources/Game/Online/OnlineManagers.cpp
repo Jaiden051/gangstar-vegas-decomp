@@ -68,7 +68,7 @@ InAppManager::~InAppManager()
     g4_std::string::Destroy(&m_str104);
     glf::Mutex::Destroy(reinterpret_cast<glf::Mutex::Self *>(&m_mutexF8));
     g4_std::string::Destroy(&m_strF4);
-    sub_A3C1F0(static_cast<int>(reinterpret_cast<uintptr_t>(&m_inAppTimer))); // G4_PTR32
+    sub_A3C1F0(&m_inAppTimer);
     g4_std::Rb_tree_string_pair_string_const_6e8774::M_erase(
         &m_map84,
         static_cast<uint32_t *>(m_map84.m_parent));
@@ -183,7 +183,7 @@ OnlineServiceManager::~OnlineServiceManager()
     g4_std::string::Destroy(&m_strEC);
     g4_std::string::Destroy(&m_strE0);
     g4_std::string::Destroy(&m_language);
-    sub_A3C1F0(static_cast<int>(reinterpret_cast<uintptr_t>(&m_hestiaExpiryTimer))); // G4_PTR32
+    sub_A3C1F0(&m_hestiaExpiryTimer);
     for (int i = 5; i >= 0; --i)
         g4_std::string::Destroy(&m_strings20[i]);
 }

@@ -740,7 +740,7 @@ OnlinePlayerProfile::OnlinePlayerProfile(const OnlinePlayerProfile &other)
     *reinterpret_cast<uint32_t *>(dst + 32) = *reinterpret_cast<const uint32_t *>(src + 32);
     *reinterpret_cast<uint32_t *>(dst + 36) = *reinterpret_cast<const uint32_t *>(src + 36);
     *reinterpret_cast<uint32_t *>(dst + 40) = *reinterpret_cast<const uint32_t *>(src + 40);
-    sub_59D040(static_cast<int>(dst + 44), static_cast<int>(src + 44)); // G4_PTR32
+    sub_59D040(reinterpret_cast<void *>(dst + 44), reinterpret_cast<const void *>(src + 44));
     g4_std::string::assign_str(reinterpret_cast<size_t **>(dst + 4), reinterpret_cast<size_t **>(src + 4));
 }
 
@@ -804,7 +804,7 @@ VipCrmManager::~VipCrmManager()
     g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase(reinterpret_cast<const void *>(base + 288), *reinterpret_cast<uint32_t **>(base + 296));
     g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase(reinterpret_cast<const void *>(base + 264), *reinterpret_cast<uint32_t **>(base + 272));
     g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase(reinterpret_cast<const void *>(base + 240), *reinterpret_cast<uint32_t **>(base + 248));
-    g4_std::Rb_tree_string_pair_string_const_d5a7e2::M_erase(static_cast<int>(base + 216), *reinterpret_cast<void **>(base + 224));      // G4_PTR32
+    g4_std::Rb_tree_string_pair_string_const_d5a7e2::M_erase(reinterpret_cast<const void *>(base + 216), *reinterpret_cast<uint32_t **>(base + 224));
     if (*reinterpret_cast<uint32_t *>(base + 204) != 0)
         opDelete(*reinterpret_cast<void **>(base + 204));
     for (uintptr_t p = base + 204; p != base + 156; p -= 12)
@@ -831,8 +831,8 @@ VipCrmManager::~VipCrmManager()
     while (base + 108 != pEnd);
 
     g4_std::string::Destroy(reinterpret_cast<uint32_t *>(base + 72));
-    g4_std::Rb_tree_string_pair_string_const_46467f::M_erase(static_cast<int>(base + 40), *reinterpret_cast<void **>(base + 48)); // G4_PTR32
-    g4_std::Rb_tree_string_pair_string_const_46467f::M_erase(static_cast<int>(base + 16), *reinterpret_cast<void **>(base + 24)); // G4_PTR32
+    g4_std::Rb_tree_string_pair_string_const_46467f::M_erase(reinterpret_cast<const void *>(base + 40), *reinterpret_cast<uint32_t **>(base + 48));
+    g4_std::Rb_tree_string_pair_string_const_46467f::M_erase(reinterpret_cast<const void *>(base + 16), *reinterpret_cast<uint32_t **>(base + 24));
     g4_std::string::Destroy(&m_saveFile);
     g4_std::string::Destroy(&m_configFile);
 }

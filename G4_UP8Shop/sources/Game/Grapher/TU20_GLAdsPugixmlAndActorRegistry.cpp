@@ -10846,7 +10846,7 @@ char sub_B77E30()
     v2 = nullptr;
     if ( byte_20D3C44 == 0 )
       v2 = (int *)(&dword_20D3C40);
-    return sub_631310((int)(uintptr_t)(v2), 1, 0);
+    return sub_631310(v2, 1, 0);
   }
   return result;
 }
@@ -28231,7 +28231,7 @@ unsigned int sub_B9D990(int a1, int a2)
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D32F8);
     __cxa_atexit((void (*)(void *))sub_545B10, &byte_20D3300, &unk_20D1280);
   }
-  return sub_A6CB50((int)(uintptr_t)&byte_20D3300, a2 == 1); // G4_PTR32
+  return sub_A6CB50(&byte_20D3300, a2 == 1);
 }
 
 // ----------------------------------------------------------------------------
@@ -28246,7 +28246,7 @@ int sub_B9DA30(int a1, int a2)
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D32F8);
     __cxa_atexit((void (*)(void *))sub_545B10, &byte_20D3300, &unk_20D1280);
   }
-  return sub_A6CB40((int)(uintptr_t)&byte_20D3300, a2); // G4_PTR32
+  return sub_A6CB40(&byte_20D3300, a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -28261,7 +28261,7 @@ int sub_B9DAC0(int a1, int a2, int a3, int a4, int a5)
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D32F8);
     __cxa_atexit((void (*)(void *))sub_545B10, &byte_20D3300, &unk_20D1280);
   }
-  return sub_A6CC90((int)(uintptr_t)&byte_20D3300, a2, a3, a4, a5); // G4_PTR32
+  return sub_A6CC90(&byte_20D3300, a2, a3, a4, a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -28276,7 +28276,7 @@ int sub_B9DB70(int a1, int a2, int a3)
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D32F8);
     __cxa_atexit((void (*)(void *))sub_545B10, &byte_20D3300, &unk_20D1280);
   }
-  return sub_A6CCE0((int)(uintptr_t)&byte_20D3300, a2, a3); // G4_PTR32
+  return sub_A6CCE0(&byte_20D3300, a2, a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -32927,7 +32927,7 @@ char sub_BA5520()
     v5 = nullptr;
     if ( byte_20D3C44 == 0 )
       v5 = (int *)(&dword_20D3C40);
-    return sub_631310((int)(uintptr_t)(v5), 1, 0);
+    return sub_631310(v5, 1, 0);
   }
   return result;
 }
@@ -32983,7 +32983,7 @@ char sub_BA5710()
     v6 = nullptr;
     if ( byte_20D3C44 == 0 )
       v6 = (int *)(&dword_20D3C40);
-    return sub_631310((int)(uintptr_t)(v6), 1, 0);
+    return sub_631310(v6, 1, 0);
   }
   return result;
 }
@@ -33039,7 +33039,7 @@ char sub_BA5900()
     v6 = nullptr;
     if ( byte_20D3C44 == 0 )
       v6 = (int *)(&dword_20D3C40);
-    return sub_631310((int)(uintptr_t)(v6), 1, 0);
+    return sub_631310(v6, 1, 0);
   }
   return result;
 }
@@ -33095,7 +33095,7 @@ char sub_BA5AF0()
     v6 = nullptr;
     if ( byte_20D3C44 == 0 )
       v6 = (int *)(&dword_20D3C40);
-    return sub_631310((int)(uintptr_t)(v6), 1, 0);
+    return sub_631310(v6, 1, 0);
   }
   return result;
 }
@@ -33151,7 +33151,7 @@ char sub_BA5CE0()
     v6 = nullptr;
     if ( byte_20D3C44 == 0 )
       v6 = (int *)(&dword_20D3C40);
-    return sub_631310((int)(uintptr_t)(v6), 1, 0);
+    return sub_631310(v6, 1, 0);
   }
   return result;
 }

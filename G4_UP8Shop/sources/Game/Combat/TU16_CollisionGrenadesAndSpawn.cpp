@@ -4912,7 +4912,7 @@ int sub_8E1C00(const void *a1_raw)
     if ( v5 < ((int32_t)(*(uint32_t *)(v2 + 8) - v3)) >> 2 )
     {
 LABEL_5:
-      if ( *(uint32_t *)(v3 + 4 * v5) != 0 && (uint8_t)sub_5B1A00(*(uint32_t *)(v3 + 4 * v5)) != 0 )
+      if ( *(uint32_t *)(v3 + 4 * v5) != 0 && (uint8_t)sub_5B1A00(*(const void **)(v3 + 4 * v5)) != 0 )
         return 1;
     }
   }
@@ -6374,7 +6374,7 @@ int sub_8E58E0(const void *a1_ptr)
   uint8_t v5[5];
   uint32_t v6[4];
 
-  sub_C12D00(a1);
+  sub_C12D00((const void *)(uintptr_t)(a1));
   v1 = (uint32_t *)opNew(0x10u);
   v2 = *(uint8_t *)(a1 + 4) == 0;
   *v1 = (uint32_t)(uintptr_t)(&off_204A1C8);
@@ -11399,7 +11399,7 @@ int sub_8ED220(int a1)
   {
     if ( v5 < (v2 - v3) >> 2
       && *(uint32_t *)(v3 + 4 * v5) != 0
-      && (uint8_t)sub_5B1A00(*(uint32_t *)(v3 + 4 * v5)) != 0 )
+      && (uint8_t)sub_5B1A00(*(const void **)(v3 + 4 * v5)) != 0 )
     {
       return 1;
     }
@@ -29173,7 +29173,7 @@ int sub_914430(const void *a1_ptr)
   char *v7;
   int v9[3];
 
-  sub_C12D00(a1);
+  sub_C12D00((const void *)(uintptr_t)(a1));
   v1 = (uint32_t *)opNew(0x18u);
   v2 = *(uint8_t *)(a1 + 4) == 0;
   v3 = v1;
@@ -31303,7 +31303,7 @@ int sub_91B080(const void *a1_ptr)
   alignas(8) uint8_t v21[4];
   alignas(4) uint8_t v22[32];
 
-  sub_C12D00(a1);
+  sub_C12D00((const void *)(uintptr_t)(a1));
   v1 = (uint32_t *)opNew(0x10u);
   v2 = *(uint8_t *)(a1 + 4) == 0;
   v3 = v1;
@@ -39403,7 +39403,7 @@ LABEL_5:
       return a1;
     }
   }
-  if ( (uint8_t)sub_5B1A00(*(uint32_t *)(v3 + 4 * v4)) == 0 )
+  if ( (uint8_t)sub_5B1A00(*(const void **)(v3 + 4 * v4)) == 0 )
   {
     v3 = *(uint32_t *)(a2 + 4);
     v5 = *(uint32_t *)(a2 + 8);

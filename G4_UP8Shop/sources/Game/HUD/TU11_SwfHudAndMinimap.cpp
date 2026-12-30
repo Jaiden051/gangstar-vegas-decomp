@@ -5822,7 +5822,7 @@ gameswf::Self * sub_8017D0(int *a1)
     result = (gameswf::Self *)a1[26];
     if ( result != nullptr )
     {
-      result = (gameswf::Self *)sub_5B1A00(a1[26]);
+      result = (gameswf::Self *)sub_5B1A00((const void *)(uintptr_t)(a1[26]));
       if ( (uint8_t)(uintptr_t)(result) != 0 )
         return sub_7FA880((int)(uintptr_t)(a1), (int)(uintptr_t)(a1));
     }

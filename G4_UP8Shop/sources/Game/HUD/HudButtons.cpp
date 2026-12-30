@@ -541,7 +541,7 @@ void WeaponSelector::update(int dt)
 {
     (void)dt;
     if ((m_flags & FLAG_VISIBLE) != 0 && !isLocked() && m_weapon != nullptr &&
-        static_cast<uint8_t>(sub_5B1A00(static_cast<int>(reinterpret_cast<uintptr_t>(m_weapon)))) != 0) // G4_PTR32
+        static_cast<uint8_t>(sub_5B1A00(m_weapon)) != 0)
     {
         UpdateAmmoText();
     }

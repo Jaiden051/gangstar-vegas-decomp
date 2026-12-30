@@ -3395,8 +3395,9 @@ LABEL_8:
 // Function: g4_std::Rb_tree_string_pair_string_const_46467f::M_erase  (binary VA: 0xc0c2b0)
 // Original: std::_Rb_tree<std::string,std::pair<std::string const,unsigned int>,std::_Select1st<std::pair<std::string const,unsigned int>>,std::less<std::string>,std::allocator<std::pair<std::string const,unsigned int>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_string_pair_string_const_46467f::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_string_pair_string_const_46467f::M_erase(const void *a1_ptr, uint32_t *a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v2;
   uint32_t *v3;
   uint32_t *v4;
@@ -3561,8 +3562,9 @@ void g4_std::Rb_tree_string_pair_string_const_46467f::M_erase(int a1, uint32_t *
 // Function: g4_std::Rb_tree_string_pair_string_const_d5a7e2::M_erase  (binary VA: 0xc0c4f0)
 // Original: std::_Rb_tree<std::string,std::pair<std::string const,VIPSettingStorage::MissionInfo>,std::_Select1st<std::pair<std::string const,VIPSettingStorage::MissionInfo>>,std::less<std::string>,std::allocator<std::pair<std::string const,VIPSettingStorage::MissionInfo>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_string_pair_string_const_d5a7e2::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_string_pair_string_const_d5a7e2::M_erase(const void *a1_ptr, uint32_t *a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v2;
   uint32_t *v3;
   uint32_t *v4;
