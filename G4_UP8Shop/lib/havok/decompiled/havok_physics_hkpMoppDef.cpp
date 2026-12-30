@@ -366,7 +366,7 @@ int hkpMoppDefaultAssembler::findPlanes(__m128i a1, __m128i a2, float *a3, int a
 // Function: hkpMoppDefaultAssembler::preCalcCutPositions  (binary VA: 0x1b09340)
 // Original: hkpMoppDefaultAssembler::preCalcCutPositions
 // ----------------------------------------------------------------------------
-int hkpMoppDefaultAssembler::preCalcCutPositions(__m128i a1, __m128i a2, hkpMoppDefaultAssembler::Self *a3, int a4, uint32_t *a5, uint32_t *a6)
+int hkpMoppDefaultAssembler::preCalcCutPositions(hkpMoppDefaultAssembler::Self *a3, int a4, uint32_t *a5, uint32_t *a6)
 {
   int result;
   int v7;
@@ -506,7 +506,7 @@ int hkpMoppDefaultAssembler::preCalcCutPositions(__m128i a1, __m128i a2, hkpMopp
     a6[23] = (v18 + 1) << ((v13) & 31);
     v19 = hkpMoppDefaultAssembler::getSplitCode(a3, *(const hkVector4f::Self **)(a4 + 96));
     v62 = v19;
-    hkpMoppDefaultAssembler::findPlanes(a1, a2, (float *)a3, a4, a6, &v71, v72);
+    hkpMoppDefaultAssembler::findPlanes(__m128i{}, __m128i{}, (float *)a3, a4, a6, &v71, v72);
     v63 = 0;
     v61 = *(uint32_t *)(a4 + 116);
     v72[1] = v61;
@@ -628,7 +628,7 @@ g4_m128_raw(v30) = *(unsigned int *)(v66 + 16);
       if ( v47 <= 24 )
         v50 = v47;
       v74[2] = v50;
-      hkpMoppDefaultAssembler::preCalcCutPositions(a3, v67, (int)(uintptr_t)(a6), (int)(uintptr_t)(v74));
+      hkpMoppDefaultAssembler::preCalcCutPositions(a3, v67, a6, v74);
       if ( v67 == v61 )
       {
         if ( v62 <= 2 )
@@ -769,7 +769,7 @@ int hkpMoppDefaultAssembler::assembleNonTerminalCommand(__m128i a1, __m128i a2, 
 // Function: hkpMoppDefaultAssembler::assemblesubNode  (binary VA: 0x1b09d20)
 // Original: hkpMoppDefaultAssembler::assemblesubNode
 // ----------------------------------------------------------------------------
-int hkpMoppDefaultAssembler::assemblesubNode(__m128i a1, __m128i a2, hkpMoppDefaultAssembler::Self *a3, int *a4, uint32_t *a5, uint32_t *a6)
+int hkpMoppDefaultAssembler::assemblesubNode(hkpMoppDefaultAssembler::Self *a3, int *a4, uint32_t *a5, uint32_t *a6)
 {
   int result;
   int v7;
@@ -1053,7 +1053,7 @@ g4_m128_raw(v21) = (unsigned int)v84[4];
         if ( v38 <= 24 )
           v41 = v38;
         v99[2] = v41;
-        v75 = hkpMoppDefaultAssembler::assemblesubNode(v83, v76, v87, v99);
+        v75 = hkpMoppDefaultAssembler::assemblesubNode(v83, (int *)(uintptr_t)v76, v87, v99);
         if ( v75 >= 0 )
           hkpMoppDefaultAssembler::releaseNode((int)(uintptr_t)(v83), v76);
       }
@@ -1164,7 +1164,7 @@ g4_m128_raw(v53) = (unsigned int)v85[4];
         if ( v70 <= 24 )
           v73 = v70;
         v99[2] = v73;
-        v74 = hkpMoppDefaultAssembler::assemblesubNode(v83, v77, v87, v99);
+        v74 = hkpMoppDefaultAssembler::assemblesubNode(v83, (int *)(uintptr_t)v77, v87, v99);
         result = -1;
         if ( v74 < 0 )
           return result;
@@ -1177,7 +1177,7 @@ g4_m128_raw(v53) = (unsigned int)v85[4];
             ++*((uint32_t *)v83 + 10);
             return v75
                  + v74
-                 + hkpMoppDefaultAssembler::assembleNonTerminalCommand(a1, a2, v83, (int)(uintptr_t)(v96), (int)(uintptr_t)(v86), v87, v98);
+                 + hkpMoppDefaultAssembler::assembleNonTerminalCommand(__m128i{}, __m128i{}, v83, (int)(uintptr_t)(v96), (int)(uintptr_t)(v86), v87, v98);
           }
         }
       }
@@ -1223,7 +1223,7 @@ g4_m128_raw(v53) = (unsigned int)v85[4];
 // Function: hkpMoppDefaultAssembler::calcChunkPoints  (binary VA: 0x1b0a820)
 // Original: hkpMoppDefaultAssembler::calcChunkPoints
 // ----------------------------------------------------------------------------
-int hkpMoppDefaultAssembler::calcChunkPoints(__m128i a1, __m128i a2, hkpMoppDefaultAssembler::Self *a3, int a4, uint32_t *a5, uint32_t *a6, hkMemoryAllocator::Self *a7)
+int hkpMoppDefaultAssembler::calcChunkPoints(hkpMoppDefaultAssembler::Self *a3, int a4, uint32_t *a5, uint32_t *a6, hkMemoryAllocator::Self *a7)
 {
   int v7;
   int v8;
@@ -1684,7 +1684,7 @@ g4_m128_raw(v24) = (unsigned int)v153[4];
     v44 = v41;
   LODWORD(v191[1]) = v44;
   v45 = *(uint32_t *)(*((uint32_t *)v180 + 4) + 12);
-  hkpMoppDefaultAssembler::calcChunkPoints(v180, v140, v161, v191, &v184);
+  hkpMoppDefaultAssembler::calcChunkPoints(v180, (int)(uintptr_t)v140, v161, (uint32_t *)v191, (hkMemoryAllocator::Self *)&v184);
   v133 = *((uint32_t *)v180 + 4);
   v141 = *(uint32_t *)(v133 + 12) - v45;
   v46 = *(uint32_t *)(*((uint32_t *)v180 + 5) + 28);
@@ -1808,7 +1808,7 @@ g4_m128_raw(v58) = (unsigned int)v151[4];
     v78 = v75;
   LODWORD(v191[1]) = v78;
   v79 = *(uint32_t *)(v133 + 12);
-  hkpMoppDefaultAssembler::calcChunkPoints(v180, v134, v161, v191, &v187);
+  hkpMoppDefaultAssembler::calcChunkPoints(v180, (int)(uintptr_t)v134, v161, (uint32_t *)v191, (hkMemoryAllocator::Self *)&v187);
   v80 = *((uint32_t *)v180 + 4);
   v142 = *(uint32_t *)(v80 + 12) - v79;
   v81 = *(uint32_t *)(*((uint32_t *)v180 + 5) + 28);
@@ -1822,7 +1822,7 @@ g4_m128_raw(v58) = (unsigned int)v151[4];
     v172 = *(uint32_t *)(v80 + 12) - v79;
   }
   v82 = *(uint32_t *)(v80 + 12);
-  hkpMoppDefaultAssembler::assembleNonTerminalCommand(a1, a2, v180, v159, (int)(uintptr_t)(v139), v161, v190);
+  hkpMoppDefaultAssembler::assembleNonTerminalCommand(__m128i{}, __m128i{}, v180, v159, (int)(uintptr_t)(v139), v161, v190);
   v83 = v185;
   v84 = *(uint32_t *)(*((uint32_t *)v180 + 4) + 12);
   v191[0] = 0;

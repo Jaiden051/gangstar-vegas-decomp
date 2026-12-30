@@ -16,7 +16,7 @@
 // [0xef4440] (4841 bytes) glitch::io::CBinaryAttributesReader::readAttribute(glitch::io::IAttributes *)
 // 0xef4440 glitch::io::CBinaryAttributesReader::readAttribute(glitch::io::IAttributes *)
 // [0xef5730] (287 bytes) glitch::io::CBinaryAttributesReader::readGroup(glitch::io::IAttributes *)
-// void glitch::io::CBinaryAttributesReader::readGroup( glitch::io::CBinaryAttributesReader *this, glitch::io::IAttributes *a2, int a3, int a4, int a5, int a6, int a7, unsigned int a8, int a9, int a10, int a11, unsigned int a12);
+// void glitch::io::CBinaryAttributesReader::readGroup( glitch::io::CBinaryAttributesReader *this, glitch::io::IAttributes *a2);
 // [0xef5850] (142 bytes) glitch::io::CBinaryAttributesReader::read(glitch::io::IAttributes *)
 // 0xef5850 glitch::io::CBinaryAttributesReader::read(glitch::io::IAttributes *)
 // [0xef6460] (611 bytes) glitch::io::CXMLAttributesWriter::write(glitch::io::IAttributes *)

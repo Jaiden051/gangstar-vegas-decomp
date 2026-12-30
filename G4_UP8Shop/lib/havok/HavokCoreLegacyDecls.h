@@ -1570,7 +1570,7 @@ namespace hkMatrix4UtilAlgo {
 } // namespace hkMatrix4UtilAlgo
 namespace hkMatrix4f {
   bool isOk(hkMatrix4f::Self *self);
-  int setInverse(int a1);
+  int * setInverse(int *a1, int a2, uint32_t *a3, float *a4);
   hkMatrix4f::Self * transpose(hkMatrix4f::Self *self);
   hkMatrix4f::Self * add(hkMatrix4f::Self *self, const hkMatrix4f::Self *a2);
   hkMatrix4f::Self * sub(hkMatrix4f::Self *self, const hkMatrix4f::Self *a2);
@@ -2475,7 +2475,7 @@ int hkLs_areVelocitiesOk(float a1, float *a2, int a3, int a4, uint32_t *a5);
 hkLifoAllocator::Self * hkLs_toiCheckValidityOfConstraints(uint32_t *a1, uint32_t *a2, uint32_t *a3, int *a4, int a5, uint32_t *a6, uint32_t *a7, hkMemoryAllocator::Self *a8);
 float * hkLs_restoreTransformOnBodiesWithUpdatedTransform(int a1, uint32_t *a2, int a3);
 int hkLs_doSimpleCollisionResponse(int a1, int a2, int a3, uint32_t *a4);
-bool hkMoppEarlyExitObbVirtualMachine_queryObb(const hkTransformf::Self *a1, const hkVector4f::Self *a2, const float *a3);
+bool hkMoppEarlyExitObbVirtualMachine_queryObb(const void *a1, const hkTransformf::Self *a2, const hkVector4f::Self *a3, const float *a4);
 hkVector4f::Self * hkQuaternion_setFromRotationFpu(const hkRotationf::Self *a1, hkVector4f::Self *a2);
 unsigned int hkSolveApplyGravityByTheSteps(int a1, float *a2, unsigned int a3);
 int hkSolveIntegrateVelocitiesByTheSteps(int a1, int a2, uint8_t *a3, uint8_t *a4, uint8_t *a5);
@@ -2563,9 +2563,7 @@ namespace hkRefVariant {
 namespace hkSimdInt_128_cf2f01 {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, hkSimdInt<128> *>::value && std::is_same<A2, const hkSimdInt<128> *>::value && std::is_same<A3, int>::value), int>::type = 0> inline int setShiftRight(A1 a1, A2 a2, A3 a3) { return hkSimdInt_128_cf2f01::setShiftRight(g4_arg_cast<hkSimdInt<128> *>(a1), g4_arg_cast<const hkSimdInt<128> *>(a2), g4_arg_cast<int>(a3)); }
 }
-namespace hkArrayUtil {
-  template <typename A1, typename A2, typename A3> inline int reserveMore(A1 a1, A2 a2, A3 a3) { return hkArrayUtil::reserveMore(g4_arg_cast<hkArrayUtil::Self *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(0)); }
-}
+
 namespace hkMemUtil {
   template <typename A1, typename A2, typename A3, typename A4> inline hkMemUtil::Self * memMove(A1 a1, A2 a2, A3 a3, A4) { return hkMemUtil::memMove(g4_arg_cast<hkMemUtil::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<size_t>(a3)); }
 }
@@ -2972,9 +2970,7 @@ namespace hkMatrix3f {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, float *>::value && g4_can_pass<A2, float *>::value) || (g4_can_pass<A1, hkMatrix3f::Self *>::value && g4_can_pass<A2, const hkMatrix3f::Self *>::value)), int>::type = 0> inline float * mul(A1 a1, A2 a2) { return hkMatrix3f::mul(g4_arg_cast<float *>(a1), g4_arg_cast<float *>(a2)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkMatrix3f::Self *>::value && g4_can_pass<A2, const hkMatrix3f::Self *>::value)), int>::type = 0> inline hkMatrix3f::Self * sub(A1 a1, A2 a2) { return hkMatrix3f::sub(g4_arg_cast<hkMatrix3f::Self *>(a1), g4_arg_cast<const hkMatrix3f::Self *>(a2)); }
 }
-namespace hkMatrix4UtilAlgo {
-  template <typename A1> inline int * setInverse(A1 a1) { return hkMatrix4UtilAlgo::setInverse(g4_arg_cast<int *>(a1), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int>(0), g4_arg_cast<float *>(0)); }
-}
+
 namespace hkMemoryRouter {
   template <typename A1, typename A2, typename A3, typename A4> inline int alignedAlloc(A1 a1, A2 a2, A3 a3, A4) { return hkMemoryRouter::alignedAlloc(g4_arg_cast<hkMemoryRouter::Self *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2), g4_arg_cast<int>(a3)); }
   template <typename A1, typename A2, typename A3> inline hkMemoryAllocator::Self * alignedFree(A1 a1, A2 a2, A3) { return hkMemoryRouter::alignedFree(g4_arg_cast<hkMemoryRouter::Self *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2)); }

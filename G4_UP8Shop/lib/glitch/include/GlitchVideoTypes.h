@@ -303,7 +303,7 @@ public:
     static void Destroy(glitch::video::ITexture::Self *self);
     static void Destroy_eae43580(glitch::video::ITexture::Self *self);
     static int init(glitch::video::ITexture::Self *a1, int a2);
-    static int recreate(glitch::video::ITexture::Self *a1, int a2, int a3);
+    static int recreate(glitch::video::ITexture::Self *a1, int a2);
     static int Construct(glitch::video::ITexture::Self *a1, char *s, void *a3, int a4) __asm__("_ZN6glitch5video8ITexture9ConstructEPNS1_4SelfEPcPNS0_12IVideoDriver4SelfEi");
     static int setAlphaTexture(glitch::video::ITexture::Self *self, const boost::intrusive_ptr<glitch::video::ITexture::Self> *a2, unsigned int a3);
     static char bind(glitch::video::ITexture::Self *self, unsigned int a2, unsigned int a3);
@@ -312,7 +312,6 @@ public:
     static int getDataInternal(glitch::video::ITexture::Self *self, uint8_t a2);
     static int setClientLevel0Only(glitch::video::ITexture::Self *self, bool a2);
     template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, glitch::video::ITexture::Self *>::value && std::is_same<A2, unsigned int>::value && std::is_same<A3, unsigned int>::value), int>::type = 0> static inline char bind(A1 a1, A2 a2, A3 a3) { return glitch::video::ITexture::bind(g4_arg_cast<glitch::video::ITexture::Self *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<unsigned int>(a3)); }
-    template <typename A1, typename A2> static inline int recreate(A1 a1, A2 a2) { return glitch::video::ITexture::recreate(g4_arg_cast<glitch::video::ITexture::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(0)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::video::ITexture::Self **>::value && g4_can_pass<A2, float>::value)), int>::type = 0> static inline glitch::video::ITexture::Self * setMaxLOD(A1 a1, A2 a2) { return glitch::video::ITexture::setMaxLOD(g4_arg_cast<glitch::video::ITexture::Self **>(a1), g4_arg_cast<float>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::video::ITexture::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { glitch::video::ITexture::Destroy(g4_arg_cast<glitch::video::ITexture::Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::video::ITexture::Self **>::value && g4_can_pass<A2, float>::value)), int>::type = 0> static inline glitch::video::ITexture::Self * setAnisotropy(A1 a1, A2 a2) { return glitch::video::ITexture::setAnisotropy(g4_arg_cast<glitch::video::ITexture::Self **>(a1), g4_arg_cast<float>(a2)); }

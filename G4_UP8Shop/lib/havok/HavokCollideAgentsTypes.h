@@ -543,7 +543,7 @@ public:
     static int invalidateTim(int a1, int a2);
     static int warpTime(int a1, int64_t a2, int a3);
     static int updateShapeCollectionFilter(int a1, int a2, int *a3, int a4, int a5);
-    static hkLifoAllocator::Self * processCollision(int a1, int a2, int *a3, int a4);
+    static hkLifoAllocator::Self * processCollision(int a1, int a2, int *a3, int a4, int *a5);
     static void Destroy(hkpListAgent::Self *self);
     static void Destroy_ea16d1bc0(hkpListAgent::Self *self);
     static int initAgentFunc(int a1);
@@ -665,17 +665,14 @@ public:
     static hkpMoppCodeGenerator::Self * addSplit(hkpMoppDefaultAssembler::Self *a1, int a2, int a3, int a4, unsigned int a5, unsigned int a6);
     static char getSplitCode(hkpMoppDefaultAssembler::Self *self, const hkVector4f::Self *a2);
     static int findPlanes(__m128i a1, __m128i a2, float *a3, int a4, uint32_t *a5, int *a6, int *a7);
-    static int preCalcCutPositions(__m128i a1, __m128i a2, hkpMoppDefaultAssembler::Self *a3, int a4, uint32_t *a5, uint32_t *a6);
+    static int preCalcCutPositions(hkpMoppDefaultAssembler::Self *a3, int a4, uint32_t *a5, uint32_t *a6);
     static int assembleCutAndTerminalCommand(hkpMoppDefaultAssembler::Self *a1, int a2, int a3, int a4);
     static int assembleNonTerminalCommand(__m128i a1, __m128i a2, hkpMoppDefaultAssembler::Self *a3, int a4, int a5, uint32_t *a6, uint32_t *a7);
-    static int assemblesubNode(__m128i a1, __m128i a2, hkpMoppDefaultAssembler::Self *a3, int *a4, uint32_t *a5, uint32_t *a6);
-    static int calcChunkPoints(__m128i a1, __m128i a2, hkpMoppDefaultAssembler::Self *a3, int a4, uint32_t *a5, uint32_t *a6, hkMemoryAllocator::Self *a7);
+    static int assemblesubNode(hkpMoppDefaultAssembler::Self *a3, int *a4, uint32_t *a5, uint32_t *a6);
+    static int calcChunkPoints(hkpMoppDefaultAssembler::Self *a3, int a4, uint32_t *a5, uint32_t *a6, hkMemoryAllocator::Self *a7);
     static int assembleJumpChunkCommand(hkpMoppDefaultAssembler::Self *a1, int a2);
     static hkMemoryAllocator::Self * assembleSubNodeIntoChunks(__m128i a1, __m128i a2, hkpMoppDefaultAssembler::Self *a3, uint32_t *a4, uint32_t *a5, int a6, int a7, hkMemoryAllocator::Self *a8, int a9, int a10, int a11, int a12, hkpMoppCodeGenerator::Self *a13, int a14, int a15, int a16);
     static uint32_t * assemble(uint32_t *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20);
-    template <typename A1, typename A2, typename A3, typename A4> static inline int assemblesubNode(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpMoppDefaultAssembler::assemblesubNode(g4_arg_cast<__m128i>(a1), g4_arg_cast<__m128i>(a2), g4_arg_cast<hkpMoppDefaultAssembler::Self *>(a3), g4_arg_cast<int *>(a4), g4_arg_cast<uint32_t *>(0), g4_arg_cast<uint32_t *>(0)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5> static inline int calcChunkPoints(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkpMoppDefaultAssembler::calcChunkPoints(g4_arg_cast<__m128i>(a1), g4_arg_cast<__m128i>(a2), g4_arg_cast<hkpMoppDefaultAssembler::Self *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<uint32_t *>(a5), g4_arg_cast<uint32_t *>(0), g4_arg_cast<hkMemoryAllocator::Self *>(0)); }
-    template <typename A1, typename A2, typename A3, typename A4> static inline int preCalcCutPositions(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpMoppDefaultAssembler::preCalcCutPositions(g4_arg_cast<__m128i>(a1), g4_arg_cast<__m128i>(a2), g4_arg_cast<hkpMoppDefaultAssembler::Self *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<uint32_t *>(0), g4_arg_cast<uint32_t *>(0)); }
 };
 
 // hkpMoppNodeMgr (32A-4: sizeof=8, dsize=8, align=4; _ZTV14hkpMoppNodeMgr @ 0x20b2420, 36B, 7 slots)

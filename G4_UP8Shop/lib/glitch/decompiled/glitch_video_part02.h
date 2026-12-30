@@ -1004,6 +1004,6 @@
 // [0xe45240] (1049 bytes) glitch::video::ITexture::init(glitch::video::STextureDesc const&)
 // int glitch::video::ITexture::init(glitch::video::ITexture *a1, int a2);
 // [0xe45660] (288 bytes) glitch::video::ITexture::recreate(glitch::video::STextureDesc const&)
-// int glitch::video::ITexture::recreate(glitch::video::ITexture *a1, int a2, int a3);
+// int glitch::video::ITexture::recreate(glitch::video::ITexture *a1, int a2);
 // [0xe45780] (454 bytes) glitch::video::ITexture::ITexture(char const*,glitch::video::IVideoDriver *,glitch::video::STextureDesc const&)
 // int glitch::video::ITexture::ITexture( glitch::video::ITexture *a1, char *s, glitch::video::IVideoDriver *a3, int a4);

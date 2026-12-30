@@ -9199,9 +9199,8 @@ template <> void std::_Rb_tree<std::string, std::pair<const std::string, std::pa
 }
 
 // Binary VA: 0xc81720
-int glf::Thread::sIsMain(int a1)
+int glf::Thread::sIsMain()
 {
-  (void)a1;
   pthread_t main_tid = (pthread_t)(uintptr_t)(*((uint32_t *)glf::ThreadMgr::Get() + 4));
   return main_tid == pthread_self() ? 1 : 0;
 }

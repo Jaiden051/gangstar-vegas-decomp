@@ -1449,9 +1449,7 @@ struct hkgpJobQueue;
 namespace hkgpMeshInternals { namespace ConcaveEdgeJob {
   int run(hkgpMesh::Self **self);
 } }
-namespace hkcdRayCastTriangle {
-  template <typename A1> inline int * hkcdSegmentBundleTriangleIntersect(A1 a1) { return hkcdRayCastTriangle::hkcdSegmentBundleTriangleIntersect(g4_arg_cast<int *>(a1), g4_arg_cast<int>(0), g4_arg_cast<float *>(0), g4_arg_cast<float *>(0), g4_arg_cast<float *>(0), g4_arg_cast<float *>(0), g4_arg_cast<int>(0), g4_arg_cast<float *>(0)); }
-}
+
 namespace hkGeomConvexHullBuilder {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, float *>::value && g4_can_pass<A4, float *>::value && g4_can_pass<A5, float *>::value)), int>::type = 0> inline long double getAngleBetweenVertexAndPlane(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkGeomConvexHullBuilder::getAngleBetweenVertexAndPlane(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<float *>(a3), g4_arg_cast<float *>(a4), g4_arg_cast<float *>(a5)); }
 }

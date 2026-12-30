@@ -460,7 +460,7 @@
 // [0xd5f100] (241 bytes) glitch::collada::CSceneNodeAnimatorSet::getAnimationValues(float,float,boost::intrusive_ptr<glitch::collada::CAnimationTreeCookie> &,glitch::collada::CBlendingUnit &)
 // int glitch::collada::CSceneNodeAnimatorSet::getAnimationValues( int **a1, unsigned int a2, int64_t a3, uint32_t *a4);
 // [0xd5f200] (575 bytes) glitch::collada::CSceneNodeAnimatorSnapShot::captureFrame(void)
-// int glitch::collada::CSceneNodeAnimatorSnapShot::captureFrame( glitch::collada::CSceneNodeAnimatorSnapShot *this, int a2, int a3, int a4, int a5, int a6, int a7, uint8_t a8, uint32_t *a9);
+// int glitch::collada::CSceneNodeAnimatorSnapShot::captureFrame( glitch::collada::CSceneNodeAnimatorSnapShot *this);
 // [0xd5f440] (182 bytes) glitch::collada::CSceneNodeAnimatorSnapShot::prepareForCapture(void)
 // 0xd5f440 glitch::collada::CSceneNodeAnimatorSnapShot::prepareForCapture(void)
 // [0xd5f500] (150 bytes) glitch::collada::CSceneNodeAnimatorSnapShot::onBindEx(glitch::scene::ISceneNode *,boost::intrusive_ptr<glitch::collada::CAnimationTreeCookie> &)

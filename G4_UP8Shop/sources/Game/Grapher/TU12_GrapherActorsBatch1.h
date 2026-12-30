@@ -728,7 +728,7 @@
 // [0x837200] (1319 bytes) sub_837200
 // grapher::ActorContext *sub_837200( int a1, grapher::ActorVariable *a2, grapher::ActorContext *a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, grapher::ActorContext *a12);
 // [0x837730] (1330 bytes) sub_837730
-// int sub_837730( int a1, grapher::ActorVariable *a2, grapher::ActorContext *a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, ...);
+// int sub_837730(int a1, grapher::ActorVariable *a2, grapher::ActorContext *a3);
 // [0x837c70] (1002 bytes) sub_837C70
 // uint32_t *sub_837C70( uint32_t *a1, int a2, grapher::ActorVariable *a3, grapher::ActorContext *a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
 // [0x838060] (1352 bytes) sub_838060

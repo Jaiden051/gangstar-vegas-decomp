@@ -2112,7 +2112,7 @@ int sub_683D30(int a1, hkMemoryAllocator::Self *a2)
     v4 = *((uint32_t *)a2 + 1);
     if ( v4 == (*((uint32_t *)a2 + 2) & 0x3FFFFFFF) )
     {
-      hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, a2, &loc_4);
+      hkArrayUtil::reserveMore((hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc, a2, 4, 0);
       v4 = *((uint32_t *)a2 + 1);
     }
     result = *(uint32_t *)a2;
@@ -3281,7 +3281,8 @@ LABEL_7:
       hkArrayUtil::reserveMore(
         (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
         (hkMemoryAllocator::Self *)(a1 + 76),
-        &dword_40);
+        64,
+        0);
       v3 = (uint32_t *)(a1[76] + (a1[77] << 6));
     }
     *v3 = *a2;
@@ -4822,7 +4823,7 @@ int sub_688A40(int a1)
   v21 = 0;
   v22 = 0;
   v23 = 0x80000000;
-  hkpLinkedCollidable::getCollisionEntriesSorted(*(uint32_t *)(v1 + 24) + 16, &v21);
+  hkpLinkedCollidable::getCollisionEntriesSorted((int)(*(uint32_t *)(v1 + 24) + 16), (int)(uintptr_t)&v21, nullptr);
   v15 = v22;
   if ( v22 <= 0 )
   {
@@ -5229,7 +5230,7 @@ void sub_689490(int *a1, int a2, unsigned int a3, float a4, int a5)
       v56 = 0;
       v57 = 0;
       v58 = 0x80000000;
-      hkpLinkedCollidable::getCollisionEntriesSorted(v41 + 4, &v56);
+      hkpLinkedCollidable::getCollisionEntriesSorted((int)(uintptr_t)(v41 + 4), (int)(uintptr_t)&v56, nullptr);
       v44 = v57;
       if ( v57 > 0 )
       {
@@ -16291,7 +16292,8 @@ uint8_t * sub_69E650(uint8_t *a1, uint32_t *a2, int a3)
         hkArrayUtil::reserveMore(
           (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
           (hkMemoryAllocator::Self *)(a2 + 4),
-          &loc_4);
+          4,
+          0);
         v8 = a2[5];
         v6 = v12;
       }

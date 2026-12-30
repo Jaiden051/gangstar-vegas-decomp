@@ -36823,8 +36823,8 @@ uint8_t * sub_7BB2D0(int a1)
   if ( result[36] != 0 )
   {
     v102 = (iap::StoreItemLegacyArray::Self *)(*((uint32_t *)sub_548500() + 40) + 40);
-    Json::Value::begin((Json::Value::Self *)v139);
-    Json::Value::end((Json::Value::Self *)v140);
+    Json::Value::begin((Json::Value::Self *)v139, (uint8_t *)nullptr); // FIXME(x86 0x7bb2d0): sub_7BB2D0 dropped 2nd param (const Json::Value*); runtime uses g4r_7bb2d0
+    Json::Value::end((Json::Value::Self *)v140, 0); // FIXME(x86 0x7bb2d0): sub_7BB2D0 dropped 2nd param (const Json::Value*); runtime uses g4r_7bb2d0
     while ( 1 )
     {
       if ( (uint8_t)Json::ValueIteratorBase::isEqual(
@@ -36845,9 +36845,9 @@ uint8_t * sub_7BB2D0(int a1)
       }
       v6 = (const Json::Value::Self *)Json::ValueIteratorBase::deref((Json::ValueIteratorBase::Self *)v139);
       Json::Value::Construct((Json::Value::Self *)v144, v6);
-      Json::Value::get((Json::Value::Self *)v145, v144, (const Json::Value::Self *)"iap_packs");
+      Json::Value::get((Json::Value::Self *)v145, (Json::Value::Self *)v144, (const Json::Value::Self *)"iap_packs", (Json::Value::Self *)&Json::Value::null);
       Json::Value::Construct((Json::Value::Self *)v146, (const char *)&unk_1B15112);
-      Json::Value::get((Json::Value::Self *)v147, v144, (const Json::Value::Self *)"comment");
+      Json::Value::get((Json::Value::Self *)v147, (Json::Value::Self *)v144, (const Json::Value::Self *)"comment", (Json::Value::Self *)v146);
       Json::Value::asString((Json::Value::Self *)v129, (int)(uintptr_t)(v147));
       g4_std::string::Destroy(v129);
       v7 = -1;
@@ -36866,7 +36866,7 @@ uint8_t * sub_7BB2D0(int a1)
         }
         Json::Value::Construct((Json::Value::Self *)v148, (const char *)&unk_1B15112);
         v8 = (const char *)Json::ValueIteratorBase::deref((Json::ValueIteratorBase::Self *)v141);
-        Json::Value::get((Json::Value::Self *)v149, v8, (const Json::Value::Self *)"id");
+        Json::Value::get((Json::Value::Self *)v149, (Json::Value::Self *)v8, (const Json::Value::Self *)"id", (Json::Value::Self *)v148);
         Json::Value::asString((Json::Value::Self *)&s2, (int)(uintptr_t)(v149));
         Json::Value::Destroy((Json::Value::Self *)v149);
         Json::Value::Destroy((Json::Value::Self *)v148);
@@ -36985,7 +36985,7 @@ LABEL_29:
 LABEL_42:
       v87 = v24;
       Json::Value::Construct((Json::Value::Self *)v150, 0);
-      Json::Value::get((Json::Value::Self *)v151, v144, (const Json::Value::Self *)"id");
+      Json::Value::get((Json::Value::Self *)v151, (Json::Value::Self *)v144, (const Json::Value::Self *)"id", (Json::Value::Self *)v150);
       v112 = Json::Value::asInt((Json::Value::Self *)v151);
       Json::Value::Destroy((Json::Value::Self *)v151);
       Json::Value::Destroy((Json::Value::Self *)v150);
@@ -36999,7 +36999,7 @@ LABEL_42:
       v163 = nullptr;
       v164 = nullptr;
       v166 = -1;
-      Json::Value::get((Json::Value::Self *)v152, v144, (const Json::Value::Self *)"items_inside");
+      Json::Value::get((Json::Value::Self *)v152, (Json::Value::Self *)v144, (const Json::Value::Self *)"items_inside", (Json::Value::Self *)&Json::Value::null);
       Json::Value::begin((Json::Value::Self *)src, (uint8_t *)(uintptr_t)(v152));
       Json::Value::end((Json::Value::Self *)v171, (int)(uintptr_t)(v152));
       while ( (uint8_t)Json::ValueIteratorBase::isEqual(
@@ -37009,7 +37009,7 @@ LABEL_42:
         v26 = (const Json::Value::Self *)Json::ValueIteratorBase::deref((Json::ValueIteratorBase::Self *)src);
         Json::Value::Construct((Json::Value::Self *)s1, v26);
         Json::Value::Construct((Json::Value::Self *)v153, (const char *)&unk_1B15112);
-        Json::Value::get((Json::Value::Self *)v154, (const char *)s1, (const Json::Value::Self *)"id");
+        Json::Value::get((Json::Value::Self *)v154, (Json::Value::Self *)s1, (const Json::Value::Self *)"id", (Json::Value::Self *)v153);
         Json::Value::asString((Json::Value::Self *)v141, (int)(uintptr_t)(v154));
         Json::Value::Destroy((Json::Value::Self *)v154);
         Json::Value::Destroy((Json::Value::Self *)v153);
@@ -37021,7 +37021,7 @@ LABEL_42:
         {
           v88 = (Json::Value::Self *)v30;
           Json::Value::Construct((Json::Value::Self *)v155, 1);
-          Json::Value::get((Json::Value::Self *)v156, (const char *)s1, (const Json::Value::Self *)"quantity");
+          Json::Value::get((Json::Value::Self *)v156, (Json::Value::Self *)s1, (const Json::Value::Self *)"quantity", (Json::Value::Self *)v155);
           v119 = Json::Value::asUInt((Json::Value::Self *)v156);
           Json::Value::Destroy((Json::Value::Self *)v156);
           Json::Value::Destroy((Json::Value::Self *)v155);
@@ -37107,7 +37107,7 @@ LABEL_42:
         Json::ValueIteratorBase::increment((Json::ValueIteratorBase::Self *)src);
       }
       Json::Value::Construct((Json::Value::Self *)v157, (const char *)&unk_1B15112);
-      Json::Value::get((Json::Value::Self *)v158, v144, (const Json::Value::Self *)"min_vip_value");
+      Json::Value::get((Json::Value::Self *)v158, (Json::Value::Self *)v144, (const Json::Value::Self *)"min_vip_value", (Json::Value::Self *)v157);
       v89 = (Json::Value::Self *)Json::Value::asInt((Json::Value::Self *)v158);
       Json::Value::Destroy((Json::Value::Self *)v158);
       Json::Value::Destroy((Json::Value::Self *)v157);

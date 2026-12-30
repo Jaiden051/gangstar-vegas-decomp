@@ -3243,16 +3243,19 @@ void glitch::streaming::detail::fillBatchInfo(uint32_t *a1, int a2, int a3, int 
   v58[10] = (int32_t)(uintptr_t)(&a1);
   v7 = a1;
   v8 = a7;
-  G4_VCALL<void>(*a1, 24, a5 * a4 + 4, 0, v28, v29, v30, v31, v32, v33, v34, v35, v36, a5, a6, *(char **)v40, v41, v44, a3, v47, a2, v50[0], v50[1], v50[2], v50[3], v51[0], v51[1], v51[2], v51[3], v52[0], v52[1], v52[2], v52[3], v53[0], v53[1], v53[2], v53[3], v54[0], v54[1], v54[2], v54[3], v55[0], v55[1], v56, v57, v58[0], v58[1], v58[2], v58[3], v58[4], v58[5], v58[6], v58[7], v58[8], v58[9]);
+  v38 = a5;
+  v39 = (uint16_t *)(uintptr_t)a6;
+  G4_VCALL<void>(*a1, 24, a5 * a4 + 4, 0);
   G4_VCALL<void>(*v7, 12, v39, v38);
   v9 = *v39;
   v48 = (char *)(v39 + 1);
-  savedregs = v50;
-  v61 = v9;
   v50[0] = 0;
-  v60 = v45;
-  v59 = v49;
-  glitch::collada::CColladaDatabase::constructMaterial(v51);
+  glitch::collada::CColladaDatabase::constructMaterial_eada9fe0(
+    (glitch::video::Self **)v51,
+    (glitch::collada::CColladaDatabase::Self *)(uintptr_t)a2,
+    a3,
+    v9,
+    (int)(uintptr_t)v50);
   v10 = v51[0];
   if ( v51[0] != nullptr )
     __sync_add_and_fetch(v51[0], 1u);
@@ -3285,8 +3288,9 @@ void glitch::streaming::detail::fillBatchInfo(uint32_t *a1, int a2, int a3, int 
   }
   if ( v50[0] != 0 )
     sub_5459C0((volatile int32_t *)(*(uint32_t *)(*(uint32_t *)v50[0] - 16) + v50[0]));
-  v59 = (volatile int32_t **)((char *)v8[1] + 4);
-  glitch::video::CMaterialVertexAttributeMap::allocate(v52);
+  glitch::video::CMaterialVertexAttributeMap::allocate(
+    v52,
+    (glitch::video::CMaterialVertexAttributeMap::Self **)((char *)v8[1] + 4));
   v14 = v52[0];
   if ( v52[0] != nullptr )
     __sync_add_and_fetch(v52[0], 1u);

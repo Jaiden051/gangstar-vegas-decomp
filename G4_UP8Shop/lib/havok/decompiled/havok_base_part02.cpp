@@ -4510,9 +4510,9 @@ bool hkMatrix4f::isOk(hkMatrix4f::Self *self)
 // Function: hkMatrix4f::setInverse  (binary VA: 0x1575d10)
 // Original: hkMatrix4f::setInverse
 // ----------------------------------------------------------------------------
-int hkMatrix4f::setInverse(int a1)
+int * hkMatrix4f::setInverse(int *a1, int a2, uint32_t *a3, float *a4)
 {
-  hkMatrix4UtilAlgo::setInverse(a1);
+  hkMatrix4UtilAlgo::setInverse(a1, a3, a2, a4);
   return a1;
 }
 

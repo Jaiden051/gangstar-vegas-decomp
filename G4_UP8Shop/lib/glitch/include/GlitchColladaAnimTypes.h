@@ -436,7 +436,7 @@ public:
     bool m_snapDirty; // +0x60 (nv_dsize=97, nvsize=100)
 
     // Legacy static methods
-    static int captureFrame(glitch::collada::CSceneNodeAnimatorSnapShot::Self *self, int a2, int a3, int a4, int a5, int a6, int a7, uint8_t a8, uint32_t *a9);
+    static int captureFrame(glitch::collada::CSceneNodeAnimatorSnapShot::Self *self);
     static int onBindEx(glitch::collada::CSceneNodeAnimatorSnapShot::Self *a1, int a2, int *a3);
     static int computeAnimationValues(int a1, int a2, int *a3, uint32_t *a4);
     static int applyAnimationValues(int a1, int a2, int *a3);
@@ -444,7 +444,6 @@ public:
     static volatile int32_t *onUnbindEx(int a1);
     static uint32_t *setInput(Self *self, const boost::intrusive_ptr<glitch::collada::ISceneNodeAnimator::Self> *a2);
     // Legacy variadic/overload template shims
-    template <typename A1> static inline int captureFrame(A1 a1) { return glitch::collada::CSceneNodeAnimatorSnapShot::captureFrame(g4_arg_cast<glitch::collada::CSceneNodeAnimatorSnapShot::Self *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<uint8_t>(0), g4_arg_cast<uint32_t *>(0)); }
     template <typename A1, typename A2> static inline int Construct(A1 a1, A2 a2) { ::g4r_d7aa40((uint32_t *)(uintptr_t)a1, (int32_t)(uintptr_t)a2); return 0; }
     template <typename... Args> static inline int prepareForCapture(Args...) { return 0; }
 };

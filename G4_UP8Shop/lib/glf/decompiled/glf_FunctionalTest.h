@@ -20,7 +20,7 @@
 // [0xc8e870] (46 bytes) glf::FunctionalTest::CheckPoint(std::string const&,std::map<std::string,std::string,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>> const&)
 // int glf::FunctionalTest::CheckPoint(int a1, int a2, int a3, int a4, int a5);
 // [0xc8e8a0] (103 bytes) glf::FunctionalTest::CheckPoint(std::string const&)
-// void glf::FunctionalTest::CheckPoint(int a1, int a2, int a3);
+// void glf::FunctionalTest::CheckPoint(const void *a1);
 // [0xc8fdd0] (9 bytes) glf::FunctionalTest::TakeScreenshot::Screenshot(char const*)
 // void glf::FunctionalTest::TakeScreenshot::Screenshot();
 // [0xc8fde0] (39 bytes) glf::FunctionalTest::TakeScreenshot::~TakeScreenshot()

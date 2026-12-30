@@ -5352,7 +5352,7 @@ int sub_6C5590(int a1, hkMemoryAllocator::Self *a2)
         if ( v6 == (*((uint32_t *)a2 + 2) & 0x3FFFFFFF) )
         {
           v7 = v2;
-          hkArrayUtil::reserveMore((hkArrayUtil::Self *)hkContainerTempAllocator::s_alloc, a2, &loc_4);
+          hkArrayUtil::reserveMore((hkArrayUtil::Self *)hkContainerTempAllocator::s_alloc, a2, 4, 0);
           v6 = *((uint32_t *)a2 + 1);
           v2 = v7;
         }
@@ -5625,7 +5625,7 @@ int sub_6CABA0(__m128 a1, __m128 a2, hkpWorld::Self *a3, float *a4, int a5)
         if ( v19 == (v20 & 0x3FFFFFFF) )
         {
           v16 = v5;
-          hkArrayUtil::reserveMore((hkArrayUtil::Self *)hkContainerTempAllocator::s_alloc, (hkMemoryAllocator::Self *)&v18, &loc_4);
+          hkArrayUtil::reserveMore((hkArrayUtil::Self *)hkContainerTempAllocator::s_alloc, (hkMemoryAllocator::Self *)&v18, 4, 0);
           v9 = v19;
           v5 = v16;
         }
@@ -6148,7 +6148,8 @@ int sub_6CB430(hkpUnaryAction::Self *a1, int a2, int a3)
             hkArrayUtil::reserveMore(
               (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
               (hkMemoryAllocator::Self *)v46,
-              &dword_20);
+              32,
+              0);
             v24 = v53;
             v25 = *((uint32_t *)v53 + 14);
           }

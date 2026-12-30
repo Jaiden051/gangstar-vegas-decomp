@@ -36,7 +36,7 @@ namespace glf { namespace Fs {
   int DoesFileExist(glf::Fs::Self *self, char *a2);
   int SetTempDir(glf::Fs::Self *self, char *a2);
   int SetCachesDir(glf::Fs::Self *self, char *a2);
-  inline int GetInfo() { return glf::Fs::GetInfo(g4_arg_cast<int>(0), g4_arg_cast<const void *>(0), g4_arg_cast<void *>(0)); }
+
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, char *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int MountDrive(A1 a1, A2 a2, A3 a3, A4 a4) { return glf::Fs::MountDrive(g4_arg_cast<int>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<int>(a4)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, unsigned int>::value && g4_can_pass<A4, glf::Self *>::value && g4_can_pass<A5, char *>::value)), int>::type = 0> inline unsigned int ResolvePath(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return glf::Fs::ResolvePath(g4_arg_cast<int>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<glf::Self *>(a4), g4_arg_cast<char *>(a5)); }
   int GetHomeDir(glf::Fs::Self *self); template <typename... A> inline int GetHomeDir(A&&... a) { return g4_adapt_call(static_cast<int (*)(glf::Fs::Self *)>(&GetHomeDir), a...); } // was a catch-all stub returning 0; real definition exists
@@ -52,8 +52,7 @@ namespace glf { namespace FunctionalTest {
   void StartProfiler();
   void StopProfiler();
   int CheckPoint(int a1, int a2, int a3, int a4, int a5);
-  void CheckPoint(int a1, int a2, int a3);
-  template <typename A1> inline void CheckPoint(A1 a1) { glf::FunctionalTest::CheckPoint(g4_arg_cast<int>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
+  void CheckPoint(const void *a1);
   template <typename A1> inline void StopProfiler(A1) { glf::FunctionalTest::StopProfiler(); }
   template <typename A1, typename A2> inline void StopProfiler(A1, A2) { glf::FunctionalTest::StopProfiler(); }
   template <typename A1> inline void StartProfiler(A1) { glf::FunctionalTest::StartProfiler(); }

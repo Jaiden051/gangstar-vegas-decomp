@@ -236,7 +236,7 @@ namespace Json { namespace Value {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Json::Value::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { Json::Value::Destroy(g4_arg_cast<Json::Value::Self *>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Json::Value::Self *>::value && g4_can_pass<A2, const Json::Value::Self *>::value)), int>::type = 0> inline Json::Value::Self * append(A1 a1, A2 a2) { return Json::Value::append(g4_arg_cast<Json::Value::Self *>(a1), g4_arg_cast<const Json::Value::Self *>(a2)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Json::Value::Self *>::value && g4_can_pass<A2, uint8_t *>::value)), int>::type = 0> inline Json::Value::Self * begin(A1 a1, A2 a2) { return Json::Value::begin(g4_arg_cast<Json::Value::Self *>(a1), g4_arg_cast<uint8_t *>(a2)); }
-  template <typename A1, typename A2, typename A3> inline Json::Value::Self * get(A1 a1, A2 a2, A3 a3) { return Json::Value::get(g4_arg_cast<Json::Value::Self *>(a1), g4_arg_cast<Json::Value::Self *>(a2), g4_arg_cast<const Json::Value::Self *>(a3), g4_arg_cast<Json::Value::Self *>(0)); }
+
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, Json::Value::Self *>::value && g4_can_pass<A3, uint8_t *>::value)), int>::type = 0> inline Json::Value::Self * getMemberNames(A1 a1, A2 a2, A3 a3) { return Json::Value::getMemberNames(g4_arg_cast<int>(a1), g4_arg_cast<Json::Value::Self *>(a2), g4_arg_cast<uint8_t *>(a3)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline char isConvertibleTo(A1 a1, A2 a2) { return Json::Value::isConvertibleTo(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<int>(a2)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Json::Value::Self *>::value)), int>::type = 0> inline bool isNull(A1 a1) { return Json::Value::isNull(g4_arg_cast<Json::Value::Self *>(a1)); }
@@ -263,12 +263,7 @@ namespace Json { namespace Value {
 namespace Json { namespace Value { namespace CommentInfo {
   // [Step 2: Json::Value::CommentInfo::CommentInfo wired at end of header]
 } } }
-namespace Json { namespace Value {
-  template <typename A1> inline Json::Value::Self * begin(A1 a1) { return Json::Value::begin(g4_arg_cast<Json::Value::Self *>(a1), g4_arg_cast<uint8_t *>(0)); }
-} }
-namespace Json { namespace Value {
-  template <typename A1> inline Json::Value::Self * end(A1 a1) { return Json::Value::end(g4_arg_cast<Json::Value::Self *>(a1), g4_arg_cast<int>(0)); }
-} }
+
 namespace Json { namespace Value {
   template <typename A1, typename A2> inline int isArray(A1 a1, A2) { return Json::Value::isArray(g4_arg_cast<Json::Value::Self *>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Json::Value::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline bool isValidIndex(A1 a1, A2 a2) { return Json::Value::isValidIndex(g4_arg_cast<Json::Value::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }

@@ -108,10 +108,9 @@ int glf::FunctionalTest::CheckPoint(int a1, int a2, int a3, int a4, int a5)
 // Original: glf::FunctionalTest::CheckPoint
 // ----------------------------------------------------------------------------
 extern "C" void g4r_c8e8a0(void);
-void glf::FunctionalTest::CheckPoint(int a1, int a2, int a3)
+void glf::FunctionalTest::CheckPoint(const void *a1)
 {
-  (void)a2; (void)a3;
-  reinterpret_cast<void (*)(int32_t)>(&g4r_c8e8a0)(a1);
+  reinterpret_cast<void (*)(int32_t)>(&g4r_c8e8a0)((int32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------

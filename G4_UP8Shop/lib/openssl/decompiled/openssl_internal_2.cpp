@@ -9609,7 +9609,8 @@ float * sub_1ABFFC0(int a1, float *a2)
     hkArrayUtil::reserveMore(
       (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
       (hkMemoryAllocator::Self *)(v2 + 48),
-      &word_10);
+      16,
+      0);
     v3 = *(uint32_t *)(v2 + 52);
     a2 = v118;
   }
@@ -9886,7 +9887,8 @@ LABEL_33:
                 hkArrayUtil::reserveMore(
                   (hkArrayUtil::Self *)&hkContainerHeapAllocator::s_alloc,
                   (hkMemoryAllocator::Self *)(v2 + 128),
-                  &word_10);
+                  16,
+                  0);
                 v60 = *(uint32_t *)(v2 + 132);
                 v61 = v119;
               }

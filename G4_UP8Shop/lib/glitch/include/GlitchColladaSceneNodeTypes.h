@@ -406,10 +406,6 @@ public:
     static void (**Construct(glitch::IObject::Self *a1, int *a2, int a3, int a4, int a5, int a6, int a7))(Self *__hidden self);
     static int ConstructLegacy(glitch::IObject::Self *a1, int *a2, int *a3, int a4, int a5, int a6, int a7, int a8)
         __asm__("_ZN6glitch7collada28CModularSkinnedMeshSceneNode28CModularSkinnedMeshSceneNodeEPNS_7IObject4SelfEPiS5_iiiii");
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7>
-    static inline int ConstructLegacy(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) {
-        return ConstructLegacy(g4_arg_cast<glitch::IObject::Self *>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<int>(0));
-    }
     static void DestroyDeleting(Self *self);
     static int serializeAttributes(Self *a1, int a2, int a3);
     static int deserializeAttributes(glitch::collada::CModularSkinnedMesh::Self **a1, int a2, int a3);

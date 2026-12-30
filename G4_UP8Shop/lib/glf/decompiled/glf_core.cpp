@@ -145,7 +145,7 @@ int glf::AndroidOnStartThread()
   _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
   _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 28u);
 
-  result = glf::Thread::sIsMain(v3);
+  result = glf::Thread::sIsMain();
   if ( (uint8_t)result == 0 )
   {
     G4_VCALL<void>(dword_20DEC20, 24, v5, 0x10004);

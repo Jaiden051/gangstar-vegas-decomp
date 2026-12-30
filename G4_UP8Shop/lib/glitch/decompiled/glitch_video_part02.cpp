@@ -23559,7 +23559,7 @@ int glitch::video::ITexture::init(glitch::video::ITexture::Self *a1, int a2)
 // Function: glitch::video::ITexture::recreate  (binary VA: 0xe45660)
 // Original: glitch::video::ITexture::recreate
 // ----------------------------------------------------------------------------
-int glitch::video::ITexture::recreate(glitch::video::ITexture::Self *a1, int a2, int a3)
+int glitch::video::ITexture::recreate(glitch::video::ITexture::Self *a1, int a2)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_e45660)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }

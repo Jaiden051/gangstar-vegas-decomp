@@ -9815,7 +9815,7 @@ int glitch::collada::CSceneNodeAnimatorSet::getAnimationValues(int **a1, unsigne
 // Function: glitch::collada::CSceneNodeAnimatorSnapShot::captureFrame  (binary VA: 0xd5f200)
 // Original: glitch::collada::CSceneNodeAnimatorSnapShot::captureFrame
 // ----------------------------------------------------------------------------
-int glitch::collada::CSceneNodeAnimatorSnapShot::captureFrame(glitch::collada::CSceneNodeAnimatorSnapShot::Self *self, int a2, int a3, int a4, int a5, int a6, int a7, uint8_t a8, uint32_t *a9)
+int glitch::collada::CSceneNodeAnimatorSnapShot::captureFrame(glitch::collada::CSceneNodeAnimatorSnapShot::Self *self)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_d5f200)((uint32_t)(uintptr_t)self);
 }

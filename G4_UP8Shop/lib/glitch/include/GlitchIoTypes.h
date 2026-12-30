@@ -939,11 +939,10 @@ public:
     bool m_swapEndian;
 
     static uintptr_t readStringImpl;
-    static void readGroup(glitch::io::CBinaryAttributesReader::Self *self, glitch::io::IAttributes::Self *a2, int a3, int a4, int a5, int a6, int a7, unsigned int a8, int a9, int a10, int a11, unsigned int a12);
+    static void readGroup(glitch::io::CBinaryAttributesReader::Self *self, glitch::io::IAttributes::Self *a2);
     static void Destroy(volatile int32_t **self);
     static void Destroy_eaefdd00(volatile int32_t **self);
     static void readStringImpl_wchar_t_char_traits_wcha_f2e7c4(glitch::io::CBinaryAttributesReader::Self *self, const wchar_t **a2, int a3, int a4, int a5, int a6, int a7, unsigned int a8);
-    template <typename A1, typename A2> static inline void readGroup(A1 a1, A2 a2) { glitch::io::CBinaryAttributesReader::readGroup(g4_arg_cast<glitch::io::CBinaryAttributesReader::Self *>(a1), g4_arg_cast<glitch::io::IAttributes::Self *>(a2), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<unsigned int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<unsigned int>(0)); }
     template <typename... Args> static inline int readAttribute(Args...) { return 0; }
     static Self *Construct( Self *self, const boost::intrusive_ptr<glitch::io::IReadFile> *a2, void *a3) __asm__("_ZN6glitch2io23CBinaryAttributesReader9ConstructEPNS1_4SelfEPKN5boost13intrusive_ptrINS0_9IReadFileEEEPNS_5video12IVideoDriver4SelfE");
 };

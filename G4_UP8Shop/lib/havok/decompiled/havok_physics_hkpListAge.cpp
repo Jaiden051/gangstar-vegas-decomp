@@ -63,7 +63,7 @@ int hkpListAgent::updateShapeCollectionFilter(int a1, int a2, int *a3, int a4, i
 // Function: hkpListAgent::processCollision  (binary VA: 0x16d1640)
 // Original: hkpListAgent::processCollision
 // ----------------------------------------------------------------------------
-hkLifoAllocator::Self * hkpListAgent::processCollision(int a1, int a2, int *a3, int a4)
+hkLifoAllocator::Self * hkpListAgent::processCollision(int a1, int a2, int *a3, int a4, int *a5)
 {
   float v4; // xmm7_4
   int v5;
@@ -170,7 +170,7 @@ hkLifoAllocator::Self * hkpListAgent::processCollision(int a1, int a2, int *a3, 
     v29 = 4 * v28;
   }
   *(uint32_t *)&v26[v29] = -1;
-  hkAgent1nMachine_Process(a1 + 16, v34, v32 + 16, v26);
+  hkAgent1nMachine_Process((int *)(uintptr_t)(a1 + 16), (__m128i *)v34, v32 + 16, (unsigned int *)v26, a5);
   result = *address;
   if ( v33 > (int32_t)(*((uint32_t *)*address + 2)) || *((char **)result + 3) != &v26[v33] || v26 == *((char **)result + 5) )
     return hkLifoAllocator::slowBlockFree(result, v26, v33);

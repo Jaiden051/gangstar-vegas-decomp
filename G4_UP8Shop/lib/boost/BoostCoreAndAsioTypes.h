@@ -261,12 +261,7 @@ public:
     static void Destroy_ea122c4a0(boost::asio::error::detail::ssl_category::Self *self);
     static boost::asio::error::detail::ssl_category::Self *message(
         boost::asio::error::detail::ssl_category::Self *self, int a2, int a3);
-    template <typename A1>
-    static inline boost::asio::error::detail::ssl_category::Self *message(A1 a1) {
-        return boost::asio::error::detail::ssl_category::message(
-            g4_arg_cast<boost::asio::error::detail::ssl_category::Self *>(a1),
-            g4_arg_cast<int>(0), g4_arg_cast<int>(0));
-    }
+
     template <typename A1>
     static inline const char *name(A1) {
         return boost::asio::error::detail::ssl_category::legacy_name();

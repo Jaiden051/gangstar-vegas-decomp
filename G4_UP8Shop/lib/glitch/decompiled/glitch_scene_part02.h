@@ -958,7 +958,7 @@
 // [0xf4aac0] (119 bytes) glitch::scene::ISceneNode::updateAbsolutePosition(bool)
 // glitch::scene::ISceneNode *glitch::scene::ISceneNode::updateAbsolutePosition( glitch::scene::ISceneNode *this, bool a2);
 // [0xf4ab40] (15 bytes) `virtual thunk to'glitch::scene::CSceneManager::deserializeAttributes(glitch::io::IAttributes *,glitch::io::SAttributeReadWriteOptions *)
-// int `virtual thunk to'glitch::scene::CSceneManager::deserializeAttributes(uint32_t *a1);
+// int `virtual thunk to'glitch::scene::CSceneManager::deserializeAttributes(uint32_t *a1, int a2, int a3);
 // [0xf4ab50] (485 bytes) glitch::scene::CSceneManager::deserializeAttributes(glitch::io::IAttributes *,glitch::io::SAttributeReadWriteOptions *)
 // glitch::scene::ISceneNode *glitch::scene::CSceneManager::deserializeAttributes(int *a1, int a2);
 // [0xf4ad40] (942 bytes) glitch::scene::ISceneNode::ISceneNode(int,glitch::core::vector3d<float> const&,glitch::core::quaternion const&,glitch::core::vector3d<float> const&)

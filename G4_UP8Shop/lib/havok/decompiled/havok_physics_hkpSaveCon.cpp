@@ -111,7 +111,7 @@ uint32_t * hkpSaveContactPointsUtil::destroyOldEntry(uint32_t *a1, int a2, uint3
 // Function: hkpSaveContactPointsUtil::serializeEntry  (binary VA: 0x1850880)
 // Original: hkpSaveContactPointsUtil::serializeEntry
 // ----------------------------------------------------------------------------
-uint32_t * hkpSaveContactPointsUtil::serializeEntry(uint32_t *a1, uint8_t *a2, char a3, uint32_t *a4, uint32_t *a5, uint32_t *a6, int *a7)
+uint32_t * hkpSaveContactPointsUtil::serializeEntry(uint32_t *a1, uint8_t *a2, char a3, uint32_t *a4, uint32_t *a5, uint32_t *a6, int *a7, int *a8)
 {
   int v8;
   int v9;
@@ -161,7 +161,7 @@ LABEL_7:
           if ( (*(uint8_t *)(v12 + 11) & 0x20) != 0 )
             goto LABEL_5;
           *a7 = hkConvexListAgent3::getAgent1nTrack_ea170a590((int)(uintptr_t)(a2), v12);
-          hkpSaveContactPointsUtil::serialize1nTrack(a1);
+          hkpSaveContactPointsUtil::serialize1nTrack(a1, (uint32_t *)(uintptr_t)*a7, a4, a8);
           break;
         case 6:
         case 7:
@@ -171,7 +171,7 @@ LABEL_7:
           v10 = hkpSaveContactPointsUtil::getSerializedAgentType(v13);
           *a6 = v10;
           *a7 = v12 + 4;
-          hkpSaveContactPointsUtil::serialize1nTrack(a1);
+          hkpSaveContactPointsUtil::serialize1nTrack(a1, (uint32_t *)(uintptr_t)*a7, a4, a8);
           return a1;
         default:
           goto LABEL_2;

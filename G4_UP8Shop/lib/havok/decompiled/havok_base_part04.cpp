@@ -5199,26 +5199,18 @@ const hkTransformf::Self * hkCalcMultiPenetrationDepth(const hkTransformf::Self 
 // Function: hkMoppEarlyExitObbVirtualMachine_queryObb  (binary VA: 0x1795ec0)
 // Original: hkMoppEarlyExitObbVirtualMachine_queryObb
 // ----------------------------------------------------------------------------
-bool hkMoppEarlyExitObbVirtualMachine_queryObb(const hkTransformf::Self *a1, const hkVector4f::Self *a2, const float *a3)
+bool hkMoppEarlyExitObbVirtualMachine_queryObb(const void *a1, const hkTransformf::Self *a2, const hkVector4f::Self *a3, const float *a4)
 {
-  typedef char _g4_t_v4;
-  typedef uint32_t _g4_t_v5[26];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (1u + sizeof(_g4_t_v5)) > _g4_s1 ? (1u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 1u);
+  char v4 = 0;
+  alignas(16) uint32_t v5[26];
 
-  v5[22] = (uint32_t)(uintptr_t)(&a1);
   hkpMoppEarlyExitObbVirtualMachine::queryObb(
     (hkpMoppEarlyExitObbVirtualMachine::Self *)&v4,
     (const hkpMoppCode::Self *)v5,
-    a1,
-    a2,
-    a3);
+    (const hkTransformf::Self *)a1,
+    (const hkVector4f::Self *)a2,
+    (float *)a3,
+    const_cast<float *>(a4));
   return v4 != 0;
 }
 

@@ -1200,7 +1200,7 @@ namespace hkpGsk {
 } // namespace hkpGsk
 namespace hkpGskCache {
   hkpGskCache::Self * init(hkpGskCache::Self *self, const hkpConvexShape::Self *a2, const hkpConvexShape::Self *a3, const hkTransformf::Self *a4);
-  int initTriangle(hkpGskCache::Self *self, const hkpConvexShape::Self *a2, const hkpTriangleShape::Self *a3, const hkTransformf::Self *a4, int a5, int a6, int a7, int a8, int a9, int a10, float a11, int a12, int a13, int a14, int a15, int a16, int a17, float a18, float a19, float a20, float a21, float a22, float a23, float a24, float a25, float a26, int a27, int a28, int a29, int a30, int16_t a31);
+  int initTriangle(hkpGskCache::Self *self, const hkpConvexShape::Self *a2, const hkpTriangleShape::Self *a3, const hkTransformf::Self *a4);
 } // namespace hkpGskCache
 namespace hkpHavokSnapshot {
   int load(hkpHavokSnapshot::Self *self, hkStreamReader::Self *a2);
@@ -1431,7 +1431,7 @@ namespace hkpSaveContactPointsUtil {
   uint32_t * deserialize1nTrack(uint32_t *a1, uint32_t *a2, int a3, int *a4);
   int getSerializedAgentType(int (*a1)(int a1, int a2, hkpBoxBoxManifold::Self *a3, int a4, int a5));
   uint32_t * destroyOldEntry(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, uint8_t *a6);
-  uint32_t * serializeEntry(uint32_t *a1, uint8_t *a2, char a3, uint32_t *a4, uint32_t *a5, uint32_t *a6, int *a7);
+  uint32_t * serializeEntry(uint32_t *a1, uint8_t *a2, char a3, uint32_t *a4, uint32_t *a5, uint32_t *a6, int *a7, int *a8);
   uint32_t * serialize1nTrack(uint32_t *a1, uint32_t *a2, uint32_t *a3, int *a4);
   int saveContactPoints(int a1, int a2, int a3, hkpPhysicsSystemWithContacts::Self *a4);
   int saveContactPoints(int a1, uint32_t *a2, hkpPhysicsSystemWithContacts::Self *a3);
@@ -2085,9 +2085,7 @@ namespace hkpWorldCallbackUtil {
 namespace hkpWorldConstraintUtil {
   template <typename A1, typename A2> inline hkpWorldConstraintUtil::Self * removeConstraint(A1 a1, A2) { return hkpWorldConstraintUtil::removeConstraint(g4_arg_cast<hkpWorldConstraintUtil::Self *>(a1)); }
 }
-namespace hkpSaveContactPointsUtil {
-  template <typename A1> inline uint32_t * serialize1nTrack(A1 a1) { return hkpSaveContactPointsUtil::serialize1nTrack(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int *>(0)); }
-}
+
 namespace hkpSaveContactPointsEndianUtil {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, uint32_t *>::value && std::is_same<A2, int>::value), int>::type = 0> inline int swapEndianTypeInCollisionEntry(A1 a1, A2 a2) { return hkpSaveContactPointsEndianUtil::swapEndianTypeInCollisionEntry(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!(std::is_same<A1, uint32_t *>::value && std::is_same<A2, char *>::value && std::is_same<A3, int>::value && std::is_same<A4, char>::value && std::is_same<A5, uint32_t *>::value && std::is_same<A6, uint8_t *>::value), int>::type = 0> inline void swapEndianTypeInEntry(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { hkpSaveContactPointsEndianUtil::swapEndianTypeInEntry(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<char>(a4), g4_arg_cast<uint32_t *>(a5), g4_arg_cast<uint8_t *>(a6)); }
@@ -2113,12 +2111,8 @@ namespace hkpWorldOperationUtil {
   template <typename A1, typename A2, typename A3> inline int splitSimulationIsland(A1 a1, A2 a2, A3) { return hkpWorldOperationUtil::splitSimulationIsland(g4_arg_cast<hkpWorldOperationUtil::Self *>(a1), g4_arg_cast<hkpWorld::Self *>(a2)); }
   template <typename A1, typename A2, typename A3> inline int markIslandInactive(A1 a1, A2 a2, A3) { return hkpWorldOperationUtil::markIslandInactive(g4_arg_cast<hkpWorldOperationUtil::Self *>(a1), g4_arg_cast<hkpWorld::Self *>(a2)); }
 }
-namespace hkpGskCache {
-  template <typename A1, typename A2, typename A3, typename A4> inline int initTriangle(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpGskCache::initTriangle(g4_arg_cast<hkpGskCache::Self *>(a1), g4_arg_cast<const hkpConvexShape::Self *>(a2), g4_arg_cast<const hkpTriangleShape::Self *>(a3), g4_arg_cast<const hkTransformf::Self *>(a4), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<float>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<float>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int16_t>(0)); }
-}
-namespace hkpMoppRayBundleVirtualMachine {
-  template <typename A1> inline uint32_t * queryRayBundle(A1 a1) { return hkpMoppRayBundleVirtualMachine::queryRayBundle(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<uint32_t *>(0), g4_arg_cast<int>(0), g4_arg_cast<float *>(0)); }
-}
+
+
 namespace hkpMeshWeldingUtility {
   template <typename A1, typename A2, typename A3, typename A4, typename A5> inline const hkVector4f::Self * calcAntiClockwiseTriangleNormal(A1 a1, A2 a2, A3 a3, A4 a4, A5) { return hkpMeshWeldingUtility::calcAntiClockwiseTriangleNormal(g4_arg_cast<hkpMeshWeldingUtility::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkVector4f::Self *>(a3), g4_arg_cast<const hkVector4f::Self *>(a4)); }
 }
@@ -2203,7 +2197,7 @@ template <typename A1, typename A2, typename A3, typename A4, typename std::enab
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int *>::value)), int>::type = 0> inline int hkAgent1nMachine_Create(A1 a1) { return ::hkAgent1nMachine_Create(g4_arg_cast<int *>(a1)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int hkAgent1nMachine_Destroy(A1 a1, A2 a2, A3 a3, A4 a4) { return ::hkAgent1nMachine_Destroy(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t **>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline unsigned int hkAgent1nMachine_InvalidateTim(A1 a1, A2 a2) { return ::hkAgent1nMachine_InvalidateTim(g4_arg_cast<uint32_t **>(a1), g4_arg_cast<uint32_t *>(a2)); }
-template <typename A1, typename A2, typename A3, typename A4> inline int * hkAgent1nMachine_Process(A1 a1, A2 a2, A3 a3, A4 a4) { return ::hkAgent1nMachine_Process(g4_arg_cast<int *>(a1), g4_arg_cast<__m128i *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<unsigned int *>(a4), g4_arg_cast<int *>(0)); }
+
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, const void *>::value)), int>::type = 0> inline int hkAgent1nMachine_UpdateShapeCollectionFilter(A1 a1, A2 a2) { return ::hkAgent1nMachine_UpdateShapeCollectionFilter(g4_arg_cast<int *>(a1), g4_arg_cast<const void *>(a2)); }
 template <typename A1, typename A2, typename A3, typename A4> inline unsigned int hkAgent1nMachine_WarpTime(A1 a1, A2 a2, A3 a3, A4 a4) { return ::hkAgent1nMachine_WarpTime(g4_arg_cast<uint32_t **>(a1), (int64_t)g4_pack64(a2, a3), g4_arg_cast<uint32_t *>(a4)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, const void *>::value)), int>::type = 0> inline int hkAgentNmMachine_UpdateShapeCollectionFilter(A1 a1, A2 a2) { return ::hkAgentNmMachine_UpdateShapeCollectionFilter(g4_arg_cast<int *>(a1), g4_arg_cast<const void *>(a2)); }
@@ -2322,7 +2316,7 @@ namespace hkpMoppFindAllVirtualMachine {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkMemoryAllocator::Self **>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, uint8_t *>::value)), int>::type = 0> inline uint8_t * queryOnTree(A1 a1, A2 a2, A3 a3) { return hkpMoppFindAllVirtualMachine::queryOnTree(g4_arg_cast<hkMemoryAllocator::Self **>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<uint8_t *>(a3)); }
 }
 namespace hkpMoppLongRayVirtualMachine {
-  template <typename A1> inline uint8_t * queryLongRay(A1 a1) { return hkpMoppLongRayVirtualMachine::queryLongRay(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<float>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
+
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, float>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value) || (g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, float>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline int queryLongRay(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return hkpMoppLongRayVirtualMachine::queryLongRay(g4_arg_cast<float>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }
 }
 namespace hkpMoppUtility {
@@ -2533,9 +2527,7 @@ template <typename A1, typename A2, typename A3, typename A4, typename A5, typen
 namespace hkSweptTransformUtil {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, unsigned int *>::value && g4_can_pass<A2, int>::value) || (g4_can_pass<A1, hkSweptTransformUtil::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline hkRotationf::Self * freezeMotionState(A1 a1, A2 a2) { return hkSweptTransformUtil::freezeMotionState(g4_arg_cast<unsigned int *>(a1), g4_arg_cast<int>(a2)); }
 }
-namespace hkpLinkedCollidable {
-  template <typename A1, typename A2> inline int getCollisionEntriesSorted(A1 a1, A2 a2) { return hkpLinkedCollidable::getCollisionEntriesSorted(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(0)); }
-}
+
 namespace hkpMoppObbVirtualMachine {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, unsigned int *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int queryAabb(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpMoppObbVirtualMachine::queryAabb(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<unsigned int *>(a3), g4_arg_cast<int>(a4)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, float>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline int queryObb(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return hkpMoppObbVirtualMachine::queryObb(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<float>(a5), g4_arg_cast<int>(a6)); }
@@ -2601,9 +2593,7 @@ namespace hkpInertiaTensorComputer {
   template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int optimizeInertiasOfConstraintTree(A1 a1, A2 a2, A3 a3, A4 a4, A5) { return hkpInertiaTensorComputer::optimizeInertiasOfConstraintTree(g4_arg_cast<hkpInertiaTensorComputer::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<hkpRigidBody::Self *>(a3), g4_arg_cast<hkpRigidBody::Self *>(a4)); }
   template <typename A1, typename A2, typename A3, typename A4> inline int setShapeVolumeMassProperties(A1 a1, A2 a2, A3 a3, A4) { return hkpInertiaTensorComputer::setShapeVolumeMassProperties(g4_arg_cast<hkpInertiaTensorComputer::Self *>(a1), g4_arg_cast<const hkpShape::Self *>(a2), g4_arg_cast<float>(a3)); }
 }
-namespace hkpMoppEarlyExitObbVirtualMachine {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5> inline hkpMoppEarlyExitObbVirtualMachine::Self * queryObb(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkpMoppEarlyExitObbVirtualMachine::queryObb(g4_arg_cast<hkpMoppEarlyExitObbVirtualMachine::Self *>(a1), g4_arg_cast<const hkpMoppCode::Self *>(a2), g4_arg_cast<const hkTransformf::Self *>(a3), g4_arg_cast<const hkVector4f::Self *>(a4), g4_arg_cast<float *>(a5), g4_arg_cast<float *>(0)); }
-}
+
 namespace hkpMoppKDopGeometriesVirtualMachine {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkpMoppKDopGeometriesVirtualMachine::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline void queryMopp(A1 a1, A2 a2, A3 a3, A4 a4) { hkpMoppKDopGeometriesVirtualMachine::queryMopp(g4_arg_cast<hkpMoppKDopGeometriesVirtualMachine::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(a4)); }
 }

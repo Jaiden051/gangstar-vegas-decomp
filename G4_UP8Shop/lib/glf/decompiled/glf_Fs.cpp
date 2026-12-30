@@ -329,8 +329,10 @@ int glf::fs::RmDir(glf::fs::Self *self)
 // ----------------------------------------------------------------------------
 int glf::fs::GetInfo()
 {
-  glf::GetGlobals();
-  return glf::Fs::GetInfo();
+  // x86 0xcbd850 forwards (GetGlobals()+64, a1, a2, a3) to glf::Fs::GetInfo (0xcbbd60 = xor eax,eax; ret).
+  // Signature kept 0-arg to match DecompForwardDecls.h:9046 (Zero-PCH; 0 callers in repo).
+  int Globals = glf::GetGlobals();
+  return glf::Fs::GetInfo(Globals + 64, nullptr, nullptr);
 }
 
 // ----------------------------------------------------------------------------

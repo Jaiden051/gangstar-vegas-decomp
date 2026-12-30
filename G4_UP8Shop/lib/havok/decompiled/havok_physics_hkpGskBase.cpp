@@ -101,7 +101,7 @@ void hkpGskBaseAgent::Construct(hkpGskBaseAgent::Self *self, const hkTransformf:
   hkTransformf::setMulInverseMul((hkTransformf::Self *)v9, a2[2], a3[2]);
   v6 = (hkpGskCache::Self *)((hkpGskBaseAgent::Self *)((char *)self + 12));
   if ( *((uint8_t *)v8 + 8) == 2 )
-    hkpGskCache::initTriangle(v6, v7, v8, (const hkTransformf::Self *)v9);
+    hkpGskCache::initTriangle(v6, v7, (const hkpTriangleShape::Self *)v8, (const hkTransformf::Self *)v9);
   else
     hkpGskCache::init(v6, v7, v8, (const hkTransformf::Self *)v9);
   *((uint32_t *)self + 8) = 0;

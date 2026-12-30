@@ -643,7 +643,7 @@ int sub_836150(grapher::ActorBase::Self *a1);
 void sub_836B20(grapher::ActorBase::Self *a1);
 void sub_836F40(grapher::ActorBase::Self *a1, int a2, int a3, grapher::ActorContext::Self *obj);
 grapher::ActorContext::Self * sub_837200(int a1, grapher::ActorVariable::Self *a2, grapher::ActorContext::Self *a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, grapher::ActorContext::Self *a12);
-int sub_837730(int a1, grapher::ActorVariable::Self *a2, grapher::ActorContext::Self *a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, ...);
+int sub_837730(int a1, grapher::ActorVariable::Self *a2, grapher::ActorContext::Self *a3);
 uint32_t * sub_837C70(uint32_t *a1, int a2, grapher::ActorVariable::Self *a3, grapher::ActorContext::Self *a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
 long double sub_838060(int a1, grapher::ActorVariable::Self *a2, grapher::ActorContext::Self *a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, grapher::ActorContext::Self *a12);
 int sub_838970_ea838970(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
@@ -1254,6 +1254,6 @@ template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::Actor
 namespace grapher {
   template <typename A1, typename A2> inline bool IsGrapherModeOn(A1 a1, A2) { return grapher::IsGrapherModeOn(g4_arg_cast<grapher::Self *>(a1)); }
 }
-template <typename A1, typename A2, typename A3> inline int sub_837730(A1 a1, A2 a2, A3 a3) { return ::sub_837730(g4_arg_cast<int>(a1), g4_arg_cast<grapher::ActorVariable::Self *>(a2), g4_arg_cast<grapher::ActorContext::Self *>(a3), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0)); }
+
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int sub_81E9A0(A1 a1) { return ::sub_81E9A0(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename A10, typename A11, typename A12, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, grapher::ActorVariable::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, int>::value && g4_can_pass<A9, int>::value && g4_can_pass<A10, int>::value && g4_can_pass<A11, int>::value && g4_can_pass<A12, int>::value)), int>::type = 0> inline uint32_t * sub_B69FC0(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9, A10 a10, A11 a11, A12 a12) { return ::sub_B69FC0(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<grapher::ActorVariable::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<int>(a8), g4_arg_cast<int>(a9), g4_arg_cast<int>(a10), g4_arg_cast<int>(a11), g4_arg_cast<int>(a12)); }

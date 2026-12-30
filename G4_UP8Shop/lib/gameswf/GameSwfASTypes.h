@@ -1307,14 +1307,14 @@ public:
     template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, void **>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, gameswf::ASValue::Self *>::value), int>::type = 0> static inline int getStandardMember(A1 p1, A2 p2, A3 p3) { return getStandardMember(g4_arg_cast<void **>(p1), g4_arg_cast<int>(p2), g4_arg_cast<gameswf::ASValue::Self *>(p3)); }
     static int newOp();
     static void init();
-    static int init(gameswf::ASTransform::Self *self, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int16_t a19, double a20, int16_t a21, double a22, int16_t a23, double a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31, int a32, int a33, int a34, int a35, int a36, int a37, int a38, int a39, int a40, int a41, int a42, int a43, int a44, int a45, int a46, int a47, int a48, int a49, int a50, int a51, int a52, int a53, int a54, int a55, int a56, int16_t a57, int a58, const gameswf::StringI::Self *a59, gameswf::Self *a60, int a61);
+    static int init(gameswf::ASTransform::Self *self);
     static void ctor(int a1);
     static bool is(gameswf::ASTransform::Self *self, int a2);
     static void Destroy(gameswf::ASTransform::Self *self);
     static void Destroy_ea114d360(gameswf::ASTransform::Self *self);
     static gameswf::ASTransform::Self * Construct(gameswf::ASTransform::Self *self, gameswf::Player::Self *a2, void *a3) __asm__("_ZN7gameswf11ASTransform9ConstructEPNS0_4SelfEPNS_6Player4SelfEPNS_9Character4SelfE");
     template <typename... A> static inline gameswf::ASTransform::Self * Construct(A&&... a) { return g4_adapt_call(static_cast<gameswf::ASTransform::Self * (*)(gameswf::ASTransform::Self *, gameswf::Player::Self *, void *)>(&Construct), a...); }
-    template <typename A1> static inline int init(A1 a1) { return gameswf::ASTransform::init(g4_arg_cast<gameswf::ASTransform::Self *>(a1), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int16_t>(0), g4_arg_cast<double>(0), g4_arg_cast<int16_t>(0), g4_arg_cast<double>(0), g4_arg_cast<int16_t>(0), g4_arg_cast<double>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int>(0), g4_arg_cast<int16_t>(0), g4_arg_cast<int>(0), g4_arg_cast<const gameswf::StringI::Self *>(0), g4_arg_cast<gameswf::Self *>(0), g4_arg_cast<int>(0)); }
+
 
     uint8_t m_rawData[8]; // +40..+47
 };

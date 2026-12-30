@@ -571,11 +571,11 @@ public:
     static inline void Sleep(glf::Thread::Self *ms, unsigned int) { Sleep(static_cast<unsigned int>(reinterpret_cast<uintptr_t>(ms))); }
     static void Yield();
     static bool IsMain();
-    static int sIsMain(int a1);
+    static int sIsMain();
     static pthread_t Join(pthread_t *self);
     static void Destroy(pthread_t *self);
     static char ConstructLegacy(glf::Thread::Self *self, unsigned int a2) __asm__("_ZN3glf6Thread6ThreadEPNS0_4SelfEj");
-    static inline int sIsMain() { return glf::Thread::sIsMain(g4_arg_cast<int>(0)); }
+
     static int Start(glf::Thread::Self *self, glf::Runnable::Self *a2, int a3);
     static int Start(glf::Thread::Self *self, int a2);
     static int RemoveStartExitHandlers(int a1);
@@ -607,8 +607,7 @@ public:
     template <typename A1, typename std::enable_if<!g4_can_pass<A1, pthread_t *>::value, int>::type = 0> static inline pthread_t Join(A1 a1) { return ::glf::Thread::Join(g4_arg_cast<pthread_t *>(a1)); }
     template <typename A1, typename std::enable_if<!g4_can_pass<A1, pthread_t *>::value, int>::type = 0> static inline void Destroy(A1 a1) { ::glf::Thread::Destroy(g4_arg_cast<pthread_t *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, glf::Thread::Self *>::value && g4_can_pass<A2, unsigned int>::value), int>::type = 0> static inline char ConstructLegacy(A1 a1, A2 a2) { return ::glf::Thread::ConstructLegacy(g4_arg_cast<glf::Thread::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-    template <typename A1, typename A2, typename A3> static inline int sIsMain(A1 a1, A2, A3) { return glf::Thread::sIsMain(g4_arg_cast<int>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> static inline int sIsMain(A1 a1) { return glf::Thread::sIsMain(g4_arg_cast<int>(a1)); }
+
     template <typename... A> static inline int RemoveStartExitHandlers(A&&... a) { return g4_adapt_call(static_cast<int (*)(int)>(&RemoveStartExitHandlers), a...); }
     template <typename... A> static inline uint32_t * OnStart(A&&... a) { return g4_adapt_call(static_cast<uint32_t * (*)()>(&OnStart), a...); }
     template <typename... A> static inline int AddStartExitHandlers(A&&... a) { return g4_adapt_call(static_cast<int (*)(void (*)(void *), void (*)(void *), void *)>(&AddStartExitHandlers), a...); }

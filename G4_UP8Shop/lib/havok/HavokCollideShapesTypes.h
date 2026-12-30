@@ -1069,8 +1069,8 @@ public:
     static int getAabb(hkpMoppBvTreeShape::Self *self, const hkTransformf::Self *a2, int64_t a3);
     static int calcSizeForSpu(int a1, int a2);
     static int castRayWithCollector(uint32_t *a1, int a2, int a3, int a4);
-    static int castRayBundle(int a1);
-    static int castRay(int a1);
+    static int castRayBundle(int a1, int a2, int a3, int a4, int a5);
+    static int castRay(int a1, int a2, int a3, int a4);
     static void Destroy(hkpMoppBvTreeShape::Self *self);
     static void Destroy_ea16d6230(hkpMoppBvTreeShape::Self *self);
     static void Construct(hkpMoppBvTreeShape::Self *self, const hkpShapeCollection::Self *a2, const hkpMoppCode::Self *a3);
@@ -1581,7 +1581,7 @@ public:
     static void Destroy(hkpTriangleShape::Self *self);
     static int getAabb(hkpTriangleShape::Self *self, const hkTransformf::Self *a2, float a3, hkAabb::Self *a4);
     static void Destroy_ea16c5d00(hkpTriangleShape::Self *self);
-    static int * castRayBundle(int *a1, int a2, int a3, uint32_t *a4);
+    static int * castRayBundle(int *a1, int a2, int a3, uint32_t *a4, int a5);
     static int getSupportingVertex(float *a1, float *a2, float *a3);
     static char * castRay(char *a1, float *a2, float *a3, int a4);
     static int weldContactPoint(hkpTriangleShape::Self *self, uint16_t *a2, uint8_t *a3, hkVector4f::Self *a4, const hkTransformf::Self *a5, const hkpConvexShape::Self *a6, const hkTransformf::Self *a7, hkVector4f::Self *a8);

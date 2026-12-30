@@ -1011,7 +1011,6 @@ public:
     template <typename... A> static inline int registerIKAnimator(A... a) { return g4_recovered_call<int, 2>(&g4r_f6a910, a...); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value)), int>::type = 0>
     static inline auto deserializeAttributes(A1 a1, A2 a2) { return deserializeAttributes(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1> static inline auto deserializeAttributes(A1 a1) { return deserializeAttributes(g4_arg_cast<int *>(a1), g4_arg_cast<int>(0)); }
     template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto deserializeAttributes(A1 a1, A2 a2, Extra1, ExtraRest...) { return deserializeAttributes(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2)); }
 
     CSceneManager() = default;
