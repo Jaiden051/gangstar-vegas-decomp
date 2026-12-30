@@ -295,14 +295,13 @@ AssetFileCache::AssetFileCache()
     m_paths.m_endOfStorage = nullptr;
 
     uint32_t *self32 = reinterpret_cast<uint32_t *>(this);
-    int selfInt = static_cast<int>(reinterpret_cast<uintptr_t>(this)); // G4_PTR32
     if ((*reinterpret_cast<uint32_t *>(unk_1CA3DC4)) == 0u)
     {
         auto add1 = [&](const char *path, uint32_t flag) {
             sub_8756B0(self32, reinterpret_cast<std::vector<GLFUtils::FileListEntry> *>(const_cast<char *>(path)), flag);
         };
         auto add2 = [&](const char *path, uint32_t flag) {
-            sub_8A80B0(selfInt, reinterpret_cast<std::vector<GLFUtils::FileListEntry> *>(const_cast<char *>(path)), flag);
+            sub_8A80B0(this, reinterpret_cast<std::vector<GLFUtils::FileListEntry> *>(const_cast<char *>(path)), flag);
         };
         add1("sync_data/", 1u);
         add1("raw_data/", 1u);

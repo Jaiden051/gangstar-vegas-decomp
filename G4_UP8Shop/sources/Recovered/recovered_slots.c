@@ -1521,7 +1521,7 @@ extern char g4sym_4e5d80[] __asm__("_Z30nativeHasAnyInternetConnectionv");
 extern char g4sym_4e5fb0[] __asm__("_Z26nativeGetPhoneRegionFormatv");
 extern char g4sym_4e8b50[] __asm__("_Z23refreshUnreadNewsNumberv");
 extern char g4sym_4e8f30[] __asm__("_Z24NVThreadGetCurrentJNIEnvv");
-extern char g4sym_4eb7c0[] __asm__("_Z16gll_operator_newjii");
+extern char g4sym_4eb7c0[] __asm__("_Z16gll_operator_newjPKvi");
 extern char g4sym_4eb800[] __asm__("_Z10sub_4EB800i");
 extern char g4sym_4eb830[] __asm__("_Z10sub_4EB830j");
 extern char g4sym_4eb870[] __asm__("_Z10sub_4EB870i");

@@ -498,10 +498,10 @@ void TurretCamera::init(LevelObject *target, int /*dir*/, bool /*snap*/)
     setTarget(target);
     if (m_target.ptr != nullptr)
     {
-        int turretObj = static_cast<int>(reinterpret_cast<uintptr_t>(m_target.ptr)); // G4_PTR32
+        void *turretObj = m_target.ptr;
         const int *rtti = G4_VCALL<const int *>(m_target.ptr, 16);
         if (!RttiMatches(rtti, &dword_20D6914))
-            turretObj = 0;
+            turretObj = nullptr;
 
         uint32_t *baseNode = sub_87C580(turretObj);
         const float *mat = G4_VCALL<const float *>(baseNode, 72);

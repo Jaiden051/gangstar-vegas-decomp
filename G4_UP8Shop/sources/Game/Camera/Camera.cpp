@@ -274,9 +274,9 @@ LevelObject *Camera::getTarget() const
 // Binary VA: 0x9a58f0
 void Camera::setTarget(LevelObject *target)
 {
-    int handleTarget = 0;
-    if (target != nullptr)
-        handleTarget = static_cast<int>(reinterpret_cast<uintptr_t>(target) + 12u); // G4_PTR32
+    const void *handleTarget = (target != nullptr)
+        ? static_cast<const void *>(reinterpret_cast<const uint8_t *>(target) + 12u)
+        : nullptr;
     sub_5F76C0(reinterpret_cast<uint32_t *>(&m_target), handleTarget);
 }
 

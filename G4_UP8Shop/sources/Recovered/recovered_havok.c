@@ -3182,7 +3182,7 @@ extern char g4sym_4e5f60[] __asm__("_Z25nativeGetControllerNumberv");
 extern char g4sym_4e64e0[] __asm__("_Z24nativeLanguageWelcomeScri");
 extern char g4sym_4e8820[] __asm__("_Z13nativeSetFBIdi");
 extern char g4sym_4e8900[] __asm__("_Z25nativeInitInGameBrowserSNii");
-extern char g4sym_4eb7c0[] __asm__("_Z16gll_operator_newjii");
+extern char g4sym_4eb7c0[] __asm__("_Z16gll_operator_newjPKvi");
 extern char g4sym_4eb800[] __asm__("_Z10sub_4EB800i");
 extern char g4sym_4eb830[] __asm__("_Z10sub_4EB830j");
 extern char g4sym_4eb870[] __asm__("_Z10sub_4EB870i");

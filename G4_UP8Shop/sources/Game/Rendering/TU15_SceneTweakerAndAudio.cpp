@@ -18617,8 +18617,9 @@ int sub_87C510(const void *a1_ptr)
 // Function: sub_87C580  (binary VA: 0x87c580)
 // Original: sub_87C580
 // ----------------------------------------------------------------------------
-uint32_t * sub_87C580(int a1)
+uint32_t * sub_87C580(const void *a1_raw)
 {
+  int a1 = (int)(uintptr_t)a1_raw;
   uint32_t *v1;
   uint32_t *v2;
   uint32_t *v4;
@@ -18657,8 +18658,9 @@ uint32_t * sub_87C610(int a1)
 // Function: sub_87C6A0  (binary VA: 0x87c6a0)
 // Original: sub_87C6A0
 // ----------------------------------------------------------------------------
-uint32_t * sub_87C6A0(int a1)
+uint32_t * sub_87C6A0(const void *a1_raw)
 {
+  int a1 = (int)(uintptr_t)a1_raw;
   uint32_t *v1;
   uint32_t *v2;
   uint32_t *v4;
@@ -30650,8 +30652,9 @@ int (**sub_8A8030(int a1))(int)
 // Function: sub_8A80B0  (binary VA: 0x8a80b0)
 // Original: sub_8A80B0
 // ----------------------------------------------------------------------------
-void sub_8A80B0(int a1, std::vector<GLFUtils::FileListEntry> *a2, uint8_t a3)
+void sub_8A80B0(const void *a1_raw, std::vector<GLFUtils::FileListEntry> *a2, uint8_t a3)
 {
+  int a1 = (int)(uintptr_t)a1_raw;
   char *v3;
   const char **v4;
   char *v5;
@@ -30875,7 +30878,7 @@ LABEL_26:
 void sub_8A8380(int a1, std::vector<GLFUtils::FileListEntry> *a2, uint8_t a3)
 {
   if ( (*(uint32_t *)unk_1CA3DC4) == 0 )
-    sub_8A80B0(a1, a2, a3);
+    sub_8A80B0((const void *)(uintptr_t)a1, a2, a3);
 }
 
 // ----------------------------------------------------------------------------

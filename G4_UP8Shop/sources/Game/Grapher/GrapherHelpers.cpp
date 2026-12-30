@@ -135,10 +135,7 @@ template <typename T>
 Holder *HolderT<T>::Clone() const
 {
     void *mem = reinterpret_cast<void *>(static_cast<uintptr_t>(
-        gll_operator_new(
-            static_cast<uint32_t>(sizeof(HolderT<T>)),
-            static_cast<int>(reinterpret_cast<uintptr_t>(kAnyHeaderPath)), // G4_PTR32
-            55)));
+        gll_operator_new(static_cast<uint32_t>(sizeof(HolderT<T>)), kAnyHeaderPath, 55)));
     HolderT<T> *copy = new (mem) HolderT<T>();
     copy->From(m_value);
     return copy;
@@ -337,11 +334,7 @@ HolderT<double>::~HolderT() = default;
 // Binary VA: 0x836740 (allocates 12 B)
 Holder *HolderT<double>::Clone() const
 {
-    void *mem = reinterpret_cast<void *>(static_cast<uintptr_t>(
-        gll_operator_new(
-            0xCu,
-            static_cast<int>(reinterpret_cast<uintptr_t>(kAnyHeaderPath)), // G4_PTR32
-            55)));
+    void *mem = reinterpret_cast<void *>(static_cast<uintptr_t>(gll_operator_new(0xCu, kAnyHeaderPath, 55)));
     HolderT<double> *copy = new (mem) HolderT<double>();
     double v = GetValue();
     copy->From(v);
@@ -457,11 +450,7 @@ HolderT<std::string>::~HolderT()
 // Binary VA: 0x836430 (allocates 8 B)
 Holder *HolderT<std::string>::Clone() const
 {
-    void *mem = reinterpret_cast<void *>(static_cast<uintptr_t>(
-        gll_operator_new(
-            8u,
-            static_cast<int>(reinterpret_cast<uintptr_t>(kAnyHeaderPath)), // G4_PTR32
-            55)));
+    void *mem = reinterpret_cast<void *>(static_cast<uintptr_t>(gll_operator_new(8u, kAnyHeaderPath, 55)));
     HolderT<std::string> *copy = new (mem) HolderT<std::string>();
     copy->From(m_value);
     return copy;

@@ -10,9 +10,9 @@
 // Function: gll_operator_new  (binary VA: 0x4eb7c0)
 // Original: gll_operator_new
 // ----------------------------------------------------------------------------
-int gll_operator_new(size_t a1, int a2, int a3)
+int gll_operator_new(size_t a1, const void *a2, int a3)
 {
-  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, a2, a3, 1);
+  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, (int)(uintptr_t)a2, a3, 1);
 }
 
 // ----------------------------------------------------------------------------

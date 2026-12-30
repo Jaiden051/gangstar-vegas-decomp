@@ -1658,7 +1658,7 @@ extern char g4sym_4e1c10[] __asm__("_Z22GetPhoneGPUNamePointerv");
 extern char g4sym_4e2df0[] __asm__("_Z22GetSDFolderPathPointerv");
 extern char g4sym_4e4c70[] __asm__("_Z13getPhoneModelPc");
 extern char g4sym_4e65d0[] __asm__("_Z18nativeKeepScreenOni");
-extern char g4sym_4eb7c0[] __asm__("_Z16gll_operator_newjii");
+extern char g4sym_4eb7c0[] __asm__("_Z16gll_operator_newjPKvi");
 extern char g4sym_4eb800[] __asm__("_Z10sub_4EB800i");
 extern char g4sym_4eb830[] __asm__("_Z10sub_4EB830j");
 extern char g4sym_4eb870[] __asm__("_Z10sub_4EB870i");
