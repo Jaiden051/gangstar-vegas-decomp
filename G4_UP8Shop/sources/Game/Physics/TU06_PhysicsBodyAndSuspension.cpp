@@ -6805,22 +6805,9 @@ int sub_68DA00(uint32_t *a1, const void *a2_raw)
   int address;
   int v5;
   int v6;
-  typedef int _g4_t_v7;
-  typedef hkpUnaryAction::Self *_g4_t_v8;
-  typedef uint32_t *_g4_t_v9;
-  typedef uint32_t _g4_t_v10[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v7)) > _g4_s0 ? (8u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v8)) > _g4_s1 ? (8u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v9)) > _g4_s2 ? (12u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v10)) > _g4_s3 ? (16u + sizeof(_g4_t_v10)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 16u);
+  union { int v7; hkpUnaryAction::Self *v8; };
+  uint32_t *v9;
+  alignas(16) uint32_t v10[4];
 
   v2 = 0;
   if ( a1[37] == 0 )

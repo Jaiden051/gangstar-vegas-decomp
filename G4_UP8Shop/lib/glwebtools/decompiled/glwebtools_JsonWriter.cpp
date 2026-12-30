@@ -626,19 +626,9 @@ glwebtools::Self * glwebtools::JsonWriter::write_ea13e40f0(glwebtools::JsonWrite
   const glwebtools::Json::Value::Self *v6;
   glwebtools::Json::Value::Self *v7;
   glwebtools::Json::Value::Self *v8;
-  typedef int _g4_t_v9;
-  typedef uint8_t _g4_t_v10[16];
-  typedef uint8_t _g4_t_v11[32];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v9)) > _g4_s0 ? (8u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v10)) > _g4_s1 ? (12u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v11)) > _g4_s2 ? (28u + sizeof(_g4_t_v11)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
+  alignas(8) int v9;
+  alignas(4) uint8_t v10[16];
+  alignas(4) uint8_t v11[32];
 
   glwebtools::JSONValue::Construct((glwebtools::JSONValue::Self *)&v9);
   v2 = (glwebtools::Self *)glwebtools::JSONObject::Get(*(int **)(a2 + 4), a2, (int)(uintptr_t)(&v9));
@@ -684,19 +674,9 @@ glwebtools::Self * glwebtools::JsonWriter::write(glwebtools::JsonWriter::Self *a
   const glwebtools::Json::Value::Self *v7;
   glwebtools::Json::Value::Self *v8;
   glwebtools::Json::Value::Self *v9;
-  typedef int _g4_t_v10;
-  typedef uint8_t _g4_t_v11[16];
-  typedef uint8_t _g4_t_v12[32];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v10)) > _g4_s0 ? (8u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v11)) > _g4_s1 ? (12u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v12)) > _g4_s2 ? (28u + sizeof(_g4_t_v12)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
+  alignas(8) int v10;
+  alignas(4) uint8_t v11[16];
+  alignas(4) uint8_t v12[32];
 
   glwebtools::JSONValue::Construct((glwebtools::JSONValue::Self *)&v10);
   v3 = (glwebtools::Self *)glwebtools::JSONArray::Get(a3, a2, (glwebtools::JSONValue::Self *)&v10);

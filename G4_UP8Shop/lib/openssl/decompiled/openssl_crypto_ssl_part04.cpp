@@ -1867,16 +1867,8 @@ int PKCS7_add_signature(int a1, int a2, int a3, int a4)
   int digestbyname;
   int v5;
   char *v7;
-  typedef char _g4_t_v8;
-  typedef unsigned int _g4_t_v9[4];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v9)) > _g4_s1 ? (44u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 44u);
+  char v8;
+  unsigned int v9[4];
 
   digestbyname = a4;
   if ( a4 == 0 )

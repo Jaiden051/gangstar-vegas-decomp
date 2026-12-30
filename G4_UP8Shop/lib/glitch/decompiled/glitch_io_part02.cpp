@@ -10767,13 +10767,7 @@ const void ** glitch::io::CEnumAttribute::setInt(const void **self, int a2)
 // ----------------------------------------------------------------------------
 void glitch::io::CStringAttribute::setString(const void **self, char *a2)
 {
-  typedef const wchar_t *_g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
+  const wchar_t *v2;
 
   if ( *((uint8_t *)self + 13) != 0 )
   {

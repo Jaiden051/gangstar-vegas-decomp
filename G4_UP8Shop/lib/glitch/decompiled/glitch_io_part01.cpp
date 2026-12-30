@@ -17906,16 +17906,8 @@ volatile int32_t * glitch::io::CAttributes::addString(glitch::io::CAttributes::S
   char *v4;
   int v5;
   volatile int32_t *result;
-  typedef volatile int32_t *_g4_t_v7;
-  typedef uint8_t _g4_t_v8[16];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v7)) > _g4_s0 ? (8u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v8)) > _g4_s1 ? (12u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
+  alignas(8) volatile int32_t *v7;
+  alignas(4) uint8_t v8[16];
 
   v4 = a3;
   v5 = opNew(0x18u);

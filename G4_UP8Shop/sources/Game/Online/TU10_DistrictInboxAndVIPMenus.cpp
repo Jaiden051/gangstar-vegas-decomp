@@ -7031,25 +7031,11 @@ int sub_784840(uint32_t *a1, int a2)
   const char *v7;
   const char *v9;
   const char *v10;
-  typedef uint32_t *_g4_t_v13;
-  typedef char _g4_t_v14;
-  typedef int _g4_t_v15[3];
-  typedef uint8_t _g4_t_v16[20];
-  typedef int _g4_t_v17;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v13)) > _g4_s0 ? (4u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (11u + sizeof(_g4_t_v14)) > _g4_s1 ? (11u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v15)) > _g4_s2 ? (12u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v16)) > _g4_s3 ? (24u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v17)) > _g4_s4 ? (44u + sizeof(_g4_t_v17)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 4u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 11u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 24u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 44u);
+  uint32_t *v13;
+  char v14;
+  int v15[3];
+  alignas(8) uint8_t v16[20];
+  int v17;
 
   v13 = a1 + 1;
   v2 = a1[2];
@@ -7585,22 +7571,10 @@ iap::StoreItemLegacy::Self ** sub_785310(iap::StoreItemLegacy::Self **a1, int a2
   unsigned int v4;
   const char *BillingMethod;
   int v6;
-  typedef iap::StoreItemLegacy::Self *_g4_t_Item;
-  typedef int _g4_t_ItemCount;
-  typedef void *_g4_t_s1;
-  typedef uint8_t _g4_t_v11[36];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_Item)) > _g4_s0 ? (4u + sizeof(_g4_t_Item)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_ItemCount)) > _g4_s1 ? (12u + sizeof(_g4_t_ItemCount)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_s1)) > _g4_s2 ? (20u + sizeof(_g4_t_s1)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v11)) > _g4_s3 ? (24u + sizeof(_g4_t_v11)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_Item &Item = *reinterpret_cast<_g4_t_Item *>(_g4_sf + 4u);
-  _g4_t_ItemCount &ItemCount = *reinterpret_cast<_g4_t_ItemCount *>(_g4_sf + 12u);
-  _g4_t_s1 &s1 = *reinterpret_cast<_g4_t_s1 *>(_g4_sf + 20u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 24u);
+  iap::StoreItemLegacy::Self *Item;
+  int ItemCount;
+  void *s1;
+  alignas(8) uint8_t v11[36];
 
   *a1 = nullptr;
   a1[1] = (iap::StoreItemLegacy::Self *)-1;
@@ -33395,19 +33369,9 @@ int sub_7BB0B0(int a1, iap::StoreItemLegacy::Self *a2)
   int v3;
   gameswf::Self *v5;
   void *v6;
-  typedef uint8_t _g4_t_v7[4];
-  typedef uint8_t _g4_t_v8[8];
-  typedef int _g4_t_v9[6];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v7)) > _g4_s0 ? (8u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v8)) > _g4_s1 ? (12u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v9)) > _g4_s2 ? (20u + sizeof(_g4_t_v9)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 20u);
+  alignas(8) uint8_t v7[4];
+  alignas(4) uint8_t v8[8];
+  int v9[6];
 
   BillingMethod = (const char *)iap::StoreItemLegacy::GetBillingMethod(a2, 0);
   iap::BillingMethod::GetExtendedField((iap::BillingMethod::Self *)v8, BillingMethod, const_cast<char *>("content_id"));
@@ -56109,22 +56073,10 @@ char * g4_std::map_gameswf_String_MenuModel_05b907::opIndex(std::map<gameswf::St
   const char *v6;
   const char *v8;
   const char *v9;
-  typedef char _g4_t_v10;
-  typedef char *_g4_t_v11;
-  typedef uint8_t _g4_t_v12[20];
-  typedef int _g4_t_v13;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (11u + sizeof(_g4_t_v10)) > _g4_s0 ? (11u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v11)) > _g4_s1 ? (12u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v12)) > _g4_s2 ? (24u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v13)) > _g4_s3 ? (44u + sizeof(_g4_t_v13)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 11u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 24u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 44u);
+  char v10;
+  char *v11;
+  alignas(8) uint8_t v12[20];
+  int v13;
 
   v2 = *((char **)self + 2);
   if ( v2 == nullptr )
