@@ -823,7 +823,7 @@ void LevelObject::setAttacker(Character *attacker)
         if (finish == *reinterpret_cast<char **>(target + 12u))
         {
             g4_std::vector_Gangstar_Handleable_a745f6::M_insert_aux(
-                static_cast<int>(target + 4u), finish, reinterpret_cast<int *>(&slotAddr)); // G4_PTR32
+                reinterpret_cast<void *>(target + 4u), finish, reinterpret_cast<int *>(&slotAddr));
         }
         else
         {

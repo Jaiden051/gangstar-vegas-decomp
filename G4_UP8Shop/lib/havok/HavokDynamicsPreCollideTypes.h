@@ -209,7 +209,7 @@ public:
     static int addIslandActivationListener(uint32_t *a1, int a2);
     static uint32_t * removeIslandActivationListener(uint32_t *a1, int a2);
     static int addWorldPostCollideListener(uint32_t *a1, int a2);
-    static uint32_t * removeWorldPostCollideListener(uint32_t *a1, int a2);
+    static uint32_t * removeWorldPostCollideListener(uint32_t *a1, const void *a2);
     static int addWorldPostSimulationListener(hkpWorld::Self *self, hkpWorldPostSimulationListener::Self *a2);
     static hkpWorld::Self * removeWorldPostSimulationListener(hkpWorld::Self *self, hkpWorldPostSimulationListener::Self *a2);
     static int addWorldPostIntegrateListener(uint32_t *a1, int a2);
@@ -352,7 +352,7 @@ public:
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int addWorldPostCollideListener(A1 a1, A2 a2) { return hkpWorld::addWorldPostCollideListener(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self *>::value && g4_can_pass<A2, void *>::value)), int>::type = 0> static inline void * addPhantom(A1 a1, A2 a2) { return hkpWorld::addPhantom(g4_arg_cast<hkpWorld::Self *>(a1), g4_arg_cast<void *>(a2)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, int>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int castRay(A1 a1, A2 a2, A3 a3) { return hkpWorld::castRay(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int>(a3)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline uint32_t * removeWorldPostCollideListener(A1 a1, A2 a2) { return hkpWorld::removeWorldPostCollideListener(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, const void *>::value)), int>::type = 0> static inline uint32_t * removeWorldPostCollideListener(A1 a1, A2 a2) { return hkpWorld::removeWorldPostCollideListener(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<const void *>(a2)); }
 };
 
 // hkpEntity (32B-1: sizeof=544, dsize=540, x86_align=16 (Phase2 align=4); _ZTV9hkpEntity @ 0x209ef80, 44B, 9 slots)
@@ -400,7 +400,7 @@ public:
     static hkpEntity::Self * updateCachedAabb(hkpEntity::Self *self);
     static void setCachedShapeData(hkpEntity::Self *self, const hkpWorld::Self *a2, const hkpShape::Self *a3);
     static int addEntityListener(int a1, int a2);
-    static int removeEntityListener(int a1, int a2);
+    static int removeEntityListener(const void *a1, const void *a2);
     static int addEntityActivationListener(int a1, int a2);
     static uint32_t * removeEntityActivationListener(int a1, int a2);
     static int addContactListener(int a1, int a2);
@@ -436,7 +436,7 @@ public:
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpEntity::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkpEntity::Destroy(g4_arg_cast<hkpEntity::Self *>(a1)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpEntity::Self *>::value && g4_can_pass<A2, const hkpWorld::Self *>::value && g4_can_pass<A3, const hkpShape::Self *>::value)), int>::type = 0> static inline void setCachedShapeData(A1 a1, A2 a2, A3 a3) { hkpEntity::setCachedShapeData(g4_arg_cast<hkpEntity::Self *>(a1), g4_arg_cast<const hkpWorld::Self *>(a2), g4_arg_cast<const hkpShape::Self *>(a3)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int addContactListener(A1 a1, A2 a2) { return hkpEntity::addContactListener(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int removeEntityListener(A1 a1, A2 a2) { return hkpEntity::removeEntityListener(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, const void *>::value && g4_can_pass<A2, const void *>::value)), int>::type = 0> static inline int removeEntityListener(A1 a1, A2 a2) { return hkpEntity::removeEntityListener(g4_arg_cast<const void *>(a1), g4_arg_cast<const void *>(a2)); }
 };
 
 // hkpRigidBody (32B-1: sizeof=544, dsize=540, x86_align=16 (Phase2 align=4); _ZTV12hkpRigidBody @ 0x209fb20, 48B, 10 slots)

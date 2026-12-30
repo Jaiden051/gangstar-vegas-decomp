@@ -481,7 +481,7 @@ CachedTriangleInfo::~CachedTriangleInfo()
     {
         const int8_t offset = *reinterpret_cast<const int8_t *>(static_cast<const char *>(m_entity) + 16);
         hkpEntity::removeEntityListener(
-            static_cast<int>(reinterpret_cast<uintptr_t>(m_entity)) + offset, // G4_PTR32
+            reinterpret_cast<const uint8_t *>(m_entity) + offset,
             this);
     }
     if (m_shapeOrRef != nullptr)
@@ -737,7 +737,7 @@ PhysicsHavokExplosion::~PhysicsHavokExplosion()
         hkpWorld::Self *const world = *reinterpret_cast<hkpWorld::Self **>(static_cast<char *>(m_world) + 180);
         hkpWorld::lock(world);
         hkpWorld::removePhantom(world, reinterpret_cast<hkpPhantom::Self *>(m_phantom30));
-        const int listenerAddr = static_cast<int>(reinterpret_cast<uintptr_t>(m_listener2C)) + 8; // G4_PTR32
+        const void *listenerAddr = reinterpret_cast<const uint8_t *>(m_listener2C) + 8;
         hkpWorld::removeWorldPostCollideListener(world, listenerAddr);
         sub_6B4810(m_phantom30);
         sub_6B4810(m_listener2C);

@@ -100,8 +100,10 @@ int hkpEntity::addEntityListener(int a1, int a2)
 // Function: hkpEntity::removeEntityListener  (binary VA: 0x1731e40)
 // Original: hkpEntity::removeEntityListener
 // ----------------------------------------------------------------------------
-int hkpEntity::removeEntityListener(int a1, int a2)
+int hkpEntity::removeEntityListener(const void *a1_raw, const void *a2_raw)
 {
+  int a1 = (int)(uintptr_t)a1_raw;
+  int a2 = (int)(uintptr_t)a2_raw;
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1731e40)((uint32_t)a1, (uint32_t)a2);
 }
 

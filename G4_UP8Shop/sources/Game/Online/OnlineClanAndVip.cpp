@@ -370,7 +370,7 @@ AvatarCacheManager::AvatarCacheManager()
     *reinterpret_cast<int32_t *>(base + 76) = -1;
     *reinterpret_cast<uint8_t *>(base + 80) = 0;
     *reinterpret_cast<uint32_t *>(base + 84) = 0;
-    Json::Value::Construct(static_cast<int>(base + 88), 0); // G4_PTR32
+    Json::Value::Construct(reinterpret_cast<Json::Value::Self *>(base + 88), 0u);
     initRbTreeAt(base, 108);
     *reinterpret_cast<uint32_t *>(base + 128) = 0;
     *reinterpret_cast<uint32_t *>(base + 132) = 0;

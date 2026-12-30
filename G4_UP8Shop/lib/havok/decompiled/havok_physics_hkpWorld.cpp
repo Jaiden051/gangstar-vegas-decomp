@@ -289,8 +289,9 @@ int hkpWorld::addWorldPostCollideListener(uint32_t *a1, int a2)
 // Function: hkpWorld::removeWorldPostCollideListener  (binary VA: 0x1733fa0)
 // Original: hkpWorld::removeWorldPostCollideListener
 // ----------------------------------------------------------------------------
-uint32_t * hkpWorld::removeWorldPostCollideListener(uint32_t *a1, int a2)
+uint32_t * hkpWorld::removeWorldPostCollideListener(uint32_t *a1, const void *a2_raw)
 {
+  int a2 = (int)(uintptr_t)a2_raw;
   return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1733fa0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 

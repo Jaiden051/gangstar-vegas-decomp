@@ -77,7 +77,7 @@ MiniMap::MiniMap(GraphicHUD *hud, const char *name, const char *imgContainer)
     m_swfMinimapHud = reinterpret_cast<SwfMinimapHud *>(swfMinimap);
 
     const float *tweaksF = reinterpret_cast<const float *>(static_cast<uintptr_t>(dword_20D9230)); // G4_PTR32
-    const int32_t *tweaksI = reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(dword_20D9230)); // G4_PTR32
+    const int32_t *tweaksI = reinterpret_cast<const int32_t *>(tweaksF);
     m_zoomDurationMs = static_cast<int32_t>(static_cast<float>(tweaksI[23]));
     m_zoomLevels[0] = tweaksF[21];
     m_zoomLevels[1] = tweaksF[20];

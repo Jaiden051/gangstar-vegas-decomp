@@ -81,7 +81,7 @@ int32_t  g4_kfn_6d3230(void) __asm__("_ZN26PhysicsHavokBuoyancyAction5cloneEv");
 void *   g4_kfn_6bb330(const void *, const void *) __asm__("_ZN26PhysicsHavokBuoyancyAction10addToWorldEPN9hkpAction4SelfEi");
 int32_t  g4_kfn_6bceb0(const void *) __asm__("_ZN26PhysicsHavokBuoyancyAction15removeReferenceEi");
 void *   g4_glf_getFilename(void *) __asm__("_ZN3glf14FileStreamImpl11GetFilenameEPNS0_4SelfE");
-void     g4_hkpEntity_removeEntityListener(const void *, const void *) __asm__("_ZN9hkpEntity20removeEntityListenerEii");
+void     g4_hkpEntity_removeEntityListener(const void *, const void *) __asm__("_ZN9hkpEntity20removeEntityListenerEPKvS1_");
 
 // Recovered g4r_* virtual slot targets & D1 helpers for PhysicsHavokWorld (0x2052248 / 0x2052328)
 int32_t  g4_rec_68e270(void *) __asm__("g4r_68e270");

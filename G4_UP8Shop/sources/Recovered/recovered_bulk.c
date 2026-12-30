@@ -2050,7 +2050,7 @@ extern char g4sym_172fb90[] __asm__("_ZN25hkpBreakableMultiMaterial9ConstructEPj
 extern char g4sym_1730090[] __asm__("_ZN25hkpBreakableMultiMaterial14InverseMapping9ConstructEPNS0_4SelfE");
 extern char g4sym_1730120[] __asm__("_ZN25hkpBreakableMultiMaterial15findSubMaterialEPNS_4SelfEPKN20hkpBreakableMaterial4SelfE");
 extern char g4sym_1731c40[] __asm__("_ZN9hkpEntity18setCachedShapeDataEPNS_4SelfEPKN8hkpWorld4SelfEPKN8hkpShape4SelfE");
-extern char g4sym_1731e40[] __asm__("_ZN9hkpEntity20removeEntityListenerEii");
+extern char g4sym_1731e40[] __asm__("_ZN9hkpEntity20removeEntityListenerEPKvS1_");
 extern char g4sym_1732ae0[] __asm__("_ZN9hkpEntity8isActiveEPNS_4SelfEi");
 extern char g4sym_1732b10[] __asm__("_ZN9hkpEntity8activateEPNS_4SelfE");
 extern char g4sym_1732c00[] __asm__("_ZN9hkpEntity19requestDeactivationEPNS_4SelfE");
