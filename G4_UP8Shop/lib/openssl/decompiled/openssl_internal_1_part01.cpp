@@ -24488,16 +24488,8 @@ bool sub_1A23BC0(int a1, int a2)
   int v2;
   double v3; // xmm0_8
   bool result;
-  typedef int _g4_t_v5;
-  typedef uint32_t _g4_t_v6[5];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v6)) > _g4_s1 ? (24u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 24u);
+  int v5;
+  alignas(8) uint32_t v6[5];
 
   CRYPTO_THREADID_current(a1, a2, v6);
   if ( dword_2141EC4 == 0

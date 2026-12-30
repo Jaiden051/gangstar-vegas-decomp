@@ -3338,37 +3338,24 @@ int sub_77E7A0(gameswf::ASValue::Self **a1)
   int v2;
   int v3;
   int v4;
-  typedef char *_g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef uint8_t _g4_t_v10[5];
-  typedef int _g4_t_v11;
-  typedef uint16_t _g4_t_v12[6];
-  typedef uint8_t _g4_t_v13[8];
-  typedef int _g4_t_v14;
-  enum : size_t {
-    _g4_s0 = 352u,
-    _g4_s1 = (4u + sizeof(_g4_t_v6)) > _g4_s0 ? (4u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v7)) > _g4_s1 ? (28u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v8)) > _g4_s2 ? (32u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v9)) > _g4_s3 ? (40u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (63u + sizeof(_g4_t_v10)) > _g4_s4 ? (63u + sizeof(_g4_t_v10)) : _g4_s4,
-    _g4_s6 = (68u + sizeof(_g4_t_v11)) > _g4_s5 ? (68u + sizeof(_g4_t_v11)) : _g4_s5,
-    _g4_s7 = (72u + sizeof(_g4_t_v12)) > _g4_s6 ? (72u + sizeof(_g4_t_v12)) : _g4_s6,
-    _g4_s8 = (84u + sizeof(_g4_t_v13)) > _g4_s7 ? (84u + sizeof(_g4_t_v13)) : _g4_s7,
-    _g4_s9 = (92u + sizeof(_g4_t_v14)) > _g4_s8 ? (92u + sizeof(_g4_t_v14)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 40u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 63u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 68u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 72u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 84u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 92u);
+  char *v6;
+  int v7;
+  int v8;
+  int v9;
+  union {
+    alignas(16) uint8_t _g4_raw[20];
+    struct { uint8_t _p[15]; uint8_t _m[5]; } _s0;
+  } _g4_u0;
+  uint8_t (&v10)[5] = _g4_u0._s0._m;
+  int v11;
+  alignas(8) uint16_t v12[6];
+  union {
+    alignas(4) uint8_t _g4_raw[212];
+    uint8_t _m0[8];
+    struct { uint8_t _p[8]; int _m; } _s1;
+  } _g4_u1;
+  uint8_t (&v13)[8] = _g4_u1._m0;
+  int &v14 = _g4_u1._s1._m;
 
   sub_19337B0(v13, 24);
   v7 = dword_20D9100;

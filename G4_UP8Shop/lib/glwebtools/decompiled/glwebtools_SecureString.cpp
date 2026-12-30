@@ -9,16 +9,8 @@
 glwebtools::SecureString::Self * glwebtools::SecureString::encrypt(glwebtools::SecureString::Self *self, const char *a2, unsigned int a3, const unsigned int (*a4)[2])
 {
   uint32_t *v5;
-  typedef uint32_t *_g4_t_v6;
-  typedef uint8_t _g4_t_v7[76];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v7)) > _g4_s1 ? (16u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 16u);
+  uint32_t *v6;
+  alignas(16) uint8_t v7[76];
 
   if ( a3 != 0 && a2 != nullptr )
   {
@@ -46,16 +38,8 @@ uint32_t * glwebtools::SecureString::decrypt(uint32_t *a1, int *a2, int a3)
   size_t DecodedBase64DataSize;
   uint8_t *v5;
   void *v6;
-  typedef unsigned int _g4_t_v7;
-  typedef char _g4_t_v8[76];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v8)) > _g4_s1 ? (16u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
+  unsigned int v7;
+  alignas(16) char v8[76];
 
   if ( *(uint32_t *)(*a2 - 12) != 0 )
   {

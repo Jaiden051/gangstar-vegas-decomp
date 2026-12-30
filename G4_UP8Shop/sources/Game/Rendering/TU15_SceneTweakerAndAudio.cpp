@@ -13734,19 +13734,9 @@ glitch::collada::CColladaFactory::Self * sub_873150(glitch::collada::CColladaFac
 glitch::IObject::Self ** sub_873240(glitch::IObject::Self **a1, int a2, int a3, int a4, int a5, char a6)
 {
   glitch::IObject::Self *v7;
-  typedef int _g4_t_v8[3];
-  typedef int _g4_t_v9[3];
-  typedef int _g4_t_v10[7];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v8)) > _g4_s0 ? (8u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v9)) > _g4_s1 ? (20u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v10)) > _g4_s2 ? (32u + sizeof(_g4_t_v10)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 20u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 32u);
+  alignas(8) int v8[3];
+  int v9[3];
+  alignas(16) int v10[7];
 
   if ( (a6 & 2) != 0 )
   {

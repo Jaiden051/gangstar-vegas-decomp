@@ -2970,19 +2970,9 @@ glitch::IObject::Self ** glitch::collada::CColladaFactory::createSkinNode(glitch
 glitch::IObject::Self ** glitch::collada::CColladaFactory::createMeshNode(glitch::IObject::Self **a1, int a2, int a3, int a4)
 {
   glitch::IObject::Self *v4;
-  typedef int _g4_t_v6[3];
-  typedef int _g4_t_v7[3];
-  typedef int _g4_t_v8[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v7)) > _g4_s1 ? (20u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v8)) > _g4_s2 ? (32u + sizeof(_g4_t_v8)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 20u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
+  alignas(8) int v6[3];
+  int v7[3];
+  alignas(16) int v8[4];
 
   memset(v6, 0, sizeof(v6));
   memset(v8, 0, 12);

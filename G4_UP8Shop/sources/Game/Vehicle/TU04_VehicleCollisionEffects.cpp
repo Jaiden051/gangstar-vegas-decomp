@@ -12866,37 +12866,21 @@ int sub_63CAC0()
   int result;
   int v4;
   int v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef uint16_t _g4_t_v14[12];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (65u + sizeof(_g4_t_v7)) > _g4_s1 ? (65u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (68u + sizeof(_g4_t_v8)) > _g4_s2 ? (68u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (72u + sizeof(_g4_t_v9)) > _g4_s3 ? (72u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (76u + sizeof(_g4_t_v10)) > _g4_s4 ? (76u + sizeof(_g4_t_v10)) : _g4_s4,
-    _g4_s6 = (80u + sizeof(_g4_t_v11)) > _g4_s5 ? (80u + sizeof(_g4_t_v11)) : _g4_s5,
-    _g4_s7 = (84u + sizeof(_g4_t_v12)) > _g4_s6 ? (84u + sizeof(_g4_t_v12)) : _g4_s6,
-    _g4_s8 = (88u + sizeof(_g4_t_v13)) > _g4_s7 ? (88u + sizeof(_g4_t_v13)) : _g4_s7,
-    _g4_s9 = (100u + sizeof(_g4_t_v14)) > _g4_s8 ? (100u + sizeof(_g4_t_v14)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 65u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 68u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 72u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 76u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 80u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 84u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 88u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 100u);
+  int v6;
+  int v7;
+  int v8;
+  alignas(8) int v9;
+  int v10;
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    int _m0;
+    struct { uint8_t _p[4]; int _m; } _s1;
+    struct { uint8_t _p[8]; int _m; } _s2;
+  } _g4_u0;
+  int &v11 = _g4_u0._m0;
+  int &v12 = _g4_u0._s1._m;
+  int &v13 = _g4_u0._s2._m;
+  alignas(4) uint16_t v14[12];
 
   *(uint8_t *)(unk_20D1869) = (uint8_t)(uintptr_t)(1);
   sub_5BCA80(dword_20D42C0);

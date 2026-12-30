@@ -3145,16 +3145,8 @@ int glf::fs2::TokenizeCanonicalPath(glf::fs2::Self *self, const glf::fs2::Path::
 // ----------------------------------------------------------------------------
 glf::fs2::FileSystem::Self * glf::fs2::FileSystem::GetNormalized(glf::fs2::FileSystem::Self *self, const glf::fs2::Path::Self *a2, glf::fs2::Self *a3)
 {
-  typedef std::vector<glf::LimitString, glf::EphemeralAllocator<glf::LimitString>> *_g4_t_v4;
-  typedef glf::Self *_g4_t_v5[3];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v4)) > _g4_s0 ? (4u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v5)) > _g4_s1 ? (20u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 20u);
+  std::vector<glf::LimitString, glf::EphemeralAllocator<glf::LimitString>> *v4;
+  glf::Self *v5[3];
 
   memset(v5, 0, sizeof(v5));
   glf::fs2::TokenizeCanonicalPath(a3, (const glf::fs2::Path::Self *)v5);
@@ -3261,16 +3253,8 @@ glf::fs2::FileSystem::Self * glf::fs2::FileSystem::Canonical(glf::fs2::FileSyste
 // ----------------------------------------------------------------------------
 glf::fs2::FileSystem::Self * glf::fs2::FileSystem::Normalized(glf::fs2::FileSystem::Self *self, const glf::fs2::Path::Self *a2, glf::fs2::Self *a3)
 {
-  typedef std::vector<glf::LimitString, glf::EphemeralAllocator<glf::LimitString>> *_g4_t_v4;
-  typedef glf::Self *_g4_t_v5[3];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v4)) > _g4_s0 ? (4u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v5)) > _g4_s1 ? (20u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 20u);
+  std::vector<glf::LimitString, glf::EphemeralAllocator<glf::LimitString>> *v4;
+  glf::Self *v5[3];
 
   memset(v5, 0, sizeof(v5));
   glf::fs2::TokenizeCanonicalPath(a3, (const glf::fs2::Path::Self *)v5);

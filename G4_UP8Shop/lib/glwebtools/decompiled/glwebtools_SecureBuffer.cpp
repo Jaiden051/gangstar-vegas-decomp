@@ -10,16 +10,8 @@ extern "C" void g4r_13e7f90(void);
 glwebtools::SecureBuffer::Self * glwebtools::SecureBuffer::encrypt(glwebtools::SecureBuffer::Self *self, const uint8_t *a2, unsigned int a3, const unsigned int (*a4)[2])
 {
   uint32_t *v5;
-  typedef uint32_t *_g4_t_v6;
-  typedef uint8_t _g4_t_v7[76];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v7)) > _g4_s1 ? (16u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 16u);
+  uint32_t *v6;
+  alignas(16) uint8_t v7[76];
 
   if ( a3 != 0 && a2 != nullptr )
   {

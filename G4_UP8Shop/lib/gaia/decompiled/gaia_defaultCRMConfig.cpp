@@ -50,19 +50,9 @@ void gaia::defaultCRMConfig::Destroy(gaia::defaultCRMConfig::Self *self)
 // ----------------------------------------------------------------------------
 void gaia::defaultCRMConfig::Initialize(int a1, int a2)
 {
-  typedef char _g4_t_v2[16];
-  typedef uint8_t _g4_t_v3[16];
-  typedef uint8_t _g4_t_v4[28];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v2)) > _g4_s0 ? (0u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v3)) > _g4_s1 ? (16u + sizeof(_g4_t_v3)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v4)) > _g4_s2 ? (32u + sizeof(_g4_t_v4)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 0u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 16u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 32u);
+  alignas(16) char v2[16];
+  alignas(16) uint8_t v3[16];
+  alignas(16) uint8_t v4[28];
 
   glwebtools::JsonReader::Construct((glwebtools::Json::Value::Self *)v2, a2);
   glwebtools::JsonReader::opIndex((glwebtools::JsonReader::Self *)v3, (glwebtools::Json::Value::Self *)v2, "iap");
@@ -90,22 +80,15 @@ int gaia::defaultCRMConfig::GetOfflineItemsConfig(int a1, int a2)
 void gaia::defaultCRMConfig::GetIAPConfig(int a1, int a2, int a3)
 {
   void *v3;
-  typedef uint16_t _g4_t_v4[3];
-  typedef char _g4_t_v5[16];
-  typedef uint8_t _g4_t_v6[16];
-  typedef uint8_t _g4_t_v7[28];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (10u + sizeof(_g4_t_v4)) > _g4_s0 ? (10u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v5)) > _g4_s1 ? (16u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v6)) > _g4_s2 ? (32u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v7)) > _g4_s3 ? (48u + sizeof(_g4_t_v7)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 10u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 16u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 32u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 48u);
+  union {
+    alignas(16) uint8_t _g4_raw[32];
+    struct { uint8_t _p[10]; uint16_t _m[3]; } _s0;
+    struct { uint8_t _p[16]; char _m[16]; } _s1;
+  } _g4_u0;
+  uint16_t (&v4)[3] = _g4_u0._s0._m;
+  char (&v5)[16] = _g4_u0._s1._m;
+  alignas(16) uint8_t v6[16];
+  alignas(16) uint8_t v7[28];
 
   glwebtools::JsonReader::Construct((glwebtools::Json::Value::Self *)v5, a1 + 4);
   glwebtools::JsonReader::opIndex((glwebtools::JsonReader::Self *)v6, (glwebtools::Json::Value::Self *)v5, a3);

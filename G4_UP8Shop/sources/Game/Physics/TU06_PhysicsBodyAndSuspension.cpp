@@ -10185,19 +10185,8 @@ int sub_693660(long double a1, uint32_t *a2, const void *a3_ptr)
   hkpRigidBody::Self *v19;
   int v20;
   int v21;
-  typedef unsigned int _g4_t_v22;
-  typedef unsigned int _g4_t_v23;
-  typedef float _g4_t_v24[12];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v22)) > _g4_s0 ? (12u + sizeof(_g4_t_v22)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v23)) > _g4_s1 ? (12u + sizeof(_g4_t_v23)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v24)) > _g4_s2 ? (16u + sizeof(_g4_t_v24)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 12u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 12u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 16u);
+  union { unsigned int v22; unsigned int v23; };
+  alignas(16) float v24[12];
 
   v3 = 0;
   if ( a2[37] != 0 || (**(int (***)(int))a3)(a3) != 16 || (uint8_t)sub_6580F0((int)(uintptr_t)(a2), a3) == 0 )

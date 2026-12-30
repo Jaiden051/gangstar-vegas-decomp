@@ -1333,55 +1333,20 @@ int oi::PromotionOI::read(oi::PromotionOI::Self *self, const glwebtools::JsonRea
   void *v10;
   void *v11;
   int v12;
-  typedef char *_g4_t_v14;
-  typedef oi::PromotionOI::Self *_g4_t_v15;
-  typedef oi::PromotionOI::Self *_g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18[4];
-  typedef int _g4_t_v19;
-  typedef char *_g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef oi::PromotionOI::Self *_g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef char *_g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef oi::PromotionOI::Self *_g4_t_v26;
-  typedef uint8_t _g4_t_v27[16];
-  typedef uint32_t _g4_t_v28[10];
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (4u + sizeof(_g4_t_v14)) > _g4_s0 ? (4u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v15)) > _g4_s1 ? (8u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v16)) > _g4_s2 ? (8u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v17)) > _g4_s3 ? (24u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v18)) > _g4_s4 ? (32u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (48u + sizeof(_g4_t_v19)) > _g4_s5 ? (48u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (52u + sizeof(_g4_t_v20)) > _g4_s6 ? (52u + sizeof(_g4_t_v20)) : _g4_s6,
-    _g4_s8 = (64u + sizeof(_g4_t_v21)) > _g4_s7 ? (64u + sizeof(_g4_t_v21)) : _g4_s7,
-    _g4_s9 = (68u + sizeof(_g4_t_v22)) > _g4_s8 ? (68u + sizeof(_g4_t_v22)) : _g4_s8,
-    _g4_s10 = (80u + sizeof(_g4_t_v23)) > _g4_s9 ? (80u + sizeof(_g4_t_v23)) : _g4_s9,
-    _g4_s11 = (84u + sizeof(_g4_t_v24)) > _g4_s10 ? (84u + sizeof(_g4_t_v24)) : _g4_s10,
-    _g4_s12 = (96u + sizeof(_g4_t_v25)) > _g4_s11 ? (96u + sizeof(_g4_t_v25)) : _g4_s11,
-    _g4_s13 = (100u + sizeof(_g4_t_v26)) > _g4_s12 ? (100u + sizeof(_g4_t_v26)) : _g4_s12,
-    _g4_s14 = (112u + sizeof(_g4_t_v27)) > _g4_s13 ? (112u + sizeof(_g4_t_v27)) : _g4_s13,
-    _g4_s15 = (128u + sizeof(_g4_t_v28)) > _g4_s14 ? (128u + sizeof(_g4_t_v28)) : _g4_s14
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s15];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 4u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 8u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 8u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 24u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 32u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 48u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 52u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 64u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 68u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 80u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 84u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 96u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 100u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 112u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 128u);
+  char *v14;
+  union { oi::PromotionOI::Self *v15; oi::PromotionOI::Self *v16; };
+  alignas(8) int v17;
+  alignas(16) int v18[4];
+  alignas(16) int v19;
+  char *v20;
+  alignas(16) int v21;
+  oi::PromotionOI::Self *v22;
+  alignas(16) int v23;
+  char *v24;
+  alignas(16) int v25;
+  oi::PromotionOI::Self *v26;
+  alignas(16) uint8_t v27[16];
+  alignas(16) uint32_t v28[10];
 
   v28[6] = (uint32_t)(uintptr_t)(&self);
   v15 = self;
