@@ -7251,8 +7251,9 @@ int sub_B6FBE0(void *a1)
 // Function: sub_B6FDF0  (binary VA: 0xb6fdf0)
 // Original: sub_B6FDF0
 // ----------------------------------------------------------------------------
-int sub_B6FDF0(glf::App::Self *a1, int a2)
+int sub_B6FDF0(glf::App::Self *a1, void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int InputMgr;
   int v3;
   int v4;

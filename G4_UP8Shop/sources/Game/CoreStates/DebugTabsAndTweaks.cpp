@@ -184,7 +184,7 @@ CharacterTab::~CharacterTab() {
         g4_std::string::Destroy(&it->m_name);
     }
     if (m_modules.m_start != nullptr) {
-        sub_4EB870(g4_ptr32(m_modules.m_start));
+        sub_5240B0(reinterpret_cast<int *>(m_modules.m_start));
     }
 }
 
@@ -434,7 +434,7 @@ Cinematic::~Cinematic() {
             g4_std::string::Destroy(&it->m_str);
         }
         if (m_sources[i].m_entries.m_start != nullptr) {
-            sub_4EB870(g4_ptr32(m_sources[i].m_entries.m_start));
+            sub_5240B0(reinterpret_cast<int *>(m_sources[i].m_entries.m_start));
         }
         g4_std::string::Destroy(&m_sources[i].m_buttonLabel);
     }

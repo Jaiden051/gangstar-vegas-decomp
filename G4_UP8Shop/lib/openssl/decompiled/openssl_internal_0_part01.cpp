@@ -18884,8 +18884,9 @@ void sub_19693E0(char *a1)
 // Symbol:    sub_1969570
 // Demangled: sub_1969570
 // ============================================================================
-void sub_1969570(int a1)
+void sub_1969570(void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   glwebtools::Thread::Self *v1;
   uint32_t **v2;
   uint32_t *v3;

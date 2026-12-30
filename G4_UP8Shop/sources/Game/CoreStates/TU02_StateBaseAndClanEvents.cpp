@@ -27619,8 +27619,9 @@ void sub_59C810(iap::StoreItemLegacyArray::Comparator::Self *a1)
 // Function: sub_59C840  (binary VA: 0x59c840)
 // Original: sub_59C840
 // ----------------------------------------------------------------------------
-bool sub_59C840(int a1, iap::StoreItemLegacy::Self *a2, iap::StoreItemLegacy::Self *a3)
+bool sub_59C840(const void *a1_ptr, iap::StoreItemLegacy::Self *a2, iap::StoreItemLegacy::Self *a3)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   const char *s2;
   const char *s;
   size_t v5;

@@ -31,7 +31,7 @@ int sub_5568D0(int a1, int a2, iap::StoreItemLegacy::Self *a3);
 iap::StoreItemLegacy::Self * sub_562A50(int a1, int a2);
 char * sub_5869A0(long double a1, int a2, iap::TransactionInfoLegacy::Self *a3);
 void sub_59C810(iap::StoreItemLegacyArray::Comparator::Self *a1);
-bool sub_59C840(int a1, iap::StoreItemLegacy::Self *a2, iap::StoreItemLegacy::Self *a3);
+bool sub_59C840(const void *a1, iap::StoreItemLegacy::Self *a2, iap::StoreItemLegacy::Self *a3);
 void sub_59CB90(iap::StoreItemLegacyArray::Comparator::Self *a1);
 iap::StoreItemLegacy::Self ** sub_785310(iap::StoreItemLegacy::Self **a1, int a2, const void **a3, iap::StoreItemLegacyArray::Self *a4);
 int sub_79DBB0(int a1, iap::StoreItemLegacy::Self *a2);

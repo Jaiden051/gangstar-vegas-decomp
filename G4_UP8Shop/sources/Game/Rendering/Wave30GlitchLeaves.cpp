@@ -17,8 +17,8 @@ int *g4_sub_875210(void *sret, void *self, void *fn)
 
 // Missing from DFD; defined in TU15_SceneTweakerAndAudio.cpp.
 int sub_8AF700(glitch::io::CGlfFileSystem::Self *a1, char *a2, bool a3, bool a4, unsigned int a5);
-volatile int32_t **sub_8B1B80(volatile int32_t **a1, int a2, glf::Fs::Self *a3);
-uint32_t *sub_87E1C0(uint32_t *a1, int a2, int *a3, void *a4);
+volatile int32_t **sub_8B1B80(volatile int32_t **a1, const void *a2, glf::Fs::Self *a3);
+uint32_t *sub_87E1C0(uint32_t *a1, const void *a2, int *a3, void *a4);
 
 namespace {
 
@@ -220,14 +220,14 @@ CustomIrrFactory::~CustomIrrFactory() = default; // D1 0x8aed50 -> chains ~CIrrF
 
 G4GlitchIntrusivePtrSret CustomIrrFactory::createFileSystem(void *fs) {
     G4GlitchIntrusivePtrSret out;
-    sub_8B1B80(reinterpret_cast<volatile int32_t **>(static_cast<void *>(&out.m_ptr)), g4_ptr32(this),
+    sub_8B1B80(reinterpret_cast<volatile int32_t **>(static_cast<void *>(&out.m_ptr)), this,
                reinterpret_cast<glf::Fs::Self *>(fs));
     return out;
 }
 
 G4GlitchIntrusivePtrSret CustomIrrFactory::createSceneManager(const void *drv, const void *fs) {
     G4GlitchIntrusivePtrSret out;
-    sub_87E1C0(reinterpret_cast<uint32_t *>(&out.m_ptr), g4_ptr32(this),
+    sub_87E1C0(reinterpret_cast<uint32_t *>(&out.m_ptr), this,
                reinterpret_cast<int *>(const_cast<void *>(drv)), const_cast<void *>(fs));
     return out;
 }

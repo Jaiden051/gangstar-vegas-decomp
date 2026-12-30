@@ -52505,8 +52505,9 @@ void sub_A86A70(glf::App::Self *a1)
 // Function: sub_A86AA0  (binary VA: 0xa86aa0)
 // Original: sub_A86AA0
 // ----------------------------------------------------------------------------
-int sub_A86AA0(glf::App::Self *a1, int a2)
+int sub_A86AA0(glf::App::Self *a1, void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   const char *v3;
 
   glf::Strcpy((glf::Self *)(a2 + 77), "EmptyApp", v3);

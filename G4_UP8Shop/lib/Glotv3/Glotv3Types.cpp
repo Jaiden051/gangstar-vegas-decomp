@@ -5,7 +5,7 @@
 
 // Exact typed prototypes shadowing DFD variadic `int sub_XXXX(...);` (openssl_internal_0_part01.cpp)
 void sub_19693E0(char *a1);
-void sub_1969570(int a1);
+void sub_1969570(void *a1);
 void sub_1979BB0(glotv3::Event::Self *a1);
 void sub_1979BE0(glotv3::Event::Self *a1);
 void sub_1979C10(glotv3::Event::Self *a1);
@@ -15,9 +15,6 @@ void sub_1979CC0(glotv3::Event::Self *a1);
 
 namespace {
 
-inline int g4_ptr32(const void *p) {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
 
 template <typename Base>
 struct TailProbe : Base {
@@ -88,7 +85,7 @@ EventOfUserIdentifiersChanged::~EventOfUserIdentifiersChanged() = default;
 namespace PopUpsLib {
 
 PopUpsServer::~PopUpsServer() {
-    sub_1969570(g4_ptr32(this));
+    sub_1969570(this);
 }
 
 namespace Tracking {

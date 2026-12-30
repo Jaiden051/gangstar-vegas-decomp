@@ -19087,7 +19087,7 @@ uint32_t * sub_87DA30(glitch::IObject::Self *a1, int *a2, int a3, int a4, int a5
 // Function: sub_87E1C0  (binary VA: 0x87e1c0)
 // Original: sub_87E1C0
 // ----------------------------------------------------------------------------
-uint32_t * sub_87E1C0(uint32_t *a1, int /*_24*/, int *a2, void *a3)
+uint32_t * sub_87E1C0(uint32_t *a1, const void * /*_24*/, int *a2, void *a3)
 {
   uint32_t *v4 = reinterpret_cast<uint32_t *>(sub_4EBBF0(0x22Cu, 1));
   sub_87DA30(reinterpret_cast<glitch::IObject::Self *>(v4), a2, static_cast<int>(reinterpret_cast<uintptr_t>(a3)), 0, 0, 0, 0, 0, 0, 0, nullptr);
@@ -37843,7 +37843,7 @@ uint32_t * sub_8B1B60(uint32_t *a1)
 // Function: sub_8B1B80  (binary VA: 0x8b1b80)
 // Original: sub_8B1B80
 // ----------------------------------------------------------------------------
-volatile int32_t ** sub_8B1B80(volatile int32_t **a1, int a2, glf::Fs::Self *a3)
+volatile int32_t ** sub_8B1B80(volatile int32_t **a1, const void *a2, glf::Fs::Self *a3)
 {
   volatile int32_t *v3;
 

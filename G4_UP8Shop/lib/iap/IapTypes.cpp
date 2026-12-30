@@ -33,9 +33,6 @@ int32_t   g4r_152d520(uint32_t *g4p_this, uint32_t *g4p_a2);
 
 namespace {
 
-inline int g4_ptr32(const void *p) {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
 
 inline void g4_destroy_cow_string_slot(uint32_t *slot) {
     uint32_t raw = *slot;
@@ -364,7 +361,7 @@ AndroidBilling::~AndroidBilling() {
     while (evNode != evHead) {
         EventData::Self **next = reinterpret_cast<EventData::Self **>(*evNode);
         iap::Event::Destroy(evNode + 2);
-        sub_4EBEE0(g4_ptr32(evNode));
+        sub_5240B0(reinterpret_cast<int *>(evNode));
         evNode = next;
     }
 
@@ -372,7 +369,7 @@ AndroidBilling::~AndroidBilling() {
     void **reqHead = reinterpret_cast<void **>(self + 14);
     while (reqNode != reqHead) {
         void **next = reinterpret_cast<void **>(*reqNode);
-        sub_4EBEE0(g4_ptr32(reqNode));
+        sub_5240B0(reinterpret_cast<int *>(reqNode));
         reqNode = next;
     }
 
@@ -522,7 +519,7 @@ InAppStoreItemComparator::~InAppStoreItemComparator() = default;
 
 bool InAppStoreItemComparator::operator()(const iap::StoreItemLegacy &a, const iap::StoreItemLegacy &b) const {
     return sub_59C840(
-        g4_ptr32(this),
+        this,
         reinterpret_cast<iap::StoreItemLegacy::Self *>(const_cast<iap::StoreItemLegacy *>(&a)),
         reinterpret_cast<iap::StoreItemLegacy::Self *>(const_cast<iap::StoreItemLegacy *>(&b)));
 }

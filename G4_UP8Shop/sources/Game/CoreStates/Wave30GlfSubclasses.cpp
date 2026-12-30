@@ -393,7 +393,7 @@ int CGlitchReadFileStream::Tell() const {
 EmptyApp::~EmptyApp() = default;
 bool EmptyApp::OnEvent(const void * /*e*/) { return false; }
 int EmptyApp::Init(void *settings) {
-    return sub_A86AA0(reinterpret_cast<glf::App::Self *>(this), g4_ptr32(settings));
+    return sub_A86AA0(reinterpret_cast<glf::App::Self *>(this), settings);
 }
 
 // [23] GameThread4k (D1 0xa86e10 only calls glf::Thread::Destroy -> = default!)
@@ -433,7 +433,7 @@ Application::~Application() {
         void *node = *reinterpret_cast<void **>(head);
         while (node != head) {
             void *next = *reinterpret_cast<void **>(node);
-            sub_4EB870(g4_ptr32(node));
+            sub_5240B0(reinterpret_cast<int *>(node));
             node = next;
         }
         reinterpret_cast<void **>(head)[0] = head;
@@ -446,7 +446,7 @@ bool Application::OnEvent(const void *e) {
     return static_cast<uint8_t>(g4r_bab2b0(this, e)) != 0;
 }
 int Application::Init(void *settings) {
-    return sub_B6FDF0(reinterpret_cast<glf::App::Self *>(this), g4_ptr32(settings));
+    return sub_B6FDF0(reinterpret_cast<glf::App::Self *>(this), settings);
 }
 void Application::Destroy() {
     g4r_b75290(this);
