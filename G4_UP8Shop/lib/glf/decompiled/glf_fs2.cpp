@@ -2390,31 +2390,16 @@ glf::fs2::FileSystem::Self * glf::fs2::FileSystem::CreateIndex(glf::fs2::FileSys
   char *v11;
   const char *v12;
   const char *v13;
-  typedef glf::fs2::IndexData::Self *_g4_t_v14;
-  typedef glf::RefCounted::Self *_g4_t_v15;
-  typedef uint16_t _g4_t_v16;
-  typedef uint16_t _g4_t_v17;
-  typedef pthread_mutex_t **_g4_t_v18;
-  typedef uint8_t _g4_t_v19[5];
-  typedef int _g4_t_v20[9];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v14)) > _g4_s0 ? (0u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v15)) > _g4_s1 ? (4u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (40u + sizeof(_g4_t_v16)) > _g4_s2 ? (40u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v17)) > _g4_s3 ? (40u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v18)) > _g4_s4 ? (44u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (51u + sizeof(_g4_t_v19)) > _g4_s5 ? (51u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (56u + sizeof(_g4_t_v20)) > _g4_s6 ? (56u + sizeof(_g4_t_v20)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 0u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 4u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 40u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 40u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 44u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 51u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 56u);
+  glf::fs2::IndexData::Self *v14;
+  glf::RefCounted::Self *v15;
+  union { uint16_t v16; uint16_t v17; };
+  pthread_mutex_t **v18;
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    struct { uint8_t _p[3]; uint8_t _m[5]; } _s0;
+  } _g4_u0;
+  uint8_t (&v19)[5] = _g4_u0._s0._m;
+  alignas(8) int v20[9];
 
   v18 = (pthread_mutex_t **)((char *)a2 + 172);
   glf::Mutex::Lock((pthread_mutex_t **)a2 + 43);

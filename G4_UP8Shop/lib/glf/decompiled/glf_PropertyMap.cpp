@@ -599,19 +599,14 @@ glf::PropertyMap::Value::Self * glf::PropertyMap::Value::FromString(glf::Propert
   size_t v4;
   int v5;
   int v6;
-  typedef char *_g4_t_format;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_format)) > _g4_s0 ? (4u + sizeof(_g4_t_format)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v8)) > _g4_s1 ? (24u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v9)) > _g4_s2 ? (28u + sizeof(_g4_t_v9)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_format &format = *reinterpret_cast<_g4_t_format *>(_g4_sf + 4u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 24u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 28u);
+  char *format;
+  union {
+    alignas(8) uint8_t _g4_raw[8];
+    int _m0;
+    struct { uint8_t _p[4]; int _m; } _s1;
+  } _g4_u0;
+  int &v8 = _g4_u0._m0;
+  int &v9 = _g4_u0._s1._m;
 
   switch ( glf::PropertyMap::GetTypeFromName(a2, format) )
   {

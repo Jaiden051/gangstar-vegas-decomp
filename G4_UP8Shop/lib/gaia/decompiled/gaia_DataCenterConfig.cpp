@@ -107,37 +107,12 @@ gaia::DataCenterConfig::Self * gaia::DataCenterConfig::Serialize(gaia::DataCente
 int gaia::DataCenterConfig::Deserialize(gaia::DataCenterConfig::Self *self, const Json::Value::Self *a2)
 {
   int result;
-  typedef int _g4_t_JsonValue;
-  typedef int _g4_t_v4;
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11[4];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_JsonValue)) > _g4_s0 ? (12u + sizeof(_g4_t_JsonValue)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v4)) > _g4_s1 ? (12u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v5)) > _g4_s2 ? (12u + sizeof(_g4_t_v5)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v6)) > _g4_s3 ? (12u + sizeof(_g4_t_v6)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v7)) > _g4_s4 ? (28u + sizeof(_g4_t_v7)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v8)) > _g4_s5 ? (32u + sizeof(_g4_t_v8)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v9)) > _g4_s6 ? (36u + sizeof(_g4_t_v9)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v10)) > _g4_s7 ? (40u + sizeof(_g4_t_v10)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v11)) > _g4_s8 ? (44u + sizeof(_g4_t_v11)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_JsonValue &JsonValue = *reinterpret_cast<_g4_t_JsonValue *>(_g4_sf + 12u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 36u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 40u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 44u);
+  union { int JsonValue; int v4; int v5; int v6; };
+  int v7;
+  alignas(16) int v8;
+  int v9;
+  alignas(8) int v10;
+  int v11[4];
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v8), "name", (int)(uintptr_t)(&v7));
   JsonValue = gaia::DataCenterConfig::GetJsonValue((int)(uintptr_t)(self), a2, (const char **)&v8, (int)(uintptr_t)(self) + 4);

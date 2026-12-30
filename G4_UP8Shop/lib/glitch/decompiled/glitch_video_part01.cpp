@@ -1274,25 +1274,17 @@ int glitch::video::CGenericBaker::bake(int a1, int a2, int *a3, int a4)
   int result;
   int v8;
   int v9;
-  typedef int _g4_t_v10;
-  typedef uint32_t _g4_t_v11[5];
-  typedef uint32_t _g4_t_v12[5];
-  typedef char _g4_t_v13;
-  typedef char _g4_t_v14;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v10)) > _g4_s0 ? (8u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v11)) > _g4_s1 ? (20u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (40u + sizeof(_g4_t_v12)) > _g4_s2 ? (40u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (60u + sizeof(_g4_t_v13)) > _g4_s3 ? (60u + sizeof(_g4_t_v13)) : _g4_s3,
-    _g4_s5 = (61u + sizeof(_g4_t_v14)) > _g4_s4 ? (61u + sizeof(_g4_t_v14)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 20u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 40u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 60u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 61u);
+  int v10;
+  uint32_t v11[5];
+  union {
+    alignas(8) uint8_t _g4_raw[22];
+    uint32_t _m0[5];
+    struct { uint8_t _p[20]; char _m; } _s1;
+    struct { uint8_t _p[21]; char _m; } _s2;
+  } _g4_u0;
+  uint32_t (&v12)[5] = _g4_u0._m0;
+  char &v13 = _g4_u0._s1._m;
+  char &v14 = _g4_u0._s2._m;
 
   v4 = *(glitch::core::Self **)(a2 + 4);
   if ( v4 == nullptr
@@ -2177,40 +2169,14 @@ int glitch::video::processParameterProperties(glitch::video::Self *self, glitch:
   char v34;
   glitch::video::Self *v35;
   glitch::video::Self *v36;
-  typedef bool _g4_t_n;
-  typedef bool _g4_t_na;
-  typedef char *_g4_t_v39;
-  typedef char *_g4_t_v40;
-  typedef char _g4_t_v41;
-  typedef char *_g4_t_v42;
-  typedef char _g4_t_v43;
-  typedef int _g4_t_v44;
-  typedef int _g4_t_v45;
-  typedef int _g4_t_v46;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (8u + sizeof(_g4_t_n)) > _g4_s0 ? (8u + sizeof(_g4_t_n)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_na)) > _g4_s1 ? (8u + sizeof(_g4_t_na)) : _g4_s1,
-    _g4_s3 = (36u + sizeof(_g4_t_v39)) > _g4_s2 ? (36u + sizeof(_g4_t_v39)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v40)) > _g4_s3 ? (36u + sizeof(_g4_t_v40)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v41)) > _g4_s4 ? (40u + sizeof(_g4_t_v41)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v42)) > _g4_s5 ? (44u + sizeof(_g4_t_v42)) : _g4_s5,
-    _g4_s7 = (51u + sizeof(_g4_t_v43)) > _g4_s6 ? (51u + sizeof(_g4_t_v43)) : _g4_s6,
-    _g4_s8 = (60u + sizeof(_g4_t_v44)) > _g4_s7 ? (60u + sizeof(_g4_t_v44)) : _g4_s7,
-    _g4_s9 = (72u + sizeof(_g4_t_v45)) > _g4_s8 ? (72u + sizeof(_g4_t_v45)) : _g4_s8,
-    _g4_s10 = (76u + sizeof(_g4_t_v46)) > _g4_s9 ? (76u + sizeof(_g4_t_v46)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_n &n = *reinterpret_cast<_g4_t_n *>(_g4_sf + 8u);
-  _g4_t_na &na = *reinterpret_cast<_g4_t_na *>(_g4_sf + 8u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 36u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 36u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 40u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 44u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 51u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 60u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 72u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 76u);
+  union { bool n; bool na; };
+  union { char *v39; char *v40; };
+  char v41;
+  char *v42;
+  char v43;
+  int v44;
+  alignas(8) int v45;
+  int v46;
 
   if ( a2 == nullptr )
   {
@@ -18974,19 +18940,11 @@ int glitch::video::CCommonGLDriver<glitch::video::CProgrammableGLDriver<glitch::
   glf::App::Self *v13;
   glf::App::Self *v14;
   glf::App::Self *v15;
-  typedef glitch::video::CCommonGLDriver<glitch::video::CProgrammableGLDriver<glitch::video::CProgrammableShaderHandlerBase<glitch::video::CGLSLShaderHandler::Self>>, glitch::video::detail::CProgrammableGLFunctionPointerSet>::CTexture *_g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef uint32_t _g4_t_v18[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v16)) > _g4_s0 ? (12u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v17)) > _g4_s1 ? (12u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v18)) > _g4_s2 ? (28u + sizeof(_g4_t_v18)) : _g4_s2
+  union {
+    glitch::video::CCommonGLDriver<glitch::video::CProgrammableGLDriver<glitch::video::CProgrammableShaderHandlerBase<glitch::video::CGLSLShaderHandler::Self>>, glitch::video::detail::CProgrammableGLFunctionPointerSet>::CTexture *v16;
+    int v17;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 12u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 28u);
+  uint32_t v18[4];
 
   if ( *(uint8_t *)a4 == 0 )
   {

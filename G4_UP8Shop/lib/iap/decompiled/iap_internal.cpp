@@ -2245,22 +2245,10 @@ int gid::GlobalDeviceIDManager::Initialize(gid::GlobalDeviceIDManager::Self *sel
 // ----------------------------------------------------------------------------
 void SecureStorageManager::Construct(SecureStorageManager::Self *self)
 {
-  typedef int _g4_t_v1;
-  typedef int _g4_t_v2;
-  typedef int _g4_t_v3;
-  typedef int _g4_t_v4[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (2u + sizeof(_g4_t_v1)) > _g4_s0 ? (2u + sizeof(_g4_t_v1)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v2)) > _g4_s1 ? (4u + sizeof(_g4_t_v2)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v3)) > _g4_s2 ? (8u + sizeof(_g4_t_v3)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v4)) > _g4_s3 ? (12u + sizeof(_g4_t_v4)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 2u);
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 4u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  int v1;
+  int v2;
+  alignas(8) int v3;
+  int v4[4];
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v4), ".com.gameloft.SingleSignonGames", (int)(uintptr_t)(&v1) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v3), "A4QBZ46HAP", (int)(uintptr_t)(&v1));
@@ -2296,22 +2284,10 @@ SecureStorageManager::Self * SecureStorageManager::GetInstance()
 // ----------------------------------------------------------------------------
 int LoginManager::SetAppId(LoginManager::Self *self, char *a2)
 {
-  typedef int _g4_t_v3;
-  typedef int _g4_t_v4;
-  typedef int _g4_t_v5;
-  typedef uint8_t _g4_t_v6[16];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (2u + sizeof(_g4_t_v3)) > _g4_s0 ? (2u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v4)) > _g4_s1 ? (4u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v5)) > _g4_s2 ? (8u + sizeof(_g4_t_v5)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v6)) > _g4_s3 ? (12u + sizeof(_g4_t_v6)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 2u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  int v3;
+  int v4;
+  alignas(8) int v5;
+  alignas(4) uint8_t v6[16];
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v5), ".com.gameloft.SingleSignonGames", (int)(uintptr_t)(&v3) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v4), a2, (int)(uintptr_t)(&v3));
@@ -2328,22 +2304,10 @@ int LoginManager::SetAppId(LoginManager::Self *self, char *a2)
 // ----------------------------------------------------------------------------
 void LoginManager::Construct(LoginManager::Self *self)
 {
-  typedef int _g4_t_v1;
-  typedef int _g4_t_v2;
-  typedef int _g4_t_v3;
-  typedef int _g4_t_v4[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (2u + sizeof(_g4_t_v1)) > _g4_s0 ? (2u + sizeof(_g4_t_v1)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v2)) > _g4_s1 ? (4u + sizeof(_g4_t_v2)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v3)) > _g4_s2 ? (8u + sizeof(_g4_t_v3)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v4)) > _g4_s3 ? (12u + sizeof(_g4_t_v4)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 2u);
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 4u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  int v1;
+  int v2;
+  alignas(8) int v3;
+  int v4[4];
 
   *(uint32_t *)self = (uint32_t)(uintptr_t)(&dword_213B814);
   *((uint32_t *)self + 2) = 0;

@@ -1073,19 +1073,9 @@ int glitch::video::CTextureManager::reloadTexture(glitch::video::CTextureManager
   std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *v4;
   int v5;
   char *v6;
-  typedef const boost::intrusive_ptr<glitch::video::ITexture::Self> *_g4_t_v8;
-  typedef volatile int32_t *_g4_t_v9;
-  typedef volatile int32_t *_g4_t_v10[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v9)) > _g4_s1 ? (16u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v10)) > _g4_s2 ? (28u + sizeof(_g4_t_v10)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
+  const boost::intrusive_ptr<glitch::video::ITexture::Self> *v8;
+  alignas(16) volatile int32_t *v9;
+  volatile int32_t *v10[4];
 
   v10[3] = (volatile int32_t *)&self;
   v2 = a2;

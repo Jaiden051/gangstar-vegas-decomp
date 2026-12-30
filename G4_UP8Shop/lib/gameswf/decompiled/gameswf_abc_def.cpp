@@ -3294,49 +3294,18 @@ int gameswf::abc_def::createGlobalStringRemapping(gameswf::abc_def::Self *self)
   int v37;
   gameswf::Self *v38;
   int i;
-  typedef int _g4_t_v40;
-  typedef char _g4_t_v41;
-  typedef int _g4_t_v42;
-  typedef const gameswf::String::Self *_g4_t_v43;
-  typedef int _g4_t_v44;
-  typedef int _g4_t_j;
-  typedef gameswf::Self *_g4_t_v46;
-  typedef int _g4_t_v47;
-  typedef int _g4_t_v48;
-  typedef int _g4_t_v49;
-  typedef int _g4_t_v50;
-  typedef int _g4_t_v51;
-  typedef int _g4_t_v52[7];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_v40)) > _g4_s0 ? (12u + sizeof(_g4_t_v40)) : _g4_s0,
-    _g4_s2 = (19u + sizeof(_g4_t_v41)) > _g4_s1 ? (19u + sizeof(_g4_t_v41)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v42)) > _g4_s2 ? (24u + sizeof(_g4_t_v42)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v43)) > _g4_s3 ? (28u + sizeof(_g4_t_v43)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v44)) > _g4_s4 ? (32u + sizeof(_g4_t_v44)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_j)) > _g4_s5 ? (36u + sizeof(_g4_t_j)) : _g4_s5,
-    _g4_s7 = (40u + sizeof(_g4_t_v46)) > _g4_s6 ? (40u + sizeof(_g4_t_v46)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v47)) > _g4_s7 ? (44u + sizeof(_g4_t_v47)) : _g4_s7,
-    _g4_s9 = (52u + sizeof(_g4_t_v48)) > _g4_s8 ? (52u + sizeof(_g4_t_v48)) : _g4_s8,
-    _g4_s10 = (56u + sizeof(_g4_t_v49)) > _g4_s9 ? (56u + sizeof(_g4_t_v49)) : _g4_s9,
-    _g4_s11 = (56u + sizeof(_g4_t_v50)) > _g4_s10 ? (56u + sizeof(_g4_t_v50)) : _g4_s10,
-    _g4_s12 = (60u + sizeof(_g4_t_v51)) > _g4_s11 ? (60u + sizeof(_g4_t_v51)) : _g4_s11,
-    _g4_s13 = (64u + sizeof(_g4_t_v52)) > _g4_s12 ? (64u + sizeof(_g4_t_v52)) : _g4_s12
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s13];
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 12u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 19u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 24u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 28u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 32u);
-  _g4_t_j &j = *reinterpret_cast<_g4_t_j *>(_g4_sf + 36u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 40u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 44u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 52u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 56u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 56u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 60u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 64u);
+  int v40;
+  char v41;
+  int v42;
+  const gameswf::String::Self *v43;
+  int v44;
+  int j;
+  gameswf::Self *v46;
+  int v47;
+  int v48;
+  union { int v49; int v50; };
+  int v51;
+  alignas(16) int v52[7];
 
   v9 = self; /* Hex-Rays lost this init (register-held self on x86) */
   v1 = (int)(*((uint32_t *)self + 21) << 8) >> 8;

@@ -208,16 +208,8 @@ int grapher::ActorVariable::Construct(int *a1, int a2, int a3, double a4)
   grapher::HolderT<double> *v5;
   int result;
   uint32_t *v7;
-  typedef double _g4_t_v8[2];
-  typedef grapher::HolderT<double> *_g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v8)) > _g4_s0 ? (8u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v9)) > _g4_s1 ? (28u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 28u);
+  double v8[2];
+  grapher::HolderT<double> *v9;
 
   v8[0] = a4;
   v4 = byte_20D5B50 == 0;

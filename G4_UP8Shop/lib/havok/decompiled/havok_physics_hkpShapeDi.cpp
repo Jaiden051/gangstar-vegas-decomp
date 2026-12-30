@@ -3518,19 +3518,9 @@ int hkpShapeDisplayViewer::Construct(int a1, uint32_t *a2, int a3, int a4)
   int v6;
   int result;
   char *v8;
-  typedef hkString::Self *_g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef uint8_t _g4_t_v11[32];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v9)) > _g4_s0 ? (8u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v10)) > _g4_s1 ? (12u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v11)) > _g4_s2 ? (28u + sizeof(_g4_t_v11)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
+  hkString::Self *v9;
+  int v10;
+  alignas(4) uint8_t v11[32];
 
   hkpWorldViewerBase::Construct(a1, a2);
   *(uint32_t *)(a1 + 56) = 0;

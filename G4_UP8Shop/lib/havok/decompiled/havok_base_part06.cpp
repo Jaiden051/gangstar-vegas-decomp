@@ -1514,16 +1514,8 @@ hkPlatformObjectWriter::Cache::Self *hkPlatformObjectWriter::Construct(
   int v6;
   int32_t v7; // kr00_4
   hkPlatformObjectWriter::Cache::Self *v8;
-  typedef int _g4_t_v9;
-  typedef uint32_t _g4_t_v10[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v9)) > _g4_s0 ? (12u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v10)) > _g4_s1 ? (28u + sizeof(_g4_t_v10)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
+  int v9;
+  uint32_t v10[8];
 
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20A7FE8);
   *((uint32_t *)a1 + 1) = -65535;

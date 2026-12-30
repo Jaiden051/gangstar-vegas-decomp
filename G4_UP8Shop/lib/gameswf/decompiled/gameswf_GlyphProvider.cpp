@@ -155,67 +155,25 @@ int gameswf::GlyphProvider::getCharImage(gameswf::GlyphProvider::Self *self, uin
   gameswf::RefCounted::Self *v47;
   int v48;
   gameswf::RefCounted::Self *v49;
-  typedef int *_g4_t_v50;
-  typedef const char *_g4_t_v51;
-  typedef int _g4_t_FaceById;
-  typedef int _g4_t_v53;
-  typedef int _g4_t_v54;
-  typedef gameswf::RefCounted::Self *_g4_t_v55;
-  typedef int _g4_t_v56;
-  typedef int _g4_t_v57;
-  typedef int *_g4_t_v58;
-  typedef int *_g4_t_v59;
-  typedef int _g4_t_v60;
-  typedef int _g4_t_Glyph;
-  typedef gameswf::hash<unsigned int, gameswf::glyph_entity *, gameswf::fixed_size_hash<unsigned int>> *_g4_t_v62;
-  typedef int _g4_t_v63;
-  typedef int _g4_t_v64;
-  typedef int _g4_t_v65;
-  typedef int _g4_t_v66;
-  typedef int _g4_t_v67;
-  typedef int _g4_t_v68;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v50)) > _g4_s0 ? (4u + sizeof(_g4_t_v50)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v51)) > _g4_s1 ? (12u + sizeof(_g4_t_v51)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_FaceById)) > _g4_s2 ? (24u + sizeof(_g4_t_FaceById)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v53)) > _g4_s3 ? (24u + sizeof(_g4_t_v53)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v54)) > _g4_s4 ? (24u + sizeof(_g4_t_v54)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v55)) > _g4_s5 ? (28u + sizeof(_g4_t_v55)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v56)) > _g4_s6 ? (36u + sizeof(_g4_t_v56)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v57)) > _g4_s7 ? (40u + sizeof(_g4_t_v57)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v58)) > _g4_s8 ? (44u + sizeof(_g4_t_v58)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v59)) > _g4_s9 ? (48u + sizeof(_g4_t_v59)) : _g4_s9,
-    _g4_s11 = (52u + sizeof(_g4_t_v60)) > _g4_s10 ? (52u + sizeof(_g4_t_v60)) : _g4_s10,
-    _g4_s12 = (52u + sizeof(_g4_t_Glyph)) > _g4_s11 ? (52u + sizeof(_g4_t_Glyph)) : _g4_s11,
-    _g4_s13 = (52u + sizeof(_g4_t_v62)) > _g4_s12 ? (52u + sizeof(_g4_t_v62)) : _g4_s12,
-    _g4_s14 = (52u + sizeof(_g4_t_v63)) > _g4_s13 ? (52u + sizeof(_g4_t_v63)) : _g4_s13,
-    _g4_s15 = (52u + sizeof(_g4_t_v64)) > _g4_s14 ? (52u + sizeof(_g4_t_v64)) : _g4_s14,
-    _g4_s16 = (56u + sizeof(_g4_t_v65)) > _g4_s15 ? (56u + sizeof(_g4_t_v65)) : _g4_s15,
-    _g4_s17 = (64u + sizeof(_g4_t_v66)) > _g4_s16 ? (64u + sizeof(_g4_t_v66)) : _g4_s16,
-    _g4_s18 = (68u + sizeof(_g4_t_v67)) > _g4_s17 ? (68u + sizeof(_g4_t_v67)) : _g4_s17,
-    _g4_s19 = (72u + sizeof(_g4_t_v68)) > _g4_s18 ? (72u + sizeof(_g4_t_v68)) : _g4_s18
+  int *v50;
+  const char *v51;
+  union { int FaceById; int v53; int v54; };
+  gameswf::RefCounted::Self *v55;
+  int v56;
+  int v57;
+  int *v58;
+  int *v59;
+  union {
+    int v60;
+    int Glyph;
+    gameswf::hash<unsigned int, gameswf::glyph_entity *, gameswf::fixed_size_hash<unsigned int>> *v62;
+    int v63;
+    int v64;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s19];
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 4u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 12u);
-  _g4_t_FaceById &FaceById = *reinterpret_cast<_g4_t_FaceById *>(_g4_sf + 24u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 24u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 24u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 28u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 36u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 40u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 44u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 48u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 52u);
-  _g4_t_Glyph &Glyph = *reinterpret_cast<_g4_t_Glyph *>(_g4_sf + 52u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 52u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 52u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 52u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 56u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 64u);
-  _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 68u);
-  _g4_t_v68 &v68 = *reinterpret_cast<_g4_t_v68 *>(_g4_sf + 72u);
+  int v65;
+  alignas(16) int v66;
+  int v67;
+  int v68;
 
   result = 0;
   if ( a2 != 0 )

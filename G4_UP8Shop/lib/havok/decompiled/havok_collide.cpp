@@ -24089,103 +24089,35 @@ int hkcdPlanarGeometry::appendGeometryPolygons(uint32_t *a1, int a2, int a3, uns
   int v27;
   uint32_t *v28;
   unsigned int v29;
-  typedef int _g4_t_v30;
-  typedef uint32_t *_g4_t_v31;
-  typedef char _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef uint32_t *_g4_t_v34;
-  typedef unsigned int _g4_t_v35;
-  typedef hkMemoryAllocator::Self *_g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef char *_g4_t_v39;
-  typedef int _g4_t_v40;
-  typedef int _g4_t_v41;
-  typedef int _g4_t_v42;
-  typedef int _g4_t_v43;
-  typedef hkcdPlanarGeometryPrimitives::Plane::Self *_g4_t_v44;
-  typedef int _g4_t_v45;
-  typedef int _g4_t_v46;
-  typedef int _g4_t_v47;
-  typedef uint32_t *_g4_t_v48;
-  typedef uint32_t *_g4_t_v49;
-  typedef int _g4_t_v50;
-  typedef hkcdPlanarGeometryPrimitives::Plane::Self *_g4_t_v51;
-  typedef hkcdPlanarGeometryPrimitives::Plane::Self *_g4_t_v52;
-  typedef hkcdPlanarGeometryPrimitives::Plane::Self *_g4_t_v53;
-  typedef hkcdPlanarGeometryPredicates::Self *_g4_t_v54;
-  typedef hkcdPlanarGeometryPredicates::Self *_g4_t_v55;
-  typedef int _g4_t_v56;
-  typedef int _g4_t_v57;
-  typedef int _g4_t_v58;
-  typedef uint32_t _g4_t_v59[16];
-  typedef uint32_t _g4_t_v60[22];
-  enum : size_t {
-    _g4_s0 = 336u,
-    _g4_s1 = (8u + sizeof(_g4_t_v30)) > _g4_s0 ? (8u + sizeof(_g4_t_v30)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v31)) > _g4_s1 ? (16u + sizeof(_g4_t_v31)) : _g4_s1,
-    _g4_s3 = (23u + sizeof(_g4_t_v32)) > _g4_s2 ? (23u + sizeof(_g4_t_v32)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v33)) > _g4_s3 ? (24u + sizeof(_g4_t_v33)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v34)) > _g4_s4 ? (28u + sizeof(_g4_t_v34)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v35)) > _g4_s5 ? (32u + sizeof(_g4_t_v35)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v36)) > _g4_s6 ? (36u + sizeof(_g4_t_v36)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v37)) > _g4_s7 ? (40u + sizeof(_g4_t_v37)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v38)) > _g4_s8 ? (44u + sizeof(_g4_t_v38)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v39)) > _g4_s9 ? (48u + sizeof(_g4_t_v39)) : _g4_s9,
-    _g4_s11 = (52u + sizeof(_g4_t_v40)) > _g4_s10 ? (52u + sizeof(_g4_t_v40)) : _g4_s10,
-    _g4_s12 = (56u + sizeof(_g4_t_v41)) > _g4_s11 ? (56u + sizeof(_g4_t_v41)) : _g4_s11,
-    _g4_s13 = (60u + sizeof(_g4_t_v42)) > _g4_s12 ? (60u + sizeof(_g4_t_v42)) : _g4_s12,
-    _g4_s14 = (64u + sizeof(_g4_t_v43)) > _g4_s13 ? (64u + sizeof(_g4_t_v43)) : _g4_s13,
-    _g4_s15 = (68u + sizeof(_g4_t_v44)) > _g4_s14 ? (68u + sizeof(_g4_t_v44)) : _g4_s14,
-    _g4_s16 = (76u + sizeof(_g4_t_v45)) > _g4_s15 ? (76u + sizeof(_g4_t_v45)) : _g4_s15,
-    _g4_s17 = (76u + sizeof(_g4_t_v46)) > _g4_s16 ? (76u + sizeof(_g4_t_v46)) : _g4_s16,
-    _g4_s18 = (80u + sizeof(_g4_t_v47)) > _g4_s17 ? (80u + sizeof(_g4_t_v47)) : _g4_s17,
-    _g4_s19 = (84u + sizeof(_g4_t_v48)) > _g4_s18 ? (84u + sizeof(_g4_t_v48)) : _g4_s18,
-    _g4_s20 = (88u + sizeof(_g4_t_v49)) > _g4_s19 ? (88u + sizeof(_g4_t_v49)) : _g4_s19,
-    _g4_s21 = (88u + sizeof(_g4_t_v50)) > _g4_s20 ? (88u + sizeof(_g4_t_v50)) : _g4_s20,
-    _g4_s22 = (92u + sizeof(_g4_t_v51)) > _g4_s21 ? (92u + sizeof(_g4_t_v51)) : _g4_s21,
-    _g4_s23 = (92u + sizeof(_g4_t_v52)) > _g4_s22 ? (92u + sizeof(_g4_t_v52)) : _g4_s22,
-    _g4_s24 = (92u + sizeof(_g4_t_v53)) > _g4_s23 ? (92u + sizeof(_g4_t_v53)) : _g4_s23,
-    _g4_s25 = (96u + sizeof(_g4_t_v54)) > _g4_s24 ? (96u + sizeof(_g4_t_v54)) : _g4_s24,
-    _g4_s26 = (96u + sizeof(_g4_t_v55)) > _g4_s25 ? (96u + sizeof(_g4_t_v55)) : _g4_s25,
-    _g4_s27 = (100u + sizeof(_g4_t_v56)) > _g4_s26 ? (100u + sizeof(_g4_t_v56)) : _g4_s26,
-    _g4_s28 = (100u + sizeof(_g4_t_v57)) > _g4_s27 ? (100u + sizeof(_g4_t_v57)) : _g4_s27,
-    _g4_s29 = (104u + sizeof(_g4_t_v58)) > _g4_s28 ? (104u + sizeof(_g4_t_v58)) : _g4_s28,
-    _g4_s30 = (108u + sizeof(_g4_t_v59)) > _g4_s29 ? (108u + sizeof(_g4_t_v59)) : _g4_s29,
-    _g4_s31 = (172u + sizeof(_g4_t_v60)) > _g4_s30 ? (172u + sizeof(_g4_t_v60)) : _g4_s30
+  int v30;
+  uint32_t *v31;
+  char v32;
+  int v33;
+  uint32_t *v34;
+  unsigned int v35;
+  hkMemoryAllocator::Self *v36;
+  int v37;
+  int v38;
+  char *v39;
+  int v40;
+  int v41;
+  int v42;
+  int v43;
+  hkcdPlanarGeometryPrimitives::Plane::Self *v44;
+  union { int v45; int v46; };
+  int v47;
+  uint32_t *v48;
+  union { uint32_t *v49; int v50; };
+  union {
+    hkcdPlanarGeometryPrimitives::Plane::Self *v51;
+    hkcdPlanarGeometryPrimitives::Plane::Self *v52;
+    hkcdPlanarGeometryPrimitives::Plane::Self *v53;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s31];
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 8u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 16u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 23u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 24u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 28u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 32u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 36u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 40u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 44u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 48u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 52u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 56u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 60u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 64u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 68u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 76u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 76u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 80u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 84u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 88u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 88u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 92u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 92u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 92u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 96u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 96u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 100u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 100u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 104u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 108u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 172u);
+  union { hkcdPlanarGeometryPredicates::Self *v54; hkcdPlanarGeometryPredicates::Self *v55; };
+  union { int v56; int v57; };
+  alignas(8) int v58;
+  uint32_t v59[16];
+  uint32_t v60[22];
 
   v60[18] = (uint32_t)(uintptr_t)(&a1);
   v48 = a1;

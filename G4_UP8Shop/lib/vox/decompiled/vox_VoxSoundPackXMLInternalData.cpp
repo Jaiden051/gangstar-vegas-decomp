@@ -424,22 +424,15 @@ int vox::VoxSoundPackXMLInternalData::GetUid(vox::VoxSoundPackXMLInternalData::S
   int v3;
   char *v4;
   const char *v5;
-  typedef char *_g4_t_LowerCaseHashLabel;
-  typedef uint32_t *_g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_LowerCaseHashLabel)) > _g4_s0 ? (8u + sizeof(_g4_t_LowerCaseHashLabel)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v8)) > _g4_s1 ? (12u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v9)) > _g4_s2 ? (16u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v10)) > _g4_s3 ? (20u + sizeof(_g4_t_v10)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_LowerCaseHashLabel &LowerCaseHashLabel = *reinterpret_cast<_g4_t_LowerCaseHashLabel *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 20u);
+  char *LowerCaseHashLabel;
+  uint32_t *v8;
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    int _m0;
+    struct { uint8_t _p[4]; int _m; } _s1;
+  } _g4_u0;
+  int &v9 = _g4_u0._m0;
+  int &v10 = _g4_u0._s1._m;
 
   v9 = 0;
   v10 = -1;

@@ -6488,13 +6488,7 @@ void boost::asio::detail::completion_handler<boost::_bi::bind_t<void,boost::_mfi
 // Alternative name is '_ZN5boost6system12system_errorC1ENS0_10error_codeEPKc'
 uint32_t *boost::system::system_error::Construct(uint32_t *a1, int a2, int a3, char *a4)
 {
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
+  union { alignas(8) int v5; uint8_t _g4_pad_v5[5]; };
 
   g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(&v5) + 1, a4, (int)(uintptr_t)(&v5));
   sub_19042E0(a1, (char *)&v5 + 1);
@@ -12690,19 +12684,13 @@ static pthread_mutex_t *g4_b2_get_pool_180u()
   int v0;
   int v1;
   int v2;
-  typedef int _g4_t_v4;
-  typedef int _g4_t_v5;
-  typedef uint32_t _g4_t_v6[5];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (23u + sizeof(_g4_t_v5)) > _g4_s1 ? (23u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v6)) > _g4_s2 ? (28u + sizeof(_g4_t_v6)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 23u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  int v4;
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v5)[4] = _g4_u0._s0._m;
+  uint32_t v6[5];
 
   if ( g4_fnstatic_daf5dd5106 == 0 )
   {

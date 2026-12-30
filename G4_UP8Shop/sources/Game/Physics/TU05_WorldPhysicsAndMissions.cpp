@@ -7541,13 +7541,7 @@ int sub_6643F0(int a1)
 uint32_t * sub_664410(uint32_t *a1, char *a2)
 {
   unsigned int v2;
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v4)) > _g4_s0 ? (8u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
+  union { alignas(8) int v4; uint8_t _g4_pad_v4[5]; };
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(a1), a2, (int)(uintptr_t)(&v4));
   if ( g4_std_compat::string_find(a1, "splitted_district_", 0, 18) != -1 )

@@ -707,19 +707,9 @@ gaia::GameloftID::Self * gaia::GameloftID::EncryptAndEncodeIDData(gaia::Gameloft
   void *v5;
   char v6;
   void *v7;
-  typedef void *_g4_t_size;
-  typedef int _g4_t_v10;
-  typedef uint32_t _g4_t_v11[4];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_size)) > _g4_s0 ? (0u + sizeof(_g4_t_size)) : _g4_s0,
-    _g4_s2 = (57u + sizeof(_g4_t_v10)) > _g4_s1 ? (57u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (60u + sizeof(_g4_t_v11)) > _g4_s2 ? (60u + sizeof(_g4_t_v11)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_size &size = *reinterpret_cast<_g4_t_size *>(_g4_sf + 0u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 57u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 60u);
+  void *size;
+  int v10;
+  uint32_t v11[4];
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v11), (char *)&unk_1B15112, (int)(uintptr_t)(&v10));
   n = glwebtools::Codec::GetEncryptedXXTEADataSize(a3);
@@ -1458,55 +1448,37 @@ int * gaia::GameloftID::Android_RetrieveGLUID_UnderKeyName(int *a1, int a2)
 DataSharing::Self * gaia::GameloftID::Android_Generate_GLUIDs_At_First_Launch()
 {
   DataSharing::Self *result;
-  typedef int _g4_t_v1;
-  typedef int _g4_t_v2;
-  typedef char *_g4_t_v3;
-  typedef int _g4_t_v4;
-  typedef char *_g4_t_v5;
-  typedef int _g4_t_v6[5];
-  typedef uint8_t _g4_t_v7[4];
-  typedef uint8_t _g4_t_v8[8];
-  typedef uint8_t _g4_t_v9[4];
-  typedef uint8_t _g4_t_v10[4];
-  typedef int _g4_t_v11[5];
-  typedef uint8_t _g4_t_v12[4];
-  typedef uint8_t _g4_t_v13[8];
-  typedef uint8_t _g4_t_v14[4];
-  typedef uint8_t _g4_t_v15[16];
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (14u + sizeof(_g4_t_v1)) > _g4_s0 ? (14u + sizeof(_g4_t_v1)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v2)) > _g4_s1 ? (16u + sizeof(_g4_t_v2)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v3)) > _g4_s2 ? (20u + sizeof(_g4_t_v3)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v4)) > _g4_s3 ? (24u + sizeof(_g4_t_v4)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v5)) > _g4_s4 ? (28u + sizeof(_g4_t_v5)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v6)) > _g4_s5 ? (32u + sizeof(_g4_t_v6)) : _g4_s5,
-    _g4_s7 = (52u + sizeof(_g4_t_v7)) > _g4_s6 ? (52u + sizeof(_g4_t_v7)) : _g4_s6,
-    _g4_s8 = (56u + sizeof(_g4_t_v8)) > _g4_s7 ? (56u + sizeof(_g4_t_v8)) : _g4_s7,
-    _g4_s9 = (64u + sizeof(_g4_t_v9)) > _g4_s8 ? (64u + sizeof(_g4_t_v9)) : _g4_s8,
-    _g4_s10 = (68u + sizeof(_g4_t_v10)) > _g4_s9 ? (68u + sizeof(_g4_t_v10)) : _g4_s9,
-    _g4_s11 = (72u + sizeof(_g4_t_v11)) > _g4_s10 ? (72u + sizeof(_g4_t_v11)) : _g4_s10,
-    _g4_s12 = (92u + sizeof(_g4_t_v12)) > _g4_s11 ? (92u + sizeof(_g4_t_v12)) : _g4_s11,
-    _g4_s13 = (96u + sizeof(_g4_t_v13)) > _g4_s12 ? (96u + sizeof(_g4_t_v13)) : _g4_s12,
-    _g4_s14 = (104u + sizeof(_g4_t_v14)) > _g4_s13 ? (104u + sizeof(_g4_t_v14)) : _g4_s13,
-    _g4_s15 = (108u + sizeof(_g4_t_v15)) > _g4_s14 ? (108u + sizeof(_g4_t_v15)) : _g4_s14
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s15];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 14u);
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 16u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 20u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 24u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 28u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 32u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 52u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 56u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 64u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 68u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 72u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 92u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 96u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 104u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 108u);
+  int v1;
+  alignas(16) int v2;
+  char *v3;
+  alignas(8) int v4;
+  char *v5;
+  union {
+    alignas(16) uint8_t _g4_raw[40];
+    int _m0[5];
+    struct { uint8_t _p[20]; uint8_t _m[4]; } _s1;
+    struct { uint8_t _p[24]; uint8_t _m[8]; } _s2;
+    struct { uint8_t _p[32]; uint8_t _m[4]; } _s3;
+    struct { uint8_t _p[36]; uint8_t _m[4]; } _s4;
+  } _g4_u0;
+  int (&v6)[5] = _g4_u0._m0;
+  uint8_t (&v7)[4] = _g4_u0._s1._m;
+  uint8_t (&v8)[8] = _g4_u0._s2._m;
+  uint8_t (&v9)[4] = _g4_u0._s3._m;
+  uint8_t (&v10)[4] = _g4_u0._s4._m;
+  union {
+    alignas(8) uint8_t _g4_raw[52];
+    int _m0[5];
+    struct { uint8_t _p[20]; uint8_t _m[4]; } _s1;
+    struct { uint8_t _p[24]; uint8_t _m[8]; } _s2;
+    struct { uint8_t _p[32]; uint8_t _m[4]; } _s3;
+    struct { uint8_t _p[36]; uint8_t _m[16]; } _s4;
+  } _g4_u1;
+  int (&v11)[5] = _g4_u1._m0;
+  uint8_t (&v12)[4] = _g4_u1._s1._m;
+  uint8_t (&v13)[8] = _g4_u1._s2._m;
+  uint8_t (&v14)[4] = _g4_u1._s3._m;
+  uint8_t (&v15)[16] = _g4_u1._s4._m;
 
   result = (DataSharing::Self *)gaia::GameloftID::Android_IsFirstRun();
   if ( (uint8_t)(uintptr_t)(result) != 0 )

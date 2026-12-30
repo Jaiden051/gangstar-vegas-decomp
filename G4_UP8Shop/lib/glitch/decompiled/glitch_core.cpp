@@ -12509,46 +12509,15 @@ int glitch::core::detail::SSharedStringHeapEntry::SData::release(const char **se
   uint32_t *v21;
   const char **v22;
   bool v23;
-  typedef int _g4_t_v24;
-  typedef uint32_t *_g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef const char *_g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef unsigned int _g4_t_v30;
-  typedef unsigned int _g4_t_v31;
-  typedef uint32_t *_g4_t_v32;
-  typedef glf::ReadWriteSpinLock::Self *_g4_t_v33;
-  typedef int *_g4_t_v34;
-  typedef const char **_g4_t_v35;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v24)) > _g4_s0 ? (8u + sizeof(_g4_t_v24)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v25)) > _g4_s1 ? (8u + sizeof(_g4_t_v25)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v26)) > _g4_s2 ? (16u + sizeof(_g4_t_v26)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v27)) > _g4_s3 ? (20u + sizeof(_g4_t_v27)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v28)) > _g4_s4 ? (28u + sizeof(_g4_t_v28)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v29)) > _g4_s5 ? (32u + sizeof(_g4_t_v29)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v30)) > _g4_s6 ? (32u + sizeof(_g4_t_v30)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_v31)) > _g4_s7 ? (36u + sizeof(_g4_t_v31)) : _g4_s7,
-    _g4_s9 = (36u + sizeof(_g4_t_v32)) > _g4_s8 ? (36u + sizeof(_g4_t_v32)) : _g4_s8,
-    _g4_s10 = (40u + sizeof(_g4_t_v33)) > _g4_s9 ? (40u + sizeof(_g4_t_v33)) : _g4_s9,
-    _g4_s11 = (44u + sizeof(_g4_t_v34)) > _g4_s10 ? (44u + sizeof(_g4_t_v34)) : _g4_s10,
-    _g4_s12 = (48u + sizeof(_g4_t_v35)) > _g4_s11 ? (48u + sizeof(_g4_t_v35)) : _g4_s11
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s12];
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 8u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 8u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 16u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 20u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 28u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 32u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 32u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 36u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 36u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 40u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 44u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 48u);
+  union { int v24; uint32_t *v25; };
+  int v26;
+  const char *v27;
+  int v28;
+  union { int v29; unsigned int v30; };
+  union { unsigned int v31; uint32_t *v32; };
+  glf::ReadWriteSpinLock::Self *v33;
+  int *v34;
+  alignas(16) const char **v35;
 
   v24 = dword_20E1AD0;
   v33 = (glf::ReadWriteSpinLock::Self *)(dword_20E1AD0 + 24);

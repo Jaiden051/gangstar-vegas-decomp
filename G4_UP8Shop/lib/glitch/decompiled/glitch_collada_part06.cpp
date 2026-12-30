@@ -6246,19 +6246,9 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_5149af:
   int v11;
   uint8_t *v12;
   uint8_t *v13;
-  typedef int _g4_t_v15;
-  typedef uint8_t _g4_t_v16[8];
-  typedef float _g4_t_v17[4];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v15)) > _g4_s0 ? (0u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v16)) > _g4_s1 ? (4u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v17)) > _g4_s2 ? (12u + sizeof(_g4_t_v17)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 0u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 4u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 12u);
+  alignas(16) int v15;
+  alignas(4) uint8_t v16[8];
+  float v17[4];
 
   v17[1] = a5;
   v7 = *(uint32_t *)a2;
@@ -9313,16 +9303,8 @@ float * glitch::collada::animation_track::CVirtualEx_collada_animation_track_f31
   int v11;
   uint32_t *v12;
   uint32_t *v13;
-  typedef float _g4_t_v15[2];
-  typedef uint32_t _g4_t_v16[10];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v15)) > _g4_s0 ? (0u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v16)) > _g4_s1 ? (8u + sizeof(_g4_t_v16)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 0u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 8u);
+  alignas(16) float v15[2];
+  alignas(8) uint32_t v16[10];
 
   v15[1] = a5;
   v6 = *(uint32_t *)a2;
@@ -9414,16 +9396,8 @@ float * glitch::collada::animation_track::CVirtualEx_collada_animation_track_3a1
   int v11;
   uint32_t *v12;
   uint32_t *v13;
-  typedef float _g4_t_v15[2];
-  typedef uint32_t _g4_t_v16[10];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v15)) > _g4_s0 ? (0u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v16)) > _g4_s1 ? (8u + sizeof(_g4_t_v16)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 0u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 8u);
+  alignas(16) float v15[2];
+  alignas(8) uint32_t v16[10];
 
   v15[1] = a5;
   v6 = *(uint32_t *)a2;
@@ -9463,25 +9437,17 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_3edeea:
   uint32_t *v12;
   uint32_t *v13;
   int result;
-  typedef float _g4_t_v15[2];
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef uint32_t _g4_t_v19[11];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v15)) > _g4_s0 ? (0u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v16)) > _g4_s1 ? (8u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v17)) > _g4_s2 ? (12u + sizeof(_g4_t_v17)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v18)) > _g4_s3 ? (16u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v19)) > _g4_s4 ? (20u + sizeof(_g4_t_v19)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 0u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 8u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 12u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 16u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 20u);
+  alignas(16) float v15[2];
+  union {
+    alignas(8) uint8_t _g4_raw[12];
+    int _m0;
+    struct { uint8_t _p[4]; int _m; } _s1;
+    struct { uint8_t _p[8]; int _m; } _s2;
+  } _g4_u0;
+  int &v16 = _g4_u0._m0;
+  int &v17 = _g4_u0._s1._m;
+  int &v18 = _g4_u0._s2._m;
+  uint32_t v19[11];
 
   v16 = 0;
   v17 = 0;
@@ -9528,16 +9494,8 @@ float * glitch::collada::animation_track::CVirtualEx_collada_animation_track_3ed
   int v11;
   uint32_t *v12;
   uint32_t *v13;
-  typedef float _g4_t_v15[2];
-  typedef uint32_t _g4_t_v16[10];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v15)) > _g4_s0 ? (0u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v16)) > _g4_s1 ? (8u + sizeof(_g4_t_v16)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 0u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 8u);
+  alignas(16) float v15[2];
+  alignas(8) uint32_t v16[10];
 
   v15[1] = a5;
   v6 = *(uint32_t *)a2;
@@ -9576,16 +9534,8 @@ float * glitch::collada::animation_track::CVirtualEx_collada_animation_track_b52
   int v11;
   uint32_t *v12;
   uint32_t *v13;
-  typedef float _g4_t_v15[2];
-  typedef uint32_t _g4_t_v16[10];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v15)) > _g4_s0 ? (0u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v16)) > _g4_s1 ? (8u + sizeof(_g4_t_v16)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 0u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 8u);
+  alignas(16) float v15[2];
+  alignas(8) uint32_t v16[10];
 
   v15[1] = a5;
   v6 = *(uint32_t *)a2;
@@ -9780,28 +9730,11 @@ float * glitch::collada::animation_track::CVirtualEx_collada_animation_track_340
   int v14;
   int v15;
   char *v16;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int *_g4_t_v20;
-  typedef char *_g4_t_v21;
-  typedef float _g4_t_v22[2];
-  typedef float _g4_t_v23[11];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_v18)) > _g4_s0 ? (12u + sizeof(_g4_t_v18)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v19)) > _g4_s1 ? (16u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v20)) > _g4_s2 ? (20u + sizeof(_g4_t_v20)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v21)) > _g4_s3 ? (20u + sizeof(_g4_t_v21)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v22)) > _g4_s4 ? (32u + sizeof(_g4_t_v22)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v23)) > _g4_s5 ? (40u + sizeof(_g4_t_v23)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 16u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 20u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 20u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 32u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 40u);
+  int v18;
+  int v19;
+  union { int *v20; char *v21; };
+  alignas(16) float v22[2];
+  alignas(8) float v23[11];
 
   v6 = 0;
   v7 = *(uint32_t *)a2;
@@ -9858,28 +9791,11 @@ float * glitch::collada::animation_track::CVirtualEx_collada_animation_track_359
   int v14;
   int v15;
   char *v16;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int *_g4_t_v20;
-  typedef char *_g4_t_v21;
-  typedef float _g4_t_v22[2];
-  typedef float _g4_t_v23[11];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_v18)) > _g4_s0 ? (12u + sizeof(_g4_t_v18)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v19)) > _g4_s1 ? (16u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v20)) > _g4_s2 ? (20u + sizeof(_g4_t_v20)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v21)) > _g4_s3 ? (20u + sizeof(_g4_t_v21)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v22)) > _g4_s4 ? (32u + sizeof(_g4_t_v22)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v23)) > _g4_s5 ? (40u + sizeof(_g4_t_v23)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 16u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 20u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 20u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 32u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 40u);
+  int v18;
+  int v19;
+  union { int *v20; char *v21; };
+  alignas(16) float v22[2];
+  alignas(8) float v23[11];
 
   v6 = 0;
   v7 = *(uint32_t *)a2;
@@ -9936,28 +9852,11 @@ float * glitch::collada::animation_track::CVirtualEx_collada_animation_track_a21
   int v14;
   int v15;
   int16_t *v16;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int *_g4_t_v20;
-  typedef int16_t *_g4_t_v21;
-  typedef float _g4_t_v22[2];
-  typedef float _g4_t_v23[11];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_v18)) > _g4_s0 ? (12u + sizeof(_g4_t_v18)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v19)) > _g4_s1 ? (16u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v20)) > _g4_s2 ? (20u + sizeof(_g4_t_v20)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v21)) > _g4_s3 ? (20u + sizeof(_g4_t_v21)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v22)) > _g4_s4 ? (32u + sizeof(_g4_t_v22)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v23)) > _g4_s5 ? (40u + sizeof(_g4_t_v23)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 16u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 20u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 20u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 32u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 40u);
+  int v18;
+  int v19;
+  union { int *v20; int16_t *v21; };
+  alignas(16) float v22[2];
+  alignas(8) float v23[11];
 
   v6 = 0;
   v7 = *(uint32_t *)a2;
@@ -10014,28 +9913,11 @@ float * glitch::collada::animation_track::CVirtualEx_collada_animation_track_a45
   int v14;
   int v15;
   int16_t *v16;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int *_g4_t_v20;
-  typedef int16_t *_g4_t_v21;
-  typedef float _g4_t_v22[2];
-  typedef float _g4_t_v23[11];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_v18)) > _g4_s0 ? (12u + sizeof(_g4_t_v18)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v19)) > _g4_s1 ? (16u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v20)) > _g4_s2 ? (20u + sizeof(_g4_t_v20)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v21)) > _g4_s3 ? (20u + sizeof(_g4_t_v21)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v22)) > _g4_s4 ? (32u + sizeof(_g4_t_v22)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v23)) > _g4_s5 ? (40u + sizeof(_g4_t_v23)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 16u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 20u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 20u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 32u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 40u);
+  int v18;
+  int v19;
+  union { int *v20; int16_t *v21; };
+  alignas(16) float v22[2];
+  alignas(8) float v23[11];
 
   v6 = 0;
   v7 = *(uint32_t *)a2;
@@ -12192,19 +12074,9 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_be3bd2:
   int v10;
   int v11;
   uint32_t *v12;
-  typedef int _g4_t_v14;
-  typedef float _g4_t_v15[2];
-  typedef uint32_t _g4_t_v16[2];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v14)) > _g4_s0 ? (12u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v15)) > _g4_s1 ? (16u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v16)) > _g4_s2 ? (24u + sizeof(_g4_t_v16)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 16u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 24u);
+  int v14;
+  alignas(16) float v15[2];
+  alignas(8) uint32_t v16[2];
 
   v6 = *(uint32_t *)a2;
   v7 = *((uint32_t *)a2 + 1);
@@ -12247,19 +12119,9 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_c08b52:
   int v10;
   int v11;
   uint32_t *v12;
-  typedef int _g4_t_v14;
-  typedef float _g4_t_v15[2];
-  typedef uint32_t _g4_t_v16[2];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v14)) > _g4_s0 ? (12u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v15)) > _g4_s1 ? (16u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v16)) > _g4_s2 ? (24u + sizeof(_g4_t_v16)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 16u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 24u);
+  int v14;
+  alignas(16) float v15[2];
+  alignas(8) uint32_t v16[2];
 
   v6 = *(uint32_t *)a2;
   v7 = *((uint32_t *)a2 + 1);
@@ -12302,19 +12164,9 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_8481a6:
   int v10;
   int v11;
   uint32_t *v12;
-  typedef int _g4_t_v14;
-  typedef float _g4_t_v15[2];
-  typedef uint32_t _g4_t_v16[2];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v14)) > _g4_s0 ? (12u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v15)) > _g4_s1 ? (16u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v16)) > _g4_s2 ? (24u + sizeof(_g4_t_v16)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 16u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 24u);
+  int v14;
+  alignas(16) float v15[2];
+  alignas(8) uint32_t v16[2];
 
   v6 = *(uint32_t *)a2;
   v7 = *((uint32_t *)a2 + 1);
@@ -12357,19 +12209,9 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_49e3ec:
   int v10;
   int v11;
   uint32_t *v12;
-  typedef int _g4_t_v14;
-  typedef float _g4_t_v15[2];
-  typedef uint32_t _g4_t_v16[2];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v14)) > _g4_s0 ? (12u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v15)) > _g4_s1 ? (16u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v16)) > _g4_s2 ? (24u + sizeof(_g4_t_v16)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 16u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 24u);
+  int v14;
+  alignas(16) float v15[2];
+  alignas(8) uint32_t v16[2];
 
   v6 = *(uint32_t *)a2;
   v7 = *((uint32_t *)a2 + 1);
@@ -12412,19 +12254,9 @@ uint32_t * glitch::collada::animation_track::CVirtualEx_collada_animation_track_
   int v10;
   int v11;
   uint32_t *v12;
-  typedef int _g4_t_v14;
-  typedef float _g4_t_v15[2];
-  typedef uint32_t _g4_t_v16[5];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v14)) > _g4_s0 ? (12u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v15)) > _g4_s1 ? (16u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v16)) > _g4_s2 ? (24u + sizeof(_g4_t_v16)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 16u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 24u);
+  int v14;
+  alignas(16) float v15[2];
+  alignas(8) uint32_t v16[5];
 
   v15[1] = a5;
   v6 = *(uint32_t *)a2;

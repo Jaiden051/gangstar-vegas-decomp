@@ -1855,37 +1855,23 @@ gameswf::String::Self * gameswf::ASValue::toString(gameswf::ASValue::Self *self,
   int v24;
   char *v25;
   gameswf::Self *v26;
-  typedef size_t _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef gameswf::String::Self *_g4_t_v29;
-  typedef uint8_t _g4_t_v30[12];
-  typedef char _g4_t_s[12];
-  typedef gameswf::Self *_g4_t_v32;
-  typedef int16_t _g4_t_v33;
-  typedef char _g4_t_v34;
-  typedef char _g4_t_v35;
-  enum : size_t {
-    _g4_s0 = 512u,
-    _g4_s1 = (0u + sizeof(_g4_t_v27)) > _g4_s0 ? (0u + sizeof(_g4_t_v27)) : _g4_s0,
-    _g4_s2 = (48u + sizeof(_g4_t_v28)) > _g4_s1 ? (48u + sizeof(_g4_t_v28)) : _g4_s1,
-    _g4_s3 = (52u + sizeof(_g4_t_v29)) > _g4_s2 ? (52u + sizeof(_g4_t_v29)) : _g4_s2,
-    _g4_s4 = (64u + sizeof(_g4_t_v30)) > _g4_s3 ? (64u + sizeof(_g4_t_v30)) : _g4_s3,
-    _g4_s5 = (76u + sizeof(_g4_t_s)) > _g4_s4 ? (76u + sizeof(_g4_t_s)) : _g4_s4,
-    _g4_s6 = (88u + sizeof(_g4_t_v32)) > _g4_s5 ? (88u + sizeof(_g4_t_v32)) : _g4_s5,
-    _g4_s7 = (92u + sizeof(_g4_t_v33)) > _g4_s6 ? (92u + sizeof(_g4_t_v33)) : _g4_s6,
-    _g4_s8 = (94u + sizeof(_g4_t_v34)) > _g4_s7 ? (94u + sizeof(_g4_t_v34)) : _g4_s7,
-    _g4_s9 = (95u + sizeof(_g4_t_v35)) > _g4_s8 ? (95u + sizeof(_g4_t_v35)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 0u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 48u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 52u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 64u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 76u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 88u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 92u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 94u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 95u);
+  size_t v27;
+  int v28;
+  gameswf::String::Self *v29;
+  alignas(16) uint8_t v30[12];
+  union {
+    alignas(4) uint8_t _g4_raw[50];
+    char _m0[12];
+    struct { uint8_t _p[12]; gameswf::Self *_m; } _s1;
+    struct { uint8_t _p[16]; int16_t _m; } _s2;
+    struct { uint8_t _p[18]; char _m; } _s3;
+    struct { uint8_t _p[19]; char _m; } _s4;
+  } _g4_u0;
+  char (&s)[12] = _g4_u0._m0;
+  gameswf::Self *&v32 = _g4_u0._s1._m;
+  int16_t &v33 = _g4_u0._s2._m;
+  char &v34 = _g4_u0._s3._m;
+  char &v35 = _g4_u0._s4._m;
 
   v2 = (gameswf::String::Self *)a2;
   switch ( *(uint8_t *)self )

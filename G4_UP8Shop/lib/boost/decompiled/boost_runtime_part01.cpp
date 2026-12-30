@@ -11086,16 +11086,12 @@ char *g4_std::deque_06855e::push_back(void **a1, uint32_t *a2)
 struct tm *boost::date_time::c_time::gmtime(time_t *self, struct tm *tp)
 {
   struct tm *result;
-  typedef int _g4_t_v3;
-  typedef uint8_t _g4_t_v4[12];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (3u + sizeof(_g4_t_v3)) > _g4_s0 ? (3u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v4)) > _g4_s1 ? (8u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 3u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    struct { uint8_t _p[3]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v3)[4] = _g4_u0._s0._m;
+  alignas(8) uint8_t v4[12];
 
   result = gmtime_r(self, tp);
   if ( result == nullptr )

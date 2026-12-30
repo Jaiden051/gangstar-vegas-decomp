@@ -2929,16 +2929,8 @@ const char * jinit_memory_mgr(uint32_t *a1)
   int v2;
   const char *result;
   int v4;
-  typedef char _g4_t_v5;
-  typedef int _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v6)) > _g4_s1 ? (16u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
+  alignas(16) char v5;
+  alignas(16) int v6;
 
   a1[1] = 0;
   v6 = jpeg_mem_init(a1);

@@ -232,22 +232,10 @@ void sub_C012C0(int a1, int a2, uint32_t *a3)
   int v14;
   int v15;
   int v16;
-  typedef int _g4_t_v17;
-  typedef int *_g4_t_v18;
-  typedef uint32_t *_g4_t_v19;
-  typedef uint8_t _g4_t_v20[44];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v17)) > _g4_s0 ? (12u + sizeof(_g4_t_v17)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v18)) > _g4_s1 ? (16u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v19)) > _g4_s2 ? (20u + sizeof(_g4_t_v19)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v20)) > _g4_s3 ? (32u + sizeof(_g4_t_v20)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 12u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 16u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 20u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 32u);
+  int v17;
+  int *v18;
+  uint32_t *v19;
+  alignas(16) uint8_t v20[44];
 
   v3 = (uint32_t *)a2;
   *(uint32_t *)(a2 + 2884) = -1;

@@ -10707,22 +10707,10 @@ int sub_19EC150(uint8_t *a1, const char *s)
   char v6;
   char v7; // di
   char v8; // bp
-  typedef unsigned int _g4_t_v9;
-  typedef unsigned int _g4_t_v10;
-  typedef unsigned int _g4_t_v11;
-  typedef unsigned int _g4_t_v12;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v9)) > _g4_s0 ? (0u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v10)) > _g4_s1 ? (4u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v11)) > _g4_s2 ? (8u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v12)) > _g4_s3 ? (12u + sizeof(_g4_t_v12)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 0u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 4u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
+  alignas(16) unsigned int v9;
+  unsigned int v10;
+  alignas(8) unsigned int v11;
+  unsigned int v12;
 
   v3 = sscanf(s, "%d.%d.%d.%d", &v9, &v10, &v11, &v12);
   v4 = 0;

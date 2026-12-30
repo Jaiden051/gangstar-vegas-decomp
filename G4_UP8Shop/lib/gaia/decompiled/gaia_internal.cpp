@@ -2252,40 +2252,25 @@ int * sub_14A7660()
 // ----------------------------------------------------------------------------
 void sub_14A80C0()
 {
-  typedef int _g4_t_v0;
-  typedef uint8_t _g4_t_v1[4];
-  typedef uint8_t _g4_t_v2[4];
-  typedef void (**_g4_t_v3)(boost::exception_detail::error_info_injector<std::runtime_error> *);
-  typedef uint8_t _g4_t_v4[4];
-  typedef void (**_g4_t_v5)(boost::exception_detail::error_info_injector<std::runtime_error> *);
-  typedef int _g4_t_v6;
-  typedef const char *_g4_t_v7;
-  typedef const char *_g4_t_v8;
-  typedef int _g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (7u + sizeof(_g4_t_v0)) > _g4_s0 ? (7u + sizeof(_g4_t_v0)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v1)) > _g4_s1 ? (12u + sizeof(_g4_t_v1)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v2)) > _g4_s2 ? (16u + sizeof(_g4_t_v2)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v3)) > _g4_s3 ? (20u + sizeof(_g4_t_v3)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v4)) > _g4_s4 ? (24u + sizeof(_g4_t_v4)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v5)) > _g4_s5 ? (28u + sizeof(_g4_t_v5)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v6)) > _g4_s6 ? (32u + sizeof(_g4_t_v6)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_v7)) > _g4_s7 ? (36u + sizeof(_g4_t_v7)) : _g4_s7,
-    _g4_s9 = (40u + sizeof(_g4_t_v8)) > _g4_s8 ? (40u + sizeof(_g4_t_v8)) : _g4_s8,
-    _g4_s10 = (44u + sizeof(_g4_t_v9)) > _g4_s9 ? (44u + sizeof(_g4_t_v9)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_v0 &v0 = *reinterpret_cast<_g4_t_v0 *>(_g4_sf + 7u);
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 12u);
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 16u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 20u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 24u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 28u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 32u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 36u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 40u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 44u);
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v0)[4] = _g4_u0._s0._m;
+  union {
+    alignas(4) uint8_t _g4_raw[8];
+    uint8_t _m0[4];
+    struct { uint8_t _p[4]; uint8_t _m[4]; } _s1;
+  } _g4_u1;
+  uint8_t (&v1)[4] = _g4_u1._m0;
+  uint8_t (&v2)[4] = _g4_u1._s1._m;
+  void (**v3)(boost::exception_detail::error_info_injector<std::runtime_error> *);
+  alignas(8) uint8_t v4[4];
+  void (**v5)(boost::exception_detail::error_info_injector<std::runtime_error> *);
+  int v6;
+  const char *v7;
+  const char *v8;
+  int v9;
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v0) + 1, "sha1 too many bytes", (int)(uintptr_t)(&v0));
   sub_19042E0(v1, (char *)&v0 + 1);
@@ -2780,13 +2765,7 @@ uint32_t * identifiers::Convert_HDIDFV_to4IntsSeparatedBySpace(uint32_t *a1)
 identifiers::Self * identifiers::GetCurrentHDIDFV_to4IntsSeparatedBySpace(identifiers::Self *self)
 {
   void *v1;
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v3;
 
   identifiers::GetCurrentHDIDFV((identifiers::Self *)&v3);
   Convert_HDIDFV_to4IntsSeparatedBySpace_impl((uint32_t *)(self), (char **)&v3);

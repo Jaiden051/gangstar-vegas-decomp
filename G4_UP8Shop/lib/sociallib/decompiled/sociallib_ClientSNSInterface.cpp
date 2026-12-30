@@ -1158,61 +1158,22 @@ sociallib::ClientSNSInterface::Self * sociallib::ClientSNSInterface::retrieveLea
 int sociallib::ClientSNSInterface::initSNS(int a1, int a2, int a3)
 {
   int v4;
-  typedef unsigned int _g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef uint8_t _g4_t_v12[4];
-  typedef int _g4_t_v13;
-  typedef uint8_t _g4_t_v14[4];
-  typedef int _g4_t_v15;
-  typedef char *_g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef uint8_t _g4_t_v18[4];
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21[8];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v6)) > _g4_s1 ? (0u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v7)) > _g4_s2 ? (4u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v8)) > _g4_s3 ? (12u + sizeof(_g4_t_v8)) : _g4_s3,
-    _g4_s5 = (29u + sizeof(_g4_t_v9)) > _g4_s4 ? (29u + sizeof(_g4_t_v9)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v10)) > _g4_s5 ? (32u + sizeof(_g4_t_v10)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v11)) > _g4_s6 ? (36u + sizeof(_g4_t_v11)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v12)) > _g4_s7 ? (40u + sizeof(_g4_t_v12)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v13)) > _g4_s8 ? (44u + sizeof(_g4_t_v13)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v14)) > _g4_s9 ? (48u + sizeof(_g4_t_v14)) : _g4_s9,
-    _g4_s11 = (52u + sizeof(_g4_t_v15)) > _g4_s10 ? (52u + sizeof(_g4_t_v15)) : _g4_s10,
-    _g4_s12 = (56u + sizeof(_g4_t_v16)) > _g4_s11 ? (56u + sizeof(_g4_t_v16)) : _g4_s11,
-    _g4_s13 = (60u + sizeof(_g4_t_v17)) > _g4_s12 ? (60u + sizeof(_g4_t_v17)) : _g4_s12,
-    _g4_s14 = (64u + sizeof(_g4_t_v18)) > _g4_s13 ? (64u + sizeof(_g4_t_v18)) : _g4_s13,
-    _g4_s15 = (68u + sizeof(_g4_t_v19)) > _g4_s14 ? (68u + sizeof(_g4_t_v19)) : _g4_s14,
-    _g4_s16 = (72u + sizeof(_g4_t_v20)) > _g4_s15 ? (72u + sizeof(_g4_t_v20)) : _g4_s15,
-    _g4_s17 = (76u + sizeof(_g4_t_v21)) > _g4_s16 ? (76u + sizeof(_g4_t_v21)) : _g4_s16
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s17];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 29u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 32u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 36u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 40u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 44u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 48u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 52u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 56u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 60u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 64u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 68u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 72u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 76u);
+  union { unsigned int v5; int v6; };
+  int v7;
+  int v8;
+  int v9;
+  alignas(16) int v10;
+  int v11;
+  alignas(8) uint8_t v12[4];
+  int v13;
+  alignas(16) uint8_t v14[4];
+  int v15;
+  alignas(8) char *v16;
+  int v17;
+  alignas(16) uint8_t v18[4];
+  int v19;
+  alignas(8) int v20;
+  int v21[8];
 
   if ( (uint8_t)sociallib::ClientSNSInterface::isDuplicateRequest(a1, a2, 23) != 0 )
   {
@@ -2935,70 +2896,25 @@ int sociallib::ClientSNSInterface::checkIfRequestCanBeMade(int a1, int a2, int a
   char isDuplicateRequest;
   void *v6;
   void *v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef uint8_t _g4_t_v14[5];
-  typedef uint8_t _g4_t_v15[4];
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef uint8_t _g4_t_v19[4];
-  typedef int _g4_t_v20;
-  typedef uint8_t _g4_t_v21[4];
-  typedef char *_g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef uint8_t _g4_t_v25[4];
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27[4];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (4u + sizeof(_g4_t_v8)) > _g4_s0 ? (4u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v9)) > _g4_s1 ? (4u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v10)) > _g4_s2 ? (8u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v11)) > _g4_s3 ? (12u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (29u + sizeof(_g4_t_v12)) > _g4_s4 ? (29u + sizeof(_g4_t_v12)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v13)) > _g4_s5 ? (32u + sizeof(_g4_t_v13)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v14)) > _g4_s6 ? (36u + sizeof(_g4_t_v14)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v15)) > _g4_s7 ? (44u + sizeof(_g4_t_v15)) : _g4_s7,
-    _g4_s9 = (48u + sizeof(_g4_t_v16)) > _g4_s8 ? (48u + sizeof(_g4_t_v16)) : _g4_s8,
-    _g4_s10 = (52u + sizeof(_g4_t_v17)) > _g4_s9 ? (52u + sizeof(_g4_t_v17)) : _g4_s9,
-    _g4_s11 = (56u + sizeof(_g4_t_v18)) > _g4_s10 ? (56u + sizeof(_g4_t_v18)) : _g4_s10,
-    _g4_s12 = (60u + sizeof(_g4_t_v19)) > _g4_s11 ? (60u + sizeof(_g4_t_v19)) : _g4_s11,
-    _g4_s13 = (64u + sizeof(_g4_t_v20)) > _g4_s12 ? (64u + sizeof(_g4_t_v20)) : _g4_s12,
-    _g4_s14 = (68u + sizeof(_g4_t_v21)) > _g4_s13 ? (68u + sizeof(_g4_t_v21)) : _g4_s13,
-    _g4_s15 = (72u + sizeof(_g4_t_v22)) > _g4_s14 ? (72u + sizeof(_g4_t_v22)) : _g4_s14,
-    _g4_s16 = (76u + sizeof(_g4_t_v23)) > _g4_s15 ? (76u + sizeof(_g4_t_v23)) : _g4_s15,
-    _g4_s17 = (80u + sizeof(_g4_t_v24)) > _g4_s16 ? (80u + sizeof(_g4_t_v24)) : _g4_s16,
-    _g4_s18 = (84u + sizeof(_g4_t_v25)) > _g4_s17 ? (84u + sizeof(_g4_t_v25)) : _g4_s17,
-    _g4_s19 = (88u + sizeof(_g4_t_v26)) > _g4_s18 ? (88u + sizeof(_g4_t_v26)) : _g4_s18,
-    _g4_s20 = (92u + sizeof(_g4_t_v27)) > _g4_s19 ? (92u + sizeof(_g4_t_v27)) : _g4_s19
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s20];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 4u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 29u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 32u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 36u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 44u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 48u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 52u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 56u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 60u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 64u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 68u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 72u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 76u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 80u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 84u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 88u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 92u);
+  union { int v8; int v9; };
+  int v10;
+  int v11;
+  int v12;
+  alignas(16) int v13;
+  union { alignas(4) uint8_t v14[5]; uint8_t _g4_pad_v14[8]; };
+  alignas(4) uint8_t v15[4];
+  alignas(16) int v16;
+  int v17;
+  alignas(8) int v18;
+  alignas(4) uint8_t v19[4];
+  alignas(16) int v20;
+  alignas(4) uint8_t v21[4];
+  alignas(8) char *v22;
+  int v23;
+  alignas(16) int v24;
+  alignas(4) uint8_t v25[4];
+  alignas(8) int v26;
+  int v27[4];
 
   if ( !sociallib::ClientSNSInterface::isSnsSupported(a1, a2) )
   {
@@ -4312,13 +4228,7 @@ int sociallib::ClientSNSInterface::postMessageToFriendsWall(int a1, int a2, int 
 {
   sociallib::SNSRequestState::Self *v8;
   int v9;
-  typedef int _g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v10)) > _g4_s0 ? (8u + sizeof(_g4_t_v10)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
+  union { alignas(8) int v10; uint8_t _g4_pad_v10[5]; };
 
   if ( (uint8_t)sociallib::ClientSNSInterface::checkIfRequestCanBeMade(a1, 13, 26) != 0 )
   {
@@ -4353,13 +4263,7 @@ int sociallib::ClientSNSInterface::postMessageToWall(int a1, int a2, int a3, int
 {
   sociallib::SNSRequestState::Self *v6;
   int v7;
-  typedef int _g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v8)) > _g4_s0 ? (8u + sizeof(_g4_t_v8)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
+  union { alignas(8) int v8; uint8_t _g4_pad_v8[5]; };
 
   if ( (uint8_t)sociallib::ClientSNSInterface::checkIfRequestCanBeMade(a1, 13, 17) != 0 )
   {
@@ -4726,16 +4630,12 @@ int sociallib::ClientSNSInterface::requestPermissions(int a1, int a2, int a3)
 {
   int result;
   int v4;
-  typedef unsigned int _g4_t_v5;
-  typedef int _g4_t_v6[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (27u + sizeof(_g4_t_v6)) > _g4_s1 ? (27u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 27u);
+  unsigned int v5;
+  union {
+    alignas(16) uint8_t _g4_raw[27];
+    struct { uint8_t _p[11]; uint8_t _m[16]; } _s0;
+  } _g4_u0;
+  uint8_t (&v6)[16] = _g4_u0._s0._m;
 
   if ( (unsigned int)(a3 + 1) <= 1 )
   {

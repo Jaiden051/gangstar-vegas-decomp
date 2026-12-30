@@ -6212,13 +6212,7 @@ int sub_1956290(uint32_t *a1)
   uint32_t *v8;
   uint32_t *v9;
   int v10;
-  typedef int _g4_t_v11;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v11)) > _g4_s0 ? (12u + sizeof(_g4_t_v11)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
+  int v11;
 
   v2 = (char *)a1[3];
   v11 = 0;
@@ -6845,13 +6839,7 @@ uint32_t *sub_1957620(uint32_t *a1)
   uint32_t *v4;
   uint32_t *v5;
   uint8_t *v6;
-  typedef int _g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
+  int v8;
 
   v2 = (uint8_t *)a1[3];
   v8 = 0;
@@ -21234,16 +21222,12 @@ void sub_196DC20(int a1)
 // ============================================================================
 void  sub_1970020()
 {
-  typedef int _g4_t_v0;
-  typedef int (**_g4_t_v1)(std::exception *);
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (3u + sizeof(_g4_t_v0)) > _g4_s0 ? (3u + sizeof(_g4_t_v0)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v1)) > _g4_s1 ? (8u + sizeof(_g4_t_v1)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v0 &v0 = *reinterpret_cast<_g4_t_v0 *>(_g4_sf + 3u);
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 8u);
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    struct { uint8_t _p[3]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v0)[4] = _g4_u0._s0._m;
+  union { int (**v1)(std::exception *); alignas(8) uint8_t _g4_pad_v1[8]; };
 
   g4_std::string::construct_from_cstr((int *)((char *)&v0 + 1), "call to empty boost::function");
   sub_19042E0(&v1, (int)(uintptr_t)(&v0) + 1);
@@ -27635,16 +27619,12 @@ LABEL_14:
 // ============================================================================
 void  sub_197C676()
 {
-  typedef int _g4_t_v0;
-  typedef int (**_g4_t_v1)(std::exception *);
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (3u + sizeof(_g4_t_v0)) > _g4_s0 ? (3u + sizeof(_g4_t_v0)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v1)) > _g4_s1 ? (8u + sizeof(_g4_t_v1)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v0 &v0 = *reinterpret_cast<_g4_t_v0 *>(_g4_sf + 3u);
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 8u);
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    struct { uint8_t _p[3]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v0)[4] = _g4_u0._s0._m;
+  union { int (**v1)(std::exception *); alignas(8) uint8_t _g4_pad_v1[8]; };
 
   g4_std::string::construct_from_cstr((int *)((char *)&v0 + 1), "call to empty boost::function");
   sub_19042E0(&v1, (int)(uintptr_t)(&v0) + 1);

@@ -3288,19 +3288,13 @@ glotv3::Utils::Self * glotv3::Utils::GetUTCAsString(glotv3::Utils::Self *self)
 {
   struct tm *tp;
   void *v3;
-  typedef uint16_t _g4_t_timer[3];
-  typedef int _g4_t_v5;
-  typedef char _g4_t_s[140];
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (6u + sizeof(_g4_t_timer)) > _g4_s0 ? (6u + sizeof(_g4_t_timer)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v5)) > _g4_s1 ? (12u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_s)) > _g4_s2 ? (16u + sizeof(_g4_t_s)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_timer &timer = *reinterpret_cast<_g4_t_timer *>(_g4_sf + 6u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 16u);
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[6]; uint16_t _m[3]; } _s0;
+  } _g4_u0;
+  uint16_t (&timer)[3] = _g4_u0._s0._m;
+  int v5;
+  alignas(16) char s[140];
 
   *(uint32_t *)self = (uint32_t)(uintptr_t)(&dword_213B814);
   *(uint32_t *)&timer[1] = glotv3::Utils::GetUTCAsSeconds();

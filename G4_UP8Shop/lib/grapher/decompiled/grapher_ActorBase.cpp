@@ -2985,25 +2985,11 @@ int grapher::ActorBase::AddPin(int a1, int a2, int a3, char a4, int a5)
   grapher::PinInfo::Self *v12;
   void *v13;
   uint32_t *v14;
-  typedef int _g4_t_v15;
-  typedef char _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef uint32_t _g4_t_v18[2];
-  typedef int _g4_t_v19[2];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v15)) > _g4_s0 ? (4u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (40u + sizeof(_g4_t_v16)) > _g4_s1 ? (40u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v17)) > _g4_s2 ? (44u + sizeof(_g4_t_v17)) : _g4_s2,
-    _g4_s4 = (64u + sizeof(_g4_t_v18)) > _g4_s3 ? (64u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (72u + sizeof(_g4_t_v19)) > _g4_s4 ? (72u + sizeof(_g4_t_v19)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 4u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 40u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 44u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 64u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 72u);
+  int v15;
+  char v16;
+  int v17;
+  alignas(16) uint32_t v18[2];
+  alignas(8) int v19[2];
 
   v5 = 0;
   v16 = a4;

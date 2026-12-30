@@ -3169,16 +3169,8 @@ int glwebtools::internal::SHA256_Data(glwebtools::internal::Self *self, size_t a
 // ----------------------------------------------------------------------------
 int sub_13EAE30(uint16_t *a1)
 {
-  typedef char _g4_t_nptr[2];
-  typedef char _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_nptr)) > _g4_s0 ? (12u + sizeof(_g4_t_nptr)) : _g4_s0,
-    _g4_s2 = (14u + sizeof(_g4_t_v3)) > _g4_s1 ? (14u + sizeof(_g4_t_v3)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_nptr &nptr = *reinterpret_cast<_g4_t_nptr *>(_g4_sf + 12u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 14u);
+  alignas(4) char nptr[2];
+  char v3;
 
   v3 = 0;
   *(uint16_t *)nptr = *a1;

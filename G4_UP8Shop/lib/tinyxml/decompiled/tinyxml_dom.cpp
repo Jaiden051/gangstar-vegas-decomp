@@ -399,16 +399,8 @@ unsigned int * TiXmlBase::EncodeString(unsigned int **self, const TiXmlString::S
   uint8_t v7;
   int v8;
   int v9;
-  typedef char _g4_t_v10;
-  typedef char _g4_t_s[60];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (15u + sizeof(_g4_t_v10)) > _g4_s0 ? (15u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_s)) > _g4_s1 ? (16u + sizeof(_g4_t_s)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 15u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 16u);
+  char v10;
+  alignas(16) char s[60];
 
   v3 = 0;
   result = *self;

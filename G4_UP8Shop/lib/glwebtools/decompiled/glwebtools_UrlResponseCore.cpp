@@ -37,16 +37,8 @@ unsigned int glwebtools::UrlResponseCore::GetData(glwebtools::MutableData::Self 
 glwebtools::Self * glwebtools::UrlResponseCore::GetDataAsString(glwebtools::UrlResponseCore::Self *a1, int a2)
 {
   glwebtools::Self *Data;
-  typedef void *_g4_t_v4;
-  typedef size_t _g4_t_v5[4];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v4)) > _g4_s0 ? (8u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v5)) > _g4_s1 ? (12u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  alignas(8) void *v4;
+  size_t v5[4];
 
   if ( *((uint32_t *)a1 + 7) == 0 )
     return (glwebtools::Self *)-2147483643;

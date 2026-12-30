@@ -456,16 +456,8 @@ unsigned int gaia::UserProfile::GetProfileField(int a1, char **a2, Json::Value::
 {
   unsigned int v3;
   const Json::Value::Self *v5;
-  typedef int _g4_t_v6;
-  typedef uint8_t _g4_t_v7[28];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v7)) > _g4_s1 ? (16u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 16u);
+  int v6;
+  alignas(16) uint8_t v7[28];
 
   v3 = 0xFFFFFFE4;
   if ( *(uint8_t *)(a1 + 36) != 0 )
@@ -498,19 +490,8 @@ unsigned int gaia::UserProfile::GetProfileField(int a1, char **a2, Json::Value::
 int gaia::UserProfile::GetProfile(gaia::UserProfile::Self *self, Json::Value::Self *a2)
 {
   int v2;
-  typedef unsigned int _g4_t_v4;
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v5)) > _g4_s1 ? (12u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v6)) > _g4_s2 ? (28u + sizeof(_g4_t_v6)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  union { unsigned int v4; int v5; };
+  int v6[4];
 
   glwebtools::Mutex::Lock((glwebtools::Mutex::Self *)&gaia::UserProfile::s_mutexProfile);
   v2 = -28;
@@ -1062,19 +1043,9 @@ int gaia::UserProfile::ForceCloseAsyncCalls()
 // ----------------------------------------------------------------------------
 int gaia::UserProfile::Release()
 {
-  typedef int _g4_t_v1;
-  typedef int _g4_t_v2;
-  typedef int _g4_t_v3[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (6u + sizeof(_g4_t_v1)) > _g4_s0 ? (6u + sizeof(_g4_t_v1)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v2)) > _g4_s1 ? (8u + sizeof(_g4_t_v2)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v3)) > _g4_s2 ? (12u + sizeof(_g4_t_v3)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 6u);
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 8u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v1;
+  alignas(8) int v2;
+  int v3[4];
 
   glwebtools::Mutex::Lock((glwebtools::Mutex::Self *)&gaia::UserProfile::s_mutexProfile);
   if ( gaia::UserProfile::s_instance != 0 )

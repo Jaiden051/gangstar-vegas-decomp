@@ -294,19 +294,13 @@ LABEL_10:
 // ----------------------------------------------------------------------------
 Json::Reader::Self * Json::Reader::getLocationLineAndColumn(Json::Reader::Self *self, Json::Reader::Self *a2, char *a3)
 {
-  typedef uint8_t _g4_t_v4[5];
-  typedef int _g4_t_v5;
-  typedef char _g4_t_s[51];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (3u + sizeof(_g4_t_v4)) > _g4_s0 ? (3u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v5)) > _g4_s1 ? (8u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (13u + sizeof(_g4_t_s)) > _g4_s2 ? (13u + sizeof(_g4_t_s)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 3u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 13u);
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    struct { uint8_t _p[3]; uint8_t _m[5]; } _s0;
+  } _g4_u0;
+  uint8_t (&v4)[5] = _g4_u0._s0._m;
+  alignas(8) int v5;
+  char s[51];
 
   Json::Reader::getLocationLineAndColumn(a2, a3, (int *)&v4[1], &v5);
   sprintf(s, "Line %d, Column %d", *(uint32_t *)&v4[1], v5);
@@ -1117,31 +1111,11 @@ int Json::Reader::decodeUnicodeCodePoint(uint32_t *a1, int *a2, int *a3, int a4,
   void *v10;
   char v12;
   char v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef uint8_t _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v14)) > _g4_s0 ? (12u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v15)) > _g4_s1 ? (12u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v16)) > _g4_s2 ? (12u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v17)) > _g4_s3 ? (16u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v18)) > _g4_s4 ? (20u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v19)) > _g4_s5 ? (24u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v20)) > _g4_s6 ? (28u + sizeof(_g4_t_v20)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 16u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 20u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 24u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 28u);
+  union { int v14; int v15; uint8_t v16; };
+  alignas(16) int v17;
+  int v18;
+  alignas(8) int v19;
+  int v20[4];
 
   v5 = Json::Reader::decodeUnicodeEscapeSequence(a1, a2, a3, a4, a5);
   v6 = 0;
@@ -3985,16 +3959,8 @@ Json::Value::Self * Json::Value::asString(Json::Value::Self *self, int a2)
   char *v3;
   char *v5;
   char *v6;
-  typedef char _g4_t_v7;
-  typedef int _g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (13u + sizeof(_g4_t_v8)) > _g4_s1 ? (13u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 13u);
+  alignas(4) char v7;
+  int v8;
 
   v2 = *(uint8_t *)(a2 + 8);
   if ( v2 == 4 )

@@ -1924,28 +1924,13 @@ chatv2::Core::ArionExecutor::Self * chatv2::Core::ArionExecutor::Construct(chatv
   chatv2::Requests::ArionRequestFactory::Self *v12;
   chatv2::Responses::ArionResponseFactory::Self *v13;
   int v15;
-  typedef uint8_t *_g4_t_v16;
-  typedef uint8_t *_g4_t_v17;
-  typedef uint8_t *_g4_t_v18;
-  typedef uint8_t *_g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef uint32_t _g4_t_v21[12];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v16)) > _g4_s0 ? (12u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v17)) > _g4_s1 ? (12u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v18)) > _g4_s2 ? (12u + sizeof(_g4_t_v18)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v19)) > _g4_s3 ? (12u + sizeof(_g4_t_v19)) : _g4_s3,
-    _g4_s5 = (23u + sizeof(_g4_t_v20)) > _g4_s4 ? (23u + sizeof(_g4_t_v20)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v21)) > _g4_s5 ? (28u + sizeof(_g4_t_v21)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 12u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 12u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 23u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 28u);
+  union { uint8_t *v16; uint8_t *v17; uint8_t *v18; uint8_t *v19; };
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v20)[4] = _g4_u0._s0._m;
+  uint32_t v21[12];
 
   *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_20921C0);
   *((uint32_t *)self + 1) = 0;

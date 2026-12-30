@@ -157,19 +157,9 @@ glf::TaskDirector::Self * glitch::IDevice::Construct(glitch::IDevice::Self *a1, 
   glf::TaskDirector::Self *result;
   char *v28;
   int Instance;
-  typedef glitch::os::Timer::Self *_g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef glf::TaskDirector::Self *_g4_t_v32[8];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v30)) > _g4_s0 ? (0u + sizeof(_g4_t_v30)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v31)) > _g4_s1 ? (28u + sizeof(_g4_t_v31)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v32)) > _g4_s2 ? (44u + sizeof(_g4_t_v32)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 0u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 28u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 44u);
+  glitch::os::Timer::Self *v30;
+  int v31;
+  glf::TaskDirector::Self *v32[8];
 
   *((uint32_t *)a1 + 1) = 0;
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206EA48);

@@ -194,13 +194,7 @@ int gaia::GaiaRequest::GetResponse(gaia::GaiaRequest::Self *self, void **a2, int
 int gaia::GaiaRequest::GetResponse(int a1, int a2)
 {
   int v2;
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v4)) > _g4_s0 ? (8u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
+  union { alignas(8) int v4; uint8_t _g4_pad_v4[5]; };
 
   v2 = **(uint32_t **)(a1 + 64);
   if ( v2 == 2 )

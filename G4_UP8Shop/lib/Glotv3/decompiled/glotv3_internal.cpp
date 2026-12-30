@@ -361,16 +361,12 @@ int * sub_131EC40()
 // ----------------------------------------------------------------------------
 void sub_132001A()
 {
-  typedef int _g4_t_v0;
-  typedef uint8_t _g4_t_v1[20];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (3u + sizeof(_g4_t_v0)) > _g4_s0 ? (3u + sizeof(_g4_t_v0)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v1)) > _g4_s1 ? (8u + sizeof(_g4_t_v1)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v0 &v0 = *reinterpret_cast<_g4_t_v0 *>(_g4_sf + 3u);
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 8u);
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    struct { uint8_t _p[3]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v0)[4] = _g4_u0._s0._m;
+  alignas(8) uint8_t v1[20];
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v0) + 1, "could not convert calendar time to UTC time", (int)(uintptr_t)(&v0));
   sub_19042E0(v1, (char *)&v0 + 1);
@@ -403,16 +399,12 @@ void *sub_1320060()
 // ============================================================================
 void __noreturn sub_13200BD()
 {
-  typedef int _g4_t_v0;
-  typedef int (**_g4_t_v1)(int);
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (3u + sizeof(_g4_t_v0)) > _g4_s0 ? (3u + sizeof(_g4_t_v0)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v1)) > _g4_s1 ? (8u + sizeof(_g4_t_v1)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v0 &v0 = *reinterpret_cast<_g4_t_v0 *>(_g4_sf + 3u);
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 8u);
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    struct { uint8_t _p[3]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v0)[4] = _g4_u0._s0._m;
+  union { int (**v1)(int); alignas(8) uint8_t _g4_pad_v1[8]; };
 
   g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(&v0) + 1, "Day of month value is out of range 1..31", (int)(uintptr_t)(&v0));
   sub_19042A0(&v1, (char *)&v0 + 1);
@@ -431,16 +423,12 @@ void __noreturn sub_1320116(int *a1, char *a2)
 {
   int v2;
   int v3;
-  typedef int _g4_t_v4;
-  typedef uint32_t _g4_t_v5[12];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (7u + sizeof(_g4_t_v4)) > _g4_s0 ? (7u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v5)) > _g4_s1 ? (12u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 7u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v4)[4] = _g4_u0._s0._m;
+  uint32_t v5[12];
 
   v2 = *a1;
   v3 = a1[1];
@@ -462,16 +450,12 @@ void __noreturn sub_1320116(int *a1, char *a2)
 // ============================================================================
 void __noreturn sub_1320185()
 {
-  typedef int _g4_t_v0;
-  typedef int (**_g4_t_v1)(int);
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (3u + sizeof(_g4_t_v0)) > _g4_s0 ? (3u + sizeof(_g4_t_v0)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v1)) > _g4_s1 ? (8u + sizeof(_g4_t_v1)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v0 &v0 = *reinterpret_cast<_g4_t_v0 *>(_g4_sf + 3u);
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 8u);
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    struct { uint8_t _p[3]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v0)[4] = _g4_u0._s0._m;
+  union { int (**v1)(int); alignas(8) uint8_t _g4_pad_v1[8]; };
 
   g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(&v0) + 1, "Year is out of valid range: 1400..10000", (int)(uintptr_t)(&v0));
   sub_19042A0(&v1, (char *)&v0 + 1);
@@ -488,16 +472,12 @@ void __noreturn sub_1320185()
 // ============================================================================
 void __noreturn sub_13201DE()
 {
-  typedef int _g4_t_v0;
-  typedef int (**_g4_t_v1)(int);
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (3u + sizeof(_g4_t_v0)) > _g4_s0 ? (3u + sizeof(_g4_t_v0)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v1)) > _g4_s1 ? (8u + sizeof(_g4_t_v1)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v0 &v0 = *reinterpret_cast<_g4_t_v0 *>(_g4_sf + 3u);
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 8u);
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    struct { uint8_t _p[3]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v0)[4] = _g4_u0._s0._m;
+  union { int (**v1)(int); alignas(8) uint8_t _g4_pad_v1[8]; };
 
   g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(&v0) + 1, "Month number is out of range 1..12", (int)(uintptr_t)(&v0));
   sub_19042A0(&v1, (char *)&v0 + 1);
@@ -2572,16 +2552,12 @@ int *sub_132CD90()
 // ============================================================================
 void __noreturn sub_132D766()
 {
-  typedef int _g4_t_v0;
-  typedef int (**_g4_t_v1)(int);
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (3u + sizeof(_g4_t_v0)) > _g4_s0 ? (3u + sizeof(_g4_t_v0)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v1)) > _g4_s1 ? (8u + sizeof(_g4_t_v1)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v0 &v0 = *reinterpret_cast<_g4_t_v0 *>(_g4_sf + 3u);
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 8u);
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    struct { uint8_t _p[3]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v0)[4] = _g4_u0._s0._m;
+  union { int (**v1)(int); alignas(8) uint8_t _g4_pad_v1[8]; };
 
   g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(&v0) + 1, "Day of month is not valid for year", (int)(uintptr_t)(&v0));
   sub_19042A0(&v1, (char *)&v0 + 1);
@@ -2597,40 +2573,25 @@ void __noreturn sub_132D766()
 // ============================================================================
 void __noreturn sub_132D7C0()
 {
-  typedef int _g4_t_v0;
-  typedef uint8_t _g4_t_v1[4];
-  typedef uint8_t _g4_t_v2[4];
-  typedef void (**_g4_t_v3)(boost::exception_detail::error_info_injector<std::runtime_error> *__hidden);
-  typedef uint8_t _g4_t_v4[4];
-  typedef void (**_g4_t_v5)(boost::exception_detail::error_info_injector<std::runtime_error> *__hidden);
-  typedef int _g4_t_v6;
-  typedef const char *_g4_t_v7;
-  typedef const char *_g4_t_v8;
-  typedef int _g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (7u + sizeof(_g4_t_v0)) > _g4_s0 ? (7u + sizeof(_g4_t_v0)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v1)) > _g4_s1 ? (12u + sizeof(_g4_t_v1)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v2)) > _g4_s2 ? (16u + sizeof(_g4_t_v2)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v3)) > _g4_s3 ? (20u + sizeof(_g4_t_v3)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v4)) > _g4_s4 ? (24u + sizeof(_g4_t_v4)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v5)) > _g4_s5 ? (28u + sizeof(_g4_t_v5)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v6)) > _g4_s6 ? (32u + sizeof(_g4_t_v6)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_v7)) > _g4_s7 ? (36u + sizeof(_g4_t_v7)) : _g4_s7,
-    _g4_s9 = (40u + sizeof(_g4_t_v8)) > _g4_s8 ? (40u + sizeof(_g4_t_v8)) : _g4_s8,
-    _g4_s10 = (44u + sizeof(_g4_t_v9)) > _g4_s9 ? (44u + sizeof(_g4_t_v9)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_v0 &v0 = *reinterpret_cast<_g4_t_v0 *>(_g4_sf + 7u);
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 12u);
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 16u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 20u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 24u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 28u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 32u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 36u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 40u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 44u);
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v0)[4] = _g4_u0._s0._m;
+  union {
+    alignas(4) uint8_t _g4_raw[8];
+    uint8_t _m0[4];
+    struct { uint8_t _p[4]; uint8_t _m[4]; } _s1;
+  } _g4_u1;
+  uint8_t (&v1)[4] = _g4_u1._m0;
+  uint8_t (&v2)[4] = _g4_u1._s1._m;
+  void (**v3)(boost::exception_detail::error_info_injector<std::runtime_error> *__hidden);
+  alignas(8) uint8_t v4[4];
+  void (**v5)(boost::exception_detail::error_info_injector<std::runtime_error> *__hidden);
+  int v6;
+  const char *v7;
+  const char *v8;
+  int v9;
 
   g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(&v0) + 1, "sha1 too many bytes", (int)(uintptr_t)(&v0));
   sub_19042E0(v1, (char *)&v0 + 1);
@@ -2653,16 +2614,12 @@ void __noreturn sub_132D7C0()
 // ============================================================================
 void __noreturn sub_132D85D()
 {
-  typedef int _g4_t_v0;
-  typedef int (**_g4_t_v1)(int);
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (3u + sizeof(_g4_t_v0)) > _g4_s0 ? (3u + sizeof(_g4_t_v0)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v1)) > _g4_s1 ? (8u + sizeof(_g4_t_v1)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v0 &v0 = *reinterpret_cast<_g4_t_v0 *>(_g4_sf + 3u);
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 8u);
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    struct { uint8_t _p[3]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v0)[4] = _g4_u0._s0._m;
+  union { int (**v1)(int); alignas(8) uint8_t _g4_pad_v1[8]; };
 
   g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(&v0) + 1, "Day of month value is out of range 1..31", (int)(uintptr_t)(&v0));
   sub_19042A0(&v1, (char *)&v0 + 1);
@@ -2679,16 +2636,12 @@ void __noreturn sub_132D85D()
 // ============================================================================
 void __noreturn sub_132D8B6()
 {
-  typedef int _g4_t_v0;
-  typedef int (**_g4_t_v1)(int);
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (3u + sizeof(_g4_t_v0)) > _g4_s0 ? (3u + sizeof(_g4_t_v0)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v1)) > _g4_s1 ? (8u + sizeof(_g4_t_v1)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v0 &v0 = *reinterpret_cast<_g4_t_v0 *>(_g4_sf + 3u);
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 8u);
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    struct { uint8_t _p[3]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v0)[4] = _g4_u0._s0._m;
+  union { int (**v1)(int); alignas(8) uint8_t _g4_pad_v1[8]; };
 
   g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(&v0) + 1, "Year is out of valid range: 1400..10000", (int)(uintptr_t)(&v0));
   sub_19042A0(&v1, (char *)&v0 + 1);
@@ -2705,16 +2658,12 @@ void __noreturn sub_132D8B6()
 // ============================================================================
 void __noreturn sub_132D90F()
 {
-  typedef int _g4_t_v0;
-  typedef int (**_g4_t_v1)(int);
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (3u + sizeof(_g4_t_v0)) > _g4_s0 ? (3u + sizeof(_g4_t_v0)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v1)) > _g4_s1 ? (8u + sizeof(_g4_t_v1)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v0 &v0 = *reinterpret_cast<_g4_t_v0 *>(_g4_sf + 3u);
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 8u);
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    struct { uint8_t _p[3]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v0)[4] = _g4_u0._s0._m;
+  union { int (**v1)(int); alignas(8) uint8_t _g4_pad_v1[8]; };
 
   g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(&v0) + 1, "Month number is out of range 1..12", (int)(uintptr_t)(&v0));
   sub_19042A0(&v1, (char *)&v0 + 1);
@@ -3138,16 +3087,12 @@ void __noreturn sub_13398E8(int *a1, char *a2)
 {
   int v2;
   int v3;
-  typedef int _g4_t_v4;
-  typedef uint32_t _g4_t_v5[12];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (7u + sizeof(_g4_t_v4)) > _g4_s0 ? (7u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v5)) > _g4_s1 ? (12u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 7u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v4)[4] = _g4_u0._s0._m;
+  uint32_t v5[12];
 
   v2 = *a1;
   v3 = a1[1];
@@ -5101,16 +5046,12 @@ int *sub_1345200()
   int v6;
   int *result;
   int v8;
-  typedef int _g4_t_v9;
-  typedef uint32_t _g4_t_v10[12];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (7u + sizeof(_g4_t_v9)) > _g4_s0 ? (7u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v10)) > _g4_s1 ? (12u + sizeof(_g4_t_v10)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 7u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v9)[4] = _g4_u0._s0._m;
+  uint32_t v10[12];
 
   sub_1900D70(&unk_2118354);
   __cxa_atexit((void (*)(void *))sub_19014D0, &unk_2118354, &unk_20D1280);
@@ -5807,16 +5748,12 @@ int sub_134C470(int a1)
 // ============================================================================
 void __noreturn sub_134C4CC()
 {
-  typedef int _g4_t_v0;
-  typedef uint8_t _g4_t_v1[20];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (3u + sizeof(_g4_t_v0)) > _g4_s0 ? (3u + sizeof(_g4_t_v0)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v1)) > _g4_s1 ? (8u + sizeof(_g4_t_v1)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v0 &v0 = *reinterpret_cast<_g4_t_v0 *>(_g4_sf + 3u);
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 8u);
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    struct { uint8_t _p[3]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v0)[4] = _g4_u0._s0._m;
+  alignas(8) uint8_t v1[20];
 
   g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(&v0) + 1, "could not convert calendar time to UTC time", (int)(uintptr_t)(&v0));
   sub_19042E0(v1, (char *)&v0 + 1);
@@ -5848,16 +5785,12 @@ void *sub_134C510()
 // ============================================================================
 void __noreturn sub_134C56D()
 {
-  typedef int _g4_t_v0;
-  typedef int (**_g4_t_v1)(int);
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (3u + sizeof(_g4_t_v0)) > _g4_s0 ? (3u + sizeof(_g4_t_v0)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v1)) > _g4_s1 ? (8u + sizeof(_g4_t_v1)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v0 &v0 = *reinterpret_cast<_g4_t_v0 *>(_g4_sf + 3u);
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 8u);
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    struct { uint8_t _p[3]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v0)[4] = _g4_u0._s0._m;
+  union { int (**v1)(int); alignas(8) uint8_t _g4_pad_v1[8]; };
 
   g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(&v0) + 1, "Day of month value is out of range 1..31", (int)(uintptr_t)(&v0));
   sub_19042A0(&v1, (char *)&v0 + 1);
@@ -5874,16 +5807,12 @@ void __noreturn sub_134C56D()
 // ============================================================================
 void __noreturn sub_134C5C6()
 {
-  typedef int _g4_t_v0;
-  typedef int (**_g4_t_v1)(int);
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (3u + sizeof(_g4_t_v0)) > _g4_s0 ? (3u + sizeof(_g4_t_v0)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v1)) > _g4_s1 ? (8u + sizeof(_g4_t_v1)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v0 &v0 = *reinterpret_cast<_g4_t_v0 *>(_g4_sf + 3u);
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 8u);
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    struct { uint8_t _p[3]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v0)[4] = _g4_u0._s0._m;
+  union { int (**v1)(int); alignas(8) uint8_t _g4_pad_v1[8]; };
 
   g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(&v0) + 1, "Year is out of valid range: 1400..10000", (int)(uintptr_t)(&v0));
   sub_19042A0(&v1, (char *)&v0 + 1);
@@ -5900,16 +5829,12 @@ void __noreturn sub_134C5C6()
 // ============================================================================
 void __noreturn sub_134C61F()
 {
-  typedef int _g4_t_v0;
-  typedef int (**_g4_t_v1)(int);
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (3u + sizeof(_g4_t_v0)) > _g4_s0 ? (3u + sizeof(_g4_t_v0)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v1)) > _g4_s1 ? (8u + sizeof(_g4_t_v1)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v0 &v0 = *reinterpret_cast<_g4_t_v0 *>(_g4_sf + 3u);
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 8u);
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    struct { uint8_t _p[3]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v0)[4] = _g4_u0._s0._m;
+  union { int (**v1)(int); alignas(8) uint8_t _g4_pad_v1[8]; };
 
   g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(&v0) + 1, "Month number is out of range 1..12", (int)(uintptr_t)(&v0));
   sub_19042A0(&v1, (char *)&v0 + 1);
@@ -6335,16 +6260,12 @@ void __noreturn sub_134D010(int *a1, char *a2)
 {
   int v2;
   int v3;
-  typedef int _g4_t_v4;
-  typedef uint32_t _g4_t_v5[12];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (7u + sizeof(_g4_t_v4)) > _g4_s0 ? (7u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v5)) > _g4_s1 ? (12u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 7u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v4)[4] = _g4_u0._s0._m;
+  uint32_t v5[12];
 
   v2 = *a1;
   v3 = a1[1];
@@ -8857,16 +8778,12 @@ void __noreturn sub_1361D1D(int *a1, char *a2)
 {
   int v2;
   int v3;
-  typedef int _g4_t_v4;
-  typedef uint32_t _g4_t_v5[12];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (7u + sizeof(_g4_t_v4)) > _g4_s0 ? (7u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v5)) > _g4_s1 ? (12u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 7u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v4)[4] = _g4_u0._s0._m;
+  uint32_t v5[12];
 
   v2 = *a1;
   v3 = a1[1];
@@ -8890,16 +8807,12 @@ void __noreturn sub_1361D8C(int *a1)
 {
   int v1;
   int v2;
-  typedef int _g4_t_v3;
-  typedef uint32_t _g4_t_v4[12];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (7u + sizeof(_g4_t_v3)) > _g4_s0 ? (7u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v4)) > _g4_s1 ? (12u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 7u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v3)[4] = _g4_u0._s0._m;
+  uint32_t v4[12];
 
   v1 = *a1;
   v2 = a1[1];
@@ -9284,16 +9197,12 @@ void sub_1367240(int a1)
 // ============================================================================
 void __noreturn sub_13672A7()
 {
-  typedef int _g4_t_v0;
-  typedef uint8_t _g4_t_v1[20];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (3u + sizeof(_g4_t_v0)) > _g4_s0 ? (3u + sizeof(_g4_t_v0)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v1)) > _g4_s1 ? (8u + sizeof(_g4_t_v1)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v0 &v0 = *reinterpret_cast<_g4_t_v0 *>(_g4_sf + 3u);
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 8u);
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    struct { uint8_t _p[3]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v0)[4] = _g4_u0._s0._m;
+  alignas(8) uint8_t v1[20];
 
   g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(&v0) + 1, "could not convert calendar time to UTC time", (int)(uintptr_t)(&v0));
   sub_19042E0(v1, (char *)&v0 + 1);
@@ -9308,16 +9217,12 @@ void __noreturn sub_13672A7()
 // ============================================================================
 void __noreturn sub_13672EC()
 {
-  typedef int _g4_t_v0;
-  typedef int (**_g4_t_v1)(int);
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (3u + sizeof(_g4_t_v0)) > _g4_s0 ? (3u + sizeof(_g4_t_v0)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v1)) > _g4_s1 ? (8u + sizeof(_g4_t_v1)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v0 &v0 = *reinterpret_cast<_g4_t_v0 *>(_g4_sf + 3u);
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 8u);
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    struct { uint8_t _p[3]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v0)[4] = _g4_u0._s0._m;
+  union { int (**v1)(int); alignas(8) uint8_t _g4_pad_v1[8]; };
 
   g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(&v0) + 1, "Day of month is not valid for year", (int)(uintptr_t)(&v0));
   sub_19042A0(&v1, (char *)&v0 + 1);
@@ -9378,16 +9283,12 @@ void *sub_1367380()
 // ============================================================================
 void __noreturn sub_13673DD()
 {
-  typedef int _g4_t_v0;
-  typedef int (**_g4_t_v1)(int);
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (3u + sizeof(_g4_t_v0)) > _g4_s0 ? (3u + sizeof(_g4_t_v0)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v1)) > _g4_s1 ? (8u + sizeof(_g4_t_v1)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v0 &v0 = *reinterpret_cast<_g4_t_v0 *>(_g4_sf + 3u);
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 8u);
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    struct { uint8_t _p[3]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v0)[4] = _g4_u0._s0._m;
+  union { int (**v1)(int); alignas(8) uint8_t _g4_pad_v1[8]; };
 
   g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(&v0) + 1, "Day of month value is out of range 1..31", (int)(uintptr_t)(&v0));
   sub_19042A0(&v1, (char *)&v0 + 1);
@@ -9406,16 +9307,12 @@ void __noreturn sub_1367436(int *a1, char *a2)
 {
   int v2;
   int v3;
-  typedef int _g4_t_v4;
-  typedef uint32_t _g4_t_v5[12];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (7u + sizeof(_g4_t_v4)) > _g4_s0 ? (7u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v5)) > _g4_s1 ? (12u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 7u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v4)[4] = _g4_u0._s0._m;
+  uint32_t v5[12];
 
   v2 = *a1;
   v3 = a1[1];
@@ -9439,16 +9336,12 @@ void __noreturn sub_13674B0(int *a1)
 {
   int v1;
   int v2;
-  typedef int _g4_t_v3;
-  typedef uint32_t _g4_t_v4[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (7u + sizeof(_g4_t_v3)) > _g4_s0 ? (7u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v4)) > _g4_s1 ? (12u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 7u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v3)[4] = _g4_u0._s0._m;
+  uint32_t v4[8];
 
   v1 = *a1;
   v2 = a1[1];
@@ -9470,16 +9363,12 @@ void __noreturn sub_13674B0(int *a1)
 // ============================================================================
 void __noreturn sub_1367531()
 {
-  typedef int _g4_t_v0;
-  typedef int (**_g4_t_v1)(int);
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (3u + sizeof(_g4_t_v0)) > _g4_s0 ? (3u + sizeof(_g4_t_v0)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v1)) > _g4_s1 ? (8u + sizeof(_g4_t_v1)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v0 &v0 = *reinterpret_cast<_g4_t_v0 *>(_g4_sf + 3u);
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 8u);
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    struct { uint8_t _p[3]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v0)[4] = _g4_u0._s0._m;
+  union { int (**v1)(int); alignas(8) uint8_t _g4_pad_v1[8]; };
 
   g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(&v0) + 1, "Year is out of valid range: 1400..10000", (int)(uintptr_t)(&v0));
   sub_19042A0(&v1, (char *)&v0 + 1);
@@ -9496,16 +9385,12 @@ void __noreturn sub_1367531()
 // ============================================================================
 void __noreturn sub_136758A()
 {
-  typedef int _g4_t_v0;
-  typedef int (**_g4_t_v1)(int);
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (3u + sizeof(_g4_t_v0)) > _g4_s0 ? (3u + sizeof(_g4_t_v0)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v1)) > _g4_s1 ? (8u + sizeof(_g4_t_v1)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v0 &v0 = *reinterpret_cast<_g4_t_v0 *>(_g4_sf + 3u);
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 8u);
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    struct { uint8_t _p[3]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v0)[4] = _g4_u0._s0._m;
+  union { int (**v1)(int); alignas(8) uint8_t _g4_pad_v1[8]; };
 
   g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(&v0) + 1, "Month number is out of range 1..12", (int)(uintptr_t)(&v0));
   sub_19042A0(&v1, (char *)&v0 + 1);
@@ -12042,16 +11927,12 @@ int *sub_1375B20()
   int v6;
   int v7;
   int v8;
-  typedef int _g4_t_v9;
-  typedef uint32_t _g4_t_v10[12];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (7u + sizeof(_g4_t_v9)) > _g4_s0 ? (7u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v10)) > _g4_s1 ? (12u + sizeof(_g4_t_v10)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 7u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v9)[4] = _g4_u0._s0._m;
+  uint32_t v10[12];
 
   sub_1900D70(&unk_2118720);
   __cxa_atexit((void (*)(void *))sub_19014D0, &unk_2118720, &unk_20D1280);
@@ -12943,16 +12824,12 @@ void __noreturn sub_137C23C(int *a1, char *a2)
 {
   int v2;
   int v3;
-  typedef int _g4_t_v4;
-  typedef uint32_t _g4_t_v5[12];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (7u + sizeof(_g4_t_v4)) > _g4_s0 ? (7u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v5)) > _g4_s1 ? (12u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 7u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v4)[4] = _g4_u0._s0._m;
+  uint32_t v5[12];
 
   v2 = *a1;
   v3 = a1[1];

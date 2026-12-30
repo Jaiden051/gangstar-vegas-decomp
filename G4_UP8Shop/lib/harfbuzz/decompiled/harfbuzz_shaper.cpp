@@ -22187,19 +22187,14 @@ int OT::Context::dispatch_OT_hb_apply_context_t_d0f2c3(uint8_t *a1, uint32_t *a2
   int16_t v24;
   uint16_t v25;
   uint8_t *v26;
-  typedef unsigned int _g4_t_v27;
-  typedef void *_g4_t_v28;
-  typedef void *_g4_t_v29;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v27)) > _g4_s0 ? (8u + sizeof(_g4_t_v27)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v28)) > _g4_s1 ? (24u + sizeof(_g4_t_v28)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v29)) > _g4_s2 ? (28u + sizeof(_g4_t_v29)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 8u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 24u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 28u);
+  unsigned int v27;
+  union {
+    alignas(8) uint8_t _g4_raw[8];
+    void *_m0;
+    struct { uint8_t _p[4]; void *_m; } _s1;
+  } _g4_u0;
+  void *&v28 = _g4_u0._m0;
+  void *&v29 = _g4_u0._s1._m;
 
   v2 = a1[1] + (*a1 << 8);
   switch ( v2 )

@@ -7382,16 +7382,8 @@ int Curl_timeleft(uint32_t *a1, uint32_t *a2, char a3)
   int v4;
   int v5;
   int result;
-  typedef int _g4_t_v7;
-  typedef uint8_t _g4_t_v8[20];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v7)) > _g4_s0 ? (8u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v8)) > _g4_s1 ? (24u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 24u);
+  int v7;
+  alignas(8) uint8_t v8[20];
 
   v3 = a2;
   v4 = a1[106];
@@ -8669,25 +8661,11 @@ uint8_t * curl_easy_unescape(int a1, char *s, int a3, uint32_t *a4)
   int v13;
   uint8_t v14;
   char v15;
-  typedef uint8_t *_g4_t_v17;
-  typedef uint8_t _g4_t_v18;
-  typedef uint8_t _g4_t_v19;
-  typedef char _g4_t_nptr[3];
-  typedef char *_g4_t_endptr;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v17)) > _g4_s0 ? (4u + sizeof(_g4_t_v17)) : _g4_s0,
-    _g4_s2 = (14u + sizeof(_g4_t_v18)) > _g4_s1 ? (14u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (15u + sizeof(_g4_t_v19)) > _g4_s2 ? (15u + sizeof(_g4_t_v19)) : _g4_s2,
-    _g4_s4 = (25u + sizeof(_g4_t_nptr)) > _g4_s3 ? (25u + sizeof(_g4_t_nptr)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_endptr)) > _g4_s4 ? (28u + sizeof(_g4_t_endptr)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 4u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 14u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 15u);
-  _g4_t_nptr &nptr = *reinterpret_cast<_g4_t_nptr *>(_g4_sf + 25u);
-  _g4_t_endptr &endptr = *reinterpret_cast<_g4_t_endptr *>(_g4_sf + 28u);
+  uint8_t *v17;
+  uint8_t v18;
+  uint8_t v19;
+  char nptr[3];
+  char *endptr;
 
   v4 = s;
   v5 = a3 + 1;
@@ -14425,40 +14403,26 @@ int Curl_socket_ready(int a1, int a2, unsigned int a3, unsigned int a4, int a5)
   int v10;
   int v11;
   int v12;
-  typedef int _g4_t_nfds;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef fd_set _g4_t_readfds;
-  typedef fd_set _g4_t_writefds;
-  typedef fd_set _g4_t_exceptfds;
-  enum : size_t {
-    _g4_s0 = 528u,
-    _g4_s1 = (8u + sizeof(_g4_t_nfds)) > _g4_s0 ? (8u + sizeof(_g4_t_nfds)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v15)) > _g4_s1 ? (16u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v16)) > _g4_s2 ? (20u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v17)) > _g4_s3 ? (24u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v18)) > _g4_s4 ? (28u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v19)) > _g4_s5 ? (40u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_v20)) > _g4_s6 ? (44u + sizeof(_g4_t_v20)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_readfds)) > _g4_s7 ? (48u + sizeof(_g4_t_readfds)) : _g4_s7,
-    _g4_s9 = (176u + sizeof(_g4_t_writefds)) > _g4_s8 ? (176u + sizeof(_g4_t_writefds)) : _g4_s8,
-    _g4_s10 = (304u + sizeof(_g4_t_exceptfds)) > _g4_s9 ? (304u + sizeof(_g4_t_exceptfds)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_nfds &nfds = *reinterpret_cast<_g4_t_nfds *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 16u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 20u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 24u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 28u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 40u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 44u);
-  _g4_t_readfds &readfds = *reinterpret_cast<_g4_t_readfds *>(_g4_sf + 48u);
-  _g4_t_writefds &writefds = *reinterpret_cast<_g4_t_writefds *>(_g4_sf + 176u);
-  _g4_t_exceptfds &exceptfds = *reinterpret_cast<_g4_t_exceptfds *>(_g4_sf + 304u);
+  int nfds;
+  int v15;
+  int v16;
+  union {
+    alignas(8) uint8_t _g4_raw[8];
+    int _m0;
+    struct { uint8_t _p[4]; int _m; } _s1;
+  } _g4_u0;
+  int &v17 = _g4_u0._m0;
+  int &v18 = _g4_u0._s1._m;
+  union {
+    alignas(8) uint8_t _g4_raw[8];
+    int _m0;
+    struct { uint8_t _p[4]; int _m; } _s1;
+  } _g4_u1;
+  int &v19 = _g4_u1._m0;
+  int &v20 = _g4_u1._s1._m;
+  alignas(16) fd_set readfds;
+  alignas(16) fd_set writefds;
+  alignas(16) fd_set exceptfds;
 
   v15 = 0;
   v16 = 0;

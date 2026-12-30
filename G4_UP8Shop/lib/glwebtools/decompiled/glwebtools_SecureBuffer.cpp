@@ -111,22 +111,9 @@ int glwebtools::SecureBuffer::Set(unsigned int (*self)[2], uint8_t *a2, unsigned
   void *v3;
   int result;
   void *v5;
-  typedef g4_cxa_guard_t *_g4_t_v6;
-  typedef g4_cxa_guard_t *_g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef uint32_t _g4_t_v9[4];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v7)) > _g4_s1 ? (0u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (40u + sizeof(_g4_t_v8)) > _g4_s2 ? (40u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v9)) > _g4_s3 ? (44u + sizeof(_g4_t_v9)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 40u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 44u);
+  union { g4_cxa_guard_t *v6; g4_cxa_guard_t *v7; };
+  alignas(8) int v8;
+  uint32_t v9[4];
 
   if ( byte_2119798 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_2119798) != 0 )
   {
