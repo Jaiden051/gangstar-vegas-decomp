@@ -30,6 +30,8 @@ Portability below).
 - **No proprietary assets in git.** No APKs, OBBs, `.so`/`.dex` from the game, extracted
   `.bin` data blobs, textures, audio or SWFs. `.gitignore` already blocks most of them,
   so check `git status` before committing.
+  The one exception is the v1.8.2f shaders in `G4_UP8Shop/sources/Shaders/1.8.2f/`, which are
+  committed on purpose. Don't remove them, and don't add other versions.
 - **No debug probes in commits.** Temporary `__android_log_print(... "G4_...")` lines are
   fine while debugging on device, but stage only your real fixes (`git add <file>` or
   `git add -p`), never `git add -A`.
