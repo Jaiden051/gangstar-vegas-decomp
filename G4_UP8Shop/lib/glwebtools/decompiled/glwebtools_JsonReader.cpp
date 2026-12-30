@@ -160,7 +160,7 @@ glwebtools::JsonReader::Self * glwebtools::JsonReader::Construct(glwebtools::Jso
 // Function: glwebtools::JsonReader::parse  (binary VA: 0x13dfc40)
 // Original: glwebtools::JsonReader::parse
 // ----------------------------------------------------------------------------
-unsigned int glwebtools::JsonReader::parse(glwebtools::Json::Value::Self *a1, int a2)
+unsigned int glwebtools::JsonReader::parse(glwebtools::Json::Value::Self *a1, const void *a2)
 {
   void *v2;
   void *v3;
@@ -218,7 +218,7 @@ unsigned int glwebtools::JsonReader::parse(glwebtools::Json::Value::Self *a1, in
   int &v41 = _g4_u0._s11._m;
 
   glwebtools::Json::Reader::Construct((glwebtools::Json::Reader::Self *)v30);
-  v28 = (uint8_t)glwebtools::Json::Reader::parse((glwebtools::Json::Reader::Self *)v30, (const char **)(uintptr_t)a2, a1, 1) == 0
+  v28 = (uint8_t)glwebtools::Json::Reader::parse((glwebtools::Json::Reader::Self *)v30, (const char **)a2, a1, 1) == 0
       ? 0x80000002
       : 0;
   v2 = (void *)(v41 - 12);

@@ -196,7 +196,8 @@ namespace glwebtools {
     int opShl(int a1, glwebtools::Json::Value::Self *a2);
   } // namespace Json
   namespace JsonReader {
-    unsigned int parse(glwebtools::Json::Value::Self *a1, int a2);
+    unsigned int parse(glwebtools::Json::Value::Self *a1, const void *a2);
+    template <typename A2, typename std::enable_if<!(g4_can_pass<A2, const void *>::value), int>::type = 0> inline unsigned int parse(glwebtools::Json::Value::Self *a1, A2 a2) { return glwebtools::JsonReader::parse(a1, g4_arg_cast<const void *>(a2)); }
     unsigned int Construct(glwebtools::Json::Value::Self *a1, int a2);
     int read(glwebtools::Json::Value::Self *a1, int a2);
     glwebtools::JsonReader::Self * Construct(glwebtools::JsonReader::Self *self, const glwebtools::Json::Value::Self *a2);

@@ -20,10 +20,6 @@ void      g4r_1429730(uint32_t *g4p_this, void **g4p_a2);
 
 namespace {
 
-inline int g4_ptr32(const void *p) {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
-
 inline void g4_destroy_cow_string_slot(uint32_t *slot) {
     uint32_t raw = *slot;
     if (reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(raw - 12u)) != dword_213B808 &&
@@ -64,7 +60,7 @@ ClientSNSInterface::~ClientSNSInterface() {
 }
 
 int ClientSNSInterface::postPhotoToWallWithoutDialog(int32_t sns, const g4_mw_abi::CowStringSlot &a, const g4_mw_abi::CowStringSlot &b) {
-    return ClientSNSInterface::postPhotoToWallWithoutDialog(g4_ptr32(this), static_cast<int>(sns), &a, &b);
+    return ClientSNSInterface::postPhotoToWallWithoutDialog(this, static_cast<int>(sns), &a, &b);
 }
 
 // 4. sociallib::SNSWrapperBase
@@ -455,7 +451,7 @@ g4_mw_abi::CowStringAbi FacebookSNSWrapper::GetAccessToken() {
 }
 g4_mw_abi::CowStringAbi FacebookSNSWrapper::GetSecret() {
     g4_mw_abi::CowStringAbi out;
-    (void)FacebookSNSWrapper::GetSecret(reinterpret_cast<FacebookSNSWrapper::Self *>(&out), g4_ptr32(this));
+    (void)FacebookSNSWrapper::GetSecret(reinterpret_cast<FacebookSNSWrapper::Self *>(&out), this);
     return out;
 }
 void FacebookSNSWrapper::resetAchievement(SNSRequestState::Self &req) {
@@ -465,7 +461,7 @@ void FacebookSNSWrapper::SetLocale(g4_mw_abi::CowStringAbi locale) {
     (void)FacebookSNSWrapper::SetLocale(this, &locale);
 }
 void FacebookSNSWrapper::SetApiVersion(int32_t ver) {
-    (void)FacebookSNSWrapper::SetApiVersion(g4_ptr32(this), static_cast<int>(ver));
+    (void)FacebookSNSWrapper::SetApiVersion(this, static_cast<int>(ver));
 }
 // 7. sociallib::GameAPISNSWrapper
 GameAPISNSWrapper::~GameAPISNSWrapper() = default;
@@ -649,7 +645,7 @@ g4_mw_abi::CowStringAbi GameCenterSNSWrapper::GetAccessToken() {
 }
 g4_mw_abi::CowStringAbi GameCenterSNSWrapper::GetSecret() {
     g4_mw_abi::CowStringAbi out;
-    (void)GameCenterSNSWrapper::GetSecret(reinterpret_cast<GameCenterSNSWrapper::Self *>(&out), g4_ptr32(this));
+    (void)GameCenterSNSWrapper::GetSecret(reinterpret_cast<GameCenterSNSWrapper::Self *>(&out), this);
     return out;
 }
 void GameCenterSNSWrapper::showAchievements(SNSRequestState::Self &req) {

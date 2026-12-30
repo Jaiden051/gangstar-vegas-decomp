@@ -4095,13 +4095,14 @@ int sociallib::ClientSNSInterface::postMessageToFriendsWall(int a1, int a2, int 
 // Function: sociallib::ClientSNSInterface::postPhotoToWallWithoutDialog  (binary VA: 0x140f8c0)
 // Original: sociallib::ClientSNSInterface::postPhotoToWallWithoutDialog
 // ----------------------------------------------------------------------------
-int sociallib::ClientSNSInterface::postPhotoToWallWithoutDialog(int a1, int a2, const void *a3, const void *a4)
+int sociallib::ClientSNSInterface::postPhotoToWallWithoutDialog(void *a1_raw, int a2, const void *a3, const void *a4)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int result;
   sociallib::SNSRequestState::Self *v5;
   int v6;
 
-  result = sociallib::ClientSNSInterface::checkIfRequestCanBeMade(a1, a2, 25);
+  result = sociallib::ClientSNSInterface::checkIfRequestCanBeMade((int)(uintptr_t)(a1), a2, 25);
   if ( (uint8_t)result != 0 )
   {
     v5 = (sociallib::SNSRequestState::Self *)opNew(0xD4u);

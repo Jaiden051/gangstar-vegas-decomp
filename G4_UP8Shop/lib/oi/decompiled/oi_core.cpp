@@ -552,8 +552,9 @@ int oi::ItemPriceArray::write(oi::ItemPriceArray::Self *self, glwebtools::JsonWr
 // Function: oi::ItemPriceArray::read  (binary VA: 0x153c1f0)
 // Original: oi::ItemPriceArray::read
 // ----------------------------------------------------------------------------
-glwebtools::Self * oi::ItemPriceArray::read(int a1, int a2)
+glwebtools::Self * oi::ItemPriceArray::read(void *a1_raw, const void *a2)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   glwebtools::Self *v2;
   glwebtools::Self *v3;
   int v4;
@@ -590,7 +591,7 @@ glwebtools::Self * oi::ItemPriceArray::read(int a1, int a2)
   glwebtools::JsonReader::Construct((glwebtools::JsonReader::Self *)v9);
   v5 = (glwebtools::Self *)glwebtools::JsonReader::parse((glwebtools::Json::Value::Self *)v9, a2);
   if ( glwebtools::IsOperationSuccess(v5) )
-    v5 = (glwebtools::Self *)(**(int (***)(int, uint8_t *))a1)(a1, v9);
+    v5 = (glwebtools::Self *)(**(int (***)(void *, uint8_t *))a1)(a1, v9);
   glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v9);
   return v5;
 }
@@ -1242,7 +1243,7 @@ int oi::ItemPriceArray::read(long double a1, oi::ItemPriceArray::Self *self, con
 // Function: oi::PromotionOI::read  (binary VA: 0x153dad0)
 // Original: oi::PromotionOI::read
 // ----------------------------------------------------------------------------
-int oi::PromotionOI::read(int (***a1)(uint32_t, uint8_t *), int a2)
+int oi::PromotionOI::read(int (***a1)(uint32_t, uint8_t *), const void *a2)
 {
   int v2;
   uint8_t v4[16];
@@ -1600,7 +1601,7 @@ int oi::StoreOfflineItemArray::opIndex(oi::StoreOfflineItemArray::Self *self, un
 // Function: oi::StoreOfflineItemArray::read  (binary VA: 0x153e2c0)
 // Original: oi::StoreOfflineItemArray::read
 // ----------------------------------------------------------------------------
-glwebtools::Self * oi::StoreOfflineItemArray::read(int (***a1)(uint32_t, uint8_t *), int a2)
+glwebtools::Self * oi::StoreOfflineItemArray::read(int (***a1)(uint32_t, uint8_t *), const void *a2)
 {
   glwebtools::Self *v2;
   uint8_t v4[28];
@@ -1657,9 +1658,9 @@ void oi::StoreOfflineItemArray::Destroy_ea153e3a0(oi::StoreOfflineItemArray::Sel
 // Function: oi::StoreOfflineItemArray::opIndex  (binary VA: 0x153e3e0)
 // Original: oi::StoreOfflineItemArray::operator[]
 // ----------------------------------------------------------------------------
-int oi::StoreOfflineItemArray::opIndex(int a1, int a2)
+int oi::StoreOfflineItemArray::opIndex(const void *a1, const void *a2)
 {
-  int (*v2)(int, uint32_t *);
+  int (*v2)(const void *, uint32_t *);
   int result;
   void *v4;
   typedef int _g4_t_v5;
@@ -1673,7 +1674,7 @@ int oi::StoreOfflineItemArray::opIndex(int a1, int a2)
   _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
   _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
 
-  v2 = *(int (**)(int, uint32_t *))(*(uint32_t *)a1 + 16);
+  v2 = *(int (**)(const void *, uint32_t *))(*(uint32_t *)a1 + 16);
   g4_std::string::construct_copy(v6, a2);
   result = v2(a1, v6);
   v4 = (void *)(v6[0] - 12);
@@ -1831,8 +1832,9 @@ int oi::StoreOfflineItem::GetName(oi::StoreOfflineItem::Self *self)
 // Function: oi::StoreOfflineItemArray::GetItem  (binary VA: 0x153e740)
 // Original: oi::StoreOfflineItemArray::GetItem
 // ----------------------------------------------------------------------------
-int oi::StoreOfflineItemArray::GetItem(int a1, char **a2)
+int oi::StoreOfflineItemArray::GetItem(const void *a1_raw, char **a2)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   char *v2;
   int v3;
   int result;
@@ -3396,8 +3398,9 @@ int oi::BillingMethodArray::write(oi::BillingMethodArray::Self *self, glwebtools
 // Function: oi::BillingMethodArray::read  (binary VA: 0x1541ea0)
 // Original: oi::BillingMethodArray::read
 // ----------------------------------------------------------------------------
-glwebtools::Self * oi::BillingMethodArray::read(int a1, int a2)
+glwebtools::Self * oi::BillingMethodArray::read(void *a1_raw, const void *a2)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   glwebtools::Self *v2;
   glwebtools::Self *v3;
   int v4;
@@ -3434,7 +3437,7 @@ glwebtools::Self * oi::BillingMethodArray::read(int a1, int a2)
   glwebtools::JsonReader::Construct((glwebtools::JsonReader::Self *)v9);
   v5 = (glwebtools::Self *)glwebtools::JsonReader::parse((glwebtools::Json::Value::Self *)v9, a2);
   if ( glwebtools::IsOperationSuccess(v5) )
-    v5 = (glwebtools::Self *)(**(int (***)(int, uint8_t *))a1)(a1, v9);
+    v5 = (glwebtools::Self *)(**(int (***)(void *, uint8_t *))a1)(a1, v9);
   glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v9);
   return v5;
 }
@@ -3479,7 +3482,7 @@ void oi::BillingMethod::Destroy_ea1541fe0(oi::BillingMethod::Self *self)
 // Function: oi::BillingMethod::ToJsonString  (binary VA: 0x1542020)
 // Original: oi::BillingMethod::ToJsonString
 // ----------------------------------------------------------------------------
-int oi::BillingMethod::ToJsonString(int a1, int a2)
+int oi::BillingMethod::ToJsonString(const void *a1, void *a2)
 {
   void *v2;
   typedef int _g4_t_v4;

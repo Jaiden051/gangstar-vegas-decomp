@@ -8811,7 +8811,7 @@ void boost::detail::sp_counted_impl_pd_chatv2_Core_ChatLibEngin_b4a62c::Destroy(
 // Function: boost::asio::error::detail::ssl_category::message  (binary VA: 0x122c570)
 // Original: boost::asio::error::detail::ssl_category::message
 // ----------------------------------------------------------------------------
-boost::asio::error::detail::ssl_category::Self * boost::asio::error::detail::ssl_category::message(boost::asio::error::detail::ssl_category::Self *self, int a2, int a3)
+boost::asio::error::detail::ssl_category::Self * boost::asio::error::detail::ssl_category::message(boost::asio::error::detail::ssl_category::Self *self, const void *a2, int a3)
 {
   char *v3;
   int v5;
@@ -19695,8 +19695,9 @@ int boost::asio::detail::reactive_socket_connect_op_base::do_perform(uint32_t *a
 // Symbol:    _ZN5boost4asio6detail13epoll_reactor12fork_serviceENS0_10io_service10fork_eventE
 // Demangled: boost::asio::detail::epoll_reactor::fork_service(boost::asio::io_service::fork_event)
 // ============================================================================
-void boost::asio::detail::epoll_reactor::fork_service(int a1, int a2)
+void boost::asio::detail::epoll_reactor::fork_service(void *a1_raw, int a2)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int v2;
   uint32_t v3;
   int v4;
@@ -19777,7 +19778,7 @@ void boost::asio::detail::epoll_reactor::fork_service(int a1, int a2)
     n = *(uint32_t *)(a1 + 28);
     v10 = *(uint32_t *)(a1 + 36);
     event.events = 0x80000009;
-    event.data.u64 = (unsigned int)(a1 + 28);
+    event.data.ptr = a1 + 28;
     g4_epoll_ctl_x86(v10, 1, n, &event);
     v11 = *(uint32_t *)(a1 + 32);
     buf = 0;
@@ -19785,14 +19786,14 @@ void boost::asio::detail::epoll_reactor::fork_service(int a1, int a2)
     if ( *(uint32_t *)(a1 + 40) != -1 )
     {
       na = *(uint32_t *)(a1 + 40);
-      event.data.fd = a1 + 40;
+      event.data.ptr = a1 + 40;
       v12 = *(uint32_t *)(a1 + 36);
       event.events = 9;
       g4_epoll_ctl_x86(v12, 1, na, &event);
     }
     nb = *(uint32_t *)(a1 + 28);
     v13 = *(uint32_t *)(a1 + 36);
-    pipedes[0].data.u64 = (unsigned int)(a1 + 28);
+    pipedes[0].data.ptr = a1 + 28;
     pipedes[0].events = 0x80000009;
     g4_epoll_ctl_x86(v13, 3, nb, pipedes);
     pthread_mutex_lock((pthread_mutex_t *)(a1 + 52));

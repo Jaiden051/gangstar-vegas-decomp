@@ -2258,8 +2258,9 @@ void chatv2::Requests::ListenArionRequest::Destroy_ea1247080(chatv2::Requests::L
 // Function: chatv2::Requests::ListenArionRequest::ToHTTPRequest  (binary VA: 0x12470c0)
 // Original: chatv2::Requests::ListenArionRequest::ToHTTPRequest
 // ----------------------------------------------------------------------------
-chatv2::Requests::ListenArionRequest::Self * chatv2::Requests::ListenArionRequest::ToHTTPRequest(chatv2::Requests::ListenArionRequest::Self *self, int a2)
+chatv2::Requests::ListenArionRequest::Self * chatv2::Requests::ListenArionRequest::ToHTTPRequest(chatv2::Requests::ListenArionRequest::Self *self, void *a2_raw)
 {
+  uint8_t *a2 = static_cast<uint8_t *>(a2_raw);
   int v2;
   uint8_t *v3;
   volatile int32_t *v4;

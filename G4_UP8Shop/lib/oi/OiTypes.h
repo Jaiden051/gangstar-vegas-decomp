@@ -175,7 +175,7 @@ public:
     static void Destroy(oi::ItemPriceArray::Self *self);
     static void Destroy_ea153c050(oi::ItemPriceArray::Self *self);
     static int write(oi::ItemPriceArray::Self *self, glwebtools::JsonWriter::Self *a2);
-    static glwebtools::Self * read(int a1, int a2);
+    static glwebtools::Self * read(void *a1, const void *a2);
     static int Size(oi::ItemPriceArray::Self *self);
     static uint32_t * Clear(oi::ItemPriceArray::Self *self);
     static int GetCurrency(oi::ItemPriceArray::Self *self, unsigned int a2);
@@ -210,7 +210,7 @@ public:
 
     static void Destroy(oi::BillingMethod::Self *self);
     static void Destroy_ea1541fe0(oi::BillingMethod::Self *self);
-    static int ToJsonString(int a1, int a2);
+    static int ToJsonString(const void *a1, void *a2);
     static uint32_t * Clear(oi::BillingMethod::Self *self);
     static int write(oi::BillingMethod::Self *self, glwebtools::JsonWriter::Self *a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, char *a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, char *a29, int a30, int a31, int a32, int a33, int a34, int a35, int a36, int a37, int a38, int a39, int a40, int a41, int a42, int a43, int a44, int a45, int a46, int a47, int a48, int a49, int a50, int a51, int a52, int a53, int a54, int a55, int a56, int a57, int a58, int a59);
     static int read(oi::BillingMethod::Self *self, const glwebtools::JsonReader::Self *a2, int a3, int a4, int a5, int a6);
@@ -239,7 +239,7 @@ public:
     static void Destroy(oi::BillingMethodArray::Self *self);
     static void Destroy_ea1541d00(oi::BillingMethodArray::Self *self);
     static int write(oi::BillingMethodArray::Self *self, glwebtools::JsonWriter::Self *a2);
-    static glwebtools::Self * read(int a1, int a2);
+    static glwebtools::Self * read(void *a1, const void *a2);
     static int Size(oi::BillingMethodArray::Self *self);
     static int GetBillingMethod(oi::BillingMethodArray::Self *self, unsigned int a2);
     static int GetBillingMethod(int a1, const char **a2, const char **a3);
@@ -266,7 +266,7 @@ public:
     g4_mw_abi::JsonFieldStr m_field04; // +0x04..+0x0b
     g4_mw_abi::JsonFieldStr m_field0C; // +0x0c..+0x13
 
-    static int read(int (***a1)(uint32_t, uint8_t *), int a2);
+    static int read(int (***a1)(uint32_t, uint8_t *), const void *a2);
     static void Destroy(oi::PromotionOI::Self *self);
     static void Destroy_ea153dbd0(oi::PromotionOI::Self *self);
     static int Clear(oi::PromotionOI::Self *self);
@@ -341,11 +341,11 @@ public:
     static unsigned int GetItem(oi::StoreOfflineItemArray::Self *self, unsigned int a2);
     static uint32_t * Clear(oi::StoreOfflineItemArray::Self *self);
     static int opIndex(oi::StoreOfflineItemArray::Self *self, unsigned int a2);
-    static glwebtools::Self * read(int (***a1)(uint32_t, uint8_t *), int a2);
+    static glwebtools::Self * read(int (***a1)(uint32_t, uint8_t *), const void *a2);
     static void Destroy(oi::StoreOfflineItemArray::Self *self);
     static void Destroy_ea153e3a0(oi::StoreOfflineItemArray::Self *self);
-    static int opIndex(int a1, int a2);
-    static int GetItem(int a1, char **a2);
+    static int opIndex(const void *a1, const void *a2);
+    static int GetItem(const void *a1, char **a2);
     static int isPromotionSet(oi::StoreOfflineItemArray::Self *self);
     static unsigned int Print(oi::StoreOfflineItemArray::Self *self);
     static oi::StoreOfflineItemArray::Self * Construct(oi::StoreOfflineItemArray::Self *self);

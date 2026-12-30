@@ -1081,7 +1081,7 @@ extern char g4sym_13dfae0[] __asm__("_ZN10glwebtools10JsonReader8Iterator5opIncE
 extern char g4sym_13dfb60[] __asm__("_ZN10glwebtools10JsonReader8Iterator4opNeEPNS1_4SelfEPKS2_");
 extern char g4sym_13dfb90[] __asm__("_ZN10glwebtools10JsonReader8Iterator4nameEPNS1_4SelfEPNS_4Json17ValueIteratorBase4SelfE");
 extern char g4sym_13dfc10[] __asm__("_ZN10glwebtools10JsonReader9ConstructEPNS0_4SelfE");
-extern char g4sym_13dfc40[] __asm__("_ZN10glwebtools10JsonReader5parseEPNS_4Json5Value4SelfEi");
+extern char g4sym_13dfc40[] __asm__("_ZN10glwebtools10JsonReader5parseEPNS_4Json5Value4SelfEPKv");
 extern char g4sym_13dff50[] __asm__("_ZN10glwebtools10JsonReader9ConstructEPNS_4Json5Value4SelfEi");
 extern char g4sym_13dffa0[] __asm__("_ZN10glwebtools10JsonReader5parseEPNS0_4SelfEPc");
 extern char g4sym_13e0330[] __asm__("_ZN10glwebtools10JsonReader4readEPNS0_4SelfEPNS_9JSONValue4SelfE");

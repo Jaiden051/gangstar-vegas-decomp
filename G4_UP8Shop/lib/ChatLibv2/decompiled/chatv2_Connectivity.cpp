@@ -4671,8 +4671,9 @@ LABEL_7:
 // Function: chatv2::Connectivity::SimpleSocket::AsyncConnect  (binary VA: 0x127af10)
 // Original: chatv2::Connectivity::SimpleSocket::AsyncConnect
 // ----------------------------------------------------------------------------
-int chatv2::Connectivity::SimpleSocket::AsyncConnect(int a1, const void *a2_raw, int a3)
+int chatv2::Connectivity::SimpleSocket::AsyncConnect(void *a1_raw, const void *a2_raw, void *a3)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   void *v3;
   void *v4;
@@ -4759,10 +4760,11 @@ int chatv2::Connectivity::SimpleSocket::AsyncConnect(int a1, const void *a2_raw,
 // Demangled: chatv2::Connectivity::SimpleSocket::AsyncWrite(std::vector<char,std::allocator<char>> &,boost::function<void ()(boost::system::error_code const&,unsigned int)>)
 // ============================================================================
 int (*chatv2::Connectivity::SimpleSocket::AsyncWrite(
-        int a1,
+        void *a1_raw,
         int *a2,
         unsigned int *a3))(unsigned int *, unsigned int *, int)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int v3;
   unsigned int v4;
   int v5;
@@ -4905,11 +4907,12 @@ LABEL_12:
 // Demangled: chatv2::Connectivity::SimpleSocket::AsyncReadUntil(boost::asio::basic_streambuf<std::allocator<char>> &,std::string const&,boost::function<void ()(boost::system::error_code const&,unsigned int)>)
 // ============================================================================
 int (*chatv2::Connectivity::SimpleSocket::AsyncReadUntil(
-        int a1,
-        int a2,
-        int a3,
+        void *a1_raw,
+        void *a2,
+        const void *a3,
         unsigned int *a4))(unsigned int *, unsigned int *, int)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   unsigned int v4;
   void *v5;
   int (*result)(unsigned int *, unsigned int *, int);
@@ -4964,8 +4967,8 @@ int (*chatv2::Connectivity::SimpleSocket::AsyncReadUntil(
   }
   v8[0] = 0;
   v8[1] = (uint32_t)(uintptr_t)(sub_18F81E0());
-  v13[1] = a2;
-  v13[0] = a1 + 4;
+  v13[1] = (uint32_t)(uintptr_t)(a2);
+  v13[0] = (uint32_t)(uintptr_t)(a1 + 4);
   g4_std::string::construct_copy(v14, a3);
   v14[1] = 0;
   v14[2] = 0;

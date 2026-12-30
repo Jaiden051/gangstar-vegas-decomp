@@ -260,7 +260,7 @@ public:
     static void Destroy(boost::asio::error::detail::ssl_category::Self *self);
     static void Destroy_ea122c4a0(boost::asio::error::detail::ssl_category::Self *self);
     static boost::asio::error::detail::ssl_category::Self *message(
-        boost::asio::error::detail::ssl_category::Self *self, int a2, int a3);
+        boost::asio::error::detail::ssl_category::Self *self, const void *a2, int a3);
 
     template <typename A1>
     static inline const char *name(A1) {
@@ -600,7 +600,7 @@ public:
     template <typename... A>
     static inline int allocate_descriptor_state(A... a) { return g4_recovered_call<int, 1>(&g4r_1284560, a...); }
     static int run(pthread_mutex_t *a1, char a2, uint32_t *a3);
-    static void fork_service(int a1, int a2);
+    static void fork_service(void *a1, int a2);
     static int shutdown_service(pthread_mutex_t *self);
     static inline void deregister_descriptor(void *, int, void *, bool) {}
     static void DestroyDeleting(boost::asio::detail::epoll_reactor::Self *self);

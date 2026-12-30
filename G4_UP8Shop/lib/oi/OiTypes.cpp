@@ -20,10 +20,6 @@ int32_t g4r_15421b0(uint32_t *g4p_this, uint32_t *g4p_a2);
 
 namespace {
 
-inline int g4_ptr32(const void *p) {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
-
 inline void g4_destroy_cow_string_slot(uint32_t *slot) {
     uint32_t raw = *slot;
     if (reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(raw - 12u)) != dword_213B808 &&
@@ -69,7 +65,7 @@ bool ItemPriceArray::read(const glwebtools::JsonReader::Self &reader) {
 }
 
 bool ItemPriceArray::read(const g4_mw_abi::CowStringSlot &json) {
-    return ItemPriceArray::read(g4_ptr32(this), g4_ptr32(&json)) != nullptr;
+    return ItemPriceArray::read(this, &json) != nullptr;
 }
 
 bool ItemPriceArray::write(glwebtools::JsonWriter::Self &writer) const {
@@ -94,7 +90,7 @@ void BillingMethod::Clear() {
 }
 
 bool BillingMethod::ToJsonString(g4_mw_abi::CowStringSlot &out) const {
-    return BillingMethod::ToJsonString(g4_ptr32(this), g4_ptr32(&out)) != 0;
+    return BillingMethod::ToJsonString(this, &out) != 0;
 }
 
 BillingMethod::~BillingMethod() {
@@ -107,7 +103,7 @@ bool BillingMethodArray::read(const glwebtools::JsonReader::Self &reader) {
 }
 
 bool BillingMethodArray::read(const g4_mw_abi::CowStringSlot &json) {
-    return BillingMethodArray::read(g4_ptr32(this), g4_ptr32(&json)) != nullptr;
+    return BillingMethodArray::read(this, &json) != nullptr;
 }
 
 bool BillingMethodArray::write(glwebtools::JsonWriter::Self &writer) const {
@@ -124,7 +120,7 @@ bool PromotionOI::read(const glwebtools::JsonReader::Self &reader) {
 }
 
 bool PromotionOI::read(const g4_mw_abi::CowStringSlot &json) {
-    return PromotionOI::read(reinterpret_cast<int (***)(uint32_t, uint8_t *)>(this), g4_ptr32(&json)) != 0;
+    return PromotionOI::read(reinterpret_cast<int (***)(uint32_t, uint8_t *)>(this), &json) != 0;
 }
 
 PromotionOI::~PromotionOI() {
@@ -150,7 +146,7 @@ bool StoreOfflineItemArray::read(const glwebtools::JsonReader::Self &reader) {
 }
 
 bool StoreOfflineItemArray::read(const g4_mw_abi::CowStringSlot &json) {
-    return StoreOfflineItemArray::read(reinterpret_cast<int (***)(uint32_t, uint8_t *)>(this), g4_ptr32(&json)) != nullptr;
+    return StoreOfflineItemArray::read(reinterpret_cast<int (***)(uint32_t, uint8_t *)>(this), &json) != nullptr;
 }
 
 uint32_t StoreOfflineItemArray::GetItemCount() const {
@@ -164,7 +160,7 @@ const StoreOfflineItem &StoreOfflineItemArray::GetItem(uint32_t idx) const {
 
 const StoreOfflineItem &StoreOfflineItemArray::GetItem(g4_mw_abi::CowStringAbi key) const {
     return *reinterpret_cast<const StoreOfflineItem *>(static_cast<uintptr_t>(static_cast<uint32_t>(
-        StoreOfflineItemArray::GetItem(g4_ptr32(this), reinterpret_cast<char **>(&key)))));
+        StoreOfflineItemArray::GetItem(this, reinterpret_cast<char **>(&key)))));
 }
 
 bool StoreOfflineItemArray::isPromotionSet() const {
@@ -182,7 +178,7 @@ const StoreOfflineItem &StoreOfflineItemArray::operator[](uint32_t idx) const {
 
 const StoreOfflineItem &StoreOfflineItemArray::operator[](g4_mw_abi::CowStringAbi key) const {
     return *reinterpret_cast<const StoreOfflineItem *>(static_cast<uintptr_t>(static_cast<uint32_t>(
-        StoreOfflineItemArray::opIndex(g4_ptr32(this), g4_ptr32(&key)))));
+        StoreOfflineItemArray::opIndex(this, &key))));
 }
 
 StoreOfflineItemArray::~StoreOfflineItemArray() {

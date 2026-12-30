@@ -122,10 +122,6 @@ int         g4_kfn_afa510(const void *self, int c) __asm__("_Z10sub_AFA510ii");
 
 namespace {
 
-inline int g4_ptr32(const void *p) {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
-
 template <typename T>
 struct TailProbe : T {
     uint8_t m_tailByte;
@@ -272,7 +268,7 @@ namespace detail {
 const char *ssl_category::name() const { return ssl_category::legacy_name(); }
 g4_gnu::G4GnuStringSret ssl_category::message(int ev) const {
     g4_gnu::G4GnuStringSret ret;
-    ssl_category::message(reinterpret_cast<ssl_category::Self *>(&ret), g4_ptr32(this), ev);
+    ssl_category::message(reinterpret_cast<ssl_category::Self *>(&ret), this, ev);
     return ret;
 }
 
@@ -474,7 +470,7 @@ void epoll_reactor::shutdown_service() {
     epoll_reactor::shutdown_service(reinterpret_cast<pthread_mutex_t *>(this));
 }
 void epoll_reactor::fork_service(io_service::fork_event ev) {
-    epoll_reactor::fork_service(g4_ptr32(this), static_cast<int>(ev));
+    epoll_reactor::fork_service(this, static_cast<int>(ev));
 }
 
 // Emits _ZN5boost4asio6detail12posix_thread9func_baseD1Ev / D0Ev (RDI:21339, 21342)

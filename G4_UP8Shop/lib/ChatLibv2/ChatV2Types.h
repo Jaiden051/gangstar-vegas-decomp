@@ -228,11 +228,11 @@ public:
     static int VerifyConnection(const void *a1, int *a2);
     static void Close(chatv2::Connectivity::SimpleSocket::Self *self);
     static chatv2::Connectivity::SimpleSocket::Self * Construct(chatv2::Connectivity::SimpleSocket::Self *self, boost::asio::io_service *a2);
-    static int AsyncConnect(int a1, const void *a2, int a3);
+    static int AsyncConnect(void *a1, const void *a2, void *a3);
     static void Destroy(chatv2::Connectivity::SimpleSocket::Self *self);
     static void Destroy_ea127e1d0(chatv2::Connectivity::SimpleSocket::Self *self);
-    static int (*AsyncWrite( int a1, int *a2, unsigned int *a3))(unsigned int *, unsigned int *, int);
-    static int (*AsyncReadUntil( int a1, int a2, int a3, unsigned int *a4))(unsigned int *, unsigned int *, int);
+    static int (*AsyncWrite( void *a1, int *a2, unsigned int *a3))(unsigned int *, unsigned int *, int);
+    static int (*AsyncReadUntil( void *a1, void *a2, const void *a3, unsigned int *a4))(unsigned int *, unsigned int *, int);
 };
 
 // 5. chatv2::Connectivity::SSLSocket (off_2092B88, 9 slots, sizeof == 160, align == 4)
@@ -493,7 +493,7 @@ public:
     static int CanExecute(chatv2::Requests::ListenArionRequest::Self *self);
     static void Destroy(chatv2::Requests::ListenArionRequest::Self *self);
     static void Destroy_ea1247080(chatv2::Requests::ListenArionRequest::Self *self);
-    static chatv2::Requests::ListenArionRequest::Self * ToHTTPRequest(chatv2::Requests::ListenArionRequest::Self *self, int a2);
+    static chatv2::Requests::ListenArionRequest::Self * ToHTTPRequest(chatv2::Requests::ListenArionRequest::Self *self, void *a2);
     static int Construct(chatv2::Requests::IRequest::Self *a1, int a2, int a3, int a4, int a5, int a6);
 };
 

@@ -66,10 +66,6 @@ void sub_1902180(volatile int32_t **a1);
 
 namespace {
 
-inline int g4_ptr32(const void *p) {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
-
 inline void g4_destroy_cow_string_slot(uint32_t *slot) {
     uint32_t raw = *slot;
     if (reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(raw - 12u)) != dword_213B808 &&
@@ -122,15 +118,15 @@ void SimpleSocket::AsyncRead(void *buf, g4_mw_abi::BoostFunctionAbi cond, g4_mw_
 }
 
 void SimpleSocket::AsyncReadUntil(void *buf, const g4_mw_abi::CowStringSlot &delim, g4_mw_abi::BoostFunctionAbi cb) {
-    (void)SimpleSocket::AsyncReadUntil(g4_ptr32(this), g4_ptr32(buf), g4_ptr32(&delim), reinterpret_cast<unsigned int *>(&cb));
+    (void)SimpleSocket::AsyncReadUntil(this, buf, &delim, reinterpret_cast<unsigned int *>(&cb));
 }
 
 void SimpleSocket::AsyncWrite(g4_mw_abi::VectorRaw &buf, g4_mw_abi::BoostFunctionAbi cb) {
-    (void)SimpleSocket::AsyncWrite(g4_ptr32(this), reinterpret_cast<int *>(&buf), reinterpret_cast<unsigned int *>(&cb));
+    (void)SimpleSocket::AsyncWrite(this, reinterpret_cast<int *>(&buf), reinterpret_cast<unsigned int *>(&cb));
 }
 
 void SimpleSocket::AsyncConnect(g4_mw_abi::ResolverIterAbi it, g4_mw_abi::BoostFunctionAbi cb) {
-    (void)SimpleSocket::AsyncConnect(g4_ptr32(this), &it, g4_ptr32(&cb));
+    (void)SimpleSocket::AsyncConnect(this, &it, &cb);
 }
 
 void SimpleSocket::Close() {
@@ -385,7 +381,7 @@ Connectivity::HTTPClient *ListenArionRequest::GetClient() {
 
 g4_mw_abi::SharedPtrAbi ListenArionRequest::ToHTTPRequest() {
     g4_mw_abi::SharedPtrAbi out;
-    (void)ListenArionRequest::ToHTTPRequest(reinterpret_cast<ListenArionRequest::Self *>(&out), g4_ptr32(this));
+    (void)ListenArionRequest::ToHTTPRequest(reinterpret_cast<ListenArionRequest::Self *>(&out), this);
     return out;
 }
 

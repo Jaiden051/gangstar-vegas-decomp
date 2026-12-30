@@ -22,9 +22,9 @@ int sociallib::FacebookSNSWrapper::handleOpenUrl()
 // Function: sociallib::FacebookSNSWrapper::GetSecret  (binary VA: 0x1420d70)
 // Original: sociallib::FacebookSNSWrapper::GetSecret
 // ----------------------------------------------------------------------------
-sociallib::FacebookSNSWrapper::Self * sociallib::FacebookSNSWrapper::GetSecret(sociallib::FacebookSNSWrapper::Self *self, int a2)
+sociallib::FacebookSNSWrapper::Self * sociallib::FacebookSNSWrapper::GetSecret(sociallib::FacebookSNSWrapper::Self *self, void *a2)
 {
-  (*(void (**)(sociallib::FacebookSNSWrapper::Self *, int))(*(uint32_t *)a2 + 228))(self, (int)(uintptr_t)((uint32_t *)a2));
+  (*(void (**)(sociallib::FacebookSNSWrapper::Self *, void *))(*(uint32_t *)a2 + 228))(self, a2);
   return self;
 }
 
@@ -32,8 +32,9 @@ sociallib::FacebookSNSWrapper::Self * sociallib::FacebookSNSWrapper::GetSecret(s
 // Function: sociallib::FacebookSNSWrapper::SetApiVersion  (binary VA: 0x1420da0)
 // Original: sociallib::FacebookSNSWrapper::SetApiVersion
 // ----------------------------------------------------------------------------
-int sociallib::FacebookSNSWrapper::SetApiVersion(int a1, int a2)
+void * sociallib::FacebookSNSWrapper::SetApiVersion(void *a1_raw, int a2)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   *(uint32_t *)(a1 + 4) = a2;
   return a1;
 }

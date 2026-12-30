@@ -800,10 +800,10 @@ VipCrmManager::VipCrmManager()
 VipCrmManager::~VipCrmManager()
 {
     const uintptr_t base = reinterpret_cast<uintptr_t>(this);
-    g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase(static_cast<int>(base + 312), *reinterpret_cast<uint32_t **>(base + 320)); // G4_PTR32
-    g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase(static_cast<int>(base + 288), *reinterpret_cast<uint32_t **>(base + 296)); // G4_PTR32
-    g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase(static_cast<int>(base + 264), *reinterpret_cast<uint32_t **>(base + 272)); // G4_PTR32
-    g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase(static_cast<int>(base + 240), *reinterpret_cast<uint32_t **>(base + 248)); // G4_PTR32
+    g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase(reinterpret_cast<const void *>(base + 312), *reinterpret_cast<uint32_t **>(base + 320));
+    g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase(reinterpret_cast<const void *>(base + 288), *reinterpret_cast<uint32_t **>(base + 296));
+    g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase(reinterpret_cast<const void *>(base + 264), *reinterpret_cast<uint32_t **>(base + 272));
+    g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase(reinterpret_cast<const void *>(base + 240), *reinterpret_cast<uint32_t **>(base + 248));
     g4_std::Rb_tree_string_pair_string_const_d5a7e2::M_erase(static_cast<int>(base + 216), *reinterpret_cast<void **>(base + 224));      // G4_PTR32
     if (*reinterpret_cast<uint32_t *>(base + 204) != 0)
         opDelete(*reinterpret_cast<void **>(base + 204));

@@ -15,9 +15,9 @@ int sociallib::GameCenterSNSWrapper::isLoggedIn()
 // Function: sociallib::GameCenterSNSWrapper::GetSecret  (binary VA: 0x1426960)
 // Original: sociallib::GameCenterSNSWrapper::GetSecret
 // ----------------------------------------------------------------------------
-sociallib::GameCenterSNSWrapper::Self * sociallib::GameCenterSNSWrapper::GetSecret(sociallib::GameCenterSNSWrapper::Self *self, int a2)
+sociallib::GameCenterSNSWrapper::Self * sociallib::GameCenterSNSWrapper::GetSecret(sociallib::GameCenterSNSWrapper::Self *self, void *a2)
 {
-  (*(void (**)(sociallib::GameCenterSNSWrapper::Self *, int))(*(uint32_t *)a2 + 228))(self, (int)(uintptr_t)((uint32_t *)a2));
+  (*(void (**)(sociallib::GameCenterSNSWrapper::Self *, void *))(*(uint32_t *)a2 + 228))(self, a2);
   return self;
 }
 
