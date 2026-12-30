@@ -180,7 +180,7 @@ extern uint32_t g4sym_20c6d48[4] __asm__("g4_emutls_v__ZN14hkMemoryRouter14s_mem
 #define G4D_20c6d48 g4sym_20c6d48
 extern uint32_t g4sym_20c7054[4] __asm__("g4_emutls_v_hkMonitorStream__m_instance");
 #define G4D_20c7054 g4sym_20c7054
-#define G4D_2120c10 (*(uint32_t *)g4r_data(0x2120c10u))
+#define G4D_2120c10 (*(uint32_t *)((void *)(g4_rw_02120c10 + 0u))) /* P3C-MIGRATED:g4r_data(0x2120c10u) */
 #define G4V_1545f50 ((void *)g4rx_1545f50)
 #define G4V_1546030 ((void *)g4rx_1546030)
 #define G4V_1554cc0 ((void *)g4rx_1554cc0)

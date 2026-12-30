@@ -93,9 +93,9 @@ extern void g4_p3c6a_d1f810(void) __asm__("_ZN6glitch2os7Printer4logfEiiz");
 #define G4D_20741d0 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20741d0u))
 #define G4D_207430c (*(__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x207430cu))
 #define G4D_207432c ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x207432cu))
-#define G4D_20d3e6c (*(int32_t *)g4r_data(0x20d3e6cu))
-#define G4D_20d3e78 (*(char (*)[8])g4r_data(0x20d3e78u))
-#define G4D_213b808 (*(uint32_t (*)[3])g4r_data(0x213b808u))
+#define G4D_20d3e6c (*(int32_t *)((void *)(g4_rw_020d3e6c + 12u))) /* P3C-MIGRATED:g4r_data(0x20d3e6cu) */
+#define G4D_20d3e78 (*(char (*)[8])((void *)(g4_rw_020d3e6c + 24u))) /* P3C-MIGRATED:g4r_data(0x20d3e78u) */
+#define G4D_213b808 (*(uint32_t (*)[3])((void *)(g4_rw_0213b808 + 8u))) /* P3C-MIGRATED:g4r_data(0x213b808u) */
 #define G4V_18fffd0 ((void *)g4sym_18fffd0)
 #define G4V_1900180 ((void *)g4sym_1900180)
 #define G4V_1938af0 ((void *)g4sym_1938af0)

@@ -517,12 +517,12 @@ extern uint32_t g4sym_20c6d48[4] __asm__("g4_emutls_v__ZN14hkMemoryRouter14s_mem
 #define G4D_20c6d48 g4sym_20c6d48
 extern uint32_t g4sym_20c7054[4] __asm__("g4_emutls_v_hkMonitorStream__m_instance");
 #define G4D_20c7054 g4sym_20c7054
-#define G4D_20d0400 (*(float (*)[8])g4r_data(0x20d0400u))
-#define G4D_21203c0 (*(uint32_t (*)[4])g4r_data(0x21203c0u))
-#define G4D_2120c10 (*(uint32_t *)g4r_data(0x2120c10u))
+#define G4D_20d0400 (*(float (*)[8])((void *)(g4_rw_020d0400 + 0u))) /* P3C-MIGRATED:g4r_data(0x20d0400u) */
+#define G4D_21203c0 (*(uint32_t (*)[4])((void *)(g4_rw_021203c0 + 0u))) /* P3C-MIGRATED:g4r_data(0x21203c0u) */
+#define G4D_2120c10 (*(uint32_t *)((void *)(g4_rw_02120c10 + 0u))) /* P3C-MIGRATED:g4r_data(0x2120c10u) */
 #define G4D_2124c00 (*(int32_t *)g4r_data(0x2124c00u))
-#define G4D_2125370 (*(uint8_t (*)[16])g4r_data(0x2125370u))
-#define G4D_2125410 (*(__typeof__(int32_t (*)(uint32_t)) (*)[4])g4r_data(0x2125410u))
+#define G4D_2125370 (*(uint8_t (*)[16])((void *)(g4_rw_02125370 + 0u))) /* P3C-MIGRATED:g4r_data(0x2125370u) */
+#define G4D_2125410 (*(__typeof__(int32_t (*)(uint32_t)) (*)[4])((void *)(g4_rw_02125410 + 0u))) /* P3C-MIGRATED:g4r_data(0x2125410u) */
 #define G4V_1545f50 ((void *)g4rx_1545f50)
 #define G4V_1546030 ((void *)g4rx_1546030)
 #define G4V_15460f0 ((void *)g4rx_15460f0)

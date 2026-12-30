@@ -41935,7 +41935,7 @@ static const G4InitFn kInitArrayFns[] = {
   &g4_init_c90c50, // 0xc90c50 (restored)
   &g4_init_ca2e40, // 0xca2e40 (restored)
   &g4_init_cb2b20, // 0xcb2b20 (restored)
-  &g4_init_cb4790, // 0xcb4790 (restored)
+  // [P3C-RETIRED:3C-2a] &g4_init_cb4790, // 0xcb4790 (restored)
   &g4_init_cba130, // 0xcba130 (restored)
   &g4_init_cbea10, // 0xcbea10 (restored)
   &g4_init_cbf700, // 0xcbf700 (restored)
@@ -51082,6 +51082,303 @@ static void g4_poison_migrated_vtables() {}
 static bool s_g4_relocs_applied = false;
 static bool s_g4_ctors_ran = false;
 
+// [P3C-CANARY-BEGIN]
+#ifndef G4_RW_MIGRATION_CANARY
+#define G4_RW_MIGRATION_CANARY 1
+#endif
+#ifndef G4_RW_CANARY_TRAP_ABORT
+#define G4_RW_CANARY_TRAP_ABORT 0
+#endif
+#if defined(G4_RW_MIGRATION_CANARY) && G4_RW_MIGRATION_CANARY
+struct G4P3cSpan { uint32_t start_va; uint32_t end_va; };
+static const G4P3cSpan kP3cMigratedSpans[] = {
+  { 0x020ba600u, 0x020ba614u },
+  { 0x020ba618u, 0x020ba620u },
+  { 0x020babfcu, 0x020bac10u },
+  { 0x020bac34u, 0x020bac40u },
+  { 0x020bad10u, 0x020bad42u },
+  { 0x020bad4cu, 0x020bae40u },
+  { 0x020baed0u, 0x020baee0u },
+  { 0x020bb020u, 0x020bb054u },
+  { 0x020bcba0u, 0x020c15bcu },
+  { 0x020c15d4u, 0x020c1620u },
+  { 0x020c1690u, 0x020c1744u },
+  { 0x020c1760u, 0x020c1774u },
+  { 0x020c17e0u, 0x020c1b14u },
+  { 0x020c1b44u, 0x020c1b54u },
+  { 0x020c1b64u, 0x020c1b80u },
+  { 0x020c1c00u, 0x020c1c04u },
+  { 0x020c1ce0u, 0x020c1ce4u },
+  { 0x020c1d00u, 0x020c1d04u },
+  { 0x020c1d20u, 0x020c2140u },
+  { 0x020c2350u, 0x020c2364u },
+  { 0x020c2380u, 0x020c23a0u },
+  { 0x020c243cu, 0x020c2440u },
+  { 0x020c25f4u, 0x020c2804u },
+  { 0x020c2810u, 0x020c2840u },
+  { 0x020c2858u, 0x020c2920u },
+  { 0x020c3d24u, 0x020c3d40u },
+  { 0x020c4280u, 0x020c4384u },
+  { 0x020c4390u, 0x020c45d4u },
+  { 0x020c4640u, 0x020c4660u },
+  { 0x020c46c0u, 0x020c4740u },
+  { 0x020c5860u, 0x020c58c0u },
+  { 0x020c6898u, 0x020c689cu },
+  { 0x020c68a0u, 0x020c68b0u },
+  { 0x020c68bcu, 0x020c68e0u },
+  { 0x020c69f8u, 0x020c6a00u },
+  { 0x020c6b30u, 0x020c6b40u },
+  { 0x020c6e80u, 0x020c6ea0u },
+  { 0x020c6f84u, 0x020c6f94u },
+  { 0x020c6fa0u, 0x020c6fb0u },
+  { 0x020c6fbcu, 0x020c6fccu },
+  { 0x020c7018u, 0x020c7028u },
+  { 0x020c7038u, 0x020c7050u },
+  { 0x020c7080u, 0x020c7140u },
+  { 0x020c7270u, 0x020c7280u },
+  { 0x020c7620u, 0x020c7650u },
+  { 0x020c7658u, 0x020c7670u },
+  { 0x020c76a0u, 0x020c76b0u },
+  { 0x020c791cu, 0x020c7940u },
+  { 0x020c7b5cu, 0x020c7b60u },
+  { 0x020c7b78u, 0x020c7b90u },
+  { 0x020c7ce8u, 0x020c7cf8u },
+  { 0x020c81a0u, 0x020c81b0u },
+  { 0x020c81c0u, 0x020c81c4u },
+  { 0x020c8998u, 0x020c89a8u },
+  { 0x020c89b0u, 0x020c89f4u },
+  { 0x020c89f8u, 0x020c89fcu },
+  { 0x020c8b54u, 0x020c8b70u },
+  { 0x020c8b80u, 0x020c8b90u },
+  { 0x020c8ba0u, 0x020c8bb0u },
+  { 0x020c8bc0u, 0x020c8bd0u },
+  { 0x020c8be0u, 0x020c8bf0u },
+  { 0x020c8c00u, 0x020c8c10u },
+  { 0x020c8c20u, 0x020c8c30u },
+  { 0x020c8c40u, 0x020c8c60u },
+  { 0x020c8cd0u, 0x020c8ce0u },
+  { 0x020c8cf0u, 0x020c8d00u },
+  { 0x020c8d20u, 0x020c8d30u },
+  { 0x020c8d40u, 0x020c8d50u },
+  { 0x020c8d60u, 0x020c8d70u },
+  { 0x020c8d80u, 0x020c8d90u },
+  { 0x020c8da0u, 0x020c8db0u },
+  { 0x020c8dc0u, 0x020c8dd0u },
+  { 0x020c8de0u, 0x020c8de4u },
+  { 0x020c8e00u, 0x020c8e10u },
+  { 0x020c8e20u, 0x020c8e30u },
+  { 0x020c8e40u, 0x020c8e50u },
+  { 0x020c8e60u, 0x020c8e70u },
+  { 0x020c8e80u, 0x020c8e90u },
+  { 0x020c8ea0u, 0x020c8eb0u },
+  { 0x020c8ec0u, 0x020c8ee0u },
+  { 0x020c8f18u, 0x020c8f28u },
+  { 0x020c8f30u, 0x020c8f40u },
+  { 0x020c8f50u, 0x020c8f60u },
+  { 0x020c8f70u, 0x020c8f80u },
+  { 0x020c8f90u, 0x020c8fa0u },
+  { 0x020c8fb0u, 0x020c8fc0u },
+  { 0x020c8fd0u, 0x020c8fe0u },
+  { 0x020c8ff0u, 0x020c9000u },
+  { 0x020c9010u, 0x020c9020u },
+  { 0x020c9030u, 0x020c9040u },
+  { 0x020c9050u, 0x020c9060u },
+  { 0x020c9070u, 0x020c9080u },
+  { 0x020c9090u, 0x020c90a0u },
+  { 0x020c90b0u, 0x020c90c0u },
+  { 0x020c90d0u, 0x020c90e0u },
+  { 0x020c90f0u, 0x020c9100u },
+  { 0x020c9188u, 0x020c91a0u },
+  { 0x020c9400u, 0x020c9420u },
+  { 0x020c9440u, 0x020c9450u },
+  { 0x020c9520u, 0x020c9540u },
+  { 0x020c9660u, 0x020c9680u },
+  { 0x020c98b0u, 0x020c98b4u },
+  { 0x020cb440u, 0x020cb454u },
+  { 0x020cb468u, 0x020cb46cu },
+  { 0x020cb528u, 0x020cb534u },
+  { 0x020cb54cu, 0x020cb554u },
+  { 0x020cb6e8u, 0x020cb700u },
+  { 0x020cb768u, 0x020cb780u },
+  { 0x020cb818u, 0x020cb820u },
+  { 0x020cbeccu, 0x020cbee0u },
+  { 0x020cd720u, 0x020cd740u },
+  { 0x020cdeb0u, 0x020cdec4u },
+  { 0x020cfa80u, 0x020cfe80u },
+  { 0x020d011cu, 0x020d0140u },
+  { 0x020d0400u, 0x020d0460u },
+  { 0x020d0ae0u, 0x020d0b4cu },
+  { 0x020d0b60u, 0x020d0be0u },
+  { 0x020d0ce0u, 0x020d0f30u },
+  { 0x020d0f70u, 0x020d11c0u },
+  { 0x020d11d0u, 0x020d1244u },
+  { 0x020d1250u, 0x020d1254u },
+  { 0x020d1258u, 0x020d1260u },
+  { 0x020d1270u, 0x020d1274u },
+  { 0x020d127cu, 0x020d62e8u },
+  { 0x020d62f0u, 0x020de960u },
+  { 0x020de968u, 0x020ded50u },
+  { 0x020ded70u, 0x020ded80u },
+  { 0x020dede4u, 0x020df240u },
+  { 0x020df264u, 0x020df280u },
+  { 0x020df284u, 0x020df324u },
+  { 0x020df380u, 0x020df7c0u },
+  { 0x020df820u, 0x020df8e0u },
+  { 0x020df900u, 0x020dfc1cu },
+  { 0x020dfc20u, 0x020e04b0u },
+  { 0x020e05c0u, 0x020e0f04u },
+  { 0x020e0f0cu, 0x020e0f10u },
+  { 0x020e0f88u, 0x020e1a50u },
+  { 0x020e1a80u, 0x020e1a84u },
+  { 0x020e1a90u, 0x020e2cd0u },
+  { 0x020e2ce0u, 0x02115b60u },
+  { 0x02115b64u, 0x02115bd0u },
+  { 0x02115bf0u, 0x02115f00u },
+  { 0x02115f38u, 0x02115fa0u },
+  { 0x02116120u, 0x021161c0u },
+  { 0x021161e0u, 0x02116230u },
+  { 0x02116250u, 0x02116360u },
+  { 0x02116400u, 0x021165b0u },
+  { 0x021165b4u, 0x02116680u },
+  { 0x02116684u, 0x02116690u },
+  { 0x02116730u, 0x021168d0u },
+  { 0x021168f0u, 0x02116950u },
+  { 0x021169f0u, 0x02117100u },
+  { 0x02117103u, 0x021171a0u },
+  { 0x021171d4u, 0x02117200u },
+  { 0x02117250u, 0x021186b8u },
+  { 0x021186d0u, 0x021187f4u },
+  { 0x021187f8u, 0x021197e8u },
+  { 0x021197ecu, 0x021197f4u },
+  { 0x021197f8u, 0x02119810u },
+  { 0x02119814u, 0x02119880u },
+  { 0x02119884u, 0x0211a360u },
+  { 0x0211a390u, 0x0211a440u },
+  { 0x0211a670u, 0x0211a6a0u },
+  { 0x0211a700u, 0x02120180u },
+  { 0x021203c0u, 0x021203f0u },
+  { 0x02120410u, 0x021204c0u },
+  { 0x02120520u, 0x021206e0u },
+  { 0x02120740u, 0x02120780u },
+  { 0x02120930u, 0x02120944u },
+  { 0x02120950u, 0x02120980u },
+  { 0x02120c10u, 0x02120c40u },
+  { 0x02120d50u, 0x02120d80u },
+  { 0x02121410u, 0x02121440u },
+  { 0x021214a0u, 0x021214e0u },
+  { 0x02121500u, 0x02121520u },
+  { 0x021219f0u, 0x02121a20u },
+  { 0x02121b30u, 0x02121b60u },
+  { 0x02121d70u, 0x02121d80u },
+  { 0x02121db0u, 0x02121dc0u },
+  { 0x02123cd0u, 0x02123dc0u },
+  { 0x02124db0u, 0x02124dc0u },
+  { 0x02124e10u, 0x02124e60u },
+  { 0x02125290u, 0x021252c0u },
+  { 0x02125370u, 0x02125380u },
+  { 0x02125410u, 0x02126960u },
+  { 0x021293b0u, 0x021293e0u },
+  { 0x02129f30u, 0x02129f60u },
+  { 0x02129fc0u, 0x0212a020u },
+  { 0x0212a0f0u, 0x0212a100u },
+  { 0x0212a2d0u, 0x02136260u },
+  { 0x02136310u, 0x02136360u },
+  { 0x02136390u, 0x021363c0u },
+  { 0x021365f0u, 0x02136620u },
+  { 0x02136970u, 0x02136980u },
+  { 0x02136e10u, 0x02136e20u },
+  { 0x02136fb0u, 0x02136fc0u },
+  { 0x02137150u, 0x02137160u },
+  { 0x02137250u, 0x02137260u },
+  { 0x02137310u, 0x02137340u },
+  { 0x021374d0u, 0x021374e0u },
+  { 0x021375c0u, 0x021375e0u },
+  { 0x02137630u, 0x02137840u },
+  { 0x02139a50u, 0x02139a60u },
+  { 0x02139ab0u, 0x02139ae0u },
+  { 0x02139d70u, 0x02139f20u },
+  { 0x02139f40u, 0x0213b770u },
+  { 0x0213b7a8u, 0x0213b818u },
+  { 0x0213b848u, 0x021402e8u },
+  { 0x021402f0u, 0x021402f4u },
+  { 0x021402fcu, 0x02140514u },
+  { 0x02140518u, 0x021405e0u },
+  { 0x021405e4u, 0x02142640u },
+  { 0x021427f0u, 0x02142860u },
+  { 0x02142890u, 0x02142900u },
+  { 0x02142b90u, 0x02142ba0u },
+  { 0x02142c90u, 0x02142cc0u },
+  { 0x02142dd0u, 0x02142e00u },
+  { 0x02142eb0u, 0x02142ec0u },
+  { 0x02142fb0u, 0x02142fc0u },
+  { 0x02143070u, 0x02143200u },
+  { 0x02143250u, 0x0214327cu },
+  { 0x0214328cu, 0x021432a8u },
+};
+static constexpr size_t kP3cMigratedSpanCount = sizeof(kP3cMigratedSpans) / sizeof(kP3cMigratedSpans[0]);
+static constexpr size_t kP3cMigratedPoisonBytes = 441359u;
+static volatile uint32_t s_g4_p3c_canary_hits = 0;
+static volatile uint32_t s_g4_p3c_tamper_hits = 0;
+extern "C" void g4r_rw_canary_check(uint32_t va, const void *caller_pc) {
+  size_t lo = 0, hi = kP3cMigratedSpanCount;
+  while (lo < hi) {
+    size_t mid = lo + (hi - lo) / 2;
+    if (va < kP3cMigratedSpans[mid].start_va) hi = mid;
+    else if (va >= kP3cMigratedSpans[mid].end_va) lo = mid + 1;
+    else {
+      uint32_t hit = __sync_add_and_fetch(&s_g4_p3c_canary_hits, 1u);
+      if (hit <= 32u) {
+        __android_log_print(ANDROID_LOG_ERROR, "Gangstar4Native",
+          "P3C CANARY HIT #%u: stale g4r_data(0x%08x) from pc=%p (migrated span [0x%08x..0x%08x))",
+          hit, va, caller_pc, kP3cMigratedSpans[mid].start_va, kP3cMigratedSpans[mid].end_va);
+      }
+#if defined(G4_RW_CANARY_TRAP_ABORT) && G4_RW_CANARY_TRAP_ABORT
+      __builtin_trap();
+#endif
+      return;
+    }
+  }
+}
+static void G4_P3C_PoisonMigratedSpans() {
+  for (size_t i = 0; i < kP3cMigratedSpanCount; ++i) {
+    uint32_t off = kP3cMigratedSpans[i].start_va - 0x20307e0u;
+    uint32_t len = kP3cMigratedSpans[i].end_va - kP3cMigratedSpans[i].start_va;
+    memset(g4_rwdata_image + off, 0xCD, len);
+  }
+  __android_log_print(ANDROID_LOG_INFO, "Gangstar4Native",
+    "P3C Canary: poisoned %zu spans (%zu bytes) in g4_rwdata_image with 0xCD",
+    kP3cMigratedSpanCount, kP3cMigratedPoisonBytes);
+}
+static void G4_P3C_VerifyCanaryIntact(const char *stage) {
+  uint32_t tampered = 0, first_va = 0;
+  uint8_t first_val = 0xCD;
+  for (size_t i = 0; i < kP3cMigratedSpanCount; ++i) {
+    uint32_t off = kP3cMigratedSpans[i].start_va - 0x20307e0u;
+    uint32_t len = kP3cMigratedSpans[i].end_va - kP3cMigratedSpans[i].start_va;
+    const uint8_t *p = g4_rwdata_image + off;
+    for (uint32_t k = 0; k < len; ++k) {
+      if (p[k] != 0xCDu) {
+        if (tampered == 0u) { first_va = kP3cMigratedSpans[i].start_va + k; first_val = p[k]; }
+        ++tampered;
+      }
+    }
+  }
+  if (tampered > 0u) {
+    __sync_add_and_fetch(&s_g4_p3c_tamper_hits, tampered);
+    __android_log_print(ANDROID_LOG_ERROR, "Gangstar4Native",
+      "P3C CANARY TAMPERED [%s]: %u bytes modified! first_va=0x%08x (got 0x%02x, want 0xCD) g4r_hits=%u",
+      stage, tampered, first_va, first_val, s_g4_p3c_canary_hits);
+#if defined(G4_RW_CANARY_TRAP_ABORT) && G4_RW_CANARY_TRAP_ABORT
+    __builtin_trap();
+#endif
+  } else {
+    __android_log_print(ANDROID_LOG_INFO, "Gangstar4Native",
+      "P3C Canary [%s]: INTACT (%zu spans, %zu bytes, g4r_hits=%u, tamper=0)",
+      stage, kP3cMigratedSpanCount, kP3cMigratedPoisonBytes, s_g4_p3c_canary_hits);
+  }
+}
+#endif
+// [P3C-CANARY-END]
 extern "C" void G4_ApplyRelocationsAndStringInit() {
   if (s_g4_relocs_applied) return;
   s_g4_relocs_applied = true;
@@ -51090,8 +51387,8 @@ extern "C" void G4_ApplyRelocationsAndStringInit() {
   const uintptr_t rw_base = reinterpret_cast<uintptr_t>(g4_rwdata_image);
 
   // Empty COW std::string Rep at 0x213B808 (12-byte header + NUL terminator)
-  uint32_t *empty_rep = reinterpret_cast<uint32_t *>(g4_rwdata_image + 0x10b028);
-  empty_rep[0] = 0; empty_rep[1] = 0; empty_rep[2] = 0; empty_rep[3] = 0;
+  // [P3C-RETIRED:3C-1a] uint32_t *empty_rep = reinterpret_cast<uint32_t *>(g4_rwdata_image + 0x10b028);
+  // [P3C-RETIRED:3C-1a] empty_rep[0] = 0; empty_rep[1] = 0; empty_rep[2] = 0; empty_rep[3] = 0;
 
   // === P3B2_APPLY_RODATA_SYM_RELOCS_BEGIN ===
   for (size_t i = 0; i < sizeof(kRodataSymRelocs) / sizeof(kRodataSymRelocs[0]); ++i) {
@@ -51150,6 +51447,11 @@ extern "C" void G4_ApplyRelocationsAndStringInit() {
   for (size_t i = 0; i < sizeof(ext_relocs) / sizeof(ext_relocs[0]); ++i) {
     *reinterpret_cast<uint32_t *>(g4_rwdata_image + ext_relocs[i].rw_off) = static_cast<uint32_t>(ext_relocs[i].val);
   }
+// [P3C-CANARY-BEGIN]
+#if defined(G4_RW_MIGRATION_CANARY) && G4_RW_MIGRATION_CANARY
+  G4_P3C_PoisonMigratedSpans();
+#endif
+// [P3C-CANARY-END]
 }
 
 static volatile int s_g4_ctor_idx = -1;
@@ -51190,6 +51492,11 @@ static void *g4_watchdog_thread(void *arg) {
   usleep(2000000);
   int stage = s_g4_boot_stage;
   int ctor = s_g4_ctor_idx;
+// [P3C-CANARY-BEGIN]
+#if defined(G4_RW_MIGRATION_CANARY) && G4_RW_MIGRATION_CANARY
+  G4_P3C_VerifyCanaryIntact("Watchdog_2s");
+#endif
+// [P3C-CANARY-END]
   // === P3A_WATCHDOG_LOG_BEGIN ===
   __android_log_print(ANDROID_LOG_INFO, "Gangstar4Native",
     "Watchdog 2s: stage=%d ctor_idx=%d migrated_vtables=%zu stale_vtable_hits=%u",
@@ -51205,6 +51512,11 @@ static void *g4_watchdog_thread(void *arg) {
       pulse == 0 ? 10 : 30,
       sizeof(kVtableRedirectMap) / sizeof(kVtableRedirectMap[0]),
       static_cast<unsigned>(s_g4_stale_vtable_hits));
+// [P3C-CANARY-BEGIN]
+#if defined(G4_RW_MIGRATION_CANARY) && G4_RW_MIGRATION_CANARY
+    G4_P3C_VerifyCanaryIntact(pulse == 0 ? "Watchdog_10s" : "Watchdog_30s");
+#endif
+// [P3C-CANARY-END]
   }
   return nullptr;
   // === P3A_WATCHDOG_LOG_END ===
@@ -51252,6 +51564,11 @@ extern "C" void G4_InitRelocatedDataAndConstructors() {
   s_g4_boot_stage = 100;
   __android_log_print(ANDROID_LOG_INFO, "Gangstar4Native",
     "InitRelocatedData: all %zu ctors DONE", sizeof(kInitArrayFns) / sizeof(kInitArrayFns[0]));
+// [P3C-CANARY-BEGIN]
+#if defined(G4_RW_MIGRATION_CANARY) && G4_RW_MIGRATION_CANARY
+  G4_P3C_VerifyCanaryIntact("InitArray_DONE");
+#endif
+// [P3C-CANARY-END]
 }
 
 __attribute__((constructor(101)))
@@ -51268,6 +51585,11 @@ __attribute__((visibility("default"))) JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM 
   s_g4_boot_stage = 150;
   jint ret = static_cast<jint>(g4_cpp_JNI_OnLoad(reinterpret_cast<uint32_t *>(vm)));
   s_g4_boot_stage = 200;
+// [P3C-CANARY-BEGIN]
+#if defined(G4_RW_MIGRATION_CANARY) && G4_RW_MIGRATION_CANARY
+  G4_P3C_VerifyCanaryIntact("JNI_OnLoad_DONE");
+#endif
+// [P3C-CANARY-END]
   __android_log_print(ANDROID_LOG_INFO, "Gangstar4Native", "JNI_OnLoad DONE ret=0x%x migrated_vtables=%zu stale_vtable_hits=%u", ret, sizeof(kVtableRedirectMap) / sizeof(kVtableRedirectMap[0]), static_cast<unsigned>(s_g4_stale_vtable_hits));
   return ret;
 }
