@@ -1754,16 +1754,8 @@ int gaia::Gaia_Seshat::PutData(gaia::Gaia::Self *a1, uint32_t *a2, void *a3, int
   char IsInitialized;
   char result;
   void *v13;
-  typedef char _g4_t_v14;
-  typedef uint16_t _g4_t_v15[3];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v14)) > _g4_s0 ? (12u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (26u + sizeof(_g4_t_v15)) > _g4_s1 ? (26u + sizeof(_g4_t_v15)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 26u);
+  char v14;
+  uint16_t v15[3];
 
   gaia::Gaia::GetInstance();
   IsInitialized = gaia::Gaia::IsInitialized();

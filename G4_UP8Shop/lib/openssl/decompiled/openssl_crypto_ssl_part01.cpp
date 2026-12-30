@@ -18720,13 +18720,7 @@ int EVP_PKEY_asn1_find_str(void **a1, char *s, size_t n)
   int i;
   int v6;
   const char *v7;
-  typedef void *_g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
+  void *v8;
 
   if ( n == -1 )
     n = strlen(s);

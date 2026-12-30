@@ -227,16 +227,13 @@ void sociallib::NumberPhonebookSNSWrapper::getUserData(sociallib::NumberPhoneboo
   uint32_t *v2;
   uint32_t *v3;
   uint32_t *v4;
-  typedef void *_g4_t_v5;
-  typedef uint32_t *_g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v5)) > _g4_s0 ? (4u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v6)) > _g4_s1 ? (8u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
+  union {
+    alignas(4) uint8_t _g4_raw[12];
+    void *_m0;
+    struct { uint8_t _p[4]; uint32_t *_m; } _s1;
+  } _g4_u0;
+  void *&v5 = _g4_u0._m0;
+  uint32_t *&v6 = _g4_u0._s1._m;
 
   sociallib::SNSRequestState::getParamListSize(a2);
   sociallib::SNSRequestState::getParamType(a2);
@@ -269,16 +266,13 @@ void sociallib::NumberPhonebookSNSWrapper::getUserNames(sociallib::NumberPhonebo
   uint32_t *v2;
   uint32_t *v3;
   uint32_t *v4;
-  typedef void *_g4_t_v5;
-  typedef uint32_t *_g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v5)) > _g4_s0 ? (4u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v6)) > _g4_s1 ? (8u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
+  union {
+    alignas(4) uint8_t _g4_raw[12];
+    void *_m0;
+    struct { uint8_t _p[4]; uint32_t *_m; } _s1;
+  } _g4_u0;
+  void *&v5 = _g4_u0._m0;
+  uint32_t *&v6 = _g4_u0._s1._m;
 
   sociallib::SNSRequestState::getParamListSize(a2);
   sociallib::SNSRequestState::getParamType(a2);

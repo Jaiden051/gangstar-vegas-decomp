@@ -164,13 +164,7 @@ grapher::ActorVariable::Self * grapher::ActorFile::ConnectActorToVariable(int a1
   grapher::ActorVariable::Self *result;
   grapher::ActorVariable::Self *v6;
   int PropertyIndex;
-  typedef char _g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
+  alignas(4) char v8;
 
   Actor = reinterpret_cast<grapher::ActorBase::Self *>(grapher::ActorFile::FindActor(a1, a2));
   v8 = 0;

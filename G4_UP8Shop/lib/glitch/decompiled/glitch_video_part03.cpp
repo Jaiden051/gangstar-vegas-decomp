@@ -3886,19 +3886,9 @@ int glitch::video::CMaterialRendererManager::SDriverCacheAccess::set(int a1, int
   glitch::video::CMaterial::Self *v8;
   bool v9;
   glitch::video::CMaterial::Self *v10;
-  typedef int *_g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef glitch::video::CMaterial::Self *_g4_t_v13[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v11)) > _g4_s0 ? (8u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v12)) > _g4_s1 ? (12u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v13)) > _g4_s2 ? (16u + sizeof(_g4_t_v13)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
+  int *v11;
+  int v12;
+  alignas(16) glitch::video::CMaterial::Self *v13[7];
 
   v13[6] = (glitch::video::CMaterial::Self *)&a1;
   v2 = a1;
@@ -6451,52 +6441,20 @@ int glitch::video::CMaterialRendererManager::SCreationState::makeTechnique(glitc
   glitch::video::CMaterialRendererManager::SCreationState::Self *v23;
   int v24;
   glitch::core::detail::SSharedStringHeapEntry::SData::Self *v25;
-  typedef glitch::core::Self *_g4_t_v26;
-  typedef bool _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef glitch::core::detail::SSharedStringHeapEntry::SData::Self *_g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef glitch::core::detail::SSharedStringHeapEntry::SData::Self *_g4_t_v32;
-  typedef bool _g4_t_v33;
-  typedef bool _g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef glitch::video::CMaterialRendererManager::SCreationState::Self *_g4_t_v36;
-  typedef uint8_t _g4_t_isProcessBufferHeapExcessEnabled;
-  typedef glitch::video::SRenderPass::Self *_g4_t_v38;
-  typedef volatile int32_t *_g4_t_v39[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v26)) > _g4_s0 ? (0u + sizeof(_g4_t_v26)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v27)) > _g4_s1 ? (4u + sizeof(_g4_t_v27)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v28)) > _g4_s2 ? (4u + sizeof(_g4_t_v28)) : _g4_s2,
-    _g4_s4 = (4u + sizeof(_g4_t_v29)) > _g4_s3 ? (4u + sizeof(_g4_t_v29)) : _g4_s3,
-    _g4_s5 = (4u + sizeof(_g4_t_v30)) > _g4_s4 ? (4u + sizeof(_g4_t_v30)) : _g4_s4,
-    _g4_s6 = (4u + sizeof(_g4_t_v31)) > _g4_s5 ? (4u + sizeof(_g4_t_v31)) : _g4_s5,
-    _g4_s7 = (4u + sizeof(_g4_t_v32)) > _g4_s6 ? (4u + sizeof(_g4_t_v32)) : _g4_s6,
-    _g4_s8 = (8u + sizeof(_g4_t_v33)) > _g4_s7 ? (8u + sizeof(_g4_t_v33)) : _g4_s7,
-    _g4_s9 = (8u + sizeof(_g4_t_v34)) > _g4_s8 ? (8u + sizeof(_g4_t_v34)) : _g4_s8,
-    _g4_s10 = (16u + sizeof(_g4_t_v35)) > _g4_s9 ? (16u + sizeof(_g4_t_v35)) : _g4_s9,
-    _g4_s11 = (16u + sizeof(_g4_t_v36)) > _g4_s10 ? (16u + sizeof(_g4_t_v36)) : _g4_s10,
-    _g4_s12 = (27u + sizeof(_g4_t_isProcessBufferHeapExcessEnabled)) > _g4_s11 ? (27u + sizeof(_g4_t_isProcessBufferHeapExcessEnabled)) : _g4_s11,
-    _g4_s13 = (28u + sizeof(_g4_t_v38)) > _g4_s12 ? (28u + sizeof(_g4_t_v38)) : _g4_s12,
-    _g4_s14 = (32u + sizeof(_g4_t_v39)) > _g4_s13 ? (32u + sizeof(_g4_t_v39)) : _g4_s13
+  glitch::core::Self *v26;
+  union {
+    bool v27;
+    int v28;
+    glitch::core::detail::SSharedStringHeapEntry::SData::Self *v29;
+    int v30;
+    int v31;
+    glitch::core::detail::SSharedStringHeapEntry::SData::Self *v32;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s14];
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 0u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 4u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 4u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 4u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 4u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 4u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 4u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 8u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 8u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 16u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 16u);
-  _g4_t_isProcessBufferHeapExcessEnabled &isProcessBufferHeapExcessEnabled = *reinterpret_cast<_g4_t_isProcessBufferHeapExcessEnabled *>(_g4_sf + 27u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 28u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 32u);
+  union { bool v33; bool v34; };
+  union { int v35; glitch::video::CMaterialRendererManager::SCreationState::Self *v36; };
+  uint8_t isProcessBufferHeapExcessEnabled;
+  glitch::video::SRenderPass::Self *v38;
+  alignas(16) volatile int32_t *v39[7];
 
   v1 = self;
   if ( *((uint32_t *)self + 2) != 0 )

@@ -21,19 +21,9 @@ void glf::remote::Controller::Construct(glf::EventReceiver::Self *a1, int a2, in
 {
   void *v3;
   glf::EventManager::Self *EventMgr;
-  typedef glf::Socket::Self *_g4_t_v5;
-  typedef glf::remote::Canvas::Self *_g4_t_v6;
-  typedef uint32_t _g4_t_v7[4];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v6)) > _g4_s1 ? (28u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v7)) > _g4_s2 ? (44u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 44u);
+  glf::Socket::Self *v5;
+  glf::remote::Canvas::Self *v6;
+  uint32_t v7[4];
 
   *((uint8_t *)a1 + 4) = 1;
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206E620);
@@ -491,22 +481,8 @@ int glf::remote::Controller::Connect(glf::remote::Controller::Self *self)
   bool v4;
   char *v5;
   char *v6;
-  typedef char *_g4_t_v7;
-  typedef char *_g4_t_v8;
-  typedef char *_g4_t_v9;
-  typedef char _g4_t_v10[20];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v7)) > _g4_s0 ? (4u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v8)) > _g4_s1 ? (4u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v9)) > _g4_s2 ? (4u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v10)) > _g4_s3 ? (24u + sizeof(_g4_t_v10)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 4u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 24u);
+  union { char *v7; char *v8; char *v9; };
+  alignas(8) char v10[20];
 
   v1 = (glf::Socket::Self *)((glf::remote::Controller::Self *)((char *)self + 28));
   if ( (int)glf::Socket::GetLastError((glf::remote::Controller::Self *)((char *)self + 28)) > 0 )
@@ -675,19 +651,15 @@ int glf::remote::Canvas::PostDrawShape(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int glf::remote::Canvas::PostSignal(int a1, int a2, char a3)
 {
-  typedef uint32_t _g4_t_v4[2];
-  typedef double _g4_t_v5;
-  typedef double _g4_t_v6[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v5)) > _g4_s1 ? (8u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v6)) > _g4_s2 ? (16u + sizeof(_g4_t_v6)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
+  union {
+    alignas(16) uint8_t _g4_raw[48];
+    uint32_t _m0[2];
+    struct { uint8_t _p[8]; double _m; } _s1;
+    struct { uint8_t _p[16]; double _m[4]; } _s2;
+  } _g4_u0;
+  uint32_t (&v4)[2] = _g4_u0._m0;
+  double &v5 = _g4_u0._s1._m;
+  double (&v6)[4] = _g4_u0._s2._m;
 
   LOBYTE(v4[1]) = 1;
   LODWORD(v6[1]) = 0;

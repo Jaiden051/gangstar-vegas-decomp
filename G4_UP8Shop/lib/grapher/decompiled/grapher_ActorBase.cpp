@@ -181,19 +181,9 @@ grapher::ActorBase::Self * grapher::ActorBase::Construct(grapher::ActorBase::Sel
   void *v2;
   grapher::ActorBase::Self *result;
   uint32_t *v4;
-  typedef char *_g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef uint32_t _g4_t_v7[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v5)) > _g4_s0 ? (4u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (26u + sizeof(_g4_t_v6)) > _g4_s1 ? (26u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v7)) > _g4_s2 ? (28u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 26u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
+  char *v5;
+  int v6;
+  uint32_t v7[4];
 
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2094BC8);
   *((uint32_t *)self + 1) = a2;
@@ -3104,28 +3094,12 @@ void grapher::ActorBase::AddProperty(int a1, int a2, void **a3, grapher::ActorVa
   int v18;
   void *v19;
   grapher::ActorProperty::Self *v20;
-  typedef void *_g4_t_s2;
-  typedef void *_g4_t_s1;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef uint32_t _g4_t_v26[9];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (4u + sizeof(_g4_t_s2)) > _g4_s0 ? (4u + sizeof(_g4_t_s2)) : _g4_s0,
-    _g4_s2 = (40u + sizeof(_g4_t_s1)) > _g4_s1 ? (40u + sizeof(_g4_t_s1)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v23)) > _g4_s2 ? (44u + sizeof(_g4_t_v23)) : _g4_s2,
-    _g4_s4 = (56u + sizeof(_g4_t_v24)) > _g4_s3 ? (56u + sizeof(_g4_t_v24)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v25)) > _g4_s4 ? (60u + sizeof(_g4_t_v25)) : _g4_s4,
-    _g4_s6 = (72u + sizeof(_g4_t_v26)) > _g4_s5 ? (72u + sizeof(_g4_t_v26)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_s2 &s2 = *reinterpret_cast<_g4_t_s2 *>(_g4_sf + 4u);
-  _g4_t_s1 &s1 = *reinterpret_cast<_g4_t_s1 *>(_g4_sf + 40u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 44u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 56u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 60u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 72u);
+  void *s2;
+  void *s1;
+  int v23;
+  int v24;
+  int v25;
+  alignas(8) uint32_t v26[9];
 
   if ( (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)((char *)&loc_4 + 1), (int)(uintptr_t)(s2)) != 0 )
   {

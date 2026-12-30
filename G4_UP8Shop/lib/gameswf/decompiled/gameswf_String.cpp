@@ -624,16 +624,8 @@ int gameswf::String::formatUnicodeText(gameswf::String::Self *self, gameswf::Sel
   char v6;
   char v7;
   uint8_t v8;
-  typedef unsigned int _g4_t_v9;
-  typedef char _g4_t_v10[28];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v9)) > _g4_s0 ? (12u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v10)) > _g4_s1 ? (16u + sizeof(_g4_t_v10)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 16u);
+  unsigned int v9;
+  alignas(16) char v10[28];
 
   for ( i = (char *)self + 1; ; ++i )
   {

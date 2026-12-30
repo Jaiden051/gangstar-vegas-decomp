@@ -1972,19 +1972,15 @@ char ** glotv3::Event::addKeyPair(int a1, uint8_t **a2, glotv3::EventValue::Self
 void glotv3::Event::setSmartCount(glotv3::Event::Self *self, void *a2)
 {
   uint32_t *v2;
-  typedef void *_g4_t_v3[10];
-  typedef int _g4_t_v4;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (40u + sizeof(_g4_t_v4)) > _g4_s1 ? (40u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v5)) > _g4_s2 ? (44u + sizeof(_g4_t_v5)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 40u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 44u);
+  union {
+    alignas(16) uint8_t _g4_raw[48];
+    void *_m0[10];
+    struct { uint8_t _p[40]; int _m; } _s1;
+    struct { uint8_t _p[44]; int _m; } _s2;
+  } _g4_u0;
+  void *(&v3)[10] = _g4_u0._m0;
+  int &v4 = _g4_u0._s1._m;
+  int &v5 = _g4_u0._s2._m;
 
   v3[2] = (void *)(uintptr_t)3;
   v3[6] = nullptr;
@@ -2012,19 +2008,15 @@ void glotv3::Event::setSmartCount(glotv3::Event::Self *self, void *a2)
 void glotv3::Event::setCount(glotv3::Event::Self *self, void *a2)
 {
   uint32_t *v2;
-  typedef void *_g4_t_v3[10];
-  typedef int _g4_t_v4;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (40u + sizeof(_g4_t_v4)) > _g4_s1 ? (40u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v5)) > _g4_s2 ? (44u + sizeof(_g4_t_v5)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 40u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 44u);
+  union {
+    alignas(16) uint8_t _g4_raw[48];
+    void *_m0[10];
+    struct { uint8_t _p[40]; int _m; } _s1;
+    struct { uint8_t _p[44]; int _m; } _s2;
+  } _g4_u0;
+  void *(&v3)[10] = _g4_u0._m0;
+  int &v4 = _g4_u0._s1._m;
+  int &v5 = _g4_u0._s2._m;
 
   v3[2] = (void *)(uintptr_t)3;
   v3[6] = nullptr;
@@ -2059,19 +2051,15 @@ void glotv3::Event::setSessionTime(glotv3::Event::Self *self, double a2)
 void glotv3::Event::setSessionId(glotv3::Event::Self *self, void *a2)
 {
   uint32_t *v2;
-  typedef void *_g4_t_v3[10];
-  typedef int _g4_t_v4;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (40u + sizeof(_g4_t_v4)) > _g4_s1 ? (40u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v5)) > _g4_s2 ? (44u + sizeof(_g4_t_v5)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 40u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 44u);
+  union {
+    alignas(16) uint8_t _g4_raw[48];
+    void *_m0[10];
+    struct { uint8_t _p[40]; int _m; } _s1;
+    struct { uint8_t _p[44]; int _m; } _s2;
+  } _g4_u0;
+  void *(&v3)[10] = _g4_u0._m0;
+  int &v4 = _g4_u0._s1._m;
+  int &v5 = _g4_u0._s2._m;
 
   v3[2] = (void *)(uintptr_t)3;
   v3[6] = nullptr;
@@ -2106,19 +2094,15 @@ void glotv3::Event::setGameTime(glotv3::Event::Self *self, double a2)
 void glotv3::Event::setConnectivity(int a1, void *a2)
 {
   uint32_t *v2;
-  typedef void *_g4_t_v3[10];
-  typedef int _g4_t_v4;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (40u + sizeof(_g4_t_v4)) > _g4_s1 ? (40u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v5)) > _g4_s2 ? (44u + sizeof(_g4_t_v5)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 40u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 44u);
+  union {
+    alignas(16) uint8_t _g4_raw[48];
+    void *_m0[10];
+    struct { uint8_t _p[40]; int _m; } _s1;
+    struct { uint8_t _p[44]; int _m; } _s2;
+  } _g4_u0;
+  void *(&v3)[10] = _g4_u0._m0;
+  int &v4 = _g4_u0._s1._m;
+  int &v5 = _g4_u0._s2._m;
 
   v3[2] = (void *)(uintptr_t)2;
   v3[6] = nullptr;
@@ -2364,19 +2348,15 @@ char ** glotv3::Event::addRootPair(int a1, uint8_t **a2, glotv3::EventValue::Sel
 void glotv3::Event::setEventType(glotv3::Event::Self *self, void *a2)
 {
   uint32_t *v2;
-  typedef void *_g4_t_v3[10];
-  typedef int _g4_t_v4;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (40u + sizeof(_g4_t_v4)) > _g4_s1 ? (40u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v5)) > _g4_s2 ? (44u + sizeof(_g4_t_v5)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 40u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 44u);
+  union {
+    alignas(16) uint8_t _g4_raw[48];
+    void *_m0[10];
+    struct { uint8_t _p[40]; int _m; } _s1;
+    struct { uint8_t _p[44]; int _m; } _s2;
+  } _g4_u0;
+  void *(&v3)[10] = _g4_u0._m0;
+  int &v4 = _g4_u0._s1._m;
+  int &v5 = _g4_u0._s2._m;
 
   v3[2] = (void *)(uintptr_t)3;
   v3[6] = nullptr;
@@ -2401,19 +2381,15 @@ void glotv3::Event::setEventType(glotv3::Event::Self *self, void *a2)
 void glotv3::Event::setToken(glotv3::Event::Self *self, void *a2)
 {
   uint32_t *v2;
-  typedef void *_g4_t_v3[10];
-  typedef int _g4_t_v4;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (40u + sizeof(_g4_t_v4)) > _g4_s1 ? (40u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v5)) > _g4_s2 ? (44u + sizeof(_g4_t_v5)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 40u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 44u);
+  union {
+    alignas(16) uint8_t _g4_raw[48];
+    void *_m0[10];
+    struct { uint8_t _p[40]; int _m; } _s1;
+    struct { uint8_t _p[44]; int _m; } _s2;
+  } _g4_u0;
+  void *(&v3)[10] = _g4_u0._m0;
+  int &v4 = _g4_u0._s1._m;
+  int &v5 = _g4_u0._s2._m;
 
   v3[2] = (void *)(uintptr_t)3;
   v3[6] = nullptr;
@@ -2441,19 +2417,14 @@ char ** glotv3::Event::addRootPair(int a1, uint8_t **a2, uint8_t **a3)
   uint8_t *src;
   unsigned int v5;
   uint8_t *v6;
-  typedef rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *_g4_t_dest;
-  typedef void *_g4_t_v9[3];
-  typedef int _g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_dest)) > _g4_s0 ? (0u + sizeof(_g4_t_dest)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v9)) > _g4_s1 ? (16u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v10)) > _g4_s2 ? (28u + sizeof(_g4_t_v10)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_dest &dest = *reinterpret_cast<_g4_t_dest *>(_g4_sf + 0u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
+  rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *dest;
+  union {
+    alignas(16) uint8_t _g4_raw[16];
+    void *_m0[3];
+    struct { uint8_t _p[12]; int _m; } _s1;
+  } _g4_u0;
+  void *(&v9)[3] = _g4_u0._m0;
+  int &v10 = _g4_u0._s1._m;
 
   n = nullptr;
   v10 = 0;

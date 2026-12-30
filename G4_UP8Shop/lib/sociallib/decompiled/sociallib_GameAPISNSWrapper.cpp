@@ -288,19 +288,14 @@ void sociallib::GameAPISNSWrapper::getUserData(sociallib::GameAPISNSWrapper::Sel
   uint32_t *v6;
   uint32_t *v7;
   uint32_t *v8;
-  typedef uint8_t _g4_t_v9[7];
-  typedef void *_g4_t_v10;
-  typedef uint8_t *_g4_t_v11;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (13u + sizeof(_g4_t_v9)) > _g4_s0 ? (13u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v10)) > _g4_s1 ? (20u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v11)) > _g4_s2 ? (24u + sizeof(_g4_t_v11)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 13u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 20u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 24u);
+  uint8_t v9[7];
+  union {
+    alignas(4) uint8_t _g4_raw[12];
+    void *_m0;
+    struct { uint8_t _p[4]; uint8_t *_m; } _s1;
+  } _g4_u0;
+  void *&v10 = _g4_u0._m0;
+  uint8_t *&v11 = _g4_u0._s1._m;
 
   if ( G4_VCALL<uint8_t>(self, 212) != 0 )
   {
@@ -544,22 +539,15 @@ void sociallib::GameAPISNSWrapper::getFriends(sociallib::GameAPISNSWrapper::Self
   uint32_t *v6;
   uint32_t *v7;
   uint32_t *v8;
-  typedef int _g4_t_IntParam;
-  typedef uint8_t _g4_t_v10[7];
-  typedef void *_g4_t_v11;
-  typedef uint8_t *_g4_t_v12;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_IntParam)) > _g4_s0 ? (12u + sizeof(_g4_t_IntParam)) : _g4_s0,
-    _g4_s2 = (29u + sizeof(_g4_t_v10)) > _g4_s1 ? (29u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (36u + sizeof(_g4_t_v11)) > _g4_s2 ? (36u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v12)) > _g4_s3 ? (40u + sizeof(_g4_t_v12)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_IntParam &IntParam = *reinterpret_cast<_g4_t_IntParam *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 29u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 36u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 40u);
+  int IntParam;
+  uint8_t v10[7];
+  union {
+    alignas(4) uint8_t _g4_raw[12];
+    void *_m0;
+    struct { uint8_t _p[4]; uint8_t *_m; } _s1;
+  } _g4_u0;
+  void *&v11 = _g4_u0._m0;
+  uint8_t *&v12 = _g4_u0._s1._m;
 
   if ( G4_VCALL<uint8_t>(self, 212) != 0 )
   {

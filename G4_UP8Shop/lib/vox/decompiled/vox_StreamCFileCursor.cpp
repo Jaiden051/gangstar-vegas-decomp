@@ -220,28 +220,11 @@ int vox::StreamCFileCursor::Serialize(uint32_t *a1, int a2, int a3, int16_t a4)
   int v25;
   uint8_t *v26;
   int v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef uint32_t _g4_t_v33[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v28)) > _g4_s0 ? (0u + sizeof(_g4_t_v28)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v29)) > _g4_s1 ? (0u + sizeof(_g4_t_v29)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v30)) > _g4_s2 ? (4u + sizeof(_g4_t_v30)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v31)) > _g4_s3 ? (12u + sizeof(_g4_t_v31)) : _g4_s3,
-    _g4_s5 = (26u + sizeof(_g4_t_v32)) > _g4_s4 ? (26u + sizeof(_g4_t_v32)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v33)) > _g4_s5 ? (28u + sizeof(_g4_t_v33)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 0u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 0u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 4u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 12u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 26u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 28u);
+  union { int v28; int v29; };
+  int v30;
+  int v31;
+  int v32;
+  uint32_t v33[8];
 
   v4 = *(uint32_t *)(a2 + 200);
   v5 = (uint8_t *)(a2 + 192);

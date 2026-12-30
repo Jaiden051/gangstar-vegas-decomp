@@ -584,16 +584,8 @@ int curl_easy_recv(int a1, void *a2, size_t a3, int *a4)
 {
   int result;
   int v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v7)) > _g4_s1 ? (12u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
+  alignas(8) int v6;
+  int v7;
 
   result = 43;
   if ( a1 != 0 )
@@ -7709,16 +7701,8 @@ int Curl_unencode_gzip_write(int *a1, int a2, int n)
   int v19;
   int v20;
   int v21;
-  typedef uint32_t *_g4_t_v22;
-  typedef uint32_t _g4_t_v23[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v22)) > _g4_s0 ? (12u + sizeof(_g4_t_v22)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v23)) > _g4_s1 ? (28u + sizeof(_g4_t_v23)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 12u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 28u);
+  uint32_t *v22;
+  uint32_t v23[4];
 
   v22 = (uint32_t *)(a2 + 136);
   v3 = *(uint32_t *)(a2 + 132);
@@ -10665,22 +10649,15 @@ int Curl_add_timecondition(int a1, char **a2)
   int v2;
   int v3;
   int v4;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8[6];
-  typedef int _g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (60u + sizeof(_g4_t_v7)) > _g4_s1 ? (60u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (68u + sizeof(_g4_t_v8)) > _g4_s2 ? (68u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (92u + sizeof(_g4_t_v9)) > _g4_s3 ? (92u + sizeof(_g4_t_v9)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 60u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 68u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 92u);
+  int v6;
+  int v7;
+  union {
+    alignas(4) uint8_t _g4_raw[44];
+    int _m0[6];
+    struct { uint8_t _p[24]; int _m; } _s1;
+  } _g4_u0;
+  int (&v8)[6] = _g4_u0._m0;
+  int &v9 = _g4_u0._s1._m;
 
   v2 = Curl_gmtime(*(uint32_t *)(a1 + 528), (int)(uintptr_t)(v8));
   if ( v2 != 0 )
@@ -11621,13 +11598,7 @@ int Curl_input_ntlm(int a1, char a2, uint8_t *a3)
   uint8_t *v10;
   unsigned int v11;
   const char *s1;
-  typedef void *_g4_t_v13;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v13)) > _g4_s0 ? (12u + sizeof(_g4_t_v13)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
+  void *v13;
 
   v3 = a3;
   v4 = (uint32_t *)(a1 + 608);
@@ -12543,19 +12514,14 @@ void Curl_expire(uint32_t *a1, int a2)
   int v9;
   int v10;
   int v11;
-  typedef uint32_t _g4_t_v12[4];
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v12)) > _g4_s0 ? (8u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v13)) > _g4_s1 ? (24u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v14)) > _g4_s2 ? (28u + sizeof(_g4_t_v14)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 8u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 24u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 28u);
+  alignas(8) uint32_t v12[4];
+  union {
+    alignas(8) uint8_t _g4_raw[8];
+    int _m0;
+    struct { uint8_t _p[4]; int _m; } _s1;
+  } _g4_u0;
+  int &v13 = _g4_u0._m0;
+  int &v14 = _g4_u0._s1._m;
 
   v2 = a1[2];
   if ( v2 != 0 )
@@ -12617,28 +12583,12 @@ int curl_multi_perform(int *a1, uint32_t *a2)
   int v3;
   int *v5;
   int v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef uint32_t *_g4_t_v10;
-  typedef uint32_t _g4_t_v11[5];
-  typedef uint32_t _g4_t_v12[8];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v7)) > _g4_s0 ? (4u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v8)) > _g4_s1 ? (8u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v9)) > _g4_s2 ? (12u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v10)) > _g4_s3 ? (16u + sizeof(_g4_t_v10)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v11)) > _g4_s4 ? (24u + sizeof(_g4_t_v11)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v12)) > _g4_s5 ? (44u + sizeof(_g4_t_v12)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 16u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 24u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 44u);
+  int v7;
+  int v8;
+  int v9;
+  uint32_t *v10;
+  alignas(8) uint32_t v11[5];
+  uint32_t v12[8];
 
   curlx_tvnow(v11);
   v2 = v11[0];
@@ -13734,16 +13684,13 @@ uint64_t * Curl_pgrsResetTimes(uint64_t *a1)
 void Curl_pgrsTime(int a1, int a2)
 {
   int v2;
-  typedef int _g4_t_v3;
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v3)) > _g4_s0 ? (8u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v4)) > _g4_s1 ? (12u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  union {
+    alignas(8) uint8_t _g4_raw[8];
+    int _m0;
+    struct { uint8_t _p[4]; int _m; } _s1;
+  } _g4_u0;
+  int &v3 = _g4_u0._m0;
+  int &v4 = _g4_u0._s1._m;
 
   switch ( a2 )
   {

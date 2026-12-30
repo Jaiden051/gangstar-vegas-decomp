@@ -3315,34 +3315,23 @@ int sub_C15940(int a1)
   int *v10;
   int *v11;
   int v12;
-  typedef glf::Self *_g4_t_v13;
-  typedef uint8_t _g4_t_v14[32];
-  typedef int _g4_t_v15[6];
-  typedef char _g4_t_v16;
-  typedef char _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef char _g4_t_v19;
-  typedef int _g4_t_v20;
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_v13)) > _g4_s0 ? (12u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v14)) > _g4_s1 ? (24u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (56u + sizeof(_g4_t_v15)) > _g4_s2 ? (56u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (80u + sizeof(_g4_t_v16)) > _g4_s3 ? (80u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (81u + sizeof(_g4_t_v17)) > _g4_s4 ? (81u + sizeof(_g4_t_v17)) : _g4_s4,
-    _g4_s6 = (84u + sizeof(_g4_t_v18)) > _g4_s5 ? (84u + sizeof(_g4_t_v18)) : _g4_s5,
-    _g4_s7 = (88u + sizeof(_g4_t_v19)) > _g4_s6 ? (88u + sizeof(_g4_t_v19)) : _g4_s6,
-    _g4_s8 = (92u + sizeof(_g4_t_v20)) > _g4_s7 ? (92u + sizeof(_g4_t_v20)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 24u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 56u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 80u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 81u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 84u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 88u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 92u);
+  glf::Self *v13;
+  alignas(8) uint8_t v14[32];
+  union {
+    alignas(8) uint8_t _g4_raw[40];
+    int _m0[6];
+    struct { uint8_t _p[24]; char _m; } _s1;
+    struct { uint8_t _p[25]; char _m; } _s2;
+    struct { uint8_t _p[28]; int _m; } _s3;
+    struct { uint8_t _p[32]; char _m; } _s4;
+    struct { uint8_t _p[36]; int _m; } _s5;
+  } _g4_u0;
+  int (&v15)[6] = _g4_u0._m0;
+  char &v16 = _g4_u0._s1._m;
+  char &v17 = _g4_u0._s2._m;
+  int &v18 = _g4_u0._s3._m;
+  char &v19 = _g4_u0._s4._m;
+  int &v20 = _g4_u0._s5._m;
 
   G4_VCALL<void>(a1, 40, 1, 1);
   G4_VCALL<void>(a1, 40, 1024, 0);

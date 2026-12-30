@@ -523,16 +523,8 @@ int sub_C73010(int a1, char *a2, int a3)
   int v13;
   volatile int32_t *v14;
   int v15;
-  typedef uint8_t _g4_t_v16[5];
-  typedef int _g4_t_v17[9];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (3u + sizeof(_g4_t_v16)) > _g4_s0 ? (3u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v17)) > _g4_s1 ? (8u + sizeof(_g4_t_v17)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 3u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 8u);
+  uint8_t v16[5];
+  alignas(8) int v17[9];
 
   v3 = a1 + 308;
   sub_1900810(a1 + 308);

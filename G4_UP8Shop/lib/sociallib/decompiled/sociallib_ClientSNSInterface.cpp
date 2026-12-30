@@ -367,37 +367,28 @@ int sociallib::ClientSNSInterface::checkGlotInitAndTrackFacebook()
   int v7;
   volatile int32_t *v8;
   volatile int32_t *v9;
-  typedef glotv3::Event::Self *_g4_t_v10;
-  typedef glotv3::Event::Self *_g4_t_v11;
-  typedef uint8_t _g4_t_v12;
-  typedef glotv3::TrackingManager::Self *_g4_t_v13;
-  typedef volatile int32_t *_g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef volatile int32_t *_g4_t_v16;
-  typedef glotv3::Event::Self *_g4_t_v17;
-  typedef volatile int32_t *_g4_t_v18;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v10)) > _g4_s0 ? (12u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v11)) > _g4_s1 ? (12u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v12)) > _g4_s2 ? (12u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v13)) > _g4_s3 ? (24u + sizeof(_g4_t_v13)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v14)) > _g4_s4 ? (28u + sizeof(_g4_t_v14)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v15)) > _g4_s5 ? (32u + sizeof(_g4_t_v15)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v16)) > _g4_s6 ? (36u + sizeof(_g4_t_v16)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v17)) > _g4_s7 ? (40u + sizeof(_g4_t_v17)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v18)) > _g4_s8 ? (44u + sizeof(_g4_t_v18)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 24u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 28u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 32u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 36u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 40u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 44u);
+  union { glotv3::Event::Self *v10; glotv3::Event::Self *v11; uint8_t v12; };
+  union {
+    alignas(8) uint8_t _g4_raw[8];
+    glotv3::TrackingManager::Self *_m0;
+    struct { uint8_t _p[4]; volatile int32_t *_m; } _s1;
+  } _g4_u0;
+  glotv3::TrackingManager::Self *&v13 = _g4_u0._m0;
+  volatile int32_t *&v14 = _g4_u0._s1._m;
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    int _m0;
+    struct { uint8_t _p[4]; volatile int32_t *_m; } _s1;
+  } _g4_u1;
+  int &v15 = _g4_u1._m0;
+  volatile int32_t *&v16 = _g4_u1._s1._m;
+  union {
+    alignas(8) uint8_t _g4_raw[8];
+    glotv3::Event::Self *_m0;
+    struct { uint8_t _p[4]; volatile int32_t *_m; } _s1;
+  } _g4_u2;
+  glotv3::Event::Self *&v17 = _g4_u2._m0;
+  volatile int32_t *&v18 = _g4_u2._s1._m;
 
   result = sociallib::ClientSNSInterface::facebookInstallTrackingUrl;
   if ( *(uint32_t *)(sociallib::ClientSNSInterface::facebookInstallTrackingUrl - 12) != 0 )

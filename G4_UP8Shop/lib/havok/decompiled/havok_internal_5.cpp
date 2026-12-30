@@ -901,13 +901,7 @@ int sub_17DF440(int a1, int a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_17DF4B0()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  union { alignas(16) int v1; uint8_t _g4_pad_v1[112]; };
 
   hkClass::Construct(
     (hkClass::Self *)&hkpStaticCompoundShapeInstanceClass,

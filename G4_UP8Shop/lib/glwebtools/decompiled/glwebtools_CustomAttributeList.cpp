@@ -151,19 +151,9 @@ char * glwebtools::CustomAttributeList::opIndex(glwebtools::CustomAttribute::Sel
   void *v3;
   void *v4;
   char *result;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef uint32_t _g4_t_v8[5];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v7)) > _g4_s1 ? (20u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v8)) > _g4_s2 ? (24u + sizeof(_g4_t_v8)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 20u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 24u);
+  int v6;
+  int v7;
+  alignas(8) uint32_t v8[5];
 
   g4_std::string::construct_copy(&v7, a2);
   glwebtools::CustomArgument::Construct((glwebtools::CustomArgument::Self *)v8, (char *)&unk_1B15112);
@@ -198,16 +188,8 @@ std::_Rb_tree<glwebtools::CustomAttribute::Self, glwebtools::CustomAttribute::Se
 {
   void *v3;
   void *v4;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v6)) > _g4_s0 ? (4u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v7)) > _g4_s1 ? (8u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
+  int v6;
+  union { alignas(8) int v7; uint8_t _g4_pad_v7[8]; };
 
   g4_std::string::construct_copy(&v6, a3);
   glwebtools::CustomArgument::Construct((glwebtools::CustomArgument::Self *)&v7, (char *)&unk_1B15112);
@@ -239,25 +221,10 @@ bool glwebtools::CustomAttributeList::count(glwebtools::CustomAttribute::Self *a
   bool result;
   void *v3;
   void *v4;
-  typedef bool _g4_t_v5;
-  typedef bool _g4_t_v6;
-  typedef glwebtools::CustomAttribute::Self *_g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v6)) > _g4_s1 ? (8u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v7)) > _g4_s2 ? (12u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v8)) > _g4_s3 ? (20u + sizeof(_g4_t_v8)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v9)) > _g4_s4 ? (24u + sizeof(_g4_t_v9)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 20u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 24u);
+  union { bool v5; bool v6; };
+  glwebtools::CustomAttribute::Self *v7;
+  int v8;
+  union { alignas(8) int v9; uint8_t _g4_pad_v9[8]; };
 
   g4_std::string::construct_copy(&v8, a2);
   glwebtools::CustomArgument::Construct((glwebtools::CustomArgument::Self *)&v9, (char *)&unk_1B15112);

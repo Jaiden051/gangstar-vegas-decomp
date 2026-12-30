@@ -97,16 +97,8 @@ int glotv3::TrackingManager::GetCurrentSessionTime(glotv3::TrackingManager::Self
   __m128d v3;
   __m128d v4;
   __m128d v5;
-  typedef int64_t _g4_t_v7[3];
-  typedef glotv3::TrackingManager::Self **_g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v8)) > _g4_s1 ? (24u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 24u);
+  alignas(16) int64_t v7[3];
+  glotv3::TrackingManager::Self **v8;
 
   v8 = &self;
   sub_18FE850((uint32_t *)v7, (int)(uintptr_t)self + 52);

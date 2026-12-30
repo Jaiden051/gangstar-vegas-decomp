@@ -1987,19 +1987,15 @@ long double gameswf::CharacterHandle::getRotation(gameswf::CharacterHandle::Self
 // ----------------------------------------------------------------------------
 gameswf::CharacterHandle::Self * gameswf::CharacterHandle::getPosition(gameswf::CharacterHandle::Self *self, gameswf::CharacterHandle::Self *a2)
 {
-  typedef uint8_t _g4_t_v3[8];
-  typedef int _g4_t_v4;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v3)) > _g4_s0 ? (8u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v4)) > _g4_s1 ? (16u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v5)) > _g4_s2 ? (28u + sizeof(_g4_t_v5)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 16u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 28u);
+  union {
+    alignas(8) uint8_t _g4_raw[24];
+    uint8_t _m0[8];
+    struct { uint8_t _p[8]; int _m; } _s1;
+    struct { uint8_t _p[20]; int _m; } _s2;
+  } _g4_u0;
+  uint8_t (&v3)[8] = _g4_u0._m0;
+  int &v4 = _g4_u0._s1._m;
+  int &v5 = _g4_u0._s2._m;
 
   gameswf::CharacterHandle::getMatrix((gameswf::CharacterHandle::Self *)v3, a2);
   *(uint32_t *)self = v4;
@@ -2046,19 +2042,15 @@ gameswf::CharacterHandle::Self * gameswf::CharacterHandle::getWorldMatrix(gamesw
 // ----------------------------------------------------------------------------
 gameswf::CharacterHandle::Self * gameswf::CharacterHandle::getWorldPosition(gameswf::CharacterHandle::Self *self, gameswf::CharacterHandle::Self *a2)
 {
-  typedef uint8_t _g4_t_v3[8];
-  typedef int _g4_t_v4;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v3)) > _g4_s0 ? (8u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v4)) > _g4_s1 ? (16u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v5)) > _g4_s2 ? (28u + sizeof(_g4_t_v5)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 16u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 28u);
+  union {
+    alignas(8) uint8_t _g4_raw[24];
+    uint8_t _m0[8];
+    struct { uint8_t _p[8]; int _m; } _s1;
+    struct { uint8_t _p[20]; int _m; } _s2;
+  } _g4_u0;
+  uint8_t (&v3)[8] = _g4_u0._m0;
+  int &v4 = _g4_u0._s1._m;
+  int &v5 = _g4_u0._s2._m;
 
   gameswf::CharacterHandle::getWorldMatrix((gameswf::CharacterHandle::Self *)v3, a2);
   *(uint32_t *)self = v4;
@@ -2191,28 +2183,19 @@ gameswf::Character::Self * gameswf::CharacterHandle::setRotation(gameswf::Charac
 {
   gameswf::CharacterHandle::Self *v2;
   float v3; // xmm5_4
-  typedef float _g4_t_v5;
-  typedef float _g4_t_v6;
-  typedef float _g4_t_v7;
-  typedef float _g4_t_v8;
-  typedef float _g4_t_v9;
-  typedef gameswf::CharacterHandle::Self **_g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v6)) > _g4_s1 ? (24u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v7)) > _g4_s2 ? (28u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v8)) > _g4_s3 ? (36u + sizeof(_g4_t_v8)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v9)) > _g4_s4 ? (40u + sizeof(_g4_t_v9)) : _g4_s4,
-    _g4_s6 = (56u + sizeof(_g4_t_v10)) > _g4_s5 ? (56u + sizeof(_g4_t_v10)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 24u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 36u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 40u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 56u);
+  float v5;
+  union {
+    alignas(8) uint8_t _g4_raw[24];
+    float _m0;
+    struct { uint8_t _p[4]; float _m; } _s1;
+    struct { uint8_t _p[12]; float _m; } _s2;
+    struct { uint8_t _p[16]; float _m; } _s3;
+  } _g4_u0;
+  float &v6 = _g4_u0._m0;
+  float &v7 = _g4_u0._s1._m;
+  float &v8 = _g4_u0._s2._m;
+  float &v9 = _g4_u0._s3._m;
+  gameswf::CharacterHandle::Self **v10;
 
   v10 = &self;
   v2 = self;
@@ -2428,16 +2411,13 @@ gameswf::CharacterHandle::Self * gameswf::CharacterHandle::getCxForm(gameswf::Ch
 // ----------------------------------------------------------------------------
 long double gameswf::CharacterHandle::getAlpha(gameswf::CharacterHandle::Self *self)
 {
-  typedef uint8_t _g4_t_v2[24];
-  typedef float _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v2)) > _g4_s0 ? (0u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v3)) > _g4_s1 ? (24u + sizeof(_g4_t_v3)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 0u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 24u);
+  union {
+    alignas(16) uint8_t _g4_raw[32];
+    uint8_t _m0[24];
+    struct { uint8_t _p[24]; float _m; } _s1;
+  } _g4_u0;
+  uint8_t (&v2)[24] = _g4_u0._m0;
+  float &v3 = _g4_u0._s1._m;
 
   gameswf::CharacterHandle::getCxForm((gameswf::CharacterHandle::Self *)v2, self);
   return v3;

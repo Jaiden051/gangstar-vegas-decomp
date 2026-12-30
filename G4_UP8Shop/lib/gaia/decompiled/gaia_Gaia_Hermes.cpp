@@ -502,16 +502,8 @@ int gaia::Gaia_Hermes::UnSubscribeFromList(gaia::Gaia_Hermes::Self *self, gaia::
 {
   Json::Value::Self *v2;
   void *v3;
-  typedef uint16_t _g4_t_v5[3];
-  typedef uint8_t _g4_t_v6[28];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (10u + sizeof(_g4_t_v5)) > _g4_s0 ? (10u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v6)) > _g4_s1 ? (16u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 10u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
+  uint16_t v5[3];
+  alignas(16) uint8_t v6[28];
 
   gaia::Gaia::GetInstance();
   if ( (uint8_t)gaia::Gaia::IsInitialized() != 0 )
@@ -544,16 +536,8 @@ int gaia::Gaia_Hermes::SubscribeToList(gaia::Gaia_Hermes::Self *self, gaia::Gaia
 {
   Json::Value::Self *v2;
   void *v3;
-  typedef uint16_t _g4_t_v5[3];
-  typedef uint8_t _g4_t_v6[28];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (10u + sizeof(_g4_t_v5)) > _g4_s0 ? (10u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v6)) > _g4_s1 ? (16u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 10u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
+  uint16_t v5[3];
+  alignas(16) uint8_t v6[28];
 
   gaia::Gaia::GetInstance();
   if ( (uint8_t)gaia::Gaia::IsInitialized() != 0 )

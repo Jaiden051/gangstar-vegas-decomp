@@ -135,19 +135,9 @@ bool gaia::Gaia_Janus::IsLoggedIn(int a1, int a2, const void **a3)
   size_t n;
   int v11;
   bool result;
-  typedef bool _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef const void *_g4_t_s2[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v13)) > _g4_s0 ? (12u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (26u + sizeof(_g4_t_v14)) > _g4_s1 ? (26u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_s2)) > _g4_s2 ? (28u + sizeof(_g4_t_s2)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 26u);
-  _g4_t_s2 &s2 = *reinterpret_cast<_g4_t_s2 *>(_g4_sf + 28u);
+  bool v13;
+  int v14;
+  const void *s2[8];
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(s2), (char *)&unk_1B15112, (int)(uintptr_t)(&v14));
   if ( a2 == 19 )

@@ -1045,22 +1045,15 @@ int hkgpTopology::Edge_hkgpMeshBase_Edge_hkgpMe_5ece7f::applyFan_hkgpMesh_FanEdg
   int v6;
   int v8;
   int v9;
-  typedef int _g4_t_v10;
-  typedef unsigned int _g4_t_v11;
-  typedef unsigned int _g4_t_v12;
-  typedef int _g4_t_v13;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v10)) > _g4_s0 ? (12u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v11)) > _g4_s1 ? (24u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v12)) > _g4_s2 ? (32u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v13)) > _g4_s3 ? (36u + sizeof(_g4_t_v13)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 24u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 32u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 36u);
+  int v10;
+  unsigned int v11;
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    unsigned int _m0;
+    struct { uint8_t _p[4]; int _m; } _s1;
+  } _g4_u0;
+  unsigned int &v12 = _g4_u0._m0;
+  int &v13 = _g4_u0._s1._m;
 
   v2 = a1[1];
   v11 = *a1;
@@ -5141,13 +5134,7 @@ int sub_1690830(int a1, int a2)
 // ============================================================================
 uint32_t *sub_16908A0()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  union { alignas(16) int v1; uint8_t _g4_pad_v1[22]; };
 
   hkClass::Construct(
     (hkClass::Self *)&hkpListShapeChildInfoClass,
@@ -5368,13 +5355,7 @@ int sub_1692B40(int a1, int a2)
 // ============================================================================
 uint32_t *sub_1692B90()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  union { alignas(16) int v1; uint8_t _g4_pad_v1[9]; };
 
   *(uintptr_t *)(unk_20C7520) = (uintptr_t)(hkpWeldingUtilityWeldingTypeEnum[0]);
   hkClass::Construct(
@@ -5462,13 +5443,7 @@ void (**sub_1692CA0(int a1, int a2))(hkpSingleShapeContainer::Self *__hidden sel
 // ============================================================================
 uint32_t *sub_1692D90()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  union { alignas(16) int v1; uint8_t _g4_pad_v1[17]; };
 
   hkClass::Construct(
     (hkClass::Self *)&hkMoppBvTreeShapeBaseClass,
@@ -5583,13 +5558,7 @@ int sub_16933A0(int a1, int a2)
 // ============================================================================
 uint32_t *sub_16933F0()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  union { alignas(16) int v1; uint8_t _g4_pad_v1[9]; };
 
   hkClass::Construct(
     (hkClass::Self *)&hkpMultiSphereShapeClass,
@@ -5852,13 +5821,7 @@ int sub_1693840(int a1, int a2)
 // ============================================================================
 uint32_t *sub_1693890()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  union { alignas(16) int v1; uint8_t _g4_pad_v1[100]; };
 
   hkClass::Construct(
     (hkClass::Self *)&hkpConvexVerticesShapeClass,
@@ -5941,13 +5904,7 @@ int sub_1693A70(int a1, int a2)
 // ============================================================================
 uint32_t *sub_1693AC0()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  union { alignas(16) int v1; uint8_t _g4_pad_v1[9]; };
 
   hkClass::Construct(
     (hkClass::Self *)&hkpCapsuleShapeClass,
@@ -6093,13 +6050,7 @@ int sub_1696A60(int a1, int a2)
 // ============================================================================
 uint32_t *sub_1696AB0()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  union { alignas(16) int v1; uint8_t _g4_pad_v1[9]; };
 
   hkClass::Construct(
     (hkClass::Self *)&hkpBoxShapeClass,
@@ -6527,13 +6478,7 @@ void (**sub_1699A60(int a1, int a2))(hkpSphereShape::Self *__hidden self)
 // ============================================================================
 uint32_t *sub_1699AB0()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  union { alignas(16) int v1; uint8_t _g4_pad_v1[20]; };
 
   hkClass::Construct(
     (hkClass::Self *)&hkpSphereShapeClass,
@@ -6898,13 +6843,7 @@ int sub_169AC90(int a1, int a2)
 // ============================================================================
 uint32_t *sub_169AD00()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  union { alignas(16) int v1; uint8_t _g4_pad_v1[9]; };
 
   hkClass::Construct(
     (hkClass::Self *)&hkpMultiRayShapeRayClass,
@@ -7443,13 +7382,7 @@ int sub_169BA70(int a1, int a2)
 // ============================================================================
 uint32_t *sub_169BAC0()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  union { alignas(16) int v1; uint8_t _g4_pad_v1[24]; };
 
   hkClass::Construct(
     (hkClass::Self *)&hkpConvexListShapeClass,
@@ -7506,13 +7439,7 @@ void (**sub_169BBD0(int a1, int a2))(hkpCylinderShape::Self *__hidden self)
 // ============================================================================
 uint32_t *sub_169BC20()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  union { alignas(16) int v1; uint8_t _g4_pad_v1[9]; };
 
   hkClass::Construct(
     (hkClass::Self *)&hkpCylinderShapeClass,
@@ -7843,13 +7770,7 @@ int sub_16A3870(int a1, int a2)
 // ============================================================================
 uint32_t *sub_16A38C0()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  union { alignas(16) int v1; uint8_t _g4_pad_v1[24]; };
 
   hkClass::Construct(
     (hkClass::Self *)&hkpConvexTranslateShapeClass,
@@ -9262,13 +9183,7 @@ int sub_16B4920(int a1, int a2)
 // ============================================================================
 uint32_t *sub_16B4970()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  union { alignas(16) int v1; uint8_t _g4_pad_v1[20]; };
 
   hkClass::Construct(
     (hkClass::Self *)&hkpTransformShapeClass,
@@ -9325,13 +9240,7 @@ int sub_16B4A80(int a1, int a2)
 // ============================================================================
 uint32_t *sub_16B4AD0()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  union { alignas(16) int v1; uint8_t _g4_pad_v1[24]; };
 
   hkClass::Construct(
     (hkClass::Self *)&hkpConvexTransformShapeClass,
@@ -9388,13 +9297,7 @@ int sub_16B6660(int a1, int a2)
 // ============================================================================
 uint32_t *sub_16B66B0()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  union { alignas(16) int v1; uint8_t _g4_pad_v1[24]; };
 
   hkClass::Construct(
     (hkClass::Self *)&hkpBvShapeClass,
@@ -9529,13 +9432,7 @@ void (**sub_16BFFB0(int a1, int a2))(hkpShapeBase::Self * self)
 // ============================================================================
 uint32_t *sub_16C0000()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  union { alignas(16) int v1; uint8_t _g4_pad_v1[9]; };
 
   hkClass::Construct(
     (hkClass::Self *)&hkpShapeBaseClass,
@@ -9724,13 +9621,7 @@ int sub_16C1D60(uint32_t *a1)
 // ============================================================================
 uint32_t *sub_16C1EF0()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 304u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  union { alignas(16) int v1; uint8_t _g4_pad_v1[212]; };
 
   hkClass::Construct(
     (hkClass::Self *)&hkpCompressedMeshShapeChunkClass,

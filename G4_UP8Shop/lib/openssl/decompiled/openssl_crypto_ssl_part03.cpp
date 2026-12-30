@@ -4011,13 +4011,7 @@ int EVP_PKEY_type(int a1)
 {
   int *v1;
   int v2;
-  typedef uint32_t *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  uint32_t *v4;
 
   v1 = (int *)EVP_PKEY_asn1_find(&v4, a1);
   v2 = 0;
@@ -5028,13 +5022,7 @@ void * EVP_PKEY_new_mac_key(int a1, int a2, int a3, int a4)
 {
   int *v4;
   void *result;
-  typedef void *_g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  void *v6;
 
   v6 = nullptr;
   v4 = (int *)EVP_PKEY_CTX_new_id(a1, a2);
@@ -6391,22 +6379,10 @@ char ** OBJ_txt2obj(char *a1, int a2)
   int v4;
   uint8_t *v5;
   void *v6;
-  typedef int _g4_t_v8;
-  typedef size_t _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef void *_g4_t_v11;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v8)) > _g4_s0 ? (8u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v9)) > _g4_s1 ? (12u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v10)) > _g4_s2 ? (24u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v11)) > _g4_s3 ? (28u + sizeof(_g4_t_v11)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 24u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
+  int v8;
+  size_t v9;
+  alignas(8) int v10;
+  void *v11;
 
   if ( a2 == 0 )
   {

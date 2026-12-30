@@ -1416,13 +1416,7 @@ uint32_t * sub_15830A0(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_1583110()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  alignas(16) int v1;
 
   hkClass::Construct(
     (hkClass::Self *)&hkGeometryTriangleClass,
@@ -1811,13 +1805,7 @@ int sub_1591930(int a1, int a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_15919A0()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  union { alignas(16) int v1; uint8_t _g4_pad_v1[36]; };
 
   hkClass::Construct(
     (hkClass::Self *)&hkcdPlanarCsgOperandGeomSourceClass,
@@ -2305,13 +2293,7 @@ int sub_159A350(int a1, int a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_159A400()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  alignas(16) int v1;
 
   dword_20C7240 = (int)hkcdShapeDispatchTypeShapeDispatchTypeEnumEnum;
   dword_20C7270 = (int)hkcdShapeInfoCodecTypeShapeInfoCodecTypeEnumEnum;

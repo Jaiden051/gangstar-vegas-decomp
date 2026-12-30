@@ -6562,16 +6562,13 @@ int zip_unchange_data(int a1)
 int Java_com_gameloft_android_GAND_GloftGGSS_GLUtils_controller_NativeBridgeHIDControllers_NativeControllerDisconnected()
 {
   void *v0;
-  typedef bool _g4_t_v2[4];
-  typedef uint32_t _g4_t_v3[2];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (10u + sizeof(_g4_t_v2)) > _g4_s0 ? (10u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v3)) > _g4_s1 ? (12u + sizeof(_g4_t_v3)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 10u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  union {
+    alignas(8) uint8_t _g4_raw[12];
+    struct { uint8_t _p[2]; bool _m[4]; } _s0;
+    struct { uint8_t _p[4]; uint32_t _m[2]; } _s1;
+  } _g4_u0;
+  bool (&v2)[4] = _g4_u0._s0._m;
+  uint32_t (&v3)[2] = _g4_u0._s1._m;
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)v3, (char *)&unk_1B15112, (int)(uintptr_t)v2);
   g4_std::string::assign_str(&acp_utils::HidController::s_ControllerName, v3);
@@ -6592,16 +6589,8 @@ int Java_com_gameloft_android_GAND_GloftGGSS_GLUtils_controller_NativeBridgeHIDC
 {
   char *v3;
   void *v4;
-  typedef int _g4_t_v6;
-  typedef uint32_t _g4_t_v7[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (10u + sizeof(_g4_t_v6)) > _g4_s0 ? (10u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v7)) > _g4_s1 ? (12u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 10u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
+  int v6;
+  uint32_t v7[4];
 
   v3 = (char *)G4_VCALL<int>(a1, 676, a3, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)v7, v3, (int)(uintptr_t)&v6);

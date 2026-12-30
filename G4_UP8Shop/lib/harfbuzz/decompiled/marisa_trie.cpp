@@ -520,16 +520,8 @@ int marisa::read(int a1, marisa::grimoire::trie::LoudsTrie::Self **a2)
   marisa::grimoire::trie::LoudsTrie::Self *v2;
   marisa::grimoire::trie::LoudsTrie::Self *v3;
   marisa::grimoire::trie::LoudsTrie::Self *v4;
-  typedef marisa::grimoire::trie::LoudsTrie::Self *_g4_t_v6;
-  typedef uint8_t _g4_t_v7[16];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v7)) > _g4_s1 ? (16u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 16u);
+  marisa::grimoire::trie::LoudsTrie::Self *v6;
+  alignas(16) uint8_t v7[16];
 
   if ( a2 == nullptr )
     abort();
@@ -571,16 +563,8 @@ void marisa::fread(int a1, marisa::grimoire::trie::LoudsTrie::Self **a2)
   marisa::grimoire::trie::LoudsTrie::Self *v2;
   marisa::grimoire::trie::LoudsTrie::Self *v3;
   marisa::grimoire::trie::LoudsTrie::Self *v4;
-  typedef marisa::grimoire::trie::LoudsTrie::Self *_g4_t_v5;
-  typedef uint8_t _g4_t_v6[16];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v6)) > _g4_s1 ? (16u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
+  marisa::grimoire::trie::LoudsTrie::Self *v5;
+  alignas(16) uint8_t v6[16];
 
   if ( a1 == 0 || a2 == nullptr )
     abort();
@@ -612,16 +596,8 @@ void marisa::Trie::read(marisa::grimoire::trie::LoudsTrie::Self **self, int a2)
   marisa::grimoire::trie::LoudsTrie::Self *v2;
   marisa::grimoire::trie::LoudsTrie::Self *v3;
   marisa::grimoire::trie::LoudsTrie::Self *v4;
-  typedef marisa::grimoire::trie::LoudsTrie::Self *_g4_t_v5;
-  typedef uint8_t _g4_t_v6[16];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v6)) > _g4_s1 ? (16u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
+  marisa::grimoire::trie::LoudsTrie::Self *v5;
+  alignas(16) uint8_t v6[16];
 
   if ( a2 == -1 )
     abort();
@@ -653,16 +629,8 @@ void marisa::Trie::load(marisa::grimoire::trie::LoudsTrie::Self **self, char *a2
   marisa::grimoire::trie::LoudsTrie::Self *v2;
   marisa::grimoire::trie::LoudsTrie::Self *v3;
   marisa::grimoire::trie::LoudsTrie::Self *v4;
-  typedef marisa::grimoire::trie::LoudsTrie::Self *_g4_t_v5;
-  typedef uint8_t _g4_t_v6[16];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v6)) > _g4_s1 ? (16u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
+  marisa::grimoire::trie::LoudsTrie::Self *v5;
+  alignas(16) uint8_t v6[16];
 
   if ( a2 == nullptr )
     abort();

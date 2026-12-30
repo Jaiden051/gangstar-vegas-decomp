@@ -1386,16 +1386,8 @@ int gaia::Janus::GetJanusToken(int a1, gaia::Janus::Self *a2, int a3)
   uint32_t *v4;
   uint32_t *v5;
   int v6;
-  typedef int _g4_t_v8;
-  typedef uint32_t _g4_t_v9[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (11u + sizeof(_g4_t_v8)) > _g4_s0 ? (11u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v9)) > _g4_s1 ? (12u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 11u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
+  int v8;
+  uint32_t v9[8];
 
   gaia::Janus::UpdateTokens(a2);
   glwebtools::Mutex::Lock((gaia::Janus::Self *)((char *)a2 + 156));

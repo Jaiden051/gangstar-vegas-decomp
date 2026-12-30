@@ -154,16 +154,8 @@ unsigned int glwebtools::UrlConnection_CurlCB::HeaderWrite(glwebtools::UrlConnec
   char **v10;
   char *v11;
   char *v12;
-  typedef int _g4_t_v13;
-  typedef const void *_g4_t_v14[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (9u + sizeof(_g4_t_v13)) > _g4_s0 ? (9u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v14)) > _g4_s1 ? (12u + sizeof(_g4_t_v14)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 9u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
+  int v13;
+  const void *v14[8];
 
   v3 = a2;
   *(uint64_t *)((char *)self + 36) = glwebtools::SystemClock::GetMilliseconds();

@@ -36,19 +36,15 @@ int iap::Store::ProcessRestoreResponse(iap::Store::Self *self, iap::Store::Self 
   uint32_t *v4;
   int result;
   uint32_t *v6;
-  typedef unsigned int _g4_t_v7[2];
-  typedef uint32_t *_g4_t_v8;
-  typedef uint32_t *_g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v8)) > _g4_s1 ? (8u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v9)) > _g4_s2 ? (12u + sizeof(_g4_t_v9)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
+  union {
+    alignas(16) uint8_t _g4_raw[16];
+    unsigned int _m0[2];
+    struct { uint8_t _p[8]; uint32_t *_m; } _s1;
+    struct { uint8_t _p[12]; uint32_t *_m; } _s2;
+  } _g4_u0;
+  unsigned int (&v7)[2] = _g4_u0._m0;
+  uint32_t *&v8 = _g4_u0._s1._m;
+  uint32_t *&v9 = _g4_u0._s2._m;
 
   v8 = &dword_213B814;
   v9 = &dword_213B814;
@@ -2366,31 +2362,13 @@ int iap::Store::checkFileIsUpToDate(int a1, const char **a2)
   uint32_t *v11;
   unsigned int v12;
   uint32_t *v13;
-  typedef const char *_g4_t_v14;
-  typedef unsigned int *_g4_t_v15;
-  typedef char *_g4_t_v16;
-  typedef int _g4_t_v17[5];
-  typedef int _g4_t_v18[4];
-  typedef unsigned int _g4_t_v19[2];
-  typedef unsigned int _g4_t_v20[5];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (12u + sizeof(_g4_t_v14)) > _g4_s0 ? (12u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v15)) > _g4_s1 ? (16u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (40u + sizeof(_g4_t_v16)) > _g4_s2 ? (40u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v17)) > _g4_s3 ? (44u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (64u + sizeof(_g4_t_v18)) > _g4_s4 ? (64u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (80u + sizeof(_g4_t_v19)) > _g4_s5 ? (80u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (88u + sizeof(_g4_t_v20)) > _g4_s6 ? (88u + sizeof(_g4_t_v20)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 16u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 40u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 44u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 64u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 80u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 88u);
+  const char *v14;
+  unsigned int *v15;
+  char *v16;
+  int v17[5];
+  alignas(16) int v18[4];
+  alignas(16) unsigned int v19[2];
+  alignas(8) unsigned int v20[5];
 
   v2 = *(char **)(a1 + 128);
   v18[0] = (int)(uintptr_t)(&dword_213B814);

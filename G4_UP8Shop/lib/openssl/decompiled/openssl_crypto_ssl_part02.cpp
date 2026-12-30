@@ -3972,16 +3972,13 @@ unsigned int DES_ecb_encrypt(uint8_t *a1, uint8_t *a2, int a3, int a4)
   unsigned int v7;
   unsigned int v8;
   unsigned int result;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v10)) > _g4_s0 ? (8u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v11)) > _g4_s1 ? (12u + sizeof(_g4_t_v11)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
+  union {
+    alignas(8) uint8_t _g4_raw[8];
+    int _m0;
+    struct { uint8_t _p[4]; int _m; } _s1;
+  } _g4_u0;
+  int &v10 = _g4_u0._m0;
+  int &v11 = _g4_u0._s1._m;
 
   v10 = (a1[3] << 24) | *a1 | (a1[2] << 16) | (a1[1] << 8);
   v11 = (a1[7] << 24) | a1[4] | (a1[6] << 16) | (a1[5] << 8);
@@ -7890,13 +7887,7 @@ uint8_t * EC_POINT_point2hex(int a1, uint32_t *a2, int a3, int a4)
 uint8_t * EC_POINT_hex2point(int *a1, int a2, uint8_t *a3, int a4)
 {
   uint8_t *v4;
-  typedef void *_g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  void *v6;
 
   v4 = nullptr;
   v6 = nullptr;

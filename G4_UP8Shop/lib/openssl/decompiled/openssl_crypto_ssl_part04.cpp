@@ -4759,19 +4759,14 @@ int X509_issuer_and_serial_hash(int a1)
   char *s;
   uint32_t *v2;
   int v3;
-  typedef size_t _g4_t_v5;
-  typedef uint8_t _g4_t_v6[16];
-  typedef void *_g4_t_v7[9];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v6)) > _g4_s1 ? (24u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (40u + sizeof(_g4_t_v7)) > _g4_s2 ? (40u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 24u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 40u);
+  size_t v5;
+  union {
+    alignas(8) uint8_t _g4_raw[64];
+    uint8_t _m0[16];
+    struct { uint8_t _p[16]; void *_m[9]; } _s1;
+  } _g4_u0;
+  uint8_t (&v6)[16] = _g4_u0._m0;
+  void *(&v7)[9] = _g4_u0._s1._m;
 
   EVP_MD_CTX_init(v7);
   s = (char *)X509_NAME_oneline(*(uint32_t *)(*(uint32_t *)a1 + 12), nullptr, 0);
@@ -5772,13 +5767,7 @@ int * X509_OBJECT_retrieve_match(int *a1, uint32_t *a2)
 {
   int v2;
   int *result;
-  typedef int *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  int *v4;
 
   v2 = sk_find((int)(uintptr_t)(a1), (int)(uintptr_t)(a2));
   result = nullptr;
@@ -10161,13 +10150,7 @@ void ** X509_get1_ocsp(int a1)
   int i;
   int *v3;
   int v4;
-  typedef void **_g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  void **v6;
 
   v6 = nullptr;
   ext_d2i = (int *)X509_get_ext_d2i(a1, 177, 0, 0);
@@ -11038,16 +11021,8 @@ int ASN1_item_d2i_bio(int a1, uint32_t *a2, int *a3)
 {
   int v3;
   int v4;
-  typedef void *_g4_t_v6;
-  typedef char *_g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v7)) > _g4_s1 ? (12u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
+  alignas(8) void *v6;
+  char *v7;
 
   v3 = 0;
   v6 = nullptr;

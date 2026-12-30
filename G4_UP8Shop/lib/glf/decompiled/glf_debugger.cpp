@@ -2179,16 +2179,13 @@ char * glf::debugger::Tweakable::Vector4d::Construct(uint32_t *a1, char **a2)
 int glf::debugger::Tweakable::Vector3d::Construct(int a1, char **a2)
 {
   int result;
-  typedef int64_t _g4_t_v3;
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v4)) > _g4_s1 ? (8u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
+  union {
+    alignas(16) uint8_t _g4_raw[16];
+    int64_t _m0;
+    struct { uint8_t _p[8]; int _m; } _s1;
+  } _g4_u0;
+  int64_t &v3 = _g4_u0._m0;
+  int &v4 = _g4_u0._s1._m;
 
   glf::debugger::Tweakable::Vector4d::Construct(&v3, a2);
   *(uint64_t *)a1 = v3;
@@ -2204,16 +2201,13 @@ int glf::debugger::Tweakable::Vector3d::Construct(int a1, char **a2)
 int glf::debugger::Tweakable::Vector2d::Construct(uint32_t *a1, char **a2)
 {
   int result;
-  typedef int _g4_t_v3;
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v4)) > _g4_s1 ? (4u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
+  union {
+    alignas(16) uint8_t _g4_raw[16];
+    int _m0;
+    struct { uint8_t _p[4]; int _m; } _s1;
+  } _g4_u0;
+  int &v3 = _g4_u0._m0;
+  int &v4 = _g4_u0._s1._m;
 
   glf::debugger::Tweakable::Vector4d::Construct(&v3, a2);
   *a1 = v3;
@@ -2229,16 +2223,13 @@ int glf::debugger::Tweakable::Vector2d::Construct(uint32_t *a1, char **a2)
 int glf::debugger::Tweakable::Colorf::Construct(uint32_t *a1, char **a2)
 {
   int result;
-  typedef uint32_t _g4_t_v3[3];
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v4)) > _g4_s1 ? (12u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  union {
+    alignas(16) uint8_t _g4_raw[16];
+    uint32_t _m0[3];
+    struct { uint8_t _p[12]; int _m; } _s1;
+  } _g4_u0;
+  uint32_t (&v3)[3] = _g4_u0._m0;
+  int &v4 = _g4_u0._s1._m;
 
   glf::debugger::Tweakable::Vector4d::Construct(v3, a2);
   *a1 = v3[0];

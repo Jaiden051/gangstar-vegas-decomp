@@ -178,13 +178,7 @@ int sub_172CA10(int a1, int a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_172CA60()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  alignas(16) int v1;
 
   hkClass::Construct(
     (hkClass::Self *)&hkpStaticCompoundShapeBreakableMaterialClass,
@@ -238,13 +232,7 @@ int sub_172CB50(int (***a1)(uint32_t))
 // ============================================================================
 void (**sub_172CB70())(hkpSimpleShapePhantom::Self * self)
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 432u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  union { alignas(16) int v1; uint8_t _g4_pad_v1[118]; };
 
   hkpWorldObject::Construct(&v1, 0);
   return (void (**)(hkpSimpleShapePhantom::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_20A04A8));
@@ -597,13 +585,7 @@ int sub_172DC50(int a1, int a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_172DCA0()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  union { alignas(16) int v1; uint8_t _g4_pad_v1[20]; };
 
   hkClass::Construct(
     (hkClass::Self *)&hkpSimpleBreakableMaterialClass,
@@ -996,13 +978,7 @@ uint32_t * sub_1730DA0(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_1730E30()
 {
-  typedef int _g4_t_v0;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v0)) > _g4_s0 ? (0u + sizeof(_g4_t_v0)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v0 &v0 = *reinterpret_cast<_g4_t_v0 *>(_g4_sf + 0u);
+  union { alignas(16) int v0; uint8_t _g4_pad_v0[32]; };
 
   hkClass::Construct(
     (hkClass::Self *)&hkpBreakableMultiMaterialInverseMappingDescriptorClass,

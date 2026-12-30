@@ -10546,16 +10546,13 @@ uint32_t * sub_1921310(uint32_t *a1, int a2, int a3, int a4, uint32_t *a5, char 
 uint32_t * sub_1921600(uint32_t *a1, int a2, int a3, int a4, uint32_t *a5, char a6, unsigned int a7)
 {
   int v7;
-  typedef int _g4_t_v9;
-  typedef char _g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v9)) > _g4_s0 ? (8u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v10)) > _g4_s1 ? (12u + sizeof(_g4_t_v10)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
+  union {
+    alignas(8) uint8_t _g4_raw[8];
+    int _m0;
+    struct { uint8_t _p[4]; char _m; } _s1;
+  } _g4_u0;
+  int &v9 = _g4_u0._m0;
+  char &v10 = _g4_u0._s1._m;
 
   v7 = a5[3];
   a5[3] = v7 & 0xFFFFBDB5 | 0x208;

@@ -707,16 +707,13 @@ int glotv3::AsyncHTTPClient::HandleWriteRequest(glotv3::AsyncHTTPClient::Self *s
 // ----------------------------------------------------------------------------
 void glotv3::AsyncHTTPClient::HandleNotificationOfSpy(glotv3::AsyncHTTPClient::Self *self, unsigned int a2, int a3)
 {
-  typedef int _g4_t_v3;
-  typedef volatile int32_t *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v3)) > _g4_s0 ? (8u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v4)) > _g4_s1 ? (12u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  union {
+    alignas(8) uint8_t _g4_raw[8];
+    int _m0;
+    struct { uint8_t _p[4]; volatile int32_t *_m; } _s1;
+  } _g4_u0;
+  int &v3 = _g4_u0._m0;
+  volatile int32_t *&v4 = _g4_u0._s1._m;
 
   glotv3::TrackingManager::getInstance((glotv3::TrackingManager::Self *)&v3);
   if ( v3 == 0 )

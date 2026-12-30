@@ -1725,37 +1725,25 @@ int gameswf::abc_def::readScriptInfos(gameswf::abc_def::Self *a1, gameswf::Strea
   int i;
   uint32_t *v13;
   unsigned int v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef gameswf::Self *_g4_t_v18;
-  typedef unsigned int _g4_t_v19;
-  typedef int *_g4_t_v20;
-  typedef int16_t _g4_t_v21;
-  typedef int16_t _g4_t_v22;
-  typedef int _g4_t_v23;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v15)) > _g4_s0 ? (8u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v16)) > _g4_s1 ? (12u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v17)) > _g4_s2 ? (16u + sizeof(_g4_t_v17)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v18)) > _g4_s3 ? (20u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v19)) > _g4_s4 ? (24u + sizeof(_g4_t_v19)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v20)) > _g4_s5 ? (28u + sizeof(_g4_t_v20)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v21)) > _g4_s6 ? (32u + sizeof(_g4_t_v21)) : _g4_s6,
-    _g4_s8 = (34u + sizeof(_g4_t_v22)) > _g4_s7 ? (34u + sizeof(_g4_t_v22)) : _g4_s7,
-    _g4_s9 = (36u + sizeof(_g4_t_v23)) > _g4_s8 ? (36u + sizeof(_g4_t_v23)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 8u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 16u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 20u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 24u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 28u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 32u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 34u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 36u);
+  int v15;
+  int v16;
+  union {
+    alignas(16) uint8_t _g4_raw[24];
+    int _m0;
+    struct { uint8_t _p[4]; gameswf::Self *_m; } _s1;
+    struct { uint8_t _p[8]; unsigned int _m; } _s2;
+    struct { uint8_t _p[12]; int *_m; } _s3;
+    struct { uint8_t _p[16]; int16_t _m; } _s4;
+    struct { uint8_t _p[18]; int16_t _m; } _s5;
+    struct { uint8_t _p[20]; int _m; } _s6;
+  } _g4_u0;
+  int &v17 = _g4_u0._m0;
+  gameswf::Self *&v18 = _g4_u0._s1._m;
+  unsigned int &v19 = _g4_u0._s2._m;
+  int *&v20 = _g4_u0._s3._m;
+  int16_t &v21 = _g4_u0._s4._m;
+  int16_t &v22 = _g4_u0._s5._m;
+  int &v23 = _g4_u0._s6._m;
 
   result = gameswf::Stream::readVU32(a2);
   v15 = result;
@@ -3786,28 +3774,22 @@ int gameswf::abc_def::read(gameswf::abc_def::Self *self, gameswf::Stream::Self *
   int v12;
   uint8_t *v13;
   int v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_VU32;
-  typedef int _g4_t_v17;
-  typedef unsigned int _g4_t_v18;
-  typedef unsigned int _g4_t_v19;
-  typedef unsigned int _g4_t_v20;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v15)) > _g4_s0 ? (8u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_VU32)) > _g4_s1 ? (12u + sizeof(_g4_t_VU32)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v17)) > _g4_s2 ? (16u + sizeof(_g4_t_v17)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v18)) > _g4_s3 ? (20u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v19)) > _g4_s4 ? (32u + sizeof(_g4_t_v19)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v20)) > _g4_s5 ? (36u + sizeof(_g4_t_v20)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 8u);
-  _g4_t_VU32 &VU32 = *reinterpret_cast<_g4_t_VU32 *>(_g4_sf + 12u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 16u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 20u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 32u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 36u);
+  int v15;
+  int VU32;
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    int _m0;
+    struct { uint8_t _p[4]; unsigned int _m; } _s1;
+  } _g4_u0;
+  int &v17 = _g4_u0._m0;
+  unsigned int &v18 = _g4_u0._s1._m;
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    unsigned int _m0;
+    struct { uint8_t _p[4]; unsigned int _m; } _s1;
+  } _g4_u1;
+  unsigned int &v19 = _g4_u1._m0;
+  unsigned int &v20 = _g4_u1._s1._m;
 
   gameswf::Stream::getTagEndPosition(a2);
   gameswf::Stream::readU16(a2);

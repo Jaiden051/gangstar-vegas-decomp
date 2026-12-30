@@ -286,19 +286,9 @@ int hkpCharacterRigidBodyListener::considerCollisionEntryForMassModification(__m
   int v36;
   int v37;
   float v38; // xmm6_4
-  typedef float _g4_t_v39;
-  typedef int _g4_t_v40;
-  typedef float _g4_t_v41[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v39)) > _g4_s0 ? (8u + sizeof(_g4_t_v39)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v40)) > _g4_s1 ? (16u + sizeof(_g4_t_v40)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v41)) > _g4_s2 ? (32u + sizeof(_g4_t_v41)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 8u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 16u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 32u);
+  float v39;
+  int v40;
+  alignas(16) float v41[7];
 
   v7 = *(uint32_t *)(*(uint32_t *)a5 + 16);
   v8 = *(uint32_t *)(*(uint32_t *)a5 + 20);

@@ -84,16 +84,13 @@ void gaia::DataCenterConfig::Destroy(gaia::DataCenterConfig::Self *self)
 // ----------------------------------------------------------------------------
 gaia::DataCenterConfig::Self * gaia::DataCenterConfig::Serialize(gaia::DataCenterConfig::Self *self, int a2)
 {
-  typedef void (**_g4_t_v3)(Json::FastWriter::Self *);
-  typedef uint8_t _g4_t_v4[8];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v3)) > _g4_s0 ? (4u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v4)) > _g4_s1 ? (8u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 4u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
+  union {
+    alignas(4) uint8_t _g4_raw[12];
+    void (**_m0)(Json::FastWriter::Self *);
+    struct { uint8_t _p[4]; uint8_t _m[8]; } _s1;
+  } _g4_u0;
+  void (**&v3)(Json::FastWriter::Self *) = _g4_u0._m0;
+  uint8_t (&v4)[8] = _g4_u0._s1._m;
 
   Json::FastWriter::Construct((Json::FastWriter::Self *)&v3);
   Json::FastWriter::write(self, (const Json::Value::Self *)&v3, (Json::Value::Self *)(a2 + 16));

@@ -2263,25 +2263,16 @@ chatv2::Requests::ListenArionRequest::Self * chatv2::Requests::ListenArionReques
   int v2;
   uint8_t *v3;
   volatile int32_t *v4;
-  typedef uint8_t *_g4_t_v6;
-  typedef volatile int32_t *_g4_t_v7;
-  typedef uint8_t *_g4_t_untyped_deleter;
-  typedef int _g4_t_v9;
-  typedef volatile int32_t *_g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v6)) > _g4_s0 ? (4u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v7)) > _g4_s1 ? (8u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_untyped_deleter)) > _g4_s2 ? (12u + sizeof(_g4_t_untyped_deleter)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v9)) > _g4_s3 ? (16u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v10)) > _g4_s4 ? (20u + sizeof(_g4_t_v10)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_untyped_deleter &untyped_deleter = *reinterpret_cast<_g4_t_untyped_deleter *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 20u);
+  uint8_t *v6;
+  volatile int32_t *v7;
+  uint8_t *untyped_deleter;
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    int _m0;
+    struct { uint8_t _p[4]; volatile int32_t *_m; } _s1;
+  } _g4_u0;
+  int &v9 = _g4_u0._m0;
+  volatile int32_t *&v10 = _g4_u0._s1._m;
 
   v2 = opNew(0xF0u);
   *(uint32_t *)(v2 + 4) = 1;
@@ -2419,19 +2410,14 @@ char * chatv2::Requests::SendInviteRequest::GetClient(chatv2::Requests::SendInvi
   chatv2::Requests::ArionRequestFactory::Self *v1;
   char *result;
   volatile int32_t *v3;
-  typedef char *_g4_t_v4;
-  typedef chatv2::Requests::ArionRequestFactory::Self *_g4_t_v5;
-  typedef volatile int32_t *_g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v5)) > _g4_s1 ? (24u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v6)) > _g4_s2 ? (28u + sizeof(_g4_t_v6)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 24u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  char *v4;
+  union {
+    alignas(8) uint8_t _g4_raw[8];
+    chatv2::Requests::ArionRequestFactory::Self *_m0;
+    struct { uint8_t _p[4]; volatile int32_t *_m; } _s1;
+  } _g4_u0;
+  chatv2::Requests::ArionRequestFactory::Self *&v5 = _g4_u0._m0;
+  volatile int32_t *&v6 = _g4_u0._s1._m;
 
   chatv2::Core::ArionExecutor::GetRequestFactory((chatv2::Core::ArionExecutor::Self *)&v5, *((uint32_t *)self + 13));
   v1 = v5;
@@ -2789,19 +2775,14 @@ char * chatv2::Requests::SubscribeArionRequest::GetClient(chatv2::Requests::Subs
   chatv2::Requests::ArionRequestFactory::Self *v1;
   char *result;
   volatile int32_t *v3;
-  typedef char *_g4_t_v4;
-  typedef chatv2::Requests::ArionRequestFactory::Self *_g4_t_v5;
-  typedef volatile int32_t *_g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v5)) > _g4_s1 ? (24u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v6)) > _g4_s2 ? (28u + sizeof(_g4_t_v6)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 24u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  char *v4;
+  union {
+    alignas(8) uint8_t _g4_raw[8];
+    chatv2::Requests::ArionRequestFactory::Self *_m0;
+    struct { uint8_t _p[4]; volatile int32_t *_m; } _s1;
+  } _g4_u0;
+  chatv2::Requests::ArionRequestFactory::Self *&v5 = _g4_u0._m0;
+  volatile int32_t *&v6 = _g4_u0._s1._m;
 
   chatv2::Core::ArionExecutor::GetRequestFactory((chatv2::Core::ArionExecutor::Self *)&v5, *((uint32_t *)self + 7));
   v1 = v5;
@@ -2969,19 +2950,14 @@ char * chatv2::Requests::ReportUserRequest::GetClient(chatv2::Requests::ReportUs
   chatv2::Requests::ArionRequestFactory::Self *v1;
   char *result;
   volatile int32_t *v3;
-  typedef char *_g4_t_v4;
-  typedef chatv2::Requests::ArionRequestFactory::Self *_g4_t_v5;
-  typedef volatile int32_t *_g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v5)) > _g4_s1 ? (24u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v6)) > _g4_s2 ? (28u + sizeof(_g4_t_v6)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 24u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  char *v4;
+  union {
+    alignas(8) uint8_t _g4_raw[8];
+    chatv2::Requests::ArionRequestFactory::Self *_m0;
+    struct { uint8_t _p[4]; volatile int32_t *_m; } _s1;
+  } _g4_u0;
+  chatv2::Requests::ArionRequestFactory::Self *&v5 = _g4_u0._m0;
+  volatile int32_t *&v6 = _g4_u0._s1._m;
 
   chatv2::Core::ArionExecutor::GetRequestFactory((chatv2::Core::ArionExecutor::Self *)&v5, *((uint32_t *)self + 13));
   v1 = v5;

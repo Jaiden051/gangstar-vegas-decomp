@@ -462,19 +462,15 @@ LABEL_12:
 void glotv3::EventOfGameLaunchResume::ResetDetectedLaunchAfterRestartDevice(glotv3::EventOfGameLaunchResume::Self *self, bool a2)
 {
   uint32_t *v2;
-  typedef void *_g4_t_v3[10];
-  typedef int _g4_t_v4;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (40u + sizeof(_g4_t_v4)) > _g4_s1 ? (40u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v5)) > _g4_s2 ? (44u + sizeof(_g4_t_v5)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 40u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 44u);
+  union {
+    alignas(16) uint8_t _g4_raw[48];
+    void *_m0[10];
+    struct { uint8_t _p[40]; int _m; } _s1;
+    struct { uint8_t _p[44]; int _m; } _s2;
+  } _g4_u0;
+  void *(&v3)[10] = _g4_u0._m0;
+  int &v4 = _g4_u0._s1._m;
+  int &v5 = _g4_u0._s2._m;
 
   if ( a2 )
   {
@@ -505,19 +501,15 @@ void glotv3::EventOfGameLaunchResume::ResetDetectedLaunchAfterRestartDevice(glot
 void glotv3::EventOfGameLaunchResume::SetChannelID(glotv3::EventOfGameLaunchResume::Self *self, void *a2)
 {
   uint32_t *v2;
-  typedef void *_g4_t_v3[10];
-  typedef int _g4_t_v4;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (40u + sizeof(_g4_t_v4)) > _g4_s1 ? (40u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v5)) > _g4_s2 ? (44u + sizeof(_g4_t_v5)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 40u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 44u);
+  union {
+    alignas(16) uint8_t _g4_raw[48];
+    void *_m0[10];
+    struct { uint8_t _p[40]; int _m; } _s1;
+    struct { uint8_t _p[44]; int _m; } _s2;
+  } _g4_u0;
+  void *(&v3)[10] = _g4_u0._m0;
+  int &v4 = _g4_u0._s1._m;
+  int &v5 = _g4_u0._s2._m;
 
   v3[2] = (void *)(uintptr_t)3;
   v3[6] = nullptr;

@@ -14480,16 +14480,13 @@ boost::thread::Self *boost::thread::joinable(boost::thread::Self *self)
 {
   boost::thread::Self *thread_info;
   boost::thread::Self *v2;
-  typedef int _g4_t_v4;
-  typedef volatile int32_t *_g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v4)) > _g4_s0 ? (8u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v5)) > _g4_s1 ? (12u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  union {
+    alignas(8) uint8_t _g4_raw[8];
+    int _m0;
+    struct { uint8_t _p[4]; volatile int32_t *_m; } _s1;
+  } _g4_u0;
+  int &v4 = _g4_u0._m0;
+  volatile int32_t *&v5 = _g4_u0._s1._m;
 
   thread_info = boost::thread::get_thread_info((boost::thread::Self *)&v4, (uint32_t *)(self));
   LOBYTE(thread_info) = v4 != 0;
@@ -14727,16 +14724,13 @@ volatile int32_t *boost::thread::interrupt(boost::thread::Self *self)
   int v3;
   pthread_mutex_t *mutex;
   volatile int32_t *result;
-  typedef int _g4_t_v6;
-  typedef volatile int32_t *_g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v7)) > _g4_s1 ? (12u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
+  union {
+    alignas(8) uint8_t _g4_raw[8];
+    int _m0;
+    struct { uint8_t _p[4]; volatile int32_t *_m; } _s1;
+  } _g4_u0;
+  int &v6 = _g4_u0._m0;
+  volatile int32_t *&v7 = _g4_u0._s1._m;
 
   boost::thread::get_thread_info((boost::thread::Self *)&v6, (uint32_t *)(self));
   if ( v6 != 0 )
@@ -14771,16 +14765,13 @@ int boost::thread::interruption_requested(boost::thread::Self *self)
 {
   int v1;
   pthread_mutex_t *v2;
-  typedef pthread_mutex_t *_g4_t_v4;
-  typedef volatile int32_t *_g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v4)) > _g4_s0 ? (8u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v5)) > _g4_s1 ? (12u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  union {
+    alignas(8) uint8_t _g4_raw[8];
+    pthread_mutex_t *_m0;
+    struct { uint8_t _p[4]; volatile int32_t *_m; } _s1;
+  } _g4_u0;
+  pthread_mutex_t *&v4 = _g4_u0._m0;
+  volatile int32_t *&v5 = _g4_u0._s1._m;
 
   v1 = 0;
   boost::thread::get_thread_info((boost::thread::Self *)&v4, (uint32_t *)(self));
@@ -14806,16 +14797,13 @@ int boost::thread::native_handle(boost::thread::Self *self)
 {
   int spins;
   pthread_mutex_t *v2;
-  typedef pthread_mutex_t *_g4_t_v4;
-  typedef volatile int32_t *_g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v4)) > _g4_s0 ? (8u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v5)) > _g4_s1 ? (12u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  union {
+    alignas(8) uint8_t _g4_raw[8];
+    pthread_mutex_t *_m0;
+    struct { uint8_t _p[4]; volatile int32_t *_m; } _s1;
+  } _g4_u0;
+  pthread_mutex_t *&v4 = _g4_u0._m0;
+  volatile int32_t *&v5 = _g4_u0._s1._m;
 
   spins = 0;
   boost::thread::get_thread_info((boost::thread::Self *)&v4, (uint32_t *)(self));
@@ -15238,22 +15226,15 @@ void boost::detail::thread_data_base::Destroy(boost::detail::thread_data_base::S
   uint32_t *v5;
   uint32_t *j;
   int v7;
-  typedef int *_g4_t_i;
-  typedef int *_g4_t_v9;
-  typedef pthread_mutex_t *_g4_t_v10;
-  typedef char _g4_t_v11;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_i)) > _g4_s0 ? (4u + sizeof(_g4_t_i)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v9)) > _g4_s1 ? (8u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v10)) > _g4_s2 ? (24u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v11)) > _g4_s3 ? (28u + sizeof(_g4_t_v11)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 24u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
+  int *i;
+  int *v9;
+  union {
+    alignas(8) uint8_t _g4_raw[8];
+    pthread_mutex_t *_m0;
+    struct { uint8_t _p[4]; char _m; } _s1;
+  } _g4_u0;
+  pthread_mutex_t *&v10 = _g4_u0._m0;
+  char &v11 = _g4_u0._s1._m;
 
   v1 = *((pthread_mutex_t ***)self + 23);
   v2 = *((pthread_mutex_t ***)self + 22);

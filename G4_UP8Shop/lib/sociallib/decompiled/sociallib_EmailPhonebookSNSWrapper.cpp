@@ -224,19 +224,14 @@ void sociallib::EmailPhonebookSNSWrapper::getUserData(sociallib::EmailPhonebookS
   uint32_t *v6;
   uint32_t *v7;
   uint32_t *v8;
-  typedef uint8_t _g4_t_v9[7];
-  typedef void *_g4_t_v10;
-  typedef uint8_t *_g4_t_v11;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (13u + sizeof(_g4_t_v9)) > _g4_s0 ? (13u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v10)) > _g4_s1 ? (20u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v11)) > _g4_s2 ? (24u + sizeof(_g4_t_v11)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 13u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 20u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 24u);
+  uint8_t v9[7];
+  union {
+    alignas(4) uint8_t _g4_raw[12];
+    void *_m0;
+    struct { uint8_t _p[4]; uint8_t *_m; } _s1;
+  } _g4_u0;
+  void *&v10 = _g4_u0._m0;
+  uint8_t *&v11 = _g4_u0._s1._m;
 
   sociallib::SNSRequestState::getParamListSize(a2);
   sociallib::SNSRequestState::getParamType(a2);
@@ -299,19 +294,14 @@ void sociallib::EmailPhonebookSNSWrapper::getUserNames(sociallib::EmailPhonebook
   uint32_t *v6;
   uint32_t *v7;
   uint32_t *v8;
-  typedef uint8_t _g4_t_v9[7];
-  typedef void *_g4_t_v10;
-  typedef uint8_t *_g4_t_v11;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (13u + sizeof(_g4_t_v9)) > _g4_s0 ? (13u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v10)) > _g4_s1 ? (20u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v11)) > _g4_s2 ? (24u + sizeof(_g4_t_v11)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 13u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 20u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 24u);
+  uint8_t v9[7];
+  union {
+    alignas(4) uint8_t _g4_raw[12];
+    void *_m0;
+    struct { uint8_t _p[4]; uint8_t *_m; } _s1;
+  } _g4_u0;
+  void *&v10 = _g4_u0._m0;
+  uint8_t *&v11 = _g4_u0._s1._m;
 
   sociallib::SNSRequestState::getParamListSize(a2);
   sociallib::SNSRequestState::getParamType(a2);
@@ -373,22 +363,15 @@ int sociallib::EmailPhonebookSNSWrapper::sendMessageTo(sociallib::EmailPhonebook
   uint32_t *v5;
   int result;
   void *v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef void *_g4_t_v10;
-  typedef uint32_t *_g4_t_v11;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v9)) > _g4_s1 ? (16u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v10)) > _g4_s2 ? (20u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v11)) > _g4_s3 ? (24u + sizeof(_g4_t_v11)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 20u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 24u);
+  int v8;
+  alignas(16) int v9;
+  union {
+    alignas(4) uint8_t _g4_raw[12];
+    void *_m0;
+    struct { uint8_t _p[4]; uint32_t *_m; } _s1;
+  } _g4_u0;
+  void *&v10 = _g4_u0._m0;
+  uint32_t *&v11 = _g4_u0._s1._m;
 
   sociallib::SNSRequestState::getParamListSize(a2);
   sociallib::SNSRequestState::getParamType(a2);

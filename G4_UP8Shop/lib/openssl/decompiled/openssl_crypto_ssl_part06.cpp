@@ -1384,13 +1384,7 @@ uint8_t * ASN1_seq_pack(int a1, int a2, uint32_t *a3, int *a4)
   int v5;
   uint8_t *v6;
   uint8_t *v7;
-  typedef uint8_t *_g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v9)) > _g4_s0 ? (12u + sizeof(_g4_t_v9)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
+  uint8_t *v9;
 
   v4 = i2d_ASN1_SET(a1, 0, a2, 16, 0, 0);
   v5 = v4;
@@ -1599,16 +1593,8 @@ int PKCS5_pbe_set0_algor(int a1, unsigned int a2, int a3, void *src, int a5)
   void *dest;
   void *v11;
   char **v12;
-  typedef int _g4_t_v13;
-  typedef void *_g4_t_v14;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v13)) > _g4_s0 ? (12u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v14)) > _g4_s1 ? (44u + sizeof(_g4_t_v14)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 44u);
+  int v13;
+  void *v14;
 
   v5 = a3;
   n = a5;

@@ -385,19 +385,15 @@ int glwebtools::CustomArgument::ToString(const char **self, glwebtools::SecureSt
   unsigned int v3;
   uint32_t *v4;
   uint32_t *v5;
-  typedef unsigned int _g4_t_v7[2];
-  typedef uint32_t *_g4_t_v8;
-  typedef uint32_t *_g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v8)) > _g4_s1 ? (8u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v9)) > _g4_s2 ? (12u + sizeof(_g4_t_v9)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
+  union {
+    alignas(16) uint8_t _g4_raw[16];
+    unsigned int _m0[2];
+    struct { uint8_t _p[8]; uint32_t *_m; } _s1;
+    struct { uint8_t _p[12]; uint32_t *_m; } _s2;
+  } _g4_u0;
+  unsigned int (&v7)[2] = _g4_u0._m0;
+  uint32_t *&v8 = _g4_u0._s1._m;
+  uint32_t *&v9 = _g4_u0._s2._m;
 
   v2 = -2147483646;
   if ( glwebtools::CustomArgument::IsString((glwebtools::CustomArgument::Self *)self) )

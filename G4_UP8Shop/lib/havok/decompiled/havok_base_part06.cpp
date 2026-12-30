@@ -4722,16 +4722,8 @@ int hkXmlLexAnalyzer::matchOutsideBrackets(hkXmlLexAnalyzer::Self *self)
   char v3;
   int result;
   char v5;
-  typedef hkParserBuffer::Self *_g4_t_v6;
-  typedef uint8_t _g4_t_v7[25];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (7u + sizeof(_g4_t_v7)) > _g4_s1 ? (7u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 7u);
+  hkParserBuffer::Self *v6;
+  uint8_t v7[25];
 
   v6 = (hkParserBuffer::Self *)((hkXmlLexAnalyzer::Self *)((char *)self + 8));
   v1 = *((char **)self + 6);

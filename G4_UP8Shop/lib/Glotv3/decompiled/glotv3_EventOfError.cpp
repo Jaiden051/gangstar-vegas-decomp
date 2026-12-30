@@ -35,37 +35,30 @@ int glotv3::EventOfError::Construct(glotv3::Event::Self *a1, void *a2, uint8_t *
   int v5;
   uint32_t *v6;
   uint32_t *v7;
-  typedef void *_g4_t_v9[10];
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef void *_g4_t_v12[7];
-  typedef uint32_t *_g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (0u + sizeof(_g4_t_v9)) > _g4_s0 ? (0u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (40u + sizeof(_g4_t_v10)) > _g4_s1 ? (40u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v11)) > _g4_s2 ? (44u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v12)) > _g4_s3 ? (48u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (76u + sizeof(_g4_t_v13)) > _g4_s4 ? (76u + sizeof(_g4_t_v13)) : _g4_s4,
-    _g4_s6 = (80u + sizeof(_g4_t_v14)) > _g4_s5 ? (80u + sizeof(_g4_t_v14)) : _g4_s5,
-    _g4_s7 = (84u + sizeof(_g4_t_v15)) > _g4_s6 ? (84u + sizeof(_g4_t_v15)) : _g4_s6,
-    _g4_s8 = (88u + sizeof(_g4_t_v16)) > _g4_s7 ? (88u + sizeof(_g4_t_v16)) : _g4_s7,
-    _g4_s9 = (92u + sizeof(_g4_t_v17)) > _g4_s8 ? (92u + sizeof(_g4_t_v17)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 0u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 40u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 44u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 48u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 76u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 80u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 84u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 88u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 92u);
+  union {
+    alignas(16) uint8_t _g4_raw[48];
+    void *_m0[10];
+    struct { uint8_t _p[40]; int _m; } _s1;
+    struct { uint8_t _p[44]; int _m; } _s2;
+  } _g4_u0;
+  void *(&v9)[10] = _g4_u0._m0;
+  int &v10 = _g4_u0._s1._m;
+  int &v11 = _g4_u0._s2._m;
+  union {
+    alignas(16) uint8_t _g4_raw[48];
+    void *_m0[7];
+    struct { uint8_t _p[28]; uint32_t *_m; } _s1;
+    struct { uint8_t _p[32]; int _m; } _s2;
+    struct { uint8_t _p[36]; int _m; } _s3;
+    struct { uint8_t _p[40]; int _m; } _s4;
+    struct { uint8_t _p[44]; int _m; } _s5;
+  } _g4_u1;
+  void *(&v12)[7] = _g4_u1._m0;
+  uint32_t *&v13 = _g4_u1._s1._m;
+  int &v14 = _g4_u1._s2._m;
+  int &v15 = _g4_u1._s3._m;
+  int &v16 = _g4_u1._s4._m;
+  int &v17 = _g4_u1._s5._m;
 
   glotv3::Event::Construct(a1, false);
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2093BA0);

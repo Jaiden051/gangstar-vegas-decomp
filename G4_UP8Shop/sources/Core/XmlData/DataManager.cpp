@@ -1399,16 +1399,8 @@ int sub_AA6910(glf::debugger::Tweakable::Self *a1)
 {
   char *s;
   size_t v2;
-  typedef char *_g4_t_v4;
-  typedef const char *_g4_t_v5[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (11u + sizeof(_g4_t_v4)) > _g4_s0 ? (11u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v5)) > _g4_s1 ? (12u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 11u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  char *v4;
+  const char *v5[4];
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v5), off_20C17BC[0], (int)(uintptr_t)(&v4));
   s = *((char **)a1 + 16);

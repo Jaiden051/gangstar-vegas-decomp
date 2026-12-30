@@ -529,16 +529,13 @@ uint32_t * glf::PropertyMap::SetProperty(glf::PropertyMap::Self *a1, const char 
 {
   uint32_t *result;
   uint32_t *v5;
-  typedef int _g4_t_v6[4];
-  typedef uint32_t *_g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v7)) > _g4_s1 ? (28u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
+  union {
+    alignas(4) uint8_t _g4_raw[20];
+    int _m0[4];
+    struct { uint8_t _p[16]; uint32_t *_m; } _s1;
+  } _g4_u0;
+  int (&v6)[4] = _g4_u0._m0;
+  uint32_t *&v7 = _g4_u0._s1._m;
 
   v6[0] = 0;
   v6[1] = 5;
@@ -560,16 +557,13 @@ uint32_t * glf::PropertyMap::SetProperty(glf::PropertyMap::Self *a1, const char 
 {
   uint32_t *result;
   size_t v5;
-  typedef uint32_t _g4_t_v6[4];
-  typedef int _g4_t_v7[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v7)) > _g4_s1 ? (16u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 16u);
+  union {
+    alignas(16) uint8_t _g4_raw[32];
+    uint32_t _m0[4];
+    struct { uint8_t _p[16]; int _m[4]; } _s1;
+  } _g4_u0;
+  uint32_t (&v6)[4] = _g4_u0._m0;
+  int (&v7)[4] = _g4_u0._s1._m;
 
   v6[0] = 0;
   v6[1] = 5;

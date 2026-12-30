@@ -370,19 +370,9 @@ int vox::VoxEngineInternal::DebugStreamSendCommand(vox::VoxEngineInternal::Self 
   int v6;
   int v7;
   void *v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef uint32_t _g4_t_v11[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v9)) > _g4_s0 ? (12u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (26u + sizeof(_g4_t_v10)) > _g4_s1 ? (26u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v11)) > _g4_s2 ? (28u + sizeof(_g4_t_v11)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 26u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
+  int v9;
+  int v10;
+  uint32_t v11[4];
 
   v3 = *((vox::VoxDebugStreamManager::Self **)self + 191);
   if ( a3 == nullptr || v3 == nullptr )
@@ -2023,16 +2013,13 @@ int vox::VoxEngineInternal::GetDataObject(vox::HandlableContainer::Self *a1, int
 vox::VoxEngineInternal::Self * vox::VoxEngineInternal::GetUserData(vox::VoxEngineInternal::Self *self, vox::DataHandle::Self *a2, int *a3)
 {
   int DataObject;
-  typedef int _g4_t_v5;
-  typedef char _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v6)) > _g4_s1 ? (12u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  union {
+    alignas(8) uint8_t _g4_raw[5];
+    int _m0;
+    struct { uint8_t _p[4]; char _m; } _s1;
+  } _g4_u0;
+  int &v5 = _g4_u0._m0;
+  char &v6 = _g4_u0._s1._m;
 
   *(uint32_t *)self = -1;
   *((uint8_t *)self + 4) = 0;
@@ -4452,16 +4439,13 @@ int vox::VoxEngineInternal::SetUserData(int a1, vox::EmitterHandle::Self *a2, in
 vox::VoxEngineInternal::Self * vox::VoxEngineInternal::GetUserData(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, vox::EmitterHandle::Self *a3)
 {
   int EmitterObject;
-  typedef int _g4_t_v5;
-  typedef char _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v6)) > _g4_s1 ? (12u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  union {
+    alignas(8) uint8_t _g4_raw[5];
+    int _m0;
+    struct { uint8_t _p[4]; char _m; } _s1;
+  } _g4_u0;
+  int &v5 = _g4_u0._m0;
+  char &v6 = _g4_u0._s1._m;
 
   *(uint32_t *)self = -1;
   *((uint8_t *)self + 4) = 0;

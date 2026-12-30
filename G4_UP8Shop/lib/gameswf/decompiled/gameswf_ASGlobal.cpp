@@ -10,22 +10,17 @@ int gameswf::ASGlobal::trace(int a1)
 {
   gameswf::String::Self *v1;
   int result;
-  typedef gameswf::Self *_g4_t_v3[4];
-  typedef int16_t _g4_t_v4;
-  typedef char _g4_t_v5;
-  typedef char _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v4)) > _g4_s1 ? (16u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (18u + sizeof(_g4_t_v5)) > _g4_s2 ? (18u + sizeof(_g4_t_v5)) : _g4_s2,
-    _g4_s4 = (19u + sizeof(_g4_t_v6)) > _g4_s3 ? (19u + sizeof(_g4_t_v6)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 16u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 18u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 19u);
+  union {
+    alignas(16) uint8_t _g4_raw[20];
+    gameswf::Self *_m0[4];
+    struct { uint8_t _p[16]; int16_t _m; } _s1;
+    struct { uint8_t _p[18]; char _m; } _s2;
+    struct { uint8_t _p[19]; char _m; } _s3;
+  } _g4_u0;
+  gameswf::Self *(&v3)[4] = _g4_u0._m0;
+  int16_t &v4 = _g4_u0._s1._m;
+  char &v5 = _g4_u0._s2._m;
+  char &v6 = _g4_u0._s3._m;
 
   LOWORD(v3[0]) = 1;
   v4 = -1;

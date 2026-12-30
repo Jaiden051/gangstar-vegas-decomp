@@ -23,28 +23,18 @@ extern "C" void g4r_1114290(void);
 int gameswf::FlashFX::updateCursor(gameswf::FlashFX::Self *self, Cursor *a2, int a3)
 {
   int result;
-  typedef char _g4_t_v4;
-  typedef uint8_t _g4_t_v5[12];
-  typedef int _g4_t_v6;
-  typedef double _g4_t_v7;
-  typedef uint8_t _g4_t_v8[12];
-  typedef char _g4_t_v9[48];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (15u + sizeof(_g4_t_v4)) > _g4_s0 ? (15u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v5)) > _g4_s1 ? (24u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (36u + sizeof(_g4_t_v6)) > _g4_s2 ? (36u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v7)) > _g4_s3 ? (40u + sizeof(_g4_t_v7)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v8)) > _g4_s4 ? (48u + sizeof(_g4_t_v8)) : _g4_s4,
-    _g4_s6 = (60u + sizeof(_g4_t_v9)) > _g4_s5 ? (60u + sizeof(_g4_t_v9)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 15u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 24u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 36u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 40u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 48u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 60u);
+  char v4;
+  alignas(8) uint8_t v5[12];
+  union {
+    alignas(16) uint8_t _g4_raw[28];
+    struct { uint8_t _p[4]; int _m; } _s0;
+    struct { uint8_t _p[8]; double _m; } _s1;
+    struct { uint8_t _p[16]; uint8_t _m[12]; } _s2;
+  } _g4_u0;
+  int &v6 = _g4_u0._s0._m;
+  double &v7 = _g4_u0._s1._m;
+  uint8_t (&v8)[12] = _g4_u0._s2._m;
+  alignas(4) char v9[48];
 
   if ( *((uint8_t *)self + 312) != 0 )
   {

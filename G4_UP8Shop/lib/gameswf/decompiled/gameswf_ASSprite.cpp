@@ -407,28 +407,19 @@ int gameswf::ASSprite::gotoAndPlay(uint32_t *a1)
   int v3;
   int result;
   gameswf::String::Self *v5;
-  typedef const char *_g4_t_v6;
-  typedef uint8_t _g4_t_v7;
-  typedef gameswf::Self *_g4_t_v8[4];
-  typedef int16_t _g4_t_v9;
-  typedef char _g4_t_v10;
-  typedef char _g4_t_v11;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v6)) > _g4_s0 ? (4u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (31u + sizeof(_g4_t_v7)) > _g4_s1 ? (31u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v8)) > _g4_s2 ? (32u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v9)) > _g4_s3 ? (48u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (50u + sizeof(_g4_t_v10)) > _g4_s4 ? (50u + sizeof(_g4_t_v10)) : _g4_s4,
-    _g4_s6 = (51u + sizeof(_g4_t_v11)) > _g4_s5 ? (51u + sizeof(_g4_t_v11)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 31u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 48u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 50u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 51u);
+  const char *v6;
+  uint8_t v7;
+  union {
+    alignas(16) uint8_t _g4_raw[20];
+    gameswf::Self *_m0[4];
+    struct { uint8_t _p[16]; int16_t _m; } _s1;
+    struct { uint8_t _p[18]; char _m; } _s2;
+    struct { uint8_t _p[19]; char _m; } _s3;
+  } _g4_u0;
+  gameswf::Self *(&v8)[4] = _g4_u0._m0;
+  int16_t &v9 = _g4_u0._s1._m;
+  char &v10 = _g4_u0._s2._m;
+  char &v11 = _g4_u0._s3._m;
 
   Ptr = (gameswf::SpriteInstance::Self *)gameswf::spriteGetPtr((int)(uintptr_t)(a1));
   if ( (int)a1[4] <= 0 )
@@ -464,28 +455,19 @@ int gameswf::ASSprite::gotoAndStop(uint32_t *a1)
   int v3;
   int result;
   gameswf::String::Self *v5;
-  typedef const char *_g4_t_v6;
-  typedef uint8_t _g4_t_v7;
-  typedef gameswf::Self *_g4_t_v8[4];
-  typedef int16_t _g4_t_v9;
-  typedef char _g4_t_v10;
-  typedef char _g4_t_v11;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v6)) > _g4_s0 ? (4u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (31u + sizeof(_g4_t_v7)) > _g4_s1 ? (31u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v8)) > _g4_s2 ? (32u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v9)) > _g4_s3 ? (48u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (50u + sizeof(_g4_t_v10)) > _g4_s4 ? (50u + sizeof(_g4_t_v10)) : _g4_s4,
-    _g4_s6 = (51u + sizeof(_g4_t_v11)) > _g4_s5 ? (51u + sizeof(_g4_t_v11)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 31u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 48u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 50u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 51u);
+  const char *v6;
+  uint8_t v7;
+  union {
+    alignas(16) uint8_t _g4_raw[20];
+    gameswf::Self *_m0[4];
+    struct { uint8_t _p[16]; int16_t _m; } _s1;
+    struct { uint8_t _p[18]; char _m; } _s2;
+    struct { uint8_t _p[19]; char _m; } _s3;
+  } _g4_u0;
+  gameswf::Self *(&v8)[4] = _g4_u0._m0;
+  int16_t &v9 = _g4_u0._s1._m;
+  char &v10 = _g4_u0._s2._m;
+  char &v11 = _g4_u0._s3._m;
 
   Ptr = (gameswf::SpriteInstance::Self *)gameswf::spriteGetPtr((int)(uintptr_t)(a1));
   if ( (int)a1[4] <= 0 )
@@ -1563,22 +1545,17 @@ int gameswf::ASSprite::lineStyle(int a1)
   float v8; // xmm0_4
   double v9; // xmm0_8
   float v11; // xmm0_4
-  typedef char _g4_t_v12;
-  typedef char _g4_t_v13;
-  typedef char _g4_t_v14;
-  typedef char _g4_t_v15;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v12)) > _g4_s0 ? (12u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (13u + sizeof(_g4_t_v13)) > _g4_s1 ? (13u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (14u + sizeof(_g4_t_v14)) > _g4_s2 ? (14u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (15u + sizeof(_g4_t_v15)) > _g4_s3 ? (15u + sizeof(_g4_t_v15)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 13u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 14u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 15u);
+  union {
+    alignas(4) uint8_t _g4_raw[4];
+    char _m0;
+    struct { uint8_t _p[1]; char _m; } _s1;
+    struct { uint8_t _p[2]; char _m; } _s2;
+    struct { uint8_t _p[3]; char _m; } _s3;
+  } _g4_u0;
+  char &v12 = _g4_u0._m0;
+  char &v13 = _g4_u0._s1._m;
+  char &v14 = _g4_u0._s2._m;
+  char &v15 = _g4_u0._s3._m;
 
   Ptr = (gameswf::SpriteInstance::Self *)gameswf::spriteGetPtr(a1);
   Canvas = (gameswf::Canvas::Self *)gameswf::SpriteInstance::getCanvas(Ptr);

@@ -770,55 +770,21 @@ int glotv3::SingletonMutexedProcessor::SingletonMutexedProcessor(uint32_t *a1, i
   int v39;
   int v40;
   uint32_t *v41;
-  typedef char _g4_t_v42[4];
-  typedef uint32_t _g4_t_v43[2];
-  typedef char _g4_t_v44[20];
-  typedef char _g4_t_v45[20];
-  typedef char _g4_t_v46[20];
-  typedef char _g4_t_v47[20];
-  typedef char _g4_t_v48[20];
-  typedef char _g4_t_v49[20];
-  typedef char _g4_t_v50[20];
-  typedef char _g4_t_v51[20];
-  typedef char _g4_t_v52[20];
-  typedef char _g4_t_v53[20];
-  typedef char _g4_t_v54[20];
-  typedef char _g4_t_v55[20];
-  typedef char _g4_t_v56[48];
-  enum : size_t {
-    _g4_s0 = 368u,
-    _g4_s1 = (0u + sizeof(_g4_t_v42)) > _g4_s0 ? (0u + sizeof(_g4_t_v42)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v43)) > _g4_s1 ? (4u + sizeof(_g4_t_v43)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v44)) > _g4_s2 ? (12u + sizeof(_g4_t_v44)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v45)) > _g4_s3 ? (32u + sizeof(_g4_t_v45)) : _g4_s3,
-    _g4_s5 = (52u + sizeof(_g4_t_v46)) > _g4_s4 ? (52u + sizeof(_g4_t_v46)) : _g4_s4,
-    _g4_s6 = (72u + sizeof(_g4_t_v47)) > _g4_s5 ? (72u + sizeof(_g4_t_v47)) : _g4_s5,
-    _g4_s7 = (92u + sizeof(_g4_t_v48)) > _g4_s6 ? (92u + sizeof(_g4_t_v48)) : _g4_s6,
-    _g4_s8 = (112u + sizeof(_g4_t_v49)) > _g4_s7 ? (112u + sizeof(_g4_t_v49)) : _g4_s7,
-    _g4_s9 = (132u + sizeof(_g4_t_v50)) > _g4_s8 ? (132u + sizeof(_g4_t_v50)) : _g4_s8,
-    _g4_s10 = (152u + sizeof(_g4_t_v51)) > _g4_s9 ? (152u + sizeof(_g4_t_v51)) : _g4_s9,
-    _g4_s11 = (172u + sizeof(_g4_t_v52)) > _g4_s10 ? (172u + sizeof(_g4_t_v52)) : _g4_s10,
-    _g4_s12 = (192u + sizeof(_g4_t_v53)) > _g4_s11 ? (192u + sizeof(_g4_t_v53)) : _g4_s11,
-    _g4_s13 = (212u + sizeof(_g4_t_v54)) > _g4_s12 ? (212u + sizeof(_g4_t_v54)) : _g4_s12,
-    _g4_s14 = (232u + sizeof(_g4_t_v55)) > _g4_s13 ? (232u + sizeof(_g4_t_v55)) : _g4_s13,
-    _g4_s15 = (252u + sizeof(_g4_t_v56)) > _g4_s14 ? (252u + sizeof(_g4_t_v56)) : _g4_s14
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s15];
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 0u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 4u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 12u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 32u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 52u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 72u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 92u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 112u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 132u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 152u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 172u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 192u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 212u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 232u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 252u);
+  alignas(16) char v42[4];
+  uint32_t v43[2];
+  alignas(4) char v44[20];
+  alignas(16) char v45[20];
+  alignas(4) char v46[20];
+  alignas(8) char v47[20];
+  alignas(4) char v48[20];
+  alignas(16) char v49[20];
+  alignas(4) char v50[20];
+  alignas(8) char v51[20];
+  alignas(4) char v52[20];
+  alignas(16) char v53[20];
+  alignas(4) char v54[20];
+  alignas(8) char v55[20];
+  alignas(4) char v56[48];
 
   *a1 = a2;
   a1[1] = a3;
@@ -1636,19 +1602,14 @@ int glotv3::SingletonMutexedProcessor::QueueForWriting(
   int v14;
   int v15;
   int v16;
-  typedef int _g4_t_EventType;
-  typedef int _g4_t_v18;
-  typedef volatile int32_t *_g4_t_v19;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_EventType)) > _g4_s0 ? (4u + sizeof(_g4_t_EventType)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v18)) > _g4_s1 ? (12u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v19)) > _g4_s2 ? (16u + sizeof(_g4_t_v19)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_EventType &EventType = *reinterpret_cast<_g4_t_EventType *>(_g4_sf + 4u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 16u);
+  int EventType;
+  union {
+    alignas(4) uint8_t _g4_raw[8];
+    int _m0;
+    struct { uint8_t _p[4]; volatile int32_t *_m; } _s1;
+  } _g4_u0;
+  int &v18 = _g4_u0._m0;
+  volatile int32_t *&v19 = _g4_u0._s1._m;
 
   v4 = 0;
   if ( *a2 != 0 && *((uint8_t *)a1 + 13416) != 0 )
@@ -1855,16 +1816,13 @@ void glotv3::SingletonMutexedProcessor::Transmit(glotv3::SingletonMutexedProcess
 int glotv3::SingletonMutexedProcessor::TransmitOnMaximum(glotv3::SingletonMutexedProcessor::Self *a1, int a2)
 {
   glotv3::EventList::Self *v2;
-  typedef glotv3::EventList::Self *_g4_t_v4;
-  typedef volatile int32_t *_g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v5)) > _g4_s1 ? (16u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 16u);
+  union {
+    alignas(4) uint8_t _g4_raw[8];
+    glotv3::EventList::Self *_m0;
+    struct { uint8_t _p[4]; volatile int32_t *_m; } _s1;
+  } _g4_u0;
+  glotv3::EventList::Self *&v4 = _g4_u0._m0;
+  volatile int32_t *&v5 = _g4_u0._s1._m;
 
   v2 = *(glotv3::EventList::Self **)a2;
   if ( *(uint32_t *)a2 == 0 )

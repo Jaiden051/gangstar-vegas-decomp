@@ -1615,16 +1615,8 @@ void (**sub_18F8BF0(uint32_t *a1, int a2, char *a3))(boost::condition_error::Sel
 {
   int *v3;
   void *v4;
-  typedef int _g4_t_v6;
-  typedef uint32_t _g4_t_v7[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (11u + sizeof(_g4_t_v6)) > _g4_s0 ? (11u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v7)) > _g4_s1 ? (12u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 11u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
+  int v6;
+  uint32_t v7[8];
 
   v3 = sub_18F81E0();
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v7), a3, (int)(uintptr_t)(&v6));

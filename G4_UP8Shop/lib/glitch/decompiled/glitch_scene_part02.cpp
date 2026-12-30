@@ -10676,13 +10676,7 @@ glitch::scene::CSceneManager::Self *glitch::scene::CSceneManager::addToDeletionQ
   int v5;
   uint32_t *v6;
   bool v7;
-  typedef uint32_t *_g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
+  alignas(16) uint32_t *v8;
 
   result = self;
   if ( a2 != nullptr )
