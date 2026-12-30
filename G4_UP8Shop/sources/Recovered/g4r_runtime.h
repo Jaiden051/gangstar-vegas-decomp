@@ -14,8 +14,6 @@
 #include <setjmp.h>
 
 /* === P3A_VTABLE_REDIRECT_HARNESS === */
-#define G4R_RODATA_VA 0x1B14C40u
-#define G4R_RODATA_SIZE 2241276u
 #define G4R_RWDATA_VA 0x20307E0u
 #define G4R_RWDATA_SIZE 1125064u
 #define G4R_VTABLE_RANGE_SIZE 0x81DF4u  /* .data.rel.ro.local + .data.rel.ro [0x20307E0..0x20B25D4) */
@@ -23,7 +21,6 @@
 #ifdef __cplusplus
 extern "C" {
 extern uint8_t g4_rwdata_image[];
-extern const uint8_t g4_rodata_image[];
 const void *g4r_fn_lookup(uint32_t va);
 void *g4r_data_bad(uint32_t va);
 void *g4r_vtable_redirect(uint32_t va);
@@ -225,7 +222,6 @@ static inline uint32_t g4r_word_i(uint32_t x) { return x; }
 
 // ---- links into the port ----
 extern uint8_t g4_rwdata_image[];
-extern const uint8_t g4_rodata_image[];
 /* G4R_*_VA / G4R_*_SIZE / G4R_VTABLE_RANGE_SIZE defined above */
 
 // Resolve an x86 function VA to the ARM implementation (recovered bodies first,
@@ -263,8 +259,6 @@ static inline void *g4r_data_slow(uint32_t va)
   }
   if (va - G4R_RWDATA_VA < G4R_RWDATA_SIZE)
     return g4_rwdata_image + (va - G4R_RWDATA_VA);
-  if (va - G4R_RODATA_VA < G4R_RODATA_SIZE)
-    return (void *)(g4_rodata_image + (va - G4R_RODATA_VA));
   return g4r_data_bad(va);
 }
 

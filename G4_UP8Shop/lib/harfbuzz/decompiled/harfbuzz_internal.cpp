@@ -2,6 +2,7 @@
 #include "ChatLibv2/ChatV2LegacyDecls.h"
 #include "boost/BoostAsioCoreLegacyDecls.h"
 #include "harfbuzz_internal.h"
+#include "Core/Data/RoDataHarfBuzzUnshifted.h"
 extern "C" void g4r_1310260(void);
 extern "C" void g4r_1310720(void);
 extern "C" void g4r_1311270(void);
@@ -15547,29 +15548,29 @@ void sub_12B67B0(int a1, uint32_t *a2)
       case 0:
         if ( (unsigned int)(v5 - 1536) > 0x2B2 )
           goto LABEL_4;
-        v25 = (uint8_t)byte_1CED200[v5];
+        v25 = (uint8_t)g4_ro_hb_arabic_joining_1ced800[(v5) - 1536];
         break;
       case 1:
         if ( (unsigned int)(v5 - 6150) > 0xA4 )
           goto LABEL_4;
-        v25 = (uint8_t)byte_1CEC2AD[v5];
+        v25 = (uint8_t)g4_ro_hb_arabic_joining_1ced800[(v5) - 6150 + 691];
         break;
       case 2:
         if ( (unsigned int)(v5 - 8204) <= 1 )
         {
-          v25 = (uint8_t)aVoidBoostAsioB_5[v5 + 44];
+          v25 = (uint8_t)g4_ro_hb_arabic_joining_1ced800[(v5) - 8204 + 856];
         }
         else
         {
           if ( (unsigned int)(v5 - 8294) > 3 )
             goto LABEL_4;
-          v25 = (uint8_t)aVoidBoostAsioB_6[v5 + 148];
+          v25 = (uint8_t)g4_ro_hb_arabic_joining_1ced800[(v5) - 8294 + 858];
         }
         break;
       case 0xA:
         if ( (unsigned int)(v5 - 43072) > 0x33 )
           goto LABEL_4;
-        v25 = (uint8_t)byte_1CE331E[v5];
+        v25 = (uint8_t)g4_ro_hb_arabic_joining_1ced800[(v5) - 43072 + 862];
         break;
       case 0x10:
         if ( (unsigned int)(v5 - 68288) > 0x2F )
@@ -15584,11 +15585,11 @@ LABEL_4:
             }
             goto LABEL_49;
           }
-          v25 = (uint8_t)aTypenameBoostD_11[v5 + 2];
+          v25 = (uint8_t)g4_ro_hb_arabic_joining_1ced800[(v5) - 68480 + 962];
         }
         else
         {
-          v25 = (uint8_t)aTypenameBoostD_11[v5 + 146];
+          v25 = (uint8_t)g4_ro_hb_arabic_joining_1ced800[(v5) - 68288 + 914];
         }
         break;
       default:
@@ -15622,29 +15623,29 @@ LABEL_7:
         case 0u:
           if ( (unsigned int)(v10 - 1536) > 0x2B2 )
             goto LABEL_9;
-          v9 = (uint8_t)byte_1CED200[v10];
+          v9 = (uint8_t)g4_ro_hb_arabic_joining_1ced800[(v10) - 1536];
           goto LABEL_15;
         case 1u:
           if ( (unsigned int)(v10 - 6150) > 0xA4 )
             goto LABEL_9;
-          v9 = (uint8_t)byte_1CEC2AD[v10];
+          v9 = (uint8_t)g4_ro_hb_arabic_joining_1ced800[(v10) - 6150 + 691];
           goto LABEL_15;
         case 2u:
           if ( (unsigned int)(v10 - 8204) <= 1 )
           {
-            v9 = (uint8_t)aVoidBoostAsioB_5[v10 + 44];
+            v9 = (uint8_t)g4_ro_hb_arabic_joining_1ced800[(v10) - 8204 + 856];
           }
           else
           {
             if ( (unsigned int)(v10 - 8294) > 3 )
               goto LABEL_9;
-            v9 = (uint8_t)aVoidBoostAsioB_6[v10 + 148];
+            v9 = (uint8_t)g4_ro_hb_arabic_joining_1ced800[(v10) - 8294 + 858];
           }
           goto LABEL_15;
         case 0xAu:
           if ( (unsigned int)(v10 - 43072) > 0x33 )
             goto LABEL_9;
-          v9 = (uint8_t)byte_1CE331E[v10];
+          v9 = (uint8_t)g4_ro_hb_arabic_joining_1ced800[(v10) - 43072 + 862];
           goto LABEL_15;
         case 0x10u:
           if ( (unsigned int)(v10 - 68288) > 0x2F )
@@ -15657,11 +15658,11 @@ LABEL_9:
                 goto LABEL_10;
               goto LABEL_17;
             }
-            v9 = (uint8_t)aTypenameBoostD_11[v10 + 2];
+            v9 = (uint8_t)g4_ro_hb_arabic_joining_1ced800[(v10) - 68480 + 962];
           }
           else
           {
-            v9 = (uint8_t)aTypenameBoostD_11[v10 + 146];
+            v9 = (uint8_t)g4_ro_hb_arabic_joining_1ced800[(v10) - 68288 + 914];
           }
 LABEL_15:
           if ( v9 == 8 )
@@ -15705,17 +15706,17 @@ LABEL_30:
       case 0:
         if ( (unsigned int)(v16 - 1536) > 0x2B2 )
           goto LABEL_33;
-        v24 = (uint8_t)byte_1CED200[v16];
+        v24 = (uint8_t)g4_ro_hb_arabic_joining_1ced800[(v16) - 1536];
         break;
       case 1:
         if ( (unsigned int)(v16 - 6150) > 0xA4 )
           goto LABEL_33;
-        v24 = (uint8_t)byte_1CEC2AD[v16];
+        v24 = (uint8_t)g4_ro_hb_arabic_joining_1ced800[(v16) - 6150 + 691];
         break;
       case 2:
         if ( (unsigned int)(v16 - 8204) <= 1 )
         {
-          v24 = (uint8_t)aVoidBoostAsioB_5[v16 + 44];
+          v24 = (uint8_t)g4_ro_hb_arabic_joining_1ced800[(v16) - 8204 + 856];
         }
         else
         {
@@ -15730,23 +15731,23 @@ LABEL_33:
             }
             goto LABEL_47;
           }
-          v24 = (uint8_t)aVoidBoostAsioB_6[v16 + 148];
+          v24 = (uint8_t)g4_ro_hb_arabic_joining_1ced800[(v16) - 8294 + 858];
         }
         break;
       case 0xA:
         if ( (unsigned int)(v16 - 43072) > 0x33 )
           goto LABEL_33;
-        v24 = (uint8_t)byte_1CE331E[v16];
+        v24 = (uint8_t)g4_ro_hb_arabic_joining_1ced800[(v16) - 43072 + 862];
         break;
       case 0x10:
         if ( (unsigned int)(v16 - 68288) <= 0x2F )
         {
-          v24 = (uint8_t)aTypenameBoostD_11[v16 + 146];
+          v24 = (uint8_t)g4_ro_hb_arabic_joining_1ced800[(v16) - 68288 + 914];
           break;
         }
         if ( (unsigned int)(v16 - 68480) > 0x2F )
           goto LABEL_33;
-        v24 = (uint8_t)aTypenameBoostD_11[v16 + 2];
+        v24 = (uint8_t)g4_ro_hb_arabic_joining_1ced800[(v16) - 68480 + 962];
         break;
       default:
         goto LABEL_33;
@@ -20320,11 +20321,11 @@ int sub_12BE140(unsigned int a1)
       }
       else if ( a1 - 208 <= 8 )
       {
-        result = (uint16_t)word_1CF40B0[a1];
+        result = (uint16_t)g4_ro_hb_indic_table_1cf4220[(a1) - 208 + 24];
       }
       else if ( a1 - 2304 <= 0x4F8 )
       {
-        result = (uint16_t)word_1CF3060[a1];
+        result = (uint16_t)g4_ro_hb_indic_table_1cf4220[(a1) - 2304 + 32];
       }
       else
       {
@@ -20336,31 +20337,31 @@ int sub_12BE140(unsigned int a1)
     case 1u:
       if ( a1 - 4096 <= 0xA0 )
       {
-        result = (uint16_t)word_1CF2C50[a1];
+        result = (uint16_t)g4_ro_hb_indic_table_1cf4220[(a1) - 4096 + 1304];
       }
       else if ( a1 - 5888 <= 0xF0 )
       {
-        result = (uint16_t)word_1CF1F90[a1];
+        result = (uint16_t)g4_ro_hb_indic_table_1cf4220[(a1) - 5888 + 1464];
       }
       else if ( a1 - 6400 <= 0x1A0 )
       {
-        result = (uint16_t)word_1CF1D70[a1];
+        result = (uint16_t)g4_ro_hb_indic_table_1cf4220[(a1) - 6400 + 1704];
       }
       else if ( a1 - 6912 <= 0x150 )
       {
-        result = (uint16_t)word_1CF1CB0[a1];
+        result = (uint16_t)g4_ro_hb_indic_table_1cf4220[(a1) - 6912 + 2120];
       }
       else
       {
         result = 3840;
         if ( a1 - 7376 <= 0x28 )
-          result = (uint16_t)word_1CF1BB0[a1];
+          result = (uint16_t)g4_ro_hb_indic_table_1cf4220[(a1) - 7376 + 2456];
       }
       break;
     case 2u:
       if ( a1 - 8200 <= 0x10 )
       {
-        result = (uint16_t)word_1CF1590[a1];
+        result = (uint16_t)g4_ro_hb_indic_table_1cf4220[(a1) - 8200 + 2496];
       }
       else
       {
@@ -20372,46 +20373,46 @@ int sub_12BE140(unsigned int a1)
     case 0xAu:
       if ( a1 - 43008 <= 0x2F8 )
       {
-        result = *(uint16_t *)&aTypenameBoostD_25[2 * a1 + 96];
+        result = g4_ro_hb_indic_table_1cf4220[(a1) - 43008 + 2512];
       }
       else
       {
         result = 3840;
         if ( a1 - 43968 <= 0x40 )
-          result = (uint16_t)word_1CE0430[a1];
+          result = (uint16_t)g4_ro_hb_indic_table_1cf4220[(a1) - 43968 + 3272];
       }
       break;
     case 0x10u:
       result = 3840;
       if ( a1 - 68096 <= 0x48 )
-        result = (uint16_t)word_1CD4830[a1];
+        result = (uint16_t)g4_ro_hb_indic_table_1cf4220[(a1) - 68096 + 3336];
       break;
     case 0x11u:
       if ( a1 - 69632 <= 0xC0 )
       {
-        result = (uint16_t)word_1CD3CC0[a1];
+        result = (uint16_t)g4_ro_hb_indic_table_1cf4220[(a1) - 69632 + 3408];
       }
       else if ( a1 - 69888 <= 0x138 )
       {
-        result = (uint16_t)word_1CD3C40[a1];
+        result = (uint16_t)g4_ro_hb_indic_table_1cf4220[(a1) - 69888 + 3600];
       }
       else if ( a1 - 70320 <= 0xC8 )
       {
-        result = (uint16_t)word_1CD3B50[a1];
+        result = (uint16_t)g4_ro_hb_indic_table_1cf4220[(a1) - 70320 + 3912];
       }
       else if ( a1 - 70784 <= 0x60 )
       {
-        result = (uint16_t)word_1CD3940[a1];
+        result = (uint16_t)g4_ro_hb_indic_table_1cf4220[(a1) - 70784 + 4112];
       }
       else if ( a1 - 71040 <= 0x48 )
       {
-        result = (uint16_t)word_1CD3800[a1];
+        result = (uint16_t)g4_ro_hb_indic_table_1cf4220[(a1) - 71040 + 4208];
       }
       else
       {
         result = 3840;
         if ( a1 - 71168 <= 0xD0 )
-          result = (uint16_t)word_1CD3790[a1];
+          result = (uint16_t)g4_ro_hb_indic_table_1cf4220[(a1) - 71168 + 4280];
       }
       break;
     default:

@@ -184,6 +184,10 @@ extern const uint8_t g4_p3b2_1beeb20[] __asm__("aTtanimationSam_0");
 extern const uint8_t g4_p3b2_1cbf215[] __asm__("aLoaddatasource_0");
 extern const uint8_t g4_p3b2_1cbf224[] __asm__("aLoaddatasource");
 /* === P3B2_RODATA_EXTERNS_END === */
+/* === P3B4_RODATA_EXTERNS_BEGIN === */
+extern const uint8_t g4_p3b4_1cbd860[] __asm__("jpeg_natural_order");
+extern const uint8_t g4_p3b4_1cbd960[] __asm__("unk_1CBD960");
+/* === P3B4_RODATA_EXTERNS_END === */
 #define G4D_1b1f1ae ((char *)((void *)(uintptr_t)g4_p3b2_1b1f1ae))
 #define G4D_1b67f23 ((char *)((void *)(uintptr_t)g4_p3b2_1b67f23))
 #define G4D_1b770e7 ((char *)((void *)(uintptr_t)g4_p3b2_1b770e7))
@@ -208,8 +212,8 @@ extern const uint8_t g4_p3b2_1cbf224[] __asm__("aLoaddatasource");
 #define G4D_1b9410e ((char *)((void *)(uintptr_t)g4_p3b2_1b9410e))
 #define G4D_1bd4868 ((char *)((void *)(uintptr_t)g4_p3b2_1bd4868))
 #define G4D_1beeb20 ((char *)((void *)(uintptr_t)g4_p3b2_1beeb20))
-#define G4D_1cbd860 (*(uint32_t (*)[64])g4r_data(0x1cbd860u))
-#define G4D_1cbd960 (*(int32_t *)g4r_data(0x1cbd960u))
+#define G4D_1cbd860 (*(uint32_t (*)[64])((void *)(uintptr_t)g4_p3b4_1cbd860))
+#define G4D_1cbd960 (*(int32_t *)((void *)(uintptr_t)g4_p3b4_1cbd960))
 #define G4D_1cbf215 ((char *)((void *)(uintptr_t)g4_p3b2_1cbf215))
 #define G4D_1cbf224 ((char *)((void *)(uintptr_t)g4_p3b2_1cbf224))
 #define G4D_2037ca8 (*(__typeof__(int32_t (*)(int32_t * *, int32_t)) (*)[3])g4r_data(0x2037ca8u))

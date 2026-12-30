@@ -117,6 +117,9 @@ set_source_files_properties(
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/RoDataRttiNames.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/RoDataStrings.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/RoDataWideStrings.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/RoDataCrypto.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/RoDataMediaText.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/RoDataGameEngine.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/VtableRegistry.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/androidPort/GameSpecific/jni/RelocatedDataInit.cpp"
     PROPERTIES SKIP_PRECOMPILE_HEADERS ON
