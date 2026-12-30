@@ -2989,7 +2989,7 @@ extern char g4sym_f16cf0[] __asm__("_ZN6g4_std45introsort_loop_gnu_cxx_normal_it
 extern char g4sym_f175e0[] __asm__("_ZN13g4_std_compat13vector_insertEPiiii");
 extern char g4sym_f17a90[] __asm__("_ZN6g4_std44basic_string_wchar_t_char_traits_wcha_cc728b8M_mutateEPPKwjjj");
 extern char g4sym_f18630[] __asm__("_ZN6g4_std37vector_list_pair_intrusive_ptr_440e6713M_fill_insertEiPNSt6__ndk14listINS1_4pairIN5boost13intrusive_ptrIN6glitch5video8ITexture4SelfEEENS6_4core4rectIiEEEENS1_9allocatorISE_EEEEjPj");
-extern char g4sym_f1c570[] __asm__("_ZN6glitch5scene10ISceneNode8addChildEii");
+extern char g4sym_f1c570[] __asm__("_ZN6glitch5scene10ISceneNode8addChildEPvPKv");
 extern char g4sym_f22f50[] __asm__("_Z10sub_F22F50PiPcjPj");
 extern char g4sym_f24750[] __asm__("_Z10sub_F24750i");
 extern char g4sym_f25db0[] __asm__("_Z10sub_F25DB0PiPj");

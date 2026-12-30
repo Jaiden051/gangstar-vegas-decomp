@@ -61,7 +61,7 @@ void g4_w30_destroy_glitch_str(void *p)
 void g4_w30_g4std_string_Destroy(uint32_t *p)
     __asm__("_ZN6g4_std6string7DestroyEPj");
 void g4_w30_ISceneNode_removeChild_ii(const void *a1, const void *a2)
-    __asm__("_ZN6glitch5scene10ISceneNode11removeChildEii");
+    __asm__("_ZN6glitch5scene10ISceneNode11removeChildEPvPKv");
 void g4_w30_CVertexStreams_Destroy(void *p)
     __asm__("_ZN6glitch5video14CVertexStreams7DestroyEPNS1_4SelfE");
 void g4_w30_CMaterial_removeFromRootSceneNode(void *p)

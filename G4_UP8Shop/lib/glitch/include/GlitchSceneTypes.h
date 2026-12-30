@@ -723,9 +723,9 @@ public:
     static bool isVisible(Self *self);
     static void getCullingData();
     static int getID(Self *self);
-    static int addChild(int a1, int a2);
+    static int addChild(void *a1, const void *a2);
     static int addChildBlocking(void *a1, const void *a2);
-    static int removeChild(int a1, int a2);
+    static int removeChild(void *a1, const void *a2);
     static void removeAllDeferred(Self *self);
     static int getAutomaticCulling(Self *self);
     static int setSceneManager(Self *self, void *a2) __asm__("_ZN6glitch5scene10ISceneNode15setSceneManagerEPNS1_4SelfEPNS0_13CSceneManager4SelfE");
@@ -740,8 +740,8 @@ public:
     static int onUpdateTime(Self *self, float a2);
     static char setVisible(Self *self, int a2);
     static unsigned int setName(Self *self, char *s);
-    static int addAnimator(int a1, int *a2);
-    static int removeChildInternal(int a1, int **a2);
+    static int addAnimator(void *a1, int *a2);
+    static int removeChildInternal(void *a1, int **a2);
     static void removeAnimator(uint8_t *a1, uint32_t *a2);
     static int setTriangleSelector(uint8_t *a1, int *a2);
     static void Destroy(Self *self);
@@ -755,7 +755,7 @@ public:
     static int setRelativeTransformation(void *self, void *a2);
     static int setPosition(Self *self, float a2, float a3, float a4);
     static unsigned int setAutomaticCulling(int a1, int a2);
-    static unsigned int setAutomaticCulling(int a1, int a2, int a3);
+    static unsigned int setAutomaticCulling(void *a1, const void *a2, int a3);
     static bool isDebugObject(Self *self);
     static void serializeAttributes(Self *a1, int *a2, uint32_t *a3);
     static int getSceneNodesFromType(Self *a1, uint32_t *a2, int a3);
@@ -820,7 +820,7 @@ public:
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value)), int>::type = 0>
     static inline int getSceneNodesFromType(A1 a1, A2 a2, A3 a3) { return getSceneNodesFromType(g4_arg_cast<Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0>
-    static inline int removeChild(A1 a1, A2 a2) { return removeChild(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
+    static inline int removeChild(A1 a1, A2 a2) { return removeChild(g4_arg_cast<void *>(a1), g4_arg_cast<const void *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0>
     static inline unsigned int setAutomaticCulling(A1 a1, A2 a2) { return setAutomaticCulling(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0>
@@ -951,7 +951,7 @@ public:
     static int setupCamera(Self *self);
     static int saveScene(uint32_t **a1, int a2, int a3);
     static int saveScene(int a1, uint32_t *a2, int a3);
-    static int loadScene(int a1, int a2, int a3);
+    static int loadScene(void *a1, const char *a2, void *a3);
     static int loadScene(int a1, uint32_t *a2, int a3);
     static int preRenderTransparentList(int a1, int *a2);
     static void Destroy(Self *self);
@@ -970,14 +970,14 @@ public:
     static int updateTask(Self *self, ISceneNode::Self *a2);
     static int update(Self *self, float a2, bool a3);
     static char writeSceneNode(int a1, int *a2, ISceneNode::Self *a3, int a4);
-    static int getSceneNodesFromType(int a1, uint32_t *a2, int a3, ISceneNode::Self **a4);
+    static int getSceneNodesFromType(void *a1, int a2, void *a3, ISceneNode::Self **a4);
     static volatile int32_t *Construct(glitch::IObject::Self *a1, uint32_t *a2, int *a3, volatile int32_t **a4);
     static volatile int32_t *Construct(glitch::IObject::Self *a1, int *a2, uint32_t *a3, int *a4, volatile int32_t **a5);
     static volatile int32_t *init(Self *self);
     static int registerSceneNodeFactory(int a1, int *a2);
     static Self *drawInit(Self *self, glitch::video::IVideoDriver::Self *a2);
     static uint32_t *setActiveCamera(uint32_t *a1, uint32_t **a2);
-    static int registerNode(int a1, uint8_t *a2, int a3, glitch::video::CMaterial::Self **a4, int a5, int a6, float *a7, int a8);
+    static int registerNode(void *a1, uint8_t *a2, const void *a3, glitch::video::CMaterial::Self **a4, void *a5, int a6, float *a7, int a8);
     static volatile int32_t **clear(Self *self);
     static Self *addSceneNode(Self *self, const char *a2, ISceneNode::Self *a3);
     static Self *setMultithreading(Self *self, bool a2);
@@ -991,8 +991,8 @@ public:
     static Self *setRegisterTransparentPassAsSolid(Self *self, bool a2);
     static volatile int32_t **removeShadowReceiverTarget(int a1, volatile int32_t **a2);
     static uint32_t *getSceneNodeFromId(uint32_t *a1, const uint8_t *a2, int a3, ISceneNode::Self **a4);
-    static ISceneNode::Self *getSceneNodeFromName(ISceneNode::Self *a1, int a2, int a3, ISceneNode::Self **a4);
-    static ISceneNode::Self *getSceneNodeFromUID(ISceneNode::Self *a1, int a2, int a3, ISceneNode::Self **a4);
+    static ISceneNode::Self *getSceneNodeFromName(ISceneNode::Self *a1, void *a2, const char *a3, ISceneNode::Self **a4);
+    static ISceneNode::Self *getSceneNodeFromUID(ISceneNode::Self *a1, void *a2, const char *a3, ISceneNode::Self **a4);
     static uint32_t *getSceneNodeFromType(uint32_t *a1, const uint8_t *a2, int a3, ISceneNode::Self **a4);
     static ISceneNode::Self *deserializeAttributes(int *a1, int a2);
 
@@ -1009,7 +1009,7 @@ public:
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0>
     static inline int readUserData(A1 a1, A2 a2, A3 a3, A4 a4) { return readUserData(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, ISceneNode::Self **>::value)), int>::type = 0>
-    static inline int getSceneNodesFromType(A1 a1, A2 a2, A3 a3, A4 a4) { return getSceneNodesFromType(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<ISceneNode::Self **>(a4)); }
+    static inline int getSceneNodesFromType(A1 a1, A2 a2, A3 a3, A4 a4) { return getSceneNodesFromType(g4_arg_cast<void *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<void *>(a3), g4_arg_cast<ISceneNode::Self **>(a4)); }
     template <typename... A> static inline int registerIKAnimator(A... a) { return g4_recovered_call<int, 2>(&g4r_f6a910, a...); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value)), int>::type = 0>
     static inline auto deserializeAttributes(A1 a1, A2 a2) { return deserializeAttributes(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2)); }
@@ -1471,7 +1471,7 @@ public:
     template <typename... A> static inline void Destroy(A...) {}
     static int getBoundingBox(Self *self);
     static int getAutomaticCulling(Self *self);
-    static int setAutomaticCulling(int a1, int a2, int a3);
+    static int setAutomaticCulling(void *a1, const void *a2, int a3);
     static int getMaterialCount(Self *self);
     static int onRegisterSceneNodeInternal(Self *self, const void *a2);
     static Self *getMesh(Self *self, const uint8_t *a2);
@@ -1591,7 +1591,7 @@ public:
     static Self *clone(Self *self);
     static int onRegisterSceneNodeInternal(Self *self, const void *a2);
     static int save(Self *self, glf::CrcChecker::Self *a2, bool a3, const glitch::core::CMatrix4<float> *a4);
-    static int save(uint32_t *a1, uint32_t *a2, char a3, int a4, int a5);
+    static int save(uint32_t *a1, uint32_t *a2, char a3, const void *a4, int a5);
     static int setShadowMesh(uint8_t *a1, int *a2);
     static Self *renderInternal(Self *self, char *a2);
     static float *getProjectedVertex(float *a1, int a2, float *a3, float *a4, int a5, char a6);
@@ -1709,7 +1709,7 @@ public:
 
     static volatile int32_t *Construct(int a1, int *a2, int a3, float *a4, float *a5, int a6, int a7);
     static volatile int32_t *Construct(int *a1, int *a2, uint32_t *a3, int a4, float *a5, float *a6, int a7, int a8);
-    static int setSize(int a1, float *a2);
+    static int setSize(void *a1, float *a2);
     static uint8_t *setAutomaticCulling(uint8_t *a1, const void *a2, int a3);
     static int serializeAttributes(uint32_t *a1, int *a2, uint32_t *a3);
     static int onRegisterSceneNodeInternal(Self *self, const void *a2);
@@ -1728,7 +1728,7 @@ public:
     template <typename A1> static inline int getMaterialCount(A1 a1) { return reinterpret_cast<CBillboardSceneNode *>(g4_arg_cast<void *>(a1))->CBillboardSceneNode::getMaterialCount(); }
     template <typename A1> static inline int getType(A1 a1) { return reinterpret_cast<CBillboardSceneNode *>(g4_arg_cast<void *>(a1))->CBillboardSceneNode::getType(); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, float *>::value)), int>::type = 0>
-    static inline int setSize(A1 a1, A2 a2) { return setSize(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2)); }
+    static inline int setSize(A1 a1, A2 a2) { return setSize(g4_arg_cast<void *>(a1), g4_arg_cast<float *>(a2)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, const void *>::value && g4_can_pass<A3, int>::value)), int>::type = 0>
     static inline uint8_t *setAutomaticCulling(A1 a1, A2 a2, A3 a3) { return setAutomaticCulling(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<const void *>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0>

@@ -3108,7 +3108,7 @@ extern char g4sym_f146b0[] __asm__("_ZN6glitch2io46CXMLReaderImpl_wchar_t_IRefer
 extern char g4sym_f14720[] __asm__("_ZN6glitch2io46CXMLReaderImpl_wchar_t_IReferenceCounte_135d5e37convertTextData_unsigned_short_1a3424EPNS0_14CXMLReaderImplIwNS_17IReferenceCountedEEEPtPci");
 extern char g4sym_f14b80[] __asm__("_ZN6glitch2io44CXMLReaderImpl_char_IReferenceCounted_10ae1036convertTextData_unsigned_long_ed2d4bEPNS0_14CXMLReaderImplIcNS_17IReferenceCountedEEEPjPci");
 extern char g4sym_f14c60[] __asm__("_ZN6glitch2io44CXMLReaderImpl_char_IReferenceCounted_10ae1037convertTextData_unsigned_short_1a3424EPNS0_14CXMLReaderImplIcNS_17IReferenceCountedEEEPtPci");
-extern char g4sym_f1b4c0[] __asm__("_ZN6glitch5scene19CBillboardSceneNode7setSizeEiPf");
+extern char g4sym_f1b4c0[] __asm__("_ZN6glitch5scene19CBillboardSceneNode7setSizeEPvPf");
 extern char g4sym_f21c70[] __asm__("_Z10sub_F21C70PPiPjjPPPKc");
 extern char g4sym_f25c80[] __asm__("_ZN6glitch5scene10ISceneNode7setNameEPNS1_4SelfEPc");
 extern char g4sym_f2e2c0[] __asm__("_ZN6glitch5scene16CCameraSceneNode27onRegisterSceneNodeInternalEPNS1_4SelfEPKv");

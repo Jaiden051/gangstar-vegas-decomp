@@ -4786,7 +4786,7 @@ extern char g4sym_f11a70[] __asm__("_ZN6g4_std45copy_backward_scene_SMaterialInf
 extern char g4sym_f14d60[] __asm__("_ZN6glitch2io44CXMLReaderImpl_char_IReferenceCounted_10ae108readFileEPNS0_14CXMLReaderImplIcNS_17IReferenceCountedEEEPNS0_17IFileReadCallBack4SelfE");
 extern char g4sym_f158f0[] __asm__("_ZN6g4_std43copy_move_a_false_scene_SMaterialInf_c13d58Eiii");
 extern char g4sym_f1aef0[] __asm__("_Z10sub_F1AEF0ii");
-extern char g4sym_f1c5d0[] __asm__("_ZN6glitch5scene10ISceneNode11removeChildEii");
+extern char g4sym_f1c5d0[] __asm__("_ZN6glitch5scene10ISceneNode11removeChildEPvPKv");
 extern char g4sym_f22480[] __asm__("_Z10sub_F22480PiiS_");
 extern char g4sym_f22690[] __asm__("_Z10sub_F22690PiPcS_");
 extern char g4sym_f229f0[] __asm__("_Z10sub_F229F0PiS_");

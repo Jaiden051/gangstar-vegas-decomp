@@ -2329,7 +2329,7 @@ extern char g4sym_e88cd0[] __asm__("_ZN6glitch5video14CVertexStreams5cloneEPPNS1
 extern char g4sym_e89330[] __asm__("_ZN6glitch5video14CVertexStreams25updateHomogeneityInternalEPNS1_4SelfEb");
 extern char g4sym_e89470[] __asm__("_ZN6glitch5video14CVertexStreams12setupStreamsEPNS1_4SelfEPPViicc");
 extern char g4sym_e92ec0[] __asm__("_ZN6glitch2io10CZipReader9ConstructEPNS1_4SelfEPKN5boost13intrusive_ptrINS0_9IReadFileEEEbbjbb");
-extern char g4sym_f1b4c0[] __asm__("_ZN6glitch5scene19CBillboardSceneNode7setSizeEiPf");
+extern char g4sym_f1b4c0[] __asm__("_ZN6glitch5scene19CBillboardSceneNode7setSizeEPvPf");
 extern char g4sym_f1c9e0[] __asm__("_ZN6glitch5scene10ISceneNode17setRenderingLayerEPNS1_4SelfEi");
 extern char g4sym_f24360[] __asm__("_ZN6glitch5scene10ISceneNode10setVisibleEPNS1_4SelfEi");
 extern char g4sym_f31020[] __asm__("_ZN6glitch4core23overridePrimitiveStreamEPPViPKNS_5video16CPrimitiveStream4SelfEjjPS6_j");

@@ -2328,7 +2328,7 @@ extern char g4sym_f22bc0[] __asm__("_Z10sub_F22BC0PiS_");
 extern char g4sym_f22d90[] __asm__("_Z10sub_F22D90iPj");
 extern char g4sym_f24750[] __asm__("_Z10sub_F24750i");
 extern char g4sym_f25db0[] __asm__("_Z10sub_F25DB0PiPj");
-extern char g4sym_f27150[] __asm__("_ZN6glitch5scene13CSceneManager12registerNodeEiPhiPPNS_5video9CMaterial4SelfEiiPfi");
+extern char g4sym_f27150[] __asm__("_ZN6glitch5scene13CSceneManager12registerNodeEPvPhPKvPPNS_5video9CMaterial4SelfES2_iPfi");
 extern char g4sym_f30120[] __asm__("_ZN6glitch5scene10ISceneNode17removeAllBlockingEPNS1_4SelfE");
 extern char g4sym_f324f0[] __asm__("_ZN6glitch4core6detail22SSharedStringHeapEntry5SData7releaseEPPKc");
 extern char g4sym_f32860[] __asm__("_ZN6glitch4core6detail22SSharedStringHeapEntry5SData3getEPNS3_4SelfEPKc");

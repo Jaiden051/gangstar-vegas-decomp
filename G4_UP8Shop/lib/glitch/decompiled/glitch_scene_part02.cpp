@@ -3121,28 +3121,27 @@ char *glitch::scene::CBillboardSceneNode::getBoundingBox(glitch::scene::CBillboa
 // Symbol:    _ZN6glitch5scene19CBillboardSceneNode7setSizeERKNS_4core11dimension2dIfEE
 // Demangled: glitch::scene::CBillboardSceneNode::setSize(glitch::core::dimension2d<float> const&)
 // ============================================================================
-int glitch::scene::CBillboardSceneNode::setSize(int a1, float *a2)
+int glitch::scene::CBillboardSceneNode::setSize(void *a1_ptr, float *a2)
 {
-  int result;
+  uint8_t *p1 = (uint8_t *)a1_ptr;
   int v3;
   float v4; // xmm0_4
 
-  result = a1;
   v3 = *((uint32_t *)a2 + 1);
-  *(float *)(a1 + 264) = *a2;
-  *(uint32_t *)(a1 + 268) = v3;
-  if ( *(float *)(a1 + 264) == 0.0 )
-    *(uint32_t *)(a1 + 264) = 1065353216;
-  if ( *(float *)(a1 + 268) == 0.0 )
-    *(uint32_t *)(a1 + 268) = 1065353216;
+  *(float *)(p1 + 264) = *a2;
+  *(uint32_t *)(p1 + 268) = v3;
+  if ( *(float *)(p1 + 264) == 0.0 )
+    *(uint32_t *)(p1 + 264) = 1065353216;
+  if ( *(float *)(p1 + 268) == 0.0 )
+    *(uint32_t *)(p1 + 268) = 1065353216;
   v4 = (float)(a2[1] + *a2) * 0.16666667f;
-  *(float *)(a1 + 272) = -v4;
-  *(float *)(a1 + 276) = -v4;
-  *(float *)(a1 + 280) = -v4;
-  *(float *)(a1 + 284) = v4;
-  *(float *)(a1 + 288) = v4;
-  *(float *)(a1 + 292) = v4;
-  return result;
+  *(float *)(p1 + 272) = -v4;
+  *(float *)(p1 + 276) = -v4;
+  *(float *)(p1 + 280) = -v4;
+  *(float *)(p1 + 284) = v4;
+  *(float *)(p1 + 288) = v4;
+  *(float *)(p1 + 292) = v4;
+  return (int)(uintptr_t)p1;
 }
 
 
@@ -3842,10 +3841,10 @@ int glitch::scene::CMeshSceneNode::getAutomaticCulling(glitch::scene::CMeshScene
 // Symbol:    _ZN6glitch5scene14CMeshSceneNode19setAutomaticCullingEPKvNS0_14E_CULLING_TYPEE
 // Demangled: glitch::scene::CMeshSceneNode::setAutomaticCulling(void const*,glitch::scene::E_CULLING_TYPE)
 // ============================================================================
-int glitch::scene::CMeshSceneNode::setAutomaticCulling(int a1, int a2, int a3)
+int glitch::scene::CMeshSceneNode::setAutomaticCulling(void *a1, const void *a2, int a3)
 {
-  *(uint32_t *)(a1 + 264) = a3;
-  return a1;
+  *(uint32_t *)((uint8_t *)a1 + 264) = a3;
+  return (int)(uintptr_t)a1;
 }
 
 
@@ -4819,9 +4818,9 @@ void *glitch::scene::ISceneNode::getScopeID()
 // Symbol:    _ZN6glitch5scene10ISceneNode8addChildERKN5boost13intrusive_ptrIS1_EE
 // Demangled: glitch::scene::ISceneNode::addChild(boost::intrusive_ptr<glitch::scene::ISceneNode> const&)
 // ============================================================================
-int glitch::scene::ISceneNode::addChild(int a1, int a2)
+int glitch::scene::ISceneNode::addChild(void *a1, const void *a2)
 {
-  return (*(int (**)(int, int, uint32_t))(*(uint32_t *)a1 + 260))(a1, a2, 0);
+  return (*(int (**)(void *, const void *, uint32_t))(*(uint32_t *)a1 + 260))(a1, a2, 0);
 }
 
 
@@ -4841,9 +4840,9 @@ int glitch::scene::ISceneNode::addChildBlocking(void *a1, const void *a2)
 // Symbol:    _ZN6glitch5scene10ISceneNode11removeChildERKN5boost13intrusive_ptrIS1_EE
 // Demangled: glitch::scene::ISceneNode::removeChild(boost::intrusive_ptr<glitch::scene::ISceneNode> const&)
 // ============================================================================
-int glitch::scene::ISceneNode::removeChild(int a1, int a2)
+int glitch::scene::ISceneNode::removeChild(void *a1, const void *a2)
 {
-  return (*(int (**)(int, int, uint32_t))(*(uint32_t *)a1 + 264))(a1, a2, 0);
+  return (*(int (**)(void *, const void *, uint32_t))(*(uint32_t *)a1 + 264))(a1, a2, 0);
 }
 
 
@@ -6057,15 +6056,18 @@ int glitch::scene::CSceneManager::setupCamera(glitch::scene::CSceneManager::Self
 // Demangled: glitch::scene::CSceneManager::registerNode(glitch::scene::ISceneNode *,void const*,boost::intrusive_ptr<glitch::video::CMaterial> const&,void *,glitch::scene::E_SCENE_NODE_RENDER_PASS,glitch::core::vector3d<float> const*,int)
 // ============================================================================
 int glitch::scene::CSceneManager::registerNode(
-        int a1,
+        void *a1_ptr,
         uint8_t *a2,
-        int a3,
+        const void *a3_ptr,
         glitch::video::CMaterial::Self **a4,
-        int a5,
+        void *a5_ptr,
         int a6,
         float *a7,
         int a8)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  (void)a3_ptr;
+  int a5 = (int)(uintptr_t)a5_ptr;
   int *v8;
   int *v9;
   bool v10;
@@ -7283,8 +7285,9 @@ glitch::scene::CBillboardSceneNode::Self *glitch::scene::CBillboardSceneNode::ge
 // Symbol:    _ZN6glitch5scene10ISceneNode11addAnimatorERKN5boost13intrusive_ptrINS0_18ISceneNodeAnimatorEEE
 // Demangled: glitch::scene::ISceneNode::addAnimator(boost::intrusive_ptr<glitch::scene::ISceneNodeAnimator> const&)
 // ============================================================================
-int glitch::scene::ISceneNode::addAnimator(int a1, int *a2)
+int glitch::scene::ISceneNode::addAnimator(void *a1_ptr, int *a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int result;
   int v3;
   uint32_t *v4;
@@ -7798,8 +7801,9 @@ int glitch::scene::CShadowVolumeStaticSceneNode::save(
 // Symbol:    _ZN6glitch5scene10ISceneNode19removeChildInternalERKN5boost13intrusive_ptrIS1_EEb
 // Demangled: glitch::scene::ISceneNode::removeChildInternal(boost::intrusive_ptr<glitch::scene::ISceneNode> const&,bool)
 // ============================================================================
-int glitch::scene::ISceneNode::removeChildInternal(int a1, int **a2)
+int glitch::scene::ISceneNode::removeChildInternal(void *a1_ptr, int **a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int result;
   int *v3;
   int v4;
@@ -7906,8 +7910,11 @@ LABEL_7:
 // Symbol:    _ZN6glitch5scene13CSceneManager9loadSceneEPKcPNS0_24ISceneUserDataSerializerE
 // Demangled: glitch::scene::CSceneManager::loadScene(char const*,glitch::scene::ISceneUserDataSerializer *)
 // ============================================================================
-int glitch::scene::CSceneManager::loadScene(int a1, int a2, int a3)
+int glitch::scene::CSceneManager::loadScene(void *a1_ptr, const char *a2_ptr, void *a3_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a2 = (int)(uintptr_t)a2_ptr;
+  int a3 = (int)(uintptr_t)a3_ptr;
   int v3;
   int result;
   typedef int _g4_t_v5;
@@ -9495,8 +9502,9 @@ int glitch::scene::CTriangle3DTree::getClippedBounds(const uint8_t *a1, float *a
 // Symbol:    _ZN6glitch5scene22CShadowVolumeSceneNode4saveERKN5boost13intrusive_ptrINS_2io10IWriteFileEEEbRKNS_4core8CMatrix4IfEENS_2os8E_ENDIANE
 // Demangled: glitch::scene::CShadowVolumeSceneNode::save(boost::intrusive_ptr<glitch::io::IWriteFile> const&,bool,glitch::core::CMatrix4<float> const&,glitch::os::E_ENDIAN)
 // ============================================================================
-int glitch::scene::CShadowVolumeSceneNode::save(uint32_t *a1, uint32_t *a2, char a3, int a4, int a5)
+int glitch::scene::CShadowVolumeSceneNode::save(uint32_t *a1, uint32_t *a2, char a3, const void *a4_ptr, int a5)
 {
+  int a4 = (int)(uintptr_t)a4_ptr;
   int v6;
   int v7;
   int v8;
@@ -22203,8 +22211,9 @@ unsigned int glitch::scene::ISceneNode::setAutomaticCulling(int a1, int a2)
 // Symbol:    _ZN6glitch5scene10ISceneNode19setAutomaticCullingEPKvNS0_14E_CULLING_TYPEE
 // Demangled: glitch::scene::ISceneNode::setAutomaticCulling(void const*,glitch::scene::E_CULLING_TYPE)
 // ============================================================================
-unsigned int glitch::scene::ISceneNode::setAutomaticCulling(int a1, int a2, int a3)
+unsigned int glitch::scene::ISceneNode::setAutomaticCulling(void *a1, const void *a2, int a3)
 {
+  (void)a2;
   return glitch::scene::ISceneNode::setAutomaticCulling(a1, a3);
 }
 
@@ -22499,16 +22508,16 @@ glitch::scene::ISceneNode::Self *glitch::scene::ISceneNode::getSceneNodeFromName
 // ============================================================================
 glitch::scene::ISceneNode::Self *glitch::scene::CSceneManager::getSceneNodeFromName(
         glitch::scene::ISceneNode::Self *a1,
-        int a2,
-        int a3,
+        void *a2,
+        const char *a3,
         glitch::scene::ISceneNode::Self **a4)
 {
   glitch::scene::ISceneNode::Self *v4;
 
   v4 = *a4;
   if ( *a4 == nullptr )
-    v4 = *(glitch::scene::ISceneNode::Self **)(a2 + 4);
-  glitch::scene::ISceneNode::getSceneNodeFromName(a1, v4, a3);
+    v4 = *(glitch::scene::ISceneNode::Self **)((uint8_t *)a2 + 4);
+  glitch::scene::ISceneNode::getSceneNodeFromName(a1, v4, (int)(uintptr_t)a3);
   return a1;
 }
 
@@ -22572,15 +22581,15 @@ glitch::scene::ISceneNode::Self *glitch::scene::ISceneNode::getSceneNodeFromUID(
 // ============================================================================
 glitch::scene::ISceneNode::Self *glitch::scene::CSceneManager::getSceneNodeFromUID(
         glitch::scene::ISceneNode::Self *a1,
-        int a2,
-        int a3,
+        void *a2,
+        const char *a3,
         glitch::scene::ISceneNode::Self **a4)
 {
   glitch::scene::ISceneNode::Self *v4;
 
   v4 = *a4;
   if ( *a4 == nullptr )
-    v4 = *(glitch::scene::ISceneNode::Self **)(a2 + 4);
+    v4 = *(glitch::scene::ISceneNode::Self **)((uint8_t *)a2 + 4);
   glitch::scene::ISceneNode::getSceneNodeFromUID(a1, v4, a3);
   return a1;
 }
@@ -22655,16 +22664,16 @@ int glitch::scene::ISceneNode::getSceneNodesFromType(glitch::scene::ISceneNode::
 // Demangled: glitch::scene::CSceneManager::getSceneNodesFromType(glitch::scene::E_SCENE_NODE_TYPE,std::vector<boost::intrusive_ptr<glitch::scene::ISceneNode>,glitch::core::SAllocator<boost::intrusive_ptr<glitch::scene::ISceneNode>,(glitch::memory::E_MEMORY_HINT)0>> &,boost::intrusive_ptr<glitch::scene::ISceneNode> const&)
 // ============================================================================
 int glitch::scene::CSceneManager::getSceneNodesFromType(
-        int a1,
-        uint32_t *a2,
-        int a3,
+        void *a1,
+        int a2,
+        void *a3,
         glitch::scene::ISceneNode::Self **a4)
 {
   glitch::scene::ISceneNode::Self *v4;
 
   v4 = *a4;
   if ( *a4 == nullptr )
-    v4 = *(glitch::scene::ISceneNode::Self **)(a1 + 4);
+    v4 = *(glitch::scene::ISceneNode::Self **)((uint8_t *)a1 + 4);
   return glitch::scene::ISceneNode::getSceneNodesFromType(v4, a2, a3);
 }
 
@@ -23380,7 +23389,7 @@ int glitch::scene::CMeshSceneNode::Construct(
   *((uint32_t *)a1 + 65) = *a2;
   if ( v6 != 0 )
     __sync_add_and_fetch((volatile int32_t *)(v6 + 4), 1u);
-  return glitch::scene::CMeshSceneNode::setAutomaticCulling((int)(uintptr_t)(a1), 0, 2);
+  return glitch::scene::CMeshSceneNode::setAutomaticCulling(a1, nullptr, 2);
 }
 
 
@@ -23412,7 +23421,7 @@ int glitch::scene::CMeshSceneNode::Construct(
   *((uint32_t *)a1 + 65) = *a3;
   if ( !v9 )
     __sync_add_and_fetch((volatile int32_t *)(v8 + 4), 1u);
-  return glitch::scene::CMeshSceneNode::setAutomaticCulling((int)(uintptr_t)(a1), 0, 2);
+  return glitch::scene::CMeshSceneNode::setAutomaticCulling(a1, nullptr, 2);
 }
 
 
