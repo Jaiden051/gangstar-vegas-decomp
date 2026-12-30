@@ -41884,7 +41884,7 @@ static const G4InitFn kInitArrayFns[] = {
   &g4_relfn_19, // 0x4d0d00
   &g4_relfn_20, // 0x4db110
   &g4_relfn_62, // 0x4df730
-  &g4_relfn_63, // 0x4e2eb0
+  // [P3C5A-RETIRED-IOS] &g4_relfn_63, // 0x4e2eb0
   &g4_relfn_64, // 0x4ea670
   &g4_relfn_65, // 0x4ee360
   &g4_relfn_261, // 0x54e890
@@ -41930,7 +41930,7 @@ static const G4InitFn kInitArrayFns[] = {
   &g4_relfn_7539, // 0xc6c3a0
   &g4_relfn_7540, // 0xc721d0
   &g4_relfn_7541, // 0xc72ba0
-  &g4_init_c7ce50, // 0xc7ce50 (restored)
+  // [P3C5A-RETIRED-IOS] &g4_init_c7ce50, // 0xc7ce50 (restored)
   &g4_init_c826f0, // 0xc826f0 (restored)
   &g4_init_c90c50, // 0xc90c50 (restored)
   &g4_init_ca2e40, // 0xca2e40 (restored)
@@ -41975,9 +41975,9 @@ static const G4InitFn kInitArrayFns[] = {
   &g4_relfn_7676, // 0x1174f60
   &g4_relfn_7677, // 0x11825d0
   &g4_relfn_7678, // 0x11913a0
-  &g4_relfn_7679, // 0x11a1440
+  // [P3C5A-RETIRED-IOS] &g4_relfn_7679, // 0x11a1440
   &g4_relfn_7680, // 0x11a5740
-  &g4_relfn_7681, // 0x11aa780
+  // [P3C5A-RETIRED-IOS] &g4_relfn_7681, // 0x11aa780
   &g4_relfn_8049, // 0x122e7a0
   &g4_relfn_8051, // 0x1236ff0
   &g4_relfn_8052, // 0x1238330
@@ -42009,13 +42009,13 @@ static const G4InitFn kInitArrayFns[] = {
   &g4_relfn_8079, // 0x127a700
   &g4_relfn_8080, // 0x1281600
   &g4_relfn_8081, // 0x128c800
-  &g4_relfn_8082, // 0x128cf30
-  &g4_relfn_8083, // 0x128de30
-  &g4_relfn_8084, // 0x128e7f0
-  &g4_relfn_8085, // 0x128ee10
-  &g4_relfn_8086, // 0x129edd0
-  &g4_relfn_8087, // 0x12a2760
-  &g4_relfn_8088, // 0x12a4090
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8082, // 0x128cf30
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8083, // 0x128de30
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8084, // 0x128e7f0
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8085, // 0x128ee10
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8086, // 0x129edd0
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8087, // 0x12a2760
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8088, // 0x12a4090
   &g4_relfn_8089, // 0x12a7b50
   &g4_relfn_8162, // 0x131b2c0
   &g4_relfn_8163, // 0x131e860
@@ -42041,64 +42041,64 @@ static const G4InitFn kInitArrayFns[] = {
   &g4_relfn_8183, // 0x1387350
   &g4_relfn_8184, // 0x1387570
   &g4_relfn_8193, // 0x13bfde0
-  &g4_relfn_8194, // 0x13c55f0
-  &g4_relfn_8195, // 0x13cc580
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8194, // 0x13c55f0
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8195, // 0x13cc580
   &g4_relfn_8196, // 0x13cfa10
-  &g4_relfn_8197, // 0x13d3440
-  &g4_relfn_8198, // 0x13d4900
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8197, // 0x13d3440
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8198, // 0x13d4900
   &g4_relfn_8199, // 0x13d9af0
   &g4_relfn_8200, // 0x13df8d0
-  &g4_relfn_8201, // 0x13e2d50
-  &g4_relfn_8202, // 0x13e50f0
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8201, // 0x13e2d50
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8202, // 0x13e50f0
   &g4_relfn_8203, // 0x13e62b0
-  &g4_relfn_8204, // 0x13e8370
-  &g4_relfn_8205, // 0x13f1ed0
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8204, // 0x13e8370
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8205, // 0x13f1ed0
   &g4_relfn_8206, // 0x1403a50
   &g4_relfn_8207, // 0x14056c0
   &g4_relfn_8208, // 0x14157a0
-  &g4_relfn_8209, // 0x141b7c0
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8209, // 0x141b7c0
   &g4_relfn_8210, // 0x141cfb0
-  &g4_relfn_8211, // 0x1420d10
-  &g4_relfn_8212, // 0x1424240
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8211, // 0x1420d10
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8212, // 0x1424240
   &g4_relfn_8213, // 0x14243d0
-  &g4_relfn_8214, // 0x1427120
-  &g4_relfn_8215, // 0x14286e0
-  &g4_relfn_8216, // 0x142b650
-  &g4_relfn_8217, // 0x142be60
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8214, // 0x1427120
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8215, // 0x14286e0
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8216, // 0x142b650
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8217, // 0x142be60
   &g4_relfn_8218, // 0x142e980
-  &g4_relfn_8219, // 0x143b3f0
-  &g4_relfn_8220, // 0x143bba0
-  &g4_relfn_8221, // 0x1441ad0
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8219, // 0x143b3f0
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8220, // 0x143bba0
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8221, // 0x1441ad0
   &g4_relfn_8222, // 0x1442780
   &g4_relfn_8223, // 0x14a7660
   &g4_relfn_8224, // 0x14a9e30
   &g4_relfn_8225, // 0x14c9b80
   &g4_relfn_8230, // 0x14f28f0
   &g4_relfn_8231, // 0x14fcfe0
-  &g4_relfn_8232, // 0x15022f0
-  &g4_relfn_8233, // 0x1505a00
-  &g4_relfn_8234, // 0x1509f70
-  &g4_relfn_8235, // 0x1511450
-  &g4_relfn_8236, // 0x15131f0
-  &g4_relfn_8237, // 0x1514480
-  &g4_relfn_8238, // 0x1514e50
-  &g4_relfn_8239, // 0x1515760
-  &g4_relfn_8240, // 0x151fd40
-  &g4_relfn_8241, // 0x152ba00
-  &g4_relfn_8242, // 0x152d580
-  &g4_relfn_8243, // 0x1530fc0
-  &g4_relfn_8244, // 0x15333d0
-  &g4_relfn_8245, // 0x1534e60
-  &g4_relfn_8246, // 0x1536980
-  &g4_relfn_8247, // 0x1537ca0
-  &g4_relfn_8248, // 0x1539b40
-  &g4_relfn_8249, // 0x153a710
-  &g4_relfn_8250, // 0x153b6b0
-  &g4_relfn_8251, // 0x153bfa0
-  &g4_relfn_8252, // 0x153da80
-  &g4_relfn_8253, // 0x153e1d0
-  &g4_relfn_8254, // 0x1541c50
-  &g4_relfn_8255, // 0x1545700
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8232, // 0x15022f0
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8233, // 0x1505a00
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8234, // 0x1509f70
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8235, // 0x1511450
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8236, // 0x15131f0
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8237, // 0x1514480
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8238, // 0x1514e50
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8239, // 0x1515760
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8240, // 0x151fd40
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8241, // 0x152ba00
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8242, // 0x152d580
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8243, // 0x1530fc0
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8244, // 0x15333d0
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8245, // 0x1534e60
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8246, // 0x1536980
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8247, // 0x1537ca0
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8248, // 0x1539b40
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8249, // 0x153a710
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8250, // 0x153b6b0
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8251, // 0x153bfa0
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8252, // 0x153da80
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8253, // 0x153e1d0
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8254, // 0x1541c50
+  // [P3C5A-RETIRED-IOS] &g4_relfn_8255, // 0x1545700
   &g4_relfn_8256, // 0x1545bc0
   &g4_relfn_8257, // 0x15461f0
   &g4_relfn_8268, // 0x1546ff0
@@ -42488,7 +42488,7 @@ static const G4InitFn kInitArrayFns[] = {
   &g4_relfn_9563, // 0x1aed150
   &g4_relfn_9564, // 0x1afa5b0
   &g4_relfn_9565, // 0x1b02de0
-  &g4_relfn_9576, // 0x1b10f10
+  // [P3C5A-RETIRED-IOS] &g4_relfn_9576, // 0x1b10f10
 };
 
 static void *g4_sp_get_untyped_deleter_plus16(void *self) {
@@ -42523,7 +42523,7 @@ extern "C" void g4_va_sub_191A680(void) __asm__("_Z11sub_191A680iPciS_z");
 extern "C" void g4_modskin_skey_ctor_resfile(void) __asm__("_ZN6glitch7collada18modularSkinnedMesh4SKey9ConstructEPjPiS4_S4_");
 extern "C" char *g4_glf_VJoinPathList(void *self, uint32_t max_len, uint32_t count, const char *const *parts) __asm__("_ZN3glf13VJoinPathListEPNS_4SelfEjjPKPKc");
 // x86 0xcbc550 glf::VJoinPath(char *buf, unsigned len, unsigned count, ...): varargs front end of VJoinPathList.
-static char *g4_glf_VJoinPath(char *buf, uint32_t len, uint32_t count, ...) {
+extern "C" char *g4_glf_VJoinPath(char *buf, uint32_t len, uint32_t count, ...) /* [P3C6A-EXPORTED] */ {
   const char *parts[16];
   uint32_t n = count < 16u ? count : 16u;
   va_list ap;
@@ -51210,6 +51210,19 @@ static void *g4_watchdog_thread(void *arg) {
   // === P3A_WATCHDOG_LOG_END ===
 }
 
+// === P3C5A_IOS_INIT_BEGIN ===
+extern "C" {
+  int32_t g4_p3c5a_ios_init_ctor(void) __asm__("_Z11sub_1900D70v");
+  int32_t *g4_p3c5a_ios_init_dtor(void) __asm__("_Z11sub_19014D0v");
+  extern void *__dso_handle;
+  int __cxa_atexit(void (*func)(void *), void *arg, void *dso_handle);
+}
+static void g4_init_iostream() {
+  g4_p3c5a_ios_init_ctor();
+  __cxa_atexit(reinterpret_cast<void (*)(void *)>(&g4_p3c5a_ios_init_dtor), nullptr, &__dso_handle);
+}
+// === P3C5A_IOS_INIT_END ===
+
 extern "C" void G4_InitRelocatedDataAndConstructors() {
   G4_ApplyRelocationsAndStringInit();
   if (s_g4_ctors_ran) return;
@@ -51229,6 +51242,9 @@ extern "C" void G4_InitRelocatedDataAndConstructors() {
     sizeof(kRelocRwdataOff)/4, sizeof(kRelocTextOff)/4,
     sizeof(kFnMap)/sizeof(kFnMap[0]), 21848,
     sizeof(kInitArrayFns)/sizeof(kInitArrayFns[0]), 609);
+  // === P3C5A_IOS_INIT_CALL_BEGIN ===
+  g4_init_iostream();
+  // === P3C5A_IOS_INIT_CALL_END ===
   for (size_t i = 0; i < sizeof(kInitArrayFns) / sizeof(kInitArrayFns[0]); ++i) {
     s_g4_ctor_idx = static_cast<int>(i);
     kInitArrayFns[i]();

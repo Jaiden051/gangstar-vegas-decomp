@@ -48,7 +48,7 @@ extern char g4sym_f4aac0[] __asm__("_ZN6glitch5scene10ISceneNode22updateAbsolute
 #define G4C_8b1b00 ((int32_t * (*)(int32_t *))((void *)g4sym_8b1b00))
 #define G4C_cd6760 ((int32_t (*)(uint32_t, int32_t))((void *)g4sym_cd6760))
 #define G4C_cd6b40 ((int32_t (*)(uint32_t, int32_t))((void *)g4sym_cd6b40))
-#define G4C_d1f810 ((uint32_t * (*)(int32_t, int32_t, ...))g4r_fn(0xd1f810u))
+#define G4C_d1f810 ((uint32_t * (*)(int32_t, int32_t, ...))((const void *)&g4_p3c6a_d1f810))
 #define G4C_d1faf0 ((int32_t * (*)(int32_t, int32_t *))((void *)g4sym_d1faf0))
 #define G4C_d42360 ((int32_t (*)(int32_t))((void *)g4sym_d42360))
 #define G4C_d494e0 ((int32_t * (*)(int32_t *, int32_t * *))((void *)g4sym_d494e0))
@@ -78,6 +78,10 @@ extern const uint8_t g4_p3b2_1b5c2be[] __asm__("aExternalFileSN");
 extern const uint8_t g4_p3b2_1b95360[] __asm__("aBasicStringSCo");
 extern const uint8_t g4_p3b2_1bc964c[] __asm__("aBindingSToSFai");
 /* === P3B2_RODATA_EXTERNS_END === */
+/* === P3C6A_FN_EXTERNS_BEGIN === */
+extern void g4_p3c6a_d1f810(void) __asm__("_ZN6glitch2os7Printer4logfEiiz");
+/* === P3C6A_FN_EXTERNS_END === */
+
 #define G4D_1b1aace ((char *)((void *)(uintptr_t)g4_p3b2_1b1aace))
 #define G4D_1b1b5c6 ((char *)((void *)(uintptr_t)g4_p3b2_1b1b5c6))
 #define G4D_1b5c2be ((char *)((void *)(uintptr_t)g4_p3b2_1b5c2be))
@@ -106,7 +110,7 @@ extern const uint8_t g4_p3b2_1bc964c[] __asm__("aBindingSToSFai");
 #define G4V_8b1b00 ((void *)g4sym_8b1b00)
 #define G4V_cd6760 ((void *)g4sym_cd6760)
 #define G4V_cd6b40 ((void *)g4sym_cd6b40)
-#define G4V_d1f810 g4r_fn(0xd1f810u)
+#define G4V_d1f810 ((const void *)&g4_p3c6a_d1f810)
 #define G4V_d1faf0 ((void *)g4sym_d1faf0)
 #define G4V_d42360 ((void *)g4sym_d42360)
 #define G4V_d494e0 ((void *)g4sym_d494e0)

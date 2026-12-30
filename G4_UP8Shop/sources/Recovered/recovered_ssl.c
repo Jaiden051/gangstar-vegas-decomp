@@ -125,14 +125,14 @@ extern char g4sym_19e3ee0[] __asm__("_Z21X509_certificate_typeiPi");
 #define G4C_12ec840 ((int32_t (*)(uint32_t *, int32_t, int32_t))((void *)g4sym_12ec840))
 #define G4C_12edb70 ((int32_t (*)(uint32_t *))((void *)g4sym_12edb70))
 #define G4C_12edbd0 ((int32_t (*)(uint32_t *))((void *)g4sym_12edbd0))
-#define G4C_12edc80 ((int32_t (*)(int32_t *))g4r_fn(0x12edc80u))
+#define G4C_12edc80 ((int32_t (*)(int32_t *))((const void *)&g4_p3c6a_12edc80))
 #define G4C_12eea90 ((int32_t (*)(uint32_t *))((void *)g4sym_12eea90))
 #define G4C_12eecc0 ((int32_t (*)(uint32_t *))((void *)g4sym_12eecc0))
 #define G4C_12eed20 ((int32_t (*)(int32_t))((void *)g4sym_12eed20))
 #define G4C_12efbc0 ((int32_t (*)(int32_t))((void *)g4sym_12efbc0))
-#define G4C_12efe10 ((int32_t (*)(int32_t))g4r_fn(0x12efe10u))
-#define G4C_12f0d80 ((int32_t (*)(uint32_t *))g4r_fn(0x12f0d80u))
-#define G4C_12f1340 ((int32_t (*)(int32_t *))g4r_fn(0x12f1340u))
+#define G4C_12efe10 ((int32_t (*)(int32_t))((const void *)&g4_p3c6a_12efe10))
+#define G4C_12f0d80 ((int32_t (*)(uint32_t *))((const void *)&g4_p3c6a_12f0d80))
+#define G4C_12f1340 ((int32_t (*)(int32_t *))((const void *)&g4_p3c6a_12f1340))
 #define G4C_12f1940 ((int32_t (*)(uint32_t *))((void *)g4sym_12f1940))
 #define G4C_12f1a10 ((int32_t (*)(uint32_t *))((void *)g4sym_12f1a10))
 #define G4C_12f1e10 ((int32_t (*)(int32_t))((void *)g4sym_12f1e10))
@@ -146,10 +146,10 @@ extern char g4sym_19e3ee0[] __asm__("_Z21X509_certificate_typeiPi");
 #define G4C_12fd940 ((int32_t (*)(int32_t))((void *)g4sym_12fd940))
 #define G4C_13003a0 ((int32_t (*)(int32_t))((void *)g4sym_13003a0))
 #define G4C_13066e0 ((int32_t (*)(int32_t))((void *)g4sym_13066e0))
-#define G4C_1306ab0 ((int32_t (*)(int32_t))g4r_fn(0x1306ab0u))
-#define G4C_13072d0 ((int32_t (*)(uint32_t *))g4r_fn(0x13072d0u))
-#define G4C_13079d0 ((int32_t (*)(uint32_t *))g4r_fn(0x13079d0u))
-#define G4C_1308be0 ((int32_t (*)(int32_t))g4r_fn(0x1308be0u))
+#define G4C_1306ab0 ((int32_t (*)(int32_t))((const void *)&g4_p3c6a_1306ab0))
+#define G4C_13072d0 ((int32_t (*)(uint32_t *))((const void *)&g4_p3c6a_13072d0))
+#define G4C_13079d0 ((int32_t (*)(uint32_t *))((const void *)&g4_p3c6a_13079d0))
+#define G4C_1308be0 ((int32_t (*)(int32_t))((const void *)&g4_p3c6a_1308be0))
 #define G4C_13090d0 ((int32_t (*)(uint32_t *))((void *)g4sym_13090d0))
 #define G4C_1309370 ((int32_t (*)(uint32_t *))((void *)g4sym_1309370))
 #define G4C_1309590 ((int32_t (*)(uint32_t *))((void *)g4sym_1309590))
@@ -229,6 +229,19 @@ extern char g4sym_19e3ee0[] __asm__("_Z21X509_certificate_typeiPi");
 extern const uint8_t g4_p3b2_1b15112[] __asm__("unk_1B15112");
 extern const uint8_t g4_p3b2_1b6bb87[] __asm__("aGostSignatureL");
 /* === P3B2_RODATA_EXTERNS_END === */
+/* === P3C6A_FN_EXTERNS_BEGIN === */
+extern void g4_p3c6a_12edc80(void) __asm__("g4r_12edc80");
+extern void g4_p3c6a_12efe10(void) __asm__("g4r_12efe10");
+extern void g4_p3c6a_12f0d80(void) __asm__("g4r_12f0d80");
+extern void g4_p3c6a_12f1340(void) __asm__("g4r_12f1340");
+extern void g4_p3c6a_12f1f10(void) __asm__("g4r_12f1f10");
+extern void g4_p3c6a_1306ab0(void) __asm__("g4r_1306ab0");
+extern void g4_p3c6a_13072d0(void) __asm__("g4r_13072d0");
+extern void g4_p3c6a_13079d0(void) __asm__("g4r_13079d0");
+extern void g4_p3c6a_1308be0(void) __asm__("g4r_1308be0");
+extern void g4_p3c6a_130b090(void) __asm__("g4r_130b090");
+/* === P3C6A_FN_EXTERNS_END === */
+
 #define G4D_1b15112 (*(int32_t *)((void *)(uintptr_t)g4_p3b2_1b15112))
 #define G4D_1b6bb87 ((char *)((void *)(uintptr_t)g4_p3b2_1b6bb87))
 #define G4V_12e6c00 ((void *)g4sym_12e6c00)
@@ -243,18 +256,18 @@ extern const uint8_t g4_p3b2_1b6bb87[] __asm__("aGostSignatureL");
 #define G4V_12ec840 ((void *)g4sym_12ec840)
 #define G4V_12edb70 ((void *)g4sym_12edb70)
 #define G4V_12edbd0 ((void *)g4sym_12edbd0)
-#define G4V_12edc80 g4r_fn(0x12edc80u)
+#define G4V_12edc80 ((const void *)&g4_p3c6a_12edc80)
 #define G4V_12eea90 ((void *)g4sym_12eea90)
 #define G4V_12eecc0 ((void *)g4sym_12eecc0)
 #define G4V_12eed20 ((void *)g4sym_12eed20)
 #define G4V_12efbc0 ((void *)g4sym_12efbc0)
-#define G4V_12efe10 g4r_fn(0x12efe10u)
-#define G4V_12f0d80 g4r_fn(0x12f0d80u)
-#define G4V_12f1340 g4r_fn(0x12f1340u)
+#define G4V_12efe10 ((const void *)&g4_p3c6a_12efe10)
+#define G4V_12f0d80 ((const void *)&g4_p3c6a_12f0d80)
+#define G4V_12f1340 ((const void *)&g4_p3c6a_12f1340)
 #define G4V_12f1940 ((void *)g4sym_12f1940)
 #define G4V_12f1a10 ((void *)g4sym_12f1a10)
 #define G4V_12f1e10 ((void *)g4sym_12f1e10)
-#define G4V_12f1f10 g4r_fn(0x12f1f10u)
+#define G4V_12f1f10 ((const void *)&g4_p3c6a_12f1f10)
 #define G4V_12f5e90 ((void *)g4sym_12f5e90)
 #define G4V_12f5f90 ((void *)g4sym_12f5f90)
 #define G4V_12f60e0 ((void *)g4sym_12f60e0)
@@ -266,10 +279,10 @@ extern const uint8_t g4_p3b2_1b6bb87[] __asm__("aGostSignatureL");
 #define G4V_13003a0 ((void *)g4sym_13003a0)
 #define G4V_1306660 ((void *)g4sym_1306660)
 #define G4V_13066e0 ((void *)g4sym_13066e0)
-#define G4V_1306ab0 g4r_fn(0x1306ab0u)
-#define G4V_13072d0 g4r_fn(0x13072d0u)
-#define G4V_13079d0 g4r_fn(0x13079d0u)
-#define G4V_1308be0 g4r_fn(0x1308be0u)
+#define G4V_1306ab0 ((const void *)&g4_p3c6a_1306ab0)
+#define G4V_13072d0 ((const void *)&g4_p3c6a_13072d0)
+#define G4V_13079d0 ((const void *)&g4_p3c6a_13079d0)
+#define G4V_1308be0 ((const void *)&g4_p3c6a_1308be0)
 #define G4V_13090d0 ((void *)g4sym_13090d0)
 #define G4V_1309370 ((void *)g4sym_1309370)
 #define G4V_1309590 ((void *)g4sym_1309590)
@@ -278,7 +291,7 @@ extern const uint8_t g4_p3b2_1b6bb87[] __asm__("aGostSignatureL");
 #define G4V_130a910 ((void *)g4sym_130a910)
 #define G4V_130adb0 ((void *)g4sym_130adb0)
 #define G4V_130ae80 ((void *)g4sym_130ae80)
-#define G4V_130b090 g4r_fn(0x130b090u)
+#define G4V_130b090 ((const void *)&g4_p3c6a_130b090)
 #define G4V_1981fe0 ((void *)g4sym_1981fe0)
 #define G4V_1983f10 ((void *)g4sym_1983f10)
 #define G4V_198db30 ((void *)g4sym_198db30)

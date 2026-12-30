@@ -319,6 +319,10 @@ extern const uint8_t g4_p3b2_1bc9690[] __asm__("aAnimationGraph");
 extern const uint8_t g4_p3b2_1bc96ec[] __asm__("aAnimationGraph_0");
 extern const uint8_t g4_p3b2_1bc973c[] __asm__("aTrackWeightIgn");
 /* === P3B2_RODATA_EXTERNS_END === */
+/* === P3C6A_FN_EXTERNS_BEGIN === */
+extern void g4_p3c6a_cbc550(void) __asm__("g4_glf_VJoinPath");
+/* === P3C6A_FN_EXTERNS_END === */
+
 /* === P3B4_RODATA_EXTERNS_BEGIN === */
 extern const uint8_t g4_p3b4_1c81a60[] __asm__("g4_ro_boost_prime_list");
 extern const uint8_t g4_p3b4_1c81af4[] __asm__("unk_1C81AF4");
@@ -1055,7 +1059,7 @@ extern char g4sym_f4a450[] __asm__("_ZN6glitch5scene10ISceneNode19getSceneNodeFr
 #define G4C_18fffd0 ((void (*)(char *))((void *)g4sym_18fffd0))
 #define G4C_59d630 ((int32_t (*)(int32_t))((void *)g4sym_59d630))
 #define G4C_cbbfe0 ((int32_t (*)(void *, char *, void *))((void *)g4sym_cbbfe0))
-#define G4C_cbc550 ((int32_t (*)(void *, char *, uint32_t, uint32_t, ...))g4r_fn(0xcbc550u))
+#define G4C_cbc550 ((int32_t (*)(void *, char *, uint32_t, uint32_t, ...))((const void *)&g4_p3c6a_cbc550))
 #define G4C_d065c0 ((float * (*)(float *, int32_t, int32_t, int32_t))((void *)g4sym_d065c0))
 #define G4C_d06f60 ((__typeof__(int32_t (*)(void *, int32_t, int32_t, int32_t, void *, int32_t, void *, int32_t, int32_t, int32_t, int32_t, int32_t, void *)) * (*)(uint32_t *, int32_t, int32_t, int32_t))((void *)g4sym_d06f60))
 #define G4C_d06fc0 ((__typeof__(int32_t (*)(uint32_t *, int32_t, int32_t, int32_t, void *, int32_t, uint32_t *, int32_t, int32_t, int32_t, int32_t, int32_t, void *)) * (*)(uint32_t *, int32_t, int32_t, int32_t))((void *)g4sym_d06fc0))
@@ -1270,7 +1274,7 @@ extern char g4rx_f4a450[] __asm__("g4r_f4a450");
 #define G4V_59d630 ((void *)g4sym_59d630)
 #define G4V_a04a90 ((void *)g4sym_a04a90)
 #define G4V_cbbfe0 ((void *)g4sym_cbbfe0)
-#define G4V_cbc550 g4r_fn(0xcbc550u)
+#define G4V_cbc550 ((const void *)&g4_p3c6a_cbc550)
 #define G4V_d065c0 ((void *)g4sym_d065c0)
 #define G4V_d06f60 ((void *)g4sym_d06f60)
 #define G4V_d06fc0 ((void *)g4sym_d06fc0)
