@@ -429,12 +429,4 @@ void giv_stat_counters::Unload()
 }; // namespace arrays
 }; // namespace xmldata
 
-// ============================================================================
-// Schema Descriptor Registration Helper (0xb0e610) in libGangstar4.so
-// ============================================================================
-int *sub_B0E610(unsigned int a1)
-{
-  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b0e610)((uint32_t)a1);
-}
-
 

@@ -279,7 +279,7 @@ public:
 class EmptyApp : public glf::App {
 public:
     ~EmptyApp() override;                    // [0..1] D1: 0xa86a70, D0: 0xa86e80 (= default)
-    void OnEvent(const void *e) override;    // [2]    0xa86220
+    bool OnEvent(const void *e) override;    // [2]    0xa86220
     int  Init(void *settings) override;      // [5]    0xa86aa0
 };
 
@@ -296,7 +296,7 @@ public:
 class Application : public glf::App {
 public:
     ~Application() override;                         // [0..1] D1: 0xb757a0, D0: 0xb75920 (SPLIT!)
-    void OnEvent(const void *e) override;            // [2]    0xbab2b0 [g4r_bab2b0]
+    bool OnEvent(const void *e) override;            // [2]    0xbab2b0 [g4r_bab2b0]
     int  Init(void *settings) override;              // [5]    0xb6fdf0
     void Destroy() override;                         // [9]    0xb75290 [g4r_b75290]
     int  Update() override;                          // [10]   0xbb57e0

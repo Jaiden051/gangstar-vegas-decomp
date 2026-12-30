@@ -90,16 +90,16 @@ EventReceiver::~EventReceiver() = default;
 AppEventReceiver::~AppEventReceiver() {
     AppEventReceiver::Destroy(reinterpret_cast<glf::App::Self **>(this));
 }
-void AppEventReceiver::OnEvent(const void *e) {
-    g4r_c6d1d0(reinterpret_cast<uint32_t *>(this), static_cast<int32_t>(reinterpret_cast<uintptr_t>(e)));
+bool AppEventReceiver::OnEvent(const void *e) {
+    return g4r_c6d1d0(reinterpret_cast<uint32_t *>(this), static_cast<int32_t>(reinterpret_cast<uintptr_t>(e))) != 0;
 }
 
 // [06] glf::App (off_206D3E8 [14])
 App::~App() {
     App::Destroy(reinterpret_cast<glf::EventManager::Self **>(this));
 }
-void App::OnEvent(const void * /*e*/) {
-    App::OnEvent();
+bool App::OnEvent(const void * /*e*/) {
+    return App::OnEvent() != 0;
 }
 void App::SetCreationSettings(void *settings) {
     App::SetCreationSettings(g4_ptr32(this), settings);
@@ -1101,8 +1101,8 @@ IPhoneController::~IPhoneController() = default;
 InputManager::~InputManager() {
     InputManager::Destroy(reinterpret_cast<InputManager::Self *>(this));
 }
-void InputManager::OnEvent(const void *e) {
-    InputManager::OnEvent(g4_ptr32(this), g4_ptr32(e));
+bool InputManager::OnEvent(const void *e) {
+    return InputManager::OnEvent(g4_ptr32(this), g4_ptr32(e)) != 0;
 }
 
 namespace input {
@@ -1158,8 +1158,8 @@ WaitForNotification::~WaitForNotification() {
 Macro::~Macro() {
     g4r_c76400(reinterpret_cast<uint32_t *>(this));
 }
-void Macro::OnEvent(const void *e) {
-    Macro::OnEvent(reinterpret_cast<uint32_t *>(this), reinterpret_cast<char *>(const_cast<void *>(e)));
+bool Macro::OnEvent(const void *e) {
+    return Macro::OnEvent(reinterpret_cast<uint32_t *>(this), reinterpret_cast<char *>(const_cast<void *>(e))) != 0;
 }
 
 // [89] glf::NotificationBase
@@ -1175,8 +1175,8 @@ namespace remote {
 Controller::~Controller() {
     g4r_cc1a30(reinterpret_cast<uint32_t *>(this));
 }
-void Controller::OnEvent(const void *e) {
-    Controller::OnEvent(reinterpret_cast<Controller::Self *>(this), g4_ptr32(e));
+bool Controller::OnEvent(const void *e) {
+    return Controller::OnEvent(reinterpret_cast<Controller::Self *>(this), g4_ptr32(e)) != 0;
 }
 } // namespace remote
 

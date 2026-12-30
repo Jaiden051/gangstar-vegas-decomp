@@ -530,7 +530,7 @@ template <> void CSceneGraphTraversalBasedCuller<SSceneGraphCuller, SCameraConte
 class CSceneGraphCuller : public CSceneGraphTraversalBasedCuller<SSceneGraphCuller, SCameraContext> {
 public:
     CSceneGraphCuller() = default;
-    ~CSceneGraphCuller() override = default;
+    ~CSceneGraphCuller() override;
 };
 
 class CCachedSceneGraphCuller : public CSceneGraphCuller {
@@ -662,7 +662,7 @@ public:
     virtual void slot7_sub_8accb0(void *arg);                     // [7]
     virtual G4GlitchIntrusivePtrSret clone() const = 0;           // [8]  SRET
     virtual bool isEventReceiverEnabled() const;                  // [9]
-    void OnEvent(const void *e) override;                         // [10] (LIVE glf::EventReceiver)
+    bool OnEvent(const void *e) override;                         // [10] (LIVE glf::EventReceiver)
     virtual void onBind(ISceneNode *node);                        // [11]
     virtual void onUnbind(ISceneNode *node);                      // [12]
     virtual void setAnimationClip(int32_t idx);                   // [13]
@@ -1890,7 +1890,7 @@ public:
     const void *getViewFrustum() const override;
     void setInputReceiverEnabled(bool enabled) override;
     bool isInputReceiverEnabled() const override;
-    void OnEvent(const void *e) override;                                     // [93] (LIVE glf::EventReceiver)
+    bool OnEvent(const void *e) override;                                     // [93] (LIVE glf::EventReceiver)
     virtual double getMAG() const;                                            // [94] softfp double!
     virtual void setMAG(float mag);                                           // [95]
     virtual void recalculateMatrices();                                       // [96]

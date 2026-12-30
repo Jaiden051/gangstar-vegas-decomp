@@ -9760,7 +9760,7 @@ int jcore::parsing::detail::GetBase10DigitCount(jcore::parsing::detail *self, ui
     return v6;
   if ( (unsigned int)v2 > 0xF423F )
   {
-    if ( (unsigned int)v2 <= (unsigned int)(uintptr_t)&algn_98967A[5] )
+    if ( (unsigned int)v2 <= 9999999u )
       return v3;
     return v6;
   }

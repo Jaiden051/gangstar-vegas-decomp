@@ -11605,7 +11605,7 @@ LABEL_9:
   {
     v33 = 6;
   }
-  else if ( v41 <= (int)(uintptr_t)(&algn_98967A[5]) )
+  else if ( v41 <= 9999999 )
   {
     v33 = 7;
   }

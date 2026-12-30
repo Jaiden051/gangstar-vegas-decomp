@@ -104,7 +104,7 @@ int ActorBase::Cancel(ActorContext *ctx)
 // [8] 0x835de0
 bool ActorBase::IsCancellable() const
 {
-    return false;
+    return true;
 }
 
 // [9] 0x85a400

@@ -1920,7 +1920,7 @@ int sub_A1F050(int a1)
   *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(&unk_1B15112);
   *(uint32_t *)(a1 + 24) = -1;
   *(uint32_t *)(a1 + 28) = (uint32_t)(uintptr_t)(&unk_1B15112);
-  *(uint32_t *)(a1 + 32) = (uint32_t)(uintptr_t)(&algn_FFFF64[2]);
+  *(uint32_t *)(a1 + 32) = 0x00FFFF66u;
   *(uint32_t *)(a1 + 36) = 0;
   *(uint32_t *)(a1 + 40) = 0;
   *(uint32_t *)(a1 + 44) = -1;
@@ -3383,7 +3383,7 @@ int sub_A20F20(int a1)
   *(uint32_t *)(a1 + 156) = 200;
   *(uint32_t *)(a1 + 160) = 0;
   *(uint32_t *)(a1 + 164) = 100;
-  *(uint32_t *)(a1 + 168) = (uint32_t)(uintptr_t)(&algn_98967A[5]);
+  *(uint32_t *)(a1 + 168) = 9999999u;
   *(uint32_t *)(a1 + 172) = 0;
   *(uint32_t *)(a1 + 176) = 0;
   *(uint32_t *)(a1 + 180) = 4000;

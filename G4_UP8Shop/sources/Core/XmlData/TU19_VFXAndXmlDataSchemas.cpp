@@ -48201,7 +48201,7 @@ int g4_std::vector_ProfileManager_SavedProf_56bd40::M_insert_aux(void **a1, int 
   if ( v20 != 0 )
   {
     v21 = 2 * v20;
-    if ( v20 > 2 * v20 || v21 > (unsigned int)(uintptr_t)(&unk_1C71C71) )
+    if ( v20 > 2 * v20 || v21 > 0x1C71C71u )
     {
       v44 = -112;
       v22 = 954437177 * ((a2 - (int)(uintptr_t)(v19)) >> 4);
@@ -52916,6 +52916,11 @@ int sub_B0D570(char *a1, int a2, int *a3, uint32_t *a4)
 int * xmldata::RegisterSchema_giv_stat_counters(unsigned int a1)
 {
   return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b0e610)((uint32_t)a1);
+}
+
+int *sub_B0E610(unsigned int a1)
+{
+  return xmldata::RegisterSchema_giv_stat_counters(a1);
 }
 
 // ----------------------------------------------------------------------------

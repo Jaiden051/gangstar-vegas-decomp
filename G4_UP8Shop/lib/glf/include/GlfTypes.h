@@ -175,7 +175,7 @@ class EventReceiver {
 public:
     struct Self { uint8_t opaque[256]; };
     virtual ~EventReceiver();                // [0..1] D1: 0xc71ad0, D0: 0xc71cb0 (= default)
-    virtual void OnEvent(const void *e) = 0; // [2]    __cxa_pure_virtual
+    virtual bool OnEvent(const void *e) = 0; // [2]    __cxa_pure_virtual
     bool m_enabled; // +0x04 (dsize == 5, NO trailing pad)
     static void Destroy(glf::EventReceiver::Self *self);
     static void Destroy_eac71cb0(glf::EventReceiver::Self *self);
@@ -231,7 +231,7 @@ class Controller : public EventReceiver {
 public:
     struct Self { uint8_t opaque[256]; };
     ~Controller() override;               // [0..1] D1: 0xcc1a30 [g4r_cc1a30], D0: 0xcc1b10
-    void OnEvent(const void *e) override; // [2]    0xcc2260
+    bool OnEvent(const void *e) override; // [2]    0xcc2260
     uint32_t m_ctrlWords[15]; // +0x08..+0x43 (raw words: embedded Socket/i64 split -> alignof == 4)
     uint8_t  m_tailBytes[3];  // +0x44..+0x46 (bool@70 -> dsize == 71, NO trailing pad!)
     static void Construct(glf::EventReceiver::Self *a1, int a2, int a3);
@@ -262,7 +262,7 @@ public:
     struct Self { uint8_t opaque[256]; };
     class Impl;
     ~App() override;                                              // [0..1] D1: 0xc6c810, D0: 0xc6c8a0
-    void OnEvent(const void *e) override;                         // [2]    0xc6c690
+    bool OnEvent(const void *e) override;                         // [2]    0xc6c690
     virtual void SetCreationSettings(void *settings);             // [3]    0xc6c6a0
     virtual void SetPlatformInfos(void *info);                    // [4]    0xc6c6d0
     virtual int Init(void *settings);                             // [5]    0xc6fa90
@@ -353,7 +353,7 @@ class AppEventReceiver : public EventReceiver {
 public:
     struct Self { uint8_t opaque[256]; };
     ~AppEventReceiver() override;           // [0..1] D1: 0xc6e850, D0: 0xc6e8b0
-    void OnEvent(const void *e) override;   // [2]    0xc6d1d0 [g4r_c6d1d0]
+    bool OnEvent(const void *e) override;   // [2]    0xc6d1d0 [g4r_c6d1d0]
     uint32_t m_eventWords[9]; // +0x08..+0x2b (4x int64 split to u32 pairs + u32 -> alignof == 4)
     static int Increment(glf::AppEventReceiver::Self *self, const char *a2, int64_t a3);
     static int Increment(glf::AppEventReceiver::Self *self, const char *a2);
@@ -1996,7 +1996,7 @@ public:
     struct Self { uint8_t opaque[256]; };
     class Impl;
     ~InputManager() override;              // [0..1] D1: 0xcb57d0, D0: 0xcb59d0
-    void OnEvent(const void *e) override;  // [2]    0xcb4b60
+    bool OnEvent(const void *e) override;  // [2]    0xcb4b60
     uint32_t m_imWords[8]; // +0x08..+0x27
     static int OnEvent(int a1, int a2);
     static glf::InputManager::Self * Construct(glf::InputManager::Self *self);
@@ -2156,7 +2156,7 @@ class Macro : private EventReceiver, private NonCopyable {
 public:
     struct Self { uint8_t opaque[256]; };
     ~Macro() override;                    // [0..1] D1: 0xc76400 [g4r_c76400], D0: 0xc76660
-    void OnEvent(const void *e) override; // [2]    0xc75ae0
+    bool OnEvent(const void *e) override; // [2]    0xc75ae0
     uint32_t m_macroWords[80]; // +0x08..+0x147 (raw words: embedded ByteArrayWriter/WaitFor* torn down in g4r_c76400)
     static int OnEvent(uint32_t *a1, char *a2);
     static void StopRecording(glf::Macro::Self *self);

@@ -391,7 +391,7 @@ int CGlitchReadFileStream::Tell() const {
 
 // [22] EmptyApp (D1 0xa86a70 only calls glf::App::Destroy -> = default!)
 EmptyApp::~EmptyApp() = default;
-void EmptyApp::OnEvent(const void * /*e*/) {}
+bool EmptyApp::OnEvent(const void * /*e*/) { return false; }
 int EmptyApp::Init(void *settings) {
     return sub_A86AA0(reinterpret_cast<glf::App::Self *>(this), g4_ptr32(settings));
 }
@@ -442,8 +442,8 @@ Application::~Application() {
 
     g4_std::string::Destroy(self + 800);
 }
-void Application::OnEvent(const void *e) {
-    g4r_bab2b0(g4_ptr32(this), g4_ptr32(e));
+bool Application::OnEvent(const void *e) {
+    return g4r_bab2b0(g4_ptr32(this), g4_ptr32(e)) != 0;
 }
 int Application::Init(void *settings) {
     return sub_B6FDF0(reinterpret_cast<glf::App::Self *>(this), g4_ptr32(settings));

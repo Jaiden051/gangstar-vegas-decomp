@@ -311,18 +311,7 @@ int glf::AndroidUpdate()
 
   result = glf::gApp;
   if ( glf::gApp != 0 )
-  {
-    uintptr_t vt = *(uintptr_t *)(glf::gApp);
-    uintptr_t slot40 = vt ? *(uintptr_t *)(vt + 40) : 0;
-    if ( slot40 == 0 )
-    {
-      __android_log_print(ANDROID_LOG_ERROR, "Gangstar4Native",
-        "AndroidUpdate NULL slot40: gApp=%p vt=%p (&off_206AA08=%p off_206AA08[10]=%p)",
-        (void *)(uintptr_t)glf::gApp, (void *)vt, (void *)&off_206AA08,
-        (void *)(uintptr_t)(*((uint32_t *)&off_206AA08 + 10)));
-    }
-    return (*(int (**)(uint32_t))(vt + 40))(glf::gApp);
-  }
+    return (*(int (**)(uint32_t))(*(uintptr_t *)(glf::gApp) + 40))(glf::gApp);
   return result;
 }
 

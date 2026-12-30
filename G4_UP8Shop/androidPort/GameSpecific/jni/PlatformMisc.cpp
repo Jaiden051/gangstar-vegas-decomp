@@ -9103,7 +9103,7 @@ void sub_4DE6B0(glitch::scene::CMeshBuffer *a1)
     G4_VCALL<void>(v2, 8);
     G4_VCALL<void>(v2, 4);
   }
-  ((glitch::scene::CMeshBuffer *)a1)->~CMeshBuffer();
+  ((glitch::scene::CMeshBuffer *)a1)->glitch::scene::CMeshBuffer::~CMeshBuffer();
 }
 
 
@@ -9181,7 +9181,7 @@ void sub_4DE8A0(glitch::scene::CMeshBuffer *a1)
     G4_VCALL<void>(v3, 8);
     G4_VCALL<void>(v3, 4);
   }
-  ((glitch::scene::CMeshBuffer *)a1)->~CMeshBuffer();
+  ((glitch::scene::CMeshBuffer *)a1)->glitch::scene::CMeshBuffer::~CMeshBuffer();
   opDelete(a1);
 }
 

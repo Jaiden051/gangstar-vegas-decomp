@@ -1158,7 +1158,7 @@ uint32_t * jpeg_set_defaults(int a1)
   *(uint32_t *)v5 = 16908288;
   *(uint32_t *)(v5 + 4) = 67240707;
   *(uint32_t *)(v5 + 8) = 67437827;
-  *(uint32_t *)(v5 + 12) = (uint32_t)(uintptr_t)(&algn_1000002[2]);
+  *(uint32_t *)(v5 + 12) = 0x01000004u;
   *(uint8_t *)(v5 + 16) = 125;
   for ( j = 1; j != 17; ++j )
   {

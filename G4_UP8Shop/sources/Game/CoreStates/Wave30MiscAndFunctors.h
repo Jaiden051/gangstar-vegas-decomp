@@ -3,6 +3,7 @@
 #include "Game/CoreStates/CoreUtilDebugTweaker.h"
 #include "Game/CoreStates/EngineInterfaces.h"
 #include "Game/Online/OnlineClanAndVip.h"
+#include "Game/Online/SystemSingletons.h"
 #include "Game/Rendering/SceneUserDataAndGameplayMisc.h"
 
 #include <cstddef>
@@ -48,12 +49,10 @@ public:
     uint32_t m_fields[105]; // +0x04..+0x1a7 -> sizeof == 424 (0x1a8)
 };
 
-// 4. ColladaUserData (TU01, 0x02049060, 16 B _ZTV, 2 slots, opNew(0x10 = 16 B))
-class ColladaUserData {
+// 4. ColladaUserData (TU01, 0x02049060, 16 B _ZTV, 2 slots, derives from ::DataManager, sizeof == 132)
+class ColladaUserData : public ::DataManager {
 public:
-    virtual ~ColladaUserData(); // [0..1] D1: 0x542540, D0: 0x542970
-
-    uint32_t m_fields[3]; // +0x04..+0x0f -> sizeof == 16 (0x10)
+    ~ColladaUserData() override; // [0..1] D1: 0x542540, D0: 0x542970 (= default -> ::DataManager::~DataManager)
 };
 
 // 5. UrlConnectionSingleton (TU02, 0x020493b8, 16 B _ZTV, 2 slots, sizeof == 24, dsize == 21 TAIL PAD)

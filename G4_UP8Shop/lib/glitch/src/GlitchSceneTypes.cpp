@@ -684,6 +684,8 @@ template <> void CSceneGraphTraversalBasedCuller<SSceneGraphCuller, SCameraConte
                const_cast<int32_t *>(reinterpret_cast<const int32_t *>(nodeList)));
 }
 
+CSceneGraphCuller::~CSceneGraphCuller() = default;
+
 CCachedSceneGraphCuller::~CCachedSceneGraphCuller()
 {
     g4r_efdd60(reinterpret_cast<uint32_t *>(this));
@@ -757,7 +759,7 @@ void ISceneNodeAnimator::slot5_sub_8acca0(uint32_t) { sub_8ACCA0(); }
 void ISceneNodeAnimator::updateTime(float) {}
 void ISceneNodeAnimator::slot7_sub_8accb0(void *) { sub_8ACCB0(); }
 bool ISceneNodeAnimator::isEventReceiverEnabled() const { return false; }
-void ISceneNodeAnimator::OnEvent(const void *) { g4r_e9d1f0(); }
+bool ISceneNodeAnimator::OnEvent(const void *) { return g4r_e9d1f0() != 0; }
 void ISceneNodeAnimator::onBind(ISceneNode *) {}
 void ISceneNodeAnimator::onUnbind(ISceneNode *) {}
 void ISceneNodeAnimator::setAnimationClip(int32_t idx) { g4r_e9d220(reinterpret_cast<uint32_t *>(this), idx); }
@@ -1680,7 +1682,7 @@ void CCameraSceneNode::setFarToInifinity(bool val) { CCameraSceneNode::setFarToI
 const void *CCameraSceneNode::getViewFrustum() const { return CCameraSceneNode::getViewFrustum(reinterpret_cast<Self *>(const_cast<CCameraSceneNode *>(this))); }
 void CCameraSceneNode::setInputReceiverEnabled(bool enabled) { CCameraSceneNode::setInputReceiverEnabled(reinterpret_cast<Self *>(this), enabled); }
 bool CCameraSceneNode::isInputReceiverEnabled() const { return CCameraSceneNode::isInputReceiverEnabled(reinterpret_cast<Self *>(const_cast<CCameraSceneNode *>(this))) != 0; }
-void CCameraSceneNode::OnEvent(const void *e) { CCameraSceneNode::OnEvent(static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<int>(reinterpret_cast<uintptr_t>(e))); } // G4_PTR32
+bool CCameraSceneNode::OnEvent(const void *e) { return CCameraSceneNode::OnEvent(static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<int>(reinterpret_cast<uintptr_t>(e))) != 0; } // G4_PTR32
 double CCameraSceneNode::getMAG() const { return static_cast<double>(CCameraSceneNode::getMAG(reinterpret_cast<Self *>(const_cast<CCameraSceneNode *>(this)))); }
 void CCameraSceneNode::setMAG(float mag) { CCameraSceneNode::setMAG(reinterpret_cast<Self *>(this), mag); }
 void CCameraSceneNode::recalculateMatrices() { g4r_f595b0(reinterpret_cast<uint32_t *>(this)); }

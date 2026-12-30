@@ -10,9 +10,6 @@ int32_t  g4r_a03740();
 uint32_t g4r_bc2c10(int32_t g4p_a1, void *g4p_dest, uint32_t g4p_n);
 }
 
-// DFD declares sub_AD4BF0 variadically; TU19 defines int (**sub_AD4BF0(int a1))(int).
-int (**sub_AD4BF0(int a1))(int);
-
 namespace {
 
 inline int g4_ptr32(const void *p) {
@@ -32,7 +29,7 @@ struct TailProbe : Base {
 static_assert(sizeof(OnlineAvatarProfile) == 148 && alignof(OnlineAvatarProfile) == 4, "OnlineAvatarProfile ABI");
 static_assert(sizeof(RefCountedUserData) == 8 && alignof(RefCountedUserData) == 4, "RefCountedUserData ABI");
 static_assert(sizeof(OnlineTrackingPayload) == 424 && alignof(OnlineTrackingPayload) == 4, "OnlineTrackingPayload ABI");
-static_assert(sizeof(ColladaUserData) == 16 && alignof(ColladaUserData) == 4, "ColladaUserData ABI");
+static_assert(sizeof(ColladaUserData) == 132 && alignof(ColladaUserData) == 4, "ColladaUserData ABI");
 static_assert(sizeof(UrlConnectionSingleton) == 24 && alignof(UrlConnectionSingleton) == 4, "UrlConnectionSingleton ABI");
 static_assert(offsetof(TailProbe<UrlConnectionSingleton>, tail) == 21, "UrlConnectionSingleton dsize == 21");
 static_assert(sizeof(glwebtools::ScopedLockBase) == 4 && alignof(glwebtools::ScopedLockBase) == 4, "ScopedLockBase ABI");
@@ -110,10 +107,8 @@ OnlineTrackingPayload::~OnlineTrackingPayload() {
     sub_4F11B0(g4_ptr32(this));
 }
 
-// D1: 0x542540 / D0: 0x542970
-ColladaUserData::~ColladaUserData() {
-    sub_AD4BF0(g4_ptr32(this));
-}
+// D1: 0x542540 / D0: 0x542970 (chains ::DataManager::~DataManager())
+ColladaUserData::~ColladaUserData() = default;
 
 // D1: 0x550b90 / D0: 0x550c00 (~Singleton() sets m_isDestroyed = true automatically)
 UrlConnectionSingleton::~UrlConnectionSingleton() {
