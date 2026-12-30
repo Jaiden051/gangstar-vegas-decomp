@@ -115,8 +115,9 @@ bool vox::DecoderMPC8Cursor::IsSeekable(vox::DecoderMPC8Cursor::Self *self)
 // Function: vox::DecoderMPC8Cursor::Serialize  (binary VA: 0xfdfea0)
 // Original: vox::DecoderMPC8Cursor::Serialize
 // ----------------------------------------------------------------------------
-int vox::DecoderMPC8Cursor::Serialize(uint32_t *a1, int a2, int a3, char a4)
+int vox::DecoderMPC8Cursor::Serialize(uint32_t *a1, void *a2_ptr, int a3, char a4)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int v4;
   int v5;
   int v6;

@@ -155,8 +155,9 @@ int vox::DecoderNativeCursor::Decode(vox::VoxNativeSubDecoder::Self **self, int1
 // Function: vox::DecoderNativeCursor::Serialize  (binary VA: 0xfec640)
 // Original: vox::DecoderNativeCursor::Serialize
 // ----------------------------------------------------------------------------
-int vox::DecoderNativeCursor::Serialize(vox::VoxNativeSubDecoder::Self **a1, int a2, int a3, char a4)
+int vox::DecoderNativeCursor::Serialize(vox::VoxNativeSubDecoder::Self **a1, void *a2_ptr, int a3, char a4)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int v4;
   int v5;
   int v6;

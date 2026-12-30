@@ -6,8 +6,9 @@
 // Function: gaia::Pandora::getServerDate  (binary VA: 0x14aa3a0)
 // Original: gaia::Pandora::getServerDate
 // ----------------------------------------------------------------------------
-gaia::Pandora::Self * gaia::Pandora::getServerDate(gaia::Pandora::Self *self, int a2)
+gaia::Pandora::Self * gaia::Pandora::getServerDate(gaia::Pandora::Self *self, void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   glwebtools::Mutex::Lock((glwebtools::Mutex::Self *)(a2 + 156));
   g4_std::string::construct_copy(self, a2 + 164);
   glwebtools::Mutex::Unlock((glwebtools::Mutex::Self *)(a2 + 156));
@@ -18,8 +19,10 @@ gaia::Pandora::Self * gaia::Pandora::getServerDate(gaia::Pandora::Self *self, in
 // Function: gaia::Pandora::setServerDate  (binary VA: 0x14aa410)
 // Original: gaia::Pandora::setServerDate
 // ----------------------------------------------------------------------------
-int gaia::Pandora::setServerDate(int a1, int a2)
+int gaia::Pandora::setServerDate(void *a1_ptr, const void *a2_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a2 = (int)(uintptr_t)a2_ptr;
   glwebtools::Mutex::Lock((glwebtools::Mutex::Self *)(a1 + 156));
   g4_std::string::assign_str(a1 + 164, a2);
   return glwebtools::Mutex::Unlock((glwebtools::Mutex::Self *)(a1 + 156));
@@ -773,7 +776,7 @@ int gaia::Pandora::Construct(gaia::BaseServiceManager::Self *a1, int a2)
   Json::Value::Construct((int)(uintptr_t)(a1) + 168, nullptr);
   *((uint32_t *)a1 + 46) = (uint32_t)(uintptr_t)(&dword_213B814);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v6), (char *)&unk_1B15112, (int)(uintptr_t)(&v4) + 1);
-  gaia::Pandora::setServerDate((int)(uintptr_t)(a1), (int)(uintptr_t)(v6));
+  gaia::Pandora::setServerDate(a1, v6);
   return ((g4_std::string::Destroy(v6)), (int)0);
 }
 

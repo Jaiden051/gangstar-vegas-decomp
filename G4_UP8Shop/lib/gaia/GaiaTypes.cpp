@@ -21,9 +21,6 @@ int (**sub_14CA790(uint32_t *a1))(int);
 
 namespace {
 
-inline int g4_ptr32(const void *p) {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
 
 inline void g4_destroy_cow_string_slot(uint32_t *slot) {
     uint32_t raw = *slot;
@@ -192,7 +189,7 @@ Gaia_Hestia::~Gaia_Hestia() {
     g4_destroy_cow_string_slot(self + 33);
     g4_destroy_cow_string_slot(self + 27);
     g4_std::Rb_tree_unsigned_long_pair_unsig_4fe1b0::M_erase(
-        g4_ptr32(this) + 64,
+        reinterpret_cast<uint8_t *>(this) + 64,
         reinterpret_cast<void *>(static_cast<uintptr_t>(self[18])));
     g4_destroy_cow_string_slot(self + 13);
     glwebtools::Mutex::Destroy(reinterpret_cast<glwebtools::Mutex::Self *>(reinterpret_cast<char *>(this) + 40));
@@ -249,7 +246,7 @@ CrmManager::~CrmManager() {
     CrmManager::ClearActionList(reinterpret_cast<CrmManager::Self *>(this));
     CrmManager::s_IsInitialized[0] = 0;
     g4_std_compat::string_assign(self + 16, &unk_1B15112, 0);
-    g4_std::Rb_tree_string_pair_string_const_7bd88c::M_erase(g4_ptr32(self + 30), self[32]);
+    g4_std::Rb_tree_string_pair_string_const_7bd88c::M_erase(self + 30, self[32]);
     Json::Value::Destroy(reinterpret_cast<Json::Value::Self *>(self + 26));
 
     // Destroy vector<std::string> at +0x5c..+0x60 (self[23]..self[24])
@@ -342,7 +339,7 @@ Janus::~Janus() {
     // x86-verified derived-only split of 0x14ac630 (trailing BaseServiceManager::~ stripped).
     void **self = reinterpret_cast<void **>(this);
     glwebtools::Mutex::Destroy(reinterpret_cast<glwebtools::Mutex::Self *>(self + 47));
-    g4_std::Rb_tree_gaia_BaseServiceManager_e51e1b::M_erase(g4_ptr32(self + 41), self[43]);
+    g4_std::Rb_tree_gaia_BaseServiceManager_e51e1b::M_erase(self + 41, self[43]);
     glwebtools::Mutex::Destroy(reinterpret_cast<glwebtools::Mutex::Self *>(self + 39));
 }
 
@@ -363,10 +360,10 @@ Pandora::~Pandora() {
 }
 
 bool Pandora::vNeedsLinkRefreshing() { return Pandora::NeedsLinkRefreshing() != 0; }
-void Pandora::setServerDate(const g4_mw_abi::CowStringSlot &date) { (void)Pandora::setServerDate(g4_ptr32(this), g4_ptr32(&date)); }
+void Pandora::setServerDate(const g4_mw_abi::CowStringSlot &date) { (void)Pandora::setServerDate(this, &date); }
 g4_mw_abi::CowStringAbi Pandora::getServerDate() {
     g4_mw_abi::CowStringAbi out;
-    (void)Pandora::getServerDate(reinterpret_cast<Pandora::Self *>(&out), g4_ptr32(this));
+    (void)Pandora::getServerDate(reinterpret_cast<Pandora::Self *>(&out), this);
     return out;
 }
 void Pandora::setFinalServicesUrls(char *url, ServiceRequest::Self *req) {
@@ -378,7 +375,7 @@ Seshat::~Seshat() {
     // x86-verified derived-only split of 0x14ac800 (trailing BaseServiceManager::~ stripped).
     void **self = reinterpret_cast<void **>(this);
     std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_erase(
-        g4_ptr32(self + 39),
+        self + 39,
         self[41]);
 }
 

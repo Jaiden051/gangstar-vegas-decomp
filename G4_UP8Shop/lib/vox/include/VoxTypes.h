@@ -514,7 +514,7 @@ public:
     static int GetArchiveVoxpackInfo(vox::FileSystemInterface::Self *self, int a2, vox::FileArchive::VoxpackInfo *a3);
     static int GetArchiveVoxpackInfo(vox::FileSystemInterface::Self *self, char *a2, vox::FileArchive::VoxpackInfo *a3);
     static int PopDirectory(vox::FileSystemInterface::Self *self);
-    static int AddArchive(int a1, vox::FileInterface::Self *a2, char a3, char a4, char a5, int a6, int a7, int a8, char *a9);
+    static int AddArchive(void *a1, vox::FileInterface::Self *a2, char a3, char a4, char a5, int a6, int a7, int a8, char *a9);
     static int PushDirectory(vox::FileSystemInterface::Self *self, char *src);
     static int AddFolderArchive(vox::FileSystemInterface::Self *self, char *s, int a3, const char **a4, bool a5, bool a6, const char *a7);
     static int IsDirectory(vox::FileSystemInterface::Self *self, char *s, bool *a3);
@@ -523,11 +523,11 @@ public:
     static int DestroyInstance();
     static int GetDirectory(vox::FileSystemInterface::Self *self, char *a2, char *a3);
     static void SetPathSeparator(vox::FileSystemInterface::Self *self);
-    static vox::FileLimited::Self * OpenArchiveFile(int a1, char *s, int a3, int a4);
+    static vox::FileLimited::Self * OpenArchiveFile(void *a1, char *s, void *a3, int a4);
     static int AddFileSegmentArchive(vox::FileSystemInterface::Self *self, const char *a2, int a3, int a4, bool a5, bool a6, bool a7, const char *a8);
     static int AddArchive(vox::FileSystemInterface::Self *self, const char *a2, bool a3, bool a4, bool a5);
     static int SetArchive(vox::FileSystemInterface::Self *self, const char *a2, bool a3, bool a4, bool a5);
-    static vox::FileLimited::Self * OpenFile(int a1, char *s, int a3);
+    static vox::FileLimited::Self * OpenFile(void *a1, char *s, int a3);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, vox::FileSystemInterface::Self *>::value)), int>::type = 0> static inline vox::FileSystemInterface::Self * Construct(A1 a1) { return vox::FileSystemInterface::Construct(g4_arg_cast<vox::FileSystemInterface::Self *>(a1)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, vox::FileSystemInterface::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { vox::FileSystemInterface::Destroy(g4_arg_cast<vox::FileSystemInterface::Self *>(a1)); }
     template <typename A1> static inline vox::FileSystemStdio * GetInstance(A1) { return vox::FileSystemInterface::GetInstance(); }
@@ -747,7 +747,7 @@ public:
     static void Shutdown(vox::StreamCFileCursor::Self *self);
     static int Seek(vox::StreamCFileCursor::Self *self, int a2, int a3);
     static int Tell(vox::StreamCFileCursor::Self *self);
-    static int Serialize(uint32_t *a1, int a2, int a3, int16_t a4);
+    static int Serialize(uint32_t *a1, void *a2, int a3, int16_t a4);
     static int IsValid(vox::StreamCFileCursor::Self *self);
     static void Destroy(vox::StreamCFileCursor::Self *self);
     static void Destroy_ea103c170(vox::StreamCFileCursor::Self *self);
@@ -797,7 +797,7 @@ public:
     static int Seek(vox::StreamMemoryBufferCursor::Self *self, int a2, int a3);
     static int ReadRef(vox::StreamMemoryBufferCursor::Self *self, uint8_t **a2, int a3);
     static size_t Read(vox::StreamMemoryBufferCursor::Self *self, uint8_t *dest, int a3);
-    static int Serialize(uint32_t *a1, int a2, int a3, int16_t a4);
+    static int Serialize(uint32_t *a1, void *a2, int a3, int16_t a4);
     static int Tell(vox::StreamMemoryBufferCursor::Self *self);
     static void Destroy(vox::StreamMemoryBufferCursor::Self *self);
     static void Destroy_ea103cc30(vox::StreamMemoryBufferCursor::Self *self);
@@ -1063,7 +1063,7 @@ public:
     static int DecodeRef(vox::DecoderRawCursor::Self *self, void **a2, int a3);
     static int Decode(vox::DecoderRawCursor::Self *self, char *a2, int a3);
     static bool IsSeekable(vox::DecoderRawCursor::Self *self);
-    static int Serialize(uint32_t *a1, int a2, int a3, char a4);
+    static int Serialize(uint32_t *a1, void *a2, int a3, char a4);
     static void Construct(int a1, uint32_t *a2, int a3);
     static void Destroy(vox::DecoderRawCursor::Self *self);
     static int AllowBufferReference(vox::DecoderRawCursor::Self *self);
@@ -1113,7 +1113,7 @@ public:
     static void Destroy(vox::DecoderMPC8Cursor::Self *self);
     static void Destroy_eafdfdd0(vox::DecoderMPC8Cursor::Self *self);
     static bool IsSeekable(vox::DecoderMPC8Cursor::Self *self);
-    static int Serialize(uint32_t *a1, int a2, int a3, char a4);
+    static int Serialize(uint32_t *a1, void *a2, int a3, char a4);
     static int Construct(int a1, int a2, int a3);
     static void ConvertFloatToShort(vox::DecoderMPC8Cursor::Self *self, int16_t *a2, float *a3, int a4);
     static int Decode(vox::DecoderMPC8Cursor::Self *self, int16_t *a2, int a3);
@@ -1144,7 +1144,7 @@ public:
     static int Decode(vox::DecoderMSWavCursor::Self *self, void *a2, int a3);
     static void Destroy(vox::DecoderMSWavCursor::Self *self);
     static void Destroy_eafe5c70(vox::DecoderMSWavCursor::Self *self);
-    static int Serialize(uint32_t *a1, int a2, int a3, char a4);
+    static int Serialize(uint32_t *a1, void *a2, int a3, char a4);
     static bool ValidateTrackParams(int a1, uint32_t *a2);
     static int ParseFile(vox::DecoderMSWavCursor::Self *self);
     static void Construct(vox::DecoderMSWavCursor::Self *a1, int a2, int a3);
@@ -1214,7 +1214,7 @@ public:
     static void Destroy_eafe9550(vox::DecoderStbVorbisCursor::Self *self);
     static int Decode(vox::DecoderStbVorbisCursor::Self *self, void *a2, unsigned int a3);
     static bool IsSeekable(vox::DecoderStbVorbisCursor::Self *self);
-    static int Serialize(const void *a1, int a2, int a3, char a4);
+    static int Serialize(const void *a1, void *a2, int a3, char a4);
     static void Construct(int a1, int a2, vox::StreamCursorInterface::Self *a3);
 };
 
@@ -1431,7 +1431,7 @@ public:
     static void Rewind(vox::DecoderNativeCursor::Self *self, int a2);
     static int GetRewindLimit(vox::VoxNativeSubDecoder::Self **self);
     static int Decode(vox::VoxNativeSubDecoder::Self **self, int16_t *a2, int a3);
-    static int Serialize(vox::VoxNativeSubDecoder::Self **a1, int a2, int a3, char a4);
+    static int Serialize(vox::VoxNativeSubDecoder::Self **a1, void *a2, int a3, char a4);
     static int IsStateChangeValid(vox::VoxNativeSubDecoder::Self **self, char *s);
     static void SetImplicitSegmentCues(int **self);
     static void SetInteractiveMusicState(vox::VoxNativeSubDecoder::Self **self, char *src);
@@ -2084,7 +2084,7 @@ public:
     static int GetDirectionalGain(vox::DriverCallbackSourceInterface::Self *self);
     static int GetDistanceGain(vox::DriverCallbackSourceInterface::Self *self);
     static long double GetDopplerPitch(vox::DriverCallbackSourceInterface::Self *self);
-    static int Serialize(vox::DriverCallbackSourceInterface::Self *a1, int a2, int a3);
+    static int Serialize(vox::DriverCallbackSourceInterface::Self *a1, void *a2, int a3);
     static void GetStereoPanning(vox::DriverCallbackSourceInterface::Self *self, int *a2, int *a3);
     static void GetNormalizedPosition(vox::DriverCallbackSourceInterface::Self *self, float *a2, float *a3, float *a4);
     static int GetNbAvailableSamples(vox::DriverCallbackSourceInterface::Self *self, int a2);

@@ -140,9 +140,6 @@ void g4r_fffab0(uint32_t * g4p_this, void * g4p_a2, int32_t g4p_a3);
 
 namespace {
 
-inline int g4_ptr32(const void *p) {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
 
 template <typename T>
 struct TailProbe : T {
@@ -518,12 +515,12 @@ int FileSystemInterface::IsDirectory(const char *path, bool &outIsDir) {
 
 // [15] 0x100c960 -> RDI / native
 void * FileSystemInterface::DoOpenFile(const char *path, int mode) {
-    return reinterpret_cast<void *>(FileSystemInterface::OpenFile(g4_ptr32(this), const_cast<char *>(path), mode));
+    return reinterpret_cast<void *>(FileSystemInterface::OpenFile(this, const_cast<char *>(path), mode));
 }
 
 // [16] 0x100b900 -> RDI / native
 void * FileSystemInterface::DoOpenArchiveFile(const char *path, FileArchive::FileRange &range, int mode) {
-    return reinterpret_cast<void *>(FileSystemInterface::OpenArchiveFile(g4_ptr32(this), const_cast<char *>(path), g4_ptr32(&range), mode));
+    return reinterpret_cast<void *>(FileSystemInterface::OpenArchiveFile(this, const_cast<char *>(path), &range, mode));
 }
 
 // [17] 0x10087a0 -> RDI / native
@@ -548,7 +545,7 @@ int FileSystemInterface::DoAddArchive(const char *path, bool a3, bool a4, bool a
     std::memcpy(&r0, reinterpret_cast<const uint8_t *>(&range) + 0, 4);
     std::memcpy(&r1, reinterpret_cast<const uint8_t *>(&range) + 4, 4);
     std::memcpy(&r2, reinterpret_cast<const uint8_t *>(&range) + 8, 4);
-    return FileSystemInterface::AddArchive(g4_ptr32(this), reinterpret_cast<FileInterface::Self *>(const_cast<char *>(path)), static_cast<char>(a3), static_cast<char>(a4), static_cast<char>(a5), r0, r1, r2, const_cast<char *>(label));
+    return FileSystemInterface::AddArchive(this, reinterpret_cast<FileInterface::Self *>(const_cast<char *>(path)), static_cast<char>(a3), static_cast<char>(a4), static_cast<char>(a5), r0, r1, r2, const_cast<char *>(label));
 }
 
 // [21] 0x100a200 -> RDI / native
@@ -758,7 +755,7 @@ int StreamCFileCursor::EndOfStream() {
 
 // [12] 0x103b670 -> RDI / native
 int StreamCFileCursor::Serialize(void *serializer, uint64_t flags) {
-    return StreamCFileCursor::Serialize(reinterpret_cast<uint32_t *>(this), g4_ptr32(serializer), static_cast<int>(flags & 0xFFFFFFFFu), static_cast<int16_t>((flags >> 32) & 0xFFFFu));
+    return StreamCFileCursor::Serialize(reinterpret_cast<uint32_t *>(this), serializer, static_cast<int>(flags & 0xFFFFFFFFu), static_cast<int16_t>((flags >> 32) & 0xFFFFu));
 }
 
 // ============================================================================
@@ -812,7 +809,7 @@ int StreamMemoryBufferCursor::EndOfStream() {
 
 // [12] 0x103c670 -> RDI / native
 int StreamMemoryBufferCursor::Serialize(void *serializer, uint64_t flags) {
-    return StreamMemoryBufferCursor::Serialize(reinterpret_cast<uint32_t *>(this), g4_ptr32(serializer), static_cast<int>(flags & 0xFFFFFFFFu), static_cast<int16_t>((flags >> 32) & 0xFFFFu));
+    return StreamMemoryBufferCursor::Serialize(reinterpret_cast<uint32_t *>(this), serializer, static_cast<int>(flags & 0xFFFFFFFFu), static_cast<int16_t>((flags >> 32) & 0xFFFFu));
 }
 
 // ============================================================================
@@ -1074,7 +1071,7 @@ int DecoderRawCursor::AllowBufferReference() {
 
 // [15] 0xfdeed0 -> RDI / native
 int DecoderRawCursor::Serialize(void *serializer, uint64_t flags) {
-    return DecoderRawCursor::Serialize(reinterpret_cast<uint32_t *>(this), g4_ptr32(serializer), static_cast<int>(flags & 0xFFFFFFFFu), static_cast<char>((flags >> 32) & 0xFFu));
+    return DecoderRawCursor::Serialize(reinterpret_cast<uint32_t *>(this), serializer, static_cast<int>(flags & 0xFFFFFFFFu), static_cast<char>((flags >> 32) & 0xFFu));
 }
 
 // ============================================================================
@@ -1123,7 +1120,7 @@ int DecoderMPC8Cursor::Seek(unsigned int pos) {
 
 // [15] 0xfdfea0 -> RDI / native
 int DecoderMPC8Cursor::Serialize(void *serializer, uint64_t flags) {
-    return DecoderMPC8Cursor::Serialize(reinterpret_cast<uint32_t *>(this), g4_ptr32(serializer), static_cast<int>(flags & 0xFFFFFFFFu), static_cast<char>((flags >> 32) & 0xFFu));
+    return DecoderMPC8Cursor::Serialize(reinterpret_cast<uint32_t *>(this), serializer, static_cast<int>(flags & 0xFFFFFFFFu), static_cast<char>((flags >> 32) & 0xFFu));
 }
 
 // ============================================================================
@@ -1161,7 +1158,7 @@ void DecoderMSWavCursor::SetLoop(bool loop) {
 
 // [15] 0xfe60b0 -> RDI / native
 int DecoderMSWavCursor::Serialize(void *serializer, uint64_t flags) {
-    return DecoderMSWavCursor::Serialize(reinterpret_cast<uint32_t *>(this), g4_ptr32(serializer), static_cast<int>(flags & 0xFFFFFFFFu), static_cast<char>((flags >> 32) & 0xFFu));
+    return DecoderMSWavCursor::Serialize(reinterpret_cast<uint32_t *>(this), serializer, static_cast<int>(flags & 0xFFFFFFFFu), static_cast<char>((flags >> 32) & 0xFFu));
 }
 
 // ============================================================================
@@ -1230,7 +1227,7 @@ int DecoderStbVorbisCursor::Seek(unsigned int pos) {
 
 // [15] 0xfe9750 -> RDI / native
 int DecoderStbVorbisCursor::Serialize(void *serializer, uint64_t flags) {
-    return DecoderStbVorbisCursor::Serialize(this, g4_ptr32(serializer), static_cast<int>(flags & 0xFFFFFFFFu), static_cast<char>((flags >> 32) & 0xFFu));
+    return DecoderStbVorbisCursor::Serialize(this, serializer, static_cast<int>(flags & 0xFFFFFFFFu), static_cast<char>((flags >> 32) & 0xFFu));
 }
 
 // ============================================================================
@@ -1388,7 +1385,7 @@ void DecoderNativeCursor::SetLoop(bool loop) {
 
 // [15] 0xfec640 -> RDI / native
 int DecoderNativeCursor::Serialize(void *serializer, uint64_t flags) {
-    return DecoderNativeCursor::Serialize(reinterpret_cast<VoxNativeSubDecoder::Self **>(this), g4_ptr32(serializer), static_cast<int>(flags & 0xFFFFFFFFu), static_cast<char>((flags >> 32) & 0xFFu));
+    return DecoderNativeCursor::Serialize(reinterpret_cast<VoxNativeSubDecoder::Self **>(this), serializer, static_cast<int>(flags & 0xFFFFFFFFu), static_cast<char>((flags >> 32) & 0xFFu));
 }
 
 // ============================================================================
@@ -1951,7 +1948,7 @@ int DriverCallbackSourceInterface::FreeDisposableData(int a2, int &a3, int &a4) 
 
 // [21] 0x1000450 -> RDI / native
 int DriverCallbackSourceInterface::Serialize(void *serializer, uint64_t flags) {
-    return DriverCallbackSourceInterface::Serialize(reinterpret_cast<Self *>(this), g4_ptr32(serializer), static_cast<int>(flags & 0xFFFFFFFFu));
+    return DriverCallbackSourceInterface::Serialize(reinterpret_cast<Self *>(this), serializer, static_cast<int>(flags & 0xFFFFFFFFu));
 }
 
 // [23] 0x10085a0 -> one-way legacy RDI DriverCallbackSourceInterface::GetBufferCount

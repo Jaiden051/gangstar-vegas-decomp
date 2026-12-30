@@ -520,8 +520,9 @@ LABEL_8:
 // Function: vox::DriverCallbackSourceInterface::Serialize  (binary VA: 0x1000450)
 // Original: vox::DriverCallbackSourceInterface::Serialize
 // ----------------------------------------------------------------------------
-int vox::DriverCallbackSourceInterface::Serialize(vox::DriverCallbackSourceInterface::Self *a1, int a2, int a3)
+int vox::DriverCallbackSourceInterface::Serialize(vox::DriverCallbackSourceInterface::Self *a1, void *a2_ptr, int a3)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int v3;
   int v4;
   int v5;

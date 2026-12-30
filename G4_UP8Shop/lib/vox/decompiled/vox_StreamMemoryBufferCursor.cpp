@@ -137,8 +137,9 @@ size_t vox::StreamMemoryBufferCursor::Read(vox::StreamMemoryBufferCursor::Self *
 // Function: vox::StreamMemoryBufferCursor::Serialize  (binary VA: 0x103c670)
 // Original: vox::StreamMemoryBufferCursor::Serialize
 // ----------------------------------------------------------------------------
-int vox::StreamMemoryBufferCursor::Serialize(uint32_t *a1, int a2, int a3, int16_t a4)
+int vox::StreamMemoryBufferCursor::Serialize(uint32_t *a1, void *a2_ptr, int a3, int16_t a4)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int v4;
   uint8_t *v5;
   int v6;

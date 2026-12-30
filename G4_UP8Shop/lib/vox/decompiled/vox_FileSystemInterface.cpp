@@ -267,8 +267,9 @@ int vox::FileSystemInterface::PopDirectory(vox::FileSystemInterface::Self *self)
 // Function: vox::FileSystemInterface::AddArchive  (binary VA: 0x10095a0)
 // Original: vox::FileSystemInterface::_AddArchive
 // ----------------------------------------------------------------------------
-int vox::FileSystemInterface::AddArchive(int a1, vox::FileInterface::Self *a2, char a3, char a4, char a5, int a6, int a7, int a8, char *a9)
+int vox::FileSystemInterface::AddArchive(void *a1_ptr, vox::FileInterface::Self *a2, char a3, char a4, char a5, int a6, int a7, int a8, char *a9)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   // a6..a8 are the by-value FileArchive::FileRange; x86 passes its address.
   int range[3] = { a6, a7, a8 };
   const char *v9;
@@ -1433,8 +1434,10 @@ void vox::FileSystemInterface::SetPathSeparator(vox::FileSystemInterface::Self *
 // Function: vox::FileSystemInterface::OpenArchiveFile  (binary VA: 0x100b900)
 // Original: vox::FileSystemInterface::_OpenArchiveFile
 // ----------------------------------------------------------------------------
-vox::FileLimited::Self * vox::FileSystemInterface::OpenArchiveFile(int a1, char *s, int a3, int a4)
+vox::FileLimited::Self * vox::FileSystemInterface::OpenArchiveFile(void *a1_ptr, char *s, void *a3_ptr, int a4)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a3 = (int)(uintptr_t)a3_ptr;
   char *src;
   uint32_t *v5;
   uint32_t *v6;
@@ -1856,8 +1859,9 @@ int vox::FileSystemInterface::SetArchive(vox::FileSystemInterface::Self *self, c
 // Function: vox::FileSystemInterface::OpenFile  (binary VA: 0x100c960)
 // Original: vox::FileSystemInterface::_OpenFile
 // ----------------------------------------------------------------------------
-vox::FileLimited::Self * vox::FileSystemInterface::OpenFile(int a1, char *s, int a3)
+vox::FileLimited::Self * vox::FileSystemInterface::OpenFile(void *a1_ptr, char *s, int a3)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v3;
   uint32_t *v4;
   uint8_t *src;

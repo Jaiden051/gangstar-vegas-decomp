@@ -1079,8 +1079,8 @@ public:
 
     uint8_t m_pandoraBody[0x20]; // +0x9c..+0xbb (32 B)
 
-    static gaia::Pandora::Self * getServerDate(gaia::Pandora::Self *self, int a2);
-    static int setServerDate(int a1, int a2);
+    static gaia::Pandora::Self * getServerDate(gaia::Pandora::Self *self, void *a2);
+    static int setServerDate(void *a1, const void *a2);
     static void Destroy(gaia::Pandora::Self *self);
     static void Destroy_ea14aaaa0(gaia::Pandora::Self *self);
     static void setFinalServicesUrls(gaia::Pandora::Self *self, char *a2, gaia::ServiceRequest::Self *a3);
