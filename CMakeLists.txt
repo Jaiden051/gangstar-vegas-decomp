@@ -129,6 +129,8 @@ set_source_files_properties(
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/IdaAbsConstAliases.cpp"
     # [P3C-LIBSTDCXX-SKIP-PCH-END]
     # [P3C34-SKIP-PCH-BEGIN]
+    "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/NativeRwData_3C1.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/NativeRwData_3C2.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/NativeRwData_3C2e.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/NativeRwData_3C3a.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/NativeRwData_3C3b.cpp"

@@ -18,7 +18,6 @@
 inline float fsqrt(float x) { return std::sqrt(x); }
 inline double fsqrt(double x) { return std::sqrt(x); }
 inline long double fsqrt(long double x) { return std::sqrt(x); }
-extern "C" uint8_t g4_empty_string_rep[32];
 // x86 basic_string<...>::_Rep::_S_empty_rep_storage objects (in the copied .bss image). Each string type
 // has its own; comparing against the wrong one makes COW code free a static address.
 extern "C" uint8_t g4_empty_rep_ci[32]; // 0x20dda80 std::basic_string<char, ci_traits>
@@ -1227,7 +1226,6 @@ void *SSLv23_method(void);
 void png_set_write_fn(...);
 void Curl_pgrsDone(void *);
 int Curl_proxyCONNECT(void *, int, ...);
-extern uintptr_t elf_hash_chain;
 void *SSLv2_method(void);
 void *SSLv3_method(void);
 void *TLSv1_method(void);

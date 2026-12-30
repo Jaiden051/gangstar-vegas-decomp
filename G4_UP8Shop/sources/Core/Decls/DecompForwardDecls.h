@@ -327,7 +327,6 @@ namespace boost {
   namespace _mfi {
     template <typename... Args> struct mf2;
     template <typename... Args> struct mf3 { uint8_t opaque[16]; };
-    template <typename... Args> struct mf4 { uint8_t opaque[16]; };
     template <typename T0, typename T1, typename T2> struct mf1;
     template <typename T0, typename T1> struct mf0;
   } // namespace _mfi
@@ -358,8 +357,6 @@ namespace boost {
     template <typename... A> inline void * get_current_thread_data(A... a) { return g4_recovered_call<void *, 0>(&g4r_18f9b60, a...); }
     namespace shared_count { struct Self { uint8_t opaque[256]; }; }
   } // namespace detail
-  namespace exception_detail {
-  } // namespace exception_detail
   namespace random {
     template <typename T0, unsigned long long N1, unsigned long long N2, unsigned long long N3, unsigned long long N4, unsigned long long N5, unsigned long long N6, unsigned long long N7, unsigned long long N8, unsigned long long N9, unsigned long long N10, unsigned long long N11, unsigned long long N12, unsigned long long N13> struct mersenne_twister_engine;
     template <typename T0, unsigned long long N1, unsigned long long N2, unsigned long long N3> struct lagged_fibonacci_01_engine { typedef lagged_fibonacci_01_engine Self; uint8_t opaque[64]; static void Destroy(void *) {} };
@@ -822,8 +819,6 @@ namespace vox {
 
 
 // === Namespace Type Skeletons ===
-namespace __cxxabiv1 {
-}
 namespace ABundle {
   struct Self { uint8_t opaque[256]; };
 } // namespace ABundle
@@ -838,9 +833,6 @@ namespace CGameConfig {
 } // namespace CGameConfig
 namespace Core {
   struct Self { uint8_t opaque[256]; };
-  namespace Memory {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Memory
 } // namespace Core
 namespace DataSharing {
   struct Self { uint8_t opaque[256]; };
@@ -854,9 +846,6 @@ namespace Device {
 namespace DeviceUtils {
   struct Self { uint8_t opaque[256]; };
 } // namespace DeviceUtils
-namespace GL2JNILib {
-  struct Self { uint8_t opaque[256]; };
-} // namespace GL2JNILib
 namespace GLFUtils {
   struct Self { uint8_t opaque[256]; };
 } // namespace GLFUtils
@@ -878,9 +867,6 @@ namespace IAB_STORE_ITEM {
 namespace InAppBilling {
   struct Self { uint8_t opaque[256]; };
 } // namespace InAppBilling
-namespace JNIEnv {
-  struct Self { uint8_t opaque[256]; };
-} // namespace JNIEnv
 namespace Json {
   struct Self { uint8_t opaque[256]; };
   namespace Features {
@@ -973,9 +959,6 @@ namespace OT {
       struct Self { uint8_t opaque[256]; };
     } // namespace Iter
   } // namespace Coverage
-  namespace CoverageFormat2 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace CoverageFormat2
   namespace CursivePosFormat1 {
     struct Self { uint8_t opaque[256]; };
   } // namespace CursivePosFormat1
@@ -1003,9 +986,6 @@ namespace OT {
   namespace Ligature {
     struct Self { uint8_t opaque[256]; };
   } // namespace Ligature
-  namespace LigatureSet {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace LigatureSet
   namespace LigatureSubstFormat1 {
     struct Self { uint8_t opaque[256]; };
   } // namespace LigatureSubstFormat1
@@ -1078,30 +1058,12 @@ namespace OT {
   namespace RuleSet {
     struct Self { uint8_t opaque[256]; };
   } // namespace RuleSet
-  namespace Sanitizer_OT_GDEF_e0f973 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Sanitizer_OT_GDEF_e0f973
-  namespace Sanitizer_OT_GPOS_d62403 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Sanitizer_OT_GPOS_d62403
-  namespace Sanitizer_OT_GSUB_65cf56 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Sanitizer_OT_GSUB_65cf56
-  namespace Sanitizer_OT_OpenTypeFontFile_861a94 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Sanitizer_OT_OpenTypeFontFile_861a94
   namespace Script {
     struct Self { uint8_t opaque[256]; };
   } // namespace Script
   namespace SinglePos {
     struct Self { uint8_t opaque[256]; };
   } // namespace SinglePos
-  namespace SingleSubst {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace SingleSubst
-  namespace SingleSubstFormat2 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace SingleSubstFormat2
   namespace SubstLookup {
     struct Self { uint8_t opaque[256]; };
   } // namespace SubstLookup
@@ -1149,17 +1111,8 @@ namespace boost {
   } // namespace algorithm
   namespace asio {
     struct Self { uint8_t opaque[256]; };
-    namespace basic_deadline_timer_posix_time_ptime_asio_ti_74b266 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace basic_deadline_timer_posix_time_ptime_asio_ti_74b266
     namespace detail {
       struct Self { uint8_t opaque[256]; };
-      namespace completion_handler_bi_bind_t_void_mfi_mf0_v_db8eb8 {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace completion_handler_bi_bind_t_void_mfi_mf0_v_db8eb8
-      namespace deadline_timer_service_asio_time_traits_posix_t_ba0efa {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace deadline_timer_service_asio_time_traits_posix_t_ba0efa
       namespace reactive_socket_recv_op_asio_mutable_buffers_1_a_412998 {
         struct Self { uint8_t opaque[256]; };
       } // namespace reactive_socket_recv_op_asio_mutable_buffers_1_a_412998
@@ -1172,18 +1125,12 @@ namespace boost {
       namespace reactive_socket_send_op_asio_mutable_buffers_1_a_f8fed6 {
         struct Self { uint8_t opaque[256]; };
       } // namespace reactive_socket_send_op_asio_mutable_buffers_1_a_f8fed6
-      namespace service_id_asio_deadline_timer_serv_784b47 {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace service_id_asio_deadline_timer_serv_784b47
       namespace wait_handler_asio_ssl_io_op_asio_basi_3ccc33 {
         struct Self { uint8_t opaque[256]; };
       } // namespace wait_handler_asio_ssl_io_op_asio_basi_3ccc33
       namespace wait_handler_asio_ssl_io_op_asio_basi_b858d4 {
         struct Self { uint8_t opaque[256]; };
       } // namespace wait_handler_asio_ssl_io_op_asio_basi_b858d4
-      namespace wait_handler_bi_bind_t_void_mfi_mf0_v_375cbe {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace wait_handler_bi_bind_t_void_mfi_mf0_v_375cbe
     } // namespace detail
     namespace error {
       struct Self { uint8_t opaque[256]; };
@@ -1201,9 +1148,6 @@ namespace boost {
         namespace openssl_init_base {
           struct Self { uint8_t opaque[256]; };
         } // namespace openssl_init_base
-        namespace openssl_init_true_id_44ca02 {
-          struct Self { uint8_t opaque[256]; };
-        } // namespace openssl_init_true_id_44ca02
       } // namespace detail
     } // namespace ssl
   } // namespace asio
@@ -1217,54 +1161,6 @@ namespace boost {
     struct Self { uint8_t opaque[256]; };
     namespace function {
       struct Self { uint8_t opaque[256]; };
-      namespace functor_manager_bi_bind_t_void_mfi_mf2_v_345794 {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace functor_manager_bi_bind_t_void_mfi_mf2_v_345794
-      namespace functor_manager_bi_bind_t_void_mfi_mf2_v_46c7fa {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace functor_manager_bi_bind_t_void_mfi_mf2_v_46c7fa
-      namespace functor_manager_bi_bind_t_void_mfi_mf2_v_4cc5a6 {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace functor_manager_bi_bind_t_void_mfi_mf2_v_4cc5a6
-      namespace functor_manager_bi_bind_t_void_mfi_mf2_v_8bf83b {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace functor_manager_bi_bind_t_void_mfi_mf2_v_8bf83b
-      namespace functor_manager_bi_bind_t_void_mfi_mf2_v_ab6fc4 {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace functor_manager_bi_bind_t_void_mfi_mf2_v_ab6fc4
-      namespace functor_manager_bi_bind_t_void_mfi_mf2_v_bd3b04 {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace functor_manager_bi_bind_t_void_mfi_mf2_v_bd3b04
-      namespace functor_manager_bi_bind_t_void_mfi_mf2_v_d1ffac {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace functor_manager_bi_bind_t_void_mfi_mf2_v_d1ffac
-      namespace functor_manager_bi_bind_t_void_mfi_mf3_v_136235 {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace functor_manager_bi_bind_t_void_mfi_mf3_v_136235
-      namespace void_function_obj_invoker1_bi_bind_t_void_mfi_mf2_v_1c1366 {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace void_function_obj_invoker1_bi_bind_t_void_mfi_mf2_v_1c1366
-      namespace void_function_obj_invoker1_bi_bind_t_void_mfi_mf2_v_225974 {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace void_function_obj_invoker1_bi_bind_t_void_mfi_mf2_v_225974
-      namespace void_function_obj_invoker1_bi_bind_t_void_mfi_mf2_v_3a78b1 {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace void_function_obj_invoker1_bi_bind_t_void_mfi_mf2_v_3a78b1
-      namespace void_function_obj_invoker1_bi_bind_t_void_mfi_mf2_v_a32cd8 {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace void_function_obj_invoker1_bi_bind_t_void_mfi_mf2_v_a32cd8
-      namespace void_function_obj_invoker1_bi_bind_t_void_mfi_mf2_v_b83008 {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace void_function_obj_invoker1_bi_bind_t_void_mfi_mf2_v_b83008
-      namespace void_function_obj_invoker1_bi_bind_t_void_mfi_mf2_v_c6ccc5 {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace void_function_obj_invoker1_bi_bind_t_void_mfi_mf2_v_c6ccc5
-      namespace void_function_obj_invoker1_bi_bind_t_void_mfi_mf2_v_ee367d {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace void_function_obj_invoker1_bi_bind_t_void_mfi_mf2_v_ee367d
-      namespace void_function_obj_invoker1_bi_bind_t_void_mfi_mf3_v_b1caf8 {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace void_function_obj_invoker1_bi_bind_t_void_mfi_mf3_v_b1caf8
     } // namespace function
   } // namespace detail
   namespace exception_detail {
@@ -1275,115 +1171,16 @@ namespace boost {
   } // namespace function_void_system_error_code_c_982356
   namespace intrusive {
     struct Self { uint8_t opaque[256]; };
-    namespace bstree_algorithms_intrusive_rbtree_node_tr_3ee229 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace bstree_algorithms_intrusive_rbtree_node_tr_3ee229
-    namespace bstree_impl_intrusive_bhtraits_conta_00d460 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace bstree_impl_intrusive_bhtraits_conta_00d460
-    namespace hashtable_impl_intrusive_bhtraits_SIDed_11a1b6 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace hashtable_impl_intrusive_bhtraits_SIDed_11a1b6
-    namespace hashtable_impl_intrusive_bhtraits_SIDed_23e841 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace hashtable_impl_intrusive_bhtraits_SIDed_23e841
-    namespace hashtable_impl_intrusive_bhtraits_SIDed_512f28 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace hashtable_impl_intrusive_bhtraits_SIDed_512f28
-    namespace hashtable_impl_intrusive_bhtraits_SIDed_828a5a {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace hashtable_impl_intrusive_bhtraits_SIDed_828a5a
-    namespace hashtable_impl_intrusive_bhtraits_SIDed_844c50 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace hashtable_impl_intrusive_bhtraits_SIDed_844c50
-    namespace hashtable_impl_intrusive_bhtraits_SIDed_c8bc7b {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace hashtable_impl_intrusive_bhtraits_SIDed_c8bc7b
-    namespace hashtable_impl_intrusive_bhtraits_SIDed_d675c2 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace hashtable_impl_intrusive_bhtraits_SIDed_d675c2
-    namespace rbtree_algorithms_intrusive_rbtree_node_tr_88efc7 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace rbtree_algorithms_intrusive_rbtree_node_tr_88efc7
-    namespace rbtree_algorithms_intrusive_rbtree_node_tr_931e45 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace rbtree_algorithms_intrusive_rbtree_node_tr_931e45
   } // namespace intrusive
-  namespace intrusive_ptr_collada_CResFile_9616fb {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace intrusive_ptr_collada_CResFile_9616fb
-  namespace intrusive_ptr_io_IReadFile_c92f85 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace intrusive_ptr_io_IReadFile_c92f85
-  namespace intrusive_ptr_video_IRenderTarget_e32a5b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace intrusive_ptr_video_IRenderTarget_e32a5b
-  namespace intrusive_ptr_video_IShaderCode_91f04c {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace intrusive_ptr_video_IShaderCode_91f04c
-  namespace intrusive_ptr_video_IShader_d75d29 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace intrusive_ptr_video_IShader_d75d29
   namespace multi_index {
     struct Self { uint8_t opaque[256]; };
     namespace detail {
       struct Self { uint8_t opaque[256]; };
-      namespace ordered_index_multi_index_member_colla_423696 {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace ordered_index_multi_index_member_colla_423696
-      namespace ordered_index_node_impl_allocator_char_8071f8 {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace ordered_index_node_impl_allocator_char_8071f8
     } // namespace detail
   } // namespace multi_index
   namespace mutex {
     struct Self { uint8_t opaque[256]; };
   } // namespace mutex
-  namespace object_pool_aabbox3d_float_memory_SD_e33e50 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace object_pool_aabbox3d_float_memory_SD_e33e50
-  namespace object_pool_scene_SLodNode_memory_SD_66c027 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace object_pool_scene_SLodNode_memory_SD_66c027
-  namespace object_pool_streaming_lod_cache_SCom_b55736 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace object_pool_streaming_lod_cache_SCom_b55736
-  namespace object_pool_streaming_lod_cache_SLod_20c39d {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace object_pool_streaming_lod_cache_SLod_20c39d
-  namespace object_pool_streaming_lod_cache_SLod_a10701 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace object_pool_streaming_lod_cache_SLod_a10701
-  namespace object_pool_streaming_lod_cache_SLod_c777be {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace object_pool_streaming_lod_cache_SLod_c777be
-  namespace pool_default_user_allocator_n_6ecb77 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace pool_default_user_allocator_n_6ecb77
-  namespace scoped_array_unsigned_char_3e4965 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace scoped_array_unsigned_char_3e4965
-  namespace scoped_ptr_quickhull2d_detail_SBuil_0adb7a {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace scoped_ptr_quickhull2d_detail_SBuil_0adb7a
-  namespace scoped_ptr_scene_SPVSData_b31ed8 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace scoped_ptr_scene_SPVSData_b31ed8
-  namespace shared_ptr_asio_ssl_openssl_init_ba_b78b74 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace shared_ptr_asio_ssl_openssl_init_ba_b78b74
-  namespace shared_ptr_glotv3_TrackingManager_a0177d {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace shared_ptr_glotv3_TrackingManager_a0177d
-  namespace singleton_pool_fast_pool_allocator_tag_197d0b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace singleton_pool_fast_pool_allocator_tag_197d0b
-  namespace singleton_pool_fast_pool_allocator_tag_4de621 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace singleton_pool_fast_pool_allocator_tag_4de621
-  namespace singleton_pool_pool_allocator_tag_204u_12b781 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace singleton_pool_pool_allocator_tag_204u_12b781
   namespace system {
     struct Self { uint8_t opaque[256]; };
     namespace error_code {
@@ -1392,42 +1189,18 @@ namespace boost {
   } // namespace system
   namespace this_thread {
     struct Self { uint8_t opaque[256]; };
-    namespace hiden {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace hiden
   } // namespace this_thread
   namespace thread {
     struct Self { uint8_t opaque[256]; };
   } // namespace thread
-  namespace thread_detail {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace thread_detail
   namespace unordered {
     struct Self { uint8_t opaque[256]; };
     namespace detail {
       struct Self { uint8_t opaque[256]; };
-      namespace table_unordered_map_allocator_159ba4 {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace table_unordered_map_allocator_159ba4
-      namespace table_unordered_map_allocator_28cd55 {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace table_unordered_map_allocator_28cd55
-      namespace table_unordered_map_allocator_8b88b3 {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace table_unordered_map_allocator_8b88b3
-      namespace table_unordered_map_allocator_94335c {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace table_unordered_map_allocator_94335c
     } // namespace detail
-    namespace unordered_map_unsigned_int_pair_intrus_cc631b {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace unordered_map_unsigned_int_pair_intrus_cc631b
   } // namespace unordered
   namespace uuids {
     struct Self { uint8_t opaque[256]; };
-    namespace basic_random_generator_random_mersenne_twister_c017c0 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace basic_random_generator_random_mersenne_twister_c017c0
   } // namespace uuids
 } // namespace boost
 namespace chatv2 {
@@ -1495,1356 +1268,42 @@ namespace g4_std {
   namespace Deque_base_gaia_ServiceRequest_c68e26 {
     struct Self { uint8_t opaque[256]; };
   } // namespace Deque_base_gaia_ServiceRequest_c68e26
-  namespace Deque_base_quickhull2d_detail_SEdge_11b627 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Deque_base_quickhull2d_detail_SEdge_11b627
-  namespace Deque_base_sociallib_GLWTManager_Se_c95a1e {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Deque_base_sociallib_GLWTManager_Se_c95a1e
-  namespace Deque_base_unsigned_int_f0086f {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Deque_base_unsigned_int_f0086f
-  namespace List_base_Gangstar_Handle_LevelObj_b6b765 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace List_base_Gangstar_Handle_LevelObj_b6b765
-  namespace List_base_Gangstar_Handle_TriggerZ_faa35e {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace List_base_Gangstar_Handle_TriggerZ_faa35e
-  namespace List_base_video_SShaderPreprocesso_7df292 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace List_base_video_SShaderPreprocesso_7df292
-  namespace Rb_tree_BanManager_BanType_pair_0e0e8e {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_BanManager_BanType_pair_0e0e8e
-  namespace Rb_tree_CredentialsType_pair_Cre_f6ca5d {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_CredentialsType_pair_Cre_f6ca5d
-  namespace Rb_tree_DataManager_File_DataMan_ebfa40 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_DataManager_File_DataMan_ebfa40
-  namespace Rb_tree_IResource_IResource_Iden_8d663d {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_IResource_IResource_Iden_8d663d
-  namespace Rb_tree_ITimeBasedEventListener_4be3a2 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_ITimeBasedEventListener_4be3a2
-  namespace Rb_tree_Json_Value_CZString_pair_bd5427 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_Json_Value_CZString_pair_bd5427
-  namespace Rb_tree_LevelObject_const_pair_L_08e0f1 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_LevelObject_const_pair_L_08e0f1
-  namespace Rb_tree_NavMeshPathFindingNode_N_eba8f8 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_NavMeshPathFindingNode_N_eba8f8
-  namespace Rb_tree_ObjectDist_ObjectDist_Id_e35f3a {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_ObjectDist_ObjectDist_Id_e35f3a
-  namespace Rb_tree_PhysicsBreakablePartList_9a7b38 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_PhysicsBreakablePartList_9a7b38
-  namespace Rb_tree_PhysicsExplosionListener_3d8a6e {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_PhysicsExplosionListener_3d8a6e
-  namespace Rb_tree_PhysicsStreamerListener_69b871 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_PhysicsStreamerListener_69b871
-  namespace Rb_tree_SSegmentExt_SSegmentExt_adb83d {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_SSegmentExt_SSegmentExt_adb83d
-  namespace Rb_tree_WaypointPathFindingEdge_30d191 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_WaypointPathFindingEdge_30d191
-  namespace Rb_tree_basic_string_char_char_t_09c05c {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_basic_string_char_char_t_09c05c
-  namespace Rb_tree_basic_string_char_char_t_1e8d5d {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_basic_string_char_char_t_1e8d5d
-  namespace Rb_tree_basic_string_char_char_t_31aa61 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_basic_string_char_char_t_31aa61
-  namespace Rb_tree_basic_string_char_char_t_48b875 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_basic_string_char_char_t_48b875
-  namespace Rb_tree_basic_string_char_char_t_663962 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_basic_string_char_char_t_663962
-  namespace Rb_tree_basic_string_char_char_t_79b9ea {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_basic_string_char_char_t_79b9ea
-  namespace Rb_tree_basic_string_char_char_t_d57fea {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_basic_string_char_char_t_d57fea
-  namespace Rb_tree_basic_string_char_char_t_fd25b5 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_basic_string_char_char_t_fd25b5
-  namespace Rb_tree_char_const_pair_char_con_38ba9c {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_char_const_pair_char_con_38ba9c
-  namespace Rb_tree_char_pair_char_const_vox_3a5088 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_char_pair_char_const_vox_3a5088
-  namespace Rb_tree_char_pair_char_const_vox_d0f1ce {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_char_pair_char_const_vox_d0f1ce
-  namespace Rb_tree_float_pair_float_const_f_157d15 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_float_pair_float_const_f_157d15
-  namespace Rb_tree_float_pair_float_const_v_5ea31e {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_float_pair_float_const_v_5ea31e
-  namespace Rb_tree_float_pair_float_const_v_84037a {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_float_pair_float_const_v_84037a
-  namespace Rb_tree_float_pair_float_const_v_d93c64 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_float_pair_float_const_v_d93c64
-  namespace Rb_tree_gaia_BaseServiceManager_412088 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_gaia_BaseServiceManager_412088
-  namespace Rb_tree_gaia_BaseServiceManager_b69122 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_gaia_BaseServiceManager_b69122
-  namespace Rb_tree_gaia_BaseServiceManager_e51e1b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_gaia_BaseServiceManager_e51e1b
-  namespace Rb_tree_gameswf_String_pair_game_1059a6 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_gameswf_String_pair_game_1059a6
   namespace Rb_tree_glwebtools_CustomAttribu_b8c94c {
     struct Self { uint8_t opaque[256]; };
   } // namespace Rb_tree_glwebtools_CustomAttribu_b8c94c
-  namespace Rb_tree_glwebtools_Json_Value_CZ_a96524 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_glwebtools_Json_Value_CZ_a96524
-  namespace Rb_tree_grapher_ActorContext_con_606dda {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_grapher_ActorContext_con_606dda
-  namespace Rb_tree_grapher_ActorVariable_pa_d58c83 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_grapher_ActorVariable_pa_d58c83
-  namespace Rb_tree_grapher_ContextualActor_8c72b1 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_grapher_ContextualActor_8c72b1
-  namespace Rb_tree_iap_RuleSet_iap_RuleSet_86d84f {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_iap_RuleSet_iap_RuleSet_86d84f
-  namespace Rb_tree_iap_Rule_iap_Rule_Identi_1dae33 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_iap_Rule_iap_Rule_Identi_1dae33
-  namespace Rb_tree_int_const_pair_int_const_195f4d {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_const_pair_int_const_195f4d
-  namespace Rb_tree_int_int_Identity_int_les_d8cc59 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_int_Identity_int_les_d8cc59
-  namespace Rb_tree_int_pair_int_const_Analo_5877fa {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_Analo_5877fa
-  namespace Rb_tree_int_pair_int_const_ExecL_60c8dd {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_ExecL_60c8dd
-  namespace Rb_tree_int_pair_int_const_Grena_9fd8e2 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_Grena_9fd8e2
-  namespace Rb_tree_int_pair_int_const_Missi_7a0ea5 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_Missi_7a0ea5
-  namespace Rb_tree_int_pair_int_const_Prope_ffb951 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_Prope_ffb951
-  namespace Rb_tree_int_pair_int_const_Rende_95a5d9 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_Rende_95a5d9
-  namespace Rb_tree_int_pair_int_const_SwfHu_7ff11f {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_SwfHu_7ff11f
-  namespace Rb_tree_int_pair_int_const_TimeB_9ad689 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_TimeB_9ad689
-  namespace Rb_tree_int_pair_int_const_VFXMa_882160 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_VFXMa_882160
-  namespace Rb_tree_int_pair_int_const_Value_ad49a0 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_Value_ad49a0
-  namespace Rb_tree_int_pair_int_const_bool_19bdda {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_bool_19bdda
-  namespace Rb_tree_int_pair_int_const_bool_c1a45c {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_bool_c1a45c
-  namespace Rb_tree_int_pair_int_const_deque_29b762 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_deque_29b762
-  namespace Rb_tree_int_pair_int_const_float_d89439 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_float_d89439
-  namespace Rb_tree_int_pair_int_const_int_S_bf339a {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_int_S_bf339a
-  namespace Rb_tree_int_pair_int_const_list_277118 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_list_277118
-  namespace Rb_tree_int_pair_int_const_list_7a39a3 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_list_7a39a3
-  namespace Rb_tree_int_pair_int_const_map_i_ab9dee {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_map_i_ab9dee
-  namespace Rb_tree_int_pair_int_const_map_i_ca407d {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_map_i_ca407d
-  namespace Rb_tree_int_pair_int_const_quick_7c9ec9 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_quick_7c9ec9
-  namespace Rb_tree_int_pair_int_const_quick_a43f1c {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_quick_a43f1c
-  namespace Rb_tree_int_pair_int_const_socia_a5527f {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_socia_a5527f
-  namespace Rb_tree_int_pair_int_const_strin_314bef {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_strin_314bef
-  namespace Rb_tree_int_pair_int_const_strin_7f7a4b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_strin_7f7a4b
-  namespace Rb_tree_int_pair_int_const_vecto_b93fdb {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_vecto_b93fdb
-  namespace Rb_tree_int_pair_int_const_vecto_e8e906 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_vecto_e8e906
-  namespace Rb_tree_int_pair_int_const_vecto_f0ed70 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_vecto_f0ed70
-  namespace Rb_tree_int_pair_int_const_vecto_f10e8c {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_vecto_f10e8c
-  namespace Rb_tree_int_pair_int_const_vox_D_4823e3 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_vox_D_4823e3
-  namespace Rb_tree_int_pair_int_const_vox_E_4b705c {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_vox_E_4b705c
-  namespace Rb_tree_int_pair_int_const_vox_M_73eb4c {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_vox_M_73eb4c
-  namespace Rb_tree_int_pair_int_const_vox_v_611b06 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_int_pair_int_const_vox_v_611b06
-  namespace Rb_tree_intrusive_ptr_video_IBuf_805f8e {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_intrusive_ptr_video_IBuf_805f8e
-  namespace Rb_tree_long_long_pair_long_long_00a3e4 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_long_long_pair_long_long_00a3e4
-  namespace Rb_tree_online_socialNetwork_Use_648666 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_online_socialNetwork_Use_648666
-  namespace Rb_tree_pair_int_RewardInfo_pair_604577 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_pair_int_RewardInfo_pair_604577
-  namespace Rb_tree_pair_int_vector_RewardIn_8dc0e7 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_pair_int_vector_RewardIn_8dc0e7
-  namespace Rb_tree_pair_string_string_pair_8c4a8a {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_pair_string_string_pair_8c4a8a
-  namespace Rb_tree_sociallib_ClientSNSEnum_63e07f {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_sociallib_ClientSNSEnum_63e07f
-  namespace Rb_tree_sociallib_ClientSNSEnum_867a4c {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_sociallib_ClientSNSEnum_867a4c
-  namespace Rb_tree_sociallib_SNSInterfaceDe_a7dff7 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_sociallib_SNSInterfaceDe_a7dff7
-  namespace Rb_tree_sociallib_SNS_PERMISSION_6f95d1 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_sociallib_SNS_PERMISSION_6f95d1
-  namespace Rb_tree_string_pair_string_const_16ee79 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_16ee79
-  namespace Rb_tree_string_pair_string_const_1f59fb {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_1f59fb
-  namespace Rb_tree_string_pair_string_const_21d5dc {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_21d5dc
-  namespace Rb_tree_string_pair_string_const_26d452 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_26d452
-  namespace Rb_tree_string_pair_string_const_297cc8 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_297cc8
-  namespace Rb_tree_string_pair_string_const_352644 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_352644
-  namespace Rb_tree_string_pair_string_const_39d424 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_39d424
-  namespace Rb_tree_string_pair_string_const_3d231e {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_3d231e
-  namespace Rb_tree_string_pair_string_const_4216e3 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_4216e3
-  namespace Rb_tree_string_pair_string_const_46467f {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_46467f
-  namespace Rb_tree_string_pair_string_const_4d8b23 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_4d8b23
-  namespace Rb_tree_string_pair_string_const_5429c4 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_5429c4
-  namespace Rb_tree_string_pair_string_const_55a534 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_55a534
-  namespace Rb_tree_string_pair_string_const_55ac83 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_55ac83
-  namespace Rb_tree_string_pair_string_const_586eb0 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_586eb0
-  namespace Rb_tree_string_pair_string_const_5a9cf3 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_5a9cf3
-  namespace Rb_tree_string_pair_string_const_5aec15 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_5aec15
-  namespace Rb_tree_string_pair_string_const_5e0db3 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_5e0db3
-  namespace Rb_tree_string_pair_string_const_682436 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_682436
-  namespace Rb_tree_string_pair_string_const_6e8774 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_6e8774
-  namespace Rb_tree_string_pair_string_const_6fe71e {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_6fe71e
-  namespace Rb_tree_string_pair_string_const_71e137 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_71e137
-  namespace Rb_tree_string_pair_string_const_72637e {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_72637e
-  namespace Rb_tree_string_pair_string_const_73770e {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_73770e
-  namespace Rb_tree_string_pair_string_const_7bd88c {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_7bd88c
-  namespace Rb_tree_string_pair_string_const_8e26f5 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_8e26f5
-  namespace Rb_tree_string_pair_string_const_957cd7 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_957cd7
-  namespace Rb_tree_string_pair_string_const_a53aac {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_a53aac
-  namespace Rb_tree_string_pair_string_const_aa16f5 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_aa16f5
-  namespace Rb_tree_string_pair_string_const_b47fdd {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_b47fdd
-  namespace Rb_tree_string_pair_string_const_b505e5 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_b505e5
-  namespace Rb_tree_string_pair_string_const_b7b5a6 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_b7b5a6
-  namespace Rb_tree_string_pair_string_const_be8f6b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_be8f6b
-  namespace Rb_tree_string_pair_string_const_c4aac7 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_c4aac7
-  namespace Rb_tree_string_pair_string_const_cb7c22 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_cb7c22
-  namespace Rb_tree_string_pair_string_const_cfc3ba {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_cfc3ba
-  namespace Rb_tree_string_pair_string_const_cfd4c6 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_cfd4c6
-  namespace Rb_tree_string_pair_string_const_d5a7e2 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_d5a7e2
-  namespace Rb_tree_string_pair_string_const_ddb099 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_ddb099
-  namespace Rb_tree_string_pair_string_const_e14ce2 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_e14ce2
-  namespace Rb_tree_string_pair_string_const_e76fcb {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_e76fcb
-  namespace Rb_tree_string_pair_string_const_ec3052 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_ec3052
-  namespace Rb_tree_string_pair_string_const_ed633f {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_ed633f
-  namespace Rb_tree_string_pair_string_const_ee9f29 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_ee9f29
-  namespace Rb_tree_string_pair_string_const_f5e670 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_f5e670
-  namespace Rb_tree_string_pair_string_const_f60ee4 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_f60ee4
-  namespace Rb_tree_string_pair_string_const_fa826b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_pair_string_const_fa826b
-  namespace Rb_tree_string_string_Identity_s_127648 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_string_string_Identity_s_127648
-  namespace Rb_tree_unsigned_int_const_pair_251852 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_unsigned_int_const_pair_251852
-  namespace Rb_tree_unsigned_int_const_pair_770406 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_unsigned_int_const_pair_770406
-  namespace Rb_tree_unsigned_int_pair_unsign_0717e0 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_unsigned_int_pair_unsign_0717e0
-  namespace Rb_tree_unsigned_int_pair_unsign_1a8bd6 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_unsigned_int_pair_unsign_1a8bd6
-  namespace Rb_tree_unsigned_int_pair_unsign_225897 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_unsigned_int_pair_unsign_225897
-  namespace Rb_tree_unsigned_int_pair_unsign_2afaa6 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_unsigned_int_pair_unsign_2afaa6
-  namespace Rb_tree_unsigned_int_pair_unsign_338d77 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_unsigned_int_pair_unsign_338d77
-  namespace Rb_tree_unsigned_int_pair_unsign_4d8310 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_unsigned_int_pair_unsign_4d8310
-  namespace Rb_tree_unsigned_int_pair_unsign_4f95e8 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_unsigned_int_pair_unsign_4f95e8
-  namespace Rb_tree_unsigned_int_pair_unsign_74122d {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_unsigned_int_pair_unsign_74122d
-  namespace Rb_tree_unsigned_int_pair_unsign_743ce8 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_unsigned_int_pair_unsign_743ce8
-  namespace Rb_tree_unsigned_int_pair_unsign_a40f74 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_unsigned_int_pair_unsign_a40f74
-  namespace Rb_tree_unsigned_int_pair_unsign_a51397 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_unsigned_int_pair_unsign_a51397
-  namespace Rb_tree_unsigned_int_pair_unsign_a77218 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_unsigned_int_pair_unsign_a77218
-  namespace Rb_tree_unsigned_int_pair_unsign_a7c398 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_unsigned_int_pair_unsign_a7c398
-  namespace Rb_tree_unsigned_int_pair_unsign_aceca9 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_unsigned_int_pair_unsign_aceca9
-  namespace Rb_tree_unsigned_int_pair_unsign_cdf969 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_unsigned_int_pair_unsign_cdf969
-  namespace Rb_tree_unsigned_int_pair_unsign_da1790 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_unsigned_int_pair_unsign_da1790
-  namespace Rb_tree_unsigned_int_pair_unsign_e4a9de {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_unsigned_int_pair_unsign_e4a9de
-  namespace Rb_tree_unsigned_int_pair_unsign_f731e4 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_unsigned_int_pair_unsign_f731e4
-  namespace Rb_tree_unsigned_int_pair_unsign_fc278d {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_unsigned_int_pair_unsign_fc278d
-  namespace Rb_tree_unsigned_int_unsigned_in_755f32 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_unsigned_int_unsigned_in_755f32
-  namespace Rb_tree_unsigned_long_long_pair_57e384 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_unsigned_long_long_pair_57e384
-  namespace Rb_tree_unsigned_long_pair_unsig_4fe1b0 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_unsigned_long_pair_unsig_4fe1b0
-  namespace Rb_tree_unsigned_short_pair_unsi_5ddac5 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_unsigned_short_pair_unsi_5ddac5
-  namespace Rb_tree_unsigned_short_pair_unsi_9af7a7 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_unsigned_short_pair_unsi_9af7a7
-  namespace Rb_tree_video_CMaterial_pair_vid_63f8de {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_video_CMaterial_pair_vid_63f8de
-  namespace Rb_tree_video_ICodeShaderManager_406dbb {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_video_ICodeShaderManager_406dbb
-  namespace Rb_tree_void_pair_void_const_gra_635ee2 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Rb_tree_void_pair_void_const_gra_635ee2
-  namespace auto_ptr_WorldPhysicsLoadTask_ef53e5 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace auto_ptr_WorldPhysicsLoadTask_ef53e5
-  namespace bad_alloc {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace bad_alloc
   namespace bad_cast {
     struct Self { uint8_t opaque[256]; };
   } // namespace bad_cast
-  namespace bad_typeid {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace bad_typeid
-  namespace basic_string_char_char_traits_char_SA_77cf59 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace basic_string_char_char_traits_char_SA_77cf59
-  namespace basic_string_char_char_traits_char_vo_fb0ee3 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace basic_string_char_char_traits_char_vo_fb0ee3
-  namespace basic_string_wchar_t_char_traits_wcha_cc728b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace basic_string_wchar_t_char_traits_wcha_cc728b
-  namespace basic_stringbuf_char_char_traits_char_SA_69cbb0 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace basic_stringbuf_char_char_traits_char_SA_69cbb0
-  namespace basic_stringstream_char_char_traits_char_SA_7bf4fa {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace basic_stringstream_char_char_traits_char_SA_7bf4fa
-  namespace deque_Json_Reader_ErrorInfo_1d5bf2 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace deque_Json_Reader_ErrorInfo_1d5bf2
-  namespace deque_PopUpsLib_PopUpsServer_J_ffe949 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace deque_PopUpsLib_PopUpsServer_J_ffe949
-  namespace deque_ProfileAvatar_cd4789 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace deque_ProfileAvatar_cd4789
-  namespace deque_SSegmentExt_GameAllocato_23d0ae {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace deque_SSegmentExt_GameAllocato_23d0ae
-  namespace deque_TemplateTweakers_Tweaker_ae5030 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace deque_TemplateTweakers_Tweaker_ae5030
-  namespace deque_VFX_VFXAction_82abfe {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace deque_VFX_VFXAction_82abfe
-  namespace deque_ValueMap_81846b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace deque_ValueMap_81846b
-  namespace deque_char_id_b2e33c {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace deque_char_id_b2e33c
   namespace deque_gaia_ServiceRequest_b3f9d1 {
     struct Self { uint8_t opaque[256]; };
   } // namespace deque_gaia_ServiceRequest_b3f9d1
-  namespace deque_glwebtools_Json_Reader_E_879f2e {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace deque_glwebtools_Json_Reader_E_879f2e
   namespace deque_glwebtools_ServerSideEve_87f268 {
     struct Self { uint8_t opaque[256]; };
   } // namespace deque_glwebtools_ServerSideEve_87f268
-  namespace deque_online_socialNetwork_Soc_9f85f1 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace deque_online_socialNetwork_Soc_9f85f1
-  namespace deque_online_socialNetwork_Soc_e93ba4 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace deque_online_socialNetwork_Soc_e93ba4
-  namespace deque_quickhull2d_detail_SEdge_479217 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace deque_quickhull2d_detail_SEdge_479217
-  namespace deque_quickhull3d_detail_SEdge_c3a971 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace deque_quickhull3d_detail_SEdge_c3a971
-  namespace deque_shared_ptr_thread_c8d33b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace deque_shared_ptr_thread_c8d33b
-  namespace deque_sociallib_GLWTManager_Se_a745fe {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace deque_sociallib_GLWTManager_Se_a745fe
-  namespace deque_unsigned_int_482b01 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace deque_unsigned_int_482b01
-  namespace deque_unsigned_int_SAllocator_c4852f {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace deque_unsigned_int_SAllocator_c4852f
-  namespace list_LevelObject_22413e {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace list_LevelObject_22413e
-  namespace list_SpawnZone_9ec2b7 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace list_SpawnZone_9ec2b7
-  namespace list_long_GameAllocator_long_641aa5 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace list_long_GameAllocator_long_641aa5
-  namespace map_basic_string_char_char_t_0887a3 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_basic_string_char_char_t_0887a3
-  namespace map_basic_string_char_char_t_0e7f8a {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_basic_string_char_char_t_0e7f8a
-  namespace map_basic_string_char_char_t_473e8c {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_basic_string_char_char_t_473e8c
-  namespace map_gaia_BaseServiceManager_2de1d3 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_gaia_BaseServiceManager_2de1d3
   namespace map_grapher_ActorContext_con_06ea92 {
     struct Self { uint8_t opaque[256]; };
   } // namespace map_grapher_ActorContext_con_06ea92
-  namespace map_int_AnalogStickMov_b7e78f {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_int_AnalogStickMov_b7e78f
-  namespace map_int_GrenadeDefinition_e33f47 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_int_GrenadeDefinition_e33f47
-  namespace map_int_bool_89bed7 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_int_bool_89bed7
-  namespace map_int_int_f837c9 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_int_int_f837c9
-  namespace map_int_list_Gangstar_Handle_887a63 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_int_list_Gangstar_Handle_887a63
-  namespace map_int_map_int_Property_0f3ef7 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_int_map_int_Property_0f3ef7
-  namespace map_int_quickhull2d_detail_S_14526e {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_int_quickhull2d_detail_S_14526e
-  namespace map_int_string_4b92f9 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_int_string_4b92f9
-  namespace map_int_string_less_int_grap_ac50db {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_int_string_less_int_grap_ac50db
-  namespace map_sociallib_ClientSNSEnum_b47e82 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_sociallib_ClientSNSEnum_b47e82
-  namespace map_sociallib_SNSInterfaceDe_2a3f71 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_sociallib_SNSInterfaceDe_2a3f71
-  namespace map_string_AD_AVAILABILITY_f73370 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_string_AD_AVAILABILITY_f73370
-  namespace map_string_ClanBattlePartici_bad2b1 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_string_ClanBattlePartici_bad2b1
-  namespace map_string_LoadInPlaceBuffer_f82c08 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_string_LoadInPlaceBuffer_f82c08
-  namespace map_string_MyLodRanges_3bc07d {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_string_MyLodRanges_3bc07d
-  namespace map_string_VIPSettingStorage_5b10c4 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_string_VIPSettingStorage_5b10c4
-  namespace map_string_bool_SwfHud_void_08c4c9 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_string_bool_SwfHud_void_08c4c9
-  namespace map_string_glf_debugger_Twea_e967a9 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_string_glf_debugger_Twea_e967a9
-  namespace map_string_grapher_ActorBase_b50f0f {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_string_grapher_ActorBase_b50f0f
-  namespace map_string_grapher_PinInfo_l_f79ad6 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_string_grapher_PinInfo_l_f79ad6
-  namespace map_string_iap_BillingMethod_5b0621 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_string_iap_BillingMethod_5b0621
-  namespace map_string_iap_iABAndroidIte_35eed1 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_string_iap_iABAndroidIte_35eed1
-  namespace map_string_int_8a28cc {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_string_int_8a28cc
-  namespace map_string_long_9c4ea6 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_string_long_9c4ea6
-  namespace map_string_pair_unsigned_int_092720 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_string_pair_unsigned_int_092720
   namespace map_string_sociallib_SNSUser_c2a660 {
     struct Self { uint8_t opaque[256]; };
   } // namespace map_string_sociallib_SNSUser_c2a660
-  namespace map_string_string_7c7b5d {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_string_string_7c7b5d
-  namespace map_string_vector_Gangstar_H_5c11dd {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_string_vector_Gangstar_H_5c11dd
-  namespace map_unsigned_int_ObjectCreat_c5b022 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_unsigned_int_ObjectCreat_c5b022
-  namespace map_unsigned_int_SavedClanSo_5f5025 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_unsigned_int_SavedClanSo_5f5025
-  namespace map_unsigned_int_const_Count_02255b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_unsigned_int_const_Count_02255b
-  namespace map_unsigned_int_vector_HudE_f18177 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_unsigned_int_vector_HudE_f18177
-  namespace map_unsigned_int_xmldata_bas_44e16a {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_unsigned_int_xmldata_bas_44e16a
-  namespace map_unsigned_int_xmldata_bas_8660d0 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace map_unsigned_int_xmldata_bas_8660d0
   namespace map_void_grapher_ActorContex_7fce1e {
     struct Self { uint8_t opaque[256]; };
   } // namespace map_void_grapher_ActorContex_7fce1e
-  namespace multiset_NavMeshPathFindingNode_P_80d1db {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace multiset_NavMeshPathFindingNode_P_80d1db
-  namespace multiset_WaypointPathFindingEdge_f73efd {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace multiset_WaypointPathFindingEdge_f73efd
-  namespace ostream {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ostream
-  namespace pair_string_const_sociallib_S_9a62a1 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace pair_string_const_sociallib_S_9a62a1
-  namespace pair_string_sociallib_SNSUser_16d92a {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace pair_string_sociallib_SNSUser_16d92a
-  namespace queue_quickhull2d_detail_SEdge_87f23c {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace queue_quickhull2d_detail_SEdge_87f23c
-  namespace set_sociallib_ClientSNSEnum_c5a1e1 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace set_sociallib_ClientSNSEnum_c5a1e1
-  namespace set_string_f21c9c {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace set_string_f21c9c
   namespace string {
     struct Self { uint8_t opaque[256]; };
-    namespace Rep {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace Rep
   } // namespace string
-  namespace uninitialized_copy_false_id_253916 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace uninitialized_copy_false_id_253916
-  namespace vector_AmmoDefinition_4ffde8 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_AmmoDefinition_4ffde8
-  namespace vector_AwardedEventInfo_239e39 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_AwardedEventInfo_239e39
-  namespace vector_BreakablePieceInfo_9d31fe {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_BreakablePieceInfo_9d31fe
-  namespace vector_BulletTraceManager_Bulle_e009fc {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_BulletTraceManager_Bulle_e009fc
-  namespace vector_CContinuousAllocator_SNo_b2ae84 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_CContinuousAllocator_SNo_b2ae84
-  namespace vector_CCustomSceneManagerTweak_27e1cc {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_CCustomSceneManagerTweak_27e1cc
-  namespace vector_CCustomSceneManagerTweak_47571f {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_CCustomSceneManagerTweak_47571f
-  namespace vector_CCustomSceneManagerTweak_a90dd2 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_CCustomSceneManagerTweak_a90dd2
-  namespace vector_CCustomSceneManagerTweak_c1453f {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_CCustomSceneManagerTweak_c1453f
-  namespace vector_CCustomSceneManagerTweak_e31167 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_CCustomSceneManagerTweak_e31167
-  namespace vector_CKdTree_pair_unsigned_in_6b1645 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_CKdTree_pair_unsigned_in_6b1645
-  namespace vector_CMatrix4_float_4041e2 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_CMatrix4_float_4041e2
-  namespace vector_CMatrix4_float_SAllocato_c0e067 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_CMatrix4_float_SAllocato_c0e067
-  namespace vector_CMatrix4_float_const_SAl_065dde {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_CMatrix4_float_const_SAl_065dde
-  namespace vector_CameraParameters_2b7d80 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_CameraParameters_2b7d80
-  namespace vector_CharacterTab_ModuleInfo_bbc241 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_CharacterTab_ModuleInfo_bbc241
-  namespace vector_Character_DebugWeaponInf_66966a {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_Character_DebugWeaponInf_66966a
-  namespace vector_Character_InteractionFun_a5432a {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_Character_InteractionFun_a5432a
-  namespace vector_Cheat_GameAllocator_Chea_10c78e {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_Cheat_GameAllocator_Chea_10c78e
-  namespace vector_CineMeshMapping_GameAllo_f699e8 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_CineMeshMapping_GameAllo_f699e8
-  namespace vector_ClanBattleParticipant_Pa_dfc40b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_ClanBattleParticipant_Pa_dfc40b
-  namespace vector_CoverObject_0ba46b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_CoverObject_0ba46b
-  namespace vector_DataManager_Array_Entry_98c302 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_DataManager_Array_Entry_98c302
-  namespace vector_DataManager_Constant_Val_9c4058 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_DataManager_Constant_Val_9c4058
-  namespace vector_DataManager_Structure_680182 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_DataManager_Structure_680182
-  namespace vector_DataManager_Structure_Fi_88ea59 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_DataManager_Structure_Fi_88ea59
-  namespace vector_Data_AnimationDescriptor_f287e0 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_Data_AnimationDescriptor_f287e0
-  namespace vector_DistrictManager_District_1d8a56 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_DistrictManager_District_1d8a56
-  namespace vector_FadeContext_eec450 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_FadeContext_eec450
-  namespace vector_FileDatabase_FileEntry_b9617f {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_FileDatabase_FileEntry_b9617f
-  namespace vector_FileListingTweaker_FileL_dd93f1 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_FileListingTweaker_FileL_dd93f1
-  namespace vector_FrameBuffer_4e81cd {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_FrameBuffer_4e81cd
-  namespace vector_GLFUtils_FileListEntry_99abf5 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_GLFUtils_FileListEntry_99abf5
-  namespace vector_GLFUtils_FileListEntry_G_fe1271 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_GLFUtils_FileListEntry_G_fe1271
-  namespace vector_GameDataFilesMgr_FileInf_593812 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_GameDataFilesMgr_FileInf_593812
-  namespace vector_Gangstar_Handle_Characte_01c66e {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_Gangstar_Handle_Characte_01c66e
-  namespace vector_Gangstar_Handle_LevelObj_5873e9 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_Gangstar_Handle_LevelObj_5873e9
-  namespace vector_Gangstar_Handle_LevelObj_9ad6b1 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_Gangstar_Handle_LevelObj_9ad6b1
-  namespace vector_Gangstar_Handle_PhysicsB_42f344 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_Gangstar_Handle_PhysicsB_42f344
-  namespace vector_Gangstar_Handle_PhysicsB_f0434c {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_Gangstar_Handle_PhysicsB_f0434c
-  namespace vector_Gangstar_Handle_Player_f_a5db52 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_Gangstar_Handle_Player_f_a5db52
-  namespace vector_Gangstar_Handle_VFX_fals_20ea5b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_Gangstar_Handle_VFX_fals_20ea5b
-  namespace vector_Gangstar_Handleable_a745f6 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_Gangstar_Handleable_a745f6
-  namespace vector_GenericVehicleLightNodeI_7db622 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_GenericVehicleLightNodeI_7db622
-  namespace vector_GrapherTweakers_GrapherE_a16f8f {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_GrapherTweakers_GrapherE_a16f8f
-  namespace vector_HudElement_GameAllocator_696322 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_HudElement_GameAllocator_696322
-  namespace vector_IServerTimerListener_7f1ebd {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_IServerTimerListener_7f1ebd
-  namespace vector_Json_PathArgument_b5c2fb {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_Json_PathArgument_b5c2fb
-  namespace vector_Json_PathArgument_const_7c07f7 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_Json_PathArgument_const_7c07f7
-  namespace vector_LocationTweakers_Locatio_5ce4e6 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_LocationTweakers_Locatio_5ce4e6
-  namespace vector_Map_GameAllocator_Map_623570 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_Map_GameAllocator_Map_623570
-  namespace vector_MenuMgr_AlertDataForQueu_660d0b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_MenuMgr_AlertDataForQueu_660d0b
-  namespace vector_MissionTweakers_MissionE_75e668 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_MissionTweakers_MissionE_75e668
-  namespace vector_MountedWeaponScene_auxil_63d3a3 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_MountedWeaponScene_auxil_63d3a3
-  namespace vector_MyTp_GameAllocator_MyTp_60775a {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_MyTp_GameAllocator_MyTp_60775a
-  namespace vector_NavMeshPathFindingNode_d304ec {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_NavMeshPathFindingNode_d304ec
-  namespace vector_NotificationSlotEntry_b2221d {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_NotificationSlotEntry_b2221d
-  namespace vector_ObjectPool_Cannonball_Po_10ea14 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_ObjectPool_Cannonball_Po_10ea14
-  namespace vector_ObjectPool_TrajectoryPoi_893db8 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_ObjectPool_TrajectoryPoi_893db8
-  namespace vector_ParkedSpawnPoint_6c52e4 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_ParkedSpawnPoint_6c52e4
-  namespace vector_PathEdgeInfo_7670e7 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_PathEdgeInfo_7670e7
-  namespace vector_PathFindingNodeDist_NavM_fd49de {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_PathFindingNodeDist_NavM_fd49de
-  namespace vector_PathFindingNodeDist_Wayp_9bf00c {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_PathFindingNodeDist_Wayp_9bf00c
-  namespace vector_PathNodeInfo_e94706 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_PathNodeInfo_e94706
-  namespace vector_Path_Waypoint_a9a65f {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_Path_Waypoint_a9a65f
-  namespace vector_PhysicsBox_543af4 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_PhysicsBox_543af4
-  namespace vector_PhysicsCollisionInput_0c5c6a {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_PhysicsCollisionInput_0c5c6a
-  namespace vector_PhysicsExplosion_cda1d1 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_PhysicsExplosion_cda1d1
-  namespace vector_PhysicsSuspensionInfo_ba5655 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_PhysicsSuspensionInfo_ba5655
-  namespace vector_PhysicsTyremarkInfo_a19115 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_PhysicsTyremarkInfo_a19115
   namespace vector_PhysicsWorld_CollideOutp_39a418 {
     struct Self { uint8_t opaque[256]; };
   } // namespace vector_PhysicsWorld_CollideOutp_39a418
-  namespace vector_Pickupable_55f798 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_Pickupable_55f798
-  namespace vector_ProfileManager_SavedProf_56bd40 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_ProfileManager_SavedProf_56bd40
-  namespace vector_Projectile_c4ac1a {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_Projectile_c4ac1a
-  namespace vector_ProtectedInt_d46967 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_ProtectedInt_d46967
-  namespace vector_ProtectedUnsignedInt_Gam_3ceb25 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_ProtectedUnsignedInt_Gam_3ceb25
-  namespace vector_RadioStationController_R_8dd23a {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_RadioStationController_R_8dd23a
-  namespace vector_RequestStatus_a0e394 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_RequestStatus_a0e394
-  namespace vector_RewardInfo_a74e14 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_RewardInfo_a74e14
-  namespace vector_RewardItem_553c97 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_RewardItem_553c97
-  namespace vector_RoadBlockSpawnPoint_ea9e44 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_RoadBlockSpawnPoint_ea9e44
-  namespace vector_SBlockRange_SAllocator_S_2b79a0 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_SBlockRange_SAllocator_S_2b79a0
-  namespace vector_SIDedCollection_intrusiv_0a2c9b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_SIDedCollection_intrusiv_0a2c9b
-  namespace vector_SIDedCollection_intrusiv_3b59c9 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_SIDedCollection_intrusiv_3b59c9
-  namespace vector_SIDedCollection_intrusiv_535f3b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_SIDedCollection_intrusiv_535f3b
-  namespace vector_SIDedCollection_intrusiv_856a1b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_SIDedCollection_intrusiv_856a1b
-  namespace vector_SIDedCollection_intrusiv_9bf660 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_SIDedCollection_intrusiv_9bf660
-  namespace vector_SIDedCollection_intrusiv_bedd80 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_SIDedCollection_intrusiv_bedd80
-  namespace vector_SIDedCollection_intrusiv_ebda36 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_SIDedCollection_intrusiv_ebda36
-  namespace vector_SIDedCollection_video_SS_3b91c7 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_SIDedCollection_video_SS_3b91c7
-  namespace vector_SpawnManager_StructInfoP_155ced {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_SpawnManager_StructInfoP_155ced
-  namespace vector_SpawnZone_6d7558 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_SpawnZone_6d7558
-  namespace vector_StringManager_Sheet_Game_1ca119 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_StringManager_Sheet_Game_1ca119
-  namespace vector_StringManager_String_Gam_e0c0cc {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_StringManager_String_Gam_e0c0cc
-  namespace vector_SwfMinimapHud_MinimapIco_0d9267 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_SwfMinimapHud_MinimapIco_0d9267
-  namespace vector_TemplateManagerXMLLoader_97bdd7 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_TemplateManagerXMLLoader_97bdd7
-  namespace vector_TrackWeeklyReward_0a2013 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_TrackWeeklyReward_0a2013
-  namespace vector_TweakerRangeType_46e8a4 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_TweakerRangeType_46e8a4
-  namespace vector_TweakerValueBase_bbe892 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_TweakerValueBase_bbe892
-  namespace vector_Value_float_allocator_Va_94be13 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_Value_float_allocator_Va_94be13
-  namespace vector_Value_vector2d_float_all_c77bdf {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_Value_vector2d_float_all_c77bdf
-  namespace vector_Value_vector3d_float_all_67f0c6 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_Value_vector3d_float_all_67f0c6
-  namespace vector_Value_vector4d_float_all_052708 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_Value_vector4d_float_all_052708
-  namespace vector_VirtualButtonManager_5a7cee {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_VirtualButtonManager_5a7cee
-  namespace vector_VoxAmbienceZone_6d3e7e {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_VoxAmbienceZone_6d3e7e
-  namespace vector_WaypointPathFindingEdge_623657 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_WaypointPathFindingEdge_623657
-  namespace vector_WaypointPathFindingNeigh_d3f749 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_WaypointPathFindingNeigh_d3f749
-  namespace vector_WorldPart_311085 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_WorldPart_311085
-  namespace vector_WorldPart_SDistanceSegEx_c33264 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_WorldPart_SDistanceSegEx_c33264
-  namespace vector_aabbox3d_float_5181fb {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_aabbox3d_float_5181fb
-  namespace vector_aabbox3d_float_GameAlloc_fbdedc {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_aabbox3d_float_GameAlloc_fbdedc
-  namespace vector_asio_timer_queue_asio_fo_ee7ae8 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_asio_timer_queue_asio_fo_ee7ae8
-  namespace vector_basic_string_char_char_t_524841 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_basic_string_char_char_t_524841
-  namespace vector_basic_string_wchar_t_cha_acf405 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_basic_string_wchar_t_cha_acf405
-  namespace vector_bool_id_5cad55 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_bool_id_5cad55
-  namespace vector_char_SAllocator_char_mem_11ef6d {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_char_SAllocator_char_mem_11ef6d
-  namespace vector_char_vox_SAllocator_char_95e632 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_char_vox_SAllocator_char_95e632
-  namespace vector_collada_CAnimationStream_0b7b01 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_collada_CAnimationStream_0b7b01
-  namespace vector_collada_CAnimationTrackE_1acf22 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_collada_CAnimationTrackE_1acf22
-  namespace vector_collada_CColladaDatabase_d40bf5 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_collada_CColladaDatabase_d40bf5
-  namespace vector_collada_CForceSceneNode_aba004 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_collada_CForceSceneNode_aba004
-  namespace vector_collada_CMesh_SBuffer_SA_fbf61e {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_collada_CMesh_SBuffer_SA_fbf61e
-  namespace vector_collada_SChannel_SAlloca_303bdf {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_collada_SChannel_SAlloca_303bdf
-  namespace vector_collada_SChannel_const_S_730378 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_collada_SChannel_const_S_730378
-  namespace vector_collada_animation_track_b04b0a {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_collada_animation_track_b04b0a
-  namespace vector_collada_modularSkinnedMe_0dc87e {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_collada_modularSkinnedMe_0dc87e
-  namespace vector_collada_ps_SParticle_SAl_9048bd {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_collada_ps_SParticle_SAl_9048bd
-  namespace vector_float_SAllocator_float_m_63bc30 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_float_SAllocator_float_m_63bc30
-  namespace vector_float_id_a28673 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_float_id_a28673
-  namespace vector_gaia_CrmImpressionLimit_bdda80 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_gaia_CrmImpressionLimit_bdda80
   namespace vector_gaia_DataCenterConfig_0a0a5c {
     struct Self { uint8_t opaque[256]; };
   } // namespace vector_gaia_DataCenterConfig_0a0a5c
-  namespace vector_gaia_GaiaRequestCallback_6a5543 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_gaia_GaiaRequestCallback_6a5543
-  namespace vector_gaia_GaiaSimpleEventDisp_96cc60 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_gaia_GaiaSimpleEventDisp_96cc60
-  namespace vector_gameswf_FaceProvider_Fac_a1321a {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_gameswf_FaceProvider_Fac_a1321a
-  namespace vector_gameswf_HostInterface_Ty_624cee {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_gameswf_HostInterface_Ty_624cee
-  namespace vector_gameswf_TextShaper_Shape_2b189a {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_gameswf_TextShaper_Shape_2b189a
-  namespace vector_glf_debugger_Tweakable_G_9c68d6 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_glf_debugger_Tweakable_G_9c68d6
-  namespace vector_glwebtools_HandleManager_dc99ad {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_glwebtools_HandleManager_dc99ad
-  namespace vector_glwebtools_Json_PathArgu_3ae128 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_glwebtools_Json_PathArgu_3ae128
-  namespace vector_glwebtools_Json_PathArgu_691eb1 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_glwebtools_Json_PathArgu_691eb1
-  namespace vector_glwebtools_NetInterfaceI_0efdbd {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_glwebtools_NetInterfaceI_0efdbd
-  namespace vector_glwebtools_ServerSideEve_670e48 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_glwebtools_ServerSideEve_670e48
-  namespace vector_glwebtools_Thread_27f4e7 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_glwebtools_Thread_27f4e7
-  namespace vector_grapher_ActorInputEvent_bd5a31 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_grapher_ActorInputEvent_bd5a31
-  namespace vector_grapher_ActorProperty_gr_41e2c5 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_grapher_ActorProperty_gr_41e2c5
-  namespace vector_iap_BillingMethod_glwebt_16743f {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_iap_BillingMethod_glwebt_16743f
-  namespace vector_iap_PromotionLegacy_glwe_1e255d {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_iap_PromotionLegacy_glwe_1e255d
   namespace vector_iap_Rule_Action_glwebtoo_4daa0c {
     struct Self { uint8_t opaque[256]; };
   } // namespace vector_iap_Rule_Action_glwebtoo_4daa0c
-  namespace vector_int_GameAllocator_int_96185c {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_int_GameAllocator_int_96185c
-  namespace vector_int_SAllocator_int_memor_e19a78 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_int_SAllocator_int_memor_e19a78
-  namespace vector_int_id_9b8903 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_int_id_9b8903
-  namespace vector_interleaved_data_allocat_08bdfa {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_interleaved_data_allocat_08bdfa
-  namespace vector_intrusive_ptr_collada_IM_cb901e {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_intrusive_ptr_collada_IM_cb901e
-  namespace vector_intrusive_ptr_io_IAttrib_6a170e {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_intrusive_ptr_io_IAttrib_6a170e
-  namespace vector_intrusive_ptr_scene_CIKS_b65df1 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_intrusive_ptr_scene_CIKS_b65df1
-  namespace vector_intrusive_ptr_scene_ICul_fd0e1c {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_intrusive_ptr_scene_ICul_fd0e1c
-  namespace vector_intrusive_ptr_scene_ILOD_d13314 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_intrusive_ptr_scene_ILOD_d13314
-  namespace vector_intrusive_ptr_scene_ISce_325396 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_intrusive_ptr_scene_ISce_325396
-  namespace vector_intrusive_ptr_scene_ISha_917143 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_intrusive_ptr_scene_ISha_917143
-  namespace vector_intrusive_ptr_scene_ITri_90e229 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_intrusive_ptr_scene_ITri_90e229
-  namespace vector_intrusive_ptr_video_IIma_af5399 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_intrusive_ptr_video_IIma_af5399
-  namespace vector_intrusive_ptr_video_IIma_b08b9a {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_intrusive_ptr_video_IIma_b08b9a
-  namespace vector_io_SZIPCDFileHeader_SAll_6e772f {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_io_SZIPCDFileHeader_SAll_6e772f
-  namespace vector_io_format_item_char_char_82509b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_io_format_item_char_char_82509b
-  namespace vector_line2d_float_SAllocator_651e38 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_line2d_float_SAllocator_651e38
-  namespace vector_menu_menuEventMgr_MenuEv_a860f9 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_menu_menuEventMgr_MenuEv_a860f9
-  namespace vector_oi_BillingMethod_glwebto_98e51d {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_oi_BillingMethod_glwebto_98e51d
-  namespace vector_online_socialNetwork_Bas_5bdddf {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_online_socialNetwork_Bas_5bdddf
-  namespace vector_online_socialNetwork_Mem_11cb08 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_online_socialNetwork_Mem_11cb08
-  namespace vector_online_socialNetwork_Osi_82fe1b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_online_socialNetwork_Osi_82fe1b
-  namespace vector_online_socialNetwork_SNL_2d4f45 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_online_socialNetwork_SNL_2d4f45
-  namespace vector_online_tracking_BITracke_543f9d {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_online_tracking_BITracke_543f9d
-  namespace vector_pair_Gangstar_Handle_Lev_496130 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_pair_Gangstar_Handle_Lev_496130
-  namespace vector_pair_float_float_98e243 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_pair_float_float_98e243
-  namespace vector_pair_float_int_ae5ba2 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_pair_float_int_ae5ba2
-  namespace vector_pair_int_string_ac3c7a {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_pair_int_string_ac3c7a
-  namespace vector_pair_streaming_SCommand_e100f3 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_pair_streaming_SCommand_e100f3
-  namespace vector_pair_string_Json_Value_1fc4e4 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_pair_string_Json_Value_1fc4e4
   namespace vector_pair_string_glwebtools_J_91bc19 {
     struct Self { uint8_t opaque[256]; };
   } // namespace vector_pair_string_glwebtools_J_91bc19
-  namespace vector_pair_string_int_aa440a {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_pair_string_int_aa440a
-  namespace vector_pair_unsigned_int_aabbox_cc69f3 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_pair_unsigned_int_aabbox_cc69f3
-  namespace vector_pair_unsigned_int_glwebt_200b3f {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_pair_unsigned_int_glwebt_200b3f
-  namespace vector_pvs_builder_STriangleDat_0fe92f {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_pvs_builder_STriangleDat_0fe92f
-  namespace vector_quaternion_3bf682 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_quaternion_3bf682
-  namespace vector_quickhull3d_detail_SEdge_9a10d2 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_quickhull3d_detail_SEdge_9a10d2
-  namespace vector_quickhull3d_detail_SEdge_a9257c {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_quickhull3d_detail_SEdge_a9257c
-  namespace vector_scene_CDoubleBufferedLOD_9650f6 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_scene_CDoubleBufferedLOD_9650f6
-  namespace vector_scene_CMeshConnectivity_67fdc9 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_scene_CMeshConnectivity_67fdc9
-  namespace vector_scene_CRegularGridStream_58f75e {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_scene_CRegularGridStream_58f75e
-  namespace vector_scene_CTerrainTriangleSe_1cf220 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_scene_CTerrainTriangleSe_1cf220
-  namespace vector_scene_GroupFormat_SNode_9d0ea4 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_scene_GroupFormat_SNode_9d0ea4
-  namespace vector_scene_Range_151709 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_scene_Range_151709
-  namespace vector_scene_SBatchMeshSegmentI_c96704 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_scene_SBatchMeshSegmentI_c96704
-  namespace vector_scene_SIKJoint_SAllocato_337c64 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_scene_SIKJoint_SAllocato_337c64
-  namespace vector_scene_SJoint_SAllocator_c74bde {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_scene_SJoint_SAllocator_c74bde
-  namespace vector_scene_SLodSegmentInfo_SA_30d57a {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_scene_SLodSegmentInfo_SA_30d57a
-  namespace vector_scene_SOffsetSize_SAlloc_da32d5 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_scene_SOffsetSize_SAlloc_da32d5
-  namespace vector_scene_SSegmentConstructI_c94b2e {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_scene_SSegmentConstructI_c94b2e
-  namespace vector_scene_regular_grid_strea_0c4b6d {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_scene_regular_grid_strea_0c4b6d
-  namespace vector_shared_ptr_SwfManager_Me_f22c20 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_shared_ptr_SwfManager_Me_f22c20
-  namespace vector_shared_ptr_asio_posix_mu_5adb4f {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_shared_ptr_asio_posix_mu_5adb4f
   namespace vector_sociallib_SNSAchievement_e77c94 {
     struct Self { uint8_t opaque[256]; };
   } // namespace vector_sociallib_SNSAchievement_e77c94
@@ -2854,117 +1313,9 @@ namespace g4_std {
   namespace vector_sociallib_SNSLikeData_4d2cfa {
     struct Self { uint8_t opaque[256]; };
   } // namespace vector_sociallib_SNSLikeData_4d2cfa
-  namespace vector_streaming_CModifierEmitt_65ba1f {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_streaming_CModifierEmitt_65ba1f
-  namespace vector_streaming_SPriorityFrame_403bba {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_streaming_SPriorityFrame_403bba
-  namespace vector_string_86c307 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_string_86c307
-  namespace vector_string_GameAllocator_str_742bc0 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_string_GameAllocator_str_742bc0
-  namespace vector_string_glwebtools_SAlloc_a09d9d {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_string_glwebtools_SAlloc_a09d9d
-  namespace vector_triangle3d_float_SAlloca_343806 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_triangle3d_float_SAlloca_343806
-  namespace vector_tuples_tuple_unsigned_in_c0b44a {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_tuples_tuple_unsigned_in_c0b44a
-  namespace vector_unsigned_char_SAllocator_a27ac8 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_unsigned_char_SAllocator_a27ac8
-  namespace vector_unsigned_char_vox_SAlloc_aac539 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_unsigned_char_vox_SAlloc_aac539
-  namespace vector_unsigned_int_58c56d {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_unsigned_int_58c56d
-  namespace vector_unsigned_int_SAllocator_8578e9 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_unsigned_int_SAllocator_8578e9
-  namespace vector_unsigned_long_98b733 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_unsigned_long_98b733
-  namespace vector_unsigned_long_SAllocator_3a32df {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_unsigned_long_SAllocator_3a32df
-  namespace vector_unsigned_short_4424c7 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_unsigned_short_4424c7
-  namespace vector_unsigned_short_GameAlloc_4e881c {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_unsigned_short_GameAlloc_4e881c
-  namespace vector_unsigned_short_SAllocato_e4c7ed {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_unsigned_short_SAllocato_e4c7ed
-  namespace vector_util_SDimensionArrayId_80788b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_util_SDimensionArrayId_80788b
-  namespace vector_util_STriangleAdapter_947aa8 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_util_STriangleAdapter_947aa8
-  namespace vector_vector3d_float_GameAlloc_035aac {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_vector3d_float_GameAlloc_035aac
-  namespace vector_vector3d_float_SAllocato_a26dcf {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_vector3d_float_SAllocato_a26dcf
-  namespace vector_vector3d_float_e112fa {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_vector3d_float_e112fa
-  namespace vector_vector_VirtualButtonMana_50d193 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_vector_VirtualButtonMana_50d193
-  namespace vector_vector_collada_SAnimatio_0f397e {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_vector_collada_SAnimatio_0f397e
-  namespace vector_vector_int_9147db {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_vector_int_9147db
-  namespace vector_vector_int_GameAllocator_9a14cd {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_vector_int_GameAllocator_9a14cd
-  namespace vector_vector_vector_int_9d1c6c {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_vector_vector_int_9d1c6c
-  namespace vector_vector_vector_vector_int_40961b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_vector_vector_vector_int_40961b
-  namespace vector_video_E_PIXEL_FORMAT_a27594 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_video_E_PIXEL_FORMAT_a27594
-  namespace vector_video_SColor_GameAllocat_3d4f1d {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_video_SColor_GameAllocat_3d4f1d
-  namespace vector_void_SAllocator_void_mem_63b24e {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_void_SAllocator_void_mem_63b24e
-  namespace vector_void_bool_SAllocator_voi_ecf520 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_void_bool_SAllocator_voi_ecf520
-  namespace vector_void_collada_CAnimationT_002bc2 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_void_collada_CAnimationT_002bc2
-  namespace vector_vox_Group_vox_SAllocator_af16e1 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_vox_Group_vox_SAllocator_af16e1
   namespace vector_vox_SoundXMLDef_vox_SAll_d9abd2 {
     struct Self { uint8_t opaque[256]; };
   } // namespace vector_vox_SoundXMLDef_vox_SAll_d9abd2
-  namespace vector_vox_vs_VSAudioSegment_vo_f7c674 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_vox_vs_VSAudioSegment_vo_f7c674
-  namespace vector_vox_vs_VSEnvelopePoint_v_d724a6 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_vox_vs_VSEnvelopePoint_v_d724a6
-  namespace vector_wchar_t_id_624b87 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace vector_wchar_t_id_624b87
 } // namespace g4_std
 namespace gaia {
   struct Self { uint8_t opaque[256]; };
@@ -2998,12 +1349,6 @@ namespace gaia {
   namespace GaiaRequestCallback {
     struct Self { uint8_t opaque[256]; };
   } // namespace GaiaRequestCallback
-  namespace GaiaSimpleEventDispatcher_gaia_ActionData_4c88a2 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace GaiaSimpleEventDispatcher_gaia_ActionData_4c88a2
-  namespace GaiaSimpleEventDispatcher_string_4c037c {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace GaiaSimpleEventDispatcher_string_4c037c
   namespace Gaia_Eve {
     struct Self { uint8_t opaque[256]; };
   } // namespace Gaia_Eve
@@ -3061,12 +1406,6 @@ namespace glf {
   namespace ArchiveManager {
     struct Self { uint8_t opaque[256]; };
   } // namespace ArchiveManager
-  namespace ByteArrayReader_allocator_char_625934 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ByteArrayReader_allocator_char_625934
-  namespace ByteArrayWriter_vector_unsigned_char_aa9b8e {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ByteArrayWriter_vector_unsigned_char_aa9b8e
   namespace Condition {
     struct Self { uint8_t opaque[256]; };
   } // namespace Condition
@@ -3082,9 +1421,6 @@ namespace glf {
   namespace DebugDisplay {
     struct Self { uint8_t opaque[256]; };
   } // namespace DebugDisplay
-  namespace DebuggerMutex {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace DebuggerMutex
   namespace FileLogger {
     struct Self { uint8_t opaque[256]; };
   } // namespace FileLogger
@@ -3121,63 +1457,30 @@ namespace glf {
   namespace TaskGroupScope {
     struct Self { uint8_t opaque[256]; };
   } // namespace TaskGroupScope
-  namespace TaskHandler_SCENE_NODE_TASK_1597f6 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace TaskHandler_SCENE_NODE_TASK_1597f6
   namespace TaskManager {
     struct Self { uint8_t opaque[256]; };
   } // namespace TaskManager
   namespace ThreadMgr {
     struct Self { uint8_t opaque[256]; };
   } // namespace ThreadMgr
-  namespace ThreadT_16384u_784516 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace ThreadT_16384u_784516
   namespace TimeTracker {
     struct Self { uint8_t opaque[256]; };
   } // namespace TimeTracker
   namespace TlsNode {
     struct Self { uint8_t opaque[256]; };
   } // namespace TlsNode
-  namespace Tls_glf_FrameHeap_ea778d {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Tls_glf_FrameHeap_ea778d
   namespace Tls_glf_task_detail_Group_3973d0 {
     struct Self { uint8_t opaque[256]; };
   } // namespace Tls_glf_task_detail_Group_3973d0
-  namespace Tls_thread_this_thread_STls_683781 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Tls_thread_this_thread_STls_683781
   namespace TouchPad {
     struct Self { uint8_t opaque[256]; };
     namespace Touch {
       struct Self { uint8_t opaque[256]; };
     } // namespace Touch
   } // namespace TouchPad
-  namespace Type_glf_Error_7e835b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Type_glf_Error_7e835b
   namespace Type_list_glf_fs2_MountPoint_6be4e3 {
     struct Self { uint8_t opaque[256]; };
   } // namespace Type_list_glf_fs2_MountPoint_6be4e3
-  namespace Type_string_1c9653 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Type_string_1c9653
-  namespace TypegFrameHeap_glf_FrameHeap_04d213 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace TypegFrameHeap_glf_FrameHeap_04d213
-  namespace basic_filebuf_char_char_traits_char_ad9e6b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace basic_filebuf_char_char_traits_char_ad9e6b
-  namespace basic_fstream_char_char_traits_char_c0ee4b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace basic_fstream_char_char_traits_char_c0ee4b
-  namespace basic_ifstream_char_char_traits_char_dc15f6 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace basic_ifstream_char_char_traits_char_dc15f6
-  namespace basic_ofstream_char_char_traits_char_145cdd {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace basic_ofstream_char_char_traits_char_145cdd
   namespace core {
     struct Self { uint8_t opaque[256]; };
     namespace FromVoxLinAlloc {
@@ -3201,9 +1504,6 @@ namespace glf {
   } // namespace fs
   namespace fs2 {
     struct Self { uint8_t opaque[256]; };
-    namespace BaseStatus {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace BaseStatus
     namespace FileEntry {
       struct Self { uint8_t opaque[256]; };
     } // namespace FileEntry
@@ -3255,18 +1555,6 @@ namespace glf {
     namespace Group {
       struct Self { uint8_t opaque[256]; };
     } // namespace Group
-    namespace TRunnable_gameswf_TextureTask_acd580 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace TRunnable_gameswf_TextureTask_acd580
-    namespace TRunnable_scene_SAddChildTask_519fb4 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace TRunnable_scene_SAddChildTask_519fb4
-    namespace TRunnable_scene_SRemoveNodeTask_d48344 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace TRunnable_scene_SRemoveNodeTask_d48344
-    namespace TRunnable_video_SGenerateMipmaps_155e15 {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace TRunnable_video_SGenerateMipmaps_155e15
   } // namespace task_detail
   namespace thread {
     struct Self { uint8_t opaque[256]; };
@@ -3310,9 +1598,6 @@ namespace glotv3 {
 } // namespace glotv3
 namespace glwebtools {
   struct Self { uint8_t opaque[256]; };
-  namespace Atomic_int_id_7c2220 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Atomic_int_id_7c2220
   namespace AttributeFormatter {
     struct Self { uint8_t opaque[256]; };
   } // namespace AttributeFormatter
@@ -3345,9 +1630,6 @@ namespace glwebtools {
   } // namespace JSONObject
   namespace JSONValue {
     struct Self { uint8_t opaque[256]; };
-    namespace op_std {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace op_std
   } // namespace JSONValue
   namespace Job {
     struct Self { uint8_t opaque[256]; };
@@ -3439,21 +1721,6 @@ namespace glwebtools {
 } // namespace glwebtools
 namespace grapher {
   struct Self { uint8_t opaque[256]; };
-  namespace HolderT_bool_id_87484c {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace HolderT_bool_id_87484c
-  namespace HolderT_double_id_90764b {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace HolderT_double_id_90764b
-  namespace HolderT_float_id_458ea9 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace HolderT_float_id_458ea9
-  namespace HolderT_int_id_fe4c74 {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace HolderT_int_id_fe4c74
-  namespace HolderT_string_e830be {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace HolderT_string_e830be
 } // namespace grapher
 namespace iap {
   struct Self { uint8_t opaque[256]; };
@@ -3509,12 +1776,6 @@ namespace iap {
 namespace identifiers {
   struct Self { uint8_t opaque[256]; };
 } // namespace identifiers
-namespace jcore {
-  struct Self { uint8_t opaque[256]; };
-  namespace parsing {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace parsing
-} // namespace jcore
 namespace marisa {
   struct Self { uint8_t opaque[256]; };
   namespace Agent {
@@ -3557,30 +1818,9 @@ namespace marisa {
       namespace FlatVector {
         struct Self { uint8_t opaque[256]; };
       } // namespace FlatVector
-      namespace Vector_char_id_f65496 {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace Vector_char_id_f65496
-      namespace Vector_marisa_grimoire_trie_Cac_ab5998 {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace Vector_marisa_grimoire_trie_Cac_ab5998
-      namespace Vector_marisa_grimoire_trie_Ent_c8a24f {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace Vector_marisa_grimoire_trie_Ent_c8a24f
-      namespace Vector_marisa_grimoire_trie_Key_293edb {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace Vector_marisa_grimoire_trie_Key_293edb
-      namespace Vector_marisa_grimoire_trie_Rev_bd9dc3 {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace Vector_marisa_grimoire_trie_Rev_bd9dc3
-      namespace Vector_marisa_grimoire_vector_R_6a15d1 {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace Vector_marisa_grimoire_vector_R_6a15d1
       namespace Vector_unsigned_char_7d5f7f {
         struct Self { uint8_t opaque[256]; };
       } // namespace Vector_unsigned_char_7d5f7f
-      namespace Vector_unsigned_int_af498f {
-        struct Self { uint8_t opaque[256]; };
-      } // namespace Vector_unsigned_int_af498f
     } // namespace vector
   } // namespace grimoire
   namespace scoped_ptr_marisa_grimoire_trie_Lou_72dfd4 {
@@ -3595,9 +1835,6 @@ namespace oi {
 } // namespace oi
 namespace pugi {
   struct Self { uint8_t opaque[256]; };
-  namespace xml_attribute {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace xml_attribute
   namespace xml_node {
     struct Self { uint8_t opaque[256]; };
   } // namespace xml_node
@@ -3732,9 +1969,6 @@ namespace vox {
   } // namespace VoxFilter
   namespace VoxGroupsSnapshot {
     struct Self { uint8_t opaque[256]; };
-    namespace GroupInfo {
-      struct Self { uint8_t opaque[256]; };
-    } // namespace GroupInfo
   } // namespace VoxGroupsSnapshot
   namespace VoxGroupsSnapshotsManager {
     struct Self { uint8_t opaque[256]; };
@@ -3808,10 +2042,7 @@ struct Ability;
 struct AbilityDefinition;
 struct AbsoluteScaleConfig;
 struct Alias;
-struct AmbienceElementParams;
 struct AmbienceFileParams;
-struct AmbienceInfos;
-struct AmbienceParams;
 struct AnimationLength;
 struct App;
 struct ArionChannel;
@@ -3820,11 +2051,7 @@ struct ArionRequestFactory;
 struct ArionResponseFactory;
 struct ArionUser;
 struct Array;
-struct ArrayMemberSize;
-struct AssetFetcherWithEtag;
 struct AsyncHTTPClient;
-struct AudioSegments;
-struct BanState;
 struct BaseJSONServiceResponse;
 struct Behavior;
 struct Block;
@@ -4022,7 +2249,6 @@ struct Cheat;
 struct ClassAlloc;
 struct ClientResponse;
 struct CloudSave;
-struct ClusterData;
 struct Codec;
 struct ConcaveEdgeJob;
 struct Console;
@@ -4096,7 +2322,6 @@ struct FT_Vector_;
 struct Field;
 struct File;
 struct FileReader;
-struct ForwardSlipImpulse;
 struct FrameInfo;
 struct FriendTimeEvent;
 struct Fs;
@@ -4106,13 +2331,11 @@ struct GaiaRequestCallback;
 struct Glyph { uint8_t opaque[256]; };
 struct GridInput;
 struct Group;
-struct GroupInfos;
 struct HTTPClient;
 struct HTTPHeaderOptions;
 struct HTTPParameter;
 struct HTTPRequest;
 struct HTTPResponse;
-struct HTriangle;
 struct Handlable;
 struct HandleManagerNode;
 struct Handleable;
@@ -4136,7 +2359,6 @@ struct IDevice;
 struct IEdgeCollapse;
 struct IEmissionDomain;
 struct IEndOfBatchCallback;
-struct IEventReceiver;
 struct IEventsManager;
 struct IForce;
 struct IFrameSwappable;
@@ -4149,7 +2371,6 @@ struct IObject;
 struct IParametricController;
 struct IParticleContext;
 struct IParticleSystemBaker;
-struct IProgress;
 struct IReadFile;
 struct IRenderBuffer;
 struct IRenderable;
@@ -4188,14 +2409,12 @@ struct LevelObject;
 struct Line;
 struct ListenArionRequest;
 struct Location;
-struct LogStatInfo;
 struct LoggerVector;
 struct Map;
 struct Mass;
 struct MatPoly;
 struct Matrix;
 struct Member;
-struct MembershipRequest;
 struct MenuModel;
 struct MessageArionResponse;
 struct MinibusDataGeneratorInterface;
@@ -4204,15 +2423,10 @@ struct MovieHeight;
 struct MovieWidth;
 struct MpcSegmentDecoder;
 struct Mutex;
-struct MyLodRanges;
 struct nan_arg;
-struct NativeChunks;
 struct NativePlaylistsManager;
 struct NavMeshPathFindingNode;
-struct NbSHCoefs;
 struct ObjectSize;
-struct OsirisGroup;
-struct OsirisUser;
 struct ParkedSpawnPoint;
 struct PermanentString;
 struct PhysicsBox;
@@ -4221,15 +2435,11 @@ struct PhysicsCollisionInput;
 struct PhysicsExplosion;
 struct PhysicsExplosionListener;
 struct PhysicsStateManager;
-struct PhysicsStreamerListener;
 struct Pickupable;
 struct Plane;
 struct Player;
-struct PlaylistElementInfos;
-struct PlaylistInfos;
 struct PolyMtlPair;
 struct PrintParams;
-struct ProfileAvatar;
 struct Projectile;
 struct Property;
 struct Range;
@@ -4251,10 +2461,8 @@ struct SAnimateAndUpdateAbsolutePositionTraversal;
 struct SAnimation;
 struct SAnimationAccessor;
 struct SAnimationClipID;
-struct SAnimationPackage;
 struct SAttachment;
 struct SAttributeReadWriteOptions;
-struct SCallback;
 struct SCamera;
 struct SCategory;
 struct SClipWeight;
@@ -4303,7 +2511,6 @@ struct SInstanceMaterial;
 struct SInstanceModularSkin;
 struct SInstanceStreamingCommand;
 struct SItem;
-struct SKdDistance;
 struct SKey {
   uint8_t opaque[256]; typedef SKey Self;
   static void Destroy(Self *self);
@@ -4369,7 +2576,6 @@ struct ServiceFactoryBase;
 struct ServiceRequest;
 struct Set;
 struct ShapesSubpart;
-struct SideSlipImpulse;
 struct SimpleSocket;
 struct SimplifyConfig;
 struct SingletonMutexedProcessor;
@@ -4381,7 +2587,6 @@ struct SpinLock;
 struct Spline;
 struct SrcPoly;
 struct States;
-struct StockItemInfo;
 struct StoreItemLegacy;
 struct Stream;
 struct StreamCursorInterface;
@@ -4406,15 +2611,11 @@ struct Thread;
 struct ThreadManagerRequest;
 struct Time;
 struct Times;
-struct TouchedTargetInfo;
 struct TrackingManager;
-struct TransitionRules;
 struct Triangle;
 struct TriangleShape;
-struct TupleSize;
 struct TweakerRangeType;
 struct TweakerValueBase;
-struct Tweaker_Primitive;
 struct Type;
 struct UShort;
 struct UrlConnectionCore;
@@ -4427,33 +2628,25 @@ struct Vox3DEmitterParameters;
 struct Vox3DGeneralParameters;
 struct VoxAmbienceZone;
 struct VoxEngineInternal;
-struct VoxFolderArchiveValue;
 struct VoxSoundPackXMLInternalData;
 struct VoxpackInfo;
 struct WalkInfo { uint8_t opaque[256]; };
 struct WaypointPathFindingEdge;
-struct WaypointPathFindingNeighbor;
-struct WeightedLine;
-struct WeightedNeighbour;
 struct WeightedRange;
 struct WorldPart;
 struct Writer;
-struct XMLFileData;
 struct Y;
 struct _LateBindings;
 struct _OWORD;
 struct _RequestRec { uint32_t widget; uint8_t opaque[252]; };
-struct _SHA256_CTX;
 struct __FILE;
 struct __forced_unwind;
 struct __foreign_exception;
 struct __jmp_buf_tag;
 struct __kind;
 struct __nusers;
-struct __sFILE;
 struct addrinfo;
 struct asio;
-struct auxiliaryTurret;
 struct bucket;
 struct button_character_definition;
 struct button_character_instance;
@@ -4507,7 +2700,6 @@ struct engine;
 struct epoll_event;
 struct epoll_reactor;
 struct error_code;
-struct ett;
 struct extAllocator {
   uint8_t opaque[64];
   template <typename... A> static inline uintptr_t getInstance(A... a) { return g4_recovered_call<uintptr_t, 0>(&g4r_156cb80, a...); }
@@ -4515,12 +2707,6 @@ struct extAllocator {
   template <typename... A> static inline void Construct(A...) {}
   template <typename... A> static inline void Destroy(A...) {}
 };
-struct extStringPtr {
-  uint8_t opaque[64];
-  template <typename... A> static inline void Construct(A...) {}
-  template <typename... A> static inline void Destroy(A... a) { g4_recovered_call<void, 1>(&g4r_156dc00, a...); }
-};
-struct f_ffree;
 struct flags;
 struct foArionResponse;
 struct func_base;
@@ -4529,7 +2715,6 @@ struct hostent;
 struct i;
 struct i5;
 struct ii;
-struct invBitScalesBuffer;
 struct invalid;
 struct io;
 struct io_service;
@@ -4538,8 +2723,6 @@ struct j;
 struct k;
 struct ket;
 struct kr00_4;
-struct kr08_4;
-struct kr30_4;
 struct loc_989680;
 struct lock_error;
 struct log;
@@ -4562,8 +2745,6 @@ struct posix_mutex;
 struct ptr_bucket;
 struct quaternion;
 struct qword_21197C0;
-struct rax;
-struct reactor_op;
 struct region;
 struct restore_interruption;
 struct result;
@@ -4572,7 +2753,6 @@ struct s;
 struct s2a;
 struct s_driverCallbackPeriod;
 struct s_driverSampleRate;
-struct samples_float_interleaved;
 struct service;
 struct service_registry;
 struct sha1;
@@ -4584,14 +2764,12 @@ struct size;
 struct socket_ops;
 struct src;
 struct srcb;
-struct stb_vorbis_alloc;
 struct string;
 struct struct_type;
 struct system_error;
 struct tStreamBase;
 struct task_detail;
 struct task_io_service { uint8_t opaque[256]; };
-struct task_io_service_operation;
 struct this_thread;
 struct thisa;
 struct thread;
@@ -4631,15 +2809,9 @@ struct unk_20E204C;
 struct verify_callback_base;
 struct video;
 struct x;
-struct x509_store_ctx_st;
 struct xa;
 struct xb;
 struct xc;
-struct xmm0_4;
-struct xmm1_4;
-struct xmm2_4;
-struct xmm4_4;
-struct xmm6_4;
 struct xo;
 struct y;
 
@@ -4674,7 +2846,6 @@ namespace AndroidOS {
   extern uintptr_t mSUtils_GetPrefs;
   extern uintptr_t mSUtils_GetSaveFolder;
   extern uintptr_t mSavePath[64];
-  extern uintptr_t mUserAgent;
   std::string GetExternalStorageDirectory();
   std::string GetFilesDir();
   void OpenURL(const char* url);
@@ -4756,7 +2927,6 @@ namespace Device {
   uint64_t GetFreeDiskSpace();
 } // namespace Device
 namespace DeviceUtils {
-  extern uintptr_t EMapKeys;
   extern uintptr_t mAndroidId;
   extern uintptr_t mBuildDevice;
   extern uintptr_t mBuildProduct;
@@ -4821,7 +2991,6 @@ namespace GL2JNILib {
   void keyEvent(int, int);
 } // namespace GL2JNILib
 namespace GLFUtils {
-  extern uintptr_t Crc32;
   struct FileListEntry;
   int ToLowerCase(int *a1, int a2, int a3);
   void ListDir(GLFUtils::Self *self, std::vector<GLFUtils::FileListEntry> *name, const char *a3, bool a4);
@@ -4835,7 +3004,6 @@ namespace Game {
   } // namespace Grapher
 } // namespace Game
 namespace GameUtils {
-  extern uintptr_t EMapKeys;
   extern uintptr_t GLUid[64];
   extern uintptr_t mClassGLGame;
   extern uintptr_t mGenerateGLUID;
@@ -5077,7 +3245,6 @@ namespace Json {
   Json::Self * valueToString(Json::Self *self, double a2, unsigned int a3);
 } // namespace Json
 namespace LoginManager {
-  extern uintptr_t SessionCredentials;
   extern uintptr_t s_instance;
   int SetAppId(LoginManager::Self *self, char *a2);
   void Construct(LoginManager::Self *self);
@@ -5126,7 +3293,6 @@ namespace OT {
     int sanitize(OT::ArrayOf<OT::Record<OT::LangSys>, OT::IntType<unsigned short, 2u>> *self, OT::hb_sanitize_context_t::Self *a2, char *a3);
   } // namespace ArrayOf_OT_Record_OT_LangSys_OT_cc6a51
   namespace ChainContext {
-    extern uintptr_t dispatch;
     int sanitize(OT::ChainContext::Self *self, OT::hb_sanitize_context_t::Self *a2);
     int dispatch_OT_hb_collect_glyphs_con_a8586d(OT::ChainContextFormat3::Self *a1, hb_set_t **a2);
   } // namespace ChainContext
@@ -5148,7 +3314,6 @@ namespace OT {
     int get_class(OT::ClassDef::Self *self, unsigned int a2);
   } // namespace ClassDef
   namespace Context {
-    extern uintptr_t dispatch;
     int sanitize(OT::Context::Self *self, OT::hb_sanitize_context_t::Self *a2);
     int dispatch_OT_hb_closure_context_t_768ba0(uint8_t *a1, int a2);
     int dispatch_OT_hb_collect_glyphs_con_a8586d(uint8_t *a1, int a2);
@@ -5271,12 +3436,10 @@ namespace OT {
     int apply(OT::PairPosFormat2::Self *self, OT::hb_apply_context_t::Self *a2);
   } // namespace PairPosFormat2
   namespace PosLookup {
-    extern uintptr_t dispatch;
     char dispatch_OT_hb_apply_context_t_d0f2c3(uint8_t *a1, OT::hb_apply_context_t::Self *a2);
     int apply_recurse_func(OT::PosLookup::Self *self, OT::hb_apply_context_t::Self *a2);
   } // namespace PosLookup
   namespace PosLookupSubTable {
-    extern uintptr_t dispatch;
     int sanitize(OT::PosLookupSubTable::Self *self, OT::hb_sanitize_context_t::Self *a2, unsigned int a3);
     char dispatch_OT_hb_apply_context_t_d0f2c3(OT::PairPosFormat2::Self *a1, OT::hb_apply_context_t::Self *a2, int a3);
   } // namespace PosLookupSubTable
@@ -5311,7 +3474,6 @@ namespace OT {
     int sanitize(OT::SinglePos::Self *self, OT::hb_sanitize_context_t::Self *a2);
   } // namespace SinglePos
   namespace SingleSubst {
-    extern uintptr_t dispatch;
     int serialize(uint8_t *a1, int a2, int a3, int a4, unsigned int a5);
     int dispatch_OT_hb_closure_context_t_768ba0(uint8_t *a1, int a2);
     int dispatch_OT_hb_collect_glyphs_con_a8586d(uint8_t *a1, int a2);
@@ -5322,8 +3484,6 @@ namespace OT {
   namespace SubstLookup {
     template <typename T> uint8_t *add_coverage(OT::SubstLookup::Self *self, T *a2);
     template <typename... T, typename... A> inline int add_coverage(A...) { return 0; }
-    extern uintptr_t dispatch;
-    extern uintptr_t dispatch_recurse_func;
     char * get_subtable(OT::SubstLookup::Self *self, unsigned int a2);
     int dispatch_OT_hb_apply_context_t_d0f2c3(uint8_t *a1, OT::hb_apply_context_t::Self *a2);
     int apply_recurse_func(OT::SubstLookup::Self *self, OT::hb_apply_context_t::Self *a2);
@@ -5333,7 +3493,6 @@ namespace OT {
     int dispatch_recurse_func_OT_hb_collect_glyphs_con_2fce9e(hb_set_t **a1, unsigned int a2);
   } // namespace SubstLookup
   namespace SubstLookupSubTable {
-    extern uintptr_t dispatch;
     int sanitize(OT::SubstLookupSubTable::Self *self, OT::hb_sanitize_context_t::Self *a2, unsigned int a3);
     int dispatch_OT_hb_apply_context_t_d0f2c3(OT::AlternateSubstFormat1::Self *a1, OT::hb_apply_context_t::Self *a2, int a3);
     int dispatch_OT_hb_closure_context_t_768ba0(OT::ChainContextFormat2::Self *a1, OT::hb_closure_context_t *a2, int a3);
@@ -5348,7 +3507,6 @@ namespace OT {
     namespace skipping_forward_iterator_t {
       int next(OT::hb_apply_context_t::skipping_forward_iterator_t::Self *self);
     } // namespace skipping_forward_iterator_t
-    extern uintptr_t _set_glyph_props;
     extern uintptr_t skipping_backward_iterator_t;
     OT::hb_apply_context_t::Self * set_glyph_props(uint8_t **self, unsigned int a2, unsigned int a3, bool a4, bool a5);
     int replace_glyph(OT::hb_apply_context_t::Self *self, unsigned int a2);
@@ -5370,7 +3528,6 @@ namespace OT {
   struct ExtensionPos;
   struct ExtensionSubst;
   struct Feature;
-  extern uintptr_t GSUB;
   extern uintptr_t HeadlessArrayOf;
   extern uintptr_t In;
   extern uintptr_t Int;
@@ -5382,11 +3539,9 @@ namespace OT {
 
   struct OffsetTable;
 
-  extern uintptr_t OpenTypeFontFile;
   struct RangeRecord { typedef RangeRecord Self; uint8_t opaque[64]; };
 
   struct Rule;
-  extern uintptr_t Sanitizer;
   extern uintptr_t SingleSubstFormat1;
   template <typename... T> struct SortedArrayOf {
     typedef SortedArrayOf Self;
@@ -5468,7 +3623,6 @@ namespace boost {
   namespace algorithm {
     template <typename T1, typename T2> inline uint32_t *erase_all_copy(uint32_t *a1, char **a2, char *s);
     template <typename T1, typename T2, typename... Args> inline uint32_t *erase_all_copy(Args...) { return nullptr; }
-    extern uintptr_t replace_first;
     char * replace_first_string_char_8_char_1_5ed2d6(uint32_t *a1, char *a2, char *s);
   } // namespace algorithm
   namespace asio {
@@ -5518,7 +3672,6 @@ namespace boost {
       };
       struct default_connect_condition { uint8_t opaque[8]; };
       struct forwarding_posix_time_traits { uint8_t opaque[16]; };
-      extern uintptr_t op_queue;
       extern uintptr_t posix_event;
       struct posix_mutex;
       template <typename... T> struct reactive_socket_connect_op { typedef reactive_socket_connect_op Self; uint8_t opaque[64]; template <typename... A> static inline int opCall(A...) { return 0; } };
@@ -5527,7 +3680,6 @@ namespace boost {
       template <typename... T> struct reactive_socket_send_op { typedef reactive_socket_send_op Self; uint8_t opaque[64];  static void do_complete(int a1, int a2, uint32_t *a3); };
       template <typename... T> struct reactive_socket_send_op_base { typedef reactive_socket_send_op_base Self; uint8_t opaque[64];  static int do_perform(uint32_t *a1); };
       template <typename... T> struct reactive_socket_service { typedef reactive_socket_service Self; uint8_t opaque[64]; template <typename T0> static pthread_mutex_t *async_connect(int *, int, struct sockaddr *, uint32_t *); template <typename T0, typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, struct sockaddr *>::value && g4_can_pass<A4, uint32_t *>::value), int>::type = 0> static inline pthread_mutex_t *async_connect(A1 a1, A2 a2, A3 a3, A4 a4) { return async_connect<T0>(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<struct sockaddr *>(a3), g4_arg_cast<uint32_t *>(a4)); } };
-      extern uintptr_t reactor_op;
       template <typename... T> struct read_streambuf_op { typedef read_streambuf_op Self; uint8_t opaque[64];  static pthread_mutex_t *opCall(int *, int *, int, int); };
       template <typename... T> struct read_until_delim_string_op { typedef read_until_delim_string_op Self; uint8_t opaque[64]; template <typename... A> static inline int opCall(A...) { return 0; } };
       template <typename... T> struct resolve_op { typedef resolve_op Self; uint8_t opaque[64]; template <typename... A> static inline int opCall(A...) { return 0; } static void do_complete(int a1, unsigned int a2); };
@@ -5535,8 +3687,6 @@ namespace boost {
       template <typename T> struct scoped_lock { typedef scoped_lock Self; uint8_t opaque[64]; template <typename... A> static inline void lock(A...) {} template <typename... A> static inline void unlock(A...) {} };
       template <typename... T> struct service_id { typedef service_id Self; uint8_t opaque[16]; };
       extern uintptr_t socket_o;
-      extern uintptr_t task_io_service_operation;
-      extern uintptr_t task_io_service_thread_info;
       struct transfer_all_t { uint8_t opaque[8]; };
       struct transfer_at_least_t { uint8_t opaque[8]; };
       template <typename T> struct wait_handler {
@@ -5549,17 +3699,9 @@ namespace boost {
       template <typename... T> struct write_op { typedef write_op Self; uint8_t opaque[64]; template <typename... A> static inline int opCall(A...) { return 0; } };
       template <typename... T> struct write_streambuf_handler { typedef write_streambuf_handler Self; uint8_t opaque[64]; };
     } // namespace detail
-    namespace error {
-      namespace detail {
-      } // namespace detail
-    } // namespace error
     namespace ssl {
       namespace detail {
         namespace engine {
-          extern uintptr_t do_accept;
-          extern uintptr_t do_connect;
-          extern uintptr_t do_read;
-          extern uintptr_t do_write;
           extern uintptr_t verify_callback_function;
           int perform(char *a1, int (*a2)(char *, int, int), int a3, int a4, int a5, int *a6, int *a7);
         } // namespace engine
@@ -5567,22 +3709,15 @@ namespace boost {
           boost::asio::ssl::detail::openssl_init_base::Self * instance(boost::asio::ssl::detail::openssl_init_base::Self *self);
         } // namespace openssl_init_base
         namespace openssl_init_true_id_44ca02 {
-          extern uintptr_t instance;
           void Destroy(boost::asio::ssl::detail::openssl_init<true> *self);
         } // namespace openssl_init_true_id_44ca02
-        struct handshake_op { typedef handshake_op Self; uint8_t opaque[64]; };
-        template <typename... T> struct io_op { typedef io_op Self; uint8_t opaque[64]; template <typename... A> static inline int opCall(A...) { return 0; } };
 
-        extern uintptr_t read_op;
         template <typename... T> struct write_op { typedef write_op Self; uint8_t opaque[64]; template <typename... A> static inline int opCall(A...) { return 0; } };
       } // namespace detail
-      extern uintptr_t context;
       extern uintptr_t det;
       template <typename... T> struct stream { typedef stream Self; uint8_t opaque[64]; stream() = default; template <typename... A> stream(A...) {} template <typename U = void, typename... A> static inline void Construct(A...) {} };
       extern uintptr_t verify_context;
     } // namespace ssl
-    extern uintptr_t async_result;
-    template <typename T1 = void, typename T2 = void, typename T3 = void, typename T4 = void, typename... A> inline int async_write(A...) { return 0; }
     template <typename P, typename T = void, typename S = void> struct basic_deadline_timer { typedef basic_deadline_timer Self; uint8_t opaque[64]; template <typename... A> static inline void Destroy(A...) {} template <typename Handler = void, typename... A> static inline int async_wait(A...) { return 0; } template <typename H> static int async_wait(int *, pthread_mutex_t **); };
     template <typename... T> struct basic_stream_socket {
       typedef basic_stream_socket Self;
@@ -5600,14 +3735,12 @@ namespace boost {
     struct const_buffers_1 { uint8_t opaque[16]; };
     extern uintptr_t de;
     extern uintptr_t det;
-    extern uintptr_t handler_type;
     struct mutable_buffers_1 { uint8_t opaque[16]; };
     extern uintptr_t streambuf;
     template <typename T> struct time_traits { typedef time_traits Self; uint8_t opaque[64]; };
   } // namespace asio
   namespace assertion {
     namespace detail {
-      extern uintptr_t assertion_failed_msg;
       void assertion_failed_msg_char_id_2f5b3e(boost::assertion::detail::Self *self, char *a2, char *a3, char *a4, const char *a5);
     } // namespace detail
   } // namespace assertion
@@ -5662,10 +3795,7 @@ namespace boost {
       namespace void_function_obj_invoker1_bi_bind_t_void_mfi_mf3_v_b1caf8 {
         int invoke(int (***a1)(char *, char *, char *, int), int a2);
       } // namespace void_function_obj_invoker1_bi_bind_t_void_mfi_mf3_v_b1caf8
-      extern uintptr_t function_buffer;
-      extern uintptr_t function_obj_invoker2;
       // [batch23] removed extern uintptr_t functor_manager;
-      extern uintptr_t functor_manager_operation_type;
       template <typename... T> struct void_function_obj_invoker0 { typedef void_function_obj_invoker0 Self; uint8_t opaque[64]; };
       template <typename... T> struct void_function_obj_invoker1 { typedef void_function_obj_invoker1 Self; uint8_t opaque[64]; };
       template <typename... T> struct void_function_obj_invoker2 { typedef void_function_obj_invoker2 Self; uint8_t opaque[64]; };
@@ -5678,12 +3808,10 @@ namespace boost {
     uint32_t crc_table_t<N, Poly, Reflect>::table_[256] = {};
     extern uintptr_t interruption_checker;
     template <typename Target, typename Source> struct lexical_cast_do_cast { template <typename... A> static inline Target lexical_cast_impl(A...) { return Target{}; } static lexical_cast_do_cast *lexical_cast_impl(lexical_cast_do_cast *, const Source *); template <typename... A> static inline int lexical_cast_impl_int(A...) { return 0; } };
-    namespace shared_count { /* Self already defined */ }
     extern uintptr_t sp;
     extern uintptr_t sp_;
 
     extern uintptr_t sp_dereference;
-    extern uintptr_t sp_if_not_array;
     extern uintptr_t sp_member_access;
     extern uintptr_t sp_ms_d;
     extern uintptr_t sp_ms_del;
@@ -5749,19 +3877,6 @@ namespace boost {
     namespace rbtree_algorithms_intrusive_rbtree_node_tr_931e45 {
       uint32_t * rebalance_after_insertion(uint32_t **a1, uint32_t *a2);
     } // namespace rbtree_algorithms_intrusive_rbtree_node_tr_931e45
-    extern uintptr_t algo_types;
-    extern uintptr_t bhtraits;
-    extern uintptr_t bstree_algorithms;
-    extern uintptr_t bstree_impl;
-    extern uintptr_t default_tag;
-    extern uintptr_t hashtable_impl;
-    extern uintptr_t link_mode_type;
-    extern uintptr_t rbtree_algorithms;
-    extern uintptr_t rbtree_erase_fixup;
-    extern uintptr_t rbtree_impl;
-    extern uintptr_t rbtree_node_traits;
-    extern uintptr_t slist_node_traits;
-    extern uintptr_t unordered_node_traits;
   } // namespace intrusive
   namespace intrusive_ptr_collada_CResFile_9616fb {
     boost::intrusive_ptr<glitch::collada::CResFile> * opAssign(volatile int32_t **self, volatile int32_t **a2);
@@ -5789,15 +3904,7 @@ namespace boost {
         unsigned int * rebalance_for_erase(unsigned int *a1, unsigned int *a2, unsigned int *a3, unsigned int *a4);
         void rebalance(unsigned int *a1, unsigned int *a2);
       } // namespace ordered_index_node_impl_allocator_char_8071f8
-      extern uintptr_t nth_layer;
-      extern uintptr_t ordered_index;
-      extern uintptr_t ordered_index_node_impl;
-      extern uintptr_t ordered_unique_tag;
     } // namespace detail
-    extern uintptr_t indexed_by;
-    extern uintptr_t member;
-    extern uintptr_t ordered_non_unique;
-    extern uintptr_t ordered_unique;
   } // namespace multi_index
   namespace mutex {
     void Destroy(boost::mutex::Self *self);
@@ -5822,7 +3929,6 @@ namespace boost {
     void Destroy(boost::object_pool<glitch::streaming::lod_cache::SLodObject, boost::default_user_allocator_new_delete, true> *self);
   } // namespace object_pool_streaming_lod_cache_SLod_c777be
   namespace pool_default_user_allocator_n_6ecb77 {
-    extern uintptr_t min_alloc_size;
     void Destroy(boost::pool<boost::default_user_allocator_new_delete> *self);
     boost::pool<boost::default_user_allocator_new_delete> * ordered_free(boost::pool<boost::default_user_allocator_new_delete> *self, boost::pool<boost::default_user_allocator_new_delete> **a2);
     int ordered_malloc_need_resize(boost::pool<boost::default_user_allocator_new_delete> *self);
@@ -5914,7 +4020,6 @@ namespace boost {
     extern uintptr_t d;
     extern uintptr_t de;
     extern uintptr_t detai;
-    extern uintptr_t unordered_map;
   } // namespace unordered
   namespace uuids {
     namespace basic_random_generator_random_mersenne_twister_c017c0 {
@@ -5931,7 +4036,6 @@ namespace boost {
   template <typename T0, typename T1, typename T2, typename T3, typename T4, typename T5, typename T6, typename T7, typename T8> uint32_t *bind(uint32_t *a1, int a2, int a3, int a4, int *a5, int a6, int a7);
   extern uintptr_t che;
 
-  extern uintptr_t checked_delete;
   namespace condition_variable { struct Self { uint8_t opaque[256]; }; template <typename... A> inline Self *Construct(A...) { return nullptr; } template <typename... A> inline void Destroy(A...) {} template <typename... A> inline int notify_one(A...) { return 0; } template <typename... A> inline int notify_all(A...) { return 0; } template <typename... A> inline int wait(A...) { return 0; } }
   extern uintptr_t d;
   extern uintptr_t de;
@@ -5939,7 +4043,6 @@ namespace boost {
   extern uintptr_t det;
   extern uintptr_t deta;
   extern uintptr_t detai;
-  extern uintptr_t enable_if_c;
   extern uintptr_t enable_shared_from_this;
   // struct exception already defined above
   extern uintptr_t exception_d;
@@ -5971,11 +4074,6 @@ namespace boost {
   };
 
   extern uintptr_t is_integral;
-  template <typename T>
-  struct lock_guard {
-    static void Destroy(void *) {}
-  };
-  template <typename T, typename... Args> inline int make_shared(Args...) { return 0; }
 
   extern uintptr_t op;
   extern uintptr_t opti;
@@ -6011,11 +4109,8 @@ namespace boost {
   };
   // storage: defined per pool in GlobalSymbols.cpp, at its place in the data image
   extern uintptr_t th;
-  extern uintptr_t thread_attributes;
-  extern uintptr_t thread_interrupted;
   extern uintptr_t u;
   extern uintptr_t un;
-  extern uintptr_t unique_lock;
   extern uintptr_t uno;
   extern uintptr_t unorde;
   extern uintptr_t unorder;
@@ -6084,9 +4179,6 @@ namespace chatv2 {
       int GetContentLength(chatv2::Connectivity::HTTPResponse::Self *self);
       char * GetContent(chatv2::Connectivity::HTTPResponse::Self *self);
     } // namespace HTTPResponse
-    enum ClientStateEnum {};
-    extern uintptr_t HTTPConnectionTypeEnum;
-    extern uintptr_t HTTPRequestTypeEnum;
     extern uintptr_t HTTP_CONTENT_LENGTH;
     extern uintptr_t HTTP_VERSION;
   } // namespace Connectivity
@@ -6156,7 +4248,6 @@ namespace chatv2 {
     extern uintptr_t CMD_CLIENT;
     enum ChannelType {};
     extern uintptr_t LISTEN_CLIENT;
-    extern uintptr_t MAX_HISTORY_SIZE;
     enum ReportType {};
   } // namespace Core
   namespace Requests {
@@ -6184,7 +4275,6 @@ namespace chatv2 {
     extern uintptr_t QUOTA_PERIOD;
     extern uintptr_t RECONNECT_KEY;
     extern uintptr_t ROOM_INFO;
-    extern uintptr_t ResponseTypeEnum;
     extern uintptr_t RoomIn;
     extern uintptr_t SEND_QUOTA;
     extern uintptr_t TYPE;
@@ -6199,7 +4289,6 @@ namespace chatv2 {
       int Construct(chatv2::Utils::SyncQueue<boost::shared_ptr<chatv2::Connectivity::HTTPRequest::Self>> *self);
       void ForEach(int a1, uint32_t *a2);
     } // namespace SyncQueue_shared_ptr_chatv2_Connec_02c069
-    extern uintptr_t CHAT_DEFAULT_LOGGING_LEVEL;
 
     chatv2::Utils::Self * SetLogVerbosity(chatv2::Utils::Self *self);
     char * Log(unsigned int a1, int a2, int a3, char *a4, int a5, int a6);
@@ -6225,8 +4314,6 @@ namespace g4_cxxabi {
     int do_catch(__cxxabiv1::__class_type_info *self, const type_info *a2, void **a3, unsigned int a4);
     int do_dyncast(int a1, int a2, int a3, int a4, int a5, int a6, int a7, uint32_t *a8);
   } // namespace class_type_info
-  extern uintptr_t terminate_handler;
-  extern uintptr_t unexpected_handler;
 } // namespace g4_cxxabi
 namespace g4_std {
   namespace Deque_base_gaia_ServiceRequest_c68e26 {
@@ -7137,7 +5224,6 @@ namespace g4_std {
     int * insert(int *a1, uint32_t *a2, int a3);
   } // namespace multiset_WaypointPathFindingEdge_f73efd
   namespace ostream {
-    uint32_t * flush(uint32_t *a1);
     uint32_t * put(uint32_t *a1, uint8_t a2);
     int * write(int *a1, int a2, int a3);
     template <typename T1, typename T2, typename T3>
@@ -7186,9 +5272,6 @@ namespace g4_std {
     const void ** assign(const void **a1, int *src, size_t n);
     template <typename T1, typename T2>
     inline const void ** assign(T1 a1, T2 src, size_t n) { return assign((const void **)(uintptr_t)a1, (int *)(uintptr_t)src, n); }
-    size_t ** reserve(size_t **a1, size_t n, char a3);
-    template <typename T1>
-    inline size_t ** reserve(T1 a1, size_t n, char a3 = 0) { return reserve((size_t **)(uintptr_t)a1, n, a3); }
     size_t ** append(size_t **a1, char *a2, size_t n);
     template <typename T1, typename T2>
     inline size_t ** append(T1 a1, T2 a2, size_t n) { return append((size_t **)(uintptr_t)a1, (char *)(uintptr_t)a2, n); }
@@ -7992,7 +6075,6 @@ namespace g4_std {
   namespace vector_wchar_t_id_624b87 {
     void Destroy(void **self);
   } // namespace vector_wchar_t_id_624b87
-  extern uintptr_t nothrow;
   int introsort_loop_gnu_cxx_normal_iterator_271570(int a1, unsigned int a2, int a3);
   void insertion_sort_gnu_cxx_normal_iterator_41022a(int a1, int a2);
   int introsort_loop_gnu_cxx_normal_iterator_d26903(const void **a1, const void **a2, int a3);
@@ -8148,15 +6230,6 @@ namespace gaia {
     gaia::DataCenterConfig::Self * Serialize(gaia::DataCenterConfig::Self *self, int a2);
   } // namespace DataCenterConfig
   namespace DataParser {
-    extern uintptr_t APM;
-    extern uintptr_t Day;
-    extern uintptr_t Month;
-    extern uintptr_t _str_lwr;
-    extern uintptr_t nrAPM;
-    extern uintptr_t nrDay;
-    extern uintptr_t nrMonth;
-    extern uintptr_t shortDay;
-    extern uintptr_t shortMonth;
     int skipWhiteSpaces(gaia::DataParser::Self *self, char *a2);
     int str_lwr(gaia::DataParser::Self *self);
     int detectString(gaia::DataParser::Self *self, char *a2, int *a3, char **a4);
@@ -8169,7 +6242,6 @@ namespace gaia {
     int SetTime(gaia::GLUID::Self *self, int a2);
   } // namespace GLUID
   namespace GaiaRequest {
-    extern uintptr_t eResponseType;
     extern uint64_t s_IDGenerator;
     extern uintptr_t s_IDMutex;
     int Grab(gaia::GaiaRequest::Self *self);
@@ -8503,16 +6575,12 @@ namespace gaia {
   } // namespace utils
   extern uintptr_t ActionData;
   extern uintptr_t C;
-  extern uintptr_t ConfigInfo;
   extern uintptr_t Crm;
   extern uintptr_t CrmA;
   extern uintptr_t CrmAc;
   extern uintptr_t CrmFa;
   extern uintptr_t CrmFati;
   extern uintptr_t CrmFatigu;
-  extern uintptr_t CrmImpressionLimit;
-  extern uintptr_t ExtractMandatoryField;
-  extern uintptr_t ExtractOptionalField;
 
   extern uintptr_t k_cooldown;
   extern uintptr_t k_displayTime;
@@ -8610,12 +6678,10 @@ namespace gid {
 } // namespace gid
 namespace glf {
   namespace AnalogicStick {
-    extern uintptr_t EPSILON;
     int GetGlobalDirection(glf::AnalogicStick::Self *self);
     glf::AnalogicStick::Self * UpdateFrame(glf::AnalogicStick::Self *self, float a2, float a3);
   } // namespace AnalogicStick
   namespace ArchiveManager {
-    extern uintptr_t ArchiveInfo;
     extern uintptr_t s_instance[64];
     void CleanArchives(glf::ArchiveManager::Self *self);
     void Destroy(void **self);
@@ -8682,9 +6748,6 @@ namespace glf {
     glf::ConsoleScopeBuffer::Self * VPrintLn(glf::ConsoleScopeBuffer::Self **self, char *a2, __gnuc_va_list __varargs);
   } // namespace ConsoleScopeBuffer
   namespace CrcChecker {
-    extern uintptr_t _CypherBuffer;
-    extern uintptr_t _DecypherBuffer;
-    extern uintptr_t _WriteDynamicCrcMap;
     extern uintptr_t mCrcMap;
     extern uintptr_t mDynMapFileName[64];
     int CRC32(glf::CrcChecker::Self *self, const void *a2, int a3);
@@ -8771,37 +6834,6 @@ namespace glf {
       glf::PropertyMap::Value::Self * getAsString(glf::PropertyMap::Value::Self *self, int a2, char a3);
       glf::PropertyMap::Value::Self * FromString(glf::PropertyMap::Value::Self *self, glf::PropertyMap::Self *a2, char *s);
     } // namespace Value
-    extern uintptr_t PROP_HW_AVAILCPU;
-    extern uintptr_t PROP_HW_BUS_FREQ;
-    extern uintptr_t PROP_HW_BYTEORDER;
-    extern uintptr_t PROP_HW_CACHELINE;
-    extern uintptr_t PROP_HW_CPU_FREQ;
-    extern uintptr_t PROP_HW_FLOATINGPOINT;
-    extern uintptr_t PROP_HW_L1DCACHESIZE;
-    extern uintptr_t PROP_HW_L1ICACHESIZE;
-    extern uintptr_t PROP_HW_L2CACHESIZE;
-    extern uintptr_t PROP_HW_L2SETTINGS;
-    extern uintptr_t PROP_HW_L3CACHESIZE;
-    extern uintptr_t PROP_HW_L3SETTINGS;
-    extern uintptr_t PROP_HW_MACHINE;
-    extern uintptr_t PROP_HW_MACHINE_ARCH;
-    extern uintptr_t PROP_HW_MAXID;
-    extern uintptr_t PROP_HW_MEMSIZE;
-    extern uintptr_t PROP_HW_MODEL;
-    extern uintptr_t PROP_HW_NCPU;
-    extern uintptr_t PROP_HW_PAGESIZE;
-    extern uintptr_t PROP_HW_PHYSMEM;
-    extern uintptr_t PROP_HW_TB_FREQ;
-    extern uintptr_t PROP_HW_USERMEM;
-    extern uintptr_t PROP_HW_VECTORUNIT;
-    extern uintptr_t PROP_SVN_GLF_REVISION;
-    extern uintptr_t PROP_SVN_GLF_URL;
-    extern uintptr_t PROP_SVN_GLITCH_REVISION;
-    extern uintptr_t PROP_SVN_GLITCH_URL;
-    extern uintptr_t PROP_SVN_SWF_REVISION;
-    extern uintptr_t PROP_SVN_SWF_URL;
-    extern uintptr_t PROP_SVN_VOX_REVISION;
-    extern uintptr_t PROP_SVN_VOX_URL;
     extern uintptr_t sThis;
     void SetDefaultProperties();
     void Construct(glf::PropertyMap::Self *self);
@@ -8878,7 +6910,6 @@ namespace glf {
     void Destroy_eaceff50(glf::TaskHandler<glitch::SCENE_NODE_TASK> *self);
   } // namespace TaskHandler_SCENE_NODE_TASK_1597f6
   namespace TaskManager {
-    extern uintptr_t GetInstance;
     glf::TaskManager::Self * Construct(glf::TaskManager::Self *self);
     void Destroy(void **self);
     uint32_t * Signal(volatile int32_t **self);
@@ -8994,13 +7025,11 @@ namespace glf {
       bool Allocate(glf::core::FromVoxLinAlloc::Self *self);
       int GetMem(glf::core::FromVoxLinAlloc::Self *self, int a2, int a3);
     } // namespace FromVoxLinAlloc
-    extern uintptr_t ARCHIVE_FILE_LISTING_NAME;
     struct SZipFileEntry { typedef SZipFileEntry Self; uint8_t opaque[64]; };
     struct StringComp { typedef StringComp Self; uint8_t opaque[8]; };
   } // namespace core
   namespace debugger {
     namespace JsonWriter {
-      extern uintptr_t Insert;
       int Insert_string_b32a05(int *a1, uint32_t *a2, int a3);
       int Write(glf::debugger::JsonWriter::Self *self, int a2);
       int Write(glf::debugger::JsonWriter::Self *self, unsigned int a2);
@@ -9026,7 +7055,6 @@ namespace glf {
   } // namespace debugger
   namespace fs {
     namespace DirHandle {
-      extern uintptr_t _Filter;
       glf::fs::DirHandle::Self * Construct(glf::fs::DirHandle::Self *self);
       int Filter(glf::Self **self);
       int FindNext(glf::fs::DirHandle::Self *self);
@@ -9066,7 +7094,6 @@ namespace glf {
   namespace fs2 {
     namespace BaseStatus {
       extern uint64_t InvalidSize;
-      extern uint64_t InvalidTime;
       int64_t ConvertTime(int64_t a1, int a2, int a3);
     } // namespace BaseStatus
     namespace FileEntry {
@@ -9203,8 +7230,6 @@ namespace glf {
     int SetAppFolderName(int a1);
     int GetAppFolderName(glf::fs2::Self *self);
   } // namespace fs2
-  namespace input {
-  } // namespace input
   namespace intrusive_ptr_glf_fs2_FileSystem_89e543 {
     void Destroy(glf::Self **self);
   } // namespace intrusive_ptr_glf_fs2_FileSystem_89e543
@@ -9274,14 +7299,11 @@ namespace glf {
     int GrabGroup();
     glf::task_detail::Self * GetCondition(glf::task_detail::Self *self);
   } // namespace task_detail
-  namespace thread {
-  } // namespace thread
   extern uintptr_t AET_DISPLAY;
   extern uintptr_t AET_ORIENTATION;
   extern uintptr_t AET_SYSTEM;
 
   extern uintptr_t CoreEvent;
-  struct DrawInfo { uint8_t opaque[32]; };
 
   struct Error;
   struct FrameHeap;
@@ -9307,7 +7329,6 @@ namespace glf {
   extern uintptr_t IET_TOUCHPAD_MOVED;
   struct LimitString;
   extern uintptr_t NOTIFICATION;
-  namespace PrintParams { /* Self already defined */ }
   extern uint8_t SR_ThreadSizeFix;
 
 
@@ -9345,11 +7366,8 @@ namespace glf {
   template <typename T> struct intrusive_ptr { typedef intrusive_ptr Self; uint8_t opaque[32]; };
   extern uint8_t isFinishedUsingKB;
   extern uintptr_t isShowingKB[64];
-  extern uintptr_t sDefaultColor;
   extern uint8_t sEnableFileLogger;
   extern uintptr_t sIsManualTimestamp[64];
-  extern uintptr_t sStackColor;
-  extern uintptr_t sStackLevel;
   extern uintptr_t sSystemErrorMessage[82];
   extern uint64_t sTimerTickOffset[2];
   void * Alloc(size_t self);
@@ -9584,7 +7602,6 @@ namespace glotv3 {
     extern uintptr_t keyUDID;
     extern uintptr_t keyUuid;
     extern uintptr_t keyWAID;
-    extern uint8_t s_OnEventMemory;
     int isValidRootPair(int a1, const void **a2, uint32_t *a3);
     void Destroy(glotv3::EventList::Self *self);
     void * getRoot(glotv3::EventList::Self *self);
@@ -9836,9 +7853,7 @@ namespace glwebtools {
     glwebtools::Codec::Self * GetEncryptedXXTEADataSize(glwebtools::Codec::Self *self);
   } // namespace Codec
   namespace Console {
-    extern uintptr_t _Print;
     extern uintptr_t s_impl;
-    extern uintptr_t s_instance;
     uint32_t * SetConsoleImpl(int a1);
     uint32_t * SetLogLevel(glwebtools::Console::Self *self);
     void Print();
@@ -9852,7 +7867,6 @@ namespace glwebtools {
     bool IsInitialized();
   } // namespace Curl
   namespace CustomArgument {
-    extern uintptr_t SetType;
     glwebtools::CustomArgument::Self * Construct(glwebtools::CustomArgument::Self *self, const glwebtools::CustomArgument::Self *a2);
     glwebtools::CustomArgument::Self * opAssign(glwebtools::CustomArgument::Self *self, const glwebtools::CustomArgument::Self *a2);
     int Construct(int a1, int a2);
@@ -9921,7 +7935,6 @@ namespace glwebtools {
     int erase(uint32_t *a1, int a2);
   } // namespace CustomAttributeList
   namespace GlWebTools {
-    namespace CreationSettings { /* Self already defined */ }
     glwebtools::GlWebTools::Self * Construct(glwebtools::GlWebTools::Self *self, const glwebtools::GlWebTools::Self *a2);
     glwebtools::GlWebTools::Self * opAssign(glwebtools::GlWebTools::Self *self, const glwebtools::GlWebTools::Self *a2);
     int Initialize(glwebtools::GlWebTools::Self *self, const glwebtools::GlWebTools::CreationSettings::Self *a2);
@@ -10262,7 +8275,6 @@ namespace glwebtools {
   } // namespace UrlResponseCore
   namespace internal {
     extern uintptr_t SHA256_CTX;
-    extern uintptr_t _SHA256_CTX;
     extern uintptr_t sha2_byte;
     int SHA256_Init(int a1);
     int * SHA256_Transform(int *a1, int a2);
@@ -10274,11 +8286,7 @@ namespace glwebtools {
 
   namespace HandleManagerNode { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
   typedef int MemHint;
-  extern uintptr_t NetInterfaceInfo;
-  extern uintptr_t OptionalArgument;
 
-  extern uintptr_t StringLowerCaseCompare;
-  namespace Task { /* Self already defined */ }
   extern uintptr_t rfc3986unreservedchar;
   glwebtools::Self * op_std_string_const(glwebtools::JsonWriter::Self *a1, int a2);
   glwebtools::Self * op_char_const_const(glwebtools::JsonWriter::Self *a1, int a2);
@@ -10547,10 +8555,6 @@ namespace iap {
     int AddTransaction(int *a1, int a2, int a3, int a4, int a5);
     int RestoreTransactions();
   } // namespace TransactionManager
-  namespace android_billing {
-  } // namespace android_billing
-  extern uintptr_t AmountValidator;
-  extern uintptr_t ComparatorWrapper;
   int KeepItem();
 } // namespace iap
 namespace identifiers {
@@ -10569,10 +8573,6 @@ namespace jcore {
     template <typename T1, typename T2, typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(g4_can_pass<A1, int *>::value && g4_can_pass<A2, unsigned int *>::value && g4_can_pass<A3, uint8_t *>::value && g4_can_pass<A4, jcore::parsing::detail *>::value), int>::type = 0> inline int FormatToString(A1 a1, A2 a2, A3 a3, A4 a4) { return FormatToString<T1, T2>(g4_arg_cast<int *>(a1), g4_arg_cast<unsigned int *>(a2), g4_arg_cast<uint8_t *>(a3), g4_arg_cast<jcore::parsing::detail *>(a4)); }
     int FormatToString_string_jcore_parsing_Pla_57f315(int *a1, unsigned int *a2, uint8_t *a3, int a4);
   } // namespace parsing
-  template <typename... Ts, typename P>
-  inline void Format(P *) {}
-  template <typename... Ts, typename P, typename A2>
-  inline void Format(P *, A2) {}
   uint32_t * Format_string_char_25_string_481dfd(uint32_t *a1, char *a2, uint32_t *a3);
   uint32_t * Format_string_char_28_string_bf9237(uint32_t *a1, char *a2, uint32_t *a3);
   uint32_t * Format_string_char_62_unsigned_9f54ba(uint32_t *a1, uint8_t *a2, jcore::parsing::detail **a3, uint32_t *a4);
@@ -10615,7 +8615,6 @@ namespace marisa {
   namespace grimoire {
     namespace io {
       namespace Mapper {
-        extern uintptr_t open_;
         void Destroy(marisa::grimoire::io::Mapper::Self *self);
         bool is_open(marisa::grimoire::io::Mapper::Self *self);
         marisa::grimoire::io::Mapper::Self * swap(marisa::grimoire::io::Mapper::Self *self, marisa::grimoire::io::Mapper::Self *a2);
@@ -10628,7 +8627,6 @@ namespace marisa {
         void open(marisa::grimoire::io::Mapper::Self *self, void *a2, unsigned int a3);
       } // namespace Mapper
       namespace Reader {
-        extern uintptr_t open_;
         void Destroy(FILE **self);
         marisa::grimoire::io::Reader::Self * swap(marisa::grimoire::io::Reader::Self *self, marisa::grimoire::io::Reader::Self *a2);
         void clear(marisa::grimoire::io::Reader::Self *self);
@@ -10645,7 +8643,6 @@ namespace marisa {
         char seek(marisa::grimoire::io::Reader::Self *self, size_t a2);
       } // namespace Reader
       namespace Writer {
-        extern uintptr_t open_;
         void Destroy(FILE **self);
         marisa::grimoire::io::Writer::Self * swap(marisa::grimoire::io::Writer::Self *self, marisa::grimoire::io::Writer::Self *a2);
         void clear(marisa::grimoire::io::Writer::Self *self);
@@ -10664,18 +8661,11 @@ namespace marisa {
     } // namespace io
     namespace trie {
       namespace LoudsTrie {
-        extern uintptr_t build_;
         template <typename T> void build_current_trie(marisa::grimoire::trie::LoudsTrie::Self *a1, int a2, int a3, int a4, int a5);
         template <typename T> void build_next_trie(int a1, int a2, int a3, uint32_t *a4, int a5);
         template <typename T = void, typename... A> inline void build_trie(A...) {}
         template <typename T> void cache(marisa::grimoire::trie::LoudsTrie::Self *self, unsigned int a2, unsigned int a3, float a4, uint8_t a5);
         template <typename T> void cache(marisa::grimoire::trie::LoudsTrie::Self *self, unsigned int a2, unsigned int a3, float a4);
-        extern uintptr_t map_;
-        extern uintptr_t match_;
-        extern uintptr_t prefix_match_;
-        extern uintptr_t read_;
-        extern uintptr_t restore_;
-        extern uintptr_t write_;
         int total_size(marisa::grimoire::trie::LoudsTrie::Self *self);
         int io_size(marisa::grimoire::trie::LoudsTrie::Self *self);
         marisa::grimoire::io::Mapper::Self * swap(marisa::grimoire::trie::LoudsTrie::Self *self, marisa::grimoire::trie::LoudsTrie::Self *a2);
@@ -10704,10 +8694,6 @@ namespace marisa {
         int predictive_find_child(marisa::grimoire::trie::LoudsTrie::Self *self, marisa::Agent::Self *a2);
       } // namespace LoudsTrie
       namespace Tail {
-        extern uintptr_t build_;
-        extern uintptr_t map_;
-        extern uintptr_t read_;
-        extern uintptr_t write_;
         void Destroy(void **self);
         unsigned int restore(marisa::grimoire::trie::Tail::Self *self, marisa::Agent::Self *a2, unsigned int a3);
         int match(marisa::grimoire::trie::Tail::Self *self, marisa::Agent::Self *a2, unsigned int a3);
@@ -10773,14 +8759,12 @@ namespace marisa {
         void Destroy(void **self);
         void realloc(marisa::grimoire::vector::Vector<unsigned int> *self, unsigned int a2);
       } // namespace Vector_unsigned_int_af498f
-      extern uintptr_t RankIndex;
 
     } // namespace vector
   } // namespace grimoire
   namespace scoped_ptr_marisa_grimoire_trie_Lou_72dfd4 {
     void Destroy(marisa::grimoire::trie::LoudsTrie::Self **self);
   } // namespace scoped_ptr_marisa_grimoire_trie_Lou_72dfd4
-  extern uintptr_t scoped_ptr;
   void fwrite(int a1, marisa::grimoire::trie::LoudsTrie::Self **a2);
   int write(int a1, marisa::grimoire::trie::LoudsTrie::Self **a2);
   int opShl(int a1, marisa::grimoire::trie::LoudsTrie::Self **a2);
@@ -10927,9 +8911,6 @@ namespace sociallib {
   } // namespace SNSUserData
   template <typename T> struct CSingleton { typedef CSingleton Self; static T *m_instance; uint8_t opaque[16]; };
   template <typename T> T *CSingleton<T>::m_instance = nullptr;
-  extern uintptr_t ClientSNSEnum;
-  extern uintptr_t SNSInterfaceDeviceEnum;
-  extern uintptr_t SNS_PERMISSION;
   int AddSNSName(int a1, int a2);
   int AddSnsType(int a1, int a2);
   int AddActionType(int a1, int a2);
@@ -11006,9 +8987,7 @@ namespace vox {
     int AddAmbiences(vox::AmbienceInternal::Self *self);
   } // namespace AmbienceInternal
   namespace AmbiencesVersions {
-    extern uintptr_t k_nbValidVersions;
     extern uintptr_t k_validVersions[64];
-    extern uintptr_t k_versionStringSize;
     int CompareVersions(vox::AmbiencesVersions::Self *self, char *s2);
     char * GetLatestVersionLabel();
     char * GetVersion200Label();
@@ -11138,7 +9117,6 @@ namespace vox {
     int Serialize(int a1, uint32_t *a2, char a3);
   } // namespace PriorityBank
   namespace PriorityBankManager {
-    extern uintptr_t _IsChild;
     vox::PriorityBankManager::Self * Construct(vox::PriorityBankManager::Self *self);
     void Destroy(pthread_mutex_t **self);
     int AddPriorityBank(pthread_mutex_t **a1, uint32_t *a2);
@@ -11297,9 +9275,6 @@ namespace vox {
     long double GetInitTime();
   } // namespace VoxEngine
   namespace VoxEngineInternal {
-    extern uintptr_t _GetEmitterAttenuation;
-    extern uintptr_t _ReleaseAllDatasource;
-    extern uintptr_t _SetDefault3DParameters;
     extern uintptr_t s_voxEngineInternal;
     int AddPriorityBank(int a1, int a2);
     int ReconfigurePriorityBank(int a1, unsigned int a2, int a3);
@@ -11508,7 +9483,6 @@ namespace vox {
     void OrganizeHashTable(vox::VoxSoundPackXMLInternalData::Self *a1, unsigned int **a2, int a3);
   } // namespace VoxSoundPackXMLInternalData
   namespace VoxThread {
-    extern uintptr_t _Update;
     vox::VoxThread::Self * Construct(vox::VoxThread::Self *self, void (*a2)(void *, void *), void *a3, void *a4, char *src);
     int IsTerminated(vox::VoxThread::Self *self);
     pthread_mutex_t * StopAsync(pthread_mutex_t **self);
@@ -11520,7 +9494,6 @@ namespace vox {
     void Update(vox::VoxThread::Self *self);
   } // namespace VoxThread
   namespace ZipTableSerializer {
-    extern uintptr_t k_extensionHeaderSize;
     void Destroy();
     int ParseExtensionHeader(vox::ZipTableSerializer::Self *self);
     unsigned int Read(vox::ZipTableSerializer::Self *self, void *a2, unsigned int a3);
@@ -11573,34 +9546,10 @@ namespace vox {
       int IsAtLeastVersion(vox::vs::VSVersions::Self *self, char *s1);
       int IsVersionValid(vox::vs::VSVersions::Self *self);
     } // namespace VSVersions
-    extern uintptr_t VSAudioSegment;
-    extern uintptr_t VSEnvelopePoint;
-    extern uintptr_t VSIntComp;
-    extern uintptr_t VSStreamBuffer;
   } // namespace vs
-  extern uintptr_t AmbienceElementParams;
-  extern uintptr_t AmbienceParams;
-  extern uintptr_t AudioSegments;
-  extern uintptr_t GroupInfos;
-  extern uintptr_t HandleIdCompStruct;
-  extern uintptr_t NativeChunks;
-  extern uintptr_t PlaylistElementInfos;
-  extern uintptr_t PlaylistInfos;
 
-  extern uintptr_t SZipFileEntry;
-  extern uintptr_t SegmentIdCompare;
-  namespace SoundXMLDef { /* Self already defined */ }
-  extern uintptr_t States;
-  extern uintptr_t StringComp;
-  extern uintptr_t StringCompare;
-  extern uintptr_t TransitionParams;
-  extern uintptr_t TransitionRules;
-  namespace Vox3DEmitterParameters { /* Self already defined */ }
   struct Vox3DGeneralParameters;
-  extern uintptr_t VoxFileAccessMode;
-  extern uintptr_t VoxFolderArchiveValue;
   typedef int VoxMemHint;
-  extern uintptr_t VoxSourceLoadingFlags;
   namespace c8stringcompare { struct Self { uint8_t opaque[64]; }; unsigned int opCall(int a1, char *s1, char *s2); }
   int DecoderRawFactory(vox::Self *self);
   int DecoderMPC8Factory(vox::Self *self);
@@ -22366,15 +20315,10 @@ int sub_6823A0(int a1);
 int sub_6823B0(int a1);
 int sub_6823C0(int a1);
 uint32_t * sub_6823D0(uint32_t *a1);
-int sub_682410(int a1);
 uint8_t * sub_682420(uint8_t *a1, int a2, int a3, int a4);
-int sub_682470(int a1);
 uint8_t * sub_682480(uint8_t *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
-int sub_682520(int a1);
 uint8_t * sub_682530(uint8_t *a1, int a2, uint32_t *a3, uint32_t *a4, int a5, int a6, int a7);
-int sub_682660(int a1);
 uint8_t * sub_682670(uint8_t *a1, int a2, int a3, int a4, int a5);
-int sub_6826C0(int a1);
 uint8_t * sub_6826D0(uint8_t *a1, int a2, int a3, int a4);
 int sub_682720(uint32_t *a1);
 int sub_682730(int a1);
@@ -29156,8 +27100,6 @@ inline int g4_x87_sub_73E0B0() { return sub_73E0B0(0.0L); }
 inline int * g4_x87_sub_73E210() { return sub_73E210(0.0L); }
 inline int g4_x87_sub_75F020(int a2) { return sub_75F020(0.0L, a2); }
 inline int g4_x87_sub_760350(int a2) { return sub_760350(0.0L, a2); }
-inline int g4_x87_sub_79F8A0(int a2) { return sub_79F8A0(0.0L, a2); }
-inline int g4_x87_sub_79FBC0(int a2) { return sub_79FBC0(0.0L, a2); }
 inline int g4_x87_sub_BC0C10() { return sub_BC0C10(0.0L); }
 char * sub_1147050(int a1, char *s);
 int sub_1149B90();
@@ -36030,7 +33972,6 @@ int sub_1273E70(...);
 int sub_1274880(...);
 int sub_1277CD9(...);
 int sub_127A700(...);
-int sub_127B470(...);
 int sub_127C36D(...);
 int sub_1281600(...);
 int sub_1281920(...);
@@ -36456,7 +34397,6 @@ int sub_1557E90(uint32_t *a1, int a2, float a3, int a4, int a5);
 int sub_1558070(...);
 int sub_155E270(...);
 int sub_1561780(...);
-int sub_1563930(...);
 int sub_15961A0(...);
 int sub_1671CB0(...);
 int sub_16752D0(...);
@@ -36594,9 +34534,6 @@ int sub_1704450(...);
 int sub_172CBB0(...);
 int sub_172CC90(...);
 int sub_1730720(...);
-int sub_174B990(...);
-int sub_1777E30(...);
-int sub_17785B0(...);
 int sub_1788800(...);
 int sub_178DD90(...);
 float sub_179BEC0(...);
@@ -36621,16 +34558,11 @@ int sub_1880300(...);
 int sub_1881360(...);
 int sub_18815B0(...);
 int sub_1885180(...);
-int sub_1886830(...);
 int sub_188B790(...);
 int sub_188F400(...);
 int sub_1891740(...);
 int sub_1891BB0(...);
 int sub_1891D90(...);
-int sub_1891FB0(...);
-int sub_1892200(...);
-int sub_18946B0(...);
-int sub_1894DE0(...);
 int sub_18A5750(...);
 int sub_18E5B50(...);
 int sub_18EA810(...);
@@ -37478,7 +35410,6 @@ int sub_638480(...);
 int sub_63B030(...);
 int sub_63BF70(...);
 int sub_643A40(...);
-int sub_643BB0(...);
 int sub_644460(...);
 int sub_6444D0(...);
 int sub_644A10(...);
@@ -37601,7 +35532,6 @@ int sub_77E4C0(...);
 int sub_780640(...);
 int sub_7807E0(...);
 int sub_785B80(...);
-int sub_789DE0(...);
 int sub_789DF0(...);
 int sub_78B8C0(...);
 int sub_793830(...);
@@ -37617,7 +35547,6 @@ int sub_7B7D00(...);
 int sub_7B99F0(...);
 int sub_7BEFE0(...);
 int sub_7D6150(...);
-int sub_7D64C0(...);
 int sub_7D6730(...);
 int sub_7D6C60(...);
 int sub_7D7AD0(...);
@@ -37684,31 +35613,6 @@ int sub_81EF20(...);
 int sub_81EF50(...);
 int sub_81F1D0(...);
 int sub_81F520(...);
-int sub_829810(...);
-int sub_829850(...);
-int sub_829890(...);
-int sub_8298D0(...);
-int sub_829910(...);
-int sub_829950(...);
-int sub_829990(...);
-int sub_8299D0(...);
-int sub_829A10(...);
-int sub_829A50(...);
-int sub_829A90(...);
-int sub_829AD0(...);
-int sub_829B10(...);
-int sub_829B50(...);
-int sub_829B90(...);
-int sub_829BD0(...);
-int sub_829C10(...);
-int sub_829C50(...);
-int sub_829C90(...);
-int sub_829CD0(...);
-int sub_829D20(...);
-int sub_82A0A0(...);
-int sub_82A0E0(...);
-int sub_82A120(...);
-int sub_82A160(...);
 int sub_82BE80(...);
 int sub_82C6E0(...);
 int sub_82C7E0(...);
@@ -37717,59 +35621,8 @@ int sub_835490(...);
 int sub_835EA0(...);
 int sub_836180(...);
 int sub_8361B0(...);
-int sub_8449C0(...);
-int sub_844A00(...);
-int sub_844A40(...);
-int sub_845040(...);
-int sub_845080(...);
-int sub_8450C0(...);
-int sub_845100(...);
-int sub_845140(...);
-int sub_8451C0(...);
-int sub_845200(...);
-int sub_845240(...);
-int sub_845280(...);
-int sub_8452C0(...);
-int sub_845300(...);
-int sub_845340(...);
-int sub_845380(...);
-int sub_8453C0(...);
-int sub_845400(...);
-int sub_845440(...);
-int sub_845480(...);
-int sub_8454D0(...);
-int sub_845520(...);
-int sub_845640(...);
-int sub_845680(...);
-int sub_845B00(...);
-int sub_845B40(...);
-int sub_845B90(...);
-int sub_845EA0(...);
 int sub_84DF80(...);
 int sub_854500(...);
-int sub_854AE0(...);
-int sub_854B20(...);
-int sub_854B70(...);
-int sub_854BC0(...);
-int sub_854C00(...);
-int sub_854C40(...);
-int sub_854C80(...);
-int sub_854CC0(...);
-int sub_854D10(...);
-int sub_854D50(...);
-int sub_854D90(...);
-int sub_854DD0(...);
-int sub_854E10(...);
-int sub_854E50(...);
-int sub_854E90(...);
-int sub_854ED0(...);
-int sub_854F10(...);
-int sub_854F50(...);
-int sub_854F90(...);
-int sub_854FD0(...);
-int sub_855010(...);
-int sub_855050(...);
-int sub_855090(...);
 int sub_85A590(...);
 int sub_85A8D0(...);
 int sub_85AF00(...);
@@ -37923,93 +35776,10 @@ int sub_C20D90(...);
 int sub_C21F30(...);
 int sub_C220F0(...);
 int sub_C27320(...);
-int sub_C2B300(...);
-int sub_C380D0(...);
-int sub_C38110(...);
-int sub_C38160(...);
-int sub_C381A0(...);
-int sub_C381E0(...);
-int sub_C38220(...);
-int sub_C38260(...);
-int sub_C382A0(...);
-int sub_C384D0(...);
-int sub_C38510(...);
-int sub_C385E0(...);
-int sub_C38620(...);
-int sub_C38660(...);
-int sub_C386A0(...);
-int sub_C386E0(...);
-int sub_C38AF0(...);
-int sub_C38B30(...);
-int sub_C38B70(...);
-int sub_C38BB0(...);
-int sub_C38BF0(...);
-int sub_C38C30(...);
-int sub_C38C70(...);
-int sub_C38CB0(...);
-int sub_C38CF0(...);
-int sub_C38D30(...);
-int sub_C38D70(...);
-int sub_C3A070(...);
-int sub_C3B400(...);
-int sub_C4EFF0(...);
-int sub_C4F040(...);
-int sub_C4F080(...);
-int sub_C4F0C0(...);
-int sub_C4F5D0(...);
-int sub_C4F610(...);
-int sub_C4F880(...);
-int sub_C4F8C0(...);
-int sub_C4F900(...);
-int sub_C4F940(...);
-int sub_C4F980(...);
-int sub_C4F9C0(...);
-int sub_C4FAC0(...);
-int sub_C4FB00(...);
-int sub_C4FB90(...);
-int sub_C4FBF0(...);
-int sub_C4FC30(...);
-int sub_C4FC70(...);
-int sub_C50400(...);
-int sub_C50B50(...);
-int sub_C52B00(...);
-int sub_C574B0(...);
 int sub_C5A610(...);
-int sub_C66310(...);
-int sub_C66350(...);
-int sub_C66390(...);
-int sub_C663D0(...);
-int sub_C66420(...);
-int sub_C66460(...);
-int sub_C664A0(...);
-int sub_C664E0(...);
-int sub_C66520(...);
-int sub_C66560(...);
-int sub_C665A0(...);
-int sub_C665E0(...);
-int sub_C66620(...);
-int sub_C66660(...);
-int sub_C666A0(...);
-int sub_C666E0(...);
-int sub_C66720(...);
-int sub_C66760(...);
-int sub_C667A0(...);
-int sub_C667E0(...);
-int sub_C66820(...);
-int sub_C66860(...);
-int sub_C668A0(...);
-int sub_C668E0(...);
-int sub_C66920(...);
-int sub_C66960(...);
-int sub_C66B80(...);
-int sub_C66C30(...);
-int sub_C66DD0(...);
-int sub_C67F20(...);
 int sub_C83760(...);
 int sub_C881B0(...);
 int sub_C89770(...);
-int sub_C89D10(...);
-int sub_C8A9E0(...);
 int sub_C8AED0(...);
 int sub_C928C0(...);
 int sub_C96EE0(...);
@@ -38121,7 +35891,6 @@ struct G4EmutlsObject { uint32_t size; uint32_t align; uint32_t offset; uintptr_
 extern G4EmutlsObject g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE;
 extern G4EmutlsObject g4_emutls_v__ZN5boost4asio6detail15keyword_tss_ptrIvE6value_E;
 extern G4EmutlsObject g4_emutls_v_hkMonitorStream__m_instance;
-extern G4EmutlsObject g4_emutls_v_hkThreadNumber;
 uint32_t * _emutls_get_address(unsigned int *a1);
 inline uint32_t * _emutls_get_address(G4EmutlsObject& o) { return _emutls_get_address(reinterpret_cast<unsigned int *>(&o)); }
 inline uint32_t * _emutls_get_address(const G4EmutlsObject& o) { return _emutls_get_address(reinterpret_cast<unsigned int *>(const_cast<G4EmutlsObject *>(&o))); }
@@ -38129,63 +35898,11 @@ template <typename T> inline uint32_t * _emutls_get_address(T *p) { return _emut
 inline uint32_t * _emutls_get_address(uintptr_t p) { return _emutls_get_address(reinterpret_cast<unsigned int *>(p)); }
 
 // === Constructor & Actor Forward Declarations ===
-namespace chatv2 {
-  namespace Connectivity {
-  } // namespace Connectivity
-} // namespace chatv2
-namespace chatv2 {
-  namespace Responses {
-  } // namespace Responses
-} // namespace chatv2
-namespace chatv2 {
-  namespace Responses {
-  } // namespace Responses
-} // namespace chatv2
-namespace glf {
-} // namespace glf
-namespace glf {
-  namespace fs2 {
-  } // namespace fs2
-} // namespace glf
 namespace glotv3 {
   namespace SingletonMutexedProcessor {
     int SingletonMutexedProcessor(uint32_t *a1, int a2, int a3, int a4);
   } // namespace SingletonMutexedProcessor
 } // namespace glotv3
-namespace glwebtools {
-} // namespace glwebtools
-namespace iap {
-} // namespace iap
-namespace iap {
-} // namespace iap
-namespace iap {
-} // namespace iap
-namespace iap {
-} // namespace iap
-namespace iap {
-} // namespace iap
-namespace iap {
-} // namespace iap
-namespace sociallib {
-} // namespace sociallib
-namespace sociallib {
-} // namespace sociallib
-namespace vox {
-} // namespace vox
-namespace vox {
-} // namespace vox
-namespace vox {
-} // namespace vox
-namespace vox {
-} // namespace vox
-namespace vox {
-} // namespace vox
-namespace vox {
-} // namespace vox
-namespace vox {
-  namespace vs {
-  } // namespace vs
-} // namespace vox
 int sub_AFC3F0(uint32_t *a1, char *s);
 template <typename A1> inline int sub_AFC3F0(A1 a1, const char *s) { return sub_AFC3F0((uint32_t *)(uintptr_t)a1, const_cast<char *>(s)); }
 
@@ -38429,8 +36146,6 @@ namespace glotv3 {
   }
 }
 
-namespace glf {
-}
 
 // Std string IDA aliases (sub_1938B70, sub_1939E60, sub_193A910)
 inline void sub_1938B70(void *a1) { g4_std::string::Destroy(a1); }
@@ -38591,16 +36306,12 @@ namespace vox { namespace VoxGroupsSnapshotsManager {
 namespace vox { namespace block_allocator {
   struct vox::block_allocator::Self *block_allocator(vox::block_allocator::Self *self, unsigned int a2);
 } }
-namespace gaia { namespace GaiaRequest {
-} }
 namespace glwebtools { namespace Thread {
   int (*RunInstance(glwebtools::Thread::Self *self))(uint32_t, uint32_t);
 } }
 namespace glf { namespace ThreadMgr {
   int (*OnStartThread(glf::ThreadMgr::Self *self))(uint32_t);
   int (*Init(glf::ThreadMgr::Self *self))(uint32_t);
-} }
-namespace sociallib { namespace SNSUserData {
 } }
 namespace ABundle {
   int init();
@@ -38629,8 +36340,6 @@ namespace gaia { namespace GaiaRequest {
   inline int opIndex(gaia::GaiaRequest::Self *a1, char **a2) { return opIndex((int)(uintptr_t)a1, a2); }
   inline int SetOperationCode(gaia::GaiaRequest::Self *a1, int a2) { return SetOperationCode((int)(uintptr_t)a1, a2); }
 // [Batch 9] removed ambiguous older template:   template <typename A1, typename A2, typename std::enable_if<!std::is_convertible<A2, glwebtools::Mutex::Self **>::value, int>::type = 0> inline int Construct(A1 a1, A2 a2) { return Construct((gaia::GaiaRequest::Self *)(uintptr_t)a1, (glwebtools::Mutex::Self **)(uintptr_t)a2); }
-} }
-namespace gaia { namespace ServiceRequest {
 } }
 namespace glwebtools { namespace Thread {
   template <typename T> inline int Sleep(T, unsigned int ms) { return Sleep(reinterpret_cast<glwebtools::Thread::Self *>((uintptr_t)ms)); }
@@ -38691,7 +36400,6 @@ int (*jinit_inverse_dct(int a1))(uint32_t *a1);
 uint32_t * jinit_huff_decoder(int a1);
 int jinit_d_main_controller(int a1, char a2);
 extern uint32_t g4_rapidjson_NullValue[4];
-void g4_rapidjson_NullValue_destroy(void *);
 template <typename F> inline void OpenSSLDie(F f, int l, const char *a) { OpenSSLDie(g4_arg_cast<const char *>(f), l, a); }
 template <typename A1> inline void * jinit_downsampler(A1 a1) { return jinit_downsampler(g4_arg_cast<uint32_t *>(a1)); }
 
@@ -38838,7 +36546,6 @@ extern g4_cxa_guard_t g4_guard_c719774b25[2];
 extern g4_cxa_guard_t g4_guard_c80cee66cf[2];
 extern g4_cxa_guard_t g4_guard_c8dd31fc0a[2];
 extern g4_cxa_guard_t g4_guard_c9624529fa[2];
-extern g4_cxa_guard_t g4_guard_cb0a2aaab6[2];
 extern g4_cxa_guard_t g4_guard_ce4de3d33d[2];
 extern g4_cxa_guard_t g4_guard_d08dd0f408[2];
 extern g4_cxa_guard_t g4_guard_d0ce01ec3c[2];
@@ -38850,7 +36557,6 @@ extern g4_cxa_guard_t g4_guard_d6159abe9e[2];
 extern g4_cxa_guard_t g4_guard_d82584e31a[2];
 extern g4_cxa_guard_t g4_guard_d940a9bded[2];
 extern g4_cxa_guard_t g4_guard_d9c9966ed1[2];
-extern g4_cxa_guard_t g4_guard_dacbb46656[2];
 extern g4_cxa_guard_t g4_guard_db374dfca1[2];
 extern g4_cxa_guard_t g4_guard_dc944a9c34[2];
 extern g4_cxa_guard_t g4_guard_e1eb5d03ef[2];
@@ -40377,7 +38083,6 @@ namespace highlights_array_struct {
   int removeTriangle(int a1, int a2);
   unsigned int bind(int a1, int a2, int a3, int a4, int a5);
   int opCall(int a1, uint32_t *a2, int a3);
-  int getMaxIndex();
   int AddLogger(int *a1);
   int AddLogger(const void **a1, int *a2);
   int RemoveAllLoggers();
@@ -40611,7 +38316,6 @@ namespace xmldata_example_struct {
 
 // Batch 5B: Missing namespaces, nested structs, static globals & external declarations
 namespace chatv2 { namespace System {
-  struct Self { uint8_t opaque[64]; };
   extern char * NIX_EOL;
 } }
 namespace glotv3 { namespace configuration {
@@ -40619,9 +38323,6 @@ namespace glotv3 { namespace configuration {
 } }
 namespace glwebtools {
   namespace ConsoleImplInterface { extern void * s_logLevel; }
-}
-namespace glf {
-  namespace LoadingReport { void * GetInstance(); }
 }
 namespace marisa { namespace grimoire { namespace io {
   namespace Writer { /* Self already defined */ void * Construct(void *self); }
@@ -40668,7 +38369,6 @@ namespace boost {
     }
   }
   namespace posix_time {
-    struct time_duration { uint8_t opaque[16]; };
     struct ptime { uint8_t opaque[16]; };
     struct millisec_posix_time_system_config { uint8_t opaque[16]; };
   }
@@ -40689,7 +38389,6 @@ namespace boost {
   namespace this_thread { int sleep(const boost::date_time::counted_time_rep<boost::posix_time::millisec_posix_time_system_config> *a1); }
   namespace asio {
     template <typename... A> inline bool asio_handler_is_continuation(A... a) { return g4_recovered_call<bool, 1>(&g4r_127dcd0, a...); }
-    namespace error { int get_ssl_category(); }
     namespace ip {
       struct tcp {
         uint8_t opaque[64];
@@ -40715,7 +38414,6 @@ namespace boost {
       namespace socket_ops {
         struct Self { uint8_t opaque[64]; };
         struct noop_deleter { uint8_t opaque[8]; };
-        template <typename ...Args> inline int close(Args...) { return 0; }
       }
       template <typename... Args> struct reactive_socket_accept_op {
         uint8_t opaque[64];
@@ -40747,7 +38445,6 @@ namespace boost {
 namespace chatv2 {
   namespace Responses {
     namespace Messages {
-      struct Self { uint8_t opaque[64]; };
       extern uintptr_t AVATAR;
       extern uintptr_t CREDENTIAL;
       extern uintptr_t ID;
@@ -40771,7 +38468,6 @@ extern uintptr_t g4_fnstatic_1b54e9463a[64];
 extern uintptr_t g4_fnstatic_1b88a1ecf4[64];
 extern uintptr_t g4_fnstatic_1f6f970258;
 extern uintptr_t g4_fnstatic_235f268a89[64];
-extern uint8_t g4_fnstatic_2401ef8b72[1024];
 extern uintptr_t g4_fnstatic_2405bc886a;
 extern uintptr_t g4_fnstatic_243e8f3061[64];
 extern uintptr_t g4_fnstatic_2469f3fa0d[64];
@@ -40799,13 +38495,11 @@ extern uint8_t g4_fnstatic_4b77f5626e[1024];
 extern uintptr_t g4_fnstatic_4ba97c92f5[64];
 extern uintptr_t g4_fnstatic_4d802b4039;
 extern uint8_t g4_fnstatic_4e63cd852d[1024];
-extern uint8_t g4_fnstatic_4ebcb74380[1024];
 extern uintptr_t g4_fnstatic_5010b9ba22[64];
 extern uintptr_t g4_fnstatic_538af4c790;
 extern uintptr_t g4_fnstatic_5544d82de2[64];
 extern uint8_t g4_fnstatic_558abf34a7[];
 extern const uint8_t g4_fnstatic_55badd6722[];
-extern uintptr_t g4_fnstatic_55bbc547e1;
 extern uint8_t g4_fnstatic_567d6b585a[];
 extern uintptr_t g4_fnstatic_581b20a6bd[64];
 extern uint8_t g4_fnstatic_58473961d8[];
@@ -40818,7 +38512,6 @@ extern uintptr_t g4_fnstatic_5edc344fd2[64];
 extern uintptr_t g4_fnstatic_5faf494a27[64];
 extern uint8_t g4_fnstatic_604cb83706[];
 extern uintptr_t g4_fnstatic_605b953bf5[64];
-extern uint8_t g4_fnstatic_615ab4152b[1024];
 extern uintptr_t g4_fnstatic_634bba05a6[64];
 extern uint8_t g4_fnstatic_6787f5077d[1024];
 extern uintptr_t g4_fnstatic_69eabb6420[64];
@@ -40826,7 +38519,6 @@ extern uintptr_t g4_fnstatic_69f150382b[64];
 extern uintptr_t g4_fnstatic_6af7250dec[64];
 extern char g4_fnstatic_6d9389d40e[50];
 extern uintptr_t g4_fnstatic_70fec2a8b9[64];
-extern uintptr_t g4_fnstatic_72b5a402d8;
 extern uint8_t g4_fnstatic_73344a3f5d[1024];
 extern uint8_t g4_fnstatic_734ff770bd[];
 extern uintptr_t g4_fnstatic_735d64f80e;
@@ -40849,7 +38541,6 @@ extern uint8_t g4_fnstatic_93dc20bf9e[];
 extern const uint32_t g4_fnstatic_95836cfefd[];
 extern const uint32_t g4_fnstatic_9676729256[];
 extern uintptr_t g4_fnstatic_97debe3d22[64];
-extern uintptr_t g4_fnstatic_9a8b85c263;
 extern uintptr_t g4_fnstatic_9b085563aa[64];
 extern uint8_t g4_fnstatic_9b6e2f00a4[];
 extern uintptr_t g4_fnstatic_9d08110647[64];
@@ -40865,7 +38556,6 @@ extern uint8_t g4_fnstatic_aaa2ccdcdc[1024];
 extern uint8_t g4_fnstatic_ac03424b86[];
 extern const uint32_t g4_fnstatic_ac47d74b61[];
 extern uintptr_t g4_fnstatic_accde38ab3[64];
-extern uintptr_t g4_fnstatic_adbeab3fbb[64];
 extern uintptr_t g4_fnstatic_adef253ceb[64];
 extern uint8_t g4_fnstatic_ae1e1d9c2d[];
 extern uintptr_t g4_fnstatic_aeb7d31a03[64];
@@ -40882,7 +38572,6 @@ extern uintptr_t g4_fnstatic_b977fcf5e3[64];
 extern uintptr_t g4_fnstatic_b9a2892b88[64];
 extern uintptr_t g4_fnstatic_bc409eceb7[64];
 extern uint8_t g4_fnstatic_bd0e8c3cc3[];
-extern uintptr_t g4_fnstatic_c2549983f6;
 extern uintptr_t g4_fnstatic_c402463645[64];
 extern uint8_t g4_fnstatic_c57c7dfe34[];
 extern uint8_t g4_fnstatic_c67d36d3b5[];
@@ -40909,7 +38598,6 @@ extern uintptr_t g4_fnstatic_eb19216e30[64];
 extern uintptr_t g4_fnstatic_ec81e02332;
 extern uint8_t g4_fnstatic_ecae1979f7[];
 extern uintptr_t g4_fnstatic_ed04fc2e38[64];
-extern uintptr_t g4_fnstatic_efad0bbe5e;
 extern uintptr_t g4_fnstatic_f10bd83e67;
 extern uintptr_t g4_fnstatic_f1af529e8e[64];
 extern uintptr_t g4_fnstatic_f78031612d[64];
@@ -41014,10 +38702,6 @@ namespace gaia { namespace GaiaRequest {
 namespace boost { namespace pool_default_user_allocator_n_6ecb77 {
   template <typename A1, typename std::enable_if<!(std::is_same<A1, boost::pool<boost::default_user_allocator_new_delete> *>::value), int>::type = 0> inline void Destroy(A1 a1) { boost::pool_default_user_allocator_n_6ecb77::Destroy(g4_arg_cast<boost::pool<boost::default_user_allocator_new_delete> *>(a1)); }
 } }
-namespace gaia { namespace Gaia_Seshat {
-} }
-namespace vox { namespace PriorityBank {
-} }
 namespace g4_std { namespace vector_gameswf_TextShaper_Shape_2b189a {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, int *>::value && std::is_same<A2, int>::value && std::is_same<A3, int *>::value), int>::type = 0> inline size_t M_insert_aux(A1 a1, A2 a2, A3 a3) { return g4_std::vector_gameswf_TextShaper_Shape_2b189a::M_insert_aux(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(a3)); }
 } }
@@ -41038,25 +38722,11 @@ namespace glotv3 { namespace Glotv3Logger {
 namespace g4_std { namespace deque_gaia_ServiceRequest_b3f9d1 {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, std::deque<gaia::ServiceRequest::Self *> *>::value && std::is_same<A2, gaia::ServiceRequest::Self **>::value), int>::type = 0> inline gaia::ServiceRequest::Self ** push_back(A1 a1, A2 a2) { return g4_std::deque_gaia_ServiceRequest_b3f9d1::push_back(g4_arg_cast<std::deque<gaia::ServiceRequest::Self *> *>(a1), g4_arg_cast<gaia::ServiceRequest::Self **>(a2)); }
 } }
-namespace gaia {
-// [Batch 9] removed ambiguous older template:   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(std::is_same<A1, Json::Value::Self *>::value && std::is_same<A2, int>::value && std::is_same<A3, const char **>::value && std::is_same<A4, int *>::value), int>::type = 0> inline int ExtractOptionalField_int_id_85ac4a(A1 a1, A2 a2, A3 a3, A4 a4) { return gaia::ExtractOptionalField_int_id_85ac4a(g4_arg_cast<Json::Value::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<const char **>(a3), g4_arg_cast<int *>(a4)); }
-// [Batch 9] removed ambiguous older template:   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(std::is_same<A1, Json::Value::Self *>::value && std::is_same<A2, int>::value && std::is_same<A3, const char **>::value && std::is_same<A4, int>::value), int>::type = 0> inline int ExtractOptionalField_string_601e68(A1 a1, A2 a2, A3 a3, A4 a4) { return gaia::ExtractOptionalField_string_601e68(g4_arg_cast<Json::Value::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<const char **>(a3), g4_arg_cast<int>(a4)); }
-}
-namespace gaia { namespace Gaia_Olympus {
-} }
 namespace g4_std { namespace vector_pair_unsigned_int_glwebt_200b3f {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, void **>::value && std::is_same<A2, char *>::value && std::is_same<A3, int *>::value), int>::type = 0> inline int M_insert_aux(A1 a1, A2 a2, A3 a3) { return g4_std::vector_pair_unsigned_int_glwebt_200b3f::M_insert_aux(g4_arg_cast<void **>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int *>(a3)); }
 } }
 namespace g4_std { namespace vector_pair_string_glwebtools_J_91bc19 {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, void **>::value && std::is_same<A2, char *>::value && std::is_same<A3, int>::value), int>::type = 0> inline uint32_t * M_insert_aux(A1 a1, A2 a2, A3 a3) { return g4_std::vector_pair_string_glwebtools_J_91bc19::M_insert_aux(g4_arg_cast<void **>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int>(a3)); }
-} }
-namespace glwebtools { namespace Json { namespace ValueIteratorBase {
-  // [Step 3: glwebtools::Json::ValueIteratorBase::Construct wired at end of header]
-} } }
-namespace glwebtools { namespace Json { namespace ValueConstIterator {
-  // [Step 3: glwebtools::Json::ValueConstIterator::Construct wired at end of header]
-} } }
-namespace sociallib { namespace SNSUserData {
 } }
 namespace vox { namespace VoxEngineInternal {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, pthread_mutex_t **>::value && std::is_same<A2, char *>::value), int>::type = 0> inline int GetGroupId(A1 a1, A2 a2) { return vox::VoxEngineInternal::GetGroupId(g4_arg_cast<pthread_mutex_t **>(a1), g4_arg_cast<char *>(a2)); }
@@ -41100,8 +38770,6 @@ namespace g4_std { namespace Deque_base_unsigned_int_f0086f {
 namespace g4_std { namespace vector_gaia_DataCenterConfig_0a0a5c {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, int *>::value && std::is_same<A2, gaia::DataCenterConfig::Self *>::value && std::is_same<A3, char *>::value), int>::type = 0> inline void M_insert_aux(A1 a1, A2 a2, A3 a3) { g4_std::vector_gaia_DataCenterConfig_0a0a5c::M_insert_aux(g4_arg_cast<int *>(a1), g4_arg_cast<gaia::DataCenterConfig::Self *>(a2), g4_arg_cast<char *>(a3)); }
 } }
-namespace gaia { namespace Gaia_Janus {
-} }
 namespace oi { namespace OfflineStore {
   template <typename A1> inline oi::OfflineStore::Self * GetInstance(A1) { return oi::OfflineStore::GetInstance(); }
 } }
@@ -41116,14 +38784,6 @@ namespace g4_std { namespace vector_gameswf_FaceProvider_Fac_a1321a {
 } }
 namespace glf { namespace debugger {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, int *>::value && std::is_same<A2, int>::value), int>::type = 0> inline int op_std_map_std_string_std_string_const(A1 a1, A2 a2) { return glf::debugger::op_std_map_std_string_std_string_const(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2)); }
-} }
-namespace glf { namespace ThreadMgr {
-} }
-namespace g4_std { namespace basic_string_char_char_traits_char_SA_77cf59 {
-// [Batch 9] removed ambiguous older template:   template <typename A1, typename std::enable_if<!(std::is_same<A1, std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *>::value), int>::type = 0> inline void Destroy(A1 a1) { g4_std::basic_string_char_char_traits_char_SA_77cf59::Destroy(g4_arg_cast<std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (int)0>> *>(a1)); }
-} }
-namespace glwebtools { namespace Thread {
-// [Batch 9] removed ambiguous older template:   template <typename A1, typename std::enable_if<!(std::is_same<A1, pthread_t **>::value), int>::type = 0> inline glwebtools::Thread::Self * Join(A1 a1) { return glwebtools::Thread::Join(g4_arg_cast<pthread_t **>(a1)); }
 } }
 namespace glwebtools { namespace TaskQueue {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, glwebtools::TaskQueue::Self *>::value && std::is_same<A2, glwebtools::Task::Self *>::value), int>::type = 0> inline int PopTask(A1 a1, A2 a2) { return glwebtools::TaskQueue::PopTask(g4_arg_cast<glwebtools::TaskQueue::Self *>(a1), g4_arg_cast<glwebtools::Task::Self *>(a2)); }
@@ -41143,15 +38803,11 @@ namespace iap { namespace TransactionManager { namespace CreationSettings {
 namespace savemanager { namespace Console {
   template <typename A1, typename A2> inline uint32_t * SetLogLevel(A1, A2) { return savemanager::Console::SetLogLevel(); }
 } }
-namespace vox { namespace ReverbHQParameters {
-} }
 namespace vox { namespace AmbienceInternal {
   template <typename A1, typename std::enable_if<!(std::is_same<A1, vox::AmbienceInternal::Self *>::value), int>::type = 0> inline int AddAmbiences(A1 a1) { return vox::AmbienceInternal::AddAmbiences(g4_arg_cast<vox::AmbienceInternal::Self *>(a1)); }
 } }
 namespace vox { namespace AmbienceFileReader {
   template <typename A1, typename std::enable_if<!(std::is_same<A1, vox::AmbienceFileReader::Self *>::value), int>::type = 0> inline void Destroy(A1 a1) { vox::AmbienceFileReader::Destroy(g4_arg_cast<vox::AmbienceFileReader::Self *>(a1)); }
-} }
-namespace vox { namespace VoxGroupsSnapshotsManager {
 } }
 namespace vox { namespace GroupManager {
   template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, uint32_t *>::value && std::is_same<A2, uint32_t *>::value), int>::type = 0> inline int AddGroup(A1 a1, A2 a2) { return vox::GroupManager::AddGroup(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2)); }
@@ -41170,8 +38826,6 @@ namespace AdpcmState {
 namespace GLFUtils {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int ToLowerCase(A1 a1, A2 a2, A3 a3) { return GLFUtils::ToLowerCase(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 }
-namespace Json { namespace Reader {
-} }
 namespace TiXmlHandle {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, TiXmlHandle::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int FirstChild(A1 a1, A2 a2) { return TiXmlHandle::FirstChild(g4_arg_cast<TiXmlHandle::Self *>(a1), g4_arg_cast<int>(a2)); }
 }
@@ -41239,8 +38893,6 @@ namespace g4_std { namespace vector_vector_vector_vector_int_40961b {
 namespace gaia {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gaia::Self *>::value)), int>::type = 0> inline gaia::Self * GetApplist(A1 a1) { return gaia::GetApplist(g4_arg_cast<gaia::Self *>(a1)); }
 }
-namespace gaia { namespace CrmPointcut {
-} }
 namespace gaia { namespace GaiaRequest {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gaia::GaiaRequest::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline gaia::GaiaRequest::Self * GetAccessToken(A1 a1, A2 a2) { return gaia::GaiaRequest::GetAccessToken(g4_arg_cast<gaia::GaiaRequest::Self *>(a1), g4_arg_cast<int>(a2)); }
   template <typename A1, typename A2, typename A3> inline int GetEtag(A1 a1, A2, A3) { return gaia::GaiaRequest::GetEtag(g4_arg_cast<gaia::GaiaRequest::Self *>(a1)); }
@@ -41309,8 +38961,6 @@ namespace glf { namespace fs2 { namespace Path {
 } } }
 namespace glotv3 { namespace AsyncHTTPClient {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glotv3::AsyncHTTPClient::Self *>::value && g4_can_pass<A2, const boost::system::error_code::Self *>::value)), int>::type = 0> inline int HandleWriteRequest(A1 a1, A2 a2) { return glotv3::AsyncHTTPClient::HandleWriteRequest(g4_arg_cast<glotv3::AsyncHTTPClient::Self *>(a1), g4_arg_cast<const boost::system::error_code::Self *>(a2)); }
-} }
-namespace glotv3 { namespace EventList {
 } }
 namespace glotv3 { namespace SingletonMutexedProcessor {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glotv3::SingletonMutexedProcessor::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int GetEventBatchSizeMaximum(A1 a1, A2 a2) { return glotv3::SingletonMutexedProcessor::GetEventBatchSizeMaximum(g4_arg_cast<glotv3::SingletonMutexedProcessor::Self *>(a1), g4_arg_cast<int>(a2)); }
@@ -42102,7 +39752,6 @@ namespace g4_std { namespace map_string_string_7c7b5d {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline uint32_t * opIndex(A1 a1, A2 a2) { return g4_std::map_string_string_7c7b5d::opIndex(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
 } }
 namespace g4_std { namespace ostream {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline uint32_t * flush(A1 a1) { return g4_std::ostream::flush(g4_arg_cast<uint32_t *>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline uint32_t * op_shl_int(A1 a1, A2 a2) { return g4_std::ostream::op_shl_int(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint8_t>::value)), int>::type = 0> inline uint32_t * put(A1 a1, A2 a2) { return g4_std::ostream::put(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint8_t>(a2)); }
 } }
@@ -42145,8 +39794,6 @@ namespace g4_std { namespace vector_string_86c307 {
 namespace g4_std { namespace vector_vox_Group_vox_SAllocator_af16e1 {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, unsigned int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline void M_fill_insert(A1 a1, A2 a2, A3 a3, A4 a4) { g4_std::vector_vox_Group_vox_SAllocator_af16e1::M_fill_insert(g4_arg_cast<int *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<int>(a4)); }
 } }
-namespace gaia {
-}
 namespace gaia { namespace BaseJSONServiceResponse {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gaia::BaseJSONServiceResponse::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { gaia::BaseJSONServiceResponse::Destroy(g4_arg_cast<gaia::BaseJSONServiceResponse::Self *>(a1)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gaia::BaseJSONServiceResponse::Self *>::value)), int>::type = 0> inline gaia::BaseJSONServiceResponse::Self * GetJSONMessage(A1 a1) { return gaia::BaseJSONServiceResponse::GetJSONMessage(g4_arg_cast<gaia::BaseJSONServiceResponse::Self *>(a1)); }
@@ -42201,8 +39848,6 @@ namespace glf {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glf::Self *>::value)), int>::type = 0> inline int * allocateEphemeralAllocation(A1 a1) { return glf::allocateEphemeralAllocation(g4_arg_cast<glf::Self *>(a1)); }
   template <typename A1, typename A2> inline int * allocateEphemeralAllocation(A1 a1, A2) { return glf::allocateEphemeralAllocation(g4_arg_cast<glf::Self *>(a1)); }
 }
-namespace glf { namespace AnalogicStick {
-} }
 namespace glf { namespace ArchiveManager {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glf::ArchiveManager::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> inline int DoesCityFileExist(A1 a1, A2 a2) { return glf::ArchiveManager::DoesCityFileExist(g4_arg_cast<glf::ArchiveManager::Self *>(a1), g4_arg_cast<char *>(a2)); }
 } }
@@ -42348,11 +39993,6 @@ namespace glwebtools { namespace JSONValue { namespace op_std {
 namespace glwebtools { namespace Job {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Job::Self *>::value)), int>::type = 0> inline glwebtools::Job::Self * Reset(A1 a1) { return glwebtools::Job::Reset(g4_arg_cast<glwebtools::Job::Self *>(a1)); }
 } }
-namespace glwebtools { namespace Json { namespace Reader {
-} } }
-namespace glwebtools { namespace Json { namespace ValueIterator {
-  // [Step 3: glwebtools::Json::ValueIterator::Construct wired at end of header]
-} } }
 namespace glwebtools { namespace Json { namespace ValueIteratorBase {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Json::ValueIteratorBase::Self *>::value)), int>::type = 0> inline int decrement(A1 a1) { return glwebtools::Json::ValueIteratorBase::decrement(g4_arg_cast<glwebtools::Json::ValueIteratorBase::Self *>(a1)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Json::ValueIteratorBase::Self *>::value)), int>::type = 0> inline int increment(A1 a1) { return glwebtools::Json::ValueIteratorBase::increment(g4_arg_cast<glwebtools::Json::ValueIteratorBase::Self *>(a1)); }
@@ -42482,9 +40122,6 @@ namespace vox { namespace Mutex {
 namespace vox { namespace NativePlaylistsManager {
   // [Step 3: vox::NativePlaylistsManager::Construct wired at end of header]
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, vox::NativePlaylistsManager::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline void Init(A1 a1, A2 a2) { vox::NativePlaylistsManager::Init(g4_arg_cast<vox::NativePlaylistsManager::Self *>(a1), g4_arg_cast<int>(a2)); }
-} }
-namespace vox { namespace PlaylistElement {
-  // [Step 3: vox::PlaylistElement::Construct wired at end of header]
 } }
 namespace vox { namespace PriorityBankManager {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, pthread_mutex_t **>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> inline int GetPriorityBankId(A1 a1, A2 a2) { return vox::PriorityBankManager::GetPriorityBankId(g4_arg_cast<pthread_mutex_t **>(a1), g4_arg_cast<char *>(a2)); }
@@ -42688,8 +40325,6 @@ namespace gaia { namespace GLUID {
 namespace gaia { namespace GaiaRequest {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int SetOperationCode(A1 a1, A2 a2) { return gaia::GaiaRequest::SetOperationCode(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 } }
-namespace gaia { namespace Gaia_Seshat {
-} }
 namespace glf {
   template <typename A1, typename A2, typename A3, typename A4> inline void * Memset(A1 a1, A2 a2, A3 a3, A4) { return glf::Memset(g4_arg_cast<glf::Self *>(a1), g4_arg_cast<void *>(a2), g4_arg_cast<size_t>(a3)); }
 }
@@ -42700,16 +40335,11 @@ namespace glf { namespace fs2 { namespace Path {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glf::fs2::Path::Self *>::value)), int>::type = 0> inline int HasRootDirectory(A1 a1) { return glf::fs2::Path::HasRootDirectory(g4_arg_cast<glf::fs2::Path::Self *>(a1)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glf::fs2::Path::Self *>::value)), int>::type = 0> inline int HasRootName(A1 a1) { return glf::fs2::Path::HasRootName(g4_arg_cast<glf::fs2::Path::Self *>(a1)); }
 } } }
-namespace glf { namespace io2 { namespace FileMgr {
-} } }
 namespace glotv3 { namespace Fs {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, const char **>::value)), int>::type = 0> inline uint64_t getFreeSpace(A1 a1) { return glotv3::Fs::getFreeSpace(g4_arg_cast<const char **>(a1)); }
 } }
 namespace glwebtools { namespace Codec {
   template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int DecodeBase64(A1 a1, A2 a2, A3 a3, A4 a4, A5) { return glwebtools::Codec::DecodeBase64(g4_arg_cast<glwebtools::Codec::Self *>(a1), g4_arg_cast<const char *>(a2), g4_arg_cast<uint8_t *>(a3), g4_arg_cast<void *>(a4)); }
-} }
-namespace glwebtools { namespace GlWebTools {
-  // [Step 3: glwebtools::GlWebTools::Construct wired at end of header]
 } }
 namespace glwebtools { namespace OpenSSL {
   template <typename A1> inline void Destroy(A1) { glwebtools::OpenSSL::Destroy(); }
@@ -42847,9 +40477,6 @@ namespace Json { namespace ValueIterator {
 namespace Json { namespace ValueIteratorBase {
   Json::ValueIteratorBase::Self *Construct(Json::ValueIteratorBase::Self *self);
 } }
-namespace boost { namespace thread {
-  // [Step 2: boost::thread::Construct wired at end of header]
-} }
 namespace chatv2 { namespace Connectivity { namespace HTTPResponse {
   chatv2::Connectivity::HTTPResponse::Self *Construct( chatv2::Connectivity::HTTPResponse::Self *self);
 } } }
@@ -42910,12 +40537,8 @@ namespace glf { namespace fs2 { namespace Path {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glf::fs2::Path::Self *>::value)), int>::type = 0> inline bool Empty(A1 a1) { return glf::fs2::Path::Empty(g4_arg_cast<glf::fs2::Path::Self *>(a1)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glf::fs2::Path::Self *>::value)), int>::type = 0> inline glf::fs2::Path::Self * String(A1 a1) { return glf::fs2::Path::String(g4_arg_cast<glf::fs2::Path::Self *>(a1)); }
 } } }
-namespace glf { namespace io2 { namespace FileMgr {
-} } }
 extern "C" uint32_t *g4r_d79c00(uint32_t *, uint32_t *);  // C1(intrusive_ptr<CAnimationSet> const&), recovered
 extern "C" uint32_t *g4r_d7ab50(int32_t *, int32_t);       // C1(CColladaDatabase const&), recovered
-namespace glotv3 { namespace EventList {
-} }
 namespace glwebtools { namespace Json { namespace Features {
   glwebtools::Json::Features::Self *Construct(glwebtools::Json::Features::Self *self);
 } } }
@@ -42955,8 +40578,6 @@ namespace marisa { namespace grimoire { namespace vector { namespace BitVector {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, marisa::grimoire::vector::BitVector::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline unsigned int rank1(A1 a1, A2 a2) { return marisa::grimoire::vector::BitVector::rank1(g4_arg_cast<marisa::grimoire::vector::BitVector::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, marisa::grimoire::vector::BitVector::Self *>::value && g4_can_pass<A2, marisa::grimoire::io::Writer::Self *>::value)), int>::type = 0> inline char write(A1 a1, A2 a2) { return marisa::grimoire::vector::BitVector::write(g4_arg_cast<marisa::grimoire::vector::BitVector::Self *>(a1), g4_arg_cast<marisa::grimoire::io::Writer::Self *>(a2)); }
 } } } }
-namespace sociallib { namespace SNSUserData {
-} }
 namespace vox { namespace VoxEngineInternal {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, long double>::value && g4_can_pass<A2, vox::VoxEngineInternal::Self *>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> inline int PauseGroup(A1 a1, A2 a2, A3 a3) { return vox::VoxEngineInternal::PauseGroup(0.0L, g4_arg_cast<vox::VoxEngineInternal::Self *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<float>(a3)); }  // G4: callers omit the phantom x87 st0 arg
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, long double>::value && g4_can_pass<A2, vox::PriorityBankManager::Self **>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> inline int PlayGroup(A1 a1, A2 a2, A3 a3) { return vox::VoxEngineInternal::PlayGroup(0.0L, g4_arg_cast<vox::PriorityBankManager::Self **>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<float>(a3)); }  // G4: callers omit the phantom x87 st0 arg
@@ -43051,9 +40672,6 @@ namespace Json { namespace Features {
 namespace Json { namespace ValueIteratorBase {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Json::ValueIteratorBase::Self *>::value)), int>::type = 0> inline Json::ValueIteratorBase::Self * Construct(A1 a1) { return Json::ValueIteratorBase::Construct(g4_arg_cast<Json::ValueIteratorBase::Self *>(a1)); }
 } }
-namespace chatv2 { namespace Responses { namespace ClientResponse {
-  // [Step 2: chatv2::Responses::ClientResponse::ClientResponse wired at end of header]
-} } }
 namespace g4_std { namespace Deque_base_gaia_ServiceRequest_c68e26 {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, std::_Deque_base<gaia::ServiceRequest::Self *> *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int M_initialize_map(A1 a1, A2 a2) { return g4_std::Deque_base_gaia_ServiceRequest_c68e26::M_initialize_map(g4_arg_cast<std::_Deque_base<gaia::ServiceRequest::Self *> *>(a1), g4_arg_cast<unsigned int>(a2)); }
 } }
@@ -43084,8 +40702,6 @@ namespace g4_std { namespace map_string_VIPSettingStorage_5b10c4 {
 namespace gaia { namespace Console {
   template <typename A1, typename A2> inline uint32_t * SetLogLevel(A1, A2) { return gaia::Console::SetLogLevel(); }
 } }
-namespace gaia { namespace DataCenterConfig {
-} }
 namespace gaia { namespace GaiaRequest {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gaia::GaiaRequest::Self *>::value)), int>::type = 0> inline int GetResponseCode(A1 a1) { return gaia::GaiaRequest::GetResponseCode(g4_arg_cast<gaia::GaiaRequest::Self *>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int SetEtag(A1 a1, A2 a2) { return gaia::GaiaRequest::SetEtag(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
@@ -43094,19 +40710,9 @@ namespace gaia { namespace GaiaRequest {
 namespace gaia { namespace Gaia_GlobalDeviceID {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia_GlobalDeviceID::Self *>::value && g4_can_pass<A2, gaia::GaiaRequest::Self *>::value)), int>::type = 0> inline int AssignGlobalId(A1 a1, A2 a2) { return gaia::Gaia_GlobalDeviceID::AssignGlobalId(g4_arg_cast<gaia::Gaia_GlobalDeviceID::Self *>(a1), g4_arg_cast<gaia::GaiaRequest::Self *>(a2)); }
 } }
-namespace gaia { namespace Gaia_Hermes {
-} }
-namespace gaia { namespace Gaia_Iris {
-} }
 namespace gaia { namespace Gaia_Janus {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia_Janus::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, uint32_t *>::value && g4_can_pass<A6, char>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, int>::value)), int>::type = 0> inline int RefreshAccessToken(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return gaia::Gaia_Janus::RefreshAccessToken(g4_arg_cast<gaia::Gaia_Janus::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<uint32_t *>(a5), g4_arg_cast<char>(a6), g4_arg_cast<int>(a7), g4_arg_cast<int>(a8)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia_Janus::Self *>::value && g4_can_pass<A2, gaia::GaiaRequest::Self *>::value)), int>::type = 0> inline int StartAndAuthorizeJanus(A1 a1, A2 a2) { return gaia::Gaia_Janus::StartAndAuthorizeJanus(g4_arg_cast<gaia::Gaia_Janus::Self *>(a1), g4_arg_cast<gaia::GaiaRequest::Self *>(a2)); }
-} }
-namespace gaia { namespace Gaia_Olympus {
-} }
-namespace gaia { namespace Gaia_Osiris {
-} }
-namespace gaia { namespace Gaia_Seshat {
 } }
 namespace gaia { namespace ServiceRequest {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int SetRawResponse(A1 a1, A2 a2) { return gaia::ServiceRequest::SetRawResponse(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
@@ -43123,27 +40729,17 @@ namespace glf { namespace PropertyMap {
 namespace glf { namespace TaskGroupScope {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glf::TaskGroupScope::Self *>::value && g4_can_pass<A2, glf::task_detail::Group::Self *>::value)), int>::type = 0> inline bool HasPendingTask(A1 a1, A2 a2) { return glf::TaskGroupScope::HasPendingTask(g4_arg_cast<glf::TaskGroupScope::Self *>(a1), g4_arg_cast<glf::task_detail::Group::Self *>(a2)); }
 } }
-namespace glf { namespace ThreadMgr {
-} }
 namespace glf { namespace io2 { namespace FileMgr {
   template <typename A1> inline void * Get(A1) { return glf::io2::FileMgr::Get(); }
 } } }
-namespace glotv3 { namespace SingletonMutexedProcessor {
-  // [Step 2: glotv3::SingletonMutexedProcessor::QueueForWriting wired at end of header]
-  // [Step 2: glotv3::SingletonMutexedProcessor::Destroy wired at end of header]
-} }
 namespace glotv3 { namespace configuration {
   extern uintptr_t DEFAULT_UDID;
   extern uintptr_t DEFAULT_HDIDFV;
   extern uintptr_t DEFAULT_PHID;
 } }
-namespace glwebtools { namespace JsonReader {
-} }
 namespace glwebtools { namespace JsonReader { namespace Iterator {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::JsonReader::Iterator::Self *>::value && g4_can_pass<A2, const glwebtools::JsonReader::Iterator::Self *>::value) || (g4_can_pass<A1, glwebtools::Json::ValueIterator::Self *>::value && g4_can_pass<A2, glwebtools::Json::ValueIterator::Self *>::value)), int>::type = 0> inline glwebtools::JsonReader::Iterator::Self * Construct(A1 a1, A2 a2) { return glwebtools::JsonReader::Iterator::Construct(g4_arg_cast<glwebtools::JsonReader::Iterator::Self *>(a1), g4_arg_cast<const glwebtools::JsonReader::Iterator::Self *>(a2)); }
 } } }
-namespace grapher {
-}
 namespace iap { namespace Command {
   int ExecuteAction(iap::Command::Self *self, char *a2); template <typename... A> inline int ExecuteAction(A&&... a) { return g4_adapt_call(static_cast<int (*)(iap::Command::Self *, char *)>(&ExecuteAction), a...); } // was a catch-all stub returning 0; real definition exists
 } }
@@ -43155,9 +40751,6 @@ namespace marisa { namespace grimoire { namespace trie { namespace Tail {
 } } } }
 namespace sociallib { namespace SNSRequestState {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int writeStringParam(A1 a1, A2 a2) { return sociallib::SNSRequestState::writeStringParam(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-} }
-namespace vox { namespace ReverbHQPresetBank {
-  // [Step 2: vox::ReverbHQPresetBank::ReverbHQPresetBank wired at end of header]
 } }
 namespace vox { namespace VoxEngineInternal {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, pthread_mutex_t **>::value && g4_can_pass<A2, unsigned int>::value && g4_can_pass<A3, char *>::value && g4_can_pass<A4, size_t>::value)), int>::type = 0> inline int GetGroupName(A1 a1, A2 a2, A3 a3, A4 a4) { return vox::VoxEngineInternal::GetGroupName(g4_arg_cast<pthread_mutex_t **>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<size_t>(a4)); }
@@ -43345,16 +40938,6 @@ namespace g4_std { namespace vector_grapher_ActorProperty_gr_41e2c5 {
 namespace gaia { namespace GaiaRequest {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gaia::GaiaRequest::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { gaia::GaiaRequest::Destroy(g4_arg_cast<gaia::GaiaRequest::Self *>(a1)); }
 } }
-namespace gaia { namespace Gaia_Hermes {
-} }
-namespace gaia { namespace Gaia_Janus {
-} }
-namespace gaia { namespace Gaia_Olympus {
-} }
-namespace gaia { namespace Gaia_Osiris {
-} }
-namespace gaia { namespace Gaia_Pandora {
-} }
 namespace gaia { namespace Gaia_Seshat {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia_Seshat::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, std::vector<gaia::BaseJSONServiceResponse::Self> *>::value && g4_can_pass<A4, char>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline int ListMatchers(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return gaia::Gaia_Seshat::ListMatchers(g4_arg_cast<gaia::Gaia_Seshat::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<std::vector<gaia::BaseJSONServiceResponse::Self> *>(a3), g4_arg_cast<char>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }
 } }
@@ -43371,9 +40954,6 @@ namespace glotv3 { namespace configuration {
 namespace marisa { namespace grimoire { namespace vector { namespace BitVector {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, marisa::grimoire::vector::BitVector::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int select1(A1 a1, A2 a2) { return marisa::grimoire::vector::BitVector::select1(g4_arg_cast<marisa::grimoire::vector::BitVector::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
 } } } }
-namespace std {
-  // [Step 2: std::memcpy wired at end of header]
-}
 namespace vox { namespace AccessController {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, vox::AccessController::Self *>::value)), int>::type = 0> inline pthread_mutex_t * GetReadAccess(A1 a1) { return vox::AccessController::GetReadAccess(g4_arg_cast<vox::AccessController::Self *>(a1)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, pthread_mutex_t **>::value)), int>::type = 0> inline pthread_mutex_t * ReleaseReadAccess(A1 a1) { return vox::AccessController::ReleaseReadAccess(g4_arg_cast<pthread_mutex_t **>(a1)); }
@@ -43408,10 +40988,6 @@ namespace Json { namespace PathArgument {
 namespace boost { namespace assertion { namespace detail {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline void assertion_failed_msg_char_id_2f5b3e(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6) { boost::assertion::detail::assertion_failed_msg_char_id_2f5b3e(g4_arg_cast<boost::assertion::detail::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<char *>(a4), g4_arg_cast<const char *>(a5)); }
 } } }
-namespace boost { namespace unordered { namespace detail { namespace table_unordered_map_allocator_28cd55 {
-} } } }
-namespace boost { namespace unordered { namespace detail { namespace table_unordered_map_allocator_94335c {
-} } } }
 namespace gaia { namespace utils {
   template <typename A1> inline int GetMaxParalelRequests(A1) { return gaia::utils::GetMaxParalelRequests(); }
   template <typename A1> inline int64_t GetUnixTimeStampInMillisec(A1) { return gaia::utils::GetUnixTimeStampInMillisec(); }
@@ -43470,8 +41046,6 @@ namespace grapher {
 namespace iap { namespace TransactionManager {
   template <typename A1> inline int RestoreTransactions(A1) { return iap::TransactionManager::RestoreTransactions(); }
 } }
-namespace sociallib {
-}
 namespace vox {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline uint32_t * json_parse(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6) { return vox::json_parse(g4_arg_cast<vox::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<char **>(a3), g4_arg_cast<char **>(a4), g4_arg_cast<vox::Self *>(a5)); }
   template <typename A1> inline int neonInstructionsPresent(A1) { return vox::neonInstructionsPresent(); }
@@ -43578,12 +41152,8 @@ namespace g4_std { namespace Rb_tree_string_pair_string_const_4216e3 {
 namespace g4_std { namespace vector_Json_PathArgument_b5c2fb {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int M_insert_aux(A1 a1, A2 a2, A3 a3) { return g4_std::vector_Json_PathArgument_b5c2fb::M_insert_aux(g4_arg_cast<int *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3)); }
 } }
-namespace gaia { namespace Gaia_Hermes {
-} }
 namespace gaia { namespace Gaia_Janus {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia_Janus::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> inline int StartAndAuthorizeJanus(A1 a1, A2 a2, A3 a3) { return gaia::Gaia_Janus::StartAndAuthorizeJanus(g4_arg_cast<gaia::Gaia_Janus::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3)); }
-} }
-namespace gaia { namespace Gaia_Seshat {
 } }
 namespace glf {
   template <typename A1, typename A2, typename A3, typename A4> inline int Strncmp(A1 a1, A2 a2, A3 a3, A4) { return glf::Strncmp(g4_arg_cast<glf::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<size_t>(a3)); }
@@ -43607,10 +41177,6 @@ namespace marisa { namespace grimoire { namespace trie { namespace Tail {
 namespace marisa { namespace grimoire { namespace vector { namespace BitVector {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, marisa::grimoire::vector::BitVector::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int select0(A1 a1, A2 a2) { return marisa::grimoire::vector::BitVector::select0(g4_arg_cast<marisa::grimoire::vector::BitVector::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
 } } } }
-namespace oi { namespace OfflineStore {
-} }
-namespace vox { namespace PriorityBankManager {
-} }
 namespace vox { namespace VoxEngineInternal {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, pthread_mutex_t **>::value && g4_can_pass<A2, vox::Vox3DGeneralParameters *>::value)), int>::type = 0> inline pthread_mutex_t * Get3DGeneralParameter(A1 a1, A2 a2) { return vox::VoxEngineInternal::Get3DGeneralParameter(g4_arg_cast<pthread_mutex_t **>(a1), g4_arg_cast<vox::Vox3DGeneralParameters *>(a2)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, pthread_mutex_t **>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int *>::value)), int>::type = 0> inline pthread_mutex_t * Get3DGeneralParameteri(A1 a1, A2 a2, A3 a3) { return vox::VoxEngineInternal::Get3DGeneralParameteri(g4_arg_cast<pthread_mutex_t **>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(a3)); }
@@ -43626,9 +41192,6 @@ namespace vox { namespace VoxEngineInternal {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, pthread_mutex_t **>::value && g4_can_pass<A2, float>::value && g4_can_pass<A3, float>::value && g4_can_pass<A4, float>::value && g4_can_pass<A5, float>::value && g4_can_pass<A6, float>::value && g4_can_pass<A7, float>::value)), int>::type = 0> inline pthread_mutex_t * Set3DListenerOrientation(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return vox::VoxEngineInternal::Set3DListenerOrientation(g4_arg_cast<pthread_mutex_t **>(a1), g4_arg_cast<float>(a2), g4_arg_cast<float>(a3), g4_arg_cast<float>(a4), g4_arg_cast<float>(a5), g4_arg_cast<float>(a6), g4_arg_cast<float>(a7)); }
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, pthread_mutex_t **>::value && g4_can_pass<A2, float>::value && g4_can_pass<A3, float>::value && g4_can_pass<A4, float>::value)), int>::type = 0> inline pthread_mutex_t * Set3DListenerPosition(A1 a1, A2 a2, A3 a3, A4 a4) { return vox::VoxEngineInternal::Set3DListenerPosition(g4_arg_cast<pthread_mutex_t **>(a1), g4_arg_cast<float>(a2), g4_arg_cast<float>(a3), g4_arg_cast<float>(a4)); }
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, pthread_mutex_t **>::value && g4_can_pass<A2, float>::value && g4_can_pass<A3, float>::value && g4_can_pass<A4, float>::value)), int>::type = 0> inline pthread_mutex_t * Set3DListenerVelocity(A1 a1, A2 a2, A3 a3, A4 a4) { return vox::VoxEngineInternal::Set3DListenerVelocity(g4_arg_cast<pthread_mutex_t **>(a1), g4_arg_cast<float>(a2), g4_arg_cast<float>(a3), g4_arg_cast<float>(a4)); }
-} }
-namespace xmldata { namespace DataManager {
-  // [Step 2: xmldata::DataManager::LogError wired at end of header]
 } }
 
 // Batch 13A: OOL decls, missing stubs, SFINAE & arity adapters from build 14
@@ -43884,8 +41447,6 @@ namespace g4_std { namespace deque_shared_ptr_thread_c8d33b {
 namespace g4_std { namespace vector_sociallib_SNSLikeData_4d2cfa {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int M_insert_aux(A1 a1, A2 a2, A3 a3) { return g4_std::vector_sociallib_SNSLikeData_4d2cfa::M_insert_aux(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 } }
-namespace gaia { namespace Gaia_Osiris {
-} }
 namespace glwebtools { namespace Codec {
   template <typename A1, typename A2, typename A3, typename A4> inline int GenerateMD5(A1 a1, A2 a2, A3 a3, A4) { return glwebtools::Codec::GenerateMD5(g4_arg_cast<glwebtools::Codec::Self *>(a1), g4_arg_cast<size_t>(a2), g4_arg_cast<unsigned int>(a3)); }
 } }
@@ -43985,10 +41546,6 @@ namespace g4_std { namespace list_LevelObject_22413e {
 namespace g4_std { namespace vector_sociallib_SNSLeaderboard_8ac9a4 {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, char **>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> inline int M_insert_aux(A1 a1, A2 a2, A3 a3) { return g4_std::vector_sociallib_SNSLeaderboard_8ac9a4::M_insert_aux(g4_arg_cast<char **>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<uint32_t *>(a3)); }
 } }
-namespace gaia { namespace Gaia_Janus {
-} }
-namespace gaia { namespace Gaia_Olympus {
-} }
 extern "C" uint32_t *g4_CColladaFactory_createMaterialRenderer(uint32_t *sret, uint32_t self, uint32_t db, uint32_t driver, uint32_t effect, char *name, char *techName, uint32_t root);
 namespace glotv3 { namespace Porting {
   template <typename A1, typename A2> inline bool SetThreadPriority(A1 a1, A2) { return glotv3::Porting::SetThreadPriority(g4_arg_cast<glotv3::Porting::Self *>(a1)); }
@@ -43997,8 +41554,6 @@ namespace glotv3 { namespace SingletonMutexedProcessor {
   void EncryptEncodeParameters(Self *self, int a2);
   template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, Self *>::value && g4_can_pass<A2, int>::value), int>::type = 0>
   inline void EncryptEncodeParameters(A1 a1, A2 a2) { EncryptEncodeParameters(g4_arg_cast<Self *>(a1), g4_arg_cast<int>(a2)); }
-} }
-namespace glwebtools { namespace GlWebTools {
 } }
 namespace glwebtools { namespace Json { namespace Features {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Json::Features::Self *>::value)), int>::type = 0> inline glwebtools::Json::Features::Self * all(A1 a1) { return glwebtools::Json::Features::all(g4_arg_cast<glwebtools::Json::Features::Self *>(a1)); }
@@ -44097,17 +41652,11 @@ namespace g4_std { namespace Rb_tree_sociallib_ClientSNSEnum_867a4c {
 namespace g4_std { namespace Rb_tree_string_pair_string_const_8e26f5 {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, void **>::value)), int>::type = 0> inline void M_erase(A1 a1, A2 a2) { g4_std::Rb_tree_string_pair_string_const_8e26f5::M_erase(g4_arg_cast<int>(a1), g4_arg_cast<void **>(a2)); }
 } }
-namespace gaia { namespace Gaia_Hermes {
-} }
-namespace gaia { namespace Gaia_Seshat {
-} }
 namespace glotv3 { namespace Fs {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, const char **>::value)), int>::type = 0> inline bool ExistsPathAndIsNotEmpty(A1 a1) { return glotv3::Fs::ExistsPathAndIsNotEmpty(g4_arg_cast<const char **>(a1)); }
 } }
 namespace glotv3 { namespace Porting {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, void **>::value)), int>::type = 0> inline int DecodeBase64DecryptXXTEA(A1 a1, A2 a2) { return glotv3::Porting::DecodeBase64DecryptXXTEA(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<void **>(a2)); }
-} }
-namespace glwebtools { namespace GlWebTools {
 } }
 namespace rapidjson {
   template <typename... T> struct GenericStringBuffer {
@@ -46980,8 +44529,6 @@ namespace g4_std { namespace vector_vox_vs_VSAudioSegment_vo_f7c674 {
 namespace g4_std { namespace vector_vox_vs_VSEnvelopePoint_v_d724a6 {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, int *>::value)), int>::type = 0> inline int M_insert_aux(A1 a1, A2 a2, A3 a3) { return g4_std::vector_vox_vs_VSEnvelopePoint_v_d724a6::M_insert_aux(g4_arg_cast<int>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int *>(a3)); }
 } }
-namespace gaia { namespace Gaia_Hermes {
-} }
 namespace gaia { namespace Gaia_Iris {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia_Iris::Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, void **>::value && g4_can_pass<A4, int *>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, char>::value && g4_can_pass<A8, int>::value && g4_can_pass<A9, int>::value)), int>::type = 0> inline int GetAsset(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return gaia::Gaia_Iris::GetAsset(g4_arg_cast<gaia::Gaia_Iris::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<void **>(a3), g4_arg_cast<int *>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<char>(a7), g4_arg_cast<int>(a8), g4_arg_cast<int>(a9)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename A10, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia_Iris::Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, void **>::value && g4_can_pass<A5, int *>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, char>::value && g4_can_pass<A9, int>::value && g4_can_pass<A10, int>::value)), int>::type = 0> inline int GetAssetCheckEtag(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9, A10 a10) { return gaia::Gaia_Iris::GetAssetCheckEtag(g4_arg_cast<gaia::Gaia_Iris::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<void **>(a4), g4_arg_cast<int *>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<char>(a8), g4_arg_cast<int>(a9), g4_arg_cast<int>(a10)); }
@@ -46993,10 +44540,6 @@ namespace gaia { namespace Gaia_Janus {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia_Janus::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, char>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value)), int>::type = 0> inline int AuthorizeExclusive(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return gaia::Gaia_Janus::AuthorizeExclusive(g4_arg_cast<gaia::Gaia_Janus::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<char>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia_Janus::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, const void **>::value && g4_can_pass<A5, uint32_t *>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, char>::value && g4_can_pass<A8, int>::value && g4_can_pass<A9, int>::value)), int>::type = 0> inline int CheckForConflictingCredentials(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return gaia::Gaia_Janus::CheckForConflictingCredentials(g4_arg_cast<gaia::Gaia_Janus::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<const void **>(a4), g4_arg_cast<uint32_t *>(a5), g4_arg_cast<int>(a6), g4_arg_cast<char>(a7), g4_arg_cast<int>(a8), g4_arg_cast<int>(a9)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, gaia::Gaia_Janus::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, char>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value)), int>::type = 0> inline int RemoveCredential(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return gaia::Gaia_Janus::RemoveCredential(g4_arg_cast<gaia::Gaia_Janus::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<char>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7)); }
-} }
-namespace gaia { namespace Gaia_Olympus {
-} }
-namespace gaia { namespace Gaia_Osiris {
 } }
 namespace gaia { namespace Gaia_Pandora {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, char>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value)), int>::type = 0> inline int getServerTimeStamp(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return gaia::Gaia_Pandora::getServerTimeStamp(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<char>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5)); }
@@ -47037,8 +44580,6 @@ namespace glf { namespace TaskDirector {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int RegisterHandler(A1 a1, A2 a2) { return glf::TaskDirector::RegisterHandler(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int RegisterHandler(A1 a1, A2 a2, A3 a3) { return glf::TaskDirector::RegisterHandler(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), a3); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline void UnregisterHandler(A1 a1, A2 a2, A3 a3) { glf::TaskDirector::UnregisterHandler(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-} }
-namespace glf { namespace TaskManager {
 } }
 namespace glf { namespace TlsNode {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, glf::TlsNode::Self *>::value && g4_can_pass<A2, void (*)(void *)>::value && g4_can_pass<A3, void (*)(void *)>::value && g4_can_pass<A4, unsigned int>::value)), int>::type = 0> inline glf::TlsNode::Self * Construct(A1 a1, A2 a2, A3 a3, A4 a4) { return glf::TlsNode::Construct(g4_arg_cast<glf::TlsNode::Self *>(a1), g4_arg_cast<void (*)(void *)>(a2), g4_arg_cast<void (*)(void *)>(a3), g4_arg_cast<unsigned int>(a4)); }
@@ -47087,15 +44628,9 @@ namespace glotv3 { namespace Porting {
   template <typename A1> inline int GetApplicationIsEncrypted(A1) { return glotv3::Porting::GetApplicationIsEncrypted(); }
   template <typename A1> inline bool GetDeviceIsJbOrRt(A1) { return glotv3::Porting::GetDeviceIsJbOrRt(); }
 } }
-namespace glotv3 { namespace SingletonMutexedProcessor {
-  // [Step 2: glotv3::SingletonMutexedProcessor::FinishNetworkWorkers wired at end of header]
-} }
 namespace glotv3 { namespace configuration {
-  extern uintptr_t DISABLED_LIVE_LOGGING;
   extern uintptr_t DEFAULT_ETS_SERVER;
   extern uintptr_t DEFAULT_GAME_VERSION_STRING;
-} }
-namespace glwebtools { namespace GlWebTools {
 } }
 namespace glwebtools { namespace Json { namespace Reader {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, int *>::value)), int>::type = 0> inline int decodeString(A1 a1, A2 a2, A3 a3) { return glwebtools::Json::Reader::decodeString(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int *>(a3)); }
@@ -47119,8 +44654,6 @@ namespace marisa { namespace Trie {
 namespace marisa { namespace grimoire { namespace trie { namespace Tail {
   Self *Construct(Self *self);
 } } } }
-namespace oi { namespace OfflineStore {
-} }
 namespace pugi { namespace xml_attribute {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline bool empty(A1 a1) { return pugi::xml_attribute::empty(g4_arg_cast<uint32_t *>(a1)); }
 } }
@@ -47128,8 +44661,6 @@ namespace pugi { namespace xml_node {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t **>::value)), int>::type = 0> inline int type(A1 a1) { return pugi::xml_node::type(g4_arg_cast<uint32_t **>(a1)); }
 } }
 // [Batch 17B] rapidjson::Writer and GenericReader defined as templates above
-namespace sociallib {
-}
 namespace vox {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, const char *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline FILE * openStdIO(A1 a1, A2 a2) { return vox::openStdIO(g4_arg_cast<const char *>(a1), g4_arg_cast<int>(a2)); }
 }
@@ -47240,7 +44771,6 @@ namespace glotv3 { namespace SingletonMutexedProcessor {
 } }
 
 // Batch 19B: Missing Havok/Glitch enums, structs & helper decls
-struct ValueIntPair { uint8_t opaque[16]; };
 template <typename... A> inline void saveToTGA(A...) {}
 template <typename... A> inline void projectOnEdge(A... a) { g4_recovered_call<void, 3>(&g4r_1ae2180, a...); }
 
@@ -47300,7 +44830,6 @@ template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_c
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, float>::value && g4_can_pass<A4, float *>::value && g4_can_pass<A5, int>::value)), int>::type = 0> inline char sub_D41960(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_D41960(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<float>(a3), g4_arg_cast<float *>(a4), g4_arg_cast<int>(a5)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline void sub_D42080(A1 a1, A2 a2) { ::sub_D42080(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2)); }
 namespace boost { namespace asio { namespace ssl { namespace detail { namespace engine {
-  template <typename... A> inline int map_error_code(A... a) { return g4_recovered_call<int, 2>(&g4r_1284970, a...); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, char *>::value && g4_can_pass<A2, int (*)(char *, int, int)>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int *>::value && g4_can_pass<A7, int *>::value)), int>::type = 0> inline int perform(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return boost::asio::ssl::detail::engine::perform(g4_arg_cast<char *>(a1), g4_arg_cast<int (*)(char *, int, int)>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int *>(a6), g4_arg_cast<int *>(a7)); }
 } } } } }
 
@@ -47504,9 +45033,6 @@ namespace g4_std_compat {
   size_t ** string_reserve(size_t **a1, size_t n, char a3);
   template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, size_t **>::value && g4_can_pass<A2, size_t>::value && g4_can_pass<A3, char>::value), int>::type = 0>
   inline size_t ** string_reserve(A1 a1, A2 a2, A3 a3) { return g4_std_compat::string_reserve(g4_arg_cast<size_t **>(a1), g4_arg_cast<size_t>(a2), g4_arg_cast<char>(a3)); }
-  template <typename... Args> inline void deque_pop_back(Args...) {}
-  template <typename... Args> inline void list_resize(Args...) {}
-  template <typename... Args> inline void list_sort_any(Args...) {}
 }
 namespace vox {
   void vector_char_insert(int a1, char *dest, char *src, char *a4);
@@ -47596,8 +45122,6 @@ namespace g4_std_compat {
 
 // Batch 36: OOL decls, missing stubs, SFINAE & arity adapters from _core_arm64_build8_all.log
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline int sub_FE1090(A1 a1) { return ::sub_FE1090(g4_arg_cast<uint32_t *>(a1)); }
-namespace boost {
-}
 namespace g4_std { namespace vector_aabbox3d_float_GameAlloc_fbdedc {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, std::vector<glitch::core::aabbox3d<float>, GameAllocator<glitch::core::aabbox3d<float>>> *>::value)), int>::type = 0> inline void Destroy(A1 a1) { g4_std::vector_aabbox3d_float_GameAlloc_fbdedc::Destroy(g4_arg_cast<std::vector<glitch::core::aabbox3d<float>, GameAllocator<glitch::core::aabbox3d<float>>> *>(a1)); }
 } }
@@ -47624,8 +45148,6 @@ namespace g4_std { namespace vector_vector_int_9147db {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, std::vector<std::vector<int>> *>::value && g4_can_pass<A2, const std::vector<std::vector<int>> *>::value)), int>::type = 0> inline std::vector<std::vector<int>> * opAssign(A1 a1, A2 a2) { return g4_std::vector_vector_int_9147db::opAssign(g4_arg_cast<std::vector<std::vector<int>> *>(a1), g4_arg_cast<const std::vector<std::vector<int>> *>(a2)); }
 } }
 namespace g4_std_compat {
-  template <typename... Args> inline int introsort_loop_bda1a1(Args...) { return 0; }
-  template <typename... Args> inline int insertion_sort_d66db0(Args...) { return 0; }
   template <typename A1, typename A2, typename A3> inline void list_sort(A1 a1, A2 a2, A3) { g4_std_compat::list_sort(g4_arg_cast<std::list<int, GameAllocator<int>> *>(a1), g4_arg_cast<bool (*)(const int *, const int *)>(a2)); }
   template <typename A1, typename A2, typename A3, typename A4> inline void list_sort(A1 a1, A2 a2, A3, A4) { g4_std_compat::list_sort(g4_arg_cast<std::list<int, GameAllocator<int>> *>(a1), g4_arg_cast<bool (*)(const int *, const int *)>(a2)); }
 }
@@ -47633,8 +45155,6 @@ namespace gaia { namespace GameloftID {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gaia::GameloftID::Self *>::value)), int>::type = 0> inline gaia::GameloftID::Self * Android_Generate_GLUID_IMEI(A1 a1) { return gaia::GameloftID::Android_Generate_GLUID_IMEI(g4_arg_cast<gaia::GameloftID::Self *>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, DataSharing::Self **>::value)), int>::type = 0> inline unsigned int Android_GetSavedGLUID_UnderKeyName(A1 a1, A2 a2) { return gaia::GameloftID::Android_GetSavedGLUID_UnderKeyName(g4_arg_cast<int>(a1), g4_arg_cast<DataSharing::Self **>(a2)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gaia::GameloftID::Self *>::value)), int>::type = 0> inline gaia::GameloftID::Self * GetLocalDeviceGLUID(A1 a1) { return gaia::GameloftID::GetLocalDeviceGLUID(g4_arg_cast<gaia::GameloftID::Self *>(a1)); }
-} }
-namespace iap { namespace TransactionManager {
 } }
 
 // Batch 39: OOL decls, missing stubs, SFINAE & arity adapters from _core_arm64_build13_all.log
@@ -47655,14 +45175,8 @@ namespace g4_std {
 namespace g4_std { namespace vector_vector_VirtualButtonMana_50d193 {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, std::vector<std::vector<VirtualButtonManager *>> *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline unsigned int at(A1 a1, A2 a2) { return g4_std::vector_vector_VirtualButtonMana_50d193::at(g4_arg_cast<std::vector<std::vector<VirtualButtonManager *>> *>(a1), g4_arg_cast<unsigned int>(a2)); }
 } }
-namespace g4_std_compat {
-  template <typename... Args> inline int introsort_loop_5d5a11(Args...) { return 0; }
-  template <typename... Args> inline int insertion_sort_ddd2fb(Args...) { return 0; }
-}
 namespace gaia { namespace GaiaRequest {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gaia::GaiaRequest::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int SetResponseCode(A1 a1, A2 a2) { return gaia::GaiaRequest::SetResponseCode(g4_arg_cast<gaia::GaiaRequest::Self *>(a1), g4_arg_cast<int>(a2)); }
-} }
-namespace gaia { namespace Gaia_Seshat {
 } }
 namespace xmldata { namespace DataManager {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> inline int GenerateDataManagerFiles(A1 a1, A2 a2, A3 a3) { return xmldata::DataManager::GenerateDataManagerFiles(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3)); }
@@ -47722,8 +45236,6 @@ namespace g4_std { namespace vector_vector_vector_vector_int_40961b {
 namespace gaia { namespace GameloftID {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gaia::GameloftID::Self *>::value)), int>::type = 0> inline gaia::GameloftID::Self * RetrieveDeviceGLUID(A1 a1) { return gaia::GameloftID::RetrieveDeviceGLUID(g4_arg_cast<gaia::GameloftID::Self *>(a1)); }
 } }
-namespace iap { namespace Store {
-} }
 namespace rapidjson_decompiled {
   template <typename A1, typename A2, typename A3, typename A4> inline int GenericReader_ParseString_0(A1 a1, A2 a2, A3 a3, A4) { return rapidjson_decompiled::GenericReader_ParseString_0(g4_arg_cast<unsigned int ***>(a1), g4_arg_cast<uint8_t **>(a2), g4_arg_cast<int>(a3)); }
   template <typename A1, typename A2, typename A3> inline void GenericValue_Destroy(A1, A2, A3) { rapidjson_decompiled::GenericValue_Destroy(); }
@@ -47745,16 +45257,12 @@ template <> struct reactive_socket_connect_op<boost::asio::detail::connect_op<bo
 };
 } } }
 namespace boost { namespace detail { namespace function {
-} } }
-namespace boost { namespace detail { namespace function {
 template <> struct functor_manager<boost::_bi::bind_t<void, boost::_mfi::mf1<void, chatv2::Core::ChatLibEngine::Self, boost::shared_ptr<chatv2::Responses::ClientResponse::Self>>, boost::_bi::list2<boost::_bi::value<chatv2::Core::ChatLibEngine::Self *>, boost::arg<1>>>> {
   typedef functor_manager Self; uint8_t opaque[64];
   static int manage( uint32_t *a1, int a2, unsigned int a3);
   template <typename... A> static inline int Destroy(A...) { return 0; }
   template <typename... A> static inline int Construct(A...) { return 0; }
 };
-} } }
-namespace boost { namespace detail { namespace function {
 } } }
 
 // Batch 41: OOL decls, missing stubs, SFINAE & arity adapters from _core_arm64_build15_all.log
@@ -47850,13 +45358,8 @@ namespace g4_std {
 namespace g4_std { namespace Rb_tree_unsigned_short_pair_unsi_9af7a7 {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, uint16_t *>::value)), int>::type = 0> inline int * M_insert(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return g4_std::Rb_tree_unsigned_short_pair_unsi_9af7a7::M_insert(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<uint16_t *>(a5)); }
 } }
-namespace g4_std_compat {
-// [pre-B44] template <typename... Args> inline int remove_if_kdtree_pair(Args...) { return 0; }
-}
 namespace gaia { namespace GaiaRequestCallback {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gaia::GaiaRequestCallback::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { gaia::GaiaRequestCallback::Destroy(g4_arg_cast<gaia::GaiaRequestCallback::Self *>(a1)); }
-} }
-namespace glf { namespace TaskDirector {
 } }
 namespace identifiers {
   template <typename A1, typename A2, typename A3, typename A4> inline identifiers::Self * GenerateHDIDFV(A1 a1, A2, A3, A4) { return identifiers::GenerateHDIDFV(g4_arg_cast<identifiers::Self *>(a1)); }
@@ -47902,16 +45405,12 @@ namespace g4_std_compat {
   void vector_insert( int *a1, int a2, int a3, int a4);
   template <typename A1, typename A2, typename A3, typename A4> inline void insertion_sort_b55e4c(A1 a1, A2 a2, A3 a3, A4) { g4_std_compat::insertion_sort_b55e4c(g4_arg_cast<int *>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int (*)(int *, int *)>(a3)); }
 }
-namespace glf { namespace TaskDirector {
-} }
 
 extern uint8_t algn_1CBC261[];
 
 // Pre-B44: boost_runtime_part01 specializations & g4_std::deque_* namespaces
 namespace g4_std { namespace deque_06855e { struct Self { uint8_t opaque[80]; }; void Destroy(Self *self); char *push_back(void **a1, uint32_t *a2); template <typename... A> inline void Destroy(A...) {} template <typename... A> inline char *push_back(A...) { return nullptr; } template <typename... A> inline void M_push_front_aux(A...) {} } }
 namespace g4_std { namespace deque_7391ec { struct Self { uint8_t opaque[80]; }; void Destroy(Self *self); char *push_back(void **a1, uint32_t *a2); template <typename... A> inline void Destroy(A...) {} template <typename... A> inline char *push_back(A...) { return nullptr; } template <typename... A> inline void M_push_front_aux(A...) {} } }
-namespace g4_std { namespace deque_823f85 { template <typename... A> inline void Destroy(A...) {} template <typename... A> inline char *push_back(A...) { return nullptr; } template <typename... A> inline void M_push_front_aux(A...) {} } }
-namespace g4_std { namespace deque_dcd652 { template <typename... A> inline void Destroy(A...) {} template <typename... A> inline char *push_back(A...) { return nullptr; } template <typename... A> inline void M_push_front_aux(A...) {} } }
 namespace g4_std { namespace deque_e6f746 { struct Self { uint8_t opaque[80]; }; void Destroy(Self *self); char *push_back(void **a1, uint32_t *a2); template <typename... A> inline char *push_back(A...) { return nullptr; } template <typename... A> inline void M_push_front_aux(A...) {} } }
 namespace boost { namespace detail { namespace function {
 template <> struct void_function_obj_invoker1<boost::_bi::bind_t<void,boost::_mfi::mf1<void,chatv2::Core::ChatLibEngine::Self,boost::shared_ptr<chatv2::Responses::ClientResponse::Self>>,boost::_bi::list2<boost::_bi::value<chatv2::Core::ChatLibEngine::Self*>,boost::arg<1>>>,void,boost::shared_ptr<chatv2::Responses::ClientResponse::Self>> { typedef void_function_obj_invoker1 Self; uint8_t opaque[64]; static int invoke(
@@ -47928,9 +45427,6 @@ template <typename A1, typename A2, typename A3, typename A4, typename A5, typen
 namespace animationdescriptors {
   template <typename A1> inline void Unload(A1) { animationdescriptors::Unload(); }
 }
-namespace boost { namespace asio { namespace error {
-  template <typename A1> inline int get_ssl_category(A1) { return boost::asio::error::get_ssl_category(); }
-} } }
 namespace boost { namespace detail {
   template <typename A1, typename A2> inline uint32_t * add_thread_exit_function(A1 a1, A2) { return boost::detail::add_thread_exit_function(g4_arg_cast<int>(a1)); }
 } }
@@ -47949,8 +45445,6 @@ namespace g4_std { namespace vector_collada_CAnimationTrackE_1acf22 {
 namespace g4_std { namespace vector_vector_int_GameAllocator_9a14cd {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, std::vector<std::vector<int, GameAllocator<int>>, GameAllocator<std::vector<int, GameAllocator<int>>>> *>::value)), int>::type = 0> inline void Destroy(A1 a1) { g4_std::vector_vector_int_GameAllocator_9a14cd::Destroy(g4_arg_cast<std::vector<std::vector<int, GameAllocator<int>>, GameAllocator<std::vector<int, GameAllocator<int>>>> *>(a1)); }
 } }
-namespace iap { namespace TransactionManager {
-} }
 // [Batch 45] Additional declarations & SFINAE adapters
 int sub_134F3A0(int a1, int a2, int a3);
 template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value), int>::type = 0>
@@ -47965,7 +45459,6 @@ uint32_t *sub_1358000(uint32_t *a1);
 template <typename A1, typename std::enable_if<!g4_can_pass<A1, uint32_t *>::value, int>::type = 0>
 inline uint32_t *sub_1358000(A1 a1) { return ::sub_1358000(g4_arg_cast<uint32_t *>(a1)); }
 int sub_1354840(int a1, uint32_t *a2, char a3);
-template <typename... A> inline int buildSchemaFromBallSocketAtom(A... a) { return g4_recovered_call<int, 9>(&g4r_179ff50, a...); }
 template <typename... A> inline int buildConstraintMatrixLuDecompositionForBallAndSocketChain_outOfLine(A... a) { return g4_recovered_call<int, 6>(&g4r_1afffb0, a...); }
 namespace g4_std_compat {
   int marisa_rotate_weighted_range(char *a1, char *a2, int a3);
@@ -48047,9 +45540,6 @@ namespace g4_std {
 // [Batch 47p2] Adapters
 namespace g4_std {
   void merge_adaptive_Request_7859(int *src, int *a2, int *a3, int a4, int a5, char *dest, int a7, uint8_t (*a8)(int, int));
-  template <typename A1, typename A2, typename std::enable_if<true, int>::type = 0>
-  inline int istream_extract_77cf59(int a1, A1 a2) { (void)a1; (void)a2; return a1; }
-  inline int istream_extract_77cf59(int a1, void *a2) { (void)a2; return a1; }
 }
 
 namespace g4_std { namespace basic_string_char_char_traits_char_SA_77cf59 {
@@ -48062,7 +45552,6 @@ namespace jcommon {
   template <typename T> struct shared_ptr { T *ptr; uint32_t *ctrl; };
 }
 namespace jcore { namespace log {
-  struct Topic { uint8_t opaque[64]; };
   struct LoggerVector {
     uint8_t opaque[64];
     static void Destroy(LoggerVector *self);
