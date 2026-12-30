@@ -121,7 +121,7 @@ bool BillingMethodArray::read(const glwebtools::JsonReader::Self &reader) {
 }
 
 bool BillingMethodArray::read(const g4_mw_abi::CowStringSlot &json) {
-    return BillingMethodArray::read(g4_ptr32(this), g4_ptr32(&json)) != nullptr;
+    return BillingMethodArray::read(this, &json) != nullptr;
 }
 
 bool BillingMethodArray::write(glwebtools::JsonWriter::Self &writer) const {
@@ -183,7 +183,7 @@ bool PromotionLegacy::read(const glwebtools::JsonReader::Self &reader) {
 }
 
 bool PromotionLegacy::read(const g4_mw_abi::CowStringSlot &json) {
-    return PromotionLegacy::read(reinterpret_cast<int (***)(uint32_t, uint8_t *)>(this), g4_ptr32(&json)) != 0;
+    return PromotionLegacy::read(reinterpret_cast<int (***)(uint32_t, uint8_t *)>(this), &json) != 0;
 }
 
 PromotionLegacy::~PromotionLegacy() {
@@ -196,7 +196,7 @@ bool PromotionLegacyArray::read(const glwebtools::JsonReader::Self &reader) {
 }
 
 bool PromotionLegacyArray::read(const g4_mw_abi::CowStringSlot &json) {
-    return PromotionLegacyArray::read(reinterpret_cast<int (***)(uint32_t, uint8_t *)>(this), g4_ptr32(&json)) != 0;
+    return PromotionLegacyArray::read(reinterpret_cast<int (***)(uint32_t, uint8_t *)>(this), &json) != 0;
 }
 
 PromotionLegacyArray::~PromotionLegacyArray() {
@@ -409,9 +409,9 @@ StoreItemLegacy::~StoreItemLegacy() { StoreItemLegacy::Destroy(reinterpret_cast<
 
 // 27. iap::StoreItemLegacyArray & 28. Comparator
 StoreItemLegacyArray::Comparator::~Comparator() = default;
-bool StoreItemLegacyArray::Comparator::operator()(const StoreItemLegacy &a, const StoreItemLegacy &b) const { return Comparator::opCall(g4_ptr32(this), reinterpret_cast<StoreItemLegacy::Self *>(const_cast<StoreItemLegacy *>(&a)), reinterpret_cast<StoreItemLegacy::Self *>(const_cast<StoreItemLegacy *>(&b))) != 0; }
+bool StoreItemLegacyArray::Comparator::operator()(const StoreItemLegacy &a, const StoreItemLegacy &b) const { return Comparator::opCall(this, reinterpret_cast<StoreItemLegacy::Self *>(const_cast<StoreItemLegacy *>(&a)), reinterpret_cast<StoreItemLegacy::Self *>(const_cast<StoreItemLegacy *>(&b))) != 0; }
 bool StoreItemLegacyArray::read(const glwebtools::JsonReader::Self &reader) { return StoreItemLegacyArray::read(reinterpret_cast<StoreItemLegacyArray::Self *>(this), &reader) != 0u; }
-bool StoreItemLegacyArray::read(const g4_mw_abi::CowStringSlot &json) { return StoreItemLegacyArray::read(reinterpret_cast<int (***)(uint32_t, uint8_t *)>(this), g4_ptr32(&json)) != nullptr; }
+bool StoreItemLegacyArray::read(const g4_mw_abi::CowStringSlot &json) { return StoreItemLegacyArray::read(reinterpret_cast<int (***)(uint32_t, uint8_t *)>(this), &json) != nullptr; }
 StoreItemLegacyArray::~StoreItemLegacyArray() { g4r_150a0b0(reinterpret_cast<uint32_t *>(this)); }
 bool StoreItemLegacyArray::KeepItem(StoreItemLegacy &) { return StoreItemLegacyArray::KeepItem() != 0; }
 
@@ -431,7 +431,7 @@ bool TransactionInfoExtended::read(const glwebtools::JsonReader::Self &reader) {
 bool TransactionInfoExtended::write(glwebtools::JsonWriter::Self &writer) const { return g4r_15053d0(reinterpret_cast<uint32_t *>(const_cast<TransactionInfoExtended *>(this)), reinterpret_cast<uint32_t *>(&writer)) != 0; }
 g4_mw_abi::CowStringAbi TransactionInfoExtended::ToString() const {
     g4_mw_abi::CowStringAbi out;
-    (void)TransactionInfoExtended::ToString(reinterpret_cast<TransactionInfoExtended::Self *>(&out), g4_ptr32(this));
+    (void)TransactionInfoExtended::ToString(reinterpret_cast<TransactionInfoExtended::Self *>(&out), this);
     return out;
 }
 
@@ -440,7 +440,7 @@ TransactionInfoLegacy::~TransactionInfoLegacy() {
     // x86-verified derived-only split of 0x1512fc0 (trailing TransactionInfo::~ stripped).
     uint32_t *self = reinterpret_cast<uint32_t *>(this);
     g4_destroy_string_pair_vec(self, 32u, 33u);
-    g4_std::Rb_tree_glwebtools_CustomAttribu_b8c94c::M_erase(g4_ptr32(this) + 104, reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(self[28])));
+    g4_std::Rb_tree_glwebtools_CustomAttribu_b8c94c::M_erase(reinterpret_cast<uint8_t *>(this) + 104, reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(self[28])));
     g4_destroy_cow_string_slot(self + 24);
     g4_destroy_cow_string_slot(self + 20);
     g4_destroy_cow_string_slot(self + 18);
@@ -449,7 +449,7 @@ TransactionInfoLegacy::~TransactionInfoLegacy() {
 bool TransactionInfoLegacy::read(const glwebtools::JsonReader::Self &reader) { return TransactionInfoLegacy::read(0.0L, reinterpret_cast<TransactionInfoLegacy::Self *>(this), &reader) != nullptr; }
 bool TransactionInfoLegacy::write(glwebtools::JsonWriter::Self &writer) const { return g4r_1511540(reinterpret_cast<uint32_t *>(const_cast<TransactionInfoLegacy *>(this)), reinterpret_cast<uint32_t *>(&writer)) != 0; }
 int32_t TransactionInfoLegacy::GetSecondSinceTimeStamp() const { return TransactionInfoLegacy::GetSecondSinceTimeStamp(reinterpret_cast<void **>(const_cast<TransactionInfoLegacy *>(this))); }
-bool TransactionInfoLegacy::ToString(g4_mw_abi::CowStringSlot &out) const { return TransactionInfoLegacy::ToString(g4_ptr32(this), g4_ptr32(&out)) != 0; }
+bool TransactionInfoLegacy::ToString(g4_mw_abi::CowStringSlot &out) const { return TransactionInfoLegacy::ToString(this, &out) != 0; }
 
 namespace android_billing {
 

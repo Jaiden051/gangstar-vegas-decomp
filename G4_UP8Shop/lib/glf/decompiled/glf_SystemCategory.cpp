@@ -34,8 +34,9 @@ void glf::SystemCategory::Destroy_eaccb3d0(glf::SystemCategory::Self *self)
 // Function: glf::SystemCategory::GetMsg  (binary VA: 0xccb400)
 // Original: glf::SystemCategory::GetMsg
 // ----------------------------------------------------------------------------
-glf::SystemCategory::Self * glf::SystemCategory::GetMsg(glf::SystemCategory::Self *self, int a2, const char *a3, char *a4)
+glf::SystemCategory::Self * glf::SystemCategory::GetMsg(glf::SystemCategory::Self *self, const void *a2_ptr, const char *a3, char *a4)
 {
+  (void)a2_ptr;
   int v5;
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(self), a4, (int)(uintptr_t)(&v5));

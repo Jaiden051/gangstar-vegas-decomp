@@ -744,8 +744,9 @@ glf::fs2::FileSystem::Self * glf::fs2::FileSystem::Get(glf::fs2::FileSystem::Sel
 // Function: glf::fs2::FileSystem::GetName  (binary VA: 0xc98810)
 // Original: glf::fs2::FileSystem::GetName
 // ----------------------------------------------------------------------------
-glf::fs2::FileSystem::Self * glf::fs2::FileSystem::GetName(glf::fs2::FileSystem::Self *self, int a2)
+glf::fs2::FileSystem::Self * glf::fs2::FileSystem::GetName(glf::fs2::FileSystem::Self *self, const void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int v2;
   glf::fs2::FileSystem::Self *v3;
   int v4;
@@ -4557,8 +4558,10 @@ void glf::fs2::DirectoryPosix::Destroy(DIR **self)
 // Function: glf::fs2::SystemErrorCategoryPosix::GetMsg  (binary VA: 0xca4ba0)
 // Original: glf::fs2::SystemErrorCategoryPosix::GetMsg
 // ----------------------------------------------------------------------------
-glf::fs2::SystemErrorCategoryPosix::Self * glf::fs2::SystemErrorCategoryPosix::GetMsg(glf::fs2::SystemErrorCategoryPosix::Self *self, int a2, const char *errnum, int a4)
+glf::fs2::SystemErrorCategoryPosix::Self * glf::fs2::SystemErrorCategoryPosix::GetMsg(glf::fs2::SystemErrorCategoryPosix::Self *self, const void *a2_ptr, const char *errnum, const void *a4_ptr)
 {
+  (void)a2_ptr;
+  int a4 = (int)(uintptr_t)a4_ptr;
   char *v4;
   char v6[1025];
 
@@ -4778,8 +4781,9 @@ void glf::fs2::IndexData::Destroy_eaca50f0(glf::Self **self)
 // Function: glf::fs2::IndexData::GetName  (binary VA: 0xca5800)
 // Original: glf::fs2::IndexData::GetName
 // ----------------------------------------------------------------------------
-glf::fs2::IndexData::Self * glf::fs2::IndexData::GetName(glf::fs2::IndexData::Self *self, int a2)
+glf::fs2::IndexData::Self * glf::fs2::IndexData::GetName(glf::fs2::IndexData::Self *self, const void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int v2;
   void *v3;
   int v5;

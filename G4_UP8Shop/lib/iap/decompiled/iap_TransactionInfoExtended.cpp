@@ -7,8 +7,9 @@ extern "C" void g4r_15053d0(void);
 // Function: iap::TransactionInfoExtended::ToString  (binary VA: 0x1502340)
 // Original: iap::TransactionInfoExtended::ToString
 // ----------------------------------------------------------------------------
-iap::TransactionInfoExtended::Self * iap::TransactionInfoExtended::ToString(iap::TransactionInfoExtended::Self *self, int a2)
+iap::TransactionInfoExtended::Self * iap::TransactionInfoExtended::ToString(iap::TransactionInfoExtended::Self *self, const void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   uint8_t v3[32];
 
   glwebtools::JsonWriter::Construct((glwebtools::JsonWriter::Self *)v3);

@@ -105,8 +105,10 @@ int iap::BillingMethodArray::write(iap::BillingMethodArray::Self *self, glwebtoo
 // Function: iap::BillingMethodArray::read  (binary VA: 0x14fd2c0)
 // Original: iap::BillingMethodArray::read
 // ----------------------------------------------------------------------------
-glwebtools::Self * iap::BillingMethodArray::read(int a1, int a2)
+glwebtools::Self * iap::BillingMethodArray::read(void *a1_ptr, const void *a2_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a2 = (int)(uintptr_t)a2_ptr;
   glwebtools::Self *v2;
   glwebtools::Self *v3;
   int v4;

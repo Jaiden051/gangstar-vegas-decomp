@@ -6,8 +6,9 @@
 // Function: glf::InputManager::OnEvent  (binary VA: 0xcb4b60)
 // Original: glf::InputManager::OnEvent
 // ----------------------------------------------------------------------------
-int glf::InputManager::OnEvent(const void *a1_raw, int a2)
+int glf::InputManager::OnEvent(const void *a1_raw, const void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   return (*(int (**)(uint32_t, int))(**(uint32_t **)(a1 + 36) + 28))(*(uint32_t *)(a1 + 36), a2);
 }

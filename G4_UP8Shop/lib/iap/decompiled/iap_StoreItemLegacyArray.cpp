@@ -39,8 +39,9 @@ void iap::StoreItemLegacyArray::Comparator::Destroy_ea1509ff0(iap::StoreItemLega
 // Function: iap::StoreItemLegacyArray::read  (binary VA: 0x150a030)
 // Original: iap::StoreItemLegacyArray::read
 // ----------------------------------------------------------------------------
-glwebtools::Self * iap::StoreItemLegacyArray::read(int (***a1)(uint32_t, uint8_t *), int a2)
+glwebtools::Self * iap::StoreItemLegacyArray::read(int (***a1)(uint32_t, uint8_t *), const void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   glwebtools::Self *v2;
   uint8_t v4[28];
 
@@ -79,7 +80,7 @@ void iap::StoreItemLegacyArray::Destroy_ea150a140(iap::StoreItemLegacyArray::Sel
 // Demangled: iap::StoreItemLegacyArray::Comparator::operator()(iap::StoreItemLegacy const&,iap::StoreItemLegacy const&)const
 // ============================================================================
 char iap::StoreItemLegacyArray::Comparator::opCall(
-        int a1,
+        const void *a1,
         iap::StoreItemLegacy::Self *a2,
         iap::StoreItemLegacy::Self *a3)
 {

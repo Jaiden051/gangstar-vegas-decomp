@@ -167,8 +167,9 @@ int glf::FileStreamImpl::Seek(void *a1_raw, int a2, int a3)
 // Function: glf::FileStreamImpl::Read  (binary VA: 0xcb7570)
 // Original: glf::FileStreamImpl::Read
 // ----------------------------------------------------------------------------
-int glf::FileStreamImpl::Read(glf::FileStreamImpl::Self *self, int a2, unsigned int a3)
+int glf::FileStreamImpl::Read(glf::FileStreamImpl::Self *self, void *a2_ptr, unsigned int a3)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int v4;
   bool v5;
   unsigned int v6;
@@ -1097,8 +1098,9 @@ size_t glf::FileStreamImpl::Impl::Write(glf::FileStreamImpl::Impl::Self *self, c
 // Function: glf::FileStreamImpl::Impl::Seek  (binary VA: 0xcb95e0)
 // Original: glf::FileStreamImpl::Impl::Seek
 // ----------------------------------------------------------------------------
-char glf::FileStreamImpl::Impl::Seek(int a1, int off, int whence)
+char glf::FileStreamImpl::Impl::Seek(void *a1_ptr, int off, int whence)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v3;
   int v4;
   int v6;

@@ -5396,7 +5396,7 @@ char *glf::Fs::Impl::GetCwd(glf::Fs::Impl::Self *, size_t size, char *buf)
   return getcwd(buf, size);
 }
 
-bool glf::Fs::Impl::MkDir(int, char *path)
+bool glf::Fs::Impl::MkDir(void *, char *path)
 {
   return mkdir(path, 0x1FDu) == 0;
 }

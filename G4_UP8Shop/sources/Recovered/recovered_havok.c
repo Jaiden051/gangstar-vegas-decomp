@@ -4517,7 +4517,7 @@ extern char g4sym_cb5660[] __asm__("_ZN3glf12InputManager19EmulateGamepadWin32Ev
 extern char g4sym_cb5a10[] __asm__("_ZN3glf12InputManager11UpdateFrameEPNS0_4SelfE");
 extern char g4sym_cb6270[] __asm__("_ZN3glf14ArchiveManager11LoadArchiveEPNS0_4SelfEPKcS4_i");
 extern char g4sym_cb7400[] __asm__("_ZN3glf14FileStreamImpl5WriteEPNS0_4SelfEPKvj");
-extern char g4sym_cb7570[] __asm__("_ZN3glf14FileStreamImpl4ReadEPNS0_4SelfEij");
+extern char g4sym_cb7570[] __asm__("_ZN3glf14FileStreamImpl4ReadEPNS0_4SelfEPvj");
 extern char g4sym_cb7cc0[] __asm__("_ZN3glf14FileStreamImpl17DispatchDoneReadsEv");
 extern char g4sym_cb7cd0[] __asm__("_ZN3glf14FileStreamImpl9ConstructEPNS0_4SelfE");
 extern char g4sym_cb8230[] __asm__("_ZN3glf14FileStreamImpl4OpenEiPcS1_");

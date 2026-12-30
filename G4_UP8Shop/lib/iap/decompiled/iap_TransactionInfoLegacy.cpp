@@ -24,8 +24,10 @@ int iap::TransactionInfoLegacy::GetSecondSinceTimeStamp(void **self)
 // Function: iap::TransactionInfoLegacy::ToString  (binary VA: 0x15114d0)
 // Original: iap::TransactionInfoLegacy::ToString
 // ----------------------------------------------------------------------------
-int iap::TransactionInfoLegacy::ToString(int a1, int a2)
+int iap::TransactionInfoLegacy::ToString(const void *a1_ptr, void *a2_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a2 = (int)(uintptr_t)a2_ptr;
   uint8_t v3[20];
 
   glwebtools::JsonWriter::Construct((glwebtools::JsonWriter::Self *)v3);

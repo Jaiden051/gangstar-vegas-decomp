@@ -236,15 +236,15 @@ EventSerializer::~EventSerializer() = default;
 AppEventSerializer::~AppEventSerializer() = default;
 int AppEventSerializer::Serialize(void *writer, const void *ev) const {
     return AppEventSerializer::Serialize(
-        g4_ptr32(this),
+        this,
         reinterpret_cast<glf::App::Self *>(writer),
         reinterpret_cast<int16_t *>(const_cast<void *>(ev)));
 }
 int AppEventSerializer::Unserialize(void *outData, void *reader) const {
     return static_cast<int>(reinterpret_cast<uintptr_t>(AppEventSerializer::Unserialize(
-        g4_ptr32(this),
+        this,
         reinterpret_cast<uint16_t *>(outData),
-        g4_ptr32(reader))));
+        reader)));
 }
 
 // [16] glf::ErrorCategory (off_206DD70 [5])
@@ -260,7 +260,7 @@ G4GlfSret4 SystemCategory::GetMsg(int err, const char *ctx) const {
     G4GlfSret4 ret;
     SystemCategory::GetMsg(
         reinterpret_cast<SystemCategory::Self *>(&ret),
-        g4_ptr32(this),
+        this,
         reinterpret_cast<const char *>(static_cast<uintptr_t>(static_cast<uint32_t>(err))),
         const_cast<char *>(ctx));
     return ret;
@@ -430,7 +430,7 @@ int FileStreamImpl::Close() {
     return FileStreamImpl::Close(reinterpret_cast<FileStreamImpl::Self *>(this));
 }
 int FileStreamImpl::Read(void *buf, unsigned int sz) {
-    return FileStreamImpl::Read(reinterpret_cast<FileStreamImpl::Self *>(this), g4_ptr32(buf), sz);
+    return FileStreamImpl::Read(reinterpret_cast<FileStreamImpl::Self *>(this), buf, sz);
 }
 int FileStreamImpl::ReadWithOffset(void *buf, unsigned int sz, unsigned int off) {
     return FileStreamImpl::ReadWithOffset(reinterpret_cast<FileStreamImpl::Self *>(this), buf, sz, off);
@@ -484,7 +484,7 @@ void FileStreamImpl::Impl::Close() {
     FileStreamImpl::Impl::Close(reinterpret_cast<FileStreamImpl::Impl::Self *>(this));
 }
 int FileStreamImpl::Impl::Seek(int off, ios::seek dir) {
-    return FileStreamImpl::Impl::Seek(g4_ptr32(this), off, static_cast<int>(dir));
+    return FileStreamImpl::Impl::Seek(this, off, static_cast<int>(dir));
 }
 int FileStreamImpl::Impl::Tell() {
     return FileStreamImpl::Impl::Tell(reinterpret_cast<FileStreamImpl::Impl::Self *>(this));
@@ -542,7 +542,7 @@ int FsImplBase::CopyFile(const char *s, ios::openflag sf, const char *d, ios::op
 namespace Fs {
 Impl::~Impl() = default;
 bool Impl::MkDir(const char *path, ios::openflag /*flags*/) {
-    return Impl::MkDir(g4_ptr32(this), const_cast<char *>(path));
+    return Impl::MkDir(this, const_cast<char *>(path));
 }
 bool Impl::DoesFileExist(const char *path) {
     return Impl::DoesFileExist(reinterpret_cast<Impl::Self *>(this), const_cast<char *>(path));
@@ -609,7 +609,7 @@ void *FileDevice::Map(int64_t offset, int64_t len, int32_t mode) {
 }
 G4GlfSret8 FileDevice::GetAbsolutePath() const {
     G4GlfSret8 ret;
-    FileDevice::GetAbsolutePath(reinterpret_cast<FileDevice::Self *>(&ret), g4_ptr32(this));
+    FileDevice::GetAbsolutePath(reinterpret_cast<FileDevice::Self *>(&ret), this);
     return ret;
 }
 
@@ -679,7 +679,7 @@ FileSystem::~FileSystem() {
 }
 G4GlfSret4 FileSystem::GetName() const {
     G4GlfSret4 ret;
-    FileSystem::GetName(reinterpret_cast<FileSystem::Self *>(&ret), g4_ptr32(this));
+    FileSystem::GetName(reinterpret_cast<FileSystem::Self *>(&ret), this);
     return ret;
 }
 int FileSystem::Mkdir(const void * /*path*/) { return g4r_c99ba0(reinterpret_cast<uint32_t *>(this)); }
@@ -795,7 +795,7 @@ IndexData::~IndexData() {
 }
 G4GlfSret4 IndexData::GetName() const {
     G4GlfSret4 ret;
-    IndexData::GetName(reinterpret_cast<IndexData::Self *>(&ret), g4_ptr32(this));
+    IndexData::GetName(reinterpret_cast<IndexData::Self *>(&ret), this);
     return ret;
 }
 G4GlfFileStatus52 IndexData::GetStatusV(const void *path) {
@@ -833,9 +833,9 @@ G4GlfSret4 SystemErrorCategoryPosix::GetMsg(int err, const char *ctx) const {
     G4GlfSret4 ret;
     SystemErrorCategoryPosix::GetMsg(
         reinterpret_cast<SystemErrorCategoryPosix::Self *>(&ret),
-        g4_ptr32(this),
+        this,
         reinterpret_cast<const char *>(static_cast<uintptr_t>(static_cast<uint32_t>(err))),
-        g4_ptr32(ctx));
+        ctx);
     return ret;
 }
 int SystemErrorCategoryPosix::GetSystemError(int err) const {
@@ -1101,7 +1101,7 @@ InputManager::~InputManager() {
     InputManager::Destroy(reinterpret_cast<InputManager::Self *>(this));
 }
 bool InputManager::OnEvent(const void *e) {
-    return InputManager::OnEvent(this, g4_ptr32(e)) != 0;
+    return InputManager::OnEvent(this, e) != 0;
 }
 
 namespace input {

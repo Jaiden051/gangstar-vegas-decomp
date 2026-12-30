@@ -2794,7 +2794,7 @@ extern char g4sym_cb16c0[] __asm__("_ZN3glf3fs24Path11opDivAssignEPNS1_4SelfEPKS
 extern char g4sym_cb4420[] __asm__("_ZN3glf7Gamepad15RaiseTouchEventEijtjffc");
 extern char g4sym_cb5420[] __asm__("_ZN3glf12InputManager10GetGamepadEPNS0_4SelfE");
 extern char g4sym_cb7490[] __asm__("_ZN3glf14FileStreamImpl7GetSizeEPNS0_4SelfE");
-extern char g4sym_cb7570[] __asm__("_ZN3glf14FileStreamImpl4ReadEPNS0_4SelfEij");
+extern char g4sym_cb7570[] __asm__("_ZN3glf14FileStreamImpl4ReadEPNS0_4SelfEPvj");
 extern char g4sym_cb7cd0[] __asm__("_ZN3glf14FileStreamImpl9ConstructEPNS0_4SelfE");
 extern char g4sym_cb7d80[] __asm__("_ZN3glf14FileStreamImpl8CheckCrcEPNS0_4SelfEPNS_10CrcChecker4SelfE");
 extern char g4sym_cb8230[] __asm__("_ZN3glf14FileStreamImpl4OpenEiPcS1_");

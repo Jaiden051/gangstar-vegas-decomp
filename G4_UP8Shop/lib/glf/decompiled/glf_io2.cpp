@@ -566,8 +566,9 @@ int glf::io2::FileDevice::IsSequencial()
 // Function: glf::io2::FileDevice::GetAbsolutePath  (binary VA: 0xcbfdf0)
 // Original: glf::io2::FileDevice::GetAbsolutePath
 // ----------------------------------------------------------------------------
-glf::io2::FileDevice::Self * glf::io2::FileDevice::GetAbsolutePath(glf::io2::FileDevice::Self *self, int a2)
+glf::io2::FileDevice::Self * glf::io2::FileDevice::GetAbsolutePath(glf::io2::FileDevice::Self *self, const void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int v2;
 
   v2 = a2 + 24;

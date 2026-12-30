@@ -247,8 +247,10 @@ void glf::AppEventSerializer::Destroy_eac7b230(glf::AppEventSerializer::Self *se
 // Function: glf::AppEventSerializer::Unserialize  (binary VA: 0xc7bad0)
 // Original: glf::AppEventSerializer::Unserialize
 // ----------------------------------------------------------------------------
-uint16_t * glf::AppEventSerializer::Unserialize(int a1, uint16_t *a2, int a3)
+uint16_t * glf::AppEventSerializer::Unserialize(const void *a1_ptr, uint16_t *a2, void *a3_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a3 = (int)(uintptr_t)a3_ptr;
   uint16_t *EventFlags;
 
   EventFlags = (uint16_t *)glf::EventSerializer::GetEventFlags_eac740d0(a1, (int)(uintptr_t)(a2));
@@ -259,8 +261,9 @@ uint16_t * glf::AppEventSerializer::Unserialize(int a1, uint16_t *a2, int a3)
 // Function: glf::AppEventSerializer::Serialize  (binary VA: 0xc7ce00)
 // Original: glf::AppEventSerializer::Serialize
 // ----------------------------------------------------------------------------
-int glf::AppEventSerializer::Serialize(int a1, glf::App::Self *a2, int16_t *a3)
+int glf::AppEventSerializer::Serialize(const void *a1_ptr, glf::App::Self *a2, int16_t *a3)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int16_t *EventFlags;
 
   EventFlags = (int16_t *)glf::EventSerializer::GetEventFlags(a1, (int)(uintptr_t)(a3));

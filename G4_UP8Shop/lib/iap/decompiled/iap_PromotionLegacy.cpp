@@ -6,8 +6,9 @@
 // Function: iap::PromotionLegacy::read  (binary VA: 0x1505ac0)
 // Original: iap::PromotionLegacy::read
 // ----------------------------------------------------------------------------
-int iap::PromotionLegacy::read(int (***a1)(uint32_t, uint8_t *), int a2)
+int iap::PromotionLegacy::read(int (***a1)(uint32_t, uint8_t *), const void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int v2;
   uint8_t v4[16];
 

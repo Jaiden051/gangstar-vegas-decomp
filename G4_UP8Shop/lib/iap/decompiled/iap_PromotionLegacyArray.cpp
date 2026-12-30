@@ -12,8 +12,9 @@ extern "C" void g4r_1505e10(void);
 // Function: iap::PromotionLegacyArray::read  (binary VA: 0x1505a50)
 // Original: iap::PromotionLegacyArray::read
 // ----------------------------------------------------------------------------
-int iap::PromotionLegacyArray::read(int (***a1)(uint32_t, uint8_t *), int a2)
+int iap::PromotionLegacyArray::read(int (***a1)(uint32_t, uint8_t *), const void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int v2;
   uint8_t v4[16];
 

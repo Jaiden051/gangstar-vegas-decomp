@@ -226,7 +226,7 @@ public:
     static void Destroy(iap::BillingMethodArray::Self *self);
     static void Destroy_ea14fd120(iap::BillingMethodArray::Self *self);
     static int write(iap::BillingMethodArray::Self *self, glwebtools::JsonWriter::Self *a2);
-    static glwebtools::Self * read(int a1, int a2);
+    static glwebtools::Self * read(void *a1, const void *a2);
     static int Size(iap::BillingMethodArray::Self *self);
     static int GetBillingMethod(iap::BillingMethodArray::Self *self, unsigned int a2);
     static int GetBillingMethod(iap::BillingMethodArray::Self *self, char *s2, char *a3);
@@ -339,7 +339,7 @@ public:
     g4_mw_abi::VectorRaw    m_vec24; // +0x24..+0x2f (12 B)
     g4_mw_abi::RbTreeRaw    m_map30; // +0x30..+0x47 (24 B)
 
-    static int read(int (***a1)(uint32_t, uint8_t *), int a2);
+    static int read(int (***a1)(uint32_t, uint8_t *), const void *a2);
     static int GetId(iap::PromotionLegacy::Self *self);
     static int GetStartTime(iap::PromotionLegacy::Self *self);
     static int GetEndTime(iap::PromotionLegacy::Self *self);
@@ -352,7 +352,7 @@ public:
     static void Destroy_ea1506030(iap::PromotionLegacy::Self *self);
     static int Clear(iap::PromotionLegacy::Self *self);
     static int read(iap::PromotionLegacy::Self *self, const glwebtools::JsonReader::Self *a2);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int (***)(uint32_t, uint8_t *)>::value && g4_can_pass<A2, int>::value) || (g4_can_pass<A1, iap::PromotionLegacy::Self *>::value && g4_can_pass<A2, const glwebtools::JsonReader::Self *>::value)), int>::type = 0> static inline int read(A1 a1, A2 a2) { return iap::PromotionLegacy::read(g4_arg_cast<int (***)(uint32_t, uint8_t *)>(a1), g4_arg_cast<int>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int (***)(uint32_t, uint8_t *)>::value && g4_can_pass<A2, const void *>::value) || (g4_can_pass<A1, iap::PromotionLegacy::Self *>::value && g4_can_pass<A2, const glwebtools::JsonReader::Self *>::value)), int>::type = 0> static inline int read(A1 a1, A2 a2) { return iap::PromotionLegacy::read(g4_arg_cast<int (***)(uint32_t, uint8_t *)>(a1), g4_arg_cast<const void *>(a2)); }
 };
 
 // 9. iap::PromotionLegacyArray (off_2096108, 4 slots, sizeof == 24, align == 4)
@@ -367,7 +367,7 @@ public:
     g4_mw_abi::JsonFieldStr m_str04; // +0x04..+0x0b
     g4_mw_abi::VectorRaw    m_items; // +0x0c..+0x17
 
-    static int read(int (***a1)(uint32_t, uint8_t *), int a2);
+    static int read(int (***a1)(uint32_t, uint8_t *), const void *a2);
     static void Destroy(iap::PromotionLegacyArray::Self *self);
     static void Destroy_ea1505bb0(iap::PromotionLegacyArray::Self *self);
     static int * Clear(iap::PromotionLegacyArray::Self *self);
@@ -864,7 +864,7 @@ public:
 
     static void Destroy(iap::StoreItemLegacyArray::Comparator::Self *self);
     static void Destroy_ea1509ff0(iap::StoreItemLegacyArray::Comparator::Self *self);
-    static char opCall(int a1, iap::StoreItemLegacy::Self *a2, iap::StoreItemLegacy::Self *a3);
+    static char opCall(const void *a1, iap::StoreItemLegacy::Self *a2, iap::StoreItemLegacy::Self *a3);
     };
 
     virtual bool read(const glwebtools::JsonReader::Self &reader); // [0] 0x150e690
@@ -876,7 +876,7 @@ public:
     g4_mw_abi::CowStringSlot m_str10; // +0x10..+0x13
 
     static int KeepItem();
-    static glwebtools::Self * read(int (***a1)(uint32_t, uint8_t *), int a2);
+    static glwebtools::Self * read(int (***a1)(uint32_t, uint8_t *), const void *a2);
     static void Destroy(iap::StoreItemLegacyArray::Self *self);
     static void Destroy_ea150a140(iap::StoreItemLegacyArray::Self *self);
     static iap::StoreItemLegacyArray::Self * Construct(iap::StoreItemLegacyArray::Self *self);
@@ -895,7 +895,7 @@ public:
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, iap::StoreItemLegacyArray::Self *>::value)), int>::type = 0> static inline iap::StoreItemLegacyArray::Self * Construct(A1 a1) { return iap::StoreItemLegacyArray::Construct(g4_arg_cast<iap::StoreItemLegacyArray::Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, iap::StoreItemLegacyArray::Self *>::value && g4_can_pass<A2, char *>::value) || (g4_can_pass<A1, iap::StoreItemLegacyArray::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> static inline int GetItem(A1 a1, A2 a2) { return iap::StoreItemLegacyArray::GetItem(g4_arg_cast<iap::StoreItemLegacyArray::Self *>(a1), g4_arg_cast<char *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, iap::StoreItemLegacyArray::Self *>::value && g4_can_pass<A2, unsigned int>::value) || (g4_can_pass<A1, iap::StoreItemLegacyArray::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> static inline int opIndex(A1 a1, A2 a2) { return iap::StoreItemLegacyArray::opIndex(g4_arg_cast<iap::StoreItemLegacyArray::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int (***)(uint32_t, uint8_t *)>::value && g4_can_pass<A2, int>::value) || (g4_can_pass<A1, iap::StoreItemLegacyArray::Self *>::value && g4_can_pass<A2, const glwebtools::JsonReader::Self *>::value)), int>::type = 0> static inline glwebtools::Self * read(A1 a1, A2 a2) { return iap::StoreItemLegacyArray::read(g4_arg_cast<int (***)(uint32_t, uint8_t *)>(a1), g4_arg_cast<int>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int (***)(uint32_t, uint8_t *)>::value && g4_can_pass<A2, const void *>::value) || (g4_can_pass<A1, iap::StoreItemLegacyArray::Self *>::value && g4_can_pass<A2, const glwebtools::JsonReader::Self *>::value)), int>::type = 0> static inline glwebtools::Self * read(A1 a1, A2 a2) { return iap::StoreItemLegacyArray::read(g4_arg_cast<int (***)(uint32_t, uint8_t *)>(a1), g4_arg_cast<const void *>(a2)); }
     template <typename A1, typename A2, typename A3, typename A4> static inline iap::StoreItemLegacyArray::Self * Construct(A1 a1, A2, A3, A4) { return iap::StoreItemLegacyArray::Construct(g4_arg_cast<iap::StoreItemLegacyArray::Self *>(a1)); }
 };
 
@@ -938,7 +938,7 @@ public:
 
     g4_mw_abi::VectorRaw m_extraPairs; // +0x40..+0x4b
 
-    static iap::TransactionInfoExtended::Self * ToString(iap::TransactionInfoExtended::Self *self, int a2);
+    static iap::TransactionInfoExtended::Self * ToString(iap::TransactionInfoExtended::Self *self, const void *a2);
     static void Destroy(iap::TransactionInfoExtended::Self *self);
     static void Destroy_ea1502690(iap::TransactionInfoExtended::Self *self);
     static int read(iap::TransactionInfoExtended::Self *self, const glwebtools::JsonReader::Self *a2);
@@ -961,7 +961,7 @@ public:
     g4_mw_abi::VectorRaw m_legacyPairs;      // +0x80..+0x8b
 
     static int GetSecondSinceTimeStamp(void **self);
-    static int ToString(int a1, int a2);
+    static int ToString(const void *a1, void *a2);
     static int write(iap::TransactionInfoLegacy::Self *self, glwebtools::JsonWriter::Self *a2);
     static int Clear(iap::TransactionInfoLegacy::Self *self);
     static char * read(long double a1, iap::TransactionInfoLegacy::Self *self, const glwebtools::JsonReader::Self *a3);

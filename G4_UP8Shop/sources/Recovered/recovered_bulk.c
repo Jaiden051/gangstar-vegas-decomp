@@ -1576,7 +1576,7 @@ extern char g4sym_14ffb20[] __asm__("_ZN3iap13BillingMethod19GetReductionPercent
 extern char g4sym_14ffc30[] __asm__("_ZN3iap18BillingMethodArray4SizeEPNS0_4SelfE");
 extern char g4sym_14ffd40[] __asm__("_ZN3iap18BillingMethodArray7opIndexEPNS0_4SelfEj");
 extern char g4sym_15007f0[] __asm__("_ZN6g4_std39Rb_tree_glwebtools_CustomAttribu_b8c94c6M_copyEiPji");
-extern char g4sym_1502340[] __asm__("_ZN3iap23TransactionInfoExtended8ToStringEPNS0_4SelfEi");
+extern char g4sym_1502340[] __asm__("_ZN3iap23TransactionInfoExtended8ToStringEPNS0_4SelfEPKv");
 extern char g4sym_15025c0[] __asm__("_ZN3iap23TransactionInfoExtended7DestroyEPNS0_4SelfE");
 extern char g4sym_1505430[] __asm__("_ZN3iap15TransactionInfo15UpdateTimeStampEPNS0_4SelfE");
 extern char g4sym_15059a0[] __asm__("_ZN3iap15TransactionInfo9ConstructEPNS0_4SelfE");
@@ -4068,7 +4068,7 @@ extern char g4sym_cb6190[] __asm__("_ZN3glf14ArchiveManager14ArchiveManagerEPNS0
 extern char g4sym_cb6270[] __asm__("_ZN3glf14ArchiveManager11LoadArchiveEPNS0_4SelfEPKcS4_i");
 extern char g4sym_cb7400[] __asm__("_ZN3glf14FileStreamImpl5WriteEPNS0_4SelfEPKvj");
 extern char g4sym_cb7490[] __asm__("_ZN3glf14FileStreamImpl7GetSizeEPNS0_4SelfE");
-extern char g4sym_cb7570[] __asm__("_ZN3glf14FileStreamImpl4ReadEPNS0_4SelfEij");
+extern char g4sym_cb7570[] __asm__("_ZN3glf14FileStreamImpl4ReadEPNS0_4SelfEPvj");
 extern char g4sym_cb8420[] __asm__("_ZN3glf14FileStreamImpl9ConstructEPNS_8IOStream4SelfEPcS4_");
 extern char g4sym_cb8b70[] __asm__("_ZN3glf14FileStreamImpl5CloseEPNS0_4SelfE");
 extern char g4sym_cb8bc0[] __asm__("_ZN3glf14FileStreamImpl7DestroyEPNS0_4SelfE");
