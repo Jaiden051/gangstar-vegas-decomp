@@ -10222,7 +10222,7 @@ G4_DEF_ARM_BRIDGE(
 G4_DEF_ARM_BRIDGE(
   g4_bridge_858,
   "_ZNSt8_Rb_treeItNSt6__ndk14pairIKttEESt10_Select1stIS3_ENS0_4lessItEENS0_9allocatorIS3_EEE8_M_eraseEiPj",
-  "_ZN6g4_std39Rb_tree_unsigned_short_pair_unsi_9af7a77M_eraseEiPj"
+  "_ZN6g4_std39Rb_tree_unsigned_short_pair_unsi_9af7a77M_eraseEPKvPj"
 );
 #undef G4_DEF_ARM_BRIDGE
 

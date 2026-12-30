@@ -884,9 +884,9 @@ int (**sub_C00CE0(uint32_t *a1))(int)
 // Function: sub_C00E50  (binary VA: 0xc00e50)
 // Original: FlyingControlHandler::FlyingControlHandler()
 // ----------------------------------------------------------------------------
-int sub_C00E50(int a1)
+void *sub_C00E50(void *a1)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(static_cast<uint32_t>(a1)))) FlyingControlHandler(); // G4_PTR32
+  new (a1) FlyingControlHandler();
   return a1;
 }
 

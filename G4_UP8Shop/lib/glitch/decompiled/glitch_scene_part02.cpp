@@ -22947,10 +22947,10 @@ glitch::scene::ISceneNode::Self *glitch::scene::ISceneNode::updateAbsolutePositi
 // Symbol:    _ZTv0_n20_N6glitch5scene13CSceneManager21deserializeAttributesEPNS_2io11IAttributesEPNS2_26SAttributeReadWriteOptionsE
 // Demangled: g4_thunk_0xf4ab40_101(glitch::io::IAttributes::Self *,glitch::io::SAttributeReadWriteOptions *)
 // ============================================================================
-int g4_thunk_0xf4ab40_102(uint32_t *a1, int a2, int a3)
+void *g4_thunk_0xf4ab40_102(uint32_t *a1, int a2, int a3)
 {
   (void)a3;
-  return (int)(uintptr_t)glitch::scene::CSceneManager::deserializeAttributes((int *)((char *)a1 + *(uint32_t *)(*a1 - 20)), a2); // G4_PTR32: pointer narrowed to int (32-bit only)
+  return glitch::scene::CSceneManager::deserializeAttributes((int *)((char *)a1 + *(uint32_t *)(*a1 - 20)), a2);
 }
 
 

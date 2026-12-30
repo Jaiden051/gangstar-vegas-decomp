@@ -16381,7 +16381,7 @@ int sub_64BF50(int a1, int a2)
     v4 = &unk_20D4D80;
   v5 = sub_5B9810((int)(uintptr_t)(v4));
   v8 = *(void (**)(int, uint32_t **))(*(uint32_t *)v5 + 104);
-  v6 = (uint32_t *)sub_C11040(a1);
+  v6 = (uint32_t *)sub_C11040((const void *)(uintptr_t)(a1));
   sub_621930(&v10, v6);
   v8(v5, &v10);
   sub_5EDFE0(&v10);

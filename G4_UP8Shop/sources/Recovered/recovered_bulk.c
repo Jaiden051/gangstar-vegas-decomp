@@ -3546,7 +3546,7 @@ extern char g4sym_b05fd0[] __asm__("_ZN6g4_std37vector_DataManager_Array_Entry_9
 extern char g4sym_b06190[] __asm__("_Z10sub_B06190ii");
 extern char g4sym_b062d0[] __asm__("_ZN6g4_std38vector_DataManager_Constant_Val_9c405812M_insert_auxEiPcPi");
 extern char g4sym_b06840[] __asm__("_ZN6g4_std38vector_DataManager_Structure_Fi_88ea5912M_insert_auxEiPcPi");
-extern char g4sym_b08230[] __asm__("_ZN6g4_std39Rb_tree_unsigned_short_pair_unsi_9af7a77M_eraseEiPj");
+extern char g4sym_b08230[] __asm__("_ZN6g4_std39Rb_tree_unsigned_short_pair_unsi_9af7a77M_eraseEPKvPj");
 extern char g4sym_b0a8d0[] __asm__("_ZN6g4_std39Rb_tree_string_pair_string_const_1f59fb15M_insert_uniqueEPiPjii");
 extern char g4sym_b0afa0[] __asm__("_ZN6g4_std39Rb_tree_string_pair_string_const_71e13715M_insert_uniqueEPiPjiPPKv");
 extern char g4sym_b0b4b0[] __asm__("_ZN6g4_std39Rb_tree_string_pair_string_const_f5e67015M_insert_uniqueEPiPjii");

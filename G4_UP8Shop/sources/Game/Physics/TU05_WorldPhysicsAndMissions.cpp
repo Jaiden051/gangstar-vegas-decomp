@@ -14504,7 +14504,7 @@ int sub_675A10(int a1)
   }
   *(uint32_t *)(a1 + 24) = v4;
   g4_std::Rb_tree_int_pair_int_const_Rende_95a5d9::M_erase(
-    a1 + 32,
+      (const void *)(uintptr_t)(a1 + 32),
     *(void **)(a1 + 40));
   *(uint32_t *)(a1 + 40) = 0;
   *(uint32_t *)(a1 + 52) = 0;
@@ -16211,12 +16211,12 @@ bool sub_67C0D0(uint32_t *a1)
 // Function: sub_67C120  (binary VA: 0x67c120)
 // Original: sub_67C120
 // ----------------------------------------------------------------------------
-int sub_67C120(uint32_t *a1)
+void *sub_67C120(uint32_t *a1)
 {
   *a1 = (uint32_t)(uintptr_t)(&off_204DE28);
   PhysicsWorld *w = reinterpret_cast<PhysicsWorld *>(a1);
   PhysicsWorld::ConstructBase(w);
-  return static_cast<int>(reinterpret_cast<uintptr_t>(w->m_streamer)); // G4_PTR32
+  return w->m_streamer;
 }
 
 // ----------------------------------------------------------------------------
@@ -20095,8 +20095,9 @@ void g4_std::Rb_tree_int_int_Identity_int_les_d8cc59::M_erase(int a1, uint32_t *
 // Function: g4_std::Rb_tree_int_pair_int_const_Rende_95a5d9::M_erase  (binary VA: 0x67fc40)
 // Original: std::_Rb_tree<int,std::pair<int const,RenderBuffer>,std::_Select1st<std::pair<int const,RenderBuffer>>,std::less<int>,std::allocator<std::pair<int const,RenderBuffer>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_int_pair_int_const_Rende_95a5d9::M_erase(int a1, void *a2)
+void g4_std::Rb_tree_int_pair_int_const_Rende_95a5d9::M_erase(const void *a1_ptr, void *a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v2;
   int v3;
   void *v4;
@@ -20160,7 +20161,7 @@ void g4_std::Rb_tree_int_pair_int_const_Rende_95a5d9::M_erase(int a1, void *a2)
                                     while ( 1 )
                                     {
                                       g4_std::Rb_tree_int_pair_int_const_Rende_95a5d9::M_erase(
-                                        a1,
+      (const void *)(uintptr_t)(a1),
                                         *(void **)(v2 + 12));
                                       v3 = *(uint32_t *)(v2 + 8);
                                       if ( *(uint32_t *)(v2 + 24) != 0 )
@@ -21583,8 +21584,9 @@ int * g4_std::Rb_tree_PhysicsBreakablePartList_9a7b38::M_insert(int *a1, int a2,
 // Function: g4_std::vector_video_E_PIXEL_FORMAT_a27594::M_fill_insert  (binary VA: 0x681710)
 // Original: std::vector<glitch::video::E_PIXEL_FORMAT>::_M_fill_insert
 // ----------------------------------------------------------------------------
-void g4_std::vector_video_E_PIXEL_FORMAT_a27594::M_fill_insert(int a1, unsigned int *src, unsigned int a3, unsigned int *a4)
+void g4_std::vector_video_E_PIXEL_FORMAT_a27594::M_fill_insert(const void *a1_ptr, unsigned int *src, unsigned int a3, unsigned int *a4)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   unsigned int *v4;
   unsigned int v5;
   unsigned int *v6;

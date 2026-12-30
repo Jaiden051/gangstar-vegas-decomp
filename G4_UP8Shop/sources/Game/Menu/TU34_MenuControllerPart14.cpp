@@ -56,9 +56,9 @@ const void *sub_C207E0(const void *a1)
 }
 
 // Function: sub_C207F0  (binary VA: 0xc207f0) -> BufferStream::GetBufferPtr
-int sub_C207F0(int a1)
+const void *sub_C207F0(const void *a1)
 {
-  return (int)(uintptr_t)reinterpret_cast<const BufferStream *>(a1)->BufferStream::GetBufferPtr(); // G4_PTR32
+  return static_cast<const BufferStream *>(a1)->BufferStream::GetBufferPtr();
 }
 
 // Function: sub_C20800  (binary VA: 0xc20800) -> BufferStream::Read

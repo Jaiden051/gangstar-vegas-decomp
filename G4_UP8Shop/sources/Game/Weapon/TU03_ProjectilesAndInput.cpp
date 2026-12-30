@@ -39079,8 +39079,9 @@ char * g4_std::vector_line2d_float_SAllocator_651e38::M_insert_aux(int *a1, doub
 // Function: g4_std::Rb_tree_SSegmentExt_SSegmentExt_adb83d::M_erase  (binary VA: 0x5f9d20)
 // Original: std::_Rb_tree<SSegmentExt *,SSegmentExt *,std::_Identity<SSegmentExt *>,std::less<SSegmentExt *>,std::allocator<SSegmentExt *>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_SSegmentExt_SSegmentExt_adb83d::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_SSegmentExt_SSegmentExt_adb83d::M_erase(const void *a1_ptr, uint32_t *a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v2;
   uint32_t *v3;
   uint32_t *v4;
@@ -39158,7 +39159,7 @@ void g4_std::Rb_tree_SSegmentExt_SSegmentExt_adb83d::M_erase(int a1, uint32_t *a
                                     while ( 1 )
                                     {
                                       g4_std::Rb_tree_SSegmentExt_SSegmentExt_adb83d::M_erase(
-                                        a1,
+      (const void *)(uintptr_t)(a1),
                                         (uint32_t *)(*(void **)(v9 + 12)));
                                       v10 = *(uint32_t *)(v9 + 8);
                                       opDelete((void *)v9);
@@ -39644,7 +39645,7 @@ LABEL_32:
         if ( *(uint32_t **)(a1 + 136) == v15 && v99 == v91 )
         {
           g4_std::Rb_tree_SSegmentExt_SSegmentExt_adb83d::M_erase(
-            v107,
+      (const void *)(uintptr_t)(v107),
             *(uint32_t **)(a1 + 132));
           v3 = v116;
           *(uint32_t *)(a1 + 136) = (uint32_t)(uintptr_t)(v99);
@@ -39742,7 +39743,7 @@ LABEL_103:
         if ( *(uint32_t **)(a1 + 112) == v38 && v104 == v96 )
         {
           g4_std::Rb_tree_SSegmentExt_SSegmentExt_adb83d::M_erase(
-            v112,
+      (const void *)(uintptr_t)(v112),
             *(uint32_t **)(a1 + 108));
           v3 = v116;
           *(uint32_t *)(a1 + 112) = (uint32_t)(uintptr_t)(v104);
@@ -39841,7 +39842,7 @@ LABEL_132:
         if ( *(uint32_t **)(a1 + 160) == v48 && v106 == v98 )
         {
           g4_std::Rb_tree_SSegmentExt_SSegmentExt_adb83d::M_erase(
-            v114,
+      (const void *)(uintptr_t)(v114),
             *(uint32_t **)(a1 + 156));
           v3 = v116;
           *(uint32_t *)(a1 + 160) = (uint32_t)(uintptr_t)(v106);
@@ -39943,7 +39944,7 @@ LABEL_46:
         if ( *(uint32_t **)(a1 + 184) == v20 && v100 == v92 )
         {
           g4_std::Rb_tree_SSegmentExt_SSegmentExt_adb83d::M_erase(
-            v108,
+      (const void *)(uintptr_t)(v108),
             *(uint32_t **)(a1 + 180));
           *(uint32_t *)(a1 + 180) = 0;
           *(uint32_t *)(a1 + 184) = (uint32_t)(uintptr_t)(v100);
@@ -40205,7 +40206,7 @@ LABEL_124:
           goto LABEL_13;
         }
         g4_std::Rb_tree_SSegmentExt_SSegmentExt_adb83d::M_erase(
-          v111,
+      (const void *)(uintptr_t)(v111),
           *(uint32_t **)(a1 + 228));
         *(uint32_t *)(a1 + 228) = 0;
         *(uint32_t *)(a1 + 232) = (uint32_t)(uintptr_t)(v103);
@@ -40301,7 +40302,7 @@ LABEL_118:
           goto LABEL_124;
         }
         g4_std::Rb_tree_SSegmentExt_SSegmentExt_adb83d::M_erase(
-          v113,
+      (const void *)(uintptr_t)(v113),
           *(uint32_t **)(a1 + 204));
         *(uint32_t *)(a1 + 204) = 0;
         *(uint32_t *)(a1 + 208) = (uint32_t)(uintptr_t)(v105);

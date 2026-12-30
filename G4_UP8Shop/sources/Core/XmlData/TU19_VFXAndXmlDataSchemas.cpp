@@ -46223,8 +46223,9 @@ void g4_std::Rb_tree_int_pair_int_const_vox_D_4823e3::M_erase(const void *a1, ui
 // Function: g4_std::Rb_tree_unsigned_short_pair_unsi_9af7a7::M_erase  (binary VA: 0xb08230)
 // Original: std::_Rb_tree<unsigned short,std::pair<unsigned short const,unsigned short>,std::_Select1st<std::pair<unsigned short const,unsigned short>>,std::less<unsigned short>,std::allocator<std::pair<unsigned short const,unsigned short>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_unsigned_short_pair_unsi_9af7a7::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_unsigned_short_pair_unsi_9af7a7::M_erase(const void *a1_ptr, uint32_t *a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v2;
   uint32_t *v3;
   uint32_t *v4;

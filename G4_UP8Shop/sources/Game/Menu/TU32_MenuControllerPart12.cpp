@@ -226,10 +226,9 @@ int sub_C10FE0(uint8_t *a1)
 // Function: sub_C11040  (binary VA: 0xc11040)
 // Original: LevelObject::GetGlitchSceneNode() const
 // ----------------------------------------------------------------------------
-int sub_C11040(int a1)
+const void *sub_C11040(const void *a1)
 {
-  return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<const LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::GetGlitchSceneNode())); // G4_PTR32
+  return static_cast<const LevelObject *>(a1)->LevelObject::GetGlitchSceneNode();
 }
 
 // ----------------------------------------------------------------------------

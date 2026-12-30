@@ -214,7 +214,7 @@ WorldPart::~WorldPart()
     for (int i = 5; i >= 0; --i)
     {
         g4_std::Rb_tree_SSegmentExt_SSegmentExt_adb83d::M_erase(
-            static_cast<int>(reinterpret_cast<uintptr_t>(&m_segmentMaps[i])), // G4_PTR32
+            &m_segmentMaps[i],
             static_cast<uint32_t *>(m_segmentMaps[i].m_parent));
     }
 

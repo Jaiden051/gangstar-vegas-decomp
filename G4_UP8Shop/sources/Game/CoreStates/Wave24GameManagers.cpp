@@ -910,7 +910,7 @@ StringManager::~StringManager()
 
 cleanup_members:
     g4_std::Rb_tree_unsigned_short_pair_unsi_9af7a7::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_idMap)), // G4_PTR32
+        &m_idMap,
         m_idMap.m_parent);
     g4_std::string::Destroy(reinterpret_cast<uint32_t *>(&m_str24));
 

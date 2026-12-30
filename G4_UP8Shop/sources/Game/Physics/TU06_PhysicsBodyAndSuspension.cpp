@@ -5601,11 +5601,11 @@ float * sub_68A1B0(float *a1, const void *a2_raw, int a3)
 // Original: sub_68A2B0
 // ----------------------------------------------------------------------------
 extern "C" uint32_t *g4r_68a2b0(uint32_t *g4p_a1);
-int sub_68A2B0(long double a1, uint32_t *a2, int a3, int a4, int a5, int a6, int a7, int a8, float a9, float a10, float a11, float a12, int a13, int a14, int a15, int a16)
+void *sub_68A2B0(long double a1, uint32_t *a2, int a3, int a4, int a5, int a6, int a7, int a8, float a9, float a10, float a11, float a12, int a13, int a14, int a15, int a16)
 {
   (void)a1; (void)a3; (void)a4; (void)a5; (void)a6; (void)a7; (void)a8; (void)a9;
   (void)a10; (void)a11; (void)a12; (void)a13; (void)a14; (void)a15; (void)a16;
-  return (int)(uintptr_t)g4r_68a2b0(a2); // G4_PTR32
+  return g4r_68a2b0(a2);
 }
 
 // ----------------------------------------------------------------------------

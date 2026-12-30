@@ -23969,8 +23969,9 @@ LABEL_12:
 // Function: g4_std::Rb_tree_unsigned_int_pair_unsign_e4a9de::M_erase  (binary VA: 0x70d900)
 // Original: std::_Rb_tree<unsigned int,std::pair<unsigned int const,NavMeshData>,std::_Select1st<std::pair<unsigned int const,NavMeshData>>,std::less<unsigned int>,std::allocator<std::pair<unsigned int const,NavMeshData>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_unsigned_int_pair_unsign_e4a9de::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_unsigned_int_pair_unsign_e4a9de::M_erase(const void *a1_ptr, uint32_t *a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v2;
   uint32_t *v3;
   uint32_t *v4;

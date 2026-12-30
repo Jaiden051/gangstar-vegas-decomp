@@ -397,7 +397,7 @@ VirtualRenderTargetManager::VirtualRenderTargetManager()
 
     unsigned int zero = 0;
     g4_std::vector_video_E_PIXEL_FORMAT_a27594::M_fill_insert(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_pixelFormats)), // G4_PTR32
+        &m_pixelFormats,
         nullptr,
         33,
         &zero);
@@ -416,7 +416,7 @@ VirtualRenderTargetManager::~VirtualRenderTargetManager()
     if (m_pixelFormats.m_start != nullptr)
         opDelete(m_pixelFormats.m_start);
     g4_std::Rb_tree_int_pair_int_const_Rende_95a5d9::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_targetMap)), // G4_PTR32
+        &m_targetMap,
         m_targetMap.m_parent);
     void **cur = static_cast<void **>(m_renderTargets.m_start);
     void **end = static_cast<void **>(m_renderTargets.m_finish);

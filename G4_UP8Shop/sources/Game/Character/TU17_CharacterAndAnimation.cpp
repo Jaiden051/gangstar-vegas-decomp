@@ -31753,10 +31753,10 @@ void g4_CControlManager_InitOwnFields(CControlManager *self)
   self->m_currentHandler = self->m_handlers[0];
 }
 
-int sub_9AD100(int a1)
+void *sub_9AD100(void *a1)
 {
-  auto *self = new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) CControlManager();
-  return static_cast<int>(reinterpret_cast<uintptr_t>(self->m_currentHandler)); // G4_PTR32
+  auto *self = new (a1) CControlManager();
+  return self->m_currentHandler;
 }
 
 // ----------------------------------------------------------------------------
@@ -32790,7 +32790,7 @@ LABEL_9:
   *(uint8_t *)(a1 + 1971) = 1;
   *(uint32_t *)(a1 + 1972) = 4;
   sub_8E9610();
-  sub_C11040(a1);
+  sub_C11040((const void *)(uintptr_t)(a1));
   result = dword_20D58C4;
   *(uint32_t *)(a1 + 992) = result;
 }

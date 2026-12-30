@@ -44,13 +44,12 @@ NavMeshManager::~NavMeshManager()
         node[6] = 0;
     }
 
-    int treeAddr = static_cast<int>(reinterpret_cast<uintptr_t>(&m_navMeshes)); // G4_PTR32
-    g4_std::Rb_tree_unsigned_int_pair_unsign_e4a9de::M_erase(treeAddr, m_navMeshes.m_parent);
+    g4_std::Rb_tree_unsigned_int_pair_unsign_e4a9de::M_erase(&m_navMeshes, m_navMeshes.m_parent);
     m_navMeshes.m_left = sentinel;
     m_navMeshes.m_right = sentinel;
     m_navMeshes.m_parent = nullptr;
     m_navMeshes.m_nodeCount = 0;
-    g4_std::Rb_tree_unsigned_int_pair_unsign_e4a9de::M_erase(treeAddr, nullptr);
+    g4_std::Rb_tree_unsigned_int_pair_unsign_e4a9de::M_erase(&m_navMeshes, nullptr);
 }
 
 NavMeshManager *NavMeshManager::GetInstance()
