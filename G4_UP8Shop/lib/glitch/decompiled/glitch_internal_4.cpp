@@ -622,31 +622,17 @@ void sub_EF02F0(int a1, int a2, int a3, const glitch::scene::STextureAtlasArray:
   uint16_t v12;
   unsigned int v13;
   unsigned int v14;
-  typedef glitch::scene::STextureAtlasArray::Self *_g4_t_v15;
-  typedef unsigned int _g4_t_v16;
-  typedef bool _g4_t_v17;
-  typedef bool _g4_t_v18;
-  typedef int _g4_t_v20;
-  typedef uint32_t _g4_t_v22[6];
-  typedef uint16_t _g4_t_v23;
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (0u + sizeof(_g4_t_v15)) > _g4_s0 ? (0u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v16)) > _g4_s1 ? (20u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v17)) > _g4_s2 ? (24u + sizeof(_g4_t_v17)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v18)) > _g4_s3 ? (24u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (36u + sizeof(_g4_t_v20)) > _g4_s4 ? (36u + sizeof(_g4_t_v20)) : _g4_s4,
-    _g4_s6 = (52u + sizeof(_g4_t_v22)) > _g4_s5 ? (52u + sizeof(_g4_t_v22)) : _g4_s5,
-    _g4_s7 = (78u + sizeof(_g4_t_v23)) > _g4_s6 ? (78u + sizeof(_g4_t_v23)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 0u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 20u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 24u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 24u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 36u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 52u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 78u);
+  glitch::scene::STextureAtlasArray::Self *v15;
+  unsigned int v16;
+  union { bool v17; bool v18; };
+  int v20;
+  union {
+    alignas(4) uint8_t _g4_raw[44];
+    uint32_t _m0[6];
+    struct { uint8_t _p[26]; uint16_t _m; } _s1;
+  } _g4_u0;
+  uint32_t (&v22)[6] = _g4_u0._m0;
+  uint16_t &v23 = _g4_u0._s1._m;
 
   v4 = a2;
   v20 = (a3 - 1) / 2;
@@ -751,40 +737,14 @@ void sub_EF0560(int a1, int a2, int a3, const glitch::scene::STextureAtlasArray:
   unsigned int v17;
   int v18;
   unsigned int *v19;
-  typedef unsigned int *_g4_t_v20;
-  typedef unsigned int _g4_t_v21;
-  typedef int *_g4_t_v22;
-  typedef int *_g4_t_v23;
-  typedef glitch::scene::STextureAtlasArray::Self *_g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v29;
-  typedef uint32_t _g4_t_v31[18];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (4u + sizeof(_g4_t_v20)) > _g4_s0 ? (4u + sizeof(_g4_t_v20)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v21)) > _g4_s1 ? (8u + sizeof(_g4_t_v21)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v22)) > _g4_s2 ? (12u + sizeof(_g4_t_v22)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v23)) > _g4_s3 ? (12u + sizeof(_g4_t_v23)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v24)) > _g4_s4 ? (16u + sizeof(_g4_t_v24)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v25)) > _g4_s5 ? (20u + sizeof(_g4_t_v25)) : _g4_s5,
-    _g4_s7 = (24u + sizeof(_g4_t_v26)) > _g4_s6 ? (24u + sizeof(_g4_t_v26)) : _g4_s6,
-    _g4_s8 = (24u + sizeof(_g4_t_v27)) > _g4_s7 ? (24u + sizeof(_g4_t_v27)) : _g4_s7,
-    _g4_s9 = (36u + sizeof(_g4_t_v29)) > _g4_s8 ? (36u + sizeof(_g4_t_v29)) : _g4_s8,
-    _g4_s10 = (52u + sizeof(_g4_t_v31)) > _g4_s9 ? (52u + sizeof(_g4_t_v31)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 4u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 8u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 12u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 12u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 16u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 20u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 24u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 24u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 36u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 52u);
+  unsigned int *v20;
+  unsigned int v21;
+  union { int *v22; int *v23; };
+  glitch::scene::STextureAtlasArray::Self *v24;
+  int v25;
+  union { int v26; int v27; };
+  int v29;
+  uint32_t v31[18];
 
   v29 = a2;
   if ( a2 < (a3 - 1) / 2 )
@@ -962,58 +922,22 @@ void sub_EF08B0(const glitch::scene::STextureAtlasArray::Self **a1, const glitch
   const glitch::scene::STextureAtlasArray::Self *v35;
   int v36;
   const glitch::scene::STextureAtlasArray::Self *v37;
-  typedef glitch::scene::STextureAtlasArray::Self *_g4_t_v38;
-  typedef glitch::scene::STextureAtlasArray::Self *_g4_t_v39;
-  typedef glitch::scene::STextureAtlasArray::Self *_g4_t_v40;
-  typedef glitch::scene::STextureAtlasArray::Self *_g4_t_v41;
-  typedef glitch::scene::STextureAtlasArray::Self *_g4_t_v42;
-  typedef glitch::scene::STextureAtlasArray::Self *_g4_t_v44;
-  typedef int _g4_t_v45;
-  typedef unsigned int _g4_t_v46;
-  typedef int _g4_t_v47;
-  typedef glitch::scene::STextureAtlasArray::Self *_g4_t_v48;
-  typedef const glitch::scene::STextureAtlasArray::Self *_g4_t_v49;
-  typedef const glitch::scene::STextureAtlasArray::Self *_g4_t_v50;
-  typedef size_t _g4_t_v51;
-  typedef size_t _g4_t_v52;
-  typedef const glitch::scene::STextureAtlasArray::Self *_g4_t_v53;
-  typedef uint8_t _g4_t_v54[72];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (0u + sizeof(_g4_t_v38)) > _g4_s0 ? (0u + sizeof(_g4_t_v38)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v39)) > _g4_s1 ? (0u + sizeof(_g4_t_v39)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_v40)) > _g4_s2 ? (0u + sizeof(_g4_t_v40)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v41)) > _g4_s3 ? (20u + sizeof(_g4_t_v41)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v42)) > _g4_s4 ? (20u + sizeof(_g4_t_v42)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v44)) > _g4_s5 ? (24u + sizeof(_g4_t_v44)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v45)) > _g4_s6 ? (28u + sizeof(_g4_t_v45)) : _g4_s6,
-    _g4_s8 = (28u + sizeof(_g4_t_v46)) > _g4_s7 ? (28u + sizeof(_g4_t_v46)) : _g4_s7,
-    _g4_s9 = (28u + sizeof(_g4_t_v47)) > _g4_s8 ? (28u + sizeof(_g4_t_v47)) : _g4_s8,
-    _g4_s10 = (32u + sizeof(_g4_t_v48)) > _g4_s9 ? (32u + sizeof(_g4_t_v48)) : _g4_s9,
-    _g4_s11 = (32u + sizeof(_g4_t_v49)) > _g4_s10 ? (32u + sizeof(_g4_t_v49)) : _g4_s10,
-    _g4_s12 = (32u + sizeof(_g4_t_v50)) > _g4_s11 ? (32u + sizeof(_g4_t_v50)) : _g4_s11,
-    _g4_s13 = (36u + sizeof(_g4_t_v51)) > _g4_s12 ? (36u + sizeof(_g4_t_v51)) : _g4_s12,
-    _g4_s14 = (36u + sizeof(_g4_t_v52)) > _g4_s13 ? (36u + sizeof(_g4_t_v52)) : _g4_s13,
-    _g4_s15 = (40u + sizeof(_g4_t_v53)) > _g4_s14 ? (40u + sizeof(_g4_t_v53)) : _g4_s14,
-    _g4_s16 = (52u + sizeof(_g4_t_v54)) > _g4_s15 ? (52u + sizeof(_g4_t_v54)) : _g4_s15
+  union {
+    glitch::scene::STextureAtlasArray::Self *v38;
+    glitch::scene::STextureAtlasArray::Self *v39;
+    glitch::scene::STextureAtlasArray::Self *v40;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s16];
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 0u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 0u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 0u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 20u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 20u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 24u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 28u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 28u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 28u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 32u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 32u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 32u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 36u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 36u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 40u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 52u);
+  union { glitch::scene::STextureAtlasArray::Self *v41; glitch::scene::STextureAtlasArray::Self *v42; };
+  glitch::scene::STextureAtlasArray::Self *v44;
+  union { int v45; unsigned int v46; int v47; };
+  union {
+    glitch::scene::STextureAtlasArray::Self *v48;
+    const glitch::scene::STextureAtlasArray::Self *v49;
+    const glitch::scene::STextureAtlasArray::Self *v50;
+  };
+  union { size_t v51; size_t v52; };
+  const glitch::scene::STextureAtlasArray::Self *v53;
+  alignas(4) uint8_t v54[72];
 
   v4 = a2;
   v5 = (glitch::scene::STextureAtlasArray::Self *)(a2);
@@ -6134,28 +6058,11 @@ void g4_std::insertion_sort_gnu_cxx_normal_iterator_edbca1(glitch::scene::STextu
   const glitch::scene::STextureAtlasArray::Self *v12;
   unsigned int v13;
   unsigned int v14;
-  typedef int _g4_t_v15;
-  typedef const glitch::scene::STextureAtlasArray::Self *_g4_t_v16;
-  typedef unsigned int _g4_t_v17;
-  typedef unsigned int _g4_t_v18;
-  typedef bool _g4_t_v19;
-  typedef uint32_t _g4_t_v20[15];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v15)) > _g4_s0 ? (0u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v16)) > _g4_s1 ? (4u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v17)) > _g4_s2 ? (8u + sizeof(_g4_t_v17)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_v18)) > _g4_s3 ? (8u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (12u + sizeof(_g4_t_v19)) > _g4_s4 ? (12u + sizeof(_g4_t_v19)) : _g4_s4,
-    _g4_s6 = (16u + sizeof(_g4_t_v20)) > _g4_s5 ? (16u + sizeof(_g4_t_v20)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 0u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 4u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 8u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 8u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 12u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 16u);
+  int v15;
+  const glitch::scene::STextureAtlasArray::Self *v16;
+  union { unsigned int v17; unsigned int v18; };
+  bool v19;
+  alignas(16) uint32_t v20[15];
 
   if ( a2 != a1 && (glitch::scene::STextureAtlasArray::Self *)((char *)a1 + 44) != a2 )
   {
@@ -6260,43 +6167,14 @@ void g4_std::insertion_sort_gnu_cxx_normal_iterator_892901(glitch::scene::STextu
   char v16; // si
   unsigned int *v17;
   int *v18;
-  typedef glitch::scene::STextureAtlasArray::Self *_g4_t_v19;
-  typedef glitch::scene::STextureAtlasArray::Self *_g4_t_v20;
-  typedef glitch::scene::STextureAtlasArray::Self *_g4_t_v21;
-  typedef unsigned int *_g4_t_v22;
-  typedef const glitch::scene::STextureAtlasArray::Self *_g4_t_i;
-  typedef int *_g4_t_v24;
-  typedef unsigned int _g4_t_v25;
-  typedef unsigned int _g4_t_v26;
-  typedef unsigned int _g4_t_v27;
-  typedef unsigned int _g4_t_v28;
-  typedef uint32_t _g4_t_v29[15];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v19)) > _g4_s0 ? (4u + sizeof(_g4_t_v19)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v20)) > _g4_s1 ? (8u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v21)) > _g4_s2 ? (12u + sizeof(_g4_t_v21)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v22)) > _g4_s3 ? (16u + sizeof(_g4_t_v22)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_i)) > _g4_s4 ? (16u + sizeof(_g4_t_i)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v24)) > _g4_s5 ? (20u + sizeof(_g4_t_v24)) : _g4_s5,
-    _g4_s7 = (24u + sizeof(_g4_t_v25)) > _g4_s6 ? (24u + sizeof(_g4_t_v25)) : _g4_s6,
-    _g4_s8 = (24u + sizeof(_g4_t_v26)) > _g4_s7 ? (24u + sizeof(_g4_t_v26)) : _g4_s7,
-    _g4_s9 = (28u + sizeof(_g4_t_v27)) > _g4_s8 ? (28u + sizeof(_g4_t_v27)) : _g4_s8,
-    _g4_s10 = (28u + sizeof(_g4_t_v28)) > _g4_s9 ? (28u + sizeof(_g4_t_v28)) : _g4_s9,
-    _g4_s11 = (32u + sizeof(_g4_t_v29)) > _g4_s10 ? (32u + sizeof(_g4_t_v29)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 4u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 8u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 12u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 16u);
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 16u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 20u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 24u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 24u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 28u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 28u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 32u);
+  glitch::scene::STextureAtlasArray::Self *v19;
+  glitch::scene::STextureAtlasArray::Self *v20;
+  glitch::scene::STextureAtlasArray::Self *v21;
+  union { unsigned int *v22; const glitch::scene::STextureAtlasArray::Self *i; };
+  int *v24;
+  union { unsigned int v25; unsigned int v26; };
+  union { unsigned int v27; unsigned int v28; };
+  alignas(16) uint32_t v29[15];
 
   if ( a2 == a1 || (glitch::scene::STextureAtlasArray::Self *)((char *)a1 + 44) == a2 )
     return;
