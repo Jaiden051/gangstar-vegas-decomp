@@ -731,7 +731,7 @@ extern const uint8_t g4_p3b4_1c81af8[] __asm__("jpt_628CA1");
 #define G4D_20981d8 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20981d8u))
 #define G4D_209b6a8 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x209b6a8u))
 #define G4D_209be88 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x209be88u))
-#define G4D_20a9aa8 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20a9aa8u))
+#define G4D_20a9aa8 ((__typeof__(int32_t (*)(int32_t *)) *)((void *)(uintptr_t)(g4_bc_vtbl_020a9aa0 + 8u))) /* P3C-LIBSTDCXX-MIGRATED:g4r_data(0x20a9aa8u) */
 #define G4D_20b1ca8 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20b1ca8u))
 #define G4D_20babfc (*(uint32_t (*)[5])((void *)(g4_rw_020babfc + 12u))) /* P3C-MIGRATED:g4r_data(0x20babfcu) */
 #define G4D_20bad40 (*(char *)((void *)(g4_rw_020bad40 + 0u))) /* P3C-MIGRATED:g4r_data(0x20bad40u) */

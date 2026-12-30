@@ -269,6 +269,15 @@ void g4r_rw_canary_check(uint32_t va, const void *caller_pc);
 void g4r_rw_canary_check_3c34(uint32_t va, const void *caller_pc);
 #endif
 // [P3C34-CANARY-END]
+// [P3C-LIBSTDCXX-CANARY-BEGIN]
+#include "g4r_native_libstdcxx_decls.h"
+#ifndef G4_P3C_LIBSTDCXX_CANARY
+#define G4_P3C_LIBSTDCXX_CANARY 1
+#endif
+#if defined(G4_P3C_LIBSTDCXX_CANARY) && G4_P3C_LIBSTDCXX_CANARY
+void g4r_rw_canary_check_libstdcxx(uint32_t va, const void *caller_pc);
+#endif
+// [P3C-LIBSTDCXX-CANARY-END]
 static inline void *g4r_data_slow(uint32_t va)
 {
   if (va - G4R_RWDATA_VA < G4R_VTABLE_RANGE_SIZE) {
@@ -287,6 +296,12 @@ static inline void *g4r_data_slow(uint32_t va)
     g4r_rw_canary_check_3c34(va, __builtin_return_address(0));
 #endif
 // [P3C34-CANARY-END]
+// [P3C-LIBSTDCXX-CANARY-BEGIN]
+#if defined(G4_P3C_LIBSTDCXX_CANARY) && G4_P3C_LIBSTDCXX_CANARY
+  if (va - G4R_RWDATA_VA < G4R_RWDATA_SIZE)
+    g4r_rw_canary_check_libstdcxx(va, __builtin_return_address(0));
+#endif
+// [P3C-LIBSTDCXX-CANARY-END]
   if (va - G4R_RWDATA_VA < G4R_RWDATA_SIZE)
     return g4_rwdata_image + (va - G4R_RWDATA_VA);
   return g4r_data_bad(va);
