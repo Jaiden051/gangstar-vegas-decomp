@@ -570,3 +570,18 @@ StockManager::~StockManager()
     if (m_items.m_start != nullptr)
         sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(m_items.m_start))); // G4_PTR32
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2049B10, _ZTV12StockManager, 8); // [ZTV] 0x2049b10
+G4_BIND_VTABLE(off_205A190, _ZTV19DynamicPriceManager, 8); // [ZTV] 0x205a190
+G4_BIND_VTABLE(off_205A250, _ZTV9RNService, 8); // [ZTV] 0x205a250
+G4_BIND_VTABLE(off_205A360, _ZTVN4menu12menuEventMgr16MenuEventManagerE, 8); // [ZTV] 0x205a360
+G4_BIND_VTABLE(off_205A488, _ZTV19NotificationManager, 8); // [ZTV] 0x205a488
+G4_BIND_VTABLE(off_205B540, _ZTV18AchievementManager, 8); // [ZTV] 0x205b540
+G4_BIND_VTABLE(off_205B568, _ZTVN18AchievementManager12AchievementsE, 8); // [ZTV] 0x205b568
+G4_BIND_VTABLE(off_205B5A8, _ZTVN18AchievementManager8TrophiesE, 8); // [ZTV] 0x205b5a8
+G4_BIND_VTABLE(off_205B5E8, _ZTVN18AchievementManager7TattoosE, 8); // [ZTV] 0x205b5e8
+G4_BIND_VTABLE(off_205B618, _ZTV10AOEManager, 8); // [ZTV] 0x205b618
+// Bound 10 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

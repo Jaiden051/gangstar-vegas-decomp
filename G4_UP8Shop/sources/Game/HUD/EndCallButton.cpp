@@ -86,3 +86,10 @@ void EndCallButton::OnProcessTouchRelease(int /*touchId*/)
     }
     hide();
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205C1C8, _ZTV13EndCallButton, 8); // [ZTV] 0x205c1c8
+G4_BIND_VTABLE(off_205C234, _ZTV13EndCallButton, 116); // [ZTV] 0x205c234
+// Bound 2 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

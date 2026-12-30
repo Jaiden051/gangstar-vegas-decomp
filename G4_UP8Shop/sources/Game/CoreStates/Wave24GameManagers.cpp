@@ -966,3 +966,16 @@ cleanup_members:
     if (packCur != 0)
         sub_4EB870(static_cast<int>(packCur)); // G4_PTR32
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2049AC0, _ZTV17GameObjectManager, 8); // [ZTV] 0x2049ac0
+G4_BIND_VTABLE(off_204A6A0, _ZTV8ValueMap, 8); // [ZTV] 0x204a6a0
+G4_BIND_VTABLE(off_204DE28, _ZTV12PhysicsWorld, 8); // [ZTV] 0x204de28
+G4_BIND_VTABLE(off_205A1B0, _ZTV15DistrictManager, 8); // [ZTV] 0x205a1b0
+G4_BIND_VTABLE(off_205A218, _ZTV12InboxManager, 8); // [ZTV] 0x205a218
+G4_BIND_VTABLE(off_205A370, _ZTV16MenuModelHandler, 8); // [ZTV] 0x205a370
+G4_BIND_VTABLE(off_205B530, _ZTV14AbilityManager, 8); // [ZTV] 0x205b530
+G4_BIND_VTABLE(off_206A010, _ZTV13StringManager, 8); // [ZTV] 0x206a010
+// Bound 8 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

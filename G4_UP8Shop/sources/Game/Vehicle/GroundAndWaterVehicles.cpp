@@ -683,3 +683,20 @@ void Boat::VerifyLayout()
     static_assert(offsetof(Boat, m_physicsBoatCInfo) == 0xa98, "Boat::m_physicsBoatCInfo offset mismatch");
     static_assert(offsetof(Boat, m_boatHandle1350) == 0x1350, "Boat::m_boatHandle1350 offset mismatch");
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_20654A8, _ZTV4Boat, 8); // [ZTV] 0x20654a8
+G4_BIND_VTABLE(off_20657F8, _ZTV4Boat, 856); // [ZTV] 0x20657f8
+G4_BIND_VTABLE(off_2065808, _ZTV4Boat, 872); // [ZTV] 0x2065808
+G4_BIND_VTABLE(off_2065814, _ZTV4Boat, 884); // [ZTV] 0x2065814
+G4_BIND_VTABLE(off_2065828, _ZTV3Car, 8); // [ZTV] 0x2065828
+G4_BIND_VTABLE(off_2065B78, _ZTV3Car, 856); // [ZTV] 0x2065b78
+G4_BIND_VTABLE(off_2065B88, _ZTV3Car, 872); // [ZTV] 0x2065b88
+G4_BIND_VTABLE(off_2065B94, _ZTV3Car, 884); // [ZTV] 0x2065b94
+G4_BIND_VTABLE(off_2065F48, _ZTV10Hovercraft, 8); // [ZTV] 0x2065f48
+G4_BIND_VTABLE(off_2066298, _ZTV10Hovercraft, 856); // [ZTV] 0x2066298
+G4_BIND_VTABLE(off_20662A8, _ZTV10Hovercraft, 872); // [ZTV] 0x20662a8
+G4_BIND_VTABLE(off_20662B4, _ZTV10Hovercraft, 884); // [ZTV] 0x20662b4
+// Bound 12 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

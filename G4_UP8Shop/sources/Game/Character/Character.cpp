@@ -1098,3 +1098,11 @@ void Character::SetUnlimitedParachutes(bool flag)
 {
     (void)flag;
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2067588, _ZTV9Character, 8); // [ZTV] 0x2067588
+G4_BIND_VTABLE(off_206787C, _ZTV9Character, 764); // [ZTV] 0x206787c
+G4_BIND_VTABLE(off_206788C, _ZTV9Character, 780); // [ZTV] 0x206788c
+// Bound 3 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

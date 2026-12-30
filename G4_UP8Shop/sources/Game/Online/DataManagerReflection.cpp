@@ -1098,3 +1098,49 @@ void DataManager::Structure::ListField::VerifyLayout() {
     static_assert(offsetof(ListField, m_elements) == 0x38, "ListField::m_elements mismatch");
     static_assert(offsetof(ListField, m_templateField) == 0x44, "ListField::m_templateField mismatch");
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2069468, _ZTVN11DataManager4FileE, 8); // [ZTV] 0x2069468
+G4_BIND_VTABLE(off_2069480, _ZTVN11DataManager4FileE, 32); // [ZTV] 0x2069480
+G4_BIND_VTABLE(off_20694A8, _ZTVN11DataManager5ArrayE, 8); // [ZTV] 0x20694a8
+G4_BIND_VTABLE(off_20694F0, _ZTVN11DataManager5ArrayE, 80); // [ZTV] 0x20694f0
+G4_BIND_VTABLE(off_2069508, _ZTVN11DataManager5Array5EntryE, 8); // [ZTV] 0x2069508
+G4_BIND_VTABLE(off_2069558, _ZTVN11DataManager5Array5EntryE, 88); // [ZTV] 0x2069558
+G4_BIND_VTABLE(off_2069568, _ZTVN11DataManager8ConstantE, 8); // [ZTV] 0x2069568
+G4_BIND_VTABLE(off_20695AC, _ZTVN11DataManager8ConstantE, 76); // [ZTV] 0x20695ac
+G4_BIND_VTABLE(off_20695C8, _ZTVN11DataManager9StructureE, 8); // [ZTV] 0x20695c8
+G4_BIND_VTABLE(off_2069618, _ZTVN11DataManager9StructureE, 88); // [ZTV] 0x2069618
+G4_BIND_VTABLE(off_2069628, _ZTVN11DataManager9Structure5FieldE, 8); // [ZTV] 0x2069628
+G4_BIND_VTABLE(off_20696BC, _ZTVN11DataManager9Structure5FieldE, 156); // [ZTV] 0x20696bc
+G4_BIND_VTABLE(off_20696E8, _ZTVN11DataManager9Structure9BoolFieldE, 8); // [ZTV] 0x20696e8
+G4_BIND_VTABLE(off_206977C, _ZTVN11DataManager9Structure9BoolFieldE, 156); // [ZTV] 0x206977c
+G4_BIND_VTABLE(off_20697A8, _ZTVN11DataManager9Structure8IntFieldE, 8); // [ZTV] 0x20697a8
+G4_BIND_VTABLE(off_206983C, _ZTVN11DataManager9Structure8IntFieldE, 156); // [ZTV] 0x206983c
+G4_BIND_VTABLE(off_2069868, _ZTVN11DataManager9Structure8HexFieldE, 8); // [ZTV] 0x2069868
+G4_BIND_VTABLE(off_20698FC, _ZTVN11DataManager9Structure8HexFieldE, 156); // [ZTV] 0x20698fc
+G4_BIND_VTABLE(off_2069928, _ZTVN11DataManager9Structure10FloatFieldE, 8); // [ZTV] 0x2069928
+G4_BIND_VTABLE(off_20699BC, _ZTVN11DataManager9Structure10FloatFieldE, 156); // [ZTV] 0x20699bc
+G4_BIND_VTABLE(off_20699E8, _ZTVN11DataManager9Structure13IntRangeFieldE, 8); // [ZTV] 0x20699e8
+G4_BIND_VTABLE(off_2069A7C, _ZTVN11DataManager9Structure13IntRangeFieldE, 156); // [ZTV] 0x2069a7c
+G4_BIND_VTABLE(off_2069AA8, _ZTVN11DataManager9Structure15FloatRangeFieldE, 8); // [ZTV] 0x2069aa8
+G4_BIND_VTABLE(off_2069B3C, _ZTVN11DataManager9Structure15FloatRangeFieldE, 156); // [ZTV] 0x2069b3c
+G4_BIND_VTABLE(off_2069B68, _ZTVN11DataManager9Structure11StringFieldE, 8); // [ZTV] 0x2069b68
+G4_BIND_VTABLE(off_2069BFC, _ZTVN11DataManager9Structure11StringFieldE, 156); // [ZTV] 0x2069bfc
+G4_BIND_VTABLE(off_2069C28, _ZTVN11DataManager9Structure9EnumFieldE, 8); // [ZTV] 0x2069c28
+G4_BIND_VTABLE(off_2069CBC, _ZTVN11DataManager9Structure9EnumFieldE, 156); // [ZTV] 0x2069cbc
+G4_BIND_VTABLE(off_2069CE8, _ZTVN11DataManager9Structure9FlagFieldE, 8); // [ZTV] 0x2069ce8
+G4_BIND_VTABLE(off_2069D7C, _ZTVN11DataManager9Structure9FlagFieldE, 156); // [ZTV] 0x2069d7c
+G4_BIND_VTABLE(off_2069DA8, _ZTVN11DataManager9Structure8OidFieldE, 8); // [ZTV] 0x2069da8
+G4_BIND_VTABLE(off_2069E3C, _ZTVN11DataManager9Structure8OidFieldE, 156); // [ZTV] 0x2069e3c
+G4_BIND_VTABLE(off_2069E68, _ZTVN11DataManager9Structure9ListFieldE, 8); // [ZTV] 0x2069e68
+G4_BIND_VTABLE(off_2069EFC, _ZTVN11DataManager9Structure9ListFieldE, 156); // [ZTV] 0x2069efc
+G4_BIND_VTABLE(off_2069F18, _ZTV16TweakableXMLData, 8); // [ZTV] 0x2069f18
+G4_BIND_VTABLE(off_2069F48, _ZTVN11DataManager8Constant5ValueE, 8); // [ZTV] 0x2069f48
+G4_BIND_VTABLE(off_2069F6C, _ZTVN11DataManager8Constant5ValueE, 44); // [ZTV] 0x2069f6c
+G4_BIND_VTABLE(off_206A068, _ZTV9IResource, 8); // [ZTV] 0x206a068
+G4_BIND_VTABLE(off_206A088, _ZTVN11DataManager4DataE, 8); // [ZTV] 0x206a088
+G4_BIND_VTABLE(off_206A0C0, _ZTVN11DataManager9Structure14DebugDataFieldE, 8); // [ZTV] 0x206a0c0
+G4_BIND_VTABLE(off_206A0D0, _ZTVN11DataManager10ParentFileE, 8); // [ZTV] 0x206a0d0
+// Bound 41 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

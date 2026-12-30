@@ -437,3 +437,13 @@ LevelObject *TurretControlHandler::getTarget() const
 {
     return reinterpret_cast<LevelObject *>(m_target.ptr);
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_20670C8, _ZTV21DrivingControlHandler, 8); // [ZTV] 0x20670c8
+G4_BIND_VTABLE(off_2067148, _ZTV20OnFootControlHandler, 8); // [ZTV] 0x2067148
+G4_BIND_VTABLE(off_2067188, _ZTV20SniperControlHandler, 8); // [ZTV] 0x2067188
+G4_BIND_VTABLE(off_20671C8, _ZTV20TurretControlHandler, 8); // [ZTV] 0x20671c8
+G4_BIND_VTABLE(off_206B408, _ZTV20FlyingControlHandler, 8); // [ZTV] 0x206b408
+// Bound 5 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

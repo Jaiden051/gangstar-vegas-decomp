@@ -519,3 +519,15 @@ void WaypointPathFinding::VerifyLayout()
     static_assert(offsetof(WaypointPathFinding, m_owner4C) == 0x4c, "m_owner4C offset mismatch");
     static_assert(offsetof(WaypointPathFinding, m_goalPos) == 0x50, "m_goalPos offset mismatch");
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_20586D8, _ZTV7NavMesh, 8); // [ZTV] 0x20586d8
+G4_BIND_VTABLE(off_2058708, _ZTV18NavMeshPathFinding, 8); // [ZTV] 0x2058708
+G4_BIND_VTABLE(off_2058720, _ZTV18NavMeshPathFinding, 32); // [ZTV] 0x2058720
+G4_BIND_VTABLE(off_2058748, _ZTV22NavMeshPathFindingNode, 8); // [ZTV] 0x2058748
+G4_BIND_VTABLE(off_20587A8, _ZTV15PathFindingNode, 8); // [ZTV] 0x20587a8
+G4_BIND_VTABLE(off_20587E0, _ZTV19WaypointPathFinding, 8); // [ZTV] 0x20587e0
+G4_BIND_VTABLE(off_2058808, _ZTV23WaypointPathFindingEdge, 8); // [ZTV] 0x2058808
+// Bound 7 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

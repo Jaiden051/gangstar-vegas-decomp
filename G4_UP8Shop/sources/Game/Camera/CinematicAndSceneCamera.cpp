@@ -274,3 +274,14 @@ void SceneCamera::resetCollisions()
 {
     m_hasCollision = true;
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_20669E8, _ZTV15CinematicCamera, 8); // [ZTV] 0x20669e8
+G4_BIND_VTABLE(off_2066A54, _ZTV15CinematicCamera, 116); // [ZTV] 0x2066a54
+G4_BIND_VTABLE(off_2066BC8, _ZTV15CinematicCamera, 488); // [ZTV] 0x2066bc8
+G4_BIND_VTABLE(off_2066D68, _ZTV11SceneCamera, 8); // [ZTV] 0x2066d68
+G4_BIND_VTABLE(off_2066DE4, _ZTV11SceneCamera, 132); // [ZTV] 0x2066de4
+G4_BIND_VTABLE(off_2066F58, _ZTV11SceneCamera, 504); // [ZTV] 0x2066f58
+// Bound 6 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

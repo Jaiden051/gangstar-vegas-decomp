@@ -244,3 +244,12 @@ StateBase *StateMachine::getState() const
 {
     return (m_statesEnd != m_statesBegin) ? m_statesEnd[-1] : nullptr;
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2048488, _ZTV12StateMachine, 8); // [ZTV] 0x2048488
+G4_BIND_VTABLE(off_20484B0, _ZTV12StateMachine, 48); // [ZTV] 0x20484b0
+G4_BIND_VTABLE(off_20484CC, _ZTV12StateMachine, 76); // [ZTV] 0x20484cc
+G4_BIND_VTABLE(off_20484E4, _ZTV12StateMachine, 100); // [ZTV] 0x20484e4
+// Bound 4 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

@@ -67,3 +67,9 @@ bool StateBase::isDrawable()
 {
     return true;
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_204BDA8, _ZTV9StateBase, 8); // [ZTV] 0x204bda8
+// Bound 1 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

@@ -674,3 +674,20 @@ bool MissionZone::WillHandleDialogClose()
 {
     return true;
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_20597A8, _ZTV12LocationZone, 8); // [ZTV] 0x20597a8
+G4_BIND_VTABLE(off_205993C, _ZTV12LocationZone, 412); // [ZTV] 0x205993c
+G4_BIND_VTABLE(off_205994C, _ZTV12LocationZone, 428); // [ZTV] 0x205994c
+G4_BIND_VTABLE(off_2059968, _ZTV11MissionZone, 8); // [ZTV] 0x2059968
+G4_BIND_VTABLE(off_2059B00, _ZTV11MissionZone, 416); // [ZTV] 0x2059b00
+G4_BIND_VTABLE(off_2059B10, _ZTV11MissionZone, 432); // [ZTV] 0x2059b10
+G4_BIND_VTABLE(off_2059B28, _ZTV14RealEstateZone, 8); // [ZTV] 0x2059b28
+G4_BIND_VTABLE(off_2059CBC, _ZTV14RealEstateZone, 412); // [ZTV] 0x2059cbc
+G4_BIND_VTABLE(off_2059CCC, _ZTV14RealEstateZone, 428); // [ZTV] 0x2059ccc
+G4_BIND_VTABLE(off_2059CE8, _ZTV11TriggerZone, 8); // [ZTV] 0x2059ce8
+G4_BIND_VTABLE(off_2059E7C, _ZTV11TriggerZone, 412); // [ZTV] 0x2059e7c
+G4_BIND_VTABLE(off_2059E8C, _ZTV11TriggerZone, 428); // [ZTV] 0x2059e8c
+// Bound 12 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

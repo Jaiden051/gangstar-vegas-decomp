@@ -439,3 +439,24 @@ int32_t SaveGame::BlockWorldEvent::Size() const
 {
     return 344;
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_20589A8, _ZTV8SaveGame, 8); // [ZTV] 0x20589a8
+G4_BIND_VTABLE(off_20589B8, _ZTV8SaveGame, 24); // [ZTV] 0x20589b8
+G4_BIND_VTABLE(off_20589C8, _ZTVN8SaveGame9BlockDataE, 8); // [ZTV] 0x20589c8
+G4_BIND_VTABLE(off_20589E8, _ZTVN8SaveGame15BlockStockItem2E, 8); // [ZTV] 0x20589e8
+G4_BIND_VTABLE(off_2058A08, _ZTVN8SaveGame14BlockStockItemE, 8); // [ZTV] 0x2058a08
+G4_BIND_VTABLE(off_2058A28, _ZTVN8SaveGame8BlockV3DE, 8); // [ZTV] 0x2058a28
+G4_BIND_VTABLE(off_2058A48, _ZTVN8SaveGame9BlockGiftE, 8); // [ZTV] 0x2058a48
+G4_BIND_VTABLE(off_2058A68, _ZTVN8SaveGame13BlockGiftTextE, 8); // [ZTV] 0x2058a68
+G4_BIND_VTABLE(off_2058A88, _ZTVN8SaveGame12BlockMissionE, 8); // [ZTV] 0x2058a88
+G4_BIND_VTABLE(off_2058AA8, _ZTVN8SaveGame14BlockClanEventE, 8); // [ZTV] 0x2058aa8
+G4_BIND_VTABLE(off_2058AC8, _ZTVN8SaveGame16BlockSocialEventE, 8); // [ZTV] 0x2058ac8
+G4_BIND_VTABLE(off_2058AE8, _ZTVN8SaveGame15BlockWorldEventE, 8); // [ZTV] 0x2058ae8
+G4_BIND_VTABLE(off_20590C8, _ZTVN8SaveGame9BlockAmmoE, 8); // [ZTV] 0x20590c8
+G4_BIND_VTABLE(off_20590E8, _ZTVN8SaveGame13BlockCurrencyE, 8); // [ZTV] 0x20590e8
+G4_BIND_VTABLE(off_2059108, _ZTVN8SaveGame14BlockAbilitiesE, 8); // [ZTV] 0x2059108
+G4_BIND_VTABLE(off_2059128, _ZTVN8SaveGame17BlockPawnShopItemE, 8); // [ZTV] 0x2059128
+// Bound 16 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

@@ -205,3 +205,10 @@ GPSManager::~GPSManager()
         sub_5F76C0(reinterpret_cast<uint32_t *>(&m_targets[i].m_targetObject), 0);
     }
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205A1A0, _ZTV13DialogManager, 8); // [ZTV] 0x205a1a0
+G4_BIND_VTABLE(off_205A208, _ZTV10GPSManager, 8); // [ZTV] 0x205a208
+// Bound 2 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

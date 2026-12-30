@@ -200,3 +200,10 @@ void Projectile::CreateBody()
 {
     g4r_5d1f50(reinterpret_cast<uint32_t *>(this));
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2049668, _ZTV10Projectile, 8); // [ZTV] 0x2049668
+G4_BIND_VTABLE(off_2049808, _ZTV10Projectile, 424); // [ZTV] 0x2049808
+// Bound 2 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

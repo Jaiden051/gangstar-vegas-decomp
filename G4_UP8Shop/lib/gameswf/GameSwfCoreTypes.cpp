@@ -4222,3 +4222,50 @@ static_assert(sizeof(setBackgroundColor) == 8 && alignof(setBackgroundColor) == 
 static_assert(sizeof(start_sound_tag) == 32 && alignof(start_sound_tag) == 4 && offsetof(TailProbe<start_sound_tag>, m_tailByte) == 32, "gameswf::start_sound_tag layout mismatch");
 
 } // namespace gameswf
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-9: GameSwf) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_208E028, _ZTVN7gameswf13HostInterfaceE, 8); // [ZTV] 0x208e028
+G4_BIND_VTABLE(off_208E050, _ZTVN7gameswf13PlayerContextE, 8); // [ZTV] 0x208e050
+G4_BIND_VTABLE(off_208E060, _ZTVN7gameswf10RefCountedE, 8); // [ZTV] 0x208e060
+G4_BIND_VTABLE(off_208E088, _ZTVN7gameswf10ExecuteTagE, 8); // [ZTV] 0x208e088
+G4_BIND_VTABLE(off_208E0C8, _ZTVN7gameswf9do_actionE, 8); // [ZTV] 0x208e0c8
+G4_BIND_VTABLE(off_208E508, _ZTVN7gameswf17ASObjectInterfaceE, 8); // [ZTV] 0x208e508
+G4_BIND_VTABLE(off_208E568, _ZTVN7gameswf15BitmapCharacterE, 8); // [ZTV] 0x208e568
+G4_BIND_VTABLE(off_208E728, _ZTVN7gameswf12CharacterDefE, 8); // [ZTV] 0x208e728
+G4_BIND_VTABLE(off_208E768, _ZTVN7gameswf12PlaceObject2E, 8); // [ZTV] 0x208e768
+G4_BIND_VTABLE(off_208E7A8, _ZTVN7gameswf18MovieDefinitionSubE, 8); // [ZTV] 0x208e7a8
+G4_BIND_VTABLE(off_208EA08, _ZTVN7gameswf18setBackgroundColorE, 8); // [ZTV] 0x208ea08
+G4_BIND_VTABLE(off_208EA48, _ZTVN7gameswf15remove_object_2E, 8); // [ZTV] 0x208ea48
+G4_BIND_VTABLE(off_208EAE8, _ZTVN7gameswf18Morph2CharacterDefE, 8); // [ZTV] 0x208eae8
+G4_BIND_VTABLE(off_208EB20, _ZTVN7gameswf13BaseLineStyleE, 8); // [ZTV] 0x208eb20
+G4_BIND_VTABLE(off_208EB38, _ZTVN7gameswf13BaseFillStyleE, 8); // [ZTV] 0x208eb38
+G4_BIND_VTABLE(off_208EB68, _ZTVN7gameswf12MovieDefImplE, 8); // [ZTV] 0x208eb68
+G4_BIND_VTABLE(off_208ECB8, _ZTVN7gameswf6PlayerE, 8); // [ZTV] 0x208ecb8
+G4_BIND_VTABLE(off_208EE08, _ZTVN7gameswf10BitmapInfoE, 8); // [ZTV] 0x208ee08
+G4_BIND_VTABLE(off_208EE68, _ZTVN7gameswf6render15DummyBitmapInfoE, 8); // [ZTV] 0x208ee68
+G4_BIND_VTABLE(off_208EEC8, _ZTVN7gameswf14BitmapInfoImplE, 8); // [ZTV] 0x208eec8
+G4_BIND_VTABLE(off_208EFE0, _ZTVN7gameswf4RootE, 8); // [ZTV] 0x208efe0
+G4_BIND_VTABLE(off_208F368, _ZTVN7gameswf17ShapeCharacterDefE, 8); // [ZTV] 0x208f368
+G4_BIND_VTABLE(off_208F3A8, _ZTVN7gameswf11SoundSampleE, 8); // [ZTV] 0x208f3a8
+G4_BIND_VTABLE(off_208F3E8, _ZTVN7gameswf15start_sound_tagE, 8); // [ZTV] 0x208f3e8
+G4_BIND_VTABLE(off_208F5A8, _ZTVN7gameswf16SpriteDefinitionE, 8); // [ZTV] 0x208f5a8
+G4_BIND_VTABLE(off_208F678, _ZTVN7gameswf9FillStyleE, 8); // [ZTV] 0x208f678
+G4_BIND_VTABLE(off_208F690, _ZTVN7gameswf9LineStyleE, 8); // [ZTV] 0x208f690
+G4_BIND_VTABLE(off_208F6A8, _ZTVN7gameswf16TextCharacterDefE, 8); // [ZTV] 0x208f6a8
+G4_BIND_VTABLE(off_208F6E8, _ZTVN7gameswf20EditTextCharacterDefE, 8); // [ZTV] 0x208f6e8
+G4_BIND_VTABLE(off_208F8C8, _ZTVN7gameswf21VideoStreamDefinitionE, 8); // [ZTV] 0x208f8c8
+G4_BIND_VTABLE(off_2090040, _ZTVN7gameswf6ThreadE, 8); // [ZTV] 0x2090040
+G4_BIND_VTABLE(off_2091638, _ZTVN7gameswf9ImageBaseE, 8); // [ZTV] 0x2091638
+G4_BIND_VTABLE(off_2091648, _ZTVN7gameswf8ImageRGBE, 8); // [ZTV] 0x2091648
+G4_BIND_VTABLE(off_2091658, _ZTVN7gameswf9ImageRGBAE, 8); // [ZTV] 0x2091658
+G4_BIND_VTABLE(off_2091668, _ZTVN7gameswf10ImageAlphaE, 8); // [ZTV] 0x2091668
+G4_BIND_VTABLE(off_2091678, _ZTVN7gameswf7abc_defE, 8); // [ZTV] 0x2091678
+G4_BIND_VTABLE(off_20916F8, _ZTVN7gameswf14ASClassManagerE, 8); // [ZTV] 0x20916f8
+G4_BIND_VTABLE(off_2091708, _ZTVN7gameswf9AS3EngineE, 8); // [ZTV] 0x2091708
+G4_BIND_VTABLE(off_2091748, _ZTVN7gameswf27button_character_definitionE, 8); // [ZTV] 0x2091748
+G4_BIND_VTABLE(off_2091908, _ZTVN7gameswf6CanvasE, 8); // [ZTV] 0x2091908
+G4_BIND_VTABLE(off_2091948, _ZTVN7gameswf4FontE, 8); // [ZTV] 0x2091948
+G4_BIND_VTABLE(off_2091978, _ZTVN7gameswf12VideoHandlerE, 8); // [ZTV] 0x2091978
+// Bound 42 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

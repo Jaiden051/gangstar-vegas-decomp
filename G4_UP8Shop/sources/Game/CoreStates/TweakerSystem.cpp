@@ -828,3 +828,33 @@ void LocationTweakers::VerifyLayout() {
     static_assert(alignof(LocationTweakers) == 4, "LocationTweakers align mismatch");
     static_assert(offsetof(LocationTweakers, m_locations) == 0x70, "m_locations mismatch");
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205A568, _ZTV16TweakerValueBase, 8); // [ZTV] 0x205a568
+G4_BIND_VTABLE(off_205A728, _ZTV13TweakerButton, 8); // [ZTV] 0x205a728
+G4_BIND_VTABLE(off_205F108, _ZTV26CCustomSceneManagerTweaker, 8); // [ZTV] 0x205f108
+G4_BIND_VTABLE(off_205F128, _ZTV26CCustomSceneManagerTweaker, 40); // [ZTV] 0x205f128
+G4_BIND_VTABLE(off_2063568, _ZTV20TweakerFilteredRange, 8); // [ZTV] 0x2063568
+G4_BIND_VTABLE(off_20692C0, _ZTVN15MissionTweakers11MissionExecE, 8); // [ZTV] 0x20692c0
+G4_BIND_VTABLE(off_20692E8, _ZTV15MissionTweakers, 8); // [ZTV] 0x20692e8
+G4_BIND_VTABLE(off_2069308, _ZTV15MissionTweakers, 40); // [ZTV] 0x2069308
+G4_BIND_VTABLE(off_2069328, _ZTV16TemplateTweakers, 8); // [ZTV] 0x2069328
+G4_BIND_VTABLE(off_2069348, _ZTV16TemplateTweakers, 40); // [ZTV] 0x2069348
+G4_BIND_VTABLE(off_20693E8, _ZTV9Tweakable, 8); // [ZTV] 0x20693e8
+G4_BIND_VTABLE(off_2069408, _ZTV16TweakerContainer, 8); // [ZTV] 0x2069408
+G4_BIND_VTABLE(off_206A048, _ZTV22TweakerRangeButtonExec, 8); // [ZTV] 0x206a048
+G4_BIND_VTABLE(off_206A1C0, _ZTV23TweakerDepthRangeButton, 8); // [ZTV] 0x206a1c0
+G4_BIND_VTABLE(off_206A378, _ZTVN18FileListingTweaker23FileListingTweakerEntryE, 8); // [ZTV] 0x206a378
+G4_BIND_VTABLE(off_206A428, _ZTV19DataManagerTweakers, 8); // [ZTV] 0x206a428
+G4_BIND_VTABLE(off_206A448, _ZTV19DataManagerTweakers, 40); // [ZTV] 0x206a448
+G4_BIND_VTABLE(off_206AD68, _ZTV21DebugSwitchesTweakers, 8); // [ZTV] 0x206ad68
+G4_BIND_VTABLE(off_206AD88, _ZTV21DebugSwitchesTweakers, 40); // [ZTV] 0x206ad88
+G4_BIND_VTABLE(off_206AD98, _ZTVN15GrapherTweakers17GrapherExecScriptE, 8); // [ZTV] 0x206ad98
+G4_BIND_VTABLE(off_206ADC8, _ZTV15GrapherTweakers, 8); // [ZTV] 0x206adc8
+G4_BIND_VTABLE(off_206ADE8, _ZTV15GrapherTweakers, 40); // [ZTV] 0x206ade8
+G4_BIND_VTABLE(off_206ADF8, _ZTVN16LocationTweakers20LocationTweakersExecE, 8); // [ZTV] 0x206adf8
+G4_BIND_VTABLE(off_206AE28, _ZTV16LocationTweakers, 8); // [ZTV] 0x206ae28
+G4_BIND_VTABLE(off_206AE48, _ZTV16LocationTweakers, 40); // [ZTV] 0x206ae48
+// Bound 25 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

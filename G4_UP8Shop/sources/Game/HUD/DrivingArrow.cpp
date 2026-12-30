@@ -57,3 +57,10 @@ void DrivingArrow::OnProcessTouchRelease(int /*touchId*/)
     if ((m_flags & (FLAG_VISIBLE | FLAG_USED)) == (FLAG_VISIBLE | FLAG_USED))
         postDrivingArrowEvent(&off_205C588, 15u, m_isRight, m_steerValue);
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205C148, _ZTV12DrivingArrow, 8); // [ZTV] 0x205c148
+G4_BIND_VTABLE(off_205C1B4, _ZTV12DrivingArrow, 116); // [ZTV] 0x205c1b4
+// Bound 2 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

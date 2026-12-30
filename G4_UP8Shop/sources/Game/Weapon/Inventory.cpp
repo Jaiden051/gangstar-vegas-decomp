@@ -503,3 +503,12 @@ void EmptyInventory::SetCurrentWeapon(int32_t /*idx*/)
 void EmptyInventory::SetGrenadeByOid(int32_t /*grenadeType*/, int32_t /*count*/)
 {
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2061AA8, _ZTV14EmptyInventory, 8); // [ZTV] 0x2061aa8
+G4_BIND_VTABLE(off_20643C8, _ZTV9Inventory, 8); // [ZTV] 0x20643c8
+G4_BIND_VTABLE(off_2064408, _ZTV18UnlimitedInventory, 8); // [ZTV] 0x2064408
+G4_BIND_VTABLE(off_2064448, _ZTV16VehicleInventory, 8); // [ZTV] 0x2064448
+// Bound 4 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

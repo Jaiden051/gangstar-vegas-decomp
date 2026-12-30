@@ -484,3 +484,15 @@ int32_t TouchScreenGlf::getBottomBound() const
 {
     return 0;
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2049EE8, _ZTV14FileSystemBase, 8); // [ZTV] 0x2049ee8
+G4_BIND_VTABLE(off_2049F28, _ZTV13FileSystemGlf, 8); // [ZTV] 0x2049f28
+G4_BIND_VTABLE(off_2049F88, _ZTV15TouchScreenBase, 8); // [ZTV] 0x2049f88
+G4_BIND_VTABLE(off_204B168, _ZTV13Accelerometer, 8); // [ZTV] 0x204b168
+G4_BIND_VTABLE(off_204B2A8, _ZTV11IStreamBase, 8); // [ZTV] 0x204b2a8
+G4_BIND_VTABLE(off_204B328, _ZTV14IFileStreamGlf, 8); // [ZTV] 0x204b328
+G4_BIND_VTABLE(off_204B368, _ZTV14TouchScreenGlf, 8); // [ZTV] 0x204b368
+// Bound 7 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

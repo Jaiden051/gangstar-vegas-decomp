@@ -269,3 +269,9 @@ int DataStream::Peek4()
         v = __builtin_bswap32(v);
     return static_cast<int>(v);
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_206B768, _ZTV10DataStream, 8); // [ZTV] 0x206b768
+// Bound 1 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

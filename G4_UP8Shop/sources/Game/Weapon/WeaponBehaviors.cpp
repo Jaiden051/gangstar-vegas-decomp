@@ -1067,3 +1067,29 @@ uint32_t *WeaponVFXBehaviorProjectile::vslot3_trigger()
 {
     return g4r_644ac0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2049648, _ZTV22WeaponAimBehaviorFlag4, 8); // [ZTV] 0x2049648
+G4_BIND_VTABLE(off_2049828, _ZTV25WeaponAimBehaviorPreset36, 8); // [ZTV] 0x2049828
+G4_BIND_VTABLE(off_2049868, _ZTV23WeaponShootBehaviorBeam, 8); // [ZTV] 0x2049868
+G4_BIND_VTABLE(off_20498C8, _ZTV25WeaponAimBehaviorFlag4000, 8); // [ZTV] 0x20498c8
+G4_BIND_VTABLE(off_2049FE8, _ZTV18IWeaponAimBehavior, 8); // [ZTV] 0x2049fe8
+G4_BIND_VTABLE(off_204A068, _ZTV20IWeaponShootBehavior, 8); // [ZTV] 0x204a068
+G4_BIND_VTABLE(off_204B648, _ZTV25WeaponAimBehaviorPreset37, 8); // [ZTV] 0x204b648
+G4_BIND_VTABLE(off_204B848, _ZTV24WeaponShootBehaviorType5, 8); // [ZTV] 0x204b848
+G4_BIND_VTABLE(off_204B8A8, _ZTV22WeaponAimBehaviorType5, 8); // [ZTV] 0x204b8a8
+G4_BIND_VTABLE(off_204B8E8, _ZTV24WeaponVFXBehaviorDefault, 8); // [ZTV] 0x204b8e8
+G4_BIND_VTABLE(off_204B928, _ZTV26WeaponShootBehaviorDefault, 8); // [ZTV] 0x204b928
+G4_BIND_VTABLE(off_204B988, _ZTV24WeaponAimBehaviorDefault, 8); // [ZTV] 0x204b988
+G4_BIND_VTABLE(off_204B9C8, _ZTV22WeaponVFXBehaviorType9, 8); // [ZTV] 0x204b9c8
+G4_BIND_VTABLE(off_204BA08, _ZTV22WeaponAimBehaviorType9, 8); // [ZTV] 0x204ba08
+G4_BIND_VTABLE(off_204BBE8, _ZTV27WeaponVFXBehaviorProjectile, 8); // [ZTV] 0x204bbe8
+G4_BIND_VTABLE(off_204BC28, _ZTV29WeaponShootBehaviorProjectile, 8); // [ZTV] 0x204bc28
+G4_BIND_VTABLE(off_204BC88, _ZTV24WeaponAimBehaviorVariant, 8); // [ZTV] 0x204bc88
+G4_BIND_VTABLE(off_204BCC8, _ZTV24WeaponShootBehaviorFlag8, 8); // [ZTV] 0x204bcc8
+G4_BIND_VTABLE(off_204BD28, _ZTV22WeaponAimBehaviorFlag8, 8); // [ZTV] 0x204bd28
+G4_BIND_VTABLE(off_204BD48, _ZTV24WeaponShootBehaviorFlag4, 8); // [ZTV] 0x204bd48
+G4_BIND_VTABLE(off_204BF08, _ZTV18IWeaponVFXBehavior, 8); // [ZTV] 0x204bf08
+// Bound 21 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

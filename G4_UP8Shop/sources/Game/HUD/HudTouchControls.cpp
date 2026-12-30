@@ -461,3 +461,12 @@ float SlideControl::GetSlidePosition() const
 {
     return m_value;
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205AD88, _ZTV9HudScreen, 8); // [ZTV] 0x205ad88
+G4_BIND_VTABLE(off_205ADF4, _ZTV9HudScreen, 116); // [ZTV] 0x205adf4
+G4_BIND_VTABLE(off_205AE08, _ZTV12SlideControl, 8); // [ZTV] 0x205ae08
+G4_BIND_VTABLE(off_205AE74, _ZTV12SlideControl, 116); // [ZTV] 0x205ae74
+// Bound 4 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

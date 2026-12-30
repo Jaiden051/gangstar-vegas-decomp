@@ -950,3 +950,21 @@ void Moto::SetupSceneNodeHierarchy() { sub_87C990(static_cast<int>(reinterpret_c
 const char *Moto::GetAnamorphicMeshHintName() const { return sub_85B300(); }
 // [209] Binary VA: 0x85b320
 const char *Moto::GetGlowMeshHintName() const { return sub_85B320(); }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205DD68, _ZTV4Moto, 8); // [ZTV] 0x205dd68
+G4_BIND_VTABLE(off_205E0B8, _ZTV4Moto, 856); // [ZTV] 0x205e0b8
+G4_BIND_VTABLE(off_205E0C8, _ZTV4Moto, 872); // [ZTV] 0x205e0c8
+G4_BIND_VTABLE(off_205E0D4, _ZTV4Moto, 884); // [ZTV] 0x205e0d4
+G4_BIND_VTABLE(off_205E0E8, _ZTV14TurretPlatform, 8); // [ZTV] 0x205e0e8
+G4_BIND_VTABLE(off_205E438, _ZTV14TurretPlatform, 856); // [ZTV] 0x205e438
+G4_BIND_VTABLE(off_205E448, _ZTV14TurretPlatform, 872); // [ZTV] 0x205e448
+G4_BIND_VTABLE(off_205E454, _ZTV14TurretPlatform, 884); // [ZTV] 0x205e454
+G4_BIND_VTABLE(off_205E460, _ZTVN7Vehicle13DoorsAndSeatsE, 8); // [ZTV] 0x205e460
+G4_BIND_VTABLE(off_205E488, _ZTV7Vehicle, 8); // [ZTV] 0x205e488
+G4_BIND_VTABLE(off_205E7D8, _ZTV7Vehicle, 856); // [ZTV] 0x205e7d8
+G4_BIND_VTABLE(off_205E7E8, _ZTV7Vehicle, 872); // [ZTV] 0x205e7e8
+G4_BIND_VTABLE(off_205E7F4, _ZTV7Vehicle, 884); // [ZTV] 0x205e7f4
+// Bound 13 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

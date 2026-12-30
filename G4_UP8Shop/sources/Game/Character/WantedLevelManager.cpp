@@ -92,3 +92,10 @@ WantedLevelManager *WantedLevelManager::GetInstance()
     }
     return (byte_20D3BC4 == 0) ? reinterpret_cast<WantedLevelManager *>(&dword_20D3BC0) : nullptr;
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2066928, _ZTV18WantedLevelManager, 8); // [ZTV] 0x2066928
+G4_BIND_VTABLE(off_206693C, _ZTV18WantedLevelManager, 28); // [ZTV] 0x206693c
+// Bound 2 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

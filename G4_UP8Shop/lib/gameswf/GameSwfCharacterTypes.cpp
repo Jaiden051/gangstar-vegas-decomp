@@ -2928,3 +2928,28 @@ static_assert(sizeof(FlashFX) == 372 && alignof(FlashFX) == 4 && offsetof(TailPr
 static_assert(sizeof(FlashFX) == 372 && sizeof(RenderFX) == 340 && sizeof(RenderFX::EventListener) == 4, "FlashFX MI size mismatch");
 
 } // namespace gameswf
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-9: GameSwf) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205A508, _ZTVN7gameswf8RenderFX13EventListenerE, 8); // [ZTV] 0x205a508
+G4_BIND_VTABLE(off_208E388, _ZTVN7gameswf9CharacterE, 8); // [ZTV] 0x208e388
+G4_BIND_VTABLE(off_208E888, _ZTVN7gameswf16GenericCharacterE, 8); // [ZTV] 0x208e888
+G4_BIND_VTABLE(off_208ED48, _ZTVN7gameswf13RenderHandlerE, 8); // [ZTV] 0x208ed48
+G4_BIND_VTABLE(off_208EF28, _ZTVN7gameswf21render_handler_glitchE, 8); // [ZTV] 0x208ef28
+G4_BIND_VTABLE(off_208F428, _ZTVN7gameswf14SpriteInstanceE, 8); // [ZTV] 0x208f428
+G4_BIND_VTABLE(off_208F728, _ZTVN7gameswf17EditTextCharacterE, 8); // [ZTV] 0x208f728
+G4_BIND_VTABLE(off_208F908, _ZTVN7gameswf19VideoStreamInstanceE, 8); // [ZTV] 0x208f908
+G4_BIND_VTABLE(off_208FA88, _ZTVN7gameswf7FlashFXE, 8); // [ZTV] 0x208fa88
+G4_BIND_VTABLE(off_208FAE0, _ZTVN7gameswf7FlashFXE, 96); // [ZTV] 0x208fae0
+G4_BIND_VTABLE(off_208FB08, _ZTVN7gameswf8RenderFXE, 8); // [ZTV] 0x208fb08
+G4_BIND_VTABLE(off_208FB30, _ZTVN7gameswf8RenderFX16GlfEventReceiverE, 8); // [ZTV] 0x208fb30
+G4_BIND_VTABLE(off_2090408, _ZTVN7gameswf24ASDisplayObjectContainerE, 8); // [ZTV] 0x2090408
+G4_BIND_VTABLE(off_2090688, _ZTVN7gameswf8ASLoaderE, 8); // [ZTV] 0x2090688
+G4_BIND_VTABLE(off_2090888, _ZTVN7gameswf7ASStageE, 8); // [ZTV] 0x2090888
+G4_BIND_VTABLE(off_2090A88, _ZTVN7gameswf8ASBitmapE, 8); // [ZTV] 0x2090a88
+G4_BIND_VTABLE(off_2090E08, _ZTVN7gameswf9ASModel3DE, 8); // [ZTV] 0x2090e08
+G4_BIND_VTABLE(off_2091028, _ZTVN7gameswf16ASParticleSystemE, 8); // [ZTV] 0x2091028
+G4_BIND_VTABLE(off_20911B0, _ZTVN7gameswf9ASModel3D8AnimatorE, 8); // [ZTV] 0x20911b0
+G4_BIND_VTABLE(off_2091788, _ZTVN7gameswf25button_character_instanceE, 8); // [ZTV] 0x2091788
+// Bound 20 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

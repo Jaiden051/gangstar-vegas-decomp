@@ -41,3 +41,9 @@ void Preferences::DeleteFile(const char *filename)
     if (byte_20C1B44[0] != 0)
         FileStream::Delete(filename, 128);
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2058980, _ZTV11Preferences, 8); // [ZTV] 0x2058980
+// Bound 1 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

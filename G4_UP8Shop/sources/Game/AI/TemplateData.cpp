@@ -186,3 +186,10 @@ void TemplateDataFromXML::VerifyLayout()
     static_assert(alignof(TemplateDataFromXML) == 4, "TemplateDataFromXML align mismatch");
     static_assert(offsetof(TemplateDataFromXML, m_xmlNode) == 0xb0, "m_xmlNode offset mismatch");
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2067AE8, _ZTV19TemplateDataFromXML, 8); // [ZTV] 0x2067ae8
+G4_BIND_VTABLE(off_2067B68, _ZTV12TemplateData, 8); // [ZTV] 0x2067b68
+// Bound 2 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

@@ -207,3 +207,12 @@ void Transformation::SetPosition(const G4Vec3f &pos)
 {
     m_position = pos;
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_20594E8, _ZTV14Transformation, 8); // [ZTV] 0x20594e8
+G4_BIND_VTABLE(off_205952C, _ZTV14Transformation, 76); // [ZTV] 0x205952c
+G4_BIND_VTABLE(off_2059548, _ZTV19GameObjectInterface, 8); // [ZTV] 0x2059548
+G4_BIND_VTABLE(off_205958C, _ZTV19GameObjectInterface, 76); // [ZTV] 0x205958c
+// Bound 4 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

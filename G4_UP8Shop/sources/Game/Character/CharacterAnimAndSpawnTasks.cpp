@@ -229,3 +229,13 @@ CharacterAnimBlender::~CharacterAnimBlender()
     if (m_ref64 != nullptr)
         sub_5459C0(m_ref64);
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2059790, _ZTV13SpawnTaskImpl, 8); // [ZTV] 0x2059790
+G4_BIND_VTABLE(off_2064DF0, _ZTV16CharacterAnimSet, 8); // [ZTV] 0x2064df0
+G4_BIND_VTABLE(off_2067210, _ZTV20CharacterAnimBlender, 8); // [ZTV] 0x2067210
+G4_BIND_VTABLE(off_2067A80, _ZTV18InteractionFunctor, 8); // [ZTV] 0x2067a80
+G4_BIND_VTABLE(off_2067A98, _ZTV34InteractionFunctorCharacterSetBool, 8); // [ZTV] 0x2067a98
+// Bound 5 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

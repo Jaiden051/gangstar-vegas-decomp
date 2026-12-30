@@ -179,3 +179,10 @@ void BaseObject::initSceneNode()
         static_cast<uintptr_t>(G4_VCALL<int>(this, 168))); // G4_PTR32
     glitch::scene::ISceneNode::updateAbsolutePosition(sceneNode, true);
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2059168, _ZTV10BaseObject, 8); // [ZTV] 0x2059168
+G4_BIND_VTABLE(off_20592DC, _ZTV10BaseObject, 380); // [ZTV] 0x20592dc
+// Bound 2 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

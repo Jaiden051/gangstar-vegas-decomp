@@ -359,3 +359,18 @@ void CheatMenu::VerifyLayout() {
     struct TailProbe : CheatMenu { uint8_t tail; };
     static_assert(offsetof(TailProbe, tail) == 37, "CheatMenu dsize mismatch");
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_206AA68, _ZTV5Cheat, 8); // [ZTV] 0x206aa68
+G4_BIND_VTABLE(off_206AAA8, _ZTV16CheatAchievement, 8); // [ZTV] 0x206aaa8
+G4_BIND_VTABLE(off_206AAE8, _ZTV12CheatCommand, 8); // [ZTV] 0x206aae8
+G4_BIND_VTABLE(off_206AB28, _ZTV16CheatDebugSwitch, 8); // [ZTV] 0x206ab28
+G4_BIND_VTABLE(off_206AB68, _ZTV12CheatGrapher, 8); // [ZTV] 0x206ab68
+G4_BIND_VTABLE(off_206AB90, _ZTV9CheatMenu, 8); // [ZTV] 0x206ab90
+G4_BIND_VTABLE(off_206ABA8, _ZTV11CheatScript, 8); // [ZTV] 0x206aba8
+G4_BIND_VTABLE(off_206ABE8, _ZTV10CheatSpawn, 8); // [ZTV] 0x206abe8
+G4_BIND_VTABLE(off_206AC28, _ZTV9CheatStat, 8); // [ZTV] 0x206ac28
+G4_BIND_VTABLE(off_206AC68, _ZTV10CheatTrace, 8); // [ZTV] 0x206ac68
+// Bound 10 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

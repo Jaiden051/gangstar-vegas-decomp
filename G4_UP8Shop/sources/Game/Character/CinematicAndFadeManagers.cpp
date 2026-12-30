@@ -312,3 +312,12 @@ void CinematicManager::onEvent(const IEvent *evt, const EventManager *)
         sub_82AB40();
     }
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2066908, _ZTV15BehaviorManager, 8); // [ZTV] 0x2066908
+G4_BIND_VTABLE(off_2067068, _ZTV16CinematicManager, 8); // [ZTV] 0x2067068
+G4_BIND_VTABLE(off_206707C, _ZTV16CinematicManager, 28); // [ZTV] 0x206707c
+G4_BIND_VTABLE(off_2067090, _ZTV11FadeManager, 8); // [ZTV] 0x2067090
+// Bound 4 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

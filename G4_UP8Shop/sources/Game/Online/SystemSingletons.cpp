@@ -735,3 +735,19 @@ FederationService::~FederationService()
 {
     g4_FederationService_DestroyOwnFields(this);
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2048900, _ZTV7ExecLog, 8); // [ZTV] 0x2048900
+G4_BIND_VTABLE(off_2048910, _ZTV16GameDataFilesMgr, 8); // [ZTV] 0x2048910
+G4_BIND_VTABLE(off_2049390, _ZTV10BanManager, 8); // [ZTV] 0x2049390
+G4_BIND_VTABLE(off_2049488, _ZTV17FederationService, 8); // [ZTV] 0x2049488
+G4_BIND_VTABLE(off_20494C8, _ZTV15OpenGraphPoster, 8); // [ZTV] 0x20494c8
+G4_BIND_VTABLE(off_2049580, _ZTV9LNService, 8); // [ZTV] 0x2049580
+G4_BIND_VTABLE(off_2064150, _ZTV7DayTime, 8); // [ZTV] 0x2064150
+G4_BIND_VTABLE(off_2067BE8, _ZTV16TimeBasedManager, 8); // [ZTV] 0x2067be8
+G4_BIND_VTABLE(off_2067D20, _ZTV14VersionUpdater, 8); // [ZTV] 0x2067d20
+G4_BIND_VTABLE(off_2068C90, _ZTV12DebugConsole, 8); // [ZTV] 0x2068c90
+G4_BIND_VTABLE(off_2069448, _ZTV11DataManager, 8); // [ZTV] 0x2069448
+// Bound 11 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

@@ -252,3 +252,11 @@ int32_t AmbulanceSideMission::getStartMessage() { return 20935; }
 int32_t AmbulanceSideMission::getEndMessage() { return 20945; }
 int32_t AmbulanceSideMission::getObj1Message() { return 20937; }
 int32_t AmbulanceSideMission::getObj2Message() { return 20938; }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_204DF48, _ZTV20AmbulanceSideMission, 8); // [ZTV] 0x204df48
+G4_BIND_VTABLE(off_204DF88, _ZTV19DeliverySideMission, 8); // [ZTV] 0x204df88
+G4_BIND_VTABLE(off_204DFC8, _ZTV15TaxiSideMission, 8); // [ZTV] 0x204dfc8
+// Bound 3 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

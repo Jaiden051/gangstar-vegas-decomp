@@ -514,3 +514,17 @@ int32_t Persistence::BlockHashMap::Size() const
 {
     return 20 * static_cast<int32_t>(m_map.m_nodeCount) + 12;
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2058850, _ZTV11Persistence, 8); // [ZTV] 0x2058850
+G4_BIND_VTABLE(off_2058860, _ZTVN11Persistence5BlockE, 8); // [ZTV] 0x2058860
+G4_BIND_VTABLE(off_2058880, _ZTVN11Persistence8BlockIntE, 8); // [ZTV] 0x2058880
+G4_BIND_VTABLE(off_20588A0, _ZTVN11Persistence9BlockBoolE, 8); // [ZTV] 0x20588a0
+G4_BIND_VTABLE(off_20588C0, _ZTVN11Persistence10BlockFloatE, 8); // [ZTV] 0x20588c0
+G4_BIND_VTABLE(off_20588E0, _ZTVN11Persistence12BlockIntPairE, 8); // [ZTV] 0x20588e0
+G4_BIND_VTABLE(off_2058900, _ZTVN11Persistence11BlockStringE, 8); // [ZTV] 0x2058900
+G4_BIND_VTABLE(off_2058940, _ZTVN11Persistence10BlockRaw16E, 8); // [ZTV] 0x2058940
+G4_BIND_VTABLE(off_2058960, _ZTVN11Persistence12BlockHashMapE, 8); // [ZTV] 0x2058960
+// Bound 9 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

@@ -210,3 +210,9 @@ void GSInGameMenu::stopGameAndGoToMainMenu()
 {
     reinterpret_cast<uint32_t (*)()>(&g4r_c0e430)();
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_206B468, _ZTV12GSInGameMenu, 8); // [ZTV] 0x206b468
+// Bound 1 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

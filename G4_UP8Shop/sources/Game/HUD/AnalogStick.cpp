@@ -281,3 +281,10 @@ G4Vector2i AnalogStick::OnGetCurrentPosition(int x, int y) const
         static_cast<uint32_t>(y));
     return out;
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205BF28, _ZTV11AnalogStick, 8); // [ZTV] 0x205bf28
+G4_BIND_VTABLE(off_205BF94, _ZTV11AnalogStick, 116); // [ZTV] 0x205bf94
+// Bound 2 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

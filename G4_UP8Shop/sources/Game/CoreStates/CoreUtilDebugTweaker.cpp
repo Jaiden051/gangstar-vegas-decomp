@@ -452,3 +452,22 @@ void TweakerRangeTypeBoolSaveable::PostLoadProperties()
 
 // Binary VA: 0xaf5610 (D1) / 0xaf9e70 (D0); Thn12: 0xaf5600 / 0xaf9e60
 TweakerRangeTypeBoolSaveable::~TweakerRangeTypeBoolSaveable() = default;
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_204B618, _ZTV5Trail, 8); // [ZTV] 0x204b618
+G4_BIND_VTABLE(off_205A410, _ZTV23ITimeBasedEventListener, 8); // [ZTV] 0x205a410
+G4_BIND_VTABLE(off_2063528, _ZTV16TweakerRangeType, 8); // [ZTV] 0x2063528
+G4_BIND_VTABLE(off_2067C40, _ZTV19ServerTimerNotifier, 8); // [ZTV] 0x2067c40
+G4_BIND_VTABLE(off_2067C68, _ZTV11ServerTimer, 8); // [ZTV] 0x2067c68
+G4_BIND_VTABLE(off_2067C7C, _ZTV11ServerTimer, 28); // [ZTV] 0x2067c7c
+G4_BIND_VTABLE(off_2068EE8, _ZTV10DP_Default, 8); // [ZTV] 0x2068ee8
+G4_BIND_VTABLE(off_2068F08, _ZTV12DP_Targeting, 8); // [ZTV] 0x2068f08
+G4_BIND_VTABLE(off_2068F28, _ZTV7DP_Bike, 8); // [ZTV] 0x2068f28
+G4_BIND_VTABLE(off_2068F48, _ZTV10DP_Driving, 8); // [ZTV] 0x2068f48
+G4_BIND_VTABLE(off_2068F68, _ZTV8DP_Melee, 8); // [ZTV] 0x2068f68
+G4_BIND_VTABLE(off_206A0F0, _ZTV20TweakerRangeTypeBool, 8); // [ZTV] 0x206a0f0
+G4_BIND_VTABLE(off_206A108, _ZTV28TweakerRangeTypeBoolSaveable, 8); // [ZTV] 0x206a108
+G4_BIND_VTABLE(off_206A128, _ZTV28TweakerRangeTypeBoolSaveable, 40); // [ZTV] 0x206a128
+// Bound 14 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

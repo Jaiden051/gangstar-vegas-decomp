@@ -365,3 +365,9 @@ template struct TRunnable<glitch::video::detail::SShaderManagerCreateShaderTask>
 
 } // namespace task_detail
 } // namespace glf
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_204AB80, _ZTVN3glf11task_detail8RunnableE, 8); // [ZTV] 0x204ab80
+// Bound 1 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

@@ -544,3 +544,18 @@ ConnectStatusLogger::~ConnectStatusLogger()
         node = next;
     }
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2048460, _ZTV19ConnectStatusLogger, 8); // [ZTV] 0x2048460
+G4_BIND_VTABLE(off_2048CF0, _ZTV12AdsCRMConfig, 8); // [ZTV] 0x2048cf0
+G4_BIND_VTABLE(off_2048D10, _ZTV20FederationFriendSync, 8); // [ZTV] 0x2048d10
+G4_BIND_VTABLE(off_2049508, _ZTV16ForumNewsManager, 8); // [ZTV] 0x2049508
+G4_BIND_VTABLE(off_204A790, _ZTV23DeviceSpecificXmlConfig, 8); // [ZTV] 0x204a790
+G4_BIND_VTABLE(off_204B158, _ZTV14DoorClearCache, 8); // [ZTV] 0x204b158
+G4_BIND_VTABLE(off_205A1E8, _ZTV16EnergyCRMManager, 8); // [ZTV] 0x205a1e8
+G4_BIND_VTABLE(off_2069438, _ZTV20CountdownTimeManager, 8); // [ZTV] 0x2069438
+G4_BIND_VTABLE(off_206ACA8, _ZTV10ConfigFile, 8); // [ZTV] 0x206aca8
+G4_BIND_VTABLE(off_206ACC0, _ZTV10ConfigFile, 32); // [ZTV] 0x206acc0
+// Bound 10 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

@@ -176,3 +176,12 @@ TemplateManagerXMLLoader::~TemplateManagerXMLLoader()
     if (m_xmlFiles.m_start != nullptr)
         opDelete(m_xmlFiles.m_start);
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2067BD8, _ZTV24TemplateManagerXMLLoader, 8); // [ZTV] 0x2067bd8
+G4_BIND_VTABLE(off_2069F88, _ZTV12FileDatabase, 8); // [ZTV] 0x2069f88
+G4_BIND_VTABLE(off_206A020, _ZTV15TemplateManager, 8); // [ZTV] 0x206a020
+G4_BIND_VTABLE(off_206A030, _ZTVN15TemplateManager20TemplateFileDatabaseE, 8); // [ZTV] 0x206a030
+// Bound 4 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

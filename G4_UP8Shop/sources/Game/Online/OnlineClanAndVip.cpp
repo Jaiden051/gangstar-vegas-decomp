@@ -842,3 +842,20 @@ VipCrmManager::~VipCrmManager()
     g4_std::string::Destroy(&m_saveFile);
     g4_std::string::Destroy(&m_configFile);
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2048980, _ZTV17OnlineProfileBase, 8); // [ZTV] 0x2048980
+G4_BIND_VTABLE(off_20493A0, _ZTV19OfflineStoreManager, 8); // [ZTV] 0x20493a0
+G4_BIND_VTABLE(off_2049420, _ZTV13ClanDataEntry, 8); // [ZTV] 0x2049420
+G4_BIND_VTABLE(off_2049430, _ZTV11ClanMetaIds, 8); // [ZTV] 0x2049430
+G4_BIND_VTABLE(off_2049440, _ZTV12ClanNodeData, 8); // [ZTV] 0x2049440
+G4_BIND_VTABLE(off_2049450, _ZTV15ClanEventHeader, 8); // [ZTV] 0x2049450
+G4_BIND_VTABLE(off_2049460, _ZTV15SocialClanEvent, 8); // [ZTV] 0x2049460
+G4_BIND_VTABLE(off_2049498, _ZTVN6online13socialNetwork21FormattedShareMessageE, 8); // [ZTV] 0x2049498
+G4_BIND_VTABLE(off_20494A8, _ZTV18AvatarCacheManager, 8); // [ZTV] 0x20494a8
+G4_BIND_VTABLE(off_20494B8, _ZTV18ClanServiceManager, 8); // [ZTV] 0x20494b8
+G4_BIND_VTABLE(off_2049628, _ZTV19OnlinePlayerProfile, 8); // [ZTV] 0x2049628
+G4_BIND_VTABLE(off_206B440, _ZTV13VipCrmManager, 8); // [ZTV] 0x206b440
+// Bound 12 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

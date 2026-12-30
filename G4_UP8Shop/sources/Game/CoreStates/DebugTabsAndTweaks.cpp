@@ -495,3 +495,25 @@ void GlobalTweaks::VerifyLayout() {
     static_assert(offsetof(GlobalTweaks, m_str6C) == 0x6c, "GlobalTweaks::m_str6C mismatch");
     static_assert(offsetof(GlobalTweaks, m_str70) == 0x70, "GlobalTweaks::m_str70 mismatch");
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205A788, _ZTVN6glitch8debugger10CTweakableE, 8); // [ZTV] 0x205a788
+G4_BIND_VTABLE(off_205A7C8, _ZTV9MenuTweak, 8); // [ZTV] 0x205a7c8
+G4_BIND_VTABLE(off_205E808, _ZTV10VehicleTab, 8); // [ZTV] 0x205e808
+G4_BIND_VTABLE(off_2067108, _ZTV17DrivingControlTab, 8); // [ZTV] 0x2067108
+G4_BIND_VTABLE(off_20678A8, _ZTV12CharacterTab, 8); // [ZTV] 0x20678a8
+G4_BIND_VTABLE(off_2068FC8, _ZTV18SpawnManagerTweaks, 8); // [ZTV] 0x2068fc8
+G4_BIND_VTABLE(off_2069008, _ZTV17PathFindingTweaks, 8); // [ZTV] 0x2069008
+G4_BIND_VTABLE(off_2069048, _ZTV15DebuggingTweaks, 8); // [ZTV] 0x2069048
+G4_BIND_VTABLE(off_2069088, _ZTV13CubeMapTweaks, 8); // [ZTV] 0x2069088
+G4_BIND_VTABLE(off_20690C8, _ZTV10TreeTweaks, 8); // [ZTV] 0x20690c8
+G4_BIND_VTABLE(off_2069108, _ZTV11WaterTweaks, 8); // [ZTV] 0x2069108
+G4_BIND_VTABLE(off_2069148, _ZTV12PhysicTweaks, 8); // [ZTV] 0x2069148
+G4_BIND_VTABLE(off_2069188, _ZTV9HUDDebugs, 8); // [ZTV] 0x2069188
+G4_BIND_VTABLE(off_20691C8, _ZTV12CameraDebugs, 8); // [ZTV] 0x20691c8
+G4_BIND_VTABLE(off_2069208, _ZTV11OptimTweaks, 8); // [ZTV] 0x2069208
+G4_BIND_VTABLE(off_2069248, _ZTV9Cinematic, 8); // [ZTV] 0x2069248
+G4_BIND_VTABLE(off_2069288, _ZTV12GlobalTweaks, 8); // [ZTV] 0x2069288
+// Bound 17 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

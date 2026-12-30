@@ -461,3 +461,20 @@ void SpawnZone::PostLoad()
     }
     m_customPathPtr = resolved;
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2059308, _ZTV16ParkedSpawnPoint, 8); // [ZTV] 0x2059308
+G4_BIND_VTABLE(off_205934C, _ZTV16ParkedSpawnPoint, 76); // [ZTV] 0x205934c
+G4_BIND_VTABLE(off_2059368, _ZTV19RoadBlockSpawnPoint, 8); // [ZTV] 0x2059368
+G4_BIND_VTABLE(off_20593AC, _ZTV19RoadBlockSpawnPoint, 76); // [ZTV] 0x20593ac
+G4_BIND_VTABLE(off_20593C8, _ZTV14ShopSpawnPoint, 8); // [ZTV] 0x20593c8
+G4_BIND_VTABLE(off_205940C, _ZTV14ShopSpawnPoint, 76); // [ZTV] 0x205940c
+G4_BIND_VTABLE(off_2059428, _ZTV10SpawnPoint, 8); // [ZTV] 0x2059428
+G4_BIND_VTABLE(off_205946C, _ZTV10SpawnPoint, 76); // [ZTV] 0x205946c
+G4_BIND_VTABLE(off_2059488, _ZTV9SpawnZone, 8); // [ZTV] 0x2059488
+G4_BIND_VTABLE(off_20594CC, _ZTV9SpawnZone, 76); // [ZTV] 0x20594cc
+G4_BIND_VTABLE(off_2059728, _ZTV12RespawnPoint, 8); // [ZTV] 0x2059728
+G4_BIND_VTABLE(off_205976C, _ZTV12RespawnPoint, 76); // [ZTV] 0x205976c
+// Bound 12 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

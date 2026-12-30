@@ -693,3 +693,13 @@ bool DebugCamera::hasCollisions() const
 {
     return HasCollisionsDefault();
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2066BE8, _ZTV11DebugCamera, 8); // [ZTV] 0x2066be8
+G4_BIND_VTABLE(off_2066C68, _ZTV12FlyingCamera, 8); // [ZTV] 0x2066c68
+G4_BIND_VTABLE(off_2066CE8, _ZTV9FPSCamera, 8); // [ZTV] 0x2066ce8
+G4_BIND_VTABLE(off_2066F68, _ZTV12TurretCamera, 8); // [ZTV] 0x2066f68
+G4_BIND_VTABLE(off_2066FE8, _ZTV13VehicleCamera, 8); // [ZTV] 0x2066fe8
+// Bound 5 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

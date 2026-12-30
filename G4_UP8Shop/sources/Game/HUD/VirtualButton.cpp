@@ -73,3 +73,10 @@ void VirtualButton::OnProcessTouchRelease(int /*touchId*/)
 {
     postVirtualButtonEvent(2u, static_cast<int32_t>(m_buttonType), m_touchDurationMs, m_extraParam);
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205B2A8, _ZTV13VirtualButton, 8); // [ZTV] 0x205b2a8
+G4_BIND_VTABLE(off_205B314, _ZTV13VirtualButton, 116); // [ZTV] 0x205b314
+// Bound 2 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

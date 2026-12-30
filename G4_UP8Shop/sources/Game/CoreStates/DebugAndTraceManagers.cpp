@@ -252,3 +252,16 @@ void Trace::DeclareProperties()
 void Trace::PostLoadProperties()
 {
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2069368, _ZTVN5Trace9ScopeDataE, 8); // [ZTV] 0x2069368
+G4_BIND_VTABLE(off_2069388, _ZTVN5Trace9ScopeDataE, 40); // [ZTV] 0x2069388
+G4_BIND_VTABLE(off_20693A8, _ZTV5Trace, 8); // [ZTV] 0x20693a8
+G4_BIND_VTABLE(off_20693C0, _ZTV5Trace, 32); // [ZTV] 0x20693c0
+G4_BIND_VTABLE(off_206ACE8, _ZTVN13DebugSwitches10SwitchDataE, 8); // [ZTV] 0x206ace8
+G4_BIND_VTABLE(off_206AD08, _ZTVN13DebugSwitches10SwitchDataE, 40); // [ZTV] 0x206ad08
+G4_BIND_VTABLE(off_206AD28, _ZTV13DebugSwitches, 8); // [ZTV] 0x206ad28
+G4_BIND_VTABLE(off_206AD40, _ZTV13DebugSwitches, 32); // [ZTV] 0x206ad40
+// Bound 8 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

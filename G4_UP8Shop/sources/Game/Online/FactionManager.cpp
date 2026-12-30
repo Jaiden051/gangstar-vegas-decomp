@@ -44,3 +44,9 @@ FactionManager *FactionManager::GetInstance()
     }
     return (byte_20D5E04 == 0) ? reinterpret_cast<FactionManager *>(unk_20D5E00) : nullptr;
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205A1F8, _ZTV14FactionManager, 8); // [ZTV] 0x205a1f8
+// Bound 1 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

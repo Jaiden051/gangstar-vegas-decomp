@@ -470,3 +470,18 @@ VFX::~VFX()
     g4_std::string::Destroy(&m_str54);
     destroyDequeMap(m_vfxDeque2C);
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_204A6F0, _ZTVN6glitch5scene18ILodChangeCallbackE, 8); // [ZTV] 0x204a6f0
+G4_BIND_VTABLE(off_204A708, _ZTV9WorldPart, 8); // [ZTV] 0x204a708
+G4_BIND_VTABLE(off_204A724, _ZTV9WorldPart, 36); // [ZTV] 0x204a724
+G4_BIND_VTABLE(off_204A738, _ZTVN6glitch5scene21IOnBatchEventCallbackE, 8); // [ZTV] 0x204a738
+G4_BIND_VTABLE(off_204A750, _ZTV20OnBatchEventCallback, 8); // [ZTV] 0x204a750
+G4_BIND_VTABLE(off_205A260, _ZTV3VFX, 8); // [ZTV] 0x205a260
+G4_BIND_VTABLE(off_205B208, _ZTV13SwfMinimapHud, 8); // [ZTV] 0x205b208
+G4_BIND_VTABLE(off_205B428, _ZTV10GraphicHUD, 8); // [ZTV] 0x205b428
+G4_BIND_VTABLE(off_205B6A8, _ZTV11IGraphicHUD, 8); // [ZTV] 0x205b6a8
+G4_BIND_VTABLE(off_206B1D8, _ZTV18MediaPlayerAndroid, 8); // [ZTV] 0x206b1d8
+// Bound 10 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

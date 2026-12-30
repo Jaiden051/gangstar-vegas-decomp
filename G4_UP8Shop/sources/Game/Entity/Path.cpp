@@ -81,3 +81,10 @@ void Path::SnapToFloor()
 {
     sub_927E80(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_20647A8, _ZTV4Path, 8); // [ZTV] 0x20647a8
+G4_BIND_VTABLE(off_206491C, _ZTV4Path, 380); // [ZTV] 0x206491c
+// Bound 2 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

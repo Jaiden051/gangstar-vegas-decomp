@@ -56,3 +56,9 @@ WeaponryManager *WeaponryManager::GetInstance()
     }
     return (byte_20D5144 == 0) ? reinterpret_cast<WeaponryManager *>(&dword_20D5140) : nullptr;
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_204A6C0, _ZTV15WeaponryManager, 8); // [ZTV] 0x204a6c0
+// Bound 1 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

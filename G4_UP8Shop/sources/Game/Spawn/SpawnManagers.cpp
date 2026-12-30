@@ -241,3 +241,11 @@ SpawnGroupManager *SpawnGroupManager::GetInstance()
     }
     return (byte_20D511C == 0) ? reinterpret_cast<SpawnGroupManager *>(unk_20D5118) : nullptr;
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2059718, _ZTV17PickupableManager, 8); // [ZTV] 0x2059718
+G4_BIND_VTABLE(off_2059780, _ZTV12SpawnManager, 8); // [ZTV] 0x2059780
+G4_BIND_VTABLE(off_2064E00, _ZTV17SpawnGroupManager, 8); // [ZTV] 0x2064e00
+// Bound 3 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

@@ -598,3 +598,16 @@ void Cannonball::CopyFromTemplate(const Cannonball *src)
     g4_std::string::assign_str(dstWords + 43, srcWords + 43);
     dstWords[44] = srcWords[44];
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_204B688, _ZTV5Arrow, 8); // [ZTV] 0x204b688
+G4_BIND_VTABLE(off_204B804, _ZTV5Arrow, 388); // [ZTV] 0x204b804
+G4_BIND_VTABLE(off_204BA48, _ZTV10Cannonball, 8); // [ZTV] 0x204ba48
+G4_BIND_VTABLE(off_204BBC4, _ZTV10Cannonball, 388); // [ZTV] 0x204bbc4
+G4_BIND_VTABLE(off_2063FC8, _ZTV11CoverObject, 8); // [ZTV] 0x2063fc8
+G4_BIND_VTABLE(off_206413C, _ZTV11CoverObject, 380); // [ZTV] 0x206413c
+G4_BIND_VTABLE(off_2064168, _ZTV11Exoskeleton, 8); // [ZTV] 0x2064168
+G4_BIND_VTABLE(off_20641AC, _ZTV11Exoskeleton, 76); // [ZTV] 0x20641ac
+// Bound 8 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

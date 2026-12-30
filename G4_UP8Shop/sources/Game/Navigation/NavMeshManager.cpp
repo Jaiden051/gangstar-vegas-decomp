@@ -63,3 +63,9 @@ NavMeshManager *NavMeshManager::GetInstance()
     }
     return (byte_20D5184 == 0) ? reinterpret_cast<NavMeshManager *>(&dword_20D5180) : nullptr;
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_20586E8, _ZTV14NavMeshManager, 8); // [ZTV] 0x20586e8
+// Bound 1 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

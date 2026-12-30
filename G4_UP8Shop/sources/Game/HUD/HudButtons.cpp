@@ -620,3 +620,24 @@ void WeaponSelector::OpenMenu(const char *menuName, int category)
     int itemCount = sub_5B5830(GetPlayerProfileSingleton(), category);
     sub_7A08C0(GetMenuManagerSingleton(), const_cast<char *>(menuName), 1, itemCount, category, -1);
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205AA88, _ZTV13LevelUpButton, 8); // [ZTV] 0x205aa88
+G4_BIND_VTABLE(off_205AAF4, _ZTV13LevelUpButton, 116); // [ZTV] 0x205aaf4
+G4_BIND_VTABLE(off_205AC08, _ZTV15ParachuteButton, 8); // [ZTV] 0x205ac08
+G4_BIND_VTABLE(off_205AC74, _ZTV15ParachuteButton, 116); // [ZTV] 0x205ac74
+G4_BIND_VTABLE(off_205AD08, _ZTV5Radio, 8); // [ZTV] 0x205ad08
+G4_BIND_VTABLE(off_205AD74, _ZTV5Radio, 116); // [ZTV] 0x205ad74
+G4_BIND_VTABLE(off_205B088, _ZTV12SocialButton, 8); // [ZTV] 0x205b088
+G4_BIND_VTABLE(off_205B0F4, _ZTV12SocialButton, 116); // [ZTV] 0x205b0f4
+G4_BIND_VTABLE(off_205B108, _ZTV12SprintButton, 8); // [ZTV] 0x205b108
+G4_BIND_VTABLE(off_205B174, _ZTV12SprintButton, 116); // [ZTV] 0x205b174
+G4_BIND_VTABLE(off_205B188, _ZTV10StepSlider, 8); // [ZTV] 0x205b188
+G4_BIND_VTABLE(off_205B1F4, _ZTV10StepSlider, 116); // [ZTV] 0x205b1f4
+G4_BIND_VTABLE(off_205B228, _ZTV11ThrowButton, 8); // [ZTV] 0x205b228
+G4_BIND_VTABLE(off_205B294, _ZTV11ThrowButton, 116); // [ZTV] 0x205b294
+G4_BIND_VTABLE(off_205B3A8, _ZTV14WeaponSelector, 8); // [ZTV] 0x205b3a8
+G4_BIND_VTABLE(off_205B414, _ZTV14WeaponSelector, 116); // [ZTV] 0x205b414
+// Bound 16 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

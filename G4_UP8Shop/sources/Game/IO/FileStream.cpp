@@ -237,3 +237,9 @@ volatile int32_t **FileStream::AssignReadFile(volatile int32_t **slot, volatile 
     }
     return slot;
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_206B7A8, _ZTV10FileStream, 8); // [ZTV] 0x206b7a8
+// Bound 1 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

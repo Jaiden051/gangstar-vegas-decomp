@@ -188,3 +188,14 @@ static_assert(sizeof(SceneNode) == 584 && alignof(SceneNode) == 4, "gameswf::Sce
 static_assert(offsetof(NvTailProbe<SceneNode>, tail) == 572, "gameswf::SceneNode nv_dsize");
 
 } // namespace gameswf
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-9: GameSwf) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_208F00C, _ZTCN7gameswf9SceneNodeE572_N6glitch2io26IAttributeExchangingObjectE, 24); // [ZTC_68B_IAEO] 0x208f00c
+G4_BIND_VTABLE(off_208F02C, _ZTCN7gameswf9SceneNodeE572_N6glitch2io26IAttributeExchangingObjectE, 56); // [ZTC_68B_IAEO] 0x208f02c
+G4_BIND_VTABLE(off_208F1C4, _ZTTN7gameswf9SceneNodeE, 4); // [ZTT_SUB_VTT] 0x208f1c4
+G4_BIND_VTABLE(off_208F1F0, _ZTVN7gameswf9SceneNodeE, 16); // [ZTV] 0x208f1f0
+G4_BIND_VTABLE(off_208F328, _ZTVN7gameswf9SceneNodeE, 328); // [ZTV] 0x208f328
+G4_BIND_VTABLE(off_208F348, _ZTVN7gameswf9SceneNodeE, 360); // [ZTV] 0x208f348
+// Bound 6 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

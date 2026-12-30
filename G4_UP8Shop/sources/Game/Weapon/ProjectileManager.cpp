@@ -136,3 +136,9 @@ ProjectileManager *ProjectileManager::GetInstance()
     }
     return (byte_20D4A24 == 0) ? reinterpret_cast<ProjectileManager *>(&unk_20D4A20) : nullptr;
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2049818, _ZTV17ProjectileManager, 8); // [ZTV] 0x2049818
+// Bound 1 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

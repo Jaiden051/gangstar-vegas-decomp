@@ -124,3 +124,9 @@ SoundManager *SoundManager::GetInstance()
     }
     return (byte_20D4AC4 == 0) ? reinterpret_cast<SoundManager *>(&dword_20D4AC0) : nullptr;
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_206A000, _ZTV12SoundManager, 8); // [ZTV] 0x206a000
+// Bound 1 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

@@ -834,3 +834,24 @@ void VTOL::VerifyLayout()
     static_assert(offsetof(VTOL, m_vtolWheels) == 0x219c, "VTOL::m_vtolWheels offset mismatch");
     static_assert(offsetof(VTOL, m_vtolMode2570) == 0x2570, "VTOL::m_vtolMode2570 offset mismatch");
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205E848, _ZTV4VTOL, 8); // [ZTV] 0x205e848
+G4_BIND_VTABLE(off_205EBA8, _ZTV4VTOL, 872); // [ZTV] 0x205eba8
+G4_BIND_VTABLE(off_205EBB8, _ZTV4VTOL, 888); // [ZTV] 0x205ebb8
+G4_BIND_VTABLE(off_205EBC4, _ZTV4VTOL, 900); // [ZTV] 0x205ebc4
+G4_BIND_VTABLE(off_2065108, _ZTV8Airplane, 8); // [ZTV] 0x2065108
+G4_BIND_VTABLE(off_2065464, _ZTV8Airplane, 868); // [ZTV] 0x2065464
+G4_BIND_VTABLE(off_2065474, _ZTV8Airplane, 884); // [ZTV] 0x2065474
+G4_BIND_VTABLE(off_2065480, _ZTV8Airplane, 896); // [ZTV] 0x2065480
+G4_BIND_VTABLE(off_2065BA8, _ZTV10Helicopter, 8); // [ZTV] 0x2065ba8
+G4_BIND_VTABLE(off_2065F04, _ZTV10Helicopter, 868); // [ZTV] 0x2065f04
+G4_BIND_VTABLE(off_2065F14, _ZTV10Helicopter, 884); // [ZTV] 0x2065f14
+G4_BIND_VTABLE(off_2065F20, _ZTV10Helicopter, 896); // [ZTV] 0x2065f20
+G4_BIND_VTABLE(off_20662C8, _ZTV7Jetpack, 8); // [ZTV] 0x20662c8
+G4_BIND_VTABLE(off_2066624, _ZTV7Jetpack, 868); // [ZTV] 0x2066624
+G4_BIND_VTABLE(off_2066634, _ZTV7Jetpack, 884); // [ZTV] 0x2066634
+G4_BIND_VTABLE(off_2066640, _ZTV7Jetpack, 896); // [ZTV] 0x2066640
+// Bound 16 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

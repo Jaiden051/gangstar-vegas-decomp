@@ -488,3 +488,21 @@ void DirectionIndicator::FreeTarget(LevelObject *obj)
         }
     }
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205BFA8, _ZTV9ArmorPack, 8); // [ZTV] 0x205bfa8
+G4_BIND_VTABLE(off_205C014, _ZTV9ArmorPack, 116); // [ZTV] 0x205c014
+G4_BIND_VTABLE(off_205C028, _ZTV12AttackButton, 8); // [ZTV] 0x205c028
+G4_BIND_VTABLE(off_205C094, _ZTV12AttackButton, 116); // [ZTV] 0x205c094
+G4_BIND_VTABLE(off_205C0A8, _ZTV18DirectionIndicator, 8); // [ZTV] 0x205c0a8
+G4_BIND_VTABLE(off_205C114, _ZTV18DirectionIndicator, 116); // [ZTV] 0x205c114
+G4_BIND_VTABLE(off_205C128, _ZTVN18DirectionIndicator10TargetInfoE, 8); // [ZTV] 0x205c128
+G4_BIND_VTABLE(off_205C248, _ZTV12FollowersHUD, 8); // [ZTV] 0x205c248
+G4_BIND_VTABLE(off_205C2B4, _ZTV12FollowersHUD, 116); // [ZTV] 0x205c2b4
+G4_BIND_VTABLE(off_205C2C8, _ZTV10HealthPack, 8); // [ZTV] 0x205c2c8
+G4_BIND_VTABLE(off_205C334, _ZTV10HealthPack, 116); // [ZTV] 0x205c334
+G4_BIND_VTABLE(off_205C348, _ZTV9RepairKit, 8); // [ZTV] 0x205c348
+G4_BIND_VTABLE(off_205C3B4, _ZTV9RepairKit, 116); // [ZTV] 0x205c3b4
+// Bound 13 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

@@ -2545,3 +2545,58 @@ static_assert(sizeof(as_selection) == 40 && alignof(as_selection) == 4 && offset
 static_assert(sizeof(as_stage) == 40 && alignof(as_stage) == 4 && offsetof(TailProbe<as_stage>, m_tailByte) == 40, "gameswf::as_stage layout mismatch");
 
 } // namespace gameswf
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-9: GameSwf) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_208E108, _ZTVN7gameswf7ASClassE, 8); // [ZTV] 0x208e108
+G4_BIND_VTABLE(off_208E188, _ZTVN7gameswf11AS3FunctionE, 8); // [ZTV] 0x208e188
+G4_BIND_VTABLE(off_208E208, _ZTVN7gameswf18AS3FunctionBindingE, 8); // [ZTV] 0x208e208
+G4_BIND_VTABLE(off_208E288, _ZTVN7gameswf10ASFunctionE, 8); // [ZTV] 0x208e288
+G4_BIND_VTABLE(off_208E308, _ZTVN7gameswf11ScriptScopeE, 8); // [ZTV] 0x208e308
+G4_BIND_VTABLE(off_208E5A8, _ZTVN7gameswf16ASScriptFunctionE, 8); // [ZTV] 0x208e5a8
+G4_BIND_VTABLE(off_208E628, _ZTVN7gameswf13ASCppFunctionE, 8); // [ZTV] 0x208e628
+G4_BIND_VTABLE(off_208E6A8, _ZTVN7gameswf29ASNativeEventListenerFunctionE, 8); // [ZTV] 0x208e6a8
+G4_BIND_VTABLE(off_208EC48, _ZTVN7gameswf8ASObjectE, 8); // [ZTV] 0x208ec48
+G4_BIND_VTABLE(off_208ECC8, _ZTVN7gameswf8as_stageE, 8); // [ZTV] 0x208ecc8
+G4_BIND_VTABLE(off_208F8A8, _ZTVN7gameswf10ASPropertyE, 8); // [ZTV] 0x208f8a8
+G4_BIND_VTABLE(off_208FB48, _ZTVN7gameswf7ASArrayE, 8); // [ZTV] 0x208fb48
+G4_BIND_VTABLE(off_208FBC8, _ZTVN7gameswf10ASListenerE, 8); // [ZTV] 0x208fbc8
+G4_BIND_VTABLE(off_208FC48, _ZTVN7gameswf7ASColorE, 8); // [ZTV] 0x208fc48
+G4_BIND_VTABLE(off_208FCC8, _ZTVN7gameswf6ASDateE, 8); // [ZTV] 0x208fcc8
+G4_BIND_VTABLE(off_208FD48, _ZTVN7gameswf5ASKeyE, 8); // [ZTV] 0x208fd48
+G4_BIND_VTABLE(off_208FDC8, _ZTVN7gameswf8ASMatrixE, 8); // [ZTV] 0x208fdc8
+G4_BIND_VTABLE(off_208FE48, _ZTVN7gameswf17ASMovieClipLoaderE, 8); // [ZTV] 0x208fe48
+G4_BIND_VTABLE(off_208FEC8, _ZTVN7gameswf15ASNetConnectionE, 8); // [ZTV] 0x208fec8
+G4_BIND_VTABLE(off_208FF48, _ZTVN7gameswf17ASLocalConnectionE, 8); // [ZTV] 0x208ff48
+G4_BIND_VTABLE(off_208FFC8, _ZTVN7gameswf11ASNetStreamE, 8); // [ZTV] 0x208ffc8
+G4_BIND_VTABLE(off_2090088, _ZTVN7gameswf7ASPointE, 8); // [ZTV] 0x2090088
+G4_BIND_VTABLE(off_2090108, _ZTVN7gameswf12as_selectionE, 8); // [ZTV] 0x2090108
+G4_BIND_VTABLE(off_2090188, _ZTVN7gameswf7ASSoundE, 8); // [ZTV] 0x2090188
+G4_BIND_VTABLE(off_2090208, _ZTVN7gameswf12ASStyleSheetE, 8); // [ZTV] 0x2090208
+G4_BIND_VTABLE(off_2090288, _ZTVN7gameswf12ASTextFormatE, 8); // [ZTV] 0x2090288
+G4_BIND_VTABLE(off_2090308, _ZTVN7gameswf7ASTimerE, 8); // [ZTV] 0x2090308
+G4_BIND_VTABLE(off_2090388, _ZTVN7gameswf11ASTransformE, 8); // [ZTV] 0x2090388
+G4_BIND_VTABLE(off_2090588, _ZTVN7gameswf12ASFrameLabelE, 8); // [ZTV] 0x2090588
+G4_BIND_VTABLE(off_2090608, _ZTVN7gameswf10ASGraphicsE, 8); // [ZTV] 0x2090608
+G4_BIND_VTABLE(off_2090808, _ZTVN7gameswf12ASLoaderInfoE, 8); // [ZTV] 0x2090808
+G4_BIND_VTABLE(off_2090A08, _ZTVN7gameswf12ASBitmapDataE, 8); // [ZTV] 0x2090a08
+G4_BIND_VTABLE(off_2090C08, _ZTVN7gameswf14ASBitmapFilterE, 8); // [ZTV] 0x2090c08
+G4_BIND_VTABLE(off_2090C88, _ZTVN7gameswf12ASBlurFilterE, 8); // [ZTV] 0x2090c88
+G4_BIND_VTABLE(off_2090D08, _ZTVN7gameswf19ASColorMatrixFilterE, 8); // [ZTV] 0x2090d08
+G4_BIND_VTABLE(off_2090D88, _ZTVN7gameswf23ASDisplacementMapFilterE, 8); // [ZTV] 0x2090d88
+G4_BIND_VTABLE(off_2090FA8, _ZTVN7gameswf14ASModel3DEventE, 8); // [ZTV] 0x2090fa8
+G4_BIND_VTABLE(off_20911C8, _ZTVN7gameswf7ASEventE, 8); // [ZTV] 0x20911c8
+G4_BIND_VTABLE(off_2091248, _ZTVN7gameswf17ASEventDispatcherE, 8); // [ZTV] 0x2091248
+G4_BIND_VTABLE(off_20912C8, _ZTVN7gameswf12ASMouseEventE, 8); // [ZTV] 0x20912c8
+G4_BIND_VTABLE(off_2091348, _ZTVN7gameswf15ASKeyboardEventE, 8); // [ZTV] 0x2091348
+G4_BIND_VTABLE(off_20913C8, _ZTVN7gameswf12ASFocusEventE, 8); // [ZTV] 0x20913c8
+G4_BIND_VTABLE(off_2091448, _ZTVN7gameswf12ASTimerEventE, 8); // [ZTV] 0x2091448
+G4_BIND_VTABLE(off_20914C8, _ZTVN7gameswf16ASNetStatusEventE, 8); // [ZTV] 0x20914c8
+G4_BIND_VTABLE(off_2091548, _ZTVN7gameswf11ASRectangleE, 8); // [ZTV] 0x2091548
+G4_BIND_VTABLE(off_20915C8, _ZTVN7gameswf12ASDictionaryE, 8); // [ZTV] 0x20915c8
+G4_BIND_VTABLE(off_2091688, _ZTVN7gameswf9ASPackageE, 8); // [ZTV] 0x2091688
+G4_BIND_VTABLE(off_2091988, _ZTVN7gameswf16ASColorTransformE, 8); // [ZTV] 0x2091988
+G4_BIND_VTABLE(off_2091A08, _ZTVN7gameswf7ASErrorE, 8); // [ZTV] 0x2091a08
+G4_BIND_VTABLE(off_2091A88, _ZTVN7gameswf12ASURLRequestE, 8); // [ZTV] 0x2091a88
+// Bound 50 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

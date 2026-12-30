@@ -485,3 +485,10 @@ void HudElement::AttachObject(LevelObject *obj)
         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj))); // G4_PTR32
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205AA08, _ZTV10HudElement, 8); // [ZTV] 0x205aa08
+G4_BIND_VTABLE(off_205AA74, _ZTV10HudElement, 116); // [ZTV] 0x205aa74
+// Bound 2 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

@@ -284,3 +284,20 @@ void ProgressButton::OnProcessTouchRelease(int touchId)
     (void)touchId;
     postProgressButtonEvent(2u, static_cast<int32_t>(m_buttonType), m_touchDurationMs, m_extraParam);
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205AC88, _ZTV14ProgressButton, 8); // [ZTV] 0x205ac88
+G4_BIND_VTABLE(off_205ACF4, _ZTV14ProgressButton, 116); // [ZTV] 0x205acf4
+G4_BIND_VTABLE(off_205AE88, _ZTV13SlideSelector, 8); // [ZTV] 0x205ae88
+G4_BIND_VTABLE(off_205AEF4, _ZTV13SlideSelector, 116); // [ZTV] 0x205aef4
+G4_BIND_VTABLE(off_205AF08, _ZTV9SniperHUD, 8); // [ZTV] 0x205af08
+G4_BIND_VTABLE(off_205AF74, _ZTV9SniperHUD, 116); // [ZTV] 0x205af74
+G4_BIND_VTABLE(off_205AF88, _ZTV10SniperZoom, 8); // [ZTV] 0x205af88
+G4_BIND_VTABLE(off_205AFF4, _ZTV10SniperZoom, 116); // [ZTV] 0x205aff4
+G4_BIND_VTABLE(off_205B008, _ZTV15SniperCrosshair, 8); // [ZTV] 0x205b008
+G4_BIND_VTABLE(off_205B074, _ZTV15SniperCrosshair, 116); // [ZTV] 0x205b074
+G4_BIND_VTABLE(off_205B328, _ZTV11WantedMeter, 8); // [ZTV] 0x205b328
+G4_BIND_VTABLE(off_205B394, _ZTV11WantedMeter, 116); // [ZTV] 0x205b394
+// Bound 12 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

@@ -464,3 +464,14 @@ int32_t Collectible::GetStockRewardID() const
     return *reinterpret_cast<const int32_t *>(
         static_cast<uintptr_t>(dword_20D9ED0) + 68u * static_cast<uint32_t>(m_collectibleID) + 48u);
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_20595A8, _ZTV11Collectible, 8); // [ZTV] 0x20595a8
+G4_BIND_VTABLE(off_2059610, _ZTV11Collectible, 112); // [ZTV] 0x2059610
+G4_BIND_VTABLE(off_2059628, _ZTV8ItemDrop, 8); // [ZTV] 0x2059628
+G4_BIND_VTABLE(off_2059688, _ZTV8ItemDrop, 104); // [ZTV] 0x2059688
+G4_BIND_VTABLE(off_20596A8, _ZTV10Pickupable, 8); // [ZTV] 0x20596a8
+G4_BIND_VTABLE(off_2059708, _ZTV10Pickupable, 104); // [ZTV] 0x2059708
+// Bound 6 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

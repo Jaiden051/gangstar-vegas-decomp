@@ -672,3 +672,19 @@ void GSSpaceCheckAtStartup::doStartupCheck()
 {
     g4r_6385b0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_204B3C8, _ZTV9GS3DStuff, 8); // [ZTV] 0x204b3c8
+G4_BIND_VTABLE(off_204B408, _ZTV9GS3DStuff, 72); // [ZTV] 0x204b408
+G4_BIND_VTABLE(off_204B428, _ZTV18GSBlockingTutorial, 8); // [ZTV] 0x204b428
+G4_BIND_VTABLE(off_204B468, _ZTV21GSBlockingReviewPopup, 8); // [ZTV] 0x204b468
+G4_BIND_VTABLE(off_204B4A8, _ZTV12GSBustedMenu, 8); // [ZTV] 0x204b4a8
+G4_BIND_VTABLE(off_204B4E8, _ZTV9GSFailure, 8); // [ZTV] 0x204b4e8
+G4_BIND_VTABLE(off_204B528, _ZTV9GSFailure, 72); // [ZTV] 0x204b528
+G4_BIND_VTABLE(off_204B548, _ZTV14GSMissionIntro, 8); // [ZTV] 0x204b548
+G4_BIND_VTABLE(off_204B588, _ZTV17GSSideMissionMenu, 8); // [ZTV] 0x204b588
+G4_BIND_VTABLE(off_204B5C8, _ZTV21GSSpaceCheckAtStartup, 8); // [ZTV] 0x204b5c8
+G4_BIND_VTABLE(off_204BDE8, _ZTV14IEventListener, 8); // [ZTV] 0x204bde8
+// Bound 11 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

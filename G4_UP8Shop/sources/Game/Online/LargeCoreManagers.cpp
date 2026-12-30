@@ -339,3 +339,12 @@ MenuDebug::~MenuDebug()
 {
     g4_MenuDebug_DestroyOwnFields(this);
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2048CC0, _ZTV14ProfileManager, 8); // [ZTV] 0x2048cc0
+G4_BIND_VTABLE(off_204B608, _ZTV12StoryManager, 8); // [ZTV] 0x204b608
+G4_BIND_VTABLE(off_205A3B0, _ZTV7MenuMgr, 8); // [ZTV] 0x205a3b0
+G4_BIND_VTABLE(off_20692B0, _ZTV9MenuDebug, 8); // [ZTV] 0x20692b0
+// Bound 4 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

@@ -675,3 +675,20 @@ int32_t HudButtonMappingParachute::vslot2_update(int32_t inputDevice)
 {
     return sub_C248B0(reinterpret_cast<uint32_t *>(this), inputDevice);
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2049F58, _ZTV22IGamepadControllerBase, 8); // [ZTV] 0x2049f58
+G4_BIND_VTABLE(off_206B6D0, _ZTV24GamepadControllerManager, 8); // [ZTV] 0x206b6d0
+G4_BIND_VTABLE(off_206B818, _ZTV20HudGamepadController, 8); // [ZTV] 0x206b818
+G4_BIND_VTABLE(off_206B848, _ZTV20HudButtonMappingBase, 8); // [ZTV] 0x206b848
+G4_BIND_VTABLE(off_206B888, _ZTV22HudButtonMappingOnFoot, 8); // [ZTV] 0x206b888
+G4_BIND_VTABLE(off_206B8C8, _ZTV22HudButtonMappingSniper, 8); // [ZTV] 0x206b8c8
+G4_BIND_VTABLE(off_206B908, _ZTV23HudButtonMappingVehicle, 8); // [ZTV] 0x206b908
+G4_BIND_VTABLE(off_206B948, _ZTV21HudButtonMappingDrive, 8); // [ZTV] 0x206b948
+G4_BIND_VTABLE(off_206B988, _ZTV24HudButtonMappingDriveAlt, 8); // [ZTV] 0x206b988
+G4_BIND_VTABLE(off_206B9C8, _ZTV27HudButtonMappingDriveArrows, 8); // [ZTV] 0x206b9c8
+G4_BIND_VTABLE(off_206BA08, _ZTV23HudButtonMappingSpecial, 8); // [ZTV] 0x206ba08
+G4_BIND_VTABLE(off_206BA48, _ZTV25HudButtonMappingParachute, 8); // [ZTV] 0x206ba48
+// Bound 12 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

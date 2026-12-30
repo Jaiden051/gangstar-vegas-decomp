@@ -231,3 +231,10 @@ TrailMgr::~TrailMgr()
     for (int i = 5; i >= 0; --i)
         G4_VCALL<void>(&m_trails[i], 0); // Trail::D1 non-deleting destructor
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_204B628, _ZTV8TrailMgr, 8); // [ZTV] 0x204b628
+G4_BIND_VTABLE(off_20670A0, _ZTV15CControlManager, 8); // [ZTV] 0x20670a0
+// Bound 2 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

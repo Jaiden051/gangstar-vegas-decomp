@@ -434,3 +434,19 @@ void CertificateItem::VerifyLayout()
     static_assert(sizeof(CertificateItem) == 208, "CertificateItem size mismatch");
     static_assert(alignof(CertificateItem) == 4, "CertificateItem align mismatch");
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2064E28, _ZTV9StockItem, 8); // [ZTV] 0x2064e28
+G4_BIND_VTABLE(off_2064E68, _ZTV11VehicleItem, 8); // [ZTV] 0x2064e68
+G4_BIND_VTABLE(off_2064EA8, _ZTV10CustomItem, 8); // [ZTV] 0x2064ea8
+G4_BIND_VTABLE(off_2064F08, _ZTV15ExoskeletonItem, 8); // [ZTV] 0x2064f08
+G4_BIND_VTABLE(off_2064F68, _ZTV10WeaponItem, 8); // [ZTV] 0x2064f68
+G4_BIND_VTABLE(off_2064FC8, _ZTV14ProjectileItem, 8); // [ZTV] 0x2064fc8
+G4_BIND_VTABLE(off_2065008, _ZTV14ConsumableItem, 8); // [ZTV] 0x2065008
+G4_BIND_VTABLE(off_2065048, _ZTV10BundleItem, 8); // [ZTV] 0x2065048
+G4_BIND_VTABLE(off_2065088, _ZTV12ClanLogoItem, 8); // [ZTV] 0x2065088
+G4_BIND_VTABLE(off_20650C8, _ZTV15CertificateItem, 8); // [ZTV] 0x20650c8
+G4_BIND_VTABLE(off_2066668, _ZTV16ItemWithQuantity, 8); // [ZTV] 0x2066668
+// Bound 11 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

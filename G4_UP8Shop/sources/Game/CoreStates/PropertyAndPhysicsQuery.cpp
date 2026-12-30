@@ -861,3 +861,20 @@ void VerifyPropertyAndPhysicsQueryLayouts()
     static_assert(offsetof(PhysicsWorld::QueryLinearCast, m_endPos) == 0x20, "QueryLinearCast::m_endPos");
     static_assert(offsetof(PhysicsWorld::QueryLinearCast, m_maxExtraPenetration) == 0x2c, "QueryLinearCast::m_maxExtraPenetration");
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: PropertyAndPhysicsQuery (3A-8 boundary)) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_204A188, _ZTV18SimpleTypePropertyIiE, 8); // [ZTV] 0x204a188
+G4_BIND_VTABLE(off_204A1C8, _ZTV8Property, 8); // [ZTV] 0x204a1c8
+G4_BIND_VTABLE(off_204A220, _ZTVN12PhysicsWorld16QueryShapeSphereE, 8); // [ZTV] 0x204a220
+G4_BIND_VTABLE(off_204A240, _ZTVN12PhysicsWorld17QueryCollideShapeE, 8); // [ZTV] 0x204a240
+G4_BIND_VTABLE(off_204A308, _ZTV18SimpleTypePropertyIfE, 8); // [ZTV] 0x204a308
+G4_BIND_VTABLE(off_204A3C8, _ZTV18SimpleTypePropertyIjE, 8); // [ZTV] 0x204a3c8
+G4_BIND_VTABLE(off_204A448, _ZTV18SimpleTypePropertyIbE, 8); // [ZTV] 0x204a448
+G4_BIND_VTABLE(off_204A4C8, _ZTV18SimpleTypePropertyI15G4CowStringSlotE, 8); // [ZTV] 0x204a4c8
+G4_BIND_VTABLE(off_204B138, _ZTVN12PhysicsWorld15QueryCollideRayE, 8); // [ZTV] 0x204b138
+G4_BIND_VTABLE(off_2055368, _ZTVN12PhysicsWorld13QueryShapeBoxE, 8); // [ZTV] 0x2055368
+G4_BIND_VTABLE(off_2055378, _ZTVN12PhysicsWorld17QueryShapeCapsuleE, 8); // [ZTV] 0x2055378
+G4_BIND_VTABLE(off_2055388, _ZTVN12PhysicsWorld15QueryLinearCastE, 8); // [ZTV] 0x2055388
+// Bound 12 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

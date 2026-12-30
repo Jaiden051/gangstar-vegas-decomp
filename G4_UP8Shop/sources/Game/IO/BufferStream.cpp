@@ -303,3 +303,9 @@ uint8_t *BufferStream::GetBytes(int count)
     Seek(count, 1);
     return m_data + m_pos - count;
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_206B728, _ZTV12BufferStream, 8); // [ZTV] 0x206b728
+// Bound 1 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

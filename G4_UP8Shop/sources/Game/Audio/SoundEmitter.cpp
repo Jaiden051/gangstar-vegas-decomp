@@ -418,3 +418,16 @@ void VoxAmbienceZone::RegisterEmitter()
 {
     sub_5C3470(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2049BA8, _ZTV12SoundEmitter, 8); // [ZTV] 0x2049ba8
+G4_BIND_VTABLE(off_2049C28, _ZTV12SoundEmitter, 136); // [ZTV] 0x2049c28
+G4_BIND_VTABLE(off_2049C4C, _ZTV18SplineSoundEmitter, 12); // [ZTV] 0x2049c4c
+G4_BIND_VTABLE(off_2049CF0, _ZTV18SplineSoundEmitter, 176); // [ZTV] 0x2049cf0
+G4_BIND_VTABLE(off_2049D70, _ZTV18SplineSoundEmitter, 304); // [ZTV] 0x2049d70
+G4_BIND_VTABLE(off_2049DAC, _ZTV15VoxAmbienceZone, 12); // [ZTV] 0x2049dac
+G4_BIND_VTABLE(off_2049E50, _ZTV15VoxAmbienceZone, 176); // [ZTV] 0x2049e50
+G4_BIND_VTABLE(off_2049ED0, _ZTV15VoxAmbienceZone, 304); // [ZTV] 0x2049ed0
+// Bound 8 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

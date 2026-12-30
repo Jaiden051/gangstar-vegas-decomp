@@ -259,3 +259,10 @@ void GameObjectList::UpdateGameObjects(int32_t dt, bool skipUpdate)
         cur = next;
     }
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2049A88, _ZTV14GameObjectList, 8); // [ZTV] 0x2049a88
+G4_BIND_VTABLE(off_2049AB0, _ZTV22NameIterationCondition, 8); // [ZTV] 0x2049ab0
+// Bound 2 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

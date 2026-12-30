@@ -121,3 +121,10 @@ void RioTransformation::SetRotation(const G4Quatf &quat)
 {
     m_rioRotation = quat;
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2064C68, _ZTV17RioTransformation, 8); // [ZTV] 0x2064c68
+G4_BIND_VTABLE(off_2064DDC, _ZTV17RioTransformation, 380); // [ZTV] 0x2064ddc
+// Bound 2 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

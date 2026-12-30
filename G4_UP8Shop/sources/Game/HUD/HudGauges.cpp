@@ -115,3 +115,14 @@ void RespectBar::Poke()
     reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7f6710)(
         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205A888, _ZTV9HealthBar, 8); // [ZTV] 0x205a888
+G4_BIND_VTABLE(off_205A8F4, _ZTV9HealthBar, 116); // [ZTV] 0x205a8f4
+G4_BIND_VTABLE(off_205A908, _ZTV8ArmorBar, 8); // [ZTV] 0x205a908
+G4_BIND_VTABLE(off_205A974, _ZTV8ArmorBar, 116); // [ZTV] 0x205a974
+G4_BIND_VTABLE(off_205A988, _ZTV10RespectBar, 8); // [ZTV] 0x205a988
+G4_BIND_VTABLE(off_205A9F4, _ZTV10RespectBar, 116); // [ZTV] 0x205a9f4
+// Bound 6 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

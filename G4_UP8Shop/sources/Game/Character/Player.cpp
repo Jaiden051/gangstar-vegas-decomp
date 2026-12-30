@@ -569,3 +569,11 @@ bool Player::isTargetable()
 {
     return sub_95EC60() != 0;
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2064948, _ZTV6Player, 8); // [ZTV] 0x2064948
+G4_BIND_VTABLE(off_2064C48, _ZTV6Player, 776); // [ZTV] 0x2064c48
+G4_BIND_VTABLE(off_2064C58, _ZTV6Player, 792); // [ZTV] 0x2064c58
+// Bound 3 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

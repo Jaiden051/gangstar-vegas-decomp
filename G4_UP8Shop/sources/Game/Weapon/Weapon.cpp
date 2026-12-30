@@ -298,3 +298,10 @@ G4Vec3f Weapon::getWeaponShootStart() const
         *reinterpret_cast<uint32_t *>(m_shootBehavior) + 28u))(&out, m_shootBehavior); // G4_PTR32
     return out;
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_20498E8, _ZTV6Weapon, 8); // [ZTV] 0x20498e8
+G4_BIND_VTABLE(off_2049A74, _ZTV6Weapon, 404); // [ZTV] 0x2049a74
+// Bound 2 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

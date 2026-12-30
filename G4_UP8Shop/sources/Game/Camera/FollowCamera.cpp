@@ -238,3 +238,9 @@ void FollowCamera::setFollowMode(eFollowMode mode)
     m_followMode = mode;
     _init(getTarget(), CAM_DIR_DEFAULT, true);
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_206B388, _ZTV12FollowCamera, 8); // [ZTV] 0x206b388
+// Bound 1 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

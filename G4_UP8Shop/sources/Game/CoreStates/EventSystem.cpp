@@ -205,3 +205,27 @@ EvWheelReleased::~EvWheelReleased() = default;
 EvNPCDeath::~EvNPCDeath() = default;
 EvDeath::~EvDeath() = default;
 EvItemObjectPicked::~EvItemObjectPicked() = default;
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_204B178, _ZTV6IEvent, 8); // [ZTV] 0x204b178
+G4_BIND_VTABLE(off_204B190, _ZTV14EvAcceleration, 8); // [ZTV] 0x204b190
+G4_BIND_VTABLE(off_2059F70, _ZTV18EvItemObjectPicked, 8); // [ZTV] 0x2059f70
+G4_BIND_VTABLE(off_205B640, _ZTV15EvVirtualButton, 8); // [ZTV] 0x205b640
+G4_BIND_VTABLE(off_205B668, _ZTV24EvLeftRightStickReleased, 8); // [ZTV] 0x205b668
+G4_BIND_VTABLE(off_205B680, _ZTV20EvLeftRightStickMove, 8); // [ZTV] 0x205b680
+G4_BIND_VTABLE(off_205C558, _ZTV15EvStickReleased, 8); // [ZTV] 0x205c558
+G4_BIND_VTABLE(off_205C570, _ZTV11EvStickMove, 8); // [ZTV] 0x205c570
+G4_BIND_VTABLE(off_205C588, _ZTV15EvWheelReleased, 8); // [ZTV] 0x205c588
+G4_BIND_VTABLE(off_205C5A0, _ZTV11EvWheelTurn, 8); // [ZTV] 0x205c5a0
+G4_BIND_VTABLE(off_2061AE0, _ZTV7EvDeath, 8); // [ZTV] 0x2061ae0
+G4_BIND_VTABLE(off_20668A0, _ZTV10EvNPCDeath, 8); // [ZTV] 0x20668a0
+G4_BIND_VTABLE(off_2068CC8, _ZTV12EventManager, 8); // [ZTV] 0x2068cc8
+G4_BIND_VTABLE(off_2068CDC, _ZTV12EventManager, 28); // [ZTV] 0x2068cdc
+G4_BIND_VTABLE(off_2068F98, _ZTV12EvMouseWheel, 8); // [ZTV] 0x2068f98
+G4_BIND_VTABLE(off_2068FB0, _ZTV13EvMouseButton, 8); // [ZTV] 0x2068fb0
+G4_BIND_VTABLE(off_206B170, _ZTV11EvMouseMove, 8); // [ZTV] 0x206b170
+G4_BIND_VTABLE(off_206B188, _ZTV18EvTouchScreenPress, 8); // [ZTV] 0x206b188
+G4_BIND_VTABLE(off_206B1A0, _ZTV17EvTouchScreenMove, 8); // [ZTV] 0x206b1a0
+// Bound 19 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

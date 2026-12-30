@@ -314,3 +314,13 @@ ClanEventsManager::~ClanEventsManager()
 {
     g4_ClanEventsManager_DestroyOwnFields(this);
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2048440, _ZTVN6online13socialNetwork20SocialNetworkManagerE, 8); // [ZTV] 0x2048440
+G4_BIND_VTABLE(off_20493C8, _ZTVN6online5inapp12InAppManagerE, 8); // [ZTV] 0x20493c8
+G4_BIND_VTABLE(off_20493E8, _ZTVN6online20OnlineServiceManagerE, 8); // [ZTV] 0x20493e8
+G4_BIND_VTABLE(off_2049400, _ZTVN6online20OnlineServiceManagerE, 32); // [ZTV] 0x2049400
+G4_BIND_VTABLE(off_2049478, _ZTV17ClanEventsManager, 8); // [ZTV] 0x2049478
+// Bound 5 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

@@ -362,3 +362,12 @@ void GSMain::GetAvailablePopups(void *listHead)
         appendPopupNode(listHead, 3);
     }
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_206B4A8, _ZTV6GSMain, 8); // [ZTV] 0x206b4a8
+G4_BIND_VTABLE(off_206B4E8, _ZTVN6GSMain11LoadingMenuE, 8); // [ZTV] 0x206b4e8
+G4_BIND_VTABLE(off_206B500, _ZTVN6GSMain8MainMenuE, 8); // [ZTV] 0x206b500
+G4_BIND_VTABLE(off_206B518, _ZTVN6GSMain10IntraStateE, 8); // [ZTV] 0x206b518
+// Bound 4 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

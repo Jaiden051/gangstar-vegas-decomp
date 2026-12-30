@@ -20,3 +20,11 @@ IDrawable::~IDrawable()
 ISleepable::~ISleepable()
 {
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2048D88, _ZTV10IUpdatable, 8); // [ZTV] 0x2048d88
+G4_BIND_VTABLE(off_2048DA0, _ZTV9IDrawable, 8); // [ZTV] 0x2048da0
+G4_BIND_VTABLE(off_2048DC0, _ZTV10ISleepable, 8); // [ZTV] 0x2048dc0
+// Bound 3 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

@@ -236,3 +236,11 @@ bool NPC::isTargetable()
 {
     return (static_cast<uint32_t>(sub_95F6D0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) & 0xFFu) != 0; // G4_PTR32
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2064488, _ZTV3NPC, 8); // [ZTV] 0x2064488
+G4_BIND_VTABLE(off_2064784, _ZTV3NPC, 772); // [ZTV] 0x2064784
+G4_BIND_VTABLE(off_2064794, _ZTV3NPC, 788); // [ZTV] 0x2064794
+// Bound 3 in-TU GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===
