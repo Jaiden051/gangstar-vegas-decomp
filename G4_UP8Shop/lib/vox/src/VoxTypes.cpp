@@ -2267,3 +2267,80 @@ void VerifyVoxLayouts() {
 }
 
 } // namespace vox
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-4: VOX) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_204A0C8, _ZTVN3vox6HandleE, 8);
+G4_BIND_VTABLE(off_206AF10, _ZTVN3vox29MinibusDataGeneratorInterfaceE, 8);
+G4_BIND_VTABLE(off_206AF28, _ZTVN3vox16DecoderInterfaceE, 8);
+G4_BIND_VTABLE(off_208C988, _ZTVN3vox9ReverbHQCE, 8);
+G4_BIND_VTABLE(off_208C9C8, _ZTVN3vox8ReverbHQE, 8);
+G4_BIND_VTABLE(off_208CA28, _ZTVN3vox2vs8VSStreamE, 8);
+G4_BIND_VTABLE(off_208CA68, _ZTVN3vox2vs14VSStreamCursorE, 8);
+G4_BIND_VTABLE(off_208CAA8, _ZTVN3vox2vs18VSFileStreamCursorE, 8);
+G4_BIND_VTABLE(off_208CAE8, _ZTVN3vox2vs20VSBufferStreamCursorE, 8);
+G4_BIND_VTABLE(off_208CB48, _ZTVN3vox21StreamCursorInterfaceE, 8);
+G4_BIND_VTABLE(off_208CBA8, _ZTVN3vox15StreamInterfaceE, 8);
+G4_BIND_VTABLE(off_208CBE8, _ZTVN3vox9CustomDSPE, 8);
+G4_BIND_VTABLE(off_208CC28, _ZTVN3vox7MiniBusE, 8);
+G4_BIND_VTABLE(off_208CC38, _ZTVN3vox10MiniAuxBusE, 8);
+G4_BIND_VTABLE(off_208CC48, _ZTVN3vox14MiniBusManagerE, 8);
+G4_BIND_VTABLE(off_208CC88, _ZTVN3vox10DecoderRawE, 8);
+G4_BIND_VTABLE(off_208CCC8, _ZTVN3vox16DecoderRawCursorE, 8);
+G4_BIND_VTABLE(off_208CD28, _ZTVN3vox22DecoderCursorInterfaceE, 8);
+G4_BIND_VTABLE(off_208CD88, _ZTVN3vox11DecoderMPC8E, 8);
+G4_BIND_VTABLE(off_208CDC8, _ZTVN3vox17DecoderMPC8CursorE, 8);
+G4_BIND_VTABLE(off_208CE28, _ZTVN3vox12DecoderMSWavE, 8);
+G4_BIND_VTABLE(off_208CE68, _ZTVN3vox18DecoderMSWavCursorE, 8);
+G4_BIND_VTABLE(off_208CEC0, _ZTVN3vox26VoxMSWavSubDecoderIMAADPCME, 8);
+G4_BIND_VTABLE(off_208CEE0, _ZTVN3vox18VoxMSWavSubDecoderE, 8);
+G4_BIND_VTABLE(off_208CF10, _ZTVN3vox25VoxMSWavSubDecoderMSADPCME, 8);
+G4_BIND_VTABLE(off_208CF38, _ZTVN3vox21VoxMSWavSubDecoderPCME, 8);
+G4_BIND_VTABLE(off_208CF88, _ZTVN3vox16DecoderStbVorbisE, 8);
+G4_BIND_VTABLE(off_208CFC8, _ZTVN3vox22DecoderStbVorbisCursorE, 8);
+G4_BIND_VTABLE(off_208D028, _ZTVN3vox13DecoderNativeE, 8);
+G4_BIND_VTABLE(off_208D068, _ZTVN3vox19DecoderNativeCursorE, 8);
+G4_BIND_VTABLE(off_208D0E8, _ZTVN3vox12SegmentGroupE, 8);
+G4_BIND_VTABLE(off_208D128, _ZTVN3vox11RandomGroupE, 8);
+G4_BIND_VTABLE(off_208D168, _ZTVN3vox15SequentialGroupE, 8);
+G4_BIND_VTABLE(off_208D1A8, _ZTVN3vox21NativeSubDecoderStateE, 8);
+G4_BIND_VTABLE(off_208D1C8, _ZTVN3vox19VoxNativeSubDecoderE, 8);
+G4_BIND_VTABLE(off_208D220, _ZTVN3vox29NativeSubDecoderIMAADPCMStateE, 8);
+G4_BIND_VTABLE(off_208D248, _ZTVN3vox27VoxNativeSubDecoderIMAADPCME, 8);
+G4_BIND_VTABLE(off_208D2A8, _ZTVN3vox24NativeSubDecoderMPCStateE, 8);
+G4_BIND_VTABLE(off_208D2C8, _ZTVN3vox22VoxNativeSubDecoderMPCE, 8);
+G4_BIND_VTABLE(off_208D320, _ZTVN3vox28NativeSubDecoderMSADPCMStateE, 8);
+G4_BIND_VTABLE(off_208D348, _ZTVN3vox26VoxNativeSubDecoderMSADPCME, 8);
+G4_BIND_VTABLE(off_208D3A8, _ZTVN3vox24NativeSubDecoderPCMStateE, 8);
+G4_BIND_VTABLE(off_208D3C8, _ZTVN3vox22VoxNativeSubDecoderPCME, 8);
+G4_BIND_VTABLE(off_208D430, _ZTVN3vox19SourceDataGeneratorE, 8);
+G4_BIND_VTABLE(off_208D448, _ZTVN3vox29DriverCallbackSourceInterfaceE, 8);
+G4_BIND_VTABLE(off_208D4C8, _ZTVN3vox23DriverCallbackInterfaceE, 8);
+G4_BIND_VTABLE(off_208D528, _ZTVN3vox21DriverSourceInterfaceE, 8);
+G4_BIND_VTABLE(off_208D5C8, _ZTVN3vox15DriverInterfaceE, 8);
+G4_BIND_VTABLE(off_208D648, _ZTVN3vox19FileSystemInterfaceE, 8);
+G4_BIND_VTABLE(off_208D6A8, _ZTVN3vox13FileInterfaceE, 8);
+G4_BIND_VTABLE(off_208D6E8, _ZTVN3vox11FileLimitedE, 8);
+G4_BIND_VTABLE(off_208D728, _ZTVN3vox11FileArchiveE, 8);
+G4_BIND_VTABLE(off_208D768, _ZTVN3vox16VoxFolderArchiveE, 8);
+G4_BIND_VTABLE(off_208D7A8, _ZTVN3vox15FileSystemStdioE, 8);
+G4_BIND_VTABLE(off_208D828, _ZTVN3vox10CZipReaderE, 8);
+G4_BIND_VTABLE(off_208D888, _ZTVN3vox10DataHandleE, 8);
+G4_BIND_VTABLE(off_208D8A8, _ZTVN3vox13EmitterHandleE, 8);
+G4_BIND_VTABLE(off_208D8C8, _ZTVN3vox9HandlableE, 8);
+G4_BIND_VTABLE(off_208D8E0, _ZTVN3vox10EmitterObjE, 8);
+G4_BIND_VTABLE(off_208D900, _ZTVN3vox11VoxCallbackE, 8);
+G4_BIND_VTABLE(off_208D918, _ZTVN3vox30VoxEmitterStateChangedCallbackE, 8);
+G4_BIND_VTABLE(off_208D940, _ZTVN3vox7DataObjE, 8);
+G4_BIND_VTABLE(off_208D968, _ZTVN3vox17DriverSourceParamE, 8);
+G4_BIND_VTABLE(off_208D9A8, _ZTVN3vox11StreamCFileE, 8);
+G4_BIND_VTABLE(off_208D9E8, _ZTVN3vox17StreamCFileCursorE, 8);
+G4_BIND_VTABLE(off_208DA48, _ZTVN3vox18StreamMemoryBufferE, 8);
+G4_BIND_VTABLE(off_208DA88, _ZTVN3vox24StreamMemoryBufferCursorE, 8);
+G4_BIND_VTABLE(off_208DAE8, _ZTVN3vox19StreamNativeSegmentE, 8);
+G4_BIND_VTABLE(off_208DB28, _ZTVN3vox25StreamNativeSegmentCursorE, 8);
+G4_BIND_VTABLE(off_208DB88, _ZTVN3vox13DriverAndroidE, 8);
+G4_BIND_VTABLE(off_208DC08, _ZTVN3vox10VoxArchiveE, 8);
+G4_BIND_VTABLE(off_208DC40, _ZTVN3vox5GroupE, 8);
+// Bound 72 GlobalSymbols off_XXXX aliases (72 total classes in slice)
+// === P3A_VTABLE_BIND_END ===

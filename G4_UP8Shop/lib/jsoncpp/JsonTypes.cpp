@@ -103,3 +103,14 @@ G4StdStringSret StyledWriter::write(const Value::Self &root) {
 }
 
 } // namespace Json
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-2: JsonCpp) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2091B08, _ZTVN4Json14ValueAllocatorE, 8);
+G4_BIND_VTABLE(off_2091B28, _ZTVN4Json21DefaultValueAllocatorE, 8);
+G4_BIND_VTABLE(off_2091B48, _ZTVN4Json6WriterE, 8);
+G4_BIND_VTABLE(off_2091B60, _ZTVN4Json10GLOTWriterE, 8);
+G4_BIND_VTABLE(off_2091B78, _ZTVN4Json10FastWriterE, 8);
+G4_BIND_VTABLE(off_2091B90, _ZTVN4Json12StyledWriterE, 8);
+// Bound 6 GlobalSymbols off_XXXX aliases (6 total classes in slice)
+// === P3A_VTABLE_BIND_END ===
