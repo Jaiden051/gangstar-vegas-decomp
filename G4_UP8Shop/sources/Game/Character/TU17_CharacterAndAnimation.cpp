@@ -24372,17 +24372,17 @@ int sub_9973D0(uint32_t *a1)
   uint32_t *v12;
   uint32_t *v13;
 
-  sub_520250((int)(uintptr_t)(a1 + 124));
-  sub_520250((int)(uintptr_t)(a1 + 127));
-  sub_520250((int)(uintptr_t)(a1 + 130));
-  sub_520250((int)(uintptr_t)(a1 + 133));
-  sub_520250((int)(uintptr_t)(a1 + 136));
-  sub_520250((int)(uintptr_t)(a1 + 139));
-  sub_520250((int)(uintptr_t)(a1 + 142));
-  sub_520250((int)(uintptr_t)(a1 + 145));
+  sub_520250((a1 + 124));
+  sub_520250((a1 + 127));
+  sub_520250((a1 + 130));
+  sub_520250((a1 + 133));
+  sub_520250((a1 + 136));
+  sub_520250((a1 + 139));
+  sub_520250((a1 + 142));
+  sub_520250((a1 + 145));
   a1[149] = 0;
   v1 = 0;
-  sub_520250((int)(uintptr_t)(a1 + 145));
+  sub_520250((a1 + 145));
   v2 = (uint32_t *)a1[963];
   a1[963] = 0;
   v9 = v2;

@@ -250,7 +250,7 @@
 // [0xd56ce0] (866 bytes) glitch::collada::CAnimationStreamingManager::registerAnimationBlock(glitch::collada::CAnimationBlock *)
 // void glitch::collada::CAnimationStreamingManager::registerAnimationBlock( glitch::collada::CAnimationStreamingManager *this, glitch::collada::CAnimationBlock *a2);
 // [0xd57050] (888 bytes) glitch::collada::CAnimationBlock::CAnimationBlock(glitch::collada::CColladaDatabase const&,glitch::collada::SAnimationClip const*,glitch::collada::SAnimationSegment *)
-// volatile int32_t *glitch::collada::CAnimationBlock::CAnimationBlock( glitch::collada::CAnimationBlock *a1, uint32_t *a2, int a3, int a4);
+// volatile int32_t *glitch::collada::CAnimationBlock::CAnimationBlock( glitch::collada::CAnimationBlock *a1, uint32_t *a2, const void *a3, int a4);
 // [0xd573d0] (1701 bytes) glitch::collada::CAnimationBlock::CAnimationBlock(glitch::collada::CColladaDatabase const&,glitch::collada::SAnimationClip const*,int)
 // int glitch::collada::CAnimationBlock::CAnimationBlock( glitch::collada::CAnimationBlock *a1, glitch::collada::CColladaDatabase *a2, int a3, int a4);
 // [0xd57a80] (560 bytes) glitch::collada::CAnimationStreamingManager::getAnimationBlock(glitch::collada::SAnimationBlockSearchKey const&)
@@ -758,7 +758,7 @@
 // [0xd692d0] (70 bytes) glitch::collada::CBillboardSceneNode::updateAbsolutePositionInternal(void)
 // int glitch::collada::CBillboardSceneNode::updateAbsolutePositionInternal( glitch::collada::CBillboardSceneNode *this, int a2, glitch::collada::CBillboardSceneNode *a3, __int128 a4, __int128 a5, __int128 a6, __int128 a7, __int128 a8, __int128 a9, __int128 a10, __int128 a11, __int128 a12, __int128 a13, __int128 a14, __int128 a15, __int128 a16, __int128 a17, __int128 a18);
 // [0xd69320] (527 bytes) glitch::collada::CLODMeshSceneNode::CLODMeshSceneNode(boost::intrusive_ptr<glitch::scene::ILODSelector> const&,glitch::collada::SNode *,int,glitch::core::vector3d<float> const&,glitch::core::quaternion const&,glitch::core::vector3d<float> const&)
-// void glitch::collada::CLODMeshSceneNode::CLODMeshSceneNode( glitch::IObject *a1, uint32_t *a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
+// void glitch::collada::CLODMeshSceneNode::CLODMeshSceneNode( glitch::IObject *a1, uint32_t *a2, const void *a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
 // [0xd69530] (248 bytes) glitch::collada::CLODMeshSceneNode::clone(void)const
 // glitch::collada::CLODMeshSceneNode *glitch::collada::CLODMeshSceneNode::clone( glitch::collada::CLODMeshSceneNode *this, int *a2);
 // [0xd69630] (479 bytes) glitch::collada::CLODMeshSceneNode::CLODMeshSceneNode(boost::intrusive_ptr<glitch::scene::ILODSelector> const&,glitch::collada::SNode *,int,glitch::core::vector3d<float> const&,glitch::core::quaternion const&,glitch::core::vector3d<float> const&)

@@ -31,7 +31,7 @@ int sub_BF9EC0()
 // Function: sub_BF9FC0  (binary VA: 0xbf9fc0)
 // Original: sub_BF9FC0
 // ----------------------------------------------------------------------------
-int sub_BF9FC0(uint32_t *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10)
+void *sub_BF9FC0(uint32_t *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10)
 {
   new (a1) VirtualButtonManager(
       reinterpret_cast<const void *>(static_cast<uintptr_t>(a2)),
@@ -43,7 +43,7 @@ int sub_BF9FC0(uint32_t *a1, int a2, int a3, int a4, int a5, int a6, int a7, int
       a8,
       a9,
       reinterpret_cast<const void *>(static_cast<uintptr_t>(a10)));
-  return static_cast<int>(reinterpret_cast<uintptr_t>(a1 + 8)); // G4_PTR32
+  return a1 + 8;
 }
 
 // ----------------------------------------------------------------------------

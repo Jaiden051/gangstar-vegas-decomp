@@ -529,8 +529,9 @@ int glf::FileStreamImpl::Open(int a1, int a2, char *a3)
 // Function: glf::FileStreamImpl::Open  (binary VA: 0xcb8230)
 // Original: glf::FileStreamImpl::Open
 // ----------------------------------------------------------------------------
-int glf::FileStreamImpl::Open(int a1, char *a2, char *a3)
+int glf::FileStreamImpl::Open(const void *a1_ptr, char *a2, char *a3)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   glf::ArchiveManager::Self *v3;
   int result;
   int v5;
@@ -618,7 +619,7 @@ int glf::FileStreamImpl::Construct(glf::IOStream::Self *a1, char *a2, char *a3)
   v3[10] = 0;
   v3[11] = 0;
   *((uint32_t *)a1 + 12) = (uint32_t)(uintptr_t)(v3);
-  return glf::FileStreamImpl::Open((int)(uintptr_t)(a1), a2, a3);
+  return glf::FileStreamImpl::Open(a1, a2, a3);
 }
 
 // ----------------------------------------------------------------------------

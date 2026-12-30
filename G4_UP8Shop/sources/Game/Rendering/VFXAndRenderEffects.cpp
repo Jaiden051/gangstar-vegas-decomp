@@ -840,7 +840,7 @@ found_v4:
             insertOut,
             a1 + 1,
             static_cast<int>(node),
-            static_cast<int>(reinterpret_cast<uintptr_t>(kvBuf))); // G4_PTR32
+            kvBuf);
         node = static_cast<uint32_t>(insertOut[0]);
     }
     *reinterpret_cast<G4CurveVec4 *>(static_cast<uintptr_t>(node + 20)) = val;

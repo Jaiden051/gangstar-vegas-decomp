@@ -159,7 +159,7 @@ public:
     static int getMorphingMesh(Self *self, char *s2);
     static uint32_t *getLight(Self *self, char *s2);
     static Self *hasMaterial(Self *self, const char *a2, char *s2);
-    static volatile int32_t **addMaterial(volatile int32_t **a1, uint32_t *a2, int a3, int a4);
+    static volatile int32_t **addMaterial(volatile int32_t **a1, uint32_t *a2, const void *a3, int a4);
     static volatile int32_t **addMaterial(volatile int32_t **self, char *a2, glitch::video::IVideoDriver::Self *a3, int a4);
     static const glitch::video::CMaterial::Self **removeMaterial(Self *self, const glitch::video::CMaterial::Self *a2);
     static uint32_t *getParticleSystem(Self *self, char *s2);

@@ -13408,8 +13408,9 @@ LABEL_5:
 // Function: sub_6740F0  (binary VA: 0x6740f0)
 // Original: sub_6740F0
 // ----------------------------------------------------------------------------
-void sub_6740F0(int *a1, int a2)
+void sub_6740F0(int *a1, const void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   char *v2;
   int v3;
   int v4;

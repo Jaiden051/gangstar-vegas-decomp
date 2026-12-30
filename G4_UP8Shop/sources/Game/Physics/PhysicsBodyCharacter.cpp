@@ -98,7 +98,7 @@ void PhysicsBody::initPhysicsBodyFields(void *world)
     m_bodyFlag4C = false;
     sub_6740F0(
         reinterpret_cast<int *>(world),
-        static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+        this);
 }
 
 // Binary VA: 0x69fa90
@@ -308,11 +308,11 @@ PhysicsCharacterBody::PhysicsCharacterBody()
 
         void *const climbMem = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(4u, 1)));
         new (climbMem) PhysicsCharacterStateClimbing();
-        sub_6C4E40(fsmDef, static_cast<int>(reinterpret_cast<uintptr_t>(climbMem))); // G4_PTR32
+        sub_6C4E40(fsmDef, climbMem);
 
         void *const flyMem = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(8u, 1)));
         new (flyMem) PhysicsCharacterStateFlying();
-        sub_6C4E40(fsmDef, static_cast<int>(reinterpret_cast<uintptr_t>(flyMem))); // G4_PTR32
+        sub_6C4E40(fsmDef, flyMem);
 
         G4_VCALL<void>(m_world, 140, "CHARACTER", fsmDef);
     }

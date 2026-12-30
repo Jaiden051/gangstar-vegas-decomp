@@ -13024,11 +13024,12 @@ LABEL_14:
 // ============================================================================
 volatile int32_t **glitch::video::CGLSLShaderManager::createShader(
         volatile int32_t **a1,
-        int a2,
+        const void *a2_ptr,
         char *a3,
         int *a4,
         int *a5)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   glitch::video::IShaderManager::Self *v5;
   volatile int32_t **v6;
   uint16_t Id;

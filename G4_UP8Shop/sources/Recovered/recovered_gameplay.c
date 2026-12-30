@@ -2073,7 +2073,7 @@ extern char g4sym_ba0130[] __asm__("_Z10sub_BA0130i");
 extern char g4sym_ba0180[] __asm__("_Z10sub_BA0180ii");
 extern char g4sym_ba02b0[] __asm__("_Z10sub_BA02B0v");
 extern char g4sym_ba02e0[] __asm__("_Z10sub_BA02E0v");
-extern char g4sym_ba0530[] __asm__("_Z10sub_BA0530iPc");
+extern char g4sym_ba0530[] __asm__("_Z10sub_BA0530PKvPc");
 extern char g4sym_ba6d40[] __asm__("_Z10sub_BA6D40eih");
 extern char g4sym_ba8b80[] __asm__("_Z10sub_BA8B80PN3glf3App4SelfEi");
 extern char g4sym_baaf50[] __asm__("_Z10sub_BAAF50e");

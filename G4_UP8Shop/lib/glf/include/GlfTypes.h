@@ -917,7 +917,7 @@ public:
     static glf::FileStreamImpl::Self * Construct(glf::FileStreamImpl::Self *self);
     static int CheckCrc(glf::FileStreamImpl::Self *self, glf::CrcChecker::Self *a2);
     static int Open(int a1, int a2, char *a3);
-    static int Open(int a1, char *a2, char *a3);
+    static int Open(const void *a1, char *a2, char *a3);
     static int Construct(glf::IOStream::Self *a1, char *a2, char *a3);
     static bool IsEof(glf::FileStreamImpl::Self *self);
     static int IsMemoryCached(glf::FileStreamImpl::Self *self);
@@ -935,7 +935,7 @@ public:
     template <typename A1, typename A2, typename A3> static inline int GetSize(A1 a1, A2, A3) { return glf::FileStreamImpl::GetSize(g4_arg_cast<glf::FileStreamImpl::Self *>(a1)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, void *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int Seek(A1 a1, A2 a2, A3 a3) { return glf::FileStreamImpl::Seek(g4_arg_cast<void *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, char **>::value && g4_can_pass<A2, glf::Self *>::value && g4_can_pass<A3, char *>::value)), int>::type = 0> static inline int CopyPath(A1 a1, A2 a2, A3 a3) { return glf::FileStreamImpl::CopyPath(g4_arg_cast<char **>(a1), g4_arg_cast<glf::Self *>(a2), g4_arg_cast<char *>(a3)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, char *>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char *>::value)), int>::type = 0> static inline int Open(A1 a1, A2 a2, A3 a3) { return glf::FileStreamImpl::Open(g4_arg_cast<int>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<char *>(a3)); }
+    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, const void *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, char *>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char *>::value)), int>::type = 0> static inline int Open(A1 a1, A2 a2, A3 a3) { return glf::FileStreamImpl::Open(g4_arg_cast<const void *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<char *>(a3)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glf::FileStreamImpl::Self *>::value && g4_can_pass<A2, void *>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> static inline int Read(A1 a1, A2 a2, A3 a3) { return glf::FileStreamImpl::Read(g4_arg_cast<glf::FileStreamImpl::Self *>(a1), g4_arg_cast<void *>(a2), g4_arg_cast<unsigned int>(a3)); }
     template <typename A1> static inline void DispatchDoneReads(A1) { glf::FileStreamImpl::DispatchDoneReads(); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int *>::value)), int>::type = 0> static inline int GetPath(A1 a1, A2 a2) { return glf::FileStreamImpl::GetPath(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2)); }

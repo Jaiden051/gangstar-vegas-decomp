@@ -169,7 +169,7 @@ bool FileStream::Open(const char *path, int mode)
     if (IsGlfWritablePath(path, true))
     {
         glf::FileStreamImpl::Open(
-            static_cast<int>(reinterpret_cast<uintptr_t>(m_glfFile)), // G4_PTR32
+            m_glfFile,
             const_cast<char *>(path),
             static_cast<int>(glfFlags));
         m_isOpen = glf::Stream::IsOpened(reinterpret_cast<glf::Stream::Self *>(m_glfFile)) != 0;

@@ -5042,8 +5042,9 @@ int sub_6C4E00(int a1)
 // Function: sub_6C4E40  (binary VA: 0x6c4e40)
 // Original: sub_6C4E40
 // ----------------------------------------------------------------------------
-int sub_6C4E40(int a1, int a2)
+int sub_6C4E40(int a1, const void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int result;
   int v3;
   int v4;

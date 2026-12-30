@@ -20338,8 +20338,9 @@ LABEL_9:
 // Function: g4_std::Rb_tree_float_pair_float_const_v_5ea31e::M_insert_unique  (binary VA: 0x81e340)
 // Original: std::_Rb_tree<float,std::pair<float const,glitch::core::vector4d<float>>,std::_Select1st<std::pair<float const,glitch::core::vector4d<float>>>,std::less<float>,std::allocator<std::pair<float const,glitch::core::vector4d<float>>>>::_M_insert_unique_
 // ----------------------------------------------------------------------------
-int * g4_std::Rb_tree_float_pair_float_const_v_5ea31e::M_insert_unique(int *a1, uint32_t *a2, int a3, int a4)
+int * g4_std::Rb_tree_float_pair_float_const_v_5ea31e::M_insert_unique(int *a1, uint32_t *a2, int a3, const void *a4_ptr)
 {
+  int a4 = (int)(uintptr_t)a4_ptr;
   float v4; // xmm0_4
   float v5; // xmm1_4
   int v6;

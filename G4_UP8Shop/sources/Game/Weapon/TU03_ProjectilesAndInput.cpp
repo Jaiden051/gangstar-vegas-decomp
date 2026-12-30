@@ -11710,7 +11710,7 @@ int sub_5B9C90(uint32_t *a1)
       v8 = nullptr;
       if ( byte_20D5364 == 0 )
         v8 = (int *)(&dword_20D5360);
-      dword_20D48C0 = sub_BA0530((int)(uintptr_t)(v8), "highResFarPlaneExtra");
+      dword_20D48C0 = sub_BA0530(v8, "highResFarPlaneExtra");
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D48B0);
     }
     v7 = 0;

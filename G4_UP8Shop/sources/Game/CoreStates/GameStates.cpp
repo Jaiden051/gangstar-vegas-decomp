@@ -26,9 +26,9 @@ struct TailProbe : public Base {
     uint8_t m_probe;
 };
 
-int GetMovieConfigSingleton()
+DeviceSpecificXmlConfig *GetMovieConfigSingleton()
 {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(DeviceSpecificXmlConfig::GetInstance())); // G4_PTR32
+    return DeviceSpecificXmlConfig::GetInstance();
 }
 
 int *GetEventManagerSingleton()

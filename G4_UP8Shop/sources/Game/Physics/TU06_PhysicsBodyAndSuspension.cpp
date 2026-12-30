@@ -7860,7 +7860,7 @@ int (**sub_690340(int a1, int *a2))(int)
   *(uint32_t *)(a1 + 164) = a1 + 152;
   *(uint32_t *)(a1 + 176) = 0;
   *(uint8_t *)(a1 + 180) = 0;
-  sub_6740F0(a2, a1 + 104);
+  sub_6740F0(a2, (const void *)(uintptr_t)(a1 + 104));
   sub_65E0C0((int *)a1, (int *)((uint32_t)(uintptr_t)&off_204F4C4));
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_204F50C);
   *(uint32_t *)(a1 + 104) = ((uint32_t)(uintptr_t)&off_204F794);
@@ -7947,7 +7947,7 @@ int (**sub_690580(int a1, int *a2))(int)
   *(uint32_t *)(a1 + 168) = a1 + 156;
   *(uint32_t *)(a1 + 180) = 0;
   *(uint8_t *)(a1 + 184) = 0;
-  sub_6740F0(a2, a1 + 108);
+  sub_6740F0(a2, (const void *)(uintptr_t)(a1 + 108));
   sub_65E830((int *)a1, (int *)((uint32_t)(uintptr_t)&off_2050144));
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_205018C);
   *(uint32_t *)(a1 + 108) = ((uint32_t)(uintptr_t)&off_2050414);
@@ -8034,7 +8034,7 @@ int (**sub_6907E0(int a1, int *a2))(int)
   *(uint32_t *)(a1 + 212) = a1 + 200;
   *(uint32_t *)(a1 + 224) = 0;
   *(uint8_t *)(a1 + 228) = 0;
-  sub_6740F0(a2, a1 + 152);
+  sub_6740F0(a2, (const void *)(uintptr_t)(a1 + 152));
   sub_65F030((int *)a1, (int *)((uint32_t)(uintptr_t)&off_2050DC4));
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2050E0C);
   *(uint32_t *)(a1 + 152) = ((uint32_t)(uintptr_t)&off_2051094);
@@ -8124,7 +8124,7 @@ int (**sub_690A20(int a1, int *a2))(int)
   *(uint32_t *)(a1 + 64) = a1 + 52;
   *(uint32_t *)(a1 + 76) = 0;
   *(uint8_t *)(a1 + 80) = 0;
-  sub_6740F0(a2, a1 + 4);
+  sub_6740F0(a2, (const void *)(uintptr_t)(a1 + 4));
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205120C);
   *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(&off_2051400);
   return (int (**)(int))(uintptr_t)(&off_2051400);
@@ -10863,7 +10863,7 @@ int (**sub_6948A0(int a1, int *a2))(int)
   *(uint32_t *)(a1 + 212) = a1 + 200;
   *(uint32_t *)(a1 + 224) = 0;
   *(uint8_t *)(a1 + 228) = 0;
-  sub_6740F0(a2, a1 + 152);
+  sub_6740F0(a2, (const void *)(uintptr_t)(a1 + 152));
   sub_663A90((int *)a1, (int *)((uint32_t)(uintptr_t)&off_2051DC4));
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2051E0C);
   *(uint32_t *)(a1 + 152) = ((uint32_t)(uintptr_t)&off_2052090);
@@ -16140,7 +16140,7 @@ int sub_69EE30(int a1, int *a2)
   *(uint32_t *)(a1 + 184) = a1 + 172;
   *(uint32_t *)(a1 + 196) = 0;
   *(uint8_t *)(a1 + 200) = 0;
-  sub_6740F0(a2, a1 + 124);
+  sub_6740F0(a2, (const void *)(uintptr_t)(a1 + 124));
   sub_6639C0((int *)a1, (int *)((uint32_t)(uintptr_t)&off_20526FC));
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205272C);
   *(uint32_t *)(a1 + 4) = 0;
@@ -16403,7 +16403,7 @@ int sub_69F570(int a1, int *a2)
   *(uint32_t *)(a1 + 140) = a1 + 128;
   *(uint32_t *)(a1 + 152) = 0;
   *(uint8_t *)(a1 + 156) = 0;
-  sub_6740F0(a2, a1 + 80);
+  sub_6740F0(a2, (const void *)(uintptr_t)(a1 + 80));
   sub_6639C0((int *)a1, (int *)((uint32_t)(uintptr_t)&off_2052C7C));
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2052CAC);
   *(uint32_t *)(a1 + 44) = 0;
@@ -17273,7 +17273,7 @@ int (**sub_6A08F0(int a1, int *a2))(int)
   *(uint32_t *)(a1 + 60) = a1 + 48;
   *(uint32_t *)(a1 + 72) = 0;
   *(uint8_t *)(a1 + 76) = 0;
-  sub_6740F0(a2, a1);
+  sub_6740F0(a2, (const void *)(uintptr_t)(a1));
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2053088);
   return (int (**)(int))(uintptr_t)(&off_2053088);
 }
@@ -17323,7 +17323,7 @@ int (**sub_6A0A00(int a1, int *a2))(int)
   *(uint32_t *)(a1 + 64) = a1 + 52;
   *(uint32_t *)(a1 + 76) = 0;
   *(uint8_t *)(a1 + 80) = 0;
-  sub_6740F0(a2, a1 + 4);
+  sub_6740F0(a2, (const void *)(uintptr_t)(a1 + 4));
   sub_6639C0((int *)a1, (int *)((uint32_t)(uintptr_t)&off_205343C));
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205346C);
   *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(&off_20535E0);
@@ -17543,7 +17543,7 @@ int sub_6A1020(int *a1, int (***a2)(uint32_t))
       *(uint32_t *)(v3 + 176) = v3 + 164;
       *(uint32_t *)(v3 + 188) = 0;
       *(uint8_t *)(v3 + 192) = 0;
-      sub_6740F0(a1, v3 + 116);
+      sub_6740F0(a1, (const void *)(uintptr_t)(v3 + 116));
       v15 = a1;
       sub_6A0B90((int *)v3, (int *)((uint32_t)(uintptr_t)&off_204E6AC));
       *(uint32_t *)v3 = ((uint32_t)(uintptr_t)&off_204E6EC);
@@ -17590,7 +17590,7 @@ LABEL_16:
       *(uint32_t *)(v3 + 212) = v3 + 200;
       *(uint32_t *)(v3 + 224) = 0;
       *(uint8_t *)(v3 + 228) = 0;
-      sub_6740F0(a1, v3 + 152);
+      sub_6740F0(a1, (const void *)(uintptr_t)(v3 + 152));
       v15 = a1;
       sub_65F030((int *)v3, (int *)((uint32_t)(uintptr_t)&off_2050DC4));
       *(uint32_t *)v3 = ((uint32_t)(uintptr_t)&off_2050E0C);
@@ -17641,7 +17641,7 @@ LABEL_16:
       *(uint32_t *)(v3 + 164) = v3 + 152;
       *(uint32_t *)(v3 + 176) = 0;
       *(uint8_t *)(v3 + 180) = 0;
-      sub_6740F0(a1, v3 + 104);
+      sub_6740F0(a1, (const void *)(uintptr_t)(v3 + 104));
       v15 = a1;
       sub_65E0C0((int *)v3, (int *)((uint32_t)(uintptr_t)&off_204F4C4));
       *(uint32_t *)v3 = ((uint32_t)(uintptr_t)&off_204F50C);
@@ -17674,7 +17674,7 @@ LABEL_16:
       *(uint32_t *)(v3 + 168) = v3 + 156;
       *(uint32_t *)(v3 + 180) = 0;
       *(uint8_t *)(v3 + 184) = 0;
-      sub_6740F0(a1, v3 + 108);
+      sub_6740F0(a1, (const void *)(uintptr_t)(v3 + 108));
       v15 = a1;
       sub_65E830((int *)v3, (int *)((uint32_t)(uintptr_t)&off_2050144));
       *(uint32_t *)v3 = ((uint32_t)(uintptr_t)&off_205018C);
@@ -17707,7 +17707,7 @@ LABEL_16:
       *(uint32_t *)(v3 + 212) = v3 + 200;
       *(uint32_t *)(v3 + 224) = 0;
       *(uint8_t *)(v3 + 228) = 0;
-      sub_6740F0(a1, v3 + 152);
+      sub_6740F0(a1, (const void *)(uintptr_t)(v3 + 152));
       v15 = a1;
       sub_663A90((int *)v3, (int *)((uint32_t)(uintptr_t)&off_2051DC4));
       *(uint32_t *)v3 = ((uint32_t)(uintptr_t)&off_2051E0C);
@@ -17768,7 +17768,7 @@ int sub_6A1810(int a1, int *a2)
   *(uint32_t *)(a1 + 140) = a1 + 128;
   *(uint32_t *)(a1 + 152) = 0;
   *(uint8_t *)(a1 + 156) = 0;
-  sub_6740F0(a2, a1 + 80);
+  sub_6740F0(a2, (const void *)(uintptr_t)(a1 + 80));
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_205374C);
   *(uint32_t *)(a1 + 4) = 0;
   *(uint32_t *)(a1 + 80) = (uint32_t)(uintptr_t)(&off_20538B0);

@@ -174,7 +174,7 @@ static void DestroyVehicleOwnFields(Vehicle *self)
     {
         int v23 = sub_520290(a1Timer);
         G4_VCALL<void>(v23, 132);
-        sub_520250(static_cast<int>(reinterpret_cast<uintptr_t>(a1Timer))); // G4_PTR32
+        sub_520250(a1Timer);
     }
 
     glitch::video::CMaterial::Self *v64 = reinterpret_cast<glitch::video::CMaterial::Self *>(static_cast<uintptr_t>(arg0[329]));

@@ -2006,7 +2006,7 @@ extern char g4sym_cb7490[] __asm__("_ZN3glf14FileStreamImpl7GetSizeEPNS0_4SelfE"
 extern char g4sym_cb74e0[] __asm__("_ZN3glf14FileStreamImpl4SeekEPvii");
 extern char g4sym_cb7570[] __asm__("_ZN3glf14FileStreamImpl4ReadEPNS0_4SelfEPvj");
 extern char g4sym_cb7cd0[] __asm__("_ZN3glf14FileStreamImpl9ConstructEPNS0_4SelfE");
-extern char g4sym_cb8230[] __asm__("_ZN3glf14FileStreamImpl4OpenEiPcS1_");
+extern char g4sym_cb8230[] __asm__("_ZN3glf14FileStreamImpl4OpenEPKvPcS3_");
 extern char g4sym_cb8420[] __asm__("_ZN3glf14FileStreamImpl9ConstructEPNS_8IOStream4SelfEPcS4_");
 extern char g4sym_cb8bc0[] __asm__("_ZN3glf14FileStreamImpl7DestroyEPNS0_4SelfE");
 extern char g4sym_cb8d00[] __asm__("_ZN3glf14FileStreamImpl11GetFilenameEPNS0_4SelfE");

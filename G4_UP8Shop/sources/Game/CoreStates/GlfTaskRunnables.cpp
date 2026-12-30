@@ -203,7 +203,7 @@ void SShaderManagerCreateShaderFromShaderCodeTask::operator()()
     created[0] = nullptr;
     glitch::video::CGLSLShaderManager::createShader(
         created,
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m_mgr)), // G4_PTR32
+        m_mgr,
         m_name,
         reinterpret_cast<int *>(&m_shaderCodeA),
         reinterpret_cast<int *>(&m_shaderCodeB));

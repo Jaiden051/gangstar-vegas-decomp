@@ -29854,8 +29854,9 @@ int sub_BA02E0()
 // Function: sub_BA03A0  (binary VA: 0xba03a0)
 // Original: sub_BA03A0
 // ----------------------------------------------------------------------------
-void sub_BA03A0(int a1)
+void sub_BA03A0(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   size_t Size;
   void *v2;
   unsigned int v3;
@@ -29877,8 +29878,9 @@ void sub_BA03A0(int a1)
 // Function: sub_BA0460  (binary VA: 0xba0460)
 // Original: sub_BA0460
 // ----------------------------------------------------------------------------
-char * sub_BA0460(int a1)
+char * sub_BA0460(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   char *result;
   uint32_t *i;
   TiXmlElement::Self *v3;
@@ -29912,8 +29914,9 @@ char * sub_BA0460(int a1)
 // Function: sub_BA0530  (binary VA: 0xba0530)
 // Original: sub_BA0530
 // ----------------------------------------------------------------------------
-int sub_BA0530(int a1, char *a2)
+int sub_BA0530(const void *a1_ptr, char *a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   TiXmlElement::Self *v2;
   int v4[4];
 

@@ -22368,8 +22368,9 @@ uint32_t * sub_520220(uint32_t *a1, int a2, int a3)
 // Function: sub_520250  (binary VA: 0x520250)
 // Original: sub_520250
 // ----------------------------------------------------------------------------
-int sub_520250(int a1)
+int sub_520250(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   *(uint32_t *)(a1 + 8) = 0;
   *(uint32_t *)(a1 + 4) = 0;
   return a1;
