@@ -184,7 +184,7 @@ LevelObject::~LevelObject()
     if (*reinterpret_cast<uint32_t *>(m_templateId.m_name.data - 12) != 0 && m_templateId.m_template != nullptr)
         sub_A3E700(m_templateId.m_template);
 
-    sub_C1A860(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_C1A860(this);
     sub_C15D00(this);
 
     if (m_attacker.ptr != nullptr)
@@ -431,7 +431,7 @@ void LevelObject::disable()
         return;
 
     G4_VCALL<void>(this, 124);
-    sub_C1A860(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_C1A860(this);
     m_flags &= 0xFFFFFDFCu;
     void *objMgr = m_objManager;
 

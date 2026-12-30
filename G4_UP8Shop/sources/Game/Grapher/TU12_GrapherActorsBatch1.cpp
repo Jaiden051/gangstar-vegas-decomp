@@ -181,9 +181,9 @@ int sub_81E920(void *a1)
 // Function: sub_81E930  (binary VA: 0x81e930)
 // Original: sub_81E930
 // ----------------------------------------------------------------------------
-int sub_81E930(int a1, int a2)
+const void *sub_81E930(void *a1, int a2)
 {
-  reinterpret_cast<FollowersHUD *>(static_cast<uintptr_t>(a1))->FollowersHUD::OnDetachObject(a2); // G4_PTR32
+  reinterpret_cast<FollowersHUD *>(a1)->FollowersHUD::OnDetachObject(a2);
   return a1;
 }
 

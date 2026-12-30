@@ -978,8 +978,9 @@ void sub_85BD90(uint8_t *a1)
 // Function: sub_85BDC0  (binary VA: 0x85bdc0)
 // Original: sub_85BDC0
 // ----------------------------------------------------------------------------
-int sub_85BDC0(int a1)
+int sub_85BDC0(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int result;
   int *v2;
   int v3;

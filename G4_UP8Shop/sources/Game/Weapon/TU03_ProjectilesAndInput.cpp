@@ -14860,7 +14860,7 @@ int sub_5C11D0(uint32_t *a1, uint32_t *a2)
 {
   return static_cast<int>(reinterpret_cast<uintptr_t>(
       reinterpret_cast<GameObjectList *>(a1)->GameObjectList::Remove(
-          reinterpret_cast<GameObjectInterface *>(a2)))); // G4_PTR32
+          reinterpret_cast<GameObjectInterface *>(a2))));
 }
 
 // ----------------------------------------------------------------------------

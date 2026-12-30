@@ -1859,7 +1859,7 @@ extern char g4sym_787620[] __asm__("_Z10sub_787620i");
 extern char g4sym_7879e0[] __asm__("_Z10sub_7879E0ii");
 extern char g4sym_787a70[] __asm__("_Z10sub_787A70Phhj");
 extern char g4sym_787b40[] __asm__("_Z10sub_787B40ij");
-extern char g4sym_789cd0[] __asm__("_Z10sub_789CD0i");
+extern char g4sym_789cd0[] __asm__("_Z10sub_789CD0PKv");
 extern char g4sym_789df0[] __asm__("_Z10sub_789DF0i");
 extern char g4sym_789f70[] __asm__("_Z10sub_789F70ii");
 extern char g4sym_78c5b0[] __asm__("_Z10sub_78C5B0iPj");
@@ -2260,7 +2260,7 @@ extern char g4sym_9eb340[] __asm__("_Z10sub_9EB340ic");
 extern char g4sym_9ee090[] __asm__("_Z10sub_9EE090ic");
 extern char g4sym_9f1f40[] __asm__("_Z10sub_9F1F40iiiiiiiii");
 extern char g4sym_a00190[] __asm__("_Z10sub_A00190ii");
-extern char g4sym_a01de0[] __asm__("_Z10sub_A01DE0i");
+extern char g4sym_a01de0[] __asm__("_Z10sub_A01DE0PKv");
 extern char g4sym_a041c0[] __asm__("_Z10sub_A041C0PfS_");
 extern char g4sym_a04410[] __asm__("_Z10sub_A04410ifffffffff");
 extern char g4sym_a04a90[] __asm__("_Z10sub_A04A90Pjii");
@@ -2296,7 +2296,7 @@ extern char g4sym_a6bf60[] __asm__("_Z10sub_A6BF60i");
 extern char g4sym_a6db00[] __asm__("_Z10sub_A6DB00ii");
 extern char g4sym_a6db30[] __asm__("_Z10sub_A6DB30Pj");
 extern char g4sym_a70dd0[] __asm__("_Z10sub_A70DD0Pc");
-extern char g4sym_a728f0[] __asm__("_Z10sub_A728F0i");
+extern char g4sym_a728f0[] __asm__("_Z10sub_A728F0PKv");
 extern char g4sym_a731a0[] __asm__("_Z10sub_A731A0i");
 extern char g4sym_a732e0[] __asm__("_Z10sub_A732E0i");
 extern char g4sym_a736a0[] __asm__("_Z10sub_A736A0Pji");
@@ -15805,7 +15805,7 @@ extern char g4rx_d82b80[] __asm__("g4r_d82b80");
 #define loc_4 ((uint8_t *)0x4ul)
 #define stru_224 ((uint8_t *)0x224ul)
 
-extern char g4sym_85bdc0[] __asm__("_Z10sub_85BDC0i");
+extern char g4sym_85bdc0[] __asm__("_Z10sub_85BDC0PKv");
 extern char g4sym_86f720[] __asm__("_Z10sub_86F720ii");
 #define G4C_85bdc0 ((int32_t * (*)(int32_t))((void *)g4sym_85bdc0))
 #define G4C_86f720 ((int32_t (*)(int32_t, int32_t))((void *)g4sym_86f720))

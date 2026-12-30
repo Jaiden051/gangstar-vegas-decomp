@@ -5291,8 +5291,9 @@ void * sub_C1A3E0(int a1, int a2)
 // Function: sub_C1A860  (binary VA: 0xc1a860)
 // Original: sub_C1A860
 // ----------------------------------------------------------------------------
-void sub_C1A860(int a1)
+void sub_C1A860(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v1;
   char v2;
   int *v3;

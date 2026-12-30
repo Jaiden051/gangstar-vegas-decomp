@@ -614,7 +614,7 @@ void Vehicle::lift(float value) { sub_8AD000(this, FloatBits(value)); }
 // [114] Binary VA: 0x8ad020
 void Vehicle::tilt(float pitch, float roll) { sub_8AD020(this, FloatBits(pitch), FloatBits(roll)); }
 // [115] Binary VA: 0x85bdc0
-void Vehicle::CreateBody() { sub_85BDC0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+void Vehicle::CreateBody() { sub_85BDC0(this); }
 // [116] Binary VA: 0x868060
 void Vehicle::CreateWheels(void * /*wheels*/) { sub_868060(reinterpret_cast<float *>(this)); }
 // [117] Binary VA: 0x8ad040 (nop)

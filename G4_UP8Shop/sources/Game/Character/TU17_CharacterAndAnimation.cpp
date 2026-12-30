@@ -5702,8 +5702,9 @@ void sub_96CE30(int a1, int *a2)
 // Function: sub_96D020  (binary VA: 0x96d020)
 // Original: sub_96D020
 // ----------------------------------------------------------------------------
-void sub_96D020(int a1)
+void sub_96D020(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v1;
   int v2;
   int v3;
@@ -40003,8 +40004,9 @@ void sub_9CE370(int a1, float a2)
 // Function: sub_9CE430  (binary VA: 0x9ce430)
 // Original: sub_9CE430
 // ----------------------------------------------------------------------------
-void sub_9CE430(int a1)
+void sub_9CE430(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v2;
   int v3;
   uint32_t *v4;
@@ -49486,8 +49488,9 @@ LABEL_12:
 // Function: sub_A01DE0  (binary VA: 0xa01de0)
 // Original: sub_A01DE0
 // ----------------------------------------------------------------------------
-int sub_A01DE0(int a1)
+int sub_A01DE0(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v1;
   int v2;
   int v3;
@@ -50154,10 +50157,10 @@ long double sub_A03BC0(int a1)
 // Function: sub_A03BE0  (binary VA: 0xa03be0)
 // Original: sub_A03BE0
 // ----------------------------------------------------------------------------
-int sub_A03BE0(int a1)
+const void *sub_A03BE0(void *a1)
 {
-  return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<const SceneCamera *>(static_cast<uintptr_t>(a1) - 100u)->SceneCamera::GetRtti())); // G4_PTR32
+  return 
+      reinterpret_cast<const SceneCamera *>(static_cast<const uint8_t *>(a1) - 100u)->SceneCamera::GetRtti();
 }
 
 // ----------------------------------------------------------------------------

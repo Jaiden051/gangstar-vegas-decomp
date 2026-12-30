@@ -45607,8 +45607,9 @@ size_t sub_A726A0(int a1)
 // Function: sub_A728F0  (binary VA: 0xa728f0)
 // Original: sub_A728F0
 // ----------------------------------------------------------------------------
-unsigned int sub_A728F0(int a1)
+unsigned int sub_A728F0(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   unsigned int v1;
   unsigned int result;
   int v3;

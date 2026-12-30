@@ -67,7 +67,7 @@ GSInGameMenu::~GSInGameMenu()
     byte_20D186A = 0;
     if (byte_20D32F8 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D32F8)) != 0)
     {
-        sub_A728F0(static_cast<int>(reinterpret_cast<uintptr_t>(unk_20D3300))); // G4_PTR32
+        sub_A728F0(unk_20D3300);
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D32F8));
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_545B10), unk_20D3300, &unk_20D1280);
     }

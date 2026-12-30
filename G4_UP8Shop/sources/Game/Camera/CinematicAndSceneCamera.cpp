@@ -168,7 +168,7 @@ SceneCamera::~SceneCamera()
 {
     CameraManager *mgr = CameraManager::GetInstance();
     if (mgr != nullptr && mgr->getActiveCamera() == this)
-        sub_9CE430(static_cast<int>(reinterpret_cast<uintptr_t>(mgr))); // G4_PTR32
+        sub_9CE430(mgr);
 
     if (m_lookAtObj != nullptr)
     {

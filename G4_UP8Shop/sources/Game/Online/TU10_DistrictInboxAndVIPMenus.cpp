@@ -10770,8 +10770,9 @@ void nullsub_237()
 // Function: sub_789CD0  (binary VA: 0x789cd0)
 // Original: sub_789CD0
 // ----------------------------------------------------------------------------
-void ***** sub_789CD0(int a1)
+void ***** sub_789CD0(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   void *****v1;
   void ****v2;
   void ***v3;

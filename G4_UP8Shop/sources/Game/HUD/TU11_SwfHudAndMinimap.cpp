@@ -842,7 +842,7 @@ int sub_7F4C00(int a1)
 // ----------------------------------------------------------------------------
 int sub_7F4E50(void *a1, unsigned int a2)
 {
-  reinterpret_cast<WeaponSelector *>(a1)->WeaponSelector::OnProcessTouch(static_cast<int>(a2)); // G4_PTR32
+  reinterpret_cast<WeaponSelector *>(a1)->WeaponSelector::OnProcessTouch(static_cast<int>(a2));
   return static_cast<int>(a2);
 }
 
@@ -4521,7 +4521,7 @@ int (**sub_7FD910(int a1, int a2, char *a3, int a4))(int)
   new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) LevelUpButton(
       reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
       a3,
-      static_cast<EvVButton::ButtonType::Type>(a4)); // G4_PTR32
+      static_cast<EvVButton::ButtonType::Type>(a4));
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205AAF4));
 }
 // ----------------------------------------------------------------------------
@@ -4593,9 +4593,9 @@ int sub_7FDF00(void *a1, char a2)
 // Function: sub_7FDFC0  (binary VA: 0x7fdfc0)
 // Original: sub_7FDFC0
 // ----------------------------------------------------------------------------
-int sub_7FDFC0(int a1, int a2)
+const void *sub_7FDFC0(void *a1, int a2)
 {
-  reinterpret_cast<Lock *>(static_cast<uintptr_t>(a1))->SetMode(a2); // G4_PTR32
+  reinterpret_cast<Lock *>(a1)->SetMode(a2);
   return a1;
 }
 
@@ -5077,7 +5077,7 @@ int (**sub_7FF7F0(uint32_t *a1, int a2, char *a3, int a4))(int)
   new (a1) ParachuteButton(
       reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
       a3,
-      static_cast<EvVButton::ButtonType::Type>(a4)); // G4_PTR32
+      static_cast<EvVButton::ButtonType::Type>(a4));
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205AC74));
 }
 // ----------------------------------------------------------------------------
@@ -5102,7 +5102,7 @@ int (**sub_7FF910(uint32_t *a1, int a2, char *a3, int a4, char a5))(int)
       reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
       a3,
       static_cast<EvVButton::ButtonType::Type>(a4),
-      a5 != 0); // G4_PTR32
+      a5 != 0);
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205ACF4));
 }
 // ----------------------------------------------------------------------------
@@ -5541,7 +5541,7 @@ int sub_800AD0(int a1, int a2, char *a3, int a4)
   new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) SlideControl(
       reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
       a3,
-      static_cast<SlideControl::SlideControlMode>(a4)); // G4_PTR32
+      static_cast<SlideControl::SlideControlMode>(a4));
   return 0;
 }
 
@@ -5647,7 +5647,7 @@ int (**sub_800FA0(int a1, int a2, char *a3, int a4, char a5))(int)
       reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
       a3,
       static_cast<EvVButton::ButtonType::Type>(a4),
-      a5 != 0); // G4_PTR32
+      a5 != 0);
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205B174));
 }
 // ----------------------------------------------------------------------------
@@ -5745,7 +5745,7 @@ int sub_801330(uint32_t *a1, int a2, char *a3, int a4, char a5)
       reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
       a3,
       static_cast<EvVButton::ButtonType::Type>(a4),
-      a5 != 0); // G4_PTR32
+      a5 != 0);
   return 0;
 }
 
@@ -10171,7 +10171,7 @@ int sub_808F10()
 // ----------------------------------------------------------------------------
 int sub_8092B0(void *a1, unsigned int a2)
 {
-  reinterpret_cast<HudScreen *>(a1)->HudScreen::OnProcessTouchRelease(static_cast<int>(a2)); // G4_PTR32
+  reinterpret_cast<HudScreen *>(a1)->HudScreen::OnProcessTouchRelease(static_cast<int>(a2));
   return static_cast<int>(a2);
 }
 
@@ -10854,7 +10854,7 @@ int sub_80D0D0(int a1, int a2, char *a3, int a4, char a5)
       reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
       a3,
       static_cast<EvVButton::ButtonType::Type>(a4),
-      a5 != 0); // G4_PTR32
+      a5 != 0);
   return 0;
 }
 

@@ -8671,7 +8671,7 @@ __asm__(
   "  b _Z11sub_19078F0Pj\n"
   ".thumb\n"
 );
-// explicit map -> _Z10sub_789CD0i
+// explicit map -> _Z10sub_789CD0PKv
 __asm__(
   ".section .text.g4_bridge_711,\"ax\",%progbits\n"
   ".syntax unified\n"
@@ -8680,7 +8680,7 @@ __asm__(
   ".globl _Z10sub_789DE0z\n"
   ".type _Z10sub_789DE0z, %function\n"
   "_Z10sub_789DE0z:\n"
-  "  b _Z10sub_789CD0i\n"
+  "  b _Z10sub_789CD0PKv\n"
   ".thumb\n"
 );
 // sub_87D3E0(...) -> sub_87D3E0(glitch::scene::CSceneManager::Self*)

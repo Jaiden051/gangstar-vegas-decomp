@@ -39,7 +39,7 @@ ItemManager::ItemManager()
 // Binary VA: 0x789df0 (D1) / 0x789f30 (D0)
 ItemManager::~ItemManager()
 {
-    sub_789CD0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_789CD0(this);
 
     void *****v10 = static_cast<void *****>(m_lootTables.m_finish);
     void *****v8 = static_cast<void *****>(m_lootTables.m_start);

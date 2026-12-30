@@ -83,7 +83,7 @@ int32_t WeaponShootBehaviorDefault::vslot2_init(uint8_t flag)
 
 uint32_t *WeaponShootBehaviorDefault::vslot3_fire()
 {
-    return sub_625970(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_625970(this);
 }
 
 uint32_t *WeaponShootBehaviorDefault::vslot4_update()

@@ -4378,8 +4378,9 @@ void sub_625820(uint32_t *a1)
 // Function: sub_625970  (binary VA: 0x625970)
 // Original: sub_625970
 // ----------------------------------------------------------------------------
-uint32_t * sub_625970(int a1)
+uint32_t * sub_625970(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v1;
   uint32_t *v2;
   uint32_t *v3;

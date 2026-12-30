@@ -153,7 +153,7 @@ void Character::DeclareProperties()
 // [1] Binary VA: 0x96d020
 void Character::PostLoadProperties()
 {
-    sub_96D020(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_96D020(this);
 }
 
 // [2..3] Binary VA: 0x9b1240 (D1) / 0x9b1b70 (D0), -12 thunks (0x9b1230 / 0x9b1b60)
@@ -960,7 +960,7 @@ void Character::finalizeEnterVehicle(bool a, bool b)
 {
     (void)a;
     (void)b;
-    sub_A01DE0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_A01DE0(this);
 }
 
 // [166] Binary VA: 0x9d5700 (g4r_9d5700)
