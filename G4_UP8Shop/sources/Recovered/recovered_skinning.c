@@ -60,7 +60,10 @@ extern char g4rx_f4a450[] __asm__("g4r_f4a450");
 /* === P3B1_RODATA_EXTERNS_BEGIN === */
 extern const uint8_t xmmword_1C7C2E0[];
 /* === P3B1_RODATA_EXTERNS_END === */
-#define G4D_1b1ed39 ((char *)g4r_data(0x1b1ed39u))
+/* === P3B2_RODATA_EXTERNS_BEGIN === */
+extern const uint8_t g4_p3b2_1b1ed39[] __asm__("aVectorReserve");
+/* === P3B2_RODATA_EXTERNS_END === */
+#define G4D_1b1ed39 ((char *)((void *)(uintptr_t)g4_p3b2_1b1ed39))
 #define G4D_1c7c2e0 (*(_OWORD *)((void *)(uintptr_t)xmmword_1C7C2E0))
 #define G4D_20717c8 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20717c8u))
 #define G4D_2071808 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x2071808u))

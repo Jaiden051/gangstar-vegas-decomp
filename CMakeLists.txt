@@ -114,6 +114,9 @@ target_precompile_headers(Gangstar4Core PRIVATE
 set_source_files_properties(
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/GlobalSymbols.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/RoDataScalars.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/RoDataRttiNames.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/RoDataStrings.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/RoDataWideStrings.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/VtableRegistry.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/androidPort/GameSpecific/jni/RelocatedDataInit.cpp"
     PROPERTIES SKIP_PRECOMPILE_HEADERS ON

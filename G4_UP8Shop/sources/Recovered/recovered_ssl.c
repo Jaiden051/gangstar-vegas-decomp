@@ -225,8 +225,12 @@ extern char g4sym_19e3ee0[] __asm__("_Z21X509_certificate_typeiPi");
 #define G4C_4bc7bc ((int32_t (*)(int32_t, int32_t))((void *)g4imp___errno))
 #define G4C_4bc8fc ((int32_t (*)(int32_t *))((void *)g4imp_time))
 #define G4C_4bcf8c ((int32_t (*)(void *, char *, ...))((void *)g4imp_fprintf))
-#define G4D_1b15112 (*(int32_t *)g4r_data(0x1b15112u))
-#define G4D_1b6bb87 ((char *)g4r_data(0x1b6bb87u))
+/* === P3B2_RODATA_EXTERNS_BEGIN === */
+extern const uint8_t g4_p3b2_1b15112[] __asm__("unk_1B15112");
+extern const uint8_t g4_p3b2_1b6bb87[] __asm__("aGostSignatureL");
+/* === P3B2_RODATA_EXTERNS_END === */
+#define G4D_1b15112 (*(int32_t *)((void *)(uintptr_t)g4_p3b2_1b15112))
+#define G4D_1b6bb87 ((char *)((void *)(uintptr_t)g4_p3b2_1b6bb87))
 #define G4V_12e6c00 ((void *)g4sym_12e6c00)
 #define G4V_12e6da0 ((void *)g4sym_12e6da0)
 #define G4V_12e6ff0 ((void *)g4sym_12e6ff0)

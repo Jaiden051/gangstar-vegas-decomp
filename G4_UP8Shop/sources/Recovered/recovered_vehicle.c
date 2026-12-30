@@ -160,12 +160,20 @@ extern char g4rx_1af7340[] __asm__("g4r_1af7340");
 #define G4C_4bcb1c ((float (*)(float))((void *)g4imp_sinf))
 #define G4C_4bcb2c ((float (*)(float))((void *)g4imp_cosf))
 #define G4C_4bcd1c ((float (*)(float, float))((void *)g4imp_atan2f))
-#define G4D_1b1f1ae ((char *)g4r_data(0x1b1f1aeu))
-#define G4D_1b7c789 ((char *)g4r_data(0x1b7c789u))
-#define G4D_1b7c79a ((char *)g4r_data(0x1b7c79au))
-#define G4D_1b7c7ad ((char *)g4r_data(0x1b7c7adu))
-#define G4D_1b7c7bf ((char *)g4r_data(0x1b7c7bfu))
-#define G4D_1b7c93b ((char *)g4r_data(0x1b7c93bu))
+/* === P3B2_RODATA_EXTERNS_BEGIN === */
+extern const uint8_t g4_p3b2_1b1f1ae[] __asm__("aEt");
+extern const uint8_t g4_p3b2_1b7c789[] __asm__("aTtupdatebefore");
+extern const uint8_t g4_p3b2_1b7c79a[] __asm__("aTtupdatecompon");
+extern const uint8_t g4_p3b2_1b7c7ad[] __asm__("aTtsimulatevehi");
+extern const uint8_t g4_p3b2_1b7c7bf[] __asm__("aTtdovehicle");
+extern const uint8_t g4_p3b2_1b7c93b[] __asm__("aTtapplyvehicle");
+/* === P3B2_RODATA_EXTERNS_END === */
+#define G4D_1b1f1ae ((char *)((void *)(uintptr_t)g4_p3b2_1b1f1ae))
+#define G4D_1b7c789 ((char *)((void *)(uintptr_t)g4_p3b2_1b7c789))
+#define G4D_1b7c79a ((char *)((void *)(uintptr_t)g4_p3b2_1b7c79a))
+#define G4D_1b7c7ad ((char *)((void *)(uintptr_t)g4_p3b2_1b7c7ad))
+#define G4D_1b7c7bf ((char *)((void *)(uintptr_t)g4_p3b2_1b7c7bf))
+#define G4D_1b7c93b ((char *)((void *)(uintptr_t)g4_p3b2_1b7c93b))
 #define G4D_20998b0 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x20998b0u))
 #define G4D_209dd00 ((__typeof__(int32_t (*)(int32_t *)) *)g4r_data(0x209dd00u))
 extern uint32_t g4sym_20c6d48[4] __asm__("g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE");

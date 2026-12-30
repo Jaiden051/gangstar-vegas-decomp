@@ -71,11 +71,18 @@ extern char g4rx_dac060[] __asm__("g4r_dac060");
 extern char g4rx_f4a450[] __asm__("g4r_f4a450");
 #define G4C_f4a450 ((int32_t * (*)(int32_t *, int32_t *, int32_t))((void *)g4rx_f4a450))
 #define G4C_f4aac0 ((int32_t * (*)(int32_t *, uint8_t))((void *)g4sym_f4aac0))
-#define G4D_1b1aace ((char *)g4r_data(0x1b1aaceu))
-#define G4D_1b1b5c6 ((char *)g4r_data(0x1b1b5c6u))
-#define G4D_1b5c2be ((char *)g4r_data(0x1b5c2beu))
-#define G4D_1b95360 ((char *)g4r_data(0x1b95360u))
-#define G4D_1bc964c ((char *)g4r_data(0x1bc964cu))
+/* === P3B2_RODATA_EXTERNS_BEGIN === */
+extern const uint8_t g4_p3b2_1b1aace[] __asm__("aBasicStringSCr");
+extern const uint8_t g4_p3b2_1b1b5c6[] __asm__("asc_1B1B5C6");
+extern const uint8_t g4_p3b2_1b5c2be[] __asm__("aExternalFileSN");
+extern const uint8_t g4_p3b2_1b95360[] __asm__("aBasicStringSCo");
+extern const uint8_t g4_p3b2_1bc964c[] __asm__("aBindingSToSFai");
+/* === P3B2_RODATA_EXTERNS_END === */
+#define G4D_1b1aace ((char *)((void *)(uintptr_t)g4_p3b2_1b1aace))
+#define G4D_1b1b5c6 ((char *)((void *)(uintptr_t)g4_p3b2_1b1b5c6))
+#define G4D_1b5c2be ((char *)((void *)(uintptr_t)g4_p3b2_1b5c2be))
+#define G4D_1b95360 ((char *)((void *)(uintptr_t)g4_p3b2_1b95360))
+#define G4D_1bc964c ((char *)((void *)(uintptr_t)g4_p3b2_1bc964c))
 #define G4D_2073ccc ((__typeof__(int32_t (*)(void)) *)g4r_data(0x2073cccu))
 #define G4D_2073cec (*(__typeof__(int32_t (*)(int32_t)) *)g4r_data(0x2073cecu))
 #define G4D_2074184 ((__typeof__(int32_t (*)(int32_t *)) * *)g4r_data(0x2074184u))
