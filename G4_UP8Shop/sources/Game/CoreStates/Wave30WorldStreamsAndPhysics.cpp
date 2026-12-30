@@ -182,3 +182,27 @@ uint32_t PhysicsRigidBodyBase::GetType() const { return 1024u; }
 
 // D1: 0x6baed0 calls only PhysicsRigidBodyBase::~PhysicsRigidBodyBase() (= default avoids double-free!)
 PhysicsHavokRigidBodyBase::~PhysicsHavokRigidBodyBase() = default;
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-11: Game Rendering & Glitch Subclasses) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2049B28, _ZTV19WorldPartStaticMesh, 8); // [ZTV_PRIMARY] 0x2049b28
+G4_BIND_VTABLE(off_2049B58, _ZTV19WorldPartStaticMesh, 56); // [ZTV_MI_1] 0x2049b58
+G4_BIND_VTABLE(off_204A008, _ZTV22IWorldPartMeshListener, 8); // [ZTV_PRIMARY] 0x204a008
+G4_BIND_VTABLE(off_204A028, _ZTV20WorldPartRefMeshBase, 8); // [ZTV_PRIMARY] 0x204a028
+G4_BIND_VTABLE(off_204AA48, _ZTV26IWorldPartColladaInterface, 8); // [ZTV_PRIMARY] 0x204aa48
+G4_BIND_VTABLE(off_204AB98, _ZTV21WorldPartLoadRunnable, 8); // [ZTV_PRIMARY] 0x204ab98
+G4_BIND_VTABLE(off_204ABB0, _ZTV27WorldPartMeshUploadRunnable, 8); // [ZTV_PRIMARY] 0x204abb0
+G4_BIND_VTABLE(off_204B0B8, _ZTV27IWorldPartStreamingListener, 8); // [ZTV_PRIMARY] 0x204b0b8
+G4_BIND_VTABLE(off_204B0E8, _ZTV20WorldPartDynamicMesh, 8); // [ZTV_PRIMARY] 0x204b0e8
+G4_BIND_VTABLE(off_204B11C, _ZTV20WorldPartDynamicMesh, 60); // [ZTV_MI_1] 0x204b11c
+G4_BIND_VTABLE(off_204E078, _ZTV24WorldPhysicsLoadRunnable, 8); // [ZTV_PRIMARY] 0x204e078
+G4_BIND_VTABLE(off_2053088, _ZTV20PhysicsRigidBodyBase, 8); // [ZTV_PRIMARY] 0x2053088
+G4_BIND_VTABLE(off_2057908, _ZTV25PhysicsHavokRigidBodyBase, 8); // [ZTV_PRIMARY] 0x2057908
+G4_BIND_VTABLE(off_205A070, _ZTV23SpawnZoneThreadRunnable, 8); // [ZTV_PRIMARY] 0x205a070
+G4_BIND_VTABLE(off_205A528, _ZTV22VFXSpawnThreadRunnable, 8); // [ZTV_PRIMARY] 0x205a528
+G4_BIND_VTABLE(off_2061A30, _ZTV22ILodEmitterAddCallback, 8); // [ZTV_PRIMARY] 0x2061a30
+G4_BIND_VTABLE(off_2063538, _ZTV22TweakerRangeTypeObject, 8); // [ZTV_PRIMARY] 0x2063538
+G4_BIND_VTABLE(off_2063F88, _ZTV24AudioSpawnThreadRunnable, 8); // [ZTV_PRIMARY] 0x2063f88
+G4_BIND_VTABLE(off_206A5F0, _ZTV25FileDatabaseResourceEntry, 8); // [ZTV_PRIMARY] 0x206a5f0
+// Bound 19 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

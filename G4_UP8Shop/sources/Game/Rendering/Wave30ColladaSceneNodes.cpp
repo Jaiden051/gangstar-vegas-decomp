@@ -104,3 +104,26 @@ void CustomRootSceneNode::onAnimate(float dt) {
 void CustomRootSceneNode::getCullingData(glitch::scene::ICullingDataConsumer &consumer) {
     sub_85BBE0(g4_ptr32(this), g4_ptr32(&consumer));
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-11: Game Rendering & Glitch Subclasses) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205FFEC, _ZTC26CGameColladaMeshSceneNodeA280_N6glitch2io26IAttributeExchangingObjectE, 24); // [ZTC_SUB_0] 0x205ffec
+G4_BIND_VTABLE(off_206000C, _ZTC26CGameColladaMeshSceneNodeA280_N6glitch2io26IAttributeExchangingObjectE, 56); // [ZTC_SUB_1] 0x206000c
+G4_BIND_VTABLE(off_20604A4, _ZTT26CGameColladaMeshSceneNodeA, 4); // [ZTT_SUB_1] 0x20604a4
+G4_BIND_VTABLE(off_20604F0, _ZTV26CGameColladaMeshSceneNodeA, 16); // [ZTV_PRIMARY] 0x20604f0
+G4_BIND_VTABLE(off_206062C, _ZTV26CGameColladaMeshSceneNodeA, 332); // [ZTV_MI_1] 0x206062c
+G4_BIND_VTABLE(off_206064C, _ZTV26CGameColladaMeshSceneNodeA, 364); // [ZTV_MI_2] 0x206064c
+G4_BIND_VTABLE(off_206066C, _ZTC26CGameColladaMeshSceneNodeB280_N6glitch2io26IAttributeExchangingObjectE, 24); // [ZTC_SUB_0] 0x206066c
+G4_BIND_VTABLE(off_206068C, _ZTC26CGameColladaMeshSceneNodeB280_N6glitch2io26IAttributeExchangingObjectE, 56); // [ZTC_SUB_1] 0x206068c
+G4_BIND_VTABLE(off_2060B24, _ZTT26CGameColladaMeshSceneNodeB, 4); // [ZTT_SUB_1] 0x2060b24
+G4_BIND_VTABLE(off_2060B70, _ZTV26CGameColladaMeshSceneNodeB, 16); // [ZTV_PRIMARY] 0x2060b70
+G4_BIND_VTABLE(off_2060CAC, _ZTV26CGameColladaMeshSceneNodeB, 332); // [ZTV_MI_1] 0x2060cac
+G4_BIND_VTABLE(off_2060CCC, _ZTV26CGameColladaMeshSceneNodeB, 364); // [ZTV_MI_2] 0x2060ccc
+G4_BIND_VTABLE(off_2060CEC, _ZTC19CustomRootSceneNode440_N6glitch2io26IAttributeExchangingObjectE, 24); // [ZTC_SUB_0] 0x2060cec
+G4_BIND_VTABLE(off_2060D0C, _ZTC19CustomRootSceneNode440_N6glitch2io26IAttributeExchangingObjectE, 56); // [ZTC_SUB_1] 0x2060d0c
+G4_BIND_VTABLE(off_2061324, _ZTT19CustomRootSceneNode, 4); // [ZTT_SUB_1] 0x2061324
+G4_BIND_VTABLE(off_2061390, _ZTV19CustomRootSceneNode, 16); // [ZTV_PRIMARY] 0x2061390
+G4_BIND_VTABLE(off_20614C8, _ZTV19CustomRootSceneNode, 328); // [ZTV_MI_1] 0x20614c8
+G4_BIND_VTABLE(off_20614E8, _ZTV19CustomRootSceneNode, 360); // [ZTV_MI_2] 0x20614e8
+// Bound 18 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

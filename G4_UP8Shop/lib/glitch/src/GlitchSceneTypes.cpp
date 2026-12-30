@@ -962,8 +962,10 @@ G4GlitchIntrusivePtrSret CSceneManager::getSceneNodeFromType(int32_t type, const
 }
 void CSceneManager::getSceneNodesFromType(int32_t type, void *outVec, const void *start)
 {
+    // x86 0xf4a630: arg2 (mis-typed uint32_t * by Hex-Rays) is E_SCENE_NODE_TYPE, arg3 (mis-typed int) is &outVec.
     CSceneManager::getSceneNodesFromType(static_cast<int>(reinterpret_cast<uintptr_t>(this)),
-        reinterpret_cast<uint32_t *>(outVec), type,
+        reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(static_cast<uint32_t>(type))),
+        static_cast<int>(reinterpret_cast<uintptr_t>(outVec)),
         const_cast<ISceneNode::Self **>(reinterpret_cast<ISceneNode::Self *const *>(start))); // G4_PTR32
 }
 void CSceneManager::slot10_sub_8acde0(uint32_t) { sub_8ACDE0(); }

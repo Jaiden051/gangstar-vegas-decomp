@@ -200,3 +200,20 @@ IExtraDataReadFunctor::IExtraDataReadFunctor() = default;
 size_t ExtraDataReadFunctor::Read(void *dst, size_t n) {
     return static_cast<size_t>(g4r_bc2c10(g4_ptr32(this), dst, static_cast<uint32_t>(n)));
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-11: Game Rendering & Glitch Subclasses) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2048400, _ZTV19OnlineAvatarProfile, 8); // [ZTV_PRIMARY] 0x2048400
+G4_BIND_VTABLE(off_2048450, _ZTV21OnlineTrackingPayload, 8); // [ZTV_PRIMARY] 0x2048450
+G4_BIND_VTABLE(off_2049060, _ZTV15ColladaUserData, 8); // [ZTV_PRIMARY] 0x2049060
+G4_BIND_VTABLE(off_20493B8, _ZTV22UrlConnectionSingleton, 8); // [ZTV_PRIMARY] 0x20493b8
+G4_BIND_VTABLE(off_2049608, _ZTVN10glwebtools14ScopedLockBaseE, 8); // [ZTV_PRIMARY] 0x2049608
+G4_BIND_VTABLE(off_2049618, _ZTVN10glwebtools10ScopedLockE, 8); // [ZTV_PRIMARY] 0x2049618
+G4_BIND_VTABLE(off_204B828, _ZTV30VehicleCollisionImpulseFunctor, 8); // [ZTV_PRIMARY] 0x204b828
+G4_BIND_VTABLE(off_205B658, _ZTV27MinimapVirtualButtonFunctor, 8); // [ZTV_PRIMARY] 0x205b658
+G4_BIND_VTABLE(off_2067200, _ZTV22CharacterMaterialCache, 8); // [ZTV_PRIMARY] 0x2067200
+G4_BIND_VTABLE(off_2067AC8, _ZTV27CharacterInteractionFunctor, 8); // [ZTV_PRIMARY] 0x2067ac8
+G4_BIND_VTABLE(off_206AF60, _ZTV18StreamWriteFunctor, 8); // [ZTV_PRIMARY] 0x206af60
+G4_BIND_VTABLE(off_206AF80, _ZTV20ExtraDataReadFunctor, 8); // [ZTV_PRIMARY] 0x206af80
+// Bound 12 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

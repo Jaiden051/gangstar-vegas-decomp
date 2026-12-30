@@ -897,3 +897,14 @@ template class CurveValue<float>;
 template class CurveValue<G4CurveVec2>;
 template class CurveValue<G4Vec3f>;
 template class CurveValue<G4CurveVec4>;
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-11: Game Rendering & Glitch Subclasses) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_204DED8, _ZTV11PostEffects, 8); // [ZTV_PRIMARY] 0x204ded8
+G4_BIND_VTABLE(off_204DEE8, _ZTV13ScreenEffects, 8); // [ZTV_PRIMARY] 0x204dee8
+G4_BIND_VTABLE(off_205A288, _ZTV10VFXManager, 8); // [ZTV_PRIMARY] 0x205a288
+G4_BIND_VTABLE(off_205A29C, _ZTV10VFXManager, 28); // [ZTV_MI_1] 0x205a29c
+G4_BIND_VTABLE(off_205A2C0, _ZTV20MapTileTextureLoader, 8); // [ZTV_PRIMARY] 0x205a2c0
+G4_BIND_VTABLE(off_2061988, _ZTV14AssetFileCache, 8); // [ZTV_PRIMARY] 0x2061988
+// Bound 6 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

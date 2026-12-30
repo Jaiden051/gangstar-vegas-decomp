@@ -896,3 +896,22 @@ static_assert(sizeof(CinematicColladaFactory) == 4u, "sizeof mismatch: Cinematic
 static_assert(alignof(CinematicColladaFactory) == 4u, "alignof mismatch: CinematicColladaFactory");
 static_assert(sizeof(G4ColladaFactoryTailProbe<CinematicColladaFactory>) == 8u, "dsize mismatch: CinematicColladaFactory");
 } // namespace
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-11: Game Rendering & Glitch Subclasses) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2048508, _ZTV23WaterFadeColladaFactory, 8); // [ZTV_PRIMARY] 0x2048508
+G4_BIND_VTABLE(off_2048608, _ZTV25ModularSkinColladaFactory, 8); // [ZTV_PRIMARY] 0x2048608
+G4_BIND_VTABLE(off_2048708, _ZTV29ModularSkinColladaFactoryBase, 8); // [ZTV_PRIMARY] 0x2048708
+G4_BIND_VTABLE(off_2048808, _ZTV21VehicleColladaFactory, 8); // [ZTV_PRIMARY] 0x2048808
+G4_BIND_VTABLE(off_2048F68, _ZTV24GameObjectColladaFactory, 8); // [ZTV_PRIMARY] 0x2048f68
+G4_BIND_VTABLE(off_204A8A8, _ZTV23HiResCityColladaFactory, 8); // [ZTV_PRIMARY] 0x204a8a8
+G4_BIND_VTABLE(off_204BE08, _ZTV23HighlightColladaFactory, 8); // [ZTV_PRIMARY] 0x204be08
+G4_BIND_VTABLE(off_204C1C8, _ZTV20SkyboxColladaFactory, 8); // [ZTV_PRIMARY] 0x204c1c8
+G4_BIND_VTABLE(off_204C408, _ZTV27StreamingColladaFactoryTU04, 8); // [ZTV_PRIMARY] 0x204c408
+G4_BIND_VTABLE(off_205ED28, _ZTV17CCustomResFactory, 8); // [ZTV_PRIMARY] 0x205ed28
+G4_BIND_VTABLE(off_2061508, _ZTV24CustomColladaFactoryImpl, 8); // [ZTV_PRIMARY] 0x2061508
+G4_BIND_VTABLE(off_2062168, _ZTV27StreamingColladaFactoryTU15, 8); // [ZTV_PRIMARY] 0x2062168
+G4_BIND_VTABLE(off_20667A8, _ZTV24CombatColladaFactoryTU16, 8); // [ZTV_PRIMARY] 0x20667a8
+G4_BIND_VTABLE(off_2067948, _ZTV23CinematicColladaFactory, 8); // [ZTV_PRIMARY] 0x2067948
+// Bound 14 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

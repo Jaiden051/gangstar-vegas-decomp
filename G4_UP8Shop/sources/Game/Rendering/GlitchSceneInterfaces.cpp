@@ -315,3 +315,13 @@ void IMesh::VerifyLayout()
 
 } // namespace scene
 } // namespace glitch
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-11: Game Rendering & Glitch Subclasses) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2081748, _ZTVN6glitch5scene29CCascadedShadowReceiverTargetE, 8); // [ZTV_PRIMARY] 0x2081748
+G4_BIND_VTABLE(off_20817C8, _ZTVN6glitch5scene35CShadowReceiverTargetCubeProjectionE, 8); // [ZTV_PRIMARY] 0x20817c8
+G4_BIND_VTABLE(off_2081808, _ZTVN6glitch5scene34CShadowReceiverTargetCubeShadowMapE, 8); // [ZTV_PRIMARY] 0x2081808
+G4_BIND_VTABLE(off_2081848, _ZTVN6glitch5scene21IShadowReceiverTargetE, 8); // [ZTV_PRIMARY] 0x2081848
+G4_BIND_VTABLE(off_2081EA8, _ZTVN6glitch5scene5IMeshE, 8); // [ZTV_PRIMARY] 0x2081ea8
+// Bound 5 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

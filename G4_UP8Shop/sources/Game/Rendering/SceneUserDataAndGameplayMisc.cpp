@@ -634,3 +634,24 @@ void TimeBasedListenerList::vslot2()
 void TimeBasedListenerList::vslot3()
 {
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-11: Game Rendering & Glitch Subclasses) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2048990, _ZTVN6glitch9IUserDataE, 8); // [ZTV_PRIMARY] 0x2048990
+G4_BIND_VTABLE(off_204DEF8, _ZTV14VirtualTexture, 8); // [ZTV_PRIMARY] 0x204def8
+G4_BIND_VTABLE(off_2059148, _ZTV12StatCounters, 8); // [ZTV_PRIMARY] 0x2059148
+G4_BIND_VTABLE(off_205A1C0, _ZTVN15DistrictManager8DistrictE, 8); // [ZTV_PRIMARY] 0x205a1c0
+G4_BIND_VTABLE(off_205A1D8, _ZTVN15DistrictManager8PropertyE, 8); // [ZTV_PRIMARY] 0x205a1d8
+G4_BIND_VTABLE(off_205A228, _ZTVN12InboxManager15FriendTimeEventE, 8); // [ZTV_PRIMARY] 0x205a228
+G4_BIND_VTABLE(off_205A2D0, _ZTV23LevelObjectGroupTracker, 8); // [ZTV_PRIMARY] 0x205a2d0
+G4_BIND_VTABLE(off_2061600, _ZTV23CustomSceneNodeUserData, 8); // [ZTV_PRIMARY] 0x2061600
+G4_BIND_VTABLE(off_20635E0, _ZTV13RenderingInfo, 8); // [ZTV_PRIMARY] 0x20635e0
+G4_BIND_VTABLE(off_20635F8, _ZTV16OptimizationInfo, 8); // [ZTV_PRIMARY] 0x20635f8
+G4_BIND_VTABLE(off_2064378, _ZTV17JetpackPhaseNode0, 8); // [ZTV_PRIMARY] 0x2064378
+G4_BIND_VTABLE(off_2064388, _ZTV17JetpackPhaseNode1, 8); // [ZTV_PRIMARY] 0x2064388
+G4_BIND_VTABLE(off_2064398, _ZTV17JetpackPhaseNode2, 8); // [ZTV_PRIMARY] 0x2064398
+G4_BIND_VTABLE(off_20643A8, _ZTV17JetpackPhaseNode3, 8); // [ZTV_PRIMARY] 0x20643a8
+G4_BIND_VTABLE(off_2064E10, _ZTV19TimedRewardListener, 8); // [ZTV_PRIMARY] 0x2064e10
+G4_BIND_VTABLE(off_2067C28, _ZTV21TimeBasedListenerList, 8); // [ZTV_PRIMARY] 0x2067c28
+// Bound 16 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

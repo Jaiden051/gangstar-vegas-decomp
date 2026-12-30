@@ -246,3 +246,14 @@ void SwfHud::GetBound(const char *name, bool flag, G4Rectf &outRect, const char 
 }
 
 } // namespace Game
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-11: Game Rendering & Glitch Subclasses) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205A2E8, _ZTVN4Game13MenuFlashBaseE, 8); // [ZTV_PRIMARY] 0x205a2e8
+G4_BIND_VTABLE(off_205A340, _ZTVN4Game13MenuFlashBaseE, 96); // [ZTV_MI_1] 0x205a340
+G4_BIND_VTABLE(off_205A388, _ZTV16SwfHostInterface, 8); // [ZTV_PRIMARY] 0x205a388
+G4_BIND_VTABLE(off_205B448, _ZTVN4Game6SwfHudE, 8); // [ZTV_PRIMARY] 0x205b448
+G4_BIND_VTABLE(off_205B4A4, _ZTVN4Game6SwfHudE, 100); // [ZTV_MI_1] 0x205b4a4
+G4_BIND_VTABLE(off_205B4FC, _ZTVN4Game6SwfHudE, 188); // [ZTV_MI_2] 0x205b4fc
+// Bound 6 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

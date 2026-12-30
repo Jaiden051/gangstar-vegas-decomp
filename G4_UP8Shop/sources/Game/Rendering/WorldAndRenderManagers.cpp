@@ -432,3 +432,15 @@ VirtualRenderTargetManager::~VirtualRenderTargetManager()
     if (m_renderTargets.m_start != nullptr)
         opDelete(m_renderTargets.m_start);
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-11: Game Rendering & Glitch Subclasses) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2049AE8, _ZTV20LevelDesignXMLFileDB, 8); // [ZTV_PRIMARY] 0x2049ae8
+G4_BIND_VTABLE(off_2049AFC, _ZTV20LevelDesignXMLFileDB, 28); // [ZTV_MI_1] 0x2049afc
+G4_BIND_VTABLE(off_2049B88, _ZTV5World, 8); // [ZTV_PRIMARY] 0x2049b88
+G4_BIND_VTABLE(off_2049B9C, _ZTV5World, 28); // [ZTV_MI_1] 0x2049b9c
+G4_BIND_VTABLE(off_204E0A8, _ZTV26VirtualRenderTargetManager, 8); // [ZTV_PRIMARY] 0x204e0a8
+G4_BIND_VTABLE(off_205B520, _ZTV13LightsManager, 8); // [ZTV_PRIMARY] 0x205b520
+G4_BIND_VTABLE(off_205F350, _ZTV23CLightmapTextureManager, 8); // [ZTV_PRIMARY] 0x205f350
+// Bound 7 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===

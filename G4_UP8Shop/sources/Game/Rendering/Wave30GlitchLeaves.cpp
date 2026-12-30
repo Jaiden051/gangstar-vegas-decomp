@@ -255,3 +255,15 @@ CStreamingBufferHolder::~CStreamingBufferHolder() {
 CStreamingMutexHolder::~CStreamingMutexHolder() {
     glf::Mutex::Destroy(reinterpret_cast<glf::Mutex::Self *>(&m_mutex));
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-11: Game Rendering & Glitch Subclasses) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205EBE8, _ZTV20AndroidAssetReadFile, 8); // [ZTV_PRIMARY] 0x205ebe8
+G4_BIND_VTABLE(off_205EC88, _ZTV17CCustomFileSystem, 8); // [ZTV_PRIMARY] 0x205ec88
+G4_BIND_VTABLE(off_205EE70, _ZTV27CustomTexturePolicySelector, 8); // [ZTV_PRIMARY] 0x205ee70
+G4_BIND_VTABLE(off_205EE88, _ZTV16CustomIrrFactory, 8); // [ZTV_PRIMARY] 0x205ee88
+G4_BIND_VTABLE(off_2061BE8, _ZTV16CCustomZipReader, 8); // [ZTV_PRIMARY] 0x2061be8
+G4_BIND_VTABLE(off_20634D0, _ZTV22CStreamingBufferHolder, 8); // [ZTV_PRIMARY] 0x20634d0
+G4_BIND_VTABLE(off_20634E8, _ZTV21CStreamingMutexHolder, 8); // [ZTV_PRIMARY] 0x20634e8
+// Bound 7 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
+// === P3A_VTABLE_BIND_END ===
