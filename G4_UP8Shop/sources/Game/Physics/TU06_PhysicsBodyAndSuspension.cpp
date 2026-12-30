@@ -19206,7 +19206,7 @@ int sub_6A4720(int a1)
 // ----------------------------------------------------------------------------
 int sub_6A4790(uint32_t *a1)
 {
-  return (int)(uintptr_t)(sub_6A47A0((char *)a1 + *(uint32_t *)(*a1 - 36)));
+  return (int)(uintptr_t)(sub_6A47A0((float *)((char *)a1 + *(uint32_t *)(*a1 - 36)), 0.0f));
 }
 extern "C" int g4_sub_6A4790_vthunk(int a1, float a2)
 {
