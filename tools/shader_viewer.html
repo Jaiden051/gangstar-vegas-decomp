@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gangstar Vegas files</title>
+<style>
+  :root { color-scheme: dark; --bg:#17191d; --panel:#1f2227; --line:#343942; --text:#dfe3e8; --dim:#98a1ad; --accent:#6cb2ff; --bad:#ff8a80; --good:#7bd88f; }
+  * { box-sizing: border-box; }
+  body { margin:0; height:100vh; display:grid; grid-template:auto minmax(0,1fr)/260px minmax(0,1fr) 330px; background:var(--bg); color:var(--text); font:13px/1.45 system-ui,sans-serif; }
+  [hidden] { display:none !important; }
+  nav { grid-column:1/-1; display:flex; gap:8px; padding:6px 10px; background:var(--panel); border-bottom:1px solid var(--line); }
+  #archives { grid-column:1/-1; }
+  #panes { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  #tree { overflow:auto; padding:6px; border-right:1px solid var(--line); }
+  .item { display:flex; align-items:center; gap:4px; } .item:hover { background:#2b3038; }
+  .item button { flex:1; text-align:left; background:none; border:0; padding:2px 4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .item button[aria-current=true] { background:#2d4a68; } .item small { color:var(--dim); white-space:nowrap; }
+  .kids { margin-left:18px; }
+  #preview { margin:0; overflow:auto; padding:8px; font:12px/1.5 Consolas,monospace; background:#14161a; tab-size:4; }
+  #arcStatus { padding:6px 10px; background:var(--panel); border-top:1px solid var(--line); overflow-wrap:anywhere; } #arcStatus.bad { color:var(--bad); }
+  button:disabled { opacity:.5; cursor:default; }
+  aside, main { min-height:0; min-width:0; display:flex; flex-direction:column; }
+  aside { background:var(--panel); padding:10px; gap:8px; }
+  #left { border-right:1px solid var(--line); } #right { border-left:1px solid var(--line); overflow:auto; }
+  label { display:flex; flex-direction:column; gap:2px; color:var(--dim); font-size:12px; }
+  label.row { flex-direction:row; align-items:center; gap:5px; }
+  select, input, button, textarea { font:inherit; color:var(--text); background:#282c33; border:1px solid var(--line); border-radius:4px; padding:4px 6px; min-width:0; }
+  button { cursor:pointer; } button:hover { border-color:var(--accent); }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:-1px; }
+  #list { flex:1; overflow:auto; border:1px solid var(--line); border-radius:4px; padding:3px; }
+  #list button { display:block; width:100%; text-align:left; background:none; border:0; padding:3px 6px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #list button:hover { background:#2b3038; } #list button[aria-current=true] { background:#2d4a68; }
+  #list .bad::after { content:" ✕"; color:var(--bad); } #list .own::before { content:"● "; color:var(--accent); }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:6px 10px; background:var(--panel); border-bottom:1px solid var(--line); }
+  #view { flex:1 1 55%; min-height:0; position:relative; } #gl { width:100%; height:100%; display:block; touch-action:none; cursor:grab; }
+  #note { position:absolute; left:10px; bottom:8px; color:var(--dim); text-shadow:0 1px 2px #000; pointer-events:none; }
+  #edit { flex:1 1 45%; min-height:0; display:flex; flex-direction:column; border-top:1px solid var(--line); }
+  #src { flex:1; resize:none; border:0; border-radius:0; background:#14161a; font:12px/1.5 Consolas,monospace; tab-size:4; white-space:pre; padding:8px; }
+  #log { max-height:110px; overflow:auto; margin:0; padding:6px 10px; font:12px/1.45 Consolas,monospace; white-space:pre-wrap; background:var(--panel); color:var(--good); }
+  #log.bad { color:var(--bad); }
+  .tab[aria-pressed=true], nav [aria-pressed=true] { border-color:var(--accent); color:var(--accent); }
+  .uni { border-top:1px solid var(--line); padding:6px 0; } .uni b { font-weight:600; overflow-wrap:anywhere; } .uni small { color:var(--dim); }
+  .comp { display:grid; grid-template-columns:minmax(0,1fr) 74px; gap:6px; } .comp input[type=range] { padding:0; }
+  h2 { font-size:13px; margin:4px 0; }
+  dialog { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; width:min(900px,92vw); height:80vh; }
+  dialog[open] { display:flex; flex-direction:column; gap:8px; } dialog::backdrop { background:#000a; }
+  #results, #report { flex:1; overflow:auto; } #results button { display:block; width:100%; text-align:left; border:0; background:none; overflow-wrap:anywhere; }
+  #report pre { white-space:pre-wrap; margin:2px 0 10px; color:var(--bad); font:12px/1.4 Consolas,monospace; }
+</style>
+</head>
+<body>
+<nav><button data-page="shaders" aria-pressed="true">Shaders</button><button data-page="archives" aria-pressed="false">Archives</button></nav>
+<aside id="left">
+  <label>Version<select id="version"></select></label>
+  <label>GPU / quality variant<select id="variant"></select></label>
+  <label>Find a shader<input id="filter" type="search"></label>
+  <div id="list"></div>
+  <button id="check">Compile every shader</button>
+</aside>
+<main id="middle">
+  <div class="bar">
+    <label class="row">Shape <select id="shape"><option>sphere</option><option>cube</option><option>plane</option></select></label>
+    <label class="row"><input type="checkbox" id="spin" checked>Spin</label>
+    <label class="row"><input type="checkbox" id="run" checked>Run time</label>
+    <label class="row"><input type="checkbox" id="blend">Alpha blend</label>
+    <label class="row">Background <input type="color" id="back" value="#30353d"></label>
+    <button id="home">Reset view</button>
+  </div>
+  <div id="view"><canvas id="gl"></canvas><div id="note"></div></div>
+  <div id="edit">
+    <div class="bar">
+      <button class="tab" data-stage="frag">Fragment</button><button class="tab" data-stage="vert">Vertex</button>
+      <label class="row" style="flex:1 1 0;min-width:0">Defines <select id="defines" style="flex:1 1 0;width:0"></select></label>
+      <button id="revert">Undo edits</button>
+    </div>
+    <textarea id="src" spellcheck="false" aria-label="Shader source"></textarea>
+    <pre id="log" role="status"></pre>
+  </div>
+</main>
+<aside id="right">
+  <div><h2>Inputs</h2><small style="color:var(--dim)">The game sets these while it runs, so the starting values here are guesses.</small></div>
+  <div id="uniforms"></div>
+</aside>
+<main id="archives" hidden>
+  <form class="bar" id="openForm">
+    <label class="row" style="flex:2">Archive <input id="arcPath" list="arcList" style="flex:1" placeholder="Path to an .apk, .obb, .zip, .pak or .g4"></label><datalist id="arcList"></datalist>
+    <button type="button" data-pick="open" data-for="arcPath">Browse…</button><button>Open</button>
+    <label class="row" style="flex:1">Find <input id="arcFind" type="search" style="flex:1" placeholder="Name or *.wildcard, then Enter"></label>
+  </form>
+  <div class="bar">
+    <label class="row" style="flex:1">Extract to <input id="outPath" style="flex:1" placeholder="Folder"></label>
+    <button data-pick="folder" data-for="outPath">Browse…</button>
+    <label class="row"><input type="checkbox" id="nested">Unpack nested archives</label>
+    <button class="job" id="exTicked">Extract ticked</button><button class="job" id="exAll">Extract all</button>
+  </div>
+  <div class="bar">
+    <button class="job" id="newArc">Create archive…</button>
+    <label class="row">Shaders: save as version <input id="shVersion" size="10" placeholder="1.8.2f"></label>
+    <button class="job" id="exShaders">Extract to shader viewer</button>
+  </div>
+  <div id="panes"><div id="tree"></div><pre id="preview" tabindex="0" aria-label="Preview"></pre></div>
+  <div id="arcStatus" role="status">Open an archive to start.</div>
+</main>
+<dialog id="createBox" style="height:auto">
+  <b>Create archive</b>
+  <label>Folders to pack, one per line. Files in lower folders replace the same files above them, so for a GPU shader pak put base first, then the GPU folder.<textarea id="dirs" rows="5" spellcheck="false"></textarea></label>
+  <div><button data-pick="folder" data-for="dirs">Add folder…</button></div>
+  <label>Format<select id="format"><option value="">Zip (1.8.2f .obb, .zip and all .pak)</option><option value="vox">Voxarch2 (2.8.x .obb and .g4)</option></select></label>
+  <label>Save as<input id="newPath"></label>
+  <div class="bar"><button data-pick="save" data-for="newPath">Browse…</button><span style="flex:1"></span><button data-close>Cancel</button><button class="job" id="create">Create</button></div>
+</dialog>
+<dialog id="pick">
+  <div class="bar"><b id="pickFor"></b><select id="obb"></select><input id="texFilter" type="search" placeholder="Texture name" style="flex:1"><button data-close>Close</button></div>
+  <div id="results"></div>
+</dialog>
+<dialog id="checkBox">
+  <div class="bar"><b id="summary" style="flex:1"></b><button data-close>Close</button></div>
+  <div id="report"></div>
+</dialog>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const gl = $("gl").getContext("webgl", { antialias: true, alpha: false, preserveDrawingBuffer: true });
+if (!gl) document.body.textContent = "This browser has no WebGL.";
+gl.getExtension("OES_standard_derivatives");
+
+let index, cur = { version: "", variant: "", frag: "", vert: "", fragDef: "", vertDef: "" };
+const files = new Map(), edits = new Map(), values = new Map(), samplers = new Map(), failed = new Set();
+
+// ---------- shader sources ----------
+const get = async (path, params) => {
+  const r = await fetch(path + (params ? "?" + new URLSearchParams(params) : ""));
+  if (!r.ok) throw new Error(await r.text());
+  return r;
+};
+const variantOf = (version, variant, name) => (index.shaders[version][variant] || []).includes(name) ? variant : "base";
+const has = (version, variant, name) => (index.shaders[version][variantOf(version, variant, name)] || []).includes(name);
+const keyOf = (version, variant, name) => [version, variantOf(version, variant, name), name].join("/");
+async function load(version, variant, name) {
+  const key = keyOf(version, variant, name);
+  if (!files.has(key)) {
+    const buf = await (await get("/shader", { version, variant: variantOf(version, variant, name), name })).arrayBuffer();
+    files.set(key, new TextDecoder("latin1").decode(buf).replace(/\r\n?/g, "\n"));
+  }
+  return files.get(key);
+}
+// file.map lines: ;flag;flag;Name.glsl.frag;;#define A^#define B
+async function loadMap(version, variant) {
+  const sets = {};
+  for (const line of (await load(version, variant, "GLSL/file.map")).split("\n")) {
+    const p = line.split(";");
+    if (p.length < 6) continue;
+    const m = /^(.*)\.(frag|vert)$/.exec(p[3]);
+    if (!m || !has(version, variant, m[1])) continue;
+    const list = (sets[m[2]] ??= {})[m[1]] ??= [];
+    const defs = p.slice(5).join(";");
+    if (!list.includes(defs)) list.push(defs);
+  }
+  for (const v of ["base", variant]) for (const n of index.shaders[version][v] || []) {
+    if (!n.endsWith(".glsl") || sets.frag?.[n] || sets.vert?.[n]) continue;
+    (sets[/VS|VP/.test(n) ? "vert" : "frag"] ??= {})[n] = [""];
+  }
+  return sets;
+}
+
+// Changes needed for WebGL 1, which is stricter than the phones' drivers:
+//  - precision is forced to highp, because WebGL refuses uniforms whose precision differs between stages
+//  - shadow samplers become a depth compare on a normal texture
+//  - picking a colour channel with a variable index becomes a dot product
+//  - AlphaEffects: the game's fragment shader reads vCoord but its vertex shader writes vCoord0, so vCoord is renamed
+//  - #extension lines for extensions WebGL doesn't have are commented out
+const MISNAMED = /\bvarying\s[^;]*\bvCoord\b/;
+function translate(source, defs) {
+  let s = source.replace(/[^\x00-\x7f]/g, "?").replace(/\b(lowp|mediump)\b/g, "highp")
+    .replace(/^([ \t]*#[ \t]*extension[ \t]+(?!GL_OES_standard_derivatives).*)$/gm, "//$1");
+  if (MISNAMED.test(s)) s = s.replace(/\bvCoord\b/g, "vCoord0");
+  let head = defs.split("^").join("\n") + "\nprecision highp float;\nprecision highp int;\n";
+  if (/shadow2D|sampler2DShadow/.test(s)) {
+    head += "float g4Shadow(sampler2D m, vec3 c) { return step(c.z, texture2D(m, c.xy).r); }\n";
+    s = s.replace(/\bsampler2DShadow\b/g, "sampler2D").replace(/\bshadow2DEXT\b/g, "g4Shadow")
+      .replace(/\bshadow2D\s*\(([^()]*)\)/g, "vec4(g4Shadow($1))");
+  }
+  const indexed = s.replace(/(\btexture\w+\s*\([^()]*\)|\bpixel)\[([A-Za-z_][\w.]*)\]/g, "g4At($1, int($2))");
+  if (indexed !== s) {
+    head += "float g4At(vec4 v, int i) { return dot(v, vec4(equal(ivec4(i), ivec4(0, 1, 2, 3)))); }\n";
+    s = indexed;
+  }
+  return head + "#line 1\n" + s;
+}
+const shaderCache = new Map(), linkCache = new Map();
+function compile(stage, source, defs, cache = true) {
+  const text = translate(source, defs), key = stage + text;
+  if (cache && shaderCache.has(key)) return shaderCache.get(key);
+  const sh = gl.createShader(stage === "vert" ? gl.VERTEX_SHADER : gl.FRAGMENT_SHADER);
+  gl.shaderSource(sh, text);
+  gl.compileShader(sh);
+  const ok = gl.getShaderParameter(sh, gl.COMPILE_STATUS);
+  const r = { sh, ok, log: ok ? "" : (gl.getShaderInfoLog(sh) || "unknown error").replace(/\0/g, "").trim(), id: compile.n = (compile.n || 0) + 1 };
+  if (cache) shaderCache.set(key, r);
+  return r;
+}
+function link(v, f) {
+  const p = gl.createProgram();
+  gl.attachShader(p, v.sh); gl.attachShader(p, f.sh); gl.linkProgram(p);
+  const ok = gl.getProgramParameter(p, gl.LINK_STATUS);
+  const log = ok ? "" : (gl.getProgramInfoLog(p) || "unknown error").replace(/\0/g, "").trim();
+  if (!ok) gl.deleteProgram(p);
+  return { p, ok, log };
+}
+
+// Which vertex shader belongs to a fragment shader isn't stored, so go by name, then by what links.
+function vertexCandidates(frag, sets) {
+  const swap = frag.replace(/FinalPass_\w+/, "VS").replace("FS", "VS").replace("FP.", "VP.");
+  const names = Object.keys(sets.vert);
+  const score = n => {
+    if (n === frag || n === swap) return 1000;
+    let i = 0;
+    while (i < n.length && n[i] === frag[i]) i++;
+    return i + (n.startsWith("UnlitOneTexture") ? 0.5 : 0);
+  };
+  return names.sort((a, b) => score(b) - score(a));
+}
+const defCount = d => (d.match(/(^|\^)\s*#define/g) || []).length;
+const shared = (a, b) => { const s = new Set(a.split("^")); return b.split("^").filter(x => x && s.has(x)).length * 10 - defCount(b); };
+async function findVertex(version, variant, frag, fragDef, sets, limit = 6) {
+  const f = compile("frag", await load(version, variant, frag), fragDef);
+  if (!f.ok) return { error: f.log };
+  let first = "";
+  for (const name of vertexCandidates(frag, sets).slice(0, limit)) {
+    const src = await load(version, variant, name);
+    for (const def of [...sets.vert[name]].sort((a, b) => shared(fragDef, b) - shared(fragDef, a))) {
+      const v = compile("vert", src, def);
+      if (!v.ok) { first ||= name + ": " + v.log; continue; }
+      const key = v.id + ":" + f.id;
+      if (!linkCache.has(key)) { const r = link(v, f); if (r.ok) gl.deleteProgram(r.p); linkCache.set(key, r); }
+      const r = linkCache.get(key);
+      if (r.ok) return { name, def };
+      first ||= name + ": " + r.log;
+    }
+  }
+  return { error: "no vertex shader links with it. " + first };
+}
+
+// ---------- matrices (column major) ----------
+const I4 = () => [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1];
+const mul = (a, b) => { const o = []; for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o.push(a[r]*b[c*4] + a[4+r]*b[c*4+1] + a[8+r]*b[c*4+2] + a[12+r]*b[c*4+3]); return o; };
+const transpose = m => m.map((_, i) => m[(i % 4) * 4 + (i >> 2)]);
+function invert(m) {
+  const a = [0,1,2,3].map(r => [0,1,2,3].map(c => m[c*4+r]).concat([0,1,2,3].map(c => +(c === r))));
+  for (let i = 0; i < 4; i++) {
+    let p = i;
+    for (let r = i + 1; r < 4; r++) if (Math.abs(a[r][i]) > Math.abs(a[p][i])) p = r;
+    [a[i], a[p]] = [a[p], a[i]];
+    const d = a[i][i];
+    if (!d) return I4();
+    a[i] = a[i].map(x => x / d);
+    for (let r = 0; r < 4; r++) if (r !== i) { const k = a[r][i]; a[r] = a[r].map((x, j) => x - k * a[i][j]); }
+  }
+  return m.map((_, i) => a[i % 4][4 + (i >> 2)]);
+}
+const rotY = t => [Math.cos(t),0,-Math.sin(t),0, 0,1,0,0, Math.sin(t),0,Math.cos(t),0, 0,0,0,1];
+const rotX = t => [1,0,0,0, 0,Math.cos(t),Math.sin(t),0, 0,-Math.sin(t),Math.cos(t),0, 0,0,0,1];
+const move = (x, y, z) => [1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1];
+const cam = { x: 0.35, y: 0.5, d: 3.4, angle: 0 };
+// World, view, projection names with an optional T (transpose), I (inverse) or IT ending
+function matrixKind(name) {
+  const n = name.toLowerCase().replace("matrix", "").replace(/^(mat|camera)+/, "");
+  const m = /^(world)?(view)?(projection)?(it|i|t)?$/.exec(n);
+  return m && (m[1] || m[2] || m[3]) ? m : null;
+}
+function matrixFor(name, aspect) {
+  const m = matrixKind(name);
+  if (!m) return I4();
+  const f = 1 / Math.tan(0.4), near = 0.1, far = 100;
+  let r = I4();
+  if (m[3]) r = [f/aspect,0,0,0, 0,f,0,0, 0,0,(far+near)/(near-far),-1, 0,0,2*far*near/(near-far),0];
+  if (m[2]) r = mul(r, viewMatrix());
+  if (m[1]) r = mul(r, rotY(cam.angle));
+  if (m[4]?.startsWith("i")) r = invert(r);
+  if (m[4]?.endsWith("t")) r = transpose(r);
+  return r;
+}
+const viewMatrix = () => mul(move(0, 0, -cam.d), mul(rotX(cam.x), rotY(cam.y)));
+
+// ---------- test shapes ----------
+function buildShape(kind) {
+  const P = [], N = [], T = [], UV = [], E = [];
+  const patch = (n, fn) => {
+    const at = P.length / 3;
+    for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const v = fn(i / n, j / n); P.push(...v.p); N.push(...v.n); T.push(...v.t); UV.push(i / n, j / n); }
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const a = at + j * (n + 1) + i, b = a + n + 1; E.push(a, a + 1, b, b, a + 1, b + 1); }
+  };
+  if (kind === "sphere") patch(48, (u, v) => {
+    const a = u * 2 * Math.PI, b = v * Math.PI, n = [-Math.cos(a) * Math.sin(b), -Math.cos(b), Math.sin(a) * Math.sin(b)];
+    return { p: n, n, t: [Math.sin(a), 0, Math.cos(a)] };
+  });
+  else if (kind === "plane" || kind === "screen") patch(24, (u, v) => ({ p: [u * 2 - 1, v * 2 - 1, 0].map(x => kind === "screen" ? x * 50 : x), n: [0, 0, 1], t: [1, 0, 0] }));
+  else for (const m of [I4(), rotY(Math.PI / 2), rotY(Math.PI), rotY(-Math.PI / 2), rotX(Math.PI / 2), rotX(-Math.PI / 2)])
+    patch(8, (u, v) => { const k = 0.75, x = (u*2-1)*k, y = (v*2-1)*k; const at = (a, b, c) => [0,1,2].map(r => m[r]*a + m[4+r]*b + m[8+r]*c); return { p: at(x, y, k), n: at(0,0,1), t: at(1,0,0) }; });
+  const B = [];
+  for (let i = 0; i < N.length; i += 3) B.push(N[i+1]*T[i+2]-N[i+2]*T[i+1], N[i+2]*T[i]-N[i]*T[i+2], N[i]*T[i+1]-N[i+1]*T[i]);
+  const buf = (d, type = gl.ARRAY_BUFFER, A = Float32Array) => { const b = gl.createBuffer(); gl.bindBuffer(type, b); gl.bufferData(type, new A(d), gl.STATIC_DRAW); return b; };
+  return { P: buf(P), N: buf(N), T: buf(T), B: buf(B), UV: buf(UV), E: buf(E, gl.ELEMENT_ARRAY_BUFFER, Uint16Array), count: E.length };
+}
+const shapes = {};
+function bindAttributes(prog, shape) {
+  for (const a of prog.attribs) {
+    const n = a.name.toLowerCase();
+    const src = /^(vertex|position)$/.test(n) ? ["P", 3] : /binormal/.test(n) ? ["B", 3] : /normal/.test(n) ? ["N", 3] : /tangent/.test(n) ? ["T", 3]
+      : /texcoord/.test(n) ? (a.type === gl.FLOAT_VEC3 ? ["N", 3] : ["UV", 2]) : null;
+    if (src) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, shape[src[0]]);
+      gl.enableVertexAttribArray(a.loc);
+      gl.vertexAttribPointer(a.loc, src[1], gl.FLOAT, false, 0, 0);
+    } else {
+      gl.disableVertexAttribArray(a.loc);
+      gl.vertexAttrib4fv(a.loc, /weights/.test(n) ? [1,0,0,0] : /indices|custom/.test(n) ? [0,0,0,0] : [1,1,1,1]);
+    }
+  }
+}
+
+// ---------- textures ----------
+const isPot = n => (n & (n - 1)) === 0;
+function makeTexture(w, h, rgba) {
+  const t = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
+  const pot = isPot(w) && isPot(h);
+  if (pot) gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, pot ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+  for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, pot ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+  return t;
+}
+const paint = (n, fn) => { const d = new Uint8Array(n * n * 4); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) d.set(fn(x / n, y / n), (y * n + x) * 4); return d; };
+const flat = (r, g, b) => makeTexture(4, 4, paint(4, () => [r, g, b, 255]));
+const builtin = {
+  checker: makeTexture(256, 256, paint(256, (x, y) => (Math.floor(x * 8) + Math.floor(y * 8)) % 2 ? [205, 205, 210, 255] : [120, 130, 150, 255])),
+  white: flat(255, 255, 255), grey: flat(128, 128, 128), black: flat(0, 0, 0), "flat normal": flat(128, 128, 255),
+  noise: makeTexture(128, 128, paint(128, (x, y) => {  // smooth and tileable
+    const w = (a, b, c) => Math.sin(2 * Math.PI * (a * x + b * y) + c), k = o => 128 + 30 * (w(1, 2, o) + w(3, -1, o * 2) + w(-2, 5, o * 3) + w(7, 4, o * 5));
+    return [k(1), k(2), k(3), 255];
+  })),
+  gradient: makeTexture(128, 128, paint(128, (x, y) => [x * 255, y * 255, 160, 255])),
+};
+const sky = gl.createTexture();
+gl.bindTexture(gl.TEXTURE_CUBE_MAP, sky);
+for (let f = 0; f < 6; f++) gl.texImage2D(gl.TEXTURE_CUBE_MAP_POSITIVE_X + f, 0, gl.RGBA, 32, 32, 0, gl.RGBA, gl.UNSIGNED_BYTE, paint(32, (x, y) => {
+  const up = f === 2 ? 1 : f === 3 ? -1 : 1 - 2 * y;
+  return up > 0 ? [170 - 90 * up, 200 - 70 * up, 235, 255] : [95 + 40 * up, 88 + 40 * up, 80 + 40 * up, 255];
+}));
+gl.texParameteri(gl.TEXTURE_CUBE_MAP, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_CUBE_MAP, k, gl.CLAMP_TO_EDGE);
+
+const ETC = [[2,8],[5,17],[9,29],[13,42],[18,60],[24,80],[33,106],[47,183]];
+function decodeEtc1(d, w, h) {
+  const out = new Uint8Array(w * h * 4), bw = (w + 3) >> 2, bh = (h + 3) >> 2;
+  if (d.length < bw * bh * 8) throw new Error("texture data is too short");
+  const five = v => v << 3 | v >> 2, clamp = v => v < 0 ? 0 : v > 255 ? 255 : v;
+  for (let by = 0, o = 0; by < bh; by++) for (let bx = 0; bx < bw; bx++, o += 8) {
+    const c = [[], []], ctl = d[o + 3];
+    for (let k = 0; k < 3; k++) {
+      const v = d[o + k];
+      if (ctl & 2) { const a = v >> 3, b = (v & 7) << 29 >> 29; c[0].push(five(a)); c[1].push(five((a + b) & 31)); }
+      else { c[0].push((v >> 4) * 17); c[1].push((v & 15) * 17); }
+    }
+    const table = [ETC[ctl >> 5], ETC[ctl >> 2 & 7]], hi = d[o + 4] << 8 | d[o + 5], lo = d[o + 6] << 8 | d[o + 7];
+    for (let x = 0; x < 4; x++) for (let y = 0; y < 4; y++) {
+      const px = bx * 4 + x, py = by * 4 + y;
+      if (px >= w || py >= h) continue;
+      const i = x * 4 + y, s = (ctl & 1 ? y : x) >> 1, m = table[s][lo >> i & 1] * (hi >> i & 1 ? -1 : 1), q = (py * w + px) * 4;
+      for (let k = 0; k < 3; k++) out[q + k] = clamp(c[s][k] + m);
+      out[q + 3] = 255;
+    }
+  }
+  return out;
+}
+function decodeKtx(buf) {
+  const v = new DataView(buf);
+  if (buf.byteLength < 68 || v.getUint32(0) !== 0xAB4B5458) throw new Error("not a KTX texture");
+  const u = i => v.getUint32(12 + i * 4, true);
+  if (u(0) !== 0x04030201) throw new Error("big-endian KTX is not supported");
+  const type = u(1), internal = u(4), w = u(6), h = u(7), at = 64 + u(12), size = v.getUint32(at, true);
+  if (!w || !h || w > 8192 || h > 8192) throw new Error("bad texture size");
+  const d = new Uint8Array(buf, at + 4, size);
+  if (internal === 0x8D64) return { w, h, rgba: decodeEtc1(d, w, h) };
+  const n = { 0x1906: 1, 0x1909: 1, 0x190A: 2, 0x1907: 3, 0x1908: 4 }[u(3)];
+  if (!n || type !== 0x1401) throw new Error("unsupported texture format 0x" + internal.toString(16));
+  const rgba = new Uint8Array(w * h * 4), pitch = (w * n + 3) & ~3;  // KTX rows are padded to 4 bytes
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const p = d.subarray(y * pitch + x * n), g = [p[0], p[0], p[0]];
+    rgba.set(n === 1 ? [...g, 255] : n === 2 ? [...g, p[1]] : n === 3 ? [p[0], p[1], p[2], 255] : p.subarray(0, 4), (y * w + x) * 4);
+  }
+  return { w, h, rgba };
+}
+const gameTextures = new Map();
+async function gameTexture(obb, name) {
+  const key = obb + "|" + name;
+  if (!gameTextures.has(key)) {
+    const part = async p => (await get("/texture", { obb, name, part: p })).arrayBuffer();
+    const rgb = decodeKtx(await part("rgb")), a = await part("alpha");
+    let alpha = builtin.white;
+    if (a.byteLength) {
+      const m = decodeKtx(a);
+      alpha = makeTexture(m.w, m.h, m.rgba);
+      if (m.w === rgb.w && m.h === rgb.h) for (let i = 0; i < m.rgba.length; i += 4) rgb.rgba[i + 3] = m.rgba[i];
+    }
+    gameTextures.set(key, { rgb: makeTexture(rgb.w, rgb.h, rgb.rgba), alpha });
+  }
+  return key;
+}
+const isAlphaSampler = n => /_alpha$/i.test(n);
+function defaultSampler(n) {
+  n = n.toLowerCase();
+  if (/^maskssampler$/.test(n)) return "noise";
+  if (/^colorvarmask/.test(n)) return "black";
+  if (/^detailmap/.test(n)) return "grey";
+  if (isAlphaSampler(n) || /shadow|depth|mask|lightmap/.test(n)) return "white";
+  if (/normal/.test(n)) return "flat normal";
+  if (/noise|flakes/.test(n)) return "noise";
+  if (/specular|intensity|beckmann/.test(n)) return "grey";
+  return "checker";
+}
+
+// ---------- uniforms ----------
+function defaultValue(name, size) {
+  const n = name.toLowerCase(), fill = v => Array(size).fill(v), pick = v => v.slice(0, size);
+  if (/fogstartend|fadestartend|fadeparams/.test(n)) return pick([50, 500]);
+  if (/fogcolor/.test(n)) return pick([0.6, 0.7, 0.8, 1]);
+  if (/scaleoffset/.test(n)) return pick([1, 1, 0, 0]);
+  if (/choke/.test(n)) return pick([0, 1, 0, 0]);
+  if (/windparams2/.test(n)) return fill(0);
+  if (/windparams/.test(n)) return pick([1, 0.03, 0.03, 0.3]);
+  if (/minref/.test(n)) return fill(0.05);
+  if (/maxref/.test(n)) return pick([0.5, 0.5, 0.5, 0.25]);
+  if (/light1dir|secondarylightdir/.test(n)) return pick([-0.6, 0.2, -0.77, 0]);
+  if (/dir$|direction/.test(n)) return pick([0.48, 0.6, 0.64, 0]);
+  if (/light\d*pos/.test(n)) return pick([3, 4, 4, 1]);
+  if (/attenuation/.test(n)) return size > 1 ? pick([1, 0, 0]) : [1];
+  if (/^irdc[ab]./.test(n)) return n[4] === "a" ? pick([0.1, 0.25, 0.1, 0.5]) : fill(0);
+  if (/^irdcc/.test(n)) return fill(0);
+  if (/shadowcolor/.test(n)) return fill(0.35);
+  if (/ambient/.test(n)) return size === 4 ? [0.35, 0.35, 0.4, 1] : fill(0.35);
+  if (/light1.*color/.test(n)) return pick([0.25, 0.28, 0.35, 1]);
+  if (/additive|destroyed|toneoffset|sunfactor|lmpercentage1|colorshift/.test(n)) return fill(0);
+  if (/colorvar1/.test(n)) return pick([0.8, 0.15, 0.12]);
+  if (/colorvar2/.test(n)) return pick([0.15, 0.4, 0.8]);
+  if (/colorvar3/.test(n)) return pick([0.9, 0.8, 0.3]);
+  if (/colorvar4/.test(n)) return pick([0.3, 0.7, 0.35]);
+  if (/alpharef|threshold|bias|offset|panspeed|speed$|slope|magnitude/.test(n)) return fill(0);
+  if (/glare/.test(n)) return fill(0);
+  if (/reflection/.test(n)) return fill(0.4);
+  if (/power|glossiness/.test(n)) return fill(8);
+  if (/specular|specfactor/.test(n)) return fill(0.5);
+  return fill(1);
+}
+const AUTO = { time: /^(time|.*globaltime)$/i, eye: /eyepos|camerapos/i, viewport: /viewport(dimension|size)/i };
+const autoKind = n => /inv$/i.test(n) ? null : Object.keys(AUTO).find(k => AUTO[k].test(n));
+let clock = 0;
+function autoValue(kind, name, size) {
+  if (kind === "time") return Array(size).fill(clock);
+  if (kind === "viewport") return [gl.canvas.width, gl.canvas.height, 0, 0].slice(0, size);
+  let m = invert(viewMatrix());
+  if (/os$/i.test(name)) m = mul(invert(rotY(cam.angle)), m);
+  return [m[12], m[13], m[14], 1].slice(0, size);
+}
+const SIZES = { [gl.FLOAT]: 1, [gl.FLOAT_VEC2]: 2, [gl.FLOAT_VEC3]: 3, [gl.FLOAT_VEC4]: 4, [gl.INT]: 1, [gl.BOOL]: 1, [gl.INT_VEC2]: 2 };
+const isInt = u => u.type === gl.INT || u.type === gl.BOOL || u.type === gl.INT_VEC2;
+const isSampler = u => u.type === gl.SAMPLER_2D || u.type === gl.SAMPLER_CUBE;
+
+let prog = null;
+function useProgram(p, vertexSource) {
+  if (prog) gl.deleteProgram(prog.p);
+  const read = (what, info, loc) => [...Array(gl.getProgramParameter(p, what)).keys()].map(i => { const a = gl[info](p, i); return { name: a.name.replace(/\[0\]$/, ""), type: a.type, size: a.size, loc: gl[loc](p, a.name) }; });
+  prog = { p, attribs: read(gl.ACTIVE_ATTRIBUTES, "getActiveAttrib", "getAttribLocation").filter(a => a.loc >= 0),
+    uniforms: read(gl.ACTIVE_UNIFORMS, "getActiveUniform", "getUniformLocation").filter(u => u.loc) };
+  prog.screen = /vec4\(0\.02, 0\.02/.test(vertexSource);  // full-screen passes scale a 100-unit quad down to the screen
+  prog.flat = prog.screen || !prog.uniforms.some(u => /projection/i.test(matrixKind(u.name)?.[3] || ""));
+  $("note").textContent = prog.flat ? "Screen-space shader: drawn on a flat quad." : "Drag to turn, scroll to zoom.";
+  showUniforms();
+}
+function showUniforms() {
+  const box = $("uniforms");
+  box.replaceChildren();
+  for (const u of prog.uniforms) {
+    if (isSampler(u)) { box.append(samplerRow(u)); continue; }
+    const size = SIZES[u.type];
+    if (!size || u.size > 1) continue;  // matrices and arrays are filled in by draw()
+    const auto = autoKind(u.name), row = el("div", { className: "uni" }, el("b", { textContent: u.name }), " ");
+    if (auto) row.append(el("small", { textContent: "automatic (" + auto + ")" }));
+    else {
+      if (!values.has(u.name) || values.get(u.name).length !== size) values.set(u.name, defaultValue(u.name, size));
+      const v = values.get(u.name), rows = [];
+      const sync = () => rows.forEach(([a, b], i) => { a.value = v[i]; b.value = +v[i].toFixed(4); });
+      if (size >= 3 && /colou?r|tint|gain/i.test(u.name)) {
+        const hex = "#" + v.slice(0, 3).map(x => Math.round(Math.min(1, Math.max(0, x)) * 255).toString(16).padStart(2, "0")).join("");
+        row.append(el("input", { type: "color", value: hex, ariaLabel: u.name + " colour", oninput: e => { for (let i = 0; i < 3; i++) v[i] = parseInt(e.target.value.substr(1 + i * 2, 2), 16) / 255; sync(); } }));
+      }
+      for (let i = 0; i < size; i++) {
+        const top = Math.max(2, Math.abs(v[i]) * 2), label = u.name + (size > 1 ? "." + "xyzw"[i] : "");
+        const a = el("input", { type: "range", min: -top, max: top, step: top / 200, ariaLabel: label });
+        const b = el("input", { type: "number", step: "any", ariaLabel: label + " value" });
+        a.value = v[i]; b.value = +v[i].toFixed(4);
+        a.oninput = () => { v[i] = +a.value; b.value = +v[i].toFixed(4); };
+        b.oninput = () => { v[i] = +b.value || 0; a.value = v[i]; };
+        rows.push([a, b]);
+        row.append(el("div", { className: "comp" }, a, b));
+      }
+    }
+    box.append(row);
+  }
+}
+function samplerRow(u) {
+  const row = el("div", { className: "uni" }, el("b", { textContent: u.name }), " ");
+  if (u.type === gl.SAMPLER_CUBE) { row.append(el("small", { textContent: "test sky" })); return row; }
+  if (!samplers.has(u.name)) samplers.set(u.name, defaultSampler(u.name));
+  const now = samplers.get(u.name), sel = el("select", { ariaLabel: u.name + " texture" });
+  for (const k of [...Object.keys(builtin), ...gameTextures.keys()]) sel.append(el("option", { value: k, textContent: k.includes("|") ? k.split("/").pop() : k, selected: k === now }));
+  sel.onchange = () => samplers.set(u.name, sel.value);
+  row.append(el("div", { style: "display:flex;gap:6px;margin-top:3px" }, sel, el("button", { textContent: "Game texture…", onclick: () => pickTexture(u.name) })));
+  sel.style.flex = "1";
+  return row;
+}
+
+// ---------- drawing ----------
+let last = 0;
+function draw(now) {
+  requestAnimationFrame(draw);
+  const dt = Math.min(0.1, (now - last) / 1000);
+  last = now;
+  if ($("run").checked) clock += dt;
+  if ($("spin").checked) cam.angle += dt * 0.5;
+  const c = gl.canvas, k = window.devicePixelRatio || 1, w = Math.max(1, Math.round(c.clientWidth * k)), h = Math.max(1, Math.round(c.clientHeight * k));
+  if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  gl.viewport(0, 0, w, h);
+  gl.clearColor(...[1, 3, 5].map(i => parseInt($("back").value.substr(i, 2), 16) / 255), 1);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  if (!prog) return;
+  gl.useProgram(prog.p);
+  gl.enable(gl.DEPTH_TEST);
+  $("blend").checked ? gl.enable(gl.BLEND) : gl.disable(gl.BLEND);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  let unit = 0;
+  for (const u of prog.uniforms) {
+    if (isSampler(u)) {
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      if (u.type === gl.SAMPLER_CUBE) gl.bindTexture(gl.TEXTURE_CUBE_MAP, sky);
+      else { const n = samplers.get(u.name), g = gameTextures.get(n); gl.bindTexture(gl.TEXTURE_2D, g ? (isAlphaSampler(u.name) ? g.alpha : g.rgb) : builtin[n]); }
+      gl.uniform1i(u.loc, unit++);
+    } else if (u.type === gl.FLOAT_MAT4) {
+      const one = matrixFor(u.name, w / h);
+      gl.uniformMatrix4fv(u.loc, false, new Float32Array([].concat(...Array(u.size).fill(one))));
+    } else if (u.type === gl.FLOAT_MAT3) gl.uniformMatrix3fv(u.loc, false, [1,0,0, 0,1,0, 0,0,1]);
+    else if (SIZES[u.type]) {
+      const size = SIZES[u.type], auto = autoKind(u.name);
+      const v = u.size > 1 ? Array(size * u.size).fill(1) : auto ? autoValue(auto, u.name, size) : values.get(u.name);
+      if (isInt(u)) gl["uniform" + size + "iv"](u.loc, v.map(Math.round));
+      else gl["uniform" + size + "fv"](u.loc, v);
+    }
+  }
+  const kind = prog.screen ? "screen" : prog.flat ? "plane" : $("shape").value, shape = shapes[kind] ??= buildShape(kind);
+  bindAttributes(prog, shape);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, shape.E);
+  gl.drawElements(gl.TRIANGLES, shape.count, gl.UNSIGNED_SHORT, 0);
+  for (const a of prog.attribs) gl.disableVertexAttribArray(a.loc);
+}
+
+// ---------- page ----------
+let sets, stage = "frag";
+const editKey = s => keyOf(cur.version, cur.variant, cur[s]);
+const sourceOf = async s => edits.get(editKey(s)) ?? await load(cur.version, cur.variant, cur[s]);
+const say = (text, bad) => { $("log").textContent = text; $("log").className = bad ? "bad" : ""; };
+let buildId = 0;
+async function build() {
+  const id = ++buildId;
+  if (!cur.vert) return;
+  const [vs, fs] = [await sourceOf("vert"), await sourceOf("frag")];
+  if (id !== buildId) return;
+  const v = compile("vert", vs, cur.vertDef, false), f = compile("frag", fs, cur.fragDef, false);
+  const r = v.ok && f.ok ? link(v, f) : null;
+  gl.deleteShader(v.sh); gl.deleteShader(f.sh);
+  if (r?.ok) { useProgram(r.p, vs); say("Compiled: " + cur.frag + " + " + cur.vert + (MISNAMED.test(fs) ? "\nThe game's files disagree on a name (vCoord and vCoord0). The viewer matches them up; the original pair doesn't link." : "")); return; }
+  const parts = [f.ok ? "" : cur.frag + "\n" + f.log, v.ok ? "" : cur.vert + "\n" + v.log, r ? "Link error\n" + r.log : ""].filter(Boolean);
+  say(parts.join("\n") + (prog ? "\nStill showing the last version that worked." : ""), true);
+}
+async function showSource() {
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-pressed", b.dataset.stage === stage));
+  const list = sets[stage][cur[stage]] || [""];
+  $("defines").replaceChildren(...list.map(d => el("option", { value: d, selected: d === cur[stage + "Def"], textContent: d.split("^").filter(x => x.trim().startsWith("#")).map(x => x.replace("#define", "").trim()).join(", ") || "(none)" })));
+  $("src").value = cur[stage] ? await sourceOf(stage) : "";
+}
+async function choose(frag, fragDef) {
+  const id = ++buildId;
+  if (prog) { gl.deleteProgram(prog.p); prog = null; }
+  $("uniforms").replaceChildren(); $("note").textContent = "";
+  Object.assign(cur, { frag, fragDef: fragDef ?? sets.frag[frag][0], vert: "", vertDef: "" });
+  document.querySelectorAll("#list button").forEach(b => b.setAttribute("aria-current", b.dataset.name === frag));
+  const v = await findVertex(cur.version, cur.variant, frag, cur.fragDef, sets, 60);
+  if (id !== buildId) return;
+  if (v.error) {
+    const fallback = vertexCandidates(frag, sets)[0];
+    Object.assign(cur, { vert: fallback, vertDef: sets.vert[fallback][0] });
+  } else Object.assign(cur, { vert: v.name, vertDef: v.def });
+  await showSource();
+  await build();
+}
+function showList() {
+  const q = $("filter").value.toLowerCase(), own = new Set(index.shaders[cur.version][cur.variant]);
+  $("list").replaceChildren(...Object.keys(sets.frag).filter(n => n.toLowerCase().includes(q)).sort().map(n => {
+    const b = el("button", { textContent: n.replace(".glsl", ""), title: n, onclick: () => choose(n) });
+    b.dataset.name = n;
+    b.setAttribute("aria-current", n === cur.frag);
+    if (cur.variant !== "base" && own.has(n)) { b.classList.add("own"); b.title += " (this variant has its own version)"; }
+    if (failed.has([cur.version, cur.variant, n].join("/"))) b.classList.add("bad");
+    return b;
+  }));
+}
+async function setVariant() {
+  cur.version = $("version").value; cur.variant = $("variant").value;
+  sets = await loadMap(cur.version, cur.variant);
+  const frag = sets.frag[cur.frag] ? cur.frag : "Buildings_FS.glsl" in sets.frag ? "Buildings_FS.glsl" : Object.keys(sets.frag)[0];
+  showList();
+  await choose(frag, sets.frag[frag].includes(cur.fragDef) ? cur.fragDef : undefined);
+}
+function setVersion() {
+  $("variant").replaceChildren(...Object.keys(index.shaders[$("version").value]).sort((a, b) => (b === "base") - (a === "base") || a.localeCompare(b)).map(v => el("option", { textContent: v })));
+  return setVariant();
+}
+
+// Compile every define set of every shader in every version and variant, and link each fragment shader.
+async function checkAll() {
+  const jobs = [], problems = [];
+  for (const version of Object.keys(index.shaders)) for (const variant of Object.keys(index.shaders[version])) {
+    const s = await loadMap(version, variant);
+    for (const st of ["frag", "vert"]) for (const [name, defs] of Object.entries(s[st])) for (const def of defs) jobs.push({ version, variant, st, name, def, s });
+  }
+  failed.clear();
+  let t = performance.now(), n = 0;
+  for (const j of jobs) {
+    const r = compile(j.st, await load(j.version, j.variant, j.name), j.def);
+    let error = r.ok ? "" : r.log, linking = false;
+    if (r.ok && j.st === "frag") { error = (await findVertex(j.version, j.variant, j.name, j.def, j.s, 60)).error || ""; linking = !!error; }
+    if (error) { problems.push({ ...j, s: undefined, error, linking }); failed.add([j.version, j.variant, j.name].join("/")); }
+    n++;
+    if (performance.now() - t > 100) { $("check").textContent = `Checking ${n} of ${jobs.length}…`; await new Promise(r => setTimeout(r)); t = performance.now(); }
+  }
+  return { total: jobs.length, problems };
+}
+function showReport({ total, problems }) {
+  $("summary").textContent = `${total - problems.length} of ${total} shader and define combinations work, ${problems.length} fail.`;
+  const groups = new Map();
+  for (const p of problems) { const k = p.name + "\n" + p.error; groups.has(k) ? groups.get(k).push(p) : groups.set(k, [p]); }
+  $("report").replaceChildren(...[...groups.values()].map(g => el("div", {},
+    el("b", { textContent: `${g[0].name} (${g[0].linking ? "link" : "compile"}, ${g.length} combinations)` }), " ",
+    el("small", { textContent: [...new Set(g.map(p => p.version + " " + p.variant))].join(", ") + " · " + ([...new Set(g.map(p => p.def.replace(/\^/g, " ")))].slice(0, 3).join(" | ") || "no defines") }),
+    el("pre", { textContent: g[0].error }))));
+  $("checkBox").showModal();
+}
+
+let pickTarget = "";
+function pickTexture(name) { pickTarget = name; $("pickFor").textContent = "Texture for " + name; showTextures(); $("pick").showModal(); $("texFilter").focus(); }
+function showTextures() {
+  const obb = $("obb").value, q = $("texFilter").value.toLowerCase();
+  const found = (index.textures[obb] || []).filter(n => n.toLowerCase().includes(q)), items = found.slice(0, 300).map(n => el("button", { textContent: n, onclick: async e => {
+    try { samplers.set(pickTarget, await gameTexture(obb, n)); $("pick").close(); if (prog) showUniforms(); }
+    catch (err) { e.target.textContent = n + ": " + err.message; }
+  } }));
+  if (found.length > 300) items.push(el("small", { textContent: `${found.length - 300} more. Type a name to narrow the list.` }));
+  if (!found.length) items.push(el("small", { textContent: obb ? "No textures match." : "No .obb files found in the repo's OBB folders." }));
+  $("results").replaceChildren(...items);
+}
+
+$("version").onchange = setVersion;
+$("variant").onchange = setVariant;
+$("filter").oninput = showList;
+$("defines").onchange = e => stage === "frag" ? choose(cur.frag, e.target.value) : (cur.vertDef = e.target.value, build());
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => { stage = b.dataset.stage; showSource(); });
+let timer;
+$("src").oninput = () => { edits.set(editKey(stage), $("src").value); clearTimeout(timer); timer = setTimeout(build, 350); };
+$("revert").onclick = async () => { edits.delete(editKey(stage)); await showSource(); build(); };
+$("obb").onchange = $("texFilter").oninput = showTextures;
+$("home").onclick = () => Object.assign(cam, { x: 0.35, y: 0.5, d: 3.4, angle: 0 });
+$("check").onclick = async e => { e.target.disabled = true; try { showReport(await checkAll()); showList(); } finally { e.target.disabled = false; e.target.textContent = "Compile every shader"; } };
+// ---------- archives (tools/archive.py) ----------
+const post = async (path, q = {}) => {
+  const r = await fetch(path, { method: "POST", body: JSON.stringify(q) });
+  if (!r.ok) throw new Error(await r.text());
+  return r.json();
+};
+const arcSay = (text, bad) => { $("arcStatus").textContent = text; $("arcStatus").className = bad ? "bad" : ""; };
+const attempt = fn => async (...a) => { try { await fn(...a); } catch (e) { arcSay(e.message, true); } };
+const sizeText = n => n < 1024 ? n + " B" : n < 1 << 20 ? (n / 1024).toFixed(1) + " KB" : n < 1 << 30 ? (n / (1 << 20)).toFixed(1) + " MB" : (n / (1 << 30)).toFixed(2) + " GB";
+let opened = null, previewId = 0;  // opened: { path, find }
+
+function addNode(box, label, item, size, expand) {
+  const kids = el("div", { className: "kids", hidden: true }), tick = el("input", { type: "checkbox", ariaLabel: "Tick " + label, onchange: countTicked });
+  const text = open => (expand ? (open ? "▾ " : "▸ ") : "") + label;
+  const name = el("button", { textContent: text(false), title: label });
+  name.onclick = attempt(async () => {
+    if (!expand) return showFile(name, item, size);
+    if (!kids.childElementCount) { name.disabled = true; try { await expand(kids); } finally { name.disabled = false; } }
+    kids.hidden = !kids.hidden;
+    name.textContent = text(!kids.hidden);
+    name.ariaExpanded = !kids.hidden;
+  });
+  if (expand) name.ariaExpanded = false;
+  const node = el("div", { className: "node" }, el("div", { className: "item" }, tick, name, el("small", { textContent: size == null ? "" : sizeText(size) })), kids);
+  node.item = item; node.tick = tick;
+  box.append(node);
+}
+function showFiles(box, arc, files) {
+  const root = { dirs: new Map(), files: [] };
+  for (const [name, size] of Object.entries(files)) {
+    const parts = name.split("/"), file = parts.pop();
+    let d = root;
+    for (const p of parts) { if (!d.dirs.has(p)) d.dirs.set(p, { dirs: new Map(), files: [] }); d = d.dirs.get(p); }
+    d.files.push([file, name, size]);
+  }
+  const order = (a, b) => a[0].localeCompare(b[0]);
+  const fill = (box, d, prefix) => {
+    for (const [n, sub] of [...d.dirs].sort(order)) addNode(box, n, ["folder", arc, prefix + n], null, kids => fill(kids, sub, prefix + n + "/"));
+    for (const [n, inner, size] of d.files.sort(order)) {
+      const nested = /\.(zip|pak|g4|obb)$/i.test(n), path = arc + "/" + inner;
+      addNode(box, n, [nested ? "archive" : "file", arc, inner], size, nested && (async kids => showFiles(kids, path, (await post("/list", { path })).files)));
+    }
+  };
+  fill(box, root, "");
+}
+async function showFile(button, [, arc, inner], size) {
+  const id = ++previewId;
+  $("tree").querySelector("[aria-current=true]")?.setAttribute("aria-current", false);
+  button.setAttribute("aria-current", true);
+  $("preview").textContent = "Loading…";
+  let text;
+  try { text = (await post("/preview", { path: arc + "/" + inner, size })).text; } catch (e) { text = "Can't preview: " + e.message; }
+  if (id === previewId) $("preview").textContent = text;
+}
+// a ticked folder already includes everything under it
+const ticked = () => [...$("tree").querySelectorAll(".node")].filter(n => {
+  if (!n.tick.checked) return false;
+  for (let p = n.parentElement.closest(".node"); p; p = p.parentElement.closest(".node")) if (p.tick.checked) return false;
+  return true;
+}).map(n => n.item);
+function countTicked() { const n = ticked().length; $("exTicked").textContent = "Extract ticked" + (n ? ` (${n})` : ""); }
+const openArchive = attempt(async () => {
+  const find = $("arcFind").value.trim();
+  arcSay(find ? "Searching…" : "Opening…");
+  const { path, files } = await post("/list", { path: $("arcPath").value, find });
+  opened = { path, find };
+  previewId++;
+  $("preview").textContent = "";
+  $("tree").replaceChildren();
+  if (find) for (const [n, size] of Object.entries(files)) addNode($("tree"), n, ["file", path, n], size);
+  else showFiles($("tree"), path, files);
+  $("exAll").textContent = find ? "Extract all matches" : "Extract all";
+  countTicked();
+  arcSay(`${path}: ${Object.keys(files).length} files${find ? " match. Clear Find and press Enter to go back." : ""}`);
+});
+const setBusy = on => document.querySelectorAll(".job").forEach(b => b.disabled = on);
+async function watchJob(state) {
+  setBusy(true);
+  try {
+    while (state.busy) { arcSay(state.text); await new Promise(r => setTimeout(r, 300)); state = await post("/status"); }
+    if (state.text) arcSay(state.text, state.error);
+  } finally { setBusy(false); }
+  return !state.error;
+}
+const runJob = async q => watchJob(await post("/job", q));
+const needOpen = () => { if (!opened) throw new Error("Open an archive first."); return opened; };
+const extract = items => runJob({ kind: "extract", ...needOpen(), ...(items && { find: "" }), items: items || [["folder", opened.path, ""]], out: $("outPath").value, nested: $("nested").checked });
+
+$("openForm").onsubmit = e => { e.preventDefault(); openArchive(); };
+$("exTicked").onclick = attempt(() => { const items = ticked(); if (!items.length) throw new Error("Tick files or folders first."); return extract(items); });
+$("exAll").onclick = attempt(() => extract());
+$("exShaders").onclick = attempt(async () => { if (await runJob({ kind: "shaders", path: needOpen().path, version: $("shVersion").value })) { files.clear(); await loadIndex(); } });
+$("newArc").onclick = () => $("createBox").showModal();
+$("create").onclick = attempt(async () => {
+  $("createBox").close();
+  await runJob({ kind: "create", dirs: $("dirs").value.split("\n").filter(d => d.trim()), vox: !!$("format").value, out: $("newPath").value });
+});
+document.querySelectorAll("[data-pick]").forEach(b => b.onclick = attempt(async () => {
+  b.disabled = true;
+  try {
+    const { path } = await post("/pick", { kind: b.dataset.pick }), to = $(b.dataset.for);
+    if (!path) return;
+    to.value = to.id === "dirs" ? (to.value.trim() + "\n" + path).trim() : path;
+    if (to.id === "arcPath") { $("arcFind").value = ""; await openArchive(); }
+  } finally { b.disabled = false; }
+}));
+function showPage(page) {
+  document.querySelectorAll("[data-page]").forEach(b => b.setAttribute("aria-pressed", b.dataset.page === page));
+  for (const id of ["left", "middle", "right"]) $(id).hidden = page !== "shaders";
+  $("archives").hidden = page !== "archives";
+}
+document.querySelectorAll("[data-page]").forEach(b => b.onclick = () => showPage(b.dataset.page));
+
+document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
+$("gl").onpointerdown = e => $("gl").setPointerCapture(e.pointerId);
+$("gl").onpointermove = e => { if (e.buttons & 1) { cam.y += e.movementX * 0.01; cam.x = Math.max(-1.5, Math.min(1.5, cam.x + e.movementY * 0.01)); } };
+$("gl").addEventListener("wheel", e => { e.preventDefault(); cam.d = Math.max(1.6, Math.min(20, cam.d * Math.exp(e.deltaY * 0.001))); }, { passive: false });
+
+async function loadIndex() {
+  index = await (await get("/index")).json();
+  $("arcList").replaceChildren(...index.archives.map(a => el("option", { value: a })));
+  $("version").replaceChildren(...Object.keys(index.shaders).sort().map(v => el("option", { textContent: v })));
+  $("obb").replaceChildren(...Object.keys(index.textures).map(o => el("option", { value: o, textContent: o.split("/")[0] + ": " + o.split("/").pop().split(".")[0] })));
+  if (Object.keys(index.shaders).length) return setVersion();
+  showPage("archives");
+  arcSay("No shaders extracted yet. Open the game's .apk or 2.8.x .obb, then use Extract to shader viewer.");
+}
+(async () => {
+  try {
+    requestAnimationFrame(draw);
+    await loadIndex();
+    await watchJob(await post("/status"));  // a task may still be running from before a reload
+  } catch (e) { say(String(e), true); }
+})();
+</script>
+</body>
+</html>
