@@ -18396,13 +18396,7 @@ LABEL_41:
 int *sub_122E7A0()
 {
   int *result;
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v1)) > _g4_s0 ? (12u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 12u);
+  int v1;
 
   sub_1900D70(&unk_2115B70);
   __cxa_atexit((void (*)(void *))sub_19014D0, &unk_2115B70, &unk_20D1280);
@@ -19563,13 +19557,7 @@ uint32_t *sub_1236840(int a1, int a2, int a3)
 int *sub_1236FF0()
 {
   int *result;
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v1)) > _g4_s0 ? (12u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 12u);
+  int v1;
 
   sub_1900D70(&unk_2115D60);
   __cxa_atexit((void (*)(void *))sub_19014D0, &unk_2115D60, &unk_20D1280);
@@ -19842,31 +19830,13 @@ int sub_12385C0()
 // ============================================================================
 int sub_12385E0()
 {
-  typedef int _g4_t_v1;
-  typedef int _g4_t_v2;
-  typedef int _g4_t_v3;
-  typedef int _g4_t_v4;
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v1)) > _g4_s0 ? (4u + sizeof(_g4_t_v1)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v2)) > _g4_s1 ? (8u + sizeof(_g4_t_v2)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v3)) > _g4_s2 ? (12u + sizeof(_g4_t_v3)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v4)) > _g4_s3 ? (16u + sizeof(_g4_t_v4)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v5)) > _g4_s4 ? (20u + sizeof(_g4_t_v5)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v6)) > _g4_s5 ? (24u + sizeof(_g4_t_v6)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v7)) > _g4_s6 ? (28u + sizeof(_g4_t_v7)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 4u);
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 8u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 16u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 20u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 24u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
+  int v1;
+  alignas(8) int v2;
+  int v3;
+  alignas(16) int v4;
+  int v5;
+  alignas(8) int v6;
+  int v7;
 
   g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(&chatv2::Responses::Messages::ID), "id", (int)(uintptr_t)(&v1));
   __cxa_atexit((void (*)(void *))g4_noop_dtor, &chatv2::Responses::Messages::ID, &unk_20D1280);
@@ -20882,13 +20852,7 @@ LABEL_27:
 int *sub_12454F0()
 {
   int *result;
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v1)) > _g4_s0 ? (12u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 12u);
+  int v1;
 
   sub_1900D70(&unk_2115F40);
   __cxa_atexit((void (*)(void *))sub_19014D0, &unk_2115F40, &unk_20D1280);
@@ -21721,13 +21685,7 @@ void __noreturn sub_1248A19(int *a1, char *a2)
 int *sub_1248B40()
 {
   int *result;
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v1)) > _g4_s0 ? (12u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 12u);
+  int v1;
 
   sub_1900D70(&unk_21161E0);
   __cxa_atexit((void (*)(void *))sub_19014D0, &unk_21161E0, &unk_20D1280);
@@ -22853,13 +22811,7 @@ LABEL_38:
 int *sub_124BF50()
 {
   int *result;
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v1)) > _g4_s0 ? (12u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 12u);
+  int v1;
 
   sub_1900D70(&unk_2116250);
   __cxa_atexit((void (*)(void *))sub_19014D0, &unk_2116250, &unk_20D1280);
@@ -23034,13 +22986,7 @@ void __noreturn sub_124D825(int *a1, char *a2)
 int *sub_124D8A0()
 {
   int *result;
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v1)) > _g4_s0 ? (12u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 12u);
+  int v1;
 
   sub_1900D70(&unk_21162A0);
   __cxa_atexit((void (*)(void *))sub_19014D0, &unk_21162A0, &unk_20D1280);
@@ -30682,13 +30628,7 @@ const rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAlloca
 int *sub_126EBA0()
 {
   int *result;
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v1)) > _g4_s0 ? (12u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 12u);
+  int v1;
 
   sub_1900D70(&unk_2116780);
   __cxa_atexit((void (*)(void *))sub_19014D0, &unk_2116780, &unk_20D1280);

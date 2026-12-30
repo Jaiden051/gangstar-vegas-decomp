@@ -22340,25 +22340,11 @@ int glitch::collada::CCameraSceneNode::Construct(float **a1, float **a2, float *
   float *v8;
   int v9;
   float *v10;
-  typedef int _g4_t_v12[3];
-  typedef uint32_t _g4_t_v13[3];
-  typedef uint32_t _g4_t_v14[3];
-  typedef uint32_t _g4_t_v15[3];
-  typedef int _g4_t_v16[10];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v12)) > _g4_s0 ? (4u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v13)) > _g4_s1 ? (16u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v14)) > _g4_s2 ? (28u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v15)) > _g4_s3 ? (40u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (52u + sizeof(_g4_t_v16)) > _g4_s4 ? (52u + sizeof(_g4_t_v16)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 4u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 28u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 40u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 52u);
+  int v12[3];
+  alignas(16) uint32_t v13[3];
+  uint32_t v14[3];
+  alignas(8) uint32_t v15[3];
+  int v16[10];
 
   memset(v12, 0, sizeof(v12));
   v16[0] = 0;
@@ -22493,25 +22479,11 @@ int glitch::collada::CCameraSceneNode::Construct(
   bool v5;
   int v6;
   int v7;
-  typedef int _g4_t_v9[3];
-  typedef uint32_t _g4_t_v10[3];
-  typedef uint32_t _g4_t_v11[3];
-  typedef uint32_t _g4_t_v12[3];
-  typedef int _g4_t_v13[10];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v9)) > _g4_s0 ? (4u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v10)) > _g4_s1 ? (16u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v11)) > _g4_s2 ? (28u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v12)) > _g4_s3 ? (40u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (52u + sizeof(_g4_t_v13)) > _g4_s4 ? (52u + sizeof(_g4_t_v13)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 4u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 16u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 40u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 52u);
+  int v9[3];
+  alignas(16) uint32_t v10[3];
+  uint32_t v11[3];
+  alignas(8) uint32_t v12[3];
+  int v13[10];
 
   v3 = a3;
   memset(v9, 0, sizeof(v9));

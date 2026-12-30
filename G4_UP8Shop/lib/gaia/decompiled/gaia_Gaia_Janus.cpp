@@ -357,13 +357,7 @@ int gaia::Gaia_Janus::GetJanusToken(glwebtools::Mutex::Self *a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int gaia::Gaia_Janus::GetJanusToken(int a1, glwebtools::Mutex::Self *a2, int a3)
 {
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v3;
 
   gaia::Gaia::GetInstance();
   if ( (uint8_t)gaia::Gaia::IsInitialized() != 0 )

@@ -588,34 +588,14 @@ int gaia::Janus::SetDeviceInfo(gaia::BaseServiceManager::Self *a1, char **a2, ch
 {
   gaia::ServiceRequest::Self *v7;
   int v8;
-  typedef int _g4_t_v10;
-  typedef int64_t _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17[8];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (14u + sizeof(_g4_t_v10)) > _g4_s0 ? (14u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v11)) > _g4_s1 ? (16u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v12)) > _g4_s2 ? (24u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v13)) > _g4_s3 ? (28u + sizeof(_g4_t_v13)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v14)) > _g4_s4 ? (32u + sizeof(_g4_t_v14)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v15)) > _g4_s5 ? (36u + sizeof(_g4_t_v15)) : _g4_s5,
-    _g4_s7 = (40u + sizeof(_g4_t_v16)) > _g4_s6 ? (40u + sizeof(_g4_t_v16)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v17)) > _g4_s7 ? (44u + sizeof(_g4_t_v17)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 14u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 16u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 24u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 28u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 32u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 36u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 40u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 44u);
+  int v10;
+  alignas(16) int64_t v11;
+  alignas(8) int v12;
+  int v13;
+  alignas(16) int v14;
+  int v15;
+  alignas(8) int v16;
+  int v17[8];
 
   v7 = (gaia::ServiceRequest::Self *)opNew(0x98u);
   gaia::ServiceRequest::Construct(v7, a7);
@@ -899,31 +879,13 @@ int gaia::Janus::RefreshAccessToken(int a1, int a2, int a3, char **a4, char **a5
   gaia::ServiceRequest::Self *v7;
   void *v8;
   int v9;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (7u + sizeof(_g4_t_v11)) > _g4_s0 ? (7u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v12)) > _g4_s1 ? (8u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v13)) > _g4_s2 ? (12u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v14)) > _g4_s3 ? (16u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v15)) > _g4_s4 ? (20u + sizeof(_g4_t_v15)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v16)) > _g4_s5 ? (24u + sizeof(_g4_t_v16)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v17)) > _g4_s6 ? (28u + sizeof(_g4_t_v17)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 7u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 8u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 16u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 20u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 24u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 28u);
+  int v11;
+  alignas(8) int v12;
+  int v13;
+  alignas(16) int v14;
+  int v15;
+  alignas(8) int v16;
+  int v17[8];
 
   v7 = (gaia::ServiceRequest::Self *)opNew(0x98u);
   gaia::ServiceRequest::Construct(v7, a7);
@@ -963,19 +925,9 @@ int gaia::Janus::AddAlias(int a1, int a2, char **a3, gaia::GaiaRequest::Self *a4
 {
   gaia::ServiceRequest::Self *v4;
   int v5;
-  typedef uint16_t _g4_t_v7[3];
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (2u + sizeof(_g4_t_v7)) > _g4_s0 ? (2u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v8)) > _g4_s1 ? (8u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v9)) > _g4_s2 ? (12u + sizeof(_g4_t_v9)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 2u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
+  uint16_t v7[3];
+  alignas(8) int v8;
+  int v9[8];
 
   v4 = (gaia::ServiceRequest::Self *)opNew(0x98u);
   gaia::ServiceRequest::Construct(v4, a4);
@@ -1004,25 +956,11 @@ int gaia::Janus::FindUserByAlias(int a1, int a2, char **a3, char **a4, gaia::Gai
 {
   gaia::ServiceRequest::Self *v5;
   int v6;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v9)) > _g4_s1 ? (16u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v10)) > _g4_s2 ? (20u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v11)) > _g4_s3 ? (24u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v12)) > _g4_s4 ? (28u + sizeof(_g4_t_v12)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 20u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 24u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
+  int v8;
+  alignas(16) int v9;
+  int v10;
+  alignas(8) int v11;
+  int v12[8];
 
   v5 = (gaia::ServiceRequest::Self *)opNew(0x98u);
   gaia::ServiceRequest::Construct(v5, a5);
@@ -1208,19 +1146,9 @@ int gaia::Janus::GetCredentialListForAccount(gaia::BaseServiceManager::Self *a1,
 {
   gaia::ServiceRequest::Self *v5;
   int v6;
-  typedef uint16_t _g4_t_v8[3];
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (2u + sizeof(_g4_t_v8)) > _g4_s0 ? (2u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v9)) > _g4_s1 ? (8u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v10)) > _g4_s2 ? (12u + sizeof(_g4_t_v10)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 2u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
+  uint16_t v8[3];
+  alignas(8) int v9;
+  int v10[8];
 
   v5 = (gaia::ServiceRequest::Self *)opNew(0x98u);
   gaia::ServiceRequest::Construct(v5, a5);

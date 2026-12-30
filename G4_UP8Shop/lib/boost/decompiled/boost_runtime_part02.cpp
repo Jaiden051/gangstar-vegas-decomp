@@ -7040,40 +7040,18 @@ int boost::asio::detail::deadline_timer_service<boost::asio::time_traits<boost::
   pthread_mutex_t **v15;
   pthread_mutex_t *v16;
   pthread_mutex_t **owner;
-  typedef pthread_mutex_t **_g4_t_v18;
-  typedef pthread_mutex_t *_g4_t_v19;
-  typedef pthread_mutex_t *_g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef pthread_mutex_t *_g4_t_v22;
-  typedef pthread_mutex_t *_g4_t_mutex;
-  typedef pthread_mutex_t *_g4_t_v24;
-  typedef uint32_t *_g4_t_v25;
-  typedef pthread_mutex_t *_g4_t_v26;
-  typedef char _g4_t_v27;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v18)) > _g4_s0 ? (12u + sizeof(_g4_t_v18)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v19)) > _g4_s1 ? (12u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v20)) > _g4_s2 ? (12u + sizeof(_g4_t_v20)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v21)) > _g4_s3 ? (12u + sizeof(_g4_t_v21)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v22)) > _g4_s4 ? (16u + sizeof(_g4_t_v22)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_mutex)) > _g4_s5 ? (20u + sizeof(_g4_t_mutex)) : _g4_s5,
-    _g4_s7 = (24u + sizeof(_g4_t_v24)) > _g4_s6 ? (24u + sizeof(_g4_t_v24)) : _g4_s6,
-    _g4_s8 = (28u + sizeof(_g4_t_v25)) > _g4_s7 ? (28u + sizeof(_g4_t_v25)) : _g4_s7,
-    _g4_s9 = (40u + sizeof(_g4_t_v26)) > _g4_s8 ? (40u + sizeof(_g4_t_v26)) : _g4_s8,
-    _g4_s10 = (44u + sizeof(_g4_t_v27)) > _g4_s9 ? (44u + sizeof(_g4_t_v27)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 12u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 12u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 12u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 16u);
-  _g4_t_mutex &mutex = *reinterpret_cast<_g4_t_mutex *>(_g4_sf + 20u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 24u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 28u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 40u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 44u);
+  union { pthread_mutex_t **v18; pthread_mutex_t *v19; pthread_mutex_t *v20; int v21; };
+  pthread_mutex_t *v22;
+  pthread_mutex_t *mutex;
+  pthread_mutex_t *v24;
+  uint32_t *v25;
+  union {
+    alignas(8) uint8_t _g4_raw[8];
+    pthread_mutex_t *_m0;
+    struct { uint8_t _p[4]; char _m; } _s1;
+  } _g4_u0;
+  pthread_mutex_t *&v26 = _g4_u0._m0;
+  char &v27 = _g4_u0._s1._m;
 
   if ( *(uint8_t *)(a4 + 8) != 0 )
   {
@@ -12604,31 +12582,13 @@ unsigned int boost::singleton_pool<boost::pool_allocator_tag,180u,glotv3::event_
   int v17;
   int v18;
   int v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef uint32_t _g4_t_v24[5];
-  typedef uint32_t _g4_t_v25[5];
-  typedef uint32_t _g4_t_v26[12];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (5u + sizeof(_g4_t_v20)) > _g4_s0 ? (5u + sizeof(_g4_t_v20)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v21)) > _g4_s1 ? (8u + sizeof(_g4_t_v21)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v22)) > _g4_s2 ? (12u + sizeof(_g4_t_v22)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v23)) > _g4_s3 ? (16u + sizeof(_g4_t_v23)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v24)) > _g4_s4 ? (20u + sizeof(_g4_t_v24)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v25)) > _g4_s5 ? (40u + sizeof(_g4_t_v25)) : _g4_s5,
-    _g4_s7 = (60u + sizeof(_g4_t_v26)) > _g4_s6 ? (60u + sizeof(_g4_t_v26)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 5u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 8u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 12u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 16u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 20u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 40u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 60u);
+  int v20;
+  alignas(8) int v21;
+  int v22;
+  alignas(16) int v23;
+  uint32_t v24[5];
+  alignas(8) uint32_t v25[5];
+  uint32_t v26[12];
 
   if ( g4_fnstatic_daf5dd5106 == 0 )
   {

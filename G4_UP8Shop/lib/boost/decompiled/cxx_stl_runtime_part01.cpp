@@ -4866,25 +4866,16 @@ int sub_18FED20(int a1, int a2, int16_t a3)
   int v22;
   int v23;
   int64_t v24; // rax
-  typedef unsigned int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef struct tms _g4_t_buffer;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_v26)) > _g4_s0 ? (12u + sizeof(_g4_t_v26)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v27)) > _g4_s1 ? (20u + sizeof(_g4_t_v27)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v28)) > _g4_s2 ? (24u + sizeof(_g4_t_v28)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v29)) > _g4_s3 ? (28u + sizeof(_g4_t_v29)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_buffer)) > _g4_s4 ? (48u + sizeof(_g4_t_buffer)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 12u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 20u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 24u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 28u);
-  _g4_t_buffer &buffer = *reinterpret_cast<_g4_t_buffer *>(_g4_sf + 48u);
+  unsigned int v26;
+  int v27;
+  union {
+    alignas(8) uint8_t _g4_raw[8];
+    int _m0;
+    struct { uint8_t _p[4]; int _m; } _s1;
+  } _g4_u0;
+  int &v28 = _g4_u0._m0;
+  int &v29 = _g4_u0._s1._m;
+  alignas(16) struct tms buffer;
 
   *(uint8_t *)(a1 + 24) = 0;
   sub_1B10790(&v28);

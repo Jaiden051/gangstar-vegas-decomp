@@ -153,28 +153,20 @@ void vox::DriverCallbackInterface::Set3DParameter_ea1003660(vox::DriverCallbackI
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackInterface::SetDefaultParameter(vox::DriverCallbackInterface::Self *self)
 {
-  typedef vox::DriverCallbackInterface::Self *_g4_t_v1;
-  typedef int _g4_t_v2;
-  typedef int _g4_t_v3;
-  typedef uint32_t _g4_t_v4[3];
-  typedef uint32_t _g4_t_v5[3];
-  typedef uint32_t _g4_t_v6[13];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0,
-    _g4_s2 = (40u + sizeof(_g4_t_v2)) > _g4_s1 ? (40u + sizeof(_g4_t_v2)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v3)) > _g4_s2 ? (44u + sizeof(_g4_t_v3)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v4)) > _g4_s3 ? (48u + sizeof(_g4_t_v4)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v5)) > _g4_s4 ? (60u + sizeof(_g4_t_v5)) : _g4_s4,
-    _g4_s6 = (72u + sizeof(_g4_t_v6)) > _g4_s5 ? (72u + sizeof(_g4_t_v6)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 40u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 44u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 48u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 60u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 72u);
+  vox::DriverCallbackInterface::Self *v1;
+  union {
+    alignas(8) uint8_t _g4_raw[84];
+    int _m0;
+    struct { uint8_t _p[4]; int _m; } _s1;
+    struct { uint8_t _p[8]; uint32_t _m[3]; } _s2;
+    struct { uint8_t _p[20]; uint32_t _m[3]; } _s3;
+    struct { uint8_t _p[32]; uint32_t _m[13]; } _s4;
+  } _g4_u0;
+  int &v2 = _g4_u0._m0;
+  int &v3 = _g4_u0._s1._m;
+  uint32_t (&v4)[3] = _g4_u0._s2._m;
+  uint32_t (&v5)[3] = _g4_u0._s3._m;
+  uint32_t (&v6)[13] = _g4_u0._s4._m;
 
   vox::VoxThread::GetCurThreadId(v1);
   sub_BA06A0();

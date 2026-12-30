@@ -615,13 +615,7 @@ int sociallib::GameAPISNSWrapper::postLeaderboardScore(sociallib::GameAPISNSWrap
   int IntParam;
   int result;
   void *v4;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  int v5;
 
   if ( G4_VCALL<uint8_t>(self, 212) == 0 )
     return sociallib::SNSWrapperBase::notLoggedInError(self, a2);
@@ -649,13 +643,7 @@ int sociallib::GameAPISNSWrapper::gotAchievement(sociallib::GameAPISNSWrapper::S
 {
   int result;
   void *v3;
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  int v4;
 
   if ( G4_VCALL<uint8_t>(self, 212) == 0 )
     return sociallib::SNSWrapperBase::notLoggedInError(self, a2);
@@ -682,13 +670,7 @@ int sociallib::GameAPISNSWrapper::incrementAchievement(sociallib::GameAPISNSWrap
   int IntParam;
   int result;
   void *v4;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  int v5;
 
   if ( G4_VCALL<uint8_t>(self, 212) == 0 )
     return sociallib::SNSWrapperBase::notLoggedInError(self, a2);
@@ -716,13 +698,7 @@ int sociallib::GameAPISNSWrapper::showLeadearboardWithId(sociallib::GameAPISNSWr
 {
   int result;
   void *v3;
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  int v4;
 
   if ( G4_VCALL<uint8_t>(self, 212) == 0 )
     return sociallib::SNSWrapperBase::notLoggedInError(self, a2);
@@ -748,13 +724,7 @@ int sociallib::GameAPISNSWrapper::postPhotoToWallWithoutDialog(sociallib::GameAP
 {
   int result;
   void *v3;
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  int v4;
 
   if ( G4_VCALL<uint8_t>(self, 212) == 0 )
     return sociallib::SNSWrapperBase::notLoggedInError(self, a2);

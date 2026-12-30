@@ -370,97 +370,50 @@ int glitch::res::File::Init(glitch::res::File::Self *self, void *a2)
   glitch::core::detail::SSharedStringHeapEntry::SData::Self *v30;
   volatile int32_t **v31;
   volatile int32_t *v32;
-  typedef glitch::core::detail::SSharedStringHeapEntry::SData::Self **_g4_t_v33;
-  typedef glitch::core::detail::SSharedStringHeapEntry::SData::Self **_g4_t_v34;
-  typedef glitch::core::detail::SSharedStringHeapEntry::SData::Self **_g4_t_v35;
-  typedef glitch::core::detail::SSharedStringHeapEntry::SData::Self **_g4_t_v36;
-  typedef glitch::core::detail::SSharedStringHeapEntry::SData::Self **_g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef volatile int32_t **_g4_t_v39;
-  typedef glitch::core::detail::SSharedStringHeapEntry::SData::Self **_g4_t_v40;
-  typedef glitch::core::detail::SSharedStringHeapEntry::SData::Self **_g4_t_v41;
-  typedef bool _g4_t_v42;
-  typedef int _g4_t_v43;
-  typedef volatile int32_t **_g4_t_v44;
-  typedef unsigned int _g4_t_v45;
-  typedef int _g4_t_v46;
-  typedef int _g4_t_v47;
-  typedef int _g4_t_v48;
-  typedef glitch::core::detail::SSharedStringHeapEntry::SData::Self *_g4_t_v49;
-  typedef glitch::core::detail::SSharedStringHeapEntry::SData::Self *_g4_t_v50;
-  typedef void *_g4_t_v51;
-  typedef bool _g4_t_v52;
-  typedef int _g4_t_v53;
-  typedef int _g4_t_v54;
-  typedef int _g4_t_v55;
-  typedef glitch::core::detail::SSharedStringHeapEntry::SData::Self **_g4_t_v56;
-  typedef volatile int32_t **_g4_t_v57;
-  typedef int _g4_t_v58;
-  typedef int _g4_t_v59;
-  typedef int _g4_t_v60;
-  typedef int _g4_t_v61;
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (0u + sizeof(_g4_t_v33)) > _g4_s0 ? (0u + sizeof(_g4_t_v33)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v34)) > _g4_s1 ? (0u + sizeof(_g4_t_v34)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_v35)) > _g4_s2 ? (0u + sizeof(_g4_t_v35)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v36)) > _g4_s3 ? (24u + sizeof(_g4_t_v36)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v37)) > _g4_s4 ? (24u + sizeof(_g4_t_v37)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v38)) > _g4_s5 ? (28u + sizeof(_g4_t_v38)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v39)) > _g4_s6 ? (28u + sizeof(_g4_t_v39)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v40)) > _g4_s7 ? (32u + sizeof(_g4_t_v40)) : _g4_s7,
-    _g4_s9 = (32u + sizeof(_g4_t_v41)) > _g4_s8 ? (32u + sizeof(_g4_t_v41)) : _g4_s8,
-    _g4_s10 = (36u + sizeof(_g4_t_v42)) > _g4_s9 ? (36u + sizeof(_g4_t_v42)) : _g4_s9,
-    _g4_s11 = (36u + sizeof(_g4_t_v43)) > _g4_s10 ? (36u + sizeof(_g4_t_v43)) : _g4_s10,
-    _g4_s12 = (36u + sizeof(_g4_t_v44)) > _g4_s11 ? (36u + sizeof(_g4_t_v44)) : _g4_s11,
-    _g4_s13 = (40u + sizeof(_g4_t_v45)) > _g4_s12 ? (40u + sizeof(_g4_t_v45)) : _g4_s12,
-    _g4_s14 = (44u + sizeof(_g4_t_v46)) > _g4_s13 ? (44u + sizeof(_g4_t_v46)) : _g4_s13,
-    _g4_s15 = (44u + sizeof(_g4_t_v47)) > _g4_s14 ? (44u + sizeof(_g4_t_v47)) : _g4_s14,
-    _g4_s16 = (44u + sizeof(_g4_t_v48)) > _g4_s15 ? (44u + sizeof(_g4_t_v48)) : _g4_s15,
-    _g4_s17 = (48u + sizeof(_g4_t_v49)) > _g4_s16 ? (48u + sizeof(_g4_t_v49)) : _g4_s16,
-    _g4_s18 = (64u + sizeof(_g4_t_v50)) > _g4_s17 ? (64u + sizeof(_g4_t_v50)) : _g4_s17,
-    _g4_s19 = (80u + sizeof(_g4_t_v51)) > _g4_s18 ? (80u + sizeof(_g4_t_v51)) : _g4_s18,
-    _g4_s20 = (84u + sizeof(_g4_t_v52)) > _g4_s19 ? (84u + sizeof(_g4_t_v52)) : _g4_s19,
-    _g4_s21 = (88u + sizeof(_g4_t_v53)) > _g4_s20 ? (88u + sizeof(_g4_t_v53)) : _g4_s20,
-    _g4_s22 = (92u + sizeof(_g4_t_v54)) > _g4_s21 ? (92u + sizeof(_g4_t_v54)) : _g4_s21,
-    _g4_s23 = (96u + sizeof(_g4_t_v55)) > _g4_s22 ? (96u + sizeof(_g4_t_v55)) : _g4_s22,
-    _g4_s24 = (100u + sizeof(_g4_t_v56)) > _g4_s23 ? (100u + sizeof(_g4_t_v56)) : _g4_s23,
-    _g4_s25 = (104u + sizeof(_g4_t_v57)) > _g4_s24 ? (104u + sizeof(_g4_t_v57)) : _g4_s24,
-    _g4_s26 = (108u + sizeof(_g4_t_v58)) > _g4_s25 ? (108u + sizeof(_g4_t_v58)) : _g4_s25,
-    _g4_s27 = (112u + sizeof(_g4_t_v59)) > _g4_s26 ? (112u + sizeof(_g4_t_v59)) : _g4_s26,
-    _g4_s28 = (116u + sizeof(_g4_t_v60)) > _g4_s27 ? (116u + sizeof(_g4_t_v60)) : _g4_s27,
-    _g4_s29 = (120u + sizeof(_g4_t_v61)) > _g4_s28 ? (120u + sizeof(_g4_t_v61)) : _g4_s28
+  union {
+    glitch::core::detail::SSharedStringHeapEntry::SData::Self **v33;
+    glitch::core::detail::SSharedStringHeapEntry::SData::Self **v34;
+    glitch::core::detail::SSharedStringHeapEntry::SData::Self **v35;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s29];
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 0u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 0u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 0u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 24u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 24u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 28u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 28u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 32u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 32u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 36u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 36u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 36u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 40u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 44u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 44u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 44u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 48u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 64u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 80u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 84u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 88u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 92u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 96u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 100u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 104u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 108u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 112u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 116u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 120u);
+  union {
+    glitch::core::detail::SSharedStringHeapEntry::SData::Self **v36;
+    glitch::core::detail::SSharedStringHeapEntry::SData::Self **v37;
+  };
+  union { int v38; volatile int32_t **v39; };
+  union {
+    glitch::core::detail::SSharedStringHeapEntry::SData::Self **v40;
+    glitch::core::detail::SSharedStringHeapEntry::SData::Self **v41;
+  };
+  union { int v43; volatile int32_t **v44; bool v42; };
+  unsigned int v45;
+  union { int v46; int v47; int v48; };
+  alignas(16) glitch::core::detail::SSharedStringHeapEntry::SData::Self *v49;
+  alignas(16) glitch::core::detail::SSharedStringHeapEntry::SData::Self *v50;
+  union {
+    alignas(16) uint8_t _g4_raw[44];
+    void *_m0;
+    struct { uint8_t _p[4]; bool _m; } _s1;
+    struct { uint8_t _p[8]; int _m; } _s2;
+    struct { uint8_t _p[12]; int _m; } _s3;
+    struct { uint8_t _p[16]; int _m; } _s4;
+    struct { uint8_t _p[20]; glitch::core::detail::SSharedStringHeapEntry::SData::Self **_m; } _s5;
+    struct { uint8_t _p[24]; volatile int32_t **_m; } _s6;
+    struct { uint8_t _p[28]; int _m; } _s7;
+    struct { uint8_t _p[32]; int _m; } _s8;
+    struct { uint8_t _p[36]; int _m; } _s9;
+    struct { uint8_t _p[40]; int _m; } _s10;
+  } _g4_u0;
+  void *&v51 = _g4_u0._m0;
+  bool &v52 = _g4_u0._s1._m;
+  int &v53 = _g4_u0._s2._m;
+  int &v54 = _g4_u0._s3._m;
+  int &v55 = _g4_u0._s4._m;
+  glitch::core::detail::SSharedStringHeapEntry::SData::Self **&v56 = _g4_u0._s5._m;
+  volatile int32_t **&v57 = _g4_u0._s6._m;
+  int &v58 = _g4_u0._s7._m;
+  int &v59 = _g4_u0._s8._m;
+  int &v60 = _g4_u0._s9._m;
+  int &v61 = _g4_u0._s10._m;
 
   v51 = a2;
   v52 = false;

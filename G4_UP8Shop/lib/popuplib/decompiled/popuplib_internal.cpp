@@ -308,58 +308,24 @@ void g4_std::vector_oi_ItemPrice_glwebtools_d78ead::M_insert_aux(int *a1, int a2
   uint32_t *v26;
   int v27;
   unsigned int v28;
-  typedef uint32_t *_g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef size_t _g4_t_v32;
-  typedef uint32_t *_g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef int _g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef int _g4_t_v39;
-  typedef uint32_t (**_g4_t_v40)(oi::ItemPrice::Self *, const glwebtools::JsonReader::Self *);
-  typedef uint32_t *_g4_t_v41;
-  typedef char _g4_t_v42;
-  typedef int64_t _g4_t_v43 __attribute__((aligned(1)));
-  typedef char _g4_t_v44;
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (0u + sizeof(_g4_t_v29)) > _g4_s0 ? (0u + sizeof(_g4_t_v29)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v30)) > _g4_s1 ? (44u + sizeof(_g4_t_v30)) : _g4_s1,
-    _g4_s3 = (48u + sizeof(_g4_t_v31)) > _g4_s2 ? (48u + sizeof(_g4_t_v31)) : _g4_s2,
-    _g4_s4 = (56u + sizeof(_g4_t_v32)) > _g4_s3 ? (56u + sizeof(_g4_t_v32)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v33)) > _g4_s4 ? (60u + sizeof(_g4_t_v33)) : _g4_s4,
-    _g4_s6 = (64u + sizeof(_g4_t_v34)) > _g4_s5 ? (64u + sizeof(_g4_t_v34)) : _g4_s5,
-    _g4_s7 = (64u + sizeof(_g4_t_v35)) > _g4_s6 ? (64u + sizeof(_g4_t_v35)) : _g4_s6,
-    _g4_s8 = (72u + sizeof(_g4_t_v36)) > _g4_s7 ? (72u + sizeof(_g4_t_v36)) : _g4_s7,
-    _g4_s9 = (72u + sizeof(_g4_t_v37)) > _g4_s8 ? (72u + sizeof(_g4_t_v37)) : _g4_s8,
-    _g4_s10 = (76u + sizeof(_g4_t_v38)) > _g4_s9 ? (76u + sizeof(_g4_t_v38)) : _g4_s9,
-    _g4_s11 = (76u + sizeof(_g4_t_v39)) > _g4_s10 ? (76u + sizeof(_g4_t_v39)) : _g4_s10,
-    _g4_s12 = (80u + sizeof(_g4_t_v40)) > _g4_s11 ? (80u + sizeof(_g4_t_v40)) : _g4_s11,
-    _g4_s13 = (84u + sizeof(_g4_t_v41)) > _g4_s12 ? (84u + sizeof(_g4_t_v41)) : _g4_s12,
-    _g4_s14 = (90u + sizeof(_g4_t_v42)) > _g4_s13 ? (90u + sizeof(_g4_t_v42)) : _g4_s13,
-    _g4_s15 = (92u + sizeof(_g4_t_v43)) > _g4_s14 ? (92u + sizeof(_g4_t_v43)) : _g4_s14,
-    _g4_s16 = (102u + sizeof(_g4_t_v44)) > _g4_s15 ? (102u + sizeof(_g4_t_v44)) : _g4_s15
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s16];
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 0u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 44u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 48u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 56u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 60u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 64u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 64u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 72u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 72u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 76u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 76u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 80u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 84u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 90u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 92u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 102u);
+  uint32_t *v29;
+  int v30;
+  int v31;
+  size_t v32;
+  uint32_t *v33;
+  union { int v34; int v35; };
+  union { int v36; int v37; };
+  union { int v38; int v39; };
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    uint32_t (**_m0)(oi::ItemPrice::Self *, const glwebtools::JsonReader::Self *);
+    struct { uint8_t _p[4]; uint32_t *_m; } _s1;
+  } _g4_u0;
+  uint32_t (**&v40)(oi::ItemPrice::Self *, const glwebtools::JsonReader::Self *) = _g4_u0._m0;
+  uint32_t *&v41 = _g4_u0._s1._m;
+  char v42;
+  int64_t v43 __attribute__((aligned(1)));
+  char v44;
 
   v3 = a1[1];
   if ( v3 != a1[2] )

@@ -1388,37 +1388,12 @@ bool TiXmlDocument::LoadFile(TiXmlNode::Self *a1, FILE *stream, int a3)
   const char *v5;
   const char *v6;
   char v7;
-  typedef int _g4_t_v8;
-  typedef bool _g4_t_v9;
-  typedef const char *_g4_t_v10;
-  typedef const char *_g4_t_v11;
-  typedef char *_g4_t_v12;
-  typedef signed int _g4_t_v13;
-  typedef char * _g4_t_v14;
-  typedef char _g4_t_v15;
-  typedef void *_g4_t_v16[7];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v8)) > _g4_s0 ? (4u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (32u + sizeof(_g4_t_v9)) > _g4_s1 ? (32u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v10)) > _g4_s2 ? (32u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v11)) > _g4_s3 ? (32u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v12)) > _g4_s4 ? (40u + sizeof(_g4_t_v12)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v13)) > _g4_s5 ? (44u + sizeof(_g4_t_v13)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_v14)) > _g4_s6 ? (44u + sizeof(_g4_t_v14)) : _g4_s6,
-    _g4_s8 = (63u + sizeof(_g4_t_v15)) > _g4_s7 ? (63u + sizeof(_g4_t_v15)) : _g4_s7,
-    _g4_s9 = (64u + sizeof(_g4_t_v16)) > _g4_s8 ? (64u + sizeof(_g4_t_v16)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 32u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 32u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 32u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 40u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 44u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 44u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 63u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 64u);
+  int v8;
+  union { bool v9; const char *v10; const char *v11; };
+  char *v12;
+  union { signed int v13; char * v14; };
+  char v15;
+  alignas(16) void *v16[7];
 
   if ( stream != nullptr )
   {
@@ -4703,52 +4678,20 @@ uint8_t * TiXmlDeclaration::Parse(TiXmlNode::Self *a1, uint8_t *a2, int *a3, int
   uint8_t v14;
   int v15;
   size_t v16;
-  typedef size_t _g4_t_v17;
-  typedef size_t _g4_t_v18;
-  typedef uint8_t *_g4_t_v19;
-  typedef uint8_t *_g4_t_v20;
-  typedef uint8_t _g4_t_v21;
-  typedef const char *_g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef const char *_g4_t_v24;
-  typedef const char *_g4_t_v25;
-  typedef uint32_t _g4_t_v26[5];
-  typedef uint32_t *_g4_t_v27;
-  typedef const char *_g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (8u + sizeof(_g4_t_v17)) > _g4_s0 ? (8u + sizeof(_g4_t_v17)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v18)) > _g4_s1 ? (8u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (40u + sizeof(_g4_t_v19)) > _g4_s2 ? (40u + sizeof(_g4_t_v19)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v20)) > _g4_s3 ? (40u + sizeof(_g4_t_v20)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v21)) > _g4_s4 ? (40u + sizeof(_g4_t_v21)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v22)) > _g4_s5 ? (40u + sizeof(_g4_t_v22)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_v23)) > _g4_s6 ? (44u + sizeof(_g4_t_v23)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v24)) > _g4_s7 ? (44u + sizeof(_g4_t_v24)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v25)) > _g4_s8 ? (44u + sizeof(_g4_t_v25)) : _g4_s8,
-    _g4_s10 = (80u + sizeof(_g4_t_v26)) > _g4_s9 ? (80u + sizeof(_g4_t_v26)) : _g4_s9,
-    _g4_s11 = (100u + sizeof(_g4_t_v27)) > _g4_s10 ? (100u + sizeof(_g4_t_v27)) : _g4_s10,
-    _g4_s12 = (104u + sizeof(_g4_t_v28)) > _g4_s11 ? (104u + sizeof(_g4_t_v28)) : _g4_s11,
-    _g4_s13 = (108u + sizeof(_g4_t_v29)) > _g4_s12 ? (108u + sizeof(_g4_t_v29)) : _g4_s12,
-    _g4_s14 = (112u + sizeof(_g4_t_v30)) > _g4_s13 ? (112u + sizeof(_g4_t_v30)) : _g4_s13
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s14];
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 8u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 8u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 40u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 40u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 40u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 40u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 44u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 44u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 44u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 80u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 100u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 104u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 108u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 112u);
+  union { size_t v17; size_t v18; };
+  union { uint8_t *v19; uint8_t *v20; const char *v22; uint8_t v21; };
+  union { int v23; const char *v24; const char *v25; };
+  union {
+    alignas(16) uint8_t _g4_raw[28];
+    uint32_t _m0[5];
+    struct { uint8_t _p[20]; uint32_t *_m; } _s1;
+    struct { uint8_t _p[24]; const char *_m; } _s2;
+  } _g4_u0;
+  uint32_t (&v26)[5] = _g4_u0._m0;
+  uint32_t *&v27 = _g4_u0._s1._m;
+  const char *&v28 = _g4_u0._s2._m;
+  int v29;
+  int v30;
 
   v19 = TiXmlBase::SkipWhiteSpace(a2, a4);
   Document = TiXmlNode::GetDocument(a1);

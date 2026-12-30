@@ -491,25 +491,18 @@ int glwebtools::Codec::EncodeBlob(int a1, unsigned int a2, int a3)
   uint8_t v8;
   int v9;
   int v10;
-  typedef unsigned int _g4_t_v11;
-  typedef char _g4_t_v12;
-  typedef char _g4_t_v13;
-  typedef char _g4_t_v14;
-  typedef char _g4_t_v15;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v11)) > _g4_s0 ? (4u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v12)) > _g4_s1 ? (28u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (29u + sizeof(_g4_t_v13)) > _g4_s2 ? (29u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (30u + sizeof(_g4_t_v14)) > _g4_s3 ? (30u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (31u + sizeof(_g4_t_v15)) > _g4_s4 ? (31u + sizeof(_g4_t_v15)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 4u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 29u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 30u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 31u);
+  unsigned int v11;
+  union {
+    alignas(4) uint8_t _g4_raw[4];
+    char _m0;
+    struct { uint8_t _p[1]; char _m; } _s1;
+    struct { uint8_t _p[2]; char _m; } _s2;
+    struct { uint8_t _p[3]; char _m; } _s3;
+  } _g4_u0;
+  char &v12 = _g4_u0._m0;
+  char &v13 = _g4_u0._s1._m;
+  char &v14 = _g4_u0._s2._m;
+  char &v15 = _g4_u0._s3._m;
 
   if ( a2 == 0 || a1 == 0 )
     return 0;
@@ -985,16 +978,8 @@ int glwebtools::Codec::GenerateBase64CustomKey(glwebtools::Codec::Self *self)
   unsigned int v5;
   int result;
   void *v7;
-  typedef int _g4_t_v8;
-  typedef uint32_t _g4_t_v9[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (10u + sizeof(_g4_t_v8)) > _g4_s0 ? (10u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v9)) > _g4_s1 ? (12u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 10u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
+  int v8;
+  uint32_t v9[8];
 
   v1 = 0;
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v9), glwebtools::rfc3986unreservedchar, (int)(uintptr_t)(&v8));
@@ -1055,16 +1040,8 @@ int glwebtools::Codec::GenerateBase64CustomKey(glwebtools::Codec::Self *self, ch
   unsigned int v7;
   int result;
   void *v9;
-  typedef unsigned int _g4_t_v10;
-  typedef uint32_t _g4_t_v11[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (10u + sizeof(_g4_t_v10)) > _g4_s0 ? (10u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v11)) > _g4_s1 ? (12u + sizeof(_g4_t_v11)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 10u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
+  unsigned int v10;
+  uint32_t v11[8];
 
   v3 = 0;
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v11), glwebtools::rfc3986unreservedchar, (int)(uintptr_t)(&v10));

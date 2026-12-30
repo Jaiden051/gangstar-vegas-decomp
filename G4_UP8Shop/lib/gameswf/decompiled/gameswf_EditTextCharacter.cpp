@@ -4145,31 +4145,20 @@ int gameswf::EditTextCharacter::setStandardMember(gameswf::Character::Self *a3, 
   gameswf::String::Self *v19;
   int v20;
   int v21;
-  typedef float _g4_t_v22;
-  typedef float _g4_t_v23;
-  typedef char _g4_t_v24;
-  typedef char _g4_t_v25;
-  typedef int16_t _g4_t_v26;
-  typedef char _g4_t_v27;
-  typedef char _g4_t_v28;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v22)) > _g4_s0 ? (0u + sizeof(_g4_t_v22)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v23)) > _g4_s1 ? (0u + sizeof(_g4_t_v23)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v24)) > _g4_s2 ? (28u + sizeof(_g4_t_v24)) : _g4_s2,
-    _g4_s4 = (29u + sizeof(_g4_t_v25)) > _g4_s3 ? (29u + sizeof(_g4_t_v25)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v26)) > _g4_s4 ? (44u + sizeof(_g4_t_v26)) : _g4_s4,
-    _g4_s6 = (46u + sizeof(_g4_t_v27)) > _g4_s5 ? (46u + sizeof(_g4_t_v27)) : _g4_s5,
-    _g4_s7 = (47u + sizeof(_g4_t_v28)) > _g4_s6 ? (47u + sizeof(_g4_t_v28)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 0u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 0u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 28u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 29u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 44u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 46u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 47u);
+  union { float v22; float v23; };
+  union {
+    alignas(4) uint8_t _g4_raw[20];
+    char _m0;
+    struct { uint8_t _p[1]; char _m; } _s1;
+    struct { uint8_t _p[16]; int16_t _m; } _s2;
+    struct { uint8_t _p[18]; char _m; } _s3;
+    struct { uint8_t _p[19]; char _m; } _s4;
+  } _g4_u0;
+  char &v24 = _g4_u0._m0;
+  char &v25 = _g4_u0._s1._m;
+  int16_t &v26 = _g4_u0._s2._m;
+  char &v27 = _g4_u0._s3._m;
+  char &v28 = _g4_u0._s4._m;
 
   switch ( a4 )
   {

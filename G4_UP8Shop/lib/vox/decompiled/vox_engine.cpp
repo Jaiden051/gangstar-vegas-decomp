@@ -4745,67 +4745,23 @@ uint32_t * vox::json_parse(vox::Self *self, char *a2, char **a3, char **a4, vox:
   char *v24;
   vox::Self *v25;
   char *v26;
-  typedef unsigned int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef uint32_t *_g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef uint32_t *_g4_t_v32;
-  typedef uint32_t *_g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef char *_g4_t_v35;
-  typedef vox::Self *_g4_t_v36;
-  typedef vox::Self *_g4_t_v37;
-  typedef vox::Self *_g4_t_v38;
-  typedef int _g4_t_v39;
-  typedef uint32_t *_g4_t_v40;
-  typedef size_t _g4_t_v41;
-  typedef vox::Self *_g4_t_v42;
-  typedef vox::Self *_g4_t_v43;
-  typedef char _g4_t_v44;
-  typedef unsigned int _g4_t_v45[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v27)) > _g4_s0 ? (0u + sizeof(_g4_t_v27)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v28)) > _g4_s1 ? (4u + sizeof(_g4_t_v28)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v29)) > _g4_s2 ? (4u + sizeof(_g4_t_v29)) : _g4_s2,
-    _g4_s4 = (4u + sizeof(_g4_t_v30)) > _g4_s3 ? (4u + sizeof(_g4_t_v30)) : _g4_s3,
-    _g4_s5 = (4u + sizeof(_g4_t_v31)) > _g4_s4 ? (4u + sizeof(_g4_t_v31)) : _g4_s4,
-    _g4_s6 = (4u + sizeof(_g4_t_v32)) > _g4_s5 ? (4u + sizeof(_g4_t_v32)) : _g4_s5,
-    _g4_s7 = (4u + sizeof(_g4_t_v33)) > _g4_s6 ? (4u + sizeof(_g4_t_v33)) : _g4_s6,
-    _g4_s8 = (4u + sizeof(_g4_t_v34)) > _g4_s7 ? (4u + sizeof(_g4_t_v34)) : _g4_s7,
-    _g4_s9 = (8u + sizeof(_g4_t_v35)) > _g4_s8 ? (8u + sizeof(_g4_t_v35)) : _g4_s8,
-    _g4_s10 = (8u + sizeof(_g4_t_v36)) > _g4_s9 ? (8u + sizeof(_g4_t_v36)) : _g4_s9,
-    _g4_s11 = (12u + sizeof(_g4_t_v37)) > _g4_s10 ? (12u + sizeof(_g4_t_v37)) : _g4_s10,
-    _g4_s12 = (12u + sizeof(_g4_t_v38)) > _g4_s11 ? (12u + sizeof(_g4_t_v38)) : _g4_s11,
-    _g4_s13 = (16u + sizeof(_g4_t_v39)) > _g4_s12 ? (16u + sizeof(_g4_t_v39)) : _g4_s12,
-    _g4_s14 = (20u + sizeof(_g4_t_v40)) > _g4_s13 ? (20u + sizeof(_g4_t_v40)) : _g4_s13,
-    _g4_s15 = (24u + sizeof(_g4_t_v41)) > _g4_s14 ? (24u + sizeof(_g4_t_v41)) : _g4_s14,
-    _g4_s16 = (24u + sizeof(_g4_t_v42)) > _g4_s15 ? (24u + sizeof(_g4_t_v42)) : _g4_s15,
-    _g4_s17 = (28u + sizeof(_g4_t_v43)) > _g4_s16 ? (28u + sizeof(_g4_t_v43)) : _g4_s16,
-    _g4_s18 = (28u + sizeof(_g4_t_v44)) > _g4_s17 ? (28u + sizeof(_g4_t_v44)) : _g4_s17,
-    _g4_s19 = (32u + sizeof(_g4_t_v45)) > _g4_s18 ? (32u + sizeof(_g4_t_v45)) : _g4_s18
+  unsigned int v27;
+  union {
+    int v28;
+    int v29;
+    uint32_t *v30;
+    int v31;
+    uint32_t *v32;
+    uint32_t *v33;
+    int v34;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s19];
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 0u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 4u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 4u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 4u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 4u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 4u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 4u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 4u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 8u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 8u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 12u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 12u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 16u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 20u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 24u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 24u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 28u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 28u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 32u);
+  union { char *v35; vox::Self *v36; };
+  union { vox::Self *v37; vox::Self *v38; };
+  int v39;
+  uint32_t *v40;
+  union { size_t v41; vox::Self *v42; };
+  union { vox::Self *v43; char v44; };
+  alignas(16) unsigned int v45[7];
 
   v5 = nullptr;
   v6 = self;

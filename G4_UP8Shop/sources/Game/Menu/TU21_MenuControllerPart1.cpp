@@ -21,28 +21,14 @@ extern "C" int g4_noop_ret0();
 const char * sub_BDE430()
 {
   const char *result;
-  typedef glf::TlsNode::Self *_g4_t_lpfunc;
-  typedef glf::TlsNode::Self *_g4_t_lpfunca;
-  typedef glf::TlsNode::Self *_g4_t_lpfuncb;
-  typedef glf::TlsNode::Self *_g4_t_lpfuncc;
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_lpfunc)) > _g4_s0 ? (0u + sizeof(_g4_t_lpfunc)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_lpfunca)) > _g4_s1 ? (0u + sizeof(_g4_t_lpfunca)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_lpfuncb)) > _g4_s2 ? (0u + sizeof(_g4_t_lpfuncb)) : _g4_s2,
-    _g4_s4 = (0u + sizeof(_g4_t_lpfuncc)) > _g4_s3 ? (0u + sizeof(_g4_t_lpfuncc)) : _g4_s3,
-    _g4_s5 = (42u + sizeof(_g4_t_v5)) > _g4_s4 ? (42u + sizeof(_g4_t_v5)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v6)) > _g4_s5 ? (44u + sizeof(_g4_t_v6)) : _g4_s5
+  union {
+    glf::TlsNode::Self *lpfunc;
+    glf::TlsNode::Self *lpfunca;
+    glf::TlsNode::Self *lpfuncb;
+    glf::TlsNode::Self *lpfuncc;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_lpfunc &lpfunc = *reinterpret_cast<_g4_t_lpfunc *>(_g4_sf + 0u);
-  _g4_t_lpfunca &lpfunca = *reinterpret_cast<_g4_t_lpfunca *>(_g4_sf + 0u);
-  _g4_t_lpfuncb &lpfuncb = *reinterpret_cast<_g4_t_lpfuncb *>(_g4_sf + 0u);
-  _g4_t_lpfuncc &lpfuncc = *reinterpret_cast<_g4_t_lpfuncc *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 42u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 44u);
+  int v5;
+  int v6;
 
   dword_20DDE80 = 1;
   dword_20DDE84 = 1065353216;

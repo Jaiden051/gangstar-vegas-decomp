@@ -28,13 +28,7 @@ extern "C" void g4r_143e440(void);
 // ----------------------------------------------------------------------------
 int sub_142E980()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v1)) > _g4_s0 ? (12u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 12u);
+  int v1;
 
   sub_1900D70(&unk_2119948);
   __cxa_atexit((void (*)(void *))sub_19014D0, &unk_2119948, &unk_20D1280);
@@ -2931,28 +2925,11 @@ std::map<std::string,sociallib::SNSUserData::Self> * g4_std::map_string_socialli
   int v14;
   int v15;
   char *v17;
-  typedef char *_g4_t_v18;
-  typedef char _g4_t_v19;
-  typedef void *_g4_t_s1;
-  typedef size_t _g4_t_v21;
-  typedef size_t _g4_t_v22;
-  typedef int _g4_t_v23[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v18)) > _g4_s0 ? (12u + sizeof(_g4_t_v18)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v19)) > _g4_s1 ? (16u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_s1)) > _g4_s2 ? (20u + sizeof(_g4_t_s1)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v21)) > _g4_s3 ? (24u + sizeof(_g4_t_v21)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v22)) > _g4_s4 ? (24u + sizeof(_g4_t_v22)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v23)) > _g4_s5 ? (28u + sizeof(_g4_t_v23)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 16u);
-  _g4_t_s1 &s1 = *reinterpret_cast<_g4_t_s1 *>(_g4_sf + 20u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 24u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 24u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 28u);
+  char *v18;
+  char v19;
+  void *s1;
+  union { size_t v21; size_t v22; };
+  int v23[8];
 
   if ( *((uint32_t *)a2 + 2) == 0 )
   {
@@ -4076,13 +4053,7 @@ int sub_1441AD0()
 // ----------------------------------------------------------------------------
 int sub_1442780()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v1)) > _g4_s0 ? (12u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 12u);
+  int v1;
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&sociallib::SNSUserData::k_userName), "name", (int)(uintptr_t)(&v1) + 2);
   __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &sociallib::SNSUserData::k_userName, &unk_20D1280);

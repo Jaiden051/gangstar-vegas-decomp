@@ -301,22 +301,15 @@ int glwebtools::JSONArray::opIndex_ea13def10(glwebtools::JSONArray::Self *self, 
   int v4;
   void *v5;
   void *v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef unsigned int _g4_t_v9;
-  typedef uint32_t _g4_t_v10[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v8)) > _g4_s1 ? (20u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v9)) > _g4_s2 ? (24u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v10)) > _g4_s3 ? (28u + sizeof(_g4_t_v10)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 20u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 24u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
+  int v7;
+  int v8;
+  union {
+    alignas(8) uint8_t _g4_raw[20];
+    unsigned int _m0;
+    struct { uint8_t _p[4]; uint32_t _m[4]; } _s1;
+  } _g4_u0;
+  unsigned int &v9 = _g4_u0._m0;
+  uint32_t (&v10)[4] = _g4_u0._s1._m;
 
   glwebtools::JSONArray::Find((glwebtools::JSONArray::Self *)&v7, (unsigned int)(uintptr_t)(self), a2);
   result = v7 + 4;
@@ -368,22 +361,15 @@ int glwebtools::JSONArray::Set(glwebtools::JSONArray::Self *self, unsigned int a
   int v5;
   void *v6;
   void *v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef unsigned int _g4_t_v10;
-  typedef uint32_t _g4_t_v11[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v9)) > _g4_s1 ? (20u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v10)) > _g4_s2 ? (24u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v11)) > _g4_s3 ? (28u + sizeof(_g4_t_v11)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 20u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 24u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
+  int v8;
+  int v9;
+  union {
+    alignas(8) uint8_t _g4_raw[20];
+    unsigned int _m0;
+    struct { uint8_t _p[4]; uint32_t _m[4]; } _s1;
+  } _g4_u0;
+  unsigned int &v10 = _g4_u0._m0;
+  uint32_t (&v11)[4] = _g4_u0._s1._m;
 
   glwebtools::JSONArray::Find((glwebtools::JSONArray::Self *)&v8, (unsigned int)(uintptr_t)(self), a2);
   if ( *((uint32_t *)self + 1) == v8 )

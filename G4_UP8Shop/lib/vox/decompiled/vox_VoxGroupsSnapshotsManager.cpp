@@ -569,19 +569,14 @@ vox::VoxGroupsSnapshotsManager::Self * vox::VoxGroupsSnapshotsManager::AddGroup(
   int v8;
   void *v9;
   char *v10;
-  typedef char *_g4_t_v11;
-  typedef vox::VoxGroupsSnapshotsManager::Self *_g4_t_v12;
-  typedef uint32_t _g4_t_v13[6];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v11)) > _g4_s0 ? (12u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (32u + sizeof(_g4_t_v12)) > _g4_s1 ? (32u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (36u + sizeof(_g4_t_v13)) > _g4_s2 ? (36u + sizeof(_g4_t_v13)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 32u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 36u);
+  char *v11;
+  union {
+    alignas(16) uint8_t _g4_raw[28];
+    vox::VoxGroupsSnapshotsManager::Self *_m0;
+    struct { uint8_t _p[4]; uint32_t _m[6]; } _s1;
+  } _g4_u0;
+  vox::VoxGroupsSnapshotsManager::Self *&v12 = _g4_u0._m0;
+  uint32_t (&v13)[6] = _g4_u0._s1._m;
 
   result = (vox::VoxGroupsSnapshotsManager::Self *)self;
   if ( a2 != nullptr )
@@ -728,22 +723,15 @@ vox::Group::Self * vox::VoxGroupsSnapshotsManager::AddGroup(vox::VoxGroupsSnapsh
   int v9;
   void *v10;
   char *v11;
-  typedef float _g4_t_Volume;
-  typedef char *_g4_t_v13;
-  typedef vox::Group::Self *_g4_t_v14;
-  typedef uint32_t _g4_t_v15[6];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_Volume)) > _g4_s0 ? (0u + sizeof(_g4_t_Volume)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v13)) > _g4_s1 ? (12u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v14)) > _g4_s2 ? (32u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v15)) > _g4_s3 ? (36u + sizeof(_g4_t_v15)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_Volume &Volume = *reinterpret_cast<_g4_t_Volume *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 32u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 36u);
+  float Volume;
+  char *v13;
+  union {
+    alignas(16) uint8_t _g4_raw[28];
+    vox::Group::Self *_m0;
+    struct { uint8_t _p[4]; uint32_t _m[6]; } _s1;
+  } _g4_u0;
+  vox::Group::Self *&v14 = _g4_u0._m0;
+  uint32_t (&v15)[6] = _g4_u0._s1._m;
 
   v3 = *((char **)self + 2);
   v13 = (char *)self + 8;

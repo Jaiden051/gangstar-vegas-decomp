@@ -2842,16 +2842,13 @@ void * sociallib::ClientSNSInterface::setIsInitializedTrue(int a1, int a2)
   uint32_t *v2;
   uint32_t *v3;
   void *result;
-  typedef uint32_t _g4_t_v5[4];
-  typedef char _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v6)) > _g4_s1 ? (28u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  union {
+    alignas(4) uint8_t _g4_raw[20];
+    uint32_t _m0[4];
+    struct { uint8_t _p[16]; char _m; } _s1;
+  } _g4_u0;
+  uint32_t (&v5)[4] = _g4_u0._m0;
+  char &v6 = _g4_u0._s1._m;
 
   v2 = (uint32_t *)(*(uint8_t **)unk_2119820);
   v3 = (uint32_t *)(&unk_211981C);
@@ -2891,16 +2888,13 @@ int sociallib::ClientSNSInterface::isSnsInitialized(int a1, int a2)
 {
   uint32_t *v2;
   uint32_t *v3;
-  typedef uint32_t _g4_t_v5[4];
-  typedef char _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v6)) > _g4_s1 ? (28u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  union {
+    alignas(4) uint8_t _g4_raw[20];
+    uint32_t _m0[4];
+    struct { uint8_t _p[16]; char _m; } _s1;
+  } _g4_u0;
+  uint32_t (&v5)[4] = _g4_u0._m0;
+  char &v6 = _g4_u0._s1._m;
 
   v2 = (uint32_t *)(*(uint8_t **)unk_2119820);
   v3 = (uint32_t *)(&unk_211981C);
@@ -6604,19 +6598,14 @@ int sociallib::ClientSNSInterface::GetAccessToken(int a1, int a2, int a3)
 {
   uint32_t *v4;
   uint32_t *v5;
-  typedef uint32_t *_g4_t_v6;
-  typedef uint8_t _g4_t_v7[5];
-  typedef int _g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (23u + sizeof(_g4_t_v7)) > _g4_s1 ? (23u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v8)) > _g4_s2 ? (28u + sizeof(_g4_t_v8)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 23u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
+  uint32_t *v6;
+  union {
+    alignas(16) uint8_t _g4_raw[16];
+    struct { uint8_t _p[7]; uint8_t _m[5]; } _s0;
+    struct { uint8_t _p[12]; int _m; } _s1;
+  } _g4_u0;
+  uint8_t (&v7)[5] = _g4_u0._s0._m;
+  int &v8 = _g4_u0._s1._m;
 
   if ( (uint8_t)sociallib::ClientSNSInterface::isSnsInitialized(a2, a3) != 0
     && (uint8_t)sociallib::ClientSNSInterface::isLoggedIn(a2, a3) != 0 )
@@ -6663,19 +6652,14 @@ int sociallib::ClientSNSInterface::GetSecret(int a1, int a2, int a3)
 {
   uint32_t *v4;
   uint32_t *v5;
-  typedef uint32_t *_g4_t_v6;
-  typedef uint8_t _g4_t_v7[5];
-  typedef int _g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (23u + sizeof(_g4_t_v7)) > _g4_s1 ? (23u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v8)) > _g4_s2 ? (28u + sizeof(_g4_t_v8)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 23u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
+  uint32_t *v6;
+  union {
+    alignas(16) uint8_t _g4_raw[16];
+    struct { uint8_t _p[7]; uint8_t _m[5]; } _s0;
+    struct { uint8_t _p[12]; int _m; } _s1;
+  } _g4_u0;
+  uint8_t (&v7)[5] = _g4_u0._s0._m;
+  int &v8 = _g4_u0._s1._m;
 
   if ( (uint8_t)sociallib::ClientSNSInterface::isSnsInitialized(a2, a3) != 0
     && (uint8_t)sociallib::ClientSNSInterface::isLoggedIn(a2, a3) != 0 )
@@ -6739,19 +6723,14 @@ sociallib::ClientSNSInterface::Self * sociallib::ClientSNSInterface::retrieveReq
   int v9;
   int v10;
   int v11;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef size_t _g4_t_v15;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v13)) > _g4_s0 ? (4u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v14)) > _g4_s1 ? (8u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v15)) > _g4_s2 ? (12u + sizeof(_g4_t_v15)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 4u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
+  union {
+    alignas(4) uint8_t _g4_raw[8];
+    int _m0;
+    struct { uint8_t _p[4]; int _m; } _s1;
+  } _g4_u0;
+  int &v13 = _g4_u0._m0;
+  int &v14 = _g4_u0._s1._m;
+  size_t v15;
 
   CurrentActiveRequestState = sociallib::ClientSNSInterface::getCurrentActiveRequestState(a2);
   v3 = CurrentActiveRequestState;

@@ -2382,34 +2382,12 @@ int glf::core::CZipReader::getFileInfo(glf::core::CZipReader::Self *self, char *
   size_t v18;
   size_t v19;
   int v20;
-  typedef uint8_t _g4_t_v22;
-  typedef size_t _g4_t_v23;
-  typedef uint8_t _g4_t_v24;
-  typedef size_t _g4_t_v25;
-  typedef char *_g4_t_v26;
-  typedef uint8_t *_g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef uint8_t *_g4_t_v29[7];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v22)) > _g4_s0 ? (12u + sizeof(_g4_t_v22)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v23)) > _g4_s1 ? (12u + sizeof(_g4_t_v23)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v24)) > _g4_s2 ? (12u + sizeof(_g4_t_v24)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v25)) > _g4_s3 ? (20u + sizeof(_g4_t_v25)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v26)) > _g4_s4 ? (24u + sizeof(_g4_t_v26)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v27)) > _g4_s5 ? (28u + sizeof(_g4_t_v27)) : _g4_s5,
-    _g4_s7 = (46u + sizeof(_g4_t_v28)) > _g4_s6 ? (46u + sizeof(_g4_t_v28)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_v29)) > _g4_s7 ? (48u + sizeof(_g4_t_v29)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 12u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 12u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 12u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 20u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 24u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 28u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 46u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 48u);
+  union { uint8_t v22; size_t v23; uint8_t v24; };
+  size_t v25;
+  char *v26;
+  uint8_t *v27;
+  int v28;
+  alignas(16) uint8_t *v29[7];
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v29), a2, (int)(uintptr_t)(&v28));
   *a5 = false;

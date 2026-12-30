@@ -329,34 +329,26 @@ uint32_t (*iap::Store::ProcessItemResponse(
   uint32_t *v9;
   unsigned int v10;
   uint32_t *v11;
-  typedef uint32_t *_g4_t_v12;
-  typedef unsigned int _g4_t_v13[2];
-  typedef unsigned int _g4_t_v14[2];
-  typedef uint32_t *_g4_t_v15;
-  typedef uint32_t *_g4_t_v16;
-  typedef unsigned int _g4_t_v17[2];
-  typedef uint32_t *_g4_t_v18;
-  typedef uint32_t *_g4_t_v19;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v12)) > _g4_s0 ? (12u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v13)) > _g4_s1 ? (24u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v14)) > _g4_s2 ? (32u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v15)) > _g4_s3 ? (40u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v16)) > _g4_s4 ? (44u + sizeof(_g4_t_v16)) : _g4_s4,
-    _g4_s6 = (48u + sizeof(_g4_t_v17)) > _g4_s5 ? (48u + sizeof(_g4_t_v17)) : _g4_s5,
-    _g4_s7 = (56u + sizeof(_g4_t_v18)) > _g4_s6 ? (56u + sizeof(_g4_t_v18)) : _g4_s6,
-    _g4_s8 = (60u + sizeof(_g4_t_v19)) > _g4_s7 ? (60u + sizeof(_g4_t_v19)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 24u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 32u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 40u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 44u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 48u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 56u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 60u);
+  uint32_t *v12;
+  alignas(8) unsigned int v13[2];
+  union {
+    alignas(16) uint8_t _g4_raw[16];
+    unsigned int _m0[2];
+    struct { uint8_t _p[8]; uint32_t *_m; } _s1;
+    struct { uint8_t _p[12]; uint32_t *_m; } _s2;
+  } _g4_u0;
+  unsigned int (&v14)[2] = _g4_u0._m0;
+  uint32_t *&v15 = _g4_u0._s1._m;
+  uint32_t *&v16 = _g4_u0._s2._m;
+  union {
+    alignas(16) uint8_t _g4_raw[16];
+    unsigned int _m0[2];
+    struct { uint8_t _p[8]; uint32_t *_m; } _s1;
+    struct { uint8_t _p[12]; uint32_t *_m; } _s2;
+  } _g4_u1;
+  unsigned int (&v17)[2] = _g4_u1._m0;
+  uint32_t *&v18 = _g4_u1._s1._m;
+  uint32_t *&v19 = _g4_u1._s2._m;
 
   *((uint32_t *)self + 3) = 0;
   v15 = &dword_213B814;
@@ -1874,19 +1866,9 @@ int iap::Store::PopTransaction(iap::Store::Self *a1, int a2)
   int v13;
   int v14;
   int v15;
-  typedef bool _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef void *_g4_t_s2;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v16)) > _g4_s0 ? (12u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v17)) > _g4_s1 ? (24u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_s2)) > _g4_s2 ? (28u + sizeof(_g4_t_s2)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 24u);
-  _g4_t_s2 &s2 = *reinterpret_cast<_g4_t_s2 *>(_g4_sf + 28u);
+  bool v16;
+  alignas(8) int v17;
+  void *s2;
 
   HasTransactions = iap::Store::HasTransactions(a1);
   v3 = -2147483645;

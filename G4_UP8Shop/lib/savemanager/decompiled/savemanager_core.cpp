@@ -1568,40 +1568,13 @@ int savemanager::SaveGameManager::SaveBuffer(savemanager::SaveGameManager::Self 
   uint32_t *v9;
   void *v10;
   uint32_t *v11;
-  typedef savemanager::SaveGameManager::Self *_g4_t_v12;
-  typedef gaia::GLUID::Self *_g4_t_v13;
-  typedef gaia::GLUID::Self *_g4_t_v14;
-  typedef gaia::GLUID::Self *_g4_t_v15;
-  typedef gaia::GLUID::Self *_g4_t_v16;
-  typedef uint32_t _g4_t_v17[5];
-  typedef uint32_t *_g4_t_v18;
-  typedef uint32_t _g4_t_v19[2];
-  typedef uint32_t *_g4_t_v20;
-  typedef uint32_t *_g4_t_v21;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v12)) > _g4_s0 ? (0u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v13)) > _g4_s1 ? (28u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v14)) > _g4_s2 ? (28u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v15)) > _g4_s3 ? (28u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v16)) > _g4_s4 ? (28u + sizeof(_g4_t_v16)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v17)) > _g4_s5 ? (40u + sizeof(_g4_t_v17)) : _g4_s5,
-    _g4_s7 = (60u + sizeof(_g4_t_v18)) > _g4_s6 ? (60u + sizeof(_g4_t_v18)) : _g4_s6,
-    _g4_s8 = (64u + sizeof(_g4_t_v19)) > _g4_s7 ? (64u + sizeof(_g4_t_v19)) : _g4_s7,
-    _g4_s9 = (72u + sizeof(_g4_t_v20)) > _g4_s8 ? (72u + sizeof(_g4_t_v20)) : _g4_s8,
-    _g4_s10 = (76u + sizeof(_g4_t_v21)) > _g4_s9 ? (76u + sizeof(_g4_t_v21)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 28u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 28u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 28u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 28u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 40u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 60u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 64u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 72u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 76u);
+  savemanager::SaveGameManager::Self *v12;
+  union { gaia::GLUID::Self *v13; gaia::GLUID::Self *v14; gaia::GLUID::Self *v15; gaia::GLUID::Self *v16; };
+  alignas(8) uint32_t v17[5];
+  uint32_t *v18;
+  alignas(16) uint32_t v19[2];
+  alignas(8) uint32_t *v20;
+  uint32_t *v21;
 
   result = -16;
   if ( *((uint8_t *)self + 44) != 0 )
@@ -1914,16 +1887,8 @@ int savemanager::SaveGameManager::BeginLoad(int a1, int a2)
 {
   FILE *stream;
   int v3;
-  typedef int _g4_t_v5;
-  typedef uint32_t _g4_t_v6[4];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (10u + sizeof(_g4_t_v5)) > _g4_s0 ? (10u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v6)) > _g4_s1 ? (12u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 10u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  int v5;
+  uint32_t v6[4];
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v6), "rb", (int)(uintptr_t)(&v5));
   stream = (FILE *)savemanager::IStorageWrapper::OpenFile(a1, a2, v6);
@@ -2083,37 +2048,12 @@ int savemanager::SaveGameManager::LoadBuffer(savemanager::SaveGameManager::Self 
   uint32_t *v9;
   void *v10;
   uint32_t *v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef uint32_t _g4_t_v16[5];
-  typedef uint32_t *_g4_t_v17;
-  typedef uint32_t _g4_t_v18[2];
-  typedef uint32_t *_g4_t_v19;
-  typedef uint32_t *_g4_t_v20;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_v12)) > _g4_s0 ? (12u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v13)) > _g4_s1 ? (12u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v14)) > _g4_s2 ? (12u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v15)) > _g4_s3 ? (12u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v16)) > _g4_s4 ? (24u + sizeof(_g4_t_v16)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v17)) > _g4_s5 ? (44u + sizeof(_g4_t_v17)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v18)) > _g4_s6 ? (48u + sizeof(_g4_t_v18)) : _g4_s6,
-    _g4_s8 = (56u + sizeof(_g4_t_v19)) > _g4_s7 ? (56u + sizeof(_g4_t_v19)) : _g4_s7,
-    _g4_s9 = (60u + sizeof(_g4_t_v20)) > _g4_s8 ? (60u + sizeof(_g4_t_v20)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 24u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 44u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 48u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 56u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 60u);
+  union { int v12; int v13; int v14; int v15; };
+  alignas(8) uint32_t v16[5];
+  uint32_t *v17;
+  alignas(16) uint32_t v18[2];
+  alignas(8) uint32_t *v19;
+  uint32_t *v20;
 
   result = -16;
   if ( *((uint8_t *)self + 45) != 0 )
@@ -3174,16 +3114,8 @@ FILE * savemanager::IStorageWrapper::OpenFile(void (***a1)(int *), int a2, int a
   char *v3;
   FILE *v4;
   char *v5;
-  typedef char *_g4_t_filename;
-  typedef char *_g4_t_modes;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_filename)) > _g4_s0 ? (8u + sizeof(_g4_t_filename)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_modes)) > _g4_s1 ? (12u + sizeof(_g4_t_modes)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_filename &filename = *reinterpret_cast<_g4_t_filename *>(_g4_sf + 8u);
-  _g4_t_modes &modes = *reinterpret_cast<_g4_t_modes *>(_g4_sf + 12u);
+  alignas(8) char *filename;
+  char *modes;
 
   savemanager::IStorageWrapper::GetFileWithPath((int)(uintptr_t)(&filename), a1, a2);
   v3 = filename;

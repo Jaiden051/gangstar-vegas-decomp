@@ -534,31 +534,11 @@ int glf::FileStreamImpl::Open(int a1, char *a2, char *a3)
   int v5;
   unsigned int v6;
   void *v7;
-  typedef glf::ArchiveManager::Self *_g4_t_v8;
-  typedef uint8_t _g4_t_v9;
-  typedef uint8_t _g4_t_v10;
-  typedef void *_g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef uint32_t _g4_t_v13[3];
-  typedef int _g4_t_v14;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v9)) > _g4_s1 ? (12u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v10)) > _g4_s2 ? (12u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v11)) > _g4_s3 ? (16u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (33u + sizeof(_g4_t_v12)) > _g4_s4 ? (33u + sizeof(_g4_t_v12)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v13)) > _g4_s5 ? (36u + sizeof(_g4_t_v13)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v14)) > _g4_s6 ? (48u + sizeof(_g4_t_v14)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 16u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 33u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 36u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 48u);
+  union { glf::ArchiveManager::Self *v8; uint8_t v9; uint8_t v10; };
+  void *v11;
+  int v12;
+  uint32_t v13[3];
+  alignas(16) int v14;
 
   v3 = (glf::ArchiveManager::Self *)glf::ArchiveManager::s_instance[0];
   if ( glf::ArchiveManager::s_instance[0] == 0 )

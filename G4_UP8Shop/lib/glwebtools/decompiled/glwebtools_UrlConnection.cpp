@@ -19,13 +19,7 @@ struct glwebtools::UrlConnection::CreationSettings::Self *glwebtools::UrlConnect
         glwebtools::UrlConnection::CreationSettings::Self *self)
 {
   struct glwebtools::UrlConnection::CreationSettings::Self *result;
-  typedef int _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
+  int v2;
 
   *(uint32_t *)self = 1;
   *((uint8_t *)self + 4) = 1;
@@ -54,13 +48,7 @@ int glwebtools::UrlConnection::CreationSettings::Construct(int a1, int a2, int a
 {
   char *v8;
   int result;
-  typedef int _g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v10)) > _g4_s0 ? (12u + sizeof(_g4_t_v10)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
+  int v10;
 
   v8 = a8;
   *(uint32_t *)a1 = a2;
@@ -90,13 +78,7 @@ int glwebtools::UrlConnection::CreationSettings::Construct(int a1, int a2, int a
 {
   char *v9;
   int result;
-  typedef int _g4_t_v11;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v11)) > _g4_s0 ? (12u + sizeof(_g4_t_v11)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
+  int v11;
 
   v9 = a9;
   *(uint32_t *)a1 = a2;

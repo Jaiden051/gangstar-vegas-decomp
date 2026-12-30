@@ -143,52 +143,28 @@ int glf::AppEventReceiver::Increment(glf::AppEventReceiver::Self *self, const ch
   volatile int32_t *v4;
   int result;
   void *v6;
-  typedef char *_g4_t_v7;
-  typedef char *_g4_t_v8;
-  typedef const char *_g4_t_v9;
-  typedef bool _g4_t_v10;
-  typedef void *_g4_t_v11;
-  typedef void *_g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14[4];
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16[4];
-  typedef volatile int32_t *_g4_t_v17;
-  typedef int _g4_t_v18[5];
-  typedef int _g4_t_v19;
-  typedef glf::AppEventReceiver::Self **_g4_t_v20;
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v8)) > _g4_s1 ? (0u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v9)) > _g4_s2 ? (4u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_v10)) > _g4_s3 ? (8u + sizeof(_g4_t_v10)) : _g4_s3,
-    _g4_s5 = (12u + sizeof(_g4_t_v11)) > _g4_s4 ? (12u + sizeof(_g4_t_v11)) : _g4_s4,
-    _g4_s6 = (12u + sizeof(_g4_t_v12)) > _g4_s5 ? (12u + sizeof(_g4_t_v12)) : _g4_s5,
-    _g4_s7 = (26u + sizeof(_g4_t_v13)) > _g4_s6 ? (26u + sizeof(_g4_t_v13)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v14)) > _g4_s7 ? (32u + sizeof(_g4_t_v14)) : _g4_s7,
-    _g4_s9 = (48u + sizeof(_g4_t_v15)) > _g4_s8 ? (48u + sizeof(_g4_t_v15)) : _g4_s8,
-    _g4_s10 = (52u + sizeof(_g4_t_v16)) > _g4_s9 ? (52u + sizeof(_g4_t_v16)) : _g4_s9,
-    _g4_s11 = (68u + sizeof(_g4_t_v17)) > _g4_s10 ? (68u + sizeof(_g4_t_v17)) : _g4_s10,
-    _g4_s12 = (72u + sizeof(_g4_t_v18)) > _g4_s11 ? (72u + sizeof(_g4_t_v18)) : _g4_s11,
-    _g4_s13 = (92u + sizeof(_g4_t_v19)) > _g4_s12 ? (92u + sizeof(_g4_t_v19)) : _g4_s12,
-    _g4_s14 = (104u + sizeof(_g4_t_v20)) > _g4_s13 ? (104u + sizeof(_g4_t_v20)) : _g4_s13
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s14];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 4u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 26u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 32u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 48u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 52u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 68u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 72u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 92u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 104u);
+  union { char *v7; char *v8; };
+  const char *v9;
+  bool v10;
+  union { void *v11; void *v12; };
+  int v13;
+  alignas(16) int v14[4];
+  alignas(16) int v15;
+  union {
+    alignas(4) uint8_t _g4_raw[20];
+    int _m0[4];
+    struct { uint8_t _p[16]; volatile int32_t *_m; } _s1;
+  } _g4_u0;
+  int (&v16)[4] = _g4_u0._m0;
+  volatile int32_t *&v17 = _g4_u0._s1._m;
+  union {
+    alignas(8) uint8_t _g4_raw[24];
+    int _m0[5];
+    struct { uint8_t _p[20]; int _m; } _s1;
+  } _g4_u1;
+  int (&v18)[5] = _g4_u1._m0;
+  int &v19 = _g4_u1._s1._m;
+  glf::AppEventReceiver::Self **v20;
 
   v20 = &self;
   v9 = a2;
@@ -258,49 +234,24 @@ int glf::AppEventReceiver::ResetIdleTime(glf::AppEventReceiver::Self *self)
   void *v5;
   void *v6;
   void *v7;
-  typedef glf::Self *_g4_t_v9;
-  typedef int64_t _g4_t_v10;
-  typedef glf::PropertyMap::Self *_g4_t_v11;
-  typedef glf::AppEventReceiver::Self *_g4_t_v12;
-  typedef int64_t _g4_t_v13;
-  typedef int64_t _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16[4];
-  typedef int _g4_t_v17[4];
-  typedef int _g4_t_v18[2];
-  typedef uint32_t _g4_t_v19[3];
-  typedef int _g4_t_v20;
-  typedef glf::AppEventReceiver::Self **_g4_t_v21;
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (0u + sizeof(_g4_t_v9)) > _g4_s0 ? (0u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (32u + sizeof(_g4_t_v10)) > _g4_s1 ? (32u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (48u + sizeof(_g4_t_v11)) > _g4_s2 ? (48u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (52u + sizeof(_g4_t_v12)) > _g4_s3 ? (52u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (56u + sizeof(_g4_t_v13)) > _g4_s4 ? (56u + sizeof(_g4_t_v13)) : _g4_s4,
-    _g4_s6 = (56u + sizeof(_g4_t_v14)) > _g4_s5 ? (56u + sizeof(_g4_t_v14)) : _g4_s5,
-    _g4_s7 = (74u + sizeof(_g4_t_v15)) > _g4_s6 ? (74u + sizeof(_g4_t_v15)) : _g4_s6,
-    _g4_s8 = (80u + sizeof(_g4_t_v16)) > _g4_s7 ? (80u + sizeof(_g4_t_v16)) : _g4_s7,
-    _g4_s9 = (96u + sizeof(_g4_t_v17)) > _g4_s8 ? (96u + sizeof(_g4_t_v17)) : _g4_s8,
-    _g4_s10 = (112u + sizeof(_g4_t_v18)) > _g4_s9 ? (112u + sizeof(_g4_t_v18)) : _g4_s9,
-    _g4_s11 = (120u + sizeof(_g4_t_v19)) > _g4_s10 ? (120u + sizeof(_g4_t_v19)) : _g4_s10,
-    _g4_s12 = (132u + sizeof(_g4_t_v20)) > _g4_s11 ? (132u + sizeof(_g4_t_v20)) : _g4_s11,
-    _g4_s13 = (152u + sizeof(_g4_t_v21)) > _g4_s12 ? (152u + sizeof(_g4_t_v21)) : _g4_s12
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s13];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 0u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 32u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 48u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 52u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 56u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 56u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 74u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 80u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 96u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 112u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 120u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 132u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 152u);
+  glf::Self *v9;
+  int64_t v10;
+  glf::PropertyMap::Self *v11;
+  glf::AppEventReceiver::Self *v12;
+  union { alignas(8) int64_t v13; int64_t v14; };
+  int v15;
+  alignas(16) int v16[4];
+  alignas(16) int v17[4];
+  union {
+    alignas(16) uint8_t _g4_raw[24];
+    int _m0[2];
+    struct { uint8_t _p[8]; uint32_t _m[3]; } _s1;
+    struct { uint8_t _p[20]; int _m; } _s2;
+  } _g4_u0;
+  int (&v18)[2] = _g4_u0._m0;
+  uint32_t (&v19)[3] = _g4_u0._s1._m;
+  int &v20 = _g4_u0._s2._m;
+  glf::AppEventReceiver::Self **v21;
 
   v21 = &self;
   v12 = self;
@@ -450,37 +401,20 @@ glf::AppEventReceiver::Self * glf::AppEventReceiver::Construct(glf::AppEventRece
   volatile int32_t *v10;
   void *v11;
   glf::EventManager::Self *EventMgr;
-  typedef glf::Self *_g4_t_v14;
-  typedef glf::PropertyMap::Self *_g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17[4];
-  typedef int _g4_t_v18[4];
-  typedef int _g4_t_v19[4];
-  typedef int _g4_t_v20[3];
-  typedef uint32_t _g4_t_v21[4];
-  typedef volatile int32_t *_g4_t_v22;
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (12u + sizeof(_g4_t_v14)) > _g4_s0 ? (12u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (40u + sizeof(_g4_t_v15)) > _g4_s1 ? (40u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (48u + sizeof(_g4_t_v16)) > _g4_s2 ? (48u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (60u + sizeof(_g4_t_v17)) > _g4_s3 ? (60u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (76u + sizeof(_g4_t_v18)) > _g4_s4 ? (76u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (92u + sizeof(_g4_t_v19)) > _g4_s5 ? (92u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (108u + sizeof(_g4_t_v20)) > _g4_s6 ? (108u + sizeof(_g4_t_v20)) : _g4_s6,
-    _g4_s8 = (120u + sizeof(_g4_t_v21)) > _g4_s7 ? (120u + sizeof(_g4_t_v21)) : _g4_s7,
-    _g4_s9 = (136u + sizeof(_g4_t_v22)) > _g4_s8 ? (136u + sizeof(_g4_t_v22)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 40u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 48u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 60u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 76u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 92u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 108u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 120u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 136u);
+  glf::Self *v14;
+  glf::PropertyMap::Self *v15;
+  alignas(16) int v16;
+  int v17[4];
+  int v18[4];
+  int v19[4];
+  int v20[3];
+  union {
+    alignas(8) uint8_t _g4_raw[20];
+    uint32_t _m0[4];
+    struct { uint8_t _p[16]; volatile int32_t *_m; } _s1;
+  } _g4_u0;
+  uint32_t (&v21)[4] = _g4_u0._m0;
+  volatile int32_t *&v22 = _g4_u0._s1._m;
 
   *((uint8_t *)self + 4) = 1;
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_206D360);

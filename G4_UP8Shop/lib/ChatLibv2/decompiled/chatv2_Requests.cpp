@@ -2472,16 +2472,8 @@ int chatv2::Requests::SendInviteRequest::CheckFailure(chatv2::Requests::SendInvi
 uint32_t * chatv2::Requests::SendInviteRequest::Construct(chatv2::Requests::IRequest::Self *a1, int a2, int a3, int a4, int a5)
 {
   void *v5;
-  typedef int _g4_t_v7;
-  typedef uint32_t _g4_t_v8[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (10u + sizeof(_g4_t_v7)) > _g4_s0 ? (10u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v8)) > _g4_s1 ? (12u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 10u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
+  int v7;
+  uint32_t v8[4];
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v8), (char *)&unk_1B15112, (int)(uintptr_t)(&v7));
   chatv2::Requests::IArionServerRequest::Construct(a1, a2, a3, (int)(uintptr_t)(v8), a4, 4);
@@ -2996,16 +2988,8 @@ uint32_t * chatv2::Requests::ReportUserRequest::Construct(chatv2::Requests::IReq
   void *v6;
   char *Nickname;
   chatv2::Core::ArionUser::Self *Credential;
-  typedef int _g4_t_v10;
-  typedef uint32_t _g4_t_v11[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (10u + sizeof(_g4_t_v10)) > _g4_s0 ? (10u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v11)) > _g4_s1 ? (12u + sizeof(_g4_t_v11)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 10u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
+  int v10;
+  uint32_t v11[4];
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v11), (char *)&unk_1B15112, (int)(uintptr_t)(&v10));
   chatv2::Requests::IArionServerRequest::Construct(a1, a2, a3, (int)(uintptr_t)(v11), a4, 3);

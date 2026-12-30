@@ -318,19 +318,9 @@ int vox::DecoderMPC8Cursor::Construct(int a1, int a2, int a3)
   uint32_t *v4;
   int v5;
   int v6;
-  typedef vox::VoxThread::Self *_g4_t_v8;
-  typedef int _g4_t_CurThreadId;
-  typedef uint32_t _g4_t_v10[91];
-  enum : size_t {
-    _g4_s0 = 480u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_CurThreadId)) > _g4_s1 ? (44u + sizeof(_g4_t_CurThreadId)) : _g4_s1,
-    _g4_s3 = (48u + sizeof(_g4_t_v10)) > _g4_s2 ? (48u + sizeof(_g4_t_v10)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_CurThreadId &CurThreadId = *reinterpret_cast<_g4_t_CurThreadId *>(_g4_sf + 44u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 48u);
+  vox::VoxThread::Self *v8;
+  int CurThreadId;
+  alignas(16) uint32_t v10[91];
 
   *(uint32_t *)(a1 + 20) = a2;
   *(uint32_t *)(a1 + 24) = a3;
@@ -447,40 +437,21 @@ int vox::DecoderMPC8Cursor::Decode(vox::DecoderMPC8Cursor::Self *self, int16_t *
   int v17;
   int v18;
   int v19;
-  typedef vox::VoxThread::Self *_g4_t_dest;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef float *_g4_t_src;
-  typedef int _g4_t_v29;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_dest)) > _g4_s0 ? (0u + sizeof(_g4_t_dest)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v21)) > _g4_s1 ? (28u + sizeof(_g4_t_v21)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v22)) > _g4_s2 ? (28u + sizeof(_g4_t_v22)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v23)) > _g4_s3 ? (32u + sizeof(_g4_t_v23)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v24)) > _g4_s4 ? (32u + sizeof(_g4_t_v24)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v25)) > _g4_s5 ? (36u + sizeof(_g4_t_v25)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v26)) > _g4_s6 ? (48u + sizeof(_g4_t_v26)) : _g4_s6,
-    _g4_s8 = (52u + sizeof(_g4_t_v27)) > _g4_s7 ? (52u + sizeof(_g4_t_v27)) : _g4_s7,
-    _g4_s9 = (56u + sizeof(_g4_t_src)) > _g4_s8 ? (56u + sizeof(_g4_t_src)) : _g4_s8,
-    _g4_s10 = (60u + sizeof(_g4_t_v29)) > _g4_s9 ? (60u + sizeof(_g4_t_v29)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_dest &dest = *reinterpret_cast<_g4_t_dest *>(_g4_sf + 0u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 28u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 28u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 32u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 32u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 36u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 48u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 52u);
-  _g4_t_src &src = *reinterpret_cast<_g4_t_src *>(_g4_sf + 56u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 60u);
+  vox::VoxThread::Self *dest;
+  union { int v21; int v22; };
+  union { int v23; int v24; };
+  int v25;
+  union {
+    alignas(16) uint8_t _g4_raw[16];
+    int _m0;
+    struct { uint8_t _p[4]; int _m; } _s1;
+    struct { uint8_t _p[8]; float *_m; } _s2;
+    struct { uint8_t _p[12]; int _m; } _s3;
+  } _g4_u0;
+  int &v26 = _g4_u0._m0;
+  int &v27 = _g4_u0._s1._m;
+  float *&src = _g4_u0._s2._m;
+  int &v29 = _g4_u0._s3._m;
 
   v3 = 0;
   vox::VoxThread::GetCurThreadId(dest);

@@ -2764,19 +2764,9 @@ int grapher::ActorManager::LoadFile(grapher::ActorFile::Self ***self, char *a2, 
 {
   grapher::ActorFile::Self *v_actorFile;
   void *v4;
-  typedef grapher::ActorFile::Self *_g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef uint32_t _g4_t_v8[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (26u + sizeof(_g4_t_v7)) > _g4_s1 ? (26u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v8)) > _g4_s2 ? (28u + sizeof(_g4_t_v8)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 26u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
+  grapher::ActorFile::Self *v6;
+  int v7;
+  uint32_t v8[4];
 
   g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(v8), a2, (int)(uintptr_t)(&v7));
   v_actorFile = (grapher::ActorFile::Self *)grapher::ActorManager::GetActorFile((int)(uintptr_t)(self), (int)(uintptr_t)(v8));
@@ -3539,19 +3529,9 @@ grapher::ActorFile::Self *grapher::ActorManager::Unload(
 {
   grapher::ActorFile::Self *result;
   void *v4;
-  typedef grapher::ActorFile::Self *_g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef uint32_t _g4_t_v7[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (26u + sizeof(_g4_t_v6)) > _g4_s1 ? (26u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v7)) > _g4_s2 ? (28u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 26u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
+  grapher::ActorFile::Self *v5;
+  int v6;
+  uint32_t v7[4];
 
   g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(v7), a2, (int)(uintptr_t)(&v6));
   result = (grapher::ActorFile::Self *)grapher::ActorManager::GetActorFile((int)(uintptr_t)(self), (int)(uintptr_t)(v7));
@@ -3581,25 +3561,11 @@ int grapher::ActorManager::LoadActorsFromFilesList(grapher::ActorFile::Self ***s
   size_t v7;
   void *v8;
   grapher::ActorFile::Self *v9;
-  typedef size_t _g4_t_v10;
-  typedef uint8_t _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef char *_g4_t_v13[4];
-  typedef int _g4_t_v14[7];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v10)) > _g4_s0 ? (8u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (19u + sizeof(_g4_t_v11)) > _g4_s1 ? (19u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (33u + sizeof(_g4_t_v12)) > _g4_s2 ? (33u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v13)) > _g4_s3 ? (36u + sizeof(_g4_t_v13)) : _g4_s3,
-    _g4_s5 = (52u + sizeof(_g4_t_v14)) > _g4_s4 ? (52u + sizeof(_g4_t_v14)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 19u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 33u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 36u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 52u);
+  size_t v10;
+  uint8_t v11;
+  int v12;
+  char *v13[4];
+  int v14[7];
 
   v11 = 1;
   if ( (*(uint8_t *)(self + 32) & 1) != 0 )
@@ -3944,16 +3910,8 @@ grapher::ActorFile::Self *grapher::ActorManager::Serialize(grapher::ActorManager
   grapher::ActorFile::Self *result;
   grapher::ActorFile::Self *v5;
   char *v6;
-  typedef int _g4_t_v7;
-  typedef const char *_g4_t_v8[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (10u + sizeof(_g4_t_v7)) > _g4_s0 ? (10u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v8)) > _g4_s1 ? (12u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 10u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
+  int v7;
+  const char *v8[4];
 
   v3 = *((uint32_t *)self + 32);
   result = grapher::ActorManager::AddFile((grapher::ActorFile::Self ***)self, a2);

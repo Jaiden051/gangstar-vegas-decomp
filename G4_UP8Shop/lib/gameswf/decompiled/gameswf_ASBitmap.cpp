@@ -175,40 +175,28 @@ void gameswf::ASBitmap::display(gameswf::ASBitmap::Self *self)
   uint32_t *v8;
   int v9;
   uint32_t *v10;
-  typedef int64_t _g4_t_v11;
-  typedef int _g4_t_v12[3];
-  typedef int16_t _g4_t_v13;
-  typedef int16_t _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v11)) > _g4_s0 ? (0u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v12)) > _g4_s1 ? (24u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (36u + sizeof(_g4_t_v13)) > _g4_s2 ? (36u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (38u + sizeof(_g4_t_v14)) > _g4_s3 ? (38u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v15)) > _g4_s4 ? (40u + sizeof(_g4_t_v15)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v16)) > _g4_s5 ? (44u + sizeof(_g4_t_v16)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v17)) > _g4_s6 ? (48u + sizeof(_g4_t_v17)) : _g4_s6,
-    _g4_s8 = (52u + sizeof(_g4_t_v18)) > _g4_s7 ? (52u + sizeof(_g4_t_v18)) : _g4_s7,
-    _g4_s9 = (56u + sizeof(_g4_t_v19)) > _g4_s8 ? (56u + sizeof(_g4_t_v19)) : _g4_s8,
-    _g4_s10 = (60u + sizeof(_g4_t_v20)) > _g4_s9 ? (60u + sizeof(_g4_t_v20)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 0u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 24u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 36u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 38u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 40u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 44u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 48u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 52u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 56u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 60u);
+  int64_t v11;
+  union {
+    alignas(8) uint8_t _g4_raw[40];
+    int _m0[3];
+    struct { uint8_t _p[12]; int16_t _m; } _s1;
+    struct { uint8_t _p[14]; int16_t _m; } _s2;
+    struct { uint8_t _p[16]; int _m; } _s3;
+    struct { uint8_t _p[20]; int _m; } _s4;
+    struct { uint8_t _p[24]; int _m; } _s5;
+    struct { uint8_t _p[28]; int _m; } _s6;
+    struct { uint8_t _p[32]; int _m; } _s7;
+    struct { uint8_t _p[36]; int _m; } _s8;
+  } _g4_u0;
+  int (&v12)[3] = _g4_u0._m0;
+  int16_t &v13 = _g4_u0._s1._m;
+  int16_t &v14 = _g4_u0._s2._m;
+  int &v15 = _g4_u0._s3._m;
+  int &v16 = _g4_u0._s4._m;
+  int &v17 = _g4_u0._s5._m;
+  int &v18 = _g4_u0._s6._m;
+  int &v19 = _g4_u0._s7._m;
+  int &v20 = _g4_u0._s8._m;
 
   if ( *((uint8_t *)self + 148) == 0 || *((uint32_t *)self + 53) == 0 )
     return;

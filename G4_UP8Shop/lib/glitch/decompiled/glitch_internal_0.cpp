@@ -1950,28 +1950,19 @@ volatile int32_t * g4_std::insertion_sort_gnu_cxx_normal_iterator_1524f1(glitch:
   int v16;
   unsigned int v17;
   unsigned int v18;
-  typedef glitch::streaming::SCommandAndRegisterer::Self *_g4_t_v19;
-  typedef glitch::streaming::SCommandAndRegisterer::Self *_g4_t_v20;
-  typedef glitch::streaming::SCommandAndRegisterer::Self *_g4_t_v21;
-  typedef bool _g4_t_v22;
-  typedef uint32_t _g4_t_v23[2];
-  typedef volatile int32_t *_g4_t_s1[9];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v19)) > _g4_s0 ? (4u + sizeof(_g4_t_v19)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v20)) > _g4_s1 ? (4u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v21)) > _g4_s2 ? (12u + sizeof(_g4_t_v21)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v22)) > _g4_s3 ? (16u + sizeof(_g4_t_v22)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v23)) > _g4_s4 ? (32u + sizeof(_g4_t_v23)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_s1)) > _g4_s5 ? (40u + sizeof(_g4_t_s1)) : _g4_s5
+  union {
+    glitch::streaming::SCommandAndRegisterer::Self *v19;
+    glitch::streaming::SCommandAndRegisterer::Self *v20;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 4u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 4u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 12u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 16u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 32u);
-  _g4_t_s1 &s1 = *reinterpret_cast<_g4_t_s1 *>(_g4_sf + 40u);
+  glitch::streaming::SCommandAndRegisterer::Self *v21;
+  bool v22;
+  union {
+    alignas(16) uint8_t _g4_raw[44];
+    uint32_t _m0[2];
+    struct { uint8_t _p[8]; volatile int32_t *_m[9]; } _s1;
+  } _g4_u0;
+  uint32_t (&v23)[2] = _g4_u0._m0;
+  volatile int32_t *(&s1)[9] = _g4_u0._s1._m;
 
   result = (volatile int32_t *)a1;
   if ( a2 == a1 )
@@ -2289,25 +2280,18 @@ static const glitch::streaming::SCommandAndRegisterer::Self **g4_compat_def_12(
   const glitch::streaming::SCommandAndRegisterer::Self *v8;
   char v9;
   glitch::streaming::SCommandAndRegisterer::Self *v10;
-  typedef glitch::streaming::SCommandAndRegisterer::Self *_g4_t_v12;
-  typedef glitch::streaming::SCommandAndRegisterer::Self *_g4_t_v13;
-  typedef glitch::streaming::SCommandAndRegisterer::Self *_g4_t_v14;
-  typedef uint8_t _g4_t_v15[16];
-  typedef volatile int32_t *_g4_t_v16;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v12)) > _g4_s0 ? (4u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v13)) > _g4_s1 ? (4u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v14)) > _g4_s2 ? (24u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v15)) > _g4_s3 ? (44u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v16)) > _g4_s4 ? (60u + sizeof(_g4_t_v16)) : _g4_s4
+  union {
+    glitch::streaming::SCommandAndRegisterer::Self *v12;
+    glitch::streaming::SCommandAndRegisterer::Self *v13;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 4u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 4u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 24u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 44u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 60u);
+  glitch::streaming::SCommandAndRegisterer::Self *v14;
+  union {
+    alignas(4) uint8_t _g4_raw[20];
+    uint8_t _m0[16];
+    struct { uint8_t _p[16]; volatile int32_t *_m; } _s1;
+  } _g4_u0;
+  uint8_t (&v15)[16] = _g4_u0._m0;
+  volatile int32_t *&v16 = _g4_u0._s1._m;
 
   v14 = a3;
   v4 = (glitch::streaming::SCommandAndRegisterer::Self *)((char *)a3 - 20);

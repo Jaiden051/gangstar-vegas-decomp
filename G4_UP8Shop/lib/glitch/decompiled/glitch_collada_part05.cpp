@@ -4355,19 +4355,9 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_327187:
   __m128 v5;
   int v6;
   int result;
-  typedef g4_int128_t _g4_t_v8;
-  typedef g4_int128_t _g4_t_v9;
-  typedef int _g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v9)) > _g4_s1 ? (16u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v10)) > _g4_s2 ? (32u + sizeof(_g4_t_v10)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 32u);
+  alignas(16) g4_int128_t v8;
+  alignas(16) g4_int128_t v9;
+  int v10;
 
   v4 = sub_D8C1A0(*(uint32_t *)a2, *((uint32_t *)a2 + 1), a3);
   v8 = 0;

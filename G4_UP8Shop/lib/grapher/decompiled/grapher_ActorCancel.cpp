@@ -41,43 +41,17 @@ int grapher::ActorCancel::Init(grapher::ActorCancel::Self *self)
   void *v7;
   int result;
   void *v9;
-  typedef void *_g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13[4];
-  typedef int _g4_t_v14[2];
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20[4];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v10)) > _g4_s0 ? (0u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v11)) > _g4_s1 ? (16u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v12)) > _g4_s2 ? (20u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v13)) > _g4_s3 ? (32u + sizeof(_g4_t_v13)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v14)) > _g4_s4 ? (48u + sizeof(_g4_t_v14)) : _g4_s4,
-    _g4_s6 = (56u + sizeof(_g4_t_v15)) > _g4_s5 ? (56u + sizeof(_g4_t_v15)) : _g4_s5,
-    _g4_s7 = (60u + sizeof(_g4_t_v16)) > _g4_s6 ? (60u + sizeof(_g4_t_v16)) : _g4_s6,
-    _g4_s8 = (64u + sizeof(_g4_t_v17)) > _g4_s7 ? (64u + sizeof(_g4_t_v17)) : _g4_s7,
-    _g4_s9 = (68u + sizeof(_g4_t_v18)) > _g4_s8 ? (68u + sizeof(_g4_t_v18)) : _g4_s8,
-    _g4_s10 = (72u + sizeof(_g4_t_v19)) > _g4_s9 ? (72u + sizeof(_g4_t_v19)) : _g4_s9,
-    _g4_s11 = (76u + sizeof(_g4_t_v20)) > _g4_s10 ? (76u + sizeof(_g4_t_v20)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 0u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 16u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 20u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 32u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 48u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 56u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 60u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 64u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 68u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 72u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 76u);
+  void *v10;
+  alignas(16) int v11;
+  int v12;
+  alignas(16) int v13[4];
+  alignas(16) int v14[2];
+  alignas(8) int v15;
+  int v16;
+  alignas(16) int v17;
+  int v18;
+  alignas(8) int v19;
+  int v20[4];
 
   grapher::ActorBase::SetArraySize(self, 3, 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), "CANCEL", (int)(uintptr_t)(&v11));

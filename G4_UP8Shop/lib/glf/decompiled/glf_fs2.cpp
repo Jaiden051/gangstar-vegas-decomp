@@ -3887,28 +3887,18 @@ bool glf::fs2::FileSystemPosix::Remove(glf::fs2::FileSystemPosix::Self *self, co
   const char *filename;
   int v6;
   const char *v7;
-  typedef char _g4_t_v8;
-  typedef bool _g4_t_v9;
-  typedef uint8_t _g4_t_v10[8];
-  typedef uint32_t _g4_t_v11[5];
-  typedef int _g4_t_v12;
-  typedef uint8_t _g4_t_v13[20];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (8u + sizeof(_g4_t_v8)) > _g4_s0 ? (8u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v9)) > _g4_s1 ? (15u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v10)) > _g4_s2 ? (28u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v11)) > _g4_s3 ? (36u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (56u + sizeof(_g4_t_v12)) > _g4_s4 ? (56u + sizeof(_g4_t_v12)) : _g4_s4,
-    _g4_s6 = (88u + sizeof(_g4_t_v13)) > _g4_s5 ? (88u + sizeof(_g4_t_v13)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 15u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 36u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 56u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 88u);
+  char v8;
+  bool v9;
+  alignas(4) uint8_t v10[8];
+  union {
+    alignas(4) uint8_t _g4_raw[72];
+    uint32_t _m0[5];
+    struct { uint8_t _p[20]; int _m; } _s1;
+    struct { uint8_t _p[52]; uint8_t _m[20]; } _s2;
+  } _g4_u0;
+  uint32_t (&v11)[5] = _g4_u0._m0;
+  int &v12 = _g4_u0._s1._m;
+  uint8_t (&v13)[20] = _g4_u0._s2._m;
 
   glf::fs2::FileSystem::GetStatus((glf::fs2::FileSystem::Self *)v11, self, a2);
   if ( v11[0] == 3 )

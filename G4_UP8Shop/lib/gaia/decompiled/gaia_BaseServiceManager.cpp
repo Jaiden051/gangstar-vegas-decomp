@@ -335,13 +335,7 @@ void gaia::BaseServiceManager::Destroy_ea14aa9a0(gaia::BaseServiceManager::Self 
 // ----------------------------------------------------------------------------
 int gaia::BaseServiceManager::GetCredentialString(int a1, uint32_t *a2)
 {
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v3;
 
   if ( *a2 == 19 )
     g4_std::string::construct_from_cstr(a1, "android", (int)(uintptr_t)(&v3));

@@ -524,13 +524,7 @@ int sub_1AD3C80(int a1, int a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_1AD3CD0()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  union { alignas(16) int v1; uint8_t _g4_pad_v1[22]; };
 
   hkClass::Construct(
     (hkClass::Self *)&hkpTriSampledHeightFieldCollectionClass,
@@ -1438,13 +1432,7 @@ void (**sub_1AE8FA0(int a1, int a2))(hkpSampledHeightFieldShape::Self *__hidden 
 // ============================================================================
 uint32_t *sub_1AE9010()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  union { alignas(16) int v1; uint8_t _g4_pad_v1[9]; };
 
   hkClass::Construct(
     (hkClass::Self *)&hkpSampledHeightFieldShapeCoarseMinMaxLevelClass,
@@ -1556,13 +1544,7 @@ int sub_1AEB520(int a1, int a2)
 // ============================================================================
 uint32_t *sub_1AEB590()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  union { alignas(16) int v1; uint8_t _g4_pad_v1[60]; };
 
   dword_20D09A8 = (int)hkpMeshShapeMeshShapeIndexStridingTypeEnum;
   dword_20D09C0 = (int)hkpMeshShapeMeshShapeMaterialIndexStridingTypeEnum;

@@ -2026,34 +2026,21 @@ void vox::DecoderNativeCursor::Construct(int a1, int a2, int a3)
   vox::VoxThread::Self *v18;
   vox::NativeSubDecoderMPCState::Self *v19;
   vox::NativeSubDecoderMPCState::Self *v20;
-  typedef vox::VoxThread::Self *_g4_t_v21;
-  typedef vox::NativePlaylistsManager::Self *_g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int *_g4_t_v28;
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (8u + sizeof(_g4_t_v21)) > _g4_s0 ? (8u + sizeof(_g4_t_v21)) : _g4_s0,
-    _g4_s2 = (64u + sizeof(_g4_t_v22)) > _g4_s1 ? (64u + sizeof(_g4_t_v22)) : _g4_s1,
-    _g4_s3 = (76u + sizeof(_g4_t_v23)) > _g4_s2 ? (76u + sizeof(_g4_t_v23)) : _g4_s2,
-    _g4_s4 = (88u + sizeof(_g4_t_v24)) > _g4_s3 ? (88u + sizeof(_g4_t_v24)) : _g4_s3,
-    _g4_s5 = (92u + sizeof(_g4_t_v25)) > _g4_s4 ? (92u + sizeof(_g4_t_v25)) : _g4_s4,
-    _g4_s6 = (96u + sizeof(_g4_t_v26)) > _g4_s5 ? (96u + sizeof(_g4_t_v26)) : _g4_s5,
-    _g4_s7 = (100u + sizeof(_g4_t_v27)) > _g4_s6 ? (100u + sizeof(_g4_t_v27)) : _g4_s6,
-    _g4_s8 = (112u + sizeof(_g4_t_v28)) > _g4_s7 ? (112u + sizeof(_g4_t_v28)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 8u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 64u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 76u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 88u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 92u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 96u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 100u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 112u);
+  vox::VoxThread::Self *v21;
+  vox::NativePlaylistsManager::Self *v22;
+  int v23;
+  union {
+    alignas(8) uint8_t _g4_raw[16];
+    int _m0;
+    struct { uint8_t _p[4]; int _m; } _s1;
+    struct { uint8_t _p[8]; int _m; } _s2;
+    struct { uint8_t _p[12]; int _m; } _s3;
+  } _g4_u0;
+  int &v24 = _g4_u0._m0;
+  int &v25 = _g4_u0._s1._m;
+  int &v26 = _g4_u0._s2._m;
+  int &v27 = _g4_u0._s3._m;
+  int *v28;
 
   v28 = &a1;
   v3 = a1;

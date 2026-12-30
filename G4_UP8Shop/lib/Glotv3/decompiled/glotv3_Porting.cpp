@@ -62,25 +62,16 @@ int glotv3::Porting::DecodeBase64DecryptXXTEA(uint32_t *a1, void **a2)
   void *v11;
   void *v12;
   int v13;
-  typedef const unsigned int *_g4_t_v14;
-  typedef unsigned int _g4_t_v15;
-  typedef glotv3::TrackingManager::Self *_g4_t_v16;
-  typedef volatile int32_t *_g4_t_v17;
-  typedef unsigned int _g4_t_v18[7];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v14)) > _g4_s0 ? (4u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v15)) > _g4_s1 ? (28u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (40u + sizeof(_g4_t_v16)) > _g4_s2 ? (40u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v17)) > _g4_s3 ? (44u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v18)) > _g4_s4 ? (48u + sizeof(_g4_t_v18)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 4u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 28u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 40u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 44u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 48u);
+  const unsigned int *v14;
+  unsigned int v15;
+  union {
+    alignas(8) uint8_t _g4_raw[8];
+    glotv3::TrackingManager::Self *_m0;
+    struct { uint8_t _p[4]; volatile int32_t *_m; } _s1;
+  } _g4_u0;
+  glotv3::TrackingManager::Self *&v16 = _g4_u0._m0;
+  volatile int32_t *&v17 = _g4_u0._s1._m;
+  alignas(16) unsigned int v18[7];
 
   if ( *(uint32_t *)(*a1 - 12) == 0 )
   {
@@ -277,16 +268,8 @@ int glotv3::Porting::GetPlatform()
 // ----------------------------------------------------------------------------
 glotv3::Porting::Self * glotv3::Porting::GetPlatformString(glotv3::Porting::Self *self)
 {
-  typedef int _g4_t_v2;
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (11u + sizeof(_g4_t_v2)) > _g4_s0 ? (11u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v3)) > _g4_s1 ? (12u + sizeof(_g4_t_v3)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 11u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v2;
+  int v3;
 
   switch ( glotv3::Porting::GetPlatform() )
   {

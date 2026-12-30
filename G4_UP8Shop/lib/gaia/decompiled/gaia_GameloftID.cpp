@@ -511,16 +511,8 @@ void * gaia::GameloftID::DecodeAndDecryptIDData(int *a1, unsigned int a2)
   size_t n;
   uint8_t *v4;
   void *v5;
-  typedef void *_g4_t_v7;
-  typedef int _g4_t_v8[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (27u + sizeof(_g4_t_v8)) > _g4_s1 ? (27u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 27u);
+  void *v7;
+  int v8[4];
 
   DecodedBase64DataSize = glwebtools::Codec::GetDecodedBase64DataSize(a1, 0);
   n = DecodedBase64DataSize + 1;
@@ -886,16 +878,8 @@ int gaia::GameloftID::ResetDeviceGLUID()
   SecureStorageManager::Self *v1;
   SecureStorageManager::Self *v2;
   SecureStorageManager::Self *v3;
-  typedef uint8_t _g4_t_v5[5];
-  typedef int _g4_t_v6[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (7u + sizeof(_g4_t_v5)) > _g4_s0 ? (7u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v6)) > _g4_s1 ? (12u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 7u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  uint8_t v5[5];
+  int v6[4];
 
   glwebtools::Mutex::Lock((glwebtools::Mutex::Self *)&gaia::GameloftID::s_mutex);
   gaia::GameloftID::DeleteGLUIDFromOldLocations();
@@ -1558,16 +1542,8 @@ DataSharing::Self * gaia::GameloftID::Android_Generate_GLUIDs_At_First_Launch()
 // ----------------------------------------------------------------------------
 gaia::GameloftID::Self * gaia::GameloftID::Android_RetrieveEncryptionKeyGLUID(gaia::GameloftID::Self *self)
 {
-  typedef uint8_t _g4_t_v2[5];
-  typedef int _g4_t_v3[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (7u + sizeof(_g4_t_v2)) > _g4_s0 ? (7u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v3)) > _g4_s1 ? (12u + sizeof(_g4_t_v3)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 7u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  uint8_t v2[5];
+  int v3[4];
 
   gaia::GameloftID::Android_Generate_GLUIDs_At_First_Launch();
   G4_PlatformLog(4, "HEI", "%d", 0);
@@ -1597,16 +1573,8 @@ gaia::GameloftID::Self * gaia::GameloftID::RetrieveEncryptionGLUID(gaia::Gamelof
 // ----------------------------------------------------------------------------
 gaia::GameloftID::Self * gaia::GameloftID::Android_RetrieveAnonymousGLUID(gaia::GameloftID::Self *self)
 {
-  typedef uint8_t _g4_t_v2[5];
-  typedef int _g4_t_v3[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (7u + sizeof(_g4_t_v2)) > _g4_s0 ? (7u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v3)) > _g4_s1 ? (12u + sizeof(_g4_t_v3)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 7u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  uint8_t v2[5];
+  int v3[4];
 
   gaia::GameloftID::Android_Generate_GLUIDs_At_First_Launch();
   G4_PlatformLog(4, "HEI", "%d", 0);

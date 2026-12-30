@@ -29,16 +29,8 @@ size_t glwebtools::ServerSideEventListener_CurlCB::DataWrite(glwebtools::ServerS
   glwebtools::Self *v7;
   bool IsOperationSuccess;
   uint32_t *v9;
-  typedef int _g4_t_v10;
-  typedef uint32_t _g4_t_v11[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (9u + sizeof(_g4_t_v10)) > _g4_s0 ? (9u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v11)) > _g4_s1 ? (12u + sizeof(_g4_t_v11)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 9u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
+  int v10;
+  uint32_t v11[4];
 
   v3 = 0;
   if ( *((uint8_t *)self + 4) != 0 )

@@ -14,13 +14,7 @@ extern "C" void g4r_c0e430(void);
 const char * sub_C0C730()
 {
   const char *result;
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v1)) > _g4_s0 ? (12u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 12u);
+  int v1;
 
   sub_1900D70(&unk_20DE764);
   __cxa_atexit((void (*)(void *))sub_19014D0, &unk_20DE764, &unk_20D1280);

@@ -3190,19 +3190,14 @@ int gameswf::ASObject::registerClass(int a1)
   int v12;
   int v13;
   char *v14;
-  typedef int (*_g4_t_v15)(int, char *);
-  typedef uint8_t _g4_t_v16[4];
-  typedef gameswf::RefCounted::Self *_g4_t_v17;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v15)) > _g4_s0 ? (8u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (36u + sizeof(_g4_t_v16)) > _g4_s1 ? (36u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (40u + sizeof(_g4_t_v17)) > _g4_s2 ? (40u + sizeof(_g4_t_v17)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 8u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 36u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 40u);
+  int (*v15)(int, char *);
+  union {
+    alignas(4) uint8_t _g4_raw[12];
+    uint8_t _m0[4];
+    struct { uint8_t _p[4]; gameswf::RefCounted::Self *_m; } _s1;
+  } _g4_u0;
+  uint8_t (&v16)[4] = _g4_u0._m0;
+  gameswf::RefCounted::Self *&v17 = _g4_u0._s1._m;
 
   result = gameswf::ASValue::setBool(*(gameswf::ASValue::Self **)a1, 0);
   if ( *(uint32_t *)(a1 + 16) != 2 )

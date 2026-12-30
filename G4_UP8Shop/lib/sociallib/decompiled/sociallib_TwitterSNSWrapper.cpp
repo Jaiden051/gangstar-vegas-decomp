@@ -237,16 +237,13 @@ void sociallib::TwitterSNSWrapper::getUserNames(sociallib::TwitterSNSWrapper::Se
   uint32_t *v4;
   uint32_t *v5;
   uint32_t *v6;
-  typedef void *_g4_t_v7;
-  typedef uint8_t *_g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v7)) > _g4_s0 ? (4u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v8)) > _g4_s1 ? (8u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
+  union {
+    alignas(4) uint8_t _g4_raw[12];
+    void *_m0;
+    struct { uint8_t _p[4]; uint8_t *_m; } _s1;
+  } _g4_u0;
+  void *&v7 = _g4_u0._m0;
+  uint8_t *&v8 = _g4_u0._s1._m;
 
   sociallib::SNSRequestState::getParamListSize(a2);
   sociallib::SNSRequestState::getParamType(a2);
