@@ -45,3 +45,9 @@ void ActorGameBase::VerifyLayout()
     static_assert(alignof(ActorGameBase) == 4, "ActorGameBase align mismatch");
     static_assert(offsetof(TailProbe<ActorGameBase>, tail) == 52, "ActorGameBase dsize mismatch");
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-7: Grapher & TU20 Middleware) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205D6A8, _ZTV13ActorGameBase, 8); // [ZTV_PRIMARY] 0x205d6a8
+// Bound 1 strong GLOBAL GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

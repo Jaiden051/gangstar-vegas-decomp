@@ -31,7 +31,7 @@ int32_t    g4r_ca3fc0(uint32_t *g4p_this, uint32_t *g4p_a2, int32_t g4p_a3);
 int32_t    g4r_ca4c40(uint32_t *g4p_this, uint32_t *g4p_a2);
 void       g4r_cb91d0(void);
 int32_t    g4r_cb9af0(int32_t g4p_a1, char *g4p_a2, int32_t g4p_a3);
-int32_t    g4r_cbfb40(uint32_t *g4p_a1, int64_t g4p_a2, int64_t g4p_a3, int64_t g4p_a4);
+int32_t    g4r_cbfb40(uint32_t *g4p_a1, int64_t g4p_a2, int64_t g4p_a3, int32_t g4p_a4);
 int64_t    g4r_cc00e0(uint32_t *g4p_this, void *g4p_a2, int64_t g4p_a3);
 int32_t    g4r_cc0b70(void **g4p_a1, char *g4p_file, void *g4p_a3);
 void       g4r_cc1a30(uint32_t *g4p_this);
@@ -189,12 +189,12 @@ ByteArrayReader<Alloc>::~ByteArrayReader() = default;
 
 template <typename Alloc>
 void *ByteArrayReader<Alloc>::GetData() {
-    return reinterpret_cast<void *>(static_cast<uintptr_t>(m_begin));
+    return reinterpret_cast<void *>(static_cast<uintptr_t>(m_cur));
 }
 
 template <typename Alloc>
 const void *ByteArrayReader<Alloc>::GetData() const {
-    return reinterpret_cast<const void *>(static_cast<uintptr_t>(m_begin));
+    return reinterpret_cast<const void *>(static_cast<uintptr_t>(m_cur));
 }
 
 template <typename Alloc>
@@ -214,17 +214,17 @@ ByteArrayWriter<Container>::~ByteArrayWriter() {
 
 template <typename Container>
 void *ByteArrayWriter<Container>::GetData() {
-    return reinterpret_cast<void *>(static_cast<uintptr_t>(m_vec[0]));
+    return m_size != 0 ? reinterpret_cast<void *>(static_cast<uintptr_t>(m_vec[0])) : nullptr;
 }
 
 template <typename Container>
 const void *ByteArrayWriter<Container>::GetData() const {
-    return reinterpret_cast<const void *>(static_cast<uintptr_t>(m_vec[0]));
+    return m_size != 0 ? reinterpret_cast<const void *>(static_cast<uintptr_t>(m_vec[0])) : nullptr;
 }
 
 template <typename Container>
 unsigned int ByteArrayWriter<Container>::Size() const {
-    return m_vec[1] - m_vec[0];
+    return m_size;
 }
 
 template struct ByteArrayWriter<std::vector<unsigned char>>;
@@ -606,7 +606,7 @@ int FileDevice::Close() { return FileDevice::Close(reinterpret_cast<FileDevice::
 int FileDevice::Open(const void * /*path*/, int /*mode*/) { return FileDevice::Open(); }
 void *FileDevice::Map(int64_t offset, int64_t len, int32_t mode) {
     return reinterpret_cast<void *>(static_cast<uintptr_t>(
-        g4r_cbfb40(reinterpret_cast<uint32_t *>(this), offset, len, static_cast<int64_t>(mode))));
+        g4r_cbfb40(reinterpret_cast<uint32_t *>(this), offset, len, mode)));
 }
 G4GlfSret8 FileDevice::GetAbsolutePath() const {
     G4GlfSret8 ret;
@@ -882,7 +882,7 @@ RecursiveDir::~RecursiveDir() {
         g4_release_refcounted(*it);
     }
     if (m_stackStart != nullptr) {
-        opDelete(m_stackStart);
+        ::opDelete(m_stackStart);
         m_stackStart = nullptr;
     }
 }
@@ -1070,7 +1070,7 @@ Logger::~Logger() {
 void InputDevice::ResetFrame() {
     InputDevice::ResetFrame(reinterpret_cast<InputDevice::Self *>(this));
 }
-void InputDevice::ReservedSlot2() {}
+int InputDevice::ReservedSlot2() { return 0; }
 int InputDevice::PreSendEvent(void * /*ev*/) {
     return InputDevice::PreSendEvent();
 }
@@ -1185,7 +1185,7 @@ namespace FunctionalTest {
 void TakeScreenshot::Screenshot(const char * /*path*/) {
     TakeScreenshot::Screenshot();
 }
-TakeScreenshot::~TakeScreenshot() = default;
+TakeScreenshot::~TakeScreenshot() { sTakeScreenshotRef = 0; }
 } // namespace FunctionalTest
 
 // [93] glf::debugger::Tweakable (unified with Wave 20 GlfTweakableBase)
@@ -1389,3 +1389,81 @@ static_assert(offsetof(glf::fs2::DirWithSearchPaths, m_mountListNext) == 0x45c, 
 #undef G4_GLF_CHECK
 
 } // namespace glf
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-6: GLF Core & Custom Streams) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2048D28, _ZTVN3glf10FileStreamE, 8); // [ZTV_PRIMARY] 0x2048d28
+G4_BIND_VTABLE(off_2059FC8, _ZTVN3glf15TaskHandlerBaseE, 8); // [ZTV_PRIMARY] 0x2059fc8
+G4_BIND_VTABLE(off_2068D68, _ZTVN3glf8Thread4kE, 8); // [ZTV_PRIMARY] 0x2068d68
+G4_BIND_VTABLE(off_206A3C8, _ZTVN3glf8RunnableE, 8); // [ZTV_PRIMARY] 0x206a3c8
+G4_BIND_VTABLE(off_206D360, _ZTVN3glf16AppEventReceiverE, 8); // [ZTV_PRIMARY] 0x206d360
+G4_BIND_VTABLE(off_206D388, _ZTVN3glf3io26DeviceE, 8); // [ZTV_PRIMARY] 0x206d388
+G4_BIND_VTABLE(off_206D3E8, _ZTVN3glf3AppE, 8); // [ZTV_PRIMARY] 0x206d3e8
+G4_BIND_VTABLE(off_206D428, _ZTVN3glf13EventReceiverE, 8); // [ZTV_PRIMARY] 0x206d428
+G4_BIND_VTABLE(off_206D470, _ZTVN3glf10RefCountedE, 8); // [ZTV_PRIMARY] 0x206d470
+G4_BIND_VTABLE(off_206D4A8, _ZTVN3glf11ImplAppBaseE, 8); // [ZTV_PRIMARY] 0x206d4a8
+G4_BIND_VTABLE(off_206D4C8, _ZTVN3glf3App4ImplE, 8); // [ZTV_PRIMARY] 0x206d4c8
+G4_BIND_VTABLE(off_206D500, _ZTVN3glf11GlobalsBaseE, 8); // [ZTV_PRIMARY] 0x206d500
+G4_BIND_VTABLE(off_206D520, _ZTVN3glf7GlobalsE, 8); // [ZTV_PRIMARY] 0x206d520
+G4_BIND_VTABLE(off_206D558, _ZTVN3glf8ScopeMsgE, 8); // [ZTV_PRIMARY] 0x206d558
+G4_BIND_VTABLE(off_206D5C8, _ZTVN3glf12EventManagerE, 8); // [ZTV_PRIMARY] 0x206d5c8
+G4_BIND_VTABLE(off_206D5E8, _ZTVN3glf12WaitForFrameE, 8); // [ZTV_PRIMARY] 0x206d5e8
+G4_BIND_VTABLE(off_206D648, _ZTVN3glf5MacroE, 8); // [ZTV_PRIMARY] 0x206d648
+G4_BIND_VTABLE(off_206D668, _ZTVN3glf13WaitConditionE, 8); // [ZTV_PRIMARY] 0x206d668
+G4_BIND_VTABLE(off_206D830, _ZTVN3glf15EventSerializerE, 8); // [ZTV_PRIMARY] 0x206d830
+G4_BIND_VTABLE(off_206D848, _ZTVN3glf18AppEventSerializerE, 8); // [ZTV_PRIMARY] 0x206d848
+G4_BIND_VTABLE(off_206D878, _ZTVN3glf9ByteArrayE, 8); // [ZTV_PRIMARY] 0x206d878
+G4_BIND_VTABLE(off_206D8C8, _ZTVN3glf16NotificationBaseE, 8); // [ZTV_PRIMARY] 0x206d8c8
+G4_BIND_VTABLE(off_206D8F0, _ZTVN3glf6ThreadE, 8); // [ZTV_PRIMARY] 0x206d8f0
+G4_BIND_VTABLE(off_206D928, _ZTVN3glf6thread8ImplBaseE, 8); // [ZTV_PRIMARY] 0x206d928
+G4_BIND_VTABLE(off_206D968, _ZTVN3glf6Thread4ImplE, 8); // [ZTV_PRIMARY] 0x206d968
+G4_BIND_VTABLE(off_206D9E8, _ZTVN3glf4core10CZipReaderE, 8); // [ZTV_PRIMARY] 0x206d9e8
+G4_BIND_VTABLE(off_206DA28, _ZTVN3glf4core14FromVoxArchiveE, 8); // [ZTV_PRIMARY] 0x206da28
+G4_BIND_VTABLE(off_206DA68, _ZTVN3glf4core11FileArchiveE, 8); // [ZTV_PRIMARY] 0x206da68
+G4_BIND_VTABLE(off_206DA98, _ZTVN3glf14FunctionalTest14TakeScreenshotE, 8); // [ZTV_PRIMARY] 0x206da98
+G4_BIND_VTABLE(off_206DB28, _ZTVN3glf20OutputDebugLogStreamE, 8); // [ZTV_PRIMARY] 0x206db28
+G4_BIND_VTABLE(off_206DB48, _ZTVN3glf15StdOutLogStreamE, 8); // [ZTV_PRIMARY] 0x206db48
+G4_BIND_VTABLE(off_206DB68, _ZTVN3glf15StdErrLogStreamE, 8); // [ZTV_PRIMARY] 0x206db68
+G4_BIND_VTABLE(off_206DB88, _ZTVN3glf11NsLogStreamE, 8); // [ZTV_PRIMARY] 0x206db88
+G4_BIND_VTABLE(off_206DBA8, _ZTVN3glf12LogCatStreamE, 8); // [ZTV_PRIMARY] 0x206dba8
+G4_BIND_VTABLE(off_206DBC8, _ZTVN3glf13FileLogStreamE, 8); // [ZTV_PRIMARY] 0x206dbc8
+G4_BIND_VTABLE(off_206DBE8, _ZTVN3glf11MultiStreamE, 8); // [ZTV_PRIMARY] 0x206dbe8
+G4_BIND_VTABLE(off_206DC08, _ZTVN3glf6LoggerE, 8); // [ZTV_PRIMARY] 0x206dc08
+G4_BIND_VTABLE(off_206DC28, _ZTVN3glf9LogStreamE, 8); // [ZTV_PRIMARY] 0x206dc28
+G4_BIND_VTABLE(off_206DC60, _ZTVN3glf8debugger9TweakableE, 8); // [ZTV_PRIMARY] 0x206dc60
+G4_BIND_VTABLE(off_206DCA8, _ZTVN3glf3fs210FileSystemE, 8); // [ZTV_PRIMARY] 0x206dca8
+G4_BIND_VTABLE(off_206DCF0, _ZTVN3glf3fs217LockedSearchPathsE, 8); // [ZTV_PRIMARY] 0x206dcf0
+G4_BIND_VTABLE(off_206DD28, _ZTVN3glf3fs215FileSystemPosixE, 8); // [ZTV_PRIMARY] 0x206dd28
+G4_BIND_VTABLE(off_206DD70, _ZTVN3glf13ErrorCategoryE, 8); // [ZTV_PRIMARY] 0x206dd70
+G4_BIND_VTABLE(off_206DD90, _ZTVN3glf3fs224SystemErrorCategoryPosixE, 8); // [ZTV_PRIMARY] 0x206dd90
+G4_BIND_VTABLE(off_206DDC8, _ZTVN3glf3fs214DirectoryPosixE, 8); // [ZTV_PRIMARY] 0x206ddc8
+G4_BIND_VTABLE(off_206DE28, _ZTVN3glf3fs29IndexDataE, 8); // [ZTV_PRIMARY] 0x206de28
+G4_BIND_VTABLE(off_206E038, _ZTVN3glf12InputManagerE, 8); // [ZTV_PRIMARY] 0x206e038
+G4_BIND_VTABLE(off_206E068, _ZTVN3glf5input8ImplBaseE, 8); // [ZTV_PRIMARY] 0x206e068
+G4_BIND_VTABLE(off_206E0A8, _ZTVN3glf12InputManager4ImplE, 8); // [ZTV_PRIMARY] 0x206e0a8
+G4_BIND_VTABLE(off_206E148, _ZTVN3glf14FileStreamImplE, 8); // [ZTV_PRIMARY] 0x206e148
+G4_BIND_VTABLE(off_206E1A8, _ZTVN3glf18FileStreamImplBaseE, 8); // [ZTV_PRIMARY] 0x206e1a8
+G4_BIND_VTABLE(off_206E1E8, _ZTVN3glf14FileStreamImpl4ImplE, 8); // [ZTV_PRIMARY] 0x206e1e8
+G4_BIND_VTABLE(off_206E228, _ZTVN3glf20FileStreamSystemImplE, 8); // [ZTV_PRIMARY] 0x206e228
+G4_BIND_VTABLE(off_206E2A0, _ZTVN3glf15ReadASyncThreadE, 8); // [ZTV_PRIMARY] 0x206e2a0
+G4_BIND_VTABLE(off_206E2E8, _ZTVN3glf10FsImplBaseE, 8); // [ZTV_PRIMARY] 0x206e2e8
+G4_BIND_VTABLE(off_206E328, _ZTVN3glf2Fs4ImplE, 8); // [ZTV_PRIMARY] 0x206e328
+G4_BIND_VTABLE(off_206E3A8, _ZTVN3glf12MemoryStreamE, 8); // [ZTV_PRIMARY] 0x206e3a8
+G4_BIND_VTABLE(off_206E448, _ZTVN3glf6StreamE, 8); // [ZTV_PRIMARY] 0x206e448
+G4_BIND_VTABLE(off_206E488, _ZTVN3glf8IOStreamE, 8); // [ZTV_PRIMARY] 0x206e488
+G4_BIND_VTABLE(off_206E4E8, _ZTVN3glf3io210FileDeviceE, 8); // [ZTV_PRIMARY] 0x206e4e8
+G4_BIND_VTABLE(off_206E588, _ZTVN3glf3io29FilePosixE, 8); // [ZTV_PRIMARY] 0x206e588
+G4_BIND_VTABLE(off_206E620, _ZTVN3glf6remote10ControllerE, 8); // [ZTV_PRIMARY] 0x206e620
+G4_BIND_VTABLE(off_206E678, _ZTVN3glf4TaskE, 8); // [ZTV_PRIMARY] 0x206e678
+G4_BIND_VTABLE(off_206E6A8, _ZTVN3glf13TaskConditionE, 8); // [ZTV_PRIMARY] 0x206e6a8
+G4_BIND_VTABLE(off_206E6C8, _ZTVN3glf14TaskThreadImplE, 8); // [ZTV_PRIMARY] 0x206e6c8
+G4_BIND_VTABLE(off_206E728, _ZTVN3glf3fs23DirE, 8); // [ZTV_PRIMARY] 0x206e728
+G4_BIND_VTABLE(off_206E768, _ZTVN3glf3fs212RecursiveDirE, 8); // [ZTV_PRIMARY] 0x206e768
+G4_BIND_VTABLE(off_206E7A8, _ZTVN3glf3fs216DirectoryIndexedE, 8); // [ZTV_PRIMARY] 0x206e7a8
+G4_BIND_VTABLE(off_206E7E8, _ZTVN3glf3fs218DirWithSearchPathsE, 8); // [ZTV_PRIMARY] 0x206e7e8
+G4_BIND_VTABLE(off_206E820, _ZTVN3glf14SystemCategoryE, 8); // [ZTV_PRIMARY] 0x206e820
+G4_BIND_VTABLE(off_206E868, _ZTVN3glf3io24FileE, 8); // [ZTV_PRIMARY] 0x206e868
+G4_BIND_VTABLE(off_206E900, _ZTVN3glf6SocketE, 8); // [ZTV_PRIMARY] 0x206e900
+G4_BIND_VTABLE(off_2090070, _ZTVN3glf9Thread16kE, 8); // [ZTV_PRIMARY] 0x2090070
+// Bound 73 strong GLOBAL GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

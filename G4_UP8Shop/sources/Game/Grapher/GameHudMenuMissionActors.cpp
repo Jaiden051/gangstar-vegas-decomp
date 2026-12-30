@@ -212,3 +212,31 @@ void VerifyGameHudMenuMissionActorsLayout() {
     static_assert(offsetof(TailProbe<ActorGameTimer>, tail) == 65, "GameTimer dsize == 65");
     static_assert(offsetof(ActorGameHUDSetInteractionButton, m_field38) == 0x38, "InteractionButton MI +0x34 -> m_field38 +0x38");
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-7: Grapher & TU20 Middleware) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_206BA88, _ZTV13ActorGameMenu, 8); // [ZTV_PRIMARY] 0x206ba88
+G4_BIND_VTABLE(off_206BAC8, _ZTV18ActorGameMenuVideo, 8); // [ZTV_PRIMARY] 0x206bac8
+G4_BIND_VTABLE(off_206BB08, _ZTV21ActorGameMissionStart, 8); // [ZTV_PRIMARY] 0x206bb08
+G4_BIND_VTABLE(off_206BB48, _ZTV20ActorGameMissionStop, 8); // [ZTV_PRIMARY] 0x206bb48
+G4_BIND_VTABLE(off_206BB88, _ZTV22ActorGameMissionUnload, 8); // [ZTV_PRIMARY] 0x206bb88
+G4_BIND_VTABLE(off_206BBC8, _ZTV27ActorGameMissionIsCompleted, 8); // [ZTV_PRIMARY] 0x206bbc8
+G4_BIND_VTABLE(off_206BC08, _ZTV20ActorGameStartModule, 8); // [ZTV_PRIMARY] 0x206bc08
+G4_BIND_VTABLE(off_206C828, _ZTV12ActorGameHUD, 8); // [ZTV_PRIMARY] 0x206c828
+G4_BIND_VTABLE(off_206C868, _ZTV26ActorGameHUDFollowerStatus, 8); // [ZTV_PRIMARY] 0x206c868
+G4_BIND_VTABLE(off_206C8A8, _ZTV28ActorGameHUDRaceLockControls, 8); // [ZTV_PRIMARY] 0x206c8a8
+G4_BIND_VTABLE(off_206C8E8, _ZTV20ActorGameHUDControls, 8); // [ZTV_PRIMARY] 0x206c8e8
+G4_BIND_VTABLE(off_206C928, _ZTV23ActorGameHUDGenericText, 8); // [ZTV_PRIMARY] 0x206c928
+G4_BIND_VTABLE(off_206C968, _ZTV21ActorGameHUDHighlight, 8); // [ZTV_PRIMARY] 0x206c968
+G4_BIND_VTABLE(off_206C9A8, _ZTV32ActorGameHUDSetInteractionButton, 8); // [ZTV_PRIMARY] 0x206c9a8
+G4_BIND_VTABLE(off_206C9E0, _ZTV32ActorGameHUDSetInteractionButton, 64); // [ZTV_MI_SECONDARY] 0x206c9e0
+G4_BIND_VTABLE(off_206CA08, _ZTV19ActorGameHUDSetText, 8); // [ZTV_PRIMARY] 0x206ca08
+G4_BIND_VTABLE(off_206CA48, _ZTV24ActorGameHudSetObjective, 8); // [ZTV_PRIMARY] 0x206ca48
+G4_BIND_VTABLE(off_206CA88, _ZTV22ActorGameHudSetWarning, 8); // [ZTV_PRIMARY] 0x206ca88
+G4_BIND_VTABLE(off_206CAC8, _ZTV22ActorGameHUDSetVarText, 8); // [ZTV_PRIMARY] 0x206cac8
+G4_BIND_VTABLE(off_206CB08, _ZTV20ActorGameHUDTutorial, 8); // [ZTV_PRIMARY] 0x206cb08
+G4_BIND_VTABLE(off_206CB48, _ZTV14ActorGameTimer, 8); // [ZTV_PRIMARY] 0x206cb48
+G4_BIND_VTABLE(off_206CB88, _ZTV17ActorGameItemShop, 8); // [ZTV_PRIMARY] 0x206cb88
+G4_BIND_VTABLE(off_206CBC8, _ZTV19ActorGameSkillsMenu, 8); // [ZTV_PRIMARY] 0x206cbc8
+// Bound 23 strong GLOBAL GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

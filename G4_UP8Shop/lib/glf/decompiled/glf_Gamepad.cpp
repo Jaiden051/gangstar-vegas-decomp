@@ -394,4 +394,8 @@ void glf::Gamepad::Destroy_eacb4740(glf::Gamepad::Self *self)
   opDelete(self);
 }
 
-
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-6: GLF Core & Custom Streams) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_206E008, _ZTVN3glf7GamepadE, 8); // [ZTV_PRIMARY] 0x206e008
+// Bound 1 strong GLOBAL GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

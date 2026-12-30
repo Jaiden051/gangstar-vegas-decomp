@@ -136,4 +136,8 @@ void glf::Keyboard::Destroy_eacb46c0(glf::Keyboard::Self *self)
   opDelete(self);
 }
 
-
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-6: GLF Core & Custom Streams) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_206DFC8, _ZTVN3glf8KeyboardE, 8); // [ZTV_PRIMARY] 0x206dfc8
+// Bound 1 strong GLOBAL GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

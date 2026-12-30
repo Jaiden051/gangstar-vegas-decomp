@@ -280,3 +280,42 @@ void VerifyGameObjectAndPlayerActorsLayout() {
     static_assert(offsetof(ActorGameObjectMoveTo, m_quat8C) == 0x8c, "MoveTo::m_quat8C");
     static_assert(offsetof(ActorGameObjectMoveTo, m_field9C) == 0x9c, "MoveTo::m_field9C");
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-7: Grapher & TU20 Middleware) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205B8A8, _ZTV24ActorGamePlayerEquipGear, 8); // [ZTV_PRIMARY] 0x205b8a8
+G4_BIND_VTABLE(off_205B8E8, _ZTV27ActorGamePlayerGiveCurrency, 8); // [ZTV_PRIMARY] 0x205b8e8
+G4_BIND_VTABLE(off_205B928, _ZTV23ActorGamePlayerGiveItem, 8); // [ZTV_PRIMARY] 0x205b928
+G4_BIND_VTABLE(off_205B968, _ZTV25ActorGamePlayerRemoveItem, 8); // [ZTV_PRIMARY] 0x205b968
+G4_BIND_VTABLE(off_205B9A8, _ZTV26ActorGamePlayerGiveRespect, 8); // [ZTV_PRIMARY] 0x205b9a8
+G4_BIND_VTABLE(off_205B9E8, _ZTV27ActorGamePlayerSetThrowable, 8); // [ZTV_PRIMARY] 0x205b9e8
+G4_BIND_VTABLE(off_206BC48, _ZTV26ActorGameObjectApplyDamage, 8); // [ZTV_PRIMARY] 0x206bc48
+G4_BIND_VTABLE(off_206BC88, _ZTV21ActorGameObjectAttach, 8); // [ZTV_PRIMARY] 0x206bc88
+G4_BIND_VTABLE(off_206BCC8, _ZTV29ActorGameObjectConvertToAsset, 8); // [ZTV_PRIMARY] 0x206bcc8
+G4_BIND_VTABLE(off_206BD08, _ZTV20ActorGameObjectCount, 8); // [ZTV_PRIMARY] 0x206bd08
+G4_BIND_VTABLE(off_206BD48, _ZTV21ActorGameObjectEnable, 8); // [ZTV_PRIMARY] 0x206bd48
+G4_BIND_VTABLE(off_206BD88, _ZTV19ActorGameObjectHide, 8); // [ZTV_PRIMARY] 0x206bd88
+G4_BIND_VTABLE(off_206BDC8, _ZTV21ActorGameObjectExists, 8); // [ZTV_PRIMARY] 0x206bdc8
+G4_BIND_VTABLE(off_206BE08, _ZTV25ActorGameObjectFindRandom, 8); // [ZTV_PRIMARY] 0x206be08
+G4_BIND_VTABLE(off_206BE48, _ZTV26ActorGameObjectGetProperty, 8); // [ZTV_PRIMARY] 0x206be48
+G4_BIND_VTABLE(off_206BE88, _ZTV25ActorGameObjectGiveHealth, 8); // [ZTV_PRIMARY] 0x206be88
+G4_BIND_VTABLE(off_206BEC8, _ZTV24ActorGameObjectGetHealth, 8); // [ZTV_PRIMARY] 0x206bec8
+G4_BIND_VTABLE(off_206BF08, _ZTV24ActorGameObjectHighlight, 8); // [ZTV_PRIMARY] 0x206bf08
+G4_BIND_VTABLE(off_206BF48, _ZTV19ActorGameObjectList, 8); // [ZTV_PRIMARY] 0x206bf48
+G4_BIND_VTABLE(off_206BF88, _ZTV21ActorGameObjectMoveTo, 8); // [ZTV_PRIMARY] 0x206bf88
+G4_BIND_VTABLE(off_206BFC8, _ZTV26ActorGameObjectReplacement, 8); // [ZTV_PRIMARY] 0x206bfc8
+G4_BIND_VTABLE(off_206C008, _ZTV22ActorGameObjectSetAnim, 8); // [ZTV_PRIMARY] 0x206c008
+G4_BIND_VTABLE(off_206C048, _ZTV26ActorGameObjectSetProperty, 8); // [ZTV_PRIMARY] 0x206c048
+G4_BIND_VTABLE(off_206C088, _ZTV19ActorGameObjectStop, 8); // [ZTV_PRIMARY] 0x206c088
+G4_BIND_VTABLE(off_206C0C8, _ZTV23ActorGameObjectTeleport, 8); // [ZTV_PRIMARY] 0x206c0c8
+G4_BIND_VTABLE(off_206C108, _ZTV31ActorGamePlayerTeleportToEstate, 8); // [ZTV_PRIMARY] 0x206c108
+G4_BIND_VTABLE(off_206C148, _ZTV27ActorGameObjectTestProperty, 8); // [ZTV_PRIMARY] 0x206c148
+G4_BIND_VTABLE(off_206C188, _ZTV31ActorGameObjectToggleCollisions, 8); // [ZTV_PRIMARY] 0x206c188
+G4_BIND_VTABLE(off_206C1C8, _ZTV28ActorGameObjectSetMovability, 8); // [ZTV_PRIMARY] 0x206c1c8
+G4_BIND_VTABLE(off_206C208, _ZTV32ActorGameObjectToggleImmobilized, 8); // [ZTV_PRIMARY] 0x206c208
+G4_BIND_VTABLE(off_206C248, _ZTV35ActorGameObjectToggleIndestructible, 8); // [ZTV_PRIMARY] 0x206c248
+G4_BIND_VTABLE(off_206C288, _ZTV26ActorGameObjectToggleSpawn, 8); // [ZTV_PRIMARY] 0x206c288
+G4_BIND_VTABLE(off_206C2C8, _ZTV31ActorGameObjectToggleTargetable, 8); // [ZTV_PRIMARY] 0x206c2c8
+G4_BIND_VTABLE(off_206C308, _ZTV20ActorGameObjectValue, 8); // [ZTV_PRIMARY] 0x206c308
+// Bound 34 strong GLOBAL GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

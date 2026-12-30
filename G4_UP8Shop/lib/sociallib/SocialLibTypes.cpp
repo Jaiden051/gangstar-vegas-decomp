@@ -861,3 +861,20 @@ static_assert(sizeof(TestSNSWrapper) == 4 && alignof(TestSNSWrapper) == 4 && off
 static_assert(sizeof(TwitterSNSWrapper) == 4 && alignof(TwitterSNSWrapper) == 4 && offsetof(TailProbe<TwitterSNSWrapper>, m_tailProbe) == 4, "sociallib::TwitterSNSWrapper layout");
 
 } // namespace sociallib
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-5: Middleware & Online SDKs) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2094EF0, _ZTVN9sociallib18ClientSNSInterfaceE, 8); // [ZTV_PRIMARY] 0x2094ef0
+G4_BIND_VTABLE(off_2094F28, _ZTVN9sociallib17GameAPISNSWrapperE, 8); // [ZTV_PRIMARY] 0x2094f28
+G4_BIND_VTABLE(off_2095068, _ZTVN9sociallib14SNSWrapperBaseE, 8); // [ZTV_PRIMARY] 0x2095068
+G4_BIND_VTABLE(off_20951A8, _ZTVN9sociallib24EmailPhonebookSNSWrapperE, 8); // [ZTV_PRIMARY] 0x20951a8
+G4_BIND_VTABLE(off_20952E8, _ZTVN9sociallib18FacebookSNSWrapperE, 8); // [ZTV_PRIMARY] 0x20952e8
+G4_BIND_VTABLE(off_2095428, _ZTVN9sociallib20GameCenterSNSWrapperE, 8); // [ZTV_PRIMARY] 0x2095428
+G4_BIND_VTABLE(off_2095558, _ZTVN9sociallib20CDynamicMemoryStreamE, 8); // [ZTV_PRIMARY] 0x2095558
+G4_BIND_VTABLE(off_2095570, _ZTVN9sociallib13CMemoryStreamE, 8); // [ZTV_PRIMARY] 0x2095570
+G4_BIND_VTABLE(off_2095588, _ZTVN9sociallib25NumberPhonebookSNSWrapperE, 8); // [ZTV_PRIMARY] 0x2095588
+G4_BIND_VTABLE(off_20956C8, _ZTVN9sociallib14TestSNSWrapperE, 8); // [ZTV_PRIMARY] 0x20956c8
+G4_BIND_VTABLE(off_2095808, _ZTVN9sociallib17TwitterSNSWrapperE, 8); // [ZTV_PRIMARY] 0x2095808
+G4_BIND_VTABLE(off_2095948, _ZTVN9sociallib11LdapWrapperE, 8); // [ZTV_PRIMARY] 0x2095948
+// Bound 12 strong GLOBAL GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

@@ -448,3 +448,29 @@ G4StdStringSret StyledWriter::write(const Value::Self &root) {
 
 } // namespace Json
 } // namespace glwebtools
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-5: Middleware & Online SDKs) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2094C80, _ZTVN10glwebtools14GlWebToolsCoreE, 8); // [ZTV_PRIMARY] 0x2094c80
+G4_BIND_VTABLE(off_2094CC0, _ZTVN10glwebtools13HandleManagerE, 8); // [ZTV_PRIMARY] 0x2094cc0
+G4_BIND_VTABLE(off_2094CD0, _ZTVN10glwebtools5MutexE, 8); // [ZTV_PRIMARY] 0x2094cd0
+G4_BIND_VTABLE(off_2094CF0, _ZTVN10glwebtools17UrlConnectionCoreE, 8); // [ZTV_PRIMARY] 0x2094cf0
+G4_BIND_VTABLE(off_2094D10, _ZTVN10glwebtools27UrlConnection_Curl_ImplDataE, 8); // [ZTV_PRIMARY] 0x2094d10
+G4_BIND_VTABLE(off_2094D28, _ZTVN10glwebtools37ServerSideEventListener_Curl_ImplDataE, 8); // [ZTV_PRIMARY] 0x2094d28
+G4_BIND_VTABLE(off_2094D40, _ZTVN10glwebtools20UrlConnection_CurlCBE, 8); // [ZTV_PRIMARY] 0x2094d40
+G4_BIND_VTABLE(off_2094D60, _ZTVN10glwebtools30ServerSideEventListener_CurlCBE, 8); // [ZTV_PRIMARY] 0x2094d60
+G4_BIND_VTABLE(off_2094D80, _ZTVN10glwebtools13UrlConnectionE, 8); // [ZTV_PRIMARY] 0x2094d80
+G4_BIND_VTABLE(off_2094D90, _ZTVN10glwebtools10UrlRequestE, 8); // [ZTV_PRIMARY] 0x2094d90
+G4_BIND_VTABLE(off_2094DA0, _ZTVN10glwebtools11UrlResponseE, 8); // [ZTV_PRIMARY] 0x2094da0
+G4_BIND_VTABLE(off_2094DB0, _ZTVN10glwebtools14UrlRequestCoreE, 8); // [ZTV_PRIMARY] 0x2094db0
+G4_BIND_VTABLE(off_2094DE8, _ZTVN10glwebtools4Json14ValueAllocatorE, 8); // [ZTV_PRIMARY] 0x2094de8
+G4_BIND_VTABLE(off_2094E08, _ZTVN10glwebtools4Json6WriterE, 8); // [ZTV_PRIMARY] 0x2094e08
+G4_BIND_VTABLE(off_2094E20, _ZTVN10glwebtools4Json10FastWriterE, 8); // [ZTV_PRIMARY] 0x2094e20
+G4_BIND_VTABLE(off_2094E38, _ZTVN10glwebtools4Json12StyledWriterE, 8); // [ZTV_PRIMARY] 0x2094e38
+G4_BIND_VTABLE(off_2094E68, _ZTVN10glwebtools4Json21DefaultValueAllocatorE, 8); // [ZTV_PRIMARY] 0x2094e68
+G4_BIND_VTABLE(off_2094E88, _ZTVN10glwebtools9ConditionE, 8); // [ZTV_PRIMARY] 0x2094e88
+G4_BIND_VTABLE(off_2094EA8, _ZTVN10glwebtools8IOStreamE, 8); // [ZTV_PRIMARY] 0x2094ea8
+G4_BIND_VTABLE(off_2094EE0, _ZTVN10glwebtools11MutableDataE, 8); // [ZTV_PRIMARY] 0x2094ee0
+G4_BIND_VTABLE(off_2095418, _ZTV20FacebookInstallEvent, 8); // [ZTV_PRIMARY] 0x2095418
+// Bound 21 strong GLOBAL GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

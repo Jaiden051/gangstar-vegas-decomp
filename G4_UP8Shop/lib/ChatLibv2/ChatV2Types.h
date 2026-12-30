@@ -305,7 +305,7 @@ public:
     void Stop() override;                                        // [1] 0x125e330
     void DoWrite(const g4_mw_abi::CowStringSlot &data) override; // [2] 0x12600f0 [g4r_12600f0]
     ~TCPClient() override;                                       // [4..5] D1: 0x125f670 (SPLIT derived-only), D0: 0x125f840
-    virtual void ReadComplete(const boost::system::error_code::Self &ec, uint32_t bytes); // [6] 0x125f8f0 [g4r_125f8f0]
+    virtual bool ReadComplete(const boost::system::error_code::Self &ec, uint32_t bytes); // [6] 0x125f8f0 [g4r_125f8f0]
     virtual void DoRead();                                       // [7] 0x125ff00 [g4r_125ff00]
 
     uint8_t m_tcpBody[0x10c]; // +0x74..+0x17f (268 B)

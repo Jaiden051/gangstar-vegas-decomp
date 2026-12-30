@@ -263,3 +263,42 @@ void VerifyGameCharacterCombatActorsLayout() {
     static_assert(offsetof(ActorGameCharacterSpawnAI, m_field40) == 0x40, "SpawnAI::m_field40 offset");
     static_assert(offsetof(ActorGameCharacterSpawnAI, m_field44) == 0x44, "SpawnAI::m_field44 offset");
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-7: Grapher & TU20 Middleware) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205C5C8, _ZTV23ActorGameCharacterShoot, 8); // [ZTV_PRIMARY] 0x205c5c8
+G4_BIND_VTABLE(off_205C608, _ZTV30ActorGameCharacterSnapToTarget, 8); // [ZTV_PRIMARY] 0x205c608
+G4_BIND_VTABLE(off_205C648, _ZTV25ActorGameCharacterSpawnAI, 8); // [ZTV_PRIMARY] 0x205c648
+G4_BIND_VTABLE(off_205C688, _ZTV23ActorGameCharacterState, 8); // [ZTV_PRIMARY] 0x205c688
+G4_BIND_VTABLE(off_205C7C8, _ZTV29ActorGameCharacterToggleAggro, 8); // [ZTV_PRIMARY] 0x205c7c8
+G4_BIND_VTABLE(off_205C808, _ZTV29ActorGameCharacterToggleFight, 8); // [ZTV_PRIMARY] 0x205c808
+G4_BIND_VTABLE(off_205C848, _ZTV28ActorGameCharacterToggleFlee, 8); // [ZTV_PRIMARY] 0x205c848
+G4_BIND_VTABLE(off_205C8C8, _ZTV32ActorGameCharacterToggleScripted, 8); // [ZTV_PRIMARY] 0x205c8c8
+G4_BIND_VTABLE(off_205C908, _ZTV32ActorGameCharacterToggleUseCover, 8); // [ZTV_PRIMARY] 0x205c908
+G4_BIND_VTABLE(off_205C988, _ZTV26ActorGameCharacterUseCover, 8); // [ZTV_PRIMARY] 0x205c988
+G4_BIND_VTABLE(off_205D968, _ZTV21ActorGameCharacterAim, 8); // [ZTV_PRIMARY] 0x205d968
+G4_BIND_VTABLE(off_205D9A8, _ZTV30ActorGameCharacterAssignObject, 8); // [ZTV_PRIMARY] 0x205d9a8
+G4_BIND_VTABLE(off_205D9E8, _ZTV24ActorGameCharacterAttack, 8); // [ZTV_PRIMARY] 0x205d9e8
+G4_BIND_VTABLE(off_205DA28, _ZTV23ActorGameCharacterBurst, 8); // [ZTV_PRIMARY] 0x205da28
+G4_BIND_VTABLE(off_205DA68, _ZTV32ActorGameCharacterCheckCollision, 8); // [ZTV_PRIMARY] 0x205da68
+G4_BIND_VTABLE(off_205DAA8, _ZTV23ActorGameCharacterClimb, 8); // [ZTV_PRIMARY] 0x205daa8
+G4_BIND_VTABLE(off_205DB28, _ZTV23ActorGameCharacterCover, 8); // [ZTV_PRIMARY] 0x205db28
+G4_BIND_VTABLE(off_205DC68, _ZTV29ActorGameCharacterEquipWeapon, 8); // [ZTV_PRIMARY] 0x205dc68
+G4_BIND_VTABLE(off_206CC28, _ZTV24ActorGameCharacterFlinch, 8); // [ZTV_PRIMARY] 0x206cc28
+G4_BIND_VTABLE(off_206CCA8, _ZTV29ActorGameCharacterCoverObject, 8); // [ZTV_PRIMARY] 0x206cca8
+G4_BIND_VTABLE(off_206CD68, _ZTV33ActorGameCharacterGetWeaponDamage, 8); // [ZTV_PRIMARY] 0x206cd68
+G4_BIND_VTABLE(off_206CDE8, _ZTV22ActorGameCharacterKill, 8); // [ZTV_PRIMARY] 0x206cde8
+G4_BIND_VTABLE(off_206CE68, _ZTV23ActorGameCharacterMelee, 8); // [ZTV_PRIMARY] 0x206ce68
+G4_BIND_VTABLE(off_206CEA8, _ZTV29ActorGameCharacterMeleeAttack, 8); // [ZTV_PRIMARY] 0x206cea8
+G4_BIND_VTABLE(off_206CF28, _ZTV26ActorGameCharacterPlayAnim, 8); // [ZTV_PRIMARY] 0x206cf28
+G4_BIND_VTABLE(off_206CF68, _ZTV27ActorGameCharacterProstrate, 8); // [ZTV_PRIMARY] 0x206cf68
+G4_BIND_VTABLE(off_206CFE8, _ZTV29ActorGameCharacterRaiseWeapon, 8); // [ZTV_PRIMARY] 0x206cfe8
+G4_BIND_VTABLE(off_206D028, _ZTV30ActorGameCharacterReloadWeapon, 8); // [ZTV_PRIMARY] 0x206d028
+G4_BIND_VTABLE(off_206D068, _ZTV30ActorGameCharacterRequestToken, 8); // [ZTV_PRIMARY] 0x206d068
+G4_BIND_VTABLE(off_206D0E8, _ZTV38ActorGameCharacterSetInteractionPreset, 8); // [ZTV_PRIMARY] 0x206d0e8
+G4_BIND_VTABLE(off_206D168, _ZTV34ActorGameCharacterSetMonitoredAnim, 8); // [ZTV_PRIMARY] 0x206d168
+G4_BIND_VTABLE(off_206D1A8, _ZTV25ActorGameCharacterSetMood, 8); // [ZTV_PRIMARY] 0x206d1a8
+G4_BIND_VTABLE(off_206D1E8, _ZTV34ActorGameCharacterSetMoveAnimation, 8); // [ZTV_PRIMARY] 0x206d1e8
+G4_BIND_VTABLE(off_206D2E8, _ZTV27ActorGameCharacterSetWeapon, 8); // [ZTV_PRIMARY] 0x206d2e8
+// Bound 34 strong GLOBAL GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

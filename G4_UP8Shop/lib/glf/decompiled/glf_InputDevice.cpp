@@ -192,4 +192,8 @@ int glf::InputDevice::PreSendEvent()
   return 1;
 }
 
-
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-6: GLF Core & Custom Streams) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_206DFA8, _ZTVN3glf11InputDeviceE, 8); // [ZTV_PRIMARY] 0x206dfa8
+// Bound 1 strong GLOBAL GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

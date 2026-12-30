@@ -449,3 +449,38 @@ static_assert(sizeof(crm_anon::CrmHelperBase_off_2037DE0) == 4 && alignof(crm_an
 static_assert(sizeof(crm_anon::CrmHelperDerived_off_2037DF0) == 92 && alignof(crm_anon::CrmHelperDerived_off_2037DF0) == 4 && offsetof(TailProbe<crm_anon::CrmHelperDerived_off_2037DF0>, m_tailProbe) == 92, "CrmHelperDerived_off_2037DF0 layout");
 
 } // namespace gaia
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-5: Middleware & Online SDKs) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2037DE0, _ZTVN4gaia8crm_anon25CrmHelperBase_off_2037DE0E, 8); // [ZTV_PRIMARY] 0x2037de0
+G4_BIND_VTABLE(off_2037DF0, _ZTVN4gaia8crm_anon28CrmHelperDerived_off_2037DF0E, 8); // [ZTV_PRIMARY] 0x2037df0
+G4_BIND_VTABLE(off_2095A78, _ZTVN4gaia11Gaia_HestiaE, 8); // [ZTV_PRIMARY] 0x2095a78
+G4_BIND_VTABLE(off_2095A90, _ZTVN4gaia4GaiaE, 8); // [ZTV_PRIMARY] 0x2095a90
+G4_BIND_VTABLE(off_2095B08, _ZTVN4gaia18GaiaActionsManagerE, 8); // [ZTV_PRIMARY] 0x2095b08
+G4_BIND_VTABLE(off_2095B1C, _ZTVN4gaia18GaiaActionsManagerE, 28); // [ZTV_MI_SECONDARY] 0x2095b1c
+G4_BIND_VTABLE(off_2095B68, _ZTVN4gaia5JanusE, 8); // [ZTV_PRIMARY] 0x2095b68
+G4_BIND_VTABLE(off_2095BA8, _ZTVN4gaia18BaseServiceManagerE, 8); // [ZTV_PRIMARY] 0x2095ba8
+G4_BIND_VTABLE(off_2095BE8, _ZTVN4gaia14GlobalDeviceIDE, 8); // [ZTV_PRIMARY] 0x2095be8
+G4_BIND_VTABLE(off_2095C28, _ZTVN4gaia6HermesE, 8); // [ZTV_PRIMARY] 0x2095c28
+G4_BIND_VTABLE(off_2095C68, _ZTVN4gaia6HestiaE, 8); // [ZTV_PRIMARY] 0x2095c68
+G4_BIND_VTABLE(off_2095CA8, _ZTVN4gaia4IrisE, 8); // [ZTV_PRIMARY] 0x2095ca8
+G4_BIND_VTABLE(off_2095CE8, _ZTVN4gaia7OlympusE, 8); // [ZTV_PRIMARY] 0x2095ce8
+G4_BIND_VTABLE(off_2095D28, _ZTVN4gaia6OsirisE, 8); // [ZTV_PRIMARY] 0x2095d28
+G4_BIND_VTABLE(off_2095D68, _ZTVN4gaia7PandoraE, 8); // [ZTV_PRIMARY] 0x2095d68
+G4_BIND_VTABLE(off_2095DA8, _ZTVN4gaia6SeshatE, 8); // [ZTV_PRIMARY] 0x2095da8
+G4_BIND_VTABLE(off_2095DE8, _ZTVN4gaia3EveE, 8); // [ZTV_PRIMARY] 0x2095de8
+G4_BIND_VTABLE(off_2095E20, _ZTVN4gaia9CrmActionE, 8); // [ZTV_PRIMARY] 0x2095e20
+G4_BIND_VTABLE(off_2095E38, _ZTVN4gaia10CrmManagerE, 8); // [ZTV_PRIMARY] 0x2095e38
+G4_BIND_VTABLE(off_2095E50, _ZTVN3gid21GlobalDeviceIDManagerE, 8); // [ZTV_PRIMARY] 0x2095e50
+G4_BIND_VTABLE(off_2095E60, _ZTVN4gaia13ThreadManagerE, 8); // [ZTV_PRIMARY] 0x2095e60
+G4_BIND_VTABLE(off_2095E70, _ZTVN4gaia20ThreadManagerRequestE, 8); // [ZTV_PRIMARY] 0x2095e70
+G4_BIND_VTABLE(off_2095E80, _ZTVN4gaia20ThreadManagerServiceE, 8); // [ZTV_PRIMARY] 0x2095e80
+G4_BIND_VTABLE(off_2095E90, _ZTVN4gaia11UserProfileE, 8); // [ZTV_PRIMARY] 0x2095e90
+G4_BIND_VTABLE(off_2095EA8, _ZTVN4gaia20HestiaStorageWrapperE, 8); // [ZTV_PRIMARY] 0x2095ea8
+G4_BIND_VTABLE(off_2095EB8, _ZTVN4gaia17DataCenterManagerE, 8); // [ZTV_PRIMARY] 0x2095eb8
+G4_BIND_VTABLE(off_2095F28, _ZTVN4gaia12TryLockScopeE, 8); // [ZTV_PRIMARY] 0x2095f28
+G4_BIND_VTABLE(off_2095FA8, _ZTV12CrmGlotEvent, 8); // [ZTV_PRIMARY] 0x2095fa8
+G4_BIND_VTABLE(off_2095FB8, _ZTVN4gaia16MemoryScope_FreeE, 8); // [ZTV_PRIMARY] 0x2095fb8
+G4_BIND_VTABLE(off_2095FD8, _ZTVN4gaia17AppDetectionEventE, 8); // [ZTV_PRIMARY] 0x2095fd8
+// Bound 30 strong GLOBAL GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

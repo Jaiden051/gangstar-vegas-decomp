@@ -122,4 +122,8 @@ void glf::WaitForNotification::Destroy_eac7b8e0(glf::WaitForNotification::Self *
   opDelete(self);
 }
 
-
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-6: GLF Core & Custom Streams) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_206D628, _ZTVN3glf19WaitForNotificationE, 8); // [ZTV_PRIMARY] 0x206d628
+// Bound 1 strong GLOBAL GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

@@ -284,3 +284,36 @@ void VerifyGameCineAudioWorldActorsLayout() {
     static_assert(offsetof(TailProbe<ActorGameCinematicStart>, tail) == 53, "CinematicStart dsize == 53");
     static_assert(offsetof(ActorGameWorldRace, m_vec34) == 0x34 && offsetof(ActorGameWorldRace, m_fields40) == 0x40, "WorldRace layout");
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-7: Grapher & TU20 Middleware) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205BA68, _ZTV16ActorGameSoundFX, 8); // [ZTV_PRIMARY] 0x205ba68
+G4_BIND_VTABLE(off_205BAA8, _ZTV22ActorGameSoundAmbience, 8); // [ZTV_PRIMARY] 0x205baa8
+G4_BIND_VTABLE(off_205BAE8, _ZTV23ActorGameSoundOneLiners, 8); // [ZTV_PRIMARY] 0x205bae8
+G4_BIND_VTABLE(off_205BB28, _ZTV19ActorGameSoundMusic, 8); // [ZTV_PRIMARY] 0x205bb28
+G4_BIND_VTABLE(off_205BCE8, _ZTV27ActorGameWorldCoverEligible, 8); // [ZTV_PRIMARY] 0x205bce8
+G4_BIND_VTABLE(off_205BD28, _ZTV18ActorGameWorldItem, 8); // [ZTV_PRIMARY] 0x205bd28
+G4_BIND_VTABLE(off_205BD68, _ZTV28ActorGameWorldChangeLocation, 8); // [ZTV_PRIMARY] 0x205bd68
+G4_BIND_VTABLE(off_205BDA8, _ZTV18ActorGameWorldRace, 8); // [ZTV_PRIMARY] 0x205bda8
+G4_BIND_VTABLE(off_205BDE8, _ZTV21ActorGameWorldSetLock, 8); // [ZTV_PRIMARY] 0x205bde8
+G4_BIND_VTABLE(off_205BE28, _ZTV18ActorGameWorldTime, 8); // [ZTV_PRIMARY] 0x205be28
+G4_BIND_VTABLE(off_205BE68, _ZTV24ActorGameWorldTimeFormat, 8); // [ZTV_PRIMARY] 0x205be68
+G4_BIND_VTABLE(off_205BEA8, _ZTV23ActorGameWorldTimeScale, 8); // [ZTV_PRIMARY] 0x205bea8
+G4_BIND_VTABLE(off_205CA88, _ZTV24ActorGameCinematicDialog, 8); // [ZTV_PRIMARY] 0x205ca88
+G4_BIND_VTABLE(off_205CAC8, _ZTV24ActorGameCinematicFadeIn, 8); // [ZTV_PRIMARY] 0x205cac8
+G4_BIND_VTABLE(off_205CB08, _ZTV25ActorGameCinematicFadeOut, 8); // [ZTV_PRIMARY] 0x205cb08
+G4_BIND_VTABLE(off_205CB48, _ZTV22ActorGameCinematicPlay, 8); // [ZTV_PRIMARY] 0x205cb48
+G4_BIND_VTABLE(off_205CB88, _ZTV24ActorGameCinematicPlayFX, 8); // [ZTV_PRIMARY] 0x205cb88
+G4_BIND_VTABLE(off_205CBC8, _ZTV24ActorGameCinematicSetCam, 8); // [ZTV_PRIMARY] 0x205cbc8
+G4_BIND_VTABLE(off_205CC08, _ZTV35ActorGameCinematicSetPreanimatedCam, 8); // [ZTV_PRIMARY] 0x205cc08
+G4_BIND_VTABLE(off_205CC48, _ZTV26ActorGameCinematicShakeCam, 8); // [ZTV_PRIMARY] 0x205cc48
+G4_BIND_VTABLE(off_205CC88, _ZTV23ActorGameCinematicStart, 8); // [ZTV_PRIMARY] 0x205cc88
+G4_BIND_VTABLE(off_205CCC8, _ZTV22ActorGameCinematicStop, 8); // [ZTV_PRIMARY] 0x205ccc8
+G4_BIND_VTABLE(off_205D6E8, _ZTV14ActorAnimation, 8); // [ZTV_PRIMARY] 0x205d6e8
+G4_BIND_VTABLE(off_205D728, _ZTV13ActorBehavior, 8); // [ZTV_PRIMARY] 0x205d728
+G4_BIND_VTABLE(off_205D768, _ZTV18ActorBehaviorChild, 8); // [ZTV_PRIMARY] 0x205d768
+G4_BIND_VTABLE(off_205D7A8, _ZTV10ActorTimer, 8); // [ZTV_PRIMARY] 0x205d7a8
+G4_BIND_VTABLE(off_205D7E8, _ZTV21ActorGameCameraPreset, 8); // [ZTV_PRIMARY] 0x205d7e8
+G4_BIND_VTABLE(off_205D928, _ZTV16ActorSoundAction, 8); // [ZTV_PRIMARY] 0x205d928
+// Bound 28 strong GLOBAL GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

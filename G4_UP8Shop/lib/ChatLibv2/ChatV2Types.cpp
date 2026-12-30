@@ -232,8 +232,8 @@ TCPClient::~TCPClient() {
     g4_destroy_cow_string_slot(self + 29);
 }
 
-void TCPClient::ReadComplete(const boost::system::error_code::Self &ec, uint32_t bytes) {
-    (void)g4r_125f8f0(reinterpret_cast<char **>(this), reinterpret_cast<uint32_t *>(const_cast<boost::system::error_code::Self *>(&ec)), bytes);
+bool TCPClient::ReadComplete(const boost::system::error_code::Self &ec, uint32_t bytes) {
+    return g4r_125f8f0(reinterpret_cast<char **>(this), reinterpret_cast<uint32_t *>(const_cast<boost::system::error_code::Self *>(&ec)), bytes) != 0;
 }
 
 void TCPClient::DoRead() {
@@ -682,3 +682,36 @@ static_assert(sizeof(Responses::IResponseFactory) == 4 && alignof(Responses::IRe
 static_assert(sizeof(Responses::ArionResponseFactory) == 8 && alignof(Responses::ArionResponseFactory) == 4 && offsetof(TailProbe<Responses::ArionResponseFactory>, m_tailProbe) == 8, "chatv2::Responses::ArionResponseFactory layout");
 
 } // namespace chatv2
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-5: Middleware & Online SDKs) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_20921C0, _ZTVN6chatv24Core13ArionExecutorE, 8); // [ZTV_PRIMARY] 0x20921c0
+G4_BIND_VTABLE(off_20921D8, _ZTVN6chatv24Core9IExecutorE, 8); // [ZTV_PRIMARY] 0x20921d8
+G4_BIND_VTABLE(off_2092248, _ZTVN6chatv28Requests8IRequestE, 8); // [ZTV_PRIMARY] 0x2092248
+G4_BIND_VTABLE(off_2092268, _ZTVN6chatv28Requests19ArionRequestFactoryE, 8); // [ZTV_PRIMARY] 0x2092268
+G4_BIND_VTABLE(off_20922A8, _ZTVN6chatv28Requests15IRequestFactoryE, 8); // [ZTV_PRIMARY] 0x20922a8
+G4_BIND_VTABLE(off_20924C8, _ZTVN6chatv28Requests19LeaveChannelRequestE, 8); // [ZTV_PRIMARY] 0x20924c8
+G4_BIND_VTABLE(off_20924E8, _ZTVN6chatv28Requests18ListenArionRequestE, 8); // [ZTV_PRIMARY] 0x20924e8
+G4_BIND_VTABLE(off_2092548, _ZTVN6chatv28Requests17SendInviteRequestE, 8); // [ZTV_PRIMARY] 0x2092548
+G4_BIND_VTABLE(off_20925A8, _ZTVN6chatv28Requests23SendMessageArionRequestE, 8); // [ZTV_PRIMARY] 0x20925a8
+G4_BIND_VTABLE(off_20925E8, _ZTVN6chatv28Requests21SubscribeArionRequestE, 8); // [ZTV_PRIMARY] 0x20925e8
+G4_BIND_VTABLE(off_2092610, _ZTVN6chatv29Responses20ArionResponseFactoryE, 8); // [ZTV_PRIMARY] 0x2092610
+G4_BIND_VTABLE(off_2092628, _ZTVN6chatv29Responses16IResponseFactoryE, 8); // [ZTV_PRIMARY] 0x2092628
+G4_BIND_VTABLE(off_20926E8, _ZTVN6chatv29Responses18InviteUserResponseE, 8); // [ZTV_PRIMARY] 0x20926e8
+G4_BIND_VTABLE(off_2092700, _ZTVN6chatv29Responses20MessageArionResponseE, 8); // [ZTV_PRIMARY] 0x2092700
+G4_BIND_VTABLE(off_2092718, _ZTVN6chatv29Responses21RoomInfoArionResponseE, 8); // [ZTV_PRIMARY] 0x2092718
+G4_BIND_VTABLE(off_2092730, _ZTVN6chatv29Responses22SubscribeArionResponseE, 8); // [ZTV_PRIMARY] 0x2092730
+G4_BIND_VTABLE(off_2092768, _ZTVN6chatv212Connectivity11HTTPSClientE, 8); // [ZTV_PRIMARY] 0x2092768
+G4_BIND_VTABLE(off_20927A8, _ZTVN6chatv212Connectivity7IClientE, 8); // [ZTV_PRIMARY] 0x20927a8
+G4_BIND_VTABLE(off_20927C8, _ZTVN6chatv212Connectivity9TCPClientE, 8); // [ZTV_PRIMARY] 0x20927c8
+G4_BIND_VTABLE(off_2092968, _ZTVN6chatv28Requests17ReportUserRequestE, 8); // [ZTV_PRIMARY] 0x2092968
+G4_BIND_VTABLE(off_2092990, _ZTVN6chatv29Responses18ReportUserResponseE, 8); // [ZTV_PRIMARY] 0x2092990
+G4_BIND_VTABLE(off_20929A8, _ZTVN6chatv28Requests21ChangeNicknameRequestE, 8); // [ZTV_PRIMARY] 0x20929a8
+G4_BIND_VTABLE(off_20929C8, _ZTVN6chatv28Requests19IArionServerRequestE, 8); // [ZTV_PRIMARY] 0x20929c8
+G4_BIND_VTABLE(off_20929F8, _ZTVN6chatv29Responses15IServerResponseE, 8); // [ZTV_PRIMARY] 0x20929f8
+G4_BIND_VTABLE(off_2092A28, _ZTVN6chatv212Connectivity10HTTPClientE, 8); // [ZTV_PRIMARY] 0x2092a28
+G4_BIND_VTABLE(off_2092AA8, _ZTVN6chatv212Connectivity12SimpleSocketE, 8); // [ZTV_PRIMARY] 0x2092aa8
+G4_BIND_VTABLE(off_2092AE8, _ZTVN6chatv212Connectivity11ISocketBaseE, 8); // [ZTV_PRIMARY] 0x2092ae8
+G4_BIND_VTABLE(off_2092B88, _ZTVN6chatv212Connectivity9SSLSocketE, 8); // [ZTV_PRIMARY] 0x2092b88
+// Bound 28 strong GLOBAL GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

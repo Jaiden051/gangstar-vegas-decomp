@@ -312,3 +312,15 @@ void ActorManager::VerifyLayout()
 }
 
 } // namespace grapher
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-7: Grapher & TU20 Middleware) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_20678D0, _ZTVN7grapher15ActorInputEventE, 8); // [ZTV_PRIMARY] 0x20678d0
+G4_BIND_VTABLE(off_206A3F0, _ZTVN7grapher11FileMonitorE, 8); // [ZTV_PRIMARY] 0x206a3f0
+G4_BIND_VTABLE(off_2094BC8, _ZTVN7grapher9ActorBaseE, 8); // [ZTV_PRIMARY] 0x2094bc8
+G4_BIND_VTABLE(off_2094C20, _ZTVN7grapher12ActorContextE, 8); // [ZTV_PRIMARY] 0x2094c20
+G4_BIND_VTABLE(off_2094C38, _ZTVN7grapher12ActorManagerE, 8); // [ZTV_PRIMARY] 0x2094c38
+G4_BIND_VTABLE(off_2094C50, _ZTVN7grapher14DebugConstantsE, 8); // [ZTV_PRIMARY] 0x2094c50
+G4_BIND_VTABLE(off_2094C68, _ZTVN7grapher20GraphDebugControllerE, 8); // [ZTV_PRIMARY] 0x2094c68
+// Bound 7 strong GLOBAL GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

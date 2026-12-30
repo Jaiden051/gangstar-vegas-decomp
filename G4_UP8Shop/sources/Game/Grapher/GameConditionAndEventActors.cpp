@@ -287,3 +287,32 @@ void VerifyGameConditionAndEventActorsLayout() {
     static_assert(offsetof(ActorGameEventOnKill, m_list38) == 0x38, "OnKill MI +0x34 -> m_list38 +0x38");
     static_assert(offsetof(ActorGameEventOnPickUp, m_list38) == 0x38, "OnPickUp MI +0x34 -> m_list38 +0x38");
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-7: Grapher & TU20 Middleware) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205BA28, _ZTV19ActorGameScriptExec, 8); // [ZTV_PRIMARY] 0x205ba28
+G4_BIND_VTABLE(off_205BB68, _ZTV21ActorGameStatCounters, 8); // [ZTV_PRIMARY] 0x205bb68
+G4_BIND_VTABLE(off_205CA48, _ZTV22ActorGameSetActionZone, 8); // [ZTV_PRIMARY] 0x205ca48
+G4_BIND_VTABLE(off_206C348, _ZTV27ActorGameConditionAnimEnded, 8); // [ZTV_PRIMARY] 0x206c348
+G4_BIND_VTABLE(off_206C388, _ZTV28ActorGameConditionHasVehicle, 8); // [ZTV_PRIMARY] 0x206c388
+G4_BIND_VTABLE(off_206C3C8, _ZTV25ActorGameConditionInRange, 8); // [ZTV_PRIMARY] 0x206c3c8
+G4_BIND_VTABLE(off_206C408, _ZTV25ActorGameConditionIsAlive, 8); // [ZTV_PRIMARY] 0x206c408
+G4_BIND_VTABLE(off_206C448, _ZTV28ActorGameConditionIsAttacked, 8); // [ZTV_PRIMARY] 0x206c448
+G4_BIND_VTABLE(off_206C488, _ZTV24ActorGameConditionIsIdle, 8); // [ZTV_PRIMARY] 0x206c488
+G4_BIND_VTABLE(off_206C4C8, _ZTV24ActorGameConditionLanded, 8); // [ZTV_PRIMARY] 0x206c4c8
+G4_BIND_VTABLE(off_206C508, _ZTV24ActorGameConditionStolen, 8); // [ZTV_PRIMARY] 0x206c508
+G4_BIND_VTABLE(off_206C548, _ZTV29ActorGameConditionWantedLevel, 8); // [ZTV_PRIMARY] 0x206c548
+G4_BIND_VTABLE(off_206C588, _ZTV24ActorGameConditionWithin, 8); // [ZTV_PRIMARY] 0x206c588
+G4_BIND_VTABLE(off_206C5C8, _ZTV26ActorGameEventLockLootDrop, 8); // [ZTV_PRIMARY] 0x206c5c8
+G4_BIND_VTABLE(off_206C600, _ZTV26ActorGameEventLockLootDrop, 64); // [ZTV_MI_SECONDARY] 0x206c600
+G4_BIND_VTABLE(off_206C628, _ZTV20ActorGameEventOnKill, 8); // [ZTV_PRIMARY] 0x206c628
+G4_BIND_VTABLE(off_206C660, _ZTV20ActorGameEventOnKill, 64); // [ZTV_MI_SECONDARY] 0x206c660
+G4_BIND_VTABLE(off_206C688, _ZTV22ActorGameEventOnPickUp, 8); // [ZTV_PRIMARY] 0x206c688
+G4_BIND_VTABLE(off_206C6C0, _ZTV22ActorGameEventOnPickUp, 64); // [ZTV_MI_SECONDARY] 0x206c6c0
+G4_BIND_VTABLE(off_206C6E8, _ZTV25ActorGameEventsHudOnTouch, 8); // [ZTV_PRIMARY] 0x206c6e8
+G4_BIND_VTABLE(off_206C728, _ZTV24ActorGameScriptLODFilter, 8); // [ZTV_PRIMARY] 0x206c728
+G4_BIND_VTABLE(off_206C768, _ZTV32ActorGameGangBattlesApplyProfile, 8); // [ZTV_PRIMARY] 0x206c768
+G4_BIND_VTABLE(off_206C7A8, _ZTV35ActorGameGangBattlesResetMemberList, 8); // [ZTV_PRIMARY] 0x206c7a8
+G4_BIND_VTABLE(off_206C7E8, _ZTV34ActorGameGangBattlesRetrieveMember, 8); // [ZTV_PRIMARY] 0x206c7e8
+// Bound 24 strong GLOBAL GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

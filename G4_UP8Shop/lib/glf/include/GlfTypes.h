@@ -1901,7 +1901,7 @@ public:
     struct Self { uint8_t opaque[256]; };
     virtual void *GetRtti();                // [0]    0xcb4510 (0-arg in glf_InputDevice.cpp)
     virtual void ResetFrame();              // [1]    0xcb2d40
-    virtual void ReservedSlot2();           // [2]    0xc204f0 (empty NOP)
+    virtual int ReservedSlot2();            // [2]    0xc204f0 (returns 0)
     virtual int PreSendEvent(void *ev);     // [3]    0xcb4530
     virtual ~InputDevice();                 // [4..5] D1: 0xcb2c10, D0: 0xcb2c30 (= default)
     uint32_t m_devWords[19]; // +0x04..+0x4f
@@ -2268,7 +2268,7 @@ class TakeScreenshot {
 public:
     struct Self { uint8_t opaque[256]; };
     virtual void Screenshot(const char *path); // [0]    0xc8fdd0
-    virtual ~TakeScreenshot();                 // [1..2] D1: 0xc8fde0, D0: 0xc8fe10 (= default)
+    virtual ~TakeScreenshot();                 // [1..2] D1: 0xc8fde0, D0: 0xc8fe10 (clears sTakeScreenshotRef)
     static uintptr_t sTakeScreenshot;
     static uintptr_t sTakeScreenshotRef;
     static void Screenshot();

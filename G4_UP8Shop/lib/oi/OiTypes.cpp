@@ -207,3 +207,15 @@ static_assert(sizeof(StoreOfflineItem::m_methods) == sizeof(BillingMethodArray) 
 static_assert(sizeof(StoreOfflineItemArray) == 16 && alignof(StoreOfflineItemArray) == 4 && offsetof(TailProbe<StoreOfflineItemArray>, m_tailProbe) == 16, "oi::StoreOfflineItemArray layout");
 
 } // namespace oi
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-5: Middleware & Online SDKs) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2096708, _ZTVN2oi9ItemPriceE, 8); // [ZTV_PRIMARY] 0x2096708
+G4_BIND_VTABLE(off_2096728, _ZTVN2oi14ItemPriceArrayE, 8); // [ZTV_PRIMARY] 0x2096728
+G4_BIND_VTABLE(off_2096750, _ZTVN2oi11PromotionOIE, 8); // [ZTV_PRIMARY] 0x2096750
+G4_BIND_VTABLE(off_2096778, _ZTVN2oi16StoreOfflineItemE, 8); // [ZTV_PRIMARY] 0x2096778
+G4_BIND_VTABLE(off_20967A8, _ZTVN2oi21StoreOfflineItemArrayE, 8); // [ZTV_PRIMARY] 0x20967a8
+G4_BIND_VTABLE(off_2096808, _ZTVN2oi13BillingMethodE, 8); // [ZTV_PRIMARY] 0x2096808
+G4_BIND_VTABLE(off_2096828, _ZTVN2oi18BillingMethodArrayE, 8); // [ZTV_PRIMARY] 0x2096828
+// Bound 7 strong GLOBAL GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

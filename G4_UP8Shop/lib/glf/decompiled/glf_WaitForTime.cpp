@@ -95,4 +95,8 @@ void glf::WaitForTime::Destroy_eac7b1d0(glf::WaitForTime::Self *self)
   opDelete(self);
 }
 
-
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-6: GLF Core & Custom Streams) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_206D608, _ZTVN3glf11WaitForTimeE, 8); // [ZTV_PRIMARY] 0x206d608
+// Bound 1 strong GLOBAL GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

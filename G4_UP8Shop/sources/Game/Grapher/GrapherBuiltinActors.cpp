@@ -341,3 +341,48 @@ extern "C" void *g4_legacy_ctor_ActorSwitchRandom(grapher::ActorSwitchRandom::Se
 void *g4_legacy_ctor_ActorSwitchRandom(grapher::ActorSwitchRandom::Self *self, unsigned int id) { return reinterpret_cast<void *>(grapher::ActorSwitchRandom::Construct(self, id)); }
 extern "C" void *g4_legacy_ctor_ActorTrigger(grapher::ActorTrigger::Self *self, unsigned int id) __asm__("_ZN7grapher12ActorTrigger12ActorTriggerEPNS0_4SelfEj");
 void *g4_legacy_ctor_ActorTrigger(grapher::ActorTrigger::Self *self, unsigned int id) { return reinterpret_cast<void *>(grapher::ActorTrigger::Construct(self, id)); }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-7: Grapher & TU20 Middleware) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2093F88, _ZTVN7grapher11ActorCancelE, 8); // [ZTV_PRIMARY] 0x2093f88
+G4_BIND_VTABLE(off_2094028, _ZTVN7grapher15ActorCompareIntE, 8); // [ZTV_PRIMARY] 0x2094028
+G4_BIND_VTABLE(off_2094068, _ZTVN7grapher17ActorCompareFloatE, 8); // [ZTV_PRIMARY] 0x2094068
+G4_BIND_VTABLE(off_20940A8, _ZTVN7grapher16ActorCompareBoolE, 8); // [ZTV_PRIMARY] 0x20940a8
+G4_BIND_VTABLE(off_20940E8, _ZTVN7grapher12ActorCompareE, 8); // [ZTV_PRIMARY] 0x20940e8
+G4_BIND_VTABLE(off_2094168, _ZTVN7grapher22ActorConvertorIntFloatE, 8); // [ZTV_PRIMARY] 0x2094168
+G4_BIND_VTABLE(off_20941A8, _ZTVN7grapher25ActorConvertorFloatDoubleE, 8); // [ZTV_PRIMARY] 0x20941a8
+G4_BIND_VTABLE(off_20941E8, _ZTVN7grapher22ActorConvertorFloatIntE, 8); // [ZTV_PRIMARY] 0x20941e8
+G4_BIND_VTABLE(off_2094228, _ZTVN7grapher23ActorConvertorDoubleIntE, 8); // [ZTV_PRIMARY] 0x2094228
+G4_BIND_VTABLE(off_2094268, _ZTVN7grapher14ActorConvertorE, 8); // [ZTV_PRIMARY] 0x2094268
+G4_BIND_VTABLE(off_20942A8, _ZTVN7grapher10ActorDelayE, 8); // [ZTV_PRIMARY] 0x20942a8
+G4_BIND_VTABLE(off_2094308, _ZTVN7grapher8ActorEndE, 8); // [ZTV_PRIMARY] 0x2094308
+G4_BIND_VTABLE(off_20943A8, _ZTVN7grapher16ActorMultiplyIntE, 8); // [ZTV_PRIMARY] 0x20943a8
+G4_BIND_VTABLE(off_20943E8, _ZTVN7grapher18ActorMultiplyFloatE, 8); // [ZTV_PRIMARY] 0x20943e8
+G4_BIND_VTABLE(off_2094428, _ZTVN7grapher14ActorDivideIntE, 8); // [ZTV_PRIMARY] 0x2094428
+G4_BIND_VTABLE(off_2094468, _ZTVN7grapher16ActorDivideFloatE, 8); // [ZTV_PRIMARY] 0x2094468
+G4_BIND_VTABLE(off_20944A8, _ZTVN7grapher17ActorSubstractIntE, 8); // [ZTV_PRIMARY] 0x20944a8
+G4_BIND_VTABLE(off_20944E8, _ZTVN7grapher19ActorSubstractFloatE, 8); // [ZTV_PRIMARY] 0x20944e8
+G4_BIND_VTABLE(off_2094528, _ZTVN7grapher11ActorAddIntE, 8); // [ZTV_PRIMARY] 0x2094528
+G4_BIND_VTABLE(off_2094568, _ZTVN7grapher13ActorAddFloatE, 8); // [ZTV_PRIMARY] 0x2094568
+G4_BIND_VTABLE(off_20945A8, _ZTVN7grapher14ActorIncrementE, 8); // [ZTV_PRIMARY] 0x20945a8
+G4_BIND_VTABLE(off_20945E8, _ZTVN7grapher13ActorMultiplyE, 8); // [ZTV_PRIMARY] 0x20945e8
+G4_BIND_VTABLE(off_20946C8, _ZTVN7grapher11ActorDivideE, 8); // [ZTV_PRIMARY] 0x20946c8
+G4_BIND_VTABLE(off_2094708, _ZTVN7grapher14ActorSubstractE, 8); // [ZTV_PRIMARY] 0x2094708
+G4_BIND_VTABLE(off_2094748, _ZTVN7grapher8ActorAddE, 8); // [ZTV_PRIMARY] 0x2094748
+G4_BIND_VTABLE(off_2094788, _ZTVN7grapher10ActorPrintE, 8); // [ZTV_PRIMARY] 0x2094788
+G4_BIND_VTABLE(off_20947C8, _ZTVN7grapher17ActorRandomNumberE, 8); // [ZTV_PRIMARY] 0x20947c8
+G4_BIND_VTABLE(off_2094828, _ZTVN7grapher13ActorSequenceE, 8); // [ZTV_PRIMARY] 0x2094828
+G4_BIND_VTABLE(off_2094868, _ZTVN7grapher15ActorSequenceInE, 8); // [ZTV_PRIMARY] 0x2094868
+G4_BIND_VTABLE(off_20948A8, _ZTVN7grapher16ActorSequenceOutE, 8); // [ZTV_PRIMARY] 0x20948a8
+G4_BIND_VTABLE(off_2094928, _ZTVN7grapher14ActorSetterIntE, 8); // [ZTV_PRIMARY] 0x2094928
+G4_BIND_VTABLE(off_2094968, _ZTVN7grapher14ActorSetterCstE, 8); // [ZTV_PRIMARY] 0x2094968
+G4_BIND_VTABLE(off_20949A8, _ZTVN7grapher16ActorSetterFloatE, 8); // [ZTV_PRIMARY] 0x20949a8
+G4_BIND_VTABLE(off_20949E8, _ZTVN7grapher15ActorSetterBoolE, 8); // [ZTV_PRIMARY] 0x20949e8
+G4_BIND_VTABLE(off_2094A28, _ZTVN7grapher11ActorSetterE, 8); // [ZTV_PRIMARY] 0x2094a28
+G4_BIND_VTABLE(off_2094A68, _ZTVN7grapher10ActorStartE, 8); // [ZTV_PRIMARY] 0x2094a68
+G4_BIND_VTABLE(off_2094AC8, _ZTVN7grapher17ActorSwitchRandomE, 8); // [ZTV_PRIMARY] 0x2094ac8
+G4_BIND_VTABLE(off_2094B08, _ZTVN7grapher17ActorSwitchSwitchE, 8); // [ZTV_PRIMARY] 0x2094b08
+G4_BIND_VTABLE(off_2094B48, _ZTVN7grapher11ActorSwitchE, 8); // [ZTV_PRIMARY] 0x2094b48
+G4_BIND_VTABLE(off_2094B88, _ZTVN7grapher12ActorTriggerE, 8); // [ZTV_PRIMARY] 0x2094b88
+// Bound 40 strong GLOBAL GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

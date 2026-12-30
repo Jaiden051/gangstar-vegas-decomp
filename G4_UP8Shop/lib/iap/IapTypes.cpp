@@ -530,3 +530,42 @@ static_assert(sizeof(InAppStoreItemComparator) == 8 && alignof(InAppStoreItemCom
 
 } // namespace inapp
 } // namespace online
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-5: Middleware & Online SDKs) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2049528, _ZTVN6online5inapp24InAppStoreItemComparatorE, 8); // [ZTV_PRIMARY] 0x2049528
+G4_BIND_VTABLE(off_2096018, _ZTVN3iap18ServiceFactoryBaseE, 8); // [ZTV_PRIMARY] 0x2096018
+G4_BIND_VTABLE(off_2096048, _ZTVN3iap13BillingMethodE, 8); // [ZTV_PRIMARY] 0x2096048
+G4_BIND_VTABLE(off_2096068, _ZTVN3iap18BillingMethodArrayE, 8); // [ZTV_PRIMARY] 0x2096068
+G4_BIND_VTABLE(off_20960A8, _ZTVN3iap15TransactionInfoE, 8); // [ZTV_PRIMARY] 0x20960a8
+G4_BIND_VTABLE(off_20960C8, _ZTVN3iap23TransactionInfoExtendedE, 8); // [ZTV_PRIMARY] 0x20960c8
+G4_BIND_VTABLE(off_2096100, _ZTVN3iap15PromotionLegacyE, 8); // [ZTV_PRIMARY] 0x2096100
+G4_BIND_VTABLE(off_2096118, _ZTVN3iap20PromotionLegacyArrayE, 8); // [ZTV_PRIMARY] 0x2096118
+G4_BIND_VTABLE(off_2096148, _ZTVN3iap15StoreItemLegacyE, 8); // [ZTV_PRIMARY] 0x2096148
+G4_BIND_VTABLE(off_2096160, _ZTVN3iap20StoreItemLegacyArrayE, 8); // [ZTV_PRIMARY] 0x2096160
+G4_BIND_VTABLE(off_2096180, _ZTVN3iap20StoreItemLegacyArray10ComparatorE, 8); // [ZTV_PRIMARY] 0x2096180
+G4_BIND_VTABLE(off_20961C8, _ZTVN3iap21TransactionInfoLegacyE, 8); // [ZTV_PRIMARY] 0x20961c8
+G4_BIND_VTABLE(off_2096210, _ZTVN3iap22EventCommandResultDataE, 8); // [ZTV_PRIMARY] 0x2096210
+G4_BIND_VTABLE(off_2096228, _ZTVN3iap22EventRequestResultDataE, 8); // [ZTV_PRIMARY] 0x2096228
+G4_BIND_VTABLE(off_2096240, _ZTVN3iap16EventCommandDataE, 8); // [ZTV_PRIMARY] 0x2096240
+G4_BIND_VTABLE(off_2096260, _ZTVN3iap9EventDataE, 8); // [ZTV_PRIMARY] 0x2096260
+G4_BIND_VTABLE(off_2096288, _ZTVN3iap7RequestE, 8); // [ZTV_PRIMARY] 0x2096288
+G4_BIND_VTABLE(off_20962B8, _ZTVN3iap6ResultE, 8); // [ZTV_PRIMARY] 0x20962b8
+G4_BIND_VTABLE(off_2096360, _ZTVN3iap21AndroidBillingFactoryE, 8); // [ZTV_PRIMARY] 0x2096360
+G4_BIND_VTABLE(off_2096378, _ZTVN3iap14AndroidBilling16CreationSettingsE, 8); // [ZTV_PRIMARY] 0x2096378
+G4_BIND_VTABLE(off_20963A8, _ZTVN3iap14AndroidBillingE, 8); // [ZTV_PRIMARY] 0x20963a8
+G4_BIND_VTABLE(off_20963E8, _ZTVN3iap14AndroidBilling25RequestAndroidBillingBaseE, 8); // [ZTV_PRIMARY] 0x20963e8
+G4_BIND_VTABLE(off_2096428, _ZTVN3iap14AndroidBilling23RequestConfirmProductV1E, 8); // [ZTV_PRIMARY] 0x2096428
+G4_BIND_VTABLE(off_2096468, _ZTVN3iap14AndroidBilling22RequestRestorePurchaseE, 8); // [ZTV_PRIMARY] 0x2096468
+G4_BIND_VTABLE(off_20964A8, _ZTVN3iap14AndroidBilling21RequestGetTransactionE, 8); // [ZTV_PRIMARY] 0x20964a8
+G4_BIND_VTABLE(off_20964E8, _ZTVN3iap14AndroidBilling24RequestFinishTransactionE, 8); // [ZTV_PRIMARY] 0x20964e8
+G4_BIND_VTABLE(off_2096528, _ZTVN3iap14AndroidBilling17RequestBuyProductE, 8); // [ZTV_PRIMARY] 0x2096528
+G4_BIND_VTABLE(off_2096568, _ZTVN3iap14AndroidBilling27RequestReprocessTransactionE, 8); // [ZTV_PRIMARY] 0x2096568
+G4_BIND_VTABLE(off_2096598, _ZTVN3iap14AndroidBilling14ResultABillingE, 8); // [ZTV_PRIMARY] 0x2096598
+G4_BIND_VTABLE(off_20965C8, _ZTVN3iap14AndroidBilling23RequestLimitsValidationE, 8); // [ZTV_PRIMARY] 0x20965c8
+G4_BIND_VTABLE(off_2096608, _ZTVN3iap7ServiceE, 8); // [ZTV_PRIMARY] 0x2096608
+G4_BIND_VTABLE(off_2096648, _ZTVN3iap16iABAndroidItemV1E, 8); // [ZTV_PRIMARY] 0x2096648
+G4_BIND_VTABLE(off_2096688, _ZTVN3iap15android_billing15TransactionInfoE, 8); // [ZTV_PRIMARY] 0x2096688
+G4_BIND_VTABLE(off_20966C8, _ZTVN3iap20BillingMethodAndroidE, 8); // [ZTV_PRIMARY] 0x20966c8
+// Bound 34 strong GLOBAL GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

@@ -32,3 +32,9 @@ G4StdStringSret SavesStorageWrapper::GetStorageFilePath() {
 }
 
 } // namespace savemanager
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-5: Middleware & Online SDKs) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_2093F68, _ZTVN11savemanager19SavesStorageWrapperE, 8); // [ZTV_PRIMARY] 0x2093f68
+// Bound 1 strong GLOBAL GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

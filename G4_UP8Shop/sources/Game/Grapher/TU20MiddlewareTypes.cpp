@@ -360,3 +360,27 @@ void VerifyTU20MiddlewareLayouts() {
     static_assert(sizeof(vox::vs::VehicleSounds) == 8 && alignof(vox::vs::VehicleSounds) == 4, "VehicleSounds");
     static_assert(offsetof(vox::vs::VehicleSounds, m_impl) == 0x04, "VehicleSounds::m_impl");
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-7: Grapher & TU20 Middleware) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_206A728, _ZTVN5glads12GLAdsAndroidE, 8); // [ZTV_PRIMARY] 0x206a728
+G4_BIND_VTABLE(off_206A7B8, _ZTVN4pugi15xml_writer_fileE, 8); // [ZTV_PRIMARY] 0x206a7b8
+G4_BIND_VTABLE(off_206A7D0, _ZTVN4pugi21xml_writer_glf_streamE, 8); // [ZTV_PRIMARY] 0x206a7d0
+G4_BIND_VTABLE(off_206A7E8, _ZTVN4pugi17xml_writer_streamE, 8); // [ZTV_PRIMARY] 0x206a7e8
+G4_BIND_VTABLE(off_206A800, _ZTVN4pugi15xml_tree_walkerE, 8); // [ZTV_PRIMARY] 0x206a800
+G4_BIND_VTABLE(off_206A820, _ZTVN4pugi15xpath_exceptionE, 8); // [ZTV_PRIMARY] 0x206a820
+G4_BIND_VTABLE(off_206A838, _ZTVN3vox2vs19VSDataGeneratorBaseE, 8); // [ZTV_PRIMARY] 0x206a838
+G4_BIND_VTABLE(off_206A868, _ZTVN3vox2vs19VehicleSounds3DBaseE, 8); // [ZTV_PRIMARY] 0x206a868
+G4_BIND_VTABLE(off_206A898, _ZTVN3vox2vs7VSSoundE, 8); // [ZTV_PRIMARY] 0x206a898
+G4_BIND_VTABLE(off_206A8B8, _ZTVN3vox2vs12VSLayerSoundE, 8); // [ZTV_PRIMARY] 0x206a8b8
+G4_BIND_VTABLE(off_206A8D8, _ZTVN3vox2vs12VSEventSoundE, 8); // [ZTV_PRIMARY] 0x206a8d8
+G4_BIND_VTABLE(off_206A8F8, _ZTVN3vox2vs7VSEventE, 8); // [ZTV_PRIMARY] 0x206a8f8
+G4_BIND_VTABLE(off_206A918, _ZTVN3vox2vs13VSClutchEventE, 8); // [ZTV_PRIMARY] 0x206a918
+G4_BIND_VTABLE(off_206A938, _ZTVN3vox2vs16VSTurboDumpEventE, 8); // [ZTV_PRIMARY] 0x206a938
+G4_BIND_VTABLE(off_206A958, _ZTVN3vox2vs13VSSimpleEventE, 8); // [ZTV_PRIMARY] 0x206a958
+G4_BIND_VTABLE(off_206A988, _ZTVN3vox2vs21VehicleSoundsInternalE, 8); // [ZTV_PRIMARY] 0x206a988
+G4_BIND_VTABLE(off_206A9C8, _ZTVN3vox2vs13VehicleSoundsE, 8); // [ZTV_PRIMARY] 0x206a9c8
+G4_BIND_VTABLE(off_206AE68, _ZTVN5glads6IGLAdsE, 8); // [ZTV_PRIMARY] 0x206ae68
+G4_BIND_VTABLE(off_206AEF8, _ZTVN4pugi10xml_writerE, 8); // [ZTV_PRIMARY] 0x206aef8
+// Bound 19 strong GLOBAL GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

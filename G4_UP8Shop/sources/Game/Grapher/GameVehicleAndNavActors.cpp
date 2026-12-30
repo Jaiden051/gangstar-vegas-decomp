@@ -300,3 +300,44 @@ void VerifyGameVehicleAndNavActorsLayout() {
     static_assert(offsetof(ActorGameCharacterGoTo, m_handle34) == 0x34 && offsetof(ActorGameCharacterGoTo, m_handle38) == 0x38, "GoTo handles");
     static_assert(offsetof(ActorGameCharacterSetPath, m_field34) == 0x34 && offsetof(ActorGameCharacterSetPath, m_handle38) == 0x38, "SetPath fields");
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-7: Grapher & TU20 Middleware) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205B868, _ZTV25ActorGamePhysicsExplosion, 8); // [ZTV_PRIMARY] 0x205b868
+G4_BIND_VTABLE(off_205BBA8, _ZTV25ActorGameTrackVehicleSold, 8); // [ZTV_PRIMARY] 0x205bba8
+G4_BIND_VTABLE(off_205BBE8, _ZTV23ActorGameVehicleDestroy, 8); // [ZTV_PRIMARY] 0x205bbe8
+G4_BIND_VTABLE(off_205BC28, _ZTV25ActorGameVehicleLockDoors, 8); // [ZTV_PRIMARY] 0x205bc28
+G4_BIND_VTABLE(off_205BC68, _ZTV24ActorGameVehicleSetSpeed, 8); // [ZTV_PRIMARY] 0x205bc68
+G4_BIND_VTABLE(off_205BCA8, _ZTV27ActorGameVehicleToggleRadio, 8); // [ZTV_PRIMARY] 0x205bca8
+G4_BIND_VTABLE(off_205C6C8, _ZTV38ActorGameCharacterSteerTowardDeepWater, 8); // [ZTV_PRIMARY] 0x205c6c8
+G4_BIND_VTABLE(off_205C708, _ZTV31ActorGameCharacterStopForObject, 8); // [ZTV_PRIMARY] 0x205c708
+G4_BIND_VTABLE(off_205C748, _ZTV34ActorGameCharacterThrownOutVehicle, 8); // [ZTV_PRIMARY] 0x205c748
+G4_BIND_VTABLE(off_205C788, _ZTV35ActorGameCharacterThrowOutOfVehicle, 8); // [ZTV_PRIMARY] 0x205c788
+G4_BIND_VTABLE(off_205C888, _ZTV37ActorGameCharacterToggleRubberBanding, 8); // [ZTV_PRIMARY] 0x205c888
+G4_BIND_VTABLE(off_205C948, _ZTV28ActorGameCharacterTurnToward, 8); // [ZTV_PRIMARY] 0x205c948
+G4_BIND_VTABLE(off_205C9C8, _ZTV29ActorGameCharacterVehicleDoor, 8); // [ZTV_PRIMARY] 0x205c9c8
+G4_BIND_VTABLE(off_205CA08, _ZTV29ActorGameCharacterWantedLevel, 8); // [ZTV_PRIMARY] 0x205ca08
+G4_BIND_VTABLE(off_205D828, _ZTV33ActorGameCharacterLaunchCharacter, 8); // [ZTV_PRIMARY] 0x205d828
+G4_BIND_VTABLE(off_205D868, _ZTV27ActorGameCharacterParachute, 8); // [ZTV_PRIMARY] 0x205d868
+G4_BIND_VTABLE(off_205D8A8, _ZTV31ActorGameCharacterPickUpVehicle, 8); // [ZTV_PRIMARY] 0x205d8a8
+G4_BIND_VTABLE(off_205D8E8, _ZTV35ActorGameCharacterSwitchJetpackMode, 8); // [ZTV_PRIMARY] 0x205d8e8
+G4_BIND_VTABLE(off_205DAE8, _ZTV30ActorGameCharacterCorrectCrash, 8); // [ZTV_PRIMARY] 0x205dae8
+G4_BIND_VTABLE(off_205DB68, _ZTV23ActorGameCharacterDrive, 8); // [ZTV_PRIMARY] 0x205db68
+G4_BIND_VTABLE(off_205DBA8, _ZTV33ActorGameCharacterDrivingManeuver, 8); // [ZTV_PRIMARY] 0x205dba8
+G4_BIND_VTABLE(off_205DBE8, _ZTV30ActorGameCharacterEjectVehicle, 8); // [ZTV_PRIMARY] 0x205dbe8
+G4_BIND_VTABLE(off_205DC28, _ZTV30ActorGameCharacterEnterVehicle, 8); // [ZTV_PRIMARY] 0x205dc28
+G4_BIND_VTABLE(off_205DCA8, _ZTV29ActorGameCharacterExitVehicle, 8); // [ZTV_PRIMARY] 0x205dca8
+G4_BIND_VTABLE(off_206CC68, _ZTV24ActorGameCharacterFollow, 8); // [ZTV_PRIMARY] 0x206cc68
+G4_BIND_VTABLE(off_206CCE8, _ZTV23ActorGameCharacterGetIn, 8); // [ZTV_PRIMARY] 0x206cce8
+G4_BIND_VTABLE(off_206CD28, _ZTV24ActorGameCharacterGetOut, 8); // [ZTV_PRIMARY] 0x206cd28
+G4_BIND_VTABLE(off_206CDA8, _ZTV22ActorGameCharacterGoTo, 8); // [ZTV_PRIMARY] 0x206cda8
+G4_BIND_VTABLE(off_206CE28, _ZTV33ActorGameCharacterLockWantedLevel, 8); // [ZTV_PRIMARY] 0x206ce28
+G4_BIND_VTABLE(off_206CEE8, _ZTV22ActorGameCharacterMove, 8); // [ZTV_PRIMARY] 0x206cee8
+G4_BIND_VTABLE(off_206CFA8, _ZTV34ActorGameCharacterPushOutOfVehicle, 8); // [ZTV_PRIMARY] 0x206cfa8
+G4_BIND_VTABLE(off_206D0A8, _ZTV35ActorGameCharacterSetDriveBehaviour, 8); // [ZTV_PRIMARY] 0x206d0a8
+G4_BIND_VTABLE(off_206D128, _ZTV30ActorGameCharacterSetInVehicle, 8); // [ZTV_PRIMARY] 0x206d128
+G4_BIND_VTABLE(off_206D228, _ZTV25ActorGameCharacterSetPath, 8); // [ZTV_PRIMARY] 0x206d228
+G4_BIND_VTABLE(off_206D268, _ZTV36ActorGameCharacterSetPathDestination, 8); // [ZTV_PRIMARY] 0x206d268
+G4_BIND_VTABLE(off_206D2A8, _ZTV38ActorGameCharacterSetRandomDestination, 8); // [ZTV_PRIMARY] 0x206d2a8
+// Bound 36 strong GLOBAL GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

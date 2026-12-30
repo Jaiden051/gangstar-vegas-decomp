@@ -253,3 +253,16 @@ static_assert(sizeof(g4_gnu_streams::G4GnuBasicStringstreamSAlloc) == 184 &&
               offsetof(g4_gnu_streams::G4GnuBasicStringstreamSAlloc, m_stringbuf) == 12 &&
               offsetof(NvSizeProbe<g4_gnu_streams::G4GnuBasicStringstreamSAlloc>, m_afterNonVirtual) == 52,
               "G4GnuBasicStringstreamSAlloc sizeof=184 nvsize=52");
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-6: GLF Core & Custom Streams) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_204BF8C, _ZTVN14g4_gnu_streams28G4GnuBasicStringstreamSAllocE, 12); // [ZTV_PRIMARY] 0x204bf8c
+G4_BIND_VTABLE(off_204BFA0, _ZTVN14g4_gnu_streams28G4GnuBasicStringstreamSAllocE, 32); // [ZTV_MI_SECONDARY] 0x204bfa0
+G4_BIND_VTABLE(off_204BFB4, _ZTVN14g4_gnu_streams28G4GnuBasicStringstreamSAllocE, 52); // [ZTV_MI_SECONDARY] 0x204bfb4
+G4_BIND_VTABLE(off_204BFC8, _ZTVN14g4_gnu_streams25G4GnuBasicStringbufSAllocE, 8); // [ZTV_PRIMARY] 0x204bfc8
+G4_BIND_VTABLE(off_204C04C, _ZTCN14g4_gnu_streams28G4GnuBasicStringstreamSAllocE0_NS_21G4GnuBasicIstreamCharE, 12); // [ZTC_ADDR_POINT] 0x204c04c
+G4_BIND_VTABLE(off_204C060, _ZTCN14g4_gnu_streams28G4GnuBasicStringstreamSAllocE0_NS_21G4GnuBasicIstreamCharE, 32); // [ZTC_ADDR_POINT] 0x204c060
+G4_BIND_VTABLE(off_204C08C, _ZTCN14g4_gnu_streams28G4GnuBasicStringstreamSAllocE8_N5boost6g4_gnu21G4GnuBasicOstreamCharE, 12); // [ZTC_ADDR_POINT] 0x204c08c
+G4_BIND_VTABLE(off_204C0A0, _ZTCN14g4_gnu_streams28G4GnuBasicStringstreamSAllocE8_N5boost6g4_gnu21G4GnuBasicOstreamCharE, 32); // [ZTC_ADDR_POINT] 0x204c0a0
+// Bound 8 strong GLOBAL GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

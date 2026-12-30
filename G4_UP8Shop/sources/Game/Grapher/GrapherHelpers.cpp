@@ -519,3 +519,14 @@ template struct ActorContext::TCVar<bool>;
 template struct ActorContext::TCVar<G4Handle<Character>>;
 
 } // namespace grapher
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-7: Grapher & TU20 Middleware) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_205C3C8, _ZTVN7grapher6HolderE, 8); // [ZTV_PRIMARY] 0x205c3c8
+G4_BIND_VTABLE(off_205C408, _ZTVN7grapher7HolderTINSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEEE, 8); // [ZTV_PRIMARY] 0x205c408
+G4_BIND_VTABLE(off_205C488, _ZTVN7grapher7HolderTIdEE, 8); // [ZTV_PRIMARY] 0x205c488
+G4_BIND_VTABLE(off_205CD00, _ZTVN7grapher12ActorContext5ICVarE, 8); // [ZTV_PRIMARY] 0x205cd00
+G4_BIND_VTABLE(off_205DD30, _ZTVN13ActorGameBase24GetObjectsFactionFunctorE, 8); // [ZTV_PRIMARY] 0x205dd30
+G4_BIND_VTABLE(off_205DD40, _ZTVN13ActorGameBase17GetObjectsFunctorE, 8); // [ZTV_PRIMARY] 0x205dd40
+// Bound 6 strong GLOBAL GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===

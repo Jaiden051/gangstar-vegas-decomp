@@ -99,3 +99,28 @@ XpromoInstallEvent::~XpromoInstallEvent() = default;
 
 } // namespace Tracking
 } // namespace PopUpsLib
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-5: Middleware & Online SDKs) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_20939C8, _ZTVN6glotv35EventE, 8); // [ZTV_PRIMARY] 0x20939c8
+G4_BIND_VTABLE(off_20939E0, _ZTVN6glotv323EventOfGameLaunchResumeE, 8); // [ZTV_PRIMARY] 0x20939e0
+G4_BIND_VTABLE(off_2093A00, _ZTVN6glotv321EventOfGlotAppDetailsE, 8); // [ZTV_PRIMARY] 0x2093a00
+G4_BIND_VTABLE(off_2093A20, _ZTVN6glotv322EventOfInstallReferralE, 8); // [ZTV_PRIMARY] 0x2093a20
+G4_BIND_VTABLE(off_2093A40, _ZTVN6glotv317EventOfUserDeviceE, 8); // [ZTV_PRIMARY] 0x2093a40
+G4_BIND_VTABLE(off_2093A60, _ZTVN6glotv329EventOfUserIdentifiersChangedE, 8); // [ZTV_PRIMARY] 0x2093a60
+G4_BIND_VTABLE(off_2093A80, _ZTVN6glotv316EventOfReinstallE, 8); // [ZTV_PRIMARY] 0x2093a80
+G4_BIND_VTABLE(off_2093AA0, _ZTVN6glotv321EventOfInstallFromIADE, 8); // [ZTV_PRIMARY] 0x2093aa0
+G4_BIND_VTABLE(off_2093AC0, _ZTVN6glotv319EventOfDataBufferedE, 8); // [ZTV_PRIMARY] 0x2093ac0
+G4_BIND_VTABLE(off_2093AE0, _ZTVN6glotv317EventOfTimerFiredE, 8); // [ZTV_PRIMARY] 0x2093ae0
+G4_BIND_VTABLE(off_2093B00, _ZTVN6glotv322EventOfEraseEverythingE, 8); // [ZTV_PRIMARY] 0x2093b00
+G4_BIND_VTABLE(off_2093B20, _ZTVN6glotv324EventOfSpyConfirmSendingE, 8); // [ZTV_PRIMARY] 0x2093b20
+G4_BIND_VTABLE(off_2093B40, _ZTVN6glotv325EventOfSpyConfirmReceivedE, 8); // [ZTV_PRIMARY] 0x2093b40
+G4_BIND_VTABLE(off_2093B60, _ZTVN6glotv323EventOfSpyConfirmFailedE, 8); // [ZTV_PRIMARY] 0x2093b60
+G4_BIND_VTABLE(off_2093B80, _ZTVN6glotv310EventOfLogE, 8); // [ZTV_PRIMARY] 0x2093b80
+G4_BIND_VTABLE(off_2093BA0, _ZTVN6glotv312EventOfErrorE, 8); // [ZTV_PRIMARY] 0x2093ba0
+G4_BIND_VTABLE(off_20ABC00, _ZTVN9PopUpsLib12PopUpsServerE, 8); // [ZTV_PRIMARY] 0x20abc00
+G4_BIND_VTABLE(off_20ABC48, _ZTVN9PopUpsLib8Tracking10ClickEventE, 8); // [ZTV_PRIMARY] 0x20abc48
+G4_BIND_VTABLE(off_20ABCB8, _ZTVN9PopUpsLib8Tracking18XpromoInstallEventE, 8); // [ZTV_PRIMARY] 0x20abcb8
+G4_BIND_VTABLE(off_20ABD18, _ZTVN9PopUpsLib8Tracking12DisplayEventE, 8); // [ZTV_PRIMARY] 0x20abd18
+// Bound 20 strong GLOBAL GlobalSymbols off_XXXX aliases
+// === P3A_VTABLE_BIND_END ===
