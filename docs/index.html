@@ -6,33 +6,62 @@
 <title>Project Status</title>
 <style>
   :root {
-    --bg: #1b1b1f; --panel: #26262c; --panel2: #2f2f37; --text: #f2f2f2; --dim: #a8a8b3;
+    --bg: #1b1b1f; --panel: #26262c; --panel2: #2f2f37; --border: #383842;
+    --text: #f2f2f2; --dim: #a8a8b3;
     --green: #00a651; --blue: #0078d7; --teal: #0099bc; --orange: #f09609; --red: #d13438;
     --grey: #4a4a55; --empty: #34343e;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text);
-         font-family: "Segoe UI", "Segoe UI Web", Tahoma, Arial, sans-serif; line-height: 1.4; }
-  .wrap { max-width: 1140px; margin: 0 auto; padding: 40px 24px 64px; }
-  h1 { font-weight: 200; font-size: 3rem; margin: 0; letter-spacing: -1px; line-height: 1.1; }
-  .sub { color: var(--dim); font-weight: 300; font-size: 1.1rem; margin: 6px 0 28px; }
-  h2 { font-weight: 300; font-size: 1.6rem; margin: 42px 0 12px; }
-  h3 { font-weight: 300; font-size: 1.15rem; margin: 0 0 8px; }
-  a { color: var(--blue); text-decoration: none; } a:hover { text-decoration: underline; }
-  code { background: var(--panel2); padding: 1px 5px; font-size: .85em; }
+         font-family: "Segoe UI", "Segoe UI Web", Tahoma, Arial, sans-serif; line-height: 1.42; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 36px 24px 64px; }
+  .headrow { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+  h1 { font-weight: 200; font-size: 3rem; margin: 0; letter-spacing: -1px; line-height: 1.08; }
+  .sub { color: var(--dim); font-weight: 300; font-size: 1.08rem; margin-top: 6px; }
+  .meta-pill { color: var(--dim); font-size: .84rem; text-align: right; line-height: 1.5; }
+  h2 { font-weight: 300; font-size: 1.58rem; margin: 40px 0 12px; letter-spacing: -.2px; }
+  h3 { font-weight: 300; font-size: 1.12rem; margin: 0 0 8px; }
+  a { color: var(--teal); text-decoration: none; } a:hover { text-decoration: underline; }
+  code { background: var(--panel2); padding: 1px 5px; font-size: .86em; font-family: Consolas, "Courier New", monospace; }
 
+  /* Hero & Quick-Fact Metro tiles */
   .hero { background: var(--blue); padding: 24px 28px; margin-bottom: 8px; }
-  .hero .phase { font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; opacity: .85; }
-  .hero .summary { font-size: 1.3rem; font-weight: 300; margin-top: 6px; line-height: 1.38; }
+  .hero .phase { font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; opacity: .9; font-weight: 600; }
+  .hero .summary { font-size: 1.14rem; font-weight: 300; margin-top: 8px; line-height: 1.45; }
 
   .grid { display: grid; gap: 8px; }
-  .stats { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .stats { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 900px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .stats { grid-template-columns: 1fr; } }
   .tile { background: var(--panel); padding: 16px 18px; }
-  .stat .v { font-size: 1.9rem; font-weight: 200; line-height: 1.15; }
-  .stat .l { color: var(--dim); font-size: .82rem; margin-top: 4px; }
+  .stat .v { font-size: 1.78rem; font-weight: 200; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .stat .l { color: var(--dim); font-size: .82rem; margin-top: 4px; text-transform: uppercase; letter-spacing: .5px; }
+  .stat .sl { color: #8c8c99; font-size: .78rem; margin-top: 3px; font-variant-numeric: tabular-nums; }
+
+  /* Roadmap Phases 1-4 Metro Strip */
+  .roadmap { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 980px) { .roadmap { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .roadmap { grid-template-columns: 1fr; } }
+  .rm { border-top: 4px solid var(--grey); display: flex; flex-direction: column; justify-content: space-between; min-height: 184px; }
+  .rm.done { border-color: var(--green); }
+  .rm.progress { border-color: var(--orange); }
+  .rm.next { border-color: var(--teal); }
+  .rm.blocked { border-color: var(--red); }
+  .rm .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .rm .ph { font-size: .74rem; text-transform: uppercase; letter-spacing: 1.4px; color: var(--dim); font-weight: 600; }
+  .rm .name { font-size: 1.08rem; font-weight: 600; margin-top: 6px; }
+  .rm .pct { font-size: 1.7rem; font-weight: 200; margin-top: 6px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .rm .desc { color: var(--dim); font-size: .83rem; margin-top: 8px; }
+  .rm .donewhen { color: #8d8d9b; font-size: .78rem; margin-top: 10px; padding-top: 8px; border-top: 1px solid #30303a; }
+  .rm .donewhen strong { color: var(--dim); font-weight: 600; }
+  .rm .bar { height: 5px; background: var(--empty); margin-top: 8px; }
+  .rm .bar > i { display: block; height: 100%; background: var(--grey); }
+  .rm.done .bar > i { background: var(--green); }
+  .rm.progress .bar > i { background: var(--orange); }
+  .rm.next .bar > i { background: var(--teal); }
 
   /* Overall segmented bar */
-  .summarybar { display: flex; height: 14px; margin: 12px 0 8px; gap: 2px; }
+  .summarybar { display: flex; height: 14px; margin: 10px 0 8px; gap: 2px; }
   .summarybar span { display: block; height: 100%; }
   .legend { color: var(--dim); font-size: .85rem; }
   .keys { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; font-size: .82rem; color: var(--dim); }
@@ -42,7 +71,7 @@
   /* AnyPS5-style dense progress block map */
   .blockmap { background: var(--panel); padding: 18px; margin-bottom: 10px; }
   .bm-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-  .bm-pct { font-size: 1.4rem; font-weight: 300; }
+  .bm-pct { font-size: 1.35rem; font-weight: 300; font-variant-numeric: tabular-nums; }
   .bm-grid { display: flex; flex-wrap: wrap; gap: 3px; }
   .bm-group { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; background: var(--bg); }
   .cell { width: 10px; height: 10px; background: var(--empty); display: block; }
@@ -53,11 +82,21 @@
   .cell.active { background: var(--green); }
   .cell:hover { outline: 1px solid #fff; }
 
+  /* Burn-down Metro tiles */
+  .burndown-tiles { grid-template-columns: repeat(3, 1fr); margin-bottom: 10px; }
+  @media (max-width: 820px) { .burndown-tiles { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .burndown-tiles { grid-template-columns: 1fr; } }
+  .bd-tile { border-left: 4px solid var(--blue); }
+  .bd-tile.p4 { border-color: var(--teal); }
+  .bd-tile.cleared { border-color: var(--green); }
+  .bd-tile .v { font-size: 1.65rem; font-weight: 200; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .bd-tile .l { font-size: .84rem; font-weight: 600; margin-top: 4px; }
+  .bd-tile .sl { color: var(--dim); font-size: .8rem; margin-top: 2px; }
+
   /* Subsystem Metro tiles with 20-block strip */
-  .blocks { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+  .blocks { grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); }
   .blk { display: flex; flex-direction: column; justify-content: space-between; min-height: 126px; }
-  .blk .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .blk .pct { font-size: 2rem; font-weight: 200; line-height: 1; }
+  .blk .pct { font-size: 2rem; font-weight: 200; line-height: 1; font-variant-numeric: tabular-nums; }
   .blk .nm { font-weight: 600; margin-top: 6px; font-size: .98rem; }
   .blk .note { color: var(--dim); font-size: .84rem; margin-top: 4px; }
   .cells20 { display: grid; grid-template-columns: repeat(20, 1fr); gap: 2px; margin-top: 12px; }
@@ -69,47 +108,101 @@
   .milestones { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
   .ms { border-left: 6px solid var(--grey); min-height: 92px; }
   .ms.done { border-color: var(--green); } .ms.progress { border-color: var(--orange); }
-  .ms.blocked { border-color: var(--red); }
+  .ms.next { border-color: var(--teal); } .ms.blocked { border-color: var(--red); }
   .ms .top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-  .ms .name { font-size: 1.05rem; font-weight: 600; }
+  .ms .name { font-size: 1.03rem; font-weight: 600; }
   .badge { font-size: .68rem; text-transform: uppercase; letter-spacing: 1px; color: #fff;
-           padding: 2px 8px; background: var(--grey); white-space: nowrap; }
-  .done .badge { background: var(--green); } .progress .badge { background: var(--orange); }
-  .blocked .badge { background: var(--red); }
-  .note { color: var(--dim); font-size: .88rem; margin-top: 6px; }
+           padding: 2px 8px; background: var(--grey); white-space: nowrap; display: inline-block; }
+  .done .badge, .badge.done { background: var(--green); }
+  .progress .badge, .badge.progress { background: var(--orange); }
+  .next .badge, .badge.next { background: var(--teal); }
+  .blocked .badge, .badge.blocked { background: var(--red); }
+  .badge.p3 { background: var(--blue); }
+  .badge.p4 { background: var(--teal); }
+  .badge.cleanup { background: var(--orange); }
+  .note { color: var(--dim); font-size: .87rem; margin-top: 6px; }
   .bar { height: 6px; background: var(--empty); margin-top: 10px; }
   .bar > i { display: block; height: 100%; background: var(--orange); }
 
-  /* Source tree tables */
+  /* Tables */
+  .table-wrap { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; background: var(--panel); }
-  th, td { padding: 6px 10px; text-align: right; font-size: .86rem; }
+  th, td { padding: 7px 10px; text-align: right; font-size: .85rem; font-variant-numeric: tabular-nums; }
   th:first-child, td:first-child { text-align: left; }
-  th { color: var(--dim); font-weight: 400; border-bottom: 1px solid #3a3a44; }
-  tr + tr td { border-top: 1px solid #30303a; }
-  td .bar { margin: 0; min-width: 80px; }
+  th.left, td.left { text-align: left; }
+  th { color: var(--dim); font-weight: 600; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th.sortable { cursor: pointer; user-select: none; }
+  th.sortable:hover { color: var(--text); background: var(--panel2); }
+  th.sortable .arrow { font-size: .72rem; margin-left: 4px; color: var(--teal); }
+  tbody tr + tr td { border-top: 1px solid #30303a; }
+  tbody tr:hover td { background: #2b2b33; }
+  tfoot td { border-top: 2px solid var(--border); font-weight: 600; background: var(--panel2); }
+  td .bar { margin: 0; min-width: 72px; }
   td .bar > i { background: var(--blue); }
+  .ok-text { color: var(--green); font-weight: 600; }
+  .dim-text { color: var(--dim); }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
-  @media (max-width: 820px) { .cols { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
 
-  /* Blockers & log */
+  /* Focus, Next Steps & Blockers */
+  .focus-grid { grid-template-columns: repeat(2, 1fr); margin-bottom: 10px; }
+  @media (max-width: 760px) { .focus-grid { grid-template-columns: 1fr; } }
+  .focus-card { background: var(--panel); border-left: 6px solid var(--teal); padding: 12px 16px; font-size: .9rem; }
+  .focus-card .tag { display: inline-block; font-size: .68rem; text-transform: uppercase; letter-spacing: 1px;
+                     background: var(--blue); color: #fff; padding: 1px 7px; margin-right: 8px; vertical-align: 1px; }
+  .focus-card.note-card { border-color: var(--grey); }
+  .focus-card.note-card .tag { background: var(--grey); }
   ul.blockers { list-style: none; margin: 0; padding: 0; }
-  ul.blockers li { background: var(--panel); border-left: 6px solid var(--red); padding: 12px 16px; margin-bottom: 8px; font-size: .94rem; }
-  .log .entry { display: flex; gap: 18px; background: var(--panel); padding: 12px 16px; margin-bottom: 8px; font-size: .94rem; }
-  .log .date { color: var(--blue); font-weight: 600; white-space: nowrap; }
-  footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid #2f2f37; color: var(--dim); font-size: .84rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  ul.blockers li { background: var(--panel); border-left: 6px solid var(--red); padding: 12px 16px; margin-bottom: 8px; font-size: .92rem; }
+  ul.blockers li.clear { border-color: var(--green); color: var(--dim); }
+
+  /* Recent updates log & search/filter toolbar */
+  .log-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .log-bar input { flex: 1 1 260px; background: var(--panel); border: 1px solid var(--border); color: var(--text);
+                   padding: 8px 12px; font-family: inherit; font-size: .9rem; outline: none; }
+  .log-bar input:focus { border-color: var(--blue); }
+  .log-bar .btn { background: var(--panel2); border: 1px solid var(--border); color: var(--text);
+                  padding: 8px 14px; font-family: inherit; font-size: .85rem; cursor: pointer; }
+  .log-bar .btn:hover { background: var(--blue); border-color: var(--blue); }
+  .log-bar .count { color: var(--dim); font-size: .84rem; font-variant-numeric: tabular-nums; }
+  .log .entry { display: flex; gap: 18px; background: var(--panel); padding: 12px 16px; margin-bottom: 8px; font-size: .91rem; }
+  @media (max-width: 600px) { .log .entry { flex-direction: column; gap: 4px; } }
+  .log .date { color: var(--teal); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .log .empty-msg { background: var(--panel); padding: 14px 16px; color: var(--dim); font-size: .9rem; }
+
+  footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--panel2); color: var(--dim); font-size: .84rem;
+           display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1 id="title"></h1>
-  <div class="sub" id="subtitle"></div>
+  <div class="headrow">
+    <div>
+      <h1 id="title"></h1>
+      <div class="sub" id="subtitle"></div>
+    </div>
+    <div class="meta-pill" id="meta"></div>
+  </div>
 
   <div class="hero"><div class="phase" id="phase"></div><div class="summary" id="summary"></div></div>
   <div class="grid stats" id="stats"></div>
 
-  <h2>Overall progress</h2>
+  <h2>Roadmap (Phases 1–4)</h2>
+  <div class="grid roadmap" id="roadmap"></div>
+
+  <h2>Overall milestone progress</h2>
   <div class="summarybar" id="summarybar"></div>
   <div class="legend" id="legend"></div>
+
+  <h2>Phase 2 polymorphic class breakdown</h2>
+  <div class="legend" id="p2note"></div>
+  <div class="blockmap" id="p2map" style="margin-top:10px"></div>
+  <div class="table-wrap" id="p2table"></div>
+
+  <h2>Phase 3 &amp; 4 decompilation burn-down</h2>
+  <div class="legend" id="bdnote"></div>
+  <div class="grid burndown-tiles" id="bdtiles" style="margin-top:10px"></div>
+  <div class="table-wrap" id="bdtable"></div>
 
   <h2>Subsystem progress blocks</h2>
   <div class="blockmap" id="submap"></div>
@@ -123,10 +216,17 @@
   <div class="blockmap" id="treemap" style="margin-top:12px"></div>
   <div class="cols" id="tree"></div>
 
-  <h2>Current blockers</h2>
+  <h2>Current focus &amp; blockers</h2>
+  <div class="grid focus-grid" id="nextsteps"></div>
   <ul class="blockers" id="blockers"></ul>
 
   <h2>Recent updates</h2>
+  <div class="log-bar">
+    <input id="logSearch" type="search" placeholder="Filter updates by keyword, slice, wave, commit, or date...">
+    <span class="count" id="logCount"></span>
+    <button type="button" class="btn" id="logToggle"></button>
+    <button type="button" class="btn" id="logClear" style="display:none">Clear</button>
+  </div>
   <div class="log" id="log"></div>
 
   <footer id="footer"></footer>
@@ -136,19 +236,63 @@
 <script src="stats.js"></script>
 <script>
 (function () {
-  var S = window.STATUS, $ = function (id) { return document.getElementById(id); };
-  function esc(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : t; return d.innerHTML; }
-  var LABEL = { done: "Done", progress: "In progress", todo: "Planned", blocked: "Blocked" };
-  var COLOR = { done: "#00a651", progress: "#f09609", blocked: "#d13438", todo: "#4a4a55" };
+  var S = window.STATUS || {};
+  var T = window.STATS || null;
+  var B = (T && T.burndown) ? T.burndown : null;
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : String(t); return d.innerHTML; }
+  function fmt(n) { return (typeof n === "number" && isFinite(n)) ? n.toLocaleString("en-US") : String(n == null ? "" : n); }
+  function fmtBytes(b) {
+    if (!b || b <= 0) return "0 B";
+    if (b >= 1048576) return (b / 1048576).toFixed(2) + " MiB";
+    if (b >= 1024) return (b / 1024).toFixed(1) + " KiB";
+    return fmt(b) + " B";
+  }
 
-  document.title = S.title + " - Status";
-  $("title").textContent = S.title;
-  $("subtitle").textContent = S.subtitle;
-  $("phase").textContent = S.headline.phase;
-  $("summary").textContent = S.headline.summary;
+  var LABEL = { done: "Done", progress: "In progress", next: "Up next", todo: "Planned", blocked: "Blocked" };
+  var COLOR = { done: "#00a651", progress: "#f09609", next: "#0099bc", blocked: "#d13438", todo: "#4a4a55" };
 
+  // Header & hero
+  document.title = (S.title || "Project Status") + " - Status";
+  $("title").textContent = S.title || "";
+  $("subtitle").textContent = S.subtitle || "";
+  $("meta").innerHTML =
+    '<div>Device: <strong>' + esc(S.device || "") + '</strong></div>' +
+    '<div>Updated: ' + esc(S.updated || "") + (T && T.generated ? ' &middot; Stats: ' + esc(T.generated) : '') + '</div>';
+  $("phase").textContent = (S.headline && S.headline.phase) || "";
+  $("summary").textContent = (S.headline && S.headline.summary) || "";
+
+  // Quick-fact Metro tiles (auto-sync live stats.js metrics when statKey is set)
   $("stats").innerHTML = (S.stats || []).map(function (s) {
-    return '<div class="tile stat"><div class="v">' + esc(s.value) + '</div><div class="l">' + esc(s.label) + '</div></div>';
+    var val = s.value;
+    var sub = s.sub || "";
+    if (s.statKey === "coreTranslationUnits" && B && typeof B.coreTranslationUnits === "number") {
+      val = fmt(B.coreTranslationUnits);
+      if (typeof B.totalTranslationUnits === "number") {
+        sub = fmt(B.totalTranslationUnits) + " incl. JNI & generator";
+      }
+    } else if (s.statKey === "totalCommits" && T && typeof T.totalCommits === "number") {
+      val = fmt(T.totalCommits);
+    }
+    return '<div class="tile stat"><div class="v">' + esc(val) + '</div>' +
+      '<div class="l">' + esc(s.label) + '</div>' +
+      (sub ? '<div class="sl">' + esc(sub) + '</div>' : '') + '</div>';
+  }).join("");
+
+  // Roadmap Phases 1-4 Metro Strip
+  $("roadmap").innerHTML = (S.roadmap || []).map(function (r) {
+    var st = r.status || "todo";
+    var pct = typeof r.percent === "number" ? r.percent : (st === "done" ? 100 : 0);
+    return '<div class="tile rm ' + esc(st) + '">' +
+      '<div>' +
+        '<div class="top"><span class="ph">' + esc(r.phase) + '</span><span class="badge ' + esc(st) + '">' + esc(LABEL[st] || st) + '</span></div>' +
+        '<div class="name">' + esc(r.name) + '</div>' +
+        '<div class="pct">' + pct + '%</div>' +
+        '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="desc">' + esc(r.summary) + '</div>' +
+      '</div>' +
+      '<div class="donewhen"><strong>Done when:</strong> ' + esc(r.doneWhen) + '</div>' +
+    '</div>';
   }).join("");
 
   // Overall progress bar from milestones
@@ -163,6 +307,188 @@
   $("legend").textContent = counts.done + " done, " + counts.progress + " in progress, " +
     (counts.blocked ? counts.blocked + " blocked, " : "") + counts.todo + " planned  —  " +
     Math.round(score / (ms.length || 1) * 100) + "% of milestones complete";
+
+  // Phase 2 Polymorphic Class Breakdown (AnyPS5 block map + sortable table)
+  var p2 = S.phase2Domains || [];
+  $("p2note").textContent = S.phase2Note || "";
+  if (p2.length) {
+    var p2Rec = 0, p2Tot = 0, p2Sub = 0, p2Slot = 0, p2Mi = 0, p2Vtt = 0;
+    p2.forEach(function (d) {
+      p2Rec += d.recovered; p2Tot += d.total; p2Sub += d.subVtables;
+      p2Slot += d.primarySlots; p2Mi += d.mi; p2Vtt += d.vtt;
+    });
+    var p2Pct = p2Tot ? (p2Rec / p2Tot * 100).toFixed(1) : "0.0";
+    var unitCls = 25;
+    var p2GroupsHtml = p2.map(function (d) {
+      var blocks = Math.max(1, Math.round(d.total / unitCls));
+      var filled = Math.round(blocks * (d.total ? d.recovered / d.total : 0));
+      var tip = esc(d.name + ": " + fmt(d.recovered) + " / " + fmt(d.total) + " classes (" +
+        fmt(d.subVtables) + " sub-vtables, " + fmt(d.primarySlots) + " primary slots, " +
+        d.mi + " MI, " + d.vtt + " VTT) — " + d.waves);
+      var cells = "";
+      for (var i = 0; i < blocks; i++) {
+        cells += '<i class="cell' + (i < filled ? ' done' : '') + '" title="' + tip + '"></i>';
+      }
+      return '<div class="bm-group" title="' + tip + '">' + cells + '</div>';
+    }).join("");
+    $("p2map").innerHTML =
+      '<div class="bm-head"><span class="bm-pct">' + fmt(p2Rec) + ' / ' + fmt(p2Tot) + ' user classes (' + p2Pct + '%)</span>' +
+      '<span class="legend">' + fmt(p2Sub) + ' sub-vtables &middot; ' + fmt(p2Slot) + ' primary slots &middot; ' +
+      fmt(p2Mi) + ' MI &middot; ' + fmt(p2Vtt) + ' VTT (1 block = ~' + unitCls + ' classes)</span></div>' +
+      '<div class="bm-grid">' + p2GroupsHtml + '</div>' +
+      '<div class="keys"><span><i class="sw" style="background:var(--green)"></i>Recovered C++ class</span>' +
+      '<span><i class="sw" style="background:var(--empty)"></i>Remaining</span></div>';
+
+    var p2Sort = { key: "total", dir: -1 };
+    function renderP2Table() {
+      var rows = p2.slice().sort(function (a, b) {
+        var av = a[p2Sort.key], bv = b[p2Sort.key];
+        if (typeof av === "string") return av.localeCompare(bv) * p2Sort.dir;
+        return (av - bv) * p2Sort.dir;
+      });
+      function th(key, label, left) {
+        var arrow = p2Sort.key === key ? (p2Sort.dir < 0 ? "&#9660;" : "&#9650;") : "";
+        return '<th class="sortable' + (left ? ' left' : '') + '" data-p2sort="' + key + '">' +
+          label + (arrow ? '<span class="arrow">' + arrow + '</span>' : '') + '</th>';
+      }
+      $("p2table").innerHTML =
+        '<table><thead><tr>' +
+          th("name", "Domain", true) +
+          th("total", "Classes", false) +
+          th("subVtables", "Sub-vtables", false) +
+          th("primarySlots", "Primary slots", false) +
+          th("mi", "MI", false) +
+          th("vtt", "VTT", false) +
+          '<th class="left">Waves &amp; Scope</th>' +
+        '</tr></thead><tbody>' +
+        rows.map(function (d) {
+          var clsCell = fmt(d.recovered) + " / " + fmt(d.total);
+          return '<tr><td><strong>' + esc(d.name) + '</strong></td>' +
+            '<td class="' + (d.recovered >= d.total ? 'ok-text' : '') + '">' + esc(clsCell) + '</td>' +
+            '<td>' + fmt(d.subVtables) + '</td>' +
+            '<td>' + fmt(d.primarySlots) + '</td>' +
+            '<td>' + fmt(d.mi) + '</td>' +
+            '<td>' + fmt(d.vtt) + '</td>' +
+            '<td class="left"><span class="dim-text">' + esc(d.waves) + ':</span> ' + esc(d.note) + '</td></tr>';
+        }).join("") +
+        '</tbody><tfoot><tr>' +
+          '<td>Total (User Target)</td>' +
+          '<td class="ok-text">' + fmt(p2Rec) + ' / ' + fmt(p2Tot) + '</td>' +
+          '<td>' + fmt(p2Sub) + '</td>' +
+          '<td>' + fmt(p2Slot) + '</td>' +
+          '<td>' + fmt(p2Mi) + '</td>' +
+          '<td>' + fmt(p2Vtt) + '</td>' +
+          '<td class="left">' + p2Pct + '% recovered across 103 slices (121 runtime vtables excluded)</td>' +
+        '</tr></tfoot></table>';
+
+      var ths = $("p2table").querySelectorAll("th[data-p2sort]");
+      for (var i = 0; i < ths.length; i++) {
+        ths[i].onclick = function () {
+          var k = this.getAttribute("data-p2sort");
+          if (p2Sort.key === k) p2Sort.dir = -p2Sort.dir;
+          else { p2Sort.key = k; p2Sort.dir = (k === "name") ? 1 : -1; }
+          renderP2Table();
+        };
+      }
+    }
+    renderP2Table();
+  }
+
+  // Phase 3 & 4 Decompilation Burn-Down Tracker (auto-computed from stats.js)
+  if (B) {
+    $("bdnote").textContent = "Auto-computed from the live repository by tools/status_stats.py (generated " +
+      (T.generated || "") + "). Target for every burn-down counter below is 0.";
+
+    var imgTotal = (B.rodataImageBytes || 0) + (B.rwdataImageBytes || 0);
+    var tablesTotal = (B.globalSymbolsLines || 0) + (B.vtableRegistryLines || 0) +
+      (B.relocatedDataInitLines || 0) + (B.decompStaticVarsLines || 0);
+    var hdrsTotal = (B.decompForwardDeclsLines || 0) + (B.legacyDeclsLines || 0);
+    var imgsRemoved = imgTotal === 0 && (B.globalSymbolsLines || 0) === 0;
+    var imgsAbsentLocal = imgTotal === 0 && (B.globalSymbolsLines || 0) > 0;
+
+    var bdCards = [
+      {
+        val: imgsRemoved ? "0 B (Removed)" : (imgsAbsentLocal ? "0 B (Local .bin absent)" : fmtBytes(imgTotal)),
+        label: "x86 Data Images (.incbin)",
+        sub: "rodata " + fmtBytes(B.rodataImageBytes || 0) + " + rwdata " + fmtBytes(B.rwdataImageBytes || 0) + " · Phase 3",
+        cls: imgsRemoved ? "cleared" : ""
+      },
+      {
+        val: tablesTotal === 0 ? "0 (Removed)" : fmt(tablesTotal) + " lines",
+        label: "Global, Vtable & Reloc Tables",
+        sub: "GlobalSymbols + VtableRegistry + RelocatedDataInit + StaticVars · Phase 3",
+        cls: tablesTotal === 0 ? "cleared" : ""
+      },
+      {
+        val: hdrsTotal === 0 ? "0 (Removed)" : fmt(hdrsTotal) + " lines",
+        label: "Forward & Legacy Headers",
+        sub: "DecompForwardDecls (" + fmt(B.decompForwardDeclsLines || 0) + ") + " +
+             fmt(B.legacyDeclsFiles || 0) + " LegacyDecls (" + fmt(B.legacyDeclsLines || 0) + ") · Phase 3–4",
+        cls: hdrsTotal === 0 ? "cleared" : ""
+      },
+      {
+        val: (B.zeroFillShims || 0) === 0 ? "0 (Cleared)" : fmt(B.zeroFillShims),
+        label: "Zero-Fill Argument Shims",
+        sub: fmt(B.dfdZeroFillShims || 0) + " in DecompForwardDecls.h · Phase 4",
+        cls: (B.zeroFillShims || 0) === 0 ? "cleared" : "p4"
+      },
+      {
+        val: (B.emulatedStackFrames || 0) === 0 ? "0 (Cleared)" : fmt(B.emulatedStackFrames),
+        label: "_g4_sf[] Emulated Stack Frames",
+        sub: "Raw byte-array Hex-Rays stack frames · Phase 4",
+        cls: (B.emulatedStackFrames || 0) === 0 ? "cleared" : "p4"
+      },
+      {
+        val: (B.ptr32Markers || 0) === 0 ? "0 (Cleared)" : fmt(B.ptr32Markers),
+        label: "G4_PTR32 Narrowing Markers",
+        sub: "32-bit pointer-to-int sites blocking 64-bit · Phase 4",
+        cls: (B.ptr32Markers || 0) === 0 ? "cleared" : "p4"
+      }
+    ];
+    $("bdtiles").innerHTML = bdCards.map(function (c) {
+      return '<div class="tile bd-tile ' + c.cls + '"><div class="v">' + esc(c.val) + '</div>' +
+        '<div class="l">' + esc(c.label) + '</div><div class="sl">' + esc(c.sub) + '</div></div>';
+    }).join("");
+
+    function fmtBlobRow(bytes) {
+      if (bytes > 0) return fmt(bytes) + " B (" + fmtBytes(bytes) + ")";
+      if ((B.globalSymbolsLines || 0) === 0) return '<span class="ok-text">0 B (Removed)</span>';
+      return '<span class="dim-text">0 B (local .bin not extracted)</span>';
+    }
+    function fmtLinesRow(n) {
+      if (n <= 0) return '<span class="ok-text">0 (Removed)</span>';
+      return fmt(n) + " lines";
+    }
+    function fmtCountRow(n, unit) {
+      if (n <= 0) return '<span class="ok-text">0 (Cleared)</span>';
+      return fmt(n) + (unit ? " " + unit : "");
+    }
+
+    var bdRows = [
+      { name: "g4_rodata_image.bin", valHtml: fmtBlobRow(B.rodataImageBytes || 0), badge: "p3", phase: "Phase 3", role: "x86 .rodata binary blob (.incbin'd by GlobalSymbols.cpp)" },
+      { name: "g4_rwdata_init.bin", valHtml: fmtBlobRow(B.rwdataImageBytes || 0), badge: "p3", phase: "Phase 3", role: "x86 RW data binary blob (.incbin'd by GlobalSymbols.cpp)" },
+      { name: "GlobalSymbols.cpp", valHtml: fmtLinesRow(B.globalSymbolsLines || 0), badge: "p3", phase: "Phase 3", role: "x86 dword_XXXX / off_XXXX symbol definitions (+ " + fmt(B.globalSymbolsHeaderLines || 0) + " lines in GlobalSymbols.h)" },
+      { name: "VtableRegistry.cpp", valHtml: fmtLinesRow(B.vtableRegistryLines || 0), badge: "p3", phase: "Phase 3", role: "x86 vtable layout & slot relocation tables" },
+      { name: "RelocatedDataInit.cpp", valHtml: fmtLinesRow(B.relocatedDataInitLines || 0), badge: "p3", phase: "Phase 3", role: "Startup x86 VA -> ARM32 pointer and function-pointer fixups" },
+      { name: "DecompStaticVars.cpp", valHtml: fmtLinesRow(B.decompStaticVarsLines || 0), badge: "p3", phase: "Phase 3", role: "Decompiler-extracted static variables" },
+      { name: "DecompForwardDecls.h", valHtml: fmtLinesRow(B.decompForwardDeclsLines || 0), badge: "p3", phase: "Phase 3–4", role: "Remaining legacy forward declarations (+ " + fmt(B.legacyDeclsLines || 0) + " lines across " + fmt(B.legacyDeclsFiles || 0) + " evicted *LegacyDecls.h headers)" },
+      { name: "Core/XmlData/*.xml.cpp", valHtml: fmtCountRow(B.legacyXmlStubs || 0, "files"), badge: "cleanup", phase: "Cleanup", role: "Pre-Phase-2 generated XML stubs superseded by XmlDataSchemas.cpp" },
+      { name: "Zero-fill argument shims", valHtml: fmtCountRow(B.zeroFillShims || 0, "shims"), badge: "p4", phase: "Phase 4", role: "g4_arg_cast<...>(0) lines across headers (" + fmt(B.dfdZeroFillShims || 0) + " in DecompForwardDecls.h)" },
+      { name: "_g4_sf[] stack frames", valHtml: fmtCountRow(B.emulatedStackFrames || 0, "frames"), badge: "p4", phase: "Phase 4", role: "Emulated byte-array stack frame declarations across sources/ & lib/" },
+      { name: "// G4_PTR32 markers", valHtml: fmtCountRow(B.ptr32Markers || 0, "markers"), badge: "p4", phase: "Phase 4", role: "32-bit pointer-to-integer narrowing sites across G4_UP8Shop/" },
+      { name: "Compiled translation units", valHtml: fmt(B.coreTranslationUnits || 0) + " core / " + fmt(B.totalTranslationUnits || 0) + " total", badge: "done", phase: "Build", role: "Gangstar4Core (.c/.cpp) plus Android JNI & libgenerator TUs" }
+    ];
+
+    $("bdtable").innerHTML =
+      '<table><thead><tr><th>Artifact / Metric</th><th>Current Value</th><th class="left">Phase</th><th class="left">Role / Removal Goal</th></tr></thead><tbody>' +
+      bdRows.map(function (r) {
+        return '<tr><td><code>' + esc(r.name) + '</code></td><td>' + r.valHtml + '</td>' +
+          '<td class="left"><span class="badge ' + r.badge + '">' + esc(r.phase) + '</span></td>' +
+          '<td class="left dim-text">' + esc(r.role) + '</td></tr>';
+      }).join("") + '</tbody></table>';
+  } else {
+    $("bdnote").textContent = "Run python tools/status_stats.py to populate live Phase 3 & 4 burn-down metrics.";
+  }
 
   // AnyPS5-style Subsystem Progress Block Map (20 blocks per subsystem = 5% each)
   var subs = S.subsystems || [];
@@ -187,7 +513,6 @@
     '<span><i class="sw" style="background:var(--orange)"></i>In progress</span>' +
     '<span><i class="sw" style="background:var(--empty)"></i>Remaining</span></div>';
 
-  // Subsystem Metro tiles with 20-block strip
   $("subsystems").innerHTML = subs.map(function (s) {
     var filled = Math.round(s.percent / 5), strip = "";
     for (var i = 0; i < 20; i++) strip += '<i' + (i < filled ? ' class="on"' : '') + '></i>';
@@ -200,15 +525,13 @@
   $("milestones").innerHTML = ms.map(function (m) {
     var bar = (m.status === "progress" && m.percent != null)
       ? '<div class="bar"><i style="width:' + m.percent + '%"></i></div>' : "";
-    return '<div class="tile ms ' + m.status + '"><div class="top"><span class="name">' + esc(m.name) +
-      '</span><span class="badge">' + LABEL[m.status] + '</span></div><div class="note">' + esc(m.note) + '</div>' + bar + '</div>';
+    return '<div class="tile ms ' + esc(m.status) + '"><div class="top"><span class="name">' + esc(m.name) +
+      '</span><span class="badge">' + esc(LABEL[m.status] || m.status) + '</span></div><div class="note">' + esc(m.note) + '</div>' + bar + '</div>';
   }).join("");
 
-  // Source tree block map + two-column module tables (from docs/stats.js)
-  var T = window.STATS;
+  // Source tree block map + sortable two-column module tables with totals
   if (T && T.groups) {
-    var fmt = function (n) { return n.toLocaleString("en-US"); }, tf = 0, tl = 0, tn = 0, totalMods = 0;
-    var allItems = [];
+    var tf = 0, tl = 0, tn = 0, totalMods = 0, allItems = [];
     T.groups.forEach(function (g) {
       g.items.forEach(function (i) {
         tf += i.funcs; tl += i.lines; tn += i.files; totalMods++;
@@ -216,7 +539,6 @@
       });
     });
 
-    // Each block represents ~200 functions (minimum 1 block per module)
     var unit = 200;
     var treeBlocks = allItems.slice().sort(function (a, b) { return b.funcs - a.funcs; }).map(function (i) {
       var n = Math.max(1, Math.round(i.funcs / unit));
@@ -236,28 +558,111 @@
       '<span><i class="sw" style="background:var(--blue)"></i>Libraries</span>' +
       '<span><i class="sw" style="background:var(--teal)"></i>Game code</span></div>';
 
-    $("tree").innerHTML = T.groups.map(function (g) {
-      var max = Math.max.apply(null, g.items.map(function (i) { return i.funcs; })) || 1;
-      return '<div><h3>' + esc(g.group) + '</h3><table><tr><th>Module</th><th>Files</th><th>~Funcs</th><th></th><th>Lines</th><th>Commits</th></tr>' +
-        g.items.slice().sort(function (a, b) { return b.funcs - a.funcs; }).map(function (i) {
-          return '<tr><td>' + esc(i.name) + '</td><td>' + fmt(i.files) + '</td><td>' + fmt(i.funcs) + '</td><td><div class="bar"><i style="width:' +
-            Math.round(i.funcs / max * 100) + '%"></i></div></td><td>' + fmt(i.lines) + '</td><td>' + i.commits + '</td></tr>';
-        }).join("") + '</table></div>';
-    }).join("");
+    var groupSorts = T.groups.map(function () { return { key: "funcs", dir: -1 }; });
+    function renderTreeTables() {
+      $("tree").innerHTML = T.groups.map(function (g, gi) {
+        var st = groupSorts[gi];
+        var max = Math.max.apply(null, g.items.map(function (i) { return i.funcs; })) || 1;
+        var gf = 0, gl = 0, gn = 0;
+        g.items.forEach(function (i) { gf += i.funcs; gl += i.lines; gn += i.files; });
+        var sorted = g.items.slice().sort(function (a, b) {
+          var av = a[st.key], bv = b[st.key];
+          if (typeof av === "string") return av.localeCompare(bv) * st.dir;
+          return (av - bv) * st.dir;
+        });
+        function th(key, label, left) {
+          var arrow = st.key === key ? (st.dir < 0 ? "&#9660;" : "&#9650;") : "";
+          return '<th class="sortable' + (left ? ' left' : '') + '" data-g="' + gi + '" data-k="' + key + '">' +
+            label + (arrow ? '<span class="arrow">' + arrow + '</span>' : '') + '</th>';
+        }
+        return '<div class="table-wrap"><h3>' + esc(g.group) + ' (' + g.items.length + ')</h3><table><thead><tr>' +
+          th("name", "Module", true) + th("files", "Files", false) + th("funcs", "~Funcs", false) +
+          '<th></th>' + th("lines", "Lines", false) + th("commits", "Commits", false) +
+          '</tr></thead><tbody>' +
+          sorted.map(function (i) {
+            return '<tr><td>' + esc(i.name) + '</td><td>' + fmt(i.files) + '</td><td>' + fmt(i.funcs) +
+              '</td><td><div class="bar"><i style="width:' + Math.round(i.funcs / max * 100) + '%"></i></div></td>' +
+              '<td>' + fmt(i.lines) + '</td><td>' + fmt(i.commits) + '</td></tr>';
+          }).join("") +
+          '</tbody><tfoot><tr><td>Total (' + g.items.length + ')</td><td>' + fmt(gn) + '</td><td>' + fmt(gf) +
+          '</td><td></td><td>' + fmt(gl) + '</td><td>—</td></tr></tfoot></table></div>';
+      }).join("");
 
-    $("treenote").textContent = fmt(tn) + " source files, ~" + fmt(tf) + " functions, " + fmt(tl) +
-      " lines, " + fmt(T.totalCommits) + " commits. Auto-generated " + T.generated + " by tools/status_stats.py.";
+      var ths = $("tree").querySelectorAll("th[data-g]");
+      for (var i = 0; i < ths.length; i++) {
+        ths[i].onclick = function () {
+          var gi = parseInt(this.getAttribute("data-g"), 10);
+          var k = this.getAttribute("data-k");
+          if (groupSorts[gi].key === k) groupSorts[gi].dir = -groupSorts[gi].dir;
+          else { groupSorts[gi].key = k; groupSorts[gi].dir = (k === "name") ? 1 : -1; }
+          renderTreeTables();
+        };
+      }
+    }
+    renderTreeTables();
+
+    $("treenote").textContent = fmt(tn) + " source files across " + totalMods + " modules, ~" + fmt(tf) +
+      " functions, " + fmt(tl) + " lines, " + fmt(T.totalCommits) + " commits. Auto-generated " +
+      T.generated + " by tools/status_stats.py.";
   }
 
-  $("blockers").innerHTML = (S.blockers || []).map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") ||
-    '<li style="border-color:#00a651">Nothing blocking right now.</li>';
-
-  $("log").innerHTML = (S.log || []).map(function (e) {
-    return '<div class="entry"><span class="date">' + esc(e.date) + '</span><span>' + esc(e.text) + '</span></div>';
+  // Current Focus / Next Steps (clean non-red tiles) & Active Blockers (red only if real blockers exist)
+  var nextSteps = S.nextSteps || [];
+  $("nextsteps").innerHTML = nextSteps.map(function (item) {
+    var isNote = String(item.tag || "").toLowerCase().indexOf("note") !== -1;
+    return '<div class="focus-card' + (isNote ? ' note-card' : '') + '">' +
+      (item.tag ? '<span class="tag">' + esc(item.tag) + '</span>' : '') +
+      '<span>' + esc(item.text) + '</span></div>';
   }).join("");
 
+  var blockers = S.blockers || [];
+  $("blockers").innerHTML = blockers.length
+    ? blockers.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("")
+    : '<li class="clear"><strong class="ok-text">No active blockers</strong> — 0 crashes and 0 unmapped call targets on hardware.</li>';
+
+  // Recent Updates Log with search/filter & Show recent 8 / Show all toggle
+  var allLogs = S.log || [];
+  var showAllLogs = false;
+  var RECENT_LIMIT = 8;
+  var searchInput = $("logSearch");
+  var toggleBtn = $("logToggle");
+  var clearBtn = $("logClear");
+  var countEl = $("logCount");
+
+  function renderLog() {
+    var q = (searchInput.value || "").trim().toLowerCase();
+    var filtered = q ? allLogs.filter(function (e) {
+      return (e.date && e.date.toLowerCase().indexOf(q) !== -1) ||
+             (e.text && e.text.toLowerCase().indexOf(q) !== -1);
+    }) : allLogs;
+
+    clearBtn.style.display = q ? "" : "none";
+    var visible = (q || showAllLogs) ? filtered : filtered.slice(0, RECENT_LIMIT);
+
+    if (q) {
+      countEl.textContent = "Showing " + fmt(filtered.length) + " matching of " + fmt(allLogs.length) + " updates";
+      toggleBtn.style.display = "none";
+    } else {
+      countEl.textContent = "Showing " + fmt(visible.length) + " of " + fmt(allLogs.length) + " updates";
+      toggleBtn.style.display = allLogs.length > RECENT_LIMIT ? "" : "none";
+      toggleBtn.textContent = showAllLogs ? ("Show recent " + RECENT_LIMIT) : ("Show all (" + fmt(allLogs.length) + ")");
+    }
+
+    $("log").innerHTML = visible.length
+      ? visible.map(function (e) {
+          return '<div class="entry"><span class="date">' + esc(e.date) + '</span><span>' + esc(e.text) + '</span></div>';
+        }).join("")
+      : '<div class="empty-msg">No updates match "' + esc(searchInput.value) + '".</div>';
+  }
+
+  searchInput.addEventListener("input", renderLog);
+  toggleBtn.addEventListener("click", function () { showAllLogs = !showAllLogs; renderLog(); });
+  clearBtn.addEventListener("click", function () { searchInput.value = ""; renderLog(); });
+  renderLog();
+
+  // Footer
   $("footer").innerHTML =
-    '<span>Test device: ' + esc(S.device) + ' &middot; Updated ' + esc(S.updated) +
+    '<span>Test device: ' + esc(S.device || "") + ' &middot; Updated ' + esc(S.updated || "") +
     (S.repo ? ' &middot; <a href="' + esc(S.repo) + '">Source on GitHub</a>' : '') + '</span>' +
     '<span>To update: edit <code>docs/status.js</code> &amp; run <code>python tools/status_stats.py</code></span>';
 })();

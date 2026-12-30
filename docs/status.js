@@ -1,48 +1,102 @@
 // ============================================================================
 // PROJECT STATUS DATA  --  edit this file to update the status page.
-// To refresh the source-tree numbers in docs/stats.js, run:
+// To refresh source-tree & Phase 3/4 burn-down numbers in docs/stats.js, run:
 //   python tools/status_stats.py
 //
-// Milestone status values:
+// Roadmap / Milestone status values:
 //   "done"     finished and verified on device
 //   "progress" being worked on right now
-//   "todo"     not started
+//   "next"     up next on the roadmap
+//   "todo"     planned / not started
 //   "blocked"  waiting on something else
 //
-// "percent" is optional (0-100) on milestones and required on subsystems.
+// "percent" is optional (0-100) on milestones and required on roadmap/subsystems.
 // Newest log entries go at the TOP of the "log" array.
 // ============================================================================
 window.STATUS = {
   title: "Gangstar Vegas Decomp",
   subtitle: "Decompiled libGangstar4.so (v1.8.2f) running natively on Android (armeabi-v7a)",
-  updated: "2026-12-29",
+  updated: "2026-12-30",
   device: "Sony Xperia 1 III (Android 17)",
   repo: "https://github.com/Jaiden051/gangstar-vegas-decomp",
 
   // One-line headline shown in the big Metro tile at the top.
   headline: {
-    phase: "Phase 2 COMPLETE (100.0% — 103 vertical slices live on hardware: 3,103 / 3,103 user polymorphic C++ classes recovered across Game, Glitch, GLF, GameSwf, Havok, VOX, Boost, and all 10 middleware libraries! Ready for Phase 3: removing x86 data images & relocations.)",
-    summary: "Phase 2 type & symbol recovery has reached 100.0% (3,103 / 3,103 user polymorphic C++ classes in libGangstar4.so, 0 byte-size mismatches against x86 ground truth; 121 GNU libstdc++/__cxxabiv1 runtime vtables excluded) across 103 hardware-verified vertical slices on Sony Xperia 1 III (Phone Test 499 PASS, 0 crashes, 0 unmapped call targets, 609/609 ctors). All 27 slices between the 51.8k-line PCH eviction (6221b039) and the final class glf::IOSGameController (6303799b) landed 100% ZERO-PCH! 100% complete across Waves 1–33: Game entities/managers/states/weapons/HUD/XML/Grapher (Waves 1–24), VOX & GLF (Wave 25), Glitch Core/IO/Particles/Video/Streaming/Scene/Collada (Wave 26), all 10 middleware libs (Wave 27), GameSwf incl. gameswf::SceneNode (Wave 28A), Havok Core/Serialize/Geom/Display/Collide/Constraints/Dynamics/Vehicle/SceneData/VDB/Game-Havok (Waves 29A/B, 31B, 32C/D/E), Game engine subclasses (Wave 30), and Boost & custom streams (Wave 33)."
+    phase: "Phase 2 Complete (100.0%) — Phase 3 Up Next",
+    summary: "All 3,103 / 3,103 user polymorphic C++ classes in libGangstar4.so (3,705 sub-vtables, 46,858 primary slots, 0 x86 size mismatches; 121 static libgnustl_static/__cxxabiv1 runtime vtables excluded) are recovered across 103 hardware-verified slices on Sony Xperia 1 III (Phone Test 499 PASS, 0 crashes, 0 unmapped call targets). All 27 post-PCH-eviction slices before glf::IOSGameController landed 100% zero-PCH; next up is Phase 3 (removing the .incbin'd x86 data images, GlobalSymbols, VtableRegistry, and RelocatedDataInit)."
   },
 
   // Quick-fact Metro tiles under the headline.
+  // Optional "statKey" auto-syncs the tile from docs/stats.js when loaded.
   stats: [
-    { label: "Translation units",   value: "1,733" },
-    { label: "Phase 2 classes",     value: "3,103 / 3,103 (100%)" },
-    { label: "Recovered functions", value: "14,779" },
-    { label: "Loading steps",       value: "32 / 32" },
-    { label: "Crashes / unmapped",  value: "0 / 0" },
-    { label: "Target ABI",          value: "armeabi-v7a" }
+    { label: "Translation units",   value: "1,734",         sub: "1,753 incl. JNI & generator", statKey: "coreTranslationUnits" },
+    { label: "Phase 2 classes",     value: "3,103 / 3,103", sub: "100.0% · 103 slices" },
+    { label: "Recovered functions", value: "14,779",        sub: "tools/recover (x86)" },
+    { label: "Vtable thunks",       value: "1,021",         sub: "ARM32 naked thunks" },
+    { label: "Hardware tests",      value: "499",           sub: "Sony Xperia 1 III" },
+    { label: "Crashes / unmapped",  value: "0 / 0",         sub: "Phone Test 499 PASS" },
+    { label: "Git commits",         value: "667",           sub: "live from git history",       statKey: "totalCommits" },
+    { label: "Target ABI",          value: "armeabi-v7a",   sub: "16 KB aligned · C++14" }
+  ],
+
+  // 4-phase Roadmap strip (Phases 1-4).
+  roadmap: [
+    {
+      phase: "Phase 1",
+      name: "ARM32 Port",
+      status: "done",
+      percent: 100,
+      summary: "Compiles, links (--no-undefined, 16 KB aligned), boots on Sony Xperia 1 III, completes Missions 1–2, persists saves, and enters live Free-Roam Las Vegas at 30 FPS with 0 crashes and 0 unmapped targets.",
+      doneWhen: "Boots, menus work, loads into gameplay (drive, shoot, save) and runs without crashing"
+    },
+    {
+      phase: "Phase 2",
+      name: "Type & Symbol Recovery",
+      status: "done",
+      percent: 100,
+      summary: "3,103 / 3,103 (100.0%) user polymorphic C++ classes recovered across 103 hardware-verified slices (Game, Havok, Glitch, GameSwf, GLF, VOX, Boost & 10 middleware libs). Cleanup pass of 89 legacy XmlData stubs next.",
+      doneWhen: "Major subsystems use real C++ classes, named fields, and native _ZTV* vtables"
+    },
+    {
+      phase: "Phase 3",
+      name: "Remove x86 Data Images",
+      status: "next",
+      percent: 0,
+      summary: "Turn .incbin'd g4_rodata_image.bin / g4_rwdata_init.bin (2.76 MiB), GlobalSymbols.cpp, VtableRegistry.cpp, DecompStaticVars.cpp, and RelocatedDataInit.cpp fixups into native C++ definitions.",
+      doneWhen: "Build no longer needs g4_rodata_image.bin / g4_rwdata_init.bin or x86 virtual addresses"
+    },
+    {
+      phase: "Phase 4",
+      name: "Clean C++",
+      status: "todo",
+      percent: 0,
+      summary: "Eliminate emulated _g4_sf[] stack frames, zero-filling argument shims, and G4_PTR32 narrowing markers to make the codebase idiomatic C++ ready for 64-bit and multi-platform ports.",
+      doneWhen: "Code reads as normal C++ with zero 32-bit layout assumptions"
+    }
+  ],
+
+  // Phase 2 polymorphic class breakdown (ground-truth total = 3,103 user classes;
+  // 121 static libgnustl_static / __cxxabiv1 runtime vtables excluded).
+  phase2Note: "Ground truth: 3,224 total polymorphic classes in x86 libGangstar4.so = 3,103 user target classes (100.0% recovered, 0 size mismatches) + 121 excluded static libgnustl_static / __cxxabiv1 runtime vtables.",
+  phase2Domains: [
+    { name: "Game",                 recovered: 1379, total: 1379, subVtables: 1631, primarySlots: 19638, mi: 186, vtt: 38, waves: "Waves 1–24, 30, 32E",   note: "Entities, vehicles, HUD, states, managers, persistence, Grapher actors, XML schemas, TU20 & Game subclasses" },
+    { name: "Havok",                recovered: 638,  total: 638,  subVtables: 803,  primarySlots: 8761,  mi: 88,  vtt: 0,  waves: "Waves 29A/B, 31B, 32C/D", note: "hkBase, hkSerialize/hkData, hkx SceneData, hkcd/hkgp Geom, hkpCollide, hkpDynamics, hkpVehicle & VDB Viewers" },
+    { name: "Glitch",               recovered: 480,  total: 480,  subVtables: 635,  primarySlots: 11544, mi: 164, vtt: 77, waves: "Waves 26, 28",           note: "3D engine: Core, IO, Streaming, Particles, Video/GLES2, Scene Graph & Collada/Animation" },
+    { name: "Middleware (Wave 27)", recovered: 179,  total: 179,  subVtables: 180,  primarySlots: 1602,  mi: 2,   vtt: 0,  waves: "Wave 27",                note: "10 libs: Gaia, IAP, ChatLibv2, Glotv3, glwebtools, SocialLib, TinyXML, OI, JsonCpp, SaveManager & PopUpsLib" },
+    { name: "Boost & Streams",      recovered: 141,  total: 141,  subVtables: 167,  primarySlots: 819,   mi: 18,  vtt: 10, waves: "Wave 33",                note: "boost::detail::sp_counted_*, asio, exception, thread, system, date_time & GNU-ABI custom C++ streams" },
+    { name: "GameSwf",              recovered: 113,  total: 113,  subVtables: 116,  primarySlots: 3064,  mi: 2,   vtt: 1,  waves: "Wave 28A / 29",          note: "Flash / ActionScript 3 VM, display tree, styles, renderer bridge & gameswf::SceneNode" },
+    { name: "GLF",                  recovered: 101,  total: 101,  subVtables: 101,  primarySlots: 737,   mi: 7,   vtt: 0,  waves: "Waves 25A/B",            note: "Platform layer, filesystem, task runnables, threading & gamepad base hierarchy" },
+    { name: "VOX",                  recovered: 72,   total: 72,   subVtables: 72,   primarySlots: 693,   mi: 0,   vtt: 0,  waves: "Wave 25B",               note: "Audio engine, OpenSL ES driver, DSP/reverb, emitters & decoders" }
   ],
 
   // Subsystem progress blocks (rendered as an AnyPS5-style block map + Metro tiles).
   // Update "percent" (0-100) as each subsystem is verified on hardware.
   subsystems: [
     { name: "Startup & loading",       percent: 100, note: "All 32 loading steps, OBB mount, CRM/XML" },
-    { name: "Physics (Havok)",         percent: 99,  note: "Tagfile load, serialization, SIMD/layer matrix, 3-axis sweep, convex GSK, linearCast camera collision, player-driven vehicles, solver (fixed integrateVelocities NAN bound + 99 NAN bit-patterns + hkpResponseModifier + g4r_1785180/16f52c0/16f6f80), broadphase/MOPP AABB queries, and convex-hull fracture debris physics all run with 0 crashes" },
+    { name: "Physics (Havok)",         percent: 99,  note: "Tagfile load, serialization, SIMD/layer matrix, 3-axis sweep, convex GSK, linearCast camera collision, player-driven vehicles, solver (fixed integrateVelocities NAN bound + 99 NAN bit-patterns + hkpResponseModifier + g4r_1785180/16f52c0/16f6f80), broadphase/MOPP AABB queries, and convex-hull fracture debris physics all run with 0 crashes; 100% of Havok classes recovered in Phase 2" },
     { name: "Profile & save data",     percent: 99,  note: "Local profile0.gs4 / backupSaveFile.dat & gangstar4.preferences save/load cleanly across restarts (Batch 11Z fixed g4r_6f36b0 -> G4C_c223c0 ARM32 AAPCS char signext so preferences & Gyro dismissal persist on startup, plus 202 sibling G4C_* narrow-param macros; repaired device save displays PROFILE: 1% and loads cleanly into Free-Roam); Gaia sync stubbed" },
     { name: "Main loop & timing",      percent: 99,  note: "Stable 30 FPS with 64-bit timers and 0 crashes / 0 unmapped targets from boot through Mission 1, Mission 2 driving, and live Free-Roam Las Vegas" },
-    { name: "Renderer (Glitch/GLES2)", percent: 99,  note: "Full RGB 3D Las Vegas intro, MMA octagon, Open-World Las Vegas Strip, Desert Highway, Fremont Street Free-Roam, painted 3D vehicles, and explosions render cleanly (verified androidultra streaming/LOD/culling matches x86 budgets; fixed CSceneManager::drawAll dereferencing bool a3)" },
+    { name: "Renderer (Glitch/GLES2)", percent: 99,  note: "Full RGB 3D Las Vegas intro, MMA octagon, Open-World Las Vegas Strip, Desert Highway, Fremont Street Free-Roam, painted 3D vehicles, and explosions render cleanly (verified androidultra streaming/LOD/culling matches x86 budgets; fixed CSceneManager::drawAll dereferencing bool a3 and GlitchSceneTypes.cpp:673 g4r_eff440)" },
     { name: "UI (GameSWF)",            percent: 99,  note: "Crisp un-stretched 1:1 UI/HUD on 21:9 with zero vertical cutoff (x86-recovered g4r_10d26f0 + g4r_10d1fb0 NO_BORDER scaling clamped to 16:9 height on >16:9 ultrawide displays so visible stage height stays >= 576px while spanning full 21:9 width), zero stuck vehicle arrows on foot & zero overlapping controls (g4r_82fb50 0x104002 + 11 HUD mode bitmasks), and crisp Ogg/Theora CONTINUE menu video decoding (ef9ecffe: fixed g4r_runtime.h __OF*/__CF* flag macros + 3 VideoHandler::createBitmaps sprintf varargs); Settings -> Controls tab and Profile -> BACK verified cleanly on hardware" },
     { name: "Touch & input",           percent: 98,  note: "Menu navigation, dialogs, cutscene skip, grounded joystick walking, combat, targeting, vehicle Door entry, Gas/Brake/steering driving controls, map, minigames, and 3D camera input all work cleanly with proper un-stretched HUD layout" },
     { name: "Game logic & world",      percent: 99,  note: "Mission 1 (DOWN IN THE FOURTH) & Mission 2 (BUSTING THROUGH) completed & saved -> CONTINUE loads straight into live Free-Roam Las Vegas (Fremont Street canopy, Skill Shop tutorial, pedestrians) with 0 crashes; fixed WaypointPathFindingGraph quadtree maxY (TU08 sub_7062E0) + COERCE_*INT(double)" },
@@ -51,7 +105,8 @@ window.STATUS = {
   ],
 
   milestones: [
-    { name: "Decompile & recover source", status: "done",     note: "1,733 core C/C++ translation units plus 14,779 x86-recovered functions, 1,021 vtable thunks, and 3,103 / 3,103 (100.0%) Phase 2 polymorphic classes recovered" },
+    { name: "Decompile & recover source", status: "done",     note: "1,734 core C/C++ translation units (1,753 total incl. JNI & generator) plus 14,779 x86-recovered functions and 1,021 ARM32 vtable thunks" },
+    { name: "Phase 2 type recovery",      status: "done",     note: "3,103 / 3,103 (100.0%) user polymorphic C++ classes recovered across 103 hardware-verified slices (3,705 sub-vtables, 46,858 primary slots, 0 size mismatches)" },
     { name: "Build for Android ARM32",    status: "done",     note: "Clean --no-undefined link, 16 KB aligned, packages & signs APK" },
     { name: "Boot on device",             status: "done",     note: "Native library loads, mounts OBB, and runs with 0 crashes and 0 unmapped call targets" },
     { name: "Loading sequence",           status: "done",     note: "All 32 loading steps complete (CRM, XML, fonts, textures)" },
@@ -66,11 +121,16 @@ window.STATUS = {
     { name: "Online services",            status: "todo",     note: "Original servers are shut down; Glotv3 OOM spin fixed and calls safely stubbed" }
   ],
 
-  // Current blockers holding back the next milestone.
-  blockers: [
-    "Phase 2 polymorphic class recovery is 100.0% COMPLETE (3,103 / 3,103 user classes across 103 hardware-verified slices, Phone Test 499 PASS). Next phase on the roadmap: Phase 3 (replacing x86 .incbin .rodata/RW data images, dword_XXXX globals, and startup RelocatedDataInit fixups with native C++ definitions & vtables) and Phase 4 (removing _g4_sf[] frames, zero-filling shims, and G4_PTR32 narrowing).",
-    "Minor visual note: the 3D GANGSTAR VEGAS aerial title logo renders vertically flipped on androidultra (original x86 Gameloft device-family check in sub_64D8C0)."
+  // Current focus / next steps (rendered as clean non-red Metro tiles).
+  nextSteps: [
+    { tag: "Phase 3",    text: "Replace .incbin'd x86 .rodata/RW data images (2.76 MiB), GlobalSymbols.cpp, VtableRegistry.cpp, DecompStaticVars.cpp, and startup RelocatedDataInit.cpp fixups with native C++ definitions & vtables." },
+    { tag: "Cleanup",    text: "Retire the 89 pre-Phase-2 Core/XmlData/*.xml.cpp legacy stubs superseded by XmlDataSchemas.cpp and run final Phase 2 audit hygiene." },
+    { tag: "Phase 4",    text: "Burn down emulated _g4_sf[] stack frames (7,297), zero-filling argument shims (1,411), and G4_PTR32 narrowing markers (2,436) to unlock 64-bit & multi-platform ports." },
+    { tag: "Minor note", text: "The 3D GANGSTAR VEGAS aerial title logo renders vertically flipped on androidultra (original x86 Gameloft device-family check in sub_64D8C0)." }
   ],
+
+  // Real crashes or active blockers (rendered in red; leave empty when nothing is blocking).
+  blockers: [],
 
   // Newest entries first.
   log: [
