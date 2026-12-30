@@ -109,15 +109,17 @@ int sub_84C640(int a1)
 // ----------------------------------------------------------------------------
 int sub_84C660(int a1, int a2)
 {
-  return sub_84C670(a1 - 4, a2);
+  return sub_84C670((void *)(uintptr_t)(a1 - 4), (const void *)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_84C670  (binary VA: 0x84c670)
 // Original: sub_84C670
 // ----------------------------------------------------------------------------
-int sub_84C670(int a1, int a2)
+int sub_84C670(void *a1_ptr, const void *a2_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a2 = (int)(uintptr_t)a2_ptr;
   (*(void (**)(uint32_t, int, int, int, int, int, uint32_t, int))(**(uint32_t **)(*(uint32_t *)(a1 + 236) + 44) + 8))(
     *(uint32_t *)(*(uint32_t *)(a1 + 236) + 44),
     a1 + 4,

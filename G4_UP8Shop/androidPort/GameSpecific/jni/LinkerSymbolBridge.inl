@@ -9670,7 +9670,7 @@ __asm__(
   ".globl _Z10sub_8C26E0z\n"
   ".type _Z10sub_8C26E0z, %function\n"
   "_Z10sub_8C26E0z:\n"
-  "  b _Z10sub_8C26E0i\n"
+  "  b _Z10sub_8C26E0Pv\n"
   ".thumb\n"
 );
 // sub_5EB9E0(...) -> sub_5EB9E0(int)
@@ -9814,7 +9814,7 @@ __asm__(
   ".globl _Z10sub_610240z\n"
   ".type _Z10sub_610240z, %function\n"
   "_Z10sub_610240z:\n"
-  "  b _Z10sub_610240i\n"
+  "  b _Z10sub_610240Pv\n"
   ".thumb\n"
 );
 // sub_7B76E0(...) -> sub_7B76E0(int)

@@ -1589,7 +1589,7 @@ int sub_8B35E0(glitch::video::CMaterial::Self *a1, uint8_t a2);
 int sub_8B36E0(glitch::video::CMaterialRenderer::Self **a1, glitch::video::CMaterialRenderer::Self **a2);
 uint64_t sub_8B3940(glitch::video::CMaterialRenderer::Self **a1);
 char sub_8B3AD0(glitch::video::CMaterialRenderer::Self **a1, glitch::video::CMaterialRenderer::Self **a2);
-unsigned int sub_8B73D0(int a1, unsigned int a2, glitch::video::CMaterial::Self **a3, volatile int32_t **a4);
+unsigned int sub_8B73D0(void *a1, unsigned int a2, glitch::video::CMaterial::Self **a3, volatile int32_t **a4);
 void sub_8C05F0(int a1, glitch::video::CMaterial::Self *a2, int a3);
 void sub_6276D0(const char *a1, glitch::video::IVideoDriver::Self **a2, int a3);
 int sub_5ED4F0(glitch::video::CMaterial::Self **a1);

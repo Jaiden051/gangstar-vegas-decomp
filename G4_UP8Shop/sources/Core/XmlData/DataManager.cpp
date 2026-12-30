@@ -5257,8 +5257,9 @@ int xmldata::base_constant::GenerateHeader(uint32_t *a1, int a2)
 // Function: xmldata::base_constant::GenerateCpp  (binary VA: 0xabf2c0)
 // Original: xmldata::base_constant::GenerateCpp
 // ----------------------------------------------------------------------------
-int xmldata::base_constant::GenerateCpp(uint32_t *a1, int a2)
+int xmldata::base_constant::GenerateCpp(uint32_t *a1, void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int result;
   int v3;
   char *v4;
@@ -6836,8 +6837,9 @@ int sub_AC7A60(uint32_t *a1, int a2, int a3, void *a4)
 // Function: sub_AC8EB0  (binary VA: 0xac8eb0)
 // Original: sub_AC8EB0
 // ----------------------------------------------------------------------------
-int sub_AC8EB0(uint32_t *a1, int a2)
+int sub_AC8EB0(uint32_t *a1, void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   char *v2;
   int v3;
   uint32_t *v4;
@@ -6932,8 +6934,10 @@ LABEL_8:
 // Function: sub_AC9600  (binary VA: 0xac9600)
 // Original: sub_AC9600
 // ----------------------------------------------------------------------------
-int sub_AC9600(int a1, int a2)
+int sub_AC9600(void *a1_ptr, void *a2_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a2 = (int)(uintptr_t)a2_ptr;
   char *v2;
   int v3;
   uint32_t *v4;

@@ -26794,8 +26794,9 @@ int sub_5E6D70(const void *a1_raw, int a2, char a3)
 // Function: sub_5E6DE0  (binary VA: 0x5e6de0)
 // Original: sub_5E6DE0
 // ----------------------------------------------------------------------------
-int sub_5E6DE0(int a1)
+int sub_5E6DE0(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   return a1 + 220;
 }
 
@@ -27052,8 +27053,9 @@ LABEL_18:
 // Function: sub_5E7070  (binary VA: 0x5e7070)
 // Original: sub_5E7070
 // ----------------------------------------------------------------------------
-int sub_5E7070(int a1, const void *a2_raw, int a3)
+int sub_5E7070(void *a1_ptr, const void *a2_raw, int a3)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   (*(void (**)(int, int, int))(**(uint32_t **)(a2 + 260) + 24))(a1, (int)(uintptr_t)(*(uint32_t **)(a2 + 260)), a3);
   return a1;
@@ -27305,15 +27307,16 @@ int sub_5E72B0()
 // ----------------------------------------------------------------------------
 int sub_5E72C0(int a1, int a2, int a3)
 {
-  return sub_5E72D0(a1 - 8, a2, a3);
+  return sub_5E72D0((void *)(uintptr_t)(a1 - 8), a2, a3);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E72D0  (binary VA: 0x5e72d0)
 // Original: sub_5E72D0
 // ----------------------------------------------------------------------------
-int sub_5E72D0(int a1, int a2, int16_t a3)
+int sub_5E72D0(void *a1_ptr, int a2, int16_t a3)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v3;
   int result;
 
@@ -27342,15 +27345,16 @@ void sub_5E7300()
 // ----------------------------------------------------------------------------
 int sub_5E7320(int a1)
 {
-  return sub_5E7330(a1 - 8);
+  return sub_5E7330((void *)(uintptr_t)(a1 - 8));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5E7330  (binary VA: 0x5e7330)
 // Original: sub_5E7330
 // ----------------------------------------------------------------------------
-int sub_5E7330(int a1)
+int sub_5E7330(void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   return G4_VCALL<int>(a1, 164);
 }
 
@@ -28529,8 +28533,9 @@ int sub_5E8BF0(const void *a1, void *a2, uint32_t *a3)
 // Function: sub_5E8C30  (binary VA: 0x5e8c30)
 // Original: sub_5E8C30
 // ----------------------------------------------------------------------------
-uint32_t * sub_5E8C30(const void *a1_raw, int a2, uint32_t *a3)
+uint32_t * sub_5E8C30(const void *a1_raw, const void *a2_ptr, uint32_t *a3)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   uint32_t *result;
   int v4;
@@ -29668,15 +29673,16 @@ uint32_t * sub_5EAD00(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_5EAD10(int a1)
 {
-  return sub_5EAD20(a1 - 8);
+  return sub_5EAD20((void *)(uintptr_t)(a1 - 8));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5EAD20  (binary VA: 0x5ead20)
 // Original: sub_5EAD20
 // ----------------------------------------------------------------------------
-int sub_5EAD20(int a1)
+int sub_5EAD20(void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int *v1;
   int v2;
   char v3;
@@ -50058,15 +50064,16 @@ void sub_60F3A0(int a1, char a2)
 // ----------------------------------------------------------------------------
 int sub_610210(int a1, int a2)
 {
-  return ((sub_610220(a1 - 8, a2)), (int)0);
+  return ((sub_610220((void *)(uintptr_t)(a1 - 8), a2)), (int)0);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_610220  (binary VA: 0x610220)
 // Original: sub_610220
 // ----------------------------------------------------------------------------
-void sub_610220(int a1, char a2)
+void sub_610220(void *a1_ptr, char a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   sub_60F3A0(a1, a2);
 }
 
@@ -50076,7 +50083,7 @@ void sub_610220(int a1, char a2)
 // ----------------------------------------------------------------------------
 int sub_610230(int a1)
 {
-  return sub_610240(a1 - 8);
+  return (int)(uintptr_t)sub_610240((void *)(uintptr_t)(a1 - 8));
 }
 
 
@@ -50086,8 +50093,9 @@ int sub_610230(int a1)
 // Symbol:    sub_610240
 // Demangled: sub_610240
 // ============================================================================
-int (**sub_610240(int a1))(int)
+int (**sub_610240(void *a1_ptr))(int)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v1;
   int v2;
   int v3;
@@ -52334,8 +52342,10 @@ uint32_t * sub_61D080(__m128d a1, int a2, unsigned int *a3)
 // Function: sub_61D2E0  (binary VA: 0x61d2e0)
 // Original: sub_61D2E0
 // ----------------------------------------------------------------------------
-int sub_61D2E0(__m128d a1, int a2, int a3)
+int sub_61D2E0(__m128d a1, void *a2_ptr, const void *a3_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
+  int a3 = (int)(uintptr_t)a3_ptr;
   uint8_t *v3;
   uint32_t **v4;
   int v5;
@@ -52728,8 +52738,10 @@ char sub_61E270(__m128d a1, int a2, unsigned int a3, int a4)
 // Function: sub_61E7B0  (binary VA: 0x61e7b0)
 // Original: sub_61E7B0
 // ----------------------------------------------------------------------------
-char sub_61E7B0(int a1, int a2)
+char sub_61E7B0(void *a1_ptr, void *a2_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a2 = (int)(uintptr_t)a2_ptr;
   char result;
 
   result = a1;

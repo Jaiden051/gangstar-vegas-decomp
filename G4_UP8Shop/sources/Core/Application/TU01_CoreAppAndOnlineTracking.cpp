@@ -257,8 +257,9 @@ void sub_4EE560(uint32_t *a1)
 // Function: sub_4EE5A0  (binary VA: 0x4ee5a0)
 // Original: sub_4EE5A0
 // ----------------------------------------------------------------------------
-bool sub_4EE5A0(const void *a1_raw, int a2, int a3, float *a4, float *a5, float a6, float a7, int a8)
+bool sub_4EE5A0(const void *a1_raw, int a2, int a3, float *a4, float *a5, float a6, float a7, void *a8_ptr)
 {
+  int a8 = (int)(uintptr_t)a8_ptr;
   const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   int *v9;
   bool result;
@@ -33052,8 +33053,9 @@ int sub_53C890(int a1)
 // Function: sub_53D1D0  (binary VA: 0x53d1d0)
 // Original: sub_53D1D0
 // ----------------------------------------------------------------------------
-unsigned int sub_53D1D0(void *a1_raw, void *src, int a3)
+unsigned int sub_53D1D0(void *a1_raw, void *src, const void *a3_ptr)
 {
+  int a3 = (int)(uintptr_t)a3_ptr;
   uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int v3;
   unsigned int v4;
