@@ -83,7 +83,7 @@ Pickupable::Pickupable(const char *className, int32_t pickupType)
         {
             Pickupable *selfPtr = this;
             g4_std::vector_Pickupable_55f798::M_insert_aux(
-                static_cast<int>(reinterpret_cast<uintptr_t>(vec)), // G4_PTR32
+                vec,
                 reinterpret_cast<char *>(finish),
                 reinterpret_cast<int *>(&selfPtr));
         }

@@ -1955,10 +1955,11 @@ int sub_683B60(const void *a1_raw)
 // Function: sub_683B90  (binary VA: 0x683b90)
 // Original: sub_683B90
 // ----------------------------------------------------------------------------
-int sub_683B90(int a1, const void *a2_raw, int a3)
+void *sub_683B90(void *a1_raw, const void *a2_raw, int a3)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
-  int result;
+  void *result;
   int v4;
 
   result = a1;
@@ -20539,7 +20540,7 @@ LABEL_8:
   if ( (uint32_t *)a1[14] == v2 && v8 == v9 )
   {
     g4_std::Rb_tree_PhysicsExplosionListener_3d8a6e::M_erase(
-      (int)(uintptr_t)(a1 + 11),
+      a1 + 11,
       v10);
     a1[13] = 0;
     a1[14] = (uint32_t)(uintptr_t)(v8);
@@ -26433,7 +26434,7 @@ LABEL_13:
 // Function: g4_std::Rb_tree_PhysicsExplosionListener_3d8a6e::M_erase  (binary VA: 0x6b7e20)
 // Original: std::_Rb_tree<PhysicsExplosionListener *,PhysicsExplosionListener *,std::_Identity<PhysicsExplosionListener *>,std::less<PhysicsExplosionListener *>,std::allocator<PhysicsExplosionListener *>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_PhysicsExplosionListener_3d8a6e::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_PhysicsExplosionListener_3d8a6e::M_erase(const void *a1, uint32_t *a2)
 {
   uint32_t *v2;
   uint32_t *v3;

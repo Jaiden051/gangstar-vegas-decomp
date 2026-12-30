@@ -122,7 +122,7 @@ int FileStream::Seek(int offset, int origin)
     if (m_readFile != nullptr)
         return G4_VCALL<int>(m_readFile, 24, offset, 0);
     return glf::FileStreamImpl::Seek(
-        static_cast<int>(reinterpret_cast<uintptr_t>(m_glfFile)), // G4_PTR32
+        m_glfFile,
         offset,
         glfSeek);
 }

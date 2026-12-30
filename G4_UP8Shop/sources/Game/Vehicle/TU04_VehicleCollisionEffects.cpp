@@ -871,8 +871,9 @@ int sub_61F720(int a1)
 // Function: sub_61F770  (binary VA: 0x61f770)
 // Original: sub_61F770
 // ----------------------------------------------------------------------------
-int sub_61F770(int a1, uint8_t a2)
+int sub_61F770(void *a1_raw, uint8_t a2)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int result;
 
   result = sub_C15FD0(a1 + 4 - *(uint32_t *)(a1 + 4), a2);
@@ -4037,7 +4038,7 @@ int sub_6249C0(int a1, int a2)
       {
         if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
         {
-          sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
+          sub_5B3AF0(&dword_20D4A60);
           _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
           __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
         }
@@ -4053,7 +4054,7 @@ int sub_6249C0(int a1, int a2)
       {
         if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
         {
-          sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
+          sub_5B3AF0(&dword_20D4A60);
           _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
           __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
         }
@@ -4066,7 +4067,7 @@ int sub_6249C0(int a1, int a2)
       if ( byte_20D4A50 == 0
         && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
       {
-        sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
+        sub_5B3AF0(&dword_20D4A60);
         _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
         __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
       }
@@ -6061,7 +6062,7 @@ uint32_t * sub_629D50(int a1, int a2)
   {
     if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
     {
-      sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
+      sub_5B3AF0(&dword_20D4A60);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
       __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
     }
@@ -6071,7 +6072,7 @@ uint32_t * sub_629D50(int a1, int a2)
     v16 = sub_5B4440((int)(uintptr_t)(v2), 3);
     if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
     {
-      sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
+      sub_5B3AF0(&dword_20D4A60);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
       __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
     }
@@ -8314,7 +8315,7 @@ int * sub_630A10()
 
   if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
   {
-    sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
+    sub_5B3AF0(&dword_20D4A60);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
     __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
   }
@@ -9252,7 +9253,7 @@ int sub_632D40(int a1)
 LABEL_7:
   if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
   {
-    sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
+    sub_5B3AF0(&dword_20D4A60);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
     __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
   }
@@ -9731,7 +9732,7 @@ int sub_633B20()
 
   if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
   {
-    sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
+    sub_5B3AF0(&dword_20D4A60);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
     __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
   }
@@ -14403,7 +14404,7 @@ int sub_6423B0(int a1, int a2, float *a3, float *a4)
 
   if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
   {
-    sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
+    sub_5B3AF0(&dword_20D4A60);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
     __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
   }
@@ -14587,7 +14588,7 @@ g4_m128_lane<float>(v9, 0) = (float)((float)sub_5B3340(v8) * 0.33333334f) + 1.0;
     v5 = *((char **)v4 + 2);
     if ( v5 == *((char **)v4 + 3) )
     {
-      g4_std::vector_Gangstar_Handleable_a745f6::M_insert_aux((int)(uintptr_t)(v4 + 4), v5, v13);
+      g4_std::vector_Gangstar_Handleable_a745f6::M_insert_aux(v4 + 4, v5, v13);
     }
     else
     {
@@ -15213,7 +15214,7 @@ int sub_645CE0(int a1)
     v94 = dword_20D5A70++ & 3;
     if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
     {
-      sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
+      sub_5B3AF0(&dword_20D4A60);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
       __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
     }
@@ -16358,7 +16359,7 @@ int sub_64BF50(int a1, int a2)
   sub_64B050(a1);
   if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
   {
-    sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
+    sub_5BEF40(&unk_20D4D80);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
     __cxa_atexit((void (*)(void *))sub_5BEE10, &unk_20D4D80, &unk_20D1280);
   }
@@ -18250,7 +18251,7 @@ void g4_std::vector_Gangstar_Handle_Player_f_a5db52::Destroy(std::vector<Gangsta
 // Function: g4_std::Rb_tree_string_pair_string_const_352644::M_erase  (binary VA: 0x656c30)
 // Original: std::_Rb_tree<std::string,std::pair<std::string const,StoryManager::_DelayedNotification>,std::_Select1st<std::pair<std::string const,StoryManager::_DelayedNotification>>,std::less<std::string>,std::allocator<std::pair<std::string const,StoryManager::_DelayedNotification>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_string_pair_string_const_352644::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_string_pair_string_const_352644::M_erase(const void *a1, uint32_t *a2)
 {
   uint32_t *v2;
   uint32_t *v3;
@@ -18528,7 +18529,7 @@ LABEL_11:
 // Function: g4_std::Rb_tree_int_pair_int_const_bool_c1a45c::M_erase  (binary VA: 0x657030)
 // Original: std::_Rb_tree<int,std::pair<int const,bool>,std::_Select1st<std::pair<int const,bool>>,std::less<int>,std::allocator<std::pair<int const,bool>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_int_pair_int_const_bool_c1a45c::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_int_pair_int_const_bool_c1a45c::M_erase(const void *a1, uint32_t *a2)
 {
   uint32_t *v2;
   uint32_t *v3;
@@ -18685,7 +18686,7 @@ void g4_std::Rb_tree_int_pair_int_const_bool_c1a45c::M_erase(int a1, uint32_t *a
 // Function: g4_std::Rb_tree_int_pair_int_const_Analo_5877fa::M_erase  (binary VA: 0x6571e0)
 // Original: std::_Rb_tree<int,std::pair<int const,AnalogStickMov>,std::_Select1st<std::pair<int const,AnalogStickMov>>,std::less<int>,std::allocator<std::pair<int const,AnalogStickMov>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_int_pair_int_const_Analo_5877fa::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_int_pair_int_const_Analo_5877fa::M_erase(const void *a1, uint32_t *a2)
 {
   uint32_t *v2;
   uint32_t *v3;

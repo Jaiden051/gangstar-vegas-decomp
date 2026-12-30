@@ -2368,7 +2368,7 @@ void gaia::Gaia::RunInstalledAppDetection()
       }
     }
     g4_std::Rb_tree_int_pair_int_const_strin_314bef::M_erase(
-      (int)(uintptr_t)(&v6),
+      &v6,
       v8);
   }
   Json::Value::Destroy((Json::Value::Self *)v5);

@@ -297,7 +297,7 @@ double WaypointPathFindingEdge::GetCostToNeighbor(Character *ch, int32_t idx, in
 
 double WaypointPathFindingEdge::GetCostToGoal() const
 {
-    return static_cast<double>(sub_6D3F90(g4_ptr32(this)));
+    return static_cast<double>(sub_6D3F90(this));
 }
 
 G4Line2Df WaypointPathFindingEdge::GetLine2d() const
@@ -344,7 +344,7 @@ int32_t WaypointPathFindingEdge::GetNeighborIdx(const WaypointPathFindingEdge *e
 
 void WaypointPathFindingEdge::GetNeighbors(G4VectorRaw &outNeighbors, bool) const
 {
-    sub_6FD170(reinterpret_cast<uint32_t *>(const_cast<WaypointPathFindingEdge *>(this)), g4_ptr32(&outNeighbors));
+    sub_6FD170(reinterpret_cast<uint32_t *>(const_cast<WaypointPathFindingEdge *>(this)), &outNeighbors);
 }
 
 void WaypointPathFindingEdge::SortNeighbors()
@@ -403,10 +403,10 @@ PathFinding<NavMeshPathFindingNode *>::~PathFinding()
         opDelete(static_cast<uint32_t *>(m_astarSolver));
     }
     g4_std::Rb_tree_NavMeshPathFindingNode_N_eba8f8::M_erase(
-        g4_ptr32(&m_map34),
+        &m_map34,
         static_cast<uint32_t *>(m_map34.m_parent));
     g4_std::Rb_tree_NavMeshPathFindingNode_N_eba8f8::M_erase(
-        g4_ptr32(&m_map1C),
+        &m_map1C,
         static_cast<uint32_t *>(m_map1C.m_parent));
     if (m_nodes.m_start != nullptr)
         opDelete(static_cast<uint32_t *>(m_nodes.m_start));
@@ -423,10 +423,10 @@ PathFinding<WaypointPathFindingEdge *>::~PathFinding()
         opDelete(static_cast<uint32_t *>(m_astarSolver));
     }
     g4_std::Rb_tree_WaypointPathFindingEdge_30d191::M_erase(
-        g4_ptr32(&m_map34),
+        &m_map34,
         static_cast<uint32_t *>(m_map34.m_parent));
     g4_std::Rb_tree_WaypointPathFindingEdge_30d191::M_erase(
-        g4_ptr32(&m_map1C),
+        &m_map1C,
         static_cast<uint32_t *>(m_map1C.m_parent));
     if (m_nodes.m_start != nullptr)
         opDelete(static_cast<uint32_t *>(m_nodes.m_start));
@@ -510,7 +510,7 @@ WaypointPathFinding::~WaypointPathFinding()
 }
 
 void WaypointPathFinding::Update(int32_t) {}
-void WaypointPathFinding::ConstructGraph() { sub_7062E0(g4_ptr32(this)); }
+void WaypointPathFinding::ConstructGraph() { sub_7062E0(this); }
 
 void WaypointPathFinding::VerifyLayout()
 {

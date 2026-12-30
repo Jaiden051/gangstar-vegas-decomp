@@ -110,8 +110,9 @@ void glf::ScopeMsg::Destroy_eac72a20(glf::ScopeMsg::Self *self)
 // Function: glf::ScopeMsg::Eval  (binary VA: 0xc72b50)
 // Original: glf::ScopeMsg::Eval
 // ----------------------------------------------------------------------------
-int glf::ScopeMsg::Eval(int a1, int a2)
+int glf::ScopeMsg::Eval(const void *a1_raw, void *a2)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   char *s;
   size_t v3;
 

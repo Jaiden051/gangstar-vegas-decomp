@@ -89,8 +89,9 @@ bool vox::DecoderStbVorbisCursor::IsSeekable(vox::DecoderStbVorbisCursor::Self *
 // Function: vox::DecoderStbVorbisCursor::Serialize  (binary VA: 0xfe9750)
 // Original: vox::DecoderStbVorbisCursor::Serialize
 // ----------------------------------------------------------------------------
-int vox::DecoderStbVorbisCursor::Serialize(int a1, int a2, int a3, char a4)
+int vox::DecoderStbVorbisCursor::Serialize(const void *a1_raw, int a2, int a3, char a4)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   int v4;
   int v5;
   int v6;

@@ -35,7 +35,7 @@ inline uint32_t *GetMenuManagerSingleton()
 {
     if (byte_20D2D50 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2D50)) != 0)
     {
-        sub_7D7730(static_cast<int>(reinterpret_cast<uintptr_t>(&unk_20D2D60))); // G4_PTR32
+        sub_7D7730(&unk_20D2D60);
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2D50));
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_77E4C0), &unk_20D2D60, &unk_20D1280);
     }
@@ -236,9 +236,9 @@ FollowersHUD::FollowersHUD(GraphicHUD *hud, const char *name)
 {
     sub_801C50(
         m_graphicHud,
-        static_cast<int>(reinterpret_cast<uintptr_t>(m_name)),
+        m_name,
         1u,
-        0); // G4_PTR32
+        0);
 }
 
 // Binary VA: 0x81eef0 (D1) / 0x820b90 (D0)
@@ -321,9 +321,9 @@ DirectionIndicator::DirectionIndicator(GraphicHUD *hud, const char *name)
 {
     sub_801C50(
         m_graphicHud,
-        static_cast<int>(reinterpret_cast<uintptr_t>(name)),
+        name,
         1u,
-        0); // G4_PTR32
+        0);
 
     char mcName[60];
     for (int i = 0; i < 20; ++i)
@@ -404,9 +404,9 @@ void DirectionIndicator::update(int dt)
             sub_5F76C0(&it->m_targetHandle, 0);
             sub_801C50(
                 m_graphicHud,
-                static_cast<int>(reinterpret_cast<uintptr_t>(it->m_mcName.m_data)),
+                it->m_mcName.m_data,
                 0,
-                0); // G4_PTR32
+                0);
         }
     }
 
@@ -478,9 +478,9 @@ void DirectionIndicator::FreeTarget(LevelObject *obj)
                 sub_5F76C0(&it->m_targetHandle, 0);
                 sub_801C50(
                     m_graphicHud,
-                    static_cast<int>(reinterpret_cast<uintptr_t>(it->m_mcName.m_data)),
+                    it->m_mcName.m_data,
                     0,
-                    0); // G4_PTR32
+                    0);
             }
             return;
         }

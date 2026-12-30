@@ -86,7 +86,7 @@ void BillingMethod::Clear() {
 }
 
 bool BillingMethod::ToJsonString(g4_mw_abi::CowStringSlot &out) const {
-    return BillingMethod::ToJsonString(g4_ptr32(this), g4_ptr32(&out)) != 0;
+    return BillingMethod::ToJsonString(this, &out) != 0;
 }
 
 BillingMethod::~BillingMethod() {

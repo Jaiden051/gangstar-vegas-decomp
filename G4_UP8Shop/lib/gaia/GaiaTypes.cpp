@@ -102,7 +102,7 @@ GaiaSimpleEventDispatcher<std::string>::~GaiaSimpleEventDispatcher() {
 template <>
 void GaiaSimpleEventDispatcher<std::string>::Dispatch(int eventId, bool flag, const std::string &val) {
     GaiaSimpleEventDispatcher_string_4c037c::Dispatch(
-        reinterpret_cast<uint32_t *>(this), eventId, static_cast<uint8_t>(flag), g4_ptr32(&val));
+        reinterpret_cast<uint32_t *>(this), eventId, static_cast<uint8_t>(flag), &val);
 }
 
 template struct GaiaSimpleEventDispatcher<Json::Value::Self>;

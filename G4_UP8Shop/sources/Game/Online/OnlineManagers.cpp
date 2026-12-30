@@ -70,7 +70,7 @@ InAppManager::~InAppManager()
     g4_std::string::Destroy(&m_strF4);
     sub_A3C1F0(static_cast<int>(reinterpret_cast<uintptr_t>(&m_inAppTimer))); // G4_PTR32
     g4_std::Rb_tree_string_pair_string_const_6e8774::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_map84)), // G4_PTR32
+        &m_map84,
         static_cast<uint32_t *>(m_map84.m_parent));
     iap::PromotionLegacy::Destroy(reinterpret_cast<iap::PromotionLegacy::Self *>(&m_promotion));
     iap::StoreItemLegacyArray::Destroy(reinterpret_cast<iap::StoreItemLegacyArray::Self *>(&m_storeItems));

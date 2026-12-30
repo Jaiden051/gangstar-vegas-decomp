@@ -27,7 +27,7 @@ void gaia::GaiaSimpleEventDispatcher_string_4c037c::Destroy_ea14a5310(void ***se
 // Function: gaia::GaiaSimpleEventDispatcher_string_4c037c::Dispatch  (binary VA: 0x14a7390)
 // Original: gaia::GaiaSimpleEventDispatcher<std::string>::Dispatch
 // ----------------------------------------------------------------------------
-void gaia::GaiaSimpleEventDispatcher_string_4c037c::Dispatch(uint32_t *a1, int a2, uint8_t a3, int a4)
+void gaia::GaiaSimpleEventDispatcher_string_4c037c::Dispatch(uint32_t *a1, int a2, uint8_t a3, const void *a4)
 {
   uint32_t *v4;
   uint32_t *v5;

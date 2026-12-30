@@ -342,7 +342,7 @@ public:
     static int postOpenGraphAction(int a1, int a2, int a3, int a4, int a5, int a6);
     static int postMessageToFriendsWallWithoutDialog(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
     static int postMessageToFriendsWall(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
-    static int postPhotoToWallWithoutDialog(int a1, int a2, int a3, int a4);
+    static int postPhotoToWallWithoutDialog(int a1, int a2, const void *a3, const void *a4);
     static int postMessageToWallWithoutDialog(int a1, int *a2);
     static int postMessageToWallWithoutDialog(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
     static int postMessageToWall(int a1, int *a2);
@@ -384,7 +384,7 @@ public:
     static sociallib::ClientSNSInterface::Self * retrieveRequestAchievementData(sociallib::ClientSNSInterface::Self *self, sociallib::ClientSNSInterface::Self *a2);
     static sociallib::ClientSNSInterface::Self * retrieveUserAchievementsData(sociallib::ClientSNSInterface::Self *self, sociallib::ClientSNSInterface::Self *a2);
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int *>::value)), int>::type = 0> static inline int postMessageToWall(A1 a1, A2 a2) { return sociallib::ClientSNSInterface::postMessageToWall(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline int postPhotoToWallWithoutDialog(A1 a1, A2 a2, A3 a3, A4 a4) { return sociallib::ClientSNSInterface::postPhotoToWallWithoutDialog(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
+    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, const void *>::value && g4_can_pass<A4, const void *>::value)), int>::type = 0> static inline int postPhotoToWallWithoutDialog(A1 a1, A2 a2, A3 a3, A4 a4) { return sociallib::ClientSNSInterface::postPhotoToWallWithoutDialog(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<const void *>(a3), g4_arg_cast<const void *>(a4)); }
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, const std::vector<std::string> *>::value)), int>::type = 0> static inline int getFriends(A1 a1, A2 a2, A3 a3, A4 a4) { return sociallib::ClientSNSInterface::getFriends(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<const std::vector<std::string> *>(a4)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int hasPermission(A1 a1, A2 a2, A3 a3) { return sociallib::ClientSNSInterface::hasPermission(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int initSNS(A1 a1, A2 a2, A3 a3) { return sociallib::ClientSNSInterface::initSNS(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
@@ -663,7 +663,7 @@ public:
     static int handleOpenUrl();
     static sociallib::FacebookSNSWrapper::Self * GetSecret(sociallib::FacebookSNSWrapper::Self *self, int a2);
     static int SetApiVersion(int a1, int a2);
-    static int SetLocale(int a1, int a2);
+    static int SetLocale(void *a1, void *a2);
     static int getApplicationDetails();
     static sociallib::FacebookSNSWrapper::Self * GetAccessToken(sociallib::FacebookSNSWrapper::Self *self);
     static bool isLoggedIn();

@@ -1324,7 +1324,7 @@ int sub_C1E710()
       g4_std::string::construct_from_cstr((int)(uintptr_t)(v5) + 1, v3, (int)(uintptr_t)(v5));
       if ( byte_20D2D50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
       {
-        sub_7D7730((int)(uintptr_t)(&unk_20D2D60));
+        sub_7D7730(&unk_20D2D60);
         _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
         __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
       }
@@ -1629,7 +1629,7 @@ void sub_C1FA10(int a1)
       *(uint8_t *)(a1 + 128) = 1;
       if ( v2 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
       {
-        sub_7D7730((int)(uintptr_t)(&unk_20D2D60));
+        sub_7D7730(&unk_20D2D60);
         _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
         __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
       }

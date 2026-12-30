@@ -26347,7 +26347,7 @@ LABEL_21:
     if ( (unsigned int *)a1[74] == v7 && v41 == v40 )
     {
       g4_std::Rb_tree_unsigned_int_unsigned_in_755f32::M_erase(
-        (int)(uintptr_t)(a1 + 71),
+        a1 + 71,
         v39);
       a1[73] = 0;
       a1[74] = (uint32_t)(uintptr_t)(v41);
@@ -33052,8 +33052,9 @@ int sub_53C890(int a1)
 // Function: sub_53D1D0  (binary VA: 0x53d1d0)
 // Original: sub_53D1D0
 // ----------------------------------------------------------------------------
-unsigned int sub_53D1D0(int a1, void *src, int a3)
+unsigned int sub_53D1D0(void *a1_raw, void *src, int a3)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int v3;
   unsigned int v4;
   int v5;
@@ -40115,7 +40116,7 @@ void * sub_5492B0()
 // Function: g4_std::Rb_tree_string_pair_string_const_5e0db3::M_erase  (binary VA: 0x549340)
 // Original: std::_Rb_tree<std::string,std::pair<std::string const,AD_AVAILABILITY>,std::_Select1st<std::pair<std::string const,AD_AVAILABILITY>>,std::less<std::string>,std::allocator<std::pair<std::string const,AD_AVAILABILITY>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_string_pair_string_const_5e0db3::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_string_pair_string_const_5e0db3::M_erase(const void *a1, uint32_t *a2)
 {
   uint32_t *v2;
   uint32_t *v3;
@@ -40470,7 +40471,7 @@ void g4_std::Rb_tree_string_pair_string_const_21d5dc::M_erase(int a1, uint32_t *
 // Function: g4_std::Rb_tree_unsigned_int_unsigned_in_755f32::M_erase  (binary VA: 0x549a00)
 // Original: std::_Rb_tree<unsigned int,unsigned int,std::_Identity<unsigned int>,std::less<unsigned int>,std::allocator<unsigned int>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_unsigned_int_unsigned_in_755f32::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_unsigned_int_unsigned_in_755f32::M_erase(const void *a1, uint32_t *a2)
 {
   uint32_t *v2;
   uint32_t *v3;
@@ -40793,7 +40794,7 @@ void g4_std::Rb_tree_online_socialNetwork_Use_648666::M_erase(int a1, uint32_t *
 // Function: g4_std::Rb_tree_string_pair_string_const_6e8774::M_erase  (binary VA: 0x549df0)
 // Original: std::_Rb_tree<std::string,std::pair<std::string const,int>,std::_Select1st<std::pair<std::string const,int>>,std::less<std::string>,std::allocator<std::pair<std::string const,int>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_string_pair_string_const_6e8774::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_string_pair_string_const_6e8774::M_erase(const void *a1, uint32_t *a2)
 {
   uint32_t *v2;
   uint32_t *v3;

@@ -181,7 +181,7 @@ AdsCRMConfig::~AdsCRMConfig()
     DestroyStringVector(m_strVec78);
     DestroyStringVector(m_strVec6C);
     g4_std::Rb_tree_string_pair_string_const_5e0db3::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_map2C)), // G4_PTR32
+        &m_map2C,
         static_cast<uint32_t *>(m_map2C.m_parent));
     g4_std::string::Destroy(&m_str1C);
     char *end = static_cast<char *>(m_vec0C.m_finish);
@@ -449,7 +449,7 @@ CountdownTimeManager::CountdownTimeManager()
 CountdownTimeManager::~CountdownTimeManager()
 {
     g4_std::Rb_tree_unsigned_int_const_pair_251852::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_countdowns)), // G4_PTR32
+        &m_countdowns,
         m_countdowns.m_parent);
 }
 

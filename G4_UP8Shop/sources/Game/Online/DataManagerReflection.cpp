@@ -193,7 +193,7 @@ DataManager::File::~File() {
         opDelete(it);
     }
     g4_std::Rb_tree_DataManager_File_DataMan_ebfa40::M_erase(
-        g4_ptr32(&m_dataMap), reinterpret_cast<uint32_t *>(m_dataMap.m_parent));
+        &m_dataMap, reinterpret_cast<uint32_t *>(m_dataMap.m_parent));
     g4_std::string::Destroy(reinterpret_cast<uint32_t *>(&m_str1C));
     g4_std::string::Destroy(reinterpret_cast<uint32_t *>(&m_str18));
 }
@@ -283,7 +283,7 @@ DataManager::Structure::~Structure() {
         opDelete(m_fields.m_start);
     }
     g4_std::Rb_tree_string_pair_string_const_f5e670::M_erase(
-        g4_ptr32(&m_fieldMap), m_fieldMap.m_parent);
+        &m_fieldMap, m_fieldMap.m_parent);
 }
 
 bool DataManager::Structure::Parse(const void *xmlNode) {
@@ -384,7 +384,7 @@ DataManager::Array::~Array() {
         opDelete(it);
     }
     g4_std::Rb_tree_string_pair_string_const_1f59fb::M_erase(
-        g4_ptr32(&m_entryMap), m_entryMap.m_parent);
+        &m_entryMap, m_entryMap.m_parent);
 }
 
 bool DataManager::Array::Parse(const void *xmlNode) {
@@ -496,7 +496,7 @@ DataManager::Constant::~Constant() {
         opDelete(m_values.m_start);
     }
     g4_std::Rb_tree_string_pair_string_const_71e137::M_erase(
-        g4_ptr32(&m_valueMap), reinterpret_cast<uint32_t *>(m_valueMap.m_parent));
+        &m_valueMap, reinterpret_cast<uint32_t *>(m_valueMap.m_parent));
 }
 
 bool DataManager::Constant::Parse(const void *xmlNode) {

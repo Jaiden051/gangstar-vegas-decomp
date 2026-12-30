@@ -30,7 +30,7 @@ FactionManager::FactionManager()
 FactionManager::~FactionManager()
 {
     g4_std::Rb_tree_int_pair_int_const_map_i_ab9dee::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_factionMatrix)), // G4_PTR32
+        &m_factionMatrix,
         m_factionMatrix.m_parent);
 }
 

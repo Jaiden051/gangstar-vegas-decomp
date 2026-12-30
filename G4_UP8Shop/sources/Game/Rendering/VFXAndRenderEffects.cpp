@@ -112,7 +112,7 @@ VFXManager::PoolsAndNodes::~PoolsAndNodes()
         }
     }
     g4_std::Rb_tree_int_pair_int_const_VFXMa_882160::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_vfxPools)), // G4_PTR32
+        &m_vfxPools,
         m_vfxPools.m_parent);
     sub_5EDFE0(&m_sceneNodes[2]);
     sub_5EDFE0(&m_sceneNodes[1]);
@@ -379,7 +379,7 @@ AssetFileCache::~AssetFileCache()
     if (curPtr != nullptr)
         opDelete(curPtr);
     g4_std::Rb_tree_unsigned_int_pair_unsign_cdf969::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_hashMap)), // G4_PTR32
+        &m_hashMap,
         m_hashMap.m_parent);
 }
 
@@ -551,7 +551,7 @@ template <>
 void CurveValue<float>::Clear()
 {
     g4_std::Rb_tree_float_pair_float_const_f_157d15::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_keys)), // G4_PTR32
+        &m_keys,
         reinterpret_cast<uint32_t *>(m_keys.m_parent));
     initEmptyRbTree(m_keys);
 }
@@ -672,7 +672,7 @@ template <>
 void CurveValue<G4CurveVec2>::Clear()
 {
     g4_std::Rb_tree_float_pair_float_const_v_84037a::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_keys)), // G4_PTR32
+        &m_keys,
         reinterpret_cast<uint32_t *>(m_keys.m_parent));
     initEmptyRbTree(m_keys);
 }
@@ -799,7 +799,7 @@ template <>
 void CurveValue<G4Vec3f>::Clear()
 {
     g4_std::Rb_tree_float_pair_float_const_v_d93c64::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_keys)), // G4_PTR32
+        &m_keys,
         reinterpret_cast<uint32_t *>(m_keys.m_parent));
     initEmptyRbTree(m_keys);
 }
@@ -876,7 +876,7 @@ template <>
 void CurveValue<G4CurveVec4>::Clear()
 {
     g4_std::Rb_tree_float_pair_float_const_v_5ea31e::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_keys)), // G4_PTR32
+        &m_keys,
         reinterpret_cast<uint32_t *>(m_keys.m_parent));
     initEmptyRbTree(m_keys);
 }

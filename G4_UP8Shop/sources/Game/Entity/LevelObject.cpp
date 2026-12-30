@@ -20,7 +20,7 @@ inline void *GetGameObjectManagerSingleton()
 {
     if (byte_20D4A50 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4A50)) != 0)
     {
-        sub_5B3AF0(static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D4A60))); // G4_PTR32
+        sub_5B3AF0(&dword_20D4A60);
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4A50));
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_5ABAF0), &dword_20D4A60, &unk_20D1280);
     }
@@ -182,10 +182,10 @@ LevelObject::LevelObject(const char *className)
 LevelObject::~LevelObject()
 {
     if (*reinterpret_cast<uint32_t *>(m_templateId.m_name.data - 12) != 0 && m_templateId.m_template != nullptr)
-        sub_A3E700(static_cast<int>(reinterpret_cast<uintptr_t>(m_templateId.m_template))); // G4_PTR32
+        sub_A3E700(m_templateId.m_template);
 
     sub_C1A860(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
-    sub_C15D00(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_C15D00(this);
 
     if (m_attacker.ptr != nullptr)
     {
@@ -256,7 +256,7 @@ void LevelObject::DeclareProperties()
 // [1] Binary VA: 0xc166a0 (kept intact in TU32)
 void LevelObject::PostLoadProperties()
 {
-    sub_C166A0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_C166A0(this);
 }
 
 // [4] Binary VA: 0xc1c280
@@ -390,7 +390,7 @@ void LevelObject::grabSceneNode(bool /*load*/)
 // [21] Binary VA: 0xc15d00 (kept intact in TU32)
 void LevelObject::dropSceneNode()
 {
-    sub_C15D00(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_C15D00(this);
 }
 
 // [22] Binary VA: 0xc15940 (kept intact in TU32)
@@ -410,7 +410,7 @@ void LevelObject::OnDespawn()
     G4_VCALL<void>(this, 40, 1, 0);
     if (byte_20D4A50 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4A50)) != 0)
     {
-        sub_5B3AF0(static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D4A60))); // G4_PTR32
+        sub_5B3AF0(&dword_20D4A60);
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4A50));
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_5ABAF0), &dword_20D4A60, &unk_20D1280);
     }
@@ -450,7 +450,7 @@ void LevelObject::disable()
     }
     G4_VCALL<void>(objMgr, 8, this);
     sub_5B4460(objMgr,
-               static_cast<int>(reinterpret_cast<uintptr_t>(this)), 3); // G4_PTR32
+               this, 3);
     G4_VCALL<void>(this, 264, m_type);
 }
 

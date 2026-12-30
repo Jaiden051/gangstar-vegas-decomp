@@ -64,7 +64,7 @@ ClientSNSInterface::~ClientSNSInterface() {
 }
 
 int ClientSNSInterface::postPhotoToWallWithoutDialog(int32_t sns, const g4_mw_abi::CowStringSlot &a, const g4_mw_abi::CowStringSlot &b) {
-    return ClientSNSInterface::postPhotoToWallWithoutDialog(g4_ptr32(this), static_cast<int>(sns), g4_ptr32(&a), g4_ptr32(&b));
+    return ClientSNSInterface::postPhotoToWallWithoutDialog(g4_ptr32(this), static_cast<int>(sns), &a, &b);
 }
 
 // 4. sociallib::SNSWrapperBase
@@ -462,7 +462,7 @@ void FacebookSNSWrapper::resetAchievement(SNSRequestState::Self &req) {
     (void)FacebookSNSWrapper::resetAchievement(reinterpret_cast<sociallib::FacebookSNSWrapper::Self *>(this), reinterpret_cast<sociallib::SNSRequestState::Self *>(&req));
 }
 void FacebookSNSWrapper::SetLocale(g4_mw_abi::CowStringAbi locale) {
-    (void)FacebookSNSWrapper::SetLocale(g4_ptr32(this), g4_ptr32(&locale));
+    (void)FacebookSNSWrapper::SetLocale(this, &locale);
 }
 void FacebookSNSWrapper::SetApiVersion(int32_t ver) {
     (void)FacebookSNSWrapper::SetApiVersion(g4_ptr32(this), static_cast<int>(ver));

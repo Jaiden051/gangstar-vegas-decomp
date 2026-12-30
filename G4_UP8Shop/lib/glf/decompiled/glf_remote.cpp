@@ -444,8 +444,9 @@ void glf::remote::Controller::SendEvent(glf::remote::Controller::Self *a1, uint1
 // Function: glf::remote::Controller::OnEvent  (binary VA: 0xcc2260)
 // Original: glf::remote::Controller::OnEvent
 // ----------------------------------------------------------------------------
-int glf::remote::Controller::OnEvent(glf::remote::Controller::Self *a1, int a2)
+int glf::remote::Controller::OnEvent(glf::remote::Controller::Self *a1, const void *a2_raw)
 {
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   if ( *((uint8_t *)a1 + 20) != 0 )
   {
     if ( (*(uint8_t *)(a2 + 2) & 1) != 0 )

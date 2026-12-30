@@ -2913,7 +2913,7 @@ bool sub_853FA0(int a1, int a2)
     {
       if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
       {
-        sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
+        sub_5B3AF0(&dword_20D4A60);
         _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
         __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
       }
@@ -2938,7 +2938,7 @@ LABEL_4:
     goto LABEL_4;
   if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
   {
-    sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
+    sub_5B3AF0(&dword_20D4A60);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
     __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
   }

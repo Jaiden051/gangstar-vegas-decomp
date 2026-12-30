@@ -5274,7 +5274,7 @@ int * sub_B6CFE0()
         sub_AB7AC0(v11, v10);
         if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
         {
-          sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
+          sub_5B3AF0(&dword_20D4A60);
           _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
           __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
         }
@@ -6622,7 +6622,7 @@ int sub_B6EA30(glf::debugger::Tweakable::Self *a1, const char **a2)
   v6 = (char *)*a2;
   if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
   {
-    sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
+    sub_5B3AF0(&dword_20D4A60);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
     __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
   }
@@ -8278,7 +8278,7 @@ unsigned int sub_B72010()
   puts("Starting flash callback test...");
   if ( byte_20D2D50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
   {
-    sub_7D7730((int)(uintptr_t)(&unk_20D2D60));
+    sub_7D7730(&unk_20D2D60);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
     __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
   }
@@ -9265,7 +9265,7 @@ LABEL_6:
   memset(v16, 0, sizeof(v16));
   if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
   {
-    sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
+    sub_5B3AF0(&dword_20D4A60);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
     __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
   }
@@ -9772,7 +9772,7 @@ LABEL_24:
   {
     if ( byte_20D2D50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
     {
-      sub_7D7730((int)(uintptr_t)(&unk_20D2D60));
+      sub_7D7730(&unk_20D2D60);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
       __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
     }
@@ -23604,7 +23604,7 @@ int * sub_B92640()
 
   if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
   {
-    sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
+    sub_5B3AF0(&dword_20D4A60);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
     __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
   }
@@ -24024,7 +24024,7 @@ void sub_B937F0(int a1)
   {
     if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
     {
-      sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
+      sub_5BEF40(&unk_20D4D80);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
       __cxa_atexit((void (*)(void *))sub_5BEE10, &unk_20D4D80, &unk_20D1280);
     }
@@ -24045,7 +24045,7 @@ int sub_B938A0(int a1)
 
   if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
   {
-    sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
+    sub_5BEF40(&unk_20D4D80);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
     __cxa_atexit((void (*)(void *))sub_5BEE10, &unk_20D4D80, &unk_20D1280);
   }
@@ -24080,7 +24080,7 @@ void sub_B93A90(int *a1)
   {
     if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
     {
-      sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
+      sub_5BEF40(&unk_20D4D80);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
       __cxa_atexit((void (*)(void *))sub_5BEE10, &unk_20D4D80, &unk_20D1280);
     }
@@ -24192,7 +24192,7 @@ void sub_B93C20(int *a1)
   {
     if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
     {
-      sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
+      sub_5BEF40(&unk_20D4D80);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
       __cxa_atexit((void (*)(void *))sub_5BEE10, &unk_20D4D80, &unk_20D1280);
     }
@@ -24304,7 +24304,7 @@ void sub_B93DB0(int *a1)
   {
     if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
     {
-      sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
+      sub_5BEF40(&unk_20D4D80);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
       __cxa_atexit((void (*)(void *))sub_5BEE10, &unk_20D4D80, &unk_20D1280);
     }
@@ -26755,7 +26755,7 @@ int sub_B9ACB0(int a1)
       *((uint32_t *)v4 + 197) = 180;
       if ( v5 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
       {
-        sub_7D7730((int)(uintptr_t)(&unk_20D2D60));
+        sub_7D7730(&unk_20D2D60);
         _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
         __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
       }
@@ -26766,7 +26766,7 @@ int sub_B9ACB0(int a1)
       {
         if ( byte_20D2D50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
         {
-          sub_7D7730((int)(uintptr_t)(&unk_20D2D60));
+          sub_7D7730(&unk_20D2D60);
           _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
           __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
         }
@@ -27085,7 +27085,7 @@ int sub_B9B770(uint32_t *a1, int a2)
     }
     if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
     {
-      sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
+      sub_5BEF40(&unk_20D4D80);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
       __cxa_atexit((void (*)(void *))sub_5BEE10, &unk_20D4D80, &unk_20D1280);
     }
@@ -27095,7 +27095,7 @@ int sub_B9B770(uint32_t *a1, int a2)
     sub_5E2470((int)(uintptr_t)(v24), &v33);
     if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
     {
-      sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
+      sub_5BEF40(&unk_20D4D80);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
       __cxa_atexit((void (*)(void *))sub_5BEE10, &unk_20D4D80, &unk_20D1280);
     }
@@ -27124,7 +27124,7 @@ int sub_B9B770(uint32_t *a1, int a2)
   sub_9885A0((uint32_t *)(v9 + 460), v8, COERCE_INT((float)a2));
   if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
   {
-    sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
+    sub_5B3AF0(&dword_20D4A60);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
     __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
   }
@@ -27153,7 +27153,7 @@ int sub_B9B770(uint32_t *a1, int a2)
       if ( i == nullptr )
         goto LABEL_17;
     }
-    sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
+    sub_5B3AF0(&dword_20D4A60);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
     __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
   }
@@ -29097,7 +29097,7 @@ unsigned int sub_B9EE60()
 LABEL_23:
     if ( byte_20D2D50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
     {
-      sub_7D7730((int)(uintptr_t)(&unk_20D2D60));
+      sub_7D7730(&unk_20D2D60);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
       __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
     }
@@ -29107,7 +29107,7 @@ LABEL_23:
     sub_79BBA0((int)(uintptr_t)(v3));
     if ( byte_20D2D50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
     {
-      sub_7D7730((int)(uintptr_t)(&unk_20D2D60));
+      sub_7D7730(&unk_20D2D60);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
       __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
     }
@@ -29228,7 +29228,7 @@ void sub_B9F230(int a1, int a2)
   }
   if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
   {
-    sub_7D7730((int)(uintptr_t)(&unk_20D2D60));
+    sub_7D7730(&unk_20D2D60);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
     __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
   }
@@ -29240,7 +29240,7 @@ LABEL_3:
     {
       if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
       {
-        sub_7D7730((int)(uintptr_t)(&unk_20D2D60));
+        sub_7D7730(&unk_20D2D60);
         _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
         __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
       }
@@ -29479,7 +29479,7 @@ int sub_B9F8A0()
     sub_553540(v8, (int)(uintptr_t)(v6), 1);
     if ( byte_20D2D50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
     {
-      sub_7D7730((int)(uintptr_t)(&unk_20D2D60));
+      sub_7D7730(&unk_20D2D60);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
       __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
     }
@@ -29541,7 +29541,7 @@ int sub_B9FC30()
   SetEnableOrientation(1);
   if ( byte_20D2D50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
   {
-    sub_7D7730((int)(uintptr_t)(&unk_20D2D60));
+    sub_7D7730(&unk_20D2D60);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
     __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
   }
@@ -32798,7 +32798,7 @@ int sub_BA5100(int a1)
     v10 = (const char *)(uintptr_t)(off_20BB350[0]);
     if ( byte_20D2D50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
     {
-      sub_7D7730((int)(uintptr_t)(&unk_20D2D60));
+      sub_7D7730(&unk_20D2D60);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
       __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
     }
@@ -32818,7 +32818,7 @@ LABEL_15:
 LABEL_17:
         if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
         {
-          sub_7D7730((int)(uintptr_t)(&unk_20D2D60));
+          sub_7D7730(&unk_20D2D60);
           _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
           __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
         }
@@ -52988,7 +52988,7 @@ LABEL_33:
 // Function: g4_std::Rb_tree_string_pair_string_const_682436::M_erase  (binary VA: 0xbdce60)
 // Original: std::_Rb_tree<std::string,std::pair<std::string const,DebugSwitches::SwitchData>,std::_Select1st<std::pair<std::string const,DebugSwitches::SwitchData>>,std::less<std::string>,std::allocator<std::pair<std::string const,DebugSwitches::SwitchData>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_string_pair_string_const_682436::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_string_pair_string_const_682436::M_erase(const void *a1, uint32_t *a2)
 {
   uint32_t *i;
   int v3;

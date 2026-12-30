@@ -144,8 +144,9 @@ int glf::FileStreamImpl::GetSize(glf::FileStreamImpl::Self *self)
 // Function: glf::FileStreamImpl::Seek  (binary VA: 0xcb74e0)
 // Original: glf::FileStreamImpl::Seek
 // ----------------------------------------------------------------------------
-int glf::FileStreamImpl::Seek(int a1, int a2, int a3)
+int glf::FileStreamImpl::Seek(void *a1_raw, int a2, int a3)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int result;
 
   if ( *(uint8_t *)(a1 + 9) != 0 )

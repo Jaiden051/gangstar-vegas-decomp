@@ -2471,7 +2471,7 @@ void glf::debugger::Tweakable::Destroy(void **self)
   if ( v3 != nullptr )
     opDelete(v3);
   g4_std::Rb_tree_string_pair_string_const_ed633f::M_erase(
-    (int)(uintptr_t)(self + 2),
+    self + 2,
     *(self + 4));
   v5 = (int)(uintptr_t)(*(self + 1));
   if ( (uint32_t *)(v5 - 12) != dword_213B808

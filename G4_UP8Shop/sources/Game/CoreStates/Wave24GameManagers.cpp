@@ -58,10 +58,10 @@ ValueMap::ValueMap()
 ValueMap::~ValueMap()
 {
     g4_std::Rb_tree_int_pair_int_const_Value_ad49a0::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_map1C)), // G4_PTR32
+        &m_map1C,
         reinterpret_cast<uint32_t *>(m_map1C.m_parent));
     g4_std::Rb_tree_int_pair_int_const_Value_ad49a0::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_map04)), // G4_PTR32
+        &m_map04,
         reinterpret_cast<uint32_t *>(m_map04.m_parent));
 }
 
@@ -338,7 +338,7 @@ GameObjectManager *GameObjectManager::GetInstance()
 {
     if (byte_20D4A50 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4A50)) != 0)
     {
-        sub_5B3AF0(static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D4A60))); // G4_PTR32
+        sub_5B3AF0(&dword_20D4A60);
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4A50));
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_5ABAF0), &dword_20D4A60, &unk_20D1280);
     }
@@ -431,7 +431,7 @@ InboxManager::~InboxManager()
     g4_std::string::Destroy(reinterpret_cast<uint32_t *>(&m_str4C));
     glf::Mutex::Destroy(reinterpret_cast<glf::Mutex::Self *>(&m_mutex44));
     g4_std::Rb_tree_unsigned_int_pair_unsign_0717e0::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_friendTimeEvents)), // G4_PTR32
+        &m_friendTimeEvents,
         m_friendTimeEvents.m_parent);
     if (m_messages.m_start != nullptr)
         opDelete(m_messages.m_start);
@@ -597,7 +597,7 @@ PhysicsWorld::~PhysicsWorld()
         }
     }
     g4_std::Rb_tree_string_pair_string_const_6fe71e::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_stateManagers)), // G4_PTR32
+        &m_stateManagers,
         m_stateManagers.m_parent);
     m_stateManagers.m_left = &m_stateManagers.m_headerColor;
     m_stateManagers.m_parent = nullptr;
@@ -613,7 +613,7 @@ PhysicsWorld::~PhysicsWorld()
     m_streamer = nullptr;
 
     g4_std::Rb_tree_string_pair_string_const_6fe71e::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_stateManagers)), // G4_PTR32
+        &m_stateManagers,
         m_stateManagers.m_parent);
 
     void **v88Cur = reinterpret_cast<void **>(m_vec88.m_start);
@@ -658,7 +658,7 @@ PhysicsWorld::~PhysicsWorld()
     destroyHandleVec(m_bodies, 4);
 
     g4_std::Rb_tree_PhysicsBreakablePartList_9a7b38::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_breakableListeners)), // G4_PTR32
+        &m_breakableListeners,
         m_breakableListeners.m_parent);
 
     destroyHandleVec(m_pushControls, 20);

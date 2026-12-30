@@ -8438,7 +8438,7 @@ void sub_C5A550(uint32_t *a1, int a2, char a3)
     v3 = (char *)a1[5];
     if ( v3 == (char *)a1[6] )
     {
-      g4_std::vector_Gangstar_Handleable_a745f6::M_insert_aux((int)(uintptr_t)(a1 + 4), v3, v7);
+      g4_std::vector_Gangstar_Handleable_a745f6::M_insert_aux(a1 + 4, v3, v7);
     }
     else
     {
@@ -8456,7 +8456,7 @@ void sub_C5A550(uint32_t *a1, int a2, char a3)
     v5 = (char *)a1[2];
     if ( v5 == (char *)a1[3] )
     {
-      g4_std::vector_Gangstar_Handleable_a745f6::M_insert_aux((int)(uintptr_t)(a1 + 1), v5, v7);
+      g4_std::vector_Gangstar_Handleable_a745f6::M_insert_aux(a1 + 1, v5, v7);
     }
     else
     {

@@ -1908,7 +1908,7 @@ LABEL_19:
     }
     if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
     {
-      sub_7D7730((int)(uintptr_t)(&unk_20D2D60));
+      sub_7D7730(&unk_20D2D60);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
       __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
     }
@@ -4462,7 +4462,7 @@ unsigned int sub_82A600(int a1, int a2)
   *(uint32_t *)(a1 + 48) = a2;
   if ( v2 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
   {
-    sub_7D7730((int)(uintptr_t)(&unk_20D2D60));
+    sub_7D7730(&unk_20D2D60);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
     __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
   }
@@ -4924,7 +4924,7 @@ int * sub_82B100(int a1, int a2)
 
   if ( byte_20D2D50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
   {
-    sub_7D7730((int)(uintptr_t)(&unk_20D2D60));
+    sub_7D7730(&unk_20D2D60);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
     __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
   }
@@ -5363,8 +5363,8 @@ int sub_82BD80(int *a1, float a2)
 // ----------------------------------------------------------------------------
 int sub_82BDF0(int *a1, int a2, int a3)
 {
-  sub_801D10(a1[3], a2, 0, (int)(uintptr_t)(a1 + 6), a1[33]);
-  sub_801D10(a1[3], a2, 0, (int)(uintptr_t)(a1 + 6), a1[34]);
+  sub_801D10(a1[3], a2, 0, a1 + 6, a1[33]);
+  sub_801D10(a1[3], a2, 0, a1 + 6, a1[34]);
   a1[30] = a3;
   return a3;
 }
@@ -6004,7 +6004,7 @@ void sub_82D6C0(int a1, int a2, uint32_t *a3)
     {
       if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
       {
-        sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
+        sub_5B3AF0(&dword_20D4A60);
         _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
         __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
       }
@@ -8646,7 +8646,7 @@ long double sub_838060(int a1, grapher::ActorVariable::Self *a2, grapher::ActorC
 // Function: g4_std::Rb_tree_unsigned_int_pair_unsign_f731e4::M_erase  (binary VA: 0x8385b0)
 // Original: std::_Rb_tree<unsigned int,std::pair<unsigned int const,std::vector<HudElement *,GameAllocator<HudElement *>>>,std::_Select1st<std::pair<unsigned int const,std::vector<HudElement *,GameAllocator<HudElement *>>>>,std::less<unsigned int>,std::allocator<std::pair<unsigned int const,std::vector<HudElement *,GameAllocator<HudElement *>>>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_unsigned_int_pair_unsign_f731e4::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_unsigned_int_pair_unsign_f731e4::M_erase(const void *a1, uint32_t *a2)
 {
   int v2;
   int v3;

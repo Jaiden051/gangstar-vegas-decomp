@@ -78,11 +78,11 @@ void *CIrrFactory::v_createResourceManager() {
 }
 void *CIrrFactory::createSoftwareSkinTechnique(void *skin, void *cache) {
     return reinterpret_cast<void *>(static_cast<uintptr_t>(
-        CIrrFactory::createSoftwareSkinTechnique(g4_ptr32(this), g4_ptr32(skin), g4_ptr32(cache))));
+        CIrrFactory::createSoftwareSkinTechnique(this, g4_ptr32(skin), g4_ptr32(cache))));
 }
 void *CIrrFactory::createHardwareMatrixSkinTechnique(void *skin, void *cache) {
     return reinterpret_cast<void *>(static_cast<uintptr_t>(
-        CIrrFactory::createHardwareMatrixSkinTechnique(g4_ptr32(this), g4_ptr32(skin), g4_ptr32(cache))));
+        CIrrFactory::createHardwareMatrixSkinTechnique(this, skin, cache)));
 }
 G4GlitchIntrusivePtrSret CIrrFactory::createColladaTimelineController() {
     G4GlitchIntrusivePtrSret out;
@@ -109,7 +109,7 @@ void CLogger::log(const wchar_t *text, E_LOG_LEVEL ll) {
     CLogger::log(reinterpret_cast<uint32_t *>(this), const_cast<wchar_t *>(text), ll);
 }
 void CLogger::vlogf(E_LOG_LEVEL ll, const char *fmt, char *vaList) {
-    CLogger::vlogf(g4_ptr32(this), ll, reinterpret_cast<glf::Console::Self *>(const_cast<char *>(fmt)), vaList);
+    CLogger::vlogf(this, ll, reinterpret_cast<glf::Console::Self *>(const_cast<char *>(fmt)), vaList);
 }
 
 IOSOperator::~IOSOperator() = default;
@@ -179,7 +179,7 @@ void IStatic3DTree::onReservedSlot5() { sub_541890(); }
 SSAHStatic3DTreeCostFunction::~SSAHStatic3DTreeCostFunction() = default;
 double SSAHStatic3DTreeCostFunction::setup(const aabbox3d<float> &box, uint32_t count) {
     return static_cast<double>(SSAHStatic3DTreeCostFunction::setup(
-        g4_ptr32(this), const_cast<float *>(&box.MinEdge.X), count));
+        this, const_cast<float *>(&box.MinEdge.X), count));
 }
 double SSAHStatic3DTreeCostFunction::eval(uint32_t axis, float pos, uint32_t leftCnt, uint32_t rightCnt) {
     return static_cast<double>(SSAHStatic3DTreeCostFunction::eval(

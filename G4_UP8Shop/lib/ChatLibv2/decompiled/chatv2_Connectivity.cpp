@@ -4470,7 +4470,7 @@ void chatv2::Connectivity::HTTPClient::DoWrite(int **a1, int *a2)
 // Function: chatv2::Connectivity::SimpleSocket::VerifyConnection  (binary VA: 0x127ab70)
 // Original: chatv2::Connectivity::SimpleSocket::VerifyConnection
 // ----------------------------------------------------------------------------
-int chatv2::Connectivity::SimpleSocket::VerifyConnection(int a1, int *a2)
+int chatv2::Connectivity::SimpleSocket::VerifyConnection(const void *a1, int *a2)
 {
   int result;
   uint32_t v3[3];
@@ -4671,8 +4671,9 @@ LABEL_7:
 // Function: chatv2::Connectivity::SimpleSocket::AsyncConnect  (binary VA: 0x127af10)
 // Original: chatv2::Connectivity::SimpleSocket::AsyncConnect
 // ----------------------------------------------------------------------------
-int chatv2::Connectivity::SimpleSocket::AsyncConnect(int a1, int a2, int a3)
+int chatv2::Connectivity::SimpleSocket::AsyncConnect(int a1, const void *a2_raw, int a3)
 {
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   void *v3;
   void *v4;
   uint32_t *v5;
@@ -5279,7 +5280,7 @@ int chatv2::Connectivity::SSLSocket::Close(chatv2::Connectivity::SSLSocket::Self
 // Function: chatv2::Connectivity::SSLSocket::VerifyCertificate  (binary VA: 0x1282370)
 // Original: chatv2::Connectivity::SSLSocket::VerifyCertificate
 // ----------------------------------------------------------------------------
-int chatv2::Connectivity::SSLSocket::VerifyCertificate(int a1, int a2, uint32_t *a3)
+int chatv2::Connectivity::SSLSocket::VerifyCertificate(const void *a1, int a2, uint32_t *a3)
 {
   int current_cert;
   int subject_name;
@@ -5327,8 +5328,10 @@ int chatv2::Connectivity::SSLSocket::Construct(uint32_t *a1, int a2, int a3)
 // Function: chatv2::Connectivity::SSLSocket::AsyncConnect  (binary VA: 0x1282b40)
 // Original: chatv2::Connectivity::SSLSocket::AsyncConnect
 // ----------------------------------------------------------------------------
-int chatv2::Connectivity::SSLSocket::AsyncConnect(int a1, int a2, uint32_t *a3)
+int chatv2::Connectivity::SSLSocket::AsyncConnect(const void *a1_raw, const void *a2_raw, uint32_t *a3)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   uint32_t *v3;
   int v4;
   int v5;

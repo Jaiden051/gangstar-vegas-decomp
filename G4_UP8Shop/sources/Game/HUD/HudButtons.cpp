@@ -56,7 +56,7 @@ inline uint32_t *GetMenuManagerSingleton()
 {
     if (byte_20D2D50 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2D50)) != 0)
     {
-        sub_7D7730(static_cast<int>(reinterpret_cast<uintptr_t>(&unk_20D2D60))); // G4_PTR32
+        sub_7D7730(&unk_20D2D60);
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2D50));
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_77E4C0), &unk_20D2D60, &unk_20D1280);
     }

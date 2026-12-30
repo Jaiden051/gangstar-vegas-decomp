@@ -18806,7 +18806,7 @@ unsigned int sub_5752A0(uint32_t *a1)
   v1 = 0;
   v40 = a1 + 33;
   g4_std::Rb_tree_string_pair_string_const_6e8774::M_erase(
-    (int)(uintptr_t)(a1 + 33),
+    a1 + 33,
     (uint32_t *)a1[35]);
   v41 = 1;
   v39 = 1;
@@ -27951,8 +27951,9 @@ int sub_59CF10(int a1)
 // Function: sub_59D040  (binary VA: 0x59d040)
 // Original: sub_59D040
 // ----------------------------------------------------------------------------
-int sub_59D040(int a1, int a2)
+int sub_59D040(void *a1_raw, int a2)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   *(uint8_t *)a1 = *(uint8_t *)a2;
   *(uint32_t *)(a1 + 4) = *(uint32_t *)(a2 + 4);
   *(uint32_t *)(a1 + 8) = *(uint32_t *)(a2 + 8);
@@ -29987,7 +29988,7 @@ void g4_std::vector_online_socialNetwork_Osi_82fe1b::push_back(int a1, int *a2)
 // Function: g4_std::Rb_tree_BanManager_BanType_pair_0e0e8e::M_erase  (binary VA: 0x59f8a0)
 // Original: std::_Rb_tree<BanManager::BanType,std::pair<BanManager::BanType const,BanManager::BanState *>,std::_Select1st<std::pair<BanManager::BanType const,BanManager::BanState *>>,std::less<BanManager::BanType>,std::allocator<std::pair<BanManager::BanType const,BanManager::BanState *>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_BanManager_BanType_pair_0e0e8e::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_BanManager_BanType_pair_0e0e8e::M_erase(const void *a1, uint32_t *a2)
 {
   uint32_t *v2;
   uint32_t *v3;
@@ -30394,7 +30395,7 @@ int g4_std::vector_ClanBattleParticipant_Pa_dfc40b::M_insert_aux(int *a1, int a2
     }
     a1[1] = v5 + 76;
     g4_std::string::construct_copy(v34, a3);
-    sub_59D040((int)(uintptr_t)(v35), a3 + 4);
+    sub_59D040(v35, a3 + 4);
     v6 = a1[1];
     v32 = v6;
     v29 = 678152731 * ((int)(v6 - 152 - a2) >> 2);

@@ -112,7 +112,7 @@ LightsManager::~LightsManager()
     {
         uint8_t *lz = static_cast<uint8_t *>(m_lightZones);
         g4_std::Rb_tree_string_pair_string_const_6e8774::M_erase(
-            static_cast<int>(reinterpret_cast<uintptr_t>(lz + 72)), // G4_PTR32
+            lz + 72,
             *reinterpret_cast<uint32_t **>(lz + 80));
         if (*reinterpret_cast<void **>(lz + 60) != nullptr)
             opDelete(*reinterpret_cast<void **>(lz + 60));

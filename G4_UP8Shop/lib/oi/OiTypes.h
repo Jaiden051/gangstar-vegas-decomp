@@ -151,7 +151,7 @@ public:
     static void Destroy(oi::ItemPrice::Self *self);
     static void Destroy_ea153c2e0(oi::ItemPrice::Self *self);
     static int Clear(oi::ItemPrice::Self *self);
-    static int ToJsonString(int a1, int a2);
+    static int ToJsonString(const void *a1, void *a2);
     static int write(oi::ItemPrice::Self *self, glwebtools::JsonWriter::Self *a2);
     static int read(long double a1, oi::ItemPrice::Self *self, const glwebtools::JsonReader::Self *a3, int a4, int a5, int a6, int a7, int a8);
     static long double GetPrice(oi::ItemPrice::Self *self);

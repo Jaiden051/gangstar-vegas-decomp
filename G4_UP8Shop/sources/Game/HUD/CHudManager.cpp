@@ -63,7 +63,7 @@ CHudManager::~CHudManager()
 {
     sub_5F76C0(&m_highlightTargetHandle, 0);
     g4_std::Rb_tree_unsigned_int_pair_unsign_f731e4::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_elementsByMode)), // G4_PTR32
+        &m_elementsByMode,
         m_elementsByMode.m_parent);
 }
 

@@ -149,8 +149,9 @@ void glitch::CLogger::log(int a1, glf::Console::Self *a2, int a3)
 // Function: glitch::CLogger::vlogf  (binary VA: 0xcd6f20)
 // Original: glitch::CLogger::vlogf
 // ----------------------------------------------------------------------------
-void glitch::CLogger::vlogf(int a1, int a2, glf::Console::Self *a3, void *a4)
+void glitch::CLogger::vlogf(const void *a1_raw, int a2, glf::Console::Self *a3, void *a4)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   if ( a2 >= (int32_t)*(uint32_t *)(a1 + 8) )
     sub_CD6CF0(a2, a3, a4);
 }

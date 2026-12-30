@@ -4095,7 +4095,7 @@ int sociallib::ClientSNSInterface::postMessageToFriendsWall(int a1, int a2, int 
 // Function: sociallib::ClientSNSInterface::postPhotoToWallWithoutDialog  (binary VA: 0x140f8c0)
 // Original: sociallib::ClientSNSInterface::postPhotoToWallWithoutDialog
 // ----------------------------------------------------------------------------
-int sociallib::ClientSNSInterface::postPhotoToWallWithoutDialog(int a1, int a2, int a3, int a4)
+int sociallib::ClientSNSInterface::postPhotoToWallWithoutDialog(int a1, int a2, const void *a3, const void *a4)
 {
   int result;
   sociallib::SNSRequestState::Self *v5;

@@ -76,7 +76,7 @@ PickupableManager::PickupableManager()
 
     if (byte_20D4D70 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4D70)) != 0)
     {
-        sub_5BEF40(static_cast<int>(reinterpret_cast<uintptr_t>(&unk_20D4D80))); // G4_PTR32
+        sub_5BEF40(&unk_20D4D80);
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4D70));
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_5BEE10), &unk_20D4D80, &unk_20D1280);
     }
@@ -170,7 +170,7 @@ SpawnManager::SpawnManager(unsigned int *outInitResult)
     std::memset(m_taskQueuesA, 0, sizeof(m_taskQueuesA));
     std::memset(m_taskQueuesB, 0, sizeof(m_taskQueuesB));
     std::memset(m_field60, 0, sizeof(m_field60));
-    unsigned int res = sub_76C3C0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    unsigned int res = sub_76C3C0(this);
     if (outInitResult != nullptr)
         *outInitResult = res;
 }

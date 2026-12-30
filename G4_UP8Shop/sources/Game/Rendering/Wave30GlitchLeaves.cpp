@@ -78,7 +78,7 @@ AndroidAssetReadFile::~AndroidAssetReadFile() {
 }
 
 int32_t AndroidAssetReadFile::read(void *buffer, uint32_t sizeToRead) {
-    return static_cast<int32_t>(sub_8AF1C0(this, g4_ptr32(buffer), static_cast<int>(sizeToRead)));
+    return static_cast<int32_t>(sub_8AF1C0(this, buffer, static_cast<int>(sizeToRead)));
 }
 
 bool AndroidAssetReadFile::v_readAsync(void *buffer, uint32_t sizeToRead, AsyncReadCallback cb, void *ud) {
@@ -110,7 +110,7 @@ G4GlitchIntrusivePtrSret AndroidAssetReadFile::clone(bool keepPos) const {
 }
 
 long AndroidAssetReadFile::getSize() const {
-    return static_cast<long>(sub_8AF0A0(g4_ptr32(this)));
+    return static_cast<long>(sub_8AF0A0(this));
 }
 
 long AndroidAssetReadFile::getPos() const {
@@ -143,7 +143,7 @@ bool AndroidAssetReadFile::v_isAllInMemory() const {
 }
 
 bool AndroidAssetReadFile::v_openAsset(const char *path) {
-    return sub_860C80(g4_ptr32(this), const_cast<char *>(path));
+    return sub_860C80(this, const_cast<char *>(path));
 }
 
 int32_t AndroidAssetReadFile::v_closeAsset() {

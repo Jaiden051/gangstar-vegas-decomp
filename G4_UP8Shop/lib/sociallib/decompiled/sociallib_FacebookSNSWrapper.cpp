@@ -42,8 +42,9 @@ int sociallib::FacebookSNSWrapper::SetApiVersion(int a1, int a2)
 // Function: sociallib::FacebookSNSWrapper::SetLocale  (binary VA: 0x1420db0)
 // Original: sociallib::FacebookSNSWrapper::SetLocale
 // ----------------------------------------------------------------------------
-int sociallib::FacebookSNSWrapper::SetLocale(int a1, int a2)
+int sociallib::FacebookSNSWrapper::SetLocale(void *a1_raw, void *a2)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   return (int)(uintptr_t)(g4_std::string::assign_str(a1 + 8, a2));
 }
 

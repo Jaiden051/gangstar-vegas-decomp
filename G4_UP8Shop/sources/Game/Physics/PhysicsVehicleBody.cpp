@@ -484,7 +484,7 @@ bool PhysicsHelicopterBody::isAirborne() const
 // Binary VA: 0x658580
 bool PhysicsHelicopterBody::isTouchingGround() const
 {
-    return static_cast<uint8_t>(sub_658580(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) != 0; // G4_PTR32
+    return static_cast<uint8_t>(sub_658580(this)) != 0;
 }
 
 // Binary VA: 0x67d7e0
@@ -772,7 +772,7 @@ G4Vec3f PhysicsAirplaneBody::getWheelPosition(int32_t wheelIdx) const
 {
     G4Vec3f out{};
     sub_683B90(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&out)), // G4_PTR32
+        &out,
         this,
         wheelIdx);
     return out;
@@ -1161,7 +1161,7 @@ bool PhysicsVTOLBody::isAirborne() const
 // Binary VA: 0x6585d0
 bool PhysicsVTOLBody::isTouchingGround() const
 {
-    return static_cast<uint8_t>(sub_6585D0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) != 0; // G4_PTR32
+    return static_cast<uint8_t>(sub_6585D0(this)) != 0;
 }
 
 // Binary VA: 0x67d910
@@ -1288,7 +1288,7 @@ G4Vec3f PhysicsHavokCarBody::getWheelPosition(int32_t wheelIdx) const
 {
     G4Vec3f out{};
     sub_6D3140(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&out)), // G4_PTR32
+        &out,
         this,
         wheelIdx);
     return out;

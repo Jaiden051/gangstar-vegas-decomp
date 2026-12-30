@@ -23,8 +23,9 @@ int glf::App::OnEvent()
 // Function: glf::App::SetCreationSettings  (binary VA: 0xc6c6a0)
 // Original: glf::App::SetCreationSettings
 // ----------------------------------------------------------------------------
-void glf::App::SetCreationSettings(int a1, const void *a2)
+void glf::App::SetCreationSettings(const void *a1_raw, const void *a2)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   std::memcpy((void *)(a1 + 108), a2, 660);
 }
 

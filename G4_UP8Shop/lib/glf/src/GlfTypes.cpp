@@ -102,7 +102,7 @@ bool App::OnEvent(const void * /*e*/) {
     return App::OnEvent() != 0;
 }
 void App::SetCreationSettings(void *settings) {
-    App::SetCreationSettings(g4_ptr32(this), settings);
+    App::SetCreationSettings(this, settings);
 }
 void App::SetPlatformInfos(void *info) {
     App::SetPlatformInfos(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(info));
@@ -170,7 +170,7 @@ EventManager::~EventManager() {
     EventManager::Destroy(reinterpret_cast<EventManager::Self *>(this));
 }
 int EventManager::PreSendEvent(void *ev) {
-    return EventManager::PreSendEvent(g4_ptr32(this), reinterpret_cast<int16_t *>(ev));
+    return EventManager::PreSendEvent(this, reinterpret_cast<int16_t *>(ev));
 }
 
 // [13] glf::ScopeMsg (off_206D558 [3]; custom TLS frame heap operator delete)
@@ -178,7 +178,7 @@ ScopeMsg::~ScopeMsg() {
     ScopeMsg::Destroy(reinterpret_cast<ScopeMsg::Self *>(this));
 }
 int ScopeMsg::Eval(void *outStr) {
-    return ScopeMsg::Eval(g4_ptr32(this), g4_ptr32(outStr));
+    return ScopeMsg::Eval(this, outStr);
 }
 
 // [47..49] glf::ByteArray / ByteArrayReader / ByteArrayWriter
@@ -370,7 +370,7 @@ TaskHandlerImpl<glitch::SCENE_NODE_TASK>::~TaskHandlerImpl() {
 }
 template <>
 bool TaskHandlerImpl<glitch::SCENE_NODE_TASK>::IsEquivalent(TaskHandlerBase *other) {
-    return glf::TaskHandlerImpl_SCENE_NODE_TASK_7a79e0::IsEquivalent(g4_ptr32(this), g4_ptr32(other)) != 0;
+    return glf::TaskHandlerImpl_SCENE_NODE_TASK_7a79e0::IsEquivalent(this, other) != 0;
 }
 template <>
 void *TaskHandlerImpl<glitch::SCENE_NODE_TASK>::GetTaskManagerPtr() {
@@ -453,7 +453,7 @@ int FileStreamImpl::GetSize() const {
     return FileStreamImpl::GetSize(reinterpret_cast<FileStreamImpl::Self *>(const_cast<FileStreamImpl *>(this)));
 }
 int FileStreamImpl::Seek(int off, ios::seek dir) {
-    return FileStreamImpl::Seek(g4_ptr32(this), off, static_cast<int>(dir));
+    return FileStreamImpl::Seek(this, off, static_cast<int>(dir));
 }
 int FileStreamImpl::Tell() const {
     return FileStreamImpl::Tell(reinterpret_cast<FileStreamImpl::Self *>(const_cast<FileStreamImpl *>(this)));
@@ -505,13 +505,13 @@ int FileStreamImpl::Impl::GetSize() const {
 // [43] glf::FileStreamSystemImpl (off_206E228 [9])
 FileStreamSystemImpl::~FileStreamSystemImpl() = default;
 int FileStreamSystemImpl::Open(const char *path, ios::openflag flags) {
-    return FileStreamSystemImpl::Open(g4_ptr32(this), const_cast<char *>(path), static_cast<char>(flags));
+    return FileStreamSystemImpl::Open(this, const_cast<char *>(path), static_cast<char>(flags));
 }
 void FileStreamSystemImpl::Close() {
     FileStreamSystemImpl::Close(reinterpret_cast<FileStreamSystemImpl::Self *>(this));
 }
 int FileStreamSystemImpl::Seek(int off, ios::seek dir) {
-    return FileStreamSystemImpl::Seek(g4_ptr32(this), off, static_cast<int>(dir)) ? 1 : 0;
+    return FileStreamSystemImpl::Seek(this, off, static_cast<int>(dir)) ? 1 : 0;
 }
 int FileStreamSystemImpl::Tell() {
     return FileStreamSystemImpl::Tell(reinterpret_cast<FILE **>(this));
@@ -535,7 +535,7 @@ bool FsImplBase::DoesFileExist(const char * /*path*/) { return FsImplBase::DoesF
 char *FsImplBase::GetCwd(int /*size*/, char * /*buf*/) { FsImplBase::GetCwd(); return nullptr; }
 int FsImplBase::SetCwd(const char * /*path*/) { FsImplBase::SetCwd(); return 0; }
 int FsImplBase::CopyFile(const char *s, ios::openflag sf, const char *d, ios::openflag df) {
-    return FsImplBase::CopyFile(g4_ptr32(this), const_cast<char *>(s), static_cast<int>(sf), const_cast<char *>(d), static_cast<int>(df));
+    return FsImplBase::CopyFile(this, const_cast<char *>(s), static_cast<int>(sf), const_cast<char *>(d), static_cast<int>(df));
 }
 
 // [45] glf::Fs::Impl (off_206E328 [10])
@@ -572,7 +572,7 @@ int MemoryStream::GetSize() const {
     return MemoryStream::GetSize(reinterpret_cast<MemoryStream::Self *>(const_cast<MemoryStream *>(this)));
 }
 int MemoryStream::Seek(int off, ios::seek dir) {
-    return MemoryStream::Seek(g4_ptr32(this), off, static_cast<int>(dir));
+    return MemoryStream::Seek(this, off, static_cast<int>(dir));
 }
 int MemoryStream::Tell() const {
     return MemoryStream::Tell(reinterpret_cast<MemoryStream::Self *>(const_cast<MemoryStream *>(this)));
@@ -1076,7 +1076,7 @@ int InputDevice::PreSendEvent(void * /*ev*/) {
 InputDevice::~InputDevice() = default;
 
 int Keyboard::PreSendEvent(void *ev) {
-    return Keyboard::PreSendEvent(reinterpret_cast<InputDevice::Self *>(this), g4_ptr32(ev));
+    return Keyboard::PreSendEvent(reinterpret_cast<InputDevice::Self *>(this), ev);
 }
 Keyboard::~Keyboard() {
     Keyboard::Destroy(reinterpret_cast<Keyboard::Self *>(this));
@@ -1101,7 +1101,7 @@ InputManager::~InputManager() {
     InputManager::Destroy(reinterpret_cast<InputManager::Self *>(this));
 }
 bool InputManager::OnEvent(const void *e) {
-    return InputManager::OnEvent(g4_ptr32(this), g4_ptr32(e)) != 0;
+    return InputManager::OnEvent(this, g4_ptr32(e)) != 0;
 }
 
 namespace input {
@@ -1175,7 +1175,7 @@ Controller::~Controller() {
     g4r_cc1a30(reinterpret_cast<uint32_t *>(this));
 }
 bool Controller::OnEvent(const void *e) {
-    return Controller::OnEvent(reinterpret_cast<Controller::Self *>(this), g4_ptr32(e)) != 0;
+    return Controller::OnEvent(reinterpret_cast<Controller::Self *>(this), e) != 0;
 }
 } // namespace remote
 
@@ -1232,7 +1232,7 @@ Tweakable::~Tweakable() {
         opDelete(m_rootValueOrder.m_start);
     }
     g4_std::Rb_tree_string_pair_string_const_ed633f::M_erase(
-        g4_ptr32(&m_rootValues),
+        &m_rootValues,
         reinterpret_cast<uint32_t *>(m_rootValues.m_parent));
     g4_std::string::Destroy(&m_rootGroupName);
 }

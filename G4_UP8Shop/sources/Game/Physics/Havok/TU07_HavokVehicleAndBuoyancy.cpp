@@ -9514,10 +9514,11 @@ int sub_6D3100(void *a1_raw, int a2, int a3)
 // Function: sub_6D3140  (binary VA: 0x6d3140)
 // Original: sub_6D3140
 // ----------------------------------------------------------------------------
-int sub_6D3140(int a1, const void *a2_raw, int a3)
+void *sub_6D3140(void *a1_raw, const void *a2_raw, int a3)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
-  int result;
+  void *result;
   int v4;
 
   result = a1;

@@ -12156,9 +12156,9 @@ void glitch::io::CGlfWriteFileCRC::end(glf::CrcChecker::Self **self)
   Size = (void *)glf::FileStreamImpl::GetSize((glf::FileStreamImpl::Self *)(self + 3));
   v1 = (glf::CrcChecker::Self *)opNewArray((size_t)Size);
   v4 = (*((int (**)(glf::CrcChecker::Self **, uint32_t))*self + 6))(self, 0);
-  glf::FileStreamImpl::Seek((int)(uintptr_t)(self + 3), 0, 0);
+  glf::FileStreamImpl::Seek(self + 3, 0, 0);
   glf::FileStreamImpl::Read((glf::FileStreamImpl::Self *)(self + 3), (int)(uintptr_t)(v1), (unsigned int)(uintptr_t)(Size));
-  glf::FileStreamImpl::Seek((int)(uintptr_t)(self + 3), v4, 0);
+  glf::FileStreamImpl::Seek(self + 3, v4, 0);
   v2 = (const char *)glf::CrcChecker::CRC32(v1, Size, 0);
   glf::CrcChecker::SetFileEntry(*(self + 2), v2, 1);
   *((uint8_t *)self + 65) = 0;

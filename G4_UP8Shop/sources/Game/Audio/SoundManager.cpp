@@ -108,7 +108,7 @@ SoundManager::~SoundManager()
         G4_VCALL<void>(&m_reverbs[i], 0);
 
     g4_std::Rb_tree_int_pair_int_const_vox_D_4823e3::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_soundPacks)), // G4_PTR32
+        &m_soundPacks,
         m_soundPacks.m_parent);
 
     vox::VoxSoundPackXML::Destroy(reinterpret_cast<vox::VoxSoundPackXML::Self *>(&m_soundPackXml));

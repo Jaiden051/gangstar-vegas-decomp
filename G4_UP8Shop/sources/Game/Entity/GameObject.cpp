@@ -246,7 +246,7 @@ void GameObject::hide(bool /*flag*/)
     G4_VCALL<void>(this, 40, 2, 0);
     G4_VCALL<void>(m_ownerList, 12, this);
     sub_5B4460(m_objManager,
-               static_cast<int>(reinterpret_cast<uintptr_t>(this)), 1); // G4_PTR32
+               this, 1);
 }
 
 // [28] Binary VA: 0x8dfae0
@@ -260,7 +260,7 @@ void GameObject::show(bool /*flag*/)
     G4_VCALL<void>(this, 40, 2, 1);
     G4_VCALL<void>(m_ownerList, 12, this);
     sub_5B4460(m_objManager,
-               static_cast<int>(reinterpret_cast<uintptr_t>(this)), 0); // G4_PTR32
+               this, 0);
 }
 
 // [35] Binary VA: 0x8dfc90 (kept intact in TU16)

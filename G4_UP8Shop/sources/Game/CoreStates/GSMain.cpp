@@ -14,7 +14,7 @@ uint8_t *getMainMenuFlowSingleton()
 {
     if (byte_20D2D50 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2D50)) != 0)
     {
-        sub_7D7730(static_cast<int>(reinterpret_cast<uintptr_t>(unk_20D2D60))); // G4_PTR32
+        sub_7D7730(unk_20D2D60);
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2D50));
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_77E4C0), unk_20D2D60, &unk_20D1280);
     }
@@ -292,7 +292,7 @@ void GSMain::update(StateMachine * /*sm*/)
                 __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_542BE0), &dword_20D2820, &unk_20D1280);
             }
             int *ccMgr = (byte_20D2824 == 0) ? reinterpret_cast<int *>(&dword_20D2820) : nullptr;
-            sub_AAFA40(static_cast<int>(reinterpret_cast<uintptr_t>(ccMgr))); // G4_PTR32
+            sub_AAFA40(ccMgr);
             unk_20D1864[0] = 0;
         }
         sub_7A9A00(getMainMenuFlowSingleton());

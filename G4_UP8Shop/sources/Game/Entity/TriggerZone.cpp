@@ -658,7 +658,7 @@ bool MissionZone::Exited(LevelObject *obj)
 // [97] Binary VA: 0x73fed0 (kept intact in TU09)
 bool MissionZone::ShouldBeDisplayed() const
 {
-    return sub_73FED0(static_cast<int>(reinterpret_cast<uintptr_t>(this))) != 0; // G4_PTR32
+    return sub_73FED0(this) != 0;
 }
 
 // [98] Binary VA: 0x71ac60 (kept intact in TU09)

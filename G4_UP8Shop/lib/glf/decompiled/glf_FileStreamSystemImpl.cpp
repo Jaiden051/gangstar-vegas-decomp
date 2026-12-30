@@ -34,8 +34,9 @@ int glf::FileStreamSystemImpl::Tell(FILE **self)
 // Function: glf::FileStreamSystemImpl::Seek  (binary VA: 0xcb8eb0)
 // Original: glf::FileStreamSystemImpl::Seek
 // ----------------------------------------------------------------------------
-bool glf::FileStreamSystemImpl::Seek(int a1, int off, int whence)
+bool glf::FileStreamSystemImpl::Seek(const void *a1_raw, int off, int whence)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   return fseek(*(FILE **)(a1 + 8), off, whence) == 0;
 }
 
@@ -109,8 +110,9 @@ int glf::FileStreamSystemImpl::Close(glf::FileStreamSystemImpl::Self *self)
 // Function: glf::FileStreamSystemImpl::Open  (binary VA: 0xcb9090)
 // Original: glf::FileStreamSystemImpl::Open
 // ----------------------------------------------------------------------------
-int glf::FileStreamSystemImpl::Open(int a1, char *filename, char a3)
+int glf::FileStreamSystemImpl::Open(void *a1_raw, char *filename, char a3)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   bool v3;
   int v4;
   const char *modes;

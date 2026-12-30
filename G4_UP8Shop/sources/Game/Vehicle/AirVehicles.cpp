@@ -232,7 +232,7 @@ double Helicopter::GroundCollideRayLength()
 void Helicopter::setMaxSpeed(const float &speed)
 {
     sub_8DBE60(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         reinterpret_cast<uint32_t *>(const_cast<float *>(&speed)));
 }
 
@@ -644,14 +644,14 @@ void Airplane::UpdateVFX(bool flag)
 void Airplane::setMaxSpeed(const float &speed)
 {
     sub_8DBC10(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         reinterpret_cast<uint32_t *>(const_cast<float *>(&speed)));
 }
 
 void Airplane::setMaxTorque(const float &torque)
 {
     sub_8DBC30(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         reinterpret_cast<uint32_t *>(const_cast<float *>(&torque)));
 }
 
@@ -741,7 +741,7 @@ void VTOL::Update(int32_t dt)
 bool VTOL::isOnGround() const
 {
     // sub_8AF260 writes LOBYTE(v2) -> mask & 0xFFu!
-    return (static_cast<uint32_t>(sub_8AF260(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) & 0xFFu) != 0; // G4_PTR32
+    return (static_cast<uint32_t>(sub_8AF260(this)) & 0xFFu) != 0; // G4_PTR32
 }
 
 double VTOL::GetWheelWidth() const
@@ -771,7 +771,7 @@ bool VTOL::hasWheels() const
 
 int32_t VTOL::getCameraMode() const
 {
-    return sub_85FBC0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return sub_85FBC0(this);
 }
 
 double VTOL::getMaxSpeed() const
@@ -807,12 +807,12 @@ int32_t VTOL::getPhysicsState() const
 bool VTOL::ShouldPlayWingTipVFX() const
 {
     // sub_85FC40 writes LOBYTE(v2) with uninitialized upper 24 bits -> MUST mask & 0xFFu!
-    return (static_cast<uint32_t>(sub_85FC40(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) & 0xFFu) != 0; // G4_PTR32
+    return (static_cast<uint32_t>(sub_85FC40(this)) & 0xFFu) != 0; // G4_PTR32
 }
 
 int32_t VTOL::GetJetEngineStateId() const
 {
-    return static_cast<int32_t>(sub_85FC00(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); // G4_PTR32
+    return static_cast<int32_t>(sub_85FC00(this)); // G4_PTR32
 }
 
 void VTOL::vslot213_v182_added(int32_t mode)

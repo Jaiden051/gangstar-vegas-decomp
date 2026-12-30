@@ -55,7 +55,7 @@ void ItemPrice::Clear() {
 }
 
 bool ItemPrice::ToJsonString(g4_mw_abi::CowStringSlot &out) const {
-    return ItemPrice::ToJsonString(g4_ptr32(this), g4_ptr32(&out)) != 0;
+    return ItemPrice::ToJsonString(this, &out) != 0;
 }
 
 ItemPrice::~ItemPrice() {

@@ -6,7 +6,7 @@
 // Function: glf::TaskHandlerImpl_SCENE_NODE_TASK_7a79e0::IsEquivalent  (binary VA: 0xcef230)
 // Original: glf::TaskHandlerImpl<glitch::SCENE_NODE_TASK>::IsEquivalent
 // ----------------------------------------------------------------------------
-bool glf::TaskHandlerImpl_SCENE_NODE_TASK_7a79e0::IsEquivalent(int a1, int a2)
+bool glf::TaskHandlerImpl_SCENE_NODE_TASK_7a79e0::IsEquivalent(void *a1, void *a2)
 {
   int v2;
 

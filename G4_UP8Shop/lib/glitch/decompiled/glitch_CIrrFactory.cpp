@@ -88,7 +88,7 @@ int glitch::CIrrFactory::setInstance(glitch::CIrrFactory::Self *self)
 // Function: glitch::CIrrFactory::createHardwareMatrixSkinTechnique  (binary VA: 0xcd6790)
 // Original: glitch::CIrrFactory::createHardwareMatrixSkinTechnique
 // ----------------------------------------------------------------------------
-int glitch::CIrrFactory::createHardwareMatrixSkinTechnique(int a1, int a2, int a3)
+int glitch::CIrrFactory::createHardwareMatrixSkinTechnique(const void *a1, void *a2, void *a3)
 {
   int v3;
 
@@ -101,7 +101,7 @@ int glitch::CIrrFactory::createHardwareMatrixSkinTechnique(int a1, int a2, int a
 // Function: glitch::CIrrFactory::createSoftwareSkinTechnique  (binary VA: 0xcd67f0)
 // Original: glitch::CIrrFactory::createSoftwareSkinTechnique
 // ----------------------------------------------------------------------------
-int glitch::CIrrFactory::createSoftwareSkinTechnique(int a1, int a2, int a3)
+int glitch::CIrrFactory::createSoftwareSkinTechnique(const void *a1, int a2, int a3)
 {
   int v3;
 

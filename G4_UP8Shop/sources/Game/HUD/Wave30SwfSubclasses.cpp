@@ -216,19 +216,19 @@ SwfHud::~SwfHud() {
         *reinterpret_cast<void **>(node + 20u) = nullptr;
     }
     g4_std::Rb_tree_int_pair_int_const_SwfHu_7ff11f::M_erase(
-        g4_ptr32(self + 400), *reinterpret_cast<uint32_t **>(self + 408));
+        self + 400, *reinterpret_cast<uint32_t **>(self + 408));
     *reinterpret_cast<uint8_t **>(self + 412) = sentinel;
     *reinterpret_cast<uint8_t **>(self + 416) = sentinel;
     *reinterpret_cast<uint32_t *>(self + 408) = 0u;
     *reinterpret_cast<uint32_t *>(self + 420) = 0u;
     g4_std::Rb_tree_string_pair_string_const_be8f6b::M_erase(
-        g4_ptr32(self + 448), *reinterpret_cast<uint32_t **>(self + 456));
+        self + 448, *reinterpret_cast<uint32_t **>(self + 456));
     g4_std::Rb_tree_pair_string_string_pair_8c4a8a::M_erase(
-        g4_ptr32(self + 424), *reinterpret_cast<uint32_t **>(self + 432));
+        self + 424, *reinterpret_cast<uint32_t **>(self + 432));
     g4_std::Rb_tree_int_pair_int_const_SwfHu_7ff11f::M_erase(
-        g4_ptr32(self + 400), *reinterpret_cast<uint32_t **>(self + 408));
+        self + 400, *reinterpret_cast<uint32_t **>(self + 408));
     g4_std::Rb_tree_string_pair_string_const_297cc8::M_erase(
-        g4_ptr32(self + 376), *reinterpret_cast<uint32_t **>(self + 384));
+        self + 376, *reinterpret_cast<uint32_t **>(self + 384));
 }
 
 int32_t SwfHud::GetValue(const char *name, const char *prop, const char *ctx, bool flag) {

@@ -64,7 +64,7 @@ AnalogStick::AnalogStick(GraphicHUD *hud, const char *name, const char *hitAreaN
     g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&m_stickKnobName), const_cast<char *>("Stick_mc.stick"));
 
     sub_801C50(m_graphicHud,
-               static_cast<int>(reinterpret_cast<uintptr_t>(m_name)), 0, 0); // G4_PTR32
+               m_name, 0, 0);
 }
 
 // Binary VA: 0x8361b0 (D1) / 0x836e30 (D0)
@@ -250,9 +250,9 @@ void AnalogStick::OnProcessTouchRelease(int /*touchId*/)
 void AnalogStick::OnShow()
 {
     sub_801D10(m_graphicHud,
-               static_cast<int>(reinterpret_cast<uintptr_t>("show")),       // G4_PTR32
+               "show",
                1u,
-               static_cast<int>(reinterpret_cast<uintptr_t>(m_name)),       // G4_PTR32
+               m_name,
                0);
 }
 
@@ -260,9 +260,9 @@ void AnalogStick::OnShow()
 void AnalogStick::OnHide()
 {
     sub_801D10(m_graphicHud,
-               static_cast<int>(reinterpret_cast<uintptr_t>("hide")),       // G4_PTR32
+               "hide",
                0,
-               static_cast<int>(reinterpret_cast<uintptr_t>(m_name)),       // G4_PTR32
+               m_name,
                0);
 }
 

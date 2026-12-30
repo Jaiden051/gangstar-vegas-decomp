@@ -179,7 +179,7 @@ bool Inventory::InitEquipment()
 
     int32_t oid = static_cast<int32_t>(fistItem[1]);
     WeaponryManager *wm = WeaponryManager::GetInstance();
-    int weaponPtr = sub_78CE70(static_cast<int>(reinterpret_cast<uintptr_t>(wm)), oid); // G4_PTR32
+    int weaponPtr = sub_78CE70(wm, oid);
     int handleablePtr = (weaponPtr != 0) ? (weaponPtr + 12) : 0;
     uint32_t *weapons = static_cast<uint32_t *>(m_weapons.m_start);
     sub_962000(&weapons[m_currentWeaponIdx], handleablePtr);
@@ -226,7 +226,7 @@ bool Inventory::Equip(int32_t oid, bool select)
             return false;
 
         WeaponryManager *wm = WeaponryManager::GetInstance();
-        int weaponPtr = sub_78CE70(static_cast<int>(reinterpret_cast<uintptr_t>(wm)), oid); // G4_PTR32
+        int weaponPtr = sub_78CE70(wm, oid);
         if (weaponPtr == 0 || sub_5B1B10(weaponPtr))
             return false;
 
@@ -346,7 +346,7 @@ bool UnlimitedInventory::InitEquipment()
     if (weapons[0] == 0)
     {
         WeaponryManager *wm = WeaponryManager::GetInstance();
-        int weaponPtr = sub_78CE70(static_cast<int>(reinterpret_cast<uintptr_t>(wm)), 126); // G4_PTR32
+        int weaponPtr = sub_78CE70(wm, 126);
         int handleablePtr = (weaponPtr != 0) ? (weaponPtr + 12) : 0;
         sub_962000(&static_cast<uint32_t *>(m_weapons.m_start)[m_currentWeaponIdx], handleablePtr);
     }
@@ -383,7 +383,7 @@ bool UnlimitedInventory::Equip(int32_t oid, bool select)
     if (!found)
     {
         WeaponryManager *wm = WeaponryManager::GetInstance();
-        int weaponPtr = sub_78CE70(static_cast<int>(reinterpret_cast<uintptr_t>(wm)), oid); // G4_PTR32
+        int weaponPtr = sub_78CE70(wm, oid);
         if (weaponPtr == 0 || sub_5B1B10(weaponPtr))
             return false;
 
@@ -454,7 +454,7 @@ bool VehicleInventory::Equip(int32_t oid, bool select)
     if (!found)
     {
         WeaponryManager *wm = WeaponryManager::GetInstance();
-        int weaponPtr = sub_78CE70(static_cast<int>(reinterpret_cast<uintptr_t>(wm)), oid); // G4_PTR32
+        int weaponPtr = sub_78CE70(wm, oid);
         if (weaponPtr == 0 || !sub_5B1B10(weaponPtr))
             return false;
 

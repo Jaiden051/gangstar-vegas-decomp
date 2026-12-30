@@ -88,7 +88,7 @@ void glf::FsImplBase::Destroy_eacbe800(glf::FsImplBase::Self *self)
 // Function: glf::FsImplBase::CopyFile  (binary VA: 0xcbe900)
 // Original: glf::FsImplBase::CopyFile
 // ----------------------------------------------------------------------------
-int glf::FsImplBase::CopyFile(int a1, char *a2, int a3, char *a4, int a5)
+int glf::FsImplBase::CopyFile(const void *a1, char *a2, int a3, char *a4, int a5)
 {
   char v5;
   unsigned int v7;

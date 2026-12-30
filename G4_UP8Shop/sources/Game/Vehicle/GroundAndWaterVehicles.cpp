@@ -657,14 +657,14 @@ void Boat::UpdateVFX(bool flag)
 void Boat::setMaxSpeed(const float &speed)
 {
     sub_8DBC90(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         reinterpret_cast<uint32_t *>(const_cast<float *>(&speed)));
 }
 
 void Boat::setMaxTorque(const float &torque)
 {
     sub_8DBCB0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         reinterpret_cast<uint32_t *>(const_cast<float *>(&torque)));
 }
 

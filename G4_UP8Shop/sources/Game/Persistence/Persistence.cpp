@@ -390,7 +390,7 @@ int32_t Persistence::BlockRaw16::Size() const
 Persistence::BlockHashMap::~BlockHashMap()
 {
     g4_std::Rb_tree_unsigned_int_const_pair_770406::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_map)), // G4_PTR32
+        &m_map,
         reinterpret_cast<uint32_t *>(m_map.m_parent));
 }
 

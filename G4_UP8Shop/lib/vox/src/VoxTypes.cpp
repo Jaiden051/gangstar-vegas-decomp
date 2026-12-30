@@ -1230,7 +1230,7 @@ int DecoderStbVorbisCursor::Seek(unsigned int pos) {
 
 // [15] 0xfe9750 -> RDI / native
 int DecoderStbVorbisCursor::Serialize(void *serializer, uint64_t flags) {
-    return DecoderStbVorbisCursor::Serialize(g4_ptr32(this), g4_ptr32(serializer), static_cast<int>(flags & 0xFFFFFFFFu), static_cast<char>((flags >> 32) & 0xFFu));
+    return DecoderStbVorbisCursor::Serialize(this, g4_ptr32(serializer), static_cast<int>(flags & 0xFFFFFFFFu), static_cast<char>((flags >> 32) & 0xFFu));
 }
 
 // ============================================================================
@@ -2059,7 +2059,7 @@ void DriverCallbackInterface::DestroyDriverSource(DriverSourceInterface *src) {
 
 // [19] 0x1004770 -> RDI / native
 int DriverCallbackInterface::Serialize(void *serializer, uint64_t flags) {
-    return DriverCallbackInterface::Serialize(g4_ptr32(this), reinterpret_cast<uint32_t *>(serializer), static_cast<char>(flags & 0xFFu));
+    return DriverCallbackInterface::Serialize(this, reinterpret_cast<uint32_t *>(serializer), static_cast<char>(flags & 0xFFu));
 }
 
 // [20] 0x1003c70 -> direct G4R_ACTIVE g4r_1003c70

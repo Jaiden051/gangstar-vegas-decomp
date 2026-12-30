@@ -133,7 +133,7 @@ PhysicsBody::~PhysicsBody()
     m_waterEnv = nullptr;
 
     g4_std::Rb_tree_PhysicsExplosionListener_3d8a6e::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_explosionListeners)), // G4_PTR32
+        &m_explosionListeners,
         m_explosionListeners.m_parent);
 }
 

@@ -4581,7 +4581,7 @@ int sub_845700(const char **a1, int a2)
     {
       if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
       {
-        sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
+        sub_5BEF40(&unk_20D4D80);
         _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
         __cxa_atexit((void (*)(void *))sub_5BEE10, &unk_20D4D80, &unk_20D1280);
       }
@@ -5400,7 +5400,7 @@ void sub_84ADB0_ea84adb0(int a1, int a2)
         G4_VCALL<void>(v6, 40, 32, 1);
         if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
         {
-          sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
+          sub_5B3AF0(&dword_20D4A60);
           _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
           __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
         }

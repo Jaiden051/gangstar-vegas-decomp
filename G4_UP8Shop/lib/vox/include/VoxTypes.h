@@ -1214,7 +1214,7 @@ public:
     static void Destroy_eafe9550(vox::DecoderStbVorbisCursor::Self *self);
     static int Decode(vox::DecoderStbVorbisCursor::Self *self, void *a2, unsigned int a3);
     static bool IsSeekable(vox::DecoderStbVorbisCursor::Self *self);
-    static int Serialize(int a1, int a2, int a3, char a4);
+    static int Serialize(const void *a1, int a2, int a3, char a4);
     static void Construct(int a1, int a2, vox::StreamCursorInterface::Self *a3);
 };
 
@@ -2201,7 +2201,7 @@ public:
     static int FillBuffer(vox::DriverCallbackInterface::Self *self, int16_t *a2, int a3);
     static void FillBuffer_ea1003c70(vox::DriverCallbackInterface::Self *self, int16_t *a2, int a3);
     static int * GetWorkBuffer(int self);
-    static int Serialize(int a1, uint32_t *a2, char a3);
+    static int Serialize(void *a1, uint32_t *a2, char a3);
     static vox::DriverCallbackSourceInterface::Self * CreateDriverSource(vox::DriverCallbackInterface::Self *self);
     template <typename A1, typename std::enable_if<!(std::is_same<A1, vox::DriverCallbackInterface::Self *>::value), int>::type = 0> static inline void SetDefaultParameter(A1 a1) { vox::DriverCallbackInterface::SetDefaultParameter(g4_arg_cast<vox::DriverCallbackInterface::Self *>(a1)); }
     template <typename A1, typename std::enable_if<!(std::is_same<A1, vox::DriverCallbackInterface::Self *>::value), int>::type = 0> static inline vox::DriverCallbackInterface::Self * Construct(A1 a1) { return vox::DriverCallbackInterface::Construct(g4_arg_cast<vox::DriverCallbackInterface::Self *>(a1)); }

@@ -323,7 +323,7 @@ void DP_Bike::showHelp() {}
 void DP_Bike::onKeyboardInput(const void *ev)
 {
     sub_A88A90(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         static_cast<int>(reinterpret_cast<uintptr_t>(ev)));  // G4_PTR32
 }
 

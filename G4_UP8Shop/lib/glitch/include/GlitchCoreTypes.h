@@ -195,8 +195,8 @@ public:
     static glitch::CIrrFactory::Self * Construct(glitch::CIrrFactory::Self *self);
     static void * getInstance();
     static int setInstance(glitch::CIrrFactory::Self *self);
-    static int createHardwareMatrixSkinTechnique(int a1, int a2, int a3);
-    static int createSoftwareSkinTechnique(int a1, int a2, int a3);
+    static int createHardwareMatrixSkinTechnique(const void *a1, void *a2, void *a3);
+    static int createSoftwareSkinTechnique(const void *a1, int a2, int a3);
     static glitch::CIrrFactory::Self * createFileSystem(glitch::CIrrFactory::Self *self, glf::Fs::Self *a2, glf::Fs::Self *a3);
     static glitch::IObject::Self ** createSceneManager(glitch::IObject::Self **a1, int a2, int a3, int a4);
     static glitch::CIrrFactory::Self * createColladaTimelineController(glitch::CIrrFactory::Self *self);
@@ -243,7 +243,7 @@ public:
     static int log(int a1, const wchar_t *a2, wchar_t *a3, int a4);
     static glitch::CLogger::Self * Construct(glitch::CLogger::Self *self);
     static void log(int a1, glf::Console::Self *a2, int a3);
-    static void vlogf(int a1, int a2, glf::Console::Self *a3, void *a4);
+    static void vlogf(const void *a1, int a2, glf::Console::Self *a3, void *a4);
     static void Destroy(glitch::CLogger::Self *self);
     static void Destroy_eacef2a0(glitch::CLogger::Self *self);
 };
@@ -587,7 +587,7 @@ public:
     float           m_invTotalArea;
     float           m_extents[2];
 
-    static long double setup(int a1, float *a2, unsigned int a3);
+    static long double setup(void *a1, float *a2, unsigned int a3);
     static glitch::core::SSAHStatic3DTreeCostFunction::Self * Construct(glitch::core::SSAHStatic3DTreeCostFunction::Self *self);
     static glitch::core::SSAHStatic3DTreeCostFunction::Self * Construct(glitch::core::SSAHStatic3DTreeCostFunction::Self *self, float a2, float a3, float a4);
     static unsigned int selectAxis(glitch::core::SSAHStatic3DTreeCostFunction::Self *self, unsigned int a2);

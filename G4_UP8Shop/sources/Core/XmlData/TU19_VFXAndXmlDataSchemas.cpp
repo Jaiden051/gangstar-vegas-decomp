@@ -4066,7 +4066,7 @@ LABEL_37:
       memset(v30, 0, 12);
       if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
       {
-        sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
+        sub_5B3AF0(&dword_20D4A60);
         _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
         __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
       }
@@ -9523,8 +9523,9 @@ int sub_AAF940(int a1, gaia::BaseJSONServiceResponse::Self *a2, char a3)
 // Function: sub_AAFA40  (binary VA: 0xaafa40)
 // Original: sub_AAFA40
 // ----------------------------------------------------------------------------
-int sub_AAFA40(int a1)
+int sub_AAFA40(void *a1_raw)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   savemanager::SaveGameManager::Self *Instance;
   int v2;
   uint32_t *v4;
@@ -26695,7 +26696,7 @@ LABEL_13:
         if ( (uint32_t *)a1[11] != v8 || v50 != v46 )
           break;
         g4_std::Rb_tree_string_pair_string_const_5429c4::M_erase(
-          (int)(uintptr_t)(a1 + 8),
+          a1 + 8,
           v56);
         ++v53;
         a1[11] = (uint32_t)(uintptr_t)(v50);
@@ -26809,7 +26810,7 @@ LABEL_29:
         if ( (uint32_t *)a1[17] != v15 || v51 != v47 )
           break;
         g4_std::Rb_tree_string_pair_string_const_ddb099::M_erase(
-          (int)(uintptr_t)(a1 + 14),
+          a1 + 14,
           v57);
         ++v54;
         a1[17] = (uint32_t)(uintptr_t)(v51);
@@ -26921,7 +26922,7 @@ LABEL_45:
         if ( (uint32_t *)a1[23] != v22 || v52 != v48 )
           break;
         g4_std::Rb_tree_string_pair_string_const_cb7c22::M_erase(
-          (int)(uintptr_t)(a1 + 20),
+          a1 + 20,
           v58);
         ++v55;
         a1[23] = (uint32_t)(uintptr_t)(v52);
@@ -42274,7 +42275,7 @@ char * g4_std::deque_TemplateTweakers_Tweaker_ae5030::push_back(void **a1, uint3
 // Function: g4_std::Rb_tree_string_pair_string_const_aa16f5::M_erase  (binary VA: 0xb03940)
 // Original: std::_Rb_tree<std::string,std::pair<std::string const,Trace::ScopeData>,std::_Select1st<std::pair<std::string const,Trace::ScopeData>>,std::less<std::string>,std::allocator<std::pair<std::string const,Trace::ScopeData>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_string_pair_string_const_aa16f5::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_string_pair_string_const_aa16f5::M_erase(const void *a1, uint32_t *a2)
 {
   uint32_t *i;
   int v3;
@@ -42968,7 +42969,7 @@ LABEL_11:
 // Function: g4_std::Rb_tree_unsigned_int_const_pair_251852::M_erase  (binary VA: 0xb045f0)
 // Original: std::_Rb_tree<unsigned int const,std::pair<unsigned int const,CountdownTime>,std::_Select1st<std::pair<unsigned int const,CountdownTime>>,std::less<unsigned int const>,std::allocator<std::pair<unsigned int const,CountdownTime>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_unsigned_int_const_pair_251852::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_unsigned_int_const_pair_251852::M_erase(const void *a1, uint32_t *a2)
 {
   uint32_t *v2;
   uint32_t *v3;
@@ -43125,7 +43126,7 @@ void g4_std::Rb_tree_unsigned_int_const_pair_251852::M_erase(int a1, uint32_t *a
 // Function: g4_std::Rb_tree_DataManager_File_DataMan_ebfa40::M_erase  (binary VA: 0xb047a0)
 // Original: std::_Rb_tree<DataManager::File *,DataManager::File *,std::_Identity<DataManager::File *>,std::less<DataManager::File *>,std::allocator<DataManager::File *>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_DataManager_File_DataMan_ebfa40::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_DataManager_File_DataMan_ebfa40::M_erase(const void *a1, uint32_t *a2)
 {
   uint32_t *v2;
   uint32_t *v3;
@@ -43302,7 +43303,7 @@ void sub_B04A30(char *a1)
 // Function: g4_std::Rb_tree_string_pair_string_const_71e137::M_erase  (binary VA: 0xb04b10)
 // Original: std::_Rb_tree<std::string,std::pair<std::string const,DataManager::Constant::Value>,std::_Select1st<std::pair<std::string const,DataManager::Constant::Value>>,std::less<std::string>,std::allocator<std::pair<std::string const,DataManager::Constant::Value>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_string_pair_string_const_71e137::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_string_pair_string_const_71e137::M_erase(const void *a1, uint32_t *a2)
 {
   uint32_t *i;
   int v3;
@@ -43693,7 +43694,7 @@ void sub_B05260(char *a1)
 // Function: g4_std::Rb_tree_string_pair_string_const_fa826b::M_erase  (binary VA: 0xb052d0)
 // Original: std::_Rb_tree<std::string,std::pair<std::string const,DataManager::File *>,std::_Select1st<std::pair<std::string const,DataManager::File *>>,std::less<std::string>,std::allocator<std::pair<std::string const,DataManager::File *>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_string_pair_string_const_fa826b::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_string_pair_string_const_fa826b::M_erase(const void *a1, uint32_t *a2)
 {
   uint32_t *v2;
   uint32_t *v3;
@@ -43859,7 +43860,7 @@ void g4_std::Rb_tree_string_pair_string_const_fa826b::M_erase(int a1, uint32_t *
 // Function: g4_std::Rb_tree_string_pair_string_const_5429c4::M_erase  (binary VA: 0xb05510)
 // Original: std::_Rb_tree<std::string,std::pair<std::string const,DataManager::Constant *>,std::_Select1st<std::pair<std::string const,DataManager::Constant *>>,std::less<std::string>,std::allocator<std::pair<std::string const,DataManager::Constant *>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_string_pair_string_const_5429c4::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_string_pair_string_const_5429c4::M_erase(const void *a1, uint32_t *a2)
 {
   uint32_t *v2;
   uint32_t *v3;
@@ -44025,7 +44026,7 @@ void g4_std::Rb_tree_string_pair_string_const_5429c4::M_erase(int a1, uint32_t *
 // Function: g4_std::Rb_tree_string_pair_string_const_ddb099::M_erase  (binary VA: 0xb05750)
 // Original: std::_Rb_tree<std::string,std::pair<std::string const,DataManager::Structure *>,std::_Select1st<std::pair<std::string const,DataManager::Structure *>>,std::less<std::string>,std::allocator<std::pair<std::string const,DataManager::Structure *>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_string_pair_string_const_ddb099::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_string_pair_string_const_ddb099::M_erase(const void *a1, uint32_t *a2)
 {
   uint32_t *v2;
   uint32_t *v3;
@@ -44191,7 +44192,7 @@ void g4_std::Rb_tree_string_pair_string_const_ddb099::M_erase(int a1, uint32_t *
 // Function: g4_std::Rb_tree_string_pair_string_const_cb7c22::M_erase  (binary VA: 0xb05990)
 // Original: std::_Rb_tree<std::string,std::pair<std::string const,DataManager::Array *>,std::_Select1st<std::pair<std::string const,DataManager::Array *>>,std::less<std::string>,std::allocator<std::pair<std::string const,DataManager::Array *>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_string_pair_string_const_cb7c22::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_string_pair_string_const_cb7c22::M_erase(const void *a1, uint32_t *a2)
 {
   uint32_t *v2;
   uint32_t *v3;
@@ -44469,7 +44470,7 @@ LABEL_11:
 // Function: g4_std::Rb_tree_string_pair_string_const_1f59fb::M_erase  (binary VA: 0xb05d90)
 // Original: std::_Rb_tree<std::string,std::pair<std::string const,DataManager::Array::Entry *>,std::_Select1st<std::pair<std::string const,DataManager::Array::Entry *>>,std::less<std::string>,std::allocator<std::pair<std::string const,DataManager::Array::Entry *>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_string_pair_string_const_1f59fb::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_string_pair_string_const_1f59fb::M_erase(const void *a1, uint32_t *a2)
 {
   uint32_t *v2;
   uint32_t *v3;
@@ -44868,7 +44869,7 @@ LABEL_11:
 // Function: g4_std::Rb_tree_string_pair_string_const_f5e670::M_erase  (binary VA: 0xb06490)
 // Original: std::_Rb_tree<std::string,std::pair<std::string const,DataManager::Structure::Field *>,std::_Select1st<std::pair<std::string const,DataManager::Structure::Field *>>,std::less<std::string>,std::allocator<std::pair<std::string const,DataManager::Structure::Field *>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_string_pair_string_const_f5e670::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_string_pair_string_const_f5e670::M_erase(const void *a1, uint32_t *a2)
 {
   uint32_t *v2;
   uint32_t *v3;
@@ -46092,7 +46093,7 @@ void g4_std::Rb_tree_IResource_IResource_Iden_8d663d::M_erase(int a1, uint32_t *
 // Function: g4_std::Rb_tree_int_pair_int_const_vox_D_4823e3::M_erase  (binary VA: 0xb07ff0)
 // Original: std::_Rb_tree<int,std::pair<int const,vox::DataHandle>,std::_Select1st<std::pair<int const,vox::DataHandle>>,std::less<int>,std::allocator<std::pair<int const,vox::DataHandle>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_int_pair_int_const_vox_D_4823e3::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_int_pair_int_const_vox_D_4823e3::M_erase(const void *a1, uint32_t *a2)
 {
   uint32_t *v2;
   uint32_t *v3;
@@ -46415,7 +46416,7 @@ void g4_std::Rb_tree_unsigned_short_pair_unsi_9af7a7::M_erase(int a1, uint32_t *
 // Function: g4_std::Rb_tree_string_pair_string_const_f60ee4::M_erase  (binary VA: 0xb083e0)
 // Original: std::_Rb_tree<std::string,std::pair<std::string const,TemplateData *>,std::_Select1st<std::pair<std::string const,TemplateData *>>,TemplateManager::CaseInsensitiveCompare,std::allocator<std::pair<std::string const,TemplateData *>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_string_pair_string_const_f60ee4::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_string_pair_string_const_f60ee4::M_erase(const void *a1, uint32_t *a2)
 {
   uint32_t *v2;
   uint32_t *v3;

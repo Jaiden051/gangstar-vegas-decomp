@@ -190,7 +190,7 @@ public:
     uint32_t m_emWords[32]; // +0x04..+0x83
     struct EventReceiverData { uint8_t opaque[32]; };
     struct TypeInfo { uint8_t opaque[32]; };
-    static int PreSendEvent(int a1, int16_t *a2);
+    static int PreSendEvent(const void *a1, int16_t *a2);
     static int GetEventTypesSize(glf::EventManager::Self *self);
     static glf::EventManager::Self * GetEventTypesBegin(glf::EventManager::Self *self, int a2);
     static glf::EventManager::Self * GetEventTypesEnd(glf::EventManager::Self *self, int a2);
@@ -244,7 +244,7 @@ public:
     static int ReceiveMessages(glf::remote::Controller::Self *self);
     static int Draw(int a1, glf::Self *a2);
     static void SendEvent(glf::remote::Controller::Self *a1, uint16_t *a2);
-    static int OnEvent(glf::remote::Controller::Self *a1, int a2);
+    static int OnEvent(glf::remote::Controller::Self *a1, const void *a2);
     static void SendIdentification(glf::remote::Controller::Self *self);
     static int Connect(glf::remote::Controller::Self *self);
     static int Update(glf::remote::Canvas::Self **self);
@@ -275,7 +275,7 @@ public:
     uint32_t m_appWords[194]; // +0x08..+0x30f (App::Impl* at +0x30c / word 195)
     static uintptr_t mInstance;
     static int OnEvent();
-    static void SetCreationSettings(int a1, const void *a2);
+    static void SetCreationSettings(const void *a1, const void *a2);
     static uint32_t * SetPlatformInfos(uint32_t *a1, uint32_t *a2);
     static int RunWithResult(glf::App::Self *self);
     static int Run(glf::App::Self *self);
@@ -440,7 +440,7 @@ public:
     static int opNew(glf::ScopeMsg::Self *self);
     static void opDelete(uint32_t *a1);
     static void Destroy_eac72a20(glf::ScopeMsg::Self *self);
-    static int Eval(int a1, int a2);
+    static int Eval(const void *a1, void *a2);
     static void operator delete(void *p) noexcept {
         glf::ScopeMsg::opDelete(reinterpret_cast<uint32_t *>(p));
     }
@@ -910,7 +910,7 @@ public:
     static int Peek(glf::FileStreamImpl::Self *self, void *a2, unsigned int a3);
     static int Write(glf::FileStreamImpl::Self *self, const void *a2, unsigned int a3);
     static int GetSize(glf::FileStreamImpl::Self *self);
-    static int Seek(int a1, int a2, int a3);
+    static int Seek(void *a1, int a2, int a3);
     static int Read(glf::FileStreamImpl::Self *self, int a2, unsigned int a3);
     static int ReadASync(glf::FileStreamImpl::Self *self, void *a2, unsigned int a3, unsigned int a4, void (*a5)(int, glf::Stream::Self *, void *), void *a6);
     static void DispatchDoneReads();
@@ -933,7 +933,7 @@ public:
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glf::FileStreamImpl::Self *>::value)), int>::type = 0> static inline int CanRead(A1 a1) { return glf::FileStreamImpl::CanRead(g4_arg_cast<glf::FileStreamImpl::Self *>(a1)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glf::IOStream::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, char *>::value) || (g4_can_pass<A1, void *>::value && g4_can_pass<A2, const void *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int Construct(A1 a1, A2 a2, A3 a3) { return glf::FileStreamImpl::Construct(g4_arg_cast<glf::IOStream::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<char *>(a3)); }
     template <typename A1, typename A2, typename A3> static inline int GetSize(A1 a1, A2, A3) { return glf::FileStreamImpl::GetSize(g4_arg_cast<glf::FileStreamImpl::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int Seek(A1 a1, A2 a2, A3 a3) { return glf::FileStreamImpl::Seek(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
+    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, void *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int Seek(A1 a1, A2 a2, A3 a3) { return glf::FileStreamImpl::Seek(g4_arg_cast<void *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, char **>::value && g4_can_pass<A2, glf::Self *>::value && g4_can_pass<A3, char *>::value)), int>::type = 0> static inline int CopyPath(A1 a1, A2 a2, A3 a3) { return glf::FileStreamImpl::CopyPath(g4_arg_cast<char **>(a1), g4_arg_cast<glf::Self *>(a2), g4_arg_cast<char *>(a3)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, char *>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char *>::value)), int>::type = 0> static inline int Open(A1 a1, A2 a2, A3 a3) { return glf::FileStreamImpl::Open(g4_arg_cast<int>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<char *>(a3)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glf::FileStreamImpl::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> static inline int Read(A1 a1, A2 a2, A3 a3) { return glf::FileStreamImpl::Read(g4_arg_cast<glf::FileStreamImpl::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<unsigned int>(a3)); }
@@ -1018,12 +1018,12 @@ public:
     static void Destroy(glf::FileStreamSystemImpl::Self *self);
     static void Destroy_eacb8dc0(glf::FileStreamSystemImpl::Self *self);
     static int Tell(FILE **self);
-    static bool Seek(int a1, int off, int whence);
+    static bool Seek(const void *a1, int off, int whence);
     static size_t Write(FILE **self, void *ptr, size_t n);
     static size_t Read(glf::FileStreamSystemImpl::Self *self, void *ptr, size_t a3);
     static int ReadWithOffset(glf::FileStreamSystemImpl::Self *self, void *a2, unsigned int a3, unsigned int a4);
     static int Close(glf::FileStreamSystemImpl::Self *self);
-    static int Open(int a1, char *filename, char a3);
+    static int Open(void *a1, char *filename, char a3);
 };
 
 // [44] glf::FsImplBase (off_206E2E8 [10]; sizeof=8, dsize=8, align=4)
@@ -1048,7 +1048,7 @@ public:
     static void GetCwd();
     static void SetCwd();
     static void Destroy_eacbe800(glf::FsImplBase::Self *self);
-    static int CopyFile(int a1, char *a2, int a3, char *a4, int a5);
+    static int CopyFile(const void *a1, char *a2, int a3, char *a4, int a5);
 };
 namespace Fs {
 
@@ -1090,7 +1090,7 @@ public:
     static int GetSize(glf::MemoryStream::Self *self);
     static unsigned int Read(glf::MemoryStream::Self *self, glf::Self *a2, signed int a3);
     static unsigned int Write(glf::MemoryStream::Self *self, void *a2, unsigned int a3);
-    static int Seek(int a1, int a2, int a3);
+    static int Seek(const void *a1, int a2, int a3);
     static int Close(void **self);
     static void Destroy(void **self);
     static void Destroy_eacbed40(void **self);
@@ -1909,7 +1909,7 @@ public:
     ~Keyboard() override;                   // [4..5] D1: 0xcb4600, D0: 0xcb46c0
     uint32_t m_kbWords[211]; // +0x50..+0x39b
     static uintptr_t sRtti;
-    static int PreSendEvent(glf::InputDevice::Self *a1, int a2);
+    static int PreSendEvent(glf::InputDevice::Self *a1, void *a2);
     static int RaiseButtonEvent(glf::Keyboard::Self *self, int a2, bool a3, int a4);
     static int RaiseButtonEvent(glf::Keyboard::Self *self, int a2, bool a3);
     static void Destroy(glf::Keyboard::Self *self);
@@ -1976,7 +1976,7 @@ public:
     ~InputManager() override;              // [0..1] D1: 0xcb57d0, D0: 0xcb59d0
     bool OnEvent(const void *e) override;  // [2]    0xcb4b60
     uint32_t m_imWords[8]; // +0x08..+0x27
-    static int OnEvent(int a1, int a2);
+    static int OnEvent(const void *a1, int a2);
     static glf::InputManager::Self * Construct(glf::InputManager::Self *self);
     static int GetKeyboard(glf::InputManager::Self *self);
     static int GetMouse(glf::InputManager::Self *self);

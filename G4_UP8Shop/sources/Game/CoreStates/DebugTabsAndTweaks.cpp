@@ -366,7 +366,7 @@ HUDDebugs::~HUDDebugs() {
 }
 
 void HUDDebugs::onSetValue(const void *nameStr) {
-    sub_A877A0(g4_ptr32(this), g4_ptr32(nameStr));
+    sub_A877A0(this, nameStr);
 }
 
 void HUDDebugs::VerifyLayout() {

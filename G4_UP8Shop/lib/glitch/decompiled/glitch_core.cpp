@@ -11597,8 +11597,9 @@ void glitch::core::detail::SIDedCollection_intrusive_ptr_scene_CPVS_4f75cf::Dest
 // Function: glitch::core::SSAHStatic3DTreeCostFunction::setup  (binary VA: 0xf1a880)
 // Original: glitch::core::SSAHStatic3DTreeCostFunction::setup
 // ----------------------------------------------------------------------------
-long double glitch::core::SSAHStatic3DTreeCostFunction::setup(int a1, float *a2, unsigned int a3)
+long double glitch::core::SSAHStatic3DTreeCostFunction::setup(void *a1_raw, float *a2, unsigned int a3)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   float v3; // xmm2_4
   float v4; // xmm1_4
   float v5; // xmm0_4

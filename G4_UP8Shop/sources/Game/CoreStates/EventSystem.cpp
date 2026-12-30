@@ -149,7 +149,7 @@ EventManager::~EventManager()
     }
 
     g4_std::Rb_tree_int_pair_int_const_list_7a39a3::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_receivers)), // G4_PTR32
+        &m_receivers,
         m_receivers.m_parent);
 }
 

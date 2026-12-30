@@ -561,7 +561,7 @@ StockManager::~StockManager()
 {
     sub_5B7020(reinterpret_cast<uint32_t *>(this));
     g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_hashToOidMap)), // G4_PTR32
+        &m_hashToOidMap,
         m_hashToOidMap.m_parent);
     if (m_vec40.m_start != nullptr)
         opDelete(m_vec40.m_start);

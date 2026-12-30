@@ -201,14 +201,14 @@ WorldPart::~WorldPart()
     g4_std::string::Destroy(&m_physicsFile);
 
     g4_std::Rb_tree_unsigned_int_pair_unsign_4f95e8::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_uintPairMap18C)), // G4_PTR32
+        &m_uintPairMap18C,
         static_cast<uint32_t *>(m_uintPairMap18C.m_parent));
 
     destroyDequeMap(m_deque134);
     destroyDequeMap(m_deque10C);
 
     g4_std::Rb_tree_unsigned_int_unsigned_in_755f32::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_uintMapF4)), // G4_PTR32
+        &m_uintMapF4,
         static_cast<uint32_t *>(m_uintMapF4.m_parent));
 
     for (int i = 5; i >= 0; --i)

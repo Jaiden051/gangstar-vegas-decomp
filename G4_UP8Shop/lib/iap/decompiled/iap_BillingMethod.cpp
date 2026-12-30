@@ -32,7 +32,7 @@ void g4r_14fd6a0(void);
 // Function: iap::BillingMethod::ToJsonString  (binary VA: 0x14fd350)
 // Original: iap::BillingMethod::ToJsonString
 // ----------------------------------------------------------------------------
-int iap::BillingMethod::ToJsonString(int a1, int a2)
+int iap::BillingMethod::ToJsonString(const void *a1, void *a2)
 {
   void *v2;
   typedef int _g4_t_v4;

@@ -198,7 +198,7 @@ GamepadControllerManager::~GamepadControllerManager()
         if (curStr != nullptr)
             opDelete(curStr);
         g4_std::Rb_tree_int_pair_int_const_strin_314bef::M_erase(
-            static_cast<int>(reinterpret_cast<uintptr_t>(profile + 43)), // G4_PTR32
+            profile + 43,
             static_cast<uint32_t *>(profileSlots[45]));
         opDelete(profile);
     }
@@ -220,10 +220,10 @@ GamepadControllerManager::~GamepadControllerManager()
     gameswf::CharacterHandle::Destroy(
         reinterpret_cast<gameswf::CharacterHandle::Self *>(&m_swfHandle));
     g4_std::Rb_tree_int_pair_int_const_Analo_5877fa::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_map44)), // G4_PTR32
+        &m_map44,
         static_cast<uint32_t *>(m_map44.m_parent));
     g4_std::Rb_tree_int_pair_int_const_bool_c1a45c::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_map2C)), // G4_PTR32
+        &m_map2C,
         static_cast<uint32_t *>(m_map2C.m_parent));
 }
 

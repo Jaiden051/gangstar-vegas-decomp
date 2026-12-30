@@ -95,8 +95,9 @@ unsigned int glf::MemoryStream::Write(glf::MemoryStream::Self *self, void *a2, u
 // Function: glf::MemoryStream::Seek  (binary VA: 0xcbec30)
 // Original: glf::MemoryStream::Seek
 // ----------------------------------------------------------------------------
-int glf::MemoryStream::Seek(int a1, int a2, int a3)
+int glf::MemoryStream::Seek(const void *a1_raw, int a2, int a3)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   return glf::IOStream::FilePosition::Seek((glf::IOStream::FilePosition::Self *)(a1 + 24), a2, a3);
 }
 

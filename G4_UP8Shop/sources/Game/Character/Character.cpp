@@ -746,7 +746,7 @@ void Character::SetFallingState()
 // [133] Binary VA: 0x9d4c70
 void Character::applyFallDamage(bool flag)
 {
-    sub_9D4C70(static_cast<int>(reinterpret_cast<uintptr_t>(this)), flag ? 1u : 0u); // G4_PTR32
+    sub_9D4C70(this, flag ? 1u : 0u);
 }
 
 // [134] Binary VA: 0x95eaf0

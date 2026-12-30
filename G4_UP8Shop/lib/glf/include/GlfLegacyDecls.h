@@ -61,7 +61,7 @@ namespace glf { namespace FunctionalTest {
 } } // namespace glf::FunctionalTest
 namespace glf { namespace TaskHandlerImpl_SCENE_NODE_TASK_7a79e0 {
   struct Self { uint8_t opaque[256]; };
-  bool IsEquivalent(int a1, int a2);
+  bool IsEquivalent(void *a1, void *a2);
   glf::TaskManager::Self * GetTaskManagerPtr();
   void AddCondition(glf::TaskHandlerImpl<glitch::SCENE_NODE_TASK> *self, glf::TaskCondition::Self *a2);
   void RemoveCondition(glf::TaskHandlerImpl<glitch::SCENE_NODE_TASK> *self, glf::TaskCondition::Self *a2);

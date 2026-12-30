@@ -648,7 +648,7 @@ int oi::ItemPrice::Clear(oi::ItemPrice::Self *self)
 // Function: oi::ItemPrice::ToJsonString  (binary VA: 0x153c3b0)
 // Original: oi::ItemPrice::ToJsonString
 // ----------------------------------------------------------------------------
-int oi::ItemPrice::ToJsonString(int a1, int a2)
+int oi::ItemPrice::ToJsonString(const void *a1, void *a2)
 {
   void *v2;
   typedef int _g4_t_v4;

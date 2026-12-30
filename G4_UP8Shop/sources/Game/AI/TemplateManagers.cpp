@@ -115,14 +115,14 @@ TemplateManager::~TemplateManager()
             G4_VCALL<void>(tmpl, 12);
     }
     g4_std::Rb_tree_string_pair_string_const_f60ee4::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_templates)), // G4_PTR32
+        &m_templates,
         m_templates.m_parent);
     m_templates.m_left = &m_templates.m_headerColor;
     m_templates.m_right = &m_templates.m_headerColor;
     m_templates.m_parent = nullptr;
     m_templates.m_nodeCount = 0;
     g4_std::Rb_tree_string_pair_string_const_f60ee4::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_templates)), // G4_PTR32
+        &m_templates,
         nullptr);
 }
 

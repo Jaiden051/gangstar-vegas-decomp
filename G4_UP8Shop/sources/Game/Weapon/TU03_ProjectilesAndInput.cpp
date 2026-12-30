@@ -7712,9 +7712,9 @@ void nullsub_38()
 // Function: sub_5B3AF0  (binary VA: 0x5b3af0)
 // Original: sub_5B3AF0
 // ----------------------------------------------------------------------------
-uint32_t * sub_5B3AF0(int a1)
+uint32_t * sub_5B3AF0(void *a1)
 {
-  GameObjectManager *inst = new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) GameObjectManager();
+  GameObjectManager *inst = new (a1) GameObjectManager();
   return reinterpret_cast<uint32_t *>(inst->m_lists);
 }
 
@@ -8218,7 +8218,7 @@ int sub_5B4440(int a1, int a2)
 // Function: sub_5B4460  (binary VA: 0x5b4460)
 // Original: sub_5B4460
 // ----------------------------------------------------------------------------
-int sub_5B4460(const void *a1_raw, int a2, int a3)
+int sub_5B4460(const void *a1_raw, void *a2, int a3)
 {
   const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   return G4_VCALL<int>(*(uint32_t *)(a1 + 32) + 24 * a3, 8, a2, 0);
@@ -14470,9 +14470,9 @@ void sub_5BEF00(void *a1)
 // Function: sub_5BEF40  (binary VA: 0x5bef40)
 // Original: sub_5BEF40
 // ----------------------------------------------------------------------------
-int sub_5BEF40(int a1)
+int sub_5BEF40(void *a1)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) World();
+  new (a1) World();
   return 0;
 }
 
@@ -14524,7 +14524,7 @@ int sub_5BF680(int a1)
         v2 = v14;
         if ( v8 != 0 )
         {
-          sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
+          sub_5BEF40(&unk_20D4D80);
           _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
           __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_5BEE10), &unk_20D4D80, &unk_20D1280);
           v2 = v14;
@@ -14609,7 +14609,7 @@ int sub_5BF9D0()
 
   if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
   {
-    sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
+    sub_5BEF40(&unk_20D4D80);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
     __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_5BEE10), &unk_20D4D80, &unk_20D1280);
   }
@@ -14634,7 +14634,7 @@ int sub_5BFA80()
 
   if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
   {
-    sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
+    sub_5BEF40(&unk_20D4D80);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
     __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_5BEE10), &unk_20D4D80, &unk_20D1280);
   }
@@ -14659,7 +14659,7 @@ int sub_5BFB30()
 
   if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
   {
-    sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
+    sub_5BEF40(&unk_20D4D80);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
     __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_5BEE10), &unk_20D4D80, &unk_20D1280);
   }
@@ -14684,7 +14684,7 @@ int sub_5BFBE0()
 
   if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
   {
-    sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
+    sub_5BEF40(&unk_20D4D80);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
     __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_5BEE10), &unk_20D4D80, &unk_20D1280);
   }
@@ -14709,7 +14709,7 @@ int sub_5BFC90()
 
   if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
   {
-    sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
+    sub_5BEF40(&unk_20D4D80);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
     __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_5BEE10), &unk_20D4D80, &unk_20D1280);
   }
@@ -14759,7 +14759,7 @@ int sub_5BFD40(uint32_t *a1, int a2)
   sub_5EDFE0(&v6);
   if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
   {
-    sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
+    sub_5BEF40(&unk_20D4D80);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
     __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_5BEE10), &unk_20D4D80, &unk_20D1280);
   }
@@ -17906,7 +17906,7 @@ LABEL_65:
   while ( v68 != 10 );
   if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
   {
-    sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
+    sub_5BEF40(&unk_20D4D80);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
     __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_5BEE10), &unk_20D4D80, &unk_20D1280);
   }
@@ -18747,10 +18747,10 @@ int sub_5C87B0(int a1, char *a2)
       }
       v12 = (int (**)(int))(uintptr_t)(&off_204A6A0);
       g4_std::Rb_tree_int_pair_int_const_Value_ad49a0::M_erase(
-        (int)(uintptr_t)(&v19),
+        &v19,
         v21);
       g4_std::Rb_tree_int_pair_int_const_Value_ad49a0::M_erase(
-        (int)(uintptr_t)(&v13),
+        &v13,
         v15);
     }
   }
@@ -19738,7 +19738,7 @@ LABEL_9:
   v22[0] = (int)(uintptr_t)(&dword_20D75D0);
   if ( v7 )
   {
-    g4_std::vector_Gangstar_Handleable_a745f6::M_insert_aux((int)(uintptr_t)(a2 + 4), v6, (int)(uintptr_t)(v22));
+    g4_std::vector_Gangstar_Handleable_a745f6::M_insert_aux(a2 + 4, v6, (int)(uintptr_t)(v22));
   }
   else
   {
@@ -20944,7 +20944,7 @@ int * sub_5D6F10(int a1)
 
   if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
   {
-    sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
+    sub_5BEF40(&unk_20D4D80);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
     __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_5BEE10), &unk_20D4D80, &unk_20D1280);
   }
@@ -28405,7 +28405,7 @@ vox::EmitterHandle::Self * sub_5E89E0(vox::EmitterHandle::Self *a1, int a2)
 // Function: sub_5E8A30  (binary VA: 0x5e8a30)
 // Original: sub_5E8A30
 // ----------------------------------------------------------------------------
-int sub_5E8A30(int a1, void *a2, uint32_t *a3)
+int sub_5E8A30(const void *a1, void *a2, uint32_t *a3)
 {
   int result;
 
@@ -28419,7 +28419,7 @@ int sub_5E8A30(int a1, void *a2, uint32_t *a3)
 // Function: sub_5E8A70  (binary VA: 0x5e8a70)
 // Original: sub_5E8A70
 // ----------------------------------------------------------------------------
-int sub_5E8A70(int a1, void *a2, uint32_t *a3)
+int sub_5E8A70(const void *a1, void *a2, uint32_t *a3)
 {
   int result;
 
@@ -28433,7 +28433,7 @@ int sub_5E8A70(int a1, void *a2, uint32_t *a3)
 // Function: sub_5E8AB0  (binary VA: 0x5e8ab0)
 // Original: sub_5E8AB0
 // ----------------------------------------------------------------------------
-int sub_5E8AB0(int a1, void *a2, uint32_t *a3)
+int sub_5E8AB0(const void *a1, void *a2, uint32_t *a3)
 {
   int result;
 
@@ -28447,7 +28447,7 @@ int sub_5E8AB0(int a1, void *a2, uint32_t *a3)
 // Function: sub_5E8AF0  (binary VA: 0x5e8af0)
 // Original: sub_5E8AF0
 // ----------------------------------------------------------------------------
-int sub_5E8AF0(int a1, void *a2, uint32_t *a3)
+int sub_5E8AF0(const void *a1, void *a2, uint32_t *a3)
 {
   int result;
 
@@ -28461,7 +28461,7 @@ int sub_5E8AF0(int a1, void *a2, uint32_t *a3)
 // Function: sub_5E8B30  (binary VA: 0x5e8b30)
 // Original: sub_5E8B30
 // ----------------------------------------------------------------------------
-int sub_5E8B30(int a1, void *a2, uint32_t *a3)
+int sub_5E8B30(const void *a1, void *a2, uint32_t *a3)
 {
   int result;
 
@@ -28475,7 +28475,7 @@ int sub_5E8B30(int a1, void *a2, uint32_t *a3)
 // Function: sub_5E8B70  (binary VA: 0x5e8b70)
 // Original: sub_5E8B70
 // ----------------------------------------------------------------------------
-int sub_5E8B70(int a1, void *a2, uint32_t *a3)
+int sub_5E8B70(const void *a1, void *a2, uint32_t *a3)
 {
   int result;
 
@@ -28489,7 +28489,7 @@ int sub_5E8B70(int a1, void *a2, uint32_t *a3)
 // Function: sub_5E8BB0  (binary VA: 0x5e8bb0)
 // Original: sub_5E8BB0
 // ----------------------------------------------------------------------------
-int sub_5E8BB0(int a1, void *a2, uint32_t *a3)
+int sub_5E8BB0(const void *a1, void *a2, uint32_t *a3)
 {
   int result;
 
@@ -28503,7 +28503,7 @@ int sub_5E8BB0(int a1, void *a2, uint32_t *a3)
 // Function: sub_5E8BF0  (binary VA: 0x5e8bf0)
 // Original: sub_5E8BF0
 // ----------------------------------------------------------------------------
-int sub_5E8BF0(int a1, void *a2, uint32_t *a3)
+int sub_5E8BF0(const void *a1, void *a2, uint32_t *a3)
 {
   int result;
 
@@ -28653,8 +28653,9 @@ int sub_5E8E90(uint32_t *a1, void *a2_raw, int *a3)
 // Function: sub_5E8EF0  (binary VA: 0x5e8ef0)
 // Original: sub_5E8EF0
 // ----------------------------------------------------------------------------
-int sub_5E8EF0(uint32_t *a1, void *a2_raw, int a3)
+int sub_5E8EF0(uint32_t *a1, void *a2_raw, const void *a3_raw)
 {
+  const uint8_t *a3 = static_cast<const uint8_t *>(a3_raw);
   uint8_t *a2 = static_cast<uint8_t *>(a2_raw);
   int result;
 
@@ -31543,7 +31544,7 @@ uint32_t * sub_5EE420(int a1)
 
   if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
   {
-    sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
+    sub_5BEF40(&unk_20D4D80);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
     __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_5BEE10), &unk_20D4D80, &unk_20D1280);
   }
@@ -36545,7 +36546,7 @@ int sub_5F6220(float *a1, float *a2)
 // Function: g4_std::Rb_tree_int_pair_int_const_Value_ad49a0::M_erase  (binary VA: 0x5f6700)
 // Original: std::_Rb_tree<int,std::pair<int const,ValueMap::ValueData>,std::_Select1st<std::pair<int const,ValueMap::ValueData>>,std::less<int>,std::allocator<std::pair<int const,ValueMap::ValueData>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_int_pair_int_const_Value_ad49a0::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_int_pair_int_const_Value_ad49a0::M_erase(const void *a1, uint32_t *a2)
 {
   uint32_t *v2;
   uint32_t *v3;
@@ -36730,8 +36731,9 @@ void sub_5F69A0(uint32_t **a1)
 // Function: g4_std::vector_Gangstar_Handleable_a745f6::M_insert_aux  (binary VA: 0x5f6a00)
 // Original: std::vector<Gangstar::Handleable **>::_M_insert_aux
 // ----------------------------------------------------------------------------
-void g4_std::vector_Gangstar_Handleable_a745f6::M_insert_aux(int a1, char *src, int *a3)
+void g4_std::vector_Gangstar_Handleable_a745f6::M_insert_aux(void *a1_raw, char *src, int *a3)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   uint32_t *v3;
   int v4;
   int v5;
@@ -38745,7 +38747,7 @@ char * g4_std::deque_ValueMap_81846b::M_push_back_aux(void **a1, int a2)
 // Function: g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase  (binary VA: 0x5f92c0)
 // Original: std::_Rb_tree<int,std::pair<int const,int>,std::_Select1st<std::pair<int const,int>>,std::less<int>,std::allocator<std::pair<int const,int>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase(const void *a1, uint32_t *a2)
 {
   uint32_t *v2;
   uint32_t *v3;
@@ -40324,7 +40326,7 @@ LABEL_6:
 // Function: g4_std::Rb_tree_unsigned_int_pair_unsign_4f95e8::M_erase  (binary VA: 0x5faeb0)
 // Original: std::_Rb_tree<unsigned int,std::pair<unsigned int const,Spline *>,std::_Select1st<std::pair<unsigned int const,Spline *>>,std::less<unsigned int>,std::allocator<std::pair<unsigned int const,Spline *>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_unsigned_int_pair_unsign_4f95e8::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_unsigned_int_pair_unsign_4f95e8::M_erase(const void *a1, uint32_t *a2)
 {
   uint32_t *v2;
   uint32_t *v3;
@@ -41374,8 +41376,9 @@ LABEL_10:
 // Function: sub_5FCA50  (binary VA: 0x5fca50)
 // Original: sub_5FCA50
 // ----------------------------------------------------------------------------
-int sub_5FCA50(int a1)
+int sub_5FCA50(const void *a1_raw)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   int v1;
   int i;
   int v3;
@@ -44184,7 +44187,7 @@ int * g4_std::Rb_tree_SSegmentExt_SSegmentExt_adb83d::M_insert(int *a1, int a2, 
 // Function: g4_std::Rb_tree_int_pair_int_const_strin_314bef::M_erase  (binary VA: 0x602e00)
 // Original: std::_Rb_tree<int,std::pair<int const,std::string>,std::_Select1st<std::pair<int const,std::string>>,std::less<int>,std::allocator<std::pair<int const,std::string>>>::_M_erase
 // ----------------------------------------------------------------------------
-void g4_std::Rb_tree_int_pair_int_const_strin_314bef::M_erase(int a1, uint32_t *a2)
+void g4_std::Rb_tree_int_pair_int_const_strin_314bef::M_erase(const void *a1, uint32_t *a2)
 {
   uint32_t *v2;
   uint32_t *v3;

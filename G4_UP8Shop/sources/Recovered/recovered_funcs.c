@@ -853,7 +853,7 @@ extern char g4sym_5c97c0[] __asm__("_Z10sub_5C97C0PjPc");
 extern char g4sym_5e7ad0[] __asm__("_Z10sub_5E7AD0i");
 extern char g4sym_5ec400[] __asm__("_Z10sub_5EC400Pc");
 extern char g4sym_5f2f40[] __asm__("_ZN6g4_std21deque_ValueMap_81846b7DestroyEPNSt6__ndk15dequeI8ValueMapNS1_9allocatorIS3_EEEE");
-extern char g4sym_5f6700[] __asm__("_ZN6g4_std39Rb_tree_int_pair_int_const_Value_ad49a07M_eraseEiPj");
+extern char g4sym_5f6700[] __asm__("_ZN6g4_std39Rb_tree_int_pair_int_const_Value_ad49a07M_eraseEPKvPj");
 extern char g4sym_a3a260[] __asm__("_Z10sub_A3A260i");
 extern char g4sym_a3e840[] __asm__("_Z10sub_A3E840i");
 extern char g4sym_a3f680[] __asm__("_Z10sub_A3F680iPcii");

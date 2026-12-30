@@ -165,14 +165,14 @@ BehaviorManager::~BehaviorManager()
         }
     }
     g4_std::Rb_tree_string_pair_string_const_b47fdd::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_behaviors)), // G4_PTR32
+        &m_behaviors,
         m_behaviors.m_parent);
     m_behaviors.m_left = &m_behaviors.m_headerColor;
     m_behaviors.m_right = &m_behaviors.m_headerColor;
     m_behaviors.m_parent = nullptr;
     m_behaviors.m_nodeCount = 0;
     g4_std::Rb_tree_string_pair_string_const_b47fdd::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_behaviors)), // G4_PTR32
+        &m_behaviors,
         nullptr);
 }
 

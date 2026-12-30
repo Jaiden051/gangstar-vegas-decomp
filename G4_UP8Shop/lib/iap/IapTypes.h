@@ -162,7 +162,7 @@ public:
     g4_mw_abi::CowStringSlot   m_str50;  // +0x50..+0x53
     g4_mw_abi::RbTreeRaw       m_attrs;  // +0x54..+0x6b (24 B)
 
-    static int ToJsonString(int a1, int a2);
+    static int ToJsonString(const void *a1, void *a2);
     static int Clear(iap::BillingMethod::Self *self);
     static int read(long double a1, iap::BillingMethod::Self *self, const glwebtools::JsonReader::Self *a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22);
     static int write(iap::BillingMethod::Self *self, glwebtools::JsonWriter::Self *a2);
@@ -185,7 +185,7 @@ public:
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, iap::BillingMethod::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { iap::BillingMethod::Destroy(g4_arg_cast<iap::BillingMethod::Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, iap::BillingMethod::Self *>::value && g4_can_pass<A2, glwebtools::JsonWriter::Self *>::value)), int>::type = 0> static inline int write(A1 a1, A2 a2) { return iap::BillingMethod::write(g4_arg_cast<iap::BillingMethod::Self *>(a1), g4_arg_cast<glwebtools::JsonWriter::Self *>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, iap::BillingMethod::Self *>::value)), int>::type = 0> static inline int Clear(A1 a1) { return iap::BillingMethod::Clear(g4_arg_cast<iap::BillingMethod::Self *>(a1)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int ToJsonString(A1 a1, A2 a2) { return iap::BillingMethod::ToJsonString(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, const void *>::value && g4_can_pass<A2, void *>::value)), int>::type = 0> static inline int ToJsonString(A1 a1, A2 a2) { return iap::BillingMethod::ToJsonString(g4_arg_cast<const void *>(a1), g4_arg_cast<void *>(a2)); }
 };
 
 // 2. iap::BillingMethodAndroid (off_20966C8, 6 slots, sizeof == 136 [0x88], align == 4)

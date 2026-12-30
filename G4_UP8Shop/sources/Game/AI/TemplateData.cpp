@@ -56,10 +56,10 @@ TemplateData::~TemplateData()
 {
     m_valueMap.m_vptr = &off_204A6A0;
     g4_std::Rb_tree_int_pair_int_const_Value_ad49a0::M_erase(
-        g4_ptr32(&m_valueMap.m_map1C),
+        &m_valueMap.m_map1C,
         static_cast<uint32_t *>(m_valueMap.m_map1C.m_parent));
     g4_std::Rb_tree_int_pair_int_const_Value_ad49a0::M_erase(
-        g4_ptr32(&m_valueMap.m_map04),
+        &m_valueMap.m_map04,
         static_cast<uint32_t *>(m_valueMap.m_map04.m_parent));
 }
 
@@ -170,7 +170,7 @@ TemplateDataFromXML::~TemplateDataFromXML() = default;
 
 bool TemplateDataFromXML::IsValid() const
 {
-    return static_cast<uint8_t>(sub_A86710(g4_ptr32(this))) != 0;
+    return static_cast<uint8_t>(sub_A86710(this)) != 0;
 }
 
 bool TemplateDataFromXML::IsXML() const { return true; }

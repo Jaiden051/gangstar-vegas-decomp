@@ -532,7 +532,7 @@ void PhysicsFilterInfo::VerifyLayout()
 bool PhysicsFilterInfo::isCollisionEnabled(uint32_t layerA, uint32_t layerB, bool flag) const
 {
     return sub_67DA70(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         layerA,
         layerB,
         flag ? 1 : 0) != 0;
@@ -556,7 +556,7 @@ PhysicsMaterialInfo::~PhysicsMaterialInfo()
     }
     m_tableData = nullptr;
     g4_std::Rb_tree_string_pair_string_const_6e8774::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_materialMap)), // G4_PTR32
+        &m_materialMap,
         static_cast<uint32_t *>(m_materialMap.m_parent));
 }
 
@@ -619,7 +619,7 @@ PhysicsStreamer::~PhysicsStreamer()
     destroyStreamerArray(m_array44);
 
     g4_std::Rb_tree_int_const_pair_int_const_195f4d::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_intMap84)), // G4_PTR32
+        &m_intMap84,
         m_intMap84.m_parent);
 
     if (m_vec78.m_start != nullptr)
@@ -628,7 +628,7 @@ PhysicsStreamer::~PhysicsStreamer()
     }
 
     g4_std::Rb_tree_PhysicsStreamerListener_69b871::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_listenerMap60)), // G4_PTR32
+        &m_listenerMap60,
         m_listenerMap60.m_parent);
 
     uint32_t *const sentinel = reinterpret_cast<uint32_t *>(&m_list20);

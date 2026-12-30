@@ -114,7 +114,7 @@ ISocketBase::~ISocketBase() = default;
 
 // 4. chatv2::Connectivity::SimpleSocket
 void SimpleSocket::VerifyConnection(g4_mw_abi::BoostFunctionAbi cb) {
-    SimpleSocket::VerifyConnection(g4_ptr32(this), reinterpret_cast<int *>(&cb));
+    SimpleSocket::VerifyConnection(this, reinterpret_cast<int *>(&cb));
 }
 
 void SimpleSocket::AsyncRead(void *buf, g4_mw_abi::BoostFunctionAbi cond, g4_mw_abi::BoostFunctionAbi cb) {
@@ -130,7 +130,7 @@ void SimpleSocket::AsyncWrite(g4_mw_abi::VectorRaw &buf, g4_mw_abi::BoostFunctio
 }
 
 void SimpleSocket::AsyncConnect(g4_mw_abi::ResolverIterAbi it, g4_mw_abi::BoostFunctionAbi cb) {
-    (void)SimpleSocket::AsyncConnect(g4_ptr32(this), g4_ptr32(&it), g4_ptr32(&cb));
+    (void)SimpleSocket::AsyncConnect(g4_ptr32(this), &it, g4_ptr32(&cb));
 }
 
 void SimpleSocket::Close() {
@@ -159,7 +159,7 @@ void SSLSocket::AsyncWrite(g4_mw_abi::VectorRaw &buf, g4_mw_abi::BoostFunctionAb
 }
 
 void SSLSocket::AsyncConnect(g4_mw_abi::ResolverIterAbi it, g4_mw_abi::BoostFunctionAbi cb) {
-    (void)SSLSocket::AsyncConnect(g4_ptr32(this), g4_ptr32(&it), reinterpret_cast<uint32_t *>(&cb));
+    (void)SSLSocket::AsyncConnect(this, &it, reinterpret_cast<uint32_t *>(&cb));
 }
 
 void SSLSocket::Close() {
@@ -171,7 +171,7 @@ SSLSocket::~SSLSocket() {
 }
 
 bool SSLSocket::VerifyCertificate(bool preverified, void *ctx) {
-    return SSLSocket::VerifyCertificate(g4_ptr32(this), static_cast<int>(preverified), reinterpret_cast<uint32_t *>(ctx)) != 0;
+    return SSLSocket::VerifyCertificate(this, static_cast<int>(preverified), reinterpret_cast<uint32_t *>(ctx)) != 0;
 }
 
 // 6. chatv2::Connectivity::IClient

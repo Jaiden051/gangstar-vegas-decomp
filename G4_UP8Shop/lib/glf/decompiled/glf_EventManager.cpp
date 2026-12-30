@@ -104,7 +104,7 @@ static void glf_EventReceiverList_sort(void *list_head_ptr)
 // Function: glf::EventManager::PreSendEvent  (binary VA: 0xc72e20)
 // Original: glf::EventManager::PreSendEvent
 // ----------------------------------------------------------------------------
-int glf::EventManager::PreSendEvent(int a1, int16_t *a2)
+int glf::EventManager::PreSendEvent(const void *a1, int16_t *a2)
 {
   uint16_t v2;
   int Instance;

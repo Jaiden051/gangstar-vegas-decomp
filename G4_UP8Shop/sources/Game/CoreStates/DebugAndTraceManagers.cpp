@@ -121,7 +121,7 @@ DebugSwitches::DebugSwitches()
 DebugSwitches::~DebugSwitches()
 {
     g4_std::Rb_tree_string_pair_string_const_682436::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_switches)), // G4_PTR32
+        &m_switches,
         m_switches.m_parent);
 }
 
@@ -236,7 +236,7 @@ Trace::~Trace()
         dword_20DCC30 = 0;
     }
     g4_std::Rb_tree_string_pair_string_const_aa16f5::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_scopes)), // G4_PTR32
+        &m_scopes,
         m_scopes.m_parent);
 }
 

@@ -123,7 +123,7 @@ StoryManager::~StoryManager()
         opDelete(m_vec40.m_start);
 
     g4_std::Rb_tree_string_pair_string_const_352644::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_map08)), // G4_PTR32
+        &m_map08,
         m_map08.m_parent);
 }
 
@@ -365,7 +365,7 @@ void StoryManagerMenuEventSubObj::OnMenuEvent(int32_t eventId, int32_t param)
 // Binary VA: 0x6788a0 (D1) / 0x6788e0 (D0, standard operator delete)
 StoryManagerMenuEventSubObj::~StoryManagerMenuEventSubObj()
 {
-    sub_6788A0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_6788A0(this);
 }
 
 // 52-byte StoryManager::m_subObj38 polymorphic sub-object (TU05, off_204DF20 [2 slots: D1/D0], sizeof == 52, align == 4).

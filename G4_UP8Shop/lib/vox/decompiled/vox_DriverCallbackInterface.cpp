@@ -259,8 +259,9 @@ int * vox::DriverCallbackInterface::GetWorkBuffer(int self)
 // Function: vox::DriverCallbackInterface::Serialize  (binary VA: 0x1004770)
 // Original: vox::DriverCallbackInterface::Serialize
 // ----------------------------------------------------------------------------
-int vox::DriverCallbackInterface::Serialize(int a1, uint32_t *a2, char a3)
+int vox::DriverCallbackInterface::Serialize(void *a1_raw, uint32_t *a2, char a3)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   uint32_t *v3;
   int v4;
   int v5;

@@ -225,10 +225,10 @@ public:
 
     uint32_t m_fields04[5]; // +0x04..+0x17
 
-    static int VerifyConnection(int a1, int *a2);
+    static int VerifyConnection(const void *a1, int *a2);
     static void Close(chatv2::Connectivity::SimpleSocket::Self *self);
     static chatv2::Connectivity::SimpleSocket::Self * Construct(chatv2::Connectivity::SimpleSocket::Self *self, boost::asio::io_service *a2);
-    static int AsyncConnect(int a1, int a2, int a3);
+    static int AsyncConnect(int a1, const void *a2, int a3);
     static void Destroy(chatv2::Connectivity::SimpleSocket::Self *self);
     static void Destroy_ea127e1d0(chatv2::Connectivity::SimpleSocket::Self *self);
     static int (*AsyncWrite( int a1, int *a2, unsigned int *a3))(unsigned int *, unsigned int *, int);
@@ -252,9 +252,9 @@ public:
     uint8_t m_body04[0x9c]; // +0x04..+0x9f
 
     static int Close(chatv2::Connectivity::SSLSocket::Self *self);
-    static int VerifyCertificate(int a1, int a2, uint32_t *a3);
+    static int VerifyCertificate(const void *a1, int a2, uint32_t *a3);
     static int Construct(uint32_t *a1, int a2, int a3);
-    static int AsyncConnect(int a1, int a2, uint32_t *a3);
+    static int AsyncConnect(const void *a1, const void *a2, uint32_t *a3);
     static int VerifyConnection(int a1, uint32_t *a2);
     static void AsyncReadUntil(int a1, int a2, int a3, const boost::function<void (boost::system::error_code::Self const&, unsigned int)> *a4);
     static void AsyncWrite(int a1, int *a2, boost::function<void (boost::system::error_code::Self const&, unsigned int)> *a3);

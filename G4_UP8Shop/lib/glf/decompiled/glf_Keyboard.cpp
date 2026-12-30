@@ -46,8 +46,9 @@ void g4r_cb3cb0(void);
 // Function: glf::Keyboard::PreSendEvent  (binary VA: 0xcb3690)
 // Original: glf::Keyboard::PreSendEvent
 // ----------------------------------------------------------------------------
-int glf::Keyboard::PreSendEvent(glf::InputDevice::Self *a1, int a2)
+int glf::Keyboard::PreSendEvent(glf::InputDevice::Self *a1, void *a2_raw)
 {
+  uint8_t *a2 = static_cast<uint8_t *>(a2_raw);
   char IsDown; // di
   int v3;
   int v4;

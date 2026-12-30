@@ -3301,8 +3301,9 @@ int sub_C15940(int a1)
 // Function: sub_C15D00  (binary VA: 0xc15d00)
 // Original: sub_C15D00
 // ----------------------------------------------------------------------------
-uint32_t * sub_C15D00(int a1)
+uint32_t * sub_C15D00(void *a1_raw)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int *v1;
   int *v2;
   uint32_t *v3;
@@ -3446,7 +3447,7 @@ int sub_C15EA0(int a1, uint32_t **a2)
   {
     if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
     {
-      sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
+      sub_5BEF40(&unk_20D4D80);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
       __cxa_atexit((void (*)(void *))sub_5BEE10, &unk_20D4D80, &unk_20D1280);
     }
@@ -3612,7 +3613,7 @@ int sub_C16450(uint32_t *a1)
 
   if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
   {
-    sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
+    sub_5B3AF0(&dword_20D4A60);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
     __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
   }
@@ -3675,8 +3676,9 @@ int sub_C165A0(int *a1)
 // Function: sub_C166A0  (binary VA: 0xc166a0)
 // Original: sub_C166A0
 // ----------------------------------------------------------------------------
-int sub_C166A0(int a1)
+int sub_C166A0(void *a1_raw)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   unsigned int v1;
   int *v2;
   int v3;
@@ -3765,7 +3767,7 @@ int sub_C16830(int a1)
   {
     if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
     {
-      sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
+      sub_5B3AF0(&dword_20D4A60);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
       __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
     }
@@ -4229,7 +4231,7 @@ int sub_C170B0(int a1)
   {
     if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
     {
-      sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
+      sub_5BEF40(&unk_20D4D80);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
       __cxa_atexit((void (*)(void *))sub_5BEE10, &unk_20D4D80, &unk_20D1280);
     }
@@ -4793,7 +4795,7 @@ int sub_C17D80(uint32_t *a1)
     G4_VCALL<void>(a1, 44);
   if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
   {
-    sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
+    sub_5B3AF0(&dword_20D4A60);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
     __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
   }
@@ -4804,7 +4806,7 @@ int sub_C17D80(uint32_t *a1)
   {
     if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
     {
-      sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
+      sub_5B3AF0(&dword_20D4A60);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
       __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
     }
@@ -5236,7 +5238,7 @@ int sub_C19100(int a1, uint32_t **a2)
   {
     if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
     {
-      sub_5BEF40((int)(uintptr_t)(&unk_20D4D80));
+      sub_5BEF40(&unk_20D4D80);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
       __cxa_atexit((void (*)(void *))sub_5BEE10, &unk_20D4D80, &unk_20D1280);
     }
@@ -5374,7 +5376,7 @@ void sub_C1AB20(uint32_t *a1, char a2)
   a1[44] &= 0xFFFFFFFC;
   if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
   {
-    sub_5B3AF0((int)(uintptr_t)(&dword_20D4A60));
+    sub_5B3AF0(&dword_20D4A60);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
     __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
   }
@@ -5383,9 +5385,9 @@ void sub_C1AB20(uint32_t *a1, char a2)
     v6 = (int *)(&dword_20D4A60);
   G4_VCALL<void>(v6, 8, a1);
   if ( a2 != 0 )
-    sub_5B4460((int)(uintptr_t)(v6), (int)(uintptr_t)(a1), 1);
+    sub_5B4460((int)(uintptr_t)(v6), a1, 1);
   else
-    sub_5B4460((int)(uintptr_t)(v6), (int)(uintptr_t)(a1), 3);
+    sub_5B4460((int)(uintptr_t)(v6), a1, 3);
   sub_C1A860((int)(uintptr_t)(a1));
 }
 
@@ -5498,7 +5500,7 @@ LABEL_8:
           v16[0] = (int)(uintptr_t)(v15);
           if ( v4 )
           {
-            g4_std::vector_Gangstar_Handleable_a745f6::M_insert_aux((int)(uintptr_t)(a2 + 4), v3, v16);
+            g4_std::vector_Gangstar_Handleable_a745f6::M_insert_aux(a2 + 4, v3, v16);
             v6 = (uint32_t *)v15[0];
           }
           else
@@ -5535,7 +5537,7 @@ LABEL_8:
             v12 = *((char **)v10 + 2);
             if ( v12 == *((char **)v10 + 3) )
             {
-              g4_std::vector_Gangstar_Handleable_a745f6::M_insert_aux((int)(uintptr_t)(v10 + 4), v12, v16);
+              g4_std::vector_Gangstar_Handleable_a745f6::M_insert_aux(v10 + 4, v12, v16);
             }
             else
             {
@@ -5929,7 +5931,7 @@ int sub_C1BBF0(int a1)
     sub_5B4460(*(uint32_t *)(a1 + 64), a1, 0);
     if ( byte_20D2D50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
     {
-      sub_7D7730((int)(uintptr_t)(&unk_20D2D60));
+      sub_7D7730(&unk_20D2D60);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
       __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
     }

@@ -100,7 +100,7 @@ BanManager::~BanManager()
 {
     g4_std::string::Destroy(&m_banMessage);
     g4_std::Rb_tree_BanManager_BanType_pair_0e0e8e::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_banStates)), // G4_PTR32
+        &m_banStates,
         m_banStates.m_parent);
 }
 
@@ -166,10 +166,10 @@ TimeBasedManager::TimeBasedManager()
 TimeBasedManager::~TimeBasedManager()
 {
     g4_std::Rb_tree_int_pair_int_const_TimeB_9ad689::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_events)), // G4_PTR32
+        &m_events,
         m_events.m_parent);
     g4_std::Rb_tree_ITimeBasedEventListener_4be3a2::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_listeners)), // G4_PTR32
+        &m_listeners,
         m_listeners.m_parent);
 }
 
@@ -217,16 +217,16 @@ DataManager::DataManager()
 DataManager::~DataManager()
 {
     g4_std::Rb_tree_string_pair_string_const_cb7c22::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_map50)), // G4_PTR32
+        &m_map50,
         m_map50.m_parent);
     g4_std::Rb_tree_string_pair_string_const_ddb099::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_map38)), // G4_PTR32
+        &m_map38,
         m_map38.m_parent);
     g4_std::Rb_tree_string_pair_string_const_5429c4::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_map20)), // G4_PTR32
+        &m_map20,
         m_map20.m_parent);
     g4_std::Rb_tree_string_pair_string_const_fa826b::M_erase(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&m_map08)), // G4_PTR32
+        &m_map08,
         m_map08.m_parent);
 }
 

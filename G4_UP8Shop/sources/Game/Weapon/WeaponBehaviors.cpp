@@ -78,7 +78,7 @@ WeaponShootBehaviorDefault::~WeaponShootBehaviorDefault()
 
 int32_t WeaponShootBehaviorDefault::vslot2_init(uint8_t flag)
 {
-    return sub_61F770(static_cast<int>(reinterpret_cast<uintptr_t>(this)), flag); // G4_PTR32
+    return sub_61F770(this, flag);
 }
 
 uint32_t *WeaponShootBehaviorDefault::vslot3_fire()
