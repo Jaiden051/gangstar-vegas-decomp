@@ -8654,22 +8654,14 @@ int sub_AAD3B0()
 int sub_AAD570(int a1, int a2)
 {
   int v2;
-  typedef uint16_t _g4_t_v4[3];
-  typedef char *_g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef uint8_t _g4_t_v7[96];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (14u + sizeof(_g4_t_v4)) > _g4_s0 ? (14u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v5)) > _g4_s1 ? (20u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v6)) > _g4_s2 ? (24u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v7)) > _g4_s3 ? (28u + sizeof(_g4_t_v7)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 14u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 20u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 24u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
+  union {
+    alignas(16) uint8_t _g4_raw[20];
+    struct { uint8_t _p[14]; uint16_t _m[3]; } _s0;
+  } _g4_u0;
+  uint16_t (&v4)[3] = _g4_u0._s0._m;
+  char *v5;
+  alignas(8) int v6;
+  alignas(4) uint8_t v7[96];
 
   sub_6E55D0(v7);
   v2 = a2 + 1;

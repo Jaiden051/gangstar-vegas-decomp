@@ -856,16 +856,8 @@ int glf::EventManager::RegisterFixedEventType(glf::EventManager::Self *self, int
 {
   const char *v4;
   int v5;
-  typedef int _g4_t_v7;
-  typedef char _g4_t_v8[268];
-  enum : size_t {
-    _g4_s0 = 368u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v8)) > _g4_s1 ? (16u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
+  int v7;
+  alignas(16) char v8[268];
 
   v4 = a4;
   glf::SpinLock::Lock((glf::EventManager::Self *)((char *)self + 104));
