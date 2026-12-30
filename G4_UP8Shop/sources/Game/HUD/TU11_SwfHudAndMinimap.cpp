@@ -321,18 +321,19 @@ int sub_7F3C40(int a1)
 // Function: sub_7F3D40  (binary VA: 0x7f3d40)
 // Original: sub_7F3D40
 // ----------------------------------------------------------------------------
-int sub_7F3D40(int a1, int a2)
+int sub_7F3D50(const void *a1, unsigned int a2);
+int sub_7F3D40(const void *a1, int a2)
 {
-  return sub_7F3D50(a1 - 4, a2);
+  return sub_7F3D50(static_cast<const uint8_t *>(a1) - 4, static_cast<unsigned int>(a2));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_7F3D50  (binary VA: 0x7f3d50)
 // Original: sub_7F3D50
 // ----------------------------------------------------------------------------
-int sub_7F3D50(int a1, unsigned int a2)
+int sub_7F3D50(const void *a1, unsigned int a2)
 {
-  return reinterpret_cast<const HudScreen *>(static_cast<uintptr_t>(a1))->HudScreen::isUsed(static_cast<int>(a2)) ? 1 : 0; // G4_PTR32
+  return static_cast<const HudScreen *>(a1)->HudScreen::isUsed(static_cast<int>(a2)) ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -3397,11 +3398,11 @@ gameswf::Self * sub_7FA710(int a1, int a2, int a3)
 // Function: sub_7FA7B0  (binary VA: 0x7fa7b0)
 // Original: sub_7FA7B0
 // ----------------------------------------------------------------------------
-gameswf::Self * sub_7FA7B0(int a1, int a2, int a3)
+gameswf::Self * sub_7FA7B0(void *a1, int a2, int a3)
 {
   (void)a2;
   (void)a3;
-  reinterpret_cast<ParachuteButton *>(static_cast<uintptr_t>(a1))->ParachuteButton::update(0); // G4_PTR32
+  static_cast<ParachuteButton *>(a1)->ParachuteButton::update(0);
   return nullptr;
 }
 
@@ -4554,10 +4555,9 @@ int sub_7FD990(int *a1)
 // Function: sub_7FDA10  (binary VA: 0x7fda10)
 // Original: sub_7FDA10
 // ----------------------------------------------------------------------------
-int sub_7FDA10(int a1, int a2, char *a3)
+int sub_7FDA10(void *a1, void *a2, char *a3)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) Lock(
-      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)), a3); // G4_PTR32
+  new (a1) Lock(static_cast<GraphicHUD *>(a2), a3);
   return 0;
 }
 
@@ -4641,9 +4641,9 @@ int sub_7FE100(void *a1, int a2, int a3)
 // Function: sub_7FE1A0  (binary VA: 0x7fe1a0)
 // Original: sub_7FE1A0
 // ----------------------------------------------------------------------------
-int sub_7FE1A0(int a1)
+int sub_7FE1A0(const void *a1)
 {
-  return reinterpret_cast<const Lock *>(static_cast<uintptr_t>(a1))->GetMode(); // G4_PTR32
+  return static_cast<const Lock *>(a1)->GetMode();
 }
 
 // ----------------------------------------------------------------------------
@@ -5142,21 +5142,21 @@ int sub_7FFA00(int a1)
 // Symbol:    sub_7FFA70
 // Demangled: sub_7FFA70
 // ============================================================================
-int (**sub_7FFA70(uint32_t *a1, int a2, char *a3))(int)
+int (**sub_7FFA70(uint32_t *a1, void *a2, char *a3))(int)
 {
-  new (a1) Radio(reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)), a3); // G4_PTR32
+  new (a1) Radio(static_cast<GraphicHUD *>(a2), a3);
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205AD74));
 }
 // ----------------------------------------------------------------------------
 // Function: sub_7FFAE0  (binary VA: 0x7ffae0)
 // Original: sub_7FFAE0
 // ----------------------------------------------------------------------------
-unsigned int sub_7FFAE0(int a1, int a2, char *a3, int a4)
+unsigned int sub_7FFAE0(void *a1, void *a2, char *a3, void *a4)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) HudScreen(
-      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+  new (a1) HudScreen(
+      static_cast<GraphicHUD *>(a2),
       a3,
-      reinterpret_cast<HudElement *>(static_cast<uintptr_t>(a4))); // G4_PTR32
+      static_cast<HudElement *>(a4));
   return 0u;
 }
 
@@ -5559,9 +5559,9 @@ int sub_800BE0(uint32_t *a1, int a2, int a3)
 // Function: sub_800CB0  (binary VA: 0x800cb0)
 // Original: sub_800CB0
 // ----------------------------------------------------------------------------
-int sub_800CB0(int a1, float a2)
+void *sub_800CB0(void *a1, float a2)
 {
-  reinterpret_cast<SlideControl *>(static_cast<uintptr_t>(a1))->SlideControl::SetSlidePosition(a2); // G4_PTR32
+  static_cast<SlideControl *>(a1)->SlideControl::SetSlidePosition(a2);
   return a1;
 }
 
@@ -5569,10 +5569,10 @@ int sub_800CB0(int a1, float a2)
 // Function: sub_800D50  (binary VA: 0x800d50)
 // Original: sub_800D50
 // ----------------------------------------------------------------------------
-long double sub_800D50(int a1)
+long double sub_800D50(const void *a1)
 {
   return static_cast<long double>(
-      reinterpret_cast<const SlideControl *>(static_cast<uintptr_t>(a1))->SlideControl::GetSlidePosition()); // G4_PTR32
+      static_cast<const SlideControl *>(a1)->SlideControl::GetSlidePosition());
 }
 
 
@@ -5594,10 +5594,10 @@ int (**sub_800D60(uint32_t *a1, void *a2, char *a3))(int)
 // Symbol:    sub_800DC0
 // Demangled: sub_800DC0
 // ============================================================================
-int (**sub_800DC0(uint32_t *a1, int a2, char *a3, char a4, char a5, uint8_t a6))(int)
+int (**sub_800DC0(uint32_t *a1, void *a2, char *a3, char a4, char a5, uint8_t a6))(int)
 {
   new (a1) SniperHUD(
-      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)), a3, a4 != 0, a5 != 0, a6 != 0); // G4_PTR32
+      static_cast<GraphicHUD *>(a2), a3, a4 != 0, a5 != 0, a6 != 0);
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205AF74));
 }
 
@@ -5607,9 +5607,9 @@ int (**sub_800DC0(uint32_t *a1, int a2, char *a3, char a4, char a5, uint8_t a6))
 // Symbol:    sub_800E30
 // Demangled: sub_800E30
 // ============================================================================
-int (**sub_800E30(uint32_t *a1, int a2, char *a3))(int)
+int (**sub_800E30(uint32_t *a1, void *a2, char *a3))(int)
 {
-  new (a1) SniperZoom(reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)), a3); // G4_PTR32
+  new (a1) SniperZoom(static_cast<GraphicHUD *>(a2), a3);
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205AFF4));
 }
 
@@ -5619,10 +5619,10 @@ int (**sub_800E30(uint32_t *a1, int a2, char *a3))(int)
 // Symbol:    sub_800E90
 // Demangled: sub_800E90
 // ============================================================================
-int (**sub_800E90(int a1, int a2, char *a3))(int)
+int (**sub_800E90(void *a1, void *a2, char *a3))(int)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) SniperCrosshair(
-      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)), a3); // G4_PTR32
+  new (a1) SniperCrosshair(
+      static_cast<GraphicHUD *>(a2), a3);
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205B074));
 }
 // ----------------------------------------------------------------------------
@@ -5768,9 +5768,9 @@ int sub_8014A0(uint32_t *a1, int a2, char *a3, int a4, char a5, uint8_t a6)
 // Function: sub_801520  (binary VA: 0x801520)
 // Original: sub_801520
 // ----------------------------------------------------------------------------
-int sub_801520(uint32_t *a1, int a2, char *a3)
+int sub_801520(uint32_t *a1, void *a2, char *a3)
 {
-  new (a1) WantedMeter(reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)), a3); // G4_PTR32
+  new (a1) WantedMeter(static_cast<GraphicHUD *>(a2), a3);
   return dword_20D94A0;
 }
 
@@ -5792,10 +5792,10 @@ int sub_8015A0(int a1, uint8_t a2)
 // Function: sub_801620  (binary VA: 0x801620)
 // Original: sub_801620
 // ----------------------------------------------------------------------------
-int sub_801620(int a1, int a2, char *a3)
+int sub_801620(void *a1, void *a2, char *a3)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) WeaponSelector(
-      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)), a3); // G4_PTR32
+  new (a1) WeaponSelector(
+      static_cast<GraphicHUD *>(a2), a3);
   return 0;
 }
 
@@ -5834,9 +5834,9 @@ gameswf::Self * sub_8017D0(int *a1)
 // Function: sub_801830  (binary VA: 0x801830)
 // Original: sub_801830
 // ----------------------------------------------------------------------------
-void sub_801830(int a1, char *a2, int a3)
+void sub_801830(void *a1, char *a2, int a3)
 {
-  reinterpret_cast<WeaponSelector *>(static_cast<uintptr_t>(a1))->WeaponSelector::OpenMenu(a2, a3); // G4_PTR32
+  static_cast<WeaponSelector *>(a1)->WeaponSelector::OpenMenu(a2, a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -11115,9 +11115,9 @@ int (**sub_80D970(uint32_t *a1))(int)
 // Symbol:    sub_80D9A0
 // Demangled: sub_80D9A0
 // ============================================================================
-int (**sub_80D9A0(int a1))(int)
+int (**sub_80D9A0(void *a1))(int)
 {
-  reinterpret_cast<HudScreen *>(static_cast<uintptr_t>(a1))->HudScreen::~HudScreen(); // G4_PTR32
+  static_cast<HudScreen *>(a1)->HudScreen::~HudScreen();
   return nullptr;
 }
 // ----------------------------------------------------------------------------

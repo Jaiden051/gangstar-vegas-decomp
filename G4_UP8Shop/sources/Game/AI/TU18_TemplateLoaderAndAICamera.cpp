@@ -19804,7 +19804,7 @@ int * sub_A39A20(int *a1)
 // Function: sub_A39BF0  (binary VA: 0xa39bf0)
 // Original: sub_A39BF0
 // ----------------------------------------------------------------------------
-int sub_A39BF0(void *a1_ptr)
+void *sub_A39BF0(void *a1_ptr)
 {
   int a1 = (int)(uintptr_t)a1_ptr;
   void *v1;
@@ -19872,7 +19872,7 @@ int sub_A39BF0(void *a1_ptr)
     v6 = &unk_20D4D20;
   v11 = sub_8185D0((int)(uintptr_t)(v6), a1);
   *(uint32_t *)(a1 + 80) = (int)((float)(v11 * v14) + 0.5);
-  return a1 + 56;
+  return static_cast<uint8_t *>(a1_ptr) + 56;
 }
 
 // ----------------------------------------------------------------------------

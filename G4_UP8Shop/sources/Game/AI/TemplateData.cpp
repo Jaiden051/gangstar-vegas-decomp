@@ -89,7 +89,7 @@ void TemplateData::SetTypeFlag(uint32_t typeFlagLo, uint32_t typeFlagHi)
 
 VehicleStats *TemplateData::GetVehicleStats()
 {
-    return reinterpret_cast<VehicleStats *>(static_cast<uintptr_t>(sub_A39BF0(this))); // G4_PTR32
+    return static_cast<VehicleStats *>(sub_A39BF0(this));
 }
 
 MeleeStats *TemplateData::GetMeleeStats()

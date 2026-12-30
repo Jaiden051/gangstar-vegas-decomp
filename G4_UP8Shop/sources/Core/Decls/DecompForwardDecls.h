@@ -11912,7 +11912,7 @@ int sub_A39530(int a1, int a2);
 int sub_A39730(int a1, int64_t *a2, int64_t *a3);
 void sub_A399B0(uint32_t *a1);
 int * sub_A39A20(int *a1);
-int sub_A39BF0(void *a1);
+void *sub_A39BF0(void *a1);
 uint32_t * sub_A39E90(uint32_t *a1);
 int sub_A3A150(uint32_t *a1, int *a2, char a3, float *a4);
 void sub_A3A390(void **a1);
@@ -13101,7 +13101,7 @@ long double sub_96D740(int a1);
 uint32_t * sub_96D790(uint32_t *a1, const void *a2);
 int sub_96D860(uint32_t *a1);
 uint32_t * sub_96D9B0(uint32_t *a1, float *a2);
-int sub_96DB20(uint32_t *a1);
+void *sub_96DB20(uint32_t *a1);
 int sub_96DBB0(uint32_t *a1);
 __m128i * sub_96DC60(__m128i *a1);
 int sub_96DC70(int a1);
@@ -14270,7 +14270,7 @@ long double sub_8E0EA0(const void *a1, float *a2);
 int sub_8E1120(int a1);
 void sub_8E1130(uint32_t *a1);
 bool sub_8E11D0(const void *a1);
-int sub_8E1350(const void *a1);
+void *sub_8E1350(const void *a1);
 uint32_t * sub_8E1420(uint32_t *result, uint32_t *a2);
 char * sub_8E1440(char *result, int a2, unsigned int a3);
 uint32_t * sub_8E1720(uint32_t *result);
@@ -14949,9 +14949,9 @@ long double sub_95EA20(int a1);
 int sub_95EA30(int a1);
 int sub_95EA40(const void *a1);
 int sub_95EA50(const void *a1, int a2);
-int sub_95EA70(const void *a1);
+void *sub_95EA70(const void *a1);
 char * sub_95EA80(const void *a1);
-int sub_95EAA0(void *a1);
+void *sub_95EAA0(void *a1);
 bool sub_95EAC0(const void *a1);
 long double sub_95EAE0();
 int sub_95EAF0();
@@ -14959,7 +14959,7 @@ void nullsub_358();
 void nullsub_359();
 void nullsub_360();
 void nullsub_361();
-int sub_95EB40(const void *a1);
+void *sub_95EB40(const void *a1);
 void nullsub_362();
 void nullsub_363();
 void nullsub_364();
@@ -15049,7 +15049,7 @@ void sub_95F3B0(uint32_t *a1);
 void sub_95F3E0(uint8_t *a1);
 int sub_95F4A0(int a1, int a2);
 int sub_95F500(int a1);
-int sub_95F540(const void *a1);
+void *sub_95F540(const void *a1);
 int sub_95F580(int a1);
 void sub_95F670(uint8_t *a1);
 int sub_95F6D0(const void *a1);
@@ -17100,8 +17100,8 @@ int sub_7F3B50(int a1, char a2);
 int sub_7F3B70(void *a1);
 int sub_7F3BF0(void *a1);
 int sub_7F3C40(int a1);
-int sub_7F3D40(int a1, int a2);
-int sub_7F3D50(int a1, unsigned int a2);
+int sub_7F3D40(const void *a1, int a2);
+int sub_7F3D50(const void *a1, unsigned int a2);
 int sub_7F3D70(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12);
 uint32_t * sub_7F3E70(uint32_t *a1);
 int sub_7F3EA0(void *a1, int a2);
@@ -17231,7 +17231,7 @@ int sub_7FD7F0(int a1);
 void sub_7FD8E0();
 void nullsub_271();
 int sub_7FD990(int *a1);
-int sub_7FDA10(int a1, int a2, char *a3);
+int sub_7FDA10(void *a1, void *a2, char *a3);
 void sub_7FDAD0(int a1, int a2, int a3);
 uint8_t * sub_7FDD30(uint32_t *a1);
 int sub_7FDF00(void *a1, char a2);
@@ -17239,7 +17239,7 @@ const void *sub_7FDFC0(void *a1, int a2);
 int sub_7FE060(void *a1, int a2);
 int sub_7FE0B0(void *a1, int a2);
 int sub_7FE100(void *a1, int a2, int a3);
-int sub_7FE1A0(int a1);
+int sub_7FE1A0(const void *a1);
 int sub_7FE1B0(int a1, int16_t *a2);
 int sub_7FE690(int a1);
 int sub_7FE750(int a1, uint8_t *a2);
@@ -17253,7 +17253,7 @@ char sub_7FF790(uint32_t *a1, char a2);
 int sub_7FF7E0(int a1, char a2);
 int sub_7FF990(void *a1, int a2);
 int sub_7FFA00(int a1);
-unsigned int sub_7FFAE0(int a1, int a2, char *a3, int a4);
+unsigned int sub_7FFAE0(void *a1, void *a2, char *a3, void *a4);
 bool sub_7FFD10(uint32_t *a1, int a2, int a3);
 uint8_t * sub_7FFE70(uint32_t *a1);
 bool sub_7FFF10(int a1, int a2, uint32_t *a3);
@@ -17266,18 +17266,18 @@ void sub_800830();
 void sub_800840(uint32_t *a1);
 int sub_800AD0(int a1, int a2, char *a3, int a4);
 int sub_800BE0(uint32_t *a1, int a2, int a3);
-int sub_800CB0(int a1, float a2);
-long double sub_800D50(int a1);
+void *sub_800CB0(void *a1, float a2);
+long double sub_800D50(const void *a1);
 int sub_800F00(uint32_t *a1, int a2, char *a3, int a4);
 int sub_801020(int a1, float *a2, float a3, bool a4);
 int sub_801230(int a1, uint32_t *a2);
 int sub_801330(uint32_t *a1, int a2, char *a3, int a4, char a5);
 int sub_8014A0(uint32_t *a1, int a2, char *a3, int a4, char a5, uint8_t a6);
-int sub_801520(uint32_t *a1, int a2, char *a3);
+int sub_801520(uint32_t *a1, void *a2, char *a3);
 int sub_8015A0(int a1, uint8_t a2);
-int sub_801620(int a1, int a2, char *a3);
+int sub_801620(void *a1, void *a2, char *a3);
 int sub_8016C0(int a1, int a2);
-void sub_801830(int a1, char *a2, int a3);
+void sub_801830(void *a1, char *a2, int a3);
 void sub_801A50(int a1);
 uint32_t * sub_801BA0(uint32_t *a1, int a2);
 int sub_801C00(int a1);
@@ -18287,7 +18287,7 @@ int sub_6DCED0(const void *a1, const void *a2, const void *a3, float *a4);
 void *sub_6DD3A0(void *a1, uint32_t *a2, unsigned int *a3);
 void sub_6DD4F0(const void *a1, const void *a2, const void *a3, float *a4);
 long double sub_6DDC80(const void *a1);
-int sub_6DDDF0(const void *a1, int a2);
+void *sub_6DDDF0(const void *a1, int a2);
 uint16_t * sub_6DDF30(int a1, float *a2, int *a3);
 int sub_6DE2B0(uint32_t *a1, int a2);
 int sub_6DE720(float *a1, char *a2, int a3);
@@ -40256,8 +40256,8 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, i
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_6EEA50(A1 a1) { return ::sub_6EEA50(g4_arg_cast<int>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline void sub_717770(A1 a1) { ::sub_717770(g4_arg_cast<uint32_t *>(a1)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline void * sub_7E2430(A1 a1, A2 a2) { return ::sub_7E2430(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2)); }
-template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, float>::value)), int>::type = 0> inline int sub_800CB0(A1 a1, A2 a2) { return ::sub_800CB0(g4_arg_cast<int>(a1), g4_arg_cast<float>(a2)); }
-template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline long double sub_800D50(A1 a1) { return ::sub_800D50(g4_arg_cast<int>(a1)); }
+template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, void *>::value && g4_can_pass<A2, float>::value)), int>::type = 0> inline void *sub_800CB0(A1 a1, A2 a2) { return ::sub_800CB0(g4_arg_cast<void *>(a1), g4_arg_cast<float>(a2)); }
+template <typename A1, typename std::enable_if<!((g4_can_pass<A1, const void *>::value)), int>::type = 0> inline long double sub_800D50(A1 a1) { return ::sub_800D50(g4_arg_cast<const void *>(a1)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline void sub_84BF80(A1 a1, A2 a2) { ::sub_84BF80(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int *>::value)), int>::type = 0> inline int sub_854940(A1 a1) { return ::sub_854940(g4_arg_cast<int *>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline void sub_8737F0(A1 a1) { ::sub_8737F0(g4_arg_cast<int>(a1)); }
@@ -42970,7 +42970,7 @@ template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::v
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int sub_800F00(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_800F00(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<int>(a4)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, char>::value)), int>::type = 0> inline int sub_801330(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_801330(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<char>(a5)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, char>::value && g4_can_pass<A6, uint8_t>::value)), int>::type = 0> inline int sub_8014A0(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ::sub_8014A0(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<char>(a5), g4_arg_cast<uint8_t>(a6)); }
-template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char *>::value)), int>::type = 0> inline int sub_801520(A1 a1, A2 a2, A3 a3) { return ::sub_801520(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char *>(a3)); }
+template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, void *>::value && g4_can_pass<A3, char *>::value)), int>::type = 0> inline int sub_801520(A1 a1, A2 a2, A3 a3) { return ::sub_801520(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<void *>(a2), g4_arg_cast<char *>(a3)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, const void *>::value && g4_can_pass<A2, const void *>::value && g4_can_pass<A3, uint8_t>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int sub_801C50(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_801C50(g4_arg_cast<const void *>(a1), g4_arg_cast<const void *>(a2), g4_arg_cast<uint8_t>(a3), g4_arg_cast<int>(a4)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int sub_801C90(A1 a1, A2 a2, A3 a3) { return ::sub_801C90(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, const void *>::value && g4_can_pass<A2, const void *>::value && g4_can_pass<A3, uint8_t>::value && g4_can_pass<A4, const void *>::value && g4_can_pass<A5, int>::value)), int>::type = 0> inline int sub_801D10(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_801D10(g4_arg_cast<const void *>(a1), g4_arg_cast<const void *>(a2), g4_arg_cast<uint8_t>(a3), g4_arg_cast<const void *>(a4), g4_arg_cast<int>(a5)); }

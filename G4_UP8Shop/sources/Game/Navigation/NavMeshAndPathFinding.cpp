@@ -121,8 +121,7 @@ int32_t NavMeshPathFindingNode::GetNumNeighbors(bool) const { return m_neighborC
 
 PathFindingNode *NavMeshPathFindingNode::GetNeighbor(int32_t idx, bool) const
 {
-    return reinterpret_cast<PathFindingNode *>(
-        static_cast<uintptr_t>(sub_6DDDF0(this, idx))); // G4_PTR32
+    return static_cast<PathFindingNode *>(sub_6DDDF0(this, idx));
 }
 
 double NavMeshPathFindingNode::GetCostToNeighbor(Character *ch, int32_t idx, int32_t flags)

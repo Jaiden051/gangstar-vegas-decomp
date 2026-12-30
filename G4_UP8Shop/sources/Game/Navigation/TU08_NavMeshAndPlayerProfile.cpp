@@ -5333,7 +5333,7 @@ g4_m128_raw(v4) = *(unsigned int *)(a1 + 56);
 // Function: sub_6DDDF0  (binary VA: 0x6dddf0)
 // Original: sub_6DDDF0
 // ----------------------------------------------------------------------------
-int sub_6DDDF0(const void *a1_raw, int a2)
+void *sub_6DDDF0(const void *a1_raw, int a2)
 {
   const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   uint16_t v2; // si
@@ -5364,7 +5364,7 @@ int sub_6DDDF0(const void *a1_raw, int a2)
   v5 = v3 + 4;
   if ( byte_20D5184 == 0 )
     v4 = (int *)(&dword_20D5180);
-  return *(uint32_t *)(*(uint32_t *)(v4[2 * v5 + 2] + 112) + 20) + (v2 << 6);
+  return reinterpret_cast<uint8_t *>(*reinterpret_cast<uintptr_t *>(*(uint32_t *)(v4[2 * v5 + 2] + 112) + 20)) + (v2 << 6);
 }
 
 // ----------------------------------------------------------------------------

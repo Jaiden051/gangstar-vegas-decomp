@@ -373,15 +373,13 @@ G4Vec3f Character::getLinearVelocity() const
 // [58] Binary VA: 0x95f540
 void *Character::getSkinMesh()
 {
-    return reinterpret_cast<void *>(
-        static_cast<uintptr_t>(sub_95F540(this))); // G4_PTR32
+    return sub_95F540(this);
 }
 
 // [59] Binary VA: 0x95eaa0
 const G4AABBox3Df &Character::getBoundingBox()
 {
-    return *reinterpret_cast<const G4AABBox3Df *>(
-        static_cast<uintptr_t>(sub_95EAA0(this))); // G4_PTR32
+    return *static_cast<const G4AABBox3Df *>(sub_95EAA0(this));
 }
 
 // [62] Binary VA: 0x95ebe0
@@ -571,8 +569,7 @@ bool Character::setWeapon(int32_t weaponSlot)
 // [107] Binary VA: 0x96db20
 void *Character::getWeapon() const
 {
-    return reinterpret_cast<void *>(
-        static_cast<uintptr_t>(sub_96DB20(const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(this))))); // G4_PTR32
+    return sub_96DB20(const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(this)));
 }
 
 // [108] Binary VA: 0x9e7c40 (g4r_9e7c40)
@@ -612,8 +609,7 @@ void Character::setVehicle(Vehicle *veh)
 // [114] Binary VA: 0x95ea70
 Vehicle *Character::getVehicle() const
 {
-    return reinterpret_cast<Vehicle *>(
-        static_cast<uintptr_t>(sub_95EA70(this))); // G4_PTR32
+    return static_cast<Vehicle *>(sub_95EA70(this));
 }
 
 // [115] Binary VA: 0x997260 (g4r_997260), thunk -964 (0x997250)
@@ -788,8 +784,7 @@ void Character::SetParachuteTransparency(bool enable, float a)
 // [140] Binary VA: 0x95eb40
 AIController *Character::getAIController() const
 {
-    return reinterpret_cast<AIController *>(
-        static_cast<uintptr_t>(sub_95EB40(this))); // G4_PTR32
+    return static_cast<AIController *>(sub_95EB40(this));
 }
 
 // [141] Binary VA: 0x96dbb0

@@ -5163,7 +5163,7 @@ void sub_82B830(int a1, int a2, int a3)
 int sub_82B880(int a1)
 {
   if ( *(uint32_t *)(*(uint32_t *)(a1 + 12) + 156) != 0 )
-    return sub_7FE1A0(*(uint32_t *)(*(uint32_t *)(a1 + 12) + 156));
+    return sub_7FE1A0(*(const void **)(*(uint32_t *)(a1 + 12) + 156));
   else
     return -1;
 }

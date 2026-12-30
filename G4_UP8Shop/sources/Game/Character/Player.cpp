@@ -240,8 +240,7 @@ void Player::setVehicle(Vehicle *veh)
 // [114] Binary VA: 0x8e1350
 Vehicle *Player::getVehicle() const
 {
-    return reinterpret_cast<Vehicle *>(
-        static_cast<uintptr_t>(sub_8E1350(this))); // G4_PTR32
+    return static_cast<Vehicle *>(sub_8E1350(this));
 }
 
 // [116] Binary VA: 0x8e77b0

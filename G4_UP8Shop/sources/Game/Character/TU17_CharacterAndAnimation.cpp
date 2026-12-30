@@ -6176,10 +6176,9 @@ LABEL_10:
 // Function: sub_96DB20  (binary VA: 0x96db20)
 // Original: sub_96DB20
 // ----------------------------------------------------------------------------
-int sub_96DB20(uint32_t *a1)
+void *sub_96DB20(uint32_t *a1)
 {
   int v1;
-  int result;
   int v3;
 
   if ( (uint8_t)sub_5EC9B0(a1) != 0
@@ -6192,10 +6191,9 @@ int sub_96DB20(uint32_t *a1)
   {
     v1 = a1[283];
   }
-  result = 0;
   if ( v1 != 0 )
-    return G4_VCALL<int>(v1, 32);
-  return result;
+    return G4_VCALL<void *>(v1, 32);
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------

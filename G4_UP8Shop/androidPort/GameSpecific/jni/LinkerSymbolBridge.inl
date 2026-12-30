@@ -1601,7 +1601,7 @@ __asm__(
   ".globl _Z10sub_7FFA70z\n"
   ".type _Z10sub_7FFA70z, %function\n"
   "_Z10sub_7FFA70z:\n"
-  "  b _Z10sub_7FFA70PjiPc\n"
+  "  b _Z10sub_7FFA70PjPvPc\n"
   ".thumb\n"
 );
 // sub_7FF7F0(...) -> sub_7FF7F0(unsigned int*, int, char*, int)
@@ -1637,7 +1637,7 @@ __asm__(
   ".globl _Z10sub_800E30z\n"
   ".type _Z10sub_800E30z, %function\n"
   "_Z10sub_800E30z:\n"
-  "  b _Z10sub_800E30PjiPc\n"
+  "  b _Z10sub_800E30PjPvPc\n"
   ".thumb\n"
 );
 // sub_800E90(...) -> sub_800E90(int, int, char*)
@@ -1649,7 +1649,7 @@ __asm__(
   ".globl _Z10sub_800E90z\n"
   ".type _Z10sub_800E90z, %function\n"
   "_Z10sub_800E90z:\n"
-  "  b _Z10sub_800E90iiPc\n"
+  "  b _Z10sub_800E90PvS_Pc\n"
   ".thumb\n"
 );
 // sub_800DC0(...) -> sub_800DC0(unsigned int*, int, char*, char, char, unsigned char)
@@ -1661,7 +1661,7 @@ __asm__(
   ".globl _Z10sub_800DC0z\n"
   ".type _Z10sub_800DC0z, %function\n"
   "_Z10sub_800DC0z:\n"
-  "  b _Z10sub_800DC0PjiPccch\n"
+  "  b _Z10sub_800DC0PjPvPccch\n"
   ".thumb\n"
 );
 // sub_801BE0(...) -> sub_801BE0(int)

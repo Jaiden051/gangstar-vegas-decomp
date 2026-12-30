@@ -4465,13 +4465,13 @@ bool sub_8E11D0(const void *a1_ptr)
 // Function: sub_8E1350  (binary VA: 0x8e1350)
 // Original: sub_8E1350
 // ----------------------------------------------------------------------------
-int sub_8E1350(const void *a1_raw)
+void *sub_8E1350(const void *a1_raw)
 {
   const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   int *v2;
 
   if ( (uint8_t)sub_62F450(0) != 0 || *(uint8_t *)(a1 + 5008) != 0 )
-    return *(uint32_t *)(a1 + 1840);
+    return *reinterpret_cast<void *const *>(a1 + 1840);
   if ( byte_20D5220 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
   {
     sub_976230(&dword_20D5240);
@@ -4482,9 +4482,9 @@ int sub_8E1350(const void *a1_raw)
   if ( byte_20D5248 == 0 )
     v2 = (int *)(&dword_20D5240);
   if ( (uint8_t)sub_9767D0(v2) != 0 )
-    return *(uint32_t *)(a1 + 1840);
+    return *reinterpret_cast<void *const *>(a1 + 1840);
   else
-    return 0;
+    return nullptr;
 }
 
 // ----------------------------------------------------------------------------
@@ -46944,10 +46944,10 @@ int sub_95EA50(const void *a1_ptr, int a2)
 // Function: sub_95EA70  (binary VA: 0x95ea70)
 // Original: sub_95EA70
 // ----------------------------------------------------------------------------
-int sub_95EA70(const void *a1_raw)
+void *sub_95EA70(const void *a1_raw)
 {
   const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
-  return *(uint32_t *)(a1 + 1840);
+  return *reinterpret_cast<void *const *>(a1 + 1840);
 }
 
 // ----------------------------------------------------------------------------
@@ -46970,12 +46970,12 @@ char * sub_95EA80(const void *a1_raw)
 // Function: sub_95EAA0  (binary VA: 0x95eaa0)
 // Original: sub_95EAA0
 // ----------------------------------------------------------------------------
-int sub_95EAA0(void *a1)
+void *sub_95EAA0(void *a1)
 {
   int v1;
 
   v1 = G4_VCALL<int>(a1, 232);
-  return G4_VCALL<int>(v1, 64);
+  return G4_VCALL<void *>(v1, 64);
 }
 
 // ----------------------------------------------------------------------------
@@ -47053,10 +47053,10 @@ void nullsub_361()
 // Function: sub_95EB40  (binary VA: 0x95eb40)
 // Original: sub_95EB40
 // ----------------------------------------------------------------------------
-int sub_95EB40(const void *a1_raw)
+void *sub_95EB40(const void *a1_raw)
 {
   const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
-  return *(uint32_t *)(a1 + 1148);
+  return *reinterpret_cast<void *const *>(a1 + 1148);
 }
 
 // ----------------------------------------------------------------------------
@@ -47944,10 +47944,10 @@ int sub_95F500(int a1)
 // Function: sub_95F540  (binary VA: 0x95f540)
 // Original: sub_95F540
 // ----------------------------------------------------------------------------
-int sub_95F540(const void *a1_ptr)
+void *sub_95F540(const void *a1_ptr)
 {
   int a1 = (int)(uintptr_t)a1_ptr;
-  return (int)(uintptr_t)(sub_988200(a1 + 484));
+  return sub_988200(a1 + 484);
 }
 
 // ----------------------------------------------------------------------------
