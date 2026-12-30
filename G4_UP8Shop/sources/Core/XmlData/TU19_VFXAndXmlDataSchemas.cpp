@@ -25325,8 +25325,9 @@ int sub_ACF370(uint32_t *a1, int a2, int a3, char *s, char *a5, char *a6, char *
 // Function: sub_ACF6E0  (binary VA: 0xacf6e0)
 // Original: sub_ACF6E0
 // ----------------------------------------------------------------------------
-int * sub_ACF6E0(int a1)
+int * sub_ACF6E0(void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v1;
   int *v2;
   uint32_t *v3;
@@ -39339,7 +39340,7 @@ void sub_AFDF70(int a1)
 
   sub_AC71C0(v5, *(uint32_t *)(*(uint32_t *)(a1 + 4) + 60));
   sub_7E5D80(*(uint32_t *)(a1 + 4), (void ***)(a1 + 32));
-  sub_7E9730(*(uint32_t *)(a1 + 4), *(char **)(a1 + 12));
+  sub_7E9730((void *)(uintptr_t)*(uint32_t *)(a1 + 4), *(char **)(a1 + 12));
   sub_7E5D80(*(uint32_t *)(a1 + 4), v5);
   v2 = v5[1];
   v3 = v5[0];

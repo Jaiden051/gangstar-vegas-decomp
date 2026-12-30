@@ -3112,7 +3112,7 @@ extern char g4sym_7e2430[] __asm__("_Z10sub_7E2430Pii");
 extern char g4sym_7e2d40[] __asm__("_Z10sub_7E2D40PiPhiiihPN7gameswf7ASValue4SelfEii");
 extern char g4sym_7e2ee0[] __asm__("_Z10sub_7E2EE0PiPciiicPN7gameswf7ASValue4SelfE");
 extern char g4sym_7e4990[] __asm__("_Z10sub_7E4990i");
-extern char g4sym_7e5d80[] __asm__("_Z10sub_7E5D80iPPPv");
+extern char g4sym_7e5d80[] __asm__("_Z10sub_7E5D80PvPPS_");
 extern char g4sym_7e5ed0[] __asm__("_Z10sub_7E5ED0PPN7gameswf4SelfES1_");
 extern char g4sym_7e63e0[] __asm__("_ZN6g4_std35map_string_glf_debugger_Twea_e967a97opIndexEPjPPKv");
 extern char g4sym_7e6830[] __asm__("_ZN6g4_std20vector_string_86c3078opAssignEPNSt6__ndk16vectorINS1_12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEENS6_IS8_EEEEPKSA_");

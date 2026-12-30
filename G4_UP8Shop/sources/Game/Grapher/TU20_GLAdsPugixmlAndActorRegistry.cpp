@@ -343,8 +343,10 @@ uint32_t * sub_B659D0(uint32_t *a1)
 // Function: sub_B659F0  (binary VA: 0xb659f0)
 // Original: sub_B659F0
 // ----------------------------------------------------------------------------
-int sub_B659F0(int a1, int a2)
+int sub_B659F0(void *a1_ptr, void *a2_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a2 = (int)(uintptr_t)a2_ptr;
   *(uint32_t *)(a1 + 4) = a2;
   return a1;
 }
@@ -353,8 +355,10 @@ int sub_B659F0(int a1, int a2)
 // Function: sub_B65A00  (binary VA: 0xb65a00)
 // Original: sub_B65A00
 // ----------------------------------------------------------------------------
-int sub_B65A00(int a1, int a2)
+int sub_B65A00(void *a1_ptr, void *a2_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a2 = (int)(uintptr_t)a2_ptr;
   *(uint32_t *)(a1 + 8) = a2;
   return a1;
 }
@@ -363,8 +367,10 @@ int sub_B65A00(int a1, int a2)
 // Function: sub_B65A10  (binary VA: 0xb65a10)
 // Original: sub_B65A10
 // ----------------------------------------------------------------------------
-int sub_B65A10(int a1, int a2)
+int sub_B65A10(void *a1_ptr, void *a2_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a2 = (int)(uintptr_t)a2_ptr;
   *(uint32_t *)(a1 + 12) = a2;
   return a1;
 }
@@ -373,8 +379,10 @@ int sub_B65A10(int a1, int a2)
 // Function: sub_B65A20  (binary VA: 0xb65a20)
 // Original: sub_B65A20
 // ----------------------------------------------------------------------------
-int sub_B65A20(int a1, int a2)
+int sub_B65A20(void *a1_ptr, void *a2_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a2 = (int)(uintptr_t)a2_ptr;
   *(uint32_t *)(a1 + 16) = a2;
   return a1;
 }
@@ -383,8 +391,10 @@ int sub_B65A20(int a1, int a2)
 // Function: sub_B65A30  (binary VA: 0xb65a30)
 // Original: sub_B65A30
 // ----------------------------------------------------------------------------
-int sub_B65A30(int a1, int a2)
+int sub_B65A30(void *a1_ptr, void *a2_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a2 = (int)(uintptr_t)a2_ptr;
   *(uint32_t *)(a1 + 20) = a2;
   return a1;
 }
@@ -393,8 +403,10 @@ int sub_B65A30(int a1, int a2)
 // Function: sub_B65A40  (binary VA: 0xb65a40)
 // Original: sub_B65A40
 // ----------------------------------------------------------------------------
-int sub_B65A40(int a1, int a2)
+int sub_B65A40(void *a1_ptr, void *a2_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a2 = (int)(uintptr_t)a2_ptr;
   *(uint32_t *)(a1 + 24) = a2;
   return a1;
 }
@@ -403,8 +415,10 @@ int sub_B65A40(int a1, int a2)
 // Function: sub_B65A50  (binary VA: 0xb65a50)
 // Original: sub_B65A50
 // ----------------------------------------------------------------------------
-int sub_B65A50(int a1, int a2)
+int sub_B65A50(void *a1_ptr, void *a2_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a2 = (int)(uintptr_t)a2_ptr;
   *(uint32_t *)(a1 + 28) = a2;
   return a1;
 }
@@ -413,8 +427,10 @@ int sub_B65A50(int a1, int a2)
 // Function: sub_B65A60  (binary VA: 0xb65a60)
 // Original: sub_B65A60
 // ----------------------------------------------------------------------------
-int sub_B65A60(int a1, int a2)
+int sub_B65A60(void *a1_ptr, void *a2_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a2 = (int)(uintptr_t)a2_ptr;
   *(uint32_t *)(a1 + 32) = a2;
   return a1;
 }
@@ -423,8 +439,10 @@ int sub_B65A60(int a1, int a2)
 // Function: sub_B65A70  (binary VA: 0xb65a70)
 // Original: sub_B65A70
 // ----------------------------------------------------------------------------
-int sub_B65A70(int a1, int a2)
+int sub_B65A70(void *a1_ptr, void *a2_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a2 = (int)(uintptr_t)a2_ptr;
   *(uint32_t *)(a1 + 36) = a2;
   return a1;
 }
@@ -1310,8 +1328,9 @@ void sub_B66A70(uint32_t *a1)
 // Symbol:    sub_B66AB0
 // Demangled: sub_B66AB0
 // ============================================================================
-int (**sub_B66AB0(int a1))(int)
+int (**sub_B66AB0(void *a1_ptr))(int)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   void (***v1)(uint32_t);
 
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206A9C8);
@@ -19896,8 +19915,9 @@ int sub_B86D00(uint32_t *a1)
 // Function: sub_B86DB0  (binary VA: 0xb86db0)
 // Original: sub_B86DB0
 // ----------------------------------------------------------------------------
-uint8_t * sub_B86DB0(int a1, uint32_t *a2, int *a3)
+uint8_t * sub_B86DB0(void *a1_ptr, uint32_t *a2, int *a3)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v3;
   uint32_t *v4;
   uint8_t *result;
@@ -22608,8 +22628,9 @@ void sub_B8EC10(void *a1)
 // Symbol:    sub_B8EC50
 // Demangled: sub_B8EC50
 // ============================================================================
-int (**sub_B8EC50(int a1))(int)
+int (**sub_B8EC50(void *a1_ptr))(int)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   void *v1;
   void *v2;
   int *v3;
@@ -22690,7 +22711,7 @@ int (**sub_B8EC50(int a1))(int)
 // ----------------------------------------------------------------------------
 void sub_B8EE00(void *a1)
 {
-  sub_B8EC50((int)(uintptr_t)(a1));
+  sub_B8EC50(a1);
   opDelete(a1);
 }
 

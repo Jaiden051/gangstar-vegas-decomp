@@ -1624,7 +1624,7 @@ extern char g4sym_7ccaf0[] __asm__("_Z10sub_7CCAF0iPc");
 extern char g4sym_7ccd50[] __asm__("_Z10sub_7CCD50PjS_ii");
 extern char g4sym_7d7730[] __asm__("_Z10sub_7D7730Pv");
 extern char g4sym_7e2d40[] __asm__("_Z10sub_7E2D40PiPhiiihPN7gameswf7ASValue4SelfEii");
-extern char g4sym_7e5d80[] __asm__("_Z10sub_7E5D80iPPPv");
+extern char g4sym_7e5d80[] __asm__("_Z10sub_7E5D80PvPPS_");
 extern char g4sym_7e5ed0[] __asm__("_Z10sub_7E5ED0PPN7gameswf4SelfES1_");
 extern char g4sym_7e6830[] __asm__("_ZN6g4_std20vector_string_86c3078opAssignEPNSt6__ndk16vectorINS1_12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEENS6_IS8_EEEEPKSA_");
 extern char g4sym_7e7eb0[] __asm__("_Z10sub_7E7EB0PPciS_S_S_S_");

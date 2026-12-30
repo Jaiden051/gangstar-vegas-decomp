@@ -29875,8 +29875,9 @@ unsigned int sub_8A2510(int a1, char *src, char a3, char a4)
 // Function: sub_8A35B0  (binary VA: 0x8a2990)
 // Original: sub_8A35B0
 // ----------------------------------------------------------------------------
-char * sub_8A35B0(int a1)
+char * sub_8A35B0(void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v1;
   uint32_t *v2;
   uint32_t *v3;

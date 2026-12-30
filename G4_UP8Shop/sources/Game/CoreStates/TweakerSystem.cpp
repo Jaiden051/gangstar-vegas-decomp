@@ -19,9 +19,6 @@ int32_t *g4r_bbe8c0(uint32_t *g4p_a1);
 
 namespace {
 
-static inline int g4_ptr32(const void *p) {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
 
 static inline char *g4_empty_cow_str() {
     return reinterpret_cast<char *>(&dword_213B814);
@@ -310,10 +307,10 @@ TweakerValue<T>::~TweakerValue() {
     if (m_owner != nullptr) {
         G4VectorRaw savedPath;
         zeroVector(savedPath);
-        sub_7AA4E0(reinterpret_cast<int *>(&savedPath), g4_ptr32(m_owner->m_currentGroup));
-        sub_7E5D80(g4_ptr32(m_owner), reinterpret_cast<void ***>(&m_groupPath));
-        sub_7E9730(g4_ptr32(m_owner), m_name.data);
-        sub_7E5D80(g4_ptr32(m_owner), reinterpret_cast<void ***>(&savedPath));
+        sub_7AA4E0(reinterpret_cast<int *>(&savedPath), m_owner->m_currentGroup);
+        sub_7E5D80(m_owner, reinterpret_cast<void ***>(&m_groupPath));
+        sub_7E9730(m_owner, m_name.data);
+        sub_7E5D80(m_owner, reinterpret_cast<void ***>(&savedPath));
         destroyStringVector(savedPath);
     }
     destroyStringVector(m_groupPath);
@@ -357,10 +354,10 @@ void TweakerValue<T>::Unregister() {
     if (m_owner != nullptr) {
         G4VectorRaw savedPath;
         zeroVector(savedPath);
-        sub_7AA4E0(reinterpret_cast<int *>(&savedPath), g4_ptr32(m_owner->m_currentGroup));
-        sub_7E5D80(g4_ptr32(m_owner), reinterpret_cast<void ***>(&m_groupPath));
-        sub_7E9730(g4_ptr32(m_owner), m_name.data);
-        sub_7E5D80(g4_ptr32(m_owner), reinterpret_cast<void ***>(&savedPath));
+        sub_7AA4E0(reinterpret_cast<int *>(&savedPath), m_owner->m_currentGroup);
+        sub_7E5D80(m_owner, reinterpret_cast<void ***>(&m_groupPath));
+        sub_7E9730(m_owner, m_name.data);
+        sub_7E5D80(m_owner, reinterpret_cast<void ***>(&savedPath));
         destroyStringVector(savedPath);
     }
 }
@@ -372,13 +369,13 @@ void TweakerValue<T>::SetDescription(const char *desc, bool flag) {
     }
     G4VectorRaw savedPath;
     zeroVector(savedPath);
-    sub_7AA4E0(reinterpret_cast<int *>(&savedPath), g4_ptr32(m_owner->m_currentGroup));
-    sub_7E5D80(g4_ptr32(m_owner), reinterpret_cast<void ***>(&m_groupPath));
+    sub_7AA4E0(reinterpret_cast<int *>(&savedPath), m_owner->m_currentGroup);
+    sub_7E5D80(m_owner, reinterpret_cast<void ***>(&m_groupPath));
     G4CowStringSlot keyStr;
     keyStr.data = g4_empty_cow_str();
     g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&keyStr), m_name.data);
     uint32_t foundNode = 0;
-    int curGroup = g4_ptr32(m_owner->m_currentGroup);
+    int curGroup = static_cast<int>(reinterpret_cast<uintptr_t>(m_owner->m_currentGroup));
     sub_77F6F0(&foundNode, curGroup + 4, reinterpret_cast<void **>(&keyStr));
     g4_std::string::Destroy(&keyStr);
     if (foundNode != static_cast<uint32_t>(curGroup + 8)) {
@@ -387,7 +384,7 @@ void TweakerValue<T>::SetDescription(const char *desc, bool flag) {
     if (flag) {
         glf::debugger::Tweakable::SendValues(reinterpret_cast<glf::debugger::Tweakable::Self *>(m_owner));
     }
-    sub_7E5D80(g4_ptr32(m_owner), reinterpret_cast<void ***>(&savedPath));
+    sub_7E5D80(m_owner, reinterpret_cast<void ***>(&savedPath));
     destroyStringVector(savedPath);
 }
 
@@ -549,7 +546,7 @@ CCustomSceneManagerTweaker::~CCustomSceneManagerTweaker() {
 }
 
 void CCustomSceneManagerTweaker::Refresh() {
-    sub_8A35B0(g4_ptr32(this));
+    sub_8A35B0(this);
 }
 
 void CCustomSceneManagerTweaker::VerifyLayout() {
@@ -585,7 +582,7 @@ MissionTweakers::~MissionTweakers() {
 }
 
 void MissionTweakers::Refresh() {
-    sub_ACF6E0(g4_ptr32(this));
+    sub_ACF6E0(this);
 }
 
 void MissionTweakers::VerifyLayout() {

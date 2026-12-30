@@ -19,15 +19,12 @@ uint8_t *g4_sub_1904890(void *node) __asm__("_Z11sub_1904890i");
 
 // Missing from DFD; defined in TU10 / TU11.
 char sub_7C5B50(gameswf::FlashFX::Self *a1, gameswf::ASClass::Self *a2);
-void sub_803520(int a1, gameswf::Self *a2, float a3, char *a4, char *a5);
-void sub_803420(int a1, gameswf::Self *a2, char *a3, char *a4, char *a5);
-int  sub_803200(long double a1, int a2, gameswf::Self *a3, char *a4, char *a5, char a6);
+void sub_803520(void *a1, gameswf::Self *a2, float a3, char *a4, char *a5);
+void sub_803420(void *a1, gameswf::Self *a2, char *a3, char *a4, char *a5);
+int  sub_803200(long double a1, void *a2, gameswf::Self *a3, char *a4, char *a5, char a6);
 
 namespace {
 
-inline int g4_ptr32(const void *p) {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
 
 template <typename T>
 struct TailProbe : T {
@@ -87,7 +84,7 @@ G4GameSwfPtrSret SwfHostInterface::v_getTexture(const void *name, void *ctx) {
 }
 
 intptr_t SwfHostInterface::v_getFile(const void *path, const void *mode) {
-    return static_cast<intptr_t>(sub_7E5C70(g4_ptr32(this),
+    return static_cast<intptr_t>(sub_7E5C70(this,
                                             static_cast<const char *>(path),
                                             static_cast<const char *>(mode)));
 }
@@ -125,11 +122,11 @@ void SwfHud::ReleaseControllerId(int32_t id) {
 }
 
 void SwfHud::SetVisible(const char *name, bool vis, const char *ctx) {
-    sub_803930(g4_ptr32(this), const_cast<char *>(name), vis, const_cast<char *>(ctx));
+    sub_803930(this, const_cast<char *>(name), vis, const_cast<char *>(ctx));
 }
 
 bool SwfHud::IsVisible(const char *name, const char *ctx) {
-    return sub_8038B0(g4_ptr32(this), const_cast<char *>(name), const_cast<char *>(ctx)) != 0;
+    return sub_8038B0(this, const_cast<char *>(name), const_cast<char *>(ctx)) != 0;
 }
 
 void SwfHud::CallMethod(const char *name, const char *method,
@@ -144,49 +141,49 @@ void SwfHud::CallMethod(const char *name, const char *method,
 }
 
 void SwfHud::Execute(const char *name, bool flag, const char *arg, const char *ctx) {
-    sub_803620(g4_ptr32(this), const_cast<char *>(name), static_cast<char>(flag),
+    sub_803620(this, const_cast<char *>(name), static_cast<char>(flag),
                const_cast<char *>(arg), const_cast<char *>(ctx));
 }
 
 void SwfHud::InitElement(const char *name, const char *ctx) {
-    sub_7FC490(g4_ptr32(this), const_cast<char *>(name), const_cast<char *>(ctx));
+    sub_7FC490(this, const_cast<char *>(name), const_cast<char *>(ctx));
 }
 
 void SwfHud::GlobalToLocal(const char *name, int32_t x, int32_t y,
                            int32_t &outX, int32_t &outY, bool flag) {
-    sub_802D90(g4_ptr32(this), const_cast<char *>(name), static_cast<int>(x), static_cast<int>(y),
+    sub_802D90(this, const_cast<char *>(name), static_cast<int>(x), static_cast<int>(y),
                reinterpret_cast<uint32_t *>(&outX), reinterpret_cast<uint32_t *>(&outY),
                static_cast<char>(flag));
 }
 
 void SwfHud::LocalToGlobal(const char *name, int32_t x, int32_t y,
                            int32_t &outX, int32_t &outY, bool flag) {
-    sub_802BD0(g4_ptr32(this), const_cast<char *>(name), static_cast<int>(x), static_cast<int>(y),
+    sub_802BD0(this, const_cast<char *>(name), static_cast<int>(x), static_cast<int>(y),
                reinterpret_cast<uint32_t *>(&outX), reinterpret_cast<uint32_t *>(&outY),
                static_cast<char>(flag));
 }
 
 void SwfHud::SetValue(const char *name, float val, const char *prop, const char *ctx) {
-    sub_803520(g4_ptr32(this), reinterpret_cast<gameswf::Self *>(const_cast<char *>(name)),
+    sub_803520(this, reinterpret_cast<gameswf::Self *>(const_cast<char *>(name)),
                val, const_cast<char *>(prop), const_cast<char *>(ctx));
 }
 
 void SwfHud::SetValue(const char *name, const char *val, const char *prop, const char *ctx) {
-    sub_803420(g4_ptr32(this), reinterpret_cast<gameswf::Self *>(const_cast<char *>(name)),
+    sub_803420(this, reinterpret_cast<gameswf::Self *>(const_cast<char *>(name)),
                const_cast<char *>(val), const_cast<char *>(prop), const_cast<char *>(ctx));
 }
 
 void SwfHud::SetTransparency(const char *name, float alpha, const char *ctx) {
-    sub_8030C0(g4_ptr32(this), const_cast<char *>(name), alpha, const_cast<char *>(ctx));
+    sub_8030C0(this, const_cast<char *>(name), alpha, const_cast<char *>(ctx));
 }
 
 void SwfHud::SetPosition(float x, float y, const char *name, const char *ctx) {
-    sub_802F20(g4_ptr32(this), x, y, const_cast<char *>(name), const_cast<char *>(ctx));
+    sub_802F20(this, x, y, const_cast<char *>(name), const_cast<char *>(ctx));
 }
 
 void SwfHud::RegisterTouchEvent(const char *name, HudElement *elem, const char *ctx) {
     sub_802A30(reinterpret_cast<uint32_t *>(this), const_cast<char *>(name),
-               g4_ptr32(elem), const_cast<char *>(ctx));
+               elem, const_cast<char *>(ctx));
 }
 
 bool SwfHud::SetWorldToScreenPosition(const G4Vec3f &pos, const char *name,
@@ -234,14 +231,14 @@ SwfHud::~SwfHud() {
 int32_t SwfHud::GetValue(const char *name, const char *prop, const char *ctx, bool flag) {
     // TU11:7240 sub_803200 carries a phantom leading `long double` parameter; pass 0.0L explicitly.
     return static_cast<int32_t>(
-        sub_803200(0.0L, g4_ptr32(this),
+        sub_803200(0.0L, this,
                    reinterpret_cast<gameswf::Self *>(const_cast<char *>(name)),
                    const_cast<char *>(prop), const_cast<char *>(ctx),
                    static_cast<char>(flag)));
 }
 
 void SwfHud::GetBound(const char *name, bool flag, G4Rectf &outRect, const char *ctx) {
-    sub_803140(g4_ptr32(this), const_cast<char *>(name), static_cast<char>(flag),
+    sub_803140(this, const_cast<char *>(name), static_cast<char>(flag),
                reinterpret_cast<uint32_t *>(&outRect), const_cast<char *>(ctx));
 }
 

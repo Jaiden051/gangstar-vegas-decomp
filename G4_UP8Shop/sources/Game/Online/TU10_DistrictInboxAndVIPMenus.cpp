@@ -25049,8 +25049,9 @@ int sub_7AA3B0(int a1)
 // Function: sub_7AA4E0  (binary VA: 0x7aa4e0)
 // Original: sub_7AA4E0
 // ----------------------------------------------------------------------------
-int * sub_7AA4E0(int *a1, int a2)
+int * sub_7AA4E0(int *a1, void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int v2;
   int *v3;
   char *v4;
@@ -54541,8 +54542,9 @@ void sub_7E5BE0(glf::Stream::Self *a1)
 // Function: sub_7E5C70  (binary VA: 0x7e5c70)
 // Original: sub_7E5C70
 // ----------------------------------------------------------------------------
-int sub_7E5C70(int a1, const char *a2, const char *a3)
+int sub_7E5C70(void *a1_ptr, const char *a2, const char *a3)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v1;
   int v2;
   volatile int32_t *v3;
@@ -54580,8 +54582,9 @@ int sub_7E5C70(int a1, const char *a2, const char *a3)
 // Function: sub_7E5D80  (binary VA: 0x7e5d80)
 // Original: sub_7E5D80
 // ----------------------------------------------------------------------------
-int sub_7E5D80(int a1, void ***a2)
+int sub_7E5D80(void *a1_ptr, void ***a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   const void **v2;
   const void ***v3;
   const void ***v4;
@@ -57429,8 +57432,9 @@ int sub_7E9150(void *a1_ptr)
 // Function: sub_7E9730  (binary VA: 0x7e9730)
 // Original: sub_7E9730
 // ----------------------------------------------------------------------------
-int sub_7E9730(int a1, char *a2)
+int sub_7E9730(void *a1_ptr, char *a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v2;
   int result;
   int v4;
@@ -57572,7 +57576,7 @@ void sub_7E99D0(int a1)
 
   sub_7AA4E0(v5, *(uint32_t *)(*(uint32_t *)(a1 + 4) + 60));
   sub_7E5D80(*(uint32_t *)(a1 + 4), (void ***)(a1 + 28));
-  sub_7E9730(*(uint32_t *)(a1 + 4), *(char **)(a1 + 12));
+  sub_7E9730((void *)(uintptr_t)*(uint32_t *)(a1 + 4), *(char **)(a1 + 12));
   sub_7E5D80(*(uint32_t *)(a1 + 4), (void ***)v5);
   v2 = (char *)v5[1];
   v3 = (char *)v5[0];
@@ -57604,7 +57608,7 @@ void sub_7E9A70(int a1)
 
   sub_7AA4E0(v5, *(uint32_t *)(*(uint32_t *)(a1 + 4) + 60));
   sub_7E5D80(*(uint32_t *)(a1 + 4), (void ***)(a1 + 20));
-  sub_7E9730(*(uint32_t *)(a1 + 4), *(char **)(a1 + 12));
+  sub_7E9730((void *)(uintptr_t)*(uint32_t *)(a1 + 4), *(char **)(a1 + 12));
   sub_7E5D80(*(uint32_t *)(a1 + 4), (void ***)v5);
   v2 = (char *)v5[1];
   v3 = (char *)v5[0];
@@ -57636,7 +57640,7 @@ void sub_7E9B10(int a1)
 
   sub_7AA4E0(v5, *(uint32_t *)(*(uint32_t *)(a1 + 4) + 60));
   sub_7E5D80(*(uint32_t *)(a1 + 4), (void ***)(a1 + 20));
-  sub_7E9730(*(uint32_t *)(a1 + 4), *(char **)(a1 + 12));
+  sub_7E9730((void *)(uintptr_t)*(uint32_t *)(a1 + 4), *(char **)(a1 + 12));
   sub_7E5D80(*(uint32_t *)(a1 + 4), (void ***)v5);
   v2 = (char *)v5[1];
   v3 = (char *)v5[0];
@@ -57668,7 +57672,7 @@ void sub_7E9BB0(int a1)
 
   sub_7AA4E0(v5, *(uint32_t *)(*(uint32_t *)(a1 + 4) + 60));
   sub_7E5D80(*(uint32_t *)(a1 + 4), (void ***)(a1 + 20));
-  sub_7E9730(*(uint32_t *)(a1 + 4), *(char **)(a1 + 12));
+  sub_7E9730((void *)(uintptr_t)*(uint32_t *)(a1 + 4), *(char **)(a1 + 12));
   sub_7E5D80(*(uint32_t *)(a1 + 4), (void ***)v5);
   v2 = (char *)v5[1];
   v3 = (char *)v5[0];

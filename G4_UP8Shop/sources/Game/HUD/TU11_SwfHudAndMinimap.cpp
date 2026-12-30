@@ -4119,8 +4119,9 @@ LABEL_18:
 // Function: sub_7FC490  (binary VA: 0x7fc490)
 // Original: sub_7FC490
 // ----------------------------------------------------------------------------
-void sub_7FC490(int a1, char *a2, char *a3)
+void sub_7FC490(void *a1_ptr, char *a2, char *a3)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v3;
   typedef int _g4_t_v4;
   typedef int _g4_t_v5;
@@ -6602,8 +6603,9 @@ LABEL_19:
 // Function: sub_802A30  (binary VA: 0x802a30)
 // Original: sub_802A30
 // ----------------------------------------------------------------------------
-void sub_802A30(uint32_t *a1, char *a2, int a3, char *a4)
+void sub_802A30(uint32_t *a1, char *a2, void *a3_ptr, char *a4)
 {
+  int a3 = (int)(uintptr_t)a3_ptr;
   uint32_t *v4;
   bool v5;
   uint32_t *v6;
@@ -6697,8 +6699,9 @@ LABEL_11:
 // Function: sub_802BD0  (binary VA: 0x802bd0)
 // Original: sub_802BD0
 // ----------------------------------------------------------------------------
-void sub_802BD0(int a1, char *a2, int a3, int a4, uint32_t *a5, uint32_t *a6, char a7)
+void sub_802BD0(void *a1_ptr, char *a2, int a3, int a4, uint32_t *a5, uint32_t *a6, char a7)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   float v7; // xmm0_4
   alignas(8) float v8[6];
   alignas(16) uint8_t v9[36];
@@ -6734,8 +6737,9 @@ void sub_802BD0(int a1, char *a2, int a3, int a4, uint32_t *a5, uint32_t *a6, ch
 // Function: sub_802D90  (binary VA: 0x802d90)
 // Original: sub_802D90
 // ----------------------------------------------------------------------------
-void sub_802D90(int a1, char *a2, int a3, int a4, uint32_t *a5, uint32_t *a6, char a7)
+void sub_802D90(void *a1_ptr, char *a2, int a3, int a4, uint32_t *a5, uint32_t *a6, char a7)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   float v7; // xmm0_4
   alignas(8) float v8[6];
   alignas(16) uint8_t v9[24];
@@ -6770,8 +6774,9 @@ void sub_802D90(int a1, char *a2, int a3, int a4, uint32_t *a5, uint32_t *a6, ch
 // Function: sub_802F20  (binary VA: 0x802f20)
 // Original: sub_802F20
 // ----------------------------------------------------------------------------
-void sub_802F20(int a1, float a2, float a3, char *a4, char *a5)
+void sub_802F20(void *a1_ptr, float a2, float a3, char *a4, char *a5)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   typedef unsigned int _g4_t_v5;
   typedef unsigned int _g4_t_v6;
   typedef float _g4_t_v7;
@@ -6865,8 +6870,9 @@ void sub_802F20(int a1, float a2, float a3, char *a4, char *a5)
 // Function: sub_8030C0  (binary VA: 0x8030c0)
 // Original: sub_8030C0
 // ----------------------------------------------------------------------------
-void sub_8030C0(int a1, char *a2, float a3, char *a4)
+void sub_8030C0(void *a1_ptr, char *a2, float a3, char *a4)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint8_t v4[48];
 
   sub_8026F0((gameswf::CharacterHandle::Self *)v4, a1, a2, a4);
@@ -6879,8 +6885,9 @@ void sub_8030C0(int a1, char *a2, float a3, char *a4)
 // Function: sub_803140  (binary VA: 0x803140)
 // Original: sub_803140
 // ----------------------------------------------------------------------------
-void sub_803140(int a1, char *a2, char a3, uint32_t *a4, char *a5)
+void sub_803140(void *a1_ptr, char *a2, char a3, uint32_t *a4, char *a5)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v5;
   typedef char _g4_t_v6;
   typedef uint32_t _g4_t_v7[7];
@@ -6921,8 +6928,9 @@ void sub_803140(int a1, char *a2, char a3, uint32_t *a4, char *a5)
 // Function: sub_803200  (binary VA: 0x803200)
 // Original: sub_803200
 // ----------------------------------------------------------------------------
-int sub_803200(long double a1, int a2, gameswf::Self *a3, char *a4, char *a5, char a6)
+int sub_803200(long double a1, void *a2_ptr, gameswf::Self *a3, char *a4, char *a5, char a6)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   gameswf::Self *v6;
   int v7;
   typedef char _g4_t_v9;
@@ -7004,8 +7012,9 @@ int sub_803200(long double a1, int a2, gameswf::Self *a3, char *a4, char *a5, ch
 // Function: sub_803420  (binary VA: 0x803420)
 // Original: sub_803420
 // ----------------------------------------------------------------------------
-void sub_803420(int a1, gameswf::Self *a2, char *a3, char *a4, char *a5)
+void sub_803420(void *a1_ptr, gameswf::Self *a2, char *a3, char *a4, char *a5)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   gameswf::Self *v5;
   unsigned int v6;
   char *s;
@@ -7051,8 +7060,9 @@ void sub_803420(int a1, gameswf::Self *a2, char *a3, char *a4, char *a5)
 // Function: sub_803520  (binary VA: 0x803520)
 // Original: sub_803520
 // ----------------------------------------------------------------------------
-void sub_803520(int a1, gameswf::Self *a2, float a3, char *a4, char *a5)
+void sub_803520(void *a1_ptr, gameswf::Self *a2, float a3, char *a4, char *a5)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   gameswf::Self *v5;
   unsigned int v6;
   float v7;
@@ -7104,8 +7114,9 @@ void sub_803520(int a1, gameswf::Self *a2, float a3, char *a4, char *a5)
 // Function: sub_803620  (binary VA: 0x803620)
 // Original: sub_803620
 // ----------------------------------------------------------------------------
-void sub_803620(int a1, char *s, char a3, char *a4, char *a5)
+void sub_803620(void *a1_ptr, char *s, char a3, char *a4, char *a5)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint8_t v5[48];
 
   sub_8026F0((gameswf::CharacterHandle::Self *)v5, a1, a4, a5);
@@ -7132,8 +7143,9 @@ void sub_8036C0(int a1, char *a2, gameswf::ASValue::Self *a3, int *a4, char *a5,
 // Function: sub_8038B0  (binary VA: 0x8038b0)
 // Original: sub_8038B0
 // ----------------------------------------------------------------------------
-int sub_8038B0(int a1, char *a2, char *a3)
+int sub_8038B0(void *a1_ptr, char *a2, char *a3)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int isVisible;
   uint8_t v5[36];
 
@@ -7149,8 +7161,9 @@ int sub_8038B0(int a1, char *a2, char *a3)
 // Function: sub_803930  (binary VA: 0x803930)
 // Original: sub_803930
 // ----------------------------------------------------------------------------
-void sub_803930(int a1, char *a2, bool a3, char *a4)
+void sub_803930(void *a1_ptr, char *a2, bool a3, char *a4)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint8_t v4[36];
 
   sub_8026F0((gameswf::CharacterHandle::Self *)v4, a1, a2, a4);
