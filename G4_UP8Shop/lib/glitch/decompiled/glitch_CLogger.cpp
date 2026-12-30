@@ -16,8 +16,9 @@ int glitch::CLogger::getLogLevel(glitch::CLogger::Self *self)
 // Function: glitch::CLogger::setLogLevel  (binary VA: 0xcd02b0)
 // Original: glitch::CLogger::setLogLevel
 // ----------------------------------------------------------------------------
-int glitch::CLogger::setLogLevel(int a1, int a2)
+void * glitch::CLogger::setLogLevel(void *a1_raw, int a2)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   *(uint32_t *)(a1 + 8) = a2;
   return a1;
 }
@@ -51,17 +52,18 @@ int glitch::CLogger::log(uint32_t *a1, wchar_t *a2, int a3)
 // Function: glitch::CLogger::log  (binary VA: 0xcd48e0)
 // Original: glitch::CLogger::log
 // ----------------------------------------------------------------------------
-int glitch::CLogger::log(int a1, int a2, int a3, int a4)
+int glitch::CLogger::log(void *a1, const char *a2, const char *a3, int a4)
 {
-  return glitch::ILogger::logf(a1, a4, "%s: %s", a2, a3);
+  return glitch::ILogger::logf((int)(uintptr_t)(a1), a4, "%s: %s", (int)(uintptr_t)(a2), (int)(uintptr_t)(a3));
 }
 
 // ----------------------------------------------------------------------------
 // Function: glitch::CLogger::log  (binary VA: 0xcd4930)
 // Original: glitch::CLogger::log
 // ----------------------------------------------------------------------------
-int glitch::CLogger::log(int a1, const wchar_t *a2, wchar_t *a3, int a4)
+int glitch::CLogger::log(void *a1_raw, const wchar_t *a2, wchar_t *a3, int a4)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int v4;
   int v5;
   int result;
@@ -72,7 +74,7 @@ int glitch::CLogger::log(int a1, const wchar_t *a2, wchar_t *a3, int a4)
   uint32_t v11[4];
 
   v11[3] = (uint32_t)(uintptr_t)(&a1);
-  v4 = a1;
+  v4 = (int)(uintptr_t)(a1);
   v5 = a4;
   result = (int)(uintptr_t)(a3);
   if ( a4 >= (int32_t)*(uint32_t *)(a1 + 8) )
@@ -114,8 +116,9 @@ glitch::CLogger::Self * glitch::CLogger::Construct(glitch::CLogger::Self *self)
 // Function: glitch::CLogger::log  (binary VA: 0xcd6690)
 // Original: glitch::CLogger::log
 // ----------------------------------------------------------------------------
-void glitch::CLogger::log(int a1, glf::Console::Self *a2, int a3)
+void glitch::CLogger::log(void *a1_raw, glf::Console::Self *a2, int a3)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   glf::EventManager::Self *EventMgr;
   typedef char *_g4_t_v4;
   typedef uint16_t _g4_t_v5;

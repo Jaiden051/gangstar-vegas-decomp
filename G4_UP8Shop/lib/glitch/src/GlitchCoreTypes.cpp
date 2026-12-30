@@ -18,10 +18,6 @@ uint64_t  g4r_cef5a0(void);
 
 namespace {
 
-inline int g4_ptr32(const void *p) {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
-
 template <typename T>
 struct TailProbe : T {
     uint8_t m_tailByte;
@@ -68,7 +64,7 @@ G4GlitchIntrusivePtrSret CIrrFactory::createFileSystem(void *fs) {
 G4GlitchIntrusivePtrSret CIrrFactory::createSceneManager(const void *drv, const void *fs) {
     G4GlitchIntrusivePtrSret out;
     CIrrFactory::createSceneManager(reinterpret_cast<IObject::Self **>(&out),
-                                    g4_ptr32(this), g4_ptr32(drv), g4_ptr32(fs));
+                                    this, drv, fs);
     return out;
 }
 void *CIrrFactory::createReservedSlot4() { return reinterpret_cast<void *>(static_cast<uintptr_t>(sub_8ACDF0())); }
@@ -78,7 +74,7 @@ void *CIrrFactory::v_createResourceManager() {
 }
 void *CIrrFactory::createSoftwareSkinTechnique(void *skin, void *cache) {
     return reinterpret_cast<void *>(static_cast<uintptr_t>(
-        CIrrFactory::createSoftwareSkinTechnique(this, g4_ptr32(skin), g4_ptr32(cache))));
+        CIrrFactory::createSoftwareSkinTechnique(this, skin, cache)));
 }
 void *CIrrFactory::createHardwareMatrixSkinTechnique(void *skin, void *cache) {
     return reinterpret_cast<void *>(static_cast<uintptr_t>(
@@ -95,15 +91,15 @@ CLogger::~CLogger() = default;
 E_LOG_LEVEL CLogger::getLogLevel() const {
     return CLogger::getLogLevel(reinterpret_cast<CLogger::Self *>(const_cast<CLogger *>(this)));
 }
-void CLogger::setLogLevel(E_LOG_LEVEL ll) { CLogger::setLogLevel(g4_ptr32(this), ll); }
+void CLogger::setLogLevel(E_LOG_LEVEL ll) { CLogger::setLogLevel(this, ll); }
 void CLogger::log(const char *text, E_LOG_LEVEL ll) {
-    CLogger::log(g4_ptr32(this), reinterpret_cast<glf::Console::Self *>(const_cast<char *>(text)), ll);
+    CLogger::log(this, reinterpret_cast<glf::Console::Self *>(const_cast<char *>(text)), ll);
 }
 void CLogger::log(const char *text, const char *hint, E_LOG_LEVEL ll) {
-    CLogger::log(g4_ptr32(this), g4_ptr32(text), g4_ptr32(hint), ll);
+    CLogger::log(this, text, hint, ll);
 }
 void CLogger::log(const wchar_t *text, const wchar_t *hint, E_LOG_LEVEL ll) {
-    CLogger::log(g4_ptr32(this), text, const_cast<wchar_t *>(hint), ll);
+    CLogger::log(this, text, const_cast<wchar_t *>(hint), ll);
 }
 void CLogger::log(const wchar_t *text, E_LOG_LEVEL ll) {
     CLogger::log(reinterpret_cast<uint32_t *>(this), const_cast<wchar_t *>(text), ll);
@@ -157,7 +153,7 @@ bool CIndexedIrradianceManager::getParameters(const glitch::core::vector3d<float
                                               float *p0, float *p1, float *p2, float *p3, float *p4,
                                               float *p5, float *p6, float *p7, float *p8) const {
     CIndexedIrradianceManager::getParameters(
-        g4_ptr32(this), const_cast<float *>(&pos.X),
+        this, const_cast<float *>(&pos.X),
         p0, p1, p2, p3, p4, p5, p6, p7, p8);
     return true;
 }

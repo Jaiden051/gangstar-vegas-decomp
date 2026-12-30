@@ -2575,15 +2575,16 @@ int glitch::indexedIrradiance::CIndexedIrradiancePoint::getParameters(glitch::in
 // Function: glitch::indexedIrradiance::CIndexedIrradianceManager::getParameters  (binary VA: 0xda5100)
 // Original: glitch::indexedIrradiance::CIndexedIrradianceManager::getParameters
 // ----------------------------------------------------------------------------
-void glitch::indexedIrradiance::CIndexedIrradianceManager::getParameters(int a1, float *a2, float *a3, float *a4, float *a5, float *a6, float *a7, float *a8, float *a9, float *a10, float *a11)
+void glitch::indexedIrradiance::CIndexedIrradianceManager::getParameters(const void *a1_raw, float *a2, float *a3, float *a4, float *a5, float *a6, float *a7, float *a8, float *a9, float *a10, float *a11)
 {
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   uint8_t v11[144];
 
   if ( *(int *)(a1 + 72) > 0 )
   {
     glitch::indexedIrradiance::CIndexedIrradianceManager::getIndexedPoint(
       (glitch::indexedIrradiance::CIndexedIrradiancePoint::Self *)v11,
-      a1,
+      (int)(uintptr_t)(a1),
       a2);
     glitch::indexedIrradiance::CIndexedIrradiancePoint::getParameters(
       (glitch::indexedIrradiance::CIndexedIrradiancePoint::Self *)v11,

@@ -101,12 +101,12 @@ int glitch::CIrrFactory::createHardwareMatrixSkinTechnique(const void *a1, void 
 // Function: glitch::CIrrFactory::createSoftwareSkinTechnique  (binary VA: 0xcd67f0)
 // Original: glitch::CIrrFactory::createSoftwareSkinTechnique
 // ----------------------------------------------------------------------------
-int glitch::CIrrFactory::createSoftwareSkinTechnique(const void *a1, int a2, int a3)
+int glitch::CIrrFactory::createSoftwareSkinTechnique(const void *a1, void *a2, void *a3)
 {
   int v3;
 
   v3 = opNew(0x2Cu);
-  glitch::collada::detail::CSoftwareSkinTechnique::Construct(v3, a2, a3);
+  glitch::collada::detail::CSoftwareSkinTechnique::Construct(v3, (int)(uintptr_t)(a2), (int)(uintptr_t)(a3));
   return v3;
 }
 
@@ -130,7 +130,7 @@ glitch::CIrrFactory::Self * glitch::CIrrFactory::createFileSystem(glitch::CIrrFa
 // Function: glitch::CIrrFactory::createSceneManager  (binary VA: 0xcd6920)
 // Original: glitch::CIrrFactory::createSceneManager
 // ----------------------------------------------------------------------------
-glitch::IObject::Self ** glitch::CIrrFactory::createSceneManager(glitch::IObject::Self **a1, int a2, int a3, int a4)
+glitch::IObject::Self ** glitch::CIrrFactory::createSceneManager(glitch::IObject::Self **a1, void *a2, const void *a3, const void *a4)
 {
   volatile int32_t *v4;
   glitch::IObject::Self *v5;
@@ -142,7 +142,7 @@ glitch::IObject::Self ** glitch::CIrrFactory::createSceneManager(glitch::IObject
   v7[0] = (int)(uintptr_t)(v4);
   __sync_add_and_fetch(v4 + 1, 1u);
   v5 = (glitch::IObject::Self *)opNew(0x158u);
-  glitch::scene::CSceneManager::Construct(v5, a3, a4, (int)(uintptr_t)(v7));
+  glitch::scene::CSceneManager::Construct(v5, (int)(uintptr_t)(a3), (int)(uintptr_t)(a4), (int)(uintptr_t)(v7));
   *a1 = v5;
   if ( v5 != nullptr )
     __sync_add_and_fetch((volatile int32_t *)((char *)v5 + *(uint32_t *)(*(uint32_t *)v5 - 16) + 4), 1u);

@@ -196,9 +196,9 @@ public:
     static void * getInstance();
     static int setInstance(glitch::CIrrFactory::Self *self);
     static int createHardwareMatrixSkinTechnique(const void *a1, void *a2, void *a3);
-    static int createSoftwareSkinTechnique(const void *a1, int a2, int a3);
+    static int createSoftwareSkinTechnique(const void *a1, void *a2, void *a3);
     static glitch::CIrrFactory::Self * createFileSystem(glitch::CIrrFactory::Self *self, glf::Fs::Self *a2, glf::Fs::Self *a3);
-    static glitch::IObject::Self ** createSceneManager(glitch::IObject::Self **a1, int a2, int a3, int a4);
+    static glitch::IObject::Self ** createSceneManager(glitch::IObject::Self **a1, void *a2, const void *a3, const void *a4);
     static glitch::CIrrFactory::Self * createColladaTimelineController(glitch::CIrrFactory::Self *self);
 };
 
@@ -237,12 +237,12 @@ public:
     E_LOG_LEVEL m_logLevel;
 
     static int getLogLevel(glitch::CLogger::Self *self);
-    static int setLogLevel(int a1, int a2);
+    static void * setLogLevel(void *a1, int a2);
     static int log(uint32_t *a1, wchar_t *a2, int a3);
-    static int log(int a1, int a2, int a3, int a4);
-    static int log(int a1, const wchar_t *a2, wchar_t *a3, int a4);
+    static int log(void *a1, const char *a2, const char *a3, int a4);
+    static int log(void *a1, const wchar_t *a2, wchar_t *a3, int a4);
     static glitch::CLogger::Self * Construct(glitch::CLogger::Self *self);
-    static void log(int a1, glf::Console::Self *a2, int a3);
+    static void log(void *a1, glf::Console::Self *a2, int a3);
     static void vlogf(const void *a1, int a2, glf::Console::Self *a3, void *a4);
     static void Destroy(glitch::CLogger::Self *self);
     static void Destroy_eacef2a0(glitch::CLogger::Self *self);
@@ -405,7 +405,7 @@ public:
     static glitch::indexedIrradiance::CIndexedIrradiancePoint::Self * getIndexedPointOptim(glitch::indexedIrradiance::CIndexedIrradiancePoint::Self *a1, int a2, float *a3, int a4);
     static glitch::indexedIrradiance::CIndexedIrradiancePoint::Self * getIndexedPoint(glitch::indexedIrradiance::CIndexedIrradiancePoint::Self *a1, int a2, float *a3, int a4);
     static glitch::indexedIrradiance::CIndexedIrradiancePoint::Self * getIndexedPoint(glitch::indexedIrradiance::CIndexedIrradiancePoint::Self *a1, int a2, float *a3);
-    static void getParameters(int a1, float *a2, float *a3, float *a4, float *a5, float *a6, float *a7, float *a8, float *a9, float *a10, float *a11);
+    static void getParameters(const void *a1, float *a2, float *a3, float *a4, float *a5, float *a6, float *a7, float *a8, float *a9, float *a10, float *a11);
     static void compressIrradiance(glitch::indexedIrradiance::CIndexedIrradianceManager::Self *self, float a2, char *a3);
     static void loadAndCompare(glitch::indexedIrradiance::CIndexedIrradianceManager::Self *a1, const char *a2, const char *a3, const void *a4);
     static glitch::indexedIrradiance::CIndexedIrradianceManager::Self * Construct(glitch::indexedIrradiance::CIndexedIrradianceManager::Self *self, glitch::IDevice::Self *a2);
