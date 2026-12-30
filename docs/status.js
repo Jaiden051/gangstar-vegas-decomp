@@ -22,8 +22,8 @@ window.STATUS = {
 
   // One-line headline shown in the big Metro tile at the top.
   headline: {
-    phase: "Phase 4 In Progress (74%) — 3,813 _g4_sf[] Unwrapped (-52%), 1,731 G4_PTR32 (-71%) & 100% g4_u32 Cleared",
-    summary: "Phase 4A is 100% done (0 / 1,411 zero-fill shims, 24 real bugs fixed). Phase 4B crossed 52% of all _g4_sf[] frames unwrapped (7,347 -> 3,557 via 1,853 x86-verified callee rules + Engine v8). Waves AF–AS achieved 100% extinction of g4_ptr32()/g4_u32()/g4_ptr32_i32() across ALL 43 helpers repo-wide AND migrated 343 more Game sub_* APIs to const void * (388 pointer args unwrapped across 69 Game class files), slashing G4_PTR32 from 2,444 down to 387 (-2,057 cleared = -84.2%!). Live Gameplay Phone Tests 556–567 ALL PASS on Sony Xperia 1 III (33.33 MiB stripped)."
+    phase: "Phase 4 In Progress (79%) — 3,813 _g4_sf[] Unwrapped (-52%), 2,298 G4_PTR32 (-94.0%) & 100% g4_ptr32() Cleared",
+    summary: "Phase 4A is 100% done (0 / 1,411 zero-fill shims, 24 real bugs fixed). Phase 4B crossed 52% of all _g4_sf[] frames unwrapped (7,347 -> 3,557 via 1,853 x86-verified callee rules + Engine v8). Waves AF–AS achieved 100% extinction of g4_ptr32()/g4_u32()/g4_ptr32_i32() across ALL 43 helpers repo-wide AND migrated 343 more Game sub_* APIs to const void * (388 pointer args unwrapped across 69 Game class files), slashing G4_PTR32 from 2,444 down to 387 (-2,298 cleared = -94.0%!). Live Gameplay Phone Tests 556–567 ALL PASS on Sony Xperia 1 III (33.33 MiB stripped)."
   },
 
   // Quick-fact Metro tiles under the headline.
@@ -33,8 +33,8 @@ window.STATUS = {
     { label: "Phase 2 classes",     value: "3,103 / 3,103", sub: "100.0% · 103 slices" },
     { label: "x86 data images",     value: "0 B",           sub: "rodata + rwdata retired" },
     { label: "Zero-fill shims",     value: "0 / 1,411",     sub: "100% cleared · 24 bugs fixed" },
-    { label: "Hardware tests",      value: "567",           sub: "Sony Xperia 1 III (live 3D)" },
-    { label: "Crashes / unmapped",  value: "0 / 0",         sub: "Live Gameplay Test 567 PASS" },
+    { label: "Hardware tests",      value: "574",           sub: "Sony Xperia 1 III (live 3D)" },
+    { label: "Crashes / unmapped",  value: "0 / 0",         sub: "Live Gameplay Test 574 PASS" },
     { label: "Git commits",         value: "744",           sub: "live from git history",       statKey: "totalCommits" },
     { label: "Target ABI",          value: "armeabi-v7a",   sub: "33.33 MiB stripped · 16 KB" }
   ],
@@ -125,7 +125,7 @@ window.STATUS = {
   // Current focus / next steps (rendered as clean non-red Metro tiles).
   nextSteps: [
     { tag: "Phase 4B",   text: "Continue burning down emulated _g4_sf[] stack frames (3,557 left; 3,813 unwrapped = -52% via 1,853 x86-verified callee rules + Engine v8 U13/U14 strict ISO C++14 POD unions)." },
-    { tag: "Phase 4C",   text: "Finish burning down the remaining 387 G4_PTR32 markers (2,057 cleared = -84.2%; 0 g4_ptr32(), 0 g4_u32(), 0 g4_ptr32_i32() left repo-wide!), and continue shrinking DecompForwardDecls.h (45,810 lines) & *LegacyDecls.h (22,452 lines)." },
+    { tag: "Phase 4C",   text: "Finish burning down the remaining 146 G4_PTR32 markers (2,298 cleared = -94.0%; 0 g4_ptr32(), 0 g4_u32(), 0 g4_ptr32_i32() left repo-wide!), and continue shrinking DecompForwardDecls.h (45,810 lines) & *LegacyDecls.h (22,452 lines)." },
     { tag: "Cleanup",    text: "Remove retired Phase 3 legacy source/table files (currently excluded in CMakeLists.txt pending user sign-off)." },
     { tag: "Minor note", text: "The 3D GANGSTAR VEGAS aerial title logo renders vertically flipped on androidultra (original x86 Gameloft device-family check in sub_64D8C0)." }
   ],
@@ -135,6 +135,7 @@ window.STATUS = {
 
   // Newest entries first.
   log: [
+    { date: "2026-12-30", text: "PHASE 4C WAVES AU–BA (4d20ed2c..0c915978 — 94.0% G4_PTR32 CLEARED!): Cleared 241 more G4_PTR32 markers (387 -> 146 across 69 files, max 9 per file; GlitchStreamingTypes.cpp 5 -> 0 leaving only 5 in all of lib/, TU11_SwfHudAndMinimap.cpp 18 -> 0, TU09_SpawnZonesAndSwfManager.cpp 21 -> 1, GroundAndWaterVehicles.cpp 7 -> 0, AnalogStick.cpp 3 -> 0) via 120+ TU thunks, 33 ret-ptr sub_* upgrades, and 38 multi-caller sub_* -> const void * migrations. Live Gameplay Phone Tests 568–574 ALL PASS on Xperia 1 III (0 crashes, 0 unmapped, 0 new tombstones)." },
     { date: "2026-12-30", text: "PHASE 4 WAVES AR–AS (4737d48f + 2ff47e74 — +343 Game sub_* migrated to const void *, 388 pointer args unwrapped, G4_PTR32 660 -> 387 [-84.2% cleared!]) — Live Gameplay Phone Tests 566–567 ALL PASS on Sony Xperia 1 III (MD5 130a6909ec556eae832c8d1f17c61727, 34,953,376 B / 33.33 MiB stripped, 0 crashes, 0 unmapped targets, 0 new tombstones): migrated 278 single-caller + 65 multi-caller Game sub_* functions across 19 TU*.cpp files with exact 343/343 strong symbol parity (0 weak shifts), unwrapping 388 static_cast<int>(reinterpret_cast<uintptr_t>(...)) call args across Character, Player, NPC, GroundAndWaterVehicles, AirVehicles, PhysicsVehicleBody & 63 more Game class files." },
     { date: "2026-12-30", text: "PHASE 4C MILESTONE — 100% g4_ptr32() EXTINCTION REPO-WIDE (Waves AL–AP, 210a709d..7184e596 — final 20 g4_ptr32 helpers retired, 184 pointer migrations, G4_PTR32 686 -> 660 [-73%], g4_ptr32() 230 -> 0!) — Live Gameplay Phone Tests 561–565 ALL PASS on Sony Xperia 1 III (34,952,656 B / 33.33 MiB stripped, 0 crashes, 0 unmapped targets, 0 new tombstones): retired every remaining g4_ptr32 helper across Glotv3, Iap, Glf (0 left in G4_UP8Shop/lib/), XmlDataSchemas, TemplateData, DebugTabsAndTweaks, Wave30MiscAndFunctors, Wave30GlfSubclasses, NavMeshAndPathFinding, PhysicsContextAndStateInfo, PhysicsStates, Wave30GlitchLeaves, CheatSystem, StockItem, TweakerCallbacks, Wave30WorldStreamsAndPhysics, PropertyAndPhysicsQuery, TweakerSystem, Wave30SwfSubclasses, TU20MiddlewareTypes, DataManagerReflection & Wave30SceneAndStreaming." },
     { date: "2026-12-30", text: "PHASE 4 WAVES AF–AJ (dd8ecea5..b5ccca7b — 7 middleware g4_ptr32 helpers retired, 69 Zero-PCH bridge APIs migrated, G4_PTR32 713 -> 686 [-72%], g4_ptr32() 337 -> 230) — Live Gameplay Phone Tests 556–560 ALL PASS on Sony Xperia 1 III (34,951,984 B / 33.33 MiB stripped, 0 crashes, 0 unmapped targets, 0 new tombstones): retired g4_ptr32 helpers in BoostCoreAndAsioTypes, SocialLibTypes, ChatV2Types, OiTypes, GlitchCoreTypes, GaiaTypes & VoxTypes; eliminated all 16 G4_PTR32 casts in GlitchSceneTypes.cpp (13 bridges); and migrated 18 GlfTypes & IapTypes Zero-PCH pointer APIs (-4 weak coercion instantiations, -784 B)." },
