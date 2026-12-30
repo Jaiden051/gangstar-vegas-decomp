@@ -32,7 +32,7 @@
 // [0x19b0340] (118 bytes) ERR_remove_thread_state
 // int ERR_remove_thread_state(int a1, int a2, uint32_t *a3);
 // [0x19b03c0] (34 bytes) ERR_remove_state
-// int ERR_remove_state(int a1, int a2);
+// int ERR_remove_state(int a1);
 // [0x19b03f0] (316 bytes) ERR_get_state
 // void *ERR_get_state();
 // [0x19b0740] (12 bytes) ERR_peek_last_error_line_data

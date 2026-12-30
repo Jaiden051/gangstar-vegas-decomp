@@ -2200,10 +2200,6 @@ int sub_65A0D0(int a1)
 // Function: sub_65A100  (binary VA: 0x65a100)
 // Original: sub_65A100
 // ----------------------------------------------------------------------------
-int sub_65A100(uint32_t *a1)
-{
-  return sub_65A110((char *)a1 + *(uint32_t *)(*a1 - 36));
-}
 extern "C" int g4_sub_65A100_vthunk(int a1, float a2)
 {
   uint32_t vtbl = *(uint32_t *)a1; // G4_PTR32
@@ -2238,10 +2234,6 @@ int sub_65A930(int a1)
 // Function: sub_65A960  (binary VA: 0x65a960)
 // Original: sub_65A960
 // ----------------------------------------------------------------------------
-int sub_65A960(uint32_t *a1)
-{
-  return sub_65A970((char *)a1 + *(uint32_t *)(*a1 - 36));
-}
 extern "C" int g4_sub_65A960_vthunk(int a1, float a2)
 {
   uint32_t vtbl = *(uint32_t *)a1; // G4_PTR32
@@ -5544,10 +5536,6 @@ LABEL_16:
 // Function: sub_65FBE0  (binary VA: 0x65fbe0)
 // Original: sub_65FBE0
 // ----------------------------------------------------------------------------
-int sub_65FBE0(uint32_t *a1)
-{
-  return ((sub_65FBF0((char *)a1 + *(uint32_t *)(*a1 - 36))), (int)0);
-}
 extern "C" void g4_sub_65FBE0_vthunk(int a1, int a2)
 {
   uint32_t vtbl = *(uint32_t *)a1; // G4_PTR32

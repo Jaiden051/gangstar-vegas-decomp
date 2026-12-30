@@ -2170,7 +2170,7 @@ uint32_t * sub_85DD00(uint32_t *a1)
     v2 = a1[3] + 4 - (a1[3] & 3);
   }
   v12 = v2 * a1[4] + 8;
-  v3 = (uint32_t *)opNewArray(v12, 0);
+  v3 = (uint32_t *)opNewArray_eacd6b40(v12);
   if ( v3 == nullptr )
   {
     v10 = a1[4];
@@ -2189,7 +2189,7 @@ uint32_t * sub_85DD00(uint32_t *a1)
       v2 = v2 + 4 - (v2 & 3);
     }
     v12 = v2 * v11 + 8;
-    v3 = (uint32_t *)opNewArray(v12, 0);
+    v3 = (uint32_t *)opNewArray_eacd6b40(v12);
     if ( v3 == nullptr )
       return nullptr;
   }
@@ -8362,10 +8362,6 @@ int * sub_8689A0(glitch::collada::CMeshSceneNode::Self *a1, void *a2)
 // Function: sub_868F10  (binary VA: 0x868f10)
 // Original: sub_868F10
 // ----------------------------------------------------------------------------
-int sub_868F10(int a1)
-{
-  return (int)(uintptr_t)(sub_868F20(a1 - 4));
-}
 extern "C" int g4_sub_868F10_vthunk(int a1, volatile int32_t *a2)
 {
   return (int)(uintptr_t)sub_868F20(a1 - 4, a2);
@@ -32914,7 +32910,7 @@ LABEL_11:
     v6 = v21;
   a1[4] = v6;
   v7 = v1 * v6 + 8;
-  v3 = (uint32_t *)opNewArray(v7, 0);
+  v3 = (uint32_t *)opNewArray_eacd6b40(v7);
   if ( v3 == nullptr )
   {
     v18 = a1[4];
@@ -32925,7 +32921,7 @@ LABEL_11:
       v19 = v21;
     a1[4] = v19;
     v7 = v1 * v19 + 8;
-    v3 = (uint32_t *)opNewArray(v7, 0);
+    v3 = (uint32_t *)opNewArray_eacd6b40(v7);
     if ( v3 == nullptr )
       return v3;
   }
@@ -48794,17 +48790,17 @@ void sub_8C3D90(glitch::scene::ICullerBase::Self *a1, uint32_t *a2, int *a3)
   v10 = *((uint32_t *)a1 + 15) * *((uint32_t *)a1 + 14) * v9;
   *((uint32_t *)a1 + 30) = 0;
   v44 = v10;
-  v11 = opNewArray(4 * v10, 0);
+  v11 = opNewArray_eacd6b40(4 * v10);
   v12 = *((void **)a1 + 17);
   *((uint32_t *)a1 + 17) = v11;
   if ( v12 != nullptr )
     opDeleteArray(v12);
-  v13 = opNewArray(v44 * 4, 0);
+  v13 = opNewArray_eacd6b40(v44 * 4);
   v14 = *((void **)a1 + 18);
   *((uint32_t *)a1 + 18) = v13;
   if ( v14 != nullptr )
     opDeleteArray(v14);
-  v15 = (unsigned int *)opNewArray(24 * v10 + 4, 0);
+  v15 = (unsigned int *)opNewArray_eacd6b40(24 * v10 + 4);
   *v15 = v10;
   v16 = v15 + 1;
   v43 = v16;
@@ -48926,7 +48922,7 @@ void sub_8C3D90(glitch::scene::ICullerBase::Self *a1, uint32_t *a2, int *a3)
   *((uint32_t *)v3 + 27) = v10;
   if ( (v10 & 0x1F) != 0 )
     *(uint32_t *)(*((uint32_t *)v3 + 25) - 4) &= ~(-1 << ((v52) & 31));
-  v32 = opNewArray(8 * a2[7], 0);
+  v32 = opNewArray_eacd6b40(8 * a2[7]);
   v51 = v32;
   v54 = 2 * a2[7];
   v53 = v54 - 1;
@@ -50823,7 +50819,7 @@ LABEL_4:
     {
       if ( *(uint8_t *)(v6 + 33) == 4 )
       {
-        v23 = opNewArray((size_t)dest, 0);
+        v23 = opNewArray_eacd6b40((size_t)dest);
         v24 = (char *)v23;
         v53 = dest - 1;
         if ( dest != nullptr )

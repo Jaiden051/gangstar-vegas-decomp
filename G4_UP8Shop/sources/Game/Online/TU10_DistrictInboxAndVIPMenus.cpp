@@ -47106,6 +47106,8 @@ void sub_7CEFF0(uint32_t *a1)
     if ( 12 - v3 <= -1431655765 * (((int32_t)(a1[4] - (int)(uintptr_t)(v265))) >> 2) )
     {
       g4_std::vector_vector_vector_vector_int_40961b::Construct(
+        0,
+        0,
         (std::vector<std::vector<std::vector<std::vector<int>>>> *)&v348,
         (const std::vector<std::vector<std::vector<std::vector<int>>>> *)&v342);
       v1 = (unsigned int)(uintptr_t)(a1);

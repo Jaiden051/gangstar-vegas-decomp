@@ -6250,7 +6250,7 @@ static void g4_sp_counted_pda_23_sp_counted_impl_pda(
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2093CA8);
   if ( !v1 )
   {
-    glotv3::AsyncHTTPClient::Destroy((boost::detail::sp_counted_impl_pda<glotv3::AsyncHTTPClient::Self *, boost::detail::sp_ms_deleter<glotv3::AsyncHTTPClient::Self>, boost::pool_allocator<glotv3::AsyncHTTPClient::Self, glotv3::async_client_new_delete, boost::mutex::Self, 16u, 0u>> *)((char *)self + 20));
+    glotv3::AsyncHTTPClient::Destroy((glotv3::AsyncHTTPClient::Self *)((char *)self + 20));
     *((uint8_t *)self + 16) = 0;
   }
   *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_2059EC8);
@@ -6343,7 +6343,7 @@ static void g4_sp_counted_pda_28_dispose(
 {
   if ( *((uint8_t *)self + 16) != 0 )
   {
-    glotv3::AsyncHTTPClient::Destroy((boost::detail::sp_counted_impl_pda<glotv3::AsyncHTTPClient::Self *, boost::detail::sp_ms_deleter<glotv3::AsyncHTTPClient::Self>, boost::pool_allocator<glotv3::AsyncHTTPClient::Self, glotv3::async_client_new_delete, boost::mutex::Self, 16u, 0u>> *)((char *)self + 20));
+    glotv3::AsyncHTTPClient::Destroy((glotv3::AsyncHTTPClient::Self *)((char *)self + 20));
     *((uint8_t *)self + 16) = 0;
   }
 }
@@ -6404,7 +6404,7 @@ static void g4_sp_counted_pda_31_sp_counted_impl_pda(
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2093CA8);
   if ( !v1 )
   {
-    glotv3::AsyncHTTPClient::Destroy((boost::detail::sp_counted_impl_pda<glotv3::AsyncHTTPClient::Self *, boost::detail::sp_ms_deleter<glotv3::AsyncHTTPClient::Self>, boost::pool_allocator<glotv3::AsyncHTTPClient::Self, glotv3::async_client_new_delete, boost::mutex::Self, 16u, 0u>> *)((char *)self + 20));
+    glotv3::AsyncHTTPClient::Destroy((glotv3::AsyncHTTPClient::Self *)((char *)self + 20));
     *((uint8_t *)self + 16) = 0;
   }
   *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_2059EC8);

@@ -1390,7 +1390,7 @@ char * sub_8DC430(int a1, char *a2, char *a3)
   result = a3;
   if ( a3 != nullptr )
   {
-    sub_998030(a1, a2, a3);
+    sub_998030((char *)(uintptr_t)(a1), a2, a3, 0, 0, 0, nullptr, 0, 0, 0);
     result = (char *)dword_20D7070;
     *(uint8_t *)(dword_20D7070 + 5653) = 1;
   }
@@ -44912,7 +44912,7 @@ int sub_959350(float a1, int a2, char a3)
     v63[3] = -(float)((float)((float)(v9 * v7) + v5)
                     + (float)((float)-(float)(v8 * (float)(v8 * v5)) - (float)(v8 * (float)(v8 * v5))));
     v63[4] = -(float)((float)((float)(v7 * (float)(v8 * v5)) + v6) + (float)(v9 * v53));
-    sub_98EFF0(v45);
+    sub_98EFF0(v45, (int)(uintptr_t)(&v63[3]), 1);
     v10 = *(float *)(v4 + 1988);
     v11 = *(float *)(v4 + 1992);
     if ( *(uint8_t *)(v4 + 1970) != 0 )
@@ -45190,7 +45190,7 @@ int sub_9593C0(float a1, int a2, char a3)
                     + (float)((float)-(float)(0.043619387f * (float)(0.043619387f * v5))
                             - (float)(0.043619387f * (float)(0.043619387f * v5))));
     v47[4] = -(float)((float)((float)(1.9980965f * (float)(0.043619387f * v5)) + v6) + (float)(v7 * 0.08723877f));
-    sub_98EFF0(v32);
+    sub_98EFF0(v32, (int)(uintptr_t)(&v47[3]), 1);
     v8 = *(float *)(v4 + 1988);
     v9 = *(float *)(v4 + 1992);
     if ( *(uint8_t *)(v4 + 1970) == 0 )
@@ -46750,7 +46750,7 @@ void sub_95A9B0(int a1, int a2, uint32_t *a3)
   }
   v3 = nullptr;
 LABEL_23:
-  v14 = sub_997C60(v3);
+  v14 = sub_997C60((int)(uintptr_t)(v3));
   (*(void (**)(glitch::collada::CModularSkinnedMesh::Self **, int))(*(uint32_t *)v14 + 288))(&v90, v14);
   v15 = v90;
   v73 = v90;

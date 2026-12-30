@@ -25198,7 +25198,7 @@ int sub_997A80(int a1, char *a2, char *a3)
 // Function: sub_997C60  (binary VA: 0x997c60)
 // Original: sub_997C60
 // ----------------------------------------------------------------------------
-int sub_997C60(int a1, int a2, int a3, int a4, int a5, int a6, uint32_t *a7, char *a8, char *a9, int a10)
+int sub_997C60(int a1)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_997c60)((uint32_t)a1);
 }

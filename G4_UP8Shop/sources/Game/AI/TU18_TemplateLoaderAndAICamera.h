@@ -1160,7 +1160,7 @@
 // [0xa3f5c0] (185 bytes) sub_A3F5C0
 // int sub_A3F5C0(int a1, char *a2);
 // [0xa3f680] (508 bytes) sub_A3F680
-// int sub_A3F680(int a1, char *a2, int a3, int a4);
+// int sub_A3F680(int a1, char *a2, int a3, int a4, int a5);
 // [0xa3f880] (172 bytes) sub_A3F880
 // int sub_A3F880(int a1);
 // [0xa3f930] (119 bytes) sub_A3F930
@@ -2658,7 +2658,7 @@
 // [0xa6ab80] (241 bytes) sub_A6AB80
 // uint32_t *sub_A6AB80(uint32_t *a1);
 // [0xa6ac90] (249 bytes) sub_A6AC90
-// int sub_A6AC90();
+// int sub_A6AC90(int a1, const char *a2);
 // [0xa6ad90] (193 bytes) sub_A6AD90
 // int sub_A6AD90(int a1, uint32_t *a2);
 // [0xa6ae60] (235 bytes) sub_A6AE60

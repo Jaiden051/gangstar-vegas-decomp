@@ -9470,7 +9470,7 @@ void glitch::io::CVector3DIAttribute::Destroy_eaf04ca0(glitch::io::CVector3DIAtt
 glitch::io::CEnumAttribute::Self * glitch::io::CEnumAttribute::getString(glitch::io::CEnumAttribute::Self *self, int a2)
 {
   g4_std::basic_string_char_char_traits_char_SA_77cf59::Construct(
-    self,
+    (std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)self,
     (const std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)(a2 + 16));
   return self;
 }
@@ -9510,7 +9510,7 @@ glitch::io::CStringAttribute::Self * glitch::io::CStringAttribute::getString(gli
   if ( *(uint8_t *)(a2 + 13) == 0 )
   {
     g4_std::basic_string_char_char_traits_char_SA_77cf59::Construct(
-      self,
+      (std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)self,
       (const std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)(a2 + 16));
     return self;
   }

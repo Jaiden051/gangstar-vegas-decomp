@@ -1384,7 +1384,7 @@
 // [0x997a80] (467 bytes) sub_997A80
 // int sub_997A80(int a1, char *a2, char *a3);
 // [0x997c60] (211 bytes) sub_997C60
-// int sub_997C60(int a1, int a2, int a3, int a4, int a5, int a6, uint32_t *a7, char *a8, char *a9, int a10);
+// int sub_997C60(int a1);
 // [0x997d40] (245 bytes) sub_997D40
 // int sub_997D40( int a1, char *a2, int a3, int a4, int a5, int a6, uint32_t *a7, glitch::collada::CModularSkinnedMeshSceneNode **a8, glitch::collada::CModularSkinnedMeshSceneNode **a9, int a10);
 // [0x997e40] (232 bytes) sub_997E40

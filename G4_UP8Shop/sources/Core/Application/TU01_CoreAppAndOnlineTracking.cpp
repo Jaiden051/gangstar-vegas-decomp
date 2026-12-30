@@ -13281,8 +13281,7 @@ LABEL_22:
       (glotv3::EventValue::Self *)v68,
       (const glotv3::EventValue::Self *)&glotv3::TrackingManager::k_Empty);
     sub_4F0380((uint32_t *)v67, (a2 == 0 && a3 != 0) ? a7 : 0);
-    sub_8F0680();
-    sub_8F5CD0(&v44);
+    sub_8F5CD0((uint32_t *)(uintptr_t)(&v44), sub_8F0680());
     v19 = sub_C04A40(v44);
     v61[2] = 3;
     v61[6] = 0;

@@ -668,10 +668,10 @@ void glotv3::AsyncHTTPClient::HandleResolve(int a1, int *a2, uint32_t *a3)
 // Function: glotv3::AsyncHTTPClient::Destroy  (binary VA: 0x136e360)
 // Original: glotv3::AsyncHTTPClient::~AsyncHTTPClient
 // ----------------------------------------------------------------------------
-void glotv3::AsyncHTTPClient::Destroy(int a1, int a2, glotv3::AsyncHTTPClient::Self *self)
+void glotv3::AsyncHTTPClient::Destroy(glotv3::AsyncHTTPClient::Self *self)
 {
   // the lift lost track of this frame (locals read as arguments): use the recovered body
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_136e360)((uint32_t)a1);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_136e360)((uint32_t)(uintptr_t)self);
 }
 
 // ----------------------------------------------------------------------------

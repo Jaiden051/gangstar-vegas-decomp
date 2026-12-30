@@ -13264,7 +13264,7 @@ LABEL_4:
   {
 LABEL_5:
     g4_std::basic_string_char_char_traits_char_SA_77cf59::Construct(
-      self,
+      (std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)self,
       a3);
     return self;
   }
@@ -13799,7 +13799,7 @@ glitch::io::CGlfFileSystem::Self * glitch::io::CGlfFileSystem::resolvePath(glitc
   if ( (glf::fs::ResolvePath(*(char **)a3, (char *)&dword_0 + 1, (glf::Self *)v5, (char *)&stru_3F4[12]) & 0x40000) != 0 )
   {
     g4_std::basic_string_char_char_traits_char_SA_77cf59::Construct(
-      self,
+      (std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)self,
       a3);
   }
   else
@@ -15014,7 +15014,7 @@ LABEL_34:
     FileInfo = glitch::io::CZipReader::getFileInfo(*v4, v6);
 LABEL_6:
     g4_std::basic_string_char_char_traits_char_SA_77cf59::Construct(
-      v24,
+      (std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)v24,
       (const std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *)(FileInfo + 4));
   }
   glf::ReadWriteSpinLock::readUnlock((glf::ReadWriteSpinLock::Self *)&glitch::io::CGlfFileSystem::RWLock);

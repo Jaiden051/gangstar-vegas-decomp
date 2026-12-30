@@ -22028,7 +22028,7 @@ int sub_A3F5C0(int a1, char *a2)
 // Function: sub_A3F680  (binary VA: 0xa3f680)
 // Original: sub_A3F680
 // ----------------------------------------------------------------------------
-int sub_A3F680(int a1, char *a2, int a3, int a4)
+int sub_A3F680(int a1, char *a2, int a3, int a4, int a5)
 {
   int *v5;
   int v6;
@@ -22061,10 +22061,10 @@ int sub_A3F680(int a1, char *a2, int a3, int a4)
     v6 = sub_AB7E90((int)(uintptr_t)(v5), a2);
     if ( v6 == 0 || G4_VCALL<uint8_t>(v6, 88) == 0 )
       break;
-    pugi::xml_node::attribute(v12);
+    pugi::xml_node::attribute((uint32_t *)(uintptr_t)(v12), v6 + 176, (glf::Self *)(uintptr_t)(a3));
     if ( pugi::xml_attribute::as_int(v12) != -1 && (s = (const char *)pugi::xml_attribute::value(v12)) != nullptr
-      || (sub_B7E810(v11), pugi::xml_node::child(v11) != -1)
-      && (pugi::xml_node::attribute(v12), pugi::xml_attribute::as_int(v12) != -1)
+      || (sub_B7E810((uint32_t *)(uintptr_t)(v11), v6 + 176, (glf::Self *)(uintptr_t)("property"), (glf::Self *)(uintptr_t)("name"), (glf::Self *)(uintptr_t)(a3)), pugi::xml_node::child(v11) != -1)
+      && (pugi::xml_node::attribute((uint32_t *)(uintptr_t)(v12), (int)(uintptr_t)(v11), (glf::Self *)(uintptr_t)(a5)), pugi::xml_attribute::as_int(v12) != -1)
       && (s = (const char *)pugi::xml_attribute::value(v12)) != nullptr )
     {
       v8 = (char *)s;
@@ -22072,7 +22072,7 @@ int sub_A3F680(int a1, char *a2, int a3, int a4)
       g4_std_compat::string_assign(a4, v8, v9);
       return 1;
     }
-    pugi::xml_node::attribute(v12);
+    pugi::xml_node::attribute((uint32_t *)(uintptr_t)(v12), v6 + 176, (glf::Self *)(uintptr_t)("parent-id"));
     if ( pugi::xml_attribute::as_int(v12) == -1 )
       break;
     result = (int)(uintptr_t)(pugi::xml_attribute::value(v12));
@@ -22081,6 +22081,11 @@ int sub_A3F680(int a1, char *a2, int a3, int a4)
     a2 = (char *)result;
   }
   return 0;
+}
+
+int sub_A3F680(int a1, char *a2, int a3, int a4)
+{
+  return sub_A3F680(a1, a2, a3, a4, (int)(uintptr_t)("value"));
 }
 
 // ----------------------------------------------------------------------------
@@ -41918,7 +41923,7 @@ uint32_t * sub_A6AB80(uint32_t *a1)
 // Function: sub_A6AC90  (binary VA: 0xa6ac90)
 // Original: sub_A6AC90
 // ----------------------------------------------------------------------------
-int sub_A6AC90()
+int sub_A6AC90(int a1, const char *a2)
 {
   int v0;
   typedef uint8_t _g4_t_v2[4];
@@ -41932,11 +41937,11 @@ int sub_A6AC90()
   _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 8u);
   _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
 
-  pugi::xml_node::attribute(v3);
+  pugi::xml_node::attribute((uint32_t *)(uintptr_t)(v3), a1, (glf::Self *)(uintptr_t)(a2));
   if ( pugi::xml_attribute::as_int(v3) == -1 || (v0 = (int)(uintptr_t)(pugi::xml_attribute::value(v3))) == 0 )
   {
     v0 = 0;
-    sub_B7E810(v2);
+    sub_B7E810((uint32_t *)(uintptr_t)(v2), a1, (glf::Self *)(uintptr_t)("property"), (glf::Self *)(uintptr_t)("name"), (glf::Self *)(uintptr_t)(a2));
     if ( pugi::xml_node::child(v2) != -1 )
     {
       pugi::xml_node::attribute(v3, (int)(uintptr_t)(v2), (glf::Self *)(uintptr_t)("value"));
@@ -45680,7 +45685,7 @@ int sub_A70DD0(char *a1)
   sub_B80100((uint32_t *)(uintptr_t)(v27), (uint32_t **)(uintptr_t)(v30), (int)(uintptr_t)(*(char **)&v22), 0, 116u, 0);
   if ( v27[0] == 0 )
   {
-    sub_B7D2D0(v23);
+    sub_B7D2D0((uint32_t *)(uintptr_t)(v23), (int *)(uintptr_t)(v30));
     sub_B811F0(v28);
     sub_BAF000((int *)(uintptr_t)(v29), (int *)(uintptr_t)(v23), (uint32_t *)(uintptr_t)("primitives/primitive"));
     sub_B81600(v28, v29);
@@ -45696,8 +45701,7 @@ LABEL_18:
     v4 = 0;
     while ( 1 )
     {
-      sub_B81290(v28, v4);
-      sub_B810E0(&v24);
+      sub_B810E0((uint32_t *)(uintptr_t)(&v24), (uint32_t *)(uintptr_t)(sub_B81290((int)(uintptr_t)(v28), v4)));
       if ( byte_20D50F0 == 0
         && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D50F0) != 0 )
       {

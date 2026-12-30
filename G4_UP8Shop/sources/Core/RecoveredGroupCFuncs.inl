@@ -720,7 +720,7 @@ int sub_6C13B0(uint32_t *a1, int a2)
   if ( a1[32] == 0 )
   {
     v8 = *(uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 12) + 28);
-    if ( (uint8_t)sub_6A22C0(a1, a2) != 0 )
+    if ( (uint8_t)sub_6A22C0(a1, a2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, nullptr, nullptr) != 0 )
     {
       v10 = (uint32_t *)G4_VCALL<int>(v8, 160, *(uint32_t *)(a2 + 12), 0, 0, 1);
       if ( v10 != nullptr )

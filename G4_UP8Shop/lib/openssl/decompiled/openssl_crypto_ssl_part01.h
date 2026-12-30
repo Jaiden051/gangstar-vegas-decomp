@@ -840,7 +840,7 @@
 // [0x1984960] (256 bytes) CRYPTO_push_info_
 // int CRYPTO_push_info_(int a1, int a2, int a3, int a4, int a5);
 // [0x1984a60] (88 bytes) CRYPTO_pop_info
-// bool CRYPTO_pop_info(int a1, int a2);
+// bool CRYPTO_pop_info();
 // [0x1984ac0] (89 bytes) CRYPTO_remove_all_info
 // int CRYPTO_remove_all_info(int a1, int a2);
 // [0x1984b20] (473 bytes) CRYPTO_dbg_malloc

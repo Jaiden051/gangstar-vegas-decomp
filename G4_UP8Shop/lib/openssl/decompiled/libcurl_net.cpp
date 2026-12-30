@@ -3620,13 +3620,10 @@ void Curl_ossl_session_free(char *a1)
 // Function: Curl_ossl_close_all  (binary VA: 0x1a535c0)
 // Original: Curl_ossl_close_all
 // ----------------------------------------------------------------------------
-int Curl_ossl_close_all(int a1, int a2, int a3)
+int Curl_ossl_close_all(int a1)
 {
-  // x86 0x1a535c0: ERR_remove_state(0); a1 is the SessionHandle (a2/a3 are lift noise,
-  // callers reach this through a 1-arg template that zero-fills them).
-  (void)a2;
-  (void)a3;
-  ERR_remove_state(0, 0);
+  // x86 0x1a535c0: ERR_remove_state(0); a1 is the SessionHandle.
+  ERR_remove_state(0);
   if ( *(uint32_t *)(a1 + 34152) != 0 )
   {
     ENGINE_finish(*(uint32_t **)(a1 + 34152));

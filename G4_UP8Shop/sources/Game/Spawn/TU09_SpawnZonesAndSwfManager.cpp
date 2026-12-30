@@ -21664,7 +21664,7 @@ int sub_7408C0()
 
   sub_776320((gameswf::String::Self *)v2, (gameswf::Self *)&unk_1B15112);
   v0 = (void *)(uintptr_t)(sub_656420());
-  sub_7D8EC0(v0, v2);
+  sub_7D8EC0((int)(uintptr_t)(v0), (int)(uintptr_t)(v2), nullptr);
   return sub_59CE50((int)(uintptr_t)(v2));
 }
 

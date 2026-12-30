@@ -272,9 +272,9 @@ int ERR_remove_thread_state(int a1, int a2, uint32_t *a3)
 // Function: ERR_remove_state  (binary VA: 0x19b03c0)
 // Original: ERR_remove_state
 // ----------------------------------------------------------------------------
-int ERR_remove_state(int a1, int a2)
+int ERR_remove_state(int a1)
 {
-  return ERR_remove_thread_state(a1, a2, nullptr);
+  return ERR_remove_thread_state(a1, 0, nullptr);
 }
 
 // ----------------------------------------------------------------------------

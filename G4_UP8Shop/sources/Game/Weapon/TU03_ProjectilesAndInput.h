@@ -542,7 +542,7 @@
 // [0x5b5090] (305 bytes) sub_5B5090
 // int sub_5B5090(int a1, uint32_t *a2);
 // [0x5b51d0] (177 bytes) sub_5B51D0
-// int sub_5B51D0(int a1, int a2, int a3);
+// int sub_5B51D0(int a1, int a2, int a3, int a4);
 // [0x5b5290] (137 bytes) sub_5B5290
 // int sub_5B5290(int a1, int a2, char *a3);
 // [0x5b5320] (263 bytes) sub_5B5320

@@ -18097,9 +18097,9 @@ int CRYPTO_push_info(int a1, int a2, int a3, int a4, int a5)
 // Function: CRYPTO_pop_info  (binary VA: 0x1984a60)
 // Original: CRYPTO_pop_info
 // ----------------------------------------------------------------------------
-bool CRYPTO_pop_info(int a1, int a2)
+bool CRYPTO_pop_info()
 {
-  return (bool)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1984a60)((uint32_t)a1, (uint32_t)a2);
+  return (bool)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1984a60)(0u, 0u);
 }
 
 // ----------------------------------------------------------------------------

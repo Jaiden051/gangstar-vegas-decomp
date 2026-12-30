@@ -9104,7 +9104,7 @@ int sub_5B5090(int a1, uint32_t *a2)
 // Function: sub_5B51D0  (binary VA: 0x5b51d0)
 // Original: sub_5B51D0
 // ----------------------------------------------------------------------------
-int sub_5B51D0(int a1, int a2, int a3)
+int sub_5B51D0(int a1, int a2, int a3, int a4)
 {
   int result;
   typedef uint32_t _g4_t_v4[3];
@@ -9118,7 +9118,7 @@ int sub_5B51D0(int a1, int a2, int a3)
   _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
   _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 24u);
 
-  sub_B80300(v4);
+  sub_B80300(v4, (uint32_t **)(uintptr_t)(a2), a4, 0x74u, 0);
   result = 0;
   if ( v4[0] == 0 )
   {
@@ -17361,10 +17361,6 @@ LABEL_12:
 // Function: sub_5C4D00  (binary VA: 0x5c4d00)
 // Original: sub_5C4D00
 // ----------------------------------------------------------------------------
-int sub_5C4D00(int a1)
-{
-  return (int)(uintptr_t)(sub_5C4D10(a1));
-}
 extern "C" int g4_sub_5C4D00_vthunk(int a1, int a2, float *a3)
 {
   uint32_t vtbl = *(uint32_t *)a2; // G4_PTR32
@@ -25909,7 +25905,7 @@ LABEL_11:
     v6 = v21;
   a1[4] = v6;
   v7 = v1 * v6 + 8;
-  v3 = opNewArray(v7, 0);
+  v3 = opNewArray_eacd6b40(v7);
   if ( v3 == 0 )
   {
     v18 = a1[4];
@@ -25920,7 +25916,7 @@ LABEL_11:
       v19 = v21;
     a1[4] = v19;
     v7 = v1 * v19 + 8;
-    v3 = opNewArray(v7, 0);
+    v3 = opNewArray_eacd6b40(v7);
     if ( v3 == 0 )
       return v3;
   }
@@ -53766,11 +53762,6 @@ int sub_6194A0(int a1, int *a2, int a3, int a4, int a5, char a6)
 // Function: sub_61A300  (binary VA: 0x61a300)
 // Original: sub_61A300
 // ----------------------------------------------------------------------------
-int sub_61A300(int a1)
-{
-  return sub_61A310(a1 - 8);
-}
-
 // Exact x86 0x61a300 thunk: subl $8, 4(%esp); jmp 0x61a310 (preserves materialId arg2)
 extern "C" int g4_61a300_thunk(int a1, int a2)
 {
