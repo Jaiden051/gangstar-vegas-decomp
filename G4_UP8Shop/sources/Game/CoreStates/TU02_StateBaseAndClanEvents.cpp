@@ -4540,8 +4540,9 @@ LABEL_10:
 // Function: sub_555100  (binary VA: 0x555100)
 // Original: sub_555100
 // ----------------------------------------------------------------------------
-int sub_555100(int a1)
+int sub_555100(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint8_t *v1;
   char *v3[4];
   char *v4[4];
@@ -13732,8 +13733,9 @@ uint8_t * sub_565620(void *a1_raw)
 // Function: sub_565950  (binary VA: 0x565950)
 // Original: sub_565950
 // ----------------------------------------------------------------------------
-int sub_565950(int a1)
+int sub_565950(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint8_t *v1;
   char *v3[3];
   char *v4;

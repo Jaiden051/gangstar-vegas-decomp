@@ -53722,8 +53722,9 @@ void sub_A884D0(uint32_t *a1)
 // Function: sub_A88650  (binary VA: 0xa88650)
 // Original: sub_A88650
 // ----------------------------------------------------------------------------
-char sub_A88650(void *a1_raw, int a2)
+char sub_A88650(void *a1_raw, const void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   char result;
   int *v3;
@@ -53877,8 +53878,9 @@ LABEL_12:
 // Function: sub_A88A90  (binary VA: 0xa88a90)
 // Original: sub_A88A90
 // ----------------------------------------------------------------------------
-int sub_A88A90(const void *a1, int a2)
+int sub_A88A90(const void *a1, const void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int result;
   int v3; // xmm1_4
   int v4;
@@ -54102,8 +54104,9 @@ LABEL_3:
 // Function: sub_A890B0  (binary VA: 0xa890b0)
 // Original: sub_A890B0
 // ----------------------------------------------------------------------------
-int sub_A890B0(void *a1_raw, int a2)
+int sub_A890B0(void *a1_raw, const void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int result;
   float v3; // xmm0_4
@@ -55996,8 +55999,9 @@ void sub_A8DA40(uint32_t *a1)
 // Function: sub_A8DAC0  (binary VA: 0xa8dac0)
 // Original: sub_A8DAC0
 // ----------------------------------------------------------------------------
-void sub_A8DAC0(int a1)
+void sub_A8DAC0(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v1;
   uint32_t *v2;
   int v3;

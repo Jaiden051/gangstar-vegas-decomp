@@ -51,13 +51,13 @@ InAppManager::InAppManager(const char *a2, const char *a3, const char *a4, const
 // Binary VA: 0x565950
 void InAppManager::OnServerTimerExpired()
 {
-    sub_565950(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_565950(this);
 }
 
 // Binary VA: 0x555100
 void InAppManager::OnServerTimerUpdated()
 {
-    sub_555100(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_555100(this);
 }
 
 // Binary VA: 0x575200 (D1) / 0x5762a0 (D0)

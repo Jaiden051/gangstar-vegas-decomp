@@ -53,7 +53,7 @@ Player::Player(const char *className)
 // [0] Binary VA: 0x8e5560
 void Player::DeclareProperties()
 {
-    sub_8E5560(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8E5560(this);
 }
 
 // [1] Binary VA: 0x8e3720 (g4r_8e3720)
@@ -88,13 +88,13 @@ void Player::Update(int32_t dt)
 // [7] Binary VA: 0x8dd620
 void Player::DBG_Draw()
 {
-    sub_8DD620(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DD620(this);
 }
 
 // [19] Binary VA: 0x8e0210
 void Player::Stop()
 {
-    sub_8E0210(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8E0210(this);
 }
 
 // [20] Binary VA: 0x902820
@@ -112,7 +112,7 @@ void Player::dropSceneNode()
 // [25] Binary VA: 0x8ddd30
 void Player::enable()
 {
-    sub_8DDD30(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DDD30(this);
 }
 
 // [26] Binary VA: 0x90c170
@@ -142,15 +142,15 @@ int32_t Player::getProperty(int32_t propId) const
 // [30] Binary VA: 0x8dc3d0
 void Player::setProperty(int32_t propId, int32_t value)
 {
-    sub_8DC3D0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), propId, value); // G4_PTR32
+    sub_8DC3D0(this, propId, value);
 }
 
 // [34] Binary VA: 0x927aa0
 void Player::notifyDespawned(LevelObject *obj)
 {
     sub_927AA0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(obj))); // G4_PTR32
+        this,
+        obj);
 }
 
 // [35] Binary VA: 0x913b50
@@ -196,7 +196,7 @@ void Player::moveTo(GameObjectInterface *target)
 // [91] Binary VA: 0x906da0
 void Player::onSetWeapon(int32_t weaponSlot)
 {
-    sub_906DA0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), weaponSlot); // G4_PTR32
+    sub_906DA0(this, weaponSlot);
 }
 
 // [97] Binary VA: 0x8dc430
@@ -233,8 +233,8 @@ void Player::updateState()
 void Player::setVehicle(Vehicle *veh)
 {
     sub_9276F0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(veh))); // G4_PTR32
+        this,
+        veh);
 }
 
 // [114] Binary VA: 0x8e1350
@@ -247,7 +247,7 @@ Vehicle *Player::getVehicle() const
 // [116] Binary VA: 0x8e77b0
 void Player::leaveCombat(bool force)
 {
-    sub_8E77B0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), force ? 1 : 0); // G4_PTR32
+    sub_8E77B0(this, force ? 1 : 0);
 }
 
 // [117] Binary VA: 0x90a270
@@ -271,7 +271,7 @@ double Player::GetReloadFactor() const
 // [123] Binary VA: 0x8db8e0
 void Player::GenerateWaypointCostFactors()
 {
-    sub_8DB8E0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DB8E0(this);
 }
 
 // [127] Binary VA: 0x8e7340
@@ -289,7 +289,7 @@ void Player::initPhysic()
 // [130] Binary VA: 0x92bdb0
 void Player::onCombat()
 {
-    sub_92BDB0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_92BDB0(this);
 }
 
 // [132] Binary VA: 0x925030 (g4r_925030)
@@ -301,7 +301,7 @@ void Player::SetFallingState()
 // [134] Binary VA: 0x92a570
 void Player::DeployParachute()
 {
-    sub_92A570(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_92A570(this);
 }
 
 // [135] Binary VA: 0x901910
@@ -313,7 +313,7 @@ void Player::DropParachute()
 // [136] Binary VA: 0x92beb0
 void Player::UpdateParachute(int32_t dt)
 {
-    sub_92BEB0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), dt); // G4_PTR32
+    sub_92BEB0(this, dt);
 }
 
 // [137] Binary VA: 0x8df580 (g4r_8df580)
@@ -325,7 +325,7 @@ void Player::vslot137_v182_parachuteAction(int32_t a)
 // [139] Binary VA: 0x900830
 void Player::SetParachuteTransparency(bool enable, float a)
 {
-    sub_900830(static_cast<int>(reinterpret_cast<uintptr_t>(this)), enable ? 1 : 0, FloatBits(a)); // G4_PTR32
+    sub_900830(this, enable ? 1 : 0, FloatBits(a));
 }
 
 // [141] Binary VA: 0x8e1c00
@@ -343,7 +343,7 @@ bool Player::isInSnipingHUD() const
 // [143] Binary VA: 0x90b960
 void Player::move(float speed, float angle)
 {
-    sub_90B960(static_cast<int>(reinterpret_cast<uintptr_t>(this)), speed, angle); // G4_PTR32
+    sub_90B960(this, speed, angle);
 }
 
 // [144] Binary VA: 0x8e7a60
@@ -397,14 +397,14 @@ bool Player::triggerEnterVehicle(bool a, Vehicle *v, bool b)
     return sub_8E6B20(
         reinterpret_cast<uint32_t *>(this),
         a ? 1 : 0,
-        static_cast<int>(reinterpret_cast<uintptr_t>(v)), // G4_PTR32
+        v,
         b ? 1 : 0) != 0;
 }
 
 // [158] Binary VA: 0x8dc480
 void Player::startThrowOutOfVehicle()
 {
-    sub_8DC480(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DC480(this);
 }
 
 // [159] Binary VA: 0x8dc4b0
@@ -423,13 +423,13 @@ void Player::initializeEnterVehicle(bool flag)
 // [161] Binary VA: 0x9589f0
 void Player::startEnterVehicle()
 {
-    sub_9589F0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_9589F0(this);
 }
 
 // [162] Binary VA: 0x8df0f0
 void Player::endEnterVehicle()
 {
-    sub_8DF0F0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DF0F0(this);
 }
 
 // [165] Binary VA: 0x9073c0 (g4r_9073c0)
@@ -450,7 +450,7 @@ void Player::moveToVehicle(Vehicle *v, bool flag)
 // [167] Binary VA: 0x90b500
 bool Player::triggerExitVehicle(bool a, bool b)
 {
-    return sub_90B500(static_cast<int>(reinterpret_cast<uintptr_t>(this)), a ? 1 : 0, b ? 1 : 0) != 0; // G4_PTR32
+    return sub_90B500(this, a ? 1 : 0, b ? 1 : 0) != 0;
 }
 
 // [168] Binary VA: 0x9127f0 (sub_9127F0 has phantom leading long double in TU16; pass 0.0L -> 0 PCH churn)
@@ -523,20 +523,20 @@ void Player::leaveCover(bool flag)
 // [181] Binary VA: 0x8dc600
 bool Player::isCovered() const
 {
-    return sub_8DC600(static_cast<int>(reinterpret_cast<uintptr_t>(this))) != 0; // G4_PTR32
+    return sub_8DC600(this) != 0;
 }
 
 // [182] Binary VA: 0x8db8a0
 void Player::setAccelerationLean(float lean)
 {
-    sub_8DB8A0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), lean); // G4_PTR32
+    sub_8DB8A0(this, lean);
 }
 
 // [184] Binary VA: 0x90ee00
 void Player::PlayFootstep(G4CowStringSlot &label)
 {
     sub_90EE00(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)),   // G4_PTR32
+        this,
         &label);
 }
 
@@ -549,7 +549,7 @@ bool Player::HasUnlimitedParachutes() const
 // [186] Binary VA: 0x95ec30
 void Player::SetUnlimitedParachutes(bool flag)
 {
-    sub_95EC30(static_cast<int>(reinterpret_cast<uintptr_t>(this)), flag ? 1 : 0); // G4_PTR32
+    sub_95EC30(this, flag ? 1 : 0);
 }
 
 // [187] Binary VA: 0x8e6950

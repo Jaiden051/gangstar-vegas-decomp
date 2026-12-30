@@ -73,7 +73,7 @@ void OnFootControlHandler::enter(float, bool)
 
 void OnFootControlHandler::exit()
 {
-    sub_9650A0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_9650A0(this);
 }
 
 bool OnFootControlHandler::entering()
@@ -100,7 +100,7 @@ void OnFootControlHandler::setTarget(LevelObject *target)
 {
     sub_9A9540(
         this,
-        static_cast<int>(reinterpret_cast<uintptr_t>(target))); // G4_PTR32
+        target);
 }
 
 LevelObject *OnFootControlHandler::getTarget() const
@@ -162,13 +162,13 @@ DrivingControlHandler::~DrivingControlHandler()
 void DrivingControlHandler::onEvent(const IEvent *evt, const EventManager *)
 {
     sub_9C79E0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         reinterpret_cast<float *>(const_cast<IEvent *>(evt)));
 }
 
 void DrivingControlHandler::enter(float, bool)
 {
-    sub_9D2ED0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_9D2ED0(this);
 }
 
 void DrivingControlHandler::exit()
@@ -190,7 +190,7 @@ void DrivingControlHandler::setTarget(LevelObject *target)
 {
     sub_9AC740(
         this,
-        static_cast<int>(reinterpret_cast<uintptr_t>(target))); // G4_PTR32
+        target);
 }
 
 LevelObject *DrivingControlHandler::getTarget() const
@@ -279,8 +279,8 @@ void FlyingControlHandler::deactivate()
 void FlyingControlHandler::setTarget(LevelObject *target)
 {
     sub_C00C10(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)),   // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(target))); // G4_PTR32
+        this,
+        target);
 }
 
 LevelObject *FlyingControlHandler::getTarget() const
@@ -319,7 +319,7 @@ void SniperControlHandler::onEvent(const IEvent *evt, const EventManager *)
 {
     sub_9EDFB0(
         0.0L,
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         reinterpret_cast<float *>(const_cast<IEvent *>(evt)));
 }
 
@@ -357,7 +357,7 @@ void SniperControlHandler::setTarget(LevelObject *target)
 {
     sub_9A9510(
         this,
-        static_cast<int>(reinterpret_cast<uintptr_t>(target))); // G4_PTR32
+        target);
 }
 
 LevelObject *SniperControlHandler::getTarget() const
@@ -429,7 +429,7 @@ void TurretControlHandler::setTarget(LevelObject *target)
 {
     sub_9AC710(
         this,
-        static_cast<int>(reinterpret_cast<uintptr_t>(target))); // G4_PTR32
+        target);
 }
 
 LevelObject *TurretControlHandler::getTarget() const

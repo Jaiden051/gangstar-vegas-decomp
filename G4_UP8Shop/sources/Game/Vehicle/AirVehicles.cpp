@@ -109,7 +109,7 @@ void Helicopter::grabSceneNode(bool load)
 
 void Helicopter::dropSceneNode()
 {
-    sub_8DCCA0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DCCA0(this);
 }
 
 int32_t Helicopter::getProperty(int32_t propId) const
@@ -125,7 +125,7 @@ void Helicopter::InitSounds()
 void Helicopter::UpdateCarSounds(int32_t dt)
 {
     sub_90F090(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         reinterpret_cast<char *>(static_cast<uintptr_t>(static_cast<uint32_t>(dt))));
 }
 
@@ -136,7 +136,7 @@ void Helicopter::playDriveSfx(uint32_t /*dt*/)
 
 void Helicopter::startDriving()
 {
-    sub_90F370(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_90F370(this);
 }
 
 void Helicopter::stopDriving()
@@ -162,7 +162,7 @@ void Helicopter::ResetBodyPosition()
 
 void Helicopter::UpdateInputs(int32_t dt)
 {
-    sub_90BF30(static_cast<int>(reinterpret_cast<uintptr_t>(this)), dt); // G4_PTR32
+    sub_90BF30(this, dt);
 }
 
 int32_t Helicopter::getVelocityDirection() const
@@ -195,7 +195,7 @@ double Helicopter::ComputeTilt(const G4Vec3f &dir)
 double Helicopter::ComputeLift(const G4Vec3f &dir)
 {
     return static_cast<double>(sub_8E0C90(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         const_cast<float *>(&dir.x)));
 }
 
@@ -239,13 +239,13 @@ void Helicopter::setMaxSpeed(const float &speed)
 void Helicopter::setMaxTorque(const float &torque)
 {
     sub_8DBE80(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         reinterpret_cast<uint32_t *>(const_cast<float *>(&torque)));
 }
 
 void Helicopter::SetupSceneNodeHierarchy()
 {
-    sub_8DC1F0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DC1F0(this);
 }
 
 const char *Helicopter::GetAnamorphicMeshHintName() const
@@ -265,7 +265,7 @@ void Helicopter::UpdateRotors(int32_t dt)
 
 void Helicopter::vslot211_v182_added(int32_t dt)
 {
-    sub_8DDF60(static_cast<int>(reinterpret_cast<uintptr_t>(this)), dt); // G4_PTR32
+    sub_8DDF60(this, dt);
 }
 
 bool Helicopter::vslot212_v182_added() const
@@ -304,12 +304,12 @@ Jetpack::~Jetpack()
 
 void Jetpack::DeclareProperties()
 {
-    sub_919050(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_919050(this);
 }
 
 void Jetpack::PostLoadProperties()
 {
-    sub_8E11D0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8E11D0(this);
 }
 
 const void *Jetpack::GetRtti() const
@@ -350,7 +350,7 @@ bool Jetpack::canDelete() const
 void Jetpack::SetPosition(const G4Vec3f &pos)
 {
     sub_8DC7E0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         reinterpret_cast<uint32_t *>(const_cast<G4Vec3f *>(&pos)));
 }
 
@@ -363,7 +363,7 @@ void Jetpack::UpdateCarSounds(int32_t dt)
 
 void Jetpack::startDriving()
 {
-    sub_8E23D0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8E23D0(this);
 }
 
 void Jetpack::stopDriving()
@@ -461,7 +461,7 @@ void Jetpack::UpdateRotors(int32_t /*dt*/)
 
 void Jetpack::vslot211_v182_added(int32_t dt)
 {
-    sub_8E6030(static_cast<int>(reinterpret_cast<uintptr_t>(this)), dt); // G4_PTR32
+    sub_8E6030(this, dt);
 }
 
 bool Jetpack::vslot212_v182_added() const
@@ -528,7 +528,7 @@ void Airplane::Update(int32_t dt)
 
 void Airplane::init()
 {
-    sub_8DBF40(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DBF40(this);
 }
 
 void Airplane::Stop()
@@ -553,12 +553,12 @@ int32_t Airplane::getProperty(int32_t propId) const
 
 void Airplane::_cleanupSounds(bool /*flag*/)
 {
-    sub_90EAE0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_90EAE0(this);
 }
 
 void Airplane::UpdateCarSounds(int32_t /*dt*/)
 {
-    sub_8DC1B0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DC1B0(this);
 }
 
 void Airplane::playDriveSfx(uint32_t /*dt*/)
@@ -568,7 +568,7 @@ void Airplane::playDriveSfx(uint32_t /*dt*/)
 
 void Airplane::startDriving()
 {
-    sub_8DCC60(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DCC60(this);
 }
 
 void Airplane::stopDriving()
@@ -622,7 +622,7 @@ double Airplane::ComputeTurn(const G4Vec3f &dir)
 double Airplane::ComputeTilt(const G4Vec3f &dir)
 {
     return static_cast<double>(sub_8E0EA0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         const_cast<float *>(&dir.x)));
 }
 
@@ -657,7 +657,7 @@ void Airplane::setMaxTorque(const float &torque)
 
 void Airplane::UpdateMaxTorque(bool flag)
 {
-    sub_8E1970(static_cast<int>(reinterpret_cast<uintptr_t>(this)), flag ? 1 : 0); // G4_PTR32
+    sub_8E1970(this, flag ? 1 : 0);
 }
 
 const char *Airplane::GetAnamorphicMeshHintName() const
@@ -715,7 +715,7 @@ VTOL::~VTOL()
 
 void VTOL::DeclareProperties()
 {
-    sub_880B60(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_880B60(this);
 }
 
 void VTOL::PostLoadProperties()
@@ -735,13 +735,13 @@ const void *VTOL::GetRttiStatic()
 
 void VTOL::Update(int32_t dt)
 {
-    sub_85C8C0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), dt); // G4_PTR32
+    sub_85C8C0(this, dt);
 }
 
 bool VTOL::isOnGround() const
 {
     // sub_8AF260 writes LOBYTE(v2) -> mask & 0xFFu!
-    return (static_cast<uint32_t>(sub_8AF260(this)) & 0xFFu) != 0; // G4_PTR32
+    return (static_cast<uint32_t>(sub_8AF260(this)) & 0xFFu) != 0;
 }
 
 double VTOL::GetWheelWidth() const
@@ -807,17 +807,17 @@ int32_t VTOL::getPhysicsState() const
 bool VTOL::ShouldPlayWingTipVFX() const
 {
     // sub_85FC40 writes LOBYTE(v2) with uninitialized upper 24 bits -> MUST mask & 0xFFu!
-    return (static_cast<uint32_t>(sub_85FC40(this)) & 0xFFu) != 0; // G4_PTR32
+    return (static_cast<uint32_t>(sub_85FC40(this)) & 0xFFu) != 0;
 }
 
 int32_t VTOL::GetJetEngineStateId() const
 {
-    return static_cast<int32_t>(sub_85FC00(this)); // G4_PTR32
+    return static_cast<int32_t>(sub_85FC00(this));
 }
 
 void VTOL::vslot213_v182_added(int32_t mode)
 {
-    sub_86B1A0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), mode); // G4_PTR32
+    sub_86B1A0(this, mode);
 }
 
 void VTOL::VerifyLayout()

@@ -315,7 +315,7 @@ const void *Car::GetRttiStatic()
 
 void Car::WarmUp()
 {
-    sub_8DCFA0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DCFA0(this);
 }
 
 void Car::Update(int32_t dt)
@@ -325,7 +325,7 @@ void Car::Update(int32_t dt)
 
 void Car::clean()
 {
-    sub_8DBF70(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DBF70(this);
 }
 
 void Car::grabSceneNode(bool load)
@@ -340,17 +340,17 @@ void Car::dropSceneNode()
 
 void Car::enable()
 {
-    sub_8DBFA0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DBFA0(this);
 }
 
 void Car::disable()
 {
-    sub_8DBFD0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DBFD0(this);
 }
 
 void Car::_cleanupSounds(bool /*flag*/)
 {
-    sub_90F4F0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_90F4F0(this);
 }
 
 void Car::SmoothRPMCurveForSound(PhysicsVehicleStatus &st, int32_t dt)
@@ -383,7 +383,7 @@ void Car::ChangeHandling(int32_t handling)
 
 void Car::UpdateCollision(int32_t dt)
 {
-    sub_8DC040(static_cast<int>(reinterpret_cast<uintptr_t>(this)), dt); // G4_PTR32
+    sub_8DC040(this, dt);
 }
 
 void Car::PostLoad(bool flag)
@@ -398,26 +398,26 @@ double Car::getMaxSpeed() const
 
 void Car::UpdateVFX(bool flag)
 {
-    sub_937490(static_cast<int>(reinterpret_cast<uintptr_t>(this)), flag ? 1 : 0); // G4_PTR32
+    sub_937490(this, flag ? 1 : 0);
 }
 
 void Car::setMaxSpeed(const float &speed)
 {
     sub_8DBD20(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         reinterpret_cast<uint32_t *>(const_cast<float *>(&speed)));
 }
 
 void Car::setMaxTorque(const float &torque)
 {
     sub_8DBD60(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         reinterpret_cast<uint32_t *>(const_cast<float *>(&torque)));
 }
 
 void Car::SetupSceneNodeHierarchy()
 {
-    sub_900410(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_900410(this);
 }
 
 const char *Car::GetAnamorphicMeshHintName() const
@@ -460,7 +460,7 @@ Hovercraft::~Hovercraft()
 
 void Hovercraft::DeclareProperties()
 {
-    sub_916E60(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_916E60(this);
 }
 
 void Hovercraft::PostLoadProperties()
@@ -480,7 +480,7 @@ const void *Hovercraft::GetRttiStatic()
 
 void Hovercraft::Update(int32_t dt)
 {
-    sub_9107D0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), dt); // G4_PTR32
+    sub_9107D0(this, dt);
 }
 
 void Hovercraft::grabSceneNode(bool load)
@@ -500,18 +500,18 @@ double Hovercraft::GetMeshUpOffset() const
 
 void Hovercraft::startDriving()
 {
-    sub_8DCBD0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DCBD0(this);
 }
 
 void Hovercraft::stopDriving()
 {
     // sub_8DC8D0 has a phantom leading long double parameter in DecompForwardDecls.h
-    sub_8DC8D0(0.0L, static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DC8D0(0.0L, this);
 }
 
 void Hovercraft::turn(bool flag, float value)
 {
-    sub_8DC000(static_cast<int>(reinterpret_cast<uintptr_t>(this)), flag ? 1 : 0, value); // G4_PTR32
+    sub_8DC000(this, flag ? 1 : 0, value);
 }
 
 bool Hovercraft::hasWheels() const
@@ -526,7 +526,7 @@ double Hovercraft::getMaxSpeed() const
 
 void Hovercraft::UpdateVFX(bool flag)
 {
-    sub_937D60(static_cast<int>(reinterpret_cast<uintptr_t>(this)), flag ? 1 : 0); // G4_PTR32
+    sub_937D60(this, flag ? 1 : 0);
 }
 
 void Hovercraft::VerifyLayout()
@@ -558,12 +558,12 @@ Boat::~Boat()
 
 void Boat::DeclareProperties()
 {
-    sub_9171F0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_9171F0(this);
 }
 
 void Boat::PostLoadProperties()
 {
-    sub_8DD080(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DD080(this);
 }
 
 const void *Boat::GetRtti() const
@@ -583,12 +583,12 @@ void Boat::WarmUp()
 
 void Boat::Update(int32_t dt)
 {
-    sub_8E0610(static_cast<int>(reinterpret_cast<uintptr_t>(this)), dt); // G4_PTR32
+    sub_8E0610(this, dt);
 }
 
 void Boat::init()
 {
-    sub_8DBF10(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DBF10(this);
 }
 
 void Boat::grabSceneNode(bool load)
@@ -620,13 +620,13 @@ void Boat::playDriveSfx(uint32_t /*dt*/)
 
 void Boat::startDriving()
 {
-    sub_8DCC10(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DCC10(this);
 }
 
 void Boat::stopDriving()
 {
     // sub_8DC910 has a phantom leading long double parameter in DecompForwardDecls.h
-    sub_8DC910(0.0L, static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DC910(0.0L, this);
 }
 
 void Boat::CreateBody()

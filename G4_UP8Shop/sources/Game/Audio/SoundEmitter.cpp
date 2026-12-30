@@ -221,7 +221,7 @@ void SoundEmitter::SetMinMaxDistance()
 // Binary VA: 0x5c3700 (non-circular forwarder to TU03)
 void SoundEmitter::RegisterEmitter()
 {
-    sub_5C3700(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_5C3700(this);
 }
 
 // ============================================================================

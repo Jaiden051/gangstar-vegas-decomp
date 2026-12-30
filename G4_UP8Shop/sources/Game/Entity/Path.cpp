@@ -32,7 +32,7 @@ Path::Path(const char *className)
 // [0] Binary VA: 0x914430
 void Path::DeclareProperties()
 {
-    sub_914430(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_914430(this);
 }
 
 // [1] Binary VA: 0x930340

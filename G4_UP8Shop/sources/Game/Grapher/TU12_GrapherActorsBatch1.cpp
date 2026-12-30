@@ -1500,8 +1500,9 @@ void sub_821440_ea821440(grapher::ActorBase::Self *a1, int a2, grapher::ActorCon
 // Function: sub_821560  (binary VA: 0x821560)
 // Original: sub_821560
 // ----------------------------------------------------------------------------
-int sub_821560(int a1, int a2)
+int sub_821560(const void *a1_ptr, int a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int result;
   uint32_t *v3;
   char *v4;

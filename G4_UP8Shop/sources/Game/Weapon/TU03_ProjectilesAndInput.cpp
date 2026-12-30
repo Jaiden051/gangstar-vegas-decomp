@@ -560,8 +560,9 @@ int sub_5A7DB0(int a1, int a2)
 // Function: sub_5A7DF0  (binary VA: 0x5a7df0)
 // Original: sub_5A7DF0
 // ----------------------------------------------------------------------------
-int sub_5A7DF0(const void *a1, int a2)
+int sub_5A7DF0(const void *a1, const void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int result;
   int v3;
 
@@ -1279,8 +1280,9 @@ int sub_5A8CB0(const void *a1_raw, int a2)
 // Function: sub_5A8CD0  (binary VA: 0x5a8cd0)
 // Original: sub_5A8CD0
 // ----------------------------------------------------------------------------
-int sub_5A8CD0(int a1)
+int sub_5A8CD0(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int result;
   int v2;
 
@@ -6699,8 +6701,9 @@ bool sub_5B23D0(int a1, float a2, char a3)
 // Function: sub_5B2500  (binary VA: 0x5b2500)
 // Original: sub_5B2500
 // ----------------------------------------------------------------------------
-int sub_5B2500(int a1)
+int sub_5B2500(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v1;
   int v2;
   int v3;
@@ -14838,8 +14841,9 @@ int sub_5C0290(int a1, int32_t a2)
 // Function: sub_5C1160  (binary VA: 0x5c1160)
 // Original: sub_5C1160
 // ----------------------------------------------------------------------------
-int sub_5C1160(const void *a1, int a2)
+int sub_5C1160(const void *a1, const void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   if ( a2 == 0 )
     return 0;
   if ( byte_20D43C1 != 0 && sub_5EE7E0(a2) != 0 )
@@ -15499,8 +15503,9 @@ int sub_5C1B80(int a1)
 // Function: sub_5C2070  (binary VA: 0x5c2070)
 // Original: sub_5C2070
 // ----------------------------------------------------------------------------
-int sub_5C2070(int a1)
+int sub_5C2070(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   sub_91B080(a1);
   sub_5F1C10(a1, "projectileOID", a1 + 564, 0);
   return sub_5F1C10(a1, "damageFilterFlags", a1 + 568, 0);
@@ -15613,8 +15618,9 @@ int sub_5C21B0(uint32_t *a1)
 // Function: sub_5C23F0  (binary VA: 0x5c23f0)
 // Original: sub_5C23F0
 // ----------------------------------------------------------------------------
-int sub_5C23F0(int a1)
+int sub_5C23F0(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v2;
   bool v3;
   uint32_t *v4;
@@ -16167,8 +16173,9 @@ LABEL_5:
 // Function: sub_5C3700  (binary VA: 0x5c3700)
 // Original: sub_5C3700
 // ----------------------------------------------------------------------------
-int sub_5C3700(int a1)
+int sub_5C3700(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   char *v1;
   int v2;
   int result;
@@ -18954,8 +18961,9 @@ int sub_5CB170(int a1, int a2)
 // Function: sub_5CB280  (binary VA: 0x5cb280)
 // Original: sub_5CB280
 // ----------------------------------------------------------------------------
-int sub_5CB280(int a1, const void *a2_raw)
+int sub_5CB280(const void *a1_ptr, const void *a2_raw)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   char *v2;
   int *v3;
@@ -40505,8 +40513,9 @@ void g4_std::Rb_tree_unsigned_int_pair_unsign_4f95e8::M_erase(const void *a1, ui
 // Function: sub_5FB060  (binary VA: 0x5fb060)
 // Original: sub_5FB060
 // ----------------------------------------------------------------------------
-volatile int32_t * sub_5FB060(int a1)
+volatile int32_t * sub_5FB060(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v1;
   int v2;
   volatile int32_t *v3;

@@ -322,13 +322,13 @@ void PhysicsCollision::CleanPhysicsBox()
 // Binary VA: 0x6a4720
 void PhysicsCollision::CleanCollisionInputs()
 {
-    sub_6A4720(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_6A4720(this);
 }
 
 // Binary VA: 0x683680
 bool PhysicsCollision::IsDestructible() const
 {
-    return sub_683680(static_cast<int>(reinterpret_cast<uintptr_t>(this))) != 0; // G4_PTR32
+    return sub_683680(this) != 0;
 }
 
 // Binary VA: 0x6836c0
@@ -358,7 +358,7 @@ PhysicsCharacterCollision::~PhysicsCharacterCollision()
 // Binary VA: 0x68ad60
 void PhysicsCharacterCollision::ProcessCollision()
 {
-    sub_68AD60(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_68AD60(this);
 }
 
 // ============================================================================
@@ -414,7 +414,7 @@ void PhysicsContactListener::contactPointCallback(const hkpContactPointEvent &e)
 {
     sub_6B5EC0(
         0.0L,
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         reinterpret_cast<uint32_t *>(const_cast<hkpContactPointEvent *>(&e)));
 }
 
@@ -676,7 +676,7 @@ PhysicsExplosion::~PhysicsExplosion()
 {
     sub_664630(
         static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m_world)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+        this);
 }
 
 // Binary VA: 0x6837e0

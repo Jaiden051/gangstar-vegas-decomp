@@ -482,7 +482,7 @@ found_f:
         }
         else
         {
-            sub_7F8290(static_cast<int>(reinterpret_cast<uintptr_t>(pairBuf)), a1 + 1, &kv.k);
+            sub_7F8290(pairBuf, a1 + 1, &kv.k);
             node = pairBuf[0];
         }
     }
@@ -500,7 +500,7 @@ found_f:
             uint32_t dec = static_cast<uint32_t>(sub_1904940(static_cast<int>(node)));
             if (t <= *reinterpret_cast<float *>(static_cast<uintptr_t>(dec + 16)))
             {
-                sub_7F8290(static_cast<int>(reinterpret_cast<uintptr_t>(pairBuf)), a1 + 1, &kv.k);
+                sub_7F8290(pairBuf, a1 + 1, &kv.k);
                 node = pairBuf[0];
             }
             else if (*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(dec + 12)) != 0)
@@ -605,7 +605,7 @@ found_v2:
         }
         else
         {
-            sub_7F83D0(static_cast<int>(reinterpret_cast<uintptr_t>(pairBuf)), a1 + 1, &kv.k);
+            sub_7F83D0(pairBuf, a1 + 1, &kv.k);
             node = pairBuf[0];
         }
     }
@@ -623,7 +623,7 @@ found_v2:
             uint32_t dec = static_cast<uint32_t>(sub_1904940(static_cast<int>(node)));
             if (t <= *reinterpret_cast<float *>(static_cast<uintptr_t>(dec + 16)))
             {
-                sub_7F83D0(static_cast<int>(reinterpret_cast<uintptr_t>(pairBuf)), a1 + 1, &kv.k);
+                sub_7F83D0(pairBuf, a1 + 1, &kv.k);
                 node = pairBuf[0];
             }
             else if (*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(dec + 12)) != 0)
@@ -727,7 +727,7 @@ found_v3:
         }
         else
         {
-            sub_7F86C0(static_cast<int>(reinterpret_cast<uintptr_t>(pairBuf)), a1 + 1, &kv.k);
+            sub_7F86C0(pairBuf, a1 + 1, &kv.k);
             node = pairBuf[0];
         }
     }
@@ -745,7 +745,7 @@ found_v3:
             uint32_t dec = static_cast<uint32_t>(sub_1904940(static_cast<int>(node)));
             if (t <= *reinterpret_cast<float *>(static_cast<uintptr_t>(dec + 16)))
             {
-                sub_7F86C0(static_cast<int>(reinterpret_cast<uintptr_t>(pairBuf)), a1 + 1, &kv.k);
+                sub_7F86C0(pairBuf, a1 + 1, &kv.k);
                 node = pairBuf[0];
             }
             else if (*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(dec + 12)) != 0)

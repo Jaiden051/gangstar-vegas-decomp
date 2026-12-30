@@ -677,7 +677,7 @@ DayTime::~DayTime()
 // Binary VA: 0x9274b0
 void DayTime::update(int dt)
 {
-    sub_9274B0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), dt); // G4_PTR32
+    sub_9274B0(this, dt);
 }
 
 // ============================================================================

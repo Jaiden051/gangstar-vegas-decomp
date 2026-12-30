@@ -67,7 +67,7 @@ NPC::NPC(const char *className)
 // [0] Binary VA: 0x919ba0
 void NPC::DeclareProperties()
 {
-    sub_919BA0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_919BA0(this);
 }
 
 // [1] Binary VA: 0x902ca0
@@ -113,7 +113,7 @@ void NPC::Update(int32_t dt)
 // [7] Binary VA: 0x8dd650
 void NPC::DBG_Draw()
 {
-    sub_8DD650(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DD650(this);
 }
 
 // [8] Binary VA: 0x8e29c0
@@ -131,13 +131,13 @@ void NPC::init()
 // [17] Binary VA: 0x8dc330
 void NPC::clean()
 {
-    sub_8DC330(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DC330(this);
 }
 
 // [20] Binary VA: 0x902b40
 void NPC::grabSceneNode(bool load)
 {
-    sub_902B40(static_cast<int>(reinterpret_cast<uintptr_t>(this)), load ? 1 : 0); // G4_PTR32
+    sub_902B40(this, load ? 1 : 0);
 }
 
 // [21] Binary VA: 0x8dd810
@@ -149,34 +149,34 @@ void NPC::dropSceneNode()
 // [22] Binary VA: 0x8ee8f0
 void NPC::DoOnSpawn(bool flag)
 {
-    sub_8EE8F0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), flag ? 1 : 0); // G4_PTR32
+    sub_8EE8F0(this, flag ? 1 : 0);
 }
 
 // [24] Binary VA: 0x910ac0
 void NPC::OnDespawn()
 {
-    sub_910AC0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_910AC0(this);
 }
 
 // [25] Binary VA: 0x8dd680
 void NPC::enable()
 {
-    sub_8DD680(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8DD680(this);
 }
 
 // [26] Binary VA: 0x8f2130
 void NPC::disable()
 {
-    sub_8F2130(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8F2130(this);
 }
 
 // [32] Binary VA: 0x927b20
 void NPC::notifyTargeted(bool targeted, Character *by)
 {
     sub_927B20(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         targeted ? 1 : 0,
-        static_cast<int>(reinterpret_cast<uintptr_t>(by)));  // G4_PTR32
+        by);
 }
 
 // [35] Binary VA: 0x913f10
@@ -211,7 +211,7 @@ void NPC::die(bool ragdoll, bool force)
 // [112] Binary VA: 0x92e8f0
 void NPC::updateState()
 {
-    sub_92E8F0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_92E8F0(this);
 }
 
 // [128] Binary VA: 0x8dd720
@@ -235,7 +235,7 @@ bool NPC::isTaggedForKill()
 // [188] Binary VA: 0x95f6d0
 bool NPC::isTargetable()
 {
-    return (static_cast<uint32_t>(sub_95F6D0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) & 0xFFu) != 0; // G4_PTR32
+    return (static_cast<uint32_t>(sub_95F6D0(this)) & 0xFFu) != 0;
 }
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===

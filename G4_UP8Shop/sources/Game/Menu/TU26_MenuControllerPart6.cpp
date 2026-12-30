@@ -821,8 +821,10 @@ void sub_C00AA0(uint32_t *a1)
 // Function: sub_C00C10  (binary VA: 0xc00c10)
 // Original: sub_C00C10
 // ----------------------------------------------------------------------------
-void sub_C00C10(int a1, int a2)
+void sub_C00C10(const void *a1_ptr, const void *a2_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a2 = (int)(uintptr_t)a2_ptr;
   int v2;
   int v3;
   int v4;

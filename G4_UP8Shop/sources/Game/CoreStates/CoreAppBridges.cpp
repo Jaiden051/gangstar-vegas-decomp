@@ -190,7 +190,7 @@ void WorldPart::PostLoadProperties()
 // Binary VA: 0x5fb1d0 (D1) / 0x5fb4b0 (D0)
 WorldPart::~WorldPart()
 {
-    sub_5FB060(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_5FB060(this);
 
     g4_std::string::Destroy(&m_roadMapInfo);
     g4_std::string::Destroy(&m_roadMap);

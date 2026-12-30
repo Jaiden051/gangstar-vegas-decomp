@@ -21,7 +21,7 @@ inline bool UnequipCommon(Inventory *self, int32_t slot)
         return false;
 
     WeaponryManager *wm = WeaponryManager::GetInstance();
-    sub_78D050(static_cast<int>(reinterpret_cast<uintptr_t>(wm)), static_cast<int>(weaponPtr)); // G4_PTR32
+    sub_78D050(wm, static_cast<int>(weaponPtr));
     sub_962000(&weapons[slot], 0);
     return true;
 }
@@ -131,7 +131,7 @@ void Inventory::Release()
         {
             uint32_t weaponPtr = begin[i];
             WeaponryManager *wm = WeaponryManager::GetInstance();
-            sub_78D050(static_cast<int>(reinterpret_cast<uintptr_t>(wm)), static_cast<int>(weaponPtr)); // G4_PTR32
+            sub_78D050(wm, static_cast<int>(weaponPtr));
             sub_962000(&static_cast<uint32_t *>(m_weapons.m_start)[i], 0);
             begin = static_cast<uint32_t *>(m_weapons.m_start);
         }

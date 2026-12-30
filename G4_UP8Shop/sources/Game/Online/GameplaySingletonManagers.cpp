@@ -203,8 +203,8 @@ void AchievementManager::Trophies::Reset()
 void AchievementManager::Trophies::TestCounterUnlock(const StatCounters &counters)
 {
     sub_7F4710(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(&counters))); // G4_PTR32
+        this,
+        &counters);
 }
 
 // Binary VA: 0x7f4640
@@ -213,7 +213,7 @@ bool AchievementManager::Trophies::IsUnlockedOnLoading(int index, const StatCoun
     return sub_7F4640(
         this,
         index,
-        static_cast<int>(reinterpret_cast<uintptr_t>(&counters))) != 0; // G4_PTR32
+        &counters) != 0;
 }
 
 // Binary VA: 0x814400 (x86 never reads `this`; keep DFD int16_t sig for zero PCH rebuild)
@@ -271,8 +271,8 @@ void AchievementManager::Tattoos::Reset()
 void AchievementManager::Tattoos::TestCounterUnlock(const StatCounters &counters)
 {
     sub_7F5950(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(&counters))); // G4_PTR32
+        this,
+        &counters);
 }
 
 // Binary VA: 0x813890

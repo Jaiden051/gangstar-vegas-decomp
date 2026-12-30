@@ -160,7 +160,7 @@ bool DeliverySideMission::pickUp(const G4Vec3f &pos, int32_t &outTimeMs, float &
     return (static_cast<uint8_t>(sub_65C790(
         this,
         &pos,
-        static_cast<int>(reinterpret_cast<uintptr_t>(&outTimeMs)), // G4_PTR32
+        &outTimeMs,
         &outMoney)) != 0);
 }
 

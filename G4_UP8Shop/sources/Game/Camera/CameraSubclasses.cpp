@@ -177,7 +177,7 @@ void VehicleCamera::enter()
 {
     if (!m_isActive && m_target.ptr != nullptr)
     {
-        sub_886660(0.0L, static_cast<int>(reinterpret_cast<uintptr_t>(m_target.ptr))); // G4_PTR32
+        sub_886660(0.0L, m_target.ptr);
         m_isActive = true;
     }
 }
@@ -298,7 +298,7 @@ void FlyingCamera::enter()
 {
     if (!m_isActive && m_target.ptr != nullptr)
     {
-        sub_886660(0.0L, static_cast<int>(reinterpret_cast<uintptr_t>(m_target.ptr))); // G4_PTR32
+        sub_886660(0.0L, m_target.ptr);
         m_isActive = true;
     }
 }

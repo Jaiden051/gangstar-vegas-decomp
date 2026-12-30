@@ -178,7 +178,7 @@ bool HudScreen::isUsed(int touchId) const
 // Binary VA: 0x808bb0 (kept in TU11)
 void HudScreen::OnProcessTouch(int touchId)
 {
-    sub_808BB0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<unsigned int>(touchId)); // G4_PTR32
+    sub_808BB0(this, static_cast<unsigned int>(touchId));
 }
 
 // Binary VA: 0x8092b0
@@ -283,7 +283,7 @@ void HudScreen::endDrag()
 // Binary VA: 0x80c1a0 (kept in TU11)
 void HudScreen::singleTap(int x, int y)
 {
-    sub_80C1A0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), x, y); // G4_PTR32
+    sub_80C1A0(this, x, y);
 }
 
 // ============================================================================
@@ -350,7 +350,7 @@ SlideControl::~SlideControl() = default;
 void SlideControl::update(int dt)
 {
     (void)dt;
-    sub_7F8AE0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_7F8AE0(this);
 }
 
 // Binary VA: 0x7f4b40

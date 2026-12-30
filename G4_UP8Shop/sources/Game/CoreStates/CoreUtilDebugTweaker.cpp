@@ -295,7 +295,7 @@ void DP_Targeting::onKeyboardInput(const void *ev)
 {
     sub_A890B0(
         this,
-        static_cast<int>(reinterpret_cast<uintptr_t>(ev)));  // G4_PTR32
+        ev);
 }
 
 void DP_Targeting::draw(void *)
@@ -324,7 +324,7 @@ void DP_Bike::onKeyboardInput(const void *ev)
 {
     sub_A88A90(
         this,
-        static_cast<int>(reinterpret_cast<uintptr_t>(ev)));  // G4_PTR32
+        ev);
 }
 
 void DP_Driving::VerifyLayout()
@@ -346,7 +346,7 @@ DP_Driving::DP_Driving()
 
 void DP_Driving::activate()
 {
-    sub_A8DAC0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_A8DAC0(this);
 }
 
 void DP_Driving::deactivate()
@@ -376,7 +376,7 @@ void DP_Melee::onKeyboardInput(const void *ev)
 {
     sub_A88650(
         this,
-        static_cast<int>(reinterpret_cast<uintptr_t>(ev)));  // G4_PTR32
+        ev);
 }
 
 // ============================================================================

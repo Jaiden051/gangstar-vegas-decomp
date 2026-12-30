@@ -100,7 +100,7 @@ CoverObject::CoverObject(const char *className)
 // Binary VA: 0x8e58e0 (non-circular forwarder to TU16)
 void CoverObject::DeclareProperties()
 {
-    sub_8E58E0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8E58E0(this);
 }
 
 // Binary VA: 0x8dd1c0
@@ -248,7 +248,7 @@ Exoskeleton::Exoskeleton(const char *className)
 // Binary VA: 0x91b470 (non-circular forwarder to TU16)
 void Exoskeleton::DeclareProperties()
 {
-    sub_91B470(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_91B470(this);
 }
 
 // Binary VA: 0x95ef70
@@ -367,7 +367,7 @@ Arrow::Arrow(const char *className)
 // Binary VA: 0x6235d0 (non-circular forwarder to TU04)
 void Arrow::DeclareProperties()
 {
-    sub_6235D0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_6235D0(this);
 }
 
 // Binary VA: 0x6531b0
@@ -526,7 +526,7 @@ Cannonball::Cannonball(const char *className)
 // Binary VA: 0x623b20 (non-circular forwarder to TU04)
 void Cannonball::DeclareProperties()
 {
-    sub_623B20(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_623B20(this);
 }
 
 // Binary VA: 0x653220

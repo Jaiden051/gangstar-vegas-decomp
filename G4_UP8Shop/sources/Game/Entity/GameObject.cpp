@@ -67,7 +67,7 @@ GameObject::~GameObject()
     sub_AB2FA0(static_cast<int>(reinterpret_cast<uintptr_t>(soundMgr)),
                2,
                reinterpret_cast<vox::EmitterHandle::Self *>(&m_ambientEmitter),
-               0); // G4_PTR32
+               0);
     G4_VCALL<void>(this, 360);
     if (m_physicsBody != nullptr)
         G4_VCALL<void>(m_physicsBody, 4);
@@ -168,7 +168,7 @@ void GameObject::UpdateAmbient3dSound()
 // [20] Binary VA: 0x8e27b0 (kept intact in TU16)
 void GameObject::grabSceneNode(bool load)
 {
-    sub_8E27B0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), load ? 1u : 0u); // G4_PTR32
+    sub_8E27B0(this, load ? 1u : 0u);
 }
 
 // [21] Binary VA: 0x8dd250

@@ -4854,8 +4854,9 @@ int sub_71EDC0(int a1)
 // Function: sub_71F9F0  (binary VA: 0x71f9f0)
 // Original: sub_71F9F0
 // ----------------------------------------------------------------------------
-int sub_71F9F0(int a1)
+int sub_71F9F0(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v1;
   bool v2;
   char *v3;
@@ -4897,8 +4898,9 @@ int sub_71F9F0(int a1)
 // Function: sub_71FB30  (binary VA: 0x71fb30)
 // Original: sub_71FB30
 // ----------------------------------------------------------------------------
-int sub_71FB30(int a1)
+int sub_71FB30(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v1;
   uint32_t *v2;
   bool v3;
@@ -4957,8 +4959,9 @@ int sub_71FB30(int a1)
 // Function: sub_71FD10  (binary VA: 0x71fd10)
 // Original: sub_71FD10
 // ----------------------------------------------------------------------------
-int sub_71FD10(int a1)
+int sub_71FD10(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v1;
   bool v2;
   char *v3;
@@ -33250,8 +33253,9 @@ char sub_75D130(float *a1, int a2)
 // Function: sub_75D280  (binary VA: 0x75d280)
 // Original: sub_75D280
 // ----------------------------------------------------------------------------
-char sub_75D280(int a1, int a2)
+char sub_75D280(const void *a1_ptr, int a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v2;
   int *v3;
   int *v4;
@@ -33446,8 +33450,9 @@ char sub_75D5E0(float *a1, int a2)
 // Function: sub_75D750  (binary VA: 0x75d750)
 // Original: sub_75D750
 // ----------------------------------------------------------------------------
-int sub_75D750(int a1)
+int sub_75D750(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int result;
   int v2;
   int *v3;
@@ -33518,8 +33523,9 @@ void sub_75D940(int a1)
 // Function: sub_75DB30  (binary VA: 0x75db30)
 // Original: sub_75DB30
 // ----------------------------------------------------------------------------
-char * sub_75DB30(int a1)
+char * sub_75DB30(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v2;
   int *v3;
   int *v4;

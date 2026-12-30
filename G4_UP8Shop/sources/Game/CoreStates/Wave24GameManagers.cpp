@@ -322,7 +322,7 @@ GameObjectInterface *GameObjectManager::Remove(GameObjectInterface *obj)
     return reinterpret_cast<GameObjectInterface *>(static_cast<uintptr_t>(
         sub_5A7DF0(
             this,
-            static_cast<int>(reinterpret_cast<uintptr_t>(obj)))));
+            obj)));
 }
 
 // Binary VA: 0x5c1160 (one-way delegation to TU03 body)
@@ -331,7 +331,7 @@ GameObjectInterface *GameObjectManager::RemoveAndDestroy(GameObjectInterface *ob
     return reinterpret_cast<GameObjectInterface *>(static_cast<uintptr_t>(
         sub_5C1160(
             this,
-            static_cast<int>(reinterpret_cast<uintptr_t>(obj)))));
+            obj)));
 }
 
 GameObjectManager *GameObjectManager::GetInstance()
@@ -709,7 +709,7 @@ bool PhysicsWorld::SetPushControl(PhysicsBody *body, float a, float b, int32_t s
 {
     return sub_672F00(
         reinterpret_cast<uint32_t *>(this),
-        static_cast<int>(reinterpret_cast<uintptr_t>(body)), // G4_PTR32
+        body,
         FloatToIntBits(a),
         FloatToIntBits(b),
         step,
@@ -721,7 +721,7 @@ void PhysicsWorld::RemovePushControl(PhysicsBody *body)
 {
     sub_672E60(
         this,
-        static_cast<int>(reinterpret_cast<uintptr_t>(body)));
+        body);
 }
 
 // Binary VA: 0x657f50 (one-way delegation to TU05)
@@ -759,7 +759,7 @@ PhysicsStateManager *PhysicsWorld::GetStateManager(const char *name) const
 {
     return reinterpret_cast<PhysicsStateManager *>(static_cast<uintptr_t>(
         sub_65B3F0(
-            static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+            this,
             const_cast<char *>(name))));
 }
 
@@ -767,7 +767,7 @@ PhysicsStateManager *PhysicsWorld::GetStateManager(const char *name) const
 void PhysicsWorld::RemoveStateManager(const char *name)
 {
     sub_65B510(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         const_cast<char *>(name));
 }
 

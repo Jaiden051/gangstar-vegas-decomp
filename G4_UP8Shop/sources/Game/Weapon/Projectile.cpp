@@ -142,13 +142,13 @@ const void *Projectile::GetRttiStatic()
 // [0] Binary VA: 0x5c2070 (kept intact in TU03)
 void Projectile::DeclareProperties()
 {
-    sub_5C2070(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_5C2070(this);
 }
 
 // [1] Binary VA: 0x5a8cd0 (kept intact in TU03)
 void Projectile::PostLoadProperties()
 {
-    sub_5A8CD0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_5A8CD0(this);
 }
 
 // [4] Binary VA: 0x5e6700

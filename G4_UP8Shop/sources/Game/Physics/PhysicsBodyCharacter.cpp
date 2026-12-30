@@ -234,7 +234,7 @@ void *PhysicsBody::getUserData()
 bool PhysicsBody::CreateCollision(const PhysicsBodyCInfo &info)
 {
     return sub_685A80(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         &info) != 0;
 }
 
@@ -991,7 +991,7 @@ void PhysicsHavokCharacterBody::setLinearVelocity(const G4Vec3f &vel, float dt)
 {
     sub_685240(
         this,
-        static_cast<int>(reinterpret_cast<uintptr_t>(&vel)), // G4_PTR32
+        &vel,
         dt);
 }
 
@@ -1001,7 +1001,7 @@ void PhysicsHavokCharacterBody::checkSupport(float dt, PhysicsSurfaceInfo &outIn
     sub_681FB0(
         this,
         dt,
-        static_cast<int>(reinterpret_cast<uintptr_t>(&outInfo))); // G4_PTR32
+        &outInfo);
 }
 
 // Binary VA: 0x684f10

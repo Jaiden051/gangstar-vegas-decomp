@@ -12571,8 +12571,9 @@ int sub_78D010(int64_t a1, int a2)
 // Function: sub_78D050  (binary VA: 0x78d050)
 // Original: sub_78D050
 // ----------------------------------------------------------------------------
-int sub_78D050(int a1, int a2)
+int sub_78D050(const void *a1_ptr, int a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_78d050)((uint32_t)a1, (uint32_t)a2);
 }
 

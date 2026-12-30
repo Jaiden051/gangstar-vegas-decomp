@@ -72,8 +72,8 @@ void CharacterAnimator::VerifyLayout()
 CharacterAnimator::CharacterAnimator(Character *owner)
 {
     sub_9A16B0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)),  // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(owner))); // G4_PTR32
+        this,
+        owner);
 }
 
 // Extracted from Character::~Character (TU17 sub_9B1240 lines 34368..34388)
@@ -280,7 +280,7 @@ void Character::setProperty(int32_t propId, int32_t value)
 // [33] Binary VA: 0x9656a0
 void Character::onSetLod(uint8_t lod)
 {
-    sub_9656A0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), lod); // G4_PTR32
+    sub_9656A0(this, lod);
 }
 
 // [34] Binary VA: 0x9abdf0
@@ -351,7 +351,7 @@ bool Character::isDead() const
 // [53] Binary VA: 0x9656d0
 bool Character::isAlive() const
 {
-    return sub_9656D0(static_cast<int>(reinterpret_cast<uintptr_t>(this))) != 0; // G4_PTR32
+    return sub_9656D0(this) != 0;
 }
 
 // [54] Binary VA: 0x96d740 (softfp double, g4r_96d740)
@@ -365,7 +365,7 @@ G4Vec3f Character::getLinearVelocity() const
 {
     G4Vec3f out;
     sub_96D6D0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(&out)), // G4_PTR32
+        &out,
         const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(this)));
     return out;
 }
@@ -374,7 +374,7 @@ G4Vec3f Character::getLinearVelocity() const
 void *Character::getSkinMesh()
 {
     return reinterpret_cast<void *>(
-        static_cast<uintptr_t>(sub_95F540(static_cast<int>(reinterpret_cast<uintptr_t>(this))))); // G4_PTR32
+        static_cast<uintptr_t>(sub_95F540(this))); // G4_PTR32
 }
 
 // [59] Binary VA: 0x95eaa0
@@ -399,7 +399,7 @@ bool Character::WasAttackedThisFrame() const
 // [66] Binary VA: 0x95ea50
 void Character::setSpawnType(int32_t spawnType)
 {
-    sub_95EA50(static_cast<int>(reinterpret_cast<uintptr_t>(this)), spawnType); // G4_PTR32
+    sub_95EA50(this, spawnType);
 }
 
 // [67] Binary VA: 0x9658c0
@@ -424,7 +424,7 @@ void Character::SetPosition(const G4Vec3f &pos)
 void Character::moveTo(const G4Vec3f &pos, const G4Quatf &rot)
 {
     sub_9FFC40(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)),  // G4_PTR32
+        this,
         &pos,
         &rot);
 }
@@ -481,13 +481,13 @@ void Character::onSetWeapon(int32_t weaponSlot)
 // [92] Binary VA: 0x95e9d0
 void Character::ResetLastDamageFilter()
 {
-    sub_95E9D0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_95E9D0(this);
 }
 
 // [93] Binary VA: 0x95ea00
 void Character::SetWasAttackedThisFrame(bool flag)
 {
-    sub_95EA00(static_cast<int>(reinterpret_cast<uintptr_t>(this)), flag ? 1 : 0); // G4_PTR32
+    sub_95EA00(this, flag ? 1 : 0);
 }
 
 // [94] Binary VA: 0x95ea20 (softfp double)
@@ -553,7 +553,7 @@ void Character::tilt(float pitch, float roll)
 // [104] Binary VA: 0x9a2440
 void Character::snapToTarget()
 {
-    sub_9A2440(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_9A2440(this);
 }
 
 // [105] Binary VA: 0x9e17e0
@@ -669,13 +669,13 @@ double Character::GetReloadFactor() const
 // [122] Binary VA: 0x965e90
 void Character::GenerateNavMeshCostFactors()
 {
-    sub_965E90(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_965E90(this);
 }
 
 // [123] Binary VA: 0x965380
 void Character::GenerateWaypointCostFactors()
 {
-    sub_965380(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_965380(this);
 }
 
 // [124] Binary VA: 0x9654d0 (softfp double)
@@ -683,7 +683,7 @@ double Character::GetNavMeshCostToNeighbor(NavMeshPathFindingNode *node, int32_t
 {
     (void)b;
     return static_cast<double>(sub_9654D0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         node,
         a,
         cost));
@@ -825,8 +825,8 @@ bool Character::canDetect(LevelObject *obj)
 double Character::getThreatFactor(LevelObject *obj)
 {
     return static_cast<double>(sub_971990(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(obj)))); // G4_PTR32
+        this,
+        obj));
 }
 
 // [146] Binary VA: 0x95eb50 (nop)
@@ -848,7 +848,7 @@ void Character::vslot148_v182_resetWeaponInventory(bool flag)
 // [149] Binary VA: 0x95eb80
 void Character::setBusted(bool busted)
 {
-    sub_95EB80(static_cast<int>(reinterpret_cast<uintptr_t>(this)), busted ? 1 : 0); // G4_PTR32
+    sub_95EB80(this, busted ? 1 : 0);
 }
 
 // [150] Binary VA: 0x992c50
@@ -876,15 +876,15 @@ bool Character::checkVehicleInteractionAndDistance(Vehicle *v, float &outDist) c
 // [153] Binary VA: 0x9ea430
 void Character::openVehicleDoor(Vehicle *v)
 {
-    sub_9EA430(static_cast<int>(reinterpret_cast<uintptr_t>(this)), reinterpret_cast<uint32_t *>(v)); // G4_PTR32
+    sub_9EA430(this, reinterpret_cast<uint32_t *>(v)); // G4_PTR32
 }
 
 // [154] Binary VA: 0x9ea080
 void Character::closeVehicleDoor(Vehicle *v)
 {
     sub_9EA080(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(v)));   // G4_PTR32
+        this,
+        v);
 }
 
 // [155] Binary VA: 0x9e1220
@@ -892,7 +892,7 @@ void Character::forceVehicleDoor(Vehicle *v, int32_t door)
 {
     sub_9E1220(
         reinterpret_cast<uint32_t *>(this),
-        static_cast<int>(reinterpret_cast<uintptr_t>(v)), // G4_PTR32
+        v,
         door);
 }
 
@@ -1057,7 +1057,7 @@ void Character::takeCover(bool flag)
 // [180] Binary VA: 0x9595c0
 void Character::leaveCover(bool flag)
 {
-    sub_9595C0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), flag ? 1 : 0); // G4_PTR32
+    sub_9595C0(this, flag ? 1 : 0);
 }
 
 // [181] Binary VA: 0x9660f0

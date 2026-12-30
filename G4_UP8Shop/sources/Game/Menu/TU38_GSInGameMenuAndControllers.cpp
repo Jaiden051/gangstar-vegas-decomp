@@ -1251,8 +1251,9 @@ unsigned int sub_C28D30(unsigned int a1, int a2, float a3, char a4, char a5, flo
 // Function: sub_C294C0  (binary VA: 0xc294c0)
 // Original: sub_C294C0
 // ----------------------------------------------------------------------------
-void sub_C294C0(int a1, int a2, float a3)
+void sub_C294C0(const void *a1_ptr, int a2, float a3)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int *v3;
   int *v4;
   unsigned int v5;

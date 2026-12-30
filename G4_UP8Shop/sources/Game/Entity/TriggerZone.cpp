@@ -324,7 +324,7 @@ void TriggerZone::OnMenuEvent(int32_t eventId, int32_t param)
 // [92] Binary VA: 0x75d750 (kept intact in TU09)
 void TriggerZone::LoadVisual()
 {
-    sub_75D750(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_75D750(this);
 }
 
 // [93] Binary VA: 0x71b880 (g4r_71b880)
@@ -398,7 +398,7 @@ LocationZone::~LocationZone() = default;
 // [0] Binary VA: 0x71fd10 (kept intact in TU09)
 void LocationZone::DeclareProperties()
 {
-    sub_71FD10(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_71FD10(this);
 }
 
 // [1] Binary VA: 0x714ed0
@@ -464,7 +464,7 @@ RealEstateZone::~RealEstateZone() = default;
 // [0] Binary VA: 0x71f9f0 (kept intact in TU09)
 void RealEstateZone::DeclareProperties()
 {
-    sub_71F9F0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_71F9F0(this);
 }
 
 // [1] Binary VA: 0x714f60
@@ -486,7 +486,7 @@ const void *RealEstateZone::GetRttiStatic()
 // [6] Binary VA: 0x75d280 (kept intact in TU09)
 void RealEstateZone::Update(int32_t dt)
 {
-    sub_75D280(static_cast<int>(reinterpret_cast<uintptr_t>(this)), dt); // G4_PTR32
+    sub_75D280(this, dt);
 }
 
 // [43] Binary VA: 0x718890
@@ -520,7 +520,7 @@ void RealEstateZone::OnMenuEvent(int32_t eventId, int32_t param)
 // [92] Binary VA: 0x75db30 (kept intact in TU09)
 void RealEstateZone::LoadVisual()
 {
-    sub_75DB30(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_75DB30(this);
 }
 
 // [98] Binary VA: 0x71b530 (g4r_71b530)
@@ -563,7 +563,7 @@ MissionZone::~MissionZone()
 // [0] Binary VA: 0x71fb30 (kept intact in TU09)
 void MissionZone::DeclareProperties()
 {
-    sub_71FB30(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_71FB30(this);
 }
 
 // [1] Binary VA: 0x76fc50

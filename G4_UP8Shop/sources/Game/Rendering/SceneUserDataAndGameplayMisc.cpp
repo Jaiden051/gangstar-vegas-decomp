@@ -458,7 +458,7 @@ int32_t JetpackPhaseNode1::Evaluate(void *ctx)
 {
     return static_cast<int32_t>(reinterpret_cast<uintptr_t>(sub_8FC9D0(
         this,
-        static_cast<int>(reinterpret_cast<uintptr_t>(ctx))))); // G4_PTR32
+        ctx)));
 }
 
 void *JetpackPhaseNode1::CreateNextPhase()
@@ -481,7 +481,7 @@ int32_t JetpackPhaseNode2::Evaluate(void *ctx)
 {
     return static_cast<int32_t>(reinterpret_cast<uintptr_t>(sub_8FDB80(
         this,
-        static_cast<int>(reinterpret_cast<uintptr_t>(ctx))))); // G4_PTR32
+        ctx)));
 }
 
 void *JetpackPhaseNode2::CreateNextPhase()
@@ -504,7 +504,7 @@ int32_t JetpackPhaseNode3::Evaluate(void *ctx)
 {
     return static_cast<int32_t>(reinterpret_cast<uintptr_t>(sub_8FC280(
         this,
-        static_cast<int>(reinterpret_cast<uintptr_t>(ctx))))); // G4_PTR32
+        ctx)));
 }
 
 // Binary VA: 0x8db7f0
@@ -591,7 +591,7 @@ void TimedRewardListener::OnTimeBasedEvent(int32_t eventId, int32_t /*param*/)
         static_cast<int>(reinterpret_cast<uintptr_t>(bus)),
         ev,
         static_cast<int>(reinterpret_cast<uintptr_t>(tmpVec)),
-        0); // G4_PTR32
+        0);
     if (tmpVec[0] != 0)
         sub_4EB870(tmpVec[0]);
 }

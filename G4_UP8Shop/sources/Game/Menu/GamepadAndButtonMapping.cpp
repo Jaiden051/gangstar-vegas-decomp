@@ -374,7 +374,7 @@ uint32_t HudButtonMappingBase::vslot5_handleAxis(
 
 void HudButtonMappingBase::vslot6_updateStick(int32_t a2, float a3)
 {
-    sub_C294C0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), a2, a3); // G4_PTR32
+    sub_C294C0(this, a2, a3);
 }
 
 char HudButtonMappingBase::vslot7_handleButton(int32_t a2, char a3)

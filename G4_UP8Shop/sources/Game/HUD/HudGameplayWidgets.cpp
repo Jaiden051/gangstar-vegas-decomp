@@ -254,7 +254,7 @@ void FollowersHUD::update(int dt)
 // Binary VA: 0x821560 (kept in TU12)
 void FollowersHUD::OnAttachObject(int index)
 {
-    sub_821560(static_cast<int>(reinterpret_cast<uintptr_t>(this)), index); // G4_PTR32
+    sub_821560(this, index);
 }
 
 // Binary VA: 0x81e930

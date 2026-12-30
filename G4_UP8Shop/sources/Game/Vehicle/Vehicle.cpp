@@ -463,9 +463,9 @@ void Vehicle::WarmUp() { sub_85CDE0(static_cast<int>(reinterpret_cast<uintptr_t>
 // [6] Binary VA: 0x89abe0
 void Vehicle::Update(int32_t dt) { sub_89ABE0(reinterpret_cast<uint8_t *>(this), dt); }
 // [8] Binary VA: 0x861870
-void Vehicle::PostLoad() { sub_861870(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+void Vehicle::PostLoad() { sub_861870(this); }
 // [15] Binary VA: 0x85d180
-void Vehicle::loadSceneNode(bool async) { sub_85D180(static_cast<int>(reinterpret_cast<uintptr_t>(this)), async ? 1u : 0u); }
+void Vehicle::loadSceneNode(bool async) { sub_85D180(this, async ? 1u : 0u); }
 // [16] Binary VA: 0x8a0290 [g4r]
 void Vehicle::init() { g4r_8a0290(this); }
 // [17] Binary VA: 0x8a06b0
@@ -481,7 +481,7 @@ void Vehicle::dropSceneNode() { g4r_893580(reinterpret_cast<uint32_t *>(this)); 
 // [22] Binary VA: 0x88e9d0
 void Vehicle::DoOnSpawn(bool flag) { sub_88E9D0(reinterpret_cast<uint32_t *>(this), flag ? 1u : 0u); }
 // [23] Binary VA: 0x85bec0
-void Vehicle::DoOnPostSpawn() { sub_85BEC0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+void Vehicle::DoOnPostSpawn() { sub_85BEC0(this); }
 // [24] Binary VA: 0x891760
 void Vehicle::OnDespawn() { sub_891760(reinterpret_cast<uint32_t *>(this)); }
 // [25] Binary VA: 0x87d260
@@ -493,56 +493,56 @@ void Vehicle::hide(bool /*flag*/) { sub_861270(reinterpret_cast<uint32_t *>(this
 // [29] Binary VA: 0x85da70 [g4r]
 int32_t Vehicle::getProperty(int32_t propId) const { return g4r_85da70(this, propId); }
 // [30] Binary VA: 0x85d2d0
-void Vehicle::setProperty(int32_t propId, int32_t value) { sub_85D2D0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), propId, value); }
+void Vehicle::setProperty(int32_t propId, int32_t value) { sub_85D2D0(this, propId, value); }
 // [32] Binary VA: 0x891c70
-void Vehicle::notifyTargeted(bool targeted, Character *by) { sub_891C70(static_cast<int>(reinterpret_cast<uintptr_t>(this)), targeted ? 1 : 0, static_cast<int>(reinterpret_cast<uintptr_t>(by))); }
+void Vehicle::notifyTargeted(bool targeted, Character *by) { sub_891C70(this, targeted ? 1 : 0, by); }
 // [33] Binary VA: 0x85d360
-void Vehicle::onSetLod(uint8_t lod) { sub_85D360(static_cast<int>(reinterpret_cast<uintptr_t>(this)), lod); }
+void Vehicle::onSetLod(uint8_t lod) { sub_85D360(this, lod); }
 // [35] Binary VA: 0x866470
 int32_t Vehicle::applyDamage(int32_t dmg, int32_t filter, int32_t info, Character *src) { return sub_866470(reinterpret_cast<int *>(this), dmg, filter, info, reinterpret_cast<uint32_t *>(src)); }
 // [37] Binary VA: 0x8ad070
-void Vehicle::removeCollisions() { sub_8AD070(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+void Vehicle::removeCollisions() { sub_8AD070(this); }
 // [38] Binary VA: 0x8ad0a0
-void Vehicle::resetCollisions() { sub_8AD0A0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+void Vehicle::resetCollisions() { sub_8AD0A0(this); }
 // [39] Binary VA: 0x85b640
 bool Vehicle::hasCollisions() const { return (static_cast<uint32_t>(sub_85B640()) & 0xFFu) != 0; }
 // [40] Binary VA: 0x8acf10
-int32_t Vehicle::GetLastDamageFilter() const { return sub_8ACF10(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+int32_t Vehicle::GetLastDamageFilter() const { return sub_8ACF10(this); }
 // [41] Binary VA: 0x8acf40
-int32_t Vehicle::vslot41_v182_added() const { return sub_8ACF40(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+int32_t Vehicle::vslot41_v182_added() const { return sub_8ACF40(this); }
 // [46] Binary VA: 0x8ad120
-bool Vehicle::isTaggedForKill() const { return sub_8AD120(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+bool Vehicle::isTaggedForKill() const { return sub_8AD120(this); }
 // [47] Binary VA: 0x8acf00
 int32_t Vehicle::getTargetingOffset() const { return sub_8ACF00(); }
 // [48] Binary VA: 0x8ad0d0
-int32_t Vehicle::getSpawnType() { return sub_8AD0D0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+int32_t Vehicle::getSpawnType() { return sub_8AD0D0(this); }
 // [52] Binary VA: 0x8af230
-bool Vehicle::isDead() const { return sub_8AF230(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+bool Vehicle::isDead() const { return sub_8AF230(this); }
 // [53] Binary VA: 0x85cbf0 (LOBYTE return mask required!)
-bool Vehicle::isAlive() const { return (reinterpret_cast<uintptr_t>(sub_85CBF0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) & 0xFFu) != 0; }
+bool Vehicle::isAlive() const { return (reinterpret_cast<uintptr_t>(sub_85CBF0(this)) & 0xFFu) != 0; }
 // [54] Binary VA: 0x85b650 (softfp double)
-double Vehicle::getSpeed() const { return static_cast<double>(sub_85B650(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); }
+double Vehicle::getSpeed() const { return static_cast<double>(sub_85B650(this)); }
 // [55] Binary VA: 0x85b6a0 (sret)
 G4Vec3f Vehicle::getLinearVelocity() const
 {
     G4Vec3f out = {0.0f, 0.0f, 0.0f};
-    sub_85B6A0(reinterpret_cast<uint32_t *>(&out), static_cast<int>(reinterpret_cast<uintptr_t>(this)));
+    sub_85B6A0(reinterpret_cast<uint32_t *>(&out), this);
     return out;
 }
 // [56] Binary VA: 0x8ad2c0 (softfp double)
-double Vehicle::getHeight() const { return static_cast<double>(sub_8AD2C0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); }
+double Vehicle::getHeight() const { return static_cast<double>(sub_8AD2C0(this)); }
 // [58] Binary VA: 0x8acee0
-void *Vehicle::getSkinMesh() { return reinterpret_cast<void *>(static_cast<uintptr_t>(sub_8ACEE0(static_cast<int>(reinterpret_cast<uintptr_t>(this))))); }
+void *Vehicle::getSkinMesh() { return reinterpret_cast<void *>(static_cast<uintptr_t>(sub_8ACEE0(this))); }
 // [60] Binary VA: 0x85d110
 bool Vehicle::hasLod() const { return sub_85D110(reinterpret_cast<uint32_t *>(const_cast<Vehicle *>(this))); }
 // [61] Binary VA: 0x8af200 [g4r]
 bool Vehicle::canDelete() const { return g4r_8af200(this) != 0; }
 // [62] Binary VA: 0x8acfc0
-bool Vehicle::isAttacked() const { return (static_cast<uint32_t>(sub_8ACFC0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) & 0xFFu) != 0; }
+bool Vehicle::isAttacked() const { return (static_cast<uint32_t>(sub_8ACFC0(this)) & 0xFFu) != 0; }
 // [64] Binary VA: 0x8acf70
-bool Vehicle::WasAttackedThisFrame() const { return (static_cast<uint32_t>(sub_8ACF70(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) & 0xFFu) != 0; }
+bool Vehicle::WasAttackedThisFrame() const { return (static_cast<uint32_t>(sub_8ACF70(this)) & 0xFFu) != 0; }
 // [66] Binary VA: 0x8ad0e0
-void Vehicle::setSpawnType(int32_t spawnType) { sub_8AD0E0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), spawnType); }
+void Vehicle::setSpawnType(int32_t spawnType) { sub_8AD0E0(this, spawnType); }
 // [67] Binary VA: 0x8af910 [g4r]
 void Vehicle::AwardRespect() { g4r_8af910(this); }
 // [68] Binary VA: 0x85d0c0
@@ -550,15 +550,15 @@ void Vehicle::tagForKill(bool tag) { sub_85D0C0(reinterpret_cast<int *>(this), t
 // [77] Binary VA: 0x85ccf0
 void Vehicle::SetPosition(const G4Vec3f &pos) { sub_85CCF0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), reinterpret_cast<uint32_t *>(const_cast<G4Vec3f *>(&pos))); }
 // [79] Binary VA: 0x85cc90
-void Vehicle::SetRotation(const G4Quatf &quat) { sub_85CC90(static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<int>(reinterpret_cast<uintptr_t>(&quat))); }
+void Vehicle::SetRotation(const G4Quatf &quat) { sub_85CC90(this, &quat); }
 // [82] Binary VA: 0x8acfa0
-PhysicsBody *Vehicle::GetPhysicsBody() const { return reinterpret_cast<PhysicsBody *>(sub_8ACFA0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); }
+PhysicsBody *Vehicle::GetPhysicsBody() const { return reinterpret_cast<PhysicsBody *>(sub_8ACFA0(this)); }
 // [84] Binary VA: 0x85d1f0
-void Vehicle::vslot84_v182_added(int32_t a2, int32_t a3, uint32_t * /*a4*/) { sub_85D1F0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), a2, static_cast<char>(a3)); }
+void Vehicle::vslot84_v182_added(int32_t a2, int32_t a3, uint32_t * /*a4*/) { sub_85D1F0(this, a2, static_cast<char>(a3)); }
 // [85] Binary VA: 0x888f90 [g4r]
 void Vehicle::setLodNodes() { g4r_888f90(this); }
 // [87] Binary VA: 0x8aced0
-int32_t Vehicle::getSunOcclusion() { return sub_8ACED0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+int32_t Vehicle::getSunOcclusion() { return sub_8ACED0(this); }
 // [89] Binary VA: 0x85b900 (nop)
 void Vehicle::addToDebugger() {}
 // [90] Binary VA: 0x85b910 (nop)
@@ -580,15 +580,15 @@ void Vehicle::SpecialUpdateStatus(PhysicsVehicleStatus &/*st*/) {}
 // [97] Binary VA: 0x8acec0 (nop)
 void Vehicle::playDriveSfx(uint32_t /*dt*/) {}
 // [98] Binary VA: 0x8acef0 (softfp double)
-double Vehicle::GetMeshUpOffset() const { return static_cast<double>(sub_8ACEF0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); }
+double Vehicle::GetMeshUpOffset() const { return static_cast<double>(sub_8ACEF0(this)); }
 // [99] Binary VA: 0x885230
 void Vehicle::menuCleanup() { sub_885230(reinterpret_cast<int *>(this)); }
 // [100] Binary VA: 0x8acf20
-void Vehicle::vslot100_v182_added() { sub_8ACF20(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+void Vehicle::vslot100_v182_added() { sub_8ACF20(this); }
 // [101] Binary VA: 0x8acf50
-void Vehicle::ResetLastDamageFilter() { sub_8ACF50(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+void Vehicle::ResetLastDamageFilter() { sub_8ACF50(this); }
 // [102] Binary VA: 0x8acf80
-void Vehicle::SetWasAttackedThisFrame(bool value) { sub_8ACF80(static_cast<int>(reinterpret_cast<uintptr_t>(this)), value ? 1 : 0); }
+void Vehicle::SetWasAttackedThisFrame(bool value) { sub_8ACF80(this, value ? 1 : 0); }
 // [103] Binary VA: 0x85d220, -460 thunk 0x85d210 (softfp double)
 double Vehicle::WheelFrictionCallback(int32_t wheelIndex, int32_t materialType, float friction) { return static_cast<double>(sub_85D220(static_cast<int>(reinterpret_cast<uintptr_t>(this)), wheelIndex, materialType, friction)); }
 // [104] Binary VA: 0x8858f0 [g4r]
@@ -596,23 +596,23 @@ void Vehicle::startDriving() { g4r_8858f0(this); }
 // [105] Binary VA: 0x885c50 [g4r]
 void Vehicle::stopDriving() { g4r_885c50(this); }
 // [106] Binary VA: 0x8acfd0
-bool Vehicle::isOnGround() const { return (static_cast<uint32_t>(sub_8ACFD0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) & 0xFFu) != 0; }
+bool Vehicle::isOnGround() const { return (static_cast<uint32_t>(sub_8ACFD0(this)) & 0xFFu) != 0; }
 // [107] Binary VA: 0x85b9b0
-bool Vehicle::isAirborne() const { return (static_cast<uint32_t>(sub_85B9B0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) & 0xFFu) != 0; }
+bool Vehicle::isAirborne() const { return (static_cast<uint32_t>(sub_85B9B0(this)) & 0xFFu) != 0; }
 // [108] Binary VA: 0x85b700
-bool Vehicle::isInWater() const { return sub_85B700(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+bool Vehicle::isInWater() const { return sub_85B700(this); }
 // [109] Binary VA: 0x8acff0 (softfp double)
 double Vehicle::GetWheelWidth() const { return static_cast<double>(sub_8ACFF0()); }
 // [110] Binary VA: 0x85cfa0
-void Vehicle::accelerate(float value) { sub_85CFA0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), FloatBits(value)); }
+void Vehicle::accelerate(float value) { sub_85CFA0(this, FloatBits(value)); }
 // [111] Binary VA: 0x85b3d0
-void Vehicle::brake(float value) { sub_85B3D0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), FloatBits(value)); }
+void Vehicle::brake(float value) { sub_85B3D0(this, FloatBits(value)); }
 // [112] Binary VA: 0x8630b0
 void Vehicle::turn(bool flag, float value) { sub_8630B0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), flag ? 1 : 0, value); }
 // [113] Binary VA: 0x8ad000
-void Vehicle::lift(float value) { sub_8AD000(static_cast<int>(reinterpret_cast<uintptr_t>(this)), FloatBits(value)); }
+void Vehicle::lift(float value) { sub_8AD000(this, FloatBits(value)); }
 // [114] Binary VA: 0x8ad020
-void Vehicle::tilt(float pitch, float roll) { sub_8AD020(static_cast<int>(reinterpret_cast<uintptr_t>(this)), FloatBits(pitch), FloatBits(roll)); }
+void Vehicle::tilt(float pitch, float roll) { sub_8AD020(this, FloatBits(pitch), FloatBits(roll)); }
 // [115] Binary VA: 0x85bdc0
 void Vehicle::CreateBody() { sub_85BDC0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
 // [116] Binary VA: 0x868060
@@ -626,7 +626,7 @@ void Vehicle::UpdateDamage(int32_t dt) { sub_8894D0(reinterpret_cast<int *>(this
 // [120] Binary VA: 0x85d710
 void Vehicle::UpdateTransparency(int32_t dt) { sub_85D710(reinterpret_cast<int *>(this), dt); }
 // [121] Binary VA: 0x88f370
-void Vehicle::UpdateGroundDetectionBeforeShadowAndLights(int32_t /*dt*/) { sub_88F370(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+void Vehicle::UpdateGroundDetectionBeforeShadowAndLights(int32_t /*dt*/) { sub_88F370(this); }
 // [122] Binary VA: 0x86dd40 [g4r]
 void Vehicle::UpdateShadow(int32_t /*dt*/) { g4r_86dd40(this); }
 // [123] Binary VA: 0x863b50 [g4r]
@@ -644,7 +644,7 @@ void Vehicle::UpdatePassengers(int32_t dt) { g4r_892c80(this, dt); }
 // [129] Binary VA: 0x85b400 [g4r]
 void Vehicle::UpdateBanking(int32_t dt) { g4r_85b400(this, dt); }
 // [130] Binary VA: 0x8603a0
-void Vehicle::UpdateMountedWeapons(int32_t dt) { sub_8603A0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), dt); }
+void Vehicle::UpdateMountedWeapons(int32_t dt) { sub_8603A0(this, dt); }
 // [131] Binary VA: 0x85cfd0 [g4r]
 void Vehicle::UpdateAccelerationApproxSmoothed(int32_t dt) { g4r_85cfd0(reinterpret_cast<float *>(this), dt); }
 // [132] Binary VA: 0x8884e0 [g4r]
@@ -656,21 +656,21 @@ int32_t Vehicle::getVelocityDirection() const { return sub_860970(reinterpret_ca
 // [135] Binary VA: 0x87cbe0
 void Vehicle::setTransparent(bool transparent, float alpha) { sub_87CBE0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), transparent ? 1 : 0, alpha); }
 // [136] Binary VA: 0x8ad100
-bool Vehicle::vslot136_v182_added(int32_t filter) const { return sub_8AD100(static_cast<int>(reinterpret_cast<uintptr_t>(this)), filter); }
+bool Vehicle::vslot136_v182_added(int32_t filter) const { return sub_8AD100(this, filter); }
 // [137] Binary VA: 0x8ad140
 bool Vehicle::hasWheels() const { return (static_cast<uint32_t>(sub_8AD140()) & 0xFFu) != 0; }
 // [138] Binary VA: 0x8ad150 (softfp double)
-double Vehicle::getTurnIntensity() const { return static_cast<double>(sub_8AD150(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); }
+double Vehicle::getTurnIntensity() const { return static_cast<double>(sub_8AD150(this)); }
 // [139] Binary VA: 0x8ad1a0 (softfp double)
-double Vehicle::turningRight() const { return static_cast<double>(sub_8AD1A0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); }
+double Vehicle::turningRight() const { return static_cast<double>(sub_8AD1A0(this)); }
 // [140] Binary VA: 0x8ad1e0 (softfp double)
-double Vehicle::getLeanIntensity() const { return static_cast<double>(sub_8AD1E0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); }
+double Vehicle::getLeanIntensity() const { return static_cast<double>(sub_8AD1E0(this)); }
 // [141] Binary VA: 0x8ad230
 bool Vehicle::vslot141_v182_added() const { return (static_cast<uint32_t>(sub_8AD230()) & 0xFFu) != 0; }
 // [142] Binary VA: 0x85b9a0
 int32_t Vehicle::getCameraMode() const { return sub_85B9A0(); }
 // [143] Binary VA: 0x85bd60
-void Vehicle::moveTo(LevelObject *target) { sub_85BD60(static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<int>(reinterpret_cast<uintptr_t>(target))); }
+void Vehicle::moveTo(LevelObject *target) { sub_85BD60(this, target); }
 // [144] Binary VA: 0x861e00 (softfp double) [g4r]
 double Vehicle::ComputeTurn(const G4Vec3f &dir) { return g4r_861e00(this, reinterpret_cast<float *>(const_cast<G4Vec3f *>(&dir))); }
 // [145] Binary VA: 0x85b920 (softfp double)
@@ -688,9 +688,9 @@ double Vehicle::GetImminentCollisionAcceleration(bool flag) const { return g4r_8
 // [151] Binary VA: 0x85c800 (softfp double) [g4r]
 double Vehicle::GetTurningAcceleration(float a, float b, float c) const { return g4r_85c800(reinterpret_cast<float *>(const_cast<Vehicle *>(this)), a, b, c); }
 // [152] Binary VA: 0x861000 (softfp double)
-double Vehicle::GetIntersectionAcceleration(float a) const { return static_cast<double>(sub_861000(static_cast<int>(reinterpret_cast<uintptr_t>(this)), a)); }
+double Vehicle::GetIntersectionAcceleration(float a) const { return static_cast<double>(sub_861000(this, a)); }
 // [153] Binary VA: 0x85ba20
-bool Vehicle::vslot153_v182_added(int32_t a2) const { return sub_85BA20(static_cast<int>(reinterpret_cast<uintptr_t>(this)), a2); }
+bool Vehicle::vslot153_v182_added(int32_t a2) const { return sub_85BA20(this, a2); }
 // [154] Binary VA: 0x8ad240
 bool Vehicle::vslot154_v182_added() const { return (static_cast<uint32_t>(sub_8AD240()) & 0xFFu) != 0; }
 // [155] Binary VA: 0x8ad250 [g4r]
@@ -698,11 +698,11 @@ bool Vehicle::vslot155_v182_added() const { return g4r_8ad250(this) != 0; }
 // [156] Binary VA: 0x8ad2a0
 bool Vehicle::vslot156_v182_added() const { return (static_cast<uint32_t>(sub_8AD2A0()) & 0xFFu) != 0; }
 // [157] Binary VA: 0x8673d0
-void Vehicle::loadExplosion(const char *name) { sub_8673D0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), name); }
+void Vehicle::loadExplosion(const char *name) { sub_8673D0(this, name); }
 // [158] Binary VA: 0x866e20, -464 thunk 0x866e10 (LOBYTE return mask required!)
 bool Vehicle::PhysicsExplosionCallback(const PhysicsExplosionCInfo &/*info*/, const G4Vec3f &/*impulse*/, const G4Vec3f &/*pos*/, float /*factor*/) { return (static_cast<uint32_t>(sub_866E20(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) & 0xFFu) != 0; }
 // [159] Binary VA: 0x85b620
-bool Vehicle::isStopped() const { return (static_cast<uint32_t>(sub_85B620(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) & 0xFFu) != 0; }
+bool Vehicle::isStopped() const { return (static_cast<uint32_t>(sub_85B620(this)) & 0xFFu) != 0; }
 // [160] Binary VA: 0x89afd0 [g4r]
 void Vehicle::vslot160_v182_added(bool a2, uint8_t a3, bool a4) { g4r_89afd0(reinterpret_cast<int32_t *>(this), a2 ? 1 : 0, a3, a4 ? 1 : 0); }
 // [161] Binary VA: 0x897f60 [g4r]
@@ -710,55 +710,55 @@ void Vehicle::UpdateCollision(int32_t dt) { g4r_897f60(this, dt); }
 // [162] Binary VA: 0x85b3c0
 void Vehicle::PostLoad(bool /*flag*/) { sub_85B3C0(); }
 // [163] Binary VA: 0x85c750
-void *Vehicle::getTrails() const { return reinterpret_cast<void *>(static_cast<uintptr_t>(sub_85C750(static_cast<int>(reinterpret_cast<uintptr_t>(this))))); }
+void *Vehicle::getTrails() const { return reinterpret_cast<void *>(static_cast<uintptr_t>(sub_85C750(this))); }
 // [164] Binary VA: 0x86d320
-void Vehicle::updateCrashed(int32_t dt) { sub_86D320(static_cast<int>(reinterpret_cast<uintptr_t>(this)), dt); }
+void Vehicle::updateCrashed(int32_t dt) { sub_86D320(this, dt); }
 // [165] Binary VA: 0x88f260
-void Vehicle::setCollisionParams(const G4Vec3f &pos, const G4Vec3f &vel, int32_t type, Vehicle *other) { sub_88F260(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(const_cast<G4Vec3f *>(&pos)), reinterpret_cast<uint32_t *>(const_cast<G4Vec3f *>(&vel)), type, static_cast<int>(reinterpret_cast<uintptr_t>(other))); }
+void Vehicle::setCollisionParams(const G4Vec3f &pos, const G4Vec3f &vel, int32_t type, Vehicle *other) { sub_88F260(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(const_cast<G4Vec3f *>(&pos)), reinterpret_cast<uint32_t *>(const_cast<G4Vec3f *>(&vel)), type, other); }
 // [166] Binary VA: 0x8ad2b0
-bool Vehicle::mustProcessCollision() const { return (static_cast<uint32_t>(sub_8AD2B0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) & 0xFFu) != 0; }
+bool Vehicle::mustProcessCollision() const { return (static_cast<uint32_t>(sub_8AD2B0(this)) & 0xFFu) != 0; }
 // [168] Binary VA: 0x8c0bc0
-int32_t Vehicle::getMinDistance() { return sub_8C0BC0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+int32_t Vehicle::getMinDistance() { return sub_8C0BC0(this); }
 // [169] Binary VA: 0x8c11e0
-int32_t Vehicle::getMaxDistance() { return sub_8C11E0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+int32_t Vehicle::getMaxDistance() { return sub_8C11E0(this); }
 // [170] Binary VA: 0x8c1150 (softfp double) [g4r]
 double Vehicle::getDistanceLowerSpeedThreshold() { return g4r_8c1150(reinterpret_cast<char **>(this)); }
 // [171] Binary VA: 0x8c10c0 (softfp double) [g4r]
 double Vehicle::getDistanceUpperSpeedThreshold() { return g4r_8c10c0(reinterpret_cast<char **>(this)); }
 // [172] Binary VA: 0x8c1070
-int32_t Vehicle::getDistanceMaxChange() { return sub_8C1070(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+int32_t Vehicle::getDistanceMaxChange() { return sub_8C1070(this); }
 // [173] Binary VA: 0x8c1020
-int32_t Vehicle::getElevation() { return sub_8C1020(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+int32_t Vehicle::getElevation() { return sub_8C1020(this); }
 // [174] Binary VA: 0x8c0fd0
-int32_t Vehicle::getLookAtWidth() { return sub_8C0FD0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+int32_t Vehicle::getLookAtWidth() { return sub_8C0FD0(this); }
 // [175] Binary VA: 0x8c0f80
-int32_t Vehicle::getLookAtHeight() { return sub_8C0F80(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+int32_t Vehicle::getLookAtHeight() { return sub_8C0F80(this); }
 // [176] Binary VA: 0x8c0f30
-int32_t Vehicle::getLookAtDepth() { return sub_8C0F30(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+int32_t Vehicle::getLookAtDepth() { return sub_8C0F30(this); }
 // [177] Binary VA: 0x8c0ee0
-int32_t Vehicle::getMinVerticalAngle() { return sub_8C0EE0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+int32_t Vehicle::getMinVerticalAngle() { return sub_8C0EE0(this); }
 // [178] Binary VA: 0x8c0c10
-int32_t Vehicle::getMaxVerticalAngle() { return sub_8C0C10(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+int32_t Vehicle::getMaxVerticalAngle() { return sub_8C0C10(this); }
 // [179] Binary VA: 0x8c0e90 (softfp double)
-double Vehicle::getBlurCenterX() { return static_cast<double>(sub_8C0E90(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); }
+double Vehicle::getBlurCenterX() { return static_cast<double>(sub_8C0E90(this)); }
 // [180] Binary VA: 0x8c0e40 (softfp double)
-double Vehicle::getBlurCenterY() { return static_cast<double>(sub_8C0E40(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); }
+double Vehicle::getBlurCenterY() { return static_cast<double>(sub_8C0E40(this)); }
 // [181] Binary VA: 0x8c0df0 (softfp double)
-double Vehicle::getBlurDeadZone() { return static_cast<double>(sub_8C0DF0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); }
+double Vehicle::getBlurDeadZone() { return static_cast<double>(sub_8C0DF0(this)); }
 // [182] Binary VA: 0x8c0da0 (softfp double)
-double Vehicle::getBlurMaxScale() { return static_cast<double>(sub_8C0DA0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); }
+double Vehicle::getBlurMaxScale() { return static_cast<double>(sub_8C0DA0(this)); }
 // [183] Binary VA: 0x8c0d50 (softfp double)
-double Vehicle::getBlurMinSpeed() { return static_cast<double>(sub_8C0D50(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); }
+double Vehicle::getBlurMinSpeed() { return static_cast<double>(sub_8C0D50(this)); }
 // [184] Binary VA: 0x8c0d00 (softfp double)
-double Vehicle::getBlurMaxSpeed() { return static_cast<double>(sub_8C0D00(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); }
+double Vehicle::getBlurMaxSpeed() { return static_cast<double>(sub_8C0D00(this)); }
 // [185] Binary VA: 0x8c0cb0 (softfp double)
-double Vehicle::getBlurFadeStart() { return static_cast<double>(sub_8C0CB0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); }
+double Vehicle::getBlurFadeStart() { return static_cast<double>(sub_8C0CB0(this)); }
 // [186] Binary VA: 0x8c0c60 (softfp double)
-double Vehicle::getBlurFadeEnd() { return static_cast<double>(sub_8C0C60(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); }
+double Vehicle::getBlurFadeEnd() { return static_cast<double>(sub_8C0C60(this)); }
 // [187] Binary VA: 0x85b8d0
-int32_t Vehicle::getDoorSeat(int32_t doorIdx) const { return sub_85B8D0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), doorIdx); }
+int32_t Vehicle::getDoorSeat(int32_t doorIdx) const { return sub_85B8D0(this, doorIdx); }
 // [188] Binary VA: 0x890da0
-bool Vehicle::isAnyDoorClear(const Character *ch) { return (static_cast<uint32_t>(sub_890DA0(reinterpret_cast<uint32_t *>(this), static_cast<int>(reinterpret_cast<uintptr_t>(ch)))) & 0xFFu) != 0; }
+bool Vehicle::isAnyDoorClear(const Character *ch) { return (static_cast<uint32_t>(sub_890DA0(reinterpret_cast<uint32_t *>(this), ch)) & 0xFFu) != 0; }
 // [189] Binary VA: 0x8ad2f0
 bool Vehicle::isBeingPickedUp() const { return (static_cast<uint32_t>(sub_8AD2F0()) & 0xFFu) != 0; }
 // [190] Binary VA: 0x8ad300 (nop)
@@ -771,7 +771,7 @@ void Vehicle::toppleVehicle() {}
 G4Vec3f Vehicle::getClosestPickupPosition(const Character *ch)
 {
     G4Vec3f out = {0.0f, 0.0f, 0.0f};
-    sub_86F820(reinterpret_cast<float *>(&out), reinterpret_cast<uint32_t *>(this), static_cast<int>(reinterpret_cast<uintptr_t>(ch)));
+    sub_86F820(reinterpret_cast<float *>(&out), reinterpret_cast<uint32_t *>(this), ch);
     return out;
 }
 // [194] Binary VA: 0x85b990 (nop)
@@ -787,15 +787,15 @@ void Vehicle::setMaxSpeed(const float &/*speed*/) {}
 // [199] Binary VA: 0x8ad360 (nop)
 void Vehicle::setMaxTorque(const float &/*torque*/) {}
 // [200] Binary VA: 0x85b940
-void Vehicle::UpdateAbilities(bool flag) { sub_85B940(static_cast<int>(reinterpret_cast<uintptr_t>(this)), flag ? 1u : 0u); }
+void Vehicle::UpdateAbilities(bool flag) { sub_85B940(this, flag ? 1u : 0u); }
 // [201] Binary VA: 0x8ad370
-void Vehicle::ResetAbilities() { sub_8AD370(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+void Vehicle::ResetAbilities() { sub_8AD370(this); }
 // [202] Binary VA: 0x85cab0
-void Vehicle::UpdateMaxHealth(bool flag) { sub_85CAB0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), flag ? 1 : 0); }
+void Vehicle::UpdateMaxHealth(bool flag) { sub_85CAB0(this, flag ? 1 : 0); }
 // [203] Binary VA: 0x861610
-void Vehicle::UpdateMaxSpeed(bool flag) { sub_861610(static_cast<int>(reinterpret_cast<uintptr_t>(this)), flag ? 1 : 0); }
+void Vehicle::UpdateMaxSpeed(bool flag) { sub_861610(this, flag ? 1 : 0); }
 // [204] Binary VA: 0x861310
-void Vehicle::UpdateMaxTorque(bool flag) { sub_861310(static_cast<int>(reinterpret_cast<uintptr_t>(this)), flag ? 1 : 0); }
+void Vehicle::UpdateMaxTorque(bool flag) { sub_861310(this, flag ? 1 : 0); }
 // [205] Binary VA: 0x87c510
 void Vehicle::SetupSceneNodeHierarchy() { sub_87C510(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
 // [206] Binary VA: 0x8a10e0 [g4r]
@@ -826,7 +826,7 @@ TurretPlatform::TurretPlatform(const char *className)
 }
 
 // [0] Binary VA: 0x8828a0
-void TurretPlatform::DeclareProperties() { sub_8828A0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+void TurretPlatform::DeclareProperties() { sub_8828A0(this); }
 // [1] Binary VA: 0x89c570 -> jmp 0x89bcf0
 void TurretPlatform::PostLoadProperties() { sub_89BCF0(reinterpret_cast<uint32_t *>(this)); }
 // [2..3] Binary VA: 0x89fa90 (D1) / 0x89fc90 (D0), -12 (0x89fa80 / 0x89fc80)
@@ -847,9 +847,9 @@ void TurretPlatform::removeFromDebugger() {}
 // [95] Binary VA: 0x85b380 (nop)
 void TurretPlatform::UpdateCarSounds(int32_t /*dt*/) {}
 // [104] Binary VA: 0x885bc0
-void TurretPlatform::startDriving() { sub_885BC0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+void TurretPlatform::startDriving() { sub_885BC0(this); }
 // [105] Binary VA: 0x885e00 (phantom leading long double in TU15; pass 0.0L)
-void TurretPlatform::stopDriving() { sub_885E00(0.0L, static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+void TurretPlatform::stopDriving() { sub_885E00(0.0L, this); }
 // [115] Binary VA: 0x8751e0 [g4r]
 void TurretPlatform::CreateBody() { g4r_8751e0(reinterpret_cast<int32_t *>(this)); }
 // [137] Binary VA: 0x8ad420
@@ -880,16 +880,16 @@ Moto::Moto(const char *className)
 }
 
 // [0] Binary VA: 0x882920
-void Moto::DeclareProperties() { sub_882920(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+void Moto::DeclareProperties() { sub_882920(this); }
 // [1] Binary VA: 0x89c580
-void Moto::PostLoadProperties() { sub_89C580(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+void Moto::PostLoadProperties() { sub_89C580(this); }
 // [2..3] Binary VA: 0x89fb10 (D1) / 0x89fd10 (D0), -12 (0x89fb00 / 0x89fd00)
 Moto::~Moto() { g4_Moto_DestroyOwnFields(reinterpret_cast<uint32_t *>(this)); }
 // [4] Binary VA: 0x8ad3c0
 const void *Moto::GetRttiStatic() { return &dword_20D6920; }
 const void *Moto::GetRtti() const { return GetRttiStatic(); }
 // [5] Binary VA: 0x85ce10
-void Moto::WarmUp() { sub_85CE10(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+void Moto::WarmUp() { sub_85CE10(this); }
 // [6] Binary VA: 0x89ac80 [g4r]
 void Moto::Update(int32_t dt) { g4r_89ac80(this, dt); }
 // [16] Binary VA: 0x8a06a0 -> jmp 0x8a0290 [g4r]
@@ -897,7 +897,7 @@ void Moto::init() { g4r_8a0290(this); }
 // [17] Binary VA: 0x8a0b00 -> jmp 0x8a06b0
 void Moto::clean() { sub_8A06B0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
 // [19] Binary VA: 0x85fad0
-void Moto::Stop() { sub_85FAD0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+void Moto::Stop() { sub_85FAD0(this); }
 // [20] Binary VA: 0x8a6700 (extern "C" in TU15)
 void Moto::grabSceneNode(bool load) { sub_8A6700(reinterpret_cast<char *>(this), load ? 1u : 0u); }
 // [21] Binary VA: 0x893930
@@ -905,35 +905,35 @@ void Moto::dropSceneNode() { sub_893930(reinterpret_cast<uint32_t *>(this)); }
 // [29] Binary VA: 0x864630 [g4r]
 int32_t Moto::getProperty(int32_t propId) const { return g4r_864630(this, propId); }
 // [93] Binary VA: 0x85d8c0
-void Moto::SmoothRPMCurveForSound(PhysicsVehicleStatus &st, int32_t dt) { sub_85D8C0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<int>(reinterpret_cast<uintptr_t>(&st)), dt); }
+void Moto::SmoothRPMCurveForSound(PhysicsVehicleStatus &st, int32_t dt) { sub_85D8C0(this, &st, dt); }
 // [97] Binary VA: 0x85b270 (nop)
 void Moto::playDriveSfx(uint32_t /*dt*/) {}
 // [104] Binary VA: 0x885c40 -> jmp 0x8858f0 [g4r]
 void Moto::startDriving() { g4r_8858f0(this); }
 // [109] Binary VA: 0x85b230 (softfp double)
-double Moto::GetWheelWidth() const { return static_cast<double>(sub_85B230(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); }
+double Moto::GetWheelWidth() const { return static_cast<double>(sub_85B230(this)); }
 // [115] Binary VA: 0x894dc0 [g4r]
 void Moto::CreateBody() { g4r_894dc0(reinterpret_cast<float *>(this)); }
 // [124] Binary VA: 0x86caa0
-void Moto::UpdateInputs(int32_t dt) { sub_86CAA0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), dt); }
+void Moto::UpdateInputs(int32_t dt) { sub_86CAA0(this, dt); }
 // [133] Binary VA: 0x86a190 [g4r]
 void Moto::ChangeHandling(int32_t handling) { g4r_86a190(reinterpret_cast<uint32_t *>(this), handling); }
 // [140] Binary VA: 0x85ced0 (softfp double)
-double Moto::getLeanIntensity() const { return static_cast<double>(sub_85CED0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); }
+double Moto::getLeanIntensity() const { return static_cast<double>(sub_85CED0(this)); }
 // [161] Binary VA: 0x899460
-void Moto::UpdateCollision(int32_t dt) { sub_899460(static_cast<int>(reinterpret_cast<uintptr_t>(this)), dt); }
+void Moto::UpdateCollision(int32_t dt) { sub_899460(this, dt); }
 // [167] Binary VA: 0x8ad3e0 (softfp double)
-double Moto::getMaxSpeed() const { return static_cast<double>(sub_8AD3E0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))); }
+double Moto::getMaxSpeed() const { return static_cast<double>(sub_8AD3E0(this)); }
 // [187] Binary VA: 0x8ad3f0
 int32_t Moto::getDoorSeat(int32_t /*doorIdx*/) const { return sub_8AD3F0(); }
 // [189] Binary VA: 0x85c910 (LOBYTE return mask required!)
-bool Moto::isBeingPickedUp() const { return (static_cast<uint32_t>(sub_85C910(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) & 0xFFu) != 0; }
+bool Moto::isBeingPickedUp() const { return (static_cast<uint32_t>(sub_85C910(this)) & 0xFFu) != 0; }
 // [190] Binary VA: 0x864860 [g4r]
 void Moto::putUpright(bool flag) { g4r_864860(this, flag ? 1 : 0); }
 // [191] Binary VA: 0x85b340
-void Moto::parkVehicle() { sub_85B340(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+void Moto::parkVehicle() { sub_85B340(this); }
 // [192] Binary VA: 0x85b360
-void Moto::toppleVehicle() { sub_85B360(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+void Moto::toppleVehicle() { sub_85B360(this); }
 // [193] Binary VA: 0x895a80 (sret) [g4r]
 G4Vec3f Moto::getClosestPickupPosition(const Character *ch)
 {
@@ -942,11 +942,11 @@ G4Vec3f Moto::getClosestPickupPosition(const Character *ch)
     return out;
 }
 // [198] Binary VA: 0x85b280
-void Moto::setMaxSpeed(const float &speed) { sub_85B280(static_cast<int>(reinterpret_cast<uintptr_t>(this)), reinterpret_cast<uint32_t *>(const_cast<float *>(&speed))); }
+void Moto::setMaxSpeed(const float &speed) { sub_85B280(this, reinterpret_cast<uint32_t *>(const_cast<float *>(&speed))); }
 // [199] Binary VA: 0x85b2c0
-void Moto::setMaxTorque(const float &torque) { sub_85B2C0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), reinterpret_cast<uint32_t *>(const_cast<float *>(&torque))); }
+void Moto::setMaxTorque(const float &torque) { sub_85B2C0(this, reinterpret_cast<uint32_t *>(const_cast<float *>(&torque))); }
 // [205] Binary VA: 0x87c990
-void Moto::SetupSceneNodeHierarchy() { sub_87C990(static_cast<int>(reinterpret_cast<uintptr_t>(this))); }
+void Moto::SetupSceneNodeHierarchy() { sub_87C990(this); }
 // [208] Binary VA: 0x85b300
 const char *Moto::GetAnamorphicMeshHintName() const { return sub_85B300(); }
 // [209] Binary VA: 0x85b320

@@ -212,13 +212,13 @@ const void *Weapon::GetRttiStatic()
 // [0] Binary VA: 0x5c23f0 (kept intact in TU03)
 void Weapon::DeclareProperties()
 {
-    sub_5C23F0(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_5C23F0(this);
 }
 
 // [1] Binary VA: 0x5b2500 (kept intact in TU03)
 void Weapon::PostLoadProperties()
 {
-    sub_5B2500(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_5B2500(this);
 }
 
 // [4] Binary VA: 0x5e6740
