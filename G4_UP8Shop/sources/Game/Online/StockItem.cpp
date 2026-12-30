@@ -8,10 +8,6 @@ extern "C" void *g4r_8dbea0(void);
 
 namespace {
 
-inline int g4_ptr32(const void *p)
-{
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
 
 } // namespace
 
@@ -22,7 +18,7 @@ inline int g4_ptr32(const void *p)
 // Binary VA: 0x92b4f0
 StockItem::StockItem(int32_t itemIdx, bool isBundle)
 {
-    sub_92B4F0(g4_ptr32(this), itemIdx, isBundle ? 1 : 0);
+    sub_92B4F0(this, itemIdx, isBundle ? 1 : 0);
 }
 
 // Binary VA: 0x92c260 (D1) / 0x92cec0 (D0)
@@ -30,7 +26,7 @@ StockItem::~StockItem()
 {
     sub_5F76C0(reinterpret_cast<uint32_t *>(&m_resourceHandle), 0);
     if (m_ownedData94 != nullptr)
-        sub_4EB870(g4_ptr32(m_ownedData94));
+        sub_5240B0(reinterpret_cast<int *>(m_ownedData94));
     if (m_ownedData88 != nullptr)
         opDelete(static_cast<uint32_t *>(m_ownedData88));
     g4_std::string::Destroy(&m_itemDescStr78);
@@ -123,11 +119,11 @@ VehicleItem::VehicleItem(int32_t itemIdx)
 
 VehicleItem::~VehicleItem() = default;
 const void *VehicleItem::GetRtti() const { return &dword_20D6F78; }
-void VehicleItem::OnActivated() { sub_92A3A0(g4_ptr32(this)); }
+void VehicleItem::OnActivated() { sub_92A3A0(this); }
 bool VehicleItem::OnBuy(Player *) { return static_cast<uint8_t>(sub_8DBA60(this)) != 0; }
 void VehicleItem::OnEquip(bool flagA, bool flagB)
 {
-    sub_95CFB0(g4_ptr32(this), flagA ? 1 : 0, flagB ? 1u : 0u);
+    sub_95CFB0(this, flagA ? 1 : 0, flagB ? 1u : 0u);
 }
 
 void VehicleItem::VerifyLayout()
@@ -174,7 +170,7 @@ CustomItem::~CustomItem()
 const void *CustomItem::GetRtti() const { return &dword_20D6F6C; }
 void CustomItem::OnActivated() { sub_92A180(reinterpret_cast<uint32_t *>(this)); }
 void CustomItem::OnDeactivated() { sub_95B8A0(this); }
-void CustomItem::OnEquip(bool, bool) { sub_95BB70(g4_ptr32(this)); }
+void CustomItem::OnEquip(bool, bool) { sub_95BB70(this); }
 void CustomItem::SetQty(int32_t qty) { sub_95B9C0(this, qty); }
 void CustomItem::ApplyToCharacter(Character *character)
 {
@@ -213,7 +209,7 @@ ExoskeletonItem::~ExoskeletonItem()
 const void *ExoskeletonItem::GetRtti() const { return &dword_20D6F60; }
 void ExoskeletonItem::ApplyToCharacter(Character *character)
 {
-    sub_923E40(g4_ptr32(this), reinterpret_cast<uint32_t *>(character));
+    sub_923E40(this, reinterpret_cast<uint32_t *>(character));
 }
 
 void ExoskeletonItem::VerifyLayout()
@@ -241,7 +237,7 @@ WeaponItem::WeaponItem(int32_t itemIdx)
     if (byte_20D5130 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5130)) != 0)
     {
         byte_20D5144 = 0;
-        dword_20D5140 = g4_ptr32(&off_204A6C0);
+        dword_20D5140 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A6C0));
         dword_20D5148 = 0;
         dword_20D514C = 0;
         dword_20D5150 = 0;
@@ -322,7 +318,7 @@ ProjectileItem::~ProjectileItem()
 }
 
 const void *ProjectileItem::GetRtti() const { return &dword_20D6F54; }
-void ProjectileItem::OnActivated() { sub_92B340(g4_ptr32(this)); }
+void ProjectileItem::OnActivated() { sub_92B340(this); }
 void ProjectileItem::OnDeactivated() { sub_8DBA80(this); }
 bool ProjectileItem::OnBuyAccessories(Player *) { return static_cast<uint8_t>(sub_8DBAC0()) != 0; }
 void ProjectileItem::OnEquip(bool, bool) { sub_91D460(reinterpret_cast<uint32_t *>(this)); }
@@ -351,7 +347,7 @@ ConsumableItem::ConsumableItem(int32_t itemIdx)
 
 ConsumableItem::~ConsumableItem() = default;
 const void *ConsumableItem::GetRtti() const { return &dword_20D6F48; }
-void ConsumableItem::OnActivated() { sub_929E40(g4_ptr32(this)); }
+void ConsumableItem::OnActivated() { sub_929E40(this); }
 void ConsumableItem::OnEquip(bool, bool) { sub_8DDE90(this); }
 void ConsumableItem::OnUse() { sub_91D950(reinterpret_cast<uint32_t *>(this)); }
 int32_t ConsumableItem::GetMaxQuantity() const { return sub_8E1A70(this); }

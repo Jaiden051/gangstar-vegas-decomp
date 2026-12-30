@@ -60,9 +60,6 @@ int32_t g4r_bc1bb0(void *g4p_a1, void *g4p_a2);
 
 namespace {
 
-inline int g4_ptr32(const void *p) {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
 
 } // namespace
 
@@ -146,70 +143,70 @@ template class TweakerCallbackBase<G4CowStringSlot>; // 0x0206a2c8
 template <> void TweakerCallback<bool, Owner_0205A5F0>::SetObj(void *obj) { g4r_7e4da0(this, obj); }
 template <> void TweakerCallback<bool, Owner_0205A5F0>::Get(bool &outVal) { sub_7E5830(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint8_t *>(const_cast<void *>(static_cast<const void *>(&outVal)))); }
 template <> void TweakerCallback<bool, Owner_0205A5F0>::Set(const bool &inVal) { sub_7E4DB0(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint8_t *>(const_cast<void *>(static_cast<const void *>(&inVal)))); }
-template <> void TweakerCallback<bool, Owner_0205A5F0>::GetRange(void *outVec) { sub_7E5890(reinterpret_cast<uint32_t *>(this), g4_ptr32(outVec)); }
+template <> void TweakerCallback<bool, Owner_0205A5F0>::GetRange(void *outVec) { sub_7E5890(reinterpret_cast<uint32_t *>(this), outVec); }
 template class TweakerCallback<bool, Owner_0205A5F0>;
 
 // 0x0205a650: TweakerCallback<G4TweakerVec3, Owner_0205A650> ([0]=g4r_7e4f30, [1]=sub_7E5910, [2]=sub_7E4F40, [3]=sub_7E59A0)
 template <> void TweakerCallback<G4TweakerVec3, Owner_0205A650>::SetObj(void *obj) { g4r_7e4f30(this, obj); }
 template <> void TweakerCallback<G4TweakerVec3, Owner_0205A650>::Get(G4TweakerVec3 &outVal) { sub_7E5910(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(&outVal)))); }
 template <> void TweakerCallback<G4TweakerVec3, Owner_0205A650>::Set(const G4TweakerVec3 &inVal) { sub_7E4F40(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(&inVal)))); }
-template <> void TweakerCallback<G4TweakerVec3, Owner_0205A650>::GetRange(void *outVec) { sub_7E59A0(reinterpret_cast<uint32_t *>(this), g4_ptr32(outVec)); }
+template <> void TweakerCallback<G4TweakerVec3, Owner_0205A650>::GetRange(void *outVec) { sub_7E59A0(reinterpret_cast<uint32_t *>(this), outVec); }
 template class TweakerCallback<G4TweakerVec3, Owner_0205A650>;
 
 // 0x0205a6b0: TweakerCallback<float, Owner_0205A6B0> ([0]=g4r_7e4c60, [1]=sub_7E5750, [2]=sub_7E4C70, [3]=sub_7E57B0)
 template <> void TweakerCallback<float, Owner_0205A6B0>::SetObj(void *obj) { g4r_7e4c60(this, obj); }
 template <> void TweakerCallback<float, Owner_0205A6B0>::Get(float &outVal) { sub_7E5750(reinterpret_cast<uint32_t *>(this), reinterpret_cast<float *>(const_cast<void *>(static_cast<const void *>(&outVal)))); }
 template <> void TweakerCallback<float, Owner_0205A6B0>::Set(const float &inVal) { sub_7E4C70(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(&inVal)))); }
-template <> void TweakerCallback<float, Owner_0205A6B0>::GetRange(void *outVec) { sub_7E57B0(reinterpret_cast<uint32_t *>(this), g4_ptr32(outVec)); }
+template <> void TweakerCallback<float, Owner_0205A6B0>::GetRange(void *outVec) { sub_7E57B0(reinterpret_cast<uint32_t *>(this), outVec); }
 template class TweakerCallback<float, Owner_0205A6B0>;
 
 // 0x0205a710: TweakerCallback<int32_t, Owner_0205A710> ([0]=g4r_7e4bc0, [1]=sub_7E5670, [2]=sub_7E4BD0, [3]=sub_7E56D0)
 template <> void TweakerCallback<int32_t, Owner_0205A710>::SetObj(void *obj) { g4r_7e4bc0(this, obj); }
 template <> void TweakerCallback<int32_t, Owner_0205A710>::Get(int32_t &outVal) { sub_7E5670(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(&outVal)))); }
 template <> void TweakerCallback<int32_t, Owner_0205A710>::Set(const int32_t &inVal) { sub_7E4BD0(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(&inVal)))); }
-template <> void TweakerCallback<int32_t, Owner_0205A710>::GetRange(void *outVec) { sub_7E56D0(reinterpret_cast<uint32_t *>(this), g4_ptr32(outVec)); }
+template <> void TweakerCallback<int32_t, Owner_0205A710>::GetRange(void *outVec) { sub_7E56D0(reinterpret_cast<uint32_t *>(this), outVec); }
 template class TweakerCallback<int32_t, Owner_0205A710>;
 
 // 0x0205a758: TweakerCallback<int32_t, Owner_0205A758> ([0]=g4r_7e4b20, [1]=sub_7E5590, [2]=sub_7E4B30, [3]=sub_7E55F0)
 template <> void TweakerCallback<int32_t, Owner_0205A758>::SetObj(void *obj) { g4r_7e4b20(this, obj); }
 template <> void TweakerCallback<int32_t, Owner_0205A758>::Get(int32_t &outVal) { sub_7E5590(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(&outVal)))); }
 template <> void TweakerCallback<int32_t, Owner_0205A758>::Set(const int32_t &inVal) { sub_7E4B30(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(&inVal)))); }
-template <> void TweakerCallback<int32_t, Owner_0205A758>::GetRange(void *outVec) { sub_7E55F0(reinterpret_cast<uint32_t *>(this), g4_ptr32(outVec)); }
+template <> void TweakerCallback<int32_t, Owner_0205A758>::GetRange(void *outVec) { sub_7E55F0(reinterpret_cast<uint32_t *>(this), outVec); }
 template class TweakerCallback<int32_t, Owner_0205A758>;
 
 // 0x02063510: TweakerCallback<int32_t, Owner_02063510> ([0]=g4r_8ade70, [1]=sub_8AF540, [2]=sub_8ADE80, [3]=sub_8AF5A0)
 template <> void TweakerCallback<int32_t, Owner_02063510>::SetObj(void *obj) { g4r_8ade70(this, obj); }
 template <> void TweakerCallback<int32_t, Owner_02063510>::Get(int32_t &outVal) { sub_8AF540(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(&outVal)))); }
 template <> void TweakerCallback<int32_t, Owner_02063510>::Set(const int32_t &inVal) { sub_8ADE80(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(&inVal)))); }
-template <> void TweakerCallback<int32_t, Owner_02063510>::GetRange(void *outVec) { sub_8AF5A0(reinterpret_cast<uint32_t *>(this), g4_ptr32(outVec)); }
+template <> void TweakerCallback<int32_t, Owner_02063510>::GetRange(void *outVec) { sub_8AF5A0(reinterpret_cast<uint32_t *>(this), outVec); }
 template class TweakerCallback<int32_t, Owner_02063510>;
 
 // 0x02063548: TweakerCallback<int32_t, Owner_02063548> ([0]=g4r_8adf10, [1]=sub_8AF620, [2]=sub_8ADF20, [3]=sub_8AF680)
 template <> void TweakerCallback<int32_t, Owner_02063548>::SetObj(void *obj) { g4r_8adf10(this, obj); }
 template <> void TweakerCallback<int32_t, Owner_02063548>::Get(int32_t &outVal) { sub_8AF620(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(&outVal)))); }
 template <> void TweakerCallback<int32_t, Owner_02063548>::Set(const int32_t &inVal) { sub_8ADF20(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(&inVal)))); }
-template <> void TweakerCallback<int32_t, Owner_02063548>::GetRange(void *outVec) { sub_8AF680(reinterpret_cast<uint32_t *>(this), g4_ptr32(outVec)); }
+template <> void TweakerCallback<int32_t, Owner_02063548>::GetRange(void *outVec) { sub_8AF680(reinterpret_cast<uint32_t *>(this), outVec); }
 template class TweakerCallback<int32_t, Owner_02063548>;
 
 // 0x02063598: TweakerCallback<int32_t, Owner_02063598> ([0]=g4r_8addd0, [1]=sub_8AF460, [2]=sub_8ADDE0, [3]=sub_8AF4C0)
 template <> void TweakerCallback<int32_t, Owner_02063598>::SetObj(void *obj) { g4r_8addd0(this, obj); }
 template <> void TweakerCallback<int32_t, Owner_02063598>::Get(int32_t &outVal) { sub_8AF460(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(&outVal)))); }
 template <> void TweakerCallback<int32_t, Owner_02063598>::Set(const int32_t &inVal) { sub_8ADDE0(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(&inVal)))); }
-template <> void TweakerCallback<int32_t, Owner_02063598>::GetRange(void *outVec) { sub_8AF4C0(reinterpret_cast<uint32_t *>(this), g4_ptr32(outVec)); }
+template <> void TweakerCallback<int32_t, Owner_02063598>::GetRange(void *outVec) { sub_8AF4C0(reinterpret_cast<uint32_t *>(this), outVec); }
 template class TweakerCallback<int32_t, Owner_02063598>;
 
 // 0x020635b0: TweakerCallback<int32_t, Owner_020635B0> ([0]=g4r_8add30, [1]=sub_8AF380, [2]=sub_8ADD40, [3]=sub_8AF3E0)
 template <> void TweakerCallback<int32_t, Owner_020635B0>::SetObj(void *obj) { g4r_8add30(this, obj); }
 template <> void TweakerCallback<int32_t, Owner_020635B0>::Get(int32_t &outVal) { sub_8AF380(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(&outVal)))); }
 template <> void TweakerCallback<int32_t, Owner_020635B0>::Set(const int32_t &inVal) { sub_8ADD40(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(&inVal)))); }
-template <> void TweakerCallback<int32_t, Owner_020635B0>::GetRange(void *outVec) { sub_8AF3E0(reinterpret_cast<uint32_t *>(this), g4_ptr32(outVec)); }
+template <> void TweakerCallback<int32_t, Owner_020635B0>::GetRange(void *outVec) { sub_8AF3E0(reinterpret_cast<uint32_t *>(this), outVec); }
 template class TweakerCallback<int32_t, Owner_020635B0>;
 
 // 0x020635c8: TweakerCallback<int32_t, Owner_020635C8> ([0]=g4r_8adc90, [1]=sub_8AF2A0, [2]=sub_8ADCA0, [3]=sub_8AF300)
 template <> void TweakerCallback<int32_t, Owner_020635C8>::SetObj(void *obj) { g4r_8adc90(this, obj); }
 template <> void TweakerCallback<int32_t, Owner_020635C8>::Get(int32_t &outVal) { sub_8AF2A0(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(&outVal)))); }
 template <> void TweakerCallback<int32_t, Owner_020635C8>::Set(const int32_t &inVal) { sub_8ADCA0(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(&inVal)))); }
-template <> void TweakerCallback<int32_t, Owner_020635C8>::GetRange(void *outVec) { sub_8AF300(reinterpret_cast<uint32_t *>(this), g4_ptr32(outVec)); }
+template <> void TweakerCallback<int32_t, Owner_020635C8>::GetRange(void *outVec) { sub_8AF300(reinterpret_cast<uint32_t *>(this), outVec); }
 template class TweakerCallback<int32_t, Owner_020635C8>;
 
 // 0x0206a150: TweakerCallback<int32_t, Owner_0206A150> ([0]=g4r_af6860, [1]=sub_AF93F0, [2]=sub_AF6870, [3]=sub_AF9450)

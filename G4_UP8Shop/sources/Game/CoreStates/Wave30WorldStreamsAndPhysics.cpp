@@ -11,15 +11,12 @@ int32_t g4r_8af020(uint32_t *g4p_a1, void *g4p_a2);
 }
 
 // DFD declares these 3 destructors variadically; provide exact TU03/TU05 prototypes.
-int (**sub_5EB9E0(int a1))(int);
-int (**sub_6026C0(int a1))(int);
+int (**sub_5EB9E0(void *a1))(int);
+int (**sub_6026C0(void *a1))(int);
 int (**sub_67DD80(uint32_t *a1))(int);
 
 namespace {
 
-inline int g4_ptr32(const void *p) {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
 
 template <typename Base>
 struct TailProbe : Base {
@@ -71,34 +68,34 @@ IWorldPartMeshListener::~IWorldPartMeshListener() = default;
 
 // D1: 0x5eb9e0 (non-circular; both bases have trivial =default dtors)
 WorldPartStaticMesh::~WorldPartStaticMesh() {
-    sub_5EB9E0(g4_ptr32(this));
+    sub_5EB9E0(this);
 }
 
-int32_t WorldPartStaticMesh::m2(int32_t a) { return sub_5E6CD0(g4_ptr32(this), a); }
+int32_t WorldPartStaticMesh::m2(int32_t a) { return sub_5E6CD0(this, a); }
 int32_t WorldPartStaticMesh::m3(int32_t a, uint32_t b) { g4r_6055b0(this, a, b); return 0; }
-int32_t WorldPartStaticMesh::m4() { return sub_5E6CE0(g4_ptr32(this)); }
+int32_t WorldPartStaticMesh::m4() { return sub_5E6CE0(this); }
 int32_t WorldPartStaticMesh::m5() { return sub_5E6CC0(); }
 void   *WorldPartStaticMesh::m6() { return sub_5E8370(this); }
 int32_t WorldPartStaticMesh::m7() { return sub_5E6D20(this); }
-int32_t WorldPartStaticMesh::m8(int32_t a) { return sub_5E6D30(g4_ptr32(this), a); }
+int32_t WorldPartStaticMesh::m8(int32_t a) { return sub_5E6D30(this, a); }
 int32_t WorldPartStaticMesh::OnMeshEvent() { return sub_5E6D10(); }
 
 IWorldPartStreamingListener::~IWorldPartStreamingListener() = default;
 
 // D1: 0x6026c0 (non-circular; both bases have trivial =default dtors)
 WorldPartDynamicMesh::~WorldPartDynamicMesh() {
-    sub_6026C0(g4_ptr32(this));
+    sub_6026C0(this);
 }
 
 int32_t WorldPartDynamicMesh::m2(int32_t /*a*/) { return 0; }
 int32_t WorldPartDynamicMesh::m3(int32_t a, uint32_t /*b*/) { return g4r_61b7f0(this, a); }
-int32_t WorldPartDynamicMesh::m4() { return sub_5E6EE0(g4_ptr32(this)); }
+int32_t WorldPartDynamicMesh::m4() { return sub_5E6EE0(this); }
 int32_t WorldPartDynamicMesh::m5() { return sub_5E6F00(); }
 void   *WorldPartDynamicMesh::m6() { return sub_5FB970(this); }
 int32_t WorldPartDynamicMesh::m7() { return sub_5E6F10(); }
-int32_t WorldPartDynamicMesh::m8(int32_t a) { return sub_5E6F20(g4_ptr32(this), a); }
-int32_t WorldPartDynamicMesh::OnStreamA(int a) { return sub_615E50(g4_ptr32(this), a); }
-int32_t WorldPartDynamicMesh::OnStreamB(int a) { return sub_5FB680(g4_ptr32(this), a); }
+int32_t WorldPartDynamicMesh::m8(int32_t a) { return sub_5E6F20(this, a); }
+int32_t WorldPartDynamicMesh::OnStreamA(int a) { return sub_615E50(this, a); }
+int32_t WorldPartDynamicMesh::OnStreamB(int a) { return sub_5FB680(this, a); }
 
 IWorldPartColladaInterface::~IWorldPartColladaInterface() = default;
 
@@ -119,7 +116,7 @@ WorldPhysicsLoadRunnable::~WorldPhysicsLoadRunnable() {
 void WorldPhysicsLoadRunnable::Run() { sub_67E830(this); }
 
 SpawnZoneThreadRunnable::~SpawnZoneThreadRunnable() = default;
-void SpawnZoneThreadRunnable::Run() { sub_778D70(g4_ptr32(this)); }
+void SpawnZoneThreadRunnable::Run() { sub_778D70(this); }
 
 VFXSpawnThreadRunnable::~VFXSpawnThreadRunnable() = default;
 void VFXSpawnThreadRunnable::Run() { sub_7EBF60(this); }

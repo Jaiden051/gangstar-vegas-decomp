@@ -30132,8 +30132,9 @@ size_t sub_BA0940(int a1, char *a2, int a3)
 // Function: sub_BA0970  (binary VA: 0xba0970)
 // Original: sub_BA0970
 // ----------------------------------------------------------------------------
-int * sub_BA0970(int a1)
+int * sub_BA0970(void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int *v1;
   int *result;
   int *v3;
@@ -30168,8 +30169,9 @@ int * sub_BA0970(int a1)
 // Function: sub_BA0A40  (binary VA: 0xba0a40)
 // Original: sub_BA0A40
 // ----------------------------------------------------------------------------
-signed int sub_BA0A40(int a1)
+signed int sub_BA0A40(void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   char *v1;
   signed int result;
   int (***v3)(int);
@@ -30212,8 +30214,9 @@ signed int sub_BA0A40(int a1)
 // Function: sub_BA0B50  (binary VA: 0xba0b50)
 // Original: sub_BA0B50
 // ----------------------------------------------------------------------------
-int * sub_BA0B50(int a1)
+int * sub_BA0B50(void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   char v1;
   char v2;
   int *v3;
@@ -30281,8 +30284,9 @@ char * sub_BA0C90(int a1)
 // Function: sub_BA0D20  (binary VA: 0xba0d20)
 // Original: sub_BA0D20
 // ----------------------------------------------------------------------------
-signed int sub_BA0D20(int a1)
+signed int sub_BA0D20(void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   signed int result;
   int v2;
   int v3;
@@ -30332,8 +30336,9 @@ signed int sub_BA0D20(int a1)
 // Function: sub_BA0E00  (binary VA: 0xba0e00)
 // Original: sub_BA0E00
 // ----------------------------------------------------------------------------
-int * sub_BA0E00(int a1)
+int * sub_BA0E00(void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   char v1;
   int *v2;
   int *v3;
@@ -47113,8 +47118,9 @@ int sub_BD2370(uint32_t **a1)
 // Function: sub_BD23C0  (binary VA: 0xbd23c0)
 // Original: sub_BD23C0
 // ----------------------------------------------------------------------------
-int sub_BD23C0(int a1)
+int sub_BD23C0(void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int result;
   const void ***v2;
   int v3;

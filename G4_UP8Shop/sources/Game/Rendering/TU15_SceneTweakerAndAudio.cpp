@@ -35911,8 +35911,9 @@ void sub_8AF2A0(uint32_t *a1, uint32_t *a2)
 // Function: sub_8AF300  (binary VA: 0x8af300)
 // Original: sub_8AF300
 // ----------------------------------------------------------------------------
-int sub_8AF300(uint32_t *a1, int a2)
+int sub_8AF300(uint32_t *a1, void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int result;
   int v3;
   char *v4;
@@ -35988,8 +35989,9 @@ void sub_8AF380(uint32_t *a1, uint32_t *a2)
 // Function: sub_8AF3E0  (binary VA: 0x8af3e0)
 // Original: sub_8AF3E0
 // ----------------------------------------------------------------------------
-int sub_8AF3E0(uint32_t *a1, int a2)
+int sub_8AF3E0(uint32_t *a1, void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int result;
   int v3;
   char *v4;
@@ -36065,8 +36067,9 @@ void sub_8AF460(uint32_t *a1, uint32_t *a2)
 // Function: sub_8AF4C0  (binary VA: 0x8af4c0)
 // Original: sub_8AF4C0
 // ----------------------------------------------------------------------------
-int sub_8AF4C0(uint32_t *a1, int a2)
+int sub_8AF4C0(uint32_t *a1, void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int result;
   int v3;
   char *v4;
@@ -36142,8 +36145,9 @@ void sub_8AF540(uint32_t *a1, uint32_t *a2)
 // Function: sub_8AF5A0  (binary VA: 0x8af5a0)
 // Original: sub_8AF5A0
 // ----------------------------------------------------------------------------
-int sub_8AF5A0(uint32_t *a1, int a2)
+int sub_8AF5A0(uint32_t *a1, void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int result;
   int v3;
   char *v4;
@@ -36219,8 +36223,9 @@ void sub_8AF620(uint32_t *a1, uint32_t *a2)
 // Function: sub_8AF680  (binary VA: 0x8af680)
 // Original: sub_8AF680
 // ----------------------------------------------------------------------------
-int sub_8AF680(uint32_t *a1, int a2)
+int sub_8AF680(uint32_t *a1, void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int result;
   int v3;
   char *v4;

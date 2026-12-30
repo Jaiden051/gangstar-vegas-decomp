@@ -9682,7 +9682,7 @@ __asm__(
   ".globl _Z10sub_5EB9E0z\n"
   ".type _Z10sub_5EB9E0z, %function\n"
   "_Z10sub_5EB9E0z:\n"
-  "  b _Z10sub_5EB9E0i\n"
+  "  b _Z10sub_5EB9E0Pv\n"
   ".thumb\n"
 );
 // sub_5EBBC0(...) -> sub_5EBBC0(glitch::scene::ISceneNode::Self*)
@@ -9802,7 +9802,7 @@ __asm__(
   ".globl _Z10sub_6026C0z\n"
   ".type _Z10sub_6026C0z, %function\n"
   "_Z10sub_6026C0z:\n"
-  "  b _Z10sub_6026C0i\n"
+  "  b _Z10sub_6026C0Pv\n"
   ".thumb\n"
 );
 // sub_610240(...) -> sub_610240(int)

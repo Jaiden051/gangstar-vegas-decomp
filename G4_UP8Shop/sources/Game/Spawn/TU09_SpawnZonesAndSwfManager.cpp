@@ -40360,8 +40360,9 @@ void g4_std::list_SpawnZone_9ec2b7::Destroy(std::list<SpawnZone *> *self)
 // Function: sub_774790  (binary VA: 0x774790)
 // Original: sub_774790
 // ----------------------------------------------------------------------------
-void *sub_774790(void *a1, const void *a2_raw, int a3)
+void *sub_774790(void *a1, const void *a2_raw, const void *a3_ptr)
 {
+  int a3 = (int)(uintptr_t)a3_ptr;
   const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   int v3;
   typedef uint8_t _g4_t_v5[8];
@@ -41115,8 +41116,9 @@ int sub_775E90(const void *a1_raw, void *a2_raw, char *a3)
 // Function: sub_775FD0  (binary VA: 0x775fd0)
 // Original: sub_775FD0
 // ----------------------------------------------------------------------------
-void *sub_775FD0(void *a1, const void *a2_raw, int a3)
+void *sub_775FD0(void *a1, const void *a2_raw, const void *a3_ptr)
 {
+  int a3 = (int)(uintptr_t)a3_ptr;
   const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   int v1 = *(uint32_t *)(a2 + 4) + a3;
   (void)v1;
@@ -41169,8 +41171,9 @@ void *sub_775FD0(void *a1, const void *a2_raw, int a3)
 // Function: sub_7760F0  (binary VA: 0x7760f0)
 // Original: sub_7760F0
 // ----------------------------------------------------------------------------
-void *sub_7760F0(void *a1, const void *a2_raw, int a3)
+void *sub_7760F0(void *a1, const void *a2_raw, const void *a3_ptr)
 {
+  int a3 = (int)(uintptr_t)a3_ptr;
   const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
   int v3;
   typedef uint32_t _g4_t_v5[2];
@@ -43402,8 +43405,9 @@ LABEL_77:
 // Function: sub_778D70  (binary VA: 0x778d70)
 // Original: sub_778D70
 // ----------------------------------------------------------------------------
-int sub_778D70(int a1)
+int sub_778D70(void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   glf::Thread::Self *Current;
   int result;
   int v3;

@@ -12,9 +12,6 @@ extern "C" int32_t g4r_bc0fc0(void *);
 
 namespace {
 
-static inline int g4_ptr32(const void *p) {
-    return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
 
 static inline void destroyCheatVector(G4VectorRaw &vec) {
     uint32_t *it = reinterpret_cast<uint32_t *>(vec.m_start);
@@ -61,13 +58,13 @@ Cheat::~Cheat() {
     m_items.m_finish = it;
     g4_std::string::Destroy(reinterpret_cast<uint32_t *>(&m_filter));
     if (m_items.m_start != nullptr) {
-        sub_4EB870(g4_ptr32(m_items.m_start));
+        sub_5240B0(reinterpret_cast<int *>(m_items.m_start));
     }
     g4_std::string::Destroy(reinterpret_cast<uint32_t *>(&m_name));
 }
 
 void Cheat::Sort() {
-    sub_BD23C0(g4_ptr32(this));
+    sub_BD23C0(this);
 }
 
 int32_t Cheat::GetSubItemValue(const char *, int32_t) {
@@ -104,7 +101,7 @@ void CheatAchievement::OnItemSelected(int32_t idx) {
 }
 
 void CheatAchievement::DoLoadItemsName() {
-    sub_BA0D20(g4_ptr32(this));
+    sub_BA0D20(this);
 }
 
 void CheatAchievement::VerifyLayout() {
@@ -153,7 +150,7 @@ void CheatDebugSwitch::OnItemSelected(int32_t idx) {
 }
 
 void CheatDebugSwitch::DoLoadItemsName() {
-    sub_BA0E00(g4_ptr32(this));
+    sub_BA0E00(this);
 }
 
 void CheatDebugSwitch::VerifyLayout() {
@@ -230,7 +227,7 @@ void CheatSpawn::OnItemSelected(int32_t idx) {
 }
 
 void CheatSpawn::DoLoadItemsName() {
-    sub_BA0B50(g4_ptr32(this));
+    sub_BA0B50(this);
 }
 
 void CheatSpawn::VerifyLayout() {
@@ -255,7 +252,7 @@ void CheatStat::OnItemSelected(int32_t idx) {
 }
 
 void CheatStat::DoLoadItemsName() {
-    sub_BA0A40(g4_ptr32(this));
+    sub_BA0A40(this);
 }
 
 void CheatStat::VerifyLayout() {
@@ -283,7 +280,7 @@ int32_t CheatTrace::GetSubItemValue(const char *s, int32_t i) {
 }
 
 void CheatTrace::DoLoadItemsName() {
-    sub_BA0970(g4_ptr32(this));
+    sub_BA0970(this);
 }
 
 void CheatTrace::VerifyLayout() {
@@ -335,10 +332,10 @@ CheatMenu::~CheatMenu() {
     destroyCheatVector(m_scriptCheats);
     g4_std::string::Destroy(reinterpret_cast<uint32_t *>(&m_filter));
     if (m_scriptCheats.m_start != nullptr) {
-        sub_4EB870(g4_ptr32(m_scriptCheats.m_start));
+        sub_5240B0(reinterpret_cast<int *>(m_scriptCheats.m_start));
     }
     if (m_cheats.m_start != nullptr) {
-        sub_4EB870(g4_ptr32(m_cheats.m_start));
+        sub_5240B0(reinterpret_cast<int *>(m_cheats.m_start));
     }
 }
 

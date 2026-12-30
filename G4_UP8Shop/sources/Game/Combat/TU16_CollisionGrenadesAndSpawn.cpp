@@ -35801,8 +35801,9 @@ void sub_923CA0(uint32_t *a1, int a2, char *a3)
 // Function: sub_923E40  (binary VA: 0x923e40)
 // Original: sub_923E40
 // ----------------------------------------------------------------------------
-void sub_923E40(int a1, uint32_t *a2)
+void sub_923E40(void *a1_ptr, uint32_t *a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   sub_923CA0(a2, a1, *(char **)(a1 + 228));
 }
 
@@ -36869,8 +36870,9 @@ int sub_929C50(int a1, char a2)
 // Function: sub_929E40  (binary VA: 0x929e40)
 // Original: sub_929E40
 // ----------------------------------------------------------------------------
-void sub_929E40(int a1)
+void sub_929E40(void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v1;
   int v2;
   int *v3;
@@ -37107,8 +37109,9 @@ void sub_92A280()
 // Function: sub_92A3A0  (binary VA: 0x92a3a0)
 // Original: sub_92A3A0
 // ----------------------------------------------------------------------------
-void sub_92A3A0(int a1)
+void sub_92A3A0(void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v1;
   int *v2;
   int v3;
@@ -37654,8 +37657,9 @@ void sub_92B140(int a1, int a2)
 // Function: sub_92B340  (binary VA: 0x92b340)
 // Original: sub_92B340
 // ----------------------------------------------------------------------------
-void sub_92B340(int a1)
+void sub_92B340(void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v1;
   uint32_t *v2;
   int v3;
@@ -37758,8 +37762,9 @@ LABEL_29:
 // Function: sub_92B4F0  (binary VA: 0x92b4f0)
 // Original: sub_92B4F0
 // ----------------------------------------------------------------------------
-int sub_92B4F0(int a1, int a2, char a3)
+int sub_92B4F0(void *a1_ptr, int a2, char a3)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v3;
   void *v4;
   int v5;
@@ -45780,8 +45785,9 @@ LABEL_16:
 // Function: sub_95BB70  (binary VA: 0x95bb70)
 // Original: sub_95BB70
 // ----------------------------------------------------------------------------
-void sub_95BB70(int a1)
+void sub_95BB70(void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v1;
   int v2;
   uint32_t *v3;
@@ -45867,8 +45873,9 @@ unsigned int sub_95BDA0(int a1, uint8_t a2, char a3)
 // Function: sub_95CFB0  (binary VA: 0x95cfb0)
 // Original: sub_95CFB0
 // ----------------------------------------------------------------------------
-void sub_95CFB0(int a1, char a2, uint8_t a3)
+void sub_95CFB0(void *a1_ptr, char a2, uint8_t a3)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint32_t *v3;
   void *v4;
   int v5;

@@ -54161,8 +54161,9 @@ void sub_7E5590(uint32_t *a1, uint32_t *a2)
 // Function: sub_7E55F0  (binary VA: 0x7e55f0)
 // Original: sub_7E55F0
 // ----------------------------------------------------------------------------
-int sub_7E55F0(uint32_t *a1, int a2)
+int sub_7E55F0(uint32_t *a1, void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int result;
   int v3;
   char *v4;
@@ -54238,8 +54239,9 @@ void sub_7E5670(uint32_t *a1, uint32_t *a2)
 // Function: sub_7E56D0  (binary VA: 0x7e56d0)
 // Original: sub_7E56D0
 // ----------------------------------------------------------------------------
-int sub_7E56D0(uint32_t *a1, int a2)
+int sub_7E56D0(uint32_t *a1, void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int result;
   int v3;
   char *v4;
@@ -54287,8 +54289,9 @@ void sub_7E5750(uint32_t *a1, float *a2)
 // Function: sub_7E57B0  (binary VA: 0x7e57b0)
 // Original: sub_7E57B0
 // ----------------------------------------------------------------------------
-int sub_7E57B0(uint32_t *a1, int a2)
+int sub_7E57B0(uint32_t *a1, void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int result;
   int v3;
   char *v4;
@@ -54364,8 +54367,9 @@ void sub_7E5830(uint32_t *a1, uint8_t *a2)
 // Function: sub_7E5890  (binary VA: 0x7e5890)
 // Original: sub_7E5890
 // ----------------------------------------------------------------------------
-int sub_7E5890(uint32_t *a1, int a2)
+int sub_7E5890(uint32_t *a1, void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int result;
   int v3;
   char *v4;
@@ -54413,8 +54417,9 @@ void sub_7E5910(uint32_t *a1, uint32_t *a2)
 // Function: sub_7E59A0  (binary VA: 0x7e59a0)
 // Original: sub_7E59A0
 // ----------------------------------------------------------------------------
-int sub_7E59A0(uint32_t *a1, int a2)
+int sub_7E59A0(uint32_t *a1, void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int result;
   int v3;
   char *v4;
