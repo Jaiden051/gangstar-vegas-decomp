@@ -2012,37 +2012,15 @@ glitch::IObject::Self ** sub_4F1300(glitch::IObject::Self **a1, int a2, int a3, 
   (void)a5;
   const char *haystack;
   glitch::IObject::Self *v5;
-  typedef int _g4_t_v7[3];
-  typedef int _g4_t_v8[3];
-  typedef uint32_t _g4_t_v9[3];
-  typedef uint32_t _g4_t_v10[3];
-  typedef int _g4_t_v11[3];
-  typedef int _g4_t_v12[3];
-  typedef int _g4_t_v13[4];
-  typedef uint32_t _g4_t_v14[4];
-  typedef int _g4_t_v15[7];
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (8u + sizeof(_g4_t_v7)) > _g4_s0 ? (8u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v8)) > _g4_s1 ? (20u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v9)) > _g4_s2 ? (32u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v10)) > _g4_s3 ? (44u + sizeof(_g4_t_v10)) : _g4_s3,
-    _g4_s5 = (56u + sizeof(_g4_t_v11)) > _g4_s4 ? (56u + sizeof(_g4_t_v11)) : _g4_s4,
-    _g4_s6 = (68u + sizeof(_g4_t_v12)) > _g4_s5 ? (68u + sizeof(_g4_t_v12)) : _g4_s5,
-    _g4_s7 = (80u + sizeof(_g4_t_v13)) > _g4_s6 ? (80u + sizeof(_g4_t_v13)) : _g4_s6,
-    _g4_s8 = (96u + sizeof(_g4_t_v14)) > _g4_s7 ? (96u + sizeof(_g4_t_v14)) : _g4_s7,
-    _g4_s9 = (112u + sizeof(_g4_t_v15)) > _g4_s8 ? (112u + sizeof(_g4_t_v15)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 20u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 32u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 44u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 56u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 68u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 80u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 96u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 112u);
+  alignas(8) int v7[3];
+  int v8[3];
+  alignas(16) uint32_t v9[3];
+  uint32_t v10[3];
+  alignas(8) int v11[3];
+  int v12[3];
+  alignas(16) int v13[4];
+  alignas(16) uint32_t v14[4];
+  alignas(16) int v15[7];
 
   if ( *(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 159) != 0 )
     goto LABEL_9;

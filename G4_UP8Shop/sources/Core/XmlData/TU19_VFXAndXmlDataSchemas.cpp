@@ -38780,22 +38780,10 @@ uint32_t * g4_std::map_int_vox_DataHandle_694eff::opIndex(std::map<int,vox::Data
   uint32_t *v2;
   int v3;
   uint32_t *v4;
-  typedef int _g4_t_v6[4];
-  typedef uint32_t _g4_t_v7[8];
-  typedef int _g4_t_v8;
-  typedef uint8_t _g4_t_v9[60];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v7)) > _g4_s1 ? (28u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (60u + sizeof(_g4_t_v8)) > _g4_s2 ? (60u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (64u + sizeof(_g4_t_v9)) > _g4_s3 ? (64u + sizeof(_g4_t_v9)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 60u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 64u);
+  int v6[4];
+  uint32_t v7[8];
+  int v8;
+  alignas(16) uint8_t v9[60];
 
   v2 = *((uint32_t **)self + 2);
   if ( v2 == nullptr )
