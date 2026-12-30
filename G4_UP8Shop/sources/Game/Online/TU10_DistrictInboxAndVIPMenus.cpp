@@ -27423,8 +27423,9 @@ int sub_7AE260(int a1)
 // Function: sub_7AE300  (binary VA: 0x7ae300)
 // Original: sub_7AE300
 // ----------------------------------------------------------------------------
-int sub_7AE300(int a1)
+int sub_7AE300(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   void **v1;
   char *v2;
 

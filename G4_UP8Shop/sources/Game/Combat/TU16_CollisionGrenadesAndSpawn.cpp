@@ -7377,7 +7377,7 @@ int sub_8E77B0(const void *a1_ptr, char a2)
   sub_9A5670(a1 + 2312, 0);
   sub_987A80(a1, 1);
   *(uint32_t *)(a1 + 5052) = 0;
-  return ((sub_9EB340(a1, a2)), (int)0);
+  return ((sub_9EB340((const void *)(uintptr_t)(a1), a2)), (int)0);
 }
 
 // ----------------------------------------------------------------------------
@@ -8397,7 +8397,7 @@ int sub_8E8FA0(int a1)
     if ( *(uint32_t *)(a1 + 2040) != 0 )
       (*(void (**)(uint32_t, int))(**(uint32_t **)(a1 + 1836) + 28))(*(uint32_t *)(a1 + 1836), 1);
   }
-  sub_9EB340(a1, 1);
+  sub_9EB340((const void *)(uintptr_t)(a1), 1);
   *(uint8_t *)(a1 + 968) = 0;
   sub_987490(a1);
   *(uint32_t *)(a1 + 2180) = 5;
@@ -17697,7 +17697,7 @@ void g4_Airplane_InitOwnFields(uint32_t *self)
   *(uint32_t *)(a1 + 6272) = (uint32_t)(uintptr_t)(&dword_213B814);
   *(uint32_t *)(a1 + 6264) = 0;
   *(uint32_t *)(a1 + 6268) = 0;
-  sub_86AA60(a1 + 6292, a1);
+  sub_86AA60((const void *)(uintptr_t)(a1 + 6292), (const void *)(uintptr_t)(a1));
   *(uint32_t *)(a1 + 6304) = 0;
   *(uint32_t *)(a1 + 6308) = 1065353216;
   *(uint32_t *)(a1 + 6312) = 0;
@@ -28361,8 +28361,9 @@ int * sub_9110D0(long double a1, glitch::os::Timer::Self *a2)
 // Function: sub_911830  (binary VA: 0x911830)
 // Original: sub_911830
 // ----------------------------------------------------------------------------
-unsigned int sub_911830(glitch::os::Timer::Self *a1, int a2)
+unsigned int sub_911830(glitch::os::Timer::Self *a1, const void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int v3;
   int v4;
   int v5;
@@ -35922,8 +35923,9 @@ uint32_t * sub_923F90(uint32_t *a1, int a2)
 // Function: sub_924080  (binary VA: 0x924080)
 // Original: sub_924080
 // ----------------------------------------------------------------------------
-void sub_924080(int a1, int a2)
+void sub_924080(const void *a1_ptr, int a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int v2;
   int v3;
   int v4;
@@ -38384,7 +38386,7 @@ LABEL_6:
         && *(uint8_t *)(a1 + 1102) == 0
         && (uint8_t)sub_9856D0(a1) != 0 )
       {
-        sub_9EB340(a1, 1);
+        sub_9EB340((const void *)(uintptr_t)(a1), 1);
       }
     }
     *(uint8_t *)(a1 + 2408) = 0;
@@ -38415,7 +38417,7 @@ LABEL_6:
     && (uint8_t)sub_9856D0(a1) != 0
     && *(uint8_t *)(a1 + 1103) != 0 )
   {
-    sub_9EB340(a1, 1);
+    sub_9EB340((const void *)(uintptr_t)(a1), 1);
   }
   v6 = *(uint32_t *)(a1 + 2296);
   if ( v6 != 0 )
@@ -38434,7 +38436,7 @@ LABEL_8:
       {
         v6 = sub_9856D0(a1);
         if ( (uint8_t)v6 != 0 && *(uint8_t *)(a1 + 1102) == 0 && *(uint8_t *)(a1 + 1103) != 0 )
-          sub_9EB340(a1, 1);
+          sub_9EB340((const void *)(uintptr_t)(a1), 1);
       }
     }
   }
@@ -40089,8 +40091,8 @@ void g4_Helicopter_InitOwnFields(uint32_t *self)
   *(uint32_t *)(a1 + 2556) = 0;
   *(uint32_t *)(a1 + 2560) = 0;
   *(uint32_t *)(a1 + 2564) = 0;
-  sub_86AA60(a1 + 2576, a1);
-  sub_86AA60(a1 + 2640, a1);
+  sub_86AA60((const void *)(uintptr_t)(a1 + 2576), (const void *)(uintptr_t)(a1));
+  sub_86AA60((const void *)(uintptr_t)(a1 + 2640), (const void *)(uintptr_t)(a1));
   sub_86AC00(a1 + 2704, a1);
   sub_8B4140(a1 + 2732);
   *(uint32_t *)(a1 + 2732) = (uint32_t)(uintptr_t)(&off_204E020);

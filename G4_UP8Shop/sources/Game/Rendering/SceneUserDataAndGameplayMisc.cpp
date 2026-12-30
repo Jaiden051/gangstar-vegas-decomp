@@ -168,7 +168,7 @@ DistrictManager::District::District(int32_t id)
       m_field30(0)
 {
     int *mgr = sub_70D580();
-    sub_A772C0(mgr, static_cast<int>(reinterpret_cast<uintptr_t>(this)), 1); // G4_PTR32
+    sub_A772C0(mgr, this, 1);
 
     const uint32_t tier = m_field0C;
     const int rowOff = 40 * m_id;
@@ -262,7 +262,7 @@ InboxManager::FriendTimeEvent::FriendTimeEvent()
       m_eventId(-1)
 {
     int *mgr = sub_70D580();
-    sub_A772C0(mgr, static_cast<int>(reinterpret_cast<uintptr_t>(this)), 1); // G4_PTR32
+    sub_A772C0(mgr, this, 1);
 }
 
 // Binary VA: 0x77a5f0 (D1) / 0x77a6d0 (D0)
@@ -548,7 +548,7 @@ TimedRewardListener::TimedRewardListener(int32_t index)
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_A731A0), &dword_20D1300, &unk_20D1280);
     }
     int *mgr = (byte_20D1304 == 0) ? reinterpret_cast<int *>(&dword_20D1300) : nullptr;
-    sub_A772C0(mgr, static_cast<int>(reinterpret_cast<uintptr_t>(this)), 1); // G4_PTR32
+    sub_A772C0(mgr, this, 1);
 
     const int seconds = 60 * *reinterpret_cast<int *>(
         static_cast<uintptr_t>(dword_20D97F0 + 28 * m_index + 8)); // G4_PTR32

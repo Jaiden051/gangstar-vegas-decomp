@@ -403,7 +403,7 @@ InboxManager::~InboxManager()
         opDelete(m_ownedPtr10);
     m_ownedPtr10 = nullptr;
 
-    sub_7AE300(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_7AE300(this);
 
     void **cur = reinterpret_cast<void **>(m_weeklyRewards.m_start);
     void **end = reinterpret_cast<void **>(m_weeklyRewards.m_finish);

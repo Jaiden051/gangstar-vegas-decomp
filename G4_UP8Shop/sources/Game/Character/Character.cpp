@@ -629,7 +629,7 @@ bool Character::PhysicsExplosionCallback(
 // [116] Binary VA: 0x9eb340
 void Character::leaveCombat(bool force)
 {
-    sub_9EB340(static_cast<int>(reinterpret_cast<uintptr_t>(this)), force ? 1 : 0); // G4_PTR32
+    sub_9EB340(this, force ? 1 : 0);
 }
 
 // [117] Binary VA: 0x9e0890

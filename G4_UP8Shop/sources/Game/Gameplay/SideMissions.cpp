@@ -132,7 +132,7 @@ DeliverySideMission::DeliverySideMission()
         cond,
         reinterpret_cast<glf::Self *>(const_cast<char *>("CheckpointBurger")));
     sub_65BB90(
-        static_cast<int>(reinterpret_cast<uintptr_t>(cond)), // G4_PTR32
+        cond,
         reinterpret_cast<int *>(&m_burgerCheckpoints));
     g4_std::string::Destroy(&cond[2]);
 }
@@ -207,7 +207,7 @@ AmbulanceSideMission::AmbulanceSideMission()
         cond,
         reinterpret_cast<glf::Self *>(const_cast<char *>("CheckpointHosto")));
     sub_65BB90(
-        static_cast<int>(reinterpret_cast<uintptr_t>(cond)), // G4_PTR32
+        cond,
         reinterpret_cast<int *>(&m_hospitalCheckpoints));
     g4_std::string::Destroy(&cond[2]);
 }

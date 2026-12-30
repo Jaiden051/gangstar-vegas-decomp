@@ -432,7 +432,7 @@ void TweakerRangeTypeBoolSaveable::VerifyLayout()
 TweakerRangeTypeBoolSaveable::TweakerRangeTypeBoolSaveable()
     : XmlMap("SaveableTweakerBool")
 {
-    sub_A6A9B0(static_cast<int>(reinterpret_cast<uintptr_t>(static_cast<XmlMap *>(this))), 1); // G4_PTR32
+    sub_A6A9B0(static_cast<XmlMap *>(this), 1);
     TweakerRangeTypeBoolSaveable::DeclareProperties();
 }
 

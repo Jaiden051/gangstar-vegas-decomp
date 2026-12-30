@@ -119,7 +119,7 @@ static void DestroyVehicleOwnFields(Vehicle *self)
     if (v11 != nullptr)
     {
         int *mgr = sub_5F28E0();
-        sub_AB15B0(mgr, static_cast<int>(reinterpret_cast<uintptr_t>(v11))); // G4_PTR32
+        sub_AB15B0(mgr, v11);
         if (arg0[372] != 0)
             G4_VCALL<void>(arg0[372], 4);
         arg0[372] = 0;
@@ -129,7 +129,7 @@ static void DestroyVehicleOwnFields(Vehicle *self)
     if (v14 != nullptr)
     {
         int *mgr = sub_5F28E0();
-        sub_AB15B0(mgr, static_cast<int>(reinterpret_cast<uintptr_t>(v14))); // G4_PTR32
+        sub_AB15B0(mgr, v14);
         if (arg0[399] != 0)
             G4_VCALL<void>(arg0[399], 4);
         arg0[399] = 0;
@@ -144,13 +144,13 @@ static void DestroyVehicleOwnFields(Vehicle *self)
             sub_90C010(reinterpret_cast<glitch::os::Timer::Self *>(player), 0);
             G4_VCALL<void>(player, 452, 0);
             sub_9AC2C0(player, 0);
-            sub_924080(static_cast<int>(reinterpret_cast<uintptr_t>(player)), 0); // G4_PTR32
+            sub_924080(player, 0);
         }
         else
         {
             int p2 = sub_8F0680();
             if (arg0 == reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_8F5BA0(p2))))
-                sub_924080(static_cast<int>(reinterpret_cast<uintptr_t>(player)), 0); // G4_PTR32
+                sub_924080(player, 0);
         }
     }
 

@@ -190,7 +190,7 @@ void Player::moveTo(GameObjectInterface *target)
 {
     sub_911830(
         reinterpret_cast<glitch::os::Timer::Self *>(this),
-        static_cast<int>(reinterpret_cast<uintptr_t>(target))); // G4_PTR32
+        target);
 }
 
 // [91] Binary VA: 0x906da0

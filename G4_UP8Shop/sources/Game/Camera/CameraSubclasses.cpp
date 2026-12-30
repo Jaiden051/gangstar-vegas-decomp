@@ -140,7 +140,7 @@ VehicleCamera::VehicleCamera(LevelObject *target, Camera::LookAt *lookAt)
     sub_6637F0(m_smoothParam.m_words, &p0, &p1, &p2, &p3);
     sub_9C0920(
         reinterpret_cast<int *>(this),
-        static_cast<int>(reinterpret_cast<uintptr_t>(target)), // G4_PTR32
+        target,
         0,
         1);
 }
@@ -161,7 +161,7 @@ void VehicleCamera::init(LevelObject *target, int dir, bool snap)
 {
     sub_9C0920(
         reinterpret_cast<int *>(this),
-        static_cast<int>(reinterpret_cast<uintptr_t>(target)), // G4_PTR32
+        target,
         dir,
         snap ? 1 : 0);
 }
@@ -265,7 +265,7 @@ FlyingCamera::FlyingCamera(LevelObject *target, Camera::LookAt *lookAt)
 {
     sub_9A5F80(
         reinterpret_cast<int *>(this),
-        static_cast<int>(reinterpret_cast<uintptr_t>(target))); // G4_PTR32
+        target);
 }
 
 // Binary VA: 0x9a6970 (D1) / 0x9a6b60 (D0)
@@ -284,7 +284,7 @@ void FlyingCamera::init(LevelObject *target, int /*dir*/, bool /*snap*/)
 {
     sub_9A5F80(
         reinterpret_cast<int *>(this),
-        static_cast<int>(reinterpret_cast<uintptr_t>(target))); // G4_PTR32
+        target);
 }
 
 // Binary VA: 0x9ce8e0

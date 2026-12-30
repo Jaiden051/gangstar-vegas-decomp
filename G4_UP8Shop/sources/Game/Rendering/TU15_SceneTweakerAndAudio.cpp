@@ -8980,8 +8980,10 @@ int sub_86AA10(int a1, int a2)
 // Function: sub_86AA60  (binary VA: 0x86aa60)
 // Original: sub_86AA60
 // ----------------------------------------------------------------------------
-int sub_86AA60(int a1, int a2)
+int sub_86AA60(const void *a1_ptr, const void *a2_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int a2 = (int)(uintptr_t)a2_ptr;
   sub_5201F0((uint32_t *)a1);
   *(uint32_t *)(a1 + 12) = 0;
   *(uint32_t *)(a1 + 20) = 0;
@@ -20656,7 +20658,7 @@ int sub_884A00(uint32_t *a1)
   if ( v2 != 0 )
   {
     v3 = sub_5F28E0();
-    sub_AB15B0(v3, v2);
+    sub_AB15B0(v3, (const void *)(uintptr_t)(v2));
     result = a1[372];
     if ( result != 0 )
       result = (*(int (**)(uint32_t))(*(uint32_t *)result + 4))(a1[372]);
@@ -20667,7 +20669,7 @@ int sub_884A00(uint32_t *a1)
   if ( v4 != 0 )
   {
     v5 = sub_5F28E0();
-    sub_AB15B0(v5, v4);
+    sub_AB15B0(v5, (const void *)(uintptr_t)(v4));
     result = a1[399];
     if ( result != 0 )
       result = (*(int (**)(uint32_t))(*(uint32_t *)result + 4))(a1[399]);
@@ -28908,7 +28910,7 @@ unsigned int sub_8A06B0(const void *a1_ptr)
   if ( v18 != 0 )
   {
     v19 = sub_5F28E0();
-    sub_AB15B0(v19, v18);
+    sub_AB15B0(v19, (const void *)(uintptr_t)(v18));
     v20 = v1[372];
     if ( v20 != 0 )
       (*(void (**)(g4_cxa_guard_t))(*(uint32_t *)v20 + 4))(v1[372]);
@@ -28919,7 +28921,7 @@ unsigned int sub_8A06B0(const void *a1_ptr)
   if ( v21 != 0 )
   {
     v22 = sub_5F28E0();
-    sub_AB15B0(v22, v21);
+    sub_AB15B0(v22, (const void *)(uintptr_t)(v21));
     v23 = v1[399];
     if ( v23 != 0 )
       (*(void (**)(g4_cxa_guard_t))(*(uint32_t *)v23 + 4))(v1[399]);
@@ -39197,8 +39199,9 @@ int sub_8B4100(int a1, int a2, int a3, int a4)
 // Function: sub_8B4140  (binary VA: 0x8b4140)
 // Original: sub_8B4140
 // ----------------------------------------------------------------------------
-uint32_t * sub_8B4140(int a1)
+uint32_t * sub_8B4140(const void *a1_ptr)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   uint16_t *v1;
   unsigned int v2;
   uint16_t *v3;

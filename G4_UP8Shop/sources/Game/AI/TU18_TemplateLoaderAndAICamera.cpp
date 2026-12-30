@@ -41572,8 +41572,9 @@ int sub_A6A8F0(int a1, char *a2)
 // Function: sub_A6A9B0  (binary VA: 0xa6a9b0)
 // Original: sub_A6A9B0
 // ----------------------------------------------------------------------------
-int sub_A6A9B0(int a1, char a2)
+int sub_A6A9B0(const void *a1_ptr, char a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   *(uint8_t *)(a1 + 4) = a2;
   return a1;
 }
@@ -46840,8 +46841,9 @@ LABEL_18:
 // Function: sub_A772C0  (binary VA: 0xa772c0)
 // Original: sub_A772C0
 // ----------------------------------------------------------------------------
-void sub_A772C0(uint32_t *a1, unsigned int a2, char a3)
+void sub_A772C0(uint32_t *a1, const void *a2_ptr, char a3)
 {
+  unsigned int a2 = (unsigned int)(uintptr_t)a2_ptr;
   unsigned int v3;
   uint32_t *v4;
   int v5;

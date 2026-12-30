@@ -5341,7 +5341,7 @@ int sub_82BD20(int a1, int a2, int a3, int a4)
   result = a1;
   v5 = *(uint32_t *)(a1 + 12);
   if ( v5 != 0 )
-    return sub_801E70((const void *)(uintptr_t)(v5), COERCE_INT((float)a3), COERCE_INT((float)a4), (const void *)(uintptr_t)(a1 + 24), *(uint32_t *)(a1 + 128));
+    return sub_801E70((const void *)(uintptr_t)(v5), COERCE_INT((float)a3), COERCE_INT((float)a4), (const void *)(uintptr_t)(a1 + 24), (const void *)(uintptr_t)(*(uint32_t *)(a1 + 128)));
   return result;
 }
 

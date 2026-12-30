@@ -182,7 +182,7 @@ void AnalogStick::update(int /*dt*/)
                    COERCE_INT(static_cast<float>(dispX)),
                    COERCE_INT(static_cast<float>(dispY)),
                    m_name,
-                   static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m_stickName.m_data))); // G4_PTR32
+                   m_stickName.m_data);
     }
 }
 
@@ -204,7 +204,7 @@ void AnalogStick::ResetPosition()
                    0,
                    0,
                    m_name,
-                   static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m_stickName.m_data))); // G4_PTR32
+                   m_stickName.m_data);
     }
 }
 
@@ -239,7 +239,7 @@ void AnalogStick::OnProcessTouchRelease(int /*touchId*/)
                        0,
                        0,
                        m_name,
-                       static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m_stickName.m_data))); // G4_PTR32
+                       m_stickName.m_data);
         }
     }
     m_touchDelta.x = 0;

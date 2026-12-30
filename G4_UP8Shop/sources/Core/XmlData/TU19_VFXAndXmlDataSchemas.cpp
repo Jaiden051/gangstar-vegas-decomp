@@ -10800,8 +10800,9 @@ int sub_AB1490(int a1, float *a2, float *a3)
 // Function: sub_AB15B0  (binary VA: 0xab15b0)
 // Original: sub_AB15B0
 // ----------------------------------------------------------------------------
-int sub_AB15B0(const void *a1_raw, int a2)
+int sub_AB15B0(const void *a1_raw, const void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   int result;
 
@@ -25206,8 +25207,10 @@ int sub_ACF300(int a1, int a2)
 // Function: sub_ACF370  (binary VA: 0xacf370)
 // Original: sub_ACF370
 // ----------------------------------------------------------------------------
-int sub_ACF370(uint32_t *a1, int a2, int a3, char *s, char *a5, char *a6, char *a7)
+int sub_ACF370(uint32_t *a1, const void *a2_ptr, const void *a3_ptr, char *s, char *a5, char *a6, char *a7)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
+  int a3 = (int)(uintptr_t)a3_ptr;
   size_t v7;
   size_t v8;
   size_t v9;

@@ -28102,8 +28102,9 @@ uint32_t * sub_9A5E40(int a1, int a2)
 // Function: sub_9A5F80  (binary VA: 0x9a5f80)
 // Original: sub_9A5F80
 // ----------------------------------------------------------------------------
-uint32_t * sub_9A5F80(int *a1, int a2)
+uint32_t * sub_9A5F80(int *a1, const void *a2_ptr)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int *v2;
   int v3;
   int v4;
@@ -36293,8 +36294,9 @@ int sub_9C08C0(int a1, uint32_t *a2, int a3)
 // Function: sub_9C0920  (binary VA: 0x9c0920)
 // Original: sub_9C0920
 // ----------------------------------------------------------------------------
-int sub_9C0920(int *a1, int a2, int a3, char a4)
+int sub_9C0920(int *a1, const void *a2_ptr, int a3, char a4)
 {
+  int a2 = (int)(uintptr_t)a2_ptr;
   int v4;
   int *v5;
   int result;
@@ -46604,8 +46606,9 @@ int sub_9EB310(int a1, char a2, char a3)
 // Function: sub_9EB340  (binary VA: 0x9eb340)
 // Original: sub_9EB340
 // ----------------------------------------------------------------------------
-void sub_9EB340(int a1, char a2)
+void sub_9EB340(const void *a1_ptr, char a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   char v2;
   int v3;
 

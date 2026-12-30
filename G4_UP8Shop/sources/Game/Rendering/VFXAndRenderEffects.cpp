@@ -171,8 +171,8 @@ void VFXManager::Refresh()
 {
     sub_ACF370(
         reinterpret_cast<uint32_t *>(&m_fileListB),
-        static_cast<int>(reinterpret_cast<uintptr_t>(static_cast<Tweakable *>(this))), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(sub_7B3E00)),                     // G4_PTR32
+        static_cast<Tweakable *>(this),
+        reinterpret_cast<const void *>(sub_7B3E00),
         "raw_data/vfx/bdae",
         "Raw VFX",
         "Spawn",

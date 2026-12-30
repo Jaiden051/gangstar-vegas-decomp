@@ -2678,8 +2678,9 @@ uint32_t * sub_65B960(int a1, void **a2, int a3, uint32_t *a4, uint32_t *a5)
 // Function: sub_65BB90  (binary VA: 0x65bb90)
 // Original: sub_65BB90
 // ----------------------------------------------------------------------------
-int sub_65BB90(int a1, int *a2)
+int sub_65BB90(const void *a1_ptr, int *a2)
 {
+  int a1 = (int)(uintptr_t)a1_ptr;
   int *v2;
   int *v4;
   int result;
@@ -12131,7 +12132,7 @@ int sub_671C90()
   *((uint8_t *)v0 + 28) = 0;
   v0[10] = 0;
   sub_AB7AC0(v4, (glf::Self *)"CheckpointHosto");
-  sub_65BB90((int)(uintptr_t)(v4), v0 + 11);
+  sub_65BB90(v4, v0 + 11);
   g4_std::string::Destroy(v5);
   dword_20D5E90 = (int)(uintptr_t)(v0);
   v1 = (int *)sub_4EBBF0(0x38u, 1);
@@ -12151,7 +12152,7 @@ int sub_671C90()
   sub_671130(v1 + 6);
   *((uint8_t *)v1 + 28) = 0;
   sub_AB7AC0(v6, (glf::Self *)"CheckpointBurger");
-  sub_65BB90((int)(uintptr_t)(v6), v1 + 10);
+  sub_65BB90(v6, v1 + 10);
   g4_std::string::Destroy(v7);
   v1[13] = 0;
   *((uint8_t *)v1 + 28) = 0;

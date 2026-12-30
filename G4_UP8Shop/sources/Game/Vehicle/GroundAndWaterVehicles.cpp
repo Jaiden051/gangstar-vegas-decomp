@@ -144,9 +144,7 @@ static void InitHovercraftOwnFields(Hovercraft *self)
     *reinterpret_cast<uint32_t *>(base + 6828) = 0;
     *reinterpret_cast<uint32_t *>(base + 6832) = 0;
     *reinterpret_cast<void **>(base + 6804) = &off_208D8A8;
-    sub_86AA60(
-        static_cast<int>(reinterpret_cast<uintptr_t>(base + 6836)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(base)));       // G4_PTR32
+    sub_86AA60(base + 6836, base);
     *reinterpret_cast<uint32_t *>(base + 6900) = 0;
     *reinterpret_cast<uint32_t *>(base + 6904) = 0;
     *reinterpret_cast<uint32_t *>(base + 6908) = 0;
@@ -209,14 +207,10 @@ static void InitBoatOwnFields(Boat *self)
     v2[642] = 0;
     v2[643] = 0;
     v2[644] = 0;
-    sub_86AA60(
-        static_cast<int>(reinterpret_cast<uintptr_t>(v2 + 645)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(v2)));      // G4_PTR32
-    sub_86AA60(
-        static_cast<int>(reinterpret_cast<uintptr_t>(v2 + 661)), // G4_PTR32
-        static_cast<int>(reinterpret_cast<uintptr_t>(v2)));      // G4_PTR32
+    sub_86AA60(v2 + 645, v2);
+    sub_86AA60(v2 + 661, v2);
     v2[677] = 0;
-    sub_8B4140(static_cast<int>(reinterpret_cast<uintptr_t>(v2 + 678))); // G4_PTR32
+    sub_8B4140(v2 + 678);
     v2[1215] = 0;
     reinterpret_cast<void **>(v2)[678] = &off_20668F8;
     v2[1216] = 0;

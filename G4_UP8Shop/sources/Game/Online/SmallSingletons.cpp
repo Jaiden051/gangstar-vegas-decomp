@@ -75,7 +75,7 @@ ConfigFile::ConfigFile()
     , m_windowsPosX(100)
     , m_windowsPosY(100)
 {
-    sub_A6A9B0(static_cast<int>(reinterpret_cast<uintptr_t>(static_cast<XmlMap *>(this))), 1); // G4_PTR32
+    sub_A6A9B0(static_cast<XmlMap *>(this), 1);
     ConfigFile::DeclareProperties();
 }
 

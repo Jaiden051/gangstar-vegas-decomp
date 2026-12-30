@@ -148,7 +148,7 @@ PhysicsVehicleBodyCInfo::PhysicsVehicleBodyCInfo()
     uint32_t *const words = reinterpret_cast<uint32_t *>(this);
     const uint32_t savedVptr = words[0];
 
-    sub_8B4140(static_cast<int>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    sub_8B4140(this);
 
     words[0] = savedVptr;
 }

@@ -53,7 +53,7 @@ DebugSwitches::SwitchData::SwitchData()
     g4_std::string::construct_from_cstr(
         reinterpret_cast<uint32_t *>(&m_name),
         reinterpret_cast<char *>(&unk_1B15112));
-    sub_A6A9B0(static_cast<int>(reinterpret_cast<uintptr_t>(static_cast<XmlMap *>(this))), 1); // G4_PTR32
+    sub_A6A9B0(static_cast<XmlMap *>(this), 1);
     SwitchData::DeclareProperties();
 }
 
@@ -110,7 +110,7 @@ DebugSwitches::DebugSwitches()
     , m_isEnabled(false)
     , m_switches{0, 0, nullptr, &m_switches.m_headerColor, &m_switches.m_headerColor, 0}
 {
-    sub_A6A9B0(static_cast<int>(reinterpret_cast<uintptr_t>(static_cast<XmlMap *>(this))), 1); // G4_PTR32
+    sub_A6A9B0(static_cast<XmlMap *>(this), 1);
     DebugSwitches::DeclareProperties();
 
     SwitchData tmp;
@@ -221,7 +221,7 @@ Trace::Trace()
     , m_scopes{0, 0, nullptr, &m_scopes.m_headerColor, &m_scopes.m_headerColor, 0}
     , m_flag2C(false)
 {
-    sub_A6A9B0(static_cast<int>(reinterpret_cast<uintptr_t>(static_cast<XmlMap *>(this))), 1); // G4_PTR32
+    sub_A6A9B0(static_cast<XmlMap *>(this), 1);
 }
 
 // Binary VA: 0xad4410 (D1) / 0xad44c0 (D0); Thn8: 0xad4400 / 0xad44b0

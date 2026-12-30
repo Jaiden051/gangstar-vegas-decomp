@@ -596,7 +596,7 @@ uint32_t * sub_A02540(glitch::os::Timer::Self *a1);
 int sub_90C010(glitch::os::Timer::Self *a1, uint8_t a2);
 int sub_90C170(glitch::os::Timer::Self *a1);
 int * sub_9110D0(long double a1, glitch::os::Timer::Self *a2);
-unsigned int sub_911830(glitch::os::Timer::Self *a1, int a2);
+unsigned int sub_911830(glitch::os::Timer::Self *a1, const void *a2);
 int sub_911C10(long double a1, glitch::os::Timer::Self *a2, int a3, char a4, char a5);
 void sub_92AFC0(glitch::os::Timer::Self *a1);
 void sub_95D520(glitch::os::Timer::Self *a1);

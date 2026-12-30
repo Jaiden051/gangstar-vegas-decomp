@@ -6023,8 +6023,9 @@ int sub_801E40(int a1, int a2, int a3)
 // Function: sub_801E70  (binary VA: 0x801e70)
 // Original: sub_801E70
 // ----------------------------------------------------------------------------
-int sub_801E70(const void *a1_ptr, int a2, int a3, const void *a4_ptr, int a5)
+int sub_801E70(const void *a1_ptr, int a2, int a3, const void *a4_ptr, const void *a5_ptr)
 {
+  int a5 = (int)(uintptr_t)a5_ptr;
   int a1 = (int)(uintptr_t)a1_ptr;
   int a4 = (int)(uintptr_t)a4_ptr;
   int result;
