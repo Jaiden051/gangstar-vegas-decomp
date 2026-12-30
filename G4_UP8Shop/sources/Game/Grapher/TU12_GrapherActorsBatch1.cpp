@@ -5377,9 +5377,9 @@ int sub_82BDF0(int *a1, int a2, int a3)
 // Symbol:    sub_82BE80
 // Demangled: sub_82BE80
 // ============================================================================
-int (**sub_82BE80(uint32_t *a1, int a2, char *a3))(int)
+int (**sub_82BE80(uint32_t *a1, void *a2, char *a3))(int)
 {
-  new (a1) ArmorPack(reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)), a3); // G4_PTR32
+  new (a1) ArmorPack(static_cast<GraphicHUD *>(a2), a3);
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205C014));
 }
 // ----------------------------------------------------------------------------
@@ -5529,9 +5529,9 @@ int sub_82C750(uint32_t *a1, void *a2, char *a3)
 // Symbol:    sub_82C7E0
 // Demangled: sub_82C7E0
 // ============================================================================
-int (**sub_82C7E0(uint32_t *a1, int a2, char *a3))(int)
+int (**sub_82C7E0(uint32_t *a1, void *a2, char *a3))(int)
 {
-  new (a1) HealthPack(reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)), a3); // G4_PTR32
+  new (a1) HealthPack(static_cast<GraphicHUD *>(a2), a3);
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205C334));
 }
 
@@ -5541,9 +5541,9 @@ int (**sub_82C7E0(uint32_t *a1, int a2, char *a3))(int)
 // Symbol:    sub_82C860
 // Demangled: sub_82C860
 // ============================================================================
-int (**sub_82C860(uint32_t *a1, int a2, char *a3))(int)
+int (**sub_82C860(uint32_t *a1, void *a2, char *a3))(int)
 {
-  new (a1) RepairKit(reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)), a3); // G4_PTR32
+  new (a1) RepairKit(static_cast<GraphicHUD *>(a2), a3);
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205C3B4));
 }
 // ----------------------------------------------------------------------------

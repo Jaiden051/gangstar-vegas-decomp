@@ -119,15 +119,15 @@ int sub_C215C0(uint32_t **a1)
 }
 
 // Function: sub_C21610  (binary VA: 0xc21610) -> DataStream::ReadUTF(char*, int)
-int sub_C21610(uint8_t *a1, int a2)
+char *sub_C21610(uint8_t *a1, char *a2)
 {
-  return (int)(uintptr_t)reinterpret_cast<DataStream *>(a1)->ReadUTF(reinterpret_cast<char *>(a2)); // G4_PTR32
+  return reinterpret_cast<DataStream *>(a1)->ReadUTF(a2);
 }
 
 // Function: sub_C21690  (binary VA: 0xc21690) -> DataStream::ReadString(char*, int)
-int sub_C21690(uint8_t *a1, int a2)
+char *sub_C21690(uint8_t *a1, char *a2)
 {
-  return (int)(uintptr_t)reinterpret_cast<DataStream *>(a1)->ReadString(reinterpret_cast<char *>(a2)); // G4_PTR32
+  return reinterpret_cast<DataStream *>(a1)->ReadString(a2);
 }
 
 // Function: sub_C21700  (binary VA: 0xc21700) -> DataStream::ReadStringShortSize(std::string&)

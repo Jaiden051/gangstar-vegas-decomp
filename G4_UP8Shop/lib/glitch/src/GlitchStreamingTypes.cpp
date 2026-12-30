@@ -193,10 +193,10 @@ void CBatchStreamingModule::addObjects(const void *begin, const void *end)
 void CBatchStreamingModule::addObjects(uint32_t id, const void *data, const void *reg)
 {
     CBatchStreamingModule::addObjects(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         static_cast<int>(id),
         const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(data)),
-        static_cast<int>(reinterpret_cast<uintptr_t>(reg))); // G4_PTR32
+        reg);
 }
 void CBatchStreamingModule::removeObjects(const void *, const void *) {}
 void CBatchStreamingModule::removeObjects(uint32_t, const void *, const void *) {}
@@ -482,7 +482,7 @@ void CSegmentStreamingModule::removeObjects(const void *begin, const void *end)
 void CSegmentStreamingModule::removeObjects(uint32_t id, const void *data, const void *reg)
 {
     CSegmentStreamingModule::removeObjects(
-        static_cast<int>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         static_cast<int>(id),
         const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(data)),
         const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(reg)));
@@ -631,8 +631,7 @@ void CBaseStreamingManager::setStringTable(void *table, uint32_t count)
 }
 void CBaseStreamingManager::setStreamingPackage(void *pkg)
 {
-    sub_8AD6D0(this,
-               static_cast<int>(reinterpret_cast<uintptr_t>(pkg))); // G4_PTR32
+    sub_8AD6D0(this, pkg);
 }
 void CBaseStreamingManager::extractGeometricInformation(const void *b, const void *e, void *o)
 {
@@ -773,13 +772,13 @@ void CLodEmitter::addCompressor(void *) {}
 // ============================================================================
 namespace detail {
 CU32IdCodec::~CU32IdCodec() = default;
-G4GlitchCompressedChunk CU32IdCodec::compress(const void *src, uint32_t sz)
+G4GlitchCompressedChunk CU32IdCodec::compress(const void *src, const void *end)
 {
     G4GlitchCompressedChunk out{};
     g4r_ceee70(reinterpret_cast<uint32_t *>(&out),
                this,
                const_cast<int32_t *>(reinterpret_cast<const int32_t *>(src)),
-               reinterpret_cast<int32_t *>(static_cast<uintptr_t>(sz))); // G4_PTR32
+               const_cast<int32_t *>(reinterpret_cast<const int32_t *>(end)));
     return out;
 }
 } // namespace detail

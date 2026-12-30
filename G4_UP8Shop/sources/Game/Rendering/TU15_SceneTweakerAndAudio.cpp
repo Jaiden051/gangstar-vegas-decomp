@@ -33989,10 +33989,10 @@ uint32_t * sub_8AD6B0(uint32_t *a1)
 // Function: sub_8AD6D0  (binary VA: 0x8ad6d0)
 // Original: sub_8AD6D0
 // ----------------------------------------------------------------------------
-void *sub_8AD6D0(void *a1_raw, int a2)
+void *sub_8AD6D0(void *a1_raw, const void *a2)
 {
   uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  *(uint32_t *)(a1 + 20) = a2;
+  *reinterpret_cast<const void **>(a1 + 20) = a2;
   return a1;
 }
 

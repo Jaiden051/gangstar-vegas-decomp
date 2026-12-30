@@ -173,7 +173,7 @@ public:
     static void Destroy(Self *self);
     static void Destroy_eacd4820(Self *self);
     static void Construct(int a1, int *a2, int *a3, boost::intrusive_ptr<glitch::io::IReadFile> *a4, uint32_t **a5, int *a6, glitch::collada::CColladaFactory::Self *a7, int16_t a8);
-    static void addObjects(int a1, int a2, uint8_t *a3, int a4);
+    static void addObjects(void *a1, int a2, uint8_t *a3, const void *a4);
     static void addObjects(Self *self, const SCommandAndRegisterer::Self *a2, const SCommandAndRegisterer::Self *a3);
     template <typename... Args> static inline int addSingleObject(Args... a) { return g4_recovered_call<int, 4>(&g4r_cdaf20, a...); }
 
@@ -354,9 +354,9 @@ public:
     static void extractGeometricInformation_eacd07d0();
     static int postProcess(Self *self);
     static int Construct(int a1, int *a2, int a3, int *a4, int *a5, int16_t a6);
-    static int removeSingleObject(int a1, unsigned int a2, uint32_t *a3);
+    static int removeSingleObject(void *a1, unsigned int a2, uint32_t *a3);
     static int removeObjects(Self *self, const SCommandAndRegisterer::Self *a2, const SCommandAndRegisterer::Self *a3);
-    static uint8_t **removeObjects(int a1, int a2, uint8_t *a3, uint32_t *a4);
+    static uint8_t **removeObjects(void *a1, int a2, uint8_t *a3, uint32_t *a4);
 
     CSegmentStreamingModule() = default;
     ~CSegmentStreamingModule() override;                                                 // [0..1]
@@ -522,7 +522,7 @@ public:
 
     CU32IdCodec() = default;
     ~CU32IdCodec() override;                                                 // [0..1] (= default)
-    G4GlitchCompressedChunk compress(const void *src, uint32_t sz) override; // [2] sret 8 B
+    G4GlitchCompressedChunk compress(const void *src, const void *end) override; // [2] sret 8 B
 };
 
 } // namespace detail

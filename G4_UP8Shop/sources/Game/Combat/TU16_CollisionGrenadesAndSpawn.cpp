@@ -607,10 +607,9 @@ int sub_8DB810(int a1)
 // Function: sub_8DB840  (binary VA: 0x8db840)
 // Original: Inventory::GetCurrentWeapon()
 // ----------------------------------------------------------------------------
-int sub_8DB840(uint32_t *a1)
+void *sub_8DB840(uint32_t *a1)
 {
-  return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<Inventory *>(a1)->Inventory::GetCurrentWeapon())); // G4_PTR32
+  return reinterpret_cast<Inventory *>(a1)->Inventory::GetCurrentWeapon();
 }
 
 // ----------------------------------------------------------------------------
@@ -2243,10 +2242,10 @@ int sub_8DD950(int a1)
 // Function: sub_8DD9A0  (binary VA: 0x8dd9a0)
 // Original: sub_8DD9A0
 // ----------------------------------------------------------------------------
-int sub_8DD9A0(int *a1, char a2)
+void *sub_8DD9A0(int *a1, char a2)
 {
   reinterpret_cast<GameObject *>(a1)->GameObject::tagForKill(a2 != 0);
-  return static_cast<int>(reinterpret_cast<uintptr_t>(a1)); // G4_PTR32
+  return a1;
 }
 
 // ----------------------------------------------------------------------------

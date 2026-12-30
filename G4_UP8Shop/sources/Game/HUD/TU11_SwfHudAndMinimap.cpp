@@ -399,10 +399,10 @@ int sub_7F3F50(void *a1)
 // Function: sub_7F3F70  (binary VA: 0x7f3f70)
 // Original: sub_7F3F70
 // ----------------------------------------------------------------------------
-int sub_7F3F70(uint32_t *a1)
+void *sub_7F3F70(uint32_t *a1)
 {
   reinterpret_cast<WeaponSelector *>(a1)->WeaponSelector::updateFont();
-  return static_cast<int>(reinterpret_cast<uintptr_t>(a1)); // G4_PTR32
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -1841,9 +1841,9 @@ int sub_7F7D70(uint32_t *a1)
 // Symbol:    sub_7F8030
 // Demangled: sub_7F8030
 // ============================================================================
-int (**sub_7F8030(int a1))(int)
+int (**sub_7F8030(void *a1))(int)
 {
-  reinterpret_cast<SlideControl *>(static_cast<uintptr_t>(a1))->SlideControl::OnProcessTouchRelease(0); // G4_PTR32
+  reinterpret_cast<SlideControl *>(a1)->SlideControl::OnProcessTouchRelease(0);
   return nullptr;
 }
 // ----------------------------------------------------------------------------
@@ -5582,9 +5582,9 @@ long double sub_800D50(int a1)
 // Symbol:    sub_800D60
 // Demangled: sub_800D60
 // ============================================================================
-int (**sub_800D60(uint32_t *a1, int a2, char *a3))(int)
+int (**sub_800D60(uint32_t *a1, void *a2, char *a3))(int)
 {
-  new (a1) SlideSelector(reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)), a3); // G4_PTR32
+  new (a1) SlideSelector(static_cast<GraphicHUD *>(a2), a3);
   return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205AEF4));
 }
 

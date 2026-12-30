@@ -421,10 +421,9 @@ int sub_714DD0(void *a1)
 // Function: sub_714DF0  (binary VA: 0x714df0)
 // Original: sub_714DF0
 // ----------------------------------------------------------------------------
-int sub_714DF0(uint32_t *a1)
+const void *sub_714DF0(uint32_t *a1)
 {
-  return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<const ItemDrop *>(a1)->ItemDrop::GetIconNameFilename())); // G4_PTR32
+  return reinterpret_cast<const ItemDrop *>(a1)->ItemDrop::GetIconNameFilename();
 }
 
 // ----------------------------------------------------------------------------
@@ -495,9 +494,9 @@ int sub_714EE0(void *a1)
 // Function: sub_714EF0  (binary VA: 0x714ef0)
 // Original: sub_714EF0
 // ----------------------------------------------------------------------------
-int sub_714EF0(int a1)
+int sub_714EF0(void *a1)
 {
-  return reinterpret_cast<MissionZone *>(static_cast<uintptr_t>(a1 - 460))->WillHandleDialogClose() ? 1 : 0; // G4_PTR32
+  return reinterpret_cast<MissionZone *>(static_cast<uint8_t *>(a1) - 460)->WillHandleDialogClose() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -3007,9 +3006,9 @@ int sub_718890(uint32_t *a1)
 // Function: sub_718990  (binary VA: 0x718990)
 // Original: sub_718990
 // ----------------------------------------------------------------------------
-int sub_718990(int a1, int a2, int a3)
+int sub_718990(void *a1, int a2, int a3)
 {
-  reinterpret_cast<TriggerZone *>(static_cast<uintptr_t>(a1 - 460))->TriggerZone::OnMenuEvent(a2, a3); // G4_PTR32
+  reinterpret_cast<TriggerZone *>(static_cast<uint8_t *>(a1) - 460)->TriggerZone::OnMenuEvent(a2, a3);
   return 0;
 }
 
@@ -3966,9 +3965,10 @@ int sub_71BF80(void *a1)
 // Function: sub_71C140  (binary VA: 0x71c140)
 // Original: sub_71C140
 // ----------------------------------------------------------------------------
-int sub_71C140(int a1)
+void (**sub_71C150(void *a1))();
+void (**sub_71C140(void *a1))()
 {
-  return sub_71C150(a1 - 12);
+  return sub_71C150(static_cast<uint8_t *>(a1) - 12);
 }
 
 
@@ -3978,9 +3978,9 @@ int sub_71C140(int a1)
 // Symbol:    sub_71C150
 // Demangled: sub_71C150
 // ============================================================================
-void ( **sub_71C150(int a1))()
+void ( **sub_71C150(void *a1))()
 {
-  reinterpret_cast<Pickupable *>(static_cast<uintptr_t>(a1))->Pickupable::~Pickupable(); // G4_PTR32
+  reinterpret_cast<Pickupable *>(a1)->Pickupable::~Pickupable();
   return reinterpret_cast<void (**)()>(reinterpret_cast<uintptr_t>(&off_204A768));
 }
 // ----------------------------------------------------------------------------
@@ -4028,9 +4028,10 @@ void sub_71C2C0(void *a1)
 // Function: sub_71C360  (binary VA: 0x71c360)
 // Original: sub_71C360
 // ----------------------------------------------------------------------------
-int sub_71C360(int a1)
+void (**sub_71C370(void *a1))();
+void (**sub_71C360(void *a1))()
 {
-  return sub_71C370(a1 - 12);
+  return sub_71C370(static_cast<uint8_t *>(a1) - 12);
 }
 
 
@@ -4040,9 +4041,9 @@ int sub_71C360(int a1)
 // Symbol:    sub_71C370
 // Demangled: Transformation::~Transformation() [D1]
 // ============================================================================
-void ( **sub_71C370(int a1))()
+void ( **sub_71C370(void *a1))()
 {
-  reinterpret_cast<Transformation *>(static_cast<uintptr_t>(a1))->Transformation::~Transformation(); // G4_PTR32
+  reinterpret_cast<Transformation *>(a1)->Transformation::~Transformation();
   return reinterpret_cast<void (**)()>(reinterpret_cast<uintptr_t>(&off_204A768));
 }
 // ----------------------------------------------------------------------------
@@ -4068,9 +4069,10 @@ void sub_71C410(void *a1)
 // Function: sub_71C4B0  (binary VA: 0x71c4b0)
 // Original: sub_71C4B0
 // ----------------------------------------------------------------------------
-int sub_71C4B0(int a1)
+void (**sub_71C4C0(void *a1))();
+void (**sub_71C4B0(void *a1))()
 {
-  return sub_71C4C0(a1 - 12);
+  return sub_71C4C0(static_cast<uint8_t *>(a1) - 12);
 }
 
 
@@ -4080,18 +4082,19 @@ int sub_71C4B0(int a1)
 // Symbol:    sub_71C4C0
 // Demangled: sub_71C4C0
 // ============================================================================
-void ( **sub_71C4C0(int a1))()
+void ( **sub_71C4C0(void *a1))()
 {
-  reinterpret_cast<ShopSpawnPoint *>(static_cast<uintptr_t>(a1))->ShopSpawnPoint::~ShopSpawnPoint(); // G4_PTR32
+  reinterpret_cast<ShopSpawnPoint *>(a1)->ShopSpawnPoint::~ShopSpawnPoint();
   return reinterpret_cast<void (**)()>(reinterpret_cast<uintptr_t>(&off_204A768));
 }
 // ----------------------------------------------------------------------------
 // Function: sub_71C550  (binary VA: 0x71c550)
 // Original: sub_71C550
 // ----------------------------------------------------------------------------
-int sub_71C550(int a1)
+void (**sub_71C560(void *a1))();
+void (**sub_71C550(void *a1))()
 {
-  return sub_71C560(a1 - 12);
+  return sub_71C560(static_cast<uint8_t *>(a1) - 12);
 }
 
 
@@ -4101,18 +4104,19 @@ int sub_71C550(int a1)
 // Symbol:    sub_71C560
 // Demangled: RespawnPoint::~RespawnPoint() [D1]
 // ============================================================================
-void ( **sub_71C560(int a1))()
+void ( **sub_71C560(void *a1))()
 {
-  reinterpret_cast<RespawnPoint *>(static_cast<uintptr_t>(a1))->RespawnPoint::~RespawnPoint(); // G4_PTR32
+  reinterpret_cast<RespawnPoint *>(a1)->RespawnPoint::~RespawnPoint();
   return reinterpret_cast<void (**)()>(reinterpret_cast<uintptr_t>(&off_204A768));
 }
 // ----------------------------------------------------------------------------
 // Function: sub_71C610  (binary VA: 0x71c610)
 // Original: sub_71C610
 // ----------------------------------------------------------------------------
-int sub_71C610(int a1)
+void (**sub_71C620(void *a1))();
+void (**sub_71C610(void *a1))()
 {
-  return sub_71C620(a1 - 12);
+  return sub_71C620(static_cast<uint8_t *>(a1) - 12);
 }
 
 
@@ -4122,9 +4126,9 @@ int sub_71C610(int a1)
 // Symbol:    sub_71C620
 // Demangled: SpawnPoint::~SpawnPoint() [D1]
 // ============================================================================
-void ( **sub_71C620(int a1))()
+void ( **sub_71C620(void *a1))()
 {
-  reinterpret_cast<SpawnPoint *>(static_cast<uintptr_t>(a1))->SpawnPoint::~SpawnPoint(); // G4_PTR32
+  reinterpret_cast<SpawnPoint *>(a1)->SpawnPoint::~SpawnPoint();
   return reinterpret_cast<void (**)()>(reinterpret_cast<uintptr_t>(&off_204A768));
 }
 // ----------------------------------------------------------------------------
@@ -4151,9 +4155,10 @@ void sub_71C6E0(char *a1)
 // Function: sub_71C7A0  (binary VA: 0x71c7a0)
 // Original: sub_71C7A0
 // ----------------------------------------------------------------------------
-int sub_71C7A0(int a1)
+void (**sub_71C7B0(void *a1))();
+void (**sub_71C7A0(void *a1))()
 {
-  return sub_71C7B0(a1 - 12);
+  return sub_71C7B0(static_cast<uint8_t *>(a1) - 12);
 }
 
 
@@ -4163,9 +4168,9 @@ int sub_71C7A0(int a1)
 // Symbol:    sub_71C7B0
 // Demangled: SpawnZone::~SpawnZone() [D1]
 // ============================================================================
-void ( **sub_71C7B0(int a1))()
+void ( **sub_71C7B0(void *a1))()
 {
-  reinterpret_cast<SpawnZone *>(static_cast<uintptr_t>(a1))->SpawnZone::~SpawnZone(); // G4_PTR32
+  reinterpret_cast<SpawnZone *>(a1)->SpawnZone::~SpawnZone();
   return reinterpret_cast<void (**)()>(reinterpret_cast<uintptr_t>(&off_204A768));
 }
 // ----------------------------------------------------------------------------
@@ -4192,9 +4197,10 @@ void sub_71C940(char *a1)
 // Function: sub_71CA00  (binary VA: 0x71ca00)
 // Original: sub_71CA00
 // ----------------------------------------------------------------------------
-int sub_71CA00(int a1)
+void (**sub_71CA10(void *a1))();
+void (**sub_71CA00(void *a1))()
 {
-  return sub_71CA10(a1 - 12);
+  return sub_71CA10(static_cast<uint8_t *>(a1) - 12);
 }
 
 
@@ -4204,9 +4210,9 @@ int sub_71CA00(int a1)
 // Symbol:    sub_71CA10
 // Demangled: ParkedSpawnPoint::~ParkedSpawnPoint() [D1]
 // ============================================================================
-void ( **sub_71CA10(int a1))()
+void ( **sub_71CA10(void *a1))()
 {
-  reinterpret_cast<ParkedSpawnPoint *>(static_cast<uintptr_t>(a1))->ParkedSpawnPoint::~ParkedSpawnPoint(); // G4_PTR32
+  reinterpret_cast<ParkedSpawnPoint *>(a1)->ParkedSpawnPoint::~ParkedSpawnPoint();
   return reinterpret_cast<void (**)()>(reinterpret_cast<uintptr_t>(&off_204A768));
 }
 // ----------------------------------------------------------------------------
@@ -4253,9 +4259,10 @@ void sub_71CBA0(char *a1)
 // Function: sub_71CD20  (binary VA: 0x71cd20)
 // Original: sub_71CD20
 // ----------------------------------------------------------------------------
-int sub_71CD20(int a1)
+void (**sub_71CD30(void *a1))();
+void (**sub_71CD20(void *a1))()
 {
-  return sub_71CD30(a1 - 12);
+  return sub_71CD30(static_cast<uint8_t *>(a1) - 12);
 }
 
 
@@ -4265,9 +4272,9 @@ int sub_71CD20(int a1)
 // Symbol:    sub_71CD30
 // Demangled: sub_71CD30
 // ============================================================================
-void ( **sub_71CD30(int a1))()
+void ( **sub_71CD30(void *a1))()
 {
-  reinterpret_cast<Collectible *>(static_cast<uintptr_t>(a1))->Collectible::~Collectible(); // G4_PTR32
+  reinterpret_cast<Collectible *>(a1)->Collectible::~Collectible();
   return reinterpret_cast<void (**)()>(reinterpret_cast<uintptr_t>(&off_204A768));
 }
 // ----------------------------------------------------------------------------
@@ -4314,9 +4321,10 @@ void sub_71CF10(void *a1)
 // Function: sub_71CFE0  (binary VA: 0x71cfe0)
 // Original: sub_71CFE0
 // ----------------------------------------------------------------------------
-int sub_71CFE0(int a1)
+void (**sub_71CFF0(void *a1))();
+void (**sub_71CFE0(void *a1))()
 {
-  return sub_71CFF0(a1 - 12);
+  return sub_71CFF0(static_cast<uint8_t *>(a1) - 12);
 }
 
 
@@ -4326,9 +4334,9 @@ int sub_71CFE0(int a1)
 // Symbol:    sub_71CFF0
 // Demangled: ItemDrop::~ItemDrop() [D1]
 // ============================================================================
-void ( **sub_71CFF0(int a1))()
+void ( **sub_71CFF0(void *a1))()
 {
-  reinterpret_cast<ItemDrop *>(static_cast<uintptr_t>(a1))->ItemDrop::~ItemDrop(); // G4_PTR32
+  reinterpret_cast<ItemDrop *>(a1)->ItemDrop::~ItemDrop();
   return reinterpret_cast<void (**)()>(reinterpret_cast<uintptr_t>(&off_204A768));
 }
 // ----------------------------------------------------------------------------
@@ -15300,9 +15308,9 @@ int sub_734330(uint32_t *a1, char *a2)
 // Function: sub_734400  (binary VA: 0x734400)
 // Original: SpawnZone::SpawnZone(const char *)
 // ----------------------------------------------------------------------------
-int sub_734400(int a1, char *a2)
+int sub_734400(void *a1, char *a2)
 {
-  ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) SpawnZone(a2); // G4_PTR32
+  ::new (a1) SpawnZone(a2);
   return 0;
 }
 
@@ -17130,9 +17138,9 @@ void sub_737AA0(int a1, int a2, int a3, char *a4, char *a5)
 // Symbol:    sub_737BF0
 // Demangled: sub_737BF0
 // ============================================================================
-int (**sub_737BF0(int a1, int a2))(int)
+int (**sub_737BF0(void *a1, const char *a2))(int)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) LocationZone(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2))); // G4_PTR32
+  new (a1) LocationZone(a2);
   return (int (**)(int))(uintptr_t)(&off_205994C);
 }
 // ----------------------------------------------------------------------------
@@ -17155,9 +17163,9 @@ bool sub_737EC0(int a1)
 // Function: sub_737EF0  (binary VA: 0x737ef0)
 // Original: sub_737EF0
 // ----------------------------------------------------------------------------
-int sub_737EF0(int a1, int a2)
+void *sub_737EF0(void *a1, const char *a2)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) MissionZone(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2))); // G4_PTR32
+  new (a1) MissionZone(a2);
   return a1;
 }
 
@@ -17217,9 +17225,9 @@ int sub_738220(int a1, const char **a2)
 // Symbol:    sub_738310
 // Demangled: sub_738310
 // ============================================================================
-int (**sub_738310(int a1, int a2))(int)
+int (**sub_738310(void *a1, const char *a2))(int)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) RealEstateZone(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2))); // G4_PTR32
+  new (a1) RealEstateZone(a2);
   return (int (**)(int))(uintptr_t)(&off_2059CCC);
 }
 // ----------------------------------------------------------------------------
@@ -17260,9 +17268,9 @@ uint32_t * sub_738910(int a1)
 // Function: sub_738BA0  (binary VA: 0x738ba0)
 // Original: sub_738BA0
 // ----------------------------------------------------------------------------
-int sub_738BA0(int a1, int a2)
+void *sub_738BA0(void *a1, const char *a2)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) TriggerZone(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2))); // G4_PTR32
+  new (a1) TriggerZone(a2);
   return a1;
 }
 
@@ -34739,9 +34747,10 @@ void sub_766D40(uint32_t *a1)
 // Function: sub_766D80  (binary VA: 0x766d80)
 // Original: sub_766D80
 // ----------------------------------------------------------------------------
-int sub_766D80(int a1)
+void (**sub_766D90(void *a1))();
+void (**sub_766D80(void *a1))()
 {
-  return sub_766D90(a1 - 12);
+  return sub_766D90(static_cast<uint8_t *>(a1) - 12);
 }
 
 
@@ -34751,9 +34760,9 @@ int sub_766D80(int a1)
 // Symbol:    sub_766D90
 // Demangled: sub_766D90
 // ============================================================================
-void ( **sub_766D90(int a1))()
+void ( **sub_766D90(void *a1))()
 {
-  reinterpret_cast<RoadBlockSpawnPoint *>(static_cast<uintptr_t>(a1))->RoadBlockSpawnPoint::~RoadBlockSpawnPoint(); // G4_PTR32
+  reinterpret_cast<RoadBlockSpawnPoint *>(a1)->RoadBlockSpawnPoint::~RoadBlockSpawnPoint();
   return reinterpret_cast<void (**)()>(reinterpret_cast<uintptr_t>(&off_204A768));
 }
 // ----------------------------------------------------------------------------
@@ -35777,9 +35786,9 @@ int * sub_768340(int a1, char *a2, unsigned int a3)
 // Function: sub_768500  (binary VA: 0x768500)
 // Original: sub_768500
 // ----------------------------------------------------------------------------
-int sub_768500(int a1, char *a2)
+int sub_768500(void *a1, char *a2)
 {
-  ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) Collectible(a2); // G4_PTR32
+  ::new (a1) Collectible(a2);
   return 0;
 }
 
@@ -35787,9 +35796,9 @@ int sub_768500(int a1, char *a2)
 // Function: sub_768700  (binary VA: 0x768700)
 // Original: ItemDrop::ItemDrop(const char *)
 // ----------------------------------------------------------------------------
-uint32_t * sub_768700(int a1, char *a2)
+uint32_t * sub_768700(void *a1, char *a2)
 {
-  ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) ItemDrop(a2); // G4_PTR32
+  ::new (a1) ItemDrop(a2);
   return &dword_213B814;
 }
 

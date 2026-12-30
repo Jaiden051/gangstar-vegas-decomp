@@ -176,7 +176,7 @@ class IStreamingChannelCodec {
 public:
     IStreamingChannelCodec() = default;
     virtual ~IStreamingChannelCodec();                                          // [0..1] D1 (0xcef180), D0 (0xcef300)
-    virtual G4GlitchCompressedChunk compress(const void *src, uint32_t sz) = 0; // [2]    sret 8 B
+    virtual G4GlitchCompressedChunk compress(const void *src, const void *end) = 0; // [2]    sret 8 B
 };
 
 // Vtable 0x206f308 (36 B _ZTV, 7 slots, sizeof == 4, align == 4).

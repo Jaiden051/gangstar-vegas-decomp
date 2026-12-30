@@ -31922,7 +31922,7 @@ int sub_5EEC80(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   if ( a1 == nullptr )
     return 0;
   v4 = sub_4EBBF0(0xF8u, 1);
-  sub_734400(v4, "SpawnZone");
+  sub_734400((void *)(uintptr_t)v4, "SpawnZone");
   v7 = sub_5EE7E0(v4);
   if ( v7 != 0 )
   {
@@ -32049,7 +32049,7 @@ int sub_5EEF60(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   if ( a1 != nullptr )
   {
     v4 = sub_4EBBF0(0x98u, 1);
-    sub_768700(v4, "ItemDrop");
+    sub_768700((void *)(uintptr_t)v4, "ItemDrop");
     v7 = sub_5EE7E0(v4);
     if ( v7 != 0 )
     {
@@ -32116,7 +32116,7 @@ int sub_5EF0D0(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   if ( a1 != nullptr )
   {
     v4 = sub_4EBBF0(0x70u, 1);
-    sub_768500(v4, "Collectible");
+    sub_768500((void *)(uintptr_t)v4, "Collectible");
     v7 = sub_5EE7E0(v4);
     if ( v7 != 0 )
     {

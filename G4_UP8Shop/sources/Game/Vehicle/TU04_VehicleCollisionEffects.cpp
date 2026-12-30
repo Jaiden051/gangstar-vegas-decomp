@@ -4662,10 +4662,9 @@ uint32_t * sub_625C20(const void *a1_ptr)
 // Function: sub_625E70  (binary VA: 0x625e70)
 // Original: Trail::~Trail()
 // ----------------------------------------------------------------------------
-int32_t sub_625E70(int a1)
+int32_t sub_625E70(void *a1)
 {
-  auto *self = reinterpret_cast<Trail *>(
-      static_cast<uintptr_t>(static_cast<uint32_t>(a1))); // G4_PTR32
+  auto *self = static_cast<Trail *>(a1);
   self->Trail::~Trail();
   return 0;
 }
@@ -10406,9 +10405,9 @@ uint32_t * sub_6347A0()
 // Function: sub_634800  (binary VA: 0x634800)
 // Original: Trail::Trail()
 // ----------------------------------------------------------------------------
-int sub_634800(int a1)
+void *sub_634800(void *a1)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(static_cast<uint32_t>(a1)))) Trail(); // G4_PTR32
+  new (a1) Trail();
   return a1;
 }
 

@@ -50,9 +50,9 @@ int sub_C205F0()
 // ----------------------------------------------------------------------------
 
 // Function: sub_C207E0  (binary VA: 0xc207e0) -> BufferStream::GetPtr
-int sub_C207E0(int a1)
+const void *sub_C207E0(const void *a1)
 {
-  return (int)(uintptr_t)reinterpret_cast<const BufferStream *>(a1)->BufferStream::GetPtr(); // G4_PTR32
+  return reinterpret_cast<const BufferStream *>(a1)->BufferStream::GetPtr();
 }
 
 // Function: sub_C207F0  (binary VA: 0xc207f0) -> BufferStream::GetBufferPtr
@@ -162,9 +162,9 @@ size_t sub_C210C0(int a1, uint32_t *a2)
 }
 
 // Function: sub_C21150  (binary VA: 0xc21150) -> BufferStream::GetBytes
-int sub_C21150(uint32_t *a1, int a2)
+void *sub_C21150(uint32_t *a1, int a2)
 {
-  return (int)(uintptr_t)reinterpret_cast<BufferStream *>(a1)->GetBytes(a2); // G4_PTR32
+  return reinterpret_cast<BufferStream *>(a1)->GetBytes(a2);
 }
 
 // Function: sub_C21190  (binary VA: 0xc21190) -> BufferStream::Size
