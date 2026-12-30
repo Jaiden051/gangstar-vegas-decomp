@@ -358,3 +358,19 @@ bool TiXmlPrinter::Visit(const TiXmlUnknown &unknown) {
         reinterpret_cast<TiXmlPrinter::Self *>(this),
         reinterpret_cast<const TiXmlUnknown::Self *>(&unknown)) != 0;
 }
+
+// === P3A_VTABLE_BIND_BEGIN (Slice 3A-1: TinyXML) ===
+#include "Core/Utils/G4VtableBind.h"
+G4_BIND_VTABLE(off_208DCC8, _ZTV9TiXmlNode, 8);
+G4_BIND_VTABLE(off_208DD28, _ZTV12TiXmlElement, 8);
+G4_BIND_VTABLE(off_208DD88, _ZTV13TiXmlDocument, 8);
+G4_BIND_VTABLE(off_208DDE8, _ZTV12TiXmlComment, 8);
+G4_BIND_VTABLE(off_208DE48, _ZTV9TiXmlText, 8);
+G4_BIND_VTABLE(off_208DEA8, _ZTV16TiXmlDeclaration, 8);
+G4_BIND_VTABLE(off_208DF08, _ZTV12TiXmlUnknown, 8);
+G4_BIND_VTABLE(off_208DF68, _ZTV12TiXmlPrinter, 8);
+G4_BIND_VTABLE(off_208DFA8, _ZTV12TiXmlVisitor, 8);
+G4_BIND_VTABLE(off_208DFD8, _ZTV9TiXmlBase, 8);
+G4_BIND_VTABLE(off_208E000, _ZTV14TiXmlAttribute, 8);
+// Bound 11 GlobalSymbols off_XXXX aliases (11 total classes in slice)
+// === P3A_VTABLE_BIND_END ===

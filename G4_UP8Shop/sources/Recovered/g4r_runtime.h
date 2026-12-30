@@ -13,9 +13,24 @@
 #include <math.h>
 #include <setjmp.h>
 
+/* === P3A_VTABLE_REDIRECT_HARNESS === */
+#define G4R_RODATA_VA 0x1B14C40u
+#define G4R_RODATA_SIZE 2241276u
+#define G4R_RWDATA_VA 0x20307E0u
+#define G4R_RWDATA_SIZE 1125064u
+#define G4R_VTABLE_RANGE_SIZE 0x81DF4u  /* .data.rel.ro.local + .data.rel.ro [0x20307E0..0x20B25D4) */
+
 #ifdef __cplusplus
-#error "g4r_runtime.h is for the generated C files only"
-#endif
+extern "C" {
+extern uint8_t g4_rwdata_image[];
+extern const uint8_t g4_rodata_image[];
+const void *g4r_fn_lookup(uint32_t va);
+void *g4r_data_bad(uint32_t va);
+void *g4r_vtable_redirect(uint32_t va);
+const void *g4_recovered_fn_target(uint32_t va);
+jmp_buf *g4r_jmpbuf(const void *x86_buf);
+}
+#else /* C11 generated Recovered sources */
 
 // ---- Hex-Rays scalar types ----
 typedef uint8_t _BYTE;
@@ -211,10 +226,7 @@ static inline uint32_t g4r_word_i(uint32_t x) { return x; }
 // ---- links into the port ----
 extern uint8_t g4_rwdata_image[];
 extern const uint8_t g4_rodata_image[];
-#define G4R_RODATA_VA 0x1B14C40u
-#define G4R_RODATA_SIZE 2241276u
-#define G4R_RWDATA_VA 0x20307E0u
-#define G4R_RWDATA_SIZE 1125064u
+/* G4R_*_VA / G4R_*_SIZE / G4R_VTABLE_RANGE_SIZE defined above */
 
 // Resolve an x86 function VA to the ARM implementation (recovered bodies first,
 // then kFnMap). Logs once and returns a ret-0 stub for unmapped VAs.
@@ -230,6 +242,7 @@ static inline int g4r_epoll_ctl(int epfd, int op, int fd, const void *ev)
   return epoll_ctl(epfd, op, fd, native);
 }
 void *g4r_data_bad(uint32_t va);
+void *g4r_vtable_redirect(uint32_t va);
 const void *g4_recovered_fn_target(uint32_t va);
 
 // Entry hook in every generated function; define G4R_TRACE to log entries.
@@ -242,14 +255,27 @@ void g4r_trace_enter(uint32_t va);
 
 #define g4r_fn(va) ({ static const void *g4r_c_; g4r_c_ ? g4r_c_ : (g4r_c_ = g4r_fn_lookup(va)); })
 
-static inline void *g4r_data(uint32_t va)
+static inline void *g4r_data_slow(uint32_t va)
 {
+  if (va - G4R_RWDATA_VA < G4R_VTABLE_RANGE_SIZE) {
+    void *p = g4r_vtable_redirect(va);
+    if (p) return p;
+  }
   if (va - G4R_RWDATA_VA < G4R_RWDATA_SIZE)
     return g4_rwdata_image + (va - G4R_RWDATA_VA);
   if (va - G4R_RODATA_VA < G4R_RODATA_SIZE)
     return (void *)(g4_rodata_image + (va - G4R_RODATA_VA));
   return g4r_data_bad(va);
 }
+
+/* Per-callsite O(1) cache for constant VAs inside .data.rel.ro [0x20307E0..0x20B25D4).
+   Non-vtable (.rodata / .data / .bss) VAs fold directly at compile time with ZERO
+   callsite overhead and ZERO redirect lookup. */
+#define g4r_data(va) ( \
+  (__builtin_constant_p(va) && ((uint32_t)(va) - G4R_RWDATA_VA < G4R_VTABLE_RANGE_SIZE)) \
+    ? ({ static void *g4r_dc_; g4r_dc_ ? g4r_dc_ : (g4r_dc_ = g4r_data_slow((uint32_t)(va))); }) \
+    : g4r_data_slow((uint32_t)(va)) \
+)
 
 /* Itanium member pointer: bit 0 marks a vtable offset. ARM Thumb code addresses
    also have bit 0 set, so require a small value too (see G4_PMF_IS_VIRTUAL). */
@@ -262,4 +288,5 @@ jmp_buf *g4r_jmpbuf(const void *x86_buf);
 #define G4R_SETJMP(p) setjmp(*g4r_jmpbuf((const void *)(p)))
 #define G4R_LONGJMP(p, v) longjmp(*g4r_jmpbuf((const void *)(p)), (v))
 
+#endif /* !__cplusplus */
 #endif
