@@ -1096,19 +1096,9 @@ int chatv2::Requests::ArionRequestFactory::StartInviteClient(int a1, int a2)
   int v3;
   void *v4;
   void *v5;
-  typedef int _g4_t_v7;
-  typedef uint32_t _g4_t_v8[3];
-  typedef int _g4_t_v9[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (13u + sizeof(_g4_t_v7)) > _g4_s0 ? (13u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v8)) > _g4_s1 ? (16u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v9)) > _g4_s2 ? (28u + sizeof(_g4_t_v9)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 13u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 28u);
+  int v7;
+  alignas(16) uint32_t v8[3];
+  int v9[4];
 
   v9[3] = (int)(uintptr_t)(&a1);
   v2 = a2;

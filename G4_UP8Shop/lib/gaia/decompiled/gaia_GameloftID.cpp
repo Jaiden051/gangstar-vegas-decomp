@@ -778,28 +778,12 @@ gaia::GameloftID::Self * gaia::GameloftID::RetrieveDeviceGLUID(gaia::GameloftID:
   uint32_t *v3;
   int v4;
   int v5;
-  typedef uint32_t _g4_t_v6[5];
-  typedef uint8_t _g4_t_v7[4];
-  typedef uint8_t _g4_t_v8[4];
-  typedef int _g4_t_v9;
-  typedef uint8_t _g4_t_v10[4];
-  typedef uint8_t _g4_t_v11[16];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v7)) > _g4_s1 ? (28u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v8)) > _g4_s2 ? (32u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v9)) > _g4_s3 ? (36u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v10)) > _g4_s4 ? (40u + sizeof(_g4_t_v10)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v11)) > _g4_s5 ? (44u + sizeof(_g4_t_v11)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 36u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 40u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 44u);
+  alignas(8) uint32_t v6[5];
+  alignas(4) uint8_t v7[4];
+  alignas(16) uint8_t v8[4];
+  int v9;
+  alignas(8) uint8_t v10[4];
+  alignas(4) uint8_t v11[16];
 
   v1 = (uint32_t *)dword_211A28C;
   if ( dword_211A28C == 0 )

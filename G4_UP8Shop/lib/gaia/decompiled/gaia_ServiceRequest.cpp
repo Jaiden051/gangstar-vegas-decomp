@@ -229,16 +229,8 @@ gaia::ServiceRequest::Self * gaia::ServiceRequest::Construct(gaia::ServiceReques
 {
   gaia::GaiaRequest::Self *v2;
   clock_t v4;
-  typedef uint8_t _g4_t_v5[4];
-  typedef char _g4_t_s[1052];
-  enum : size_t {
-    _g4_s0 = 1136u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_s)) > _g4_s1 ? (16u + sizeof(_g4_t_s)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 16u);
+  alignas(4) uint8_t v5[4];
+  alignas(16) char s[1052];
 
   *(uint32_t *)self = 0;
   gaia::Condition::Condition((pthread_mutex_t *)((char *)self + 4));
