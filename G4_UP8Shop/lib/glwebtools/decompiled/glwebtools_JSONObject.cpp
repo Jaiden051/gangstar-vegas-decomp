@@ -59,37 +59,14 @@ uint32_t * glwebtools::JSONObject::Find(uint32_t *a1, int *a2, int a3)
   void *v13;
   int v15;
   size_t v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef char *_g4_t_s2;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef char *_g4_t_v25;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v17)) > _g4_s0 ? (8u + sizeof(_g4_t_v17)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v18)) > _g4_s1 ? (16u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v19)) > _g4_s2 ? (16u + sizeof(_g4_t_v19)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v20)) > _g4_s3 ? (20u + sizeof(_g4_t_v20)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_s2)) > _g4_s4 ? (24u + sizeof(_g4_t_s2)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v22)) > _g4_s5 ? (28u + sizeof(_g4_t_v22)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v23)) > _g4_s6 ? (36u + sizeof(_g4_t_v23)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v24)) > _g4_s7 ? (40u + sizeof(_g4_t_v24)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v25)) > _g4_s8 ? (44u + sizeof(_g4_t_v25)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 8u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 16u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 16u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 20u);
-  _g4_t_s2 &s2 = *reinterpret_cast<_g4_t_s2 *>(_g4_sf + 24u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 28u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 36u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 40u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 44u);
+  int v17;
+  union { int v18; int v19; };
+  int v20;
+  char *s2;
+  int v22;
+  int v23;
+  alignas(8) int v24;
+  char *v25;
 
   g4_std::string::construct_copy(&v23, a3);
   g4_std::string::construct_copy(&v24, &v23);
@@ -227,37 +204,14 @@ uint32_t * glwebtools::JSONObject::Find_ea13de400(uint32_t *a1, int *a2, int a3)
   void *v13;
   int v15;
   size_t v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef char *_g4_t_s2;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef char *_g4_t_v25;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v17)) > _g4_s0 ? (8u + sizeof(_g4_t_v17)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v18)) > _g4_s1 ? (16u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v19)) > _g4_s2 ? (16u + sizeof(_g4_t_v19)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v20)) > _g4_s3 ? (20u + sizeof(_g4_t_v20)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_s2)) > _g4_s4 ? (24u + sizeof(_g4_t_s2)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v22)) > _g4_s5 ? (28u + sizeof(_g4_t_v22)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v23)) > _g4_s6 ? (36u + sizeof(_g4_t_v23)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v24)) > _g4_s7 ? (40u + sizeof(_g4_t_v24)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v25)) > _g4_s8 ? (44u + sizeof(_g4_t_v25)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 8u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 16u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 16u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 20u);
-  _g4_t_s2 &s2 = *reinterpret_cast<_g4_t_s2 *>(_g4_sf + 24u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 28u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 36u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 40u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 44u);
+  int v17;
+  union { int v18; int v19; };
+  int v20;
+  char *s2;
+  int v22;
+  int v23;
+  alignas(8) int v24;
+  char *v25;
 
   g4_std::string::construct_copy(&v23, a3);
   g4_std::string::construct_copy(&v24, &v23);

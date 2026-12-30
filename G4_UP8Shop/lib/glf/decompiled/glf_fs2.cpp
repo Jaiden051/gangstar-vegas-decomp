@@ -3842,19 +3842,8 @@ uint32_t * glf::fs2::FileSystemPosix::CheckLastError(glf::fs2::FileSystemPosix::
 bool glf::fs2::FileSystemPosix::Move(glf::fs2::FileSystemPosix::Self *self, const glf::fs2::Path::Self *a2, const glf::fs2::Path::Self *a3, bool a4)
 {
   const char *old;
-  typedef char *_g4_t_v6;
-  typedef char *_g4_t_v7;
-  typedef uint8_t _g4_t_v8[20];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v7)) > _g4_s1 ? (12u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v8)) > _g4_s2 ? (24u + sizeof(_g4_t_v8)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 24u);
+  union { char *v6; char *v7; };
+  alignas(8) uint8_t v8[20];
 
   if ( a4 || (uint8_t)(uintptr_t)glf::fs2::FileSystem::Exists((glf::fs2::FileSystem::Self *)(self), a3) == 0 )
   {
@@ -6824,79 +6813,30 @@ glf::fs2::IndexData::Self * glf::fs2::IndexData::GetStatusV(glf::fs2::IndexData:
   int v15;
   int v16;
   int v17;
-  typedef volatile int32_t *_g4_t_v19;
-  typedef volatile int32_t *_g4_t_v20;
-  typedef volatile int32_t *_g4_t_v21;
-  typedef uint32_t *_g4_t_v22;
-  typedef volatile int32_t *_g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef volatile int32_t *_g4_t_v25;
-  typedef uint64_t _g4_t_v26 __attribute__((aligned(1)));
-  typedef glf::fs2::Path::Self *_g4_t_v27;
-  typedef unsigned int _g4_t_EntryIdx;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef uint64_t _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef int _g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef int _g4_t_v39;
-  typedef int _g4_t_v40;
-  typedef uint8_t _g4_t_v41[24];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_v19)) > _g4_s0 ? (12u + sizeof(_g4_t_v19)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v20)) > _g4_s1 ? (12u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v21)) > _g4_s2 ? (12u + sizeof(_g4_t_v21)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v22)) > _g4_s3 ? (12u + sizeof(_g4_t_v22)) : _g4_s3,
-    _g4_s5 = (12u + sizeof(_g4_t_v23)) > _g4_s4 ? (12u + sizeof(_g4_t_v23)) : _g4_s4,
-    _g4_s6 = (16u + sizeof(_g4_t_v24)) > _g4_s5 ? (16u + sizeof(_g4_t_v24)) : _g4_s5,
-    _g4_s7 = (16u + sizeof(_g4_t_v25)) > _g4_s6 ? (16u + sizeof(_g4_t_v25)) : _g4_s6,
-    _g4_s8 = (20u + sizeof(_g4_t_v26)) > _g4_s7 ? (20u + sizeof(_g4_t_v26)) : _g4_s7,
-    _g4_s9 = (32u + sizeof(_g4_t_v27)) > _g4_s8 ? (32u + sizeof(_g4_t_v27)) : _g4_s8,
-    _g4_s10 = (36u + sizeof(_g4_t_EntryIdx)) > _g4_s9 ? (36u + sizeof(_g4_t_EntryIdx)) : _g4_s9,
-    _g4_s11 = (44u + sizeof(_g4_t_v29)) > _g4_s10 ? (44u + sizeof(_g4_t_v29)) : _g4_s10,
-    _g4_s12 = (48u + sizeof(_g4_t_v30)) > _g4_s11 ? (48u + sizeof(_g4_t_v30)) : _g4_s11,
-    _g4_s13 = (52u + sizeof(_g4_t_v31)) > _g4_s12 ? (52u + sizeof(_g4_t_v31)) : _g4_s12,
-    _g4_s14 = (56u + sizeof(_g4_t_v32)) > _g4_s13 ? (56u + sizeof(_g4_t_v32)) : _g4_s13,
-    _g4_s15 = (64u + sizeof(_g4_t_v33)) > _g4_s14 ? (64u + sizeof(_g4_t_v33)) : _g4_s14,
-    _g4_s16 = (68u + sizeof(_g4_t_v34)) > _g4_s15 ? (68u + sizeof(_g4_t_v34)) : _g4_s15,
-    _g4_s17 = (72u + sizeof(_g4_t_v35)) > _g4_s16 ? (72u + sizeof(_g4_t_v35)) : _g4_s16,
-    _g4_s18 = (76u + sizeof(_g4_t_v36)) > _g4_s17 ? (76u + sizeof(_g4_t_v36)) : _g4_s17,
-    _g4_s19 = (80u + sizeof(_g4_t_v37)) > _g4_s18 ? (80u + sizeof(_g4_t_v37)) : _g4_s18,
-    _g4_s20 = (84u + sizeof(_g4_t_v38)) > _g4_s19 ? (84u + sizeof(_g4_t_v38)) : _g4_s19,
-    _g4_s21 = (88u + sizeof(_g4_t_v39)) > _g4_s20 ? (88u + sizeof(_g4_t_v39)) : _g4_s20,
-    _g4_s22 = (92u + sizeof(_g4_t_v40)) > _g4_s21 ? (92u + sizeof(_g4_t_v40)) : _g4_s21,
-    _g4_s23 = (96u + sizeof(_g4_t_v41)) > _g4_s22 ? (96u + sizeof(_g4_t_v41)) : _g4_s22
+  union {
+    volatile int32_t *v19;
+    volatile int32_t *v20;
+    volatile int32_t *v21;
+    uint32_t *v22;
+    volatile int32_t *v23;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s23];
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 12u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 12u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 12u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 12u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 12u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 16u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 16u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 20u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 32u);
-  _g4_t_EntryIdx &EntryIdx = *reinterpret_cast<_g4_t_EntryIdx *>(_g4_sf + 36u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 44u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 48u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 52u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 56u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 64u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 68u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 72u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 76u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 80u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 84u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 88u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 92u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 96u);
+  union { int v24; volatile int32_t *v25; };
+  uint64_t v26 __attribute__((aligned(1)));
+  glf::fs2::Path::Self *v27;
+  unsigned int EntryIdx;
+  int v29;
+  int v30;
+  int v31;
+  uint64_t v32;
+  int v33;
+  int v34;
+  int v35;
+  int v36;
+  int v37;
+  int v38;
+  int v39;
+  int v40;
+  alignas(16) uint8_t v41[24];
 
   EntryIdx = glf::fs2::IndexData::GetEntryIdx((glf::fs2::IndexData::Self *)(a2), a3);
   *(uint32_t *)self = 0;

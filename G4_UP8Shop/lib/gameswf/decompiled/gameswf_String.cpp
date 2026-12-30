@@ -313,25 +313,10 @@ char gameswf::String::decodeUTF8ToWchar(gameswf::String::Self *self, const games
   char *v11;
   char *v12;
   int v13;
-  typedef const char **_g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int16_t _g4_t_v17;
-  typedef int16_t _g4_t_v18;
-  typedef char *_g4_t_v19;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v15)) > _g4_s0 ? (4u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v16)) > _g4_s1 ? (20u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v17)) > _g4_s2 ? (24u + sizeof(_g4_t_v17)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v18)) > _g4_s3 ? (24u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v19)) > _g4_s4 ? (32u + sizeof(_g4_t_v19)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 4u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 20u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 24u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 24u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 32u);
+  const char **v15;
+  int v16;
+  union { int16_t v17; int16_t v18; };
+  alignas(16) char *v19;
 
   v2 = *((uint32_t *)a2 + 1);
   if ( v2 < 0 )

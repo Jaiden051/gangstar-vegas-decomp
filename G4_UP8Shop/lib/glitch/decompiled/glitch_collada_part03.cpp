@@ -1443,22 +1443,9 @@ char *glitch::collada::CRootSceneNode::attachCameras(glitch::collada::CRootScene
   char *v3;
   uint32_t *v4;
   uint32_t *v5;
-  typedef int _g4_t_v6;
-  typedef uint32_t *_g4_t_v7;
-  typedef char *_g4_t_i;
-  typedef uint32_t _g4_t_v9[10];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v7)) > _g4_s1 ? (0u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_i)) > _g4_s2 ? (4u + sizeof(_g4_t_i)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_v9)) > _g4_s3 ? (8u + sizeof(_g4_t_v9)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
+  union { int v6; uint32_t *v7; };
+  char *i;
+  alignas(8) uint32_t v9[10];
 
   v9[6] = (uint32_t)(uintptr_t)(&self);
   v1 = (const char *)self;

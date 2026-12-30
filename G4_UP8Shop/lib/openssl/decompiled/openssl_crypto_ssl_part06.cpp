@@ -275,19 +275,8 @@ int i2d_ASN1_bytes(int a1, void **a2, int a3, char a4)
 {
   int v4;
   int v5;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef void *_g4_t_dest;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v8)) > _g4_s1 ? (12u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_dest)) > _g4_s2 ? (28u + sizeof(_g4_t_dest)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_dest &dest = *reinterpret_cast<_g4_t_dest *>(_g4_sf + 28u);
+  union { int v7; int v8; };
+  void *dest;
 
   v4 = 0;
   if ( a1 != 0 )

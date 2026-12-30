@@ -511,52 +511,24 @@ gameswf::Matrix::Self * gameswf::FillStyle::setLerp(gameswf::FillStyle::Self *se
   gameswf::RefCounted::Self *v11;
   gameswf::RefCounted::Self *v12;
   gameswf::RefCounted::Self *v13;
-  typedef gameswf::Matrix::Self *_g4_t_v15;
-  typedef gameswf::Matrix::Self *_g4_t_v16;
-  typedef gameswf::Matrix::Self *_g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef const gameswf::FillStyle::Self *_g4_t_v19;
-  typedef const gameswf::FillStyle::Self *_g4_t_v20;
-  typedef const gameswf::FillStyle::Self *_g4_t_v21;
-  typedef const gameswf::FillStyle::Self *_g4_t_v22;
-  typedef const gameswf::FillStyle::Self *_g4_t_v23;
-  typedef const gameswf::FillStyle::Self *_g4_t_v24;
-  typedef const gameswf::FillStyle::Self *_g4_t_v25;
-  typedef const gameswf::FillStyle::Self *_g4_t_v26;
-  typedef uint8_t _g4_t_v27[4];
-  typedef uint8_t _g4_t_v28[32];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v15)) > _g4_s0 ? (0u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v16)) > _g4_s1 ? (4u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v17)) > _g4_s2 ? (8u + sizeof(_g4_t_v17)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v18)) > _g4_s3 ? (28u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v19)) > _g4_s4 ? (32u + sizeof(_g4_t_v19)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v20)) > _g4_s5 ? (32u + sizeof(_g4_t_v20)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v21)) > _g4_s6 ? (32u + sizeof(_g4_t_v21)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v22)) > _g4_s7 ? (32u + sizeof(_g4_t_v22)) : _g4_s7,
-    _g4_s9 = (36u + sizeof(_g4_t_v23)) > _g4_s8 ? (36u + sizeof(_g4_t_v23)) : _g4_s8,
-    _g4_s10 = (36u + sizeof(_g4_t_v24)) > _g4_s9 ? (36u + sizeof(_g4_t_v24)) : _g4_s9,
-    _g4_s11 = (36u + sizeof(_g4_t_v25)) > _g4_s10 ? (36u + sizeof(_g4_t_v25)) : _g4_s10,
-    _g4_s12 = (36u + sizeof(_g4_t_v26)) > _g4_s11 ? (36u + sizeof(_g4_t_v26)) : _g4_s11,
-    _g4_s13 = (56u + sizeof(_g4_t_v27)) > _g4_s12 ? (56u + sizeof(_g4_t_v27)) : _g4_s12,
-    _g4_s14 = (60u + sizeof(_g4_t_v28)) > _g4_s13 ? (60u + sizeof(_g4_t_v28)) : _g4_s13
+  gameswf::Matrix::Self *v15;
+  gameswf::Matrix::Self *v16;
+  gameswf::Matrix::Self *v17;
+  int v18;
+  union {
+    const gameswf::FillStyle::Self *v19;
+    const gameswf::FillStyle::Self *v20;
+    const gameswf::FillStyle::Self *v21;
+    const gameswf::FillStyle::Self *v22;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s14];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 0u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 4u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 8u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 28u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 32u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 32u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 32u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 32u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 36u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 36u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 36u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 36u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 56u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 60u);
+  union {
+    const gameswf::FillStyle::Self *v23;
+    const gameswf::FillStyle::Self *v24;
+    const gameswf::FillStyle::Self *v25;
+    const gameswf::FillStyle::Self *v26;
+  };
+  alignas(8) uint8_t v27[4];
+  alignas(4) uint8_t v28[32];
 
   *((uint32_t *)self + 1) = *((uint32_t *)a2 + 1);
   v4 = *((uint8_t *)a3 + 9);

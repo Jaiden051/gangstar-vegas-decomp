@@ -5953,46 +5953,17 @@ int glitch::collada::animation_track::CBlender_unsigned_char_4_collada_0103fe::g
   int v64;
   g4_int128_t v65;
   int result;
-  typedef __m128 _g4_t_v67;
-  typedef const float *_g4_t_v68;
-  typedef __m128 _g4_t_v69;
-  typedef __m128 _g4_t_v70;
-  typedef __m128 _g4_t_v71;
-  typedef __m128 _g4_t_v72;
-  typedef __m128i _g4_t_v73;
-  typedef __m128 _g4_t_v74;
-  typedef __m128 _g4_t_v75;
-  typedef __m128 _g4_t_v76;
-  typedef __m128 _g4_t_v77;
-  typedef float _g4_t_v78[7];
-  enum : size_t {
-    _g4_s0 = 256u,
-    _g4_s1 = (0u + sizeof(_g4_t_v67)) > _g4_s0 ? (0u + sizeof(_g4_t_v67)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v68)) > _g4_s1 ? (28u + sizeof(_g4_t_v68)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v69)) > _g4_s2 ? (32u + sizeof(_g4_t_v69)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v70)) > _g4_s3 ? (48u + sizeof(_g4_t_v70)) : _g4_s3,
-    _g4_s5 = (64u + sizeof(_g4_t_v71)) > _g4_s4 ? (64u + sizeof(_g4_t_v71)) : _g4_s4,
-    _g4_s6 = (80u + sizeof(_g4_t_v72)) > _g4_s5 ? (80u + sizeof(_g4_t_v72)) : _g4_s5,
-    _g4_s7 = (80u + sizeof(_g4_t_v73)) > _g4_s6 ? (80u + sizeof(_g4_t_v73)) : _g4_s6,
-    _g4_s8 = (96u + sizeof(_g4_t_v74)) > _g4_s7 ? (96u + sizeof(_g4_t_v74)) : _g4_s7,
-    _g4_s9 = (112u + sizeof(_g4_t_v75)) > _g4_s8 ? (112u + sizeof(_g4_t_v75)) : _g4_s8,
-    _g4_s10 = (128u + sizeof(_g4_t_v76)) > _g4_s9 ? (128u + sizeof(_g4_t_v76)) : _g4_s9,
-    _g4_s11 = (144u + sizeof(_g4_t_v77)) > _g4_s10 ? (144u + sizeof(_g4_t_v77)) : _g4_s10,
-    _g4_s12 = (160u + sizeof(_g4_t_v78)) > _g4_s11 ? (160u + sizeof(_g4_t_v78)) : _g4_s11
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s12];
-  _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 0u);
-  _g4_t_v68 &v68 = *reinterpret_cast<_g4_t_v68 *>(_g4_sf + 28u);
-  _g4_t_v69 &v69 = *reinterpret_cast<_g4_t_v69 *>(_g4_sf + 32u);
-  _g4_t_v70 &v70 = *reinterpret_cast<_g4_t_v70 *>(_g4_sf + 48u);
-  _g4_t_v71 &v71 = *reinterpret_cast<_g4_t_v71 *>(_g4_sf + 64u);
-  _g4_t_v72 &v72 = *reinterpret_cast<_g4_t_v72 *>(_g4_sf + 80u);
-  _g4_t_v73 &v73 = *reinterpret_cast<_g4_t_v73 *>(_g4_sf + 80u);
-  _g4_t_v74 &v74 = *reinterpret_cast<_g4_t_v74 *>(_g4_sf + 96u);
-  _g4_t_v75 &v75 = *reinterpret_cast<_g4_t_v75 *>(_g4_sf + 112u);
-  _g4_t_v76 &v76 = *reinterpret_cast<_g4_t_v76 *>(_g4_sf + 128u);
-  _g4_t_v77 &v77 = *reinterpret_cast<_g4_t_v77 *>(_g4_sf + 144u);
-  _g4_t_v78 &v78 = *reinterpret_cast<_g4_t_v78 *>(_g4_sf + 160u);
+  alignas(16) __m128 v67;
+  const float *v68;
+  alignas(16) __m128 v69;
+  alignas(16) __m128 v70;
+  alignas(16) __m128 v71;
+  union { alignas(16) __m128 v72; __m128i v73; };
+  alignas(16) __m128 v74;
+  alignas(16) __m128 v75;
+  alignas(16) __m128 v76;
+  alignas(16) __m128 v77;
+  alignas(16) float v78[7];
 
   v4 = a3;
   v5 = (uint8_t *)self;

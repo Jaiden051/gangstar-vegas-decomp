@@ -102,55 +102,17 @@ savemanager::CloudSave::Self * savemanager::CloudSave::opAssign(char **self, cha
   uint32_t *v23;
   uint32_t *v24;
   uint32_t *v25;
-  typedef void *_g4_t_ptr;
-  typedef char *_g4_t_ptra;
-  typedef void *_g4_t_src;
-  typedef void *_g4_t_srca;
-  typedef char *_g4_t_v30;
-  typedef unsigned int _g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef char *_g4_t_v33;
-  typedef char *_g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef char *_g4_t_v36;
-  typedef uint32_t *_g4_t_v37;
-  typedef uint32_t _g4_t_v38[2];
-  typedef uint32_t *_g4_t_v39;
-  typedef uint32_t *_g4_t_v40;
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (0u + sizeof(_g4_t_ptr)) > _g4_s0 ? (0u + sizeof(_g4_t_ptr)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_ptra)) > _g4_s1 ? (0u + sizeof(_g4_t_ptra)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_src)) > _g4_s2 ? (4u + sizeof(_g4_t_src)) : _g4_s2,
-    _g4_s4 = (4u + sizeof(_g4_t_srca)) > _g4_s3 ? (4u + sizeof(_g4_t_srca)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v30)) > _g4_s4 ? (28u + sizeof(_g4_t_v30)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v31)) > _g4_s5 ? (32u + sizeof(_g4_t_v31)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v32)) > _g4_s6 ? (32u + sizeof(_g4_t_v32)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_v33)) > _g4_s7 ? (36u + sizeof(_g4_t_v33)) : _g4_s7,
-    _g4_s9 = (36u + sizeof(_g4_t_v34)) > _g4_s8 ? (36u + sizeof(_g4_t_v34)) : _g4_s8,
-    _g4_s10 = (40u + sizeof(_g4_t_v35)) > _g4_s9 ? (40u + sizeof(_g4_t_v35)) : _g4_s9,
-    _g4_s11 = (44u + sizeof(_g4_t_v36)) > _g4_s10 ? (44u + sizeof(_g4_t_v36)) : _g4_s10,
-    _g4_s12 = (76u + sizeof(_g4_t_v37)) > _g4_s11 ? (76u + sizeof(_g4_t_v37)) : _g4_s11,
-    _g4_s13 = (80u + sizeof(_g4_t_v38)) > _g4_s12 ? (80u + sizeof(_g4_t_v38)) : _g4_s12,
-    _g4_s14 = (88u + sizeof(_g4_t_v39)) > _g4_s13 ? (88u + sizeof(_g4_t_v39)) : _g4_s13,
-    _g4_s15 = (92u + sizeof(_g4_t_v40)) > _g4_s14 ? (92u + sizeof(_g4_t_v40)) : _g4_s14
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s15];
-  _g4_t_ptr &ptr = *reinterpret_cast<_g4_t_ptr *>(_g4_sf + 0u);
-  _g4_t_ptra &ptra = *reinterpret_cast<_g4_t_ptra *>(_g4_sf + 0u);
-  _g4_t_src &src = *reinterpret_cast<_g4_t_src *>(_g4_sf + 4u);
-  _g4_t_srca &srca = *reinterpret_cast<_g4_t_srca *>(_g4_sf + 4u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 28u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 32u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 32u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 36u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 36u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 40u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 44u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 76u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 80u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 88u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 92u);
+  union { void *ptr; char *ptra; };
+  union { void *src; void *srca; };
+  char *v30;
+  union { unsigned int v31; int v32; };
+  union { char *v33; char *v34; };
+  int v35;
+  char *v36;
+  uint32_t *v37;
+  alignas(16) uint32_t v38[2];
+  alignas(8) uint32_t *v39;
+  uint32_t *v40;
 
   v2 = (savemanager::CloudSave::Self *)self;
   if ( a2 == self )
@@ -3162,22 +3124,9 @@ int savemanager::IStorageWrapper::Rename(void (***a1)(int *), int a2, int a3)
   char *v3;
   int result;
   char *v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef char *_g4_t_old;
-  typedef char *_g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v7)) > _g4_s1 ? (12u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_old)) > _g4_s2 ? (24u + sizeof(_g4_t_old)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v9)) > _g4_s3 ? (28u + sizeof(_g4_t_v9)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_old &old = *reinterpret_cast<_g4_t_old *>(_g4_sf + 24u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 28u);
+  union { int v6; int v7; };
+  alignas(8) char *old;
+  char *v9;
 
   savemanager::IStorageWrapper::GetFileWithPath((int)(uintptr_t)(&old), a1, a2);
   v3 = old;

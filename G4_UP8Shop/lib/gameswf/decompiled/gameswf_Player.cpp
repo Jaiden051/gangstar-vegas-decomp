@@ -1217,28 +1217,10 @@ gameswf::Player::Self * gameswf::Player::loadFile(gameswf::Player::Self *self, g
   gameswf::ASStage::Self *v12;
   char v13;
   int v14;
-  typedef gameswf::Character::Self *_g4_t_v16;
-  typedef gameswf::Character::Self *_g4_t_v17;
-  typedef gameswf::RefCounted::Self *_g4_t_v18;
-  typedef gameswf::ASStage::Self *_g4_t_v19;
-  typedef uint8_t _g4_t_v20[20];
-  typedef uint8_t _g4_t_v21[32];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (8u + sizeof(_g4_t_v16)) > _g4_s0 ? (8u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v17)) > _g4_s1 ? (8u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v18)) > _g4_s2 ? (12u + sizeof(_g4_t_v18)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v19)) > _g4_s3 ? (12u + sizeof(_g4_t_v19)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v20)) > _g4_s4 ? (24u + sizeof(_g4_t_v20)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v21)) > _g4_s5 ? (44u + sizeof(_g4_t_v21)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 8u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 8u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 12u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 24u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 44u);
+  union { gameswf::Character::Self *v16; gameswf::Character::Self *v17; };
+  union { gameswf::RefCounted::Self *v18; gameswf::ASStage::Self *v19; };
+  alignas(8) uint8_t v20[20];
+  alignas(4) uint8_t v21[32];
 
   Movie = gameswf::Player::createMovie(a2, a3);
   v4 = (gameswf::RefCounted::Self *)Movie;

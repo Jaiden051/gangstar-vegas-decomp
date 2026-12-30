@@ -51,28 +51,11 @@ gameswf::Player::Self * gameswf::ASParticleSystem::createClass(gameswf::ASPartic
 {
   gameswf::Self **v1;
   gameswf::Player::Self *v2;
-  typedef gameswf::ASClass::Self *_g4_t_Class;
-  typedef gameswf::Player::Self *_g4_t_v5;
-  typedef gameswf::Player::Self *_g4_t_v6;
-  typedef uint8_t _g4_t_v7[12];
-  typedef uint8_t _g4_t_v8[20];
-  typedef uint8_t _g4_t_v9[32];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (4u + sizeof(_g4_t_Class)) > _g4_s0 ? (4u + sizeof(_g4_t_Class)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v5)) > _g4_s1 ? (12u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v6)) > _g4_s2 ? (12u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v7)) > _g4_s3 ? (28u + sizeof(_g4_t_v7)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v8)) > _g4_s4 ? (40u + sizeof(_g4_t_v8)) : _g4_s4,
-    _g4_s6 = (60u + sizeof(_g4_t_v9)) > _g4_s5 ? (60u + sizeof(_g4_t_v9)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_Class &Class = *reinterpret_cast<_g4_t_Class *>(_g4_sf + 4u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 40u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 60u);
+  gameswf::ASClass::Self *Class;
+  union { gameswf::Player::Self *v5; gameswf::Player::Self *v6; };
+  alignas(4) uint8_t v7[12];
+  alignas(8) uint8_t v8[20];
+  alignas(4) uint8_t v9[32];
 
   v5 = *((gameswf::Player::Self **)self + 4);
   sub_776320((gameswf::String::Self *)v8, (gameswf::Self *)"Model3D");

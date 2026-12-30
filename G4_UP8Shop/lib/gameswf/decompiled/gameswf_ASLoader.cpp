@@ -618,43 +618,16 @@ LABEL_36:
 // ----------------------------------------------------------------------------
 gameswf::Self ** gameswf::ASLoader::createClass(gameswf::ASLoader::Self *self)
 {
-  typedef gameswf::Self *_g4_t_v2;
-  typedef gameswf::ASClass::Self *_g4_t_Class;
-  typedef gameswf::Player::Self *_g4_t_v4;
-  typedef gameswf::Self **_g4_t_v5;
-  typedef uint8_t _g4_t_v6[12];
-  typedef uint8_t _g4_t_v7[12];
-  typedef uint8_t _g4_t_v8[12];
-  typedef uint8_t _g4_t_v9[20];
-  typedef uint8_t _g4_t_v10[20];
-  typedef uint8_t _g4_t_v11[20];
-  typedef uint8_t _g4_t_v12[48];
-  enum : size_t {
-    _g4_s0 = 272u,
-    _g4_s1 = (4u + sizeof(_g4_t_v2)) > _g4_s0 ? (4u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (36u + sizeof(_g4_t_Class)) > _g4_s1 ? (36u + sizeof(_g4_t_Class)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v4)) > _g4_s2 ? (44u + sizeof(_g4_t_v4)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v5)) > _g4_s3 ? (44u + sizeof(_g4_t_v5)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v6)) > _g4_s4 ? (60u + sizeof(_g4_t_v6)) : _g4_s4,
-    _g4_s6 = (72u + sizeof(_g4_t_v7)) > _g4_s5 ? (72u + sizeof(_g4_t_v7)) : _g4_s5,
-    _g4_s7 = (84u + sizeof(_g4_t_v8)) > _g4_s6 ? (84u + sizeof(_g4_t_v8)) : _g4_s6,
-    _g4_s8 = (96u + sizeof(_g4_t_v9)) > _g4_s7 ? (96u + sizeof(_g4_t_v9)) : _g4_s7,
-    _g4_s9 = (116u + sizeof(_g4_t_v10)) > _g4_s8 ? (116u + sizeof(_g4_t_v10)) : _g4_s8,
-    _g4_s10 = (136u + sizeof(_g4_t_v11)) > _g4_s9 ? (136u + sizeof(_g4_t_v11)) : _g4_s9,
-    _g4_s11 = (156u + sizeof(_g4_t_v12)) > _g4_s10 ? (156u + sizeof(_g4_t_v12)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 4u);
-  _g4_t_Class &Class = *reinterpret_cast<_g4_t_Class *>(_g4_sf + 36u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 44u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 44u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 60u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 72u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 84u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 96u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 116u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 136u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 156u);
+  gameswf::Self *v2;
+  gameswf::ASClass::Self *Class;
+  union { gameswf::Player::Self *v4; gameswf::Self **v5; };
+  alignas(4) uint8_t v6[12];
+  alignas(8) uint8_t v7[12];
+  alignas(4) uint8_t v8[12];
+  alignas(16) uint8_t v9[20];
+  alignas(4) uint8_t v10[20];
+  alignas(8) uint8_t v11[20];
+  alignas(4) uint8_t v12[48];
 
   v4 = *((gameswf::Player::Self **)self + 4);
   sub_776320((gameswf::String::Self *)v9, (gameswf::Self *)"DisplayObjectContainer");

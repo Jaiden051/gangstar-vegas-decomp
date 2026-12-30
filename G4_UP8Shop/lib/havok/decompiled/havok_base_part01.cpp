@@ -2176,28 +2176,11 @@ hkClass::Self * hkClass::getDefault(hkClass::Self *a1, hkClass::Self *a2, const 
   int ClassMemberTypeProperties;
   int Class;
   void *v10;
-  typedef int _g4_t_v11;
-  typedef void *_g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_EnumClass;
-  typedef void *_g4_t_v15;
-  typedef hkClassMember::Self *_g4_t_v16[10];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v11)) > _g4_s0 ? (4u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v12)) > _g4_s1 ? (16u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v13)) > _g4_s2 ? (20u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_EnumClass)) > _g4_s3 ? (20u + sizeof(_g4_t_EnumClass)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v15)) > _g4_s4 ? (24u + sizeof(_g4_t_v15)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v16)) > _g4_s5 ? (40u + sizeof(_g4_t_v16)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 4u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 16u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 20u);
-  _g4_t_EnumClass &EnumClass = *reinterpret_cast<_g4_t_EnumClass *>(_g4_sf + 20u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 24u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 40u);
+  int v11;
+  void *v12;
+  union { int v13; int EnumClass; };
+  alignas(8) void *v15;
+  alignas(8) hkClassMember::Self *v16[10];
 
   v16[6] = (hkClassMember::Self *)&a1;
   v4 = a1;

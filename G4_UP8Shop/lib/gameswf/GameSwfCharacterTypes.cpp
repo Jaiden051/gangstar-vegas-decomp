@@ -233,40 +233,16 @@ gameswf::render_handler_glitch::Self * self = reinterpret_cast<gameswf::render_h
   uint32_t *v77;
   int v78;
   uint32_t *v79;
-  typedef void *_g4_t_v80;
-  typedef char *_g4_t_v81;
-  typedef char *_g4_t_v82;
-  typedef gameswf::render_handler_glitch::Self *_g4_t_v83;
-  typedef gameswf::render_handler_glitch::Self *_g4_t_v84;
-  typedef gameswf::RenderHandler::Self *_g4_t_v85;
-  typedef gameswf::RenderHandler::Self *_g4_t_v86;
-  typedef gameswf::RenderHandler::Self *_g4_t_v87;
-  typedef gameswf::render_handler_glitch::Self *_g4_t_v88;
-  typedef int _g4_t_v89[8];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v80)) > _g4_s0 ? (4u + sizeof(_g4_t_v80)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v81)) > _g4_s1 ? (20u + sizeof(_g4_t_v81)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v82)) > _g4_s2 ? (20u + sizeof(_g4_t_v82)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v83)) > _g4_s3 ? (24u + sizeof(_g4_t_v83)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v84)) > _g4_s4 ? (24u + sizeof(_g4_t_v84)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v85)) > _g4_s5 ? (28u + sizeof(_g4_t_v85)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v86)) > _g4_s6 ? (28u + sizeof(_g4_t_v86)) : _g4_s6,
-    _g4_s8 = (28u + sizeof(_g4_t_v87)) > _g4_s7 ? (28u + sizeof(_g4_t_v87)) : _g4_s7,
-    _g4_s9 = (32u + sizeof(_g4_t_v88)) > _g4_s8 ? (32u + sizeof(_g4_t_v88)) : _g4_s8,
-    _g4_s10 = (60u + sizeof(_g4_t_v89)) > _g4_s9 ? (60u + sizeof(_g4_t_v89)) : _g4_s9
+  void *v80;
+  union { char *v81; char *v82; };
+  union { gameswf::render_handler_glitch::Self *v83; gameswf::render_handler_glitch::Self *v84; };
+  union {
+    gameswf::RenderHandler::Self *v85;
+    gameswf::RenderHandler::Self *v86;
+    gameswf::RenderHandler::Self *v87;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_v80 &v80 = *reinterpret_cast<_g4_t_v80 *>(_g4_sf + 4u);
-  _g4_t_v81 &v81 = *reinterpret_cast<_g4_t_v81 *>(_g4_sf + 20u);
-  _g4_t_v82 &v82 = *reinterpret_cast<_g4_t_v82 *>(_g4_sf + 20u);
-  _g4_t_v83 &v83 = *reinterpret_cast<_g4_t_v83 *>(_g4_sf + 24u);
-  _g4_t_v84 &v84 = *reinterpret_cast<_g4_t_v84 *>(_g4_sf + 24u);
-  _g4_t_v85 &v85 = *reinterpret_cast<_g4_t_v85 *>(_g4_sf + 28u);
-  _g4_t_v86 &v86 = *reinterpret_cast<_g4_t_v86 *>(_g4_sf + 28u);
-  _g4_t_v87 &v87 = *reinterpret_cast<_g4_t_v87 *>(_g4_sf + 28u);
-  _g4_t_v88 &v88 = *reinterpret_cast<_g4_t_v88 *>(_g4_sf + 32u);
-  _g4_t_v89 &v89 = *reinterpret_cast<_g4_t_v89 *>(_g4_sf + 60u);
+  gameswf::render_handler_glitch::Self *v88;
+  int v89[8];
 
   v1 = self;
   v2 = *((uint32_t *)self + 581);

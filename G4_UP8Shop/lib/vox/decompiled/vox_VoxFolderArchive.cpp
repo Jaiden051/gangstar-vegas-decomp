@@ -159,34 +159,13 @@ int vox::VoxFolderArchive::getFileInfo(vox::VoxFolderArchive::Self *self, vox::V
   int v31;
   int v32;
   int v33;
-  typedef int _g4_t_v34;
-  typedef unsigned int _g4_t_v35;
-  typedef unsigned int _g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef int _g4_t_v39;
-  typedef signed int _g4_t_v40;
-  typedef uint32_t _g4_t_v41[10];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_v34)) > _g4_s0 ? (12u + sizeof(_g4_t_v34)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v35)) > _g4_s1 ? (16u + sizeof(_g4_t_v35)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v36)) > _g4_s2 ? (16u + sizeof(_g4_t_v36)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v37)) > _g4_s3 ? (24u + sizeof(_g4_t_v37)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v38)) > _g4_s4 ? (32u + sizeof(_g4_t_v38)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v39)) > _g4_s5 ? (36u + sizeof(_g4_t_v39)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_v40)) > _g4_s6 ? (44u + sizeof(_g4_t_v40)) : _g4_s6,
-    _g4_s8 = (52u + sizeof(_g4_t_v41)) > _g4_s7 ? (52u + sizeof(_g4_t_v41)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 12u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 16u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 16u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 24u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 32u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 36u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 44u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 52u);
+  int v34;
+  union { unsigned int v35; unsigned int v36; };
+  int v37;
+  int v38;
+  int v39;
+  signed int v40;
+  uint32_t v41[10];
 
   if ( *((uint8_t *)self + 36) == 0 )
     s = vox::VoxFolderArchive::getFilenameWithoutPath(s);

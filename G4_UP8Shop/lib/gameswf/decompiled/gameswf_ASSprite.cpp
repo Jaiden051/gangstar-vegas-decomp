@@ -1378,19 +1378,8 @@ int gameswf::ASSprite::beginFill(int a1)
   bool v4; // cc
   int v5;
   int v6;
-  typedef double _g4_t_v8;
-  typedef double _g4_t_v9;
-  typedef uint8_t _g4_t_v10[16];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v8)) > _g4_s0 ? (8u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v9)) > _g4_s1 ? (8u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v10)) > _g4_s2 ? (16u + sizeof(_g4_t_v10)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 16u);
+  union { alignas(8) double v8; double v9; };
+  alignas(16) uint8_t v10[16];
 
   Ptr = (gameswf::SpriteInstance::Self *)gameswf::spriteGetPtr(a1);
   Canvas = (gameswf::Canvas::Self *)gameswf::SpriteInstance::getCanvas(Ptr);

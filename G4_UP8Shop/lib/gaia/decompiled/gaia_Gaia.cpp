@@ -942,22 +942,9 @@ Json::Value::Self * gaia::Gaia::InternalInitialize(gaia::Gaia::Self *a1, uint32_
   Json::Value::Self *v11;
   int Instance;
   gaia::ThreadManager::Self *v13;
-  typedef gaia::ThreadManager::Self *_g4_t_v14;
-  typedef gaia::ThreadManager::Self *_g4_t_v15;
-  typedef Json::Value::Self *_g4_t_v16;
-  typedef uint8_t _g4_t_v17[28];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v14)) > _g4_s0 ? (0u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v15)) > _g4_s1 ? (0u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v16)) > _g4_s2 ? (24u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v17)) > _g4_s3 ? (32u + sizeof(_g4_t_v17)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 0u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 0u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 24u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 32u);
+  union { gaia::ThreadManager::Self *v14; gaia::ThreadManager::Self *v15; };
+  Json::Value::Self *v16;
+  alignas(16) uint8_t v17[28];
 
   v6 = (glwebtools::Mutex::Self *)((gaia::Gaia::Self *)((char *)a1 + 392));
   glwebtools::Mutex::Lock((gaia::Gaia::Self *)((char *)a1 + 392));

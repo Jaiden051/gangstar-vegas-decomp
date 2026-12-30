@@ -1677,19 +1677,8 @@ int sub_525FD0(int a1)
   char *v1;
   void *v2;
   int result;
-  typedef gaia::Gaia::Self *_g4_t_v4;
-  typedef gaia::Gaia::Self *_g4_t_v5;
-  typedef int _g4_t_v6[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v5)) > _g4_s1 ? (0u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v6)) > _g4_s2 ? (32u + sizeof(_g4_t_v6)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 32u);
+  union { gaia::Gaia::Self *v4; gaia::Gaia::Self *v5; };
+  alignas(16) int v6[4];
 
   gaia::Gaia::GetInstance(v4);
   if ( (uint8_t)gaia::Gaia::IsInitialized(v5) != 0 )

@@ -254,19 +254,8 @@ bool glf::Socket::OpenTcp(int **a1, int a2)
   int v6;
   int v7;
   int v8;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef uint32_t _g4_t_optval[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v10)) > _g4_s0 ? (8u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v11)) > _g4_s1 ? (8u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_optval)) > _g4_s2 ? (28u + sizeof(_g4_t_optval)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_optval &optval = *reinterpret_cast<_g4_t_optval *>(_g4_sf + 28u);
+  union { int v10; int v11; };
+  uint32_t optval[8];
 
   glf::Socket::Close((glf::Socket::Self *)a1);
   v2 = a1[7];
@@ -348,19 +337,8 @@ bool glf::Socket::OpenUdp(int **a1, int a2)
   int v6;
   int v7;
   int v8;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef uint32_t _g4_t_optval[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v10)) > _g4_s0 ? (8u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v11)) > _g4_s1 ? (8u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_optval)) > _g4_s2 ? (28u + sizeof(_g4_t_optval)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_optval &optval = *reinterpret_cast<_g4_t_optval *>(_g4_sf + 28u);
+  union { int v10; int v11; };
+  uint32_t optval[8];
 
   glf::Socket::Close((glf::Socket::Self *)a1);
   v2 = a1[7];
