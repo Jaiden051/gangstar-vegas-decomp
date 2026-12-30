@@ -154,7 +154,8 @@ public:
 
     G4DriverInputInfoRaw      m_driverInput;                                                    // +0x04..+0x37 (52 B)
     PhysicsHelicopterContext *m_context;                                                        // +0x38 (+56)
-    uint32_t                  m_heliFields3C[3];                                                // +0x3c..+0x47 (12 B)
+    uint32_t                  m_heliFields3C[2];                                                // +0x3c..+0x43 (8 B)
+    void                     *m_heliPtr44;                                                      // +0x44 (4 B)
     G4Vec3f                   m_frontDirection;                                                 // +0x48..+0x53 (12 B)
     uint32_t                  m_heliFields54[3];                                                // +0x54..+0x5f (12 B; nvsize == 96)
 
@@ -185,7 +186,8 @@ public:
 
     G4DriverInputInfoRaw   m_driverInput;                                                       // +0x04..+0x37 (52 B)
     PhysicsJetpackContext *m_context;                                                           // +0x38 (+56)
-    uint32_t               m_jetFields3C[3];                                                    // +0x3c..+0x47 (12 B)
+    uint32_t               m_jetFields3C[2];                                                    // +0x3c..+0x43 (8 B)
+    void                  *m_jetPtr44;                                                          // +0x44 (4 B)
     G4Vec3f                m_frontDirection;                                                    // +0x48..+0x53 (12 B)
     uint32_t               m_jetFields54[3];                                                    // +0x54..+0x5f (12 B)
     float                  m_jetParam60;                                                        // +0x60 (0.45f; nvsize == 100)
@@ -221,7 +223,8 @@ public:
 
     PhysicsAirplaneContext *m_context;                                                          // +0x04 (NOTE: before DriverInput!)
     G4DriverInputInfoRaw    m_driverInput;                                                      // +0x08..+0x3b (52 B)
-    uint32_t                m_airFields3C[3];                                                   // +0x3c..+0x47 (12 B)
+    void                   *m_airPtr3C;                                                         // +0x3c (4 B)
+    uint32_t                m_airFields40[2];                                                   // +0x40..+0x47 (8 B)
     bool                    m_airFlag48;                                                        // +0x48
     bool                    m_airFlag49;                                                        // +0x49 (+2 pad)
     uint32_t                m_airFields4C[12];                                                  // +0x4c..+0x7b (48 B; nvsize == 124)
@@ -248,7 +251,10 @@ public:
 
     G4DriverInputInfoRaw  m_driverInput;                                                        // +0x04..+0x37 (52 B)
     PhysicsBikeContext   *m_context;                                                            // +0x38 (+56)
-    uint32_t              m_motoFields3C[12];                                                   // +0x3c..+0x6b (48 B)
+    uint32_t              m_motoFields3C[5];                                                    // +0x3c..+0x4f (20 B)
+    void                 *m_motoPtr50;                                                          // +0x50 (4 B)
+    void                 *m_motoPtr54;                                                          // +0x54 (4 B)
+    uint32_t              m_motoFields58[5];                                                    // +0x58..+0x6b (20 B)
     bool                  m_motoFlag6C;                                                         // +0x6c (+3 pad)
     uint32_t              m_motoFields70[8];                                                    // +0x70..+0x8f (32 B; nvsize == 144)
 

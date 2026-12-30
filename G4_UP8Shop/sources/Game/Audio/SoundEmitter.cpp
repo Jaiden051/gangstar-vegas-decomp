@@ -6,7 +6,7 @@
 #include <cfloat>
 #include <cmath>
 
-extern "C" int32_t g4r_5d7060(int32_t);
+extern "C" int32_t g4r_5d7060(void *);
 
 // ============================================================================
 // SoundEmitter
@@ -294,7 +294,7 @@ void SplineSoundEmitter::DeclareProperties()
 // Binary VA: 0x5d7060 (non-circular forwarder to Recovered g4r_5d7060)
 void SplineSoundEmitter::PostLoadProperties()
 {
-    g4r_5d7060(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_5d7060(this);
 }
 
 // Binary VA: 0x5c4d10 (non-circular forwarder to TU03)

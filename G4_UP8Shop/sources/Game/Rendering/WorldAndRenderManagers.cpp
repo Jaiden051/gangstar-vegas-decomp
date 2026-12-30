@@ -4,7 +4,7 @@
 
 #include <new>
 
-extern "C" int32_t g4r_5a8ab0(int32_t, int32_t *, int32_t);
+extern "C" int32_t g4r_5a8ab0(void *, int32_t *, const void *);
 
 namespace {
 
@@ -352,9 +352,9 @@ World::~World()
 void World::PhysicsCallbackBreakablePart(PhysicsBody *body, const BreakablePieceInfo &info)
 {
     g4r_5a8ab0(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         reinterpret_cast<int32_t *>(body),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(&info))); // G4_PTR32
+        &info);
 }
 
 // ============================================================================

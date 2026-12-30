@@ -4,13 +4,13 @@
 #include "Game/Entity/LevelObject.h"
 
 extern "C" {
-int32_t g4r_c15fd0(int32_t g4p_arg0);
-int32_t g4r_c1b440(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
-float  *g4r_c127c0(float *g4p_a1, int32_t g4p_a2);
-float  *g4r_c12c00(float *g4p_a1, int32_t g4p_a2);
-float  *g4r_c12b10(float *g4p_a1, int32_t g4p_a2);
-float  *g4r_c12a20(float *g4p_a1, int32_t g4p_a2);
-void    g4r_c19230(int32_t g4p_a1);
+int32_t g4r_c15fd0(void *g4p_arg0);
+int32_t g4r_c1b440(void *g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
+float  *g4r_c127c0(float *g4p_a1, const void *g4p_a2);
+float  *g4r_c12c00(float *g4p_a1, const void *g4p_a2);
+float  *g4r_c12b10(float *g4p_a1, const void *g4p_a2);
+float  *g4r_c12a20(float *g4p_a1, const void *g4p_a2);
+void    g4r_c19230(void *g4p_a1);
 int32_t g4r_c1b080(int32_t *g4p_a1);
 }
 
@@ -390,7 +390,7 @@ void LevelObject::Stop()
 // [20] Binary VA: 0xc15fd0 (g4r-backed)
 void LevelObject::grabSceneNode(bool /*load*/)
 {
-    g4r_c15fd0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_c15fd0(this);
 }
 
 // [21] Binary VA: 0xc15d00 (kept intact in TU32)
@@ -857,14 +857,14 @@ void LevelObject::clearAttacker()
 // [72] Binary VA: 0xc1b440 (g4r-backed)
 int32_t LevelObject::vslot72_v182_added(int32_t a2, bool a3, int32_t a4)
 {
-    return g4r_c1b440(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), a2, a3 ? 1 : 0, a4); // G4_PTR32
+    return g4r_c1b440(this, a2, a3 ? 1 : 0, a4);
 }
 
 // [73] Binary VA: 0xc127c0 (sret, g4r-backed)
 G4Vec3f LevelObject::GetRight() const
 {
     G4Vec3f out;
-    g4r_c127c0(&out.x, static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_c127c0(&out.x, this);
     return out;
 }
 
@@ -872,7 +872,7 @@ G4Vec3f LevelObject::GetRight() const
 G4Vec3f LevelObject::GetFront() const
 {
     G4Vec3f out;
-    g4r_c12c00(&out.x, static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_c12c00(&out.x, this);
     return out;
 }
 
@@ -880,7 +880,7 @@ G4Vec3f LevelObject::GetFront() const
 G4Vec3f LevelObject::GetRight2d() const
 {
     G4Vec3f out;
-    g4r_c12b10(&out.x, static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_c12b10(&out.x, this);
     return out;
 }
 
@@ -888,7 +888,7 @@ G4Vec3f LevelObject::GetRight2d() const
 G4Vec3f LevelObject::GetFront2d() const
 {
     G4Vec3f out;
-    g4r_c12a20(&out.x, static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_c12a20(&out.x, this);
     return out;
 }
 
@@ -971,7 +971,7 @@ void LevelObject::vslot84_v182_added(int32_t a2, int32_t a3, uint32_t *a4)
 // [85] Binary VA: 0xc19230 (g4r-backed)
 void LevelObject::setLodNodes()
 {
-    g4r_c19230(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_c19230(this);
 }
 
 // [86] Binary VA: 0xc1b080 (g4r-backed)

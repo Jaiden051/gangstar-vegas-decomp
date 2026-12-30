@@ -3,7 +3,7 @@
 #include "Game/Camera/CinematicAndSceneCamera.h"
 
 // Recovered constructor body (sources/Recovered/recovered_gameplay.c)
-extern "C" int32_t g4r_9c9cc0(int32_t g4p_a1);
+extern "C" int32_t g4r_9c9cc0(void *g4p_a1);
 
 void CameraManager::VerifyLayout()
 {
@@ -48,7 +48,7 @@ void CameraManager::VerifyLayout()
 CameraManager::CameraManager()
     : glf::Singleton<CameraManager>()
 {
-    g4r_9c9cc0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_9c9cc0(this);
 }
 
 // Binary VA: 0x992750 (D1) / 0x994780 (D0)

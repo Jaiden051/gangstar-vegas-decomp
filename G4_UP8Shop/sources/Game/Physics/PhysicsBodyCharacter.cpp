@@ -9,31 +9,31 @@
 #include <new>
 
 extern "C" int32_t g4r_6b0fb0(uint32_t *g4p_a1);
-extern "C" int32_t g4r_68c2c0(int32_t *g4p_a1, int32_t g4p_a2);
-extern "C" int32_t g4r_686b30(int32_t *g4p_a1, int32_t g4p_a2, float *g4p_a3);
-extern "C" uint8_t g4r_6a8a30(int32_t *g4p_a1, float *g4p_a2, int32_t g4p_a3);
-extern "C" int32_t g4r_6aa830(int32_t *g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
-extern "C" float *g4r_6a76c0(int32_t *g4p_a1, int32_t g4p_a2, float *g4p_a3);
-extern "C" uint32_t *g4r_6a21e0(int32_t *g4p_a1, int32_t g4p_a2, uint32_t *g4p__58);
+extern "C" int32_t g4r_68c2c0(int32_t *g4p_a1, const void *g4p_a2);
+extern "C" int32_t g4r_686b30(int32_t *g4p_a1, const void *g4p_a2, float *g4p_a3);
+extern "C" uint8_t g4r_6a8a30(int32_t *g4p_a1, float *g4p_a2, void *g4p_a3);
+extern "C" int32_t g4r_6aa830(int32_t *g4p_a1, const void *g4p_a2, void *g4p_a3, int32_t g4p_a4);
+extern "C" float *g4r_6a76c0(int32_t *g4p_a1, const void *g4p_a2, float *g4p_a3);
+extern "C" uint32_t *g4r_6a21e0(int32_t *g4p_a1, const void *g4p_a2, uint32_t *g4p__58);
 extern "C" float *g4r_6a6a20(int32_t *g4p_a1, uint32_t *g4p_a2, float *g4p_a3, uint8_t *g4p_a4);
 extern "C" int32_t g4r_687750(int32_t *g4p_a1, float *g4p_a2, int32_t g4p_a3);
 extern "C" int32_t g4r_687810(int32_t *g4p_a1, float *g4p_a2, int32_t g4p_a3);
 extern "C" int32_t g4r_683e80(int32_t *g4p_a1, float *g4p_a2, float *g4p_a3);
 extern "C" int32_t g4r_683dc0(int32_t *g4p_a1, float *g4p_a2);
 extern "C" int32_t g4r_683f90(int32_t *g4p_a1, int32_t *g4p_a2);
-extern "C" int32_t g4r_6847f0(int32_t g4p_a1);
+extern "C" int32_t g4r_6847f0(const void *g4p_a1);
 extern "C" int32_t g4r_687de0(int32_t *g4p_a1, float *g4p_a2);
-extern "C" double g4r_684710(int32_t g4p_a1);
-extern "C" double g4r_684790(int32_t g4p_a1);
+extern "C" double g4r_684710(const void *g4p_a1);
+extern "C" double g4r_684790(const void *g4p_a1);
 extern "C" uint32_t *g4r_6843f0(int32_t *g4p_a1, float *g4p_a2);
 extern "C" uint32_t *g4r_684690(int32_t *g4p_a1, uint32_t *g4p_a2);
-extern "C" float *g4r_68af20(float *g4p_a1, int32_t g4p_a2, char g4p_a3);
-extern "C" float *g4r_68ba50(float *g4p_a1, int32_t g4p_a2);
+extern "C" float *g4r_68af20(float *g4p_a1, const void *g4p_a2, char g4p_a3);
+extern "C" float *g4r_68ba50(float *g4p_a1, const void *g4p_a2);
 extern "C" float *g4r_68ca60(float *g4p_a1, int32_t g4p_a2, uint32_t g4p_a3, int32_t g4p_a4);
 extern "C" int32_t g4r_684490(int32_t *g4p_a1, float *g4p_a2);
-extern "C" float *g4r_687120(float *g4p_a1, int32_t g4p_a2);
-extern "C" int32_t g4r_6861a0(int32_t g4p_a1, int32_t g4p_a2);
-extern "C" uint8_t *g4r_68bfd0(uint8_t *g4p_a1, int32_t g4p_a2);
+extern "C" float *g4r_687120(float *g4p_a1, const void *g4p_a2);
+extern "C" int32_t g4r_6861a0(void *g4p_a1, const void *g4p_a2);
+extern "C" uint8_t *g4r_68bfd0(uint8_t *g4p_a1, const void *g4p_a2);
 extern "C" int32_t g4r_688820(int32_t *g4p_a1);
 extern "C" int32_t g4r_68f170(int32_t *g4p_a1, float *g4p_arg4);
 
@@ -110,7 +110,7 @@ PhysicsBody::PhysicsBody(void *world)
 
 void PhysicsBody::ConstructBase(PhysicsBody *self, void *world)
 {
-    *reinterpret_cast<uint32_t *>(self) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2052F68)); // G4_PTR32
+    *reinterpret_cast<void **>(self) = &off_2052F68;
     self->m_strongHandles = { nullptr, nullptr, nullptr };
     self->m_weakHandles = { nullptr, nullptr, nullptr };
     self->initPhysicsBodyFields(world);
@@ -348,7 +348,7 @@ bool PhysicsCharacterBody::Create(const PhysicsBodyCInfo &info)
 {
     return g4r_68c2c0(
         reinterpret_cast<int32_t *>(this),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(&info))) != 0; // G4_PTR32
+        &info) != 0;
 }
 
 // Binary VA: 0x686b30 [g4r]
@@ -356,7 +356,7 @@ void PhysicsCharacterBody::UpdateMovement(const PhysicsCharacterInput &in, Physi
 {
     g4r_686b30(
         reinterpret_cast<int32_t *>(this),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(&in)), // G4_PTR32
+        &in,
         reinterpret_cast<float *>(out));
 }
 
@@ -390,7 +390,7 @@ bool PhysicsCharacterBody::CheckForCover(const PhysicsCoverInput &in, PhysicsCov
     return g4r_6a8a30(
         reinterpret_cast<int32_t *>(this),
         reinterpret_cast<float *>(const_cast<PhysicsCoverInput *>(&in)),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(&out))) != 0; // G4_PTR32
+        &out) != 0;
 }
 
 // Binary VA: 0x6aa830 [g4r]
@@ -398,8 +398,7 @@ bool PhysicsCharacterBody::CheckForClimb(const PhysicsClimbInput &in, PhysicsCli
 {
     return g4r_6aa830(
         reinterpret_cast<int32_t *>(this),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(&in)), // G4_PTR32
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(&out)), // G4_PTR32
+        &in, &out,
         flag ? 1 : 0) != 0;
 }
 
@@ -408,7 +407,7 @@ bool PhysicsCharacterBody::CheckForJump(const PhysicsClimbInput &in, PhysicsJump
 {
     return g4r_6a76c0(
         reinterpret_cast<int32_t *>(this),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(&in)), // G4_PTR32
+        &in,
         reinterpret_cast<float *>(&out)) != nullptr;
 }
 
@@ -417,7 +416,7 @@ bool PhysicsCharacterBody::CheckForGrab(const PhysicsClimbInput &in, PhysicsClim
 {
     return g4r_6a21e0(
         reinterpret_cast<int32_t *>(this),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(&in)), // G4_PTR32
+        &in,
         reinterpret_cast<uint32_t *>(&out)) != nullptr;
 }
 
@@ -567,7 +566,7 @@ void PhysicsHavokRigidBody::applyAngularImpulse(const G4Vec3f &imp)
 // Binary VA: 0x6847f0 [g4r]
 bool PhysicsHavokRigidBody::isActive() const
 {
-    return g4r_6847f0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))) != 0; // G4_PTR32
+    return g4r_6847f0(this) != 0;
 }
 
 // Binary VA: 0x684e50
@@ -625,7 +624,7 @@ void PhysicsHavokRigidBody::setMaxLinearVelocity(const float &maxVel)
 // Binary VA: 0x684710 [g4r] (softfp double)
 double PhysicsHavokRigidBody::getMaxLinearVelocity() const
 {
-    return g4r_684710(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return g4r_684710(this);
 }
 
 // Binary VA: 0x6845c0
@@ -637,7 +636,7 @@ void PhysicsHavokRigidBody::setMaxAngularVelocity(const float &maxVel)
 // Binary VA: 0x684790 [g4r] (softfp double)
 double PhysicsHavokRigidBody::getMaxAngularVelocity() const
 {
-    return g4r_684790(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return g4r_684790(this);
 }
 
 // Binary VA: 0x68c8f0 (sret)
@@ -684,7 +683,7 @@ G4AABBox3Df PhysicsHavokRigidBody::getAabb(bool flag) const
     G4AABBox3Df out{};
     g4r_68af20(
         reinterpret_cast<float *>(&out),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         flag ? 1 : 0);
     return out;
 }
@@ -695,7 +694,7 @@ G4Mat4f PhysicsHavokRigidBody::getTransform() const
     G4Mat4f out{};
     g4r_68ba50(
         reinterpret_cast<float *>(&out),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+        this);
     return out;
 }
 
@@ -804,7 +803,7 @@ bool PhysicsHavokRigidBody::CreateWaterEnvironment(const PhysicsWaterCInfo &info
 G4Vec3f PhysicsHavokRigidBody::getPositionApprox() const
 {
     G4Vec3f out{};
-    g4r_687120(&out.x, static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_687120(&out.x, this);
     return out;
 }
 
@@ -813,8 +812,7 @@ G4Quatf PhysicsHavokRigidBody::getRotationApprox() const
 {
     G4Quatf out{};
     g4r_6861a0(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(&out)), // G4_PTR32
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+        &out, this);
     return out;
 }
 
@@ -824,7 +822,7 @@ G4Mat4f PhysicsHavokRigidBody::getTransformApprox() const
     G4Mat4f out{};
     g4r_68bfd0(
         reinterpret_cast<uint8_t *>(&out),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+        this);
     return out;
 }
 

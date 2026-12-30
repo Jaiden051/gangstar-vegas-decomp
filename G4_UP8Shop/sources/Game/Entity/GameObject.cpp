@@ -6,7 +6,7 @@
 #include <cstring>
 
 extern "C" {
-uint32_t *g4r_8ffeb0(int32_t g4p_a1);
+uint32_t *g4r_8ffeb0(void *g4p_a1);
 void      g4r_8e3f30(uint32_t *g4p_a1);
 }
 
@@ -152,7 +152,7 @@ void GameObject::Update(int32_t dt)
 // [16] Binary VA: 0x8ffeb0 (g4r-backed)
 void GameObject::init()
 {
-    g4r_8ffeb0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_8ffeb0(this);
 }
 
 // [17] Binary VA: 0x90f010 (kept intact in TU16)

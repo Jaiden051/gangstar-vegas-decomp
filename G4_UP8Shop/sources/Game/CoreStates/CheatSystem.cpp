@@ -6,18 +6,14 @@
 #include <cstdint>
 #include <new>
 
-extern "C" char *g4r_ba0c90(int32_t);
+extern "C" char *g4r_ba0c90(void *);
 extern "C" int32_t g4r_bc10a0(uint32_t *, int32_t);
-extern "C" int32_t g4r_bc0fc0(int32_t);
+extern "C" int32_t g4r_bc0fc0(void *);
 
 namespace {
 
 static inline int g4_ptr32(const void *p) {
     return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
-
-static inline int32_t g4_ptr32_i32(const void *p) {
-    return static_cast<int32_t>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
 }
 
 static inline void destroyCheatVector(G4VectorRaw &vec) {
@@ -182,7 +178,7 @@ void CheatGrapher::OnItemSelected(int32_t idx) {
 }
 
 void CheatGrapher::DoLoadItemsName() {
-    g4r_ba0c90(g4_ptr32_i32(this));
+    g4r_ba0c90(this);
 }
 
 void CheatGrapher::VerifyLayout() {
@@ -206,7 +202,7 @@ void CheatScript::OnItemSelected(int32_t idx) {
 }
 
 void CheatScript::DoLoadItemsName() {
-    g4r_bc0fc0(g4_ptr32_i32(this));
+    g4r_bc0fc0(this);
 }
 
 void CheatScript::VerifyLayout() {

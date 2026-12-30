@@ -6,9 +6,9 @@
 #include <cstdint>
 #include <cstring>
 
-extern "C" uint8_t g4r_5e6550(int32_t g4p_a1);
-extern "C" void g4r_6586b0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
-extern "C" int32_t g4r_672250(uint32_t *g4p_a1, int32_t g4p_a2);
+extern "C" uint8_t g4r_5e6550(const void *g4p_a1);
+extern "C" void g4r_6586b0(const void *g4p_a1, const void *g4p_a2, void *g4p_a3);
+extern "C" int32_t g4r_672250(uint32_t *g4p_a1, void *g4p_a2);
 extern "C" void g4r_68a550(int32_t g4p_a1);
 extern "C" int32_t g4r_68b640(int32_t g4p_a1, int32_t g4p_a2);
 extern "C" int32_t g4r_6aa960(uint32_t **g4p_a1);
@@ -87,7 +87,7 @@ PhysicsBox::~PhysicsBox()
 // Binary VA: 0x5e6550 [g4r]
 bool PhysicsBox::IsDestructible() const
 {
-    return g4r_5e6550(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))) != 0; // G4_PTR32
+    return g4r_5e6550(this) != 0;
 }
 
 void PhysicsBodyCInfo::VerifyLayout()
@@ -575,9 +575,7 @@ PhysicsWaterEnvironment::~PhysicsWaterEnvironment()
 void PhysicsWaterEnvironment::getWaterPlaneInWorldSpace(const G4Vec3f &pos, G4Plane3Df &outPlane) const
 {
     g4r_6586b0(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(&pos)), // G4_PTR32
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(&outPlane))); // G4_PTR32
+        this, &pos, &outPlane);
 }
 
 void PhysicsStreamer::VerifyLayout()
@@ -815,7 +813,7 @@ PhysicsRagdoll::PhysicsRagdoll(void *world)
     uint32_t *const words = reinterpret_cast<uint32_t *>(this);
     const uint32_t savedVptr = words[0];
 
-    g4r_672250(words, static_cast<int32_t>(reinterpret_cast<uintptr_t>(world))); // G4_PTR32
+    g4r_672250(words, world);
 
     words[0] = savedVptr;
 }

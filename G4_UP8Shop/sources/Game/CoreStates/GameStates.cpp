@@ -7,16 +7,16 @@ extern "C" {
 int32_t g4r_63a530(void);
 int32_t g4r_63e8a0(void);
 int32_t g4r_63e700(void);
-int32_t g4r_652650(int32_t);
-void g4r_6383b0(int32_t, int32_t);
+int32_t g4r_652650(void *);
+void g4r_6383b0(void *, const void *);
 int32_t g4r_63be40(void);
 int32_t g4r_64c7e0(void);
-void g4r_650260(int32_t);
-int32_t g4r_64c890(int32_t);
-int32_t g4r_621a80(int32_t);
+void g4r_650260(void *);
+int32_t g4r_64c890(void *);
+int32_t g4r_621a80(void *);
 void g4r_64fd00(int32_t, int32_t, int32_t);
-int32_t g4r_63bd40(int32_t);
-void *g4r_6385b0(int32_t);
+int32_t g4r_63bd40(void *);
+void *g4r_6385b0(void *);
 }
 
 namespace {
@@ -133,7 +133,7 @@ void GS3DStuff::resume(const StateMachine *)
 // Binary VA: 0x652650
 void GS3DStuff::update(StateMachine *)
 {
-    g4r_652650(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_652650(this);
 }
 
 // Binary VA: 0x61eba0
@@ -145,8 +145,7 @@ void GS3DStuff::draw(const StateMachine *)
 void GS3DStuff::draw2d(const StateMachine *sm)
 {
     g4r_6383b0(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(sm)));  // G4_PTR32
+        this, sm);
 }
 
 // Binary VA: 0x61f990
@@ -413,19 +412,19 @@ const void *GSFailure::GetRttiStatic()
 // Binary VA: 0x650260
 void GSFailure::ctor(const StateMachine *)
 {
-    g4r_650260(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_650260(this);
 }
 
 // Binary VA: 0x64c890
 void GSFailure::dtor(const StateMachine *)
 {
-    g4r_64c890(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_64c890(this);
 }
 
 // Binary VA: 0x621a80
 void GSFailure::update(StateMachine *)
 {
-    g4r_621a80(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_621a80(this);
 }
 
 // Binary VA: 0x61ec10
@@ -581,7 +580,7 @@ const void *GSSideMissionMenu::GetRttiStatic()
 // Binary VA: 0x63bd40
 void GSSideMissionMenu::ctor(const StateMachine *)
 {
-    g4r_63bd40(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_63bd40(this);
 }
 
 // Binary VA: 0x63bcf0
@@ -670,7 +669,7 @@ void GSSpaceCheckAtStartup::draw2d(const StateMachine *)
 // Binary VA: 0x6385b0
 void GSSpaceCheckAtStartup::doStartupCheck()
 {
-    g4r_6385b0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_6385b0(this);
 }
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===

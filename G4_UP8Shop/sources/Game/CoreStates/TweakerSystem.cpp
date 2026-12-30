@@ -9,11 +9,11 @@
 #include <cstring>
 
 extern "C" {
-int32_t  g4r_893950(int32_t g4p_a1);
+int32_t  g4r_893950(void *g4p_a1);
 uint32_t g4r_ad05f0(int32_t *g4p_a1);
 int32_t  g4r_aff5f0(uint32_t *g4p_arg0);
 int32_t  g4r_bb6660(char *g4p_a1);
-void     g4r_bb6b40(int32_t g4p_a1);
+void     g4r_bb6b40(void *g4p_a1);
 int32_t *g4r_bbe8c0(uint32_t *g4p_a1);
 }
 
@@ -21,10 +21,6 @@ namespace {
 
 static inline int g4_ptr32(const void *p) {
     return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
-
-static inline int32_t g4_ptr32_i32(const void *p) {
-    return static_cast<int32_t>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
 }
 
 static inline char *g4_empty_cow_str() {
@@ -461,7 +457,7 @@ void TweakerFilteredRange::Refresh() {
             m_callback->GetRange(&m_vec3C);
         }
     }
-    g4r_893950(g4_ptr32_i32(this));
+    g4r_893950(this);
 }
 
 bool TweakerFilteredRange::IsMe(const void *nameStr) {
@@ -493,7 +489,7 @@ void TweakerFilteredRange::OnSetValue(const void *nameStr) {
         m_container.Refresh();
         glf::debugger::Tweakable::SendValues(reinterpret_cast<glf::debugger::Tweakable::Self *>(m_owner));
     } else if (std::strcmp(m_filterName.data, s2) == 0) {
-        g4r_893950(g4_ptr32_i32(this));
+        g4r_893950(this);
     }
 }
 
@@ -709,7 +705,7 @@ DebugSwitchesTweakers::~DebugSwitchesTweakers() {
 }
 
 void DebugSwitchesTweakers::Refresh() {
-    g4r_bb6b40(g4_ptr32_i32(this));
+    g4r_bb6b40(this);
 }
 
 void DebugSwitchesTweakers::VerifyLayout() {

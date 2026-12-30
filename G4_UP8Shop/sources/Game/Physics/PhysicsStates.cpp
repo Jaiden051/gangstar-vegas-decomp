@@ -5,16 +5,12 @@
 #include <cstdint>
 #include <type_traits>
 
-extern "C" int32_t *g4r_6cfea0(int32_t, int32_t, int32_t, float *);
+extern "C" int32_t *g4r_6cfea0(void *, void *, const void *, float *);
 
 namespace {
 
 static inline int g4_ptr32(const void *p) {
     return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
-
-static inline int32_t g4_ptr32_i32(const void *p) {
-    return static_cast<int32_t>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
 }
 
 } // namespace
@@ -400,7 +396,7 @@ PhysicsStateType PhysicsHelicopterStateFlying::getType() const { return kPhysics
 void PhysicsHelicopterStateFlying::enterState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsHelicopterStateFlying::leaveState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsHelicopterStateFlying::update(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    g4r_6cfea0(g4_ptr32_i32(this), g4_ptr32_i32(&ctx), g4_ptr32_i32(&in), reinterpret_cast<float *>(&out));
+    g4r_6cfea0(this, &ctx, &in, reinterpret_cast<float *>(&out));
 }
 void PhysicsHelicopterStateFlying::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
     sub_6BB000(g4_ptr32(this), g4_ptr32(&ctx), g4_ptr32(&in), g4_ptr32(&out));

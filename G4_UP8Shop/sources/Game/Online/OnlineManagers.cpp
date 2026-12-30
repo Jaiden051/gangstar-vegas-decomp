@@ -5,7 +5,7 @@
 
 #include <new>
 
-extern "C" void *g4r_529ee0(int32_t g4p_a1);
+extern "C" void *g4r_529ee0(void *g4p_a1);
 
 namespace {
 
@@ -239,7 +239,7 @@ SocialNetworkManager::SocialNetworkManager()
 // Binary VA: 0x529ee0 -> g4r_529ee0 (recovered_havok.c; zero recursion)
 SocialNetworkManager::~SocialNetworkManager()
 {
-    g4r_529ee0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_529ee0(this);
 }
 
 } // namespace socialNetwork

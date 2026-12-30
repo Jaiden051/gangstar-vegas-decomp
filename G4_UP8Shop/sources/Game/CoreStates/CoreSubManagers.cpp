@@ -4,7 +4,7 @@
 
 #include <cstring>
 
-extern "C" int32_t g4r_732e40(int32_t g4p_a1);
+extern "C" int32_t g4r_732e40(void *g4p_a1);
 
 namespace {
 
@@ -51,7 +51,7 @@ SwfManager::SwfManager()
 // Binary VA: 0x732e40 -> g4r_732e40 (non-virtual, zero vptr clash)
 SwfManager::~SwfManager()
 {
-    g4r_732e40(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_732e40(this);
 }
 
 // ============================================================================

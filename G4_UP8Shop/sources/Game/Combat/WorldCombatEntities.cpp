@@ -8,7 +8,7 @@
 extern "C" {
 void g4r_8e48e0(void);
 void g4r_8e47e0(void);
-int32_t g4r_643bb0(int32_t g4p_g4x0, int32_t g4p_a2);
+int32_t g4r_643bb0(void *g4p_g4x0, int32_t g4p_a2);
 }
 
 namespace {
@@ -561,7 +561,7 @@ const void *Cannonball::GetRttiStatic()
 // Binary VA: 0x643bb0 (g4r in recovered_vslots.c)
 void Cannonball::Update(int32_t dt)
 {
-    g4r_643bb0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), dt); // G4_PTR32
+    g4r_643bb0(this, dt);
 }
 
 // Binary VA: 0x64bf30

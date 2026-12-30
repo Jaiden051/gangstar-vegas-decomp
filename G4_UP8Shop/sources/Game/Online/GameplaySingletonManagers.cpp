@@ -8,8 +8,8 @@
 
 extern "C" int32_t g4r_7f44c0(uint32_t *g4p_a1);
 extern "C" int32_t g4r_7f4440(uint32_t *g4p_a1);
-extern "C" int32_t g4r_7f4390(int32_t g4p_a1);
-extern "C" int32_t g4r_7f42d0(int32_t g4p_arg0);
+extern "C" int32_t g4r_7f4390(void *g4p_a1);
+extern "C" int32_t g4r_7f42d0(void *g4p_arg0);
 
 namespace {
 
@@ -258,13 +258,13 @@ int AchievementManager::Tattoos::GetTotalUnlocked()
 // Binary VA: 0x7f4390 -> g4r_7f4390
 void AchievementManager::Tattoos::Load()
 {
-    g4r_7f4390(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_7f4390(this);
 }
 
 // Binary VA: 0x7f42d0 -> g4r_7f42d0
 void AchievementManager::Tattoos::Reset()
 {
-    g4r_7f42d0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_7f42d0(this);
 }
 
 // Binary VA: 0x7f5950

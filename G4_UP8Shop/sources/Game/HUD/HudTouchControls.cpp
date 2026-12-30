@@ -6,10 +6,10 @@
 
 extern "C" {
 char g4r_80c490(int32_t g4p_a1);
-uint32_t *g4r_8003f0(uint8_t *g4p_a1, int32_t g4p_a2);
+uint32_t *g4r_8003f0(uint8_t *g4p_a1, const void *g4p_a2);
 int32_t g4r_808f10(void);
-int16_t *g4r_7f3d70(int32_t g4p_a1, int32_t g4p_a2);
-int32_t g4r_7f4c00(int32_t g4p_a1);
+int16_t *g4r_7f3d70(void *g4p_a1, int32_t g4p_a2);
+int32_t g4r_7f4c00(void *g4p_a1);
 }
 
 namespace {
@@ -271,7 +271,7 @@ void HudScreen::draggingCamera(const ControllerIDInfo &info)
 {
     g4r_8003f0(
         reinterpret_cast<uint8_t *>(this),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(&info))); // G4_PTR32
+        &info);
 }
 
 // Binary VA: 0x808f10 (g4r_808f10)
@@ -378,7 +378,7 @@ void SlideControl::ResetPosition()
 // Binary VA: 0x7f3d70 (g4r_7f3d70)
 void SlideControl::OnProcessTouch(int touchId)
 {
-    g4r_7f3d70(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), touchId); // G4_PTR32
+    g4r_7f3d70(this, touchId);
 }
 
 // Binary VA: 0x7f8030
@@ -414,7 +414,7 @@ void SlideControl::OnProcessTouchRelease(int touchId)
 // Binary VA: 0x7f4c00 (g4r_7f4c00)
 void SlideControl::OnShow()
 {
-    g4r_7f4c00(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_7f4c00(this);
 }
 
 // Binary VA: 0x800840 (kept in TU11)

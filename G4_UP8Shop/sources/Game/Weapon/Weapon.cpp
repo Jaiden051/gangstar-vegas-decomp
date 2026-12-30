@@ -5,7 +5,7 @@
 
 extern "C" {
 int32_t g4r_5ac530(int64_t g4p_a1);
-int32_t g4r_5be440(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
+int32_t g4r_5be440(void *g4p_a1, void *g4p_a2, int32_t g4p_a3);
 }
 
 namespace {
@@ -285,9 +285,9 @@ void Weapon::release()
 // [95] Binary VA: 0x5be440 (g4r-backed)
 bool Weapon::shoot(Character *shooter, bool flag)
 {
-    return g4r_5be440(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)),
-                      static_cast<int32_t>(reinterpret_cast<uintptr_t>(shooter)),
-                      flag ? 1 : 0) != 0; // G4_PTR32
+    return g4r_5be440(this,
+                      shooter,
+                      flag ? 1 : 0) != 0;
 }
 
 // [96] Binary VA: 0x5a7c30 (sret)

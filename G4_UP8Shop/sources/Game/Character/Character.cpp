@@ -8,28 +8,28 @@ extern "C" {
 uint32_t *g4r_9fc930(uint32_t *g4p_var8, int32_t g4p_var174_1);
 uint16_t *g4r_98d1d0(float *g4p_a1);
 uint32_t *g4r_a02540(uint32_t *g4p_a1);
-uint32_t *g4r_9e54b0(int32_t g4p_a1);
+uint32_t *g4r_9e54b0(void *g4p_a1);
 int32_t   g4r_99e870(int32_t g4p_a1, int32_t g4p_a2);
-void      g4r_9b7d50(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
+void      g4r_9b7d50(void *g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
 int32_t   g4r_9e28d0(int32_t *g4p_a1, int32_t g4p_a2, int32_t g4p_arg8, int32_t g4p_a4, int32_t *g4p_a5);
 void      g4r_9652b0(uint32_t *g4p_a1);
-double    g4r_96d740(int32_t g4p_a1);
+double    g4r_96d740(const void *g4p_a1);
 void      g4r_9affd0(uint32_t *g4p_a5, int32_t g4p_a2, int32_t g4p_a3, uint32_t *g4p_argC);
 int32_t   g4r_998030(char *g4p_a1, char *g4p_a2, char *g4p_a3);
-int32_t   g4r_997f30(int32_t g4p_a1, char *g4p_a2);
+int32_t   g4r_997f30(void *g4p_a1, char *g4p_a2);
 int32_t   g4r_9e7c40(int32_t *g4p_a1, int32_t g4p_a2);
-int32_t   g4r_997260(int32_t g4p_a1, int32_t g4p_a2, float *g4p_a3, int32_t g4p_a4, float g4p_a5);
-double    g4r_9659f0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, float g4p_a4);
+int32_t   g4r_997260(const void *g4p_a1, const void *g4p_a2, float *g4p_a3, const void *g4p_a4, float g4p_a5);
+double    g4r_9659f0(void *g4p_a1, void *g4p_a2, int32_t g4p_a3, float g4p_a4);
 void      g4r_9b1bb0(void **g4p_a1);
-void      g4r_9a8b80(int32_t g4p_a1, int32_t g4p_a2);
-void      g4r_9dcd00(int32_t g4p_a1, int32_t g4p_a2_lo, uint32_t g4p_a2_hi);
-void      g4r_9e99d0(int32_t g4p_a1);
-int32_t   g4r_9ea830(int32_t g4p_a1);
+void      g4r_9a8b80(void *g4p_a1, void *g4p_a2);
+void      g4r_9dcd00(void *g4p_a1, int32_t g4p_a2_lo, uint32_t g4p_a2_hi);
+void      g4r_9e99d0(void *g4p_a1);
+int32_t   g4r_9ea830(void *g4p_a1);
 void      g4r_9d5700(uint8_t *g4p_a1, uint32_t *g4p_a2, int32_t g4p_a3);
-int32_t   g4r_9ace60(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
+int32_t   g4r_9ace60(void *g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
 int32_t   g4r_a01190(int32_t *g4p_a1);
 int32_t   g4r_997090(uint32_t *g4p_a1, uint32_t *g4p_a2);
-void      g4r_95a810(int32_t g4p_a1);
+void      g4r_95a810(void *g4p_a1);
 int32_t   g4r_959350(int32_t g4p_a1, int32_t g4p_a2);
 }
 
@@ -208,7 +208,7 @@ void Character::init()
 // [17] Binary VA: 0x9e54b0 (g4r_9e54b0)
 void Character::clean()
 {
-    g4r_9e54b0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_9e54b0(this);
 }
 
 // [19] Binary VA: 0x96d860
@@ -274,7 +274,7 @@ int32_t Character::getProperty(int32_t propId) const
 // [30] Binary VA: 0x9b7d50 (g4r_9b7d50)
 void Character::setProperty(int32_t propId, int32_t value)
 {
-    g4r_9b7d50(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), propId, value); // G4_PTR32
+    g4r_9b7d50(this, propId, value);
 }
 
 // [33] Binary VA: 0x9656a0
@@ -357,7 +357,7 @@ bool Character::isAlive() const
 // [54] Binary VA: 0x96d740 (softfp double, g4r_96d740)
 double Character::getSpeed() const
 {
-    return g4r_96d740(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return g4r_96d740(this);
 }
 
 // [55] Binary VA: 0x96d6d0 (sret)
@@ -517,7 +517,7 @@ void Character::vslot97_v182_attachModularMesh(const char *a, const char *b)
 // [98] Binary VA: 0x997f30 (g4r_997f30)
 void Character::vslot98_v182_detachModularMesh(const char *a)
 {
-    g4r_997f30(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), const_cast<char *>(a)); // G4_PTR32
+    g4r_997f30(this, const_cast<char *>(a));
 }
 
 // [99] Binary VA: 0x965130
@@ -624,10 +624,9 @@ bool Character::PhysicsExplosionCallback(
     float factor)
 {
     return g4r_997260(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(&info)), // G4_PTR32
+        this, &info,
         const_cast<float *>(&impulse.x),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(&pos)),  // G4_PTR32
+        &pos,
         factor) != 0;
 }
 
@@ -695,8 +694,7 @@ double Character::GetWaypointCostToNeighbor(WaypointPathFindingEdge *edge, int32
 {
     (void)b;
     return g4r_9659f0(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(edge)), // G4_PTR32
+        this, edge,
         a,
         cost);
 }
@@ -736,8 +734,7 @@ void Character::onCombat()
 void Character::notifyAttacked(LevelObject *attacker)
 {
     g4r_9a8b80(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)),      // G4_PTR32
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(attacker))); // G4_PTR32
+        this,      attacker);
 }
 
 // [132] Binary VA: 0x9d4f00
@@ -811,7 +808,7 @@ bool Character::isInSnipingHUD() const
 void Character::move(float speed, float angle)
 {
     g4r_9dcd00(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         FloatBits(speed),
         static_cast<uint32_t>(FloatBits(angle)));
 }
@@ -918,7 +915,7 @@ void Character::pickUpVehicle(bool flag)
 // [158] Binary VA: 0x9e99d0 (g4r_9e99d0)
 void Character::startThrowOutOfVehicle()
 {
-    g4r_9e99d0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_9e99d0(this);
 }
 
 // [159] Binary VA: 0x9662f0
@@ -949,7 +946,7 @@ void Character::endEnterVehicle()
 // [163] Binary VA: 0x9ea830 (g4r_9ea830)
 void Character::startPushOutOfVehicle()
 {
-    g4r_9ea830(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_9ea830(this);
 }
 
 // [164] Binary VA: 0x9d5520
@@ -976,7 +973,7 @@ void Character::moveToVehicle(Vehicle *v, bool flag)
 bool Character::triggerExitVehicle(bool a, bool b)
 {
     return g4r_9ace60(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         a ? 1 : 0,
         b ? 1 : 0) != 0;
 }
@@ -1048,7 +1045,7 @@ void Character::moveOutOfVehicle()
 // [178] Binary VA: 0x95a810 (g4r_95a810)
 void Character::pollForCover()
 {
-    g4r_95a810(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_95a810(this);
 }
 
 // [179] Binary VA: 0x959350 (g4r_959350)

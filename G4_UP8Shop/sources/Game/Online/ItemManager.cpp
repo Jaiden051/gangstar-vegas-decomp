@@ -3,7 +3,7 @@
 
 #include <new>
 
-extern "C" void g4r_7ceff0(int32_t g4p_a1, uint32_t *g4p_a2);
+extern "C" void g4r_7ceff0(void *g4p_a1, uint32_t *g4p_a2);
 
 namespace {
 
@@ -32,7 +32,7 @@ ItemManager::ItemManager()
     , m_flag15(false)
 {
     g4r_7ceff0(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(&off_205A240)), // G4_PTR32
+        &off_205A240,
         reinterpret_cast<uint32_t *>(this));
 }
 

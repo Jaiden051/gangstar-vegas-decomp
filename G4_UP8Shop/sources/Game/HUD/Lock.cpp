@@ -4,13 +4,13 @@
 #include <cstring>
 
 extern "C" {
-void g4r_80d210(int32_t g4p_a1);
-int16_t g4r_7f4240(int32_t g4p_a1, int32_t g4p_a2);
-int32_t g4r_7fe690(int32_t g4p_a1);
-void g4r_7fdad0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
+void g4r_80d210(void *g4p_a1);
+int16_t g4r_7f4240(void *g4p_a1, int32_t g4p_a2);
+int32_t g4r_7fe690(void *g4p_a1);
+void g4r_7fdad0(void *g4p_a1, void *g4p_a2, int32_t g4p_a3);
 uint8_t *g4r_7fdd30(uint32_t *g4p_a1);
-int32_t g4r_7fe1b0(int32_t g4p_a1, int16_t *g4p_a2);
-int32_t g4r_7fe750(int32_t g4p_a1, uint8_t *g4p_a2);
+int32_t g4r_7fe1b0(const void *g4p_a1, int16_t *g4p_a2);
+int32_t g4r_7fe750(const void *g4p_a1, uint8_t *g4p_a2);
 }
 
 namespace {
@@ -86,7 +86,7 @@ Lock::~Lock()
 void Lock::update(int dt)
 {
     (void)dt;
-    g4r_80d210(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_80d210(this);
 }
 
 // Binary VA: 0x7f3bf0
@@ -100,23 +100,23 @@ void Lock::Poke()
 // Binary VA: 0x7f4240 (g4r_7f4240)
 void Lock::OnProcessTouch(int touchId)
 {
-    g4r_7f4240(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), touchId); // G4_PTR32
+    g4r_7f4240(this, touchId);
 }
 
 // Binary VA: 0x7fe690 (g4r_7fe690)
 void Lock::OnProcessTouchRelease(int touchId)
 {
     (void)touchId;
-    g4r_7fe690(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_7fe690(this);
 }
 
 // Binary VA: 0x7fdad0 (g4r_7fdad0)
 void Lock::setTarget(LevelObject *target, int mode)
 {
     g4r_7fdad0(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(target)),
-        mode); // G4_PTR32
+        this,
+        target,
+        mode);
 }
 
 // Binary VA: 0x7fdd30 (g4r_7fdd30)
@@ -189,16 +189,16 @@ LevelObject *Lock::GetSwipedTarget(const G4Vector2s &delta) const
 {
     return reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(
         g4r_7fe1b0(
-            static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)),
-            const_cast<int16_t *>(&delta.x)))); // G4_PTR32
+            this,
+            const_cast<int16_t *>(&delta.x))));
 }
 
 // Binary VA: 0x7fe750 (g4r_7fe750)
 bool Lock::isLevelObjectSelectable(LevelObject *obj) const
 {
     return g4r_7fe750(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)),
-        reinterpret_cast<uint8_t *>(obj)) != 0; // G4_PTR32
+        this,
+        reinterpret_cast<uint8_t *>(obj)) != 0;
 }
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===

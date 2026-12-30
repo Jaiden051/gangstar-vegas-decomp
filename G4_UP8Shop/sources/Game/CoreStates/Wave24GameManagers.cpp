@@ -4,9 +4,9 @@
 #include <new>
 
 extern "C" {
-void g4r_7bd090(int32_t g4p_a1);
+void g4r_7bd090(void *g4p_a1);
 void g4r_65b680(void *g4p_a1, char *g4p_s, int32_t g4p_a3);
-int32_t g4r_6752c0(int32_t g4p_a1);
+int32_t g4r_6752c0(void *g4p_a1);
 }
 
 namespace {
@@ -474,7 +474,7 @@ MenuModelHandler::MenuModelHandler()
 // Binary VA: 0x7bd090 (non-circular delegation to g4r_7bd090) / 0x7bd340 (D0)
 MenuModelHandler::~MenuModelHandler()
 {
-    g4r_7bd090(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_7bd090(this);
 }
 
 // ============================================================================
@@ -782,7 +782,7 @@ void PhysicsWorld::AddStateManager(const char *name, PhysicsStateManager *mgr)
 // Binary VA: 0x6752c0 (non-circular delegation to g4r_6752c0)
 void PhysicsWorld::FlushStateManager()
 {
-    g4r_6752c0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_6752c0(this);
 }
 
 // Binary VA: 0x674800 (one-way delegation to TU05)

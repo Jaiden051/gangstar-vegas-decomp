@@ -7,7 +7,7 @@
 #include <cstring>
 
 extern "C" uint32_t g4r_7b3590(uint32_t g4p_a1);
-extern "C" uint32_t g4r_79c1b0(uint32_t g4p_a1, uint32_t g4p_a2);
+extern "C" uint32_t g4r_79c1b0(void *g4p_a1, uint32_t g4p_a2);
 
 namespace {
 
@@ -259,7 +259,7 @@ MapTileTextureLoader::MapTileTextureLoader(int32_t tileIndex)
     uint32_t *words = reinterpret_cast<uint32_t *>(this);
     uint32_t savedVptr = words[0];
     g4r_79c1b0(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         static_cast<uint32_t>(tileIndex));
     words[0] = savedVptr;
 }

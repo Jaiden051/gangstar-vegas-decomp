@@ -21,8 +21,8 @@ extern uint32_t dword_20D6ED0;
 extern uint32_t dword_20D6F00;
 
 // Shared lazy water-material init helpers (Recovered/*.c)
-int32_t  g4r_da9bd0(int32_t g4p_a1, uint32_t *g4p_a2, int32_t g4p_a3, char *g4p_a4, int32_t g4p_g4x0);
-uint32_t g4r_e4c670(uint32_t *g4p_a1, int32_t g4p_g4x0, int32_t g4p_g4x1, int32_t g4p_g4x2);
+int32_t  g4r_da9bd0(void *g4p_a1, uint32_t *g4p_a2, int32_t g4p_a3, char *g4p_a4, void *g4p_g4x0);
+uint32_t g4r_e4c670(uint32_t *g4p_a1, void *g4p_g4x0, void *g4p_g4x1, int32_t g4p_g4x2);
 void     g4r_e4c230(uint32_t *g4p_this);
 int32_t *g4r_f32860(uint32_t *g4p_this, char *g4p_a3);
 void     g4r_e4b900(char ****g4p_this);
@@ -33,14 +33,14 @@ char    *g4r_900040(uint32_t **g4p_a1, int32_t g4p_a2);
 int32_t  g4r_93b1f0(void **g4p_a1);
 
 // Hovercraft g4r_* virtual slot callees
-uint8_t  g4r_8e2d20(int32_t g4p_a1);
+uint8_t  g4r_8e2d20(void *g4p_a1);
 char    *g4r_9020a0(uint32_t *g4p_arg0, int32_t g4p_arg4);
 
 // Boat g4r_* virtual slot callees
 char    *g4r_901500(uint32_t **g4p_a1, int32_t g4p_a2);
 int32_t  g4r_93c8f0(int32_t *g4p_a1);
 void     g4r_8ddab0(uint8_t *g4p_a1, int32_t g4p_a2);
-void     g4r_935a20(int32_t g4p_a1, int32_t g4p_a2);
+void     g4r_935a20(void *g4p_a1, int32_t g4p_a2);
 }
 
 namespace {
@@ -61,11 +61,11 @@ static void InitCustomNonTexturedMaterial(uint32_t &matSlot)
     uint32_t *v34 = nullptr;
     int32_t v18 = sub_B97E20();
     g4r_da9bd0(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(&v34)), // G4_PTR32
+        &v34,
         dbBuf,
         v18,
         const_cast<char *>("Custom Non Textured No Color Mask"),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(&v35))); // G4_PTR32
+        &v35);
 
     if (v35 != nullptr)
     {
@@ -76,8 +76,7 @@ static void InitCustomNonTexturedMaterial(uint32_t &matSlot)
     uint32_t *v33 = nullptr;
     g4r_e4c670(
         reinterpret_cast<uint32_t *>(&v33),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(&v34)), // G4_PTR32
-        0,
+        &v34, nullptr,
         0);
 
     if (v33 != nullptr)
@@ -145,7 +144,7 @@ static void InitHovercraftOwnFields(Hovercraft *self)
     *reinterpret_cast<uint32_t *>(base + 6824) = 0;
     *reinterpret_cast<uint32_t *>(base + 6828) = 0;
     *reinterpret_cast<uint32_t *>(base + 6832) = 0;
-    *reinterpret_cast<uint32_t *>(base + 6804) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208D8A8)); // G4_PTR32
+    *reinterpret_cast<void **>(base + 6804) = &off_208D8A8;
     sub_86AA60(
         static_cast<int>(reinterpret_cast<uintptr_t>(base + 6836)), // G4_PTR32
         static_cast<int>(reinterpret_cast<uintptr_t>(base)));       // G4_PTR32
@@ -205,7 +204,7 @@ static void InitBoatOwnFields(Boat *self)
     sub_5201C0(v2 + 634);
     v2[638] = static_cast<uint32_t>(-1);
     v2[639] = static_cast<uint32_t>(-1);
-    v2[637] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208D8A8)); // G4_PTR32
+    reinterpret_cast<void **>(v2)[637] = &off_208D8A8;
     v2[640] = 0;
     v2[641] = 0;
     v2[642] = 0;
@@ -220,16 +219,16 @@ static void InitBoatOwnFields(Boat *self)
     v2[677] = 0;
     sub_8B4140(static_cast<int>(reinterpret_cast<uintptr_t>(v2 + 678))); // G4_PTR32
     v2[1215] = 0;
-    v2[678] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20668F8)); // G4_PTR32
+    reinterpret_cast<void **>(v2)[678] = &off_20668F8;
     v2[1216] = 0;
     v2[1217] = 0;
-    v2[1174] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2058ED0)); // G4_PTR32
+    reinterpret_cast<void **>(v2)[1174] = &off_2058ED0;
     v2[1218] = 0;
     v2[1219] = 0;
-    v2[1191] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2058E30)); // G4_PTR32
+    reinterpret_cast<void **>(v2)[1191] = &off_2058E30;
     v2[1200] = 0;
     v2[1201] = 2139095039u;
-    v2[1199] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A200)); // G4_PTR32
+    reinterpret_cast<void **>(v2)[1199] = &off_204A200;
     v2[1202] = 2139095039u;
     v2[1203] = 2139095039u;
     v2[1204] = static_cast<uint32_t>(-8388609);
@@ -250,7 +249,7 @@ static void InitBoatOwnFields(Boat *self)
     v2[1224] = 0;
     v2[1225] = 0;
     v2[1226] = 0;
-    v2[1228] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&dword_213B814)); // G4_PTR32
+    reinterpret_cast<void **>(v2)[1228] = &dword_213B814;
     v2[1227] = 0;
     v2[1229] = 0;
     v2[1230] = 0;
@@ -467,7 +466,7 @@ void Hovercraft::DeclareProperties()
 
 void Hovercraft::PostLoadProperties()
 {
-    g4r_8e2d20(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_8e2d20(this);
 }
 
 const void *Hovercraft::GetRtti() const
@@ -653,7 +652,7 @@ double Boat::getMaxSpeed() const
 
 void Boat::UpdateVFX(bool flag)
 {
-    g4r_935a20(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), flag ? 1 : 0); // G4_PTR32
+    g4r_935a20(this, flag ? 1 : 0);
 }
 
 void Boat::setMaxSpeed(const float &speed)

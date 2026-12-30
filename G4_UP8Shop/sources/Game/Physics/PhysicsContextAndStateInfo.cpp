@@ -6,18 +6,13 @@
 #include <cstdint>
 #include <cstring>
 
-extern "C" int32_t g4r_6bea80(uint32_t *g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
+extern "C" int32_t g4r_6bea80(uint32_t *g4p_a1, int32_t g4p_a2, const void *g4p_a3, void *g4p_a4);
 
 namespace {
 
 inline int g4_ptr32(const void *p)
 {
     return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
-
-inline int32_t g4_ptr32_i32(const void *p)
-{
-    return static_cast<int32_t>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
 }
 
 inline float floatFromBits(uint32_t bits)
@@ -950,8 +945,8 @@ void PhysicsVTOLContext::setState(PhysicsStateType nextState,
 {
     g4r_6bea80(reinterpret_cast<uint32_t *>(this),
                static_cast<int32_t>(nextState),
-               g4_ptr32_i32(&in),
-               g4_ptr32_i32(&out));
+               &in,
+               &out);
 }
 
 bool PhysicsVTOLContext::update(const PhysicsContextInput &in,

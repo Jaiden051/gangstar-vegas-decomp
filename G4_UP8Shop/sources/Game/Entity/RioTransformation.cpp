@@ -2,7 +2,7 @@
 #include "Game/Entity/RioTransformation.h"
 
 extern "C" {
-uint32_t *g4r_8dd290(int32_t g4p_a1, int32_t g4p_a2);
+uint32_t *g4r_8dd290(void *g4p_a1, int32_t g4p_a2);
 void      g4r_8e34e0(int32_t g4p_a1, float *g4p_a2);
 }
 
@@ -63,7 +63,7 @@ const G4Quatf &RioTransformation::GetRotation() const
 // [20] Binary VA: 0x8dd290 (g4r-backed)
 void RioTransformation::grabSceneNode(bool load)
 {
-    g4r_8dd290(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), load ? 1 : 0); // G4_PTR32
+    g4r_8dd290(this, load ? 1 : 0);
 }
 
 // [21] Binary VA: 0x8dd220

@@ -7,8 +7,8 @@
 #include <cstring>
 
 extern "C" {
-void    g4r_890500(int32_t g4p_a1, int32_t g4p_a2);
-int32_t g4r_9ee8c0(int32_t g4p_arg0, char **g4p_a2);
+void    g4r_890500(void *g4p_a1, const void *g4p_a2);
+int32_t g4r_9ee8c0(void *g4p_arg0, char **g4p_a2);
 void    g4r_a8e8f0(uint32_t *g4p_a1, uint32_t *g4p_a2);
 }
 
@@ -16,10 +16,6 @@ namespace {
 
 static inline int g4_ptr32(const void *p) {
     return static_cast<int>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
-}
-
-static inline int32_t g4_ptr32_i32(const void *p) {
-    return static_cast<int32_t>(reinterpret_cast<uintptr_t>(p)); // G4_PTR32
 }
 
 static inline char *g4_empty_cow_str() {
@@ -124,7 +120,7 @@ VehicleTab::~VehicleTab() {
 }
 
 void VehicleTab::onSetValue(const void *nameStr) {
-    g4r_890500(g4_ptr32_i32(this), g4_ptr32_i32(nameStr));
+    g4r_890500(this, nameStr);
 }
 
 void VehicleTab::VerifyLayout() {
@@ -193,7 +189,7 @@ CharacterTab::~CharacterTab() {
 }
 
 void CharacterTab::onSetValue(const void *nameStr) {
-    g4r_9ee8c0(g4_ptr32_i32(this), reinterpret_cast<char **>(const_cast<void *>(nameStr)));
+    g4r_9ee8c0(this, reinterpret_cast<char **>(const_cast<void *>(nameStr)));
 }
 
 void CharacterTab::VerifyLayout() {

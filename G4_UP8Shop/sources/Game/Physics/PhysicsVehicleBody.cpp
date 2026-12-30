@@ -9,14 +9,14 @@ extern "C" int32_t g4r_657dc0(uint32_t *g4p_a1);
 extern "C" int32_t g4r_68d170(int32_t *g4p_a1, int32_t g4p_a2);
 extern "C" int32_t g4r_65a970(float *g4p_a1, float g4p_a2);
 extern "C" int32_t g4r_65a110(float *g4p_a1, int32_t g4p_a2);
-extern "C" int32_t g4r_6a22c0(uint32_t *g4p_a2, int32_t g4p_arg4);
+extern "C" int32_t g4r_6a22c0(uint32_t *g4p_a2, const void *g4p_arg4);
 extern "C" uint32_t *g4r_6a47a0(float *g4p_a1, float g4p_a2);
-extern "C" void g4r_65fbf0(int32_t g4p_a1, int32_t g4p_a2);
+extern "C" void g4r_65fbf0(void *g4p_a1, int32_t g4p_a2);
 extern "C" int32_t *g4r_673190(int32_t *g4p_a1, float g4p_a2);
 extern "C" int32_t g4r_6bc160(float *g4p_a1, float g4p_a2);
-extern "C" int32_t g4r_6c1100(uint32_t *g4p_a1, int32_t g4p_a2);
-extern "C" int32_t g4r_6b3b30(int32_t g4p_a1, int32_t g4p_arg4, int32_t g4p_a2);
-extern "C" int32_t g4r_6b2dc0(int32_t g4p_a1, int32_t g4p_a2);
+extern "C" int32_t g4r_6c1100(uint32_t *g4p_a1, const void *g4p_a2);
+extern "C" int32_t g4r_6b3b30(void *g4p_a1, int32_t g4p_arg4, const void *g4p_a2);
+extern "C" int32_t g4r_6b2dc0(void *g4p_a1, void *g4p_a2);
 extern "C" int32_t g4r_688c50(int32_t g4p_a1);
 
 // Direct typed declaration resolving to `_Z10sub_6C13B0Pji` in Core/RecoveredDecompFuncs.inl
@@ -362,6 +362,7 @@ void PhysicsHelicopterBody::VerifyLayout()
     static_assert(offsetof(PhysicsHelicopterBody, m_driverInput) == 0x04, "PhysicsHelicopterBody::m_driverInput offset mismatch");
     static_assert(offsetof(PhysicsHelicopterBody, m_context) == 0x38, "PhysicsHelicopterBody::m_context offset mismatch");
     static_assert(offsetof(PhysicsHelicopterBody, m_heliFields3C) == 0x3c, "PhysicsHelicopterBody::m_heliFields3C offset mismatch");
+    static_assert(offsetof(PhysicsHelicopterBody, m_heliPtr44) == 0x44, "PhysicsHelicopterBody::m_heliPtr44 offset mismatch");
     static_assert(offsetof(PhysicsHelicopterBody, m_frontDirection) == 0x48, "PhysicsHelicopterBody::m_frontDirection offset mismatch");
     static_assert(offsetof(PhysicsHelicopterBody, m_heliFields54) == 0x54, "PhysicsHelicopterBody::m_heliFields54 offset mismatch");
 }
@@ -372,8 +373,9 @@ PhysicsHelicopterBody::PhysicsHelicopterBody()
 {
     initDriverInput(m_driverInput);
     m_context = nullptr;
-    for (int i = 0; i < 3; ++i)
+    for (int i = 0; i < 2; ++i)
         m_heliFields3C[i] = 0;
+    m_heliPtr44 = nullptr;
     m_frontDirection = G4Vec3f{ 0.0f, 0.0f, 0.0f };
     for (int i = 0; i < 3; ++i)
         m_heliFields54[i] = 0;
@@ -411,12 +413,11 @@ PhysicsHelicopterBody::~PhysicsHelicopterBody()
         G4_VCALL<void>(m_context, 4);
     }
     m_context = nullptr;
-    void *const p44 = reinterpret_cast<void *>(static_cast<uintptr_t>(m_heliFields3C[2])); // G4_PTR32
-    if (p44 != nullptr)
+    if (m_heliPtr44 != nullptr)
     {
-        opDelete(p44);
+        opDelete(m_heliPtr44);
     }
-    m_heliFields3C[2] = 0;
+    m_heliPtr44 = nullptr;
 }
 
 // Binary VA: 0x67d7a0
@@ -513,6 +514,7 @@ void PhysicsJetpackBody::VerifyLayout()
     static_assert(offsetof(PhysicsJetpackBody, m_driverInput) == 0x04, "PhysicsJetpackBody::m_driverInput offset mismatch");
     static_assert(offsetof(PhysicsJetpackBody, m_context) == 0x38, "PhysicsJetpackBody::m_context offset mismatch");
     static_assert(offsetof(PhysicsJetpackBody, m_jetFields3C) == 0x3c, "PhysicsJetpackBody::m_jetFields3C offset mismatch");
+    static_assert(offsetof(PhysicsJetpackBody, m_jetPtr44) == 0x44, "PhysicsJetpackBody::m_jetPtr44 offset mismatch");
     static_assert(offsetof(PhysicsJetpackBody, m_frontDirection) == 0x48, "PhysicsJetpackBody::m_frontDirection offset mismatch");
     static_assert(offsetof(PhysicsJetpackBody, m_jetFields54) == 0x54, "PhysicsJetpackBody::m_jetFields54 offset mismatch");
     static_assert(offsetof(PhysicsJetpackBody, m_jetParam60) == 0x60, "PhysicsJetpackBody::m_jetParam60 offset mismatch");
@@ -524,8 +526,9 @@ PhysicsJetpackBody::PhysicsJetpackBody()
 {
     initDriverInput(m_driverInput);
     m_context = nullptr;
-    for (int i = 0; i < 3; ++i)
+    for (int i = 0; i < 2; ++i)
         m_jetFields3C[i] = 0;
+    m_jetPtr44 = nullptr;
     m_frontDirection = G4Vec3f{ 0.0f, 0.0f, 0.0f };
     for (int i = 0; i < 3; ++i)
         m_jetFields54[i] = 0;
@@ -564,12 +567,11 @@ PhysicsJetpackBody::~PhysicsJetpackBody()
         G4_VCALL<void>(m_context, 4);
     }
     m_context = nullptr;
-    void *const p44 = reinterpret_cast<void *>(static_cast<uintptr_t>(m_jetFields3C[2])); // G4_PTR32
-    if (p44 != nullptr)
+    if (m_jetPtr44 != nullptr)
     {
-        opDelete(p44);
+        opDelete(m_jetPtr44);
     }
-    m_jetFields3C[2] = 0;
+    m_jetPtr44 = nullptr;
 }
 
 // Binary VA: 0x67d850
@@ -664,7 +666,8 @@ void PhysicsAirplaneBody::VerifyLayout()
     static_assert(offsetof(TailProbe, m_probe) == 0x7c, "PhysicsAirplaneBody nvsize mismatch");
     static_assert(offsetof(PhysicsAirplaneBody, m_context) == 0x04, "PhysicsAirplaneBody::m_context offset mismatch");
     static_assert(offsetof(PhysicsAirplaneBody, m_driverInput) == 0x08, "PhysicsAirplaneBody::m_driverInput offset mismatch");
-    static_assert(offsetof(PhysicsAirplaneBody, m_airFields3C) == 0x3c, "PhysicsAirplaneBody::m_airFields3C offset mismatch");
+    static_assert(offsetof(PhysicsAirplaneBody, m_airPtr3C) == 0x3c, "PhysicsAirplaneBody::m_airPtr3C offset mismatch");
+    static_assert(offsetof(PhysicsAirplaneBody, m_airFields40) == 0x40, "PhysicsAirplaneBody::m_airFields40 offset mismatch");
     static_assert(offsetof(PhysicsAirplaneBody, m_airFlag48) == 0x48, "PhysicsAirplaneBody::m_airFlag48 offset mismatch");
     static_assert(offsetof(PhysicsAirplaneBody, m_airFlag49) == 0x49, "PhysicsAirplaneBody::m_airFlag49 offset mismatch");
     static_assert(offsetof(PhysicsAirplaneBody, m_airFields4C) == 0x4c, "PhysicsAirplaneBody::m_airFields4C offset mismatch");
@@ -676,8 +679,9 @@ PhysicsAirplaneBody::PhysicsAirplaneBody()
 {
     m_context = nullptr;
     initDriverInput(m_driverInput);
-    for (int i = 0; i < 3; ++i)
-        m_airFields3C[i] = 0;
+    m_airPtr3C = nullptr;
+    for (int i = 0; i < 2; ++i)
+        m_airFields40[i] = 0;
     m_airFlag48 = false;
     m_airFlag49 = false;
     for (int i = 0; i < 12; ++i)
@@ -716,13 +720,12 @@ PhysicsAirplaneBody::~PhysicsAirplaneBody()
         G4_VCALL<void>(m_context, 4);
     }
     m_context = nullptr;
-    void *const p3c = reinterpret_cast<void *>(static_cast<uintptr_t>(m_airFields3C[0])); // G4_PTR32
-    if (p3c != nullptr)
+    if (m_airPtr3C != nullptr)
     {
-        sub_6724F0(static_cast<int>(reinterpret_cast<uintptr_t>(p3c))); // G4_PTR32
-        opDelete(p3c);
+        sub_6724F0(static_cast<int>(reinterpret_cast<uintptr_t>(m_airPtr3C))); // G4_PTR32
+        opDelete(m_airPtr3C);
     }
-    m_airFields3C[0] = 0;
+    m_airPtr3C = nullptr;
 }
 
 // Binary VA: 0x6b1750
@@ -822,7 +825,7 @@ bool PhysicsAirplaneBody::Create(const PhysicsBodyCInfo &info)
 {
     return static_cast<uint8_t>(g4r_6a22c0(
         reinterpret_cast<uint32_t *>(this),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(&info)))) != 0; // G4_PTR32
+        &info)) != 0;
 }
 
 // Binary VA: 0x6a47a0 [g4r]
@@ -864,6 +867,9 @@ void PhysicsMotoBody::VerifyLayout()
     static_assert(offsetof(PhysicsMotoBody, m_driverInput) == 0x04, "PhysicsMotoBody::m_driverInput offset mismatch");
     static_assert(offsetof(PhysicsMotoBody, m_context) == 0x38, "PhysicsMotoBody::m_context offset mismatch");
     static_assert(offsetof(PhysicsMotoBody, m_motoFields3C) == 0x3c, "PhysicsMotoBody::m_motoFields3C offset mismatch");
+    static_assert(offsetof(PhysicsMotoBody, m_motoPtr50) == 0x50, "PhysicsMotoBody::m_motoPtr50 offset mismatch");
+    static_assert(offsetof(PhysicsMotoBody, m_motoPtr54) == 0x54, "PhysicsMotoBody::m_motoPtr54 offset mismatch");
+    static_assert(offsetof(PhysicsMotoBody, m_motoFields58) == 0x58, "PhysicsMotoBody::m_motoFields58 offset mismatch");
     static_assert(offsetof(PhysicsMotoBody, m_motoFlag6C) == 0x6c, "PhysicsMotoBody::m_motoFlag6C offset mismatch");
     static_assert(offsetof(PhysicsMotoBody, m_motoFields70) == 0x70, "PhysicsMotoBody::m_motoFields70 offset mismatch");
 }
@@ -874,12 +880,15 @@ PhysicsMotoBody::PhysicsMotoBody()
 {
     initDriverInput(m_driverInput);
     m_context = nullptr;
-    for (int i = 0; i < 8; ++i)
+    for (int i = 0; i < 5; ++i)
         m_motoFields3C[i] = 0;
-    m_motoFields3C[8] = 1065353216u;  // 1.0f @ +0x5c
-    m_motoFields3C[9] = 1065353216u;  // 1.0f @ +0x60
-    m_motoFields3C[10] = 0;
-    m_motoFields3C[11] = 1065353216u; // 1.0f @ +0x68
+    m_motoPtr50 = nullptr;
+    m_motoPtr54 = nullptr;
+    m_motoFields58[0] = 0;
+    m_motoFields58[1] = 1065353216u;  // 1.0f @ +0x5c
+    m_motoFields58[2] = 1065353216u;  // 1.0f @ +0x60
+    m_motoFields58[3] = 0;
+    m_motoFields58[4] = 1065353216u;  // 1.0f @ +0x68
     m_motoFlag6C = false;
     m_motoFields70[0] = 25;
     for (int i = 1; i < 8; ++i)
@@ -921,18 +930,16 @@ PhysicsMotoBody::~PhysicsMotoBody()
         G4_VCALL<void>(m_context, 4);
     }
     m_context = nullptr;
-    void *const p50 = reinterpret_cast<void *>(static_cast<uintptr_t>(m_motoFields3C[5])); // G4_PTR32
-    if (p50 != nullptr)
+    if (m_motoPtr50 != nullptr)
     {
-        opDelete(p50);
+        opDelete(m_motoPtr50);
     }
-    m_motoFields3C[5] = 0;
-    void *const p54 = reinterpret_cast<void *>(static_cast<uintptr_t>(m_motoFields3C[6])); // G4_PTR32
-    if (p54 != nullptr)
+    m_motoPtr50 = nullptr;
+    if (m_motoPtr54 != nullptr)
     {
-        opDelete(p54);
+        opDelete(m_motoPtr54);
     }
-    m_motoFields3C[6] = 0;
+    m_motoPtr54 = nullptr;
 }
 
 // Binary VA: 0x67d8d0
@@ -966,7 +973,7 @@ bool PhysicsMotoBody::Create(const PhysicsBodyCInfo &info)
 // Binary VA: 0x65fbf0 [g4r]
 void PhysicsMotoBody::stepAction(float dt)
 {
-    g4r_65fbf0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), floatBits(dt)); // G4_PTR32
+    g4r_65fbf0(this, floatBits(dt));
 }
 
 // ============================================================================
@@ -1483,7 +1490,7 @@ bool PhysicsHavokBoatBody::Create(const PhysicsBodyCInfo &info)
 {
     return static_cast<uint8_t>(g4r_6c1100(
         reinterpret_cast<uint32_t *>(this),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(&info)))) != 0; // G4_PTR32
+        &info)) != 0;
 }
 
 // Binary VA: 0x6d2590
@@ -1772,9 +1779,9 @@ PhysicsHavokMotoBody::~PhysicsHavokMotoBody()
 void PhysicsHavokMotoBody::updateVehicleBodyInfo(uint32_t flags, const PhysicsVehicleBodyCInfo &info)
 {
     g4r_6b3b30(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         static_cast<int32_t>(flags),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(&info))); // G4_PTR32
+        &info);
 }
 
 // Binary VA: 0x690fe0
@@ -1790,8 +1797,7 @@ void PhysicsHavokMotoBody::UpdateDriverInput(const DriverInputInfo &in, float dt
 void PhysicsHavokMotoBody::getVehicleStatus(PhysicsVehicleStatus &out)
 {
     g4r_6b2dc0(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(&out))); // G4_PTR32
+        this, &out);
 }
 
 // Binary VA: 0x682770

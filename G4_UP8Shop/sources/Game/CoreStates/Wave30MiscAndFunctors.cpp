@@ -4,10 +4,10 @@
 #include "glwebtools/GlWebToolsLegacyDecls.h"
 
 extern "C" {
-int32_t  g4r_649b70(int32_t g4p_arg0, int32_t g4p_arg4);
+int32_t  g4r_649b70(void *g4p_arg0, int32_t g4p_arg4);
 int32_t  g4r_818800();
 int32_t  g4r_a03740();
-uint32_t g4r_bc2c10(int32_t g4p_a1, void *g4p_dest, uint32_t g4p_n);
+uint32_t g4r_bc2c10(void *g4p_a1, void *g4p_dest, uint32_t g4p_n);
 }
 
 namespace {
@@ -154,7 +154,7 @@ void VehicleCollisionDamageFunctor::Apply(int d) {
 }
 
 void VehicleCollisionImpulseFunctor::Apply(int d) {
-    g4r_649b70(g4_ptr32(this), d);
+    g4r_649b70(this, d);
 }
 
 IMenuActionCallback::IMenuActionCallback() = default;
@@ -198,7 +198,7 @@ int32_t StreamWriteFunctor::Write(const void *p, size_t n) {
 IExtraDataReadFunctor::IExtraDataReadFunctor() = default;
 
 size_t ExtraDataReadFunctor::Read(void *dst, size_t n) {
-    return static_cast<size_t>(g4r_bc2c10(g4_ptr32(this), dst, static_cast<uint32_t>(n)));
+    return static_cast<size_t>(g4r_bc2c10(this, dst, static_cast<uint32_t>(n)));
 }
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-11: Game Rendering & Glitch Subclasses) ===

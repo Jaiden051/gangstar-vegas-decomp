@@ -9,10 +9,10 @@
 #include <new>
 
 extern "C" {
-int32_t  g4r_c1c960(int32_t g4p_a1);
+int32_t  g4r_c1c960(void *g4p_a1);
 void     g4r_c234b0(uint32_t *g4p_a1, int32_t g4p_a2);
 void     g4r_c23700(uint32_t *g4p_a1, int32_t g4p_a2);
-uint32_t g4r_c28d30(uint32_t g4p_a1, int32_t g4p_a2, float g4p_a3, int32_t g4p_a4, int32_t g4p_a5, float g4p_a6);
+uint32_t g4r_c28d30(void *g4p_a1, int32_t g4p_a2, float g4p_a3, int32_t g4p_a4, int32_t g4p_a5, float g4p_a6);
 int32_t  g4r_c25a40(float *g4p_a1, int32_t g4p_a2);
 void     g4r_c24970(uint32_t *g4p_a1, int32_t g4p_a2);
 int32_t  g4r_c24e00(uint32_t *g4p_a1, int32_t g4p_a2);
@@ -168,7 +168,7 @@ GamepadControllerManager::GamepadControllerManager()
 
 int32_t GamepadControllerManager::vslot0_onEventA()
 {
-    return g4r_c1c960(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return g4r_c1c960(this);
 }
 
 int32_t GamepadControllerManager::vslot1_onEventB(int32_t arg)
@@ -371,7 +371,7 @@ uint32_t HudButtonMappingBase::vslot5_handleAxis(
     int32_t a2, float a3, int32_t a4, int32_t a5, float a6)
 {
     return g4r_c28d30(
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         a2, a3, a4, a5, a6);
 }
 

@@ -51,24 +51,24 @@ extern "C" {
   uint32_t * g4r_e9d5b0(uint32_t * g4p_a1, uint32_t * g4p_a2);
   int32_t g4r_e9d5e0(uint32_t * g4p_this);
   uint32_t * g4r_e9d610(uint32_t * g4p_this, uint32_t * g4p_a2, float * g4p_a3);
-  int32_t g4r_e9d960(int32_t g4p_a1);
+  int32_t g4r_e9d960(const void *g4p_a1);
   int32_t g4r_e9d990(uint32_t * g4p_this);
-  int32_t g4r_e9d9c0(uint32_t * g4p_a1, int32_t g4p_a2, int32_t * g4p_a3);
+  int32_t g4r_e9d9c0(uint32_t * g4p_a1, const void *g4p_a2, int32_t * g4p_a3);
   int32_t g4r_e9da90(uint32_t * g4p_this);
   int32_t g4r_e9daa0(uint32_t * g4p_this);
   int32_t g4r_e9dab0(uint32_t * g4p_this);
   int32_t g4r_e9dae0(uint32_t * g4p_a1, int32_t * g4p_a2);
-  int32_t g4r_e9db90(uint32_t * g4p_a1, int32_t g4p_a2, float * g4p_a3, uint32_t * g4p_a4, int32_t g4p_a5, float g4p_a6);
+  int32_t g4r_e9db90(uint32_t * g4p_a1, const void *g4p_a2, float * g4p_a3, uint32_t * g4p_a4, int32_t g4p_a5, float g4p_a6);
   int32_t g4r_e9dcf0(uint32_t * g4p_a1, int32_t * g4p_a2);
   void g4r_ea1700(uint32_t * g4p_this);
   void g4r_ea1800(uint32_t * g4p_this);
   int32_t g4r_ea2aa0(uint32_t * g4p_a1, int32_t * g4p_a2);
-  float * g4r_ea4050(float * g4p_a1, int32_t g4p_a2, int32_t * g4p_a3, int32_t * g4p_a4);
+  float * g4r_ea4050(float * g4p_a1, const void *g4p_a2, int32_t * g4p_a3, int32_t * g4p_a4);
   int32_t g4r_ea4b20(uint32_t * g4p_a1, int32_t * g4p_a2);
   uint32_t * g4r_ea4c40(uint32_t * g4p_this);
-  uint32_t * g4r_ea4c50(uint32_t * g4p_this, uint32_t g4p_a2, uint32_t g4p_a3);
-  uint32_t * g4r_ea4d60(uint32_t * g4p_this, uint32_t g4p_a2, uint32_t g4p_a3);
-  uint32_t * g4r_ea4e40(uint32_t * g4p_this, uint32_t g4p_a2, uint32_t g4p_a3);
+  uint32_t * g4r_ea4c50(uint32_t * g4p_this, const void *g4p_a2, uint32_t g4p_a3);
+  uint32_t * g4r_ea4d60(uint32_t * g4p_this, const void *g4p_a2, uint32_t g4p_a3);
+  uint32_t * g4r_ea4e40(uint32_t * g4p_this, const void *g4p_a2, uint32_t g4p_a3);
   int32_t g4r_ea5830(uint32_t * g4p_this, uint32_t * g4p_a2);
   int32_t g4r_ea5a10(uint32_t * g4p_this, uint32_t * g4p_a2);
   uint32_t * g4r_ea5c20(int32_t g4p_a1, uint32_t * * g4p_a2);
@@ -78,33 +78,33 @@ extern "C" {
   void g4r_ea6860(uint32_t * g4p_this);
   void g4r_ea68a0(uint32_t * g4p_this);
   void g4r_ea6950(uint32_t * g4p_this);
-  uint32_t * g4r_ea6ca0(uint32_t * g4p_a1, int32_t * g4p_a2, int32_t g4p_a3, int32_t g4p_a4, uint8_t g4p_a5);
-  int32_t g4r_ea6e00(uint32_t * g4p_a1, int32_t g4p_a2, uint32_t * * g4p_a3);
+  uint32_t * g4r_ea6ca0(uint32_t * g4p_a1, int32_t * g4p_a2, const void *g4p_a3, int32_t g4p_a4, uint8_t g4p_a5);
+  int32_t g4r_ea6e00(uint32_t * g4p_a1, const void *g4p_a2, uint32_t * * g4p_a3);
   void g4r_ea8fd0(uint32_t * g4p_this);
   void g4r_ea90b0(uint32_t * g4p_this);
   int32_t g4r_eb0660(uint32_t * g4p_this, uint32_t * g4p_a2, int32_t g4p_a3);
-  int32_t g4r_eb0700(uint32_t * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3);
+  int32_t g4r_eb0700(uint32_t * g4p_a1, const void *g4p_a2, uint32_t * g4p_a3);
   uint32_t g4r_eb0d00(uint32_t * g4p_a1, int32_t * * g4p_a2, uint32_t * g4p_a3, uint32_t g4p_a4, float g4p_a5);
   void g4r_eb4e80(uint32_t * g4p_this);
   void g4r_eb4f90(uint32_t * g4p_this);
-  uint32_t * g4r_eb73f0(uint32_t * g4p_a1, int32_t g4p_a2, float * * g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
+  uint32_t * g4r_eb73f0(uint32_t * g4p_a1, const void *g4p_a2, float * * g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
   int32_t g4r_eba4e0(int32_t * g4p_a1);
   void g4r_eba910(uint32_t * g4p_this);
   void g4r_eba9d0(uint32_t * g4p_this);
-  void g4r_ebac40(int32_t g4p_a1, uint32_t g4p_a2, uint32_t * g4p_a3, int32_t * * g4p_a4);
+  void g4r_ebac40(const void *g4p_a1, uint32_t g4p_a2, uint32_t * g4p_a3, int32_t * * g4p_a4);
   uint32_t * g4r_ebde80(uint32_t * g4p_this, uint32_t * g4p_a2);
-  uint32_t g4r_ebf590(uint32_t * g4p_a1, int32_t * * g4p_a2, int32_t g4p_a3, float * g4p_a4, uint32_t g4p_a5);
+  uint32_t g4r_ebf590(uint32_t * g4p_a1, int32_t * * g4p_a2, const void *g4p_a3, float * g4p_a4, uint32_t g4p_a5);
   uint32_t g4r_ebf5e0(uint32_t * g4p_a1, int32_t * * g4p_a2, float * g4p_a3, uint32_t g4p_a4);
-  uint32_t * g4r_ec19e0(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4, uint8_t g4p_a5, uint32_t * g4p_a6);
-  uint32_t * g4r_ec1ad0(uint32_t * g4p_a1, int32_t g4p_a2, float * g4p_a3, int32_t * g4p_a4);
+  uint32_t * g4r_ec19e0(uint32_t * g4p_a1, const void *g4p_a2, const void *g4p_a3, int32_t g4p_a4, uint8_t g4p_a5, uint32_t * g4p_a6);
+  uint32_t * g4r_ec1ad0(uint32_t * g4p_a1, const void *g4p_a2, float * g4p_a3, int32_t * g4p_a4);
   void g4r_ec5c00(uint32_t * g4p_this, uint32_t * g4p_a2, float g4p_a3);
   void g4r_ecdc40(int32_t g4p_a1, int32_t * * g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t * * g4p_a5);
-  int32_t g4r_ed3600(int32_t g4p_var128, float * g4p_a2, int32_t * g4p_a3, float * g4p_a4, uint32_t * g4p_a5);
-  uint32_t * g4r_ed4b00(uint32_t * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3, uint32_t * g4p_a4, float * g4p_a5, int32_t g4p_a6, int32_t g4p_a7, int32_t g4p_a8, int32_t g4p_a9, int32_t g4p_a10);
+  int32_t g4r_ed3600(const void *g4p_var128, float * g4p_a2, int32_t * g4p_a3, float * g4p_a4, uint32_t * g4p_a5);
+  uint32_t * g4r_ed4b00(uint32_t * g4p_a1, const void *g4p_a2, uint32_t * g4p_a3, uint32_t * g4p_a4, float * g4p_a5, const void *g4p_a6, const void *g4p_a7, const void *g4p_a8, int32_t g4p_a9, const void *g4p_a10);
   uint32_t g4r_ede540(uint32_t * g4p_this);
   void g4r_ee7430(uint32_t * g4p_this, uint32_t * g4p_a2);
   void g4r_ee7610(uint32_t * g4p_this, uint32_t * g4p_a2);
-  void g4r_ef79f0(uint32_t * g4p_a1, int32_t g4p_a2, int32_t * g4p_a3);
+  void g4r_ef79f0(uint32_t * g4p_a1, const void *g4p_a2, int32_t * g4p_a3);
   void g4r_ef8800(uint32_t * g4p_this);
   void g4r_ef8820(uint32_t * g4p_this);
   void g4r_ef8840(uint32_t * g4p_this);
@@ -112,8 +112,8 @@ extern "C" {
   int32_t g4r_ef8900();
   void g4r_ef8970(uint32_t * g4p_this);
   void g4r_ef89b0(uint32_t * g4p_this);
-  int32_t g4r_efa800(uint32_t * g4p_a1, int32_t g4p_a2, int32_t * g4p_a3);
-  int32_t g4r_efa880(uint32_t * g4p_a1, int32_t g4p_a2, int32_t * g4p_a3);
+  int32_t g4r_efa800(uint32_t * g4p_a1, const void *g4p_a2, int32_t * g4p_a3);
+  int32_t g4r_efa880(uint32_t * g4p_a1, const void *g4p_a2, int32_t * g4p_a3);
   void g4r_efa980(uint32_t * g4p_this);
   void g4r_efaa00(uint32_t * g4p_this);
   void g4r_efaa50(uint32_t * g4p_this);
@@ -125,11 +125,11 @@ extern "C" {
   void g4r_efb110(uint32_t * g4p_this);
   void g4r_efb140(uint32_t * g4p_this);
   void g4r_efb170(uint32_t * g4p_this);
-  int32_t g4r_efb810(int32_t g4p_a1, uint32_t * * g4p_a2, int32_t g4p_a3);
+  int32_t g4r_efb810(const void *g4p_a1, uint32_t * * g4p_a2, const void *g4p_a3);
   void g4r_efdae0(uint32_t * g4p_this);
   void g4r_efdb70(uint32_t * g4p_this);
   void g4r_efdd60(uint32_t * g4p_this);
-  int32_t g4r_efde10(uint32_t * g4p_arg0_1, int32_t g4p_a2, uint32_t * * g4p_a3);
+  int32_t g4r_efde10(uint32_t * g4p_arg0_1, const void *g4p_a2, uint32_t * * g4p_a3);
   void g4r_efdf80(uint32_t * g4p_this);
   int32_t g4r_eff440(uint32_t * g4p_arg0_1, int32_t g4p_a2, uint32_t * * g4p_a3);
   void g4r_f019e0(uint32_t * g4p_this);
@@ -142,30 +142,30 @@ extern "C" {
   void g4r_f1ca20(uint32_t * g4p_this, int32_t g4p_a2);
   int32_t g4r_f215f0(uint32_t * g4p_this, void * g4p_a2);
   int32_t g4r_f232d0(uint32_t * g4p_this, void * g4p_a2);
-  int32_t g4r_f2e490(uint32_t * * g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
+  int32_t g4r_f2e490(uint32_t * * g4p_a1, const void *g4p_a2, const void *g4p_a3);
   int32_t * g4r_f2f070(uint32_t * g4p_this, char * g4p_a2);
   uint32_t * g4r_f30d50(uint32_t * g4p_this, void * g4p_a2);
-  int32_t g4r_f3aa60(int32_t g4p_a1, int32_t * g4p_a2, int32_t * g4p_a3);
-  void g4r_f435c0(int32_t g4p_a1, int32_t g4p_a2);
+  int32_t g4r_f3aa60(const void *g4p_a1, int32_t * g4p_a2, int32_t * g4p_a3);
+  void g4r_f435c0(const void *g4p_a1, const void *g4p_a2);
   void g4r_f496a0(uint32_t * g4p_a1, int32_t * g4p_a2, uint32_t * g4p_a3);
-  int32_t g4r_f4a260(int32_t g4p_a1, uint32_t * g4p_a2, int32_t g4p_a3);
-  uint32_t * g4r_f4ab50(int32_t * g4p_a1, int32_t g4p_a2);
+  int32_t g4r_f4a260(const void *g4p_a1, uint32_t * g4p_a2, const void *g4p_a3);
+  uint32_t * g4r_f4ab50(int32_t * g4p_a1, const void *g4p_a2);
   int32_t g4r_f518d0(uint32_t * g4p_this, void * g4p_a2);
   void g4r_f51cb0(uint32_t * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3);
-  int32_t g4r_f52250(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
+  int32_t g4r_f52250(const void *g4p_a1, const void *g4p_a2, const void *g4p_a3);
   int32_t g4r_f522a0(uint32_t * g4p_a1, char * g4p_a2, uint32_t * g4p_a3);
-  void g4r_f52330(int32_t g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3);
-  int32_t g4r_f524a0(int32_t g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3);
+  void g4r_f52330(const void *g4p_a1, const void *g4p_a2, uint32_t * g4p_a3);
+  int32_t g4r_f524a0(const void *g4p_a1, const void *g4p_a2, uint32_t * g4p_a3);
   uint32_t * g4r_f525a0(int32_t g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3);
-  uint32_t * g4r_f52c00(uint32_t * g4p_this, int32_t g4p_a2);
+  uint32_t * g4r_f52c00(uint32_t * g4p_this, const void *g4p_a2);
   uint32_t * g4r_f52d20(uint32_t * g4p_this, uint32_t * g4p_a2);
-  uint32_t * g4r_f52e00(uint32_t * g4p_this, int32_t g4p_a2);
+  uint32_t * g4r_f52e00(uint32_t * g4p_this, const void *g4p_a2);
   uint32_t * g4r_f52f10(uint32_t * g4p_this, int32_t * g4p_a2);
   uint32_t g4r_f53aa0(int32_t *p);
   void g4r_f53b10(uint32_t * g4p_this);
   void g4r_f53c40(uint32_t * g4p_this);
   uint32_t * g4r_f547b0(uint32_t * g4p_a1, uint32_t * g4p_a2);
-  uint32_t * g4r_f56a60(uint32_t * g4p_a1, uint32_t * g4p_arg4, int32_t g4p_arg8, int32_t g4p_argC);
+  uint32_t * g4r_f56a60(uint32_t * g4p_a1, uint32_t * g4p_arg4, int32_t g4p_arg8, const void *g4p_argC);
   uint32_t * g4r_f572c0(uint32_t * g4p_this, uint32_t * g4p_a2);
   uint32_t * g4r_f573c0(uint32_t * g4p_this, uint32_t * g4p_a2);
   void g4r_f577a0(uint32_t * g4p_this);
@@ -183,13 +183,13 @@ extern "C" {
   int32_t * g4r_f5da50(uint32_t * g4p_this);
   void g4r_f5dc00(uint32_t * g4p_this);
   void g4r_f5dda0(uint32_t * g4p_this);
-  uint32_t * g4r_f5dde0(int32_t g4p_arg0_2, int32_t g4p_varA4_1, int32_t g4p_varA0_1, uint32_t * g4p_a4, uint32_t * g4p_a5, uint32_t * g4p_a6);
-  uint32_t * g4r_f5e300(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, uint32_t * g4p_a4, int32_t g4p_a5, int32_t g4p_a6);
-  uint32_t * g4r_f5e370(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, uint32_t * g4p_a4, int32_t g4p_a5, int32_t g4p_a6);
-  uint32_t * g4r_f5e3f0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, uint32_t * g4p_a4, uint32_t * g4p_a5, uint32_t * g4p_a6);
+  uint32_t * g4r_f5dde0(const void *g4p_arg0_2, const void *g4p_varA4_1, int32_t g4p_varA0_1, uint32_t * g4p_a4, uint32_t * g4p_a5, uint32_t * g4p_a6);
+  uint32_t * g4r_f5e300(const void *g4p_a1, const void *g4p_a2, int32_t g4p_a3, uint32_t * g4p_a4, const void *g4p_a5, const void *g4p_a6);
+  uint32_t * g4r_f5e370(const void *g4p_a1, const void *g4p_a2, int32_t g4p_a3, uint32_t * g4p_a4, const void *g4p_a5, const void *g4p_a6);
+  uint32_t * g4r_f5e3f0(const void *g4p_a1, const void *g4p_a2, int32_t g4p_a3, uint32_t * g4p_a4, uint32_t * g4p_a5, uint32_t * g4p_a6);
   void g4r_f5e920(uint32_t * g4p_this);
   int32_t g4r_f611e0(uint32_t * g4p_this, char * g4p_a2);
-  char * g4r_f66c70(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
+  char * g4r_f66c70(const void *g4p_a1, const void *g4p_a2, const void *g4p_a3, const void *g4p_a4, const void *g4p_a5);
   void g4r_f670b0(uint32_t * g4p_this, uint32_t * g4p_a2, int32_t g4p_a3);
   uint32_t g4r_f67b40(uint32_t * g4p_this, uint8_t * g4p_src, char * g4p_a3);
   int32_t g4r_f685e0(uint32_t * g4p_this, uint32_t * g4p_a2);
@@ -206,14 +206,14 @@ extern "C" {
   void g4r_f76a10(uint32_t * g4p_this);
   void g4r_f76a40(void * * g4p_this);
   void g4r_f76a90(void * * g4p_this);
-  int32_t g4r_f76ae0(int32_t g4p_a1, int32_t g4p_a2, int32_t * g4p_a3);
+  int32_t g4r_f76ae0(const void *g4p_a1, const void *g4p_a2, int32_t * g4p_a3);
   void g4r_f76b50(void * * g4p_this);
   void g4r_f76bb0(void * * g4p_this);
   void g4r_f76c10(int32_t * * g4p_this);
   void g4r_f76cc0(int32_t * * g4p_this);
   void g4r_f76e50(void * * g4p_this);
   void g4r_f76f80(void * * g4p_this);
-  float * g4r_f78d60(int32_t g4p_a1, int32_t g4p_a2, int32_t * g4p_a3, int32_t g4p_a4);
+  float * g4r_f78d60(const void *g4p_a1, const void *g4p_a2, int32_t * g4p_a3, const void *g4p_a4);
   void g4r_f79190(uint32_t * g4p_this);
   void g4r_f792b0(uint32_t * g4p_this);
   void g4r_f793d0(uint32_t * g4p_this);
@@ -425,7 +425,7 @@ uint32_t CProjectionBasedLODSelector::selectLODOptimized(const void *camera, con
 {
     return g4r_ebf590(const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(this)),
                       const_cast<int32_t **>(reinterpret_cast<int32_t *const *>(camera)),
-                      static_cast<int32_t>(reinterpret_cast<uintptr_t>(&camPos)), // G4_PTR32
+                      &camPos,
                       const_cast<float *>(reinterpret_cast<const float *>(&bbox)),
                       maxLod);
 }
@@ -475,7 +475,7 @@ uint32_t CRangedBasedLODSelector::selectLODOptimized(const void *camera, const g
 {
     return static_cast<uint32_t>(g4r_e9db90(
         const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(this)),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(camera)), // G4_PTR32
+        camera,
         const_cast<float *>(reinterpret_cast<const float *>(&camPos)),
         const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(&bbox)),
         static_cast<int32_t>(maxLod), factor));
@@ -521,7 +521,7 @@ CTextureAtlasCompilePass::~CTextureAtlasCompilePass()
 void CTextureAtlasCompilePass::process(void *sceneMgr, void *drawInfos, void *)
 {
     g4r_ef79f0(reinterpret_cast<uint32_t *>(this),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(sceneMgr)), // G4_PTR32
+               sceneMgr,
                reinterpret_cast<int32_t *>(drawInfos));
 }
 void CTextureAtlasCompilePass::postProcess(void *, void *, void *) {}
@@ -575,7 +575,7 @@ CSceneCollisionManager::~CSceneCollisionManager()
 }
 bool CSceneCollisionManager::getCollisionPoint(const G4GlitchLine3f &ray, void *selector, void *outPt, void *outTri)
 {
-    return g4r_ed3600(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+    return g4r_ed3600(this,
                       const_cast<float *>(reinterpret_cast<const float *>(&ray)),
                       reinterpret_cast<int32_t *>(selector),
                       reinterpret_cast<float *>(outPt),
@@ -590,22 +590,22 @@ glitch::core::vector3d<float> CSceneCollisionManager::getCollisionResultPosition
     union { float f; int32_t i; } sp;
     sp.f = slidingSpeed;
     g4r_ed4b00(reinterpret_cast<uint32_t *>(&out),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+               this,
                const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(selector)),
                const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(&ellipsoidPos)),
                const_cast<float *>(reinterpret_cast<const float *>(&ellipsoidRadius)),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(&vel)),        // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(outTri)),      // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(&outFalling)), // G4_PTR32
+               &vel,
+               outTri,
+               &outFalling,
                sp.i,
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(&gravity)));   // G4_PTR32
+               &gravity);
     return out;
 }
 G4GlitchLine3f CSceneCollisionManager::getRayFromScreenCoordinates(const G4GlitchVec2i &pos, void *camera)
 {
     G4GlitchLine3f out{};
     g4r_ea4050(reinterpret_cast<float *>(&out),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+               this,
                const_cast<int32_t *>(reinterpret_cast<const int32_t *>(&pos)),
                reinterpret_cast<int32_t *>(camera));
     return out;
@@ -614,7 +614,7 @@ G4GlitchVec2i CSceneCollisionManager::getScreenCoordinatesFrom3DPosition(const g
 {
     G4GlitchVec2i out{};
     g4r_ec1ad0(reinterpret_cast<uint32_t *>(&out),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+               this,
                const_cast<float *>(reinterpret_cast<const float *>(&pos)),
                reinterpret_cast<int32_t *>(camera));
     return out;
@@ -624,7 +624,7 @@ G4GlitchIntrusivePtrSret CSceneCollisionManager::getSceneNodeFromScreenCoordinat
     G4GlitchIntrusivePtrSret out;
     g4r_ea6ca0(reinterpret_cast<uint32_t *>(&out.m_ptr),
                reinterpret_cast<int32_t *>(this),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(&pos)), // G4_PTR32
+               &pos,
                idBitMask, static_cast<uint8_t>(noDebug));
     return out;
 }
@@ -632,8 +632,8 @@ G4GlitchIntrusivePtrSret CSceneCollisionManager::getSceneNodeFromRayBB(G4GlitchL
 {
     G4GlitchIntrusivePtrSret out;
     g4r_ec19e0(reinterpret_cast<uint32_t *>(&out.m_ptr),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(&ray)), // G4_PTR32
+               this,
+               &ray,
                idBitMask, static_cast<uint8_t>(noDebug),
                reinterpret_cast<uint32_t *>(root));
     return out;
@@ -642,7 +642,7 @@ G4GlitchIntrusivePtrSret CSceneCollisionManager::getSceneNodeFromCameraBB(void *
 {
     G4GlitchIntrusivePtrSret out;
     g4r_eb73f0(reinterpret_cast<uint32_t *>(&out.m_ptr),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+               this,
                reinterpret_cast<float **>(camera), idBitMask, static_cast<int32_t>(noDebug));
     return out;
 }
@@ -663,13 +663,13 @@ template <> CSceneGraphTraversalBasedCuller<SFlattenCuller, SCameraContext>::~CS
 template <> void CSceneGraphTraversalBasedCuller<SFlattenCuller, SCameraContext>::start(CSceneManager *smgr, const void *rootNode)
 {
     g4r_efde10(reinterpret_cast<uint32_t *>(this),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(smgr)), // G4_PTR32
+               smgr,
                const_cast<uint32_t **>(reinterpret_cast<uint32_t *const *>(rootNode)));
 }
 template <> void CSceneGraphTraversalBasedCuller<SFlattenCuller, SCameraContext>::start(CSceneManager *smgr, const void *nodeList, int32_t)
 {
     g4r_efa800(reinterpret_cast<uint32_t *>(this),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(smgr)), // G4_PTR32
+               smgr,
                const_cast<int32_t *>(reinterpret_cast<const int32_t *>(nodeList)));
 }
 template class CSceneGraphTraversalBasedCuller<SFlattenCuller, SCameraContext>;
@@ -684,7 +684,7 @@ template <> void CSceneGraphTraversalBasedCuller<SSceneGraphCuller, SCameraConte
 template <> void CSceneGraphTraversalBasedCuller<SSceneGraphCuller, SCameraContext>::start(CSceneManager *smgr, const void *nodeList, int32_t)
 {
     g4r_efa880(reinterpret_cast<uint32_t *>(this),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(smgr)), // G4_PTR32
+               smgr,
                const_cast<int32_t *>(reinterpret_cast<const int32_t *>(nodeList)));
 }
 
@@ -701,12 +701,12 @@ bool CCachedSceneGraphCuller::update(CSceneManager *smgr, bool force)
 void CCachedSceneGraphCuller::start(CSceneManager *smgr, const void *rootNode)
 {
     g4r_eb0700(reinterpret_cast<uint32_t *>(this),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(smgr)), // G4_PTR32
+               smgr,
                const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(rootNode)));
 }
 void CCachedSceneGraphCuller::notifyHierarchyChanged(ISceneNode *, ISceneNode *)
 {
-    g4r_e9d960(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_e9d960(this);
 }
 void CCachedSceneGraphCuller::notifyVisibilityChanged(ISceneNode *) {}
 void CCachedSceneGraphCuller::notifySceneManagerChanged(CSceneManager *, ISceneNode *) {}
@@ -719,13 +719,13 @@ CSceneGraphCullerBW::~CSceneGraphCullerBW() = default;
 void CSceneGraphCullerBW::start(CSceneManager *smgr, const void *rootNode)
 {
     g4r_ea6e00(reinterpret_cast<uint32_t *>(this),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(smgr)), // G4_PTR32
+               smgr,
                const_cast<uint32_t **>(reinterpret_cast<uint32_t *const *>(rootNode)));
 }
 void CSceneGraphCullerBW::start(CSceneManager *smgr, const void *nodeList, int32_t)
 {
     g4r_e9d9c0(reinterpret_cast<uint32_t *>(this),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(smgr)), // G4_PTR32
+               smgr,
                const_cast<int32_t *>(reinterpret_cast<const int32_t *>(nodeList)));
 }
 
@@ -928,7 +928,7 @@ void CSceneManager::serializeAttributes(void *out, io::SAttributeReadWriteOption
 }
 void CSceneManager::deserializeAttributes(void *in, io::SAttributeReadWriteOptions *)
 {
-    g4r_f4ab50(reinterpret_cast<int32_t *>(this), static_cast<int32_t>(reinterpret_cast<uintptr_t>(in))); // G4_PTR32
+    g4r_f4ab50(reinterpret_cast<int32_t *>(this), in);
 }
 G4GlitchIntrusivePtrSret CSceneManager::getSceneNodeFromId(int32_t id, const void *start)
 {
@@ -993,10 +993,10 @@ G4GlitchIntrusivePtrSret CSceneManager::addSceneNode(const char *typeName, IScen
                                       reinterpret_cast<uint32_t *>(this), typeName, parent);
     return out;
 }
-bool CSceneManager::saveScene(const char *filename, void *serializer) { return g4r_f2e490(reinterpret_cast<uint32_t **>(this), static_cast<int32_t>(reinterpret_cast<uintptr_t>(filename)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(serializer))) != 0; } // G4_PTR32
-bool CSceneManager::saveScene(const void *writeFile, void *serializer, int32_t) { return g4r_f4a260(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(writeFile)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(serializer))) != 0; } // G4_PTR32
+bool CSceneManager::saveScene(const char *filename, void *serializer) { return g4r_f2e490(reinterpret_cast<uint32_t **>(this), filename, serializer) != 0; }
+bool CSceneManager::saveScene(const void *writeFile, void *serializer, int32_t) { return g4r_f4a260(this, const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(writeFile)), serializer) != 0; }
 bool CSceneManager::loadScene(const char *filename, void *serializer) { return CSceneManager::loadScene(static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<int>(reinterpret_cast<uintptr_t>(filename)), static_cast<int>(reinterpret_cast<uintptr_t>(serializer))) != 0; } // G4_PTR32
-bool CSceneManager::loadScene(const void *readFile, void *serializer, int32_t) { return g4r_f3aa60(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), const_cast<int32_t *>(reinterpret_cast<const int32_t *>(readFile)), reinterpret_cast<int32_t *>(serializer)) != 0; } // G4_PTR32
+bool CSceneManager::loadScene(const void *readFile, void *serializer, int32_t) { return g4r_f3aa60(this, const_cast<int32_t *>(reinterpret_cast<const int32_t *>(readFile)), reinterpret_cast<int32_t *>(serializer)) != 0; }
 
 // ============================================================================
 // PART 1 (S8C Derived Scene Nodes & S1A Templates): 11 classes
@@ -1144,7 +1144,7 @@ CLODSceneNode::~CLODSceneNode()
 void CLODSceneNode::renderInternal(void *) {}
 void CLODSceneNode::onRegisterSceneNodeCompileInternal(const void *) { CLODSceneNode::onRegisterSceneNodeCompileInternal(reinterpret_cast<Self *>(this)); }
 void CLODSceneNode::onAnimate(float dt) { CLODSceneNode::onAnimate(reinterpret_cast<Self **>(this), dt); }
-void CLODSceneNode::getRenderTree(void *out) { g4r_f435c0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(out))); } // G4_PTR32
+void CLODSceneNode::getRenderTree(void *out) { g4r_f435c0(this, out); }
 const glitch::core::aabbox3d<float> &CLODSceneNode::getBoundingBox() const
 {
     return *reinterpret_cast<const glitch::core::aabbox3d<float> *>(
@@ -1346,9 +1346,9 @@ bool CIKTarget<boost::intrusive_ptr<ISceneNode>>::hasRotation() const { return t
 SSceneGraphCullingTraversalTraits_SProcess_FlattenSceneNode::~SSceneGraphCullingTraversalTraits_SProcess_FlattenSceneNode() = default;
 void SSceneGraphCullingTraversalTraits_SProcess_FlattenSceneNode::consume(void *node, const void *ctx)
 {
-    g4r_efb810(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+    g4r_efb810(this,
                reinterpret_cast<uint32_t **>(node),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(ctx))); // G4_PTR32
+               ctx);
 }
 
 // ============================================================================
@@ -1405,15 +1405,15 @@ void CMeshSceneNode::serializeAttributes(void *out, io::SAttributeReadWriteOptio
 }
 void CMeshSceneNode::deserializeAttributes(void *in, io::SAttributeReadWriteOptions *options)
 {
-    g4r_f52250(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)),    // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(in)),      // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(options))); // G4_PTR32
+    g4r_f52250(this,
+               in,
+               options);
 }
 G4GlitchIntrusivePtrSret CMeshSceneNode::clone() const
 {
     G4GlitchIntrusivePtrSret out;
     g4r_f52c00(reinterpret_cast<uint32_t *>(&out.m_ptr),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+               this);
     return out;
 }
 void CMeshSceneNode::setMesh(const void *meshPtr)
@@ -1645,11 +1645,11 @@ G4GlitchIntrusivePtrSret CBillboardSceneNode::getMaterial(uint32_t) const
     return out;
 }
 void CBillboardSceneNode::serializeAttributes(void *out, io::SAttributeReadWriteOptions *options) const { CBillboardSceneNode::serializeAttributes(const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(this)), reinterpret_cast<int *>(out), reinterpret_cast<uint32_t *>(options)); }
-void CBillboardSceneNode::deserializeAttributes(void *in, io::SAttributeReadWriteOptions *options) { g4r_f524a0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(in)), reinterpret_cast<uint32_t *>(options)); } // G4_PTR32
+void CBillboardSceneNode::deserializeAttributes(void *in, io::SAttributeReadWriteOptions *options) { g4r_f524a0(this, in, reinterpret_cast<uint32_t *>(options)); }
 G4GlitchIntrusivePtrSret CBillboardSceneNode::clone() const
 {
     G4GlitchIntrusivePtrSret out;
-    g4r_f52e00(reinterpret_cast<uint32_t *>(&out.m_ptr), static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_f52e00(reinterpret_cast<uint32_t *>(&out.m_ptr), this);
     return out;
 }
 void CBillboardSceneNode::setAutomaticCulling(const void *ctx, int32_t state) { CBillboardSceneNode::setAutomaticCulling(static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<int>(reinterpret_cast<uintptr_t>(ctx)), static_cast<int>(state)); } // G4_PTR32
@@ -1668,7 +1668,7 @@ void CCameraSceneNode::onRegisterSceneNodeInternal(const void *ctx) { CCameraSce
 const glitch::core::aabbox3d<float> &CCameraSceneNode::getBoundingBox() const { return *reinterpret_cast<const glitch::core::aabbox3d<float> *>(CCameraSceneNode::getBoundingBox(reinterpret_cast<Self *>(const_cast<CCameraSceneNode *>(this)))); }
 void CCameraSceneNode::remove() { CCameraSceneNode::remove(reinterpret_cast<Self *>(this)); }
 void CCameraSceneNode::serializeAttributes(void *out, io::SAttributeReadWriteOptions *options) const { CCameraSceneNode::serializeAttributes(reinterpret_cast<ISceneNode::Self *>(const_cast<CCameraSceneNode *>(this)), reinterpret_cast<int *>(out), reinterpret_cast<uint32_t *>(options)); }
-void CCameraSceneNode::deserializeAttributes(void *in, io::SAttributeReadWriteOptions *options) { g4r_f52330(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(in)), reinterpret_cast<uint32_t *>(options)); } // G4_PTR32
+void CCameraSceneNode::deserializeAttributes(void *in, io::SAttributeReadWriteOptions *options) { g4r_f52330(this, in, reinterpret_cast<uint32_t *>(options)); }
 G4GlitchIntrusivePtrSret CCameraSceneNode::clone() const { return G4GlitchIntrusivePtrSret{}; }
 void CCameraSceneNode::onChangedSceneManager() { CCameraSceneNode::onChangedSceneManager(reinterpret_cast<Self *>(this)); }
 void CCameraSceneNode::setProjectionMatrix(const glitch::core::CMatrix4<float> &proj, bool isOrtho) { CCameraSceneNode::setProjectionMatrix(reinterpret_cast<Self *>(this), &proj, isOrtho); }
@@ -1741,7 +1741,7 @@ G4GlitchIntrusivePtrSret CMesh::getMeshBuffer(uint32_t nr) const
 {
     G4GlitchIntrusivePtrSret out;
     g4r_ea4d60(reinterpret_cast<uint32_t *>(&out.m_ptr),
-               static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+               this,
                nr);
     return out;
 }
@@ -1749,7 +1749,7 @@ G4GlitchIntrusivePtrSret CMesh::getMaterial(uint32_t nr) const
 {
     G4GlitchIntrusivePtrSret out;
     g4r_ea4e40(reinterpret_cast<uint32_t *>(&out.m_ptr),
-               static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+               this,
                nr);
     return out;
 }
@@ -1757,13 +1757,13 @@ G4GlitchIntrusivePtrSret CMesh::getMaterialVertexAttributeMap(uint32_t nr) const
 {
     G4GlitchIntrusivePtrSret out;
     g4r_ea4c50(reinterpret_cast<uint32_t *>(&out.m_ptr),
-               static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+               this,
                nr);
     return out;
 }
 void CMesh::setMaterial(uint32_t nr, const void *mat, const void *attrMap)
 {
-    g4r_ebac40(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+    g4r_ebac40(this,
                nr,
                const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(mat)),
                const_cast<int32_t **>(reinterpret_cast<int32_t *const *>(attrMap)));
@@ -1801,7 +1801,7 @@ G4GlitchIntrusivePtrSret CDefaultSceneNodeFactory::addSceneNode(int32_t type, IS
     g4r_f56a60(reinterpret_cast<uint32_t *>(&out.m_ptr),
                reinterpret_cast<uint32_t *>(this),
                type,
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(parent))); // G4_PTR32
+               parent);
     return out;
 }
 G4GlitchIntrusivePtrSret CDefaultSceneNodeFactory::addSceneNode(const char *typeName, ISceneNode::Self *parent)
@@ -1844,19 +1844,19 @@ void CTriangleSelector::getTriangles(glitch::core::triangle3d<float> *tris, int3
 }
 void CTriangleSelector::getTriangles(glitch::core::triangle3d<float> *tris, int32_t arraySize, int32_t &outCount, const glitch::core::aabbox3d<float> &box, const glitch::core::CMatrix4<float> *transform) const
 {
-    g4r_f5dde0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(tris)), // G4_PTR32
+    g4r_f5dde0(this,
+               tris,
                arraySize, reinterpret_cast<uint32_t *>(&outCount),
                const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(&box)),
                const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(transform)));
 }
 void CTriangleSelector::getTriangles(glitch::core::triangle3d<float> *tris, int32_t arraySize, int32_t &outCount, const glitch::G4GlitchLine3f &line, const glitch::core::CMatrix4<float> *transform) const
 {
-    g4r_f5e300(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)),      // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(tris)),      // G4_PTR32
+    g4r_f5e300(this,
+               tris,
                arraySize, reinterpret_cast<uint32_t *>(&outCount),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(&line)),     // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(transform))); // G4_PTR32
+               &line,
+               transform);
 }
 
 // 57. COctTreeTriangleSelector (0x2085ce0) — derived-only cleanup; ~CTriangleSelector runs via C++
@@ -1869,19 +1869,19 @@ COctTreeTriangleSelector::~COctTreeTriangleSelector()
 }
 void COctTreeTriangleSelector::getTriangles(glitch::core::triangle3d<float> *tris, int32_t arraySize, int32_t &outCount, const glitch::core::aabbox3d<float> &box, const glitch::core::CMatrix4<float> *transform) const
 {
-    g4r_f5e3f0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(tris)), // G4_PTR32
+    g4r_f5e3f0(this,
+               tris,
                arraySize, reinterpret_cast<uint32_t *>(&outCount),
                const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(&box)),
                const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(transform)));
 }
 void COctTreeTriangleSelector::getTriangles(glitch::core::triangle3d<float> *tris, int32_t arraySize, int32_t &outCount, const glitch::G4GlitchLine3f &line, const glitch::core::CMatrix4<float> *transform) const
 {
-    g4r_f5e370(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)),      // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(tris)),      // G4_PTR32
+    g4r_f5e370(this,
+               tris,
                arraySize, reinterpret_cast<uint32_t *>(&outCount),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(&line)),     // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(transform))); // G4_PTR32
+               &line,
+               transform);
 }
 
 // 58. CMetaTriangleSelector (0x2085d20)
@@ -2007,18 +2007,18 @@ void CTriangle3DTree::deleteData(uint32_t count, SData *data) { CTriangle3DTree:
 CTriangle3DTree::SCountPass::~SCountPass() = default;
 void CTriangle3DTree::SCountPass::process(void *sceneMgr, void *drawInfos, void *)
 {
-    g4r_f76ae0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)),     // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(sceneMgr)), // G4_PTR32
+    g4r_f76ae0(this,
+               sceneMgr,
                reinterpret_cast<int32_t *>(drawInfos));
 }
 
 CTriangle3DTree::SGatherTrianglesPass::~SGatherTrianglesPass() { g4r_f76a90(reinterpret_cast<void **>(this)); }
 void CTriangle3DTree::SGatherTrianglesPass::process(void *sceneMgr, void *drawInfos, void *renderTree)
 {
-    g4r_f78d60(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)),       // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(sceneMgr)),   // G4_PTR32
+    g4r_f78d60(this,
+               sceneMgr,
                reinterpret_cast<int32_t *>(drawInfos),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(renderTree))); // G4_PTR32
+               renderTree);
 }
 
 // 63. SDrawCompiler (0x2081cc0) — derived-only cleanup (x86 0xf06210..0xf06476); ~IBatchDriver runs via C++
@@ -2113,11 +2113,11 @@ public:
 SBuild3DTreeCompiler::~SBuild3DTreeCompiler() = default;
 void SBuild3DTreeCompiler::v_draw(const void *vs, const void *ps, video::CDriverBinding **b, const void *mb)
 {
-    g4r_f66c70(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(vs)),   // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(ps)),   // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(b)),    // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(mb)));  // G4_PTR32
+    g4r_f66c70(this,
+               vs,
+               ps,
+               b,
+               mb);
 }
 
 void VerifyBuild3DTreeCompilerLayout()

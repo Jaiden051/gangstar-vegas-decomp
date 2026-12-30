@@ -6,26 +6,26 @@
 
 extern "C" {
 void g4r_7f7d70(uint32_t *g4p_a1);
-uint32_t *g4r_7fa7b0(int32_t g4p_a1);
-uint32_t *g4r_7fa610(int32_t g4p_a1);
+uint32_t *g4r_7fa7b0(void *g4p_a1);
+uint32_t *g4r_7fa610(void *g4p_a1);
 uint32_t g4r_7fcee0(uint32_t *g4p_a1);
 uint32_t *g4r_7fa710(int32_t g4p_a1);
 void g4r_7f7aa0(uint32_t *g4p_a1);
 uint32_t *g4r_7ff870(int32_t g4p_a1);
-int32_t g4r_7f4950(int32_t g4p_a1);
-int32_t g4r_7f7340(int32_t g4p_a1, int32_t g4p_a2);
+int32_t g4r_7f4950(void *g4p_a1);
+int32_t g4r_7f7340(void *g4p_a1, int32_t g4p_a2);
 int32_t g4r_80f040(uint32_t *g4p_a1, int32_t g4p_a2);
-int32_t g4r_80ce70(int32_t g4p_a1);
+int32_t g4r_80ce70(void *g4p_a1);
 void g4r_7f8520(uint32_t *g4p_a1, int32_t g4p_g4x0);
 int32_t g4r_7faf40(uint32_t *g4p_a1);
 uint32_t g4r_7fcdb0(uint32_t *g4p_a1);
 int32_t g4r_7f6fe0(uint32_t *g4p_a1);
-int32_t g4r_7f5f10(int32_t g4p_a1);
+int32_t g4r_7f5f10(void *g4p_a1);
 uint8_t *g4r_7fce70(uint32_t *g4p_a1);
-int32_t g4r_7f89c0(int32_t g4p_a1);
-void g4r_801a50(int32_t g4p_a1);
+int32_t g4r_7f89c0(void *g4p_a1);
+void g4r_801a50(void *g4p_a1);
 uint32_t *g4r_7fa880(int32_t g4p_a1, int32_t g4p_a2);
-int32_t g4r_8016c0(int32_t g4p_a1, int32_t g4p_a2);
+int32_t g4r_8016c0(void *g4p_a1, void *g4p_a2);
 }
 
 namespace {
@@ -188,13 +188,13 @@ ParachuteButton::~ParachuteButton() = default;
 void ParachuteButton::update(int dt)
 {
     (void)dt;
-    g4r_7fa7b0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_7fa7b0(this);
 }
 
 // Binary VA: 0x7fa610 (g4r_7fa610)
 void ParachuteButton::Poke()
 {
-    g4r_7fa610(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_7fa610(this);
 }
 
 // Binary VA: 0x7fcee0 (g4r_7fcee0)
@@ -247,7 +247,7 @@ SocialButton::~SocialButton() = default;
 // Binary VA: 0x7f4950 (g4r_7f4950)
 void SocialButton::Poke()
 {
-    g4r_7f4950(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_7f4950(this);
 }
 
 // ============================================================================
@@ -274,7 +274,7 @@ SprintButton::~SprintButton() = default;
 // Binary VA: 0x7f7340 (g4r_7f7340)
 void SprintButton::update(int dt)
 {
-    g4r_7f7340(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), dt); // G4_PTR32
+    g4r_7f7340(this, dt);
 }
 
 // Binary VA: 0x7f4a90
@@ -353,7 +353,7 @@ void StepSlider::update(int dt)
 // Binary VA: 0x80ce70 (g4r_80ce70)
 void StepSlider::Press()
 {
-    g4r_80ce70(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_80ce70(this);
 }
 
 // Binary VA: 0x7f3ea0
@@ -497,7 +497,7 @@ Radio::~Radio() = default;
 // Binary VA: 0x7f5f10 (g4r_7f5f10)
 void Radio::Poke()
 {
-    g4r_7f5f10(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_7f5f10(this);
 }
 
 // Binary VA: 0x7fce70 (g4r_7fce70)
@@ -552,7 +552,7 @@ void WeaponSelector::update(int dt)
 // Binary VA: 0x7f89c0 (g4r_7f89c0)
 void WeaponSelector::CheckShowOnHUDChange()
 {
-    g4r_7f89c0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_7f89c0(this);
 }
 
 // Binary VA: 0x7f3f70
@@ -585,7 +585,7 @@ void WeaponSelector::OnProcessTouch(int touchId)
 void WeaponSelector::OnProcessTouchRelease(int touchId)
 {
     (void)touchId;
-    g4r_801a50(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_801a50(this);
 }
 
 // Binary VA: 0x7fa880 (g4r_7fa880)
@@ -599,8 +599,8 @@ void WeaponSelector::UpdateAmmoText()
 void WeaponSelector::SetWeapon(Weapon *weapon)
 {
     g4r_8016c0(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(weapon))); // G4_PTR32
+        this,
+        weapon);
 }
 
 // Binary VA: 0x801830

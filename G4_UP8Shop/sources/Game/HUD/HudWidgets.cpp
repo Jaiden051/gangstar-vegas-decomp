@@ -4,7 +4,7 @@
 #include <cstring>
 
 extern "C" {
-int32_t g4r_80c950(int32_t g4p_a1);
+int32_t g4r_80c950(void *g4p_a1);
 }
 
 namespace {
@@ -226,7 +226,7 @@ SniperCrosshair::~SniperCrosshair() = default;
 void SniperCrosshair::update(int dt)
 {
     (void)dt;
-    g4r_80c950(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_80c950(this);
 }
 
 // ============================================================================

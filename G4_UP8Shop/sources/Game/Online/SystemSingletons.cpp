@@ -9,7 +9,7 @@
 #include <new>
 #include <sys/mman.h>
 
-extern "C" int32_t g4r_53c740(int32_t g4p_a1);
+extern "C" int32_t g4r_53c740(void *g4p_a1);
 extern "C" uint32_t *g4r_902f90(uint32_t *g4p_a1);
 
 namespace {
@@ -260,7 +260,7 @@ GameDataFilesMgr::GameDataFilesMgr()
 {
     void *cppVptr = nullptr;
     std::memcpy(&cppVptr, this, sizeof(cppVptr));
-    g4r_53c740(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_53c740(this);
     std::memcpy(this, &cppVptr, sizeof(cppVptr));
 }
 

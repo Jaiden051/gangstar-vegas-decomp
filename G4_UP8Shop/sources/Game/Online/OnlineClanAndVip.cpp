@@ -16,12 +16,12 @@ char *emptyCowRep()
 
 void initRbTreeAt(uintptr_t base, uint32_t offset)
 {
-    uint32_t *hdr = reinterpret_cast<uint32_t *>(base + offset);
-    hdr[0] = 0;
-    hdr[1] = 0;
-    hdr[2] = static_cast<uint32_t>(base + offset); // G4_PTR32
-    hdr[3] = static_cast<uint32_t>(base + offset); // G4_PTR32
-    hdr[4] = 0;
+    void **hdr = reinterpret_cast<void **>(base + offset);
+    hdr[0] = nullptr;
+    hdr[1] = nullptr;
+    hdr[2] = hdr;
+    hdr[3] = hdr;
+    hdr[4] = nullptr;
 }
 
 } // namespace
@@ -130,7 +130,7 @@ OfflineStoreManager::OfflineStoreManager()
     *reinterpret_cast<int32_t *>(base + 252) = 0;
     sub_A77410(reinterpret_cast<void *>(base + 256), 1, 1, "OfflineStoreTimer");
     std::memset(reinterpret_cast<void *>(base + 336), 0, 80);
-    *reinterpret_cast<uint32_t *>(base + 332) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&unk_213B814)); // G4_PTR32
+    *reinterpret_cast<void **>(base + 332) = &unk_213B814;
     sub_A73270(reinterpret_cast<uint32_t *>(base + 264), reinterpret_cast<__m128i *>(this));
     for (int i = 0; i < 10; ++i)
     {
@@ -355,15 +355,15 @@ void AvatarCacheManager::VerifyLayout()
 AvatarCacheManager::AvatarCacheManager()
 {
     const uintptr_t base = reinterpret_cast<uintptr_t>(this);
-    *reinterpret_cast<uint32_t *>(base + 4) = static_cast<uint32_t>(base + 4);   // G4_PTR32
-    *reinterpret_cast<uint32_t *>(base + 8) = static_cast<uint32_t>(base + 4);   // G4_PTR32
-    *reinterpret_cast<uint32_t *>(base + 12) = static_cast<uint32_t>(base + 12); // G4_PTR32
-    *reinterpret_cast<uint32_t *>(base + 16) = static_cast<uint32_t>(base + 12); // G4_PTR32
+    *reinterpret_cast<void **>(base + 4) = reinterpret_cast<void *>(base + 4);
+    *reinterpret_cast<void **>(base + 8) = reinterpret_cast<void *>(base + 4);
+    *reinterpret_cast<void **>(base + 12) = reinterpret_cast<void *>(base + 12);
+    *reinterpret_cast<void **>(base + 16) = reinterpret_cast<void *>(base + 12);
     for (uint32_t off = 20; off <= 44; off += 4)
         *reinterpret_cast<uint32_t *>(base + off) = 0;
-    *reinterpret_cast<uint32_t *>(base + 56) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&unk_213B814)); // G4_PTR32
-    *reinterpret_cast<uint32_t *>(base + 60) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&unk_213B814)); // G4_PTR32
-    *reinterpret_cast<uint32_t *>(base + 64) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&unk_213B814)); // G4_PTR32
+    *reinterpret_cast<void **>(base + 56) = &unk_213B814;
+    *reinterpret_cast<void **>(base + 60) = &unk_213B814;
+    *reinterpret_cast<void **>(base + 64) = &unk_213B814;
     *reinterpret_cast<uint32_t *>(base + 48) = 0;
     *reinterpret_cast<uint8_t *>(base + 52) = 0;
     *reinterpret_cast<int32_t *>(base + 68) = -1;
@@ -381,19 +381,19 @@ AvatarCacheManager::AvatarCacheManager()
     *reinterpret_cast<uint32_t *>(base + 140) = 8;
     const uintptr_t mapMem = static_cast<uintptr_t>(opNew(0x20u));
     const uint32_t mapSz = *reinterpret_cast<uint32_t *>(base + 140);
-    *reinterpret_cast<uint32_t *>(base + 136) = static_cast<uint32_t>(mapMem); // G4_PTR32
+    *reinterpret_cast<void **>(base + 136) = reinterpret_cast<void *>(mapMem);
     int *midNode = reinterpret_cast<int *>(mapMem + ((2 * mapSz - 2) & 0xFFFFFFFCu));
     *midNode = opNew(0x200u);
-    *reinterpret_cast<uint32_t *>(base + 156) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(midNode)); // G4_PTR32
+    *reinterpret_cast<void **>(base + 156) = midNode;
     const uint32_t buf = static_cast<uint32_t>(*midNode);
-    *reinterpret_cast<uint32_t *>(base + 172) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(midNode)); // G4_PTR32
+    *reinterpret_cast<void **>(base + 172) = midNode;
     *reinterpret_cast<uint32_t *>(base + 148) = buf;
     *reinterpret_cast<uint32_t *>(base + 152) = buf + 512;
     *reinterpret_cast<uint32_t *>(base + 144) = buf;
     *reinterpret_cast<uint32_t *>(base + 164) = buf;
     *reinterpret_cast<uint32_t *>(base + 160) = buf;
     *reinterpret_cast<uint32_t *>(base + 168) = buf + 512;
-    *reinterpret_cast<uint32_t *>(base + 200) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&unk_213B814)); // G4_PTR32
+    *reinterpret_cast<void **>(base + 200) = &unk_213B814;
     initRbTreeAt(base, 180);
     glf::Mutex::Construct(static_cast<int>(base + 204), 0); // G4_PTR32
 
@@ -523,7 +523,7 @@ AvatarCacheManager::~AvatarCacheManager()
     uint32_t *list12 = *reinterpret_cast<uint32_t **>(base + 12);
     while (list12 != reinterpret_cast<uint32_t *>(base + 12))
     {
-        uint32_t *next = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(*list12)); // G4_PTR32
+        uint32_t *next = *reinterpret_cast<uint32_t **>(list12);
         Json::Value::Destroy(reinterpret_cast<Json::Value::Self *>(list12 + 2));
         opDelete(list12);
         list12 = next;
@@ -531,7 +531,7 @@ AvatarCacheManager::~AvatarCacheManager()
     uint32_t *list4 = *reinterpret_cast<uint32_t **>(base + 4);
     while (list4 != reinterpret_cast<uint32_t *>(base + 4))
     {
-        uint32_t *next = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(*list4)); // G4_PTR32
+        uint32_t *next = *reinterpret_cast<uint32_t **>(list4);
         Json::Value::Destroy(reinterpret_cast<Json::Value::Self *>(list4 + 2));
         opDelete(list4);
         list4 = next;
@@ -561,7 +561,7 @@ ClanServiceManager::ClanServiceManager()
         *reinterpret_cast<uint32_t *>(slot + 40) = 0;
         *reinterpret_cast<uint32_t *>(slot + 44) = 0;
         *reinterpret_cast<uint32_t *>(slot + 48) = 0;
-        *reinterpret_cast<uint32_t *>(slot + 52) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&unk_213B814)); // G4_PTR32
+        *reinterpret_cast<void **>(slot + 52) = &unk_213B814;
         *reinterpret_cast<int32_t *>(slot + 56) = -1;
         *reinterpret_cast<uint32_t *>(slot + 60) = 0;
         *reinterpret_cast<uint32_t *>(slot + 64) = 0;
@@ -581,7 +581,7 @@ ClanServiceManager::ClanServiceManager()
         *reinterpret_cast<int32_t *>(slot + 92) = -1;
         *reinterpret_cast<uint32_t *>(slot + 96) = 0;
         *reinterpret_cast<uint32_t *>(slot + 100) = 0;
-        *reinterpret_cast<uint32_t *>(slot + 104) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&unk_213B814)); // G4_PTR32
+        *reinterpret_cast<void **>(slot + 104) = &unk_213B814;
         *reinterpret_cast<uint32_t *>(slot + 108) = 0;
         *reinterpret_cast<uint32_t *>(slot + 112) = 0;
         *reinterpret_cast<uint32_t *>(slot + 116) = 0;
@@ -598,14 +598,14 @@ ClanServiceManager::ClanServiceManager()
     glf::Mutex::Construct(static_cast<int>(base + 1112), 0); // G4_PTR32
 
     for (int i = 0; i < 9; ++i)
-        *reinterpret_cast<uint32_t *>(base + 4u + 120u * static_cast<uint32_t>(i)) = static_cast<uint32_t>(base); // G4_PTR32
+        *reinterpret_cast<void **>(base + 4u + 120u * static_cast<uint32_t>(i)) = this;
 }
 
 // Binary VA: 0x573a50 (D1) / 0x573d90 (D0)
 ClanServiceManager::~ClanServiceManager()
 {
     uint32_t *self = reinterpret_cast<uint32_t *>(this);
-    auto *conn = reinterpret_cast<glwebtools::UrlConnection::Self *>(static_cast<uintptr_t>(self[271])); // G4_PTR32
+    auto *conn = *reinterpret_cast<glwebtools::UrlConnection::Self **>(self + 271);
     if (conn != nullptr)
     {
         sub_A70AD0(conn);
@@ -785,7 +785,7 @@ VipCrmManager::VipCrmManager()
     initRbTreeAt(base, 44);
     *reinterpret_cast<uint32_t *>(base + 64) = 0;
     *reinterpret_cast<uint32_t *>(base + 68) = 0;
-    *reinterpret_cast<uint32_t *>(base + 72) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&dword_213B814)); // G4_PTR32
+    *reinterpret_cast<void **>(base + 72) = &dword_213B814;
     std::memset(reinterpret_cast<void *>(base + 108), 0, 96);
     *reinterpret_cast<uint32_t *>(base + 204) = 0;
     *reinterpret_cast<uint32_t *>(base + 208) = 0;

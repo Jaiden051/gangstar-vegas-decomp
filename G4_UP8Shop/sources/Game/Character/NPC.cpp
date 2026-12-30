@@ -6,8 +6,8 @@
 #include <cstring>
 
 extern "C" {
-char      g4r_910b50(int32_t g4p_a1, int32_t g4p_a2);
-uint32_t *g4r_9e54b0(int32_t g4p_a1);
+char      g4r_910b50(void *g4p_a1, int32_t g4p_a2);
+uint32_t *g4r_9e54b0(void *g4p_a1);
 }
 
 void NPC::VerifyLayout()
@@ -78,7 +78,7 @@ void NPC::PostLoadProperties()
 // [2..3] Binary VA: 0x8df810 (D1) / 0x8e1130 (D0), -12 thunks (0x8df800 / 0x8e1120)
 NPC::~NPC()
 {
-    g4r_9e54b0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_9e54b0(this);
     m_npcFlags = 0;
     vox::EmitterHandle::Destroy(reinterpret_cast<vox::EmitterHandle::Self *>(&m_npcVoiceEmitter));
     g4_std::string::Destroy(&m_initialBehavior);
@@ -106,7 +106,7 @@ void NPC::WarmUp()
 // [6] Binary VA: 0x910b50 (g4r_910b50)
 void NPC::Update(int32_t dt)
 {
-    g4r_910b50(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), dt); // G4_PTR32
+    g4r_910b50(this, dt);
 }
 
 // [7] Binary VA: 0x8dd650

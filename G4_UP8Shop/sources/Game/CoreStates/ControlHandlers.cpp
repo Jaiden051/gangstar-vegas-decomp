@@ -5,9 +5,9 @@
 
 #include <cstring>
 
-extern "C" void g4r_9da090(int32_t g4p_a1, float *g4p_a2);
-extern "C" int32_t g4r_9ce6b0(int32_t g4p_a1);
-extern "C" int32_t *g4r_c00920(int32_t g4p_a1, int32_t g4p_a2);
+extern "C" void g4r_9da090(void *g4p_a1, float *g4p_a2);
+extern "C" int32_t g4r_9ce6b0(void *g4p_a1);
+extern "C" int32_t *g4r_c00920(void *g4p_a1, const void *g4p_a2);
 
 // ============================================================================
 // 1. IControlHandler
@@ -61,14 +61,14 @@ OnFootControlHandler::~OnFootControlHandler()
 void OnFootControlHandler::onEvent(const IEvent *evt, const EventManager *)
 {
     g4r_9da090(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         reinterpret_cast<float *>(const_cast<IEvent *>(evt)));
 }
 
 // Binary VA: 0x9ce6b0 -> g4r_9ce6b0
 void OnFootControlHandler::enter(float, bool)
 {
-    g4r_9ce6b0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_9ce6b0(this);
 }
 
 void OnFootControlHandler::exit()
@@ -251,8 +251,7 @@ FlyingControlHandler::~FlyingControlHandler()
 void FlyingControlHandler::onEvent(const IEvent *evt, const EventManager *)
 {
     g4r_c00920(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(evt))); // G4_PTR32
+        this, evt);
 }
 
 void FlyingControlHandler::enter(float transitionTime, bool)

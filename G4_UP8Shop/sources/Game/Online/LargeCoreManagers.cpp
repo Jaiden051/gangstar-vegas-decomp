@@ -7,7 +7,7 @@
 #include <cstring>
 #include <new>
 
-extern "C" int32_t g4r_630bf0(int32_t g4p_a1);
+extern "C" int32_t g4r_630bf0(void *g4p_a1);
 
 namespace {
 
@@ -88,7 +88,7 @@ StoryManager::StoryManager()
 {
     void *cppVptr = nullptr;
     std::memcpy(&cppVptr, this, sizeof(cppVptr));
-    g4r_630bf0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_630bf0(this);
     std::memcpy(this, &cppVptr, sizeof(cppVptr));
 }
 

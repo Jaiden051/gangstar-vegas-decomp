@@ -9,17 +9,17 @@
 // Note: CColladaFactory::v_createModularSkin4 [44] already binds to g4r_d32a10 in GlitchColladaTypes.cpp.
 // ============================================================================
 extern "C" {
-char *g4r_654c80(int32_t g4p_a1, int32_t g4p_a2, void **g4p_a3, char **g4p_a4, int32_t g4p_a5, uint32_t *g4p_a6, uint32_t *g4p_a7);
-int32_t *g4r_654d40(int32_t *g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
-int32_t g4r_654db0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
-int32_t g4r_654df0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
-int32_t g4r_654e40(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
-int32_t g4r_654ea0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
-int32_t g4r_654f00(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, uint32_t *g4p_a4);
-uint32_t *g4r_654f50(uint32_t *g4p_a1, int32_t g4p_a2, char *g4p_a3, char *g4p_a4, int32_t g4p_a5);
-uint32_t *g4r_654fc0(uint32_t *g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
-char *g4r_655030(int32_t g4p_a1, int32_t g4p_a2, void **g4p_a3, char **g4p_a4, int32_t g4p_a5, uint32_t *g4p_a6, uint32_t *g4p_a7);
-uint32_t *g4r_888fb0(uint32_t *g4p_a2, int32_t g4p_a3, uint32_t *g4p_a4, int32_t g4p_a5);
+char *g4r_654c80(void *g4p_a1, const void *g4p_a2, void **g4p_a3, char **g4p_a4, void *g4p_a5, uint32_t *g4p_a6, uint32_t *g4p_a7);
+int32_t *g4r_654d40(int32_t *g4p_a1, void *g4p_a2, const void *g4p_a3, const void *g4p_a4, void *g4p_a5);
+int32_t g4r_654db0(void *g4p_a1, void *g4p_a2, const void *g4p_a3, void *g4p_a4);
+int32_t g4r_654df0(void *g4p_a1, void *g4p_a2, const void *g4p_a3, void *g4p_a4, void *g4p_a5);
+int32_t g4r_654e40(void *g4p_a1, void *g4p_a2, const void *g4p_a3, void *g4p_a4);
+int32_t g4r_654ea0(void *g4p_a1, void *g4p_a2, const void *g4p_a3, void *g4p_a4);
+int32_t g4r_654f00(void *g4p_a1, const void *g4p_a2, void *g4p_a3, uint32_t *g4p_a4);
+uint32_t *g4r_654f50(uint32_t *g4p_a1, void *g4p_a2, char *g4p_a3, char *g4p_a4, const void *g4p_a5);
+uint32_t *g4r_654fc0(uint32_t *g4p_a1, void *g4p_a2, const void *g4p_a3, void *g4p_a4, void *g4p_a5);
+char *g4r_655030(void *g4p_a1, const void *g4p_a2, void **g4p_a3, char **g4p_a4, void *g4p_a5, uint32_t *g4p_a6, uint32_t *g4p_a7);
+uint32_t *g4r_888fb0(uint32_t *g4p_a2, const void *g4p_a3, uint32_t *g4p_a4, int32_t g4p_a5);
 }
 
 // ============================================================================
@@ -339,47 +339,47 @@ template class CustomColladaFactory<0, 1, 1>;
 // --- CustomColladaFactory<0, 1, 24> ---
 template <> G4GlitchIntrusivePtrSret CustomColladaFactory<0, 1, 24>::v_createImage(const void *db, void *drv, void *img) {
     G4GlitchIntrusivePtrSret ret{};
-    g4r_654fc0(reinterpret_cast<uint32_t *>(&ret), static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(db)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(drv)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(img)));
+    g4r_654fc0(reinterpret_cast<uint32_t *>(&ret), this, db, drv, img);
     return ret;
 }
 
 template <> G4ColladaStringSret CustomColladaFactory<0, 1, 24>::v_getEffectName(const void *db, const char *a, const char *b) {
     G4ColladaStringSret ret{};
-    g4r_654f50(reinterpret_cast<uint32_t *>(&ret), static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), reinterpret_cast<char *>(const_cast<void *>(db)), const_cast<char *>(a), static_cast<int32_t>(reinterpret_cast<uintptr_t>(b)));
+    g4r_654f50(reinterpret_cast<uint32_t *>(&ret), this, reinterpret_cast<char *>(const_cast<void *>(db)), const_cast<char *>(a), b);
     return ret;
 }
 
 template <> void CustomColladaFactory<0, 1, 24>::v_getSamplerState(const void *db, void *texPtr, void *samplerState) {
-    g4r_654f00(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(db)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(texPtr)), reinterpret_cast<uint32_t *>(samplerState));
+    g4r_654f00(this, db, texPtr, reinterpret_cast<uint32_t *>(samplerState));
 }
 
 template <> G4ColladaBufferConfig CustomColladaFactory<0, 1, 24>::v_getVertexBufferConfig(const void *db, void *geom) {
     G4ColladaBufferConfig ret{};
-    g4r_654ea0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(&ret)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(db)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(geom)));
+    g4r_654ea0(&ret, this, db, geom);
     return ret;
 }
 
 template <> G4ColladaBufferConfig CustomColladaFactory<0, 1, 24>::v_getIndexBufferConfig(const void *db, void *geom) {
     G4ColladaBufferConfig ret{};
-    g4r_654e40(static_cast<int32_t>(reinterpret_cast<uintptr_t>(&ret)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(db)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(geom)));
+    g4r_654e40(&ret, this, db, geom);
     return ret;
 }
 
 template <> G4GlitchIntrusivePtrSret CustomColladaFactory<0, 1, 24>::v_createGeometry(const void *db, void *drv, void *geom) {
     G4GlitchIntrusivePtrSret ret{};
-    g4r_654df0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(&ret)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(db)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(drv)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(geom)));
+    g4r_654df0(&ret, this, db, drv, geom);
     return ret;
 }
 
 template <> G4GlitchIntrusivePtrSret CustomColladaFactory<0, 1, 24>::v_createNode(const void *db, void *node) {
     G4GlitchIntrusivePtrSret ret{};
-    g4r_654db0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(&ret)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(db)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(node)));
+    g4r_654db0(&ret, this, db, node);
     return ret;
 }
 
 template <> G4GlitchIntrusivePtrSret CustomColladaFactory<0, 1, 24>::v_createMeshNode(const void *db, const void *meshPtr, void *extra) {
     G4GlitchIntrusivePtrSret ret{};
-    g4r_654d40(reinterpret_cast<int32_t *>(&ret), static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(db)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(meshPtr)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(extra)));
+    g4r_654d40(reinterpret_cast<int32_t *>(&ret), this, db, meshPtr, extra);
     return ret;
 }
 
@@ -390,7 +390,7 @@ template <> G4GlitchIntrusivePtrSret CustomColladaFactory<0, 1, 24>::v_createSce
 }
 
 template <> void CustomColladaFactory<0, 1, 24>::v_getShaderCompilerOptions(const void *db, void *eff, void *tech, void *pass, void *outA, void *outB) {
-    g4r_654c80(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(db)), reinterpret_cast<void **>(eff), reinterpret_cast<char **>(tech), static_cast<int32_t>(reinterpret_cast<uintptr_t>(pass)), reinterpret_cast<uint32_t *>(outA), reinterpret_cast<uint32_t *>(outB));
+    g4r_654c80(this, db, reinterpret_cast<void **>(eff), reinterpret_cast<char **>(tech), pass, reinterpret_cast<uint32_t *>(outA), reinterpret_cast<uint32_t *>(outB));
 }
 
 template class CustomColladaFactory<0, 1, 24>;
@@ -508,7 +508,7 @@ template <> G4GlitchIntrusivePtrSret CustomColladaFactory<0, 1, 28>::v_createSce
 }
 
 template <> void CustomColladaFactory<0, 1, 28>::v_getShaderCompilerOptions(const void *db, void *eff, void *tech, void *pass, void *outA, void *outB) {
-    g4r_655030(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(db)), reinterpret_cast<void **>(eff), reinterpret_cast<char **>(tech), static_cast<int32_t>(reinterpret_cast<uintptr_t>(pass)), reinterpret_cast<uint32_t *>(outA), reinterpret_cast<uint32_t *>(outB));
+    g4r_655030(this, db, reinterpret_cast<void **>(eff), reinterpret_cast<char **>(tech), pass, reinterpret_cast<uint32_t *>(outA), reinterpret_cast<uint32_t *>(outB));
 }
 
 template class CustomColladaFactory<0, 1, 28>;
@@ -802,7 +802,7 @@ G4GlitchIntrusivePtrSret CCustomResFactory::v_createImage(const void *db, void *
 }
 G4GlitchIntrusivePtrSret CCustomResFactory::v_createAnimationSet(const void *db, const void *pkg) const {
     G4GlitchIntrusivePtrSret ret{};
-    g4r_888fb0(reinterpret_cast<uint32_t *>(&ret), static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), reinterpret_cast<uint32_t *>(const_cast<void *>(db)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(pkg)));
+    g4r_888fb0(reinterpret_cast<uint32_t *>(&ret), this, reinterpret_cast<uint32_t *>(const_cast<void *>(db)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(pkg)));
     return ret;
 }
 G4GlitchIntrusivePtrSret CCustomResFactory::v_createAnimatorBlender(const void *db, const void *animSet, uint32_t type) {

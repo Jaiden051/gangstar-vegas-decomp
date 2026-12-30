@@ -6,7 +6,7 @@
 #include <cstdint>
 
 extern "C" {
-void      g4r_eba370(int32_t g4p_a1);
+void      g4r_eba370(void *g4p_a1);
 int32_t   g4r_e9d330(void);
 int32_t   g4r_e9d340(uint32_t *g4p_this);
 int32_t  *g4r_ea58d0(uint32_t *g4p_this, uint32_t *g4p_a2);
@@ -98,7 +98,7 @@ ISceneNodeFactory::~ISceneNodeFactory() = default;
 // [0..1] D1: 0xeba370, D0: 0xeba450
 IShadowReceiverTarget::~IShadowReceiverTarget()
 {
-    g4r_eba370(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_eba370(this);
 }
 
 // [3] 0xe9d330

@@ -5,17 +5,17 @@
 #include <cstring>
 
 extern "C" {
-int32_t g4r_81fc80(int32_t g4p_a1);
-int32_t g4r_81f550(int32_t g4p_a1);
-int32_t g4r_81f080(int32_t g4p_a1);
-int32_t g4r_81eff0(int32_t g4p_a1);
-void g4r_822df0(int32_t g4p_a1);
-int32_t g4r_81fb10(int32_t g4p_a1);
-int32_t g4r_81ef80(int32_t g4p_a1);
+int32_t g4r_81fc80(void *g4p_a1);
+int32_t g4r_81f550(void *g4p_a1);
+int32_t g4r_81f080(void *g4p_a1);
+int32_t g4r_81eff0(void *g4p_a1);
+void g4r_822df0(void *g4p_a1);
+int32_t g4r_81fb10(void *g4p_a1);
+int32_t g4r_81ef80(void *g4p_a1);
 int32_t g4r_81f3f0(uint32_t *g4p_a1, int32_t g4p_a2);
-int32_t g4r_81f260(int32_t g4p_a1);
-void g4r_82c060(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
-int32_t g4r_82f080(int32_t g4p_a1, int32_t g4p_a2);
+int32_t g4r_81f260(void *g4p_a1);
+void g4r_82c060(void *g4p_a1, int32_t g4p_a2, void *g4p_a3);
+int32_t g4r_82f080(void *g4p_a1, void *g4p_a2);
 }
 
 namespace {
@@ -69,13 +69,13 @@ ArmorPack::~ArmorPack() = default;
 void ArmorPack::update(int dt)
 {
     (void)dt;
-    g4r_81fc80(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_81fc80(this);
 }
 
 // Binary VA: 0x81f550 (g4r_81f550)
 void ArmorPack::updateFont()
 {
-    g4r_81f550(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_81f550(this);
 }
 
 // Binary VA: 0x822670 (kept in TU12)
@@ -110,20 +110,20 @@ HealthPack::~HealthPack() = default;
 void HealthPack::update(int dt)
 {
     (void)dt;
-    g4r_81f080(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_81f080(this);
 }
 
 // Binary VA: 0x81eff0 (g4r_81eff0)
 void HealthPack::updateFont()
 {
-    g4r_81eff0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_81eff0(this);
 }
 
 // Binary VA: 0x822df0 (g4r_822df0)
 void HealthPack::OnProcessTouchRelease(int touchId)
 {
     (void)touchId;
-    g4r_822df0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_822df0(this);
 }
 
 // ============================================================================
@@ -151,13 +151,13 @@ RepairKit::~RepairKit() = default;
 void RepairKit::update(int dt)
 {
     (void)dt;
-    g4r_81fb10(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_81fb10(this);
 }
 
 // Binary VA: 0x81ef80 (g4r_81ef80)
 void RepairKit::updateFont()
 {
-    g4r_81ef80(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_81ef80(this);
 }
 
 // Binary VA: 0x8221d0
@@ -209,7 +209,7 @@ void AttackButton::update(int dt)
 // Binary VA: 0x81f260 (g4r_81f260)
 void AttackButton::Poke()
 {
-    g4r_81f260(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_81f260(this);
 }
 
 // Binary VA: 0x81f390
@@ -442,9 +442,9 @@ void DirectionIndicator::OnDetachObject(int index)
 void DirectionIndicator::UpdateValues(int dt, TargetInfo &info)
 {
     g4r_82c060(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)),
+        this,
         dt,
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(&info))); // G4_PTR32
+        &info);
 }
 
 // Binary VA: 0x82d6c0 (kept in TU12)
@@ -460,8 +460,8 @@ void DirectionIndicator::InitTargetInfo(TargetInfo &info, LevelObject *obj)
 void DirectionIndicator::ResetTargetData(TargetInfo &info)
 {
     g4r_82f080(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(&info))); // G4_PTR32
+        this,
+        &info);
 }
 
 // Binary VA: 0x82f810

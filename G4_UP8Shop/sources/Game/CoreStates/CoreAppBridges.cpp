@@ -8,10 +8,10 @@
 #include <cstddef>
 #include <cstdint>
 
-extern "C" int32_t g4r_5eca40(int32_t g4p_a1);
-extern "C" int32_t g4r_6020a0(int32_t g4p_a1, int32_t g4p_a2, uint32_t *g4p_a3);
-extern "C" int32_t g4r_7b6610(int32_t g4p_a1);
-extern "C" void g4r_812060(uint32_t *g4p_a1, uint32_t g4p_a2);
+extern "C" int32_t g4r_5eca40(void *g4p_a1);
+extern "C" int32_t g4r_6020a0(void *g4p_a1, int32_t g4p_a2, uint32_t *g4p_a3);
+extern "C" int32_t g4r_7b6610(void *g4p_a1);
+extern "C" void g4r_812060(uint32_t *g4p_a1, void *g4p_a2);
 
 namespace {
 
@@ -114,7 +114,7 @@ OnBatchEventCallback::~OnBatchEventCallback()
 void OnBatchEventCallback::operator()(uint32_t eventId, const void *matPtr)
 {
     g4r_6020a0(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         static_cast<int32_t>(eventId),
         reinterpret_cast<uint32_t *>(const_cast<void *>(matPtr)));
 }
@@ -162,7 +162,7 @@ WorldPart::WorldPart()
     const uint32_t cb0Vptr = *reinterpret_cast<uint32_t *>(&m_batchCallback0);
     const uint32_t cb1Vptr = *reinterpret_cast<uint32_t *>(&m_batchCallback1);
 
-    g4r_5eca40(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_5eca40(this);
 
     baseWords[0] = primaryVptr;
     baseWords[3] = lodVptr;
@@ -380,7 +380,7 @@ SwfMinimapHud::SwfMinimapHud(IGraphicHUD *hud)
     uint32_t *const words = reinterpret_cast<uint32_t *>(this);
     const uint32_t savedVptr = words[0];
 
-    g4r_812060(words, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(hud))); // G4_PTR32
+    g4r_812060(words, hud);
 
     words[0] = savedVptr;
 }
@@ -444,7 +444,7 @@ VFX::~VFX()
         sub_7A98F0(reinterpret_cast<uint32_t *>(this));
         if (m_ptr11C != nullptr)
         {
-            g4r_7b6610(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+            g4r_7b6610(this);
         }
     }
 

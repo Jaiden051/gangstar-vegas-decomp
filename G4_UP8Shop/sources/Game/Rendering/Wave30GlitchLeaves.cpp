@@ -8,7 +8,7 @@
 
 extern "C" {
 int32_t *g4r_875f90(int32_t *g4p__1A8, char *g4p_a2, char *g4p_a3);
-int32_t  g4r_88cb30(int32_t g4p_a1);
+int32_t  g4r_88cb30(void *g4p_a1);
 
 // Bind exact TU15 symbols cleanly without template spelling drift.
 int *g4_sub_875210(void *sret, void *self, void *fn)
@@ -189,7 +189,7 @@ G4GlitchCowStringSret CCustomFileSystem::getAbsolutePath(const G4GlitchCowString
 }
 
 int32_t CCustomFileSystem::v_slot30() {
-    return g4r_88cb30(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return g4r_88cb30(this);
 }
 
 void CCustomFileSystem::v_listDirectory(const char *dir, void *outVec) {

@@ -6,11 +6,11 @@
 #include <cstdint>
 
 extern "C" {
-uint32_t *g4r_79c460(uint32_t *g4p_a1, int32_t g4p_a2, char *g4p_haystack);
-uint32_t *g4r_79c7d0(uint32_t *g4p_a1, int32_t g4p_a2, char *g4p_a3);
+uint32_t *g4r_79c460(uint32_t *g4p_a1, void *g4p_a2, char *g4p_haystack);
+uint32_t *g4r_79c7d0(uint32_t *g4p_a1, void *g4p_a2, char *g4p_a3);
 void      g4r_809a10(int32_t g4p_a1);
-int32_t   g4r_813200(int32_t g4p_a1);
-void      g4r_8036c0(int32_t g4p_a1, char *g4p_a2, uint32_t *g4p_a3, int32_t *g4p_a4, char *g4p_a5, int32_t g4p_a6);
+int32_t   g4r_813200(void *g4p_a1);
+void      g4r_8036c0(void *g4p_a1, char *g4p_a2, uint32_t *g4p_a3, int32_t *g4p_a4, char *g4p_a5, const void *g4p_a6);
 int32_t   g4r_80b250(float *g4p_a1, float *g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
 
 // DFD declares sub_1904890 variadically; bind exact TU-defined symbol _Z11sub_1904890i.
@@ -73,16 +73,16 @@ G4Sret12 SwfHostInterface::getListOfFaces() {
 G4GameSwfPtrSret SwfHostInterface::getTexture(const void *name, void *ctx) {
     (void)ctx;
     G4GameSwfPtrSret ret;
-    g4r_79c460(&ret.v, static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)),
-               const_cast<char *>(static_cast<const char *>(name))); // G4_PTR32
+    g4r_79c460(&ret.v, this,
+               const_cast<char *>(static_cast<const char *>(name)));
     return ret;
 }
 
 G4GameSwfPtrSret SwfHostInterface::v_getTexture(const void *name, void *ctx) {
     (void)ctx;
     G4GameSwfPtrSret ret;
-    g4r_79c7d0(&ret.v, static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)),
-               const_cast<char *>(static_cast<const char *>(name))); // G4_PTR32
+    g4r_79c7d0(&ret.v, this,
+               const_cast<char *>(static_cast<const char *>(name)));
     return ret;
 }
 
@@ -117,7 +117,7 @@ void SwfHud::Initialize() {
 }
 
 void SwfHud::Finalize() {
-    g4r_813200(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_813200(this);
 }
 
 void SwfHud::ReleaseControllerId(int32_t id) {
@@ -135,12 +135,12 @@ bool SwfHud::IsVisible(const char *name, const char *ctx) {
 void SwfHud::CallMethod(const char *name, const char *method,
                         const int32_t &argc, const char *ctx,
                         const int32_t *args) {
-    g4r_8036c0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+    g4r_8036c0(this,
                const_cast<char *>(name),
                reinterpret_cast<uint32_t *>(const_cast<char *>(method)),
                const_cast<int32_t *>(&argc),
                const_cast<char *>(ctx),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(args))); // G4_PTR32
+               args);
 }
 
 void SwfHud::Execute(const char *name, bool flag, const char *arg, const char *ctx) {

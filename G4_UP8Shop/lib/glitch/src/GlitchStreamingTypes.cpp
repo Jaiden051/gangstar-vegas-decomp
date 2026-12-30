@@ -13,23 +13,23 @@ void g4r_cdce30(uint32_t *g4p_this);
 int32_t g4r_cdd4d0(uint32_t *g4p_this);
 void g4r_cdd500(uint32_t *g4p_this);
 void g4r_cdd630(uint32_t *g4p_this);
-void g4r_cddc80(uint32_t *g4p_arg0_2, void *g4p_a2, void *g4p_a3, int32_t g4p_a4);
+void g4r_cddc80(uint32_t *g4p_arg0_2, void *g4p_a2, void *g4p_a3, const void *g4p_a4);
 int32_t *g4r_cdddf0(uint32_t *g4p_this, uint32_t g4p_a2, uint32_t g4p_a3, char *g4p_a4, uint32_t *g4p_a5);
 int32_t *g4r_cdded0(uint32_t *g4p_this, uint32_t g4p_a2, uint32_t g4p_a3, char *g4p_a4, uint32_t *g4p_a5);
 int32_t *g4r_cddfb0(uint32_t *g4p_this, uint32_t g4p_a2, uint32_t g4p_a3, char *g4p_a4, uint32_t *g4p_a5);
 int32_t g4r_cde220(uint32_t *g4p_this, void *g4p_a2, uint32_t *g4p_a3, void *g4p_a4, uint32_t *g4p_a5);
 int32_t g4r_cde270(uint32_t *g4p_this, void *g4p_a2, uint32_t *g4p_a3, void *g4p_a4, uint32_t *g4p_a5);
-void g4r_cde2c0(int32_t g4p_var28, void *g4p_a2, void *g4p_a3, int32_t **g4p_a4);
-void g4r_cde3b0(int32_t g4p_var28, void *g4p_a2, void *g4p_a3, int32_t **g4p_a4);
-int32_t g4r_cde4a0(int32_t g4p_a1, int32_t *g4p_a2, int32_t *g4p_a3, uint8_t g4p_a4);
+void g4r_cde2c0(const void *g4p_var28, void *g4p_a2, void *g4p_a3, int32_t **g4p_a4);
+void g4r_cde3b0(const void *g4p_var28, void *g4p_a2, void *g4p_a3, int32_t **g4p_a4);
+int32_t g4r_cde4a0(const void *g4p_a1, int32_t *g4p_a2, int32_t *g4p_a3, uint8_t g4p_a4);
 int32_t g4r_ce0870(uint32_t *g4p_this);
-void g4r_ce08a0(uint32_t *g4p_a1, int32_t g4p_a2, uint32_t g4p_a3, int32_t g4p_a4, int32_t *g4p_a5);
-void g4r_ce0b80(uint32_t *g4p_a1, int32_t g4p_a2, uint32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
+void g4r_ce08a0(uint32_t *g4p_a1, const void *g4p_a2, uint32_t g4p_a3, const void *g4p_a4, int32_t *g4p_a5);
+void g4r_ce0b80(uint32_t *g4p_a1, const void *g4p_a2, uint32_t g4p_a3, const void *g4p_a4, const void *g4p_a5);
 uint32_t g4r_ce11b0(uint32_t *g4p_this, uint32_t *g4p_a2);
 int32_t g4r_ce2d50(int32_t g4p_a1, uint32_t *g4p_a2, uint32_t *g4p_a3, uint32_t *g4p_a4);
-int32_t g4r_ce2de0(int32_t g4p_a1, uint32_t *g4p_a2, uint32_t *g4p_a3, uint32_t *g4p_a4);
-uint8_t **g4r_ce34c0(int32_t g4p_var18, int32_t g4p_a2, uint8_t *g4p_a3, int32_t g4p_a4);
-int32_t g4r_ce3530(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
+int32_t g4r_ce2de0(const void *g4p_a1, uint32_t *g4p_a2, uint32_t *g4p_a3, uint32_t *g4p_a4);
+uint8_t **g4r_ce34c0(const void *g4p_var18, int32_t g4p_a2, uint8_t *g4p_a3, const void *g4p_a4);
+int32_t g4r_ce3530(const void *g4p_a1, const void *g4p_a2, const void *g4p_a3, const void *g4p_a4);
 int32_t g4r_ce47e0(uint32_t *g4p_a1, uint32_t g4p_a2, void *g4p_a3);
 int32_t g4r_ce4870(uint32_t *g4p_this, uint32_t *g4p_a2, uint32_t *g4p_a3);
 uint32_t *g4r_ce4cb0(int32_t g4p_a1, uint32_t *g4p_a2, uint32_t *g4p_a3, int32_t g4p_a4);
@@ -37,26 +37,26 @@ int32_t g4r_ce4d50(uint32_t *g4p_this, uint32_t *g4p_a2, uint32_t *g4p_a3);
 uint32_t *g4r_ce5920(uint32_t *g4p_this);
 int32_t g4r_ce5e00(uint32_t *g4p_a1, uint32_t g4p_a2, void *g4p_a3);
 int32_t g4r_ce5e90(uint32_t *g4p_this, uint32_t *g4p_a2, uint32_t *g4p_a3);
-uint8_t **g4r_ce6190(int32_t g4p_var18, int32_t g4p_a2, uint8_t *g4p_a3, int32_t g4p_a4);
+uint8_t **g4r_ce6190(const void *g4p_var18, int32_t g4p_a2, uint8_t *g4p_a3, const void *g4p_a4);
 int32_t *g4r_ce6200(uint32_t *g4p_this, uint32_t *g4p_a2, uint32_t *g4p_a3);
-uint8_t **g4r_ce64b0(int32_t g4p_var18, int32_t g4p_a2, uint8_t *g4p_a3, int32_t g4p_a4);
+uint8_t **g4r_ce64b0(const void *g4p_var18, int32_t g4p_a2, uint8_t *g4p_a3, const void *g4p_a4);
 int32_t *g4r_ce6520(uint32_t *g4p_this, uint32_t *g4p_a2, uint32_t *g4p_a3);
 int32_t g4r_ce7590(uint32_t *g4p_this);
 void g4r_ce92f0(uint32_t *g4p_this);
-void g4r_ce9b20(int32_t g4p_arg0, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
-uint32_t g4r_cea5b0(uint32_t *g4p_a1, int32_t g4p_a2);
+void g4r_ce9b20(const void *g4p_arg0, const void *g4p_a2, int32_t g4p_a3, const void *g4p_a4, const void *g4p_a5);
+uint32_t g4r_cea5b0(uint32_t *g4p_a1, const void *g4p_a2);
 void g4r_cea7e0(uint32_t *g4p_this, uint32_t *g4p_a2, uint32_t *g4p_a3);
-void g4r_cea940(int32_t g4p_a1, int32_t g4p_a2, uint32_t *g4p_a3);
-int32_t g4r_ceb2e0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
+void g4r_cea940(const void *g4p_a1, int32_t g4p_a2, uint32_t *g4p_a3);
+int32_t g4r_ceb2e0(const void *g4p_a1, int32_t g4p_a2, const void *g4p_a3, const void *g4p_a4);
 int32_t g4r_ceb380(uint32_t *g4p_this, uint32_t *g4p_a2, uint32_t *g4p_a3);
-uint8_t **g4r_cede40(int32_t g4p_a1, int32_t g4p_a2, uint8_t *g4p_a3, int32_t g4p_a4);
+uint8_t **g4r_cede40(const void *g4p_a1, int32_t g4p_a2, uint8_t *g4p_a3, const void *g4p_a4);
 int32_t g4r_cedec0(uint32_t *g4p_this, uint32_t *g4p_a2, uint32_t *g4p_a3);
-uint32_t g4r_ceedd0(uint32_t *g4p_a1, int32_t g4p_a2);
-uint32_t *g4r_ceee70(uint32_t *g4p_a1, int32_t g4p_a2, int32_t *g4p_a3, int32_t *g4p_a4);
+uint32_t g4r_ceedd0(uint32_t *g4p_a1, const void *g4p_a2);
+uint32_t *g4r_ceee70(uint32_t *g4p_a1, const void *g4p_a2, int32_t *g4p_a3, int32_t *g4p_a4);
 int32_t g4r_cef100(void);
-int32_t g4r_cef120(int32_t g4p_a1, int32_t g4p_a2);
+int32_t g4r_cef120(const void *g4p_a1, const void *g4p_a2);
 int32_t g4r_cef150(uint32_t *g4p_this);
-int32_t g4r_cef620(uint32_t *g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5, int32_t g4p_a6);
+int32_t g4r_cef620(uint32_t *g4p_a1, const void *g4p_a2, int32_t g4p_a3, const void *g4p_a4, int32_t g4p_a5, int32_t g4p_a6);
 void g4r_cf0890(uint32_t *g4p_this);
 void g4r_cf08e0(uint32_t *g4p_this);
 void g4r_cf0930(uint32_t *g4p_this);
@@ -215,7 +215,7 @@ void CLoadBDAEModule::addObjects(const void *begin, const void *end)
 }
 void CLoadBDAEModule::addObjects(uint32_t id, const void *data, const void *)
 {
-    g4r_cea940(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+    g4r_cea940(this,
                static_cast<int32_t>(id),
                const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(data)));
 }
@@ -243,8 +243,8 @@ CLodCache::~CLodCache()
 }
 void CLodCache::setCamera(const void *camera)
 {
-    g4r_cef120(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)),   // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(camera))); // G4_PTR32
+    g4r_cef120(this,
+               camera);
 }
 const void *CLodCache::getCamera() const
 {
@@ -268,10 +268,10 @@ void CLodPreloadStreamingModule::addObjects(const void *begin, const void *end)
 }
 void CLodPreloadStreamingModule::addObjects(uint32_t id, const void *data, const void *reg)
 {
-    g4r_ceb2e0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+    g4r_ceb2e0(this,
                static_cast<int32_t>(id),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(data)), // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(reg))); // G4_PTR32
+               data,
+               reg);
 }
 void CLodPreloadStreamingModule::removeObjects(const void *begin, const void *end)
 {
@@ -347,7 +347,7 @@ void CLodStreamingModule::decodeObjects(uint32_t a, uint32_t b, const void *data
 }
 void CLodStreamingModule::extractGeometricInformation(const void *b, const void *e, void *out)
 {
-    g4r_ce2de0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+    g4r_ce2de0(this,
                const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(b)),
                const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(e)),
                reinterpret_cast<uint32_t *>(out));
@@ -387,10 +387,10 @@ void CModifierStreamingModule::addObjects(const void *begin, const void *end)
 }
 void CModifierStreamingModule::addObjects(uint32_t id, const void *data, const void *reg)
 {
-    g4r_ce64b0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+    g4r_ce64b0(this,
                static_cast<int32_t>(id),
                const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(data)),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(reg))); // G4_PTR32
+               reg);
 }
 void CModifierStreamingModule::removeObjects(const void *begin, const void *end)
 {
@@ -400,10 +400,10 @@ void CModifierStreamingModule::removeObjects(const void *begin, const void *end)
 }
 void CModifierStreamingModule::removeObjects(uint32_t id, const void *data, const void *reg)
 {
-    g4r_ce6190(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+    g4r_ce6190(this,
                static_cast<int32_t>(id),
                const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(data)),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(reg))); // G4_PTR32
+               reg);
 }
 void CModifierStreamingModule::update()
 {
@@ -464,10 +464,10 @@ void CSegmentStreamingModule::addObjects(const void *begin, const void *end)
 }
 void CSegmentStreamingModule::addObjects(uint32_t id, const void *data, const void *reg)
 {
-    g4r_cede40(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+    g4r_cede40(this,
                static_cast<int32_t>(id),
                const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(data)),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(reg))); // G4_PTR32
+               reg);
 }
 void CSegmentStreamingModule::removeObjects(const void *begin, const void *end)
 {
@@ -557,10 +557,10 @@ void CStaticSegmentStreamingModule::decodeObjects(uint32_t a, uint32_t b, const 
 }
 void CStaticSegmentStreamingModule::extractGeometricInformation(const void *b, const void *e, void *out)
 {
-    g4r_ce3530(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(b)),    // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(e)),    // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(out))); // G4_PTR32
+    g4r_ce3530(this,
+               b,
+               e,
+               out);
 }
 void CStaticSegmentStreamingModule::setEnable(const void *begin, const void *end)
 {
@@ -585,10 +585,10 @@ void CStaticSegmentStreamingModule::deactivateObjects(const void *begin, const v
 }
 void CStaticSegmentStreamingModule::extractGeometricInformation(uint32_t id, const void *data, void *out)
 {
-    g4r_ce34c0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+    g4r_ce34c0(this,
                static_cast<int32_t>(id),
                const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(data)),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(out))); // G4_PTR32
+               out);
 }
 
 // ============================================================================
@@ -600,21 +600,21 @@ CBaseStreamingManager::~CBaseStreamingManager()
 }
 void CBaseStreamingManager::add(const void *begin, const void *end, const void *reg)
 {
-    g4r_cde3b0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+    g4r_cde3b0(this,
                const_cast<void *>(begin),
                const_cast<void *>(end),
                const_cast<int32_t **>(reinterpret_cast<int32_t *const *>(reg)));
 }
 void CBaseStreamingManager::remove(const void *begin, const void *end, const void *reg)
 {
-    g4r_cde2c0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+    g4r_cde2c0(this,
                const_cast<void *>(begin),
                const_cast<void *>(end),
                const_cast<int32_t **>(reinterpret_cast<int32_t *const *>(reg)));
 }
 void CBaseStreamingManager::setEnable(const void *begin, const void *end, bool enable)
 {
-    g4r_cde4a0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+    g4r_cde4a0(this,
                const_cast<int32_t *>(reinterpret_cast<const int32_t *>(begin)),
                const_cast<int32_t *>(reinterpret_cast<const int32_t *>(end)),
                static_cast<uint8_t>(enable));
@@ -636,7 +636,7 @@ void CBaseStreamingManager::extractGeometricInformation(const void *b, const voi
     g4r_cddc80(reinterpret_cast<uint32_t *>(this),
                const_cast<void *>(b),
                const_cast<void *>(e),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(o))); // G4_PTR32
+               o);
 }
 void CBaseStreamingManager::flushVisibility()
 {
@@ -703,11 +703,11 @@ CCommandEmitter::~CCommandEmitter()
 void CCommandEmitter::getAdditionalFiles(void *) {}
 void CCommandEmitter::emit(void *receiver, const void *data, void *stringPool, void *outDeps)
 {
-    g4r_ce9b20(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)),       // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(receiver)),   // G4_PTR32
+    g4r_ce9b20(this,
+               receiver,
                static_cast<int32_t>(reinterpret_cast<uintptr_t>(data)),       // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(stringPool)), // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(outDeps)));   // G4_PTR32
+               stringPool,
+               outDeps);
 }
 void CCommandEmitter::emitAll(void *receiver, void *stringPool, void *outDeps)
 {
@@ -737,15 +737,15 @@ CLodEmitter::~CLodEmitter()
 void CLodEmitter::getAdditionalFiles(void *outFiles)
 {
     g4r_cea5b0(reinterpret_cast<uint32_t *>(this),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(outFiles))); // G4_PTR32
+               outFiles);
 }
 void CLodEmitter::emit(void *receiver, const void *data, void *stringPool, void *outDeps)
 {
     g4r_ce0b80(reinterpret_cast<uint32_t *>(this),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(receiver)),   // G4_PTR32
+               receiver,
                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(data)),      // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(stringPool)), // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(outDeps)));   // G4_PTR32
+               stringPool,
+               outDeps);
 }
 void CLodEmitter::emitAll(void *receiver, void *stringPool, void *outDeps)
 {
@@ -774,7 +774,7 @@ G4GlitchCompressedChunk CU32IdCodec::compress(const void *src, uint32_t sz)
 {
     G4GlitchCompressedChunk out{};
     g4r_ceee70(reinterpret_cast<uint32_t *>(&out),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+               this,
                const_cast<int32_t *>(reinterpret_cast<const int32_t *>(src)),
                reinterpret_cast<int32_t *>(static_cast<uintptr_t>(sz))); // G4_PTR32
     return out;
@@ -791,14 +791,14 @@ CModifierEmitterBase::~CModifierEmitterBase()
 void CModifierEmitterBase::getAdditionalFiles(void *outFiles)
 {
     g4r_ceedd0(reinterpret_cast<uint32_t *>(this),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(outFiles))); // G4_PTR32
+               outFiles);
 }
 void CModifierEmitterBase::emit(void *receiver, const void *data, void *stringPool, void *outDeps)
 {
     g4r_ce08a0(reinterpret_cast<uint32_t *>(this),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(receiver)),   // G4_PTR32
+               receiver,
                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(data)),      // G4_PTR32
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(stringPool)), // G4_PTR32
+               stringPool,
                reinterpret_cast<int32_t *>(outDeps));
 }
 void CModifierEmitterBase::emitAll(void *receiver, void *stringPool, void *outDeps)
@@ -858,9 +858,9 @@ CStreamingStateCallback::~CStreamingStateCallback()
 void CStreamingStateCallback::add(void *node, uint32_t id, void *weakPtr, uint32_t status, uint32_t flags)
 {
     g4r_cef620(reinterpret_cast<uint32_t *>(this),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(node)),    // G4_PTR32
+               node,
                static_cast<int32_t>(id),
-               static_cast<int32_t>(reinterpret_cast<uintptr_t>(weakPtr)), // G4_PTR32
+               weakPtr,
                static_cast<int32_t>(status),
                static_cast<int32_t>(flags));
 }

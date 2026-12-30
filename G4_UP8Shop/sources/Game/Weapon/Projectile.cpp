@@ -5,7 +5,7 @@
 #include <cstring>
 
 extern "C" {
-int32_t g4r_5d2610(int32_t g4p_a1);
+int32_t g4r_5d2610(void *g4p_a1);
 int32_t g4r_5d2170(uint32_t *g4p_a1);
 void    g4r_5d1f50(uint32_t *g4p_a1);
 }
@@ -166,7 +166,7 @@ void Projectile::Update(int32_t dt)
 // [25] Binary VA: 0x5d2610 (g4r-backed)
 void Projectile::enable()
 {
-    g4r_5d2610(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_5d2610(this);
 }
 
 // [26] Binary VA: 0x5d2170 (g4r-backed)

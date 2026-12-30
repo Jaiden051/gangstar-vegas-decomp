@@ -8,7 +8,7 @@
 #include <cstring>
 #include <new>
 
-extern "C" char g4r_91ff70(uint32_t g4p_a1);
+extern "C" char g4r_91ff70(void *g4p_a1);
 
 namespace {
 
@@ -539,7 +539,7 @@ TimedRewardListener::TimedRewardListener(int32_t index)
       m_eventId(-1),
       m_flag28(false)
 {
-    g4r_91ff70(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_91ff70(this);
 
     if (byte_20D12E0 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D12E0)) != 0)
     {
@@ -576,7 +576,7 @@ void TimedRewardListener::OnTimeBasedEvent(int32_t eventId, int32_t /*param*/)
 {
     if (m_eventId != eventId)
         return;
-    g4r_91ff70(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_91ff70(this);
     int tmpVec[6];
     std::memset(tmpVec, 0, 12);
     auto *ev = reinterpret_cast<gameswf::Self *>(off_20BB7D0[0]);

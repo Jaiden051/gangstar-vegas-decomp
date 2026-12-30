@@ -8,22 +8,22 @@
 extern "C" {
 int32_t g4r_5dae10(uint32_t *g4p_a1);
 void *g4r_639620(int32_t g4p_arg0);
-char *g4r_625580(int32_t g4p_a1);
-uint32_t g4r_621960(int32_t g4p_a1);
+char *g4r_625580(void *g4p_a1);
+uint32_t g4r_621960(void *g4p_a1);
 int32_t g4r_625220(uint32_t *g4p_arg0, int32_t g4p_a2);
-int32_t g4r_64c270(int32_t g4p_arg0, uint32_t *g4p_arg4);
-int32_t g4r_5c0290(int32_t g4p_a1, int32_t g4p_a2);
-uint32_t g4r_5d2d90(int32_t g4p_a1, int32_t g4p_a2);
-int32_t g4r_5c84f0(int32_t g4p_a1, int32_t g4p_a2);
+int32_t g4r_64c270(void *g4p_arg0, uint32_t *g4p_arg4);
+int32_t g4r_5c0290(void *g4p_a1, int32_t g4p_a2);
+uint32_t g4r_5d2d90(void *g4p_a1, int32_t g4p_a2);
+int32_t g4r_5c84f0(void *g4p_a1, int32_t g4p_a2);
 char g4r_622ab0(float *g4p_a1, int32_t g4p_a2);
-int32_t g4r_645150(int32_t g4p_arg0, int32_t g4p_arg4, float *g4p_a3, float *g4p_argC);
+int32_t g4r_645150(void *g4p_arg0, int32_t g4p_arg4, float *g4p_a3, float *g4p_argC);
 void g4r_5d10b0(int32_t g4p_a1, int32_t *g4p_a2, float *g4p_a3, float *g4p_a4);
-float *g4r_6425e0(int32_t g4p_arg0, int32_t g4p_a2);
+float *g4r_6425e0(void *g4p_arg0, int32_t g4p_a2);
 void g4r_644ed0(uint32_t *g4p_a1, int32_t g4p_a2);
-uint32_t *g4r_6448a0(int32_t g4p_arg0);
-void g4r_6446b0(int32_t g4p_arg0, int32_t g4p_a5, float *g4p_a4, float *g4p_argC);
-uint32_t *g4r_644540(int32_t g4p_arg0);
-uint32_t *g4r_644ac0(int32_t g4p_arg0);
+uint32_t *g4r_6448a0(void *g4p_arg0);
+void g4r_6446b0(void *g4p_arg0, int32_t g4p_a5, float *g4p_a4, float *g4p_argC);
+uint32_t *g4r_644540(void *g4p_arg0);
+uint32_t *g4r_644ac0(void *g4p_arg0);
 }
 
 // ============================================================================
@@ -229,7 +229,7 @@ WeaponShootBehaviorBeam::~WeaponShootBehaviorBeam()
     {
         do
         {
-            uint32_t **elem = reinterpret_cast<uint32_t **>(static_cast<uintptr_t>(*it28)); // G4_PTR32
+            uint32_t **elem = *reinterpret_cast<uint32_t ***>(it28);
             if (elem != nullptr)
             {
                 if (*elem != nullptr)
@@ -313,13 +313,13 @@ uint32_t *WeaponShootBehaviorType5::vslot3_fire()
 uint32_t *WeaponShootBehaviorType5::vslot5_stop()
 {
     return reinterpret_cast<uint32_t *>(
-        g4r_625580(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)))); // G4_PTR32
+        g4r_625580(this));
 }
 
 int32_t WeaponShootBehaviorType5::vslot6_canShoot()
 {
     return static_cast<int32_t>(
-        g4r_621960(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)))); // G4_PTR32
+        g4r_621960(this));
 }
 
 int32_t WeaponShootBehaviorType5::vslot14_onToggle(int32_t arg)
@@ -502,33 +502,33 @@ WeaponShootBehaviorFlag4::~WeaponShootBehaviorFlag4()
     {
         do
         {
-            uint32_t *entry = reinterpret_cast<uint32_t *>(*it);
-            uint32_t obj8 = entry[2];
-            if (obj8 != 0 && entry[1] != 0)
+            uint32_t **entry = reinterpret_cast<uint32_t **>(*it);
+            uint32_t *obj8 = entry[2];
+            if (obj8 != nullptr && entry[1] != nullptr)
             {
-                G4_VCALL<void>(obj8, 116, reinterpret_cast<int>(entry + 1)); // G4_PTR32
+                G4_VCALL<void>(obj8, 116, entry + 1);
                 uint32_t *tmp = nullptr;
                 sub_621930(&tmp, nullptr);
-                uint32_t *old = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(entry[2])); // G4_PTR32
-                entry[2] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tmp)); // G4_PTR32
+                uint32_t *old = entry[2];
+                entry[2] = tmp;
                 tmp = old;
                 sub_5EDFE0(&tmp);
             }
-            if (entry[1] != 0)
+            if (entry[1] != nullptr)
             {
                 uint32_t *tmp = nullptr;
                 sub_621930(&tmp, nullptr);
-                uint32_t *old = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(entry[1])); // G4_PTR32
-                entry[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tmp)); // G4_PTR32
+                uint32_t *old = entry[1];
+                entry[1] = tmp;
                 tmp = old;
                 sub_5EDFE0(&tmp);
             }
-            if (entry[0] != 0)
+            if (entry[0] != nullptr)
             {
                 uint32_t *tmp = nullptr;
                 sub_621930(&tmp, nullptr);
-                uint32_t *old = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(entry[0])); // G4_PTR32
-                entry[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tmp)); // G4_PTR32
+                uint32_t *old = entry[0];
+                entry[0] = tmp;
                 tmp = old;
                 sub_5EDFE0(&tmp);
             }
@@ -569,7 +569,7 @@ int32_t WeaponShootBehaviorFlag4::vslot16_getExtraCount()
 int32_t WeaponShootBehaviorFlag4::vslot17_updateExtra(int32_t arg)
 {
     return g4r_64c270(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)),
+        this,
         reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(arg))); // G4_PTR32
 }
 
@@ -643,7 +643,7 @@ int32_t WeaponAimBehaviorFlag4::vslot2_init()
 
 int32_t WeaponAimBehaviorFlag4::vslot3_update(int32_t arg)
 {
-    return g4r_5c0290(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), arg); // G4_PTR32
+    return g4r_5c0290(this, arg);
 }
 
 uint32_t WeaponAimBehaviorFlag4::vslot4_aim(int32_t arg)
@@ -680,13 +680,13 @@ int32_t WeaponAimBehaviorFlag4000::vslot2_init()
 int32_t WeaponAimBehaviorFlag4000::vslot3_update(int32_t arg)
 {
     return static_cast<int32_t>(
-        g4r_5d2d90(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), arg)); // G4_PTR32
+        g4r_5d2d90(this, arg));
 }
 
 uint32_t WeaponAimBehaviorFlag4000::vslot4_aim(int32_t arg)
 {
     return static_cast<uint32_t>(
-        g4r_5c84f0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), arg)); // G4_PTR32
+        g4r_5c84f0(this, arg));
 }
 
 int32_t WeaponAimBehaviorFlag4000::vslot5_isReady()
@@ -783,7 +783,7 @@ int32_t WeaponAimBehaviorDefault::vslot5_isReady()
 int32_t WeaponAimBehaviorDefault::vslot6_applyAim(int32_t a2, void *a3, void *a4, void * /*a5*/)
 {
     return g4r_645150(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         a2,
         static_cast<float *>(a3),
         static_cast<float *>(a4));
@@ -905,7 +905,7 @@ WeaponAimBehaviorType9::~WeaponAimBehaviorType9() = default;
 int32_t WeaponAimBehaviorType9::vslot3_update(int32_t arg)
 {
     return static_cast<int32_t>(reinterpret_cast<uintptr_t>(
-        g4r_6425e0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), arg))); // G4_PTR32
+        g4r_6425e0(this, arg)));
 }
 
 int32_t WeaponAimBehaviorType9::vslot5_isReady()
@@ -996,7 +996,7 @@ void WeaponVFXBehaviorDefault::vslot2_update(int32_t arg)
 
 uint32_t *WeaponVFXBehaviorDefault::vslot3_trigger()
 {
-    return g4r_6448a0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return g4r_6448a0(this);
 }
 
 // Binary VA: 0x653360 (nop)
@@ -1007,7 +1007,7 @@ uint32_t *WeaponVFXBehaviorDefault::vslot4_triggerAlt()
 
 void WeaponVFXBehaviorDefault::vslot5_spawnImpact(int32_t a2, float *a3, float *a4)
 {
-    g4r_6446b0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), a2, a3, a4); // G4_PTR32
+    g4r_6446b0(this, a2, a3, a4);
 }
 
 // Binary VA: 0x653370 (nop)
@@ -1038,7 +1038,7 @@ uint32_t *WeaponVFXBehaviorType9::vslot3_trigger()
 
 uint32_t *WeaponVFXBehaviorType9::vslot4_triggerAlt()
 {
-    return g4r_644540(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return g4r_644540(this);
 }
 
 // Binary VA: 0x61ede0 (nop)
@@ -1065,7 +1065,7 @@ WeaponVFXBehaviorProjectile::~WeaponVFXBehaviorProjectile() = default;
 
 uint32_t *WeaponVFXBehaviorProjectile::vslot3_trigger()
 {
-    return g4r_644ac0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    return g4r_644ac0(this);
 }
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===

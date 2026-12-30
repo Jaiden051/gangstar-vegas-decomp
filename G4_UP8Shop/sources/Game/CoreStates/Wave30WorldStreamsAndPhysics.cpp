@@ -3,11 +3,11 @@
 #include "Core/Utils/DecompTypes.h"
 
 extern "C" {
-void    g4r_6055b0(int32_t g4p_a1, int32_t g4p_a2, uint32_t g4p_a3);
-int32_t g4r_5e7a40(int32_t g4p_a1);
-int32_t g4r_5eb8b0(int32_t g4p_arg0);
-int32_t g4r_61b7f0(int32_t g4p_a1, int32_t g4p_a2);
-int32_t g4r_8af020(uint32_t *g4p_a1, int32_t g4p_a2);
+void    g4r_6055b0(void *g4p_a1, int32_t g4p_a2, uint32_t g4p_a3);
+int32_t g4r_5e7a40(void *g4p_a1);
+int32_t g4r_5eb8b0(void *g4p_arg0);
+int32_t g4r_61b7f0(void *g4p_a1, int32_t g4p_a2);
+int32_t g4r_8af020(uint32_t *g4p_a1, void *g4p_a2);
 }
 
 // DFD declares these 3 destructors variadically; provide exact TU03/TU05 prototypes.
@@ -75,7 +75,7 @@ WorldPartStaticMesh::~WorldPartStaticMesh() {
 }
 
 int32_t WorldPartStaticMesh::m2(int32_t a) { return sub_5E6CD0(g4_ptr32(this), a); }
-int32_t WorldPartStaticMesh::m3(int32_t a, uint32_t b) { g4r_6055b0(g4_ptr32(this), a, b); return 0; }
+int32_t WorldPartStaticMesh::m3(int32_t a, uint32_t b) { g4r_6055b0(this, a, b); return 0; }
 int32_t WorldPartStaticMesh::m4() { return sub_5E6CE0(g4_ptr32(this)); }
 int32_t WorldPartStaticMesh::m5() { return sub_5E6CC0(); }
 void   *WorldPartStaticMesh::m6() { return sub_5E8370(g4_ptr32(this)); }
@@ -91,7 +91,7 @@ WorldPartDynamicMesh::~WorldPartDynamicMesh() {
 }
 
 int32_t WorldPartDynamicMesh::m2(int32_t /*a*/) { return 0; }
-int32_t WorldPartDynamicMesh::m3(int32_t a, uint32_t /*b*/) { return g4r_61b7f0(g4_ptr32(this), a); }
+int32_t WorldPartDynamicMesh::m3(int32_t a, uint32_t /*b*/) { return g4r_61b7f0(this, a); }
 int32_t WorldPartDynamicMesh::m4() { return sub_5E6EE0(g4_ptr32(this)); }
 int32_t WorldPartDynamicMesh::m5() { return sub_5E6F00(); }
 void   *WorldPartDynamicMesh::m6() { return sub_5FB970(g4_ptr32(this)); }
@@ -107,10 +107,10 @@ IWorldPartColladaInterface::~IWorldPartColladaInterface() = default;
 // ============================================================================
 
 WorldPartLoadRunnable::~WorldPartLoadRunnable() = default;
-void WorldPartLoadRunnable::Run() { g4r_5e7a40(g4_ptr32(this)); }
+void WorldPartLoadRunnable::Run() { g4r_5e7a40(this); }
 
 WorldPartMeshUploadRunnable::~WorldPartMeshUploadRunnable() = default;
-void WorldPartMeshUploadRunnable::Run() { g4r_5eb8b0(g4_ptr32(this)); }
+void WorldPartMeshUploadRunnable::Run() { g4r_5eb8b0(this); }
 
 // D1: 0x67dd80 (non-circular; glf::task_detail::Runnable::~Runnable() is trivial)
 WorldPhysicsLoadRunnable::~WorldPhysicsLoadRunnable() {
@@ -135,7 +135,7 @@ ILodEmitterAddCallback::~ILodEmitterAddCallback() = default;
 
 LodEmitterAddCallback::~LodEmitterAddCallback() = default;
 void LodEmitterAddCallback::AddToEmitter(void *receiver) {
-    g4r_8af020(reinterpret_cast<uint32_t *>(this), g4_ptr32(receiver));
+    g4r_8af020(reinterpret_cast<uint32_t *>(this), receiver);
 }
 void LodEmitterAddCallback::OnDone() {}
 

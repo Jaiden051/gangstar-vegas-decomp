@@ -11,32 +11,32 @@ extern "C" {
 int32_t (**g4r_775500(uint32_t *g4p_a1))(int32_t);
 int32_t  g4r_774fd0(void);
 int32_t  g4r_7750b0(void);
-void     g4r_775150(int32_t g4p_a1, uint32_t *g4p_a2);
-void     g4r_775280(int32_t g4p_a1, uint32_t *g4p_a2);
+void     g4r_775150(void *g4p_a1, uint32_t *g4p_a2);
+void     g4r_775280(void *g4p_a1, uint32_t *g4p_a2);
 
 int32_t (**g4r_bd1de0(uint32_t *g4p_a1))(int32_t);
 int32_t  g4r_bd0960(void);
 int32_t  g4r_bd1770(void);
-void     g4r_bd1810(int32_t g4p_a1, uint32_t *g4p_a2);
-void     g4r_bd1940(int32_t g4p_a1, uint32_t *g4p_a2);
+void     g4r_bd1810(void *g4p_a1, uint32_t *g4p_a2);
+void     g4r_bd1940(void *g4p_a1, uint32_t *g4p_a2);
 
 int32_t (**g4r_bd0420(uint32_t *g4p_a1))(int32_t);
-int32_t  g4r_bcfe30(int32_t g4p_a1);
+int32_t  g4r_bcfe30(void *g4p_a1);
 int32_t  g4r_bd0120(void);
-void     g4r_bd02f0(int32_t g4p_a1, uint32_t *g4p_a2);
-void     g4r_bd01c0(int32_t g4p_a1, uint32_t *g4p_a2);
+void     g4r_bd02f0(void *g4p_a1, uint32_t *g4p_a2);
+void     g4r_bd01c0(void *g4p_a1, uint32_t *g4p_a2);
 
 int32_t (**g4r_bd10b0(uint32_t *g4p_a1))(int32_t);
 int32_t  g4r_bd0a30(void);
 int32_t  g4r_bd0b10(void);
-void     g4r_bd0bb0(int32_t g4p_a1, uint32_t *g4p_a2);
-void     g4r_bd0ce0(int32_t g4p_a1, uint32_t *g4p_a2);
+void     g4r_bd0bb0(void *g4p_a1, uint32_t *g4p_a2);
+void     g4r_bd0ce0(void *g4p_a1, uint32_t *g4p_a2);
 
 int32_t *g4r_a378b0(uint32_t *g4p_a1);
-void     g4r_a37740(int32_t g4p_a1);
-void     g4r_a95ab0(int32_t g4p_a1);
-int32_t  g4r_bab2b0(int32_t g4p_a1, int32_t g4p_a2);
-int32_t  g4r_b75290(int32_t g4p_a2);
+void     g4r_a37740(void *g4p_a1);
+void     g4r_a95ab0(void *g4p_a1);
+int32_t  g4r_bab2b0(void *g4p_a1, int32_t g4p_a2);
+int32_t  g4r_b75290(void *g4p_a2);
 }
 
 // DFD:37894 declares sub_AD9FC0 variadically; provide exact TU19:29912 prototype.
@@ -187,10 +187,10 @@ void *TaskHandlerImpl_SpawnBase::GetTaskManagerPtr() {
     return reinterpret_cast<void *>(static_cast<uintptr_t>(g4r_7750b0()));
 }
 void TaskHandlerImpl_SpawnBase::AddCondition(TaskCondition *cond) {
-    g4r_775150(g4_ptr32(this), reinterpret_cast<uint32_t *>(cond));
+    g4r_775150(this, reinterpret_cast<uint32_t *>(cond));
 }
 void TaskHandlerImpl_SpawnBase::RemoveCondition(TaskCondition *cond) {
-    g4r_775280(g4_ptr32(this), reinterpret_cast<uint32_t *>(cond));
+    g4r_775280(this, reinterpret_cast<uint32_t *>(cond));
 }
 
 // [2] glf::TaskHandlerImpl_Spawn (D1 0x775650 identical to SpawnBase -> = default!)
@@ -210,10 +210,10 @@ void *TaskHandlerImpl_TU20ABase::GetTaskManagerPtr() {
     return reinterpret_cast<void *>(static_cast<uintptr_t>(g4r_bd1770()));
 }
 void TaskHandlerImpl_TU20ABase::AddCondition(TaskCondition *cond) {
-    g4r_bd1810(g4_ptr32(this), reinterpret_cast<uint32_t *>(cond));
+    g4r_bd1810(this, reinterpret_cast<uint32_t *>(cond));
 }
 void TaskHandlerImpl_TU20ABase::RemoveCondition(TaskCondition *cond) {
-    g4r_bd1940(g4_ptr32(this), reinterpret_cast<uint32_t *>(cond));
+    g4r_bd1940(this, reinterpret_cast<uint32_t *>(cond));
 }
 
 // [4] glf::TaskHandlerImpl_TU20A (D1 0xbd1f30 identical to TU20ABase -> = default!)
@@ -233,16 +233,16 @@ void *TaskHandlerImpl_AppQuitBase::GetTaskManagerPtr() {
     return reinterpret_cast<void *>(static_cast<uintptr_t>(g4r_bd0120()));
 }
 void TaskHandlerImpl_AppQuitBase::AddCondition(TaskCondition *cond) {
-    g4r_bd02f0(g4_ptr32(this), reinterpret_cast<uint32_t *>(cond));
+    g4r_bd02f0(this, reinterpret_cast<uint32_t *>(cond));
 }
 void TaskHandlerImpl_AppQuitBase::RemoveCondition(TaskCondition *cond) {
-    g4r_bd01c0(g4_ptr32(this), reinterpret_cast<uint32_t *>(cond));
+    g4r_bd01c0(this, reinterpret_cast<uint32_t *>(cond));
 }
 
 // [6] glf::TaskHandlerImpl_AppQuit (D1 0xbd06c0 identical to AppQuitBase -> = default!)
 TaskHandlerImpl_AppQuit::~TaskHandlerImpl_AppQuit() = default;
 int TaskHandlerImpl_AppQuit::Consume() {
-    return g4r_bcfe30(g4_ptr32(this));
+    return g4r_bcfe30(this);
 }
 
 // [7] glf::TaskHandlerImpl_TU20BBase
@@ -256,10 +256,10 @@ void *TaskHandlerImpl_TU20BBase::GetTaskManagerPtr() {
     return reinterpret_cast<void *>(static_cast<uintptr_t>(g4r_bd0b10()));
 }
 void TaskHandlerImpl_TU20BBase::AddCondition(TaskCondition *cond) {
-    g4r_bd0bb0(g4_ptr32(this), reinterpret_cast<uint32_t *>(cond));
+    g4r_bd0bb0(this, reinterpret_cast<uint32_t *>(cond));
 }
 void TaskHandlerImpl_TU20BBase::RemoveCondition(TaskCondition *cond) {
-    g4r_bd0ce0(g4_ptr32(this), reinterpret_cast<uint32_t *>(cond));
+    g4r_bd0ce0(this, reinterpret_cast<uint32_t *>(cond));
 }
 
 // [8] glf::TaskHandlerImpl_TU20B (D1 0xbd0f60 identical to TU20BBase -> = default!)
@@ -318,7 +318,7 @@ VersionUpdaterDownloadThread::~VersionUpdaterDownloadThread() {
     g4_std::string::Destroy(&m_downloadPath);
 }
 void VersionUpdaterDownloadThread::Run() {
-    g4r_a37740(g4_ptr32(this));
+    g4r_a37740(this);
 }
 
 // [14] ResourceManager — D1 0xad9fc0 (non-circular; sub_AD9FC0 stays in TU19):
@@ -327,7 +327,7 @@ ResourceManager::~ResourceManager() {
     sub_AD9FC0(g4_ptr32(this));
 }
 void ResourceManager::Run() {
-    g4r_a95ab0(g4_ptr32(this));
+    g4r_a95ab0(this);
 }
 void ResourceManager::MonitorFile(const char * /*path*/) {}
 
@@ -443,13 +443,13 @@ Application::~Application() {
     g4_std::string::Destroy(self + 800);
 }
 bool Application::OnEvent(const void *e) {
-    return static_cast<uint8_t>(g4r_bab2b0(g4_ptr32(this), g4_ptr32(e))) != 0;
+    return static_cast<uint8_t>(g4r_bab2b0(this, g4_ptr32(e))) != 0;
 }
 int Application::Init(void *settings) {
     return sub_B6FDF0(reinterpret_cast<glf::App::Self *>(this), g4_ptr32(settings));
 }
 void Application::Destroy() {
-    g4r_b75290(g4_ptr32(this));
+    g4r_b75290(this);
 }
 int Application::Update() {
     return sub_BB57E0(reinterpret_cast<glf::App::Self *>(this));

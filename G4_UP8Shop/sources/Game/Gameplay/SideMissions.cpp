@@ -2,10 +2,10 @@
 
 #include "Core/Utils/DecompTypes.h"
 
-extern "C" uint32_t *g4r_65b960(int32_t g4p_a1, void **g4p_a2, int32_t g4p_a3, uint32_t *g4p_a4, uint32_t *g4p_a5);
-extern "C" int32_t g4r_65c380(int32_t g4p_a1, float *g4p_a2);
-extern "C" uint32_t *g4r_65bdf0(int32_t g4p_a1, void **g4p_a2, int32_t g4p_a3, uint32_t *g4p_a4, uint32_t *g4p_a5);
-extern "C" char *g4r_66d9d0(int32_t g4p_a1, int32_t g4p_a2);
+extern "C" uint32_t *g4r_65b960(void *g4p_a1, void **g4p_a2, int32_t g4p_a3, uint32_t *g4p_a4, uint32_t *g4p_a5);
+extern "C" int32_t g4r_65c380(void *g4p_a1, float *g4p_a2);
+extern "C" uint32_t *g4r_65bdf0(void *g4p_a1, void **g4p_a2, int32_t g4p_a3, uint32_t *g4p_a4, uint32_t *g4p_a5);
+extern "C" char *g4r_66d9d0(void *g4p_a1, int32_t g4p_a2);
 
 // ============================================================================
 // 1. SideMission
@@ -50,7 +50,7 @@ SideMission::~SideMission()
 // Binary VA: 0x66d9d0 -> g4r_66d9d0
 void SideMission::update(int32_t dtMs)
 {
-    g4r_66d9d0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), dtMs); // G4_PTR32
+    g4r_66d9d0(this, dtMs);
 }
 
 // ============================================================================
@@ -75,7 +75,7 @@ TaxiSideMission::~TaxiSideMission() = default;
 void TaxiSideMission::begin(const G4Vec3f &pos, int32_t level, int32_t &outTimeMs, float &outMoney)
 {
     g4r_65b960(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         reinterpret_cast<void **>(const_cast<G4Vec3f *>(&pos)),
         level,
         reinterpret_cast<uint32_t *>(&outTimeMs),
@@ -92,7 +92,7 @@ bool TaxiSideMission::pickUp(const G4Vec3f &pos, int32_t &, float &, int32_t)
 bool TaxiSideMission::dropOff(const G4Vec3f &pos, int32_t)
 {
     return (static_cast<uint8_t>(g4r_65c380(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         reinterpret_cast<float *>(const_cast<G4Vec3f *>(&pos)))) != 0);
 }
 
@@ -222,7 +222,7 @@ AmbulanceSideMission::~AmbulanceSideMission()
 void AmbulanceSideMission::begin(const G4Vec3f &pos, int32_t level, int32_t &outTimeMs, float &outMoney)
 {
     g4r_65bdf0(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         reinterpret_cast<void **>(const_cast<G4Vec3f *>(&pos)),
         level,
         reinterpret_cast<uint32_t *>(&outTimeMs),

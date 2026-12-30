@@ -7,16 +7,16 @@
 
 extern "C" {
 int32_t g4r_720380(float *g4p_a1);
-int32_t g4r_717de0(int32_t g4p_a1);
-void g4r_7189a0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
+int32_t g4r_717de0(void *g4p_a1);
+void g4r_7189a0(void *g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
 int32_t g4r_71b880(int32_t *g4p_a1, int32_t g4p_a2);
-void g4r_739fa0(int32_t g4p_a1, int32_t g4p_a2);
-void g4r_7455c0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
+void g4r_739fa0(void *g4p_a1, int32_t g4p_a2);
+void g4r_7455c0(void *g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
 void g4r_71b530(uint8_t *g4p_a1);
-int32_t g4r_717d20(int32_t g4p_a1);
-int32_t g4r_745e00(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
-int32_t g4r_73d480(int32_t g4p_a1, int32_t g4p_a2);
-uint8_t g4r_715050(int32_t g4p_a1, int32_t g4p_a2);
+int32_t g4r_717d20(void *g4p_a1);
+int32_t g4r_745e00(void *g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
+int32_t g4r_73d480(int32_t g4p_a1, void *g4p_a2);
+uint8_t g4r_715050(void *g4p_a1, void *g4p_a2);
 }
 
 namespace {
@@ -268,7 +268,7 @@ void TriggerZone::enable()
 // [26] Binary VA: 0x717de0 (g4r_717de0)
 void TriggerZone::disable()
 {
-    g4r_717de0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_717de0(this);
 }
 
 // Binary VA: 0x76fb50 (shared helper for sret NRVO + legacy sub_76FB50 bridge)
@@ -318,7 +318,7 @@ G4ListRaw TriggerZone::GetSubMapIds() const
 // [91] Binary VA: 0x7189a0 (g4r_7189a0) + sec -460 thunk (0x718990)
 void TriggerZone::OnMenuEvent(int32_t eventId, int32_t param)
 {
-    g4r_7189a0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), eventId, param); // G4_PTR32
+    g4r_7189a0(this, eventId, param);
 }
 
 // [92] Binary VA: 0x75d750 (kept intact in TU09)
@@ -353,7 +353,7 @@ bool TriggerZone::Exited(LevelObject *obj)
 void TriggerZone::JustEntered(LevelObject *obj)
 {
     g4r_739fa0(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)),
+        this,
         static_cast<int32_t>(reinterpret_cast<uintptr_t>(obj))); // G4_PTR32
 }
 
@@ -514,7 +514,7 @@ int32_t RealEstateZone::GetMapIdx() const
 // [91] Binary VA: 0x7455c0 (g4r_7455c0) + sec -460 thunk (0x7455b0)
 void RealEstateZone::OnMenuEvent(int32_t eventId, int32_t param)
 {
-    g4r_7455c0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), eventId, param); // G4_PTR32
+    g4r_7455c0(this, eventId, param);
 }
 
 // [92] Binary VA: 0x75db30 (kept intact in TU09)
@@ -618,7 +618,7 @@ void MissionZone::enable()
 // [26] Binary VA: 0x717d20 (g4r_717d20)
 void MissionZone::disable()
 {
-    g4r_717d20(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_717d20(this);
 }
 
 // [49] Binary VA: 0x714f10
@@ -638,7 +638,7 @@ bool MissionZone::IsSubMapId() const
 // [91] Binary VA: 0x745e00 (g4r_745e00) + sec -460 thunk (0x745df0)
 void MissionZone::OnMenuEvent(int32_t eventId, int32_t param)
 {
-    g4r_745e00(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), eventId, param); // G4_PTR32
+    g4r_745e00(this, eventId, param);
 }
 
 // [94] Binary VA: 0x73d480 (g4r_73d480)
@@ -646,15 +646,15 @@ bool MissionZone::Entered(LevelObject *obj)
 {
     return g4r_73d480(
         static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(obj))) != 0; // G4_PTR32
+        obj) != 0;
 }
 
 // [95] Binary VA: 0x715050 (g4r_715050)
 bool MissionZone::Exited(LevelObject *obj)
 {
     return g4r_715050(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)),
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(obj))) != 0; // G4_PTR32
+        this,
+        obj) != 0;
 }
 
 // [97] Binary VA: 0x73fed0 (kept intact in TU09)

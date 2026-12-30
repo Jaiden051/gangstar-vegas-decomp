@@ -19,36 +19,36 @@ void g4_VTOL_DestroyOwnFields(uint32_t *self);
 
 extern "C" {
 // Helicopter g4r_* virtual slot callees
-char     *g4r_900b60(int32_t g4p_arg0, int32_t g4p_arg4);
+char     *g4r_900b60(void *g4p_arg0, int32_t g4p_arg4);
 float    *g4r_93a3f0(void **g4p_a1);
-uint32_t *g4r_8e4fd0(int32_t g4p_a1, int32_t g4p_a2, float g4p_a3);
-double    g4r_8e0920(int32_t g4p_a1, float *g4p_a2);
+uint32_t *g4r_8e4fd0(void *g4p_a1, int32_t g4p_a2, float g4p_a3);
+double    g4r_8e0920(void *g4p_a1, float *g4p_a2);
 int32_t   g4r_958890(char **g4p_a1);
-void      g4r_935a80(int32_t g4p_a5, int32_t g4p_a2);
-int32_t   g4r_8e45a0(int32_t g4p_a1, int32_t g4p_a2);
+void      g4r_935a80(void *g4p_a5, int32_t g4p_a2);
+int32_t   g4r_8e45a0(void *g4p_a1, int32_t g4p_a2);
 
 // Jetpack g4r_* virtual slot callees
 void      g4r_8ff680(float *g4p_a1, int32_t g4p_a2);
 uint32_t *g4r_902970(char *g4p_arg0, int32_t g4p_arg4);
-void      g4r_90f7d0(int32_t g4p_a1, char *g4p_a2);
+void      g4r_90f7d0(void *g4p_a1, char *g4p_a2);
 char     *g4r_93e3b0(void **g4p_a1);
-double    g4r_8e32b0(int32_t g4p_a1, float *g4p_a2);
-double    g4r_8dc960(int32_t g4p_a1, int32_t g4p_a2);
-void      g4r_90dd60(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
+double    g4r_8e32b0(void *g4p_a1, float *g4p_a2);
+double    g4r_8dc960(void *g4p_a1, const void *g4p_a2);
+void      g4r_90dd60(void *g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
 void      g4r_936bf0(int32_t *g4p_arg0, int32_t g4p_a2);
 
 // Airplane g4r_* virtual slot callees
-uint8_t   g4r_8e2f10(int32_t g4p_a1);
-int32_t   g4r_8e04a0(int32_t g4p_a1, int32_t g4p_a2);
+uint8_t   g4r_8e2f10(void *g4p_a1);
+int32_t   g4r_8e04a0(void *g4p_a1, int32_t g4p_a2);
 char     *g4r_9010a0(uint32_t **g4p_a1, int32_t g4p_a2);
 float    *g4r_93cfb0(void **g4p_a1);
-uint32_t *g4r_8e51f0(int32_t g4p_a1, int32_t g4p_a2, float g4p_a3);
-double    g4r_8e0700(int32_t g4p_a1, float *g4p_a2);
+uint32_t *g4r_8e51f0(void *g4p_a1, int32_t g4p_a2, float g4p_a3);
+double    g4r_8e0700(void *g4p_a1, float *g4p_a2);
 void      g4r_939820(int32_t *g4p_a1, int32_t g4p_a2);
 
 // VTOL g4r_* virtual slot callees
 float    *g4r_893ed0(void **g4p_arg0);
-int32_t   g4r_863df0(int32_t g4p_a1, int32_t g4p_a2);
+int32_t   g4r_863df0(void *g4p_a1, int32_t g4p_a2);
 void      g4r_89ecc0(int32_t *g4p_a5, int32_t g4p_a2);
 }
 
@@ -104,7 +104,7 @@ void Helicopter::Stop()
 
 void Helicopter::grabSceneNode(bool load)
 {
-    g4r_900b60(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), load ? 1 : 0); // G4_PTR32
+    g4r_900b60(this, load ? 1 : 0);
 }
 
 void Helicopter::dropSceneNode()
@@ -172,7 +172,7 @@ int32_t Helicopter::getVelocityDirection() const
 
 void Helicopter::setTransparent(bool transparent, float alpha)
 {
-    g4r_8e4fd0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), transparent ? 1 : 0, alpha); // G4_PTR32
+    g4r_8e4fd0(this, transparent ? 1 : 0, alpha);
 }
 
 bool Helicopter::hasWheels() const
@@ -188,7 +188,7 @@ double Helicopter::ComputeTurn(const G4Vec3f &/*dir*/)
 double Helicopter::ComputeTilt(const G4Vec3f &dir)
 {
     return g4r_8e0920(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         const_cast<float *>(&dir.x));
 }
 
@@ -221,7 +221,7 @@ int32_t Helicopter::getElevation()
 
 void Helicopter::UpdateVFX(bool flag)
 {
-    g4r_935a80(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), flag ? 1 : 0); // G4_PTR32
+    g4r_935a80(this, flag ? 1 : 0);
 }
 
 double Helicopter::GroundCollideRayLength()
@@ -260,7 +260,7 @@ const char *Helicopter::GetGlowMeshHintName() const
 
 void Helicopter::UpdateRotors(int32_t dt)
 {
-    g4r_8e45a0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), dt); // G4_PTR32
+    g4r_8e45a0(this, dt);
 }
 
 void Helicopter::vslot211_v182_added(int32_t dt)
@@ -357,7 +357,7 @@ void Jetpack::SetPosition(const G4Vec3f &pos)
 void Jetpack::UpdateCarSounds(int32_t dt)
 {
     g4r_90f7d0(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         reinterpret_cast<char *>(static_cast<uintptr_t>(static_cast<uint32_t>(dt))));
 }
 
@@ -405,15 +405,14 @@ bool Jetpack::vslot141_v182_added() const
 double Jetpack::ComputeTilt(const G4Vec3f &dir)
 {
     return g4r_8e32b0(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         const_cast<float *>(&dir.x));
 }
 
 double Jetpack::ComputeLift(const G4Vec3f &dir)
 {
     return g4r_8dc960(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(&dir))); // G4_PTR32
+        this, &dir);
 }
 
 bool Jetpack::vslot153_v182_added(int32_t /*a2*/) const
@@ -439,7 +438,7 @@ bool Jetpack::vslot156_v182_added() const
 void Jetpack::vslot160_v182_added(bool a2, uint8_t a3, bool a4)
 {
     g4r_90dd60(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         a2 ? 1 : 0,
         static_cast<int32_t>(a3),
         a4 ? 1 : 0);
@@ -504,7 +503,7 @@ void Airplane::DeclareProperties()
 
 void Airplane::PostLoadProperties()
 {
-    g4r_8e2f10(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_8e2f10(this);
 }
 
 const void *Airplane::GetRtti() const
@@ -524,7 +523,7 @@ void Airplane::WarmUp()
 
 void Airplane::Update(int32_t dt)
 {
-    g4r_8e04a0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), dt); // G4_PTR32
+    g4r_8e04a0(this, dt);
 }
 
 void Airplane::init()
@@ -600,7 +599,7 @@ void Airplane::ResetBodyPosition()
 
 void Airplane::setTransparent(bool transparent, float alpha)
 {
-    g4r_8e51f0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), transparent ? 1 : 0, alpha); // G4_PTR32
+    g4r_8e51f0(this, transparent ? 1 : 0, alpha);
 }
 
 bool Airplane::hasWheels() const
@@ -616,7 +615,7 @@ int32_t Airplane::getCameraMode() const
 double Airplane::ComputeTurn(const G4Vec3f &dir)
 {
     return g4r_8e0700(
-        static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), // G4_PTR32
+        this,
         const_cast<float *>(&dir.x));
 }
 
@@ -757,7 +756,7 @@ void VTOL::CreateBody()
 
 void VTOL::UpdateInputs(int32_t dt)
 {
-    g4r_863df0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), dt); // G4_PTR32
+    g4r_863df0(this, dt);
 }
 
 int32_t VTOL::getVelocityDirection() const

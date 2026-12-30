@@ -3,10 +3,10 @@
 #include "Core/Utils/DecompTypes.h"
 
 extern "C" {
-int32_t g4r_b679f0(int32_t g4p_a1);
-int32_t g4r_b8e9f0(int32_t g4p_a1);
+int32_t g4r_b679f0(void *g4p_a1);
+int32_t g4r_b8e9f0(void *g4p_a1);
 void   *g4r_b8f5d0(uint32_t *g4p_a1);
-void   *g4r_b8f050(int32_t g4p_a1);
+void   *g4r_b8f050(void *g4p_a1);
 void   *g4r_b8dab0(uint32_t *g4p_a1, uint32_t *g4p_a2, int32_t g4p_a3, int32_t g4p_v7);
 int32_t g4r_b67970(uint32_t *g4p_a1, uint32_t *g4p_a2);
 int32_t g4r_b678d0(uint32_t *g4p_a1, uint32_t *g4p_a2);
@@ -118,7 +118,7 @@ namespace vs {
 
 // D1: 0xb679f0 -> direct non-circular g4r_b679f0
 VSSound::~VSSound() {
-    g4r_b679f0(g4_ptr32(this));
+    g4r_b679f0(this);
 }
 
 int32_t VSSound::Reset() {
@@ -190,7 +190,7 @@ int32_t VSClutchEvent::Process(void *a, int32_t *b) {
 
 // D1: 0xb8e9f0 (g4r_b8e9f0) already frees +0x38 (m_eventFields[13]) — clear before ~VSEvent() chains!
 VSTurboDumpEvent::~VSTurboDumpEvent() {
-    g4r_b8e9f0(g4_ptr32(this));
+    g4r_b8e9f0(this);
     m_eventFields[13] = 0;
 }
 
@@ -254,7 +254,7 @@ uint32_t *VehicleSounds3DBase::Set3DVelocityState(uint32_t *in) {
 
 // D1: 0xb8f050 -> direct non-circular g4r_b8f050 (base VehicleSounds3DBase dtor is trivial)
 VehicleSoundsInternal::~VehicleSoundsInternal() {
-    g4r_b8f050(g4_ptr32(this));
+    g4r_b8f050(this);
 }
 
 int VehicleSoundsInternal::GetData(int *buf, int nbSamples, int flags) {

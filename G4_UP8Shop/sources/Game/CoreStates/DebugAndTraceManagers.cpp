@@ -5,8 +5,8 @@
 
 #include <new>
 
-extern "C" int32_t g4r_bc18b0(int32_t g4p_a1);
-extern "C" int32_t g4r_af4730(int32_t g4p_a1);
+extern "C" int32_t g4r_bc18b0(const void *g4p_a1);
+extern "C" int32_t g4r_af4730(const void *g4p_a1);
 
 namespace {
 
@@ -63,7 +63,7 @@ DebugSwitches::SwitchData::SwitchData()
 const char *DebugSwitches::SwitchData::GetTweakerRangeName() const
 {
     return reinterpret_cast<const char *>(static_cast<uintptr_t>(
-        static_cast<uint32_t>(g4r_bc18b0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)))))); // G4_PTR32
+        static_cast<uint32_t>(g4r_bc18b0(this))));
 }
 
 // Binary VA: 0xbc1b10 (D1) / 0xbcfd50 (D0); Thn4: 0xbc1b00 / 0xbcfd40
@@ -171,7 +171,7 @@ Trace::ScopeData::ScopeData()
 const char *Trace::ScopeData::GetTweakerRangeName() const
 {
     return reinterpret_cast<const char *>(static_cast<uintptr_t>(
-        static_cast<uint32_t>(g4r_af4730(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)))))); // G4_PTR32
+        static_cast<uint32_t>(g4r_af4730(this))));
 }
 
 // Binary VA: 0xa988b0; Thn4: 0xa988a0

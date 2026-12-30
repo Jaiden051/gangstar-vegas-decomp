@@ -2298,7 +2298,7 @@ int32_t g4r_10d7960(uint32_t * g4p_this);
 uint32_t * g4r_d04030(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3, uint32_t * g4p_a4);
 int32_t g4r_d0f7a0(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
 void g4r_ed2340(uint32_t * g4p_this, uint32_t * g4p_a2);
-int32_t g4r_f3aa60(int32_t g4p_a1, int32_t * g4p_a2, int32_t * g4p_a3);
+int32_t g4r_f3aa60(const void *g4p_a1, int32_t * g4p_a2, int32_t * g4p_a3);
 int32_t g4r_1621f90(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p__80);
 int32_t g4r_18cf150(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p__4C, uint32_t * g4p_a4);
 int32_t * g4r_18d04d0(uint32_t * g4p_a1, int32_t * * g4p_a2, int32_t * g4p_a3, uint32_t * g4p_a4);
@@ -25974,7 +25974,7 @@ LABEL_20:
 #undef v78
 
 // x86 VA 0xf3aa60  _ZN6glitch5scene13CSceneManager9loadSceneERKN5boost13intrusive_ptrINS_2io9IReadFileEEEPNS0_24ISceneUserDataSerializerE  (sp fixes: )
-int32_t g4r_f3aa60(int32_t g4p_a1, int32_t * g4p_a2, int32_t * g4p_a3)
+int32_t g4r_f3aa60(const void *g4p_a1, int32_t * g4p_a2, int32_t * g4p_a3)
 {
   unsigned char _g4sf[80] __attribute__((aligned(16)));
   __builtin_memset(_g4sf, 0, sizeof(_g4sf));
@@ -25989,7 +25989,7 @@ int32_t g4r_f3aa60(int32_t g4p_a1, int32_t * g4p_a2, int32_t * g4p_a3)
 #define v8 (*(int32_t * *)(_g4sf + 12))
 #define v9 (*(int32_t * *)(_g4sf + 16))
 #define v10 (*(int32_t * (*)[10])(_g4sf + 20))
-  a1 = g4p_a1;
+  a1 = (int32_t)(uintptr_t)g4p_a1;
   a2 = g4p_a2;
   a3 = g4p_a3;
   v10[5] = &a1;

@@ -6,7 +6,7 @@
 #include "Game/Online/LargeCoreManagers.h"
 #include "Game/Online/SystemSingletons.h"
 
-extern "C" int32_t g4r_af4700(int32_t g4p_a1);
+extern "C" int32_t g4r_af4700(const void *g4p_a1);
 
 namespace {
 
@@ -422,7 +422,7 @@ TweakerRangeTypeBool::~TweakerRangeTypeBool()
 const char *TweakerRangeTypeBool::GetTweakerRangeName() const
 {
     return reinterpret_cast<const char *>(static_cast<uintptr_t>(
-        static_cast<uint32_t>(g4r_af4700(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)))))); // G4_PTR32
+        static_cast<uint32_t>(g4r_af4700(this))));
 }
 
 void TweakerRangeTypeBoolSaveable::VerifyLayout()

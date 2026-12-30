@@ -8,9 +8,9 @@
 #include <new>
 
 extern "C" {
-void g4r_75d940(int32_t g4p_a1);
-void g4r_75dd20(int32_t g4p_a1);
-int32_t g4r_75df10(int32_t g4p_a1, int32_t g4p_a2);
+void g4r_75d940(void *g4p_a1);
+void g4r_75dd20(void *g4p_a1);
+int32_t g4r_75df10(void *g4p_a1, int32_t g4p_a2);
 int32_t g4r_765b90(uint32_t *g4p_arg0);
 }
 
@@ -135,7 +135,7 @@ const void *Pickupable::GetRtti() const
 void Pickupable::Update(int32_t dt)
 {
     (void)dt;
-    g4r_75d940(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_75d940(this);
 }
 
 // Binary VA: 0x714ec0
@@ -236,7 +236,7 @@ const void *ItemDrop::GetRtti() const
 // Binary VA: 0x75df10 (g4r_75df10)
 void ItemDrop::Update(int32_t dt)
 {
-    g4r_75df10(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), dt); // G4_PTR32
+    g4r_75df10(this, dt);
 }
 
 // Binary VA: 0x714ea0
@@ -374,7 +374,7 @@ const void *Collectible::GetRtti() const
 void Collectible::Update(int32_t dt)
 {
     (void)dt;
-    g4r_75dd20(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_75dd20(this);
 }
 
 // Binary VA: 0x714d80

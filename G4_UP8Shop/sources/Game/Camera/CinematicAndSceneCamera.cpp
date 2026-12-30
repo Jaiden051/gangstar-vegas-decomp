@@ -6,9 +6,9 @@
 #include <new>
 
 extern "C" {
-void   g4r_96cc40(int32_t g4p_arg0);
+void   g4r_96cc40(void *g4p_arg0);
 float *g4r_9a5c10(float *g4p_arg0, uint32_t *g4p_a1);
-void   g4r_98b220(int32_t g4p_a1, float g4p_a2);
+void   g4r_98b220(void *g4p_a1, float g4p_a2);
 }
 
 // ============================================================================
@@ -67,7 +67,7 @@ void CinematicCamera::init(LevelObject * /*target*/, int /*dir*/, bool /*snap*/)
 // [6] Binary VA: 0x96cc40 (g4r-backed)
 void CinematicCamera::update(float /*dt*/)
 {
-    g4r_96cc40(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this))); // G4_PTR32
+    g4r_96cc40(this);
 }
 
 // [23] Binary VA: 0xa03c90 (-100[4] thunk 0xa03c80)
@@ -189,7 +189,7 @@ void SceneCamera::init(LevelObject *target, int /*dir*/, bool /*snap*/)
 // [6] Binary VA: 0x98b220 (g4r-backed)
 void SceneCamera::update(float dt)
 {
-    g4r_98b220(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), dt); // G4_PTR32
+    g4r_98b220(this, dt);
 }
 
 // [17] & -100[39] Binary VA: 0xa03c60 / 0xa03c50

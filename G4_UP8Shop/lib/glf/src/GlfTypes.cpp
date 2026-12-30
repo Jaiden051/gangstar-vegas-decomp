@@ -14,7 +14,7 @@
 extern "C" {
 int32_t    g4r_c6c7c0(uint32_t *g4p_this);
 int32_t    g4r_c6d110(uint32_t *g4p_this);
-int32_t    g4r_c6d1d0(uint32_t *g4p_a1, int32_t g4p_a2);
+int32_t    g4r_c6d1d0(uint32_t *g4p_a1, const void *g4p_a2);
 void       g4r_c76400(uint32_t *g4p_this);
 int32_t    g4r_c86250(uint32_t *g4p_this, char *g4p_s, uint32_t *g4p_a3);
 int32_t    g4r_c99ae0(uint32_t *g4p_this);
@@ -30,7 +30,7 @@ uint32_t * g4r_ca3890(uint32_t *g4p_a1, uint32_t *g4p_a2, int32_t g4p_a3);
 int32_t    g4r_ca3fc0(uint32_t *g4p_this, uint32_t *g4p_a2, int32_t g4p_a3);
 int32_t    g4r_ca4c40(uint32_t *g4p_this, uint32_t *g4p_a2);
 void       g4r_cb91d0(void);
-int32_t    g4r_cb9af0(int32_t g4p_a1, char *g4p_a2, int32_t g4p_a3);
+int32_t    g4r_cb9af0(void *g4p_a1, char *g4p_a2, int32_t g4p_a3);
 int32_t    g4r_cbfb40(uint32_t *g4p_a1, int64_t g4p_a2, int64_t g4p_a3, int32_t g4p_a4);
 int64_t    g4r_cc00e0(uint32_t *g4p_this, void *g4p_a2, int64_t g4p_a3);
 int32_t    g4r_cc0b70(void **g4p_a1, char *g4p_file, void *g4p_a3);
@@ -91,7 +91,7 @@ AppEventReceiver::~AppEventReceiver() {
     AppEventReceiver::Destroy(reinterpret_cast<glf::App::Self **>(this));
 }
 bool AppEventReceiver::OnEvent(const void *e) {
-    return g4r_c6d1d0(reinterpret_cast<uint32_t *>(this), static_cast<int32_t>(reinterpret_cast<uintptr_t>(e))) != 0;
+    return g4r_c6d1d0(reinterpret_cast<uint32_t *>(this), e) != 0;
 }
 
 // [06] glf::App (off_206D3E8 [14])
@@ -478,7 +478,7 @@ FileStreamImpl::Impl::~Impl() {
     FileStreamImpl::Impl::Destroy(reinterpret_cast<FileStreamImpl::Self **>(this));
 }
 int FileStreamImpl::Impl::Open(const char *path, ios::openflag flags) {
-    return g4r_cb9af0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), const_cast<char *>(path), static_cast<int32_t>(flags));
+    return g4r_cb9af0(this, const_cast<char *>(path), static_cast<int32_t>(flags));
 }
 void FileStreamImpl::Impl::Close() {
     FileStreamImpl::Impl::Close(reinterpret_cast<FileStreamImpl::Impl::Self *>(this));

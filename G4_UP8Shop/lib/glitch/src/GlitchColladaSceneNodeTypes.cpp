@@ -33,23 +33,23 @@ void g4s_psmgr_deletePS(void *, void *) __asm__("_ZN6glitch7collada2ps22CParticl
 // Recovered (g4r_*) slot targets
 int32_t *g4s_d73170(uint32_t *g4p_this, char *g4p_a2) __asm__("g4r_d73170");
 int32_t g4r_d692d0(void *g4p_this);
-void g4r_d3fa70(uint32_t *g4p_a1, int32_t g4p_a2, uint32_t *g4p_a3);
-int32_t g4r_d46f10(uint32_t *g4p_this, int32_t g4p_a2);
+void g4r_d3fa70(uint32_t *g4p_a1, const void *g4p_a2, uint32_t *g4p_a3);
+int32_t g4r_d46f10(uint32_t *g4p_this, const void *g4p_a2);
 int32_t g4r_d47af0(uint32_t *g4p_this, void *g4p_a2);
 int32_t *g4r_d473e0(uint32_t *g4p_this, int32_t g4p_a2);
 int32_t g4r_d73650(int32_t g4p_arg0, uint32_t g4p_a2);
 int32_t *g4r_d735b0(int32_t g4p_a1, uint32_t g4p_a2);
-int32_t g4r_d47140(uint32_t *g4p_this, int32_t g4p_a2);
-int32_t g4r_d43f60(uint32_t *g4p_this, int32_t g4p_a2);
+int32_t g4r_d47140(uint32_t *g4p_this, const void *g4p_a2);
+int32_t g4r_d43f60(uint32_t *g4p_this, const void *g4p_a2);
 int32_t g4r_d81d30(int32_t *g4p_this, int32_t *g4p_thisa);
 char *g4r_d46a80(uint32_t *g4p_this);
 int32_t *g4r_d69530(uint32_t *g4p_this, uint32_t *g4p_a2);
 uint32_t *g4r_d66700(uint32_t *g4p_this);
-int32_t g4r_d4fc50(uint32_t *g4p_a1, int32_t g4p_a2, uint32_t *g4p_a3);
+int32_t g4r_d4fc50(uint32_t *g4p_a1, const void *g4p_a2, uint32_t *g4p_a3);
 void g4r_d48720(uint32_t *g4p_this);
 int32_t g4r_d43610(uint32_t *g4p_this);
 int32_t g4r_d667d0(uint32_t *g4p_this, void *g4p_a2);
-int32_t g4r_d3eda0(int32_t g4p_a1, int32_t g4p_a2);
+int32_t g4r_d3eda0(const void *g4p_a1, const void *g4p_a2);
 void g4r_d463c0(uint32_t *g4p_this);
 uint8_t *g4r_d40270(uint32_t *g4p_this, int32_t g4p_a2);
 
@@ -284,7 +284,7 @@ void CRootSceneNode::serializeAttributes(void *out, glitch::io::SAttributeReadWr
     g4s_d3f9e0(const_cast<CRootSceneNode *>(this), reinterpret_cast<uintptr_t>(out), reinterpret_cast<uintptr_t>(options));
 }
 void CRootSceneNode::deserializeAttributes(void *in, glitch::io::SAttributeReadWriteOptions *options) {
-    g4r_d3fa70(reinterpret_cast<uint32_t *>(this), static_cast<int32_t>(reinterpret_cast<uintptr_t>(in)), reinterpret_cast<uint32_t *>(options)); // G4_PTR32
+    g4r_d3fa70(reinterpret_cast<uint32_t *>(this), in, reinterpret_cast<uint32_t *>(options));
 }
 
 // ============================================================================
@@ -297,7 +297,7 @@ CMeshSceneNode::~CMeshSceneNode() {
     }
 }
 void CMeshSceneNode::renderInternal(void *ctx) { g4s_d73170(reinterpret_cast<uint32_t *>(this), reinterpret_cast<char *>(ctx)); }
-void CMeshSceneNode::onRegisterSceneNodeInternal(const void *ctx) { g4r_d46f10(reinterpret_cast<uint32_t *>(this), static_cast<int32_t>(reinterpret_cast<uintptr_t>(ctx))); } // G4_PTR32
+void CMeshSceneNode::onRegisterSceneNodeInternal(const void *ctx) { g4r_d46f10(reinterpret_cast<uint32_t *>(this), ctx); }
 void CMeshSceneNode::onAnimate(float dt) { g4s_d405c0(this, dt); }
 uint32_t CMeshSceneNode::getRenderVertexCount(void *ctx) const { return static_cast<uint32_t>(g4r_d47af0(reinterpret_cast<uint32_t *>(const_cast<CMeshSceneNode *>(this)), ctx)); }
 const glitch::core::aabbox3d<float> &CMeshSceneNode::getBoundingBox() const {
@@ -372,10 +372,10 @@ void CLODMeshSceneNode::renderCompileInternal(void *ctx) {
     g4r_d735b0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); // G4_PTR32
 }
 void CLODMeshSceneNode::onRegisterSceneNodeInternal(const void *ctx) {
-    g4r_d47140(reinterpret_cast<uint32_t *>(this), static_cast<int32_t>(reinterpret_cast<uintptr_t>(ctx))); // G4_PTR32
+    g4r_d47140(reinterpret_cast<uint32_t *>(this), ctx);
 }
 void CLODMeshSceneNode::onRegisterSceneNodeCompileInternal(const void *ctx) {
-    g4r_d43f60(reinterpret_cast<uint32_t *>(this), static_cast<int32_t>(reinterpret_cast<uintptr_t>(ctx))); // G4_PTR32
+    g4r_d43f60(reinterpret_cast<uint32_t *>(this), ctx);
 }
 void CLODMeshSceneNode::onAnimate(float dt) { g4s_d4f210(this, dt); }
 uint32_t CLODMeshSceneNode::getRenderVertexCount(void *ctx) const {
@@ -415,7 +415,7 @@ void CModularSkinnedMeshSceneNode::serializeAttributes(void *out, glitch::io::SA
     g4s_d4f7f0(const_cast<CModularSkinnedMeshSceneNode *>(this), reinterpret_cast<uintptr_t>(out), reinterpret_cast<uintptr_t>(options));
 }
 void CModularSkinnedMeshSceneNode::deserializeAttributes(void *in, glitch::io::SAttributeReadWriteOptions *options) {
-    g4r_d4fc50(reinterpret_cast<uint32_t *>(this), static_cast<int32_t>(reinterpret_cast<uintptr_t>(in)), reinterpret_cast<uint32_t *>(options)); // G4_PTR32
+    g4r_d4fc50(reinterpret_cast<uint32_t *>(this), in, reinterpret_cast<uint32_t *>(options));
 }
 void CModularSkinnedMeshSceneNode::onRegisterSceneNodeCompile(const void *ctx) { g4s_d45a10(this, ctx); }
 void CModularSkinnedMeshSceneNode::renderCompile(void *) { g4r_d48720(reinterpret_cast<uint32_t *>(this)); }
@@ -468,7 +468,7 @@ void CCoronasSceneNode::serializeAttributes(void *out, glitch::io::SAttributeRea
     g4s_d3ece0(const_cast<CCoronasSceneNode *>(this), reinterpret_cast<uintptr_t>(out));
 }
 void CCoronasSceneNode::deserializeAttributes(void *in, glitch::io::SAttributeReadWriteOptions *) {
-    g4r_d3eda0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), static_cast<int32_t>(reinterpret_cast<uintptr_t>(in))); // G4_PTR32
+    g4r_d3eda0(this, in);
 }
 G4GlitchIntrusivePtrSret CCoronasSceneNode::clone() const {
     G4GlitchIntrusivePtrSret ret{};
