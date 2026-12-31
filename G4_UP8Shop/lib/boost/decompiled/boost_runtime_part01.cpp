@@ -8990,31 +8990,17 @@ struct boost::asio::ssl::detail::openssl_init_base::do_init *boost::asio::ssl::d
   int v11;
   int v12;
   volatile int32_t *v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef unsigned int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef volatile int32_t *_g4_t_v19;
-  typedef int _g4_t_v20[5];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v14)) > _g4_s0 ? (0u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v15)) > _g4_s1 ? (8u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v16)) > _g4_s2 ? (12u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v17)) > _g4_s3 ? (12u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v18)) > _g4_s4 ? (16u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v19)) > _g4_s5 ? (20u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (24u + sizeof(_g4_t_v20)) > _g4_s6 ? (24u + sizeof(_g4_t_v20)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 0u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 8u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 12u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 16u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 20u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 24u);
+  int v14;
+  int v15;
+  union { unsigned int v16; int v17; };
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    int _m0;
+    struct { uint8_t _p[4]; volatile int32_t *_m; } _s1;
+  } _g4_u0;
+  int &v18 = _g4_u0._m0;
+  volatile int32_t *&v19 = _g4_u0._s1._m;
+  alignas(8) int v20[5];
 
   *(uint32_t *)self = 0;
   *((uint32_t *)self + 1) = 0;

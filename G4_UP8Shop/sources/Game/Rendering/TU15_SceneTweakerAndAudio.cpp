@@ -18833,34 +18833,20 @@ int sub_87CE80(uint32_t *a1, uint32_t *a2)
   int *v14;
   char v15;
   int *v16;
-  typedef int *_g4_t_v17;
-  typedef int *_g4_t_v18;
-  typedef int *_g4_t_v19;
-  typedef int *_g4_t_v20;
-  typedef int _g4_t_v21[2];
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v17)) > _g4_s0 ? (8u + sizeof(_g4_t_v17)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v18)) > _g4_s1 ? (8u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v19)) > _g4_s2 ? (12u + sizeof(_g4_t_v19)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v20)) > _g4_s3 ? (24u + sizeof(_g4_t_v20)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v21)) > _g4_s4 ? (28u + sizeof(_g4_t_v21)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v22)) > _g4_s5 ? (36u + sizeof(_g4_t_v22)) : _g4_s5,
-    _g4_s7 = (40u + sizeof(_g4_t_v23)) > _g4_s6 ? (40u + sizeof(_g4_t_v23)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v24)) > _g4_s7 ? (44u + sizeof(_g4_t_v24)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 8u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 8u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 12u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 24u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 28u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 36u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 40u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 44u);
+  union { int *v17; int *v18; };
+  int *v19;
+  alignas(8) int *v20;
+  union {
+    alignas(4) uint8_t _g4_raw[20];
+    int _m0[2];
+    struct { uint8_t _p[8]; int _m; } _s1;
+    struct { uint8_t _p[12]; int _m; } _s2;
+    struct { uint8_t _p[16]; int _m; } _s3;
+  } _g4_u0;
+  int (&v21)[2] = _g4_u0._m0;
+  int &v22 = _g4_u0._s1._m;
+  int &v23 = _g4_u0._s2._m;
+  int &v24 = _g4_u0._s3._m;
 
   result = 0;
   if ( byte_20C14F1 != 0 )

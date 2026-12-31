@@ -491,22 +491,10 @@ int oi::ItemPriceArray::write(oi::ItemPriceArray::Self *self, glwebtools::JsonWr
   glwebtools::Json::Value::Self *Root;
   const glwebtools::Json::Value::Self *v6;
   glwebtools::Json::Value::Self *v7;
-  typedef int _g4_t_i;
-  typedef uint8_t _g4_t_v10[16];
-  typedef uint8_t _g4_t_v11[16];
-  typedef int _g4_t_v12[12];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (12u + sizeof(_g4_t_i)) > _g4_s0 ? (12u + sizeof(_g4_t_i)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v10)) > _g4_s1 ? (28u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v11)) > _g4_s2 ? (44u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (60u + sizeof(_g4_t_v12)) > _g4_s3 ? (60u + sizeof(_g4_t_v12)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 44u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 60u);
+  int i;
+  alignas(4) uint8_t v10[16];
+  alignas(4) uint8_t v11[16];
+  int v12[12];
 
   v2 = *((uint32_t *)self + 1);
   for ( i = *((uint32_t *)self + 2); i != v2; v2 += 24 )
@@ -642,16 +630,8 @@ int oi::ItemPrice::Clear(oi::ItemPrice::Self *self)
 int oi::ItemPrice::ToJsonString(const void *a1, void *a2)
 {
   void *v2;
-  typedef int _g4_t_v4;
-  typedef uint8_t _g4_t_v5[20];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v4)) > _g4_s0 ? (8u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v5)) > _g4_s1 ? (12u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  alignas(8) int v4;
+  alignas(4) uint8_t v5[20];
 
   glwebtools::JsonWriter::Construct((glwebtools::JsonWriter::Self *)v5);
   G4_VCALL<void>(a1, 4, v5);
@@ -1740,16 +1720,8 @@ uint32_t * oi::StoreOfflineItem::Clear(oi::StoreOfflineItem::Self *self)
 int oi::StoreOfflineItem::ToJsonString(int a1, int a2)
 {
   void *v2;
-  typedef int _g4_t_v4;
-  typedef uint8_t _g4_t_v5[20];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v4)) > _g4_s0 ? (8u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v5)) > _g4_s1 ? (12u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  alignas(8) int v4;
+  alignas(4) uint8_t v5[20];
 
   glwebtools::JsonWriter::Construct((glwebtools::JsonWriter::Self *)v5);
   G4_VCALL<void>(a1, 4, v5);
@@ -3302,22 +3274,10 @@ int oi::BillingMethodArray::write(oi::BillingMethodArray::Self *self, glwebtools
   glwebtools::Json::Value::Self *Root;
   const glwebtools::Json::Value::Self *v6;
   glwebtools::Json::Value::Self *v7;
-  typedef int _g4_t_i;
-  typedef uint8_t _g4_t_v10[16];
-  typedef uint8_t _g4_t_v11[16];
-  typedef int _g4_t_v12[12];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (12u + sizeof(_g4_t_i)) > _g4_s0 ? (12u + sizeof(_g4_t_i)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v10)) > _g4_s1 ? (28u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v11)) > _g4_s2 ? (44u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (60u + sizeof(_g4_t_v12)) > _g4_s3 ? (60u + sizeof(_g4_t_v12)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 44u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 60u);
+  int i;
+  alignas(4) uint8_t v10[16];
+  alignas(4) uint8_t v11[16];
+  int v12[12];
 
   v2 = *((uint32_t *)self + 1);
   for ( i = *((uint32_t *)self + 2); i != v2; v2 += 52 )
@@ -3440,16 +3400,8 @@ void oi::BillingMethod::Destroy_ea1541fe0(oi::BillingMethod::Self *self)
 int oi::BillingMethod::ToJsonString(const void *a1, void *a2)
 {
   void *v2;
-  typedef int _g4_t_v4;
-  typedef uint8_t _g4_t_v5[20];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v4)) > _g4_s0 ? (8u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v5)) > _g4_s1 ? (12u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  alignas(8) int v4;
+  alignas(4) uint8_t v5[20];
 
   glwebtools::JsonWriter::Construct((glwebtools::JsonWriter::Self *)v5);
   G4_VCALL<void>(a1, 4, v5);

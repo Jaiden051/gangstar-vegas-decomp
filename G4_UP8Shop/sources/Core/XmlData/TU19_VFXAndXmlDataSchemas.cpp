@@ -709,13 +709,7 @@ int sub_A95350(const void *a1_raw, void *a2)
 int sub_A95380(const void *a1_raw, void *a2)
 {
   const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v3;
 
   v3 = *(uint32_t *)(*(uint32_t *)(a1 + 56) - 12);
   G4_VCALL<void>(a2, 44, &v3, 4);
@@ -729,13 +723,7 @@ int sub_A95380(const void *a1_raw, void *a2)
 int sub_A953E0(const void *a1_raw, void *a2)
 {
   const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v3;
 
   v3 = *(uint32_t *)(*(uint32_t *)(a1 + 56) - 12);
   G4_VCALL<void>(a2, 44, &v3, 4);
