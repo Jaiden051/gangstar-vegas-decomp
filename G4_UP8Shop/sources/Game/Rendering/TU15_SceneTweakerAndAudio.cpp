@@ -989,19 +989,9 @@ int sub_85BDC0(const void *a1_ptr)
   int *v6;
   int v7;
   glitch::scene::ISceneNode::Self *v8;
-  typedef uint32_t _g4_t_v9[3];
-  typedef uint32_t _g4_t_v10[3];
-  typedef uint32_t _g4_t_v11[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v9)) > _g4_s0 ? (8u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v10)) > _g4_s1 ? (20u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v11)) > _g4_s2 ? (32u + sizeof(_g4_t_v11)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 20u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 32u);
+  alignas(8) uint32_t v9[3];
+  uint32_t v10[3];
+  alignas(16) uint32_t v11[7];
 
   result = G4_VCALL<int>(a1, 168);
   if ( result != 0 )
@@ -39109,16 +39099,8 @@ int sub_8B50B0(int a1)
   int v1;
   float v2; // xmm0_4
   float v3; // xmm2_4
-  typedef float _g4_t_v5[3];
-  typedef float _g4_t_v6[3];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v6)) > _g4_s1 ? (20u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 20u);
+  alignas(8) float v5[3];
+  float v6[3];
 
   glitch::scene::ISceneNode::updateAbsolutePosition(*(glitch::scene::ISceneNode::Self **)(*(uint32_t *)(a1 + 236) + 228), true);
   sub_5EBF20(v5, *(int **)(*(uint32_t *)(a1 + 236) + 228));

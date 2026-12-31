@@ -8062,16 +8062,8 @@ int glitch::io::CAttributes::getQuaternion(int64_t self, int a2)
 {
   int64_t v2; // rax
   int v3;
-  typedef uint32_t *_g4_t_v5;
-  typedef uint32_t _g4_t_v6[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v6)) > _g4_s1 ? (16u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
+  uint32_t *v5;
+  alignas(16) uint32_t v6[8];
 
   v6[7] = (uint32_t)(uintptr_t)(&self);
   v2 = self;
@@ -8133,16 +8125,8 @@ int glitch::io::CAttributes::getPlane3d(int64_t self, int a2)
 {
   int64_t v2; // rax
   int v3;
-  typedef uint32_t *_g4_t_v5;
-  typedef uint32_t _g4_t_v6[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v6)) > _g4_s1 ? (16u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
+  uint32_t *v5;
+  alignas(16) uint32_t v6[8];
 
   v6[7] = (uint32_t)(uintptr_t)(&self);
   v2 = self;
@@ -8207,16 +8191,8 @@ int glitch::io::CAttributes::getLine2d(int64_t self, int a2)
 {
   int64_t v2; // rax
   int v3;
-  typedef uint32_t *_g4_t_v5;
-  typedef uint32_t _g4_t_v6[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v6)) > _g4_s1 ? (16u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
+  uint32_t *v5;
+  alignas(16) uint32_t v6[7];
 
   v6[4] = (uint32_t)(uintptr_t)(&self);
   v2 = self;
