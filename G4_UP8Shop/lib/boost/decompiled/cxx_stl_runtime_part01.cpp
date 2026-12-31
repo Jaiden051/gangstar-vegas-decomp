@@ -11766,16 +11766,8 @@ int sub_19082A0(int *a1)
   int v3;
   __off_t st_size;
   struct stat buf;
-  typedef int _g4_t_v5;
-  typedef struct pollfd _g4_t_fds;
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (4u + sizeof(_g4_t_v5)) > _g4_s0 ? (4u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_fds)) > _g4_s1 ? (8u + sizeof(_g4_t_fds)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-  _g4_t_fds &fds = *reinterpret_cast<_g4_t_fds *>(_g4_sf + 8u);
+  int v5;
+  alignas(8) struct pollfd fds;
 
   v5 = 0;
   if ( ioctl(*(int16_t *)(*a1 + 14), 0x541Bu, &v5) != 0 || (v1 = v5, v5 < 0) )

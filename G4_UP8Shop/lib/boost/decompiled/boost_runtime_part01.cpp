@@ -22014,43 +22014,19 @@ static pthread_mutex_t *g4_boost_Self_const_____127f2b0(
   uint32_t *kind;
   unsigned int count;
   int v21;
-  typedef socklen_t _g4_t_len;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_fd;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef pthread_mutex_t ***_g4_t_address;
-  typedef char _g4_t_is_continuation;
-  typedef int _g4_t_v31;
-  typedef g4_x86_epoll_event _g4_t_event;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (8u + sizeof(_g4_t_len)) > _g4_s0 ? (8u + sizeof(_g4_t_len)) : _g4_s0,
-    _g4_s2 = (32u + sizeof(_g4_t_v23)) > _g4_s1 ? (32u + sizeof(_g4_t_v23)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_fd)) > _g4_s2 ? (32u + sizeof(_g4_t_fd)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v25)) > _g4_s3 ? (32u + sizeof(_g4_t_v25)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v26)) > _g4_s4 ? (32u + sizeof(_g4_t_v26)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v27)) > _g4_s5 ? (32u + sizeof(_g4_t_v27)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v28)) > _g4_s6 ? (36u + sizeof(_g4_t_v28)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_address)) > _g4_s7 ? (40u + sizeof(_g4_t_address)) : _g4_s7,
-    _g4_s9 = (47u + sizeof(_g4_t_is_continuation)) > _g4_s8 ? (47u + sizeof(_g4_t_is_continuation)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v31)) > _g4_s9 ? (48u + sizeof(_g4_t_v31)) : _g4_s9,
-    _g4_s11 = (52u + sizeof(_g4_t_event)) > _g4_s10 ? (52u + sizeof(_g4_t_event)) : _g4_s10
+  socklen_t len;
+  union {
+    int v23;
+    int fd;
+    int v25;
+    int v26;
+    int v27;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_len &len = *reinterpret_cast<_g4_t_len *>(_g4_sf + 8u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 32u);
-  _g4_t_fd &fd = *reinterpret_cast<_g4_t_fd *>(_g4_sf + 32u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 32u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 32u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 32u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 36u);
-  _g4_t_address &address = *reinterpret_cast<_g4_t_address *>(_g4_sf + 40u);
-  _g4_t_is_continuation &is_continuation = *reinterpret_cast<_g4_t_is_continuation *>(_g4_sf + 47u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 48u);
-  _g4_t_event &event = *reinterpret_cast<_g4_t_event *>(_g4_sf + 52u);
+  int v28;
+  pthread_mutex_t ***address;
+  char is_continuation;
+  alignas(16) int v31;
+  g4_x86_epoll_event event;
 
   is_continuation = g4_asio_handler_is_continuation_127dcd0((void *)a4);
   address = (pthread_mutex_t ***)_emutls_get_address(&unk_20BABFC);
@@ -24167,19 +24143,9 @@ static int g4_socket_ops_close_12847d0(
   int v26;
   int v27;
   int v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef uint32_t _g4_t_optval[5];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v29)) > _g4_s0 ? (12u + sizeof(_g4_t_v29)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v30)) > _g4_s1 ? (20u + sizeof(_g4_t_v30)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_optval)) > _g4_s2 ? (24u + sizeof(_g4_t_optval)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 12u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 20u);
-  _g4_t_optval &optval = *reinterpret_cast<_g4_t_optval *>(_g4_sf + 24u);
+  int v29;
+  int v30;
+  alignas(8) uint32_t optval[5];
 
   if ( self == (void *)-1 )
     goto LABEL_4;
