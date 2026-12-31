@@ -7869,22 +7869,9 @@ int glitch::scene::CSceneManager::loadScene(void *a1_ptr, const char *a2_ptr, vo
   int a3 = (int)(uintptr_t)a3_ptr;
   int v3;
   int result;
-  typedef int _g4_t_v5;
-  typedef uint8_t _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef volatile int32_t *_g4_t_v8[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v6)) > _g4_s1 ? (8u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v7)) > _g4_s2 ? (12u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v8)) > _g4_s3 ? (16u + sizeof(_g4_t_v8)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
+  union { int v5; uint8_t v6; };
+  int v7;
+  alignas(16) volatile int32_t *v8[7];
 
   v8[6] = &a1;
   v3 = a1;
