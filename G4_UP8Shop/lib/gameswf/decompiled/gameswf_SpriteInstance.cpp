@@ -675,37 +675,23 @@ int gameswf::SpriteInstance::hasKeypressEvent(gameswf::SpriteInstance::Self *sel
   int StandardMemberID;
   char v3;
   char v4;
-  typedef uint8_t _g4_t_v6;
-  typedef char _g4_t_v7;
-  typedef unsigned int _g4_t_v8[3];
-  typedef char _g4_t_v9;
-  typedef char _g4_t_v10;
-  typedef gameswf::Self *_g4_t_v11;
-  typedef int16_t _g4_t_v12;
-  typedef char _g4_t_v13;
-  typedef char _g4_t_v14;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v7)) > _g4_s1 ? (8u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v8)) > _g4_s2 ? (16u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v9)) > _g4_s3 ? (28u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (29u + sizeof(_g4_t_v10)) > _g4_s4 ? (29u + sizeof(_g4_t_v10)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v11)) > _g4_s5 ? (40u + sizeof(_g4_t_v11)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_v12)) > _g4_s6 ? (44u + sizeof(_g4_t_v12)) : _g4_s6,
-    _g4_s8 = (46u + sizeof(_g4_t_v13)) > _g4_s7 ? (46u + sizeof(_g4_t_v13)) : _g4_s7,
-    _g4_s9 = (47u + sizeof(_g4_t_v14)) > _g4_s8 ? (47u + sizeof(_g4_t_v14)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 28u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 29u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 40u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 44u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 46u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 47u);
+  union { uint8_t v6; char v7; };
+  alignas(16) unsigned int v8[3];
+  union {
+    alignas(4) uint8_t _g4_raw[20];
+    char _m0;
+    struct { uint8_t _p[1]; char _m; } _s1;
+    struct { uint8_t _p[12]; gameswf::Self *_m; } _s2;
+    struct { uint8_t _p[16]; int16_t _m; } _s3;
+    struct { uint8_t _p[18]; char _m; } _s4;
+    struct { uint8_t _p[19]; char _m; } _s5;
+  } _g4_u0;
+  char &v9 = _g4_u0._m0;
+  char &v10 = _g4_u0._s1._m;
+  gameswf::Self *&v11 = _g4_u0._s2._m;
+  int16_t &v12 = _g4_u0._s3._m;
+  char &v13 = _g4_u0._s4._m;
+  char &v14 = _g4_u0._s5._m;
 
   LOWORD(v8[0]) = 0;
   v9 = 1;

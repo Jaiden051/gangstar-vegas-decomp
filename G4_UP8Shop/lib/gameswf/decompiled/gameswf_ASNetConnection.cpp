@@ -48,31 +48,22 @@ gameswf::ASNetConnection::Self * gameswf::ASNetConnection::Construct(gameswf::AS
 {
   gameswf::Self *v2;
   int StandardMemberID;
-  typedef unsigned int _g4_t_v5[3];
-  typedef char _g4_t_v6;
-  typedef char _g4_t_v7;
-  typedef gameswf::Self *_g4_t_v8;
-  typedef int16_t _g4_t_v9;
-  typedef char _g4_t_v10;
-  typedef char _g4_t_v11;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v6)) > _g4_s1 ? (12u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (13u + sizeof(_g4_t_v7)) > _g4_s2 ? (13u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v8)) > _g4_s3 ? (24u + sizeof(_g4_t_v8)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v9)) > _g4_s4 ? (28u + sizeof(_g4_t_v9)) : _g4_s4,
-    _g4_s6 = (30u + sizeof(_g4_t_v10)) > _g4_s5 ? (30u + sizeof(_g4_t_v10)) : _g4_s5,
-    _g4_s7 = (31u + sizeof(_g4_t_v11)) > _g4_s6 ? (31u + sizeof(_g4_t_v11)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 13u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 24u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 28u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 30u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 31u);
+  alignas(16) unsigned int v5[3];
+  union {
+    alignas(4) uint8_t _g4_raw[20];
+    char _m0;
+    struct { uint8_t _p[1]; char _m; } _s1;
+    struct { uint8_t _p[12]; gameswf::Self *_m; } _s2;
+    struct { uint8_t _p[16]; int16_t _m; } _s3;
+    struct { uint8_t _p[18]; char _m; } _s4;
+    struct { uint8_t _p[19]; char _m; } _s5;
+  } _g4_u0;
+  char &v6 = _g4_u0._m0;
+  char &v7 = _g4_u0._s1._m;
+  gameswf::Self *&v8 = _g4_u0._s2._m;
+  int16_t &v9 = _g4_u0._s3._m;
+  char &v10 = _g4_u0._s4._m;
+  char &v11 = _g4_u0._s5._m;
 
   gameswf::ASObject::ConstructLegacy(self, a2);
   LOWORD(v5[0]) = 0;
