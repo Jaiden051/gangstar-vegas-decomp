@@ -1246,37 +1246,20 @@ sociallib::ClientSNSInterface::Self * sociallib::ClientSNSInterface::retrieveReq
   int v8;
   int v9;
   uint32_t *v10;
-  typedef char *_g4_t_v12;
-  typedef char *_g4_t_v13;
-  typedef char *_g4_t_v14;
-  typedef char *_g4_t_v15;
-  typedef char *_g4_t_v16;
-  typedef char *_g4_t_v17;
-  typedef char *_g4_t_v18;
-  typedef char *_g4_t_v19;
-  typedef char *_g4_t_v20;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v12)) > _g4_s0 ? (4u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v13)) > _g4_s1 ? (8u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v14)) > _g4_s2 ? (12u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v15)) > _g4_s3 ? (16u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v16)) > _g4_s4 ? (20u + sizeof(_g4_t_v16)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v17)) > _g4_s5 ? (24u + sizeof(_g4_t_v17)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v18)) > _g4_s6 ? (28u + sizeof(_g4_t_v18)) : _g4_s6,
-    _g4_s8 = (52u + sizeof(_g4_t_v19)) > _g4_s7 ? (52u + sizeof(_g4_t_v19)) : _g4_s7,
-    _g4_s9 = (56u + sizeof(_g4_t_v20)) > _g4_s8 ? (56u + sizeof(_g4_t_v20)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 4u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 8u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 16u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 20u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 24u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 28u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 52u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 56u);
+  char *v12;
+  char *v13;
+  char *v14;
+  char *v15;
+  char *v16;
+  char *v17;
+  char *v18;
+  union {
+    alignas(4) uint8_t _g4_raw[12];
+    char *_m0;
+    struct { uint8_t _p[4]; char *_m; } _s1;
+  } _g4_u0;
+  char *&v19 = _g4_u0._m0;
+  char *&v20 = _g4_u0._s1._m;
 
   CurrentActiveRequestState = sociallib::ClientSNSInterface::getCurrentActiveRequestState(a2);
   if ( CurrentActiveRequestState != 0 )

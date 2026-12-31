@@ -9350,25 +9350,17 @@ int hkMonitorStreamAnalyzer::writeStatistics(hkMonitorStreamAnalyzer::Self *self
   char *v9;
   int address;
   int result;
-  typedef int _g4_t_v12;
-  typedef char *_g4_t_v13;
-  typedef char **_g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v12)) > _g4_s0 ? (12u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (40u + sizeof(_g4_t_v13)) > _g4_s1 ? (40u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (48u + sizeof(_g4_t_v14)) > _g4_s2 ? (48u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (52u + sizeof(_g4_t_v15)) > _g4_s3 ? (52u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (56u + sizeof(_g4_t_v16)) > _g4_s4 ? (56u + sizeof(_g4_t_v16)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 40u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 48u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 52u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 56u);
+  int v12;
+  char *v13;
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    char **_m0;
+    struct { uint8_t _p[4]; int _m; } _s1;
+    struct { uint8_t _p[8]; int _m; } _s2;
+  } _g4_u0;
+  char **&v14 = _g4_u0._m0;
+  int &v15 = _g4_u0._s1._m;
+  int &v16 = _g4_u0._s2._m;
 
   v3 = 0;
   hkMonitorStreamAnalyzer::checkAllThreadsCapturedSameNumFrames();

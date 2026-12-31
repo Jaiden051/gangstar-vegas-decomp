@@ -11479,34 +11479,21 @@ void sub_66EF10()
   int v1;
   int *v2;
   int *v3;
-  typedef int _g4_t_v4;
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef char _g4_t_s[9];
-  typedef uint8_t _g4_t_v9[4];
-  typedef uint64_t _g4_t_v10 __attribute__((aligned(1)));
-  typedef int _g4_t_v11[6];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (13u + sizeof(_g4_t_v4)) > _g4_s0 ? (13u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v5)) > _g4_s1 ? (16u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v6)) > _g4_s2 ? (20u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v7)) > _g4_s3 ? (24u + sizeof(_g4_t_v7)) : _g4_s3,
-    _g4_s5 = (31u + sizeof(_g4_t_s)) > _g4_s4 ? (31u + sizeof(_g4_t_s)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v9)) > _g4_s5 ? (40u + sizeof(_g4_t_v9)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_v10)) > _g4_s6 ? (44u + sizeof(_g4_t_v10)) : _g4_s6,
-    _g4_s8 = (52u + sizeof(_g4_t_v11)) > _g4_s7 ? (52u + sizeof(_g4_t_v11)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 13u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 16u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 20u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 24u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 31u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 40u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 44u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 52u);
+  int v4;
+  alignas(16) int v5;
+  int v6;
+  alignas(8) int v7;
+  union {
+    alignas(4) uint8_t _g4_raw[48];
+    struct { uint8_t _p[3]; char _m[9]; } _s0;
+    struct { uint8_t _p[12]; uint8_t _m[4]; } _s1;
+    struct { uint8_t _p[16]; uint8_t _m[8]; } _s2;
+    struct { uint8_t _p[24]; int _m[6]; } _s3;
+  } _g4_u0;
+  char (&s)[9] = _g4_u0._s0._m;
+  uint8_t (&v9)[4] = _g4_u0._s1._m;
+  typedef uint64_t _g4_ua_v10 __attribute__((aligned(1))); _g4_ua_v10 &v10 = *reinterpret_cast<_g4_ua_v10 *>(_g4_u0._s2._m);
+  int (&v11)[6] = _g4_u0._s3._m;
 
   if ( dword_20D5E60 != 0 )
   {

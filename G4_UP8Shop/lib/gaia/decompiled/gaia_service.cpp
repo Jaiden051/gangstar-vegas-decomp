@@ -1180,16 +1180,8 @@ int gaia::ShouldDetectInstalledApps(const char **self)
   char *v5;
   Json::Value::Self *v6;
   int v7;
-  typedef int _g4_t_v8;
-  typedef uint8_t _g4_t_v9[28];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v9)) > _g4_s1 ? (16u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
+  int v8;
+  alignas(16) uint8_t v9[28];
 
   Json::Value::Construct((int)(uintptr_t)(v9), nullptr);
   v1 = Json::Value::opNe(self, (const Json::Value::Self *)v9);

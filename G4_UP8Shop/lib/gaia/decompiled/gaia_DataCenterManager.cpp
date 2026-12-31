@@ -301,25 +301,15 @@ int gaia::DataCenterManager::GetServerDataConfigsAsync(void *a1, uint32_t *a2, u
   uint32_t *v7;
   int Instance;
   int v9;
-  typedef uint16_t _g4_t_v11[3];
-  typedef int _g4_t_v12;
-  typedef uint8_t _g4_t_v13[16];
-  typedef uint8_t _g4_t_v14[16];
-  typedef uint8_t _g4_t_v15[96];
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (2u + sizeof(_g4_t_v11)) > _g4_s0 ? (2u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v12)) > _g4_s1 ? (8u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v13)) > _g4_s2 ? (12u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v14)) > _g4_s3 ? (28u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v15)) > _g4_s4 ? (44u + sizeof(_g4_t_v15)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 2u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 8u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 28u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 44u);
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    struct { uint8_t _p[2]; uint16_t _m[3]; } _s0;
+  } _g4_u0;
+  uint16_t (&v11)[3] = _g4_u0._s0._m;
+  alignas(8) int v12;
+  alignas(4) uint8_t v13[16];
+  alignas(4) uint8_t v14[16];
+  alignas(4) uint8_t v15[96];
 
   gaia::GaiaRequest::Construct((gaia::GaiaRequest::Self *)v15);
   Json::Value::Construct_ea11a1e10((int)(uintptr_t)(v13), a2);
