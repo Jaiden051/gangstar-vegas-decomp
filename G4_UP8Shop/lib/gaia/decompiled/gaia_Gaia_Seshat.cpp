@@ -361,19 +361,13 @@ int gaia::Gaia_Seshat::ListMatchers(gaia::Gaia_Seshat::Self *a1, int a2, std::ve
   int v6;
   Json::Value::Self *v7;
   void *v8;
-  typedef uint16_t _g4_t_v10[3];
-  typedef uint8_t _g4_t_v11[16];
-  typedef uint8_t _g4_t_v12[80];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (6u + sizeof(_g4_t_v10)) > _g4_s0 ? (6u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v11)) > _g4_s1 ? (12u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v12)) > _g4_s2 ? (28u + sizeof(_g4_t_v12)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 6u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[6]; uint16_t _m[3]; } _s0;
+  } _g4_u0;
+  uint16_t (&v10)[3] = _g4_u0._s0._m;
+  alignas(4) uint8_t v11[16];
+  alignas(4) uint8_t v12[80];
 
   v6 = -21;
   gaia::Gaia::GetInstance();

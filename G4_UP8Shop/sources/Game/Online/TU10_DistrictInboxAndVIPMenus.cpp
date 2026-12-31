@@ -46805,16 +46805,8 @@ int (**sub_7D6150(int a1))(int)
 {
   uint32_t *v2;
   int v3;
-  typedef int _g4_t_v4;
-  typedef int _g4_t_v5[23];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v5)) > _g4_s1 ? (16u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 16u);
+  int v4;
+  alignas(16) int v5[23];
 
   *(uint32_t *)(a1 + 24) = *(uint32_t *)(a1 + 20);
   sub_C223C0((int)(uintptr_t)(v5), "ln.sav", 129);
@@ -47113,37 +47105,19 @@ int (**sub_7D6730(uint32_t *a1))(int)
   char *v23;
   int v24;
   unsigned int v25;
-  typedef unsigned int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef char *_g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef glf::Mutex::Self *_g4_t_v32;
-  typedef uint8_t _g4_t_v33[5];
-  typedef int _g4_t_v34;
-  typedef int _g4_t_v35[23];
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (8u + sizeof(_g4_t_v27)) > _g4_s0 ? (8u + sizeof(_g4_t_v27)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v28)) > _g4_s1 ? (12u + sizeof(_g4_t_v28)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v29)) > _g4_s2 ? (16u + sizeof(_g4_t_v29)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v30)) > _g4_s3 ? (20u + sizeof(_g4_t_v30)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v31)) > _g4_s4 ? (24u + sizeof(_g4_t_v31)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v32)) > _g4_s5 ? (28u + sizeof(_g4_t_v32)) : _g4_s5,
-    _g4_s7 = (39u + sizeof(_g4_t_v33)) > _g4_s6 ? (39u + sizeof(_g4_t_v33)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v34)) > _g4_s7 ? (44u + sizeof(_g4_t_v34)) : _g4_s7,
-    _g4_s9 = (48u + sizeof(_g4_t_v35)) > _g4_s8 ? (48u + sizeof(_g4_t_v35)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 8u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 12u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 16u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 20u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 24u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 28u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 39u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 44u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 48u);
+  unsigned int v27;
+  int v28;
+  char *v29;
+  int v30;
+  int v31;
+  glf::Mutex::Self *v32;
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[5]; } _s0;
+  } _g4_u0;
+  uint8_t (&v33)[5] = _g4_u0._s0._m;
+  int v34;
+  alignas(16) int v35[23];
 
   if ( byte_20D6590 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6590) != 0 )
   {
@@ -47417,136 +47391,64 @@ void * sub_7D6D60(int a1)
   uint32_t *j;
   int v59;
   std::vector<Gangstar::Handle<LevelObject, false>, GameAllocator<Gangstar::Handle<LevelObject, false>>> *v60;
-  typedef uint32_t *_g4_t_v61;
-  typedef uint32_t *_g4_t_v62;
-  typedef uint32_t *_g4_t_v63;
-  typedef std::vector<Gangstar::Handle<LevelObject, false>, GameAllocator<Gangstar::Handle<LevelObject, false>>> *_g4_t_v64;
-  typedef uint32_t *_g4_t_v65;
-  typedef std::vector<Gangstar::Handle<LevelObject, false>, GameAllocator<Gangstar::Handle<LevelObject, false>>> *_g4_t_v66;
-  typedef int _g4_t_v67;
-  typedef unsigned int _g4_t_v68;
-  typedef int _g4_t_v69;
-  typedef uint32_t *_g4_t_v70;
-  typedef std::vector<Gangstar::Handle<LevelObject, false>, GameAllocator<Gangstar::Handle<LevelObject, false>>> *_g4_t_v71;
-  typedef unsigned int _g4_t_v72;
-  typedef const std::vector<Gangstar::Handle<LevelObject, false>, GameAllocator<Gangstar::Handle<LevelObject, false>>> *_g4_t_v73;
-  typedef unsigned int _g4_t_v74;
-  typedef int *_g4_t_v75;
-  typedef unsigned int _g4_t_v76;
-  typedef int *_g4_t_n;
-  typedef int *_g4_t_v78;
-  typedef std::vector<Gangstar::Handle<LevelObject, false>, GameAllocator<Gangstar::Handle<LevelObject, false>>> *_g4_t_v79;
-  typedef unsigned int _g4_t_v80;
-  typedef int *_g4_t_v81;
-  typedef int *_g4_t_v82;
-  typedef uint32_t *_g4_t_v83;
-  typedef uint32_t *_g4_t_v84;
-  typedef uint32_t *_g4_t_v85;
-  typedef uint32_t *_g4_t_v86;
-  typedef uint32_t *_g4_t_v87;
-  typedef uint32_t *_g4_t_v88;
-  typedef int *_g4_t_v89;
-  typedef uint32_t *_g4_t_m;
-  typedef uint32_t *_g4_t_v91;
-  typedef uint32_t *_g4_t_v92;
-  typedef int *_g4_t_v93;
-  typedef uint32_t *_g4_t_v94;
-  typedef int _g4_t_v95;
-  typedef uint32_t *_g4_t_i;
-  typedef uint32_t *_g4_t_v97;
-  typedef int _g4_t_v98;
-  typedef uint32_t *_g4_t_v99;
-  typedef uint32_t *_g4_t_v100;
-  typedef int _g4_t_v101;
-  typedef uint32_t _g4_t_v102[7];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (4u + sizeof(_g4_t_v61)) > _g4_s0 ? (4u + sizeof(_g4_t_v61)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v62)) > _g4_s1 ? (4u + sizeof(_g4_t_v62)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v63)) > _g4_s2 ? (4u + sizeof(_g4_t_v63)) : _g4_s2,
-    _g4_s4 = (4u + sizeof(_g4_t_v64)) > _g4_s3 ? (4u + sizeof(_g4_t_v64)) : _g4_s3,
-    _g4_s5 = (4u + sizeof(_g4_t_v65)) > _g4_s4 ? (4u + sizeof(_g4_t_v65)) : _g4_s4,
-    _g4_s6 = (4u + sizeof(_g4_t_v66)) > _g4_s5 ? (4u + sizeof(_g4_t_v66)) : _g4_s5,
-    _g4_s7 = (24u + sizeof(_g4_t_v67)) > _g4_s6 ? (24u + sizeof(_g4_t_v67)) : _g4_s6,
-    _g4_s8 = (24u + sizeof(_g4_t_v68)) > _g4_s7 ? (24u + sizeof(_g4_t_v68)) : _g4_s7,
-    _g4_s9 = (24u + sizeof(_g4_t_v69)) > _g4_s8 ? (24u + sizeof(_g4_t_v69)) : _g4_s8,
-    _g4_s10 = (28u + sizeof(_g4_t_v70)) > _g4_s9 ? (28u + sizeof(_g4_t_v70)) : _g4_s9,
-    _g4_s11 = (28u + sizeof(_g4_t_v71)) > _g4_s10 ? (28u + sizeof(_g4_t_v71)) : _g4_s10,
-    _g4_s12 = (32u + sizeof(_g4_t_v72)) > _g4_s11 ? (32u + sizeof(_g4_t_v72)) : _g4_s11,
-    _g4_s13 = (32u + sizeof(_g4_t_v73)) > _g4_s12 ? (32u + sizeof(_g4_t_v73)) : _g4_s12,
-    _g4_s14 = (32u + sizeof(_g4_t_v74)) > _g4_s13 ? (32u + sizeof(_g4_t_v74)) : _g4_s13,
-    _g4_s15 = (36u + sizeof(_g4_t_v75)) > _g4_s14 ? (36u + sizeof(_g4_t_v75)) : _g4_s14,
-    _g4_s16 = (40u + sizeof(_g4_t_v76)) > _g4_s15 ? (40u + sizeof(_g4_t_v76)) : _g4_s15,
-    _g4_s17 = (40u + sizeof(_g4_t_n)) > _g4_s16 ? (40u + sizeof(_g4_t_n)) : _g4_s16,
-    _g4_s18 = (40u + sizeof(_g4_t_v78)) > _g4_s17 ? (40u + sizeof(_g4_t_v78)) : _g4_s17,
-    _g4_s19 = (40u + sizeof(_g4_t_v79)) > _g4_s18 ? (40u + sizeof(_g4_t_v79)) : _g4_s18,
-    _g4_s20 = (40u + sizeof(_g4_t_v80)) > _g4_s19 ? (40u + sizeof(_g4_t_v80)) : _g4_s19,
-    _g4_s21 = (40u + sizeof(_g4_t_v81)) > _g4_s20 ? (40u + sizeof(_g4_t_v81)) : _g4_s20,
-    _g4_s22 = (44u + sizeof(_g4_t_v82)) > _g4_s21 ? (44u + sizeof(_g4_t_v82)) : _g4_s21,
-    _g4_s23 = (44u + sizeof(_g4_t_v83)) > _g4_s22 ? (44u + sizeof(_g4_t_v83)) : _g4_s22,
-    _g4_s24 = (44u + sizeof(_g4_t_v84)) > _g4_s23 ? (44u + sizeof(_g4_t_v84)) : _g4_s23,
-    _g4_s25 = (44u + sizeof(_g4_t_v85)) > _g4_s24 ? (44u + sizeof(_g4_t_v85)) : _g4_s24,
-    _g4_s26 = (44u + sizeof(_g4_t_v86)) > _g4_s25 ? (44u + sizeof(_g4_t_v86)) : _g4_s25,
-    _g4_s27 = (44u + sizeof(_g4_t_v87)) > _g4_s26 ? (44u + sizeof(_g4_t_v87)) : _g4_s26,
-    _g4_s28 = (44u + sizeof(_g4_t_v88)) > _g4_s27 ? (44u + sizeof(_g4_t_v88)) : _g4_s27,
-    _g4_s29 = (48u + sizeof(_g4_t_v89)) > _g4_s28 ? (48u + sizeof(_g4_t_v89)) : _g4_s28,
-    _g4_s30 = (48u + sizeof(_g4_t_m)) > _g4_s29 ? (48u + sizeof(_g4_t_m)) : _g4_s29,
-    _g4_s31 = (48u + sizeof(_g4_t_v91)) > _g4_s30 ? (48u + sizeof(_g4_t_v91)) : _g4_s30,
-    _g4_s32 = (48u + sizeof(_g4_t_v92)) > _g4_s31 ? (48u + sizeof(_g4_t_v92)) : _g4_s31,
-    _g4_s33 = (48u + sizeof(_g4_t_v93)) > _g4_s32 ? (48u + sizeof(_g4_t_v93)) : _g4_s32,
-    _g4_s34 = (48u + sizeof(_g4_t_v94)) > _g4_s33 ? (48u + sizeof(_g4_t_v94)) : _g4_s33,
-    _g4_s35 = (48u + sizeof(_g4_t_v95)) > _g4_s34 ? (48u + sizeof(_g4_t_v95)) : _g4_s34,
-    _g4_s36 = (48u + sizeof(_g4_t_i)) > _g4_s35 ? (48u + sizeof(_g4_t_i)) : _g4_s35,
-    _g4_s37 = (48u + sizeof(_g4_t_v97)) > _g4_s36 ? (48u + sizeof(_g4_t_v97)) : _g4_s36,
-    _g4_s38 = (64u + sizeof(_g4_t_v98)) > _g4_s37 ? (64u + sizeof(_g4_t_v98)) : _g4_s37,
-    _g4_s39 = (68u + sizeof(_g4_t_v99)) > _g4_s38 ? (68u + sizeof(_g4_t_v99)) : _g4_s38,
-    _g4_s40 = (72u + sizeof(_g4_t_v100)) > _g4_s39 ? (72u + sizeof(_g4_t_v100)) : _g4_s39,
-    _g4_s41 = (76u + sizeof(_g4_t_v101)) > _g4_s40 ? (76u + sizeof(_g4_t_v101)) : _g4_s40,
-    _g4_s42 = (84u + sizeof(_g4_t_v102)) > _g4_s41 ? (84u + sizeof(_g4_t_v102)) : _g4_s41
+  union {
+    uint32_t *v61;
+    uint32_t *v62;
+    uint32_t *v63;
+    std::vector<Gangstar::Handle<LevelObject, false>, GameAllocator<Gangstar::Handle<LevelObject, false>>> *v64;
+    uint32_t *v65;
+    std::vector<Gangstar::Handle<LevelObject, false>, GameAllocator<Gangstar::Handle<LevelObject, false>>> *v66;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s42];
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 4u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 4u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 4u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 4u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 4u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 4u);
-  _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 24u);
-  _g4_t_v68 &v68 = *reinterpret_cast<_g4_t_v68 *>(_g4_sf + 24u);
-  _g4_t_v69 &v69 = *reinterpret_cast<_g4_t_v69 *>(_g4_sf + 24u);
-  _g4_t_v70 &v70 = *reinterpret_cast<_g4_t_v70 *>(_g4_sf + 28u);
-  _g4_t_v71 &v71 = *reinterpret_cast<_g4_t_v71 *>(_g4_sf + 28u);
-  _g4_t_v72 &v72 = *reinterpret_cast<_g4_t_v72 *>(_g4_sf + 32u);
-  _g4_t_v73 &v73 = *reinterpret_cast<_g4_t_v73 *>(_g4_sf + 32u);
-  _g4_t_v74 &v74 = *reinterpret_cast<_g4_t_v74 *>(_g4_sf + 32u);
-  _g4_t_v75 &v75 = *reinterpret_cast<_g4_t_v75 *>(_g4_sf + 36u);
-  _g4_t_v76 &v76 = *reinterpret_cast<_g4_t_v76 *>(_g4_sf + 40u);
-  _g4_t_n &n = *reinterpret_cast<_g4_t_n *>(_g4_sf + 40u);
-  _g4_t_v78 &v78 = *reinterpret_cast<_g4_t_v78 *>(_g4_sf + 40u);
-  _g4_t_v79 &v79 = *reinterpret_cast<_g4_t_v79 *>(_g4_sf + 40u);
-  _g4_t_v80 &v80 = *reinterpret_cast<_g4_t_v80 *>(_g4_sf + 40u);
-  _g4_t_v81 &v81 = *reinterpret_cast<_g4_t_v81 *>(_g4_sf + 40u);
-  _g4_t_v82 &v82 = *reinterpret_cast<_g4_t_v82 *>(_g4_sf + 44u);
-  _g4_t_v83 &v83 = *reinterpret_cast<_g4_t_v83 *>(_g4_sf + 44u);
-  _g4_t_v84 &v84 = *reinterpret_cast<_g4_t_v84 *>(_g4_sf + 44u);
-  _g4_t_v85 &v85 = *reinterpret_cast<_g4_t_v85 *>(_g4_sf + 44u);
-  _g4_t_v86 &v86 = *reinterpret_cast<_g4_t_v86 *>(_g4_sf + 44u);
-  _g4_t_v87 &v87 = *reinterpret_cast<_g4_t_v87 *>(_g4_sf + 44u);
-  _g4_t_v88 &v88 = *reinterpret_cast<_g4_t_v88 *>(_g4_sf + 44u);
-  _g4_t_v89 &v89 = *reinterpret_cast<_g4_t_v89 *>(_g4_sf + 48u);
-  _g4_t_m &m = *reinterpret_cast<_g4_t_m *>(_g4_sf + 48u);
-  _g4_t_v91 &v91 = *reinterpret_cast<_g4_t_v91 *>(_g4_sf + 48u);
-  _g4_t_v92 &v92 = *reinterpret_cast<_g4_t_v92 *>(_g4_sf + 48u);
-  _g4_t_v93 &v93 = *reinterpret_cast<_g4_t_v93 *>(_g4_sf + 48u);
-  _g4_t_v94 &v94 = *reinterpret_cast<_g4_t_v94 *>(_g4_sf + 48u);
-  _g4_t_v95 &v95 = *reinterpret_cast<_g4_t_v95 *>(_g4_sf + 48u);
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 48u);
-  _g4_t_v97 &v97 = *reinterpret_cast<_g4_t_v97 *>(_g4_sf + 48u);
-  _g4_t_v98 &v98 = *reinterpret_cast<_g4_t_v98 *>(_g4_sf + 64u);
-  _g4_t_v99 &v99 = *reinterpret_cast<_g4_t_v99 *>(_g4_sf + 68u);
-  _g4_t_v100 &v100 = *reinterpret_cast<_g4_t_v100 *>(_g4_sf + 72u);
-  _g4_t_v101 &v101 = *reinterpret_cast<_g4_t_v101 *>(_g4_sf + 76u);
-  _g4_t_v102 &v102 = *reinterpret_cast<_g4_t_v102 *>(_g4_sf + 84u);
+  union { int v67; unsigned int v68; int v69; };
+  union {
+    uint32_t *v70;
+    std::vector<Gangstar::Handle<LevelObject, false>, GameAllocator<Gangstar::Handle<LevelObject, false>>> *v71;
+  };
+  union {
+    unsigned int v72;
+    const std::vector<Gangstar::Handle<LevelObject, false>, GameAllocator<Gangstar::Handle<LevelObject, false>>> *v73;
+    unsigned int v74;
+  };
+  int *v75;
+  union {
+    int *n;
+    unsigned int v76;
+    int *v78;
+    std::vector<Gangstar::Handle<LevelObject, false>, GameAllocator<Gangstar::Handle<LevelObject, false>>> *v79;
+    unsigned int v80;
+    int *v81;
+  };
+  union {
+    int *v82;
+    uint32_t *v83;
+    uint32_t *v84;
+    uint32_t *v85;
+    uint32_t *v86;
+    uint32_t *v87;
+    uint32_t *v88;
+  };
+  union {
+    uint32_t *i;
+    uint32_t *m;
+    int *v89;
+    uint32_t *v91;
+    uint32_t *v92;
+    int *v93;
+    uint32_t *v94;
+    int v95;
+    uint32_t *v97;
+  };
+  alignas(16) int v98;
+  union {
+    alignas(4) uint8_t _g4_raw[12];
+    uint32_t *_m0;
+    struct { uint8_t _p[4]; uint32_t *_m; } _s1;
+    struct { uint8_t _p[8]; int _m; } _s2;
+  } _g4_u0;
+  uint32_t *&v99 = _g4_u0._m0;
+  uint32_t *&v100 = _g4_u0._s1._m;
+  int &v101 = _g4_u0._s2._m;
+  uint32_t v102[7];
 
   new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) LevelObjectGroupTracker();
   v99 = nullptr;

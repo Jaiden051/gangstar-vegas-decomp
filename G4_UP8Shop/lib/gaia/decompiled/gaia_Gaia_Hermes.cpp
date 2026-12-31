@@ -178,40 +178,26 @@ int gaia::Gaia_Hermes::ShowSubscriptions(gaia::Gaia_Hermes::Self *self, gaia::Ga
   gaia::BaseJSONServiceResponse::Self *v8;
   void *v9;
   int started;
-  typedef gaia::BaseJSONServiceResponse::Self *_g4_t_ptr;
-  typedef int _g4_t_v13;
-  typedef uint8_t _g4_t_v14[7];
-  typedef int _g4_t_v15;
-  typedef char *_g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef gaia::BaseJSONServiceResponse::Self *_g4_t_v18;
-  typedef gaia::BaseJSONServiceResponse::Self *_g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef uint8_t _g4_t_v21[96];
-  enum : size_t {
-    _g4_s0 = 256u,
-    _g4_s1 = (0u + sizeof(_g4_t_ptr)) > _g4_s0 ? (0u + sizeof(_g4_t_ptr)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v13)) > _g4_s1 ? (44u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (61u + sizeof(_g4_t_v14)) > _g4_s2 ? (61u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (68u + sizeof(_g4_t_v15)) > _g4_s3 ? (68u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (72u + sizeof(_g4_t_v16)) > _g4_s4 ? (72u + sizeof(_g4_t_v16)) : _g4_s4,
-    _g4_s6 = (76u + sizeof(_g4_t_v17)) > _g4_s5 ? (76u + sizeof(_g4_t_v17)) : _g4_s5,
-    _g4_s7 = (80u + sizeof(_g4_t_v18)) > _g4_s6 ? (80u + sizeof(_g4_t_v18)) : _g4_s6,
-    _g4_s8 = (84u + sizeof(_g4_t_v19)) > _g4_s7 ? (84u + sizeof(_g4_t_v19)) : _g4_s7,
-    _g4_s9 = (88u + sizeof(_g4_t_v20)) > _g4_s8 ? (88u + sizeof(_g4_t_v20)) : _g4_s8,
-    _g4_s10 = (92u + sizeof(_g4_t_v21)) > _g4_s9 ? (92u + sizeof(_g4_t_v21)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_ptr &ptr = *reinterpret_cast<_g4_t_ptr *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 44u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 61u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 68u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 72u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 76u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 80u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 84u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 88u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 92u);
+  gaia::BaseJSONServiceResponse::Self *ptr;
+  int v13;
+  union {
+    alignas(16) uint8_t _g4_raw[20];
+    struct { uint8_t _p[13]; uint8_t _m[7]; } _s0;
+  } _g4_u0;
+  uint8_t (&v14)[7] = _g4_u0._s0._m;
+  int v15;
+  alignas(8) char *v16;
+  int v17;
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    gaia::BaseJSONServiceResponse::Self *_m0;
+    struct { uint8_t _p[4]; gaia::BaseJSONServiceResponse::Self *_m; } _s1;
+    struct { uint8_t _p[8]; int _m; } _s2;
+  } _g4_u1;
+  gaia::BaseJSONServiceResponse::Self *&v18 = _g4_u1._m0;
+  gaia::BaseJSONServiceResponse::Self *&v19 = _g4_u1._s1._m;
+  int &v20 = _g4_u1._s2._m;
+  alignas(4) uint8_t v21[96];
 
   gaia::Gaia::GetInstance();
   if ( (uint8_t)gaia::Gaia::IsInitialized() == 0 )

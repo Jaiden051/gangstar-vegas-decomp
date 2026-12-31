@@ -87,43 +87,22 @@ int gaia::Gaia_Eve::ListDataCenters(gaia::Gaia_Eve::Self *self, gaia::GaiaReques
   uint32_t *v8;
   void *v9;
   int v11;
-  typedef Json::Value::Self *_g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_started;
-  typedef int _g4_t_v15;
-  typedef uint32_t *_g4_t_v16;
-  typedef char _g4_t_v17[4];
-  typedef char *_g4_t_v18;
-  typedef void *_g4_t_v19;
-  typedef Json::Value::Self *_g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef uint8_t _g4_t_v22[96];
-  enum : size_t {
-    _g4_s0 = 256u,
-    _g4_s1 = (0u + sizeof(_g4_t_v12)) > _g4_s0 ? (0u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v13)) > _g4_s1 ? (44u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_started)) > _g4_s2 ? (44u + sizeof(_g4_t_started)) : _g4_s2,
-    _g4_s4 = (64u + sizeof(_g4_t_v15)) > _g4_s3 ? (64u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (68u + sizeof(_g4_t_v16)) > _g4_s4 ? (68u + sizeof(_g4_t_v16)) : _g4_s4,
-    _g4_s6 = (72u + sizeof(_g4_t_v17)) > _g4_s5 ? (72u + sizeof(_g4_t_v17)) : _g4_s5,
-    _g4_s7 = (76u + sizeof(_g4_t_v18)) > _g4_s6 ? (76u + sizeof(_g4_t_v18)) : _g4_s6,
-    _g4_s8 = (80u + sizeof(_g4_t_v19)) > _g4_s7 ? (80u + sizeof(_g4_t_v19)) : _g4_s7,
-    _g4_s9 = (84u + sizeof(_g4_t_v20)) > _g4_s8 ? (84u + sizeof(_g4_t_v20)) : _g4_s8,
-    _g4_s10 = (88u + sizeof(_g4_t_v21)) > _g4_s9 ? (88u + sizeof(_g4_t_v21)) : _g4_s9,
-    _g4_s11 = (92u + sizeof(_g4_t_v22)) > _g4_s10 ? (92u + sizeof(_g4_t_v22)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 44u);
-  _g4_t_started &started = *reinterpret_cast<_g4_t_started *>(_g4_sf + 44u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 64u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 68u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 72u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 76u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 80u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 84u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 88u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 92u);
+  Json::Value::Self *v12;
+  union { int started; int v13; };
+  alignas(16) int v15;
+  uint32_t *v16;
+  alignas(8) char v17[4];
+  char *v18;
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    void *_m0;
+    struct { uint8_t _p[4]; Json::Value::Self *_m; } _s1;
+    struct { uint8_t _p[8]; int _m; } _s2;
+  } _g4_u0;
+  void *&v19 = _g4_u0._m0;
+  Json::Value::Self *&v20 = _g4_u0._s1._m;
+  int &v21 = _g4_u0._s2._m;
+  alignas(4) uint8_t v22[96];
 
   gaia::GaiaRequest::ValidateMandatoryParam(a2, (int)(uintptr_t)(&unk_2119B50), 4);
   gaia::GaiaRequest::ValidateOptionalParam(a2, (int)(uintptr_t)(&unk_2119B54), 4);

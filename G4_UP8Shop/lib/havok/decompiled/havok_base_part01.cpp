@@ -9000,16 +9000,8 @@ hkMemoryAllocator::Self * hkMonitorStreamAnalyzer::writeStatisticsDetailsToTga(u
 {
   hkMemoryAllocator::Self *result;
   int address;
-  typedef hkString::Self *_g4_t_v7;
-  typedef int _g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v8)) > _g4_s1 ? (16u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
+  alignas(16) hkString::Self *v7;
+  alignas(16) int v8;
 
   v7 = nullptr;
   v8 = 0;
