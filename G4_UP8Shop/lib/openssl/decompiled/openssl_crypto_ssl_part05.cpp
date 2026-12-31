@@ -17673,19 +17673,9 @@ int PKCS12_key_gen_asc(char *a1, int a2, int a3, int a4, char a5, int a6, int a7
   size_t v9;
   void *v10;
   int result;
-  typedef int _g4_t_v12;
-  typedef void *_g4_t_v13;
-  typedef size_t _g4_t_v14[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v12)) > _g4_s0 ? (12u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v13)) > _g4_s1 ? (24u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v14)) > _g4_s2 ? (28u + sizeof(_g4_t_v14)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 24u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 28u);
+  int v12;
+  alignas(8) void *v13;
+  size_t v14[4];
 
   if ( a1 != nullptr )
   {

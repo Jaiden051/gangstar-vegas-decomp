@@ -21808,49 +21808,19 @@ int OT::Context::dispatch_OT_hb_collect_glyphs_con_a8586d(uint8_t *a1, int a2)
   int i;
   uint16_t v35;
   OT::Coverage::Self *v36;
-  typedef int _g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef int _g4_t_v39;
-  typedef uint8_t _g4_t_v40;
-  typedef void *_g4_t_v41;
-  typedef int _g4_t_v42;
-  typedef OT::Coverage::Self *_g4_t_v43;
-  typedef uint8_t _g4_t_v44;
-  typedef OT::Coverage::Self *_g4_t_v45;
-  typedef int _g4_t_v46;
-  typedef int _g4_t_v47;
-  typedef void *_g4_t_v48;
-  typedef uint8_t *_g4_t_v49;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v37)) > _g4_s0 ? (0u + sizeof(_g4_t_v37)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v38)) > _g4_s1 ? (4u + sizeof(_g4_t_v38)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v39)) > _g4_s2 ? (8u + sizeof(_g4_t_v39)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_v40)) > _g4_s3 ? (8u + sizeof(_g4_t_v40)) : _g4_s3,
-    _g4_s5 = (12u + sizeof(_g4_t_v41)) > _g4_s4 ? (12u + sizeof(_g4_t_v41)) : _g4_s4,
-    _g4_s6 = (12u + sizeof(_g4_t_v42)) > _g4_s5 ? (12u + sizeof(_g4_t_v42)) : _g4_s5,
-    _g4_s7 = (16u + sizeof(_g4_t_v43)) > _g4_s6 ? (16u + sizeof(_g4_t_v43)) : _g4_s6,
-    _g4_s8 = (16u + sizeof(_g4_t_v44)) > _g4_s7 ? (16u + sizeof(_g4_t_v44)) : _g4_s7,
-    _g4_s9 = (16u + sizeof(_g4_t_v45)) > _g4_s8 ? (16u + sizeof(_g4_t_v45)) : _g4_s8,
-    _g4_s10 = (20u + sizeof(_g4_t_v46)) > _g4_s9 ? (20u + sizeof(_g4_t_v46)) : _g4_s9,
-    _g4_s11 = (20u + sizeof(_g4_t_v47)) > _g4_s10 ? (20u + sizeof(_g4_t_v47)) : _g4_s10,
-    _g4_s12 = (40u + sizeof(_g4_t_v48)) > _g4_s11 ? (40u + sizeof(_g4_t_v48)) : _g4_s11,
-    _g4_s13 = (44u + sizeof(_g4_t_v49)) > _g4_s12 ? (44u + sizeof(_g4_t_v49)) : _g4_s12
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s13];
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 0u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 4u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 8u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 8u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 12u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 12u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 16u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 16u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 16u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 20u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 20u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 40u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 44u);
+  int v37;
+  int v38;
+  union { int v39; uint8_t v40; };
+  union { void *v41; int v42; };
+  union { OT::Coverage::Self *v43; OT::Coverage::Self *v45; uint8_t v44; };
+  union { int v46; int v47; };
+  union {
+    alignas(8) uint8_t _g4_raw[8];
+    void *_m0;
+    struct { uint8_t _p[4]; uint8_t *_m; } _s1;
+  } _g4_u0;
+  void *&v48 = _g4_u0._m0;
+  uint8_t *&v49 = _g4_u0._s1._m;
 
   v2 = a2;
   v3 = a1[1] + (*a1 << 8);
