@@ -277,40 +277,29 @@ int glotv3::SingletonMutexedProcessor::AddCompactedEvent(int a1, int a2)
   glotv3::Event::Self *v5;
   int v6;
   uint32_t *v7;
-  typedef uint8_t *_g4_t_v9;
-  typedef uint8_t _g4_t_v10[4];
-  typedef uint8_t _g4_t_v11[4];
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef glotv3::Event::Self *_g4_t_v14;
-  typedef volatile int32_t *_g4_t_v15;
-  typedef void *_g4_t_v16[10];
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (4u + sizeof(_g4_t_v9)) > _g4_s0 ? (4u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v10)) > _g4_s1 ? (8u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v11)) > _g4_s2 ? (12u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v12)) > _g4_s3 ? (16u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v13)) > _g4_s4 ? (20u + sizeof(_g4_t_v13)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v14)) > _g4_s5 ? (24u + sizeof(_g4_t_v14)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v15)) > _g4_s6 ? (28u + sizeof(_g4_t_v15)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v16)) > _g4_s7 ? (32u + sizeof(_g4_t_v16)) : _g4_s7,
-    _g4_s9 = (72u + sizeof(_g4_t_v17)) > _g4_s8 ? (72u + sizeof(_g4_t_v17)) : _g4_s8,
-    _g4_s10 = (76u + sizeof(_g4_t_v18)) > _g4_s9 ? (76u + sizeof(_g4_t_v18)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 4u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 16u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 20u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 24u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 28u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 32u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 72u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 76u);
+  union {
+    alignas(4) uint8_t _g4_raw[76];
+    uint8_t *_m0;
+    struct { uint8_t _p[4]; uint8_t _m[4]; } _s1;
+    struct { uint8_t _p[8]; uint8_t _m[4]; } _s2;
+    struct { uint8_t _p[12]; int _m; } _s3;
+    struct { uint8_t _p[16]; int _m; } _s4;
+    struct { uint8_t _p[20]; glotv3::Event::Self *_m; } _s5;
+    struct { uint8_t _p[24]; volatile int32_t *_m; } _s6;
+    struct { uint8_t _p[28]; void *_m[10]; } _s7;
+    struct { uint8_t _p[68]; int _m; } _s8;
+    struct { uint8_t _p[72]; int _m; } _s9;
+  } _g4_u0;
+  uint8_t *&v9 = _g4_u0._m0;
+  uint8_t (&v10)[4] = _g4_u0._s1._m;
+  uint8_t (&v11)[4] = _g4_u0._s2._m;
+  int &v12 = _g4_u0._s3._m;
+  int &v13 = _g4_u0._s4._m;
+  glotv3::Event::Self *&v14 = _g4_u0._s5._m;
+  volatile int32_t *&v15 = _g4_u0._s6._m;
+  void *(&v16)[10] = _g4_u0._s7._m;
+  int &v17 = _g4_u0._s8._m;
+  int &v18 = _g4_u0._s9._m;
 
   v16[2] = &loc_6;
   v16[6] = nullptr;
@@ -1683,34 +1672,24 @@ int glotv3::SingletonMutexedProcessor::PushbackFromLeftovers(
   const rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *v8;
   glotv3::Event::Self *v9;
   uint32_t *v10;
-  typedef uint32_t *_g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef char _g4_t_v13[4];
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef volatile int32_t *_g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef volatile int32_t *_g4_t_v18;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v11)) > _g4_s0 ? (4u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v12)) > _g4_s1 ? (8u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v13)) > _g4_s2 ? (24u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v14)) > _g4_s3 ? (28u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v15)) > _g4_s4 ? (32u + sizeof(_g4_t_v15)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v16)) > _g4_s5 ? (36u + sizeof(_g4_t_v16)) : _g4_s5,
-    _g4_s7 = (40u + sizeof(_g4_t_v17)) > _g4_s6 ? (40u + sizeof(_g4_t_v17)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v18)) > _g4_s7 ? (44u + sizeof(_g4_t_v18)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 4u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 8u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 24u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 28u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 32u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 36u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 40u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 44u);
+  uint32_t *v11;
+  int v12;
+  alignas(8) char v13[4];
+  int v14;
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    int _m0;
+    struct { uint8_t _p[4]; volatile int32_t *_m; } _s1;
+  } _g4_u0;
+  int &v15 = _g4_u0._m0;
+  volatile int32_t *&v16 = _g4_u0._s1._m;
+  union {
+    alignas(8) uint8_t _g4_raw[8];
+    int _m0;
+    struct { uint8_t _p[4]; volatile int32_t *_m; } _s1;
+  } _g4_u1;
+  int &v17 = _g4_u1._m0;
+  volatile int32_t *&v18 = _g4_u1._s1._m;
 
   v2 = *a2;
   if ( *a2 == nullptr )

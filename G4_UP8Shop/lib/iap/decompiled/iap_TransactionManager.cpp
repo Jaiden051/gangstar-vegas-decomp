@@ -582,73 +582,50 @@ int iap::TransactionManager::AddTransaction(int *a1, int a2)
   bool v3;
   int v4;
   int v5;
-  typedef int _g4_t_v7;
-  typedef void (**_g4_t_v8)(iap::android_billing::TransactionInfo::Self *);
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef uint32_t _g4_t_v12[2];
-  typedef int _g4_t_v13;
-  typedef uint8_t _g4_t_v14[8];
-  typedef uint8_t _g4_t_v15[6];
-  typedef char _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef uint32_t _g4_t_v22[2];
-  typedef uint32_t *_g4_t_v23;
-  typedef uint32_t *_g4_t_v24;
-  typedef uint32_t *_g4_t_v25;
-  typedef uint32_t *_g4_t_v26;
-  typedef uint32_t _g4_t_v27[5];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v8)) > _g4_s1 ? (16u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v9)) > _g4_s2 ? (20u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v10)) > _g4_s3 ? (24u + sizeof(_g4_t_v10)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v11)) > _g4_s4 ? (28u + sizeof(_g4_t_v11)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v12)) > _g4_s5 ? (32u + sizeof(_g4_t_v12)) : _g4_s5,
-    _g4_s7 = (40u + sizeof(_g4_t_v13)) > _g4_s6 ? (40u + sizeof(_g4_t_v13)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v14)) > _g4_s7 ? (44u + sizeof(_g4_t_v14)) : _g4_s7,
-    _g4_s9 = (52u + sizeof(_g4_t_v15)) > _g4_s8 ? (52u + sizeof(_g4_t_v15)) : _g4_s8,
-    _g4_s10 = (58u + sizeof(_g4_t_v16)) > _g4_s9 ? (58u + sizeof(_g4_t_v16)) : _g4_s9,
-    _g4_s11 = (60u + sizeof(_g4_t_v17)) > _g4_s10 ? (60u + sizeof(_g4_t_v17)) : _g4_s10,
-    _g4_s12 = (64u + sizeof(_g4_t_v18)) > _g4_s11 ? (64u + sizeof(_g4_t_v18)) : _g4_s11,
-    _g4_s13 = (68u + sizeof(_g4_t_v19)) > _g4_s12 ? (68u + sizeof(_g4_t_v19)) : _g4_s12,
-    _g4_s14 = (72u + sizeof(_g4_t_v20)) > _g4_s13 ? (72u + sizeof(_g4_t_v20)) : _g4_s13,
-    _g4_s15 = (76u + sizeof(_g4_t_v21)) > _g4_s14 ? (76u + sizeof(_g4_t_v21)) : _g4_s14,
-    _g4_s16 = (80u + sizeof(_g4_t_v22)) > _g4_s15 ? (80u + sizeof(_g4_t_v22)) : _g4_s15,
-    _g4_s17 = (88u + sizeof(_g4_t_v23)) > _g4_s16 ? (88u + sizeof(_g4_t_v23)) : _g4_s16,
-    _g4_s18 = (92u + sizeof(_g4_t_v24)) > _g4_s17 ? (92u + sizeof(_g4_t_v24)) : _g4_s17,
-    _g4_s19 = (96u + sizeof(_g4_t_v25)) > _g4_s18 ? (96u + sizeof(_g4_t_v25)) : _g4_s18,
-    _g4_s20 = (100u + sizeof(_g4_t_v26)) > _g4_s19 ? (100u + sizeof(_g4_t_v26)) : _g4_s19,
-    _g4_s21 = (104u + sizeof(_g4_t_v27)) > _g4_s20 ? (104u + sizeof(_g4_t_v27)) : _g4_s20
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s21];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 20u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 24u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 32u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 40u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 44u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 52u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 58u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 60u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 64u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 68u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 72u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 76u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 80u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 88u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 92u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 96u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 100u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 104u);
+  int v7;
+  union {
+    alignas(16) uint8_t _g4_raw[108];
+    void (**_m0)(iap::android_billing::TransactionInfo::Self *);
+    struct { uint8_t _p[4]; int _m; } _s1;
+    struct { uint8_t _p[8]; int _m; } _s2;
+    struct { uint8_t _p[12]; int _m; } _s3;
+    struct { uint8_t _p[16]; uint32_t _m[2]; } _s4;
+    struct { uint8_t _p[24]; int _m; } _s5;
+    struct { uint8_t _p[28]; uint8_t _m[8]; } _s6;
+    struct { uint8_t _p[36]; uint8_t _m[6]; } _s7;
+    struct { uint8_t _p[42]; char _m; } _s8;
+    struct { uint8_t _p[44]; int _m; } _s9;
+    struct { uint8_t _p[48]; int _m; } _s10;
+    struct { uint8_t _p[52]; int _m; } _s11;
+    struct { uint8_t _p[56]; int _m; } _s12;
+    struct { uint8_t _p[60]; int _m; } _s13;
+    struct { uint8_t _p[64]; uint32_t _m[2]; } _s14;
+    struct { uint8_t _p[72]; uint32_t *_m; } _s15;
+    struct { uint8_t _p[76]; uint32_t *_m; } _s16;
+    struct { uint8_t _p[80]; uint32_t *_m; } _s17;
+    struct { uint8_t _p[84]; uint32_t *_m; } _s18;
+    struct { uint8_t _p[88]; uint32_t _m[5]; } _s19;
+  } _g4_u0;
+  void (**&v8)(iap::android_billing::TransactionInfo::Self *) = _g4_u0._m0;
+  int &v9 = _g4_u0._s1._m;
+  int &v10 = _g4_u0._s2._m;
+  int &v11 = _g4_u0._s3._m;
+  uint32_t (&v12)[2] = _g4_u0._s4._m;
+  int &v13 = _g4_u0._s5._m;
+  uint8_t (&v14)[8] = _g4_u0._s6._m;
+  uint8_t (&v15)[6] = _g4_u0._s7._m;
+  char &v16 = _g4_u0._s8._m;
+  int &v17 = _g4_u0._s9._m;
+  int &v18 = _g4_u0._s10._m;
+  int &v19 = _g4_u0._s11._m;
+  int &v20 = _g4_u0._s12._m;
+  int &v21 = _g4_u0._s13._m;
+  uint32_t (&v22)[2] = _g4_u0._s14._m;
+  uint32_t *&v23 = _g4_u0._s15._m;
+  uint32_t *&v24 = _g4_u0._s16._m;
+  uint32_t *&v25 = _g4_u0._s17._m;
+  uint32_t *&v26 = _g4_u0._s18._m;
+  uint32_t (&v27)[5] = _g4_u0._s19._m;
 
   v2 = (glwebtools::Mutex::Self *)a1[1];
   glwebtools::Mutex::Lock(v2);
@@ -752,70 +729,47 @@ int iap::TransactionManager::AddTransaction(int *a1, int a2, int a3, int a4, int
 {
   int v5;
   char v6;
-  typedef int _g4_t_v8;
-  typedef glwebtools::Mutex::Self *_g4_t_v9;
-  typedef void (**_g4_t_v10)(iap::android_billing::TransactionInfo::Self *);
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef uint32_t _g4_t_v14[2];
-  typedef int _g4_t_v15;
-  typedef uint8_t _g4_t_v16[8];
-  typedef uint8_t _g4_t_v17[8];
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef uint32_t _g4_t_v21[2];
-  typedef uint32_t _g4_t_v22[2];
-  typedef uint32_t *_g4_t_v23;
-  typedef uint32_t *_g4_t_v24;
-  typedef uint32_t *_g4_t_v25;
-  typedef uint32_t *_g4_t_v26;
-  typedef uint32_t *_g4_t_v27;
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (4u + sizeof(_g4_t_v8)) > _g4_s0 ? (4u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v9)) > _g4_s1 ? (12u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v10)) > _g4_s2 ? (16u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v11)) > _g4_s3 ? (20u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v12)) > _g4_s4 ? (24u + sizeof(_g4_t_v12)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v13)) > _g4_s5 ? (28u + sizeof(_g4_t_v13)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v14)) > _g4_s6 ? (32u + sizeof(_g4_t_v14)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v15)) > _g4_s7 ? (40u + sizeof(_g4_t_v15)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v16)) > _g4_s8 ? (44u + sizeof(_g4_t_v16)) : _g4_s8,
-    _g4_s10 = (52u + sizeof(_g4_t_v17)) > _g4_s9 ? (52u + sizeof(_g4_t_v17)) : _g4_s9,
-    _g4_s11 = (60u + sizeof(_g4_t_v18)) > _g4_s10 ? (60u + sizeof(_g4_t_v18)) : _g4_s10,
-    _g4_s12 = (64u + sizeof(_g4_t_v19)) > _g4_s11 ? (64u + sizeof(_g4_t_v19)) : _g4_s11,
-    _g4_s13 = (68u + sizeof(_g4_t_v20)) > _g4_s12 ? (68u + sizeof(_g4_t_v20)) : _g4_s12,
-    _g4_s14 = (72u + sizeof(_g4_t_v21)) > _g4_s13 ? (72u + sizeof(_g4_t_v21)) : _g4_s13,
-    _g4_s15 = (80u + sizeof(_g4_t_v22)) > _g4_s14 ? (80u + sizeof(_g4_t_v22)) : _g4_s14,
-    _g4_s16 = (88u + sizeof(_g4_t_v23)) > _g4_s15 ? (88u + sizeof(_g4_t_v23)) : _g4_s15,
-    _g4_s17 = (92u + sizeof(_g4_t_v24)) > _g4_s16 ? (92u + sizeof(_g4_t_v24)) : _g4_s16,
-    _g4_s18 = (96u + sizeof(_g4_t_v25)) > _g4_s17 ? (96u + sizeof(_g4_t_v25)) : _g4_s17,
-    _g4_s19 = (100u + sizeof(_g4_t_v26)) > _g4_s18 ? (100u + sizeof(_g4_t_v26)) : _g4_s18,
-    _g4_s20 = (104u + sizeof(_g4_t_v27)) > _g4_s19 ? (104u + sizeof(_g4_t_v27)) : _g4_s19
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s20];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 16u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 20u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 24u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 28u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 32u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 40u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 44u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 52u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 60u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 64u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 68u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 72u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 80u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 88u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 92u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 96u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 100u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 104u);
+  int v8;
+  glwebtools::Mutex::Self *v9;
+  union {
+    alignas(16) uint8_t _g4_raw[92];
+    void (**_m0)(iap::android_billing::TransactionInfo::Self *);
+    struct { uint8_t _p[4]; int _m; } _s1;
+    struct { uint8_t _p[8]; int _m; } _s2;
+    struct { uint8_t _p[12]; int _m; } _s3;
+    struct { uint8_t _p[16]; uint32_t _m[2]; } _s4;
+    struct { uint8_t _p[24]; int _m; } _s5;
+    struct { uint8_t _p[28]; uint8_t _m[8]; } _s6;
+    struct { uint8_t _p[36]; uint8_t _m[8]; } _s7;
+    struct { uint8_t _p[44]; int _m; } _s8;
+    struct { uint8_t _p[48]; int _m; } _s9;
+    struct { uint8_t _p[52]; int _m; } _s10;
+    struct { uint8_t _p[56]; uint32_t _m[2]; } _s11;
+    struct { uint8_t _p[64]; uint32_t _m[2]; } _s12;
+    struct { uint8_t _p[72]; uint32_t *_m; } _s13;
+    struct { uint8_t _p[76]; uint32_t *_m; } _s14;
+    struct { uint8_t _p[80]; uint32_t *_m; } _s15;
+    struct { uint8_t _p[84]; uint32_t *_m; } _s16;
+    struct { uint8_t _p[88]; uint32_t *_m; } _s17;
+  } _g4_u0;
+  void (**&v10)(iap::android_billing::TransactionInfo::Self *) = _g4_u0._m0;
+  int &v11 = _g4_u0._s1._m;
+  int &v12 = _g4_u0._s2._m;
+  int &v13 = _g4_u0._s3._m;
+  uint32_t (&v14)[2] = _g4_u0._s4._m;
+  int &v15 = _g4_u0._s5._m;
+  uint8_t (&v16)[8] = _g4_u0._s6._m;
+  uint8_t (&v17)[8] = _g4_u0._s7._m;
+  int &v18 = _g4_u0._s8._m;
+  int &v19 = _g4_u0._s9._m;
+  int &v20 = _g4_u0._s10._m;
+  uint32_t (&v21)[2] = _g4_u0._s11._m;
+  uint32_t (&v22)[2] = _g4_u0._s12._m;
+  uint32_t *&v23 = _g4_u0._s13._m;
+  uint32_t *&v24 = _g4_u0._s14._m;
+  uint32_t *&v25 = _g4_u0._s15._m;
+  uint32_t *&v26 = _g4_u0._s16._m;
+  uint32_t *&v27 = _g4_u0._s17._m;
 
   v9 = (glwebtools::Mutex::Self *)a1[1];
   glwebtools::Mutex::Lock(v9);

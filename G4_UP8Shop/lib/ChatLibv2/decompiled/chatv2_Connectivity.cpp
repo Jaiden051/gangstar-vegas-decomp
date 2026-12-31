@@ -3397,16 +3397,8 @@ void chatv2::Connectivity::HTTPClient::Destroy(chatv2::Connectivity::HTTPClient:
   void **v3;
   unsigned int v4;
   void *v5;
-  typedef g4_int128_t _g4_t_v6;
-  typedef int _g4_t_v7[11];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v7)) > _g4_s1 ? (16u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 16u);
+  alignas(16) g4_int128_t v6;
+  alignas(16) int v7[11];
 
   *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_2092A28);
   do

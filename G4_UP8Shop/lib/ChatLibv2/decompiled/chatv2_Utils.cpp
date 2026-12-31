@@ -269,31 +269,17 @@ int chatv2::Utils::SyncQueue_shared_ptr_chatv2_Connec_02c069::Construct(chatv2::
   int result;
   int v9;
   int v10;
-  typedef int _g4_t_v11;
-  typedef void **_g4_t_v12;
-  typedef int *_g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15[4];
-  typedef int _g4_t_v16[4];
-  typedef uint32_t _g4_t_v17[12];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (8u + sizeof(_g4_t_v11)) > _g4_s0 ? (8u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v12)) > _g4_s1 ? (12u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v13)) > _g4_s2 ? (16u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (39u + sizeof(_g4_t_v14)) > _g4_s3 ? (39u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v15)) > _g4_s4 ? (44u + sizeof(_g4_t_v15)) : _g4_s4,
-    _g4_s6 = (60u + sizeof(_g4_t_v16)) > _g4_s5 ? (60u + sizeof(_g4_t_v16)) : _g4_s5,
-    _g4_s7 = (76u + sizeof(_g4_t_v17)) > _g4_s6 ? (76u + sizeof(_g4_t_v17)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 39u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 44u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 60u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 76u);
+  int v11;
+  void **v12;
+  int *v13;
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v14)[4] = _g4_u0._s0._m;
+  int v15[4];
+  int v16[4];
+  uint32_t v17[12];
 
   v12 = (void **)opNew(0x20u);
   if ( v12 + 3 >= v12 + 4 )

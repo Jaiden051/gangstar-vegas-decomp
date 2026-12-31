@@ -20377,31 +20377,24 @@ void sub_740750(int a1)
   int v2;
   int v3;
   gameswf::RefCounted::Self *v4;
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef uint32_t _g4_t_v7[4];
-  typedef uint32_t _g4_t_v8[3];
-  typedef char _g4_t_v9[36];
-  typedef uint32_t _g4_t_v10[3];
-  typedef uint8_t _g4_t_v11[48];
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v6)) > _g4_s1 ? (12u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v7)) > _g4_s2 ? (16u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v8)) > _g4_s3 ? (32u + sizeof(_g4_t_v8)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v9)) > _g4_s4 ? (44u + sizeof(_g4_t_v9)) : _g4_s4,
-    _g4_s6 = (80u + sizeof(_g4_t_v10)) > _g4_s5 ? (80u + sizeof(_g4_t_v10)) : _g4_s5,
-    _g4_s7 = (92u + sizeof(_g4_t_v11)) > _g4_s6 ? (92u + sizeof(_g4_t_v11)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 16u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 44u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 80u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 92u);
+  int v5;
+  int v6;
+  union {
+    alignas(16) uint8_t _g4_raw[64];
+    uint32_t _m0[4];
+    struct { uint8_t _p[16]; uint32_t _m[3]; } _s1;
+    struct { uint8_t _p[28]; char _m[36]; } _s2;
+  } _g4_u0;
+  uint32_t (&v7)[4] = _g4_u0._m0;
+  uint32_t (&v8)[3] = _g4_u0._s1._m;
+  char (&v9)[36] = _g4_u0._s2._m;
+  union {
+    alignas(16) uint8_t _g4_raw[60];
+    uint32_t _m0[3];
+    struct { uint8_t _p[12]; uint8_t _m[48]; } _s1;
+  } _g4_u1;
+  uint32_t (&v10)[3] = _g4_u1._m0;
+  uint8_t (&v11)[48] = _g4_u1._s1._m;
 
   v1 = **(uint32_t **)(a1 + 12) + 12 * *(uint32_t *)(a1 + 20);
   if ( *(uint8_t *)v1 == 5 )
