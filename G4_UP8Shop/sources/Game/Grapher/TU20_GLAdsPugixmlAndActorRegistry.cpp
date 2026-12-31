@@ -21321,232 +21321,69 @@ int sub_B8BF00(vox::VoxThread::Self *a1, uint32_t *a2, int a3)
   float v81; // xmm0_4
   float v82; // xmm4_4
   float v83; // xmm3_4
-  typedef vox::VoxThread::Self *_g4_t_v84;
-  typedef vox::VoxThread::Self *_g4_t_v85;
-  typedef vox::VoxThread::Self *_g4_t_v86;
-  typedef vox::VoxThread::Self *_g4_t_v87;
-  typedef vox::VoxThread::Self *_g4_t_v88;
-  typedef int64_t _g4_t_v89;
-  typedef float _g4_t_v90;
-  typedef int _g4_t_v91;
-  typedef int _g4_t_v92;
-  typedef int _g4_t_v93;
-  typedef int _g4_t_v94;
-  typedef int _g4_t_v95;
-  typedef int _g4_t_v96;
-  typedef int _g4_t_v97;
-  typedef int _g4_t_v98;
-  typedef int _g4_t_v99;
-  typedef int _g4_t_v100;
-  typedef int _g4_t_v101;
-  typedef int _g4_t_v102;
-  typedef int _g4_t_v103;
-  typedef int _g4_t_v104;
-  typedef int _g4_t_v105;
-  typedef int _g4_t_v106;
-  typedef int _g4_t_v107;
-  typedef int _g4_t_v108;
-  typedef int _g4_t_v109;
-  typedef int _g4_t_v110;
-  typedef int _g4_t_v111;
-  typedef int _g4_t_v112;
-  typedef int _g4_t_v113;
-  typedef int _g4_t_v114;
-  typedef int _g4_t_i;
-  typedef int _g4_t_v116;
-  typedef int _g4_t_v117;
-  typedef int _g4_t_v118;
-  typedef int _g4_t_v119;
-  typedef int _g4_t_v120;
-  typedef int _g4_t_v121;
-  typedef int _g4_t_v122;
-  typedef int _g4_t_v123;
-  typedef int _g4_t_v124;
-  typedef int _g4_t_v125;
-  typedef int _g4_t_v126;
-  typedef int _g4_t_v127;
-  typedef int _g4_t_v128;
-  typedef int *_g4_t_v129;
-  typedef float _g4_t_v130;
-  typedef int _g4_t_v131;
-  typedef float _g4_t_v132;
-  typedef int _g4_t_v133;
-  typedef float _g4_t_v134;
-  typedef int _g4_t_v135;
-  typedef int _g4_t_v136;
-  typedef float _g4_t_v137;
-  typedef int _g4_t_v138;
-  typedef float _g4_t_v139;
-  typedef int _g4_t_v140;
-  typedef float _g4_t_v141;
-  typedef float _g4_t_v142;
-  typedef int _g4_t_v143;
-  typedef float _g4_t_v144;
-  typedef int _g4_t_v145;
-  typedef int _g4_t_v146;
-  typedef int _g4_t_v147;
-  typedef float _g4_t_v148;
-  typedef int _g4_t_v149;
-  typedef int _g4_t_v150;
-  typedef int _g4_t_v151;
-  typedef int _g4_t_v152;
-  typedef int _g4_t_v153;
-  typedef float _g4_t_v154;
-  typedef float _g4_t_v155;
-  typedef float _g4_t_v156;
-  typedef float _g4_t_v157;
-  enum : size_t {
-    _g4_s0 = 432u,
-    _g4_s1 = (0u + sizeof(_g4_t_v84)) > _g4_s0 ? (0u + sizeof(_g4_t_v84)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v85)) > _g4_s1 ? (0u + sizeof(_g4_t_v85)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_v86)) > _g4_s2 ? (0u + sizeof(_g4_t_v86)) : _g4_s2,
-    _g4_s4 = (0u + sizeof(_g4_t_v87)) > _g4_s3 ? (0u + sizeof(_g4_t_v87)) : _g4_s3,
-    _g4_s5 = (0u + sizeof(_g4_t_v88)) > _g4_s4 ? (0u + sizeof(_g4_t_v88)) : _g4_s4,
-    _g4_s6 = (0u + sizeof(_g4_t_v89)) > _g4_s5 ? (0u + sizeof(_g4_t_v89)) : _g4_s5,
-    _g4_s7 = (80u + sizeof(_g4_t_v90)) > _g4_s6 ? (80u + sizeof(_g4_t_v90)) : _g4_s6,
-    _g4_s8 = (120u + sizeof(_g4_t_v91)) > _g4_s7 ? (120u + sizeof(_g4_t_v91)) : _g4_s7,
-    _g4_s9 = (124u + sizeof(_g4_t_v92)) > _g4_s8 ? (124u + sizeof(_g4_t_v92)) : _g4_s8,
-    _g4_s10 = (128u + sizeof(_g4_t_v93)) > _g4_s9 ? (128u + sizeof(_g4_t_v93)) : _g4_s9,
-    _g4_s11 = (132u + sizeof(_g4_t_v94)) > _g4_s10 ? (132u + sizeof(_g4_t_v94)) : _g4_s10,
-    _g4_s12 = (136u + sizeof(_g4_t_v95)) > _g4_s11 ? (136u + sizeof(_g4_t_v95)) : _g4_s11,
-    _g4_s13 = (140u + sizeof(_g4_t_v96)) > _g4_s12 ? (140u + sizeof(_g4_t_v96)) : _g4_s12,
-    _g4_s14 = (144u + sizeof(_g4_t_v97)) > _g4_s13 ? (144u + sizeof(_g4_t_v97)) : _g4_s13,
-    _g4_s15 = (148u + sizeof(_g4_t_v98)) > _g4_s14 ? (148u + sizeof(_g4_t_v98)) : _g4_s14,
-    _g4_s16 = (152u + sizeof(_g4_t_v99)) > _g4_s15 ? (152u + sizeof(_g4_t_v99)) : _g4_s15,
-    _g4_s17 = (156u + sizeof(_g4_t_v100)) > _g4_s16 ? (156u + sizeof(_g4_t_v100)) : _g4_s16,
-    _g4_s18 = (160u + sizeof(_g4_t_v101)) > _g4_s17 ? (160u + sizeof(_g4_t_v101)) : _g4_s17,
-    _g4_s19 = (164u + sizeof(_g4_t_v102)) > _g4_s18 ? (164u + sizeof(_g4_t_v102)) : _g4_s18,
-    _g4_s20 = (168u + sizeof(_g4_t_v103)) > _g4_s19 ? (168u + sizeof(_g4_t_v103)) : _g4_s19,
-    _g4_s21 = (172u + sizeof(_g4_t_v104)) > _g4_s20 ? (172u + sizeof(_g4_t_v104)) : _g4_s20,
-    _g4_s22 = (176u + sizeof(_g4_t_v105)) > _g4_s21 ? (176u + sizeof(_g4_t_v105)) : _g4_s21,
-    _g4_s23 = (180u + sizeof(_g4_t_v106)) > _g4_s22 ? (180u + sizeof(_g4_t_v106)) : _g4_s22,
-    _g4_s24 = (184u + sizeof(_g4_t_v107)) > _g4_s23 ? (184u + sizeof(_g4_t_v107)) : _g4_s23,
-    _g4_s25 = (188u + sizeof(_g4_t_v108)) > _g4_s24 ? (188u + sizeof(_g4_t_v108)) : _g4_s24,
-    _g4_s26 = (192u + sizeof(_g4_t_v109)) > _g4_s25 ? (192u + sizeof(_g4_t_v109)) : _g4_s25,
-    _g4_s27 = (196u + sizeof(_g4_t_v110)) > _g4_s26 ? (196u + sizeof(_g4_t_v110)) : _g4_s26,
-    _g4_s28 = (200u + sizeof(_g4_t_v111)) > _g4_s27 ? (200u + sizeof(_g4_t_v111)) : _g4_s27,
-    _g4_s29 = (204u + sizeof(_g4_t_v112)) > _g4_s28 ? (204u + sizeof(_g4_t_v112)) : _g4_s28,
-    _g4_s30 = (208u + sizeof(_g4_t_v113)) > _g4_s29 ? (208u + sizeof(_g4_t_v113)) : _g4_s29,
-    _g4_s31 = (212u + sizeof(_g4_t_v114)) > _g4_s30 ? (212u + sizeof(_g4_t_v114)) : _g4_s30,
-    _g4_s32 = (216u + sizeof(_g4_t_i)) > _g4_s31 ? (216u + sizeof(_g4_t_i)) : _g4_s31,
-    _g4_s33 = (220u + sizeof(_g4_t_v116)) > _g4_s32 ? (220u + sizeof(_g4_t_v116)) : _g4_s32,
-    _g4_s34 = (224u + sizeof(_g4_t_v117)) > _g4_s33 ? (224u + sizeof(_g4_t_v117)) : _g4_s33,
-    _g4_s35 = (228u + sizeof(_g4_t_v118)) > _g4_s34 ? (228u + sizeof(_g4_t_v118)) : _g4_s34,
-    _g4_s36 = (232u + sizeof(_g4_t_v119)) > _g4_s35 ? (232u + sizeof(_g4_t_v119)) : _g4_s35,
-    _g4_s37 = (236u + sizeof(_g4_t_v120)) > _g4_s36 ? (236u + sizeof(_g4_t_v120)) : _g4_s36,
-    _g4_s38 = (240u + sizeof(_g4_t_v121)) > _g4_s37 ? (240u + sizeof(_g4_t_v121)) : _g4_s37,
-    _g4_s39 = (244u + sizeof(_g4_t_v122)) > _g4_s38 ? (244u + sizeof(_g4_t_v122)) : _g4_s38,
-    _g4_s40 = (248u + sizeof(_g4_t_v123)) > _g4_s39 ? (248u + sizeof(_g4_t_v123)) : _g4_s39,
-    _g4_s41 = (252u + sizeof(_g4_t_v124)) > _g4_s40 ? (252u + sizeof(_g4_t_v124)) : _g4_s40,
-    _g4_s42 = (256u + sizeof(_g4_t_v125)) > _g4_s41 ? (256u + sizeof(_g4_t_v125)) : _g4_s41,
-    _g4_s43 = (260u + sizeof(_g4_t_v126)) > _g4_s42 ? (260u + sizeof(_g4_t_v126)) : _g4_s42,
-    _g4_s44 = (264u + sizeof(_g4_t_v127)) > _g4_s43 ? (264u + sizeof(_g4_t_v127)) : _g4_s43,
-    _g4_s45 = (268u + sizeof(_g4_t_v128)) > _g4_s44 ? (268u + sizeof(_g4_t_v128)) : _g4_s44,
-    _g4_s46 = (272u + sizeof(_g4_t_v129)) > _g4_s45 ? (272u + sizeof(_g4_t_v129)) : _g4_s45,
-    _g4_s47 = (276u + sizeof(_g4_t_v130)) > _g4_s46 ? (276u + sizeof(_g4_t_v130)) : _g4_s46,
-    _g4_s48 = (276u + sizeof(_g4_t_v131)) > _g4_s47 ? (276u + sizeof(_g4_t_v131)) : _g4_s47,
-    _g4_s49 = (280u + sizeof(_g4_t_v132)) > _g4_s48 ? (280u + sizeof(_g4_t_v132)) : _g4_s48,
-    _g4_s50 = (280u + sizeof(_g4_t_v133)) > _g4_s49 ? (280u + sizeof(_g4_t_v133)) : _g4_s49,
-    _g4_s51 = (284u + sizeof(_g4_t_v134)) > _g4_s50 ? (284u + sizeof(_g4_t_v134)) : _g4_s50,
-    _g4_s52 = (284u + sizeof(_g4_t_v135)) > _g4_s51 ? (284u + sizeof(_g4_t_v135)) : _g4_s51,
-    _g4_s53 = (288u + sizeof(_g4_t_v136)) > _g4_s52 ? (288u + sizeof(_g4_t_v136)) : _g4_s52,
-    _g4_s54 = (292u + sizeof(_g4_t_v137)) > _g4_s53 ? (292u + sizeof(_g4_t_v137)) : _g4_s53,
-    _g4_s55 = (292u + sizeof(_g4_t_v138)) > _g4_s54 ? (292u + sizeof(_g4_t_v138)) : _g4_s54,
-    _g4_s56 = (296u + sizeof(_g4_t_v139)) > _g4_s55 ? (296u + sizeof(_g4_t_v139)) : _g4_s55,
-    _g4_s57 = (296u + sizeof(_g4_t_v140)) > _g4_s56 ? (296u + sizeof(_g4_t_v140)) : _g4_s56,
-    _g4_s58 = (296u + sizeof(_g4_t_v141)) > _g4_s57 ? (296u + sizeof(_g4_t_v141)) : _g4_s57,
-    _g4_s59 = (304u + sizeof(_g4_t_v142)) > _g4_s58 ? (304u + sizeof(_g4_t_v142)) : _g4_s58,
-    _g4_s60 = (304u + sizeof(_g4_t_v143)) > _g4_s59 ? (304u + sizeof(_g4_t_v143)) : _g4_s59,
-    _g4_s61 = (304u + sizeof(_g4_t_v144)) > _g4_s60 ? (304u + sizeof(_g4_t_v144)) : _g4_s60,
-    _g4_s62 = (308u + sizeof(_g4_t_v145)) > _g4_s61 ? (308u + sizeof(_g4_t_v145)) : _g4_s61,
-    _g4_s63 = (308u + sizeof(_g4_t_v146)) > _g4_s62 ? (308u + sizeof(_g4_t_v146)) : _g4_s62,
-    _g4_s64 = (312u + sizeof(_g4_t_v147)) > _g4_s63 ? (312u + sizeof(_g4_t_v147)) : _g4_s63,
-    _g4_s65 = (312u + sizeof(_g4_t_v148)) > _g4_s64 ? (312u + sizeof(_g4_t_v148)) : _g4_s64,
-    _g4_s66 = (320u + sizeof(_g4_t_v149)) > _g4_s65 ? (320u + sizeof(_g4_t_v149)) : _g4_s65,
-    _g4_s67 = (328u + sizeof(_g4_t_v150)) > _g4_s66 ? (328u + sizeof(_g4_t_v150)) : _g4_s66,
-    _g4_s68 = (328u + sizeof(_g4_t_v151)) > _g4_s67 ? (328u + sizeof(_g4_t_v151)) : _g4_s67,
-    _g4_s69 = (332u + sizeof(_g4_t_v152)) > _g4_s68 ? (332u + sizeof(_g4_t_v152)) : _g4_s68,
-    _g4_s70 = (332u + sizeof(_g4_t_v153)) > _g4_s69 ? (332u + sizeof(_g4_t_v153)) : _g4_s69,
-    _g4_s71 = (332u + sizeof(_g4_t_v154)) > _g4_s70 ? (332u + sizeof(_g4_t_v154)) : _g4_s70,
-    _g4_s72 = (340u + sizeof(_g4_t_v155)) > _g4_s71 ? (340u + sizeof(_g4_t_v155)) : _g4_s71,
-    _g4_s73 = (344u + sizeof(_g4_t_v156)) > _g4_s72 ? (344u + sizeof(_g4_t_v156)) : _g4_s72,
-    _g4_s74 = (348u + sizeof(_g4_t_v157)) > _g4_s73 ? (348u + sizeof(_g4_t_v157)) : _g4_s73
+  union {
+    alignas(8) vox::VoxThread::Self *v84;
+    vox::VoxThread::Self *v85;
+    vox::VoxThread::Self *v86;
+    vox::VoxThread::Self *v87;
+    vox::VoxThread::Self *v88;
+    int64_t v89;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s74];
-  _g4_t_v84 &v84 = *reinterpret_cast<_g4_t_v84 *>(_g4_sf + 0u);
-  _g4_t_v85 &v85 = *reinterpret_cast<_g4_t_v85 *>(_g4_sf + 0u);
-  _g4_t_v86 &v86 = *reinterpret_cast<_g4_t_v86 *>(_g4_sf + 0u);
-  _g4_t_v87 &v87 = *reinterpret_cast<_g4_t_v87 *>(_g4_sf + 0u);
-  _g4_t_v88 &v88 = *reinterpret_cast<_g4_t_v88 *>(_g4_sf + 0u);
-  _g4_t_v89 &v89 = *reinterpret_cast<_g4_t_v89 *>(_g4_sf + 0u);
-  _g4_t_v90 &v90 = *reinterpret_cast<_g4_t_v90 *>(_g4_sf + 80u);
-  _g4_t_v91 &v91 = *reinterpret_cast<_g4_t_v91 *>(_g4_sf + 120u);
-  _g4_t_v92 &v92 = *reinterpret_cast<_g4_t_v92 *>(_g4_sf + 124u);
-  _g4_t_v93 &v93 = *reinterpret_cast<_g4_t_v93 *>(_g4_sf + 128u);
-  _g4_t_v94 &v94 = *reinterpret_cast<_g4_t_v94 *>(_g4_sf + 132u);
-  _g4_t_v95 &v95 = *reinterpret_cast<_g4_t_v95 *>(_g4_sf + 136u);
-  _g4_t_v96 &v96 = *reinterpret_cast<_g4_t_v96 *>(_g4_sf + 140u);
-  _g4_t_v97 &v97 = *reinterpret_cast<_g4_t_v97 *>(_g4_sf + 144u);
-  _g4_t_v98 &v98 = *reinterpret_cast<_g4_t_v98 *>(_g4_sf + 148u);
-  _g4_t_v99 &v99 = *reinterpret_cast<_g4_t_v99 *>(_g4_sf + 152u);
-  _g4_t_v100 &v100 = *reinterpret_cast<_g4_t_v100 *>(_g4_sf + 156u);
-  _g4_t_v101 &v101 = *reinterpret_cast<_g4_t_v101 *>(_g4_sf + 160u);
-  _g4_t_v102 &v102 = *reinterpret_cast<_g4_t_v102 *>(_g4_sf + 164u);
-  _g4_t_v103 &v103 = *reinterpret_cast<_g4_t_v103 *>(_g4_sf + 168u);
-  _g4_t_v104 &v104 = *reinterpret_cast<_g4_t_v104 *>(_g4_sf + 172u);
-  _g4_t_v105 &v105 = *reinterpret_cast<_g4_t_v105 *>(_g4_sf + 176u);
-  _g4_t_v106 &v106 = *reinterpret_cast<_g4_t_v106 *>(_g4_sf + 180u);
-  _g4_t_v107 &v107 = *reinterpret_cast<_g4_t_v107 *>(_g4_sf + 184u);
-  _g4_t_v108 &v108 = *reinterpret_cast<_g4_t_v108 *>(_g4_sf + 188u);
-  _g4_t_v109 &v109 = *reinterpret_cast<_g4_t_v109 *>(_g4_sf + 192u);
-  _g4_t_v110 &v110 = *reinterpret_cast<_g4_t_v110 *>(_g4_sf + 196u);
-  _g4_t_v111 &v111 = *reinterpret_cast<_g4_t_v111 *>(_g4_sf + 200u);
-  _g4_t_v112 &v112 = *reinterpret_cast<_g4_t_v112 *>(_g4_sf + 204u);
-  _g4_t_v113 &v113 = *reinterpret_cast<_g4_t_v113 *>(_g4_sf + 208u);
-  _g4_t_v114 &v114 = *reinterpret_cast<_g4_t_v114 *>(_g4_sf + 212u);
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 216u);
-  _g4_t_v116 &v116 = *reinterpret_cast<_g4_t_v116 *>(_g4_sf + 220u);
-  _g4_t_v117 &v117 = *reinterpret_cast<_g4_t_v117 *>(_g4_sf + 224u);
-  _g4_t_v118 &v118 = *reinterpret_cast<_g4_t_v118 *>(_g4_sf + 228u);
-  _g4_t_v119 &v119 = *reinterpret_cast<_g4_t_v119 *>(_g4_sf + 232u);
-  _g4_t_v120 &v120 = *reinterpret_cast<_g4_t_v120 *>(_g4_sf + 236u);
-  _g4_t_v121 &v121 = *reinterpret_cast<_g4_t_v121 *>(_g4_sf + 240u);
-  _g4_t_v122 &v122 = *reinterpret_cast<_g4_t_v122 *>(_g4_sf + 244u);
-  _g4_t_v123 &v123 = *reinterpret_cast<_g4_t_v123 *>(_g4_sf + 248u);
-  _g4_t_v124 &v124 = *reinterpret_cast<_g4_t_v124 *>(_g4_sf + 252u);
-  _g4_t_v125 &v125 = *reinterpret_cast<_g4_t_v125 *>(_g4_sf + 256u);
-  _g4_t_v126 &v126 = *reinterpret_cast<_g4_t_v126 *>(_g4_sf + 260u);
-  _g4_t_v127 &v127 = *reinterpret_cast<_g4_t_v127 *>(_g4_sf + 264u);
-  _g4_t_v128 &v128 = *reinterpret_cast<_g4_t_v128 *>(_g4_sf + 268u);
-  _g4_t_v129 &v129 = *reinterpret_cast<_g4_t_v129 *>(_g4_sf + 272u);
-  _g4_t_v130 &v130 = *reinterpret_cast<_g4_t_v130 *>(_g4_sf + 276u);
-  _g4_t_v131 &v131 = *reinterpret_cast<_g4_t_v131 *>(_g4_sf + 276u);
-  _g4_t_v132 &v132 = *reinterpret_cast<_g4_t_v132 *>(_g4_sf + 280u);
-  _g4_t_v133 &v133 = *reinterpret_cast<_g4_t_v133 *>(_g4_sf + 280u);
-  _g4_t_v134 &v134 = *reinterpret_cast<_g4_t_v134 *>(_g4_sf + 284u);
-  _g4_t_v135 &v135 = *reinterpret_cast<_g4_t_v135 *>(_g4_sf + 284u);
-  _g4_t_v136 &v136 = *reinterpret_cast<_g4_t_v136 *>(_g4_sf + 288u);
-  _g4_t_v137 &v137 = *reinterpret_cast<_g4_t_v137 *>(_g4_sf + 292u);
-  _g4_t_v138 &v138 = *reinterpret_cast<_g4_t_v138 *>(_g4_sf + 292u);
-  _g4_t_v139 &v139 = *reinterpret_cast<_g4_t_v139 *>(_g4_sf + 296u);
-  _g4_t_v140 &v140 = *reinterpret_cast<_g4_t_v140 *>(_g4_sf + 296u);
-  _g4_t_v141 &v141 = *reinterpret_cast<_g4_t_v141 *>(_g4_sf + 296u);
-  _g4_t_v142 &v142 = *reinterpret_cast<_g4_t_v142 *>(_g4_sf + 304u);
-  _g4_t_v143 &v143 = *reinterpret_cast<_g4_t_v143 *>(_g4_sf + 304u);
-  _g4_t_v144 &v144 = *reinterpret_cast<_g4_t_v144 *>(_g4_sf + 304u);
-  _g4_t_v145 &v145 = *reinterpret_cast<_g4_t_v145 *>(_g4_sf + 308u);
-  _g4_t_v146 &v146 = *reinterpret_cast<_g4_t_v146 *>(_g4_sf + 308u);
-  _g4_t_v147 &v147 = *reinterpret_cast<_g4_t_v147 *>(_g4_sf + 312u);
-  _g4_t_v148 &v148 = *reinterpret_cast<_g4_t_v148 *>(_g4_sf + 312u);
-  _g4_t_v149 &v149 = *reinterpret_cast<_g4_t_v149 *>(_g4_sf + 320u);
-  _g4_t_v150 &v150 = *reinterpret_cast<_g4_t_v150 *>(_g4_sf + 328u);
-  _g4_t_v151 &v151 = *reinterpret_cast<_g4_t_v151 *>(_g4_sf + 328u);
-  _g4_t_v152 &v152 = *reinterpret_cast<_g4_t_v152 *>(_g4_sf + 332u);
-  _g4_t_v153 &v153 = *reinterpret_cast<_g4_t_v153 *>(_g4_sf + 332u);
-  _g4_t_v154 &v154 = *reinterpret_cast<_g4_t_v154 *>(_g4_sf + 332u);
-  _g4_t_v155 &v155 = *reinterpret_cast<_g4_t_v155 *>(_g4_sf + 340u);
-  _g4_t_v156 &v156 = *reinterpret_cast<_g4_t_v156 *>(_g4_sf + 344u);
-  _g4_t_v157 &v157 = *reinterpret_cast<_g4_t_v157 *>(_g4_sf + 348u);
+  float v90;
+  int v91;
+  int v92;
+  int v93;
+  int v94;
+  int v95;
+  int v96;
+  int v97;
+  int v98;
+  int v99;
+  int v100;
+  int v101;
+  int v102;
+  int v103;
+  int v104;
+  int v105;
+  int v106;
+  int v107;
+  int v108;
+  int v109;
+  int v110;
+  int v111;
+  int v112;
+  int v113;
+  int v114;
+  int i;
+  int v116;
+  int v117;
+  int v118;
+  int v119;
+  int v120;
+  int v121;
+  int v122;
+  int v123;
+  int v124;
+  int v125;
+  int v126;
+  int v127;
+  int v128;
+  int *v129;
+  union { float v130; int v131; };
+  union { float v132; int v133; };
+  union { float v134; int v135; };
+  int v136;
+  union { float v137; int v138; };
+  union { float v139; int v140; float v141; };
+  union { float v142; int v143; float v144; };
+  union { int v145; int v146; };
+  union { int v147; float v148; };
+  int v149;
+  union { int v150; int v151; };
+  union { int v152; int v153; float v154; };
+  float v155;
+  alignas(8) float v156;
+  float v157;
 
   vox::VoxThread::GetCurThreadId(v84);
   v3 = (int)(float)(*((float *)a1 + 284) * 16384.0);

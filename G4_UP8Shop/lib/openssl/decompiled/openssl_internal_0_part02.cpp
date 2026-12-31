@@ -7830,37 +7830,15 @@ int sub_19995C0(char *a1, uint32_t *a2)
   int v11;
   uint32_t *v12;
   void **v13;
-  typedef char *_g4_t_v14;
-  typedef void *_g4_t_v15;
-  typedef char *_g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef uint32_t *_g4_t_v20;
-  typedef uint32_t *_g4_t_v21;
-  typedef void *_g4_t_v22;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v14)) > _g4_s0 ? (0u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v15)) > _g4_s1 ? (44u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (52u + sizeof(_g4_t_v16)) > _g4_s2 ? (52u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (56u + sizeof(_g4_t_v17)) > _g4_s3 ? (56u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v18)) > _g4_s4 ? (60u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (64u + sizeof(_g4_t_v19)) > _g4_s5 ? (64u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (68u + sizeof(_g4_t_v20)) > _g4_s6 ? (68u + sizeof(_g4_t_v20)) : _g4_s6,
-    _g4_s8 = (72u + sizeof(_g4_t_v21)) > _g4_s7 ? (72u + sizeof(_g4_t_v21)) : _g4_s7,
-    _g4_s9 = (76u + sizeof(_g4_t_v22)) > _g4_s8 ? (76u + sizeof(_g4_t_v22)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 0u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 44u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 52u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 56u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 60u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 64u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 68u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 72u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 76u);
+  char *v14;
+  void *v15;
+  char *v16;
+  alignas(8) int v17;
+  int v18;
+  alignas(16) int v19;
+  uint32_t *v20;
+  alignas(8) uint32_t *v21;
+  void *v22;
 
   v2 = 0;
   if ( PKCS8_pkey_get0(nullptr, &v16, &v18, &v21, (int)(uintptr_t)(a2)) == 0 )
