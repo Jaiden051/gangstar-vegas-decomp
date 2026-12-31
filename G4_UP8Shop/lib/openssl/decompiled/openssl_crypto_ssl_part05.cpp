@@ -10107,22 +10107,10 @@ uint32_t * CMS_add1_signer(int *a1, int a2, uint32_t *a3, int digestbyname, int 
   char *v23;
   int v24;
   uint32_t *v25;
-  typedef char _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef void *_g4_t_v29[8];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v26)) > _g4_s0 ? (0u + sizeof(_g4_t_v26)) : _g4_s0,
-    _g4_s2 = (36u + sizeof(_g4_t_v27)) > _g4_s1 ? (36u + sizeof(_g4_t_v27)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v28)) > _g4_s2 ? (44u + sizeof(_g4_t_v28)) : _g4_s2,
-    _g4_s4 = (60u + sizeof(_g4_t_v29)) > _g4_s3 ? (60u + sizeof(_g4_t_v29)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 0u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 36u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 44u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 60u);
+  char v26;
+  int v27;
+  int v28;
+  void *v29[8];
 
   if ( X509_check_private_key(a2, a3) )
   {

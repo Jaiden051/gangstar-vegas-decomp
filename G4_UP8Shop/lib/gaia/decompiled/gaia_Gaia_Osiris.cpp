@@ -2047,37 +2047,19 @@ int gaia::Gaia_Osiris::ListSentRequests(gaia::Gaia::Self *a1, int a2, int a3, in
   int v18;
   int v19;
   int v20;
-  typedef gaia::ThreadManager::Self *_g4_t_ptr;
-  typedef uint16_t _g4_t_v22[3];
-  typedef char *_g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef uint8_t _g4_t_v25[4];
-  typedef uint8_t _g4_t_v26[16];
-  typedef uint8_t _g4_t_v27[16];
-  typedef uint8_t _g4_t_v28[16];
-  typedef uint8_t _g4_t_v29[28];
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (0u + sizeof(_g4_t_ptr)) > _g4_s0 ? (0u + sizeof(_g4_t_ptr)) : _g4_s0,
-    _g4_s2 = (62u + sizeof(_g4_t_v22)) > _g4_s1 ? (62u + sizeof(_g4_t_v22)) : _g4_s1,
-    _g4_s3 = (68u + sizeof(_g4_t_v23)) > _g4_s2 ? (68u + sizeof(_g4_t_v23)) : _g4_s2,
-    _g4_s4 = (72u + sizeof(_g4_t_v24)) > _g4_s3 ? (72u + sizeof(_g4_t_v24)) : _g4_s3,
-    _g4_s5 = (76u + sizeof(_g4_t_v25)) > _g4_s4 ? (76u + sizeof(_g4_t_v25)) : _g4_s4,
-    _g4_s6 = (80u + sizeof(_g4_t_v26)) > _g4_s5 ? (80u + sizeof(_g4_t_v26)) : _g4_s5,
-    _g4_s7 = (96u + sizeof(_g4_t_v27)) > _g4_s6 ? (96u + sizeof(_g4_t_v27)) : _g4_s6,
-    _g4_s8 = (112u + sizeof(_g4_t_v28)) > _g4_s7 ? (112u + sizeof(_g4_t_v28)) : _g4_s7,
-    _g4_s9 = (128u + sizeof(_g4_t_v29)) > _g4_s8 ? (128u + sizeof(_g4_t_v29)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_ptr &ptr = *reinterpret_cast<_g4_t_ptr *>(_g4_sf + 0u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 62u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 68u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 72u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 76u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 80u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 96u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 112u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 128u);
+  gaia::ThreadManager::Self *ptr;
+  union {
+    alignas(16) uint8_t _g4_raw[20];
+    struct { uint8_t _p[14]; uint16_t _m[3]; } _s0;
+  } _g4_u0;
+  uint16_t (&v22)[3] = _g4_u0._s0._m;
+  char *v23;
+  alignas(8) int v24;
+  alignas(4) uint8_t v25[4];
+  alignas(16) uint8_t v26[16];
+  alignas(16) uint8_t v27[16];
+  alignas(16) uint8_t v28[16];
+  alignas(16) uint8_t v29[28];
 
   gaia::Gaia::GetInstance();
   InitializationAndLoginStatus = -21;

@@ -2612,28 +2612,12 @@ void chatv2::Core::ArionChannel::Construct(int a1, int a2, int a3, int a4)
   int *v10;
   int v11;
   int v12;
-  typedef int *_g4_t_v13;
-  typedef void **_g4_t_v14;
-  typedef uint32_t _g4_t_v15[4];
-  typedef uint32_t _g4_t_v16[2];
-  typedef int _g4_t_v17;
-  typedef uint32_t _g4_t_v18[4];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v13)) > _g4_s0 ? (8u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v14)) > _g4_s1 ? (12u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v15)) > _g4_s2 ? (32u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v16)) > _g4_s3 ? (48u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (56u + sizeof(_g4_t_v17)) > _g4_s4 ? (56u + sizeof(_g4_t_v17)) : _g4_s4,
-    _g4_s6 = (60u + sizeof(_g4_t_v18)) > _g4_s5 ? (60u + sizeof(_g4_t_v18)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 8u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 32u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 48u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 56u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 60u);
+  int *v13;
+  void **v14;
+  alignas(16) uint32_t v15[4];
+  alignas(16) uint32_t v16[2];
+  alignas(8) int v17;
+  uint32_t v18[4];
 
   g4_std::string::construct_copy(v15, a4);
   g4_std::string::append((int)(uintptr_t)(v15), " ", 1u);

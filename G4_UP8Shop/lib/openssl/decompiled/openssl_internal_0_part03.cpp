@@ -3250,16 +3250,8 @@ int sub_19C8F60(uint32_t *a1, uint32_t *a2, int a3, uint32_t *a4)
   int v5;
   void **v6;
   uint8_t *v7;
-  typedef void *_g4_t_v9;
-  typedef size_t _g4_t_v12[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v9)) > _g4_s0 ? (0u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v12)) > _g4_s1 ? (28u + sizeof(_g4_t_v12)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 0u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
+  void *v9;
+  size_t v12[4];
 
   v4 = (int *)EVP_PKEY_CTX_new(a4, nullptr);
   v5 = 0;

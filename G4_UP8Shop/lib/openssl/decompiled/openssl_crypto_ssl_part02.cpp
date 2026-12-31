@@ -5149,16 +5149,8 @@ uint32_t * d2i_ECPrivateKey(int *a1, char **a2, int a3)
   uint8_t *v12;
   int v13;
   int v15;
-  typedef void *_g4_t_v16;
-  typedef int _g4_t_v17[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v16)) > _g4_s0 ? (0u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v17)) > _g4_s1 ? (44u + sizeof(_g4_t_v17)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 0u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 44u);
+  void *v16;
+  int v17[4];
 
   v17[0] = EC_PRIVATEKEY_new();
   if ( v17[0] == 0 )

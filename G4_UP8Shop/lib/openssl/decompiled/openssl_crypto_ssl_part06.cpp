@@ -6859,16 +6859,8 @@ int RAND_write_file(char *filename)
   int result;
   int v4;
   struct stat buf;
-  typedef signed int _g4_t_v5;
-  typedef uint8_t _g4_t_ptr[1036];
-  enum : size_t {
-    _g4_s0 = 1232u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (112u + sizeof(_g4_t_ptr)) > _g4_s1 ? (112u + sizeof(_g4_t_ptr)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_ptr &ptr = *reinterpret_cast<_g4_t_ptr *>(_g4_sf + 112u);
+  signed int v5;
+  alignas(16) uint8_t ptr[1036];
 
   if ( stat(filename, &buf) != -1 )
   {

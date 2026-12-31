@@ -1117,22 +1117,16 @@ int vox::VoxSoundPackXML::AutoSetupBanks(vox::VoxSoundPackXML::Self *self)
 {
   int result;
   unsigned int v2;
-  typedef vox::VoxEngine::Self *_g4_t_VoxEngine;
-  typedef uint32_t _g4_t_v4[10];
-  typedef char _g4_t_v5;
-  typedef int _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_VoxEngine)) > _g4_s0 ? (12u + sizeof(_g4_t_VoxEngine)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v4)) > _g4_s1 ? (16u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (56u + sizeof(_g4_t_v5)) > _g4_s2 ? (56u + sizeof(_g4_t_v5)) : _g4_s2,
-    _g4_s4 = (60u + sizeof(_g4_t_v6)) > _g4_s3 ? (60u + sizeof(_g4_t_v6)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_VoxEngine &VoxEngine = *reinterpret_cast<_g4_t_VoxEngine *>(_g4_sf + 12u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 16u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 56u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 60u);
+  vox::VoxEngine::Self *VoxEngine;
+  union {
+    alignas(16) uint8_t _g4_raw[48];
+    uint32_t _m0[10];
+    struct { uint8_t _p[40]; char _m; } _s1;
+    struct { uint8_t _p[44]; int _m; } _s2;
+  } _g4_u0;
+  uint32_t (&v4)[10] = _g4_u0._m0;
+  char &v5 = _g4_u0._s1._m;
+  int &v6 = _g4_u0._s2._m;
 
   result = 0;
   if ( *(uint32_t *)self != 0 )

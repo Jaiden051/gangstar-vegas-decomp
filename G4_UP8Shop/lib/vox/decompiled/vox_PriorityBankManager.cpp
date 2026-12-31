@@ -25,37 +25,19 @@ vox::PriorityBankManager::Self * vox::PriorityBankManager::Construct(vox::Priori
   int *v15;
   uint32_t *v16;
   int v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef size_t _g4_t_v20;
-  typedef size_t _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef unsigned int _g4_t_v23;
-  typedef uint32_t _g4_t_v24[10];
-  typedef char _g4_t_v25;
-  typedef int _g4_t_v26;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v18)) > _g4_s0 ? (0u + sizeof(_g4_t_v18)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v19)) > _g4_s1 ? (0u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v20)) > _g4_s2 ? (4u + sizeof(_g4_t_v20)) : _g4_s2,
-    _g4_s4 = (4u + sizeof(_g4_t_v21)) > _g4_s3 ? (4u + sizeof(_g4_t_v21)) : _g4_s3,
-    _g4_s5 = (8u + sizeof(_g4_t_v22)) > _g4_s4 ? (8u + sizeof(_g4_t_v22)) : _g4_s4,
-    _g4_s6 = (12u + sizeof(_g4_t_v23)) > _g4_s5 ? (12u + sizeof(_g4_t_v23)) : _g4_s5,
-    _g4_s7 = (16u + sizeof(_g4_t_v24)) > _g4_s6 ? (16u + sizeof(_g4_t_v24)) : _g4_s6,
-    _g4_s8 = (56u + sizeof(_g4_t_v25)) > _g4_s7 ? (56u + sizeof(_g4_t_v25)) : _g4_s7,
-    _g4_s9 = (60u + sizeof(_g4_t_v26)) > _g4_s8 ? (60u + sizeof(_g4_t_v26)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 0u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 0u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 4u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 4u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 8u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 12u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 16u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 56u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 60u);
+  union { int v18; int v19; };
+  union { size_t v20; size_t v21; };
+  int v22;
+  unsigned int v23;
+  union {
+    alignas(16) uint8_t _g4_raw[48];
+    uint32_t _m0[10];
+    struct { uint8_t _p[40]; char _m; } _s1;
+    struct { uint8_t _p[44]; int _m; } _s2;
+  } _g4_u0;
+  uint32_t (&v24)[10] = _g4_u0._m0;
+  char &v25 = _g4_u0._s1._m;
+  int &v26 = _g4_u0._s2._m;
 
   *(uint32_t *)self = 0;
   *((uint32_t *)self + 1) = 0;

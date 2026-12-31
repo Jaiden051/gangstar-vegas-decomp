@@ -491,58 +491,22 @@ glwebtools::Self * iap::Rule::write(iap::Rule::Self *self, glwebtools::JsonWrite
   const glwebtools::Json::Value::Self *v20;
   glwebtools::Json::Value::Self *v21;
   glwebtools::Json::Value::Self *v22;
-  typedef const glwebtools::Json::Value::Self *_g4_t_v23;
-  typedef iap::Rule::Action::Self *_g4_t_v24;
-  typedef glwebtools::Self *_g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef iap::Rule::Self *_g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef char *_g4_t_v30;
-  typedef int _g4_t_v31[4];
-  typedef int _g4_t_v32[2];
-  typedef uint8_t _g4_t_v33[16];
-  typedef uint8_t _g4_t_v34[16];
-  typedef uint8_t _g4_t_v35[16];
-  typedef uint8_t _g4_t_v36[16];
-  typedef uint8_t _g4_t_v37[20];
-  typedef int _g4_t_v38[8];
-  enum : size_t {
-    _g4_s0 = 272u,
-    _g4_s1 = (8u + sizeof(_g4_t_v23)) > _g4_s0 ? (8u + sizeof(_g4_t_v23)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v24)) > _g4_s1 ? (12u + sizeof(_g4_t_v24)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v25)) > _g4_s2 ? (16u + sizeof(_g4_t_v25)) : _g4_s2,
-    _g4_s4 = (30u + sizeof(_g4_t_v26)) > _g4_s3 ? (30u + sizeof(_g4_t_v26)) : _g4_s3,
-    _g4_s5 = (36u + sizeof(_g4_t_v27)) > _g4_s4 ? (36u + sizeof(_g4_t_v27)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v28)) > _g4_s5 ? (40u + sizeof(_g4_t_v28)) : _g4_s5,
-    _g4_s7 = (52u + sizeof(_g4_t_v29)) > _g4_s6 ? (52u + sizeof(_g4_t_v29)) : _g4_s6,
-    _g4_s8 = (56u + sizeof(_g4_t_v30)) > _g4_s7 ? (56u + sizeof(_g4_t_v30)) : _g4_s7,
-    _g4_s9 = (68u + sizeof(_g4_t_v31)) > _g4_s8 ? (68u + sizeof(_g4_t_v31)) : _g4_s8,
-    _g4_s10 = (84u + sizeof(_g4_t_v32)) > _g4_s9 ? (84u + sizeof(_g4_t_v32)) : _g4_s9,
-    _g4_s11 = (92u + sizeof(_g4_t_v33)) > _g4_s10 ? (92u + sizeof(_g4_t_v33)) : _g4_s10,
-    _g4_s12 = (108u + sizeof(_g4_t_v34)) > _g4_s11 ? (108u + sizeof(_g4_t_v34)) : _g4_s11,
-    _g4_s13 = (124u + sizeof(_g4_t_v35)) > _g4_s12 ? (124u + sizeof(_g4_t_v35)) : _g4_s12,
-    _g4_s14 = (140u + sizeof(_g4_t_v36)) > _g4_s13 ? (140u + sizeof(_g4_t_v36)) : _g4_s13,
-    _g4_s15 = (156u + sizeof(_g4_t_v37)) > _g4_s14 ? (156u + sizeof(_g4_t_v37)) : _g4_s14,
-    _g4_s16 = (176u + sizeof(_g4_t_v38)) > _g4_s15 ? (176u + sizeof(_g4_t_v38)) : _g4_s15
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s16];
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 8u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 12u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 16u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 30u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 36u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 40u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 52u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 56u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 68u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 84u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 92u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 108u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 124u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 140u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 156u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 176u);
+  const glwebtools::Json::Value::Self *v23;
+  iap::Rule::Action::Self *v24;
+  glwebtools::Self *v25;
+  int v26;
+  int v27;
+  iap::Rule::Self *v28;
+  int v29;
+  char *v30;
+  int v31[4];
+  int v32[2];
+  alignas(4) uint8_t v33[16];
+  alignas(4) uint8_t v34[16];
+  alignas(4) uint8_t v35[16];
+  alignas(4) uint8_t v36[16];
+  alignas(4) uint8_t v37[20];
+  alignas(16) int v38[8];
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), "name", (int)(uintptr_t)(&v26));
   v28 = self;

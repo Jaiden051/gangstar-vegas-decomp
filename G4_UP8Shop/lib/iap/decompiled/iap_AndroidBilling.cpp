@@ -3245,52 +3245,29 @@ unsigned int iap::AndroidBilling::RequestLimitsValidation::StartRequest(iap::And
   void *v8;
   int v10;
   int v11;
-  typedef unsigned int _g4_t_started;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef uint8_t _g4_t_v18[8];
-  typedef int _g4_t_v19[2];
-  typedef int _g4_t_v20[4];
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef iap::AndroidBilling::RequestLimitsValidation::Self **_g4_t_v25;
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (0u + sizeof(_g4_t_started)) > _g4_s0 ? (0u + sizeof(_g4_t_started)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v13)) > _g4_s1 ? (8u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v14)) > _g4_s2 ? (20u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v15)) > _g4_s3 ? (24u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v16)) > _g4_s4 ? (28u + sizeof(_g4_t_v16)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v17)) > _g4_s5 ? (32u + sizeof(_g4_t_v17)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v18)) > _g4_s6 ? (36u + sizeof(_g4_t_v18)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v19)) > _g4_s7 ? (44u + sizeof(_g4_t_v19)) : _g4_s7,
-    _g4_s9 = (52u + sizeof(_g4_t_v20)) > _g4_s8 ? (52u + sizeof(_g4_t_v20)) : _g4_s8,
-    _g4_s10 = (68u + sizeof(_g4_t_v21)) > _g4_s9 ? (68u + sizeof(_g4_t_v21)) : _g4_s9,
-    _g4_s11 = (84u + sizeof(_g4_t_v22)) > _g4_s10 ? (84u + sizeof(_g4_t_v22)) : _g4_s10,
-    _g4_s12 = (88u + sizeof(_g4_t_v23)) > _g4_s11 ? (88u + sizeof(_g4_t_v23)) : _g4_s11,
-    _g4_s13 = (96u + sizeof(_g4_t_v24)) > _g4_s12 ? (96u + sizeof(_g4_t_v24)) : _g4_s12,
-    _g4_s14 = (124u + sizeof(_g4_t_v25)) > _g4_s13 ? (124u + sizeof(_g4_t_v25)) : _g4_s13
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s14];
-  _g4_t_started &started = *reinterpret_cast<_g4_t_started *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 8u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 20u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 24u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 28u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 32u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 36u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 44u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 52u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 68u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 84u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 88u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 96u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 124u);
+  unsigned int started;
+  alignas(8) int v13;
+  int v14;
+  alignas(8) int v15;
+  int v16;
+  alignas(16) int v17;
+  alignas(4) uint8_t v18[8];
+  union {
+    alignas(4) uint8_t _g4_raw[60];
+    int _m0[2];
+    struct { uint8_t _p[8]; int _m[4]; } _s1;
+    struct { uint8_t _p[24]; int _m; } _s2;
+    struct { uint8_t _p[40]; int _m; } _s3;
+    struct { uint8_t _p[44]; int _m; } _s4;
+    struct { uint8_t _p[52]; int _m; } _s5;
+  } _g4_u0;
+  int (&v19)[2] = _g4_u0._m0;
+  int (&v20)[4] = _g4_u0._s1._m;
+  int &v21 = _g4_u0._s2._m;
+  int &v22 = _g4_u0._s3._m;
+  int &v23 = _g4_u0._s4._m;
+  int &v24 = _g4_u0._s5._m;
+  iap::AndroidBilling::RequestLimitsValidation::Self **v25;
 
   v25 = &self;
   v1 = self;

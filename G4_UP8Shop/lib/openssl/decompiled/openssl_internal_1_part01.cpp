@@ -1438,16 +1438,8 @@ int sub_19D0420(char *a1, int a2)
 {
   int v2;
   int v4;
-  typedef uint8_t _g4_t_v5[4];
-  typedef int _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v6)) > _g4_s1 ? (12u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  alignas(8) uint8_t v5[4];
+  int v6;
 
   v2 = 0;
   if ( X509_PUBKEY_get0_param(0, v5, &v6, 0, a2) != 0 )
@@ -6625,13 +6617,7 @@ bool sub_19E08E0(int a1, int a2, int a3)
   int v3;
   int v5;
   int v6;
-  typedef int _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
+  int v7;
 
   if ( (*(uint8_t *)(a2 + 17) & 2) == 0
     || (v3 = 1, (*(uint8_t *)(*(uint32_t *)(a1 + 20) + 12) & 0x10) == 0)
@@ -18075,19 +18061,9 @@ int sub_1A08750(int a1, void **a2, int a3, int a4, int a5)
   int i;
   int v14;
   char v15;
-  typedef bool _g4_t_v17;
-  typedef char _g4_t_v20;
-  typedef time_t _g4_t_timer[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v17)) > _g4_s0 ? (4u + sizeof(_g4_t_v17)) : _g4_s0,
-    _g4_s2 = (27u + sizeof(_g4_t_v20)) > _g4_s1 ? (27u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_timer)) > _g4_s2 ? (28u + sizeof(_g4_t_timer)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 4u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 27u);
-  _g4_t_timer &timer = *reinterpret_cast<_g4_t_timer *>(_g4_sf + 28u);
+  bool v17;
+  char v20;
+  time_t timer[4];
 
   v5 = a3;
   if ( a3 == 0 )

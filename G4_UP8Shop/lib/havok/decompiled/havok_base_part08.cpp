@@ -15824,34 +15824,14 @@ bool * hkGeomConvexHullTester::isValidPlanarHull(bool *a1, hkArray<hkVector4f::S
   int v10;
   int i;
   bool v12;
-  typedef bool *_g4_t_v14;
-  typedef uint32_t *_g4_t_v15;
-  typedef bool _g4_t_v16;
-  typedef char _g4_t_v17;
-  typedef bool _g4_t_v18[16];
-  typedef bool _g4_t_v19[16];
-  typedef char _g4_t_v20[24];
-  typedef bool **_g4_t_v21;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v14)) > _g4_s0 ? (0u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v15)) > _g4_s1 ? (16u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (22u + sizeof(_g4_t_v16)) > _g4_s2 ? (22u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (23u + sizeof(_g4_t_v17)) > _g4_s3 ? (23u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v18)) > _g4_s4 ? (24u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v19)) > _g4_s5 ? (40u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (56u + sizeof(_g4_t_v20)) > _g4_s6 ? (56u + sizeof(_g4_t_v20)) : _g4_s6,
-    _g4_s8 = (80u + sizeof(_g4_t_v21)) > _g4_s7 ? (80u + sizeof(_g4_t_v21)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 0u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 16u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 22u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 23u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 24u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 40u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 56u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 80u);
+  bool *v14;
+  uint32_t *v15;
+  bool v16;
+  char v17;
+  alignas(8) bool v18[16];
+  alignas(8) bool v19[16];
+  alignas(8) char v20[24];
+  bool **v21;
 
   v21 = &a1;
   v7 = a1;
@@ -15929,43 +15909,17 @@ bool * hkGeomConvexHullTester::isValidNonPlanarHull(bool *a1, hkArray<hkVector4f
   bool v19; // di
   float v21; // xmm0_4
   int v22;
-  typedef int _g4_t_v23;
-  typedef hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *_g4_t_v24;
-  typedef uint32_t *_g4_t_v25;
-  typedef bool *_g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef char _g4_t_v29;
-  typedef bool _g4_t_v30[16];
-  typedef bool _g4_t_v31[16];
-  typedef char _g4_t_v32[24];
-  typedef bool **_g4_t_v33;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v23)) > _g4_s0 ? (0u + sizeof(_g4_t_v23)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v24)) > _g4_s1 ? (4u + sizeof(_g4_t_v24)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v25)) > _g4_s2 ? (20u + sizeof(_g4_t_v25)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v26)) > _g4_s3 ? (24u + sizeof(_g4_t_v26)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v27)) > _g4_s4 ? (28u + sizeof(_g4_t_v27)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v28)) > _g4_s5 ? (32u + sizeof(_g4_t_v28)) : _g4_s5,
-    _g4_s7 = (39u + sizeof(_g4_t_v29)) > _g4_s6 ? (39u + sizeof(_g4_t_v29)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v30)) > _g4_s7 ? (40u + sizeof(_g4_t_v30)) : _g4_s7,
-    _g4_s9 = (56u + sizeof(_g4_t_v31)) > _g4_s8 ? (56u + sizeof(_g4_t_v31)) : _g4_s8,
-    _g4_s10 = (72u + sizeof(_g4_t_v32)) > _g4_s9 ? (72u + sizeof(_g4_t_v32)) : _g4_s9,
-    _g4_s11 = (96u + sizeof(_g4_t_v33)) > _g4_s10 ? (96u + sizeof(_g4_t_v33)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 0u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 4u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 20u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 24u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 28u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 32u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 39u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 40u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 56u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 72u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 96u);
+  int v23;
+  hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *v24;
+  uint32_t *v25;
+  bool *v26;
+  int v27;
+  int v28;
+  char v29;
+  alignas(8) bool v30[16];
+  alignas(8) bool v31[16];
+  alignas(8) char v32[24];
+  bool **v33;
 
   v33 = &a1;
   v23 = a3;

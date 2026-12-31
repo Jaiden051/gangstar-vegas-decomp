@@ -263,19 +263,9 @@ int sociallib::GLWTManager::GetState(sociallib::GLWTManager::Self *self)
   int v1;
   glwebtools::UrlConnection::Self *v2;
   void *dest;
-  typedef void *_g4_t_src;
-  typedef size_t _g4_t_n;
-  typedef uint8_t _g4_t_v7[20];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_src)) > _g4_s0 ? (0u + sizeof(_g4_t_src)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_n)) > _g4_s1 ? (4u + sizeof(_g4_t_n)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v7)) > _g4_s2 ? (8u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_src &src = *reinterpret_cast<_g4_t_src *>(_g4_sf + 0u);
-  _g4_t_n &n = *reinterpret_cast<_g4_t_n *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
+  alignas(16) void *src;
+  size_t n;
+  alignas(8) uint8_t v7[20];
 
   v1 = 3;
   v2 = (glwebtools::UrlConnection::Self *)((sociallib::GLWTManager::Self *)((char *)self + 68));
@@ -401,19 +391,9 @@ void sociallib::GLWTManager::Update(sociallib::GLWTManager::Self *self)
   int v2;
   void *dest;
   int v4;
-  typedef void *_g4_t_src;
-  typedef size_t _g4_t_n;
-  typedef uint8_t _g4_t_v7[20];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_src)) > _g4_s0 ? (0u + sizeof(_g4_t_src)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_n)) > _g4_s1 ? (4u + sizeof(_g4_t_n)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v7)) > _g4_s2 ? (8u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_src &src = *reinterpret_cast<_g4_t_src *>(_g4_sf + 0u);
-  _g4_t_n &n = *reinterpret_cast<_g4_t_n *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
+  alignas(16) void *src;
+  size_t n;
+  alignas(8) uint8_t v7[20];
 
   v1 = *((uint8_t *)self + 1) == 0;
   *((uint32_t *)self + 1) = -1;
