@@ -45011,37 +45011,14 @@ int sub_9E4EF0(int a1)
   uint32_t *v24;
   int *v25;
   int v26;
-  typedef int _g4_t_x;
-  typedef uint32_t *_g4_t_x_4;
-  typedef uint32_t *_g4_t_v30;
-  typedef void (*_g4_t_v31)(uint32_t *, int, uint32_t);
-  typedef int _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef uint32_t *_g4_t_v34;
-  typedef uint32_t *_g4_t_v35;
-  typedef uint32_t _g4_t_v36[10];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (0u + sizeof(_g4_t_x)) > _g4_s0 ? (0u + sizeof(_g4_t_x)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_x_4)) > _g4_s1 ? (4u + sizeof(_g4_t_x_4)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v30)) > _g4_s2 ? (44u + sizeof(_g4_t_v30)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v31)) > _g4_s3 ? (48u + sizeof(_g4_t_v31)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v32)) > _g4_s4 ? (60u + sizeof(_g4_t_v32)) : _g4_s4,
-    _g4_s6 = (60u + sizeof(_g4_t_v33)) > _g4_s5 ? (60u + sizeof(_g4_t_v33)) : _g4_s5,
-    _g4_s7 = (76u + sizeof(_g4_t_v34)) > _g4_s6 ? (76u + sizeof(_g4_t_v34)) : _g4_s6,
-    _g4_s8 = (80u + sizeof(_g4_t_v35)) > _g4_s7 ? (80u + sizeof(_g4_t_v35)) : _g4_s7,
-    _g4_s9 = (84u + sizeof(_g4_t_v36)) > _g4_s8 ? (84u + sizeof(_g4_t_v36)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_x &x = *reinterpret_cast<_g4_t_x *>(_g4_sf + 0u);
-  _g4_t_x_4 &x_4 = *reinterpret_cast<_g4_t_x_4 *>(_g4_sf + 4u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 44u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 48u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 60u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 60u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 76u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 80u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 84u);
+  int x;
+  uint32_t *x_4;
+  uint32_t *v30;
+  void (*v31)(uint32_t *, int, uint32_t);
+  union { int v32; int v33; };
+  uint32_t *v34;
+  alignas(16) uint32_t *v35;
+  uint32_t v36[10];
 
   v2 = sub_520290(a1 + 508);
   v3 = G4_VCALL<int>(v2, 72, 1);

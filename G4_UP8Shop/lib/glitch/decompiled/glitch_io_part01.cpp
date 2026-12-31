@@ -13713,40 +13713,13 @@ volatile int32_t * glitch::io::CLimitReadFile::init(glitch::io::CLimitReadFile::
   int v14;
   char *v15;
   int v16;
-  typedef uint8_t *_g4_t_src;
-  typedef char *_g4_t_v18;
-  typedef char *_g4_t_v19;
-  typedef unsigned int _g4_t_v20;
-  typedef volatile int32_t **_g4_t_v21;
-  typedef bool _g4_t_v22;
-  typedef char *_g4_t_s;
-  typedef char *_g4_t_sa;
-  typedef char *_g4_t_sb;
-  typedef uint32_t _g4_t_v26[7];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_src)) > _g4_s0 ? (8u + sizeof(_g4_t_src)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v18)) > _g4_s1 ? (12u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v19)) > _g4_s2 ? (12u + sizeof(_g4_t_v19)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v20)) > _g4_s3 ? (16u + sizeof(_g4_t_v20)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v21)) > _g4_s4 ? (20u + sizeof(_g4_t_v21)) : _g4_s4,
-    _g4_s6 = (27u + sizeof(_g4_t_v22)) > _g4_s5 ? (27u + sizeof(_g4_t_v22)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_s)) > _g4_s6 ? (28u + sizeof(_g4_t_s)) : _g4_s6,
-    _g4_s8 = (28u + sizeof(_g4_t_sa)) > _g4_s7 ? (28u + sizeof(_g4_t_sa)) : _g4_s7,
-    _g4_s9 = (28u + sizeof(_g4_t_sb)) > _g4_s8 ? (28u + sizeof(_g4_t_sb)) : _g4_s8,
-    _g4_s10 = (32u + sizeof(_g4_t_v26)) > _g4_s9 ? (32u + sizeof(_g4_t_v26)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_src &src = *reinterpret_cast<_g4_t_src *>(_g4_sf + 8u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 12u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 16u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 20u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 27u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 28u);
-  _g4_t_sa &sa = *reinterpret_cast<_g4_t_sa *>(_g4_sf + 28u);
-  _g4_t_sb &sb = *reinterpret_cast<_g4_t_sb *>(_g4_sf + 28u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 32u);
+  uint8_t *src;
+  union { char *v18; char *v19; };
+  unsigned int v20;
+  volatile int32_t **v21;
+  bool v22;
+  union { char *s; char *sa; char *sb; };
+  alignas(16) uint32_t v26[7];
 
   v26[6] = (uint32_t)(uintptr_t)(&self);
   v5 = (const boost::intrusive_ptr<glitch::io::IReadFile> *)a2;
