@@ -213,31 +213,16 @@ int sub_BFA330(int a1, char a2)
   int v3;
   int v4;
   uint32_t *v5;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef uint8_t _g4_t_v10[4];
-  typedef uint8_t _g4_t_v11[4];
-  typedef uint8_t _g4_t_v12[36];
-  typedef uint8_t _g4_t_v13[64];
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v8)) > _g4_s1 ? (12u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (43u + sizeof(_g4_t_v9)) > _g4_s2 ? (43u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v10)) > _g4_s3 ? (48u + sizeof(_g4_t_v10)) : _g4_s3,
-    _g4_s5 = (52u + sizeof(_g4_t_v11)) > _g4_s4 ? (52u + sizeof(_g4_t_v11)) : _g4_s4,
-    _g4_s6 = (56u + sizeof(_g4_t_v12)) > _g4_s5 ? (56u + sizeof(_g4_t_v12)) : _g4_s5,
-    _g4_s7 = (92u + sizeof(_g4_t_v13)) > _g4_s6 ? (92u + sizeof(_g4_t_v13)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 43u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 48u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 52u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 56u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 92u);
+  union { int v7; int v8; };
+  union {
+    alignas(16) uint8_t _g4_raw[16];
+    struct { uint8_t _p[11]; uint8_t _m[4]; } _s0;
+  } _g4_u0;
+  uint8_t (&v9)[4] = _g4_u0._s0._m;
+  alignas(16) uint8_t v10[4];
+  alignas(4) uint8_t v11[4];
+  alignas(8) uint8_t v12[36];
+  alignas(4) uint8_t v13[64];
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v9) + 1, (char *)&unk_1B15112, (int)(uintptr_t)(&v9));
   if ( g4_std_compat::string_find(a1, ".hitzone", 0, 8) != -1 )

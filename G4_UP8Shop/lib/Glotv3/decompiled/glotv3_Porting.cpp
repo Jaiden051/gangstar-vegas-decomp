@@ -667,19 +667,9 @@ int glotv3::Porting::GetChannelID(glotv3::Porting::Self *self)
   int v1;
   char v2;
   void *v3;
-  typedef char _g4_t_v5;
-  typedef uint32_t _g4_t_v6[3];
-  typedef uint32_t _g4_t_v7[4];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (32u + sizeof(_g4_t_v6)) > _g4_s1 ? (32u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v7)) > _g4_s2 ? (44u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 32u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 44u);
+  char v5;
+  alignas(16) uint32_t v6[3];
+  uint32_t v7[4];
 
   v7[3] = (uint32_t)(uintptr_t)(&self);
   v1 = 0;

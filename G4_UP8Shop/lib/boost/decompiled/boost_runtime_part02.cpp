@@ -13842,19 +13842,13 @@ glotv3::Event::Self **boost::make_shared_ec64e5(
 {
   int v3;
   glotv3::Event::Self *v4;
-  typedef char *_g4_t_untyped_deleter;
-  typedef uint8_t _g4_t_v8[5];
-  typedef uint8_t *_g4_t_v9[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_untyped_deleter)) > _g4_s0 ? (12u + sizeof(_g4_t_untyped_deleter)) : _g4_s0,
-    _g4_s2 = (23u + sizeof(_g4_t_v8)) > _g4_s1 ? (23u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v9)) > _g4_s2 ? (28u + sizeof(_g4_t_v9)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_untyped_deleter &untyped_deleter = *reinterpret_cast<_g4_t_untyped_deleter *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 23u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 28u);
+  char *untyped_deleter;
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[7]; uint8_t _m[5]; } _s0;
+  } _g4_u0;
+  uint8_t (&v8)[5] = _g4_u0._s0._m;
+  uint8_t *v9[4];
 
   v3 = (int)(uintptr_t)(operator new(0xC8u));
   *(uint32_t *)(v3 + 4) = 1;

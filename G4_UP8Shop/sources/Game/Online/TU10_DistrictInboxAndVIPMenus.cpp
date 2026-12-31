@@ -535,16 +535,8 @@ void sub_77A700(uint32_t *a1)
 void sub_77A730(int a1)
 {
   int Player;
-  typedef int _g4_t_v2[9];
-  typedef uint8_t _g4_t_v3[36];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (8u + sizeof(_g4_t_v2)) > _g4_s0 ? (8u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v3)) > _g4_s1 ? (44u + sizeof(_g4_t_v3)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 8u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 44u);
+  alignas(8) int v2[9];
+  alignas(4) uint8_t v3[36];
 
   gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v2, nullptr);
   gameswf::CharacterHandle::Construct(

@@ -472,16 +472,8 @@ int gaia::ShouldRedownloadApplist()
   int v0;
   int Instance;
   int v3;
-  typedef void *_g4_t_s2;
-  typedef void *_g4_t_s1[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_s2)) > _g4_s0 ? (8u + sizeof(_g4_t_s2)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_s1)) > _g4_s1 ? (12u + sizeof(_g4_t_s1)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_s2 &s2 = *reinterpret_cast<_g4_t_s2 *>(_g4_sf + 8u);
-  _g4_t_s1 &s1 = *reinterpret_cast<_g4_t_s1 *>(_g4_sf + 12u);
+  alignas(8) void *s2;
+  void *s1[4];
 
   gaia::GetCurrentApplistEtag((gaia::Self *)&s2);
   s1[0] = &dword_213B814;
