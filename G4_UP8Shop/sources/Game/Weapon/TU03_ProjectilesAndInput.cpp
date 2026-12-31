@@ -18578,16 +18578,13 @@ int sub_5C86F0(int a1, int a2)
   int *v5;
   int v6;
   void (*v7)(int *, glitch::scene::ISceneNode::Self **);
-  typedef glitch::scene::ISceneNode::Self *_g4_t_v8;
-  typedef uint32_t _g4_t_v9[19];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v9)) > _g4_s1 ? (16u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
+  union {
+    alignas(4) uint8_t _g4_raw[80];
+    glitch::scene::ISceneNode::Self *_m0;
+    struct { uint8_t _p[4]; uint32_t _m[19]; } _s1;
+  } _g4_u0;
+  glitch::scene::ISceneNode::Self *&v8 = _g4_u0._m0;
+  uint32_t (&v9)[19] = _g4_u0._s1._m;
 
   result = a2;
   if ( a2 != 0 )

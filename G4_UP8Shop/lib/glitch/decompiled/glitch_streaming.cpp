@@ -901,16 +901,8 @@ uint8_t ** glitch::streaming::CStaticSegmentStreamingModule::removeObjects(uint8
   int v5;
   char **v6;
   char *v7;
-  typedef uint32_t _g4_t_v8[4];
-  typedef uint8_t *_g4_t_v9[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v9)) > _g4_s1 ? (16u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
+  alignas(16) uint32_t v8[4];
+  alignas(16) uint8_t *v9[7];
 
   result = (uint8_t **)a3;
   v9[0] = a3;
@@ -1010,16 +1002,8 @@ uint8_t ** glitch::streaming::CStaticSegmentStreamingModule::addObjects(uint8_t 
   int v5;
   char **v6;
   char *v7;
-  typedef uint32_t _g4_t_v8[4];
-  typedef uint8_t *_g4_t_v9[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v9)) > _g4_s1 ? (16u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
+  alignas(16) uint32_t v8[4];
+  alignas(16) uint8_t *v9[7];
 
   result = (uint8_t **)a3;
   v9[0] = a3;
@@ -1120,16 +1104,8 @@ uint8_t ** glitch::streaming::CStaticBatchStreamingModule::removeObjects(void *a
   int v5;
   char **v6;
   char *v7;
-  typedef uint32_t _g4_t_v8[4];
-  typedef uint8_t *_g4_t_v9[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v9)) > _g4_s1 ? (16u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
+  alignas(16) uint32_t v8[4];
+  alignas(16) uint8_t *v9[7];
 
   result = (uint8_t **)a3;
   v9[0] = a3;
@@ -1229,16 +1205,8 @@ uint8_t ** glitch::streaming::CStaticBatchStreamingModule::addObjects(void *a1, 
   int v5;
   char **v6;
   char *v7;
-  typedef uint32_t _g4_t_v8[4];
-  typedef uint8_t *_g4_t_v9[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v9)) > _g4_s1 ? (16u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
+  alignas(16) uint32_t v8[4];
+  alignas(16) uint8_t *v9[7];
 
   result = (uint8_t **)a3;
   v9[0] = a3;
@@ -2418,31 +2386,11 @@ int glitch::streaming::CSegmentStreamingModule::removeSingleObject(void *a1_raw,
   bool v21;
   uint32_t *v22;
   uint32_t *v23;
-  typedef uint32_t *_g4_t_v24;
-  typedef uint32_t *_g4_t_v25;
-  typedef uint32_t *_g4_t_v26;
-  typedef uint32_t *_g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef uint32_t _g4_t_v30[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v24)) > _g4_s0 ? (12u + sizeof(_g4_t_v24)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v25)) > _g4_s1 ? (16u + sizeof(_g4_t_v25)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v26)) > _g4_s2 ? (24u + sizeof(_g4_t_v26)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v27)) > _g4_s3 ? (24u + sizeof(_g4_t_v27)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v28)) > _g4_s4 ? (28u + sizeof(_g4_t_v28)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v29)) > _g4_s5 ? (28u + sizeof(_g4_t_v29)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v30)) > _g4_s6 ? (32u + sizeof(_g4_t_v30)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 12u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 16u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 24u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 24u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 28u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 28u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 32u);
+  uint32_t *v24;
+  uint32_t *v25;
+  union { uint32_t *v26; uint32_t *v27; };
+  union { int v28; int v29; };
+  alignas(16) uint32_t v30[7];
 
   v3 = a2;
   v4 = *(uint32_t *)(a1 + 32);

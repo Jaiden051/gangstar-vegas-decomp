@@ -12390,16 +12390,8 @@ int sub_638D80(uint32_t *a1, glitch::core::CMatrix4<float> *a2)
   uint32_t *v5;
   int v6;
   glitch::scene::ISceneNode::Self *v7;
-  typedef void (*_g4_t_v9)(int, uint32_t **);
-  typedef uint32_t *_g4_t_v10[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v9)) > _g4_s0 ? (12u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v10)) > _g4_s1 ? (28u + sizeof(_g4_t_v10)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
+  void (*v9)(int, uint32_t **);
+  uint32_t *v10[4];
 
   v3 = sub_655B90();
   v4 = sub_5B9810(v3);
@@ -15852,19 +15844,14 @@ int sub_646F10(int a1, int *a2)
   glitch::scene::ISceneNode::Self *v7;
   glitch::scene::ISceneNode::Self *v8;
   int result;
-  typedef void (*_g4_t_v10)(int, uint32_t **);
-  typedef uint32_t *_g4_t_v11;
-  typedef uint32_t _g4_t_v12[19];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_v10)) > _g4_s0 ? (12u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v11)) > _g4_s1 ? (28u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v12)) > _g4_s2 ? (32u + sizeof(_g4_t_v12)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 32u);
+  void (*v10)(int, uint32_t **);
+  union {
+    alignas(4) uint8_t _g4_raw[80];
+    uint32_t *_m0;
+    struct { uint8_t _p[4]; uint32_t _m[19]; } _s1;
+  } _g4_u0;
+  uint32_t *&v11 = _g4_u0._m0;
+  uint32_t (&v12)[19] = _g4_u0._s1._m;
 
   sub_6469C0((float *)a1);
   v3 = G4_VCALL<int>(a1, 168);
@@ -15897,19 +15884,14 @@ int sub_647010(int a1, int *a2)
   glitch::scene::ISceneNode::Self *v8;
   glitch::scene::ISceneNode::Self *v9;
   int result;
-  typedef void (*_g4_t_v11)(int, uint32_t **);
-  typedef uint32_t *_g4_t_v12;
-  typedef uint32_t _g4_t_v13[19];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_v11)) > _g4_s0 ? (12u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v12)) > _g4_s1 ? (28u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v13)) > _g4_s2 ? (32u + sizeof(_g4_t_v13)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 32u);
+  void (*v11)(int, uint32_t **);
+  union {
+    alignas(4) uint8_t _g4_raw[80];
+    uint32_t *_m0;
+    struct { uint8_t _p[4]; uint32_t _m[19]; } _s1;
+  } _g4_u0;
+  uint32_t *&v12 = _g4_u0._m0;
+  uint32_t (&v13)[19] = _g4_u0._s1._m;
 
   sub_6469C0((float *)a1);
   v4 = G4_VCALL<int>(a1, 168);
