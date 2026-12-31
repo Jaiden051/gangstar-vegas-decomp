@@ -3531,22 +3531,9 @@ int * sub_1914870(int *a1, uint16_t *a2)
 uint32_t * sub_1914A20(uint32_t *a1)
 {
   char *v1;
-  typedef int64_t _g4_t_v3 __attribute__((aligned(1)));
-  typedef int64_t _g4_t_v4 __attribute__((aligned(1)));
-  typedef char _g4_t_v5;
-  typedef uint32_t _g4_t_v6[6];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v3)) > _g4_s0 ? (4u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v4)) > _g4_s1 ? (4u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (55u + sizeof(_g4_t_v5)) > _g4_s2 ? (55u + sizeof(_g4_t_v5)) : _g4_s2,
-    _g4_s4 = (56u + sizeof(_g4_t_v6)) > _g4_s3 ? (56u + sizeof(_g4_t_v6)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 4u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 55u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 56u);
+  union { int64_t v3 __attribute__((aligned(1))); int64_t v4 __attribute__((aligned(1))); };
+  char v5;
+  alignas(8) uint32_t v6[6];
 
   LODWORD(v3) = (uint32_t)(uintptr_t)((char *)a1 + *(uint32_t *)(*a1 - 12));
   HIDWORD(v3) = *(uint32_t *)(v3 + 20) & 0xFFFFFFFD;
@@ -3572,22 +3559,9 @@ uint32_t * sub_1914A20(uint32_t *a1)
 uint32_t *g4_sub_1914A20(uint32_t *a1, int a2, int a3, int a4)
 {
   char *v1;
-  typedef int64_t _g4_t_v3 __attribute__((aligned(1)));
-  typedef int64_t _g4_t_v4 __attribute__((aligned(1)));
-  typedef char _g4_t_v5;
-  typedef uint32_t _g4_t_v6[6];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v3)) > _g4_s0 ? (4u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v4)) > _g4_s1 ? (4u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (55u + sizeof(_g4_t_v5)) > _g4_s2 ? (55u + sizeof(_g4_t_v5)) : _g4_s2,
-    _g4_s4 = (56u + sizeof(_g4_t_v6)) > _g4_s3 ? (56u + sizeof(_g4_t_v6)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 4u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 55u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 56u);
+  union { int64_t v3 __attribute__((aligned(1))); int64_t v4 __attribute__((aligned(1))); };
+  char v5;
+  alignas(8) uint32_t v6[6];
 
   LODWORD(v3) = (uint32_t)(uintptr_t)((char *)a1 + *(uint32_t *)(*a1 - 12));
   HIDWORD(v3) = *(uint32_t *)(v3 + 20) & 0xFFFFFFFD;
@@ -3618,22 +3592,9 @@ uint32_t * sub_1914B80(uint32_t *a1, int a2, int a3, int a4)
 {
   char *v4;
   int v6;
-  typedef int64_t _g4_t_v7 __attribute__((aligned(1)));
-  typedef int64_t _g4_t_v8 __attribute__((aligned(1)));
-  typedef char _g4_t_v9;
-  typedef uint32_t _g4_t_v10[9];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v7)) > _g4_s0 ? (4u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v8)) > _g4_s1 ? (4u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (43u + sizeof(_g4_t_v9)) > _g4_s2 ? (43u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v10)) > _g4_s3 ? (44u + sizeof(_g4_t_v10)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 43u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 44u);
+  union { int64_t v7 __attribute__((aligned(1))); int64_t v8 __attribute__((aligned(1))); };
+  char v9;
+  uint32_t v10[9];
 
   LODWORD(v7) = (uint32_t)(uintptr_t)((char *)a1 + *(uint32_t *)(*a1 - 12));
   HIDWORD(v7) = *(uint32_t *)(v7 + 20) & 0xFFFFFFFD;
@@ -4946,22 +4907,9 @@ int * sub_19177A0(int *a1, uint16_t *a2)
 uint32_t * sub_1917950(uint32_t *a1)
 {
   char *v1;
-  typedef int64_t _g4_t_v3 __attribute__((aligned(1)));
-  typedef int64_t _g4_t_v4 __attribute__((aligned(1)));
-  typedef char _g4_t_v5;
-  typedef uint32_t _g4_t_v6[6];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v3)) > _g4_s0 ? (4u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v4)) > _g4_s1 ? (4u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (55u + sizeof(_g4_t_v5)) > _g4_s2 ? (55u + sizeof(_g4_t_v5)) : _g4_s2,
-    _g4_s4 = (56u + sizeof(_g4_t_v6)) > _g4_s3 ? (56u + sizeof(_g4_t_v6)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 4u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 55u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 56u);
+  union { int64_t v3 __attribute__((aligned(1))); int64_t v4 __attribute__((aligned(1))); };
+  char v5;
+  alignas(8) uint32_t v6[6];
 
   LODWORD(v3) = (uint32_t)(uintptr_t)((char *)a1 + *(uint32_t *)(*a1 - 12));
   HIDWORD(v3) = *(uint32_t *)(v3 + 20) & 0xFFFFFFFD;
@@ -4987,22 +4935,9 @@ uint32_t * sub_1917950(uint32_t *a1)
 uint32_t *g4_sub_1917950(uint32_t *a1, int a2, int a3, int a4)
 {
   char *v1;
-  typedef int64_t _g4_t_v3 __attribute__((aligned(1)));
-  typedef int64_t _g4_t_v4 __attribute__((aligned(1)));
-  typedef char _g4_t_v5;
-  typedef uint32_t _g4_t_v6[6];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v3)) > _g4_s0 ? (4u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v4)) > _g4_s1 ? (4u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (55u + sizeof(_g4_t_v5)) > _g4_s2 ? (55u + sizeof(_g4_t_v5)) : _g4_s2,
-    _g4_s4 = (56u + sizeof(_g4_t_v6)) > _g4_s3 ? (56u + sizeof(_g4_t_v6)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 4u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 55u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 56u);
+  union { int64_t v3 __attribute__((aligned(1))); int64_t v4 __attribute__((aligned(1))); };
+  char v5;
+  alignas(8) uint32_t v6[6];
 
   LODWORD(v3) = (uint32_t)(uintptr_t)((char *)a1 + *(uint32_t *)(*a1 - 12));
   HIDWORD(v3) = *(uint32_t *)(v3 + 20) & 0xFFFFFFFD;
@@ -5033,22 +4968,9 @@ uint32_t * sub_1917AB0(uint32_t *a1, int a2, int a3, int a4)
 {
   char *v4;
   int v6;
-  typedef int64_t _g4_t_v7 __attribute__((aligned(1)));
-  typedef int64_t _g4_t_v8 __attribute__((aligned(1)));
-  typedef char _g4_t_v9;
-  typedef uint32_t _g4_t_v10[9];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v7)) > _g4_s0 ? (4u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v8)) > _g4_s1 ? (4u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (43u + sizeof(_g4_t_v9)) > _g4_s2 ? (43u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v10)) > _g4_s3 ? (44u + sizeof(_g4_t_v10)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 43u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 44u);
+  union { int64_t v7 __attribute__((aligned(1))); int64_t v8 __attribute__((aligned(1))); };
+  char v9;
+  uint32_t v10[9];
 
   LODWORD(v7) = (uint32_t)(uintptr_t)((char *)a1 + *(uint32_t *)(*a1 - 12));
   HIDWORD(v7) = *(uint32_t *)(v7 + 20) & 0xFFFFFFFD;
