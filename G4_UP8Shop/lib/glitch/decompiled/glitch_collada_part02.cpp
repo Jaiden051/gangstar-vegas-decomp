@@ -17957,13 +17957,7 @@ int glitch::collada::CModularSkinnedMeshSceneNode::onRegisterSceneNodeCompile(
 {
   glitch::video::CMaterial::Self *v2;
   bool v3;
-  typedef glitch::video::CMaterial::Self *_g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  glitch::video::CMaterial::Self *v5;
 
   v5 = nullptr;
   (*(void (**)(uint32_t, glitch::collada::CModularSkinnedMeshSceneNode::Self *, const void *, glitch::video::CMaterial::Self **, int, int, uint32_t, int))(**(uint32_t **)(*((uint32_t *)self + 58) + 44) + 8))(

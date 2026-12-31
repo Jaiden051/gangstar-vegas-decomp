@@ -7335,13 +7335,7 @@ int glitch::scene::CLightSceneNode::onRegisterSceneNodeInternal(
         const void *a2)
 {
   int v2;
-  typedef glitch::video::CMaterial::Self *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  glitch::video::CMaterial::Self *v4;
 
   v2 = *((uint32_t *)self + 58);
   v4 = nullptr;
@@ -7369,13 +7363,7 @@ int glitch::scene::CSkyCubeSceneNode::onRegisterSceneNodeInternal(
         const void *a2)
 {
   int v2;
-  typedef glitch::video::CMaterial::Self *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  glitch::video::CMaterial::Self *v4;
 
   v2 = *((uint32_t *)self + 58);
   v4 = nullptr;
@@ -7403,13 +7391,7 @@ int glitch::scene::CSkyBoxSceneNode::onRegisterSceneNodeInternal(
         const void *a2)
 {
   int v2;
-  typedef glitch::video::CMaterial::Self *_g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  glitch::video::CMaterial::Self *v4;
 
   v2 = *((uint32_t *)self + 58);
   v4 = nullptr;
@@ -7564,16 +7546,8 @@ int glitch::scene::CShadowVolumeSceneNode::onRegisterSceneNodeInternal(
         const void *a2)
 {
   int v2;
-  typedef glitch::video::CMaterial::Self *_g4_t_v4;
-  typedef glitch::video::CMaterial::Self *_g4_t_v5[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v4)) > _g4_s0 ? (8u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v5)) > _g4_s1 ? (12u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  alignas(8) glitch::video::CMaterial::Self *v4;
+  glitch::video::CMaterial::Self *v5[4];
 
   v4 = nullptr;
   (*(void (**)(uint32_t, glitch::scene::CShadowVolumeSceneNode::Self *, const void *, glitch::video::CMaterial::Self **, int, int, uint32_t, int))(**(uint32_t **)(*((uint32_t *)self + 58) + 44) + 8))(
@@ -7617,16 +7591,8 @@ int glitch::scene::CShadowVolumeStaticSceneNode::onRegisterSceneNodeInternal(
   int v2;
   int v4;
   int v5;
-  typedef glitch::video::CMaterial::Self *_g4_t_v6;
-  typedef glitch::video::CMaterial::Self *_g4_t_v7[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v7)) > _g4_s1 ? (12u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
+  alignas(8) glitch::video::CMaterial::Self *v6;
+  glitch::video::CMaterial::Self *v7[4];
 
   v2 = 0;
   if ( *((uint32_t *)self + 79) != 0 )
@@ -7675,13 +7641,7 @@ int glitch::scene::CCameraSceneNode::onRegisterSceneNodeInternal(
 {
   int v2;
   int v4;
-  typedef glitch::video::CMaterial::Self *_g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  glitch::video::CMaterial::Self *v5;
 
   (*(void (**)(glitch::scene::CCameraSceneNode::Self *))(*(uint32_t *)self + 384))(self);
   v2 = *((uint32_t *)self + 58);

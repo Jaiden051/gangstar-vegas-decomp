@@ -23,16 +23,8 @@ extern "C" void g4r_14e27b0(void);
 int gaia::CrmManager::AStoreItemEventCallback(int a1, uint8_t a2, Json::Value::Self *a3)
 {
   int result;
-  typedef void (*_g4_t_v4)(int, int, uint32_t, uint8_t *);
-  typedef uint8_t _g4_t_v5[28];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v5)) > _g4_s1 ? (16u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 16u);
+  void (*v4)(int, int, uint32_t, uint8_t *);
+  alignas(16) uint8_t v5[28];
 
   result = 0;
   if ( a1 != 0 )
@@ -333,46 +325,15 @@ int gaia::CrmManager::LaunchPopup(gaia::CrmManager::Self *self, const Json::Valu
   Json::Value::Self *v15;
   void *v16;
   void (*v17)(gaia::CrmManager::Self *, int, int, uint8_t *);
-  typedef Json::Value::Self *_g4_t_v18;
-  typedef Json::Value::Self *_g4_t_v19;
-  typedef Json::Value::Self *_g4_t_v20;
-  typedef Json::Value::Self *_g4_t_v21;
-  typedef Json::Value::Self *_g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef uint8_t _g4_t_v24[4];
-  typedef uint8_t _g4_t_v25[16];
-  typedef uint8_t _g4_t_v26[16];
-  typedef uint8_t _g4_t_v27[16];
-  typedef uint8_t _g4_t_v28[16];
-  typedef uint8_t _g4_t_v29[28];
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (8u + sizeof(_g4_t_v18)) > _g4_s0 ? (8u + sizeof(_g4_t_v18)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v19)) > _g4_s1 ? (8u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v20)) > _g4_s2 ? (12u + sizeof(_g4_t_v20)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v21)) > _g4_s3 ? (12u + sizeof(_g4_t_v21)) : _g4_s3,
-    _g4_s5 = (12u + sizeof(_g4_t_v22)) > _g4_s4 ? (12u + sizeof(_g4_t_v22)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v23)) > _g4_s5 ? (24u + sizeof(_g4_t_v23)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v24)) > _g4_s6 ? (28u + sizeof(_g4_t_v24)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v25)) > _g4_s7 ? (32u + sizeof(_g4_t_v25)) : _g4_s7,
-    _g4_s9 = (48u + sizeof(_g4_t_v26)) > _g4_s8 ? (48u + sizeof(_g4_t_v26)) : _g4_s8,
-    _g4_s10 = (64u + sizeof(_g4_t_v27)) > _g4_s9 ? (64u + sizeof(_g4_t_v27)) : _g4_s9,
-    _g4_s11 = (80u + sizeof(_g4_t_v28)) > _g4_s10 ? (80u + sizeof(_g4_t_v28)) : _g4_s10,
-    _g4_s12 = (96u + sizeof(_g4_t_v29)) > _g4_s11 ? (96u + sizeof(_g4_t_v29)) : _g4_s11
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s12];
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 8u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 8u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 12u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 12u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 12u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 24u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 28u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 32u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 48u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 64u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 80u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 96u);
+  union { Json::Value::Self *v18; Json::Value::Self *v19; };
+  union { Json::Value::Self *v20; Json::Value::Self *v21; Json::Value::Self *v22; };
+  alignas(8) int v23;
+  alignas(4) uint8_t v24[4];
+  alignas(16) uint8_t v25[16];
+  alignas(16) uint8_t v26[16];
+  alignas(16) uint8_t v27[16];
+  alignas(16) uint8_t v28[16];
+  alignas(16) uint8_t v29[28];
 
   v2 = (Json::Value::Self *)Json::Value::opIndex(a2, &gaia::k_szPopupId);
   v3 = -34;
@@ -449,25 +410,11 @@ int gaia::CrmManager::LaunchXpromo(gaia::CrmManager::Self *self, const Json::Val
   Json::Value::Self *v10;
   void *v11;
   void (*v12)(gaia::CrmManager::Self *, int, int, uint8_t *);
-  typedef int _g4_t_v13;
-  typedef uint8_t _g4_t_v14[4];
-  typedef uint8_t _g4_t_v15[16];
-  typedef uint8_t _g4_t_v16[16];
-  typedef uint8_t _g4_t_v17[28];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (8u + sizeof(_g4_t_v13)) > _g4_s0 ? (8u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v14)) > _g4_s1 ? (12u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v15)) > _g4_s2 ? (16u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v16)) > _g4_s3 ? (32u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v17)) > _g4_s4 ? (48u + sizeof(_g4_t_v17)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 8u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 16u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 32u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 48u);
+  alignas(8) int v13;
+  alignas(4) uint8_t v14[4];
+  alignas(16) uint8_t v15[16];
+  alignas(16) uint8_t v16[16];
+  alignas(16) uint8_t v17[28];
 
   v2 = (const Json::Value::Self *)Json::Value::opIndex(a2, &gaia::k_szTags);
   v3 = -34;
@@ -522,25 +469,11 @@ int gaia::CrmManager::LaunchInterstitialAd(gaia::CrmManager::Self *self, const J
   Json::Value::Self *v10;
   void *v11;
   void (*v12)(gaia::CrmManager::Self *, int, int, uint8_t *);
-  typedef uint8_t _g4_t_v13[4];
-  typedef uint8_t _g4_t_v14[4];
-  typedef uint8_t _g4_t_v15[16];
-  typedef uint8_t _g4_t_v16[16];
-  typedef uint8_t _g4_t_v17[28];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (8u + sizeof(_g4_t_v13)) > _g4_s0 ? (8u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v14)) > _g4_s1 ? (12u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v15)) > _g4_s2 ? (16u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v16)) > _g4_s3 ? (32u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v17)) > _g4_s4 ? (48u + sizeof(_g4_t_v17)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 8u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 16u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 32u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 48u);
+  alignas(8) uint8_t v13[4];
+  alignas(4) uint8_t v14[4];
+  alignas(16) uint8_t v15[16];
+  alignas(16) uint8_t v16[16];
+  alignas(16) uint8_t v17[28];
 
   v2 = (const Json::Value::Self *)Json::Value::opIndex(a2, &gaia::k_szTags);
   v3 = -34;
@@ -1202,34 +1135,14 @@ int gaia::CrmManager::ALogEventCallback(int a1, uint8_t a2, Json::Value::Self *a
   Json::Value::Self *v10;
   Json::Value::Self *v11;
   const char **v12;
-  typedef char _g4_t_v13;
-  typedef void (*_g4_t_v14)(int, int, uint32_t, uint8_t *);
-  typedef char *_g4_t_v15;
-  typedef uint8_t _g4_t_v16[16];
-  typedef uint8_t _g4_t_v17[16];
-  typedef uint8_t _g4_t_v18[16];
-  typedef uint8_t _g4_t_v19[16];
-  typedef uint8_t _g4_t_v20[44];
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (4u + sizeof(_g4_t_v13)) > _g4_s0 ? (4u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v14)) > _g4_s1 ? (12u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v15)) > _g4_s2 ? (28u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v16)) > _g4_s3 ? (32u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v17)) > _g4_s4 ? (48u + sizeof(_g4_t_v17)) : _g4_s4,
-    _g4_s6 = (64u + sizeof(_g4_t_v18)) > _g4_s5 ? (64u + sizeof(_g4_t_v18)) : _g4_s5,
-    _g4_s7 = (80u + sizeof(_g4_t_v19)) > _g4_s6 ? (80u + sizeof(_g4_t_v19)) : _g4_s6,
-    _g4_s8 = (96u + sizeof(_g4_t_v20)) > _g4_s7 ? (96u + sizeof(_g4_t_v20)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 4u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 28u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 32u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 48u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 64u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 80u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 96u);
+  char v13;
+  void (*v14)(int, int, uint32_t, uint8_t *);
+  char *v15;
+  alignas(16) uint8_t v16[16];
+  alignas(16) uint8_t v17[16];
+  alignas(16) uint8_t v18[16];
+  alignas(16) uint8_t v19[16];
+  alignas(16) uint8_t v20[44];
 
   result = 0;
   if ( a1 != 0 )
@@ -1286,25 +1199,11 @@ int gaia::CrmManager::AUrlEventCallback(int a1, uint8_t a2, Json::Value::Self *a
   int result;
   Json::Value::Self *v4;
   Json::Value::Self *v5;
-  typedef void (*_g4_t_v6)(int, int, uint32_t, uint8_t *);
-  typedef int _g4_t_v7;
-  typedef uint8_t _g4_t_v8[16];
-  typedef uint8_t _g4_t_v9[16];
-  typedef uint8_t _g4_t_v10[28];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v7)) > _g4_s1 ? (28u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v8)) > _g4_s2 ? (32u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v9)) > _g4_s3 ? (48u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (64u + sizeof(_g4_t_v10)) > _g4_s4 ? (64u + sizeof(_g4_t_v10)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 48u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 64u);
+  void (*v6)(int, int, uint32_t, uint8_t *);
+  int v7;
+  alignas(16) uint8_t v8[16];
+  alignas(16) uint8_t v9[16];
+  alignas(16) uint8_t v10[28];
 
   result = 0;
   if ( a1 != 0 )
@@ -1338,25 +1237,11 @@ int gaia::CrmManager::A3DPartyEventCallback(int a1, uint8_t a2, Json::Value::Sel
   int result;
   Json::Value::Self *v4;
   Json::Value::Self *v5;
-  typedef void (*_g4_t_v6)(int, int, uint32_t, uint8_t *);
-  typedef int _g4_t_v7;
-  typedef uint8_t _g4_t_v8[16];
-  typedef uint8_t _g4_t_v9[16];
-  typedef uint8_t _g4_t_v10[28];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v7)) > _g4_s1 ? (28u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v8)) > _g4_s2 ? (32u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v9)) > _g4_s3 ? (48u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (64u + sizeof(_g4_t_v10)) > _g4_s4 ? (64u + sizeof(_g4_t_v10)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 48u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 64u);
+  void (*v6)(int, int, uint32_t, uint8_t *);
+  int v7;
+  alignas(16) uint8_t v8[16];
+  alignas(16) uint8_t v9[16];
+  alignas(16) uint8_t v10[28];
 
   result = 0;
   if ( a1 != 0 )
@@ -1390,25 +1275,11 @@ int gaia::CrmManager::AGLAdsIncentivizedVideoCallback(int a1, uint8_t a2, Json::
   int result;
   Json::Value::Self *v4;
   Json::Value::Self *v5;
-  typedef void (*_g4_t_v6)(int, int, uint32_t, uint8_t *);
-  typedef int _g4_t_v7;
-  typedef uint8_t _g4_t_v8[16];
-  typedef uint8_t _g4_t_v9[16];
-  typedef uint8_t _g4_t_v10[28];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v7)) > _g4_s1 ? (28u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v8)) > _g4_s2 ? (32u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v9)) > _g4_s3 ? (48u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (64u + sizeof(_g4_t_v10)) > _g4_s4 ? (64u + sizeof(_g4_t_v10)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 48u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 64u);
+  void (*v6)(int, int, uint32_t, uint8_t *);
+  int v7;
+  alignas(16) uint8_t v8[16];
+  alignas(16) uint8_t v9[16];
+  alignas(16) uint8_t v10[28];
 
   result = 0;
   if ( a1 != 0 )
@@ -1442,25 +1313,11 @@ int gaia::CrmManager::AGLAdsInterstitialCallback(int a1, uint8_t a2, Json::Value
   int result;
   Json::Value::Self *v4;
   Json::Value::Self *v5;
-  typedef void (*_g4_t_v6)(int, int, uint32_t, uint8_t *);
-  typedef int _g4_t_v7;
-  typedef uint8_t _g4_t_v8[16];
-  typedef uint8_t _g4_t_v9[16];
-  typedef uint8_t _g4_t_v10[28];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v7)) > _g4_s1 ? (28u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v8)) > _g4_s2 ? (32u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v9)) > _g4_s3 ? (48u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (64u + sizeof(_g4_t_v10)) > _g4_s4 ? (64u + sizeof(_g4_t_v10)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 48u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 64u);
+  void (*v6)(int, int, uint32_t, uint8_t *);
+  int v7;
+  alignas(16) uint8_t v8[16];
+  alignas(16) uint8_t v9[16];
+  alignas(16) uint8_t v10[28];
 
   result = 0;
   if ( a1 != 0 )
@@ -1494,25 +1351,11 @@ int gaia::CrmManager::AGLAdsBannerCallback(int a1, uint8_t a2, Json::Value::Self
   int result;
   Json::Value::Self *v4;
   Json::Value::Self *v5;
-  typedef void (*_g4_t_v6)(int, int, uint32_t, uint8_t *);
-  typedef int _g4_t_v7;
-  typedef uint8_t _g4_t_v8[16];
-  typedef uint8_t _g4_t_v9[16];
-  typedef uint8_t _g4_t_v10[28];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v7)) > _g4_s1 ? (28u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v8)) > _g4_s2 ? (32u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v9)) > _g4_s3 ? (48u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (64u + sizeof(_g4_t_v10)) > _g4_s4 ? (64u + sizeof(_g4_t_v10)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 48u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 64u);
+  void (*v6)(int, int, uint32_t, uint8_t *);
+  int v7;
+  alignas(16) uint8_t v8[16];
+  alignas(16) uint8_t v9[16];
+  alignas(16) uint8_t v10[28];
 
   result = 0;
   if ( a1 != 0 )
@@ -1546,25 +1389,11 @@ int gaia::CrmManager::AXpromoEventCallback(int a1, uint8_t a2, Json::Value::Self
   int result;
   Json::Value::Self *v4;
   Json::Value::Self *v5;
-  typedef void (*_g4_t_v6)(int, int, uint32_t, uint8_t *);
-  typedef int _g4_t_v7;
-  typedef uint8_t _g4_t_v8[16];
-  typedef uint8_t _g4_t_v9[16];
-  typedef uint8_t _g4_t_v10[28];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v7)) > _g4_s1 ? (28u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v8)) > _g4_s2 ? (32u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v9)) > _g4_s3 ? (48u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (64u + sizeof(_g4_t_v10)) > _g4_s4 ? (64u + sizeof(_g4_t_v10)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 48u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 64u);
+  void (*v6)(int, int, uint32_t, uint8_t *);
+  int v7;
+  alignas(16) uint8_t v8[16];
+  alignas(16) uint8_t v9[16];
+  alignas(16) uint8_t v10[28];
 
   result = 0;
   if ( a1 != 0 )
@@ -1598,25 +1427,11 @@ int gaia::CrmManager::AGiftEventCallback(int a1, uint8_t a2, Json::Value::Self *
   int result;
   Json::Value::Self *v4;
   Json::Value::Self *v5;
-  typedef void (*_g4_t_v6)(int, int, uint32_t, uint8_t *);
-  typedef int _g4_t_v7;
-  typedef uint8_t _g4_t_v8[16];
-  typedef uint8_t _g4_t_v9[16];
-  typedef uint8_t _g4_t_v10[28];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v7)) > _g4_s1 ? (28u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v8)) > _g4_s2 ? (32u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v9)) > _g4_s3 ? (48u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (64u + sizeof(_g4_t_v10)) > _g4_s4 ? (64u + sizeof(_g4_t_v10)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 48u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 64u);
+  void (*v6)(int, int, uint32_t, uint8_t *);
+  int v7;
+  alignas(16) uint8_t v8[16];
+  alignas(16) uint8_t v9[16];
+  alignas(16) uint8_t v10[28];
 
   result = 0;
   if ( a1 != 0 )
@@ -1650,25 +1465,11 @@ int gaia::CrmManager::APopupEventCallback(int a1, uint8_t a2, Json::Value::Self 
   int result;
   Json::Value::Self *v4;
   Json::Value::Self *v5;
-  typedef void (*_g4_t_v6)(int, int, uint32_t, uint8_t *);
-  typedef int _g4_t_v7;
-  typedef uint8_t _g4_t_v8[16];
-  typedef uint8_t _g4_t_v9[16];
-  typedef uint8_t _g4_t_v10[28];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v7)) > _g4_s1 ? (28u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v8)) > _g4_s2 ? (32u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v9)) > _g4_s3 ? (48u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (64u + sizeof(_g4_t_v10)) > _g4_s4 ? (64u + sizeof(_g4_t_v10)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 48u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 64u);
+  void (*v6)(int, int, uint32_t, uint8_t *);
+  int v7;
+  alignas(16) uint8_t v8[16];
+  alignas(16) uint8_t v9[16];
+  alignas(16) uint8_t v10[28];
 
   result = 0;
   if ( a1 != 0 )
