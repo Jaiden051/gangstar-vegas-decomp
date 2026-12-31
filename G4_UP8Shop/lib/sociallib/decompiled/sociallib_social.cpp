@@ -1596,16 +1596,8 @@ int sociallib::urlToJByteArray(uint32_t *a1)
 {
   int v1;
   int v2;
-  typedef char _g4_t_v4;
-  typedef int _g4_t_v5[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (15u + sizeof(_g4_t_v4)) > _g4_s0 ? (15u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v5)) > _g4_s1 ? (28u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 15u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 28u);
+  char v4;
+  int v5[4];
 
   sub_143B440();
   v5[0] = 0;

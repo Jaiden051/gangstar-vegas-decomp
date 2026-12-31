@@ -7492,16 +7492,8 @@ LABEL_39:
 int SimplifiedPN::init(int a1)
 {
   int result;
-  typedef char _g4_t_v2;
-  typedef uint32_t _g4_t_v3[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (15u + sizeof(_g4_t_v2)) > _g4_s0 ? (15u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v3)) > _g4_s1 ? (28u + sizeof(_g4_t_v3)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 15u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 28u);
+  char v2;
+  uint32_t v3[4];
 
   result = SimplifiedPN::mClassGLGame;
   if ( SimplifiedPN::mClassGLGame == 0 )
@@ -7546,13 +7538,7 @@ int SimplifiedPN_Init(int a1)
 // ----------------------------------------------------------------------------
 int SimplifiedPN::ShowAppDetailsSettings()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v1)) > _g4_s0 ? (12u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 12u);
+  int v1;
 
   v1 = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &v1, 65542) != -2 )
@@ -7605,13 +7591,7 @@ int SimplifiedPN::IsEnable()
   int v0;
   int v1;
   int v3;
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  int v4;
 
   v4 = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &v4, 65542) == -2 )
@@ -8033,13 +8013,7 @@ int androidSetWSLanguage(int a1)
   int v1;
   int v2;
   int result;
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  int v4;
 
   v4 = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &v4, 65542) == -2 )
@@ -12719,16 +12693,8 @@ bool AndroidIsAppInstalled(uint32_t *a1)
   int v1;
   int v2;
   int v4;
-  typedef bool _g4_t_v5;
-  typedef int _g4_t_v6[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v6)) > _g4_s1 ? (28u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  bool v5;
+  int v6[4];
 
   v1 = 0;
   if ( dword_20D17E0 != 0 )

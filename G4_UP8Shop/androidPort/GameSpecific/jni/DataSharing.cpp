@@ -13,16 +13,8 @@
 int DataSharing::init(int a1)
 {
   int result;
-  typedef char _g4_t_v2;
-  typedef uint32_t _g4_t_v3[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (15u + sizeof(_g4_t_v2)) > _g4_s0 ? (15u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v3)) > _g4_s1 ? (28u + sizeof(_g4_t_v3)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 15u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 28u);
+  char v2;
+  uint32_t v3[4];
 
   result = DataSharing::mClassGLGame;
   if ( DataSharing::mClassGLGame == 0 )
@@ -169,16 +161,8 @@ int DataSharing::setSharedValue(DataSharing::Self *self, DataSharing::Self *a2)
   int v2;
   int v3;
   int result;
-  typedef int _g4_t_v5;
-  typedef char _g4_t_v6[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v6)) > _g4_s1 ? (28u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  int v5;
+  alignas(4) char v6[4];
 
   *(uint32_t *)v6 = 0;
   v2 = 0;
@@ -269,16 +253,8 @@ DataSharing::Self * DataSharing_getSharedValue(DataSharing::Self *a1, DataSharin
 int DataSharingGangstar::init(int a1)
 {
   int result;
-  typedef char _g4_t_v2;
-  typedef uint32_t _g4_t_v3[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (15u + sizeof(_g4_t_v2)) > _g4_s0 ? (15u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v3)) > _g4_s1 ? (28u + sizeof(_g4_t_v3)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 15u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 28u);
+  char v2;
+  uint32_t v3[4];
 
   result = DataSharingGangstar::mClassGLGame;
   if ( DataSharingGangstar::mClassGLGame == 0 )
@@ -425,16 +401,8 @@ int DataSharingGangstar::setSharedValue(DataSharingGangstar::Self *self, DataSha
   int v2;
   int v3;
   int result;
-  typedef int _g4_t_v5;
-  typedef char _g4_t_v6[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v6)) > _g4_s1 ? (28u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  int v5;
+  alignas(4) char v6[4];
 
   *(uint32_t *)v6 = 0;
   v2 = 0;

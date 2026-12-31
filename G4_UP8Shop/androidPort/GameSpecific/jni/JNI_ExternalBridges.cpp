@@ -25,16 +25,8 @@ int Java_com_gameloft_glads_GLAds_nativeCheckGLAdsMethods()
 {
   int v0;
   int result;
-  typedef char _g4_t_v2;
-  typedef uint32_t _g4_t_v3[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (15u + sizeof(_g4_t_v2)) > _g4_s0 ? (15u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v3)) > _g4_s1 ? (28u + sizeof(_g4_t_v3)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 15u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 28u);
+  char v2;
+  uint32_t v3[8];
 
   v3[0] = 0;
   byte_20DDE98 = 1;
@@ -1137,22 +1129,9 @@ int Java_com_gameloft_GLSocialLib_GameAPI_GameAPIAndroidGLSocialLib_nativeGameAP
   size_t v8;
   char *v9;
   char v10;
-  typedef char _g4_t_v11;
-  typedef char _g4_t_v12;
-  typedef char *_g4_t_s;
-  typedef uint32_t _g4_t_v14[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v11)) > _g4_s0 ? (4u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v12)) > _g4_s1 ? (4u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_s)) > _g4_s2 ? (8u + sizeof(_g4_t_s)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v14)) > _g4_s3 ? (28u + sizeof(_g4_t_v14)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 4u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 4u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 8u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 28u);
+  union { char v11; char v12; };
+  char *s;
+  uint32_t v14[4];
 
   v3 = (sociallib::ClientSNSInterface::Self *)dword_20D2420;
   if ( dword_20D2420 == 0 )
@@ -1260,16 +1239,8 @@ int Java_com_gameloft_GLSocialLib_GameAPI_GameAPIAndroidGLSocialLib_nativeGameAP
   char *s;
   sociallib::ClientSNSInterface::Self *v9;
   size_t v10;
-  typedef char _g4_t_v11;
-  typedef uint32_t _g4_t_v12[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (15u + sizeof(_g4_t_v11)) > _g4_s0 ? (15u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v12)) > _g4_s1 ? (28u + sizeof(_g4_t_v12)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 15u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
+  char v11;
+  uint32_t v12[4];
 
   if ( a3 == 1 )
   {
@@ -1355,19 +1326,9 @@ int Java_com_gameloft_GLSocialLib_GameAPI_GameAPIAndroidGLSocialLib_nativeGameAP
   int v7;
   const char *v8;
   signed int v9;
-  typedef signed int _g4_t_v10;
-  typedef char *_g4_t_v11;
-  typedef uint32_t _g4_t_v12[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v10)) > _g4_s0 ? (4u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v11)) > _g4_s1 ? (8u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v12)) > _g4_s2 ? (28u + sizeof(_g4_t_v12)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 4u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
+  signed int v10;
+  char *v11;
+  uint32_t v12[4];
 
   v12[0] = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v12, 65542) == -2 )

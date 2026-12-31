@@ -10848,13 +10848,7 @@ uint8_t sub_B77F60()
 int sub_B780A0()
 {
   int v0;
-  typedef int _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
+  int v2;
 
   v0 = 2;
   if ( dword_20DDFF0 != 0 )
@@ -10881,13 +10875,7 @@ int sub_B780A0()
 int sub_B78180()
 {
   int v0;
-  typedef int _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
+  int v2;
 
   v0 = 2;
   if ( dword_20DDFE0 != 0 )
@@ -11243,13 +11231,7 @@ int sub_B78D00(const void *a1, int a2)
 int sub_B78E10()
 {
   int result;
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v1)) > _g4_s0 ? (12u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 12u);
+  int v1;
 
   result = dword_20DDFB0;
   if ( dword_20DDFB0 != 0 )
@@ -11312,13 +11294,7 @@ int sub_B78EE0(const void *a1, int a2, char a3)
 int sub_B79010()
 {
   int result;
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v1)) > _g4_s0 ? (12u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 12u);
+  int v1;
 
   result = dword_20DDF90;
   if ( dword_20DDF90 != 0 )
@@ -11430,13 +11406,7 @@ void sub_B792F0(const void *a1, int a2, int a3, int a4, int a5)
 // ----------------------------------------------------------------------------
 void sub_B79430()
 {
-  typedef int _g4_t_v0;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v0)) > _g4_s0 ? (12u + sizeof(_g4_t_v0)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v0 &v0 = *reinterpret_cast<_g4_t_v0 *>(_g4_sf + 12u);
+  int v0;
 
   if ( dword_20DDEA0 != 0 )
   {

@@ -13,16 +13,8 @@
 int ABundle::init()
 {
   int result;
-  typedef char _g4_t_v1;
-  typedef uint32_t _g4_t_v2[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (15u + sizeof(_g4_t_v1)) > _g4_s0 ? (15u + sizeof(_g4_t_v1)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v2)) > _g4_s1 ? (28u + sizeof(_g4_t_v2)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 15u);
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 28u);
+  char v1;
+  uint32_t v2[4];
 
   result = ABundle::cBundle;
   if ( ABundle::cBundle == 0 )
@@ -84,13 +76,7 @@ int ABundle_Init()
 int ABundle::New()
 {
   int v0;
-  typedef int _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
+  int v2;
 
   v2 = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &v2, 65542) != -2 )
@@ -161,16 +147,8 @@ int ABundle::ContainsKey(ABundle::Self *a1, int a2)
 {
   int v2;
   int v3;
-  typedef int _g4_t_v5;
-  typedef char _g4_t_v6[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v6)) > _g4_s1 ? (28u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  int v5;
+  alignas(4) char v6[4];
 
   *(uint32_t *)v6 = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v6, 65542) == -2 )
@@ -243,19 +221,9 @@ int ABundle::ReadBool(ABundle::Self *a1, char *a2)
 {
   int v2;
   int v3;
-  typedef int _g4_t_v5;
-  typedef char _g4_t_v6;
-  typedef int _g4_t_v7[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v6)) > _g4_s1 ? (15u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v7)) > _g4_s2 ? (28u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 15u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
+  int v5;
+  char v6;
+  int v7[4];
 
   v7[0] = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v7, 65542) == -2 )
@@ -333,19 +301,9 @@ int ABundle_PutLong(ABundle::Self *a1, int a2, int a3, int a4)
 int64_t ABundle::ReadLong(ABundle::Self *a1, char *a2)
 {
   int64_t v2;
-  typedef int _g4_t_v4;
-  typedef char _g4_t_v5;
-  typedef int _g4_t_v6[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v4)) > _g4_s0 ? (8u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v5)) > _g4_s1 ? (15u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v6)) > _g4_s2 ? (28u + sizeof(_g4_t_v6)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 15u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  int v4;
+  char v5;
+  int v6[4];
 
   v6[0] = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v6, 65542) == -2 )
@@ -422,16 +380,8 @@ int ABundle::ReadInt(ABundle::Self *a1, char *a2)
 {
   int v2;
   int v3;
-  typedef char _g4_t_v5;
-  typedef int _g4_t_v6[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (15u + sizeof(_g4_t_v5)) > _g4_s0 ? (15u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v6)) > _g4_s1 ? (28u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 15u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  char v5;
+  int v6[4];
 
   v6[0] = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v6, 65542) == -2 )
@@ -508,16 +458,8 @@ int ABundle::ReadBArray(ABundle::Self *a1, int a2)
 {
   int v2;
   int v3;
-  typedef int _g4_t_v5;
-  typedef char _g4_t_v6[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v6)) > _g4_s1 ? (28u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  int v5;
+  alignas(4) char v6[4];
 
   *(uint32_t *)v6 = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v6, 65542) == -2 )
@@ -556,16 +498,8 @@ int ABundle::ReadString(ABundle::Self *a1, int a2)
   int v3;
   int v4;
   int v6;
-  typedef int _g4_t_v7;
-  typedef char _g4_t_v8[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v8)) > _g4_s1 ? (28u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
+  int v7;
+  alignas(4) char v8[4];
 
   *(uint32_t *)v8 = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v8, 65542) == -2 )

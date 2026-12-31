@@ -36,13 +36,7 @@ extern "C" void g4r_4d69c0(void);
 int InAppBilling::getState()
 {
   int v0;
-  typedef int _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
+  int v2;
 
   v2 = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &v2, 65542) != -2 )
@@ -155,16 +149,8 @@ int InAppBilling::bundleContainsKey(InAppBilling::Self *a1, int a2)
 {
   int v2;
   int v3;
-  typedef int _g4_t_v5;
-  typedef char _g4_t_v6[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v6)) > _g4_s1 ? (28u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  int v5;
+  alignas(4) char v6[4];
 
   *(uint32_t *)v6 = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v6, 65542) == -2 )
@@ -218,19 +204,9 @@ int InAppBilling::bundlePutLong(InAppBilling::Self *a1, int a2, int a3, int a4)
 int64_t InAppBilling::bundleReadLong(InAppBilling::Self *a1, char *a2)
 {
   int64_t v2;
-  typedef int _g4_t_v4;
-  typedef char _g4_t_v5;
-  typedef int _g4_t_v6[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v4)) > _g4_s0 ? (8u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v5)) > _g4_s1 ? (15u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v6)) > _g4_s2 ? (28u + sizeof(_g4_t_v6)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 15u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  int v4;
+  char v5;
+  int v6[4];
 
   v6[0] = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v6, 65542) == -2 )
@@ -343,16 +319,8 @@ int InAppBilling::bundleReadInt(InAppBilling::Self *a1, char *a2)
 {
   int v2;
   int v3;
-  typedef char _g4_t_v5;
-  typedef int _g4_t_v6[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (15u + sizeof(_g4_t_v5)) > _g4_s0 ? (15u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v6)) > _g4_s1 ? (28u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 15u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  char v5;
+  int v6[4];
 
   v6[0] = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v6, 65542) == -2 )
@@ -411,16 +379,8 @@ int InAppBilling::bundleReadBArray(InAppBilling::Self *a1, int a2)
 {
   int v2;
   int v3;
-  typedef int _g4_t_v5;
-  typedef char _g4_t_v6[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v6)) > _g4_s1 ? (28u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  int v5;
+  alignas(4) char v6[4];
 
   *(uint32_t *)v6 = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v6, 65542) == -2 )
@@ -3153,16 +3113,8 @@ int InAppBilling::CallJNIFuncChar(int a1, int a2, void *s, size_t n)
   int v4;
   int v5;
   int result;
-  typedef char _g4_t_v7;
-  typedef int _g4_t_v8[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (15u + sizeof(_g4_t_v7)) > _g4_s0 ? (15u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v8)) > _g4_s1 ? (28u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 15u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
+  char v7;
+  int v8[4];
 
   v8[0] = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v8, 65542) == -2 )
@@ -3194,16 +3146,8 @@ int InAppBilling::CallJNIFuncChar(int a1, int a2, void *s, size_t n, int a5)
   int v6;
   int v7;
   int result;
-  typedef char _g4_t_v9;
-  typedef int _g4_t_v10[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (15u + sizeof(_g4_t_v9)) > _g4_s0 ? (15u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v10)) > _g4_s1 ? (28u + sizeof(_g4_t_v10)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 15u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
+  char v9;
+  int v10[8];
 
   v10[0] = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v10, 65542) == -2 )
@@ -3237,16 +3181,8 @@ uint8_t * InAppBilling::CallJNIFuncChar(int a1, int a2, uint8_t *s, size_t n, in
   int v7;
   int v8;
   int v9;
-  typedef char _g4_t_v11;
-  typedef int _g4_t_v12[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (15u + sizeof(_g4_t_v11)) > _g4_s0 ? (15u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v12)) > _g4_s1 ? (28u + sizeof(_g4_t_v12)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 15u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
+  char v11;
+  int v12[8];
 
   v12[0] = 0;
   v6 = s;
@@ -3294,19 +3230,9 @@ uint8_t * InAppBilling::CallJNIFuncChar(int a1, int a2, uint8_t *s, size_t n, in
   int v6;
   int v7;
   int v8;
-  typedef int _g4_t_v10;
-  typedef char _g4_t_v11;
-  typedef int _g4_t_v12[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v10)) > _g4_s0 ? (8u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v11)) > _g4_s1 ? (15u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v12)) > _g4_s2 ? (28u + sizeof(_g4_t_v12)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 15u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
+  int v10;
+  char v11;
+  int v12[4];
 
   v12[0] = 0;
   v5 = s;
@@ -4560,19 +4486,9 @@ uint8_t * InAppBilling::CallObjJNIFuncChar(int a1, int a2, uint8_t *s, size_t n,
   int v7;
   int v8;
   int v9;
-  typedef int _g4_t_v11;
-  typedef char _g4_t_v12;
-  typedef int _g4_t_v13[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v11)) > _g4_s0 ? (8u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v12)) > _g4_s1 ? (15u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v13)) > _g4_s2 ? (28u + sizeof(_g4_t_v13)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 15u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 28u);
+  int v11;
+  char v12;
+  int v13[8];
 
   v13[0] = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v13, 65542) == -2 )
@@ -4622,19 +4538,9 @@ uint8_t * InAppBilling::CallObjJNIFuncChar(int a1, int a2, uint8_t *s, size_t n,
   int v6;
   int v7;
   int v8;
-  typedef int _g4_t_v10;
-  typedef char _g4_t_v11;
-  typedef int _g4_t_v12[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v10)) > _g4_s0 ? (8u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v11)) > _g4_s1 ? (15u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v12)) > _g4_s2 ? (28u + sizeof(_g4_t_v12)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 15u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
+  int v10;
+  char v11;
+  int v12[4];
 
   v12[0] = 0;
   v5 = s;

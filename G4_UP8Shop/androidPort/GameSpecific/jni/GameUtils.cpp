@@ -335,13 +335,7 @@ int GameUtils_ReadSharedPrefenceString(int a1, ABundle::Self *a2, ABundle::Self 
 // ----------------------------------------------------------------------------
 int GameUtils::stopVideo()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v1)) > _g4_s0 ? (12u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 12u);
+  int v1;
 
   v1 = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &v1, 65542) != -2 )
@@ -394,22 +388,10 @@ GameUtils::Self * GameUtils::getGameName(GameUtils::Self *self)
   int v1;
   int v2;
   int v3;
-  typedef char *_g4_t_v5;
-  typedef char _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v6)) > _g4_s1 ? (15u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (27u + sizeof(_g4_t_v7)) > _g4_s2 ? (27u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v8)) > _g4_s3 ? (28u + sizeof(_g4_t_v8)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 15u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 27u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
+  char *v5;
+  char v6;
+  int v7;
+  int v8[4];
 
   v8[0] = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v8, 65542) == -2 )
@@ -454,22 +436,10 @@ GameUtils::Self * GameUtils::getInjectedIGP(GameUtils::Self *self)
   int v1;
   int v2;
   int v3;
-  typedef char *_g4_t_v5;
-  typedef char _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v6)) > _g4_s1 ? (15u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (27u + sizeof(_g4_t_v7)) > _g4_s2 ? (27u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v8)) > _g4_s3 ? (28u + sizeof(_g4_t_v8)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 15u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 27u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
+  char *v5;
+  char v6;
+  int v7;
+  int v8[4];
 
   v8[0] = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v8, 65542) == -2 )
@@ -502,22 +472,10 @@ GameUtils::Self * GameUtils::getInjectedSerialKey(GameUtils::Self *self)
   int v1;
   int v2;
   int v3;
-  typedef char *_g4_t_v5;
-  typedef char _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v6)) > _g4_s1 ? (15u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (27u + sizeof(_g4_t_v7)) > _g4_s2 ? (27u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v8)) > _g4_s3 ? (28u + sizeof(_g4_t_v8)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 15u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 27u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
+  char *v5;
+  char v6;
+  int v7;
+  int v8[4];
 
   v8[0] = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v8, 65542) == -2 )
@@ -568,22 +526,10 @@ GameUtils::Self * GameUtils::getSDFolder(GameUtils::Self *self)
   int v1;
   int v2;
   int v3;
-  typedef char *_g4_t_v5;
-  typedef char _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v6)) > _g4_s1 ? (15u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (27u + sizeof(_g4_t_v7)) > _g4_s2 ? (27u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v8)) > _g4_s3 ? (28u + sizeof(_g4_t_v8)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 15u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 27u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
+  char *v5;
+  char v6;
+  int v7;
+  int v8[4];
 
   v8[0] = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v8, 65542) == -2 )
@@ -616,22 +562,10 @@ GameUtils::Self * GameUtils::getSaveFolder(GameUtils::Self *self)
   int v1;
   int v2;
   int v3;
-  typedef char *_g4_t_v5;
-  typedef char _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v6)) > _g4_s1 ? (15u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (27u + sizeof(_g4_t_v7)) > _g4_s2 ? (27u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v8)) > _g4_s3 ? (28u + sizeof(_g4_t_v8)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 15u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 27u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
+  char *v5;
+  char v6;
+  int v7;
+  int v8[4];
 
   v8[0] = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v8, 65542) == -2 )
@@ -667,22 +601,10 @@ int GameUtils::IsAppEnc()
   int v3;
   int v4;
   int v5;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef char _g4_t_v9;
-  typedef int _g4_t_v10[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v7)) > _g4_s0 ? (4u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v8)) > _g4_s1 ? (8u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (15u + sizeof(_g4_t_v9)) > _g4_s2 ? (15u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v10)) > _g4_s3 ? (28u + sizeof(_g4_t_v10)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 15u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
+  int v7;
+  int v8;
+  char v9;
+  int v10[8];
 
   v10[0] = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v10, 65542) == -2 )
@@ -754,22 +676,10 @@ GameUtils::Self * GameUtils::GetApkPath(GameUtils::Self *self)
   int v1;
   int v2;
   int v3;
-  typedef char *_g4_t_v5;
-  typedef char _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v6)) > _g4_s1 ? (15u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (27u + sizeof(_g4_t_v7)) > _g4_s2 ? (27u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v8)) > _g4_s3 ? (28u + sizeof(_g4_t_v8)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 15u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 27u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
+  char *v5;
+  char v6;
+  int v7;
+  int v8[4];
 
   v8[0] = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v8, 65542) == -2 )
@@ -838,13 +748,7 @@ int GameUtils_hasConnectivity()
 int GameUtils::retrieveConnectionType()
 {
   int v0;
-  typedef int _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
+  int v2;
 
   v2 = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &v2, 65542) != -2 )
@@ -861,16 +765,8 @@ int GameUtils::retrieveConnectionType()
 // ----------------------------------------------------------------------------
 void GameUtils::init(int a1)
 {
-  typedef char _g4_t_v1;
-  typedef GameUtils::Self *_g4_t_v2[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (15u + sizeof(_g4_t_v1)) > _g4_s0 ? (15u + sizeof(_g4_t_v1)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v2)) > _g4_s1 ? (28u + sizeof(_g4_t_v2)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 15u);
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 28u);
+  char v1;
+  GameUtils::Self *v2[4];
 
   if ( GameUtils::mClassGLGame == 0 )
   {
@@ -1161,25 +1057,16 @@ GameUtils::Self * GameUtils::GetMetaDataValue(GameUtils::Self *self, GameUtils::
   int v2;
   int v3;
   int v4;
-  typedef int _g4_t_v6;
-  typedef char *_g4_t_v7;
-  typedef char _g4_t_v8;
-  typedef char _g4_t_v9[4];
-  typedef int _g4_t_v10[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v6)) > _g4_s0 ? (4u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v7)) > _g4_s1 ? (8u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (15u + sizeof(_g4_t_v8)) > _g4_s2 ? (15u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (27u + sizeof(_g4_t_v9)) > _g4_s3 ? (27u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v10)) > _g4_s4 ? (28u + sizeof(_g4_t_v10)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 15u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 27u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
+  int v6;
+  char *v7;
+  char v8;
+  union {
+    alignas(8) uint8_t _g4_raw[36];
+    struct { uint8_t _p[3]; char _m[4]; } _s0;
+    struct { uint8_t _p[4]; int _m[8]; } _s1;
+  } _g4_u0;
+  char (&v9)[4] = _g4_u0._s0._m;
+  int (&v10)[8] = _g4_u0._s1._m;
 
   v10[0] = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v10, 65542) == -2 )
@@ -1239,64 +1126,22 @@ int GameUtils::GenerateGLUID(GameUtils::Self **a1)
   int v16;
   char *v17;
   int v18;
-  typedef void *_g4_t_dest;
-  typedef char *_g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef char *_g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef char *_g4_t_v25;
-  typedef size_t _g4_t_v26;
-  typedef size_t _g4_t_v27;
-  typedef char *_g4_t_v28;
-  typedef char *_g4_t_v29;
-  typedef void *_g4_t_v30;
-  typedef char *_g4_t_src;
-  typedef uint8_t *_g4_t_v32;
-  typedef char _g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef char *_g4_t_v35;
-  typedef char _g4_t_v36[4];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_dest)) > _g4_s0 ? (0u + sizeof(_g4_t_dest)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v20)) > _g4_s1 ? (16u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v21)) > _g4_s2 ? (16u + sizeof(_g4_t_v21)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v22)) > _g4_s3 ? (16u + sizeof(_g4_t_v22)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v23)) > _g4_s4 ? (16u + sizeof(_g4_t_v23)) : _g4_s4,
-    _g4_s6 = (16u + sizeof(_g4_t_v24)) > _g4_s5 ? (16u + sizeof(_g4_t_v24)) : _g4_s5,
-    _g4_s7 = (20u + sizeof(_g4_t_v25)) > _g4_s6 ? (20u + sizeof(_g4_t_v25)) : _g4_s6,
-    _g4_s8 = (20u + sizeof(_g4_t_v26)) > _g4_s7 ? (20u + sizeof(_g4_t_v26)) : _g4_s7,
-    _g4_s9 = (20u + sizeof(_g4_t_v27)) > _g4_s8 ? (20u + sizeof(_g4_t_v27)) : _g4_s8,
-    _g4_s10 = (20u + sizeof(_g4_t_v28)) > _g4_s9 ? (20u + sizeof(_g4_t_v28)) : _g4_s9,
-    _g4_s11 = (24u + sizeof(_g4_t_v29)) > _g4_s10 ? (24u + sizeof(_g4_t_v29)) : _g4_s10,
-    _g4_s12 = (24u + sizeof(_g4_t_v30)) > _g4_s11 ? (24u + sizeof(_g4_t_v30)) : _g4_s11,
-    _g4_s13 = (28u + sizeof(_g4_t_src)) > _g4_s12 ? (28u + sizeof(_g4_t_src)) : _g4_s12,
-    _g4_s14 = (32u + sizeof(_g4_t_v32)) > _g4_s13 ? (32u + sizeof(_g4_t_v32)) : _g4_s13,
-    _g4_s15 = (39u + sizeof(_g4_t_v33)) > _g4_s14 ? (39u + sizeof(_g4_t_v33)) : _g4_s14,
-    _g4_s16 = (40u + sizeof(_g4_t_v34)) > _g4_s15 ? (40u + sizeof(_g4_t_v34)) : _g4_s15,
-    _g4_s17 = (44u + sizeof(_g4_t_v35)) > _g4_s16 ? (44u + sizeof(_g4_t_v35)) : _g4_s16,
-    _g4_s18 = (60u + sizeof(_g4_t_v36)) > _g4_s17 ? (60u + sizeof(_g4_t_v36)) : _g4_s17
+  void *dest;
+  union {
+    char *v20;
+    int v21;
+    char *v22;
+    int v23;
+    int v24;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s18];
-  _g4_t_dest &dest = *reinterpret_cast<_g4_t_dest *>(_g4_sf + 0u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 16u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 16u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 16u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 16u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 16u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 20u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 20u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 20u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 20u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 24u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 24u);
-  _g4_t_src &src = *reinterpret_cast<_g4_t_src *>(_g4_sf + 28u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 32u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 39u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 40u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 44u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 60u);
+  union { char *v25; size_t v26; size_t v27; char *v28; };
+  union { char *v29; void *v30; };
+  char *src;
+  uint8_t *v32;
+  char v33;
+  int v34;
+  char *v35;
+  alignas(4) char v36[4];
 
   *(uint32_t *)v36 = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v36, 65542) == -2 )
@@ -1477,19 +1322,9 @@ bool GameUtils::genericUnzipArchive(GameUtils::Self *self, const char *a2)
 {
   int v2;
   int v3;
-  typedef bool _g4_t_v5;
-  typedef char _g4_t_v6;
-  typedef int _g4_t_v7[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (14u + sizeof(_g4_t_v5)) > _g4_s0 ? (14u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v6)) > _g4_s1 ? (15u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v7)) > _g4_s2 ? (28u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 14u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 15u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
+  bool v5;
+  char v6;
+  int v7[4];
 
   v7[0] = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v7, 65542) == -2 )
@@ -1654,22 +1489,10 @@ int GameUtils_ShowKeyboard(int *a1, int a2, int a3)
 {
   int result;
   int v4;
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef uint32_t _g4_t_v8[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v5)) > _g4_s0 ? (4u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v6)) > _g4_s1 ? (8u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v7)) > _g4_s2 ? (12u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v8)) > _g4_s3 ? (16u + sizeof(_g4_t_v8)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
+  int v5;
+  int v6;
+  int v7;
+  alignas(16) uint32_t v8[4];
 
   result = a2;
   g_CallbackAppKeyboardReceiver = a2;
@@ -1699,13 +1522,7 @@ int GameUtils_ShowKeyboard(int *a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int GameUtils::hideKeyboard()
 {
-  typedef int _g4_t_v1;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v1)) > _g4_s0 ? (12u + sizeof(_g4_t_v1)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 12u);
+  int v1;
 
   v1 = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &v1, 65542) != -2 )
@@ -1733,13 +1550,7 @@ int GameUtils::isKeyboardVisible()
   int v0;
   int v1;
   int v3;
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  int v4;
 
   v4 = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &v4, 65542) == -2 )
@@ -1777,22 +1588,10 @@ GameUtils::Self * GameUtils::getKeyboardText(GameUtils::Self *self)
   int v1;
   int v2;
   int v3;
-  typedef char *_g4_t_v5;
-  typedef char _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v6)) > _g4_s1 ? (15u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (27u + sizeof(_g4_t_v7)) > _g4_s2 ? (27u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v8)) > _g4_s3 ? (28u + sizeof(_g4_t_v8)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 15u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 27u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
+  char *v5;
+  char v6;
+  int v7;
+  int v8[4];
 
   v8[0] = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v8, 65542) == -2 )
@@ -1913,25 +1712,11 @@ int GameUtils::GetAssetResource(int a1, uint32_t *a2)
   int v3;
   int v4;
   unsigned int v5;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef char _g4_t_v9;
-  typedef char _g4_t_v10;
-  typedef int _g4_t_v11[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v8)) > _g4_s1 ? (4u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (15u + sizeof(_g4_t_v9)) > _g4_s2 ? (15u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (27u + sizeof(_g4_t_v10)) > _g4_s3 ? (27u + sizeof(_g4_t_v10)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v11)) > _g4_s4 ? (28u + sizeof(_g4_t_v11)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 15u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 27u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
+  int v7;
+  int v8;
+  char v9;
+  char v10;
+  int v11[8];
 
   v11[0] = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v11, 65542) == -2 )

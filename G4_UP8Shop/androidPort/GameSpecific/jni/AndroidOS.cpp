@@ -34,13 +34,7 @@ void AndroidOS::OpenURL(const char* url)
 void * AndroidOS_GetEnv()
 {
   void *v0;
-  typedef void *_g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v2)) > _g4_s0 ? (0u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 0u);
+  alignas(16) void *v2;
 
   v2 = nullptr;
   if ( dword_20D0F00 != 0 )
