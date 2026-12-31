@@ -537,19 +537,9 @@ glwebtools::Self * oi::ItemPriceArray::read(void *a1_raw, const void *a2)
   glwebtools::Self *v3;
   int v4;
   glwebtools::Self *v5;
-  typedef glwebtools::Self *_g4_t_v7;
-  typedef glwebtools::Self *_g4_t_v8;
-  typedef uint8_t _g4_t_v9[44];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v8)) > _g4_s1 ? (28u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v9)) > _g4_s2 ? (32u + sizeof(_g4_t_v9)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 32u);
+  glwebtools::Self *v7;
+  glwebtools::Self *v8;
+  alignas(16) uint8_t v9[44];
 
   v2 = *(glwebtools::Self **)(a1 + 8);
   v8 = *(glwebtools::Self **)(a1 + 4);
@@ -1598,16 +1588,8 @@ int oi::StoreOfflineItemArray::opIndex(const void *a1, const void *a2)
   int (*v2)(const void *, uint32_t *);
   int result;
   void *v4;
-  typedef int _g4_t_v5;
-  typedef uint32_t _g4_t_v6[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v6)) > _g4_s1 ? (28u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  int v5;
+  uint32_t v6[4];
 
   v2 = *(int (**)(const void *, uint32_t *))(*(uint32_t *)a1 + 16);
   g4_std::string::construct_copy(v6, a2);
@@ -2252,151 +2234,51 @@ int oi::StoreOfflineItem::read(oi::StoreOfflineItem::Self *self, const glwebtool
   void *v41;
   bool v42;
   int v43;
-  typedef int _g4_t_v44;
-  typedef int _g4_t_v45;
-  typedef int _g4_t_v46;
-  typedef int _g4_t_v47;
-  typedef int _g4_t_v48;
-  typedef int _g4_t_v49;
-  typedef glwebtools::Self *_g4_t_v50;
-  typedef int _g4_t_v51;
-  typedef int _g4_t_v52;
-  typedef int _g4_t_v53;
-  typedef int _g4_t_v54;
-  typedef int _g4_t_v55;
-  typedef int _g4_t_v56;
-  typedef glwebtools::Self *_g4_t_v57;
-  typedef int _g4_t_v58;
-  typedef glwebtools::Json::Value::Self *_g4_t_v59;
-  typedef glwebtools::Json::Value::Self *_g4_t_v60;
-  typedef glwebtools::Self *_g4_t_v61;
-  typedef const glwebtools::JsonReader::Self *_g4_t_v62;
-  typedef int _g4_t_v63;
-  typedef oi::BillingMethodArray::Self *_g4_t_v64;
-  typedef oi::BillingMethodArray::Self *_g4_t_v65;
-  typedef char _g4_t_v66;
-  typedef int _g4_t_v67;
-  typedef int _g4_t_v68;
-  typedef int _g4_t_v69[3];
-  typedef int _g4_t_v70;
-  typedef int _g4_t_v71;
-  typedef glwebtools::Json::Value::Self *_g4_t_v72;
-  typedef int _g4_t_v73;
-  typedef char *_g4_t_v74;
-  typedef int _g4_t_v75;
-  typedef oi::BillingMethodArray::Self *_g4_t_v76;
-  typedef int _g4_t_v77;
-  typedef char *_g4_t_v78;
-  typedef int _g4_t_v79;
-  typedef char *_g4_t_v80;
-  typedef int _g4_t_v81;
-  typedef char *_g4_t_v82;
-  typedef int _g4_t_v83;
-  typedef char *_g4_t_v84;
-  typedef int _g4_t_v85;
-  typedef int (***_g4_t_v86)(uint32_t, uint32_t *);
-  typedef uint8_t _g4_t_v87[8];
-  typedef uint8_t _g4_t_v88[8];
-  typedef int _g4_t_v89[4];
-  typedef uint32_t _g4_t_v90[10];
-  enum : size_t {
-    _g4_s0 = 320u,
-    _g4_s1 = (0u + sizeof(_g4_t_v44)) > _g4_s0 ? (0u + sizeof(_g4_t_v44)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v45)) > _g4_s1 ? (0u + sizeof(_g4_t_v45)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_v46)) > _g4_s2 ? (0u + sizeof(_g4_t_v46)) : _g4_s2,
-    _g4_s4 = (0u + sizeof(_g4_t_v47)) > _g4_s3 ? (0u + sizeof(_g4_t_v47)) : _g4_s3,
-    _g4_s5 = (0u + sizeof(_g4_t_v48)) > _g4_s4 ? (0u + sizeof(_g4_t_v48)) : _g4_s4,
-    _g4_s6 = (0u + sizeof(_g4_t_v49)) > _g4_s5 ? (0u + sizeof(_g4_t_v49)) : _g4_s5,
-    _g4_s7 = (0u + sizeof(_g4_t_v50)) > _g4_s6 ? (0u + sizeof(_g4_t_v50)) : _g4_s6,
-    _g4_s8 = (0u + sizeof(_g4_t_v51)) > _g4_s7 ? (0u + sizeof(_g4_t_v51)) : _g4_s7,
-    _g4_s9 = (0u + sizeof(_g4_t_v52)) > _g4_s8 ? (0u + sizeof(_g4_t_v52)) : _g4_s8,
-    _g4_s10 = (0u + sizeof(_g4_t_v53)) > _g4_s9 ? (0u + sizeof(_g4_t_v53)) : _g4_s9,
-    _g4_s11 = (0u + sizeof(_g4_t_v54)) > _g4_s10 ? (0u + sizeof(_g4_t_v54)) : _g4_s10,
-    _g4_s12 = (0u + sizeof(_g4_t_v55)) > _g4_s11 ? (0u + sizeof(_g4_t_v55)) : _g4_s11,
-    _g4_s13 = (0u + sizeof(_g4_t_v56)) > _g4_s12 ? (0u + sizeof(_g4_t_v56)) : _g4_s12,
-    _g4_s14 = (0u + sizeof(_g4_t_v57)) > _g4_s13 ? (0u + sizeof(_g4_t_v57)) : _g4_s13,
-    _g4_s15 = (0u + sizeof(_g4_t_v58)) > _g4_s14 ? (0u + sizeof(_g4_t_v58)) : _g4_s14,
-    _g4_s16 = (4u + sizeof(_g4_t_v59)) > _g4_s15 ? (4u + sizeof(_g4_t_v59)) : _g4_s15,
-    _g4_s17 = (4u + sizeof(_g4_t_v60)) > _g4_s16 ? (4u + sizeof(_g4_t_v60)) : _g4_s16,
-    _g4_s18 = (4u + sizeof(_g4_t_v61)) > _g4_s17 ? (4u + sizeof(_g4_t_v61)) : _g4_s17,
-    _g4_s19 = (12u + sizeof(_g4_t_v62)) > _g4_s18 ? (12u + sizeof(_g4_t_v62)) : _g4_s18,
-    _g4_s20 = (16u + sizeof(_g4_t_v63)) > _g4_s19 ? (16u + sizeof(_g4_t_v63)) : _g4_s19,
-    _g4_s21 = (16u + sizeof(_g4_t_v64)) > _g4_s20 ? (16u + sizeof(_g4_t_v64)) : _g4_s20,
-    _g4_s22 = (16u + sizeof(_g4_t_v65)) > _g4_s21 ? (16u + sizeof(_g4_t_v65)) : _g4_s21,
-    _g4_s23 = (25u + sizeof(_g4_t_v66)) > _g4_s22 ? (25u + sizeof(_g4_t_v66)) : _g4_s22,
-    _g4_s24 = (26u + sizeof(_g4_t_v67)) > _g4_s23 ? (26u + sizeof(_g4_t_v67)) : _g4_s23,
-    _g4_s25 = (32u + sizeof(_g4_t_v68)) > _g4_s24 ? (32u + sizeof(_g4_t_v68)) : _g4_s24,
-    _g4_s26 = (40u + sizeof(_g4_t_v69)) > _g4_s25 ? (40u + sizeof(_g4_t_v69)) : _g4_s25,
-    _g4_s27 = (52u + sizeof(_g4_t_v70)) > _g4_s26 ? (52u + sizeof(_g4_t_v70)) : _g4_s26,
-    _g4_s28 = (56u + sizeof(_g4_t_v71)) > _g4_s27 ? (56u + sizeof(_g4_t_v71)) : _g4_s27,
-    _g4_s29 = (60u + sizeof(_g4_t_v72)) > _g4_s28 ? (60u + sizeof(_g4_t_v72)) : _g4_s28,
-    _g4_s30 = (72u + sizeof(_g4_t_v73)) > _g4_s29 ? (72u + sizeof(_g4_t_v73)) : _g4_s29,
-    _g4_s31 = (76u + sizeof(_g4_t_v74)) > _g4_s30 ? (76u + sizeof(_g4_t_v74)) : _g4_s30,
-    _g4_s32 = (88u + sizeof(_g4_t_v75)) > _g4_s31 ? (88u + sizeof(_g4_t_v75)) : _g4_s31,
-    _g4_s33 = (92u + sizeof(_g4_t_v76)) > _g4_s32 ? (92u + sizeof(_g4_t_v76)) : _g4_s32,
-    _g4_s34 = (104u + sizeof(_g4_t_v77)) > _g4_s33 ? (104u + sizeof(_g4_t_v77)) : _g4_s33,
-    _g4_s35 = (108u + sizeof(_g4_t_v78)) > _g4_s34 ? (108u + sizeof(_g4_t_v78)) : _g4_s34,
-    _g4_s36 = (120u + sizeof(_g4_t_v79)) > _g4_s35 ? (120u + sizeof(_g4_t_v79)) : _g4_s35,
-    _g4_s37 = (124u + sizeof(_g4_t_v80)) > _g4_s36 ? (124u + sizeof(_g4_t_v80)) : _g4_s36,
-    _g4_s38 = (136u + sizeof(_g4_t_v81)) > _g4_s37 ? (136u + sizeof(_g4_t_v81)) : _g4_s37,
-    _g4_s39 = (140u + sizeof(_g4_t_v82)) > _g4_s38 ? (140u + sizeof(_g4_t_v82)) : _g4_s38,
-    _g4_s40 = (152u + sizeof(_g4_t_v83)) > _g4_s39 ? (152u + sizeof(_g4_t_v83)) : _g4_s39,
-    _g4_s41 = (156u + sizeof(_g4_t_v84)) > _g4_s40 ? (156u + sizeof(_g4_t_v84)) : _g4_s40,
-    _g4_s42 = (168u + sizeof(_g4_t_v85)) > _g4_s41 ? (168u + sizeof(_g4_t_v85)) : _g4_s41,
-    _g4_s43 = (172u + sizeof(_g4_t_v86)) > _g4_s42 ? (172u + sizeof(_g4_t_v86)) : _g4_s42,
-    _g4_s44 = (184u + sizeof(_g4_t_v87)) > _g4_s43 ? (184u + sizeof(_g4_t_v87)) : _g4_s43,
-    _g4_s45 = (192u + sizeof(_g4_t_v88)) > _g4_s44 ? (192u + sizeof(_g4_t_v88)) : _g4_s44,
-    _g4_s46 = (200u + sizeof(_g4_t_v89)) > _g4_s45 ? (200u + sizeof(_g4_t_v89)) : _g4_s45,
-    _g4_s47 = (216u + sizeof(_g4_t_v90)) > _g4_s46 ? (216u + sizeof(_g4_t_v90)) : _g4_s46
+  union {
+    int v44;
+    int v45;
+    int v46;
+    int v47;
+    int v48;
+    int v49;
+    glwebtools::Self *v50;
+    int v51;
+    int v52;
+    int v53;
+    int v54;
+    int v55;
+    int v56;
+    glwebtools::Self *v57;
+    int v58;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s47];
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 0u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 0u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 0u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 0u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 0u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 0u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 0u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 0u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 0u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 0u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 0u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 0u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 0u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 0u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 0u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 4u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 4u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 4u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 12u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 16u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 16u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 16u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 25u);
-  _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 26u);
-  _g4_t_v68 &v68 = *reinterpret_cast<_g4_t_v68 *>(_g4_sf + 32u);
-  _g4_t_v69 &v69 = *reinterpret_cast<_g4_t_v69 *>(_g4_sf + 40u);
-  _g4_t_v70 &v70 = *reinterpret_cast<_g4_t_v70 *>(_g4_sf + 52u);
-  _g4_t_v71 &v71 = *reinterpret_cast<_g4_t_v71 *>(_g4_sf + 56u);
-  _g4_t_v72 &v72 = *reinterpret_cast<_g4_t_v72 *>(_g4_sf + 60u);
-  _g4_t_v73 &v73 = *reinterpret_cast<_g4_t_v73 *>(_g4_sf + 72u);
-  _g4_t_v74 &v74 = *reinterpret_cast<_g4_t_v74 *>(_g4_sf + 76u);
-  _g4_t_v75 &v75 = *reinterpret_cast<_g4_t_v75 *>(_g4_sf + 88u);
-  _g4_t_v76 &v76 = *reinterpret_cast<_g4_t_v76 *>(_g4_sf + 92u);
-  _g4_t_v77 &v77 = *reinterpret_cast<_g4_t_v77 *>(_g4_sf + 104u);
-  _g4_t_v78 &v78 = *reinterpret_cast<_g4_t_v78 *>(_g4_sf + 108u);
-  _g4_t_v79 &v79 = *reinterpret_cast<_g4_t_v79 *>(_g4_sf + 120u);
-  _g4_t_v80 &v80 = *reinterpret_cast<_g4_t_v80 *>(_g4_sf + 124u);
-  _g4_t_v81 &v81 = *reinterpret_cast<_g4_t_v81 *>(_g4_sf + 136u);
-  _g4_t_v82 &v82 = *reinterpret_cast<_g4_t_v82 *>(_g4_sf + 140u);
-  _g4_t_v83 &v83 = *reinterpret_cast<_g4_t_v83 *>(_g4_sf + 152u);
-  _g4_t_v84 &v84 = *reinterpret_cast<_g4_t_v84 *>(_g4_sf + 156u);
-  _g4_t_v85 &v85 = *reinterpret_cast<_g4_t_v85 *>(_g4_sf + 168u);
-  _g4_t_v86 &v86 = *reinterpret_cast<_g4_t_v86 *>(_g4_sf + 172u);
-  _g4_t_v87 &v87 = *reinterpret_cast<_g4_t_v87 *>(_g4_sf + 184u);
-  _g4_t_v88 &v88 = *reinterpret_cast<_g4_t_v88 *>(_g4_sf + 192u);
-  _g4_t_v89 &v89 = *reinterpret_cast<_g4_t_v89 *>(_g4_sf + 200u);
-  _g4_t_v90 &v90 = *reinterpret_cast<_g4_t_v90 *>(_g4_sf + 216u);
+  union { glwebtools::Json::Value::Self *v59; glwebtools::Json::Value::Self *v60; glwebtools::Self *v61; };
+  const glwebtools::JsonReader::Self *v62;
+  union { int v63; oi::BillingMethodArray::Self *v64; oi::BillingMethodArray::Self *v65; };
+  char v66;
+  int v67;
+  alignas(16) int v68;
+  alignas(8) int v69[3];
+  int v70;
+  alignas(8) int v71;
+  glwebtools::Json::Value::Self *v72;
+  alignas(8) int v73;
+  char *v74;
+  alignas(8) int v75;
+  oi::BillingMethodArray::Self *v76;
+  alignas(8) int v77;
+  char *v78;
+  alignas(8) int v79;
+  char *v80;
+  alignas(8) int v81;
+  char *v82;
+  alignas(8) int v83;
+  char *v84;
+  alignas(8) int v85;
+  int (***v86)(uint32_t, uint32_t *);
+  alignas(8) uint8_t v87[8];
+  alignas(16) uint8_t v88[8];
+  alignas(8) int v89[4];
+  union { alignas(8) uint32_t v90[10]; uint8_t _g4_pad_v90[44]; };
 
   v90[6] = (uint32_t)(uintptr_t)(&self);
   v2 = self;
@@ -3320,19 +3202,9 @@ glwebtools::Self * oi::BillingMethodArray::read(void *a1_raw, const void *a2)
   glwebtools::Self *v3;
   int v4;
   glwebtools::Self *v5;
-  typedef glwebtools::Self *_g4_t_v7;
-  typedef glwebtools::Self *_g4_t_v8;
-  typedef uint8_t _g4_t_v9[44];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v8)) > _g4_s1 ? (28u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v9)) > _g4_s2 ? (32u + sizeof(_g4_t_v9)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 32u);
+  glwebtools::Self *v7;
+  glwebtools::Self *v8;
+  alignas(16) uint8_t v9[44];
 
   v2 = *(glwebtools::Self **)(a1 + 8);
   v8 = *(glwebtools::Self **)(a1 + 4);

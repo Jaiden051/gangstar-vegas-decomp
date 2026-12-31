@@ -2507,16 +2507,8 @@ int sub_18FA420(uint32_t *a1, uint32_t *a2)
   int v3;
   int v4;
   int result;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v7)) > _g4_s1 ? (16u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 16u);
+  int v6;
+  alignas(16) int v7[8];
 
   v6 = 0;
   v2 = a2[1];
@@ -5945,16 +5937,8 @@ void sub_19004E0(char *a1)
 void __noreturn sub_1900560(int a1)
 {
   uint32_t *exception;
-  typedef int _g4_t_v2;
-  typedef uint8_t _g4_t_v3[28];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v2)) > _g4_s0 ? (4u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v3)) > _g4_s1 ? (20u + sizeof(_g4_t_v3)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 4u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 20u);
+  int v2;
+  alignas(4) uint8_t v3[28];
 
   exception = (uint32_t *)(_cxa_allocate_exception(0x10u));
   v2 = sub_1904730();
@@ -10464,16 +10448,8 @@ int sub_1906820(int a1)
 {
   int result;
   void *v2;
-  typedef int _g4_t_v3;
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v4)) > _g4_s1 ? (16u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 16u);
+  int v3;
+  alignas(16) int v4;
 
   (*(void (**)(int *, uint32_t, uint32_t))(**(uint32_t **)(a1 + 12) + 12))(&v4, *(uint32_t *)(a1 + 12), *(uint32_t *)(a1 + 8));
   result = v4;

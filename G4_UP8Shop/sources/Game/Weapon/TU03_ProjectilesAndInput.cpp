@@ -14698,16 +14698,8 @@ int sub_5BFD40(uint32_t *a1, int a2)
   uint32_t *v2;
   uint32_t *v3;
   uint32_t **v4;
-  typedef uint32_t *_g4_t_v6;
-  typedef uint32_t *_g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v7)) > _g4_s1 ? (16u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 16u);
+  uint32_t *v6;
+  alignas(16) uint32_t *v7;
 
   *a1 = 0;
   (*(void (**)(uint32_t **, int))(**(uint32_t **)a2 + 224))(&v6, (int)(uintptr_t)(*(uint32_t **)a2));
@@ -40397,16 +40389,8 @@ volatile int32_t * sub_5FB060(const void *a1_ptr)
   void (*v5)(int, uint32_t **);
   uint32_t *v6;
   volatile int32_t *result;
-  typedef void *_g4_t_v8;
-  typedef uint32_t *_g4_t_v9[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v9)) > _g4_s1 ? (28u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 28u);
+  void *v8;
+  uint32_t *v9[8];
 
   sub_5F9ED0(a1);
   v1 = a1 + 400;

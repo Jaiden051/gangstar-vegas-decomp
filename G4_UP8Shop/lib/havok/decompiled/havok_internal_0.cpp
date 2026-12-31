@@ -1946,28 +1946,12 @@ void hkAlgorithm::quickSortRecursive_767db1(
   char v11;
   int v12;
   int v13;
-  typedef bool (*_g4_t_v14)(const hkcdOperandImpl::SrcPoly::Self *, const hkcdOperandImpl::SrcPoly::Self *);
-  typedef int _g4_t_v15;
-  typedef char *_g4_t_j;
-  typedef int *_g4_t_v17;
-  typedef int *_g4_t_v18;
-  typedef uint32_t _g4_t_v19[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v14)) > _g4_s0 ? (0u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v15)) > _g4_s1 ? (12u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_j)) > _g4_s2 ? (16u + sizeof(_g4_t_j)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v17)) > _g4_s3 ? (20u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v18)) > _g4_s4 ? (24u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v19)) > _g4_s5 ? (32u + sizeof(_g4_t_v19)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 0u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_j &j = *reinterpret_cast<_g4_t_j *>(_g4_sf + 16u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 20u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 24u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 32u);
+  bool (*v14)(const hkcdOperandImpl::SrcPoly::Self *, const hkcdOperandImpl::SrcPoly::Self *);
+  int v15;
+  char *j;
+  int *v17;
+  int *v18;
+  alignas(16) uint32_t v19[7];
 
   for ( i = a2; ; a2 = i )
   {
@@ -2462,28 +2446,12 @@ void hkAlgorithm::quickSortRecursive_b1f75a(
   char v10;
   int v11;
   int v12;
-  typedef bool (*_g4_t_v13)(const hkcdVertexGeometryImpl::VertexLinePair::Self *, const hkcdVertexGeometryImpl::VertexLinePair::Self *);
-  typedef int _g4_t_v14;
-  typedef char *_g4_t_j;
-  typedef int *_g4_t_v16;
-  typedef int *_g4_t_v17;
-  typedef uint32_t _g4_t_v18[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v13)) > _g4_s0 ? (0u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v14)) > _g4_s1 ? (12u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_j)) > _g4_s2 ? (16u + sizeof(_g4_t_j)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v16)) > _g4_s3 ? (20u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v17)) > _g4_s4 ? (24u + sizeof(_g4_t_v17)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v18)) > _g4_s5 ? (32u + sizeof(_g4_t_v18)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 0u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_j &j = *reinterpret_cast<_g4_t_j *>(_g4_sf + 16u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 20u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 24u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 32u);
+  bool (*v13)(const hkcdVertexGeometryImpl::VertexLinePair::Self *, const hkcdVertexGeometryImpl::VertexLinePair::Self *);
+  int v14;
+  char *j;
+  int *v16;
+  int *v17;
+  alignas(16) uint32_t v18[7];
 
   for ( i = a2; ; a2 = i )
   {
@@ -3288,28 +3256,12 @@ void hkAlgorithm::quickSortRecursive_f0965a(
   char v10;
   int v11;
   int v12;
-  typedef bool (*_g4_t_v13)(const hkndPlanarSimplificationImpl::PolyMtlPair::Self *, const hkndPlanarSimplificationImpl::PolyMtlPair::Self *);
-  typedef int _g4_t_v14;
-  typedef char *_g4_t_j;
-  typedef int *_g4_t_v16;
-  typedef int *_g4_t_v17;
-  typedef uint32_t _g4_t_v18[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v13)) > _g4_s0 ? (0u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v14)) > _g4_s1 ? (12u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_j)) > _g4_s2 ? (16u + sizeof(_g4_t_j)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v16)) > _g4_s3 ? (20u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v17)) > _g4_s4 ? (24u + sizeof(_g4_t_v17)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v18)) > _g4_s5 ? (32u + sizeof(_g4_t_v18)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 0u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_j &j = *reinterpret_cast<_g4_t_j *>(_g4_sf + 16u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 20u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 24u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 32u);
+  bool (*v13)(const hkndPlanarSimplificationImpl::PolyMtlPair::Self *, const hkndPlanarSimplificationImpl::PolyMtlPair::Self *);
+  int v14;
+  char *j;
+  int *v16;
+  int *v17;
+  alignas(16) uint32_t v18[7];
 
   for ( i = a2; ; a2 = i )
   {
@@ -3393,28 +3345,12 @@ void hkAlgorithm::quickSortRecursive_4ea6f0(
   char v11;
   int v12;
   int v13;
-  typedef bool (*_g4_t_v14)(const hkndPlanarSimplificationImpl::EdgePolyPair::Self *, const hkndPlanarSimplificationImpl::EdgePolyPair::Self *);
-  typedef int _g4_t_v15;
-  typedef char *_g4_t_j;
-  typedef int *_g4_t_v17;
-  typedef int *_g4_t_v18;
-  typedef uint32_t _g4_t_v19[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v14)) > _g4_s0 ? (0u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v15)) > _g4_s1 ? (12u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_j)) > _g4_s2 ? (16u + sizeof(_g4_t_j)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v17)) > _g4_s3 ? (20u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v18)) > _g4_s4 ? (24u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v19)) > _g4_s5 ? (32u + sizeof(_g4_t_v19)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 0u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_j &j = *reinterpret_cast<_g4_t_j *>(_g4_sf + 16u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 20u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 24u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 32u);
+  bool (*v14)(const hkndPlanarSimplificationImpl::EdgePolyPair::Self *, const hkndPlanarSimplificationImpl::EdgePolyPair::Self *);
+  int v15;
+  char *j;
+  int *v17;
+  int *v18;
+  alignas(16) uint32_t v19[7];
 
   for ( i = a2; ; a2 = i )
   {
@@ -4299,28 +4235,12 @@ void hkAlgorithm::quickSortRecursive_97b4cb(
   int v10;
   int v11;
   int v12;
-  typedef unsigned int (*_g4_t_v13)(const hkcdBspImpl::MatPoly::Self *, const hkcdBspImpl::MatPoly::Self *);
-  typedef int _g4_t_v14;
-  typedef char *_g4_t_j;
-  typedef int *_g4_t_v16;
-  typedef int *_g4_t_v17;
-  typedef uint32_t _g4_t_v18[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v13)) > _g4_s0 ? (0u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v14)) > _g4_s1 ? (12u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_j)) > _g4_s2 ? (16u + sizeof(_g4_t_j)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v16)) > _g4_s3 ? (20u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v17)) > _g4_s4 ? (24u + sizeof(_g4_t_v17)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v18)) > _g4_s5 ? (32u + sizeof(_g4_t_v18)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 0u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_j &j = *reinterpret_cast<_g4_t_j *>(_g4_sf + 16u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 20u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 24u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 32u);
+  unsigned int (*v13)(const hkcdBspImpl::MatPoly::Self *, const hkcdBspImpl::MatPoly::Self *);
+  int v14;
+  char *j;
+  int *v16;
+  int *v17;
+  alignas(16) uint32_t v18[7];
 
   for ( i = a2; ; a2 = i )
   {
