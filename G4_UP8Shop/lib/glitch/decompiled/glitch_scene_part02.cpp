@@ -7720,16 +7720,8 @@ int glitch::scene::CShadowVolumeStaticSceneNode::save(
   int v9;
   int v10;
   int v11;
-  typedef volatile int32_t *_g4_t_v13;
-  typedef char _g4_t_v14[17];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v13)) > _g4_s0 ? (4u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (11u + sizeof(_g4_t_v14)) > _g4_s1 ? (11u + sizeof(_g4_t_v14)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 4u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 11u);
+  volatile int32_t *v13;
+  char v14[17];
 
   glitch::io::createWriteFile((glitch::io::Self *)&v13, (glf::CrcChecker::Self *)a2, false, false);
   strcpy(v14, "STSV");
@@ -9513,88 +9505,31 @@ int glitch::scene::CShadowVolumeSceneNode::save(uint32_t *a1, uint32_t *a2, char
   uint32_t *v51;
   int v52;
   unsigned int v53;
-  typedef uint32_t *_g4_t_v54;
-  typedef unsigned int _g4_t_v55;
-  typedef int _g4_t_v57;
-  typedef int _g4_t_v58;
-  typedef int _g4_t_v59;
-  typedef int _g4_t_v60;
-  typedef glitch::core::Self *_g4_t_s;
-  typedef glitch::core::Self *_g4_t_v62;
-  typedef uint32_t *_g4_t_v63;
-  typedef unsigned int _g4_t_v64;
-  typedef int _g4_t_v65;
-  typedef uint32_t *_g4_t_v66;
-  typedef unsigned int _g4_t_v67;
-  typedef int _g4_t_v68;
-  typedef int _g4_t_v69;
-  typedef uint8_t _g4_t_isProcessBufferHeapExcessEnabled;
-  typedef int _g4_t_v71;
-  typedef int _g4_t_v72;
-  typedef int _g4_t_v73;
-  typedef int16_t _g4_t_v74;
-  typedef int16_t _g4_t_v75;
-  typedef int16_t _g4_t_v76;
-  typedef bool _g4_t_v77[4];
-  typedef uint32_t _g4_t_v78;
-  typedef uint32_t _g4_t_v79;
-  typedef char _g4_t_v80[33];
-  enum : size_t {
-    _g4_s0 = 272u,
-    _g4_s1 = (8u + sizeof(_g4_t_v54)) > _g4_s0 ? (8u + sizeof(_g4_t_v54)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v55)) > _g4_s1 ? (12u + sizeof(_g4_t_v55)) : _g4_s1,
-    _g4_s3 = (76u + sizeof(_g4_t_v57)) > _g4_s2 ? (76u + sizeof(_g4_t_v57)) : _g4_s2,
-    _g4_s4 = (80u + sizeof(_g4_t_v58)) > _g4_s3 ? (80u + sizeof(_g4_t_v58)) : _g4_s3,
-    _g4_s5 = (80u + sizeof(_g4_t_v59)) > _g4_s4 ? (80u + sizeof(_g4_t_v59)) : _g4_s4,
-    _g4_s6 = (84u + sizeof(_g4_t_v60)) > _g4_s5 ? (84u + sizeof(_g4_t_v60)) : _g4_s5,
-    _g4_s7 = (88u + sizeof(_g4_t_s)) > _g4_s6 ? (88u + sizeof(_g4_t_s)) : _g4_s6,
-    _g4_s8 = (92u + sizeof(_g4_t_v62)) > _g4_s7 ? (92u + sizeof(_g4_t_v62)) : _g4_s7,
-    _g4_s9 = (96u + sizeof(_g4_t_v63)) > _g4_s8 ? (96u + sizeof(_g4_t_v63)) : _g4_s8,
-    _g4_s10 = (100u + sizeof(_g4_t_v64)) > _g4_s9 ? (100u + sizeof(_g4_t_v64)) : _g4_s9,
-    _g4_s11 = (104u + sizeof(_g4_t_v65)) > _g4_s10 ? (104u + sizeof(_g4_t_v65)) : _g4_s10,
-    _g4_s12 = (108u + sizeof(_g4_t_v66)) > _g4_s11 ? (108u + sizeof(_g4_t_v66)) : _g4_s11,
-    _g4_s13 = (112u + sizeof(_g4_t_v67)) > _g4_s12 ? (112u + sizeof(_g4_t_v67)) : _g4_s12,
-    _g4_s14 = (116u + sizeof(_g4_t_v68)) > _g4_s13 ? (116u + sizeof(_g4_t_v68)) : _g4_s13,
-    _g4_s15 = (120u + sizeof(_g4_t_v69)) > _g4_s14 ? (120u + sizeof(_g4_t_v69)) : _g4_s14,
-    _g4_s16 = (127u + sizeof(_g4_t_isProcessBufferHeapExcessEnabled)) > _g4_s15 ? (127u + sizeof(_g4_t_isProcessBufferHeapExcessEnabled)) : _g4_s15,
-    _g4_s17 = (128u + sizeof(_g4_t_v71)) > _g4_s16 ? (128u + sizeof(_g4_t_v71)) : _g4_s16,
-    _g4_s18 = (132u + sizeof(_g4_t_v72)) > _g4_s17 ? (132u + sizeof(_g4_t_v72)) : _g4_s17,
-    _g4_s19 = (136u + sizeof(_g4_t_v73)) > _g4_s18 ? (136u + sizeof(_g4_t_v73)) : _g4_s18,
-    _g4_s20 = (150u + sizeof(_g4_t_v74)) > _g4_s19 ? (150u + sizeof(_g4_t_v74)) : _g4_s19,
-    _g4_s21 = (152u + sizeof(_g4_t_v75)) > _g4_s20 ? (152u + sizeof(_g4_t_v75)) : _g4_s20,
-    _g4_s22 = (154u + sizeof(_g4_t_v76)) > _g4_s21 ? (154u + sizeof(_g4_t_v76)) : _g4_s21,
-    _g4_s23 = (156u + sizeof(_g4_t_v77)) > _g4_s22 ? (156u + sizeof(_g4_t_v77)) : _g4_s22,
-    _g4_s24 = (160u + sizeof(_g4_t_v78)) > _g4_s23 ? (160u + sizeof(_g4_t_v78)) : _g4_s23,
-    _g4_s25 = (164u + sizeof(_g4_t_v79)) > _g4_s24 ? (164u + sizeof(_g4_t_v79)) : _g4_s24,
-    _g4_s26 = (171u + sizeof(_g4_t_v80)) > _g4_s25 ? (171u + sizeof(_g4_t_v80)) : _g4_s25
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s26];
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 8u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 12u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 76u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 80u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 80u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 84u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 88u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 92u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 96u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 100u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 104u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 108u);
-  _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 112u);
-  _g4_t_v68 &v68 = *reinterpret_cast<_g4_t_v68 *>(_g4_sf + 116u);
-  _g4_t_v69 &v69 = *reinterpret_cast<_g4_t_v69 *>(_g4_sf + 120u);
-  _g4_t_isProcessBufferHeapExcessEnabled &isProcessBufferHeapExcessEnabled = *reinterpret_cast<_g4_t_isProcessBufferHeapExcessEnabled *>(_g4_sf + 127u);
-  _g4_t_v71 &v71 = *reinterpret_cast<_g4_t_v71 *>(_g4_sf + 128u);
-  _g4_t_v72 &v72 = *reinterpret_cast<_g4_t_v72 *>(_g4_sf + 132u);
-  _g4_t_v73 &v73 = *reinterpret_cast<_g4_t_v73 *>(_g4_sf + 136u);
-  _g4_t_v74 &v74 = *reinterpret_cast<_g4_t_v74 *>(_g4_sf + 150u);
-  _g4_t_v75 &v75 = *reinterpret_cast<_g4_t_v75 *>(_g4_sf + 152u);
-  _g4_t_v76 &v76 = *reinterpret_cast<_g4_t_v76 *>(_g4_sf + 154u);
-  _g4_t_v77 &v77 = *reinterpret_cast<_g4_t_v77 *>(_g4_sf + 156u);
-  _g4_t_v78 &v78 = *reinterpret_cast<_g4_t_v78 *>(_g4_sf + 160u);
-  _g4_t_v79 &v79 = *reinterpret_cast<_g4_t_v79 *>(_g4_sf + 164u);
-  _g4_t_v80 &v80 = *reinterpret_cast<_g4_t_v80 *>(_g4_sf + 171u);
+  uint32_t *v54;
+  unsigned int v55;
+  int v57;
+  union { int v58; int v59; };
+  int v60;
+  glitch::core::Self *s;
+  glitch::core::Self *v62;
+  uint32_t *v63;
+  unsigned int v64;
+  int v65;
+  uint32_t *v66;
+  unsigned int v67;
+  int v68;
+  int v69;
+  uint8_t isProcessBufferHeapExcessEnabled;
+  int v71;
+  int v72;
+  int v73;
+  int16_t v74;
+  alignas(8) int16_t v75;
+  int16_t v76;
+  alignas(4) bool v77[4];
+  alignas(16) uint32_t v78;
+  uint32_t v79;
+  char v80[33];
 
   if ( a3 == 0 )
     return 0;

@@ -10540,16 +10540,8 @@ int glitch::io::CBinaryAttributesWriter::writeString_glitch(
 {
   int result;
   unsigned int v3;
-  typedef char _g4_t_v4;
-  typedef uint32_t _g4_t_v5[4];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (11u + sizeof(_g4_t_v4)) > _g4_s0 ? (11u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v5)) > _g4_s1 ? (12u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 11u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  char v4;
+  uint32_t v5[4];
 
   v5[0] = *(uint32_t *)(*(uint32_t *)a2 - 12);
   result = (*(int (**)(uint32_t, uint32_t *, int))(**((uint32_t **)self + 1) + 12))(*((uint32_t *)self + 1), v5, 4);
