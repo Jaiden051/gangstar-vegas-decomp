@@ -2153,16 +2153,8 @@ void * png_create_struct_2(int a1, int (*a2)(uint8_t *, size_t), int a3)
 {
   void *s;
   size_t n;
-  typedef uint8_t _g4_t_v6[552];
-  typedef int _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 720u,
-    _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (560u + sizeof(_g4_t_v7)) > _g4_s1 ? (560u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 560u);
+  alignas(8) uint8_t v6[552];
+  int v7;
 
   if ( a1 == 2 )
   {
@@ -2205,16 +2197,8 @@ void * png_create_struct(int a1)
 // ----------------------------------------------------------------------------
 void png_destroy_struct_2(void *ptr, void (*a2)(uint8_t *, void *), int a3)
 {
-  typedef uint8_t _g4_t_v3[552];
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 720u,
-    _g4_s1 = (8u + sizeof(_g4_t_v3)) > _g4_s0 ? (8u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (560u + sizeof(_g4_t_v4)) > _g4_s1 ? (560u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 560u);
+  alignas(8) uint8_t v3[552];
+  int v4;
 
   if ( ptr != nullptr )
   {

@@ -5854,19 +5854,9 @@ int sub_629B10(int a1)
   int v4;
   int v5;
   unsigned int v6;
-  typedef float _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef float _g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v8)) > _g4_s0 ? (8u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v9)) > _g4_s1 ? (12u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v10)) > _g4_s2 ? (16u + sizeof(_g4_t_v10)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 16u);
+  float v8;
+  int v9;
+  alignas(16) float v10;
 
   v1 = dword_20D5814;
   v10 = 0.0;
@@ -16202,22 +16192,10 @@ int sub_64BF50(int a1, int a2)
   void *v4;
   int v5;
   uint32_t *v6;
-  typedef void (*_g4_t_v8)(int, uint32_t **);
-  typedef uint32_t *_g4_t_v9;
-  typedef uint32_t *_g4_t_v10;
-  typedef uint32_t *_g4_t_v11;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v9)) > _g4_s1 ? (8u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v10)) > _g4_s2 ? (12u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v11)) > _g4_s3 ? (16u + sizeof(_g4_t_v11)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 16u);
+  void (*v8)(int, uint32_t **);
+  alignas(8) uint32_t *v9;
+  uint32_t *v10;
+  alignas(16) uint32_t *v11;
 
   sub_C1A3E0(a1, (int)(uintptr_t)("LevelObject"));
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_204BA48);

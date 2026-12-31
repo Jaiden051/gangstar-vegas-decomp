@@ -19135,16 +19135,8 @@ int sub_6A9490(uint32_t *a1, int a2, int a3)
 {
   int result;
   int v4;
-  typedef void (*_g4_t_v5)(uint32_t *, int, int, int, uint8_t *);
-  typedef uint8_t _g4_t_v6[16];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v6)) > _g4_s1 ? (28u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  void (*v5)(uint32_t *, int, int, int, uint8_t *);
+  alignas(4) uint8_t v6[16];
 
   result = a1[45];
   if ( result != 0 )

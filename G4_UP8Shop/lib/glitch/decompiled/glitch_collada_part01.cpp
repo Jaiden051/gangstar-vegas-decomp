@@ -5301,25 +5301,11 @@ volatile int32_t *glitch::collada::CSkinnedMesh::skin(int a1, int a2, volatile i
   int v4;
   volatile int32_t *result;
   bool v6;
-  typedef int _g4_t_v7;
-  typedef void (*_g4_t_v8)(int);
-  typedef int _g4_t_v9;
-  typedef glitch::video::CMaterial::Self *_g4_t_v10;
-  typedef volatile int32_t *_g4_t_v11[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v7)) > _g4_s0 ? (4u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v8)) > _g4_s1 ? (8u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v9)) > _g4_s2 ? (12u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v10)) > _g4_s3 ? (16u + sizeof(_g4_t_v10)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v11)) > _g4_s4 ? (28u + sizeof(_g4_t_v11)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 16u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
+  int v7;
+  void (*v8)(int);
+  int v9;
+  alignas(16) glitch::video::CMaterial::Self *v10;
+  volatile int32_t *v11[4];
 
   v11[3] = &a1;
   v3 = a2;
@@ -6465,22 +6451,10 @@ int glitch::collada::CParametricController2DBase::getSurfaceIndex(uint32_t *a1, 
   float v16; // xmm0_4
   float v17; // xmm7_4
   float v18; // xmm2_4
-  typedef int _g4_t_v19;
-  typedef float *_g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef float _g4_t_v22[8];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v19)) > _g4_s0 ? (0u + sizeof(_g4_t_v19)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v20)) > _g4_s1 ? (8u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v21)) > _g4_s2 ? (12u + sizeof(_g4_t_v21)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v22)) > _g4_s3 ? (36u + sizeof(_g4_t_v22)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 0u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 8u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 12u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 36u);
+  int v19;
+  float *v20;
+  int v21;
+  float v22[8];
 
   LODWORD(v22[4]) = (uint32_t)(uintptr_t)(&a1);
   v20 = a4;
@@ -19033,16 +19007,8 @@ void glitch::collada::ps::CParticleSystemRenderDataModel::releaseBuffer(glitch::
   int v2;
   void (*v3)(int, uint32_t, volatile int32_t **, int, uint32_t);
   glitch::video::CVertexStreams::Self *v4;
-  typedef int _g4_t_v5;
-  typedef volatile int32_t *_g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v6)) > _g4_s1 ? (16u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
+  int v5;
+  alignas(16) volatile int32_t *v6;
 
   if ( *((uint32_t *)self + 20) == 0 && *((uint8_t *)self + 45) == 0 )
   {

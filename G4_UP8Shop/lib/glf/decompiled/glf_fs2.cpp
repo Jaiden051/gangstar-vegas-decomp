@@ -365,16 +365,8 @@ uint32_t * glf::fs2::GetFsFromName(uint32_t *a1, const void **a2)
   bool v4;
   int v6;
   bool v7;
-  typedef bool _g4_t_v8;
-  typedef void *_g4_t_s1;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_s1)) > _g4_s1 ? (16u + sizeof(_g4_t_s1)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_s1 &s1 = *reinterpret_cast<_g4_t_s1 *>(_g4_sf + 16u);
+  bool v8;
+  alignas(16) void *s1;
 
   v2 = (int *)glf::fs2::gAllFileSystems;
   if ( (uint8_t *)(uintptr_t)(glf::fs2::gAllFileSystems) == (*(uint8_t **)unk_20DF444) )
@@ -4347,25 +4339,11 @@ void glf::fs2::apple::InitDirectories()
   void (*v7)(volatile int32_t *, uint8_t *);
   volatile int32_t *v8;
   int v9;
-  typedef volatile int32_t *_g4_t_v10;
-  typedef uint8_t _g4_t_v11[8];
-  typedef uint8_t _g4_t_v12[8];
-  typedef uint8_t _g4_t_v13[8];
-  typedef uint8_t _g4_t_v14[36];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v10)) > _g4_s0 ? (12u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v11)) > _g4_s1 ? (16u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v12)) > _g4_s2 ? (24u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v13)) > _g4_s3 ? (32u + sizeof(_g4_t_v13)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v14)) > _g4_s4 ? (40u + sizeof(_g4_t_v14)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 16u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 24u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 32u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 40u);
+  volatile int32_t *v10;
+  alignas(16) uint8_t v11[8];
+  alignas(8) uint8_t v12[8];
+  alignas(16) uint8_t v13[8];
+  alignas(8) uint8_t v14[36];
 
   glf::fs2::FileSystem::Get((glf::fs2::FileSystem::Self *)&v10);
   v0 = v10;

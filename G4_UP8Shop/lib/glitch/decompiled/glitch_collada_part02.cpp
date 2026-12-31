@@ -15761,22 +15761,10 @@ int glitch::collada::CSceneNodeAnimatorSnapShot::computeAnimationValues(int a1, 
   int v13;
   size_t v14;
   char v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef uint32_t *_g4_t_v18;
-  typedef int _g4_t_v19;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v16)) > _g4_s0 ? (4u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v17)) > _g4_s1 ? (8u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v18)) > _g4_s2 ? (16u + sizeof(_g4_t_v18)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v19)) > _g4_s3 ? (20u + sizeof(_g4_t_v19)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 4u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 8u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 16u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 20u);
+  int v16;
+  int v17;
+  alignas(16) uint32_t *v18;
+  int v19;
 
   v19 = 0;
   v18 = *(uint32_t **)(a1 + 84);
@@ -19258,13 +19246,7 @@ int glitch::collada::CAnimationGraph::updateControlledSyncBlenderNodeWeights(int
   int v5;
   uint32_t *v6;
   void (*v7)(int *, uint32_t **, int, uint32_t);
-  typedef uint32_t *_g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
+  alignas(16) uint32_t *v8;
 
   result = *(uint32_t *)(a1 + 36) + 24 * a2;
   v4 = *(int **)(result + 8);
@@ -22954,16 +22936,8 @@ int glitch::collada::CCoronasSceneNode::isBlocked(glitch::collada::CCoronasScene
   float v12; // xmm5_4
   float *v13;
   float *v14;
-  typedef int _g4_t_v15;
-  typedef uint32_t _g4_t_v16[9];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (4u + sizeof(_g4_t_v15)) > _g4_s0 ? (4u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (72u + sizeof(_g4_t_v16)) > _g4_s1 ? (72u + sizeof(_g4_t_v16)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 4u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 72u);
+  int v15;
+  alignas(8) uint32_t v16[9];
 
   result = 0;
   if ( *((uint32_t *)self + 65) != 0 )
