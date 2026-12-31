@@ -8692,13 +8692,7 @@ int ENGINE_register_pkey_asn1_meths(int a1)
   int (*v1)(int, uint32_t, int *, uint32_t);
   int v2;
   int v3;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  int v5;
 
   v1 = *(int (**)(int, uint32_t, int *, uint32_t))(a1 + 48);
   v2 = 1;
@@ -8738,13 +8732,7 @@ int ENGINE_set_default_pkey_asn1_meths(int a1)
   int (*v1)(int, uint32_t, int *, uint32_t);
   int v2;
   int v3;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  int v5;
 
   v1 = *(int (**)(int, uint32_t, int *, uint32_t))(a1 + 48);
   v2 = 1;
@@ -8782,13 +8770,7 @@ int ENGINE_get_pkey_asn1_meths(int a1)
 int ENGINE_get_pkey_asn1_meth(int a1, int a2)
 {
   int (*pkey_asn1_meths)(int, int *, uint32_t, int);
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  int v4;
 
   pkey_asn1_meths = (int (*)(int, int *, uint32_t, int))ENGINE_get_pkey_asn1_meths(a1);
   if ( pkey_asn1_meths != nullptr && pkey_asn1_meths(a1, &v4, 0, a2) != 0 )
@@ -8816,22 +8798,10 @@ int ENGINE_get_pkey_asn1_meth_str(int a1, char *s, size_t n)
   int (*v3)(int, uint32_t, int *, uint32_t);
   int v4;
   const char *v5;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef uint32_t _g4_t_v10[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v7)) > _g4_s0 ? (8u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v8)) > _g4_s1 ? (12u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v9)) > _g4_s2 ? (24u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v10)) > _g4_s3 ? (28u + sizeof(_g4_t_v10)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 24u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
+  int v7;
+  int v8;
+  alignas(8) int v9;
+  uint32_t v10[8];
 
   v3 = *(int (**)(int, uint32_t, int *, uint32_t))(a1 + 48);
   if ( v3 == nullptr )
@@ -9217,13 +9187,7 @@ int ENGINE_register_pkey_meths(int a1)
   int (*v1)(int, uint32_t, int *, uint32_t);
   int v2;
   int v3;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  int v5;
 
   v1 = *(int (**)(int, uint32_t, int *, uint32_t))(a1 + 44);
   v2 = 1;
@@ -9263,13 +9227,7 @@ int ENGINE_set_default_pkey_meths(int a1)
   int (*v1)(int, uint32_t, int *, uint32_t);
   int v2;
   int v3;
-  typedef int _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  int v5;
 
   v1 = *(int (**)(int, uint32_t, int *, uint32_t))(a1 + 44);
   v2 = 1;
@@ -9307,13 +9265,7 @@ int ENGINE_get_pkey_meths(int a1)
 int ENGINE_get_pkey_meth(int a1, int a2)
 {
   int (*pkey_meths)(int, int *, uint32_t, int);
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  int v4;
 
   pkey_meths = (int (*)(int, int *, uint32_t, int))ENGINE_get_pkey_meths(a1);
   if ( pkey_meths != nullptr && pkey_meths(a1, &v4, 0, a2) != 0 )

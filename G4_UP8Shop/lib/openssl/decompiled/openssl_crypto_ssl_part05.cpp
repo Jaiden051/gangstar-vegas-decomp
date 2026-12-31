@@ -14524,13 +14524,7 @@ int ENGINE_register_ciphers(uint32_t *a1)
   int (*v1)(uint32_t *, uint32_t, uint32_t **, uint32_t);
   int v2;
   int v3;
-  typedef uint32_t *_g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  uint32_t *v5;
 
   v1 = (int (*)(uint32_t *, uint32_t, uint32_t **, uint32_t))a1[9];
   v2 = 1;
@@ -14570,13 +14564,7 @@ int ENGINE_set_default_ciphers(uint32_t *a1)
   int (*v1)(uint32_t *, uint32_t, uint32_t **, uint32_t);
   int v2;
   int v3;
-  typedef uint32_t *_g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  uint32_t *v5;
 
   v1 = (int (*)(uint32_t *, uint32_t, uint32_t **, uint32_t))a1[9];
   v2 = 1;
@@ -14614,13 +14602,7 @@ int ENGINE_get_ciphers(int a1)
 int ENGINE_get_cipher(int a1, int a2)
 {
   int (*ciphers)(int, int *, uint32_t, int);
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  int v4;
 
   ciphers = (int (*)(int, int *, uint32_t, int))ENGINE_get_ciphers(a1);
   if ( ciphers != nullptr && ciphers(a1, &v4, 0, a2) != 0 )
@@ -14657,13 +14639,7 @@ int ENGINE_register_digests(uint32_t *a1)
   int (*v1)(uint32_t *, uint32_t, uint32_t **, uint32_t);
   int v2;
   int v3;
-  typedef uint32_t *_g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  uint32_t *v5;
 
   v1 = (int (*)(uint32_t *, uint32_t, uint32_t **, uint32_t))a1[10];
   v2 = 1;
@@ -14703,13 +14679,7 @@ int ENGINE_set_default_digests(uint32_t *a1)
   int (*v1)(uint32_t *, uint32_t, uint32_t **, uint32_t);
   int v2;
   int v3;
-  typedef uint32_t *_g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  uint32_t *v5;
 
   v1 = (int (*)(uint32_t *, uint32_t, uint32_t **, uint32_t))a1[10];
   v2 = 1;
@@ -14747,13 +14717,7 @@ int ENGINE_get_digests(int a1)
 int ENGINE_get_digest(int a1, int a2)
 {
   int (*digests)(int, int *, uint32_t, int);
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v4)) > _g4_s0 ? (12u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
+  int v4;
 
   digests = (int (*)(int, int *, uint32_t, int))ENGINE_get_digests(a1);
   if ( digests != nullptr && digests(a1, &v4, 0, a2) != 0 )

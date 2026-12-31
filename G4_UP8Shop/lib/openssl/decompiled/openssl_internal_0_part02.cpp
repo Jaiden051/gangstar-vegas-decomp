@@ -15344,16 +15344,8 @@ int sub_19AE170(int a1, int a2, int a3, int a4)
   int v6;
   const char *s;
   size_t n;
-  typedef int _g4_t_v9;
-  typedef uint32_t _g4_t_v10[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v9)) > _g4_s0 ? (12u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v10)) > _g4_s1 ? (28u + sizeof(_g4_t_v10)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
+  int v9;
+  uint32_t v10[8];
 
   result = *(uint32_t *)(a4 + 4);
   if ( result == 0 )
@@ -15387,16 +15379,8 @@ char * engine_pkey_asn1_meths_free(int a1)
   char *result;
   char *v2;
   char *v3;
-  typedef void *_g4_t_v4;
-  typedef int _g4_t_v5[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v4)) > _g4_s0 ? (8u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v5)) > _g4_s1 ? (12u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  alignas(8) void *v4;
+  int v5[8];
 
   result = *(char **)(a1 + 48);
   if ( result != nullptr )
@@ -15483,16 +15467,8 @@ char * engine_pkey_meths_free(int a1)
   char *result;
   char *v2;
   char *v3;
-  typedef void *_g4_t_v4;
-  typedef int _g4_t_v5[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v4)) > _g4_s0 ? (8u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v5)) > _g4_s1 ? (12u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  alignas(8) void *v4;
+  int v5[8];
 
   result = *(char **)(a1 + 44);
   if ( result != nullptr )
