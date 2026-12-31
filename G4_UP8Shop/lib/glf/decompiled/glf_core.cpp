@@ -131,19 +131,8 @@ int glf::AndroidOnStartThread()
   int result;
   glf::Thread::Self *Current;
   int Priority;
-  typedef glf::Thread::Self *_g4_t_v3;
-  typedef glf::Thread::Self *_g4_t_v4;
-  typedef uint8_t _g4_t_v5[8];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v4)) > _g4_s1 ? (0u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v5)) > _g4_s2 ? (28u + sizeof(_g4_t_v5)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 28u);
+  union { glf::Thread::Self *v3; glf::Thread::Self *v4; };
+  alignas(4) uint8_t v5[8];
 
   result = glf::Thread::sIsMain();
   if ( (uint8_t)result == 0 )
@@ -3090,55 +3079,33 @@ char glf::core::FromVoxArchive::Construct(glf::core::FromVoxArchive::Self *a1, i
   int v15;
   int v16;
   int v17;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef char _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef glf::core::FromVoxLinAlloc::Self *_g4_t_v23;
-  typedef uint8_t _g4_t_v24[16];
-  typedef uint8_t _g4_t_v25[4];
-  typedef uint8_t _g4_t_v26[4];
-  typedef uint8_t _g4_t_v27[4];
-  typedef uint8_t _g4_t_v28[4];
-  typedef uint8_t _g4_t_v29[4];
-  typedef uint8_t _g4_t_v30[4];
-  typedef uint8_t _g4_t_v31[4];
-  typedef uint8_t _g4_t_v32[4];
-  typedef uint8_t _g4_t_v33[80];
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (12u + sizeof(_g4_t_v19)) > _g4_s0 ? (12u + sizeof(_g4_t_v19)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v20)) > _g4_s1 ? (12u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v21)) > _g4_s2 ? (20u + sizeof(_g4_t_v21)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v22)) > _g4_s3 ? (24u + sizeof(_g4_t_v22)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v23)) > _g4_s4 ? (28u + sizeof(_g4_t_v23)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v24)) > _g4_s5 ? (32u + sizeof(_g4_t_v24)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v25)) > _g4_s6 ? (48u + sizeof(_g4_t_v25)) : _g4_s6,
-    _g4_s8 = (52u + sizeof(_g4_t_v26)) > _g4_s7 ? (52u + sizeof(_g4_t_v26)) : _g4_s7,
-    _g4_s9 = (56u + sizeof(_g4_t_v27)) > _g4_s8 ? (56u + sizeof(_g4_t_v27)) : _g4_s8,
-    _g4_s10 = (60u + sizeof(_g4_t_v28)) > _g4_s9 ? (60u + sizeof(_g4_t_v28)) : _g4_s9,
-    _g4_s11 = (64u + sizeof(_g4_t_v29)) > _g4_s10 ? (64u + sizeof(_g4_t_v29)) : _g4_s10,
-    _g4_s12 = (68u + sizeof(_g4_t_v30)) > _g4_s11 ? (68u + sizeof(_g4_t_v30)) : _g4_s11,
-    _g4_s13 = (72u + sizeof(_g4_t_v31)) > _g4_s12 ? (72u + sizeof(_g4_t_v31)) : _g4_s12,
-    _g4_s14 = (76u + sizeof(_g4_t_v32)) > _g4_s13 ? (76u + sizeof(_g4_t_v32)) : _g4_s13,
-    _g4_s15 = (80u + sizeof(_g4_t_v33)) > _g4_s14 ? (80u + sizeof(_g4_t_v33)) : _g4_s14
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s15];
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 12u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 12u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 20u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 24u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 28u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 32u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 48u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 52u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 56u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 60u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 64u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 68u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 72u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 76u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 80u);
+  union { int v19; int v20; };
+  char v21;
+  int v22;
+  glf::core::FromVoxLinAlloc::Self *v23;
+  union {
+    alignas(16) uint8_t _g4_raw[128];
+    uint8_t _m0[16];
+    struct { uint8_t _p[16]; uint8_t _m[4]; } _s1;
+    struct { uint8_t _p[20]; uint8_t _m[4]; } _s2;
+    struct { uint8_t _p[24]; uint8_t _m[4]; } _s3;
+    struct { uint8_t _p[28]; uint8_t _m[4]; } _s4;
+    struct { uint8_t _p[32]; uint8_t _m[4]; } _s5;
+    struct { uint8_t _p[36]; uint8_t _m[4]; } _s6;
+    struct { uint8_t _p[40]; uint8_t _m[4]; } _s7;
+    struct { uint8_t _p[44]; uint8_t _m[4]; } _s8;
+    struct { uint8_t _p[48]; uint8_t _m[80]; } _s9;
+  } _g4_u0;
+  uint8_t (&v24)[16] = _g4_u0._m0;
+  uint8_t (&v25)[4] = _g4_u0._s1._m;
+  uint8_t (&v26)[4] = _g4_u0._s2._m;
+  uint8_t (&v27)[4] = _g4_u0._s3._m;
+  uint8_t (&v28)[4] = _g4_u0._s4._m;
+  uint8_t (&v29)[4] = _g4_u0._s5._m;
+  uint8_t (&v30)[4] = _g4_u0._s6._m;
+  uint8_t (&v31)[4] = _g4_u0._s7._m;
+  uint8_t (&v32)[4] = _g4_u0._s8._m;
+  uint8_t (&v33)[80] = _g4_u0._s9._m;
 
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_206DA28);
   v23 = (glf::core::FromVoxLinAlloc::Self *)((glf::core::FromVoxArchive::Self *)((char *)a1 + 12));

@@ -2554,19 +2554,9 @@ int glitch::video::SShaderParameterDef::saveBinaryAttributes(int a1, uint32_t *a
   int v3;
   int v4;
   int v5;
-  typedef char _g4_t_v7;
-  typedef char _g4_t_v8;
-  typedef uint32_t _g4_t_v9[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (6u + sizeof(_g4_t_v7)) > _g4_s0 ? (6u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (7u + sizeof(_g4_t_v8)) > _g4_s1 ? (7u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v9)) > _g4_s2 ? (28u + sizeof(_g4_t_v9)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 6u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 7u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 28u);
+  char v7;
+  char v8;
+  uint32_t v9[8];
 
   v7 = *(uint8_t *)(a1 + 8);
   v8 = *(uint8_t *)(a1 + 9);
@@ -2659,19 +2649,9 @@ int glitch::video::SShaderVertexAttributeDef::saveBinaryAttributes(int a1, uint3
   int v3;
   int v4;
   int v5;
-  typedef char _g4_t_v7;
-  typedef char _g4_t_v8;
-  typedef uint32_t _g4_t_v9[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (6u + sizeof(_g4_t_v7)) > _g4_s0 ? (6u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (7u + sizeof(_g4_t_v8)) > _g4_s1 ? (7u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v9)) > _g4_s2 ? (28u + sizeof(_g4_t_v9)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 6u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 7u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 28u);
+  char v7;
+  char v8;
+  uint32_t v9[8];
 
   v7 = *(uint8_t *)(a1 + 4);
   v8 = *(uint8_t *)(a1 + 5);

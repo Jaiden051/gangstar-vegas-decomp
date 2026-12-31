@@ -3106,16 +3106,13 @@ int glitch::video::CImageLoaderPVR::isALoadableFileFormat(int a1, int a2)
 {
   int v2;
   int v3;
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v6)) > _g4_s1 ? (44u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 44u);
+  union {
+    alignas(16) uint8_t _g4_raw[52];
+    int _m0;
+    struct { uint8_t _p[44]; int _m; } _s1;
+  } _g4_u0;
+  int &v5 = _g4_u0._m0;
+  int &v6 = _g4_u0._s1._m;
 
   v2 = 0;
   if ( a2 != 0 )
@@ -3519,13 +3516,7 @@ int glitch::video::CImageLoaderJPG::isALoadableFileFormat(int a1, int *a2)
   int v3;
   int v4;
   int v5;
-  typedef int _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  int v6;
 
   if ( a2 == nullptr || G4_VCALL<int>(a2, 32) <= 5 )
     return 0;

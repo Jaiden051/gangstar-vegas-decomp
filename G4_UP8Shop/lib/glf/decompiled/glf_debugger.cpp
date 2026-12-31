@@ -1859,16 +1859,8 @@ void glf::debugger::Tweakable::LoadXML(glf::debugger::Tweakable::Self *self, con
 void glf::debugger::Tweakable::SaveXML(glf::debugger::Tweakable::Self *self, const char *a2)
 {
   char *v2;
-  typedef char *_g4_t_v3;
-  typedef uint32_t _g4_t_v4[13];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v3)) > _g4_s0 ? (4u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v4)) > _g4_s1 ? (16u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 4u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 16u);
+  char *v3;
+  alignas(16) uint32_t v4[13];
 
   glf::FileStreamImpl::Construct((glf::IOStream::Self *)v4, (int)(uintptr_t)(a2), 18);
   v4[0] = ((uint32_t)(uintptr_t)&off_2048D28);
@@ -1952,19 +1944,9 @@ void glf::debugger::Tweakable::SavePersistent(glf::debugger::Tweakable::Self *se
   glf::debugger::Tweakable::Self *v1;
   void *v2;
   char *v3;
-  typedef void *_g4_t_v4;
-  typedef int _g4_t_v5;
-  typedef uint32_t _g4_t_v6[16];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v5)) > _g4_s1 ? (8u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v6)) > _g4_s2 ? (12u + sizeof(_g4_t_v6)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  alignas(16) void *v4;
+  alignas(8) int v5;
+  uint32_t v6[16];
 
   v6[15] = (uint32_t)(uintptr_t)(&self);
   v1 = self;
