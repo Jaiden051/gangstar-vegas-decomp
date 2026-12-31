@@ -106,16 +106,8 @@ bool sub_1A4F1B0(int a1, void *a2, unsigned int a3)
   uint8_t *v6;
   bool result;
   size_t n;
-  typedef int _g4_t_v9;
-  typedef uint32_t _g4_t_v10[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v9)) > _g4_s0 ? (12u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v10)) > _g4_s1 ? (28u + sizeof(_g4_t_v10)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
+  int v9;
+  uint32_t v10[4];
 
   v5 = BIO_s_mem();
   v6 = BIO_new((int)(uintptr_t)(v5));

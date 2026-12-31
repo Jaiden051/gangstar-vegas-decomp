@@ -19984,16 +19984,8 @@ int cms_DigestAlgorithm_find_ctx(int *a1, int **a2, uint32_t *a3)
   int v6;
   int *type;
   int v8;
-  typedef int _g4_t_v10;
-  typedef int *_g4_t_v11;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v10)) > _g4_s0 ? (8u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v11)) > _g4_s1 ? (12u + sizeof(_g4_t_v11)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
+  alignas(8) int v10;
+  int *v11;
 
   X509_ALGOR_get0(&v10, nullptr, nullptr, a3);
   v4 = OBJ_obj2nid(v10);

@@ -6413,16 +6413,8 @@ int hkVisualDebugger::removeDefaultProcess(hkVisualDebugger::Self *self, hkStrin
   int result;
   int v10;
   int v11;
-  typedef int _g4_t_v12[3];
-  typedef int _g4_t_v13[135];
-  enum : size_t {
-    _g4_s0 = 624u,
-    _g4_s1 = (4u + sizeof(_g4_t_v12)) > _g4_s0 ? (4u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v13)) > _g4_s1 ? (16u + sizeof(_g4_t_v13)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 4u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
+  int v12[3];
+  alignas(16) int v13[135];
 
   v2 = 0;
   if ( *((int *)self + 21) > 0 )

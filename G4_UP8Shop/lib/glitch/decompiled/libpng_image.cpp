@@ -2381,19 +2381,9 @@ char * png_create_read_struct_2(char *a1, int a2, int a3, int a4, int a5, int a6
   int v14;
   char v15;
   char v16; // si
-  typedef char *_g4_t_struct_2;
-  typedef bool _g4_t_v18;
-  typedef char _g4_t_s[108];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (8u + sizeof(_g4_t_struct_2)) > _g4_s0 ? (8u + sizeof(_g4_t_struct_2)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v18)) > _g4_s1 ? (12u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_s)) > _g4_s2 ? (16u + sizeof(_g4_t_s)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_struct_2 &struct_2 = *reinterpret_cast<_g4_t_struct_2 *>(_g4_sf + 8u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 16u);
+  char *struct_2;
+  bool v18;
+  alignas(16) char s[108];
 
   struct_2 = (char *)png_create_struct_2(1, a6, a5);
   if ( struct_2 == nullptr )
@@ -8010,16 +8000,8 @@ unsigned int png_do_read_transformations(int a1)
   char v7;
   uint8_t v8;
   int v9;
-  typedef int64_t _g4_t_s;
-  typedef char _g4_t_v11[62];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (0u + sizeof(_g4_t_s)) > _g4_s0 ? (0u + sizeof(_g4_t_s)) : _g4_s0,
-    _g4_s2 = (62u + sizeof(_g4_t_v11)) > _g4_s1 ? (62u + sizeof(_g4_t_v11)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 0u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 62u);
+  int64_t s;
+  alignas(2) char v11[62];
 
   if ( *(uint32_t *)(a1 + 216) == 0 )
   {
@@ -16308,19 +16290,9 @@ void * png_create_write_struct_2(char *a1, int a2, int a3, int a4, int a5, int a
   int header_ver;
   char v14;
   char v15; // si
-  typedef bool _g4_t_v16;
-  typedef void *_g4_t_struct_2;
-  typedef char _g4_t_s[108];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (8u + sizeof(_g4_t_v16)) > _g4_s0 ? (8u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_struct_2)) > _g4_s1 ? (12u + sizeof(_g4_t_struct_2)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_s)) > _g4_s2 ? (16u + sizeof(_g4_t_s)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 8u);
-  _g4_t_struct_2 &struct_2 = *reinterpret_cast<_g4_t_struct_2 *>(_g4_sf + 12u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 16u);
+  bool v16;
+  void *struct_2;
+  alignas(16) char s[108];
 
   v16 = false;
   struct_2 = (void *)png_create_struct_2(1, a6, a5);

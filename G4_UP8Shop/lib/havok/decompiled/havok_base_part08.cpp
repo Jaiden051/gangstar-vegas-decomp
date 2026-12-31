@@ -4593,16 +4593,8 @@ hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator> * hkCach
 // ----------------------------------------------------------------------------
 int hkCachedHashMap_hkStringMapOperations_hk_f0f344::getWithDefault(hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator> *self, hkString::Self *a2, int a3)
 {
-  typedef uint8_t _g4_t_v4[4];
-  typedef int _g4_t_v5[10];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v5)) > _g4_s1 ? (4u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
+  alignas(16) uint8_t v4[4];
+  int v5[10];
 
   v5[7] = (int)(uintptr_t)(&self);
   v5[0] = a3;
@@ -8206,19 +8198,9 @@ const hkTrackerTypeTreeNode::Self * hkTrackerTypeTreeParser::parseType(const hkT
 {
   const hkSubString::Self *v2;
   hkTrackerTypeTreeParser::Self *v3;
-  typedef char _g4_t_v5;
-  typedef const hkTrackerTypeTreeNode::Self *_g4_t_v6;
-  typedef hkTrackerTypeTreeParser::Self *_g4_t_v7[10];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (15u + sizeof(_g4_t_v5)) > _g4_s0 ? (15u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v6)) > _g4_s1 ? (16u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v7)) > _g4_s2 ? (32u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 15u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 32u);
+  char v5;
+  alignas(16) const hkTrackerTypeTreeNode::Self *v6;
+  alignas(16) hkTrackerTypeTreeParser::Self *v7[10];
 
   v7[6] = (hkTrackerTypeTreeParser::Self *)&self;
   v2 = a2;

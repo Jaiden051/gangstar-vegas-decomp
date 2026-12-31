@@ -8669,13 +8669,7 @@ int SSL_get_rfd(int a1)
 {
   int rbio;
   int type;
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
+  alignas(16) int v4;
 
   v4 = -1;
   rbio = SSL_get_rbio(a1);
@@ -8702,13 +8696,7 @@ int SSL_get_wfd(int a1)
 {
   int wbio;
   int type;
-  typedef int _g4_t_v4;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
+  alignas(16) int v4;
 
   v4 = -1;
   wbio = SSL_get_wbio(a1);

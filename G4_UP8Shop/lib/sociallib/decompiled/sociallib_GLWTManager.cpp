@@ -40,16 +40,8 @@ int sociallib::GLWTManager::StartRequest(int a1, int a2)
   glwebtools::UrlConnection::Self *v2;
   int v3;
   glwebtools::UrlRequest::CreationSettings **v5;
-  typedef uint8_t _g4_t_v6[8];
-  typedef uint8_t _g4_t_v7[20];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v7)) > _g4_s1 ? (8u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
+  alignas(16) uint8_t v6[8];
+  alignas(8) uint8_t v7[20];
 
   v2 = (glwebtools::UrlConnection::Self *)(a1 + 68);
   if ( (uint8_t)glwebtools::UrlConnection::IsHandleValid((glwebtools::UrlConnection::Self *)(a1 + 68)) != 0
