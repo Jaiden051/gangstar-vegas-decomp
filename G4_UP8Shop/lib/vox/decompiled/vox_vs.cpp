@@ -540,19 +540,9 @@ int vox::vs::VSStream::WriteByte(vox::vs::VSStream::Self *self, uint8_t a2)
 {
   int v2;
   int v4;
-  typedef vox::VoxThread::Self *_g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef uint8_t _g4_t_v7[16];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v6)) > _g4_s1 ? (24u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v7)) > _g4_s2 ? (28u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 24u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
+  vox::VoxThread::Self *v5;
+  int v6;
+  alignas(4) uint8_t v7[16];
 
   v7[0] = a2;
   vox::VoxThread::GetCurThreadId(v5);
@@ -618,19 +608,9 @@ int vox::vs::VSStream::WriteShort(vox::vs::VSStream::Self *self, int16_t a2)
 {
   int v2;
   int v4;
-  typedef vox::VoxThread::Self *_g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef int16_t _g4_t_v7[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v6)) > _g4_s1 ? (24u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v7)) > _g4_s2 ? (28u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 24u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
+  vox::VoxThread::Self *v5;
+  int v6;
+  alignas(4) int16_t v7[8];
 
   v7[0] = a2;
   vox::VoxThread::GetCurThreadId(v5);
