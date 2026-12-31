@@ -6657,19 +6657,9 @@ int glitch::video::CCommonGLDriverBase::CBufferBase::swapInternal(glitch::video:
 void glitch::video::CCommonGLDriverBase::CBufferBase::deferredBindImpl(glitch::video::CCommonGLDriverBase::CBufferBase::Self *self, unsigned int a2, unsigned int a3)
 {
   int *v3;
-  typedef uint32_t _g4_t_v4[9];
-  typedef volatile int32_t *_g4_t_v5;
-  typedef unsigned int _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v4)) > _g4_s0 ? (4u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (40u + sizeof(_g4_t_v5)) > _g4_s1 ? (40u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v6)) > _g4_s2 ? (44u + sizeof(_g4_t_v6)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 40u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 44u);
+  uint32_t v4[9];
+  volatile int32_t *v5;
+  unsigned int v6;
 
   if ( self != nullptr )
     sub_8B1B00((volatile int32_t *)self + 1);
@@ -6711,34 +6701,13 @@ void glitch::video::CCommonGLDriverBase::CBufferBase::subDataTask(glitch::video:
 {
   int v6;
   void *dest;
-  typedef int *_g4_t_v8;
-  typedef int *_g4_t_v9;
-  typedef uint32_t _g4_t_v10[9];
-  typedef volatile int32_t *_g4_t_v11;
-  typedef unsigned int _g4_t_v12;
-  typedef size_t _g4_t_v13;
-  typedef void *_g4_t_v14;
-  typedef unsigned int _g4_t_v15;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (8u + sizeof(_g4_t_v8)) > _g4_s0 ? (8u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v9)) > _g4_s1 ? (8u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v10)) > _g4_s2 ? (24u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (60u + sizeof(_g4_t_v11)) > _g4_s3 ? (60u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (64u + sizeof(_g4_t_v12)) > _g4_s4 ? (64u + sizeof(_g4_t_v12)) : _g4_s4,
-    _g4_s6 = (68u + sizeof(_g4_t_v13)) > _g4_s5 ? (68u + sizeof(_g4_t_v13)) : _g4_s5,
-    _g4_s7 = (72u + sizeof(_g4_t_v14)) > _g4_s6 ? (72u + sizeof(_g4_t_v14)) : _g4_s6,
-    _g4_s8 = (76u + sizeof(_g4_t_v15)) > _g4_s7 ? (76u + sizeof(_g4_t_v15)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 24u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 60u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 64u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 68u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 72u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 76u);
+  union { int *v8; int *v9; };
+  alignas(8) uint32_t v10[9];
+  volatile int32_t *v11;
+  unsigned int v12;
+  size_t v13;
+  void *v14;
+  unsigned int v15;
 
   if ( (a5 & 0x10) != 0 )
   {
@@ -9487,19 +9456,9 @@ int glitch::video::CCommonGLDriverBase::CTextureBase::deferredBindImpl(glitch::v
   int *v3;
   glitch::video::CCommonGLDriverBase::CTextureBase::Self *v4;
   bool v5;
-  typedef glitch::video::CCommonGLDriverBase::CTextureBase::Self *_g4_t_v7;
-  typedef uint32_t _g4_t_v8[9];
-  typedef int _g4_t_v9[5];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v8)) > _g4_s1 ? (16u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (52u + sizeof(_g4_t_v9)) > _g4_s2 ? (52u + sizeof(_g4_t_v9)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 52u);
+  glitch::video::CCommonGLDriverBase::CTextureBase::Self *v7;
+  alignas(16) uint32_t v8[9];
+  int v9[5];
 
   if ( (a2 & 1) != 0 )
     *(uint16_t *)(*((uint32_t *)self + 4) + 42) |= 8u;
