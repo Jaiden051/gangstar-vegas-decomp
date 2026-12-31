@@ -5632,19 +5632,15 @@ int sub_5B0E20(int a1)
 // ----------------------------------------------------------------------------
 bool sub_5B0E50(int a1, float *a2)
 {
-  typedef float _g4_t_v3;
-  typedef float _g4_t_v4;
-  typedef float _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v3)) > _g4_s0 ? (4u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v4)) > _g4_s1 ? (8u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v5)) > _g4_s2 ? (12u + sizeof(_g4_t_v5)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 4u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  union {
+    alignas(4) uint8_t _g4_raw[12];
+    float _m0;
+    struct { uint8_t _p[4]; float _m; } _s1;
+    struct { uint8_t _p[8]; float _m; } _s2;
+  } _g4_u0;
+  float &v3 = _g4_u0._m0;
+  float &v4 = _g4_u0._s1._m;
+  float &v5 = _g4_u0._s2._m;
 
   (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(&v3, (uint32_t)(uintptr_t)(a1));
   return (float)((float)((float)((float)(v4 - a2[1]) * (float)(v4 - a2[1]))
