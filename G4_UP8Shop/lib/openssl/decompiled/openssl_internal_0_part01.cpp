@@ -12981,22 +12981,10 @@ int Unwind_ForcedUnwind(int a1, int a2, uint32_t *a3, int a4, int a5)
   int v8;
   int v9;
   int retaddr;
-  typedef uint32_t _g4_t_v10[32];
-  typedef uint32_t _g4_t_v11[33];
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  enum : size_t {
-    _g4_s0 = 352u,
-    _g4_s1 = (4u + sizeof(_g4_t_v10)) > _g4_s0 ? (4u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (132u + sizeof(_g4_t_v11)) > _g4_s1 ? (132u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (264u + sizeof(_g4_t_v12)) > _g4_s2 ? (264u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (268u + sizeof(_g4_t_v13)) > _g4_s3 ? (268u + sizeof(_g4_t_v13)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 4u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 132u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 264u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 268u);
+  uint32_t v10[32];
+  uint32_t v11[33];
+  int v12;
+  int v13;
 
   v13 = a2;
   v12 = a1;
@@ -13068,16 +13056,8 @@ void __noreturn Unwind_Resume_or_Rethrow(int a1, int a2, uint32_t *a3)
   int v3;
   int v4;
   int retaddr;
-  typedef uint32_t _g4_t_v5[32];
-  typedef uint32_t _g4_t_v6[35];
-  enum : size_t {
-    _g4_s0 = 352u,
-    _g4_s1 = (4u + sizeof(_g4_t_v5)) > _g4_s0 ? (4u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (132u + sizeof(_g4_t_v6)) > _g4_s1 ? (132u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 132u);
+  uint32_t v5[32];
+  uint32_t v6[35];
 
   v6[34] = a2;
   v6[33] = a1;

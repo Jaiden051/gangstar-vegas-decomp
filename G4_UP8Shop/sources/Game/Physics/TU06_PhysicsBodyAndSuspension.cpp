@@ -13163,37 +13163,15 @@ int sub_699290(hkTransformf::Self *a1, g4_int128_t *a2)
   float v11; // xmm1_4
   unsigned int v12; // xmm0_4
   unsigned int v13;
-  typedef g4_int128_t _g4_t_v15;
-  typedef uint8_t _g4_t_v16[16];
-  typedef uint8_t _g4_t_v17[16];
-  typedef uint8_t _g4_t_v18[16];
-  typedef uint8_t _g4_t_v19[16];
-  typedef uint8_t _g4_t_v20[16];
-  typedef uint8_t _g4_t_v21[16];
-  typedef uint8_t _g4_t_v22[16];
-  typedef uint8_t _g4_t_v23[28];
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (0u + sizeof(_g4_t_v15)) > _g4_s0 ? (0u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v16)) > _g4_s1 ? (16u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v17)) > _g4_s2 ? (32u + sizeof(_g4_t_v17)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v18)) > _g4_s3 ? (48u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (64u + sizeof(_g4_t_v19)) > _g4_s4 ? (64u + sizeof(_g4_t_v19)) : _g4_s4,
-    _g4_s6 = (80u + sizeof(_g4_t_v20)) > _g4_s5 ? (80u + sizeof(_g4_t_v20)) : _g4_s5,
-    _g4_s7 = (96u + sizeof(_g4_t_v21)) > _g4_s6 ? (96u + sizeof(_g4_t_v21)) : _g4_s6,
-    _g4_s8 = (112u + sizeof(_g4_t_v22)) > _g4_s7 ? (112u + sizeof(_g4_t_v22)) : _g4_s7,
-    _g4_s9 = (128u + sizeof(_g4_t_v23)) > _g4_s8 ? (128u + sizeof(_g4_t_v23)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 0u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 16u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 32u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 48u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 64u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 80u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 96u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 112u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 128u);
+  alignas(16) g4_int128_t v15;
+  alignas(16) uint8_t v16[16];
+  alignas(16) uint8_t v17[16];
+  alignas(16) uint8_t v18[16];
+  alignas(16) uint8_t v19[16];
+  alignas(16) uint8_t v20[16];
+  alignas(16) uint8_t v21[16];
+  alignas(16) uint8_t v22[16];
+  alignas(16) uint8_t v23[28];
 
   v15 = *a2;
   hkVector4f::setTransformedPos((hkVector4f::Self *)v16, a1, (const hkVector4f::Self *)&v15);

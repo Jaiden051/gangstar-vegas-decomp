@@ -1457,43 +1457,24 @@ const hkVector4f::Self * hkDebugDisplayHandler::displayArrow(hkDebugDisplayHandl
 // ----------------------------------------------------------------------------
 const hkVector4f::Self * hkDebugDisplayHandler::displayFrame(hkDebugDisplayHandler::Self *self, const hkQsTransformf::Self *a2, unsigned int a3)
 {
-  typedef float _g4_t_v4;
-  typedef float _g4_t_v5;
-  typedef float _g4_t_v6;
-  typedef float _g4_t_v7;
-  typedef float _g4_t_v8[4];
-  typedef float _g4_t_v9[4];
-  typedef float _g4_t_v10[4];
-  typedef g4_int128_t _g4_t_v11;
-  typedef float _g4_t_v12[4];
-  typedef float _g4_t_v13[4];
-  typedef float _g4_t_v14[8];
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v5)) > _g4_s1 ? (4u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v6)) > _g4_s2 ? (8u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v7)) > _g4_s3 ? (12u + sizeof(_g4_t_v7)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v8)) > _g4_s4 ? (16u + sizeof(_g4_t_v8)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v9)) > _g4_s5 ? (32u + sizeof(_g4_t_v9)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v10)) > _g4_s6 ? (48u + sizeof(_g4_t_v10)) : _g4_s6,
-    _g4_s8 = (64u + sizeof(_g4_t_v11)) > _g4_s7 ? (64u + sizeof(_g4_t_v11)) : _g4_s7,
-    _g4_s9 = (80u + sizeof(_g4_t_v12)) > _g4_s8 ? (80u + sizeof(_g4_t_v12)) : _g4_s8,
-    _g4_s10 = (96u + sizeof(_g4_t_v13)) > _g4_s9 ? (96u + sizeof(_g4_t_v13)) : _g4_s9,
-    _g4_s11 = (112u + sizeof(_g4_t_v14)) > _g4_s10 ? (112u + sizeof(_g4_t_v14)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 32u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 48u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 64u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 80u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 96u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 112u);
+  union {
+    alignas(16) uint8_t _g4_raw[16];
+    float _m0;
+    struct { uint8_t _p[4]; float _m; } _s1;
+    struct { uint8_t _p[8]; float _m; } _s2;
+    struct { uint8_t _p[12]; float _m; } _s3;
+  } _g4_u0;
+  float &v4 = _g4_u0._m0;
+  float &v5 = _g4_u0._s1._m;
+  float &v6 = _g4_u0._s2._m;
+  float &v7 = _g4_u0._s3._m;
+  alignas(16) float v8[4];
+  alignas(16) float v9[4];
+  alignas(16) float v10[4];
+  alignas(16) g4_int128_t v11;
+  alignas(16) float v12[4];
+  alignas(16) float v13[4];
+  alignas(16) float v14[8];
 
   v11 = 0;
   hkVector4f::setTransformedPos((hkVector4f::Self *)&v4, a2, (const hkVector4f::Self *)&v11);
