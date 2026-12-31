@@ -43,88 +43,63 @@ void glotv3::EventOfUserDevice::Construct(glotv3::EventOfUserDevice::Self *self)
   int v12;
   uint32_t *v13;
   uint32_t *v14;
-  typedef glotv3::EventValue::Self *_g4_t_v15;
-  typedef uint8_t _g4_t_IsEncrypted;
-  typedef bool _g4_t_IsJbOrRt;
-  typedef volatile int32_t *_g4_t_v18;
-  typedef volatile int32_t *_g4_t_v19;
-  typedef volatile int32_t *_g4_t_v20;
-  typedef volatile int32_t *_g4_t_v21;
-  typedef volatile int32_t *_g4_t_v22;
-  typedef void *_g4_t_v23[7];
-  typedef uint32_t *_g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef void *_g4_t_v29[7];
-  typedef uint32_t *_g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef void *_g4_t_v35[7];
-  typedef uint32_t *_g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef int _g4_t_v39;
-  typedef int _g4_t_v40;
-  enum : size_t {
-    _g4_s0 = 288u,
-    _g4_s1 = (8u + sizeof(_g4_t_v15)) > _g4_s0 ? (8u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_IsEncrypted)) > _g4_s1 ? (15u + sizeof(_g4_t_IsEncrypted)) : _g4_s1,
-    _g4_s3 = (15u + sizeof(_g4_t_IsJbOrRt)) > _g4_s2 ? (15u + sizeof(_g4_t_IsJbOrRt)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v18)) > _g4_s3 ? (28u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v19)) > _g4_s4 ? (32u + sizeof(_g4_t_v19)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v20)) > _g4_s5 ? (36u + sizeof(_g4_t_v20)) : _g4_s5,
-    _g4_s7 = (40u + sizeof(_g4_t_v21)) > _g4_s6 ? (40u + sizeof(_g4_t_v21)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v22)) > _g4_s7 ? (44u + sizeof(_g4_t_v22)) : _g4_s7,
-    _g4_s9 = (48u + sizeof(_g4_t_v23)) > _g4_s8 ? (48u + sizeof(_g4_t_v23)) : _g4_s8,
-    _g4_s10 = (76u + sizeof(_g4_t_v24)) > _g4_s9 ? (76u + sizeof(_g4_t_v24)) : _g4_s9,
-    _g4_s11 = (80u + sizeof(_g4_t_v25)) > _g4_s10 ? (80u + sizeof(_g4_t_v25)) : _g4_s10,
-    _g4_s12 = (84u + sizeof(_g4_t_v26)) > _g4_s11 ? (84u + sizeof(_g4_t_v26)) : _g4_s11,
-    _g4_s13 = (88u + sizeof(_g4_t_v27)) > _g4_s12 ? (88u + sizeof(_g4_t_v27)) : _g4_s12,
-    _g4_s14 = (92u + sizeof(_g4_t_v28)) > _g4_s13 ? (92u + sizeof(_g4_t_v28)) : _g4_s13,
-    _g4_s15 = (96u + sizeof(_g4_t_v29)) > _g4_s14 ? (96u + sizeof(_g4_t_v29)) : _g4_s14,
-    _g4_s16 = (124u + sizeof(_g4_t_v30)) > _g4_s15 ? (124u + sizeof(_g4_t_v30)) : _g4_s15,
-    _g4_s17 = (128u + sizeof(_g4_t_v31)) > _g4_s16 ? (128u + sizeof(_g4_t_v31)) : _g4_s16,
-    _g4_s18 = (132u + sizeof(_g4_t_v32)) > _g4_s17 ? (132u + sizeof(_g4_t_v32)) : _g4_s17,
-    _g4_s19 = (136u + sizeof(_g4_t_v33)) > _g4_s18 ? (136u + sizeof(_g4_t_v33)) : _g4_s18,
-    _g4_s20 = (140u + sizeof(_g4_t_v34)) > _g4_s19 ? (140u + sizeof(_g4_t_v34)) : _g4_s19,
-    _g4_s21 = (144u + sizeof(_g4_t_v35)) > _g4_s20 ? (144u + sizeof(_g4_t_v35)) : _g4_s20,
-    _g4_s22 = (172u + sizeof(_g4_t_v36)) > _g4_s21 ? (172u + sizeof(_g4_t_v36)) : _g4_s21,
-    _g4_s23 = (176u + sizeof(_g4_t_v37)) > _g4_s22 ? (176u + sizeof(_g4_t_v37)) : _g4_s22,
-    _g4_s24 = (180u + sizeof(_g4_t_v38)) > _g4_s23 ? (180u + sizeof(_g4_t_v38)) : _g4_s23,
-    _g4_s25 = (184u + sizeof(_g4_t_v39)) > _g4_s24 ? (184u + sizeof(_g4_t_v39)) : _g4_s24,
-    _g4_s26 = (188u + sizeof(_g4_t_v40)) > _g4_s25 ? (188u + sizeof(_g4_t_v40)) : _g4_s25
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s26];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 8u);
-  _g4_t_IsEncrypted &IsEncrypted = *reinterpret_cast<_g4_t_IsEncrypted *>(_g4_sf + 15u);
-  _g4_t_IsJbOrRt &IsJbOrRt = *reinterpret_cast<_g4_t_IsJbOrRt *>(_g4_sf + 15u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 28u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 32u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 36u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 40u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 44u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 48u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 76u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 80u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 84u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 88u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 92u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 96u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 124u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 128u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 132u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 136u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 140u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 144u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 172u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 176u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 180u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 184u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 188u);
+  glotv3::EventValue::Self *v15;
+  union { uint8_t IsEncrypted; bool IsJbOrRt; };
+  union {
+    alignas(4) uint8_t _g4_raw[68];
+    volatile int32_t *_m0;
+    struct { uint8_t _p[4]; volatile int32_t *_m; } _s1;
+    struct { uint8_t _p[8]; volatile int32_t *_m; } _s2;
+    struct { uint8_t _p[12]; volatile int32_t *_m; } _s3;
+    struct { uint8_t _p[16]; volatile int32_t *_m; } _s4;
+    struct { uint8_t _p[20]; void *_m[7]; } _s5;
+    struct { uint8_t _p[48]; uint32_t *_m; } _s6;
+    struct { uint8_t _p[52]; int _m; } _s7;
+    struct { uint8_t _p[56]; int _m; } _s8;
+    struct { uint8_t _p[60]; int _m; } _s9;
+    struct { uint8_t _p[64]; int _m; } _s10;
+  } _g4_u0;
+  volatile int32_t *&v18 = _g4_u0._m0;
+  volatile int32_t *&v19 = _g4_u0._s1._m;
+  volatile int32_t *&v20 = _g4_u0._s2._m;
+  volatile int32_t *&v21 = _g4_u0._s3._m;
+  volatile int32_t *&v22 = _g4_u0._s4._m;
+  void *(&v23)[7] = _g4_u0._s5._m;
+  uint32_t *&v24 = _g4_u0._s6._m;
+  int &v25 = _g4_u0._s7._m;
+  int &v26 = _g4_u0._s8._m;
+  int &v27 = _g4_u0._s9._m;
+  int &v28 = _g4_u0._s10._m;
+  union {
+    alignas(16) uint8_t _g4_raw[48];
+    void *_m0[7];
+    struct { uint8_t _p[28]; uint32_t *_m; } _s1;
+    struct { uint8_t _p[32]; int _m; } _s2;
+    struct { uint8_t _p[36]; int _m; } _s3;
+    struct { uint8_t _p[40]; int _m; } _s4;
+    struct { uint8_t _p[44]; int _m; } _s5;
+  } _g4_u1;
+  void *(&v29)[7] = _g4_u1._m0;
+  uint32_t *&v30 = _g4_u1._s1._m;
+  int &v31 = _g4_u1._s2._m;
+  int &v32 = _g4_u1._s3._m;
+  int &v33 = _g4_u1._s4._m;
+  int &v34 = _g4_u1._s5._m;
+  union {
+    alignas(16) uint8_t _g4_raw[48];
+    void *_m0[7];
+    struct { uint8_t _p[28]; uint32_t *_m; } _s1;
+    struct { uint8_t _p[32]; int _m; } _s2;
+    struct { uint8_t _p[36]; int _m; } _s3;
+    struct { uint8_t _p[40]; int _m; } _s4;
+    struct { uint8_t _p[44]; int _m; } _s5;
+  } _g4_u2;
+  void *(&v35)[7] = _g4_u2._m0;
+  uint32_t *&v36 = _g4_u2._s1._m;
+  int &v37 = _g4_u2._s2._m;
+  int &v38 = _g4_u2._s3._m;
+  int &v39 = _g4_u2._s4._m;
+  int &v40 = _g4_u2._s5._m;
 
   glotv3::Event::Construct(self, false);
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2093A40);

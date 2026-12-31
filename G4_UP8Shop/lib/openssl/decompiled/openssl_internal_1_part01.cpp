@@ -9370,19 +9370,9 @@ int * sub_19E9810(int a1, int *a2, int *a3)
   int *v5;
   char *v6;
   char *v7;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef char _g4_t_v11[108];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (4u + sizeof(_g4_t_v9)) > _g4_s0 ? (4u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v10)) > _g4_s1 ? (8u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v11)) > _g4_s2 ? (16u + sizeof(_g4_t_v11)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 4u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 16u);
+  int v9;
+  int v10;
+  alignas(16) char v11[108];
 
   v3 = 0;
   while ( v3 < sk_num((int)(uintptr_t)(a2)) )

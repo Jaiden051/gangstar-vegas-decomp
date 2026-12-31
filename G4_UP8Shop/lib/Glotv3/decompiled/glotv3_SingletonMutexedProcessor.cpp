@@ -2884,100 +2884,67 @@ int glotv3::SingletonMutexedProcessor::SetAutomaticEventParameters(glotv3::Track
   void *v20;
   glotv3::Event::Self *v21;
   int v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef void *_g4_t_CurrentSessionIdentifier;
-  typedef double _g4_t_v26;
-  typedef void *_g4_t_ConnectivityType;
-  typedef int64_t _g4_t_v28;
-  typedef uint8_t *_g4_t_v29;
-  typedef int64_t _g4_t_v30[3];
-  typedef double _g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef uint32_t *_g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef int _g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef double _g4_t_v39;
-  typedef int _g4_t_v40;
-  typedef int _g4_t_v41;
-  typedef uint32_t *_g4_t_v42;
-  typedef int _g4_t_v43;
-  typedef int _g4_t_v44;
-  typedef int _g4_t_v45;
-  typedef int _g4_t_v46;
-  typedef void *_g4_t_v47[7];
-  typedef uint32_t *_g4_t_v48;
-  typedef int _g4_t_v49;
-  typedef int _g4_t_v50;
-  typedef int _g4_t_v51;
-  typedef int _g4_t_v52;
-  enum : size_t {
-    _g4_s0 = 320u,
-    _g4_s1 = (12u + sizeof(_g4_t_v23)) > _g4_s0 ? (12u + sizeof(_g4_t_v23)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v24)) > _g4_s1 ? (12u + sizeof(_g4_t_v24)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_CurrentSessionIdentifier)) > _g4_s2 ? (16u + sizeof(_g4_t_CurrentSessionIdentifier)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v26)) > _g4_s3 ? (16u + sizeof(_g4_t_v26)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_ConnectivityType)) > _g4_s4 ? (28u + sizeof(_g4_t_ConnectivityType)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v28)) > _g4_s5 ? (32u + sizeof(_g4_t_v28)) : _g4_s5,
-    _g4_s7 = (52u + sizeof(_g4_t_v29)) > _g4_s6 ? (52u + sizeof(_g4_t_v29)) : _g4_s6,
-    _g4_s8 = (56u + sizeof(_g4_t_v30)) > _g4_s7 ? (56u + sizeof(_g4_t_v30)) : _g4_s7,
-    _g4_s9 = (80u + sizeof(_g4_t_v31)) > _g4_s8 ? (80u + sizeof(_g4_t_v31)) : _g4_s8,
-    _g4_s10 = (88u + sizeof(_g4_t_v32)) > _g4_s9 ? (88u + sizeof(_g4_t_v32)) : _g4_s9,
-    _g4_s11 = (104u + sizeof(_g4_t_v33)) > _g4_s10 ? (104u + sizeof(_g4_t_v33)) : _g4_s10,
-    _g4_s12 = (108u + sizeof(_g4_t_v34)) > _g4_s11 ? (108u + sizeof(_g4_t_v34)) : _g4_s11,
-    _g4_s13 = (112u + sizeof(_g4_t_v35)) > _g4_s12 ? (112u + sizeof(_g4_t_v35)) : _g4_s12,
-    _g4_s14 = (116u + sizeof(_g4_t_v36)) > _g4_s13 ? (116u + sizeof(_g4_t_v36)) : _g4_s13,
-    _g4_s15 = (120u + sizeof(_g4_t_v37)) > _g4_s14 ? (120u + sizeof(_g4_t_v37)) : _g4_s14,
-    _g4_s16 = (124u + sizeof(_g4_t_v38)) > _g4_s15 ? (124u + sizeof(_g4_t_v38)) : _g4_s15,
-    _g4_s17 = (128u + sizeof(_g4_t_v39)) > _g4_s16 ? (128u + sizeof(_g4_t_v39)) : _g4_s16,
-    _g4_s18 = (136u + sizeof(_g4_t_v40)) > _g4_s17 ? (136u + sizeof(_g4_t_v40)) : _g4_s17,
-    _g4_s19 = (152u + sizeof(_g4_t_v41)) > _g4_s18 ? (152u + sizeof(_g4_t_v41)) : _g4_s18,
-    _g4_s20 = (156u + sizeof(_g4_t_v42)) > _g4_s19 ? (156u + sizeof(_g4_t_v42)) : _g4_s19,
-    _g4_s21 = (160u + sizeof(_g4_t_v43)) > _g4_s20 ? (160u + sizeof(_g4_t_v43)) : _g4_s20,
-    _g4_s22 = (164u + sizeof(_g4_t_v44)) > _g4_s21 ? (164u + sizeof(_g4_t_v44)) : _g4_s21,
-    _g4_s23 = (168u + sizeof(_g4_t_v45)) > _g4_s22 ? (168u + sizeof(_g4_t_v45)) : _g4_s22,
-    _g4_s24 = (172u + sizeof(_g4_t_v46)) > _g4_s23 ? (172u + sizeof(_g4_t_v46)) : _g4_s23,
-    _g4_s25 = (176u + sizeof(_g4_t_v47)) > _g4_s24 ? (176u + sizeof(_g4_t_v47)) : _g4_s24,
-    _g4_s26 = (204u + sizeof(_g4_t_v48)) > _g4_s25 ? (204u + sizeof(_g4_t_v48)) : _g4_s25,
-    _g4_s27 = (208u + sizeof(_g4_t_v49)) > _g4_s26 ? (208u + sizeof(_g4_t_v49)) : _g4_s26,
-    _g4_s28 = (212u + sizeof(_g4_t_v50)) > _g4_s27 ? (212u + sizeof(_g4_t_v50)) : _g4_s27,
-    _g4_s29 = (216u + sizeof(_g4_t_v51)) > _g4_s28 ? (216u + sizeof(_g4_t_v51)) : _g4_s28,
-    _g4_s30 = (220u + sizeof(_g4_t_v52)) > _g4_s29 ? (220u + sizeof(_g4_t_v52)) : _g4_s29
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s30];
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 12u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 12u);
-  _g4_t_CurrentSessionIdentifier &CurrentSessionIdentifier = *reinterpret_cast<_g4_t_CurrentSessionIdentifier *>(_g4_sf + 16u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 16u);
-  _g4_t_ConnectivityType &ConnectivityType = *reinterpret_cast<_g4_t_ConnectivityType *>(_g4_sf + 28u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 32u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 52u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 56u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 80u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 88u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 104u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 108u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 112u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 116u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 120u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 124u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 128u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 136u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 152u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 156u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 160u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 164u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 168u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 172u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 176u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 204u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 208u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 212u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 216u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 220u);
+  union { int v23; int v24; };
+  union { alignas(8) double v26; void *CurrentSessionIdentifier; };
+  void *ConnectivityType;
+  int64_t v28;
+  union {
+    alignas(16) uint8_t _g4_raw[80];
+    struct { uint8_t _p[4]; uint8_t *_m; } _s0;
+    struct { uint8_t _p[8]; int64_t _m[3]; } _s1;
+    struct { uint8_t _p[32]; double _m; } _s2;
+    struct { uint8_t _p[40]; int _m; } _s3;
+    struct { uint8_t _p[56]; int _m; } _s4;
+    struct { uint8_t _p[60]; uint32_t *_m; } _s5;
+    struct { uint8_t _p[64]; int _m; } _s6;
+    struct { uint8_t _p[68]; int _m; } _s7;
+    struct { uint8_t _p[72]; int _m; } _s8;
+    struct { uint8_t _p[76]; int _m; } _s9;
+  } _g4_u0;
+  uint8_t *&v29 = _g4_u0._s0._m;
+  int64_t (&v30)[3] = _g4_u0._s1._m;
+  double &v31 = _g4_u0._s2._m;
+  int &v32 = _g4_u0._s3._m;
+  int &v33 = _g4_u0._s4._m;
+  uint32_t *&v34 = _g4_u0._s5._m;
+  int &v35 = _g4_u0._s6._m;
+  int &v36 = _g4_u0._s7._m;
+  int &v37 = _g4_u0._s8._m;
+  int &v38 = _g4_u0._s9._m;
+  union {
+    alignas(16) uint8_t _g4_raw[48];
+    double _m0;
+    struct { uint8_t _p[8]; int _m; } _s1;
+    struct { uint8_t _p[24]; int _m; } _s2;
+    struct { uint8_t _p[28]; uint32_t *_m; } _s3;
+    struct { uint8_t _p[32]; int _m; } _s4;
+    struct { uint8_t _p[36]; int _m; } _s5;
+    struct { uint8_t _p[40]; int _m; } _s6;
+    struct { uint8_t _p[44]; int _m; } _s7;
+  } _g4_u1;
+  double &v39 = _g4_u1._m0;
+  int &v40 = _g4_u1._s1._m;
+  int &v41 = _g4_u1._s2._m;
+  uint32_t *&v42 = _g4_u1._s3._m;
+  int &v43 = _g4_u1._s4._m;
+  int &v44 = _g4_u1._s5._m;
+  int &v45 = _g4_u1._s6._m;
+  int &v46 = _g4_u1._s7._m;
+  union {
+    alignas(16) uint8_t _g4_raw[48];
+    void *_m0[7];
+    struct { uint8_t _p[28]; uint32_t *_m; } _s1;
+    struct { uint8_t _p[32]; int _m; } _s2;
+    struct { uint8_t _p[36]; int _m; } _s3;
+    struct { uint8_t _p[40]; int _m; } _s4;
+    struct { uint8_t _p[44]; int _m; } _s5;
+  } _g4_u2;
+  void *(&v47)[7] = _g4_u2._m0;
+  uint32_t *&v48 = _g4_u2._s1._m;
+  int &v49 = _g4_u2._s2._m;
+  int &v50 = _g4_u2._s3._m;
+  int &v51 = _g4_u2._s4._m;
+  int &v52 = _g4_u2._s5._m;
 
   ConnectivityType = (void *)glotv3::Porting::GetConnectivityType();
   sub_18FE850((uint32_t *)v30, (int)(*((uint32_t *)a1 + 3297) + 52));

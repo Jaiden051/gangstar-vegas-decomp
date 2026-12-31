@@ -28154,19 +28154,9 @@ FILE * sub_B9DF60()
 int sub_B9E070(char a1)
 {
   acp_utils::HidController::Self *v1;
-  typedef uint8_t _g4_t_v3[4];
-  typedef char _g4_t_v4;
-  typedef char _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v3)) > _g4_s0 ? (4u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v4)) > _g4_s1 ? (8u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v5)) > _g4_s2 ? (12u + sizeof(_g4_t_v5)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 4u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
+  alignas(4) uint8_t v3[4];
+  union { alignas(8) char v4; uint8_t _g4_pad_v4[4]; };
+  union { alignas(4) char v5; uint8_t _g4_pad_v5[4]; };
 
   acp_utils::HidController::GetControllerName((acp_utils::HidController::Self *)v3);
   v1 = (acp_utils::HidController::Self *)&v4;

@@ -2992,19 +2992,9 @@ int EVP_PKCS82PKEY(int a1)
   int v1;
   size_t v2;
   int (*v3)(int, int);
-  typedef char *_g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef uint8_t _g4_t_v7[80];
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v6)) > _g4_s1 ? (44u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (48u + sizeof(_g4_t_v7)) > _g4_s2 ? (48u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 44u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 48u);
+  char *v5;
+  int v6;
+  alignas(16) uint8_t v7[80];
 
   v1 = 0;
   if ( PKCS8_pkey_get0(&v6, nullptr, nullptr, nullptr, a1) != 0 )
@@ -6481,28 +6471,12 @@ size_t OBJ_obj2txt(char *a1, signed int a2, int a3, int a4)
   signed int v17;
   char *v18;
   signed int v19;
-  typedef char _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef void **_g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef char _g4_t_v25[54];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (8u + sizeof(_g4_t_v20)) > _g4_s0 ? (8u + sizeof(_g4_t_v20)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v21)) > _g4_s1 ? (12u + sizeof(_g4_t_v21)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v22)) > _g4_s2 ? (16u + sizeof(_g4_t_v22)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v23)) > _g4_s3 ? (20u + sizeof(_g4_t_v23)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v24)) > _g4_s4 ? (24u + sizeof(_g4_t_v24)) : _g4_s4,
-    _g4_s6 = (38u + sizeof(_g4_t_v25)) > _g4_s5 ? (38u + sizeof(_g4_t_v25)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 8u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 12u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 16u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 20u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 24u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 38u);
+  char v20;
+  int v21;
+  void **v22;
+  int v23;
+  int v24;
+  alignas(2) char v25[54];
 
   if ( a3 == 0 || (v4 = *(char **)(a3 + 16)) == nullptr )
   {

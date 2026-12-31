@@ -1102,16 +1102,13 @@ int asn1_GetSequence(int a1, int *a2)
 // ----------------------------------------------------------------------------
 int asn1_add_error(int a1, int a2)
 {
-  typedef uint8_t _g4_t_v3[13];
-  typedef uint8_t _g4_t_v4[13];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v3)) > _g4_s0 ? (4u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (17u + sizeof(_g4_t_v4)) > _g4_s1 ? (17u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 4u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 17u);
+  union {
+    alignas(4) uint8_t _g4_raw[29];
+    uint8_t _m0[13];
+    struct { uint8_t _p[13]; uint8_t _m[13]; } _s1;
+  } _g4_u0;
+  uint8_t (&v3)[13] = _g4_u0._m0;
+  uint8_t (&v4)[13] = _g4_u0._s1._m;
 
   BIO_snprintf(v3, 13, &off_1B84217, a1);
   BIO_snprintf(v4, 13, "%d", a2);

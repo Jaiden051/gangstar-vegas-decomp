@@ -466,22 +466,10 @@ glotv3::Porting::Self * glotv3::Porting::GetDeviceIdentifier(glotv3::Porting::Se
   void *v3;
   void *v5;
   void *v6;
-  typedef uint32_t _g4_t_v7[4];
-  typedef uint32_t _g4_t_v8[4];
-  typedef uint32_t _g4_t_v9[4];
-  typedef uint32_t _g4_t_v10[7];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v8)) > _g4_s1 ? (16u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v9)) > _g4_s2 ? (32u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v10)) > _g4_s3 ? (48u + sizeof(_g4_t_v10)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 32u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 48u);
+  alignas(16) uint32_t v7[4];
+  alignas(16) uint32_t v8[4];
+  alignas(16) uint32_t v9[4];
+  alignas(16) uint32_t v10[7];
 
   v10[6] = (uint32_t)(uintptr_t)(&self);
   v1 = self;
