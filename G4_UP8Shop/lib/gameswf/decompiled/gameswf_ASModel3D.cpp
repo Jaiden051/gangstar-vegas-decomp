@@ -1257,25 +1257,10 @@ int gameswf::ASModel3D::addNodeAnimator(gameswf::ASModel3D::Self *self)
   int v25;
   gameswf::Self *v26;
   gameswf::Self *v27;
-  typedef int _g4_t_v28;
-  typedef glitch::collada::ISceneNodeAnimator::Self *_g4_t_v29;
-  typedef glitch::collada::ISceneNodeAnimator::Self *_g4_t_v30;
-  typedef gameswf::Self *_g4_t_v31;
-  typedef gameswf::Self *_g4_t_v32;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v28)) > _g4_s0 ? (4u + sizeof(_g4_t_v28)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v29)) > _g4_s1 ? (12u + sizeof(_g4_t_v29)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v30)) > _g4_s2 ? (12u + sizeof(_g4_t_v30)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v31)) > _g4_s3 ? (16u + sizeof(_g4_t_v31)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v32)) > _g4_s4 ? (28u + sizeof(_g4_t_v32)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 4u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 12u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 12u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 16u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 28u);
+  int v28;
+  union { glitch::collada::ISceneNodeAnimator::Self *v29; glitch::collada::ISceneNodeAnimator::Self *v30; };
+  alignas(16) gameswf::Self *v31;
+  gameswf::Self *v32;
 
   result = *((uint32_t *)self + 76);
   if ( result != 0 )
