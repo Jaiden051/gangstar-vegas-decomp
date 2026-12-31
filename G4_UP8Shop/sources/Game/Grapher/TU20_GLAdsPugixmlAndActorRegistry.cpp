@@ -18379,28 +18379,9 @@ vox::DecoderMSWav::Self * sub_B83B50(uint32_t *a1)
 {
   int v1;
   vox::DecoderMSWav::Self *result;
-  typedef vox::VoxThread::Self *_g4_t_v3;
-  typedef vox::DecoderNative::Self *_g4_t_v4;
-  typedef int _g4_t_v5;
-  typedef vox::DecoderMSWav::Self *_g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef uint32_t _g4_t_v8[7];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v4)) > _g4_s1 ? (44u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v5)) > _g4_s2 ? (44u + sizeof(_g4_t_v5)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v6)) > _g4_s3 ? (44u + sizeof(_g4_t_v6)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v7)) > _g4_s4 ? (44u + sizeof(_g4_t_v7)) : _g4_s4,
-    _g4_s6 = (48u + sizeof(_g4_t_v8)) > _g4_s5 ? (48u + sizeof(_g4_t_v8)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 44u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 44u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 44u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 44u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 48u);
+  vox::VoxThread::Self *v3;
+  union { vox::DecoderNative::Self *v4; int v5; vox::DecoderMSWav::Self *v6; int v7; };
+  alignas(16) uint32_t v8[7];
 
   vox::VoxThread::GetCurThreadId(v3);
   switch ( a1[16] )
