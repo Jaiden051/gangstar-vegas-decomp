@@ -1576,25 +1576,10 @@ unsigned int gameswf::MovieDefImpl::read(gameswf::MovieDefImpl::Self *self, game
   int v23;
   int v24;
   uint32_t *v25;
-  typedef gameswf::Stream::Self *_g4_t_v26;
-  typedef gameswf::Stream::Self *_g4_t_v27;
-  typedef gameswf::Stream::Self *_g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef uint32_t _g4_t_v30[8];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v26)) > _g4_s0 ? (4u + sizeof(_g4_t_v26)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v27)) > _g4_s1 ? (24u + sizeof(_g4_t_v27)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v28)) > _g4_s2 ? (24u + sizeof(_g4_t_v28)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v29)) > _g4_s3 ? (28u + sizeof(_g4_t_v29)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v30)) > _g4_s4 ? (44u + sizeof(_g4_t_v30)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 4u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 24u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 24u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 28u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 44u);
+  gameswf::Stream::Self *v26;
+  union { gameswf::Stream::Self *v27; gameswf::Stream::Self *v28; };
+  int v29;
+  uint32_t v30[8];
 
   *((uint32_t *)self + 51) = (uint32_t)(uintptr_t)(a2);
   v29 = (*((int (**)(uint32_t))a2 + 6))(*(uint32_t *)a2);
