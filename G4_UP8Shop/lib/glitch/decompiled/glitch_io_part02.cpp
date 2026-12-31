@@ -56,16 +56,8 @@ volatile int32_t ** glitch::io::CGlfFileSystem::createXMLReaderUTF8(volatile int
   volatile int32_t **v2;
   volatile int32_t *v3;
   bool v4;
-  typedef volatile int32_t *_g4_t_v6[3];
-  typedef volatile int32_t *_g4_t_v7[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v7)) > _g4_s1 ? (12u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
+  alignas(16) volatile int32_t *v6[3];
+  volatile int32_t *v7[4];
 
   v7[3] = (volatile int32_t *)&self;
   v2 = self;
@@ -7106,13 +7098,7 @@ void glitch::io::IAttribute::Destroy(glitch::io::IAttribute::Self *self)
 // ----------------------------------------------------------------------------
 void glitch::io::CTextureAttribute::getString(glitch::io::CTextureAttribute::Self *self, char *dest)
 {
-  typedef char *_g4_t_src;
-  enum : size_t {
-    _g4_s0 = 80u,
-    _g4_s1 = (0u + sizeof(_g4_t_src)) > _g4_s0 ? (0u + sizeof(_g4_t_src)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_src &src = *reinterpret_cast<_g4_t_src *>(_g4_sf + 0u);
+  alignas(16) char *src;
 
   if ( *((uint32_t *)self + 4) != 0 )
   {

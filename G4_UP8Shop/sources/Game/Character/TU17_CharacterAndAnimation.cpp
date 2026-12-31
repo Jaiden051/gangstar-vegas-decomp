@@ -23172,19 +23172,9 @@ long double sub_9927B0(int *a1)
   int16_t ParameterID;
   glitch::video::CMaterial::Self *v10;
   bool v11;
-  typedef float _g4_t_v12[2];
-  typedef uint32_t *_g4_t_v13;
-  typedef glitch::video::CMaterial::Self *_g4_t_v14[5];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v12)) > _g4_s0 ? (0u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v13)) > _g4_s1 ? (8u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v14)) > _g4_s2 ? (12u + sizeof(_g4_t_v14)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 8u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
+  alignas(16) float v12[2];
+  alignas(8) uint32_t *v13;
+  glitch::video::CMaterial::Self *v14[5];
 
   v14[4] = (glitch::video::CMaterial::Self *)&a1;
   v1 = a1;

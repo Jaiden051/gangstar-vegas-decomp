@@ -3218,16 +3218,8 @@ static int g4_CLODMeshSceneNode_getRenderVertexCount_d81d30(
 {
   volatile int32_t *v2;
   glitch::video::CVertexStreams::Self *v3;
-  typedef int _g4_t_v5;
-  typedef volatile int32_t *_g4_t_v6[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v6)) > _g4_s1 ? (16u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
+  int v5;
+  alignas(16) volatile int32_t *v6[7];
 
   v6[6] = (volatile int32_t *)&self;
   v2 = *(volatile int32_t **)(*(uint32_t *)(*((uint32_t *)self + 79) + 12 * HIBYTE(a2)) + 4 * ((a2 & 0xFF0000) >> 16));
@@ -8256,13 +8248,7 @@ glitch::scene::CLightSceneNode::Self **glitch::collada::CColladaDatabase::constr
 {
   glitch::scene::CLightSceneNode::Self *v4;
   bool v5;
-  typedef glitch::scene::CLightSceneNode::Self *_g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
+  alignas(16) glitch::scene::CLightSceneNode::Self *v7;
 
   if ( a3 != 0 )
   {
@@ -8337,13 +8323,7 @@ glitch::collada::CCameraSceneNode **glitch::collada::CColladaDatabase::construct
 {
   glitch::collada::CCameraSceneNode *v4;
   bool v5;
-  typedef glitch::collada::CCameraSceneNode *_g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
+  alignas(16) glitch::collada::CCameraSceneNode *v7;
 
   if ( a3 != 0 )
   {
@@ -8496,13 +8476,7 @@ glitch::collada::CMorphingMesh::Self **glitch::collada::CColladaDatabase::constr
 {
   glitch::collada::CMorphingMesh::Self *v5;
   bool v6;
-  typedef glitch::collada::CMorphingMesh::Self *_g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
+  alignas(16) glitch::collada::CMorphingMesh::Self *v8;
 
   (*(void (**)(glitch::collada::CMorphingMesh::Self **, uint32_t, int, int, int, glitch::collada::CRootSceneNode::Self *))(**(uint32_t **)(a2 + 4) + 132))(&v8, *(uint32_t *)(a2 + 4), a2, a3, a4, *a5); // createMorph(sret, factory, db, driver, ctrl, root)
   glitch::collada::CRootSceneNode::addMorphingMesh(*a5, v8);
@@ -8533,13 +8507,7 @@ glitch::collada::CSkinnedMesh::Self **glitch::collada::CColladaDatabase::constru
 {
   glitch::collada::CSkinnedMesh::Self *v5;
   bool v6;
-  typedef glitch::collada::CSkinnedMesh::Self *_g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
+  alignas(16) glitch::collada::CSkinnedMesh::Self *v8;
 
   (*(void (**)(glitch::collada::CSkinnedMesh::Self **, uint32_t, int, int, int, glitch::collada::CRootSceneNode::Self *))(**(uint32_t **)(a2 + 4) + 164))(&v8, *(uint32_t *)(a2 + 4), a2, a3, a4, *a5); // createSkin(sret, factory, db, driver, ctrl, root)
   glitch::collada::CRootSceneNode::attachSkin(*a5, v8);
@@ -8580,13 +8548,7 @@ uint32_t *glitch::collada::CColladaDatabase::constructModularSkin(uint32_t *a1, 
 {
   volatile int32_t *v2;
   bool v3;
-  typedef volatile int32_t *_g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
+  alignas(16) volatile int32_t *v5;
 
   // CColladaFactory::createModularSkin(sret, factory, db, driver, instance, root)
   (*(void (**)(volatile int32_t **, uint32_t, int, int, int, uint32_t))(**(uint32_t **)(a2 + 4) + 176))(&v5, *(uint32_t *)(a2 + 4), a2, a3, a4, *(uint32_t *)(uintptr_t)a5);

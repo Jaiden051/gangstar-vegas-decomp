@@ -12421,13 +12421,7 @@ int glitch::io::CXMLAttributesWriter::Construct(int a1, int *a2, char a3, int a4
 void glitch::io::CAttributes::getStringW(glitch::io::CAttributes::Self *self, char *a2, wchar_t *dest)
 {
   int AttributeP;
-  typedef wchar_t *_g4_t_src;
-  enum : size_t {
-    _g4_s0 = 80u,
-    _g4_s1 = (0u + sizeof(_g4_t_src)) > _g4_s0 ? (0u + sizeof(_g4_t_src)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_src &src = *reinterpret_cast<_g4_t_src *>(_g4_sf + 0u);
+  alignas(16) wchar_t *src;
 
   AttributeP = glitch::io::CAttributes::getAttributeP(self, a2);
   if ( AttributeP != 0 )
@@ -12752,13 +12746,7 @@ void glitch::io::CAttributes::CContext::Destroy_eaeb5080(glitch::io::CAttributes
 void glitch::io::CAttributes::getString(glitch::io::CAttributes::Self *self, char *a2, char *dest)
 {
   int AttributeP;
-  typedef char *_g4_t_src;
-  enum : size_t {
-    _g4_s0 = 80u,
-    _g4_s1 = (0u + sizeof(_g4_t_src)) > _g4_s0 ? (0u + sizeof(_g4_t_src)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_src &src = *reinterpret_cast<_g4_t_src *>(_g4_sf + 0u);
+  alignas(16) char *src;
 
   AttributeP = glitch::io::CAttributes::getAttributeP(self, a2);
   if ( AttributeP != 0 )
@@ -14089,25 +14077,9 @@ glitch::io::Self * glitch::io::CGlfFileSystem::createAndOpenFile(glitch::io::CGl
   volatile int32_t *v5;
   int v7;
   int v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef glitch::io::CGlfFileSystem::Self *_g4_t_v12;
-  typedef volatile int32_t *_g4_t_v13[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v9)) > _g4_s0 ? (4u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v10)) > _g4_s1 ? (4u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v11)) > _g4_s2 ? (4u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_v12)) > _g4_s3 ? (8u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v13)) > _g4_s4 ? (24u + sizeof(_g4_t_v13)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 4u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 4u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 4u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 8u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 24u);
+  union { int v9; int v10; int v11; };
+  glitch::io::CGlfFileSystem::Self *v12;
+  alignas(8) volatile int32_t *v13[8];
 
   v3 = (glitch::io::Self *)(self);
   glf::ReadWriteSpinLock::writeLockImpl((glf::ReadWriteSpinLock::Self *)&glitch::io::CGlfFileSystem::RWLock, 0xFFFFFFFF);

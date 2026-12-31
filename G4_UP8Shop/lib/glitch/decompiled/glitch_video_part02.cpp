@@ -16823,22 +16823,9 @@ glitch::video::IShader::Self * glitch::video::IShader::getBatchBaker(glitch::vid
   int v6;
   volatile int32_t *v8;
   volatile int32_t *v9;
-  typedef int _g4_t_v10;
-  typedef unsigned int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef volatile int32_t *_g4_t_v13[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v10)) > _g4_s0 ? (0u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v11)) > _g4_s1 ? (12u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v12)) > _g4_s2 ? (12u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v13)) > _g4_s3 ? (16u + sizeof(_g4_t_v13)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 0u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
+  int v10;
+  union { unsigned int v11; int v12; };
+  alignas(16) volatile int32_t *v13[7];
 
   v13[6] = (volatile int32_t *)&self;
   v2 = self;

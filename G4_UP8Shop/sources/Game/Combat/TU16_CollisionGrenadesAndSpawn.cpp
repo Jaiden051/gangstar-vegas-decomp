@@ -12305,19 +12305,8 @@ int sub_8EF9C0(int a1)
   int16_t v7;
   glitch::video::CMaterial::Self *v8;
   bool v9;
-  typedef int _g4_t_v10;
-  typedef glitch::video::CMaterial::Self *_g4_t_v11;
-  typedef glitch::video::CMaterial::Self *_g4_t_v12;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v10)) > _g4_s0 ? (12u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v11)) > _g4_s1 ? (12u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v12)) > _g4_s2 ? (32u + sizeof(_g4_t_v12)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 32u);
+  union { int v10; glitch::video::CMaterial::Self *v11; };
+  alignas(16) glitch::video::CMaterial::Self *v12;
 
   result = G4_VCALL<int>(a1, 168);
   v2 = (uint32_t *)result;

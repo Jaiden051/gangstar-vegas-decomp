@@ -4543,49 +4543,18 @@ uint32_t * sub_625C20(const void *a1_ptr)
   bool v6;
   char TechniqueID;
   glitch::core::detail::SSharedStringHeapEntry::SData::Self *v8;
-  typedef glitch::core::detail::SSharedStringHeapEntry::SData::Self *_g4_t_v9;
-  typedef glitch::video::CMaterialRenderer::Self *_g4_t_v10;
-  typedef char _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef uint32_t *_g4_t_v13[4];
-  typedef int _g4_t_v14;
-  typedef const char *_g4_t_v15;
-  typedef uint32_t *_g4_t_v16;
-  typedef uint32_t *_g4_t_v17;
-  typedef uint32_t *_g4_t_v18;
-  typedef glitch::video::CMaterial::Self *_g4_t_v19;
-  typedef uint32_t *_g4_t_v20;
-  typedef glitch::core::detail::SSharedStringHeapEntry::SData::Self *_g4_t_v21[7];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (8u + sizeof(_g4_t_v9)) > _g4_s0 ? (8u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (32u + sizeof(_g4_t_v10)) > _g4_s1 ? (32u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v11)) > _g4_s2 ? (32u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (51u + sizeof(_g4_t_v12)) > _g4_s3 ? (51u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (52u + sizeof(_g4_t_v13)) > _g4_s4 ? (52u + sizeof(_g4_t_v13)) : _g4_s4,
-    _g4_s6 = (68u + sizeof(_g4_t_v14)) > _g4_s5 ? (68u + sizeof(_g4_t_v14)) : _g4_s5,
-    _g4_s7 = (72u + sizeof(_g4_t_v15)) > _g4_s6 ? (72u + sizeof(_g4_t_v15)) : _g4_s6,
-    _g4_s8 = (76u + sizeof(_g4_t_v16)) > _g4_s7 ? (76u + sizeof(_g4_t_v16)) : _g4_s7,
-    _g4_s9 = (80u + sizeof(_g4_t_v17)) > _g4_s8 ? (80u + sizeof(_g4_t_v17)) : _g4_s8,
-    _g4_s10 = (84u + sizeof(_g4_t_v18)) > _g4_s9 ? (84u + sizeof(_g4_t_v18)) : _g4_s9,
-    _g4_s11 = (88u + sizeof(_g4_t_v19)) > _g4_s10 ? (88u + sizeof(_g4_t_v19)) : _g4_s10,
-    _g4_s12 = (92u + sizeof(_g4_t_v20)) > _g4_s11 ? (92u + sizeof(_g4_t_v20)) : _g4_s11,
-    _g4_s13 = (96u + sizeof(_g4_t_v21)) > _g4_s12 ? (96u + sizeof(_g4_t_v21)) : _g4_s12
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s13];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 32u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 32u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 51u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 52u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 68u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 72u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 76u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 80u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 84u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 88u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 92u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 96u);
+  glitch::core::detail::SSharedStringHeapEntry::SData::Self *v9;
+  union { glitch::video::CMaterialRenderer::Self *v10; char v11; };
+  int v12;
+  uint32_t *v13[4];
+  int v14;
+  alignas(8) const char *v15;
+  uint32_t *v16;
+  alignas(16) uint32_t *v17;
+  uint32_t *v18;
+  alignas(8) glitch::video::CMaterial::Self *v19;
+  uint32_t *v20;
+  alignas(16) glitch::core::detail::SSharedStringHeapEntry::SData::Self *v21[7];
 
   v21[3] = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)&a1;
   v1 = a1;

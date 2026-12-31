@@ -754,19 +754,9 @@ int sub_658190(const void *a1_raw, char *needle, char *a3)
   int v3;
   int *v4;
   const char *v5;
-  typedef int *_g4_t_v7;
-  typedef int *_g4_t_v8;
-  typedef char *_g4_t_haystack[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v7)) > _g4_s0 ? (8u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v8)) > _g4_s1 ? (12u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_haystack)) > _g4_s2 ? (32u + sizeof(_g4_t_haystack)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_haystack &haystack = *reinterpret_cast<_g4_t_haystack *>(_g4_sf + 32u);
+  int *v7;
+  int *v8;
+  alignas(16) char *haystack[8];
 
   v3 = 0;
   v4 = *(int **)(a1 + 88);
@@ -821,19 +811,9 @@ int sub_6582C0(const void *a1_raw, char *needle, char *a3)
   int v3;
   int *v4;
   const char *v5;
-  typedef int *_g4_t_v7;
-  typedef int *_g4_t_v8;
-  typedef char *_g4_t_haystack[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v7)) > _g4_s0 ? (8u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v8)) > _g4_s1 ? (12u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_haystack)) > _g4_s2 ? (32u + sizeof(_g4_t_haystack)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_haystack &haystack = *reinterpret_cast<_g4_t_haystack *>(_g4_sf + 32u);
+  int *v7;
+  int *v8;
+  alignas(16) char *haystack[8];
 
   v3 = 0;
   v4 = *(int **)(a1 + 76);
