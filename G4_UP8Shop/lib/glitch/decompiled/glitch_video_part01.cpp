@@ -18505,16 +18505,8 @@ void glitch::video::CProgrammableShaderHandlerBase<glitch::video::CGLSLShaderHan
   float v36; // xmm5_4
   float v37; // xmm3_4
   unsigned int v38;
-  typedef glf::Thread::Self *_g4_t_v39;
-  typedef __int128 _g4_t_v40;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v39)) > _g4_s0 ? (12u + sizeof(_g4_t_v39)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v40)) > _g4_s1 ? (16u + sizeof(_g4_t_v40)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 12u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 16u);
+  glf::Thread::Self *v39;
+  alignas(16) __int128 v40;
 
   v5 = (glf::Thread::Self *)(a2);
   if ( a4 != nullptr )

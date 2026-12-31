@@ -19296,19 +19296,14 @@ void png_write_iTXt(uint32_t *a1, int a2, char *a3, char *a4, char *s, char *a6)
 // ----------------------------------------------------------------------------
 int png_write_oFFs(int a1, int a2, int a3, int a4)
 {
-  typedef char _g4_t_v5[5];
-  typedef char _g4_t_v6;
-  typedef uint8_t _g4_t_v7[5];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (13u + sizeof(_g4_t_v5)) > _g4_s0 ? (13u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v6)) > _g4_s1 ? (20u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v7)) > _g4_s2 ? (24u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 13u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 20u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 24u);
+  char v5[5];
+  union {
+    alignas(4) uint8_t _g4_raw[9];
+    char _m0;
+    struct { uint8_t _p[4]; uint8_t _m[5]; } _s1;
+  } _g4_u0;
+  char &v6 = _g4_u0._m0;
+  uint8_t (&v7)[5] = _g4_u0._s1._m;
 
   strcpy(v5, "oFFs");
   if ( a4 > 1 )

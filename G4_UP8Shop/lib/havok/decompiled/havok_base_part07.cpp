@@ -6338,40 +6338,23 @@ char * hkDisplaySerializeOStream::writeDisplayGeometry(hkDisplaySerializeOStream
   char *Normal;
   char *PerpToNormal;
   float *Extents;
-  typedef hkDisplaySemiCircle::Self *_g4_t_v15;
-  typedef hkDisplaySemiCircle::Self *_g4_t_v16;
-  typedef float _g4_t_Angle;
-  typedef float _g4_t_Height;
-  typedef float _g4_t_Radius;
-  typedef float _g4_t_ThetaMin;
-  typedef float _g4_t_ThetaMax;
-  typedef uint32_t _g4_t_v22[3];
-  typedef float _g4_t_v23;
-  typedef hkDisplaySerializeOStream::Self **_g4_t_v24;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v15)) > _g4_s0 ? (0u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v16)) > _g4_s1 ? (0u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_Angle)) > _g4_s2 ? (0u + sizeof(_g4_t_Angle)) : _g4_s2,
-    _g4_s4 = (0u + sizeof(_g4_t_Height)) > _g4_s3 ? (0u + sizeof(_g4_t_Height)) : _g4_s3,
-    _g4_s5 = (0u + sizeof(_g4_t_Radius)) > _g4_s4 ? (0u + sizeof(_g4_t_Radius)) : _g4_s4,
-    _g4_s6 = (0u + sizeof(_g4_t_ThetaMin)) > _g4_s5 ? (0u + sizeof(_g4_t_ThetaMin)) : _g4_s5,
-    _g4_s7 = (0u + sizeof(_g4_t_ThetaMax)) > _g4_s6 ? (0u + sizeof(_g4_t_ThetaMax)) : _g4_s6,
-    _g4_s8 = (4u + sizeof(_g4_t_v22)) > _g4_s7 ? (4u + sizeof(_g4_t_v22)) : _g4_s7,
-    _g4_s9 = (16u + sizeof(_g4_t_v23)) > _g4_s8 ? (16u + sizeof(_g4_t_v23)) : _g4_s8,
-    _g4_s10 = (28u + sizeof(_g4_t_v24)) > _g4_s9 ? (28u + sizeof(_g4_t_v24)) : _g4_s9
+  union {
+    float Angle;
+    float Height;
+    float Radius;
+    float ThetaMax;
+    float ThetaMin;
+    hkDisplaySemiCircle::Self *v15;
+    hkDisplaySemiCircle::Self *v16;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 0u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 0u);
-  _g4_t_Angle &Angle = *reinterpret_cast<_g4_t_Angle *>(_g4_sf + 0u);
-  _g4_t_Height &Height = *reinterpret_cast<_g4_t_Height *>(_g4_sf + 0u);
-  _g4_t_Radius &Radius = *reinterpret_cast<_g4_t_Radius *>(_g4_sf + 0u);
-  _g4_t_ThetaMin &ThetaMin = *reinterpret_cast<_g4_t_ThetaMin *>(_g4_sf + 0u);
-  _g4_t_ThetaMax &ThetaMax = *reinterpret_cast<_g4_t_ThetaMax *>(_g4_sf + 0u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 4u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 16u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 28u);
+  union {
+    alignas(4) uint8_t _g4_raw[16];
+    uint32_t _m0[3];
+    struct { uint8_t _p[12]; float _m; } _s1;
+  } _g4_u0;
+  uint32_t (&v22)[3] = _g4_u0._m0;
+  float &v23 = _g4_u0._s1._m;
+  hkDisplaySerializeOStream::Self **v24;
 
   v24 = &self;
   v2 = a2;

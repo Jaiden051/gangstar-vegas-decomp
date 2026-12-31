@@ -2938,16 +2938,13 @@ void marisa::grimoire::trie::LoudsTrie::map_ea1294370(marisa::grimoire::trie::Lo
 {
   int v2;
   int i;
-  typedef uint8_t _g4_t_v4[552];
-  typedef uint8_t _g4_t_v5[32];
-  enum : size_t {
-    _g4_s0 = 656u,
-    _g4_s1 = (4u + sizeof(_g4_t_v4)) > _g4_s0 ? (4u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (556u + sizeof(_g4_t_v5)) > _g4_s1 ? (556u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 556u);
+  union {
+    alignas(4) uint8_t _g4_raw[584];
+    uint8_t _m0[552];
+    struct { uint8_t _p[552]; uint8_t _m[32]; } _s1;
+  } _g4_u0;
+  uint8_t (&v4)[552] = _g4_u0._m0;
+  uint8_t (&v5)[32] = _g4_u0._s1._m;
 
   v2 = marisa::grimoire::io::Mapper::map_data(a2, 0x10u);
   for ( i = 0; i != 16; ++i )

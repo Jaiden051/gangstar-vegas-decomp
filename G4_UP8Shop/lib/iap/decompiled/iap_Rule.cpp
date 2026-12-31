@@ -395,16 +395,8 @@ int iap::Rule::IsValid(iap::Rule::Self *self)
 {
   int result;
   iap::Rule::Action::Self *v2;
-  typedef iap::Rule::Action::Self *_g4_t_v3;
-  typedef iap::Rule::Action::Self *_g4_t_v4[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v4)) > _g4_s1 ? (28u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 28u);
+  iap::Rule::Action::Self *v3;
+  iap::Rule::Action::Self *v4[8];
 
   result = 0;
   if ( *(uint32_t *)(*(uint32_t *)self - 12) != 0 )
