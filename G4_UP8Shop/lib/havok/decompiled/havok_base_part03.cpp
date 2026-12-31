@@ -2238,16 +2238,8 @@ void hkFileSystem::Iterator::Construct(uint32_t *a1, int a2, hkString::Self *a3,
   int v4;
   int v5;
   int32_t v6; // kr00_4
-  typedef int _g4_t_v7;
-  typedef uint8_t _g4_t_v8[32];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v8)) > _g4_s1 ? (28u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
+  int v7;
+  alignas(4) uint8_t v8[32];
 
   if ( a2 != 0 && *(uint16_t *)(a2 + 6) != 0 )
   {

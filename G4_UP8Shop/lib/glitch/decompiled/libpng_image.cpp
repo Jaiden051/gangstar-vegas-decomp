@@ -17987,16 +17987,8 @@ int png_write_PLTE(int a1, uint8_t *a2, unsigned int a3)
 {
   uint8_t *v3;
   int result;
-  typedef uint8_t _g4_t_v5[3];
-  typedef int _g4_t_v6[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (13u + sizeof(_g4_t_v5)) > _g4_s0 ? (13u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v6)) > _g4_s1 ? (16u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 13u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
+  uint8_t v5[3];
+  alignas(16) int v6[7];
 
   strcpy((char *)v6, "PLTE");
   if ( (a3 | *(uint32_t *)(a1 + 540) & 1) != 0 && a3 <= 0x100 )
@@ -18045,19 +18037,9 @@ int png_write_IDAT(int a1, uint8_t *a2, unsigned int a3)
   int v4;
   unsigned int i;
   int v6;
-  typedef unsigned int _g4_t_v7;
-  typedef uint8_t _g4_t_v8;
-  typedef int _g4_t_v9[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v7)) > _g4_s0 ? (8u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v8)) > _g4_s1 ? (15u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v9)) > _g4_s2 ? (16u + sizeof(_g4_t_v9)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 15u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
+  unsigned int v7;
+  uint8_t v8;
+  alignas(16) int v9[4];
 
   strcpy((char *)v9, "IDAT");
   if ( (*(uint8_t *)(a1 + 84) & 4) == 0 && *(uint8_t *)(a1 + 580) == 0 )
@@ -18108,16 +18090,8 @@ int png_write_gAMA(int a1, double a2)
 {
   __m128d v2;
   __m128d v3;
-  typedef uint8_t _g4_t_v5[4];
-  typedef int _g4_t_v6[4];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v5)) > _g4_s0 ? (4u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v6)) > _g4_s1 ? (8u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
+  alignas(4) uint8_t v5[4];
+  alignas(8) int v6[4];
 
   v2 = g4_to_m128d(0);
   strcpy((char *)v6, "gAMA");
@@ -18138,16 +18112,8 @@ int png_write_gAMA(int a1, double a2)
 // ----------------------------------------------------------------------------
 int png_write_gAMA_fixed(int a1, int a2)
 {
-  typedef uint8_t _g4_t_v3[4];
-  typedef int _g4_t_v4[2];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v3)) > _g4_s0 ? (4u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v4)) > _g4_s1 ? (8u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 4u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
+  alignas(4) uint8_t v3[4];
+  alignas(8) int v4[2];
 
   strcpy((char *)v4, "gAMA");
   png_save_uint_32(v3, a2);
@@ -18160,16 +18126,8 @@ int png_write_gAMA_fixed(int a1, int a2)
 // ----------------------------------------------------------------------------
 int png_write_sRGB(int a1, int a2)
 {
-  typedef char _g4_t_v3;
-  typedef int _g4_t_v4[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (15u + sizeof(_g4_t_v3)) > _g4_s0 ? (15u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v4)) > _g4_s1 ? (16u + sizeof(_g4_t_v4)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 15u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 16u);
+  char v3;
+  alignas(16) int v4[4];
 
   strcpy((char *)v4, "sRGB");
   if ( a2 > 3 )
@@ -18438,22 +18396,16 @@ int png_write_cHRM_fixed(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
 int png_write_tRNS(int a1, int a2, int a3, int a4, int a5)
 {
   int v6;
-  typedef int _g4_t_v7[4];
-  typedef uint8_t _g4_t_v8[2];
-  typedef char _g4_t_v9;
-  typedef uint8_t _g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v8)) > _g4_s1 ? (16u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (18u + sizeof(_g4_t_v9)) > _g4_s2 ? (18u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v10)) > _g4_s3 ? (20u + sizeof(_g4_t_v10)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 18u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 20u);
+  alignas(16) int v7[4];
+  union {
+    alignas(16) uint8_t _g4_raw[6];
+    uint8_t _m0[2];
+    struct { uint8_t _p[2]; char _m; } _s1;
+    struct { uint8_t _p[4]; uint8_t _m; } _s2;
+  } _g4_u0;
+  uint8_t (&v8)[2] = _g4_u0._m0;
+  char &v9 = _g4_u0._s1._m;
+  uint8_t &v10 = _g4_u0._s2._m;
 
   strcpy((char *)v7, "tRNS");
   switch ( a5 )
@@ -18495,22 +18447,16 @@ int png_write_bKGD(int a1, uint8_t *a2, int a3)
 {
   int v3;
   uint16_t v5;
-  typedef int _g4_t_v6[4];
-  typedef uint8_t _g4_t_v7[2];
-  typedef char _g4_t_v8;
-  typedef uint8_t _g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v7)) > _g4_s1 ? (16u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (18u + sizeof(_g4_t_v8)) > _g4_s2 ? (18u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v9)) > _g4_s3 ? (20u + sizeof(_g4_t_v9)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 16u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 18u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 20u);
+  alignas(16) int v6[4];
+  union {
+    alignas(16) uint8_t _g4_raw[6];
+    uint8_t _m0[2];
+    struct { uint8_t _p[2]; char _m; } _s1;
+    struct { uint8_t _p[4]; uint8_t _m; } _s2;
+  } _g4_u0;
+  uint8_t (&v7)[2] = _g4_u0._m0;
+  char &v8 = _g4_u0._s1._m;
+  uint8_t &v9 = _g4_u0._s2._m;
 
   strcpy((char *)v6, "bKGD");
   if ( a3 == 3 )
@@ -18563,19 +18509,9 @@ LABEL_8:
 int png_write_hIST(int a1, int a2, int a3)
 {
   int i;
-  typedef int16_t _g4_t_v5;
-  typedef uint8_t _g4_t_v6[3];
-  typedef int _g4_t_v7[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v5)) > _g4_s0 ? (4u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (29u + sizeof(_g4_t_v6)) > _g4_s1 ? (29u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v7)) > _g4_s2 ? (32u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 29u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 32u);
+  int16_t v5;
+  uint8_t v6[3];
+  alignas(16) int v7[7];
 
   strcpy((char *)v7, "hIST");
   if ( *(uint16_t *)(a1 + 260) < a3 )
@@ -19242,34 +19178,19 @@ int png_write_pCAL(int a1, char *a2, int a3, int a4, int a5, int a6, char *s, in
   int i;
   size_t v10;
   int v11;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19[2];
-  typedef uint8_t _g4_t_v20[18];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v13)) > _g4_s0 ? (8u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v14)) > _g4_s1 ? (12u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v15)) > _g4_s2 ? (20u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v16)) > _g4_s3 ? (24u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v17)) > _g4_s4 ? (32u + sizeof(_g4_t_v17)) : _g4_s4,
-    _g4_s6 = (48u + sizeof(_g4_t_v18)) > _g4_s5 ? (48u + sizeof(_g4_t_v18)) : _g4_s5,
-    _g4_s7 = (52u + sizeof(_g4_t_v19)) > _g4_s6 ? (52u + sizeof(_g4_t_v19)) : _g4_s6,
-    _g4_s8 = (62u + sizeof(_g4_t_v20)) > _g4_s7 ? (62u + sizeof(_g4_t_v20)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 8u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 20u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 24u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 32u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 48u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 52u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 62u);
+  int v13;
+  int v14;
+  int v15;
+  int v16;
+  int v17;
+  alignas(16) int v18;
+  union {
+    alignas(4) uint8_t _g4_raw[28];
+    int _m0[2];
+    struct { uint8_t _p[10]; uint8_t _m[18]; } _s1;
+  } _g4_u0;
+  int (&v19)[2] = _g4_u0._m0;
+  uint8_t (&v20)[18] = _g4_u0._s1._m;
 
   strcpy((char *)v19, "pCAL");
   if ( a5 > 3 )
@@ -19374,16 +19295,8 @@ int png_write_pHYs(int a1, int a2, int a3, int a4)
 int png_write_tIME(int a1, int a2)
 {
   uint8_t v2;
-  typedef int _g4_t_v4[2];
-  typedef uint8_t _g4_t_v5[7];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (9u + sizeof(_g4_t_v5)) > _g4_s1 ? (9u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 9u);
+  alignas(16) int v4[2];
+  uint8_t v5[7];
 
   strcpy((char *)v4, "tIME");
   if ( (uint8_t)(*(uint8_t *)(a2 + 2) - 1) > 0xBu )

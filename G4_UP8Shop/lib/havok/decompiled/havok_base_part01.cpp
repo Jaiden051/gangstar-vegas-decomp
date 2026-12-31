@@ -8487,19 +8487,9 @@ void hkMonitorStreamColorTable::addColor(hkMonitorStreamColorTable::Self *self, 
 {
   int v3;
   hkStringPtr::Self *v4;
-  typedef int _g4_t_v5;
-  typedef uint8_t _g4_t_v6[4];
-  typedef unsigned int _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v6)) > _g4_s1 ? (24u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v7)) > _g4_s2 ? (28u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 24u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
+  int v5;
+  alignas(8) uint8_t v6[4];
+  unsigned int v7;
 
   hkStringPtr::Construct((hkStringPtr::Self *)v6, a2);
   v3 = *((uint32_t *)self + 3);
