@@ -22,8 +22,8 @@ window.STATUS = {
 
   // One-line headline shown in the big Metro tile at the top.
   headline: {
-    phase: "Phase 4 In Progress (87%) — SMASHED UNDER 2,700 _g4_sf[] (2,654 left, 4,716 core + 76 JNI unwrapped = -64.0%), 623 Hardware Tests PASS & 67 G4_PTR32 (-97.3%!)",
-    summary: "Phase 4A is 100% done (0 / 1,411 zero-fill shims, 24 real bugs fixed). Phase 4B SMASHED UNDER 2,700 _g4_sf[] frames remaining (4,716 core + 76 JNI unwrapped: 7,370 -> 2,654 core, -64.0% via 3,600+ x86-verified callee rules, automated x86-ELF v1–v7, CFG-sound leaf/non-escaping/regparm/1-hop interprocedural x86 bounds extractors, and Engine v8/U15/U16/U17 typed G4_VCALL & indirect fnptr recognition — Waves CS–CY unwrapped 183 more frames across 46 files in a single burst!). Phase 4C achieved 100% extinction of g4_ptr32()/g4_u32()/g4_ptr32_i32() across ALL 43 helpers repo-wide AND smashed G4_PTR32 to 67 remaining (2,444 -> 67, -97.3% cleared, only 2 left in all of lib/!). Live Gameplay Phone Tests 556–623 ALL PASS on Sony Xperia 1 III (33.31 MiB stripped)."
+    phase: "Phase 4 In Progress (88%) — SMASHED UNDER 2,600 _g4_sf[] (2,597 left, 4,773 core + 76 JNI unwrapped = -64.8%), 626 Hardware Tests PASS & 67 G4_PTR32 (-97.3%!)",
+    summary: "Phase 4A is 100% done (0 / 1,411 zero-fill shims, 24 real bugs fixed). Phase 4B SMASHED UNDER 2,600 _g4_sf[] frames remaining (4,773 core + 76 JNI unwrapped: 7,370 -> 2,597 core, -64.8% via 3,600+ x86-verified callee rules, automated x86-ELF v1–v7, CFG-sound leaf/non-escaping/regparm/1-hop interprocedural x86 bounds extractors, and Engine v8/U15/U16/U17 typed G4_VCALL & indirect fnptr recognition — Waves CS–DB unwrapped 240 more frames across 59 files in a single burst!). Phase 4C achieved 100% extinction of g4_ptr32()/g4_u32()/g4_ptr32_i32() across ALL 43 helpers repo-wide AND smashed G4_PTR32 to 67 remaining (2,444 -> 67, -97.3% cleared, only 2 left in all of lib/!). Live Gameplay Phone Tests 556–626 ALL PASS on Sony Xperia 1 III (33.30 MiB stripped)."
   },
 
   // Quick-fact Metro tiles under the headline.
@@ -33,10 +33,10 @@ window.STATUS = {
     { label: "Phase 2 classes",     value: "3,103 / 3,103", sub: "100.0% · 103 slices" },
     { label: "x86 data images",     value: "0 B",           sub: "rodata + rwdata retired" },
     { label: "Zero-fill shims",     value: "0 / 1,411",     sub: "100% cleared · 24 bugs fixed" },
-    { label: "Hardware tests",      value: "623",           sub: "Sony Xperia 1 III (live 3D)" },
-    { label: "Crashes / unmapped",  value: "0 / 0",         sub: "Live Gameplay Test 623 PASS" },
-    { label: "Git commits",         value: "810",           sub: "live from git history",       statKey: "totalCommits" },
-    { label: "Target ABI",          value: "armeabi-v7a",   sub: "33.31 MiB stripped · 16 KB" }
+    { label: "Hardware tests",      value: "626",           sub: "Sony Xperia 1 III (live 3D)" },
+    { label: "Crashes / unmapped",  value: "0 / 0",         sub: "Live Gameplay Test 626 PASS" },
+    { label: "Git commits",         value: "814",           sub: "live from git history",       statKey: "totalCommits" },
+    { label: "Target ABI",          value: "armeabi-v7a",   sub: "33.30 MiB stripped · 16 KB" }
   ],
 
   // 4-phase Roadmap strip (Phases 1-4).
@@ -69,8 +69,8 @@ window.STATUS = {
       phase: "Phase 4",
       name: "Clean C++",
       status: "progress",
-      percent: 87,
-      summary: "Phase 4A 100% done (0 / 1,411 zero-fill shims, 24 real bugs + 80-site opNewArray misroute fixed), Phase 4B SMASHED UNDER 2,700 _g4_sf[] frames remaining (4,716 core + 76 JNI unwrapped: 7,370 -> 2,654 core, -64.0% via 3,600+ x86-verified callee rules + automated x86-ELF v1–v7, STL Rb_tree/vector/list, and CFG-sound leaf/non-escaping/regparm/1-hop x86 extractors + Engine v8/U15/U16/U17 typed G4_VCALL & indirect fnptr recognition), Phase 4C shrank GlobalSymbols.h -73.8% (60,157 -> 15,732), DecompForwardDecls.h (48,328 -> 45,810), *LegacyDecls.h (24,394 -> 22,452), DecompStaticVars.cpp -50.9% (926 -> 455), achieved 100% EXTINCTION of g4_ptr32() (1,954 -> 0), g4_u32() (3,290 -> 0) and g4_ptr32_i32() (0 left) across ALL 43 helpers repo-wide, and burned down 2,377 G4_PTR32 markers (2,444 -> 67, -97.3%, only 2 left in all of lib/!). Live Gameplay Phone Tests 556–623 ALL PASS.",
+      percent: 88,
+      summary: "Phase 4A 100% done (0 / 1,411 zero-fill shims, 24 real bugs + 80-site opNewArray misroute fixed), Phase 4B SMASHED UNDER 2,600 _g4_sf[] frames remaining (4,773 core + 76 JNI unwrapped: 7,370 -> 2,597 core, -64.8% via 3,600+ x86-verified callee rules + automated x86-ELF v1–v7, STL Rb_tree/vector/list, and CFG-sound leaf/non-escaping/regparm/1-hop x86 extractors + Engine v8/U15/U16/U17 typed G4_VCALL & indirect fnptr recognition), Phase 4C shrank GlobalSymbols.h -73.8% (60,157 -> 15,732), DecompForwardDecls.h (48,328 -> 45,810), *LegacyDecls.h (24,394 -> 22,452), DecompStaticVars.cpp -50.9% (926 -> 455), achieved 100% EXTINCTION of g4_ptr32() (1,954 -> 0), g4_u32() (3,290 -> 0) and g4_ptr32_i32() (0 left) across ALL 43 helpers repo-wide, and burned down 2,377 G4_PTR32 markers (2,444 -> 67, -97.3%, only 2 left in all of lib/!). Live Gameplay Phone Tests 556–626 ALL PASS.",
       doneWhen: "Code reads as normal C++ with zero 32-bit layout assumptions"
     }
   ],
