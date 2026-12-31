@@ -20448,52 +20448,16 @@ int sub_B87FD0(int a1, float *a2)
   float v31;
   float v32; // xmm0_4
   float v33; // xmm0_4
-  typedef vox::VoxThread::Self *_g4_t_x;
-  typedef vox::VoxThread::Self *_g4_t_xa;
-  typedef float _g4_t_v36;
-  typedef float _g4_t_v37;
-  typedef float _g4_t_v38;
-  typedef float _g4_t_v39;
-  typedef float _g4_t_v40;
-  typedef uint32_t *_g4_t_i;
-  typedef float _g4_t_v42;
-  typedef float _g4_t_v43;
-  typedef float _g4_t_v44;
-  typedef uint32_t *_g4_t_v45;
-  typedef uint32_t *_g4_t_v46;
-  typedef uint32_t _g4_t_v47[17];
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (0u + sizeof(_g4_t_x)) > _g4_s0 ? (0u + sizeof(_g4_t_x)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_xa)) > _g4_s1 ? (0u + sizeof(_g4_t_xa)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v36)) > _g4_s2 ? (28u + sizeof(_g4_t_v36)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v37)) > _g4_s3 ? (32u + sizeof(_g4_t_v37)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v38)) > _g4_s4 ? (48u + sizeof(_g4_t_v38)) : _g4_s4,
-    _g4_s6 = (48u + sizeof(_g4_t_v39)) > _g4_s5 ? (48u + sizeof(_g4_t_v39)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v40)) > _g4_s6 ? (48u + sizeof(_g4_t_v40)) : _g4_s6,
-    _g4_s8 = (72u + sizeof(_g4_t_i)) > _g4_s7 ? (72u + sizeof(_g4_t_i)) : _g4_s7,
-    _g4_s9 = (80u + sizeof(_g4_t_v42)) > _g4_s8 ? (80u + sizeof(_g4_t_v42)) : _g4_s8,
-    _g4_s10 = (84u + sizeof(_g4_t_v43)) > _g4_s9 ? (84u + sizeof(_g4_t_v43)) : _g4_s9,
-    _g4_s11 = (88u + sizeof(_g4_t_v44)) > _g4_s10 ? (88u + sizeof(_g4_t_v44)) : _g4_s10,
-    _g4_s12 = (92u + sizeof(_g4_t_v45)) > _g4_s11 ? (92u + sizeof(_g4_t_v45)) : _g4_s11,
-    _g4_s13 = (92u + sizeof(_g4_t_v46)) > _g4_s12 ? (92u + sizeof(_g4_t_v46)) : _g4_s12,
-    _g4_s14 = (104u + sizeof(_g4_t_v47)) > _g4_s13 ? (104u + sizeof(_g4_t_v47)) : _g4_s13
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s14];
-  _g4_t_x &x = *reinterpret_cast<_g4_t_x *>(_g4_sf + 0u);
-  _g4_t_xa &xa = *reinterpret_cast<_g4_t_xa *>(_g4_sf + 0u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 28u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 32u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 48u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 48u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 48u);
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 72u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 80u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 84u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 88u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 92u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 92u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 104u);
+  union { vox::VoxThread::Self *x; vox::VoxThread::Self *xa; };
+  float v36;
+  float v37;
+  union { float v38; float v39; float v40; };
+  uint32_t *i;
+  float v42;
+  float v43;
+  float v44;
+  union { uint32_t *v45; uint32_t *v46; };
+  alignas(8) uint32_t v47[17];
 
   vox::VoxThread::GetCurThreadId(x);
   v42 = *(float *)(a1 + 40);

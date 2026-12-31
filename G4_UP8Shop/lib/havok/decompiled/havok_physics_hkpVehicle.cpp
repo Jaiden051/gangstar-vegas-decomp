@@ -1465,19 +1465,8 @@ long double hkpVehicleDefaultTransmission::getCurrentRatio(int a1, int a2, int a
 int hkpVehicleDefaultTransmission::calcTransmission(uint32_t *a1, int64_t a2, int a3)
 {
   int v4;
-  typedef float _g4_t_v6;
-  typedef float _g4_t_v7;
-  typedef uint8_t _g4_t_v8[9];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v7)) > _g4_s1 ? (8u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (15u + sizeof(_g4_t_v8)) > _g4_s2 ? (15u + sizeof(_g4_t_v8)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 15u);
+  union { float v6; float v7; };
+  uint8_t v8[9];
 
   (*(void (**)(uint8_t *, uint32_t *, uint32_t, int))(*a1 + 32))(v8, a1, HIDWORD(a2), a3);
   *(uint8_t *)(a3 + 13) = v8[0];
