@@ -3296,25 +3296,10 @@ int gameswf::ASObject::hasOwnProperty(int a1)
   gameswf::ASObject::Self *v25;
   int v26;
   bool v27;
-  typedef gameswf::ASObject::Self *_g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef gameswf::String::Self *_g4_t_v31;
-  typedef uint8_t _g4_t_v32[24];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v28)) > _g4_s0 ? (12u + sizeof(_g4_t_v28)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v29)) > _g4_s1 ? (16u + sizeof(_g4_t_v29)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v30)) > _g4_s2 ? (16u + sizeof(_g4_t_v30)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v31)) > _g4_s3 ? (20u + sizeof(_g4_t_v31)) : _g4_s3,
-    _g4_s5 = (36u + sizeof(_g4_t_v32)) > _g4_s4 ? (36u + sizeof(_g4_t_v32)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 12u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 16u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 16u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 20u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 36u);
+  gameswf::ASObject::Self *v28;
+  union { int v29; int v30; };
+  gameswf::String::Self *v31;
+  alignas(4) uint8_t v32[24];
 
   v1 = (gameswf::ASValue::Self **)a1;
   if ( *(uint32_t *)(a1 + 16) != 1 )

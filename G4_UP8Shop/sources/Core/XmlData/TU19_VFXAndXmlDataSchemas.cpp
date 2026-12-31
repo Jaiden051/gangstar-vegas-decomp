@@ -12394,16 +12394,8 @@ LABEL_110:
 void sub_AB4310(long double a1, int a2, int a3, int *a4)
 {
   int v4;
-  typedef int **_g4_t_v5;
-  typedef int _g4_t_v6[6];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v6)) > _g4_s1 ? (20u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 20u);
+  int **v5;
+  int v6[6];
 
   if ( *(uint32_t *)(a2 + 4) == 0 )
   {

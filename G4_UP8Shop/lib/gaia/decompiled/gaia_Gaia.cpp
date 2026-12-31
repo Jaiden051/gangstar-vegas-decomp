@@ -1410,31 +1410,11 @@ int gaia::Gaia::PerformAsyncActionDataContainerPtr(long double a1, gaia::Gaia::S
   int v126;
   int v127;
   int v128;
-  typedef int _g4_t_GroupField;
-  typedef bool _g4_t_isNull;
-  typedef bool _g4_t_v131;
-  typedef int _g4_t_v132;
-  typedef int _g4_t_v133;
-  typedef int _g4_t_v134;
-  typedef uint8_t _g4_t_v135[68];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (12u + sizeof(_g4_t_GroupField)) > _g4_s0 ? (12u + sizeof(_g4_t_GroupField)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_isNull)) > _g4_s1 ? (12u + sizeof(_g4_t_isNull)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v131)) > _g4_s2 ? (12u + sizeof(_g4_t_v131)) : _g4_s2,
-    _g4_s4 = (18u + sizeof(_g4_t_v132)) > _g4_s3 ? (18u + sizeof(_g4_t_v132)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v133)) > _g4_s4 ? (20u + sizeof(_g4_t_v133)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v134)) > _g4_s5 ? (24u + sizeof(_g4_t_v134)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v135)) > _g4_s6 ? (28u + sizeof(_g4_t_v135)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_GroupField &GroupField = *reinterpret_cast<_g4_t_GroupField *>(_g4_sf + 12u);
-  _g4_t_isNull &isNull = *reinterpret_cast<_g4_t_isNull *>(_g4_sf + 12u);
-  _g4_t_v131 &v131 = *reinterpret_cast<_g4_t_v131 *>(_g4_sf + 12u);
-  _g4_t_v132 &v132 = *reinterpret_cast<_g4_t_v132 *>(_g4_sf + 18u);
-  _g4_t_v133 &v133 = *reinterpret_cast<_g4_t_v133 *>(_g4_sf + 20u);
-  _g4_t_v134 &v134 = *reinterpret_cast<_g4_t_v134 *>(_g4_sf + 24u);
-  _g4_t_v135 &v135 = *reinterpret_cast<_g4_t_v135 *>(_g4_sf + 28u);
+  union { int GroupField; bool isNull; bool v131; };
+  int v132;
+  int v133;
+  alignas(8) int v134;
+  alignas(4) uint8_t v135[68];
 
   gaia::GaiaRequest::SetAsyncOperation(a3, false);
   OperationCode = gaia::GaiaRequest::GetOperationCode(a3);

@@ -317,37 +317,18 @@ int glwebtools::CustomAttributeList::erase(uint32_t *a1, int a2)
   size_t v42;
   int v43;
   int v44;
-  typedef int _g4_t_v45;
-  typedef int _g4_t_v46;
-  typedef glwebtools::CustomAttribute::Self *_g4_t_v47;
-  typedef glwebtools::CustomAttribute::Self *_g4_t_v48;
-  typedef glwebtools::CustomAttribute::Self *_g4_t_v49;
-  typedef uint32_t *_g4_t_v50;
-  typedef uint32_t *_g4_t_v51;
-  typedef int _g4_t_v52;
-  typedef int _g4_t_v53[9];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v45)) > _g4_s0 ? (12u + sizeof(_g4_t_v45)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v46)) > _g4_s1 ? (12u + sizeof(_g4_t_v46)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v47)) > _g4_s2 ? (16u + sizeof(_g4_t_v47)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v48)) > _g4_s3 ? (20u + sizeof(_g4_t_v48)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v49)) > _g4_s4 ? (24u + sizeof(_g4_t_v49)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v50)) > _g4_s5 ? (24u + sizeof(_g4_t_v50)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v51)) > _g4_s6 ? (28u + sizeof(_g4_t_v51)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_v52)) > _g4_s7 ? (36u + sizeof(_g4_t_v52)) : _g4_s7,
-    _g4_s9 = (40u + sizeof(_g4_t_v53)) > _g4_s8 ? (40u + sizeof(_g4_t_v53)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 12u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 12u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 16u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 20u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 24u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 24u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 28u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 36u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 40u);
+  union { int v45; int v46; };
+  glwebtools::CustomAttribute::Self *v47;
+  glwebtools::CustomAttribute::Self *v48;
+  union { glwebtools::CustomAttribute::Self *v49; uint32_t *v50; };
+  uint32_t *v51;
+  union {
+    alignas(4) uint8_t _g4_raw[40];
+    int _m0;
+    struct { uint8_t _p[4]; int _m[9]; } _s1;
+  } _g4_u0;
+  int &v52 = _g4_u0._m0;
+  int (&v53)[9] = _g4_u0._s1._m;
 
   g4_std::string::construct_copy(&v52, a2);
   glwebtools::CustomArgument::Construct((glwebtools::CustomArgument::Self *)v53, (char *)&unk_1B15112);

@@ -471,25 +471,11 @@ int glotv3::TrackingManager::OutputConfigurationParameters(glotv3::TrackingManag
 // ----------------------------------------------------------------------------
 int glotv3::TrackingManager::ResetDataDirectoryToOurOwn(glotv3::TrackingManager::Self *self)
 {
-  typedef uint8_t _g4_t_v2[4];
-  typedef uint8_t _g4_t_v3[4];
-  typedef uint8_t _g4_t_v4[4];
-  typedef uint8_t _g4_t_v5[4];
-  typedef uint8_t _g4_t_v6[16];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v3)) > _g4_s1 ? (16u + sizeof(_g4_t_v3)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v4)) > _g4_s2 ? (20u + sizeof(_g4_t_v4)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v5)) > _g4_s3 ? (24u + sizeof(_g4_t_v5)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v6)) > _g4_s4 ? (28u + sizeof(_g4_t_v6)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 16u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 20u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 24u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
+  alignas(4) uint8_t v2[4];
+  alignas(16) uint8_t v3[4];
+  alignas(4) uint8_t v4[4];
+  alignas(8) uint8_t v5[4];
+  alignas(4) uint8_t v6[16];
 
   glotv3::Porting::GetDataDirectory((glotv3::Porting::Self *)v3);
   g4_std::string::construct_copy(v4, v3);

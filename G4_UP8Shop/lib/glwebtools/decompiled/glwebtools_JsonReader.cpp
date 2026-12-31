@@ -591,16 +591,8 @@ int glwebtools::JsonReader::read(glwebtools::JsonReader::Self *self, glwebtools:
 {
   void *v2;
   void *v3;
-  typedef int _g4_t_v5;
-  typedef uint32_t _g4_t_v6[4];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v6)) > _g4_s1 ? (12u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
+  alignas(8) int v5;
+  uint32_t v6[4];
 
   glwebtools::Json::Value::toCompactString((glwebtools::Json::Value::Self *)&v5, (int)(uintptr_t)self);  // x86 0x13e0350: (sret, this)
   glwebtools::JSONValue::Construct(v6, (int)(uintptr_t)(&v5));
