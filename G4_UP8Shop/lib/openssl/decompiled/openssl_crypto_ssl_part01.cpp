@@ -12087,16 +12087,8 @@ int ssl_get_new_session(int a1, int a2)
   void *v13;
   size_t v14;
   size_t v15;
-  typedef int (*_g4_t_v16)(int, char *, size_t *);
-  typedef size_t _g4_t_v17;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v16)) > _g4_s0 ? (8u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v17)) > _g4_s1 ? (16u + sizeof(_g4_t_v17)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 8u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 16u);
+  int (*v16)(int, char *, size_t *);
+  alignas(16) size_t v17;
 
   v2 = (char *)SSL_SESSION_new();
   result = 0;
@@ -13877,13 +13869,7 @@ int ssl_check_clienthello_tlsext(uint32_t *a1)
   int v6;
   int v7;
   int result;
-  typedef int _g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v9)) > _g4_s0 ? (0u + sizeof(_g4_t_v9)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 0u);
+  alignas(16) int v9;
 
   v9 = 112;
   v1 = a1[57];
@@ -13967,13 +13953,7 @@ int ssl_check_serverhello_tlsext(int a1)
   uint8_t *v12;
   int v13;
   int v14;
-  typedef int _g4_t_v15;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v15)) > _g4_s0 ? (0u + sizeof(_g4_t_v15)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 0u);
+  alignas(16) int v15;
 
   v15 = 112;
   v1 = *(uint32_t *)(*(uint32_t *)(a1 + 88) + 836);
@@ -14449,16 +14429,8 @@ int ssl3_get_cert_status(uint32_t *a1)
   int (*v8)(uint32_t *, uint32_t);
   int v9;
   int v11;
-  typedef uint8_t *_g4_t_v12;
-  typedef uint32_t _g4_t_v13[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v12)) > _g4_s0 ? (12u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v13)) > _g4_s1 ? (28u + sizeof(_g4_t_v13)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 28u);
+  uint8_t *v12;
+  uint32_t v13[4];
 
   v1 = (*(int (**)(uint32_t *, int, int, int, int, uint32_t *))(a1[2] + 48))(a1, 4592, 4593, 22, 0x4000, v13);
   v2 = v1;
@@ -14528,13 +14500,7 @@ LABEL_13:
 int ssl3_get_server_done(uint32_t *a1)
 {
   int result;
-  typedef int _g4_t_v2;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v2)) > _g4_s0 ? (12u + sizeof(_g4_t_v2)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 12u);
+  int v2;
 
   result = (*(int (**)(uint32_t *, int, int, int, int, int *))(a1[2] + 48))(a1, 4448, 4449, 14, 30, &v2);
   if ( v2 != 0 )

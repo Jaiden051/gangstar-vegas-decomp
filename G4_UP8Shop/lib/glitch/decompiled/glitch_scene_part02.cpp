@@ -8123,25 +8123,11 @@ glitch::scene::CShadowVolumeSceneNode::Self *glitch::scene::CShadowVolumeSceneNo
   glitch::video::CVertexStreams::Self *v8;
   char v9;
   char v10;
-  typedef int _g4_t_v11;
-  typedef glitch::video::IVideoDriver::Self *_g4_t_v12;
-  typedef volatile int32_t *_g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef volatile int32_t *_g4_t_v15;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v11)) > _g4_s0 ? (12u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v12)) > _g4_s1 ? (20u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v13)) > _g4_s2 ? (24u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v14)) > _g4_s3 ? (32u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (36u + sizeof(_g4_t_v15)) > _g4_s4 ? (36u + sizeof(_g4_t_v15)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 20u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 24u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 32u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 36u);
+  int v11;
+  glitch::video::IVideoDriver::Self *v12;
+  alignas(8) volatile int32_t *v13;
+  alignas(16) int v14;
+  volatile int32_t *v15;
 
   v2 = *(glitch::video::IVideoDriver::Self **)(*((uint32_t *)self + 58) + 16);
   result = *((glitch::scene::CShadowVolumeSceneNode::Self **)self + 68);
@@ -9075,16 +9061,8 @@ int glitch::scene::ISceneNode::addChildDeferred(uint32_t *a1, uint32_t **a2)
   int *EphemeralAllocation;
   uint32_t *v6;
   bool v7;
-  typedef uint32_t *_g4_t_v8;
-  typedef uint32_t *_g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v9)) > _g4_s1 ? (4u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 4u);
+  uint32_t *v8;
+  uint32_t *v9;
 
   if ( a1 != nullptr )
   {
@@ -9235,31 +9213,13 @@ int *glitch::scene::CTerrainSceneNode::renderInternal(glitch::scene::CTerrainSce
   glitch::video::CVertexStreams::Self *v12;
   int v13;
   int *v14;
-  typedef glitch::video::IVideoDriver::Self *_g4_t_v15;
-  typedef glitch::video::CMaterialVertexAttributeMap::Self *_g4_t_v16;
-  typedef int *_g4_t_v17;
-  typedef volatile int32_t *_g4_t_v18;
-  typedef glitch::video::CMaterialVertexAttributeMap::Self *_g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef glitch::video::CVertexStreams::Self *_g4_t_v21[4];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_v15)) > _g4_s0 ? (12u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v16)) > _g4_s1 ? (16u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v17)) > _g4_s2 ? (32u + sizeof(_g4_t_v17)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v18)) > _g4_s3 ? (48u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (52u + sizeof(_g4_t_v19)) > _g4_s4 ? (52u + sizeof(_g4_t_v19)) : _g4_s4,
-    _g4_s6 = (56u + sizeof(_g4_t_v20)) > _g4_s5 ? (56u + sizeof(_g4_t_v20)) : _g4_s5,
-    _g4_s7 = (60u + sizeof(_g4_t_v21)) > _g4_s6 ? (60u + sizeof(_g4_t_v21)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 16u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 32u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 48u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 52u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 56u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 60u);
+  glitch::video::IVideoDriver::Self *v15;
+  alignas(16) glitch::video::CMaterialVertexAttributeMap::Self *v16;
+  alignas(16) int *v17;
+  alignas(16) volatile int32_t *v18;
+  glitch::video::CMaterialVertexAttributeMap::Self *v19;
+  alignas(8) int v20;
+  glitch::video::CVertexStreams::Self *v21[4];
 
   v21[3] = (glitch::video::CVertexStreams::Self *)&self;
   v2 = self;
