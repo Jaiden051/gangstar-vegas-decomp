@@ -5348,19 +5348,15 @@ void hkQuaterniond::setFromEulerAngles(double *a1, double *a2, double *a3, doubl
 // ----------------------------------------------------------------------------
 void hkQuaterniond::setFromEulerAngles(hkQuaterniond::Self *self, double a2, double a3, double a4)
 {
-  typedef double _g4_t_v4;
-  typedef double _g4_t_v5;
-  typedef double _g4_t_v6[2];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v4)) > _g4_s0 ? (8u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v5)) > _g4_s1 ? (16u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v6)) > _g4_s2 ? (24u + sizeof(_g4_t_v6)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 8u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 16u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 24u);
+  union {
+    alignas(8) uint8_t _g4_raw[32];
+    double _m0;
+    struct { uint8_t _p[8]; double _m; } _s1;
+    struct { uint8_t _p[16]; double _m[2]; } _s2;
+  } _g4_u0;
+  double &v4 = _g4_u0._m0;
+  double &v5 = _g4_u0._s1._m;
+  double (&v6)[2] = _g4_u0._s2._m;
 
   v6[0] = a4;
   v5 = a3;

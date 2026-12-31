@@ -56,22 +56,10 @@ int gameswf::VideoStreamInstance::display(gameswf::VideoStreamInstance::Self *se
   gameswf::VideoHandler::Self *VideoHandler;
   int v3;
   float v4; // xmm2_4
-  typedef uint8_t _g4_t_v5[4];
-  typedef float _g4_t_v6[4];
-  typedef uint32_t _g4_t_v7[6];
-  typedef float _g4_t_v8[11];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (4u + sizeof(_g4_t_v5)) > _g4_s0 ? (4u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v6)) > _g4_s1 ? (8u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v7)) > _g4_s2 ? (24u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v8)) > _g4_s3 ? (48u + sizeof(_g4_t_v8)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 24u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 48u);
+  alignas(4) uint8_t v5[4];
+  alignas(8) float v6[4];
+  alignas(8) uint32_t v7[6];
+  alignas(16) float v8[11];
 
   result = *((uint32_t *)self + 55);
   if ( result != 0 )
