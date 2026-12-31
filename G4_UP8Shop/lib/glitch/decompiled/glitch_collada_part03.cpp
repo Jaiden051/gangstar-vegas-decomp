@@ -646,49 +646,25 @@ uint32_t *glitch::collada::CRootSceneNode::addLodSelector(uint32_t *a1, int *a2,
   char v15; // si
   int v16;
   volatile int32_t *v17;
-  typedef int _g4_t_v18;
-  typedef uint32_t *_g4_t_v19;
-  typedef uint32_t *_g4_t_v20;
-  typedef uint32_t *_g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef uint32_t *_g4_t_v23;
-  typedef uint32_t *_g4_t_v24;
-  typedef uint32_t *_g4_t_v25;
-  typedef uint32_t *_g4_t_v26;
-  typedef uint32_t _g4_t_v27[3];
-  typedef uint32_t *_g4_t_v28;
-  typedef unsigned int _g4_t_v29;
-  typedef volatile int32_t *_g4_t_v30;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v18)) > _g4_s0 ? (4u + sizeof(_g4_t_v18)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v19)) > _g4_s1 ? (4u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v20)) > _g4_s2 ? (4u + sizeof(_g4_t_v20)) : _g4_s2,
-    _g4_s4 = (4u + sizeof(_g4_t_v21)) > _g4_s3 ? (4u + sizeof(_g4_t_v21)) : _g4_s3,
-    _g4_s5 = (4u + sizeof(_g4_t_v22)) > _g4_s4 ? (4u + sizeof(_g4_t_v22)) : _g4_s4,
-    _g4_s6 = (4u + sizeof(_g4_t_v23)) > _g4_s5 ? (4u + sizeof(_g4_t_v23)) : _g4_s5,
-    _g4_s7 = (8u + sizeof(_g4_t_v24)) > _g4_s6 ? (8u + sizeof(_g4_t_v24)) : _g4_s6,
-    _g4_s8 = (12u + sizeof(_g4_t_v25)) > _g4_s7 ? (12u + sizeof(_g4_t_v25)) : _g4_s7,
-    _g4_s9 = (12u + sizeof(_g4_t_v26)) > _g4_s8 ? (12u + sizeof(_g4_t_v26)) : _g4_s8,
-    _g4_s10 = (16u + sizeof(_g4_t_v27)) > _g4_s9 ? (16u + sizeof(_g4_t_v27)) : _g4_s9,
-    _g4_s11 = (28u + sizeof(_g4_t_v28)) > _g4_s10 ? (28u + sizeof(_g4_t_v28)) : _g4_s10,
-    _g4_s12 = (32u + sizeof(_g4_t_v29)) > _g4_s11 ? (32u + sizeof(_g4_t_v29)) : _g4_s11,
-    _g4_s13 = (36u + sizeof(_g4_t_v30)) > _g4_s12 ? (36u + sizeof(_g4_t_v30)) : _g4_s12
+  union {
+    int v18;
+    uint32_t *v19;
+    uint32_t *v20;
+    uint32_t *v21;
+    int v22;
+    uint32_t *v23;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s13];
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 4u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 4u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 4u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 4u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 4u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 4u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 8u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 12u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 12u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 16u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 28u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 32u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 36u);
+  uint32_t *v24;
+  union { uint32_t *v25; uint32_t *v26; };
+  alignas(16) uint32_t v27[3];
+  uint32_t *v28;
+  union {
+    alignas(16) uint8_t _g4_raw[8];
+    unsigned int _m0;
+    struct { uint8_t _p[4]; volatile int32_t *_m; } _s1;
+  } _g4_u0;
+  unsigned int &v29 = _g4_u0._m0;
+  volatile int32_t *&v30 = _g4_u0._s1._m;
 
   v3 = a1 + 92;
   v4 = (uint32_t *)a1[93];

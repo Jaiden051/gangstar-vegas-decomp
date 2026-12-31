@@ -6941,76 +6941,28 @@ gaia::BaseJSONServiceResponse::Self ** sub_4FBB90(uint32_t *a1)
   char *v25;
   char *v26;
   int v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int *_g4_t_v30;
-  typedef int *_g4_t_v31;
-  typedef int *_g4_t_v32;
-  typedef int *_g4_t_v33;
-  typedef int *_g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef gaia::BaseJSONServiceResponse::Self **_g4_t_v36;
-  typedef int *_g4_t_v37;
-  typedef int *_g4_t_v38;
-  typedef gaia::BaseJSONServiceResponse::Self *_g4_t_v39;
-  typedef Json::Value::Self *_g4_t_v40;
-  typedef uint32_t *_g4_t_v41;
-  typedef unsigned int _g4_t_v42;
-  typedef unsigned int _g4_t_i;
-  typedef uint32_t _g4_t_v44[3];
-  typedef char _g4_t_v45[4];
-  typedef char _g4_t_v46[4];
-  typedef int _g4_t_v47;
-  typedef int _g4_t_v48;
-  typedef uint32_t _g4_t_v49[7];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v28)) > _g4_s0 ? (0u + sizeof(_g4_t_v28)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v29)) > _g4_s1 ? (0u + sizeof(_g4_t_v29)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_v30)) > _g4_s2 ? (0u + sizeof(_g4_t_v30)) : _g4_s2,
-    _g4_s4 = (0u + sizeof(_g4_t_v31)) > _g4_s3 ? (0u + sizeof(_g4_t_v31)) : _g4_s3,
-    _g4_s5 = (0u + sizeof(_g4_t_v32)) > _g4_s4 ? (0u + sizeof(_g4_t_v32)) : _g4_s4,
-    _g4_s6 = (4u + sizeof(_g4_t_v33)) > _g4_s5 ? (4u + sizeof(_g4_t_v33)) : _g4_s5,
-    _g4_s7 = (8u + sizeof(_g4_t_v34)) > _g4_s6 ? (8u + sizeof(_g4_t_v34)) : _g4_s6,
-    _g4_s8 = (12u + sizeof(_g4_t_v35)) > _g4_s7 ? (12u + sizeof(_g4_t_v35)) : _g4_s7,
-    _g4_s9 = (20u + sizeof(_g4_t_v36)) > _g4_s8 ? (20u + sizeof(_g4_t_v36)) : _g4_s8,
-    _g4_s10 = (24u + sizeof(_g4_t_v37)) > _g4_s9 ? (24u + sizeof(_g4_t_v37)) : _g4_s9,
-    _g4_s11 = (24u + sizeof(_g4_t_v38)) > _g4_s10 ? (24u + sizeof(_g4_t_v38)) : _g4_s10,
-    _g4_s12 = (28u + sizeof(_g4_t_v39)) > _g4_s11 ? (28u + sizeof(_g4_t_v39)) : _g4_s11,
-    _g4_s13 = (32u + sizeof(_g4_t_v40)) > _g4_s12 ? (32u + sizeof(_g4_t_v40)) : _g4_s12,
-    _g4_s14 = (36u + sizeof(_g4_t_v41)) > _g4_s13 ? (36u + sizeof(_g4_t_v41)) : _g4_s13,
-    _g4_s15 = (40u + sizeof(_g4_t_v42)) > _g4_s14 ? (40u + sizeof(_g4_t_v42)) : _g4_s14,
-    _g4_s16 = (40u + sizeof(_g4_t_i)) > _g4_s15 ? (40u + sizeof(_g4_t_i)) : _g4_s15,
-    _g4_s17 = (44u + sizeof(_g4_t_v44)) > _g4_s16 ? (44u + sizeof(_g4_t_v44)) : _g4_s16,
-    _g4_s18 = (56u + sizeof(_g4_t_v45)) > _g4_s17 ? (56u + sizeof(_g4_t_v45)) : _g4_s17,
-    _g4_s19 = (60u + sizeof(_g4_t_v46)) > _g4_s18 ? (60u + sizeof(_g4_t_v46)) : _g4_s18,
-    _g4_s20 = (64u + sizeof(_g4_t_v47)) > _g4_s19 ? (64u + sizeof(_g4_t_v47)) : _g4_s19,
-    _g4_s21 = (68u + sizeof(_g4_t_v48)) > _g4_s20 ? (68u + sizeof(_g4_t_v48)) : _g4_s20,
-    _g4_s22 = (72u + sizeof(_g4_t_v49)) > _g4_s21 ? (72u + sizeof(_g4_t_v49)) : _g4_s21
+  union {
+    int v28;
+    int v29;
+    int *v30;
+    int *v31;
+    int *v32;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s22];
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 0u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 0u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 0u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 0u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 0u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 4u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 8u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 12u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 20u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 24u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 24u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 28u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 32u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 36u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 40u);
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 40u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 44u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 56u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 60u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 64u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 68u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 72u);
+  int *v33;
+  int *v34;
+  int v35;
+  gaia::BaseJSONServiceResponse::Self **v36;
+  union { int *v37; int *v38; };
+  gaia::BaseJSONServiceResponse::Self *v39;
+  Json::Value::Self *v40;
+  uint32_t *v41;
+  union { unsigned int v42; unsigned int i; };
+  uint32_t v44[3];
+  alignas(8) char v45[4];
+  alignas(4) char v46[4];
+  alignas(16) int v47;
+  int v48;
+  alignas(8) uint32_t v49[7];
 
   v49[3] = (uint32_t)(uintptr_t)(&a1);
   v41 = a1;
@@ -27173,25 +27125,11 @@ int sub_52DC00(int a1)
   int v3;
   int v4;
   int Instance;
-  typedef g4_cxa_guard_t *_g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11[8];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (66u + sizeof(_g4_t_v8)) > _g4_s1 ? (66u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (68u + sizeof(_g4_t_v9)) > _g4_s2 ? (68u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (72u + sizeof(_g4_t_v10)) > _g4_s3 ? (72u + sizeof(_g4_t_v10)) : _g4_s3,
-    _g4_s5 = (76u + sizeof(_g4_t_v11)) > _g4_s4 ? (76u + sizeof(_g4_t_v11)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 66u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 68u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 72u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 76u);
+  g4_cxa_guard_t *v7;
+  int v8;
+  int v9;
+  alignas(8) int v10;
+  int v11[8];
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v11), (char *)&unk_1B15112, (int)(uintptr_t)(&v8) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10), (char *)&unk_1B15112, (int)(uintptr_t)(&v8));
