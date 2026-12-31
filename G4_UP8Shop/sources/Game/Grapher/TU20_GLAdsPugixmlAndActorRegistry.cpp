@@ -23641,19 +23641,9 @@ int sub_B930F0(int a1, uint32_t *a2)
   unsigned int v8;
   unsigned int *v9;
   unsigned int v10;
-  typedef unsigned int *_g4_t_v12;
-  typedef char _g4_t_v13;
-  typedef uint32_t _g4_t_v14[6];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v12)) > _g4_s0 ? (12u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (31u + sizeof(_g4_t_v13)) > _g4_s1 ? (31u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v14)) > _g4_s2 ? (32u + sizeof(_g4_t_v14)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 31u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 32u);
+  unsigned int *v12;
+  char v13;
+  alignas(16) uint32_t v14[6];
 
   v2 = ((int32_t)(a2[5] - a2[4])) >> 2;
   if ( v2 > 0xFE )
@@ -26454,28 +26444,12 @@ int sub_B9ACB0(int a1)
   int *v31;
   void *v32;
   int *v33;
-  typedef g4_cxa_guard_t *_g4_t_v34;
-  typedef float _g4_t_obj;
-  typedef char _g4_t_v36;
-  typedef char _g4_t_v37;
-  typedef g4_cxa_guard_t *_g4_t_v38;
-  typedef uint32_t *_g4_t_v39;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v34)) > _g4_s0 ? (0u + sizeof(_g4_t_v34)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_obj)) > _g4_s1 ? (4u + sizeof(_g4_t_obj)) : _g4_s1,
-    _g4_s3 = (38u + sizeof(_g4_t_v36)) > _g4_s2 ? (38u + sizeof(_g4_t_v36)) : _g4_s2,
-    _g4_s4 = (39u + sizeof(_g4_t_v37)) > _g4_s3 ? (39u + sizeof(_g4_t_v37)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v38)) > _g4_s4 ? (40u + sizeof(_g4_t_v38)) : _g4_s4,
-    _g4_s6 = (60u + sizeof(_g4_t_v39)) > _g4_s5 ? (60u + sizeof(_g4_t_v39)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 0u);
-  _g4_t_obj &obj = *reinterpret_cast<_g4_t_obj *>(_g4_sf + 4u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 38u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 39u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 40u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 60u);
+  g4_cxa_guard_t *v34;
+  float obj;
+  char v36;
+  char v37;
+  g4_cxa_guard_t *v38;
+  uint32_t *v39;
 
   dword_20D6858 = 0;
   dword_20D6854 = 0;
