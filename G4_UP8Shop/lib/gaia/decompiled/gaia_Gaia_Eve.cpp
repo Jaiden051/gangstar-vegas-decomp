@@ -19,19 +19,9 @@ gaia::Gaia_Eve::Self * gaia::Gaia_Eve::Construct(gaia::Gaia_Eve::Self *self)
   void *v2;
   gaia::Gaia_Eve::Self *result;
   void *v4;
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v5)) > _g4_s0 ? (4u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v6)) > _g4_s1 ? (8u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v7)) > _g4_s2 ? (12u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
+  int v5;
+  alignas(8) int v6;
+  int v7[4];
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v6), "eve.gameloft.com:20001", (int)(uintptr_t)(&v5));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v7), "Eve doesn't need clientID", (int)(uintptr_t)(&v5) + 1);
