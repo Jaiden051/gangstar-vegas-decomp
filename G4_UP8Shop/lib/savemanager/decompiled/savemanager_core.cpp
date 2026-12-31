@@ -649,31 +649,18 @@ int savemanager::SaveGameManager::UploadTableOfContents(int a1, Json::Value::Sel
   void *v5;
   void *v6;
   void *v7;
-  typedef gaia::Gaia::Self *_g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef void (**_g4_t_v14)(Json::FastWriter::Self *);
-  typedef int _g4_t_v15;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v9)) > _g4_s0 ? (12u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (18u + sizeof(_g4_t_v10)) > _g4_s1 ? (18u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v11)) > _g4_s2 ? (24u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v12)) > _g4_s3 ? (28u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v13)) > _g4_s4 ? (32u + sizeof(_g4_t_v13)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v14)) > _g4_s5 ? (36u + sizeof(_g4_t_v14)) : _g4_s5,
-    _g4_s7 = (40u + sizeof(_g4_t_v15)) > _g4_s6 ? (40u + sizeof(_g4_t_v15)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 18u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 24u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 32u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 36u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 40u);
+  gaia::Gaia::Self *v9;
+  int v10;
+  alignas(8) int v11;
+  int v12;
+  alignas(16) int v13;
+  union {
+    alignas(4) uint8_t _g4_raw[12];
+    void (**_m0)(Json::FastWriter::Self *);
+    struct { uint8_t _p[4]; int _m; } _s1;
+  } _g4_u0;
+  void (**&v14)(Json::FastWriter::Self *) = _g4_u0._m0;
+  int &v15 = _g4_u0._s1._m;
 
   Json::FastWriter::Construct((Json::FastWriter::Self *)&v14);
   Json::FastWriter::write((Json::FastWriter::Self *)&v11, (const Json::Value::Self *)&v14, a2);

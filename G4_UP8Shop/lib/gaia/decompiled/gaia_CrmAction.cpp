@@ -508,37 +508,14 @@ int gaia::CrmAction::CheckMathConditions(gaia::CrmAction::Self *self, const Json
   void *v13;
   void *v14;
   void *v15;
-  typedef char *_g4_t_delim;
-  typedef char *_g4_t_delima;
-  typedef uint8_t _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef char *_g4_t_v21;
-  typedef char *_g4_t_src;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25[8];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (8u + sizeof(_g4_t_delim)) > _g4_s0 ? (8u + sizeof(_g4_t_delim)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_delima)) > _g4_s1 ? (8u + sizeof(_g4_t_delima)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v19)) > _g4_s2 ? (16u + sizeof(_g4_t_v19)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v20)) > _g4_s3 ? (36u + sizeof(_g4_t_v20)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v21)) > _g4_s4 ? (44u + sizeof(_g4_t_v21)) : _g4_s4,
-    _g4_s6 = (48u + sizeof(_g4_t_src)) > _g4_s5 ? (48u + sizeof(_g4_t_src)) : _g4_s5,
-    _g4_s7 = (52u + sizeof(_g4_t_v23)) > _g4_s6 ? (52u + sizeof(_g4_t_v23)) : _g4_s6,
-    _g4_s8 = (56u + sizeof(_g4_t_v24)) > _g4_s7 ? (56u + sizeof(_g4_t_v24)) : _g4_s7,
-    _g4_s9 = (60u + sizeof(_g4_t_v25)) > _g4_s8 ? (60u + sizeof(_g4_t_v25)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_delim &delim = *reinterpret_cast<_g4_t_delim *>(_g4_sf + 8u);
-  _g4_t_delima &delima = *reinterpret_cast<_g4_t_delima *>(_g4_sf + 8u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 16u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 36u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 44u);
-  _g4_t_src &src = *reinterpret_cast<_g4_t_src *>(_g4_sf + 48u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 52u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 56u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 60u);
+  union { char *delim; char *delima; };
+  uint8_t v19;
+  int v20;
+  char *v21;
+  alignas(16) char *src;
+  int v23;
+  alignas(8) int v24;
+  int v25[8];
 
   v3 = 0;
   v19 = 1;

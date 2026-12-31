@@ -3150,37 +3150,15 @@ int hkpConstraintDrawer::drawPivots(hkpConstraintDrawer::Self *self, int a2, int
 // ----------------------------------------------------------------------------
 int hkpConstraintDrawer::drawBodyFrames(hkpConstraintDrawer::Self *self, int a2, int a3)
 {
-  typedef unsigned int _g4_t_v5;
-  typedef unsigned int _g4_t_v6;
-  typedef unsigned int _g4_t_v7;
-  typedef g4_int128_t _g4_t_v8;
-  typedef g4_int128_t _g4_t_v9;
-  typedef g4_int128_t _g4_t_v10;
-  typedef g4_int128_t _g4_t_v11;
-  typedef g4_int128_t _g4_t_v12;
-  typedef uint32_t _g4_t_v13[7];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v6)) > _g4_s1 ? (4u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v7)) > _g4_s2 ? (8u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v8)) > _g4_s3 ? (16u + sizeof(_g4_t_v8)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v9)) > _g4_s4 ? (32u + sizeof(_g4_t_v9)) : _g4_s4,
-    _g4_s6 = (48u + sizeof(_g4_t_v10)) > _g4_s5 ? (48u + sizeof(_g4_t_v10)) : _g4_s5,
-    _g4_s7 = (64u + sizeof(_g4_t_v11)) > _g4_s6 ? (64u + sizeof(_g4_t_v11)) : _g4_s6,
-    _g4_s8 = (80u + sizeof(_g4_t_v12)) > _g4_s7 ? (80u + sizeof(_g4_t_v12)) : _g4_s7,
-    _g4_s9 = (96u + sizeof(_g4_t_v13)) > _g4_s8 ? (96u + sizeof(_g4_t_v13)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 32u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 48u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 64u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 80u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 96u);
+  unsigned int v5;
+  unsigned int v6;
+  unsigned int v7;
+  alignas(16) g4_int128_t v8;
+  alignas(16) g4_int128_t v9;
+  alignas(16) g4_int128_t v10;
+  alignas(16) g4_int128_t v11;
+  alignas(16) g4_int128_t v12;
+  alignas(16) uint32_t v13[7];
 
   v7 = hkColor::rgbFromFloats((hkColor::Self *)0x3F800000, 0x3F800000u, 0.0, 0x3F800000u);
   v6 = hkColor::rgbFromFloats((hkColor::Self *)0x3F800000, 0x3F000000u, 0.0, 0x3F800000u);

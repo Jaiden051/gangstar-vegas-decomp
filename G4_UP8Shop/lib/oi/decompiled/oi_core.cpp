@@ -235,19 +235,9 @@ unsigned int oi::OfflineStore::Refresh(oi::OfflineStore::Self *a1, int a2)
   unsigned int v2;
   int v4;
   void *v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef uint8_t _g4_t_v8[16];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v7)) > _g4_s1 ? (28u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v8)) > _g4_s2 ? (32u + sizeof(_g4_t_v8)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
+  int v6;
+  int v7;
+  alignas(16) uint8_t v8[16];
 
   glwebtools::JsonReader::Construct((glwebtools::JsonReader::Self *)v8);
   v2 = glwebtools::JsonReader::parse((glwebtools::Json::Value::Self *)v8, a2);

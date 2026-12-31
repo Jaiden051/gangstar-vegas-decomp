@@ -27529,40 +27529,21 @@ void sub_755340(int a1)
   const char *v15;
   uint32_t *v16;
   const char *v17;
-  typedef char *_g4_t_v18;
-  typedef const char *_g4_t_obja;
-  typedef sociallib::ClientSNSInterface::Self *_g4_t_obj;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef void *_g4_t_v24;
-  typedef char *_g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int *_g4_t_v27;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (4u + sizeof(_g4_t_v18)) > _g4_s0 ? (4u + sizeof(_g4_t_v18)) : _g4_s0,
-    _g4_s2 = (48u + sizeof(_g4_t_obja)) > _g4_s1 ? (48u + sizeof(_g4_t_obja)) : _g4_s1,
-    _g4_s3 = (48u + sizeof(_g4_t_obj)) > _g4_s2 ? (48u + sizeof(_g4_t_obj)) : _g4_s2,
-    _g4_s4 = (58u + sizeof(_g4_t_v21)) > _g4_s3 ? (58u + sizeof(_g4_t_v21)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v22)) > _g4_s4 ? (60u + sizeof(_g4_t_v22)) : _g4_s4,
-    _g4_s6 = (64u + sizeof(_g4_t_v23)) > _g4_s5 ? (64u + sizeof(_g4_t_v23)) : _g4_s5,
-    _g4_s7 = (68u + sizeof(_g4_t_v24)) > _g4_s6 ? (68u + sizeof(_g4_t_v24)) : _g4_s6,
-    _g4_s8 = (72u + sizeof(_g4_t_v25)) > _g4_s7 ? (72u + sizeof(_g4_t_v25)) : _g4_s7,
-    _g4_s9 = (76u + sizeof(_g4_t_v26)) > _g4_s8 ? (76u + sizeof(_g4_t_v26)) : _g4_s8,
-    _g4_s10 = (92u + sizeof(_g4_t_v27)) > _g4_s9 ? (92u + sizeof(_g4_t_v27)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 4u);
-  _g4_t_obja &obja = *reinterpret_cast<_g4_t_obja *>(_g4_sf + 48u);
-  _g4_t_obj &obj = *reinterpret_cast<_g4_t_obj *>(_g4_sf + 48u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 58u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 60u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 64u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 68u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 72u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 76u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 92u);
+  char *v18;
+  union { sociallib::ClientSNSInterface::Self *obj; const char *obja; };
+  int v21;
+  int v22;
+  alignas(16) int v23;
+  union {
+    alignas(4) uint8_t _g4_raw[12];
+    void *_m0;
+    struct { uint8_t _p[4]; char *_m; } _s1;
+    struct { uint8_t _p[8]; int _m; } _s2;
+  } _g4_u0;
+  void *&v24 = _g4_u0._m0;
+  char *&v25 = _g4_u0._s1._m;
+  int &v26 = _g4_u0._s2._m;
+  int *v27;
 
   v27 = &a1;
   if ( byte_20D13A8 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D13A8) != 0 )

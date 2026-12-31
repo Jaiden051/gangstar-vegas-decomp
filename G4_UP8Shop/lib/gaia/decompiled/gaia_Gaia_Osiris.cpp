@@ -231,40 +231,15 @@ int gaia::Gaia_Osiris::GetPictureFromUrl(gaia::Gaia_Osiris::Self *self, gaia::Ga
   int result;
   int v4;
   int Instance;
-  typedef int _g4_t_PictureFromUrl;
-  typedef int _g4_t_started;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef uint8_t _g4_t_v12[4];
-  typedef void *_g4_t_ptr;
-  typedef int _g4_t_v14;
-  typedef uint8_t _g4_t_v15[80];
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (12u + sizeof(_g4_t_PictureFromUrl)) > _g4_s0 ? (12u + sizeof(_g4_t_PictureFromUrl)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_started)) > _g4_s1 ? (12u + sizeof(_g4_t_started)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v8)) > _g4_s2 ? (16u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v9)) > _g4_s3 ? (20u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v10)) > _g4_s4 ? (24u + sizeof(_g4_t_v10)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v11)) > _g4_s5 ? (28u + sizeof(_g4_t_v11)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v12)) > _g4_s6 ? (32u + sizeof(_g4_t_v12)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_ptr)) > _g4_s7 ? (36u + sizeof(_g4_t_ptr)) : _g4_s7,
-    _g4_s9 = (40u + sizeof(_g4_t_v14)) > _g4_s8 ? (40u + sizeof(_g4_t_v14)) : _g4_s8,
-    _g4_s10 = (44u + sizeof(_g4_t_v15)) > _g4_s9 ? (44u + sizeof(_g4_t_v15)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_PictureFromUrl &PictureFromUrl = *reinterpret_cast<_g4_t_PictureFromUrl *>(_g4_sf + 12u);
-  _g4_t_started &started = *reinterpret_cast<_g4_t_started *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 20u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 24u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 32u);
-  _g4_t_ptr &ptr = *reinterpret_cast<_g4_t_ptr *>(_g4_sf + 36u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 40u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 44u);
+  union { int PictureFromUrl; int started; };
+  alignas(16) int v8;
+  int v9;
+  alignas(8) int v10;
+  int v11;
+  alignas(16) uint8_t v12[4];
+  void *ptr;
+  alignas(8) int v14;
+  alignas(4) uint8_t v15[80];
 
   gaia::Gaia::GetInstance();
   if ( (uint8_t)gaia::Gaia::IsInitialized() != 0 )

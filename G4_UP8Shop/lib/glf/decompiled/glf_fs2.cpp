@@ -3144,19 +3144,9 @@ glf::fs2::FileSystem::Self * glf::fs2::FileSystem::GetNormalized(glf::fs2::FileS
 // ----------------------------------------------------------------------------
 glf::fs2::FileSystem::Self * glf::fs2::FileSystem::MakeCanonical(glf::fs2::FileSystem::Self *self, const glf::fs2::Path::Self *a2, const glf::fs2::Path::Self *a3)
 {
-  typedef glf::fs2::Path::Self *_g4_t_v4;
-  typedef uint8_t _g4_t_v5[8];
-  typedef glf::Self *_g4_t_v6[6];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v4)) > _g4_s0 ? (4u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v5)) > _g4_s1 ? (28u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (36u + sizeof(_g4_t_v6)) > _g4_s2 ? (36u + sizeof(_g4_t_v6)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 28u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 36u);
+  glf::fs2::Path::Self *v4;
+  alignas(4) uint8_t v5[8];
+  glf::Self *v6[6];
 
   memset(v6, 0, 12);
   glf::fs2::FileSystem::MakeAbsolute((glf::fs2::FileSystem::Self *)v5, a2, a3);

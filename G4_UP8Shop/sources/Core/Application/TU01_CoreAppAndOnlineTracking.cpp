@@ -29850,46 +29850,22 @@ int sub_534870(uint32_t *a1, uint32_t *a2, int a3, char a4)
   int v11;
   int v12;
   int v13;
-  typedef gaia::Gaia::Self *_g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef uint8_t _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v20;
-  typedef uint32_t _g4_t_v21[3];
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (0u + sizeof(_g4_t_v14)) > _g4_s0 ? (0u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v15)) > _g4_s1 ? (44u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (48u + sizeof(_g4_t_v16)) > _g4_s2 ? (48u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v17)) > _g4_s3 ? (48u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (52u + sizeof(_g4_t_v18)) > _g4_s4 ? (52u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (78u + sizeof(_g4_t_v20)) > _g4_s5 ? (78u + sizeof(_g4_t_v20)) : _g4_s5,
-    _g4_s7 = (80u + sizeof(_g4_t_v21)) > _g4_s6 ? (80u + sizeof(_g4_t_v21)) : _g4_s6,
-    _g4_s8 = (92u + sizeof(_g4_t_v22)) > _g4_s7 ? (92u + sizeof(_g4_t_v22)) : _g4_s7,
-    _g4_s9 = (96u + sizeof(_g4_t_v23)) > _g4_s8 ? (96u + sizeof(_g4_t_v23)) : _g4_s8,
-    _g4_s10 = (100u + sizeof(_g4_t_v24)) > _g4_s9 ? (100u + sizeof(_g4_t_v24)) : _g4_s9,
-    _g4_s11 = (104u + sizeof(_g4_t_v25)) > _g4_s10 ? (104u + sizeof(_g4_t_v25)) : _g4_s10,
-    _g4_s12 = (108u + sizeof(_g4_t_v26)) > _g4_s11 ? (108u + sizeof(_g4_t_v26)) : _g4_s11
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s12];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 0u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 44u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 48u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 48u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 52u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 78u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 80u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 92u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 96u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 100u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 104u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 108u);
+  gaia::Gaia::Self *v14;
+  int v15;
+  union { int v17; uint8_t v16; };
+  int v18;
+  int v20;
+  alignas(16) uint32_t v21[3];
+  int v22;
+  alignas(16) int v23;
+  int v24;
+  union {
+    alignas(8) uint8_t _g4_raw[8];
+    int _m0;
+    struct { uint8_t _p[4]; int _m; } _s1;
+  } _g4_u0;
+  int &v25 = _g4_u0._m0;
+  int &v26 = _g4_u0._s1._m;
 
   v21[0] = (uint32_t)(uintptr_t)(&unk_213B814);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), "gllive.gameloft.com", (int)(uintptr_t)(&v20) + 1);

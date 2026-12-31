@@ -473,25 +473,13 @@ int gaia::Gaia_Hestia::DispatchDefaultConfig(int a1, int a2, char a3, int a4, in
   void *v10;
   uint32_t *v12;
   int Instance;
-  typedef oi::OfflineStore::Self *_g4_t_sa;
-  typedef char *_g4_t_s;
-  typedef gaia::ThreadManager::Self *_g4_t_sb;
-  typedef uint16_t _g4_t_v17[3];
-  typedef char _g4_t_v18[32];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_sa)) > _g4_s0 ? (0u + sizeof(_g4_t_sa)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_s)) > _g4_s1 ? (0u + sizeof(_g4_t_s)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_sb)) > _g4_s2 ? (0u + sizeof(_g4_t_sb)) : _g4_s2,
-    _g4_s4 = (38u + sizeof(_g4_t_v17)) > _g4_s3 ? (38u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v18)) > _g4_s4 ? (44u + sizeof(_g4_t_v18)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_sa &sa = *reinterpret_cast<_g4_t_sa *>(_g4_sf + 0u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 0u);
-  _g4_t_sb &sb = *reinterpret_cast<_g4_t_sb *>(_g4_sf + 0u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 38u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 44u);
+  union { char *s; oi::OfflineStore::Self *sa; gaia::ThreadManager::Self *sb; };
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[6]; uint16_t _m[3]; } _s0;
+  } _g4_u0;
+  uint16_t (&v17)[3] = _g4_u0._s0._m;
+  alignas(4) char v18[32];
 
   if ( a3 != 0 )
   {

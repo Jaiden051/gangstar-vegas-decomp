@@ -2768,16 +2768,8 @@ int glf::core::FromVoxArchive::getHashIndex(glf::core::FromVoxArchive::Self *sel
   int v7;
   int v8;
   unsigned int *v9;
-  typedef unsigned int _g4_t_v10[4];
-  typedef unsigned int _g4_t_v11[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v10)) > _g4_s0 ? (0u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v11)) > _g4_s1 ? (16u + sizeof(_g4_t_v11)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 0u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 16u);
+  alignas(16) unsigned int v10[4];
+  alignas(16) unsigned int v11[7];
 
   FilenameWithoutPath = s;
   if ( *((uint8_t *)self + 5) == 0 )

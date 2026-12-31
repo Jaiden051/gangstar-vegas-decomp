@@ -22460,28 +22460,11 @@ int sub_5811D0(int a1, int a2)
 {
   int result;
   int Instance;
-  typedef gaia::Gaia::Self *_g4_t_v4;
-  typedef int _g4_t_v5;
-  typedef int _g4_t_updated;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9[4];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v5)) > _g4_s1 ? (44u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_updated)) > _g4_s2 ? (44u + sizeof(_g4_t_updated)) : _g4_s2,
-    _g4_s4 = (54u + sizeof(_g4_t_v7)) > _g4_s3 ? (54u + sizeof(_g4_t_v7)) : _g4_s3,
-    _g4_s5 = (56u + sizeof(_g4_t_v8)) > _g4_s4 ? (56u + sizeof(_g4_t_v8)) : _g4_s4,
-    _g4_s6 = (60u + sizeof(_g4_t_v9)) > _g4_s5 ? (60u + sizeof(_g4_t_v9)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 44u);
-  _g4_t_updated &updated = *reinterpret_cast<_g4_t_updated *>(_g4_sf + 44u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 54u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 56u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 60u);
+  gaia::Gaia::Self *v4;
+  union { int v5; int updated; };
+  int v7;
+  alignas(8) int v8;
+  int v9[4];
 
   result = sub_564840((uint32_t *)a1, 12);
   if ( (uint8_t)result == 0 )
@@ -22603,34 +22586,12 @@ int sub_5817D0(int a1, int a2)
   gaia::Gaia::Self *v3;
   gaia::Gaia::Self *v4;
   int Instance;
-  typedef gaia::Gaia::Self *_g4_t_v6;
-  typedef gaia::Gaia::Self *_g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef gaia::Gaia::Self *_g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13[4];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v7)) > _g4_s1 ? (0u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (56u + sizeof(_g4_t_v8)) > _g4_s2 ? (56u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (56u + sizeof(_g4_t_v9)) > _g4_s3 ? (56u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v10)) > _g4_s4 ? (60u + sizeof(_g4_t_v10)) : _g4_s4,
-    _g4_s6 = (70u + sizeof(_g4_t_v11)) > _g4_s5 ? (70u + sizeof(_g4_t_v11)) : _g4_s5,
-    _g4_s7 = (72u + sizeof(_g4_t_v12)) > _g4_s6 ? (72u + sizeof(_g4_t_v12)) : _g4_s6,
-    _g4_s8 = (76u + sizeof(_g4_t_v13)) > _g4_s7 ? (76u + sizeof(_g4_t_v13)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 56u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 56u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 60u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 70u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 72u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 76u);
+  union { gaia::Gaia::Self *v6; gaia::Gaia::Self *v7; };
+  union { int v8; int v9; };
+  gaia::Gaia::Self *v10;
+  int v11;
+  alignas(8) int v12;
+  int v13[4];
 
   result = sub_564840((uint32_t *)a1, 7);
   if ( (uint8_t)result == 0 )
@@ -22714,19 +22675,9 @@ int sub_581D90(gaia::Gaia::Self *a1, int a2, int a3, int a4, int a5)
   int result;
   int v6;
   int Instance;
-  typedef gaia::Gaia::Self *_g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10[4];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v8)) > _g4_s0 ? (0u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (60u + sizeof(_g4_t_v9)) > _g4_s1 ? (60u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (64u + sizeof(_g4_t_v10)) > _g4_s2 ? (64u + sizeof(_g4_t_v10)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 0u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 60u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 64u);
+  gaia::Gaia::Self *v8;
+  int v9;
+  alignas(16) int v10[4];
 
   result = sub_564840(a1, 11);
   if ( (uint8_t)result == 0 )

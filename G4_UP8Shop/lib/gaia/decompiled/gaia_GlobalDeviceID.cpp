@@ -384,16 +384,12 @@ int gaia::GlobalDeviceID::AssignGlobalId(int a1, int a2, char **a3, char **a4, c
 // ----------------------------------------------------------------------------
 int gaia::GlobalDeviceID::Construct(gaia::BaseServiceManager::Self *a1, int a2, int a3)
 {
-  typedef int _g4_t_MaxParalelRequests;
-  typedef int _g4_t_v5[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_MaxParalelRequests)) > _g4_s0 ? (12u + sizeof(_g4_t_MaxParalelRequests)) : _g4_s0,
-    _g4_s2 = (27u + sizeof(_g4_t_v5)) > _g4_s1 ? (27u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_MaxParalelRequests &MaxParalelRequests = *reinterpret_cast<_g4_t_MaxParalelRequests *>(_g4_sf + 12u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 27u);
+  int MaxParalelRequests;
+  union {
+    alignas(16) uint8_t _g4_raw[27];
+    struct { uint8_t _p[11]; uint8_t _m[16]; } _s0;
+  } _g4_u0;
+  uint8_t (&v5)[16] = _g4_u0._s0._m;
 
   MaxParalelRequests = gaia::utils::GetMaxParalelRequests(15);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v5) + 1, "globalDeviceID", (int)(uintptr_t)(v5));

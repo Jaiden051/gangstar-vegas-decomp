@@ -18880,40 +18880,16 @@ glitch::video::CTextureManager::Self * glitch::video::CTextureManager::Construct
   int v54;
   glitch::video::CTextureManager::Self *v55;
   glitch::video::CTextureManager::Self *result;
-  typedef volatile int32_t *_g4_t_v57;
-  typedef volatile int32_t *_g4_t_v58;
-  typedef volatile int32_t *_g4_t_v59;
-  typedef volatile int32_t *_g4_t_v60;
-  typedef volatile int32_t *_g4_t_v61;
-  typedef volatile int32_t *_g4_t_v62;
-  typedef volatile int32_t *_g4_t_v63;
-  typedef volatile int32_t *_g4_t_v64;
-  typedef volatile int32_t *_g4_t_v65;
-  typedef glitch::video::CTextureManager::Self *_g4_t_v66;
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (0u + sizeof(_g4_t_v57)) > _g4_s0 ? (0u + sizeof(_g4_t_v57)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v58)) > _g4_s1 ? (16u + sizeof(_g4_t_v58)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v59)) > _g4_s2 ? (32u + sizeof(_g4_t_v59)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v60)) > _g4_s3 ? (48u + sizeof(_g4_t_v60)) : _g4_s3,
-    _g4_s5 = (64u + sizeof(_g4_t_v61)) > _g4_s4 ? (64u + sizeof(_g4_t_v61)) : _g4_s4,
-    _g4_s6 = (80u + sizeof(_g4_t_v62)) > _g4_s5 ? (80u + sizeof(_g4_t_v62)) : _g4_s5,
-    _g4_s7 = (96u + sizeof(_g4_t_v63)) > _g4_s6 ? (96u + sizeof(_g4_t_v63)) : _g4_s6,
-    _g4_s8 = (112u + sizeof(_g4_t_v64)) > _g4_s7 ? (112u + sizeof(_g4_t_v64)) : _g4_s7,
-    _g4_s9 = (128u + sizeof(_g4_t_v65)) > _g4_s8 ? (128u + sizeof(_g4_t_v65)) : _g4_s8,
-    _g4_s10 = (144u + sizeof(_g4_t_v66)) > _g4_s9 ? (144u + sizeof(_g4_t_v66)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 0u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 16u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 32u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 48u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 64u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 80u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 96u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 112u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 128u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 144u);
+  alignas(16) volatile int32_t *v57;
+  alignas(16) volatile int32_t *v58;
+  alignas(16) volatile int32_t *v59;
+  alignas(16) volatile int32_t *v60;
+  alignas(16) volatile int32_t *v61;
+  alignas(16) volatile int32_t *v62;
+  alignas(16) volatile int32_t *v63;
+  alignas(16) volatile int32_t *v64;
+  alignas(16) volatile int32_t *v65;
+  alignas(16) glitch::video::CTextureManager::Self *v66;
 
   v2 = (uint32_t *)opNewArray(0x84u);
   v3 = (uint32_t **)(v2 + 1);
@@ -22017,28 +21993,11 @@ int glitch::video::ITexture::map(volatile int32_t *a1, uint8_t a2, int a3, uint8
   size_t v11;
   int v12;
   int v13;
-  typedef bool _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef void (*_g4_t_v16)(volatile int32_t *, int, int, bool);
-  typedef char _g4_t_v17;
-  typedef char _g4_t_v18;
-  typedef int _g4_t_v19[4];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v14)) > _g4_s0 ? (12u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v15)) > _g4_s1 ? (16u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v16)) > _g4_s2 ? (24u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v17)) > _g4_s3 ? (24u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (31u + sizeof(_g4_t_v18)) > _g4_s4 ? (31u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v19)) > _g4_s5 ? (44u + sizeof(_g4_t_v19)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 16u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 24u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 24u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 31u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 44u);
+  bool v14;
+  int v15;
+  union { void (*v16)(volatile int32_t *, int, int, bool); char v17; };
+  char v18;
+  int v19[4];
 
   v4 = *((uint32_t *)a1 + 4);
   if ( *(uint8_t *)(v4 + 45) != 0 )

@@ -95,22 +95,15 @@ int glotv3::AsyncHTTPClient::HandleDelaySending(int a1, uint32_t *a2)
   unsigned int v3;
   unsigned int v4;
   glotv3::TrackingManager::Self *v6;
-  typedef unsigned int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef glotv3::TrackingManager::Self *_g4_t_v9;
-  typedef volatile int32_t *_g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v8)) > _g4_s1 ? (4u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v9)) > _g4_s2 ? (8u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v10)) > _g4_s3 ? (12u + sizeof(_g4_t_v10)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
+  alignas(16) unsigned int v7;
+  int v8;
+  union {
+    alignas(8) uint8_t _g4_raw[8];
+    glotv3::TrackingManager::Self *_m0;
+    struct { uint8_t _p[4]; volatile int32_t *_m; } _s1;
+  } _g4_u0;
+  glotv3::TrackingManager::Self *&v9 = _g4_u0._m0;
+  volatile int32_t *&v10 = _g4_u0._s1._m;
 
   v7 = 0;
   v2 = *(uint32_t *)(glotv3::system::ETS_HEADER_KEY_VALUE_DELIMITER - 12)

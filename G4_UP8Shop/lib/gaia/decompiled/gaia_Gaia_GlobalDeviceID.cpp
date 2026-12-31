@@ -126,19 +126,13 @@ int gaia::Gaia_GlobalDeviceID::Initialize(gaia::BaseServiceManager::Self **a1, i
   void *v5;
   gaia::BaseServiceManager::Self *v7;
   gaia::BaseServiceManager::Self *v8;
-  typedef gaia::BaseServiceManager::Self *_g4_t_v9;
-  typedef uint8_t _g4_t_v10[7];
-  typedef int _g4_t_v11[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v9)) > _g4_s0 ? (8u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (21u + sizeof(_g4_t_v10)) > _g4_s1 ? (21u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v11)) > _g4_s2 ? (28u + sizeof(_g4_t_v11)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 21u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
+  gaia::BaseServiceManager::Self *v9;
+  union {
+    alignas(16) uint8_t _g4_raw[12];
+    struct { uint8_t _p[5]; uint8_t _m[7]; } _s0;
+  } _g4_u0;
+  uint8_t (&v10)[7] = _g4_u0._s0._m;
+  int v11[4];
 
   glwebtools::Mutex::Lock((glwebtools::Mutex::Self *)a1);
   g4_std::string::assign_str(a1 + 3, a2);

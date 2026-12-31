@@ -890,25 +890,15 @@ int gaia::DownloadApplistJson()
   Json::Value::Self *v0;
   int v1;
   int Instance;
-  typedef uint8_t _g4_t_v4[5];
-  typedef gaia::Self *_g4_t_v5;
-  typedef char *_g4_t_v6;
-  typedef uint8_t _g4_t_v7[16];
-  typedef uint8_t _g4_t_v8[80];
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (15u + sizeof(_g4_t_v4)) > _g4_s0 ? (15u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v5)) > _g4_s1 ? (20u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v6)) > _g4_s2 ? (24u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v7)) > _g4_s3 ? (28u + sizeof(_g4_t_v7)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v8)) > _g4_s4 ? (44u + sizeof(_g4_t_v8)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 15u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 20u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 24u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 44u);
+  union {
+    alignas(16) uint8_t _g4_raw[20];
+    struct { uint8_t _p[15]; uint8_t _m[5]; } _s0;
+  } _g4_u0;
+  uint8_t (&v4)[5] = _g4_u0._s0._m;
+  gaia::Self *v5;
+  alignas(8) char *v6;
+  alignas(4) uint8_t v7[16];
+  alignas(4) uint8_t v8[80];
 
   gaia::GaiaRequest::Construct((gaia::GaiaRequest::Self *)v8);
   Json::Value::Construct_ea11a1e10((int)(uintptr_t)(v7), &dword_211A2D0);

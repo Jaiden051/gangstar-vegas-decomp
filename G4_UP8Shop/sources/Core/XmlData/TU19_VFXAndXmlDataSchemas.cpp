@@ -10225,22 +10225,10 @@ int sub_AB0B50(int a1, vox::EmitterHandle::Self *a2, float a3)
 float * sub_AB0BA0(float *a1, int a2, vox::EmitterHandle::Self *a3)
 {
   float *result;
-  typedef vox::VoxEngine::Self *_g4_t_v4;
-  typedef float _g4_t_v5;
-  typedef float _g4_t_v6;
-  typedef float _g4_t_v7[4];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (52u + sizeof(_g4_t_v5)) > _g4_s1 ? (52u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (56u + sizeof(_g4_t_v6)) > _g4_s2 ? (56u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (60u + sizeof(_g4_t_v7)) > _g4_s3 ? (60u + sizeof(_g4_t_v7)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 52u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 56u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 60u);
+  vox::VoxEngine::Self *v4;
+  float v5;
+  alignas(8) float v6;
+  float v7[4];
 
   result = a1;
   if ( *(uint8_t *)(a2 + 72) != 0 )
