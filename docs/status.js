@@ -16,14 +16,14 @@
 window.STATUS = {
   title: "Gangstar Vegas Decomp",
   subtitle: "Decompiled libGangstar4.so (v1.8.2f) running natively on Android (armeabi-v7a)",
-  updated: "2026-12-30",
+  updated: "2026-12-31",
   device: "Sony Xperia 1 III (Android 17)",
   repo: "https://github.com/Jaiden051/gangstar-vegas-decomp",
 
   // One-line headline shown in the big Metro tile at the top.
   headline: {
-    phase: "Phase 4 In Progress (84%) — 4,261 _g4_sf[] Unwrapped (3,109 left, -57.8%), 600 Hardware Tests PASS & 2,377 G4_PTR32 (-97.3%, 67 left!)",
-    summary: "Phase 4A is 100% done (0 / 1,411 zero-fill shims, 24 real bugs fixed). Phase 4B smashed past 4,260 _g4_sf[] frames unwrapped (4,261 unwrapped: 7,347 -> 3,109, -57.8% via 2,690+ x86-verified callee rules + x86-ELF demangled bounds extractor + Engine v8/U15 cross-offset unions, incl. Waves BV–CB unwrapping 147 more Tier2+Tier3A frames across 86 Zero-PCH files). Phase 4C achieved 100% extinction of g4_ptr32()/g4_u32()/g4_ptr32_i32() across ALL 43 helpers repo-wide AND smashed G4_PTR32 to 67 remaining (2,444 -> 67, -97.3% cleared, only 2 left in all of lib/!). Live Gameplay Phone Tests 556–600 ALL PASS on Sony Xperia 1 III (33.32 MiB stripped)."
+    phase: "Phase 4 In Progress (85%) — SMASHED UNDER 3,000 _g4_sf[] (2,998 left, 4,372 unwrapped = -59.3%), 608 Hardware Tests PASS & 67 G4_PTR32 (-97.3%!)",
+    summary: "Phase 4A is 100% done (0 / 1,411 zero-fill shims, 24 real bugs fixed). Phase 4B SMASHED UNDER 3,000 _g4_sf[] frames remaining (4,372 unwrapped: 7,370 -> 2,998, -59.3% via 3,150+ x86-verified callee rules, automated x86-ELF demangled C++ bounds extractor v1–v5, automated std::_Rb_tree / std::vector / std::list extractors, and Engine v8/U15 cross-offset unions — Waves CC–CJ unwrapped 114 more frames across 76 Zero-PCH files!). Phase 4C achieved 100% extinction of g4_ptr32()/g4_u32()/g4_ptr32_i32() across ALL 43 helpers repo-wide AND smashed G4_PTR32 to 67 remaining (2,444 -> 67, -97.3% cleared, only 2 left in all of lib/!). Live Gameplay Phone Tests 556–608 ALL PASS on Sony Xperia 1 III (33.32 MiB stripped)."
   },
 
   // Quick-fact Metro tiles under the headline.
@@ -33,9 +33,9 @@ window.STATUS = {
     { label: "Phase 2 classes",     value: "3,103 / 3,103", sub: "100.0% · 103 slices" },
     { label: "x86 data images",     value: "0 B",           sub: "rodata + rwdata retired" },
     { label: "Zero-fill shims",     value: "0 / 1,411",     sub: "100% cleared · 24 bugs fixed" },
-    { label: "Hardware tests",      value: "600",           sub: "Sony Xperia 1 III (live 3D)" },
-    { label: "Crashes / unmapped",  value: "0 / 0",         sub: "Live Gameplay Test 600 PASS" },
-    { label: "Git commits",         value: "784",           sub: "live from git history",       statKey: "totalCommits" },
+    { label: "Hardware tests",      value: "608",           sub: "Sony Xperia 1 III (live 3D)" },
+    { label: "Crashes / unmapped",  value: "0 / 0",         sub: "Live Gameplay Test 608 PASS" },
+    { label: "Git commits",         value: "793",           sub: "live from git history",       statKey: "totalCommits" },
     { label: "Target ABI",          value: "armeabi-v7a",   sub: "33.32 MiB stripped · 16 KB" }
   ],
 
@@ -69,8 +69,8 @@ window.STATUS = {
       phase: "Phase 4",
       name: "Clean C++",
       status: "progress",
-      percent: 84,
-      summary: "Phase 4A 100% done (0 / 1,411 zero-fill shims, 24 real bugs + 80-site opNewArray misroute fixed), Phase 4B smashed past 4,260 _g4_sf[] frames unwrapped (4,261 unwrapped: 7,347 -> 3,109, -57.8% via 2,690+ x86-verified callee rules + x86-ELF demangled bounds extractor + Engine v8/U15), Phase 4C shrank GlobalSymbols.h -73.8% (60,157 -> 15,732), DecompForwardDecls.h (48,328 -> 45,810), *LegacyDecls.h (24,394 -> 22,452), DecompStaticVars.cpp -50.9% (926 -> 455), achieved 100% EXTINCTION of g4_ptr32() (1,954 -> 0), g4_u32() (3,290 -> 0) and g4_ptr32_i32() (0 left) across ALL 43 helpers repo-wide, and burned down 2,377 G4_PTR32 markers (2,444 -> 67, -97.3%, only 2 left in all of lib/!). Live Gameplay Phone Tests 556–600 ALL PASS.",
+      percent: 85,
+      summary: "Phase 4A 100% done (0 / 1,411 zero-fill shims, 24 real bugs + 80-site opNewArray misroute fixed), Phase 4B SMASHED UNDER 3,000 _g4_sf[] frames remaining (4,372 unwrapped: 7,370 -> 2,998, -59.3% via 3,150+ x86-verified callee rules + automated x86-ELF v1–v5 & STL Rb_tree/vector/list extractors + Engine v8/U15), Phase 4C shrank GlobalSymbols.h -73.8% (60,157 -> 15,732), DecompForwardDecls.h (48,328 -> 45,810), *LegacyDecls.h (24,394 -> 22,452), DecompStaticVars.cpp -50.9% (926 -> 455), achieved 100% EXTINCTION of g4_ptr32() (1,954 -> 0), g4_u32() (3,290 -> 0) and g4_ptr32_i32() (0 left) across ALL 43 helpers repo-wide, and burned down 2,377 G4_PTR32 markers (2,444 -> 67, -97.3%, only 2 left in all of lib/!). Live Gameplay Phone Tests 556–608 ALL PASS.",
       doneWhen: "Code reads as normal C++ with zero 32-bit layout assumptions"
     }
   ],
@@ -124,7 +124,7 @@ window.STATUS = {
 
   // Current focus / next steps (rendered as clean non-red Metro tiles).
   nextSteps: [
-    { tag: "Phase 4B",   text: "Continue burning down emulated _g4_sf[] stack frames (3,109 left; 4,261 unwrapped = -57.8% via 2,690+ x86-verified callee rules + x86-ELF bounds extractor + Engine v8/U15 strict ISO C++14 POD unions)." },
+    { tag: "Phase 4B",   text: "Continue burning down emulated _g4_sf[] stack frames (2,998 left — under 3,000!; 4,372 unwrapped = -59.3% via 3,150+ x86-verified callee rules + x86-ELF v1–v5 & STL extractors + Engine v8/U15 strict ISO C++14 POD unions)." },
     { tag: "Phase 4C",   text: "Wrap up remaining 67 G4_PTR32 markers (2,377 cleared = -97.3%; 0 g4_ptr32(), 0 g4_u32(), 0 g4_ptr32_i32() left repo-wide!), and continue shrinking DecompForwardDecls.h (45,810 lines) & *LegacyDecls.h (22,452 lines)." },
     { tag: "Cleanup",    text: "Remove retired Phase 3 legacy source/table files (currently excluded in CMakeLists.txt pending user sign-off)." },
     { tag: "Minor note", text: "The 3D GANGSTAR VEGAS aerial title logo renders vertically flipped on androidultra (original x86 Gameloft device-family check in sub_64D8C0)." }
@@ -135,6 +135,7 @@ window.STATUS = {
 
   // Newest entries first.
   log: [
+    { date: "2026-12-31", text: "MILESTONE — SMASHED UNDER 3,000 _g4_sf[] (2,998 LEFT, 4,372 UNWRAPPED = -59.3%!) & PHASE 4 WAVES CC–CJ (37f38585..a7dd1fd6 — 114 MORE _g4_sf[] UNWRAPPED) — Live Gameplay Phone Tests 601–608 ALL PASS on Sony Xperia 1 III (0 crashes, 0 unmapped, 0 new tombstones, stripped libGangstar4.so down to 34,938,736 B / 33.32 MiB [-4.2 KB], 100% Zero-PCH, exact 149,901/149,901 non-thunk symbol parity): built automated std::_Rb_tree / std::vector / std::list sub_* extractors (298 exact node/stride rules) + x86-ELF demangled C++ bounds extractor v4–v5 (116 new rules covering gameswf::Transform/CharacterHandle, glwebtools::JsonReader/JsonWriter/UrlRequest/UrlResponse/PathArgument/SHA256_CTX, hkOArchive/hkStringPtr/hkSubString, vox::priority_bank/data_source::CreationSettings/ReverbHQParameters, marisa::LoudsTrie, CIndexedIrradiancePoint, grapher::PinInfo) + manual x86-verified Batches AD–AM (OpenSSL EVP/BIGNUM/ASN1/BIO/RAND, Havok, GLF, GameSwf, Glitch, Game), unwrapping 114 more _g4_sf[] frames across 76 files (3,109 -> 2,998 remaining, smashing under 3,000!)." },
     { date: "2026-12-31", text: "MILESTONE — 600 HARDWARE TESTS PASS & PHASE 4 WAVES BV–CB (ac8c7c48..d6ec4450 — 147 MORE _g4_sf[] UNWRAPPED [4,261 UNWRAPPED, 3,109 LEFT, -57.8%!]) — Live Gameplay Phone Tests 594–600 ALL PASS on Sony Xperia 1 III (0 crashes, 0 unmapped, 0 new tombstones, stripped libGangstar4.so down to 34,942,896 B / 33.32 MiB [-4.7 KB], 100% Zero-PCH, exact 149,901/149,901 non-thunk symbol parity): added manual x86-verified Batches W–Z + AC plus a new automated x86-ELF demangled C++ callee bounds extractor (llvm-nm + llvm-cxxfilt on build_work/lib/x86/libGangstar4.so with strict same-arity overload veto and reference-only pointer guards, harvesting 582 new verified C++ parameter & self bounds across Batches AA–AC), unwrapping 147 more _g4_sf[] frames across 86 files (3,256 -> 3,109 remaining, smashing under 3,200!)." },
     { date: "2026-12-30", text: "PHASE 4 WAVES BT–BU (8e346521..731c7ad4 — SMASHED PAST 4,100 _g4_sf[] UNWRAPPED [4,114 UNWRAPPED, 3,256 LEFT, -55.8%!]) — Live Gameplay Phone Tests 592–593 ALL PASS on Sony Xperia 1 III (0 crashes, 0 unmapped, 0 new tombstones, stripped libGangstar4.so down to 34,947,584 B / 33.33 MiB [-2.1 KB], 100% Zero-PCH, exact 149,901/149,901 non-thunk symbol parity): added 26 x86-verified Batch U + Batch V callee rules targeting Tier2 + Tier3A_overlap (gameswf::ASValue::setString, boost::system::system_error::Construct, glf::fs2::Path::opDivAssign, g4_std::opEq_35f83b, glotv3::EventOfError::s_OfType, SingletonMutexedProcessor::QueueForWriting, GlWebTools::CreateUrlRequest, sub_5C9D10, sub_6629D0, sub_8FAA50, Gaia_Osiris::GetAccessToken, vox::VoxEngine::GetStatus/IsPlaying, Json::Value::getMemberNames, etc.) and unwrapped 43 more _g4_sf[] frames across 17 files (3,299 -> 3,256 remaining!)." },
     { date: "2026-12-30", text: "PHASE 4 WAVES BO–BS (45b2ddc6..bb2ba5e7 — SMASHED UNDER 3,300 _g4_sf[] [3,299 LEFT, 4,071 UNWRAPPED, -55.2%!] + G4_PTR32 DOWN TO 67 [-97.3%!]) — Live Gameplay Phone Tests 587–591 ALL PASS on Sony Xperia 1 III (0 crashes, 0 unmapped, 0 new tombstones, stripped libGangstar4.so 34,949,728 B / 33.33 MiB, 100% Zero-PCH across all 5 waves): (1) Wave BO (45b2ddc6, Test 587): replaced all 12 'int a1 = (int)(uintptr_t)self' locals with 'uint8_t *a1' across TU01, TU02, TU15 & TU16, clearing all 4 TUs to 0 G4_PTR32 (79 -> 67, -97.3% cleared!). (2) Waves BP, BQ & BS (85124db9, 52a240d1, bb2ba5e7, Tests 588, 589, 591): added 68 x86-verified Batch R/S/T callee rules (1,943 -> 2,011) and unwrapped 33 more _g4_sf[] frames across 21 files. (3) Wave BR (39e4ae20, Test 590): added Engine U15 support for __attribute__((aligned(1))) 8-byte scalars (uint64_t/int64_t/double, e.g. split gameswf::ASValue payloads) inside cross-offset POD unions via byte-backed aligned(1) typedef references, unwrapping 19 more _g4_sf[] frames across 7 files (3,351 -> 3,299 remaining, 4,071 unwrapped total!)." },
