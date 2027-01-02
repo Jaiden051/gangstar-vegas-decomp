@@ -38,7 +38,7 @@ struct WeaponShootData {
 
 struct WeaponAimData {
     Weapon  *m_owner;                                              // +0x368 (872) [+0x00]
-    uint32_t m_field04;                                            // +0x36c (876) [+0x04]
+    float    m_coneRange;                                          // +0x36c (876) [+0x04] (m_maxCone - m_minCone)
     float    m_minCone;                                            // +0x370 (880) [+0x08] XML "minCone" (0.0f)
     float    m_maxCone;                                            // +0x374 (884) [+0x0c] XML "maxCone" (0.0f)
     float    m_raycastOffset;                                      // +0x378 (888) [+0x10] XML "RaycastOffset" (0.0f)
@@ -65,6 +65,14 @@ struct WeaponAimData {
     float    m_step0;                                              // +0x3cc (972) [+0x64] XML "step0" (0.008f)
     float    m_stepInc;                                            // +0x3d0 (976) [+0x68] XML "stepInc" (0.008f)
     float    m_scale;                                              // +0x3d4 (980) [+0x6c] XML "scale" (0.5f)
+};
+
+// 12-byte sound behavior allocated via opNew(0xCu) in Weapon::PostLoadProperties (0x5b2500)
+struct WeaponSoundBehavior {
+    int32_t          m_ownerRelOffset;                             // +0x00 (v4 - weapon)
+    WeaponSoundData *m_soundData;                                  // +0x04 (&weapon->m_soundData)
+    bool             m_enabled;                                    // +0x08 (init true)
+    bool             m_isContinuousPlaying;                        // +0x09 (init false; +2 implicit pad)
 };
 
 // Componentized combat weapon entity (original: Weapon.cpp / TU03,
@@ -109,9 +117,9 @@ public:
     int32_t             m_field208;                                // +0x208 (520)
     G4SecureInt32       m_maxAmmo;                                 // +0x20c..+0x213 (524..531) [4 mod 8]
     uint32_t            m_field214;                                // +0x214 (532)
-    float               m_angle;                                   // +0x218 (536)
+    int32_t             m_angle;                                   // +0x218 (536) XML int32
     G4SecureInt32       m_clip;                                    // +0x21c..+0x223 (540..547) [4 mod 8]
-    float               m_radius;                                  // +0x224 (548)
+    int32_t             m_radius;                                  // +0x224 (548) XML int32
     uint32_t            m_field228;                                // +0x228 (552)
     float               m_invConeZoomTime;                         // +0x22c (556) (1.0f / m_coneZoomTime)
     float               m_coneZoomTime;                            // +0x230 (560)
@@ -121,7 +129,7 @@ public:
     int32_t             m_damage;                                  // +0x240 (576)
     int32_t             m_npcDamage;                               // +0x244 (580)
     float               m_collisionVelocityModifier;               // +0x248 (584)
-    float               m_shootFrequency;                          // +0x24c (588)
+    int32_t             m_shootFrequency;                          // +0x24c (588) XML int32 (cvtsi2ssl @ 0x5cf476)
     int32_t             m_ammoType;                                // +0x250 (592)
     uint32_t            m_damageFilterFlags;                       // +0x254 (596)
     uint32_t            m_weaponFlags;                             // +0x258 (600)
@@ -134,7 +142,7 @@ public:
     int32_t             m_npcMeleeDamage;                          // +0x274 (628)
     int32_t             m_npcMeleeFierceDamage;                    // +0x278 (632)
     uint32_t            m_field27C;                                // +0x27c (636)
-    float               m_meleeRange;                              // +0x280 (640)
+    int32_t             m_meleeRange;                              // +0x280 (640) XML int32
     float               m_targetingRange;                          // +0x284 (644)
     int32_t             m_threatFactor;                            // +0x288 (648)
     uint32_t            m_lastShootTimeMs;                         // +0x28c (652)

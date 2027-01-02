@@ -53,27 +53,27 @@ void WeaponShootBehaviorDefault::VerifyLayout()
     static_assert(sizeof(WeaponShootBehaviorDefault) == 0x24, "WeaponShootBehaviorDefault size mismatch");
     static_assert(alignof(WeaponShootBehaviorDefault) == 4, "WeaponShootBehaviorDefault align mismatch");
     static_assert(offsetof(WeaponShootBehaviorDefault, m_animTarget) == 0x10, "m_animTarget offset mismatch");
-    static_assert(offsetof(WeaponShootBehaviorDefault, m_ref18) == 0x18, "m_ref18 offset mismatch");
-    static_assert(offsetof(WeaponShootBehaviorDefault, m_ref1C) == 0x1c, "m_ref1C offset mismatch");
-    static_assert(offsetof(WeaponShootBehaviorDefault, m_ref20) == 0x20, "m_ref20 offset mismatch");
+    static_assert(offsetof(WeaponShootBehaviorDefault, m_weaponSceneNode) == 0x18, "m_weaponSceneNode offset mismatch");
+    static_assert(offsetof(WeaponShootBehaviorDefault, m_secondarySceneNode) == 0x1c, "m_secondarySceneNode offset mismatch");
+    static_assert(offsetof(WeaponShootBehaviorDefault, m_muzzleFlashNode) == 0x20, "m_muzzleFlashNode offset mismatch");
 }
 
 // Binary VA: 0x637270
 WeaponShootBehaviorDefault::WeaponShootBehaviorDefault(void *weapon)
     : IWeaponShootBehavior(weapon),
       m_animTarget(nullptr),
-      m_ref18(nullptr),
-      m_ref1C(nullptr),
-      m_ref20(nullptr)
+      m_weaponSceneNode(nullptr),
+      m_secondarySceneNode(nullptr),
+      m_muzzleFlashNode(nullptr)
 {
 }
 
 // Binary VA: 0x654850 (D1) / 0x654990 (D0)
 WeaponShootBehaviorDefault::~WeaponShootBehaviorDefault()
 {
-    sub_5EDFE0(&m_ref20);
-    sub_5EDFE0(&m_ref1C);
-    sub_5EDFE0(&m_ref18);
+    sub_5EDFE0(&m_muzzleFlashNode);
+    sub_5EDFE0(&m_secondarySceneNode);
+    sub_5EDFE0(&m_weaponSceneNode);
 }
 
 int32_t WeaponShootBehaviorDefault::vslot2_init(uint8_t flag)
@@ -329,20 +329,22 @@ void WeaponShootBehaviorProjectile::VerifyLayout()
 {
     static_assert(sizeof(WeaponShootBehaviorProjectile) == 0x34, "WeaponShootBehaviorProjectile size mismatch");
     static_assert(alignof(WeaponShootBehaviorProjectile) == 4, "WeaponShootBehaviorProjectile align mismatch");
-    static_assert(offsetof(WeaponShootBehaviorProjectile, m_projRef28) == 0x28, "m_projRef28 offset mismatch");
+    static_assert(offsetof(WeaponShootBehaviorProjectile, m_projectileRootNode) == 0x28, "m_projectileRootNode offset mismatch");
+    static_assert(offsetof(WeaponShootBehaviorProjectile, m_handDummyNode) == 0x2c, "m_handDummyNode offset mismatch");
+    static_assert(offsetof(WeaponShootBehaviorProjectile, m_flashDummyGunNode) == 0x30, "m_flashDummyGunNode offset mismatch");
 }
 
 // Binary VA: 0x637560
 WeaponShootBehaviorProjectile::WeaponShootBehaviorProjectile(void *weapon)
     : WeaponShootBehaviorDefault(weapon),
-      m_projRef28(nullptr)
+      m_projectileRootNode(nullptr)
 {
 }
 
 // Binary VA: 0x654920 (D1) / 0x6548b0 (D0)
 WeaponShootBehaviorProjectile::~WeaponShootBehaviorProjectile()
 {
-    sub_5EDFE0(&m_projRef28);
+    sub_5EDFE0(&m_projectileRootNode);
 }
 
 int32_t WeaponShootBehaviorProjectile::vslot2_init(uint8_t flag)
@@ -397,48 +399,48 @@ void WeaponShootBehaviorFlag8::VerifyLayout()
 {
     static_assert(sizeof(WeaponShootBehaviorFlag8) == 0x38, "WeaponShootBehaviorFlag8 size mismatch");
     static_assert(alignof(WeaponShootBehaviorFlag8) == 4, "WeaponShootBehaviorFlag8 align mismatch");
-    static_assert(offsetof(WeaponShootBehaviorFlag8, m_flag8Handle24) == 0x24, "m_flag8Handle24 offset mismatch");
-    static_assert(offsetof(WeaponShootBehaviorFlag8, m_flag8VecBegin) == 0x28, "m_flag8VecBegin offset mismatch");
-    static_assert(offsetof(WeaponShootBehaviorFlag8, m_flag8Index34) == 0x34, "m_flag8Index34 offset mismatch");
+    static_assert(offsetof(WeaponShootBehaviorFlag8, m_ownerObject) == 0x24, "m_ownerObject offset mismatch");
+    static_assert(offsetof(WeaponShootBehaviorFlag8, m_muzzleNodesBegin) == 0x28, "m_muzzleNodesBegin offset mismatch");
+    static_assert(offsetof(WeaponShootBehaviorFlag8, m_currentMuzzleIndex) == 0x34, "m_currentMuzzleIndex offset mismatch");
 }
 
 // Binary VA: 0x643680
 WeaponShootBehaviorFlag8::WeaponShootBehaviorFlag8(void *weapon)
     : WeaponShootBehaviorDefault(weapon),
-      m_flag8Handle24(0),
-      m_flag8VecBegin(nullptr),
-      m_flag8VecEnd(nullptr),
-      m_flag8VecCap(nullptr),
-      m_flag8Index34(-1)
+      m_ownerObject(0),
+      m_muzzleNodesBegin(nullptr),
+      m_muzzleNodesEnd(nullptr),
+      m_muzzleNodesCap(nullptr),
+      m_currentMuzzleIndex(-1)
 {
-    sub_6567A0(&m_flag8Handle24, 0);
+    sub_6567A0(&m_ownerObject, 0);
 }
 
 // Binary VA: 0x643a40 (D1) / 0x643b20 (D0)
 WeaponShootBehaviorFlag8::~WeaponShootBehaviorFlag8()
 {
-    uint32_t **begin = m_flag8VecBegin;
-    uint32_t **end = m_flag8VecEnd;
+    uint32_t **begin = m_muzzleNodesBegin;
+    uint32_t **end = m_muzzleNodesEnd;
     if (begin != end)
     {
         for (uint32_t **it = begin; it != end; ++it)
             sub_5EDFE0(it);
     }
-    m_flag8VecEnd = begin;
-    sub_6567A0(&m_flag8Handle24, 0);
+    m_muzzleNodesEnd = begin;
+    sub_6567A0(&m_ownerObject, 0);
 
-    uint32_t **begin2 = m_flag8VecBegin;
-    uint32_t **end2 = m_flag8VecEnd;
-    m_flag8Index34 = 0;
+    uint32_t **begin2 = m_muzzleNodesBegin;
+    uint32_t **end2 = m_muzzleNodesEnd;
+    m_currentMuzzleIndex = 0;
     if (begin2 != end2)
     {
         for (uint32_t **it = begin2; it != end2; ++it)
             sub_5EDFE0(it);
-        begin2 = m_flag8VecBegin;
+        begin2 = m_muzzleNodesBegin;
     }
     if (begin2 != nullptr)
         opDelete(begin2);
-    sub_6567A0(&m_flag8Handle24, 0);
+    sub_6567A0(&m_ownerObject, 0);
 }
 
 uint32_t *WeaponShootBehaviorFlag8::vslot3_fire()
@@ -736,18 +738,20 @@ void WeaponAimBehaviorDefault::VerifyLayout()
 {
     static_assert(sizeof(WeaponAimBehaviorDefault) == 0x24, "WeaponAimBehaviorDefault size mismatch");
     static_assert(alignof(WeaponAimBehaviorDefault) == 4, "WeaponAimBehaviorDefault align mismatch");
-    static_assert(offsetof(WeaponAimBehaviorDefault, m_field10) == 0x10, "m_field10 offset mismatch");
-    static_assert(offsetof(WeaponAimBehaviorDefault, m_flag18) == 0x18, "m_flag18 offset mismatch");
-    static_assert(offsetof(WeaponAimBehaviorDefault, m_field1C) == 0x1c, "m_field1C offset mismatch");
+    static_assert(offsetof(WeaponAimBehaviorDefault, m_timeSinceLastAimMs) == 0x10, "m_timeSinceLastAimMs offset mismatch");
+    static_assert(offsetof(WeaponAimBehaviorDefault, m_wasFiredThisFrame) == 0x18, "m_wasFiredThisFrame offset mismatch");
+    static_assert(offsetof(WeaponAimBehaviorDefault, m_coneNormalized) == 0x1c, "m_coneNormalized offset mismatch");
+    static_assert(offsetof(WeaponAimBehaviorDefault, m_isAimComplete) == 0x21, "m_isAimComplete offset mismatch");
+    static_assert(offsetof(WeaponAimBehaviorDefault, m_isAimActive) == 0x22, "m_isAimActive offset mismatch");
 }
 
 // Binary VA: 0x6372c0
 WeaponAimBehaviorDefault::WeaponAimBehaviorDefault(void *weapon)
     : IWeaponAimBehavior(weapon),
-      m_field10(0),
-      m_field14(0),
-      m_flag18(0),
-      m_field1C(0)
+      m_timeSinceLastAimMs(0.0f),
+      m_coneStepPerShot(0.0f),
+      m_wasFiredThisFrame(false),
+      m_coneNormalized(0.0f)
 {
 }
 
@@ -875,9 +879,10 @@ void WeaponAimBehaviorType9::VerifyLayout()
 {
     static_assert(sizeof(WeaponAimBehaviorType9) == 0x48, "WeaponAimBehaviorType9 size mismatch");
     static_assert(alignof(WeaponAimBehaviorType9) == 4, "WeaponAimBehaviorType9 align mismatch");
-    static_assert(offsetof(WeaponAimBehaviorType9, m_type9Arg24) == 0x24, "m_type9Arg24 offset mismatch");
-    static_assert(offsetof(WeaponAimBehaviorType9, m_type9Vec28) == 0x28, "m_type9Vec28 offset mismatch");
-    static_assert(offsetof(WeaponAimBehaviorType9, m_type9Vec34) == 0x34, "m_type9Vec34 offset mismatch");
+    static_assert(offsetof(WeaponAimBehaviorType9, m_aimTarget) == 0x24, "m_aimTarget offset mismatch");
+    static_assert(offsetof(WeaponAimBehaviorType9, m_aimStartPos) == 0x28, "m_aimStartPos offset mismatch");
+    static_assert(offsetof(WeaponAimBehaviorType9, m_aimEndPos) == 0x34, "m_aimEndPos offset mismatch");
+    static_assert(offsetof(WeaponAimBehaviorType9, m_elapsedTimeMs) == 0x40, "m_elapsedTimeMs offset mismatch");
     static_assert(offsetof(WeaponAimBehaviorType9, m_type9Short44) == 0x44, "m_type9Short44 offset mismatch");
     static_assert(offsetof(WeaponAimBehaviorType9, m_type9Short46) == 0x46, "m_type9Short46 offset mismatch");
 }
@@ -885,8 +890,8 @@ void WeaponAimBehaviorType9::VerifyLayout()
 // Binary VA: 0x637300
 WeaponAimBehaviorType9::WeaponAimBehaviorType9(void *weapon)
     : WeaponAimBehaviorDefault(weapon),
-      m_type9Vec28{ 0.0f, 0.0f, 0.0f },
-      m_type9Vec34{ 0.0f, 0.0f, 0.0f },
+      m_aimStartPos{ 0.0f, 0.0f, 0.0f },
+      m_aimEndPos{ 0.0f, 0.0f, 0.0f },
       m_type9Short44(0xFFFFu),
       m_type9Short46(0xFFFFu)
 {

@@ -20,9 +20,13 @@
 #include "Game/CoreStates/ControlHandlers.h"
 #include "Game/CoreStates/CoreSubManagers.h"
 #include "Game/CoreStates/DebugTabsAndTweaks.h"
+#include "Game/Physics/PhysicsBodyCharacter.h"
+#include "Game/Physics/PhysicsVehicleBody.h"
 #include "Game/Rendering/SceneUserDataAndGameplayMisc.h"
+#include "Game/Vehicle/Vehicle.h"
 #include "TU17_CharacterAndAnimation.h"
 
+#include <cstddef>
 #include <cstring>
 #include <new>
 extern "C" void g4r_96c4e0(void);
@@ -1600,88 +1604,37 @@ int sub_965E60(uint32_t *a1, char a2)
 // ----------------------------------------------------------------------------
 int sub_965E90(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  unsigned int v1;
-  uint16_t *v2;
-  uint16_t *v3;
-  uint16_t *v4;
-  unsigned int v5;
-  uint16_t *v6;
-  bool v7;
+  auto *self = const_cast<Character *>(reinterpret_cast<const Character *>(a1_ptr));
 
-  v1 = 32;
-  v2 = (uint16_t *)(a1 + 1208);
-  *(uint32_t *)(a1 + 1272) = 0;
-  if ( ((a1 + 1208) & 1) != 0 )
+  self->m_navMeshCostCount = 0;
+  std::memset(self->m_navMeshCostFactors, 0, sizeof(self->m_navMeshCostFactors));
+  std::memset(self->m_navMeshCostFlags, 0, sizeof(self->m_navMeshCostFlags));
+
+  const bool isSpecialProfile = (self->m_navMeshProfile == 2);
+  self->m_navMeshCostCount = 5;
+  self->m_navMeshCostFlags[0] = 16;
+  self->m_navMeshCostFlags[1] = 32;
+  self->m_navMeshCostFlags[2] = 64;
+  self->m_navMeshCostFlags[3] = 128;
+  self->m_navMeshCostFlags[4] = 256;
+
+  if ( !isSpecialProfile || self->m_ignoreNavMeshCost )
   {
-    v2 = (uint16_t *)(a1 + 1209);
-    *(uint8_t *)(a1 + 1208) = 0;
-    LOWORD(v1) = 31;
-    if ( ((a1 + 1209) & 2) == 0 )
-      goto LABEL_3;
-  }
-  else if ( (((uint8_t)a1 - 72) & 2) == 0 )
-  {
-    goto LABEL_3;
-  }
-  *v2 = 0;
-  v1 -= 2;
-  ++v2;
-LABEL_3:
-  memset(v2, 0, 4 * (v1 >> 2));
-  v3 = &v2[2 * (v1 >> 2)];
-  if ( (v1 & 2) != 0 )
-    *v3++ = 0;
-  if ( (v1 & 1) != 0 )
-    *(uint8_t *)v3 = 0;
-  v4 = (uint16_t *)(a1 + 1240);
-  v5 = 32;
-  if ( ((a1 + 1240) & 1) != 0 )
-  {
-    v4 = (uint16_t *)(a1 + 1241);
-    *(uint8_t *)(a1 + 1240) = 0;
-    LOWORD(v5) = 31;
-    if ( ((a1 + 1241) & 2) == 0 )
-      goto LABEL_9;
-  }
-  else if ( (((uint8_t)a1 - 40) & 2) == 0 )
-  {
-    goto LABEL_9;
-  }
-  *v4 = 0;
-  v5 -= 2;
-  ++v4;
-LABEL_9:
-  memset(v4, 0, 4 * (v5 >> 2));
-  v6 = &v4[2 * (v5 >> 2)];
-  if ( (v5 & 2) != 0 )
-    *v6++ = 0;
-  if ( (v5 & 1) != 0 )
-    *(uint8_t *)v6 = 0;
-  v7 = *(uint32_t *)(a1 + 4296) == 2;
-  *(uint32_t *)(a1 + 1272) = 5;
-  *(uint32_t *)(a1 + 1240) = 16;
-  *(uint32_t *)(a1 + 1244) = 32;
-  *(uint32_t *)(a1 + 1248) = 64;
-  *(uint32_t *)(a1 + 1252) = 128;
-  *(uint32_t *)(a1 + 1256) = 256;
-  if ( !v7 || *(uint8_t *)(a1 + 3194) != 0 )
-  {
-    *(uint32_t *)(a1 + 1208) = 1065353216;
-    *(uint32_t *)(a1 + 1212) = 1065353216;
-    *(uint32_t *)(a1 + 1216) = 1065353216;
-    *(uint32_t *)(a1 + 1220) = 1065353216;
-    *(uint32_t *)(a1 + 1224) = 1065353216;
-    return 1065353216;
+    self->m_navMeshCostFactors[0] = 1.0f;
+    self->m_navMeshCostFactors[1] = 1.0f;
+    self->m_navMeshCostFactors[2] = 1.0f;
+    self->m_navMeshCostFactors[3] = 1.0f;
+    self->m_navMeshCostFactors[4] = 1.0f;
+    return COERCE_INT(1.0f);
   }
   else
   {
-    *(uint32_t *)(a1 + 1208) = 1203982336;
-    *(uint32_t *)(a1 + 1212) = 1120403456;
-    *(uint32_t *)(a1 + 1216) = 1065353216;
-    *(uint32_t *)(a1 + 1220) = 1065353216;
-    *(uint32_t *)(a1 + 1224) = 1067030938;
-    return 1067030938;
+    self->m_navMeshCostFactors[0] = 100000.0f;
+    self->m_navMeshCostFactors[1] = 100.0f;
+    self->m_navMeshCostFactors[2] = 1.0f;
+    self->m_navMeshCostFactors[3] = 1.0f;
+    self->m_navMeshCostFactors[4] = 1.2f;
+    return COERCE_INT(1.2f);
   }
 }
 
@@ -5621,127 +5574,113 @@ void sub_96CE30(int a1, int *a2)
 // ----------------------------------------------------------------------------
 void sub_96D020(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int v1;
-  int v2;
-  int v3;
-  uint32_t *v4;
-  uint32_t *src;
-  unsigned int v6;
-  int v7;
-  uint32_t *v8;
-  int v9;
-  int v10;
-  int v11;
-  char *v12;
-  unsigned int v13;
-  uint32_t *v14;
-  int v15;
-  unsigned int v16;
-  int v17;
-  int v18;
-  uint8_t *dest;
+  auto *self = const_cast<Character *>(reinterpret_cast<const Character *>(a1_ptr));
 
-  sub_C166A0(a1);
-  v1 = *(uint32_t *)(a1 + 1900);
-  if ( v1 < 0 || v1 >= (unsigned int)dword_20D95A0 )
-    *(uint32_t *)(a1 + 1900) = 0;
-  sub_C180F0((const void *)(uintptr_t)(a1), 1);
-  v2 = *(uint32_t *)(a1 + 476);
-  v3 = sub_A04BF0();
-  v17 = sub_C01ED0(v3, v2);
-  if ( v17 != a1 + 464 )
+  sub_C166A0(self);
+  const int32_t steeringId = self->m_steeringBehavior;
+  if ( steeringId < 0 || static_cast<unsigned int>(steeringId) >= static_cast<unsigned int>(dword_20D95A0) )
+    self->m_steeringBehavior = 0;
+
+  sub_C180F0(self, 1);
+
+  const int32_t animSetId = self->m_animationSet;
+  const int animMgr = sub_A04BF0();
+  const auto *srcAnimVec = reinterpret_cast<const G4VectorRaw *>(static_cast<uintptr_t>(sub_C01ED0(animMgr, animSetId)));
+  if ( srcAnimVec != &self->m_vec04 )
   {
-    dest = *(uint8_t **)(a1 + 464);
-    v4 = *(uint32_t **)(v17 + 4);
-    src = *(uint32_t **)v17;
-    v6 = ((int32_t)((int)(uintptr_t)(v4) - *(uint32_t *)v17)) >> 2;
-    v16 = v6;
-    if ( v6 <= ((int32_t)(*(uint32_t *)(a1 + 472) - (int)(uintptr_t)(dest))) >> 2 )
+    auto *dstStart = static_cast<uint8_t *>(self->m_vec04.m_start);
+    const auto *srcEnd = static_cast<const uint32_t *>(srcAnimVec->m_finish);
+    const auto *srcStart = static_cast<const uint32_t *>(srcAnimVec->m_start);
+    const unsigned int srcCount =
+      static_cast<unsigned int>(static_cast<int32_t>(reinterpret_cast<uintptr_t>(srcEnd) - reinterpret_cast<uintptr_t>(srcStart)) >> 2);
+    const unsigned int dstCap =
+      static_cast<unsigned int>(static_cast<int32_t>(reinterpret_cast<uintptr_t>(self->m_vec04.m_endOfStorage) - reinterpret_cast<uintptr_t>(dstStart)) >> 2);
+    uint8_t *newFinish = nullptr;
+    if ( srcCount <= dstCap )
     {
-      v12 = *(char **)(a1 + 468);
-      v13 = (v12 - (char *)(dest)) >> 2;
-      if ( v6 > v13 )
+      auto *dstFinish = static_cast<char *>(self->m_vec04.m_finish);
+      const unsigned int dstCount = static_cast<unsigned int>((dstFinish - reinterpret_cast<char *>(dstStart)) >> 2);
+      if ( srcCount > dstCount )
       {
-        v14 = &src[v13];
-        if ( v13 != 0 )
+        const uint32_t *srcTail = &srcStart[dstCount];
+        if ( dstCount != 0 )
         {
-          memmove(dest, src, 4 * v13);
-          v12 = *(char **)(a1 + 468);
-          dest = *(uint8_t **)(a1 + 464);
-          v4 = *(uint32_t **)(v17 + 4);
-          v14 = (uint32_t *)(*(uint32_t *)v17 + ((v12 - (char *)(dest)) & 0xFFFFFFFC));
+          std::memmove(dstStart, srcStart, 4 * dstCount);
+          dstFinish = static_cast<char *>(self->m_vec04.m_finish);
+          dstStart = static_cast<uint8_t *>(self->m_vec04.m_start);
+          srcEnd = static_cast<const uint32_t *>(srcAnimVec->m_finish);
+          srcTail = reinterpret_cast<const uint32_t *>(
+            reinterpret_cast<uintptr_t>(srcAnimVec->m_start) + ((dstFinish - reinterpret_cast<char *>(dstStart)) & 0xFFFFFFFCu));
         }
-        if ( v4 == v14 )
+        if ( srcEnd == srcTail )
         {
-          v10 = (int)(uintptr_t)(&dest[4 * v16]);
+          newFinish = &dstStart[4 * srcCount];
         }
         else
         {
           do
           {
-            if ( v12 != nullptr )
-              *(uint32_t *)v12 = *v14;
-            ++v14;
-            v12 += 4;
+            if ( dstFinish != nullptr )
+              *reinterpret_cast<uint32_t *>(dstFinish) = *srcTail;
+            ++srcTail;
+            dstFinish += 4;
           }
-          while ( v4 != v14 );
-          v10 = *(uint32_t *)(a1 + 464) + 4 * v16;
+          while ( srcEnd != srcTail );
+          newFinish = static_cast<uint8_t *>(self->m_vec04.m_start) + 4 * srcCount;
         }
       }
       else
       {
-        v10 = *(uint32_t *)(a1 + 464);
-        if ( v6 != 0 )
+        newFinish = static_cast<uint8_t *>(self->m_vec04.m_start);
+        if ( srcCount != 0 )
         {
-          memmove(dest, src, 4 * v6);
-          v10 = 4 * v16 + *(uint32_t *)(a1 + 464);
+          std::memmove(dstStart, srcStart, 4 * srcCount);
+          newFinish = static_cast<uint8_t *>(self->m_vec04.m_start) + 4 * srcCount;
         }
       }
     }
     else
     {
-      v7 = 0;
-      v18 = 0;
-      if ( v6 != 0 )
+      uint32_t *newBuf = nullptr;
+      size_t newBytes = 0;
+      if ( srcCount != 0 )
       {
-        v18 = 4 * v6;
-        v7 = sub_4EB830(4 * v6);
+        newBytes = 4 * srcCount;
+        newBuf = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_4EB830(newBytes)));
       }
-      if ( src != v4 )
+      if ( srcStart != srcEnd )
       {
-        v8 = (uint32_t *)v7;
+        uint32_t *dstIt = newBuf;
         do
         {
-          if ( v8 != nullptr )
-            *v8 = *src;
-          ++src;
-          ++v8;
+          if ( dstIt != nullptr )
+            *dstIt = *srcStart;
+          ++srcStart;
+          ++dstIt;
         }
-        while ( v4 != src );
+        while ( srcEnd != srcStart );
       }
-      v9 = *(uint32_t *)(a1 + 464);
-      if ( v9 != 0 )
-      {
-        v15 = v7;
-        sub_4EB870(v9);
-        v7 = v15;
-      }
-      *(uint32_t *)(a1 + 464) = v7;
-      v10 = v18 + v7;
-      *(uint32_t *)(a1 + 472) = v10;
+      void *oldBuf = self->m_vec04.m_start;
+      if ( oldBuf != nullptr )
+        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(oldBuf)));
+      self->m_vec04.m_start = newBuf;
+      newFinish = reinterpret_cast<uint8_t *>(newBuf) + newBytes;
+      self->m_vec04.m_endOfStorage = newFinish;
     }
-    *(uint32_t *)(a1 + 468) = v10;
+    self->m_vec04.m_finish = newFinish;
   }
-  v11 = *(uint32_t *)(a1 + 2844);
-  if ( v11 < 0 || v11 >= (unsigned int)dword_20D9820 )
-    *(uint32_t *)(a1 + 2844) = -1;
+
+  const int32_t parachuteId = self->m_parachuteInfo;
+  if ( parachuteId < 0 || static_cast<unsigned int>(parachuteId) >= static_cast<unsigned int>(dword_20D9820) )
+    self->m_parachuteInfo = -1;
+
   sub_6D4A30();
-  sub_6BA1E0(a1 + 2768);
-  if ( *(uint32_t *)(a1 + 3960) != 0 )
-    opDelete(*(void **)(a1 + 3960));
-  *(uint32_t *)(a1 + 3960) = 0;
-  *(uint32_t *)(a1 + 3964) = 1161527296;
+  // PhysicsCharacterStateInWaterInfo::setupToGameUnits() at Character+0xad0
+  sub_6BA1E0(static_cast<int>(reinterpret_cast<uintptr_t>(&self->m_inWaterMinDepth) - 4));
+  if ( self->m_enterVehicleTask != nullptr )
+    opDelete(self->m_enterVehicleTask);
+  self->m_enterVehicleTask = nullptr;
+  self->m_enterVehicleTimeout = 3000.0f;
 }
 
 // ----------------------------------------------------------------------------
@@ -7929,159 +7868,150 @@ int sub_9722F0(int a1, int a2)
 // ----------------------------------------------------------------------------
 char sub_972300(const void *a1_ptr, int a2)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  float v8; // xmm1_4
-  float v9; // xmm1_4
-  float v10; // xmm0_4
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  union { int v16; int v17; };
-  float v18;
-  uint32_t v19[3];
-  union {
-    alignas(8) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u0;
-  float &v20 = _g4_u0._m0;
-  float &v21 = _g4_u0._s1._m;
-  float &v22 = _g4_u0._s2._m;
+  auto *mgr = const_cast<WantedLevelManager *>(reinterpret_cast<const WantedLevelManager *>(a1_ptr));
+  const int dt = a2;
 
-  v2 = *(uint32_t *)(a1 + 52);
-  if ( v2 > 0 )
+  int ret = 0;
+  int32_t cooldown = mgr->m_cooldownTimer;
+  if ( cooldown > 0 )
   {
-    v3 = v2 - a2;
-    *(uint32_t *)(a1 + 52) = v3;
-    if ( v3 > 0 )
-      return v3;
-    *(uint8_t *)(a1 + 70) = 0;
+    ret = cooldown - dt;
+    mgr->m_cooldownTimer = ret;
+    if ( ret > 0 )
+      return static_cast<char>(ret);
+    mgr->m_isCoolingDown = false;
   }
-  if ( *(uint8_t *)(a1 + 71) != 0 )
+
+  if ( mgr->m_needsAnchorPos )
   {
-    v17 = sub_8F0680();
-    (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)v17 + 52))(v19, (uint32_t)(uintptr_t)(v17));
-    *(uint8_t *)(a1 + 71) = 0;
-    *(uint32_t *)(a1 + 80) = v19[0];
-    *(uint32_t *)(a1 + 84) = v19[1];
-    *(uint32_t *)(a1 + 88) = v19[2];
+    auto *player = reinterpret_cast<Character *>(static_cast<uintptr_t>(sub_8F0680()));
+    const G4Vec3f anchorPos = player->GetPosition();
+    mgr->m_needsAnchorPos = false;
+    mgr->m_lastKnownPlayerPos = anchorPos;
   }
-  v16 = sub_8F0680();
-  (*(void (**)(float *, uint32_t))(*(uint32_t *)v16 + 52))(&v20, (uint32_t)(uintptr_t)(v16));
-  v4 = dword_20D9490;
-  v18 = fsqrt(
-          (float)((float)((float)(v21 - *(float *)(a1 + 84)) * (float)(v21 - *(float *)(a1 + 84)))
-                + (float)((float)(v20 - *(float *)(a1 + 80)) * (float)(v20 - *(float *)(a1 + 80))))
-        + (float)((float)(v22 - *(float *)(a1 + 88)) * (float)(v22 - *(float *)(a1 + 88))));
-  v3 = sub_BDEDA0(a1 + 16);
-  v5 = 0;
-  if ( v3 >= 0 && v3 < (unsigned int)dword_20D94A0 )
+
+  auto *player = reinterpret_cast<Character *>(static_cast<uintptr_t>(sub_8F0680()));
+  const G4Vec3f playerPos = player->GetPosition();
+  const int wantedTable = dword_20D9490;
+  const float dy = playerPos.y - mgr->m_lastKnownPlayerPos.y;
+  const float dx = playerPos.x - mgr->m_lastKnownPlayerPos.x;
+  const float dz = playerPos.z - mgr->m_lastKnownPlayerPos.z;
+  const float distFromAnchor = fsqrt((dy * dy + dx * dx) + dz * dz);
+
+  ret = sub_BDEDA0(&mgr->m_wantedPoints);
+  int tableEntryOffset = 0;
+  if ( ret >= 0 && static_cast<unsigned int>(ret) < static_cast<unsigned int>(dword_20D94A0) )
   {
-    v3 = sub_BDEDA0(a1 + 16);
-    v5 = 60 * v3;
+    ret = sub_BDEDA0(&mgr->m_wantedPoints);
+    tableEntryOffset = 60 * ret;
   }
-  if ( (float)((float)*(int *)(v4 + v5 + 12) * 100.0) >= v18 )
+
+  int32_t starLevel = 0;
+  if ( static_cast<float>(*reinterpret_cast<const int *>(wantedTable + tableEntryOffset + 12)) * 100.0f >= distFromAnchor )
   {
-    *(uint8_t *)(a1 + 69) = 0;
-    *(uint32_t *)(a1 + 60) = 0;
-    *(uint32_t *)(a1 + 64) = 0;
-    v6 = *(uint32_t *)(a1 + 12);
+    mgr->m_isEvading = false;
+    mgr->m_decayTimerMs = 0.0f;
+    mgr->m_evasionTimerMs = 0.0f;
+    starLevel = mgr->m_currentStarLevel;
     goto LABEL_12;
   }
-  if ( *(uint8_t *)(a1 + 70) != 0 )
-    return v3;
-  v6 = *(uint32_t *)(a1 + 12);
-  if ( v6 > 0 )
+
+  if ( mgr->m_isCoolingDown )
+    return static_cast<char>(ret);
+
+  starLevel = mgr->m_currentStarLevel;
+  if ( starLevel > 0 )
   {
-    if ( *(uint8_t *)(a1 + 69) == 0 )
+    if ( !mgr->m_isEvading )
     {
-      if ( *(uint32_t *)(a1 + 28) == 0 )
+      if ( mgr->m_activePursuerCount == 0 )
       {
-        *(uint8_t *)(a1 + 69) = 1;
-        *(uint32_t *)(a1 + 64) = 0;
+        mgr->m_isEvading = true;
+        mgr->m_evasionTimerMs = 0.0f;
         goto LABEL_13;
       }
       goto LABEL_21;
     }
-    v9 = *(float *)(a1 + 64);
-LABEL_25:
-    v10 = 0.0;
-    if ( v6 < (unsigned int)dword_20D94A0 )
-      v10 = (float)(int)(float)((float)*(int *)(dword_20D9490 + 60 * v6 + 24) * *(float *)(a1 + 76));
-    goto LABEL_27;
+    const float evasionTimer = mgr->m_evasionTimerMs;
+    float evasionDuration = 0.0f;
+    if ( static_cast<unsigned int>(starLevel) < static_cast<unsigned int>(dword_20D94A0) )
+      evasionDuration = static_cast<float>(static_cast<int>(static_cast<float>(*reinterpret_cast<const int *>(dword_20D9490 + 60 * starLevel + 24)) * mgr->m_policeConnectionsMod));
+    if ( evasionTimer >= evasionDuration )
+      goto LABEL_EVADED;
+    mgr->m_evasionTimerMs = static_cast<float>(dt) * mgr->m_timeScale + evasionTimer;
+    goto LABEL_12;
   }
-  if ( *(uint8_t *)(a1 + 69) == 0 )
+
+  if ( !mgr->m_isEvading )
   {
 LABEL_21:
-    v8 = *(float *)(a1 + 60);
-    if ( v8 >= *(float *)(a1 + 56) )
+    const float decayTimer = mgr->m_decayTimerMs;
+    if ( decayTimer >= mgr->m_decayTimeoutMs )
     {
-      *(uint32_t *)(a1 + 44) = 0;
-      sub_971F80((uint32_t *)a1, 0);
-      *(uint32_t *)(a1 + 60) = 0;
-      v6 = *(uint32_t *)(a1 + 12);
+      mgr->m_crimeHeat = 0;
+      sub_971F80(reinterpret_cast<uint32_t *>(mgr), 0);
+      mgr->m_decayTimerMs = 0.0f;
+      starLevel = mgr->m_currentStarLevel;
     }
     else
     {
-      *(float *)(a1 + 60) = (float)((float)a2 * *(float *)(a1 + 36)) + v8;
+      mgr->m_decayTimerMs = static_cast<float>(dt) * mgr->m_timeScale + decayTimer;
     }
     goto LABEL_12;
   }
-  v9 = *(float *)(a1 + 64);
-  v10 = 0.0;
-  if ( v6 >= 0 )
-    goto LABEL_25;
-LABEL_27:
-  if ( v9 >= v10 )
+
   {
-    v11 = sub_BDEDA0(a1 + 16);
-    if ( v11 >= 0 && v11 < (unsigned int)dword_20D94A0 )
+    const float evasionTimer = mgr->m_evasionTimerMs;
+    float evasionDuration = 0.0f;
+    if ( starLevel >= 0 && static_cast<unsigned int>(starLevel) < static_cast<unsigned int>(dword_20D94A0) )
+      evasionDuration = static_cast<float>(static_cast<int>(static_cast<float>(*reinterpret_cast<const int *>(dword_20D9490 + 60 * starLevel + 24)) * mgr->m_policeConnectionsMod));
+    if ( evasionTimer < evasionDuration )
     {
-      v12 = sub_BDEDA0(a1 + 16);
-      if ( v12 > 0 && v12 < (unsigned int)dword_20D94A0 )
+      mgr->m_evasionTimerMs = static_cast<float>(dt) * mgr->m_timeScale + evasionTimer;
+      goto LABEL_12;
+    }
+  }
+
+LABEL_EVADED:
+  {
+    const int pointsLevel = sub_BDEDA0(&mgr->m_wantedPoints);
+    if ( pointsLevel >= 0 && static_cast<unsigned int>(pointsLevel) < static_cast<unsigned int>(dword_20D94A0) )
+    {
+      const int curPointsLevel = sub_BDEDA0(&mgr->m_wantedPoints);
+      if ( curPointsLevel > 0 && static_cast<unsigned int>(curPointsLevel) < static_cast<unsigned int>(dword_20D94A0) )
       {
-        v13 = *(uint32_t *)(dword_20D9490 + 60 * v12 + 56);
-        v14 = sub_8F0680();
-        sub_8F3C20(v14, v13, 1);
+        const int evadeStatId = *reinterpret_cast<const int *>(dword_20D9490 + 60 * curPointsLevel + 56);
+        const int playerAddr = sub_8F0680();
+        sub_8F3C20(playerAddr, evadeStatId, 1);
       }
     }
-    *(uint32_t *)(a1 + 44) = 0;
-    sub_971F80((uint32_t *)a1, 0);
-    *(uint8_t *)(a1 + 69) = 0;
-    *(uint8_t *)(a1 + 72) = 0;
-    *(uint32_t *)(a1 + 64) = 0;
-    v6 = *(uint32_t *)(a1 + 12);
+    mgr->m_crimeHeat = 0;
+    sub_971F80(reinterpret_cast<uint32_t *>(mgr), 0);
+    mgr->m_isEvading = false;
+    mgr->m_hasActiveAlert = false;
+    mgr->m_evasionTimerMs = 0.0f;
+    starLevel = mgr->m_currentStarLevel;
   }
-  else
-  {
-    *(float *)(a1 + 64) = (float)((float)a2 * *(float *)(a1 + 36)) + v9;
-  }
+
 LABEL_12:
-  if ( v6 <= 0 )
+  int escalationTimer;
+  if ( starLevel <= 0 )
   {
 LABEL_23:
-    *(uint32_t *)(a1 + 32) = 0;
-    v7 = 0;
+    mgr->m_escalationTimerMs = 0;
+    escalationTimer = 0;
     goto LABEL_14;
   }
 LABEL_13:
-  v7 = (int)(float)((float)((float)a2 * *(float *)(a1 + 36)) + (float)*(int *)(a1 + 32));
-  *(uint32_t *)(a1 + 32) = v7;
-  if ( v7 < 0 )
+  escalationTimer = static_cast<int>(static_cast<float>(dt) * mgr->m_timeScale + static_cast<float>(mgr->m_escalationTimerMs));
+  mgr->m_escalationTimerMs = escalationTimer;
+  if ( escalationTimer < 0 )
     goto LABEL_23;
 LABEL_14:
-  v3 = *(uint32_t *)(dword_20D9490 + 60 * v6 + 20);
-  if ( v3 != 0 && v7 >= v3 )
-    v3 = sub_971F80((uint32_t *)a1, v6 + 1);
-  return v3;
+  ret = *reinterpret_cast<const int *>(dword_20D9490 + 60 * starLevel + 20);
+  if ( ret != 0 && escalationTimer >= ret )
+    ret = sub_971F80(reinterpret_cast<uint32_t *>(mgr), starLevel + 1);
+  return static_cast<char>(ret);
 }
 
 // ----------------------------------------------------------------------------
@@ -25337,620 +25267,103 @@ int sub_99CEA0(int *a1)
 // ----------------------------------------------------------------------------
 int sub_99D0E0(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  uint32_t *v1;
-  char *v2;
-  uint32_t *v3;
-  bool v4;
-  uint32_t *v5;
-  char *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  char *v9;
-  uint32_t *v10;
-  uint32_t *v11;
-  char *v12;
-  uint32_t *v13;
-  uint32_t *v14;
-  char *v15;
-  uint32_t *v16;
-  uint32_t *v17;
-  char *v18;
-  uint32_t *v19;
-  uint32_t *v20;
-  char *v21;
-  uint32_t *v22;
-  uint32_t *v23;
-  char *v24;
-  uint32_t *v25;
-  uint32_t *v26;
-  char *v27;
-  uint32_t *v28;
-  uint32_t *v29;
-  char *v30;
-  uint32_t *v31;
-  char *v32;
-  uint32_t *v33;
-  uint32_t *v34;
-  char *v35;
-  uint32_t *v36;
-  char *v37;
-  uint32_t *v38;
-  uint32_t *v39;
-  char *v40;
-  uint32_t *v41;
-  uint32_t *v42;
-  char *v43;
-  uint32_t *v44;
-  uint32_t *v45;
-  char *v46;
-  uint32_t *v47;
-  uint32_t *v48;
-  char *v49;
-  uint32_t *v50;
-  uint32_t *v51;
-  char *v52;
-  uint32_t *v53;
-  uint32_t *v54;
-  char *v55;
-  uint32_t *v56;
-  uint32_t *v57;
-  char *v58;
-  uint32_t *v59;
-  uint32_t *v60;
-  char *v61;
-  uint32_t *v62;
-  uint32_t *v63;
-  char *v64;
-  uint32_t *v65;
-  uint32_t *v66;
-  char *v67;
-  uint32_t *v68;
-  uint32_t *v69;
-  char *v70;
-  uint32_t *v71;
-  uint32_t *v72;
-  char *v73;
-  uint32_t *v74;
-  uint32_t *v75;
-  char *v76;
-  uint32_t *v77;
-  uint32_t *v78;
-  char *v79;
-  uint32_t *v80;
-  uint32_t *v81;
-  char *v82;
-  uint32_t *v83;
-  uint32_t *v84;
-  char *v85;
-  uint32_t *v86;
-  uint32_t *v87;
-  char *v88;
-  uint32_t *v89;
-  uint32_t *v90;
-  char *v91;
-  uint32_t *v92;
-  uint32_t *v93;
-  char *v94;
-  uint32_t *v95;
-  uint32_t *v96;
-  char *v97;
-  uint32_t *v98;
-  uint32_t *v99;
-  char *v100;
-  union {
-    uint32_t *v102;
-    uint32_t *v103;
-    uint32_t *v104;
-    uint32_t *v105;
-    uint32_t *v106;
-    uint32_t *v107;
-  };
-  int v108;
-  int v109;
-  alignas(16) int v110;
-  int v111;
-  alignas(8) int v112;
-  int v113;
-  alignas(16) int v114;
-  int v115;
-  int64_t v116;
-  alignas(16) uint32_t *v117;
-  uint32_t *v118;
-  alignas(8) uint8_t v119[4];
-  alignas(4) uint8_t v120[4];
-  alignas(16) uint8_t v121[4];
-  alignas(4) uint8_t v122[4];
-  alignas(8) uint8_t v123[4];
-  alignas(4) uint8_t v124[32];
+  auto *self = const_cast<Character *>(reinterpret_cast<const Character *>(a1_ptr));
+  const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(self));
 
-  sub_C12D00((const void *)(uintptr_t)(a1));
-  HIDWORD(v116) = (uint32_t)(uintptr_t)(&dword_213B814);
-  g4_std::string::construct_copy(v119, (char *)&v116 + 4);
-  v102 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(v120, v119);
-    v1 = v102;
-    v2 = "anim_class_id";
-  }
-  else
-  {
-    g4_std::string::construct_copy(v120, v119);
-    v1 = v102;
-    v2 = "NonEmptyString";
-  }
-  *v102 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  v103 = v1;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v1 + 2), v2, (int)(uintptr_t)(&v108));
-  *v103 = (uint32_t)(uintptr_t)(&off_204A488);
-  v103[1] = 3408;
-  g4_std::string::construct_copy(v103 + 3, v120);
-  g4_std::string::Destroy(v120);
-  *v103 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v103 + 4, v119);
-  sub_A7A910(a1, "anim_class_id", v103);
-  g4_std::string::Destroy(v119);
-  g4_std::string::Destroy((char *)&v116 + 4);
-  v3 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v5 = v3;
-  *v3 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v6 = "NonEmptyString";
-  else
-    v6 = "AiProperties";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v3 + 2), v6, (int)(uintptr_t)(&v108) + 1);
-  v5[1] = 1896;
-  v5[3] = 0;
-  *v5 = (uint32_t)(uintptr_t)(&off_204A188);
-  sub_A7A910(a1, "AiProperties", v5);
-  v7 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v8 = v7;
-  *v7 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v9 = "NonEmptyString";
-  else
-    v9 = "steeringBehavior";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v7 + 2), v9, (int)(uintptr_t)(&v109));
-  v8[1] = 1900;
-  *v8 = (uint32_t)(uintptr_t)(&off_204A188);
-  v8[3] = -1;
-  sub_A7A910(a1, "steeringBehavior", v8);
-  v10 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v11 = v10;
-  *v10 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v12 = "NonEmptyString";
-  else
-    v12 = "portrait";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v10 + 2), v12, (int)(uintptr_t)(&v109) + 1);
-  v11[1] = 3384;
-  *v11 = (uint32_t)(uintptr_t)(&off_204A188);
-  v11[3] = 0;
-  sub_A7A910(a1, "portrait", v11);
-  v13 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v14 = v13;
-  *v13 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v15 = "NonEmptyString";
-  else
-    v15 = "animationSet";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v13 + 2), v15, (int)(uintptr_t)(&v109) + 2);
-  v14[1] = 476;
-  *v14 = (uint32_t)(uintptr_t)(&off_204A188);
-  v14[3] = 0;
-  sub_A7A910(a1, "animationSet", v14);
-  v16 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v17 = v16;
-  *v16 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v18 = "NonEmptyString";
-  else
-    v18 = "coverInaccuracy";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v16 + 2), v18, (int)(uintptr_t)(&v109) + 3);
-  v17[1] = 2244;
-  v17[3] = 0;
-  *v17 = (uint32_t)(uintptr_t)(&off_204A308);
-  sub_A7A910(a1, "coverInaccuracy", v17);
-  v19 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v20 = v19;
-  *v19 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v21 = "NonEmptyString";
-  else
-    v21 = "inaccuracy";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v19 + 2), v21, (int)(uintptr_t)(&v110));
-  v20[1] = 2516;
-  *v20 = (uint32_t)(uintptr_t)(&off_204A308);
-  v20[3] = 0;
-  sub_A7A910(a1, "inaccuracy", v20);
-  v22 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v23 = v22;
-  *v22 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v24 = "NonEmptyString";
-  else
-    v24 = "nameStrID";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v22 + 2), v24, (int)(uintptr_t)(&v110) + 1);
-  v23[1] = 1928;
-  *v23 = (uint32_t)(uintptr_t)(&off_204A188);
-  v23[3] = 0;
-  sub_A7A910(a1, "nameStrID", v23);
-  v25 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v26 = v25;
-  *v25 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v27 = "NonEmptyString";
-  else
-    v27 = "gender";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v25 + 2), v27, (int)(uintptr_t)(&v110) + 2);
-  v26[1] = 1880;
-  *v26 = (uint32_t)(uintptr_t)(&off_204A188);
-  v26[3] = 0;
-  sub_A7A910(a1, "gender", v26);
-  v28 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v29 = v28;
-  *v28 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v30 = "NonEmptyString";
-  else
-    v30 = "soundSet";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v28 + 2), v30, (int)(uintptr_t)(&v110) + 3);
-  v29[1] = 1956;
-  *v29 = (uint32_t)(uintptr_t)(&off_204A188);
-  v29[3] = 0;
-  sub_A7A910(a1, "soundSet", v29);
-  v117 = &dword_213B814;
-  g4_std::string::construct_copy(v121, &v117);
-  v104 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(v122, v121);
-    v31 = v104;
-    v32 = "physicsRagdoll";
-  }
-  else
-  {
-    g4_std::string::construct_copy(v122, v121);
-    v31 = v104;
-    v32 = "NonEmptyString";
-  }
-  *v104 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  v105 = v31;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v31 + 2), v32, (int)(uintptr_t)(&v111));
-  *v105 = (uint32_t)(uintptr_t)(&off_204A488);
-  v105[1] = 4944;
-  g4_std::string::construct_copy(v105 + 3, v122);
-  g4_std::string::Destroy(v122);
-  *v105 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v105 + 4, v121);
-  sub_A7A910(a1, "physicsRagdoll", v105);
-  g4_std::string::Destroy(v121);
-  g4_std::string::Destroy(&v117);
-  v33 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v34 = v33;
-  *v33 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v35 = "NonEmptyString";
-  else
-    v35 = "cashWadsDropped";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v33 + 2), v35, (int)(uintptr_t)(&v111) + 1);
-  v34[1] = 1116;
-  *v34 = (uint32_t)(uintptr_t)(&off_204A188);
-  v34[3] = 1;
-  sub_A7A910(a1, "cashWadsDropped", v34);
-  v118 = &dword_213B814;
-  g4_std::string::construct_copy(v123, &v118);
-  v106 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(v124, v123);
-    v36 = v106;
-    v37 = "meleeStrikes";
-  }
-  else
-  {
-    g4_std::string::construct_copy(v124, v123);
-    v36 = v106;
-    v37 = "NonEmptyString";
-  }
-  *v106 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  v107 = v36;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v36 + 2), v37, (int)(uintptr_t)(&v111) + 2);
-  *v107 = (uint32_t)(uintptr_t)(&off_204A488);
-  v107[1] = 2504;
-  g4_std::string::construct_copy(v107 + 3, v124);
-  g4_std::string::Destroy(v124);
-  *v107 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v107 + 4, v123);
-  sub_A7A910(a1, "meleeStrikes", v107);
-  g4_std::string::Destroy(v123);
-  g4_std::string::Destroy(&v118);
-  sub_A0A5F0(a1, "bottomCoverBox", a1 + 2140);
-  sub_A0A5F0(a1, "topCoverBox", a1 + 2152);
-  v38 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v39 = v38;
-  *v38 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v40 = "NonEmptyString";
-  else
-    v40 = "height";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v38 + 2), v40, (int)(uintptr_t)(&v111) + 3);
-  v39[1] = 2164;
-  *v39 = (uint32_t)(uintptr_t)(&off_204A308);
-  v39[3] = 0;
-  sub_A7A910(a1, "height", v39);
-  v41 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v42 = v41;
-  *v41 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v43 = "NonEmptyString";
-  else
-    v43 = "heightCrouch";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v41 + 2), v43, (int)(uintptr_t)(&v112));
-  v42[1] = 2168;
-  *v42 = (uint32_t)(uintptr_t)(&off_204A308);
-  v42[3] = 0;
-  sub_A7A910(a1, "heightCrouch", v42);
-  v44 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v45 = v44;
-  *v44 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v46 = "NonEmptyString";
-  else
-    v46 = "radius";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v44 + 2), v46, (int)(uintptr_t)(&v112) + 1);
-  v45[1] = 2172;
-  *v45 = (uint32_t)(uintptr_t)(&off_204A308);
-  v45[3] = 0;
-  sub_A7A910(a1, "radius", v45);
-  v47 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v48 = v47;
-  *v47 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v49 = "NonEmptyString";
-  else
-    v49 = "OnDeathVFX";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v47 + 2), v49, (int)(uintptr_t)(&v112) + 2);
-  v48[1] = 2416;
-  *v48 = (uint32_t)(uintptr_t)(&off_204A188);
-  v48[3] = -1;
-  sub_A7A910(a1, "OnDeathVFX", v48);
-  v50 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v51 = v50;
-  *v50 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v52 = "NonEmptyString";
-  else
-    v52 = "inAirDragAirResistCoef";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v50 + 2), v52, (int)(uintptr_t)(&v112) + 3);
-  v51[1] = 2764;
-  *v51 = (uint32_t)(uintptr_t)(&off_204A308);
-  v51[3] = 1008981770;
-  sub_A7A910(a1, "inAirDragAirResistCoef", v51);
-  v53 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v54 = v53;
-  *v53 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v55 = "NonEmptyString";
-  else
-    v55 = "inWaterMinDepth";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v53 + 2), v55, (int)(uintptr_t)(&v113));
-  v54[1] = 2772;
-  *v54 = (uint32_t)(uintptr_t)(&off_204A308);
-  v54[3] = 1065353216;
-  sub_A7A910(a1, "inWaterMinDepth", v54);
-  v56 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v57 = v56;
-  *v56 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v58 = "NonEmptyString";
-  else
-    v58 = "skydivingGlidingAcceleration";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v56 + 2), v58, (int)(uintptr_t)(&v113) + 1);
-  v57[1] = 2780;
-  *v57 = (uint32_t)(uintptr_t)(&off_204A308);
-  v57[3] = 1086324736;
-  sub_A7A910(a1, "skydivingGlidingAcceleration", v57);
-  v59 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v60 = v59;
-  *v59 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v61 = "NonEmptyString";
-  else
-    v61 = "skydivingGlidingTopSpeed";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v59 + 2), v61, (int)(uintptr_t)(&v113) + 2);
-  v60[1] = 2788;
-  *v60 = (uint32_t)(uintptr_t)(&off_204A308);
-  v60[3] = 1092616192;
-  sub_A7A910(a1, "skydivingGlidingTopSpeed", v60);
-  v62 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v63 = v62;
-  *v62 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v64 = "NonEmptyString";
-  else
-    v64 = "skydivingFallingTopSpeed";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v62 + 2), v64, (int)(uintptr_t)(&v113) + 3);
-  v63[1] = 2792;
-  *v63 = (uint32_t)(uintptr_t)(&off_204A308);
-  v63[3] = 1092616192;
-  sub_A7A910(a1, "skydivingFallingTopSpeed", v63);
-  v65 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v66 = v65;
-  *v65 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v67 = "NonEmptyString";
-  else
-    v67 = "skydivingDivingGlideMultiplier";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v65 + 2), v67, (int)(uintptr_t)(&v114));
-  v66[1] = 2784;
-  *v66 = (uint32_t)(uintptr_t)(&off_204A308);
-  v66[3] = 1084227584;
-  sub_A7A910(a1, "skydivingDivingGlideMultiplier", v66);
-  v68 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v69 = v68;
-  *v68 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v70 = "NonEmptyString";
-  else
-    v70 = "skydivingDivingDragMultiplier";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v68 + 2), v70, (int)(uintptr_t)(&v114) + 1);
-  v69[1] = 2800;
-  *v69 = (uint32_t)(uintptr_t)(&off_204A308);
-  v69[3] = 1045220557;
-  sub_A7A910(a1, "skydivingDivingDragMultiplier", v69);
-  v71 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v72 = v71;
-  *v71 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v73 = "NonEmptyString";
-  else
-    v73 = "skydivingBrakingDragMultiplier";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v71 + 2), v73, (int)(uintptr_t)(&v114) + 2);
-  v72[1] = 2796;
-  *v72 = (uint32_t)(uintptr_t)(&off_204A308);
-  v72[3] = 1077936128;
-  sub_A7A910(a1, "skydivingBrakingDragMultiplier", v72);
-  v74 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v75 = v74;
-  *v74 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v76 = "NonEmptyString";
-  else
-    v76 = "skydivingDragAirResistCoef";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v74 + 2), v76, (int)(uintptr_t)(&v114) + 3);
-  v75[1] = 2804;
-  *v75 = (uint32_t)(uintptr_t)(&off_204A308);
-  v75[3] = 1011129254;
-  sub_A7A910(a1, "skydivingDragAirResistCoef", v75);
-  v77 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v78 = v77;
-  *v77 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v79 = "NonEmptyString";
-  else
-    v79 = "skydivingDragInverse";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v77 + 2), v79, (int)(uintptr_t)(&v115));
-  v78[1] = 2820;
-  *v78 = (uint32_t)(uintptr_t)(&off_204A308);
-  v78[3] = 1028443341;
-  sub_A7A910(a1, "skydivingDragInverse", v78);
-  v80 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v81 = v80;
-  *v80 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v82 = "NonEmptyString";
-  else
-    v82 = "skydivingDragSideCoef";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v80 + 2), v82, (int)(uintptr_t)(&v115) + 1);
-  v81[1] = 2808;
-  *v81 = (uint32_t)(uintptr_t)(&off_204A308);
-  v81[3] = 1090519040;
-  sub_A7A910(a1, "skydivingDragSideCoef", v81);
-  v83 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v84 = v83;
-  *v83 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v85 = "NonEmptyString";
-  else
-    v85 = "skydivingDragUpCoef";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v83 + 2), v85, (int)(uintptr_t)(&v115) + 2);
-  v84[1] = 2812;
-  *v84 = (uint32_t)(uintptr_t)(&off_204A308);
-  v84[3] = 1077936128;
-  sub_A7A910(a1, "skydivingDragUpCoef", v84);
-  v86 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v87 = v86;
-  *v86 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v88 = "NonEmptyString";
-  else
-    v88 = "skydivingDragFrontCoef";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v86 + 2), v88, (int)(uintptr_t)(&v115) + 3);
-  v87[1] = 2816;
-  *v87 = (uint32_t)(uintptr_t)(&off_204A308);
-  v87[3] = 0x40000000;
-  sub_A7A910(a1, "skydivingDragFrontCoef", v87);
-  v89 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v90 = v89;
-  *v89 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v91 = "NonEmptyString";
-  else
-    v91 = "parachuteInfo";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v89 + 2), v91, (int)(uintptr_t)(&v116));
-  v90[1] = 2844;
-  *v90 = (uint32_t)(uintptr_t)(&off_204A188);
-  v90[3] = -1;
-  sub_A7A910(a1, "parachuteInfo", v90);
-  v92 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v93 = v92;
-  *v92 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v94 = "NonEmptyString";
-  else
-    v94 = "statCounter_Kill";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v92 + 2), v94, (int)(uintptr_t)(&v116) + 1);
-  v93[1] = 2860;
-  *v93 = (uint32_t)(uintptr_t)(&off_204A188);
-  v93[3] = -1;
-  sub_A7A910(a1, "statCounter_Kill", v93);
-  v95 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v96 = v95;
-  *v95 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v97 = "NonEmptyString";
-  else
-    v97 = "alwaysVisibleInVehicle";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v95 + 2), v97, (int)(uintptr_t)(&v116) + 2);
-  v96[1] = 3800;
-  *((uint8_t *)v96 + 12) = 0;
-  *v96 = (uint32_t)(uintptr_t)(&off_204A448);
-  sub_A7A910(a1, "alwaysVisibleInVehicle", v96);
-  v98 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v99 = v98;
-  *v98 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v100 = "NonEmptyString";
-  else
-    v100 = "pushControlPlayerAbsorb";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v99 + 2), v100, (int)(uintptr_t)(&v116) + 3);
-  v99[1] = 1104;
-  v99[3] = 1065353216;
-  *v99 = (uint32_t)(uintptr_t)(&off_204A308);
-  return sub_A7A910(a1, "pushControlPlayerAbsorb", v99);
+  sub_C12D00(self);
+
+  auto registerScalarProp = [self](const char *name, void *vtable, size_t fieldOffset, uint32_t defaultVal) -> int {
+    auto *prop = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x10u)));
+    *prop = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
+    char allocTmp = 0;
+    const char *label = self->m_alwaysNeedSymbols ? name : "NonEmptyString";
+    g4_std::string::construct_from_cstr(
+      static_cast<int>(reinterpret_cast<uintptr_t>(prop + 2)),
+      label,
+      static_cast<int>(reinterpret_cast<uintptr_t>(&allocTmp)));
+    prop[1] = static_cast<uint32_t>(fieldOffset);
+    prop[3] = defaultVal;
+    *prop = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vtable));
+    return sub_A7A910(self, name, prop);
+  };
+
+  auto registerBoolProp = [self](const char *name, size_t fieldOffset, uint8_t defaultVal) -> int {
+    auto *prop = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x10u)));
+    *prop = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
+    char allocTmp = 0;
+    const char *label = self->m_alwaysNeedSymbols ? name : "NonEmptyString";
+    g4_std::string::construct_from_cstr(
+      static_cast<int>(reinterpret_cast<uintptr_t>(prop + 2)),
+      label,
+      static_cast<int>(reinterpret_cast<uintptr_t>(&allocTmp)));
+    prop[1] = static_cast<uint32_t>(fieldOffset);
+    *(reinterpret_cast<uint8_t *>(prop) + 12) = defaultVal;
+    *prop = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A448));
+    return sub_A7A910(self, name, prop);
+  };
+
+  auto registerCowStringProp = [self](const char *name, size_t fieldOffset) -> int {
+    uint32_t *emptyStr = &dword_213B814;
+    uint8_t defValCopy[4];
+    uint8_t tmpCopy[4];
+    g4_std::string::construct_copy(defValCopy, &emptyStr);
+    auto *prop = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x14u)));
+    g4_std::string::construct_copy(tmpCopy, defValCopy);
+    const char *label = self->m_alwaysNeedSymbols ? name : "NonEmptyString";
+    *prop = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
+    char allocTmp = 0;
+    g4_std::string::construct_from_cstr(
+      static_cast<int>(reinterpret_cast<uintptr_t>(prop + 2)),
+      label,
+      static_cast<int>(reinterpret_cast<uintptr_t>(&allocTmp)));
+    *prop = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A488));
+    prop[1] = static_cast<uint32_t>(fieldOffset);
+    g4_std::string::construct_copy(prop + 3, tmpCopy);
+    g4_std::string::Destroy(tmpCopy);
+    *prop = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A4C8));
+    g4_std::string::construct_copy(prop + 4, defValCopy);
+    const int res = sub_A7A910(self, name, prop);
+    g4_std::string::Destroy(defValCopy);
+    g4_std::string::Destroy(&emptyStr);
+    return res;
+  };
+
+  registerCowStringProp("anim_class_id", offsetof(Character, m_animClassId));
+  registerScalarProp("AiProperties", &off_204A188, offsetof(Character, m_aiProperties), 0u);
+  registerScalarProp("steeringBehavior", &off_204A188, offsetof(Character, m_steeringBehavior), 0xFFFFFFFFu);
+  registerScalarProp("portrait", &off_204A188, offsetof(Character, m_portrait), 0u);
+  registerScalarProp("animationSet", &off_204A188, offsetof(Character, m_animationSet), 0u);
+  registerScalarProp("coverInaccuracy", &off_204A308, offsetof(Character, m_coverInaccuracy), COERCE_UNSIGNED_INT(0.0f));
+  registerScalarProp("inaccuracy", &off_204A308, offsetof(Character, m_inaccuracy), COERCE_UNSIGNED_INT(0.0f));
+  registerScalarProp("nameStrID", &off_204A188, offsetof(Character, m_nameStrID), 0u);
+  registerScalarProp("gender", &off_204A188, offsetof(Character, m_gender), 0u);
+  registerScalarProp("soundSet", &off_204A188, offsetof(Character, m_soundSet), 0u);
+  registerCowStringProp("physicsRagdoll", offsetof(Character, m_physicsRagdoll));
+  registerScalarProp("cashWadsDropped", &off_204A188, offsetof(Character, m_cashWadsDropped), 1u);
+  registerCowStringProp("meleeStrikes", offsetof(Character, m_meleeStrikes));
+  sub_A0A5F0(selfAddr, const_cast<char *>("bottomCoverBox"), static_cast<int>(reinterpret_cast<uintptr_t>(&self->m_bottomCoverBox)));
+  sub_A0A5F0(selfAddr, const_cast<char *>("topCoverBox"), static_cast<int>(reinterpret_cast<uintptr_t>(&self->m_topCoverBox)));
+  registerScalarProp("height", &off_204A308, offsetof(Character, m_height), COERCE_UNSIGNED_INT(0.0f));
+  registerScalarProp("heightCrouch", &off_204A308, offsetof(Character, m_heightCrouch), COERCE_UNSIGNED_INT(0.0f));
+  registerScalarProp("radius", &off_204A308, offsetof(Character, m_radius), COERCE_UNSIGNED_INT(0.0f));
+  registerScalarProp("OnDeathVFX", &off_204A188, offsetof(Character, m_onDeathVFX), 0xFFFFFFFFu);
+  registerScalarProp("inAirDragAirResistCoef", &off_204A308, offsetof(Character, m_inAirDragAirResistCoef), COERCE_UNSIGNED_INT(0.01f));
+  registerScalarProp("inWaterMinDepth", &off_204A308, offsetof(Character, m_inWaterMinDepth), COERCE_UNSIGNED_INT(1.0f));
+  registerScalarProp("skydivingGlidingAcceleration", &off_204A308, offsetof(Character, m_skydivingGlidingAcceleration), COERCE_UNSIGNED_INT(6.0f));
+  registerScalarProp("skydivingGlidingTopSpeed", &off_204A308, offsetof(Character, m_skydivingGlidingTopSpeed), COERCE_UNSIGNED_INT(10.0f));
+  registerScalarProp("skydivingFallingTopSpeed", &off_204A308, offsetof(Character, m_skydivingFallingTopSpeed), COERCE_UNSIGNED_INT(10.0f));
+  registerScalarProp("skydivingDivingGlideMultiplier", &off_204A308, offsetof(Character, m_skydivingDivingGlideMultiplier), COERCE_UNSIGNED_INT(5.0f));
+  registerScalarProp("skydivingDivingDragMultiplier", &off_204A308, offsetof(Character, m_skydivingDivingDragMultiplier), COERCE_UNSIGNED_INT(0.2f));
+  registerScalarProp("skydivingBrakingDragMultiplier", &off_204A308, offsetof(Character, m_skydivingBrakingDragMultiplier), COERCE_UNSIGNED_INT(3.0f));
+  registerScalarProp("skydivingDragAirResistCoef", &off_204A308, offsetof(Character, m_skydivingDragAirResistCoef), COERCE_UNSIGNED_INT(0.012f));
+  registerScalarProp("skydivingDragInverse", &off_204A308, offsetof(Character, m_skydivingDragInverse), COERCE_UNSIGNED_INT(0.05f));
+  registerScalarProp("skydivingDragSideCoef", &off_204A308, offsetof(Character, m_skydivingDragSideCoef), COERCE_UNSIGNED_INT(8.0f));
+  registerScalarProp("skydivingDragUpCoef", &off_204A308, offsetof(Character, m_skydivingDragUpCoef), COERCE_UNSIGNED_INT(3.0f));
+  registerScalarProp("skydivingDragFrontCoef", &off_204A308, offsetof(Character, m_skydivingDragFrontCoef), COERCE_UNSIGNED_INT(2.0f));
+  registerScalarProp("parachuteInfo", &off_204A188, offsetof(Character, m_parachuteInfo), 0xFFFFFFFFu);
+  registerScalarProp("statCounter_Kill", &off_204A188, offsetof(Character, m_statCounterKill), 0xFFFFFFFFu);
+  registerBoolProp("alwaysVisibleInVehicle", offsetof(Character, m_alwaysVisibleInVehicle), 0u);
+  return registerScalarProp("pushControlPlayerAbsorb", &off_204A308, offsetof(Character, m_pushControlPlayerAbsorb), COERCE_UNSIGNED_INT(1.0f));
 }
 
 // ----------------------------------------------------------------------------
@@ -26433,183 +25846,94 @@ int sub_9A15D0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_9A16B0(const void *a1_ptr, const void *a2_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int a2 = (int)(uintptr_t)a2_ptr;
-  char *v2;
-  bool v3;
-  int v4;
-  char *v5;
-  int v6;
-  uint32_t *result;
-  int v8[7];
+  auto *self = const_cast<CharacterAnimator *>(reinterpret_cast<const CharacterAnimator *>(a1_ptr));
+  auto *owner = const_cast<Character *>(reinterpret_cast<const Character *>(a2_ptr));
 
-  *(uint8_t *)a1 = 1;
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = -1;
-  if ( a2 != 0 )
+  self->m_enabled = true;
+  self->m_vec04 = {nullptr, nullptr, nullptr};
+  self->m_animationSet = -1;
+
+  if ( owner != nullptr )
   {
-    *(uint32_t *)(a1 + 20) = a2;
-    v2 = *(char **)(a2 + 32);
-    v3 = v2 == *(char **)(a2 + 36);
-    v8[0] = a1 + 20;
-    if ( v3 )
-    {
-      g4_std::vector_Gangstar_Handleable_a745f6::M_insert_aux(a2 + 28, v2, v8);
-    }
-    else
-    {
-      v4 = 0;
-      if ( v2 != nullptr )
+    auto registerWeakHandle = [owner](G4Handle<Character> *handleSlot) {
+      handleSlot->ptr = owner;
+      auto *handleEnd = static_cast<char *>(owner->m_weakHandles.m_finish);
+      int handlePtrSlot = static_cast<int>(reinterpret_cast<uintptr_t>(handleSlot));
+      if ( handleEnd == static_cast<char *>(owner->m_weakHandles.m_endOfStorage) )
       {
-        *(uint32_t *)v2 = a1 + 20;
-        v4 = *(uint32_t *)(a2 + 32);
+        g4_std::vector_Gangstar_Handleable_a745f6::M_insert_aux(&owner->m_weakHandles, handleEnd, &handlePtrSlot);
       }
-      *(uint32_t *)(a2 + 32) = v4 + 4;
-    }
-    *(uint32_t *)(a1 + 28) = 0;
-    *(uint32_t *)(a1 + 32) = a2;
-    *(uint32_t *)(a1 + 24) = (uint32_t)(uintptr_t)(&off_2067AB0);
-    v5 = *(char **)(a2 + 32);
-    v3 = v5 == *(char **)(a2 + 36);
-    v8[0] = a1 + 32;
-    if ( v3 )
-    {
-      g4_std::vector_Gangstar_Handleable_a745f6::M_insert_aux(a2 + 28, v5, v8);
-    }
-    else
-    {
-      v6 = 0;
-      if ( v5 != nullptr )
+      else
       {
-        *(uint32_t *)v5 = a1 + 32;
-        v6 = *(uint32_t *)(a2 + 32);
+        char *curEnd = nullptr;
+        if ( handleEnd != nullptr )
+        {
+          *reinterpret_cast<uint32_t *>(handleEnd) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(handleSlot));
+          curEnd = static_cast<char *>(owner->m_weakHandles.m_finish);
+        }
+        owner->m_weakHandles.m_finish = curEnd + 4;
       }
-      *(uint32_t *)(a2 + 32) = v6 + 4;
-    }
+    };
+
+    registerWeakHandle(&self->m_ownerHandleA);
+    self->m_animEventRefCount = 0;
+    self->m_animEventVptr = &off_2067AB0;
+    registerWeakHandle(&self->m_ownerHandleB);
   }
   else
   {
-    *(uint32_t *)(a1 + 20) = 0;
-    *(uint32_t *)(a1 + 28) = 0;
-    *(uint32_t *)(a1 + 24) = (uint32_t)(uintptr_t)(&off_2067AB0);
-    *(uint32_t *)(a1 + 32) = 0;
+    self->m_ownerHandleA.ptr = nullptr;
+    self->m_animEventRefCount = 0;
+    self->m_animEventVptr = &off_2067AB0;
+    self->m_ownerHandleB.ptr = nullptr;
   }
-  sub_5201F0((uint32_t *)(a1 + 36));
-  sub_5201F0((uint32_t *)(a1 + 48));
-  sub_5201F0((uint32_t *)(a1 + 60));
-  sub_5201F0((uint32_t *)(a1 + 72));
-  sub_5201F0((uint32_t *)(a1 + 84));
-  sub_5201F0((uint32_t *)(a1 + 96));
-  sub_5201F0((uint32_t *)(a1 + 108));
-  result = sub_5201F0((uint32_t *)(a1 + 120));
-  *(uint32_t *)(a1 + 132) = 0;
-  *(uint32_t *)(a1 + 136) = 0;
-  *(uint32_t *)(a1 + 140) = 0;
-  *(uint32_t *)(a1 + 144) = -1;
-  *(uint8_t *)(a1 + 148) = 0;
-  *(uint8_t *)(a1 + 149) = 0;
-  *(uint8_t *)(a1 + 150) = 0;
-  *(uint32_t *)(a1 + 152) = 0;
-  *(uint32_t *)(a1 + 156) = -1;
-  *(uint32_t *)(a1 + 160) = -1;
-  *(uint32_t *)(a1 + 164) = 125;
-  *(uint32_t *)(a1 + 168) = 1065353216;
-  *(uint32_t *)(a1 + 172) = -1;
-  *(uint32_t *)(a1 + 176) = -1;
-  *(uint32_t *)(a1 + 180) = 0;
-  *(uint32_t *)(a1 + 184) = 0;
-  *(uint8_t *)(a1 + 188) = 0;
-  *(uint8_t *)(a1 + 192) = 0;
-  *(uint8_t *)(a1 + 193) = 0;
-  *(uint8_t *)(a1 + 194) = 0;
-  *(uint32_t *)(a1 + 196) = 0;
-  *(uint32_t *)(a1 + 200) = -1;
-  *(uint32_t *)(a1 + 204) = -1;
-  *(uint32_t *)(a1 + 208) = 125;
-  *(uint32_t *)(a1 + 212) = 1065353216;
-  *(uint32_t *)(a1 + 216) = -1;
-  *(uint32_t *)(a1 + 220) = -1;
-  *(uint32_t *)(a1 + 224) = 0;
-  *(uint32_t *)(a1 + 228) = 0;
-  *(uint8_t *)(a1 + 232) = 0;
-  *(uint8_t *)(a1 + 236) = 0;
-  *(uint8_t *)(a1 + 237) = 0;
-  *(uint8_t *)(a1 + 238) = 0;
-  *(uint32_t *)(a1 + 240) = 0;
-  *(uint32_t *)(a1 + 248) = -1;
-  *(uint32_t *)(a1 + 252) = 125;
-  *(uint32_t *)(a1 + 256) = 1065353216;
-  *(uint32_t *)(a1 + 260) = -1;
-  *(uint32_t *)(a1 + 264) = -1;
-  *(uint32_t *)(a1 + 268) = 0;
-  *(uint32_t *)(a1 + 272) = 0;
-  *(uint8_t *)(a1 + 276) = 0;
-  *(uint8_t *)(a1 + 280) = 0;
-  *(uint8_t *)(a1 + 281) = 0;
-  *(uint8_t *)(a1 + 282) = 0;
-  *(uint32_t *)(a1 + 284) = 0;
-  *(uint32_t *)(a1 + 288) = -1;
-  *(uint32_t *)(a1 + 292) = -1;
-  *(uint32_t *)(a1 + 296) = 125;
-  *(uint32_t *)(a1 + 300) = 1065353216;
-  *(uint32_t *)(a1 + 304) = -1;
-  *(uint32_t *)(a1 + 308) = -1;
-  *(uint32_t *)(a1 + 312) = 0;
-  *(uint32_t *)(a1 + 316) = 0;
-  *(uint8_t *)(a1 + 320) = 0;
-  *(uint8_t *)(a1 + 324) = 0;
-  *(uint8_t *)(a1 + 325) = 0;
-  *(uint8_t *)(a1 + 326) = 0;
-  *(uint32_t *)(a1 + 328) = 0;
-  *(uint32_t *)(a1 + 332) = -1;
-  *(uint32_t *)(a1 + 336) = -1;
-  *(uint32_t *)(a1 + 340) = 125;
-  *(uint32_t *)(a1 + 344) = 1065353216;
-  *(uint32_t *)(a1 + 348) = -1;
-  *(uint32_t *)(a1 + 352) = -1;
-  *(uint32_t *)(a1 + 356) = 0;
-  *(uint32_t *)(a1 + 360) = 0;
-  *(uint8_t *)(a1 + 364) = 0;
-  *(uint32_t *)(a1 + 368) = 0;
-  *(uint32_t *)(a1 + 372) = 0;
-  *(uint8_t *)(a1 + 376) = 0;
-  *(uint8_t *)(a1 + 377) = 0;
-  *(uint8_t *)(a1 + 378) = 0;
-  *(uint8_t *)(a1 + 379) = 0;
-  *(uint32_t *)(a1 + 380) = 1065353216;
-  *(uint32_t *)(a1 + 384) = -1082130432;
-  *(uint32_t *)(a1 + 388) = 1065353216;
-  *(uint32_t *)(a1 + 392) = 125;
-  *(uint8_t *)(a1 + 396) = 0;
-  *(uint32_t *)(a1 + 400) = 0;
-  *(uint32_t *)(a1 + 404) = 0;
-  *(uint32_t *)(a1 + 408) = 0;
-  *(uint32_t *)(a1 + 412) = 0;
-  *(uint32_t *)(a1 + 416) = 0;
-  *(uint32_t *)(a1 + 420) = 0;
-  *(uint32_t *)(a1 + 424) = 0;
-  *(uint32_t *)(a1 + 428) = 0;
-  *(uint32_t *)(a1 + 432) = 0;
-  *(uint32_t *)(a1 + 436) = 0;
-  *(uint32_t *)(a1 + 440) = 0;
-  *(uint32_t *)(a1 + 444) = 0;
-  *(uint32_t *)(a1 + 448) = 0;
-  *(uint32_t *)(a1 + 452) = 0;
-  *(uint32_t *)(a1 + 456) = 0;
-  *(uint32_t *)(a1 + 460) = 0;
-  *(uint32_t *)(a1 + 464) = 0;
-  *(uint32_t *)(a1 + 468) = 0;
-  *(uint32_t *)(a1 + 472) = 0;
-  *(uint32_t *)(a1 + 476) = 0;
-  *(uint32_t *)(a1 + 480) = 0;
-  *(uint32_t *)(a1 + 484) = 0;
-  *(uint32_t *)(a1 + 488) = 0;
-  *(uint32_t *)(a1 + 492) = 0;
-  *(uint32_t *)(a1 + 496) = 0;
-  *(uint8_t *)(a1 + 500) = 0;
-  *(uint32_t *)(a1 + 244) = -2;
+
+  uint32_t *result = nullptr;
+  for ( int i = 0; i < 8; ++i )
+    result = sub_5201F0(self->m_animSlots[i]);
+
+  self->m_field84 = 0;
+  self->m_animBlendState88 = nullptr;
+  self->m_animGraphController = nullptr;
+  self->m_activeLayerIdx = -1;
+
+  auto initAnimRequest = [](CharacterAnimRequest &req, int32_t slot) {
+    req.m_flag00 = false;
+    req.m_flag01 = false;
+    req.m_flag02 = false;
+    req.m_field04 = 0;
+    req.m_slot = slot;
+    req.m_animId = -1;
+    req.m_blendTimeMs = 125;
+    req.m_playbackSpeed = 1.0f;
+    req.m_actionId = -1;
+    req.m_sourceActionId = -1;
+    req.m_field20 = 0;
+    req.m_blendOutTimeMs = 0;
+    req.m_flag28 = false;
+  };
+
+  initAnimRequest(self->m_pendingAnimRequest, -1);
+  initAnimRequest(self->m_currentAnimRequest, -1);
+  initAnimRequest(self->m_nextAnimRequest, -2);
+  initAnimRequest(self->m_auxAnimRequest3, -1);
+  initAnimRequest(self->m_auxAnimRequest4, -1);
+
+  self->m_layerTail170[0] = 0;
+  self->m_layerTail170[1] = 0;
+  self->m_animFlag178 = false;
+  self->m_forceDefaultBlendTime = false;
+  self->m_animFlag17A = false;
+  self->m_animFlag17B = false;
+  self->m_animSpeedMultiplier = 1.0f;
+  self->m_animFloat180 = -1.0f;
+  self->m_animFloat184 = 1.0f;
+  self->m_defaultBlendTimeMs = 125;
+  self->m_animFlag18C = 0;
+  std::memset(self->m_animPad190, 0, sizeof(self->m_animPad190));
+  self->m_savedScenePos = {0.0f, 0.0f, 0.0f};
+  std::memset(self->m_animPad1E0, 0, sizeof(self->m_animPad1E0));
+  self->m_flag1F4 = 0;
   return result;
 }
 
@@ -30364,55 +29688,28 @@ void sub_9AD540(int a1)
 void g4_Character_InitOwnFields(Character *self)
 {
   const int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(self));
-  uint16_t *v2;
-  unsigned int v3;
-  uint16_t *v4;
-  uint16_t *v5;
-  unsigned int v6;
-  uint16_t *v7;
-  int i;
-  uint32_t *v9;
-  int v10;
-  int v11;
-  int result;
-  int v13;
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    uint8_t _m0[8];
-    struct { uint8_t _p[8]; uint8_t _m[4]; } _s1;
-  } _g4_u0;
-  uint8_t (&v14)[8] = _g4_u0._m0;
-  uint8_t (&v15)[4] = _g4_u0._s1._m;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  int v33;
-  int v34;
-  int v35;
-  int v36;
-  int v37;
-  int v38;
-  int v39;
-  int v40;
-  int v41;
-  int v42;
-  char v43;
+  int aiController;
+  int tmpAlloc;
+  G4TemplateID markerTemplateId;
+  struct {
+    int32_t  field00;
+    int32_t  field04;
+    int32_t  field08;
+    int32_t  field0C;
+    int32_t  field10;
+    int32_t  field14;
+    int32_t  field18;
+    uint32_t handle1C;
+    int32_t  field20[9];
+    int32_t  field44;
+    int32_t  field48;
+    int32_t  field4C[6];
+    int32_t  field64;
+    int32_t  field68;
+    uint8_t  flag6C;
+  } defaultCoverState;
 
-  *(uint8_t *)(a1 + 968) = 0;
+  self->m_inCombatFlag = false;
   *(uint32_t *)(a1 + 972) = 0;
   *(uint32_t *)(a1 + 976) = 0;
   *(uint32_t *)(a1 + 980) = 0;
@@ -30435,7 +29732,7 @@ void g4_Character_InitOwnFields(Character *self)
   *(uint32_t *)(a1 + 1060) = 0;
   *(uint8_t *)(a1 + 1064) = 0;
   *(uint8_t *)(a1 + 1065) = 0;
-  *(uint32_t *)(a1 + 1068) = 0;
+  self->m_field42C = 0;
   *(uint32_t *)(a1 + 1072) = 0;
   *(uint32_t *)(a1 + 1076) = 2;
   *(uint32_t *)(a1 + 1080) = 0;
@@ -30448,27 +29745,26 @@ void g4_Character_InitOwnFields(Character *self)
   *(uint32_t *)(a1 + 1096) = 1000;
   *(uint8_t *)(a1 + 1100) = 0;
   *(uint8_t *)(a1 + 1101) = 0;
-  *(uint8_t *)(a1 + 1102) = 0;
-  *(uint8_t *)(a1 + 1103) = 0;
-  *(uint32_t *)(a1 + 1104) = 1065353216;
-  *(uint32_t *)(a1 + 1108) = 0;
-  *(uint32_t *)(a1 + 1112) = -1;
-  *(uint32_t *)(a1 + 1116) = 1;
-  *(uint32_t *)(a1 + 1120) = 0;
-  sub_5F7770((uint32_t *)(a1 + 1120), 0);
-  *(uint32_t *)(a1 + 1124) = 0;
-  sub_5F7770((uint32_t *)(a1 + 1124), 0);
-  *(uint32_t *)(a1 + 1128) = 0;
-  sub_5F7770((uint32_t *)(a1 + 1128), 0);
-  *(uint32_t *)(a1 + 1132) = 0;
-  *(uint32_t *)(a1 + 1136) = 0;
-  v2 = (uint16_t *)(a1 + 1208);
-  sub_6567A0((uint32_t *)(a1 + 1136), 0);
-  *(uint32_t *)(a1 + 1140) = 0;
-  sub_6567A0((uint32_t *)(a1 + 1140), 0);
-  *(uint32_t *)(a1 + 1144) = 0;
-  *(uint32_t *)(a1 + 1148) = 0;
-  g4_std::string::construct_from_cstr(a1 + 1156, (char *)&unk_1B15112, (int)(uintptr_t)(&v13));
+  self->m_flag44E = false;
+  self->m_flag44F = false;
+  self->m_pushControlPlayerAbsorb = 1.0f;
+  self->m_field454[0] = 0;
+  self->m_field454[1] = 0xFFFFFFFFu;
+  self->m_cashWadsDropped = 1;
+  self->m_field460[0] = 0;
+  sub_5F7770(&self->m_field460[0], 0);
+  self->m_field460[1] = 0;
+  sub_5F7770(&self->m_field460[1], 0);
+  self->m_field460[2] = 0;
+  sub_5F7770(&self->m_field460[2], 0);
+  self->m_inventory = nullptr;
+  self->m_field470[0] = 0;
+  sub_6567A0(&self->m_field470[0], 0);
+  self->m_field470[1] = 0;
+  sub_6567A0(&self->m_field470[1], 0);
+  self->m_field470[2] = 0;
+  self->m_aiController = nullptr;
+  g4_std::string::construct_from_cstr(&self->m_pathName, (char *)&unk_1B15112, &tmpAlloc);
   *(uint32_t *)(a1 + 1160) = 0;
   sub_5F76C0((uint32_t *)(a1 + 1160), 0);
   *(uint32_t *)(a1 + 1164) = 0;
@@ -30482,80 +29778,37 @@ void g4_Character_InitOwnFields(Character *self)
   *(uint32_t *)(a1 + 1196) = 0;
   *(uint32_t *)(a1 + 1200) = 0;
   *(uint32_t *)(a1 + 1204) = 0;
-  *(uint32_t *)(a1 + 1272) = 0;
-  v3 = 32;
-  if ( ((a1 + 1208) & 1) != 0 )
-  {
-    v2 = (uint16_t *)(a1 + 1209);
-    *(uint8_t *)(a1 + 1208) = 0;
-    LOBYTE(v3) = 31;
-    if ( ((a1 + 1209) & 2) == 0 )
-      goto LABEL_3;
-  }
-  else if ( (((uint8_t)a1 - 72) & 2) == 0 )
-  {
-    goto LABEL_3;
-  }
-  *v2 = 0;
-  v3 -= 2;
-  ++v2;
-LABEL_3:
-  memset(v2, 0, 4 * (v3 >> 2));
-  v4 = &v2[2 * (v3 >> 2)];
-  if ( (v3 & 2) != 0 )
-    *v4++ = 0;
-  if ( (v3 & 1) != 0 )
-    *(uint8_t *)v4 = 0;
-  v5 = (uint16_t *)(a1 + 1240);
-  v6 = 32;
-  if ( ((a1 + 1240) & 1) != 0 )
-  {
-    v5 = (uint16_t *)(a1 + 1241);
-    *(uint8_t *)(a1 + 1240) = 0;
-    LOBYTE(v6) = 31;
-    if ( ((a1 + 1241) & 2) == 0 )
-      goto LABEL_9;
-  }
-  else if ( (((uint8_t)a1 - 40) & 2) == 0 )
-  {
-    goto LABEL_9;
-  }
-  *v5 = 0;
-  v6 -= 2;
-  ++v5;
-LABEL_9:
-  memset(v5, 0, 4 * (v6 >> 2));
-  v7 = &v5[2 * (v6 >> 2)];
-  if ( (v6 & 2) != 0 )
-    *v7++ = 0;
-  if ( (v6 & 1) != 0 )
-    *(uint8_t *)v7 = 0;
-  sub_8EFC30(a1 + 1276, (int)(uintptr_t)("Path"));
-  *(uint32_t *)(a1 + 1836) = 0;
-  *(uint32_t *)(a1 + 1840) = 0;
-  sub_6567A0((uint32_t *)(a1 + 1840), 0);
-  *(uint32_t *)(a1 + 1844) = 0;
-  sub_6567A0((uint32_t *)(a1 + 1844), 0);
-  *(uint32_t *)(a1 + 1848) = 0;
-  sub_BDECE0(a1 + 1852, 0);
-  sub_BDECE0(a1 + 1860, 0);
-  *(uint32_t *)(a1 + 1868) = 0;
-  *(uint32_t *)(a1 + 1872) = 0;
-  *(uint32_t *)(a1 + 1876) = 0;
-  *(uint32_t *)(a1 + 1880) = 0;
-  *(uint32_t *)(a1 + 1900) = -1;
+  self->m_navMeshCostCount = 0;
+  std::memset(self->m_navMeshCostFactors, 0, sizeof(self->m_navMeshCostFactors));
+  std::memset(self->m_navMeshCostFlags, 0, sizeof(self->m_navMeshCostFlags));
+  sub_8EFC30(
+    static_cast<int>(reinterpret_cast<uintptr_t>(self->m_embeddedPathStorage)),
+    static_cast<int>(reinterpret_cast<uintptr_t>("Path")));
+  self->m_physicsCharacterBody = nullptr;
+  self->m_vehicle = nullptr;
+  sub_6567A0(reinterpret_cast<uint32_t *>(&self->m_vehicle), 0);
+  self->m_interactionTargetHandle.ptr = nullptr;
+  sub_6567A0(reinterpret_cast<uint32_t *>(&self->m_interactionTargetHandle), 0);
+  self->m_field738[0] = 0;
+  sub_BDECE0(&self->m_field738[1], 0);
+  sub_BDECE0(&self->m_field738[3], 0);
+  self->m_field738[5] = 0;
+  self->m_charStateFlagsLo = 0;
+  self->m_charStateFlagsHi = 0;
+  self->m_gender = 0;
+  self->m_steeringBehavior = -1;
   *(uint32_t *)(a1 + 1904) = 0;
   *(uint32_t *)(a1 + 1908) = -1;
   *(uint8_t *)(a1 + 1912) = 0;
   *(uint8_t *)(a1 + 1913) = 0;
-  *(uint8_t *)(a1 + 1914) = 0;
-  *(uint8_t *)(a1 + 1915) = 0;
+  self->m_flag77A = false;
+  self->m_flag77B = false;
   *(uint8_t *)(a1 + 1916) = 0;
   *(uint8_t *)(a1 + 1917) = 0;
   *(uint8_t *)(a1 + 1918) = 0;
   *(uint32_t *)(a1 + 1920) = 0;
   *(uint32_t *)(a1 + 1924) = 0;
-  *(uint32_t *)(a1 + 1928) = -1;
+  self->m_nameStrID = -1;
   *(uint8_t *)(a1 + 1932) = 1;
   *(uint8_t *)(a1 + 1933) = 1;
   *(uint8_t *)(a1 + 1934) = 1;
@@ -30564,18 +29817,18 @@ LABEL_9:
   *(uint8_t *)(a1 + 1937) = 1;
   *(uint8_t *)(a1 + 1938) = 1;
   *(uint8_t *)(a1 + 1939) = 1;
-  *(uint8_t *)(a1 + 1940) = 1;
-  *(uint8_t *)(a1 + 1941) = 1;
+  self->m_canFallback = true;
+  self->m_canApproach = true;
   *(uint8_t *)(a1 + 1942) = 1;
   *(uint8_t *)(a1 + 1943) = 0;
   *(uint8_t *)(a1 + 1944) = 1;
   *(uint8_t *)(a1 + 1945) = 0;
-  *(uint8_t *)(a1 + 1946) = 0;
+  self->m_flag79A = false;
   *(uint8_t *)(a1 + 1947) = 0;
   *(uint8_t *)(a1 + 1948) = 1;
   *(uint8_t *)(a1 + 1949) = 1;
   *(uint8_t *)(a1 + 1950) = 1;
-  *(uint8_t *)(a1 + 1951) = 1;
+  self->m_canLeaveCombat = true;
   *(uint8_t *)(a1 + 1961) = 0;
   *(uint8_t *)(a1 + 1962) = 0;
   *(uint8_t *)(a1 + 1963) = 0;
@@ -30593,8 +29846,8 @@ LABEL_9:
   *(uint32_t *)(a1 + 2012) = 0;
   *(uint32_t *)(a1 + 2016) = 0;
   *(uint32_t *)(a1 + 2020) = 0;
-  *(uint32_t *)(a1 + 2024) = 0;
-  sub_67E990((uint32_t *)(a1 + 2024), 0);
+  self->m_nearbyCover = nullptr;
+  sub_67E990(reinterpret_cast<uint32_t *>(&self->m_nearbyCover), 0);
   *(uint32_t *)(a1 + 2028) = 0;
   *(uint32_t *)(a1 + 2032) = 0;
   *(uint32_t *)(a1 + 2036) = 0;
@@ -30625,14 +29878,10 @@ LABEL_9:
   *(uint32_t *)(a1 + 2128) = 0;
   *(uint32_t *)(a1 + 2132) = 0;
   *(uint8_t *)(a1 + 2136) = 0;
-  *(uint32_t *)(a1 + 2140) = 0;
-  *(uint32_t *)(a1 + 2144) = 0;
-  *(uint32_t *)(a1 + 2148) = 0;
-  *(uint32_t *)(a1 + 2152) = 0;
-  *(uint32_t *)(a1 + 2156) = 0;
-  *(uint32_t *)(a1 + 2160) = 0;
-  *(uint32_t *)(a1 + 2164) = 0;
-  *(uint8_t *)(a1 + 2176) = 0;
+  self->m_bottomCoverBox = {0.0f, 0.0f, 0.0f};
+  self->m_topCoverBox = {0.0f, 0.0f, 0.0f};
+  self->m_height = 0.0f;
+  self->m_flag880 = false;
   *(uint8_t *)(a1 + 2177) = 0;
   *(uint32_t *)(a1 + 2180) = 0;
   *(uint32_t *)(a1 + 2184) = 0;
@@ -30643,8 +29892,8 @@ LABEL_9:
   *(uint32_t *)(a1 + 2204) = 0;
   *(uint32_t *)(a1 + 2208) = 0;
   *(uint8_t *)(a1 + 2212) = 0;
-  *(uint8_t *)(a1 + 2213) = 1;
-  *(uint8_t *)(a1 + 2214) = 1;
+  self->m_canUseCover = true;
+  self->m_canMoveAndShoot = true;
   *(uint32_t *)(a1 + 2220) = 0;
   *(uint32_t *)(a1 + 2224) = 0;
   *(uint32_t *)(a1 + 2232) = 0;
@@ -30656,14 +29905,14 @@ LABEL_9:
   *(uint32_t *)(a1 + 2256) = 0;
   *(uint32_t *)(a1 + 2260) = 10;
   *(uint8_t *)(a1 + 2264) = 0;
-  *(uint32_t *)(a1 + 2268) = -1;
+  self->m_pendingActionId = -1;
   *(uint32_t *)(a1 + 2272) = 1;
   *(uint32_t *)(a1 + 2280) = 0;
   *(uint32_t *)(a1 + 2284) = 0;
   *(uint32_t *)(a1 + 2288) = 0;
   *(uint32_t *)(a1 + 2292) = 0;
-  *(uint32_t *)(a1 + 2296) = 0;
-  sub_5F76C0((uint32_t *)(a1 + 2296), 0);
+  self->m_combatTarget = nullptr;
+  sub_5F76C0(reinterpret_cast<uint32_t *>(&self->m_combatTarget), 0);
   *(uint32_t *)(a1 + 2300) = 0;
   *(uint32_t *)(a1 + 2304) = 0;
   *(uint32_t *)(a1 + 2308) = 0;
@@ -30673,15 +29922,15 @@ LABEL_9:
   *(uint32_t *)(a1 + 2320) = 0;
   *(uint32_t *)(a1 + 2324) = 0;
   *(uint32_t *)(a1 + 2332) = 1065353216;
-  *(uint8_t *)(a1 + 2336) = 0;
-  *(uint8_t *)(a1 + 2337) = 0;
-  *(uint8_t *)(a1 + 2338) = 0;
+  self->m_isInCombatPose = false;
+  self->m_combatFlag921 = false;
+  self->m_combatFlag922 = false;
   *(uint8_t *)(a1 + 2339) = 0;
   *(uint8_t *)(a1 + 2340) = 0;
   *(uint32_t *)(a1 + 2348) = 0;
   *(uint32_t *)(a1 + 2352) = 0;
   *(uint8_t *)(a1 + 2356) = 0;
-  *(uint8_t *)(a1 + 2357) = 1;
+  self->m_isAnimLockedOrRagdoll = true;
   *(uint32_t *)(a1 + 2368) = 0;
   *(uint32_t *)(a1 + 2372) = 0;
   *(uint32_t *)(a1 + 2376) = 0;
@@ -30693,16 +29942,16 @@ LABEL_9:
   *(uint32_t *)(a1 + 2400) = 0;
   *(uint8_t *)(a1 + 2404) = 0;
   *(uint8_t *)(a1 + 2405) = 0;
-  *(uint8_t *)(a1 + 2406) = 1;
+  self->m_flag966 = true;
   *(uint8_t *)(a1 + 2407) = 0;
   *(uint8_t *)(a1 + 2408) = 0;
   *(uint8_t *)(a1 + 2409) = 0;
   *(uint8_t *)(a1 + 2410) = 0;
   *(uint32_t *)(a1 + 2412) = 0;
-  *(uint32_t *)(a1 + 2416) = -1;
+  self->m_onDeathVFX = -1;
   *(uint32_t *)(a1 + 2420) = 0;
   *(uint32_t *)(a1 + 2424) = 0;
-  *(uint32_t *)(a1 + 2428) = 0;
+  self->m_combatTimer97C = 0;
   *(uint32_t *)(a1 + 2432) = 0;
   *(uint32_t *)(a1 + 2444) = 0;
   *(uint32_t *)(a1 + 2448) = 0;
@@ -30720,14 +29969,14 @@ LABEL_9:
   *(uint8_t *)(a1 + 2493) = 0;
   *(uint32_t *)(a1 + 2496) = 0;
   sub_5F76C0((uint32_t *)(a1 + 2496), 0);
-  *(uint32_t *)(a1 + 2512) = 1065353216;
-  *(uint32_t *)(a1 + 2520) = 1065353216;
-  *(uint32_t *)(a1 + 2524) = 0;
-  *(uint32_t *)(a1 + 2528) = 1065353216;
+  self->m_firingRate = 1.0f;
+  self->m_field9D8 = COERCE_UNSIGNED_INT(1.0f);
+  self->m_minSweetSpot = 0.0f;
+  self->m_maxSweetSpot = 1.0f;
   *(uint8_t *)(a1 + 2532) = 0;
   *(uint8_t *)(a1 + 2533) = 0;
   *(uint8_t *)(a1 + 2534) = 1;
-  *(uint32_t *)(a1 + 2504) = (uint32_t)(uintptr_t)(&dword_213B814);
+  self->m_meleeStrikes.data = reinterpret_cast<char *>(&dword_213B814);
   *(uint32_t *)(a1 + 2548) = (uint32_t)(uintptr_t)(&dword_213B814);
   *(uint32_t *)(a1 + 2552) = (uint32_t)(uintptr_t)(&dword_213B814);
   *(uint8_t *)(a1 + 2535) = 0;
@@ -30751,7 +30000,7 @@ LABEL_9:
   *(uint32_t *)(a1 + 2652) = 0;
   *(uint32_t *)(a1 + 2656) = 0;
   std::memcpy((void *)(a1 + 2676), "Oa<KOa<KOa<K", 12);
-  strcpy((char *)(a1 + 2608), "Oa<KOa<KOa<K");
+  std::strcpy((char *)(a1 + 2608), "Oa<KOa<KOa<K");
   *(uint32_t *)(a1 + 2540) = (uint32_t)(uintptr_t)(&off_2055358);
   *(uint32_t *)(a1 + 2660) = 1065353216;
   *(uint32_t *)(a1 + 2664) = 1065353216;
@@ -30767,7 +30016,7 @@ LABEL_9:
   *(uint32_t *)(a1 + 2672) = 1065353216;
   *(uint32_t *)(a1 + 2544) = 0;
   sub_6C1820((uint32_t *)(a1 + 2704));
-  *(uint32_t *)(a1 + 2764) = 1008981770;
+  self->m_inAirDragAirResistCoef = 0.01f;
   *(uint32_t *)(a1 + 2688) = 1;
   *(uint32_t *)(a1 + 2760) = (uint32_t)(uintptr_t)(&off_2058FF0);
   *(uint32_t *)(a1 + 2692) = 1127481344;
@@ -30780,36 +30029,36 @@ LABEL_9:
   *(uint32_t *)(a1 + 2824) = 0;
   *(uint32_t *)(a1 + 2836) = 0;
   *(uint32_t *)(a1 + 2840) = 0;
-  *(uint32_t *)(a1 + 2844) = -1;
-  *(uint32_t *)(a1 + 2848) = 0;
-  sub_5F76C0((uint32_t *)(a1 + 2848), 0);
+  self->m_parachuteInfo = -1;
+  self->m_parachuteObj = nullptr;
+  sub_5F76C0(reinterpret_cast<uint32_t *>(&self->m_parachuteObj), 0);
   *(uint32_t *)(a1 + 2876) = (uint32_t)(uintptr_t)(&dword_213B814);
   *(uint8_t *)(a1 + 2852) = 0;
   *(uint8_t *)(a1 + 2853) = 0;
   *(uint32_t *)(a1 + 2856) = 0;
-  *(uint32_t *)(a1 + 2860) = -1;
-  *(uint8_t *)(a1 + 2864) = 0;
-  *(uint32_t *)(a1 + 2872) = 0;
-  *(uint8_t *)(a1 + 2881) = 0;
-  *(uint8_t *)(a1 + 2882) = 0;
-  *(uint32_t *)(a1 + 2884) = 0;
-  *(uint32_t *)(a1 + 2888) = 10;
+  self->m_statCounterKill = -1;
+  self->m_flagB30 = false;
+  self->m_jetpackPhaseNodeList = nullptr;
+  self->m_flagB41 = false;
+  self->m_flagB42 = false;
+  self->m_fieldB44 = 0;
+  self->m_fieldB48 = 10;
   *(uint32_t *)(a1 + 2892) = 0;
   *(uint8_t *)(a1 + 2896) = 0;
   *(uint8_t *)(a1 + 2897) = 0;
   *(uint8_t *)(a1 + 2898) = 0;
-  *(uint32_t *)(a1 + 2900) = 0;
+  self->m_actionStateB54 = nullptr;
   *(uint32_t *)(a1 + 2904) = 0;
   *(uint32_t *)(a1 + 2908) = 0;
   *(uint32_t *)(a1 + 2912) = 0;
   *(uint32_t *)(a1 + 2916) = 10000;
   *(uint32_t *)(a1 + 2920) = 10000;
-  *(uint32_t *)(a1 + 2924) = 0;
+  self->m_lastCombatPoseExitTimeMs = 0;
   *(uint32_t *)(a1 + 2928) = 5000;
   *(uint32_t *)(a1 + 2932) = 5000;
-  *(uint32_t *)(a1 + 2936) = 1065353216;
+  self->m_stanceBlend = 1.0f;
   *(uint8_t *)(a1 + 2940) = 0;
-  memset((void *)(a1 + 2944), 0, 0xB8u);
+  std::memset((void *)(a1 + 2944), 0, 0xB8u);
   sub_8F6F50(a1 + 2944);
   new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1 + 3016))) CharacterAnimBlender();
   *(uint32_t *)(a1 + 3144) = 0;
@@ -30818,34 +30067,32 @@ LABEL_9:
   *(uint32_t *)(a1 + 3156) = 0;
   *(uint32_t *)(a1 + 3160) = 0;
   *(uint32_t *)(a1 + 3164) = 0;
-  g4_std::string::construct_from_cstr(a1 + 3168, (char *)&unk_1B15112, (int)(uintptr_t)(&v13) + 1);
-  *(uint32_t *)(a1 + 3172) = 0;
-  *(uint32_t *)(a1 + 3176) = 0;
-  *(uint32_t *)(a1 + 3180) = 0;
-  *(uint32_t *)(a1 + 3184) = 0;
-  *(uint32_t *)(a1 + 3188) = 0;
-  *(uint8_t *)(a1 + 3192) = 0;
-  *(uint8_t *)(a1 + 3193) = 0;
-  *(uint8_t *)(a1 + 3194) = 0;
-  *(uint8_t *)(a1 + 3195) = 0;
+  g4_std::string::construct_from_cstr(&self->m_scriptedBehaviorScript, (char *)&unk_1B15112, reinterpret_cast<uint8_t *>(&tmpAlloc) + 1);
+  self->m_speed = 0.0f;
+  self->m_desiredSpeed = 0.0f;
+  self->m_desiredVelocity = {0.0f, 0.0f, 0.0f};
+  self->m_flagC78 = false;
+  self->m_flagC79 = false;
+  self->m_ignoreNavMeshCost = false;
+  self->m_flagC7B = false;
   *(uint8_t *)(a1 + 3196) = 0;
-  *(uint8_t *)(a1 + 3197) = 0;
+  self->m_isInsideVehicleDoor = false;
   *(uint8_t *)(a1 + 3198) = 0;
   *(uint8_t *)(a1 + 3199) = 1;
   *(uint8_t *)(a1 + 3200) = 1;
-  *(uint8_t *)(a1 + 3201) = 0;
-  *(uint8_t *)(a1 + 3202) = 0;
+  self->m_isCrouching = false;
+  self->m_flagC82 = false;
   *(uint8_t *)(a1 + 3203) = 0;
-  *(uint8_t *)(a1 + 3204) = 0;
+  self->m_flagC84 = false;
   *(uint8_t *)(a1 + 3205) = 0;
   *(uint32_t *)(a1 + 3212) = 0;
-  *(uint8_t *)(a1 + 3216) = 0;
-  *(uint32_t *)(a1 + 3220) = 944879383;
-  *(uint32_t *)(a1 + 3224) = 0;
+  self->m_flagC90 = false;
+  self->m_floatC94 = 5e-5f;
+  self->m_crouchStateC98 = 0;
   *(uint32_t *)(a1 + 3228) = 0;
   *(uint32_t *)(a1 + 3232) = 0;
   sub_6567A0((uint32_t *)(a1 + 3232), 0);
-  *(uint32_t *)(a1 + 3240) = 0;
+  self->m_fieldCA8 = 0;
   *(uint8_t *)(a1 + 3244) = 0;
   *(uint32_t *)(a1 + 3248) = 0;
   *(uint32_t *)(a1 + 3252) = 0;
@@ -30885,16 +30132,16 @@ LABEL_9:
   *(uint8_t *)(a1 + 3375) = 1;
   *(uint8_t *)(a1 + 3377) = 1;
   *(uint8_t *)(a1 + 3380) = 0;
-  *(uint32_t *)(a1 + 3384) = -1;
-  *(uint32_t *)(a1 + 3388) = 0;
+  self->m_portrait = -1;
+  self->m_level = 0;
   *(uint32_t *)(a1 + 3392) = 0;
   *(uint32_t *)(a1 + 3396) = -1;
   *(uint32_t *)(a1 + 3400) = 1;
-  *(uint8_t *)(a1 + 3404) = 0;
-  g4_std::string::construct_from_cstr(a1 + 3408, (char *)&unk_1B15112, (int)(uintptr_t)(&v13) + 2);
-  *(uint8_t *)(a1 + 3412) = 0;
-  *(uint8_t *)(a1 + 3413) = 0;
-  *(uint32_t *)(a1 + 3416) = 0;
+  self->m_flagD4C = false;
+  g4_std::string::construct_from_cstr(&self->m_animClassId, (char *)&unk_1B15112, reinterpret_cast<uint8_t *>(&tmpAlloc) + 2);
+  self->m_flagD54 = 0;
+  self->m_wasAttackedThisFrame = false;
+  self->m_lastDamageFilter = 0;
   *(uint32_t *)(a1 + 3420) = -1;
   *(uint32_t *)(a1 + 3424) = -1;
   *(uint32_t *)(a1 + 3428) = -1;
@@ -30924,7 +30171,7 @@ LABEL_9:
   *(uint32_t *)(a1 + 3524) = 0;
   *(uint32_t *)(a1 + 3528) = 0;
   *(uint8_t *)(a1 + 3532) = 0;
-  *(uint8_t *)(a1 + 3533) = 0;
+  self->m_debugLogAnim = false;
   *(uint8_t *)(a1 + 3534) = 0;
   *(uint8_t *)(a1 + 3535) = 0;
   *(uint8_t *)(a1 + 3536) = 0;
@@ -30975,11 +30222,11 @@ LABEL_9:
   *(uint32_t *)(a1 + 3656) = 0;
   *(uint32_t *)(a1 + 3660) = 0;
   *(uint8_t *)(a1 + 3664) = 0;
-  *(uint32_t *)(a1 + 3668) = 0;
+  self->m_postureOrWaterState = 0;
   *(uint8_t *)(a1 + 3672) = 0;
   *(uint32_t *)(a1 + 3676) = 0;
   *(uint32_t *)(a1 + 3680) = 8;
-  *(uint32_t *)(a1 + 3684) = -1;
+  self->m_doorIndex = -1;
   *(uint8_t *)(a1 + 3692) = 0;
   *(uint8_t *)(a1 + 3693) = 0;
   *(uint32_t *)(a1 + 3696) = 0;
@@ -30994,14 +30241,14 @@ LABEL_9:
   *(uint32_t *)(a1 + 3732) = 0;
   *(uint32_t *)(a1 + 3736) = 0;
   *(uint32_t *)(a1 + 3740) = 0;
-  *(uint32_t *)(a1 + 3744) = -1;
-  *(uint8_t *)(a1 + 3748) = 0;
-  *(uint8_t *)(a1 + 3749) = 0;
+  self->m_lockedAnimActionId = -1;
+  self->m_animLockActive = false;
+  self->m_animLockInterruptible = false;
   *(uint8_t *)(a1 + 3750) = 0;
-  *(uint8_t *)(a1 + 3751) = 0;
-  *(uint8_t *)(a1 + 3752) = 0;
-  *(uint8_t *)(a1 + 3753) = 0;
-  *(uint8_t *)(a1 + 3754) = 0;
+  self->m_flagEA7 = false;
+  self->m_isInCombatAlert = false;
+  self->m_isSpecialDeathMode = false;
+  self->m_flagEAA = false;
   *(uint8_t *)(a1 + 3755) = 0;
   *(uint8_t *)(a1 + 3756) = 0;
   *(uint32_t *)(a1 + 3768) = 0;
@@ -31009,16 +30256,16 @@ LABEL_9:
   *(uint32_t *)(a1 + 3760) = 0;
   *(uint32_t *)(a1 + 3772) = 0;
   *(uint32_t *)(a1 + 3776) = 0;
-  *(uint32_t *)(a1 + 3780) = 0;
+  self->m_fallDuration = 0.0f;
   *(uint32_t *)(a1 + 3784) = 0;
   sub_6567A0((uint32_t *)(a1 + 3784), 0);
   *(uint32_t *)(a1 + 3788) = 0;
   sub_6567A0((uint32_t *)(a1 + 3788), 0);
-  *(uint8_t *)(a1 + 3792) = 0;
-  *(uint8_t *)(a1 + 3793) = 1;
-  *(uint32_t *)(a1 + 3796) = 0;
-  *(uint8_t *)(a1 + 3800) = 0;
-  *(uint32_t *)(a1 + 3804) = 0;
+  self->m_tookMeleeOrGunDamageFlag = false;
+  self->m_flagED1 = true;
+  self->m_heldObjectOrTaskED4 = nullptr;
+  self->m_alwaysVisibleInVehicle = false;
+  self->m_movementState = 0;
   *(uint8_t *)(a1 + 3808) = 0;
   *(uint8_t *)(a1 + 3809) = 1;
   *(uint32_t *)(a1 + 3832) = 0;
@@ -31029,7 +30276,7 @@ LABEL_9:
   *(uint32_t *)(a1 + 3900) = 0;
   *(uint8_t *)(a1 + 3904) = 0;
   *(uint8_t *)(a1 + 3905) = 0;
-  *(uint32_t *)(a1 + 3908) = 0;
+  self->m_fieldF44 = 0;
   *(uint32_t *)(a1 + 3912) = 0;
   *(uint32_t *)(a1 + 3916) = 0;
   *(uint32_t *)(a1 + 3920) = 0;
@@ -31042,21 +30289,17 @@ LABEL_9:
   *(uint32_t *)(a1 + 3984) = a1 + 3976;
   *(uint32_t *)(a1 + 3988) = a1 + 3976;
   *(uint32_t *)(a1 + 3952) = -1;
-  *(uint32_t *)(a1 + 3996) = ((uint32_t)(uintptr_t)&off_208D8A8);
+  self->m_voiceEmitter.m_vptr = &off_208D8A8;
   *(uint32_t *)(a1 + 3956) = -1;
-  *(uint32_t *)(a1 + 3960) = 0;
-  *(uint32_t *)(a1 + 3964) = 0;
+  self->m_enterVehicleTask = nullptr;
+  self->m_enterVehicleTimeout = 0.0f;
   *(uint32_t *)(a1 + 3968) = 0;
   *(uint32_t *)(a1 + 3976) = 0;
   *(uint32_t *)(a1 + 3980) = 0;
   *(uint32_t *)(a1 + 3992) = 0;
-  *(uint32_t *)(a1 + 4000) = -1;
-  *(uint32_t *)(a1 + 4004) = -1;
-  *(uint32_t *)(a1 + 4008) = 0;
-  *(uint32_t *)(a1 + 4012) = 0;
-  *(uint32_t *)(a1 + 4016) = 0;
-  *(uint32_t *)(a1 + 4020) = 0;
-  *(uint32_t *)(a1 + 4024) = 0;
+  self->m_voiceEmitter.m_emitterId = -1;
+  self->m_voiceEmitter.m_groupId = -1;
+  std::memset(self->m_voiceEmitter.m_data, 0, sizeof(self->m_voiceEmitter.m_data));
   *(uint32_t *)(a1 + 4028) = 0;
   sub_5F7770((uint32_t *)(a1 + 4028), 0);
   *(uint32_t *)(a1 + 4032) = 0;
@@ -31084,12 +30327,12 @@ LABEL_9:
   *(uint32_t *)(a1 + 4132) = 0;
   *(uint32_t *)(a1 + 4136) = 0;
   *(uint32_t *)(a1 + 4140) = 0;
-  *(uint8_t *)(a1 + 4144) = 0;
-  *(uint8_t *)(a1 + 4145) = 0;
+  self->m_flag1030 = false;
+  self->m_flag1031 = false;
   *(uint32_t *)(a1 + 4148) = -1;
   *(uint32_t *)(a1 + 4152) = 0;
   *(uint32_t *)(a1 + 4156) = 0;
-  *(uint8_t *)(a1 + 4160) = 0;
+  self->m_isAttacked = false;
   *(uint32_t *)(a1 + 4164) = 0;
   *(uint32_t *)(a1 + 4168) = 0;
   *(uint32_t *)(a1 + 4172) = 0;
@@ -31113,9 +30356,9 @@ LABEL_9:
   sub_5F76C0((uint32_t *)(a1 + 4240), 0);
   *(uint32_t *)(a1 + 4244) = 0;
   sub_5F76C0((uint32_t *)(a1 + 4244), 0);
-  *(uint32_t *)(a1 + 4248) = 0;
-  sub_6567A0((uint32_t *)(a1 + 4248), 0);
-  *(uint32_t *)(a1 + 4252) = 0;
+  self->m_targetVehicleHandle.ptr = nullptr;
+  sub_6567A0(reinterpret_cast<uint32_t *>(&self->m_targetVehicleHandle), 0);
+  self->m_vehicleInteractFlags = 0;
   *(uint32_t *)(a1 + 4256) = 0;
   sub_5F76C0((uint32_t *)(a1 + 4256), 0);
   *(uint32_t *)(a1 + 4260) = 0;
@@ -31123,15 +30366,15 @@ LABEL_9:
   *(uint32_t *)(a1 + 4268) = 0;
   *(uint32_t *)(a1 + 4280) = 0;
   *(uint32_t *)(a1 + 4284) = 0;
-  *(uint32_t *)(a1 + 4288) = 0;
-  *(uint8_t *)(a1 + 4292) = 0;
-  *(uint8_t *)(a1 + 4293) = 0;
+  self->m_pathLoop = 0;
+  self->m_pathReverse = false;
+  self->m_pathCombat = false;
   *(uint8_t *)(a1 + 4294) = 0;
   *(uint8_t *)(a1 + 4295) = 0;
-  *(uint32_t *)(a1 + 4296) = 0;
+  self->m_navMeshProfile = 0;
   *(uint32_t *)(a1 + 4300) = -1;
   *(uint32_t *)(a1 + 4304) = 0;
-  *(uint32_t *)(a1 + 4308) = 0;
+  self->m_pathWaitTime = 0;
   *(uint32_t *)(a1 + 4312) = 0;
   *(uint32_t *)(a1 + 4324) = 0;
   *(uint32_t *)(a1 + 4320) = 0;
@@ -31139,7 +30382,7 @@ LABEL_9:
   *(uint32_t *)(a1 + 4328) = 0;
   *(uint32_t *)(a1 + 4332) = 0;
   *(uint32_t *)(a1 + 4336) = 0;
-  *(uint32_t *)(a1 + 4340) = 0;
+  self->m_distanceTolerance = 0;
   *(uint32_t *)(a1 + 4344) = 0;
   *(uint32_t *)(a1 + 4348) = 0;
   sub_8F61F0((uint32_t *)(a1 + 4352), (int)(uintptr_t)("RioTransformation"));
@@ -31148,101 +30391,72 @@ LABEL_9:
   *(uint32_t *)(a1 + 4848) = 0;
   *(uint32_t *)(a1 + 4852) = 0;
   *(uint8_t *)(a1 + 4856) = 0;
-  sub_AB7AC0(v14, (glf::Self *)"Marker");
-  sub_C16270(a1 + 4352, v14);
-  g4_std::string::Destroy(v15);
+  sub_AB7AC0(&markerTemplateId, (glf::Self *)"Marker");
+  sub_C16270(a1 + 4352, static_cast<int>(reinterpret_cast<uintptr_t>(&markerTemplateId)));
+  g4_std::string::Destroy(&markerTemplateId.m_name);
   *(uint8_t *)(a1 + 4860) = 0;
   *(uint8_t *)(a1 + 4878) = 0;
   *(uint8_t *)(a1 + 4879) = 0;
-  *(uint32_t *)(a1 + 4880) = 0;
-  v9 = (uint32_t *)(a1 + 4884);
-  do
-    *v9++ = 0;
-  while ( v9 != (uint32_t *)(a1 + 4944) );
-  *(uint32_t *)(a1 + 4948) = 0;
-  *(uint32_t *)(a1 + 4952) = 0;
-  *(uint32_t *)(a1 + 4956) = 0;
-  *(uint32_t *)(a1 + 4960) = 0;
-  *(uint32_t *)(a1 + 4964) = 0;
-  *(uint32_t *)(a1 + 4968) = 0;
-  *(uint32_t *)(a1 + 4972) = -1;
-  *(uint8_t *)(a1 + 4976) = 0;
-  *(uint32_t *)(a1 + 4944) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint8_t *)(a1 + 4977) = 0;
-  *(uint8_t *)(a1 + 4978) = 0;
-  v10 = sub_4EBBF0(0x18Cu, 1);
-  sub_A6D180(v10, a1);
-  *(uint32_t *)(a1 + 1148) = v10;
-  sub_67E990((uint32_t *)(a1 + 2024), 0);
-  v16 = 0;
-  v17 = 0;
-  v18 = 0;
-  v19 = -1;
-  v20 = 3;
-  v21 = 0;
-  v23 = 0;
-  sub_67E990(&v23, 0);
-  v24 = 0;
-  v25 = 0;
-  v26 = 0;
-  v27 = 0;
-  v28 = 0;
-  v29 = 0;
-  v30 = 0;
-  v31 = 0;
-  v32 = 0;
-  v35 = 0;
-  v36 = 0;
-  v37 = 0;
-  v38 = 0;
-  v39 = 0;
-  v40 = 0;
-  sub_67E990(&v23, 0);
-  v11 = v16;
+  self->m_ragdollInstance = nullptr;
+  std::memset(self->m_pad1314, 0, sizeof(self->m_pad1314));
+  self->m_explosionImpulse = {0.0f, 0.0f, 0.0f};
+  self->m_ragdollImpulseDuration = 0.0f;
+  self->m_ragdollImpulseTimer = 0.0f;
+  self->m_field1368[0] = 0;
+  self->m_field1368[1] = 0xFFFFFFFFu;
+  self->m_flag1370 = false;
+  self->m_physicsRagdoll.data = reinterpret_cast<char *>(&dword_213B814);
+  self->m_flag1371 = false;
+  self->m_flag1372 = false;
+  aiController = sub_4EBBF0(0x18Cu, 1);
+  sub_A6D180(reinterpret_cast<int *>(static_cast<uintptr_t>(aiController)), a1);
+  self->m_aiController = reinterpret_cast<AIController *>(static_cast<uintptr_t>(aiController));
+  sub_67E990(reinterpret_cast<uint32_t *>(&self->m_nearbyCover), 0);
+  defaultCoverState.field00 = 0;
+  defaultCoverState.field04 = 0;
+  defaultCoverState.field08 = 0;
+  defaultCoverState.field0C = -1;
+  defaultCoverState.field10 = 3;
+  defaultCoverState.field14 = 0;
+  defaultCoverState.handle1C = 0;
+  sub_67E990(&defaultCoverState.handle1C, 0);
+  for ( int i = 0; i < 9; ++i )
+    defaultCoverState.field20[i] = 0;
+  for ( int i = 0; i < 6; ++i )
+    defaultCoverState.field4C[i] = 0;
+  sub_67E990(&defaultCoverState.handle1C, 0);
   *(uint32_t *)(a1 + 2052) = -1;
-  *(uint32_t *)(a1 + 2028) = v11;
-  *(uint32_t *)(a1 + 2032) = v17;
-  *(uint32_t *)(a1 + 2036) = v18;
-  *(uint32_t *)(a1 + 2040) = v19;
-  *(uint32_t *)(a1 + 2044) = v20;
-  *(uint32_t *)(a1 + 2048) = v21;
-  v33 = -1;
-  v34 = -1;
-  v22 = -1;
-  v41 = 0;
-  v42 = 0;
-  v43 = 0;
-  sub_67E990((uint32_t *)(a1 + 2056), v23);
-  *(uint32_t *)(a1 + 2060) = v24;
-  *(uint32_t *)(a1 + 2064) = v25;
-  *(uint32_t *)(a1 + 2068) = v26;
-  *(uint32_t *)(a1 + 2072) = v27;
-  *(uint32_t *)(a1 + 2076) = v28;
-  *(uint32_t *)(a1 + 2080) = v29;
-  *(uint32_t *)(a1 + 2084) = v30;
-  *(uint32_t *)(a1 + 2088) = v31;
-  *(uint32_t *)(a1 + 2092) = v32;
-  *(uint32_t *)(a1 + 2096) = v33;
-  *(uint32_t *)(a1 + 2100) = v34;
-  *(uint32_t *)(a1 + 2104) = v35;
-  *(uint32_t *)(a1 + 2108) = v36;
-  *(uint32_t *)(a1 + 2112) = v37;
-  *(uint32_t *)(a1 + 2116) = v38;
-  *(uint32_t *)(a1 + 2120) = v39;
-  *(uint32_t *)(a1 + 2124) = v40;
-  *(uint32_t *)(a1 + 2128) = v41;
-  *(uint32_t *)(a1 + 2132) = v42;
-  *(uint8_t *)(a1 + 2136) = v43;
-  sub_67E990(&v23, 0);
-  *(uint8_t *)(a1 + 1968) = 0;
+  *(uint32_t *)(a1 + 2028) = static_cast<uint32_t>(defaultCoverState.field00);
+  *(uint32_t *)(a1 + 2032) = static_cast<uint32_t>(defaultCoverState.field04);
+  *(uint32_t *)(a1 + 2036) = static_cast<uint32_t>(defaultCoverState.field08);
+  *(uint32_t *)(a1 + 2040) = static_cast<uint32_t>(defaultCoverState.field0C);
+  *(uint32_t *)(a1 + 2044) = static_cast<uint32_t>(defaultCoverState.field10);
+  *(uint32_t *)(a1 + 2048) = static_cast<uint32_t>(defaultCoverState.field14);
+  defaultCoverState.field44 = -1;
+  defaultCoverState.field48 = -1;
+  defaultCoverState.field18 = -1;
+  defaultCoverState.field64 = 0;
+  defaultCoverState.field68 = 0;
+  defaultCoverState.flag6C = 0;
+  sub_67E990((uint32_t *)(a1 + 2056), static_cast<int>(defaultCoverState.handle1C));
+  for ( int i = 0; i < 9; ++i )
+    *(uint32_t *)(a1 + 2060 + 4 * i) = static_cast<uint32_t>(defaultCoverState.field20[i]);
+  *(uint32_t *)(a1 + 2096) = static_cast<uint32_t>(defaultCoverState.field44);
+  *(uint32_t *)(a1 + 2100) = static_cast<uint32_t>(defaultCoverState.field48);
+  for ( int i = 0; i < 6; ++i )
+    *(uint32_t *)(a1 + 2104 + 4 * i) = static_cast<uint32_t>(defaultCoverState.field4C[i]);
+  *(uint32_t *)(a1 + 2128) = static_cast<uint32_t>(defaultCoverState.field64);
+  *(uint32_t *)(a1 + 2132) = static_cast<uint32_t>(defaultCoverState.field68);
+  *(uint8_t *)(a1 + 2136) = defaultCoverState.flag6C;
+  sub_67E990(&defaultCoverState.handle1C, 0);
+  self->m_isInCover = false;
   *(uint8_t *)(a1 + 1969) = 0;
   *(uint8_t *)(a1 + 1970) = 0;
   *(uint8_t *)(a1 + 1971) = 1;
   *(uint32_t *)(a1 + 1972) = 4;
   sub_8E9610();
-  sub_C11040((const void *)(uintptr_t)(a1));
-  result = dword_20D58C4;
-  *(uint32_t *)(a1 + 992) = result;
+  sub_C11040(self);
+  *(uint32_t *)(a1 + 992) = dword_20D58C4;
 }
 
 int sub_9AD590(int a1, int a2)
@@ -38750,109 +37964,87 @@ LABEL_13:
 // ----------------------------------------------------------------------------
 int sub_9D3DA0(int a1, int a2, uint32_t *a3, int a4)
 {
-  unsigned int v5;
-  unsigned int v7;
-  int v8;
-  int v9;
-  uint32_t *v10;
-  uint32_t *v11;
-  int v12;
-  uint32_t *v13;
+  auto *anim = reinterpret_cast<CharacterAnimator *>(static_cast<uintptr_t>(a1));
+  const auto *req = reinterpret_cast<const CharacterAnimRequest *>(static_cast<uintptr_t>(a2));
+  uint32_t *layerInfo = a3;
+  int blendOutMs = a4;
 
-  if ( *(uint32_t *)(a2 + 24) != *(uint32_t *)(a1 + 260) )
+  if ( req->m_actionId != anim->m_nextAnimRequest.m_actionId )
   {
-    if ( *(int *)(a1 + 208) <= 0 )
-      a4 = 0;
-    *(uint32_t *)(a1 + 228) = a4;
-    if ( *(uint32_t *)(a2 + 8) == -2 )
+    if ( anim->m_currentAnimRequest.m_blendTimeMs <= 0 )
+      blendOutMs = 0;
+    anim->m_currentAnimRequest.m_blendOutTimeMs = blendOutMs;
+    Character *owner = anim->m_ownerHandleA.ptr;
+    auto *graphCtrl = reinterpret_cast<uint32_t *>(anim->m_animGraphController);
+    if ( req->m_slot == -2 )
     {
-      if ( *(uint32_t *)(a1 + 200) != -1 )
+      if ( anim->m_currentAnimRequest.m_slot != -1 )
       {
         sub_9D30B0(
-          *(uint32_t **)(a1 + 140),
-          *(uint32_t *)(a1 + 20),
-          *(uint32_t *)(*(uint32_t *)(a1 + 20) + 604),
+          graphCtrl,
+          static_cast<int>(reinterpret_cast<uintptr_t>(owner)),
+          owner->m_activeLayerIdx,
           1u,
-          (uint8_t *)(a1 + 192),
+          reinterpret_cast<uint8_t *>(&anim->m_currentAnimRequest),
           nullptr,
-          a3,
-          *(uint8_t *)(*(uint32_t *)(a1 + 20) + 2357));
-        *(uint32_t *)(a1 + 244) = -2;
+          layerInfo,
+          owner->m_isAnimLockedOrRagdoll);
+        anim->m_nextAnimRequest.m_slot = -2;
         return 1;
       }
     }
-    else if ( *(uint32_t *)(a1 + 200) == -1 )
+    else if ( anim->m_currentAnimRequest.m_slot == -1 )
     {
-      *(uint32_t *)(a1 + 192) = *(uint32_t *)a2;
-      *(uint32_t *)(a1 + 196) = *(uint32_t *)(a2 + 4);
-      *(uint32_t *)(a1 + 200) = *(uint32_t *)(a2 + 8);
-      *(uint32_t *)(a1 + 204) = *(uint32_t *)(a2 + 12);
-      *(uint32_t *)(a1 + 208) = *(uint32_t *)(a2 + 16);
-      *(uint32_t *)(a1 + 212) = *(uint32_t *)(a2 + 20);
-      *(uint32_t *)(a1 + 216) = *(uint32_t *)(a2 + 24);
-      *(uint32_t *)(a1 + 220) = *(uint32_t *)(a2 + 28);
-      *(uint32_t *)(a1 + 224) = *(uint32_t *)(a2 + 32);
-      *(uint32_t *)(a1 + 228) = *(uint32_t *)(a2 + 36);
-      *(uint8_t *)(a1 + 232) = *(uint8_t *)(a2 + 40);
-      if ( (uint8_t)sub_C019B0(*(uint32_t *)(a2 + 12)) != 0 )
-      {
-        *(uint32_t *)(a1 + 236) = *(uint32_t *)a2;
-        *(uint32_t *)(a1 + 240) = *(uint32_t *)(a2 + 4);
-        *(uint32_t *)(a1 + 244) = *(uint32_t *)(a2 + 8);
-        *(uint32_t *)(a1 + 248) = *(uint32_t *)(a2 + 12);
-        *(uint32_t *)(a1 + 252) = *(uint32_t *)(a2 + 16);
-        *(uint32_t *)(a1 + 256) = *(uint32_t *)(a2 + 20);
-        *(uint32_t *)(a1 + 260) = *(uint32_t *)(a2 + 24);
-        *(uint32_t *)(a1 + 264) = *(uint32_t *)(a2 + 28);
-        *(uint32_t *)(a1 + 268) = *(uint32_t *)(a2 + 32);
-        *(uint32_t *)(a1 + 272) = *(uint32_t *)(a2 + 36);
-        *(uint8_t *)(a1 + 276) = *(uint8_t *)(a2 + 40);
-      }
-      v7 = sub_C01B50(*(uint32_t *)(a1 + 20), a1 + 192, a1 + 236);
+      anim->m_currentAnimRequest = *req;
+      if ( sub_C019B0(req->m_animId) )
+        anim->m_nextAnimRequest = *req;
+      const unsigned int transitionFlag = sub_C01B50(
+        static_cast<int>(reinterpret_cast<uintptr_t>(owner)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(&anim->m_currentAnimRequest)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(&anim->m_nextAnimRequest)));
+      owner = anim->m_ownerHandleA.ptr;
       sub_9D30B0(
-        *(uint32_t **)(a1 + 140),
-        *(uint32_t *)(a1 + 20),
-        *(uint32_t *)(*(uint32_t *)(a1 + 20) + 604),
-        v7,
-        (uint8_t *)(a1 + 192),
+        reinterpret_cast<uint32_t *>(anim->m_animGraphController),
+        static_cast<int>(reinterpret_cast<uintptr_t>(owner)),
+        owner->m_activeLayerIdx,
+        transitionFlag,
+        reinterpret_cast<uint8_t *>(&anim->m_currentAnimRequest),
         nullptr,
-        a3,
-        *(uint8_t *)(*(uint32_t *)(a1 + 20) + 2357));
+        layerInfo,
+        owner->m_isAnimLockedOrRagdoll);
       return 1;
     }
-    *(uint32_t *)(a1 + 236) = *(uint32_t *)a2;
-    *(uint32_t *)(a1 + 240) = *(uint32_t *)(a2 + 4);
-    *(uint32_t *)(a1 + 244) = *(uint32_t *)(a2 + 8);
-    *(uint32_t *)(a1 + 248) = *(uint32_t *)(a2 + 12);
-    *(uint32_t *)(a1 + 252) = *(uint32_t *)(a2 + 16);
-    *(uint32_t *)(a1 + 256) = *(uint32_t *)(a2 + 20);
-    *(uint32_t *)(a1 + 260) = *(uint32_t *)(a2 + 24);
-    *(uint32_t *)(a1 + 264) = *(uint32_t *)(a2 + 28);
-    *(uint32_t *)(a1 + 268) = *(uint32_t *)(a2 + 32);
-    *(uint32_t *)(a1 + 272) = *(uint32_t *)(a2 + 36);
-    *(uint8_t *)(a1 + 276) = *(uint8_t *)(a2 + 40);
-    v5 = sub_C01B50(*(uint32_t *)(a1 + 20), a1 + 192, a1 + 236);
+    anim->m_nextAnimRequest = *req;
+    const unsigned int transitionFlag = sub_C01B50(
+      static_cast<int>(reinterpret_cast<uintptr_t>(owner)),
+      static_cast<int>(reinterpret_cast<uintptr_t>(&anim->m_currentAnimRequest)),
+      static_cast<int>(reinterpret_cast<uintptr_t>(&anim->m_nextAnimRequest)));
+    owner = anim->m_ownerHandleA.ptr;
     sub_9D30B0(
-      *(uint32_t **)(a1 + 140),
-      *(uint32_t *)(a1 + 20),
-      *(uint32_t *)(*(uint32_t *)(a1 + 20) + 604),
-      v5,
-      (uint8_t *)(a1 + 192),
-      (uint8_t *)(a1 + 236),
-      a3,
-      *(uint8_t *)(*(uint32_t *)(a1 + 20) + 2357));
+      reinterpret_cast<uint32_t *>(anim->m_animGraphController),
+      static_cast<int>(reinterpret_cast<uintptr_t>(owner)),
+      owner->m_activeLayerIdx,
+      transitionFlag,
+      reinterpret_cast<uint8_t *>(&anim->m_currentAnimRequest),
+      reinterpret_cast<uint8_t *>(&anim->m_nextAnimRequest),
+      layerInfo,
+      owner->m_isAnimLockedOrRagdoll);
     return 1;
   }
-  *(uint32_t *)(a1 + 256) = *(uint32_t *)(a2 + 20);
-  v8 = *(uint32_t *)(a1 + 140);
-  v9 = *(uint32_t *)(a2 + 20);
-  v12 = *(uint32_t *)(v8 + 60);
-  glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v13, *(uint32_t *)(v8 + 100), *(int *)((char *)&(*(uint32_t *)(v8 + 100)) - 100 + 0x3c));
-  v10 = v13;
-  if ( v13 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v13 + *(uint32_t *)(*v13 - 12)));
-  v11 = (uint32_t *)G4_VCALL<int>(v10, 68);
-  G4_VCALL<void>(*v11, 80, v9, v12);
+
+  anim->m_nextAnimRequest.m_playbackSpeed = req->m_playbackSpeed;
+  auto *graphCtrl = reinterpret_cast<uint8_t *>(anim->m_animGraphController);
+  const int32_t playbackSpeedBits = COERCE_INT(req->m_playbackSpeed);
+  const int32_t nodeIdx = *reinterpret_cast<const int32_t *>(graphCtrl + 0x3c);
+  uint32_t *animNode = nullptr;
+  glitch::collada::CAnimationGraph::getAnimatorNode(
+    reinterpret_cast<glitch::collada::CAnimationGraph::Self *>(&animNode),
+    *reinterpret_cast<uint32_t *>(graphCtrl + 0x64),
+    nodeIdx);
+  if ( animNode != nullptr )
+    sub_5459C0(reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(animNode) + *reinterpret_cast<uint32_t *>(*animNode - 12)));
+  auto *nodeSlotPtr = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(G4_VCALL<int>(animNode, 68)));
+  G4_VCALL<void>(*nodeSlotPtr, 80, playbackSpeedBits);
   return 0;
 }
 
@@ -38871,299 +38063,195 @@ int sub_9D40B0(int a1, uint32_t *a2, uint32_t *a3, int a4)
 // ----------------------------------------------------------------------------
 int sub_9D4450(int a1, int a2, int a3, int a4, int a5, char a6)
 {
-  int v6;
-  int v8;
-  char v9;
-  int v10;
-  int v11;
-  char v12;
-  char v13;
-  int v14;
-  int v15;
-  char v16;
-  char v17;
-  int v18;
-  int v19;
-  char v20;
-  int v21;
-  unsigned int v22;
-  int v23;
-  float v24; // xmm0_4
-  int *v25;
-  char v26;
-  char v27;
-  char v28;
-  int v29;
-  int v30;
-  char v31;
-  int v32;
-  char v33;
-  int v34;
-  char v35;
-  char v36;
-  char v37;
-  char v38;
-  char v39;
-  char v40;
-  int v41;
-  int v42;
-  int v43;
-  char v44;
-  char v45;
-  char v46;
-  char v47;
-  int v48;
-  int v49;
-  char v50;
-  char v51;
-  char v52;
-  char v53;
-  char v54;
-  char v55;
-  int v56;
-  int v57;
-  int v58;
-  int v59;
-  int v60;
-  int v61;
-  int v62;
-  int v63;
-  int v64;
-  bool v65;
-  int v66;
+  auto *self = reinterpret_cast<Character *>(static_cast<uintptr_t>(a1));
+  const int actionId = a2;
+  const float playbackSpeed = COERCE_FLOAT(a3);
+  const int blendTimeMs = a4;
+  const int paramA5 = a5;
+  const bool forcePlay = (a6 != 0);
 
-  v62 = a4;
-  if ( (*(uint8_t *)(a1 + 1873) & 0x10) != 0
-    || a6 == 0 && (*(uint8_t *)(a1 + 2357) != 0 && *(int *)(a1 + 2888) > 20 || *(uint8_t *)(a1 + 3412) != 0) )
+  if ( (self->m_charStateFlagsLo & 0x1000u) != 0
+    || (!forcePlay && ((self->m_isAnimLockedOrRagdoll && self->m_fieldB48 > 20) || self->m_flagD54 != 0)) )
   {
     return 0;
   }
-  if ( *(uint32_t *)(a1 + 2268) != -1 )
-    *(uint32_t *)(a1 + 2268) = -1;
-  v6 = 0;
-  if ( (unsigned int)(*(uint32_t *)(a1 + 468) - *(uint32_t *)(a1 + 464)) >> 2 == 0 )
-    return v6;
-  v8 = sub_9BC7D0("BluetoothAnswer");
-  v9 = a6;
-  if ( a2 == v8
-    || (v10 = sub_9BC7D0("BluetoothHangUp"), v9 = a6, a2 == v10)
-    || (v11 = sub_9BC7D0("BluetoothCompose"), v9 = a6, a2 == v11) )
+
+  if ( self->m_pendingActionId != -1 )
+    self->m_pendingActionId = -1;
+
+  if ( (static_cast<unsigned int>(
+          reinterpret_cast<uintptr_t>(self->m_vec04.m_finish) - reinterpret_cast<uintptr_t>(self->m_vec04.m_start))
+        >> 2) == 0 )
   {
-    v6 = 0;
-    if ( *(uint8_t *)(a1 + 1968) != 0 )
-      return v6;
-    v54 = v9;
-    v26 = G4_VCALL<int>(a1, 724);
-    v9 = v54;
-    if ( v26 != 0 )
-      return v6;
+    return 0;
   }
-  v51 = v9;
-  v12 = sub_C01A30(*(uint32_t *)(a1 + 620));
-  v13 = v51;
-  if ( v12 != 0 && *(uint32_t *)(a1 + 632) != a2 )
+
+  if ( actionId == sub_9BC7D0("BluetoothAnswer")
+    || actionId == sub_9BC7D0("BluetoothHangUp")
+    || actionId == sub_9BC7D0("BluetoothCompose") )
   {
+    if ( self->m_isInCover || self->isCovered() )
+      return 0;
+  }
+
+  if ( sub_C01A30(self->m_pendingAnimRequest.m_animId) && self->m_pendingAnimRequest.m_actionId != actionId )
     sub_981EE0(a1, 0);
-    v13 = v51;
-  }
-  *(uint32_t *)(a1 + 632) = a2;
-  if ( a2 < 0 || *(uint32_t *)(a1 + 468) == *(uint32_t *)(a1 + 464) )
+
+  self->m_pendingAnimRequest.m_actionId = actionId;
+  if ( actionId < 0 || self->m_vec04.m_finish == self->m_vec04.m_start )
     return 0;
-  v52 = v13;
-  v64 = a1 + 464;
-  v14 = sub_A04BF0();
-  v15 = sub_C01FB0(v14, a1 + 464, a2);
-  *(uint32_t *)(a1 + 620) = v15;
-  if ( v15 < 0 || v15 >= sub_C01E70() )
+
+  auto *animSetVec = reinterpret_cast<uint32_t *>(&self->m_vec04);
+  const int animSetVecAddr = static_cast<int>(reinterpret_cast<uintptr_t>(animSetVec));
+  const int animMgr = sub_A04BF0();
+  const int resolvedAnimId = sub_C01FB0(animMgr, animSetVec, actionId);
+  self->m_pendingAnimRequest.m_animId = resolvedAnimId;
+  if ( resolvedAnimId < 0 || resolvedAnimId >= sub_C01E70() )
   {
-    *(uint32_t *)(a1 + 620) = -1;
+    self->m_pendingAnimRequest.m_animId = -1;
     return 0;
   }
-  v16 = sub_C01940(*(uint32_t *)(a1 + 620));
-  v17 = v52;
-  if ( v16 == 0 )
+
+  if ( !sub_C01940(self->m_pendingAnimRequest.m_animId)
+    && !sub_C018D0(self->m_pendingAnimRequest.m_animId)
+    && self->m_flagB30 )
   {
-    v27 = sub_C018D0(*(uint32_t *)(a1 + 620));
-    v17 = v52;
-    if ( v27 == 0 && *(uint8_t *)(a1 + 2864) != 0 )
-    {
-      sub_9DA470(a1, 0);
-      v17 = v52;
-    }
+    sub_9DA470(a1, 0);
   }
-  if ( *(int *)(a1 + 620) < 0 )
+
+  if ( self->m_pendingAnimRequest.m_animId < 0 )
     return 0;
-  v53 = v17;
+
   sub_A04BF0();
-  v18 = sub_C01E90(*(uint32_t *)(a1 + 620));
-  v19 = v18;
-  v65 = true;
-  v20 = v53;
-  if ( *(uint8_t *)(a1 + 3533) == 0 )
+  auto *animEntry = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(sub_C01E90(self->m_pendingAnimRequest.m_animId)));
+  bool shouldLog = true;
+  if ( !self->m_debugLogAnim )
   {
-    v65 = false;
+    shouldLog = false;
     if ( byte_20D7646 != 0 )
-    {
-      v60 = v18;
-      v41 = sub_8F0680();
-      v19 = v60;
-      v65 = a1 != v41;
-      v20 = v53;
-    }
+      shouldLog = (a1 != sub_8F0680());
   }
-  v21 = *(uint32_t *)(a1 + 3744);
-  if ( v21 == -1
-    || *(uint8_t *)(a1 + 3749) == 0 && *(uint8_t *)(a1 + 3748) != 0
-    || v21 != *(uint32_t *)(a1 + 676)
-    || a2 == v21 )
+
+  const int32_t lockedActionId = self->m_lockedAnimActionId;
+  if ( lockedActionId == -1
+    || (!self->m_animLockInterruptible && self->m_animLockActive)
+    || lockedActionId != self->m_currentAnimRequest.m_actionId
+    || actionId == lockedActionId )
   {
-    if ( v20 != 0 )
-      goto LABEL_29;
-    v56 = v19;
-    v28 = sub_62F450(0);
-    v19 = v56;
-    if ( v28 != 0 )
+    if ( forcePlay )
+      goto LABEL_APPLY_ANIM;
+    if ( static_cast<uint8_t>(sub_62F450(0)) != 0 )
     {
-      v29 = *(uint32_t *)(a1 + 3744);
-      if ( v29 != -1 && *(uint8_t *)(a1 + 3749) == 0 && *(uint8_t *)(a1 + 3748) != 0 && a2 != v29 )
+      const int32_t curLockedAction = self->m_lockedAnimActionId;
+      if ( curLockedAction != -1 && !self->m_animLockInterruptible && self->m_animLockActive && actionId != curLockedAction )
       {
-        v30 = sub_A04BF0();
-        v66 = sub_C01FB0(v30, v64, v29);
-        v6 = 0;
-        if ( (uint8_t)sub_C01840(*(uint32_t *)(a1 + 620)) != 0 )
-          return v6;
-        v31 = sub_C01A30(*(uint32_t *)(a1 + 620));
-        v32 = v56;
-        if ( v31 != 0 )
-        {
-          v47 = sub_C01A30(v66);
-          v32 = v56;
-          v6 = 0;
-          if ( v47 != 0 )
-            return v6;
-        }
-        v57 = v32;
-        v33 = sub_C019B0(*(uint32_t *)(a1 + 620));
-        v34 = v57;
-        if ( v33 != 0 )
-        {
-          v6 = 0;
-          v50 = sub_C019B0(v66);
-          v34 = v57;
-          if ( v50 != 0 )
-            return v6;
-        }
-        v58 = v34;
+        const int lockAnimMgr = sub_A04BF0();
+        const int lockedAnimId = sub_C01FB0(lockAnimMgr, animSetVec, curLockedAction);
+        if ( sub_C01840(self->m_pendingAnimRequest.m_animId) )
+          return 0;
+        if ( sub_C01A30(self->m_pendingAnimRequest.m_animId) && sub_C01A30(lockedAnimId) )
+          return 0;
+        if ( sub_C019B0(self->m_pendingAnimRequest.m_animId) && sub_C019B0(lockedAnimId) )
+          return 0;
         sub_9AD330(a1);
-        v19 = v58;
       }
     }
   }
   else
   {
-    v55 = v20;
-    v61 = v19;
-    v42 = sub_A04BF0();
-    v43 = sub_C01FB0(v42, v64, v21);
-    if ( (uint8_t)sub_C01840(*(uint32_t *)(a1 + 620)) != 0
-      || (v45 = sub_C01A30(*(uint32_t *)(a1 + 620)), v19 = v61, v44 = v55, v45 != 0)
-      && (v46 = sub_C01A30(v43), v19 = v61, v44 = v55, v46 != 0) )
+    const int lockAnimMgr = sub_A04BF0();
+    const int lockedAnimId = sub_C01FB0(lockAnimMgr, animSetVec, lockedActionId);
+    if ( sub_C01840(self->m_pendingAnimRequest.m_animId)
+      || (sub_C01A30(self->m_pendingAnimRequest.m_animId) && sub_C01A30(lockedAnimId)) )
     {
       sub_9AD330(a1);
-      v44 = v55;
-      v19 = v61;
     }
-    if ( v44 != 0 )
-      goto LABEL_29;
+    if ( forcePlay )
+      goto LABEL_APPLY_ANIM;
   }
-  v59 = v19;
-  v35 = sub_62F450(0);
-  v19 = v59;
-  if ( v35 != 0 )
+
+  if ( static_cast<uint8_t>(sub_62F450(0)) != 0 )
   {
-    if ( (uint8_t)sub_C019B0(*(uint32_t *)(a1 + 620)) == 0 || *(uint8_t *)(a1 + 698) != 0 )
+    if ( !sub_C019B0(self->m_pendingAnimRequest.m_animId) || self->m_nextAnimRequest.m_flag02 )
     {
-      v39 = sub_C01A30(*(uint32_t *)(a1 + 620));
-      v19 = v59;
-      if ( v39 != 0 && *(uint8_t *)(a1 + 654) == 0 )
+      if ( sub_C01A30(self->m_pendingAnimRequest.m_animId) && !self->m_currentAnimRequest.m_flag02 )
       {
-        v40 = sub_C02000(*(uint32_t *)(a1 + 676), *(uint32_t *)(a1 + 664), v64);
-        v19 = v59;
-        if ( v40 == 0 )
+        if ( !sub_C02000(self->m_currentAnimRequest.m_actionId, self->m_currentAnimRequest.m_animId, animSetVecAddr) )
         {
-          if ( *(uint32_t *)(a1 + 676) != 39
-            || (v48 = *(uint32_t *)(a1 + 1872), v49 = *(uint32_t *)(a1 + 1876), v48 >= 0)
-            && (v49 & 1) == 0
-            && (v49 & 4) == 0
-            && (v48 & 1) == 0 )
+          if ( self->m_currentAnimRequest.m_actionId != 39
+            || (static_cast<int32_t>(self->m_charStateFlagsLo) >= 0
+              && (self->m_charStateFlagsHi & 1u) == 0
+              && (self->m_charStateFlagsHi & 4u) == 0
+              && (self->m_charStateFlagsLo & 1u) == 0) )
           {
-            v6 = 0;
-            if ( v65 )
-              printf("Prevented main %i from interrupting main %i\n", a2, *(uint32_t *)(a1 + 676));
-            return v6;
+            if ( shouldLog )
+              printf("Prevented main %i from interrupting main %i\n", actionId, self->m_currentAnimRequest.m_actionId);
+            return 0;
           }
         }
       }
     }
     else
     {
-      v36 = sub_C01940(*(uint32_t *)(a1 + 620));
-      v19 = v59;
-      if ( v36 == 0 )
+      if ( !sub_C01940(self->m_pendingAnimRequest.m_animId) && !sub_C019B0(self->m_pendingAnimRequest.m_animId) )
       {
-        v37 = sub_C019B0(*(uint32_t *)(a1 + 620));
-        v19 = v59;
-        if ( v37 == 0 )
-        {
-          v6 = 0;
-          if ( (uint8_t)sub_C01840(*(uint32_t *)(a1 + 664)) != 0 )
-            return v6;
-          v38 = sub_C02000(*(uint32_t *)(a1 + 720), *(uint32_t *)(a1 + 708), v64);
-          v19 = v59;
-          if ( v38 == 0 )
-            return v6;
-        }
+        if ( sub_C01840(self->m_currentAnimRequest.m_animId) )
+          return 0;
+        if ( !sub_C02000(self->m_nextAnimRequest.m_actionId, self->m_nextAnimRequest.m_animId, animSetVecAddr) )
+          return 0;
       }
     }
   }
-LABEL_29:
-  if ( *(uint8_t *)(a1 + 837) != 0 )
+
+LABEL_APPLY_ANIM:
+  if ( self->m_forceDefaultBlendTime )
   {
-    *(uint32_t *)(a1 + 668) = 125;
-    *(uint8_t *)(a1 + 837) = 0;
+    self->m_currentAnimRequest.m_blendTimeMs = 125;
+    self->m_forceDefaultBlendTime = false;
   }
-  *(uint32_t *)(a1 + 616) = *(uint32_t *)v19;
-  *(uint32_t *)(a1 + 628) = a3;
-  v22 = *(uint32_t *)(a1 + 604);
-  *(uint8_t *)(a1 + 608) = *(uint8_t *)(v19 + 8);
-  v23 = *(uint32_t *)(v19 + 12);
-  *(uint32_t *)(a1 + 640) = a5;
-  v6 = 0;
-  *(uint32_t *)(a1 + 612) = v23;
-  *(uint8_t *)(a1 + 609) = 0;
-  *(uint8_t *)(a1 + 610) = 0;
-  *(uint32_t *)(a1 + 624) = a4;
-  if ( v22 > 2 )
-    return v6;
-  if ( (uint8_t)sub_C019B0(*(uint32_t *)(a1 + 620)) != 0 )
-    *(uint32_t *)(a1 + 792) = -1;
-  else
-    *(uint32_t *)(a1 + 748) = -1;
-  if ( *(uint32_t *)(a1 + 596) == 0 || *(uint32_t *)(a1 + 616) == -1 )
+
+  self->m_pendingAnimRequest.m_slot = *reinterpret_cast<const int32_t *>(animEntry);
+  self->m_pendingAnimRequest.m_playbackSpeed = playbackSpeed;
+  const uint32_t layerIdx = static_cast<uint32_t>(self->m_activeLayerIdx);
+  self->m_pendingAnimRequest.m_flag00 = (animEntry[8] != 0);
+  self->m_pendingAnimRequest.m_field04 = *reinterpret_cast<const int32_t *>(animEntry + 12);
+  self->m_pendingAnimRequest.m_field20 = paramA5;
+  self->m_pendingAnimRequest.m_flag01 = false;
+  self->m_pendingAnimRequest.m_flag02 = false;
+  self->m_pendingAnimRequest.m_blendTimeMs = blendTimeMs;
+  if ( layerIdx > 2 )
     return 0;
-  v24 = *(float *)(a1 + 840);
-  if ( v24 > 0.0 )
-    v62 = (int)(float)((float)a4 / v24);
-  v25 = (int *)(&(&dword_20D7620)[3 * v22]);
-  v63 = a1 + 460;
-  if ( (uint8_t)sub_C019B0(*(uint32_t *)(a1 + 620)) == 0 )
+
+  if ( sub_C019B0(self->m_pendingAnimRequest.m_animId) )
+    self->m_auxAnimRequest4.m_slot = -1;
+  else
+    self->m_auxAnimRequest3.m_slot = -1;
+
+  if ( self->m_animBlendState88 == nullptr || self->m_pendingAnimRequest.m_slot == -1 )
+    return 0;
+
+  int adjustedBlendMs = blendTimeMs;
+  if ( self->m_animSpeedMultiplier > 0.0f )
+    adjustedBlendMs = static_cast<int>(static_cast<float>(blendTimeMs) / self->m_animSpeedMultiplier);
+
+  auto *layerTableEntry = reinterpret_cast<uint32_t *>(&(&dword_20D7620)[3 * layerIdx]);
+  const int animatorAddr = static_cast<int>(reinterpret_cast<uintptr_t>(static_cast<CharacterAnimator *>(self)));
+  if ( !sub_C019B0(self->m_pendingAnimRequest.m_animId) )
   {
-    v6 = sub_9D40B0(v63, (uint32_t *)(a1 + 608), v25, v62);
-    if ( (uint8_t)v6 != 0 )
-      sub_9D6530(*(uint32_t *)(a1 + 480));
-    return v6;
+    const int started = sub_9D40B0(
+      animatorAddr,
+      reinterpret_cast<uint32_t *>(&self->m_pendingAnimRequest),
+      layerTableEntry,
+      adjustedBlendMs);
+    if ( static_cast<uint8_t>(started) != 0 )
+      sub_9D6530(static_cast<int>(reinterpret_cast<uintptr_t>(self->m_ownerHandleA.ptr)));
+    return started;
   }
-  return sub_9D3DA0(v63, a1 + 608, v25, v62);
+  return sub_9D3DA0(
+    animatorAddr,
+    static_cast<int>(reinterpret_cast<uintptr_t>(&self->m_pendingAnimRequest)),
+    layerTableEntry,
+    adjustedBlendMs);
 }
 
 // ----------------------------------------------------------------------------
@@ -39172,73 +38260,54 @@ LABEL_29:
 // ----------------------------------------------------------------------------
 float * sub_9D4C70(void *a1_raw, uint8_t a2)
 {
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  float *result;
-  bool v3;
-  float v4; // xmm1_4
-  float v5; // xmm1_4
-  int v6;
-  float v7; // xmm1_4
-  float v8; // xmm0_4
-  uint32_t v9[6];
+  auto *self = reinterpret_cast<Character *>(a1_raw);
+  const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(self));
+  const uint8_t isSoftLanding = a2;
 
-  if ( *(uint32_t *)(a1 + 676) == 111 || *(float *)(a1 + 3780) < 0.2f )
+  const int landAnimId = (self->m_currentAnimRequest.m_actionId == 111 || self->m_fallDuration < 0.2f) ? 112 : 122;
+  float *result = reinterpret_cast<float *>(static_cast<uintptr_t>(sub_9D4450(selfAddr, landAnimId, COERCE_INT(1.0f), 125, 0, 0)));
+  const bool isSkydivingFall = (self->m_movementState == 12);
+  self->m_combatFlag921 = false;
+  self->m_combatFlag922 = false;
+
+  float effectiveFallTime = 0.0f;
+  if ( isSkydivingFall )
   {
-    result = (float *)sub_9D4450(a1, 112, 1065353216, 125, 0, 0);
-    v3 = *(uint32_t *)(a1 + 3804) == 12;
-    *(uint8_t *)(a1 + 2337) = 0;
-    *(uint8_t *)(a1 + 2338) = 0;
-    if ( !v3 )
-      goto LABEL_4;
+    result = reinterpret_cast<float *>(static_cast<uintptr_t>(isSoftLanding));
+    if ( isSoftLanding == 0 )
+    {
+      effectiveFallTime = 2.0f;
+      goto LABEL_APPLY_FALL_DAMAGE;
+    }
   }
-  else
+
   {
-    result = (float *)sub_9D4450(a1, 122, 1065353216, 125, 0, 0);
-    v3 = *(uint32_t *)(a1 + 3804) == 12;
-    *(uint8_t *)(a1 + 2337) = 0;
-    *(uint8_t *)(a1 + 2338) = 0;
-    if ( !v3 )
-      goto LABEL_4;
+    const float fallTime = self->m_fallDuration;
+    if ( fallTime < 0.5 )
+    {
+      self->m_fallDuration = 0.0f;
+      return result;
+    }
+    effectiveFallTime = (isSoftLanding != 0) ? (fallTime - 1.0f) : (fallTime - 0.5f);
   }
-  result = (float *)a2;
-  if ( a2 == 0 )
+
+LABEL_APPLY_FALL_DAMAGE:
+  self->m_fallDuration = effectiveFallTime;
+  const int curHealth = sub_BDED20(reinterpret_cast<int *>(&self->m_health));
+  self->applyDamage(static_cast<int32_t>(static_cast<float>(curHealth) * static_cast<float>(0.5 * self->m_fallDuration)), 11, 0, nullptr);
+  self->m_fallDuration = 0.0f;
+  result = reinterpret_cast<float *>(static_cast<uintptr_t>(sub_BDEE90(reinterpret_cast<int *>(&self->m_maxHealthSecure), 0)));
+  if ( static_cast<uint8_t>(reinterpret_cast<uintptr_t>(result)) != 0 )
   {
-    v5 = 2.0;
-    goto LABEL_7;
-  }
-LABEL_4:
-  v4 = *(float *)(a1 + 3780);
-  if ( v4 < 0.5 )
-  {
-    *(uint32_t *)(a1 + 3780) = 0;
-    return result;
-  }
-  if ( a2 != 0 )
-    v5 = v4 - 1.0;
-  else
-    v5 = v4 - 0.5;
-LABEL_7:
-  *(float *)(a1 + 3780) = v5;
-  v6 = sub_BDED20(a1 + 280);
-  G4_VCALL<void>(a1, 140, (int)(float)((float)v6 * (float)(0.5 * *(float *)(a1 + 3780))), 11, 0, 0);
-  *(uint32_t *)(a1 + 3780) = 0;
-  result = (float *)sub_BDEE90(a1 + 288, 0);
-  if ( (uint8_t)(uintptr_t)(result) != 0 )
-  {
-    sub_913030((int)(uintptr_t)a1, 59, 0, (int *)0xBF800000);
-    sub_995690((uint32_t *)a1);
-    (*(void (**)(uint32_t *, int))(*(uint32_t *)a1 + 220))(v9, (int)(uintptr_t)((uint32_t *)a1));
-    *(uint32_t *)(a1 + 4948) = v9[0];
-    *(uint32_t *)(a1 + 4952) = v9[1];
-    *(uint32_t *)(a1 + 4956) = v9[2];
-    result = sub_5ED3D0((float *)(a1 + 4948));
-    *(uint32_t *)(a1 + 4956) = 1114636288;
-    v7 = *(float *)(a1 + 4948);
-    *(uint32_t *)(a1 + 4960) = 1128792064;
-    *(uint32_t *)(a1 + 4964) = 1128792064;
-    v8 = 20.0 * *(float *)(a1 + 4952);
-    *(float *)(a1 + 4948) = v7 * 20.0;
-    *(float *)(a1 + 4952) = v8;
+    sub_913030(selfAddr, 59, 0, reinterpret_cast<int *>(0xBF800000));
+    sub_995690(reinterpret_cast<uint32_t *>(self));
+    self->m_explosionImpulse = self->getLinearVelocity();
+    result = sub_5ED3D0(&self->m_explosionImpulse.x);
+    self->m_explosionImpulse.z = 60.0f;
+    self->m_ragdollImpulseDuration = 200.0f;
+    self->m_ragdollImpulseTimer = 200.0f;
+    self->m_explosionImpulse.x = static_cast<float>(self->m_explosionImpulse.x * 20.0);
+    self->m_explosionImpulse.y = static_cast<float>(20.0 * self->m_explosionImpulse.y);
   }
   return result;
 }
@@ -41511,141 +40580,143 @@ long double sub_9DA760(int a1, float a2, char a3)
 // ----------------------------------------------------------------------------
 void sub_9DBC20(uint32_t *a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  char v7;
-  unsigned int v8;
-  char v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
+  auto *self = reinterpret_cast<Character *>(a1);
+  const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(self));
 
-  v1 = G4_VCALL<int>(a1, 456);
-  v2 = *a1;
-  a1[468] = a1[468];
-  a1[469] |= 1u;
-  if ( (*(int (**)(uint32_t *))(v2 + 168))(a1) != 0 )
+  Vehicle *veh = self->getVehicle();
+  self->m_charStateFlagsHi |= 1u;
+  if ( self->GetGlitchSceneNode() != nullptr )
   {
-    if ( v1 != 0 && (uint8_t)sub_5EC9B0(a1) != 0 )
+    if ( veh != nullptr && static_cast<uint8_t>(sub_5EC9B0(a1)) != 0 )
     {
-      sub_9859D0(a1);
+      sub_9859D0(reinterpret_cast<int *>(self));
       sub_9D5C90(a1, 1, 1);
     }
-    sub_992A00((int)(uintptr_t)(a1), 1);
+    sub_992A00(selfAddr, 1);
     sub_995C20(a1);
   }
-  G4_VCALL<void>(a1, 152);
-  if ( v1 != 0 )
+
+  self->resetCollisions();
+
+  if ( veh != nullptr )
   {
-    v3 = a1[922];
-    v17 = 0;
-    if ( sub_86BDE0(v1, v3) && (uint32_t *)sub_86C160(v1, v3) == a1 )
-      sub_892660(v1, v3);
+    const int vehAddr = static_cast<int>(reinterpret_cast<uintptr_t>(veh));
+    const int32_t seatIdx = self->m_seatIndex;
+    if ( sub_86BDE0(vehAddr, seatIdx)
+      && reinterpret_cast<Character *>(static_cast<uintptr_t>(sub_86C160(vehAddr, seatIdx))) == self )
+    {
+      sub_892660(vehAddr, seatIdx);
+    }
   }
-  v4 = *a1;
-  a1[1063] &= 0xFFFFFEF1;
-  a1[468] &= 0x7F7FF6FFu;
-  a1[469] &= 0xFFFFFFF0;
-  *((uint8_t *)a1 + 3197) = 0;
-  (*(void (**)(uint32_t *, uint32_t, int))(v4 + 452))(a1, 0, v17);
-  sub_6567A0(a1 + 1062, 0);
-  v5 = a1[951];
-  if ( v5 == 8 || v5 == 9 )
+
+  self->m_vehicleInteractFlags &= 0xFFFFFEF1u;
+  self->m_charStateFlagsLo &= 0x7F7FF6FFu;
+  self->m_charStateFlagsHi &= 0xFFFFFFF0u;
+  self->m_isInsideVehicleDoor = false;
+  self->setVehicle(nullptr);
+  sub_6567A0(reinterpret_cast<uint32_t *>(&self->m_targetVehicleHandle), 0);
+
+  const int32_t moveState = self->m_movementState;
+  if ( moveState == 8 || moveState == 9 )
   {
-    a1[951] = 0;
+    self->m_movementState = 0;
   }
-  else if ( v5 != 0 )
+  else if ( moveState != 0 )
   {
-    goto LABEL_11;
+    goto LABEL_CLEANUP;
   }
-  v6 = a1[169];
-  a1[936] = -1;
-  *((uint8_t *)a1 + 3748) = 0;
-  *((uint8_t *)a1 + 3749) = 1;
-  switch ( v6 )
+
   {
-    case 41:
-      v10 = a1[166];
-      v11 = sub_A04BF0();
-      if ( v10 == sub_C01FB0(v11, a1 + 116, 146)
-        || (v12 = a1[166], v13 = sub_A04BF0(), v12 == sub_C01FB0(v13, a1 + 116, 147)) )
+    const int32_t curActionId = self->m_currentAnimRequest.m_actionId;
+    self->m_lockedAnimActionId = -1;
+    self->m_animLockActive = false;
+    self->m_animLockInterruptible = true;
+    auto *animSetVec = reinterpret_cast<uint32_t *>(&self->m_vec04);
+    switch ( curActionId )
+    {
+      case 41:
       {
-        G4_VCALL<void>(a1, 584);
+        const int32_t curAnimId = self->m_currentAnimRequest.m_animId;
+        const int animMgrA = sub_A04BF0();
+        if ( curAnimId == sub_C01FB0(animMgrA, animSetVec, 146)
+          || (self->m_currentAnimRequest.m_animId == sub_C01FB0(sub_A04BF0(), animSetVec, 147)) )
+        {
+          self->restoreLastOnFootWeapon();
+        }
+        break;
       }
-      break;
-    case 152:
-      if ( a1 == (uint32_t *)sub_8F0680() )
-        a1[805] = 953267991;
-      else
-        a1[805] = 944879383;
-      *((uint8_t *)a1 + 3216) = 1;
-      G4_VCALL<void>(a1, 152);
-      sub_995C20(a1);
-      sub_6567A0(a1 + 461, 0);
-      break;
-    case 5:
-      v15 = a1[166];
-      v16 = sub_A04BF0();
-      if ( v15 == sub_C01FB0(v16, a1 + 116, 207) )
+      case 152:
+        self->m_floatC94 = (selfAddr == sub_8F0680()) ? 1e-4f : 5e-5f;
+        self->m_flagC90 = true;
+        self->resetCollisions();
+        sub_995C20(a1);
+        sub_6567A0(reinterpret_cast<uint32_t *>(&self->m_interactionTargetHandle), 0);
+        break;
+      case 5:
       {
-        sub_6567A0(a1 + 461, 0);
-        *((uint8_t *)a1 + 1914) = 0;
+        const int32_t curAnimId = self->m_currentAnimRequest.m_animId;
+        const int animMgr = sub_A04BF0();
+        if ( curAnimId == sub_C01FB0(animMgr, animSetVec, 207) )
+        {
+          sub_6567A0(reinterpret_cast<uint32_t *>(&self->m_interactionTargetHandle), 0);
+          self->m_flag77A = false;
+        }
+        break;
       }
-      break;
-    case 4:
-      *((uint8_t *)a1 + 1102) = 0;
-      a1[1063] &= 0xFFFE6BFF;
-      *((uint8_t *)a1 + 3193) = 0;
-      *((uint8_t *)a1 + 3192) = 0;
-      *((uint8_t *)a1 + 4144) = 0;
-      *((uint8_t *)a1 + 4145) = 0;
-      break;
-    case 466:
-      v14 = a1[949];
-      *((uint8_t *)a1 + 3204) = 0;
-      if ( v14 != 0 )
+      case 4:
+        self->m_flag44E = false;
+        self->m_vehicleInteractFlags &= 0xFFFE6BFFu;
+        self->m_flagC79 = false;
+        self->m_flagC78 = false;
+        self->m_flag1030 = false;
+        self->m_flag1031 = false;
+        break;
+      case 466:
       {
-        sub_982E60((int)(uintptr_t)(a1), v14, 1);
-        a1[949] = 0;
+        void *heldObj = self->m_heldObjectOrTaskED4;
+        self->m_flagC84 = false;
+        if ( heldObj != nullptr )
+        {
+          sub_982E60(selfAddr, static_cast<int>(reinterpret_cast<uintptr_t>(heldObj)), 1);
+          self->m_heldObjectOrTaskED4 = nullptr;
+        }
+        break;
       }
-      break;
-    default:
-      break;
+      default:
+        break;
+    }
   }
-  if ( *((uint8_t *)a1 + 2336) != 0 )
+
+  if ( self->m_isInCombatPose )
   {
-    if ( a1[731] == 0 )
-      a1[731] = dword_20DDD80;
-    sub_9129C0(a1, 52, -1082130432);
-    sub_913030((int)(uintptr_t)(a1), 60, 1, (int *)0xBF800000);
-    v7 = *((uint8_t *)a1 + 2336);
-    *((uint8_t *)a1 + 2338) = 0;
-    *((uint8_t *)a1 + 2337) = v7;
-    v8 = a1[468] & 0xFFE7FFFF;
-    *((uint8_t *)a1 + 2336) = 0;
-    a1[468] = v8;
+    if ( self->m_lastCombatPoseExitTimeMs == 0 )
+      self->m_lastCombatPoseExitTimeMs = static_cast<uint32_t>(dword_20DDD80);
+    sub_9129C0(a1, 52, COERCE_INT(-1.0f));
+    sub_913030(selfAddr, 60, 1, reinterpret_cast<int *>(0xBF800000));
+    const bool wasCombatPose = self->m_isInCombatPose;
+    self->m_combatFlag922 = false;
+    self->m_combatFlag921 = wasCombatPose;
+    self->m_isInCombatPose = false;
+    self->m_charStateFlagsLo &= 0xFFE7FFFFu;
   }
-  if ( a1[42] == 22 || *((uint8_t *)a1 + 3793) == 0 || (int)a1[721] < 0 )
-    v9 = *((uint8_t *)a1 + 2406);
-  else
-    v9 = *((float *)a1 + 1049) < 0.0;
-  sub_9DA760((int)(uintptr_t)(a1), *((float *)a1 + 977), v9);
-LABEL_11:
-  if ( a1[990] != 0 )
-    opDelete((void *)a1[990]);
-  a1[990] = 0;
-  a1[991] = 1161527296;
-  a1[922] = -1;
-  a1[921] = -1;
+
+  {
+    char useBlendFlag;
+    if ( self->m_type == 22 || !self->m_flagED1 || self->m_fieldB44 < 0 )
+      useBlendFlag = self->m_flag966 ? 1 : 0;
+    else
+      // unnamed float at Character+0x1064
+      useBlendFlag = (*reinterpret_cast<const float *>(reinterpret_cast<const uint8_t *>(self) + 0x1064) < 0.0f) ? 1 : 0;
+    sub_9DA760(selfAddr, COERCE_FLOAT(self->m_fieldF44), useBlendFlag);
+  }
+
+LABEL_CLEANUP:
+  if ( self->m_enterVehicleTask != nullptr )
+    opDelete(self->m_enterVehicleTask);
+  self->m_enterVehicleTask = nullptr;
+  self->m_enterVehicleTimeout = 3000.0f;
+  self->m_seatIndex = -1;
+  self->m_doorIndex = -1;
 }
 
 // ----------------------------------------------------------------------------
@@ -42703,211 +41774,199 @@ int sub_9E1580(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_9E17E0(const void *a1_ptr, char a2, ...)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int v2;
-  int *v3;
-  bool v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v14;
-  int v15;
-  int v16;
-  uint32_t *v17;
-  uint32_t *v18;
-  int v19;
-  int v20;
-  union {
-    alignas(8) uint8_t _g4_raw[40];
-    int _m0[6];
-    struct { uint8_t _p[24]; char _m; } _s1;
-    struct { uint8_t _p[25]; char _m; } _s2;
-    struct { uint8_t _p[28]; int _m; } _s3;
-    struct { uint8_t _p[32]; char _m; } _s4;
-    struct { uint8_t _p[36]; int _m; } _s5;
-  } _g4_u0;
-  int (&v21)[6] = _g4_u0._m0;
-  char &v22 = _g4_u0._s1._m;
-  char &v23 = _g4_u0._s2._m;
-  int &v24 = _g4_u0._s3._m;
-  char &v25 = _g4_u0._s4._m;
-  int &v26 = _g4_u0._s5._m;
+  auto *self = const_cast<Character *>(reinterpret_cast<const Character *>(a1_ptr));
+  const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(self));
+  const char allowRagdoll = a2;
 
-  if ( G4_VCALL<int>(a1, 428) != 0 )
+  if ( void *weapon = self->getWeapon() )
+    sub_5C3D50(static_cast<int>(reinterpret_cast<uintptr_t>(weapon)), selfAddr, 1);
+
+  struct alignas(8) StopSfxParams {
+    int32_t pos[3];
+    float   fadeTime;
+    float   volume;
+    float   pitch;
+    char    flag18;
+    char    flag19;
+    uint8_t pad1A[2];
+    int32_t field1C;
+    char    flag20;
+    uint8_t pad21[3];
+    int32_t field24;
+  } stopSfxParams;
+  std::memset(stopSfxParams.pos, 0, sizeof(stopSfxParams.pos));
+  stopSfxParams.fadeTime = 0.05f;
+  stopSfxParams.volume = 1.0f;
+  stopSfxParams.pitch = 1.0f;
+  stopSfxParams.flag18 = 0;
+  stopSfxParams.flag19 = 0;
+  stopSfxParams.field1C = 0;
+  stopSfxParams.flag20 = 0;
+  stopSfxParams.field24 = 0;
+
+  int *soundMgr = sub_5F28E0();
+  sub_AB1FF0(
+    static_cast<int>(reinterpret_cast<uintptr_t>(soundMgr)),
+    2,
+    reinterpret_cast<vox::EmitterHandle::Self *>(&self->m_voiceEmitter),
+    static_cast<int>(reinterpret_cast<uintptr_t>(&stopSfxParams)));
+
+  const bool isPlayer = (self->m_type == 22);
+  self->m_lockedAnimActionId = -1;
+  self->m_animLockActive = false;
+  self->m_animLockInterruptible = true;
+  if ( isPlayer )
   {
-    v2 = G4_VCALL<int>(a1, 428);
-    sub_5C3D50(v2, a1, 1);
-  }
-  memset(v21, 0, 12);
-  v21[3] = 1028443341;
-  v21[4] = 1065353216;
-  v21[5] = 1065353216;
-  v22 = 0;
-  v23 = 0;
-  v24 = 0;
-  v25 = 0;
-  v26 = 0;
-  v3 = sub_5F28E0();
-  sub_AB1FF0((int)(uintptr_t)(v3), 2, (vox::EmitterHandle::Self *)(a1 + 3996), (int)(uintptr_t)(v21));
-  v4 = *(uint32_t *)(a1 + 168) == 22;
-  *(uint32_t *)(a1 + 3744) = -1;
-  *(uint8_t *)(a1 + 3748) = 0;
-  *(uint8_t *)(a1 + 3749) = 1;
-  if ( v4 )
-  {
-    if ( *(uint8_t *)(a1 + 1968) != 0 )
-      G4_VCALL<void>(a1, 720, 1);
+    if ( self->m_isInCover )
+      self->leaveCover(true);
   }
   else
   {
-    sub_923A70((uint32_t *)a1);
+    sub_923A70(reinterpret_cast<uint32_t *>(self));
   }
-  v5 = *(uint32_t *)(a1 + 2900);
-  *(uint8_t *)(a1 + 2176) = 0;
-  if ( v5 == 0 )
-    sub_9D6900(a1, 0);
-  v6 = *(uint32_t *)(a1 + 676);
-  if ( v6 == 119 )
-    goto LABEL_20;
-  if ( a2 == 0 || v6 == 151 )
-    goto LABEL_14;
-  if ( v6 == 150 || v6 == 6 )
+
+  void *actionState = self->m_actionStateB54;
+  self->m_flag880 = false;
+  if ( actionState == nullptr )
+    sub_9D6900(selfAddr, 0);
+
+  int deathAnimId = 103;
+  const int32_t curActionId = self->m_currentAnimRequest.m_actionId;
+  if ( curActionId == 119 )
+    goto LABEL_MARK_DEAD_INSTANT;
+
+  if ( allowRagdoll == 0 || curActionId == 151 )
+    goto LABEL_PLAY_FALLBACK_DEATH;
+
+  if ( curActionId == 150 || curActionId == 6 )
   {
-    if ( *(uint8_t *)(a1 + 3753) != 0 )
-      goto LABEL_36;
-LABEL_14:
-    G4_VCALL<void>(a1, 504, 0);
-    if ( *(uint32_t *)(a1 + 3668) == 1 )
+    if ( self->m_isSpecialDeathMode )
+      goto LABEL_TRY_ANIM_DEATH;
+LABEL_PLAY_FALLBACK_DEATH:
+    self->removeCollisions(false);
+    deathAnimId = 103;
+    if ( self->m_postureOrWaterState == 1
+      && self->m_physicsCharacterBody != nullptr
+      && static_cast<PhysicsBody *>(self->m_physicsCharacterBody)->IsCollisionEnabled() )
     {
-      v17 = *(uint32_t **)(a1 + 1836);
-      if ( v17 != nullptr
-        && (*(uint8_t (**)(int))(*(uint32_t *)((char *)v17 + *(uint32_t *)(*v17 - 12)) + 56))((int)(uintptr_t)(v17) + *(uint32_t *)(*v17 - 12)) != 0 )
+      deathAnimId = 104;
+      goto LABEL_PLAY_DEAD_ANIM;
+    }
+    if ( self->m_currentAnimRequest.m_actionId != 150 )
+    {
+LABEL_PLAY_DEAD_ANIM:
+      self->m_charStateFlagsLo |= 0x2000u;
+      sub_9D4450(selfAddr, deathAnimId, COERCE_INT(1.0f), 125, 0, 1);
+      goto LABEL_POST_DEATH;
+    }
+    sub_9AFC10(reinterpret_cast<uint32_t *>(self));
+LABEL_MARK_DEAD_INSTANT:
+    self->m_charStateFlagsLo |= 0x2000u;
+    goto LABEL_POST_DEATH;
+  }
+
+  if ( curActionId == 103 || curActionId == 104 || curActionId == 152
+    || curActionId == 123 || curActionId == 124 || curActionId == 125
+    || curActionId == 126 || curActionId == 127 )
+  {
+    goto LABEL_PLAY_FALLBACK_DEATH;
+  }
+
+LABEL_TRY_ANIM_DEATH:
+  {
+    void *sceneNode = self->GetGlitchSceneNode();
+    if ( static_cast<uint8_t>(sub_5EC9B0(reinterpret_cast<uint32_t *>(self))) != 0
+      || sceneNode == nullptr
+      || (*reinterpret_cast<const uint32_t *>(static_cast<const uint8_t *>(self->GetGlitchSceneNode()) + 244) & 0x18u) != 0x18u
+      || (self->m_actionStateB54 != nullptr && !self->m_isSpecialDeathMode)
+      || (self->m_charStateFlagsLo & 0x0400u) != 0
+      || self->m_ragdollInstance != nullptr )
+    {
+      goto LABEL_PLAY_FALLBACK_DEATH;
+    }
+
+    int deathAnimId;
+    if ( self->m_postureOrWaterState == 1
+      && self->m_physicsCharacterBody != nullptr
+      && static_cast<PhysicsBody *>(self->m_physicsCharacterBody)->IsCollisionEnabled() )
+    {
+      deathAnimId = 104;
+    }
+    else if ( self->m_flagC7B )
+    {
+      deathAnimId = 88 - ((lrand48() & 1) == 0);
+    }
+    else if ( self->m_isSpecialDeathMode )
+    {
+      const int parity = static_cast<int>(lrand48()) % 2;
+      deathAnimId = 338;
+      if ( parity != 0 )
       {
-        v7 = 104;
-        goto LABEL_16;
+        if ( parity != 1 )
+          goto LABEL_POST_DEATH;
+        deathAnimId = 337;
       }
     }
-    v7 = 103;
-    if ( *(uint32_t *)(a1 + 676) != 150 )
+    else
     {
-LABEL_16:
-      *(uint32_t *)(a1 + 1872) |= 0x2000u;
-      *(uint32_t *)(a1 + 1876) = *(uint32_t *)(a1 + 1876);
-      sub_9D4450(a1, v7, 1065353216, 125, 0, 1);
-      goto LABEL_21;
+      const int32_t activeAction = self->m_currentAnimRequest.m_actionId;
+      if ( activeAction == 295 )
+        deathAnimId = 295;
+      else if ( activeAction == 296 )
+        deathAnimId = 40;
+      else if ( activeAction == 290 )
+        deathAnimId = 34;
+      else
+        deathAnimId = 11;
     }
-    sub_9AFC10((uint32_t *)a1);
-LABEL_20:
-    *(uint32_t *)(a1 + 1872) |= 0x2000u;
-    *(uint32_t *)(a1 + 1876) = *(uint32_t *)(a1 + 1876);
-    goto LABEL_21;
+    sub_9D4450(selfAddr, deathAnimId, COERCE_INT(1.0f), 125, 0, 1);
+    self->m_charStateFlagsLo |= 0x1000u;
   }
-  if ( v6 == 103 || v6 == 104 || v6 == 152 || v6 == 123 || v6 == 124 || v6 == 125 || v6 == 126 || v6 == 127 )
-    goto LABEL_14;
-LABEL_36:
-  if ( (uint8_t)sub_5EC9B0((uint32_t *)a1) != 0
-    || G4_VCALL<int>(a1, 168) == 0
-    || (*(uint32_t *)((*(int (**)(int))(*(uint32_t *)a1 + 168))(a1) + 244) & 0x18) != 0x18
-    || *(uint32_t *)(a1 + 2900) != 0 && *(uint8_t *)(a1 + 3753) == 0
-    || (*(uint8_t *)(a1 + 1873) & 4) != 0
-    || *(uint32_t *)(a1 + 4880) != 0 )
+
+LABEL_POST_DEATH:
+  if ( static_cast<uint8_t>(sub_5EC9B0(reinterpret_cast<uint32_t *>(self))) != 0
+    && static_cast<uint8_t>(sub_86EBF0(static_cast<int>(reinterpret_cast<uintptr_t>(self->getVehicle())))) != 0 )
   {
-    goto LABEL_14;
-  }
-  if ( *(uint32_t *)(a1 + 3668) == 1
-    && (v18 = *(uint32_t **)(a1 + 1836)) != nullptr
-    && (*(uint8_t (**)(int))(*(uint32_t *)((char *)v18 + *(uint32_t *)(*v18 - 12)) + 56))((int)(uintptr_t)(v18) + *(uint32_t *)(*v18 - 12)) != 0 )
-  {
-    v16 = 104;
-  }
-  else if ( *(uint8_t *)(a1 + 3195) != 0 )
-  {
-    v16 = 88 - ((lrand48() & 1) == 0);
-  }
-  else if ( *(uint8_t *)(a1 + 3753) != 0 )
-  {
-    v19 = lrand48();
-    v16 = 338;
-    v20 = v19 % 2;
-    if ( v20 != 0 )
-    {
-      if ( v20 != 1 )
-        goto LABEL_21;
-      v16 = 337;
-    }
+    sub_913030(selfAddr, 16, 0, reinterpret_cast<int *>(0xBF800000));
   }
   else
   {
-    v15 = *(uint32_t *)(a1 + 676);
-    v16 = 295;
-    if ( v15 != 295 )
+    int32_t moveState = self->m_movementState;
+    if ( moveState == 16 )
     {
-      LOBYTE(v16) = 40;
-      if ( v15 != 296 )
-      {
-        LOBYTE(v16) = 34;
-        if ( v15 != 290 )
-          v16 = 11;
-      }
+      sub_913030(selfAddr, 30, 0, reinterpret_cast<int *>(0xBF800000));
+      moveState = self->m_movementState;
     }
+    if ( moveState != 17 )
+      sub_913030(selfAddr, 26, 0, reinterpret_cast<int *>(0xBF800000));
   }
-  sub_9D4450(a1, v16, 1065353216, 125, 0, 1);
-  *(uint32_t *)(a1 + 1872) |= 0x1000u;
-  *(uint32_t *)(a1 + 1876) = *(uint32_t *)(a1 + 1876);
-LABEL_21:
-  if ( (uint8_t)sub_5EC9B0((uint32_t *)a1) != 0
-    && (v14 = G4_VCALL<int>(a1, 456), (uint8_t)sub_86EBF0(v14) != 0) )
+
+  Vehicle *veh = self->m_vehicle;
+  if ( veh != nullptr )
   {
-    sub_913030(a1, 16, 0, (int *)0xBF800000);
-  }
-  else
-  {
-    v8 = *(uint32_t *)(a1 + 3804);
-    if ( v8 == 16 )
+    Character *driver = (veh->m_seatCount > 0) ? *reinterpret_cast<Character **>(veh->m_seats) : nullptr;
+    if ( self == driver )
     {
-      sub_913030(a1, 30, 0, (int *)0xBF800000);
-      v8 = *(uint32_t *)(a1 + 3804);
-    }
-    if ( v8 != 17 )
-      sub_913030(a1, 26, 0, (int *)0xBF800000);
-  }
-  v9 = *(uint32_t *)(a1 + 1840);
-  if ( v9 != 0 )
-  {
-    v10 = 0;
-    if ( *(int *)(v9 + 1096) > 0 )
-      v10 = **(uint32_t **)(v9 + 1104);
-    if ( a1 == v10 )
-    {
-      sub_892630(*(uint32_t *)(a1 + 1840), 0);
-      if ( G4_VCALL<int>(a1, 456) != 0
-        && (*(uint8_t *)(a1 + 1873) & 8) != 0
+      sub_892630(static_cast<int>(reinterpret_cast<uintptr_t>(self->m_vehicle)), 0);
+      if ( self->getVehicle() != nullptr
+        && (self->m_charStateFlagsLo & 0x0800u) != 0
         && byte_20D7710 != 0 )
       {
-        (*(void (**)(uint32_t, int, int, uint32_t))(**(uint32_t **)(a1 + 1840) + 640))(
-          *(uint32_t *)(a1 + 1840),
-          1,
-          1,
-          0);
+        self->m_vehicle->vslot160_v182_added(true, 1, false);
       }
     }
   }
-  sub_982E60(a1, 0, 0);
-  v11 = *(uint32_t *)a1;
-  *(uint32_t *)(a1 + 1872) &= ~1u;
-  *(uint32_t *)(a1 + 1876) = *(uint32_t *)(a1 + 1876);
-  v12 = (*(int (**)(int))(v11 + 428))(a1);
-  if ( v12 != 0 )
-    sub_5C3D50(v12, a1, 1);
-  *(uint8_t *)(a1 + 3404) = 0;
-  *(uint8_t *)(a1 + 1103) = 0;
-  sub_6567A0((uint32_t *)(a1 + 4248), 0);
-  return ((sub_C1A860(a1)), (int)0);
+
+  sub_982E60(selfAddr, 0, 0);
+  self->m_charStateFlagsLo &= ~1u;
+  if ( void *weapon = self->getWeapon() )
+    sub_5C3D50(static_cast<int>(reinterpret_cast<uintptr_t>(weapon)), selfAddr, 1);
+
+  self->m_flagD4C = false;
+  self->m_flag44F = false;
+  sub_6567A0(reinterpret_cast<uint32_t *>(&self->m_targetVehicleHandle), 0);
+  sub_C1A860(self);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -42916,192 +41975,106 @@ LABEL_21:
 // ----------------------------------------------------------------------------
 int sub_9E1DB0(glitch::os::Timer::Self *a1, int a2)
 {
-  int v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  uint32_t *v9;
-  uint32_t *v10;
-  int v11;
-  int v12;
-  uint32_t *v13;
-  uint32_t *v14;
-  uint32_t *v15;
-  uint32_t *v16;
-  uint32_t *v17;
-  int v18;
-  int v19;
-  int v20;
-  uint32_t *v21;
-  uint32_t *v22;
-  int v23;
-  int v24;
-  int v25;
-  uint32_t *v26;
-  uint32_t *v27;
-  glitch::scene::ISceneNode::Self *v28;
-  union { glitch::os::Timer::Self *v30; glitch::os::Timer::Self *v31; };
-  union { int *v32; int *v33; };
-  uint32_t *v34;
-  uint32_t *v35;
-  char *v36;
-  alignas(16) uint32_t *v37;
-  uint32_t *v38;
-  alignas(8) uint32_t *v39;
-  uint32_t *v40;
+  auto *self = reinterpret_cast<Character *>(a1);
+  const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(self));
+  const int targetAction = (a2 == -1) ? self->m_currentAnimRequest.m_actionId : a2;
 
-  v2 = a2;
-  if ( a2 == -1 )
-    v2 = *((uint32_t *)a1 + 169);
-  *((uint32_t *)a1 + 721) = -1;
-  *((uint32_t *)a1 + 722) = -1;
-  v3 = nullptr;
-  v4 = sub_97C4D0(*((uint32_t *)a1 + 150), 3);
-  sub_A04A90(v4 + 10, 0, 1065353216);
-  v5 = sub_97C4D0(*((uint32_t *)a1 + 150), 3);
-  sub_A04A90(v5 + 10, 1, 0);
-  v6 = sub_97C4D0(*((uint32_t *)a1 + 150), 3);
-  sub_A04A90(v6 + 10, 2, 0);
-  v7 = sub_97C4D0(*((uint32_t *)a1 + 150), 2);
-  sub_A04A90(v7 + 10, 0, 1065353216);
-  v8 = sub_97C4D0(*((uint32_t *)a1 + 150), 2);
-  sub_A04A90(v8 + 10, 1, 0);
-  v9 = sub_97C4D0(*((uint32_t *)a1 + 150), 1);
-  sub_A04A90(v9 + 10, 0, 1065353216);
-  v10 = sub_97C4D0(*((uint32_t *)a1 + 150), 1);
-  sub_A04A90(v10 + 10, 1, 0);
-  v11 = *((uint32_t *)a1 + 150);
-  if ( *(int *)(v11 + 28) >= 0 )
-  {
-    glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v37, *(uint32_t *)(v11 + 100), *(int *)((char *)&(*(uint32_t *)(v11 + 100)) - 100 + 0x1c));
-    v3 = v37;
-    if ( v37 != nullptr )
-      sub_5459C0((uint32_t *)((char *)v37 + *(uint32_t *)(*v37 - 12)));
-  }
-  sub_A04A90(v3 + 10, 0, 1065353216);
-  v12 = *((uint32_t *)a1 + 150);
-  v13 = nullptr;
-  if ( *(int *)(v12 + 28) >= 0 )
-  {
-    glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v38, *(uint32_t *)(v12 + 100), *(int *)((char *)&(*(uint32_t *)(v12 + 100)) - 100 + 0x1c));
-    v13 = v38;
-    if ( v38 != nullptr )
-      sub_5459C0((uint32_t *)((char *)v38 + *(uint32_t *)(*v38 - 12)));
-  }
-  sub_A04A90(v13 + 10, 1, 0);
-  *(uint32_t *)(*((uint32_t *)a1 + 150) + 8) = 0;
-  *(uint32_t *)(*((uint32_t *)a1 + 150) + 4) = 0;
-  v14 = sub_97C4D0(*((uint32_t *)a1 + 150), 6);
-  sub_A04A90(v14 + 10, 0, 1065353216);
-  v15 = sub_97C4D0(*((uint32_t *)a1 + 150), 6);
-  sub_A04A90(v15 + 10, 1, 0);
-  v16 = sub_97C4D0(*((uint32_t *)a1 + 150), 4);
-  sub_A04A90(v16 + 10, 0, 1065353216);
-  v17 = sub_97C4D0(*((uint32_t *)a1 + 150), 4);
-  sub_A04A90(v17 + 10, 1, 0);
-  sub_9D6900((int)(uintptr_t)(a1), 0);
-  *((uint32_t *)a1 + 154) = -1;
-  *((uint32_t *)a1 + 155) = -1;
-  *((uint32_t *)a1 + 157) = 1065353216;
-  *((uint8_t *)a1 + 608) = 0;
-  *((uint32_t *)a1 + 153) = 0;
-  *((uint8_t *)a1 + 609) = 0;
-  *((uint8_t *)a1 + 610) = 0;
-  *((uint32_t *)a1 + 156) = 0;
-  *((uint32_t *)a1 + 160) = 0;
-  *((uint32_t *)a1 + 169) = -1;
-  *((uint32_t *)a1 + 165) = -1;
-  v18 = *((uint32_t *)a1 + 151);
-  v35 = (uint32_t *)((char *)a1 + 608);
-  v36 = (char *)a1 + 460;
-  if ( (uint8_t)sub_C019B0(-1) != 0 )
-    *((uint32_t *)a1 + 198) = -1;
-  else
-    *((uint32_t *)a1 + 187) = -1;
-  if ( *((uint32_t *)a1 + 149) != 0 && *((uint32_t *)a1 + 154) != -1 )
-  {
-    v32 = (int *)(&(&dword_20D7620)[3 * v18]);
-    if ( (uint8_t)sub_C019B0(*((uint32_t *)a1 + 155)) != 0 )
-    {
-      sub_9D3DA0((int)(uintptr_t)(v36), (int)(uintptr_t)(v35), v32, 0);
-    }
-    else if ( (uint8_t)sub_9D40B0((int)(uintptr_t)(v36), v35, v32, 0) != 0 )
-    {
-      sub_9D6530(*((uint32_t *)a1 + 120));
-    }
-  }
-  sub_9D4450((int)(uintptr_t)(a1), v2, 1065353216, 0, 0, 0);
-  glitch::os::Timer::tick(v30);
-  v19 = G4_VCALL<int>(a1, 168);
-  v20 = v19;
-  if ( v19 != 0 )
-  {
-    v21 = (uint32_t *)G4_VCALL<int>(v19, 180);
-    *((uint32_t *)a1 + 232) = *v21;
-    *((uint32_t *)a1 + 233) = v21[1];
-    *((uint32_t *)a1 + 234) = v21[2];
+  self->m_fieldB44 = -1;
+  self->m_fieldB48 = -1;
+
+  auto setLayerWeight = [self](int layerId, int slot, int weightBits) {
+    uint32_t *layerNode = sub_97C4D0(static_cast<int>(reinterpret_cast<uintptr_t>(self->m_animGraphController)), layerId);
+    sub_A04A90(layerNode + 10, slot, weightBits);
+  };
+
+  setLayerWeight(3, 0, COERCE_INT(1.0f));
+  setLayerWeight(3, 1, 0);
+  setLayerWeight(3, 2, 0);
+  setLayerWeight(2, 0, COERCE_INT(1.0f));
+  setLayerWeight(2, 1, 0);
+  setLayerWeight(1, 0, COERCE_INT(1.0f));
+  setLayerWeight(1, 1, 0);
+
+  auto getNodeByOffset = [self](size_t idxOffset) -> uint32_t * {
+    auto *graphCtrl = reinterpret_cast<uint8_t *>(self->m_animGraphController);
+    const int32_t nodeIdx = *reinterpret_cast<const int32_t *>(graphCtrl + idxOffset);
+    uint32_t *animNode = nullptr;
     glitch::collada::CAnimationGraph::getAnimatorNode(
-      (glitch::collada::CAnimationGraph::Self *)&v39, *(uint32_t *)(*((uint32_t *)a1 + 150) + 100), *(int *)((char *)&(*(uint32_t *)(*((uint32_t *)a1 + 150) + 100)) - 100 + 0x34));
-    v22 = v39;
-    if ( v39 != nullptr )
-    {
-      v34 = v39;
-      sub_5459C0((uint32_t *)((char *)v39 + *(uint32_t *)(*v39 - 12)));
-      v22 = v34;
-    }
-    G4_VCALL<void>(v22, 16, v20, 1123680256);
-  }
-  sub_9D6900((int)(uintptr_t)(a1), 0);
-  *((uint32_t *)a1 + 154) = -1;
-  *((uint32_t *)a1 + 155) = -1;
-  *((uint32_t *)a1 + 157) = 1065353216;
-  *((uint8_t *)a1 + 608) = 0;
-  *((uint32_t *)a1 + 153) = 0;
-  *((uint8_t *)a1 + 609) = 0;
-  *((uint8_t *)a1 + 610) = 0;
-  *((uint32_t *)a1 + 156) = 0;
-  *((uint32_t *)a1 + 160) = 0;
-  *((uint32_t *)a1 + 169) = -1;
-  *((uint32_t *)a1 + 165) = -1;
-  v23 = *((uint32_t *)a1 + 151);
-  if ( (uint8_t)sub_C019B0(-1) != 0 )
-    *((uint32_t *)a1 + 198) = -1;
-  else
-    *((uint32_t *)a1 + 187) = -1;
-  if ( *((uint32_t *)a1 + 149) != 0 && *((uint32_t *)a1 + 154) != -1 )
+      reinterpret_cast<glitch::collada::CAnimationGraph::Self *>(&animNode),
+      *reinterpret_cast<uint32_t *>(graphCtrl + 0x64),
+      nodeIdx);
+    if ( animNode != nullptr )
+      sub_5459C0(reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(animNode) + *reinterpret_cast<uint32_t *>(*animNode - 12)));
+    return animNode;
+  };
+
   {
-    v33 = (int *)(&(&dword_20D7620)[3 * v23]);
-    if ( (uint8_t)sub_C019B0(*((uint32_t *)a1 + 155)) != 0 )
-    {
-      sub_9D3DA0((int)(uintptr_t)(v36), (int)(uintptr_t)(v35), v33, 0);
-    }
-    else if ( (uint8_t)sub_9D40B0((int)(uintptr_t)(v36), v35, v33, 0) != 0 )
-    {
-      sub_9D6530(*((uint32_t *)a1 + 120));
-    }
+    uint32_t *node0 = nullptr;
+    if ( *reinterpret_cast<const int32_t *>(reinterpret_cast<uint8_t *>(self->m_animGraphController) + 0x1c) >= 0 )
+      node0 = getNodeByOffset(0x1c);
+    sub_A04A90(node0 + 10, 0, COERCE_INT(1.0f));
+
+    uint32_t *node1 = nullptr;
+    if ( *reinterpret_cast<const int32_t *>(reinterpret_cast<uint8_t *>(self->m_animGraphController) + 0x1c) >= 0 )
+      node1 = getNodeByOffset(0x1c);
+    sub_A04A90(node1 + 10, 1, 0);
   }
-  sub_9D4450((int)(uintptr_t)(a1), v2, 1065353216, 125, 0, 0);
-  glitch::os::Timer::tick(v31);
-  v24 = G4_VCALL<int>(a1, 168);
-  v25 = v24;
-  if ( v24 != 0 )
-  {
-    v26 = (uint32_t *)G4_VCALL<int>(v24, 180);
-    *((uint32_t *)a1 + 232) = *v26;
-    *((uint32_t *)a1 + 233) = v26[1];
-    *((uint32_t *)a1 + 234) = v26[2];
-    glitch::collada::CAnimationGraph::getAnimatorNode(
-      (glitch::collada::CAnimationGraph::Self *)&v40, *(uint32_t *)(*((uint32_t *)a1 + 150) + 100), *(int *)((char *)&(*(uint32_t *)(*((uint32_t *)a1 + 150) + 100)) - 100 + 0x34));
-    v27 = v40;
-    if ( v40 != nullptr )
-      sub_5459C0((uint32_t *)((char *)v40 + *(uint32_t *)(*v40 - 12)));
-    G4_VCALL<void>(v27, 16, v25, 1123680256);
-  }
-  v28 = (glitch::scene::ISceneNode::Self *)G4_VCALL<int>(a1, 168);
-  return (int)(uintptr_t)(glitch::scene::ISceneNode::updateAbsolutePosition(v28, true));
+
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(self->m_animGraphController) + 8) = 0;
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(self->m_animGraphController) + 4) = 0;
+  setLayerWeight(6, 0, COERCE_INT(1.0f));
+  setLayerWeight(6, 1, 0);
+  setLayerWeight(4, 0, COERCE_INT(1.0f));
+  setLayerWeight(4, 1, 0);
+
+  auto resetAndSnapPass = [self, selfAddr, targetAction, &getNodeByOffset](int replayBlendMs) {
+    sub_9D6900(selfAddr, 0);
+    self->m_pendingAnimRequest.m_slot = -1;
+    self->m_pendingAnimRequest.m_animId = -1;
+    self->m_pendingAnimRequest.m_playbackSpeed = 1.0f;
+    self->m_pendingAnimRequest.m_flag00 = false;
+    self->m_pendingAnimRequest.m_field04 = 0;
+    self->m_pendingAnimRequest.m_flag01 = false;
+    self->m_pendingAnimRequest.m_flag02 = false;
+    self->m_pendingAnimRequest.m_blendTimeMs = 0;
+    self->m_pendingAnimRequest.m_field20 = 0;
+    self->m_currentAnimRequest.m_actionId = -1;
+    self->m_currentAnimRequest.m_slot = -1;
+    const int32_t layerIdx = self->m_activeLayerIdx;
+    if ( sub_C019B0(-1) )
+      self->m_auxAnimRequest4.m_slot = -1;
+    else
+      self->m_auxAnimRequest3.m_slot = -1;
+    if ( self->m_animBlendState88 != nullptr && self->m_pendingAnimRequest.m_slot != -1 )
+    {
+      auto *layerTableEntry = reinterpret_cast<uint32_t *>(&(&dword_20D7620)[3 * layerIdx]);
+      const int animatorAddr = static_cast<int>(reinterpret_cast<uintptr_t>(static_cast<CharacterAnimator *>(self)));
+      if ( sub_C019B0(self->m_pendingAnimRequest.m_animId) )
+      {
+        sub_9D3DA0(animatorAddr, static_cast<int>(reinterpret_cast<uintptr_t>(&self->m_pendingAnimRequest)), layerTableEntry, 0);
+      }
+      else if ( static_cast<uint8_t>(sub_9D40B0(animatorAddr, reinterpret_cast<uint32_t *>(&self->m_pendingAnimRequest), layerTableEntry, 0)) != 0 )
+      {
+        sub_9D6530(static_cast<int>(reinterpret_cast<uintptr_t>(self->m_ownerHandleA.ptr)));
+      }
+    }
+    sub_9D4450(selfAddr, targetAction, COERCE_INT(1.0f), replayBlendMs, 0, 0);
+    glitch::os::Timer::tick(nullptr);
+    void *sceneNode = self->GetGlitchSceneNode();
+    if ( sceneNode != nullptr )
+    {
+      const auto *nodePos = reinterpret_cast<const G4Vec3f *>(static_cast<uintptr_t>(G4_VCALL<int>(sceneNode, 180)));
+      self->m_savedScenePos = *nodePos;
+      uint32_t *animNode = getNodeByOffset(0x34);
+      G4_VCALL<void>(animNode, 16, static_cast<int>(reinterpret_cast<uintptr_t>(sceneNode)), COERCE_INT(125.0f));
+    }
+  };
+
+  resetAndSnapPass(0);
+  resetAndSnapPass(125);
+
+  auto *sceneNode = reinterpret_cast<glitch::scene::ISceneNode::Self *>(self->GetGlitchSceneNode());
+  return static_cast<int>(reinterpret_cast<uintptr_t>(glitch::scene::ISceneNode::updateAbsolutePosition(sceneNode, true)));
 }
 
 // ----------------------------------------------------------------------------
@@ -43110,102 +42083,101 @@ int sub_9E1DB0(glitch::os::Timer::Self *a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_9E24D0(glitch::os::Timer::Self *a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
+  auto *self = reinterpret_cast<Character *>(a1);
+  const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(self));
+  auto *animSetVec = reinterpret_cast<uint32_t *>(&self->m_vec04);
 
-  v1 = *((uint32_t *)a1 + 169);
-  *((uint32_t *)a1 + 936) = -1;
-  *((uint8_t *)a1 + 3748) = 0;
-  *((uint8_t *)a1 + 3749) = 1;
-  switch ( v1 )
+  const int32_t curActionId = self->m_currentAnimRequest.m_actionId;
+  self->m_lockedAnimActionId = -1;
+  self->m_animLockActive = false;
+  self->m_animLockInterruptible = true;
+  switch ( curActionId )
   {
     case 41:
-      v6 = *((uint32_t *)a1 + 166);
-      v7 = sub_A04BF0();
-      if ( v6 == sub_C01FB0(v7, (char *)a1 + 464, 146)
-        || (v8 = *((uint32_t *)a1 + 166), v9 = sub_A04BF0(), v8 == sub_C01FB0(v9, (char *)a1 + 464, 147)) )
+    {
+      const int32_t curAnimId = self->m_currentAnimRequest.m_animId;
+      const int animMgrA = sub_A04BF0();
+      if ( curAnimId == sub_C01FB0(animMgrA, animSetVec, 146)
+        || self->m_currentAnimRequest.m_animId == sub_C01FB0(sub_A04BF0(), animSetVec, 147) )
       {
-        G4_VCALL<void>(a1, 584);
+        self->restoreLastOnFootWeapon();
       }
       break;
+    }
     case 152:
-      if ( a1 == (glitch::os::Timer::Self *)sub_8F0680() )
-        *((uint32_t *)a1 + 805) = 953267991;
-      else
-        *((uint32_t *)a1 + 805) = 944879383;
-      *((uint8_t *)a1 + 3216) = 1;
-      G4_VCALL<void>(a1, 152);
-      sub_995C20(a1);
-      sub_6567A0((uint32_t *)a1 + 461, 0);
+      self->m_floatC94 = (selfAddr == sub_8F0680()) ? 1e-4f : 5e-5f;
+      self->m_flagC90 = true;
+      self->resetCollisions();
+      sub_995C20(reinterpret_cast<uint32_t *>(self));
+      sub_6567A0(reinterpret_cast<uint32_t *>(&self->m_interactionTargetHandle), 0);
       break;
     case 5:
-      v10 = *((uint32_t *)a1 + 166);
-      v11 = sub_A04BF0();
-      if ( v10 == sub_C01FB0(v11, (char *)a1 + 464, 207) )
+    {
+      const int32_t curAnimId = self->m_currentAnimRequest.m_animId;
+      const int animMgr = sub_A04BF0();
+      if ( curAnimId == sub_C01FB0(animMgr, animSetVec, 207) )
       {
-        sub_6567A0((uint32_t *)a1 + 461, 0);
-        *((uint8_t *)a1 + 1914) = 0;
+        sub_6567A0(reinterpret_cast<uint32_t *>(&self->m_interactionTargetHandle), 0);
+        self->m_flag77A = false;
       }
       break;
+    }
     case 4:
-      *((uint8_t *)a1 + 1102) = 0;
-      *((uint32_t *)a1 + 1063) &= 0xFFFE6BFF;
-      *((uint8_t *)a1 + 3193) = 0;
-      *((uint8_t *)a1 + 3192) = 0;
-      *((uint8_t *)a1 + 4144) = 0;
-      *((uint8_t *)a1 + 4145) = 0;
+      self->m_flag44E = false;
+      self->m_vehicleInteractFlags &= 0xFFFE6BFFu;
+      self->m_flagC79 = false;
+      self->m_flagC78 = false;
+      self->m_flag1030 = false;
+      self->m_flag1031 = false;
       break;
     case 466:
-      v5 = *((uint32_t *)a1 + 949);
-      *((uint8_t *)a1 + 3204) = 0;
-      if ( v5 != 0 )
+    {
+      void *heldObj = self->m_heldObjectOrTaskED4;
+      self->m_flagC84 = false;
+      if ( heldObj != nullptr )
       {
-        sub_982E60((int)(uintptr_t)(a1), v5, 1);
-        *((uint32_t *)a1 + 949) = 0;
+        sub_982E60(selfAddr, static_cast<int>(reinterpret_cast<uintptr_t>(heldObj)), 1);
+        self->m_heldObjectOrTaskED4 = nullptr;
       }
       break;
+    }
     default:
       break;
   }
-  G4_VCALL<void>(a1, 672, 1);
-  v2 = G4_VCALL<int>(a1, 456);
-  if ( v2 != 0 )
+
+  self->initializeExitVehicle(true);
+  Vehicle *veh = self->getVehicle();
+  if ( veh != nullptr )
   {
-    if ( ((uint8_t)sub_5EC9B0(a1) != 0
-       || G4_VCALL<int>(a1, 456) != 0 && (*((uint8_t *)a1 + 1873) & 8) != 0)
-      && *((uint32_t *)a1 + 922) == 0 )
+    if ( (static_cast<uint8_t>(sub_5EC9B0(reinterpret_cast<uint32_t *>(self))) != 0
+       || (self->getVehicle() != nullptr && (self->m_charStateFlagsLo & 0x0800u) != 0))
+      && self->m_seatIndex == 0 )
     {
-      G4_VCALL<void>(v2, 420);
+      veh->stopDriving();
     }
-    sub_888240(v2);
-    sub_992A00((int)(uintptr_t)(a1), 1);
-    G4_VCALL<void>(a1, 112, 0);
-    if ( (uint8_t)sub_9859D0((int *)a1) != 0 )
+    sub_888240(static_cast<int>(reinterpret_cast<uintptr_t>(veh)));
+    sub_992A00(selfAddr, 1);
+    self->show(false);
+    if ( static_cast<uint8_t>(sub_9859D0(reinterpret_cast<int *>(self))) != 0 )
     {
-      v3 = sub_86F260(*((uint32_t *)a1 + 460), *((uint32_t *)a1 + 922));
-      if ( v3 != 0 )
-        sub_96BD30((int *)a1, v3);
+      const int doorInfo = sub_86F260(static_cast<int>(reinterpret_cast<uintptr_t>(self->m_vehicle)), self->m_seatIndex);
+      if ( doorInfo != 0 )
+        sub_96BD30(reinterpret_cast<int *>(self), doorInfo);
     }
   }
   else
   {
-    sub_992A00((int)(uintptr_t)(a1), 1);
-    G4_VCALL<void>(a1, 112, 0);
+    sub_992A00(selfAddr, 1);
+    self->show(false);
   }
-  G4_VCALL<void>(a1, 152);
-  sub_995C20(a1);
-  G4_VCALL<void>(a1, 584);
-  G4_VCALL<void>(a1, 700, 1);
+
+  self->resetCollisions();
+  sub_995C20(reinterpret_cast<uint32_t *>(self));
+  self->restoreLastOnFootWeapon();
+  self->finalizeExitVehicle(true);
   sub_9E1DB0(a1, -1);
-  return ((sub_C1B2D0(a1, a1)), (int)0);
+  sub_C1B2D0(selfAddr, reinterpret_cast<uint32_t *>(self));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -43262,151 +42234,126 @@ int sub_9E28D0(g4_cxa_guard_t *a1, int a2, int a3, g4_cxa_guard_t a4, g4_cxa_gua
 // ----------------------------------------------------------------------------
 int sub_9E4EF0(int a1)
 {
-  uint8_t *v2;
-  int v3;
-  float v4; // xmm0_4
-  int v5;
-  int v6;
-  int v7;
-  uint32_t *v8;
-  uint32_t *v9;
-  uint32_t *v10;
-  uint32_t *v11;
-  uint32_t *v12;
-  int v13;
-  int v14;
-  int v15;
-  uint32_t *v16;
-  uint32_t *v17;
-  int v18;
-  int v19;
-  int v20;
-  float v21; // xmm1_4
-  int *v22;
-  char v23;
-  uint32_t *v24;
-  int *v25;
-  int v26;
-  int x;
-  uint32_t *x_4;
-  uint32_t *v30;
-  void (*v31)(uint32_t *, int, uint32_t);
-  union { int v32; int v33; };
-  uint32_t *v34;
-  alignas(16) uint32_t *v35;
-  uint32_t v36[10];
+  auto *self = reinterpret_cast<Character *>(static_cast<uintptr_t>(a1));
 
-  v2 = sub_520290(a1 + 508);
-  v3 = G4_VCALL<int>(v2, 72, 1);
-  v4 = acos(fminf(fmaxf(*(float *)(v3 + 24), -1.0), 1.0));
-  if ( v4 < 1.5707964f )
+  uint8_t *skeletonObj = sub_520290(self->m_animSlots[1]);
+  const int pelvisMatrix = G4_VCALL<int>(skeletonObj, 72, 1);
+  const float faceUpAngle = acos(fminf(fmaxf(*reinterpret_cast<const float *>(pelvisMatrix + 24), -1.0f), 1.0f));
+  int lyingActionId;
+  int getUpActionId;
+  if ( faceUpAngle < 1.5707964f )
   {
-    v32 = 464;
-    v5 = 296 - ((lrand48() & 1) == 0);
+    getUpActionId = 464;
+    lyingActionId = 296 - ((lrand48() & 1) == 0);
   }
   else
   {
-    v5 = 290;
-    v32 = 462;
+    lyingActionId = 290;
+    getUpActionId = 462;
   }
-  v6 = G4_VCALL<int>(a1, 168);
-  G4_VCALL<void>(v6, 244, 1);
-  v7 = *(uint32_t *)(a1 + 600);
-  *(uint32_t *)(a1 + 3804) = 0;
-  *(uint32_t *)(v7 + 8) = 250;
-  *(uint32_t *)(*(uint32_t *)(a1 + 600) + 4) = 250;
-  v8 = sub_97C4D0(*(uint32_t *)(a1 + 600), 6);
-  sub_A04A90(v8 + 10, 0, 0);
-  v9 = sub_97C4D0(*(uint32_t *)(a1 + 600), 6);
-  sub_A04A90(v9 + 10, 1, 1065353216);
-  v10 = sub_97C4D0(*(uint32_t *)(a1 + 600), 4);
-  sub_A04A90(v10 + 10, 0, 1065353216);
-  v11 = sub_97C4D0(*(uint32_t *)(a1 + 600), 4);
-  sub_A04A90(v11 + 10, 1, 0);
-  glitch::collada::CAnimationGraph::getAnimatorNode(
-    (glitch::collada::CAnimationGraph::Self *)&v34, *(uint32_t *)(*(uint32_t *)(a1 + 600) + 100), *(int *)((char *)&(*(uint32_t *)(*(uint32_t *)(a1 + 600) + 100)) - 100 + 0x34));
-  v12 = v34;
-  if ( v34 != nullptr )
-    sub_5459C0((uint32_t *)((char *)v34 + *(uint32_t *)(*v34 - 12)));
-  v31 = *(void (**)(uint32_t *, int, uint32_t))(*v12 + 16);
-  v13 = G4_VCALL<int>(a1, 168);
-  v31(v12, v13, 0);
-  v14 = G4_VCALL<int>(a1, 168);
-  v15 = v14;
-  if ( v14 != 0 )
-  {
-    v16 = (uint32_t *)G4_VCALL<int>(v14, 180);
-    *(uint32_t *)(a1 + 928) = *v16;
-    *(uint32_t *)(a1 + 932) = v16[1];
-    *(uint32_t *)(a1 + 936) = v16[2];
+
+  void *sceneNode = self->GetGlitchSceneNode();
+  G4_VCALL<void>(sceneNode, 244, 1);
+
+  auto *graphCtrl = reinterpret_cast<uint8_t *>(self->m_animGraphController);
+  self->m_movementState = 0;
+  *reinterpret_cast<uint32_t *>(graphCtrl + 8) = 250;
+  *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(self->m_animGraphController) + 4) = 250;
+
+  auto setLayerWeight = [self](int layerId, int slot, int weightBits) {
+    uint32_t *layerNode = sub_97C4D0(static_cast<int>(reinterpret_cast<uintptr_t>(self->m_animGraphController)), layerId);
+    sub_A04A90(layerNode + 10, slot, weightBits);
+  };
+  setLayerWeight(6, 0, 0);
+  setLayerWeight(6, 1, COERCE_INT(1.0f));
+  setLayerWeight(4, 0, COERCE_INT(1.0f));
+  setLayerWeight(4, 1, 0);
+
+  auto getMainAnimNode = [self]() -> uint32_t * {
+    auto *ctrl = reinterpret_cast<uint8_t *>(self->m_animGraphController);
+    const int32_t nodeIdx = *reinterpret_cast<const int32_t *>(ctrl + 0x34);
+    uint32_t *animNode = nullptr;
     glitch::collada::CAnimationGraph::getAnimatorNode(
-      (glitch::collada::CAnimationGraph::Self *)&v35, *(uint32_t *)(*(uint32_t *)(a1 + 600) + 100), *(int *)((char *)&(*(uint32_t *)(*(uint32_t *)(a1 + 600) + 100)) - 100 + 0x34));
-    v17 = v35;
-    if ( v35 != nullptr )
-    {
-      v30 = v35;
-      sub_5459C0((uint32_t *)((char *)v35 + *(uint32_t *)(*v35 - 12)));
-      v17 = v30;
-    }
-    G4_VCALL<void>(v17, 16, v15, 0);
-  }
-  v18 = sub_A04BF0();
-  sub_C01270(v18, a1 + 464, 150, a1 + 464, v5);
-  v19 = sub_A04BF0();
-  sub_C01270(v19, a1 + 464, 7, a1 + 464, v32);
-  *(uint32_t *)(a1 + 3744) = -1;
-  *(uint8_t *)(a1 + 3748) = 0;
-  *(uint8_t *)(a1 + 3749) = 1;
-  sub_9D6900(a1, 125);
-  *(uint32_t *)(a1 + 616) = -1;
-  *(uint32_t *)(a1 + 620) = -1;
-  *(uint32_t *)(a1 + 628) = 1065353216;
-  *(uint8_t *)(a1 + 608) = 0;
-  *(uint32_t *)(a1 + 612) = 0;
-  *(uint8_t *)(a1 + 609) = 0;
-  *(uint8_t *)(a1 + 610) = 0;
-  *(uint32_t *)(a1 + 624) = 125;
-  *(uint32_t *)(a1 + 640) = 0;
-  *(uint32_t *)(a1 + 676) = -1;
-  *(uint32_t *)(a1 + 660) = -1;
-  v20 = *(uint32_t *)(a1 + 604);
-  if ( (uint8_t)sub_C019B0(-1) != 0 )
-    *(uint32_t *)(a1 + 792) = -1;
-  else
-    *(uint32_t *)(a1 + 748) = -1;
-  if ( *(uint32_t *)(a1 + 596) != 0 && *(uint32_t *)(a1 + 616) != -1 )
+      reinterpret_cast<glitch::collada::CAnimationGraph::Self *>(&animNode),
+      *reinterpret_cast<uint32_t *>(ctrl + 0x64),
+      nodeIdx);
+    if ( animNode != nullptr )
+      sub_5459C0(reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(animNode) + *reinterpret_cast<uint32_t *>(*animNode - 12)));
+    return animNode;
+  };
+
   {
-    v21 = *(float *)(a1 + 840);
-    if ( v21 <= 0.0 )
-      v33 = 125;
-    else
-      v33 = (int)(float)(125.0 / v21);
-    v22 = (int *)(&(&dword_20D7620)[3 * v20]);
-    v23 = sub_C019B0(*(uint32_t *)(a1 + 620));
-    x_4 = (uint32_t *)(a1 + 608);
-    x = a1 + 460;
-    if ( v23 != 0 )
+    uint32_t *animNode = getMainAnimNode();
+    void *curSceneNode = self->GetGlitchSceneNode();
+    G4_VCALL<void>(animNode, 16, static_cast<int>(reinterpret_cast<uintptr_t>(curSceneNode)), 0u);
+  }
+
+  void *curSceneNode = self->GetGlitchSceneNode();
+  if ( curSceneNode != nullptr )
+  {
+    const auto *nodePos = reinterpret_cast<const G4Vec3f *>(static_cast<uintptr_t>(G4_VCALL<int>(curSceneNode, 180)));
+    self->m_savedScenePos = *nodePos;
+    uint32_t *animNode = getMainAnimNode();
+    G4_VCALL<void>(animNode, 16, static_cast<int>(reinterpret_cast<uintptr_t>(curSceneNode)), 0);
+  }
+
+  auto *animSetVec = reinterpret_cast<uint32_t *>(&self->m_vec04);
+  const int animMgrA = sub_A04BF0();
+  sub_C01270(animMgrA, animSetVec, 150, animSetVec, lyingActionId);
+  const int animMgrB = sub_A04BF0();
+  sub_C01270(animMgrB, animSetVec, 7, animSetVec, getUpActionId);
+
+  self->m_lockedAnimActionId = -1;
+  self->m_animLockActive = false;
+  self->m_animLockInterruptible = true;
+  sub_9D6900(a1, 125);
+
+  self->m_pendingAnimRequest.m_slot = -1;
+  self->m_pendingAnimRequest.m_animId = -1;
+  self->m_pendingAnimRequest.m_playbackSpeed = 1.0f;
+  self->m_pendingAnimRequest.m_flag00 = false;
+  self->m_pendingAnimRequest.m_field04 = 0;
+  self->m_pendingAnimRequest.m_flag01 = false;
+  self->m_pendingAnimRequest.m_flag02 = false;
+  self->m_pendingAnimRequest.m_blendTimeMs = 125;
+  self->m_pendingAnimRequest.m_field20 = 0;
+  self->m_currentAnimRequest.m_actionId = -1;
+  self->m_currentAnimRequest.m_slot = -1;
+
+  const int32_t layerIdx = self->m_activeLayerIdx;
+  if ( sub_C019B0(-1) )
+    self->m_auxAnimRequest4.m_slot = -1;
+  else
+    self->m_auxAnimRequest3.m_slot = -1;
+
+  if ( self->m_animBlendState88 != nullptr && self->m_pendingAnimRequest.m_slot != -1 )
+  {
+    const float animSpeed = self->m_animSpeedMultiplier;
+    const int blendMs = (animSpeed <= 0.0f) ? 125 : static_cast<int>(125.0f / animSpeed);
+    auto *layerTableEntry = reinterpret_cast<uint32_t *>(&(&dword_20D7620)[3 * layerIdx]);
+    const int animatorAddr = static_cast<int>(reinterpret_cast<uintptr_t>(static_cast<CharacterAnimator *>(self)));
+    if ( sub_C019B0(self->m_pendingAnimRequest.m_animId) )
     {
-      sub_9D3DA0(x, (int)(uintptr_t)(x_4), v22, v33);
+      sub_9D3DA0(animatorAddr, static_cast<int>(reinterpret_cast<uintptr_t>(&self->m_pendingAnimRequest)), layerTableEntry, blendMs);
     }
-    else if ( (uint8_t)sub_9D40B0(x, x_4, v22, v33) != 0 )
+    else if ( static_cast<uint8_t>(sub_9D40B0(animatorAddr, reinterpret_cast<uint32_t *>(&self->m_pendingAnimRequest), layerTableEntry, blendMs)) != 0 )
     {
-      sub_9D6530(*(uint32_t *)(a1 + 480));
+      sub_9D6530(static_cast<int>(reinterpret_cast<uintptr_t>(self->m_ownerHandleA.ptr)));
     }
   }
-  sub_9D4450(a1, 7, 1065353216, 0, 0, 0);
-  v24 = *(uint32_t **)(a1 + 1836);
-  *(uint8_t *)(a1 + 3751) = 1;
-  *(uint8_t *)(a1 + 3754) = 1;
-  *(uint8_t *)(a1 + 1915) = 0;
-  *(uint32_t *)(a1 + 3908) = 0;
-  (*(void (**)(int, int))(*(uint32_t *)((char *)v24 + *(uint32_t *)(*v24 - 12)) + 52))(
-    (int)(uintptr_t)(v24) + *(uint32_t *)(*v24 - 12),
-    1);
-  v25 = *(int **)(a1 + 1836);
-  v26 = *v25;
-  memset(v36, 0, 12);
-  return (*(int (**)(int *, uint32_t *, int))(v26 + 20))(v25, v36, 1015222895);
+
+  sub_9D4450(a1, 7, COERCE_INT(1.0f), 0, 0, 0);
+
+  PhysicsCharacterBody *physBody = self->m_physicsCharacterBody;
+  self->m_flagEA7 = true;
+  self->m_flagEAA = true;
+  self->m_flag77B = false;
+  self->m_fieldF44 = 0;
+  static_cast<PhysicsBody *>(physBody)->enableCollision(true);
+
+  const G4Vec3f zeroVel = {0.0f, 0.0f, 0.0f};
+  self->m_physicsCharacterBody->setLinearVelocity(zeroVel, 0.016f);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -43481,83 +42428,80 @@ int sub_9E7C40(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_9E9740(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int v6;
-  int v7;
+  auto *self = const_cast<Character *>(reinterpret_cast<const Character *>(a1_ptr));
+  const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(self));
+  auto *animSetVec = reinterpret_cast<uint32_t *>(&self->m_vec04);
 
-  v1 = G4_VCALL<int>(a1, 456);
-  v2 = *(uint32_t *)(a1 + 3684);
-  *(uint32_t *)(a1 + 1876) = *(uint32_t *)(a1 + 1876) & 0xFFFFFFF5 | 2;
-  if ( v1 != 0 )
+  Vehicle *veh = self->getVehicle();
+  const int vehAddr = static_cast<int>(reinterpret_cast<uintptr_t>(veh));
+  const int32_t doorIdx = self->m_doorIndex;
+  self->m_charStateFlagsHi = (self->m_charStateFlagsHi & 0xFFFFFFF5u) | 2u;
+
+  int ejectAnimId = 0;
+  if ( veh != nullptr )
   {
-    v3 = sub_86D6C0(v1, v2);
-    v4 = v3;
-    if ( v3 == -1 )
-      goto LABEL_3;
+    ejectAnimId = sub_86D6C0(vehAddr, doorIdx);
+    if ( ejectAnimId == -1 )
+      goto LABEL_NO_EJECT_ANIM;
   }
-  else
+
+  if ( static_cast<int>(sub_C01FB0(sub_A04BF0(), animSetVec, ejectAnimId)) >= 0 )
   {
-    v4 = 0;
-  }
-  v6 = sub_A04BF0();
-  if ( (int)sub_C01FB0(v6, a1 + 464, v4) >= 0 )
-  {
-    if ( v1 == 0 )
+    if ( veh == nullptr )
     {
-      *(uint32_t *)(a1 + 3744) = -1;
-      *(uint8_t *)(a1 + 3748) = 0;
-      *(uint8_t *)(a1 + 3749) = 1;
-      sub_9D5C90(a1, 1, 0);
-      sub_992A00(a1, 1);
-      sub_995C20((uint32_t *)a1);
-      G4_VCALL<void>(a1, 152);
-      goto LABEL_5;
+      self->m_lockedAnimActionId = -1;
+      self->m_animLockActive = false;
+      self->m_animLockInterruptible = true;
+      sub_9D5C90(selfAddr, 1, 0);
+      sub_992A00(selfAddr, 1);
+      sub_995C20(reinterpret_cast<uint32_t *>(self));
+      self->resetCollisions();
+      goto LABEL_DONE;
     }
-    if ( (uint8_t)sub_86EBF0(v1) != 0 )
+    if ( static_cast<uint8_t>(sub_86EBF0(vehAddr)) != 0 )
     {
-      *(uint32_t *)(a1 + 3744) = -1;
-      *(uint8_t *)(a1 + 3748) = 0;
-      *(uint8_t *)(a1 + 3749) = 1;
+      self->m_lockedAnimActionId = -1;
+      self->m_animLockActive = false;
+      self->m_animLockInterruptible = true;
     }
     else
     {
-      v7 = sub_A04BF0();
-      sub_C01270(v7, a1 + 464, 40, a1 + 464, v4);
-      sub_9D4450(a1, 40, 1065353216, 125, 0, 0);
-      *(uint32_t *)(a1 + 3744) = 40;
-      *(uint8_t *)(a1 + 3748) = 0;
-      *(uint8_t *)(a1 + 3749) = 0;
-      *(uint32_t *)(a1 + 3804) = 8;
+      const int animMgr = sub_A04BF0();
+      sub_C01270(animMgr, animSetVec, 40, animSetVec, ejectAnimId);
+      sub_9D4450(selfAddr, 40, COERCE_INT(1.0f), 125, 0, 0);
+      self->m_lockedAnimActionId = 40;
+      self->m_animLockActive = false;
+      self->m_animLockInterruptible = false;
+      self->m_movementState = 8;
     }
-    sub_9D5C90(a1, 1, 0);
-    sub_992A00(a1, 1);
-    sub_995C20((uint32_t *)a1);
-    G4_VCALL<void>(a1, 152);
-    goto LABEL_4;
+    sub_9D5C90(selfAddr, 1, 0);
+    sub_992A00(selfAddr, 1);
+    sub_995C20(reinterpret_cast<uint32_t *>(self));
+    self->resetCollisions();
+    goto LABEL_RELEASE_SEAT;
   }
-LABEL_3:
-  *(uint32_t *)(a1 + 3744) = -1;
-  *(uint8_t *)(a1 + 3748) = 0;
-  *(uint8_t *)(a1 + 3749) = 1;
-  sub_9D5C90(a1, 1, 0);
-  sub_992A00(a1, 1);
-  sub_995C20((uint32_t *)a1);
-  G4_VCALL<void>(a1, 152);
-  if ( v1 != 0 )
+
+LABEL_NO_EJECT_ANIM:
+  self->m_lockedAnimActionId = -1;
+  self->m_animLockActive = false;
+  self->m_animLockInterruptible = true;
+  sub_9D5C90(selfAddr, 1, 0);
+  sub_992A00(selfAddr, 1);
+  sub_995C20(reinterpret_cast<uint32_t *>(self));
+  self->resetCollisions();
+  if ( veh != nullptr )
   {
-LABEL_4:
-    sub_892660(v1, *(uint32_t *)(a1 + 3688));
-    G4_VCALL<void>(v1, 768);
+LABEL_RELEASE_SEAT:
+    sub_892660(vehAddr, self->m_seatIndex);
+    veh->toppleVehicle();
   }
-LABEL_5:
-  *(uint8_t *)(a1 + 3197) = 0;
-  *(uint32_t *)(a1 + 3684) = -1;
-  *(uint32_t *)(a1 + 3688) = -1;
-  return ((sub_C1B2D0(a1, a1)), (int)0);
+
+LABEL_DONE:
+  self->m_isInsideVehicleDoor = false;
+  self->m_doorIndex = -1;
+  self->m_seatIndex = -1;
+  sub_C1B2D0(selfAddr, reinterpret_cast<uint32_t *>(self));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -43575,151 +42519,134 @@ void sub_9E99D0(int a1)
 // ----------------------------------------------------------------------------
 int sub_9E9C10(const void *a1_ptr, const void *a2_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int a2 = (int)(uintptr_t)a2_ptr;
-  int *v2;
-  int v3;
-  bool v4;
-  int v5;
-  int v6;
-  int v7;
-  bool v8;
-  int result;
-  int v10;
-  int *v11;
-  int v12;
-  uint32_t *v13;
-  uint32_t v14[10];
+  auto *self = const_cast<Character *>(reinterpret_cast<const Character *>(a1_ptr));
+  auto *target = const_cast<GameObjectInterface *>(reinterpret_cast<const GameObjectInterface *>(a2_ptr));
+  const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(self));
+  auto *raw = reinterpret_cast<uint8_t *>(self);
 
-  sub_9B73A0((uint32_t *)a1, nullptr);
-  if ( a2 == 0 || (v2 = (int *)G4_VCALL<int>(a2, 16)) == nullptr )
+  sub_9B73A0(reinterpret_cast<uint32_t *>(self), nullptr);
+
+  Vehicle *targetVeh = nullptr;
+  if ( target != nullptr )
   {
-LABEL_7:
-    v3 = 0;
-    goto LABEL_8;
-  }
-  v3 = a2;
-  if ( v2 != (int *)(uintptr_t)(&dword_20D68D0) )
-  {
-    while ( 1 )
+    const auto *rtti = static_cast<const int *>(target->GetRtti());
+    while ( rtti != nullptr )
     {
-      v2 = (int *)v2[1];
-      if ( v2 == nullptr )
-        goto LABEL_7;
-      if ( v2 == (int *)(uintptr_t)(&dword_20D68D0) )
+      if ( rtti == reinterpret_cast<const int *>(&dword_20D68D0) )
       {
-        v3 = a2;
+        targetVeh = reinterpret_cast<Vehicle *>(target);
         break;
       }
+      rtti = reinterpret_cast<const int *>(static_cast<uintptr_t>(static_cast<uint32_t>(rtti[1])));
     }
   }
-LABEL_8:
-  v4 = (uint8_t)sub_5EC9B0((uint32_t *)a1) == 0;
-  v5 = *(uint32_t *)a1;
-  if ( v4 )
+
+  if ( static_cast<uint8_t>(sub_5EC9B0(reinterpret_cast<uint32_t *>(self))) == 0 )
   {
-    if ( (*(int (**)(int))(v5 + 456))(a1) == 0 || (*(uint8_t *)(a1 + 1873) & 8) == 0 )
-      G4_VCALL<void>(a1, 604, 0);
-    if ( *(uint8_t *)(a1 + 1968) != 0 )
-      G4_VCALL<void>(a1, 720, 1);
-    if ( v3 == 0
-      && (*(uint32_t *)(a1 + 3804) != 0
-       || *(uint32_t *)(a1 + 3224) != 0
-       || *(uint8_t *)(a1 + 3201) != 0
-       || *(uint8_t *)(a1 + 3202) != 0
-       || *(uint32_t *)(a1 + 3240) != 0
-       || *(float *)(a1 + 2936) < 1.0) )
+    if ( self->getVehicle() == nullptr || (self->m_charStateFlagsLo & 0x0800u) == 0 )
+      self->clearVehicleInteractions(false);
+    if ( self->m_isInCover )
+      self->leaveCover(true);
+    if ( targetVeh == nullptr
+      && (self->m_movementState != 0
+       || self->m_crouchStateC98 != 0
+       || self->m_isCrouching
+       || self->m_flagC82
+       || self->m_fieldCA8 != 0
+       || self->m_stanceBlend < 1.0f) )
     {
-      sub_9129C0((uint32_t *)a1, 60, -1082130432);
-      v10 = *(uint32_t *)a1;
-      *(uint32_t *)(a1 + 2936) = 1065353216;
-      (*(void (**)(int))(v10 + 152))(a1);
-      if ( a1 == sub_8F0680() )
+      sub_9129C0(reinterpret_cast<uint32_t *>(self), 60, COERCE_INT(-1.0f));
+      self->m_stanceBlend = 1.0f;
+      self->resetCollisions();
+      if ( selfAddr == sub_8F0680() )
       {
-        v13 = (uint32_t *)(sub_5F2A60());
-        sub_BFB650(v13[6], 0);
+        auto *camMgr = static_cast<uint32_t *>(sub_5F2A60());
+        sub_BFB650(camMgr[6], 0);
       }
-      if ( *(uint8_t *)(a1 + 3202) != 0 )
-        *(uint8_t *)(a1 + 3202) = 0;
-      if ( sub_520290(a1 + 508) != 0 )
+      if ( self->m_flagC82 )
+        self->m_flagC82 = false;
+      if ( sub_520290(self->m_animSlots[1]) != nullptr )
       {
-        v11 = (int *)sub_520290(a1 + 508);
-        v12 = *v11;
-        memset(v14, 0, 12);
-        (*(void (**)(int *, uint32_t *))(v12 + 184))(v11, v14);
+        uint8_t *animSlotObj = sub_520290(self->m_animSlots[1]);
+        uint32_t zeroVec[3] = {0, 0, 0};
+        G4_VCALL<void>(animSlotObj, 184, zeroVec);
       }
-      sub_9D4450(a1, 156, 1065353216, 125, 0, 0);
-      v4 = *(uint8_t *)(a1 + 3201) == 0;
-      *(uint8_t *)(a1 + 836) = 1;
-      *(uint8_t *)(a1 + 837) = 1;
-      *(uint32_t *)(a1 + 3804) = 0;
-      *(uint8_t *)(a1 + 3374) = 0;
-      *(uint8_t *)(a1 + 3361) = 0;
-      *(uint32_t *)(a1 + 3272) = 0;
-      *(uint32_t *)(a1 + 3276) = 0;
-      *(uint32_t *)(a1 + 3280) = 0;
-      *(uint32_t *)(a1 + 3284) = 0;
-      *(uint32_t *)(a1 + 3288) = 0;
-      *(uint32_t *)(a1 + 3292) = 0;
-      *(uint32_t *)(a1 + 3364) = 0;
-      *(uint32_t *)(a1 + 3368) = 0;
-      *(uint32_t *)(a1 + 3248) = 0;
-      *(uint32_t *)(a1 + 3252) = 0;
-      *(uint32_t *)(a1 + 3256) = 0;
-      *(uint32_t *)(a1 + 3260) = 0;
-      *(uint32_t *)(a1 + 3264) = 0;
-      *(uint32_t *)(a1 + 3268) = 0;
-      *(uint32_t *)(a1 + 3296) = 0;
-      *(uint32_t *)(a1 + 3300) = 0;
-      *(uint32_t *)(a1 + 1068) = 0;
-      *(uint32_t *)(a1 + 3240) = 0;
-      if ( !v4 || *(uint32_t *)(a1 + 3224) != 0 && *(uint32_t *)(a1 + 1836) != 0 )
-        (*(void (**)(uint32_t, uint32_t))(**(uint32_t **)(a1 + 1836) + 28))(*(uint32_t *)(a1 + 1836), 0);
-      *(uint32_t *)(a1 + 3224) = 0;
-      *(uint8_t *)(a1 + 3201) = 0;
-      *(uint8_t *)(a1 + 1946) = 0;
+      sub_9D4450(selfAddr, 156, COERCE_INT(1.0f), 125, 0, 0);
+      const bool wasCrouching = self->m_isCrouching;
+      self->m_animFlag178 = true;
+      self->m_forceDefaultBlendTime = true;
+      self->m_movementState = 0;
+      // Unnamed crouch/cover IK state block (+0xcb0..+0xd2e)
+      *(raw + 3374) = 0;
+      *(raw + 3361) = 0;
+      *reinterpret_cast<uint32_t *>(raw + 3272) = 0;
+      *reinterpret_cast<uint32_t *>(raw + 3276) = 0;
+      *reinterpret_cast<uint32_t *>(raw + 3280) = 0;
+      *reinterpret_cast<uint32_t *>(raw + 3284) = 0;
+      *reinterpret_cast<uint32_t *>(raw + 3288) = 0;
+      *reinterpret_cast<uint32_t *>(raw + 3292) = 0;
+      *reinterpret_cast<uint32_t *>(raw + 3364) = 0;
+      *reinterpret_cast<uint32_t *>(raw + 3368) = 0;
+      *reinterpret_cast<uint32_t *>(raw + 3248) = 0;
+      *reinterpret_cast<uint32_t *>(raw + 3252) = 0;
+      *reinterpret_cast<uint32_t *>(raw + 3256) = 0;
+      *reinterpret_cast<uint32_t *>(raw + 3260) = 0;
+      *reinterpret_cast<uint32_t *>(raw + 3264) = 0;
+      *reinterpret_cast<uint32_t *>(raw + 3268) = 0;
+      *reinterpret_cast<uint32_t *>(raw + 3296) = 0;
+      *reinterpret_cast<uint32_t *>(raw + 3300) = 0;
+      self->m_field42C = 0;
+      self->m_fieldCA8 = 0;
+      if ( wasCrouching || (self->m_crouchStateC98 != 0 && self->m_physicsCharacterBody != nullptr) )
+        self->m_physicsCharacterBody->enableCrouch(false);
+      self->m_crouchStateC98 = 0;
+      self->m_isCrouching = false;
+      self->m_flag79A = false;
     }
   }
   else
   {
-    (*(void (**)(int))(v5 + 708))(a1);
+    self->moveOutOfVehicle();
   }
-  v6 = *(uint32_t *)(a1 + 4880);
-  if ( v6 != 0 )
+
+  if ( self->m_ragdollInstance != nullptr )
   {
-    (*(void (**)(uint32_t))(*(uint32_t *)v6 + 20))(*(uint32_t *)(a1 + 4880));
-    v7 = *(uint32_t *)(a1 + 4880);
-    if ( v7 != 0 )
-      (*(void (**)(uint32_t))(*(uint32_t *)v7 + 4))(*(uint32_t *)(a1 + 4880));
-    *(uint32_t *)(a1 + 4880) = 0;
-    if ( (uint8_t)sub_BDEF50(a1 + 288, 0) != 0 )
+    G4_VCALL<void>(self->m_ragdollInstance, 20);
+    if ( self->m_ragdollInstance != nullptr )
+      G4_VCALL<void>(self->m_ragdollInstance, 4);
+    self->m_ragdollInstance = nullptr;
+    if ( sub_BDEF50(reinterpret_cast<int *>(&self->m_maxHealthSecure), 0) )
     {
-      sub_9E4EF0(a1);
+      sub_9E4EF0(selfAddr);
     }
     else
     {
-      sub_9AFC10((uint32_t *)a1);
-      sub_9D4450(a1, 103, 1065353216, 125, 0, 0);
+      sub_9AFC10(reinterpret_cast<uint32_t *>(self));
+      sub_9D4450(selfAddr, 103, COERCE_INT(1.0f), 125, 0, 0);
     }
   }
-  *(uint8_t *)(a1 + 3751) = 0;
-  *(uint32_t *)(a1 + 3780) = 0;
-  *(uint32_t *)(a1 + 3804) = 0;
-  *(uint32_t *)(a1 + 3668) = 0;
-  sub_992A00(a1, 1);
-  if ( v3 != 0 )
+
+  self->m_flagEA7 = false;
+  self->m_fallDuration = 0.0f;
+  self->m_movementState = 0;
+  self->m_postureOrWaterState = 0;
+  sub_992A00(selfAddr, 1);
+
+  int result = 0;
+  if ( targetVeh != nullptr )
   {
-    v8 = true;
-    if ( *(int *)(v3 + 1096) > 0 )
-      v8 = **(uint32_t **)(v3 + 1104) == 0;
-    result = G4_VCALL<int>(a1, 664, v3, v8);
+    bool driverSeatEmpty = true;
+    if ( targetVeh->m_seatCount > 0 )
+      driverSeatEmpty = (*reinterpret_cast<Character **>(targetVeh->m_seats) == nullptr);
+    self->moveToVehicle(targetVeh, driverSeatEmpty);
   }
   else
   {
-    result = sub_C10EE0(a1, a2);
+    result = sub_C10EE0(selfAddr, static_cast<int>(reinterpret_cast<uintptr_t>(target)));
   }
-  *(uint8_t *)(a1 + 308) = 0;
-  *(uint32_t *)(a1 + 304) = 3;
+
+  self->m_flag134 = false;
+  self->m_snapToFloorState = 3;
   return result;
 }
 
@@ -43729,116 +42656,90 @@ LABEL_8:
 // ----------------------------------------------------------------------------
 void sub_9EA080(const void *a1_ptr, const void *a2_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int a2 = (int)(uintptr_t)a2_ptr;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
+  auto *self = const_cast<Character *>(reinterpret_cast<const Character *>(a1_ptr));
+  auto *veh = const_cast<Vehicle *>(reinterpret_cast<const Vehicle *>(a2_ptr));
+  const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(self));
+  const int vehAddr = static_cast<int>(reinterpret_cast<uintptr_t>(veh));
+  auto *animSetVec = reinterpret_cast<uint32_t *>(&self->m_vec04);
 
-  if ( *(uint8_t *)(a1 + 3197) != 0 )
+  auto getSeatDoor = [veh](int32_t seatIdx, size_t doorFieldOffset) -> int32_t {
+    return *reinterpret_cast<const int32_t *>(static_cast<const uint8_t *>(veh->m_seats) + 20 * seatIdx + doorFieldOffset);
+  };
+
+  int32_t doorIdx;
+  if ( self->m_isInsideVehicleDoor )
   {
-    v13 = *(uint32_t *)(a1 + 3688);
-    v2 = -1;
-    if ( sub_86BDE0(a2, v13) )
-      v2 = *(uint32_t *)(*(uint32_t *)(a2 + 1104) + 20 * v13 + 8);
-    if ( (uint8_t)sub_86C780(a2, v2) != 0 )
+    const int32_t seatIdx = self->m_seatIndex;
+    doorIdx = -1;
+    if ( sub_86BDE0(vehAddr, seatIdx) )
+      doorIdx = getSeatDoor(seatIdx, 8);
+    if ( static_cast<uint8_t>(sub_86C780(vehAddr, doorIdx)) != 0 )
     {
-      v15 = *(uint32_t *)(a1 + 3688);
-      v2 = -1;
-      if ( sub_86BDE0(a2, v15) )
-        v2 = *(uint32_t *)(*(uint32_t *)(a2 + 1104) + 20 * v15 + 12);
+      const int32_t curSeatIdx = self->m_seatIndex;
+      doorIdx = -1;
+      if ( sub_86BDE0(vehAddr, curSeatIdx) )
+        doorIdx = getSeatDoor(curSeatIdx, 12);
     }
-    v3 = sub_86D7D0(a2, v2);
-    v16 = v3;
-    if ( v3 != -1 )
+    const int closeInsideAnimId = sub_86D7D0(vehAddr, doorIdx);
+    if ( closeInsideAnimId != -1 )
     {
-      v4 = sub_A04BF0();
-      if ( (int)sub_C01FB0(v4, a1 + 464, v16) >= 0 )
+      const int animMgrA = sub_A04BF0();
+      if ( static_cast<int>(sub_C01FB0(animMgrA, animSetVec, closeInsideAnimId)) >= 0 )
       {
-        v5 = sub_A04BF0();
-        sub_C01270(v5, a1 + 464, 41, a1 + 464, v16);
-        sub_9D4450(a1, 41, 1065353216, 0, 0, 0);
-        *(uint32_t *)(a1 + 3744) = 41;
-        *(uint8_t *)(a1 + 3748) = 0;
-        *(uint8_t *)(a1 + 3749) = 0;
+        const int animMgrB = sub_A04BF0();
+        sub_C01270(animMgrB, animSetVec, 41, animSetVec, closeInsideAnimId);
+        sub_9D4450(selfAddr, 41, COERCE_INT(1.0f), 0, 0, 0);
+        self->m_lockedAnimActionId = 41;
+        self->m_animLockActive = false;
+        self->m_animLockInterruptible = false;
       }
     }
   }
   else
   {
-    v2 = *(uint32_t *)(a1 + 3684);
-    v6 = sub_A04BF0();
-    sub_C010A0(v6, a1, a2);
-    v7 = sub_86D990(a2, v2);
-    v19 = v7;
-    v17 = a1 + 464;
-    if ( v7 != -1 )
+    doorIdx = self->m_doorIndex;
+    const int animMgr = sub_A04BF0();
+    sub_C010A0(animMgr, selfAddr, vehAddr);
+    const int closeOutsideAnimId = sub_86D990(vehAddr, doorIdx);
+    if ( closeOutsideAnimId != -1 )
     {
-      v8 = sub_A04BF0();
-      if ( (int)sub_C01FB0(v8, v17, v19) >= 0 )
+      const int animMgrA = sub_A04BF0();
+      if ( static_cast<int>(sub_C01FB0(animMgrA, animSetVec, closeOutsideAnimId)) >= 0 )
       {
-        v9 = sub_A04BF0();
-        sub_C01270(v9, v17, 41, v17, v19);
-        sub_9D4450(a1, 41, 1065353216, 125, 0, 0);
-        *(uint32_t *)(a1 + 3744) = 41;
-        *(uint8_t *)(a1 + 3748) = 0;
-        *(uint8_t *)(a1 + 3749) = 0;
+        const int animMgrB = sub_A04BF0();
+        sub_C01270(animMgrB, animSetVec, 41, animSetVec, closeOutsideAnimId);
+        sub_9D4450(selfAddr, 41, COERCE_INT(1.0f), 125, 0, 0);
+        self->m_lockedAnimActionId = 41;
+        self->m_animLockActive = false;
+        self->m_animLockInterruptible = false;
       }
     }
-    v10 = sub_A04BF0();
-    v11 = sub_C01FB0(v10, v17, 156);
-    v12 = *(uint32_t *)(a1 + 620);
-    v18 = v11;
-    if ( v12 >= 0 && v12 < sub_C01E70() )
+    const int idleAnimId = sub_C01FB0(sub_A04BF0(), animSetVec, 156);
+    const int32_t pendingAnimId = self->m_pendingAnimRequest.m_animId;
+    if ( pendingAnimId >= 0 && pendingAnimId < sub_C01E70() )
     {
       sub_A04BF0();
-      v14 = *(uint32_t *)sub_C01E90(v18);
-      if ( (uint8_t)sub_C019B0(v18) != 0 )
-      {
-        *(uint32_t *)(a1 + 808) = 156;
-        *(uint32_t *)(a1 + 796) = v18;
-        *(uint32_t *)(a1 + 792) = v14;
-        *(uint32_t *)(a1 + 804) = 1065353216;
-        *(uint8_t *)(a1 + 785) = 0;
-        *(uint8_t *)(a1 + 786) = 0;
-        *(uint32_t *)(a1 + 800) = 125;
-        *(uint32_t *)(a1 + 816) = 0;
-      }
-      else
-      {
-        *(uint32_t *)(a1 + 764) = 156;
-        *(uint32_t *)(a1 + 752) = v18;
-        *(uint32_t *)(a1 + 748) = v14;
-        *(uint32_t *)(a1 + 760) = 1065353216;
-        *(uint8_t *)(a1 + 741) = 0;
-        *(uint8_t *)(a1 + 742) = 0;
-        *(uint32_t *)(a1 + 756) = 125;
-        *(uint32_t *)(a1 + 772) = 0;
-      }
+      const int32_t idleSlot = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(sub_C01E90(idleAnimId)));
+      CharacterAnimRequest &auxReq = sub_C019B0(idleAnimId)
+                                       ? self->m_auxAnimRequest4
+                                       : self->m_auxAnimRequest3;
+      auxReq.m_actionId = 156;
+      auxReq.m_animId = idleAnimId;
+      auxReq.m_slot = idleSlot;
+      auxReq.m_playbackSpeed = 1.0f;
+      auxReq.m_flag01 = false;
+      auxReq.m_flag02 = false;
+      auxReq.m_blendTimeMs = 125;
+      auxReq.m_field20 = 0;
     }
-    *(uint32_t *)(a1 + 1872) = *(uint32_t *)(a1 + 1872);
-    *(uint32_t *)(a1 + 1876) &= ~8u;
-    sub_6567A0((uint32_t *)(a1 + 4248), 0);
+    self->m_charStateFlagsHi &= ~8u;
+    sub_6567A0(reinterpret_cast<uint32_t *>(&self->m_targetVehicleHandle), 0);
   }
-  if ( v2 != -1 )
+
+  if ( doorIdx != -1 )
   {
-    sub_884890(a2, v2);
-    *(uint32_t *)(a1 + 3684) = -1;
+    sub_884890(vehAddr, doorIdx);
+    self->m_doorIndex = -1;
   }
 }
 
@@ -44083,28 +42984,27 @@ int sub_9EB310(int a1, char a2, char a3)
 // ----------------------------------------------------------------------------
 void sub_9EB340(const void *a1_ptr, char a2)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  char v2;
-  int v3;
+  auto *self = const_cast<Character *>(reinterpret_cast<const Character *>(a1_ptr));
+  const char force = a2;
 
-  if ( *(uint8_t *)(a1 + 1951) != 0 )
+  if ( self->m_canLeaveCombat )
   {
-    if ( !sub_8ED2E0(*(uint32_t *)(a1 + 1132)) )
+    if ( !sub_8ED2E0(static_cast<int>(reinterpret_cast<uintptr_t>(self->m_inventory))) )
     {
-      v2 = 0;
-      v3 = *(uint32_t *)(a1 + 1876);
-      if ( *(int *)(a1 + 1872) >= 0 && (v3 & 1) == 0 && (v3 & 4) == 0 )
-        v2 = a2;
-      if ( *(uint8_t *)(a1 + 3412) == 0 )
-        sub_9EACE0(a1, 1, v2);
+      char allowForce = 0;
+      const uint32_t flagsHi = self->m_charStateFlagsHi;
+      if ( static_cast<int32_t>(self->m_charStateFlagsLo) >= 0 && (flagsHi & 1u) == 0 && (flagsHi & 4u) == 0 )
+        allowForce = force;
+      if ( self->m_flagD54 == 0 )
+        sub_9EACE0(static_cast<int>(reinterpret_cast<uintptr_t>(self)), 1, allowForce);
     }
-    *(uint32_t *)(a1 + 2428) = 0;
-    *(uint8_t *)(a1 + 2881) = 0;
-    *(uint32_t *)(a1 + 2888) = -1;
-    *(uint8_t *)(a1 + 2882) = 0;
-    *(uint8_t *)(a1 + 1103) = 0;
-    *(uint8_t *)(a1 + 3404) = 0;
-    *(uint8_t *)(a1 + 968) = 0;
+    self->m_combatTimer97C = 0;
+    self->m_flagB41 = false;
+    self->m_fieldB48 = -1;
+    self->m_flagB42 = false;
+    self->m_flag44F = false;
+    self->m_flagD4C = false;
+    self->m_inCombatFlag = false;
   }
 }
 
@@ -46249,75 +45149,75 @@ int sub_9FF990(int a1)
 // ----------------------------------------------------------------------------
 int sub_9FFC40(const void *a1_ptr, const void *a2, const void *a3)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  bool v3;
-  int v4;
-  int *v5;
-  int v6;
-  uint32_t *v8;
-  uint32_t v9[6];
+  auto *self = const_cast<Character *>(reinterpret_cast<const Character *>(a1_ptr));
+  const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(self));
+  auto *raw = reinterpret_cast<uint8_t *>(self);
 
-  v3 = *(uint8_t *)(a1 + 1968) == 0;
-  *(uint32_t *)(a1 + 3780) = 0;
-  *(uint32_t *)(a1 + 3804) = 0;
-  if ( !v3 && (G4_VCALL<void>(a1, 720, 1), *(uint32_t *)(a1 + 3804) != 0)
-    || *(uint32_t *)(a1 + 3224) != 0
-    || *(uint8_t *)(a1 + 3201) != 0
-    || *(uint8_t *)(a1 + 3202) != 0
-    || *(uint32_t *)(a1 + 3240) != 0
-    || *(float *)(a1 + 2936) < 1.0 )
+  const bool wasInCover = self->m_isInCover;
+  self->m_fallDuration = 0.0f;
+  self->m_movementState = 0;
+  if ( (wasInCover && (self->leaveCover(true), self->m_movementState != 0))
+    || self->m_crouchStateC98 != 0
+    || self->m_isCrouching
+    || self->m_flagC82
+    || self->m_fieldCA8 != 0
+    || self->m_stanceBlend < 1.0f )
   {
-    sub_9129C0((uint32_t *)a1, 60, -1082130432);
-    v4 = *(uint32_t *)a1;
-    *(uint32_t *)(a1 + 2936) = 1065353216;
-    (*(void (**)(int))(v4 + 152))(a1);
-    if ( a1 == sub_8F0680() )
+    sub_9129C0(reinterpret_cast<uint32_t *>(self), 60, COERCE_INT(-1.0f));
+    self->m_stanceBlend = 1.0f;
+    self->resetCollisions();
+    if ( selfAddr == sub_8F0680() )
     {
-      v8 = (uint32_t *)(sub_5F2A60());
-      sub_BFB650(v8[6], 0);
+      auto *camMgr = static_cast<uint32_t *>(sub_5F2A60());
+      sub_BFB650(camMgr[6], 0);
     }
-    if ( *(uint8_t *)(a1 + 3202) != 0 )
-      *(uint8_t *)(a1 + 3202) = 0;
-    if ( sub_520290(a1 + 508) != 0 )
+    if ( self->m_flagC82 )
+      self->m_flagC82 = false;
+    if ( sub_520290(self->m_animSlots[1]) != nullptr )
     {
-      v5 = (int *)sub_520290(a1 + 508);
-      v6 = *v5;
-      memset(v9, 0, 12);
-      (*(void (**)(int *, uint32_t *))(v6 + 184))(v5, v9);
+      uint8_t *animSlotObj = sub_520290(self->m_animSlots[1]);
+      uint32_t zeroVec[3] = {0, 0, 0};
+      G4_VCALL<void>(animSlotObj, 184, zeroVec);
     }
-    sub_9D4450(a1, 156, 1065353216, 125, 0, 0);
-    v3 = *(uint8_t *)(a1 + 3201) == 0;
-    *(uint8_t *)(a1 + 836) = 1;
-    *(uint8_t *)(a1 + 837) = 1;
-    *(uint32_t *)(a1 + 3804) = 0;
-    *(uint8_t *)(a1 + 3374) = 0;
-    *(uint8_t *)(a1 + 3361) = 0;
-    *(uint32_t *)(a1 + 3272) = 0;
-    *(uint32_t *)(a1 + 3276) = 0;
-    *(uint32_t *)(a1 + 3280) = 0;
-    *(uint32_t *)(a1 + 3284) = 0;
-    *(uint32_t *)(a1 + 3288) = 0;
-    *(uint32_t *)(a1 + 3292) = 0;
-    *(uint32_t *)(a1 + 3364) = 0;
-    *(uint32_t *)(a1 + 3368) = 0;
-    *(uint32_t *)(a1 + 3248) = 0;
-    *(uint32_t *)(a1 + 3252) = 0;
-    *(uint32_t *)(a1 + 3256) = 0;
-    *(uint32_t *)(a1 + 3260) = 0;
-    *(uint32_t *)(a1 + 3264) = 0;
-    *(uint32_t *)(a1 + 3268) = 0;
-    *(uint32_t *)(a1 + 3296) = 0;
-    *(uint32_t *)(a1 + 3300) = 0;
-    *(uint32_t *)(a1 + 1068) = 0;
-    *(uint32_t *)(a1 + 3240) = 0;
-    if ( !v3 || *(uint32_t *)(a1 + 3224) != 0 && *(uint32_t *)(a1 + 1836) != 0 )
-      (*(void (**)(uint32_t, uint32_t))(**(uint32_t **)(a1 + 1836) + 28))(*(uint32_t *)(a1 + 1836), 0);
-    *(uint32_t *)(a1 + 3224) = 0;
-    *(uint8_t *)(a1 + 3201) = 0;
-    *(uint8_t *)(a1 + 1946) = 0;
+    sub_9D4450(selfAddr, 156, COERCE_INT(1.0f), 125, 0, 0);
+    const bool wasCrouching = self->m_isCrouching;
+    self->m_animFlag178 = true;
+    self->m_forceDefaultBlendTime = true;
+    self->m_movementState = 0;
+    // Unnamed crouch/cover IK state block (+0xcb0..+0xd2e)
+    *(raw + 3374) = 0;
+    *(raw + 3361) = 0;
+    *reinterpret_cast<uint32_t *>(raw + 3272) = 0;
+    *reinterpret_cast<uint32_t *>(raw + 3276) = 0;
+    *reinterpret_cast<uint32_t *>(raw + 3280) = 0;
+    *reinterpret_cast<uint32_t *>(raw + 3284) = 0;
+    *reinterpret_cast<uint32_t *>(raw + 3288) = 0;
+    *reinterpret_cast<uint32_t *>(raw + 3292) = 0;
+    *reinterpret_cast<uint32_t *>(raw + 3364) = 0;
+    *reinterpret_cast<uint32_t *>(raw + 3368) = 0;
+    *reinterpret_cast<uint32_t *>(raw + 3248) = 0;
+    *reinterpret_cast<uint32_t *>(raw + 3252) = 0;
+    *reinterpret_cast<uint32_t *>(raw + 3256) = 0;
+    *reinterpret_cast<uint32_t *>(raw + 3260) = 0;
+    *reinterpret_cast<uint32_t *>(raw + 3264) = 0;
+    *reinterpret_cast<uint32_t *>(raw + 3268) = 0;
+    *reinterpret_cast<uint32_t *>(raw + 3296) = 0;
+    *reinterpret_cast<uint32_t *>(raw + 3300) = 0;
+    self->m_field42C = 0;
+    self->m_fieldCA8 = 0;
+    if ( wasCrouching || (self->m_crouchStateC98 != 0 && self->m_physicsCharacterBody != nullptr) )
+      self->m_physicsCharacterBody->enableCrouch(false);
+    self->m_crouchStateC98 = 0;
+    self->m_isCrouching = false;
+    self->m_flag79A = false;
   }
-  sub_992A00(a1, 1);
-  return ((sub_C11570(a1, a2, a3)), (int)0);
+
+  sub_992A00(selfAddr, 1);
+  sub_C11570(
+    reinterpret_cast<uint8_t *>(self),
+    static_cast<int>(reinterpret_cast<uintptr_t>(a2)),
+    static_cast<int>(reinterpret_cast<uintptr_t>(a3)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -46326,75 +45226,59 @@ int sub_9FFC40(const void *a1_ptr, const void *a2, const void *a3)
 // ----------------------------------------------------------------------------
 int sub_9FFF40(int a1, int a2, int a3, char a4, char a5)
 {
-  char v5;
-  int v6;
-  int result;
-  int v8;
-  bool v9;
-  int v10;
-  uint32_t *v11;
-  int v12;
-  int *v13;
+  auto *self = reinterpret_cast<Character *>(static_cast<uintptr_t>(a1));
+  const int sourceActionId = a2;
+  const int targetActionId = a3;
+  const char stopCurrent = a4;
+  const char resetPending = a5;
 
-  v5 = a5;
-  if ( a4 != 0 )
-  {
+  if ( stopCurrent != 0 )
     sub_9D6900(a1, 0);
-    v5 = a5;
-  }
-  if ( v5 != 0 )
+
+  if ( resetPending != 0 )
   {
-    v8 = *(uint32_t *)(a1 + 604);
-    *(uint32_t *)(a1 + 616) = -1;
-    *(uint32_t *)(a1 + 620) = -1;
-    *(uint32_t *)(a1 + 628) = 1065353216;
-    *(uint8_t *)(a1 + 608) = 0;
-    *(uint32_t *)(a1 + 612) = 0;
-    *(uint8_t *)(a1 + 609) = 0;
-    *(uint8_t *)(a1 + 610) = 0;
-    *(uint32_t *)(a1 + 624) = 0;
-    *(uint32_t *)(a1 + 640) = 0;
-    *(uint32_t *)(a1 + 676) = -1;
-    *(uint32_t *)(a1 + 660) = -1;
-    v12 = v8;
-    if ( (uint8_t)sub_C019B0(-1) != 0 )
-      *(uint32_t *)(a1 + 792) = -1;
+    const int32_t layerIdx = self->m_activeLayerIdx;
+    self->m_pendingAnimRequest.m_slot = -1;
+    self->m_pendingAnimRequest.m_animId = -1;
+    self->m_pendingAnimRequest.m_playbackSpeed = 1.0f;
+    self->m_pendingAnimRequest.m_flag00 = false;
+    self->m_pendingAnimRequest.m_field04 = 0;
+    self->m_pendingAnimRequest.m_flag01 = false;
+    self->m_pendingAnimRequest.m_flag02 = false;
+    self->m_pendingAnimRequest.m_blendTimeMs = 0;
+    self->m_pendingAnimRequest.m_field20 = 0;
+    self->m_currentAnimRequest.m_actionId = -1;
+    self->m_currentAnimRequest.m_slot = -1;
+    if ( sub_C019B0(-1) )
+      self->m_auxAnimRequest4.m_slot = -1;
     else
-      *(uint32_t *)(a1 + 748) = -1;
-    if ( *(uint32_t *)(a1 + 596) != 0 && *(uint32_t *)(a1 + 616) != -1 )
+      self->m_auxAnimRequest3.m_slot = -1;
+    if ( self->m_animBlendState88 != nullptr && self->m_pendingAnimRequest.m_slot != -1 )
     {
-      v13 = (int *)(&(&dword_20D7620)[3 * v12]);
-      v9 = (uint8_t)sub_C019B0(*(uint32_t *)(a1 + 620)) == 0;
-      v11 = (uint32_t *)(a1 + 608);
-      v10 = a1 + 460;
-      if ( v9 )
+      auto *layerTableEntry = reinterpret_cast<uint32_t *>(&(&dword_20D7620)[3 * layerIdx]);
+      const int animatorAddr = static_cast<int>(reinterpret_cast<uintptr_t>(static_cast<CharacterAnimator *>(self)));
+      if ( !sub_C019B0(self->m_pendingAnimRequest.m_animId) )
       {
-        if ( (uint8_t)sub_9D40B0(v10, v11, v13, 0) != 0 )
-          sub_9D6530(*(uint32_t *)(a1 + 480));
+        if ( static_cast<uint8_t>(sub_9D40B0(animatorAddr, reinterpret_cast<uint32_t *>(&self->m_pendingAnimRequest), layerTableEntry, 0)) != 0 )
+          sub_9D6530(static_cast<int>(reinterpret_cast<uintptr_t>(self->m_ownerHandleA.ptr)));
       }
       else
       {
-        sub_9D3DA0(v10, (int)(uintptr_t)(v11), v13, 0);
+        sub_9D3DA0(animatorAddr, static_cast<int>(reinterpret_cast<uintptr_t>(&self->m_pendingAnimRequest)), layerTableEntry, 0);
       }
     }
   }
-  v6 = sub_A04BF0();
-  sub_C01270(v6, a1 + 464, a3, a1 + 464, a2);
-  result = sub_9D4450(a1, a3, 1065353216, 125, 0, 0);
-  if ( (uint8_t)result != 0 )
+
+  auto *animSetVec = reinterpret_cast<uint32_t *>(&self->m_vec04);
+  const int animMgr = sub_A04BF0();
+  sub_C01270(animMgr, animSetVec, targetActionId, animSetVec, sourceActionId);
+  const int result = sub_9D4450(a1, targetActionId, COERCE_INT(1.0f), 125, 0, 0);
+  if ( static_cast<uint8_t>(result) != 0 )
   {
-    if ( *(uint32_t *)(a1 + 676) != a3 )
-    {
-      if ( *(uint32_t *)(a1 + 720) != a3 )
-        return result;
-LABEL_8:
-      *(uint32_t *)(a1 + 724) = a2;
-      return result;
-    }
-    v9 = *(uint32_t *)(a1 + 720) == a3;
-    *(uint32_t *)(a1 + 680) = a2;
-    if ( v9 )
-      goto LABEL_8;
+    if ( self->m_currentAnimRequest.m_actionId == targetActionId )
+      self->m_currentAnimRequest.m_sourceActionId = sourceActionId;
+    if ( self->m_nextAnimRequest.m_actionId == targetActionId )
+      self->m_nextAnimRequest.m_sourceActionId = sourceActionId;
   }
   return result;
 }
@@ -46441,66 +45325,65 @@ int sub_A00E50(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_A00F00(uint32_t *a1)
 {
-  int v1;
-  char v2;
-  unsigned int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v10;
-  uint32_t *v11;
+  auto *self = reinterpret_cast<Character *>(a1);
+  const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(self));
+  auto *animSetVec = reinterpret_cast<uint32_t *>(&self->m_vec04);
 
-  v1 = G4_VCALL<int>(a1, 456);
-  G4_VCALL<void>(a1, 76);
-  if ( *((uint8_t *)a1 + 2336) != 0 )
+  Vehicle *veh = self->getVehicle();
+  const int vehAddr = static_cast<int>(reinterpret_cast<uintptr_t>(veh));
+  self->Stop();
+
+  if ( self->m_isInCombatPose )
   {
-    if ( a1[731] == 0 )
-      a1[731] = dword_20DDD80;
-    sub_9129C0(a1, 52, -1082130432);
-    sub_913030((int)(uintptr_t)(a1), 60, 1, (int *)0xBF800000);
-    v2 = *((uint8_t *)a1 + 2336);
-    *((uint8_t *)a1 + 2338) = 0;
-    *((uint8_t *)a1 + 2337) = v2;
-    v3 = a1[468] & 0xFFE7FFFF;
-    *((uint8_t *)a1 + 2336) = 0;
-    a1[468] = v3;
+    if ( self->m_lastCombatPoseExitTimeMs == 0 )
+      self->m_lastCombatPoseExitTimeMs = static_cast<uint32_t>(dword_20DDD80);
+    sub_9129C0(a1, 52, COERCE_INT(-1.0f));
+    sub_913030(selfAddr, 60, 1, reinterpret_cast<int *>(0xBF800000));
+    const bool wasCombatPose = self->m_isInCombatPose;
+    self->m_combatFlag922 = false;
+    self->m_combatFlag921 = wasCombatPose;
+    self->m_isInCombatPose = false;
+    self->m_charStateFlagsLo &= 0xFFE7FFFFu;
   }
-  v4 = a1[921];
-  if ( v1 == 0
-    || (sub_86D610(v1), (v5 = sub_86DCE0(v1, v4)) == -1)
-    || (v6 = sub_A04BF0(), (int)sub_C01FB0(v6, a1 + 116, v5) < 0)
-    || (uint8_t)sub_86EBF0(v1) != 0 )
+
+  const int32_t doorIdx = self->m_doorIndex;
+  int exitAnimId = -1;
+  if ( veh == nullptr
+    || (sub_86D610(vehAddr), (exitAnimId = sub_86DCE0(vehAddr, doorIdx)) == -1)
+    || static_cast<int>(sub_C01FB0(sub_A04BF0(), animSetVec, exitAnimId)) < 0
+    || static_cast<uint8_t>(sub_86EBF0(vehAddr)) != 0 )
   {
-    a1[936] = -1;
-    *((uint8_t *)a1 + 3748) = 0;
-    *((uint8_t *)a1 + 3749) = 1;
+    self->m_lockedAnimActionId = -1;
+    self->m_animLockActive = false;
+    self->m_animLockInterruptible = true;
     sub_9D5C90(a1, 1, 1);
   }
   else
   {
-    v7 = sub_A04BF0();
-    sub_C01270(v7, a1 + 116, 39, a1 + 116, v5);
-    sub_9D4450((int)(uintptr_t)(a1), 39, 1065353216, 0, 0, 0);
-    a1[936] = 39;
-    *((uint8_t *)a1 + 3748) = 0;
-    *((uint8_t *)a1 + 3749) = 0;
+    const int animMgr = sub_A04BF0();
+    sub_C01270(animMgr, animSetVec, 39, animSetVec, exitAnimId);
+    sub_9D4450(selfAddr, 39, COERCE_INT(1.0f), 0, 0, 0);
+    self->m_lockedAnimActionId = 39;
+    self->m_animLockActive = false;
+    self->m_animLockInterruptible = false;
     sub_9D5C90(a1, 0, 0);
-    if ( G4_VCALL<int>(a1, 168) != 0 )
+    if ( self->GetGlitchSceneNode() != nullptr )
     {
-      v8 = a1[150];
-      if ( v8 != 0 )
+      auto *graphCtrl = reinterpret_cast<uint8_t *>(self->m_animGraphController);
+      if ( graphCtrl != nullptr )
       {
-        v10 = *(uint32_t *)(v8 + 56);
+        const int32_t nodeIdx = *reinterpret_cast<const int32_t *>(graphCtrl + 0x38);
+        uint32_t *animNode = nullptr;
         glitch::collada::CAnimationGraph::getAnimatorNode(
-          (glitch::collada::CAnimationGraph::Self *)&v11, *(uint32_t *)(v8 + 100), *(int *)((char *)&(*(uint32_t *)(v8 + 100)) - 100 + 0x38));
-        if ( v11 != nullptr )
+          reinterpret_cast<glitch::collada::CAnimationGraph::Self *>(&animNode),
+          *reinterpret_cast<uint32_t *>(graphCtrl + 0x64),
+          nodeIdx);
+        if ( animNode != nullptr )
         {
-          sub_5459C0((uint32_t *)((char *)v11 + *(uint32_t *)(*v11 - 12)));
-          if ( (uint8_t)sub_520300((int)(uintptr_t)(a1 + 127)) != 0
-            && a1[129] != 0
-            && G4_VCALL<int>(a1, 456, 0, v10) != 0 )
+          sub_5459C0(reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(animNode) + *reinterpret_cast<uint32_t *>(*animNode - 12)));
+          if ( static_cast<uint8_t>(sub_520300(self->m_animSlots[1])) != 0
+            && self->m_animSlots[1][2] != 0
+            && self->getVehicle() != nullptr )
           {
             sub_A00190(a1, 0);
           }
@@ -46508,7 +45391,7 @@ int sub_A00F00(uint32_t *a1)
       }
     }
   }
-  return sub_892660(v1, a1[922]);
+  return sub_892660(vehAddr, self->m_seatIndex);
 }
 
 // ----------------------------------------------------------------------------
@@ -46526,264 +45409,226 @@ int sub_A01190(int *a1)
 // ----------------------------------------------------------------------------
 void sub_A014A0(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  uint32_t *v1;
-  int v2;
-  uint32_t *v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  char v11;
-  int v12;
-  char v13;
-  int v14;
-  int v15;
-  unsigned int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  float v22; // xmm1_4
-  bool v23;
-  int v24;
-  void *v25;
-  uint32_t *v26;
-  int v27;
-  int *v28;
-  int v29;
-  int v30;
-  int *v31;
-  int v32;
-  void *v33;
-  union { size_t v34; size_t v35; };
-  uint32_t *obj;
-  union { int *lpdso_handle; void *lpdso_handlea; };
-  union { char v39; int v40; int v41; };
-  union { float v42; float v43; };
-  int v44;
-  union { g4_cxa_guard_t *v45; char v46; g4_cxa_guard_t *v47; };
-  int v48;
-  int v49;
-  uint32_t *v50;
-  alignas(16) uint8_t v51[60];
+  auto *self = const_cast<Character *>(reinterpret_cast<const Character *>(a1_ptr));
+  const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(self));
+  auto *animSetVec = reinterpret_cast<uint32_t *>(&self->m_vec04);
 
-  if ( *(uint32_t *)(a1 + 3960) != 0 )
-    opDelete(*(void **)(a1 + 3960));
-  *(uint32_t *)(a1 + 3960) = 0;
-  v1 = (uint32_t *)sub_4EBBF0(0x14u, 1);
-  v1[2] = 1161527296;
-  v1[1] = 1161527296;
-  *v1 = 1161527296;
-  v1[3] = 0;
-  v1[4] = 0;
-  *(uint32_t *)(a1 + 3960) = (uint32_t)(uintptr_t)(v1);
-  v2 = G4_VCALL<int>(a1, 456);
-  v3 = (uint32_t *)v2;
-  if ( v2 != 0 )
+  if ( self->m_enterVehicleTask != nullptr )
+    opDelete(self->m_enterVehicleTask);
+  self->m_enterVehicleTask = nullptr;
+
+  auto *enterTask = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_4EBBF0(0x14u, 1)));
+  enterTask[2] = COERCE_UNSIGNED_INT(3000.0f);
+  enterTask[1] = COERCE_UNSIGNED_INT(3000.0f);
+  enterTask[0] = COERCE_UNSIGNED_INT(3000.0f);
+  enterTask[3] = 0;
+  enterTask[4] = 0;
+  self->m_enterVehicleTask = enterTask;
+
+  Vehicle *veh = self->getVehicle();
+  if ( veh != nullptr )
   {
-    v45 = *(g4_cxa_guard_t **)(a1 + 3684);
-    v49 = sub_86F260(v2, (int)(uintptr_t)(v45));
-    v4 = G4_VCALL<int>(a1, 456);
-    v5 = G4_VCALL<int>(v4, 748, v45);
-    v6 = G4_VCALL<int>(a1, 456);
-    if ( sub_8706D0(v6, v5) != 0 )
+    const int vehAddr = static_cast<int>(reinterpret_cast<uintptr_t>(veh));
+    const int32_t doorIdx = self->m_doorIndex;
+    const int doorInteractInfo = sub_86F260(vehAddr, doorIdx);
+    const int32_t seatIdx = self->getVehicle()->getDoorSeat(doorIdx);
+    if ( sub_8706D0(static_cast<int>(reinterpret_cast<uintptr_t>(self->getVehicle())), seatIdx) != 0 )
     {
-      *(uint32_t *)(a1 + 3688) = G4_VCALL<int>(v3, 748, v45);
-      G4_VCALL<void>(a1, 76);
-      sub_86D610((int)(uintptr_t)(v3));
-      G4_VCALL<void>(a1, 504, 0);
-      v7 = sub_A04BF0();
-      sub_C010A0(v7, a1, (int)(uintptr_t)(v3));
-      v8 = sub_86D690((int)(uintptr_t)(v3), (int)(uintptr_t)(v45));
-      v9 = v8;
-      if ( v8 == -1
-        || (v10 = sub_A04BF0(), (int)sub_C01FB0(v10, a1 + 464, v9) < 0)
-        || (uint8_t)sub_86EBF0((int)(uintptr_t)(v3)) != 0
-        || (uint8_t)sub_890450(v3, (int)(uintptr_t)(v45), a1) == 0 )
+      self->m_seatIndex = veh->getDoorSeat(doorIdx);
+      self->Stop();
+      sub_86D610(vehAddr);
+      self->removeCollisions(false);
+      sub_C010A0(sub_A04BF0(), selfAddr, vehAddr);
+
+      const int enterAnimAction = sub_86D690(vehAddr, doorIdx);
+      bool hasEnterAnim;
+      if ( enterAnimAction == -1
+        || static_cast<int>(sub_C01FB0(sub_A04BF0(), animSetVec, enterAnimAction)) < 0
+        || static_cast<uint8_t>(sub_86EBF0(vehAddr)) != 0
+        || static_cast<uint8_t>(sub_890450(reinterpret_cast<uint32_t *>(veh), doorIdx, selfAddr)) == 0 )
       {
-        *(uint8_t *)(a1 + 3197) = 1;
-        *(uint32_t *)(a1 + 3744) = -1;
-        *(uint8_t *)(a1 + 3748) = 0;
-        *(uint8_t *)(a1 + 3749) = 1;
-        v11 = 0;
-        v46 = 0;
+        self->m_isInsideVehicleDoor = true;
+        self->m_lockedAnimActionId = -1;
+        self->m_animLockActive = false;
+        self->m_animLockInterruptible = true;
+        hasEnterAnim = false;
       }
       else
       {
-        if ( v49 != 0 )
+        if ( doorInteractInfo != 0 )
         {
-          if ( *(uint32_t *)(a1 + 168) == 22 )
+          if ( self->m_type == 22 )
           {
-            if ( byte_20D5220 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
+            if ( byte_20D5220 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5220)) != 0 )
             {
               sub_96C600();
-              _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
+              _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5220));
               __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_992DE0), &dword_20D5240, &unk_20D1280);
             }
-            v31 = nullptr;
-            if ( byte_20D5248 == 0 )
-              v31 = (int *)(&dword_20D5240);
-            v32 = v31[4];
-            if ( v32 != 3 && v32 != 1 && v32 != 2 && v32 != 4 && v32 != 6 && v32 != 5 )
+            const int *hudState = (byte_20D5248 == 0) ? reinterpret_cast<const int *>(&dword_20D5240) : nullptr;
+            const int hudMode = hudState[4];
+            if ( hudMode != 3 && hudMode != 1 && hudMode != 2 && hudMode != 4 && hudMode != 6 && hudMode != 5 )
             {
-              v43 = *(float *)(dword_20DA1B0 + 4552);
-              v41 = *(uint32_t *)(*((uint32_t *)sub_5F2A60() + 5) + 12);
-              v47 = *((g4_cxa_guard_t **)sub_5F2A60() + 4);
-              v33 = sub_5F2A60();
-              sub_9CBFC0((int)(uintptr_t)(v33), (unsigned int)(uintptr_t)(v47), v43, v41, 0);
+              const float camBlendTime = *reinterpret_cast<const float *>(dword_20DA1B0 + 4552);
+              const int camTarget = *reinterpret_cast<const int *>(*reinterpret_cast<const uint32_t *>(static_cast<uint32_t *>(sub_5F2A60()) + 5) + 12);
+              const unsigned int camMode = *reinterpret_cast<const unsigned int *>(static_cast<uint32_t *>(sub_5F2A60()) + 4);
+              void *camMgr = sub_5F2A60();
+              sub_9CBFC0(static_cast<int>(reinterpret_cast<uintptr_t>(camMgr)), camMode, camBlendTime, camTarget, 0);
             }
           }
-          sub_96BD30((int *)a1, v49);
+          sub_96BD30(reinterpret_cast<int *>(self), doorInteractInfo);
         }
-        v40 = v3[161];
-        v30 = sub_A04BF0();
-        sub_C01270(v30, a1 + 464, 38, a1 + 464, v9);
-        sub_9D4450(a1, 38, v40, 125, 0, 0);
-        *(uint32_t *)(a1 + 3744) = 38;
-        *(uint8_t *)(a1 + 3748) = 0;
-        *(uint8_t *)(a1 + 3749) = 0;
-        v11 = 1;
-        v46 = 1;
+        const int enterSpeedBits = COERCE_INT(veh->m_enterAnimSpeed);
+        sub_C01270(sub_A04BF0(), animSetVec, 38, animSetVec, enterAnimAction);
+        sub_9D4450(selfAddr, 38, enterSpeedBits, 125, 0, 0);
+        self->m_lockedAnimActionId = 38;
+        self->m_animLockActive = false;
+        self->m_animLockInterruptible = false;
+        hasEnterAnim = true;
       }
-      v12 = *(uint32_t *)(a1 + 4248);
-      if ( v12 != 0
-        && (v39 = v11, v13 = G4_VCALL<int>(v12, 564), v11 = v39, v13 != 0)
-        && (*(uint8_t *)(a1 + 4252) & 2) != 0 )
+
+      Vehicle *targetVeh = self->m_targetVehicleHandle.ptr;
+      if ( targetVeh != nullptr
+        && targetVeh->vslot141_v182_added()
+        && (self->m_vehicleInteractFlags & 2u) != 0 )
       {
-        v44 = v3[161];
-        v14 = sub_A04BF0();
-        sub_C01270(v14, a1 + 464, 38, a1 + 464, v9);
-        sub_9D4450(a1, 38, v44, 125, 0, 0);
-        *(uint32_t *)(a1 + 3744) = 0;
-        *(uint8_t *)(a1 + 3748) = 0;
-        *(uint8_t *)(a1 + 3749) = 0;
-        sub_9DA470(a1, 0);
-        if ( *(uint8_t *)(a1 + 2336) != 0 )
+        const int enterSpeedBits = COERCE_INT(veh->m_enterAnimSpeed);
+        sub_C01270(sub_A04BF0(), animSetVec, 38, animSetVec, enterAnimAction);
+        sub_9D4450(selfAddr, 38, enterSpeedBits, 125, 0, 0);
+        self->m_lockedAnimActionId = 0;
+        self->m_animLockActive = false;
+        self->m_animLockInterruptible = false;
+        sub_9DA470(selfAddr, 0);
+
+        uint32_t flagsLo;
+        if ( self->m_isInCombatPose )
         {
-          if ( *(uint32_t *)(a1 + 2924) == 0 )
-            *(uint32_t *)(a1 + 2924) = dword_20DDD80;
-          sub_9129C0((uint32_t *)a1, 52, -1082130432);
-          sub_913030(a1, 60, 1, (int *)0xBF800000);
-          v15 = *(uint32_t *)(a1 + 1872);
-          *(uint8_t *)(a1 + 2336) = 0;
-          v16 = v15 & 0xFFE7FFFF;
-          v17 = *(uint32_t *)(a1 + 1876);
+          if ( self->m_lastCombatPoseExitTimeMs == 0 )
+            self->m_lastCombatPoseExitTimeMs = static_cast<uint32_t>(dword_20DDD80);
+          sub_9129C0(reinterpret_cast<uint32_t *>(self), 52, COERCE_INT(-1.0f));
+          sub_913030(selfAddr, 60, 1, reinterpret_cast<int *>(0xBF800000));
+          self->m_isInCombatPose = false;
+          flagsLo = self->m_charStateFlagsLo & 0xFFE7FFFFu;
         }
         else
         {
-          v16 = *(uint32_t *)(a1 + 1872);
-          v17 = *(uint32_t *)(a1 + 1876);
+          flagsLo = self->m_charStateFlagsLo;
         }
-        *(uint32_t *)(a1 + 1876) = v17;
-        *(uint32_t *)(a1 + 1872) = v16 & 0xFF87FFFE;
-        v18 = *(uint32_t *)a1;
-        *(uint8_t *)(a1 + 2338) = 0;
-        *(uint8_t *)(a1 + 2337) = 0;
-        v19 = (*(int (**)(int))(v18 + 428))(a1);
-        if ( v19 != 0 )
-          sub_5C3D50(v19, a1, 1);
-        *(uint32_t *)(a1 + 3804) = 0;
-        *(uint32_t *)(a1 + 3780) = 0;
-        v34 = *(uint32_t *)(*(uint32_t *)v3[195] - 12) + v3[195];
-        G4_VCALL<void>(v34, 52, 0);
-        sub_86B570((int)(uintptr_t)(v3), 1u);
-        sub_86EE10((int)(uintptr_t)(v3), 10.0);
-        v20 = sub_A04BF0();
-        sub_C010A0(v20, a1, (int)(uintptr_t)(v3));
-        *(uint32_t *)(a1 + 616) = -1;
-        *(uint32_t *)(a1 + 620) = -1;
-        *(uint32_t *)(a1 + 628) = 1065353216;
-        *(uint8_t *)(a1 + 608) = 0;
-        *(uint32_t *)(a1 + 612) = 0;
-        *(uint8_t *)(a1 + 609) = 0;
-        *(uint8_t *)(a1 + 610) = 0;
-        *(uint32_t *)(a1 + 624) = 125;
-        *(uint32_t *)(a1 + 640) = 0;
-        *(uint32_t *)(a1 + 676) = -1;
-        *(uint32_t *)(a1 + 660) = -1;
-        v21 = *(uint32_t *)(a1 + 604);
-        if ( (uint8_t)sub_C019B0(-1) != 0 )
-          *(uint32_t *)(a1 + 792) = -1;
+        self->m_charStateFlagsLo = flagsLo & 0xFF87FFFEu;
+        self->m_combatFlag922 = false;
+        self->m_combatFlag921 = false;
+
+        if ( void *weapon = self->getWeapon() )
+          sub_5C3D50(static_cast<int>(reinterpret_cast<uintptr_t>(weapon)), selfAddr, 1);
+
+        self->m_movementState = 0;
+        self->m_fallDuration = 0.0f;
+
+        static_cast<PhysicsBody *>(reinterpret_cast<PhysicsVehicleBody *>(veh->m_physicsVehicleBody))->enableCollision(false);
+        sub_86B570(vehAddr, 1u);
+        sub_86EE10(vehAddr, 10.0f);
+        sub_C010A0(sub_A04BF0(), selfAddr, vehAddr);
+
+        self->m_pendingAnimRequest.m_slot = -1;
+        self->m_pendingAnimRequest.m_animId = -1;
+        self->m_pendingAnimRequest.m_playbackSpeed = 1.0f;
+        self->m_pendingAnimRequest.m_flag00 = false;
+        self->m_pendingAnimRequest.m_field04 = 0;
+        self->m_pendingAnimRequest.m_flag01 = false;
+        self->m_pendingAnimRequest.m_flag02 = false;
+        self->m_pendingAnimRequest.m_blendTimeMs = 125;
+        self->m_pendingAnimRequest.m_field20 = 0;
+        self->m_currentAnimRequest.m_actionId = -1;
+        self->m_currentAnimRequest.m_slot = -1;
+
+        const int32_t layerIdx = self->m_activeLayerIdx;
+        if ( sub_C019B0(-1) )
+          self->m_auxAnimRequest4.m_slot = -1;
         else
-          *(uint32_t *)(a1 + 748) = -1;
-        if ( *(uint32_t *)(a1 + 596) != 0 && *(uint32_t *)(a1 + 616) != -1 )
+          self->m_auxAnimRequest3.m_slot = -1;
+
+        if ( self->m_animBlendState88 != nullptr && self->m_pendingAnimRequest.m_slot != -1 )
         {
-          v22 = *(float *)(a1 + 840);
-          if ( v22 <= 0.0 )
-            v48 = 125;
-          else
-            v48 = (int)(float)(125.0 / v22);
-          v23 = (uint8_t)sub_C019B0(*(uint32_t *)(a1 + 620)) == 0;
-          lpdso_handle = (int *)(&(&dword_20D7620)[3 * v21]);
-          obj = (uint32_t *)(a1 + 608);
-          v35 = a1 + 460;
-          if ( v23 )
+          const float animSpeed = self->m_animSpeedMultiplier;
+          const int blendMs = (animSpeed <= 0.0f) ? 125 : static_cast<int>(125.0f / animSpeed);
+          auto *layerTableEntry = reinterpret_cast<uint32_t *>(&(&dword_20D7620)[3 * layerIdx]);
+          const int animatorAddr = static_cast<int>(reinterpret_cast<uintptr_t>(static_cast<CharacterAnimator *>(self)));
+          if ( !sub_C019B0(self->m_pendingAnimRequest.m_animId) )
           {
-            if ( (uint8_t)sub_9D40B0(v35, obj, lpdso_handle, v48) != 0 )
-              sub_9D6530(*(uint32_t *)(a1 + 480));
+            if ( static_cast<uint8_t>(sub_9D40B0(animatorAddr, reinterpret_cast<uint32_t *>(&self->m_pendingAnimRequest), layerTableEntry, blendMs)) != 0 )
+              sub_9D6530(static_cast<int>(reinterpret_cast<uintptr_t>(self->m_ownerHandleA.ptr)));
           }
           else
           {
-            sub_9D3DA0(v35, (int)(uintptr_t)(obj), lpdso_handle, v48);
+            sub_9D3DA0(animatorAddr, static_cast<int>(reinterpret_cast<uintptr_t>(&self->m_pendingAnimRequest)), layerTableEntry, blendMs);
           }
         }
-        sub_9D6900(a1, 125);
-        sub_9D4450(a1, 156, 1065353216, 125, 0, 0);
-        v42 = *(float *)(dword_20DA1B0 + 5080);
-        v24 = sub_8F0680();
-        v25 = sub_5F2A60();
-        sub_9CBFC0((int)(uintptr_t)(v25), 0, v42, v24, 1);
-        v26 = (uint32_t *)opNew(8u);
-        *v26 = 0;
-        v26[1] = 0;
-        *(uint32_t *)(a1 + 2872) = (uint32_t)(uintptr_t)(v26);
-        v27 = (int)(uintptr_t)(new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(0x50u)))) JetpackPhaseNode0());
-        sub_8ECA40(*(uint32_t **)(a1 + 2872), v27);
-        v28 = sub_5F28E0();
-        sub_AC4FE0((vox::EmitterHandle::Self *)v51, v28, (glf::Self *)"sfx_jetpack_equip", 1028443341);
-        vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v51);
-        if ( v46 == 0 )
-          goto LABEL_12;
-      }
-      else
-      {
-        sub_9D5C90(a1, v11, v11);
-        if ( v46 == 0 )
+
+        sub_9D6900(selfAddr, 125);
+        sub_9D4450(selfAddr, 156, COERCE_INT(1.0f), 125, 0, 0);
+
+        const float jetpackCamTime = *reinterpret_cast<const float *>(dword_20DA1B0 + 5080);
+        const int playerAddr = sub_8F0680();
+        void *camMgr = sub_5F2A60();
+        sub_9CBFC0(static_cast<int>(reinterpret_cast<uintptr_t>(camMgr)), 0, jetpackCamTime, playerAddr, 1);
+
+        auto *phaseNodeList = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(8u)));
+        phaseNodeList[0] = 0;
+        phaseNodeList[1] = 0;
+        self->m_jetpackPhaseNodeList = phaseNodeList;
+        auto *phaseNode = new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(0x50u)))) JetpackPhaseNode0();
+        sub_8ECA40(static_cast<uint32_t *>(self->m_jetpackPhaseNodeList), static_cast<int>(reinterpret_cast<uintptr_t>(phaseNode)));
+
+        int *soundMgr = sub_5F28E0();
+        alignas(16) uint8_t sfxEmitter[60];
+        sub_AC4FE0(reinterpret_cast<vox::EmitterHandle::Self *>(sfxEmitter), soundMgr, (glf::Self *)"sfx_jetpack_equip", COERCE_INT(0.05f));
+        vox::EmitterHandle::Destroy(reinterpret_cast<vox::EmitterHandle::Self *>(sfxEmitter));
+
+        if ( !hasEnterAnim )
         {
-LABEL_12:
-          *((uint8_t *)v3 + 1188) = 1;
+          veh->m_isBeingEntered = true;
           return;
         }
       }
-      if ( G4_VCALL<int>(a1, 168) != 0 )
+      else
       {
-        v29 = *(uint32_t *)(a1 + 600);
-        if ( v29 != 0 )
+        const int flagVal = hasEnterAnim ? 1 : 0;
+        sub_9D5C90(selfAddr, flagVal, flagVal);
+        if ( !hasEnterAnim )
         {
-          lpdso_handlea = *(void **)(v29 + 56);
+          veh->m_isBeingEntered = true;
+          return;
+        }
+      }
+
+      if ( self->GetGlitchSceneNode() != nullptr )
+      {
+        auto *graphCtrl = reinterpret_cast<uint8_t *>(self->m_animGraphController);
+        if ( graphCtrl != nullptr )
+        {
+          const int32_t nodeIdx = *reinterpret_cast<const int32_t *>(graphCtrl + 0x38);
+          uint32_t *animNode = nullptr;
           glitch::collada::CAnimationGraph::getAnimatorNode(
-            (glitch::collada::CAnimationGraph::Self *)&v50, *(uint32_t *)(v29 + 100), *(int *)((char *)&(*(uint32_t *)(v29 + 100)) - 100 + 0x38));
-          if ( v50 != nullptr )
+            reinterpret_cast<glitch::collada::CAnimationGraph::Self *>(&animNode),
+            *reinterpret_cast<uint32_t *>(graphCtrl + 0x64),
+            nodeIdx);
+          if ( animNode != nullptr )
           {
-            sub_5459C0((uint32_t *)((char *)v50 + *(uint32_t *)(*v50 - 12)));
-            if ( (uint8_t)sub_520300(a1 + 508) != 0
-              && *(uint32_t *)(a1 + 516) != 0
-              && G4_VCALL<int>(a1, 456, 0, lpdso_handlea) != 0 )
+            sub_5459C0(reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(animNode) + *reinterpret_cast<uint32_t *>(*animNode - 12)));
+            if ( static_cast<uint8_t>(sub_520300(self->m_animSlots[1])) != 0
+              && self->m_animSlots[1][2] != 0
+              && self->getVehicle() != nullptr )
             {
-              sub_A00190(a1, 0);
+              sub_A00190(selfAddr, 0);
             }
           }
         }
       }
-      goto LABEL_12;
+      veh->m_isBeingEntered = true;
+      return;
     }
   }
-  G4_VCALL<void>(a1, 604, 0);
+  self->clearVehicleInteractions(false);
 }
 
 // ----------------------------------------------------------------------------
@@ -46792,246 +45637,216 @@ LABEL_12:
 // ----------------------------------------------------------------------------
 int sub_A01DE0(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int v1;
-  int v2;
-  int v3;
-  bool v4; // bp
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  unsigned int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int result;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  float v20; // xmm1_4
-  int v21;
-  char v22;
-  int v23;
-  int v24;
-  int v25;
-  void *v26;
-  void *v27;
-  uint32_t *v28;
-  int *v29;
-  int v30;
-  bool v31;
-  int v32;
-  int v33;
-  int v34;
+  auto *self = const_cast<Character *>(reinterpret_cast<const Character *>(a1_ptr));
+  const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(self));
+  auto *animSetVec = reinterpret_cast<uint32_t *>(&self->m_vec04);
 
-  if ( *(uint32_t *)(a1 + 3960) != 0 )
-    opDelete(*(void **)(a1 + 3960));
-  v1 = *(uint32_t *)a1;
-  *(uint32_t *)(a1 + 3960) = 0;
-  *(uint32_t *)(a1 + 3964) = 1161527296;
-  v2 = (*(int (**)(int))(v1 + 456))(a1);
-  v3 = *(uint32_t *)(a1 + 4248);
-  v31 = false;
-  if ( v3 != 0 && G4_VCALL<uint8_t>(v3, 564) != 0 )
-    v31 = (*(uint8_t *)(a1 + 4252) & 2) != 0;
-  v4 = false;
-  if ( G4_VCALL<int>(a1, 456) != 0 )
-    v4 = (*(uint8_t *)(a1 + 1873) & 8) != 0;
-  if ( v31 )
+  if ( self->m_enterVehicleTask != nullptr )
+    opDelete(self->m_enterVehicleTask);
+  self->m_enterVehicleTask = nullptr;
+  self->m_enterVehicleTimeout = 3000.0f;
+
+  Vehicle *veh = self->getVehicle();
+  const int vehAddr = static_cast<int>(reinterpret_cast<uintptr_t>(veh));
+
+  Vehicle *targetVeh = self->m_targetVehicleHandle.ptr;
+  bool isJetpackEnter = false;
+  if ( targetVeh != nullptr && targetVeh->vslot141_v182_added() )
+    isJetpackEnter = (self->m_vehicleInteractFlags & 2u) != 0;
+
+  bool isInVehicleDriverOrSeat = false;
+  if ( self->getVehicle() != nullptr )
+    isInVehicleDriverOrSeat = (self->m_charStateFlagsLo & 0x0800u) != 0;
+
+  if ( isJetpackEnter )
   {
-    v14 = *(uint32_t *)(a1 + 1872);
-    BYTE1(v14) |= 1u;
-    *(uint32_t *)(a1 + 1876) &= ~8u;
-    *(uint32_t *)(a1 + 1872) = v14 & 0x7FFFFFFF;
-    G4_VCALL<void>(a1, 468);
+    self->m_charStateFlagsHi &= ~8u;
+    self->m_charStateFlagsLo = (self->m_charStateFlagsLo | 0x0100u) & 0x7FFFFFFFu;
+    self->vslot117_v182_added();
   }
   else
   {
-    if ( v2 != 0 )
+    if ( veh != nullptr )
     {
-      sub_86D5E0(v2);
-      if ( *(char *)(a1 + 1874) < 0 )
+      sub_86D5E0(vehAddr);
+      if ( (self->m_charStateFlagsLo & 0x800000u) != 0 )
       {
-        v23 = *(uint32_t *)(a1 + 3688);
-        if ( v23 != 0 )
-          sub_892B60((uint32_t *)v2, v23, 0, 0);
+        const int32_t seatIdx = self->m_seatIndex;
+        if ( seatIdx != 0 )
+          sub_892B60(reinterpret_cast<uint32_t *>(veh), seatIdx, 0, 0);
       }
-      sub_C1B2D0(a1, v2);
+      sub_C1B2D0(selfAddr, reinterpret_cast<uint32_t *>(veh));
     }
-    v5 = *(uint32_t *)(a1 + 4880);
-    if ( v5 != 0 )
+
+    if ( self->m_ragdollInstance != nullptr )
     {
-      (*(void (**)(uint32_t))(*(uint32_t *)v5 + 20))(*(uint32_t *)(a1 + 4880));
-      v6 = *(uint32_t *)(a1 + 4880);
-      if ( v6 != 0 )
-        (*(void (**)(uint32_t))(*(uint32_t *)v6 + 4))(*(uint32_t *)(a1 + 4880));
-      *(uint32_t *)(a1 + 4880) = 0;
-      if ( (uint8_t)sub_BDEF50(a1 + 288, 0) != 0 )
+      G4_VCALL<void>(self->m_ragdollInstance, 20);
+      if ( self->m_ragdollInstance != nullptr )
+        G4_VCALL<void>(self->m_ragdollInstance, 4);
+      self->m_ragdollInstance = nullptr;
+      if ( sub_BDEF50(reinterpret_cast<int *>(&self->m_maxHealthSecure), 0) )
       {
-        sub_9E4EF0(a1);
+        sub_9E4EF0(selfAddr);
       }
       else
       {
-        sub_9AFC10((uint32_t *)a1);
-        sub_9D4450(a1, 103, 1065353216, 125, 0, 0);
+        sub_9AFC10(reinterpret_cast<uint32_t *>(self));
+        sub_9D4450(selfAddr, 103, COERCE_INT(1.0f), 125, 0, 0);
       }
     }
-    G4_VCALL<void>(a1, 504, 0);
-    v7 = *(uint32_t *)(a1 + 676);
-    *(uint32_t *)(a1 + 3744) = -1;
-    *(uint8_t *)(a1 + 3748) = 0;
-    *(uint8_t *)(a1 + 3749) = 1;
-    switch ( v7 )
+
+    self->removeCollisions(false);
+
+    const int32_t curActionId = self->m_currentAnimRequest.m_actionId;
+    self->m_lockedAnimActionId = -1;
+    self->m_animLockActive = false;
+    self->m_animLockInterruptible = true;
+    switch ( curActionId )
     {
       case 41:
-        v33 = *(uint32_t *)(a1 + 664);
-        v16 = sub_A04BF0();
-        if ( v33 == sub_C01FB0(v16, a1 + 464, 146)
-          || (v34 = *(uint32_t *)(a1 + 664), v17 = sub_A04BF0(), v34 == sub_C01FB0(v17, a1 + 464, 147)) )
+      {
+        const int32_t curAnimId = self->m_currentAnimRequest.m_animId;
+        const int animMgrA = sub_A04BF0();
+        if ( curAnimId == sub_C01FB0(animMgrA, animSetVec, 146)
+          || self->m_currentAnimRequest.m_animId == sub_C01FB0(sub_A04BF0(), animSetVec, 147) )
         {
-          G4_VCALL<void>(a1, 584);
+          self->restoreLastOnFootWeapon();
         }
         break;
+      }
       case 152:
-        if ( a1 == sub_8F0680() )
-          *(uint32_t *)(a1 + 3220) = 953267991;
-        else
-          *(uint32_t *)(a1 + 3220) = 944879383;
-        *(uint8_t *)(a1 + 3216) = 1;
-        G4_VCALL<void>(a1, 152);
-        sub_995C20((uint32_t *)a1);
-        sub_6567A0((uint32_t *)(a1 + 1844), 0);
+        self->m_floatC94 = (selfAddr == sub_8F0680()) ? 1e-4f : 5e-5f;
+        self->m_flagC90 = true;
+        self->resetCollisions();
+        sub_995C20(reinterpret_cast<uint32_t *>(self));
+        sub_6567A0(reinterpret_cast<uint32_t *>(&self->m_interactionTargetHandle), 0);
         break;
       case 5:
-        v32 = *(uint32_t *)(a1 + 664);
-        v25 = sub_A04BF0();
-        if ( v32 == sub_C01FB0(v25, a1 + 464, 207) )
+      {
+        const int32_t curAnimId = self->m_currentAnimRequest.m_animId;
+        const int animMgr = sub_A04BF0();
+        if ( curAnimId == sub_C01FB0(animMgr, animSetVec, 207) )
         {
-          sub_6567A0((uint32_t *)(a1 + 1844), 0);
-          *(uint8_t *)(a1 + 1914) = 0;
+          sub_6567A0(reinterpret_cast<uint32_t *>(&self->m_interactionTargetHandle), 0);
+          self->m_flag77A = false;
         }
         break;
+      }
       case 4:
-        *(uint8_t *)(a1 + 1102) = 0;
-        *(uint32_t *)(a1 + 4252) &= 0xFFFE6BFF;
-        *(uint8_t *)(a1 + 3193) = 0;
-        *(uint8_t *)(a1 + 3192) = 0;
-        *(uint8_t *)(a1 + 4144) = 0;
-        *(uint8_t *)(a1 + 4145) = 0;
+        self->m_flag44E = false;
+        self->m_vehicleInteractFlags &= 0xFFFE6BFFu;
+        self->m_flagC79 = false;
+        self->m_flagC78 = false;
+        self->m_flag1030 = false;
+        self->m_flag1031 = false;
         break;
       case 466:
-        v24 = *(uint32_t *)(a1 + 3796);
-        *(uint8_t *)(a1 + 3204) = 0;
-        if ( v24 != 0 )
+      {
+        void *heldObj = self->m_heldObjectOrTaskED4;
+        self->m_flagC84 = false;
+        if ( heldObj != nullptr )
         {
-          sub_982E60(a1, v24, 1);
-          *(uint32_t *)(a1 + 3796) = 0;
+          sub_982E60(selfAddr, static_cast<int>(reinterpret_cast<uintptr_t>(heldObj)), 1);
+          self->m_heldObjectOrTaskED4 = nullptr;
         }
         break;
+      }
       default:
         break;
     }
-    sub_9DA470(a1, 0);
-    if ( *(uint8_t *)(a1 + 2336) != 0 )
+
+    sub_9DA470(selfAddr, 0);
+
+    uint32_t flagsLo;
+    if ( self->m_isInCombatPose )
     {
-      if ( *(uint32_t *)(a1 + 2924) == 0 )
-        *(uint32_t *)(a1 + 2924) = dword_20DDD80;
-      sub_9129C0((uint32_t *)a1, 52, -1082130432);
-      sub_913030(a1, 60, 1, (int *)0xBF800000);
-      v8 = *(uint32_t *)(a1 + 1872);
-      *(uint8_t *)(a1 + 2336) = 0;
-      v9 = v8 & 0xFFE7FFFF;
-      v10 = *(uint32_t *)(a1 + 1876);
+      if ( self->m_lastCombatPoseExitTimeMs == 0 )
+        self->m_lastCombatPoseExitTimeMs = static_cast<uint32_t>(dword_20DDD80);
+      sub_9129C0(reinterpret_cast<uint32_t *>(self), 52, COERCE_INT(-1.0f));
+      sub_913030(selfAddr, 60, 1, reinterpret_cast<int *>(0xBF800000));
+      self->m_isInCombatPose = false;
+      flagsLo = self->m_charStateFlagsLo & 0xFFE7FFFFu;
     }
     else
     {
-      v9 = *(uint32_t *)(a1 + 1872);
-      v10 = *(uint32_t *)(a1 + 1876);
+      flagsLo = self->m_charStateFlagsLo;
     }
-    *(uint32_t *)(a1 + 1876) = v10;
-    *(uint32_t *)(a1 + 1872) = v9 & 0xFF87FFFE;
-    v11 = *(uint32_t *)a1;
-    *(uint8_t *)(a1 + 2338) = 0;
-    *(uint8_t *)(a1 + 2337) = 0;
-    v12 = (*(int (**)(int))(v11 + 428))(a1);
-    if ( v12 != 0 )
-      sub_5C3D50(v12, a1, 1);
-    *(uint32_t *)(a1 + 3804) = 0;
-    *(uint32_t *)(a1 + 3780) = 0;
-    if ( !v4 )
+    self->m_charStateFlagsLo = flagsLo & 0xFF87FFFEu;
+    self->m_combatFlag922 = false;
+    self->m_combatFlag921 = false;
+
+    if ( void *weapon = self->getWeapon() )
+      sub_5C3D50(static_cast<int>(reinterpret_cast<uintptr_t>(weapon)), selfAddr, 1);
+
+    self->m_movementState = 0;
+    self->m_fallDuration = 0.0f;
+
+    if ( !isInVehicleDriverOrSeat )
     {
-      v18 = sub_A04BF0();
-      sub_C010A0(v18, a1, v2);
-      *(uint32_t *)(a1 + 616) = -1;
-      *(uint32_t *)(a1 + 620) = -1;
-      *(uint32_t *)(a1 + 628) = 1065353216;
-      *(uint8_t *)(a1 + 608) = 0;
-      *(uint32_t *)(a1 + 612) = 0;
-      *(uint8_t *)(a1 + 609) = 0;
-      *(uint8_t *)(a1 + 610) = 0;
-      *(uint32_t *)(a1 + 624) = 125;
-      *(uint32_t *)(a1 + 640) = 0;
-      *(uint32_t *)(a1 + 676) = -1;
-      *(uint32_t *)(a1 + 660) = -1;
-      v19 = *(uint32_t *)(a1 + 604);
-      if ( (uint8_t)sub_C019B0(-1) != 0 )
-        *(uint32_t *)(a1 + 792) = -1;
+      sub_C010A0(sub_A04BF0(), selfAddr, vehAddr);
+      self->m_pendingAnimRequest.m_slot = -1;
+      self->m_pendingAnimRequest.m_animId = -1;
+      self->m_pendingAnimRequest.m_playbackSpeed = 1.0f;
+      self->m_pendingAnimRequest.m_flag00 = false;
+      self->m_pendingAnimRequest.m_field04 = 0;
+      self->m_pendingAnimRequest.m_flag01 = false;
+      self->m_pendingAnimRequest.m_flag02 = false;
+      self->m_pendingAnimRequest.m_blendTimeMs = 125;
+      self->m_pendingAnimRequest.m_field20 = 0;
+      self->m_currentAnimRequest.m_actionId = -1;
+      self->m_currentAnimRequest.m_slot = -1;
+
+      const int32_t layerIdx = self->m_activeLayerIdx;
+      if ( sub_C019B0(-1) )
+        self->m_auxAnimRequest4.m_slot = -1;
       else
-        *(uint32_t *)(a1 + 748) = -1;
-      if ( *(uint32_t *)(a1 + 596) != 0 && *(uint32_t *)(a1 + 616) != -1 )
+        self->m_auxAnimRequest3.m_slot = -1;
+
+      if ( self->m_animBlendState88 != nullptr && self->m_pendingAnimRequest.m_slot != -1 )
       {
-        v20 = *(float *)(a1 + 840);
-        v21 = 125;
-        if ( v20 > 0.0 )
-          v21 = (int)(float)(125.0 / v20);
-        v30 = v21;
-        v22 = sub_C019B0(*(uint32_t *)(a1 + 620));
-        v29 = (int *)(&(&dword_20D7620)[3 * v19]);
-        v28 = (uint32_t *)(a1 + 608);
-        v27 = (void *)(a1 + 460);
-        if ( v22 != 0 )
+        const float animSpeed = self->m_animSpeedMultiplier;
+        const int blendMs = (animSpeed > 0.0f) ? static_cast<int>(125.0f / animSpeed) : 125;
+        auto *layerTableEntry = reinterpret_cast<uint32_t *>(&(&dword_20D7620)[3 * layerIdx]);
+        const int animatorAddr = static_cast<int>(reinterpret_cast<uintptr_t>(static_cast<CharacterAnimator *>(self)));
+        if ( sub_C019B0(self->m_pendingAnimRequest.m_animId) )
         {
-          sub_9D3DA0((int)(uintptr_t)(v27), (int)(uintptr_t)(v28), v29, v30);
+          sub_9D3DA0(animatorAddr, static_cast<int>(reinterpret_cast<uintptr_t>(&self->m_pendingAnimRequest)), layerTableEntry, blendMs);
         }
-        else if ( (uint8_t)sub_9D40B0((int)(uintptr_t)(v27), v28, v29, v30) != 0 )
+        else if ( static_cast<uint8_t>(sub_9D40B0(animatorAddr, reinterpret_cast<uint32_t *>(&self->m_pendingAnimRequest), layerTableEntry, blendMs)) != 0 )
         {
-          sub_9D6530(*(uint32_t *)(a1 + 480));
+          sub_9D6530(static_cast<int>(reinterpret_cast<uintptr_t>(self->m_ownerHandleA.ptr)));
         }
       }
-      sub_9D6900(a1, 125);
-      if ( *(uint32_t *)(a1 + 3688) != 0 )
-        sub_9D4450(a1, 27, 1065353216, 125, 0, 0);
-      else
-        sub_9D4450(a1, 26, 1065353216, 125, 0, 0);
+
+      sub_9D6900(selfAddr, 125);
+      sub_9D4450(selfAddr, (self->m_seatIndex != 0) ? 27 : 26, COERCE_INT(1.0f), 125, 0, 0);
     }
-    v13 = *(uint32_t *)(a1 + 1872);
-    BYTE1(v13) |= 1u;
-    *(uint32_t *)(a1 + 1876) &= ~8u;
-    *(uint32_t *)(a1 + 1872) = v13 & 0x7FFFFFFF;
+
+    self->m_charStateFlagsHi &= ~8u;
+    self->m_charStateFlagsLo = (self->m_charStateFlagsLo | 0x0100u) & 0x7FFFFFFFu;
   }
-  *(uint32_t *)(a1 + 4252) &= ~2u;
-  sub_9B73A0((uint32_t *)a1, nullptr);
-  result = *(uint32_t *)(a1 + 4248);
-  if ( result != 0
-    && (uint8_t)(result = (*(int (**)(uint32_t))(*(uint32_t *)result + 564))(*(uint32_t *)(a1 + 4248))) != 0
-    && (*(uint8_t *)(a1 + 4252) & 2) != 0 )
+
+  self->m_vehicleInteractFlags &= ~2u;
+  sub_9B73A0(reinterpret_cast<uint32_t *>(self), nullptr);
+
+  Vehicle *postTargetVeh = self->m_targetVehicleHandle.ptr;
+  int result = static_cast<int>(reinterpret_cast<uintptr_t>(postTargetVeh));
+  if ( postTargetVeh != nullptr
+    && (result = postTargetVeh->vslot141_v182_added() ? 1 : 0) != 0
+    && (self->m_vehicleInteractFlags & 2u) != 0 )
   {
-    if ( *(uint32_t *)(a1 + 2872) != 0 )
+    if ( self->m_jetpackPhaseNodeList != nullptr )
     {
-      opDelete(*(void **)(a1 + 2872));
-      *(uint32_t *)(a1 + 2872) = 0;
+      opDelete(self->m_jetpackPhaseNodeList);
+      self->m_jetpackPhaseNodeList = nullptr;
     }
-    v26 = (void *)(*(uint32_t *)(**(uint32_t **)(v2 + 780) - 12) + *(uint32_t *)(v2 + 780));
-    result = G4_VCALL<int>(v26, 52, 1);
-    *(uint8_t *)(v2 + 1188) = 0;
+    static_cast<PhysicsBody *>(reinterpret_cast<PhysicsVehicleBody *>(veh->m_physicsVehicleBody))->enableCollision(true);
+    veh->m_isBeingEntered = false;
+    result = 0;
   }
   else
   {
-    *(uint8_t *)(v2 + 1188) = 0;
+    veh->m_isBeingEntered = false;
   }
   return result;
 }

@@ -73,14 +73,14 @@ void PhysicsBox::VerifyLayout()
     static_assert(alignof(PhysicsBox) == 4, "PhysicsBox align mismatch");
     static_assert(offsetof(PhysicsBox, m_flags04) == 0x04, "PhysicsBox::m_flags04 offset mismatch");
     static_assert(offsetof(PhysicsBox, m_aabb) == 0x08, "PhysicsBox::m_aabb offset mismatch");
-    static_assert(offsetof(PhysicsBox, m_ownedData30) == 0x30, "PhysicsBox::m_ownedData30 offset mismatch");
+    static_assert(offsetof(PhysicsBox, m_entries30) == 0x30, "PhysicsBox::m_entries30 offset mismatch");
 }
 
 PhysicsBox::~PhysicsBox()
 {
-    if (m_ownedData30 != nullptr)
+    if (m_entries30.m_start != nullptr)
     {
-        opDelete(m_ownedData30);
+        opDelete(m_entries30.m_start);
     }
 }
 
@@ -285,20 +285,24 @@ uint32_t PhysicsVTOLBodyCInfo::GetType() const
 
 void PhysicsCollision::VerifyLayout()
 {
+    static_assert(sizeof(PhysicsCollisionInput) == 0x40, "PhysicsCollisionInput size mismatch");
+    static_assert(alignof(PhysicsCollisionInput) == 4, "PhysicsCollisionInput align mismatch");
+    static_assert(offsetof(PhysicsCollisionInput, m_contactPoint) == 0x0c, "PhysicsCollisionInput::m_contactPoint offset mismatch");
+    static_assert(offsetof(PhysicsCollisionInput, m_otherBody) == 0x3c, "PhysicsCollisionInput::m_otherBody offset mismatch");
     static_assert(sizeof(PhysicsCollision) == 0x24, "PhysicsCollision size mismatch");
     static_assert(alignof(PhysicsCollision) == 4, "PhysicsCollision align mismatch");
     static_assert(offsetof(PhysicsCollision, m_collisionInputs) == 0x04, "m_collisionInputs offset mismatch");
     static_assert(offsetof(PhysicsCollision, m_physicsBoxes) == 0x10, "m_physicsBoxes offset mismatch");
-    static_assert(offsetof(PhysicsCollision, m_ownerBody) == 0x1c, "m_ownerBody offset mismatch");
-    static_assert(offsetof(PhysicsCollision, m_flags20) == 0x20, "m_flags20 offset mismatch");
+    static_assert(offsetof(PhysicsCollision, m_world) == 0x1c, "m_world offset mismatch");
+    static_assert(offsetof(PhysicsCollision, m_ownerBody) == 0x20, "m_ownerBody offset mismatch");
 }
 
 // Binary VA: 0x6a0b40
-PhysicsCollision::PhysicsCollision(PhysicsBody *owner, uint32_t flags)
+PhysicsCollision::PhysicsCollision(void *world, PhysicsBody *owner)
     : m_collisionInputs{ nullptr, nullptr, nullptr }
     , m_physicsBoxes{ nullptr, nullptr, nullptr }
+    , m_world(world)
     , m_ownerBody(owner)
-    , m_flags20(flags)
 {
 }
 
@@ -366,12 +370,14 @@ void PhysicsCharacterCollision::VerifyLayout()
 {
     static_assert(sizeof(PhysicsCharacterCollision) == 0x2c, "PhysicsCharacterCollision size mismatch");
     static_assert(alignof(PhysicsCharacterCollision) == 4, "PhysicsCharacterCollision align mismatch");
-    static_assert(offsetof(PhysicsCharacterCollision, m_charCollisionData24) == 0x24, "m_charCollisionData24 offset mismatch");
+    static_assert(offsetof(PhysicsCharacterCollision, m_charCollisionField24) == 0x24, "m_charCollisionField24 offset mismatch");
+    static_assert(offsetof(PhysicsCharacterCollision, m_halfRadius) == 0x28, "m_halfRadius offset mismatch");
 }
 
-PhysicsCharacterCollision::PhysicsCharacterCollision(PhysicsBody *owner, uint32_t flags)
-    : PhysicsCollision(owner, flags)
-    , m_charCollisionData24{ 0, 0 }
+PhysicsCharacterCollision::PhysicsCharacterCollision(void *world, PhysicsBody *owner)
+    : PhysicsCollision(world, owner)
+    , m_charCollisionField24(0)
+    , m_halfRadius(0.0f)
 {
 }
 

@@ -9,6 +9,7 @@
 #include "Game/Physics/PhysicsCollisionAndListeners.h"
 #include "Game/Physics/PhysicsStates.h"
 #include "Game/Physics/PhysicsVehicleBody.h"
+#include "Game/Physics/Havok/Wave32GameHavokTypes.h"
 #include "TU06_PhysicsBodyAndSuspension.h"
 #include "Game/Entity/Handleable.h"
 
@@ -1371,26 +1372,11 @@ int sub_683280(uint32_t *a1, const void *a2_ptr)
 // ----------------------------------------------------------------------------
 int sub_6832D0(void *a1_raw, const void *a2_raw)
 {
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
-  *(uint32_t *)(a1 + 4) = *(uint32_t *)a2;
-  *(uint32_t *)(a1 + 8) = *(uint32_t *)(a2 + 4);
-  *(uint32_t *)(a1 + 12) = *(uint32_t *)(a2 + 8);
-  *(uint32_t *)(a1 + 16) = *(uint32_t *)(a2 + 12);
-  *(uint32_t *)(a1 + 20) = *(uint32_t *)(a2 + 16);
-  *(uint8_t *)(a1 + 24) = *(uint8_t *)(a2 + 20);
-  *(uint8_t *)(a1 + 25) = *(uint8_t *)(a2 + 21);
-  *(uint8_t *)(a1 + 26) = *(uint8_t *)(a2 + 22);
-  *(uint32_t *)(a1 + 28) = *(uint32_t *)(a2 + 24);
-  *(uint32_t *)(a1 + 32) = *(uint32_t *)(a2 + 28);
-  *(uint32_t *)(a1 + 36) = *(uint32_t *)(a2 + 32);
-  *(uint8_t *)(a1 + 40) = *(uint8_t *)(a2 + 36);
-  *(uint8_t *)(a1 + 41) = *(uint8_t *)(a2 + 37);
-  *(uint8_t *)(a1 + 42) = *(uint8_t *)(a2 + 38);
-  *(uint32_t *)(a1 + 44) = *(uint32_t *)(a2 + 40);
-  *(uint32_t *)(a1 + 48) = *(uint32_t *)(a2 + 44);
-  *(uint32_t *)(a1 + 52) = *(uint32_t *)(a2 + 48);
-  return G4_VCALL<int>(*(uint32_t *)(*(uint32_t *)a1 - 12) + a1, 36, 1);
+  auto *self = static_cast<PhysicsBoatBody *>(a1_raw);
+  const auto *driverInput = static_cast<const G4DriverInputInfoRaw *>(a2_raw);
+  self->m_driverInput = *driverInput;
+  static_cast<PhysicsBody *>(self)->Activate(true);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1417,13 +1403,13 @@ int sub_683380()
 // ----------------------------------------------------------------------------
 int sub_683390(void *a1_raw, const void *a2_raw)
 {
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
-  *(uint32_t *)(a1 + 72) = *(uint32_t *)(a2 + 64);
-  *(uint32_t *)(a1 + 68) = *(uint32_t *)(a2 + 60);
-  *(uint32_t *)(a1 + 32) = *(uint32_t *)(a2 + 4);
-  *(uint8_t *)(a1 + 76) = *(uint8_t *)(a2 + 52);
-  return G4_VCALL<int>(a1, 268, a2);
+  auto *body = static_cast<PhysicsBody *>(a1_raw);
+  const auto *cinfo = static_cast<const PhysicsBodyCInfo *>(a2_raw);
+  body->m_restitutionFactor = cinfo->m_restitutionFactor;
+  body->m_absorptionFactor = cinfo->m_absorptionFactor;
+  body->m_userData = cinfo->m_userData;
+  body->m_bodyFlag4C = cinfo->m_bodyFlag34;
+  return body->CreateCollision(*cinfo) ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1432,38 +1418,29 @@ int sub_683390(void *a1_raw, const void *a2_raw)
 // ----------------------------------------------------------------------------
 int sub_6833D0(int *a1, const void *a2_raw)
 {
-  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
-  float v2; // xmm1_4
-  float v3; // xmm1_4
-  int v4;
-  float v5; // xmm1_4
+  auto *body = reinterpret_cast<PhysicsBody *>(a1);
+  const auto *cinfo = static_cast<const PhysicsBodyCInfo *>(a2_raw);
 
-  if ( *(float *)(a2 + 68) != *(float *)(a2 + 136)
-    || *(float *)(a2 + 72) != *(float *)(a2 + 140)
-    || *(float *)(a2 + 76) != *(float *)(a2 + 144) )
+  if ( cinfo->m_initialPosition.x != cinfo->m_defaultPosition.x
+    || cinfo->m_initialPosition.y != cinfo->m_defaultPosition.y
+    || cinfo->m_initialPosition.z != cinfo->m_defaultPosition.z )
   {
-    G4_VCALL<void>(a1, 144, a2 + 68, 0);
-    G4_VCALL<void>(a1, 152, a2 + 80);
+    body->setPosition(cinfo->m_initialPosition, false);
+    body->setRotation(cinfo->m_initialRotation);
   }
-  v2 = *(float *)(a2 + 96);
-  if ( v2 > 0.0 )
-    G4_VCALL<void>(a1, 176, COERCE_FLOAT(LODWORD(v2)));
-  v3 = *(float *)(a2 + 100);
-  if ( v3 > 0.0 )
-  {
-    v4 = *a1;
-    if ( v3 <= 1.01f )
-      (*(void (**)(int *, float))(v4 + 192))(a1, COERCE_FLOAT(LODWORD(v3)));
-    else
-      (*(void (**)(int *, int))(v4 + 192))(a1, 1065353216);
-  }
-  v5 = *(float *)(a2 + 104);
-  if ( v5 > 0.0 )
-    G4_VCALL<void>(a1, 184, COERCE_FLOAT(LODWORD(v5)));
-  if ( *(uint32_t *)(a2 + 56) != 0 )
-    G4_VCALL<void>(a1, 48, *(uint32_t *)(a2 + 56));
-  G4_VCALL<void>(a1, 52, *(uint8_t *)(a2 + 53));
-  G4_VCALL<void>(a1, 272, a2 + 28);
+  const float mass = cinfo->m_mass;
+  if ( mass > 0.0f )
+    body->setMass(mass);
+  const float restitution = cinfo->m_restitution;
+  if ( restitution > 0.0f )
+    body->setRestitution(restitution <= 1.01f ? restitution : 1.0f);
+  const float friction = cinfo->m_friction;
+  if ( friction > 0.0f )
+    body->setFriction(friction);
+  if ( cinfo->m_collisionFilterInfo != 0 )
+    body->setCollisionFilterInfo(cinfo->m_collisionFilterInfo);
+  body->enableCollision(cinfo->m_collisionEnabled);
+  body->CreateWaterEnvironment(*reinterpret_cast<const PhysicsWaterCInfo *>(cinfo->m_waterCInfo));
   return 1;
 }
 
@@ -1955,27 +1932,14 @@ void *sub_683B90(void *a1_raw, const void *a2_raw, int a3)
 // ----------------------------------------------------------------------------
 int sub_683C00(const void *a1_ptr, const void *a2_raw)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
-  *(uint32_t *)(a1 + 8) = *(uint32_t *)a2;
-  *(uint32_t *)(a1 + 12) = *(uint32_t *)(a2 + 4);
-  *(uint32_t *)(a1 + 16) = *(uint32_t *)(a2 + 8);
-  *(uint32_t *)(a1 + 20) = *(uint32_t *)(a2 + 12);
-  *(uint32_t *)(a1 + 24) = *(uint32_t *)(a2 + 16);
-  *(uint8_t *)(a1 + 28) = *(uint8_t *)(a2 + 20);
-  *(uint8_t *)(a1 + 29) = *(uint8_t *)(a2 + 21);
-  *(uint8_t *)(a1 + 30) = *(uint8_t *)(a2 + 22);
-  *(uint32_t *)(a1 + 32) = *(uint32_t *)(a2 + 24);
-  *(uint32_t *)(a1 + 36) = *(uint32_t *)(a2 + 28);
-  *(uint32_t *)(a1 + 40) = *(uint32_t *)(a2 + 32);
-  *(uint8_t *)(a1 + 44) = *(uint8_t *)(a2 + 36);
-  *(uint8_t *)(a1 + 45) = *(uint8_t *)(a2 + 37);
-  *(uint8_t *)(a1 + 46) = *(uint8_t *)(a2 + 38);
-  *(uint32_t *)(a1 + 48) = *(uint32_t *)(a2 + 40);
-  *(uint32_t *)(a1 + 52) = *(uint32_t *)(a2 + 44);
-  *(uint32_t *)(a1 + 56) = *(uint32_t *)(a2 + 48);
-  sub_6608A0(*(uint32_t *)(a1 + 60), a1 + 8);
-  return G4_VCALL<int>(*(uint32_t *)(*(uint32_t *)a1 - 12) + a1, 36, 1);
+  auto *self = const_cast<PhysicsAirplaneBody *>(static_cast<const PhysicsAirplaneBody *>(a1_ptr));
+  const auto *driverInput = static_cast<const G4DriverInputInfoRaw *>(a2_raw);
+  self->m_driverInput = *driverInput;
+  sub_6608A0(
+      static_cast<int>(reinterpret_cast<uintptr_t>(self->m_landingGear)),
+      static_cast<int>(reinterpret_cast<uintptr_t>(&self->m_driverInput)));
+  static_cast<PhysicsBody *>(self)->Activate(true);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -3190,55 +3154,33 @@ int sub_685940(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_685960(uint32_t *a1, const void *a2_ptr)
 {
-  int a2 = (int)(uintptr_t)a2_ptr;
-  int v2;
-  int v3;
-  int v5;
-  int v6;
-  float v7; // xmm0_4
-  int v8;
-  char *v9;
-  int v10;
-  char v11;
-  int v12;
+  auto *self = reinterpret_cast<PhysicsCharacterBody *>(a1);
+  const auto *cinfo = static_cast<const PhysicsBodyCInfo *>(a2_ptr);
 
-  v2 = (**(int (***)(int))a2)(a2);
-  v3 = 0;
-  if ( v2 == 4 )
-  {
-    v5 = *(uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 12) + 28);
-    v6 = opNew(0x2Cu);
-    v7 = 0.5 * *(float *)(a2 + 160);
-    v8 = *(uint32_t *)(*a1 - 12);
-    *(uint32_t *)(v6 + 28) = v5;
-    *(uint32_t *)(v6 + 4) = 0;
-    *(uint32_t *)(v6 + 32) = (uint32_t)(uintptr_t)((char *)a1 + v8);
-    *(uint32_t *)(v6 + 8) = 0;
-    *(uint32_t *)(v6 + 12) = 0;
-    *(uint32_t *)(v6 + 16) = 0;
-    *(uint32_t *)(v6 + 20) = 0;
-    *(uint32_t *)(v6 + 24) = 0;
-    *(uint32_t *)(v6 + 36) = 0;
-    *(float *)(v6 + 40) = v7;
-    *(uint32_t *)v6 = (uint32_t)(uintptr_t)(&off_20539E8);
-    *(uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 12) + 36) = v6;
-    v9 = (char *)a1 + *(uint32_t *)(*a1 - 12);
-    v10 = *((uint32_t *)v9 + 9);
-    if ( v10 != 0 )
-    {
-      v11 = G4_VCALL<int>(v10, 8, a2 + 16);
-      v3 = 1;
-      if ( v11 != 0 )
-        return v3;
-      v9 = (char *)a1 + *(uint32_t *)(*a1 - 12);
-      v12 = *((uint32_t *)v9 + 9);
-      if ( v12 != 0 )
-        (*(void (**)(uint32_t))(*(uint32_t *)v12 + 4))(*((uint32_t *)v9 + 9));
-    }
-    *((uint32_t *)v9 + 9) = 0;
+  if ( cinfo->GetType() != 4 )
     return 0;
+
+  PhysicsBody *baseBody = static_cast<PhysicsBody *>(self);
+  const auto *charCInfo = static_cast<const PhysicsCharacterBodyCInfo *>(cinfo);
+  auto *collision = reinterpret_cast<PhysicsCharacterCollision *>(
+      static_cast<uintptr_t>(opNew(sizeof(PhysicsCharacterCollision))));
+  collision->m_world = baseBody->m_world;
+  collision->m_ownerBody = baseBody;
+  collision->m_collisionInputs = { nullptr, nullptr, nullptr };
+  collision->m_physicsBoxes = { nullptr, nullptr, nullptr };
+  collision->m_charCollisionField24 = 0;
+  collision->m_halfRadius = 0.5f * charCInfo->m_charFloatA0;
+  *reinterpret_cast<void **>(collision) = &off_20539E8;
+  baseBody->m_collision = collision;
+
+  if ( baseBody->m_collision != nullptr )
+  {
+    if ( baseBody->m_collision->Create(*reinterpret_cast<const PhysicsCollisionCInfo *>(&cinfo->m_boxes)) )
+      return 1;
+    delete baseBody->m_collision;
   }
-  return v3;
+  baseBody->m_collision = nullptr;
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -3981,25 +3923,14 @@ int sub_687810(int a1, float *a2, int a3)
 // ----------------------------------------------------------------------------
 int sub_6878C0(uint32_t *a1, void *a2_raw)
 {
-  uint8_t *a2 = static_cast<uint8_t *>(a2_raw);
-  int result;
-  float v3; // xmm2_4
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u0;
-  float &v4 = _g4_u0._m0;
-  float &v5 = _g4_u0._s1._m;
-  float &v6 = _g4_u0._s2._m;
+  auto *self = reinterpret_cast<PhysicsBoatBody *>(a1);
+  auto *out = static_cast<PhysicsVehicleStatus *>(a2_raw);
 
-  result = (*(int (**)(float *, int))(*(uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 12)) + 100))(&v4, (int)(uintptr_t)((uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 12))));
-  *(uint32_t *)(a2 + 12) = 1;
-  v3 = v4;
-  *(uint32_t *)a2 = 0;
-  *(float *)(a2 + 4) = fsqrt((float)((float)(v5 * v5) + (float)(v3 * v3)) + (float)(v6 * v6)) * 0.036000002f;
-  return result;
+  const G4Vec3f vel = static_cast<PhysicsBody *>(self)->getLinearVelocity();
+  out->m_gear = 1;
+  out->m_rpm = 0.0f;
+  out->m_speedKmh = fsqrt((vel.y * vel.y) + (vel.x * vel.x) + (vel.z * vel.z)) * 0.036000002f;
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -4008,67 +3939,31 @@ int sub_6878C0(uint32_t *a1, void *a2_raw)
 // ----------------------------------------------------------------------------
 int sub_687940(int *a1, const void *a2_ptr)
 {
-  int a2 = (int)(uintptr_t)a2_ptr;
-  uint32_t *v2;
-  int v3;
-  float v4; // xmm2_4
-  __m128 v5;
-  __m128 v6;
-  float v7; // xmm4_4
-  __m128 v8;
-  __m128 v9;
-  __m128 v10;
-  __m128 v11;
-  float v12; // xmm1_4
-  int v13;
-  float v14; // xmm2_4
-  int result;
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u0;
-  float &v16 = _g4_u0._m0;
-  float &v17 = _g4_u0._s1._m;
-  float &v18 = _g4_u0._s2._m;
-  int **v19;
+  auto *self = reinterpret_cast<PhysicsAirplaneBody *>(a1);
+  auto *out = const_cast<PhysicsVehicleStatus *>(static_cast<const PhysicsVehicleStatus *>(a2_ptr));
 
-  v19 = &a1;
-  v2 = (uint32_t *)(a1);
-  v3 = a2;
-  v4 = *((float *)a1 + 28);
-g4_m128_raw(v5) = (unsigned int)a1[29];
-g4_m128_raw(v6) = LODWORD(v4);
-  v7 = *((float *)a1 + 27);
-g4_m128_lane<float>(v6, 0) = (float)((float)(v4 -g4_m128_lane<float>(v5, 0)) * *((float *)a1 + 3)) + v4;
-  v8 = v6;
-  v9 = _mm_cmple_ss(v6, v5);
-g4_m128_lane<float>(v8, 0) = fmaxf(g4_m128_lane<float>(v8, 0), v4);
-  v10 = _mm_or_ps(_mm_andnot_ps(v9, v5), _mm_and_ps(v8, v9));
-  v11 = v10;
-  v12 = (float)(*((float *)a1 + 25) - *((float *)a1 + 26)) * (float)((float)(g4_m128_lane<float>(v5, 0) - v4) / *((float *)a1 + 30));
-  if ( fabs(v12) <= fabs(g4_m128_lane<float>(v10, 0) - v7) )
-  {
-g4_m128_lane<float>(v11, 0) =g4_m128_lane<float>(v10, 0) - v7;
-    v10 = _mm_cmplt_ss(v11, g4_m128_u32(dword_1C7B5A8));
-g4_m128_lane<float>(v10, 0) = (float)(COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_andnot_ps(v10, g4_m128_u32(0x3F800000u)), 0) |g4_m128_lane<int32_t>(v10, 0)
-                                                                                               & 0xBF800000)
-                            * v12)
-                    + v7;
-  }
-  v13 = *a1;
-  a1[27] =g4_m128_lane<int32_t>(v10, 0);
-  (*(void (**)(float *, int))(*(uint32_t *)((char *)v2 + *(uint32_t *)(v13 - 12)) + 100))(
-    &v16,
-    (int)(uintptr_t)(v2) + *(uint32_t *)(v13 - 12));
-  v14 = v16;
-  *(uint32_t *)(v3 + 12) = 1;
-  *(float *)(v3 + 4) = fsqrt((float)((float)(v17 * v17) + (float)(v14 * v14)) + (float)(v18 * v18)) * 0.036000002f;
-  *(uint32_t *)v3 = v2[27];
-  result = v2[25];
-  v2[26] = result;
-  return result;
+  const float minRpm = self->m_minRpm;
+  const float maxRpm = self->m_maxRpm;
+  const float prevRpm = self->m_currentRpm;
+  const float rawTargetRpm = ((minRpm - maxRpm) * self->m_driverInput.m_throttle) + minRpm;
+  const float targetRpm = (rawTargetRpm <= maxRpm) ? fmaxf(rawTargetRpm, minRpm) : maxRpm;
+  const float maxRpmDelta =
+      (self->m_currentTime - self->m_prevStatusTime) * ((maxRpm - minRpm) / self->m_rpmRampTime);
+  const float rpmDiff = targetRpm - prevRpm;
+  float newRpm = targetRpm;
+  if ( std::fabs(maxRpmDelta) <= std::fabs(rpmDiff) )
+    newRpm = (((rpmDiff < 0.0f) ? -1.0f : 1.0f) * maxRpmDelta) + prevRpm;
+
+  self->m_currentRpm = newRpm;
+  const G4Vec3f vel = static_cast<PhysicsBody *>(self)->getLinearVelocity();
+  out->m_gear = 1;
+  out->m_speedKmh = fsqrt((vel.y * vel.y) + (vel.x * vel.x) + (vel.z * vel.z)) * 0.036000002f;
+  out->m_rpm = self->m_currentRpm;
+  self->m_prevStatusTime = self->m_currentTime;
+
+  int retBits = 0;
+  std::memcpy(&retBits, &self->m_currentTime, sizeof(retBits));
+  return retBits;
 }
 
 // ----------------------------------------------------------------------------
@@ -6138,128 +6033,114 @@ float * sub_68CA60(float *a1, int a2, unsigned int a3, char a4)
 // ----------------------------------------------------------------------------
 int sub_68CD60(int a1, uint32_t *a2, int a3_raw, int a4, int a5)
 {
-  uint8_t a3 = (uint8_t)a3_raw;
-  int result;
-  float v6; // xmm7_4
-  float v7; // xmm0_4
-  float *v8;
-  float v9; // xmm6_4
-  float v10; // xmm1_4
-  int v11;
-  float v12; // xmm0_4
-  float v13; // xmm4_4
-  float v14; // xmm3_4
-  float v15; // xmm2_4
-  float v16; // xmm1_4
-  float v17; // xmm0_4
-  __m128i v18;
-  float *v19;
-  int v20;
-  float v21; // xmm4_4
-  float v22; // xmm1_4
-  float v23; // xmm3_4
-  float v24;
-  float v25;
-  float v26;
-  float v27;
-  float v28;
-  float v29;
-  float v30;
-  int v31;
-  float v32;
-  float *v33;
-  float v34;
+  auto *self = reinterpret_cast<PhysicsVehicleWheelCollideBase *>(static_cast<uintptr_t>(a1));
+  (void)self;
+  const uint8_t wheelIdx = static_cast<uint8_t>(a3_raw);
+  const uint8_t *rayCastOut = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(a4));
+  uint8_t *wheelCollideOut = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(a5));
 
-  result = a5;
-  v6 = *(float *)a4;
-  v7 = *(float *)(*(uint32_t *)(a2[13] + 8) + 48 * a3 + 32);
-  v8 = (float *)(a2[19] + 224 * a3);
-  *(uint32_t *)(a5 + 16) = *(uint32_t *)a4;
-  v9 = *(float *)(a4 + 4);
-  *(float *)(a5 + 20) = v9;
-  v10 = *(float *)(a4 + 8);
-  *(float *)(a5 + 24) = v10;
-  *(uint32_t *)(a5 + 40) = *(uint32_t *)(a4 + 32);
-  *(uint32_t *)(a5 + 44) = *(uint32_t *)(a4 + 36);
-  *(uint32_t *)(a5 + 48) = *(uint32_t *)(a4 + 40);
-  *(uint32_t *)(a5 + 52) = *(uint32_t *)(a4 + 44);
-  *(uint32_t *)(a5 + 56) = *(uint32_t *)(a4 + 48);
-  v24 = v10;
-  *(uint32_t *)(a5 + 60) = *(uint32_t *)(a4 + 52);
-  v31 = 0;
-  *(uint32_t *)(a5 + 64) = *(uint32_t *)(a4 + 56);
-  *(uint32_t *)(a5 + 68) = *(uint32_t *)(a4 + 60);
-  v11 = *(uint32_t *)(a4 + 68);
-  if ( *(uint8_t *)(v11 + 24) == 1 )
-    v31 = v11 + *(char *)(v11 + 16);
-  *(uint32_t *)(a5 + 36) = v31;
-  v33 = (float *)(*(uint32_t *)(a2[7] + 140) + 40 * a3);
-  v12 = (float)(v7 + *v33) * *(float *)(a4 + 16);
-  v13 = v12 - *v33;
-  *(float *)(a5 + 72) = v13;
-  v14 = (float)(v8[32] * v12) + v8[20];
-  v15 = (float)(v8[33] * v12) + v8[21];
-  v16 = (float)(v8[34] * v12) + v8[22];
-  v17 = (float)(v12 * v8[35]) + v8[23];
-  *(float *)(a5 + 28) = v13;
-  *(float *)a5 = v14;
-  *(float *)(a5 + 4) = v15;
-  *(float *)(a5 + 8) = v16;
-  *(float *)(a5 + 12) = v17;
-  *(uint32_t *)(a5 + 32) = *(uint32_t *)(v31 + 140);
-g4_m128_raw(v18) = *((unsigned int *)v8 + 33);
-  *(float *)g4_m128_ptr<int32_t>(v18) = (float)((float)(*(float *)g4_m128_ptr<int32_t>(v18) * v9) + (float)(v8[32] * v6))
-                          + (float)(v24 * v8[34]);
-  if ( (float)-*(float *)(a2[7] + 132) > *(float *)g4_m128_ptr<int32_t>(v18) )
+  // hkpWorldRayCastOutput: +0x00..+0x08 contactNormal, +0x10 hitFraction, +0x20..+0x3c shapeKeys, +0x44 rootCollidable
+  const float normalX = *reinterpret_cast<const float *>(rayCastOut + 0x00);
+  const float normalY = *reinterpret_cast<const float *>(rayCastOut + 0x04);
+  const float normalZ = *reinterpret_cast<const float *>(rayCastOut + 0x08);
+
+  // hkpVehicleInstance: +0x18 chassis (a2[6]), +0x1c suspension (a2[7]), +0x34 data (a2[13]), +0x4c wheelsInfo (a2[19])
+  const uint8_t *vehicleData = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(a2[13]));
+  const uint8_t *wheelParamsBase = *reinterpret_cast<const uint8_t *const *>(vehicleData + 0x08);
+  const float wheelRadius = *reinterpret_cast<const float *>(wheelParamsBase + 48u * wheelIdx + 0x20);
+  const float *wheelInfo = reinterpret_cast<const float *>(static_cast<uintptr_t>(a2[19]) + 224u * wheelIdx);
+
+  // hkpVehicleWheelCollide::CollisionDetectionWheelOutput:
+  // +0x00 contactPoint, +0x10 contactNormal, +0x1c suspensionLength, +0x20 contactFriction,
+  // +0x24 contactBody, +0x28..+0x44 contactShapeKey[8], +0x48 currentSuspensionLength,
+  // +0x4c contactClosingSpeed, +0x50 invNormalDotSuspDir
+  *reinterpret_cast<float *>(wheelCollideOut + 0x10) = normalX;
+  *reinterpret_cast<float *>(wheelCollideOut + 0x14) = normalY;
+  *reinterpret_cast<float *>(wheelCollideOut + 0x18) = normalZ;
+  std::memcpy(wheelCollideOut + 0x28, rayCastOut + 0x20, 32);
+
+  const uint8_t *hitCollidable = *reinterpret_cast<const uint8_t *const *>(rayCastOut + 0x44);
+  const uint8_t *groundBody = nullptr;
+  if ( hitCollidable[0x18] == 1 )
+    groundBody = hitCollidable + static_cast<int8_t>(hitCollidable[0x10]);
+  *reinterpret_cast<const void **>(wheelCollideOut + 0x24) = groundBody;
+
+  const uint8_t *suspension = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(a2[7]));
+  const float *suspParams = reinterpret_cast<const float *>(
+      *reinterpret_cast<const uintptr_t *>(suspension + 0x8c) + 40u * wheelIdx);
+  const float rayHitDist = (wheelRadius + suspParams[0]) * *reinterpret_cast<const float *>(rayCastOut + 0x10);
+  const float suspLength = rayHitDist - suspParams[0];
+  *reinterpret_cast<float *>(wheelCollideOut + 0x48) = suspLength;
+
+  const float contactX = (wheelInfo[32] * rayHitDist) + wheelInfo[20];
+  const float contactY = (wheelInfo[33] * rayHitDist) + wheelInfo[21];
+  const float contactZ = (wheelInfo[34] * rayHitDist) + wheelInfo[22];
+  const float contactW = (rayHitDist * wheelInfo[35]) + wheelInfo[23];
+  *reinterpret_cast<float *>(wheelCollideOut + 0x1c) = suspLength;
+  *reinterpret_cast<float *>(wheelCollideOut + 0x00) = contactX;
+  *reinterpret_cast<float *>(wheelCollideOut + 0x04) = contactY;
+  *reinterpret_cast<float *>(wheelCollideOut + 0x08) = contactZ;
+  *reinterpret_cast<float *>(wheelCollideOut + 0x0c) = contactW;
+  *reinterpret_cast<uint32_t *>(wheelCollideOut + 0x20) = *reinterpret_cast<const uint32_t *>(groundBody + 0x8c);
+
+  const float suspDotNormal = ((wheelInfo[33] * normalY) + (wheelInfo[32] * normalX)) + (normalZ * wheelInfo[34]);
+  const float minNormalDot = *reinterpret_cast<const float *>(suspension + 0x84);
+  if ( -minNormalDot > suspDotNormal )
   {
-    v19 = (float *)a2[6];
-    v20 = _mm_cvtsi128_si32(v18);
-    v27 = v15 - *(float *)(v31 + 324);
-    v32 = v15 - v19[81];
-    v34 = v14 - v19[80];
-    v26 = *(float *)(v31 + 452);
-    v30 = v19[113];
-    v25 = *(float *)(v31 + 448);
-    v28 = v14 - *(float *)(v31 + 320);
-    v29 = v19[112];
-    v21 = (float)((float)((float)((float)((float)((float)(v19[109] - *(float *)(v31 + 436)) + (float)(v34 * v19[114]))
-                                        + (float)((float)(v16 - *(float *)(v31 + 328)) * v25))
-                                - (float)(v28 * *(float *)(v31 + 456)))
-                        - (float)(v29 * (float)(v16 - v19[82])))
-                * v9)
-        + (float)((float)((float)((float)((float)((float)(v19[108] - *(float *)(v31 + 432))
-                                                + (float)(v30 * (float)(v16 - v19[82])))
-                                        + (float)(v27 * *(float *)(v31 + 456)))
-                                - (float)(v26 * (float)(v16 - *(float *)(v31 + 328))))
-                        - (float)(v32 * v19[114]))
-                * v6);
-    v22 = (float)(2.0
-                - (float)((float)((float)(2.0
-                                        - (float)(COERCE_FLOAT((2130706432 - v20) & ((v20 ^ (v20 + 2139095040)) >> 31))
-                                                * *(float *)g4_m128_ptr<int32_t>(v18)))
-                                * COERCE_FLOAT((2130706432 - v20) & ((v20 ^ (v20 + 2139095040)) >> 31)))
-                        * *(float *)g4_m128_ptr<int32_t>(v18)))
-        * (float)((float)(2.0
-                        - (float)(COERCE_FLOAT((2130706432 - v20) & ((v20 ^ (v20 + 2139095040)) >> 31))
-                                * *(float *)g4_m128_ptr<int32_t>(v18)))
-                * COERCE_FLOAT((2130706432 - v20) & ((v20 ^ (v20 + 2139095040)) >> 31)));
-    v23 = -(float)((float)(2.0 - (float)(*(float *)g4_m128_ptr<int32_t>(v18) * v22)) * v22);
-    *(float *)(a5 + 76) = (float)(v21
-                                + (float)((float)((float)((float)((float)((float)(v19[110] - *(float *)(v31 + 440))
-                                                                        + (float)(v32 * v29))
-                                                                + (float)(v28 * v26))
-                                                        - (float)(v34 * v30))
-                                                - (float)(v27 * v25))
-                                        * v24))
-                        * v23;
-    *(float *)(a5 + 80) = v23;
+    const float *chassisBody = reinterpret_cast<const float *>(static_cast<uintptr_t>(a2[6]));
+    int32_t suspDotNormalBits = 0;
+    std::memcpy(&suspDotNormalBits, &suspDotNormal, sizeof(suspDotNormalBits));
+
+    // hkpRigidBody motion state: +0x140..+0x148 COM, +0x1b0..+0x1b8 linearVel, +0x1c0..+0x1c8 angularVel
+    const float groundRelX = contactX - *reinterpret_cast<const float *>(groundBody + 0x140);
+    const float groundRelY = contactY - *reinterpret_cast<const float *>(groundBody + 0x144);
+    const float groundRelZ = contactZ - *reinterpret_cast<const float *>(groundBody + 0x148);
+    const float chassisRelX = contactX - chassisBody[80];
+    const float chassisRelY = contactY - chassisBody[81];
+    const float chassisRelZ = contactZ - chassisBody[82];
+
+    const float groundAngVelX = *reinterpret_cast<const float *>(groundBody + 0x1c0);
+    const float groundAngVelY = *reinterpret_cast<const float *>(groundBody + 0x1c4);
+    const float groundAngVelZ = *reinterpret_cast<const float *>(groundBody + 0x1c8);
+    const float chassisAngVelX = chassisBody[112];
+    const float chassisAngVelY = chassisBody[113];
+    const float chassisAngVelZ = chassisBody[114];
+
+    const float relVelX = (((((chassisBody[108] - *reinterpret_cast<const float *>(groundBody + 0x1b0))
+                              + (chassisAngVelY * chassisRelZ))
+                             + (groundRelY * groundAngVelZ))
+                            - (groundAngVelY * groundRelZ))
+                           - (chassisRelY * chassisAngVelZ));
+    const float relVelY = (((((chassisBody[109] - *reinterpret_cast<const float *>(groundBody + 0x1b4))
+                              + (chassisRelX * chassisAngVelZ))
+                             + (groundRelZ * groundAngVelX))
+                            - (groundRelX * groundAngVelZ))
+                           - (chassisAngVelX * chassisRelZ));
+    const float relVelZ = (((((chassisBody[110] - *reinterpret_cast<const float *>(groundBody + 0x1b8))
+                              + (chassisRelY * chassisAngVelX))
+                             + (groundRelX * groundAngVelY))
+                            - (chassisRelX * chassisAngVelY))
+                           - (groundRelY * groundAngVelX));
+    const float relVelDotNormalXY = (relVelY * normalY) + (relVelX * normalX);
+
+    // Havok bit-exact IEEE-754 reciprocal seed + 3 Newton-Raphson iterations for -1 / suspDotNormal
+    const int32_t rcpSeedBits =
+        (2130706432 - suspDotNormalBits) & ((suspDotNormalBits ^ (suspDotNormalBits + 2139095040)) >> 31);
+    float rcpSeed = 0.0f;
+    std::memcpy(&rcpSeed, &rcpSeedBits, sizeof(rcpSeed));
+    const float rcpIter1 = (2.0f - (rcpSeed * suspDotNormal)) * rcpSeed;
+    const float rcpApprox = (2.0f - (rcpIter1 * suspDotNormal)) * rcpIter1;
+    const float negInvDot = -((2.0f - (suspDotNormal * rcpApprox)) * rcpApprox);
+
+    *reinterpret_cast<float *>(wheelCollideOut + 0x4c) = (relVelDotNormalXY + (relVelZ * normalZ)) * negInvDot;
+    *reinterpret_cast<float *>(wheelCollideOut + 0x50) = negInvDot;
   }
   else
   {
-    *(uint32_t *)(a5 + 76) = 0;
-    *(float *)(a5 + 80) = 1.0 / *(float *)(a2[7] + 132);
+    *reinterpret_cast<float *>(wheelCollideOut + 0x4c) = 0.0f;
+    *reinterpret_cast<float *>(wheelCollideOut + 0x50) = 1.0f / minNormalDot;
   }
-  return result;
+  return a5;
 }
 
 // ----------------------------------------------------------------------------
@@ -7826,87 +7707,32 @@ int * sub_690AE0(int *a1, int *a2)
 // ----------------------------------------------------------------------------
 int sub_690B00(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  unsigned int v1;
-  uint16_t *v2;
-  uint16_t *v3;
-  uint16_t *v4;
-  unsigned int v5;
-  int result;
-  uint16_t *v7;
-
-  v1 = 64;
-  v2 = (uint16_t *)(a1 + 28);
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_2051520);
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint8_t *)(a1 + 156) = -1;
-  *(uint32_t *)(a1 + 184) = 0;
-  *(uint32_t *)(a1 + 188) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 192) = 0;
-  *(uint32_t *)(a1 + 196) = 0;
-  *(uint32_t *)(a1 + 200) = 0;
-  *(uint32_t *)(a1 + 204) = 0;
-  *(uint8_t *)(a1 + 212) = 0;
-  if ( ((a1 + 28) & 1) != 0 )
-  {
-    v2 = (uint16_t *)(a1 + 29);
-    *(uint8_t *)(a1 + 28) = 0;
-    LOWORD(v1) = 63;
-    if ( ((a1 + 29) & 2) == 0 )
-      goto LABEL_3;
-  }
-  else if ( ((uint8_t)(uintptr_t)(v2) & 2) == 0 )
-  {
-    goto LABEL_3;
-  }
-  *v2 = 0;
-  v1 -= 2;
-  ++v2;
-LABEL_3:
-  memset(v2, 0, 4 * (v1 >> 2));
-  v3 = &v2[2 * (v1 >> 2)];
-  if ( (v1 & 2) != 0 )
-    *v3++ = 0;
-  if ( (v1 & 1) != 0 )
-    *(uint8_t *)v3 = 0;
-  v4 = (uint16_t *)(a1 + 92);
-  v5 = 64;
-  if ( ((a1 + 92) & 1) != 0 )
-  {
-    v4 = (uint16_t *)(a1 + 93);
-    *(uint8_t *)(a1 + 92) = 0;
-    LOWORD(v5) = 63;
-    if ( ((a1 + 93) & 2) == 0 )
-      goto LABEL_9;
-  }
-  else if ( ((uint8_t)(uintptr_t)(v4) & 2) == 0 )
-  {
-    goto LABEL_9;
-  }
-  *v4 = 0;
-  v5 -= 2;
-  ++v4;
-LABEL_9:
-  result = 0;
-  memset(v4, 0, 4 * (v5 >> 2));
-  v7 = &v4[2 * (v5 >> 2)];
-  if ( (v5 & 2) != 0 )
-    *v7++ = 0;
-  if ( (v5 & 1) != 0 )
-    *(uint8_t *)v7 = 0;
-  *(uint32_t *)(a1 + 208) = 0;
-  *(uint32_t *)(a1 + 160) = 0;
-  *(uint32_t *)(a1 + 168) = 0;
-  *(uint32_t *)(a1 + 176) = 0;
-  *(uint32_t *)(a1 + 164) = 0;
-  *(uint32_t *)(a1 + 172) = 0;
-  *(uint32_t *)(a1 + 180) = 0;
-  return result;
+  auto *self = const_cast<PhysicsHavokVehicleBody *>(static_cast<const PhysicsHavokVehicleBody *>(a1_ptr));
+  *reinterpret_cast<void **>(self) = &off_2051520;
+  self->m_coastDuration = 0.0f;
+  self->m_prevCoastTimer = 0.0f;
+  self->m_coastTimer = 0.0f;
+  self->m_coastBoostStep = 0.0f;
+  self->m_coastBoostRemaining = 0.0f;
+  self->m_vehicleInstance = nullptr;
+  self->m_flag9C = -1;
+  self->m_ownerVehicleBody = nullptr;
+  self->m_nameBC.data = reinterpret_cast<char *>(&dword_213B814);
+  self->m_fieldsC0[0] = 0;
+  self->m_fieldsC0[1] = 0;
+  self->m_fieldsC0[2] = 0;
+  self->m_fieldsC0[3] = 0;
+  self->m_driverActiveNoHandbrake = false;
+  std::memset(self->m_wheelBlock1C, 0, sizeof(self->m_wheelBlock1C));
+  std::memset(self->m_wheelBlock5C, 0, sizeof(self->m_wheelBlock5C));
+  self->m_fieldsC0[4] = 0;
+  self->m_pidSteerOut = 0.0f;
+  self->m_pidSteerPrevErr = 0.0f;
+  self->m_pidSteerIntegral = 0.0f;
+  self->m_pidThrottleOut = 0.0f;
+  self->m_pidThrottlePrevErr = 0.0f;
+  self->m_pidThrottleIntegral = 0.0f;
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -7941,126 +7767,111 @@ void sub_690CB0(int a1)
 // ----------------------------------------------------------------------------
 int sub_690D40(int a1, int a2, float a3)
 {
-  int result;
-  int v4;
-  int v5;
-  float v6; // xmm1_4
-  float v7; // xmm1_4
-  char v8;
-  float v9; // xmm1_4
-  float v10; // xmm0_4
-  float v11; // xmm3_4
-  float v12; // xmm4_4
-  float v13; // xmm3_4
-  float v14; // xmm0_4
-  float v15; // xmm0_4
-  float v16; // xmm3_4
-  float v17; // xmm1_4
-  float v18; // xmm4_4
-  float v19; // xmm5_4
-  float v20; // xmm4_4
-  float v21; // xmm1_4
-  float v22; // xmm1_4
-  float v23; // xmm1_4
-  float v24; // xmm2_4
-  float v25; // xmm1_4
+  auto *self = reinterpret_cast<PhysicsHavokVehicleBody *>(static_cast<uintptr_t>(a1));
+  const auto *driverInput = reinterpret_cast<const G4DriverInputInfoRaw *>(static_cast<uintptr_t>(a2));
+  const float dt = a3;
 
-  result = a1;
-  v4 = *(uint32_t *)(a1 + 24);
-  if ( v4 == 0 )
-    return result;
-  v5 = *(uint32_t *)(v4 + 88);
-  if ( *(uint8_t *)(a2 + 22) != 0 )
+  uint8_t *vehInst = static_cast<uint8_t *>(self->m_vehicleInstance);
+  if ( vehInst == nullptr )
+    return a1;
+
+  // hkpVehicleInstance::m_deviceStatus (+0x58) -> hkpVehicleDriverInputAnalogStatus
+  // (+0x08 positionX/steer, +0x0c positionY/throttle, +0x10 handbrake, +0x11 reverse)
+  uint8_t *analogStatus = *reinterpret_cast<uint8_t **>(vehInst + 0x58);
+  if ( driverInput->m_usePidSmoothing )
   {
-    v9 = *(float *)a2 - *(float *)(a1 + 160);
-    v10 = (float)(v9 - *(float *)(a1 + 168)) / a3;
-    v11 = (float)(a3 * v9) + *(float *)(a1 + 176);
-    *(float *)(a1 + 176) = v11;
-    v12 = *(float *)(a2 + 24) * v9;
-    v13 = v11 * *(float *)(a2 + 28);
-    v14 = v10 * *(float *)(a2 + 32);
-    *(float *)(a1 + 168) = v9;
-    v15 = (float)(v14 + v12) + v13;
-    *(float *)(a1 + 160) = v15;
-    v16 = *(float *)(a2 + 4) - *(float *)(a1 + 164);
-    v17 = (float)(v16 - *(float *)(a1 + 172)) / a3;
-    v18 = (float)(a3 * v16) + *(float *)(a1 + 180);
-    *(float *)(a1 + 180) = v18;
-    v19 = *(float *)(a2 + 24) * v16;
-    v20 = v18 * *(float *)(a2 + 28);
-    v21 = v17 * *(float *)(a2 + 32);
-    *(float *)(a1 + 172) = v16;
-    *(float *)(a1 + 164) = (float)(v21 + v19) + v20;
-    *(float *)(v5 + 8) = fmaxf(fminf(v15, 1.0), -1.0);
-    *(float *)(v5 + 12) = fmaxf(fminf(*(float *)(a1 + 164), 1.0), -1.0);
+    const float steerErr = driverInput->m_steer - self->m_pidSteerOut;
+    const float steerDeriv = (steerErr - self->m_pidSteerPrevErr) / dt;
+    const float steerIntegral = (dt * steerErr) + self->m_pidSteerIntegral;
+    self->m_pidSteerIntegral = steerIntegral;
+    const float steerP = driverInput->m_pidKp * steerErr;
+    const float steerI = steerIntegral * driverInput->m_pidKi;
+    const float steerD = steerDeriv * driverInput->m_pidKd;
+    self->m_pidSteerPrevErr = steerErr;
+    const float steerOut = (steerD + steerP) + steerI;
+    self->m_pidSteerOut = steerOut;
+
+    const float throttleErr = driverInput->m_throttle - self->m_pidThrottleOut;
+    const float throttleDeriv = (throttleErr - self->m_pidThrottlePrevErr) / dt;
+    const float throttleIntegral = (dt * throttleErr) + self->m_pidThrottleIntegral;
+    self->m_pidThrottleIntegral = throttleIntegral;
+    const float throttleP = driverInput->m_pidKp * throttleErr;
+    const float throttleI = throttleIntegral * driverInput->m_pidKi;
+    const float throttleD = throttleDeriv * driverInput->m_pidKd;
+    self->m_pidThrottlePrevErr = throttleErr;
+    self->m_pidThrottleOut = (throttleD + throttleP) + throttleI;
+
+    *reinterpret_cast<float *>(analogStatus + 0x08) = fmaxf(fminf(steerOut, 1.0f), -1.0f);
+    *reinterpret_cast<float *>(analogStatus + 0x0c) = fmaxf(fminf(self->m_pidThrottleOut, 1.0f), -1.0f);
   }
   else
   {
-    *(uint32_t *)(v5 + 12) = *(uint32_t *)(a2 + 4);
-    *(uint32_t *)(v5 + 8) = *(uint32_t *)a2;
+    *reinterpret_cast<float *>(analogStatus + 0x0c) = driverInput->m_throttle;
+    *reinterpret_cast<float *>(analogStatus + 0x08) = driverInput->m_steer;
   }
-  if ( *(uint8_t *)(a2 + 36) != 0 )
+
+  if ( driverInput->m_hasDriver )
   {
-    if ( *(float *)(a1 + 4) == 5.0 )
-      goto LABEL_11;
-    *(uint32_t *)(a1 + 12) = 1084227584;
-    *(uint32_t *)(a1 + 8) = 1084227584;
-    *(uint32_t *)(a1 + 4) = 1084227584;
-    goto LABEL_10;
-  }
-  v6 = *(float *)(a1 + 12);
-  if ( v6 <= 0.01f )
-  {
-    v7 = 1.0;
-  }
-  else if ( v6 == 0.0 )
-  {
-    v7 = 0.0;
-  }
-  else
-  {
-    v7 = 1.0 - (float)(*(float *)(a1 + 4) / v6);
-  }
-  *(float *)(v5 + 12) = v7;
-  v22 = *(float *)(a1 + 4);
-  *(float *)(a1 + 8) = v22;
-  v23 = v22 - a3;
-  *(float *)(a1 + 4) = v23;
-  if ( v23 < 0.0 )
-  {
-    *(uint32_t *)(a1 + 4) = 0;
-    v23 = 0.0;
-  }
-  v24 = *(float *)(a1 + 16);
-  if ( v24 != 0.0 )
-  {
-    *(float *)(a1 + 4) = v23 + v24;
-    v25 = *(float *)(a1 + 20);
-    if ( v25 >= 0.0 != v24 >= 0.0 )
+    if ( self->m_coastTimer != 5.0f )
     {
-LABEL_10:
-      *(uint32_t *)(a1 + 16) = 0;
-      *(uint32_t *)(a1 + 20) = 0;
-      goto LABEL_11;
+      self->m_coastDuration = 5.0f;
+      self->m_prevCoastTimer = 5.0f;
+      self->m_coastTimer = 5.0f;
+      self->m_coastBoostStep = 0.0f;
+      self->m_coastBoostRemaining = 0.0f;
     }
-    *(float *)(a1 + 20) = v25 - v24;
-  }
-LABEL_11:
-  if ( *(float *)(a2 + 4) > 0.1f && *(uint8_t *)(a2 + 21) != 0 )
-  {
-    *(uint8_t *)(v5 + 17) = 1;
-    *(uint32_t *)(v5 + 12) = 0;
   }
   else
   {
-    *(uint8_t *)(v5 + 17) = 0;
+    const float coastDur = self->m_coastDuration;
+    float coastThrottle = 0.0f;
+    if ( coastDur <= 0.01f )
+      coastThrottle = 1.0f;
+    else if ( coastDur == 0.0f )
+      coastThrottle = 0.0f;
+    else
+      coastThrottle = 1.0f - (self->m_coastTimer / coastDur);
+    *reinterpret_cast<float *>(analogStatus + 0x0c) = coastThrottle;
+
+    const float prevCoast = self->m_coastTimer;
+    self->m_prevCoastTimer = prevCoast;
+    float nextCoast = prevCoast - dt;
+    self->m_coastTimer = nextCoast;
+    if ( nextCoast < 0.0f )
+    {
+      self->m_coastTimer = 0.0f;
+      nextCoast = 0.0f;
+    }
+    const float boostStep = self->m_coastBoostStep;
+    if ( boostStep != 0.0f )
+    {
+      self->m_coastTimer = nextCoast + boostStep;
+      const float boostRem = self->m_coastBoostRemaining;
+      if ( (boostRem >= 0.0f) != (boostStep >= 0.0f) )
+      {
+        self->m_coastBoostStep = 0.0f;
+        self->m_coastBoostRemaining = 0.0f;
+      }
+      else
+      {
+        self->m_coastBoostRemaining = boostRem - boostStep;
+      }
+    }
   }
-  *(uint8_t *)(v5 + 16) = *(uint8_t *)(a2 + 20);
-  v8 = 0;
-  if ( *(uint8_t *)(a2 + 36) != 0 )
-    v8 = *(uint8_t *)(a2 + 20) ^ 1;
-  *(uint8_t *)(a1 + 212) = v8;
-  return (int)(uintptr_t)(hkpEntity::activate(*(hkpEntity::Self **)(*(uint32_t *)(a1 + 24) + 24)));
+
+  if ( driverInput->m_throttle > 0.1f && driverInput->m_reverse )
+  {
+    analogStatus[0x11] = 1;
+    *reinterpret_cast<float *>(analogStatus + 0x0c) = 0.0f;
+  }
+  else
+  {
+    analogStatus[0x11] = 0;
+  }
+  analogStatus[0x10] = driverInput->m_handbrake ? 1 : 0;
+  self->m_driverActiveNoHandbrake = driverInput->m_hasDriver && !driverInput->m_handbrake;
+  auto *chassisEntity = *reinterpret_cast<hkpEntity::Self **>(static_cast<uint8_t *>(self->m_vehicleInstance) + 0x18);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(hkpEntity::activate(chassisEntity)));
 }
 
 // ----------------------------------------------------------------------------
@@ -9772,142 +9583,81 @@ int sub_693650(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_693660(uint32_t *a2, const void *a3_ptr)
 {
-  int a3 = (int)(uintptr_t)a3_ptr;
-  int v3;
-  int address;
-  int v6;
-  uint16_t *v7;
-  uint16_t *v8;
-  uint16_t *v9;
-  uint16_t *v10;
-  int v11;
-  float v12; // xmm0_4
-  float v13; // xmm2_4
-  float v14; // xmm2_4
-  float v15; // xmm1_4
-  float v16; // xmm0_4
-  int v17;
-  int v18;
-  hkpRigidBody::Self *v19;
-  int v20;
-  int v21;
-  union { unsigned int v22; unsigned int v23; };
-  alignas(16) float v24[12];
+  auto *self = reinterpret_cast<PhysicsHavokMotoBody *>(a2);
+  auto *cinfo = const_cast<PhysicsMotoBodyCInfo *>(static_cast<const PhysicsMotoBodyCInfo *>(a3_ptr));
 
-  v3 = 0;
-  if ( a2[37] != 0 || (**(int (***)(int))a3)(a3) != 16 || (uint8_t)sub_6580F0((int)(uintptr_t)(a2), a3) == 0 )
-    return v3;
-  address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-  v6 = (*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-         *(uint32_t *)(*(uint32_t *)address + 44),
-         224);
-  v22 = 64;
-  *(uint32_t *)v6 = ((uint32_t)(uintptr_t)&off_2051520);
-  v7 = (uint16_t *)(v6 + 28);
-  *(uint32_t *)(v6 + 12) = 0;
-  *(uint32_t *)(v6 + 8) = 0;
-  *(uint32_t *)(v6 + 4) = 0;
-  *(uint32_t *)(v6 + 16) = 0;
-  *(uint32_t *)(v6 + 20) = 0;
-  *(uint32_t *)(v6 + 24) = 0;
-  *(uint8_t *)(v6 + 156) = -1;
-  *(uint32_t *)(v6 + 184) = 0;
-  *(uint32_t *)(v6 + 188) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(v6 + 192) = 0;
-  *(uint32_t *)(v6 + 196) = 0;
-  *(uint32_t *)(v6 + 200) = 0;
-  *(uint32_t *)(v6 + 204) = 0;
-  *(uint8_t *)(v6 + 212) = 0;
-  if ( ((v6 + 28) & 1) != 0 )
+  if ( self->m_vehicleBody != nullptr
+    || cinfo->GetType() != 16
+    || static_cast<uint8_t>(sub_6580F0(self, cinfo)) == 0 )
   {
-    *(uint8_t *)(v6 + 28) = 0;
-    v7 = (uint16_t *)(v6 + 29);
-    v22 = 63;
+    return 0;
   }
-  if ( ((uint8_t)(uintptr_t)(v7) & 2) != 0 )
+
+  void *const tlsRouter = _emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
+  uint32_t *const hkHeap = *reinterpret_cast<uint32_t **>(*reinterpret_cast<uintptr_t *>(tlsRouter) + 44);
+  auto *vehBody = G4_VCALL<PhysicsHavokVehicleBody *>(hkHeap, 8, static_cast<int>(sizeof(PhysicsHavokVehicleBody)));
+  *reinterpret_cast<void **>(vehBody) = &off_2051520;
+  vehBody->m_coastDuration = 0.0f;
+  vehBody->m_prevCoastTimer = 0.0f;
+  vehBody->m_coastTimer = 0.0f;
+  vehBody->m_coastBoostStep = 0.0f;
+  vehBody->m_coastBoostRemaining = 0.0f;
+  vehBody->m_vehicleInstance = nullptr;
+  vehBody->m_flag9C = -1;
+  vehBody->m_ownerVehicleBody = nullptr;
+  vehBody->m_nameBC.data = reinterpret_cast<char *>(&dword_213B814);
+  vehBody->m_fieldsC0[0] = 0;
+  vehBody->m_fieldsC0[1] = 0;
+  vehBody->m_fieldsC0[2] = 0;
+  vehBody->m_fieldsC0[3] = 0;
+  vehBody->m_driverActiveNoHandbrake = false;
+  std::memset(vehBody->m_wheelBlock1C, 0, sizeof(vehBody->m_wheelBlock1C));
+  std::memset(vehBody->m_wheelBlock5C, 0, sizeof(vehBody->m_wheelBlock5C));
+  vehBody->m_fieldsC0[4] = 0;
+  vehBody->m_pidSteerOut = 0.0f;
+  vehBody->m_pidSteerPrevErr = 0.0f;
+  vehBody->m_pidSteerIntegral = 0.0f;
+  vehBody->m_pidThrottleOut = 0.0f;
+  vehBody->m_pidThrottlePrevErr = 0.0f;
+  vehBody->m_pidThrottleIntegral = 0.0f;
+
+  self->m_vehicleBody = vehBody;
+  cinfo->m_isMotorcycle = true;
+
+  if ( static_cast<uint8_t>(sub_692CB0(
+           0.0L,
+           reinterpret_cast<uint32_t *>(self->m_vehicleBody),
+           static_cast<int>(reinterpret_cast<uintptr_t>(cinfo)),
+           reinterpret_cast<uint32_t *>(self))) == 0 )
   {
-    *v7++ = 0;
-    v22 -= 2;
+    delete self->m_vehicleBody;
+    self->m_vehicleBody = nullptr;
+    return 0;
   }
-  memset(v7, 0, 4 * (v22 >> 2));
-  v8 = &v7[2 * (v22 >> 2)];
-  if ( (v22 & 2) != 0 )
-    *v8++ = 0;
-  if ( (v22 & 1) != 0 )
-    *(uint8_t *)v8 = 0;
-  v9 = (uint16_t *)(v6 + 92);
-  v23 = 64;
-  if ( ((v6 + 92) & 1) != 0 )
-  {
-    *(uint8_t *)(v6 + 92) = 0;
-    v9 = (uint16_t *)(v6 + 93);
-    v23 = 63;
-  }
-  if ( ((uint8_t)(uintptr_t)(v9) & 2) != 0 )
-  {
-    *v9++ = 0;
-    v23 -= 2;
-  }
-  memset(v9, 0, 4 * (v23 >> 2));
-  v10 = &v9[2 * (v23 >> 2)];
-  if ( (v23 & 2) != 0 )
-    *v10++ = 0;
-  if ( (v23 & 1) != 0 )
-    *(uint8_t *)v10 = 0;
-  *(uint32_t *)(v6 + 208) = 0;
-  *(uint32_t *)(v6 + 160) = 0;
-  *(uint32_t *)(v6 + 168) = 0;
-  *(uint32_t *)(v6 + 176) = 0;
-  *(uint32_t *)(v6 + 164) = 0;
-  *(uint32_t *)(v6 + 172) = 0;
-  *(uint32_t *)(v6 + 180) = 0;
-  a2[37] = v6;
-  *(uint8_t *)(a3 + 1976) = 1;
-  if ( (uint8_t)sub_692CB0(0.0L, (uint32_t *)a2[37], a3, a2) != 0 )
-  {
-    v3 = 0;
-    if ( (uint8_t)sub_6833D0((uint32_t *)((char *)a2 + *(uint32_t *)(*a2 - 12)), a3) != 0 )
-    {
-      v24[0] = 1.0;
-      memset(&v24[1], 0, 16);
-      v24[5] = 1.0;
-      memset(&v24[6], 0, 16);
-      v12 = *(float *)(a3 + 96);
-      v13 = *(float *)(a3 + 228);
-      v24[10] = 1.0;
-      v14 = v13 * v12;
-      v15 = *(float *)(a3 + 232) * v12;
-      v16 = v12 * *(float *)(a3 + 236);
-      v24[0] = 1.0 * v14;
-      v24[1] = 0.0 * v15;
-      v24[2] = 0.0 * v16;
-      v24[4] = 0.0 * v14;
-      v24[5] = 1.0 * v15;
-      v17 = a2[37];
-      v24[11] = 0.0;
-      v24[6] = 0.0 * v16;
-      v24[8] = v14 * 0.0;
-      v24[9] = v15 * 0.0;
-      v24[10] = v16 * 1.0;
-      v18 = *(uint32_t *)(v17 + 24);
-      v19 = nullptr;
-      if ( v18 != 0 )
-        v19 = *(hkpRigidBody::Self **)(v18 + 24);
-      hkpRigidBody::setInertiaLocal(v19, (const hkMatrix3f::Self *)v24);
-      v20 = *(uint32_t *)(a2[37] + 24);
-      v21 = 0;
-      if ( v20 != 0 )
-        v21 = *(uint32_t *)(v20 + 24);
-      *(uint16_t *)(v21 + 406) = 16416;
-      return 1;
-    }
-    return v3;
-  }
-  v11 = a2[37];
-  if ( v11 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v11 + 4))(a2[37]);
-  a2[37] = 0;
-  return 0;
+
+  if ( static_cast<uint8_t>(sub_6833D0(reinterpret_cast<int *>(static_cast<PhysicsBody *>(self)), cinfo)) == 0 )
+    return 0;
+
+  alignas(16) float inertiaMat[12] = {};
+  const float mass = cinfo->m_mass;
+  const float inertiaX = cinfo->m_inertiaDiagonalScale.x * mass;
+  const float inertiaY = cinfo->m_inertiaDiagonalScale.y * mass;
+  const float inertiaZ = mass * cinfo->m_inertiaDiagonalScale.z;
+  inertiaMat[0] = inertiaX;
+  inertiaMat[5] = inertiaY;
+  inertiaMat[10] = inertiaZ;
+
+  uint8_t *vehInst = static_cast<uint8_t *>(self->m_vehicleBody->m_vehicleInstance);
+  hkpRigidBody::Self *rigidBody =
+      (vehInst != nullptr) ? *reinterpret_cast<hkpRigidBody::Self **>(vehInst + 0x18) : nullptr;
+  hkpRigidBody::setInertiaLocal(rigidBody, reinterpret_cast<const hkMatrix3f::Self *>(inertiaMat));
+
+  vehInst = static_cast<uint8_t *>(self->m_vehicleBody->m_vehicleInstance);
+  uint8_t *rigidBodyBytes =
+      (vehInst != nullptr) ? *reinterpret_cast<uint8_t **>(vehInst + 0x18) : nullptr;
+  // hkpRigidBody::m_motion.m_motionState.m_angularDamping (hkHalf 0x4020 = 2.25f)
+  *reinterpret_cast<uint16_t *>(rigidBodyBytes + 0x196) = 0x4020;
+  return 1;
 }
 
 // ----------------------------------------------------------------------------
@@ -14497,84 +14247,74 @@ int sub_69EB10(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_69EBD0(int a1, int *a2, int a3)
 {
-  int v3;
-  int v4;
-  int result;
-  int v6;
-  int v7;
-  int v8;
-  size_t v9;
-  int v10;
-  int v11;
-  int v12;
+  (void)a3;
+  auto *self = reinterpret_cast<PhysicsAirplaneBody *>(static_cast<uintptr_t>(a1));
 
-  sub_6639C0((int *)a1, a2 + 1);
-  v3 = *a2;
-  *(uint32_t *)a1 = *a2;
-  *(uint32_t *)(a1 + *(uint32_t *)(v3 - 12)) = a2[3];
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint8_t *)(a1 + 28) = 0;
-  *(uint8_t *)(a1 + 29) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint8_t *)(a1 + 44) = 1;
-  *(uint8_t *)(a1 + 45) = 0;
-  *(uint8_t *)(a1 + 46) = 0;
-  *(uint8_t *)(a1 + 30) = 0;
-  *(uint32_t *)(a1 + 32) = 1055286886;
-  *(uint32_t *)(a1 + 36) = 1056964608;
-  *(uint32_t *)(a1 + 40) = 990057071;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint32_t *)(a1 + 68) = 0;
-  *(uint8_t *)(a1 + 72) = 0;
-  *(uint8_t *)(a1 + 73) = 0;
-  *(uint32_t *)(a1 + 76) = 0;
-  *(uint32_t *)(a1 + 84) = 0;
-  *(uint32_t *)(a1 + 88) = 0;
-  *(uint32_t *)(a1 + 92) = 0;
-  *(uint32_t *)(a1 + 96) = 0;
-  *(uint32_t *)(a1 + 100) = 0;
-  v4 = *(uint32_t *)a1;
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 108) = 0;
-  *(uint32_t *)(a1 + 112) = 0;
-  *(uint32_t *)(a1 + 116) = 0;
-  *(uint32_t *)(a1 + 120) = 0;
-  v9 = *(uint32_t *)(a1 + *(uint32_t *)(v4 - 12) + 28);
-  if ( G4_VCALL<int>(v9, 132, "AIRPLANE", a3) == 0 )
+  sub_6639C0(reinterpret_cast<int *>(self), a2 + 1);
+  const int32_t *primaryVtbl = reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(static_cast<uint32_t>(*a2)));
+  *reinterpret_cast<int *>(self) = *a2;
+  *reinterpret_cast<int *>(reinterpret_cast<uint8_t *>(self) + primaryVtbl[-3]) = a2[3];
+
+  self->m_context = nullptr;
+  self->m_driverInput.m_extra28[0] = 0;
+  self->m_driverInput.m_extra28[1] = 0;
+  self->m_driverInput.m_extra28[2] = 0;
+  self->m_driverInput.m_steer = 0.0f;
+  self->m_driverInput.m_throttle = 0.0f;
+  self->m_driverInput.m_handbrake = false;
+  self->m_driverInput.m_reverse = false;
+  self->m_driverInput.m_axis08 = 0.0f;
+  self->m_driverInput.m_axis0C = 0.0f;
+  self->m_driverInput.m_axis10 = 0.0f;
+  self->m_driverInput.m_hasDriver = true;
+  self->m_driverInput.m_flag25 = false;
+  self->m_driverInput.m_flag26 = false;
+  self->m_driverInput.m_usePidSmoothing = false;
+  self->m_driverInput.m_pidKp = 0.45f;
+  self->m_driverInput.m_pidKi = 0.5f;
+  self->m_driverInput.m_pidKd = 0.002f;
+  self->m_landingGear = nullptr;
+  self->m_airFields40[0] = 0;
+  self->m_airFields40[1] = 0;
+  self->m_airFlag48 = false;
+  self->m_airFlag49 = false;
+  self->m_airFields4C[0] = 0;
+  self->m_airFields4C[2] = 0;
+  self->m_airFields4C[3] = 0;
+  self->m_airFields4C[4] = 0;
+  self->m_airFields4C[5] = 0;
+  self->m_currentTime = 0.0f;
+  self->m_prevStatusTime = 0.0f;
+  self->m_currentRpm = 0.0f;
+  self->m_minRpm = 0.0f;
+  self->m_maxRpm = 0.0f;
+  self->m_rpmRampTime = 0.0f;
+
+  void *world = static_cast<PhysicsBody *>(self)->m_world;
+  if ( G4_VCALL<int>(world, 132, "AIRPLANE") == 0 )
   {
-    v8 = sub_4EBBF0(0x64u, 1);
-    sub_6C4D30(v8);
-    v10 = sub_4EBBF0(4u, 1);
-    sub_6EE980(v10);
-    sub_6C4E40(v8, v10);
-    v11 = sub_4EBBF0(4u, 1);
-    sub_6EE840(v11);
-    sub_6C4E40(v8, v11);
-    v12 = sub_4EBBF0(4u, 1);
-    sub_6EE820(v12);
-    sub_6C4E40(v8, v12);
-    (*(void (**)(uint32_t, const char *, int))(**(uint32_t **)(a1 + *(uint32_t *)(*(uint32_t *)a1 - 12) + 28) + 140))(
-      *(uint32_t *)(a1 + *(uint32_t *)(*(uint32_t *)a1 - 12) + 28),
-      "AIRPLANE",
-      v8);
+    int stateMgr = sub_4EBBF0(0x64u, 1);
+    sub_6C4D30(stateMgr);
+    int stateIdle = sub_4EBBF0(4u, 1);
+    sub_6EE980(stateIdle);
+    sub_6C4E40(stateMgr, stateIdle);
+    int stateGround = sub_4EBBF0(4u, 1);
+    sub_6EE840(stateGround);
+    sub_6C4E40(stateMgr, stateGround);
+    int stateFlying = sub_4EBBF0(4u, 1);
+    sub_6EE820(stateFlying);
+    sub_6C4E40(stateMgr, stateFlying);
+    world = static_cast<PhysicsBody *>(self)->m_world;
+    G4_VCALL<void>(world, 140, "AIRPLANE", stateMgr);
   }
-  result = (*(int (**)(uint32_t, const char *))(**(uint32_t **)(a1 + *(uint32_t *)(*(uint32_t *)a1 - 12) + 28) + 132))(
-             *(uint32_t *)(a1 + *(uint32_t *)(*(uint32_t *)a1 - 12) + 28),
-             "AIRPLANE");
-  v6 = result;
-  if ( result != 0 )
+  world = static_cast<PhysicsBody *>(self)->m_world;
+  int result = G4_VCALL<int>(world, 132, "AIRPLANE");
+  int airplaneStateMgr = result;
+  if ( airplaneStateMgr != 0 )
   {
-    v7 = sub_4EBBF0(0x14u, 1);
-    result = sub_6EEA00(v7, v6, 10);
-    *(uint32_t *)(a1 + 4) = v7;
+    int ctx = sub_4EBBF0(0x14u, 1);
+    result = sub_6EEA00(ctx, airplaneStateMgr, 10);
+    self->m_context = reinterpret_cast<PhysicsAirplaneContext *>(static_cast<uintptr_t>(ctx));
   }
   return result;
 }
@@ -14766,77 +14506,66 @@ int sub_69F260(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_69F320(int a1, int *a2, int a3)
 {
-  int v3;
-  int v4;
-  int result;
-  int v6;
-  int v7;
-  int v8;
-  size_t v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
+  (void)a3;
+  auto *self = reinterpret_cast<PhysicsBoatBody *>(static_cast<uintptr_t>(a1));
 
-  sub_6639C0((int *)a1, a2 + 1);
-  v3 = *a2;
-  *(uint32_t *)a1 = *a2;
-  *(uint32_t *)(a1 + *(uint32_t *)(v3 - 12)) = a2[3];
-  v4 = *(uint32_t *)a1;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint8_t *)(a1 + 24) = 0;
-  *(uint8_t *)(a1 + 25) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint8_t *)(a1 + 40) = 1;
-  *(uint8_t *)(a1 + 41) = 0;
-  *(uint8_t *)(a1 + 42) = 0;
-  *(uint8_t *)(a1 + 26) = 0;
-  *(uint32_t *)(a1 + 28) = 1055286886;
-  *(uint32_t *)(a1 + 32) = 1056964608;
-  *(uint32_t *)(a1 + 36) = 990057071;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint32_t *)(a1 + 68) = 0;
-  *(uint32_t *)(a1 + 72) = 0;
-  *(uint32_t *)(a1 + 76) = 0;
-  v9 = *(uint32_t *)(a1 + *(uint32_t *)(v4 - 12) + 28);
-  if ( G4_VCALL<int>(v9, 132, "BOAT", a3) == 0 )
+  sub_6639C0(reinterpret_cast<int *>(self), a2 + 1);
+  const int32_t *primaryVtbl = reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(static_cast<uint32_t>(*a2)));
+  *reinterpret_cast<int *>(self) = *a2;
+  *reinterpret_cast<int *>(reinterpret_cast<uint8_t *>(self) + primaryVtbl[-3]) = a2[3];
+
+  self->m_driverInput.m_extra28[0] = 0;
+  self->m_driverInput.m_extra28[1] = 0;
+  self->m_driverInput.m_extra28[2] = 0;
+  self->m_driverInput.m_steer = 0.0f;
+  self->m_driverInput.m_throttle = 0.0f;
+  self->m_driverInput.m_handbrake = false;
+  self->m_driverInput.m_reverse = false;
+  self->m_driverInput.m_axis08 = 0.0f;
+  self->m_driverInput.m_axis0C = 0.0f;
+  self->m_driverInput.m_axis10 = 0.0f;
+  self->m_driverInput.m_hasDriver = true;
+  self->m_driverInput.m_flag25 = false;
+  self->m_driverInput.m_flag26 = false;
+  self->m_driverInput.m_usePidSmoothing = false;
+  self->m_driverInput.m_pidKp = 0.45f;
+  self->m_driverInput.m_pidKi = 0.5f;
+  self->m_driverInput.m_pidKd = 0.002f;
+  self->m_context = nullptr;
+  self->m_boatFields3C[0] = 0;
+  self->m_boatFields3C[1] = 0;
+  self->m_boatFields3C[2] = 0;
+  self->m_boatFields3C[3] = 0;
+  self->m_boatFields3C[4] = 0;
+
+  void *world = static_cast<PhysicsBody *>(self)->m_world;
+  if ( G4_VCALL<int>(world, 132, "BOAT") == 0 )
   {
-    v8 = sub_4EBBF0(0x64u, 1);
-    sub_6C4D30(v8);
-    v10 = sub_4EBBF0(4u, 1);
-    sub_6EF2F0(v10);
-    sub_6C4E40(v8, v10);
-    v11 = sub_4EBBF0(4u, 1);
-    sub_6EF380(v11);
-    sub_6C4E40(v8, v11);
-    v12 = sub_4EBBF0(4u, 1);
-    sub_6EF3A0(v12);
-    sub_6C4E40(v8, v12);
-    v13 = sub_4EBBF0(4u, 1);
-    sub_6EF310(v13);
-    sub_6C4E40(v8, v13);
-    (*(void (**)(uint32_t, const char *, int))(**(uint32_t **)(a1 + *(uint32_t *)(*(uint32_t *)a1 - 12) + 28) + 140))(
-      *(uint32_t *)(a1 + *(uint32_t *)(*(uint32_t *)a1 - 12) + 28),
-      "BOAT",
-      v8);
+    int stateMgr = sub_4EBBF0(0x64u, 1);
+    sub_6C4D30(stateMgr);
+    int state0 = sub_4EBBF0(4u, 1);
+    sub_6EF2F0(state0);
+    sub_6C4E40(stateMgr, state0);
+    int state1 = sub_4EBBF0(4u, 1);
+    sub_6EF380(state1);
+    sub_6C4E40(stateMgr, state1);
+    int state2 = sub_4EBBF0(4u, 1);
+    sub_6EF3A0(state2);
+    sub_6C4E40(stateMgr, state2);
+    int state3 = sub_4EBBF0(4u, 1);
+    sub_6EF310(state3);
+    sub_6C4E40(stateMgr, state3);
+    world = static_cast<PhysicsBody *>(self)->m_world;
+    G4_VCALL<void>(world, 140, "BOAT", stateMgr);
   }
-  result = (*(int (**)(uint32_t, const char *))(**(uint32_t **)(a1 + *(uint32_t *)(*(uint32_t *)a1 - 12) + 28) + 132))(
-             *(uint32_t *)(a1 + *(uint32_t *)(*(uint32_t *)a1 - 12) + 28),
-             "BOAT");
-  v6 = result;
-  if ( result != 0 )
+  world = static_cast<PhysicsBody *>(self)->m_world;
+  int result = G4_VCALL<int>(world, 132, "BOAT");
+  int boatStateMgr = result;
+  if ( boatStateMgr != 0 )
   {
-    v7 = sub_4EBBF0(0x14u, 1);
-    result = sub_6EF440(v7, v6, 24);
-    *(uint32_t *)(a1 + 56) = v7;
+    int ctx = sub_4EBBF0(0x14u, 1);
+    result = sub_6EF440(ctx, boatStateMgr, 24);
+    self->m_context = reinterpret_cast<PhysicsBoatContext *>(static_cast<uintptr_t>(ctx));
   }
   return result;
 }
@@ -15774,8 +15503,8 @@ int * sub_6A0AF0(int *a1, int *a2)
 uint32_t * sub_6A0B40(uint32_t *a1, int a2, int a3)
 {
   new (a1) PhysicsCollision(
-      reinterpret_cast<PhysicsBody *>(static_cast<uintptr_t>(a2)),
-      static_cast<uint32_t>(a3));
+      reinterpret_cast<void *>(static_cast<uintptr_t>(a2)),
+      reinterpret_cast<PhysicsBody *>(static_cast<uintptr_t>(a3)));
   return a1;
 }
 
@@ -15915,242 +15644,140 @@ int (**sub_6A0EF0(int a1, int *a2))(int)
 // ----------------------------------------------------------------------------
 int sub_6A1020(int *a1, int (***a2)(uint32_t))
 {
-  int v2;
-  int v3;
-  int v5;
-  int v6;
-  int v7;
-  int address;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int *v15;
+  auto *world = reinterpret_cast<PhysicsHavokWorld *>(a1);
+  const auto *cinfo = reinterpret_cast<const PhysicsBodyCInfo *>(a2);
 
-  v2 = (**a2)((uint32_t)(uintptr_t)(a2));
-  switch ( v2 )
+  auto allocHkBlock = [](size_t size) -> void * {
+    void *const tlsRouter = _emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
+    uint32_t *const hkHeap = *reinterpret_cast<uint32_t **>(*reinterpret_cast<uintptr_t *>(tlsRouter) + 44);
+    return G4_VCALL<void *>(hkHeap, 8, static_cast<int>(size));
+  };
+
+  void *rawBody = nullptr;
+  PhysicsBody *bodyBase = nullptr;
+
+  switch ( cinfo->GetType() )
   {
     case 2:
-      address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-      v3 = (*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-             *(uint32_t *)(*(uint32_t *)address + 44),
-             88);
-      sub_6CB240(v3, a1);
-      if ( v3 == 0 )
-        return v3;
-      v6 = v3 + *(uint32_t *)(*(uint32_t *)v3 - 12);
-      v3 = v6;
+    {
+      auto *rigidBody = static_cast<PhysicsHavokBody *>(allocHkBlock(sizeof(PhysicsHavokBody)));
+      sub_6CB240(rigidBody, world);
+      if ( rigidBody == nullptr )
+        return 0;
+      bodyBase = static_cast<PhysicsBody *>(rigidBody);
+      rawBody = bodyBase;
       break;
+    }
     case 4:
-      v13 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-      v3 = (*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)v13 + 44) + 8))(
-             *(uint32_t *)(*(uint32_t *)v13 + 44),
-             208);
-      *(uint32_t *)(v3 + 120) = 0;
-      *(uint32_t *)(v3 + 124) = 0;
-      *(uint32_t *)(v3 + 128) = 0;
-      *(uint32_t *)(v3 + 132) = 0;
-      *(uint32_t *)(v3 + 136) = 0;
-      *(uint32_t *)(v3 + 140) = 0;
-      *(uint32_t *)(v3 + 144) = (uint32_t)(uintptr_t)(a1);
-      *(uint32_t *)(v3 + 116) = (uint32_t)(uintptr_t)(&off_2052F68);
-      *(uint32_t *)(v3 + 148) = 0;
-      *(uint32_t *)(v3 + 152) = 0;
-      *(uint32_t *)(v3 + 156) = 0;
-      *(uint32_t *)(v3 + 164) = 0;
-      *(uint32_t *)(v3 + 168) = 0;
-      *(uint32_t *)(v3 + 180) = 0;
-      *(uint32_t *)(v3 + 184) = 1065353216;
-      *(uint32_t *)(v3 + 172) = v3 + 164;
-      *(uint32_t *)(v3 + 176) = v3 + 164;
-      *(uint32_t *)(v3 + 188) = 0;
-      *(uint8_t *)(v3 + 192) = 0;
-      sub_6740F0(a1, (const void *)(uintptr_t)(v3 + 116));
-      v15 = a1;
-      sub_6A0B90((int *)v3, (int *)((uint32_t)(uintptr_t)&off_204E6AC));
-      *(uint32_t *)v3 = ((uint32_t)(uintptr_t)&off_204E6EC);
-      *(uint32_t *)(v3 + 116) = ((uint32_t)(uintptr_t)&off_204E964);
-      *(uint32_t *)(v3 + 80) = ((uint32_t)(uintptr_t)&off_204E770);
-      *(uint32_t *)(v3 + 84) = 0;
-      *(uint32_t *)(v3 + 88) = 0;
-      *(uint32_t *)(v3 + 92) = 0;
-      *(uint32_t *)(v3 + 112) = 0;
-      v6 = v3 + 116;
+    {
+      auto *charBody = static_cast<PhysicsHavokCharacterBody *>(allocHkBlock(sizeof(PhysicsHavokCharacterBody)));
+      rawBody = charBody;
+      bodyBase = reinterpret_cast<PhysicsBody *>(reinterpret_cast<uint8_t *>(charBody) + 116);
+      PhysicsBody::ConstructBase(bodyBase, world);
+      sub_6A0B90(reinterpret_cast<int *>(charBody), reinterpret_cast<int *>(&off_204E6AC));
+      *reinterpret_cast<void **>(charBody) = &off_204E6EC;
+      *reinterpret_cast<void **>(bodyBase) = &off_204E964;
+      *reinterpret_cast<void **>(reinterpret_cast<uint8_t *>(charBody) + 80) = &off_204E770;
+      charBody->m_characterRigidBody = nullptr;
+      charBody->m_characterContext = nullptr;
+      charBody->m_field5C = 0;
+      charBody->m_field70 = 0;
       break;
+    }
     case 8:
-      v12 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-      v3 = (*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)v12 + 44) + 8))(
-             *(uint32_t *)(*(uint32_t *)v12 + 44),
-             100);
-      sub_6CBA50(v3, a1);
-      if ( v3 == 0 )
-        return v3;
-LABEL_16:
-      v6 = v3 + *(uint32_t *)(*(uint32_t *)v3 - 12);
+    {
+      auto *carBody = static_cast<PhysicsHavokCarBody *>(allocHkBlock(sizeof(PhysicsHavokCarBody)));
+      rawBody = carBody;
+      sub_6CBA50(carBody, world);
+      if ( carBody == nullptr )
+        return 0;
+      bodyBase = static_cast<PhysicsBody *>(carBody);
       break;
+    }
     case 16:
-      v5 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-      v3 = (*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)v5 + 44) + 8))(
-             *(uint32_t *)(*(uint32_t *)v5 + 44),
-             232);
-      *(uint32_t *)(v3 + 156) = 0;
-      *(uint32_t *)(v3 + 160) = 0;
-      *(uint32_t *)(v3 + 164) = 0;
-      *(uint32_t *)(v3 + 168) = 0;
-      *(uint32_t *)(v3 + 172) = 0;
-      *(uint32_t *)(v3 + 176) = 0;
-      *(uint32_t *)(v3 + 180) = (uint32_t)(uintptr_t)(a1);
-      *(uint32_t *)(v3 + 152) = (uint32_t)(uintptr_t)(&off_2052F68);
-      *(uint32_t *)(v3 + 184) = 0;
-      *(uint32_t *)(v3 + 188) = 0;
-      *(uint32_t *)(v3 + 192) = 0;
-      *(uint32_t *)(v3 + 200) = 0;
-      *(uint32_t *)(v3 + 204) = 0;
-      *(uint32_t *)(v3 + 216) = 0;
-      *(uint32_t *)(v3 + 220) = 1065353216;
-      *(uint32_t *)(v3 + 208) = v3 + 200;
-      *(uint32_t *)(v3 + 212) = v3 + 200;
-      *(uint32_t *)(v3 + 224) = 0;
-      *(uint8_t *)(v3 + 228) = 0;
-      sub_6740F0(a1, (const void *)(uintptr_t)(v3 + 152));
-      v15 = a1;
-      sub_65F030((int *)v3, (int *)((uint32_t)(uintptr_t)&off_2050DC4));
-      *(uint32_t *)v3 = ((uint32_t)(uintptr_t)&off_2050E0C);
-      *(uint32_t *)(v3 + 152) = ((uint32_t)(uintptr_t)&off_2051094);
-      *(uint32_t *)(v3 + 144) = ((uint32_t)(uintptr_t)&off_2050EA0);
-      *(uint32_t *)(v3 + 148) = 0;
-      v6 = v3 + 152;
+    {
+      auto *motoBody = static_cast<PhysicsHavokMotoBody *>(allocHkBlock(sizeof(PhysicsHavokMotoBody)));
+      rawBody = motoBody;
+      bodyBase = reinterpret_cast<PhysicsBody *>(reinterpret_cast<uint8_t *>(motoBody) + 152);
+      PhysicsBody::ConstructBase(bodyBase, world);
+      sub_65F030(reinterpret_cast<int *>(motoBody), reinterpret_cast<int *>(&off_2050DC4));
+      *reinterpret_cast<void **>(motoBody) = &off_2050E0C;
+      *reinterpret_cast<void **>(bodyBase) = &off_2051094;
+      *reinterpret_cast<void **>(reinterpret_cast<uint8_t *>(motoBody) + 144) = &off_2050EA0;
+      motoBody->m_vehicleBody = nullptr;
       break;
+    }
     case 32:
-      v14 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-      v3 = (*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)v14 + 44) + 8))(
-             *(uint32_t *)(*(uint32_t *)v14 + 44),
-             168);
-      sub_6CB070(v3, a1);
-      if ( v3 == 0 )
-        return v3;
-      goto LABEL_16;
+    {
+      auto *boatBody = static_cast<PhysicsHavokBoatBody *>(allocHkBlock(sizeof(PhysicsHavokBoatBody)));
+      rawBody = boatBody;
+      sub_6CB070(boatBody, world);
+      if ( boatBody == nullptr )
+        return 0;
+      bodyBase = static_cast<PhysicsBody *>(boatBody);
+      break;
+    }
     case 64:
-      v7 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-      v3 = (*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)v7 + 44) + 8))(
-             *(uint32_t *)(*(uint32_t *)v7 + 44),
-             212);
-      sub_6CAE70(v3, a1);
-      if ( v3 == 0 )
-        return v3;
-      goto LABEL_16;
+    {
+      auto *airBody = static_cast<PhysicsHavokAirplaneBody *>(allocHkBlock(sizeof(PhysicsHavokAirplaneBody)));
+      rawBody = airBody;
+      sub_6CAE70(airBody, world);
+      if ( airBody == nullptr )
+        return 0;
+      bodyBase = static_cast<PhysicsBody *>(airBody);
+      break;
+    }
     case 128:
-      v11 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-      v3 = (*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)v11 + 44) + 8))(
-             *(uint32_t *)(*(uint32_t *)v11 + 44),
-             184);
-      *(uint32_t *)(v3 + 108) = 0;
-      *(uint32_t *)(v3 + 112) = 0;
-      *(uint32_t *)(v3 + 116) = 0;
-      *(uint32_t *)(v3 + 120) = 0;
-      *(uint32_t *)(v3 + 124) = 0;
-      *(uint32_t *)(v3 + 128) = 0;
-      *(uint32_t *)(v3 + 132) = (uint32_t)(uintptr_t)(a1);
-      *(uint32_t *)(v3 + 104) = (uint32_t)(uintptr_t)(&off_2052F68);
-      *(uint32_t *)(v3 + 136) = 0;
-      *(uint32_t *)(v3 + 140) = 0;
-      *(uint32_t *)(v3 + 144) = 0;
-      *(uint32_t *)(v3 + 152) = 0;
-      *(uint32_t *)(v3 + 156) = 0;
-      *(uint32_t *)(v3 + 168) = 0;
-      *(uint32_t *)(v3 + 172) = 1065353216;
-      *(uint32_t *)(v3 + 160) = v3 + 152;
-      *(uint32_t *)(v3 + 164) = v3 + 152;
-      *(uint32_t *)(v3 + 176) = 0;
-      *(uint8_t *)(v3 + 180) = 0;
-      sub_6740F0(a1, (const void *)(uintptr_t)(v3 + 104));
-      v15 = a1;
-      sub_65E0C0((int *)v3, (int *)((uint32_t)(uintptr_t)&off_204F4C4));
-      *(uint32_t *)v3 = ((uint32_t)(uintptr_t)&off_204F50C);
-      *(uint32_t *)(v3 + 104) = ((uint32_t)(uintptr_t)&off_204F794);
-      *(uint32_t *)(v3 + 96) = ((uint32_t)(uintptr_t)&off_204F5A0);
-      *(uint32_t *)(v3 + 100) = 0;
-      v6 = v3 + 104;
+    {
+      auto *heliBody = static_cast<PhysicsHavokHelicopterBody *>(allocHkBlock(sizeof(PhysicsHavokHelicopterBody)));
+      rawBody = heliBody;
+      bodyBase = reinterpret_cast<PhysicsBody *>(reinterpret_cast<uint8_t *>(heliBody) + 104);
+      PhysicsBody::ConstructBase(bodyBase, world);
+      sub_65E0C0(reinterpret_cast<int *>(heliBody), reinterpret_cast<int *>(&off_204F4C4));
+      *reinterpret_cast<void **>(heliBody) = &off_204F50C;
+      *reinterpret_cast<void **>(bodyBase) = &off_204F794;
+      *reinterpret_cast<void **>(reinterpret_cast<uint8_t *>(heliBody) + 96) = &off_204F5A0;
+      heliBody->m_rigidBody = nullptr;
       break;
+    }
     case 256:
-      v10 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-      v3 = (*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)v10 + 44) + 8))(
-             *(uint32_t *)(*(uint32_t *)v10 + 44),
-             188);
-      *(uint32_t *)(v3 + 112) = 0;
-      *(uint32_t *)(v3 + 116) = 0;
-      *(uint32_t *)(v3 + 120) = 0;
-      *(uint32_t *)(v3 + 124) = 0;
-      *(uint32_t *)(v3 + 128) = 0;
-      *(uint32_t *)(v3 + 132) = 0;
-      *(uint32_t *)(v3 + 136) = (uint32_t)(uintptr_t)(a1);
-      *(uint32_t *)(v3 + 108) = (uint32_t)(uintptr_t)(&off_2052F68);
-      *(uint32_t *)(v3 + 140) = 0;
-      *(uint32_t *)(v3 + 144) = 0;
-      *(uint32_t *)(v3 + 148) = 0;
-      *(uint32_t *)(v3 + 156) = 0;
-      *(uint32_t *)(v3 + 160) = 0;
-      *(uint32_t *)(v3 + 172) = 0;
-      *(uint32_t *)(v3 + 176) = 1065353216;
-      *(uint32_t *)(v3 + 164) = v3 + 156;
-      *(uint32_t *)(v3 + 168) = v3 + 156;
-      *(uint32_t *)(v3 + 180) = 0;
-      *(uint8_t *)(v3 + 184) = 0;
-      sub_6740F0(a1, (const void *)(uintptr_t)(v3 + 108));
-      v15 = a1;
-      sub_65E830((int *)v3, (int *)((uint32_t)(uintptr_t)&off_2050144));
-      *(uint32_t *)v3 = ((uint32_t)(uintptr_t)&off_205018C);
-      *(uint32_t *)(v3 + 108) = ((uint32_t)(uintptr_t)&off_2050414);
-      *(uint32_t *)(v3 + 100) = ((uint32_t)(uintptr_t)&off_2050220);
-      *(uint32_t *)(v3 + 104) = 0;
-      v6 = v3 + 108;
+    {
+      auto *jetBody = static_cast<PhysicsHavokJetpackBody *>(allocHkBlock(sizeof(PhysicsHavokJetpackBody)));
+      rawBody = jetBody;
+      bodyBase = reinterpret_cast<PhysicsBody *>(reinterpret_cast<uint8_t *>(jetBody) + 108);
+      PhysicsBody::ConstructBase(bodyBase, world);
+      sub_65E830(reinterpret_cast<int *>(jetBody), reinterpret_cast<int *>(&off_2050144));
+      *reinterpret_cast<void **>(jetBody) = &off_205018C;
+      *reinterpret_cast<void **>(bodyBase) = &off_2050414;
+      *reinterpret_cast<void **>(reinterpret_cast<uint8_t *>(jetBody) + 100) = &off_2050220;
+      jetBody->m_rigidBody = nullptr;
       break;
+    }
     case 512:
-      v9 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-      v3 = (*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)v9 + 44) + 8))(
-             *(uint32_t *)(*(uint32_t *)v9 + 44),
-             232);
-      *(uint32_t *)(v3 + 156) = 0;
-      *(uint32_t *)(v3 + 160) = 0;
-      *(uint32_t *)(v3 + 164) = 0;
-      *(uint32_t *)(v3 + 168) = 0;
-      *(uint32_t *)(v3 + 172) = 0;
-      *(uint32_t *)(v3 + 176) = 0;
-      *(uint32_t *)(v3 + 180) = (uint32_t)(uintptr_t)(a1);
-      *(uint32_t *)(v3 + 152) = (uint32_t)(uintptr_t)(&off_2052F68);
-      *(uint32_t *)(v3 + 184) = 0;
-      *(uint32_t *)(v3 + 188) = 0;
-      *(uint32_t *)(v3 + 192) = 0;
-      *(uint32_t *)(v3 + 200) = 0;
-      *(uint32_t *)(v3 + 204) = 0;
-      *(uint32_t *)(v3 + 216) = 0;
-      *(uint32_t *)(v3 + 220) = 1065353216;
-      *(uint32_t *)(v3 + 208) = v3 + 200;
-      *(uint32_t *)(v3 + 212) = v3 + 200;
-      *(uint32_t *)(v3 + 224) = 0;
-      *(uint8_t *)(v3 + 228) = 0;
-      sub_6740F0(a1, (const void *)(uintptr_t)(v3 + 152));
-      v15 = a1;
-      sub_663A90((int *)v3, (int *)((uint32_t)(uintptr_t)&off_2051DC4));
-      *(uint32_t *)v3 = ((uint32_t)(uintptr_t)&off_2051E0C);
-      *(uint32_t *)(v3 + 152) = ((uint32_t)(uintptr_t)&off_2052090);
-      *(uint32_t *)(v3 + 144) = ((uint32_t)(uintptr_t)&off_2051E9C);
-      *(uint32_t *)(v3 + 148) = 0;
-      v6 = v3 + 152;
+    {
+      auto *vtolBody = static_cast<PhysicsHavokVTOLBody *>(allocHkBlock(sizeof(PhysicsHavokVTOLBody)));
+      rawBody = vtolBody;
+      bodyBase = reinterpret_cast<PhysicsBody *>(reinterpret_cast<uint8_t *>(vtolBody) + 152);
+      PhysicsBody::ConstructBase(bodyBase, world);
+      sub_663A90(reinterpret_cast<int *>(vtolBody), reinterpret_cast<int *>(&off_2051DC4));
+      *reinterpret_cast<void **>(vtolBody) = &off_2051E0C;
+      *reinterpret_cast<void **>(bodyBase) = &off_2052090;
+      *reinterpret_cast<void **>(reinterpret_cast<uint8_t *>(vtolBody) + 144) = &off_2051E9C;
+      vtolBody->m_rigidBody = nullptr;
       break;
+    }
     default:
       return 0;
   }
-  if ( v6 == 0 )
+
+  if ( bodyBase == nullptr )
     return 0;
-  if ( G4_VCALL<uint8_t>(v6, 12, a2, v15) == 0 )
+  if ( !bodyBase->Create(*cinfo) )
   {
-    v3 = 0;
-    G4_VCALL<void>(v6, 4);
+    rawBody = nullptr;
+    delete bodyBase;
   }
-  return v3;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(rawBody));
 }
 
 // ----------------------------------------------------------------------------
@@ -17179,153 +16806,91 @@ LABEL_9:
 // ----------------------------------------------------------------------------
 int sub_6A4E40(int a1, int a2)
 {
-  int *v2;
-  int *v3;
-  int v4;
-  int v6;
-  int *src;
-  int v8;
-  unsigned int v9;
-  int *v10;
-  int v11;
-  int v12;
-  char *v13;
-  int v14;
-  int v15;
-  char *v16;
-  int v17;
-  char *v18;
-  int v19;
-  char *dest;
+  auto *self = reinterpret_cast<PhysicsCollision *>(static_cast<uintptr_t>(a1));
+  const auto *input = reinterpret_cast<const PhysicsCollisionInput *>(static_cast<uintptr_t>(a2));
 
-  v2 = *(int **)(a1 + 4);
-  v3 = *(int **)(a1 + 8);
-  if ( v2 == v3 )
+  auto copyCollisionInput = [](PhysicsCollisionInput *dst, const PhysicsCollisionInput *src) {
+    std::memcpy(dst->m_words00, src->m_words00, sizeof(dst->m_words00));
+    dst->m_contactPoint = src->m_contactPoint;
+    std::memcpy(dst->m_words18, src->m_words18, sizeof(dst->m_words18));
+    dst->m_field30 = src->m_field30;
+    dst->m_field34 = src->m_field34;
+    dst->m_flag38 = src->m_flag38;
+    dst->m_flag39 = src->m_flag39;
+    sub_67E990(
+        reinterpret_cast<uint32_t *>(&dst->m_otherBody),
+        static_cast<int>(reinterpret_cast<uintptr_t>(src->m_otherBody.ptr)));
+  };
+
+  auto **it = static_cast<PhysicsCollisionInput **>(self->m_collisionInputs.m_start);
+  auto **end = static_cast<PhysicsCollisionInput **>(self->m_collisionInputs.m_finish);
+  for ( ; it != end; ++it )
   {
-LABEL_7:
-    v6 = opNew(0x40u);
-    *(uint32_t *)v6 = 0;
-    *(uint32_t *)(v6 + 4) = 0;
-    *(uint32_t *)(v6 + 8) = 0;
-    *(uint32_t *)(v6 + 12) = 0;
-    *(uint32_t *)(v6 + 16) = 0;
-    *(uint32_t *)(v6 + 20) = 0;
-    *(uint32_t *)(v6 + 24) = 0;
-    *(uint32_t *)(v6 + 28) = 0;
-    *(uint32_t *)(v6 + 32) = 0;
-    *(uint32_t *)(v6 + 36) = 0;
-    *(uint32_t *)(v6 + 40) = 0;
-    *(uint32_t *)(v6 + 44) = 0;
-    *(uint32_t *)(v6 + 48) = -1;
-    *(uint32_t *)(v6 + 52) = -1;
-    *(uint8_t *)(v6 + 56) = 0;
-    *(uint8_t *)(v6 + 57) = 0;
-    *(uint32_t *)(v6 + 60) = 0;
-    sub_67E990((uint32_t *)(v6 + 60), 0);
-    *(uint32_t *)v6 = *(uint32_t *)a2;
-    *(uint32_t *)(v6 + 4) = *(uint32_t *)(a2 + 4);
-    *(uint32_t *)(v6 + 8) = *(uint32_t *)(a2 + 8);
-    *(uint32_t *)(v6 + 12) = *(uint32_t *)(a2 + 12);
-    *(uint32_t *)(v6 + 16) = *(uint32_t *)(a2 + 16);
-    *(uint32_t *)(v6 + 20) = *(uint32_t *)(a2 + 20);
-    *(uint32_t *)(v6 + 24) = *(uint32_t *)(a2 + 24);
-    *(uint32_t *)(v6 + 28) = *(uint32_t *)(a2 + 28);
-    *(uint32_t *)(v6 + 32) = *(uint32_t *)(a2 + 32);
-    *(uint32_t *)(v6 + 36) = *(uint32_t *)(a2 + 36);
-    *(uint32_t *)(v6 + 40) = *(uint32_t *)(a2 + 40);
-    *(uint32_t *)(v6 + 44) = *(uint32_t *)(a2 + 44);
-    *(uint32_t *)(v6 + 48) = *(uint32_t *)(a2 + 48);
-    *(uint32_t *)(v6 + 52) = *(uint32_t *)(a2 + 52);
-    *(uint8_t *)(v6 + 56) = *(uint8_t *)(a2 + 56);
-    *(uint8_t *)(v6 + 57) = *(uint8_t *)(a2 + 57);
-    sub_67E990((uint32_t *)(v6 + 60), *(uint32_t *)(a2 + 60));
-    src = *(int **)(a1 + 8);
-    if ( src == *(int **)(a1 + 12) )
+    PhysicsCollisionInput *existing = *it;
+    if ( input->m_contactPoint.x == existing->m_contactPoint.x
+      && existing->m_contactPoint.y == input->m_contactPoint.y
+      && existing->m_contactPoint.z == input->m_contactPoint.z )
     {
-      v9 = ((int32_t)((int)(uintptr_t)(src) - *(uint32_t *)(a1 + 4))) >> 2;
-      v19 = 4;
-      if ( v9 != 0 )
-      {
-        if ( v9 > 2 * v9 || 2 * v9 > 0x3FFFFFFF )
-          v19 = -4;
-        else
-          v19 = 8 * v9;
-      }
-      v17 = ((int32_t)((int)(uintptr_t)(src) - *(uint32_t *)(a1 + 4))) >> 2;
-      dest = (char *)opNew(v19);
-      v10 = (int *)&dest[4 * v17];
-      if ( v10 != nullptr )
-        *v10 = v6;
-      v11 = 0;
-      v12 = ((int32_t)((int)(uintptr_t)(src) - *(uint32_t *)(a1 + 4))) >> 2;
-      if ( v12 != 0 )
-      {
-        v11 = 4 * v12;
-        memmove(dest, *(const void **)(a1 + 4), 4 * v12);
-      }
-      v13 = &dest[v11 + 4];
-      v14 = 0;
-      v15 = ((int32_t)(*(uint32_t *)(a1 + 8) - (int)(uintptr_t)(src))) >> 2;
-      if ( v15 != 0 )
-      {
-        v14 = 4 * v15;
-        v18 = v13;
-        memmove(v13, src, 4 * v15);
-        v13 = v18;
-      }
-      v16 = &v13[v14];
-      if ( *(uint32_t *)(a1 + 4) != 0 )
-        opDelete(*(void **)(a1 + 4));
-      *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(v16);
-      *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(dest);
-      *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(&dest[v19]);
-      return 1;
+      copyCollisionInput(existing, input);
+      return 0;
     }
+  }
+
+  auto *entry = reinterpret_cast<PhysicsCollisionInput *>(
+      static_cast<uintptr_t>(opNew(sizeof(PhysicsCollisionInput))));
+  std::memset(entry, 0, sizeof(PhysicsCollisionInput));
+  entry->m_field30 = -1;
+  entry->m_field34 = -1;
+  entry->m_flag38 = false;
+  entry->m_flag39 = false;
+  entry->m_otherBody.ptr = nullptr;
+  sub_67E990(reinterpret_cast<uint32_t *>(&entry->m_otherBody), 0);
+  copyCollisionInput(entry, input);
+
+  auto **finish = static_cast<PhysicsCollisionInput **>(self->m_collisionInputs.m_finish);
+  auto **endOfStorage = static_cast<PhysicsCollisionInput **>(self->m_collisionInputs.m_endOfStorage);
+  if ( finish != endOfStorage )
+  {
+    if ( finish != nullptr )
+      *finish = entry;
+    self->m_collisionInputs.m_finish = finish + 1;
+    return 1;
+  }
+
+  auto **start = static_cast<PhysicsCollisionInput **>(self->m_collisionInputs.m_start);
+  const size_t oldCount = static_cast<size_t>(finish - start);
+  size_t newCapBytes = sizeof(PhysicsCollisionInput *);
+  if ( oldCount != 0 )
+  {
+    if ( oldCount > 2 * oldCount || 2 * oldCount > 0x3FFFFFFFu )
+      newCapBytes = static_cast<size_t>(-4);
     else
-    {
-      v8 = 0;
-      if ( src != nullptr )
-      {
-        *src = v6;
-        v8 = *(uint32_t *)(a1 + 8);
-      }
-      *(uint32_t *)(a1 + 8) = v8 + 4;
-      return 1;
-    }
+      newCapBytes = 2 * oldCount * sizeof(PhysicsCollisionInput *);
   }
-  else
-  {
-    while ( 1 )
-    {
-      v4 = *v2;
-      if ( *(float *)(a2 + 12) == *(float *)(*v2 + 12)
-        && *(float *)(v4 + 16) == *(float *)(a2 + 16)
-        && *(float *)(v4 + 20) == *(float *)(a2 + 20) )
-      {
-        break;
-      }
-      if ( v3 == ++v2 )
-        goto LABEL_7;
-    }
-    *(uint32_t *)v4 = *(uint32_t *)a2;
-    *(uint32_t *)(v4 + 4) = *(uint32_t *)(a2 + 4);
-    *(uint32_t *)(v4 + 8) = *(uint32_t *)(a2 + 8);
-    *(uint32_t *)(v4 + 12) = *(uint32_t *)(a2 + 12);
-    *(uint32_t *)(v4 + 16) = *(uint32_t *)(a2 + 16);
-    *(uint32_t *)(v4 + 20) = *(uint32_t *)(a2 + 20);
-    *(uint32_t *)(v4 + 24) = *(uint32_t *)(a2 + 24);
-    *(uint32_t *)(v4 + 28) = *(uint32_t *)(a2 + 28);
-    *(uint32_t *)(v4 + 32) = *(uint32_t *)(a2 + 32);
-    *(uint32_t *)(v4 + 36) = *(uint32_t *)(a2 + 36);
-    *(uint32_t *)(v4 + 40) = *(uint32_t *)(a2 + 40);
-    *(uint32_t *)(v4 + 44) = *(uint32_t *)(a2 + 44);
-    *(uint32_t *)(v4 + 48) = *(uint32_t *)(a2 + 48);
-    *(uint32_t *)(v4 + 52) = *(uint32_t *)(a2 + 52);
-    *(uint8_t *)(v4 + 56) = *(uint8_t *)(a2 + 56);
-    *(uint8_t *)(v4 + 57) = *(uint8_t *)(a2 + 57);
-    sub_67E990((uint32_t *)(v4 + 60), *(uint32_t *)(a2 + 60));
-    return 0;
-  }
+
+  auto **newBuf = reinterpret_cast<PhysicsCollisionInput **>(
+      static_cast<uintptr_t>(opNew(newCapBytes)));
+  PhysicsCollisionInput **insertSlot = newBuf + oldCount;
+  if ( insertSlot != nullptr )
+    *insertSlot = entry;
+
+  const size_t prefixCount = static_cast<size_t>(finish - start);
+  if ( prefixCount != 0 )
+    std::memmove(newBuf, start, prefixCount * sizeof(PhysicsCollisionInput *));
+
+  PhysicsCollisionInput **afterInsert = newBuf + prefixCount + 1;
+  const size_t suffixCount = static_cast<size_t>(
+      static_cast<PhysicsCollisionInput **>(self->m_collisionInputs.m_finish) - finish);
+  if ( suffixCount != 0 )
+    std::memmove(afterInsert, finish, suffixCount * sizeof(PhysicsCollisionInput *));
+
+  PhysicsCollisionInput **newFinish = afterInsert + suffixCount;
+  if ( self->m_collisionInputs.m_start != nullptr )
+    opDelete(self->m_collisionInputs.m_start);
+  self->m_collisionInputs.m_start = newBuf;
+  self->m_collisionInputs.m_finish = newFinish;
+  self->m_collisionInputs.m_endOfStorage = reinterpret_cast<uint8_t *>(newBuf) + newCapBytes;
+  return 1;
 }
 
 // ----------------------------------------------------------------------------
@@ -17658,146 +17223,71 @@ int sub_6AA960(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_6AB490(int *a1, uint32_t *a2)
 {
-  int *v2;
-  void **v3;
-  void **v4;
-  void **v5;
-  void *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  int *i;
-  int v10;
-  unsigned int v11;
-  char *dest;
-  int v13;
-  int v14;
-  int *v16;
-  int *v17;
-  int *v18;
-  uint32_t *v19;
-  uint32_t *v20;
-  uint32_t *v21;
-  int v22;
-  int v23;
-  void **v24;
-  void *src;
-  uint32_t *v26;
+  auto *self = reinterpret_cast<PhysicsCollision *>(a1);
+  const auto *inBoxes = reinterpret_cast<const G4VectorRaw *>(a2);
 
-  v2 = a1;
-  v3 = (void **)a1[4];
-  if ( v3 != (void **)a1[5] )
+  auto *dstBegin = static_cast<PhysicsBox *>(self->m_physicsBoxes.m_start);
+  auto *dstEnd = static_cast<PhysicsBox *>(self->m_physicsBoxes.m_finish);
+  for ( PhysicsBox *dstBox = dstBegin; dstBox != dstEnd; ++dstBox )
   {
-    v4 = (void **)a1[4];
-    v24 = v4;
-    v5 = (void **)a1[5];
-    do
-    {
-      v6 = v4[12];
-      *v4 = &off_204A200;
-      if ( v6 != nullptr )
-        opDelete(v6);
-      v4 += 29;
-    }
-    while ( v5 != v4 );
-    v3 = v24;
-    v2 = a1;
+    *reinterpret_cast<void **>(dstBox) = &off_204A200;
+    if ( dstBox->m_entries30.m_start != nullptr )
+      opDelete(dstBox->m_entries30.m_start);
   }
-  v2[5] = (int)(uintptr_t)(v3);
-  v7 = (uint32_t *)*a2;
-  v26 = (uint32_t *)a2[1];
-  if ( 1332920885 * (((int32_t)((int)(uintptr_t)(v26) - *a2)) >> 2) == 0 )
+  self->m_physicsBoxes.m_finish = dstBegin;
+
+  const auto *inBegin = static_cast<const PhysicsBox *>(inBoxes->m_start);
+  const auto *inEnd = static_cast<const PhysicsBox *>(inBoxes->m_finish);
+  if ( inEnd == inBegin )
     return 0;
-  if ( v7 != v26 )
+
+  for ( const PhysicsBox *srcBox = inBegin; srcBox != inEnd; ++srcBox )
   {
-    v8 = (uint32_t *)*a2;
-    for ( i = v2; ; v3 = (void **)i[5] )
+    auto *dstBox = static_cast<PhysicsBox *>(self->m_physicsBoxes.m_finish);
+    if ( dstBox == static_cast<PhysicsBox *>(self->m_physicsBoxes.m_endOfStorage) )
     {
-      if ( (void **)i[6] == v3 )
+      g4_std::vector_PhysicsBox_543af4::M_insert_aux(
+          reinterpret_cast<int *>(&self->m_physicsBoxes),
+          reinterpret_cast<void **>(dstBox),
+          reinterpret_cast<uint32_t *>(const_cast<PhysicsBox *>(srcBox)));
+    }
+    else
+    {
+      if ( dstBox != nullptr )
       {
-        v18 = i;
-        v21 = v7;
-        g4_std::vector_PhysicsBox_543af4::M_insert_aux(i + 4, v3, v8);
-        v7 = v21;
-        i = v18;
-      }
-      else
-      {
-        if ( v3 != nullptr )
+        *reinterpret_cast<void **>(dstBox) = &off_204A200;
+        dstBox->m_flags04 = srcBox->m_flags04;
+        dstBox->m_aabb = srcBox->m_aabb;
+        std::memcpy(dstBox->m_data20, srcBox->m_data20, sizeof(dstBox->m_data20));
+        dstBox->m_entries30 = { nullptr, nullptr, nullptr };
+
+        const auto *srcEntriesStart = static_cast<const uint32_t *>(srcBox->m_entries30.m_start);
+        const auto *srcEntriesFinish = static_cast<const uint32_t *>(srcBox->m_entries30.m_finish);
+        const size_t entryCount = static_cast<size_t>(srcEntriesFinish - srcEntriesStart);
+        uint32_t *newEntries = nullptr;
+        size_t entryBytes = 0;
+        if ( entryCount != 0 )
         {
-          *v3 = &off_204A200;
-          v3[1] = (void *)v8[1];
-          v3[2] = (void *)v8[2];
-          v3[3] = (void *)v8[3];
-          v3[4] = (void *)v8[4];
-          v3[5] = (void *)v8[5];
-          v3[6] = (void *)v8[6];
-          v3[7] = (void *)v8[7];
-          v3[8] = (void *)v8[8];
-          v3[9] = (void *)v8[9];
-          v3[10] = (void *)v8[10];
-          v3[11] = (void *)v8[11];
-          v10 = v8[13] - v8[12];
-          v3[12] = nullptr;
-          v11 = v10 >> 2;
-          v3[13] = nullptr;
-          v3[14] = nullptr;
-          if ( v11 != 0 )
-          {
-            if ( v11 > 0x3FFFFFFF )
-              sub_18FFEE0(v7, i);
-            v16 = i;
-            v19 = v7;
-            v22 = 4 * v11;
-            dest = (char *)opNew(4 * v11);
-            i = v16;
-            v7 = v19;
-          }
-          else
-          {
-            v22 = 0;
-            dest = nullptr;
-          }
-          v3[12] = dest;
-          v3[13] = dest;
-          v3[14] = &dest[v22];
-          src = (void *)v8[12];
-          v23 = 0;
-          v13 = ((int32_t)(v8[13] - (int)(uintptr_t)(src))) >> 2;
-          if ( v13 != 0 )
-          {
-            v17 = i;
-            v23 = 4 * v13;
-            v20 = v7;
-            memmove(dest, src, 4 * v13);
-            v7 = v20;
-            i = v17;
-          }
-          v3[13] = &dest[v23];
-          v3[15] = (void *)v8[15];
-          v3[16] = (void *)v8[16];
-          v3[17] = (void *)v8[17];
-          v3[18] = (void *)v8[18];
-          v3[19] = (void *)v8[19];
-          v3[20] = (void *)v8[20];
-          v3[21] = (void *)v8[21];
-          v3[22] = (void *)v8[22];
-          v3[23] = (void *)v8[23];
-          v3[24] = (void *)v8[24];
-          v3[25] = (void *)v8[25];
-          v3[26] = (void *)v8[26];
-          v3[27] = (void *)v8[27];
-          v3[28] = (void *)v8[28];
-          v14 = i[5];
+          if ( entryCount > 0x3FFFFFFFu )
+            sub_18FFEE0();
+          entryBytes = entryCount * sizeof(uint32_t);
+          newEntries = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(entryBytes)));
         }
-        else
-        {
-          v14 = 0;
-        }
-        i[5] = v14 + 116;
+        dstBox->m_entries30.m_start = newEntries;
+        dstBox->m_entries30.m_finish = newEntries;
+        dstBox->m_entries30.m_endOfStorage = reinterpret_cast<uint8_t *>(newEntries) + entryBytes;
+
+        const size_t copyCount = static_cast<size_t>(
+            static_cast<const uint32_t *>(srcBox->m_entries30.m_finish)
+            - static_cast<const uint32_t *>(srcBox->m_entries30.m_start));
+        const size_t copyBytes = copyCount * sizeof(uint32_t);
+        if ( copyCount != 0 )
+          std::memmove(newEntries, srcBox->m_entries30.m_start, copyBytes);
+        dstBox->m_entries30.m_finish = reinterpret_cast<uint8_t *>(newEntries) + copyBytes;
+
+        std::memcpy(dstBox->m_data3C, srcBox->m_data3C, sizeof(dstBox->m_data3C));
       }
-      v8 += 29;
-      if ( v26 == v8 )
-        break;
+      self->m_physicsBoxes.m_finish = dstBox + 1;
     }
   }
   return 1;

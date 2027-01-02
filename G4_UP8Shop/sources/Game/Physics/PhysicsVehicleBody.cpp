@@ -879,17 +879,22 @@ void PhysicsMotoBody::VerifyLayout()
     struct TailProbe : public PhysicsMotoBody {
         uint8_t m_probe;
     };
+    static_assert(sizeof(PhysicsVehicleStatus) == 0x60, "PhysicsVehicleStatus size mismatch");
     static_assert(sizeof(PhysicsMotoBody) == 0xe0, "PhysicsMotoBody size mismatch");
     static_assert(alignof(PhysicsMotoBody) == 4, "PhysicsMotoBody align mismatch");
     static_assert(offsetof(TailProbe, m_probe) == 0x90, "PhysicsMotoBody nvsize mismatch");
     static_assert(offsetof(PhysicsMotoBody, m_driverInput) == 0x04, "PhysicsMotoBody::m_driverInput offset mismatch");
     static_assert(offsetof(PhysicsMotoBody, m_context) == 0x38, "PhysicsMotoBody::m_context offset mismatch");
-    static_assert(offsetof(PhysicsMotoBody, m_motoFields3C) == 0x3c, "PhysicsMotoBody::m_motoFields3C offset mismatch");
+    static_assert(offsetof(PhysicsMotoBody, m_motoControllerCInfo) == 0x3c, "PhysicsMotoBody::m_motoControllerCInfo offset mismatch");
+    static_assert(offsetof(PhysicsMotoBody, m_motoStabilizerCInfo) == 0x40, "PhysicsMotoBody::m_motoStabilizerCInfo offset mismatch");
     static_assert(offsetof(PhysicsMotoBody, m_motoPtr50) == 0x50, "PhysicsMotoBody::m_motoPtr50 offset mismatch");
     static_assert(offsetof(PhysicsMotoBody, m_motoPtr54) == 0x54, "PhysicsMotoBody::m_motoPtr54 offset mismatch");
-    static_assert(offsetof(PhysicsMotoBody, m_motoFields58) == 0x58, "PhysicsMotoBody::m_motoFields58 offset mismatch");
+    static_assert(offsetof(PhysicsMotoBody, m_motoField58) == 0x58, "PhysicsMotoBody::m_motoField58 offset mismatch");
+    static_assert(offsetof(PhysicsMotoBody, m_steeringScale) == 0x5c, "PhysicsMotoBody::m_steeringScale offset mismatch");
     static_assert(offsetof(PhysicsMotoBody, m_motoFlag6C) == 0x6c, "PhysicsMotoBody::m_motoFlag6C offset mismatch");
-    static_assert(offsetof(PhysicsMotoBody, m_motoFields70) == 0x70, "PhysicsMotoBody::m_motoFields70 offset mismatch");
+    static_assert(offsetof(PhysicsMotoBody, m_wheelieParam) == 0x70, "PhysicsMotoBody::m_wheelieParam offset mismatch");
+    static_assert(offsetof(PhysicsMotoBody, m_motoCInfoVec) == 0x78, "PhysicsMotoBody::m_motoCInfoVec offset mismatch");
+    static_assert(offsetof(PhysicsMotoBody, m_chassisCenterOfMassCm) == 0x84, "PhysicsMotoBody::m_chassisCenterOfMassCm offset mismatch");
 }
 
 // Binary VA: 0x65f030 (C2)
@@ -898,19 +903,22 @@ PhysicsMotoBody::PhysicsMotoBody()
 {
     initDriverInput(m_driverInput);
     m_context = nullptr;
-    for (int i = 0; i < 5; ++i)
-        m_motoFields3C[i] = 0;
+    m_motoControllerCInfo = nullptr;
+    m_motoStabilizerCInfo = nullptr;
+    for (int i = 0; i < 3; ++i)
+        m_motoFields44[i] = 0;
     m_motoPtr50 = nullptr;
     m_motoPtr54 = nullptr;
-    m_motoFields58[0] = 0;
-    m_motoFields58[1] = 1065353216u;  // 1.0f @ +0x5c
-    m_motoFields58[2] = 1065353216u;  // 1.0f @ +0x60
-    m_motoFields58[3] = 0;
-    m_motoFields58[4] = 1065353216u;  // 1.0f @ +0x68
+    m_motoField58 = 0;
+    m_steeringScale = 1.0f;
+    m_leanScale = 1.0f;
+    m_motoField64 = 0;
+    m_throttleScale = 1.0f;
     m_motoFlag6C = false;
-    m_motoFields70[0] = 25;
-    for (int i = 1; i < 8; ++i)
-        m_motoFields70[i] = 0;
+    m_wheelieParam = 25;
+    m_motoField74 = 0;
+    m_motoCInfoVec = G4Vec3f{ 0.0f, 0.0f, 0.0f };
+    m_chassisCenterOfMassCm = G4Vec3f{ 0.0f, 0.0f, 0.0f };
 
     if (G4_VCALL<int>(m_world, 132, "BIKE") == 0)
     {
@@ -1007,13 +1015,14 @@ void PhysicsVTOLBody::VerifyLayout()
     static_assert(alignof(PhysicsVTOLBody) == 4, "PhysicsVTOLBody align mismatch");
     static_assert(offsetof(TailProbe, m_probe) == 0x90, "PhysicsVTOLBody nvsize mismatch");
     static_assert(offsetof(PhysicsVTOLBody, m_driverInput) == 0x04, "PhysicsVTOLBody::m_driverInput offset mismatch");
-    static_assert(offsetof(PhysicsVTOLBody, m_vtolField38) == 0x38, "PhysicsVTOLBody::m_vtolField38 offset mismatch");
+    static_assert(offsetof(PhysicsVTOLBody, m_landingGear) == 0x38, "PhysicsVTOLBody::m_landingGear offset mismatch");
     static_assert(offsetof(PhysicsVTOLBody, m_context) == 0x3c, "PhysicsVTOLBody::m_context offset mismatch");
     static_assert(offsetof(PhysicsVTOLBody, m_vtolFields40) == 0x40, "PhysicsVTOLBody::m_vtolFields40 offset mismatch");
     static_assert(offsetof(PhysicsVTOLBody, m_vtolFlag58) == 0x58, "PhysicsVTOLBody::m_vtolFlag58 offset mismatch");
     static_assert(offsetof(PhysicsVTOLBody, m_vtolFlag59) == 0x59, "PhysicsVTOLBody::m_vtolFlag59 offset mismatch");
     static_assert(offsetof(PhysicsVTOLBody, m_frontDirection) == 0x5c, "PhysicsVTOLBody::m_frontDirection offset mismatch");
-    static_assert(offsetof(PhysicsVTOLBody, m_vtolFields68) == 0x68, "PhysicsVTOLBody::m_vtolFields68 offset mismatch");
+    static_assert(offsetof(PhysicsVTOLBody, m_currentTime) == 0x68, "PhysicsVTOLBody::m_currentTime offset mismatch");
+    static_assert(offsetof(PhysicsVTOLBody, m_rpmRampTime) == 0x7c, "PhysicsVTOLBody::m_rpmRampTime offset mismatch");
 }
 
 // Binary VA: 0x663a90 (C2)
@@ -1021,15 +1030,21 @@ PhysicsVTOLBody::PhysicsVTOLBody()
     : PhysicsVehicleBody()
 {
     initDriverInput(m_driverInput);
-    m_vtolField38 = 0;
+    m_landingGear = nullptr;
     m_context = nullptr;
     for (int i = 0; i < 6; ++i)
         m_vtolFields40[i] = 0;
     m_vtolFlag58 = false;
     m_vtolFlag59 = false;
     m_frontDirection = G4Vec3f{ 0.0f, 0.0f, 0.0f };
-    for (int i = 0; i < 10; ++i)
-        m_vtolFields68[i] = 0;
+    m_currentTime = 0.0f;
+    m_prevStatusTime = 0.0f;
+    m_currentRpm = 0.0f;
+    m_minRpm = 0.0f;
+    m_maxRpm = 0.0f;
+    m_rpmRampTime = 0.0f;
+    for (int i = 0; i < 4; ++i)
+        m_vtolFields80[i] = 0;
 
     if (G4_VCALL<int>(m_world, 132, "VTOL") == 0)
     {

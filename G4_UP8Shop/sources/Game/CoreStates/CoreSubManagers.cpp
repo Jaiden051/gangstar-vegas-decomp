@@ -28,7 +28,7 @@ void SwfManager::VerifyLayout()
     static_assert(offsetof(SwfManager, m_menus) == 0x00, "SwfManager::m_menus");
     static_assert(offsetof(SwfManager, m_menuStack) == 0x28, "SwfManager::m_menuStack");
     static_assert(offsetof(SwfManager, m_needUnload) == 0x34, "SwfManager::m_needUnload");
-    static_assert(offsetof(SwfManager, m_flag35) == 0x35, "SwfManager::m_flag35");
+    static_assert(offsetof(SwfManager, m_isVideoPlayerLoaded) == 0x35, "SwfManager::m_isVideoPlayerLoaded");
     static_assert(offsetof(TailProbe<SwfManager>, m_probe) == 0x36, "SwfManager dsize must be 54");
 }
 
@@ -44,7 +44,7 @@ SwfManager::SwfManager()
     : m_menus{{nullptr, nullptr}, {nullptr, nullptr}, {nullptr, nullptr}, {nullptr, nullptr}, {nullptr, nullptr}}
     , m_menuStack{nullptr, nullptr, nullptr}
     , m_needUnload(false)
-    , m_flag35(false)
+    , m_isVideoPlayerLoaded(false)
 {
 }
 
@@ -212,6 +212,8 @@ void TrailMgr::VerifyLayout()
     static_assert(alignof(G4TrailRaw) == 4, "G4TrailRaw align mismatch");
     static_assert(sizeof(TrailMgr) == 0x288, "TrailMgr size mismatch");
     static_assert(alignof(TrailMgr) == 4, "TrailMgr align mismatch");
+    static_assert(sizeof(G4TrailRaw) == 104, "G4TrailRaw size");
+    static_assert(offsetof(G4TrailRaw, m_vertexBuffer) == 0x5c, "G4TrailRaw::m_vertexBuffer");
     static_assert(offsetof(TrailMgr, m_trails) == 0x04, "TrailMgr::m_trails");
     static_assert(offsetof(TrailMgr, m_trailInUse) == 0x274, "TrailMgr::m_trailInUse");
     static_assert(offsetof(TrailMgr, m_numTrails) == 0x27c, "TrailMgr::m_numTrails");

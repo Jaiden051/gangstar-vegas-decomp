@@ -637,16 +637,18 @@ void DayTime::VerifyLayout()
     static_assert(offsetof(DayTime, m_phase) == 0x08, "DayTime::m_phase");
     static_assert(offsetof(DayTime, m_currentTimeMs) == 0x0c, "DayTime::m_currentTimeMs");
     static_assert(offsetof(DayTime, m_previousTimeMs) == 0x14, "DayTime::m_previousTimeMs");
-    static_assert(offsetof(DayTime, m_timeMs1C) == 0x1c, "DayTime::m_timeMs1C");
-    static_assert(offsetof(DayTime, m_timeMs24) == 0x24, "DayTime::m_timeMs24");
+    static_assert(offsetof(DayTime, m_scaledDeltaTimeMs) == 0x1c, "DayTime::m_scaledDeltaTimeMs");
+    static_assert(offsetof(DayTime, m_rawDeltaTimeMs) == 0x24, "DayTime::m_rawDeltaTimeMs");
     static_assert(offsetof(DayTime, m_timeScale) == 0x2c, "DayTime::m_timeScale");
-    static_assert(offsetof(DayTime, m_flag30) == 0x30, "DayTime::m_flag30");
+    static_assert(offsetof(DayTime, m_isPaused) == 0x30, "DayTime::m_isPaused");
+    static_assert(offsetof(DayTime, m_useFixedHour) == 0x33, "DayTime::m_useFixedHour");
+    static_assert(offsetof(DayTime, m_fixedHour) == 0x34, "DayTime::m_fixedHour");
     static_assert(offsetof(DayTime, m_needLightUpdate) == 0x31, "DayTime::m_needLightUpdate");
     static_assert(offsetof(DayTime, m_skyParams5C) == 0x5c, "DayTime::m_skyParams5C");
     static_assert(offsetof(DayTime, m_sceneNodes) == 0xac, "DayTime::m_sceneNodes");
     static_assert(offsetof(DayTime, m_strD0) == 0xd0, "DayTime::m_strD0");
     static_assert(offsetof(DayTime, m_nodeD4) == 0xd4, "DayTime::m_nodeD4");
-    static_assert(offsetof(DayTime, m_isInitialized) == 0xdd, "DayTime::m_isInitialized");
+    static_assert(offsetof(DayTime, m_forceUpdateOnce) == 0xdd, "DayTime::m_forceUpdateOnce");
     static_assert(offsetof(DayTime, m_fieldEC) == 0xec, "DayTime::m_fieldEC");
     static_assert(offsetof(DayTime, m_fieldF0) == 0xf0, "DayTime::m_fieldF0");
 }

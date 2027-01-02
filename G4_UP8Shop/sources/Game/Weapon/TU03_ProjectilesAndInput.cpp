@@ -14,6 +14,7 @@
 #include "TU03_ProjectilesAndInput.h"
 #include "Game/Audio/SoundEmitter.h"
 #include "Game/Camera/CameraManager.h"
+#include "Game/Character/Character.h"
 #include "Game/Character/NPC.h"
 #include "Game/Character/Player.h"
 #include "Game/CoreStates/CoreAppBridges.h"
@@ -26,6 +27,7 @@
 #include "Game/Entity/Path.h"
 #include "Game/Online/GameplaySingletonManagers.h"
 #include "Game/Online/SmallSingletons.h"
+#include "Game/Physics/PhysicsBodyCharacter.h"
 #include "Game/Rendering/WorldAndRenderManagers.h"
 #include "Game/Vehicle/AirVehicles.h"
 #include "Game/Vehicle/GroundAndWaterVehicles.h"
@@ -37,6 +39,7 @@
 #include "Game/Weapon/WeaponryManager.h"
 #include "Game/Menu/GamepadAndButtonMapping.h"
 
+#include <cstring>
 #include <new>
 extern "C" void g4r_5e9570(void);
 extern "C" void g4r_5a8ab0(void);
@@ -744,87 +747,88 @@ uint32_t * sub_5A8060(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5A8080  (binary VA: 0x5a8080)
-// Original: sub_5A8080
+// Original: TouchScreenBase::onTouchDown
 // ----------------------------------------------------------------------------
 int sub_5A8080(uint32_t *a1, int *a2, int a3)
 {
-  int v3;
-  int result;
-  int v5;
+  auto *self = reinterpret_cast<TouchScreenBase *>(a1);
+  const int16_t *pos = reinterpret_cast<const int16_t *>(a2);
+  const int touchIndex = a3;
 
-  if ( (int32_t)a1[4] < a3 )
+  if ( self->m_maxActiveTouches < touchIndex )
   {
-    v3 = 3;
-    if ( a3 + 1 <= 3 )
-      v3 = a3 + 1;
-    a1[4] = v3;
+    int32_t clampedMax = 3;
+    if ( touchIndex + 1 <= 3 )
+      clampedMax = touchIndex + 1;
+    self->m_maxActiveTouches = clampedMax;
   }
-  result = a1[1] + 44 * a3;
-  if ( *(uint8_t *)(result + 36) == 0 )
+  TouchSlot &slot = self->m_touchSlots[touchIndex];
+  if ( !slot.m_isActive )
   {
-    v5 = *a2;
-    *(uint32_t *)(result + 32) = 0;
-    *(uint32_t *)result = v5;
-    *(uint32_t *)(result + 8) = v5;
-    *(uint32_t *)(result + 28) = 1;
+    const int16_t posX = pos[0];
+    const int16_t posY = pos[1];
+    slot.m_swipeDirection = 0;
+    slot.m_downX = posX;
+    slot.m_downY = posY;
+    slot.m_prevUpdateX = posX;
+    slot.m_prevUpdateY = posY;
+    slot.m_moveCount = 1;
   }
-  *(uint32_t *)(result + 16) = *(uint32_t *)(result + 4);
-  *(uint32_t *)(result + 4) = *a2;
-  *(uint8_t *)(result + 24) = 1;
-  *(uint8_t *)(result + 36) = 1;
-  *(uint32_t *)(result + 20) = a1[2];
-  return result;
+  slot.m_prevEventX = slot.m_curX;
+  slot.m_prevEventY = slot.m_curY;
+  slot.m_curX = pos[0];
+  slot.m_curY = pos[1];
+  slot.m_isPressed = true;
+  slot.m_isActive = true;
+  slot.m_lastEventTime = self->m_lastUpdateTime;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(&slot));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5A80F0  (binary VA: 0x5a80f0)
-// Original: sub_5A80F0
+// Original: TouchScreenBase::onTouchMove
 // ----------------------------------------------------------------------------
 int sub_5A80F0(const void *a1_raw, uint32_t *a2, int a3)
 {
-  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
-  int result;
-  int16_t v4; // di
-  int16_t v5; // si
+  auto *self = const_cast<TouchScreenBase *>(reinterpret_cast<const TouchScreenBase *>(a1_raw));
+  const int16_t *pos = reinterpret_cast<const int16_t *>(a2);
+  TouchSlot &slot = self->m_touchSlots[a3];
 
-  result = *(uint32_t *)(a1 + 4) + 44 * a3;
-  if ( *(uint8_t *)(result + 36) != 0 )
+  if ( slot.m_isActive )
   {
-    v4 = *(uint16_t *)result;
-    *(uint32_t *)(result + 16) = *(uint32_t *)(result + 4);
-    *(uint32_t *)(result + 4) = *a2;
-    v5 = *(uint16_t *)(result + 4);
-    *(uint32_t *)(result + 20) = *(uint32_t *)(a1 + 8);
-    ++*(uint32_t *)(result + 28);
-    if ( (v4 - v5) * (v4 - v5)
-       + (*(int16_t *)(result + 2) - *(int16_t *)(result + 6)) * (*(int16_t *)(result + 2) - *(int16_t *)(result + 6)) > 143
-      && *(uint32_t *)(result + 32) == 0 )
-    {
-      *(uint32_t *)(result + 32) = (v4 < v5) + 1;
-    }
+    const int16_t downX = slot.m_downX;
+    slot.m_prevEventX = slot.m_curX;
+    slot.m_prevEventY = slot.m_curY;
+    slot.m_curX = pos[0];
+    slot.m_curY = pos[1];
+    const int16_t curX = slot.m_curX;
+    slot.m_lastEventTime = self->m_lastUpdateTime;
+    ++slot.m_moveCount;
+    const int dx = downX - curX;
+    const int dy = slot.m_downY - slot.m_curY;
+    if ( dx * dx + dy * dy > 143 && slot.m_swipeDirection == 0 )
+      slot.m_swipeDirection = (downX < curX) ? 2 : 1;
   }
-  return result;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(&slot));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5A8180  (binary VA: 0x5a8180)
-// Original: sub_5A8180
+// Original: TouchScreenBase::onTouchUp
 // ----------------------------------------------------------------------------
 int sub_5A8180(const void *a1_ptr, int a2, int a3)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int result;
-  int v4;
-  int v5;
+  (void)a2;
+  auto *self = const_cast<TouchScreenBase *>(reinterpret_cast<const TouchScreenBase *>(a1_ptr));
+  const int touchIndex = a3;
+  TouchSlot &slot = self->m_touchSlots[touchIndex];
 
-  result = a1;
-  v4 = 44 * a3;
-  *(uint8_t *)(*(uint32_t *)(a1 + 4) + v4 + 36) = 0;
-  *(uint32_t *)(*(uint32_t *)(a1 + 4) + v4 + 40) = -1;
-  v5 = *(uint32_t *)(a1 + 16) - 1;
-  if ( v5 == a3 )
-    *(uint32_t *)(a1 + 16) = v5;
-  return result;
+  slot.m_isActive = false;
+  slot.m_touchId = -1;
+  const int32_t prevMaxTouches = self->m_maxActiveTouches - 1;
+  if ( prevMaxTouches == touchIndex )
+    self->m_maxActiveTouches = prevMaxTouches;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(self));
 }
 
 // ----------------------------------------------------------------------------
@@ -863,203 +867,94 @@ int sub_5A81E0(const void *a1_raw, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5A8200  (binary VA: 0x5a8200)
-// Original: sub_5A8200
+// Original: TouchScreenBase::getTouchDisplacement
 // ----------------------------------------------------------------------------
 uint16_t * sub_5A8200(uint16_t *a1, const void *a2_raw, int a3)
 {
-  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
-  int16_t v3; // si
-  int v4;
-  int16_t v5;
-  uint16_t *result;
+  const auto *self = reinterpret_cast<const TouchScreenBase *>(a2_raw);
+  uint16_t *outDisp = a1;
+  const TouchSlot &slot = self->m_touchSlots[a3];
+  int16_t dispX = 0;
+  int16_t dispY = 0;
 
-  v3 = 0;
-  v4 = *(uint32_t *)(a2 + 4) + 44 * a3;
-  v5 = 0;
-  result = a1;
-  if ( *(uint8_t *)(v4 + 36) != 0 && *(uint8_t *)(v4 + 24) != 0 )
+  if ( slot.m_isActive && slot.m_isPressed )
   {
-    if ( *(uint32_t *)(v4 + 4) == *(uint32_t *)v4 )
+    if ( slot.m_curX == slot.m_downX && slot.m_curY == slot.m_downY )
     {
-      v5 = *(uint16_t *)(v4 + 6) - *(uint16_t *)(v4 + 2);
-      v3 = *(uint16_t *)(v4 + 4) - *(uint16_t *)v4;
+      dispY = static_cast<int16_t>(slot.m_curY - slot.m_downY);
+      dispX = static_cast<int16_t>(slot.m_curX - slot.m_downX);
     }
     else
     {
-      v3 = *(uint16_t *)(v4 + 12);
-      v5 = *(uint16_t *)(v4 + 14);
+      dispX = slot.m_dispX;
+      dispY = slot.m_dispY;
     }
   }
-  *a1 = v3;
-  a1[1] = v5;
-  return result;
+  outDisp[0] = static_cast<uint16_t>(dispX);
+  outDisp[1] = static_cast<uint16_t>(dispY);
+  return outDisp;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5A8260  (binary VA: 0x5a8260)
-// Original: sub_5A8260
+// Original: TouchScreenBase::update
 // ----------------------------------------------------------------------------
 int sub_5A8260(uint32_t *a1, int a2)
 {
-  int result;
-  int16_t v3; // si
-  int v4;
-  int16_t v5; // si
-  int v6;
-  int16_t v7; // si
-  int v8;
-  int16_t v9;
-  int v10;
+  auto *self = reinterpret_cast<TouchScreenBase *>(a1);
+  const int32_t currentTime = a2;
 
-  result = a1[1];
-  a1[2] = a2;
-  if ( *(uint8_t *)(result + 24) != 0 || a2 <= (int32_t)*(uint32_t *)(result + 20) )
+  self->m_lastUpdateTime = currentTime;
+  for ( int i = 0; i < 4; ++i )
   {
-    if ( *(uint8_t *)(result + 36) != 0 )
+    TouchSlot &slot = self->m_touchSlots[i];
+    if ( !slot.m_isPressed && slot.m_lastEventTime < self->m_lastUpdateTime )
     {
-      a1[4] = 1;
-      v3 = *(uint16_t *)(result + 4);
-      *(uint16_t *)(result + 14) = *(uint16_t *)(result + 6) - *(uint16_t *)(result + 10);
-      v4 = *(uint32_t *)(result + 4);
-      *(uint16_t *)(result + 12) = v3 - *(uint16_t *)(result + 8);
-      *(uint32_t *)(result + 8) = v4;
-      result = a1[1];
-      if ( *(uint8_t *)(result + 68) != 0 )
-        goto LABEL_26;
-      goto LABEL_8;
-    }
-  }
-  else if ( *(uint8_t *)(result + 36) != 0 )
-  {
-    *(uint8_t *)(result + 36) = 0;
-    *(uint32_t *)(result + 40) = -1;
-    if ( a1[4] == 0 )
-      a1[4] = -1;
-    result = a1[1];
-  }
-  if ( *(uint8_t *)(result + 68) == 0 )
-  {
-LABEL_8:
-    if ( (int32_t)*(uint32_t *)(result + 64) < (int32_t)a1[2] )
-    {
-      if ( *(uint8_t *)(result + 80) != 0 )
+      if ( slot.m_isActive )
       {
-        *(uint8_t *)(result + 80) = 0;
-        *(uint32_t *)(result + 84) = -1;
-        if ( a1[4] == 1 )
-          a1[4] = 0;
-        result = a1[1];
+        slot.m_isActive = false;
+        slot.m_touchId = -1;
+        if ( self->m_maxActiveTouches == i )
+          self->m_maxActiveTouches = i - 1;
       }
-      goto LABEL_13;
     }
-  }
-LABEL_26:
-  if ( *(uint8_t *)(result + 80) != 0 )
-  {
-    a1[4] = 2;
-    v5 = *(uint16_t *)(result + 48);
-    *(uint16_t *)(result + 58) = *(uint16_t *)(result + 50) - *(uint16_t *)(result + 54);
-    v6 = *(uint32_t *)(result + 48);
-    *(uint16_t *)(result + 56) = v5 - *(uint16_t *)(result + 52);
-    *(uint32_t *)(result + 52) = v6;
-    result = a1[1];
-    if ( *(uint8_t *)(result + 112) != 0 )
-      goto LABEL_28;
-    goto LABEL_14;
-  }
-LABEL_13:
-  if ( *(uint8_t *)(result + 112) == 0 )
-  {
-LABEL_14:
-    if ( (int32_t)*(uint32_t *)(result + 108) < (int32_t)a1[2] )
+    else if ( slot.m_isActive )
     {
-      if ( *(uint8_t *)(result + 124) != 0 )
-      {
-        *(uint8_t *)(result + 124) = 0;
-        *(uint32_t *)(result + 128) = -1;
-        if ( a1[4] == 2 )
-          a1[4] = 1;
-        result = a1[1];
-      }
-      goto LABEL_19;
+      self->m_maxActiveTouches = (i < 3) ? (i + 1) : 3;
+      slot.m_dispY = static_cast<int16_t>(slot.m_curY - slot.m_prevUpdateY);
+      slot.m_dispX = static_cast<int16_t>(slot.m_curX - slot.m_prevUpdateX);
+      slot.m_prevUpdateX = slot.m_curX;
+      slot.m_prevUpdateY = slot.m_curY;
     }
   }
-LABEL_28:
-  if ( *(uint8_t *)(result + 124) != 0 )
-  {
-    a1[4] = 3;
-    v7 = *(uint16_t *)(result + 92);
-    *(uint16_t *)(result + 102) = *(uint16_t *)(result + 94) - *(uint16_t *)(result + 98);
-    v8 = *(uint32_t *)(result + 92);
-    *(uint16_t *)(result + 100) = v7 - *(uint16_t *)(result + 96);
-    *(uint32_t *)(result + 96) = v8;
-    result = a1[1];
-    if ( *(uint8_t *)(result + 156) != 0 )
-      goto LABEL_30;
-    goto LABEL_20;
-  }
-LABEL_19:
-  if ( *(uint8_t *)(result + 156) == 0 )
-  {
-LABEL_20:
-    if ( (int32_t)*(uint32_t *)(result + 152) < (int32_t)a1[2] )
-    {
-      if ( *(uint8_t *)(result + 168) != 0 )
-      {
-        *(uint8_t *)(result + 168) = 0;
-        *(uint32_t *)(result + 172) = -1;
-        if ( a1[4] == 3 )
-          a1[4] = 2;
-      }
-      return result;
-    }
-  }
-LABEL_30:
-  if ( *(uint8_t *)(result + 168) != 0 )
-  {
-    a1[4] = 3;
-    v9 = *(uint16_t *)(result + 136);
-    *(uint16_t *)(result + 146) = *(uint16_t *)(result + 138) - *(uint16_t *)(result + 142);
-    v10 = *(uint32_t *)(result + 136);
-    *(uint16_t *)(result + 144) = v9 - *(uint16_t *)(result + 140);
-    *(uint32_t *)(result + 140) = v10;
-  }
-  return result;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(self->m_touchSlots));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5A84A0  (binary VA: 0x5a84a0)
-// Original: sub_5A84A0
+// Original: TouchScreenBase::isTouchInRect
 // ----------------------------------------------------------------------------
 int sub_5A84A0(const void *a1_raw, float *a2)
 {
-  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
-  int result;
-  int v3;
-  int v4;
-  int i;
-  float v6; // xmm0_4
-  float v7; // xmm1_4
+  const auto *self = reinterpret_cast<const TouchScreenBase *>(a1_raw);
+  const float *rect = a2;
+  const int32_t maxTouches = self->m_maxActiveTouches;
 
-  result = 0;
-  v3 = *(uint32_t *)(a1 + 16);
-  if ( v3 > 0 )
+  if ( maxTouches > 0 )
   {
-    v4 = *(uint32_t *)(a1 + 4);
-    for ( i = 0; i != v3; ++i )
+    for ( int32_t slotIdx = 0; slotIdx != maxTouches; ++slotIdx )
     {
-      v6 = (float)*(int16_t *)(v4 + 4);
-      if ( v6 >= *a2 )
+      const TouchSlot &slot = self->m_touchSlots[slotIdx];
+      const float touchX = static_cast<float>(slot.m_curX);
+      if ( touchX >= rect[0] )
       {
-        v7 = (float)*(int16_t *)(v4 + 6);
-        if ( v7 >= a2[1] && v6 <= a2[2] && v7 <= a2[3] && *(uint8_t *)(v4 + 24) != 0 && *(uint8_t *)(v4 + 36) != 0 )
+        const float touchY = static_cast<float>(slot.m_curY);
+        if ( touchY >= rect[1] && touchX <= rect[2] && touchY <= rect[3] && slot.m_isPressed && slot.m_isActive )
           return 1;
       }
-      v4 += 44;
     }
-    return 0;
   }
-  return result;
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1279,28 +1174,25 @@ int sub_5A8CB0(const void *a1_raw, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5A8CD0  (binary VA: 0x5a8cd0)
-// Original: sub_5A8CD0
+// Original: Projectile::PostLoadProperties
 // ----------------------------------------------------------------------------
 int sub_5A8CD0(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int result;
-  int v2;
+  auto *proj = const_cast<Projectile *>(reinterpret_cast<const Projectile *>(a1_ptr));
 
-  sub_8DD950(a1);
-  result = *(uint32_t *)(a1 + 564);
-  if ( result >= 0 && result < (unsigned int)dword_20D9400 )
+  sub_8DD950(static_cast<int>(reinterpret_cast<uintptr_t>(proj)));
+  const int32_t oid = proj->m_projectileOID;
+  if ( oid >= 0 && static_cast<uint32_t>(oid) < static_cast<uint32_t>(dword_20D9400) )
   {
-    v2 = dword_20D93F0 + 132 * result;
-    *(uint32_t *)(a1 + 600) = *(uint32_t *)(v2 + 44);
-    result = *(uint8_t *)(v2 + 128);
-    *(uint8_t *)(a1 + 604) = result;
+    const uint8_t *projInfo =
+        reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(dword_20D93F0)) + 132 * oid;
+    proj->m_fuseTime = *reinterpret_cast<const float *>(projInfo + 44);
+    const uint8_t explodeOnImpact = *(projInfo + 128);
+    proj->m_explodeOnImpact = (explodeOnImpact != 0);
+    return static_cast<int>(explodeOnImpact);
   }
-  else
-  {
-    *(uint32_t *)(a1 + 564) = -1;
-  }
-  return result;
+  proj->m_projectileOID = -1;
+  return oid;
 }
 
 // ----------------------------------------------------------------------------
@@ -2514,39 +2406,29 @@ void *sub_5AB200()
 
 // ----------------------------------------------------------------------------
 // Function: sub_5AB370  (binary VA: 0x5ab370)
-// Original: sub_5AB370
+// Original: TouchScreenBase::getTouchInRect
 // ----------------------------------------------------------------------------
 int sub_5AB370(const void *a1_raw, float *a2)
 {
-  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
-  int result;
-  int v3;
-  int v4;
-  float v5; // xmm0_4
-  float v6; // xmm1_4
+  const auto *self = reinterpret_cast<const TouchScreenBase *>(a1_raw);
+  const float *rect = a2;
+  const int32_t maxTouches = self->m_maxActiveTouches;
 
-  result = -1;
-  v3 = *(uint32_t *)(a1 + 16);
-  if ( v3 > 0 )
+  if ( maxTouches > 0 )
   {
-    v4 = *(uint32_t *)(a1 + 4);
-    result = 0;
-    while ( 1 )
+    for ( int32_t slotIdx = 0; slotIdx != maxTouches; ++slotIdx )
     {
-      v5 = (float)*(int16_t *)(v4 + 4);
-      if ( v5 >= *a2 )
+      const TouchSlot &slot = self->m_touchSlots[slotIdx];
+      const float touchX = static_cast<float>(slot.m_curX);
+      if ( touchX >= rect[0] )
       {
-        v6 = (float)*(int16_t *)(v4 + 6);
-        if ( v6 >= a2[1] && v5 <= a2[2] && v6 <= a2[3] && *(uint8_t *)(v4 + 24) != 0 && *(uint8_t *)(v4 + 36) != 0 )
-          break;
+        const float touchY = static_cast<float>(slot.m_curY);
+        if ( touchY >= rect[1] && touchX <= rect[2] && touchY <= rect[3] && slot.m_isPressed && slot.m_isActive )
+          return slotIdx;
       }
-      ++result;
-      v4 += 44;
-      if ( result == v3 )
-        return -1;
     }
   }
-  return result;
+  return -1;
 }
 
 // ----------------------------------------------------------------------------
@@ -6623,204 +6505,141 @@ bool sub_5B23D0(int a1, float a2, char a3)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5B2500  (binary VA: 0x5b2500)
-// Original: sub_5B2500
+// Original: Weapon::PostLoadProperties
 // ----------------------------------------------------------------------------
 int sub_5B2500(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  uint32_t *v1;
-  int v2;
-  int v3;
-  int v4;
-  uint32_t *v5;
-  int v6;
-  int v7;
-  int v8;
-  uint32_t *v9;
-  int v10;
-  int v11;
-  int v12;
-  float v13; // xmm1_4
-  float v14; // xmm0_4
-  int result;
-  float v16; // xmm1_4
-  float v17; // xmm0_4
-  int v18;
-  int v19;
-  uint32_t *v20;
-  size_t v21;
-  float v22;
+  auto *weapon = const_cast<Weapon *>(reinterpret_cast<const Weapon *>(a1_ptr));
+  const uint32_t *weaponInfo = reinterpret_cast<const uint32_t *>(
+      static_cast<uintptr_t>(dword_20D7D90) + (static_cast<uint32_t>(weapon->m_weaponInfoID) << 6));
+  weapon->m_weaponFlags = weaponInfo[3];
+  weapon->m_weaponCategory = static_cast<int32_t>(weaponInfo[4]);
+  weapon->m_field208 = static_cast<int32_t>(weaponInfo[6]);
+  const int32_t mountedType = static_cast<int32_t>(weaponInfo[8]);
+  weapon->m_mountedType = mountedType;
 
-  v1 = (uint32_t *)(dword_20D7D90 + (*(uint32_t *)(a1 + 496) << 6));
-  *(uint32_t *)(a1 + 600) = v1[3];
-  *(uint32_t *)(a1 + 500) = v1[4];
-  *(uint32_t *)(a1 + 520) = v1[6];
-  v2 = v1[8];
-  *(uint32_t *)(a1 + 684) = v2;
-  if ( v2 < 0 )
+  IWeaponVFXBehavior *vfxBehavior = nullptr;
+  if ( mountedType < 0 )
   {
-    if ( v1[4] == 9 )
-    {
-      v3 = opNew(0x10u);
-      sub_644460(v3, a1);
-    }
+    if ( weaponInfo[4] == 9 )
+      vfxBehavior = new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(WeaponVFXBehaviorType9))))) WeaponVFXBehaviorType9(weapon);
     else
-    {
-      v3 = opNew(0x10u);
-      sub_643B60(v3, a1);
-    }
-    *(uint32_t *)(a1 + 776) = v3;
+      vfxBehavior = new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(WeaponVFXBehaviorDefault))))) WeaponVFXBehaviorDefault(weapon);
   }
   else
   {
-    v3 = opNew(0x14u);
-    sub_6444D0(v3, a1);
-    *(uint32_t *)(a1 + 776) = v3;
+    vfxBehavior = new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(WeaponVFXBehaviorProjectile))))) WeaponVFXBehaviorProjectile(weapon);
   }
-  *(uint32_t *)(v3 + 8) = a1 + 780;
-  v4 = opNew(0xCu);
-  *(uint8_t *)(v4 + 8) = 1;
-  *(uint8_t *)(v4 + 9) = 0;
-  *(uint32_t *)v4 = v4 - a1;
-  *(uint32_t *)(a1 + 804) = v4;
-  *(uint32_t *)(v4 + 4) = a1 + 808;
-  if ( *(int *)(a1 + 684) < 0 )
+  weapon->m_vfxBehavior = vfxBehavior;
+  vfxBehavior->m_vfxData = &weapon->m_vfxData;
+
+  auto *soundBehavior = reinterpret_cast<WeaponSoundBehavior *>(
+      static_cast<uintptr_t>(opNew(sizeof(WeaponSoundBehavior))));
+  soundBehavior->m_enabled = true;
+  soundBehavior->m_isContinuousPlaying = false;
+  soundBehavior->m_ownerRelOffset = static_cast<int32_t>(
+      reinterpret_cast<intptr_t>(soundBehavior) - reinterpret_cast<intptr_t>(weapon));
+  weapon->m_soundBehavior = soundBehavior;
+  soundBehavior->m_soundData = &weapon->m_soundData;
+
+  IWeaponShootBehavior *shootBehavior = nullptr;
+  if ( weapon->m_mountedType < 0 )
   {
-    if ( *(uint32_t *)(dword_20D7D90 + (*(uint32_t *)(a1 + 496) << 6) + 16) == 5 )
+    const uint32_t shootCategory = *reinterpret_cast<const uint32_t *>(
+        static_cast<uintptr_t>(dword_20D7D90) + (static_cast<uint32_t>(weapon->m_weaponInfoID) << 6) + 16);
+    if ( shootCategory == 5 )
     {
-      v5 = (uint32_t *)opNew(0x54u);
-      sub_636BC0(v5, a1);
-      *(uint32_t *)(a1 + 844) = (uint32_t)(uintptr_t)(v5);
+      shootBehavior = new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(WeaponShootBehaviorType5))))) WeaponShootBehaviorType5(weapon);
     }
     else
     {
-      v10 = *(uint32_t *)(a1 + 600);
-      if ( (v10 & 0x4000) != 0 )
-      {
-        v5 = (uint32_t *)opNew(0x70u);
-        new (v5) WeaponShootBehaviorBeam((void *)(uintptr_t)a1);
-        *(uint32_t *)(a1 + 844) = (uint32_t)(uintptr_t)(v5);
-      }
-      else if ( (v10 & 8) != 0 )
-      {
-        v5 = (uint32_t *)opNew(0x38u);
-        sub_643680(v5, a1);
-        *(uint32_t *)(a1 + 844) = (uint32_t)(uintptr_t)(v5);
-      }
+      const uint32_t weaponFlags = weapon->m_weaponFlags;
+      if ( (weaponFlags & 0x4000u) != 0 )
+        shootBehavior = new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(WeaponShootBehaviorBeam))))) WeaponShootBehaviorBeam(weapon);
+      else if ( (weaponFlags & 8u) != 0 )
+        shootBehavior = new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(WeaponShootBehaviorFlag8))))) WeaponShootBehaviorFlag8(weapon);
+      else if ( (weaponFlags & 4u) != 0 )
+        shootBehavior = new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(WeaponShootBehaviorFlag4))))) WeaponShootBehaviorFlag4(weapon);
       else
-      {
-        if ( (v10 & 4) != 0 )
-        {
-          v5 = (uint32_t *)opNew(0x48u);
-          sub_637630(v5, a1);
-        }
-        else
-        {
-          v5 = (uint32_t *)opNew(0x24u);
-          sub_637270(v5, a1);
-        }
-        *(uint32_t *)(a1 + 844) = (uint32_t)(uintptr_t)(v5);
-      }
+        shootBehavior = new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(WeaponShootBehaviorDefault))))) WeaponShootBehaviorDefault(weapon);
     }
   }
   else
   {
-    v5 = (uint32_t *)opNew(0x34u);
-    sub_637560(v5, a1);
-    *(uint32_t *)(a1 + 844) = (uint32_t)(uintptr_t)(v5);
+    shootBehavior = new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(WeaponShootBehaviorProjectile))))) WeaponShootBehaviorProjectile(weapon);
   }
-  v5[2] = a1 + 848;
-  v6 = dword_20D7D90 + (*(uint32_t *)(a1 + 496) << 6);
-  v7 = *(uint32_t *)(v6 + 16);
-  if ( v7 == 5 )
+  weapon->m_shootBehavior = shootBehavior;
+  shootBehavior->m_shootData = &weapon->m_shootData;
+
+  const uint8_t *weaponInfoForAim = reinterpret_cast<const uint8_t *>(
+      static_cast<uintptr_t>(dword_20D7D90) + (static_cast<uint32_t>(weapon->m_weaponInfoID) << 6));
+  const uint32_t category = *reinterpret_cast<const uint32_t *>(weaponInfoForAim + 16);
+  IWeaponAimBehavior *aimBehavior = nullptr;
+  if ( category == 5 )
   {
-    v9 = (uint32_t *)opNew(0x2Cu);
-    sub_637230(v9, a1);
-    *(uint32_t *)(a1 + 868) = (uint32_t)(uintptr_t)(v9);
+    aimBehavior = new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(WeaponAimBehaviorType5))))) WeaponAimBehaviorType5(weapon);
   }
-  else if ( *(uint8_t *)(v6 + 37) != 0 )
+  else if ( weaponInfoForAim[37] != 0 )
   {
-    v9 = (uint32_t *)opNew(0x24u);
-    new (v9) WeaponAimBehaviorPreset37((void *)(uintptr_t)a1);
-    *(uint32_t *)(a1 + 868) = (uint32_t)(uintptr_t)(v9);
+    aimBehavior = new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(WeaponAimBehaviorPreset37))))) WeaponAimBehaviorPreset37(weapon);
   }
-  else if ( v7 == 9 )
+  else if ( category == 9 )
   {
-    v9 = (uint32_t *)opNew(0x48u);
-    sub_637300(v9, a1);
-    *(uint32_t *)(a1 + 868) = (uint32_t)(uintptr_t)(v9);
+    aimBehavior = new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(WeaponAimBehaviorType9))))) WeaponAimBehaviorType9(weapon);
   }
   else
   {
-    v8 = *(uint32_t *)(a1 + 600);
-    if ( (v8 & 0x4000) != 0 )
-    {
-      v9 = (uint32_t *)opNew(0x24u);
-      new (v9) WeaponAimBehaviorFlag4000((void *)(uintptr_t)a1);
-      *(uint32_t *)(a1 + 868) = (uint32_t)(uintptr_t)(v9);
-    }
-    else if ( (v8 & 8) != 0 )
-    {
-      v9 = (uint32_t *)opNew(0x14u);
-      sub_637600(v9, a1);
-      *(uint32_t *)(a1 + 868) = (uint32_t)(uintptr_t)(v9);
-    }
-    else if ( (v8 & 4) != 0 )
-    {
-      v9 = (uint32_t *)opNew(0x18u);
-      new (v9) WeaponAimBehaviorFlag4((void *)(uintptr_t)a1);
-      *(uint32_t *)(a1 + 868) = (uint32_t)(uintptr_t)(v9);
-    }
+    const uint32_t weaponFlags = weapon->m_weaponFlags;
+    if ( (weaponFlags & 0x4000u) != 0 )
+      aimBehavior = new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(WeaponAimBehaviorFlag4000))))) WeaponAimBehaviorFlag4000(weapon);
+    else if ( (weaponFlags & 8u) != 0 )
+      aimBehavior = new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(WeaponAimBehaviorFlag8))))) WeaponAimBehaviorFlag8(weapon);
+    else if ( (weaponFlags & 4u) != 0 )
+      aimBehavior = new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(WeaponAimBehaviorFlag4))))) WeaponAimBehaviorFlag4(weapon);
+    else if ( weaponInfoForAim[36] != 0 )
+      aimBehavior = new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(WeaponAimBehaviorPreset36))))) WeaponAimBehaviorPreset36(weapon);
     else
-    {
-      if ( *(uint8_t *)(v6 + 36) != 0 )
-      {
-        v9 = (uint32_t *)opNew(0x24u);
-        new (v9) WeaponAimBehaviorPreset36((void *)(uintptr_t)a1);
-      }
-      else
-      {
-        v9 = (uint32_t *)opNew(0x24u);
-        new (v9) WeaponAimBehaviorDefault((void *)(uintptr_t)a1);
-      }
-      *(uint32_t *)(a1 + 868) = (uint32_t)(uintptr_t)(v9);
-    }
+      aimBehavior = new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(WeaponAimBehaviorDefault))))) WeaponAimBehaviorDefault(weapon);
   }
-  v9[2] = a1 + 872;
-  (*(void (**)(uint32_t))(**(uint32_t **)(a1 + 868) + 8))(*(uint32_t *)(a1 + 868));
-  sub_C166A0(a1);
-  v21 = a1 + 504;
-  if ( *(uint32_t *)(a1 + 496) != 0 )
+  weapon->m_aimBehavior = aimBehavior;
+  aimBehavior->m_aimData = &weapon->m_aimData;
+  aimBehavior->vslot2_init();
+
+  sub_C166A0(weapon);
+  G4SecureInt32 *clipSizePtr = &weapon->m_clipSize;
+  int32_t scaledClipSize;
+  if ( weapon->m_weaponInfoID != 0 )
   {
-    v18 = sub_BDEDA0(v21);
-    v22 = sub_5B1C90(a1, 4);
-    v11 = (int)((float)((float)v18 * v22) + 0.5);
+    const int32_t baseClipSize = sub_BDEDA0(clipSizePtr);
+    const float clipSizeScale = static_cast<float>(
+        sub_5B1C90(static_cast<int>(reinterpret_cast<uintptr_t>(weapon)), 4));
+    scaledClipSize = static_cast<int32_t>(static_cast<float>(baseClipSize) * clipSizeScale + 0.5);
   }
   else
   {
-    v11 = sub_BDEDA0(v21);
+    scaledClipSize = sub_BDEDA0(clipSizePtr);
   }
-  sub_BDEE30(a1 + 540, v11);
-  if ( (uint8_t)sub_BDEF50(a1 + 512, 0) != 0 )
+  sub_BDEE30(&weapon->m_clip, scaledClipSize);
+  if ( sub_BDEF50(&weapon->m_maxNumClip, 0) )
   {
-    v19 = sub_BDF100(a1 + 540, a1 + 512);
-    sub_BDEE30(a1 + 524, v19);
+    const int32_t totalMaxAmmo = sub_BDF100(&weapon->m_clip, &weapon->m_maxNumClip);
+    sub_BDEE30(&weapon->m_maxAmmo, totalMaxAmmo);
   }
-  v12 = *(uint32_t *)(a1 + 564);
-  v13 = *(float *)(a1 + 560);
-  v14 = 0.0;
-  *(uint32_t *)(a1 + 568) = (int32_t)*(uint32_t *)(a1 + 576) / v12;
-  result = (int32_t)*(uint32_t *)(a1 + 580) / v12;
-  *(uint32_t *)(a1 + 572) = result;
-  if ( v13 != 0.0 )
-    v14 = 1.0 / v13;
-  *(float *)(a1 + 556) = v14;
-  v16 = *(float *)(a1 + 768);
-  *(float *)(a1 + 644) = *(float *)(a1 + 644) * *(float *)(a1 + 644);
-  v17 = 0.017453292f * *(float *)(a1 + 764);
-  *(float *)(a1 + 768) = v16 * 0.017453292f;
-  *(float *)(a1 + 764) = v17;
-  return result;
+  const int32_t pellets = weapon->m_pellets;
+  const float coneZoomTime = weapon->m_coneZoomTime;
+  float invConeZoomTime = 0.0f;
+  weapon->m_damagePerPellet = weapon->m_damage / pellets;
+  const int32_t npcDamagePerPellet = weapon->m_npcDamage / pellets;
+  weapon->m_npcDamagePerPellet = npcDamagePerPellet;
+  if ( coneZoomTime != 0.0f )
+    invConeZoomTime = 1.0f / coneZoomTime;
+  weapon->m_invConeZoomTime = invConeZoomTime;
+  const float minPitchDeg = weapon->m_inVehicleAimingMinPitch;
+  weapon->m_targetingRange = weapon->m_targetingRange * weapon->m_targetingRange;
+  const float maxPitchRad = 0.017453292f * weapon->m_inVehicleAimingMaxPitch;
+  weapon->m_inVehicleAimingMinPitch = minPitchDeg * 0.017453292f;
+  weapon->m_inVehicleAimingMaxPitch = maxPitchRad;
+  return npcDamagePerPellet;
 }
 
 // ----------------------------------------------------------------------------
@@ -15345,393 +15164,119 @@ int sub_5C21B0(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5C23F0  (binary VA: 0x5c23f0)
-// Original: sub_5C23F0
+// Original: Weapon::DeclareProperties
 // ----------------------------------------------------------------------------
 int sub_5C23F0(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  uint32_t *v2;
-  bool v3;
-  uint32_t *v4;
-  char *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  char *v8;
-  uint32_t *v9;
-  uint32_t *v10;
-  char *v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  char *v14;
-  uint32_t *v15;
-  uint32_t *v16;
-  char *v17;
-  uint32_t *v18;
-  uint32_t *v19;
-  char *v20;
-  uint32_t *v21;
-  uint32_t *v22;
-  char *v23;
-  uint32_t *v24;
-  uint32_t *v25;
-  char *v26;
-  uint32_t *v27;
-  uint32_t *v28;
-  char *v29;
-  uint32_t *v30;
-  uint32_t *v31;
-  char *v32;
-  uint32_t *v33;
-  uint32_t *v34;
-  char *v35;
-  uint32_t *v36;
-  uint32_t *v37;
-  char *v38;
-  uint32_t *v39;
-  uint32_t *v40;
-  char *v41;
-  uint32_t *v42;
-  uint32_t *v43;
-  char *v44;
-  int v45;
-  uint32_t *v46;
-  int v47;
-  uint32_t *v48;
-  int v49;
-  int v50;
-  int v51;
-  int v52;
-  int v53;
-  int v54;
-  int v55;
-  int v56;
-  uint32_t *v57;
-  int v58;
-  uint32_t *v59;
-  char *v60;
-  union { char *v62; char *v63; };
-  union { uint32_t *v64; uint32_t *v65; uint32_t *v66; uint32_t *v67; };
-  char *v68;
-  int v69;
-  alignas(16) int v70;
-  int v71;
-  alignas(8) int v72;
-  int64_t v73 __attribute__((aligned(1)));
-  uint32_t *v74;
-  alignas(8) uint32_t *v75;
-  uint32_t *v76;
-  alignas(16) uint32_t *v77;
-  uint32_t *v78;
-  alignas(8) uint32_t *v79;
-  uint32_t v80[8];
+  auto *weapon = const_cast<Weapon *>(reinterpret_cast<const Weapon *>(a1_ptr));
 
-  sub_C12D00((const void *)(uintptr_t)(a1));
-  sub_5F1C10(a1, "weaponInfoID", a1 + 496, 0);
-  sub_5F1C10(a1, "damageFilterFlags", a1 + 596, 0);
-  sub_5F1C10(a1, "damageFilterFlagsMelee", a1 + 604, 0);
-  sub_5F1C10(a1, "clipSize", a1 + 504, 0);
-  sub_5F1C10(a1, "maxNumClip", a1 + 512, 0);
-  sub_5F1C10(a1, "maxAmmo", a1 + 524, 0);
-  sub_5F1C10(a1, "angle", a1 + 536, 0);
-  sub_5F1C10(a1, "clip", a1 + 540, 0);
-  sub_5F1C10(a1, "radius", a1 + 548, 0);
-  v2 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(a1 + 4) == 0;
-  v4 = v2;
-  *v2 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v5 = "NonEmptyString";
-  else
-    v5 = "coneZoomTime";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v2 + 2), v5, (int)(uintptr_t)(&v69));
-  v4[1] = 560;
-  v4[3] = 0;
-  *v4 = (uint32_t)(uintptr_t)(&off_204A308);
-  sub_A7A910(a1, "coneZoomTime", v4);
-  sub_5F1C10(a1, "damage", a1 + 576, 0);
-  sub_5F1C10(a1, "NPCDamage", a1 + 580, 0);
-  v6 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(a1 + 4) == 0;
-  v7 = v6;
-  *v6 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v8 = "NonEmptyString";
-  else
-    v8 = "collisionVelocityModifier";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v6 + 2), v8, (int)(uintptr_t)(&v69) + 1);
-  v7[1] = 584;
-  *v7 = (uint32_t)(uintptr_t)(&off_204A308);
-  v7[3] = 0;
-  sub_A7A910(a1, "collisionVelocityModifier", v7);
-  sub_5F1C10(a1, "pellets", a1 + 564, 0);
-  sub_5F1C10(a1, "shootfrequency", a1 + 588, 0);
-  sub_5F1C10(a1, "flinchesAnimationSet", a1 + 476, 0);
-  sub_5F1C10(a1, "blocksAnimationSet", a1 + 480, 0);
-  sub_5F1C10(a1, "maleAnimationSet", a1 + 464, 0);
-  sub_5F1C10(a1, "femaleAnimationSet", a1 + 460, 0);
-  sub_5F1C10(a1, "copAnimationSet", a1 + 468, 0);
-  sub_5F1C10(a1, "coverAnimationSet", a1 + 472, 0);
-  sub_5F1C10(a1, "playerAnimationSet", a1 + 484, 0);
-  sub_5F1C10(a1, "playerCoverAnimationSet", a1 + 488, 0);
-  v9 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(a1 + 4) == 0;
-  v10 = v9;
-  *v9 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v11 = "NonEmptyString";
-  else
-    v11 = "weaponReloadTime";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v9 + 2), v11, (int)(uintptr_t)(&v70));
-  v10[1] = 656;
-  v10[3] = 0;
-  *v10 = (uint32_t)(uintptr_t)(&off_204A3C8);
-  sub_A7A910(a1, "weaponReloadTime", v10);
-  v12 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(a1 + 4) == 0;
-  v13 = v12;
-  *v12 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v14 = "NonEmptyString";
-  else
-    v14 = "yawLimit";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v12 + 2), v14, (int)(uintptr_t)(&v70) + 1);
-  v13[1] = 688;
-  *v13 = (uint32_t)(uintptr_t)(&off_204A308);
-  v13[3] = 0;
-  sub_A7A910(a1, "yawLimit", v13);
-  v15 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(a1 + 4) == 0;
-  v16 = v15;
-  *v15 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v17 = "NonEmptyString";
-  else
-    v17 = "pitchLimitDown";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v15 + 2), v17, (int)(uintptr_t)(&v70) + 2);
-  v16[1] = 696;
-  *v16 = (uint32_t)(uintptr_t)(&off_204A308);
-  v16[3] = 0;
-  sub_A7A910(a1, "pitchLimitDown", v16);
-  v18 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(a1 + 4) == 0;
-  v19 = v18;
-  *v18 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v20 = "NonEmptyString";
-  else
-    v20 = "pitchLimitUp";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v18 + 2), v20, (int)(uintptr_t)(&v70) + 3);
-  v19[1] = 692;
-  *v19 = (uint32_t)(uintptr_t)(&off_204A308);
-  v19[3] = 0;
-  sub_A7A910(a1, "pitchLimitUp", v19);
-  v21 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(a1 + 4) == 0;
-  v22 = v21;
-  *v21 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v23 = "NonEmptyString";
-  else
-    v23 = "pitchSpeed";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v21 + 2), v23, (int)(uintptr_t)(&v71));
-  v22[1] = 704;
-  *v22 = (uint32_t)(uintptr_t)(&off_204A308);
-  v22[3] = 0;
-  sub_A7A910(a1, "pitchSpeed", v22);
-  v24 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(a1 + 4) == 0;
-  v25 = v24;
-  *v24 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v26 = "NonEmptyString";
-  else
-    v26 = "rotationSpeed";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v24 + 2), v26, (int)(uintptr_t)(&v71) + 1);
-  v25[1] = 700;
-  *v25 = (uint32_t)(uintptr_t)(&off_204A308);
-  v25[3] = 0;
-  sub_A7A910(a1, "rotationSpeed", v25);
-  sub_5F1C10(a1, "ammoType", a1 + 592, 0);
-  sub_5F1C10(a1, "damageInfoID", a1 + 608, 0);
-  sub_5F1C10(a1, "meleeDamage", a1 + 620, 0);
-  sub_5F1C10(a1, "meleeFierceDamage", a1 + 624, 0);
-  sub_5F1C10(a1, "NPCMeleeDamage", a1 + 628, 0);
-  sub_5F1C10(a1, "NPCMeleeFierceDamage", a1 + 632, 0);
-  sub_5F1C10(a1, "meleeDamageInfoID", a1 + 616, 0);
-  sub_5F1C10(a1, "meleeRange", a1 + 640, 0);
-  v27 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(a1 + 4) == 0;
-  v28 = v27;
-  *v27 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v29 = "NonEmptyString";
-  else
-    v29 = "shootSoundIsVXN";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v27 + 2), v29, (int)(uintptr_t)(&v71) + 2);
-  v28[1] = 668;
-  *((uint8_t *)v28 + 12) = 0;
-  *v28 = (uint32_t)(uintptr_t)(&off_204A448);
-  sub_A7A910(a1, "shootSoundIsVXN", v28);
-  v30 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(a1 + 4) == 0;
-  v31 = v30;
-  *v30 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v32 = "NonEmptyString";
-  else
-    v32 = "targetingRange";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v30 + 2), v32, (int)(uintptr_t)(&v71) + 3);
-  v31[1] = 644;
-  *v31 = (uint32_t)(uintptr_t)(&off_204A308);
-  v31[3] = 0;
-  sub_A7A910(a1, "targetingRange", v31);
-  sub_5F1C10(a1, "threatFactor", a1 + 648, 0);
-  sub_5F1C10(a1, "statCounter_KillWeapon", a1 + 672, -1);
-  v33 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(a1 + 4) == 0;
-  v34 = v33;
-  *v33 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v35 = "NonEmptyString";
-  else
-    v35 = "ragdollImpulseStrenght";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v33 + 2), v35, (int)(uintptr_t)(&v72));
-  v34[1] = 676;
-  *v34 = (uint32_t)(uintptr_t)(&off_204A308);
-  v34[3] = 1101004800;
-  sub_A7A910(a1, "ragdollImpulseStrenght", v34);
-  v36 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(a1 + 4) == 0;
-  v37 = v36;
-  *v36 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v38 = "NonEmptyString";
-  else
-    v38 = "ragdollImpulseDuration";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v36 + 2), v38, (int)(uintptr_t)(&v72) + 1);
-  v37[1] = 680;
-  *v37 = (uint32_t)(uintptr_t)(&off_204A308);
-  v37[3] = 1128792064;
-  sub_A7A910(a1, "ragdollImpulseDuration", v37);
-  v39 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(a1 + 4) == 0;
-  v40 = v39;
-  *v39 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v41 = "NonEmptyString";
-  else
-    v41 = "InVehicleAimingMinPitch";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v39 + 2), v41, (int)(uintptr_t)(&v72) + 2);
-  v40[1] = 768;
-  *v40 = (uint32_t)(uintptr_t)(&off_204A308);
-  v40[3] = 0;
-  sub_A7A910(a1, "InVehicleAimingMinPitch", v40);
-  v42 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(a1 + 4) == 0;
-  v43 = v42;
-  *v42 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v44 = "NonEmptyString";
-  else
-    v44 = "InVehicleAimingMaxPitch";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v42 + 2), v44, (int)(uintptr_t)(&v72) + 3);
-  v43[1] = 764;
-  *v43 = (uint32_t)(uintptr_t)(&off_204A308);
-  v43[3] = 0;
-  sub_A7A910(a1, "InVehicleAimingMaxPitch", v43);
-  sub_5F1C10(*(uint32_t *)(a1 + 780), "muzzleFlashVFX", a1 + 784, -1);
-  sub_5F1C10(*(uint32_t *)(a1 + 780), "trailVFX", a1 + 796, -1);
-  sub_5F1C10(*(uint32_t *)(a1 + 780), "fireVFX", a1 + 800, -1);
-  v45 = *(uint32_t *)(a1 + 780);
-  v46 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(v45 + 4) == 0;
-  *v46 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v62 = "NonEmptyString";
-  else
-    v62 = "trailVFXScaleToTarget";
-  v64 = v46;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v46 + 2), v62, (int)(uintptr_t)(&v73));
-  v64[1] = a1 + 788 - v45;
-  *((uint8_t *)v64 + 12) = 0;
-  *v64 = (uint32_t)(uintptr_t)(&off_204A448);
-  sub_A7A910(v45, "trailVFXScaleToTarget", v64);
-  v47 = *(uint32_t *)(a1 + 780);
-  v48 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(v47 + 4) == 0;
-  *v48 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v63 = "NonEmptyString";
-  else
-    v63 = "trailVFXDefaultLength";
-  v65 = v48;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v48 + 2), v63, (int)(uintptr_t)(&v73) + 1);
-  v65[1] = a1 + 792 - v47;
-  *v65 = (uint32_t)(uintptr_t)(&off_204A308);
-  v65[3] = 1092616192;
-  sub_A7A910(v47, "trailVFXDefaultLength", v65);
-  v49 = *(uint32_t *)(a1 + 808);
-  HIDWORD(v73) = (uint32_t)(uintptr_t)(&dword_213B814);
-  sub_5A9A00((const void *)(uintptr_t)(v49), "shootSound", (const void *)(uintptr_t)(a1 + 812), (const void *)((uintptr_t)(&v73) + 4));
-  g4_std::string::Destroy((char *)&v73 + 4);
-  v50 = *(uint32_t *)(a1 + 808);
-  v74 = &dword_213B814;
-  sub_5A9A00((const void *)(uintptr_t)(v50), "tailSound", (const void *)(uintptr_t)(a1 + 816), (const void *)(uintptr_t)(&v74));
-  g4_std::string::Destroy(&v74);
-  v51 = *(uint32_t *)(a1 + 808);
-  v75 = &dword_213B814;
-  sub_5A9A00((const void *)(uintptr_t)(v51), "reloadSound", (const void *)(uintptr_t)(a1 + 820), (const void *)(uintptr_t)(&v75));
-  g4_std::string::Destroy(&v75);
-  v52 = *(uint32_t *)(a1 + 808);
-  v76 = &dword_213B814;
-  sub_5A9A00((const void *)(uintptr_t)(v52), "npcReloadSound", (const void *)(uintptr_t)(a1 + 824), (const void *)(uintptr_t)(&v76));
-  g4_std::string::Destroy(&v76);
-  v53 = *(uint32_t *)(a1 + 808);
-  v77 = &dword_213B814;
-  sub_5A9A00((const void *)(uintptr_t)(v53), "drySound", (const void *)(uintptr_t)(a1 + 832), (const void *)(uintptr_t)(&v77));
-  g4_std::string::Destroy(&v77);
-  v54 = *(uint32_t *)(a1 + 808);
-  v78 = &dword_213B814;
-  sub_5A9A00((const void *)(uintptr_t)(v54), "npcShootSound", (const void *)(uintptr_t)(a1 + 828), (const void *)(uintptr_t)(&v78));
-  g4_std::string::Destroy(&v78);
-  v55 = *(uint32_t *)(a1 + 808);
-  v79 = &dword_213B814;
-  sub_5A9A00((const void *)(uintptr_t)(v55), "npcTailSound", (const void *)(uintptr_t)(a1 + 836), (const void *)(uintptr_t)(&v79));
-  g4_std::string::Destroy(&v79);
-  v56 = *(uint32_t *)(a1 + 808);
-  v57 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(v56 + 4) == 0;
-  *v57 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v68 = "NonEmptyString";
-  else
-    v68 = "continuousShoot";
-  v66 = v57;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v57 + 2), v68, (int)(uintptr_t)(&v73) + 2);
-  v66[1] = a1 + 840 - v56;
-  *v66 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v66 + 12) = 0;
-  sub_A7A910(v56, "continuousShoot", v66);
-  v80[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-  sub_5A9A00((const void *)(uintptr_t)(*(uint32_t *)(a1 + 848)), "projectilePrimitive", (const void *)(uintptr_t)(a1 + 852), (const void *)(uintptr_t)(v80));
-  g4_std::string::Destroy(v80);
-  sub_5F1C10(*(uint32_t *)(a1 + 848), "projectilePoolSize", a1 + 856, 100);
-  v58 = *(uint32_t *)(a1 + 848);
-  v59 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(v58 + 4) == 0;
-  *v59 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v60 = "NonEmptyString";
-  else
-    v60 = "projectileMaxLifeTime";
-  v67 = v59;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v59 + 2), v60, (int)(uintptr_t)(&v73) + 3);
-  v67[1] = a1 + 860 - v58;
-  *v67 = (uint32_t)(uintptr_t)(&off_204A3C8);
-  v67[3] = 0;
-  sub_A7A910(v58, "projectileMaxLifeTime", v67);
-  sub_5F1C10(*(uint32_t *)(a1 + 848), "mountedWeaponID", a1 + 864, 0);
-  return sub_5F1CC0(a1 + 872);
+  auto registerFloatProp = [](XmlMap *owner, const char *name, const void *fieldPtr, float defaultVal) {
+    auto *prop = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x10u)));
+    prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
+    const char *label = owner->m_alwaysNeedSymbols ? name : "NonEmptyString";
+    g4_std::string::construct_from_cstr(prop + 2, const_cast<char *>(label));
+    prop[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(fieldPtr) - reinterpret_cast<uintptr_t>(owner));
+    prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A308));
+    std::memcpy(prop + 3, &defaultVal, sizeof(float));
+    sub_A7A910(owner, name, prop);
+  };
+
+  auto registerUint32Prop = [](XmlMap *owner, const char *name, const void *fieldPtr, uint32_t defaultVal) {
+    auto *prop = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x10u)));
+    prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
+    const char *label = owner->m_alwaysNeedSymbols ? name : "NonEmptyString";
+    g4_std::string::construct_from_cstr(prop + 2, const_cast<char *>(label));
+    prop[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(fieldPtr) - reinterpret_cast<uintptr_t>(owner));
+    prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A3C8));
+    prop[3] = defaultVal;
+    sub_A7A910(owner, name, prop);
+  };
+
+  auto registerBoolProp = [](XmlMap *owner, const char *name, const void *fieldPtr, bool defaultVal) {
+    auto *prop = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x10u)));
+    prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
+    const char *label = owner->m_alwaysNeedSymbols ? name : "NonEmptyString";
+    g4_std::string::construct_from_cstr(prop + 2, const_cast<char *>(label));
+    prop[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(fieldPtr) - reinterpret_cast<uintptr_t>(owner));
+    *(reinterpret_cast<uint8_t *>(prop) + 12) = defaultVal ? 1u : 0u;
+    prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A448));
+    sub_A7A910(owner, name, prop);
+  };
+
+  auto registerStringProp = [](XmlMap *owner, const char *name, G4CowStringSlot *fieldPtr) {
+    G4CowStringSlot emptyDefault{ reinterpret_cast<char *>(&dword_213B814) };
+    sub_5A9A00(owner, const_cast<char *>(name), fieldPtr, &emptyDefault);
+    g4_std::string::Destroy(&emptyDefault);
+  };
+
+  sub_C12D00(weapon);
+  sub_5F1C10(weapon, "weaponInfoID", &weapon->m_weaponInfoID, 0);
+  sub_5F1C10(weapon, "damageFilterFlags", &weapon->m_damageFilterFlags, 0);
+  sub_5F1C10(weapon, "damageFilterFlagsMelee", &weapon->m_damageFilterFlagsMelee, 0);
+  sub_5F1C10(weapon, "clipSize", &weapon->m_clipSize, 0);
+  sub_5F1C10(weapon, "maxNumClip", &weapon->m_maxNumClip, 0);
+  sub_5F1C10(weapon, "maxAmmo", &weapon->m_maxAmmo, 0);
+  sub_5F1C10(weapon, "angle", &weapon->m_angle, 0);
+  sub_5F1C10(weapon, "clip", &weapon->m_clip, 0);
+  sub_5F1C10(weapon, "radius", &weapon->m_radius, 0);
+  registerFloatProp(weapon, "coneZoomTime", &weapon->m_coneZoomTime, 0.0f);
+  sub_5F1C10(weapon, "damage", &weapon->m_damage, 0);
+  sub_5F1C10(weapon, "NPCDamage", &weapon->m_npcDamage, 0);
+  registerFloatProp(weapon, "collisionVelocityModifier", &weapon->m_collisionVelocityModifier, 0.0f);
+  sub_5F1C10(weapon, "pellets", &weapon->m_pellets, 0);
+  sub_5F1C10(weapon, "shootfrequency", &weapon->m_shootFrequency, 0);
+  sub_5F1C10(weapon, "flinchesAnimationSet", &weapon->m_flinchesAnimationSet, 0);
+  sub_5F1C10(weapon, "blocksAnimationSet", &weapon->m_blocksAnimationSet, 0);
+  sub_5F1C10(weapon, "maleAnimationSet", &weapon->m_maleAnimationSet, 0);
+  sub_5F1C10(weapon, "femaleAnimationSet", &weapon->m_femaleAnimationSet, 0);
+  sub_5F1C10(weapon, "copAnimationSet", &weapon->m_copAnimationSet, 0);
+  sub_5F1C10(weapon, "coverAnimationSet", &weapon->m_coverAnimationSet, 0);
+  sub_5F1C10(weapon, "playerAnimationSet", &weapon->m_playerAnimationSet, 0);
+  sub_5F1C10(weapon, "playerCoverAnimationSet", &weapon->m_playerCoverAnimationSet, 0);
+  registerUint32Prop(weapon, "weaponReloadTime", &weapon->m_weaponReloadTime, 0u);
+  registerFloatProp(weapon, "yawLimit", &weapon->m_yawLimit, 0.0f);
+  registerFloatProp(weapon, "pitchLimitDown", &weapon->m_pitchLimitDown, 0.0f);
+  registerFloatProp(weapon, "pitchLimitUp", &weapon->m_pitchLimitUp, 0.0f);
+  registerFloatProp(weapon, "pitchSpeed", &weapon->m_pitchSpeed, 0.0f);
+  registerFloatProp(weapon, "rotationSpeed", &weapon->m_rotationSpeed, 0.0f);
+  sub_5F1C10(weapon, "ammoType", &weapon->m_ammoType, 0);
+  sub_5F1C10(weapon, "damageInfoID", &weapon->m_damageInfoID, 0);
+  sub_5F1C10(weapon, "meleeDamage", &weapon->m_meleeDamage, 0);
+  sub_5F1C10(weapon, "meleeFierceDamage", &weapon->m_meleeFierceDamage, 0);
+  sub_5F1C10(weapon, "NPCMeleeDamage", &weapon->m_npcMeleeDamage, 0);
+  sub_5F1C10(weapon, "NPCMeleeFierceDamage", &weapon->m_npcMeleeFierceDamage, 0);
+  sub_5F1C10(weapon, "meleeDamageInfoID", &weapon->m_meleeDamageInfoID, 0);
+  sub_5F1C10(weapon, "meleeRange", &weapon->m_meleeRange, 0);
+  registerBoolProp(weapon, "shootSoundIsVXN", &weapon->m_shootSoundIsVXN, false);
+  registerFloatProp(weapon, "targetingRange", &weapon->m_targetingRange, 0.0f);
+  sub_5F1C10(weapon, "threatFactor", &weapon->m_threatFactor, 0);
+  sub_5F1C10(weapon, "statCounter_KillWeapon", &weapon->m_statCounterKillWeapon, -1);
+  registerFloatProp(weapon, "ragdollImpulseStrenght", &weapon->m_ragdollImpulseStrength, 20.0f);
+  registerFloatProp(weapon, "ragdollImpulseDuration", &weapon->m_ragdollImpulseDuration, 200.0f);
+  registerFloatProp(weapon, "InVehicleAimingMinPitch", &weapon->m_inVehicleAimingMinPitch, 0.0f);
+  registerFloatProp(weapon, "InVehicleAimingMaxPitch", &weapon->m_inVehicleAimingMaxPitch, 0.0f);
+
+  sub_5F1C10(weapon->m_vfxData.m_owner, "muzzleFlashVFX", &weapon->m_vfxData.m_muzzleFlashVFX, -1);
+  sub_5F1C10(weapon->m_vfxData.m_owner, "trailVFX", &weapon->m_vfxData.m_trailVFX, -1);
+  sub_5F1C10(weapon->m_vfxData.m_owner, "fireVFX", &weapon->m_vfxData.m_fireVFX, -1);
+  registerBoolProp(weapon->m_vfxData.m_owner, "trailVFXScaleToTarget", &weapon->m_vfxData.m_trailVFXScaleToTarget, false);
+  registerFloatProp(weapon->m_vfxData.m_owner, "trailVFXDefaultLength", &weapon->m_vfxData.m_trailVFXDefaultLength, 10.0f);
+
+  registerStringProp(weapon->m_soundData.m_owner, "shootSound", &weapon->m_soundData.m_shootSound);
+  registerStringProp(weapon->m_soundData.m_owner, "tailSound", &weapon->m_soundData.m_tailSound);
+  registerStringProp(weapon->m_soundData.m_owner, "reloadSound", &weapon->m_soundData.m_reloadSound);
+  registerStringProp(weapon->m_soundData.m_owner, "npcReloadSound", &weapon->m_soundData.m_npcReloadSound);
+  registerStringProp(weapon->m_soundData.m_owner, "drySound", &weapon->m_soundData.m_drySound);
+  registerStringProp(weapon->m_soundData.m_owner, "npcShootSound", &weapon->m_soundData.m_npcShootSound);
+  registerStringProp(weapon->m_soundData.m_owner, "npcTailSound", &weapon->m_soundData.m_npcTailSound);
+  registerBoolProp(weapon->m_soundData.m_owner, "continuousShoot", &weapon->m_soundData.m_continuousShoot, false);
+
+  registerStringProp(weapon->m_shootData.m_owner, "projectilePrimitive", &weapon->m_shootData.m_projectilePrimitive);
+  sub_5F1C10(weapon->m_shootData.m_owner, "projectilePoolSize", &weapon->m_shootData.m_projectilePoolSize, 100);
+  registerUint32Prop(weapon->m_shootData.m_owner, "projectileMaxLifeTime", &weapon->m_shootData.m_projectileMaxLifeTime, 0u);
+  sub_5F1C10(weapon->m_shootData.m_owner, "mountedWeaponID", &weapon->m_shootData.m_mountedWeaponID, 0);
+
+  return sub_5F1CC0(&weapon->m_aimData);
 }
 
 // ----------------------------------------------------------------------------
@@ -17985,67 +17530,28 @@ int sub_5C6B50(int a1, glf::Gamepad::Self *a2, std::map<int,bool> *a3, std::map<
 
 // ----------------------------------------------------------------------------
 // Function: sub_5C8360  (binary VA: 0x5c8360)
-// Original: sub_5C8360
+// Original: TouchScreenBase::getTouchIDList
 // ----------------------------------------------------------------------------
 std::list<long, GameAllocator<long>> * sub_5C8360(std::list<long, GameAllocator<long>> *a1, const void *a2_ptr)
 {
-  int a2 = (int)(uintptr_t)a2_ptr;
-  uint8_t *v2;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
+  const auto *self = reinterpret_cast<const TouchScreenBase *>(a2_ptr);
+  std::list<long, GameAllocator<long>> *outList = a1;
 
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(a1);
-  *((uint32_t *)a1 + 1) = (uint32_t)(uintptr_t)(a1);
-  v2 = *(uint8_t **)(a2 + 4);
-  if ( v2[36] != 0 )
+  auto *sentinel = reinterpret_cast<G4ListRaw *>(outList);
+  sentinel->m_next = sentinel;
+  sentinel->m_prev = sentinel;
+  for ( uint32_t slotIdx = 0; slotIdx < 4; ++slotIdx )
   {
-    v4 = sub_4EB830(0xCu);
-    if ( v4 != -8 )
-      *(uint32_t *)(v4 + 8) = 0;
-    sub_1901920(v4, a1);
-    v2 = *(uint8_t **)(a2 + 4);
-    if ( v2[80] == 0 )
+    if ( self->m_touchSlots[slotIdx].m_isActive )
     {
-LABEL_3:
-      if ( v2[124] == 0 )
-        goto LABEL_4;
-      goto LABEL_12;
+      const int node = sub_4EB830(0xCu);
+      if ( node != -8 )
+        *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node) + 8) = slotIdx;
+      sub_1901920(node, outList);
     }
   }
-  else if ( v2[80] == 0 )
-  {
-    goto LABEL_3;
-  }
-  v5 = sub_4EB830(0xCu);
-  if ( v5 != -8 )
-    *(uint32_t *)(v5 + 8) = 1;
-  sub_1901920(v5, a1);
-  v2 = *(uint8_t **)(a2 + 4);
-  if ( v2[124] == 0 )
-  {
-LABEL_4:
-    if ( v2[168] == 0 )
-      goto LABEL_5;
-    goto LABEL_15;
-  }
-LABEL_12:
-  v6 = sub_4EB830(0xCu);
-  if ( v6 != -8 )
-    *(uint32_t *)(v6 + 8) = 2;
-  sub_1901920(v6, a1);
-  if ( *(uint8_t *)(*(uint32_t *)(a2 + 4) + 168) != 0 )
-  {
-LABEL_15:
-    v7 = sub_4EB830(0xCu);
-    if ( v7 != -8 )
-      *(uint32_t *)(v7 + 8) = 3;
-    sub_1901920(v7, a1);
-  }
-LABEL_5:
-  g4_std::list_long_GameAllocator_long_641aa5::sort(a1);
-  return a1;
+  g4_std::list_long_GameAllocator_long_641aa5::sort(outList);
+  return outList;
 }
 
 // ----------------------------------------------------------------------------
@@ -18697,69 +18203,76 @@ unsigned int sub_5CC960(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5CD2F0  (binary VA: 0x5cd2f0)
+// Original: Projectile::Explode
 // Hand-ported from x86 disassembly (Hex-Rays fails on this function's stack
 // analysis). Thrown-weapon detonation: explosion VFX, noise event, sound,
-// area damage (Thrown_Damage / Thrown_Range), kill-count stats, then slot 104.
+// area damage (Thrown_Damage / Thrown_Range), kill-count stats, then disable().
 // ----------------------------------------------------------------------------
 int sub_5CD2F0(int a1)
 {
-  typedef void (*PosFn)(float *, int);
-  int obj = *(int *)(a1 + 0x284);
-  if ( obj != 0 )
+  auto *proj = reinterpret_cast<Projectile *>(static_cast<uintptr_t>(a1));
+  LevelObject *vfxObj = proj->m_vfxHandle.ptr;
+  if ( vfxObj != nullptr )
   {
-    *(uint8_t *)(obj + 0xE4) = 1;
-    *(uint32_t *)(*(int *)(a1 + 0x284) + 0x5C) = 1;
-    *(uint32_t *)(*(int *)(a1 + 0x284) + 0x5C) = 1;
-    sub_7B02E0(*(uint32_t **)(a1 + 0x284));
+    *(reinterpret_cast<uint8_t *>(vfxObj) + 0xE4) = 1;
+    *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(proj->m_vfxHandle.ptr) + 0x5C) = 1;
+    *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(proj->m_vfxHandle.ptr) + 0x5C) = 1;
+    sub_7B02E0(reinterpret_cast<uint32_t *>(proj->m_vfxHandle.ptr));
   }
-  float pos[3];
-  ((PosFn)(*(void ***)a1)[0x34 / 4])(pos, a1);
-  int e = dword_20D93F0 + 132 * *(int *)(a1 + 0x234);
-  pos[2] = pos[2] + 10.0f;
+
+  G4Vec3f pos = proj->GetPosition();
+  const uint8_t *projInfo =
+      reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(dword_20D93F0)) + 132 * proj->m_projectileOID;
+  pos.z += 10.0f;
   uint32_t ev[8];
-  memcpy(&ev[0], &pos[0], 4);
-  memcpy(&ev[1], &pos[1], 4);
-  memcpy(&ev[2], &pos[2], 4);
-  ev[3] = *(uint32_t *)(e + 0x70);
+  std::memcpy(&ev[0], &pos.x, 4);
+  std::memcpy(&ev[1], &pos.y, 4);
+  std::memcpy(&ev[2], &pos.z, 4);
+  ev[3] = *reinterpret_cast<const uint32_t *>(projInfo + 0x70);
   ev[4] = 0x466A6000u; /* 15000.0f */
-  ev[5] = *(uint32_t *)(e + 0x74);
-  ev[6] = *(uint32_t *)(e + 0x78);
+  ev[5] = *reinterpret_cast<const uint32_t *>(projInfo + 0x74);
+  ev[6] = *reinterpret_cast<const uint32_t *>(projInfo + 0x78);
   ev[7] = 1;
-  int noise = sub_6645E0();
+  const int noise = sub_6645E0();
   G4_VCALL<void>(noise, 0x58, ev);
 
   uint32_t *handle = nullptr;
-  e = dword_20D93F0 + 132 * *(int *)(a1 + 0x234);
-  int fx = *(int *)(e + 0x60);
-  float pos2[3];
-  ((PosFn)(*(void ***)a1)[0x34 / 4])(pos2, a1);
+  projInfo =
+      reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(dword_20D93F0)) + 132 * proj->m_projectileOID;
+  const int fx = *reinterpret_cast<const int *>(projInfo + 0x60);
+  G4Vec3f vfxPos = proj->GetPosition();
   if ( byte_20D4B60 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4B60) != 0 )
   {
     sub_7B3590(&unk_20D4B80, nullptr);
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4B60);
     __cxa_atexit((void (*)(void *))sub_7B7D00, &unk_20D4B80, &unk_20D1280);
   }
-  uint32_t fxRet[4] = {0, 0, 0, 0};
-  ::sub_7B30D0(fxRet, byte_20D4B84 == 0 ? (int)(uintptr_t)&unk_20D4B80 : 0, fx, (uint32_t *)pos2, a1, &handle, 0);
+  uint32_t fxRet[4] = { 0, 0, 0, 0 };
+  ::sub_7B30D0(fxRet, byte_20D4B84 == 0 ? static_cast<int>(reinterpret_cast<uintptr_t>(&unk_20D4B80)) : 0,
+               fx, reinterpret_cast<uint32_t *>(&vfxPos), proj, &handle, 0);
   if ( fxRet[0] != 0 )
-    sub_5459F0((int)(uintptr_t)fxRet, (int)fxRet[0] + 4);
+    sub_5459F0(fxRet, reinterpret_cast<void *>(static_cast<uintptr_t>(fxRet[0]) + 4));
   fxRet[0] = 0;
   sub_5EDFE0(&handle);
 
-  e = dword_20D93F0 + 132 * *(int *)(a1 + 0x234);
-  glf::Self *snd = *(glf::Self **)(e + 0x64);
-  float pos3[3];
-  ((PosFn)(*(void ***)a1)[0x34 / 4])(pos3, a1);
-  int mgr = (int)(uintptr_t)sub_5F28E0();
-  uint32_t emitter[8] = {0};
-  sub_AC50D0((vox::EmitterHandle::Self *)emitter, mgr, snd, (int *)pos3, 0x3D4CCCCD);
-  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)emitter);
+  projInfo =
+      reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(dword_20D93F0)) + 132 * proj->m_projectileOID;
+  glf::Self *snd = *reinterpret_cast<glf::Self *const *>(projInfo + 0x64);
+  G4Vec3f soundPos = proj->GetPosition();
+  const int soundMgr = static_cast<int>(reinterpret_cast<uintptr_t>(sub_5F28E0()));
+  uint32_t emitter[8] = { 0 };
+  sub_AC50D0(reinterpret_cast<vox::EmitterHandle::Self *>(emitter), soundMgr, snd,
+             reinterpret_cast<int *>(&soundPos), 0x3D4CCCCD);
+  vox::EmitterHandle::Destroy(reinterpret_cast<vox::EmitterHandle::Self *>(emitter));
 
-  e = dword_20D93F0 + 132 * *(int *)(a1 + 0x234);
-  float baseDmg = (float)*(int *)(e + 0x4C);
-  float baseR1 = *(float *)(e + 0x58);
-  float baseR2 = *(float *)(e + 0x5C);
-  float dmg, r1, r2;
+  projInfo =
+      reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(dword_20D93F0)) + 132 * proj->m_projectileOID;
+  const float baseDmg = static_cast<float>(*reinterpret_cast<const int *>(projInfo + 0x4C));
+  const float baseInnerRadius = *reinterpret_cast<const float *>(projInfo + 0x58);
+  const float baseOuterRadius = *reinterpret_cast<const float *>(projInfo + 0x5C);
+  float dmg = 0.0f;
+  float innerRadius = 0.0f;
+  float outerRadius = 0.0f;
   for ( int k = 0; k < 3; ++k )
   {
     if ( byte_20D4D00 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D00) != 0 )
@@ -18768,71 +18281,78 @@ int sub_5CD2F0(int a1)
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D00);
       __cxa_atexit((void (*)(void *))sub_7F9D00, &unk_20D4D20, &unk_20D1280);
     }
-    int cfg = byte_20D4D24 == 0 ? (int)(uintptr_t)&unk_20D4D20 : 0;
-    float m = (float)sub_8182E0(cfg, (char *)(k == 0 ? "Thrown_Damage" : "Thrown_Range"), 0);
-    if ( k == 0 ) dmg = m * baseDmg;
-    else if ( k == 1 ) r1 = m * baseR1;
-    else r2 = m * baseR2;
+    const void *cfg = byte_20D4D24 == 0 ? static_cast<const void *>(&unk_20D4D20) : nullptr;
+    const float mult = static_cast<float>(sub_8182E0(cfg, k == 0 ? "Thrown_Damage" : "Thrown_Range", 0));
+    if ( k == 0 )
+      dmg = mult * baseDmg;
+    else if ( k == 1 )
+      innerRadius = mult * baseInnerRadius;
+    else
+      outerRadius = mult * baseOuterRadius;
   }
 
-  int owner = *(int *)(a1 + 0x278);
-  int ownerArg = 0;
+  Character *owner = proj->m_owner.ptr;
+  Character *ownerArg = nullptr;
   char ownerFlag = 0;
-  if ( owner != 0 )
+  if ( owner != nullptr )
   {
-    if ( G4_VCALL<int>(owner, 0x1C8) != 0 )
+    if ( owner->getVehicle() != nullptr )
     {
-      int f0 = *(int *)(owner + 0x750);
-      int f1 = *(int *)(owner + 0x754);
-      if ( (f0 & 0x100) != 0 && f0 >= 0 && (f1 & 1) == 0 && (f1 & 4) == 0 )
+      const int32_t flagsLo = static_cast<int32_t>(owner->m_charStateFlagsLo);
+      const uint32_t flagsHi = owner->m_charStateFlagsHi;
+      if ( (flagsLo & 0x100) != 0 && flagsLo >= 0 && (flagsHi & 1u) == 0 && (flagsHi & 4u) == 0 )
         ownerFlag = 1;
     }
-    ownerArg = *(int *)(a1 + 0x278);
+    ownerArg = proj->m_owner.ptr;
   }
-  int dmgType = *(int *)(a1 + 0x238);
-  float pos4[3];
-  ((PosFn)(*(void ***)a1)[0x34 / 4])(pos4, a1);
+  const uint32_t dmgType = proj->m_damageFilterFlags;
+  G4Vec3f blastPos = proj->GetPosition();
   if ( byte_20D4D58 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D58) != 0 )
   {
-    sub_8082D0((int)(uintptr_t)&unk_20D4D60);
+    sub_8082D0(static_cast<int>(reinterpret_cast<uintptr_t>(&unk_20D4D60)));
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D58);
     __cxa_atexit((void (*)(void *))sub_7F4170, &unk_20D4D60, &unk_20D1280);
   }
-  ::sub_808430(byte_20D4D64 == 0 ? (int)(uintptr_t)&unk_20D4D60 : 0, pos4, dmg, r1, r2,
-               (uint32_t *)(uintptr_t)ownerArg, 360, ownerFlag, dmgType, (uint32_t *)(uintptr_t)a1);
+  ::sub_808430(byte_20D4D64 == 0 ? static_cast<int>(reinterpret_cast<uintptr_t>(&unk_20D4D60)) : 0,
+               &blastPos.x, dmg, innerRadius, outerRadius,
+               reinterpret_cast<uint32_t *>(ownerArg), 360, ownerFlag,
+               static_cast<int>(dmgType), reinterpret_cast<uint32_t *>(proj));
 
-  owner = *(int *)(a1 + 0x278);
-  if ( owner != 0 )
+  owner = proj->m_owner.ptr;
+  if ( owner != nullptr )
   {
-    int *cls = (int *)G4_VCALL<int>(owner, 0x10);
-    while ( cls != nullptr && cls != (int *)(uintptr_t)&dword_20D707C )
-      cls = (int *)cls[1];
-    if ( cls != nullptr )
+    const void *const *rtti = reinterpret_cast<const void *const *>(owner->GetRtti());
+    while ( rtti != nullptr && rtti != reinterpret_cast<const void *const *>(&dword_20D707C) )
+      rtti = static_cast<const void *const *>(rtti[1]);
+    if ( rtti != nullptr )
     {
       /* Owner is the player: record kill stats. */
-      int kills = *(int *)(a1 + 0x1C8);
-      int idx = *(int *)(a1 + 0x234);
-      int statId = -1;
-      if ( idx >= 0 && (unsigned int)idx < (unsigned int)dword_20D9400 )
-        statId = *(int *)(dword_20D93F0 + 132 * idx + 0x7C);
-      sub_8F3C20(owner, statId, kills);
-      int slot;
-      float vz = *(float *)(a1 + 0x258);
-      if ( fabsf(vz) < 1.0e-6f && *(uint8_t *)(a1 + 0x25C) == 0 )
+      const int32_t kills = proj->m_pendingExplosionKills;
+      const int32_t oid = proj->m_projectileOID;
+      int32_t statId = -1;
+      if ( oid >= 0 && static_cast<uint32_t>(oid) < static_cast<uint32_t>(dword_20D9400) )
       {
-        slot = *(int *)(a1 + 0x23C);
+        statId = *reinterpret_cast<const int32_t *>(
+            reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(dword_20D93F0)) + 132 * oid + 0x7C);
+      }
+      sub_8F3C20(owner, statId, kills);
+      int32_t slot;
+      const float fuseTime = proj->m_fuseTime;
+      if ( fabsf(fuseTime) < 1.0e-6f && !proj->m_explodeOnImpact )
+      {
+        slot = proj->m_weaponSlot;
         if ( kills > 4 )
           sub_8F3C20(owner, 23, kills);
       }
       else
       {
-        int p = sub_8F0680();
-        int q = G4_VCALL<int>(p, 0x1AC);
-        slot = q != 0 ? *(int *)(q + 0x1EC) : -1;
-        if ( q == 0 )
+        auto *player = reinterpret_cast<Character *>(static_cast<uintptr_t>(sub_8F0680()));
+        auto *equippedWeapon = reinterpret_cast<Weapon *>(player->getWeapon());
+        if ( equippedWeapon == nullptr )
           goto done;
+        slot = equippedWeapon->m_weaponSlotIndex;
       }
-      if ( slot >= 0 && (unsigned int)slot < (unsigned int)dword_20D7EA0 )
+      if ( slot >= 0 && static_cast<uint32_t>(slot) < static_cast<uint32_t>(dword_20D7EA0) )
       {
         if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
         {
@@ -18840,17 +18360,19 @@ int sub_5CD2F0(int a1)
           _cxa_guard_release((g4_cxa_guard_t *)&byte_20D34B0);
           __cxa_atexit((void (*)(void *))sub_5D43D0, &dword_20D34C0, &unk_20D1280);
         }
-        int lst = byte_20D34C4 == 0 ? (int)(uintptr_t)&dword_20D34C0 : 0;
-        int *beg = *(int **)(lst + 0x10);
-        int *end = *(int **)(lst + 0x14);
-        if ( (unsigned int)slot < (unsigned int)(end - beg) && beg[slot] != 0 )
-          *(int *)(beg[slot] + 0xB8) += kills;
+        const uint8_t *stockMgr =
+            byte_20D34C4 == 0 ? reinterpret_cast<const uint8_t *>(&dword_20D34C0) : nullptr;
+        int *const *beg = *reinterpret_cast<int *const *const *>(stockMgr + 0x10);
+        int *const *end = *reinterpret_cast<int *const *const *>(stockMgr + 0x14);
+        if ( static_cast<uint32_t>(slot) < static_cast<uint32_t>(end - beg) && beg[slot] != nullptr )
+          *reinterpret_cast<int32_t *>(reinterpret_cast<uint8_t *>(beg[slot]) + 0xB8) += kills;
       }
     }
   }
 done:
-  *(uint32_t *)(a1 + 0x1C8) = 0;
-  return G4_VCALL<int>(a1, 0x68);
+  proj->m_pendingExplosionKills = 0;
+  proj->disable();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -18865,37 +18387,32 @@ int sub_5CDBA0(int a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5CE3E0  (binary VA: 0x5ce3e0)
-// Original: sub_5CE3E0
+// Original: Projectile::Update
 // ----------------------------------------------------------------------------
 int sub_5CE3E0(float *a1, int a2)
 {
-  int v2;
-  int v3;
-  int result;
-  bool v5;
-  glitch::scene::ISceneNode::Self *v6;
-  uint8_t v7[76];
+  auto *proj = reinterpret_cast<Projectile *>(a1);
+  const int32_t dt = a2;
 
-  sub_C16F50(a1, a2);
-  if ( G4_VCALL<int>(a1, 168) != 0 )
+  sub_C16F50(proj, dt);
+  if ( proj->GetGlitchSceneNode() != nullptr )
   {
-    v2 = *((uint32_t *)a1 + 117);
-    if ( v2 != 0 && (*(uint8_t (**)(uint32_t))(*(uint32_t *)v2 + 56))(*((uint32_t *)a1 + 117)) != 0 )
+    PhysicsBody *body = proj->m_physicsBody;
+    if ( body != nullptr && body->IsCollisionEnabled() )
     {
-      (*(void (**)(uint8_t *, uint32_t))(**((uint32_t **)a1 + 117) + 156))(v7, *((uint32_t *)a1 + 117));
-      v6 = (glitch::scene::ISceneNode::Self *)G4_VCALL<int>(a1, 168);
-      glitch::scene::ISceneNode::setAbsoluteTransformation(v6, (const glitch::core::CMatrix4<float> *)v7);
+      const G4Mat4f transform = body->getTransform();
+      auto *sceneNode = reinterpret_cast<glitch::scene::ISceneNode::Self *>(proj->GetGlitchSceneNode());
+      glitch::scene::ISceneNode::setAbsoluteTransformation(
+          sceneNode, reinterpret_cast<const glitch::core::CMatrix4<float> *>(&transform));
     }
   }
-  v3 = *((uint32_t *)a1 + 147);
-  v5 = v3 == 1;
-  result = v3 - 1;
-  if ( v5 || result == 1 )
+  const int32_t state = proj->m_state24C;
+  if ( state == 1 || state == 2 )
   {
-    sub_5B03D0(a1, a2);
-    return sub_5CDBA0((int)(uintptr_t)(a1), a2);
+    sub_5B03D0(a1, dt);
+    return sub_5CDBA0(static_cast<int>(reinterpret_cast<uintptr_t>(proj)), dt);
   }
-  return result;
+  return state - 1;
 }
 
 // ----------------------------------------------------------------------------
@@ -19081,110 +18598,85 @@ int sub_5CF320(int a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5CF420  (binary VA: 0x5cf420)
-// Original: sub_5CF420
+// Original: Weapon::vslot91_updateAim (tryShoot)
 // ----------------------------------------------------------------------------
 int sub_5CF420(int *a1, float *a2)
 {
-  int result;
-  char v3;
-  float v4; // xmm1_4
-  int v5;
-  uint32_t *v6;
-  bool v7;
-  int v8;
-  int *v9;
-  int v10;
-  int v11;
-  int *v12;
-  char v13;
-  int v14;
-  int v15;
-  int v16;
-  float v17;
-  union { float v18; void (*v19)(int, int); };
-  union { float v20; uint8_t *v21; };
-  alignas(16) int v22[7];
+  auto *weapon = reinterpret_cast<Weapon *>(a1);
+  auto *shooter = reinterpret_cast<Character *>(a2);
 
-  result = 0;
-  if ( a2 == nullptr )
-    return result;
-  v3 = G4_VCALL<int>(a2, 568);
-  v20 = a2[628];
-  if ( (a1[150] & 2) != 0 )
-  {
-    v20 = 1.0;
-    if ( v3 != 0 )
-      goto LABEL_4;
-  }
-  else if ( v3 != 0 )
-  {
-    goto LABEL_4;
-  }
-  if ( G4_VCALL<int>(a1, 168) == 0
-    || (*(uint32_t *)((*(int (**)(int *))(*a1 + 168))(a1) + 244) & 0x18) != 0x18 )
-  {
-    v13 = G4_VCALL<int>(a1, 372);
-    result = 0;
-    if ( v13 != 0 )
-      return result;
-  }
-LABEL_4:
-  v18 = (float)a1[147];
-  v17 = sub_5B1C90((int)(uintptr_t)(a1), 6);
-  v4 = 0.0;
-  v5 = (int)((float)(v17 * v18) + 0.5);
-  if ( v5 != 0 && v20 != 0.0 )
-    v4 = 60000.0 / (float)((float)v5 * v20);
-  if ( (float)((float)((float)((unsigned int)(dword_20DDD80 - a1[163]) >> 16) * 65536.0)
-             + (float)(uint16_t)(dword_20DDD80 - *((uint16_t *)a1 + 326))) < v4 )
+  if ( shooter == nullptr )
     return 0;
-  if ( (a1[150] & 4) == 0 )
+  const bool isSniping = shooter->isInSnipingHUD();
+  float firingRate = shooter->m_firingRate;
+  if ( (weapon->m_weaponFlags & 2u) != 0 )
+    firingRate = 1.0f;
+  if ( !isSniping )
   {
-    v21 = (uint8_t *)(a1 + 135);
-    if ( (int)sub_BDEDA0(a1 + 135) > 0 || (uint8_t)sub_97FD30(a2) == 0 )
+    if ( weapon->GetGlitchSceneNode() == nullptr
+      || (*reinterpret_cast<const uint32_t *>(
+              static_cast<const uint8_t *>(weapon->GetGlitchSceneNode()) + 244) & 0x18u) != 0x18u )
     {
-      if ( (a1[150] & 4) == 0 )
-      {
-        sub_BDF340(v21);
-        v19 = *(void (**)(int, int))(*(uint32_t *)a1[211] + 56);
-        v15 = sub_BDED20(v21);
-        v19(a1[211], v15);
-      }
-      goto LABEL_9;
+      if ( weapon->hasMesh() )
+        return 0;
     }
-    a1[163] = dword_20DDD80;
-    v14 = a1[201];
-    if ( *(uint8_t *)(v14 + 9) != 0 )
+  }
+  const float baseFireRate = static_cast<float>(weapon->m_shootFrequency);
+  const float fireRateMult = static_cast<float>(
+      sub_5B1C90(static_cast<int>(reinterpret_cast<uintptr_t>(weapon)), 6));
+  float minShotIntervalMs = 0.0f;
+  const int32_t adjustedRpm = static_cast<int32_t>(fireRateMult * baseFireRate + 0.5);
+  if ( adjustedRpm != 0 && firingRate != 0.0f )
+    minShotIntervalMs = 60000.0f / (static_cast<float>(adjustedRpm) * firingRate);
+  const uint32_t elapsedMs = static_cast<uint32_t>(dword_20DDD80) - weapon->m_lastShootTimeMs;
+  const float elapsedMsFloat =
+      static_cast<float>(elapsedMs >> 16) * 65536.0f + static_cast<float>(static_cast<uint16_t>(elapsedMs));
+  if ( elapsedMsFloat < minShotIntervalMs )
+    return 0;
+  if ( (weapon->m_weaponFlags & 4u) == 0 )
+  {
+    G4SecureInt32 *clipSlot = &weapon->m_clip;
+    if ( sub_BDEDA0(clipSlot) <= 0 && sub_97FD30(shooter) )
     {
-      sub_5C3DC0(v14, a2, v16);
+      weapon->m_lastShootTimeMs = static_cast<uint32_t>(dword_20DDD80);
+      auto *soundBehavior = reinterpret_cast<WeaponSoundBehavior *>(weapon->m_soundBehavior);
+      if ( soundBehavior->m_isContinuousPlaying )
+        sub_5C3DC0(soundBehavior, shooter, 0);
       return 0;
     }
-    return 0;
+    if ( (weapon->m_weaponFlags & 4u) == 0 )
+    {
+      sub_BDF340(clipSlot);
+      auto *shootBehavior = reinterpret_cast<IWeaponShootBehavior *>(weapon->m_shootBehavior);
+      const int32_t clipValue = sub_BDED20(clipSlot);
+      shootBehavior->vslot14_onToggle(clipValue);
+    }
   }
-LABEL_9:
-  G4_VCALL<void>(a1[194], 12);
-  G4_VCALL<void>(a1[194], 8, 2);
-  G4_VCALL<void>(a1[217], 16, a2);
-  sub_5C4560(a1[201], a2);
+  auto *vfxBehavior = reinterpret_cast<IWeaponVFXBehavior *>(weapon->m_vfxBehavior);
+  vfxBehavior->vslot3_trigger();
+  vfxBehavior->vslot2_update(2);
+  auto *aimBehavior = reinterpret_cast<IWeaponAimBehavior *>(weapon->m_aimBehavior);
+  aimBehavior->vslot4_aim(reinterpret_cast<int *>(shooter));
+  sub_5C4560(weapon->m_soundBehavior, shooter);
   if ( dword_20D75D0 != 0 )
-    sub_5459F0((int)(uintptr_t)(&dword_20D75D0), dword_20D75D0 + 16);
-  v6 = *((uint32_t **)a2 + 5);
-  v7 = v6 == *((uint32_t **)a2 + 6);
-  dword_20D75D0 = (int)(uintptr_t)(a2);
-  v22[0] = (int)(uintptr_t)(&dword_20D75D0);
-  if ( v7 )
+    sub_5459F0(&dword_20D75D0, reinterpret_cast<void *>(static_cast<uintptr_t>(dword_20D75D0) + 16));
+  auto *handleEnd = static_cast<uint32_t *>(shooter->m_strongHandles.m_finish);
+  const bool isFull = (handleEnd == static_cast<uint32_t *>(shooter->m_strongHandles.m_endOfStorage));
+  dword_20D75D0 = static_cast<int>(reinterpret_cast<uintptr_t>(shooter));
+  int handlePtrSlot = static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D75D0));
+  if ( isFull )
   {
-    g4_std::vector_Gangstar_Handleable_a745f6::M_insert_aux(a2 + 4, v6, (int)(uintptr_t)(v22));
+    g4_std::vector_Gangstar_Handleable_a745f6::M_insert_aux(&shooter->m_strongHandles, handleEnd, &handlePtrSlot);
   }
   else
   {
-    v8 = 0;
-    if ( v6 != nullptr )
+    uintptr_t curEnd = 0;
+    if ( handleEnd != nullptr )
     {
-      *v6 = (uint32_t)(uintptr_t)(&dword_20D75D0);
-      v8 = *((uint32_t *)a2 + 5);
+      *handleEnd = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&dword_20D75D0));
+      curEnd = reinterpret_cast<uintptr_t>(shooter->m_strongHandles.m_finish);
     }
-    *((uint32_t *)a2 + 5) = v8 + 4;
+    shooter->m_strongHandles.m_finish = reinterpret_cast<void *>(curEnd + 4);
   }
   if ( byte_20D4A50 == 0 )
   {
@@ -19201,27 +18693,16 @@ LABEL_9:
       __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_5ABAF0), &dword_20D4A60, &unk_20D1280);
     }
   }
-  v9 = nullptr;
+  int *gameObjMgr = nullptr;
   if ( byte_20D4A64 == 0 )
-    v9 = (int *)(&dword_20D4A60);
-  v10 = *(uint32_t *)(v9[8] + 16);
-  if ( v10 != 0 )
+    gameObjMgr = reinterpret_cast<int *>(&dword_20D4A60);
+  auto *curObj = *reinterpret_cast<LevelObject **>(static_cast<uintptr_t>(gameObjMgr[8]) + 16);
+  while ( curObj != nullptr )
   {
-    while ( 1 )
-    {
-      v11 = *(uint32_t *)(v10 + 444);
-      if ( (uint8_t)sub_985850(v10) != 0 )
-      {
-        sub_9C2720(v10);
-        if ( v11 == 0 )
-          break;
-      }
-      else if ( v11 == 0 )
-      {
-        break;
-      }
-      v10 = v11;
-    }
+    LevelObject *nextObj = curObj->m_loNext;
+    if ( static_cast<uint8_t>(sub_985850(static_cast<int>(reinterpret_cast<uintptr_t>(curObj)))) != 0 )
+      sub_9C2720(curObj);
+    curObj = nextObj;
   }
   if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
   {
@@ -19229,10 +18710,10 @@ LABEL_9:
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
     __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
   }
-  v12 = nullptr;
+  uint32_t *wantedMgr = nullptr;
   if ( byte_20D3BC4 == 0 )
-    v12 = (int *)(&dword_20D3BC0);
-  sub_973C70(v12);
+    wantedMgr = reinterpret_cast<uint32_t *>(&dword_20D3BC0);
+  sub_973C70(wantedMgr);
   return 1;
 }
 
@@ -32828,362 +32309,74 @@ int sub_5F1C10(int a1, const char *a2, int a3, int a4)
 
 // ----------------------------------------------------------------------------
 // Function: sub_5F1CC0  (binary VA: 0x5f1cc0)
-// Original: sub_5F1CC0
+// Original: WeaponAimData::DeclareProperties
 // ----------------------------------------------------------------------------
 int sub_5F1CC0(int *a1)
 {
-  int v1;
-  uint32_t *v2;
-  bool v3;
-  char *v4;
-  int v5;
-  uint32_t *v6;
-  char *v7;
-  int v8;
-  uint32_t *v9;
-  char *v10;
-  int v11;
-  uint32_t *v12;
-  char *v13;
-  int v14;
-  uint32_t *v15;
-  char *v16;
-  int v17;
-  uint32_t *v18;
-  char *v19;
-  int v20;
-  uint32_t *v21;
-  char *v22;
-  int v23;
-  uint32_t *v24;
-  int v25;
-  uint32_t *v26;
-  char *v27;
-  int v28;
-  uint32_t *v29;
-  char *v30;
-  int v31;
-  uint32_t *v32;
-  char *v33;
-  int v34;
-  uint32_t *v35;
-  char *v36;
-  int v37;
-  uint32_t *v38;
-  char *v39;
-  int v40;
-  uint32_t *v41;
-  char *v42;
-  int v43;
-  uint32_t *v44;
-  char *v45;
-  int v46;
-  uint32_t *v47;
-  char *v48;
-  int v49;
-  uint32_t *v50;
-  char *v51;
-  int v52;
-  uint32_t *v53;
-  char *v54;
-  int v55;
-  uint32_t *v56;
-  char *v57;
-  int v58;
-  uint32_t *v59;
-  uint32_t *v60;
-  char *v61;
-  char *v63;
-  union { uint32_t *v64; uint32_t *v65; };
-  int v66;
-  alignas(16) int v67;
-  int v68;
-  alignas(8) int v69;
-  int v70;
+  auto *aimData = reinterpret_cast<WeaponAimData *>(a1);
 
-  v1 = *a1;
-  v2 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(v1 + 4) == 0;
-  *v2 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v4 = "NonEmptyString";
-  else
-    v4 = "AnimationSwitchDelayMax";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v2 + 2), v4, (int)(uintptr_t)(&v66));
-  v2[3] = 1140457472;
-  v2[1] = (uint32_t)(uintptr_t)((char *)a1 - v1 + 80);
-  *v2 = (uint32_t)(uintptr_t)(&off_204A308);
-  sub_A7A910(v1, "AnimationSwitchDelayMax", v2);
-  v5 = *a1;
-  v6 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(v5 + 4) == 0;
-  *v6 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v7 = "NonEmptyString";
-  else
-    v7 = "maxCone";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v6 + 2), v7, (int)(uintptr_t)(&v66) + 1);
-  *v6 = (uint32_t)(uintptr_t)(&off_204A308);
-  v6[1] = (uint32_t)(uintptr_t)((char *)a1 - v5 + 12);
-  v6[3] = 0;
-  sub_A7A910(v5, "maxCone", v6);
-  v8 = *a1;
-  v9 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(v8 + 4) == 0;
-  *v9 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v10 = "NonEmptyString";
-  else
-    v10 = "minCone";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v9 + 2), v10, (int)(uintptr_t)(&v66) + 2);
-  v9[3] = 0;
-  v9[1] = (uint32_t)(uintptr_t)((char *)a1 - v8 + 8);
-  *v9 = (uint32_t)(uintptr_t)(&off_204A308);
-  sub_A7A910(v8, "minCone", v9);
-  v11 = *a1;
-  v12 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(v11 + 4) == 0;
-  *v12 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v13 = "NonEmptyString";
-  else
-    v13 = "shotConeGain";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v12 + 2), v13, (int)(uintptr_t)(&v66) + 3);
-  *v12 = (uint32_t)(uintptr_t)(&off_204A308);
-  v12[1] = (uint32_t)(uintptr_t)((char *)a1 - v11 + 84);
-  v12[3] = 0;
-  sub_A7A910(v11, "shotConeGain", v12);
-  v14 = *a1;
-  v15 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(v14 + 4) == 0;
-  *v15 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v16 = "NonEmptyString";
-  else
-    v16 = "RaycastOffset";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v15 + 2), v16, (int)(uintptr_t)(&v67));
-  v15[3] = 0;
-  v15[1] = (uint32_t)(uintptr_t)((char *)a1 - v14 + 16);
-  *v15 = (uint32_t)(uintptr_t)(&off_204A308);
-  sub_A7A910(v14, "RaycastOffset", v15);
-  v17 = *a1;
-  v18 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(v17 + 4) == 0;
-  *v18 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v19 = "NonEmptyString";
-  else
-    v19 = "bulletForce";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v18 + 2), v19, (int)(uintptr_t)(&v67) + 1);
-  v18[3] = 0;
-  v18[1] = (uint32_t)(uintptr_t)((char *)a1 - v17 + 20);
-  *v18 = (uint32_t)(uintptr_t)(&off_204A3C8);
-  sub_A7A910(v17, "bulletForce", v18);
-  sub_5F1C10(*a1, "BulletTrace_Width", (int)(uintptr_t)(a1 + 6), 0);
-  sub_5F1C10(*a1, "BulletTrace_ImpactVFX", (int)(uintptr_t)(a1 + 7), -1);
-  v20 = *a1;
-  v21 = (uint32_t *)opNew(0x10u);
-  if ( *(uint8_t *)(v20 + 4) != 0 )
-  {
-    *v21 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v22 = "BulletTrace_HeadColor";
-  }
-  else
-  {
-    v22 = "NonEmptyString";
-    *v21 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  }
-  v64 = v21;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v21 + 2), v22, (int)(uintptr_t)(&v67) + 2);
-  v64[1] = (uint32_t)(uintptr_t)((char *)a1 - v20 + 32);
-  *((uint8_t *)v64 + 12) = 0;
-  *((uint8_t *)v64 + 13) = 0;
-  *((uint8_t *)v64 + 14) = 0;
-  *((uint8_t *)v64 + 15) = -1;
-  *v64 = (uint32_t)(uintptr_t)(&off_204A548);
-  sub_A7A910(v20, "BulletTrace_HeadColor", v64);
-  v23 = *a1;
-  v24 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(v23 + 4) == 0;
-  *v24 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v63 = "NonEmptyString";
-  else
-    v63 = "BulletTrace_TailColor";
-  v65 = v24;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v24 + 2), v63, (int)(uintptr_t)(&v67) + 3);
-  v65[1] = (uint32_t)(uintptr_t)((char *)a1 - v23 + 36);
-  *v65 = (uint32_t)(uintptr_t)(&off_204A548);
-  *((uint8_t *)v65 + 12) = 0;
-  *((uint8_t *)v65 + 13) = 0;
-  *((uint8_t *)v65 + 14) = 0;
-  *((uint8_t *)v65 + 15) = -1;
-  sub_A7A910(v23, "BulletTrace_TailColor", v65);
-  sub_5F1C10(*a1, "BfgChargeTime", (int)(uintptr_t)(a1 + 10), 700);
-  sub_5F1C10(*a1, "BfgChargeMin", (int)(uintptr_t)(a1 + 11), 100);
-  v25 = *a1;
-  v26 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(v25 + 4) == 0;
-  *v26 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v27 = "NonEmptyString";
-  else
-    v27 = "BfgAlphaMax";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v26 + 2), v27, (int)(uintptr_t)(&v68));
-  v26[3] = 1061997773;
-  v26[1] = (uint32_t)(uintptr_t)((char *)a1 - v25 + 52);
-  *v26 = (uint32_t)(uintptr_t)(&off_204A308);
-  sub_A7A910(v25, "BfgAlphaMax", v26);
-  sub_5F1C10(*a1, "BfgHalfAttenuationTime", (int)(uintptr_t)(a1 + 14), 100);
-  v28 = *a1;
-  v29 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(v28 + 4) == 0;
-  *v29 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v30 = "NonEmptyString";
-  else
-    v30 = "BfgAmplitude";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v29 + 2), v30, (int)(uintptr_t)(&v68) + 1);
-  *v29 = (uint32_t)(uintptr_t)(&off_204A308);
-  v29[1] = (uint32_t)(uintptr_t)((char *)a1 - v28 + 48);
-  v29[3] = 1050253722;
-  sub_A7A910(v28, "BfgAmplitude", v29);
-  v31 = *a1;
-  v32 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(v31 + 4) == 0;
-  *v32 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v33 = "NonEmptyString";
-  else
-    v33 = "BfgRadius";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v32 + 2), v33, (int)(uintptr_t)(&v68) + 2);
-  v32[3] = 1140457472;
-  v32[1] = (uint32_t)(uintptr_t)((char *)a1 - v31 + 60);
-  *v32 = (uint32_t)(uintptr_t)(&off_204A308);
-  sub_A7A910(v31, "BfgRadius", v32);
-  v34 = *a1;
-  v35 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(v34 + 4) == 0;
-  *v35 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v36 = "NonEmptyString";
-  else
-    v36 = "BfgcharacterVelocity";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v35 + 2), v36, (int)(uintptr_t)(&v68) + 3);
-  *v35 = (uint32_t)(uintptr_t)(&off_204A308);
-  v35[1] = (uint32_t)(uintptr_t)((char *)a1 - v34 + 64);
-  v35[3] = 1157234688;
-  sub_A7A910(v34, "BfgcharacterVelocity", v35);
-  v37 = *a1;
-  v38 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(v37 + 4) == 0;
-  *v38 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v39 = "NonEmptyString";
-  else
-    v39 = "BfgEffectFlatness";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v38 + 2), v39, (int)(uintptr_t)(&v69));
-  v38[3] = 0x40000000;
-  v38[1] = (uint32_t)(uintptr_t)((char *)a1 - v37 + 68);
-  *v38 = (uint32_t)(uintptr_t)(&off_204A308);
-  sub_A7A910(v37, "BfgEffectFlatness", v38);
-  v40 = *a1;
-  v41 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(v40 + 4) == 0;
-  *v41 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v42 = "NonEmptyString";
-  else
-    v42 = "BfgEffectOscillationTime";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v41 + 2), v42, (int)(uintptr_t)(&v69) + 1);
-  *v41 = (uint32_t)(uintptr_t)(&off_204A308);
-  v41[1] = (uint32_t)(uintptr_t)((char *)a1 - v40 + 72);
-  v41[3] = 1132068864;
-  sub_A7A910(v40, "BfgEffectOscillationTime", v41);
-  v43 = *a1;
-  v44 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(v43 + 4) == 0;
-  *v44 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v45 = "NonEmptyString";
-  else
-    v45 = "BfgEffectOscillationFrequency";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v44 + 2), v45, (int)(uintptr_t)(&v69) + 2);
-  v44[3] = 1015759766;
-  v44[1] = (uint32_t)(uintptr_t)((char *)a1 - v43 + 76);
-  *v44 = (uint32_t)(uintptr_t)(&off_204A308);
-  sub_A7A910(v43, "BfgEffectOscillationFrequency", v44);
-  v46 = *a1;
-  v47 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(v46 + 4) == 0;
-  *v47 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v48 = "NonEmptyString";
-  else
-    v48 = "cannonBallSpeed";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v47 + 2), v48, (int)(uintptr_t)(&v69) + 3);
-  *v47 = (uint32_t)(uintptr_t)(&off_204A308);
-  v47[1] = (uint32_t)(uintptr_t)((char *)a1 - v46 + 88);
-  v47[3] = 1167867904;
-  sub_A7A910(v46, "cannonBallSpeed", v47);
-  v49 = *a1;
-  v50 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(v49 + 4) == 0;
-  *v50 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v51 = "NonEmptyString";
-  else
-    v51 = "trajectoryAcceleration";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v50 + 2), v51, (int)(uintptr_t)(&v70));
-  v50[3] = -1054867456;
-  v50[1] = (uint32_t)(uintptr_t)((char *)a1 - v49 + 92);
-  *v50 = (uint32_t)(uintptr_t)(&off_204A308);
-  sub_A7A910(v49, "trajectoryAcceleration", v50);
-  sub_5F1C10(*a1, "substepCount", (int)(uintptr_t)(a1 + 24), 5);
-  v52 = *a1;
-  v53 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(v52 + 4) == 0;
-  *v53 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v54 = "NonEmptyString";
-  else
-    v54 = "step0";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v53 + 2), v54, (int)(uintptr_t)(&v70) + 1);
-  *v53 = (uint32_t)(uintptr_t)(&off_204A308);
-  v53[1] = (uint32_t)(uintptr_t)((char *)a1 - v52 + 100);
-  v53[3] = 1006834287;
-  sub_A7A910(v52, "step0", v53);
-  v55 = *a1;
-  v56 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(v55 + 4) == 0;
-  *v56 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v57 = "NonEmptyString";
-  else
-    v57 = "stepInc";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v56 + 2), v57, (int)(uintptr_t)(&v70) + 2);
-  v56[3] = 1006834287;
-  v56[1] = (uint32_t)(uintptr_t)((char *)a1 - v55 + 104);
-  *v56 = (uint32_t)(uintptr_t)(&off_204A308);
-  sub_A7A910(v55, "stepInc", v56);
-  v58 = *a1;
-  v59 = (uint32_t *)opNew(0x10u);
-  v60 = v59;
-  if ( *(uint8_t *)(v58 + 4) != 0 )
-  {
-    *v59 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v61 = "scale";
-  }
-  else
-  {
-    v61 = "NonEmptyString";
-    *v59 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v59 + 2), v61, (int)(uintptr_t)(&v70) + 3);
-  v60[1] = (uint32_t)(uintptr_t)((char *)a1 - v58 + 108);
-  v60[3] = 1056964608;
-  *v60 = (uint32_t)(uintptr_t)(&off_204A308);
-  return sub_A7A910(v58, "scale", v60);
+  auto registerFloatProp = [aimData](const char *name, const void *fieldPtr, float defaultVal) -> int {
+    XmlMap *owner = aimData->m_owner;
+    auto *prop = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x10u)));
+    prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
+    const char *label = owner->m_alwaysNeedSymbols ? name : "NonEmptyString";
+    g4_std::string::construct_from_cstr(prop + 2, const_cast<char *>(label));
+    prop[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(fieldPtr) - reinterpret_cast<uintptr_t>(owner));
+    prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A308));
+    std::memcpy(prop + 3, &defaultVal, sizeof(float));
+    return sub_A7A910(owner, name, prop);
+  };
+
+  auto registerUint32Prop = [aimData](const char *name, const void *fieldPtr, uint32_t defaultVal) {
+    XmlMap *owner = aimData->m_owner;
+    auto *prop = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x10u)));
+    prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
+    const char *label = owner->m_alwaysNeedSymbols ? name : "NonEmptyString";
+    g4_std::string::construct_from_cstr(prop + 2, const_cast<char *>(label));
+    prop[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(fieldPtr) - reinterpret_cast<uintptr_t>(owner));
+    prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A3C8));
+    prop[3] = defaultVal;
+    sub_A7A910(owner, name, prop);
+  };
+
+  auto registerColorProp = [aimData](const char *name, const void *fieldPtr, uint32_t argb) {
+    XmlMap *owner = aimData->m_owner;
+    auto *prop = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x10u)));
+    prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
+    const char *label = owner->m_alwaysNeedSymbols ? name : "NonEmptyString";
+    g4_std::string::construct_from_cstr(prop + 2, const_cast<char *>(label));
+    prop[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(fieldPtr) - reinterpret_cast<uintptr_t>(owner));
+    prop[3] = argb;
+    prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A548));
+    sub_A7A910(owner, name, prop);
+  };
+
+  registerFloatProp("AnimationSwitchDelayMax", &aimData->m_animationSwitchDelayMax, 500.0f);
+  registerFloatProp("maxCone", &aimData->m_maxCone, 0.0f);
+  registerFloatProp("minCone", &aimData->m_minCone, 0.0f);
+  registerFloatProp("shotConeGain", &aimData->m_shotConeGain, 0.0f);
+  registerFloatProp("RaycastOffset", &aimData->m_raycastOffset, 0.0f);
+  registerUint32Prop("bulletForce", &aimData->m_bulletForce, 0u);
+  sub_5F1C10(aimData->m_owner, "BulletTrace_Width", &aimData->m_bulletTraceWidth, 0);
+  sub_5F1C10(aimData->m_owner, "BulletTrace_ImpactVFX", &aimData->m_bulletTraceImpactVFX, -1);
+  registerColorProp("BulletTrace_HeadColor", &aimData->m_bulletTraceHeadColor, 0xFF000000u);
+  registerColorProp("BulletTrace_TailColor", &aimData->m_bulletTraceTailColor, 0xFF000000u);
+  sub_5F1C10(aimData->m_owner, "BfgChargeTime", &aimData->m_bfgChargeTime, 700);
+  sub_5F1C10(aimData->m_owner, "BfgChargeMin", &aimData->m_bfgChargeMin, 100);
+  registerFloatProp("BfgAlphaMax", &aimData->m_bfgAlphaMax, 0.8f);
+  sub_5F1C10(aimData->m_owner, "BfgHalfAttenuationTime", &aimData->m_bfgHalfAttenuationTime, 100);
+  registerFloatProp("BfgAmplitude", &aimData->m_bfgAmplitude, 0.3f);
+  registerFloatProp("BfgRadius", &aimData->m_bfgRadius, 500.0f);
+  registerFloatProp("BfgcharacterVelocity", &aimData->m_bfgCharacterVelocity, 2000.0f);
+  registerFloatProp("BfgEffectFlatness", &aimData->m_bfgEffectFlatness, 2.0f);
+  registerFloatProp("BfgEffectOscillationTime", &aimData->m_bfgEffectOscillationTime, 250.0f);
+  registerFloatProp("BfgEffectOscillationFrequency", &aimData->m_bfgEffectOscillationFrequency, 0.017f);
+  registerFloatProp("cannonBallSpeed", &aimData->m_cannonBallSpeed, 5000.0f);
+  registerFloatProp("trajectoryAcceleration", &aimData->m_trajectoryAcceleration, -10.0f);
+  sub_5F1C10(aimData->m_owner, "substepCount", &aimData->m_substepCount, 5);
+  registerFloatProp("step0", &aimData->m_step0, 0.008f);
+  registerFloatProp("stepInc", &aimData->m_stepInc, 0.008f);
+  return registerFloatProp("scale", &aimData->m_scale, 0.5f);
 }
 
 // ----------------------------------------------------------------------------
@@ -35661,274 +34854,54 @@ LABEL_11:
 
 // ----------------------------------------------------------------------------
 // Function: sub_5F6BC0  (binary VA: 0x5f6bc0)
-// Original: sub_5F6BC0
+// Original: Weapon::CreateFactory
 // ----------------------------------------------------------------------------
 int sub_5F6BC0(glf::Self *a1, uint32_t *a2, uint8_t *a3)
 {
-  glf::Self *v3;
-  int v4;
-  int v5;
-  int *v6;
-  int v7;
-  int v8;
-  int *v9;
-  int v10;
-  int v11;
-  int *v12;
-  int v13;
-  int *v14;
-  int v15;
-  int v16;
-  uint8_t *v18;
-  union {
-    alignas(16) uint8_t _g4_raw[44];
-    struct { uint8_t _p[3]; uint8_t _m[8]; } _s0;
-    struct { uint8_t _p[12]; uint8_t _m[32]; } _s1;
-  } _g4_u0;
-  uint8_t (&v19)[8] = _g4_u0._s0._m;
-  uint8_t (&v20)[32] = _g4_u0._s1._m;
-
-  v3 = a1;
-  if ( a1 == nullptr )
+  glf::Self *templateName = a1;
+  if ( templateName == nullptr )
     return 0;
-  v4 = sub_4EBBF0(0x3D8u, 1);
-  sub_C1A3E0(v4, (int)(uintptr_t)("Weapon"));
-  *(uint32_t *)v4 = ((uint32_t)(uintptr_t)&off_20498E8);
-  *(uint32_t *)(v4 + 12) = ((uint32_t)(uintptr_t)&off_2049A74);
-  *(uint32_t *)(v4 + 460) = 0;
-  *(uint32_t *)(v4 + 464) = 0;
-  *(uint32_t *)(v4 + 468) = 0;
-  *(uint32_t *)(v4 + 472) = 0;
-  *(uint32_t *)(v4 + 476) = 0;
-  *(uint32_t *)(v4 + 480) = 0;
-  *(uint32_t *)(v4 + 484) = 0;
-  *(uint32_t *)(v4 + 488) = 0;
-  *(uint32_t *)(v4 + 492) = -1;
-  *(uint32_t *)(v4 + 496) = 0;
-  *(uint32_t *)(v4 + 500) = 0;
-  sub_BDECE0(v4 + 504, 0);
-  sub_BDECE0(v4 + 512, 0);
-  *(uint32_t *)(v4 + 520) = 0;
-  sub_BDECE0(v4 + 524, 0);
-  *(uint32_t *)(v4 + 532) = 0;
-  *(uint32_t *)(v4 + 536) = 0;
-  sub_BDECE0(v4 + 540, 0);
-  *(uint32_t *)(v4 + 548) = 0;
-  *(uint32_t *)(v4 + 552) = 0;
-  *(uint32_t *)(v4 + 556) = 0;
-  *(uint32_t *)(v4 + 560) = 0;
-  *(uint32_t *)(v4 + 564) = 0;
-  *(uint32_t *)(v4 + 568) = 0;
-  *(uint32_t *)(v4 + 572) = 0;
-  *(uint32_t *)(v4 + 576) = 0;
-  *(uint32_t *)(v4 + 580) = 0;
-  *(uint32_t *)(v4 + 584) = 0;
-  *(uint32_t *)(v4 + 588) = 0;
-  *(uint32_t *)(v4 + 592) = -1;
-  *(uint32_t *)(v4 + 596) = 0;
-  *(uint32_t *)(v4 + 600) = 0;
-  *(uint32_t *)(v4 + 604) = 0;
-  *(uint32_t *)(v4 + 608) = 0;
-  *(uint32_t *)(v4 + 612) = 0;
-  *(uint32_t *)(v4 + 616) = 0;
-  *(uint32_t *)(v4 + 620) = 0;
-  *(uint32_t *)(v4 + 624) = 0;
-  *(uint32_t *)(v4 + 628) = 0;
-  *(uint32_t *)(v4 + 632) = 0;
-  *(uint32_t *)(v4 + 636) = 0;
-  *(uint32_t *)(v4 + 640) = 0;
-  *(uint32_t *)(v4 + 644) = 0;
-  *(uint32_t *)(v4 + 648) = 0;
-  *(uint32_t *)(v4 + 652) = 0;
-  *(uint32_t *)(v4 + 656) = 0;
-  *(uint32_t *)(v4 + 660) = 0;
-  *(uint32_t *)(v4 + 664) = 0;
-  *(uint8_t *)(v4 + 668) = 0;
-  *(uint32_t *)(v4 + 672) = -1;
-  *(uint32_t *)(v4 + 676) = 0;
-  *(uint32_t *)(v4 + 680) = 0;
-  v5 = *(uint32_t *)v4;
-  *(uint32_t *)(v4 + 684) = 0;
-  *(uint32_t *)(v4 + 688) = 0;
-  *(uint32_t *)(v4 + 692) = 0;
-  *(uint32_t *)(v4 + 696) = 0;
-  *(uint32_t *)(v4 + 700) = 0;
-  *(uint32_t *)(v4 + 704) = 0;
-  *(uint32_t *)(v4 + 708) = 0;
-  *(uint32_t *)(v4 + 712) = 0;
-  *(uint32_t *)(v4 + 716) = 0;
-  *(uint32_t *)(v4 + 720) = 0;
-  *(uint32_t *)(v4 + 724) = 0;
-  *(uint32_t *)(v4 + 728) = 0;
-  *(uint32_t *)(v4 + 732) = 0;
-  *(uint32_t *)(v4 + 736) = 0;
-  *(uint32_t *)(v4 + 740) = 0;
-  *(uint32_t *)(v4 + 744) = 0;
-  *(uint32_t *)(v4 + 748) = 0;
-  *(uint32_t *)(v4 + 752) = 0;
-  *(uint32_t *)(v4 + 756) = 0;
-  *(uint32_t *)(v4 + 760) = 0;
-  *(uint32_t *)(v4 + 764) = 0;
-  *(uint32_t *)(v4 + 768) = 0;
-  *(uint8_t *)(v4 + 772) = 1;
-  *(uint32_t *)(v4 + 776) = 0;
-  v6 = (int *)(*(int (**)(int))(v5 + 16))(v4);
-  v7 = 0;
-  if ( v6 != nullptr )
+
+  void *weaponMem = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(Weapon), 1)));
+  Weapon *weapon = new (weaponMem) Weapon("Weapon");
+
+  uint8_t *objInterface = sub_5EE7E0(weapon);
+  if ( objInterface != nullptr )
   {
-    v7 = v4;
-    if ( v6 != (int *)(uintptr_t)(&dword_20DE814) )
-    {
-      do
-      {
-        v6 = (int *)v6[1];
-        if ( v6 == nullptr )
-        {
-          v7 = 0;
-          goto LABEL_8;
-        }
-      }
-      while ( v6 != (int *)(uintptr_t)(&dword_20DE814) );
-      v7 = v4;
-    }
+    const uint32_t xmlSource = a2[14];
+    if ( xmlSource != 0 )
+      templateName = reinterpret_cast<glf::Self *>(static_cast<uintptr_t>(G4_VCALL<int>(xmlSource, 16)));
+    G4TemplateID templateId;
+    sub_AB7AC0(&templateId, templateName);
+    sub_C16270(objInterface, &templateId);
+    g4_std::string::Destroy(&templateId.m_name);
   }
-LABEL_8:
-  v8 = *(uint32_t *)v4;
-  *(uint32_t *)(v4 + 780) = v7;
-  *(uint32_t *)(v4 + 784) = -1;
-  *(uint8_t *)(v4 + 788) = 0;
-  *(uint32_t *)(v4 + 792) = 1092616192;
-  *(uint32_t *)(v4 + 796) = -1;
-  *(uint32_t *)(v4 + 800) = -1;
-  *(uint32_t *)(v4 + 804) = 0;
-  v9 = (int *)(*(int (**)(int))(v8 + 16))(v4);
-  v10 = 0;
-  if ( v9 != nullptr )
-  {
-    v10 = v4;
-    if ( v9 != (int *)(uintptr_t)(&dword_20DE814) )
-    {
-      do
-      {
-        v9 = (int *)v9[1];
-        if ( v9 == nullptr )
-        {
-          v10 = 0;
-          goto LABEL_14;
-        }
-      }
-      while ( v9 != (int *)(uintptr_t)(&dword_20DE814) );
-      v10 = v4;
-    }
-  }
-LABEL_14:
-  *(uint32_t *)(v4 + 808) = v10;
-  *(uint32_t *)(v4 + 812) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(v4 + 816) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(v4 + 820) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(v4 + 824) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(v4 + 828) = (uint32_t)(uintptr_t)(&dword_213B814);
-  g4_std::string::construct_from_cstr(v4 + 832, "sfx_weapon_dry", (int)(uintptr_t)(v19));
-  *(uint8_t *)(v4 + 840) = 0;
-  *(uint32_t *)(v4 + 836) = (uint32_t)(uintptr_t)(&dword_213B814);
-  v11 = *(uint32_t *)v4;
-  *(uint32_t *)(v4 + 844) = 0;
-  v12 = (int *)(*(int (**)(int))(v11 + 16))(v4);
-  v13 = 0;
-  if ( v12 != nullptr )
-  {
-    v13 = v4;
-    if ( v12 != (int *)(uintptr_t)(&dword_20DE814) )
-    {
-      do
-      {
-        v12 = (int *)v12[1];
-        if ( v12 == nullptr )
-        {
-          v13 = 0;
-          goto LABEL_20;
-        }
-      }
-      while ( v12 != (int *)(uintptr_t)(&dword_20DE814) );
-      v13 = v4;
-    }
-  }
-LABEL_20:
-  *(uint32_t *)(v4 + 848) = v13;
-  *(uint32_t *)(v4 + 864) = -1;
-  *(uint32_t *)(v4 + 868) = 0;
-  *(uint32_t *)(v4 + 852) = (uint32_t)(uintptr_t)(&dword_213B814);
-  v14 = (int *)G4_VCALL<int>(v4, 16);
-  v15 = 0;
-  if ( v14 != nullptr )
-  {
-    v15 = v4;
-    if ( v14 != (int *)(uintptr_t)(&dword_20DE814) )
-    {
-      do
-      {
-        v14 = (int *)v14[1];
-        if ( v14 == nullptr )
-        {
-          v15 = 0;
-          goto LABEL_26;
-        }
-      }
-      while ( v14 != (int *)(uintptr_t)(&dword_20DE814) );
-      v15 = v4;
-    }
-  }
-LABEL_26:
-  *(uint32_t *)(v4 + 872) = v15;
-  *(uint32_t *)(v4 + 880) = 0;
-  *(uint32_t *)(v4 + 884) = 0;
-  *(uint32_t *)(v4 + 892) = 0;
-  *(uint32_t *)(v4 + 896) = 0;
-  *(uint32_t *)(v4 + 900) = -1;
-  *(uint8_t *)(v4 + 904) = 0;
-  *(uint8_t *)(v4 + 905) = 0;
-  *(uint8_t *)(v4 + 906) = 0;
-  *(uint8_t *)(v4 + 907) = -1;
-  *(uint8_t *)(v4 + 908) = 0;
-  *(uint8_t *)(v4 + 909) = 0;
-  *(uint8_t *)(v4 + 910) = 0;
-  *(uint8_t *)(v4 + 911) = -1;
-  *(uint32_t *)(v4 + 956) = 0;
-  v18 = sub_5EE7E0(v4);
-  if ( v18 != 0 )
-  {
-    v16 = a2[14];
-    if ( v16 != 0 )
-      v3 = (glf::Self *)(*(int (**)(uint32_t))(*(uint32_t *)v16 + 16))(a2[14]);
-    sub_AB7AC0((uint8_t *)(v19) + 1, v3);
-    sub_C16270(v18, (char *)v19 + 1);
-    g4_std::string::Destroy(v20);
-  }
-  sub_A6AA10(v4);
-  sub_A7BB00(v4);
+
+  sub_A6AA10(weapon);
+  sub_A7BB00(weapon);
   if ( pugi::xml_node::child(a2) == -1 )
   {
     if ( a2[7] != 0 || a2[13] != 0 )
-    {
-      sub_A7B570(v4, a2 + 1, 1);
-    }
+      sub_A7B570(weapon, a2 + 1, 1);
     else if ( a2[14] != 0 )
-    {
-      sub_A7C410(v4, a2[14]);
-    }
+      sub_A7C410(weapon, a2[14]);
   }
   else
   {
-    sub_A7E3E0(v4, a2);
+    sub_A7E3E0(weapon, a2);
   }
-  if ( G4_VCALL<int>(v4, 48) > (int32_t)*(uint32_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 12) )
+
+  const int32_t maxScriptLod = *reinterpret_cast<const int32_t *>(
+      static_cast<uintptr_t>(dword_20D90F0) + 540 * dword_20BAD70 + 12);
+  if ( weapon->GetScriptLOD() > maxScriptLod )
   {
     *a3 = 1;
-    G4_VCALL<void>(v4, 12);
+    G4_VCALL<void>(weapon, 12);
     return 0;
   }
-  G4_VCALL<void>(v4, 4);
-  return v4;
+
+  weapon->PostLoadProperties();
+  return static_cast<int>(reinterpret_cast<uintptr_t>(weapon));
 }
 
 // ----------------------------------------------------------------------------

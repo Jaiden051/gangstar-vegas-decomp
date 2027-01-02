@@ -57,18 +57,36 @@ struct Helicopter : public Vehicle {
     static void VerifyLayout();
 
     G4VoxEmitterHandleFull m_heliEmitter9E8;                        // +0x9e8..+0xa07
-    G4CowStringSlot        m_heliImpactEventLabel;                  // +0xa08
-    G4CowStringSlot        m_heliStringA0C;                         // +0xa0c
-    G4VehicleRotorData64   m_topRotor;                              // +0xa10..+0xa4f (64B sub_86AA60)
-    G4VehicleRotorData64   m_tailRotor;                             // +0xa50..+0xa8f (64B sub_86AA60)
-    uint32_t               m_rotorCtrlA90[7];                       // +0xa90..+0xaab (28B sub_86AC00)
-    uint32_t               m_physicsHeliCInfo[496];                 // +0xaac..+0x126b (1984B sub_8B4140, 4 mod 8!)
-    uint32_t               m_heliWheelInfo[49];                     // +0x126c..+0x132f (196B sub_661BA0)
-    uint32_t               m_heliData1330[138];                     // +0x1330..+0x1557
-    G4Handle<LevelObject>  m_heliHandle1558;                        // +0x1558
-    G4Handle<LevelObject>  m_heliHandle155C;                        // +0x155c
-    int32_t                m_heliField1560;                         // +0x1560 (-1)
-    uint32_t               m_heliField1564;                         // +0x1564
+    G4CowStringSlot          m_heliImpactEventLabel;                  // +0xa08
+    G4CowStringSlot          m_pedImpactEventLabel;                   // +0xa0c ("pedImpactEventLabel")
+    G4VehicleRotorData64     m_topRotor;                              // +0xa10..+0xa4f (64B sub_86AA60)
+    G4VehicleRotorData64     m_tailRotor;                             // +0xa50..+0xa8f (64B sub_86AA60)
+    uint32_t                 m_rotorCtrlA90[3];                       // +0xa90..+0xa9b
+    float                    m_turbulencePeriod;                      // +0xa9c (1.8f)
+    float                    m_turbulenceAmplitude;                   // +0xaa0 (0.1f)
+    float                    m_turbulenceRandomFactor;                // +0xaa4 (0.35f)
+    bool                     m_turbulenceEnabled;                     // +0xaa8
+    uint8_t                  m_heliPadAA9[3];                         // +0xaa9..+0xaab
+    uint32_t                 m_physicsHeliCInfo[496];                 // +0xaac..+0x126b (1984B sub_8B4140, 4 mod 8!)
+    uint32_t                 m_heliWheelInfo[49];                     // +0x126c..+0x132f (196B sub_661BA0)
+    uint32_t                 m_heliField1330;                         // +0x1330
+    uint32_t                 m_heliFlightParams[34];                  // +0x1334..+0x13bb (33 XML flight controller fields)
+    uint32_t                 m_heliField13BC[9];                      // +0x13bc..+0x13df
+    G4CowStringSlot          m_physicsFile;                           // +0x13e0
+    uint32_t                 m_heliField13E4;                         // +0x13e4
+    G4VehicleCollisionFilter m_collisionFront;                        // +0x13e8..+0x1457 (0x70 B)
+    uint32_t                 m_heliField1458[30];                     // +0x1458..+0x14cf
+    G4VehicleCollisionFilter m_collisionBack;                         // +0x14d0..+0x153f (0x70 B)
+    G4CowStringSlot          m_vehicleName;                           // +0x1540
+    int32_t                  m_vfxWindRadialConcreteId;               // +0x1544
+    int32_t                  m_vfxWindRadialGrassId;                  // +0x1548
+    int32_t                  m_vfxWindRadialSandId;                   // +0x154c
+    int32_t                  m_vfxWindRadialWaterId;                  // +0x1550
+    int32_t                  m_vfxTopBladesId;                        // +0x1554
+    G4Handle<LevelObject>    m_heliHandle1558;                        // +0x1558
+    G4Handle<LevelObject>    m_heliHandle155C;                        // +0x155c
+    int32_t                  m_heliField1560;                         // +0x1560 (-1)
+    float                    m_vfxWindRadialMaxHeight;                // +0x1564 (500.0f)
     float                  m_vfxWindRadialMinTopRotorSpeed;         // +0x1568 (XML; dsize == 0x156c)
 };
 
@@ -114,9 +132,47 @@ struct Jetpack : public Helicopter {
     static void VerifyLayout();
 
     uint32_t m_jetPhysicsCInfo[496];                                // +0x156c..+0x1d2b (1984B sub_8B4140, 4 mod 8!)
-    uint32_t m_jetWheelInfo[49];                                    // +0x1d2c..+0x1def (196B sub_661BA0)
-    uint32_t m_jetData1DF0[107];                                    // +0x1df0..+0x1f9b
-    float    m_pipeMass;                                            // +0x1f9c (XML "Pipe_mass"; dsize == 0x1fa0)
+    uint32_t        m_jetWheelInfo[49];                              // +0x1d2c..+0x1def (196B sub_661BA0)
+    uint32_t        m_jetField1DF0[2];                               // +0x1df0..+0x1df7
+    float           m_jetFlightParams[34];                           // +0x1df8..+0x1e7f (34 XML jetpack flight physics floats)
+    bool            m_isSpecialType10;                               // +0x1e80
+    uint8_t         m_jetPad1E81[3];                                 // +0x1e81..+0x1e83
+    uint32_t        m_jetField1E84[28];                              // +0x1e84..+0x1ef3
+    float           m_jetTurbulencePeriod;                           // +0x1ef4 (1.8f, *1000 in PostLoad)
+    float           m_jetTurbulenceAmplitude;                        // +0x1ef8 (8.0f)
+    float           m_jetTurbulenceRandomFactor;                     // +0x1efc (0.35f)
+    float           m_takeOffFallHeight;                             // +0x1f00 (300.0f)
+    float           m_landingMaxTiltAngle;                           // +0x1f04 (45.0f, rad-converted in PostLoad)
+    float           m_landingHeight;                                 // +0x1f08 (130.0f)
+    uint32_t        m_jetField1F0C[5];                               // +0x1f0c..+0x1f1f
+    float           m_afterExplosionPlayerVerticalVelocity;          // +0x1f20 (40.0f)
+    float           m_afterExplosionPlayerHorizontalVelocity;        // +0x1f24 (200.0f)
+    float           m_afterExplosionPlayerAngularVelocity;           // +0x1f28 (30.0f)
+    G4CowStringSlot m_explosionCameraPreset;                         // +0x1f2c
+    G4CowStringSlot m_havokRagdoll;                                  // +0x1f30
+    uint32_t        m_jetField1F34[2];                               // +0x1f34..+0x1f3b
+    float           m_cloudIdleVfxSpeedThreshold;                    // +0x1f3c (5.0f, *100 in PostLoad)
+    float           m_cloudFastVfxSpeedThreshold;                    // +0x1f40 (15.0f, *100 in PostLoad)
+    uint32_t        m_jetField1F44;                                  // +0x1f44
+    int32_t         m_jetpackEngineIdle;                             // +0x1f48
+    int32_t         m_jetpackEngineThrust;                           // +0x1f4c
+    uint32_t        m_jetField1F50;                                  // +0x1f50
+    float           m_engineVfxSpeedThreshold;                       // +0x1f54
+    float           m_engineVfxTiltThreshold;                        // +0x1f58
+    uint32_t        m_jetField1F5C[4];                               // +0x1f5c..+0x1f6b
+    int32_t         m_jetpackSideBurnerIdle;                         // +0x1f6c
+    int32_t         m_jetpackSideBurnerThrust;                       // +0x1f70
+    uint32_t        m_jetField1F74;                                  // +0x1f74
+    float           m_sideBurnerVfxTiltThreshold;                    // +0x1f78
+    float           m_sideBurnerVfxSpeedThreshold;                   // +0x1f7c
+    float           m_sideBurnerVfxSideOffset;                       // +0x1f80
+    uint32_t        m_jetField1F84;                                  // +0x1f84
+    float           m_pipeLinearDamping;                             // +0x1f88
+    float           m_pipeAngularDamping;                            // +0x1f8c
+    float           m_pipeFriction;                                  // +0x1f90
+    float           m_pipeRestitution;                               // +0x1f94
+    float           m_pipeGravityFactor;                             // +0x1f98
+    float           m_pipeMass;                                      // +0x1f9c (XML "Pipe_mass"; dsize == 0x1fa0)
 };
 
 // Fixed-wing airplane vehicle (original: Airplane.cpp / TU16, TU03 factory sub_5F00B0,
@@ -167,13 +223,33 @@ struct Airplane : public Vehicle {
     static const void *GetRttiStatic();
     static void VerifyLayout();
 
-    G4VoxEmitterHandleFull m_airEmitters[7];                        // +0x9e8..+0xac7 (7 * 32B)
-    uint32_t               m_airFieldAC8[14];                       // +0xac8..+0xaff (incl. strings @ +0xacc, +0xad0)
-    uint32_t               m_physicsAirCInfo[496];                  // +0xb00..+0x12bf (1984B sub_8B4140)
-    uint32_t               m_airWheelInfo[49];                      // +0x12c0..+0x1383 (196B sub_661BA0)
-    uint32_t               m_airWheels[160];                        // +0x1384..+0x1603 (640B sub_661F00)
-    uint32_t               m_airData1604[164];                      // +0x1604..+0x1893 (incl. sub_6EE930 @ +0x1604)
-    G4VehicleRotorData64   m_propeller;                             // +0x1894..+0x18d3 (64B sub_86AA60; dsize == 0x18d4)
+    G4VoxEmitterHandleFull   m_airEmitters[7];                        // +0x9e8..+0xac7 (7 * 32B)
+    bool                     m_canLandOnWater;                        // +0xac8
+    uint8_t                  m_airPadAC9[3];                          // +0xac9..+0xacb
+    G4CowStringSlot          m_planeImpactEventLabel;                 // +0xacc
+    G4CowStringSlot          m_pedImpactEventLabel;                   // +0xad0
+    int32_t                  m_vfxWingTipId;                          // +0xad4
+    uint32_t                 m_airFieldAD8[3];                        // +0xad8..+0xae3
+    float                    m_vfxWingTipTriggerSpeed;                // +0xae4
+    int32_t                  m_vfxJetEngineIdleId;                    // +0xae8 (-1)
+    int32_t                  m_vfxJetEngineId;                        // +0xaec (-1)
+    uint32_t                 m_airFieldAF0[4];                        // +0xaf0..+0xaff
+    uint32_t                 m_physicsAirCInfo[496];                  // +0xb00..+0x12bf (1984B sub_8B4140)
+    uint32_t                 m_airWheelInfo[49];                      // +0x12c0..+0x1383 (196B sub_661BA0)
+    uint32_t                 m_airWheels[160];                        // +0x1384..+0x1603 (640B sub_661F00)
+    uint32_t                 m_airField1604;                          // +0x1604
+    float                    m_airFlightParams[40];                   // +0x1608..+0x16a7 (39 XML flight & runway floats)
+    uint32_t                 m_airField16A8;                          // +0x16a8
+    G4CowStringSlot          m_physicsFile;                           // +0x16ac
+    uint32_t                 m_airField16B0;                          // +0x16b0
+    G4VehicleCollisionFilter m_collisionFront;                        // +0x16b4..+0x1723 (0x70 B)
+    uint32_t                 m_airField1724[30];                      // +0x1724..+0x179b
+    G4VehicleCollisionFilter m_collisionBack;                         // +0x179c..+0x180b (0x70 B)
+    uint32_t                 m_airField180C[29];                      // +0x180c..+0x187f
+    G4CowStringSlot          m_vehicleName;                           // +0x1880
+    float                    m_hardpointHeight[2];                    // +0x1884..+0x188b (0.4f)
+    uint32_t                 m_airField188C[2];                       // +0x188c..+0x1893
+    G4VehicleRotorData64     m_propeller;                             // +0x1894..+0x18d3 (64B sub_86AA60; dsize == 0x18d4)
 };
 
 // Vertical take-off and landing aircraft (original: VTOL.cpp / TU15, TU03 factory sub_5EFDD0,

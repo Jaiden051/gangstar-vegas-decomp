@@ -78,6 +78,10 @@ void CharacterAnimator::VerifyLayout()
     static_assert(offsetof(CharacterAnimator, m_auxAnimRequest3) == 0x118, "CharacterAnimator::m_auxAnimRequest3");
     static_assert(offsetof(CharacterAnimator, m_auxAnimRequest4) == 0x144, "CharacterAnimator::m_auxAnimRequest4");
     static_assert(offsetof(CharacterAnimator, m_layerTail170) == 0x170, "CharacterAnimator::m_layerTail170");
+    static_assert(offsetof(CharacterAnimator, m_forceDefaultBlendTime) == 0x179, "CharacterAnimator::m_forceDefaultBlendTime");
+    static_assert(offsetof(CharacterAnimator, m_animSpeedMultiplier) == 0x17c, "CharacterAnimator::m_animSpeedMultiplier");
+    static_assert(offsetof(CharacterAnimator, m_defaultBlendTimeMs) == 0x188, "CharacterAnimator::m_defaultBlendTimeMs");
+    static_assert(offsetof(CharacterAnimator, m_savedScenePos) == 0x1d4, "CharacterAnimator::m_savedScenePos");
     static_assert(offsetof(CharacterAnimator, m_flag1F4) == 0x1f4, "CharacterAnimator::m_flag1F4");
 }
 
@@ -126,7 +130,26 @@ void Character::VerifyLayout()
     static_assert(sizeof(Character) == 0x1374, "Character size mismatch");
     static_assert(alignof(Character) == 4, "Character align mismatch");
     static_assert(offsetof(TailProbe<Character>, m_probe) == 0x1373, "Character dsize != 0x1373");
-    static_assert(offsetof(Character, m_pad3C8) == 0x3c8, "Character own-fields start (proves +0x1cc & +0x3c4 MI bases)");
+    static_assert(offsetof(Character, m_inCombatFlag) == 0x3c8, "Character own-fields start (proves +0x1cc & +0x3c4 MI bases)");
+    static_assert(offsetof(Character, m_field42C) == 0x42c, "Character::m_field42C");
+    static_assert(offsetof(Character, m_flag44F) == 0x44f, "Character::m_flag44F");
+    static_assert(offsetof(Character, m_navMeshCostFactors) == 0x4b8, "Character::m_navMeshCostFactors");
+    static_assert(offsetof(Character, m_navMeshCostCount) == 0x4f8, "Character::m_navMeshCostCount");
+    static_assert(offsetof(Character, m_canUseWeaponInMelee) == 0x77f, "Character::m_canUseWeaponInMelee");
+    static_assert(offsetof(Character, m_canLeaveCombat) == 0x79f, "Character::m_canLeaveCombat");
+    static_assert(offsetof(Character, m_coverTimer) == 0x8a8, "Character::m_coverTimer");
+    static_assert(offsetof(Character, m_combatTarget) == 0x8f8, "Character::m_combatTarget");
+    static_assert(offsetof(Character, m_threatProfileIndex) == 0x988, "Character::m_threatProfileIndex");
+    static_assert(offsetof(Character, m_stanceBlend) == 0xb78, "Character::m_stanceBlend");
+    static_assert(offsetof(Character, m_scriptedBehaviorScript) == 0xc60, "Character::m_scriptedBehaviorScript");
+    static_assert(offsetof(Character, m_isInsideVehicleDoor) == 0xc7d, "Character::m_isInsideVehicleDoor");
+    static_assert(offsetof(Character, m_level) == 0xd3c, "Character::m_level");
+    static_assert(offsetof(Character, m_postureOrWaterState) == 0xe54, "Character::m_postureOrWaterState");
+    static_assert(offsetof(Character, m_minBurstLength) == 0xf14, "Character::m_minBurstLength");
+    static_assert(offsetof(Character, m_voiceEmitter) == 0xf9c, "Character::m_voiceEmitter");
+    static_assert(offsetof(Character, m_navMeshProfile) == 0x10c8, "Character::m_navMeshProfile");
+    static_assert(offsetof(Character, m_guardZoneRadius) == 0x1300, "Character::m_guardZoneRadius");
+    static_assert(offsetof(Character, m_attackHostileOnSight) == 0x130d, "Character::m_attackHostileOnSight");
     static_assert(offsetof(Character, m_inventory) == 0x46c, "Character::m_inventory");
     static_assert(offsetof(Character, m_aiController) == 0x47c, "Character::m_aiController");
     static_assert(offsetof(Character, m_pathName) == 0x484, "Character::m_pathName");

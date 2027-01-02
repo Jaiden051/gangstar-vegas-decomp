@@ -59,8 +59,8 @@ struct PhysicsBox {
     uint32_t    m_flags04;                                              // +0x04
     G4AABBox3Df m_aabb;                                                 // +0x08..+0x1f (init +/-FLT_MAX)
     uint32_t    m_data20[4];                                            // +0x20..+0x2f
-    void       *m_ownedData30;                                          // +0x30 (opDelete in dtor)
-    uint32_t    m_data34[16];                                           // +0x34..+0x73
+    G4VectorRaw m_entries30;                                            // +0x30..+0x3b (std::vector<uint32_t>)
+    uint32_t    m_data3C[14];                                           // +0x3c..+0x73
 };
 
 // Base physics body creation descriptor (original: PhysicsBodyCInfo / TU05/TU06,
@@ -119,7 +119,12 @@ public:
 
     static void VerifyLayout();
 
-    uint32_t m_vehicleData94[459];                                      // +0x94..+0x7bf (1836 B)
+    uint32_t m_vehicleData94[20];                                       // +0x94..+0xe3 (80 B)
+    G4Vec3f  m_inertiaDiagonalScale;                                    // +0xe4..+0xef (12 B)
+    uint32_t m_vehicleDataF0[434];                                      // +0xf0..+0x7b7 (1736 B)
+    bool     m_isMotorcycle;                                            // +0x7b8
+    uint8_t  m_vehiclePad7B9[3];                                        // +0x7b9..+0x7bb
+    uint32_t m_vehicleField7BC;                                         // +0x7bc..+0x7bf
 };
 
 // Four-wheeled car physics body CInfo (original: PhysicsCarBodyCInfo / TU15/TU16,
@@ -229,12 +234,24 @@ public:
 // 2. PhysicsCollision & PhysicsCharacterCollision (2 classes)
 // ============================================================================
 
+// 64-byte element of PhysicsCollision::m_collisionInputs
+struct PhysicsCollisionInput {
+    uint32_t              m_words00[3];                                 // +0x00..+0x0b
+    G4Vec3f               m_contactPoint;                               // +0x0c..+0x17
+    uint32_t              m_words18[6];                                 // +0x18..+0x2f
+    int32_t               m_field30;                                    // +0x30 (init -1)
+    int32_t               m_field34;                                    // +0x34 (init -1)
+    bool                  m_flag38;                                     // +0x38 (init false)
+    bool                  m_flag39;                                     // +0x39 (init false; +2 implicit pad)
+    G4Handle<PhysicsBody> m_otherBody;                                  // +0x3c (assigned via sub_67E990)
+};
+
 // Per-body collision accumulator (original: PhysicsCollision / TU06,
 // vtable off_2053708 [10 slots], C1: 0x6a0b40, D1: 0x688660,
 // sizeof == 0x24 [36 B], dsize == 0x24, align == 4).
 class PhysicsCollision {
 public:
-    PhysicsCollision(PhysicsBody *owner, uint32_t flags);               // C1: 0x6a0b40
+    PhysicsCollision(void *world, PhysicsBody *owner);                  // C1: 0x6a0b40
 
     virtual ~PhysicsCollision();                                        // [0..1] D1 (0x688660), D0 (0x6886e0)
     virtual bool Create(const PhysicsCollisionCInfo &info);             // [2] +0x08 (0x6ab490)
@@ -250,8 +267,8 @@ public:
 
     G4VectorRaw  m_collisionInputs;                                     // +0x04..+0x0f (opDelete in dtor)
     G4VectorRaw  m_physicsBoxes;                                        // +0x10..+0x1b (std::vector<PhysicsBox>)
-    PhysicsBody *m_ownerBody;                                           // +0x1c
-    uint32_t     m_flags20;                                             // +0x20
+    void        *m_world;                                               // +0x1c (PhysicsWorld *)
+    PhysicsBody *m_ownerBody;                                           // +0x20
 
 protected:
     PhysicsCollision() = default;
@@ -262,13 +279,14 @@ protected:
 // D1: 0x6b2e60, sizeof == 0x2c [44 B], dsize == 0x2c, align == 4).
 class PhysicsCharacterCollision : public PhysicsCollision {
 public:
-    PhysicsCharacterCollision(PhysicsBody *owner, uint32_t flags);
+    PhysicsCharacterCollision(void *world, PhysicsBody *owner);
     ~PhysicsCharacterCollision() override;                              // [0..1] D1 (0x6b2e60), D0 (0x6b2ee0)
     void ProcessCollision() override;                                   // [4]    +0x10 (0x68ad60)
 
     static void VerifyLayout();
 
-    uint32_t m_charCollisionData24[2];                                  // +0x24..+0x2b
+    uint32_t m_charCollisionField24;                                    // +0x24
+    float    m_halfRadius;                                              // +0x28 (0.5f * cinfo.m_charFloatA0)
 };
 
 // ============================================================================

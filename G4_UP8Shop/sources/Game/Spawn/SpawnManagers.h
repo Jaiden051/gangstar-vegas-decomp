@@ -26,10 +26,10 @@ public:
     int32_t         m_field08;           // +0x08 (init -1)
     int32_t         m_field0C;           // +0x0c (init -1)
     G4CowStringSlot m_str10;             // +0x10 (init "")
-    G4VectorRaw     m_vec14;             // +0x14..+0x1f
+    G4VectorRaw     m_activePickupables; // +0x14..+0x1f (vector<Pickupable*>)
     G4VectorRaw     m_pickupables[2];    // +0x20..+0x37 ([0]=Collectible*, [1]=ItemDrop*)
-    void           *m_field38;           // +0x38 (cached m_pickupables[0].m_start)
-    void           *m_field3C;           // +0x3c (cached m_pickupables[1].m_start)
+    void           *m_collectibleScanCursor; // +0x38 (Pickupable **; cached m_pickupables[0].m_start)
+    void           *m_itemDropScanCursor;    // +0x3c (Pickupable **; cached m_pickupables[1].m_start)
     void           *m_rootNode;          // +0x40 ("PickupableManagerRoot", intrusive_ptr ISceneNode*)
 };
 
@@ -44,16 +44,16 @@ public:
     static SpawnManager *GetInstance();
     static void VerifyLayout();
 
-    uint32_t    m_field08;               // +0x08 (init 0)
+    void       *m_activeTaskRunner;      // +0x08 (init nullptr)
     G4MutexRaw  m_mutex;                 // +0x0c (glf::Mutex)
-    void       *m_taskHead;              // +0x10 (init nullptr)
+    void       *m_activeSpawnTask;       // +0x10 (init nullptr)
     uint32_t    m_taskQueuesA[9];        // +0x14..+0x37 (0x24 B zeroed)
     uint32_t    m_taskQueuesB[9];        // +0x38..+0x5b (0x24 B zeroed)
     bool        m_flag5C;                // +0x5c (init false)
     bool        m_flag5D;                // +0x5d (init false)
     uint32_t    m_field60[6];            // +0x60..+0x77 (init 0)
     float       m_field78;               // +0x78 (init 1.0f)
-    G4VectorRaw m_vec7C;                 // +0x7c..+0x87 (buffer freed in ~D1)
+    G4VectorRaw m_persistentDataInfos;   // +0x7c..+0x87 (vector<StructInfoPersistantData>, freed in ~D1)
 };
 
 // Active spawn group registry singleton

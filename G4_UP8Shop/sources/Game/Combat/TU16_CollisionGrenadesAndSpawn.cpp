@@ -9,6 +9,7 @@
 #include "gaia/GaiaLegacyDecls.h"
 #include "gameswf/GameSwfLegacyDecls.h"
 #include "TU16_CollisionGrenadesAndSpawn.h"
+#include "Game/Character/Character.h"
 #include "Game/Character/CharacterAnimAndSpawnTasks.h"
 #include "Game/Character/NPC.h"
 #include "Game/Character/Player.h"
@@ -22,9 +23,209 @@
 #include "Game/Spawn/SpawnManagers.h"
 #include "Game/Vehicle/AirVehicles.h"
 #include "Game/Vehicle/GroundAndWaterVehicles.h"
+#include "Game/Vehicle/Vehicle.h"
 #include "Game/Weapon/Inventory.h"
 
+#include <cstddef>
+#include <cstring>
 #include <new>
+
+namespace {
+
+int g4_DeclareIntProp(XmlMap *self, const char *name, size_t offset, int32_t defaultVal)
+{
+  char allocDummy;
+  auto *prop = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x10u)));
+  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
+  const char *symName = self->m_alwaysNeedSymbols ? name : "NonEmptyString";
+  g4_std::string::construct_from_cstr(
+      static_cast<int>(reinterpret_cast<uintptr_t>(prop + 2)),
+      symName,
+      static_cast<int>(reinterpret_cast<uintptr_t>(&allocDummy)));
+  prop[1] = static_cast<uint32_t>(offset);
+  prop[3] = static_cast<uint32_t>(defaultVal);
+  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A188));
+  return sub_A7A910(self, name, prop);
+}
+
+int g4_DeclareUIntProp(XmlMap *self, const char *name, size_t offset, uint32_t defaultVal)
+{
+  char allocDummy;
+  auto *prop = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x10u)));
+  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
+  const char *symName = self->m_alwaysNeedSymbols ? name : "NonEmptyString";
+  g4_std::string::construct_from_cstr(
+      static_cast<int>(reinterpret_cast<uintptr_t>(prop + 2)),
+      symName,
+      static_cast<int>(reinterpret_cast<uintptr_t>(&allocDummy)));
+  prop[1] = static_cast<uint32_t>(offset);
+  prop[3] = defaultVal;
+  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A3C8));
+  return sub_A7A910(self, name, prop);
+}
+
+int g4_DeclareBoolProp(XmlMap *self, const char *name, size_t offset, bool defaultVal)
+{
+  char allocDummy;
+  auto *prop = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x10u)));
+  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
+  const char *symName = self->m_alwaysNeedSymbols ? name : "NonEmptyString";
+  g4_std::string::construct_from_cstr(
+      static_cast<int>(reinterpret_cast<uintptr_t>(prop + 2)),
+      symName,
+      static_cast<int>(reinterpret_cast<uintptr_t>(&allocDummy)));
+  prop[1] = static_cast<uint32_t>(offset);
+  reinterpret_cast<uint8_t *>(prop)[12] = defaultVal ? 1 : 0;
+  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A448));
+  return sub_A7A910(self, name, prop);
+}
+
+int g4_DeclareVec3DefaultProp(XmlMap *self, const char *name, size_t offset)
+{
+  char allocDummy;
+  uint32_t defaultX = dword_20D56A8;
+  uint32_t defaultY = dword_20D56AC;
+  uint32_t defaultZ = dword_20D56B0;
+  auto *prop = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x18u)));
+  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
+  const char *symName = self->m_alwaysNeedSymbols ? name : "NonEmptyString";
+  g4_std::string::construct_from_cstr(
+      static_cast<int>(reinterpret_cast<uintptr_t>(prop + 2)),
+      symName,
+      static_cast<int>(reinterpret_cast<uintptr_t>(&allocDummy)));
+  prop[1] = static_cast<uint32_t>(offset);
+  prop[3] = defaultX;
+  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205A0E8));
+  prop[4] = defaultY;
+  prop[5] = defaultZ;
+  return sub_A7A910(self, name, prop);
+}
+
+int g4_DeclareCstrProp(XmlMap *self, const char *name, size_t offset, const char *defaultVal)
+{
+  char allocDummyA;
+  char allocDummyB;
+  void *defaultStr = nullptr;
+  void *copyA = nullptr;
+  void *copyB = nullptr;
+  g4_std::string::construct_from_cstr(
+      static_cast<int>(reinterpret_cast<uintptr_t>(&defaultStr)),
+      defaultVal,
+      static_cast<int>(reinterpret_cast<uintptr_t>(&allocDummyA)));
+  g4_std::string::construct_copy(&copyA, &defaultStr);
+  auto *prop = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x14u)));
+  g4_std::string::construct_copy(&copyB, &copyA);
+  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
+  const char *symName = self->m_alwaysNeedSymbols ? name : "NonEmptyString";
+  g4_std::string::construct_from_cstr(
+      static_cast<int>(reinterpret_cast<uintptr_t>(prop + 2)),
+      symName,
+      static_cast<int>(reinterpret_cast<uintptr_t>(&allocDummyB)));
+  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A488));
+  prop[1] = static_cast<uint32_t>(offset);
+  g4_std::string::construct_copy(prop + 3, &copyB);
+  g4_std::string::Destroy(&copyB);
+  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A4C8));
+  g4_std::string::construct_copy(prop + 4, &copyA);
+  int res = sub_A7A910(self, name, prop);
+  g4_std::string::Destroy(&copyA);
+  g4_std::string::Destroy(&defaultStr);
+  return res;
+}
+
+int g4_DeclareEmptyStrProp(XmlMap *self, const char *name, size_t offset)
+{
+  char allocDummy;
+  void *emptyStr = &dword_213B814;
+  void *copyA = nullptr;
+  void *copyB = nullptr;
+  g4_std::string::construct_copy(&copyA, &emptyStr);
+  auto *prop = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x14u)));
+  g4_std::string::construct_copy(&copyB, &copyA);
+  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
+  const char *symName = self->m_alwaysNeedSymbols ? name : "NonEmptyString";
+  g4_std::string::construct_from_cstr(
+      static_cast<int>(reinterpret_cast<uintptr_t>(prop + 2)),
+      symName,
+      static_cast<int>(reinterpret_cast<uintptr_t>(&allocDummy)));
+  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A488));
+  prop[1] = static_cast<uint32_t>(offset);
+  g4_std::string::construct_copy(prop + 3, &copyB);
+  g4_std::string::Destroy(&copyB);
+  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A4C8));
+  g4_std::string::construct_copy(prop + 4, &copyA);
+  int res = sub_A7A910(self, name, prop);
+  g4_std::string::Destroy(&copyA);
+  g4_std::string::Destroy(&emptyStr);
+  return res;
+}
+
+int g4_DeclareFloatProp(XmlMap *self, const char *name, float &field, uint32_t defaultBits)
+{
+  return sub_8B7B60(
+      static_cast<int>(reinterpret_cast<uintptr_t>(self)),
+      const_cast<char *>(name),
+      static_cast<int>(reinterpret_cast<uintptr_t>(&field)),
+      static_cast<int>(defaultBits));
+}
+
+int g4_DeclareFloatPropRaw(XmlMap *self, const char *name, size_t offset, uint32_t defaultBits)
+{
+  return sub_8B7B60(
+      static_cast<int>(reinterpret_cast<uintptr_t>(self)),
+      const_cast<char *>(name),
+      static_cast<int>(reinterpret_cast<uintptr_t>(self) + offset),
+      static_cast<int>(defaultBits));
+}
+
+void g4_DeclareEmptyStrField(XmlMap *self, const char *name, G4CowStringSlot &field)
+{
+  void *emptyStr = &dword_213B814;
+  sub_8DF240(
+      static_cast<int>(reinterpret_cast<uintptr_t>(self)),
+      const_cast<char *>(name),
+      static_cast<int>(reinterpret_cast<uintptr_t>(&field)),
+      static_cast<int>(reinterpret_cast<uintptr_t>(&emptyStr)));
+  g4_std::string::Destroy(&emptyStr);
+}
+
+int g4_DeclareCollisionFilter(XmlMap *self, G4VehicleCollisionFilter &filter, int32_t direction, bool isBack)
+{
+  filter.m_direction = direction;
+  g4_DeclareFloatProp(self, isBack ? "CollisionBack_filterEnergyStep0" : "CollisionFront_filterEnergyStep0", filter.m_filterEnergyStep[0], 0u);
+  g4_DeclareFloatProp(self, isBack ? "CollisionBack_filterEnergyStep1" : "CollisionFront_filterEnergyStep1", filter.m_filterEnergyStep[1], 1167867904u);
+  g4_DeclareFloatProp(self, isBack ? "CollisionBack_filterEnergyStep2" : "CollisionFront_filterEnergyStep2", filter.m_filterEnergyStep[2], 1189765120u);
+  g4_DeclareFloatProp(self, isBack ? "CollisionBack_filterEnergyStep3" : "CollisionFront_filterEnergyStep3", filter.m_filterEnergyStep[3], 1200782336u);
+  g4_DeclareFloatProp(self, isBack ? "CollisionBack_filterEnergyStep4" : "CollisionFront_filterEnergyStep4", filter.m_filterEnergyStep[4], 1207182336u);
+  g4_DeclareFloatProp(self, isBack ? "CollisionBack_maxEnergy" : "CollisionFront_maxEnergy", filter.m_maxEnergy, 1217559552u);
+  g4_DeclareFloatProp(self, isBack ? "CollisionBack_filterDamageStep0" : "CollisionFront_filterDamageStep0", filter.m_filterDamageStep[0], 0u);
+  g4_DeclareFloatProp(self, isBack ? "CollisionBack_filterDamageStep1" : "CollisionFront_filterDamageStep1", filter.m_filterDamageStep[1], 1112014848u);
+  g4_DeclareFloatProp(self, isBack ? "CollisionBack_filterDamageStep2" : "CollisionFront_filterDamageStep2", filter.m_filterDamageStep[2], 1133903872u);
+  g4_DeclareFloatProp(self, isBack ? "CollisionBack_filterDamageStep3" : "CollisionFront_filterDamageStep3", filter.m_filterDamageStep[3], 1144750080u);
+  g4_DeclareFloatProp(self, isBack ? "CollisionBack_filterDamageStep4" : "CollisionFront_filterDamageStep4", filter.m_filterDamageStep[4], 1151090688u);
+  return g4_DeclareFloatProp(self, isBack ? "CollisionBack_filterDamageStepMax" : "CollisionFront_filterDamageStepMax", filter.m_filterDamageStepMax, 1161527296u);
+}
+
+void g4_DeclareRotorProps(
+    XmlMap *self,
+    G4VehicleRotorData64 &rotor,
+    const char *startupName,
+    const char *shutdownName,
+    const char *minVelName,
+    const char *maxVelName,
+    const char *accelName,
+    uint32_t accelDefaultBits,
+    const char *transpName)
+{
+  g4_DeclareFloatProp(self, startupName, rotor.m_startupTime, 0x40000000u);
+  g4_DeclareFloatProp(self, shutdownName, rotor.m_shutdownTime, 0x40000000u);
+  g4_DeclareFloatProp(self, minVelName, rotor.m_minVelocity, 0x40000000u);
+  g4_DeclareFloatProp(self, maxVelName, rotor.m_maxVelocity, 1101004800u);
+  g4_DeclareFloatProp(self, accelName, rotor.m_acceleration, accelDefaultBits);
+  g4_DeclareFloatProp(self, transpName, rotor.m_transparencyAtMaxSpeed, 1065353216u);
+}
+
+} // namespace
 extern "C" void g4r_8e4fd0(void);
 extern "C" void g4r_8e51f0(void);
 extern "C" void g4r_90dd60(void);
@@ -4346,52 +4547,43 @@ void sub_8E1130(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_8E11D0  (binary VA: 0x8e11d0)
-// Original: sub_8E11D0
+// Original: Jetpack::PostLoadProperties
 // ----------------------------------------------------------------------------
 bool sub_8E11D0(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int v1;
-  float v2; // xmm0_4
-  float v3; // xmm1_4
-  int v4;
-  bool result;
-  float v6; // xmm0_4
-  int v7;
+  auto *self = reinterpret_cast<Jetpack *>(const_cast<void *>(a1_ptr));
 
-  sub_89BCF0((uint32_t *)a1);
-  *(uint32_t *)(a1 + 4716) = *(uint32_t *)(a1 + 1324);
-  sub_6C42F0((uint32_t *)(a1 + 5052), (uint32_t *)(a1 + 4912));
-  sub_6BA380((float *)(a1 + 4912));
-  sub_6BA540((float *)(a1 + 5052));
-  sub_86AB70(a1 + 2576);
-  sub_86AB70(a1 + 2640);
-  sub_86AD30(a1 + 2704);
-  *(uint32_t *)(a1 + 2516) = *(uint32_t *)(a1 + 4924);
-  *(uint32_t *)(a1 + 2520) = *(uint32_t *)(a1 + 4928);
-  sub_6BA630((float *)(a1 + 7668));
-  sub_6BA7E0((float *)(a1 + 7812));
-  v1 = *(uint32_t *)(a1 + 408);
-  v2 = 1000.0 * *(float *)(a1 + 7924);
-  v3 = *(float *)(a1 + 7996);
-  *(uint32_t *)(a1 + 7468) = *(uint32_t *)(a1 + 1324);
-  *(uint32_t *)(a1 + 2516) = *(uint32_t *)(a1 + 7680);
-  v4 = *(uint32_t *)(a1 + 7684);
-  *(float *)(a1 + 7924) = v2;
-  *(uint32_t *)(a1 + 2520) = v4;
-  result = false;
-  v6 = 100.0 * *(float *)(a1 + 8000);
-  *(float *)(a1 + 7996) = v3 * 100.0;
-  *(float *)(a1 + 8000) = v6;
-  *(float *)(a1 + 7940) = 0.017453292f * *(float *)(a1 + 7940);
-  if ( *(uint32_t *)(v1 - 12) != 0 )
+  sub_89BCF0(reinterpret_cast<uint32_t *>(self));
+  self->m_heliWheelInfo[0] = static_cast<uint32_t>(self->m_numberOfWheels);
+  sub_6C42F0(self->m_heliField13BC, &self->m_heliField1330);
+  sub_6BA380(reinterpret_cast<float *>(&self->m_heliField1330));
+  sub_6BA540(reinterpret_cast<float *>(self->m_heliField13BC));
+  sub_86AB70(static_cast<int>(reinterpret_cast<uintptr_t>(&self->m_topRotor)));
+  sub_86AB70(static_cast<int>(reinterpret_cast<uintptr_t>(&self->m_tailRotor)));
+  sub_86AD30(static_cast<int>(reinterpret_cast<uintptr_t>(self->m_rotorCtrlA90)));
+  self->m_field9B8[7] = self->m_heliFlightParams[2];
+  self->m_field9B8[8] = self->m_heliFlightParams[3];
+  sub_6BA630(reinterpret_cast<float *>(&self->m_jetField1DF0[1]));
+  sub_6BA7E0(reinterpret_cast<float *>(self->m_jetField1E84));
+
+  self->m_jetWheelInfo[0] = static_cast<uint32_t>(self->m_numberOfWheels);
+  std::memcpy(&self->m_field9B8[7], &self->m_jetFlightParams[2], sizeof(uint32_t));
+  std::memcpy(&self->m_field9B8[8], &self->m_jetFlightParams[3], sizeof(uint32_t));
+  self->m_jetTurbulencePeriod = 1000.0f * self->m_jetTurbulencePeriod;
+  self->m_cloudIdleVfxSpeedThreshold = self->m_cloudIdleVfxSpeedThreshold * 100.0f;
+  self->m_cloudFastVfxSpeedThreshold = 100.0f * self->m_cloudFastVfxSpeedThreshold;
+  self->m_landingMaxTiltAngle = 0.017453292f * self->m_landingMaxTiltAngle;
+
+  bool isSpecialType10 = false;
+  char *templateNameData = self->m_templateId.m_name.data;
+  if ( *reinterpret_cast<uint32_t *>(templateNameData - 12) != 0 )
   {
-    v7 = *(uint32_t *)(a1 + 404);
-    if ( v7 != 0 )
-      result = (*(int (**)(uint32_t))(*(uint32_t *)v7 + 28))(*(uint32_t *)(a1 + 404)) == 10;
+    void *templateObj = self->m_templateId.m_template;
+    if ( templateObj != nullptr )
+      isSpecialType10 = (G4_VCALL<int>(templateObj, 28) == 10);
   }
-  *(uint8_t *)(a1 + 7808) = result;
-  return result;
+  self->m_isSpecialType10 = isSpecialType10;
+  return isSpecialType10;
 }
 
 // ----------------------------------------------------------------------------
@@ -6310,122 +6502,125 @@ float * sub_8E5A00(float *a1, float *a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_8E5AD0  (binary VA: 0x8e5ad0)
-// Original: sub_8E5AD0
+// Original: Player::getThreatFactor
 // ----------------------------------------------------------------------------
 long double sub_8E5AD0(uint32_t *a1, uint32_t *a2)
 {
-  float v2; // xmm0_4
-  int v3;
-  int v4;
-  int v5;
-  uint32_t *v6;
-  float v7; // xmm1_4
-  int v8;
-  int v9;
-  bool v10;
-  int *v11;
-  float v12; // xmm0_4
-  int v13;
-  int v14;
-  uint32_t *v15;
-  int v17;
-  int v18;
-  int v19;
-  float v20;
-  int v21;
-  bool v22;
+  auto *self = reinterpret_cast<Player *>(a1);
+  auto *targetObj = reinterpret_cast<LevelObject *>(a2);
 
-  v2 = 1.0;
-  if ( a2 == nullptr || *(uint32_t *)(a2[102] - 12) == 0 )
-    return v2;
-  v3 = a2[101];
-  if ( v3 == 0 )
+  float threatFactor = 1.0f;
+  if ( targetObj == nullptr || *reinterpret_cast<uint32_t *>(targetObj->m_templateId.m_name.data - 12) == 0 )
+    return threatFactor;
+
+  void *targetTemplate = targetObj->m_templateId.m_template;
+  if ( targetTemplate == nullptr )
     return 1.0;
-  if ( ((*(int (**)(uint32_t))(*(uint32_t *)v3 + 32))(a2[101]) & 2) != 0 )
+
+  if ( (G4_VCALL<int>(targetTemplate, 32) & 2) != 0 )
   {
-    v4 = a2[473];
-    v5 = a1[473];
-    if ( byte_20D5DE0 == 0 )
-    {
-      v21 = a2[473];
-      v17 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5DE0);
-      v4 = v21;
-      if ( v17 != 0 )
-      {
-        sub_787620((int)(uintptr_t)(&unk_20D5E00));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5DE0);
-        __cxa_atexit((void (*)(void *))sub_7BEFE0, &unk_20D5E00, &unk_20D1280);
-        v4 = v21;
-      }
-    }
-    v6 = nullptr;
-    v22 = true;
-    if ( byte_20D5E04 == 0 )
-      v6 = (uint32_t *)(&unk_20D5E00);
-    if ( v4 != v5 )
-      v22 = sub_7CD120(v6, v5, v4) > 0;
-    if ( a2 != (uint32_t *)a1[574] || v22 || *((uint8_t *)a2 + 3752) != 0 || (uint8_t)sub_980970(a2) != 0 )
-      v7 = 1.0;
-    else
-      v7 = (float)*(int *)(dword_20D7DF0 + 68 * a1[610] + 52) * 0.01f;
-    if ( G4_VCALL<int>(a2, 456) != 0 )
-    {
-      v8 = a2[468];
-      v9 = a2[469];
-      if ( (v8 & 0x100) != 0 && v8 >= 0 && (v9 & 1) == 0 && (v9 & 4) == 0 )
-        v7 = v7 * (float)((float)*(int *)(dword_20D7DF0 + 68 * a1[610] + 24) * 0.01f);
-    }
-    if ( a2[473] == 2 )
-      v7 = v7 * (float)((float)*(int *)(dword_20D7DF0 + 68 * a1[610] + 56) * 0.01f);
-    if ( (uint32_t *)a2[574] == a1 )
-      v7 = v7 * (float)((float)*(int *)(dword_20D7DF0 + 68 * a1[610] + 16) * 0.01f);
-    if ( *((uint8_t *)a2 + 3752) != 0 )
-      v7 = v7 * (float)((float)*(int *)(dword_20D7DF0 + 68 * a1[610] + 20) * 0.01f);
-    v10 = (uint8_t)sub_980970(a2) == 0;
-    v11 = (int *)(dword_20D7DF0 + 68 * a1[610]);
-    if ( !v10 )
-      v7 = v7 * (float)((float)v11[7] * 0.01f);
-    if ( a2[473] == 1 || v22 )
-      v12 = (float)((float)v11[11] * 0.01f) * v7;
-    else
-      v12 = (float)((float)v11[2] * 0.01f) * v7;
-    if ( G4_VCALL<uint8_t>(a2, 184) != 0 )
-      v12 = v12 * (float)((float)*(int *)(dword_20D7DF0 + 68 * a1[610] + 60) * 0.01f);
-    v13 = a2[473];
-    v14 = a1[473];
+    auto *targetChar = reinterpret_cast<Character *>(targetObj);
+    int32_t targetFaction = targetChar->m_faction;
+    int32_t selfFaction = self->m_faction;
     if ( byte_20D5DE0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5DE0) != 0 )
     {
-      sub_787620((int)(uintptr_t)(&unk_20D5E00));
+      sub_787620(static_cast<int>(reinterpret_cast<uintptr_t>(&unk_20D5E00)));
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5DE0);
       __cxa_atexit((void (*)(void *))sub_7BEFE0, &unk_20D5E00, &unk_20D1280);
     }
-    v15 = nullptr;
-    if ( byte_20D5E04 == 0 )
-      v15 = (uint32_t *)(&unk_20D5E00);
-    v20 = v12 - (float)((float)sub_7CD190(v15, v14, v13) * 0.01f);
-    v2 = v20;
-    if ( G4_VCALL<int>(a2, 428) != 0 )
-      return (float)(v20 + (float)((float)*(int *)(G4_VCALL<int>(a2, 428) + 648) * 0.01f));
-    return v2;
-  }
-  if ( *(uint32_t *)(a2[102] - 12) == 0 )
-    return v2;
-  v18 = a2[101];
-  if ( v18 == 0 )
-    return 1.0;
-  if ( ((*(int (**)(uint32_t))(*(uint32_t *)v18 + 32))(a2[101]) & 8) != 0 )
-    return (float)((float)G4_VCALL<int>(a2, 376) * 0.01f);
-  if ( *(uint32_t *)(a2[102] - 12) != 0 )
-  {
-    v19 = a2[101];
-    if ( v19 != 0 )
+    uint32_t *factionMgr = (byte_20D5E04 == 0) ? reinterpret_cast<uint32_t *>(&unk_20D5E00) : nullptr;
+    bool isFriendly = true;
+    if ( targetFaction != selfFaction )
+      isFriendly = (sub_7CD120(factionMgr, selfFaction, targetFaction) > 0);
+
+    auto getThreatWeights = [&]() -> const int32_t * {
+      return reinterpret_cast<const int32_t *>(
+          static_cast<uintptr_t>(dword_20D7DF0) + 68u * static_cast<uint32_t>(self->m_threatProfileIndex));
+    };
+
+    float factor = 1.0f;
+    if ( targetChar == self->m_combatTarget
+      && !isFriendly
+      && !targetChar->m_isInCombatAlert
+      && static_cast<uint8_t>(sub_980970(static_cast<int>(reinterpret_cast<uintptr_t>(targetChar)))) == 0 )
     {
-      if ( (*(uint8_t (**)(uint32_t))(*(uint32_t *)v19 + 36))(a2[101]) != 0 )
-        return (float)((float)*(int *)(dword_20D7DF0 + 68 * a1[610] + 64) * 0.01f);
+      factor = static_cast<float>(getThreatWeights()[13]) * 0.01f;
+    }
+
+    if ( targetChar->getVehicle() != nullptr )
+    {
+      uint32_t stateLo = targetChar->m_charStateFlagsLo;
+      uint32_t stateHi = targetChar->m_charStateFlagsHi;
+      if ( (stateLo & 0x100u) != 0
+        && static_cast<int32_t>(stateLo) >= 0
+        && (stateHi & 1u) == 0
+        && (stateHi & 4u) == 0 )
+      {
+        factor *= static_cast<float>(getThreatWeights()[6]) * 0.01f;
+      }
+    }
+
+    if ( targetChar->m_faction == 2 )
+      factor *= static_cast<float>(getThreatWeights()[14]) * 0.01f;
+    if ( targetChar->m_combatTarget == self )
+      factor *= static_cast<float>(getThreatWeights()[4]) * 0.01f;
+    if ( targetChar->m_isInCombatAlert )
+      factor *= static_cast<float>(getThreatWeights()[5]) * 0.01f;
+
+    bool isInCombatAction = (static_cast<uint8_t>(sub_980970(static_cast<int>(reinterpret_cast<uintptr_t>(targetChar)))) != 0);
+    const int32_t *threatWeights = getThreatWeights();
+    if ( isInCombatAction )
+      factor *= static_cast<float>(threatWeights[7]) * 0.01f;
+
+    float weightedThreat = (targetChar->m_faction == 1 || isFriendly)
+        ? (static_cast<float>(threatWeights[11]) * 0.01f) * factor
+        : (static_cast<float>(threatWeights[2]) * 0.01f) * factor;
+
+    if ( targetObj->isTaggedForKill() )
+      weightedThreat *= static_cast<float>(getThreatWeights()[15]) * 0.01f;
+
+    targetFaction = targetChar->m_faction;
+    selfFaction = self->m_faction;
+    if ( byte_20D5DE0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5DE0) != 0 )
+    {
+      sub_787620(static_cast<int>(reinterpret_cast<uintptr_t>(&unk_20D5E00)));
+      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5DE0);
+      __cxa_atexit((void (*)(void *))sub_7BEFE0, &unk_20D5E00, &unk_20D1280);
+    }
+    uint32_t *relationMgr = (byte_20D5E04 == 0) ? reinterpret_cast<uint32_t *>(&unk_20D5E00) : nullptr;
+    float finalThreat = weightedThreat - static_cast<float>(sub_7CD190(relationMgr, selfFaction, targetFaction)) * 0.01f;
+    threatFactor = finalThreat;
+    if ( targetChar->getWeapon() != nullptr )
+    {
+      auto *weaponBytes = static_cast<const uint8_t *>(targetChar->getWeapon());
+      int32_t weaponThreatBonus = *reinterpret_cast<const int32_t *>(weaponBytes + 0x288);
+      return static_cast<float>(finalThreat + static_cast<float>(weaponThreatBonus) * 0.01f);
+    }
+    return threatFactor;
+  }
+
+  if ( *reinterpret_cast<uint32_t *>(targetObj->m_templateId.m_name.data - 12) == 0 )
+    return threatFactor;
+  void *propTemplate = targetObj->m_templateId.m_template;
+  if ( propTemplate == nullptr )
+    return 1.0;
+  if ( (G4_VCALL<int>(propTemplate, 32) & 8) != 0 )
+    return static_cast<float>(static_cast<float>(G4_VCALL<int>(targetObj, 376)) * 0.01f);
+  if ( *reinterpret_cast<uint32_t *>(targetObj->m_templateId.m_name.data - 12) != 0 )
+  {
+    void *miscTemplate = targetObj->m_templateId.m_template;
+    if ( miscTemplate != nullptr )
+    {
+      if ( G4_VCALL<uint8_t>(miscTemplate, 36) != 0 )
+      {
+        const int32_t *threatWeights = reinterpret_cast<const int32_t *>(
+            static_cast<uintptr_t>(dword_20D7DF0) + 68u * static_cast<uint32_t>(self->m_threatProfileIndex));
+        return static_cast<float>(static_cast<float>(threatWeights[16]) * 0.01f);
+      }
       return 1.0;
     }
   }
-  return v2;
+  return threatFactor;
 }
 
 // ----------------------------------------------------------------------------
@@ -6700,110 +6895,78 @@ int sub_8E66F0(const void *a1_raw)
 
 // ----------------------------------------------------------------------------
 // Function: sub_8E6760  (binary VA: 0x8e6760)
-// Original: sub_8E6760
+// Original: Player::checkVehicleInteractionAndDistance
 // ----------------------------------------------------------------------------
 int sub_8E6760(uint32_t *a1, int *a2, float *a3)
 {
-  char v3;
-  int v4;
-  bool v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  float *v11;
-  float v12;
-  float v13;
-  float v14;
-  float v15; // xmm0_4
-  float *v16;
-  float v17; // xmm0_4
-  float v18; // xmm2_4
-  union {
-    alignas(8) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u0;
-  float &v19 = _g4_u0._m0;
-  float &v20 = _g4_u0._s1._m;
-  float &v21 = _g4_u0._s2._m;
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u1;
-  float &v22 = _g4_u1._m0;
-  float &v23 = _g4_u1._s1._m;
-  float &v24 = _g4_u1._s2._m;
+  auto *self = reinterpret_cast<Player *>(a1);
+  auto *vehicle = reinterpret_cast<Vehicle *>(a2);
+  float *outDistSq = a3;
 
-  v3 = sub_86F300((int)(uintptr_t)(a2), (int)(uintptr_t)(a1));
-  v4 = 0;
-  if ( v3 == 0 )
-    return v4;
-  v6 = G4_VCALL<int>(a1, 456) == 0;
-  v7 = a1[469];
-  v8 = a1[468];
-  if ( !v6 && (v8 & 0x100) != 0 )
+  if ( static_cast<char>(sub_86F300(
+           static_cast<int>(reinterpret_cast<uintptr_t>(vehicle)),
+           static_cast<int>(reinterpret_cast<uintptr_t>(self)))) == 0 )
   {
-    if ( v8 < 0 || (v7 & 1) != 0 || (v7 & 4) == 0 )
-      goto LABEL_18;
+    return 0;
   }
-  else if ( v8 < 0 || (v7 & 1) != 0 )
+
+  bool inVehicle = (self->getVehicle() != nullptr);
+  uint32_t stateFlagsHi = self->m_charStateFlagsHi;
+  uint32_t stateFlagsLo = self->m_charStateFlagsLo;
+  if ( (inVehicle && (stateFlagsLo & 0x100u) != 0)
+    || static_cast<int32_t>(stateFlagsLo) < 0
+    || (stateFlagsHi & 5u) != 0 )
   {
-    goto LABEL_18;
+    *outDistSq = 0.0f;
+    return (vehicle == self->getVehicle()) ? 1 : 0;
   }
-  if ( (v7 & 4) != 0 )
+
+  G4Vec3f targetPos{};
+  void *doorNode = reinterpret_cast<void *>(static_cast<uintptr_t>(
+      sub_86F8A0(
+          static_cast<int>(reinterpret_cast<uintptr_t>(vehicle)),
+          static_cast<int>(reinterpret_cast<uintptr_t>(self)))));
+  if ( doorNode != nullptr )
   {
-LABEL_18:
-    *a3 = 0.0;
-    LOBYTE(v4) = a2 == (int *)G4_VCALL<int>(a1, 456);
-    return v4;
-  }
-  v9 = sub_86F8A0((int)(uintptr_t)(a2), (int)(uintptr_t)(a1));
-  if ( v9 != 0 )
-  {
-    v10 = *(uint32_t *)v9;
-    if ( (*(uint8_t *)(v9 + 245) & 8) != 0 )
+    if ( (static_cast<const uint8_t *>(doorNode)[245] & 8u) != 0 )
     {
-      v16 = (float *)(*(int (**)(int))(v10 + 64))(v9);
-      v17 = (float)(v16[5] + v16[2]) * 0.5;
-      v18 = (float)(v16[3] + *v16) * 0.5;
-      v23 = (float)(v16[4] + v16[1]) * 0.5;
-      v24 = v17;
-      v22 = v18;
+      const float *bbox = G4_VCALL<const float *>(doorNode, 64);
+      targetPos.x = (bbox[3] + bbox[0]) * 0.5f;
+      targetPos.y = (bbox[4] + bbox[1]) * 0.5f;
+      targetPos.z = (bbox[5] + bbox[2]) * 0.5f;
     }
     else
     {
-      v11 = (float *)(*(int (**)(int))(v10 + 72))(v9);
-      v12 = v11[14];
-      v13 = v11[13];
-      v14 = v11[12];
-      v23 = v13;
-      v22 = v14;
-      v24 = v12;
+      const float *absTransform = G4_VCALL<const float *>(doorNode, 72);
+      targetPos.x = absTransform[12];
+      targetPos.y = absTransform[13];
+      targetPos.z = absTransform[14];
     }
   }
   else
   {
-    (*(void (**)(float *, int))(*a2 + 52))(&v22, (int)(uintptr_t)(a2));
+    targetPos = vehicle->GetPosition();
   }
-  (*(void (**)(float *, int))(*a1 + 52))(&v19, (int)(uintptr_t)(a1));
-  v15 = (float)((float)((float)(v20 - v23) * (float)(v20 - v23)) + (float)((float)(v19 - v22) * (float)(v19 - v22)))
-      + (float)((float)(v21 - v24) * (float)(v21 - v24));
-  *a3 = v15;
-  if ( v15 > (float)a2[266] )
+
+  G4Vec3f playerPos = self->GetPosition();
+  float dx = playerPos.x - targetPos.x;
+  float dy = playerPos.y - targetPos.y;
+  float dz = playerPos.z - targetPos.z;
+  float distSq = ((dy * dy) + (dx * dx)) + (dz * dz);
+  *outDistSq = distSq;
+
+  int canInteract = 0;
+  if ( distSq > static_cast<float>(vehicle->m_interactionRadiusSq) )
   {
-    v4 = 0;
-    v15 = 0.0;
+    canInteract = 0;
+    distSq = 0.0f;
   }
   else
   {
-    LOBYTE(v4) = v15 > 0.0;
+    canInteract = (distSq > 0.0f) ? 1 : 0;
   }
-  *a3 = v15;
-  return v4;
+  *outDistSq = distSq;
+  return canInteract;
 }
 
 // ----------------------------------------------------------------------------
@@ -7288,202 +7451,144 @@ void sub_8E78F0(void *a1_raw, char a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_8E7A60  (binary VA: 0x8e7a60)
-// Original: sub_8E7A60
+// Original: Player::canDetect
 // ----------------------------------------------------------------------------
 int sub_8E7A60(uint32_t *a1, uint32_t *a2)
 {
-  int v2;
-  int v3;
-  float v4; // xmm1_4
-  int v5;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  uint32_t *v14;
-  int v15;
-  int v16;
-  float v17; // xmm1_4
-  int v18;
-  float v19; // xmm2_4
-  int *v20;
-  int v21;
-  int v22;
-  int v23;
-  uint32_t *v24;
-  int *v25;
-  int v26;
-  union { float v27; float v28; };
-  int v29;
-  int v30;
-  float v31;
-  float v32;
-  union {
-    alignas(8) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u0;
-  float &v33 = _g4_u0._m0;
-  float &v34 = _g4_u0._s1._m;
-  float &v35 = _g4_u0._s2._m;
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u1;
-  float &v36 = _g4_u1._m0;
-  float &v37 = _g4_u1._s1._m;
-  float &v38 = _g4_u1._s2._m;
-  float v39;
-  int v40;
+  auto *self = reinterpret_cast<Player *>(a1);
+  auto *targetObj = reinterpret_cast<LevelObject *>(a2);
 
-  if ( (uint8_t)sub_97FD50(a1) != 0 )
-  {
-    v5 = 0;
-    if ( (uint32_t *)G4_VCALL<int>(a1, 456) != a2 )
+  auto isCharacterTemplate = [](const LevelObject *obj) -> bool {
+    if ( obj == nullptr )
+      return false;
+    if ( *reinterpret_cast<uint32_t *>(obj->m_templateId.m_name.data - 12) == 0 )
+      return false;
+    void *tmpl = obj->m_templateId.m_template;
+    return tmpl != nullptr && (G4_VCALL<int>(tmpl, 32) & 2) != 0;
+  };
+
+  auto getVisibilityMgr = []() -> int * {
+    if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
     {
-      if ( a2 == nullptr )
-        goto LABEL_31;
-      if ( *(uint32_t *)(a2[102] - 12) == 0 )
-        goto LABEL_31;
-      v11 = a2[101];
-      if ( v11 == 0 || ((*(int (**)(uint32_t))(*(uint32_t *)v11 + 32))(a2[101]) & 2) == 0 )
-        goto LABEL_31;
-      if ( (uint8_t)sub_C16830(a2) == 0 )
-        goto LABEL_66;
-      v22 = a2[473];
-      v23 = a1[473];
-      if ( byte_20D5DE0 == 0 )
+      sub_82DAB0(&dword_20D49A0);
+      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
+      __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
+    }
+    return (byte_20D49A8 == 0) ? reinterpret_cast<int *>(&dword_20D49A0) : nullptr;
+  };
+
+  if ( static_cast<uint8_t>(sub_97FD50(static_cast<int>(reinterpret_cast<uintptr_t>(self)))) != 0 )
+  {
+    if ( reinterpret_cast<LevelObject *>(self->getVehicle()) == targetObj )
+      return 0;
+
+    if ( isCharacterTemplate(targetObj) )
+    {
+      auto *targetChar = reinterpret_cast<Character *>(targetObj);
+      if ( static_cast<uint8_t>(sub_C16830(static_cast<int>(reinterpret_cast<uintptr_t>(targetChar)))) != 0 )
       {
-        v30 = a2[473];
-        v29 = a1[473];
-        v26 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5DE0);
-        v22 = v30;
-        v23 = v29;
-        if ( v26 != 0 )
+        int32_t targetFaction = targetChar->m_faction;
+        int32_t selfFaction = self->m_faction;
+        if ( byte_20D5DE0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5DE0) != 0 )
         {
-          sub_787620((int)(uintptr_t)(&unk_20D5E00));
+          sub_787620(static_cast<int>(reinterpret_cast<uintptr_t>(&unk_20D5E00)));
           _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5DE0);
           __cxa_atexit((void (*)(void *))sub_7BEFE0, &unk_20D5E00, &unk_20D1280);
-          v23 = v29;
-          v22 = v30;
         }
+        uint32_t *factionMgr = (byte_20D5E04 == 0) ? reinterpret_cast<uint32_t *>(&unk_20D5E00) : nullptr;
+        if ( targetFaction == selfFaction || sub_7CD120(factionMgr, selfFaction, targetFaction) > 0 )
+          return 0;
       }
-      v24 = nullptr;
-      if ( byte_20D5E04 == 0 )
-        v24 = (uint32_t *)(&unk_20D5E00);
-      v5 = 0;
-      if ( v22 != v23 && sub_7CD120(v24, v23, v22) <= 0 )
+
+      Character *targetLinkedOwner = nullptr;
+      std::memcpy(&targetLinkedOwner, targetChar->m_pad488, sizeof(targetLinkedOwner));
+      if ( targetLinkedOwner == self )
+        return 0;
+
+      if ( targetChar->getVehicle() != nullptr )
       {
-LABEL_66:
-        v5 = 0;
-        if ( (uint32_t *)a2[290] != a1 )
+        uint32_t stateLo = targetChar->m_charStateFlagsLo;
+        uint32_t stateHi = targetChar->m_charStateFlagsHi;
+        if ( (stateLo & 0x100u) != 0
+          && static_cast<int32_t>(stateLo) >= 0
+          && (stateHi & 1u) == 0
+          && (stateHi & 4u) == 0 )
         {
-          if ( G4_VCALL<int>(a2, 456) == 0
-            || (v12 = a2[468], v13 = a2[469], (v12 & 0x100) == 0)
-            || v12 < 0
-            || (v13 & 1) != 0
-            || (v13 & 4) != 0
-            || (v21 = G4_VCALL<int>(a2, 456), (uint8_t)sub_C17240(v21, 1) != 0) )
-          {
-            v5 = 0;
-            if ( (uint8_t)sub_C17240((int)(uintptr_t)(a2), 1) != 0 )
-            {
-              if ( (v14 = (uint32_t *)a1[574]) != nullptr && a2 != v14
-                || a2[607] == 0
-                || (v15 = G4_VCALL<int>(a2, 428), !sub_5B1A50(v15))
-                || (v5 = 1, a1 != (uint32_t *)a2[574]) )
-              {
-LABEL_31:
-                {
-                  float g4_pos2[3], g4_pos1[3];
-                  (*(void (**)(float *, uint32_t *))(*a2 + 52))(g4_pos2, a2);
-                  (*(void (**)(float *, uint32_t *))(*a1 + 52))(g4_pos1, a1);
-                  float g4_dx = g4_pos1[0] - g4_pos2[0];
-                  float g4_dy = g4_pos1[1] - g4_pos2[1];
-                  float g4_dz = g4_pos1[2] - g4_pos2[2];
-                  v27 = (g4_dx * g4_dx + g4_dy * g4_dy) + g4_dz * g4_dz;
-                }
-                v31 = (float)(int)sub_983E10(a1);
-                v16 = G4_VCALL<int>(a1, 428);
-                v17 = 1.0;
-                if ( sub_5B1A50(v16) )
-                  v17 = 100.0;
-                v32 = (float)(int)sub_983E10(a1);
-                v18 = G4_VCALL<int>(a1, 428);
-                v19 = 1.0;
-                if ( sub_5B1A50(v18) )
-                  v19 = 100.0;
-                v5 = 0;
-                if ( v27 <= (float)((float)((float)(v17 * v31) * v32) * v19) )
-                {
-                  if ( a2 != (uint32_t *)a1[574] )
-                    goto LABEL_53;
-                  if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-                  {
-                    sub_82DAB0((int)(uintptr_t)(&dword_20D49A0));
-                    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-                    __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-                  }
-                  v25 = nullptr;
-                  if ( byte_20D49A8 == 0 )
-                    v25 = (int *)(&dword_20D49A0);
-                  v5 = 1;
-                  if ( sub_8000D0(v25[10], (int)(uintptr_t)(a2)) == 0 )
-                  {
-LABEL_53:
-                    if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-                    {
-                      sub_82DAB0((int)(uintptr_t)(&dword_20D49A0));
-                      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-                      __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-                    }
-                    v20 = nullptr;
-                    if ( byte_20D49A8 == 0 )
-                      v20 = (int *)(&dword_20D49A0);
-                    v5 = 1;
-                    if ( sub_800000(v20[10], (int)(uintptr_t)(a2)) == 0 )
-                      return sub_983FB0(a1);
-                  }
-                }
-              }
-            }
-          }
+          Vehicle *targetVeh = targetChar->getVehicle();
+          if ( static_cast<uint8_t>(sub_C17240(static_cast<int>(reinterpret_cast<uintptr_t>(targetVeh)), 1)) == 0 )
+            return 0;
         }
       }
+
+      if ( static_cast<uint8_t>(sub_C17240(static_cast<int>(reinterpret_cast<uintptr_t>(targetChar)), 1)) == 0 )
+        return 0;
+
+      if ( (self->m_combatTarget == nullptr || targetChar == self->m_combatTarget)
+        && targetChar->m_combatTimer97C != 0
+        && sub_5B1A50(static_cast<int>(reinterpret_cast<uintptr_t>(targetChar->getWeapon())))
+        && targetChar->m_combatTarget == self )
+      {
+        return 1;
+      }
     }
-  }
-  else
-  {
-    v2 = a1[290];
-    if ( v2 == 0 )
-      return sub_99E420(a1, a2);
-    if ( *(uint32_t *)(*(uint32_t *)(v2 + 408) - 12) == 0
-      || (v7 = *(uint32_t *)(v2 + 404)) == 0
-      || ((*(int (**)(int))(*(uint32_t *)v7 + 32))(v7) & 2) == 0
-      || (v8 = a1[290]) == 0
-      || *(uint32_t *)(*(uint32_t *)(v8 + 408) - 12) == 0
-      || (v9 = *(uint32_t *)(v8 + 404)) == 0
-      || ((*(int (**)(int))(*(uint32_t *)v9 + 32))(v9) & 2) == 0
-      || (v10 = a1[290], v5 = 1, a2 != *(uint32_t **)(v10 + 2296)) && v10 != a2[574] )
+
+    G4Vec3f targetPos = targetObj->GetPosition();
+    G4Vec3f selfPos = self->GetPosition();
+    float dx = selfPos.x - targetPos.x;
+    float dy = selfPos.y - targetPos.y;
+    float dz = selfPos.z - targetPos.z;
+    float distSq = (dx * dx + dy * dy) + dz * dz;
+
+    float rangeA = static_cast<float>(sub_983E10(reinterpret_cast<uint8_t *>(self)));
+    float scaleA = sub_5B1A50(static_cast<int>(reinterpret_cast<uintptr_t>(self->getWeapon()))) ? 100.0f : 1.0f;
+    float rangeB = static_cast<float>(sub_983E10(reinterpret_cast<uint8_t *>(self)));
+    float scaleB = sub_5B1A50(static_cast<int>(reinterpret_cast<uintptr_t>(self->getWeapon()))) ? 100.0f : 1.0f;
+
+    if ( distSq > ((scaleA * rangeA) * rangeB) * scaleB )
+      return 0;
+
+    if ( reinterpret_cast<Character *>(targetObj) == self->m_combatTarget )
     {
-      (*(void (**)(float *, int))(*a2 + 52))(&v36, (int)(uintptr_t)(a2));
-      (*(void (**)(float *, int))(*a1 + 52))(&v33, (int)(uintptr_t)(a1));
-      v28 = (float)((float)((float)(v34 - v37) * (float)(v34 - v37)) + (float)((float)(v33 - v36) * (float)(v33 - v36)))
-          + (float)((float)(v35 - v38) * (float)(v35 - v38));
-      v3 = sub_983E10(a1);
-      v4 = (float)((int32_t)(2 * sub_983E10(a1) * v3));
-      v5 = 0;
-      if ( v28 <= v4 )
-        return sub_99E420(a1, a2);
+      int *visMgr = getVisibilityMgr();
+      if ( sub_8000D0(visMgr[10], static_cast<int>(reinterpret_cast<uintptr_t>(targetObj))) != 0 )
+        return 1;
+    }
+
+    int *visMgr = getVisibilityMgr();
+    if ( sub_800000(visMgr[10], static_cast<int>(reinterpret_cast<uintptr_t>(targetObj))) != 0 )
+      return 1;
+    return sub_983FB0(reinterpret_cast<uint8_t *>(self));
+  }
+
+  Character *linkedOwner = nullptr;
+  std::memcpy(&linkedOwner, self->m_pad488, sizeof(linkedOwner));
+  if ( linkedOwner == nullptr )
+    return sub_99E420(self, targetObj);
+
+  if ( isCharacterTemplate(linkedOwner) )
+  {
+    std::memcpy(&linkedOwner, self->m_pad488, sizeof(linkedOwner));
+    if ( isCharacterTemplate(linkedOwner) )
+    {
+      std::memcpy(&linkedOwner, self->m_pad488, sizeof(linkedOwner));
+      auto *targetAsChar = reinterpret_cast<Character *>(targetObj);
+      if ( targetAsChar == linkedOwner->m_combatTarget || targetAsChar->m_combatTarget == linkedOwner )
+        return 1;
     }
   }
-  return v5;
+
+  G4Vec3f targetPos = targetObj->GetPosition();
+  G4Vec3f selfPos = self->GetPosition();
+  float dx = selfPos.x - targetPos.x;
+  float dy = selfPos.y - targetPos.y;
+  float dz = selfPos.z - targetPos.z;
+  float distSq = ((dy * dy) + (dx * dx)) + (dz * dz);
+
+  int range = sub_983E10(reinterpret_cast<uint8_t *>(self));
+  float maxDistSq = static_cast<float>(2 * sub_983E10(reinterpret_cast<uint8_t *>(self)) * range);
+  if ( distSq <= maxDistSq )
+    return sub_99E420(self, targetObj);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -20184,97 +20289,71 @@ char * sub_900040(glf::Thread::Self *a1, uint8_t a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_900410  (binary VA: 0x900410)
-// Original: sub_900410
+// Original: Car::SetupSceneNodeHierarchy
 // ----------------------------------------------------------------------------
 uint32_t * sub_900410(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int v1;
-  int v2;
-  uint32_t *v3;
-  uint32_t **v4;
-  uint32_t *v5;
-  int v6;
-  int v8;
-  union { uint32_t *v10; uint32_t *v11; int v12; char *v9; };
-  uint32_t *v13;
-  union { int v14; void (*v15)(int, uint32_t **); char *v16; };
-  void (*v17)(int, int);
-  uint32_t *v18;
-  alignas(8) uint32_t *v19;
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    uint32_t *_m0;
-    struct { uint8_t _p[4]; uint32_t *_m; } _s1;
-    struct { uint8_t _p[8]; uint32_t *_m; } _s2;
-  } _g4_u0;
-  uint32_t *&v20 = _g4_u0._m0;
-  uint32_t *&v21 = _g4_u0._s1._m;
-  uint32_t *&v22 = _g4_u0._s2._m;
-  alignas(8) uint32_t *v23;
-  uint32_t *v24[8];
+  auto *self = reinterpret_cast<Car *>(const_cast<void *>(a1_ptr));
 
-  v13 = (uint32_t *)G4_VCALL<int>(a1, 168);
-  sub_8E1420(&v19, v13);
-  sub_520B60(&v18, (const char **)&v19, (int)(uintptr_t)("additif_frontlight_ground_center-mesh"));
-  sub_5EDFE0(&v19);
-  v1 = 0;
-  v14 = v18 == nullptr ? 23 : 2;
-  do
+  auto *rootSceneNode = static_cast<uint32_t *>(self->GetGlitchSceneNode());
+  uint32_t *rootRef = nullptr;
+  uint32_t *frontLightCenterNode = nullptr;
+  sub_8E1420(&rootRef, rootSceneNode);
+  sub_520B60(&frontLightCenterNode, (const char **)&rootRef, static_cast<int>(reinterpret_cast<uintptr_t>("additif_frontlight_ground_center-mesh")));
+  sub_5EDFE0(&rootRef);
+
+  int childHintCount = (frontLightCenterNode == nullptr) ? 23 : 2;
+  for ( int i = 0; i < childHintCount; ++i )
   {
-    v9 = (char *)(uintptr_t)(off_20C1620[v1]);
-    sub_8E1420(&v21, v13);
-    sub_520B60(&v20, (const char **)&v21, (int)(uintptr_t)(v9));
-    sub_5EDFE0(&v21);
-    if ( v20 != nullptr && v13 == (uint32_t *)v20[52] )
-      (*(void (**)(uint32_t, uint32_t **))(**(uint32_t **)(a1 + 900) + 104))(*(uint32_t *)(a1 + 900), &v20);
-    if ( v1 == 0 )
+    const char *hintName = reinterpret_cast<const char *>(static_cast<uintptr_t>(off_20C1620[i]));
+    uint32_t *searchRootRef = nullptr;
+    uint32_t *childNode = nullptr;
+    sub_8E1420(&searchRootRef, rootSceneNode);
+    sub_520B60(&childNode, (const char **)&searchRootRef, static_cast<int>(reinterpret_cast<uintptr_t>(hintName)));
+    sub_5EDFE0(&searchRootRef);
+
+    if ( childNode != nullptr && rootSceneNode == reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(childNode[52])) )
+      G4_VCALL<void>(self->m_chassisNode, 104, &childNode);
+
+    if ( i == 0 )
     {
-      v17 = *(void (**)(int, int))(**(uint32_t **)(a1 + 904) + 168);
-      v12 = *(uint32_t *)(a1 + 904);
-      v8 = G4_VCALL<int>(v20, 164);
-      v17(v12, v8);
+      int childTransform = G4_VCALL<int>(childNode, 164);
+      G4_VCALL<void>(self->m_wheelsRootNode, 168, childTransform);
     }
-    ++v1;
-    sub_5EDFE0(&v20);
+
+    sub_5EDFE0(&childNode);
   }
-  while ( v14 > v1 );
-  if ( *(int *)(a1 + 1324) > 0 )
+
+  for ( int wheelIdx = 0; wheelIdx < self->m_numberOfWheels; ++wheelIdx )
   {
-    v2 = 0;
-    v3 = (uint32_t *)a1;
-    do
+    auto **wheelNodeSlot = reinterpret_cast<uint32_t **>(
+        static_cast<uint8_t *>(self->m_wheelEntries) + 92 * wheelIdx);
+    uint32_t *wheelNode = *wheelNodeSlot;
+    if ( wheelNode == nullptr )
     {
-      v4 = (uint32_t **)(v3[333] + 92 * v2);
-      v5 = *v4;
-      if ( *v4 == nullptr )
-      {
-        v16 = (char *)(uintptr_t)(off_20C167C[v2]);
-        v11 = v3;
-        sub_8E1420(&v22, v13);
-        sub_520B60(&v23, (const char **)&v22, (int)(uintptr_t)(v16));
-        *v4 = v23;
-        sub_5EDFE0(&v23);
-        sub_5EDFE0(&v22);
-        v3 = v11;
-        v5 = *(uint32_t **)(v11[333] + 92 * v2);
-      }
-      v6 = v3[226];
-      if ( v5[52] != v6 )
-      {
-        v10 = v3;
-        v15 = *(void (**)(int, uint32_t **))(*(uint32_t *)v6 + 104);
-        sub_8E1420(v24, v5);
-        v15(v6, v24);
-        sub_5EDFE0(v24);
-        v3 = v10;
-      }
-      ++v2;
+      const char *wheelHintName = reinterpret_cast<const char *>(static_cast<uintptr_t>(off_20C167C[wheelIdx]));
+      uint32_t *searchRootRef = nullptr;
+      uint32_t *foundWheelNode = nullptr;
+      sub_8E1420(&searchRootRef, rootSceneNode);
+      sub_520B60(&foundWheelNode, (const char **)&searchRootRef, static_cast<int>(reinterpret_cast<uintptr_t>(wheelHintName)));
+      *wheelNodeSlot = foundWheelNode;
+      sub_5EDFE0(&foundWheelNode);
+      sub_5EDFE0(&searchRootRef);
+      wheelNode = *wheelNodeSlot;
     }
-    while ( (int32_t)v3[331] > v2 );
+
+    void *wheelsRoot = self->m_wheelsRootNode;
+    if ( reinterpret_cast<void *>(static_cast<uintptr_t>(wheelNode[52])) != wheelsRoot )
+    {
+      uint32_t *wheelNodeRef = nullptr;
+      sub_8E1420(&wheelNodeRef, wheelNode);
+      G4_VCALL<void>(wheelsRoot, 104, &wheelNodeRef);
+      sub_5EDFE0(&wheelNodeRef);
+    }
   }
-  sub_87C510((const void *)(uintptr_t)(a1));
-  return sub_5EDFE0(&v18);
+
+  sub_87C510(self);
+  return sub_5EDFE0(&frontLightCenterNode);
 }
 
 // ----------------------------------------------------------------------------
@@ -26069,116 +26148,96 @@ int sub_90F010(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_90F090  (binary VA: 0x90f090)
-// Original: sub_90F090
+// Original: Helicopter::UpdateCarSounds
 // ----------------------------------------------------------------------------
 int sub_90F090(const void *a1_ptr, char *a2)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  bool v2;
-  int *v3;
-  int *v4;
-  int *v5;
-  int result;
-  int *v7;
-  int *v8;
-  int *v9;
-  int *v10;
-  glf::Self *v11;
-  alignas(16) int v12[3];
-  int v13[3];
-  alignas(8) int v14[3];
-  alignas(4) uint8_t v15[32];
-  union {
-    alignas(4) uint8_t _g4_raw[40];
-    int _m0[6];
-    struct { uint8_t _p[24]; int _m; } _s1;
-    struct { uint8_t _p[28]; int _m; } _s2;
-    struct { uint8_t _p[32]; int _m; } _s3;
-    struct { uint8_t _p[36]; int _m; } _s4;
-  } _g4_u0;
-  int (&v16)[6] = _g4_u0._m0;
-  int &v17 = _g4_u0._s1._m;
-  int &v18 = _g4_u0._s2._m;
-  int &v19 = _g4_u0._s3._m;
-  int &v20 = _g4_u0._s4._m;
-  union {
-    alignas(4) uint8_t _g4_raw[40];
-    int _m0[6];
-    struct { uint8_t _p[24]; char _m; } _s1;
-    struct { uint8_t _p[25]; char _m; } _s2;
-    struct { uint8_t _p[28]; int _m; } _s3;
-    struct { uint8_t _p[32]; char _m; } _s4;
-    struct { uint8_t _p[36]; int _m; } _s5;
-  } _g4_u1;
-  int (&v21)[6] = _g4_u1._m0;
-  char &v22 = _g4_u1._s1._m;
-  char &v23 = _g4_u1._s2._m;
-  int &v24 = _g4_u1._s3._m;
-  char &v25 = _g4_u1._s4._m;
-  int &v26 = _g4_u1._s5._m;
+  auto *self = reinterpret_cast<Helicopter *>(const_cast<void *>(a1_ptr));
+  auto *heliEmitter = reinterpret_cast<vox::EmitterHandle::Self *>(&self->m_heliEmitter9E8);
+  auto *primaryEmitter = reinterpret_cast<vox::EmitterHandle::Self *>(&self->m_soundEmitters[0]);
 
-  if ( (uint8_t)sub_86BE80(a1) != 0 )
+  struct VoxPlayParams {
+    G4Vec3f position;
+    float   minAttenuation;
+    float   volume;
+    float   pitch;
+    uint8_t isLooping;
+    uint8_t is3D;
+    uint8_t pad1A[2];
+    int32_t field1C;
+    uint8_t flag20;
+    uint8_t pad21[3];
+    int32_t field24;
+  };
+
+  if ( static_cast<uint8_t>(sub_86BE80(static_cast<int>(reinterpret_cast<uintptr_t>(self)))) != 0 )
   {
-    v2 = *(uint8_t *)(a1 + 1012) == 0;
-    *(uint32_t *)(a1 + 1588) = 2;
-    if ( v2 )
+    bool wasEngineAudioInactive = !self->m_isEngineAudioActive;
+    self->m_soundState = 2;
+    if ( wasEngineAudioInactive )
     {
-      v9 = sub_5F28E0();
-      if ( !sub_AB0E80((int)(uintptr_t)(v9), (vox::EmitterHandle::Self *)(a1 + 2536)) )
+      int *soundMgr = sub_5F28E0();
+      if ( !sub_AB0E80(static_cast<int>(reinterpret_cast<uintptr_t>(soundMgr)), heliEmitter) )
       {
-        (*(void (**)(int *, uint32_t))(*(uint32_t *)a1 + 52))(v12, (uint32_t)(uintptr_t)(a1));
-        v11 = *(glf::Self **)(a1 + 2108);
-        std::memcpy(v16, v12, 12);
-        v16[3] = 1028443341;
-        v16[4] = 1065353216;
-        v16[5] = 1065353216;
-        LOWORD(v17) = 257;
-        v18 = 0;
-        LOBYTE(v19) = 0;
-        v20 = 0;
-        v10 = sub_5F28E0();
-        sub_AC3450((vox::EmitterHandle::Self *)v15, (int)(uintptr_t)(v10), 1, v11, v16);
-        vox::EmitterHandle::opAssign((vox::EmitterHandle::Self *)(a1 + 2536), (const vox::EmitterHandle::Self *)v15);
-        vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v15);
+        VoxPlayParams createParams{};
+        createParams.position = self->GetPosition();
+        createParams.minAttenuation = 0.05f;
+        createParams.volume = 1.0f;
+        createParams.pitch = 1.0f;
+        createParams.isLooping = 1;
+        createParams.is3D = 1;
+
+        auto *soundLabel = reinterpret_cast<glf::Self *>(self->m_sndVehicleSounds.data);
+        G4VoxEmitterHandleFull tempEmitter{};
+        int *playSoundMgr = sub_5F28E0();
+        sub_AC3450(
+            reinterpret_cast<vox::EmitterHandle::Self *>(&tempEmitter),
+            static_cast<int>(reinterpret_cast<uintptr_t>(playSoundMgr)),
+            1,
+            soundLabel,
+            reinterpret_cast<int *>(&createParams));
+        vox::EmitterHandle::opAssign(heliEmitter, reinterpret_cast<const vox::EmitterHandle::Self *>(&tempEmitter));
+        vox::EmitterHandle::Destroy(reinterpret_cast<vox::EmitterHandle::Self *>(&tempEmitter));
       }
-      *(uint8_t *)(a1 + 1012) = 1;
+      self->m_isEngineAudioActive = true;
     }
-    v3 = sub_5F28E0();
-    if ( sub_AB0E80((int)(uintptr_t)(v3), (vox::EmitterHandle::Self *)(a1 + 2536)) )
+
+    int *checkSoundMgr = sub_5F28E0();
+    if ( sub_AB0E80(static_cast<int>(reinterpret_cast<uintptr_t>(checkSoundMgr)), heliEmitter) )
     {
-      (*(void (**)(int *, uint32_t))(*(uint32_t *)a1 + 52))(v13, (uint32_t)(uintptr_t)(a1));
-      v7 = sub_5F28E0();
-      sub_AB1ED0((int)(uintptr_t)(v7), (vox::EmitterHandle::Self *)(a1 + 2536), (float *)v13);
+      G4Vec3f pos = self->GetPosition();
+      int *updateSoundMgr = sub_5F28E0();
+      sub_AB1ED0(static_cast<int>(reinterpret_cast<uintptr_t>(updateSoundMgr)), heliEmitter, &pos.x);
     }
     else
     {
-      memset(v21, 0, 12);
-      v21[3] = 1028443341;
-      v21[4] = 1065353216;
-      v21[5] = 1065353216;
-      v22 = 0;
-      v23 = 0;
-      v24 = 0;
-      v25 = 0;
-      v26 = 0;
-      v4 = sub_5F28E0();
-      sub_AB1FF0((int)(uintptr_t)(v4), 1, (vox::EmitterHandle::Self *)(a1 + 2536), (int)(uintptr_t)(v21));
+      VoxPlayParams stopParams{};
+      stopParams.minAttenuation = 0.05f;
+      stopParams.volume = 1.0f;
+      stopParams.pitch = 1.0f;
+      int *stopSoundMgr = sub_5F28E0();
+      sub_AB1FF0(
+          static_cast<int>(reinterpret_cast<uintptr_t>(stopSoundMgr)),
+          1,
+          heliEmitter,
+          static_cast<int>(reinterpret_cast<uintptr_t>(&stopParams)));
     }
   }
   else
   {
-    sub_886FE0(a1, a2);
+    sub_886FE0(static_cast<int>(reinterpret_cast<uintptr_t>(self)), a2);
   }
-  v5 = sub_5F28E0();
-  result = sub_AB0DA0((int)(uintptr_t)(v5), (vox::EmitterHandle::Self *)(a1 + 1704));
-  if ( (uint8_t)result != 0 )
+
+  int *tailSoundMgr = sub_5F28E0();
+  int result = sub_AB0DA0(static_cast<int>(reinterpret_cast<uintptr_t>(tailSoundMgr)), primaryEmitter);
+  if ( static_cast<uint8_t>(result) != 0 )
   {
-    result = sub_86BE80(a1);
-    if ( (uint8_t)result == 0 )
+    result = sub_86BE80(static_cast<int>(reinterpret_cast<uintptr_t>(self)));
+    if ( static_cast<uint8_t>(result) == 0 )
     {
-      (*(void (**)(int *, uint32_t))(*(uint32_t *)a1 + 52))(v14, (uint32_t)(uintptr_t)(a1));
-      v8 = sub_5F28E0();
-      return sub_AB1ED0((int)(uintptr_t)(v8), (vox::EmitterHandle::Self *)(a1 + 1704), (float *)v14);
+      G4Vec3f pos = self->GetPosition();
+      int *posSoundMgr = sub_5F28E0();
+      return sub_AB1ED0(static_cast<int>(reinterpret_cast<uintptr_t>(posSoundMgr)), primaryEmitter, &pos.x);
     }
   }
   return result;
@@ -27545,172 +27604,138 @@ LABEL_10:
 
 // ----------------------------------------------------------------------------
 // Function: sub_913F10  (binary VA: 0x913f10)
-// Original: sub_913F10
+// Original: NPC::applyDamage
 // ----------------------------------------------------------------------------
 int sub_913F10(const void *a1_ptr, int a2, int a3, g4_cxa_guard_t a4, g4_cxa_guard_t *a5)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  g4_cxa_guard_t *v5;
-  int v6;
-  int *v7;
-  int v8;
-  uint32_t *v9;
-  int v10;
-  int *v11;
-  int *v12;
-  float v13; // xmm0_4
-  float v14; // xmm2_4
-  float v15; // xmm0_4
-  float v16; // xmm1_4
-  float v17; // xmm0_4
-  int v18;
-  int v19;
-  int v21;
-  int *v22;
-  float v23; // xmm1_4
-  float v24; // xmm0_4
-  int v25;
-  int v26;
-  g4_cxa_guard_t *v27;
-  unsigned int v28;
-  alignas(8) float v29[3];
-  float v30[6];
+  auto *self = reinterpret_cast<NPC *>(const_cast<void *>(a1_ptr));
+  auto *attackerObj = reinterpret_cast<LevelObject *>(a5);
 
-  v5 = *(g4_cxa_guard_t **)(a1 + 1160);
-  if ( v5 != nullptr )
+  LevelObject *linkedOwner = nullptr;
+  std::memcpy(&linkedOwner, self->m_pad488, sizeof(linkedOwner));
+  if ( linkedOwner != nullptr && attackerObj == linkedOwner )
+    return 0;
+
+  Character *attackerChar = nullptr;
+  if ( attackerObj != nullptr )
   {
-    v6 = 0;
-    if ( a5 == v5 )
-      return v6;
-  }
-  if ( a5 == nullptr )
-    goto LABEL_9;
-  v7 = (int *)G4_VCALL<int>(a5, 16);
-  if ( v7 == nullptr )
-    goto LABEL_9;
-  if ( v7 != (int *)(uintptr_t)(&dword_20D75F0) )
-  {
-    while ( 1 )
+    const void *const *rttiNode = static_cast<const void *const *>(attackerObj->GetRtti());
+    while ( rttiNode != nullptr && rttiNode != reinterpret_cast<const void *const *>(&dword_20D75F0) )
+      rttiNode = static_cast<const void *const *>(rttiNode[1]);
+
+    if ( rttiNode == reinterpret_cast<const void *const *>(&dword_20D75F0) )
     {
-      v7 = (int *)v7[1];
-      if ( v7 == nullptr )
-        break;
-      if ( v7 == (int *)(uintptr_t)(&dword_20D75F0) )
-        goto LABEL_10;
-    }
-LABEL_9:
-    v27 = nullptr;
-LABEL_17:
-    v28 = *(uint32_t *)(dword_20D9E90 + 24 * a3 + 8);
-    if ( a5 != (g4_cxa_guard_t *)dword_20D7070
-      || *(uint32_t *)(dword_20D9E90 + 24 * a3 + 8) == 5
-      || (v6 = 0, (*(uint8_t *)(a1 + 176) & 4) != 0) )
-    {
-      v6 = sub_9E28D0((g4_cxa_guard_t *)a1, a2, a3, a4, a5);
-      if ( *(uint8_t *)(a1 + 189) != 0 && *(uint32_t *)(dword_20D9E90 + 24 * a3 + 8) == 0 )
-        *(uint8_t *)(a1 + 3792) = 1;
-      if ( (uint8_t)sub_BDEE90(a1 + 288, 0) != 0 && a5 != nullptr )
+      auto *candidateChar = reinterpret_cast<Character *>(attackerObj);
+      if ( static_cast<uint8_t>(sub_97FD30(static_cast<int>(reinterpret_cast<uintptr_t>(candidateChar)))) == 0 )
       {
-        v10 = *(uint32_t *)(a1 + 4880);
-        if ( (v10 == 0 || (*(uint8_t (**)(uint32_t))(*(uint32_t *)v10 + 24))(*(uint32_t *)(a1 + 4880)) == 0)
-          && v28 <= 1 )
+        int32_t attackerFaction = candidateChar->m_faction;
+        int32_t selfFaction = self->m_faction;
+        if ( byte_20D5DE0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5DE0) != 0 )
         {
-          sub_995690(a1);
-          v11 = (int *)sub_520290((int)(uintptr_t)(a5 + 130));
-          sub_5EBF20(v29, v11);
-          v12 = (int *)sub_520290(a1 + 556);
-          sub_5EBF20(v30, v12);
-          v13 = v30[2] - v29[2];
-          v14 = v30[0] - v29[0];
-          *(float *)(a1 + 4952) = v30[1] - v29[1];
-          *(float *)(a1 + 4956) = v13;
-          *(float *)(a1 + 4948) = v14;
-          sub_5ED3D0((float *)(a1 + 4948));
-          if ( G4_VCALL<int>(v27, 428) != 0 )
-          {
-            v15 = *(float *)(G4_VCALL<int>(v27, 428) + 676);
-            *(float *)(a1 + 4948) = *(float *)(a1 + 4948) * v15;
-            v16 = *(float *)(a1 + 4952) * v15;
-            v17 = v15 * *(float *)(a1 + 4956);
-            *(float *)(a1 + 4952) = v16;
-            *(float *)(a1 + 4956) = v17;
-            v18 = *(uint32_t *)(G4_VCALL<int>(v27, 428) + 680);
-            *(uint32_t *)(a1 + 4960) = v18;
-            *(uint32_t *)(a1 + 4964) = v18;
-          }
-          else
-          {
-            *(uint32_t *)(a1 + 4960) = 1128792064;
-            v23 = *(float *)(a1 + 4948);
-            *(uint32_t *)(a1 + 4964) = 1128792064;
-            *(float *)(a1 + 4948) = v23 * 20.0;
-            v24 = 20.0 * *(float *)(a1 + 4956);
-            *(float *)(a1 + 4952) = *(float *)(a1 + 4952) * 20.0;
-            *(float *)(a1 + 4956) = v24;
-          }
-          *(uint32_t *)(a1 + 4972) = 1;
+          sub_787620(static_cast<int>(reinterpret_cast<uintptr_t>(&unk_20D5E00)));
+          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5DE0);
+          __cxa_atexit((void (*)(void *))sub_7BEFE0, &unk_20D5E00, &unk_20D1280);
         }
+        uint32_t *factionMgr = (byte_20D5E04 == 0) ? reinterpret_cast<uint32_t *>(&unk_20D5E00) : nullptr;
+        if ( attackerFaction == selfFaction || sub_7CD120(factionMgr, selfFaction, attackerFaction) > 0 )
+          return 0;
       }
-      if ( (uint8_t)v6 != 0 )
-      {
-        v19 = dword_20D7070;
-        if ( a5 == (g4_cxa_guard_t *)dword_20D7070
-          || a5 == nullptr && (v19 = G4_VCALL<int>(a1, 252)) == dword_20D7070 && v28 == 12 )
-        {
-          sub_8F4990(v19, a1);
-          if ( (uint8_t)sub_BDEE90(a1 + 288, 0) != 0 )
-          {
-            sub_8F1100(dword_20D7070, a1);
-            if ( byte_20D3C30 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
-            {
-              sub_630BF0((int)(uintptr_t)(&dword_20D3C40));
-              _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3C30);
-              __cxa_atexit((void (*)(void *))sub_6467F0, &dword_20D3C40, &unk_20D1280);
-            }
-            v22 = nullptr;
-            if ( byte_20D3C44 == 0 )
-              v22 = (int *)(&dword_20D3C40);
-            sub_631070((int)(uintptr_t)(v22));
-          }
-          else
-          {
-            sub_8F15B0(dword_20D7070, a1);
-          }
-        }
-      }
-      G4_VCALL<void>(a1, 524, a5);
-      if ( a5 != nullptr )
-        sub_913030(a1, 2, 0, (int *)0xBF800000);
+      attackerChar = candidateChar;
     }
-    return v6;
   }
-LABEL_10:
-  if ( (uint8_t)sub_97FD30(a5) == 0 )
+
+  auto *damageInfoBase = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(dword_20D9E90));
+  uint32_t damageCategory = *reinterpret_cast<const uint32_t *>(damageInfoBase + 24 * a3 + 8);
+  auto *playerObj = reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(dword_20D7070));
+
+  if ( attackerObj == playerObj && damageCategory != 5 && (self->m_flags & 4u) == 0 )
+    return 0;
+
+  int damageApplied = sub_9E28D0(reinterpret_cast<g4_cxa_guard_t *>(self), a2, a3, a4, a5);
+  if ( self->m_isCop
+    && *reinterpret_cast<const uint32_t *>(
+           reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(dword_20D9E90)) + 24 * a3 + 8) == 0 )
   {
-    v8 = a5[473];
-    v26 = *(uint32_t *)(a1 + 1892);
-    if ( byte_20D5DE0 == 0 )
+    self->m_tookMeleeOrGunDamageFlag = true;
+  }
+
+  if ( static_cast<uint8_t>(sub_BDEE90(reinterpret_cast<int *>(&self->m_maxHealthSecure), 0)) != 0
+    && attackerObj != nullptr )
+  {
+    void *ragdoll = self->m_ragdollInstance;
+    if ( (ragdoll == nullptr || G4_VCALL<uint8_t>(ragdoll, 24) == 0) && damageCategory <= 1 )
     {
-      v25 = a5[473];
-      v21 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5DE0);
-      v8 = v25;
-      if ( v21 != 0 )
+      sub_995690(reinterpret_cast<uint32_t *>(self));
+      G4Vec3f attackerBonePos{};
+      G4Vec3f selfBonePos{};
+      int *attackerBoneMatrix = reinterpret_cast<int *>(sub_520290(reinterpret_cast<uint8_t *>(attackerObj) + 0x208));
+      sub_5EBF20(&attackerBonePos.x, attackerBoneMatrix);
+      int *selfBoneMatrix = reinterpret_cast<int *>(sub_520290(self->m_animSlots[5]));
+      sub_5EBF20(&selfBonePos.x, selfBoneMatrix);
+
+      self->m_explosionImpulse.x = selfBonePos.x - attackerBonePos.x;
+      self->m_explosionImpulse.y = selfBonePos.y - attackerBonePos.y;
+      self->m_explosionImpulse.z = selfBonePos.z - attackerBonePos.z;
+      sub_5ED3D0(&self->m_explosionImpulse.x);
+
+      if ( attackerChar->getWeapon() != nullptr )
       {
-        sub_787620((int)(uintptr_t)(&unk_20D5E00));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5DE0);
-        __cxa_atexit((void (*)(void *))sub_7BEFE0, &unk_20D5E00, &unk_20D1280);
-        v8 = v25;
+        auto *weaponBytes = static_cast<const uint8_t *>(attackerChar->getWeapon());
+        float impulseScale = *reinterpret_cast<const float *>(weaponBytes + 0x2a4);
+        self->m_explosionImpulse.x *= impulseScale;
+        self->m_explosionImpulse.y *= impulseScale;
+        self->m_explosionImpulse.z *= impulseScale;
+        auto *weaponBytesForDuration = static_cast<const uint8_t *>(attackerChar->getWeapon());
+        float impulseDuration = *reinterpret_cast<const float *>(weaponBytesForDuration + 0x2a8);
+        self->m_ragdollImpulseDuration = impulseDuration;
+        self->m_ragdollImpulseTimer = impulseDuration;
+      }
+      else
+      {
+        self->m_ragdollImpulseDuration = 200.0f;
+        self->m_ragdollImpulseTimer = 200.0f;
+        self->m_explosionImpulse.x *= 20.0f;
+        self->m_explosionImpulse.y *= 20.0f;
+        self->m_explosionImpulse.z *= 20.0f;
+      }
+      self->m_field1368[1] = 1;
+    }
+  }
+
+  if ( static_cast<uint8_t>(damageApplied) != 0 )
+  {
+    LevelObject *creditedPlayer = reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(dword_20D7070));
+    if ( attackerObj == creditedPlayer
+      || (attackerObj == nullptr
+        && (creditedPlayer = self->getAttacker()) == reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(dword_20D7070))
+        && damageCategory == 12) )
+    {
+      sub_8F4990(
+          static_cast<int>(reinterpret_cast<uintptr_t>(creditedPlayer)),
+          static_cast<int>(reinterpret_cast<uintptr_t>(self)));
+      if ( static_cast<uint8_t>(sub_BDEE90(reinterpret_cast<int *>(&self->m_maxHealthSecure), 0)) != 0 )
+      {
+        sub_8F1100(static_cast<int>(dword_20D7070), static_cast<int>(reinterpret_cast<uintptr_t>(self)));
+        if ( byte_20D3C30 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
+        {
+          sub_630BF0(&dword_20D3C40);
+          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3C30);
+          __cxa_atexit((void (*)(void *))sub_6467F0, &dword_20D3C40, &unk_20D1280);
+        }
+        int *statsMgr = (byte_20D3C44 == 0) ? reinterpret_cast<int *>(&dword_20D3C40) : nullptr;
+        sub_631070(statsMgr);
+      }
+      else
+      {
+        sub_8F15B0(static_cast<int>(dword_20D7070), static_cast<int>(reinterpret_cast<uintptr_t>(self)));
       }
     }
-    v9 = nullptr;
-    if ( byte_20D5E04 == 0 )
-      v9 = (uint32_t *)(&unk_20D5E00);
-    v6 = 0;
-    if ( v8 == v26 || sub_7CD120(v9, v26, v8) > 0 )
-      return v6;
   }
-  v27 = a5;
-  goto LABEL_17;
+
+  self->notifyAttacked(attackerObj);
+  if ( attackerObj != nullptr )
+    sub_913030(static_cast<int>(reinterpret_cast<uintptr_t>(self)), 2, 0, reinterpret_cast<int *>(static_cast<uintptr_t>(0xBF800000u)));
+  return damageApplied;
 }
 
 // ----------------------------------------------------------------------------
@@ -27763,667 +27788,216 @@ int sub_914430(const void *a1_ptr)
 
 // ----------------------------------------------------------------------------
 // Function: sub_9145A0  (binary VA: 0x9145a0)
-// Original: sub_9145A0
+// Original: Car::DeclareProperties
 // ----------------------------------------------------------------------------
 int sub_9145A0(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  uint32_t *v2;
-  char *v3;
-  uint32_t *v4;
-  bool v5;
-  uint32_t *v6;
-  char *v7;
-  uint32_t *v8;
-  char *v9;
-  uint32_t *v10;
-  uint32_t *v11;
-  char *v12;
-  uint32_t *v13;
-  uint32_t *v14;
-  char *v15;
-  uint32_t *v16;
-  uint32_t *v17;
-  char *v18;
-  uint32_t *v19;
-  uint32_t *v20;
-  char *v21;
-  uint32_t *v22;
-  uint32_t *v23;
-  char *v24;
-  uint32_t *v25;
-  uint32_t *v26;
-  char *v27;
-  uint32_t *v28;
-  uint32_t *v29;
-  char *v30;
-  uint32_t *v31;
-  uint32_t *v32;
-  char *v33;
-  uint32_t *v34;
-  uint32_t *v35;
-  char *v36;
-  uint32_t *v37;
-  uint32_t *v38;
-  char *v39;
-  uint32_t *v40;
-  uint32_t *v41;
-  char *v42;
-  uint32_t *v43;
-  uint32_t *v44;
-  char *v45;
-  uint32_t *v46;
-  uint32_t *v47;
-  char *v48;
-  uint32_t *v49;
-  uint32_t *v50;
-  char *v51;
-  uint32_t *v52;
-  uint32_t *v53;
-  char *v54;
-  uint32_t *v55;
-  uint32_t *v56;
-  char *v57;
-  uint32_t *v58;
-  uint32_t *v59;
-  char *v60;
-  uint32_t *v61;
-  uint32_t *v62;
-  char *v63;
-  uint32_t *v64;
-  uint32_t *v65;
-  char *v66;
-  uint32_t *v67;
-  uint32_t *v68;
-  char *v69;
-  uint32_t *v70;
-  uint32_t *v71;
-  char *v72;
-  uint32_t *v73;
-  uint32_t *v74;
-  char *v75;
-  uint32_t *v76;
-  uint32_t *v77;
-  char *v78;
-  union { uint32_t *v80; uint32_t *v81; uint32_t *v82; uint32_t *v83; };
-  int v84;
-  int v85;
-  int v86;
-  int v87;
-  alignas(16) int v88;
-  int v89;
-  alignas(8) int v90;
-  int v91;
-  alignas(16) int v92;
-  int v93;
-  alignas(8) int v94;
-  int v95;
-  alignas(16) uint8_t v96[4];
-  alignas(4) uint8_t v97[4];
-  alignas(8) uint8_t v98[4];
-  alignas(4) uint8_t v99[32];
+  auto *self = reinterpret_cast<Car *>(const_cast<void *>(a1_ptr));
 
-  sub_881310((const void *)(uintptr_t)(a1));
-  sub_8B7B60(a1, "CollisionAbsorption", a1 + 2632, 1056964608);
-  sub_8B7B60(a1, "CollisionRestitution", a1 + 2636, 1056964608);
-  *(uint32_t *)(a1 + 6280) = 1;
-  sub_8B7B60(a1, "CollisionFront_filterEnergyStep0", a1 + 6340, 0);
-  sub_8B7B60(a1, "CollisionFront_filterEnergyStep1", a1 + 6344, 1167867904);
-  sub_8B7B60(a1, "CollisionFront_filterEnergyStep2", a1 + 6348, 1189765120);
-  sub_8B7B60(a1, "CollisionFront_filterEnergyStep3", a1 + 6352, 1200782336);
-  sub_8B7B60(a1, "CollisionFront_filterEnergyStep4", a1 + 6356, 1207182336);
-  sub_8B7B60(a1, "CollisionFront_maxEnergy", a1 + 6360, 1217559552);
-  sub_8B7B60(a1, "CollisionFront_filterDamageStep0", a1 + 6368, 0);
-  sub_8B7B60(a1, "CollisionFront_filterDamageStep1", a1 + 6372, 1112014848);
-  sub_8B7B60(a1, "CollisionFront_filterDamageStep2", a1 + 6376, 1133903872);
-  sub_8B7B60(a1, "CollisionFront_filterDamageStep3", a1 + 6380, 1144750080);
-  sub_8B7B60(a1, "CollisionFront_filterDamageStep4", a1 + 6384, 1151090688);
-  sub_8B7B60(a1, "CollisionFront_filterDamageStepMax", a1 + 6388, 1161527296);
-  *(uint32_t *)(a1 + 6512) = 2;
-  sub_8B7B60(a1, "CollisionBack_filterEnergyStep0", a1 + 6572, 0);
-  sub_8B7B60(a1, "CollisionBack_filterEnergyStep1", a1 + 6576, 1167867904);
-  sub_8B7B60(a1, "CollisionBack_filterEnergyStep2", a1 + 6580, 1189765120);
-  sub_8B7B60(a1, "CollisionBack_filterEnergyStep3", a1 + 6584, 1200782336);
-  sub_8B7B60(a1, "CollisionBack_filterEnergyStep4", a1 + 6588, 1207182336);
-  sub_8B7B60(a1, "CollisionBack_maxEnergy", a1 + 6592, 1217559552);
-  sub_8B7B60(a1, "CollisionBack_filterDamageStep0", a1 + 6600, 0);
-  sub_8B7B60(a1, "CollisionBack_filterDamageStep1", a1 + 6604, 1112014848);
-  sub_8B7B60(a1, "CollisionBack_filterDamageStep2", a1 + 6608, 1133903872);
-  sub_8B7B60(a1, "CollisionBack_filterDamageStep3", a1 + 6612, 1144750080);
-  sub_8B7B60(a1, "CollisionBack_filterDamageStep4", a1 + 6616, 1151090688);
-  sub_8B7B60(a1, "CollisionBack_filterDamageStepMax", a1 + 6620, 1161527296);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v94), "taxi.hkt", (int)(uintptr_t)(&v87));
-  g4_std::string::construct_copy(v97, &v94);
-  v80 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(v96, v97);
-    v2 = v80;
-    v3 = "PhysicsFile";
-  }
-  else
-  {
-    g4_std::string::construct_copy(v96, v97);
-    v2 = v80;
-    v3 = "NonEmptyString";
-  }
-  *v80 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  v81 = v2;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v2 + 2), v3, (int)(uintptr_t)(&v87) + 2);
-  *v81 = (uint32_t)(uintptr_t)(&off_204A488);
-  v81[1] = 6624;
-  g4_std::string::construct_copy(v81 + 3, v96);
-  g4_std::string::Destroy(v96);
-  *v81 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v81 + 4, v97);
-  sub_A7A910(a1, "PhysicsFile", v81);
-  g4_std::string::Destroy(v97);
-  g4_std::string::Destroy(&v94);
-  sub_8B7B60(a1, "Mass", a1 + 2668, 1145569280);
-  sub_8B7B60(a1, "Restitution", a1 + 2672, 1036831949);
-  sub_8B7B60(a1, "ParkBrake_intensity", a1 + 840, 1056964608);
-  v84 = dword_20D56A8;
-  v85 = dword_20D56AC;
-  v86 = dword_20D56B0;
-  v4 = (uint32_t *)opNew(0x18u);
-  v5 = *(uint8_t *)(a1 + 4) == 0;
-  v6 = v4;
-  *v4 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v5 )
-    v7 = "NonEmptyString";
-  else
-    v7 = "CenterOfMass";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v4 + 2), v7, (int)(uintptr_t)(&v87) + 3);
-  v6[1] = 812;
-  v6[3] = v84;
-  *v6 = (uint32_t)(uintptr_t)(&off_205A0E8);
-  v6[4] = v85;
-  v6[5] = v86;
-  sub_A7A910(a1, "CenterOfMass", v6);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v95), "taxi", (int)(uintptr_t)(&v87) + 1);
-  g4_std::string::construct_copy(v99, &v95);
-  v82 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(v98, v99);
-    v8 = v82;
-    v9 = "vehicleName";
-  }
-  else
-  {
-    g4_std::string::construct_copy(v98, v99);
-    v8 = v82;
-    v9 = "NonEmptyString";
-  }
-  *v82 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  v83 = v8;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v8 + 2), v9, (int)(uintptr_t)(&v88));
-  *v83 = (uint32_t)(uintptr_t)(&off_204A488);
-  v83[1] = 6628;
-  g4_std::string::construct_copy(v83 + 3, v98);
-  g4_std::string::Destroy(v98);
-  *v83 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v83 + 4, v99);
-  sub_A7A910(a1, "vehicleName", v83);
-  g4_std::string::Destroy(v99);
-  g4_std::string::Destroy(&v95);
-  v10 = (uint32_t *)opNew(0x10u);
-  v5 = *(uint8_t *)(a1 + 4) == 0;
-  v11 = v10;
-  *v10 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v5 )
-    v12 = "NonEmptyString";
-  else
-    v12 = "wheelsCollideWithWater";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v10 + 2), v12, (int)(uintptr_t)(&v88) + 1);
-  v11[1] = 6708;
-  *((uint8_t *)v11 + 12) = 0;
-  *v11 = (uint32_t)(uintptr_t)(&off_204A448);
-  sub_A7A910(a1, "wheelsCollideWithWater", v11);
-  v13 = (uint32_t *)opNew(0x10u);
-  v5 = *(uint8_t *)(a1 + 4) == 0;
-  v14 = v13;
-  *v13 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v5 )
-    v15 = "NonEmptyString";
-  else
-    v15 = "vfxExhaustPipeId";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v13 + 2), v15, (int)(uintptr_t)(&v88) + 2);
-  v14[1] = 6712;
-  v14[3] = -1;
-  *v14 = (uint32_t)(uintptr_t)(&off_204A188);
-  sub_A7A910(a1, "vfxExhaustPipeId", v14);
-  sub_8B7B60(a1, "vfxExhaustPipeSpeedThreshold", a1 + 6716, 1084227584);
-  v16 = (uint32_t *)opNew(0x10u);
-  v5 = *(uint8_t *)(a1 + 4) == 0;
-  v17 = v16;
-  *v16 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v5 )
-    v18 = "NonEmptyString";
-  else
-    v18 = "vfxFlyingParticlesId";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v16 + 2), v18, (int)(uintptr_t)(&v88) + 3);
-  v17[1] = 6732;
-  *v17 = (uint32_t)(uintptr_t)(&off_204A188);
-  v17[3] = -1;
-  sub_A7A910(a1, "vfxFlyingParticlesId", v17);
-  sub_8B7B60(a1, "vfxFlyingParticlesAccelerationThreshold", a1 + 6736, 1101004800);
-  sub_8B7B60(a1, "vfxFlyingParticlesSpeedThreshold", a1 + 6740, 1120403456);
-  v19 = (uint32_t *)opNew(0x10u);
-  v5 = *(uint8_t *)(a1 + 4) == 0;
-  v20 = v19;
-  *v19 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v5 )
-    v21 = "NonEmptyString";
-  else
-    v21 = "vfxFlyingParticlesHitId";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v19 + 2), v21, (int)(uintptr_t)(&v89));
-  v20[1] = 6768;
-  *v20 = (uint32_t)(uintptr_t)(&off_204A188);
-  v20[3] = -1;
-  sub_A7A910(a1, "vfxFlyingParticlesHitId", v20);
-  sub_8B7B60(a1, "vfxFlyingParticlesHitEnergyThreshold", a1 + 6772, 1176256512);
-  sub_8B7B60(a1, "frictionEqualizer", a1 + 2796, 1056964608);
-  sub_8B7B60(a1, "torqueRollFactor", a1 + 2800, 1059061760);
-  sub_8B7B60(a1, "torquePitchFactor", a1 + 2804, 1056964608);
-  sub_8B7B60(a1, "torqueYawFactor", a1 + 2808, 1051931443);
-  *(uint32_t *)(a1 + 2812) = 1065353216;
-  *(uint32_t *)(a1 + 2816) = 1065353216;
-  *(uint32_t *)(a1 + 2820) = 1065353216;
-  sub_8B7B60(a1, "extraTorqueFactor", a1 + 2824, -1090519040);
-  sub_8B7B60(a1, "maxVelocityForPositionalFriction", a1 + 2828, 0);
-  v22 = (uint32_t *)opNew(0x10u);
-  v5 = *(uint8_t *)(a1 + 4) == 0;
-  v23 = v22;
-  *v22 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v5 )
-    v24 = "NonEmptyString";
-  else
-    v24 = "wheelParams_axle_0";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v22 + 2), v24, (int)(uintptr_t)(&v89) + 1);
-  v23[1] = 2872;
-  *v23 = (uint32_t)(uintptr_t)(&off_204A188);
-  v23[3] = 0;
-  sub_A7A910(a1, "wheelParams_axle_0", v23);
-  sub_8B7B60(a1, "wheelParams_friction_0", a1 + 2848, 1069547520);
-  sub_8B7B60(a1, "wheelParams_slipAngle_0", a1 + 2860, 0);
-  sub_8B7B60(a1, "wheelParams_width_percent_0", a1 + 6676, 1056964608);
-  sub_8B7B60(a1, "wheelParams_mass_0", a1 + 2840, 1092616192);
-  sub_8B7B60(a1, "wheelParams_viscosityFriction_0", a1 + 2852, 1048576000);
-  sub_8B7B60(a1, "wheelParams_forceFeedbackMultiplier_0", a1 + 2864, 1036831949);
-  v25 = (uint32_t *)opNew(0x10u);
-  v5 = *(uint8_t *)(a1 + 4) == 0;
-  v26 = v25;
-  *v25 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v5 )
-    v27 = "NonEmptyString";
-  else
-    v27 = "wheelParams_axle_1";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v25 + 2), v27, (int)(uintptr_t)(&v89) + 2);
-  v26[1] = 2952;
-  *v26 = (uint32_t)(uintptr_t)(&off_204A188);
-  v26[3] = 1;
-  sub_A7A910(a1, "wheelParams_axle_1", v26);
-  sub_8B7B60(a1, "wheelParams_friction_1", a1 + 2928, 1069547520);
-  sub_8B7B60(a1, "wheelParams_slipAngle_1", a1 + 2940, 0);
-  sub_8B7B60(a1, "wheelParams_width_percent_1", a1 + 6680, 1056964608);
-  sub_8B7B60(a1, "wheelParams_mass_1", a1 + 2920, 1092616192);
-  sub_8B7B60(a1, "wheelParams_viscosityFriction_1", a1 + 2932, 1048576000);
-  sub_8B7B60(a1, "wheelParams_forceFeedbackMultiplier_1", a1 + 2944, 1036831949);
-  v28 = (uint32_t *)opNew(0x10u);
-  v5 = *(uint8_t *)(a1 + 4) == 0;
-  v29 = v28;
-  *v28 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v5 )
-    v30 = "NonEmptyString";
-  else
-    v30 = "wheelParams_axle_2";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v28 + 2), v30, (int)(uintptr_t)(&v89) + 3);
-  v29[1] = 3032;
-  *v29 = (uint32_t)(uintptr_t)(&off_204A188);
-  v29[3] = 1;
-  sub_A7A910(a1, "wheelParams_axle_2", v29);
-  sub_8B7B60(a1, "wheelParams_friction_2", a1 + 3008, 1069547520);
-  sub_8B7B60(a1, "wheelParams_slipAngle_2", a1 + 3020, 0);
-  sub_8B7B60(a1, "wheelParams_width_percent_2", a1 + 6684, 1056964608);
-  sub_8B7B60(a1, "wheelParams_mass_2", a1 + 3000, 1092616192);
-  sub_8B7B60(a1, "wheelParams_viscosityFriction_2", a1 + 3012, 1048576000);
-  sub_8B7B60(a1, "wheelParams_forceFeedbackMultiplier_2", a1 + 3024, 1036831949);
-  v31 = (uint32_t *)opNew(0x10u);
-  v5 = *(uint8_t *)(a1 + 4) == 0;
-  v32 = v31;
-  *v31 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v5 )
-    v33 = "NonEmptyString";
-  else
-    v33 = "wheelParams_axle_3";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v31 + 2), v33, (int)(uintptr_t)(&v90));
-  v32[1] = 3112;
-  *v32 = (uint32_t)(uintptr_t)(&off_204A188);
-  v32[3] = 1;
-  sub_A7A910(a1, "wheelParams_axle_3", v32);
-  sub_8B7B60(a1, "wheelParams_friction_3", a1 + 3088, 1069547520);
-  sub_8B7B60(a1, "wheelParams_slipAngle_3", a1 + 3100, 0);
-  sub_8B7B60(a1, "wheelParams_width_percent_3", a1 + 6688, 1056964608);
-  sub_8B7B60(a1, "wheelParams_mass_3", a1 + 3080, 1092616192);
-  sub_8B7B60(a1, "wheelParams_viscosityFriction_3", a1 + 3092, 1048576000);
-  sub_8B7B60(a1, "wheelParams_forceFeedbackMultiplier_3", a1 + 3104, 1036831949);
-  sub_8B7B60(a1, "slopeChangePointX", a1 + 4528, 1050253722);
-  sub_8B7B60(a1, "initialSlope", a1 + 4532, 1045220557);
-  sub_8B7B60(a1, "deadZone", a1 + 4536, 1036831949);
-  sub_8B7B60(a1, "maxTorque", a1 + 3476, 1140457472);
-  sub_8B7B60(a1, "minRPM", a1 + 3480, 1148846080);
-  sub_8B7B60(a1, "optRPM", a1 + 3484, 1168891904);
-  sub_8B7B60(a1, "maxRPM", a1 + 3488, 1172987904);
-  sub_8B7B60(a1, "torqueFactorAtMinRPM", a1 + 3492, 1061997773);
-  sub_8B7B60(a1, "torqueFactorAtMaxRPM", a1 + 3496, 1061997773);
-  sub_8B7B60(a1, "resistanceFactorAtMinRPM", a1 + 3500, 1028443341);
-  sub_8B7B60(a1, "resistanceFactorAtOptRPM", a1 + 3504, 1036831949);
-  sub_8B7B60(a1, "resistanceFactorAtMaxRPM", a1 + 3508, 1050253722);
-  sub_8B7B60(a1, "clutchSlipRPM", a1 + 3512, 1137180672);
-  v34 = (uint32_t *)opNew(0x10u);
-  v5 = *(uint8_t *)(a1 + 4) == 0;
-  v35 = v34;
-  *v34 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v5 )
-    v36 = "NonEmptyString";
-  else
-    v36 = "numGears";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v34 + 2), v36, (int)(uintptr_t)(&v90) + 1);
-  v35[1] = 3516;
-  *v35 = (uint32_t)(uintptr_t)(&off_204A188);
-  v35[3] = 4;
-  sub_A7A910(a1, "numGears", v35);
-  sub_8B7B60(a1, "downshiftRPM", a1 + 3520, 1163575296);
-  sub_8B7B60(a1, "upshiftRPM", a1 + 3524, 1170939904);
-  sub_8B7B60(a1, "clutchDelayTime", a1 + 3528, 1045220557);
-  sub_8B7B60(a1, "reverseGearRatio", a1 + 3532, 1065353216);
-  sub_8B7B60(a1, "primary_gearsRatio", a1 + 3660, 0);
-  sub_8B7B60(a1, "gearsRatio_0", a1 + 3536, 0x40000000);
-  sub_8B7B60(a1, "gearsRatio_1", a1 + 3540, 1069547520);
-  sub_8B7B60(a1, "gearsRatio_2", a1 + 3544, 1065353216);
-  sub_8B7B60(a1, "gearsRatio_3", a1 + 3548, 1061158912);
-  sub_8B7B60(a1, "gearsRatio_4", a1 + 3552, 0);
-  sub_8B7B60(a1, "gearsRatio_5", a1 + 3556, 0);
-  sub_8B7B60(a1, "gearsRatio_6", a1 + 3560, 0);
-  sub_8B7B60(a1, "gearsRatio_7", a1 + 3564, 0);
-  sub_8B7B60(a1, "gearsRatio_8", a1 + 3568, 0);
-  sub_8B7B60(a1, "gearsRatio_9", a1 + 3572, 0);
-  sub_8B7B60(a1, "gearsRatio_10", a1 + 3576, 0);
-  sub_8B7B60(a1, "gearsRatio_11", a1 + 3580, 0);
-  sub_8B7B60(a1, "wheelsTorqueRatio_0", a1 + 3584, 1048576000);
-  sub_8B7B60(a1, "wheelsTorqueRatio_1", a1 + 3592, 1048576000);
-  sub_8B7B60(a1, "wheelsTorqueRatio_2", a1 + 3600, 0);
-  sub_8B7B60(a1, "wheelsTorqueRatio_3", a1 + 3608, 0);
-  sub_8B7B60(a1, "vehicleTopSpeed", a1 + 3648, 1128792064);
-  v37 = (uint32_t *)opNew(0x10u);
-  v5 = *(uint8_t *)(a1 + 4) == 0;
-  v38 = v37;
-  *v37 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v5 )
-    v39 = "NonEmptyString";
-  else
-    v39 = "doesWheelSteer_0";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v37 + 2), v39, (int)(uintptr_t)(&v90) + 2);
-  v38[1] = 3672;
-  *v38 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v38 + 12) = 1;
-  sub_A7A910(a1, "doesWheelSteer_0", v38);
-  v40 = (uint32_t *)opNew(0x10u);
-  v5 = *(uint8_t *)(a1 + 4) == 0;
-  v41 = v40;
-  *v40 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v5 )
-    v42 = "NonEmptyString";
-  else
-    v42 = "doesWheelSteer_1";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v40 + 2), v42, (int)(uintptr_t)(&v90) + 3);
-  v41[1] = 3674;
-  *v41 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v41 + 12) = 0;
-  sub_A7A910(a1, "doesWheelSteer_1", v41);
-  v43 = (uint32_t *)opNew(0x10u);
-  v5 = *(uint8_t *)(a1 + 4) == 0;
-  v44 = v43;
-  *v43 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v5 )
-    v45 = "NonEmptyString";
-  else
-    v45 = "doesWheelSteer_2";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v43 + 2), v45, (int)(uintptr_t)(&v91));
-  v44[1] = 3676;
-  *v44 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v44 + 12) = 0;
-  sub_A7A910(a1, "doesWheelSteer_2", v44);
-  v46 = (uint32_t *)opNew(0x10u);
-  v5 = *(uint8_t *)(a1 + 4) == 0;
-  v47 = v46;
-  *v46 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v5 )
-    v48 = "NonEmptyString";
-  else
-    v48 = "doesWheelSteer_3";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v46 + 2), v48, (int)(uintptr_t)(&v91) + 1);
-  v47[1] = 3678;
-  *v47 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v47 + 12) = 0;
-  sub_A7A910(a1, "doesWheelSteer_3", v47);
-  sub_8B7B60(a1, "maxSteeringAngle", a1 + 6640, 1108082688);
-  sub_8B7B60(a1, "maxSpeedFullSteeringAngle", a1 + 6636, 1116471296);
-  sub_8B7B60(a1, "maxBreakingTorque_0", a1 + 3688, 1153138688);
-  v49 = (uint32_t *)opNew(0x10u);
-  v5 = *(uint8_t *)(a1 + 4) == 0;
-  v50 = v49;
-  *v49 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v5 )
-    v51 = "NonEmptyString";
-  else
-    v51 = "isConnectedToHandbrake_0";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v49 + 2), v51, (int)(uintptr_t)(&v91) + 2);
-  v50[1] = 3752;
-  *v50 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v50 + 12) = 1;
-  sub_A7A910(a1, "isConnectedToHandbrake_0", v50);
-  sub_8B7B60(a1, "minPedalInputToBlock_0", a1 + 3768, 1063675494);
-  sub_8B7B60(a1, "maxBreakingTorque_1", a1 + 3696, 1153138688);
-  v52 = (uint32_t *)opNew(0x10u);
-  v5 = *(uint8_t *)(a1 + 4) == 0;
-  v53 = v52;
-  *v52 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v5 )
-    v54 = "NonEmptyString";
-  else
-    v54 = "isConnectedToHandbrake_1";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v52 + 2), v54, (int)(uintptr_t)(&v91) + 3);
-  v53[1] = 3754;
-  *v53 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v53 + 12) = 0;
-  sub_A7A910(a1, "isConnectedToHandbrake_1", v53);
-  sub_8B7B60(a1, "minPedalInputToBlock_1", a1 + 3776, 1063675494);
-  sub_8B7B60(a1, "maxBreakingTorque_2", a1 + 3704, 1153138688);
-  v55 = (uint32_t *)opNew(0x10u);
-  v5 = *(uint8_t *)(a1 + 4) == 0;
-  v56 = v55;
-  *v55 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v5 )
-    v57 = "NonEmptyString";
-  else
-    v57 = "isConnectedToHandbrake_2";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v55 + 2), v57, (int)(uintptr_t)(&v92));
-  v56[1] = 3756;
-  *v56 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v56 + 12) = 0;
-  sub_A7A910(a1, "isConnectedToHandbrake_2", v56);
-  sub_8B7B60(a1, "minPedalInputToBlock_2", a1 + 3784, 1063675494);
-  sub_8B7B60(a1, "maxBreakingTorque_3", a1 + 3712, 1153138688);
-  v58 = (uint32_t *)opNew(0x10u);
-  v5 = *(uint8_t *)(a1 + 4) == 0;
-  v59 = v58;
-  *v58 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v5 )
-    v60 = "NonEmptyString";
-  else
-    v60 = "isConnectedToHandbrake_3";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v58 + 2), v60, (int)(uintptr_t)(&v92) + 1);
-  v59[1] = 3758;
-  *v59 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v59 + 12) = 0;
-  sub_A7A910(a1, "isConnectedToHandbrake_3", v59);
-  sub_8B7B60(a1, "minPedalInputToBlock_3", a1 + 3792, 1063675494);
-  sub_8B7B60(a1, "wheelsMinSpeedToBlock", a1 + 3836, 1106247680);
-  sub_8B7B60(a1, "wheelsMinTimeToBlock", a1 + 3832, 1148846080);
-  sub_8B7B60(a1, "length_0", a1 + 3840, 1051931443);
-  sub_8B7B60(a1, "strength_0", a1 + 3904, 1106247680);
-  sub_8B7B60(a1, "hardpoint_height_0", a1 + 6644, 1053609165);
-  sub_8B7B60(a1, "dampingCompression_0", a1 + 3968, 1077936128);
-  sub_8B7B60(a1, "dampingRelaxation_0", a1 + 4032, 1077936128);
-  sub_8B7B60(a1, "length_1", a1 + 3848, 1051931443);
-  sub_8B7B60(a1, "strength_1", a1 + 3912, 1106247680);
-  sub_8B7B60(a1, "hardpoint_height_1", a1 + 6648, 1053609165);
-  sub_8B7B60(a1, "dampingCompression_1", a1 + 3976, 1077936128);
-  sub_8B7B60(a1, "dampingRelaxation_1", a1 + 4040, 1077936128);
-  sub_8B7B60(a1, "length_2", a1 + 3856, 1051931443);
-  sub_8B7B60(a1, "strength_2", a1 + 3920, 1106247680);
-  sub_8B7B60(a1, "hardpoint_height_2", a1 + 6652, 1053609165);
-  sub_8B7B60(a1, "dampingCompression_2", a1 + 3984, 1077936128);
-  sub_8B7B60(a1, "dampingRelaxation_2", a1 + 4048, 1077936128);
-  sub_8B7B60(a1, "length_3", a1 + 3864, 1051931443);
-  sub_8B7B60(a1, "strength_3", a1 + 3928, 1106247680);
-  sub_8B7B60(a1, "hardpoint_height_3", a1 + 6656, 1053609165);
-  sub_8B7B60(a1, "dampingCompression_3", a1 + 3992, 1077936128);
-  sub_8B7B60(a1, "dampingRelaxation_3", a1 + 4056, 1077936128);
-  sub_8B7B60(a1, "airDensity", a1 + 4480, 1067869798);
-  sub_8B7B60(a1, "frontalArea", a1 + 4484, 1065353216);
-  sub_8B7B60(a1, "dragCoefficient", a1 + 4488, 1060320051);
-  sub_8B7B60(a1, "liftCoefficient", a1 + 4492, -1097229926);
-  sub_8B7B60(a1, "extraGravityws", a1 + 6632, -1063256064);
-  sub_8B7B60(a1, "normalSpinDamping", a1 + 4508, 0);
-  sub_8B7B60(a1, "collisionSpinDamping", a1 + 4512, 1082130432);
-  sub_8B7B60(a1, "collisionThreshold", a1 + 4516, 1065353216);
-  sub_8B7B60(a1, "minTyremarkEnergy", a1 + 4520, 1120403456);
-  sub_8B7B60(a1, "maxTyremarkEnergy", a1 + 4524, 1148846080);
-  sub_8B7B60(a1, "drift_wheelParams_friction_0", a1 + 4576, 1069547520);
-  sub_8B7B60(a1, "drift_wheelParams_slipAngle_0", a1 + 4588, 0);
-  sub_8B7B60(a1, "drift_wheelParams_viscosityFriction_0", a1 + 4580, 1048576000);
-  sub_8B7B60(a1, "drift_wheelParams_friction_1", a1 + 4656, 1069547520);
-  sub_8B7B60(a1, "drift_wheelParams_slipAngle_1", a1 + 4668, 0);
-  sub_8B7B60(a1, "drift_wheelParams_viscosityFriction_1", a1 + 4660, 1048576000);
-  sub_8B7B60(a1, "drift_wheelParams_friction_2", a1 + 4736, 1069547520);
-  sub_8B7B60(a1, "drift_wheelParams_slipAngle_2", a1 + 4748, 0);
-  sub_8B7B60(a1, "drift_wheelParams_viscosityFriction_2", a1 + 4740, 1048576000);
-  sub_8B7B60(a1, "drift_wheelsTorqueRatio_0", a1 + 5356, 1048576000);
-  sub_8B7B60(a1, "drift_wheelsTorqueRatio_1", a1 + 5364, 1048576000);
-  sub_8B7B60(a1, "drift_wheelsTorqueRatio_2", a1 + 5372, 0);
-  sub_8B7B60(a1, "drift_wheelsTorqueRatio_3", a1 + 5380, 0);
-  sub_8B7B60(a1, "drift_maxBreakingTorque_0", a1 + 5204, 1153138688);
-  v61 = (uint32_t *)opNew(0x10u);
-  v5 = *(uint8_t *)(a1 + 4) == 0;
-  v62 = v61;
-  *v61 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v5 )
-    v63 = "NonEmptyString";
-  else
-    v63 = "drift_isConnectedToHandbrake_0";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v61 + 2), v63, (int)(uintptr_t)(&v92) + 2);
-  v62[1] = 5268;
-  *v62 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v62 + 12) = 1;
-  sub_A7A910(a1, "drift_isConnectedToHandbrake_0", v62);
-  sub_8B7B60(a1, "drift_minPedalInputToBlock_0", a1 + 5284, 1063675494);
-  sub_8B7B60(a1, "drift_maxBreakingTorque_1", a1 + 5212, 1153138688);
-  v64 = (uint32_t *)opNew(0x10u);
-  v5 = *(uint8_t *)(a1 + 4) == 0;
-  v65 = v64;
-  *v64 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v5 )
-    v66 = "NonEmptyString";
-  else
-    v66 = "drift_isConnectedToHandbrake_1";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v64 + 2), v66, (int)(uintptr_t)(&v92) + 3);
-  v65[1] = 5270;
-  *v65 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v65 + 12) = 0;
-  sub_A7A910(a1, "drift_isConnectedToHandbrake_1", v65);
-  sub_8B7B60(a1, "drift_minPedalInputToBlock_1", a1 + 5292, 1063675494);
-  sub_8B7B60(a1, "drift_maxBreakingTorque_2", a1 + 5220, 1153138688);
-  v67 = (uint32_t *)opNew(0x10u);
-  v5 = *(uint8_t *)(a1 + 4) == 0;
-  v68 = v67;
-  *v67 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v5 )
-    v69 = "NonEmptyString";
-  else
-    v69 = "drift_isConnectedToHandbrake_2";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v67 + 2), v69, (int)(uintptr_t)(&v93));
-  v68[1] = 5272;
-  *v68 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v68 + 12) = 0;
-  sub_A7A910(a1, "drift_isConnectedToHandbrake_2", v68);
-  sub_8B7B60(a1, "drift_minPedalInputToBlock_2", a1 + 5300, 1063675494);
-  sub_8B7B60(a1, "drift_wheelsMinSpeedToBlock", a1 + 5352, 1106247680);
-  sub_8B7B60(a1, "drift_wheelsMinTimeToBlock", a1 + 5348, 1148846080);
-  sub_8B7B60(a1, "burnout_wheelParams_friction_0", a1 + 5432, 1069547520);
-  sub_8B7B60(a1, "burnout_wheelParams_slipAngle_0", a1 + 5444, 0);
-  sub_8B7B60(a1, "burnout_wheelParams_viscosityFriction_0", a1 + 5436, 1048576000);
-  sub_8B7B60(a1, "burnout_wheelParams_friction_1", a1 + 5512, 1069547520);
-  sub_8B7B60(a1, "burnout_wheelParams_slipAngle_1", a1 + 5524, 0);
-  sub_8B7B60(a1, "burnout_wheelParams_viscosityFriction_1", a1 + 5516, 1048576000);
-  sub_8B7B60(a1, "burnout_wheelParams_friction_2", a1 + 5592, 1069547520);
-  sub_8B7B60(a1, "burnout_wheelParams_slipAngle_2", a1 + 5604, 0);
-  sub_8B7B60(a1, "burnout_wheelParams_viscosityFriction_2", a1 + 5596, 1048576000);
-  sub_8B7B60(a1, "burnout_wheelsTorqueRatio_0", a1 + 6212, 1048576000);
-  sub_8B7B60(a1, "burnout_wheelsTorqueRatio_1", a1 + 6220, 1048576000);
-  sub_8B7B60(a1, "burnout_wheelsTorqueRatio_2", a1 + 6228, 0);
-  sub_8B7B60(a1, "burnout_wheelsTorqueRatio_3", a1 + 6236, 0);
-  sub_8B7B60(a1, "burnout_maxBreakingTorque_0", a1 + 6060, 1153138688);
-  v70 = (uint32_t *)opNew(0x10u);
-  v5 = *(uint8_t *)(a1 + 4) == 0;
-  v71 = v70;
-  *v70 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v5 )
-    v72 = "NonEmptyString";
-  else
-    v72 = "burnout_isConnectedToHandbrake_0";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v70 + 2), v72, (int)(uintptr_t)(&v93) + 1);
-  v71[1] = 6124;
-  *v71 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v71 + 12) = 1;
-  sub_A7A910(a1, "burnout_isConnectedToHandbrake_0", v71);
-  sub_8B7B60(a1, "burnout_minPedalInputToBlock_0", a1 + 6140, 1045220557);
-  sub_8B7B60(a1, "burnout_maxBreakingTorque_1", a1 + 6068, 1153138688);
-  v73 = (uint32_t *)opNew(0x10u);
-  v5 = *(uint8_t *)(a1 + 4) == 0;
-  v74 = v73;
-  *v73 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v5 )
-    v75 = "NonEmptyString";
-  else
-    v75 = "burnout_isConnectedToHandbrake_1";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v73 + 2), v75, (int)(uintptr_t)(&v93) + 2);
-  v74[1] = 6126;
-  *v74 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v74 + 12) = 0;
-  sub_A7A910(a1, "burnout_isConnectedToHandbrake_1", v74);
-  sub_8B7B60(a1, "burnout_minPedalInputToBlock_1", a1 + 6148, 1065353216);
-  sub_8B7B60(a1, "burnout_maxBreakingTorque_2", a1 + 6076, 1153138688);
-  v76 = (uint32_t *)opNew(0x10u);
-  v5 = *(uint8_t *)(a1 + 4) == 0;
-  v77 = v76;
-  *v76 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v5 )
-    v78 = "NonEmptyString";
-  else
-    v78 = "burnout_isConnectedToHandbrake_2";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v77 + 2), v78, (int)(uintptr_t)(&v93) + 3);
-  v77[1] = 6128;
-  *v77 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v77 + 12) = 0;
-  sub_A7A910(a1, "burnout_isConnectedToHandbrake_2", v77);
-  sub_8B7B60(a1, "burnout_minPedalInputToBlock_2", a1 + 6156, 1065353216);
-  sub_8B7B60(a1, "burnout_wheelsMinSpeedToBlock", a1 + 6208, 1106247680);
-  sub_8B7B60(a1, "burnout_wheelsMinTimeToBlock", a1 + 6204, 1148846080);
-  sub_8B7B60(a1, "jumpAngularDamping", a1 + 4556, 1056964608);
-  return sub_8B7B60(a1, "jumpAngularStrenght", a1 + 4560, 1065353216);
+  sub_881310(self);
+  g4_DeclareFloatPropRaw(self, "CollisionAbsorption", 2632u, 1056964608u);
+  g4_DeclareFloatPropRaw(self, "CollisionRestitution", 2636u, 1056964608u);
+  g4_DeclareCollisionFilter(self, self->m_collisionFront, 1, false);
+  g4_DeclareCollisionFilter(self, self->m_collisionBack, 2, true);
+  g4_DeclareCstrProp(self, "PhysicsFile", offsetof(Car, m_physicsFile), "taxi.hkt");
+  g4_DeclareFloatPropRaw(self, "Mass", 2668u, 1145569280u);
+  g4_DeclareFloatPropRaw(self, "Restitution", 2672u, 1036831949u);
+  g4_DeclareFloatProp(self, "ParkBrake_intensity", self->m_parkBrakeIntensity, 1056964608u);
+  g4_DeclareVec3DefaultProp(self, "CenterOfMass", offsetof(Car, m_centerOfMass));
+  g4_DeclareCstrProp(self, "vehicleName", offsetof(Car, m_vehicleName), "taxi");
+  g4_DeclareBoolProp(self, "wheelsCollideWithWater", offsetof(Car, m_wheelsCollideWithWater), false);
+  g4_DeclareIntProp(self, "vfxExhaustPipeId", offsetof(Car, m_vfxExhaustPipeId), -1);
+  g4_DeclareFloatProp(self, "vfxExhaustPipeSpeedThreshold", self->m_vfxExhaustPipeSpeedThreshold, 1084227584u);
+  g4_DeclareIntProp(self, "vfxFlyingParticlesId", offsetof(Car, m_vfxFlyingParticlesId), -1);
+  g4_DeclareFloatProp(self, "vfxFlyingParticlesAccelerationThreshold", self->m_vfxFlyingParticlesAccelerationThreshold, 1101004800u);
+  g4_DeclareFloatProp(self, "vfxFlyingParticlesSpeedThreshold", self->m_vfxFlyingParticlesSpeedThreshold, 1120403456u);
+  g4_DeclareIntProp(self, "vfxFlyingParticlesHitId", offsetof(Car, m_vfxFlyingParticlesHitId), -1);
+  g4_DeclareFloatProp(self, "vfxFlyingParticlesHitEnergyThreshold", self->m_vfxFlyingParticlesHitEnergyThreshold, 1176256512u);
+
+  // PhysicsCarCInfo (+0xa0c..+0x11cb) unnamed subfields
+  g4_DeclareFloatPropRaw(self, "frictionEqualizer", 2796u, 1056964608u);
+  g4_DeclareFloatPropRaw(self, "torqueRollFactor", 2800u, 1059061760u);
+  g4_DeclareFloatPropRaw(self, "torquePitchFactor", 2804u, 1056964608u);
+  g4_DeclareFloatPropRaw(self, "torqueYawFactor", 2808u, 1051931443u);
+  self->m_physicsCarCInfo[60] = 1065353216u;
+  self->m_physicsCarCInfo[61] = 1065353216u;
+  self->m_physicsCarCInfo[62] = 1065353216u;
+  g4_DeclareFloatPropRaw(self, "extraTorqueFactor", 2824u, static_cast<uint32_t>(-1090519040));
+  g4_DeclareFloatPropRaw(self, "maxVelocityForPositionalFriction", 2828u, 0u);
+
+  g4_DeclareIntProp(self, "wheelParams_axle_0", 2872u, 0);
+  g4_DeclareFloatPropRaw(self, "wheelParams_friction_0", 2848u, 1069547520u);
+  g4_DeclareFloatPropRaw(self, "wheelParams_slipAngle_0", 2860u, 0u);
+  g4_DeclareFloatProp(self, "wheelParams_width_percent_0", self->m_wheelWidthPercent[0], 1056964608u);
+  g4_DeclareFloatPropRaw(self, "wheelParams_mass_0", 2840u, 1092616192u);
+  g4_DeclareFloatPropRaw(self, "wheelParams_viscosityFriction_0", 2852u, 1048576000u);
+  g4_DeclareFloatPropRaw(self, "wheelParams_forceFeedbackMultiplier_0", 2864u, 1036831949u);
+
+  g4_DeclareIntProp(self, "wheelParams_axle_1", 2952u, 1);
+  g4_DeclareFloatPropRaw(self, "wheelParams_friction_1", 2928u, 1069547520u);
+  g4_DeclareFloatPropRaw(self, "wheelParams_slipAngle_1", 2940u, 0u);
+  g4_DeclareFloatProp(self, "wheelParams_width_percent_1", self->m_wheelWidthPercent[1], 1056964608u);
+  g4_DeclareFloatPropRaw(self, "wheelParams_mass_1", 2920u, 1092616192u);
+  g4_DeclareFloatPropRaw(self, "wheelParams_viscosityFriction_1", 2932u, 1048576000u);
+  g4_DeclareFloatPropRaw(self, "wheelParams_forceFeedbackMultiplier_1", 2944u, 1036831949u);
+
+  g4_DeclareIntProp(self, "wheelParams_axle_2", 3032u, 1);
+  g4_DeclareFloatPropRaw(self, "wheelParams_friction_2", 3008u, 1069547520u);
+  g4_DeclareFloatPropRaw(self, "wheelParams_slipAngle_2", 3020u, 0u);
+  g4_DeclareFloatProp(self, "wheelParams_width_percent_2", self->m_wheelWidthPercent[2], 1056964608u);
+  g4_DeclareFloatPropRaw(self, "wheelParams_mass_2", 3000u, 1092616192u);
+  g4_DeclareFloatPropRaw(self, "wheelParams_viscosityFriction_2", 3012u, 1048576000u);
+  g4_DeclareFloatPropRaw(self, "wheelParams_forceFeedbackMultiplier_2", 3024u, 1036831949u);
+
+  g4_DeclareIntProp(self, "wheelParams_axle_3", 3112u, 1);
+  g4_DeclareFloatPropRaw(self, "wheelParams_friction_3", 3088u, 1069547520u);
+  g4_DeclareFloatPropRaw(self, "wheelParams_slipAngle_3", 3100u, 0u);
+  g4_DeclareFloatProp(self, "wheelParams_width_percent_3", self->m_wheelWidthPercent[3], 1056964608u);
+  g4_DeclareFloatPropRaw(self, "wheelParams_mass_3", 3080u, 1092616192u);
+  g4_DeclareFloatPropRaw(self, "wheelParams_viscosityFriction_3", 3092u, 1048576000u);
+  g4_DeclareFloatPropRaw(self, "wheelParams_forceFeedbackMultiplier_3", 3104u, 1036831949u);
+
+  g4_DeclareFloatPropRaw(self, "slopeChangePointX", 4528u, 1050253722u);
+  g4_DeclareFloatPropRaw(self, "initialSlope", 4532u, 1045220557u);
+  g4_DeclareFloatPropRaw(self, "deadZone", 4536u, 1036831949u);
+  g4_DeclareFloatPropRaw(self, "maxTorque", 3476u, 1140457472u);
+  g4_DeclareFloatPropRaw(self, "minRPM", 3480u, 1148846080u);
+  g4_DeclareFloatPropRaw(self, "optRPM", 3484u, 1168891904u);
+  g4_DeclareFloatPropRaw(self, "maxRPM", 3488u, 1172987904u);
+  g4_DeclareFloatPropRaw(self, "torqueFactorAtMinRPM", 3492u, 1061997773u);
+  g4_DeclareFloatPropRaw(self, "torqueFactorAtMaxRPM", 3496u, 1061997773u);
+  g4_DeclareFloatPropRaw(self, "resistanceFactorAtMinRPM", 3500u, 1028443341u);
+  g4_DeclareFloatPropRaw(self, "resistanceFactorAtOptRPM", 3504u, 1036831949u);
+  g4_DeclareFloatPropRaw(self, "resistanceFactorAtMaxRPM", 3508u, 1050253722u);
+  g4_DeclareFloatPropRaw(self, "clutchSlipRPM", 3512u, 1137180672u);
+  g4_DeclareIntProp(self, "numGears", 3516u, 4);
+  g4_DeclareFloatPropRaw(self, "downshiftRPM", 3520u, 1163575296u);
+  g4_DeclareFloatPropRaw(self, "upshiftRPM", 3524u, 1170939904u);
+  g4_DeclareFloatPropRaw(self, "clutchDelayTime", 3528u, 1045220557u);
+  g4_DeclareFloatPropRaw(self, "reverseGearRatio", 3532u, 1065353216u);
+  g4_DeclareFloatPropRaw(self, "primary_gearsRatio", 3660u, 0u);
+  g4_DeclareFloatPropRaw(self, "gearsRatio_0", 3536u, 0x40000000u);
+  g4_DeclareFloatPropRaw(self, "gearsRatio_1", 3540u, 1069547520u);
+  g4_DeclareFloatPropRaw(self, "gearsRatio_2", 3544u, 1065353216u);
+  g4_DeclareFloatPropRaw(self, "gearsRatio_3", 3548u, 1061158912u);
+  g4_DeclareFloatPropRaw(self, "gearsRatio_4", 3552u, 0u);
+  g4_DeclareFloatPropRaw(self, "gearsRatio_5", 3556u, 0u);
+  g4_DeclareFloatPropRaw(self, "gearsRatio_6", 3560u, 0u);
+  g4_DeclareFloatPropRaw(self, "gearsRatio_7", 3564u, 0u);
+  g4_DeclareFloatPropRaw(self, "gearsRatio_8", 3568u, 0u);
+  g4_DeclareFloatPropRaw(self, "gearsRatio_9", 3572u, 0u);
+  g4_DeclareFloatPropRaw(self, "gearsRatio_10", 3576u, 0u);
+  g4_DeclareFloatPropRaw(self, "gearsRatio_11", 3580u, 0u);
+  g4_DeclareFloatPropRaw(self, "wheelsTorqueRatio_0", 3584u, 1048576000u);
+  g4_DeclareFloatPropRaw(self, "wheelsTorqueRatio_1", 3592u, 1048576000u);
+  g4_DeclareFloatPropRaw(self, "wheelsTorqueRatio_2", 3600u, 0u);
+  g4_DeclareFloatPropRaw(self, "wheelsTorqueRatio_3", 3608u, 0u);
+  g4_DeclareFloatPropRaw(self, "vehicleTopSpeed", 3648u, 1128792064u);
+  g4_DeclareBoolProp(self, "doesWheelSteer_0", 3672u, true);
+  g4_DeclareBoolProp(self, "doesWheelSteer_1", 3674u, false);
+  g4_DeclareBoolProp(self, "doesWheelSteer_2", 3676u, false);
+  g4_DeclareBoolProp(self, "doesWheelSteer_3", 3678u, false);
+  g4_DeclareFloatProp(self, "maxSteeringAngle", self->m_maxSteeringAngle, 1108082688u);
+  g4_DeclareFloatProp(self, "maxSpeedFullSteeringAngle", self->m_maxSpeedFullSteeringAngle, 1116471296u);
+  g4_DeclareFloatPropRaw(self, "maxBreakingTorque_0", 3688u, 1153138688u);
+  g4_DeclareBoolProp(self, "isConnectedToHandbrake_0", 3752u, true);
+  g4_DeclareFloatPropRaw(self, "minPedalInputToBlock_0", 3768u, 1063675494u);
+  g4_DeclareFloatPropRaw(self, "maxBreakingTorque_1", 3696u, 1153138688u);
+  g4_DeclareBoolProp(self, "isConnectedToHandbrake_1", 3754u, false);
+  g4_DeclareFloatPropRaw(self, "minPedalInputToBlock_1", 3776u, 1063675494u);
+  g4_DeclareFloatPropRaw(self, "maxBreakingTorque_2", 3704u, 1153138688u);
+  g4_DeclareBoolProp(self, "isConnectedToHandbrake_2", 3756u, false);
+  g4_DeclareFloatPropRaw(self, "minPedalInputToBlock_2", 3784u, 1063675494u);
+  g4_DeclareFloatPropRaw(self, "maxBreakingTorque_3", 3712u, 1153138688u);
+  g4_DeclareBoolProp(self, "isConnectedToHandbrake_3", 3758u, false);
+  g4_DeclareFloatPropRaw(self, "minPedalInputToBlock_3", 3792u, 1063675494u);
+  g4_DeclareFloatPropRaw(self, "wheelsMinSpeedToBlock", 3836u, 1106247680u);
+  g4_DeclareFloatPropRaw(self, "wheelsMinTimeToBlock", 3832u, 1148846080u);
+  g4_DeclareFloatPropRaw(self, "length_0", 3840u, 1051931443u);
+  g4_DeclareFloatPropRaw(self, "strength_0", 3904u, 1106247680u);
+  g4_DeclareFloatProp(self, "hardpoint_height_0", self->m_hardpointHeight[0], 1053609165u);
+  g4_DeclareFloatPropRaw(self, "dampingCompression_0", 3968u, 1077936128u);
+  g4_DeclareFloatPropRaw(self, "dampingRelaxation_0", 4032u, 1077936128u);
+  g4_DeclareFloatPropRaw(self, "length_1", 3848u, 1051931443u);
+  g4_DeclareFloatPropRaw(self, "strength_1", 3912u, 1106247680u);
+  g4_DeclareFloatProp(self, "hardpoint_height_1", self->m_hardpointHeight[1], 1053609165u);
+  g4_DeclareFloatPropRaw(self, "dampingCompression_1", 3976u, 1077936128u);
+  g4_DeclareFloatPropRaw(self, "dampingRelaxation_1", 4040u, 1077936128u);
+  g4_DeclareFloatPropRaw(self, "length_2", 3856u, 1051931443u);
+  g4_DeclareFloatPropRaw(self, "strength_2", 3920u, 1106247680u);
+  g4_DeclareFloatProp(self, "hardpoint_height_2", self->m_hardpointHeight[2], 1053609165u);
+  g4_DeclareFloatPropRaw(self, "dampingCompression_2", 3984u, 1077936128u);
+  g4_DeclareFloatPropRaw(self, "dampingRelaxation_2", 4048u, 1077936128u);
+  g4_DeclareFloatPropRaw(self, "length_3", 3864u, 1051931443u);
+  g4_DeclareFloatPropRaw(self, "strength_3", 3928u, 1106247680u);
+  g4_DeclareFloatProp(self, "hardpoint_height_3", self->m_hardpointHeight[3], 1053609165u);
+  g4_DeclareFloatPropRaw(self, "dampingCompression_3", 3992u, 1077936128u);
+  g4_DeclareFloatPropRaw(self, "dampingRelaxation_3", 4056u, 1077936128u);
+  g4_DeclareFloatPropRaw(self, "airDensity", 4480u, 1067869798u);
+  g4_DeclareFloatPropRaw(self, "frontalArea", 4484u, 1065353216u);
+  g4_DeclareFloatPropRaw(self, "dragCoefficient", 4488u, 1060320051u);
+  g4_DeclareFloatPropRaw(self, "liftCoefficient", 4492u, static_cast<uint32_t>(-1097229926));
+  g4_DeclareFloatProp(self, "extraGravityws", self->m_extraGravityWs, static_cast<uint32_t>(-1063256064));
+  g4_DeclareFloatPropRaw(self, "normalSpinDamping", 4508u, 0u);
+  g4_DeclareFloatPropRaw(self, "collisionSpinDamping", 4512u, 1082130432u);
+  g4_DeclareFloatPropRaw(self, "collisionThreshold", 4516u, 1065353216u);
+  g4_DeclareFloatPropRaw(self, "minTyremarkEnergy", 4520u, 1120403456u);
+  g4_DeclareFloatPropRaw(self, "maxTyremarkEnergy", 4524u, 1148846080u);
+
+  // Drift handling overrides (Car::m_driftHandlingData, +0x11d4..+0x152b)
+  g4_DeclareFloatPropRaw(self, "drift_wheelParams_friction_0", 4576u, 1069547520u);
+  g4_DeclareFloatPropRaw(self, "drift_wheelParams_slipAngle_0", 4588u, 0u);
+  g4_DeclareFloatPropRaw(self, "drift_wheelParams_viscosityFriction_0", 4580u, 1048576000u);
+  g4_DeclareFloatPropRaw(self, "drift_wheelParams_friction_1", 4656u, 1069547520u);
+  g4_DeclareFloatPropRaw(self, "drift_wheelParams_slipAngle_1", 4668u, 0u);
+  g4_DeclareFloatPropRaw(self, "drift_wheelParams_viscosityFriction_1", 4660u, 1048576000u);
+  g4_DeclareFloatPropRaw(self, "drift_wheelParams_friction_2", 4736u, 1069547520u);
+  g4_DeclareFloatPropRaw(self, "drift_wheelParams_slipAngle_2", 4748u, 0u);
+  g4_DeclareFloatPropRaw(self, "drift_wheelParams_viscosityFriction_2", 4740u, 1048576000u);
+  g4_DeclareFloatPropRaw(self, "drift_wheelsTorqueRatio_0", 5356u, 1048576000u);
+  g4_DeclareFloatPropRaw(self, "drift_wheelsTorqueRatio_1", 5364u, 1048576000u);
+  g4_DeclareFloatPropRaw(self, "drift_wheelsTorqueRatio_2", 5372u, 0u);
+  g4_DeclareFloatPropRaw(self, "drift_wheelsTorqueRatio_3", 5380u, 0u);
+  g4_DeclareFloatPropRaw(self, "drift_maxBreakingTorque_0", 5204u, 1153138688u);
+  g4_DeclareBoolProp(self, "drift_isConnectedToHandbrake_0", 5268u, true);
+  g4_DeclareFloatPropRaw(self, "drift_minPedalInputToBlock_0", 5284u, 1063675494u);
+  g4_DeclareFloatPropRaw(self, "drift_maxBreakingTorque_1", 5212u, 1153138688u);
+  g4_DeclareBoolProp(self, "drift_isConnectedToHandbrake_1", 5270u, false);
+  g4_DeclareFloatPropRaw(self, "drift_minPedalInputToBlock_1", 5292u, 1063675494u);
+  g4_DeclareFloatPropRaw(self, "drift_maxBreakingTorque_2", 5220u, 1153138688u);
+  g4_DeclareBoolProp(self, "drift_isConnectedToHandbrake_2", 5272u, false);
+  g4_DeclareFloatPropRaw(self, "drift_minPedalInputToBlock_2", 5300u, 1063675494u);
+  g4_DeclareFloatPropRaw(self, "drift_wheelsMinSpeedToBlock", 5352u, 1106247680u);
+  g4_DeclareFloatPropRaw(self, "drift_wheelsMinTimeToBlock", 5348u, 1148846080u);
+
+  // Burnout handling overrides (Car::m_burnoutHandlingData, +0x152c..+0x1887)
+  g4_DeclareFloatPropRaw(self, "burnout_wheelParams_friction_0", 5432u, 1069547520u);
+  g4_DeclareFloatPropRaw(self, "burnout_wheelParams_slipAngle_0", 5444u, 0u);
+  g4_DeclareFloatPropRaw(self, "burnout_wheelParams_viscosityFriction_0", 5436u, 1048576000u);
+  g4_DeclareFloatPropRaw(self, "burnout_wheelParams_friction_1", 5512u, 1069547520u);
+  g4_DeclareFloatPropRaw(self, "burnout_wheelParams_slipAngle_1", 5524u, 0u);
+  g4_DeclareFloatPropRaw(self, "burnout_wheelParams_viscosityFriction_1", 5516u, 1048576000u);
+  g4_DeclareFloatPropRaw(self, "burnout_wheelParams_friction_2", 5592u, 1069547520u);
+  g4_DeclareFloatPropRaw(self, "burnout_wheelParams_slipAngle_2", 5604u, 0u);
+  g4_DeclareFloatPropRaw(self, "burnout_wheelParams_viscosityFriction_2", 5596u, 1048576000u);
+  g4_DeclareFloatPropRaw(self, "burnout_wheelsTorqueRatio_0", 6212u, 1048576000u);
+  g4_DeclareFloatPropRaw(self, "burnout_wheelsTorqueRatio_1", 6220u, 1048576000u);
+  g4_DeclareFloatPropRaw(self, "burnout_wheelsTorqueRatio_2", 6228u, 0u);
+  g4_DeclareFloatPropRaw(self, "burnout_wheelsTorqueRatio_3", 6236u, 0u);
+  g4_DeclareFloatPropRaw(self, "burnout_maxBreakingTorque_0", 6060u, 1153138688u);
+  g4_DeclareBoolProp(self, "burnout_isConnectedToHandbrake_0", 6124u, true);
+  g4_DeclareFloatPropRaw(self, "burnout_minPedalInputToBlock_0", 6140u, 1045220557u);
+  g4_DeclareFloatPropRaw(self, "burnout_maxBreakingTorque_1", 6068u, 1153138688u);
+  g4_DeclareBoolProp(self, "burnout_isConnectedToHandbrake_1", 6126u, false);
+  g4_DeclareFloatPropRaw(self, "burnout_minPedalInputToBlock_1", 6148u, 1065353216u);
+  g4_DeclareFloatPropRaw(self, "burnout_maxBreakingTorque_2", 6076u, 1153138688u);
+  g4_DeclareBoolProp(self, "burnout_isConnectedToHandbrake_2", 6128u, false);
+  g4_DeclareFloatPropRaw(self, "burnout_minPedalInputToBlock_2", 6156u, 1065353216u);
+  g4_DeclareFloatPropRaw(self, "burnout_wheelsMinSpeedToBlock", 6208u, 1106247680u);
+  g4_DeclareFloatPropRaw(self, "burnout_wheelsMinTimeToBlock", 6204u, 1148846080u);
+
+  g4_DeclareFloatProp(self, "jumpAngularDamping", self->m_jumpAngularDamping, 1056964608u);
+  return g4_DeclareFloatProp(self, "jumpAngularStrenght", self->m_jumpAngularStrength, 1065353216u);
 }
 
 // ----------------------------------------------------------------------------
@@ -28511,1324 +28085,297 @@ int sub_916E60(const void *a1_ptr)
 
 // ----------------------------------------------------------------------------
 // Function: sub_9171F0  (binary VA: 0x9171f0)
-// Original: sub_9171F0
+// Original: Boat::DeclareProperties
 // ----------------------------------------------------------------------------
 int sub_9171F0(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  uint32_t *v1;
-  char *v2;
-  uint32_t *v3;
-  char *v4;
-  uint32_t *v5;
-  bool v6;
-  uint32_t *v7;
-  char *v8;
-  uint32_t *v9;
-  uint32_t *v10;
-  char *v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  char *v14;
-  union { uint32_t *v16; uint32_t *v17; uint32_t *v18; uint32_t *v19; };
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  alignas(8) int v25;
-  int v26;
-  alignas(16) uint8_t v27[4];
-  alignas(4) uint8_t v28[4];
-  alignas(8) uint8_t v29[4];
-  alignas(4) uint8_t v30[32];
+  auto *self = reinterpret_cast<Boat *>(const_cast<void *>(a1_ptr));
 
-  sub_881310((const void *)(uintptr_t)(a1));
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), "boat.hkt", (int)(uintptr_t)(&v23));
-  g4_std::string::construct_copy(v28, &v25);
-  v16 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(v27, v28);
-    v1 = v16;
-    v2 = "PhysicsFile";
-  }
-  else
-  {
-    g4_std::string::construct_copy(v27, v28);
-    v1 = v16;
-    v2 = "NonEmptyString";
-  }
-  *v16 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  v17 = v1;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v1 + 2), v2, (int)(uintptr_t)(&v23) + 2);
-  *v17 = (uint32_t)(uintptr_t)(&off_204A488);
-  v17[1] = 4912;
-  g4_std::string::construct_copy(v17 + 3, v27);
-  g4_std::string::Destroy(v27);
-  *v17 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v17 + 4, v28);
-  sub_A7A910(a1, "PhysicsFile", v17);
-  g4_std::string::Destroy(v28);
-  g4_std::string::Destroy(&v25);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), "boat", (int)(uintptr_t)(&v23) + 1);
-  g4_std::string::construct_copy(v30, &v26);
-  v18 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(v29, v30);
-    v3 = v18;
-    *v18 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v4 = "vehicleName";
-  }
-  else
-  {
-    g4_std::string::construct_copy(v29, v30);
-    v3 = v18;
-    v4 = "NonEmptyString";
-    *v18 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  }
-  v19 = v3;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v3 + 2), v4, (int)(uintptr_t)(&v24));
-  *v19 = (uint32_t)(uintptr_t)(&off_204A488);
-  v19[1] = 2720;
-  g4_std::string::construct_copy(v19 + 3, v29);
-  g4_std::string::Destroy(v29);
-  *v19 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v19 + 4, v30);
-  sub_A7A910(a1, "vehicleName", v19);
-  g4_std::string::Destroy(v30);
-  g4_std::string::Destroy(&v26);
-  sub_8B7B60(a1, "Mass", a1 + 2808, 1145569280);
-  v20 = dword_20D56A8;
-  v21 = dword_20D56AC;
-  v22 = dword_20D56B0;
-  v5 = (uint32_t *)opNew(0x18u);
-  v6 = *(uint8_t *)(a1 + 4) == 0;
-  v7 = v5;
-  *v5 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v6 )
-    v8 = "NonEmptyString";
-  else
-    v8 = "CenterOfMass";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v7 + 2), v8, (int)(uintptr_t)(&v24) + 1);
-  v7[1] = 812;
-  v7[3] = v20;
-  *v7 = (uint32_t)(uintptr_t)(&off_205A0E8);
-  v7[4] = v21;
-  v7[5] = v22;
-  sub_A7A910(a1, "CenterOfMass", v7);
-  sub_8B7B60(a1, "Restitution", a1 + 2812, 1036831949);
-  sub_8B7B60(a1, "Friction", a1 + 2816, 1036831949);
-  sub_8B7B60(a1, "WaterHeightOffset", a1 + 2708, 0);
-  sub_8B7B60(a1, "vehicleTopSpeed", a1 + 4700, 1103626240);
-  sub_8B7B60(a1, "onWaterForwardAcceleration", a1 + 4704, 1097859072);
-  sub_8B7B60(a1, "onWaterBackwardAcceleration", a1 + 4708, 1086324736);
-  sub_8B7B60(a1, "onWaterTurnAccelerationAtLowSpeed", a1 + 4712, 1127481344);
-  sub_8B7B60(a1, "onWaterTurnAccelerationAtHighSpeed", a1 + 4716, 1127481344);
-  sub_8B7B60(a1, "onWaterTurnMinimalSpeed", a1 + 4720, 1077936128);
-  sub_8B7B60(a1, "onWaterRollAccelerationAtLowSpeed", a1 + 4724, 1133903872);
-  sub_8B7B60(a1, "onWaterRollAccelerationAtHighSpeed", a1 + 4728, 1147207680);
-  sub_8B7B60(a1, "onWaterRollMaxAngle", a1 + 4732, 1109393408);
-  sub_8B7B60(a1, "onWaterRollPaddingAngle", a1 + 4736, 1092616192);
-  sub_8B7B60(a1, "onWaterDragAirResistance", a1 + 4740, 1017370378);
-  sub_8B7B60(a1, "onWaterDragSideCoef", a1 + 4744, 1084227584);
-  sub_8B7B60(a1, "onWaterDragUpCoef", a1 + 4748, 1077936128);
-  sub_8B7B60(a1, "onWaterDragRearCoef", a1 + 4752, 1077936128);
-  sub_8B7B60(a1, "onWaterDragInverse", a1 + 4756, 1036831949);
-  sub_8B7B60(a1, "onWaterCentripetalYawRadius", a1 + 4760, 1065353216);
-  sub_8B7B60(a1, "inAirTurnAcceleration", a1 + 4768, 1127481344);
-  sub_8B7B60(a1, "inAirRollMaxAngle", a1 + 4772, 1097859072);
-  sub_8B7B60(a1, "inAirRollMaxVelocity", a1 + 4776, 1127481344);
-  sub_8B7B60(a1, "inAirRollAcceleration", a1 + 4780, 1132068864);
-  sub_8B7B60(a1, "inAirRollBrake", a1 + 4784, 1125515264);
-  sub_8B7B60(a1, "inAirWheelieAcceleration", a1 + 4788, 1120403456);
-  sub_8B7B60(a1, "inAirStoppieAcceleration", a1 + 4792, 1120403456);
-  sub_8B7B60(a1, "propellerStartupTime", a1 + 2616, 0x40000000);
-  sub_8B7B60(a1, "propellerShutdownTime", a1 + 2620, 0x40000000);
-  sub_8B7B60(a1, "propellerMinVelocity", a1 + 2604, 0x40000000);
-  sub_8B7B60(a1, "propellerMaxVelocity", a1 + 2608, 1101004800);
-  sub_8B7B60(a1, "propellerAcceleration", a1 + 2612, 1092616192);
-  sub_8B7B60(a1, "propellerTransparencyAtMaxSpeed", a1 + 2624, 1065353216);
-  v9 = (uint32_t *)opNew(0x10u);
-  v10 = v9;
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    *v9 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v11 = "vfxWaterSplashID";
-  }
-  else
-  {
-    *v9 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v11 = "NonEmptyString";
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v9 + 2), v11, (int)(uintptr_t)(&v24) + 2);
-  v10[1] = 4916;
-  v10[3] = 0;
-  *v10 = (uint32_t)(uintptr_t)(&off_204A188);
-  sub_A7A910(a1, "vfxWaterSplashID", v10);
-  sub_8B7B60(a1, "vfxWaterSplashTriggerSpeed", a1 + 4932, 1090519040);
-  sub_8B7B60(a1, "vfxWaterSplashTriggerSpeedWithInputs", a1 + 4936, 1077936128);
-  v12 = (uint32_t *)opNew(0x10u);
-  v13 = v12;
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    *v12 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v14 = "vfxWaterTrailID";
-  }
-  else
-  {
-    v14 = "NonEmptyString";
-    *v12 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v12 + 2), v14, (int)(uintptr_t)(&v24) + 3);
-  *v13 = (uint32_t)(uintptr_t)(&off_204A188);
-  v13[1] = 4940;
-  v13[3] = 0;
-  sub_A7A910(a1, "vfxWaterTrailID", v13);
-  sub_8B7B60(a1, "vfxWaterTrailTriggerSpeed", a1 + 4948, 1082130432);
-  sub_8B7B60(a1, "vfxWaterTrailTriggerSpeedWithInputs", a1 + 4952, 1069547520);
-  *(uint32_t *)(a1 + 4800) = 1;
-  sub_8B7B60(a1, "CollisionFront_filterEnergyStep0", a1 + 4860, 0);
-  sub_8B7B60(a1, "CollisionFront_filterEnergyStep1", a1 + 4864, 1167867904);
-  sub_8B7B60(a1, "CollisionFront_filterEnergyStep2", a1 + 4868, 1189765120);
-  sub_8B7B60(a1, "CollisionFront_filterEnergyStep3", a1 + 4872, 1200782336);
-  sub_8B7B60(a1, "CollisionFront_filterEnergyStep4", a1 + 4876, 1207182336);
-  sub_8B7B60(a1, "CollisionFront_maxEnergy", a1 + 4880, 1217559552);
-  sub_8B7B60(a1, "CollisionFront_filterDamageStep0", a1 + 4888, 0);
-  sub_8B7B60(a1, "CollisionFront_filterDamageStep1", a1 + 4892, 1112014848);
-  sub_8B7B60(a1, "CollisionFront_filterDamageStep2", a1 + 4896, 1133903872);
-  sub_8B7B60(a1, "CollisionFront_filterDamageStep3", a1 + 4900, 1144750080);
-  sub_8B7B60(a1, "CollisionFront_filterDamageStep4", a1 + 4904, 1151090688);
-  return sub_8B7B60(a1, "CollisionFront_filterDamageStepMax", a1 + 4908, 1161527296);
+  sub_881310(self);
+  g4_DeclareCstrProp(self, "PhysicsFile", offsetof(Boat, m_physicsFile), "boat.hkt");
+  // PhysicsBoatCInfo (+0xa98..+0x1257) unnamed subfields
+  g4_DeclareCstrProp(self, "vehicleName", 2720u, "boat");
+  g4_DeclareFloatPropRaw(self, "Mass", 2808u, 1145569280u);
+  g4_DeclareVec3DefaultProp(self, "CenterOfMass", offsetof(Boat, m_centerOfMass));
+  g4_DeclareFloatPropRaw(self, "Restitution", 2812u, 1036831949u);
+  g4_DeclareFloatPropRaw(self, "Friction", 2816u, 1036831949u);
+
+  g4_DeclareFloatProp(self, "WaterHeightOffset", self->m_waterHeightOffset, 0u);
+  g4_DeclareFloatProp(self, "vehicleTopSpeed", self->m_vehicleTopSpeed, 1103626240u);
+  g4_DeclareFloatProp(self, "onWaterForwardAcceleration", self->m_onWaterForwardAcceleration, 1097859072u);
+  g4_DeclareFloatProp(self, "onWaterBackwardAcceleration", self->m_onWaterBackwardAcceleration, 1086324736u);
+  g4_DeclareFloatProp(self, "onWaterTurnAccelerationAtLowSpeed", self->m_onWaterTurnAccelerationAtLowSpeed, 1127481344u);
+  g4_DeclareFloatProp(self, "onWaterTurnAccelerationAtHighSpeed", self->m_onWaterTurnAccelerationAtHighSpeed, 1127481344u);
+  g4_DeclareFloatProp(self, "onWaterTurnMinimalSpeed", self->m_onWaterTurnMinimalSpeed, 1077936128u);
+  g4_DeclareFloatProp(self, "onWaterRollAccelerationAtLowSpeed", self->m_onWaterRollAccelerationAtLowSpeed, 1133903872u);
+  g4_DeclareFloatProp(self, "onWaterRollAccelerationAtHighSpeed", self->m_onWaterRollAccelerationAtHighSpeed, 1147207680u);
+  g4_DeclareFloatProp(self, "onWaterRollMaxAngle", self->m_onWaterRollMaxAngle, 1109393408u);
+  g4_DeclareFloatProp(self, "onWaterRollPaddingAngle", self->m_onWaterRollPaddingAngle, 1092616192u);
+  g4_DeclareFloatProp(self, "onWaterDragAirResistance", self->m_onWaterDragAirResistance, 1017370378u);
+  g4_DeclareFloatProp(self, "onWaterDragSideCoef", self->m_onWaterDragSideCoef, 1084227584u);
+  g4_DeclareFloatProp(self, "onWaterDragUpCoef", self->m_onWaterDragUpCoef, 1077936128u);
+  g4_DeclareFloatProp(self, "onWaterDragRearCoef", self->m_onWaterDragRearCoef, 1077936128u);
+  g4_DeclareFloatProp(self, "onWaterDragInverse", self->m_onWaterDragInverse, 1036831949u);
+  g4_DeclareFloatProp(self, "onWaterCentripetalYawRadius", self->m_onWaterCentripetalYawRadius, 1065353216u);
+  g4_DeclareFloatProp(self, "inAirTurnAcceleration", self->m_inAirTurnAcceleration, 1127481344u);
+  g4_DeclareFloatProp(self, "inAirRollMaxAngle", self->m_inAirRollMaxAngle, 1097859072u);
+  g4_DeclareFloatProp(self, "inAirRollMaxVelocity", self->m_inAirRollMaxVelocity, 1127481344u);
+  g4_DeclareFloatProp(self, "inAirRollAcceleration", self->m_inAirRollAcceleration, 1132068864u);
+  g4_DeclareFloatProp(self, "inAirRollBrake", self->m_inAirRollBrake, 1125515264u);
+  g4_DeclareFloatProp(self, "inAirWheelieAcceleration", self->m_inAirWheelieAcceleration, 1120403456u);
+  g4_DeclareFloatProp(self, "inAirStoppieAcceleration", self->m_inAirStoppieAcceleration, 1120403456u);
+
+  g4_DeclareRotorProps(
+      self,
+      self->m_boatPropeller0,
+      "propellerStartupTime",
+      "propellerShutdownTime",
+      "propellerMinVelocity",
+      "propellerMaxVelocity",
+      "propellerAcceleration",
+      1092616192u,
+      "propellerTransparencyAtMaxSpeed");
+
+  g4_DeclareIntProp(self, "vfxWaterSplashID", offsetof(Boat, m_vfxWaterSplashId), 0);
+  g4_DeclareFloatProp(self, "vfxWaterSplashTriggerSpeed", self->m_vfxWaterSplashTriggerSpeed, 1090519040u);
+  g4_DeclareFloatProp(self, "vfxWaterSplashTriggerSpeedWithInputs", self->m_vfxWaterSplashTriggerSpeedWithInputs, 1077936128u);
+  g4_DeclareIntProp(self, "vfxWaterTrailID", offsetof(Boat, m_vfxWaterTrailId), 0);
+  g4_DeclareFloatProp(self, "vfxWaterTrailTriggerSpeed", self->m_vfxWaterTrailTriggerSpeed, 1082130432u);
+  g4_DeclareFloatProp(self, "vfxWaterTrailTriggerSpeedWithInputs", self->m_vfxWaterTrailTriggerSpeedWithInputs, 1069547520u);
+
+  return g4_DeclareCollisionFilter(self, self->m_collisionFront, 1, false);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_917D50  (binary VA: 0x917d50)
-// Original: sub_917D50
+// Original: Helicopter::DeclareProperties
 // ----------------------------------------------------------------------------
 int sub_917D50(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  uint32_t *v1;
-  char *v2;
-  uint32_t *v3;
-  char *v4;
-  uint32_t *v5;
-  bool v6;
-  uint32_t *v7;
-  char *v8;
-  uint32_t *v9;
-  uint32_t *v10;
-  char *v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  char *v14;
-  uint32_t *v15;
-  char *v16;
-  uint32_t *v17;
-  uint32_t *v18;
-  uint32_t *v19;
-  uint32_t *v20;
-  uint32_t *v21;
-  uint32_t *v22;
-  char *v23;
-  union {
-    uint32_t *v25;
-    uint32_t *v26;
-    uint32_t *v27;
-    uint32_t *v28;
-    uint32_t *v29;
-    uint32_t *v30;
-    uint32_t *v31;
-    uint32_t *v32;
-    uint32_t *v33;
-  };
-  int v34;
-  union { char *v35; char *v36; char *v37; char *v38; };
-  int v39;
-  int v40;
-  int v41;
-  int v42;
-  alignas(8) int v43;
-  union { alignas(4) uint8_t v44[7]; uint8_t _g4_pad_v44[8]; };
-  int v45;
-  alignas(8) void *v46;
-  void *v47;
-  alignas(16) uint8_t v48[4];
-  alignas(4) uint8_t v49[4];
-  alignas(8) uint8_t v50[4];
-  alignas(4) uint8_t v51[32];
+  auto *self = reinterpret_cast<Helicopter *>(const_cast<void *>(a1_ptr));
 
-  sub_881310((const void *)(uintptr_t)(a1));
-  v46 = &dword_213B814;
-  sub_8DF240(a1, (char *)"heliImpactEventLabel", a1 + 2568, (int)(uintptr_t)(&v46));
-  g4_std::string::Destroy(&v46);
-  v47 = &dword_213B814;
-  sub_8DF240(a1, (char *)"pedImpactEventLabel", a1 + 2572, (int)(uintptr_t)(&v47));
-  g4_std::string::Destroy(&v47);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v44[4]), "car_taxi.hkt", (int)(uintptr_t)(&v41));
-  g4_std::string::construct_copy(v49, &v44[4]);
-  v25 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(v48, v49);
-    v1 = v25;
-    v2 = "PhysicsFile";
-  }
-  else
-  {
-    g4_std::string::construct_copy(v48, v49);
-    v1 = v25;
-    v2 = "NonEmptyString";
-  }
-  *v25 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  v26 = v1;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v1 + 2), v2, (int)(uintptr_t)(&v42) + 1);
-  *v26 = (uint32_t)(uintptr_t)(&off_204A488);
-  v26[1] = 5088;
-  g4_std::string::construct_copy(v26 + 3, v48);
-  g4_std::string::Destroy(v48);
-  *v26 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v26 + 4, v49);
-  sub_A7A910(a1, "PhysicsFile", v26);
-  g4_std::string::Destroy(v49);
-  g4_std::string::Destroy(&v44[4]);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v45), "Helicopter", (int)(uintptr_t)(&v42));
-  g4_std::string::construct_copy(v51, &v45);
-  v27 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(v50, v51);
-    v3 = v27;
-    v4 = "vehicleName";
-  }
-  else
-  {
-    g4_std::string::construct_copy(v50, v51);
-    v3 = v27;
-    v4 = "NonEmptyString";
-  }
-  *v27 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  v28 = v3;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v3 + 2), v4, (int)(uintptr_t)(&v42) + 2);
-  *v28 = (uint32_t)(uintptr_t)(&off_204A488);
-  v28[1] = 5440;
-  g4_std::string::construct_copy(v28 + 3, v50);
-  g4_std::string::Destroy(v50);
-  *v28 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v28 + 4, v51);
-  sub_A7A910(a1, "vehicleName", v28);
-  g4_std::string::Destroy(v51);
-  g4_std::string::Destroy(&v45);
-  v34 = dword_20D56A8;
-  v39 = dword_20D56AC;
-  v40 = dword_20D56B0;
-  v5 = (uint32_t *)opNew(0x18u);
-  v6 = *(uint8_t *)(a1 + 4) == 0;
-  v7 = v5;
-  *v5 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v6 )
-    v8 = "NonEmptyString";
-  else
-    v8 = "CenterOfMass";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v5 + 2), v8, (int)(uintptr_t)(&v42) + 3);
-  v7[3] = v34;
-  *v7 = (uint32_t)(uintptr_t)(&off_205A0E8);
-  v7[1] = 812;
-  v7[4] = v39;
-  v7[5] = v40;
-  sub_A7A910(a1, "CenterOfMass", v7);
-  sub_8B7B60(a1, "Mass", a1 + 2828, 1145569280);
-  sub_8B7B60(a1, "torqueRollFactor", a1 + 2960, 1059061760);
-  sub_8B7B60(a1, "torquePitchFactor", a1 + 2964, 1056964608);
-  sub_8B7B60(a1, "torqueYawFactor", a1 + 2968, 1051931443);
-  sub_8B7B60(a1, "CollisionAbsorption", a1 + 2792, 1056964608);
-  sub_8B7B60(a1, "CollisionRestitution", a1 + 2796, 1056964608);
-  *(uint32_t *)(a1 + 5096) = 1;
-  sub_8B7B60(a1, "CollisionFront_filterEnergyStep0", a1 + 5156, 0);
-  sub_8B7B60(a1, "CollisionFront_filterEnergyStep1", a1 + 5160, 1167867904);
-  sub_8B7B60(a1, "CollisionFront_filterEnergyStep2", a1 + 5164, 1189765120);
-  sub_8B7B60(a1, "CollisionFront_filterEnergyStep3", a1 + 5168, 1200782336);
-  sub_8B7B60(a1, "CollisionFront_filterEnergyStep4", a1 + 5172, 1207182336);
-  sub_8B7B60(a1, "CollisionFront_maxEnergy", a1 + 5176, 1217559552);
-  sub_8B7B60(a1, "CollisionFront_filterDamageStep0", a1 + 5184, 0);
-  sub_8B7B60(a1, "CollisionFront_filterDamageStep1", a1 + 5188, 1112014848);
-  sub_8B7B60(a1, "CollisionFront_filterDamageStep2", a1 + 5192, 1133903872);
-  sub_8B7B60(a1, "CollisionFront_filterDamageStep3", a1 + 5196, 1144750080);
-  sub_8B7B60(a1, "CollisionFront_filterDamageStep4", a1 + 5200, 1151090688);
-  sub_8B7B60(a1, "CollisionFront_filterDamageStepMax", a1 + 5204, 1161527296);
-  *(uint32_t *)(a1 + 5328) = 2;
-  sub_8B7B60(a1, "CollisionBack_filterEnergyStep0", a1 + 5388, 0);
-  sub_8B7B60(a1, "CollisionBack_filterEnergyStep1", a1 + 5392, 1167867904);
-  sub_8B7B60(a1, "CollisionBack_filterEnergyStep2", a1 + 5396, 1189765120);
-  sub_8B7B60(a1, "CollisionBack_filterEnergyStep3", a1 + 5400, 1200782336);
-  sub_8B7B60(a1, "CollisionBack_filterEnergyStep4", a1 + 5404, 1207182336);
-  sub_8B7B60(a1, "CollisionBack_maxEnergy", a1 + 5408, 1217559552);
-  sub_8B7B60(a1, "CollisionBack_filterDamageStep0", a1 + 5416, 0);
-  sub_8B7B60(a1, "CollisionBack_filterDamageStep1", a1 + 5420, 1112014848);
-  sub_8B7B60(a1, "CollisionBack_filterDamageStep2", a1 + 5424, 1133903872);
-  sub_8B7B60(a1, "CollisionBack_filterDamageStep3", a1 + 5428, 1144750080);
-  sub_8B7B60(a1, "CollisionBack_filterDamageStep4", a1 + 5432, 1151090688);
-  sub_8B7B60(a1, "CollisionBack_filterDamageStepMax", a1 + 5436, 1161527296);
-  sub_8B7B60(a1, "vehicleTopSpeed", a1 + 4924, 1103626240);
-  sub_8B7B60(a1, "flyingHeightMinLimit", a1 + 4916, 1128792064);
-  sub_8B7B60(a1, "flyingHeightMaxLimit", a1 + 4920, 1132068864);
-  sub_8B7B60(a1, "flyingThrustAcceleration", a1 + 4928, 1090519040);
-  sub_8B7B60(a1, "flyingLiftAccelerationUp", a1 + 4932, 1090519040);
-  sub_8B7B60(a1, "flyingLiftAccelerationDown", a1 + 4936, 1088421888);
-  sub_8B7B60(a1, "flyingLiftBrake", a1 + 4940, 1082130432);
-  sub_8B7B60(a1, "flyingDragAirResistance", a1 + 4964, 1011129254);
-  sub_8B7B60(a1, "flyingDragSideCoef", a1 + 4968, 1090519040);
-  sub_8B7B60(a1, "flyingDragUpCoef", a1 + 4972, 1077936128);
-  sub_8B7B60(a1, "flyingDragFrontCoef", a1 + 4976, 0x40000000);
-  sub_8B7B60(a1, "flyingDragInverse", a1 + 4980, 0x40000000);
-  sub_8B7B60(a1, "flyingAngularDragNearCoef", a1 + 5040, 1045220557);
-  sub_8B7B60(a1, "flyingAngularDragFarCoef", a1 + 5044, 1017370378);
-  sub_8B7B60(a1, "flyingAngularDragThresholdAngle", a1 + 5048, 1106247680);
-  sub_8B7B60(a1, "flyingTiltMaxAngle", a1 + 4984, 1109393408);
-  sub_8B7B60(a1, "flyingTiltMinVelocity", a1 + 5000, 1101004800);
-  sub_8B7B60(a1, "flyingTiltMaxVelocity", a1 + 5004, 1109393408);
-  sub_8B7B60(a1, "flyingTiltThresholdAngle", a1 + 5008, 1106247680);
-  sub_8B7B60(a1, "flyingTiltAcceleration", a1 + 5012, 1101004800);
-  sub_8B7B60(a1, "flyingTiltBrake", a1 + 5016, 1101004800);
-  v9 = (uint32_t *)opNew(0x10u);
-  v6 = *(uint8_t *)(a1 + 4) == 0;
-  v10 = v9;
-  *v9 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v6 )
-    v11 = "NonEmptyString";
-  else
-    v11 = "flyingTiltMaxAngleChangeWithVelocity";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v9 + 2), v11, (int)(uintptr_t)(&v43));
-  v10[1] = 4988;
-  *v10 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v10 + 12) = 0;
-  sub_A7A910(a1, "flyingTiltMaxAngleChangeWithVelocity", v10);
-  sub_8B7B60(a1, "flyingTiltMaxAngleIdle", a1 + 4992, 0);
-  sub_8B7B60(a1, "flyingTiltAngleThresholdAngle", a1 + 4996, 0);
-  sub_8B7B60(a1, "flyingYawMinVelocity", a1 + 5020, 1084227584);
-  sub_8B7B60(a1, "flyingYawMaxVelocity", a1 + 5024, 1114636288);
-  sub_8B7B60(a1, "flyingYawThresholdAngle", a1 + 5028, 1116471296);
-  sub_8B7B60(a1, "flyingYawAcceleration", a1 + 5032, 1092616192);
-  sub_8B7B60(a1, "flyingYawBrake", a1 + 5036, 1097859072);
-  v12 = (uint32_t *)opNew(0x10u);
-  v6 = *(uint8_t *)(a1 + 4) == 0;
-  v13 = v12;
-  *v12 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v6 )
-    v14 = "NonEmptyString";
-  else
-    v14 = "flyingGroundPushEnabled";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v12 + 2), v14, (int)(uintptr_t)(&v43) + 1);
-  v13[1] = 4944;
-  *v13 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v13 + 12) = 0;
-  sub_A7A910(a1, "flyingGroundPushEnabled", v13);
-  sub_8B7B60(a1, "flyingGroundPushInputCoefficient", a1 + 4948, 0);
-  sub_8B7B60(a1, "flyingGroundPushMinHeight", a1 + 4952, 0);
-  sub_8B7B60(a1, "flyingGroundPushMaxHeight", a1 + 4956, 0);
-  sub_8B7B60(a1, "flyingGroundPushLiftAccelRatio", a1 + 4960, 0);
-  sub_8B7B60(a1, "rotorTopStartupTime", a1 + 2612, 0x40000000);
-  sub_8B7B60(a1, "rotorTopShutdownTime", a1 + 2616, 0x40000000);
-  sub_8B7B60(a1, "rotorTopMinVelocity", a1 + 2600, 0x40000000);
-  sub_8B7B60(a1, "rotorTopMaxVelocity", a1 + 2604, 1101004800);
-  sub_8B7B60(a1, "rotorTopAcceleration", a1 + 2608, 1101004800);
-  sub_8B7B60(a1, "rotorTopTransparencyAtMaxSpeed", a1 + 2620, 1065353216);
-  sub_8B7B60(a1, "rotorBackStartupTime", a1 + 2676, 0x40000000);
-  sub_8B7B60(a1, "rotorBackShutdownTime", a1 + 2680, 0x40000000);
-  sub_8B7B60(a1, "rotorBackMinVelocity", a1 + 2664, 0x40000000);
-  sub_8B7B60(a1, "rotorBackMaxVelocity", a1 + 2668, 1101004800);
-  sub_8B7B60(a1, "rotorBackAcceleration", a1 + 2672, 1101004800);
-  sub_8B7B60(a1, "rotorBackTransparencyAtMaxSpeed", a1 + 2684, 1065353216);
-  v15 = (uint32_t *)opNew(0x10u);
-  v6 = *(uint8_t *)(a1 + 4) == 0;
-  *v15 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v6 )
-    v16 = "NonEmptyString";
-  else
-    v16 = "vfxWindRadialConcreteId";
-  v29 = v15;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v15 + 2), v16, (int)(uintptr_t)(&v43) + 2);
-  v29[1] = 5444;
-  v29[3] = 0;
-  *v29 = (uint32_t)(uintptr_t)(&off_204A188);
-  sub_A7A910(a1, "vfxWindRadialConcreteId", v29);
-  v17 = (uint32_t *)opNew(0x10u);
-  v6 = *(uint8_t *)(a1 + 4) == 0;
-  *v17 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v6 )
-    v35 = "NonEmptyString";
-  else
-    v35 = "vfxWindRadialGrassId";
-  v30 = v17;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v17 + 2), v35, (int)(uintptr_t)(&v43) + 3);
-  v30[1] = 5448;
-  v30[3] = 0;
-  *v30 = (uint32_t)(uintptr_t)(&off_204A188);
-  sub_A7A910(a1, "vfxWindRadialGrassId", v30);
-  v18 = (uint32_t *)opNew(0x10u);
-  v6 = *(uint8_t *)(a1 + 4) == 0;
-  *v18 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v6 )
-    v36 = "NonEmptyString";
-  else
-    v36 = "vfxWindRadialSandId";
-  v31 = v18;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v18 + 2), v36, (int)(uintptr_t)(v44));
-  v31[1] = 5452;
-  v31[3] = 0;
-  *v31 = (uint32_t)(uintptr_t)(&off_204A188);
-  sub_A7A910(a1, "vfxWindRadialSandId", v31);
-  v19 = (uint32_t *)opNew(0x10u);
-  v6 = *(uint8_t *)(a1 + 4) == 0;
-  *v19 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v6 )
-    v37 = "NonEmptyString";
-  else
-    v37 = "vfxWindRadialWaterId";
-  v32 = v19;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v19 + 2), v37, (int)(uintptr_t)(&v44[1]));
-  v32[1] = 5456;
-  v32[3] = 0;
-  *v32 = (uint32_t)(uintptr_t)(&off_204A188);
-  sub_A7A910(a1, "vfxWindRadialWaterId", v32);
-  v20 = (uint32_t *)opNew(0x10u);
-  v6 = *(uint8_t *)(a1 + 4) == 0;
-  *v20 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v6 )
-    v38 = "NonEmptyString";
-  else
-    v38 = "vfxTopBladesId";
-  v33 = v20;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v20 + 2), v38, (int)(uintptr_t)(&v44[2]));
-  *v33 = (uint32_t)(uintptr_t)(&off_204A188);
-  v33[1] = 5460;
-  v33[3] = 0;
-  sub_A7A910(a1, "vfxTopBladesId", v33);
-  sub_8B7B60(a1, "vfxWindRadialMaxHeight", a1 + 5476, 1140457472);
-  sub_8B7B60(a1, "vfxWindRadialMinTopRotorSpeed", a1 + 5480, 1092616192);
-  v21 = (uint32_t *)opNew(0x10u);
-  v6 = *(uint8_t *)(a1 + 4) == 0;
-  v22 = v21;
-  *v21 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v6 )
-    v23 = "NonEmptyString";
-  else
-    v23 = "turbulenceEnabled";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v22 + 2), v23, (int)(uintptr_t)(&v44[3]));
-  v22[1] = 2728;
-  *v22 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v22 + 12) = 0;
-  sub_A7A910(a1, "turbulenceEnabled", v22);
-  sub_8B7B60(a1, "turbulenceAmplitude", a1 + 2720, 1036831949);
-  sub_8B7B60(a1, "turbulencePeriod", a1 + 2716, 1072064102);
-  return sub_8B7B60(a1, "turbulenceRandomFactor", a1 + 2724, 1051931443);
+  sub_881310(self);
+  g4_DeclareEmptyStrField(self, "heliImpactEventLabel", self->m_heliImpactEventLabel);
+  g4_DeclareEmptyStrField(self, "pedImpactEventLabel", self->m_pedImpactEventLabel);
+  g4_DeclareCstrProp(self, "PhysicsFile", offsetof(Helicopter, m_physicsFile), "car_taxi.hkt");
+  g4_DeclareCstrProp(self, "vehicleName", offsetof(Helicopter, m_vehicleName), "Helicopter");
+  g4_DeclareVec3DefaultProp(self, "CenterOfMass", offsetof(Helicopter, m_centerOfMass));
+
+  // PhysicsHeliCInfo (+0xaac..+0x126b) unnamed subfields
+  g4_DeclareFloatPropRaw(self, "Mass", 2828u, 1145569280u);
+  g4_DeclareFloatPropRaw(self, "torqueRollFactor", 2960u, 1059061760u);
+  g4_DeclareFloatPropRaw(self, "torquePitchFactor", 2964u, 1056964608u);
+  g4_DeclareFloatPropRaw(self, "torqueYawFactor", 2968u, 1051931443u);
+  g4_DeclareFloatPropRaw(self, "CollisionAbsorption", 2792u, 1056964608u);
+  g4_DeclareFloatPropRaw(self, "CollisionRestitution", 2796u, 1056964608u);
+
+  g4_DeclareCollisionFilter(self, self->m_collisionFront, 1, false);
+  g4_DeclareCollisionFilter(self, self->m_collisionBack, 2, true);
+
+  // Helicopter flight controller params (Helicopter::m_heliFlightParams, +0x1334..+0x13bb)
+  g4_DeclareFloatPropRaw(self, "vehicleTopSpeed", 4924u, 1103626240u);
+  g4_DeclareFloatPropRaw(self, "flyingHeightMinLimit", 4916u, 1128792064u);
+  g4_DeclareFloatPropRaw(self, "flyingHeightMaxLimit", 4920u, 1132068864u);
+  g4_DeclareFloatPropRaw(self, "flyingThrustAcceleration", 4928u, 1090519040u);
+  g4_DeclareFloatPropRaw(self, "flyingLiftAccelerationUp", 4932u, 1090519040u);
+  g4_DeclareFloatPropRaw(self, "flyingLiftAccelerationDown", 4936u, 1088421888u);
+  g4_DeclareFloatPropRaw(self, "flyingLiftBrake", 4940u, 1082130432u);
+  g4_DeclareFloatPropRaw(self, "flyingDragAirResistance", 4964u, 1011129254u);
+  g4_DeclareFloatPropRaw(self, "flyingDragSideCoef", 4968u, 1090519040u);
+  g4_DeclareFloatPropRaw(self, "flyingDragUpCoef", 4972u, 1077936128u);
+  g4_DeclareFloatPropRaw(self, "flyingDragFrontCoef", 4976u, 0x40000000u);
+  g4_DeclareFloatPropRaw(self, "flyingDragInverse", 4980u, 0x40000000u);
+  g4_DeclareFloatPropRaw(self, "flyingAngularDragNearCoef", 5040u, 1045220557u);
+  g4_DeclareFloatPropRaw(self, "flyingAngularDragFarCoef", 5044u, 1017370378u);
+  g4_DeclareFloatPropRaw(self, "flyingAngularDragThresholdAngle", 5048u, 1106247680u);
+  g4_DeclareFloatPropRaw(self, "flyingTiltMaxAngle", 4984u, 1109393408u);
+  g4_DeclareFloatPropRaw(self, "flyingTiltMinVelocity", 5000u, 1101004800u);
+  g4_DeclareFloatPropRaw(self, "flyingTiltMaxVelocity", 5004u, 1109393408u);
+  g4_DeclareFloatPropRaw(self, "flyingTiltThresholdAngle", 5008u, 1106247680u);
+  g4_DeclareFloatPropRaw(self, "flyingTiltAcceleration", 5012u, 1101004800u);
+  g4_DeclareFloatPropRaw(self, "flyingTiltBrake", 5016u, 1101004800u);
+  g4_DeclareBoolProp(self, "flyingTiltMaxAngleChangeWithVelocity", 4988u, false);
+  g4_DeclareFloatPropRaw(self, "flyingTiltMaxAngleIdle", 4992u, 0u);
+  g4_DeclareFloatPropRaw(self, "flyingTiltAngleThresholdAngle", 4996u, 0u);
+  g4_DeclareFloatPropRaw(self, "flyingYawMinVelocity", 5020u, 1084227584u);
+  g4_DeclareFloatPropRaw(self, "flyingYawMaxVelocity", 5024u, 1114636288u);
+  g4_DeclareFloatPropRaw(self, "flyingYawThresholdAngle", 5028u, 1116471296u);
+  g4_DeclareFloatPropRaw(self, "flyingYawAcceleration", 5032u, 1092616192u);
+  g4_DeclareFloatPropRaw(self, "flyingYawBrake", 5036u, 1097859072u);
+  g4_DeclareBoolProp(self, "flyingGroundPushEnabled", 4944u, false);
+  g4_DeclareFloatPropRaw(self, "flyingGroundPushInputCoefficient", 4948u, 0u);
+  g4_DeclareFloatPropRaw(self, "flyingGroundPushMinHeight", 4952u, 0u);
+  g4_DeclareFloatPropRaw(self, "flyingGroundPushMaxHeight", 4956u, 0u);
+  g4_DeclareFloatPropRaw(self, "flyingGroundPushLiftAccelRatio", 4960u, 0u);
+
+  g4_DeclareRotorProps(
+      self,
+      self->m_topRotor,
+      "rotorTopStartupTime",
+      "rotorTopShutdownTime",
+      "rotorTopMinVelocity",
+      "rotorTopMaxVelocity",
+      "rotorTopAcceleration",
+      1101004800u,
+      "rotorTopTransparencyAtMaxSpeed");
+  g4_DeclareRotorProps(
+      self,
+      self->m_tailRotor,
+      "rotorBackStartupTime",
+      "rotorBackShutdownTime",
+      "rotorBackMinVelocity",
+      "rotorBackMaxVelocity",
+      "rotorBackAcceleration",
+      1101004800u,
+      "rotorBackTransparencyAtMaxSpeed");
+
+  g4_DeclareIntProp(self, "vfxWindRadialConcreteId", offsetof(Helicopter, m_vfxWindRadialConcreteId), 0);
+  g4_DeclareIntProp(self, "vfxWindRadialGrassId", offsetof(Helicopter, m_vfxWindRadialGrassId), 0);
+  g4_DeclareIntProp(self, "vfxWindRadialSandId", offsetof(Helicopter, m_vfxWindRadialSandId), 0);
+  g4_DeclareIntProp(self, "vfxWindRadialWaterId", offsetof(Helicopter, m_vfxWindRadialWaterId), 0);
+  g4_DeclareIntProp(self, "vfxTopBladesId", offsetof(Helicopter, m_vfxTopBladesId), 0);
+  g4_DeclareFloatProp(self, "vfxWindRadialMaxHeight", self->m_vfxWindRadialMaxHeight, 1140457472u);
+  g4_DeclareFloatProp(self, "vfxWindRadialMinTopRotorSpeed", self->m_vfxWindRadialMinTopRotorSpeed, 1092616192u);
+  g4_DeclareBoolProp(self, "turbulenceEnabled", offsetof(Helicopter, m_turbulenceEnabled), false);
+  g4_DeclareFloatProp(self, "turbulenceAmplitude", self->m_turbulenceAmplitude, 1036831949u);
+  g4_DeclareFloatProp(self, "turbulencePeriod", self->m_turbulencePeriod, 1072064102u);
+  return g4_DeclareFloatProp(self, "turbulenceRandomFactor", self->m_turbulenceRandomFactor, 1051931443u);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_919050  (binary VA: 0x919050)
-// Original: sub_919050
+// Original: Jetpack::DeclareProperties
 // ----------------------------------------------------------------------------
 int sub_919050(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  uint32_t *v2;
-  bool v3;
-  char *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  char *v8;
-  union { char *v10; char *v11; };
-  union { uint32_t *v12; uint32_t *v13; uint32_t *v14; uint32_t *v15; };
-  int v16;
-  alignas(8) uint32_t *v17;
-  uint32_t v18[8];
+  auto *self = reinterpret_cast<Jetpack *>(const_cast<void *>(a1_ptr));
 
-  sub_917D50((const void *)(uintptr_t)(a1));
-  sub_8B7B60(a1, "Mass", a1 + 5580, 1145569280);
-  sub_8B7B60(a1, "torqueRollFactor", a1 + 5712, 1059061760);
-  sub_8B7B60(a1, "torquePitchFactor", a1 + 5716, 1056964608);
-  sub_8B7B60(a1, "torqueYawFactor", a1 + 5720, 1051931443);
-  sub_8B7B60(a1, "CollisionAbsorption", a1 + 5544, 1056964608);
-  sub_8B7B60(a1, "CollisionRestitution", a1 + 5548, 1056964608);
-  sub_8B7B60(a1, "vehicleTopSpeed", a1 + 7680, 1103626240);
-  sub_8B7B60(a1, "flyingHeightMinLimit", a1 + 7672, 1128792064);
-  sub_8B7B60(a1, "flyingHeightMaxLimit", a1 + 7676, 1132068864);
-  sub_8B7B60(a1, "flyingThrustAcceleration", a1 + 7684, 1090519040);
-  sub_8B7B60(a1, "flyingLiftAccelerationUp", a1 + 7688, 1090519040);
-  sub_8B7B60(a1, "flyingLiftAccelerationDown", a1 + 7692, 1088421888);
-  sub_8B7B60(a1, "flyingLiftBrake", a1 + 7696, 1082130432);
-  sub_8B7B60(a1, "flyingGroundPushMinHeight", a1 + 7700, 0x40000000);
-  sub_8B7B60(a1, "flyingGroundPushMaxHeight", a1 + 7704, 1077097267);
-  sub_8B7B60(a1, "flyingGroundPushLiftAccelRatio", a1 + 7708, 1056964608);
-  sub_8B7B60(a1, "flyingDragAirResistance", a1 + 7712, 1011129254);
-  sub_8B7B60(a1, "flyingDragSideCoef", a1 + 7716, 1090519040);
-  sub_8B7B60(a1, "flyingDragUpCoef", a1 + 7720, 1077936128);
-  sub_8B7B60(a1, "flyingDragFrontCoef", a1 + 7724, 0x40000000);
-  sub_8B7B60(a1, "flyingDragInverse", a1 + 7728, 0x40000000);
-  sub_8B7B60(a1, "flyingAngularDragNearCoef", a1 + 7784, 1045220557);
-  sub_8B7B60(a1, "flyingAngularDragFarCoef", a1 + 7788, 1017370378);
-  sub_8B7B60(a1, "flyingAngularDragThresholdAngle", a1 + 7792, 1106247680);
-  sub_8B7B60(a1, "flyingTiltMaxAngle", a1 + 7732, 1109393408);
-  sub_8B7B60(a1, "flyingTiltMaxAngleIdle", a1 + 7736, 1092616192);
-  sub_8B7B60(a1, "flyingTiltMinVelocity", a1 + 7744, 1101004800);
-  sub_8B7B60(a1, "flyingTiltMaxVelocity", a1 + 7748, 1109393408);
-  sub_8B7B60(a1, "flyingTiltAngleThresholdAngle", a1 + 7740, 1114636288);
-  sub_8B7B60(a1, "flyingTiltVelocityThresholdAngle", a1 + 7752, 1106247680);
-  sub_8B7B60(a1, "flyingTiltAcceleration", a1 + 7756, 1101004800);
-  sub_8B7B60(a1, "flyingTiltBrake", a1 + 7760, 1101004800);
-  sub_8B7B60(a1, "flyingYawMinVelocity", a1 + 7764, 1084227584);
-  sub_8B7B60(a1, "flyingYawMaxVelocity", a1 + 7768, 1114636288);
-  sub_8B7B60(a1, "flyingYawThresholdAngle", a1 + 7772, 1116471296);
-  sub_8B7B60(a1, "flyingYawAcceleration", a1 + 7776, 1092616192);
-  sub_8B7B60(a1, "flyingYawBrake", a1 + 7780, 1097859072);
-  sub_8B7B60(a1, "turbulenceAmplitude", a1 + 7928, 1090519040);
-  sub_8B7B60(a1, "turbulencePeriod", a1 + 7924, 1072064102);
-  sub_8B7B60(a1, "turbulenceRandomFactor", a1 + 7932, 1051931443);
-  sub_8B7B60(a1, "takeOffFallHeight", a1 + 7936, 1133903872);
-  sub_8B7B60(a1, "landingHeight", a1 + 7944, 1124204544);
-  sub_8B7B60(a1, "landingMaxTiltAngle", a1 + 7940, 1110704128);
-  sub_8B7B60(a1, "distanceFromFeetToPivotPoint", a1 + 7796, 1117126656);
-  sub_8B7B60(a1, "bounceCoef", a1 + 7800, 1060320051);
-  sub_8B7B60(a1, "raySourceZOffset", a1 + 7804, 1092616192);
-  sub_8B7B60(a1, "cloudIdleVfx_speedThreshold", a1 + 7996, 1084227584);
-  sub_8B7B60(a1, "cloudFastVfx_speedThreshold", a1 + 8000, 1097859072);
-  v2 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(a1 + 4) == 0;
-  *v2 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v4 = "NonEmptyString";
-  else
-    v4 = "jetpackEngineIdle";
-  v12 = v2;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v2 + 2), v4, (int)(uintptr_t)(&v16));
-  v12[1] = 8008;
-  v12[3] = -1;
-  *v12 = (uint32_t)(uintptr_t)(&off_204A188);
-  sub_A7A910(a1, "jetpackEngineIdle", v12);
-  v5 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(a1 + 4) == 0;
-  *v5 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v10 = "NonEmptyString";
-  else
-    v10 = "jetpackEngineThrust";
-  v13 = v5;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v5 + 2), v10, (int)(uintptr_t)(&v16) + 1);
-  v13[1] = 8012;
-  v13[3] = -1;
-  *v13 = (uint32_t)(uintptr_t)(&off_204A188);
-  sub_A7A910(a1, "jetpackEngineThrust", v13);
-  sub_8B7B60(a1, "engineVfx_speedThreshold", a1 + 8020, 1109917696);
-  sub_8B7B60(a1, "engineVfx_tiltThreshold", a1 + 8024, 1061997773);
-  v6 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(a1 + 4) == 0;
-  *v6 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v11 = "NonEmptyString";
-  else
-    v11 = "jetpackSideBurnerIdle";
-  v14 = v6;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v6 + 2), v11, (int)(uintptr_t)(&v16) + 2);
-  v14[1] = 8044;
-  v14[3] = -1;
-  *v14 = (uint32_t)(uintptr_t)(&off_204A188);
-  sub_A7A910(a1, "jetpackSideBurnerIdle", v14);
-  v7 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(a1 + 4) == 0;
-  *v7 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v8 = "NonEmptyString";
-  else
-    v8 = "jetpackSideBurnerThrust";
-  v15 = v7;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v7 + 2), v8, (int)(uintptr_t)(&v16) + 3);
-  *v15 = (uint32_t)(uintptr_t)(&off_204A188);
-  v15[1] = 8048;
-  v15[3] = -1;
-  sub_A7A910(a1, "jetpackSideBurnerThrust", v15);
-  sub_8B7B60(a1, "sideBurnerVfx_tiltThreshold", a1 + 8056, 1043207291);
-  sub_8B7B60(a1, "sideBurnerVfx_speedThreshold", a1 + 8060, 1101004800);
-  sub_8B7B60(a1, "sideBurnerVfx_sideOffset", a1 + 8064, 1050253722);
-  sub_8B7B60(a1, "afterExplosionPlayerVerticalVelocity", a1 + 7968, 1109393408);
-  sub_8B7B60(a1, "afterExplosionPlayerHorizontalVelocity", a1 + 7972, 1128792064);
-  sub_8B7B60(a1, "afterExplosionPlayerAngularVelocity", a1 + 7976, 1106247680);
-  v17 = &dword_213B814;
-  sub_8DF240(a1, "explosionCameraPreset", a1 + 7980, (int)(uintptr_t)(&v17));
-  g4_std::string::Destroy(&v17);
-  sub_8B7B60(a1, "Pipe_angular_damping", a1 + 8076, 1061997773);
-  sub_8B7B60(a1, "Pipe_friction", a1 + 8080, 1056964608);
-  sub_8B7B60(a1, "Pipe_gravityFactor", a1 + 8088, 1077936128);
-  sub_8B7B60(a1, "Pipe_linearDamping", a1 + 8072, 0);
-  sub_8B7B60(a1, "Pipe_mass", a1 + 8092, 1069547520);
-  sub_8B7B60(a1, "Pipe_restitution", a1 + 8084, 1045220557);
-  v18[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-  sub_8DF240(a1, "HavokRagdoll", a1 + 7984, (int)(uintptr_t)(v18));
-  return ((g4_std::string::Destroy(v18)), (int)0);
+  sub_917D50(self);
+  // JetPhysicsCInfo (+0x156c..+0x1d2b) unnamed subfields
+  g4_DeclareFloatPropRaw(self, "Mass", 5580u, 1145569280u);
+  g4_DeclareFloatPropRaw(self, "torqueRollFactor", 5712u, 1059061760u);
+  g4_DeclareFloatPropRaw(self, "torquePitchFactor", 5716u, 1056964608u);
+  g4_DeclareFloatPropRaw(self, "torqueYawFactor", 5720u, 1051931443u);
+  g4_DeclareFloatPropRaw(self, "CollisionAbsorption", 5544u, 1056964608u);
+  g4_DeclareFloatPropRaw(self, "CollisionRestitution", 5548u, 1056964608u);
+
+  // Jetpack flight params (Jetpack::m_jetFlightParams, +0x1df8..+0x1e7f)
+  g4_DeclareFloatPropRaw(self, "vehicleTopSpeed", 7680u, 1103626240u);
+  g4_DeclareFloatPropRaw(self, "flyingHeightMinLimit", 7672u, 1128792064u);
+  g4_DeclareFloatPropRaw(self, "flyingHeightMaxLimit", 7676u, 1132068864u);
+  g4_DeclareFloatPropRaw(self, "flyingThrustAcceleration", 7684u, 1090519040u);
+  g4_DeclareFloatPropRaw(self, "flyingLiftAccelerationUp", 7688u, 1090519040u);
+  g4_DeclareFloatPropRaw(self, "flyingLiftAccelerationDown", 7692u, 1088421888u);
+  g4_DeclareFloatPropRaw(self, "flyingLiftBrake", 7696u, 1082130432u);
+  g4_DeclareFloatPropRaw(self, "flyingGroundPushMinHeight", 7700u, 0x40000000u);
+  g4_DeclareFloatPropRaw(self, "flyingGroundPushMaxHeight", 7704u, 1077097267u);
+  g4_DeclareFloatPropRaw(self, "flyingGroundPushLiftAccelRatio", 7708u, 1056964608u);
+  g4_DeclareFloatPropRaw(self, "flyingDragAirResistance", 7712u, 1011129254u);
+  g4_DeclareFloatPropRaw(self, "flyingDragSideCoef", 7716u, 1090519040u);
+  g4_DeclareFloatPropRaw(self, "flyingDragUpCoef", 7720u, 1077936128u);
+  g4_DeclareFloatPropRaw(self, "flyingDragFrontCoef", 7724u, 0x40000000u);
+  g4_DeclareFloatPropRaw(self, "flyingDragInverse", 7728u, 0x40000000u);
+  g4_DeclareFloatPropRaw(self, "flyingAngularDragNearCoef", 7784u, 1045220557u);
+  g4_DeclareFloatPropRaw(self, "flyingAngularDragFarCoef", 7788u, 1017370378u);
+  g4_DeclareFloatPropRaw(self, "flyingAngularDragThresholdAngle", 7792u, 1106247680u);
+  g4_DeclareFloatPropRaw(self, "flyingTiltMaxAngle", 7732u, 1109393408u);
+  g4_DeclareFloatPropRaw(self, "flyingTiltMaxAngleIdle", 7736u, 1092616192u);
+  g4_DeclareFloatPropRaw(self, "flyingTiltMinVelocity", 7744u, 1101004800u);
+  g4_DeclareFloatPropRaw(self, "flyingTiltMaxVelocity", 7748u, 1109393408u);
+  g4_DeclareFloatPropRaw(self, "flyingTiltAngleThresholdAngle", 7740u, 1114636288u);
+  g4_DeclareFloatPropRaw(self, "flyingTiltVelocityThresholdAngle", 7752u, 1106247680u);
+  g4_DeclareFloatPropRaw(self, "flyingTiltAcceleration", 7756u, 1101004800u);
+  g4_DeclareFloatPropRaw(self, "flyingTiltBrake", 7760u, 1101004800u);
+  g4_DeclareFloatPropRaw(self, "flyingYawMinVelocity", 7764u, 1084227584u);
+  g4_DeclareFloatPropRaw(self, "flyingYawMaxVelocity", 7768u, 1114636288u);
+  g4_DeclareFloatPropRaw(self, "flyingYawThresholdAngle", 7772u, 1116471296u);
+  g4_DeclareFloatPropRaw(self, "flyingYawAcceleration", 7776u, 1092616192u);
+  g4_DeclareFloatPropRaw(self, "flyingYawBrake", 7780u, 1097859072u);
+
+  g4_DeclareFloatProp(self, "turbulenceAmplitude", self->m_jetTurbulenceAmplitude, 1090519040u);
+  g4_DeclareFloatProp(self, "turbulencePeriod", self->m_jetTurbulencePeriod, 1072064102u);
+  g4_DeclareFloatProp(self, "turbulenceRandomFactor", self->m_jetTurbulenceRandomFactor, 1051931443u);
+  g4_DeclareFloatProp(self, "takeOffFallHeight", self->m_takeOffFallHeight, 1133903872u);
+  g4_DeclareFloatProp(self, "landingHeight", self->m_landingHeight, 1124204544u);
+  g4_DeclareFloatProp(self, "landingMaxTiltAngle", self->m_landingMaxTiltAngle, 1110704128u);
+  g4_DeclareFloatPropRaw(self, "distanceFromFeetToPivotPoint", 7796u, 1117126656u);
+  g4_DeclareFloatPropRaw(self, "bounceCoef", 7800u, 1060320051u);
+  g4_DeclareFloatPropRaw(self, "raySourceZOffset", 7804u, 1092616192u);
+
+  g4_DeclareFloatProp(self, "cloudIdleVfx_speedThreshold", self->m_cloudIdleVfxSpeedThreshold, 1084227584u);
+  g4_DeclareFloatProp(self, "cloudFastVfx_speedThreshold", self->m_cloudFastVfxSpeedThreshold, 1097859072u);
+  g4_DeclareIntProp(self, "jetpackEngineIdle", offsetof(Jetpack, m_jetpackEngineIdle), -1);
+  g4_DeclareIntProp(self, "jetpackEngineThrust", offsetof(Jetpack, m_jetpackEngineThrust), -1);
+  g4_DeclareFloatProp(self, "engineVfx_speedThreshold", self->m_engineVfxSpeedThreshold, 1109917696u);
+  g4_DeclareFloatProp(self, "engineVfx_tiltThreshold", self->m_engineVfxTiltThreshold, 1061997773u);
+  g4_DeclareIntProp(self, "jetpackSideBurnerIdle", offsetof(Jetpack, m_jetpackSideBurnerIdle), -1);
+  g4_DeclareIntProp(self, "jetpackSideBurnerThrust", offsetof(Jetpack, m_jetpackSideBurnerThrust), -1);
+  g4_DeclareFloatProp(self, "sideBurnerVfx_tiltThreshold", self->m_sideBurnerVfxTiltThreshold, 1043207291u);
+  g4_DeclareFloatProp(self, "sideBurnerVfx_speedThreshold", self->m_sideBurnerVfxSpeedThreshold, 1101004800u);
+  g4_DeclareFloatProp(self, "sideBurnerVfx_sideOffset", self->m_sideBurnerVfxSideOffset, 1050253722u);
+  g4_DeclareFloatProp(self, "afterExplosionPlayerVerticalVelocity", self->m_afterExplosionPlayerVerticalVelocity, 1109393408u);
+  g4_DeclareFloatProp(self, "afterExplosionPlayerHorizontalVelocity", self->m_afterExplosionPlayerHorizontalVelocity, 1128792064u);
+  g4_DeclareFloatProp(self, "afterExplosionPlayerAngularVelocity", self->m_afterExplosionPlayerAngularVelocity, 1106247680u);
+  g4_DeclareEmptyStrField(self, "explosionCameraPreset", self->m_explosionCameraPreset);
+  g4_DeclareFloatProp(self, "Pipe_angular_damping", self->m_pipeAngularDamping, 1061997773u);
+  g4_DeclareFloatProp(self, "Pipe_friction", self->m_pipeFriction, 1056964608u);
+  g4_DeclareFloatProp(self, "Pipe_gravityFactor", self->m_pipeGravityFactor, 1077936128u);
+  g4_DeclareFloatProp(self, "Pipe_linearDamping", self->m_pipeLinearDamping, 0u);
+  g4_DeclareFloatProp(self, "Pipe_mass", self->m_pipeMass, 1069547520u);
+  g4_DeclareFloatProp(self, "Pipe_restitution", self->m_pipeRestitution, 1045220557u);
+  g4_DeclareEmptyStrField(self, "HavokRagdoll", self->m_havokRagdoll);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_919BA0  (binary VA: 0x919ba0)
-// Original: sub_919BA0
+// Original: NPC::DeclareProperties
 // ----------------------------------------------------------------------------
 int sub_919BA0(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  uint32_t *v1;
-  char *v2;
-  uint32_t *v3;
-  bool v4;
-  uint32_t *v5;
-  char *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  char *v9;
-  uint32_t *v10;
-  char *v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  uint32_t *v14;
-  char *v15;
-  uint32_t *v16;
-  uint32_t *v17;
-  char *v18;
-  uint32_t *v19;
-  uint32_t *v20;
-  char *v21;
-  uint32_t *v22;
-  uint32_t *v23;
-  char *v24;
-  uint32_t *v25;
-  uint32_t *v26;
-  char *v27;
-  uint32_t *v28;
-  uint32_t *v29;
-  char *v30;
-  uint32_t *v31;
-  uint32_t *v32;
-  char *v33;
-  uint32_t *v34;
-  uint32_t *v35;
-  char *v36;
-  uint32_t *v37;
-  uint32_t *v38;
-  char *v39;
-  uint32_t *v40;
-  uint32_t *v41;
-  char *v42;
-  uint32_t *v43;
-  uint32_t *v44;
-  char *v45;
-  uint32_t *v46;
-  uint32_t *v47;
-  char *v48;
-  uint32_t *v49;
-  uint32_t *v50;
-  char *v51;
-  uint32_t *v52;
-  uint32_t *v53;
-  char *v54;
-  uint32_t *v55;
-  uint32_t *v56;
-  char *v57;
-  uint32_t *v58;
-  uint32_t *v59;
-  char *v60;
-  uint32_t *v61;
-  uint32_t *v62;
-  char *v63;
-  uint32_t *v64;
-  uint32_t *v65;
-  char *v66;
-  uint32_t *v67;
-  uint32_t *v68;
-  char *v69;
-  uint32_t *v70;
-  char *v71;
-  uint32_t *v72;
-  uint32_t *v73;
-  char *v74;
-  uint32_t *v75;
-  uint32_t *v76;
-  char *v77;
-  uint32_t *v78;
-  uint32_t *v79;
-  char *v80;
-  uint32_t *v81;
-  uint32_t *v82;
-  char *v83;
-  uint32_t *v84;
-  uint32_t *v85;
-  char *v86;
-  uint32_t *v87;
-  char *v88;
-  uint32_t *v89;
-  char *v90;
-  uint32_t *v91;
-  char *v92;
-  uint32_t *v93;
-  uint32_t *v94;
-  char *v95;
-  union {
-    uint32_t *v97;
-    uint32_t *v98;
-    uint32_t *v99;
-    uint32_t *v100;
-    uint32_t *v101;
-    uint32_t *v102;
-    uint32_t *v103;
-    uint32_t *v104;
-    uint32_t *v105;
-    uint32_t *v106;
-    uint32_t *v107;
-    uint32_t *v108;
-  };
-  char *v109;
-  int v110;
-  int v111;
-  alignas(8) int v112;
-  int v113;
-  alignas(16) int v114;
-  int v115;
-  alignas(8) int v116;
-  int v117;
-  alignas(16) int64_t v118;
-  alignas(8) uint8_t v119[4];
-  alignas(4) uint8_t v120[4];
-  alignas(16) void *v121;
-  alignas(4) uint8_t v122[4];
-  alignas(8) uint8_t v123[4];
-  void *v124;
-  alignas(16) uint8_t v125[4];
-  alignas(4) uint8_t v126[4];
-  alignas(8) void *v127;
-  alignas(4) uint8_t v128[4];
-  alignas(16) uint8_t v129[4];
-  void *v130;
-  alignas(8) uint8_t v131[4];
-  alignas(4) uint8_t v132[32];
+  auto *self = reinterpret_cast<NPC *>(const_cast<void *>(a1_ptr));
 
-  sub_99D0E0((const void *)(uintptr_t)(a1));
-  HIDWORD(v118) = (uint32_t)(uintptr_t)(&dword_213B814);
-  g4_std::string::construct_copy(v120, (char *)&v118 + 4);
-  v97 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(v119, v120);
-    v1 = v97;
-    v2 = "initial_behavior";
-  }
-  else
-  {
-    g4_std::string::construct_copy(v119, v120);
-    v1 = v97;
-    v2 = "NonEmptyString";
-  }
-  *v97 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  v98 = v1;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v1 + 2), v2, (int)(uintptr_t)(&v110));
-  *v98 = (uint32_t)(uintptr_t)(&off_204A488);
-  v98[1] = 5088;
-  g4_std::string::construct_copy(v98 + 3, v119);
-  g4_std::string::Destroy(v119);
-  *v98 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v98 + 4, v120);
-  sub_A7A910(a1, "initial_behavior", v98);
-  g4_std::string::Destroy(v120);
-  g4_std::string::Destroy((char *)&v118 + 4);
-  v3 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v5 = v3;
-  *v3 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v6 = "NonEmptyString";
-  else
-    v6 = "level";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v3 + 2), v6, (int)(uintptr_t)(&v110) + 1);
-  v5[1] = 3388;
-  v5[3] = 0;
-  *v5 = (uint32_t)(uintptr_t)(&off_204A188);
-  sub_A7A910(a1, "level", v5);
-  v7 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v8 = v7;
-  *v7 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v9 = "NonEmptyString";
-  else
-    v9 = "weaponInfoID";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v7 + 2), v9, (int)(uintptr_t)(&v111));
-  v8[1] = 2500;
-  *v8 = (uint32_t)(uintptr_t)(&off_204A188);
-  v8[3] = 0;
-  sub_A7A910(a1, "weaponInfoID", v8);
-  sub_8B7B60(a1, "firingRate", a1 + 2512, 0);
-  v10 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  *v10 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v11 = "NonEmptyString";
-  else
-    v11 = "coverExposureTime";
-  v99 = v10;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v10 + 2), v11, (int)(uintptr_t)(&v111) + 1);
-  v99[1] = 2228;
-  v99[3] = 0;
-  *v99 = (uint32_t)(uintptr_t)(&off_204A3C8);
-  sub_A7A910(a1, "coverExposureTime", v99);
-  v12 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  *v12 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v109 = "NonEmptyString";
-  else
-    v109 = "coverTimer";
-  v100 = v12;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v12 + 2), v109, (int)(uintptr_t)(&v111) + 2);
-  *v100 = (uint32_t)(uintptr_t)(&off_204A3C8);
-  v100[1] = 2216;
-  v100[3] = 0;
-  sub_A7A910(a1, "coverTimer", v100);
-  v13 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v14 = v13;
-  *v13 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v15 = "NonEmptyString";
-  else
-    v15 = "minBurstLength";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v13 + 2), v15, (int)(uintptr_t)(&v111) + 3);
-  v14[1] = 3860;
-  *v14 = (uint32_t)(uintptr_t)(&off_204A188);
-  v14[3] = 0;
-  sub_A7A910(a1, "minBurstLength", v14);
-  v16 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v17 = v16;
-  *v16 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v18 = "NonEmptyString";
-  else
-    v18 = "maxBurstLength";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v16 + 2), v18, (int)(uintptr_t)(&v112));
-  v17[1] = 3864;
-  *v17 = (uint32_t)(uintptr_t)(&off_204A188);
-  v17[3] = 0;
-  sub_A7A910(a1, "maxBurstLength", v17);
-  v19 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v20 = v19;
-  *v19 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v21 = "NonEmptyString";
-  else
-    v21 = "minBurstWait";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v19 + 2), v21, (int)(uintptr_t)(&v112) + 1);
-  v20[1] = 3868;
-  *v20 = (uint32_t)(uintptr_t)(&off_204A188);
-  v20[3] = 0;
-  sub_A7A910(a1, "minBurstWait", v20);
-  v22 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v23 = v22;
-  *v22 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v24 = "NonEmptyString";
-  else
-    v24 = "maxBurstWait";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v22 + 2), v24, (int)(uintptr_t)(&v112) + 2);
-  v23[1] = 3872;
-  *v23 = (uint32_t)(uintptr_t)(&off_204A188);
-  v23[3] = 0;
-  sub_A7A910(a1, "maxBurstWait", v23);
-  v25 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v26 = v25;
-  *v25 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v27 = "NonEmptyString";
-  else
-    v27 = "minBurstWavePause";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v25 + 2), v27, (int)(uintptr_t)(&v112) + 3);
-  v26[1] = 3876;
-  *v26 = (uint32_t)(uintptr_t)(&off_204A188);
-  v26[3] = 0;
-  sub_A7A910(a1, "minBurstWavePause", v26);
-  v28 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v29 = v28;
-  *v28 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v30 = "NonEmptyString";
-  else
-    v30 = "maxBurstWavePause";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v28 + 2), v30, (int)(uintptr_t)(&v113));
-  v29[1] = 3880;
-  *v29 = (uint32_t)(uintptr_t)(&off_204A188);
-  v29[3] = 0;
-  sub_A7A910(a1, "maxBurstWavePause", v29);
-  v31 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v32 = v31;
-  *v31 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v33 = "NonEmptyString";
-  else
-    v33 = "minBurstWaveCount";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v31 + 2), v33, (int)(uintptr_t)(&v113) + 1);
-  v32[1] = 3884;
-  *v32 = (uint32_t)(uintptr_t)(&off_204A188);
-  v32[3] = 0;
-  sub_A7A910(a1, "minBurstWaveCount", v32);
-  v34 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v35 = v34;
-  *v34 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v36 = "NonEmptyString";
-  else
-    v36 = "maxBurstWaveCount";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v34 + 2), v36, (int)(uintptr_t)(&v113) + 2);
-  v35[1] = 3888;
-  *v35 = (uint32_t)(uintptr_t)(&off_204A188);
-  v35[3] = 0;
-  sub_A7A910(a1, "maxBurstWaveCount", v35);
-  sub_8B7B60(a1, "maxSweetSpot", a1 + 2528, 0);
-  sub_8B7B60(a1, "minSweetSpot", a1 + 2524, 0);
-  v37 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v38 = v37;
-  *v37 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v39 = "NonEmptyString";
-  else
-    v39 = "faction";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v37 + 2), v39, (int)(uintptr_t)(&v113) + 3);
-  v38[1] = 1892;
-  *v38 = (uint32_t)(uintptr_t)(&off_204A188);
-  v38[3] = 0;
-  sub_A7A910(a1, "faction", v38);
-  v40 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v41 = v40;
-  *v40 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v42 = "NonEmptyString";
-  else
-    v42 = "aggressive";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v40 + 2), v42, (int)(uintptr_t)(&v114));
-  v41[1] = 3378;
-  *((uint8_t *)v41 + 12) = 0;
-  *v41 = (uint32_t)(uintptr_t)(&off_204A448);
-  sub_A7A910(a1, "aggressive", v41);
-  v43 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v44 = v43;
-  *v43 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v45 = "NonEmptyString";
-  else
-    v45 = "canUseWeaponInMelee";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v43 + 2), v45, (int)(uintptr_t)(&v114) + 1);
-  v44[1] = 1919;
-  *v44 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v44 + 12) = 0;
-  sub_A7A910(a1, "canUseWeaponInMelee", v44);
-  v46 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v47 = v46;
-  *v46 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v48 = "NonEmptyString";
-  else
-    v48 = "attackPlayerOnSight";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v46 + 2), v48, (int)(uintptr_t)(&v114) + 2);
-  v47[1] = 4876;
-  *v47 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v47 + 12) = 0;
-  sub_A7A910(a1, "attackPlayerOnSight", v47);
-  v49 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v50 = v49;
-  *v49 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v51 = "NonEmptyString";
-  else
-    v51 = "attackHostileOnSight";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v49 + 2), v51, (int)(uintptr_t)(&v114) + 3);
-  v50[1] = 4877;
-  *v50 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v50 + 12) = 0;
-  sub_A7A910(a1, "attackHostileOnSight", v50);
-  sub_8B7B60(a1, "guardDetectionAngle", a1 + 4872, 0);
-  sub_8B7B60(a1, "guardProximityRadius", a1 + 4868, 0);
-  sub_8B7B60(a1, "guardZoneRadius", a1 + 4864, 0);
-  v52 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v53 = v52;
-  *v52 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v54 = "NonEmptyString";
-  else
-    v54 = "driveRecklessly";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v52 + 2), v54, (int)(uintptr_t)(&v115));
-  v53[1] = 5100;
-  *v53 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v53 + 12) = 0;
-  sub_A7A910(a1, "driveRecklessly", v53);
-  v55 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v56 = v55;
-  *v55 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v57 = "NonEmptyString";
-  else
-    v57 = "canUseCover";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v55 + 2), v57, (int)(uintptr_t)(&v115) + 1);
-  v56[1] = 2213;
-  *v56 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v56 + 12) = 0;
-  sub_A7A910(a1, "canUseCover", v56);
-  v58 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v59 = v58;
-  *v58 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v60 = "NonEmptyString";
-  else
-    v60 = "canMoveAndShoot";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v58 + 2), v60, (int)(uintptr_t)(&v115) + 2);
-  v59[1] = 2214;
-  *v59 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v59 + 12) = 0;
-  sub_A7A910(a1, "canMoveAndShoot", v59);
-  v61 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v62 = v61;
-  *v61 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v63 = "NonEmptyString";
-  else
-    v63 = "canFallback";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v61 + 2), v63, (int)(uintptr_t)(&v115) + 3);
-  v62[1] = 1940;
-  *v62 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v62 + 12) = 0;
-  sub_A7A910(a1, "canFallback", v62);
-  v64 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v65 = v64;
-  *v64 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v66 = "NonEmptyString";
-  else
-    v66 = "canApproach";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v64 + 2), v66, (int)(uintptr_t)(&v116));
-  v65[1] = 1941;
-  *v65 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v65 + 12) = 0;
-  sub_A7A910(a1, "canApproach", v65);
-  v67 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v68 = v67;
-  *v67 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v69 = "NonEmptyString";
-  else
-    v69 = "showWeapon";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v67 + 2), v69, (int)(uintptr_t)(&v116) + 1);
-  v68[1] = 3379;
-  *v68 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v68 + 12) = 0;
-  sub_A7A910(a1, "showWeapon", v68);
-  v121 = &dword_213B814;
-  g4_std::string::construct_copy(v123, &v121);
-  v101 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(v122, v123);
-    v70 = v101;
-    v71 = "pathName";
-  }
-  else
-  {
-    g4_std::string::construct_copy(v122, v123);
-    v70 = v101;
-    v71 = "NonEmptyString";
-  }
-  *v101 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  v102 = v70;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v70 + 2), v71, (int)(uintptr_t)(&v116) + 2);
-  *v102 = (uint32_t)(uintptr_t)(&off_204A488);
-  v102[1] = 1156;
-  g4_std::string::construct_copy(v102 + 3, v122);
-  g4_std::string::Destroy(v122);
-  *v102 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v102 + 4, v123);
-  sub_A7A910(a1, "pathName", v102);
-  g4_std::string::Destroy(v123);
-  g4_std::string::Destroy(&v121);
-  v72 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v73 = v72;
-  *v72 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v74 = "NonEmptyString";
-  else
-    v74 = "pathWaitTime";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v72 + 2), v74, (int)(uintptr_t)(&v116) + 3);
-  v73[1] = 4308;
-  *v73 = (uint32_t)(uintptr_t)(&off_204A188);
-  v73[3] = 0;
-  sub_A7A910(a1, "pathWaitTime", v73);
-  v75 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v76 = v75;
-  *v75 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v77 = "NonEmptyString";
-  else
-    v77 = "pathLoop";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v75 + 2), v77, (int)(uintptr_t)(&v117));
-  v76[1] = 4288;
-  *v76 = (uint32_t)(uintptr_t)(&off_204A188);
-  v76[3] = 0;
-  sub_A7A910(a1, "pathLoop", v76);
-  v78 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v79 = v78;
-  *v78 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v80 = "NonEmptyString";
-  else
-    v80 = "pathReverse";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v78 + 2), v80, (int)(uintptr_t)(&v117) + 1);
-  v79[1] = 4292;
-  *v79 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v79 + 12) = 0;
-  sub_A7A910(a1, "pathReverse", v79);
-  v81 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v82 = v81;
-  *v81 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v83 = "NonEmptyString";
-  else
-    v83 = "pathCombat";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v81 + 2), v83, (int)(uintptr_t)(&v117) + 2);
-  v82[1] = 4293;
-  *v82 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v82 + 12) = 0;
-  sub_A7A910(a1, "pathCombat", v82);
-  v84 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v85 = v84;
-  *v84 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v86 = "NonEmptyString";
-  else
-    v86 = "distanceTolerance";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v84 + 2), v86, (int)(uintptr_t)(&v117) + 3);
-  v85[1] = 4340;
-  *v85 = (uint32_t)(uintptr_t)(&off_204A188);
-  v85[3] = 0;
-  sub_A7A910(a1, "distanceTolerance", v85);
-  v124 = &dword_213B814;
-  g4_std::string::construct_copy(v126, &v124);
-  v103 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(v125, v126);
-    v87 = v103;
-    v88 = "scriptedBehaviorScript";
-  }
-  else
-  {
-    g4_std::string::construct_copy(v125, v126);
-    v87 = v103;
-    v88 = "NonEmptyString";
-  }
-  *v103 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  v104 = v87;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v87 + 2), v88, (int)(uintptr_t)(&v118));
-  *v104 = (uint32_t)(uintptr_t)(&off_204A488);
-  v104[1] = 3168;
-  g4_std::string::construct_copy(v104 + 3, v125);
-  g4_std::string::Destroy(v125);
-  *v104 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v104 + 4, v126);
-  sub_A7A910(a1, "scriptedBehaviorScript", v104);
-  g4_std::string::Destroy(v126);
-  g4_std::string::Destroy(&v124);
-  v127 = &dword_213B814;
-  g4_std::string::construct_copy(v129, &v127);
-  v105 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(v128, v129);
-    v89 = v105;
-    v90 = "palettes";
-  }
-  else
-  {
-    g4_std::string::construct_copy(v128, v129);
-    v89 = v105;
-    v90 = "NonEmptyString";
-  }
-  *v105 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  v106 = v89;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v89 + 2), v90, (int)(uintptr_t)(&v118) + 1);
-  *v106 = (uint32_t)(uintptr_t)(&off_204A488);
-  v106[1] = 5076;
-  g4_std::string::construct_copy(v106 + 3, v128);
-  g4_std::string::Destroy(v128);
-  *v106 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v106 + 4, v129);
-  sub_A7A910(a1, "palettes", v106);
-  g4_std::string::Destroy(v129);
-  g4_std::string::Destroy(&v127);
-  v130 = &dword_213B814;
-  g4_std::string::construct_copy(v132, &v130);
-  v107 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(v131, v132);
-    v91 = v107;
-    v92 = "paletteProbability";
-  }
-  else
-  {
-    g4_std::string::construct_copy(v131, v132);
-    v91 = v107;
-    v92 = "NonEmptyString";
-  }
-  *v107 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  v108 = v91;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v91 + 2), v92, (int)(uintptr_t)(&v118) + 2);
-  *v108 = (uint32_t)(uintptr_t)(&off_204A488);
-  v108[1] = 5080;
-  g4_std::string::construct_copy(v108 + 3, v131);
-  g4_std::string::Destroy(v131);
-  *v108 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v108 + 4, v132);
-  sub_A7A910(a1, "paletteProbability", v108);
-  g4_std::string::Destroy(v132);
-  g4_std::string::Destroy(&v130);
-  v93 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v94 = v93;
-  *v93 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v95 = "NonEmptyString";
-  else
-    v95 = "fadeOnDeath";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v94 + 2), v95, (int)(uintptr_t)(&v118) + 3);
-  v94[1] = 5101;
-  *((uint8_t *)v94 + 12) = 1;
-  *v94 = (uint32_t)(uintptr_t)(&off_204A448);
-  return sub_A7A910(a1, "fadeOnDeath", v94);
+  sub_99D0E0(self);
+  g4_DeclareEmptyStrProp(self, "initial_behavior", offsetof(NPC, m_initialBehavior));
+  g4_DeclareIntProp(self, "level", offsetof(NPC, m_level), 0);
+  g4_DeclareIntProp(self, "weaponInfoID", offsetof(NPC, m_weaponInfoID), 0);
+  g4_DeclareFloatProp(self, "firingRate", self->m_firingRate, 0u);
+  g4_DeclareUIntProp(self, "coverExposureTime", offsetof(NPC, m_coverExposureTime), 0u);
+  g4_DeclareUIntProp(self, "coverTimer", offsetof(NPC, m_coverTimer), 0u);
+  g4_DeclareIntProp(self, "minBurstLength", offsetof(NPC, m_minBurstLength), 0);
+  g4_DeclareIntProp(self, "maxBurstLength", offsetof(NPC, m_maxBurstLength), 0);
+  g4_DeclareIntProp(self, "minBurstWait", offsetof(NPC, m_minBurstWait), 0);
+  g4_DeclareIntProp(self, "maxBurstWait", offsetof(NPC, m_maxBurstWait), 0);
+  g4_DeclareIntProp(self, "minBurstWavePause", offsetof(NPC, m_minBurstWavePause), 0);
+  g4_DeclareIntProp(self, "maxBurstWavePause", offsetof(NPC, m_maxBurstWavePause), 0);
+  g4_DeclareIntProp(self, "minBurstWaveCount", offsetof(NPC, m_minBurstWaveCount), 0);
+  g4_DeclareIntProp(self, "maxBurstWaveCount", offsetof(NPC, m_maxBurstWaveCount), 0);
+  g4_DeclareFloatProp(self, "maxSweetSpot", self->m_maxSweetSpot, 0u);
+  g4_DeclareFloatProp(self, "minSweetSpot", self->m_minSweetSpot, 0u);
+  g4_DeclareIntProp(self, "faction", offsetof(NPC, m_faction), 0);
+  g4_DeclareBoolProp(self, "aggressive", offsetof(NPC, m_aggressive), false);
+  g4_DeclareBoolProp(self, "canUseWeaponInMelee", offsetof(NPC, m_canUseWeaponInMelee), false);
+  g4_DeclareBoolProp(self, "attackPlayerOnSight", offsetof(NPC, m_attackPlayerOnSight), false);
+  g4_DeclareBoolProp(self, "attackHostileOnSight", offsetof(NPC, m_attackHostileOnSight), false);
+  g4_DeclareFloatProp(self, "guardDetectionAngle", self->m_guardDetectionAngle, 0u);
+  g4_DeclareFloatProp(self, "guardProximityRadius", self->m_guardProximityRadius, 0u);
+  g4_DeclareFloatProp(self, "guardZoneRadius", self->m_guardZoneRadius, 0u);
+  g4_DeclareBoolProp(self, "driveRecklessly", offsetof(NPC, m_driveRecklessly), false);
+  g4_DeclareBoolProp(self, "canUseCover", offsetof(NPC, m_canUseCover), false);
+  g4_DeclareBoolProp(self, "canMoveAndShoot", offsetof(NPC, m_canMoveAndShoot), false);
+  g4_DeclareBoolProp(self, "canFallback", offsetof(NPC, m_canFallback), false);
+  g4_DeclareBoolProp(self, "canApproach", offsetof(NPC, m_canApproach), false);
+  g4_DeclareBoolProp(self, "showWeapon", offsetof(NPC, m_showWeapon), false);
+  g4_DeclareEmptyStrProp(self, "pathName", offsetof(NPC, m_pathName));
+  g4_DeclareIntProp(self, "pathWaitTime", offsetof(NPC, m_pathWaitTime), 0);
+  g4_DeclareIntProp(self, "pathLoop", offsetof(NPC, m_pathLoop), 0);
+  g4_DeclareBoolProp(self, "pathReverse", offsetof(NPC, m_pathReverse), false);
+  g4_DeclareBoolProp(self, "pathCombat", offsetof(NPC, m_pathCombat), false);
+  g4_DeclareIntProp(self, "distanceTolerance", offsetof(NPC, m_distanceTolerance), 0);
+  g4_DeclareEmptyStrProp(self, "scriptedBehaviorScript", offsetof(NPC, m_scriptedBehaviorScript));
+  g4_DeclareEmptyStrProp(self, "palettes", offsetof(NPC, m_palettes));
+  g4_DeclareEmptyStrProp(self, "paletteProbability", offsetof(NPC, m_paletteProbability));
+  return g4_DeclareBoolProp(self, "fadeOnDeath", offsetof(NPC, m_fadeOnDeath), true);
 }
 
 // ----------------------------------------------------------------------------
@@ -29948,501 +28495,124 @@ int sub_91B080(const void *a1_ptr)
 
 // ----------------------------------------------------------------------------
 // Function: sub_91B470  (binary VA: 0x91b470)
-// Original: sub_91B470
+// Original: Exoskeleton::DeclareProperties
 // ----------------------------------------------------------------------------
 int sub_91B470(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  uint32_t *v1;
-  char *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  char *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  char *v8;
-  uint32_t *v9;
-  char *v10;
-  uint32_t *v11;
-  char *v12;
-  uint32_t *v13;
-  char *v14;
-  union {
-    uint32_t *v16;
-    uint32_t *v17;
-    uint32_t *v18;
-    uint32_t *v19;
-    uint32_t *v20;
-    uint32_t *v21;
-    uint32_t *v22;
-    uint32_t *v23;
-  };
-  int v24;
-  alignas(16) int64_t v25;
-  alignas(8) int v26;
-  int v27;
-  alignas(16) uint32_t *v28;
-  int v29;
-  alignas(8) int v30;
-  uint32_t *v31;
-  alignas(16) int v32;
-  int v33;
-  alignas(8) uint32_t *v34;
-  int v35;
-  alignas(16) uint8_t v36[16];
+  auto *self = reinterpret_cast<Exoskeleton *>(const_cast<void *>(a1_ptr));
 
-  HIDWORD(v25) = (uint32_t)(uintptr_t)(&dword_213B814);
-  g4_std::string::construct_copy(&v27, (char *)&v25 + 4);
-  v16 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(&v26, &v27);
-    v1 = v16;
-    *v16 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v2 = "module";
-  }
-  else
-  {
-    g4_std::string::construct_copy(&v26, &v27);
-    v1 = v16;
-    v2 = "NonEmptyString";
-    *v16 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  }
-  v17 = v1;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v1 + 2), v2, (int)(uintptr_t)(&v24));
-  *v17 = (uint32_t)(uintptr_t)(&off_204A488);
-  v17[1] = 60;
-  g4_std::string::construct_copy(v17 + 3, &v26);
-  g4_std::string::Destroy(&v26);
-  *v17 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v17 + 4, &v27);
-  sub_A7A910(a1, "module", v17);
-  g4_std::string::Destroy(&v27);
-  g4_std::string::Destroy((char *)&v25 + 4);
-  v3 = (uint32_t *)opNew(0x10u);
-  v4 = v3;
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    *v3 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v5 = "useDefaultHead";
-  }
-  else
-  {
-    v5 = "NonEmptyString";
-    *v3 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v3 + 2), v5, (int)(uintptr_t)(&v24) + 1);
-  v4[1] = 80;
-  *((uint8_t *)v4 + 12) = 1;
-  *v4 = (uint32_t)(uintptr_t)(&off_204A448);
-  sub_A7A910(a1, "useDefaultHead", v4);
-  v6 = (uint32_t *)opNew(0x10u);
-  v7 = v6;
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    *v6 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v8 = "weapon";
-  }
-  else
-  {
-    *v6 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v8 = "NonEmptyString";
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v6 + 2), v8, (int)(uintptr_t)(&v25));
-  v7[1] = 76;
-  v7[3] = 0;
-  *v7 = (uint32_t)(uintptr_t)(&off_204A188);
-  sub_A7A910(a1, "weapon", v7);
-  v28 = &dword_213B814;
-  g4_std::string::construct_copy(&v30, &v28);
-  v18 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(&v29, &v30);
-    v9 = v18;
-    v10 = "defaultHead";
-  }
-  else
-  {
-    g4_std::string::construct_copy(&v29, &v30);
-    v9 = v18;
-    v10 = "NonEmptyString";
-  }
-  *v18 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  v19 = v9;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v9 + 2), v10, (int)(uintptr_t)(&v25) + 1);
-  *v19 = (uint32_t)(uintptr_t)(&off_204A488);
-  v19[1] = 84;
-  g4_std::string::construct_copy(v19 + 3, &v29);
-  g4_std::string::Destroy(&v29);
-  *v19 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v19 + 4, &v30);
-  sub_A7A910(a1, "defaultHead", v19);
-  g4_std::string::Destroy(&v30);
-  g4_std::string::Destroy(&v28);
-  v31 = &dword_213B814;
-  g4_std::string::construct_copy(&v33, &v31);
-  v20 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(&v32, &v33);
-    v11 = v20;
-    *v20 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v12 = "defaultTorso";
-  }
-  else
-  {
-    g4_std::string::construct_copy(&v32, &v33);
-    v11 = v20;
-    v12 = "NonEmptyString";
-    *v20 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  }
-  v21 = v11;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v11 + 2), v12, (int)(uintptr_t)(&v25) + 2);
-  *v21 = (uint32_t)(uintptr_t)(&off_204A488);
-  v21[1] = 88;
-  g4_std::string::construct_copy(v21 + 3, &v32);
-  g4_std::string::Destroy(&v32);
-  *v21 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v21 + 4, &v33);
-  sub_A7A910(a1, "defaultTorso", v21);
-  g4_std::string::Destroy(&v33);
-  g4_std::string::Destroy(&v31);
-  v34 = &dword_213B814;
-  g4_std::string::construct_copy(v36, &v34);
-  v22 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(&v35, v36);
-    v13 = v22;
-    v14 = "defaultLegs";
-  }
-  else
-  {
-    g4_std::string::construct_copy(&v35, v36);
-    v13 = v22;
-    v14 = "NonEmptyString";
-  }
-  *v22 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  v23 = v13;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v13 + 2), v14, (int)(uintptr_t)(&v25) + 3);
-  *v23 = (uint32_t)(uintptr_t)(&off_204A488);
-  v23[1] = 92;
-  g4_std::string::construct_copy(v23 + 3, &v35);
-  g4_std::string::Destroy(&v35);
-  *v23 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v23 + 4, v36);
-  sub_A7A910(a1, "defaultLegs", v23);
-  g4_std::string::Destroy(v36);
-  g4_std::string::Destroy(&v34);
-  sub_8B7B60(a1, "sprintSpeedFactor", a1 + 112, 0);
-  sub_8B7B60(a1, "sprintLengthFactor", a1 + 116, 0);
-  sub_8B7B60(a1, "bulletResistance", a1 + 120, 0);
-  sub_8B7B60(a1, "explosionResistance", a1 + 124, 0);
-  sub_8B7B60(a1, "collisionResistance", a1 + 128, 0);
-  sub_8B7B60(a1, "meleeResistance", a1 + 132, 0);
-  sub_8B7B60(a1, "fallResistance", a1 + 136, 0);
-  return sub_8B7B60(a1, "meleeFactor", a1 + 140, 0);
+  g4_DeclareEmptyStrProp(self, "module", offsetof(Exoskeleton, m_module));
+  g4_DeclareBoolProp(self, "useDefaultHead", offsetof(Exoskeleton, m_useDefaultHead), true);
+  g4_DeclareIntProp(self, "weapon", offsetof(Exoskeleton, m_weapon), 0);
+  g4_DeclareEmptyStrProp(self, "defaultHead", offsetof(Exoskeleton, m_defaultHead));
+  g4_DeclareEmptyStrProp(self, "defaultTorso", offsetof(Exoskeleton, m_defaultTorso));
+  g4_DeclareEmptyStrProp(self, "defaultLegs", offsetof(Exoskeleton, m_defaultLegs));
+  g4_DeclareFloatProp(self, "sprintSpeedFactor", self->m_sprintSpeedFactor, 0u);
+  g4_DeclareFloatProp(self, "sprintLengthFactor", self->m_sprintLengthFactor, 0u);
+  g4_DeclareFloatProp(self, "bulletResistance", self->m_bulletResistance, 0u);
+  g4_DeclareFloatProp(self, "explosionResistance", self->m_explosionResistance, 0u);
+  g4_DeclareFloatProp(self, "collisionResistance", self->m_collisionResistance, 0u);
+  g4_DeclareFloatProp(self, "meleeResistance", self->m_meleeResistance, 0u);
+  g4_DeclareFloatProp(self, "fallResistance", self->m_fallResistance, 0u);
+  return g4_DeclareFloatProp(self, "meleeFactor", self->m_meleeFactor, 0u);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_91BB80  (binary VA: 0x91bb80)
-// Original: sub_91BB80
+// Original: Airplane::DeclareProperties
 // ----------------------------------------------------------------------------
 int sub_91BB80(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  uint32_t *v1;
-  bool v2;
-  uint32_t *v3;
-  char *v4;
-  uint32_t *v5;
-  char *v6;
-  uint32_t *v7;
-  char *v8;
-  uint32_t *v9;
-  char *v10;
-  int v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  char *v14;
-  uint32_t *v15;
-  uint32_t *v16;
-  char *v17;
-  uint32_t *v18;
-  uint32_t *v19;
-  char *v20;
-  uint32_t *v21;
-  uint32_t *v22;
-  char *v23;
-  union {
-    uint32_t *v25;
-    uint32_t *v26;
-    uint32_t *v27;
-    uint32_t *v28;
-    uint32_t *v29;
-    uint32_t *v30;
-  };
-  int v31;
-  int v32;
-  int v33;
-  alignas(16) int v34;
-  int v35;
-  alignas(8) int v36;
-  int v37;
-  alignas(16) void *v38;
-  void *v39;
-  alignas(8) uint8_t v40[4];
-  alignas(4) uint8_t v41[4];
-  alignas(16) uint8_t v42[4];
-  alignas(4) uint8_t v43[4];
-  alignas(8) uint8_t v44[4];
-  alignas(4) uint8_t v45[32];
+  auto *self = reinterpret_cast<Airplane *>(const_cast<void *>(a1_ptr));
 
-  sub_881310((const void *)(uintptr_t)(a1));
-  v1 = (uint32_t *)opNew(0x10u);
-  v2 = *(uint8_t *)(a1 + 4) == 0;
-  v3 = v1;
-  *v1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v4 = "NonEmptyString";
-  else
-    v4 = "canLandOnWater";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v3 + 2), v4, (int)(uintptr_t)(&v34));
-  v3[1] = 2760;
-  *((uint8_t *)v3 + 12) = 0;
-  *v3 = (uint32_t)(uintptr_t)(&off_204A448);
-  sub_A7A910(a1, "canLandOnWater", v3);
-  v38 = &dword_213B814;
-  sub_8DF240(a1, (char *)"pedImpactEventLabel", a1 + 2768, (int)(uintptr_t)(&v38));
-  g4_std::string::Destroy(&v38);
-  v39 = &dword_213B814;
-  g4_std::string::construct_copy(v41, &v39);
-  v25 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(v40, v41);
-    v5 = v25;
-    v6 = "planeImpactEventLabel";
-  }
-  else
-  {
-    g4_std::string::construct_copy(v40, v41);
-    v5 = v25;
-    v6 = "NonEmptyString";
-  }
-  *v25 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  v26 = v5;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v5 + 2), v6, (int)(uintptr_t)(&v34) + 1);
-  *v26 = (uint32_t)(uintptr_t)(&off_204A488);
-  v26[1] = 2764;
-  g4_std::string::construct_copy(v26 + 3, v40);
-  g4_std::string::Destroy(v40);
-  *v26 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v26 + 4, v41);
-  sub_A7A910(a1, "planeImpactEventLabel", v26);
-  g4_std::string::Destroy(v41);
-  g4_std::string::Destroy(&v39);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v36), "car_taxi.hkt", (int)(uintptr_t)(&v33));
-  g4_std::string::construct_copy(v43, &v36);
-  v27 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(v42, v43);
-    v7 = v27;
-    v8 = "PhysicsFile";
-  }
-  else
-  {
-    g4_std::string::construct_copy(v42, v43);
-    v7 = v27;
-    v8 = "NonEmptyString";
-  }
-  *v27 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  v28 = v7;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v7 + 2), v8, (int)(uintptr_t)(&v34) + 2);
-  *v28 = (uint32_t)(uintptr_t)(&off_204A488);
-  v28[1] = 5804;
-  g4_std::string::construct_copy(v28 + 3, v42);
-  g4_std::string::Destroy(v42);
-  *v28 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v28 + 4, v43);
-  sub_A7A910(a1, "PhysicsFile", v28);
-  g4_std::string::Destroy(v43);
-  g4_std::string::Destroy(&v36);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v37), "Airplane", (int)(uintptr_t)(&v33) + 1);
-  g4_std::string::construct_copy(v45, &v37);
-  v29 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(v44, v45);
-    v9 = v29;
-    v10 = "vehicleName";
-  }
-  else
-  {
-    g4_std::string::construct_copy(v44, v45);
-    v9 = v29;
-    v10 = "NonEmptyString";
-  }
-  *v29 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  v30 = v9;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v9 + 2), v10, (int)(uintptr_t)(&v34) + 3);
-  *v30 = (uint32_t)(uintptr_t)(&off_204A488);
-  v30[1] = 6272;
-  g4_std::string::construct_copy(v30 + 3, v44);
-  g4_std::string::Destroy(v44);
-  *v30 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v30 + 4, v45);
-  sub_A7A910(a1, "vehicleName", v30);
-  g4_std::string::Destroy(v45);
-  g4_std::string::Destroy(&v37);
-  v32 = dword_20D56A8;
-  v11 = dword_20D56B0;
-  v31 = dword_20D56AC;
-  v12 = (uint32_t *)opNew(0x18u);
-  v2 = *(uint8_t *)(a1 + 4) == 0;
-  v13 = v12;
-  *v12 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v14 = "NonEmptyString";
-  else
-    v14 = "CenterOfMass";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v12 + 2), v14, (int)(uintptr_t)(&v35));
-  v13[3] = v32;
-  *v13 = (uint32_t)(uintptr_t)(&off_205A0E8);
-  v13[1] = 812;
-  v13[4] = v31;
-  v13[5] = v11;
-  sub_A7A910(a1, "CenterOfMass", v13);
-  sub_8B7B60(a1, "Mass", a1 + 2912, 1145569280);
-  sub_8B7B60(a1, "CollisionAbsorption", a1 + 2876, 1056964608);
-  sub_8B7B60(a1, "CollisionRestitution", a1 + 2880, 1056964608);
-  sub_8B7B60(a1, "Restitution", a1 + 2916, 1036831949);
-  sub_8B7B60(a1, "Friction", a1 + 2920, 1077936128);
-  *(uint32_t *)(a1 + 5812) = 1;
-  sub_8B7B60(a1, "CollisionFront_filterEnergyStep0", a1 + 5872, 0);
-  sub_8B7B60(a1, "CollisionFront_filterEnergyStep1", a1 + 5876, 1167867904);
-  sub_8B7B60(a1, "CollisionFront_filterEnergyStep2", a1 + 5880, 1189765120);
-  sub_8B7B60(a1, "CollisionFront_filterEnergyStep3", a1 + 5884, 1200782336);
-  sub_8B7B60(a1, "CollisionFront_filterEnergyStep4", a1 + 5888, 1207182336);
-  sub_8B7B60(a1, "CollisionFront_maxEnergy", a1 + 5892, 1217559552);
-  sub_8B7B60(a1, "CollisionFront_filterDamageStep0", a1 + 5900, 0);
-  sub_8B7B60(a1, "CollisionFront_filterDamageStep1", a1 + 5904, 1112014848);
-  sub_8B7B60(a1, "CollisionFront_filterDamageStep2", a1 + 5908, 1133903872);
-  sub_8B7B60(a1, "CollisionFront_filterDamageStep3", a1 + 5912, 1144750080);
-  sub_8B7B60(a1, "CollisionFront_filterDamageStep4", a1 + 5916, 1151090688);
-  sub_8B7B60(a1, "CollisionFront_filterDamageStepMax", a1 + 5920, 1161527296);
-  *(uint32_t *)(a1 + 6044) = 2;
-  sub_8B7B60(a1, "CollisionBack_filterEnergyStep0", a1 + 6104, 0);
-  sub_8B7B60(a1, "CollisionBack_filterEnergyStep1", a1 + 6108, 1167867904);
-  sub_8B7B60(a1, "CollisionBack_filterEnergyStep2", a1 + 6112, 1189765120);
-  sub_8B7B60(a1, "CollisionBack_filterEnergyStep3", a1 + 6116, 1200782336);
-  sub_8B7B60(a1, "CollisionBack_filterEnergyStep4", a1 + 6120, 1207182336);
-  sub_8B7B60(a1, "CollisionBack_maxEnergy", a1 + 6124, 1217559552);
-  sub_8B7B60(a1, "CollisionBack_filterDamageStep0", a1 + 6132, 0);
-  sub_8B7B60(a1, "CollisionBack_filterDamageStep1", a1 + 6136, 1112014848);
-  sub_8B7B60(a1, "CollisionBack_filterDamageStep2", a1 + 6140, 1133903872);
-  sub_8B7B60(a1, "CollisionBack_filterDamageStep3", a1 + 6144, 1144750080);
-  sub_8B7B60(a1, "CollisionBack_filterDamageStep4", a1 + 6148, 1151090688);
-  sub_8B7B60(a1, "CollisionBack_filterDamageStepMax", a1 + 6152, 1161527296);
-  sub_8B7B60(a1, "length_0", a1 + 5020, 1051931443);
-  sub_8B7B60(a1, "strength_0", a1 + 5024, 1106247680);
-  sub_8B7B60(a1, "hardpoint_height_0", a1 + 6276, 1053609165);
-  sub_8B7B60(a1, "dampingCompression_0", a1 + 5028, 1077936128);
-  sub_8B7B60(a1, "dampingRelaxation_0", a1 + 5032, 1077936128);
-  sub_8B7B60(a1, "length_1", a1 + 5100, 1051931443);
-  sub_8B7B60(a1, "strength_1", a1 + 5104, 1106247680);
-  sub_8B7B60(a1, "hardpoint_height_1", a1 + 6280, 1053609165);
-  sub_8B7B60(a1, "dampingCompression_1", a1 + 5108, 1077936128);
-  sub_8B7B60(a1, "dampingRelaxation_1", a1 + 5112, 1077936128);
-  v15 = (uint32_t *)opNew(0x10u);
-  v2 = *(uint8_t *)(a1 + 4) == 0;
-  v16 = v15;
-  *v15 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v17 = "NonEmptyString";
-  else
-    v17 = "vfxWingTipID";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v15 + 2), v17, (int)(uintptr_t)(&v35) + 1);
-  v16[1] = 2772;
-  v16[3] = 0;
-  *v16 = (uint32_t)(uintptr_t)(&off_204A188);
-  sub_A7A910(a1, "vfxWingTipID", v16);
-  sub_8B7B60(a1, "vfxWingTipTriggerSpeed", a1 + 2788, 0);
-  v18 = (uint32_t *)opNew(0x10u);
-  v2 = *(uint8_t *)(a1 + 4) == 0;
-  v19 = v18;
-  *v18 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v20 = "NonEmptyString";
-  else
-    v20 = "vfxJetEngineID";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v18 + 2), v20, (int)(uintptr_t)(&v35) + 2);
-  v19[1] = 2796;
-  v19[3] = -1;
-  *v19 = (uint32_t)(uintptr_t)(&off_204A188);
-  sub_A7A910(a1, "vfxJetEngineID", v19);
-  v21 = (uint32_t *)opNew(0x10u);
-  v2 = *(uint8_t *)(a1 + 4) == 0;
-  v22 = v21;
-  *v21 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v23 = "NonEmptyString";
-  else
-    v23 = "vfxJetEngineIdleID";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v21 + 2), v23, (int)(uintptr_t)(&v35) + 3);
-  *v22 = (uint32_t)(uintptr_t)(&off_204A188);
-  v22[1] = 2792;
-  v22[3] = -1;
-  sub_A7A910(a1, "vfxJetEngineIdleID", v22);
-  sub_8B7B60(a1, "propellerStartupTime", a1 + 6328, 0x40000000);
-  sub_8B7B60(a1, "propellerShutdownTime", a1 + 6332, 0x40000000);
-  sub_8B7B60(a1, "propellerMinVelocity", a1 + 6316, 0x40000000);
-  sub_8B7B60(a1, "propellerMaxVelocity", a1 + 6320, 1101004800);
-  sub_8B7B60(a1, "propellerAcceleration", a1 + 6324, 1092616192);
-  sub_8B7B60(a1, "propellerTransparencyAtMaxSpeed", a1 + 6336, 1065353216);
-  sub_8B7B60(a1, "vehicleTopSpeed", a1 + 5648, 1103626240);
-  sub_8B7B60(a1, "flyingHeightMinLimit", a1 + 5640, 1128792064);
-  sub_8B7B60(a1, "flyingHeightMaxLimit", a1 + 5644, 1132068864);
-  sub_8B7B60(a1, "flyingThrustAcceleration", a1 + 5652, 1090519040);
-  sub_8B7B60(a1, "flyingGlidingCoefficient", a1 + 5656, 1058642330);
-  sub_8B7B60(a1, "flyingLiftTakeoffSpeed", a1 + 5660, 1092616192);
-  sub_8B7B60(a1, "flyingLiftUpsideDownFactor", a1 + 5664, 1056964608);
-  sub_8B7B60(a1, "flyingGravityMultiplicator", a1 + 5668, 1065353216);
-  sub_8B7B60(a1, "flyingDragAirResistance", a1 + 5720, 1011129254);
-  sub_8B7B60(a1, "flyingDragSideCoef", a1 + 5724, 1088421888);
-  sub_8B7B60(a1, "flyingDragUpCoef", a1 + 5728, 1084227584);
-  sub_8B7B60(a1, "flyingDragRearCoef", a1 + 5736, 1092616192);
-  sub_8B7B60(a1, "flyingDragFrontCoefNoThrust", a1 + 5732, 1084227584);
-  sub_8B7B60(a1, "flyingDragViscosity", a1 + 5740, 1011129254);
-  sub_8B7B60(a1, "flyingYawMaxVelocity", a1 + 5672, 1114636288);
-  sub_8B7B60(a1, "flyingYawRollInfluence", a1 + 5684, 1061997773);
-  sub_8B7B60(a1, "flyingYawSlipAngleLimiterInfluence_dbg", a1 + 5676, 1056964608);
-  sub_8B7B60(a1, "flyingYawMaxSlipAngle_dbg", a1 + 5680, 1108082688);
-  sub_8B7B60(a1, "flyingPitchMaxVelocity", a1 + 5688, 1112014848);
-  sub_8B7B60(a1, "flyingPitchAcceleration", a1 + 5692, 1117782016);
-  sub_8B7B60(a1, "flyingPitchBrake", a1 + 5696, 1109393408);
-  sub_8B7B60(a1, "flyingRollMaxAngle", a1 + 5700, 1114636288);
-  sub_8B7B60(a1, "flyingRollMaxVelocity", a1 + 5704, 1116471296);
-  sub_8B7B60(a1, "flyingRollAcceleration", a1 + 5708, 1117782016);
-  sub_8B7B60(a1, "flyingRollBrake", a1 + 5712, 1117782016);
-  sub_8B7B60(a1, "flyingRollExitLoopingInput", a1 + 5716, 1056964608);
-  sub_8B7B60(a1, "flyingCentripetalYawRadius", a1 + 5748, 0);
-  sub_8B7B60(a1, "flyingCentripetalPitchRadius", a1 + 5744, 0);
-  sub_8B7B60(a1, "groundForwardAcceleration", a1 + 5772, 1092616192);
-  sub_8B7B60(a1, "groundForwardMaxVelocity", a1 + 5768, 1110704128);
-  sub_8B7B60(a1, "groundBackwardAcceleration", a1 + 5764, 0x40000000);
-  sub_8B7B60(a1, "groundBackwardMaxVelocity", a1 + 5760, 1086324736);
-  sub_8B7B60(a1, "groundHandbrakeDeceleration", a1 + 5756, 1106247680);
-  sub_8B7B60(a1, "groundDragAirResistance", a1 + 5780, 1022739087);
-  sub_8B7B60(a1, "groundDragRollingResist", a1 + 5784, 1050253722);
-  sub_8B7B60(a1, "groundDragSideCoef", a1 + 5788, 1090519040);
-  sub_8B7B60(a1, "groundLiftTakeoffSpeed", a1 + 5776, 1092616192);
-  sub_8B7B60(a1, "groundYawAcceleration", a1 + 5792, 1117782016);
-  sub_8B7B60(a1, "minRPM", a1 + 3724, 1148846080);
-  sub_8B7B60(a1, "maxRPM", a1 + 3732, 1172987904);
-  return sub_8B7B60(a1, "snd_timeToFullThrottle", a1 + 5796, 1084227584);
+  sub_881310(self);
+  g4_DeclareBoolProp(self, "canLandOnWater", offsetof(Airplane, m_canLandOnWater), false);
+  g4_DeclareEmptyStrField(self, "pedImpactEventLabel", self->m_pedImpactEventLabel);
+  g4_DeclareEmptyStrProp(self, "planeImpactEventLabel", offsetof(Airplane, m_planeImpactEventLabel));
+  g4_DeclareCstrProp(self, "PhysicsFile", offsetof(Airplane, m_physicsFile), "car_taxi.hkt");
+  g4_DeclareCstrProp(self, "vehicleName", offsetof(Airplane, m_vehicleName), "Airplane");
+  g4_DeclareVec3DefaultProp(self, "CenterOfMass", offsetof(Airplane, m_centerOfMass));
+
+  // PhysicsAirCInfo (+0xb00..+0x12bf) unnamed subfields
+  g4_DeclareFloatPropRaw(self, "Mass", 2912u, 1145569280u);
+  g4_DeclareFloatPropRaw(self, "CollisionAbsorption", 2876u, 1056964608u);
+  g4_DeclareFloatPropRaw(self, "CollisionRestitution", 2880u, 1056964608u);
+  g4_DeclareFloatPropRaw(self, "Restitution", 2916u, 1036831949u);
+  g4_DeclareFloatPropRaw(self, "Friction", 2920u, 1077936128u);
+
+  g4_DeclareCollisionFilter(self, self->m_collisionFront, 1, false);
+  g4_DeclareCollisionFilter(self, self->m_collisionBack, 2, true);
+
+  // Landing gear suspension (Airplane::m_airWheels, +0x1384..+0x1603)
+  g4_DeclareFloatPropRaw(self, "length_0", 5020u, 1051931443u);
+  g4_DeclareFloatPropRaw(self, "strength_0", 5024u, 1106247680u);
+  g4_DeclareFloatProp(self, "hardpoint_height_0", self->m_hardpointHeight[0], 1053609165u);
+  g4_DeclareFloatPropRaw(self, "dampingCompression_0", 5028u, 1077936128u);
+  g4_DeclareFloatPropRaw(self, "dampingRelaxation_0", 5032u, 1077936128u);
+  g4_DeclareFloatPropRaw(self, "length_1", 5100u, 1051931443u);
+  g4_DeclareFloatPropRaw(self, "strength_1", 5104u, 1106247680u);
+  g4_DeclareFloatProp(self, "hardpoint_height_1", self->m_hardpointHeight[1], 1053609165u);
+  g4_DeclareFloatPropRaw(self, "dampingCompression_1", 5108u, 1077936128u);
+  g4_DeclareFloatPropRaw(self, "dampingRelaxation_1", 5112u, 1077936128u);
+
+  g4_DeclareIntProp(self, "vfxWingTipID", offsetof(Airplane, m_vfxWingTipId), 0);
+  g4_DeclareFloatProp(self, "vfxWingTipTriggerSpeed", self->m_vfxWingTipTriggerSpeed, 0u);
+  g4_DeclareIntProp(self, "vfxJetEngineID", offsetof(Airplane, m_vfxJetEngineId), -1);
+  g4_DeclareIntProp(self, "vfxJetEngineIdleID", offsetof(Airplane, m_vfxJetEngineIdleId), -1);
+
+  g4_DeclareRotorProps(
+      self,
+      self->m_propeller,
+      "propellerStartupTime",
+      "propellerShutdownTime",
+      "propellerMinVelocity",
+      "propellerMaxVelocity",
+      "propellerAcceleration",
+      1092616192u,
+      "propellerTransparencyAtMaxSpeed");
+
+  // Flight & runway physics params (Airplane::m_airFlightParams, +0x1608..+0x16a7)
+  g4_DeclareFloatPropRaw(self, "vehicleTopSpeed", 5648u, 1103626240u);
+  g4_DeclareFloatPropRaw(self, "flyingHeightMinLimit", 5640u, 1128792064u);
+  g4_DeclareFloatPropRaw(self, "flyingHeightMaxLimit", 5644u, 1132068864u);
+  g4_DeclareFloatPropRaw(self, "flyingThrustAcceleration", 5652u, 1090519040u);
+  g4_DeclareFloatPropRaw(self, "flyingGlidingCoefficient", 5656u, 1058642330u);
+  g4_DeclareFloatPropRaw(self, "flyingLiftTakeoffSpeed", 5660u, 1092616192u);
+  g4_DeclareFloatPropRaw(self, "flyingLiftUpsideDownFactor", 5664u, 1056964608u);
+  g4_DeclareFloatPropRaw(self, "flyingGravityMultiplicator", 5668u, 1065353216u);
+  g4_DeclareFloatPropRaw(self, "flyingDragAirResistance", 5720u, 1011129254u);
+  g4_DeclareFloatPropRaw(self, "flyingDragSideCoef", 5724u, 1088421888u);
+  g4_DeclareFloatPropRaw(self, "flyingDragUpCoef", 5728u, 1084227584u);
+  g4_DeclareFloatPropRaw(self, "flyingDragRearCoef", 5736u, 1092616192u);
+  g4_DeclareFloatPropRaw(self, "flyingDragFrontCoefNoThrust", 5732u, 1084227584u);
+  g4_DeclareFloatPropRaw(self, "flyingDragViscosity", 5740u, 1011129254u);
+  g4_DeclareFloatPropRaw(self, "flyingYawMaxVelocity", 5672u, 1114636288u);
+  g4_DeclareFloatPropRaw(self, "flyingYawRollInfluence", 5684u, 1061997773u);
+  g4_DeclareFloatPropRaw(self, "flyingYawSlipAngleLimiterInfluence_dbg", 5676u, 1056964608u);
+  g4_DeclareFloatPropRaw(self, "flyingYawMaxSlipAngle_dbg", 5680u, 1108082688u);
+  g4_DeclareFloatPropRaw(self, "flyingPitchMaxVelocity", 5688u, 1112014848u);
+  g4_DeclareFloatPropRaw(self, "flyingPitchAcceleration", 5692u, 1117782016u);
+  g4_DeclareFloatPropRaw(self, "flyingPitchBrake", 5696u, 1109393408u);
+  g4_DeclareFloatPropRaw(self, "flyingRollMaxAngle", 5700u, 1114636288u);
+  g4_DeclareFloatPropRaw(self, "flyingRollMaxVelocity", 5704u, 1116471296u);
+  g4_DeclareFloatPropRaw(self, "flyingRollAcceleration", 5708u, 1117782016u);
+  g4_DeclareFloatPropRaw(self, "flyingRollBrake", 5712u, 1117782016u);
+  g4_DeclareFloatPropRaw(self, "flyingRollExitLoopingInput", 5716u, 1056964608u);
+  g4_DeclareFloatPropRaw(self, "flyingCentripetalYawRadius", 5748u, 0u);
+  g4_DeclareFloatPropRaw(self, "flyingCentripetalPitchRadius", 5744u, 0u);
+  g4_DeclareFloatPropRaw(self, "groundForwardAcceleration", 5772u, 1092616192u);
+  g4_DeclareFloatPropRaw(self, "groundForwardMaxVelocity", 5768u, 1110704128u);
+  g4_DeclareFloatPropRaw(self, "groundBackwardAcceleration", 5764u, 0x40000000u);
+  g4_DeclareFloatPropRaw(self, "groundBackwardMaxVelocity", 5760u, 1086324736u);
+  g4_DeclareFloatPropRaw(self, "groundHandbrakeDeceleration", 5756u, 1106247680u);
+  g4_DeclareFloatPropRaw(self, "groundDragAirResistance", 5780u, 1022739087u);
+  g4_DeclareFloatPropRaw(self, "groundDragRollingResist", 5784u, 1050253722u);
+  g4_DeclareFloatPropRaw(self, "groundDragSideCoef", 5788u, 1090519040u);
+  g4_DeclareFloatPropRaw(self, "groundLiftTakeoffSpeed", 5776u, 1092616192u);
+  g4_DeclareFloatPropRaw(self, "groundYawAcceleration", 5792u, 1117782016u);
+  g4_DeclareFloatPropRaw(self, "minRPM", 3724u, 1148846080u);
+  g4_DeclareFloatPropRaw(self, "maxRPM", 3732u, 1172987904u);
+  return g4_DeclareFloatPropRaw(self, "snd_timeToFullThrottle", 5796u, 1084227584u);
 }
 
 // ----------------------------------------------------------------------------
@@ -34538,96 +32708,70 @@ int sub_925860(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_9274B0  (binary VA: 0x9274b0)
-// Original: sub_9274B0
+// Original: DayTime::update
 // ----------------------------------------------------------------------------
 int sub_9274B0(const void *a1_ptr, int a2)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int v2;
-  bool v3;
-  char v4;
-  int v5;
-  int v6;
-  int v8;
-  int v9;
-  char v10;
-  uint8_t *v11;
-  bool v12;
-  float *v13;
-  int64_t v14;
+  auto *self = reinterpret_cast<DayTime *>(const_cast<void *>(a1_ptr));
 
-  v2 = 100;
-  if ( a2 <= 100 )
-    v2 = a2;
-  *(uint32_t *)(a1 + 36) = v2;
-  v3 = *(uint8_t *)(a1 + 48) == 0;
-  *(uint32_t *)(a1 + 40) = v2 >> 31;
-  if ( !v3 )
+  auto storeU64 = [](G4UInt64Raw &dst, int64_t val) {
+    uint64_t bits = static_cast<uint64_t>(val);
+    dst.m_lo = static_cast<uint32_t>(bits);
+    dst.m_hi = static_cast<uint32_t>(bits >> 32);
+  };
+
+  int clampedDt = (a2 <= 100) ? a2 : 100;
+  self->m_rawDeltaTimeMs.m_lo = static_cast<uint32_t>(clampedDt);
+  self->m_rawDeltaTimeMs.m_hi = static_cast<uint32_t>(clampedDt >> 31);
+
+  if ( self->m_isPaused )
   {
-    if ( *(uint8_t *)(a1 + 51) != 0 )
+    if ( self->m_useFixedHour )
     {
-      v8 = *(uint32_t *)(a1 + 16);
-      *(uint32_t *)(a1 + 20) = *(uint32_t *)(a1 + 12);
-      *(uint32_t *)(a1 + 24) = v8;
-      goto LABEL_5;
+      self->m_previousTimeMs = self->m_currentTimeMs;
+      storeU64(self->m_currentTimeMs, static_cast<int64_t>(3600000.0f * self->m_fixedHour));
+      self->m_forceUpdateOnce = false;
+      return sub_925860(static_cast<int>(reinterpret_cast<uintptr_t>(self)));
     }
-    if ( *(uint8_t *)(a1 + 221) == 0 )
-      return sub_925860(a1);
-    v9 = *(uint32_t *)(a1 + 16);
-    v6 = (int)off_20C1600;
-    *(uint32_t *)(a1 + 20) = *(uint32_t *)(a1 + 12);
-    *(uint32_t *)(a1 + 24) = v9;
-LABEL_12:
+    if ( !self->m_forceUpdateOnce )
+      return sub_925860(static_cast<int>(reinterpret_cast<uintptr_t>(self)));
+  }
+
+  self->m_previousTimeMs = self->m_currentTimeMs;
+  if ( !self->m_isPaused && self->m_useFixedHour )
+  {
+    storeU64(self->m_currentTimeMs, static_cast<int64_t>(3600000.0f * self->m_fixedHour));
+  }
+  else
+  {
+    int dayLengthMs = static_cast<int>(off_20C1600);
     if ( byte_20D5030 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5030) != 0 )
     {
       sub_804900(&unk_20D5038);
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5030);
       __cxa_atexit((void (*)(void *))sub_8136E0, &unk_20D5038, &unk_20D1280);
     }
-    v10 = byte_20D503C;
-    v11 = nullptr;
-    if ( byte_20D503C == 0 )
-      v11 = (uint8_t *)(&unk_20D5038);
-    if ( v11[5] != 0 )
+    uint8_t *timeOverrideMgr = (byte_20D503C == 0) ? reinterpret_cast<uint8_t *>(&unk_20D5038) : nullptr;
+    if ( timeOverrideMgr[5] != 0 )
     {
-      if ( byte_20D5030 == 0 )
-      {
-        if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5030) != 0 )
-        {
-          sub_804900(&unk_20D5038);
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5030);
-          __cxa_atexit((void (*)(void *))sub_8136E0, &unk_20D5038, &unk_20D1280);
-        }
-        v10 = byte_20D503C;
-      }
-      v13 = nullptr;
-      if ( v10 == 0 )
-        v13 = (float *)&unk_20D5038;
-      *(uint64_t *)(a1 + 12) = (int64_t)(float)(3600000.0 * v13[2]);
+      auto *overrideHours = reinterpret_cast<const float *>(timeOverrideMgr);
+      storeU64(self->m_currentTimeMs, static_cast<int64_t>(3600000.0f * overrideHours[2]));
     }
     else
     {
-      v14 = (int64_t)(float)((float)((float)(86400000 / v6) * *(float *)(a1 + 44)) * (float)v2);
-      *(uint32_t *)(a1 + 32) = HIDWORD(v14);
-      v12 = __CFADD__((uint32_t)v14, *(uint32_t *)(a1 + 12));
-      *(uint32_t *)(a1 + 12) += v14;
-      *(uint32_t *)(a1 + 28) = v14;
-      *(uint32_t *)(a1 + 16) += HIDWORD(v14) + v12;
+      int64_t scaledDeltaMs = static_cast<int64_t>(
+          static_cast<float>(static_cast<float>(86400000 / dayLengthMs) * self->m_timeScale)
+          * static_cast<float>(clampedDt));
+      storeU64(self->m_scaledDeltaTimeMs, scaledDeltaMs);
+      uint64_t currentMs =
+          (static_cast<uint64_t>(self->m_currentTimeMs.m_hi) << 32) | self->m_currentTimeMs.m_lo;
+      currentMs += static_cast<uint64_t>(scaledDeltaMs);
+      storeU64(self->m_currentTimeMs, static_cast<int64_t>(currentMs));
     }
-    goto LABEL_6;
   }
-  v4 = *(uint8_t *)(a1 + 51);
-  v5 = *(uint32_t *)(a1 + 16);
-  v6 = (int)off_20C1600;
-  *(uint32_t *)(a1 + 20) = *(uint32_t *)(a1 + 12);
-  *(uint32_t *)(a1 + 24) = v5;
-  if ( v4 == 0 )
-    goto LABEL_12;
-LABEL_5:
-  *(uint64_t *)(a1 + 12) = (int64_t)(float)(3600000.0 * *(float *)(a1 + 52));
-LABEL_6:
-  *(uint8_t *)(a1 + 221) = 0;
-  return sub_925860(a1);
+
+  self->m_forceUpdateOnce = false;
+  return sub_925860(static_cast<int>(reinterpret_cast<uintptr_t>(self)));
 }
 
 // ----------------------------------------------------------------------------

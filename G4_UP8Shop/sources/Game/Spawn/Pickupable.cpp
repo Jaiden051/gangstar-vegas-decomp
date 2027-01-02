@@ -94,9 +94,9 @@ Pickupable::Pickupable(const char *className, int32_t pickupType)
             vec->m_finish = finish + 1;
         }
         if (m_pickupType == 0)
-            mgr->m_field38 = vec->m_start;
+            mgr->m_collectibleScanCursor = vec->m_start;
         else
-            mgr->m_field3C = vec->m_start;
+            mgr->m_itemDropScanCursor = vec->m_start;
     }
 }
 

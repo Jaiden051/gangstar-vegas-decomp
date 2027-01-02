@@ -7,6 +7,7 @@
 #include "GlitchSceneLegacyDecls.h"
 #include "GlitchVideoLegacyDecls.h"
 #include "gameswf/GameSwfLegacyDecls.h"
+#include "Game/Character/Character.h"
 #include "Game/Gameplay/SideMissions.h"
 #include "Game/Physics/PhysicsCollisionAndListeners.h"
 #include "Game/Physics/PhysicsContextAndStateInfo.h"
@@ -16,6 +17,9 @@
 #include "Game/Rendering/WorldAndRenderManagers.h"
 #include "TU05_WorldPhysicsAndMissions.h"
 
+#include <cmath>
+#include <cstddef>
+#include <cstring>
 #include <new>
 extern "C" void g4r_65c380(void);
 extern "C" void g4r_6674a0(void);
@@ -722,26 +726,24 @@ int sub_6580E0(uint32_t *a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_6580F0  (binary VA: 0x6580f0)
-// Original: sub_6580F0
+// Original: PhysicsMotoBody::Create
 // ----------------------------------------------------------------------------
 int sub_6580F0(const void *a1_ptr, const void *a2_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int a2 = (int)(uintptr_t)a2_ptr;
-  float v2; // xmm1_4
-  float v3; // xmm0_4
+  auto *self = const_cast<PhysicsMotoBody *>(reinterpret_cast<const PhysicsMotoBody *>(a1_ptr));
+  const auto *cinfo = reinterpret_cast<const PhysicsMotoBodyCInfo *>(a2_ptr);
+  const auto *cinfoBytes = reinterpret_cast<const uint8_t *>(cinfo);
 
-  *(uint32_t *)(a1 + 60) = a2 + 1984;
-  *(uint32_t *)(a1 + 64) = a2 + 2064;
-  *(uint32_t *)(a1 + 120) = *(uint32_t *)(a2 + 2104);
-  *(uint32_t *)(a1 + 124) = *(uint32_t *)(a2 + 2108);
-  *(uint32_t *)(a1 + 128) = *(uint32_t *)(a2 + 2112);
-  v2 = *(float *)(a2 + 116) * 100.0;
-  v3 = 100.0 * *(float *)(a2 + 108);
-  *(float *)(a1 + 136) = *(float *)(a2 + 112) * 100.0;
-  *(float *)(a1 + 140) = v2;
-  *(float *)(a1 + 132) = v3;
-  return sub_683390(*(uint32_t *)(*(uint32_t *)a1 - 12) + a1, a2);
+  self->m_motoControllerCInfo = cinfo->m_motoController7C0;
+  self->m_motoStabilizerCInfo = cinfo->m_motoStabilizer810;
+  // NOTE: x86 reads 12 B at cinfo+0x838..+0x843 (immediately past PhysicsMotoBodyCInfo::m_motoStabilizer810).
+  std::memcpy(&self->m_motoCInfoVec, cinfoBytes + 0x838, sizeof(G4Vec3f));
+
+  const auto *chassisComMeters = reinterpret_cast<const G4Vec3f *>(cinfo->m_pad6C);
+  self->m_chassisCenterOfMassCm.x = 100.0f * chassisComMeters->x;
+  self->m_chassisCenterOfMassCm.y = chassisComMeters->y * 100.0f;
+  self->m_chassisCenterOfMassCm.z = chassisComMeters->z * 100.0f;
+  return sub_683390(static_cast<PhysicsBody *>(self), cinfo);
 }
 
 // ----------------------------------------------------------------------------
@@ -1681,31 +1683,17 @@ void sub_659200(int a1, uint32_t *a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_6593B0  (binary VA: 0x6593b0)
-// Original: sub_6593B0
+// Original: PhysicsVTOLBody::UpdateDriverInput
 // ----------------------------------------------------------------------------
 int sub_6593B0(const void *a1_ptr, const void *a2_raw)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
-  *(uint32_t *)(a1 + 4) = *(uint32_t *)a2;
-  *(uint32_t *)(a1 + 8) = *(uint32_t *)(a2 + 4);
-  *(uint32_t *)(a1 + 12) = *(uint32_t *)(a2 + 8);
-  *(uint32_t *)(a1 + 16) = *(uint32_t *)(a2 + 12);
-  *(uint32_t *)(a1 + 20) = *(uint32_t *)(a2 + 16);
-  *(uint8_t *)(a1 + 24) = *(uint8_t *)(a2 + 20);
-  *(uint8_t *)(a1 + 25) = *(uint8_t *)(a2 + 21);
-  *(uint8_t *)(a1 + 26) = *(uint8_t *)(a2 + 22);
-  *(uint32_t *)(a1 + 28) = *(uint32_t *)(a2 + 24);
-  *(uint32_t *)(a1 + 32) = *(uint32_t *)(a2 + 28);
-  *(uint32_t *)(a1 + 36) = *(uint32_t *)(a2 + 32);
-  *(uint8_t *)(a1 + 40) = *(uint8_t *)(a2 + 36);
-  *(uint8_t *)(a1 + 41) = *(uint8_t *)(a2 + 37);
-  *(uint8_t *)(a1 + 42) = *(uint8_t *)(a2 + 38);
-  *(uint32_t *)(a1 + 44) = *(uint32_t *)(a2 + 40);
-  *(uint32_t *)(a1 + 48) = *(uint32_t *)(a2 + 44);
-  *(uint32_t *)(a1 + 52) = *(uint32_t *)(a2 + 48);
-  *(uint32_t *)(*(uint32_t *)(a1 + 56) + 8) = a1 + 4;
-  return G4_VCALL<int>(*(uint32_t *)(*(uint32_t *)a1 - 12) + a1, 36, 1);
+  auto *self = const_cast<PhysicsVTOLBody *>(reinterpret_cast<const PhysicsVTOLBody *>(a1_ptr));
+  const auto *driverInput = reinterpret_cast<const G4DriverInputInfoRaw *>(a2_raw);
+
+  self->m_driverInput = *driverInput;
+  *reinterpret_cast<G4DriverInputInfoRaw **>(static_cast<uint8_t *>(self->m_landingGear) + 0x08) = &self->m_driverInput;
+  self->Activate(true);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1863,46 +1851,38 @@ void sub_659AA0(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_659B20  (binary VA: 0x659b20)
-// Original: sub_659B20
+// Original: PhysicsVTOLBody::getWheelPosition
 // ----------------------------------------------------------------------------
 float * sub_659B20(float *a1, const void *a2_raw, int a3)
 {
-  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
-  int v3;
-  float *result;
-  int v5;
-  float *v6;
-  float v7; // xmm2_4
-  float v8; // xmm1_4
-  float v9; // xmm0_4
-  float v10; // xmm2_4
+  auto *outPos = reinterpret_cast<G4Vec3f *>(a1);
+  const auto *self = reinterpret_cast<const PhysicsVTOLBody *>(a2_raw);
+  const int wheelIndex = a3;
+  const auto *landingGear = static_cast<const uint8_t *>(self->m_landingGear);
 
-  v3 = *(uint32_t *)(a2 + 56);
-  result = a1;
-  if ( v3 == 0 || a3 < 0 )
-    goto LABEL_7;
-  v5 = **(uint32_t **)(v3 + 4);
-  if ( v5 == 0 )
-    v5 = 16;
-  if ( a3 < v5 )
+  if (landingGear != nullptr && wheelIndex >= 0)
   {
-    v6 = (float *)(*(uint32_t *)(v3 + 12) + 40 * a3);
-    v7 = fmaxf(*(float *)(v3 + 120 * a3 + 72), 0.0);
-    v8 = (float)(*(float *)(v3 + 120 * a3 + 80) * v7) + v6[1];
-    v9 = (float)(*(float *)(v3 + 120 * a3 + 84) * v7) + v6[2];
-    v10 = (float)(v7 * *(float *)(v3 + 120 * a3 + 76)) + *v6;
-    a1[1] = v8;
-    a1[2] = v9;
-    *a1 = v10;
+    const int32_t rawWheelCount = **reinterpret_cast<const int32_t *const *>(landingGear + 0x04);
+    const int32_t wheelCount = (rawWheelCount != 0) ? rawWheelCount : 16;
+    if (wheelIndex < wheelCount)
+    {
+      const auto *wheelHardpoint = reinterpret_cast<const G4Vec3f *>(
+          *reinterpret_cast<const uint8_t *const *>(landingGear + 0x0c) + 40 * wheelIndex);
+      const uint8_t *wheelState = landingGear + 0x10 + 120 * wheelIndex;
+      const float suspensionLen = fmaxf(*reinterpret_cast<const float *>(wheelState + 0x38), 0.0f);
+      const auto *suspensionDir = reinterpret_cast<const G4Vec3f *>(wheelState + 0x3c);
+
+      outPos->x = suspensionLen * suspensionDir->x + wheelHardpoint->x;
+      outPos->y = suspensionDir->y * suspensionLen + wheelHardpoint->y;
+      outPos->z = suspensionDir->z * suspensionLen + wheelHardpoint->z;
+      return a1;
+    }
   }
-  else
-  {
-LABEL_7:
-    *a1 = 0.0;
-    a1[1] = 0.0;
-    a1[2] = 0.0;
-  }
-  return result;
+
+  outPos->x = 0.0f;
+  outPos->y = 0.0f;
+  outPos->z = 0.0f;
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -1970,71 +1950,37 @@ int * sub_659C90(int *a1, int a2, int a3, int a4, int a5)
 
 // ----------------------------------------------------------------------------
 // Function: sub_659D90  (binary VA: 0x659d90)
-// Original: sub_659D90
+// Original: PhysicsVTOLBody::getVehicleStatus
 // ----------------------------------------------------------------------------
 int sub_659D90(int *a1, const void *a2_ptr)
 {
-  int a2 = (int)(uintptr_t)a2_ptr;
-  uint32_t *v2;
-  int v3;
-  float v4; // xmm2_4
-  __m128 v5;
-  __m128 v6;
-  float v7; // xmm4_4
-  __m128 v8;
-  __m128 v9;
-  __m128 v10;
-  __m128 v11;
-  float v12; // xmm1_4
-  int v13;
-  float v14; // xmm2_4
-  int result;
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u0;
-  float &v16 = _g4_u0._m0;
-  float &v17 = _g4_u0._s1._m;
-  float &v18 = _g4_u0._s2._m;
-  int **v19;
+  auto *self = reinterpret_cast<PhysicsVTOLBody *>(a1);
+  auto *status = const_cast<PhysicsVehicleStatus *>(reinterpret_cast<const PhysicsVehicleStatus *>(a2_ptr));
 
-  v19 = &a1;
-  v2 = (uint32_t *)(a1);
-  v3 = a2;
-  v4 = *((float *)a1 + 29);
-g4_m128_raw(v5) = (unsigned int)a1[30];
-g4_m128_raw(v6) = LODWORD(v4);
-  v7 = *((float *)a1 + 28);
-g4_m128_lane<float>(v6, 0) = (float)((float)(v4 -g4_m128_lane<float>(v5, 0)) * *((float *)a1 + 2)) + v4;
-  v8 = v6;
-  v9 = _mm_cmple_ss(v6, v5);
-g4_m128_lane<float>(v8, 0) = fmaxf(g4_m128_lane<float>(v8, 0), v4);
-  v10 = _mm_or_ps(_mm_andnot_ps(v9, v5), _mm_and_ps(v8, v9));
-  v11 = v10;
-  v12 = (float)(*((float *)a1 + 26) - *((float *)a1 + 27)) * (float)((float)(g4_m128_lane<float>(v5, 0) - v4) / *((float *)a1 + 31));
-  if ( fabs(v12) <= fabs(g4_m128_lane<float>(v10, 0) - v7) )
+  const float minRpm = self->m_minRpm;
+  const float maxRpm = self->m_maxRpm;
+  const float prevRpm = self->m_currentRpm;
+  const float rawTargetRpm = (minRpm - maxRpm) * self->m_driverInput.m_throttle + minRpm;
+  float nextRpm = (rawTargetRpm <= maxRpm) ? fmaxf(rawTargetRpm, minRpm) : maxRpm;
+
+  const float maxRpmStep = (self->m_currentTime - self->m_prevStatusTime) * ((maxRpm - minRpm) / self->m_rpmRampTime);
+  const float rpmDelta = nextRpm - prevRpm;
+  if (std::fabs(maxRpmStep) <= std::fabs(rpmDelta))
   {
-g4_m128_lane<float>(v11, 0) =g4_m128_lane<float>(v10, 0) - v7;
-    v10 = _mm_cmplt_ss(v11, g4_m128_u32(dword_1C7B5A8));
-g4_m128_lane<float>(v10, 0) = (float)(COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_andnot_ps(v10, g4_m128_u32(0x3F800000u)), 0) |g4_m128_lane<int32_t>(v10, 0)
-                                                                                               & 0xBF800000)
-                            * v12)
-                    + v7;
+    const float direction = (rpmDelta < 0.0f) ? -1.0f : 1.0f;
+    nextRpm = direction * maxRpmStep + prevRpm;
   }
-  v13 = *a1;
-  a1[28] =g4_m128_lane<int32_t>(v10, 0);
-  (*(void (**)(float *, int))(*(uint32_t *)((char *)v2 + *(uint32_t *)(v13 - 12)) + 100))(
-    &v16,
-    (int)(uintptr_t)(v2) + *(uint32_t *)(v13 - 12));
-  v14 = v16;
-  *(uint32_t *)(v3 + 12) = 1;
-  *(float *)(v3 + 4) = fsqrt((float)((float)(v17 * v17) + (float)(v14 * v14)) + (float)(v18 * v18)) * 0.036000002f;
-  *(uint32_t *)v3 = v2[28];
-  result = v2[26];
-  v2[27] = result;
-  return result;
+
+  self->m_currentRpm = nextRpm;
+  const G4Vec3f velocity = self->getLinearVelocity();
+  status->m_gear = 1;
+  status->m_speedKmh = fsqrt((velocity.y * velocity.y + velocity.x * velocity.x) + velocity.z * velocity.z) * 0.036000002f;
+  status->m_rpm = self->m_currentRpm;
+  self->m_prevStatusTime = self->m_currentTime;
+
+  int resultBits = 0;
+  std::memcpy(&resultBits, &self->m_currentTime, sizeof(resultBits));
+  return resultBits;
 }
 
 // ----------------------------------------------------------------------------
@@ -2093,35 +2039,29 @@ int sub_659F50(uint32_t *a1, void *a2_raw)
 
 // ----------------------------------------------------------------------------
 // Function: sub_659FD0  (binary VA: 0x659fd0)
-// Original: sub_659FD0
+// Original: TaxiSideMission::pickUp
 // ----------------------------------------------------------------------------
 int sub_659FD0(void *a1_raw, float *a2)
 {
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  float v3;
-  float v4;
-  float v5;
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u0;
-  float &v6 = _g4_u0._m0;
-  float &v7 = _g4_u0._s1._m;
-  float &v8 = _g4_u0._s2._m;
+  auto *self = reinterpret_cast<TaxiSideMission *>(a1_raw);
+  const auto *playerPos = reinterpret_cast<const G4Vec3f *>(a2);
 
-  if ( *(uint32_t *)(a1 + 32) == 0 )
+  if (self->m_subStep == 0)
   {
-    sub_9D4450(*(uint32_t *)(a1 + 24), 209, 1065353216, 125, 0, 0);
-    v4 = a2[1];
-    v3 = a2[2];
-    v5 = *a2;
-    (*(void (**)(float *, int))(**(uint32_t **)(a1 + 40) + 52))(&v6, (int)(uintptr_t)(*(uint32_t **)(a1 + 40)));
-    if ( fsqrt(
-           (float)((float)((float)(v4 - v7) * (float)(v4 - v7)) + (float)((float)(v5 - v6) * (float)(v5 - v6)))
-         + (float)((float)(v3 - v8) * (float)(v3 - v8))) <= 50.0 )
-      *(uint8_t *)(a1 + 28) = 0;
+    sub_9D4450(
+        static_cast<int>(reinterpret_cast<uintptr_t>(self->m_targetCharacter.ptr)),
+        209,
+        0x3F800000,
+        125,
+        0,
+        0);
+    const auto *targetZone = static_cast<const GameObjectInterface *>(self->m_targetZone);
+    const G4Vec3f zonePos = targetZone->GetPosition();
+    const float dx = playerPos->x - zonePos.x;
+    const float dy = playerPos->y - zonePos.y;
+    const float dz = playerPos->z - zonePos.z;
+    if (fsqrt((dy * dy + dx * dx) + dz * dz) <= 50.0f)
+      self->m_isActive = false;
   }
   return 0;
 }
@@ -2214,48 +2154,29 @@ uint32_t * sub_65AF80(uint32_t *result)
 
 // ----------------------------------------------------------------------------
 // Function: sub_65B010  (binary VA: 0x65b010)
-// Original: sub_65B010
+// Original: PhysicsVTOLBody::isWheelTouchingGround
 // ----------------------------------------------------------------------------
 int sub_65B010(const void *a1_raw)
 {
-  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
-  int v1;
-  int result;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
+  const auto *self = reinterpret_cast<const PhysicsVTOLBody *>(a1_raw);
+  const auto *landingGear = static_cast<const uint8_t *>(self->m_landingGear);
+  if (landingGear == nullptr)
+    return 0;
 
-  v1 = *(uint32_t *)(a1 + 56);
-  result = 0;
-  if ( v1 != 0 )
+  int32_t rawWheelCount = **reinterpret_cast<const int32_t *const *>(landingGear + 0x04);
+  int32_t wheelCount = (rawWheelCount != 0) ? rawWheelCount : 16;
+  for (int32_t wheelIndex = 0; wheelIndex < wheelCount; ++wheelIndex)
   {
-    v3 = 0;
-    v4 = **(uint32_t **)(v1 + 4);
-    v5 = 16;
-    if ( v4 != 0 )
-      v5 = **(uint32_t **)(v1 + 4);
-    if ( v5 <= 0 )
-      return 0;
-    while ( 1 )
+    const auto *contactBody = *reinterpret_cast<const PhysicsBody *const *>(landingGear + 120 * wheelIndex + 0x2c);
+    if (contactBody != nullptr)
     {
-      v6 = *(uint32_t *)(v1 + 120 * v3 + 44);
-      if ( v6 != 0 )
-      {
-        if ( (*(uint8_t (**)(uint32_t))(*(uint32_t *)v6 + 224))(*(uint32_t *)(v1 + 120 * v3 + 44)) != 0 )
-          return 1;
-        v4 = **(uint32_t **)(v1 + 4);
-      }
-      ++v3;
-      v7 = 16;
-      if ( v4 != 0 )
-        v7 = v4;
-      if ( v3 >= v7 )
-        return 0;
+      if (contactBody->isGround())
+        return 1;
+      rawWheelCount = **reinterpret_cast<const int32_t *const *>(landingGear + 0x04);
+      wheelCount = (rawWheelCount != 0) ? rawWheelCount : 16;
     }
   }
-  return result;
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -2441,174 +2362,137 @@ int sub_65B360(const void *a1_raw)
 
 // ----------------------------------------------------------------------------
 // Function: sub_65B3F0  (binary VA: 0x65b3f0)
-// Original: sub_65B3F0
+// Original: PhysicsWorld::GetStateManager
 // ----------------------------------------------------------------------------
 int sub_65B3F0(const void *a1_ptr, char *a2)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int v2;
-  size_t v3;
-  size_t v4;
-  size_t v5;
-  int v6;
-  int v7;
-  size_t v8;
-  size_t v9;
-  int v10;
-  int v11;
-  size_t v13;
-  int v14;
-  int v15;
-  const void *v16;
-  int v17;
-  alignas(16) uint32_t v18[7];
+  struct StateManagerTreeNode {
+    uint32_t                    m_color;
+    const StateManagerTreeNode *m_parent;
+    const StateManagerTreeNode *m_left;
+    const StateManagerTreeNode *m_right;
+    G4CowStringSlot             m_key;
+    PhysicsStateManager        *m_value;
+  };
 
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v18), a2, (int)(uintptr_t)(&v17));
-  v2 = *(uint32_t *)(a1 + 156);
-  v14 = a1 + 152;
-  v15 = a1 + 152;
-  if ( v2 != 0 )
+  const auto *self = reinterpret_cast<const PhysicsWorld *>(a1_ptr);
+  G4CowStringSlot lookupKey{nullptr};
+  g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&lookupKey), a2);
+
+  const auto *sentinel = reinterpret_cast<const StateManagerTreeNode *>(&self->m_stateManagers.m_headerColor);
+  const auto *node = static_cast<const StateManagerTreeNode *>(self->m_stateManagers.m_parent);
+  const StateManagerTreeNode *candidate = sentinel;
+  if (node != nullptr)
   {
-    v16 = (const void *)v18[0];
-    v3 = *(uint32_t *)(v18[0] - 12);
-    do
+    const char *lookupData = lookupKey.data;
+    const size_t lookupLen = reinterpret_cast<const uint32_t *>(lookupData)[-3];
+    while (node != nullptr)
     {
-      while ( 1 )
+      const char *nodeKeyData = node->m_key.data;
+      const size_t nodeKeyLen = reinterpret_cast<const uint32_t *>(nodeKeyData)[-3];
+      const size_t minLen = (lookupLen <= nodeKeyLen) ? lookupLen : nodeKeyLen;
+      int cmp = std::memcmp(nodeKeyData, lookupData, minLen);
+      if (cmp == 0)
+        cmp = static_cast<int>(nodeKeyLen - lookupLen);
+      if (cmp >= 0)
       {
-        v4 = *(uint32_t *)(*(uint32_t *)(v2 + 16) - 12);
-        v5 = v4;
-        v13 = v3;
-        if ( v3 <= v4 )
-          v5 = v3;
-        v6 = memcmp(*(const void **)(v2 + 16), v16, v5);
-        v3 = v13;
-        v7 = v4 - v13;
-        if ( v6 == 0 )
-          v6 = v7;
-        if ( v6 < 0 )
-          break;
-        v15 = v2;
-        v2 = *(uint32_t *)(v2 + 8);
-        if ( v2 == 0 )
-          goto LABEL_10;
+        candidate = node;
+        node = node->m_left;
       }
-      v2 = *(uint32_t *)(v2 + 12);
+      else
+      {
+        node = node->m_right;
+      }
     }
-    while ( v2 != 0 );
-LABEL_10:
-    if ( v14 == v15 )
+    if (candidate != sentinel)
     {
-      v15 = a1 + 152;
-    }
-    else
-    {
-      v8 = *(uint32_t *)(*(uint32_t *)(v15 + 16) - 12);
-      v9 = v8;
-      if ( v13 <= v8 )
-        v9 = v13;
-      v10 = memcmp(v16, *(const void **)(v15 + 16), v9);
-      if ( v10 == 0 )
-        v10 = v13 - v8;
-      v11 = a1 + 152;
-      if ( v10 >= 0 )
-        v11 = v15;
-      v15 = v11;
+      const char *candKeyData = candidate->m_key.data;
+      const size_t candKeyLen = reinterpret_cast<const uint32_t *>(candKeyData)[-3];
+      const size_t minLen = (lookupLen <= candKeyLen) ? lookupLen : candKeyLen;
+      int cmp = std::memcmp(lookupData, candKeyData, minLen);
+      if (cmp == 0)
+        cmp = static_cast<int>(lookupLen - candKeyLen);
+      if (cmp < 0)
+        candidate = sentinel;
     }
   }
-  g4_std::string::Destroy(v18);
-  if ( v14 == v15 )
+  g4_std::string::Destroy(reinterpret_cast<uint32_t *>(&lookupKey));
+  if (candidate == sentinel)
     return 0;
-  else
-    return *(uint32_t *)(v15 + 20);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(candidate->m_value));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_65B510  (binary VA: 0x65b510)
-// Original: sub_65B510
+// Original: PhysicsWorld::RemoveStateManager
 // ----------------------------------------------------------------------------
 void sub_65B510(const void *a1_ptr, char *a2)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int v2;
-  size_t v3;
-  size_t v4;
-  size_t v5;
-  int v6;
-  int v7;
-  size_t v8;
-  size_t v9;
-  int v10;
-  int v11;
-  void *v12;
-  char *v13;
-  size_t v14;
-  int v15;
-  const void *v16;
-  int v17;
-  int v18;
-  alignas(16) uint32_t v19[7];
+  struct StateManagerTreeNode {
+    uint32_t              m_color;
+    StateManagerTreeNode *m_parent;
+    StateManagerTreeNode *m_left;
+    StateManagerTreeNode *m_right;
+    G4CowStringSlot       m_key;
+    PhysicsStateManager  *m_value;
+  };
 
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v19), a2, (int)(uintptr_t)(&v18));
-  v15 = a1 + 152;
-  v2 = *(uint32_t *)(a1 + 156);
-  v17 = a1 + 152;
-  if ( v2 != 0 )
+  auto *self = const_cast<PhysicsWorld *>(reinterpret_cast<const PhysicsWorld *>(a1_ptr));
+  G4CowStringSlot lookupKey{nullptr};
+  g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&lookupKey), a2);
+
+  auto *sentinel = reinterpret_cast<StateManagerTreeNode *>(&self->m_stateManagers.m_headerColor);
+  auto *node = static_cast<StateManagerTreeNode *>(self->m_stateManagers.m_parent);
+  StateManagerTreeNode *candidate = sentinel;
+  if (node != nullptr)
   {
-    v16 = (const void *)v19[0];
-    v3 = *(uint32_t *)(v19[0] - 12);
-    do
+    const char *lookupData = lookupKey.data;
+    const size_t lookupLen = reinterpret_cast<const uint32_t *>(lookupData)[-3];
+    while (node != nullptr)
     {
-      while ( 1 )
+      const char *nodeKeyData = node->m_key.data;
+      const size_t nodeKeyLen = reinterpret_cast<const uint32_t *>(nodeKeyData)[-3];
+      const size_t minLen = (lookupLen <= nodeKeyLen) ? lookupLen : nodeKeyLen;
+      int cmp = std::memcmp(nodeKeyData, lookupData, minLen);
+      if (cmp == 0)
+        cmp = static_cast<int>(nodeKeyLen - lookupLen);
+      if (cmp >= 0)
       {
-        v4 = *(uint32_t *)(*(uint32_t *)(v2 + 16) - 12);
-        v5 = v4;
-        v14 = v3;
-        if ( v3 <= v4 )
-          v5 = v3;
-        v6 = memcmp(*(const void **)(v2 + 16), v16, v5);
-        v3 = v14;
-        v7 = v4 - v14;
-        if ( v6 == 0 )
-          v6 = v7;
-        if ( v6 < 0 )
-          break;
-        v17 = v2;
-        v2 = *(uint32_t *)(v2 + 8);
-        if ( v2 == 0 )
-          goto LABEL_10;
+        candidate = node;
+        node = node->m_left;
       }
-      v2 = *(uint32_t *)(v2 + 12);
+      else
+      {
+        node = node->m_right;
+      }
     }
-    while ( v2 != 0 );
-LABEL_10:
-    if ( v17 != v15 )
+    if (candidate != sentinel)
     {
-      v8 = *(uint32_t *)(*(uint32_t *)(v17 + 16) - 12);
-      v9 = v8;
-      if ( v14 <= v8 )
-        v9 = v14;
-      v10 = memcmp(v16, *(const void **)(v17 + 16), v9);
-      v11 = a1 + 152;
-      if ( v10 == 0 )
-        v10 = v14 - v8;
-      if ( v10 >= 0 )
-        v11 = v17;
-      v17 = v11;
+      const char *candKeyData = candidate->m_key.data;
+      const size_t candKeyLen = reinterpret_cast<const uint32_t *>(candKeyData)[-3];
+      const size_t minLen = (lookupLen <= candKeyLen) ? lookupLen : candKeyLen;
+      int cmp = std::memcmp(lookupData, candKeyData, minLen);
+      if (cmp == 0)
+        cmp = static_cast<int>(lookupLen - candKeyLen);
+      if (cmp < 0)
+        candidate = sentinel;
     }
   }
-  g4_std::string::Destroy(v19);
-  if ( v15 != v17 )
+  g4_std::string::Destroy(reinterpret_cast<uint32_t *>(&lookupKey));
+
+  if (candidate != sentinel)
   {
-    v12 = *(void **)(v17 + 20);
-    if ( v12 != nullptr )
+    PhysicsStateManager *manager = candidate->m_value;
+    if (manager != nullptr)
     {
-      sub_6C4E00(*(uint32_t *)(v17 + 20));
-      opDelete(v12);
+      sub_6C4E00(static_cast<int>(reinterpret_cast<uintptr_t>(manager)));
+      opDelete(static_cast<void *>(manager));
     }
-    v13 = (char *)sub_1904AE0(v17, v15);
-    g4_std::string::Destroy(v13 + 16);
-    opDelete(v13);
-    --*(uint32_t *)(a1 + 168);
+    auto *unlinked = reinterpret_cast<StateManagerTreeNode *>(
+        static_cast<uintptr_t>(sub_1904AE0(candidate, sentinel)));
+    g4_std::string::Destroy(reinterpret_cast<uint32_t *>(&unlinked->m_key));
+    opDelete(static_cast<void *>(unlinked));
+    --self->m_stateManagers.m_nodeCount;
   }
 }
 
@@ -2846,44 +2730,40 @@ unsigned int sub_65C070(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_65C1F0  (binary VA: 0x65c1f0)
-// Original: sub_65C1F0
+// Original: TaxiSideMission::clean
 // ----------------------------------------------------------------------------
 void sub_65C1F0(void *a1_raw)
 {
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  uint32_t *v1;
-  int *v2;
-  uint32_t *v3;
-  int v4;
-  int v5;
+  auto *self = reinterpret_cast<TaxiSideMission *>(a1_raw);
 
-  v1 = *(uint32_t **)(a1 + 40);
-  if ( v1 != nullptr )
+  if (self->m_targetZone != nullptr)
   {
-    if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
-    {
-      sub_5B3AF0(&dword_20D4A60);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
-      __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
-    }
-    v2 = nullptr;
-    if ( byte_20D4A64 == 0 )
-      v2 = (int *)(&dword_20D4A60);
-    sub_5D8870((int)(uintptr_t)(v2), v1, 0);
+    GameObjectManager *objMgr = GameObjectManager::GetInstance();
+    sub_5D8870(
+        static_cast<int>(reinterpret_cast<uintptr_t>(objMgr)),
+        static_cast<uint32_t *>(self->m_targetZone),
+        0);
   }
-  v3 = *(uint32_t **)(a1 + 24);
-  *(uint32_t *)(a1 + 40) = 0;
-  if ( v3 != nullptr )
+
+  Character *passenger = self->m_targetCharacter.ptr;
+  self->m_targetZone = nullptr;
+  if (passenger != nullptr)
   {
-    if ( G4_VCALL<int>(v3, 456) != 0 )
+    if (passenger->getVehicle() != nullptr)
     {
-      v4 = v3[468];
-      v5 = v3[469];
-      if ( (v4 & 0x100) != 0 && v4 >= 0 && (v5 & 1) == 0 && (v5 & 4) == 0 && (int)v3[922] > 0 )
-        (*(void (**)(uint32_t, int, uint32_t))(**(uint32_t **)(a1 + 24) + 668))(*(uint32_t *)(a1 + 24), 1, 0);
+      const uint32_t stateFlagsLo = passenger->m_charStateFlagsLo;
+      const uint32_t stateFlagsHi = passenger->m_charStateFlagsHi;
+      if ((stateFlagsLo & 0x100u) != 0
+          && static_cast<int32_t>(stateFlagsLo) >= 0
+          && (stateFlagsHi & 1u) == 0
+          && (stateFlagsHi & 4u) == 0
+          && passenger->m_seatIndex > 0)
+      {
+        self->m_targetCharacter.ptr->triggerExitVehicle(true, false);
+      }
     }
-    (*(void (**)(uint32_t, int, int))(**(uint32_t **)(a1 + 24) + 40))(*(uint32_t *)(a1 + 24), 32, 1);
-    (*(void (**)(uint32_t, int, uint32_t))(**(uint32_t **)(a1 + 24) + 120))(*(uint32_t *)(a1 + 24), 136, 0);
+    self->m_targetCharacter.ptr->SetFlag(32, true);
+    self->m_targetCharacter.ptr->setProperty(136, 0);
   }
 }
 
@@ -2898,59 +2778,35 @@ int sub_65C380(int a1, float *a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_65C620  (binary VA: 0x65c620)
-// Original: sub_65C620
+// Original: DeliverySideMission::dropOff
 // ----------------------------------------------------------------------------
 int sub_65C620(void *a1_raw, float *a2)
 {
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  int v2;
-  int v3;
-  uint32_t *v4;
-  int *v5;
-  float v7;
-  float v8;
-  float v9;
-  union {
-    alignas(8) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u0;
-  float &v10 = _g4_u0._m0;
-  float &v11 = _g4_u0._s1._m;
-  float &v12 = _g4_u0._s2._m;
+  auto *self = reinterpret_cast<DeliverySideMission *>(a1_raw);
+  const auto *playerPos = reinterpret_cast<const G4Vec3f *>(a2);
 
-  v2 = 0;
-  v3 = *(uint32_t *)(a1 + 52);
-  if ( v3 != 0 )
+  if (self->m_targetZone != nullptr)
   {
-    v8 = a2[1];
-    v7 = a2[2];
-    v9 = *a2;
-    (*(void (**)(float *, uint32_t))(*(uint32_t *)v3 + 52))(&v10, (uint32_t)(uintptr_t)(v3));
-    if ( fsqrt(
-           (float)((float)((float)(v8 - v11) * (float)(v8 - v11)) + (float)((float)(v9 - v10) * (float)(v9 - v10)))
-         + (float)((float)(v7 - v12) * (float)(v7 - v12))) <= 50.0 )
+    const auto *targetZone = static_cast<const GameObjectInterface *>(self->m_targetZone);
+    const G4Vec3f zonePos = targetZone->GetPosition();
+    const float dx = playerPos->x - zonePos.x;
+    const float dy = playerPos->y - zonePos.y;
+    const float dz = playerPos->z - zonePos.z;
+    if (fsqrt((dy * dy + dx * dx) + dz * dz) <= 50.0f)
     {
-      v4 = *(uint32_t **)(a1 + 52);
-      if ( v4 != nullptr )
+      if (self->m_targetZone != nullptr)
       {
-        if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
-        {
-          sub_5B3AF0(&dword_20D4A60);
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
-          __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
-        }
-        v5 = nullptr;
-        if ( byte_20D4A64 == 0 )
-          v5 = (int *)(&dword_20D4A60);
-        sub_5D8870((int)(uintptr_t)(v5), v4, 0);
+        GameObjectManager *objMgr = GameObjectManager::GetInstance();
+        sub_5D8870(
+            static_cast<int>(reinterpret_cast<uintptr_t>(objMgr)),
+            static_cast<uint32_t *>(self->m_targetZone),
+            0);
       }
-      *(uint32_t *)(a1 + 52) = 0;
+      self->m_targetZone = nullptr;
       return 1;
     }
   }
-  return v2;
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -12710,186 +12566,167 @@ LABEL_13:
 
 // ----------------------------------------------------------------------------
 // Function: sub_672E60  (binary VA: 0x672e60)
-// Original: sub_672E60
+// Original: PhysicsWorld::RemovePushControl
 // ----------------------------------------------------------------------------
 uint32_t * sub_672E60(void *a1_raw, const void *a2_ptr)
 {
-  int a2 = (int)(uintptr_t)a2_ptr;
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  uint32_t *v2;
-  uint32_t *result;
-  int v4;
-  uint32_t *v5;
+  auto *self = reinterpret_cast<PhysicsWorld *>(a1_raw);
+  const auto *body = reinterpret_cast<const PhysicsBody *>(a2_ptr);
+  auto *entry = static_cast<PhysicsWorld::PushControlEntry *>(self->m_pushControls.m_start);
+  auto *end = static_cast<PhysicsWorld::PushControlEntry *>(self->m_pushControls.m_finish);
 
-  v2 = *(uint32_t **)(a1 + 40);
-  result = *(uint32_t **)(a1 + 44);
-  if ( v2 != result )
+  if (entry != end)
   {
-    while ( a2 != *v2 )
+    while (entry->m_body.ptr != body)
     {
-      v2 += 5;
-      if ( v2 == result )
-        return result;
+      ++entry;
+      if (entry == end)
+        return reinterpret_cast<uint32_t *>(end);
     }
-    if ( v2 + 5 != result )
+
+    if (entry + 1 != end)
     {
-      v4 = -858993459 * (result - (v2 + 5));
-      if ( v4 > 0 )
+      const ptrdiff_t remaining = end - (entry + 1);
+      for (ptrdiff_t i = 0; i < remaining; ++i)
       {
-        do
-        {
-          sub_67E990(v2, v2[5]);
-          --v4;
-          v2[1] = v2[6];
-          v2[2] = v2[7];
-          v2[3] = v2[8];
-          v2[4] = v2[9];
-          v2 += 5;
-        }
-        while ( v4 != 0 );
-        result = *(uint32_t **)(a1 + 44);
+        auto *dst = entry + i;
+        const auto &src = entry[i + 1];
+        sub_67E990(
+            reinterpret_cast<uint32_t *>(&dst->m_body),
+            static_cast<int>(reinterpret_cast<uintptr_t>(src.m_body.ptr)));
+        dst->m_step = src.m_step;
+        dst->m_paramA = src.m_paramA;
+        dst->m_paramB = src.m_paramB;
+        dst->m_bodyTypeMask = src.m_bodyTypeMask;
       }
+      end = static_cast<PhysicsWorld::PushControlEntry *>(self->m_pushControls.m_finish);
     }
-    v5 = result - 5;
-    *(uint32_t *)(a1 + 44) = (uint32_t)(uintptr_t)(v5);
-    return (sub_67E990(v5, 0), (uint32_t *)0);
+
+    auto *last = end - 1;
+    self->m_pushControls.m_finish = last;
+    sub_67E990(reinterpret_cast<uint32_t *>(&last->m_body), 0);
+    return nullptr;
   }
-  return result;
+  return reinterpret_cast<uint32_t *>(end);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_672F00  (binary VA: 0x672f00)
-// Original: sub_672F00
+// Original: PhysicsWorld::SetPushControl
 // ----------------------------------------------------------------------------
 int sub_672F00(uint32_t *a1, const void *a2_ptr, int a3, int a4, int a5, int a6)
 {
-  int a2 = (int)(uintptr_t)a2_ptr;
-  int result;
-  uint32_t *v7;
-  int v8;
-  uint32_t *v9;
-  uint32_t *v10;
-  uint32_t *v11;
-  bool v12;
-  int v13;
-  unsigned int v14;
-  uint32_t *v15;
-  uint32_t *v16;
-  char *v17;
-  char *v18;
-  size_t v19;
-  union { int v20; int v21; uint32_t *v22; };
-  int v23;
-  uint32_t *v24;
-  uint32_t *v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
+  auto *self = reinterpret_cast<PhysicsWorld *>(a1);
+  auto *body = const_cast<PhysicsBody *>(reinterpret_cast<const PhysicsBody *>(a2_ptr));
+  if (body == nullptr)
+    return 0;
 
-  result = 0;
-  v7 = a1;
-  if ( a2 != 0 )
+  float paramA = 0.0f;
+  float paramB = 0.0f;
+  std::memcpy(&paramA, &a3, sizeof(paramA));
+  std::memcpy(&paramB, &a4, sizeof(paramB));
+  const int32_t step = a5;
+  uint32_t bodyTypeMask = static_cast<uint32_t>(a6);
+  if (bodyTypeMask == 0)
+    bodyTypeMask = body->GetType();
+
+  auto *begin = static_cast<PhysicsWorld::PushControlEntry *>(self->m_pushControls.m_start);
+  auto *end = static_cast<PhysicsWorld::PushControlEntry *>(self->m_pushControls.m_finish);
+  for (auto *entry = begin; entry != end; ++entry)
   {
-    v8 = a6;
-    if ( a6 == 0 )
-      v8 = G4_VCALL<int>(a2, 8);
-    v9 = (uint32_t *)a1[10];
-    v10 = (uint32_t *)a1[11];
-    if ( v9 == v10 )
+    if (entry->m_body.ptr == body)
     {
-LABEL_10:
-      v20 = v8;
-      v26 = 0;
-      sub_67E990(&v26, 0);
-      sub_67E990(&v26, a2);
-      v11 = (uint32_t *)a1[11];
-      v28 = a3;
-      v12 = v11 == (uint32_t *)a1[12];
-      v27 = a5;
-      v30 = v20;
-      v29 = a4;
-      if ( v12 )
-      {
-        v23 = 5;
-        v14 = -858993459 * (((int32_t)((int)(uintptr_t)(v11) - a1[10])) >> 2);
-        if ( v14 != 0 )
-        {
-          if ( v14 > 2 * v14 || (unsigned int)(-1717986918 * (((int32_t)((int)(uintptr_t)(v11) - a1[10])) >> 2)) > 0xCCCCCCC )
-            v23 = -4;
-          else
-            v23 = 2 * (((int32_t)((int)(uintptr_t)(v11) - a1[10])) >> 2);
-        }
-        v21 = -858993459 * (((int32_t)((int)(uintptr_t)(v11) - a1[10])) >> 2);
-        v24 = (uint32_t *)opNew(v23 * 4);
-        v15 = &v24[5 * v21];
-        if ( v15 != nullptr )
-        {
-          *v15 = 0;
-          v22 = &v24[5 * v21];
-          sub_67E990(v15, v26);
-          v22[1] = v27;
-          v22[2] = v28;
-          v22[3] = v29;
-          v22[4] = v30;
-        }
-        v16 = sub_6722E0((uint32_t *)a1[10], v11, v24);
-        v25 = sub_6722E0(v11, (uint32_t *)a1[11], v16 + 5);
-        v17 = (char *)a1[10];
-        if ( (char *)a1[11] != v17 )
-        {
-          v18 = (char *)a1[11];
-          do
-          {
-            v19 = (size_t)v17;
-            v17 += 20;
-            sub_67E990(v19, 0);
-          }
-          while ( v18 != v17 );
-          v7 = a1;
-          v17 = (char *)a1[10];
-        }
-        if ( v17 != nullptr )
-          opDelete(v17);
-        v7[10] = (uint32_t)(uintptr_t)(v24);
-        v7[11] = (uint32_t)(uintptr_t)(v25);
-        v7[12] = (uint32_t)(uintptr_t)(&v24[v23]);
-      }
-      else
-      {
-        v13 = 0;
-        if ( v11 != nullptr )
-        {
-          *v11 = 0;
-          sub_67E990(v11, v26);
-          v11[1] = v27;
-          v11[2] = v28;
-          v11[3] = v29;
-          v11[4] = v30;
-          v13 = a1[11];
-        }
-        a1[11] = v13 + 20;
-      }
-      sub_67E990(&v26, 0);
-      return 1;
-    }
-    else
-    {
-      while ( a2 != *v9 )
-      {
-        v9 += 5;
-        if ( v10 == v9 )
-          goto LABEL_10;
-      }
-      v9[2] = a3;
-      v9[4] = v8;
-      v9[1] = a5;
-      v9[3] = a4;
+      entry->m_step = step;
+      entry->m_paramA = paramA;
+      entry->m_paramB = paramB;
+      entry->m_bodyTypeMask = bodyTypeMask;
       return 1;
     }
   }
-  return result;
+
+  PhysicsWorld::PushControlEntry newEntry{};
+  newEntry.m_body.ptr = nullptr;
+  sub_67E990(reinterpret_cast<uint32_t *>(&newEntry.m_body), 0);
+  sub_67E990(
+      reinterpret_cast<uint32_t *>(&newEntry.m_body),
+      static_cast<int>(reinterpret_cast<uintptr_t>(body)));
+  newEntry.m_step = step;
+  newEntry.m_paramA = paramA;
+  newEntry.m_paramB = paramB;
+  newEntry.m_bodyTypeMask = bodyTypeMask;
+
+  auto *finish = static_cast<PhysicsWorld::PushControlEntry *>(self->m_pushControls.m_finish);
+  auto *endOfStorage = static_cast<PhysicsWorld::PushControlEntry *>(self->m_pushControls.m_endOfStorage);
+  if (finish == endOfStorage)
+  {
+    auto *oldStart = static_cast<PhysicsWorld::PushControlEntry *>(self->m_pushControls.m_start);
+    const size_t oldCount = static_cast<size_t>(finish - oldStart);
+    size_t newBytes = sizeof(PhysicsWorld::PushControlEntry);
+    if (oldCount != 0)
+    {
+      const size_t doubled = oldCount * 2;
+      if (oldCount > doubled || doubled > static_cast<size_t>(0xCCCCCCC))
+        newBytes = static_cast<size_t>(-16);
+      else
+        newBytes = doubled * sizeof(PhysicsWorld::PushControlEntry);
+    }
+
+    auto *newStart = reinterpret_cast<PhysicsWorld::PushControlEntry *>(
+        static_cast<uintptr_t>(opNew(newBytes)));
+    auto *insertSlot = &newStart[oldCount];
+    if (insertSlot != nullptr)
+    {
+      insertSlot->m_body.ptr = nullptr;
+      sub_67E990(
+          reinterpret_cast<uint32_t *>(&insertSlot->m_body),
+          static_cast<int>(reinterpret_cast<uintptr_t>(newEntry.m_body.ptr)));
+      insertSlot->m_step = newEntry.m_step;
+      insertSlot->m_paramA = newEntry.m_paramA;
+      insertSlot->m_paramB = newEntry.m_paramB;
+      insertSlot->m_bodyTypeMask = newEntry.m_bodyTypeMask;
+    }
+
+    auto *copiedPrefixEnd = reinterpret_cast<PhysicsWorld::PushControlEntry *>(
+        sub_6722E0(
+            reinterpret_cast<uint32_t *>(oldStart),
+            reinterpret_cast<uint32_t *>(finish),
+            reinterpret_cast<uint32_t *>(newStart)));
+    auto *newFinish = reinterpret_cast<PhysicsWorld::PushControlEntry *>(
+        sub_6722E0(
+            reinterpret_cast<uint32_t *>(finish),
+            reinterpret_cast<uint32_t *>(self->m_pushControls.m_finish),
+            reinterpret_cast<uint32_t *>(copiedPrefixEnd + 1)));
+
+    auto *destroyStart = static_cast<PhysicsWorld::PushControlEntry *>(self->m_pushControls.m_start);
+    auto *destroyEnd = static_cast<PhysicsWorld::PushControlEntry *>(self->m_pushControls.m_finish);
+    for (auto *it = destroyStart; it != destroyEnd; ++it)
+      sub_67E990(reinterpret_cast<uint32_t *>(&it->m_body), 0);
+    if (destroyStart != nullptr)
+      opDelete(static_cast<void *>(destroyStart));
+
+    self->m_pushControls.m_start = newStart;
+    self->m_pushControls.m_finish = newFinish;
+    self->m_pushControls.m_endOfStorage = reinterpret_cast<uint8_t *>(newStart) + newBytes;
+  }
+  else
+  {
+    if (finish != nullptr)
+    {
+      finish->m_body.ptr = nullptr;
+      sub_67E990(
+          reinterpret_cast<uint32_t *>(&finish->m_body),
+          static_cast<int>(reinterpret_cast<uintptr_t>(newEntry.m_body.ptr)));
+      finish->m_step = newEntry.m_step;
+      finish->m_paramA = newEntry.m_paramA;
+      finish->m_paramB = newEntry.m_paramB;
+      finish->m_bodyTypeMask = newEntry.m_bodyTypeMask;
+      finish = static_cast<PhysicsWorld::PushControlEntry *>(self->m_pushControls.m_finish);
+    }
+    self->m_pushControls.m_finish = finish + 1;
+  }
+
+  sub_67E990(reinterpret_cast<uint32_t *>(&newEntry.m_body), 0);
+  return 1;
 }
 
 // ----------------------------------------------------------------------------
@@ -13040,121 +12877,48 @@ LABEL_5:
 
 // ----------------------------------------------------------------------------
 // Function: sub_6740F0  (binary VA: 0x6740f0)
-// Original: sub_6740F0
+// Original: PhysicsWorld::AddBody
 // ----------------------------------------------------------------------------
 void sub_6740F0(int *a1, const void *a2_ptr)
 {
-  int a2 = (int)(uintptr_t)a2_ptr;
-  char *v2;
-  int v3;
-  int v4;
-  char *v5;
-  char *v6;
-  char *v7;
-  int v8;
-  char *v9;
-  uint32_t v10[4];
-
-  if ( a2 == 0 )
+  auto *self = reinterpret_cast<PhysicsWorld *>(a1);
+  auto *body = const_cast<PhysicsBody *>(reinterpret_cast<const PhysicsBody *>(a2_ptr));
+  if (body == nullptr)
     return;
-  v9 = (char *)a1[20];
-  v2 = (char *)a1[19];
-  v3 = (v9 - v2) >> 4;
-  v4 = (v9 - v2) >> 2;
-  if ( v3 <= 0 )
+
+  auto *begin = static_cast<G4Handle<PhysicsBody> *>(self->m_bodies.m_start);
+  auto *end = static_cast<G4Handle<PhysicsBody> *>(self->m_bodies.m_finish);
+  for (auto *it = begin; it != end; ++it)
   {
-    v5 = (char *)a1[19];
-LABEL_14:
-    if ( v4 != 2 )
+    if (it->ptr == body)
+      return;
+  }
+
+  G4Handle<PhysicsBody> tempHandle{nullptr};
+  sub_67E990(
+      reinterpret_cast<uint32_t *>(&tempHandle),
+      static_cast<int>(reinterpret_cast<uintptr_t>(body)));
+  auto *finish = static_cast<G4Handle<PhysicsBody> *>(self->m_bodies.m_finish);
+  if (finish == static_cast<G4Handle<PhysicsBody> *>(self->m_bodies.m_endOfStorage))
+  {
+    sub_672BB0(
+        reinterpret_cast<int *>(&self->m_bodies),
+        reinterpret_cast<char *>(finish),
+        reinterpret_cast<uint32_t *>(&tempHandle));
+  }
+  else
+  {
+    if (finish != nullptr)
     {
-      if ( v4 != 3 )
-      {
-        if ( v4 != 1 )
-        {
-          v5 = (char *)a1[20];
-          goto LABEL_18;
-        }
-LABEL_26:
-        if ( *(uint32_t *)v5 != a2 )
-        {
-LABEL_27:
-          v10[0] = 0;
-          sub_67E990(v10, a2);
-          v7 = (char *)a1[20];
-          if ( v7 == (char *)a1[21] )
-          {
-            sub_672BB0(a1 + 19, v7, v10);
-          }
-          else
-          {
-            v8 = 0;
-            if ( v7 != nullptr )
-            {
-              *(uint32_t *)v7 = 0;
-              sub_67E990(v7, v10[0]);
-              v8 = a1[20];
-            }
-            a1[20] = v8 + 4;
-          }
-          sub_67E990(v10, 0);
-          return;
-        }
-LABEL_18:
-        if ( v9 != v5 )
-          return;
-        goto LABEL_27;
-      }
-      if ( *(uint32_t *)v5 == a2 )
-        goto LABEL_18;
-      v5 += 4;
+      finish->ptr = nullptr;
+      sub_67E990(
+          reinterpret_cast<uint32_t *>(finish),
+          static_cast<int>(reinterpret_cast<uintptr_t>(tempHandle.ptr)));
+      finish = static_cast<G4Handle<PhysicsBody> *>(self->m_bodies.m_finish);
     }
-    if ( *(uint32_t *)v5 == a2 )
-      goto LABEL_18;
-    v5 += 4;
-    goto LABEL_26;
+    self->m_bodies.m_finish = finish + 1;
   }
-  if ( *(uint32_t *)v2 == a2 )
-  {
-    v5 = (char *)a1[19];
-    goto LABEL_18;
-  }
-  if ( *((uint32_t *)v2 + 1) == a2 )
-  {
-    v5 = v2 + 4;
-    goto LABEL_18;
-  }
-  if ( *((uint32_t *)v2 + 2) == a2 )
-  {
-    v5 = v2 + 8;
-    goto LABEL_18;
-  }
-  if ( *((uint32_t *)v2 + 3) == a2 )
-  {
-    v5 = v2 + 12;
-    goto LABEL_18;
-  }
-  v5 = (char *)a1[19];
-  do
-  {
-    v5 += 16;
-    if ( --v3 == 0 )
-    {
-      v4 = (v9 - v5) >> 2;
-      goto LABEL_14;
-    }
-    if ( *(uint32_t *)v5 == a2 )
-      goto LABEL_18;
-    v6 = v5 + 4;
-    if ( *((uint32_t *)v5 + 1) == a2 )
-      break;
-    v6 = v5 + 8;
-    if ( *((uint32_t *)v5 + 2) == a2 )
-      break;
-    v6 = v5 + 12;
-  }
-  while ( *((uint32_t *)v5 + 3) != a2 );
-  if ( v9 == v6 )
-    goto LABEL_27;
+  sub_67E990(reinterpret_cast<uint32_t *>(&tempHandle), 0);
 }
 
 // ----------------------------------------------------------------------------
@@ -13286,190 +13050,97 @@ void sub_674790(char *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_674800  (binary VA: 0x674800)
-// Original: sub_674800
+// Original: PhysicsWorld::FlushPhysicsBodyLists
 // ----------------------------------------------------------------------------
 uint32_t * sub_674800(int *a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  uint32_t *v9;
-  uint32_t *result;
-  int v11;
-  int *v12;
-  char *v13;
-  int v14;
-  char *v15;
-  int v16;
-  char *v17;
-  int v18;
-  uint32_t *v19;
-  uint32_t *v20;
-  union { int v21; int v22; int v23; uint32_t *v24; };
-  union { int v25; int v26; int v27; };
-  union { int v28; int v29; int v30; int v31; };
-  int v32;
-  alignas(8) int v33;
-  uint32_t v34[4];
+  auto *self = reinterpret_cast<PhysicsWorld *>(a1);
 
-  v1 = a1[26];
-  v28 = a1[25];
-  if ( v28 != v1 )
-  {
-    v2 = a1[25];
-    do
+  auto clearBodyList = [](G4VectorRaw &list) {
+    auto *begin = static_cast<G4Handle<PhysicsBody> *>(list.m_start);
+    auto *end = static_cast<G4Handle<PhysicsBody> *>(list.m_finish);
+    for (auto *it = begin; it != end; ++it)
+      sub_67E990(reinterpret_cast<uint32_t *>(it), 0);
+    list.m_finish = begin;
+  };
+
+  auto appendBodyHandle = [](G4VectorRaw &list, PhysicsBody *body) {
+    G4Handle<PhysicsBody> tempHandle{nullptr};
+    sub_67E990(
+        reinterpret_cast<uint32_t *>(&tempHandle),
+        static_cast<int>(reinterpret_cast<uintptr_t>(body)));
+    auto *finish = static_cast<G4Handle<PhysicsBody> *>(list.m_finish);
+    if (finish == static_cast<G4Handle<PhysicsBody> *>(list.m_endOfStorage))
     {
-      v21 = v2;
-      v2 += 4;
-      sub_67E990(v21, 0);
-    }
-    while ( v1 != v2 );
-  }
-  v3 = a1[28];
-  v4 = a1[29];
-  a1[26] = v28;
-  v29 = v3;
-  if ( v3 != v4 )
-  {
-    v5 = v3;
-    do
-    {
-      v22 = v5;
-      v5 += 4;
-      sub_67E990(v22, 0);
-    }
-    while ( v4 != v5 );
-  }
-  v6 = a1[22];
-  v7 = a1[23];
-  a1[29] = v29;
-  v30 = v6;
-  if ( v6 != v7 )
-  {
-    v8 = v6;
-    do
-    {
-      v23 = v8;
-      v8 += 4;
-      sub_67E990(v23, 0);
-    }
-    while ( v7 != v8 );
-  }
-  v9 = (uint32_t *)a1[19];
-  a1[23] = v30;
-LABEL_11:
-  for ( result = (uint32_t *)a1[20]; result != v9; result = (uint32_t *)a1[20] )
-  {
-    v11 = *v9;
-    if ( *v9 == 0 )
-    {
-      if ( result != v9 + 1 )
-      {
-        v31 = result - (v9 + 1);
-        if ( v31 > 0 )
-        {
-          v19 = v9;
-          do
-          {
-            v24 = v19;
-            v27 = v19[1];
-            ++v19;
-            sub_67E990(v24, v27);
-            --v31;
-          }
-          while ( v31 != 0 );
-          result = (uint32_t *)a1[20];
-        }
-      }
-      v20 = result - 1;
-      a1[20] = (int)(uintptr_t)(v20);
-      sub_67E990(v20, 0);
-      goto LABEL_11;
-    }
-    if ( ((*(int (**)(uint32_t))(*(uint32_t *)v11 + 8))(*v9) & 0x3F8) != 0 )
-    {
-      v25 = v11;
-      v32 = 0;
-      v12 = &v32;
-      sub_67E990(&v32, v25);
-      v13 = (char *)a1[26];
-      if ( v13 == (char *)a1[27] )
-      {
-        sub_672BB0(a1 + 25, v13, &v32);
-      }
-      else
-      {
-        v14 = 0;
-        if ( v13 != nullptr )
-        {
-          *(uint32_t *)v13 = 0;
-          sub_67E990(v13, v32);
-          v14 = a1[26];
-        }
-        a1[26] = v14 + 4;
-      }
+      sub_672BB0(
+          reinterpret_cast<int *>(&list),
+          reinterpret_cast<char *>(finish),
+          reinterpret_cast<uint32_t *>(&tempHandle));
     }
     else
     {
-      if ( (G4_VCALL<int>(v11, 8) & 4) == 0 )
+      if (finish != nullptr)
       {
-        if ( (G4_VCALL<int>(v11, 8) & 2) != 0
-          && G4_VCALL<uint8_t>(v11, 224) != 0
-          && (G4_VCALL<int>(v11, 44) & 0x1F) != 0xA )
-        {
-          v34[0] = 0;
-          sub_67E990(v34, v11);
-          v17 = (char *)a1[23];
-          if ( v17 == (char *)a1[24] )
-          {
-            sub_672BB0(a1 + 22, v17, v34);
-          }
-          else
-          {
-            v18 = 0;
-            if ( v17 != nullptr )
-            {
-              *(uint32_t *)v17 = 0;
-              sub_67E990(v17, v34[0]);
-              v18 = a1[23];
-            }
-            a1[23] = v18 + 4;
-          }
-          sub_67E990(v34, 0);
-        }
-        goto LABEL_19;
+        finish->ptr = nullptr;
+        sub_67E990(
+            reinterpret_cast<uint32_t *>(finish),
+            static_cast<int>(reinterpret_cast<uintptr_t>(tempHandle.ptr)));
+        finish = static_cast<G4Handle<PhysicsBody> *>(list.m_finish);
       }
-      v26 = v11;
-      v33 = 0;
-      v12 = &v33;
-      sub_67E990(&v33, v26);
-      v15 = (char *)a1[29];
-      if ( v15 == (char *)a1[30] )
-      {
-        sub_672BB0(a1 + 28, v15, &v33);
-      }
-      else
-      {
-        v16 = 0;
-        if ( v15 != nullptr )
-        {
-          *(uint32_t *)v15 = 0;
-          sub_67E990(v15, v33);
-          v16 = a1[29];
-        }
-        a1[29] = v16 + 4;
-      }
+      list.m_finish = finish + 1;
     }
-    sub_67E990(v12, 0);
-LABEL_19:
-    ++v9;
+    sub_67E990(reinterpret_cast<uint32_t *>(&tempHandle), 0);
+  };
+
+  clearBodyList(self->m_bodiesToAdd);
+  clearBodyList(self->m_bodiesToRemove);
+  clearBodyList(self->m_groundBodies);
+
+  auto *bodyIt = static_cast<G4Handle<PhysicsBody> *>(self->m_bodies.m_start);
+  auto *bodyEnd = static_cast<G4Handle<PhysicsBody> *>(self->m_bodies.m_finish);
+  while (bodyIt != bodyEnd)
+  {
+    PhysicsBody *body = bodyIt->ptr;
+    if (body == nullptr)
+    {
+      if (bodyIt + 1 != bodyEnd)
+      {
+        const ptrdiff_t remaining = bodyEnd - (bodyIt + 1);
+        for (ptrdiff_t i = 0; i < remaining; ++i)
+        {
+          sub_67E990(
+              reinterpret_cast<uint32_t *>(bodyIt + i),
+              static_cast<int>(reinterpret_cast<uintptr_t>(bodyIt[i + 1].ptr)));
+        }
+        bodyEnd = static_cast<G4Handle<PhysicsBody> *>(self->m_bodies.m_finish);
+      }
+      auto *last = bodyEnd - 1;
+      self->m_bodies.m_finish = last;
+      sub_67E990(reinterpret_cast<uint32_t *>(last), 0);
+      bodyEnd = static_cast<G4Handle<PhysicsBody> *>(self->m_bodies.m_finish);
+      continue;
+    }
+
+    const uint32_t bodyType = body->GetType();
+    if ((bodyType & 0x3F8u) != 0)
+    {
+      appendBodyHandle(self->m_bodiesToAdd, body);
+    }
+    else if ((bodyType & 4u) != 0)
+    {
+      appendBodyHandle(self->m_bodiesToRemove, body);
+    }
+    else if ((bodyType & 2u) != 0
+             && body->isGround()
+             && (body->getCollisionFilterInfo() & 0x1Fu) != 0xAu)
+    {
+      appendBodyHandle(self->m_groundBodies, body);
+    }
+
+    ++bodyIt;
+    bodyEnd = static_cast<G4Handle<PhysicsBody> *>(self->m_bodies.m_finish);
   }
-  return result;
+  return reinterpret_cast<uint32_t *>(bodyEnd);
 }
 
 // ----------------------------------------------------------------------------
@@ -14177,86 +13848,54 @@ void sub_678D70(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_679FC0  (binary VA: 0x679fc0)
-// Original: sub_679FC0
+// Original: PhysicsWorld::Update
 // ----------------------------------------------------------------------------
 void sub_679FC0(int *a1, int a2, char a3)
 {
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  union {
-    alignas(16) uint8_t _g4_raw[12];
-    int _m0;
-    struct { uint8_t _p[4]; uint32_t *_m; } _s1;
-    struct { uint8_t _p[8]; uint32_t *_m; } _s2;
-  } _g4_u0;
-  int &v8 = _g4_u0._m0;
-  uint32_t *&v9 = _g4_u0._s1._m;
-  uint32_t *&v10 = _g4_u0._s2._m;
+  auto *self = reinterpret_cast<PhysicsWorld *>(a1);
+  (void)a2;
 
-  if ( a3 == 0 )
-    goto LABEL_18;
-  v3 = (uint32_t *)a1[31];
-  v4 = (uint32_t *)a1[32];
-  v5 = nullptr;
-  v8 = 0;
-  v9 = nullptr;
-  v10 = nullptr;
-  if ( v3 == v4 )
-    goto LABEL_16;
-  do
+  if (a3 != 0)
   {
-    while ( *(uint8_t *)(*v3 + 32) == 0 )
+    G4VectorRaw inactiveExplosions{nullptr, nullptr, nullptr};
+    auto **expIt = static_cast<PhysicsExplosion **>(self->m_explosions.m_start);
+    while (expIt != static_cast<PhysicsExplosion **>(self->m_explosions.m_finish))
     {
-LABEL_4:
-      if ( ++v3 == v4 )
-        goto LABEL_11;
-    }
-    if ( G4_VCALL<uint8_t>(*v3, 16) != 0 )
-      goto LABEL_20;
-    if ( v9 == v10 )
-    {
-      g4_std::vector_PhysicsExplosion_cda1d1::M_insert_aux((int)(uintptr_t)(&v8), v9, (int)(uintptr_t)(v3));
-LABEL_20:
-      v4 = (uint32_t *)a1[32];
-      goto LABEL_4;
-    }
-    v6 = nullptr;
-    if ( v9 != nullptr )
-    {
-      *v9 = *v3;
-      v6 = v9;
-    }
-    v4 = (uint32_t *)a1[32];
-    ++v3;
-    v9 = v6 + 1;
-  }
-  while ( v3 != v4 );
-LABEL_11:
-  v5 = (uint32_t *)v8;
-  if ( v9 != (uint32_t *)v8 )
-  {
-    do
-    {
-      if ( *v5 != 0 )
+      PhysicsExplosion *explosion = *expIt;
+      if (explosion->m_activeFlag20 && !explosion->IsActive())
       {
-        v7 = v5;
-        G4_VCALL<void>(*v5, 4);
-        v5 = v7;
+        auto **finish = static_cast<PhysicsExplosion **>(inactiveExplosions.m_finish);
+        if (finish == static_cast<PhysicsExplosion **>(inactiveExplosions.m_endOfStorage))
+        {
+          g4_std::vector_PhysicsExplosion_cda1d1::M_insert_aux(
+              static_cast<int>(reinterpret_cast<uintptr_t>(&inactiveExplosions)),
+              reinterpret_cast<char *>(finish),
+              reinterpret_cast<int *>(expIt));
+        }
+        else
+        {
+          if (finish != nullptr)
+            *finish = explosion;
+          inactiveExplosions.m_finish = finish + 1;
+        }
       }
-      *v5++ = 0;
+      ++expIt;
     }
-    while ( v5 != v9 );
-    v5 = (uint32_t *)v8;
+
+    auto **delBegin = static_cast<PhysicsExplosion **>(inactiveExplosions.m_start);
+    auto **delEnd = static_cast<PhysicsExplosion **>(inactiveExplosions.m_finish);
+    for (auto **it = delBegin; it != delEnd; ++it)
+    {
+      if (*it != nullptr)
+        delete *it;
+      *it = nullptr;
+    }
+
+    ++self->m_frameCount;
+    if (delBegin != nullptr)
+      opDelete(static_cast<void *>(delBegin));
   }
-LABEL_16:
-  ++a1[7];
-  if ( v5 != nullptr )
-    opDelete(v5);
-LABEL_18:
-  sub_678D70(a1[3]);
+  sub_678D70(static_cast<int>(reinterpret_cast<uintptr_t>(self->m_streamer)));
 }
 
 // ----------------------------------------------------------------------------

@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <cstdint>
 
+struct Character;
 struct Vehicle;
 
 // ============================================================================
@@ -40,7 +41,7 @@ public:
     int32_t           m_timerMs;   // +0x0c (init -9999)
     float             m_moneyAcc;  // +0x10
     int32_t           m_endReason; // +0x14 (0=none, 1=win, 2=timeout)
-    G4Handle<Vehicle> m_vehicle;   // +0x18 (reset via sub_671130)
+    G4Handle<Character> m_targetCharacter; // +0x18 (reset via sub_671130)
     bool              m_isActive;  // +0x1c (init false; +3 pad)
     int32_t           m_subStep;   // +0x20
     G4CowStringSlot   m_goalText;  // +0x24

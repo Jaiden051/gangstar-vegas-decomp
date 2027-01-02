@@ -212,14 +212,14 @@ public:
     int32_t         m_phase;           // +0x08 (1=Day, 3=Night)
     G4UInt64Raw     m_currentTimeMs;   // +0x0c..+0x13 (init 27000000 ms)
     G4UInt64Raw     m_previousTimeMs;  // +0x14..+0x1b (init 26999999 ms)
-    G4UInt64Raw     m_timeMs1C;        // +0x1c..+0x23
-    G4UInt64Raw     m_timeMs24;        // +0x24..+0x2b
-    float           m_timeScale;       // +0x2c (init 1.0f)
-    bool            m_flag30;          // +0x30 (init false)
-    bool            m_needLightUpdate; // +0x31
-    bool            m_flag32;          // +0x32 (init false)
-    bool            m_flag33;          // +0x33 (init false)
-    float           m_field34;         // +0x34 (init 0.0f)
+    G4UInt64Raw     m_scaledDeltaTimeMs; // +0x1c..+0x23
+    G4UInt64Raw     m_rawDeltaTimeMs;    // +0x24..+0x2b
+    float           m_timeScale;         // +0x2c (init 1.0f)
+    bool            m_isPaused;          // +0x30 (init false)
+    bool            m_needLightUpdate;   // +0x31
+    bool            m_flag32;            // +0x32 (init false)
+    bool            m_useFixedHour;      // +0x33 (init false)
+    float           m_fixedHour;         // +0x34 (init 0.0f)
     uint32_t        m_field38;         // +0x38
     uint32_t        m_field3C;         // +0x3c (init 0)
     bool            m_flag40;          // +0x40 (init false)
@@ -237,7 +237,7 @@ public:
     void           *m_nodeD4;          // +0xd4 (intrusive_ptr)
     uint32_t        m_fieldD8;         // +0xd8 (init 0)
     bool            m_flagDC;          // +0xdc (init false)
-    bool            m_isInitialized;   // +0xdd
+    bool            m_forceUpdateOnce;   // +0xdd
     uint32_t        m_fieldE0[3];      // +0xe0..+0xeb (init 0)
     int32_t         m_fieldEC;         // +0xec (init -1)
     int32_t         m_fieldF0;         // +0xf0 (init -1)

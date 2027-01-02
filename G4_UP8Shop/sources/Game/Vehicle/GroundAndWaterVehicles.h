@@ -43,9 +43,34 @@ struct Car : public Vehicle {
 
     uint32_t               m_carField9E8;                           // +0x9e8
     G4VoxEmitterHandleFull m_carEmitter9EC;                         // +0x9ec..+0xa0b (4 mod 8! MUST remain align 4)
-    uint32_t               m_physicsCarCInfo[496];                  // +0xa0c..+0x11cb (1984B sub_8B4140, 4 mod 8!)
-    uint32_t               m_carData11CC[554];                      // +0x11cc..+0x1a73
-    float                  m_vfxFlyingParticlesHitEnergyThreshold;  // +0x1a74
+    uint32_t                 m_physicsCarCInfo[496];                  // +0xa0c..+0x11cb (1984B sub_8B4140, 4 mod 8!)
+    float                    m_jumpAngularDamping;                    // +0x11cc (0.5f)
+    float                    m_jumpAngularStrength;                   // +0x11d0 (1.0f)
+    uint32_t                 m_driftHandlingData[214];                // +0x11d4..+0x152b (drift overrides)
+    uint32_t                 m_burnoutHandlingData[215];              // +0x152c..+0x1887 (burnout overrides)
+    G4VehicleCollisionFilter m_collisionFront;                        // +0x1888..+0x18f7 (0x70 B)
+    uint32_t                 m_carField18F8[30];                      // +0x18f8..+0x196f (0x78 B)
+    G4VehicleCollisionFilter m_collisionBack;                         // +0x1970..+0x19df (0x70 B)
+    G4CowStringSlot          m_physicsFile;                           // +0x19e0 ("PhysicsFile")
+    G4CowStringSlot          m_vehicleName;                           // +0x19e4 ("vehicleName")
+    float                    m_extraGravityWs;                        // +0x19e8 (-10.0f)
+    float                    m_maxSpeedFullSteeringAngle;             // +0x19ec (70.0f)
+    float                    m_maxSteeringAngle;                      // +0x19f0 (35.0f)
+    float                    m_hardpointHeight[4];                    // +0x19f4..+0x1a03 (0.4f)
+    uint32_t                 m_carField1A04[4];                       // +0x1a04..+0x1a13
+    float                    m_wheelWidthPercent[4];                  // +0x1a14..+0x1a23 (0.5f)
+    uint32_t                 m_carField1A24[4];                       // +0x1a24..+0x1a33
+    bool                     m_wheelsCollideWithWater;                // +0x1a34
+    uint8_t                  m_carPad1A35[3];                         // +0x1a35..+0x1a37
+    int32_t                  m_vfxExhaustPipeId;                      // +0x1a38 (-1)
+    float                    m_vfxExhaustPipeSpeedThreshold;          // +0x1a3c (5.0f)
+    uint32_t                 m_carField1A40[3];                       // +0x1a40..+0x1a4b
+    int32_t                  m_vfxFlyingParticlesId;                  // +0x1a4c (-1)
+    float                    m_vfxFlyingParticlesAccelerationThreshold; // +0x1a50 (20.0f)
+    float                    m_vfxFlyingParticlesSpeedThreshold;      // +0x1a54 (100.0f)
+    uint32_t                 m_carField1A58[6];                       // +0x1a58..+0x1a6f
+    int32_t                  m_vfxFlyingParticlesHitId;               // +0x1a70 (-1)
+    float                    m_vfxFlyingParticlesHitEnergyThreshold;  // +0x1a74
     uint32_t               m_carTail1A78[4];                        // +0x1a78..+0x1a87 (dsize == 0x1a88)
 };
 
@@ -116,9 +141,43 @@ struct Boat : public Vehicle {
     G4VoxEmitterHandleFull m_boatEmitter9F4;                        // +0x9f4..+0xa13 (4 mod 8! MUST remain align 4)
     G4VehicleRotorData64   m_boatPropeller0;                        // +0xa14..+0xa53 (64B sub_86AA60)
     G4VehicleRotorData64   m_boatPropeller1;                        // +0xa54..+0xa93 (64B sub_86AA60)
-    uint32_t               m_boatFieldA94;                          // +0xa94
-    uint32_t               m_physicsBoatCInfo[496];                 // +0xa98..+0x1257 (1984B sub_8B4140)
-    uint32_t               m_boatData1258[62];                      // +0x1258..+0x134f
-    G4Handle<LevelObject>  m_boatHandle1350;                        // +0x1350
-    uint32_t               m_boatTail1354[5];                       // +0x1354..+0x1367 (dsize == 0x1368)
+    float                    m_waterHeightOffset;                     // +0xa94 (XML "WaterHeightOffset")
+    uint32_t                 m_physicsBoatCInfo[496];                 // +0xa98..+0x1257 (1984B sub_8B4140)
+    uint32_t                 m_boatField1258;                         // +0x1258
+    float                    m_vehicleTopSpeed;                       // +0x125c
+    float                    m_onWaterForwardAcceleration;            // +0x1260
+    float                    m_onWaterBackwardAcceleration;           // +0x1264
+    float                    m_onWaterTurnAccelerationAtLowSpeed;     // +0x1268
+    float                    m_onWaterTurnAccelerationAtHighSpeed;    // +0x126c
+    float                    m_onWaterTurnMinimalSpeed;               // +0x1270
+    float                    m_onWaterRollAccelerationAtLowSpeed;     // +0x1274
+    float                    m_onWaterRollAccelerationAtHighSpeed;    // +0x1278
+    float                    m_onWaterRollMaxAngle;                   // +0x127c
+    float                    m_onWaterRollPaddingAngle;               // +0x1280
+    float                    m_onWaterDragAirResistance;              // +0x1284
+    float                    m_onWaterDragSideCoef;                   // +0x1288
+    float                    m_onWaterDragUpCoef;                     // +0x128c
+    float                    m_onWaterDragRearCoef;                   // +0x1290
+    float                    m_onWaterDragInverse;                    // +0x1294
+    float                    m_onWaterCentripetalYawRadius;           // +0x1298
+    uint32_t                 m_boatField129C;                         // +0x129c
+    float                    m_inAirTurnAcceleration;                 // +0x12a0
+    float                    m_inAirRollMaxAngle;                     // +0x12a4
+    float                    m_inAirRollMaxVelocity;                  // +0x12a8
+    float                    m_inAirRollAcceleration;                 // +0x12ac
+    float                    m_inAirRollBrake;                        // +0x12b0
+    float                    m_inAirWheelieAcceleration;              // +0x12b4
+    float                    m_inAirStoppieAcceleration;              // +0x12b8
+    uint32_t                 m_boatField12BC;                         // +0x12bc
+    G4VehicleCollisionFilter m_collisionFront;                        // +0x12c0..+0x132f (0x70 B)
+    G4CowStringSlot          m_physicsFile;                           // +0x1330 ("PhysicsFile")
+    int32_t                  m_vfxWaterSplashId;                      // +0x1334
+    uint32_t                 m_boatField1338[3];                      // +0x1338..+0x1343
+    float                    m_vfxWaterSplashTriggerSpeed;            // +0x1344 (8.0f)
+    float                    m_vfxWaterSplashTriggerSpeedWithInputs;  // +0x1348 (3.0f)
+    int32_t                  m_vfxWaterTrailId;                       // +0x134c
+    G4Handle<LevelObject>    m_boatHandle1350;                        // +0x1350
+    float                    m_vfxWaterTrailTriggerSpeed;             // +0x1354 (4.0f)
+    float                    m_vfxWaterTrailTriggerSpeedWithInputs;   // +0x1358 (1.5f)
+    uint32_t                 m_boatTail135C[3];                       // +0x135c..+0x1367 (dsize == 0x1368)
 };

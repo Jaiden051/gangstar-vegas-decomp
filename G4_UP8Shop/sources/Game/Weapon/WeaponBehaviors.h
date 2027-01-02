@@ -85,9 +85,9 @@ public:
     uint32_t  m_field0C;                                                    // +0x0c
     void     *m_animTarget;                                                 // +0x10
     int32_t   m_animState;                                                  // +0x14
-    uint32_t *m_ref18;                                                      // +0x18 (sub_5EDFE0)
-    uint32_t *m_ref1C;                                                      // +0x1c (sub_5EDFE0)
-    uint32_t *m_ref20;                                                      // +0x20 (sub_5EDFE0)
+    uint32_t *m_weaponSceneNode;                                            // +0x18 (ISceneNode *, sub_5EDFE0)
+    uint32_t *m_secondarySceneNode;                                         // +0x1c (ISceneNode *, sub_5EDFE0)
+    uint32_t *m_muzzleFlashNode;                                            // +0x20 (ISceneNode *, sub_5EDFE0)
 };
 
 // WeaponShootBehaviorBeam (TU03, off_2049868 [18 slots], C1: 0x5b15c0, sizeof == 0x70 [112 B])
@@ -155,8 +155,9 @@ public:
     static void VerifyLayout();
 
     uint32_t  m_projField24;                                                // +0x24
-    uint32_t *m_projRef28;                                                  // +0x28 (sub_5EDFE0)
-    uint32_t  m_projFields2C[2];                                            // +0x2c..+0x33
+    uint32_t *m_projectileRootNode;                                         // +0x28 (ISceneNode *, sub_5EDFE0)
+    void     *m_handDummyNode;                                              // +0x2c (ISceneNode *)
+    void     *m_flashDummyGunNode;                                          // +0x30 (ISceneNode *)
 };
 
 // WeaponShootBehaviorFlag8 (TU04, off_204BCC8 [18 slots], C1: 0x643680, sizeof == 0x38 [56 B])
@@ -172,11 +173,11 @@ public:
 
     static void VerifyLayout();
 
-    uint32_t   m_flag8Handle24;                                             // +0x24 (sub_6567A0)
-    uint32_t **m_flag8VecBegin;                                             // +0x28
-    uint32_t **m_flag8VecEnd;                                               // +0x2c
-    uint32_t **m_flag8VecCap;                                               // +0x30
-    int32_t    m_flag8Index34;                                              // +0x34 (-1)
+    uint32_t   m_ownerObject;                                               // +0x24 (G4Handle<LevelObject>, sub_6567A0)
+    uint32_t **m_muzzleNodesBegin;                                          // +0x28 (vector<ISceneNode*>)
+    uint32_t **m_muzzleNodesEnd;                                            // +0x2c
+    uint32_t **m_muzzleNodesCap;                                            // +0x30
+    int32_t    m_currentMuzzleIndex;                                        // +0x34 (-1)
 };
 
 // WeaponShootBehaviorFlag4 (TU04, off_204BD48 [19 slots], C1: 0x637630, sizeof == 0x48 [72 B])
@@ -286,12 +287,15 @@ public:
 
     static void VerifyLayout();
 
-    uint32_t m_field0C;                                                     // +0x0c
-    uint32_t m_field10;                                                     // +0x10 (0)
-    uint32_t m_field14;                                                     // +0x14 (0)
-    uint8_t  m_flag18;                                                      // +0x18 (0; +3 pad)
-    uint32_t m_field1C;                                                     // +0x1c (0)
-    uint32_t m_field20;                                                     // +0x20
+    IWeaponShootBehavior *m_shootBehavior;                                  // +0x0c
+    float                 m_timeSinceLastAimMs;                             // +0x10 (0.0f)
+    float                 m_coneStepPerShot;                                // +0x14 (0.0f)
+    bool                  m_wasFiredThisFrame;                              // +0x18 (false; +3 pad)
+    float                 m_coneNormalized;                                 // +0x1c (0.0f)
+    uint8_t               m_flag20;                                         // +0x20
+    bool                  m_isAimComplete;                                  // +0x21
+    bool                  m_isAimActive;                                    // +0x22
+    uint8_t               m_pad23;                                          // +0x23
 };
 
 // WeaponAimBehaviorPreset36 (TU03, off_2049828 [7 slots], sizeof == 0x24 [36 B])
@@ -326,7 +330,8 @@ public:
 
     static void VerifyLayout();
 
-    uint32_t m_type5Extra[2];                                               // +0x24..+0x2b
+    void                     *m_shootProjectileList;                        // +0x24
+    WeaponShootBehaviorType5 *m_typedShootBehavior;                         // +0x28
 };
 
 // WeaponAimBehaviorType9 (TU04, off_204BA08 [7 slots], C1: 0x637300, sizeof == 0x48 [72 B])
@@ -340,10 +345,10 @@ public:
 
     static void VerifyLayout();
 
-    int32_t  m_type9Arg24;                                                  // +0x24
-    G4Vec3f  m_type9Vec28;                                                  // +0x28..+0x33
-    G4Vec3f  m_type9Vec34;                                                  // +0x34..+0x3f
-    uint32_t m_type9Field40;                                                // +0x40
+    int32_t *m_aimTarget;                                                   // +0x24 (Character *, x86 0x642ff0)
+    G4Vec3f  m_aimStartPos;                                                 // +0x28..+0x33
+    G4Vec3f  m_aimEndPos;                                                   // +0x34..+0x3f
+    uint32_t m_elapsedTimeMs;                                               // +0x40
     uint16_t m_type9Short44;                                                // +0x44 (0xFFFF)
     uint16_t m_type9Short46;                                                // +0x46 (0xFFFF)
 };

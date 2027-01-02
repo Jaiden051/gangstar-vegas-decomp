@@ -80,9 +80,9 @@ Weapon::Weapon(const char *className)
     m_field208 = 0;
     sub_BDECE0(&m_maxAmmo, 0);
     m_field214 = 0;
-    m_angle = 0.0f;
+    m_angle = 0;
     sub_BDECE0(&m_clip, 0);
-    m_radius = 0.0f;
+    m_radius = 0;
     m_field228 = 0;
     m_invConeZoomTime = 0.0f;
     m_coneZoomTime = 0.0f;
@@ -92,7 +92,7 @@ Weapon::Weapon(const char *className)
     m_damage = 0;
     m_npcDamage = 0;
     m_collisionVelocityModifier = 0.0f;
-    m_shootFrequency = 0.0f;
+    m_shootFrequency = 0;
     m_ammoType = -1;
     m_damageFilterFlags = 0;
     m_weaponFlags = 0;
@@ -105,7 +105,7 @@ Weapon::Weapon(const char *className)
     m_npcMeleeDamage = 0;
     m_npcMeleeFierceDamage = 0;
     m_field27C = 0;
-    m_meleeRange = 0.0f;
+    m_meleeRange = 0;
     m_targetingRange = 0.0f;
     m_threatFactor = 0;
     m_lastShootTimeMs = 0;

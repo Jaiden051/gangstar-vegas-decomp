@@ -99,7 +99,7 @@ void TriggerZone::VerifyLayout()
     static_assert(offsetof(TriggerZone, m_isAABB) == 0x2b4, "m_isAABB offset");
     static_assert(offsetof(TriggerZone, m_isAvailableDuringMission) == 0x2b6, "m_isAvailableDuringMission offset");
     static_assert(offsetof(TriggerZone, m_subMapMissions) == 0x2b8, "m_subMapMissions offset");
-    static_assert(offsetof(TriggerZone, m_flag2C4) == 0x2c4, "m_flag2C4 offset");
+    static_assert(offsetof(TriggerZone, m_isVisualLoaded) == 0x2c4, "m_isVisualLoaded offset");
     static_assert(offsetof(TriggerZone, m_visualLoadedByRange) == 0x2c5, "m_visualLoadedByRange offset");
     static_assert(offsetof(TriggerZone, m_visualMinDistance) == 0x2c8, "m_visualMinDistance offset");
     static_assert(offsetof(TriggerZone, m_visualMaxDistance) == 0x2cc, "m_visualMaxDistance offset");
@@ -161,7 +161,7 @@ TriggerZone::TriggerZone(const char *className)
     m_subMapMissions.m_finish = nullptr;
     m_subMapMissions.m_endOfStorage = nullptr;
 
-    m_flag2C4 = false;
+    m_isVisualLoaded = false;
     m_visualLoadedByRange = true;
     m_visualMinDistance = 400.0f;
     m_visualMaxDistance = 500.0f;
@@ -254,9 +254,9 @@ void TriggerZone::clean()
 void TriggerZone::grabSceneNode(bool load)
 {
     (void)load;
-    if (!m_visualLoadedByRange || m_flag2C4)
+    if (!m_visualLoadedByRange || m_isVisualLoaded)
         LevelObject::grabSceneNode(false);
-    m_flag2C4 = false;
+    m_isVisualLoaded = false;
 }
 
 // [25] Binary VA: 0x720380 (g4r_720380)
@@ -445,7 +445,7 @@ void RealEstateZone::VerifyLayout()
     static_assert(alignof(RealEstateZone) == 4, "RealEstateZone align mismatch");
     static_assert(offsetof(RealEstateZone, m_propertyOid) == 0x2d0, "m_propertyOid offset");
     static_assert(offsetof(RealEstateZone, m_flag2D4) == 0x2d4, "m_flag2D4 offset");
-    static_assert(offsetof(RealEstateZone, m_flag2D5) == 0x2d5, "m_flag2D5 offset");
+    static_assert(offsetof(RealEstateZone, m_isVisualInitialized) == 0x2d5, "m_isVisualInitialized offset");
     static_assert(offsetof(RealEstateZoneTailCheck, m_probe) == 0x2d6, "RealEstateZone dsize must be 0x2d6");
 }
 
@@ -454,7 +454,7 @@ RealEstateZone::RealEstateZone(const char *className)
     : TriggerZone(className)
     , m_propertyOid(-1)
     , m_flag2D4(false)
-    , m_flag2D5(false)
+    , m_isVisualInitialized(false)
 {
 }
 
@@ -539,7 +539,7 @@ void MissionZone::VerifyLayout()
     static_assert(alignof(MissionZone) == 4, "MissionZone align mismatch");
     static_assert(offsetof(MissionZone, m_mission) == 0x2d0, "m_mission offset");
     static_assert(offsetof(MissionZone, m_missionOid) == 0x2d4, "m_missionOid offset");
-    static_assert(offsetof(MissionZone, m_flag2D8) == 0x2d8, "m_flag2D8 offset");
+    static_assert(offsetof(MissionZone, m_skipNextTriggerDialog) == 0x2d8, "m_skipNextTriggerDialog offset");
     static_assert(offsetof(MissionZoneTailCheck, m_probe) == 0x2d9, "MissionZone dsize must be 0x2d9");
 }
 
@@ -551,7 +551,7 @@ MissionZone::MissionZone(const char *className)
         reinterpret_cast<uint32_t *>(&m_mission),
         reinterpret_cast<char *>(&unk_1B15112));
     m_missionOid = -1;
-    m_flag2D8 = false;
+    m_skipNextTriggerDialog = false;
 }
 
 // Binary VA: 0x7182f0 (D1) / 0x717f80 (D0) + -12 thunks (0x7182e0 / 0x717f70)

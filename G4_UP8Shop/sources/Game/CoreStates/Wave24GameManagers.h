@@ -207,6 +207,15 @@ public:
         uint32_t m_words[21]; // +0x00..+0x53 (84 B = 0x54, non-polymorphic; stride 21*4 in TU15)
     };
 
+    // 20-byte element of PhysicsWorld::m_pushControls (+0x28)
+    struct PushControlEntry {
+        G4Handle<PhysicsBody> m_body;         // +0x00
+        int32_t               m_step;         // +0x04
+        float                 m_paramA;       // +0x08
+        float                 m_paramB;       // +0x0c
+        uint32_t              m_bodyTypeMask; // +0x10
+    };
+
     // 9 nested Query* structs (defined out-of-line when PropertyQueryAndIO lands)
     struct QueryShape;
     struct QueryShapeSphere;

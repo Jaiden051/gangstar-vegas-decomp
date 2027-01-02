@@ -20,14 +20,31 @@ struct G4VehicleTimer12 {
 
 // 64-byte rotor/propeller/engine helper sub-object (sub_86AA60 / dtor sub_86AAD0, align 4).
 struct G4VehicleRotorData64 {
-    G4VehicleTimer12 m_timer;        // +0x00..+0x0b
-    uint32_t         m_word0C;       // +0x0c (0)
-    float            m_scale10;      // +0x10 (1.0f)
-    uint32_t         m_words14[7];   // +0x14..+0x2f (0)
-    void            *m_owner;        // +0x30 (Vehicle*)
-    uint32_t         m_word34;       // +0x34 (0)
-    uint32_t         m_word38;       // +0x38 (0)
-    bool             m_flag3C;       // +0x3c (false; +3 pad -> sizeof 0x40)
+    G4VehicleTimer12 m_timer;                    // +0x00..+0x0b
+    uint32_t         m_word0C;                   // +0x0c (0)
+    float            m_scale10;                  // +0x10 (1.0f)
+    uint32_t         m_word14;                   // +0x14 (0)
+    float            m_minVelocity;              // +0x18 (2.0f)
+    float            m_maxVelocity;              // +0x1c (20.0f)
+    float            m_acceleration;             // +0x20 (10.0f/20.0f)
+    float            m_startupTime;              // +0x24 (2.0f)
+    float            m_shutdownTime;             // +0x28 (2.0f)
+    float            m_transparencyAtMaxSpeed;   // +0x2c (1.0f)
+    void            *m_owner;                    // +0x30 (Vehicle*)
+    uint32_t         m_word34;                   // +0x34 (0)
+    uint32_t         m_word38;                   // +0x38 (0)
+    bool             m_flag3C;                   // +0x3c (false; +3 pad -> sizeof 0x40)
+};
+
+// 112-byte (0x70) collision energy/damage filter embedded in Car, Boat, Helicopter, Airplane.
+struct G4VehicleCollisionFilter {
+    int32_t  m_direction;                        // +0x00 (1=front, 2=back)
+    uint32_t m_reserved04[14];                   // +0x04..+0x3b
+    float    m_filterEnergyStep[5];              // +0x3c..+0x4f
+    float    m_maxEnergy;                        // +0x50
+    uint32_t m_reserved54;                       // +0x54
+    float    m_filterDamageStep[5];              // +0x58..+0x6b
+    float    m_filterDamageStepMax;              // +0x6c
 };
 
 // Abstract base class for all drivable/mountable vehicles
@@ -273,18 +290,27 @@ struct Vehicle : public LevelObject,
     void                  *m_physicsVehicleBody;                    // +0x30c (PhysicsVehicleBody*)
     uint32_t               m_field310;                              // +0x310
     float                  m_wheelParamsConstantFriction;           // +0x314
-    uint32_t               m_field318[19];                          // +0x318..+0x363
+    uint32_t               m_field318[5];                           // +0x318..+0x32b
+    G4Vec3f                m_centerOfMass;                          // +0x32c..+0x337 (XML "CenterOfMass")
+    uint32_t               m_field338[4];                           // +0x338..+0x347
+    float                  m_parkBrakeIntensity;                    // +0x348 (XML "ParkBrake_intensity")
+    uint32_t               m_field34C[6];                           // +0x34c..+0x363
     float                  m_bodyUpOffset;                          // +0x364
     float                  m_bankingSteer;                          // +0x368
     float                  m_bankingBreak;                          // +0x36c
     float                  m_bankingAcceleration;                   // +0x370
     float                  m_wheelSteerExagerate;                   // +0x374
-    uint32_t               m_field378[5];                           // +0x378..+0x38b
+    uint32_t               m_field378[3];                           // +0x378..+0x383
+    void                  *m_chassisNode;                           // +0x384 (ISceneNode *)
+    void                  *m_wheelsRootNode;                        // +0x388 (ISceneNode *)
     G4VehicleTimer12       m_timer38C;                              // +0x38c..+0x397
     G4VehicleTimer12       m_timer398;                              // +0x398..+0x3a3
     uint32_t               m_vec3A4[3];                             // +0x3a4..+0x3af
     G4VehicleTimer12       m_timer3B0;                              // +0x3b0..+0x3bb
-    uint32_t               m_field3BC[18];                          // +0x3bc..+0x403
+    uint32_t               m_field3BC[14];                          // +0x3bc..+0x3f3
+    bool                   m_isEngineAudioActive;                   // +0x3f4
+    uint8_t                m_pad3F5[3];                             // +0x3f5..+0x3f7
+    uint32_t               m_field3F8[3];                           // +0x3f8..+0x403
     int32_t                m_damageFilter;                          // +0x404
     uint32_t               m_field408;                              // +0x408
     G4Handle<Character>    m_handle40C;                             // +0x40c
@@ -294,14 +320,16 @@ struct Vehicle : public LevelObject,
     int32_t                m_defaultRadio;                          // +0x41c
     int32_t                m_carNameId;                             // +0x420
     float                  m_toughness;                             // +0x424
-    uint32_t               m_field428;                              // +0x428
+    int32_t                m_interactionRadiusSq;                   // +0x428 (x86 0x89c16b imull & 0x8e6885 cvtsi2ssl)
     float                  m_enterCarThreshold;                     // +0x42c
     uint32_t               m_field430;                              // +0x430
     G4CowStringSlot        m_cameraPreset;                          // +0x434
     G4CowStringSlot        m_defaultOccupants;                      // +0x438
     uint32_t               m_field43C[2];                           // +0x43c..+0x443
     int32_t                m_seatType;                              // +0x444
-    uint32_t               m_field448[3];                           // +0x448..+0x453
+    int32_t                m_seatCount;                             // +0x448
+    uint32_t               m_field44C;                              // +0x44c
+    void                  *m_seats;                                 // +0x450 (20-byte seat entries)
     G4Handle<Character>    m_handle454;                             // +0x454
     uint32_t               m_field458[4];                           // +0x458..+0x467
     int32_t                m_vehicleFilter;                         // +0x468
@@ -311,10 +339,15 @@ struct Vehicle : public LevelObject,
     int32_t                m_occupantsDamageFilter;                 // +0x494
     uint32_t               m_field498;                              // +0x498
     int32_t                m_timeTillExplode;                       // +0x49c
-    uint32_t               m_field4A0[34];                          // +0x4a0..+0x527
+    uint32_t               m_field4A0;                              // +0x4a0
+    bool                   m_isBeingEntered;                        // +0x4a4
+    uint8_t                m_pad4A5[3];                             // +0x4a5..+0x4a7
+    uint32_t               m_field4A8[32];                          // +0x4a8..+0x527
     int32_t                m_stockOid;                              // +0x528
     int32_t                m_numberOfWheels;                        // +0x52c
-    uint32_t               m_field530[3];                           // +0x530..+0x53b
+    uint32_t               m_field530;                              // +0x530
+    void                  *m_wheelEntries;                          // +0x534 (92-byte wheel entries)
+    uint32_t               m_field538;                              // +0x538
     float                  m_turning;                               // +0x53c
     int32_t                m_cost;                                  // +0x540
     uint32_t               m_field544[3];                           // +0x544..+0x54f
@@ -332,7 +365,9 @@ struct Vehicle : public LevelObject,
     G4Handle<Vehicle>      m_collisionOtherVehicle;                 // +0x5b0
     int32_t                m_collisionCount;                        // +0x5b4
     int32_t                m_wheelTrailWidth;                       // +0x5b8
-    uint32_t               m_field5BC[59];                          // +0x5bc..+0x6a7
+    uint32_t               m_field5BC[30];                          // +0x5bc..+0x633
+    int32_t                m_soundState;                            // +0x634
+    uint32_t               m_field638[28];                          // +0x638..+0x6a7
     G4VoxEmitterHandleFull m_soundEmitters[10];                     // +0x6a8..+0x7e7 (10 * 32B, align 4)
     float                  m_sndSkidIntensityDecreaseRatio;         // +0x7e8
     float                  m_sndSkidIntensityGainRatio;             // +0x7ec

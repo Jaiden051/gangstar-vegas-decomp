@@ -19,9 +19,217 @@
 #include "Game/Spawn/SpawnEntities.h"
 #include "Game/Spawn/Pickupable.h"
 #include "Game/Spawn/SpawnManagers.h"
+#include "Game/Vehicle/Vehicle.h"
 
+#include <cstddef>
 #include <cstring>
 #include <new>
+
+namespace {
+
+struct G4AsValueRaw {
+    uint8_t data[12];
+};
+
+struct G4DialogParam {
+    G4CowStringSlot key;
+    G4AsValueRaw    value;
+};
+
+static_assert(sizeof(G4AsValueRaw) == 12 && alignof(G4AsValueRaw) == 1, "G4AsValueRaw layout");
+static_assert(sizeof(G4DialogParam) == 16 && alignof(G4DialogParam) == 4, "G4DialogParam layout");
+
+inline void InitAsValueNumber(G4AsValueRaw *out, double number)
+{
+    out->data[0] = 2;
+    out->data[1] = 0;
+    std::memcpy(out->data + 4, &number, sizeof(double));
+}
+
+inline int AddTriggerZoneIntProperty(XmlMap *obj, const char *propName, uint32_t offset, int32_t defaultVal)
+{
+    const char *label = obj->m_alwaysNeedSymbols ? propName : "NonEmptyString";
+    auto *desc = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(SimpleTypeProperty<int32_t>)))))
+        SimpleTypeProperty<int32_t>(offset, label, defaultVal);
+    return sub_A7A910(obj, propName, desc);
+}
+
+inline int AddTriggerZoneFloatProperty(XmlMap *obj, const char *propName, uint32_t offset, float defaultVal)
+{
+    const char *label = obj->m_alwaysNeedSymbols ? propName : "NonEmptyString";
+    auto *desc = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(SimpleTypeProperty<float>)))))
+        SimpleTypeProperty<float>(offset, label, defaultVal);
+    return sub_A7A910(obj, propName, desc);
+}
+
+inline int AddTriggerZoneBoolProperty(XmlMap *obj, const char *propName, uint32_t offset, bool defaultVal)
+{
+    const char *label = obj->m_alwaysNeedSymbols ? propName : "NonEmptyString";
+    auto *desc = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(SimpleTypeProperty<bool>)))))
+        SimpleTypeProperty<bool>(offset, label, defaultVal);
+    return sub_A7A910(obj, propName, desc);
+}
+
+inline int AddTriggerZoneStringProperty(XmlMap *obj, const char *propName, uint32_t offset)
+{
+    G4CowStringSlot emptySrc = { reinterpret_cast<char *>(&dword_213B814) };
+    G4CowStringSlot defaultCopy = { nullptr };
+    G4CowStringSlot tmpCopy = { nullptr };
+    g4_std::string::construct_copy(&defaultCopy, &emptySrc);
+    g4_std::string::construct_copy(&tmpCopy, &defaultCopy);
+
+    const char *label = obj->m_alwaysNeedSymbols ? propName : "NonEmptyString";
+    auto *desc = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(SimpleTypeProperty<G4CowStringSlot>)))))
+        SimpleTypeProperty<G4CowStringSlot>(offset, label, tmpCopy, defaultCopy);
+    g4_std::string::Destroy(&tmpCopy);
+    int result = sub_A7A910(obj, propName, desc);
+
+    g4_std::string::Destroy(&defaultCopy);
+    g4_std::string::Destroy(&emptySrc);
+    return result;
+}
+
+inline int AddTriggerZoneGlitchVec3Property(XmlMap *obj, const char *propName, uint32_t offset, const G4PropGlitchVec3 &defaultVal)
+{
+    const char *label = obj->m_alwaysNeedSymbols ? propName : "NonEmptyString";
+    auto *desc = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(SimpleTypeProperty<G4PropGlitchVec3>)))))
+        SimpleTypeProperty<G4PropGlitchVec3>(offset, label, defaultVal);
+    return sub_A7A910(obj, propName, desc);
+}
+
+inline int AddTriggerZoneStrVecProperty(XmlMap *obj, const char *propName, uint32_t offset)
+{
+    const char *label = obj->m_alwaysNeedSymbols ? propName : "NonEmptyString";
+    G4PropStrVec emptyVec = { { 0, 0, 0 } };
+    auto *desc = ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(SimpleTypeProperty<G4PropStrVec>)))))
+        SimpleTypeProperty<G4PropStrVec>(offset, label, emptyVec);
+    return sub_A7A910(obj, propName, desc);
+}
+
+inline int *GetDialogManagerTU09()
+{
+    if (byte_20D5D70 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5D70)) != 0)
+    {
+        sub_785A60(static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D5D78)));
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5D70));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_785B80), &dword_20D5D78, &unk_20D1280);
+    }
+    return (byte_20D5D7C == 0) ? reinterpret_cast<int *>(&dword_20D5D78) : nullptr;
+}
+
+inline void *GetMenuEventManagerTU09()
+{
+    if (byte_20D2B90 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2B90)) != 0)
+    {
+        sub_793360(&unk_20D2B98);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2B90));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_77D630), &unk_20D2B98, &unk_20D1280);
+    }
+    return (byte_20D2B9C == 0) ? &unk_20D2B98 : nullptr;
+}
+
+inline int *GetSingleton20D5240TU09()
+{
+    if (byte_20D5220 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5220)) != 0)
+    {
+        sub_976230(&dword_20D5240);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5220));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_992DE0), &dword_20D5240, &unk_20D1280);
+    }
+    return (byte_20D5248 == 0) ? reinterpret_cast<int *>(&dword_20D5240) : nullptr;
+}
+
+inline int *GetRealEstateManagerTU09()
+{
+    if (byte_20D2800 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2800)) != 0)
+    {
+        sub_AABC00(&dword_20D2820);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2800));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_542BE0), &dword_20D2820, &unk_20D1280);
+    }
+    return (byte_20D2824 == 0) ? reinterpret_cast<int *>(&dword_20D2820) : nullptr;
+}
+
+inline int *GetGameObjectManagerTU09()
+{
+    if (byte_20D4A50 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4A50)) != 0)
+    {
+        sub_5B3AF0(&dword_20D4A60);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4A50));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_5ABAF0), &dword_20D4A60, &unk_20D1280);
+    }
+    return (byte_20D4A64 == 0) ? reinterpret_cast<int *>(&dword_20D4A60) : nullptr;
+}
+
+inline int *GetHudManagerTU09()
+{
+    if (byte_20D4980 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4980)) != 0)
+    {
+        sub_82DAB0(&dword_20D49A0);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4980));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_835490), &dword_20D49A0, &unk_20D1280);
+    }
+    return (byte_20D49A8 == 0) ? reinterpret_cast<int *>(&dword_20D49A0) : nullptr;
+}
+
+inline void ScanPickupableList(PickupableManager *self, G4VectorRaw &list, void *&scanCursor)
+{
+    if (static_cast<Pickupable **>(list.m_finish) == static_cast<Pickupable **>(list.m_start))
+        return;
+
+    G4Vec3f refPos;
+    sub_735870(&refPos.x);
+
+    auto *cursor = static_cast<Pickupable **>(scanCursor);
+    if (cursor == static_cast<Pickupable **>(list.m_finish))
+    {
+        cursor = static_cast<Pickupable **>(list.m_start);
+        scanCursor = cursor;
+    }
+
+    Pickupable *pickup = *cursor;
+    scanCursor = cursor + 1;
+    if (pickup == nullptr)
+        return;
+
+    if (pickup->m_isCollected
+        && (pickup->m_visual == nullptr
+            || static_cast<uint8_t>(sub_873E90(static_cast<int>(reinterpret_cast<uintptr_t>(pickup->m_visual)))) == 0))
+    {
+        sub_75E240(
+            static_cast<int>(reinterpret_cast<uintptr_t>(self)),
+            static_cast<int>(reinterpret_cast<uintptr_t>(pickup)));
+    }
+    else if (!pickup->m_isActive)
+    {
+        G4Vec3f pickupPos = pickup->GetPosition();
+        float distSq = static_cast<float>(sub_521C40(&refPos.x, &pickupPos.x));
+        bool inRange = (distSq <= 100000000.0f);
+        pickup->m_isActive = inRange;
+        if (inRange)
+        {
+            auto *activeFinish = static_cast<Pickupable **>(self->m_activePickupables.m_finish);
+            if (activeFinish == static_cast<Pickupable **>(self->m_activePickupables.m_endOfStorage))
+            {
+                g4_std::vector_Pickupable_55f798::M_insert_aux(
+                    &self->m_activePickupables,
+                    static_cast<char *>(self->m_activePickupables.m_finish),
+                    reinterpret_cast<int *>(&pickup));
+            }
+            else
+            {
+                if (activeFinish != nullptr)
+                {
+                    *activeFinish = pickup;
+                    activeFinish = static_cast<Pickupable **>(self->m_activePickupables.m_finish);
+                }
+                self->m_activePickupables.m_finish = activeFinish + 1;
+            }
+        }
+    }
+}
+
+} // namespace
 extern "C" void g4r_75c7f0(void);
 extern "C" void g4r_765480(void);
 extern "C" void g4r_715050(void);
@@ -3230,308 +3438,230 @@ int sub_71AB50(const char **a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_71AC60  (binary VA: 0x71ac60)
-// Original: sub_71AC60
+// Original: MissionZone::SetAsCurrentTriggerButton()
 // ----------------------------------------------------------------------------
 void sub_71AC60(int *a1)
 {
-  int v1;
-  int v2;
-  double v3; // xmm0_8
-  int v4;
-  int *v5;
-  void *v6;
-  int v7;
-  int v8;
-  uint32_t *v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  char *v15;
-  union { char *v16; int v17; };
-  union { char *v18; int v19; };
-  alignas(16) int v20;
-  int v21;
-  alignas(8) int v22;
-  int v23;
-  alignas(16) int v24;
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    int _m0;
-    struct { uint8_t _p[4]; int _m; } _s1;
-    struct { uint8_t _p[8]; int _m; } _s2;
-  } _g4_u0;
-  int &v25 = _g4_u0._m0;
-  int &v26 = _g4_u0._s1._m;
-  int &v27 = _g4_u0._s2._m;
-  alignas(4) uint16_t v28[6];
-  alignas(8) uint16_t v29[6];
-  union {
-    alignas(4) uint8_t _g4_raw[28];
-    int _m0;
-    struct { uint8_t _p[4]; uint8_t _m[24]; } _s1;
-  } _g4_u1;
-  int &v30 = _g4_u1._m0;
-  uint8_t (&v31)[24] = _g4_u1._s1._m;
-
-  if ( *((uint8_t *)a1 + 728) != 0 )
+  auto *self = reinterpret_cast<MissionZone *>(a1);
+  if ( self->m_skipNextTriggerDialog )
   {
-    *((uint8_t *)a1 + 728) = 0;
+    self->m_skipNextTriggerDialog = false;
+    return;
+  }
+
+  const char *descText = "Invalid String";
+  const char *titleText = "Invalid String";
+  const char *categoryText = "Invalid String";
+
+  int32_t missionOid = self->m_missionOid;
+  if ( missionOid >= 0 && static_cast<uint32_t>(missionOid) < dword_20D9980 )
+  {
+    int32_t categoryStrId = -1;
+    auto *missionEntry = reinterpret_cast<uint32_t *>(dword_20D9970 + 164 * missionOid);
+    int32_t titleStrId = static_cast<int32_t>(missionEntry[4]);
+    int32_t descStrId = static_cast<int32_t>(missionEntry[3]);
+    int32_t categoryIdx = static_cast<int32_t>(missionEntry[2]);
+    if ( categoryIdx >= 0 && static_cast<uint32_t>(categoryIdx) < dword_20D9A20 )
+      categoryStrId = *reinterpret_cast<int32_t *>(dword_20D9A10 + 32 * categoryIdx + 8);
+    descText = sub_AC5E50(*reinterpret_cast<uint32_t **>(static_cast<uintptr_t>(dword_20DDDC0 + 864)), descStrId);
+    titleText = sub_AC5E50(*reinterpret_cast<uint32_t **>(static_cast<uintptr_t>(dword_20DDDC0 + 864)), titleStrId);
+    categoryText = sub_AC5E50(*reinterpret_cast<uint32_t **>(static_cast<uintptr_t>(dword_20DDDC0 + 864)), categoryStrId);
+  }
+
+  G4VectorRaw dialogParams = { nullptr, nullptr, nullptr };
+  G4AsValueRaw missionIdValue;
+  InitAsValueNumber(&missionIdValue, static_cast<double>(self->GetMapIdx()));
+
+  G4CowStringSlot paramKeyStr = { nullptr };
+  g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&paramKeyStr), const_cast<char *>("missionID"));
+
+  G4DialogParam paramPair;
+  g4_std::string::construct_copy(&paramPair.key, &paramKeyStr);
+  paramPair.value.data[0] = 0;
+  paramPair.value.data[1] = 0;
+  gameswf::ASValue::opAssign(
+    reinterpret_cast<gameswf::ASValue::Self *>(&paramPair.value),
+    reinterpret_cast<const gameswf::ASValue::Self *>(&missionIdValue));
+
+  auto *paramFinish = static_cast<G4DialogParam *>(dialogParams.m_finish);
+  if ( paramFinish == static_cast<G4DialogParam *>(dialogParams.m_endOfStorage) )
+  {
+    sub_7165A0(
+      reinterpret_cast<int *>(&dialogParams),
+      static_cast<int>(reinterpret_cast<uintptr_t>(paramFinish)),
+      static_cast<int>(reinterpret_cast<uintptr_t>(&paramPair)));
   }
   else
   {
-    v1 = a1[181];
-    if ( v1 >= 0 && v1 < (unsigned int)dword_20D9980 )
+    if ( paramFinish != nullptr )
     {
-      v19 = -1;
-      v9 = (uint32_t *)(dword_20D9970 + 164 * v1);
-      v10 = v9[4];
-      v11 = v9[3];
-      v12 = v9[2];
-      v17 = v10;
-      if ( v12 >= 0 && v12 < (unsigned int)dword_20D9A20 )
-        v19 = *(uint32_t *)(dword_20D9A10 + 32 * v12 + 8);
-      v15 = (char *)sub_AC5E50(*(uint32_t **)(dword_20DDDC0 + 864), v11);
-      v16 = (char *)sub_AC5E50(*(uint32_t **)(dword_20DDDC0 + 864), v17);
-      v18 = (char *)sub_AC5E50(*(uint32_t **)(dword_20DDDC0 + 864), v19);
+      g4_std::string::construct_copy(&paramFinish->key, &paramPair.key);
+      paramFinish->value.data[0] = 0;
+      paramFinish->value.data[1] = 0;
+      gameswf::ASValue::opAssign(
+        reinterpret_cast<gameswf::ASValue::Self *>(&paramFinish->value),
+        reinterpret_cast<const gameswf::ASValue::Self *>(&paramPair.value));
+      paramFinish = static_cast<G4DialogParam *>(dialogParams.m_finish);
     }
-    else
-    {
-      v18 = "Invalid String";
-      v16 = "Invalid String";
-      v15 = "Invalid String";
-    }
-    v2 = *a1;
-    v25 = 0;
-    v26 = 0;
-    v27 = 0;
-    v3 = (double)(*(int (**)(int *))(v2 + 196))(a1);
-    v28[0] = 2;
-    *(double *)&v28[2] = v3;
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v21), "missionID", (int)(uintptr_t)(&v20));
-    g4_std::string::construct_copy(&v30, &v21);
-    v31[0] = 0;
-    v31[1] = 0;
-    gameswf::ASValue::opAssign((gameswf::ASValue::Self *)v31, (const gameswf::ASValue::Self *)v28);
-    if ( v26 == v27 )
-    {
-      sub_7165A0(&v25, v26, (int)(uintptr_t)(&v30));
-    }
-    else
-    {
-      v4 = 0;
-      if ( v26 != 0 )
-      {
-        v14 = v26;
-        g4_std::string::construct_copy(v26, &v30);
-        *(uint8_t *)(v14 + 4) = 0;
-        *(uint8_t *)(v14 + 5) = 0;
-        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)(v14 + 4), (const gameswf::ASValue::Self *)v31);
-        v4 = v26;
-      }
-      v26 = v4 + 16;
-    }
-    gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v31);
-    g4_std::string::Destroy(&v30);
-    g4_std::string::Destroy(&v21);
-    gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v28);
-    *(double *)&v29[2] = (double)G4_VCALL<int>(a1, 172);
-    v29[0] = 2;
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), v18, (int)(uintptr_t)(&v20) + 1);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), v15, (int)(uintptr_t)(&v20) + 2);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), v16, (int)(uintptr_t)(&v20) + 3);
-    if ( byte_20D5D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5D70) != 0 )
-    {
-      sub_785A60(&dword_20D5D78);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5D70);
-      __cxa_atexit((void (*)(void *))sub_785B80, &dword_20D5D78, &unk_20D1280);
-    }
-    v5 = nullptr;
-    if ( byte_20D5D7C == 0 )
-      v5 = (int *)(&dword_20D5D78);
-    sub_7E2D40(
-      (int)(uintptr_t)(v5),
-      (int)(uintptr_t)("MissionZoneEnterDialog"),
-      (int)(uintptr_t)(&v24),
-      (int)(uintptr_t)(&v23),
-      (int)(uintptr_t)(&v22),
-      0,
-      (gameswf::ASValue::Self *)v29,
-      (int)(uintptr_t)(&v25),
-      0);
-    g4_std::string::Destroy(&v24);
-    g4_std::string::Destroy(&v23);
-    g4_std::string::Destroy(&v22);
-    gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v29);
-    if ( byte_20D2B90 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2B90) != 0 )
-    {
-      sub_793360(&unk_20D2B98);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2B90);
-      __cxa_atexit((void (*)(void *))sub_77D630, &unk_20D2B98, &unk_20D1280);
-    }
-    v6 = nullptr;
-    if ( byte_20D2B9C == 0 )
-      v6 = &unk_20D2B98;
-    sub_793820(v6, a1 + 115);
-    v7 = v26;
-    v8 = v25;
-    if ( v26 != v25 )
-    {
-      do
-      {
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)(v8 + 4));
-        v13 = v8;
-        v8 += 16;
-        g4_std::string::Destroy(v13);
-      }
-      while ( v7 != v8 );
-      v8 = v25;
-    }
-    if ( v8 != 0 )
-      sub_4EB870(v8);
+    dialogParams.m_finish = paramFinish + 1;
   }
+
+  gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&paramPair.value));
+  g4_std::string::Destroy(&paramPair.key);
+  g4_std::string::Destroy(&paramKeyStr);
+  gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&missionIdValue));
+
+  G4AsValueRaw iconValue;
+  InitAsValueNumber(&iconValue, static_cast<double>(self->getMapIcon()));
+
+  G4CowStringSlot categoryStr = { nullptr };
+  G4CowStringSlot descStr = { nullptr };
+  G4CowStringSlot titleStr = { nullptr };
+  g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&categoryStr), const_cast<char *>(categoryText));
+  g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&descStr), const_cast<char *>(descText));
+  g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&titleStr), const_cast<char *>(titleText));
+
+  sub_7E2D40(
+    GetDialogManagerTU09(),
+    reinterpret_cast<uint8_t *>(const_cast<char *>("MissionZoneEnterDialog")),
+    static_cast<int>(reinterpret_cast<uintptr_t>(&titleStr)),
+    static_cast<int>(reinterpret_cast<uintptr_t>(&descStr)),
+    static_cast<int>(reinterpret_cast<uintptr_t>(&categoryStr)),
+    0,
+    reinterpret_cast<gameswf::ASValue::Self *>(&iconValue),
+    static_cast<int>(reinterpret_cast<uintptr_t>(&dialogParams)),
+    0);
+
+  g4_std::string::Destroy(&titleStr);
+  g4_std::string::Destroy(&descStr);
+  g4_std::string::Destroy(&categoryStr);
+  gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&iconValue));
+
+  sub_793820(GetMenuEventManagerTU09(), static_cast<menu::menuEventMgr::MenuEventHandler *>(self));
+
+  auto *paramEnd = static_cast<G4DialogParam *>(dialogParams.m_finish);
+  auto *paramCur = static_cast<G4DialogParam *>(dialogParams.m_start);
+  if ( paramEnd != paramCur )
+  {
+    do
+    {
+      gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&paramCur->value));
+      g4_std::string::Destroy(&paramCur->key);
+      ++paramCur;
+    }
+    while ( paramEnd != paramCur );
+    paramCur = static_cast<G4DialogParam *>(dialogParams.m_start);
+  }
+  if ( paramCur != nullptr )
+    sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(paramCur)));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_71B100  (binary VA: 0x71b100)
-// Original: sub_71B100
+// Original: LocationZone::SetAsCurrentTriggerButton()
 // ----------------------------------------------------------------------------
 int sub_71B100(uint32_t *a1)
 {
-  int result;
-  int v2;
-  double v3; // xmm0_8
-  char *v4;
-  char *v5;
-  char *v6;
-  int *v7;
-  void *v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  uint32_t *v14;
-  alignas(16) int v15;
-  int v16;
-  alignas(8) int v17;
-  int v18;
-  alignas(16) int v19;
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    int _m0;
-    struct { uint8_t _p[4]; int _m; } _s1;
-    struct { uint8_t _p[8]; int _m; } _s2;
-  } _g4_u0;
-  int &v20 = _g4_u0._m0;
-  int &v21 = _g4_u0._s1._m;
-  int &v22 = _g4_u0._s2._m;
-  alignas(4) uint16_t v23[6];
-  alignas(8) uint16_t v24[6];
-  union {
-    alignas(4) uint8_t _g4_raw[28];
-    int _m0;
-    struct { uint8_t _p[4]; uint8_t _m[24]; } _s1;
-  } _g4_u1;
-  int &v25 = _g4_u1._m0;
-  uint8_t (&v26)[24] = _g4_u1._s1._m;
-
-  result = a1[180];
-  if ( result >= 0 && result < (unsigned int)dword_20D93A0 )
+  auto *self = reinterpret_cast<LocationZone *>(a1);
+  int result = self->m_locationOid;
+  if ( result >= 0 && static_cast<uint32_t>(result) < dword_20D93A0 )
   {
-    v13 = G4_VCALL<int>(a1, 196);
-    *(uint64_t *)&v23[2] = 0xBFF0000000000000LL;
-    v20 = 0;
-    v21 = 0;
-    v22 = 0;
-    v23[0] = 2;
-    v14 = *(uint32_t **)(dword_20DDDC0 + 864);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), "missionID", (int)(uintptr_t)(&v15));
-    g4_std::string::construct_copy(&v25, &v16);
-    v26[0] = 0;
-    v26[1] = 0;
-    gameswf::ASValue::opAssign((gameswf::ASValue::Self *)v26, (const gameswf::ASValue::Self *)v23);
-    if ( v21 == v22 )
+    int32_t mapIdx = self->GetMapIdx();
+    auto *locMgr = *reinterpret_cast<uint32_t **>(static_cast<uintptr_t>(dword_20DDDC0 + 864));
+
+    G4VectorRaw dialogParams = { nullptr, nullptr, nullptr };
+    G4AsValueRaw missionIdValue;
+    InitAsValueNumber(&missionIdValue, -1.0);
+
+    G4CowStringSlot paramKeyStr = { nullptr };
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&paramKeyStr), const_cast<char *>("missionID"));
+
+    G4DialogParam paramPair;
+    g4_std::string::construct_copy(&paramPair.key, &paramKeyStr);
+    paramPair.value.data[0] = 0;
+    paramPair.value.data[1] = 0;
+    gameswf::ASValue::opAssign(
+      reinterpret_cast<gameswf::ASValue::Self *>(&paramPair.value),
+      reinterpret_cast<const gameswf::ASValue::Self *>(&missionIdValue));
+
+    auto *paramFinish = static_cast<G4DialogParam *>(dialogParams.m_finish);
+    if ( paramFinish == static_cast<G4DialogParam *>(dialogParams.m_endOfStorage) )
     {
-      sub_7165A0(&v20, v21, (int)(uintptr_t)(&v25));
+      sub_7165A0(
+        reinterpret_cast<int *>(&dialogParams),
+        static_cast<int>(reinterpret_cast<uintptr_t>(paramFinish)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(&paramPair)));
     }
     else
     {
-      v2 = 0;
-      if ( v21 != 0 )
+      if ( paramFinish != nullptr )
       {
-        v12 = v21;
-        g4_std::string::construct_copy(v21, &v25);
-        *(uint8_t *)(v12 + 4) = 0;
-        *(uint8_t *)(v12 + 5) = 0;
-        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)(v12 + 4), (const gameswf::ASValue::Self *)v26);
-        v2 = v21;
+        g4_std::string::construct_copy(&paramFinish->key, &paramPair.key);
+        paramFinish->value.data[0] = 0;
+        paramFinish->value.data[1] = 0;
+        gameswf::ASValue::opAssign(
+          reinterpret_cast<gameswf::ASValue::Self *>(&paramFinish->value),
+          reinterpret_cast<const gameswf::ASValue::Self *>(&paramPair.value));
+        paramFinish = static_cast<G4DialogParam *>(dialogParams.m_finish);
       }
-      v21 = v2 + 16;
+      dialogParams.m_finish = paramFinish + 1;
     }
-    gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v26);
-    g4_std::string::Destroy(&v25);
-    g4_std::string::Destroy(&v16);
-    gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v23);
-    v3 = (double)G4_VCALL<int>(a1, 172);
-    v24[0] = 2;
-    *(double *)&v24[2] = v3;
-    v4 = (char *)sub_AC5E50(v14, *(uint32_t *)(dword_20D9390 + 96 * v13 + 72));
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), v4, (int)(uintptr_t)(&v15) + 1);
-    v5 = (char *)sub_AC5E50(v14, *(uint32_t *)(dword_20D9390 + 96 * v13 + 68));
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v18), v5, (int)(uintptr_t)(&v15) + 2);
-    v6 = (char *)sub_AC5E50(v14, *(uint32_t *)(dword_20D9390 + 96 * v13 + 76));
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v19), v6, (int)(uintptr_t)(&v15) + 3);
-    if ( byte_20D5D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5D70) != 0 )
-    {
-      sub_785A60(&dword_20D5D78);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5D70);
-      __cxa_atexit((void (*)(void *))sub_785B80, &dword_20D5D78, &unk_20D1280);
-    }
-    v7 = nullptr;
-    if ( byte_20D5D7C == 0 )
-      v7 = (int *)(&dword_20D5D78);
+
+    gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&paramPair.value));
+    g4_std::string::Destroy(&paramPair.key);
+    g4_std::string::Destroy(&paramKeyStr);
+    gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&missionIdValue));
+
+    G4AsValueRaw iconValue;
+    InitAsValueNumber(&iconValue, static_cast<double>(self->getMapIcon()));
+
+    uintptr_t locationEntryBase = static_cast<uintptr_t>(dword_20D9390) + 96u * static_cast<uint32_t>(mapIdx);
+    const char *categoryText = sub_AC5E50(locMgr, *reinterpret_cast<int32_t *>(locationEntryBase + 72));
+    G4CowStringSlot categoryStr = { nullptr };
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&categoryStr), const_cast<char *>(categoryText));
+
+    const char *descText = sub_AC5E50(locMgr, *reinterpret_cast<int32_t *>(locationEntryBase + 68));
+    G4CowStringSlot descStr = { nullptr };
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&descStr), const_cast<char *>(descText));
+
+    const char *titleText = sub_AC5E50(locMgr, *reinterpret_cast<int32_t *>(locationEntryBase + 76));
+    G4CowStringSlot titleStr = { nullptr };
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&titleStr), const_cast<char *>(titleText));
+
     sub_7E2D40(
-      (int)(uintptr_t)(v7),
-      (int)(uintptr_t)("MissionZoneEnterDialog"),
-      (int)(uintptr_t)(&v19),
-      (int)(uintptr_t)(&v18),
-      (int)(uintptr_t)(&v17),
+      GetDialogManagerTU09(),
+      reinterpret_cast<uint8_t *>(const_cast<char *>("MissionZoneEnterDialog")),
+      static_cast<int>(reinterpret_cast<uintptr_t>(&titleStr)),
+      static_cast<int>(reinterpret_cast<uintptr_t>(&descStr)),
+      static_cast<int>(reinterpret_cast<uintptr_t>(&categoryStr)),
       0,
-      (gameswf::ASValue::Self *)v24,
-      (int)(uintptr_t)(&v20),
+      reinterpret_cast<gameswf::ASValue::Self *>(&iconValue),
+      static_cast<int>(reinterpret_cast<uintptr_t>(&dialogParams)),
       0);
-    g4_std::string::Destroy(&v19);
-    g4_std::string::Destroy(&v18);
-    g4_std::string::Destroy(&v17);
-    gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v24);
-    if ( byte_20D2B90 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2B90) != 0 )
-    {
-      sub_793360(&unk_20D2B98);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2B90);
-      __cxa_atexit((void (*)(void *))sub_77D630, &unk_20D2B98, &unk_20D1280);
-    }
-    v8 = nullptr;
-    if ( byte_20D2B9C == 0 )
-      v8 = &unk_20D2B98;
-    result = (int)(uintptr_t)sub_793820(v8, a1 + 115);
-    v9 = v21;
-    v10 = v20;
-    if ( v21 != v20 )
+
+    g4_std::string::Destroy(&titleStr);
+    g4_std::string::Destroy(&descStr);
+    g4_std::string::Destroy(&categoryStr);
+    gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&iconValue));
+
+    result = static_cast<int>(reinterpret_cast<uintptr_t>(
+      sub_793820(GetMenuEventManagerTU09(), static_cast<menu::menuEventMgr::MenuEventHandler *>(self))));
+
+    auto *paramEnd = static_cast<G4DialogParam *>(dialogParams.m_finish);
+    auto *paramCur = static_cast<G4DialogParam *>(dialogParams.m_start);
+    if ( paramEnd != paramCur )
     {
       do
       {
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)(v10 + 4));
-        v11 = v10;
-        v10 += 16;
-        g4_std::string::Destroy(v11);
+        gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&paramCur->value));
+        g4_std::string::Destroy(&paramCur->key);
+        ++paramCur;
       }
-      while ( v9 != v10 );
-      v10 = v20;
+      while ( paramEnd != paramCur );
+      paramCur = static_cast<G4DialogParam *>(dialogParams.m_start);
     }
-    if ( v10 != 0 )
-      return sub_4EB870(v10);
+    if ( paramCur != nullptr )
+      return sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(paramCur)));
   }
   return result;
 }
@@ -4271,571 +4401,74 @@ int sub_71E730(void *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_71EDC0  (binary VA: 0x71edc0)
-// Original: sub_71EDC0
+// Original: TriggerZone::DeclareProperties()
 // ----------------------------------------------------------------------------
 int sub_71EDC0(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  uint32_t *v1;
-  char *v2;
-  uint32_t *v3;
-  bool v4;
-  uint32_t *v5;
-  char *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  char *v9;
-  uint32_t *v10;
-  uint32_t *v11;
-  char *v12;
-  uint32_t *v13;
-  uint32_t *v14;
-  char *v15;
-  uint32_t *v16;
-  uint32_t *v17;
-  char *v18;
-  uint32_t *v19;
-  char *v20;
-  uint32_t *v21;
-  char *v22;
-  uint32_t *v23;
-  uint32_t *v24;
-  char *v25;
-  uint32_t *v26;
-  uint32_t *v27;
-  char *v28;
-  uint32_t *v29;
-  uint32_t *v30;
-  char *v31;
-  uint32_t *v32;
-  uint32_t *v33;
-  char *v34;
-  uint32_t *v35;
-  uint32_t *v36;
-  char *v37;
-  uint32_t *v38;
-  uint32_t *v39;
-  char *v40;
-  uint32_t *v41;
-  uint32_t *v42;
-  char *v43;
-  uint32_t *v44;
-  uint32_t *v45;
-  char *v46;
-  uint32_t *v47;
-  uint32_t *v48;
-  char *v49;
-  uint32_t *v50;
-  uint32_t *v51;
-  char *v52;
-  uint32_t *v53;
-  uint32_t *v54;
-  char *v55;
-  union {
-    uint32_t *v57;
-    uint32_t *v58;
-    uint32_t *v59;
-    uint32_t *v60;
-    uint32_t *v61;
-    uint32_t *v62;
-  };
-  int v63;
-  int v64;
-  int v65;
-  int v66;
-  int v67;
-  alignas(8) int v68;
-  int v69;
-  alignas(16) int v70;
-  uint32_t v71[4];
-  int v72;
-  alignas(8) int v73;
-  uint32_t *v74;
-  alignas(16) int v75;
-  int v76;
-  alignas(8) uint32_t *v77;
-  int v78;
-  alignas(16) uint8_t v79[16];
+  auto *self = const_cast<TriggerZone *>(reinterpret_cast<const TriggerZone *>(a1_ptr));
 
-  v71[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-  g4_std::string::construct_copy(&v72, v71);
-  v57 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(&v73, &v72);
-    v1 = v57;
-    v2 = "name";
-  }
-  else
-  {
-    g4_std::string::construct_copy(&v73, &v72);
-    v1 = v57;
-    v2 = "NonEmptyString";
-  }
-  *v57 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  v58 = v1;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v1 + 2), v2, (int)(uintptr_t)(&v66));
-  *v58 = (uint32_t)(uintptr_t)(&off_204A488);
-  v58[1] = 172;
-  g4_std::string::construct_copy(v58 + 3, &v73);
-  g4_std::string::Destroy(&v73);
-  *v58 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v58 + 4, &v72);
-  sub_A7A910(a1, "name", v58);
-  g4_std::string::Destroy(&v72);
-  g4_std::string::Destroy(v71);
-  sub_C12D00((const void *)(uintptr_t)(a1));
-  v3 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v5 = v3;
-  *v3 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v6 = "NonEmptyString";
-  else
-    v6 = "radius";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v3 + 2), v6, (int)(uintptr_t)(&v66) + 1);
-  v5[1] = 636;
-  v5[3] = -1082130432;
-  *v5 = (uint32_t)(uintptr_t)(&off_204A308);
-  sub_A7A910(a1, "radius", v5);
-  v7 = (uint32_t *)opNew(0x10u);
-  v8 = v7;
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    *v7 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v9 = "outterRadius";
-  }
-  else
-  {
-    *v7 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v9 = "NonEmptyString";
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v7 + 2), v9, (int)(uintptr_t)(&v66) + 2);
-  v8[1] = 640;
-  *v8 = (uint32_t)(uintptr_t)(&off_204A308);
-  v8[3] = -1082130432;
-  sub_A7A910(a1, "outterRadius", v8);
-  v10 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v11 = v10;
-  *v10 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v12 = "NonEmptyString";
-  else
-    v12 = "drivingRadiiMod";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v10 + 2), v12, (int)(uintptr_t)(&v67));
-  v11[1] = 644;
-  *v11 = (uint32_t)(uintptr_t)(&off_204A308);
-  v11[3] = 1065353216;
-  sub_A7A910(a1, "drivingRadiiMod", v11);
-  v13 = (uint32_t *)opNew(0x10u);
-  v14 = v13;
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    *v13 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v15 = "flyingRadiiMod";
-  }
-  else
-  {
-    *v13 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v15 = "NonEmptyString";
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v13 + 2), v15, (int)(uintptr_t)(&v67) + 1);
-  v14[1] = 648;
-  *v14 = (uint32_t)(uintptr_t)(&off_204A308);
-  v14[3] = 1065353216;
-  sub_A7A910(a1, "flyingRadiiMod", v14);
-  v65 = dword_20D569C;
-  v64 = dword_20D56A0;
-  v63 = dword_20D56A4;
-  v16 = (uint32_t *)opNew(0x18u);
-  v17 = v16;
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    *v16 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v18 = "dimensions";
-  }
-  else
-  {
-    *v16 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v18 = "NonEmptyString";
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v16 + 2), v18, (int)(uintptr_t)(&v67) + 2);
-  v17[1] = 652;
-  v17[3] = v65;
-  *v17 = (uint32_t)(uintptr_t)(&off_205A0E8);
-  v17[4] = v64;
-  v17[5] = v63;
-  sub_A7A910(a1, "dimensions", v17);
-  v74 = &dword_213B814;
-  g4_std::string::construct_copy(&v75, &v74);
-  v59 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(&v76, &v75);
-    v19 = v59;
-    v20 = "onEnter";
-  }
-  else
-  {
-    g4_std::string::construct_copy(&v76, &v75);
-    v19 = v59;
-    v20 = "NonEmptyString";
-  }
-  *v59 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  v60 = v19;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v19 + 2), v20, (int)(uintptr_t)(&v67) + 3);
-  *v60 = (uint32_t)(uintptr_t)(&off_204A488);
-  v60[1] = 664;
-  g4_std::string::construct_copy(v60 + 3, &v76);
-  g4_std::string::Destroy(&v76);
-  *v60 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v60 + 4, &v75);
-  sub_A7A910(a1, "onEnter", v60);
-  g4_std::string::Destroy(&v75);
-  g4_std::string::Destroy(&v74);
-  v77 = &dword_213B814;
-  g4_std::string::construct_copy(&v78, &v77);
-  v61 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(v79, &v78);
-    v21 = v61;
-    *v61 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v22 = "onExit";
-  }
-  else
-  {
-    g4_std::string::construct_copy(v79, &v78);
-    v21 = v61;
-    v22 = "NonEmptyString";
-    *v61 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  }
-  v62 = v21;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v21 + 2), v22, (int)(uintptr_t)(&v68));
-  *v62 = (uint32_t)(uintptr_t)(&off_204A488);
-  v62[1] = 668;
-  g4_std::string::construct_copy(v62 + 3, v79);
-  g4_std::string::Destroy(v79);
-  *v62 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v62 + 4, &v78);
-  sub_A7A910(a1, "onExit", v62);
-  g4_std::string::Destroy(&v78);
-  g4_std::string::Destroy(&v77);
-  v23 = (uint32_t *)opNew(0x10u);
-  v24 = v23;
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    *v23 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v25 = "onEnterVFXID";
-  }
-  else
-  {
-    *v23 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v25 = "NonEmptyString";
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v23 + 2), v25, (int)(uintptr_t)(&v68) + 1);
-  v24[1] = 672;
-  v24[3] = -1;
-  *v24 = (uint32_t)(uintptr_t)(&off_204A188);
-  sub_A7A910(a1, "onEnterVFXID", v24);
-  v26 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v27 = v26;
-  *v26 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v28 = "NonEmptyString";
-  else
-    v28 = "onExitVFXID";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v26 + 2), v28, (int)(uintptr_t)(&v68) + 2);
-  v27[1] = 676;
-  *v27 = (uint32_t)(uintptr_t)(&off_204A188);
-  v27[3] = -1;
-  sub_A7A910(a1, "onExitVFXID", v27);
-  v29 = (uint32_t *)opNew(0x10u);
-  v30 = v29;
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    *v29 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v31 = "useTriggerButton";
-  }
-  else
-  {
-    *v29 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v31 = "NonEmptyString";
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v29 + 2), v31, (int)(uintptr_t)(&v68) + 3);
-  v30[1] = 632;
-  *((uint8_t *)v30 + 12) = 0;
-  *v30 = (uint32_t)(uintptr_t)(&off_204A448);
-  sub_A7A910(a1, "useTriggerButton", v30);
-  v32 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v33 = v32;
-  *v32 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v34 = "NonEmptyString";
-  else
-    v34 = "count";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v32 + 2), v34, (int)(uintptr_t)(&v69));
-  v33[1] = 680;
-  *v33 = (uint32_t)(uintptr_t)(&off_204A188);
-  v33[3] = -1;
-  sub_A7A910(a1, "count", v33);
-  v35 = (uint32_t *)opNew(0x10u);
-  v36 = v35;
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    *v35 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v37 = "isAABB";
-  }
-  else
-  {
-    *v35 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v37 = "NonEmptyString";
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v35 + 2), v37, (int)(uintptr_t)(&v69) + 1);
-  v36[1] = 692;
-  *v36 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v36 + 12) = 0;
-  sub_A7A910(a1, "isAABB", v36);
-  v38 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v39 = v38;
-  *v38 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v40 = "NonEmptyString";
-  else
-    v40 = "isGPSEnabled";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v38 + 2), v40, (int)(uintptr_t)(&v69) + 2);
-  v39[1] = 693;
-  *v39 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v39 + 12) = 0;
-  sub_A7A910(a1, "isGPSEnabled", v39);
-  v41 = (uint32_t *)opNew(0x10u);
-  v42 = v41;
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    *v41 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v43 = "isAvailableDuringMission";
-  }
-  else
-  {
-    *v41 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v43 = "NonEmptyString";
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v41 + 2), v43, (int)(uintptr_t)(&v69) + 3);
-  v42[1] = 694;
-  *v42 = (uint32_t)(uintptr_t)(&off_204A448);
-  *((uint8_t *)v42 + 12) = 1;
-  sub_A7A910(a1, "isAvailableDuringMission", v42);
-  v44 = (uint32_t *)opNew(0x18u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v45 = v44;
-  *v44 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v46 = "NonEmptyString";
-  else
-    v46 = "subMapMissions";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v44 + 2), v46, (int)(uintptr_t)(&v70));
-  v45[1] = 696;
-  v45[3] = 0;
-  v45[4] = 0;
-  v45[5] = 0;
-  *v45 = (uint32_t)(uintptr_t)(&off_205A168);
-  sub_A7A910(a1, "subMapMissions", v45);
-  v47 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v48 = v47;
-  *v47 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v49 = "NonEmptyString";
-  else
-    v49 = "visualMinDistance";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v47 + 2), v49, (int)(uintptr_t)(&v70) + 1);
-  v48[1] = 712;
-  *v48 = (uint32_t)(uintptr_t)(&off_204A308);
-  v48[3] = 0;
-  sub_A7A910(a1, "visualMinDistance", v48);
-  v50 = (uint32_t *)opNew(0x10u);
-  v51 = v50;
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    *v50 = (uint32_t)(uintptr_t)(&off_204A1C8);
-    v52 = "visualMaxDistance";
-  }
-  else
-  {
-    v52 = "NonEmptyString";
-    *v50 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v50 + 2), v52, (int)(uintptr_t)(&v70) + 2);
-  v51[1] = 716;
-  *v51 = (uint32_t)(uintptr_t)(&off_204A308);
-  v51[3] = 0;
-  sub_A7A910(a1, "visualMaxDistance", v51);
-  v53 = (uint32_t *)opNew(0x10u);
-  v4 = *(uint8_t *)(a1 + 4) == 0;
-  v54 = v53;
-  *v53 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v4 )
-    v55 = "NonEmptyString";
-  else
-    v55 = "visualLoadedByRange";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v53 + 2), v55, (int)(uintptr_t)(&v70) + 3);
-  v54[1] = 709;
-  *((uint8_t *)v54 + 12) = 0;
-  *v54 = (uint32_t)(uintptr_t)(&off_204A448);
-  return sub_A7A910(a1, "visualLoadedByRange", v54);
+  AddTriggerZoneStringProperty(self, "name", static_cast<uint32_t>(offsetof(TriggerZone, m_id)));
+  sub_C12D00(self);
+  AddTriggerZoneFloatProperty(self, "radius", static_cast<uint32_t>(offsetof(TriggerZone, m_radius)), -1.0f);
+  AddTriggerZoneFloatProperty(self, "outterRadius", static_cast<uint32_t>(offsetof(TriggerZone, m_outterRadius)), -1.0f);
+  AddTriggerZoneFloatProperty(self, "drivingRadiiMod", static_cast<uint32_t>(offsetof(TriggerZone, m_drivingRadiiMod)), 1.0f);
+  AddTriggerZoneFloatProperty(self, "flyingRadiiMod", static_cast<uint32_t>(offsetof(TriggerZone, m_flyingRadiiMod)), 1.0f);
+
+  G4PropGlitchVec3 defaultDimensions;
+  std::memcpy(&defaultDimensions.m_x, &dword_20D569C, sizeof(float));
+  std::memcpy(&defaultDimensions.m_y, &dword_20D56A0, sizeof(float));
+  std::memcpy(&defaultDimensions.m_z, &dword_20D56A4, sizeof(float));
+  AddTriggerZoneGlitchVec3Property(self, "dimensions", static_cast<uint32_t>(offsetof(TriggerZone, m_dimensions)), defaultDimensions);
+
+  AddTriggerZoneStringProperty(self, "onEnter", static_cast<uint32_t>(offsetof(TriggerZone, m_onEnter)));
+  AddTriggerZoneStringProperty(self, "onExit", static_cast<uint32_t>(offsetof(TriggerZone, m_onExit)));
+  AddTriggerZoneIntProperty(self, "onEnterVFXID", static_cast<uint32_t>(offsetof(TriggerZone, m_onEnterVFXID)), -1);
+  AddTriggerZoneIntProperty(self, "onExitVFXID", static_cast<uint32_t>(offsetof(TriggerZone, m_onExitVFXID)), -1);
+  AddTriggerZoneBoolProperty(self, "useTriggerButton", static_cast<uint32_t>(offsetof(TriggerZone, m_useTriggerButton)), false);
+  AddTriggerZoneIntProperty(self, "count", static_cast<uint32_t>(offsetof(TriggerZone, m_count)), -1);
+  AddTriggerZoneBoolProperty(self, "isAABB", static_cast<uint32_t>(offsetof(TriggerZone, m_isAABB)), false);
+  AddTriggerZoneBoolProperty(self, "isGPSEnabled", static_cast<uint32_t>(offsetof(TriggerZone, m_isGPSEnabled)), false);
+  AddTriggerZoneBoolProperty(self, "isAvailableDuringMission", static_cast<uint32_t>(offsetof(TriggerZone, m_isAvailableDuringMission)), true);
+  AddTriggerZoneStrVecProperty(self, "subMapMissions", static_cast<uint32_t>(offsetof(TriggerZone, m_subMapMissions)));
+  AddTriggerZoneFloatProperty(self, "visualMinDistance", static_cast<uint32_t>(offsetof(TriggerZone, m_visualMinDistance)), 0.0f);
+  AddTriggerZoneFloatProperty(self, "visualMaxDistance", static_cast<uint32_t>(offsetof(TriggerZone, m_visualMaxDistance)), 0.0f);
+  return AddTriggerZoneBoolProperty(self, "visualLoadedByRange", static_cast<uint32_t>(offsetof(TriggerZone, m_visualLoadedByRange)), false);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_71F9F0  (binary VA: 0x71f9f0)
-// Original: sub_71F9F0
+// Original: RealEstateZone::DeclareProperties()
 // ----------------------------------------------------------------------------
 int sub_71F9F0(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  uint32_t *v1;
-  bool v2;
-  char *v3;
-  uint32_t *v4;
-  char *v5;
-  union { uint32_t *v7; uint32_t *v8; };
-  int v9[3];
-
-  sub_71EDC0((const void *)(uintptr_t)(a1));
-  v1 = (uint32_t *)opNew(0x10u);
-  v2 = *(uint8_t *)(a1 + 4) == 0;
-  *v1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v3 = "NonEmptyString";
-  else
-    v3 = "propertyOid";
-  v7 = v1;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v1 + 2), v3, (int)(uintptr_t)(v9));
-  v7[1] = 720;
-  v7[3] = 0;
-  *v7 = (uint32_t)(uintptr_t)(&off_204A188);
-  sub_A7A910(a1, "propertyOid", v7);
-  v4 = (uint32_t *)opNew(0x10u);
-  v2 = *(uint8_t *)(a1 + 4) == 0;
-  *v4 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v5 = "NonEmptyString";
-  else
-    v5 = "type";
-  v8 = v4;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v4 + 2), v5, (int)(uintptr_t)(v9) + 1);
-  *v8 = (uint32_t)(uintptr_t)(&off_204A188);
-  v8[1] = 168;
-  v8[3] = 0;
-  return sub_A7A910(a1, "type", v8);
+  auto *self = const_cast<RealEstateZone *>(reinterpret_cast<const RealEstateZone *>(a1_ptr));
+  sub_71EDC0(self);
+  AddTriggerZoneIntProperty(self, "propertyOid", static_cast<uint32_t>(offsetof(RealEstateZone, m_propertyOid)), 0);
+  return AddTriggerZoneIntProperty(self, "type", static_cast<uint32_t>(offsetof(RealEstateZone, m_type)), 0);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_71FB30  (binary VA: 0x71fb30)
-// Original: sub_71FB30
+// Original: MissionZone::DeclareProperties()
 // ----------------------------------------------------------------------------
 int sub_71FB30(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  uint32_t *v1;
-  uint32_t *v2;
-  bool v3;
-  uint32_t *v4;
-  char *v5;
-  char *v7;
-  union { uint32_t *v8; uint32_t *v9; };
-  uint16_t v10[3];
-  alignas(8) uint8_t v11[4];
-  alignas(4) uint8_t v12[32];
-
-  sub_71EDC0((const void *)(uintptr_t)(a1));
-  *(uint32_t *)&v10[1] = (uint32_t)(uintptr_t)(&dword_213B814);
-  g4_std::string::construct_copy(v11, &v10[1]);
-  v8 = (uint32_t *)opNew(0x14u);
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    g4_std::string::construct_copy(v12, v11);
-    v1 = v8;
-    v7 = "mission";
-  }
-  else
-  {
-    g4_std::string::construct_copy(v12, v11);
-    v1 = v8;
-    v7 = "NonEmptyString";
-  }
-  *v8 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  v9 = v1;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v1 + 2), v7, (int)(uintptr_t)(v10));
-  v9[1] = 720;
-  *v9 = (uint32_t)(uintptr_t)(&off_204A488);
-  g4_std::string::construct_copy(v9 + 3, v12);
-  g4_std::string::Destroy(v12);
-  *v9 = (uint32_t)(uintptr_t)(&off_204A4C8);
-  g4_std::string::construct_copy(v9 + 4, v11);
-  sub_A7A910(a1, "mission", v9);
-  g4_std::string::Destroy(v11);
-  g4_std::string::Destroy(&v10[1]);
-  v2 = (uint32_t *)opNew(0x10u);
-  v3 = *(uint8_t *)(a1 + 4) == 0;
-  v4 = v2;
-  *v2 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v3 )
-    v5 = "NonEmptyString";
-  else
-    v5 = "type";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v4 + 2), v5, (int)(uintptr_t)(v10) + 1);
-  v4[1] = 168;
-  v4[3] = 0;
-  *v4 = (uint32_t)(uintptr_t)(&off_204A188);
-  return sub_A7A910(a1, "type", v4);
+  auto *self = const_cast<MissionZone *>(reinterpret_cast<const MissionZone *>(a1_ptr));
+  sub_71EDC0(self);
+  AddTriggerZoneStringProperty(self, "mission", static_cast<uint32_t>(offsetof(MissionZone, m_mission)));
+  return AddTriggerZoneIntProperty(self, "type", static_cast<uint32_t>(offsetof(MissionZone, m_type)), 0);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_71FD10  (binary VA: 0x71fd10)
-// Original: sub_71FD10
+// Original: LocationZone::DeclareProperties()
 // ----------------------------------------------------------------------------
 int sub_71FD10(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  uint32_t *v1;
-  bool v2;
-  char *v3;
-  uint32_t *v4;
-  char *v5;
-  union { uint32_t *v7; uint32_t *v8; };
-  int v9[3];
-
-  sub_71EDC0((const void *)(uintptr_t)(a1));
-  v1 = (uint32_t *)opNew(0x10u);
-  v2 = *(uint8_t *)(a1 + 4) == 0;
-  *v1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v3 = "NonEmptyString";
-  else
-    v3 = "locationOid";
-  v7 = v1;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v1 + 2), v3, (int)(uintptr_t)(v9));
-  v7[1] = 720;
-  v7[3] = 0;
-  *v7 = (uint32_t)(uintptr_t)(&off_204A188);
-  sub_A7A910(a1, "locationOid", v7);
-  v4 = (uint32_t *)opNew(0x10u);
-  v2 = *(uint8_t *)(a1 + 4) == 0;
-  *v4 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v5 = "NonEmptyString";
-  else
-    v5 = "type";
-  v8 = v4;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v4 + 2), v5, (int)(uintptr_t)(v9) + 1);
-  *v8 = (uint32_t)(uintptr_t)(&off_204A188);
-  v8[1] = 168;
-  v8[3] = 0;
-  return sub_A7A910(a1, "type", v8);
+  auto *self = const_cast<LocationZone *>(reinterpret_cast<const LocationZone *>(a1_ptr));
+  sub_71EDC0(self);
+  AddTriggerZoneIntProperty(self, "locationOid", static_cast<uint32_t>(offsetof(LocationZone, m_locationOid)), 0);
+  return AddTriggerZoneIntProperty(self, "type", static_cast<uint32_t>(offsetof(LocationZone, m_type)), 0);
 }
 
 
@@ -16097,235 +15730,144 @@ float * sub_739330(float *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_7394D0  (binary VA: 0x7394d0)
-// Original: sub_7394D0
+// Original: TriggerZone::isObjectInside(LevelObject *, bool)
 // ----------------------------------------------------------------------------
 bool sub_7394D0(int a1, int a2, char a3)
 {
-  bool result;
-  int v4;
-  int v5;
-  int v6;
-  float v7; // xmm1_4
-  float v8; // xmm1_4
-  int v9;
-  float v10; // xmm0_4
-  float v11; // xmm7_4
-  float v12; // xmm3_4
-  float v13;
-  char v14;
-  union {
-    alignas(16) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u0;
-  float &v15 = _g4_u0._m0;
-  float &v16 = _g4_u0._s1._m;
-  float &v17 = _g4_u0._s2._m;
-  union {
-    alignas(8) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u1;
-  float &v18 = _g4_u1._m0;
-  float &v19 = _g4_u1._s1._m;
-  float &v20 = _g4_u1._s2._m;
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u2;
-  float &v21 = _g4_u2._m0;
-  float &v22 = _g4_u2._s1._m;
-  float &v23 = _g4_u2._s2._m;
-  int *v24;
+  auto *self = reinterpret_cast<TriggerZone *>(static_cast<uintptr_t>(a1));
+  auto *obj = reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2));
+  bool useInnerRadius = (a3 != 0);
 
-  result = false;
-  v24 = &a1;
-  v4 = a2;
-  v5 = a1;
-  v14 = a3;
-  if ( a2 != 0 )
-  {
-    v13 = 1.0;
-    if ( *(uint32_t *)(*(uint32_t *)(a2 + 408) - 12) != 0 )
-    {
-      v6 = *(uint32_t *)(a2 + 404);
-      if ( v6 != 0 && ((*(int (**)(uint32_t))(*(uint32_t *)v6 + 32))(*(uint32_t *)(a2 + 404)) & 2) != 0 )
-      {
-        v9 = G4_VCALL<int>(v4, 456);
-        if ( v9 != 0 )
-        {
-          if ( *(uint32_t *)(*(uint32_t *)(v9 + 408) - 12) != 0 && (uint8_t)sub_7765C0(v9 + 400) != 0 )
-            v13 = *(float *)(v5 + 648);
-          else
-            v13 = *(float *)(v5 + 644);
-        }
-      }
-    }
-    (*(void (**)(float *, uint32_t))(*(uint32_t *)v4 + 52))(&v15, (uint32_t)(uintptr_t)(v4));
-    if ( v14 != 0 )
-    {
-      v7 = *(float *)(v5 + 636);
-      if ( v7 > 0.0 )
-      {
-        (*(void (**)(float *, uint32_t))(*(uint32_t *)v5 + 52))(&v18, (uint32_t)(uintptr_t)(v5));
-        return (float)((float)(v7 * v13) * (float)(v7 * v13)) >= (float)((float)((float)((float)(v16 - v19)
-                                                                                       * (float)(v16 - v19))
-                                                                               + (float)((float)(v15 - v18)
-                                                                                       * (float)(v15 - v18)))
-                                                                       + (float)((float)(v17 - v20) * (float)(v17 - v20)));
-      }
-    }
-    v8 = *(float *)(v5 + 640);
-    if ( v8 > 0.0 )
-    {
-      (*(void (**)(float *, uint32_t))(*(uint32_t *)v5 + 52))(&v21, (uint32_t)(uintptr_t)(v5));
-      return (float)((float)(v13 * v8) * (float)(v13 * v8)) >= (float)((float)((float)((float)(v16 - v22)
-                                                                                     * (float)(v16 - v22))
-                                                                             + (float)((float)(v15 - v21)
-                                                                                     * (float)(v15 - v21)))
-                                                                     + (float)((float)(v17 - v23) * (float)(v17 - v23)));
-    }
-    if ( *(uint8_t *)(v5 + 692) != 0 )
-    {
-      if ( v15 >= *(float *)(v5 + 520)
-        && v15 <= *(float *)(v5 + 532)
-        && v16 >= *(float *)(v5 + 524)
-        && v16 <= *(float *)(v5 + 536)
-        && v17 >= *(float *)(v5 + 528) )
-      {
-        return v17 <= *(float *)(v5 + 540);
-      }
-    }
-    else
-    {
-      v10 = (float)((float)((float)(*(float *)(v5 + 568) * v15) + (float)(*(float *)(v5 + 584) * v16))
-                  + *(float *)(v5 + 616))
-          + (float)(*(float *)(v5 + 600) * v17);
-      if ( v10 >= *(float *)(v5 + 544) && v10 <= *(float *)(v5 + 556) )
-      {
-        v11 = (float)((float)((float)(*(float *)(v5 + 572) * v15) + (float)(*(float *)(v5 + 588) * v16))
-                    + *(float *)(v5 + 620))
-            + (float)(*(float *)(v5 + 604) * v17);
-        if ( v11 >= *(float *)(v5 + 548) && v11 <= *(float *)(v5 + 560) )
-        {
-          v12 = (float)((float)((float)(v15 * *(float *)(v5 + 576)) + (float)(v16 * *(float *)(v5 + 592)))
-                      + *(float *)(v5 + 624))
-              + (float)(v17 * *(float *)(v5 + 608));
-          if ( v12 >= *(float *)(v5 + 552) )
-            return v12 <= *(float *)(v5 + 564);
-        }
-      }
-    }
+  if ( obj == nullptr )
     return false;
+
+  float radiusScale = 1.0f;
+  if ( *(reinterpret_cast<uint32_t *>(obj->m_templateId.m_name.data) - 3) != 0 )
+  {
+    void *objTemplate = obj->m_templateId.m_template;
+    if ( objTemplate != nullptr && (G4_VCALL<int>(objTemplate, 32) & 2) != 0 )
+    {
+      Vehicle *vehicle = reinterpret_cast<Character *>(obj)->getVehicle();
+      if ( vehicle != nullptr )
+      {
+        if ( *(reinterpret_cast<uint32_t *>(vehicle->m_templateId.m_name.data) - 3) != 0
+          && static_cast<uint8_t>(sub_7765C0(static_cast<int>(reinterpret_cast<uintptr_t>(&vehicle->m_templateId)))) != 0 )
+        {
+          radiusScale = self->m_flyingRadiiMod;
+        }
+        else
+        {
+          radiusScale = self->m_drivingRadiiMod;
+        }
+      }
+    }
   }
-  return result;
+
+  G4Vec3f objPos = obj->GetPosition();
+  if ( useInnerRadius && self->m_radius > 0.0f )
+  {
+    G4Vec3f zonePos = self->GetPosition();
+    float scaledRadius = self->m_radius * radiusScale;
+    float dx = objPos.x - zonePos.x;
+    float dy = objPos.y - zonePos.y;
+    float dz = objPos.z - zonePos.z;
+    return (scaledRadius * scaledRadius) >= (((dy * dy) + (dx * dx)) + (dz * dz));
+  }
+
+  if ( self->m_outterRadius > 0.0f )
+  {
+    G4Vec3f zonePos = self->GetPosition();
+    float scaledOuterRadius = radiusScale * self->m_outterRadius;
+    float dx = objPos.x - zonePos.x;
+    float dy = objPos.y - zonePos.y;
+    float dz = objPos.z - zonePos.z;
+    return (scaledOuterRadius * scaledOuterRadius) >= (((dy * dy) + (dx * dx)) + (dz * dz));
+  }
+
+  if ( self->m_isAABB )
+  {
+    return objPos.x >= self->m_worldBounds.minEdge.x
+        && objPos.x <= self->m_worldBounds.maxEdge.x
+        && objPos.y >= self->m_worldBounds.minEdge.y
+        && objPos.y <= self->m_worldBounds.maxEdge.y
+        && objPos.z >= self->m_worldBounds.minEdge.z
+        && objPos.z <= self->m_worldBounds.maxEdge.z;
+  }
+
+  const float *invM = self->m_invTransform.m;
+  float localX = (((invM[0] * objPos.x) + (invM[4] * objPos.y)) + invM[12]) + (invM[8] * objPos.z);
+  if ( localX >= self->m_outerBounds.minEdge.x && localX <= self->m_outerBounds.maxEdge.x )
+  {
+    float localY = (((invM[1] * objPos.x) + (invM[5] * objPos.y)) + invM[13]) + (invM[9] * objPos.z);
+    if ( localY >= self->m_outerBounds.minEdge.y && localY <= self->m_outerBounds.maxEdge.y )
+    {
+      float localZ = (((objPos.x * invM[2]) + (objPos.y * invM[6])) + invM[14]) + (objPos.z * invM[10]);
+      if ( localZ >= self->m_outerBounds.minEdge.z )
+        return localZ <= self->m_outerBounds.maxEdge.z;
+    }
+  }
+  return false;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_739870  (binary VA: 0x739870)
-// Original: sub_739870
+// Original: TriggerZone::isPointInside(G4Vec3f *, float, bool)
 // ----------------------------------------------------------------------------
 bool sub_739870(int a1, float *a2, float a3, char a4)
 {
-  float v4; // xmm1_4
-  float v5; // xmm1_4
-  float v6; // xmm0_4
-  float v7; // xmm0_4
-  float v9; // xmm4_4
-  float v10; // xmm3_4
-  float v11; // xmm0_4
-  float v12; // xmm5_4
-  float v13; // xmm3_4
-  float v14; // xmm1_4
-  float v15; // xmm2_4
-  float v16; // xmm1_4
-  float v17; // xmm2_4
-  union {
-    alignas(8) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u0;
-  float &v18 = _g4_u0._m0;
-  float &v19 = _g4_u0._s1._m;
-  float &v20 = _g4_u0._s2._m;
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u1;
-  float &v21 = _g4_u1._m0;
-  float &v22 = _g4_u1._s1._m;
-  float &v23 = _g4_u1._s2._m;
+  auto *self = reinterpret_cast<TriggerZone *>(static_cast<uintptr_t>(a1));
+  auto *point = reinterpret_cast<G4Vec3f *>(a2);
+  float radiusScale = a3;
+  bool useInnerRadius = (a4 != 0);
 
-  if ( a4 != 0 )
+  if ( useInnerRadius && self->m_radius > 0.0f )
   {
-    v4 = *(float *)(a1 + 636);
-    if ( v4 > 0.0 )
-    {
-      (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(&v18, (uint32_t)(uintptr_t)(a1));
-      return (float)((float)(v4 * a3) * (float)(v4 * a3)) >= (float)((float)((float)((float)(a2[1] - v19)
-                                                                                   * (float)(a2[1] - v19))
-                                                                           + (float)((float)(*a2 - v18)
-                                                                                   * (float)(*a2 - v18)))
-                                                                   + (float)((float)(a2[2] - v20) * (float)(a2[2] - v20)));
-    }
+    G4Vec3f zonePos = self->GetPosition();
+    float scaledRadius = self->m_radius * radiusScale;
+    float dx = point->x - zonePos.x;
+    float dy = point->y - zonePos.y;
+    float dz = point->z - zonePos.z;
+    return (scaledRadius * scaledRadius) >= (((dy * dy) + (dx * dx)) + (dz * dz));
   }
-  v5 = *(float *)(a1 + 640);
-  if ( v5 > 0.0 )
+
+  if ( self->m_outterRadius > 0.0f )
   {
-    (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(&v21, (uint32_t)(uintptr_t)(a1));
-    return (float)((float)(a3 * v5) * (float)(a3 * v5)) >= (float)((float)((float)((float)(a2[1] - v22)
-                                                                                 * (float)(a2[1] - v22))
-                                                                         + (float)((float)(*a2 - v21)
-                                                                                 * (float)(*a2 - v21)))
-                                                                 + (float)((float)(a2[2] - v23) * (float)(a2[2] - v23)));
+    G4Vec3f zonePos = self->GetPosition();
+    float scaledOuterRadius = radiusScale * self->m_outterRadius;
+    float dx = point->x - zonePos.x;
+    float dy = point->y - zonePos.y;
+    float dz = point->z - zonePos.z;
+    return (scaledOuterRadius * scaledOuterRadius) >= (((dy * dy) + (dx * dx)) + (dz * dz));
   }
-  else
+
+  if ( self->m_isAABB )
   {
-    if ( *(uint8_t *)(a1 + 692) != 0 )
-    {
-      if ( *a2 >= *(float *)(a1 + 520) && *a2 <= *(float *)(a1 + 532) )
-      {
-        v6 = a2[1];
-        if ( v6 >= *(float *)(a1 + 524) && v6 <= *(float *)(a1 + 536) )
-        {
-          v7 = a2[2];
-          if ( v7 >= *(float *)(a1 + 528) )
-            return v7 <= *(float *)(a1 + 540);
-        }
-      }
-      return false;
-    }
-    v9 = a2[1];
-    v10 = a2[2];
-    v11 = (float)((float)((float)(*(float *)(a1 + 568) * *a2) + (float)(*(float *)(a1 + 584) * v9))
-                + *(float *)(a1 + 616))
-        + (float)(*(float *)(a1 + 600) * v10);
-    v12 = *(float *)(a1 + 604) * v10;
-    v13 = v10 * *(float *)(a1 + 608);
-    v14 = (float)((float)(*(float *)(a1 + 572) * *a2) + (float)(*(float *)(a1 + 588) * v9)) + *(float *)(a1 + 620);
-    v15 = (float)((float)(*a2 * *(float *)(a1 + 576)) + (float)(v9 * *(float *)(a1 + 592))) + *(float *)(a1 + 624);
-    *a2 = v11;
-    v16 = v14 + v12;
-    v17 = v15 + v13;
-    a2[1] = v16;
-    a2[2] = v17;
-    if ( v11 < *(float *)(a1 + 544)
-      || v11 > *(float *)(a1 + 556)
-      || v16 < *(float *)(a1 + 548)
-      || v16 > *(float *)(a1 + 560)
-      || v17 < *(float *)(a1 + 552) )
-    {
-      return false;
-    }
-    return v17 <= *(float *)(a1 + 564);
+    return point->x >= self->m_worldBounds.minEdge.x
+        && point->x <= self->m_worldBounds.maxEdge.x
+        && point->y >= self->m_worldBounds.minEdge.y
+        && point->y <= self->m_worldBounds.maxEdge.y
+        && point->z >= self->m_worldBounds.minEdge.z
+        && point->z <= self->m_worldBounds.maxEdge.z;
   }
+
+  const float *invM = self->m_invTransform.m;
+  float px = point->x;
+  float py = point->y;
+  float pz = point->z;
+  float localX = (((invM[0] * px) + (invM[4] * py)) + invM[12]) + (invM[8] * pz);
+  float localY = (((invM[1] * px) + (invM[5] * py)) + invM[13]) + (invM[9] * pz);
+  float localZ = (((px * invM[2]) + (py * invM[6])) + invM[14]) + (pz * invM[10]);
+
+  point->x = localX;
+  point->y = localY;
+  point->z = localZ;
+
+  return localX >= self->m_outerBounds.minEdge.x
+      && localX <= self->m_outerBounds.maxEdge.x
+      && localY >= self->m_outerBounds.minEdge.y
+      && localY <= self->m_outerBounds.maxEdge.y
+      && localZ >= self->m_outerBounds.minEdge.z
+      && localZ <= self->m_outerBounds.maxEdge.z;
 }
 
 // ----------------------------------------------------------------------------
@@ -18903,64 +18445,30 @@ bool sub_73FE40(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_73FED0  (binary VA: 0x73fed0)
-// Original: sub_73FED0
+// Original: MissionZone::ShouldBeDisplayed() const
 // ----------------------------------------------------------------------------
 int sub_73FED0(const void *a1_raw)
 {
-  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
-  int *v1;
-  int v2;
-  int v3;
-  int *v4;
-  int v5;
-  int *v7;
-  int v8;
-  int *v9;
-  int v10;
-  int *v11;
-  int v12;
-  int v13;
-  int *v14;
+  const auto *self = reinterpret_cast<const MissionZone *>(a1_raw);
 
-  if ( byte_20D5220 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
-  {
-    sub_976230(&dword_20D5240);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
-    __cxa_atexit((void (*)(void *))sub_992DE0, &dword_20D5240, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D5248 == 0 )
-    v1 = (int *)(&dword_20D5240);
-  v2 = 0;
-  if ( (uint8_t)sub_9767E0(v1) == 0 )
-  {
-    if ( *(uint8_t *)(a1 + 694) != 0 || (v7 = (int *)(uintptr_t)(sub_655F30()), !sub_631070((int)(uintptr_t)(v7))) )
-    {
-      v3 = *(uint32_t *)(a1 + 724);
-      v4 = (int *)(uintptr_t)(sub_655F30());
-      v5 = sub_633950((int)(uintptr_t)(v4), v3);
-      v2 = 1;
-      if ( v5 != 1 )
-      {
-        v8 = *(uint32_t *)(a1 + 724);
-        v9 = (int *)(uintptr_t)(sub_655F30());
-        if ( sub_633950((int)(uintptr_t)(v9), v8) != 5 )
-        {
-          v10 = *(uint32_t *)(a1 + 724);
-          v11 = (int *)(uintptr_t)(sub_655F30());
-          v12 = sub_633950((int)(uintptr_t)(v11), v10);
-          v2 = 0;
-          if ( v12 == 3 )
-          {
-            v13 = *(uint32_t *)(a1 + 724);
-            v14 = (int *)(uintptr_t)(sub_655F30());
-            return sub_633AC0((int)(uintptr_t)(v14), v13);
-          }
-        }
-      }
-    }
-  }
-  return v2;
+  int *singletonMgr = GetSingleton20D5240TU09();
+  if ( static_cast<uint8_t>(sub_9767E0(static_cast<int>(reinterpret_cast<uintptr_t>(singletonMgr)))) != 0 )
+    return 0;
+
+  if ( !self->m_isAvailableDuringMission && sub_631070(sub_655F30()) )
+    return 0;
+
+  int32_t missionOid = self->m_missionOid;
+  if ( sub_633950(static_cast<int>(reinterpret_cast<uintptr_t>(sub_655F30())), missionOid) == 1 )
+    return 1;
+
+  if ( sub_633950(static_cast<int>(reinterpret_cast<uintptr_t>(sub_655F30())), self->m_missionOid) == 5 )
+    return 1;
+
+  if ( sub_633950(static_cast<int>(reinterpret_cast<uintptr_t>(sub_655F30())), self->m_missionOid) == 3 )
+    return sub_633AC0(static_cast<int>(reinterpret_cast<uintptr_t>(sub_655F30())), self->m_missionOid);
+
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -28978,69 +28486,56 @@ char sub_75D130(float *a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_75D280  (binary VA: 0x75d280)
-// Original: sub_75D280
+// Original: RealEstateZone::Update(int32_t)
 // ----------------------------------------------------------------------------
 char sub_75D280(const void *a1_ptr, int a2)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int v2;
-  int *v3;
-  int *v4;
-  float v5; // xmm0_4
-  g4_cxa_guard_t *v7;
-  float v8;
-  float v9[3];
-  alignas(8) float v10[6];
+  auto *self = const_cast<RealEstateZone *>(reinterpret_cast<const RealEstateZone *>(a1_ptr));
 
-  if ( *(uint8_t *)(a1 + 725) == 0 )
+  if ( !self->m_isVisualInitialized )
   {
-    if ( byte_20D2800 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2800) != 0 )
+    int *realEstateMgr = GetRealEstateManagerTU09();
+    if ( static_cast<uint8_t>(sub_AADB30(static_cast<int>(reinterpret_cast<uintptr_t>(realEstateMgr)))) != 0 )
     {
-      sub_AABC00(&dword_20D2820);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2800);
-      __cxa_atexit((void (*)(void *))sub_542BE0, &dword_20D2820, &unk_20D1280);
-    }
-    v3 = nullptr;
-    if ( byte_20D2824 == 0 )
-      v3 = (int *)(&dword_20D2820);
-    if ( (uint8_t)sub_AADB30((int)(uintptr_t)(v3)) != 0 )
-    {
-      sub_738620(a1);
-      *(uint8_t *)(a1 + 725) = 1;
+      sub_738620(static_cast<int>(reinterpret_cast<uintptr_t>(self)));
+      self->m_isVisualInitialized = true;
     }
   }
-  if ( (uint8_t)sub_C170A0(a1) == 0 )
-    G4_VCALL<void>(a1, 100);
-  v2 = G4_VCALL<int>(a1, 180);
-  if ( (uint8_t)v2 != 0 )
+
+  if ( static_cast<uint8_t>(sub_C170A0(self)) == 0 )
+    self->enable();
+
+  char result = self->TestSnapToFloor() ? 1 : 0;
+  if ( result != 0 )
   {
-    v2 = sub_C170A0(a1);
-    if ( (uint8_t)v2 != 0 )
+    result = static_cast<char>(sub_C170A0(self));
+    if ( result != 0 )
     {
-      if ( *(uint8_t *)(a1 + 709) != 0 )
+      if ( self->m_visualLoadedByRange )
       {
-        sub_739330(v9);
-        if ( G4_VCALL<int>(a1, 168, a1) != 0 )
-          v5 = *(float *)(a1 + 716);
+        G4Vec3f cameraPos;
+        sub_739330(&cameraPos.x);
+        float rangeDistance = (self->GetGlitchSceneNode() != nullptr)
+          ? self->m_visualMaxDistance
+          : self->m_visualMinDistance;
+        G4Vec3f zonePos = self->GetPosition();
+        float distSq = static_cast<float>(sub_521C40(&cameraPos.x, &zonePos.x));
+        if ( (rangeDistance * rangeDistance) < distSq )
+          sub_739B70(static_cast<int>(reinterpret_cast<uintptr_t>(self)));
         else
-          v5 = *(float *)(a1 + 712);
-        (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(v10, (uint32_t)(uintptr_t)(a1));
-        v8 = sub_521C40(v9, v10);
-        if ( (float)(v5 * v5) < v8 )
-          sub_739B70(a1);
-        else
-          G4_VCALL<void>(a1, 368);
+          self->LoadVisual();
       }
-      sub_C16F50(a1, a2);
-      if ( *(uint8_t *)(a1 + 694) != 0 || (v4 = (int *)(uintptr_t)(sub_655F30()), LOBYTE(v2) = sub_631070((int)(uintptr_t)(v4)), (uint8_t)v2 == 0) )
+      sub_C16F50(self, a2);
+      if ( self->m_isAvailableDuringMission || !(result = sub_631070(sub_655F30()) ? 1 : 0) )
       {
-        v2 = *(uint32_t *)(a1 + 680);
-        if ( (int32_t)*(uint32_t *)(a1 + 684) < v2 || v2 < 0 )
-          LOBYTE(v2) = (uint8_t)(uintptr_t)(sub_75C9E0)(a1, (int)(uintptr_t)(v7));
+        result = static_cast<char>(self->m_count);
+        if ( self->m_triggerCounter < self->m_count || self->m_count < 0 )
+          result = static_cast<char>(reinterpret_cast<uintptr_t>(
+            sub_75C9E0(static_cast<int>(reinterpret_cast<uintptr_t>(self)), 0)));
       }
     }
   }
-  return v2;
+  return result;
 }
 
 // ----------------------------------------------------------------------------
@@ -29139,66 +28634,40 @@ char sub_75D5E0(float *a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_75D750  (binary VA: 0x75d750)
-// Original: sub_75D750
+// Original: TriggerZone::LoadVisual()
 // ----------------------------------------------------------------------------
 int sub_75D750(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int result;
-  int v2;
-  int *v3;
-  int *v4;
-  int v5;
-  uint32_t v6[6];
+  auto *self = const_cast<TriggerZone *>(reinterpret_cast<const TriggerZone *>(a1_ptr));
 
-  result = G4_VCALL<int>(a1, 168);
-  if ( result == 0 )
-  {
-    result = *(uint32_t *)(sub_5FDB10() + 224);
-    if ( result == 0 )
-    {
-      result = G4_VCALL<int>(a1, 388);
-      if ( (uint8_t)result != 0 )
-      {
-        *(uint8_t *)(a1 + 708) = 1;
-        sub_C10F50(a1);
-        v2 = *(uint32_t *)a1;
-        v6[0] = *(uint32_t *)(a1 + 244);
-        v6[1] = *(uint32_t *)(a1 + 248);
-        v6[2] = *(uint32_t *)(a1 + 252);
-        (*(void (**)(int, uint32_t *))(v2 + 308))(a1, v6);
-        sub_733DD0(a1);
-        result = G4_VCALL<int>(a1, 168);
-        if ( result != 0 )
-        {
-          sub_C163E0(a1, 0);
-          if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
-          {
-            sub_5B3AF0(&dword_20D4A60);
-            _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
-            __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
-          }
-          v3 = nullptr;
-          if ( byte_20D4A64 == 0 )
-            v3 = (int *)(&dword_20D4A60);
-          G4_VCALL<void>(v3, 8, a1);
-          if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
-          {
-            sub_5B3AF0(&dword_20D4A60);
-            _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
-            __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
-          }
-          v4 = nullptr;
-          if ( byte_20D4A64 == 0 )
-            v4 = (int *)(&dword_20D4A60);
-          sub_5B4460((int)(uintptr_t)(v4), a1, 0);
-          v5 = G4_VCALL<int>(a1, 168);
-          return G4_VCALL<int>(v5, 76, 1);
-        }
-      }
-    }
-  }
-  return result;
+  void *sceneNode = self->GetGlitchSceneNode();
+  if ( sceneNode != nullptr )
+    return static_cast<int>(reinterpret_cast<uintptr_t>(sceneNode));
+
+  int32_t blockFlag = *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(sub_5FDB10()) + 224u);
+  if ( blockFlag != 0 )
+    return blockFlag;
+
+  if ( !self->ShouldBeDisplayed() )
+    return 0;
+
+  self->m_isVisualLoaded = true;
+  self->LevelObject::WarmUp();
+
+  G4Vec3f pos = self->m_position;
+  self->SetPosition(pos);
+  self->initSceneNode();
+
+  sceneNode = self->GetGlitchSceneNode();
+  if ( sceneNode == nullptr )
+    return 0;
+
+  self->setType(0u);
+  G4_VCALL<void>(GetGameObjectManagerTU09(), 8, self);
+  sub_5B4460(GetGameObjectManagerTU09(), self, 0);
+
+  void *loadedNode = self->GetGlitchSceneNode();
+  return G4_VCALL<int>(loadedNode, 76, 1);
 }
 
 // ----------------------------------------------------------------------------
@@ -29212,57 +28681,34 @@ void sub_75D940(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_75DB30  (binary VA: 0x75db30)
-// Original: sub_75DB30
+// Original: RealEstateZone::LoadVisual()
 // ----------------------------------------------------------------------------
 char * sub_75DB30(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int v2;
-  int *v3;
-  int *v4;
-  int v5;
-  uint32_t v6[6];
+  auto *self = const_cast<RealEstateZone *>(reinterpret_cast<const RealEstateZone *>(a1_ptr));
 
-  if ( G4_VCALL<int>(a1, 168) == 0
-    && *(uint32_t *)(sub_5FDB10() + 224) == 0
-    && G4_VCALL<uint8_t>(a1, 388) != 0 )
+  if ( self->GetGlitchSceneNode() == nullptr
+    && *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(sub_5FDB10()) + 224u) == 0
+    && self->ShouldBeDisplayed() )
   {
-    *(uint8_t *)(a1 + 708) = 1;
-    sub_C10F50(a1);
-    v2 = *(uint32_t *)a1;
-    v6[0] = *(uint32_t *)(a1 + 244);
-    v6[1] = *(uint32_t *)(a1 + 248);
-    v6[2] = *(uint32_t *)(a1 + 252);
-    (*(void (**)(int, uint32_t *))(v2 + 308))(a1, v6);
-    sub_733DD0(a1);
-    if ( G4_VCALL<int>(a1, 168) != 0 )
+    self->m_isVisualLoaded = true;
+    self->LevelObject::WarmUp();
+
+    G4Vec3f pos = self->m_position;
+    self->SetPosition(pos);
+    self->initSceneNode();
+
+    if ( self->GetGlitchSceneNode() != nullptr )
     {
-      sub_C163E0(a1, 0);
-      if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
-      {
-        sub_5B3AF0(&dword_20D4A60);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
-        __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
-      }
-      v3 = nullptr;
-      if ( byte_20D4A64 == 0 )
-        v3 = (int *)(&dword_20D4A60);
-      G4_VCALL<void>(v3, 8, a1);
-      if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
-      {
-        sub_5B3AF0(&dword_20D4A60);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
-        __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
-      }
-      v4 = nullptr;
-      if ( byte_20D4A64 == 0 )
-        v4 = (int *)(&dword_20D4A60);
-      sub_5B4460((int)(uintptr_t)(v4), a1, 0);
-      v5 = G4_VCALL<int>(a1, 168);
-      G4_VCALL<void>(v5, 76, 1);
+      self->setType(0u);
+      G4_VCALL<void>(GetGameObjectManagerTU09(), 8, self);
+      sub_5B4460(GetGameObjectManagerTU09(), self, 0);
+
+      void *loadedNode = self->GetGlitchSceneNode();
+      G4_VCALL<void>(loadedNode, 76, 1);
     }
   }
-  return sub_738620(a1);
+  return sub_738620(static_cast<int>(reinterpret_cast<uintptr_t>(self)));
 }
 
 // ----------------------------------------------------------------------------
@@ -31080,156 +30526,124 @@ int sub_767AF0(int result, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_767E40  (binary VA: 0x767e40)
-// Original: sub_767E40
+// Original: SwfManager::loadMenu(uint32_t, bool, int32_t)
 // ----------------------------------------------------------------------------
 gameswf::FlashFX::Self * sub_767E40(void *a1_raw, unsigned int a2, char a3, int a4)
 {
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  uint8_t *v4;
-  gameswf::FlashFX::Self *v5;
-  int v6;
-  int j;
-  int v8;
-  int v9;
-  uint32_t *v10;
-  int *v11;
-  uint32_t *v12;
-  bool v13;
-  int *v14;
-  int v15;
-  int v16;
-  int *v17;
-  int v19;
-  int i;
-  unsigned int v21;
-  int v22;
-  void *obj;
-  uint32_t *v24;
+  auto *self = reinterpret_cast<SwfManager *>(a1_raw);
+  uint32_t menuId = a2;
+  bool unloadOthers = (a3 != 0);
+  int32_t controllerCount = a4;
 
-  v4 = a1;
-  if ( a3 != 0 )
+  if ( unloadOthers )
   {
-    v19 = *(uint32_t *)(a1 + 40);
-    for ( i = *(uint32_t *)(a1 + 44); i != v19; v19 += 8 )
+    auto *stackCur = static_cast<G4SharedPtrRaw *>(self->m_menuStack.m_start);
+    auto *stackEnd = static_cast<G4SharedPtrRaw *>(self->m_menuStack.m_finish);
+    for ( ; stackCur != stackEnd; ++stackCur )
     {
-      v21 = *(uint32_t *)(*(uint32_t *)v19 + 4);
-      if ( v21 <= 4 )
+      auto *stackEntry = static_cast<SwfManager::MenuInfo *>(stackCur->m_ptr);
+      uint32_t entryMenuId = stackEntry->m_menuId;
+      if ( entryMenuId <= 4 )
       {
-        v22 = *(uint32_t *)(a1 + 8 * v21);
-        if ( v22 != 0 && *(uint32_t *)v22 != 0 )
+        auto *slotInfo = static_cast<SwfManager::MenuInfo *>(self->m_menus[entryMenuId].m_ptr);
+        if ( slotInfo != nullptr && slotInfo->m_flashFx != nullptr )
         {
-          *(uint8_t *)(v22 + 8) = 1;
-          *(uint8_t *)(a1 + 52) = 1;
-          i = *(uint32_t *)(a1 + 44);
+          slotInfo->m_pendingUnload = true;
+          self->m_needUnload = true;
+          stackEnd = static_cast<G4SharedPtrRaw *>(self->m_menuStack.m_finish);
         }
       }
     }
   }
-  v5 = nullptr;
-  if ( a2 <= 4 )
+
+  gameswf::FlashFX::Self *flashFx = nullptr;
+  if ( menuId <= 4 )
   {
-    if ( a2 == 1 )
+    if ( menuId == 1 )
     {
-      v24 = (uint32_t *)sub_4EBBF0(0x1F4u, 1);
-      sub_8020E0(v24);
-      if ( v24 != nullptr )
+      auto *swfHud = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(Game::SwfHud), 1)));
+      sub_8020E0(swfHud);
+      if ( swfHud != nullptr )
       {
-        v5 = (gameswf::FlashFX::Self *)(v24 + 1);
-        v6 = v24[1];
-      }
-      else
-      {
-        v6 = 1179403647;
+        flashFx = reinterpret_cast<gameswf::FlashFX::Self *>(
+          static_cast<Game::MenuFlashBase *>(reinterpret_cast<Game::SwfHud *>(swfHud)));
       }
     }
     else
     {
-      v5 = (gameswf::FlashFX::Self *)sub_4EBBF0(0x174u, 1);
-      gameswf::FlashFX::Construct(v5);
-      v6 = (int)(uintptr_t)(&off_205A2E8);
-      *(uint32_t *)v5 = (uint32_t)(uintptr_t)(&off_205A2E8);
-      *((uint32_t *)v5 + 85) = ((uint32_t)(uintptr_t)&off_205A340);
+      flashFx = reinterpret_cast<gameswf::FlashFX::Self *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(Game::MenuFlashBase), 1)));
+      gameswf::FlashFX::Construct(flashFx);
+      *reinterpret_cast<uint32_t *>(flashFx) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205A2E8));
+      *(reinterpret_cast<uint32_t *>(flashFx) + 85) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205A340));
     }
-    (*(void (**)(gameswf::FlashFX::Self *, char *, uint32_t))(v6 + 8))(v5, (char *)(uintptr_t)(off_20309B0[a2]), 0);
-    G4_VCALL<void>(v5, 16, 0, 0);
-    gameswf::RenderFX::setTextBufferingEnabled(v5, false);
-    if ( a4 > 0 )
+
+    char *swfPath = reinterpret_cast<char *>(static_cast<uintptr_t>(off_20309B0[menuId]));
+    G4_VCALL<void>(flashFx, 8, swfPath, 0u);
+    G4_VCALL<void>(flashFx, 16, 0, 0);
+    gameswf::RenderFX::setTextBufferingEnabled(flashFx, false);
+    if ( controllerCount > 0 )
     {
-      for ( j = 1; j <= a4; ++j )
-      {
-        obj = (void *)j;
-        gameswf::RenderFX::setControllerEnabled(v5, (int)(uintptr_t)(obj), true);
-      }
-      v4 = a1;
+      for ( int32_t ctrlId = 1; ctrlId <= controllerCount; ++ctrlId )
+        gameswf::RenderFX::setControllerEnabled(flashFx, ctrlId, true);
     }
-    v8 = sub_4EBBF0(0xCu, 1);
-    *(uint32_t *)v8 = (uint32_t)(uintptr_t)(v5);
-    *(uint32_t *)(v8 + 4) = a2;
-    *(uint8_t *)(v8 + 8) = 0;
-    v9 = v8;
-    v10 = (uint32_t *)opNew(0x10u);
-    v10[1] = 1;
-    v10[2] = 1;
-    v10[3] = v9;
-    *v10 = (uint32_t)(uintptr_t)(&off_2059EE8);
-    v11 = (int *)(v4 + 8 * a2);
-    *v11 = v9;
-    v12 = (uint32_t *)v11[1];
-    v11[1] = (int)(uintptr_t)(v10);
-    if ( v12 != nullptr )
+
+    auto *menuInfo = reinterpret_cast<SwfManager::MenuInfo *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(SwfManager::MenuInfo), 1)));
+    menuInfo->m_flashFx = flashFx;
+    menuInfo->m_menuId = menuId;
+    menuInfo->m_pendingUnload = false;
+
+    auto *refCount = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x10u)));
+    refCount[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2059EE8));
+    refCount[1] = 1;
+    refCount[2] = 1;
+    refCount[3] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(menuInfo));
+
+    G4SharedPtrRaw &menuSlot = self->m_menus[menuId];
+    menuSlot.m_ptr = menuInfo;
+    auto *oldRefCount = static_cast<uint32_t *>(menuSlot.m_refCount);
+    menuSlot.m_refCount = refCount;
+    if ( oldRefCount != nullptr )
     {
-      v13 = v12[1]-- == 1;
-      if ( v13 )
+      if ( oldRefCount[1]-- == 1 )
       {
-        G4_VCALL<void>(v12, 8);
-        v13 = v12[2]-- == 1;
-        v11 = (int *)(v4 + 8 * a2);
-        if ( v13 )
-        {
-          G4_VCALL<void>(v12, 12);
-          v11 = (int *)(v4 + 8 * a2);
-        }
+        G4_VCALL<void>(oldRefCount, 8);
+        if ( oldRefCount[2]-- == 1 )
+          G4_VCALL<void>(oldRefCount, 12);
       }
     }
-    v14 = *(int **)(v4 + 44);
-    if ( v14 == *(int **)(v4 + 48) )
+
+    auto *stackFinish = static_cast<G4SharedPtrRaw *>(self->m_menuStack.m_finish);
+    if ( stackFinish == static_cast<G4SharedPtrRaw *>(self->m_menuStack.m_endOfStorage) )
     {
       g4_std::vector_shared_ptr_SwfManager_Me_f22c20::M_insert_aux(
-        v4 + 40,
-        *(uint32_t *)(v4 + 44),
-        v11);
+        reinterpret_cast<size_t **>(&self->m_menuStack),
+        static_cast<size_t *>(self->m_menuStack.m_finish),
+        reinterpret_cast<size_t *>(&menuSlot));
     }
     else
     {
-      v15 = 0;
-      if ( v14 != nullptr )
+      if ( stackFinish != nullptr )
       {
-        *v14 = *v11;
-        v16 = v11[1];
-        v14[1] = v16;
-        if ( v16 != 0 )
-          ++*(uint32_t *)(v16 + 4);
-        v15 = *(uint32_t *)(v4 + 44);
+        stackFinish->m_ptr = menuSlot.m_ptr;
+        stackFinish->m_refCount = menuSlot.m_refCount;
+        if ( menuSlot.m_refCount != nullptr )
+          ++static_cast<uint32_t *>(menuSlot.m_refCount)[1];
+        stackFinish = static_cast<G4SharedPtrRaw *>(self->m_menuStack.m_finish);
       }
-      *(uint32_t *)(v4 + 44) = v15 + 8;
+      self->m_menuStack.m_finish = stackFinish + 1;
     }
-    if ( a2 == 1 )
+
+    if ( menuId == 1 )
     {
-      if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-      {
-        sub_82DAB0(&dword_20D49A0);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-        __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-      }
-      v17 = nullptr;
-      if ( byte_20D49A8 == 0 )
-        v17 = (int *)(&dword_20D49A0);
-      sub_8313C0(v17, (char *)v5 - 4);
+      int *hudMgr = GetHudManagerTU09();
+      sub_8313C0(
+        static_cast<int>(reinterpret_cast<uintptr_t>(hudMgr)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(reinterpret_cast<char *>(flashFx) - 4)));
     }
-    if ( a2 == 4 )
-      *(uint8_t *)(v4 + 53) = 1;
+    if ( menuId == 4 )
+      self->m_isVideoPlayerLoaded = true;
   }
-  return v5;
+  return flashFx;
 }
 
 // ----------------------------------------------------------------------------
@@ -31381,121 +30795,16 @@ uint32_t * sub_768700(void *a1, char *a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_768BB0  (binary VA: 0x768bb0)
-// Original: sub_768BB0
+// Original: PickupableManager::update(int32_t)
 // ----------------------------------------------------------------------------
 char * sub_768BB0(int a1, int a2)
 {
-  int v2;
-  int v3;
-  int *v5;
-  int v6;
-  bool v7;
-  int *v8;
-  int v9;
-  uint32_t *v10;
-  int v11;
-  uint32_t *v12;
-  union { float v13; float v14; };
-  union { int v15; int v16; };
-  alignas(16) int v17[2];
-  alignas(8) float v18[3];
-  float v19[6];
+  auto *self = reinterpret_cast<PickupableManager *>(static_cast<uintptr_t>(a1));
+  int32_t dt = a2;
 
-  LODWORD(v19[5]) = (uint32_t)(uintptr_t)(&a1);
-  v2 = a1;
-  v3 = a2;
-  if ( (unsigned int)(*(uint32_t *)(a1 + 36) - *(uint32_t *)(a1 + 32)) >> 2 != 0 )
-  {
-    sub_735870(v18);
-    v5 = *(int **)(v2 + 56);
-    if ( *(int **)(v2 + 36) == v5 )
-    {
-      v5 = *(int **)(v2 + 32);
-      *(uint32_t *)(v2 + 56) = (uint32_t)(uintptr_t)(v5);
-    }
-    v17[0] = *v5;
-    v6 = v17[0];
-    *(uint32_t *)(v2 + 56) = (uint32_t)(uintptr_t)(v5 + 1);
-    if ( v6 != 0 )
-    {
-      if ( *(uint8_t *)(v6 + 88) != 0
-        && (*(uint32_t *)(v6 + 100) == 0 || (v7 = (uint8_t)sub_873E90(*(uint32_t *)(v6 + 100)) == 0, v6 = v17[0], v7)) )
-      {
-        sub_75E240(v2, v6);
-      }
-      else if ( *(uint8_t *)(v6 + 96) == 0 )
-      {
-        v15 = v6;
-        (*(void (**)(float *, uint32_t))(*(uint32_t *)v6 + 52))(v19, (uint32_t)(uintptr_t)(v6));
-        v13 = sub_521C40(v18, v19);
-        *(uint8_t *)(v15 + 96) = v13 <= 100000000.0;
-        if ( v13 <= 100000000.0 )
-        {
-          v10 = *(uint32_t **)(v2 + 24);
-          if ( v10 == *(uint32_t **)(v2 + 28) )
-          {
-            g4_std::vector_Pickupable_55f798::M_insert_aux(v2 + 20, *(void **)(v2 + 24), (int)(uintptr_t)(v17));
-          }
-          else
-          {
-            v11 = 0;
-            if ( v10 != nullptr )
-            {
-              *v10 = v17[0];
-              v11 = *(uint32_t *)(v2 + 24);
-            }
-            *(uint32_t *)(v2 + 24) = v11 + 4;
-          }
-        }
-      }
-    }
-  }
-  if ( (unsigned int)(*(uint32_t *)(v2 + 48) - *(uint32_t *)(v2 + 44)) >> 2 != 0 )
-  {
-    sub_735870(v18);
-    v8 = *(int **)(v2 + 60);
-    if ( *(int **)(v2 + 48) == v8 )
-    {
-      v8 = *(int **)(v2 + 44);
-      *(uint32_t *)(v2 + 60) = (uint32_t)(uintptr_t)(v8);
-    }
-    v17[0] = *v8;
-    v9 = v17[0];
-    *(uint32_t *)(v2 + 60) = (uint32_t)(uintptr_t)(v8 + 1);
-    if ( v9 != 0 )
-    {
-      if ( *(uint8_t *)(v9 + 88) != 0
-        && (*(uint32_t *)(v9 + 100) == 0 || (v7 = (uint8_t)sub_873E90(*(uint32_t *)(v9 + 100)) == 0, v9 = v17[0], v7)) )
-      {
-        sub_75E240(v2, v9);
-      }
-      else if ( *(uint8_t *)(v9 + 96) == 0 )
-      {
-        v16 = v9;
-        (*(void (**)(float *, uint32_t))(*(uint32_t *)v9 + 52))(v19, (uint32_t)(uintptr_t)(v9));
-        v14 = sub_521C40(v18, v19);
-        *(uint8_t *)(v16 + 96) = v14 <= 100000000.0;
-        if ( v14 <= 100000000.0 )
-        {
-          v12 = *(uint32_t **)(v2 + 24);
-          if ( v12 == *(uint32_t **)(v2 + 28) )
-          {
-            g4_std::vector_Pickupable_55f798::M_insert_aux(v2 + 20, *(void **)(v2 + 24), (int)(uintptr_t)(v17));
-          }
-          else
-          {
-            if ( v12 != nullptr )
-            {
-              *v12 = v17[0];
-              v12 = *(uint32_t **)(v2 + 24);
-            }
-            *(uint32_t *)(v2 + 24) = (uint32_t)(uintptr_t)(v12 + 1);
-          }
-        }
-      }
-    }
-  }
-  return sub_735A10(v2, v3);
+  ScanPickupableList(self, self->m_pickupables[0], self->m_collectibleScanCursor);
+  ScanPickupableList(self, self->m_pickupables[1], self->m_itemDropScanCursor);
+  return sub_735A10(static_cast<int>(reinterpret_cast<uintptr_t>(self)), dt);
 }
 
 // ----------------------------------------------------------------------------
@@ -32291,98 +31600,93 @@ char sub_76E880(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_76F0F0  (binary VA: 0x76f0f0)
-// Original: sub_76F0F0
+// Original: SpawnManager::processCompletedTask()
 // ----------------------------------------------------------------------------
 uint32_t * sub_76F0F0(int a1)
 {
-  uint32_t *result;
-  int v2;
-  float v3; // xmm0_4
-  bool v4;
-  int v5;
-  bool v6; // bp
-  int v7;
-  unsigned int v8;
-  unsigned int v9;
-  unsigned int v10;
-  bool v11;
+  auto *self = reinterpret_cast<SpawnManager *>(static_cast<uintptr_t>(a1));
+  auto *activeTask = static_cast<CGameTaskTU09 *>(self->m_activeSpawnTask);
 
-  result = *(uint32_t **)(a1 + 16);
-  while ( result != nullptr )
+  while ( activeTask != nullptr )
   {
-    while ( result[5] == 4 )
+    while ( *reinterpret_cast<volatile uint32_t *>(&activeTask->m_taskWords[4]) == 4u )
     {
-      v2 = result[9];
-      if ( v2 == 0 )
-        goto LABEL_19;
-      v3 = *(float *)(v2 + 8);
-      v4 = false;
-      if ( v3 >= 0.0 )
-        v4 = v3 <= *(float *)(v2 + 12);
-      v5 = *(uint32_t *)(v2 + 20);
-      if ( v5 != 0 )
+      auto *spawnTask = static_cast<SpawnTaskImpl *>(activeTask->m_owner);
+      if ( spawnTask != nullptr )
       {
-        v11 = true;
-        v6 = true;
-        if ( v5 == 1 )
+        float paramMin = 0.0f;
+        float paramMax = 0.0f;
+        std::memcpy(&paramMin, &spawnTask->m_params.m_fields04[0], sizeof(float));
+        std::memcpy(&paramMax, &spawnTask->m_params.m_fields04[1], sizeof(float));
+        bool isRangeValid = (paramMin >= 0.0f) && (paramMin <= paramMax);
+
+        uint32_t spawnMode = spawnTask->m_params.m_fields04[3];
+        bool hasValidName = true;
+        bool isSubModeValid = true;
+        if ( spawnMode == 0u )
         {
-          v10 = *(uint32_t *)(v2 + 36);
-          if ( v10 >= 2 )
-            v6 = v10 == 2;
+          hasValidName = (*(reinterpret_cast<uint32_t *>(spawnTask->m_params.m_str1C.data) - 3) != 0);
         }
-      }
-      else
-      {
-        v6 = true;
-        v11 = *(uint32_t *)(*(uint32_t *)(v2 + 32) - 12) != 0;
-      }
-      if ( *(uint32_t *)(v2 + 4) != 0 && v4 && v11 && v6 && *(uint8_t *)(v2 + 52) != 0 )
-      {
-        v7 = *(uint32_t *)(v2 + 104);
-        v8 = 0;
-        v9 = 0;
-        if ( (unsigned int)(*(uint32_t *)(v2 + 108) - v7) >> 2 != 0 )
+        else if ( spawnMode == 1u )
         {
-          do
+          uint32_t subMode = spawnTask->m_params.m_field20;
+          if ( subMode >= 2u )
+            isSubModeValid = (subMode == 2u);
+        }
+
+        if ( spawnTask->m_params.m_handle != 0u
+          && isRangeValid
+          && hasValidName
+          && isSubModeValid
+          && spawnTask->m_flag34 )
+        {
+          auto *handlesStart = static_cast<uint32_t *>(spawnTask->m_handles68.m_start);
+          auto *handlesEnd = static_cast<uint32_t *>(spawnTask->m_handles68.m_finish);
+          uint32_t handleCount = static_cast<uint32_t>(handlesEnd - handlesStart);
+          for ( uint32_t idx = 0; idx < handleCount; )
           {
-            ++v9;
-            sub_76D440(v2, *(uint32_t *)(v7 + 4 * v8));
-            v7 = *(uint32_t *)(v2 + 104);
-            v8 = v9;
+            uint32_t handleVal = handlesStart[idx];
+            ++idx;
+            sub_76D440(static_cast<int>(reinterpret_cast<uintptr_t>(spawnTask)), static_cast<int>(handleVal));
+            handlesStart = static_cast<uint32_t *>(spawnTask->m_handles68.m_start);
+            handlesEnd = static_cast<uint32_t *>(spawnTask->m_handles68.m_finish);
+            handleCount = static_cast<uint32_t>(handlesEnd - handlesStart);
           }
-          while ( v9 < ((int32_t)(*(uint32_t *)(v2 + 108) - v7)) >> 2 );
+
+          if ( byte_20D5C00 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5C00)) != 0 )
+          {
+            sub_76C710();
+            _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5C00));
+            __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_76F420), &dword_20D5C20, &unk_20D1280);
+          }
+          activeTask = static_cast<CGameTaskTU09 *>(self->m_activeSpawnTask);
         }
-        if ( byte_20D5C00 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5C00) != 0 )
+        else
         {
-          sub_76C710();
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5C00);
-          __cxa_atexit((void (*)(void *))sub_76F420, &dword_20D5C20, &unk_20D1280);
+          sub_7378F0(reinterpret_cast<uint32_t *>(spawnTask));
+          activeTask = static_cast<CGameTaskTU09 *>(self->m_activeSpawnTask);
         }
-        result = *(uint32_t **)(a1 + 16);
       }
-      else
+
+      if ( activeTask != nullptr )
+        delete activeTask;
+
+      void *taskRunner = self->m_activeTaskRunner;
+      self->m_activeSpawnTask = nullptr;
+      if ( taskRunner == nullptr )
       {
-        sub_7378F0((uint32_t *)v2);
-        result = *(uint32_t **)(a1 + 16);
+        self->m_activeTaskRunner = nullptr;
+        return nullptr;
       }
-      if ( result != nullptr )
-LABEL_19:
-        G4_VCALL<void>(result, 4);
-      result = *(uint32_t **)(a1 + 8);
-      *(uint32_t *)(a1 + 16) = 0;
-      if ( result == nullptr )
-      {
-        *(uint32_t *)(a1 + 8) = 0;
-        return result;
-      }
-      G4_VCALL<void>(result, 4);
-      result = *(uint32_t **)(a1 + 16);
-      *(uint32_t *)(a1 + 8) = 0;
-      if ( result == nullptr )
-        return result;
+
+      G4_VCALL<void>(taskRunner, 4);
+      activeTask = static_cast<CGameTaskTU09 *>(self->m_activeSpawnTask);
+      self->m_activeTaskRunner = nullptr;
+      if ( activeTask == nullptr )
+        return nullptr;
     }
   }
-  return result;
+  return reinterpret_cast<uint32_t *>(activeTask);
 }
 
 // ----------------------------------------------------------------------------

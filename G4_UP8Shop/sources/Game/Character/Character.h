@@ -62,7 +62,20 @@ public:
     CharacterAnimRequest m_nextAnimRequest;         // +0x0ec..+0x117 (char +0x2b8..+0x2e3, 44 B; .m_actionId = +0x2d0)
     CharacterAnimRequest m_auxAnimRequest3;         // +0x118..+0x143 (char +0x2e4..+0x30f, 44 B)
     CharacterAnimRequest m_auxAnimRequest4;         // +0x144..+0x16f (char +0x310..+0x33b, 44 B)
-    uint32_t             m_layerTail170[33];        // +0x170..+0x1f3 (char +0x33c..+0x3bf, 132 B)
+    uint32_t             m_layerTail170[2];         // +0x170..+0x177 (char +0x33c..+0x343)
+    bool                 m_animFlag178;             // +0x178 (char +0x344)
+    bool                 m_forceDefaultBlendTime;   // +0x179 (char +0x345)
+    bool                 m_animFlag17A;             // +0x17a (char +0x346)
+    bool                 m_animFlag17B;             // +0x17b (char +0x347)
+    float                m_animSpeedMultiplier;     // +0x17c (char +0x348, init 1.0f)
+    float                m_animFloat180;            // +0x180 (char +0x34c, init -1.0f)
+    float                m_animFloat184;            // +0x184 (char +0x350, init 1.0f)
+    int32_t              m_defaultBlendTimeMs;      // +0x188 (char +0x354, init 125)
+    uint8_t              m_animFlag18C;             // +0x18c (char +0x358)
+    uint8_t              m_animPad18D[3];           // +0x18d..+0x18f
+    uint32_t             m_animPad190[17];          // +0x190..+0x1d3
+    G4Vec3f              m_savedScenePos;           // +0x1d4..+0x1df (char +0x3a0..+0x3ab)
+    uint32_t             m_animPad1E0[5];           // +0x1e0..+0x1f3
     uint8_t              m_flag1F4;                 // +0x1f4 (char +0x3c0, init 0; dsize == 0x1f5, NO explicit tail pad!)
 };
 
@@ -240,7 +253,12 @@ public:
     static void VerifyLayout();
 
 public:
-    uint8_t               m_pad3C8[0x88];           // +0x3c8..+0x44f
+    bool                  m_inCombatFlag;           // +0x3c8
+    uint8_t               m_pad3C9[0x63];           // +0x3c9..+0x42b
+    uint32_t              m_field42C;               // +0x42c
+    uint8_t               m_pad430[0x1e];           // +0x430..+0x44d
+    bool                  m_flag44E;                // +0x44e
+    bool                  m_flag44F;                // +0x44f
     float                 m_pushControlPlayerAbsorb;// +0x450 (XML)
     uint32_t              m_field454[2];            // +0x454..+0x45b
     int32_t               m_cashWadsDropped;        // +0x45c (XML)
@@ -250,7 +268,10 @@ public:
     AIController         *m_aiController;           // +0x47c (Character::getAIController)
     uint32_t              m_field480;               // +0x480
     G4CowStringSlot       m_pathName;               // +0x484 (XML "pathName")
-    uint8_t               m_pad488[0x74];           // +0x488..+0x4fb (includes nav cost factors +0x4b8..+0x4f8)
+    uint8_t               m_pad488[0x30];           // +0x488..+0x4b7
+    float                 m_navMeshCostFactors[8];  // +0x4b8..+0x4d7
+    uint32_t              m_navMeshCostFlags[8];    // +0x4d8..+0x4f7
+    int32_t               m_navMeshCostCount;       // +0x4f8
     alignas(Path) uint8_t m_embeddedPathStorage[sizeof(Path)]; // +0x4fc..+0x72b (0x230 B, constructed/destroyed in-place!)
     PhysicsCharacterBody *m_physicsCharacterBody;   // +0x72c (Character::GetPhysicsBody)
     Vehicle              *m_vehicle;                // +0x730 (Character::getVehicle)
@@ -263,10 +284,22 @@ public:
     int32_t               m_faction;                // +0x764 (XML)
     int32_t               m_aiProperties;           // +0x768 (XML)
     int32_t               m_steeringBehavior;       // +0x76c (XML)
-    uint8_t               m_pad770[0x18];           // +0x770..+0x787
-    G4CowStringSlot       m_nameStrID;              // +0x788 (XML)
-    uint8_t               m_pad78C[0x18];           // +0x78c..+0x7a3
-    G4CowStringSlot       m_soundSet;               // +0x7a4 (XML)
+    uint8_t               m_pad770[0x0a];           // +0x770..+0x779
+    bool                  m_flag77A;                // +0x77a
+    bool                  m_flag77B;                // +0x77b
+    uint8_t               m_pad77C[0x03];           // +0x77c..+0x77e
+    bool                  m_canUseWeaponInMelee;    // +0x77f (XML "canUseWeaponInMelee")
+    uint8_t               m_pad780[0x08];           // +0x780..+0x787
+    int32_t               m_nameStrID;              // +0x788 (XML int32)
+    uint8_t               m_pad78C[0x08];           // +0x78c..+0x793
+    bool                  m_canFallback;            // +0x794 (XML "canFallback")
+    bool                  m_canApproach;            // +0x795 (XML "canApproach")
+    uint8_t               m_pad796[0x04];           // +0x796..+0x799
+    bool                  m_flag79A;                // +0x79a
+    uint8_t               m_pad79B[0x04];           // +0x79b..+0x79e
+    bool                  m_canLeaveCombat;         // +0x79f
+    uint8_t               m_pad7A0[0x04];           // +0x7a0..+0x7a3
+    int32_t               m_soundSet;               // +0x7a4 (XML int32)
     uint8_t               m_pad7A8[0x08];           // +0x7a8..+0x7af
     bool                  m_isInCover;              // +0x7b0
     uint8_t               m_pad7B1[0x37];           // +0x7b1..+0x7e7
@@ -277,17 +310,37 @@ public:
     float                 m_height;                 // +0x874 (XML)
     float                 m_heightCrouch;           // +0x878 (XML)
     float                 m_radius;                 // +0x87c (XML)
-    uint8_t               m_pad880[0x44];           // +0x880..+0x8c3
+    bool                  m_flag880;                // +0x880
+    uint8_t               m_pad881[0x24];           // +0x881..+0x8a4
+    bool                  m_canUseCover;            // +0x8a5 (XML "canUseCover")
+    bool                  m_canMoveAndShoot;        // +0x8a6 (XML "canMoveAndShoot")
+    uint8_t               m_pad8A7;                 // +0x8a7
+    uint32_t              m_coverTimer;             // +0x8a8 (XML "coverTimer")
+    uint8_t               m_pad8AC[0x08];           // +0x8ac..+0x8b3
+    uint32_t              m_coverExposureTime;      // +0x8b4 (XML "coverExposureTime")
+    uint8_t               m_pad8B8[0x0c];           // +0x8b8..+0x8c3
     float                 m_coverInaccuracy;        // +0x8c4 (XML "coverInaccuracy", 0.0f)
-    uint8_t               m_pad8C8[0x50];           // +0x8c8..+0x917
+    uint8_t               m_pad8C8[0x14];           // +0x8c8..+0x8db
+    int32_t               m_pendingActionId;        // +0x8dc (init -1)
+    uint8_t               m_pad8E0[0x18];           // +0x8e0..+0x8f7
+    Character            *m_combatTarget;           // +0x8f8
+    uint8_t               m_pad8FC[0x1c];           // +0x8fc..+0x917
     int32_t               m_spawnType;              // +0x918 (getSpawnType/setSpawnType)
     uint8_t               m_pad91C[0x04];           // +0x91c..+0x91f
     bool                  m_isInCombatPose;         // +0x920
-    uint8_t               m_pad921[0x14];           // +0x921..+0x934
+    bool                  m_combatFlag921;          // +0x921
+    bool                  m_combatFlag922;          // +0x922
+    uint8_t               m_pad923[0x12];           // +0x923..+0x934
     bool                  m_isAnimLockedOrRagdoll;  // +0x935
-    uint8_t               m_pad936[0x3a];           // +0x936..+0x96f
+    uint8_t               m_pad936[0x30];           // +0x936..+0x965
+    bool                  m_flag966;                // +0x966 (init true)
+    uint8_t               m_pad967[0x09];           // +0x967..+0x96f
     int32_t               m_onDeathVFX;             // +0x970 (XML "OnDeathVFX", -1)
-    uint8_t               m_pad974[0x50];           // +0x974..+0x9c3
+    uint8_t               m_pad974[0x08];           // +0x974..+0x97b
+    uint32_t              m_combatTimer97C;         // +0x97c
+    uint8_t               m_pad980[0x08];           // +0x980..+0x987
+    int32_t               m_threatProfileIndex;     // +0x988
+    uint8_t               m_pad98C[0x38];           // +0x98c..+0x9c3
     int32_t               m_weaponInfoID;           // +0x9c4 (XML)
     G4CowStringSlot       m_meleeStrikes;           // +0x9c8 (XML "meleeStrikes", COW string)
     uint32_t              m_field9CC;               // +0x9cc
@@ -317,45 +370,128 @@ public:
     LevelObject          *m_parachuteObj;           // +0xb20 (SetParachuteTransparency)
     uint8_t               m_padB24[0x08];           // +0xb24..+0xb2b
     int32_t               m_statCounterKill;        // +0xb2c (XML "statCounter_Kill", -1)
-    uint8_t               m_padB30[0x108];          // +0xb30..+0xc37
-    uint8_t               m_sunOcclusion[0x2c];     // +0xc38..+0xc63 (Character::getSunOcclusion returns &m_sunOcclusion)
+    bool                  m_flagB30;                // +0xb30
+    uint8_t               m_padB31[0x07];           // +0xb31..+0xb37
+    void                 *m_jetpackPhaseNodeList;   // +0xb38
+    uint8_t               m_padB3C[0x05];           // +0xb3c..+0xb40
+    bool                  m_flagB41;                // +0xb41
+    bool                  m_flagB42;                // +0xb42
+    uint8_t               m_padB43;                 // +0xb43
+    int32_t               m_fieldB44;               // +0xb44
+    int32_t               m_fieldB48;               // +0xb48
+    uint8_t               m_padB4C[0x08];           // +0xb4c..+0xb53
+    void                 *m_actionStateB54;         // +0xb54
+    uint8_t               m_padB58[0x14];           // +0xb58..+0xb6b
+    uint32_t              m_lastCombatPoseExitTimeMs; // +0xb6c
+    uint8_t               m_padB70[0x08];           // +0xb70..+0xb77
+    float                 m_stanceBlend;            // +0xb78 (init 1.0f)
+    uint8_t               m_padB7C[0xbc];           // +0xb7c..+0xc37
+    uint8_t               m_sunOcclusion[0x28];     // +0xc38..+0xc5f (Character::getSunOcclusion returns &m_sunOcclusion)
+    G4CowStringSlot       m_scriptedBehaviorScript; // +0xc60 (XML "scriptedBehaviorScript")
     float                 m_speed;                  // +0xc64 (Character::getSpeed)
     float                 m_desiredSpeed;           // +0xc68 (Character::getDesiredSpeed)
     G4Vec3f               m_desiredVelocity;        // +0xc6c..+0xc77 (Character::getDesiredVelocity/setDesiredVelocity)
-    uint8_t               m_padC78[0x09];           // +0xc78..+0xc80
+    bool                  m_flagC78;                // +0xc78
+    bool                  m_flagC79;                // +0xc79
+    bool                  m_ignoreNavMeshCost;      // +0xc7a
+    bool                  m_flagC7B;                // +0xc7b
+    uint8_t               m_padC7C;                 // +0xc7c
+    bool                  m_isInsideVehicleDoor;    // +0xc7d
+    uint8_t               m_padC7E[0x03];           // +0xc7e..+0xc80
     bool                  m_isCrouching;            // +0xc81
-    uint8_t               m_padC82[0xb6];           // +0xc82..+0xd37
+    bool                  m_flagC82;                // +0xc82
+    uint8_t               m_padC83;                 // +0xc83
+    bool                  m_flagC84;                // +0xc84
+    uint8_t               m_padC85[0x0b];           // +0xc85..+0xc8f
+    bool                  m_flagC90;                // +0xc90
+    uint8_t               m_padC91[0x03];           // +0xc91..+0xc93
+    float                 m_floatC94;               // +0xc94
+    uint32_t              m_crouchStateC98;         // +0xc98
+    uint8_t               m_padC9C[0x0c];           // +0xc9c..+0xca7
+    uint32_t              m_fieldCA8;               // +0xca8
+    uint8_t               m_padCAC[0x86];           // +0xcac..+0xd31
+    bool                  m_aggressive;             // +0xd32 (XML "aggressive")
+    bool                  m_showWeapon;             // +0xd33 (XML "showWeapon")
+    uint8_t               m_padD34[0x04];           // +0xd34..+0xd37
     int32_t               m_portrait;               // +0xd38 (XML "portrait", ctor -1, XML def 0)
-    uint8_t               m_padD3C[0x14];           // +0xd3c..+0xd4f
-    int32_t               m_animClassId;            // +0xd50 (XML "anim_class_id")
+    int32_t               m_level;                  // +0xd3c (XML "level")
+    uint8_t               m_padD40[0x0c];           // +0xd40..+0xd4b
+    bool                  m_flagD4C;                // +0xd4c
+    uint8_t               m_padD4D[0x03];           // +0xd4d..+0xd4f
+    G4CowStringSlot       m_animClassId;            // +0xd50 (XML "anim_class_id", COW string)
     uint8_t               m_flagD54;                // +0xd54
     bool                  m_wasAttackedThisFrame;   // +0xd55 (WasAttackedThisFrame/SetWasAttackedThisFrame)
     int32_t               m_lastDamageFilter;       // +0xd58 (GetLastDamageFilter/ResetLastDamageFilter)
-    uint8_t               m_padD5C[0x108];          // +0xd5c..+0xe63
+    uint8_t               m_padD5C[0x71];           // +0xd5c..+0xdcc
+    bool                  m_debugLogAnim;           // +0xdcd
+    uint8_t               m_padDCE[0x86];           // +0xdce..+0xe53
+    int32_t               m_postureOrWaterState;    // +0xe54
+    uint8_t               m_padE58[0x0c];           // +0xe58..+0xe63
     int32_t               m_doorIndex;              // +0xe64
     int32_t               m_seatIndex;              // +0xe68
     uint8_t               m_padE6C[0x34];           // +0xe6c..+0xe9f
     int32_t               m_lockedAnimActionId;     // +0xea0
     bool                  m_animLockActive;         // +0xea4
     bool                  m_animLockInterruptible;  // +0xea5
-    uint8_t               m_padEA6[0x1e];           // +0xea6..+0xec3
+    uint8_t               m_padEA6;                 // +0xea6
+    bool                  m_flagEA7;                // +0xea7
+    bool                  m_isInCombatAlert;        // +0xea8
+    bool                  m_isSpecialDeathMode;     // +0xea9
+    bool                  m_flagEAA;                // +0xeaa
+    uint8_t               m_padEAB[0x19];           // +0xeab..+0xec3
     float                 m_fallDuration;           // +0xec4
-    uint8_t               m_padEC8[0x10];           // +0xec8..+0xed7
+    uint8_t               m_padEC8[0x08];           // +0xec8..+0xecf
+    bool                  m_tookMeleeOrGunDamageFlag; // +0xed0
+    bool                  m_flagED1;                // +0xed1
+    uint8_t               m_padED2[0x02];           // +0xed2..+0xed3
+    void                 *m_heldObjectOrTaskED4;    // +0xed4
     bool                  m_alwaysVisibleInVehicle; // +0xed8 (XML "alwaysVisibleInVehicle", false)
     uint8_t               m_padED9[0x03];           // +0xed9..+0xedb
     int32_t               m_movementState;          // +0xedc
-    uint8_t               m_padEE0[0x98];           // +0xee0..+0xf77
+    uint8_t               m_padEE0[0x34];           // +0xee0..+0xf13
+    int32_t               m_minBurstLength;         // +0xf14 (XML)
+    int32_t               m_maxBurstLength;         // +0xf18 (XML)
+    int32_t               m_minBurstWait;           // +0xf1c (XML)
+    int32_t               m_maxBurstWait;           // +0xf20 (XML)
+    int32_t               m_minBurstWavePause;      // +0xf24 (XML)
+    int32_t               m_maxBurstWavePause;      // +0xf28 (XML)
+    int32_t               m_minBurstWaveCount;      // +0xf2c (XML)
+    int32_t               m_maxBurstWaveCount;      // +0xf30 (XML)
+    uint8_t               m_padF34[0x10];           // +0xf34..+0xf43
+    uint32_t              m_fieldF44;               // +0xf44
+    uint8_t               m_padF48[0x30];           // +0xf48..+0xf77
     void                 *m_enterVehicleTask;       // +0xf78
     float                 m_enterVehicleTimeout;    // +0xf7c
-    uint8_t               m_padF80[0xc0];           // +0xf80..+0x103f
+    uint8_t               m_padF80[0x1c];           // +0xf80..+0xf9b
+    G4VoxEmitterHandleFull m_voiceEmitter;          // +0xf9c..+0xfbb (32 B, align 4)
+    uint8_t               m_padFBC[0x74];           // +0xfbc..+0x102f
+    bool                  m_flag1030;               // +0x1030
+    bool                  m_flag1031;               // +0x1031
+    uint8_t               m_pad1032[0x0e];          // +0x1032..+0x103f
     bool                  m_isAttacked;             // +0x1040 (Character::isAttacked)
     uint8_t               m_pad1041[0x57];          // +0x1041..+0x1097
     G4Handle<Vehicle>     m_targetVehicleHandle;    // +0x1098
     uint32_t              m_vehicleInteractFlags;   // +0x109c
-    uint8_t               m_pad10A0[0x270];         // +0x10a0..+0x130f
+    uint8_t               m_pad10A0[0x20];          // +0x10a0..+0x10bf
+    int32_t               m_pathLoop;               // +0x10c0 (XML)
+    bool                  m_pathReverse;            // +0x10c4 (XML)
+    bool                  m_pathCombat;             // +0x10c5 (XML)
+    uint8_t               m_pad10C6[0x02];          // +0x10c6..+0x10c7
+    int32_t               m_navMeshProfile;         // +0x10c8
+    uint8_t               m_pad10CC[0x08];          // +0x10cc..+0x10d3
+    int32_t               m_pathWaitTime;           // +0x10d4 (XML)
+    uint8_t               m_pad10D8[0x1c];          // +0x10d8..+0x10f3
+    int32_t               m_distanceTolerance;      // +0x10f4 (XML)
+    uint8_t               m_pad10F8[0x208];         // +0x10f8..+0x12ff
+    float                 m_guardZoneRadius;        // +0x1300 (XML)
+    float                 m_guardProximityRadius;   // +0x1304 (XML)
+    float                 m_guardDetectionAngle;    // +0x1308 (XML)
+    bool                  m_attackPlayerOnSight;    // +0x130c (XML)
+    bool                  m_attackHostileOnSight;   // +0x130d (XML)
+    uint8_t               m_pad130E[0x02];          // +0x130e..+0x130f
     void                 *m_ragdollInstance;        // +0x1310
     uint8_t               m_pad1314[0x3c];          // +0x1314..+0x134f
-    int32_t               m_physicsRagdoll;         // +0x1350 (XML "physicsRagdoll")
+    G4CowStringSlot       m_physicsRagdoll;         // +0x1350 (XML "physicsRagdoll", COW string)
     G4Vec3f               m_explosionImpulse;       // +0x1354..+0x135f
     float                 m_ragdollImpulseDuration; // +0x1360
     float                 m_ragdollImpulseTimer;    // +0x1364

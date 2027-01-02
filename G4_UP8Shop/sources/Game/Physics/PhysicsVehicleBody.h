@@ -33,13 +33,21 @@
 #include <cstdint>
 
 struct DriverInputInfo;
-struct PhysicsVehicleStatus;
 class PhysicsBoatContext;
 class PhysicsHelicopterContext;
 class PhysicsJetpackContext;
 class PhysicsAirplaneContext;
 class PhysicsBikeContext;
 class PhysicsVTOLContext;
+
+// 96-byte vehicle status output struct (size proven by sub_8EFBD0 zeroing 0x00..0x5f)
+struct PhysicsVehicleStatus {
+    float    m_rpm;            // +0x00
+    float    m_speedKmh;       // +0x04
+    float    m_field08;        // +0x08
+    int32_t  m_gear;           // +0x0c
+    uint32_t m_tail10[20];     // +0x10..+0x5f (96 B total)
+};
 
 // Raw 52-byte DriverInputInfo embedded in non-car vehicle bodies (grew +12 B vs v1.0.0's 40 B).
 struct G4DriverInputInfoRaw {
@@ -257,12 +265,21 @@ public:
 
     G4DriverInputInfoRaw  m_driverInput;                                                        // +0x04..+0x37 (52 B)
     PhysicsBikeContext   *m_context;                                                            // +0x38 (+56)
-    uint32_t              m_motoFields3C[5];                                                    // +0x3c..+0x4f (20 B)
+    const void           *m_motoControllerCInfo;                                                // +0x3c (cinfo + 0x7c0)
+    const void           *m_motoStabilizerCInfo;                                                // +0x40 (cinfo + 0x810)
+    uint32_t              m_motoFields44[3];                                                    // +0x44..+0x4f (12 B)
     void                 *m_motoPtr50;                                                          // +0x50 (4 B)
     void                 *m_motoPtr54;                                                          // +0x54 (4 B)
-    uint32_t              m_motoFields58[5];                                                    // +0x58..+0x6b (20 B)
+    uint32_t              m_motoField58;                                                        // +0x58
+    float                 m_steeringScale;                                                      // +0x5c (1.0f)
+    float                 m_leanScale;                                                          // +0x60 (1.0f)
+    uint32_t              m_motoField64;                                                        // +0x64
+    float                 m_throttleScale;                                                      // +0x68 (1.0f)
     bool                  m_motoFlag6C;                                                         // +0x6c (+3 pad)
-    uint32_t              m_motoFields70[8];                                                    // +0x70..+0x8f (32 B; nvsize == 144)
+    int32_t               m_wheelieParam;                                                       // +0x70 (25)
+    uint32_t              m_motoField74;                                                        // +0x74
+    G4Vec3f               m_motoCInfoVec;                                                       // +0x78..+0x83 (12 B)
+    G4Vec3f               m_chassisCenterOfMassCm;                                              // +0x84..+0x8f (12 B; nvsize == 144)
 
 protected:
     PhysicsMotoBody();                                                                          // C2: 0x65f030
@@ -294,13 +311,19 @@ public:
     static void VerifyLayout();
 
     G4DriverInputInfoRaw  m_driverInput;                                                        // +0x04..+0x37 (52 B)
-    uint32_t              m_vtolField38;                                                        // +0x38
+    void                 *m_landingGear;                                                        // +0x38 (LandingGear *)
     PhysicsVTOLContext   *m_context;                                                            // +0x3c (+60)
     uint32_t              m_vtolFields40[6];                                                    // +0x40..+0x57 (24 B)
     bool                  m_vtolFlag58;                                                         // +0x58
     bool                  m_vtolFlag59;                                                         // +0x59 (+2 pad)
     G4Vec3f               m_frontDirection;                                                     // +0x5c..+0x67 (12 B)
-    uint32_t              m_vtolFields68[10];                                                   // +0x68..+0x8f (40 B; nvsize == 144)
+    float                 m_currentTime;                                                        // +0x68
+    float                 m_prevStatusTime;                                                     // +0x6c
+    float                 m_currentRpm;                                                         // +0x70
+    float                 m_minRpm;                                                             // +0x74
+    float                 m_maxRpm;                                                             // +0x78
+    float                 m_rpmRampTime;                                                        // +0x7c
+    uint32_t              m_vtolFields80[4];                                                    // +0x80..+0x8f (16 B; nvsize == 144)
 
 protected:
     PhysicsVTOLBody();                                                                          // C2: 0x663a90

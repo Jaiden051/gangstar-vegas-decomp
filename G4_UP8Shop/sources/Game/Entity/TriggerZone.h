@@ -84,7 +84,7 @@ public:
     bool            m_isAvailableDuringMission;  // +0x2b6 (694)
     bool            m_flag2B7;                   // +0x2b7 (695)
     G4VectorRaw     m_subMapMissions;            // +0x2b8..+0x2c3 (696..707) std::vector<std::string>
-    bool            m_flag2C4;                   // +0x2c4 (708)
+    bool            m_isVisualLoaded;            // +0x2c4 (708)
     bool            m_visualLoadedByRange;       // +0x2c5 (709)
     float           m_visualMinDistance;         // +0x2c8 (712)
     float           m_visualMaxDistance;         // +0x2cc (716)
@@ -134,7 +134,7 @@ public:
 
     int32_t m_propertyOid;                       // +0x2d0 (720)
     bool    m_flag2D4;                           // +0x2d4 (724)
-    bool    m_flag2D5;                           // +0x2d5 (725) (dsize == 0x2d6, NO explicit tail pad!)
+    bool    m_isVisualInitialized;               // +0x2d5 (725) (dsize == 0x2d6, NO explicit tail pad!)
 };
 
 // Mission launch trigger zone (original: MissionZone.cpp / TU09,
@@ -165,5 +165,5 @@ public:
 
     G4CowStringSlot m_mission;                   // +0x2d0 (720)
     int32_t         m_missionOid;                // +0x2d4 (724)
-    bool            m_flag2D8;                   // +0x2d8 (728) (dsize == 0x2d9, NO explicit tail pad!)
+    bool            m_skipNextTriggerDialog;     // +0x2d8 (728) (dsize == 0x2d9, NO explicit tail pad!)
 };

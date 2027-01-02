@@ -50,10 +50,10 @@ void PickupableManager::VerifyLayout()
     static_assert(offsetof(PickupableManager, m_field08) == 0x08, "PickupableManager::m_field08");
     static_assert(offsetof(PickupableManager, m_field0C) == 0x0c, "PickupableManager::m_field0C");
     static_assert(offsetof(PickupableManager, m_str10) == 0x10, "PickupableManager::m_str10");
-    static_assert(offsetof(PickupableManager, m_vec14) == 0x14, "PickupableManager::m_vec14");
+    static_assert(offsetof(PickupableManager, m_activePickupables) == 0x14, "PickupableManager::m_activePickupables");
     static_assert(offsetof(PickupableManager, m_pickupables) == 0x20, "PickupableManager::m_pickupables");
-    static_assert(offsetof(PickupableManager, m_field38) == 0x38, "PickupableManager::m_field38");
-    static_assert(offsetof(PickupableManager, m_field3C) == 0x3c, "PickupableManager::m_field3C");
+    static_assert(offsetof(PickupableManager, m_collectibleScanCursor) == 0x38, "PickupableManager::m_collectibleScanCursor");
+    static_assert(offsetof(PickupableManager, m_itemDropScanCursor) == 0x3c, "PickupableManager::m_itemDropScanCursor");
     static_assert(offsetof(PickupableManager, m_rootNode) == 0x40, "PickupableManager::m_rootNode");
 }
 
@@ -63,10 +63,10 @@ PickupableManager::PickupableManager()
     , m_field08(-1)
     , m_field0C(-1)
     , m_str10{reinterpret_cast<char *>(&dword_213B814)}
-    , m_vec14{nullptr, nullptr, nullptr}
+    , m_activePickupables{nullptr, nullptr, nullptr}
     , m_pickupables{{nullptr, nullptr, nullptr}, {nullptr, nullptr, nullptr}}
-    , m_field38(nullptr)
-    , m_field3C(nullptr)
+    , m_collectibleScanCursor(nullptr)
+    , m_itemDropScanCursor(nullptr)
     , m_rootNode(nullptr)
 {
     void *sceneMgr = *reinterpret_cast<void **>(sub_B97E00() + 16);
@@ -118,8 +118,8 @@ PickupableManager::~PickupableManager()
         if (m_pickupables[i].m_start != nullptr)
             opDelete(m_pickupables[i].m_start);
     }
-    if (m_vec14.m_start != nullptr)
-        opDelete(m_vec14.m_start);
+    if (m_activePickupables.m_start != nullptr)
+        opDelete(m_activePickupables.m_start);
     g4_std::string::Destroy(&m_str10);
 }
 
@@ -143,28 +143,28 @@ void SpawnManager::VerifyLayout()
     static_assert(sizeof(G4MutexRaw) == 4, "G4MutexRaw size mismatch");
     static_assert(sizeof(SpawnManager) == 0x88, "SpawnManager size mismatch");
     static_assert(alignof(SpawnManager) == 4, "SpawnManager align mismatch");
-    static_assert(offsetof(SpawnManager, m_field08) == 0x08, "SpawnManager::m_field08");
+    static_assert(offsetof(SpawnManager, m_activeTaskRunner) == 0x08, "SpawnManager::m_activeTaskRunner");
     static_assert(offsetof(SpawnManager, m_mutex) == 0x0c, "SpawnManager::m_mutex");
-    static_assert(offsetof(SpawnManager, m_taskHead) == 0x10, "SpawnManager::m_taskHead");
+    static_assert(offsetof(SpawnManager, m_activeSpawnTask) == 0x10, "SpawnManager::m_activeSpawnTask");
     static_assert(offsetof(SpawnManager, m_taskQueuesA) == 0x14, "SpawnManager::m_taskQueuesA");
     static_assert(offsetof(SpawnManager, m_taskQueuesB) == 0x38, "SpawnManager::m_taskQueuesB");
     static_assert(offsetof(SpawnManager, m_flag5C) == 0x5c, "SpawnManager::m_flag5C");
     static_assert(offsetof(SpawnManager, m_flag5D) == 0x5d, "SpawnManager::m_flag5D");
     static_assert(offsetof(SpawnManager, m_field60) == 0x60, "SpawnManager::m_field60");
     static_assert(offsetof(SpawnManager, m_field78) == 0x78, "SpawnManager::m_field78");
-    static_assert(offsetof(SpawnManager, m_vec7C) == 0x7c, "SpawnManager::m_vec7C");
+    static_assert(offsetof(SpawnManager, m_persistentDataInfos) == 0x7c, "SpawnManager::m_persistentDataInfos");
 }
 
 // Binary VA: 0x76c650 / 0x76c710
 SpawnManager::SpawnManager(unsigned int *outInitResult)
     : glf::Singleton<SpawnManager>()
-    , m_field08(0)
+    , m_activeTaskRunner(nullptr)
     , m_mutex{nullptr}
-    , m_taskHead(nullptr)
+    , m_activeSpawnTask(nullptr)
     , m_flag5C(false)
     , m_flag5D(false)
     , m_field78(1.0f)
-    , m_vec7C{nullptr, nullptr, nullptr}
+    , m_persistentDataInfos{nullptr, nullptr, nullptr}
 {
     glf::Mutex::Construct(&m_mutex, 0);
     std::memset(m_taskQueuesA, 0, sizeof(m_taskQueuesA));

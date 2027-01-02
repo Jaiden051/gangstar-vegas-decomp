@@ -20,7 +20,7 @@ void SideMission::VerifyLayout()
     static_assert(offsetof(SideMission, m_timerMs) == 0x0c, "SideMission::m_timerMs");
     static_assert(offsetof(SideMission, m_moneyAcc) == 0x10, "SideMission::m_moneyAcc");
     static_assert(offsetof(SideMission, m_endReason) == 0x14, "SideMission::m_endReason");
-    static_assert(offsetof(SideMission, m_vehicle) == 0x18, "SideMission::m_vehicle");
+    static_assert(offsetof(SideMission, m_targetCharacter) == 0x18, "SideMission::m_targetCharacter");
     static_assert(offsetof(SideMission, m_isActive) == 0x1c, "SideMission::m_isActive");
     static_assert(offsetof(SideMission, m_subStep) == 0x20, "SideMission::m_subStep");
     static_assert(offsetof(SideMission, m_goalText) == 0x24, "SideMission::m_goalText");
@@ -32,19 +32,19 @@ SideMission::SideMission()
     , m_timerMs(-9999)
     , m_moneyAcc(0.0f)
     , m_endReason(0)
-    , m_vehicle{nullptr}
+    , m_targetCharacter{nullptr}
     , m_isActive(false)
     , m_subStep(0)
     , m_goalText{reinterpret_cast<char *>(&dword_213B814)}
 {
-    sub_671130(reinterpret_cast<int *>(&m_vehicle));
+    sub_671130(reinterpret_cast<int *>(&m_targetCharacter));
 }
 
 // Binary VA: 0x671340
 SideMission::~SideMission()
 {
     g4_std::string::Destroy(&m_goalText);
-    sub_671130(reinterpret_cast<int *>(&m_vehicle));
+    sub_671130(reinterpret_cast<int *>(&m_targetCharacter));
 }
 
 // Binary VA: 0x66d9d0 -> g4r_66d9d0
