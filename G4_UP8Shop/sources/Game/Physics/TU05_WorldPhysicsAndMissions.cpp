@@ -47,7 +47,6 @@ extern "C" void g4r_67a670(void);
 extern "C" void g4r_668fe0(void);
 
 // recovered bodies (sources/Recovered)
-extern "C" void g4r_657dc0(void);
 extern "C" void g4r_6586b0(void);
 extern "C" void g4r_6608f0(void);
 
@@ -71,8 +70,6 @@ extern "C" void g4r_66cb90(void);
 
 
 // recovered bodies (sources/Recovered)
-extern "C" void g4r_65a110(void);
-extern "C" void g4r_65a970(void);
 extern "C" void g4r_6605d0(void);
 extern "C" void g4r_666a10(void);
 extern "C" void g4r_66f290(void);
@@ -81,7 +78,6 @@ extern "C" void g4r_670090(void);
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_65b960(void);
 extern "C" void g4r_65bdf0(void);
-extern "C" void g4r_65fbf0(void);
 extern "C" void g4r_660a20(void);
 extern "C" void g4r_660f30(void);
 extern "C" void g4r_666030(void);
@@ -91,13 +87,11 @@ extern "C" void g4r_668d50(void);
 extern "C" void g4r_669570(void);
 extern "C" void g4r_6697c0(void);
 extern "C" void g4r_66c970(void);
-extern "C" void g4r_673190(void);
 extern "C" void g4r_678d70(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_65b960(void);
 extern "C" void g4r_65bdf0(void);
-extern "C" void g4r_65fbf0(void);
 extern "C" void g4r_660a20(void);
 extern "C" void g4r_660f30(void);
 extern "C" void g4r_666030(void);
@@ -107,7 +101,6 @@ extern "C" void g4r_668d50(void);
 extern "C" void g4r_669570(void);
 extern "C" void g4r_6697c0(void);
 extern "C" void g4r_66c970(void);
-extern "C" void g4r_673190(void);
 extern "C" void g4r_678d70(void);
 
 // recovered from x86 (sources/Recovered)
@@ -116,6 +109,13 @@ void g4r_65b680(void);
 void g4r_668020(void);
 }
 extern "C" int g4_noop_ret0();
+
+// Wave 3B migrated C++ symbol aliases (replaces retired g4r_*)
+extern "C" void g4w3b_657dc0(void) __asm__("_ZNK18PhysicsVehicleBody13isInDeepWaterEv");
+extern "C" void g4w3b_65a110(void) __asm__("_ZN18PhysicsJetpackBody10stepActionEf");
+extern "C" void g4w3b_65a970(void) __asm__("_ZN21PhysicsHelicopterBody10stepActionEf");
+extern "C" void g4w3b_65fbf0(void) __asm__("_ZN15PhysicsMotoBody10stepActionEf");
+extern "C" void g4w3b_673190(void) __asm__("_ZN15PhysicsVTOLBody10stepActionEf");
 
 // ----------------------------------------------------------------------------
 // Function: sub_657390  (binary VA: 0x657390)
@@ -445,7 +445,7 @@ int sub_657DA0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_657DC0(uint32_t *a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_657dc0)((uint32_t)(uintptr_t)a1);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4w3b_657dc0)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -2088,7 +2088,7 @@ int sub_65A0D0(const void *a1_raw)
 // ----------------------------------------------------------------------------
 int sub_65A110(float *a1, int32_t a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_65a110)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4w3b_65a110)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2111,7 +2111,7 @@ int sub_65A930(const void *a1_raw)
 // ----------------------------------------------------------------------------
 int sub_65A970(float *a1, float a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_65a970)((uint32_t)(uintptr_t)a1, COERCE_UNSIGNED_INT(a2));
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4w3b_65a970)((uint32_t)(uintptr_t)a1, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -5077,7 +5077,7 @@ LABEL_16:
 // ----------------------------------------------------------------------------
 void sub_65FBF0(int a1, int a2)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_65fbf0)((uint32_t)a1, (uint32_t)a2);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4w3b_65fbf0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -12744,7 +12744,7 @@ uint8_t * sub_673180(uint32_t *a1, float a2)
 // ----------------------------------------------------------------------------
 uint8_t * sub_673190(int *a1, float a2)
 {
-  return (uint8_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_673190)((uint32_t)(uintptr_t)a1, COERCE_UNSIGNED_INT(a2));
+  return (uint8_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4w3b_673190)((uint32_t)(uintptr_t)a1, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------

@@ -21,7 +21,6 @@ extern "C" void g4r_6abd20(void);
 extern "C" void g4r_693b50(void);
 extern "C" void g4r_69b3c0(void);
 extern "C" void g4r_6a92e0(void);
-extern "C" void g4r_6b3b30(void);
 extern "C" void g4r_69ff70(void);
 extern "C" void g4r_6aa960(void);
 
@@ -31,8 +30,6 @@ extern "C" void g4r_68a550(void);
 extern "C" void g4r_68e270(void);
 extern "C" void g4r_691400(void);
 extern "C" void g4r_693c30(void);
-extern "C" void g4r_6b2dc0(void);
-extern "C" void g4r_6b43c0(void);
 
 
 // recovered bodies (sources/Recovered)
@@ -55,7 +52,6 @@ extern "C" void g4r_6a4530(void);
 extern "C" void g4r_68bbd0(void);
 
 // recovered bodies (sources/Recovered)
-extern "C" void g4r_688c50(void);
 
 
 
@@ -90,28 +86,20 @@ extern "C" void g4r_6b2c00(void);
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_6847f0(void);
 extern "C" void g4r_686b30(void);
-extern "C" void g4r_68d170(void);
-extern "C" void g4r_69dbc0(void);
 extern "C" void g4r_69f960(void);
 extern "C" void g4r_6a32f0(void);
-extern "C" void g4r_6a47a0(void);
 extern "C" void g4r_6a5150(void);
 extern "C" void g4r_6b0540(void);
 extern "C" void g4r_6b0fb0(void);
-extern "C" void g4r_6b5320(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_6847f0(void);
 extern "C" void g4r_686b30(void);
-extern "C" void g4r_68d170(void);
-extern "C" void g4r_69dbc0(void);
 extern "C" void g4r_69f960(void);
 extern "C" void g4r_6a32f0(void);
-extern "C" void g4r_6a47a0(void);
 extern "C" void g4r_6a5150(void);
 extern "C" void g4r_6b0540(void);
 extern "C" void g4r_6b0fb0(void);
-extern "C" void g4r_6b5320(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_68ca60(void);
@@ -128,10 +116,20 @@ void g4r_68bfd0(void);
 void g4r_68c2c0(void);
 void g4r_68f170(void);
 void g4r_69cac0(void);
-void g4r_6a22c0(void);
 void g4r_6afb10(void);
 void g4r_6b51a0(void);
 }
+
+// Wave 3B migrated C++ symbol aliases (replaces retired g4r_*)
+extern "C" void g4w3b_688c50(void) __asm__("_ZNK20PhysicsHavokVTOLBody23isChassisTouchingGroundEv");
+extern "C" void g4w3b_68d170(void) __asm__("_ZN15PhysicsBoatBody10stepActionEf");
+extern "C" void g4w3b_69dbc0(void) __asm__("_ZN30PhysicsVehicleWheelCollideBase8vslot_14EPvS0_Pfia");
+extern "C" void g4w3b_6a22c0(void) __asm__("_ZN19PhysicsAirplaneBody6CreateERK16PhysicsBodyCInfo");
+extern "C" void g4w3b_6a47a0(void) __asm__("_ZN19PhysicsAirplaneBody10stepActionEf");
+extern "C" void g4w3b_6b2dc0(void) __asm__("_ZN20PhysicsHavokMotoBody16getVehicleStatusER20PhysicsVehicleStatus");
+extern "C" void g4w3b_6b3b30(void) __asm__("_ZN20PhysicsHavokMotoBody21updateVehicleBodyInfoEjRK23PhysicsVehicleBodyCInfo");
+extern "C" void g4w3b_6b43c0(void) __asm__("_ZN36PhysicsVehicleLinearCastWheelCollide29vslot_13_wheelCollideCallbackEPKvhPv");
+extern "C" void g4w3b_6b5320(void) __asm__("_ZN22PhysicsVehicleInstance20vslot_05_applyActionEPKv");
 
 // ----------------------------------------------------------------------------
 // Function: sub_681E40  (binary VA: 0x681e40)
@@ -4456,7 +4454,7 @@ LABEL_5:
 // ----------------------------------------------------------------------------
 int sub_688C50(int a1, int a2, int a3, uint8_t a4)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_688c50)((uint32_t)a1);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4w3b_688c50)((uint32_t)a1);
 }
 
 
@@ -6149,7 +6147,7 @@ int sub_68CD60(int a1, uint32_t *a2, int a3_raw, int a4, int a5)
 // ----------------------------------------------------------------------------
 int sub_68D170(uint32_t *a1, int a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_68d170)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4w3b_68d170)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -13998,7 +13996,7 @@ int sub_69D7A0(int a1, int a2, const hkTransformf::Self **a3)
 // ----------------------------------------------------------------------------
 char * sub_69DBC0(int a1, int *a2, int *a3, float *a4, int a5, char a6)
 {
-  return (char *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_69dbc0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5, (uint32_t)a6);
+  return (char *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4w3b_69dbc0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5, (uint32_t)a6);
 }
 
 // ----------------------------------------------------------------------------
@@ -16184,7 +16182,7 @@ uint32_t * sub_6A21E0(int *a1, int a2, uint32_t *a3)
 // ----------------------------------------------------------------------------
 int sub_6A22B0(uint32_t *a1, int a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_6a22c0)((uint32_t)(uintptr_t)((char *)a1 + *(uint32_t *)(*a1 - 20)), (uint32_t)a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4w3b_6a22c0)((uint32_t)(uintptr_t)((char *)a1 + *(uint32_t *)(*a1 - 20)), (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -16194,7 +16192,7 @@ int sub_6A22B0(uint32_t *a1, int a2)
 int sub_6A22C0(uint32_t *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, void **a20, void **a21)
 {
   // the lift lost track of this frame (locals read as arguments): use the recovered body
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_6a22c0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4w3b_6a22c0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -16697,7 +16695,7 @@ int sub_6A4790(uint32_t *a1)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6A47A0(float *a1, float a2)
 {
-  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_6a47a0)((uint32_t)(uintptr_t)a1, COERCE_UNSIGNED_INT(a2));
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4w3b_6a47a0)((uint32_t)(uintptr_t)a1, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -20664,7 +20662,7 @@ void sub_6B2D40(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_6B2DC0(int a1, int a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_6b2dc0)((uint32_t)a1, (uint32_t)a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4w3b_6b2dc0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -21173,7 +21171,7 @@ LABEL_28:
 // ----------------------------------------------------------------------------
 int sub_6B3B30(long double a1, int a2, char a3, int a4)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_6b3b30)((uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4w3b_6b3b30)((uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -21527,7 +21525,7 @@ int sub_6B42E0(const void *a1_raw, float *a2)
 // ----------------------------------------------------------------------------
 void sub_6B43C0(int a1, int a2, uint8_t a3, uint32_t *a4)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_6b43c0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4w3b_6b43c0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -22021,7 +22019,7 @@ uint32_t * sub_6B51A0(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 // ----------------------------------------------------------------------------
 void sub_6B5320(hkpVehicleInstance::Self *a1, int a2)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_6b5320)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4w3b_6b5320)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

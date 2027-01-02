@@ -6,8 +6,6 @@
 #include <cstdint>
 #include <cstring>
 
-extern "C" int32_t g4r_6bea80(uint32_t *g4p_a1, int32_t g4p_a2, const void *g4p_a3, void *g4p_a4);
-
 namespace {
 
 
@@ -934,15 +932,15 @@ PhysicsVTOLContext::PhysicsVTOLContext(PhysicsStateManager *mgr, PhysicsStateTyp
 
 PhysicsVTOLContext::~PhysicsVTOLContext() = default;
 
-// Binary VA: 0x6bea80 [g4r]
+// Binary VA: 0x6bea80 (implemented in HavokVehicleStates.cpp)
 void PhysicsVTOLContext::setState(PhysicsStateType nextState,
                                   const PhysicsContextInput &in,
                                   PhysicsContextOutput &out)
 {
-    g4r_6bea80(reinterpret_cast<uint32_t *>(this),
+    sub_6BEA80(reinterpret_cast<uint32_t *>(this),
                static_cast<int32_t>(nextState),
-               &in,
-               &out);
+               static_cast<int32_t>(reinterpret_cast<uintptr_t>(&in)),
+               static_cast<int32_t>(reinterpret_cast<uintptr_t>(&out)));
 }
 
 bool PhysicsVTOLContext::update(const PhysicsContextInput &in,

@@ -5,8 +5,6 @@
 #include <cstdint>
 #include <type_traits>
 
-extern "C" int32_t *g4r_6cfea0(void *, void *, const void *, float *);
-
 namespace {
 
 
@@ -393,7 +391,10 @@ PhysicsStateType PhysicsHelicopterStateFlying::getType() const { return kPhysics
 void PhysicsHelicopterStateFlying::enterState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsHelicopterStateFlying::leaveState(PhysicsContext &, PhysicsStateType, const PhysicsContextInput &, PhysicsContextOutput &) {}
 void PhysicsHelicopterStateFlying::update(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
-    g4r_6cfea0(this, &ctx, &in, reinterpret_cast<float *>(&out));
+    sub_6CFEA0(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)),
+               static_cast<int32_t>(reinterpret_cast<uintptr_t>(&ctx)),
+               static_cast<int32_t>(reinterpret_cast<uintptr_t>(&in)),
+               reinterpret_cast<float *>(&out));
 }
 void PhysicsHelicopterStateFlying::change(PhysicsContext &ctx, const PhysicsContextInput &in, PhysicsContextOutput &out) {
     sub_6BB000(this, &ctx, &in, &out);

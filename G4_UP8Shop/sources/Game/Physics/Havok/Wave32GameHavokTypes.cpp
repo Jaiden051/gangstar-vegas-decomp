@@ -1,19 +1,35 @@
 #include "Game/Physics/Havok/Wave32GameHavokTypes.h"
 #include "Core/Utils/DecompTypes.h"
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 
 extern "C" {
-// Recovered g4r_* virtual slot targets (verified against x86 libGangstar4.so & Recovered/*.c)
-int32_t  g4_rec_6871e0(uint8_t *, float, uint32_t *, const void *) __asm__("g4r_6871e0");
+// Recovered g4r_* virtual slot targets (non-vehicle classes only)
 int32_t  g4_rec_687b80(const void *, const void *) __asm__("g4r_687b80");
-void *   g4_rec_69dbc0(void *, void *, void *, float *, int32_t, int32_t) __asm__("g4r_69dbc0");
 int32_t  g4_rec_6b2c00(const void *, const void *) __asm__("g4r_6b2c00");
-void     g4_rec_6b43c0(const void *, const void *, int32_t, const void *) __asm__("g4r_6b43c0");
-void     g4_rec_6b5320(const void *, const void *) __asm__("g4r_6b5320");
-int32_t  g4_rec_6baf00(const void *) __asm__("g4r_6baf00");
-int32_t  g4_rec_6bf040(const void *, const void *) __asm__("g4r_6bf040");
+
+// Havok & game physics helpers used by migrated Wave 3B vehicle/buoyancy methods
+int32_t  g4_kfn_6baf00(const void *) __asm__("_Z10sub_6BAF00PN9hkpAction4SelfE");
+int32_t  g4_kfn_6862b0(void *, void *, float, void *) __asm__("_Z10sub_6862B0PiPjfi");
+void *   g4_kfn_6b51a0(const void *, int32_t, int32_t, int32_t, int32_t, int32_t, int32_t) __asm__("_Z10sub_6B51A0iiiiiii");
+void *   g4_kfn_69d7a0(const void *, int32_t, const void *) __asm__("_Z10sub_69D7A0iiPPKN12hkTransformf4SelfE");
+void *   g4_hkLifoAllocator_allocNewSlab(void *, int32_t) __asm__("_ZN15hkLifoAllocator19allocateFromNewSlabEPNS_4SelfEi");
+void *   g4_hkLifoAllocator_slowBlockFree(void *, char *, int32_t) __asm__("_ZN15hkLifoAllocator13slowBlockFreeEPNS_4SelfEPci");
+void *   g4_hkVector4f_setRotatedDirMat(void *, const void *, const void *) __asm__("_ZN10hkVector4f13setRotatedDirEPNS_4SelfEPKN10hkMatrix3f4SelfEPKS0_");
+void *   g4_hkVector4f_setRotatedDirQuat(void *, const void *, const void *) __asm__("_ZN10hkVector4f13setRotatedDirEPNS_4SelfEPKN13hkQuaternionf4SelfEPKS0_");
+int32_t  g4_hkArrayUtil_reserveMore(void *, void *, int32_t, int32_t) __asm__("_ZN11hkArrayUtil11reserveMoreEPNS_4SelfEPN17hkMemoryAllocator4SelfEii");
+void *   g4_hkpListShape_Construct(void *, const void *, int32_t, int32_t) __asm__("_ZN12hkpListShape9ConstructEiiii");
+void *   g4_hkpListShape_castRay(void *, const void *, const void *, void *) __asm__("_ZN12hkpListShape7castRayEPciiPj");
+void *   g4_hkpListShape_getChildShape(const void *, int32_t) __asm__("_ZN12hkpListShape13getChildShapeEii");
+void     g4_hkpListShape_Destroy(void *) __asm__("_ZN12hkpListShape7DestroyEPNS_4SelfE");
+int32_t  g4_hkpWorldRayCaster_castRay(void *, const void *, const void *, const void *, const void *, void *) __asm__("_ZN17hkpWorldRayCaster7castRayEPjiPiiii");
+int32_t  g4_hkpWorld_castRay(const void *, const void *, void *) __asm__("_ZN8hkpWorld7castRayEiPii");
+void     g4_hkpEntity_activate(void *) __asm__("_ZN9hkpEntity8activateEPNS_4SelfE");
+void     g4_hkpEntity_addEntityListener(void *, void *) __asm__("_ZN9hkpEntity17addEntityListenerEPvS0_");
+int32_t  g4_hkpBvCompressedMeshShape_getPrimitiveUserData(const void *, uint32_t) __asm__("_ZN24hkpBvCompressedMeshShape20getPrimitiveUserDataEPNS_4SelfEj");
+void *   g4_hkpVehicleInstance_applyAction(void *, const void *) __asm__("_ZN18hkpVehicleInstance11applyActionEPNS_4SelfEi");
 
 // Verified legacy TU06 / TU07 / PhysicsHavokBuoyancyAction / glf / Havok helpers
 void     g4_kfn_6b4810(const void *) __asm__("_Z10sub_6B4810PKv");
@@ -149,6 +165,75 @@ void hkHeapArrayDestroy(G4HkArrayRaw *arr, int32_t elemSize) {
     arr->m_data = nullptr;
     arr->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
+
+// Fast 3-iteration Havok-equivalent reciprocal sqrt & vector length used in vehicle physics.
+inline float HkFastLength3(float x, float y, float z) {
+    const float lenSq = y * y + x * x + z * z;
+    if (lenSq <= 0.0f)
+        return 0.0f;
+    int32_t bits = 0;
+    std::memcpy(&bits, &lenSq, sizeof(bits));
+    const int32_t guessBits = ((bits + 0x7F800000) >> 31) & (0x5F375A86 - (bits >> 1));
+    float y0 = 0.0f;
+    std::memcpy(&y0, &guessBits, sizeof(y0));
+    const float halfLenSq = 0.5f * lenSq;
+    const float y1 = (1.5f - (y0 * y0) * halfLenSq) * y0;
+    const float y2 = (1.5f - (y1 * y1) * halfLenSq) * y1;
+    const float y3 = (1.5f - (y2 * y2) * halfLenSq) * y2;
+    return lenSq * y3;
+}
+
+inline bool IsFloatInfOrNaN(float value) {
+    uint32_t bits = 0;
+    std::memcpy(&bits, &value, sizeof(bits));
+    return (bits & 0x7F800000u) == 0x7F800000u;
+}
+
+void *HkMemoryRouterHeapAlloc(int32_t sizeBytes) {
+    const uintptr_t tlsAddr = reinterpret_cast<uintptr_t>(
+        _emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
+    void *const heap = *reinterpret_cast<void **>(*reinterpret_cast<uintptr_t *>(tlsAddr) + 44);
+    return G4_VCALL<void *>(heap, 8, sizeBytes);
+}
+
+void *HkLifoStackAlloc(int32_t sizeBytes) {
+    const int32_t alignedSize = (sizeBytes + 127) & ~127;
+    const uintptr_t tlsAddr = reinterpret_cast<uintptr_t>(
+        _emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
+    uint32_t *const lifo = *reinterpret_cast<uint32_t **>(tlsAddr);
+    uint8_t *const cur = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(lifo[3]));
+    if (alignedSize <= static_cast<int32_t>(lifo[2])) {
+        const uint32_t next = lifo[3] + static_cast<uint32_t>(alignedSize);
+        if (next <= lifo[4]) {
+            lifo[3] = next;
+            return cur;
+        }
+    }
+    return g4_hkLifoAllocator_allocNewSlab(lifo, alignedSize);
+}
+
+void HkLifoStackFree(void *ptr, int32_t sizeBytes) {
+    const int32_t alignedSize = (sizeBytes + 127) & ~127;
+    const uintptr_t tlsAddr = reinterpret_cast<uintptr_t>(
+        _emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
+    uint32_t *const lifo = *reinterpret_cast<uint32_t **>(tlsAddr);
+    char *const base = static_cast<char *>(ptr);
+    if (alignedSize > static_cast<int32_t>(lifo[2]) ||
+        reinterpret_cast<char *>(static_cast<uintptr_t>(lifo[3])) != base + alignedSize ||
+        base == reinterpret_cast<char *>(static_cast<uintptr_t>(lifo[5]))) {
+        g4_hkLifoAllocator_slowBlockFree(lifo, base, alignedSize);
+    } else {
+        lifo[3] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(base));
+    }
+}
+
+void HkHeapArrayPushPtr(G4HkArrayRaw *arr, void *ptr) {
+    if (arr->m_size == (arr->m_capacityAndFlags & 0x3FFFFFFF)) {
+        g4_hkArrayUtil_reserveMore(&hkContainerHeapAllocator::s_alloc, arr, 4, 0);
+    }
+    reinterpret_cast<void **>(arr->m_data)[arr->m_size] = ptr;
+    ++arr->m_size;
+}
 } // namespace
 
 // ============================================================================
@@ -283,6 +368,7 @@ int32_t hkpWindRegion::vslot_wpcl_postCollideCallback(void *a0, const void *a1) 
 }
 
 // 6. PhysicsVehicleWheelCollideBase (_ZTV 0x2052340, 84B)
+// Binary VA: 0x6892a0 (D1) / 0x688f40 (D0)
 PhysicsVehicleWheelCollideBase::~PhysicsVehicleWheelCollideBase() {
     int32_t count = m_wheelObjects.m_size;
     if (count > 0) {
@@ -296,30 +382,252 @@ PhysicsVehicleWheelCollideBase::~PhysicsVehicleWheelCollideBase() {
     }
     hkHeapArrayDestroy(&m_wheelObjects, 4);
 }
-int32_t PhysicsVehicleWheelCollideBase::vslot_05_init(const void *a0) { return g4_kfn_682d70(this, a0); }
+// Binary VA: 0x682d70
+int32_t PhysicsVehicleWheelCollideBase::vslot_05_init(const void *vehicleInstance) { return g4_kfn_682d70(this, vehicleInstance); }
+// Binary VA: 0x6b16a0
 int32_t PhysicsVehicleWheelCollideBase::vslot_06_collideWheels(float, const void *, void *) { return 0; }
+// Binary VA: 0x6b1680
 int32_t PhysicsVehicleWheelCollideBase::vslot_07_getPhantoms(void *) { return 0; }
+// Binary VA: 0x6b1690
 int32_t PhysicsVehicleWheelCollideBase::vslot_08_updateBeforeCollisionDetection(const void *) { return 0; }
+// Binary VA: 0x685ee0
 int32_t PhysicsVehicleWheelCollideBase::vslot_09_clone(const void *, const void *) const { return g4_kfn_685ee0(this); }
-void * PhysicsVehicleWheelCollideBase::vslot_10_addToWorld(void *a0) { return g4_kfn_683000(this, a0); }
+// Binary VA: 0x683000
+void * PhysicsVehicleWheelCollideBase::vslot_10_addToWorld(void *world) { return g4_kfn_683000(this, world); }
+// Binary VA: 0x683010
 int32_t PhysicsVehicleWheelCollideBase::vslot_11_removeFromWorld() { return g4_kfn_683010(this); }
-int32_t PhysicsVehicleWheelCollideBase::vslot_12_setCollisionFilterInfo(uint32_t a0) { return g4_kfn_683020(this, a0); }
-void * PhysicsVehicleWheelCollideBase::vslot_14(void *a0, void *a1, float *a2, int32_t a3, int8_t a4) {
-    return g4_rec_69dbc0(this, a0, a1, a2, a3, static_cast<int32_t>(a4));
+// Binary VA: 0x683020
+int32_t PhysicsVehicleWheelCollideBase::vslot_12_setCollisionFilterInfo(uint32_t filterInfo) { return g4_kfn_683020(this, filterInfo); }
+
+// Binary VA: 0x69dbc0
+void * PhysicsVehicleWheelCollideBase::vslot_14(void *rayFrom, void *rayTo, float *rayOut, int32_t broadPhaseCache, int8_t useTriangleCache) {
+    struct CachedTriangleInfoRaw {
+        uint32_t vtable;              // +0x00 (&off_2055308)
+        void *shape;                  // +0x04 (hkTriangleShape*)
+        uint32_t pad08[2];            // +0x08..+0x0f
+        uint32_t rayHitOutput[18];    // +0x10..+0x57 (72 B; +0x54 = rootCollidable)
+        uint32_t pad58[2];            // +0x58..+0x5f
+        uint32_t field60;             // +0x60
+        uint32_t cacheId;             // +0x64
+        uint32_t pad68[2];            // +0x68..+0x6f (112 B)
+    };
+    struct WorldRayCastInputRaw {
+        uint32_t from[4];             // +0x00..+0x0f
+        uint32_t to[4];               // +0x10..+0x1f
+        uint8_t enableShapeCollectionFilter; // +0x20
+        uint8_t pad21[3];             // +0x21..+0x23
+        uint32_t filterInfo;          // +0x24
+        uint32_t userData;            // +0x28
+        uint32_t pad2c;               // +0x2c
+    };
+    struct ShapeRayCastInputRaw {
+        uint32_t from[4];             // +0x00..+0x0f
+        uint32_t to[4];               // +0x10..+0x1f
+        uint32_t filterAndUserData[4]; // +0x20..+0x2f
+    };
+    struct ShapeRayCastOutputRaw {
+        float normal[4];              // +0x00..+0x0f
+        float hitFraction;            // +0x10
+        int32_t extraInfo;            // +0x14
+        uint32_t pad18[2];            // +0x18..+0x1f
+        int32_t shapeKeys[8];         // +0x20..+0x3f
+        int32_t shapeKeyIndex;        // +0x40
+        uint32_t pad44[3];            // +0x44..+0x4f
+    };
+
+    void *const world = reinterpret_cast<void *>(static_cast<uintptr_t>(m_data_1c[2]));
+    if (world == nullptr)
+        return nullptr;
+
+    WorldRayCastInputRaw rayInput{};
+    std::memcpy(rayInput.from, rayFrom, 16);
+    std::memcpy(rayInput.to, rayTo, 16);
+    rayInput.enableShapeCollectionFilter = 1;
+    rayInput.filterInfo = m_wheelCollisionFilterInfo;
+    rayInput.userData = 0;
+
+    uint32_t *const rayOutWords = reinterpret_cast<uint32_t *>(rayOut);
+    rayOutWords[17] = 0;          // m_rootCollidable = nullptr
+    rayOut[4] = 1.0f;             // m_hitFraction = 1.0f
+    rayOutWords[5] = 0xFFFFFFFFu; // m_extraInfo = -1
+    rayOutWords[16] = 0;          // m_shapeKeyIndex = 0
+    rayOutWords[8] = 0xFFFFFFFFu; // m_shapeKeys[0] = -1
+
+    // Refresh triangle cache age / expiry before querying.
+    this->vslot_15(0.0f, 0);
+
+    if (useTriangleCache != 0 && m_wheelObjects.m_size != 0) {
+        ShapeRayCastInputRaw shapeRayInput{};
+        std::memcpy(shapeRayInput.from, rayFrom, 16);
+        std::memcpy(shapeRayInput.to, rayTo, 16);
+
+        G4HkArrayRaw shapesForCollidable{nullptr, 0, static_cast<int32_t>(0x80000000u)};
+        G4HkArrayRaw visitedCollidables{nullptr, 0, static_cast<int32_t>(0x80000000u)};
+
+        auto **cachedEntries = reinterpret_cast<CachedTriangleInfoRaw **>(m_wheelObjects.m_data);
+        uint32_t currentCollidable = cachedEntries[0]->rayHitOutput[17];
+
+        while (currentCollidable != 0) {
+            // Original v1.8.2f behavior: shapesForCollidable is not cleared between collidable groups.
+            for (int32_t i = 0; i < m_wheelObjects.m_size; ++i) {
+                cachedEntries = reinterpret_cast<CachedTriangleInfoRaw **>(m_wheelObjects.m_data);
+                CachedTriangleInfoRaw *const entry = cachedEntries[i];
+                if (entry->rayHitOutput[17] == currentCollidable) {
+                    HkHeapArrayPushPtr(&shapesForCollidable, entry->shape);
+                }
+            }
+
+            if (shapesForCollidable.m_size != 0) {
+                alignas(16) uint8_t listShapeBuf[112];
+                g4_hkpListShape_Construct(listShapeBuf, shapesForCollidable.m_data, shapesForCollidable.m_size, 1);
+
+                alignas(16) ShapeRayCastOutputRaw shapeRayOut{};
+                shapeRayOut.hitFraction = 1.0f;
+                shapeRayOut.extraInfo = -1;
+                shapeRayOut.shapeKeys[0] = -1;
+                shapeRayOut.shapeKeyIndex = 0;
+
+                uint8_t hitBool = 0;
+                g4_hkpListShape_castRay(&hitBool, listShapeBuf, &shapeRayInput, &shapeRayOut);
+
+                if (shapeRayOut.hitFraction < 1.0f &&
+                    (rayOutWords[17] == 0 || shapeRayOut.hitFraction < rayOut[4])) {
+                    const uint8_t *const childShape = static_cast<const uint8_t *>(
+                        g4_hkpListShape_getChildShape(listShapeBuf, shapeRayOut.shapeKeys[0]));
+                    const uint32_t hitCacheId = *reinterpret_cast<const uint32_t *>(childShape + 0x0c);
+                    cachedEntries = reinterpret_cast<CachedTriangleInfoRaw **>(m_wheelObjects.m_data);
+                    for (int32_t i = 0; i < m_wheelObjects.m_size; ++i) {
+                        CachedTriangleInfoRaw *const entry = cachedEntries[i];
+                        if (entry->cacheId == hitCacheId) {
+                            std::memcpy(rayOutWords, entry->rayHitOutput, sizeof(entry->rayHitOutput));
+                            rayOut[4] = shapeRayOut.hitFraction;
+                            std::memcpy(rayOut, shapeRayOut.normal, 16);
+                            break;
+                        }
+                    }
+                }
+                g4_hkpListShape_Destroy(listShapeBuf);
+            }
+
+            HkHeapArrayPushPtr(&visitedCollidables, reinterpret_cast<void *>(static_cast<uintptr_t>(currentCollidable)));
+
+            // Advance to the next unvisited rootCollidable in m_wheelObjects.
+            currentCollidable = 0;
+            cachedEntries = reinterpret_cast<CachedTriangleInfoRaw **>(m_wheelObjects.m_data);
+            const auto *const visited = reinterpret_cast<const uint32_t *>(visitedCollidables.m_data);
+            for (int32_t i = 0; i < m_wheelObjects.m_size; ++i) {
+                const uint32_t candidate = cachedEntries[i]->rayHitOutput[17];
+                bool alreadyVisited = false;
+                for (int32_t j = 0; j < visitedCollidables.m_size; ++j) {
+                    if (visited[j] == candidate) {
+                        alreadyVisited = true;
+                        break;
+                    }
+                }
+                if (!alreadyVisited) {
+                    currentCollidable = candidate;
+                    break;
+                }
+            }
+        }
+
+        hkHeapArrayDestroy(&visitedCollidables, 4);
+        hkHeapArrayDestroy(&shapesForCollidable, 4);
+    }
+
+    if (rayOutWords[17] == 0) {
+        alignas(16) uint8_t collectorBuf[112];
+        uint32_t *const colWords = reinterpret_cast<uint32_t *>(collectorBuf);
+        colWords[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2055330));
+        colWords[1] = 0x3F800000u; // m_earlyOutHitFraction = 1.0f
+        colWords[8] = 0x3F800000u; // m_rayHitOutput.m_hitFraction = 1.0f
+        colWords[9] = 0xFFFFFFFFu; // m_rayHitOutput.m_extraInfo = -1
+        colWords[12] = 0xFFFFFFFFu; // m_rayHitOutput.m_shapeKeys[0] = -1
+        colWords[20] = 0;          // m_rayHitOutput.m_shapeKeyIndex = 0
+        colWords[21] = 0;          // m_rayHitOutput.m_rootCollidable = nullptr
+        colWords[24] = m_data_1c[1]; // m_ignoreCollidable
+
+        if (broadPhaseCache != 0) {
+            alignas(16) uint32_t rayCaster[20];
+            rayCaster[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20998E0));
+            std::memset(&rayCaster[16], 0, 16);
+            const uint8_t *const worldBytes = static_cast<const uint8_t *>(world);
+            void *const broadPhase = *reinterpret_cast<void *const *>(worldBytes + 0x58);
+            void *const collisionFilter = *reinterpret_cast<void *const *>(worldBytes + 0x74);
+            g4_hkpWorldRayCaster_castRay(
+                rayCaster,
+                broadPhase,
+                &rayInput,
+                collisionFilter,
+                reinterpret_cast<const void *>(static_cast<uintptr_t>(broadPhaseCache)),
+                collectorBuf);
+            rayCaster[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2055238));
+        } else {
+            g4_hkpWorld_castRay(world, &rayInput, collectorBuf);
+        }
+
+        std::memcpy(rayOutWords, &colWords[4], 72);
+
+        void *const hitCollidable = reinterpret_cast<void *>(static_cast<uintptr_t>(rayOutWords[17]));
+        if (hitCollidable != nullptr) {
+            int32_t leafShapeKey = static_cast<int32_t>(rayOutWords[8]);
+            if (leafShapeKey != -1) {
+                int32_t keyIdx = 0;
+                while (static_cast<int32_t>(rayOutWords[keyIdx + 9]) != -1) {
+                    ++keyIdx;
+                }
+                leafShapeKey = static_cast<int32_t>(rayOutWords[keyIdx + 8]);
+            }
+
+            void *const triShape = g4_kfn_69d7a0(this, leafShapeKey, hitCollidable);
+            if (triShape != nullptr) {
+                auto *const cachedInfo = static_cast<CachedTriangleInfoRaw *>(HkMemoryRouterHeapAlloc(sizeof(CachedTriangleInfoRaw)));
+                cachedInfo->vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2055308));
+                cachedInfo->shape = triShape;
+                std::memcpy(cachedInfo->rayHitOutput, rayOutWords, sizeof(cachedInfo->rayHitOutput));
+                cachedInfo->field60 = 0;
+                cachedInfo->cacheId = m_data_1c[0];
+                reinterpret_cast<uint32_t *>(triShape)[3] = m_data_1c[0];
+
+                HkHeapArrayPushPtr(&m_wheelObjects, cachedInfo);
+
+                uint8_t *const collidableBytes = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(rayOutWords[17]));
+                if (collidableBytes[0x18] == 1) {
+                    // Explicit int8_t: hkpCollidable::m_ownerOffset is signed (negative offset to owning hkpEntity).
+                    const int8_t ownerOffset = *reinterpret_cast<const int8_t *>(collidableBytes + 0x10);
+                    g4_hkpEntity_addEntityListener(collidableBytes + ownerOffset, cachedInfo);
+                }
+                ++m_data_1c[0];
+            }
+        }
+    }
+
+    return reinterpret_cast<void *>(static_cast<uintptr_t>(rayOutWords[17]));
 }
-int32_t PhysicsVehicleWheelCollideBase::vslot_15(float a0, int8_t a1) { return g4_kfn_682d90(this, a0, a1); }
+
+// Binary VA: 0x682d90
+int32_t PhysicsVehicleWheelCollideBase::vslot_15(float deltaTime, int8_t isNearlyStopped) { return g4_kfn_682d90(this, deltaTime, isNearlyStopped); }
+// Binary VA: 0x682ef0
 void PhysicsVehicleWheelCollideBase::vslot_16() { g4_kfn_682ef0(this); }
-int32_t PhysicsVehicleWheelCollideBase::vslot_17(void *a0, int32_t a1, void *a2, void *a3) { return g4_kfn_68cd60(this, a0, a1, a2, a3); }
-int32_t PhysicsVehicleWheelCollideBase::vslot_18(void *a0, int32_t a1, void *a2) { return g4_kfn_682f40(this, a0, a1, a2); }
+// Binary VA: 0x68cd60
+int32_t PhysicsVehicleWheelCollideBase::vslot_17(void *vehicleInstance, int32_t wheelIndex, void *rayOutput, void *collisionOutput) { return g4_kfn_68cd60(this, vehicleInstance, wheelIndex, rayOutput, collisionOutput); }
+// Binary VA: 0x682f40
+int32_t PhysicsVehicleWheelCollideBase::vslot_18(void *vehicleInstance, int32_t wheelIndex, void *collisionOutput) { return g4_kfn_682f40(this, vehicleInstance, wheelIndex, collisionOutput); }
 
 // 7. PhysicsVehicleRayCastWheelCollide (_ZTV 0x20523a0, 88B)
+// Binary VA: 0x689400 (D1) / 0x689330 (D0)
 PhysicsVehicleRayCastWheelCollide::~PhysicsVehicleRayCastWheelCollide() = default;
-int32_t PhysicsVehicleRayCastWheelCollide::vslot_05_init(const void *a0) { return g4_kfn_683030(this, a0); }
-int32_t PhysicsVehicleRayCastWheelCollide::vslot_06_collideWheels(float a0, const void *a1, void *a2) { return g4_kfn_686700(this, a0, a1, a2); }
+// Binary VA: 0x683030
+int32_t PhysicsVehicleRayCastWheelCollide::vslot_05_init(const void *vehicleInstance) { return g4_kfn_683030(this, vehicleInstance); }
+// Binary VA: 0x686700
+int32_t PhysicsVehicleRayCastWheelCollide::vslot_06_collideWheels(float deltaTime, const void *vehicleInstance, void *collisionOutput) { return g4_kfn_686700(this, deltaTime, vehicleInstance, collisionOutput); }
+// Binary VA: 0x685e40
 int32_t PhysicsVehicleRayCastWheelCollide::vslot_09_clone(const void *, const void *) const { return g4_kfn_685e40(this); }
-float * PhysicsVehicleRayCastWheelCollide::vslot_19(void *a0, float *a1, float *a2) { return g4_kfn_687fb0(this, a0, a1, a2); }
+// Binary VA: 0x687fb0
+float * PhysicsVehicleRayCastWheelCollide::vslot_19(void *vehicleInstance, float *outMin, float *outMax) { return g4_kfn_687fb0(this, vehicleInstance, outMin, outMax); }
 
 // 8. PhysicsVehicleLinearCastWheelCollideBase (_ZTV 0x2052400, 92B)
+// Binary VA: 0x68df80 (D1) / 0x68ebb0 (D0)
 PhysicsVehicleLinearCastWheelCollideBase::~PhysicsVehicleLinearCastWheelCollideBase() {
     // Split derived-only cleanup: C++ chains ~PhysicsVehicleRayCastWheelCollide -> ~PhysicsVehicleWheelCollideBase once
     if (m_ref_28 != nullptr) {
@@ -329,17 +637,132 @@ PhysicsVehicleLinearCastWheelCollideBase::~PhysicsVehicleLinearCastWheelCollideB
     hkHeapArrayDestroy(&m_arr_5c, 4);
     hkHeapArrayDestroy(&m_arr_50, 80);
 }
-int32_t PhysicsVehicleLinearCastWheelCollideBase::vslot_05_init(const void *a0) { return static_cast<int32_t>(g4_kfn_685b60(this, a0)); }
-int32_t PhysicsVehicleLinearCastWheelCollideBase::vslot_06_collideWheels(float a0, const void *a1, void *a2) {
-    return g4_rec_6871e0(reinterpret_cast<uint8_t *>(this), a0, const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(a1)), a2);
+// Binary VA: 0x685b60
+int32_t PhysicsVehicleLinearCastWheelCollideBase::vslot_05_init(const void *vehicleInstance) { return static_cast<int32_t>(g4_kfn_685b60(this, vehicleInstance)); }
+
+// Binary VA: 0x6871e0
+int32_t PhysicsVehicleLinearCastWheelCollideBase::vslot_06_collideWheels(float deltaTime, const void *vehicleInstance, void *collisionOutput) {
+    if (m_flags_0a == 1) {
+        return g4_kfn_6862b0(this, const_cast<void *>(vehicleInstance), deltaTime, collisionOutput);
+    }
+    if (m_flags_0a != 2 && m_flags_0a != 3) {
+        return static_cast<int32_t>(m_flags_0a);
+    }
+
+    const uint8_t *const selfBytes = reinterpret_cast<const uint8_t *>(this);
+    const bool useCachedRaycast = (selfBytes[0x2c] != 0);
+    int32_t cacheBufferSize = 0;
+    void *broadPhaseCache = nullptr;
+
+    if (useCachedRaycast) {
+        const uint8_t *const world = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(m_data_1c[2]));
+        void *const broadPhase = *reinterpret_cast<void *const *>(world + 0x58);
+        cacheBufferSize = G4_VCALL<int32_t>(broadPhase, 112);
+        broadPhaseCache = HkLifoStackAlloc(cacheBufferSize);
+        uint8_t *const phantomAabb = static_cast<uint8_t *>(m_ref_28) + 0xc0;
+        G4_VCALL<void>(broadPhase, 120, phantomAabb, broadPhaseCache);
+    }
+
+    const auto *const vehicleWords = static_cast<const uint32_t *>(vehicleInstance);
+    const uint8_t *const chassis = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(vehicleWords[6]));
+    const uint8_t *const vehicleData = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(vehicleWords[7]));
+
+    alignas(16) float chassisForwardWS[4];
+    g4_hkVector4f_setRotatedDirMat(chassisForwardWS, chassis + 0xf0, vehicleData + 0x40);
+    constexpr float kRetryOffsetScale = 0.05f;
+    const float retryOffset[4] = {
+        chassisForwardWS[0] * kRetryOffsetScale,
+        chassisForwardWS[1] * kRetryOffsetScale,
+        chassisForwardWS[2] * kRetryOffsetScale,
+        chassisForwardWS[3] * kRetryOffsetScale,
+    };
+
+    const uint8_t numWheelsByte = vehicleData[0x20];
+    if (numWheelsByte != 0) {
+        const int32_t numWheels = static_cast<int32_t>(numWheelsByte);
+        uint8_t *const wheelsInfoBase = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(vehicleWords[19]));
+        uint8_t *const rayOutputsBase = static_cast<uint8_t *>(m_arr_50.m_data);
+        auto *const savedHitFractions = static_cast<uint32_t *>(m_arr_5c.m_data);
+        auto *const wheelTimers = static_cast<float *>(m_arr_68.m_data);
+        uint8_t *const outBase = static_cast<uint8_t *>(collisionOutput);
+        void *const mutableVehicle = const_cast<void *>(vehicleInstance);
+
+        for (int32_t wheelIdx = 0; wheelIdx < numWheels; ++wheelIdx) {
+            uint8_t *const wheelOut = outBase + 96 * wheelIdx;
+            uint8_t *const rayOutput = rayOutputsBase + 80 * wheelIdx;
+
+            if (useCachedRaycast) {
+                auto *const wheelInfo = reinterpret_cast<float *>(wheelsInfoBase + 224 * wheelIdx);
+                wheelTimers[wheelIdx] += deltaTime;
+                const uint32_t prevCollidable = *reinterpret_cast<const uint32_t *>(rayOutput + 0x44);
+                const int8_t useTriangleCache = (wheelTimers[wheelIdx] < 0.5f) ? 1 : 0;
+
+                this->vslot_14(wheelInfo + 20, wheelInfo + 24, reinterpret_cast<float *>(rayOutput),
+                               static_cast<int32_t>(reinterpret_cast<uintptr_t>(broadPhaseCache)),
+                               useTriangleCache);
+
+                // If the wheel was previously in contact and just missed, retry shifted slightly forward.
+                if (prevCollidable != 0 && *reinterpret_cast<const uint32_t *>(rayOutput + 0x44) == 0) {
+                    alignas(16) float retryFrom[4] = {
+                        wheelInfo[20] + retryOffset[0],
+                        wheelInfo[21] + retryOffset[1],
+                        wheelInfo[22] + retryOffset[2],
+                        wheelInfo[23] + retryOffset[3],
+                    };
+                    alignas(16) float retryTo[4] = {
+                        wheelInfo[24] + retryOffset[0],
+                        wheelInfo[25] + retryOffset[1],
+                        wheelInfo[26] + retryOffset[2],
+                        wheelInfo[27] + retryOffset[3],
+                    };
+                    this->vslot_14(retryFrom, retryTo, reinterpret_cast<float *>(rayOutput),
+                                   static_cast<int32_t>(reinterpret_cast<uintptr_t>(broadPhaseCache)),
+                                   useTriangleCache);
+                }
+
+                savedHitFractions[wheelIdx] = *reinterpret_cast<const uint32_t *>(rayOutput + 0x10);
+                if (wheelTimers[wheelIdx] >= 0.5f) {
+                    wheelTimers[wheelIdx] = 0.0f;
+                }
+            }
+
+            if (*reinterpret_cast<const uint32_t *>(rayOutput + 0x44) != 0) {
+                *reinterpret_cast<uint32_t *>(rayOutput + 0x10) = savedHitFractions[wheelIdx];
+                this->vslot_17(mutableVehicle, wheelIdx, rayOutput, wheelOut);
+            } else {
+                this->vslot_18(mutableVehicle, wheelIdx, wheelOut);
+            }
+
+            this->vslot_13_wheelCollideCallback(vehicleInstance, static_cast<uint8_t>(wheelIdx), wheelOut);
+        }
+    }
+
+    if (useCachedRaycast) {
+        HkLifoStackFree(broadPhaseCache, cacheBufferSize);
+    }
+
+    const auto *const chassisFloats = reinterpret_cast<const float *>(chassis);
+    const float linVelSq = chassisFloats[108] * chassisFloats[108]
+                         + chassisFloats[109] * chassisFloats[109]
+                         + chassisFloats[110] * chassisFloats[110];
+    const int8_t isNearlyStopped = (linVelSq < 0.1f) ? 1 : 0;
+    return this->vslot_15(deltaTime, isNearlyStopped);
 }
-int32_t PhysicsVehicleLinearCastWheelCollideBase::vslot_07_getPhantoms(void *a0) { return g4_kfn_683d30(this, a0); }
-int32_t PhysicsVehicleLinearCastWheelCollideBase::vslot_08_updateBeforeCollisionDetection(const void *a0) { return g4_kfn_6855b0(this, a0); }
-int32_t PhysicsVehicleLinearCastWheelCollideBase::vslot_09_clone(const void *a0, const void *a1) const { return g4_kfn_68b2e0(this, a0, a1); }
-void * PhysicsVehicleLinearCastWheelCollideBase::vslot_10_addToWorld(void *a0) { return g4_kfn_683d00(this, a0); }
+
+// Binary VA: 0x683d30
+int32_t PhysicsVehicleLinearCastWheelCollideBase::vslot_07_getPhantoms(void *phantomsOut) { return g4_kfn_683d30(this, phantomsOut); }
+// Binary VA: 0x6855b0
+int32_t PhysicsVehicleLinearCastWheelCollideBase::vslot_08_updateBeforeCollisionDetection(const void *vehicleInstance) { return g4_kfn_6855b0(this, vehicleInstance); }
+// Binary VA: 0x68b2e0
+int32_t PhysicsVehicleLinearCastWheelCollideBase::vslot_09_clone(const void *chassis, const void *wheelCollide) const { return g4_kfn_68b2e0(this, chassis, wheelCollide); }
+// Binary VA: 0x683d00
+void * PhysicsVehicleLinearCastWheelCollideBase::vslot_10_addToWorld(void *world) { return g4_kfn_683d00(this, world); }
+// Binary VA: 0x683cc0
 int32_t PhysicsVehicleLinearCastWheelCollideBase::vslot_11_removeFromWorld() { return g4_kfn_683cc0(this); }
-int32_t PhysicsVehicleLinearCastWheelCollideBase::vslot_12_setCollisionFilterInfo(uint32_t a0) { return g4_kfn_683230(this, a0); }
-float * PhysicsVehicleLinearCastWheelCollideBase::vslot_20(int32_t a0, float *a1) { return g4_kfn_683050(this, a0, a1); }
+// Binary VA: 0x683230
+int32_t PhysicsVehicleLinearCastWheelCollideBase::vslot_12_setCollisionFilterInfo(uint32_t filterInfo) { return g4_kfn_683230(this, filterInfo); }
+// Binary VA: 0x683050
+float * PhysicsVehicleLinearCastWheelCollideBase::vslot_20(int32_t wheelIndex, float *outAabb) { return g4_kfn_683050(this, wheelIndex, outAabb); }
 
 // 9. GlfFileStreamHkReader (_ZTV 0x2054c60, 60B)
 GlfFileStreamHkReader::~GlfFileStreamHkReader() {
@@ -374,6 +797,7 @@ G4HkBoolSret GlfFileStreamHkReader::vslot_12_isSeekable() const {
 }
 
 // 10. PhysicsVehicleInstance (_ZTV 0x2054e20, 120B)
+// Binary VA: 0x6b1d10 (D1) / 0x6b3d00 (D0)
 PhysicsVehicleInstance::~PhysicsVehicleInstance() {
     // Split derived-only cleanup: C++ chains ~G4HkpEntityListenerForAction and ~hkpVehicleInstance once
     G4HkpEntityListenerForAction *const listenerPtr = static_cast<G4HkpEntityListenerForAction *>(this);
@@ -383,17 +807,269 @@ PhysicsVehicleInstance::~PhysicsVehicleInstance() {
     }
     hkHeapArrayDestroy(&m_listenedEntities, 4);
 }
-int32_t PhysicsVehicleInstance::vslot_05_applyAction(const void *a0) {
-    g4_rec_6b5320(this, a0);
+
+// Binary VA: 0x6b5320
+int32_t PhysicsVehicleInstance::vslot_05_applyAction(const void *stepInfoPtr) {
+    const auto *const stepInfo = static_cast<const float *>(stepInfoPtr);
+    const float currentTime = stepInfo[1]; // hkStepInfo::m_endTime (+0x04)
+    float lastStepTime = 0.0f;
+    std::memcpy(&lastStepTime, &m_tail_a4[3], sizeof(lastStepTime)); // +0xb0
+    if (currentTime == lastStepTime)
+        return 0;
+
+    std::memcpy(&m_tail_a4[3], &currentTime, sizeof(currentTime));
+
+    auto clampTinyAngularVel = [](uint8_t *chassisBytes) {
+        constexpr float kAngularVelEpsilon = 1.0e-9f;
+        const auto *const angVel = reinterpret_cast<const float *>(chassisBytes + 0x1c0);
+        alignas(16) float cleanedAngVel[4] = {
+            (std::fabs(angVel[0]) < kAngularVelEpsilon) ? 0.0f : angVel[0],
+            (std::fabs(angVel[1]) < kAngularVelEpsilon) ? 0.0f : angVel[1],
+            (std::fabs(angVel[2]) < kAngularVelEpsilon) ? 0.0f : angVel[2],
+            (std::fabs(angVel[3]) < kAngularVelEpsilon) ? 0.0f : angVel[3],
+        };
+        g4_hkpEntity_activate(chassisBytes);
+        G4_VCALL<void>(chassisBytes + 0xe0, 84, cleanedAngVel); // hkpMotion::setAngularVelocity
+    };
+
+    auto *const selfWords = reinterpret_cast<uint32_t *>(this);
+    uint8_t *chassis = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(selfWords[6])); // hkpUnaryAction::m_entity (+0x18)
+    clampTinyAngularVel(chassis);
+
+    // Track stationary sleep threshold (+0xa8) and clear cached triangle data on stop.
+    chassis = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(selfWords[6]));
+    const auto *const chassisLinVel = reinterpret_cast<const float *>(chassis + 0x1b0);
+    const float linVelSq = chassisLinVel[0] * chassisLinVel[0]
+                         + chassisLinVel[1] * chassisLinVel[1]
+                         + chassisLinVel[2] * chassisLinVel[2];
+    uint8_t *const isStationaryFlag = reinterpret_cast<uint8_t *>(&m_tail_a4[1]); // +0xa8
+    if (*isStationaryFlag != 0) {
+        if (linVelSq > 1.0f) {
+            *isStationaryFlag = 0;
+        }
+    } else if (linVelSq < 0.05f) {
+        *isStationaryFlag = 1;
+        g4_kfn_6b51a0(this, 0, 0, 0, 0, 0, 0);
+    }
+
+    // Clamp vehicle simulation component parameters (+0x48 -> m_components[11]).
+    auto *const vehicleSim = static_cast<float *>(m_components[11]);
+    vehicleSim[2] = std::fmin(vehicleSim[2], 500.0f);
+    vehicleSim[11] = std::fmin(500.0f, vehicleSim[11]);
+
+    g4_hkpVehicleInstance_applyAction(this, stepInfoPtr);
+
+    // Zero out runaway wheel spin velocities (> 10000 rad/s).
+    for (int32_t i = 0; i < m_wheelsInfo.m_size; ++i) {
+        uint8_t *const wheelInfo = static_cast<uint8_t *>(m_wheelsInfo.m_data) + 224 * i;
+        auto *const spinVel = reinterpret_cast<float *>(wheelInfo + 0xc8);
+        if (std::fabs(*spinVel) > 10000.0f) {
+            *spinVel = 0.0f;
+        }
+    }
+
+    chassis = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(selfWords[6]));
+    clampTinyAngularVel(chassis);
+
+    // Guard against NaN/Inf velocities on the chassis rigid body.
+    chassis = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(selfWords[6]));
+    const auto *const chassisFloats = reinterpret_cast<const float *>(chassis);
+    if (IsFloatInfOrNaN(chassisFloats[108]) ||
+        IsFloatInfOrNaN(chassisFloats[109]) ||
+        IsFloatInfOrNaN(chassisFloats[110]) ||
+        IsFloatInfOrNaN(chassisFloats[112]) ||
+        IsFloatInfOrNaN(chassisFloats[113]) ||
+        IsFloatInfOrNaN(chassisFloats[114])) {
+        g4_kfn_6b51a0(this, 0, 0, 0, 0, 0, 0);
+    }
+
+    // Register this vehicle as an entity listener on every newly-contacted ground body.
+    // Explicit int8_t: x86 uses movsx on hkpVehicleData::m_numWheels (+0x20).
+    const uint8_t *vehicleData = static_cast<const uint8_t *>(m_components[0]);
+    int8_t numWheels = *reinterpret_cast<const int8_t *>(vehicleData + 0x20);
+    G4HkpEntityListenerForAction *const listenerPtr = static_cast<G4HkpEntityListenerForAction *>(this);
+
+    for (int32_t wheelIdx = 0; wheelIdx < static_cast<int32_t>(numWheels); ++wheelIdx) {
+        uint8_t *const wheelInfo = static_cast<uint8_t *>(m_wheelsInfo.m_data) + 224 * wheelIdx;
+        uint8_t *const contactBody = *reinterpret_cast<uint8_t **>(wheelInfo + 0x24);
+        if (contactBody == nullptr)
+            continue;
+
+        bool alreadyTracked = false;
+        auto **const tracked = reinterpret_cast<uint8_t **>(m_listenedEntities.m_data);
+        for (int32_t j = m_listenedEntities.m_size - 1; j >= 0; --j) {
+            if (tracked[j] == contactBody) {
+                alreadyTracked = true;
+                break;
+            }
+        }
+        if (alreadyTracked)
+            continue;
+
+        struct EntityExtendedListenersRaw {
+            void *activationData;
+            uint16_t activationSize;
+            uint16_t activationCap;
+            void **entityListenersData;
+            uint16_t entityListenersSize;
+            uint16_t entityListenersCap;
+        };
+        auto *extListeners = *reinterpret_cast<EntityExtendedListenersRaw **>(contactBody + 0x214);
+        if (extListeners == nullptr) {
+            extListeners = static_cast<EntityExtendedListenersRaw *>(HkMemoryRouterHeapAlloc(16));
+            extListeners->activationData = nullptr;
+            extListeners->activationSize = 0;
+            extListeners->activationCap = 0x8000u;
+            extListeners->entityListenersData = nullptr;
+            extListeners->entityListenersSize = 0;
+            extListeners->entityListenersCap = 0x8000u;
+            *reinterpret_cast<EntityExtendedListenersRaw **>(contactBody + 0x214) = extListeners;
+        }
+
+        bool alreadyListening = false;
+        void **const listenersBegin = extListeners->entityListenersData;
+        void **const listenersEnd = listenersBegin + extListeners->entityListenersSize;
+        for (void **it = listenersBegin; it != listenersEnd; ++it) {
+            if (*it == listenerPtr) {
+                alreadyListening = true;
+                break;
+            }
+        }
+
+        if (!alreadyListening) {
+            void *const freshContactBody = *reinterpret_cast<void **>(
+                static_cast<uint8_t *>(m_wheelsInfo.m_data) + 224 * wheelIdx + 0x24);
+            g4_hkpEntity_addEntityListener(freshContactBody, listenerPtr);
+            void *const trackBody = *reinterpret_cast<void **>(
+                static_cast<uint8_t *>(m_wheelsInfo.m_data) + 224 * wheelIdx + 0x24);
+            HkHeapArrayPushPtr(&m_listenedEntities, trackBody);
+        }
+
+        vehicleData = static_cast<const uint8_t *>(m_components[0]);
+        numWheels = *reinterpret_cast<const int8_t *>(vehicleData + 0x20);
+    }
+
+    // Low-speed nudge when partially grounded and accelerating/reversing.
+    uint8_t *const ownerBody = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(m_tail_a4[2])); // +0xac
+    if (ownerBody[0xd4] != 0 && m_wheelsInfo.m_size > 0) {
+        int32_t groundedWheelCount = 0;
+        for (int32_t i = 0; i < m_wheelsInfo.m_size; ++i) {
+            if (*reinterpret_cast<void *const *>(static_cast<uint8_t *>(m_wheelsInfo.m_data) + 224 * i + 0x24) != nullptr) {
+                ++groundedWheelCount;
+            }
+        }
+
+        const uint8_t *const deviceStatus = static_cast<const uint8_t *>(m_deviceStatus);
+        const float accelInput = *reinterpret_cast<const float *>(deviceStatus + 0x0c);
+        const bool isReverse = (deviceStatus[0x11] != 0);
+        if (static_cast<uint32_t>(groundedWheelCount - 1) <= 2u &&
+            (accelInput < -0.7f || isReverse)) {
+            const float speed = HkFastLength3(chassisFloats[108], chassisFloats[109], chassisFloats[110]);
+            if (speed < 0.5f) {
+                alignas(16) float nudgeVel[4];
+                g4_hkVector4f_setRotatedDirQuat(
+                    nudgeVel,
+                    reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(selfWords[6])) + 0x160,
+                    vehicleData + 0x40);
+                if (isReverse) {
+                    nudgeVel[0] = -nudgeVel[0];
+                    nudgeVel[1] = -nudgeVel[1];
+                    nudgeVel[2] = -nudgeVel[2];
+                    nudgeVel[3] = -nudgeVel[3];
+                }
+                uint8_t *const chassisBody = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(selfWords[6]));
+                g4_hkpEntity_activate(chassisBody);
+                G4_VCALL<void>(chassisBody + 0xe0, 80, nudgeVel); // hkpMotion::setLinearVelocity
+            }
+        }
+    }
+
+    const float deltaTime = stepInfo[2]; // hkStepInfo::m_deltaTime (+0x08)
+    if (m_components[9] != nullptr) { // m_velocityDamper (+0x40)
+        G4_VCALL<void>(m_components[9], 20, deltaTime, this);
+    }
+    if (ownerBody != nullptr) {
+        void *const subController = *reinterpret_cast<void **>(ownerBody + 0xb8);
+        G4_VCALL<void>(subController, 24, deltaTime);
+    }
+
+    const float rpm = static_cast<float>(this->vslot_14_calcRPM());
+    std::memcpy(&m_tail_a4[0], &rpm, sizeof(rpm)); // +0xa4
     return 0;
 }
-int32_t PhysicsVehicleInstance::vslot_08_entityRemovedCallback(void *a0) { return g4_kfn_6b2060(this, a0); }
+
+// Binary VA: 0x6b2060 (Thn148: 0x6b2050)
+int32_t PhysicsVehicleInstance::vslot_08_entityRemovedCallback(void *entity) { return g4_kfn_6b2060(this, entity); }
+// Binary VA: 0x6b3eb0 (Thn148: 0x6b3ea0)
 void PhysicsVehicleInstance::entityDeletedCallback(void *entity) { g4_kfn_6b3eb0(this, entity); }
 
 // 11. PhysicsVehicleLinearCastWheelCollide (_ZTV 0x2054ec0, 92B)
+// Binary VA: 0x6b4c30 (D1) / 0x6b4d90 (D0)
 PhysicsVehicleLinearCastWheelCollide::~PhysicsVehicleLinearCastWheelCollide() = default;
-int32_t PhysicsVehicleLinearCastWheelCollide::vslot_13_wheelCollideCallback(const void *a0, uint8_t a1, void *a2) {
-    g4_rec_6b43c0(this, a0, static_cast<int32_t>(a1), a2);
+
+// Binary VA: 0x6b43c0
+int32_t PhysicsVehicleLinearCastWheelCollide::vslot_13_wheelCollideCallback(const void *vehicleInstance, uint8_t wheelIndex, void *collisionOutput) {
+    (void)vehicleInstance;
+    auto *const outWords = static_cast<uint32_t *>(collisionOutput);
+    const uint8_t *const hitCollidable = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(outWords[9]));
+    if (hitCollidable == nullptr)
+        return 0;
+
+    // Extract leaf shape key from the contact shape-key hierarchy (+0x28..).
+    uint32_t shapeKey = outWords[10];
+    if (shapeKey != 0xFFFFFFFFu) {
+        int32_t keyIdx = 0;
+        while (outWords[keyIdx + 11] != 0xFFFFFFFFu) {
+            ++keyIdx;
+        }
+        shapeKey = outWords[keyIdx + 10];
+    }
+
+    constexpr uint8_t kShapeTypeStaticCompound = 16;
+    constexpr uint8_t kShapeTypeBvCompressedMesh = 17;
+
+    const uint8_t *shape = *reinterpret_cast<const uint8_t *const *>(hitCollidable + 0x10);
+    const uint8_t rootShapeType = shape[0x08];
+    if (rootShapeType == kShapeTypeStaticCompound) {
+        while (shapeKey != 0xFFFFFFFFu && shape != nullptr && shape[0x08] == kShapeTypeStaticCompound) {
+            // Explicit int8_t: x86 uses movsx on hkpStaticCompoundShape::m_numBitsForChildShapeKey (+0x18).
+            const int8_t shift = *reinterpret_cast<const int8_t *>(shape + 0x18);
+            const uint32_t mask = *reinterpret_cast<const uint32_t *>(shape + 0x1c);
+            const int32_t childIdx = static_cast<int32_t>(shapeKey >> (static_cast<uint8_t>(shift) & 31u));
+            shapeKey &= mask;
+            const int32_t numInstances = *reinterpret_cast<const int32_t *>(shape + 0x24);
+            if (childIdx < 0 || childIdx >= numInstances) {
+                shape = nullptr;
+            } else {
+                const uint8_t *const instances = *reinterpret_cast<const uint8_t *const *>(shape + 0x20);
+                shape = *reinterpret_cast<const uint8_t *const *>(instances + (static_cast<uintptr_t>(childIdx) << 6) + 0x30);
+            }
+        }
+        if (shape == nullptr)
+            return 0;
+    }
+
+    const int32_t materialId = (shape[0x08] == kShapeTypeBvCompressedMesh)
+        ? g4_hkpBvCompressedMeshShape_getPrimitiveUserData(shape, shapeKey)
+        : *reinterpret_cast<const int32_t *>(shape + 0x0c);
+
+    if (materialId >= 0) {
+        float friction = 0.0f;
+        std::memcpy(&friction, &outWords[8], sizeof(friction));
+        uint8_t *const ownerBody = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(m_data_74[0])); // +0x74
+        if (wheelIndex <= 15u) {
+            *reinterpret_cast<int32_t *>(ownerBody + 4 * wheelIndex + 0x5c) = materialId;
+            void *const frictionCallback = *reinterpret_cast<void **>(ownerBody + 0xd8);
+            // Slot [0] is PhysicsVehicleWheelFrictionCallback::WheelFrictionCallback (virtual double ABI on ARM32).
+            const float callbackFriction = static_cast<float>(
+                G4_VCALL<double>(frictionCallback, 0, static_cast<uint32_t>(wheelIndex), materialId, friction));
+            constexpr float kMaxCustomWheelFriction = 10.0f;
+            if (callbackFriction >= 0.0f && callbackFriction < kMaxCustomWheelFriction) {
+                friction = callbackFriction;
+            }
+        }
+        std::memcpy(&outWords[8], &friction, sizeof(friction));
+    }
     return 0;
 }
 
@@ -404,10 +1080,13 @@ int32_t PhysicsHavokWorldBorder::vslot_05_maxPositionExceededCallback(void *a0) 
 }
 
 // 13. WaterTriggerVolume (_ZTV 0x2055140, 168B)
+// Binary VA: 0x6b1f00 (D1) / 0x6b2960 (D0)
 WaterTriggerVolume::~WaterTriggerVolume() = default;
-int32_t WaterTriggerVolume::vslot_05_triggerEventCallback(void *a0, int32_t a1) {
-    return g4_kfn_6b38b0(this, a0, static_cast<int8_t>(a1));
+// Binary VA: 0x6b38b0
+int32_t WaterTriggerVolume::vslot_05_triggerEventCallback(void *rigidBody, int32_t eventType) {
+    return g4_kfn_6b38b0(this, rigidBody, static_cast<int8_t>(eventType));
 }
+// Binary VA: 0x6b1fc0 (Thn16: 0x6b1fb0)
 void WaterTriggerVolume::entityShapeSetCallback(void *entity) {
     g4_kfn_6b1fc0(this, entity);
 }
@@ -427,31 +1106,46 @@ PhysicsHavokRayHitCollector::~PhysicsHavokRayHitCollector() {
 }
 
 // 16. PhysicsVehicleBrake (_ZTV 0x20558e0, 32B)
+// Binary VA: 0x6d26b0 (D1) / 0x6d33d0 (D0)
 PhysicsVehicleBrake::~PhysicsVehicleBrake() = default;
-int32_t PhysicsVehicleBrake::vslot_05_calcBreakingInfo(float a0, const void *a1, const void *a2, void *a3) {
-    return g4_kfn_6bca10(this, a0, a1, a2, a3);
+// Binary VA: 0x6bca10
+int32_t PhysicsVehicleBrake::vslot_05_calcBreakingInfo(float deltaTime, const void *vehicleInstance, const void *driverInput, void *breakingOutput) {
+    return g4_kfn_6bca10(this, deltaTime, vehicleInstance, driverInput, breakingOutput);
 }
 
 // 17. PhysicsHavokBodyAction (_ZTV 0x2057820, 104B)
+// Binary VA: 0x6bac30 (D1) / 0x6bbc70 (D0)
 PhysicsHavokBodyAction::~PhysicsHavokBodyAction() = default;
-int32_t PhysicsHavokBodyAction::vslot_05_applyAction(const void *a0) { return g4_kfn_6ba9e0(this, a0); }
-int32_t PhysicsHavokBodyAction::vslot_08_entityRemovedCallback(void *a0) { return g4_kfn_6baad0(this, a0); }
-int32_t PhysicsHavokBodyAction::vslot_09_clone(const void *a0, const void *) const { return static_cast<int32_t>(g4_kfn_6bbd60(this, a0)); }
+// Binary VA: 0x6ba9e0
+int32_t PhysicsHavokBodyAction::vslot_05_applyAction(const void *stepInfo) { return g4_kfn_6ba9e0(this, stepInfo); }
+// Binary VA: 0x6baad0 (Thn28: 0x6baac0)
+int32_t PhysicsHavokBodyAction::vslot_08_entityRemovedCallback(void *entity) { return g4_kfn_6baad0(this, entity); }
+// Binary VA: 0x6bbd60
+int32_t PhysicsHavokBodyAction::vslot_09_clone(const void *newEntities, const void *) const { return static_cast<int32_t>(g4_kfn_6bbd60(this, newEntities)); }
+// Binary VA: 0x6bb390 (Thn28: 0x6bb380)
 void PhysicsHavokBodyAction::entityAddedCallback(void *entity) { g4_kfn_6bb390(this, entity); }
-void * PhysicsHavokBodyAction::vslot_11(void *a0) { return g4_kfn_6bb7b0(this, a0); }
+// Binary VA: 0x6bb7b0
+void * PhysicsHavokBodyAction::vslot_11(void *world) { return g4_kfn_6bb7b0(this, world); }
+// Binary VA: 0x6bb770
 void * PhysicsHavokBodyAction::vslot_12() { return g4_kfn_6bb770(this); }
+// Binary VA: 0x6bb700
 int32_t PhysicsHavokBodyAction::vslot_13() { return g4_kfn_6bb700(this); }
-int32_t PhysicsHavokBodyAction::vslot_14() { return g4_rec_6baf00(this); }
+// Binary VA: 0x6baf00
+int32_t PhysicsHavokBodyAction::vslot_14() { return g4_kfn_6baf00(this); }
 
 // 18. PhysicsHavokBuoyancyAction (_ZTV 0x20578a0, 92B)
+// Binary VA: 0x6d34a0 (D1) / 0x6d3600 (D0)
 PhysicsHavokBuoyancyAction::~PhysicsHavokBuoyancyAction() {
     // Split derived-only cleanup: C++ chains ~hkpEntityListener and ~hkpUnaryAction once
     hkHeapArrayDestroy(&m_arr_34, 32);
     hkHeapArrayDestroy(&m_arr_28, 16);
 }
-int32_t PhysicsHavokBuoyancyAction::vslot_05_applyAction(const void *a0) { return g4_rec_6bf040(this, a0); }
+// Binary VA: 0x6bf040 — PhysicsHavokBuoyancyAction::vslot_05_applyAction is defined in PhysicsHavokBuoyancyAction.cpp.
+// Binary VA: 0x6d3230
 int32_t PhysicsHavokBuoyancyAction::vslot_09_clone(const void *, const void *) const { return g4_kfn_6d3230(); }
+// Binary VA: 0x6bb330 (Thn28: 0x6bb320)
 void PhysicsHavokBuoyancyAction::entityAddedCallback(void *entity) { g4_kfn_6bb330(this, entity); }
+// Binary VA: 0x6bceb0 (Thn28: 0x6bcea0)
 void PhysicsHavokBuoyancyAction::entityDeletedCallback(void *) { g4_kfn_6bceb0(this); }
 
 // 19. PhysicsIgnoreBodyRayHitCollector (_ZTV 0x2055328, 20B)

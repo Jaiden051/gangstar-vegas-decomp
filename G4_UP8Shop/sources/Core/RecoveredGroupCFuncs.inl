@@ -703,10 +703,11 @@ int sub_6C13B0(uint32_t *a1, const void *a2_raw)
   return v2;
 }
 
-// Group C [sub_939820] (VA 0x939820) | bad sp value at call has been detected, the output may be wrong!
+// Group C [sub_939820] (VA 0x939820) — forwards to migrated Airplane::UpdateVFX in AirVehicles.cpp
+extern "C" void g4w3b_939820(void *self, int32_t flag);
 void sub_939820(g4_cxa_guard_t *a1, char a2)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_939820)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
+  g4w3b_939820(static_cast<void *>(a1), static_cast<int32_t>(a2));
 }
 
 // Group C [sub_63B030] (VA 0x63b030)

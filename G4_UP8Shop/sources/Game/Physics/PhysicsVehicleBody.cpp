@@ -12,29 +12,213 @@
 #include "Game/Physics/Havok/TU07_HavokVehicleAndBuoyancy.h"
 #include <new>
 
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
-
-extern "C" int32_t g4r_657dc0(uint32_t *g4p_a1);
-extern "C" int32_t g4r_68d170(int32_t *g4p_a1, int32_t g4p_a2);
-extern "C" int32_t g4r_65a970(float *g4p_a1, float g4p_a2);
-extern "C" int32_t g4r_65a110(float *g4p_a1, int32_t g4p_a2);
-extern "C" int32_t g4r_6a22c0(uint32_t *g4p_a2, const void *g4p_arg4);
-extern "C" uint32_t *g4r_6a47a0(float *g4p_a1, float g4p_a2);
-extern "C" void g4r_65fbf0(void *g4p_a1, int32_t g4p_a2);
-extern "C" int32_t *g4r_673190(int32_t *g4p_a1, float g4p_a2);
-extern "C" int32_t g4r_6bc160(float *g4p_a1, float g4p_a2);
-extern "C" int32_t g4r_6c1100(uint32_t *g4p_a1, const void *g4p_a2);
-extern "C" int32_t g4r_6b3b30(void *g4p_a1, int32_t g4p_arg4, const void *g4p_a2);
-extern "C" int32_t g4r_6b2dc0(void *g4p_a1, void *g4p_a2);
-extern "C" int32_t g4r_688c50(const void *g4p_a1);
 
 // Direct typed declaration resolving to `_Z10sub_6C13B0Pji` in Core/RecoveredDecompFuncs.inl
 // (bypasses DFD's variadic `int sub_6C13B0(...)` declaration).
 extern int sub_6C13B0(uint32_t *a1, const void *a2);
 
 namespace {
+
+// Exact v1.8.2f .rodata constants (libGangstar4.so)
+constexpr uint32_t kGravityZCmPerSec2Bits = 0xc4754001u; // -981.00006f cm/s^2
+constexpr float    kKmhToMph              = 0.62150407f;
+constexpr float    kPi                    = 3.14159274f;
+constexpr float    kHalfPi                = 1.57079637f;
+
+// ----------------------------------------------------------------------------
+// Local Layout-Verified View Structs (v1.8.2f x86 ground truth)
+// ----------------------------------------------------------------------------
+
+// Companion config structs for LandingGear (spec.md §0B).
+struct LandingGearWheelExtraView {
+    float   m_wheelRadiusCm;
+    bool    m_flag04;
+    uint8_t m_pad05[3];
+};
+static_assert(sizeof(LandingGearWheelExtraView) == 0x08, "LandingGearWheelExtraView size mismatch");
+
+struct LandingGearCommonInfoView {
+    int32_t                   m_numWheels;       // +0x00 (0 means default 16)
+    float                     m_params04[16];    // +0x04..+0x43
+    LandingGearWheelExtraView m_wheelExtra[16];  // +0x44..+0xc3
+};
+static_assert(sizeof(LandingGearCommonInfoView) == 0xc4, "LandingGearCommonInfoView size mismatch");
+
+struct LandingGearWheelConfigView {
+    G4Vec3f  m_hardpointCm;        // +0x00..+0x0b
+    G4Vec3f  m_suspensionDir;      // +0x0c..+0x17
+    float    m_suspensionLengthCm; // +0x18
+    uint32_t m_field1C;            // +0x1c
+    uint32_t m_field20;            // +0x20
+    uint32_t m_field24;            // +0x24
+};
+static_assert(sizeof(LandingGearWheelConfigView) == 0x28, "LandingGearWheelConfigView size mismatch");
+
+struct LandingGearWheelStateView {
+    G4Vec3f  m_vec00;              // +0x00..+0x0b
+    G4Vec3f  m_vec0C;              // +0x0c..+0x17
+    uint32_t m_field18;            // +0x18
+    uint32_t m_collideBodyHandle;  // +0x1c (G4Handle<PhysicsBody>)
+    G4Vec3f  m_vec20;              // +0x20..+0x2b
+    G4Vec3f  m_vec2C;              // +0x2c..+0x37
+    float    m_suspensionLength;   // +0x38
+    G4Vec3f  m_suspensionAxis;     // +0x3c..+0x47
+    G4Vec3f  m_spinAxis;           // +0x48..+0x53
+    G4Quatf  m_baseOrientation;    // +0x54..+0x63
+    float    m_float64[2];         // +0x64..+0x6b
+    float    m_spinAngle;          // +0x6c
+    float    m_float70[2];         // +0x70..+0x77
+};
+static_assert(sizeof(LandingGearWheelStateView) == 0x78, "LandingGearWheelStateView size mismatch");
+
+// Non-polymorphic LandingGear object allocated at 0x7e8 B (spec.md §0B + 0x673190).
+struct LandingGearView {
+    PhysicsBody                *m_ownerBody;          // +0x000
+    LandingGearCommonInfoView  *m_commonInfo;         // +0x004
+    G4DriverInputInfoRaw       *m_driverInput;        // +0x008
+    LandingGearWheelConfigView *m_wheelConfigs;       // +0x00c
+    LandingGearWheelStateView   m_wheels[16];         // +0x010..+0x78f
+    int32_t                     m_state790;           // +0x790
+    uint32_t                    m_field794;           // +0x794
+    uint32_t                    m_block798[16];       // +0x798..+0x7d7
+    uint8_t                     m_wheelHandbrake[16]; // +0x7d8..+0x7e7 (copied from driver handbrake in 0x673190)
+};
+static_assert(sizeof(LandingGearView) == 0x7e8, "LandingGearView size mismatch");
+static_assert(offsetof(LandingGearView, m_wheels) == 0x010, "LandingGearView::m_wheels offset mismatch");
+static_assert(offsetof(LandingGearView, m_state790) == 0x790, "LandingGearView::m_state790 offset mismatch");
+static_assert(offsetof(LandingGearView, m_wheelHandbrake) == 0x7d8, "LandingGearView::m_wheelHandbrake offset mismatch");
+
+// 44-byte per-wheel raycast contact scratch entry used by VTOL/Airplane stepAction.
+struct LandingGearWheelContactView {
+    uint32_t m_bodyHandle;  // +0x00 (G4Handle<PhysicsBody>, released via sub_67E990)
+    float    m_vec04[3];    // +0x04..+0x0f
+    uint32_t m_vec10[3];    // +0x10..+0x1b
+    uint32_t m_fields1C[4]; // +0x1c..+0x2b
+};
+static_assert(sizeof(LandingGearWheelContactView) == 0x2c, "LandingGearWheelContactView size mismatch");
+
+// PhysicsMotoBodyCInfo full 0x844-byte layout (spec.md §0A).
+struct PhysicsMotoBodyCInfoView {
+    uint8_t m_base[0x838];                // +0x000..+0x837
+    float   m_centerOfMassNormalOffset;   // +0x838 (init 0.0f, *100 in sub_660530)
+    float   m_centerOfMassFallingOffset;  // +0x83c (XML "CenterOfMassFallingOffset")
+    float   m_centerOfMassToppledOffset;  // +0x840 (XML "CenterOfMassToppledOffset")
+};
+static_assert(sizeof(PhysicsMotoBodyCInfoView) == 0x844, "PhysicsMotoBodyCInfoView size mismatch");
+static_assert(offsetof(PhysicsMotoBodyCInfoView, m_centerOfMassNormalOffset) == 0x838, "PhysicsMotoBodyCInfoView::m_centerOfMassNormalOffset");
+static_assert(offsetof(PhysicsMotoBodyCInfoView, m_centerOfMassFallingOffset) == 0x83c, "PhysicsMotoBodyCInfoView::m_centerOfMassFallingOffset");
+static_assert(offsetof(PhysicsMotoBodyCInfoView, m_centerOfMassToppledOffset) == 0x840, "PhysicsMotoBodyCInfoView::m_centerOfMassToppledOffset");
+
+// Vehicle CInfo field view used by PhysicsHavokMotoBody::updateVehicleBodyInfo (0x6b3b30)
+// and PhysicsHavokCarBody::Create (0x6bbb20).
+struct PhysicsVehicleBodyCInfoView {
+    uint8_t  m_pad000[0x388];   // +0x000..+0x387
+    uint32_t m_engineMaxTorque; // +0x388 (+904)
+    float    m_minRpm;          // +0x38c (+908)
+    uint32_t m_pad390;          // +0x390
+    float    m_maxRpm;          // +0x394 (+916)
+    uint8_t  m_pad398[0x18];    // +0x398..+0x3af
+    int32_t  m_numGears;        // +0x3b0 (+944)
+    uint8_t  m_pad3B4[0x0c];    // +0x3b4..+0x3bf
+    float    m_gearRatios[16];  // +0x3c0..+0x3ff (+960)
+    uint8_t  m_pad400[0x34];    // +0x400..+0x433
+    float    m_topSpeedKmh;     // +0x434 (+1076)
+    float    m_wheelRadius;     // +0x438 (+1080)
+    float    m_maxRpmTrans;     // +0x43c (+1084)
+    uint8_t  m_pad440[0x380];   // +0x440..+0x7bf
+    float    m_carAirDamping;   // +0x7c0 (+1984)
+    float    m_carAirRighting;  // +0x7c4 (+1988)
+};
+static_assert(offsetof(PhysicsVehicleBodyCInfoView, m_engineMaxTorque) == 0x388, "PhysicsVehicleBodyCInfoView::m_engineMaxTorque");
+static_assert(offsetof(PhysicsVehicleBodyCInfoView, m_numGears) == 0x3b0, "PhysicsVehicleBodyCInfoView::m_numGears");
+static_assert(offsetof(PhysicsVehicleBodyCInfoView, m_gearRatios) == 0x3c0, "PhysicsVehicleBodyCInfoView::m_gearRatios");
+static_assert(offsetof(PhysicsVehicleBodyCInfoView, m_topSpeedKmh) == 0x434, "PhysicsVehicleBodyCInfoView::m_topSpeedKmh");
+static_assert(offsetof(PhysicsVehicleBodyCInfoView, m_carAirDamping) == 0x7c0, "PhysicsVehicleBodyCInfoView::m_carAirDamping");
+
+// Airplane CInfo field view used by PhysicsAirplaneBody::Create (0x6a22c0).
+struct PhysicsAirplaneBodyCInfoView {
+    uint8_t                    m_pad000[0x38c];          // +0x000..+0x38b
+    float                      m_minRpm;                 // +0x38c (+908)
+    uint32_t                   m_pad390;                 // +0x390
+    float                      m_maxRpm;                 // +0x394 (+916)
+    uint8_t                    m_pad398[0x9c];           // +0x398..+0x433
+    uint32_t                   m_topSpeedRaw;            // +0x434 (+1076)
+    uint8_t                    m_pad438[0x384];          // +0x438..+0x7bb
+    int32_t                    m_landingGearState;       // +0x7bc (+1980)
+    LandingGearCommonInfoView  m_landingGearCommon;      // +0x7c0..+0x883 (+1984, 0xc4 B)
+    LandingGearWheelConfigView m_landingGearWheels[16];  // +0x884..+0xb03 (+2180, 0x280 B)
+    uint8_t                    m_flyingStateInfo[0x74];  // +0xb04..+0xb77 (+2820, 116 B)
+    uint8_t                    m_onGroundStateInfo[0x2c];// +0xb78..+0xba3 (+2936, 44 B)
+    float                      m_rpmRampTime;            // +0xba4 (+2980)
+};
+static_assert(offsetof(PhysicsAirplaneBodyCInfoView, m_landingGearState) == 0x7bc, "PhysicsAirplaneBodyCInfoView::m_landingGearState");
+static_assert(offsetof(PhysicsAirplaneBodyCInfoView, m_landingGearCommon) == 0x7c0, "PhysicsAirplaneBodyCInfoView::m_landingGearCommon");
+static_assert(offsetof(PhysicsAirplaneBodyCInfoView, m_landingGearWheels) == 0x884, "PhysicsAirplaneBodyCInfoView::m_landingGearWheels");
+static_assert(offsetof(PhysicsAirplaneBodyCInfoView, m_flyingStateInfo) == 0xb04, "PhysicsAirplaneBodyCInfoView::m_flyingStateInfo");
+static_assert(offsetof(PhysicsAirplaneBodyCInfoView, m_onGroundStateInfo) == 0xb78, "PhysicsAirplaneBodyCInfoView::m_onGroundStateInfo");
+static_assert(offsetof(PhysicsAirplaneBodyCInfoView, m_rpmRampTime) == 0xba4, "PhysicsAirplaneBodyCInfoView::m_rpmRampTime");
+
+// 20-byte countdown timer allocated via opNew(0x14) in PhysicsHelicopterBody::stepAction.
+struct HeliGraceTimer {
+    float remaining;      // +0x00
+    float prevRemaining;  // +0x04
+    float duration;       // +0x08
+    float delta;          // +0x0c
+    float deltaRemaining; // +0x10
+};
+static_assert(sizeof(HeliGraceTimer) == 0x14, "HeliGraceTimer size mismatch");
+
+// Minimal Havok array / collision / mass-properties views for Havok SDK interop.
+template <typename T>
+struct HkArrayRaw {
+    T      *m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
+};
+static_assert(sizeof(HkArrayRaw<uint16_t>) == 0x0c, "HkArrayRaw size mismatch");
+
+struct HkAgentEntryRaw {
+    uint32_t  m_pad00[2];    // +0x00..+0x07
+    uint32_t *m_contactMgr;  // +0x08
+    uint32_t  m_pad0C;       // +0x0c
+    uint8_t  *m_collidableA; // +0x10
+    uint8_t  *m_collidableB; // +0x14
+};
+
+struct HkCollisionEntryRaw {
+    HkAgentEntryRaw *m_agentEntry; // +0x00
+    void            *m_partner;    // +0x04
+};
+static_assert(sizeof(HkCollisionEntryRaw) == 0x08, "HkCollisionEntryRaw size mismatch");
+
+struct alignas(16) HkMassPropertiesRaw {
+    float    m_volume;           // +0x00
+    float    m_mass;             // +0x04
+    uint32_t m_pad08[2];         // +0x08..+0x0f
+    float    m_centerOfMass[4];  // +0x10..+0x1f
+    float    m_inertiaTensor[12];// +0x20..+0x4f (hkMatrix3f, 48 B)
+};
+static_assert(sizeof(HkMassPropertiesRaw) == 0x50, "HkMassPropertiesRaw size mismatch");
+static_assert(offsetof(HkMassPropertiesRaw, m_inertiaTensor) == 0x20, "HkMassPropertiesRaw::m_inertiaTensor offset mismatch");
+
+void *hkRouterAlloc(int32_t size)
+{
+    const uintptr_t addr = reinterpret_cast<uintptr_t>(
+        _emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
+    uint32_t *const heap = *reinterpret_cast<uint32_t **>(*reinterpret_cast<uint32_t *>(addr) + 44);
+    return G4_VCALL<void *>(heap, 8, size);
+}
+
+uint8_t *adjustVirtualBase(uint32_t *vbasePtr, uint32_t vcallNegOffset)
+{
+    const int32_t delta = *reinterpret_cast<const int32_t *>(
+        static_cast<uintptr_t>(*vbasePtr - vcallNegOffset));
+    return reinterpret_cast<uint8_t *>(vbasePtr) + delta;
+}
 
 void hkRouterFree(void *ptr, int32_t size)
 {
@@ -44,6 +228,19 @@ void hkRouterFree(void *ptr, int32_t size)
         _emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
     uint32_t *const heap = *reinterpret_cast<uint32_t **>(*reinterpret_cast<uint32_t *>(addr) + 44);
     G4_VCALL<void>(heap, 12, ptr, size);
+}
+
+template <typename T>
+void freeHkArray(HkArrayRaw<T> &arr)
+{
+    arr.m_size = 0;
+    if (arr.m_capacityAndFlags >= 0)
+    {
+        const int32_t byteSize = static_cast<int32_t>(sizeof(T)) * (arr.m_capacityAndFlags & 0x3FFFFFFF);
+        G4_VCALL<void>(&hkContainerHeapAllocator::s_alloc, 20, arr.m_data, byteSize);
+    }
+    arr.m_data = nullptr;
+    arr.m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 
 void releaseHkAction(void *&actionPtr)
@@ -57,11 +254,116 @@ void releaseHkAction(void *&actionPtr)
     }
 }
 
-int32_t floatBits(float v)
+uint32_t floatBits(float v)
 {
-    int32_t bits = 0;
+    uint32_t bits = 0;
     std::memcpy(&bits, &v, sizeof(bits));
     return bits;
+}
+
+float floatFromBits(uint32_t bits)
+{
+    float v = 0.0f;
+    std::memcpy(&v, &bits, sizeof(v));
+    return v;
+}
+
+float clampFloat(float v, float lo, float hi)
+{
+    if (v < lo)
+        return lo;
+    if (v > hi)
+        return hi;
+    return v;
+}
+
+float vec3Length(const G4Vec3f &v)
+{
+    return std::sqrt(v.x * v.x + v.y * v.y + v.z * v.z);
+}
+
+float vec3Dist(const G4Vec3f &a, const G4Vec3f &b)
+{
+    const float dx = a.x - b.x;
+    const float dy = a.y - b.y;
+    const float dz = a.z - b.z;
+    return std::sqrt(dx * dx + dy * dy + dz * dz);
+}
+
+G4Vec3f readVec3FromU32(const uint32_t src[3])
+{
+    G4Vec3f out{};
+    std::memcpy(&out, src, sizeof(out));
+    return out;
+}
+
+void writeVec3ToU32(uint32_t dst[3], const G4Vec3f &v)
+{
+    std::memcpy(dst, &v, sizeof(v));
+}
+
+// Original v1.8.2f behavior: when |vel - prevVel| > maxDelta, scales `vel` directly
+// by `maxDelta / delta` (or snaps to `prevVel` when preservePrevIfTiny && |vel| < 0.01f).
+void clampAngularVelocityDelta(G4Vec3f &vel, const G4Vec3f &prevVel, float maxDelta, bool preservePrevIfTiny)
+{
+    const float delta = vec3Dist(prevVel, vel);
+    if (delta > maxDelta)
+    {
+        if (preservePrevIfTiny && vec3Length(vel) < 0.01f)
+        {
+            vel = prevVel;
+        }
+        else
+        {
+            const float scale = maxDelta / delta;
+            vel.x *= scale;
+            vel.y *= scale;
+            vel.z *= scale;
+        }
+    }
+}
+
+void populateContextInputBase(
+    PhysicsContextInput &in,
+    const PhysicsBody &body,
+    float dt,
+    G4DriverInputInfoRaw *driverInput)
+{
+    const G4Vec3f linVel = body.getLinearVelocity();
+    in.m_inputVecs08[0] = linVel.x;
+    in.m_inputVecs08[1] = linVel.y;
+    in.m_inputVecs08[2] = linVel.z;
+
+    const G4Vec3f angVel = body.getAngularVelocity();
+    in.m_inputVecs08[3] = angVel.x;
+    in.m_inputVecs08[4] = angVel.y;
+    in.m_inputVecs08[5] = angVel.z;
+    in.m_inputVecs08[6] = dt;
+
+    const G4Vec3f pos = body.getPosition();
+    in.m_inputVecs08[7] = pos.x;
+    in.m_inputVecs08[8] = pos.y;
+    in.m_inputVecs08[9] = pos.z;
+
+    const G4Quatf rot = body.getRotation();
+    in.m_inputVecs08[10] = rot.x;
+    in.m_inputVecs08[11] = rot.y;
+    in.m_inputVecs08[12] = rot.z;
+    in.m_inputVecs08[13] = rot.w;
+
+    in.m_transform = body.getTransform();
+    in.m_body = reinterpret_cast<PhysicsBody *>(driverInput);
+}
+
+void copyContextInputBase(PhysicsContextInput &dst, const PhysicsContextInput &src)
+{
+    dst.m_stateType = src.m_stateType;
+    std::memcpy(dst.m_inputVecs08, src.m_inputVecs08, sizeof(dst.m_inputVecs08));
+    dst.m_transform = src.m_transform;
+    dst.m_flag80 = src.m_flag80;
+    dst.m_flag81 = src.m_flag81;
+    dst.m_stateInfo = src.m_stateInfo;
+    dst.m_body = src.m_body;
 }
 
 void initDriverInput(G4DriverInputInfoRaw &d)
@@ -128,11 +430,18 @@ PhysicsBody *PhysicsVehicleBody::getBodyPart(uint32_t /*part*/)
     return nullptr;
 }
 
-// Binary VA: 0x657dc0 [g4r]
+// Binary VA: 0x657dc0
 bool PhysicsVehicleBody::isInDeepWater() const
 {
-    return static_cast<uint8_t>(g4r_657dc0(
-        reinterpret_cast<uint32_t *>(const_cast<PhysicsVehicleBody *>(this)))) != 0;
+    const G4AABBox3Df aabb = getAabb(false);
+    if (m_waterEnv != nullptr && getPropertyInt(1, 0) != 0)
+    {
+        const float waterLevelCm = static_cast<float>(getPropertyReal(2, 0.0f)) * 100.0f;
+        const float depthThresholdCm =
+            *reinterpret_cast<const float *>(reinterpret_cast<const uint8_t *>(m_waterEnv) + 0x18);
+        return std::fabs(waterLevelCm - aabb.minEdge.z) > depthThresholdCm;
+    }
+    return false;
 }
 
 // Binary VA: 0x657d90
@@ -352,10 +661,61 @@ bool PhysicsBoatBody::Create(const PhysicsBodyCInfo &info)
         &info)) != 0;
 }
 
-// Binary VA: 0x68d170 [g4r]
+// Binary VA: 0x68d170
 void PhysicsBoatBody::stepAction(float dt)
 {
-    g4r_68d170(reinterpret_cast<int32_t *>(this), floatBits(dt));
+    PhysicsBoatContextInput ctxIn;
+    PhysicsBoatContextOutput ctxOut;
+
+    populateContextInputBase(ctxIn, *this, dt, &m_driverInput);
+    ctxIn.m_boatMass8C = static_cast<float>(getMass());
+    ctxIn.m_boatField90 = m_boatFields3C[3];
+
+    const PhysicsStateType currentState = m_context->m_currentState;
+    if (currentState == 22)
+    {
+        ctxIn.m_stateInfo = reinterpret_cast<PhysicsStateInfo *>(static_cast<uintptr_t>(m_boatFields3C[0]));
+    }
+    else if (currentState == 23)
+    {
+        ctxIn.m_stateInfo = reinterpret_cast<PhysicsStateInfo *>(static_cast<uintptr_t>(m_boatFields3C[1]));
+    }
+    else
+    {
+        ctxIn.m_stateInfo = nullptr;
+    }
+
+    ctxIn.m_stateType = static_cast<PhysicsStateType>(24);
+    const bool hasDriver = m_driverInput.m_hasDriver;
+    if (getTransform().m[10] >= 0.2f)
+    {
+        if (getPropertyInt(1, 0) != 0 && getTransform().m[10] >= -0.2f)
+        {
+            ctxIn.m_stateType = static_cast<PhysicsStateType>(22);
+        }
+        else if (isChassisTouchingGround())
+        {
+            ctxIn.m_stateType = static_cast<PhysicsStateType>(21);
+        }
+        else if (hasDriver)
+        {
+            ctxIn.m_stateType = static_cast<PhysicsStateType>(23);
+        }
+    }
+
+    m_context->update(ctxIn, ctxOut);
+    if (ctxOut.isValid())
+    {
+        setLinearVelocity(ctxOut.m_linearVel);
+        setAngularVelocity(ctxOut.m_angularVel);
+        const G4Vec3f linImpulse{ ctxOut.m_boatOut1C[0], ctxOut.m_boatOut1C[1], ctxOut.m_boatOut1C[2] };
+        const G4Vec3f angImpulse{ ctxOut.m_boatOut1C[3], ctxOut.m_boatOut1C[4], ctxOut.m_boatOut1C[5] };
+        applyLinearImpulse(linImpulse);
+        applyAngularImpulse(angImpulse);
+
+        const G4Vec3f boatTail{ ctxOut.m_boatOut1C[6], ctxOut.m_boatOut1C[7], ctxOut.m_boatOut1C[8] };
+        writeVec3ToU32(&m_boatFields3C[2], boatTail);
+    }
 }
 
 // Binary VA: 0x6b1840
@@ -480,10 +840,127 @@ bool PhysicsHelicopterBody::Create(const PhysicsBodyCInfo &info)
         reinterpret_cast<uint32_t *>(const_cast<PhysicsBodyCInfo *>(&info)))) != 0;
 }
 
-// Binary VA: 0x65a970 [g4r]
+// Binary VA: 0x65a970
 void PhysicsHelicopterBody::stepAction(float dt)
 {
-    g4r_65a970(reinterpret_cast<float *>(this), dt);
+    PhysicsHelicopterContextInput ctxIn;
+    PhysicsHelicopterContextOutput ctxOut;
+
+    populateContextInputBase(ctxIn, *this, dt, &m_driverInput);
+    ctxIn.m_heliIn8C[0] = 0.0f;
+    ctxIn.m_heliIn8C[1] = 0.0f;
+    ctxIn.m_heliIn8C[2] = floatFromBits(kGravityZCmPerSec2Bits);
+
+    ctxIn.m_heliFlagA4 = isWheelTouchingGround();
+    ctxIn.m_heliFlagA5 = m_driverInput.m_hasDriver;
+
+    const G4Vec3f &frontDir = getFrontDirection();
+    ctxIn.m_heliIn8C[3] = frontDir.x;
+    ctxIn.m_heliIn8C[4] = frontDir.y;
+    ctxIn.m_heliIn8C[5] = frontDir.z;
+
+    const PhysicsStateType currentState = m_context->m_currentState;
+    if (currentState == 11)
+    {
+        ctxIn.m_stateInfo = reinterpret_cast<PhysicsStateInfo *>(static_cast<uintptr_t>(m_heliFields3C[1]));
+    }
+    else if (currentState == 12)
+    {
+        ctxIn.m_stateInfo = reinterpret_cast<PhysicsStateInfo *>(static_cast<uintptr_t>(m_heliFields3C[0]));
+    }
+    else
+    {
+        ctxIn.m_stateInfo = nullptr;
+    }
+
+    ctxIn.m_stateType = static_cast<PhysicsStateType>(13);
+    bool forceFalling = false;
+    float flipThreshold = -0.1f;
+    const bool alreadyFallingNoDriver = (m_context->m_currentState == 13 && !ctxIn.m_heliFlagA5);
+    const int bodyBase = static_cast<int>(reinterpret_cast<uintptr_t>(static_cast<PhysicsBody *>(this)));
+    const bool isFlipped = !alreadyFallingNoDriver
+        && sub_69FC70(bodyBase, &flipThreshold);
+
+    if (alreadyFallingNoDriver || isFlipped)
+    {
+        if (m_heliPtr44 != nullptr)
+        {
+            opDelete(m_heliPtr44);
+        }
+        m_heliPtr44 = nullptr;
+        forceFalling = true;
+    }
+    else
+    {
+        auto *timer = static_cast<HeliGraceTimer *>(m_heliPtr44);
+        if (m_context->m_currentState == 12 && !ctxIn.m_heliFlagA5 && timer == nullptr)
+        {
+            timer = reinterpret_cast<HeliGraceTimer *>(static_cast<uintptr_t>(opNew(sizeof(HeliGraceTimer))));
+            timer->remaining = 2.0f;
+            timer->prevRemaining = 2.0f;
+            timer->duration = 2.0f;
+            timer->delta = 0.0f;
+            timer->deltaRemaining = 0.0f;
+            m_heliPtr44 = timer;
+        }
+
+        if (timer != nullptr)
+        {
+            if (timer->remaining <= 0.0f)
+            {
+                opDelete(timer);
+                m_heliPtr44 = nullptr;
+                forceFalling = true;
+            }
+            else
+            {
+                timer->prevRemaining = timer->remaining;
+                float nextRemaining = timer->remaining - ctxIn.m_inputVecs08[6];
+                if (nextRemaining < 0.0f)
+                    nextRemaining = 0.0f;
+                timer->remaining = nextRemaining;
+
+                if (timer->delta != 0.0f)
+                {
+                    timer->remaining = nextRemaining + timer->delta;
+                    if ((timer->deltaRemaining >= 0.0f) == (timer->delta >= 0.0f))
+                    {
+                        timer->deltaRemaining -= timer->delta;
+                    }
+                    else
+                    {
+                        timer->delta = 0.0f;
+                        timer->deltaRemaining = 0.0f;
+                    }
+                }
+            }
+        }
+    }
+
+    if (!isInDeepWater() && !forceFalling)
+    {
+        const auto *flyingInfo = reinterpret_cast<const PhysicsHelicopterStateFlyingInfo *>(
+            static_cast<uintptr_t>(m_heliFields3C[0]));
+        if (flyingInfo->m_flag20 || !isWheelTouchingGround())
+        {
+            ctxIn.m_stateType = static_cast<PhysicsStateType>(12);
+        }
+        else
+        {
+            ctxIn.m_stateType = static_cast<PhysicsStateType>(11);
+        }
+    }
+
+    m_context->update(ctxIn, ctxOut);
+    if (ctxOut.isValid())
+    {
+        const G4Vec3f prevAngVel = readVec3FromU32(m_heliFields54);
+        clampAngularVelocityDelta(ctxOut.m_angularVel, prevAngVel, 0.1f, true);
+        writeVec3ToU32(m_heliFields54, ctxOut.m_angularVel);
+
+        setLinearVelocity(ctxOut.m_linearVel);
+        setAngularVelocity(ctxOut.m_angularVel);
+    }
 }
 
 // Binary VA: 0x67d7d0
@@ -633,10 +1110,107 @@ bool PhysicsJetpackBody::Create(const PhysicsBodyCInfo &info)
         &info)) != 0;
 }
 
-// Binary VA: 0x65a110 [g4r]
+// Binary VA: 0x65a110
 void PhysicsJetpackBody::stepAction(float dt)
 {
-    g4r_65a110(reinterpret_cast<float *>(this), floatBits(dt));
+    PhysicsJetpackContextInput ctxIn;
+    PhysicsJetpackContextOutput ctxOut;
+
+    const float rawAxis = m_driverInput.m_axis08;
+    const float axisScale = m_jetParam60;
+    const float normAxis = std::fabs(rawAxis) / axisScale;
+    if (normAxis < 1.0f)
+    {
+        const double normSign = (normAxis >= 0.0f) ? 1.0 : -1.0;
+        const float curved = static_cast<float>(
+            std::pow(static_cast<double>(std::fabs(normAxis)), 1.6180000305175781) * normSign);
+        const float inputSign = (rawAxis < 0.0f) ? -1.0f : 1.0f;
+        m_driverInput.m_axis08 = (curved * axisScale) * inputSign;
+    }
+
+    populateContextInputBase(ctxIn, *this, dt, &m_driverInput);
+    ctxIn.m_jetIn8C[0] = 0.0f;
+    ctxIn.m_jetIn8C[1] = 0.0f;
+    ctxIn.m_jetIn8C[2] = floatFromBits(kGravityZCmPerSec2Bits);
+    ctxIn.m_jetFlagA4 = isWheelTouchingGround();
+    ctxIn.m_jetFlagA5 = m_driverInput.m_hasDriver;
+
+    const G4Vec3f &frontDir = getFrontDirection();
+    ctxIn.m_jetIn8C[3] = frontDir.x;
+    ctxIn.m_jetIn8C[4] = frontDir.y;
+    ctxIn.m_jetIn8C[5] = frontDir.z;
+
+    if (m_driverInput.m_hasDriver && m_driverInput.m_flag26)
+    {
+        G4Vec3f fwdDir{};
+        G4Vec3f upDir{};
+        const int bodyBase = static_cast<int>(reinterpret_cast<uintptr_t>(static_cast<PhysicsBody *>(this)));
+        sub_69FE40(&fwdDir.x, bodyBase);
+        sub_69FCB0(&upDir.x, bodyBase);
+
+        const G4Vec3f targetPos = readVec3FromU32(m_driverInput.m_extra28);
+        const float toX = targetPos.x - ctxIn.m_inputVecs08[7];
+        const float toY = targetPos.y - ctxIn.m_inputVecs08[8];
+        const float toZ = targetPos.z - ctxIn.m_inputVecs08[9];
+
+        const float upDot = toX * upDir.x + toY * upDir.y + toZ * upDir.z;
+        float projX = toX - upDot * upDir.x;
+        float projY = toY - upDot * upDir.y;
+        float projZ = toZ - upDot * upDir.z;
+
+        const float lenSq = projX * projX + projY * projY + projZ * projZ;
+        if (lenSq != 0.0f)
+        {
+            const float invLen = 1.0f / std::sqrt(lenSq);
+            projX *= invLen;
+            projY *= invLen;
+            projZ *= invLen;
+        }
+
+        const float cosTheta = clampFloat(projX * fwdDir.x + projY * fwdDir.y + projZ * fwdDir.z, -1.0f, 1.0f);
+        const double unsignedAngle = std::acos(static_cast<double>(cosTheta));
+        const float crossDotUp =
+            (fwdDir.z * projY - projZ * fwdDir.y) * upDir.x +
+            (fwdDir.x * projZ - projX * fwdDir.z) * upDir.y +
+            (projX * fwdDir.y - projY * fwdDir.x) * upDir.z;
+        const double angleSign = (crossDotUp >= 0.0f) ? -1.0 : 1.0;
+        const float signedAngle = static_cast<float>(angleSign * unsignedAngle);
+
+        ctxIn.m_jetFlagA6 = (signedAngle > 0.78539717f) || (signedAngle < -0.47123793f);
+        ctxIn.m_jetMaxAngleAC = clampFloat(signedAngle + 0.78539819f, -kPi, kPi);
+        ctxIn.m_jetMinAngleA8 = clampFloat(signedAngle - 0.47123894f, -kPi, kPi);
+    }
+
+    const PhysicsStateType currentState = m_context->m_currentState;
+    if (currentState == 14)
+    {
+        ctxIn.m_stateInfo = reinterpret_cast<PhysicsStateInfo *>(static_cast<uintptr_t>(m_jetFields3C[1]));
+    }
+    else if (currentState == 15)
+    {
+        ctxIn.m_stateInfo = reinterpret_cast<PhysicsStateInfo *>(static_cast<uintptr_t>(m_jetFields3C[0]));
+    }
+    else
+    {
+        ctxIn.m_stateInfo = nullptr;
+    }
+
+    ctxIn.m_stateType = static_cast<PhysicsStateType>(ctxIn.m_jetFlagA5 ? 15 : 16);
+
+    G4Vec3f inAngVel{ ctxIn.m_inputVecs08[3], ctxIn.m_inputVecs08[4], ctxIn.m_inputVecs08[5] };
+    const G4Vec3f prevAngVel = readVec3FromU32(m_jetFields54);
+    clampAngularVelocityDelta(inAngVel, prevAngVel, 0.1f, true);
+    ctxIn.m_inputVecs08[3] = inAngVel.x;
+    ctxIn.m_inputVecs08[4] = inAngVel.y;
+    ctxIn.m_inputVecs08[5] = inAngVel.z;
+
+    m_context->update(ctxIn, ctxOut);
+    if (ctxOut.isValid())
+    {
+        setLinearVelocity(ctxOut.m_linearVel);
+        setAngularVelocity(ctxOut.m_angularVel);
+        writeVec3ToU32(m_jetFields54, ctxOut.m_angularVel);
+    }
 }
 
 // Binary VA: 0x67d880
@@ -810,11 +1384,13 @@ G4Vec3f PhysicsAirplaneBody::getWheelPosition(int32_t wheelIdx) const
 // Binary VA: 0x6857a0 (sret)
 G4Quatf PhysicsAirplaneBody::getWheelRotation(int32_t wheelIdx) const
 {
-    G4Quatf out{};
+    alignas(8) double alignedQuat[2]{};
     sub_6857A0(
-        reinterpret_cast<double *>(&out),
+        alignedQuat,
         this,
         wheelIdx);
+    G4Quatf out{};
+    std::memcpy(&out, alignedQuat, sizeof(out));
     return out;
 }
 
@@ -849,18 +1425,128 @@ bool PhysicsAirplaneBody::isChassisTouchingGround() const
     return false;
 }
 
-// Binary VA: 0x6a22c0 [g4r]
+// Binary VA: 0x6a22c0
+// Original v1.8.2f x86 copied the entire PhysicsAirplaneBodyCInfo by value into a local
+// stack frame before reading its fields; all sub-callees treat the fields as read-only.
 bool PhysicsAirplaneBody::Create(const PhysicsBodyCInfo &info)
 {
-    return static_cast<uint8_t>(g4r_6a22c0(
-        reinterpret_cast<uint32_t *>(this),
-        &info)) != 0;
+    const auto &airInfo = *reinterpret_cast<const PhysicsAirplaneBodyCInfoView *>(&info);
+
+    auto *gear = reinterpret_cast<LandingGearView *>(
+        static_cast<uintptr_t>(sub_4EBBF0(sizeof(LandingGearView), 1)));
+    sub_673DC0(
+        static_cast<int>(reinterpret_cast<uintptr_t>(gear)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(this)));
+    m_landingGear = gear;
+
+    sub_661D00(
+        static_cast<int>(reinterpret_cast<uintptr_t>(gear)),
+        const_cast<int *>(reinterpret_cast<const int *>(&airInfo.m_landingGearCommon)));
+    sub_662190(
+        static_cast<int>(reinterpret_cast<uintptr_t>(gear)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(airInfo.m_landingGearWheels)));
+    sub_6618A0(static_cast<int>(reinterpret_cast<uintptr_t>(gear)));
+    gear->m_state790 = airInfo.m_landingGearState;
+
+    m_minRpm = airInfo.m_minRpm;
+    m_maxRpm = airInfo.m_maxRpm;
+    m_rpmRampTime = airInfo.m_rpmRampTime;
+    m_airFields40[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(airInfo.m_onGroundStateInfo));
+    m_airFields40[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(airInfo.m_flyingStateInfo));
+    m_airFields4C[0] = airInfo.m_topSpeedRaw;
+
+    m_restitutionFactor = info.m_restitutionFactor;
+    m_absorptionFactor = info.m_absorptionFactor;
+    m_userData = info.m_userData;
+    m_bodyFlag4C = info.m_bodyFlag34;
+    return CreateCollision(info);
 }
 
-// Binary VA: 0x6a47a0 [g4r]
+// Binary VA: 0x6a47a0
 void PhysicsAirplaneBody::stepAction(float dt)
 {
-    g4r_6a47a0(reinterpret_cast<float *>(this), dt);
+    m_currentTime += dt;
+
+    PhysicsAirplaneContextInput ctxIn;
+    PhysicsAirplaneContextOutput ctxOut;
+
+    sub_6605D0(reinterpret_cast<uint32_t **>(m_landingGear));
+
+    LandingGearWheelContactView contacts[16];
+    for (int i = 0; i < 16; ++i)
+    {
+        sub_672490(reinterpret_cast<uint32_t *>(&contacts[i]));
+    }
+
+    float dtParam = dt;
+    sub_6725D0(
+        static_cast<int>(reinterpret_cast<uintptr_t>(m_landingGear)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(&dtParam)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(contacts)));
+    sub_672110(
+        static_cast<int>(reinterpret_cast<uintptr_t>(m_landingGear)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(&dtParam)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(contacts)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(ctxIn.m_airControlsA8)));
+
+    ctxIn.m_aeroData8C = m_landingGear;
+    populateContextInputBase(ctxIn, *this, dtParam, &m_driverInput);
+
+    ctxIn.m_airIn94[1] = 0.0f;
+    ctxIn.m_airIn94[2] = 0.0f;
+    ctxIn.m_airIn94[3] = floatFromBits(kGravityZCmPerSec2Bits);
+    ctxIn.m_airFlag91 = m_airFlag48;
+    ctxIn.m_airFlag90 = m_airFlag49;
+    ctxIn.m_airIn94[4] = floatFromBits(m_airFields4C[2]);
+
+    const PhysicsStateType currentState = m_context->m_currentState;
+    if (currentState == 8)
+    {
+        ctxIn.m_stateInfo = reinterpret_cast<PhysicsStateInfo *>(static_cast<uintptr_t>(m_airFields40[1]));
+    }
+    else if (currentState == 9)
+    {
+        ctxIn.m_stateInfo = reinterpret_cast<PhysicsStateInfo *>(static_cast<uintptr_t>(m_airFields40[0]));
+    }
+    else
+    {
+        ctxIn.m_stateInfo = nullptr;
+    }
+
+    const bool isAmphibiousInWater =
+        (floatFromBits(m_airFields4C[1]) != 0.0f) && (getPropertyInt(1, 0) != 0);
+    if (isWheelTouchingGround() || isAmphibiousInWater)
+    {
+        ctxIn.m_stateType = static_cast<PhysicsStateType>(m_driverInput.m_hasDriver ? 8 : 10);
+    }
+    else if (m_context->m_currentState == 10 && !m_driverInput.m_hasDriver)
+    {
+        ctxIn.m_stateType = static_cast<PhysicsStateType>(10);
+    }
+    else
+    {
+        ctxIn.m_stateType = static_cast<PhysicsStateType>(9);
+    }
+
+    m_context->update(ctxIn, ctxOut);
+    if (ctxOut.isValid())
+    {
+        const G4Vec3f prevAngVel = readVec3FromU32(&m_airFields4C[3]);
+        clampAngularVelocityDelta(ctxOut.m_angularVel, prevAngVel, 0.1f, false);
+        writeVec3ToU32(&m_airFields4C[3], ctxOut.m_angularVel);
+
+        setLinearVelocity(ctxOut.m_linearVel);
+        setAngularVelocity(ctxOut.m_angularVel);
+
+        m_airFields4C[2] = ctxOut.m_airOut1C;
+        m_airFlag48 = ctxOut.m_airFlag21;
+        m_airFlag49 = ctxOut.m_airFlag20;
+    }
+
+    for (int i = 15; i >= 0; --i)
+    {
+        sub_67E990(&contacts[i].m_bodyHandle, 0);
+    }
 }
 
 // Binary VA: 0x6b1780
@@ -1007,10 +1693,112 @@ bool PhysicsMotoBody::Create(const PhysicsBodyCInfo &info)
         &info)) != 0;
 }
 
-// Binary VA: 0x65fbf0 [g4r]
+// Binary VA: 0x65fbf0
 void PhysicsMotoBody::stepAction(float dt)
 {
-    g4r_65fbf0(this, floatBits(dt));
+    PhysicsBikeContextInput ctxIn;
+    PhysicsBikeContextOutput ctxOut;
+
+    populateContextInputBase(ctxIn, *this, dt, &m_driverInput);
+    ctxIn.m_bikeMass8C = static_cast<float>(getMass());
+
+    // Transfer suspension infos (8-byte elements) into ctxIn.m_wheelContacts.
+    const G4VectorRaw susp = getSuspensionInfos();
+    const size_t suspBytes =
+        static_cast<size_t>(static_cast<const uint8_t *>(susp.m_finish) - static_cast<const uint8_t *>(susp.m_start));
+    if (suspBytes > 0)
+    {
+        auto *buf = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(opNew(suspBytes)));
+        std::memcpy(buf, susp.m_start, suspBytes);
+        if (ctxIn.m_wheelContacts.m_start != nullptr)
+        {
+            opDelete(ctxIn.m_wheelContacts.m_start);
+        }
+        ctxIn.m_wheelContacts.m_start = buf;
+        ctxIn.m_wheelContacts.m_finish = buf + suspBytes;
+        ctxIn.m_wheelContacts.m_endOfStorage = buf + suspBytes;
+    }
+    if (susp.m_start != nullptr)
+    {
+        opDelete(susp.m_start);
+    }
+
+    ctxIn.m_bikeIn90[1] = floatFromBits(m_motoField64);
+    ctxIn.m_bikeIn90[2] = m_throttleScale;
+    const G4Vec3f prevMotoVec = readVec3FromU32(m_motoFields44);
+    ctxIn.m_bikeIn90[3] = prevMotoVec.x;
+    ctxIn.m_bikeIn90[4] = prevMotoVec.y;
+    ctxIn.m_bikeIn90[5] = prevMotoVec.z;
+    ctxIn.m_bikeFlagA8 = isWheelTouchingGround();
+    ctxIn.m_flag80 = m_driverInput.m_flag25;
+
+    const PhysicsStateType currentState = m_context->m_currentState;
+    if (currentState == 17)
+    {
+        ctxIn.m_stateInfo = static_cast<PhysicsStateInfo *>(const_cast<void *>(m_motoControllerCInfo));
+    }
+    else if (currentState == 19)
+    {
+        ctxIn.m_stateInfo = static_cast<PhysicsStateInfo *>(const_cast<void *>(m_motoStabilizerCInfo));
+    }
+    else
+    {
+        ctxIn.m_stateInfo = nullptr;
+    }
+
+    sub_65F690(reinterpret_cast<uint32_t *>(this), static_cast<int>(reinterpret_cast<uintptr_t>(&ctxIn)));
+    sub_65F980(static_cast<int>(reinterpret_cast<uintptr_t>(this)), static_cast<int>(reinterpret_cast<uintptr_t>(&ctxIn)));
+
+    m_context->update(ctxIn, ctxOut);
+    if (ctxOut.isValid())
+    {
+        m_motoFlag6C = m_driverInput.m_hasDriver && (m_motoFlag6C || ctxOut.m_bikeFlag34);
+
+        setLinearVelocity(ctxOut.m_linearVel);
+        setAngularVelocity(ctxOut.m_angularVel);
+        const G4Vec3f angImpulse{ ctxOut.m_bikeOut1C[0], ctxOut.m_bikeOut1C[1], ctxOut.m_bikeOut1C[2] };
+        applyAngularImpulse(angImpulse);
+
+        const G4Vec3f nextMotoVec{ ctxOut.m_bikeOut1C[3], ctxOut.m_bikeOut1C[4], ctxOut.m_bikeOut1C[5] };
+        writeVec3ToU32(m_motoFields44, nextMotoVec);
+
+        if (m_context->m_currentState == 20)
+        {
+            const int bodyBase = static_cast<int>(reinterpret_cast<uintptr_t>(static_cast<PhysicsBody *>(this)));
+            float fallingThreshold = 0.5f;
+            if (!sub_69FC70(bodyBase, &fallingThreshold) && m_motoField74 != 1)
+            {
+                sub_69B9D0();
+                G4Vec3f rightDir{};
+                sub_69FD60(&rightDir.x, bodyBase);
+                const float lateralOffset = (rightDir.z < 0.0f) ? -10.0f : 10.0f;
+                const G4Vec3f fallingCom{
+                    m_chassisCenterOfMassCm.x + lateralOffset,
+                    m_chassisCenterOfMassCm.y,
+                    m_chassisCenterOfMassCm.z + m_motoCInfoVec.y
+                };
+                setCenterOfMassLocal(fallingCom);
+                m_motoField74 = 1;
+            }
+
+            float toppledThreshold = 0.0f;
+            if (sub_69FC70(bodyBase, &toppledThreshold) && m_motoField74 != 2)
+            {
+                const G4Vec3f toppledCom{
+                    m_chassisCenterOfMassCm.x,
+                    m_chassisCenterOfMassCm.y,
+                    m_chassisCenterOfMassCm.z + m_motoCInfoVec.z
+                };
+                setCenterOfMassLocal(toppledCom);
+                m_motoField74 = 2;
+            }
+        }
+        else if (m_motoField74 != 0)
+        {
+            setCenterOfMassLocal(m_chassisCenterOfMassCm);
+            m_motoField74 = 0;
+        }
+    }
 }
 
 // ============================================================================
@@ -1190,10 +1978,245 @@ bool PhysicsVTOLBody::Create(const PhysicsBodyCInfo &info)
         reinterpret_cast<uint32_t *>(const_cast<PhysicsBodyCInfo *>(&info)))) != 0;
 }
 
-// Binary VA: 0x673190 [g4r]
+// Binary VA: 0x673190
 void PhysicsVTOLBody::stepAction(float dt)
 {
-    g4r_673190(reinterpret_cast<int32_t *>(this), dt);
+    m_currentTime += dt;
+
+    auto *gear = static_cast<LandingGearView *>(m_landingGear);
+    sub_6605D0(reinterpret_cast<uint32_t **>(gear));
+
+    LandingGearWheelContactView contacts[16]{};
+    for (int i = 0; i < 16; ++i)
+    {
+        contacts[i].m_bodyHandle = 0;
+        sub_67E990(&contacts[i].m_bodyHandle, 0);
+    }
+
+    float dtParam = dt;
+    sub_6725D0(
+        static_cast<int>(reinterpret_cast<uintptr_t>(gear)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(&dtParam)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(contacts)));
+
+    float gearControls[16]{};
+    sub_671F30(
+        static_cast<int>(reinterpret_cast<uintptr_t>(gear)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(&dtParam)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(contacts)));
+
+    const int32_t numWheels = (gear->m_commonInfo->m_numWheels != 0) ? gear->m_commonInfo->m_numWheels : 16;
+    for (int32_t i = 0; i < numWheels; ++i)
+    {
+        gear->m_wheelHandbrake[i] =
+            (gear->m_driverInput != nullptr && gear->m_driverInput->m_handbrake) ? 1u : 0u;
+    }
+
+    sub_6608F0(
+        static_cast<int>(reinterpret_cast<uintptr_t>(gear)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(&dtParam)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(contacts)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(gearControls)));
+
+    // Resolve VTOL mode transition (0 = Airplane, 1 = Helicopter).
+    int32_t activeMode = m_context->getStateMetaType();
+    int32_t &requestedMode = *reinterpret_cast<int32_t *>(&m_vtolFields40[0]);
+    float transitionTimer = floatFromBits(m_vtolFields40[5]);
+    PhysicsStateType forcedNextState = static_cast<PhysicsStateType>(25);
+
+    if (activeMode == 0 && requestedMode == 1)
+    {
+        const int32_t prevState = getPhysicsState();
+        activeMode = 1;
+        if (prevState == 10)
+            forcedNextState = static_cast<PhysicsStateType>(13);
+        else if (prevState == 9)
+            forcedNextState = static_cast<PhysicsStateType>(12);
+        else if (prevState == 8)
+            forcedNextState = static_cast<PhysicsStateType>(11);
+
+        if (transitionTimer > 0.0f)
+        {
+            m_vtolFlag59 = false;
+            transitionTimer -= dtParam;
+        }
+    }
+    else if (activeMode == 1 && requestedMode == 0)
+    {
+        const int32_t prevState = getPhysicsState();
+        if (prevState == 13)
+            forcedNextState = static_cast<PhysicsStateType>(10);
+        else if (prevState == 12)
+            forcedNextState = static_cast<PhysicsStateType>(9);
+        else if (prevState == 11)
+            forcedNextState = static_cast<PhysicsStateType>(8);
+
+        activeMode = 0;
+        m_vtolFlag59 = false;
+        transitionTimer = 3.0f - dtParam;
+    }
+    else if (transitionTimer > 0.0f)
+    {
+        m_vtolFlag59 = false;
+        transitionTimer -= dtParam;
+    }
+
+    m_vtolFields40[5] = floatBits(transitionTimer);
+    requestedMode = activeMode;
+
+    PhysicsContextInput baseIn;
+    populateContextInputBase(baseIn, *this, dtParam, &m_driverInput);
+
+    switch (m_context->m_currentState)
+    {
+        case 8:
+            baseIn.m_stateInfo = reinterpret_cast<PhysicsStateInfo *>(static_cast<uintptr_t>(m_vtolFields40[2]));
+            break;
+        case 9:
+            baseIn.m_stateInfo = reinterpret_cast<PhysicsStateInfo *>(static_cast<uintptr_t>(m_vtolFields40[1]));
+            break;
+        case 11:
+            baseIn.m_stateInfo = reinterpret_cast<PhysicsStateInfo *>(static_cast<uintptr_t>(m_vtolFields40[4]));
+            break;
+        case 12:
+            baseIn.m_stateInfo = reinterpret_cast<PhysicsStateInfo *>(static_cast<uintptr_t>(m_vtolFields40[3]));
+            break;
+        default:
+            baseIn.m_stateInfo = nullptr;
+            break;
+    }
+
+    const auto *heliFlyingInfo = reinterpret_cast<const PhysicsHelicopterStateFlyingInfo *>(
+        static_cast<uintptr_t>(m_vtolFields40[3]));
+
+    if (forcedNextState != 25)
+    {
+        baseIn.m_stateType = forcedNextState;
+    }
+    else if (requestedMode != 0)
+    {
+        baseIn.m_stateType = static_cast<PhysicsStateType>(13);
+        if (m_driverInput.m_hasDriver)
+        {
+            float flipThreshold = -0.1f;
+            const int bodyBase = static_cast<int>(reinterpret_cast<uintptr_t>(static_cast<PhysicsBody *>(this)));
+            if (!sub_69FC70(bodyBase, &flipThreshold) && !isInDeepWater())
+            {
+                baseIn.m_stateType = static_cast<PhysicsStateType>((heliFlyingInfo->m_flag20 || !isWheelTouchingGround()) ? 12 : 11);
+            }
+        }
+    }
+    else if (heliFlyingInfo->m_flag20 || !isWheelTouchingGround())
+    {
+        if ((m_context->m_currentState == 10 && !m_driverInput.m_hasDriver) || isInDeepWater())
+        {
+            baseIn.m_stateType = static_cast<PhysicsStateType>(10);
+            requestedMode = 1;
+        }
+        else
+        {
+            baseIn.m_stateType = static_cast<PhysicsStateType>(9);
+        }
+    }
+    else
+    {
+        baseIn.m_stateType = static_cast<PhysicsStateType>(m_driverInput.m_hasDriver ? 8 : 10);
+    }
+
+    PhysicsContextOutput finalOut;
+    if (requestedMode != 0)
+    {
+        PhysicsHelicopterContextInput heliIn;
+        copyContextInputBase(heliIn, baseIn);
+        PhysicsHelicopterContextOutput heliOut;
+
+        heliIn.m_heliIn8C[0] = 0.0f;
+        heliIn.m_heliIn8C[1] = 0.0f;
+        heliIn.m_heliIn8C[2] = floatFromBits(kGravityZCmPerSec2Bits);
+        const G4Vec3f &frontDir = getFrontDirection();
+        heliIn.m_heliIn8C[3] = frontDir.x;
+        heliIn.m_heliIn8C[4] = frontDir.y;
+        heliIn.m_heliIn8C[5] = frontDir.z;
+        heliIn.m_heliFlagA4 = isWheelTouchingGround();
+        heliIn.m_heliFlagA5 = m_driverInput.m_hasDriver;
+
+        if (!heliFlyingInfo->m_flag20 || isInDeepWater())
+        {
+            heliIn.m_heliFlagA6 = false;
+            float gearVelDelta[6]{};
+            sub_660A20(
+                reinterpret_cast<uint32_t **>(gear),
+                &dtParam,
+                static_cast<int>(reinterpret_cast<uintptr_t>(gearControls)),
+                gearVelDelta);
+            sub_660F30(
+                reinterpret_cast<uint32_t **>(gear),
+                &dtParam,
+                static_cast<int>(reinterpret_cast<uintptr_t>(gearControls)),
+                gearVelDelta);
+            sub_6616D0(reinterpret_cast<uint32_t **>(gear), &dtParam);
+
+            for (int i = 0; i < 6; ++i)
+            {
+                heliIn.m_inputVecs08[i] += gearVelDelta[i];
+            }
+        }
+        else
+        {
+            heliIn.m_heliFlagA6 = true;
+        }
+
+        m_context->update(heliIn, heliOut);
+        if (heliOut.isValid())
+        {
+            finalOut.m_linearVel = heliOut.m_linearVel;
+            finalOut.m_angularVel = heliOut.m_angularVel;
+            m_vtolFields80[0] = 0;
+            m_vtolFlag58 = false;
+            m_vtolFlag59 = false;
+        }
+    }
+    else
+    {
+        PhysicsAirplaneContextInput airIn;
+        copyContextInputBase(airIn, baseIn);
+        PhysicsAirplaneContextOutput airOut;
+
+        airIn.m_aeroData8C = gear;
+        airIn.m_airFlag91 = m_vtolFlag58;
+        airIn.m_airFlag90 = m_vtolFlag59;
+        airIn.m_airIn94[0] = (transitionTimer > 0.0f) ? 1.0f : 0.0f;
+        airIn.m_airIn94[1] = 0.0f;
+        airIn.m_airIn94[2] = 0.0f;
+        airIn.m_airIn94[3] = floatFromBits(kGravityZCmPerSec2Bits);
+        airIn.m_airIn94[4] = floatFromBits(m_vtolFields80[0]);
+        std::memcpy(airIn.m_airControlsA8, gearControls, sizeof(airIn.m_airControlsA8));
+
+        m_context->update(airIn, airOut);
+        if (airOut.isValid())
+        {
+            finalOut.m_linearVel = airOut.m_linearVel;
+            finalOut.m_angularVel = airOut.m_angularVel;
+            m_vtolFields80[0] = airOut.m_airOut1C;
+            m_vtolFlag58 = airOut.m_airFlag21;
+            m_vtolFlag59 = airOut.m_airFlag20;
+        }
+    }
+
+    if (finalOut.isValid())
+    {
+        const G4Vec3f prevAngVel = readVec3FromU32(&m_vtolFields80[1]);
+        clampAngularVelocityDelta(finalOut.m_angularVel, prevAngVel, 0.35f, false);
+        writeVec3ToU32(&m_vtolFields80[1], finalOut.m_angularVel);
+
+        setLinearVelocity(finalOut.m_linearVel);
+        setAngularVelocity(finalOut.m_angularVel);
+    }
+
+    for (int i = 15; i >= 0; --i)
+    {
+        sub_67E990(&contacts[i].m_bodyHandle, 0);
+    }
 }
 
 // Binary VA: 0x657ec0
@@ -1266,122 +2289,219 @@ PhysicsHavokCarBody::~PhysicsHavokCarBody()
 // Binary VA: 0x6d2f90
 void PhysicsHavokCarBody::updateVehicleBodyInfo(uint32_t flags, const PhysicsVehicleBodyCInfo &info)
 {
-    sub_6D2F90(
-        0.0L,
-        this,
-        static_cast<char>(flags),
-        &info);
+    if (m_vehicleBody != nullptr)
+    {
+        sub_693B50(
+            0.0L,
+            static_cast<int>(reinterpret_cast<uintptr_t>(m_vehicleBody)),
+            static_cast<char>(flags),
+            static_cast<int>(reinterpret_cast<uintptr_t>(&info)));
+    }
 }
 
 // Binary VA: 0x6d31f0
 void PhysicsHavokCarBody::UpdateDriverInput(const DriverInputInfo &in, float dt)
 {
-    sub_6D31F0(
-        this,
-        &in,
-        dt);
+    if (m_vehicleBody != nullptr)
+    {
+        sub_690D40(
+            static_cast<int>(reinterpret_cast<uintptr_t>(m_vehicleBody)),
+            static_cast<int>(reinterpret_cast<uintptr_t>(&in)),
+            dt);
+    }
 }
 
 // Binary VA: 0x6d31b0
 void PhysicsHavokCarBody::getVehicleStatus(PhysicsVehicleStatus &out)
 {
-    sub_6D31B0(
-        this,
-        &out);
+    if (m_vehicleBody != nullptr)
+    {
+        sub_691400(
+            static_cast<int>(reinterpret_cast<uintptr_t>(m_vehicleBody)),
+            static_cast<int>(reinterpret_cast<uintptr_t>(&out)));
+    }
 }
 
-// Binary VA: 0x6bc160 [g4r]
+// Binary VA: 0x6bc160
 void PhysicsHavokCarBody::applyAction(float dt)
 {
-    g4r_6bc160(reinterpret_cast<float *>(this), dt);
+    if (isTouchingGround())
+        return;
+
+    const float invDt = 1.0f / dt;
+    alignas(16) float worldUp[4] = { 0.0f, 0.0f, 1.0f, 0.0f };
+    alignas(16) float chassisUp[4]{};
+    alignas(16) float chassisFwd[4]{};
+
+    auto *const hkRb = static_cast<uint8_t *>(getRigidbody());
+    hkVector4f::setRotatedDir(
+        reinterpret_cast<hkVector4f::Self *>(chassisUp),
+        reinterpret_cast<const hkQuaternionf::Self *>(hkRb + 0x160),
+        reinterpret_cast<const hkVector4f::Self *>(worldUp));
+
+    const uint8_t *const vehInst =
+        *reinterpret_cast<const uint8_t *const *>(reinterpret_cast<const uint8_t *>(m_vehicleBody) + 0x18);
+    const uint8_t *const vehData = *reinterpret_cast<const uint8_t *const *>(vehInst + 0x1c);
+    const float *const localForward = reinterpret_cast<const float *>(vehData + 0x50);
+
+    hkVector4f::setRotatedDir(
+        reinterpret_cast<hkVector4f::Self *>(chassisFwd),
+        reinterpret_cast<const hkQuaternionf::Self *>(hkRb + 0x160),
+        reinterpret_cast<const hkVector4f::Self *>(localForward));
+
+    // Project world up onto plane perpendicular to chassis forward.
+    const float negDot = -(chassisFwd[0] * worldUp[0] + chassisFwd[1] * worldUp[1] + chassisFwd[2] * worldUp[2]);
+    const float projX = chassisFwd[0] * negDot + worldUp[0];
+    const float projY = chassisFwd[1] * negDot + worldUp[1];
+    const float projZ = chassisFwd[2] * negDot + worldUp[2];
+    const float lenSq = projX * projX + projY * projY + projZ * projZ;
+
+    float projNormX = 0.0f;
+    float projNormY = 0.0f;
+    float projNormZ = 0.0f;
+    float rollAngle = kHalfPi;
+
+    if (lenSq > 0.0f)
+    {
+        const float invLen = 1.0f / std::sqrt(lenSq);
+        projNormX = projX * invLen;
+        projNormY = projY * invLen;
+        projNormZ = projZ * invLen;
+
+        const float cosTheta = projNormX * chassisUp[0] + projNormY * chassisUp[1] + projNormZ * chassisUp[2];
+        if (std::fabs(cosTheta) < 1.0f)
+        {
+            rollAngle = std::acos(cosTheta);
+        }
+        else
+        {
+            rollAngle = (cosTheta > 0.0f) ? 0.0f : kPi;
+        }
+    }
+
+    // Determine roll sign by comparing dominant component of (chassisUp x projNorm) vs chassisFwd.
+    const float crossX = chassisUp[1] * projNormZ - projNormY * chassisUp[2];
+    const float crossY = chassisUp[2] * projNormX - projNormZ * chassisUp[0];
+    const float crossZ = chassisUp[0] * projNormY - projNormX * chassisUp[1];
+
+    float domCross = (std::fabs(crossY) < std::fabs(crossX)) ? crossX : crossY;
+    if (!(std::fabs(domCross) > std::fabs(crossZ)))
+        domCross = crossZ;
+
+    float domFwd = (std::fabs(chassisFwd[1]) < std::fabs(chassisFwd[0])) ? chassisFwd[0] : chassisFwd[1];
+    if (std::fabs(domFwd) <= std::fabs(chassisFwd[2]))
+        domFwd = chassisFwd[2];
+
+    if ((domFwd < 0.0f) != (domCross < 0.0f))
+        rollAngle = -rollAngle;
+
+    const auto *const angVel = reinterpret_cast<const float *>(hkRb + 0x1c0);
+    const float dampScale = invDt * m_carParam0C;
+    const float rightingScale = (invDt * m_carParam10) * rollAngle;
+
+    alignas(16) float impulse[4] = {
+        chassisFwd[0] * rightingScale - angVel[0] * dampScale,
+        chassisFwd[1] * rightingScale - angVel[1] * dampScale,
+        chassisFwd[2] * rightingScale - angVel[2] * dampScale,
+        chassisFwd[3] * rightingScale - angVel[3] * dampScale,
+    };
+
+    hkpEntity::activate(reinterpret_cast<hkpEntity::Self *>(hkRb));
+    G4_VCALL<void>(hkRb + 0xe0, 0x68, impulse);
 }
 
 // Binary VA: 0x6d2eb0
 PhysicsBody *PhysicsHavokCarBody::getBodyPart(uint32_t part)
 {
-    return reinterpret_cast<PhysicsBody *>(sub_6D2EB0(
+    if (m_vehicleBody == nullptr)
+        return nullptr;
+    return reinterpret_cast<PhysicsBody *>(sub_694010(
         0.0L,
-        this,
+        reinterpret_cast<uint32_t *>(m_vehicleBody),
         static_cast<int>(part)));
 }
 
 // Binary VA: 0x6d38a0 (sret)
 G4Mat4f PhysicsHavokCarBody::getWheelTransform(int32_t wheelIdx) const
 {
+    if (m_vehicleBody == nullptr)
+        return makeIdentityMat4();
     G4Mat4f out{};
-    sub_6D38A0(
-        &out,
-        this,
-        wheelIdx);
+    sub_6922C0(out.m, static_cast<int>(reinterpret_cast<uintptr_t>(m_vehicleBody)), wheelIdx);
     return out;
 }
 
 // Binary VA: 0x6d37d0 (sret)
 G4Mat4f PhysicsHavokCarBody::getWheelTransformWS(int32_t wheelIdx) const
 {
+    if (m_vehicleBody == nullptr)
+        return makeIdentityMat4();
     G4Mat4f out{};
-    sub_6D37D0(
-        &out,
-        this,
-        wheelIdx);
+    sub_691DC0(out.m, static_cast<int>(reinterpret_cast<uintptr_t>(m_vehicleBody)), wheelIdx);
     return out;
 }
 
 // Binary VA: 0x6d3140 (sret)
 G4Vec3f PhysicsHavokCarBody::getWheelPosition(int32_t wheelIdx) const
 {
+    if (m_vehicleBody == nullptr)
+        return G4Vec3f{ 0.0f, 0.0f, 0.0f };
     G4Vec3f out{};
-    sub_6D3140(
-        &out,
-        this,
-        wheelIdx);
+    sub_6926B0(&out.x, static_cast<int>(reinterpret_cast<uintptr_t>(m_vehicleBody)), wheelIdx);
     return out;
 }
 
 // Binary VA: 0x6d32e0 (sret)
 G4Quatf PhysicsHavokCarBody::getWheelRotation(int32_t wheelIdx) const
 {
+    if (m_vehicleBody == nullptr)
+        return G4Quatf{ 0.0f, 0.0f, 0.0f, 1.0f };
+    // Use an 8-byte aligned buffer for ARM32 double* safety before copying into G4Quatf.
+    alignas(8) double alignedQuat[2]{};
+    sub_692770(alignedQuat, static_cast<int>(reinterpret_cast<uintptr_t>(m_vehicleBody)), wheelIdx);
     G4Quatf out{};
-    sub_6D32E0(
-        reinterpret_cast<double *>(&out),
-        this,
-        wheelIdx);
+    std::memcpy(&out, alignedQuat, sizeof(out));
     return out;
 }
 
 // Binary VA: 0x6d2ef0
 int32_t PhysicsHavokCarBody::getWheelMaterialId(int32_t wheelIdx) const
 {
-    return sub_6D2EF0(
-        this,
+    if (m_vehicleBody == nullptr)
+        return 0;
+    return sub_693CE0(
+        static_cast<int>(reinterpret_cast<uintptr_t>(m_vehicleBody)),
         static_cast<unsigned int>(wheelIdx));
 }
 
 // Binary VA: 0x6bad80
 const PhysicsBody *PhysicsHavokCarBody::getWheelCollideBody(int32_t wheelIdx) const
 {
+    if (m_vehicleBody == nullptr)
+        return nullptr;
     return reinterpret_cast<const PhysicsBody *>(static_cast<uintptr_t>(
-        sub_6BAD80(this, wheelIdx)));
+        sub_6911C0(static_cast<int>(reinterpret_cast<uintptr_t>(m_vehicleBody)), wheelIdx)));
 }
 
 // Binary VA: 0x6bad10 (sret)
 G4Vec3f PhysicsHavokCarBody::getWheelCollidePosition(int32_t wheelIdx) const
 {
+    if (m_vehicleBody == nullptr)
+        return G4Vec3f{ 0.0f, 0.0f, 0.0f };
     G4Vec3f out{};
-    sub_6BAD10(
-        &out,
-        this,
-        wheelIdx);
+    sub_691210(&out.x, static_cast<int>(reinterpret_cast<uintptr_t>(m_vehicleBody)), wheelIdx);
     return out;
 }
 
 // Binary VA: 0x6baca0 (sret)
 G4Vec3f PhysicsHavokCarBody::getWheelCollideNormal(int32_t wheelIdx) const
 {
+    if (m_vehicleBody == nullptr)
+        return G4Vec3f{ 0.0f, 0.0f, 0.0f };
     G4Vec3f out{};
-    sub_6BACA0(
+    sub_691300(
         reinterpret_cast<uint32_t *>(&out),
-        this,
+        static_cast<int>(reinterpret_cast<uintptr_t>(m_vehicleBody)),
         wheelIdx);
     return out;
 }
@@ -1389,54 +2509,92 @@ G4Vec3f PhysicsHavokCarBody::getWheelCollideNormal(int32_t wheelIdx) const
 // Binary VA: 0x6bac70
 int32_t PhysicsHavokCarBody::getNumberOfWheelsTouchingGround() const
 {
-    return sub_6BAC70(this);
+    if (m_vehicleBody == nullptr)
+        return 0;
+    return sub_691380(static_cast<int>(reinterpret_cast<uintptr_t>(m_vehicleBody)));
 }
 
 // Binary VA: 0x6d3100
 bool PhysicsHavokCarBody::getWheelTyremarkPositionAndWeightList(int32_t wheelIdx, G4VectorRaw &outList)
 {
-    return static_cast<uint8_t>(sub_6D3100(
-        this,
+    if (m_vehicleBody == nullptr)
+        return false;
+    return static_cast<uint8_t>(sub_6AB890(
+        static_cast<int>(reinterpret_cast<uintptr_t>(m_vehicleBody)),
         wheelIdx,
-        &outList)) != 0;
+        static_cast<int>(reinterpret_cast<uintptr_t>(&outList)))) != 0;
 }
 
 // Binary VA: 0x6d3010
 bool PhysicsHavokCarBody::isWheelTouchingGround() const
 {
-    return static_cast<uint8_t>(sub_6D3010(this)) != 0;
+    if (m_vehicleBody == nullptr)
+        return false;
+    return static_cast<uint8_t>(sub_6910E0(
+        static_cast<int>(reinterpret_cast<uintptr_t>(m_vehicleBody)))) != 0;
 }
 
 // Binary VA: 0x6d2fd0
 bool PhysicsHavokCarBody::isWheelTouchingGround(int32_t wheelIdx) const
 {
-    return static_cast<uint8_t>(sub_6D2FD0(
-        this,
+    if (m_vehicleBody == nullptr)
+        return false;
+    return static_cast<uint8_t>(sub_691080(
+        static_cast<int>(reinterpret_cast<uintptr_t>(m_vehicleBody)),
         wheelIdx)) != 0;
 }
 
 // Binary VA: 0x6badc0 (sret)
 G4VectorRaw PhysicsHavokCarBody::getSuspensionInfos() const
 {
+    if (m_vehicleBody == nullptr)
+        return G4VectorRaw{ nullptr, nullptr, nullptr };
     G4VectorRaw out{};
-    sub_6BADC0(
+    sub_692850(
         reinterpret_cast<int *>(&out),
-        this);
+        static_cast<int>(reinterpret_cast<uintptr_t>(m_vehicleBody)));
     return out;
 }
 
 // Binary VA: 0x6bbb20
 bool PhysicsHavokCarBody::Create(const PhysicsBodyCInfo &info)
 {
-    return static_cast<uint8_t>(sub_6BBB20(
-        reinterpret_cast<uint32_t *>(this),
-        &info)) != 0;
+    if (m_vehicleBody != nullptr || info.GetType() != 8u || !PhysicsBody::Create(info))
+        return false;
+
+    auto *const vehicleImpl = static_cast<uint32_t *>(hkRouterAlloc(224));
+    sub_690B00(vehicleImpl);
+    m_vehicleBody = reinterpret_cast<PhysicsHavokVehicleBody *>(vehicleImpl);
+
+    const auto &vehInfo = *reinterpret_cast<const PhysicsVehicleBodyCInfoView *>(&info);
+    m_carParam0C = vehInfo.m_carAirDamping;
+    m_carParam10 = vehInfo.m_carAirRighting;
+
+    if (static_cast<uint8_t>(sub_692CB0(
+            0.0L,
+            vehicleImpl,
+            static_cast<int>(reinterpret_cast<uintptr_t>(&info)),
+            reinterpret_cast<uint32_t *>(this))) != 0)
+    {
+        return PostCreate(info);
+    }
+
+    if (m_vehicleBody != nullptr)
+    {
+        G4_VCALL<void>(m_vehicleBody, 4);
+    }
+    m_vehicleBody = nullptr;
+    return false;
 }
 
 // Binary VA: 0x6baa20
 void PhysicsHavokCarBody::Destroy()
 {
-    sub_6BAA20(this);
+    if (m_vehicleBody != nullptr)
+    {
+        G4_VCALL<void>(m_vehicleBody, 4);
+    }
+    m_vehicleBody = nullptr;
 }
 
 // Binary VA: 0x6d2620
@@ -1459,7 +2617,10 @@ void *PhysicsHavokCarBody::getRigidbody() const
 // Binary VA: 0x6d3060
 bool PhysicsHavokCarBody::isTouchingGround() const
 {
-    return static_cast<uint8_t>(sub_6D3060(this)) != 0;
+    if (m_vehicleBody == nullptr)
+        return false;
+    return static_cast<uint8_t>(sub_692A90(
+        static_cast<int>(reinterpret_cast<uintptr_t>(m_vehicleBody)))) != 0;
 }
 
 // Binary VA: 0x6d2660
@@ -1482,9 +2643,12 @@ void PhysicsHavokCarBody::setPosition(const G4Vec3f &pos, bool /*flag*/)
 // Binary VA: 0x6d2f50
 void PhysicsHavokCarBody::enableCollision(bool enable)
 {
-    sub_6D2F50(
-        this,
-        static_cast<char>(enable ? 1 : 0));
+    if (m_vehicleBody != nullptr)
+    {
+        sub_692B70(
+            static_cast<int>(reinterpret_cast<uintptr_t>(m_vehicleBody)),
+            static_cast<char>(enable ? 1 : 0));
+    }
 }
 
 // ============================================================================
@@ -1528,12 +2692,52 @@ bool PhysicsHavokBoatBody::isChassisTouchingGround() const
     return m_rigidBody != nullptr && _isRigidBodyTouchingGround();
 }
 
-// Binary VA: 0x6c1100 [g4r]
+// Binary VA: 0x6c1100
 bool PhysicsHavokBoatBody::Create(const PhysicsBodyCInfo &info)
 {
-    return static_cast<uint8_t>(g4r_6c1100(
-        reinterpret_cast<uint32_t *>(this),
-        &info)) != 0;
+    if (m_rigidBody != nullptr || !PhysicsBoatBody::Create(info))
+        return false;
+
+    auto *const hkRb = G4_VCALL<uint8_t *>(m_world, 0xa0, info.m_name0C.data, 0, 0, 1);
+    if (hkRb == nullptr)
+        return false;
+
+    void *const action = hkRouterAlloc(36);
+    sub_6CB360(
+        static_cast<hkpUnaryAction::Self *>(action),
+        reinterpret_cast<hkpEntity::Self *>(hkRb),
+        static_cast<int>(reinterpret_cast<uintptr_t>(static_cast<PhysicsBody *>(this))));
+    m_rigidBody = action;
+
+    hkStringPtr::opAssign(
+        reinterpret_cast<hkStringPtr::Self *>(hkRb + 0x78),
+        reinterpret_cast<hkString::Self *>(info.m_name08.data));
+
+    if (!PostCreate(info) || *reinterpret_cast<void **>(hkRb + 0x08) == nullptr)
+        return false;
+
+    G4_VCALL<void>(m_rigidBody, 0x34);
+
+    alignas(16) uint32_t comLocal[4] = { info.m_pad6C[0], info.m_pad6C[1], info.m_pad6C[2], 0u };
+    hkpRigidBody::setCenterOfMassLocal(
+        reinterpret_cast<hkpRigidBody::Self *>(hkRb),
+        reinterpret_cast<const hkVector4f::Self *>(comLocal));
+
+    HkMassPropertiesRaw massProps{};
+    massProps.m_mass = info.m_mass;
+    void *const shape = *reinterpret_cast<void **>(hkRb + 0x10);
+    hkpInertiaTensorComputer::computeShapeVolumeMassProperties(
+        static_cast<hkpInertiaTensorComputer::Self *>(shape),
+        reinterpret_cast<const hkcdShape::Self *>(static_cast<uintptr_t>(floatBits(info.m_mass))), // G4_PTR32
+        reinterpret_cast<int32_t *>(&massProps));
+    hkpRigidBody::setInertiaLocal(
+        reinterpret_cast<hkpRigidBody::Self *>(hkRb),
+        reinterpret_cast<const hkMatrix3f::Self *>(massProps.m_inertiaTensor));
+
+    *reinterpret_cast<PhysicsBody **>(hkRb + 0x0c) = static_cast<PhysicsBody *>(this);
+    *reinterpret_cast<uint16_t *>(hkRb + 0x196) = 0x4020u;
+    sub_6B4810(hkRb);
+    return true;
 }
 
 // Binary VA: 0x6d2590
@@ -1545,7 +2749,7 @@ bool PhysicsHavokBoatBody::isFixed() const
 // Binary VA: 0x6bcfb0
 void PhysicsHavokBoatBody::Destroy()
 {
-    sub_6BCFB0(this);
+    releaseHkAction(m_rigidBody);
 }
 
 // Binary VA: 0x6d2550
@@ -1764,7 +2968,7 @@ bool PhysicsHavokAirplaneBody::isFixed() const
 // Binary VA: 0x6bd040
 void PhysicsHavokAirplaneBody::Destroy()
 {
-    sub_6BD040(this);
+    releaseHkAction(m_rigidBody);
 }
 
 // Binary VA: 0x6d24c0
@@ -1818,13 +3022,43 @@ PhysicsHavokMotoBody::~PhysicsHavokMotoBody()
     }
 }
 
-// Binary VA: 0x6b3b30 [g4r]
+// Binary VA: 0x6b3b30
 void PhysicsHavokMotoBody::updateVehicleBodyInfo(uint32_t flags, const PhysicsVehicleBodyCInfo &info)
 {
-    g4r_6b3b30(
-        this,
-        static_cast<int32_t>(flags),
-        &info);
+    if (m_vehicleBody == nullptr)
+        return;
+
+    const auto &vehInfo = *reinterpret_cast<const PhysicsVehicleBodyCInfoView *>(&info);
+    uint8_t *const vehInst =
+        *reinterpret_cast<uint8_t **>(reinterpret_cast<uint8_t *>(m_vehicleBody) + 0x18);
+
+    if ((flags & 4u) != 0)
+    {
+        uint8_t *const transmission = *reinterpret_cast<uint8_t **>(vehInst + 0x2c);
+        const float topSpeedMph = kKmhToMph * vehInfo.m_topSpeedKmh;
+        const float topGearRatio = vehInfo.m_gearRatios[vehInfo.m_numGears];
+        const float primaryRatio = static_cast<float>(
+            hkpVehicleDefaultTransmission::calculatePrimaryTransmissionRatio(
+                reinterpret_cast<hkpVehicleDefaultTransmission::Self *>(
+                    static_cast<uintptr_t>(floatBits(topSpeedMph))), // G4_PTR32
+                vehInfo.m_wheelRadius,
+                vehInfo.m_maxRpmTrans,
+                topGearRatio));
+        *reinterpret_cast<float *>(transmission + 0x10) = primaryRatio;
+    }
+
+    if ((flags & 2u) != 0)
+    {
+        uint8_t *const engine = *reinterpret_cast<uint8_t **>(vehInst + 0x28);
+        *reinterpret_cast<uint32_t *>(engine + 0x14) = vehInfo.m_engineMaxTorque;
+    }
+
+    if ((flags & 8u) != 0)
+    {
+        sub_689E50(
+            static_cast<int>(reinterpret_cast<uintptr_t>(m_vehicleBody)),
+            static_cast<int>(reinterpret_cast<uintptr_t>(&info)));
+    }
 }
 
 // Binary VA: 0x690fe0
@@ -1836,11 +3070,26 @@ void PhysicsHavokMotoBody::UpdateDriverInput(const DriverInputInfo &in, float dt
         dt);
 }
 
-// Binary VA: 0x6b2dc0 [g4r]
+// Binary VA: 0x6b2dc0
 void PhysicsHavokMotoBody::getVehicleStatus(PhysicsVehicleStatus &out)
 {
-    g4r_6b2dc0(
-        this, &out);
+    if (m_vehicleBody == nullptr)
+        return;
+
+    uint8_t *const vehInst =
+        *reinterpret_cast<uint8_t **>(reinterpret_cast<uint8_t *>(m_vehicleBody) + 0x18);
+
+    // Explicit int8_t: x86 movsx [eax+0x8d] sign-extends m_currentGear (-1 = reverse).
+    out.m_gear = static_cast<int32_t>(*reinterpret_cast<const int8_t *>(vehInst + 0x8d));
+    out.m_rpm = *reinterpret_cast<const float *>(vehInst + 0xa4);
+
+    const float speedKmh = static_cast<float>(G4_VCALL<double>(vehInst, 0x3c));
+    out.m_speedKmh = speedKmh;
+    out.m_field08 = speedKmh * kKmhToMph;
+    *reinterpret_cast<uint8_t *>(out.m_tail10) = (vehInst[0x8c] != 0) ? 1u : 0u;
+
+    if (m_driverInput.m_reverse)
+        out.m_rpm = 0.0f;
 }
 
 // Binary VA: 0x682770
@@ -1885,11 +3134,13 @@ G4Vec3f PhysicsHavokMotoBody::getWheelPosition(int32_t wheelIdx) const
 // Binary VA: 0x6b3750 (sret)
 G4Quatf PhysicsHavokMotoBody::getWheelRotation(int32_t wheelIdx) const
 {
-    G4Quatf out{};
+    alignas(8) double alignedQuat[2]{};
     sub_6B3750(
-        reinterpret_cast<double *>(&out),
+        alignedQuat,
         this,
         wheelIdx);
+    G4Quatf out{};
+    std::memcpy(&out, alignedQuat, sizeof(out));
     return out;
 }
 
@@ -2082,10 +3333,62 @@ bool PhysicsHavokVTOLBody::Create(const PhysicsBodyCInfo &info)
         &info)) != 0;
 }
 
-// Binary VA: 0x688c50 [g4r]
+// Binary VA: 0x688c50
 bool PhysicsHavokVTOLBody::isChassisTouchingGround() const
 {
-    return static_cast<uint8_t>(g4r_688c50(this)) != 0;
+    if (m_rigidBody == nullptr)
+        return false;
+
+    uint8_t *const selfRb =
+        *reinterpret_cast<uint8_t **>(reinterpret_cast<uint8_t *>(m_rigidBody) + 0x18);
+
+    HkArrayRaw<HkCollisionEntryRaw> entries{ nullptr, 0, static_cast<int32_t>(0x80000000u) };
+    hkpLinkedCollidable::getCollisionEntriesSorted(
+        static_cast<int>(reinterpret_cast<uintptr_t>(selfRb + 0x10)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(&entries)),
+        nullptr);
+
+    bool touchingGround = false;
+    for (int32_t i = 0; i < entries.m_size; ++i)
+    {
+        HkAgentEntryRaw *const agent = entries.m_data[i].m_agentEntry;
+        uint32_t *const contactMgr = agent->m_contactMgr;
+        if (contactMgr[2] != 0)
+            continue;
+
+        HkArrayRaw<uint16_t> contactIds{ nullptr, 0, static_cast<int32_t>(0x80000000u) };
+        G4_VCALL<void>(contactMgr, 0x38, &contactIds);
+
+        PhysicsBody *otherBody = nullptr;
+        if (contactIds.m_size != 0)
+        {
+            // Explicit int8_t: x86 movsx [coll+0x10] sign-extends hkpCollidable::m_ownerOffset (typically -16).
+            uint8_t *const ownerA =
+                agent->m_collidableA + *reinterpret_cast<const int8_t *>(agent->m_collidableA + 0x10);
+            if (ownerA == selfRb)
+            {
+                uint8_t *const ownerB =
+                    agent->m_collidableB + *reinterpret_cast<const int8_t *>(agent->m_collidableB + 0x10);
+                if (ownerB != selfRb)
+                    otherBody = *reinterpret_cast<PhysicsBody **>(ownerB + 0x0c);
+            }
+            else
+            {
+                otherBody = *reinterpret_cast<PhysicsBody **>(ownerA + 0x0c);
+            }
+        }
+
+        freeHkArray(contactIds);
+
+        if (otherBody != nullptr && otherBody->isGround())
+        {
+            touchingGround = true;
+            break;
+        }
+    }
+
+    freeHkArray(entries);
+    return touchingGround;
 }
 
 // Binary VA: 0x68d7f0
@@ -2174,1267 +3477,648 @@ G4_BIND_VTABLE(off_2058548, _ZTV19PhysicsHavokCarBody, 648); // [ZTV_MI_2] 0x205
 // === P3A_VTABLE_BIND_END ===
 
 // ============================================================================
-// Extracted from TU07_HavokVehicleAndBuoyancy.cpp (Wave 3B Pure Move)
+// Legacy TU07 Exported ABI Bridges & Subobject Thunks (Wave 3B)
+// Exported signatures preserved verbatim for TU05/TU06/TU07/LinkerSymbolBridge.
 // ============================================================================
 
-// ----------------------------------------------------------------------------
-// Function: sub_6BAA10  (binary VA: 0x6baa10)
-// Original: sub_6BAA10
-// ----------------------------------------------------------------------------
-int sub_6BAA10(uint32_t *a1)
+// Binary VA: 0x6baa10 (virtual thunk to PhysicsHavokCarBody::Destroy)
+int sub_6BAA10(uint32_t *vbasePtr)
 {
-  return sub_6BAA20((char *)a1 + *(uint32_t *)(*a1 - 28));
+    return sub_6BAA20(adjustVirtualBase(vbasePtr, 28u));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6BAA20  (binary VA: 0x6baa20)
-// Original: sub_6BAA20
-// ----------------------------------------------------------------------------
-int sub_6BAA20(void *a1_raw)
+// Binary VA: 0x6baa20 (PhysicsHavokCarBody::Destroy)
+int sub_6BAA20(void *bodyRaw)
 {
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  int result;
-
-  result = *(uint32_t *)(a1 + 8);
-  if ( result != 0 )
-    result = (*(int (**)(uint32_t))(*(uint32_t *)result + 4))(*(uint32_t *)(a1 + 8));
-  *(uint32_t *)(a1 + 8) = 0;
-  return result;
+    static_cast<PhysicsHavokCarBody *>(bodyRaw)->Destroy();
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6BAA50  (binary VA: 0x6baa50)
-// ----------------------------------------------------------------------------
-extern "C" int32_t g4r_688820(int32_t *);
-extern "C" int32_t g4_sub_6baa50(uint8_t *a1)
+// Binary VA: 0x6baa50 (PhysicsHavokBoatBody::isChassisTouchingGround)
+extern "C" int32_t g4_sub_6baa50(uint8_t *boatBodyRaw)
 {
-  if ( *(uint32_t *)(a1 + 84) != 0 )
-    return g4r_688820((int32_t *)(a1 + 80));
-  return 0;
+    return reinterpret_cast<const PhysicsHavokBoatBody *>(boatBodyRaw)->isChassisTouchingGround() ? 1 : 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6BAC70  (binary VA: 0x6bac70)
-// Original: sub_6BAC70
-// ----------------------------------------------------------------------------
-int sub_6BAC70(const void *a1_raw)
+// Binary VA: 0x6bac70 (PhysicsHavokCarBody::getNumberOfWheelsTouchingGround)
+int sub_6BAC70(const void *bodyRaw)
 {
-  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
-  int result;
-
-  result = 0;
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-    return sub_691380(*(uint32_t *)(a1 + 8));
-  return result;
+    return static_cast<const PhysicsHavokCarBody *>(bodyRaw)->getNumberOfWheelsTouchingGround();
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6BACA0  (binary VA: 0x6baca0)
-// Original: sub_6BACA0
-// ----------------------------------------------------------------------------
-uint32_t * sub_6BACA0(uint32_t *a1, const void *a2_raw, int a3)
+// Binary VA: 0x6baca0 (PhysicsHavokCarBody::getWheelCollideNormal, sret)
+uint32_t *sub_6BACA0(uint32_t *outNormal, const void *bodyRaw, int wheelIdx)
 {
-  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
-  int v3;
-
-  v3 = *(uint32_t *)(a2 + 8);
-  if ( v3 != 0 )
-  {
-    sub_691300(a1, v3, a3);
-  }
-  else
-  {
-    *a1 = 0;
-    a1[1] = 0;
-    a1[2] = 0;
-  }
-  return a1;
+    const G4Vec3f normal = static_cast<const PhysicsHavokCarBody *>(bodyRaw)->getWheelCollideNormal(wheelIdx);
+    std::memcpy(outNormal, &normal, sizeof(normal));
+    return outNormal;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6BAD10  (binary VA: 0x6bad10)
-// Original: sub_6BAD10
-// ----------------------------------------------------------------------------
-void *sub_6BAD10(void *a1_raw, const void *a2_raw, int a3)
+// Binary VA: 0x6bad10 (PhysicsHavokCarBody::getWheelCollidePosition, sret)
+void *sub_6BAD10(void *outPosRaw, const void *bodyRaw, int wheelIdx)
 {
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
-  int v3;
-
-  v3 = *(uint32_t *)(a2 + 8);
-  if ( v3 != 0 )
-  {
-    sub_691210((float *)a1, v3, a3);
-  }
-  else
-  {
-    *(uint32_t *)a1 = 0;
-    *(uint32_t *)(a1 + 4) = 0;
-    *(uint32_t *)(a1 + 8) = 0;
-  }
-  return a1;
+    const G4Vec3f pos = static_cast<const PhysicsHavokCarBody *>(bodyRaw)->getWheelCollidePosition(wheelIdx);
+    std::memcpy(outPosRaw, &pos, sizeof(pos));
+    return outPosRaw;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6BAD80  (binary VA: 0x6bad80)
-// Original: sub_6BAD80
-// ----------------------------------------------------------------------------
-int sub_6BAD80(const void *a1_raw, int a2)
+// Binary VA: 0x6bad80 (PhysicsHavokCarBody::getWheelCollideBody)
+int sub_6BAD80(const void *bodyRaw, int wheelIdx)
 {
-  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
-  int result;
-
-  result = 0;
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-    return sub_6911C0(*(uint32_t *)(a1 + 8), a2);
-  return result;
+    return static_cast<int>(reinterpret_cast<uintptr_t>(
+        static_cast<const PhysicsHavokCarBody *>(bodyRaw)->getWheelCollideBody(wheelIdx)));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6BADC0  (binary VA: 0x6badc0)
-// Original: sub_6BADC0
-// ----------------------------------------------------------------------------
-int * sub_6BADC0(int *a1, const void *a2_raw)
+// Binary VA: 0x6badc0 (PhysicsHavokCarBody::getSuspensionInfos, sret)
+int *sub_6BADC0(int *outVec, const void *bodyRaw)
 {
-  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
-  int *result;
-  int v3;
-
-  result = a1;
-  v3 = *(uint32_t *)(a2 + 8);
-  if ( v3 != 0 )
-  {
-    sub_692850(a1, v3);
-    return a1;
-  }
-  else
-  {
-    *a1 = 0;
-    a1[1] = 0;
-    a1[2] = 0;
-  }
-  return result;
+    const G4VectorRaw infos = static_cast<const PhysicsHavokCarBody *>(bodyRaw)->getSuspensionInfos();
+    std::memcpy(outVec, &infos, sizeof(infos));
+    return outVec;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6BAE20  (binary VA: 0x6bae20)
-// Original: sub_6BAE20
-// ----------------------------------------------------------------------------
-int sub_6BAE20(uint32_t *a1)
+// Binary VA: 0x6bae20 (virtual thunk to PhysicsHavokCarBody::~PhysicsHavokCarBody D1)
+int sub_6BAE20(uint32_t *vbasePtr)
 {
-  return ((sub_6BAE40((char *)a1 + *(uint32_t *)(*a1 - 12))), (int)0);
+    sub_6BAE40(reinterpret_cast<int *>(adjustVirtualBase(vbasePtr, 12u)));
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6BAE30  (binary VA: 0x6bae30)
-// Original: sub_6BAE30
-// ----------------------------------------------------------------------------
-int sub_6BAE30(int a1)
+// Binary VA: 0x6bae30 (non-virtual thunk -4 to PhysicsHavokCarBody::~PhysicsHavokCarBody D1)
+int sub_6BAE30(int subobjAddr)
 {
-  return ((sub_6BAE40(a1 - 4)), (int)0);
+    sub_6BAE40(reinterpret_cast<int *>(static_cast<uintptr_t>(subobjAddr - 4)));
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6BAE40  (binary VA: 0x6bae40)
-// Original: sub_6BAE40
-// ----------------------------------------------------------------------------
-void sub_6BAE40(int *a1)
+// Binary VA: 0x6bae40 (PhysicsHavokCarBody::~PhysicsHavokCarBody D1)
+void sub_6BAE40(int *bodyRaw)
 {
-  reinterpret_cast<PhysicsHavokCarBody *>(a1)->PhysicsHavokCarBody::~PhysicsHavokCarBody();
+    reinterpret_cast<PhysicsHavokCarBody *>(bodyRaw)->PhysicsHavokCarBody::~PhysicsHavokCarBody();
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6BBB10  (binary VA: 0x6bbb10)
-// Original: sub_6BBB10
-// ----------------------------------------------------------------------------
-int sub_6BBB10(uint32_t *a1, int a2)
+// Binary VA: 0x6bbb10 (virtual thunk to PhysicsHavokCarBody::Create)
+int sub_6BBB10(uint32_t *vbasePtr, int infoAddr)
 {
-  return sub_6BBB20((uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 20)), (const void *)(uintptr_t)a2);
+    return sub_6BBB20(
+        reinterpret_cast<uint32_t *>(adjustVirtualBase(vbasePtr, 20u)),
+        reinterpret_cast<const void *>(static_cast<uintptr_t>(infoAddr)));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6BBB20  (binary VA: 0x6bbb20)
-// Original: sub_6BBB20
-// ----------------------------------------------------------------------------
-int sub_6BBB20(uint32_t *a2, const void *a3_ptr)
+// Binary VA: 0x6bbb20 (PhysicsHavokCarBody::Create)
+int sub_6BBB20(uint32_t *bodyRaw, const void *infoRaw)
 {
-  int a3 = (int)(uintptr_t)a3_ptr;
-  int v3;
-  int address;
-  uint32_t *v6;
-  int v7;
+    return reinterpret_cast<PhysicsHavokCarBody *>(bodyRaw)->Create(
+        *static_cast<const PhysicsBodyCInfo *>(infoRaw)) ? 1 : 0;
+}
 
-  v3 = 0;
-  if ( a2[2] == 0
-    && (**(int (***)(int))a3)(a3) == 8
-    && (uint8_t)sub_683390((int)(uintptr_t)(a2) + *(uint32_t *)(*a2 - 12), a3) != 0 )
-  {
-    address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
-    v6 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
-                     *(uint32_t *)(*(uint32_t *)address + 44),
-                     224);
-    sub_690B00(v6);
-    a2[2] = (uint32_t)(uintptr_t)(v6);
-    a2[3] = *(uint32_t *)(a3 + 1984);
-    a2[4] = *(uint32_t *)(a3 + 1988);
-    if ( (uint8_t)sub_692CB0(0.0L, v6, a3, a2) != 0 )
+// Binary VA: 0x6bbed0 (virtual thunk to PhysicsHavokCarBody::~PhysicsHavokCarBody D0)
+int sub_6BBED0(uint32_t *vbasePtr)
+{
+    return sub_6BBEF0(reinterpret_cast<int *>(adjustVirtualBase(vbasePtr, 12u)));
+}
+
+// Binary VA: 0x6bbee0 (non-virtual thunk -4 to PhysicsHavokCarBody::~PhysicsHavokCarBody D0)
+int sub_6BBEE0(int subobjAddr)
+{
+    return sub_6BBEF0(reinterpret_cast<int *>(static_cast<uintptr_t>(subobjAddr - 4)));
+}
+
+// Binary VA: 0x6bbef0 (PhysicsHavokCarBody::~PhysicsHavokCarBody D0)
+int sub_6BBEF0(int *bodyRaw)
+{
+    reinterpret_cast<PhysicsHavokCarBody *>(bodyRaw)->PhysicsHavokCarBody::~PhysicsHavokCarBody();
+    PhysicsHavokCarBody::operator delete(bodyRaw);
+    return 0;
+}
+
+// Binary VA: 0x6bc160 (legacy 46-arg TU07 wrapper forwarding to true 2-arg PhysicsHavokCarBody::applyAction)
+int sub_6BC160(float *bodyRaw, float dt, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int64_t, float, float, float, int, float, float, float, int, float, float, float, float, float, float, float, float)
+{
+    reinterpret_cast<PhysicsHavokCarBody *>(bodyRaw)->applyAction(dt);
+    return 0;
+}
+
+// Binary VA: 0x6bcfa0 (virtual thunk to PhysicsHavokBoatBody::Destroy)
+int sub_6BCFA0(uint32_t *vbasePtr)
+{
+    return sub_6BCFB0(adjustVirtualBase(vbasePtr, 28u));
+}
+
+// Binary VA: 0x6bcfb0 (PhysicsHavokBoatBody::Destroy)
+int sub_6BCFB0(void *bodyRaw)
+{
+    static_cast<PhysicsHavokBoatBody *>(bodyRaw)->Destroy();
+    return 0;
+}
+
+// Binary VA: 0x6bd030 (virtual thunk to PhysicsHavokAirplaneBody::Destroy)
+int sub_6BD030(uint32_t *vbasePtr)
+{
+    return sub_6BD040(adjustVirtualBase(vbasePtr, 28u));
+}
+
+// Binary VA: 0x6bd040 (PhysicsHavokAirplaneBody::Destroy)
+int sub_6BD040(void *bodyRaw)
+{
+    static_cast<PhysicsHavokAirplaneBody *>(bodyRaw)->Destroy();
+    return 0;
+}
+
+// Binary VA: 0x6bd280 (virtual thunk to PhysicsHavokAirplaneBody::~PhysicsHavokAirplaneBody D1)
+int sub_6BD280(uint32_t *vbasePtr)
+{
+    sub_6BD2A0(reinterpret_cast<int *>(adjustVirtualBase(vbasePtr, 12u)));
+    return 0;
+}
+
+// Binary VA: 0x6bd290 (non-virtual thunk -124 to PhysicsHavokAirplaneBody::~PhysicsHavokAirplaneBody D1)
+int sub_6BD290(int subobjAddr)
+{
+    sub_6BD2A0(reinterpret_cast<int *>(static_cast<uintptr_t>(subobjAddr - 124)));
+    return 0;
+}
+
+// Binary VA: 0x6bd2a0 (PhysicsHavokAirplaneBody::~PhysicsHavokAirplaneBody D1)
+void sub_6BD2A0(int *bodyRaw)
+{
+    reinterpret_cast<PhysicsHavokAirplaneBody *>(bodyRaw)->PhysicsHavokAirplaneBody::~PhysicsHavokAirplaneBody();
+}
+
+// Binary VA: 0x6bd380 (virtual thunk to PhysicsHavokAirplaneBody::~PhysicsHavokAirplaneBody D0)
+int sub_6BD380(uint32_t *vbasePtr)
+{
+    return sub_6BD3A0(reinterpret_cast<int *>(adjustVirtualBase(vbasePtr, 12u)));
+}
+
+// Binary VA: 0x6bd390 (non-virtual thunk -124 to PhysicsHavokAirplaneBody::~PhysicsHavokAirplaneBody D0)
+int sub_6BD390(int subobjAddr)
+{
+    return sub_6BD3A0(reinterpret_cast<int *>(static_cast<uintptr_t>(subobjAddr - 124)));
+}
+
+// Binary VA: 0x6bd3a0 (PhysicsHavokAirplaneBody::~PhysicsHavokAirplaneBody D0)
+int sub_6BD3A0(int *bodyRaw)
+{
+    reinterpret_cast<PhysicsHavokAirplaneBody *>(bodyRaw)->PhysicsHavokAirplaneBody::~PhysicsHavokAirplaneBody();
+    PhysicsHavokAirplaneBody::operator delete(bodyRaw);
+    return 0;
+}
+
+// Binary VA: 0x6bd4b0 (virtual thunk to PhysicsHavokBoatBody::~PhysicsHavokBoatBody D1)
+int sub_6BD4B0(uint32_t *vbasePtr)
+{
+    sub_6BD4D0(reinterpret_cast<int *>(adjustVirtualBase(vbasePtr, 12u)));
+    return 0;
+}
+
+// Binary VA: 0x6bd4c0 (non-virtual thunk -80 to PhysicsHavokBoatBody::~PhysicsHavokBoatBody D1)
+int sub_6BD4C0(int subobjAddr)
+{
+    sub_6BD4D0(reinterpret_cast<int *>(static_cast<uintptr_t>(subobjAddr - 80)));
+    return 0;
+}
+
+// Binary VA: 0x6bd4d0 (PhysicsHavokBoatBody::~PhysicsHavokBoatBody D1)
+void sub_6BD4D0(int *bodyRaw)
+{
+    reinterpret_cast<PhysicsHavokBoatBody *>(bodyRaw)->PhysicsHavokBoatBody::~PhysicsHavokBoatBody();
+}
+
+// Binary VA: 0x6bd5a0 (virtual thunk to PhysicsHavokBoatBody::~PhysicsHavokBoatBody D0)
+int sub_6BD5A0(uint32_t *vbasePtr)
+{
+    return sub_6BD5C0(reinterpret_cast<int *>(adjustVirtualBase(vbasePtr, 12u)));
+}
+
+// Binary VA: 0x6bd5b0 (non-virtual thunk -80 to PhysicsHavokBoatBody::~PhysicsHavokBoatBody D0)
+int sub_6BD5B0(int subobjAddr)
+{
+    return sub_6BD5C0(reinterpret_cast<int *>(static_cast<uintptr_t>(subobjAddr - 80)));
+}
+
+// Binary VA: 0x6bd5c0 (PhysicsHavokBoatBody::~PhysicsHavokBoatBody D0)
+int sub_6BD5C0(int *bodyRaw)
+{
+    reinterpret_cast<PhysicsHavokBoatBody *>(bodyRaw)->PhysicsHavokBoatBody::~PhysicsHavokBoatBody();
+    PhysicsHavokBoatBody::operator delete(bodyRaw);
+    return 0;
+}
+
+// Binary VA: 0x6c10f0 (virtual thunk to PhysicsHavokBoatBody::Create)
+int sub_6C10F0(uint32_t *vbasePtr, int infoAddr)
+{
+    return sub_6C1100(reinterpret_cast<uint32_t *>(adjustVirtualBase(vbasePtr, 20u)), infoAddr);
+}
+
+// Binary VA: 0x6c1100 (PhysicsHavokBoatBody::Create)
+int sub_6C1100(uint32_t *bodyRaw, int infoAddr)
+{
+    return reinterpret_cast<PhysicsHavokBoatBody *>(bodyRaw)->Create(
+        *reinterpret_cast<const PhysicsBodyCInfo *>(static_cast<uintptr_t>(infoAddr))) ? 1 : 0;
+}
+
+// Binary VA: 0x6cade0 (PhysicsHavokAirplaneBody C2 base-subobject ctor)
+int sub_6CADE0(int *selfRaw, int *vtt, int worldAddr)
+{
+    sub_69EBD0(static_cast<int>(reinterpret_cast<uintptr_t>(selfRaw)), vtt + 1, worldAddr);
+    sub_690A00(selfRaw + 31, vtt + 5);
+    const int primaryVptr = *vtt;
+    *selfRaw = primaryVptr;
+    *reinterpret_cast<int *>(reinterpret_cast<uint8_t *>(selfRaw)
+        + *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(primaryVptr - 12))) = vtt[7];
+    const int secondaryVptr = vtt[8];
+    selfRaw[31] = secondaryVptr;
+    selfRaw[32] = 0;
+    return secondaryVptr;
+}
+
+// Binary VA: 0x6cae70 (PhysicsHavokAirplaneBody C1 ctor wrapper)
+int (**sub_6CAE70(uint32_t *selfRaw, int *world))(int)
+{
+    new (selfRaw) PhysicsHavokAirplaneBody(world);
+    return reinterpret_cast<int (**)(int)>(&off_2056258);
+}
+
+// Binary VA: 0x6caf10 (PhysicsHavokAirplaneBody D2 base-subobject dtor)
+int *sub_6CAF10(int *selfRaw, int *vtt)
+{
+    const int primaryVptr = *vtt;
+    *selfRaw = primaryVptr;
+    *reinterpret_cast<int *>(reinterpret_cast<uint8_t *>(selfRaw)
+        + *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(primaryVptr - 12))) = vtt[7];
+    selfRaw[31] = vtt[8];
+
+    void *rigidBody = reinterpret_cast<void *>(static_cast<uintptr_t>(selfRaw[32]));
+    releaseHkAction(rigidBody);
+    selfRaw[32] = 0;
+
+    sub_690AE0(selfRaw + 31, vtt + 5);
+    return sub_69F150(selfRaw, vtt + 1);
+}
+
+// Binary VA: 0x6cafe0 (PhysicsHavokBoatBody C2 base-subobject ctor)
+int sub_6CAFE0(int *selfRaw, int *vtt, int worldAddr)
+{
+    sub_69F320(static_cast<int>(reinterpret_cast<uintptr_t>(selfRaw)), vtt + 1, worldAddr);
+    sub_690A00(selfRaw + 20, vtt + 5);
+    const int primaryVptr = *vtt;
+    *selfRaw = primaryVptr;
+    *reinterpret_cast<int *>(reinterpret_cast<uint8_t *>(selfRaw)
+        + *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(primaryVptr - 12))) = vtt[7];
+    const int secondaryVptr = vtt[8];
+    selfRaw[20] = secondaryVptr;
+    selfRaw[21] = 0;
+    return secondaryVptr;
+}
+
+// Binary VA: 0x6cb070 (PhysicsHavokBoatBody C1 ctor wrapper)
+int (**sub_6CB070(uint32_t *selfRaw, int *world))(int)
+{
+    new (selfRaw) PhysicsHavokBoatBody(world);
+    return reinterpret_cast<int (**)(int)>(&off_2056EB0);
+}
+
+// Binary VA: 0x6cb110 (PhysicsHavokBoatBody D2 base-subobject dtor)
+int *sub_6CB110(int *selfRaw, int *vtt)
+{
+    const int primaryVptr = *vtt;
+    *selfRaw = primaryVptr;
+    *reinterpret_cast<int *>(reinterpret_cast<uint8_t *>(selfRaw)
+        + *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(primaryVptr - 12))) = vtt[7];
+    selfRaw[20] = vtt[8];
+
+    void *rigidBody = reinterpret_cast<void *>(static_cast<uintptr_t>(selfRaw[21]));
+    releaseHkAction(rigidBody);
+    selfRaw[21] = 0;
+
+    sub_690AE0(selfRaw + 20, vtt + 5);
+    return sub_69F860(selfRaw, vtt + 1);
+}
+
+// Binary VA: 0x6cb9b0 (PhysicsHavokCarBody C2 base-subobject ctor)
+int sub_6CB9B0(int *selfRaw, int *vtt)
+{
+    sub_6A09A0(selfRaw, vtt + 1, 0);
+    sub_690A00(selfRaw + 1, vtt + 5);
+    const int primaryVptr = *vtt;
+    *selfRaw = primaryVptr;
+    *reinterpret_cast<int *>(reinterpret_cast<uint8_t *>(selfRaw)
+        + *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(primaryVptr - 12))) = vtt[7];
+    const int secondaryVptr = vtt[8];
+    selfRaw[1] = secondaryVptr;
+    selfRaw[2] = 0;
+    selfRaw[3] = static_cast<int>(floatBits(0.5f));
+    selfRaw[4] = static_cast<int>(floatBits(1.0f));
+    return secondaryVptr;
+}
+
+// Binary VA: 0x6cba50 (PhysicsHavokCarBody C1 ctor wrapper; target of LinkerSymbolBridge & Option A)
+int (**sub_6CBA50(int *selfRaw, int *world))(int)
+{
+    new (selfRaw) PhysicsHavokCarBody(world);
+    return reinterpret_cast<int (**)(int)>(&off_2058354);
+}
+
+// Binary VA: 0x6cbb00 (PhysicsHavokCarBody D2 base-subobject dtor)
+int *sub_6CBB00(int *selfRaw, int *vtt)
+{
+    const int primaryVptr = *vtt;
+    *selfRaw = primaryVptr;
+    *reinterpret_cast<int *>(reinterpret_cast<uint8_t *>(selfRaw)
+        + *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(primaryVptr - 12))) = vtt[7];
+    selfRaw[1] = vtt[8];
+
+    if (selfRaw[2] != 0)
     {
-      return sub_6833D0((uint32_t *)((char *)a2 + *(uint32_t *)(*a2 - 12)), a3);
+        G4_VCALL<void>(static_cast<uintptr_t>(selfRaw[2]), 4);
     }
-    else
-    {
-      v7 = a2[2];
-      if ( v7 != 0 )
-        (*(void (**)(uint32_t))(*(uint32_t *)v7 + 4))(a2[2]);
-      a2[2] = 0;
-      return 0;
-    }
-  }
-  return v3;
+    selfRaw[2] = 0;
+
+    sub_690AE0(selfRaw + 1, vtt + 5);
+    return sub_6A0AF0(selfRaw, vtt + 1);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6BBED0  (binary VA: 0x6bbed0)
-// Original: sub_6BBED0
-// ----------------------------------------------------------------------------
-int sub_6BBED0(uint32_t *a1)
+// Binary VA: 0x6d24a0 (virtual thunk to PhysicsHavokAirplaneBody::getThis)
+int sub_6D24A0(uint32_t *vbasePtr)
 {
-  return sub_6BBEF0((char *)a1 + *(uint32_t *)(*a1 - 12));
+    return sub_6D24C0(static_cast<int>(reinterpret_cast<uintptr_t>(adjustVirtualBase(vbasePtr, 272u))));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6BBEE0  (binary VA: 0x6bbee0)
-// Original: sub_6BBEE0
-// ----------------------------------------------------------------------------
-int sub_6BBEE0(int a1)
+// Binary VA: 0x6d24c0 (PhysicsHavokAirplaneBody::getThis)
+int sub_6D24C0(int bodyAddr)
 {
-  return sub_6BBEF0(a1 - 4);
+    return bodyAddr;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6BBEF0  (binary VA: 0x6bbef0)
-// Original: sub_6BBEF0
-// ----------------------------------------------------------------------------
-int sub_6BBEF0(int *a1)
+// Binary VA: 0x6d24d0 (virtual thunk to PhysicsHavokAirplaneBody::isFixed)
+int sub_6D24D0(uint32_t *)
 {
-  reinterpret_cast<PhysicsHavokCarBody *>(a1)->PhysicsHavokCarBody::~PhysicsHavokCarBody();
-  PhysicsHavokCarBody::operator delete(a1);
-  return 0;
+    return sub_6D2500();
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6BC160  (binary VA: 0x6bc160)
-// Original: sub_6BC160
-// ----------------------------------------------------------------------------
-int sub_6BC160(float *a1, float a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int64_t a30, float a31, float a32, float a33, int a34, float a35, float a36, float a37, int a38, float a39, float a40, float a41, float a42, float a43, float a44, float a45, float a46)
+// Binary VA: 0x6d24f0 (non-virtual thunk -124 to PhysicsHavokAirplaneBody::isFixed)
+int sub_6D24F0(int)
 {
-  // the lift lost track of this frame (locals read as arguments): use the recovered body
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, float)>(&g4r_6bc160)((uint32_t)(uintptr_t)a1, a2);
+    return sub_6D2500();
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6BCFA0  (binary VA: 0x6bcfa0)
-// Original: sub_6BCFA0
-// ----------------------------------------------------------------------------
-int sub_6BCFA0(uint32_t *a1)
-{
-  return sub_6BCFB0((char *)a1 + *(uint32_t *)(*a1 - 28));
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_6BCFB0  (binary VA: 0x6bcfb0)
-// Original: sub_6BCFB0
-// ----------------------------------------------------------------------------
-int sub_6BCFB0(void *a1_raw)
-{
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  int result;
-  int v2;
-  int32_t v3;
-  int v4;
-  int32_t v5;
-  int32_t v6; // ett
-
-  result = *(uint32_t *)(a1 + 84);
-  if ( result != 0 )
-  {
-    (*(void (**)(uint32_t))(*(uint32_t *)result + 56))(*(uint32_t *)(a1 + 84));
-    result = (*(int (**)(uint32_t))(**(uint32_t **)(a1 + 84) + 48))(*(uint32_t *)(a1 + 84));
-    v2 = *(uint32_t *)(a1 + 84);
-    if ( *(uint16_t *)(v2 + 6) != 0 )
-    {
-      do
-      {
-        v3 = *(uint32_t *)(v2 + 4);
-        HIWORD(v4) = HIWORD(v3);
-        LOWORD(v4) = 0;
-        v5 = v4 | (uint16_t)(v3 - 1);
-        v6 = v3;
-        result = __sync_val_compare_and_swap((volatile int32_t *)(v2 + 4), v3, v5);
-      }
-      while ( v6 != result );
-      if ( (uint16_t)v5 == 0 )
-        result = G4_VCALL<int>(v2, 16);
-    }
-    *(uint32_t *)(a1 + 84) = 0;
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_6BD030  (binary VA: 0x6bd030)
-// Original: sub_6BD030
-// ----------------------------------------------------------------------------
-int sub_6BD030(uint32_t *a1)
-{
-  return sub_6BD040((char *)a1 + *(uint32_t *)(*a1 - 28));
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_6BD040  (binary VA: 0x6bd040)
-// Original: sub_6BD040
-// ----------------------------------------------------------------------------
-int sub_6BD040(void *a1_raw)
-{
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  int result;
-  int v2;
-  int32_t v3;
-  int v4;
-  int32_t v5;
-  int32_t v6; // ett
-
-  result = *(uint32_t *)(a1 + 128);
-  if ( result != 0 )
-  {
-    (*(void (**)(uint32_t))(*(uint32_t *)result + 56))(*(uint32_t *)(a1 + 128));
-    result = (*(int (**)(uint32_t))(**(uint32_t **)(a1 + 128) + 48))(*(uint32_t *)(a1 + 128));
-    v2 = *(uint32_t *)(a1 + 128);
-    if ( *(uint16_t *)(v2 + 6) != 0 )
-    {
-      do
-      {
-        v3 = *(uint32_t *)(v2 + 4);
-        HIWORD(v4) = HIWORD(v3);
-        LOWORD(v4) = 0;
-        v5 = v4 | (uint16_t)(v3 - 1);
-        v6 = v3;
-        result = __sync_val_compare_and_swap((volatile int32_t *)(v2 + 4), v3, v5);
-      }
-      while ( v6 != result );
-      if ( (uint16_t)v5 == 0 )
-        result = G4_VCALL<int>(v2, 16);
-    }
-    *(uint32_t *)(a1 + 128) = 0;
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_6BD280  (binary VA: 0x6bd280)
-// Original: sub_6BD280
-// ----------------------------------------------------------------------------
-int sub_6BD280(uint32_t *a1)
-{
-  return ((sub_6BD2A0((char *)a1 + *(uint32_t *)(*a1 - 12))), (int)0);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_6BD290  (binary VA: 0x6bd290)
-// Original: sub_6BD290
-// ----------------------------------------------------------------------------
-int sub_6BD290(int a1)
-{
-  return ((sub_6BD2A0(a1 - 124)), (int)0);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_6BD2A0  (binary VA: 0x6bd2a0)
-// Original: sub_6BD2A0
-// ----------------------------------------------------------------------------
-void sub_6BD2A0(int *a1)
-{
-  reinterpret_cast<PhysicsHavokAirplaneBody *>(a1)->PhysicsHavokAirplaneBody::~PhysicsHavokAirplaneBody();
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_6BD380  (binary VA: 0x6bd380)
-// Original: sub_6BD380
-// ----------------------------------------------------------------------------
-int sub_6BD380(uint32_t *a1)
-{
-  return sub_6BD3A0((char *)a1 + *(uint32_t *)(*a1 - 12));
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_6BD390  (binary VA: 0x6bd390)
-// Original: sub_6BD390
-// ----------------------------------------------------------------------------
-int sub_6BD390(int a1)
-{
-  return sub_6BD3A0(a1 - 124);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_6BD3A0  (binary VA: 0x6bd3a0)
-// Original: sub_6BD3A0
-// ----------------------------------------------------------------------------
-int sub_6BD3A0(int *a1)
-{
-  reinterpret_cast<PhysicsHavokAirplaneBody *>(a1)->PhysicsHavokAirplaneBody::~PhysicsHavokAirplaneBody();
-  PhysicsHavokAirplaneBody::operator delete(a1);
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_6BD4B0  (binary VA: 0x6bd4b0)
-// Original: sub_6BD4B0
-// ----------------------------------------------------------------------------
-int sub_6BD4B0(uint32_t *a1)
-{
-  return ((sub_6BD4D0((char *)a1 + *(uint32_t *)(*a1 - 12))), (int)0);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_6BD4C0  (binary VA: 0x6bd4c0)
-// Original: sub_6BD4C0
-// ----------------------------------------------------------------------------
-int sub_6BD4C0(int a1)
-{
-  return ((sub_6BD4D0(a1 - 80)), (int)0);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_6BD4D0  (binary VA: 0x6bd4d0)
-// Original: sub_6BD4D0
-// ----------------------------------------------------------------------------
-void sub_6BD4D0(int *a1)
-{
-  reinterpret_cast<PhysicsHavokBoatBody *>(a1)->PhysicsHavokBoatBody::~PhysicsHavokBoatBody();
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_6BD5A0  (binary VA: 0x6bd5a0)
-// Original: sub_6BD5A0
-// ----------------------------------------------------------------------------
-int sub_6BD5A0(uint32_t *a1)
-{
-  return sub_6BD5C0((char *)a1 + *(uint32_t *)(*a1 - 12));
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_6BD5B0  (binary VA: 0x6bd5b0)
-// Original: sub_6BD5B0
-// ----------------------------------------------------------------------------
-int sub_6BD5B0(int a1)
-{
-  return sub_6BD5C0(a1 - 80);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_6BD5C0  (binary VA: 0x6bd5c0)
-// Original: sub_6BD5C0
-// ----------------------------------------------------------------------------
-int sub_6BD5C0(int *a1)
-{
-  reinterpret_cast<PhysicsHavokBoatBody *>(a1)->PhysicsHavokBoatBody::~PhysicsHavokBoatBody();
-  PhysicsHavokBoatBody::operator delete(a1);
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_6C10F0  (binary VA: 0x6c10f0)
-// Original: sub_6C10F0
-// ----------------------------------------------------------------------------
-int sub_6C10F0(uint32_t *a1, int a2)
-{
-  return sub_6C1100((char *)a1 + *(uint32_t *)(*a1 - 20), a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_6C1100  (binary VA: 0x6c1100)
-// Original: sub_6C1100
-// ----------------------------------------------------------------------------
-int sub_6C1100(uint32_t *a1, int a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_6c1100)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_6CADE0  (binary VA: 0x6cade0)
-// Original: sub_6CADE0
-// ----------------------------------------------------------------------------
-int sub_6CADE0(int *a1, int *a2, int a3)
-{
-  int v3;
-  int result;
-
-  sub_69EBD0((int)(uintptr_t)(a1), a2 + 1, a3);
-  sub_690A00(a1 + 31, a2 + 5);
-  v3 = *a2;
-  *a1 = *a2;
-  *(int *)((char *)a1 + *(uint32_t *)(v3 - 12)) = a2[7];
-  result = a2[8];
-  a1[31] = result;
-  a1[32] = 0;
-  return result;
-}
-
-
-
-// ============================================================================
-// Address:   0x6cae70 (size: 160 bytes)
-// Symbol:    sub_6CAE70
-// Demangled: sub_6CAE70
-// ============================================================================
-int (**sub_6CAE70(uint32_t *a1, int *a2))(int)
-{
-  new (a1) PhysicsHavokAirplaneBody(a2);
-  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_2056258));
-}
-// ----------------------------------------------------------------------------
-// Function: sub_6CAF10  (binary VA: 0x6caf10)
-// Original: sub_6CAF10
-// ----------------------------------------------------------------------------
-int * sub_6CAF10(int *a1, int *a2)
-{
-  int v2;
-  int v3;
-  int v4;
-  int32_t v5;
-  int v6;
-  int32_t v7;
-
-  v2 = *a2;
-  *a1 = *a2;
-  *(int *)((char *)a1 + *(uint32_t *)(v2 - 12)) = a2[7];
-  a1[31] = a2[8];
-  v3 = a1[32];
-  if ( v3 != 0 )
-  {
-    (*(void (**)(int))(*(uint32_t *)v3 + 56))(a1[32]);
-    G4_VCALL<void>(a1[32], 48);
-    v4 = a1[32];
-    if ( *(uint16_t *)(v4 + 6) != 0 )
-    {
-      do
-      {
-        v5 = *(uint32_t *)(v4 + 4);
-        HIWORD(v6) = HIWORD(v5);
-        LOWORD(v6) = 0;
-        v7 = v6 | (uint16_t)(v5 - 1);
-      }
-      while ( v5 != __sync_val_compare_and_swap((volatile int32_t *)(v4 + 4), v5, v7) );
-      if ( (uint16_t)v7 == 0 )
-        G4_VCALL<void>(v4, 16);
-    }
-    a1[32] = 0;
-  }
-  sub_690AE0(a1 + 31, a2 + 5);
-  return sub_69F150(a1, a2 + 1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_6CAFE0  (binary VA: 0x6cafe0)
-// Original: sub_6CAFE0
-// ----------------------------------------------------------------------------
-int sub_6CAFE0(int *a1, int *a2, int a3)
-{
-  int v3;
-  int result;
-
-  sub_69F320((int)(uintptr_t)(a1), a2 + 1, a3);
-  sub_690A00(a1 + 20, a2 + 5);
-  v3 = *a2;
-  *a1 = *a2;
-  *(int *)((char *)a1 + *(uint32_t *)(v3 - 12)) = a2[7];
-  result = a2[8];
-  a1[20] = result;
-  a1[21] = 0;
-  return result;
-}
-
-
-
-// ============================================================================
-// Address:   0x6cb070 (size: 151 bytes)
-// Symbol:    sub_6CB070
-// Demangled: sub_6CB070
-// ============================================================================
-int (**sub_6CB070(uint32_t *a1, int *a2))(int)
-{
-  new (a1) PhysicsHavokBoatBody(a2);
-  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_2056EB0));
-}
-// ----------------------------------------------------------------------------
-// Function: sub_6CB110  (binary VA: 0x6cb110)
-// Original: sub_6CB110
-// ----------------------------------------------------------------------------
-int * sub_6CB110(int *a1, int *a2)
-{
-  int v2;
-  int v3;
-  int v4;
-  int32_t v5;
-  int v6;
-  int32_t v7;
-
-  v2 = *a2;
-  *a1 = *a2;
-  *(int *)((char *)a1 + *(uint32_t *)(v2 - 12)) = a2[7];
-  a1[20] = a2[8];
-  v3 = a1[21];
-  if ( v3 != 0 )
-  {
-    (*(void (**)(int))(*(uint32_t *)v3 + 56))(a1[21]);
-    G4_VCALL<void>(a1[21], 48);
-    v4 = a1[21];
-    if ( *(uint16_t *)(v4 + 6) != 0 )
-    {
-      do
-      {
-        v5 = *(uint32_t *)(v4 + 4);
-        HIWORD(v6) = HIWORD(v5);
-        LOWORD(v6) = 0;
-        v7 = v6 | (uint16_t)(v5 - 1);
-      }
-      while ( v5 != __sync_val_compare_and_swap((volatile int32_t *)(v4 + 4), v5, v7) );
-      if ( (uint16_t)v7 == 0 )
-        G4_VCALL<void>(v4, 16);
-    }
-    a1[21] = 0;
-  }
-  sub_690AE0(a1 + 20, a2 + 5);
-  return sub_69F860(a1, a2 + 1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_6CB9B0  (binary VA: 0x6cb9b0)
-// Original: sub_6CB9B0
-// ----------------------------------------------------------------------------
-int sub_6CB9B0(int *a1, int *a2)
-{
-  int v2;
-  int result;
-
-  sub_6A09A0(a1, a2 + 1, 0);
-  sub_690A00(a1 + 1, a2 + 5);
-  v2 = *a2;
-  *a1 = *a2;
-  *(int *)((char *)a1 + *(uint32_t *)(v2 - 12)) = a2[7];
-  result = a2[8];
-  a1[1] = result;
-  a1[2] = 0;
-  a1[3] = 1056964608;
-  a1[4] = 1065353216;
-  return result;
-}
-
-
-
-// ============================================================================
-// Address:   0x6cba50 (size: 165 bytes)
-// Symbol:    sub_6CBA50
-// Demangled: sub_6CBA50
-// ============================================================================
-int (**sub_6CBA50(int *a1, int *a2))(int)
-{
-  new (a1) PhysicsHavokCarBody(a2);
-  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_2058354));
-}
-// ----------------------------------------------------------------------------
-// Function: sub_6CBB00  (binary VA: 0x6cbb00)
-// Original: sub_6CBB00
-// ----------------------------------------------------------------------------
-int * sub_6CBB00(int *a1, int *a2)
-{
-  int v2;
-  int v3;
-
-  v2 = *a2;
-  *a1 = *a2;
-  *(int *)((char *)a1 + *(uint32_t *)(v2 - 12)) = a2[7];
-  a1[1] = a2[8];
-  v3 = a1[2];
-  if ( v3 != 0 )
-    (*(void (**)(int))(*(uint32_t *)v3 + 4))(a1[2]);
-  a1[2] = 0;
-  sub_690AE0(a1 + 1, a2 + 5);
-  return sub_6A0AF0(a1, a2 + 1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_6D24A0  (binary VA: 0x6d24a0)
-// Original: sub_6D24A0
-// ----------------------------------------------------------------------------
-int sub_6D24A0(uint32_t *a1)
-{
-  return sub_6D24C0((char *)a1 + *(uint32_t *)(*a1 - 272));
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_6D24C0  (binary VA: 0x6d24c0)
-// Original: sub_6D24C0
-// ----------------------------------------------------------------------------
-int sub_6D24C0(int a1)
-{
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_6D24D0  (binary VA: 0x6d24d0)
-// Original: sub_6D24D0
-// ----------------------------------------------------------------------------
-int sub_6D24D0(uint32_t *a1)
-{
-  return sub_6D2500((char *)a1 + *(uint32_t *)(*a1 - 240));
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_6D24F0  (binary VA: 0x6d24f0)
-// Original: sub_6D24F0
-// ----------------------------------------------------------------------------
-int sub_6D24F0(int a1)
-{
-  return sub_6D2500(a1 - 124);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_6D2500  (binary VA: 0x6d2500)
-// Original: sub_6D2500
-// ----------------------------------------------------------------------------
+// Binary VA: 0x6d2500 (PhysicsHavokAirplaneBody::isFixed)
 int sub_6D2500()
 {
-  return 0;
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D2510  (binary VA: 0x6d2510)
-// Original: sub_6D2510
-// ----------------------------------------------------------------------------
-int sub_6D2510(int a1)
+// Binary VA: 0x6d2510 (non-virtual thunk -124 to PhysicsHavokAirplaneBody::getRigidbody)
+int sub_6D2510(int subobjAddr)
 {
-  return sub_6D2520(a1 - 124);
+    return sub_6D2520(subobjAddr - 124);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D2520  (binary VA: 0x6d2520)
-// Original: sub_6D2520
-// ----------------------------------------------------------------------------
-int sub_6D2520(int a1)
+// Binary VA: 0x6d2520 (PhysicsHavokAirplaneBody::getRigidbody)
+int sub_6D2520(int bodyAddr)
 {
-  return *(uint32_t *)(*(uint32_t *)(a1 + 128) + 24);
+    return static_cast<int>(reinterpret_cast<uintptr_t>(
+        reinterpret_cast<const PhysicsHavokAirplaneBody *>(static_cast<uintptr_t>(bodyAddr))->getRigidbody()));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D2530  (binary VA: 0x6d2530)
-// Original: sub_6D2530
-// ----------------------------------------------------------------------------
-int sub_6D2530(uint32_t *a1)
+// Binary VA: 0x6d2530 (virtual thunk to PhysicsHavokBoatBody::getThis)
+int sub_6D2530(uint32_t *vbasePtr)
 {
-  return sub_6D2550((char *)a1 + *(uint32_t *)(*a1 - 272));
+    return sub_6D2550(static_cast<int>(reinterpret_cast<uintptr_t>(adjustVirtualBase(vbasePtr, 272u))));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D2550  (binary VA: 0x6d2550)
-// Original: sub_6D2550
-// ----------------------------------------------------------------------------
-int sub_6D2550(int a1)
+// Binary VA: 0x6d2550 (PhysicsHavokBoatBody::getThis)
+int sub_6D2550(int bodyAddr)
 {
-  return a1;
+    return bodyAddr;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D2560  (binary VA: 0x6d2560)
-// Original: sub_6D2560
-// ----------------------------------------------------------------------------
-int sub_6D2560(uint32_t *a1)
+// Binary VA: 0x6d2560 (virtual thunk to PhysicsHavokBoatBody::isFixed)
+int sub_6D2560(uint32_t *)
 {
-  return sub_6D2590((char *)a1 + *(uint32_t *)(*a1 - 240));
+    return sub_6D2590();
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D2580  (binary VA: 0x6d2580)
-// Original: sub_6D2580
-// ----------------------------------------------------------------------------
-int sub_6D2580(int a1)
+// Binary VA: 0x6d2580 (non-virtual thunk -80 to PhysicsHavokBoatBody::isFixed)
+int sub_6D2580(int)
 {
-  return sub_6D2590(a1 - 80);
+    return sub_6D2590();
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D2590  (binary VA: 0x6d2590)
-// Original: sub_6D2590
-// ----------------------------------------------------------------------------
+// Binary VA: 0x6d2590 (PhysicsHavokBoatBody::isFixed)
 int sub_6D2590()
 {
-  return 0;
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D25A0  (binary VA: 0x6d25a0)
-// Original: sub_6D25A0
-// ----------------------------------------------------------------------------
-int sub_6D25A0(int a1)
+// Binary VA: 0x6d25a0 (non-virtual thunk -80 to PhysicsHavokBoatBody::getRigidbody)
+int sub_6D25A0(int subobjAddr)
 {
-  return sub_6D25B0(a1 - 80);
+    return sub_6D25B0(subobjAddr - 80);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D25B0  (binary VA: 0x6d25b0)
-// Original: sub_6D25B0
-// ----------------------------------------------------------------------------
-int sub_6D25B0(int a1)
+// Binary VA: 0x6d25b0 (PhysicsHavokBoatBody::getRigidbody)
+int sub_6D25B0(int bodyAddr)
 {
-  return *(uint32_t *)(*(uint32_t *)(a1 + 84) + 24);
+    return static_cast<int>(reinterpret_cast<uintptr_t>(
+        reinterpret_cast<const PhysicsHavokBoatBody *>(static_cast<uintptr_t>(bodyAddr))->getRigidbody()));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D2600  (binary VA: 0x6d2600)
-// Original: sub_6D2600
-// ----------------------------------------------------------------------------
-int sub_6D2600(uint32_t *a1)
+// Binary VA: 0x6d2600 (virtual thunk to PhysicsHavokCarBody::getThis)
+int sub_6D2600(uint32_t *vbasePtr)
 {
-  return sub_6D2620((char *)a1 + *(uint32_t *)(*a1 - 272));
+    return sub_6D2620(static_cast<int>(reinterpret_cast<uintptr_t>(adjustVirtualBase(vbasePtr, 272u))));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D2620  (binary VA: 0x6d2620)
-// Original: sub_6D2620
-// ----------------------------------------------------------------------------
-int sub_6D2620(int a1)
+// Binary VA: 0x6d2620 (PhysicsHavokCarBody::getThis)
+int sub_6D2620(int bodyAddr)
 {
-  return a1;
+    return bodyAddr;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D2630  (binary VA: 0x6d2630)
-// Original: sub_6D2630
-// ----------------------------------------------------------------------------
-int sub_6D2630(uint32_t *a1)
+// Binary VA: 0x6d2630 (virtual thunk to PhysicsHavokCarBody::isFixed)
+int sub_6D2630(uint32_t *)
 {
-  return sub_6D2660((char *)a1 + *(uint32_t *)(*a1 - 240));
+    return sub_6D2660();
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D2650  (binary VA: 0x6d2650)
-// Original: sub_6D2650
-// ----------------------------------------------------------------------------
-int sub_6D2650(int a1)
+// Binary VA: 0x6d2650 (non-virtual thunk -4 to PhysicsHavokCarBody::isFixed)
+int sub_6D2650(int)
 {
-  return sub_6D2660(a1 - 4);
+    return sub_6D2660();
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D2660  (binary VA: 0x6d2660)
-// Original: sub_6D2660
-// ----------------------------------------------------------------------------
+// Binary VA: 0x6d2660 (PhysicsHavokCarBody::isFixed)
 int sub_6D2660()
 {
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_6D2670  (binary VA: 0x6d2670)
-// Original: sub_6D2670
-// ----------------------------------------------------------------------------
-int sub_6D2670(int a1)
-{
-  return sub_6D2680(a1 - 4);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_6D2680  (binary VA: 0x6d2680)
-// Original: sub_6D2680
-// ----------------------------------------------------------------------------
-int sub_6D2680(int a1)
-{
-  int v1;
-  int v2;
-  int result;
-
-  v1 = *(uint32_t *)(a1 + 8);
-  if ( v1 == 0 )
     return 0;
-  v2 = *(uint32_t *)(v1 + 24);
-  result = 0;
-  if ( v2 != 0 )
-    return *(uint32_t *)(v2 + 24);
-  return result;
 }
 
-
-
-// ============================================================================
-// Address:   0x6d26b0 (size: 115 bytes)
-// Symbol:    sub_6D26B0
-// Demangled: sub_6D26B0
-// ============================================================================
-int (**sub_6D26B0(uint32_t *a1))(int)
+// Binary VA: 0x6d2670 (non-virtual thunk -4 to PhysicsHavokCarBody::getRigidbody)
+int sub_6D2670(int subobjAddr)
 {
-  reinterpret_cast<PhysicsVehicleBrake *>(a1)->PhysicsVehicleBrake::~PhysicsVehicleBrake();
-  return (int (**)(int))(uintptr_t)(*a1);
-}
-// ----------------------------------------------------------------------------
-// Function: sub_6D2EB0  (binary VA: 0x6d2eb0)
-// Original: sub_6D2EB0
-// ----------------------------------------------------------------------------
-char * sub_6D2EB0(long double a1, void *a2_raw, int a3)
-{
-  uint8_t *a2 = static_cast<uint8_t *>(a2_raw);
-  char *result;
-
-  result = nullptr;
-  if ( *(uint32_t *)(a2 + 8) != 0 )
-    return sub_694010(a1, *(uint32_t **)(a2 + 8), a3);
-  return result;
+    return sub_6D2680(subobjAddr - 4);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D2EF0  (binary VA: 0x6d2ef0)
-// Original: sub_6D2EF0
-// ----------------------------------------------------------------------------
-int sub_6D2EF0(const void *a1_raw, unsigned int a2)
+// Binary VA: 0x6d2680 (PhysicsHavokCarBody::getRigidbody)
+int sub_6D2680(int bodyAddr)
 {
-  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
-  int result;
-
-  result = 0;
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-    return sub_693CE0(*(uint32_t *)(a1 + 8), a2);
-  return result;
+    return static_cast<int>(reinterpret_cast<uintptr_t>(
+        reinterpret_cast<const PhysicsHavokCarBody *>(static_cast<uintptr_t>(bodyAddr))->getRigidbody()));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D2F30  (binary VA: 0x6d2f30)
-// Original: sub_6D2F30
-// ----------------------------------------------------------------------------
-int sub_6D2F30(uint32_t *a1, char a2)
+// Binary VA: 0x6d26b0 (PhysicsVehicleBrake::~PhysicsVehicleBrake D1 wrapper)
+int (**sub_6D26B0(uint32_t *brakeRaw))(int)
 {
-  return sub_6D2F50((char *)a1 + *(uint32_t *)(*a1 - 60), a2);
+    reinterpret_cast<PhysicsVehicleBrake *>(brakeRaw)->PhysicsVehicleBrake::~PhysicsVehicleBrake();
+    return reinterpret_cast<int (**)(int)>(static_cast<uintptr_t>(*brakeRaw));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D2F40  (binary VA: 0x6d2f40)
-// Original: sub_6D2F40
-// ----------------------------------------------------------------------------
-int sub_6D2F40(int a1, char a2)
+// Binary VA: 0x6d2eb0 (legacy phantom-long-double wrapper -> PhysicsHavokCarBody::getBodyPart)
+char *sub_6D2EB0(long double /*unused*/, void *bodyRaw, int part)
 {
-  return sub_6D2F50(a1 - 4, a2);
+    return reinterpret_cast<char *>(
+        static_cast<PhysicsHavokCarBody *>(bodyRaw)->getBodyPart(static_cast<uint32_t>(part)));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D2F50  (binary VA: 0x6d2f50)
-// Original: sub_6D2F50
-// ----------------------------------------------------------------------------
-int sub_6D2F50(const void *a1_raw, char a2)
+// Binary VA: 0x6d2ef0 (PhysicsHavokCarBody::getWheelMaterialId)
+int sub_6D2EF0(const void *bodyRaw, unsigned int wheelIdx)
 {
-  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
-  int result;
-
-  result = *(uint32_t *)(a1 + 8);
-  if ( result != 0 )
-    return sub_692B70(*(uint32_t *)(a1 + 8), a2);
-  return result;
+    return static_cast<const PhysicsHavokCarBody *>(bodyRaw)->getWheelMaterialId(
+        static_cast<int32_t>(wheelIdx));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D2F90  (binary VA: 0x6d2f90)
-// Original: sub_6D2F90
-// ----------------------------------------------------------------------------
-int sub_6D2F90(long double a1, void *a2_raw, char a3, const void *a4_ptr)
+// Binary VA: 0x6d2f30 (virtual thunk to PhysicsHavokCarBody::enableCollision)
+int sub_6D2F30(uint32_t *vbasePtr, char enable)
 {
-  int a4 = (int)(uintptr_t)a4_ptr;
-  uint8_t *a2 = static_cast<uint8_t *>(a2_raw);
-  int result;
-
-  result = *(uint32_t *)(a2 + 8);
-  if ( result != 0 )
-    return sub_693B50(a1, *(uint32_t *)(a2 + 8), a3, a4);
-  return result;
+    return sub_6D2F50(adjustVirtualBase(vbasePtr, 60u), enable);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D2FD0  (binary VA: 0x6d2fd0)
-// Original: sub_6D2FD0
-// ----------------------------------------------------------------------------
-int sub_6D2FD0(const void *a1_raw, int a2)
+// Binary VA: 0x6d2f40 (non-virtual thunk -4 to PhysicsHavokCarBody::enableCollision)
+int sub_6D2F40(int subobjAddr, char enable)
 {
-  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
-  int result;
-
-  result = 0;
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-    return sub_691080(*(uint32_t *)(a1 + 8), a2);
-  return result;
+    return sub_6D2F50(reinterpret_cast<const void *>(static_cast<uintptr_t>(subobjAddr - 4)), enable);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D3010  (binary VA: 0x6d3010)
-// Original: sub_6D3010
-// ----------------------------------------------------------------------------
-int sub_6D3010(const void *a1_raw)
+// Binary VA: 0x6d2f50 (PhysicsHavokCarBody::enableCollision)
+int sub_6D2F50(const void *bodyRaw, char enable)
 {
-  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
-  int result;
-
-  result = 0;
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-    return sub_6910E0(*(uint32_t *)(a1 + 8));
-  return result;
+    const_cast<PhysicsHavokCarBody *>(static_cast<const PhysicsHavokCarBody *>(bodyRaw))
+        ->enableCollision(enable != 0);
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D3040  (binary VA: 0x6d3040)
-// Original: sub_6D3040
-// ----------------------------------------------------------------------------
-int sub_6D3040(uint32_t *a1)
+// Binary VA: 0x6d2f90 (legacy phantom-long-double wrapper -> PhysicsHavokCarBody::updateVehicleBodyInfo)
+int sub_6D2F90(long double /*unused*/, void *bodyRaw, char flags, const void *infoRaw)
 {
-  return sub_6D3060((char *)a1 + *(uint32_t *)(*a1 - 228));
+    static_cast<PhysicsHavokCarBody *>(bodyRaw)->updateVehicleBodyInfo(
+        static_cast<uint32_t>(static_cast<uint8_t>(flags)),
+        *static_cast<const PhysicsVehicleBodyCInfo *>(infoRaw));
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D3060  (binary VA: 0x6d3060)
-// Original: sub_6D3060
-// ----------------------------------------------------------------------------
-int sub_6D3060(const void *a1_raw)
+// Binary VA: 0x6d2fd0 (PhysicsHavokCarBody::isWheelTouchingGround(wheelIdx))
+int sub_6D2FD0(const void *bodyRaw, int wheelIdx)
 {
-  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
-  int result;
-
-  result = 0;
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-    return sub_692A90(*(uint32_t *)(a1 + 8));
-  return result;
+    return static_cast<const PhysicsHavokCarBody *>(bodyRaw)->isWheelTouchingGround(wheelIdx) ? 1 : 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D3090  (binary VA: 0x6d3090)
-// Original: sub_6D3090
-// ----------------------------------------------------------------------------
-int sub_6D3090(uint32_t *a1, int a2, char a3)
+// Binary VA: 0x6d3010 (PhysicsHavokCarBody::isWheelTouchingGround())
+int sub_6D3010(const void *bodyRaw)
 {
-  return sub_6D30C0((int)(uintptr_t)((char *)a1 + *(uint32_t *)(*a1 - 152)), (float *)(uintptr_t)a2);
+    return static_cast<const PhysicsHavokCarBody *>(bodyRaw)->isWheelTouchingGround() ? 1 : 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D30B0  (binary VA: 0x6d30b0)
-// Original: sub_6D30B0
-// ----------------------------------------------------------------------------
-int sub_6D30B0(int a1, int a2, char a3)
+// Binary VA: 0x6d3040 (virtual thunk to PhysicsHavokCarBody::isTouchingGround)
+int sub_6D3040(uint32_t *vbasePtr)
 {
-  return sub_6D30C0(a1 - 4, (float *)(uintptr_t)a2);
+    return sub_6D3060(adjustVirtualBase(vbasePtr, 228u));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D30C0  (binary VA: 0x6d30c0)
-// Original: sub_6D30C0
-// ----------------------------------------------------------------------------
-int sub_6D30C0(int a1, float *a2)
+// Binary VA: 0x6d3060 (PhysicsHavokCarBody::isTouchingGround)
+int sub_6D3060(const void *bodyRaw)
 {
-  int result;
-
-  result = *(uint32_t *)(a1 + 8);
-  if ( result != 0 )
-    return sub_693A80((const void *)(uintptr_t)(*(uint32_t *)(a1 + 8)), a2);
-  return result;
+    return static_cast<const PhysicsHavokCarBody *>(bodyRaw)->isTouchingGround() ? 1 : 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D3100  (binary VA: 0x6d3100)
-// Original: sub_6D3100
-// ----------------------------------------------------------------------------
-int sub_6D3100(void *a1_raw, int a2, const void *a3_ptr)
+// Binary VA: 0x6d3090 (virtual thunk to PhysicsHavokCarBody::setPosition)
+int sub_6D3090(uint32_t *vbasePtr, int posAddr, char /*flag*/)
 {
-  int a3 = (int)(uintptr_t)a3_ptr;
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  int result;
-
-  result = 0;
-  if ( *(uint32_t *)(a1 + 8) != 0 )
-    return sub_6AB890(*(uint32_t *)(a1 + 8), a2, a3);
-  return result;
+    return sub_6D30C0(
+        static_cast<int>(reinterpret_cast<uintptr_t>(adjustVirtualBase(vbasePtr, 152u))),
+        reinterpret_cast<float *>(static_cast<uintptr_t>(posAddr)));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D3140  (binary VA: 0x6d3140)
-// Original: sub_6D3140
-// ----------------------------------------------------------------------------
-void *sub_6D3140(void *a1_raw, const void *a2_raw, int a3)
+// Binary VA: 0x6d30b0 (non-virtual thunk -4 to PhysicsHavokCarBody::setPosition)
+int sub_6D30B0(int subobjAddr, int posAddr, char /*flag*/)
 {
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
-  void *result;
-  int v4;
-
-  result = a1;
-  v4 = *(uint32_t *)(a2 + 8);
-  if ( v4 != 0 )
-  {
-    sub_6926B0((float *)a1, v4, a3);
-    return a1;
-  }
-  else
-  {
-    *(uint32_t *)a1 = 0;
-    *(uint32_t *)(a1 + 4) = 0;
-    *(uint32_t *)(a1 + 8) = 0;
-  }
-  return result;
+    return sub_6D30C0(subobjAddr - 4, reinterpret_cast<float *>(static_cast<uintptr_t>(posAddr)));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D31B0  (binary VA: 0x6d31b0)
-// Original: sub_6D31B0
-// ----------------------------------------------------------------------------
-int sub_6D31B0(void *a1_raw, const void *a2_ptr)
+// Binary VA: 0x6d30c0 (PhysicsHavokCarBody::setPosition)
+int sub_6D30C0(int bodyAddr, float *posRaw)
 {
-  int a2 = (int)(uintptr_t)a2_ptr;
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  int result;
-
-  result = *(uint32_t *)(a1 + 8);
-  if ( result != 0 )
-    return sub_691400(*(uint32_t *)(a1 + 8), a2);
-  return result;
+    G4Vec3f pos{};
+    std::memcpy(&pos, posRaw, sizeof(pos));
+    reinterpret_cast<PhysicsHavokCarBody *>(static_cast<uintptr_t>(bodyAddr))->setPosition(pos, false);
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D31F0  (binary VA: 0x6d31f0)
-// Original: sub_6D31F0
-// ----------------------------------------------------------------------------
-int sub_6D31F0(void *a1_raw, const void *a2_ptr, float a3)
+// Binary VA: 0x6d3100 (PhysicsHavokCarBody::getWheelTyremarkPositionAndWeightList)
+int sub_6D3100(void *bodyRaw, int wheelIdx, const void *outListRaw)
 {
-  int a2 = (int)(uintptr_t)a2_ptr;
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  int result;
-
-  result = *(uint32_t *)(a1 + 8);
-  if ( result != 0 )
-    return sub_690D40(*(uint32_t *)(a1 + 8), a2, a3);
-  return result;
+    return static_cast<PhysicsHavokCarBody *>(bodyRaw)->getWheelTyremarkPositionAndWeightList(
+        wheelIdx,
+        *const_cast<G4VectorRaw *>(static_cast<const G4VectorRaw *>(outListRaw))) ? 1 : 0;
 }
 
-// [Deduplicated EA block removed; canonical definition kept in dedicated module]
-
-// ----------------------------------------------------------------------------
-// Function: sub_6D32E0  (binary VA: 0x6d32e0)
-// Original: sub_6D32E0
-// ----------------------------------------------------------------------------
-double * sub_6D32E0(double *a1, const void *a2_raw, int a3)
+// Binary VA: 0x6d3140 (PhysicsHavokCarBody::getWheelPosition, sret)
+void *sub_6D3140(void *outPosRaw, const void *bodyRaw, int wheelIdx)
 {
-  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
-  double *result;
-  int v4;
-
-  result = a1;
-  v4 = *(uint32_t *)(a2 + 8);
-  if ( v4 != 0 )
-  {
-    sub_692770(a1, v4, a3);
-    return a1;
-  }
-  else
-  {
-    _mm_storel_ps(a1, g4_m128_from<__m128>(0LL));
-    _mm_storeh_ps(a1 + 1, G4_BITCAST<__m128>(xmmword_1C7C230));
-  }
-  return result;
+    const G4Vec3f pos = static_cast<const PhysicsHavokCarBody *>(bodyRaw)->getWheelPosition(wheelIdx);
+    std::memcpy(outPosRaw, &pos, sizeof(pos));
+    return outPosRaw;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D37D0  (binary VA: 0x6d37d0)
-// Original: sub_6D37D0
-// ----------------------------------------------------------------------------
-int sub_6D37D0(const void *a1_ptr, const void *a2_raw, int a3)
+// Binary VA: 0x6d31b0 (PhysicsHavokCarBody::getVehicleStatus)
+int sub_6D31B0(void *bodyRaw, const void *outStatusRaw)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
-  int v3;
-  uint16_t *v5;
-  unsigned int v6;
-  uint16_t *v7;
-
-  v3 = *(uint32_t *)(a2 + 8);
-  if ( v3 != 0 )
-  {
-    sub_691DC0((float *)a1, v3, a3);
-  }
-  else
-  {
-    v5 = (uint16_t *)a1;
-    v6 = 64;
-    if ( (a1 & 1) != 0 )
-    {
-      *(uint8_t *)a1 = 0;
-      v5 = (uint16_t *)(a1 + 1);
-      LOBYTE(v6) = 63;
-    }
-    if ( ((uint8_t)(uintptr_t)(v5) & 2) != 0 )
-    {
-      *v5 = 0;
-      v6 -= 2;
-      ++v5;
-    }
-    memset(v5, 0, 4 * (v6 >> 2));
-    v7 = &v5[2 * (v6 >> 2)];
-    if ( (v6 & 2) != 0 )
-      *v7++ = 0;
-    if ( (v6 & 1) != 0 )
-      *(uint8_t *)v7 = 0;
-    *(uint32_t *)a1 = 1065353216;
-    *(uint32_t *)(a1 + 20) = 1065353216;
-    *(uint32_t *)(a1 + 40) = 1065353216;
-    *(uint32_t *)(a1 + 60) = 1065353216;
-  }
-  return a1;
+    static_cast<PhysicsHavokCarBody *>(bodyRaw)->getVehicleStatus(
+        *const_cast<PhysicsVehicleStatus *>(static_cast<const PhysicsVehicleStatus *>(outStatusRaw)));
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_6D38A0  (binary VA: 0x6d38a0)
-// Original: sub_6D38A0
-// ----------------------------------------------------------------------------
-int sub_6D38A0(const void *a1_ptr, const void *a2_raw, int a3)
+// Binary VA: 0x6d31f0 (PhysicsHavokCarBody::UpdateDriverInput)
+int sub_6D31F0(void *bodyRaw, const void *inputRaw, float dt)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
-  int v3;
-  uint16_t *v5;
-  unsigned int v6;
-  uint16_t *v7;
+    static_cast<PhysicsHavokCarBody *>(bodyRaw)->UpdateDriverInput(
+        *static_cast<const DriverInputInfo *>(inputRaw),
+        dt);
+    return 0;
+}
 
-  v3 = *(uint32_t *)(a2 + 8);
-  if ( v3 != 0 )
-  {
-    sub_6922C0((float *)a1, v3, a3);
-  }
-  else
-  {
-    v5 = (uint16_t *)a1;
-    v6 = 64;
-    if ( (a1 & 1) != 0 )
-    {
-      *(uint8_t *)a1 = 0;
-      v5 = (uint16_t *)(a1 + 1);
-      LOBYTE(v6) = 63;
-    }
-    if ( ((uint8_t)(uintptr_t)(v5) & 2) != 0 )
-    {
-      *v5 = 0;
-      v6 -= 2;
-      ++v5;
-    }
-    memset(v5, 0, 4 * (v6 >> 2));
-    v7 = &v5[2 * (v6 >> 2)];
-    if ( (v6 & 2) != 0 )
-      *v7++ = 0;
-    if ( (v6 & 1) != 0 )
-      *(uint8_t *)v7 = 0;
-    *(uint32_t *)a1 = 1065353216;
-    *(uint32_t *)(a1 + 20) = 1065353216;
-    *(uint32_t *)(a1 + 40) = 1065353216;
-    *(uint32_t *)(a1 + 60) = 1065353216;
-  }
-  return a1;
+// Binary VA: 0x6d32e0 (PhysicsHavokCarBody::getWheelRotation, sret; ARM32 alignment-safe memcpy)
+double *sub_6D32E0(double *outQuatRaw, const void *bodyRaw, int wheelIdx)
+{
+    const G4Quatf rot = static_cast<const PhysicsHavokCarBody *>(bodyRaw)->getWheelRotation(wheelIdx);
+    std::memcpy(outQuatRaw, &rot, sizeof(rot));
+    return outQuatRaw;
+}
+
+// Binary VA: 0x6d37d0 (PhysicsHavokCarBody::getWheelTransformWS, sret)
+int sub_6D37D0(const void *outMatRaw, const void *bodyRaw, int wheelIdx)
+{
+    const G4Mat4f mat = static_cast<const PhysicsHavokCarBody *>(bodyRaw)->getWheelTransformWS(wheelIdx);
+    std::memcpy(const_cast<void *>(outMatRaw), &mat, sizeof(mat));
+    return static_cast<int>(reinterpret_cast<uintptr_t>(outMatRaw));
+}
+
+// Binary VA: 0x6d38a0 (PhysicsHavokCarBody::getWheelTransform, sret)
+int sub_6D38A0(const void *outMatRaw, const void *bodyRaw, int wheelIdx)
+{
+    const G4Mat4f mat = static_cast<const PhysicsHavokCarBody *>(bodyRaw)->getWheelTransform(wheelIdx);
+    std::memcpy(const_cast<void *>(outMatRaw), &mat, sizeof(mat));
+    return static_cast<int>(reinterpret_cast<uintptr_t>(outMatRaw));
 }
 

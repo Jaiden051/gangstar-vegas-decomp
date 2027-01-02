@@ -11,37 +11,10 @@
 #include "TU07_HavokVehicleAndBuoyancy.h"
 
 #include <new>
-extern "C" void g4r_6baf00(void);
-extern "C" void g4r_6bea80(void);
-
-
-
-
-
-
-
-
-
-
-
 
 // recovered bodies (sources/Recovered)
-extern "C" void g4r_6cfea0(void);
-
-// recovered bodies (sources/Recovered)
-extern "C" void g4r_6c1100(void);
 extern "C" void g4r_6c6960(void);
 extern "C" void g4r_6c6f30(void);
-
-// recovered bodies (sources/Recovered)
-extern "C" void g4r_6c1100(void);
-extern "C" void g4r_6c6960(void);
-extern "C" void g4r_6c6f30(void);
-
-// recovered from x86 (sources/Recovered)
-extern "C" {
-void g4r_6bc160(void);
-}
 
 // ----------------------------------------------------------------------------
 // Function: sub_6B9E80  (binary VA: 0x6b9e80)
