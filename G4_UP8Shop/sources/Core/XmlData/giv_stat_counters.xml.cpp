@@ -1,7 +1,6 @@
 #include "Core/Utils/StreamBase.h"
 
 #include "Core/XmlData/giv_stat_counters.xml.hpp"
-extern "C" void g4r_b0e610(void);
 
 namespace xmldata {
 namespace constants {

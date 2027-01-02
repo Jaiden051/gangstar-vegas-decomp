@@ -4,70 +4,229 @@
 #include "gameswf/GameSwfLegacyDecls.h"
 #include "jsoncpp/JsonLegacyDecls.h"
 #include "Core/XmlData/DataManager.h"
+#include "Core/XmlData/DataManagerReflection.h"
 #include "Game/CoreStates/DebugAndTraceManagers.h"
 #include "Game/CoreStates/TweakerSystem.h"
 #include "Game/Online/SmallSingletons.h"
+#include <cctype>
 #include <cstdarg>
 #include <cstdio>
+#include <cstring>
 #include <new>
-extern "C" void g4r_aa6830(void);
-extern "C" void g4r_a9fdc0(void);
-extern "C" void g4r_aa0af0(void);
-extern "C" void g4r_abf070(void);
-extern "C" void g4r_af0fc0(void);
 
-// recovered bodies (sources/Recovered)
-extern "C" void g4r_aa7860(void);
-extern "C" void g4r_aa79c0(void);
-extern "C" void g4r_aa79f0(void);
-extern "C" void g4r_aa7a20(void);
-
-
-
-
-
-
-
-
-
-
-
-
-
-// recovered bodies (sources/Recovered)
-extern "C" void g4r_ac7a60(void);
-
-
-
-
-
-// recovered bodies (sources/Recovered)
-extern "C" void g4r_aa0360(void);
-extern "C" void g4r_aa1450(void);
-extern "C" void g4r_aa5270(void);
-extern "C" void g4r_aa57b0(void);
-extern "C" void g4r_aa9620(void);
-extern "C" void g4r_adcdd0(void);
-
-// recovered bodies (sources/Recovered)
-extern "C" void g4r_aa0360(void);
-extern "C" void g4r_aa1450(void);
-extern "C" void g4r_aa5270(void);
-extern "C" void g4r_aa57b0(void);
-extern "C" void g4r_aa9620(void);
-extern "C" void g4r_adcdd0(void);
-extern "C" void g4r_aa56b0(void);
-extern "C" void g4r_aa5730(void);
-extern "C" void g4r_aa5ba0(void);
-extern "C" void g4r_aa5c20(void);
-extern "C" void g4r_aa5ca0(void);
-extern "C" void g4r_abe2a0(void);
-extern "C" void g4r_adc530(void);
-
-// recovered from x86 (sources/Recovered)
+// Cross-worker Wave 4A-1 exports defined by Worker 2 (DataManagerReflectionImpl.cpp).
 extern "C" {
-void g4r_ad25e0(void);
+int32_t g4w4a1_a9fdc0(const void * g4p_a1, void * g4p_a2);
+void g4w4a1_aa0360(uint32_t * g4p_a1, void * g4p_a2);
+int32_t g4w4a1_aa0af0(uint32_t * g4p_a1, int32_t * g4p_a2);
+int32_t g4w4a1_aa1450(uint32_t * g4p_a1, char * g4p_a2);
+int32_t g4w4a1_abe2a0(void * * g4p_a1, void * g4p_node);
+int32_t g4w4a1_abf070(uint32_t * g4p_a1, void * g4p_a2);
+int32_t g4w4a1_adc530(void * g4p_a1, void * g4p_a2);
+int32_t g4w4a1_adcdd0(void * g4p_a1, uint32_t * g4p_a2);
+
+// Native RW data globals emitted in NativeRwData_3C1.cpp.
+extern char byte_20D6D80[256];
+extern uint8_t g4_empty_rep_ci[32];
 }
+
+namespace {
+
+struct XmlTemplatePropertyItem {
+    void           *xmlNode;       // +0x00 (pugi::xml_node handle)
+    G4CowStringSlot originalValue; // +0x04
+    G4CowStringSlot baseLabel;     // +0x08
+    void           *tweakerUi;     // +0x0c
+};
+static_assert(sizeof(XmlTemplatePropertyItem) == 0x10, "XmlTemplatePropertyItem size mismatch");
+
+struct StringManagerEntryRaw {
+    G4CowStringRaw key;    // +0x00
+    char          *ciText; // +0x04 (case-insensitive / alternate COW rep, sentinel g4_empty_rep_ci + 12)
+};
+static_assert(sizeof(StringManagerEntryRaw) == 8, "StringManagerEntryRaw size mismatch");
+
+struct StringManagerSheetRaw {
+    uint8_t        loaded;  // +0x00 (+3 B pad)
+    G4CowStringRaw name;    // +0x04
+    G4VectorRaw    strings; // +0x08..+0x13 (vector<StringManagerEntryRaw>)
+};
+static_assert(sizeof(StringManagerSheetRaw) == 20, "StringManagerSheetRaw size mismatch");
+
+const char *GetXmlAttributeCStr(void *xmlNode, const char *attrName)
+{
+    uint32_t attr[2] = {};
+    pugi::xml_node::attribute(
+        attr,
+        static_cast<int>(reinterpret_cast<uintptr_t>(xmlNode)),
+        reinterpret_cast<glf::Self *>(const_cast<char *>(attrName)));
+    return static_cast<const char *>(pugi::xml_attribute::value(static_cast<int>(reinterpret_cast<uintptr_t>(attr))));
+}
+
+void ConstructXmlAttributeString(uint32_t *outStr, void *xmlNode, const char *attrName)
+{
+    const char *val = GetXmlAttributeCStr(xmlNode, attrName);
+    g4_std::string::construct_from_cstr(outStr, const_cast<char *>(val));
+}
+
+void SetXmlAttributeValue(void *xmlNode, const char *attrName, const char *value)
+{
+    uint32_t *attrHandle = nullptr;
+    pugi::xml_node::attribute(
+        reinterpret_cast<uint32_t *>(&attrHandle),
+        static_cast<int>(reinterpret_cast<uintptr_t>(xmlNode)),
+        reinterpret_cast<glf::Self *>(const_cast<char *>(attrName)));
+    pugi::xml_attribute::set_value(&attrHandle, const_cast<char *>(value));
+}
+
+// Lowercases a GNU libstdc++ COW std::string in-place while preserving original
+// -fsigned-char Bionic tolower(char) semantics (bytes >= 0x80 are left unchanged).
+void LowercaseCowStringInPlace(char **cowStrPtr)
+{
+    if (*reinterpret_cast<int32_t *>(*cowStrPtr - 4) >= 0)
+        sub_19397C0(reinterpret_cast<const void **>(static_cast<void *>(cowStrPtr)));
+
+    char *data = *cowStrPtr;
+    const uint32_t len = *reinterpret_cast<uint32_t *>(data - 12);
+    for (uint32_t i = 0; i < len; ++i)
+    {
+        const int32_t ch = static_cast<int8_t>(data[i]);
+        if (static_cast<uint32_t>(ch) <= 0xFFu)
+            data[i] = static_cast<char>(std::tolower(ch));
+    }
+}
+
+int WriteStreamBytes(void *stream, const char *data, size_t len)
+{
+    return G4_VCALL<int>(stream, 44, data, static_cast<int>(len));
+}
+
+int WriteStreamCStr(void *stream, const char *str)
+{
+    return WriteStreamBytes(stream, str, std::strlen(str));
+}
+
+// Lookup helper for GNU libstdc++ std::map<std::string, T> (header at +4, root at +8).
+void *RbTreeFindStringNode(const G4RbTreeRaw &tree, const char *keyCStr)
+{
+    G4CowStringRaw key{};
+    g4_std::string::construct_from_cstr(&key, const_cast<char *>(keyCStr));
+
+    const auto *sentinel = reinterpret_cast<const uint32_t *>(&tree.m_headerColor);
+    const auto *cur = static_cast<const uint32_t *>(tree.m_parent);
+    const uint32_t *lowerBound = sentinel;
+
+    while (cur != nullptr)
+    {
+        if (static_cast<uint8_t>(std::op_char(reinterpret_cast<const void **>(const_cast<uint32_t *>(cur + 4)),
+                                              reinterpret_cast<const void **>(&key))) == 0)
+        {
+            lowerBound = cur;
+            cur = reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(cur[2]));
+        }
+        else
+        {
+            cur = reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(cur[3]));
+        }
+    }
+
+    if (lowerBound != sentinel &&
+        static_cast<uint8_t>(std::op_char(reinterpret_cast<const void **>(&key),
+                                          reinterpret_cast<const void **>(const_cast<uint32_t *>(lowerBound + 4)))) != 0)
+    {
+        lowerBound = sentinel;
+    }
+
+    g4_std::string::Destroy(&key);
+    return (lowerBound == sentinel) ? nullptr : const_cast<uint32_t *>(lowerBound);
+}
+
+void ReleaseCiStringRep(char *strData)
+{
+    auto *repHeader = reinterpret_cast<int32_t *>(strData) - 3;
+    if (reinterpret_cast<uint8_t *>(repHeader) != g4_empty_rep_ci &&
+        __sync_fetch_and_add(repHeader + 2, -1) <= 0)
+    {
+        opDelete(repHeader);
+    }
+}
+
+void ResizeStringVectorWithGameAlloc(G4VectorRaw &vec, uint32_t newCount)
+{
+    auto **start = static_cast<size_t **>(vec.m_start);
+    auto **finish = static_cast<size_t **>(vec.m_finish);
+    auto **endCap = static_cast<size_t **>(vec.m_endOfStorage);
+    const uint32_t oldCount = static_cast<uint32_t>(finish - start);
+
+    if (newCount < oldCount)
+    {
+        for (uint32_t i = newCount; i < oldCount; ++i)
+            g4_std::string::Destroy(&start[i]);
+        vec.m_finish = start + newCount;
+        return;
+    }
+
+    if (newCount == oldCount)
+        return;
+
+    const uint32_t delta = newCount - oldCount;
+    size_t *emptyRep = reinterpret_cast<size_t *>(&dword_213B814);
+
+    if (delta <= static_cast<uint32_t>(endCap - finish))
+    {
+        size_t *fillVal = nullptr;
+        g4_std::string::construct_copy(&fillVal, &emptyRep);
+        for (uint32_t i = 0; i < delta; ++i)
+            g4_std::string::construct_copy(&finish[i], &fillVal);
+        vec.m_finish = finish + delta;
+        g4_std::string::Destroy(&fillVal);
+        return;
+    }
+
+    if (delta > 0x3FFFFFFFu - oldCount)
+        sub_1900180(const_cast<char *>("vector::_M_fill_insert"));
+
+    const uint32_t growBy = (delta < oldCount) ? oldCount : delta;
+    const uint32_t sum = oldCount + growBy;
+    const uint32_t newCap = (sum < oldCount || sum > 0x3FFFFFFFu) ? 0xFFFFFFFFu : sum;
+
+    size_t **newBuf = nullptr;
+    if (newCap != 0)
+        newBuf = reinterpret_cast<size_t **>(static_cast<uintptr_t>(sub_4EB830(newCap * 4u)));
+
+    for (uint32_t i = 0; i < oldCount; ++i)
+        g4_std::string::construct_copy(&newBuf[i], &start[i]);
+    for (uint32_t i = 0; i < delta; ++i)
+        g4_std::string::construct_copy(&newBuf[oldCount + i], &emptyRep);
+
+    for (uint32_t i = 0; i < oldCount; ++i)
+        g4_std::string::Destroy(&start[i]);
+    if (start != nullptr)
+        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(start)));
+
+    vec.m_start = newBuf;
+    vec.m_finish = newBuf + newCount;
+    vec.m_endOfStorage = newBuf + newCap;
+}
+
+void ReadLowercasedStrInfoString(uint32_t *stream, G4CowStringRaw &dst)
+{
+    uint16_t strLen = 0;
+    G4_VCALL<void>(stream, 12, &strLen, 2);
+    sub_1939D80(reinterpret_cast<size_t **>(&dst.m_data), strLen, 0);
+
+    if (*reinterpret_cast<int32_t *>(dst.m_data - 4) >= 0)
+        sub_19397C0(reinterpret_cast<const void **>(static_cast<void *>(&dst.m_data)));
+
+    G4_VCALL<void>(stream, 12, dst.m_data, static_cast<int>(strLen));
+
+    char nullByte = 0;
+    G4_VCALL<void>(stream, 12, &nullByte, 1);
+
+    LowercaseCowStringInPlace(&dst.m_data);
+}
+
+} // namespace
 
 // ----------------------------------------------------------------------------
 // Function: xmldata::base_array::GenerateCpp  (binary VA: 0xa9fdc0)
@@ -75,7 +234,9 @@ void g4r_ad25e0(void);
 // ----------------------------------------------------------------------------
 int xmldata::base_array::GenerateCpp(int a1, int a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_a9fdc0)((uint32_t)a1, (uint32_t)a2);
+    return static_cast<int>(g4w4a1_a9fdc0(
+        reinterpret_cast<const void *>(static_cast<uintptr_t>(a1)),
+        reinterpret_cast<void *>(static_cast<uintptr_t>(a2))));
 }
 
 // ----------------------------------------------------------------------------
@@ -84,7 +245,7 @@ int xmldata::base_array::GenerateCpp(int a1, int a2)
 // ----------------------------------------------------------------------------
 void xmldata::base_struct::GenerateCpp(uint32_t *a1, int a2)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_aa0360)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
+    g4w4a1_aa0360(a1, reinterpret_cast<void *>(static_cast<uintptr_t>(a2)));
 }
 
 // ----------------------------------------------------------------------------
@@ -93,7 +254,7 @@ void xmldata::base_struct::GenerateCpp(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 int xmldata::base_array::GenerateHeader(uint32_t *a1, int *a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_aa0af0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
+    return static_cast<int>(g4w4a1_aa0af0(a1, reinterpret_cast<int32_t *>(a2)));
 }
 
 // ----------------------------------------------------------------------------
@@ -102,7 +263,7 @@ int xmldata::base_array::GenerateHeader(uint32_t *a1, int *a2)
 // ----------------------------------------------------------------------------
 int xmldata::base_struct::GenerateHeader(uint32_t *a1, char *a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_aa1450)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
+    return static_cast<int>(g4w4a1_aa1450(a1, a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -859,36 +1020,136 @@ int (**sub_AA51D0(glf::debugger::Tweakable::Self *a1))(int)
 // Function: sub_AA5270  (binary VA: 0xaa5270)
 // Original: sub_AA5270
 // ----------------------------------------------------------------------------
-int sub_AA5270(uint32_t *a1, int *a2)
+int sub_AA5270(uint32_t *templateObj, int *xmlNodePtr)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_aa5270)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
+    templateObj[0] = static_cast<uint32_t>(*xmlNodePtr);
+    templateObj[1] = 0;
+    templateObj[2] = 0;
+    templateObj[3] = 0;
+    templateObj[4] = 0;
+
+    uint32_t childNode = 0;
+    pugi::xml_node::first_child(&childNode, static_cast<int>(reinterpret_cast<uintptr_t>(templateObj)));
+
+    for (;;)
+    {
+        const int childId = pugi::xml_node::child(&childNode);
+        if (childId == -1)
+            return childId;
+
+        auto *item = reinterpret_cast<XmlTemplatePropertyItem *>(
+            static_cast<uintptr_t>(opNew(sizeof(XmlTemplatePropertyItem))));
+        item->xmlNode = reinterpret_cast<void *>(static_cast<uintptr_t>(childNode));
+        item->originalValue.data = reinterpret_cast<char *>(&dword_213B814);
+        item->baseLabel.data = reinterpret_cast<char *>(&dword_213B814);
+        item->tweakerUi = nullptr;
+
+        G4CowStringRaw typeStr{};
+        ConstructXmlAttributeString(reinterpret_cast<uint32_t *>(&typeStr), item, "type");
+        const bool isBoolType = (g4_std::string::compare(&typeStr, const_cast<char *>("bool")) == 0);
+        g4_std::string::Destroy(&typeStr);
+
+        if (isBoolType)
+        {
+            G4CowStringRaw valStr{};
+            ConstructXmlAttributeString(reinterpret_cast<uint32_t *>(&valStr), item, "value");
+            LowercaseCowStringInPlace(&valStr.m_data);
+
+            const bool isTrue =
+                (g4_std::string::compare(&valStr, const_cast<char *>("1")) == 0) ||
+                (g4_std::string::compare(&valStr, const_cast<char *>("true")) == 0);
+            SetXmlAttributeValue(item, "value", isTrue ? "1" : "0");
+            g4_std::string::Destroy(&valStr);
+        }
+
+        const char *valCStr = GetXmlAttributeCStr(item, "value");
+        g4_std::string::assign(&item->originalValue, const_cast<char *>(valCStr), std::strlen(valCStr));
+
+        auto **vecStart = reinterpret_cast<XmlTemplatePropertyItem **>(static_cast<uintptr_t>(templateObj[2]));
+        auto **vecFinish = reinterpret_cast<XmlTemplatePropertyItem **>(static_cast<uintptr_t>(templateObj[3]));
+        auto **vecEnd = reinterpret_cast<XmlTemplatePropertyItem **>(static_cast<uintptr_t>(templateObj[4]));
+
+        if (vecFinish != vecEnd)
+        {
+            if (vecFinish != nullptr)
+                *vecFinish = item;
+            templateObj[3] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vecFinish + 1));
+        }
+        else
+        {
+            const uint32_t oldCount = static_cast<uint32_t>(vecFinish - vecStart);
+            uint32_t allocBytes = 4u;
+            if (oldCount != 0)
+            {
+                if (oldCount > 2u * oldCount || 2u * oldCount > 0x3FFFFFFFu)
+                    allocBytes = 0xFFFFFFFCu;
+                else
+                    allocBytes = 8u * oldCount;
+            }
+            auto **newBuf = reinterpret_cast<XmlTemplatePropertyItem **>(static_cast<uintptr_t>(opNew(allocBytes)));
+            if (oldCount != 0)
+                std::memmove(newBuf, vecStart, oldCount * sizeof(XmlTemplatePropertyItem *));
+            newBuf[oldCount] = item;
+            if (vecStart != nullptr)
+                opDelete(vecStart);
+
+            templateObj[2] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(newBuf));
+            templateObj[3] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(newBuf + oldCount + 1));
+            templateObj[4] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(
+                reinterpret_cast<char *>(newBuf) + allocBytes));
+        }
+
+        uint32_t nextNode[4] = {};
+        pugi::xml_node::next_sibling(nextNode, static_cast<int>(reinterpret_cast<uintptr_t>(&childNode)));
+        childNode = nextNode[0];
+    }
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_AA56B0  (binary VA: 0xaa56b0)
 // Original: sub_AA56B0
 // ----------------------------------------------------------------------------
-int sub_AA56B0(int a1, void *a2)
+int sub_AA56B0(int outStrAddr, void *xmlNode)
 {
-  return (int)(uintptr_t)reinterpret_cast<uint32_t *(*)(uint32_t *, void *)>(&g4r_aa56b0)((uint32_t *)(uintptr_t)a1, a2);
+    ConstructXmlAttributeString(reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(outStrAddr)), xmlNode, "id");
+    return outStrAddr;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_AA5730  (binary VA: 0xaa5730)
 // Original: sub_AA5730
 // ----------------------------------------------------------------------------
-int sub_AA5730(int a1, void *a2)
+int sub_AA5730(int outStrAddr, void *xmlNode)
 {
-  return (int)(uintptr_t)reinterpret_cast<uint32_t *(*)(uint32_t *, void *)>(&g4r_aa5730)((uint32_t *)(uintptr_t)a1, a2);
+    ConstructXmlAttributeString(reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(outStrAddr)), xmlNode, "parent-id");
+    return outStrAddr;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_AA57B0  (binary VA: 0xaa57b0)
 // Original: sub_AA57B0
 // ----------------------------------------------------------------------------
-int sub_AA57B0(int a1)
+int sub_AA57B0(int templateObjAddr)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_aa57b0)((uint32_t)a1);
+    auto *const *begin = *reinterpret_cast<XmlTemplatePropertyItem *const **>(static_cast<uintptr_t>(templateObjAddr + 8));
+    auto *const *end = *reinterpret_cast<XmlTemplatePropertyItem *const **>(static_cast<uintptr_t>(templateObjAddr + 12));
+
+    for (auto *const *it = begin; it != end; ++it)
+    {
+        XmlTemplatePropertyItem *item = *it;
+        G4CowStringRaw currentVal{};
+        ConstructXmlAttributeString(reinterpret_cast<uint32_t *>(&currentVal), item, "value");
+
+        const char *origData = item->originalValue.data;
+        const uint32_t origLen = *reinterpret_cast<const uint32_t *>(origData - 12);
+        const uint32_t curLen = *reinterpret_cast<const uint32_t *>(currentVal.m_data - 12);
+        const bool isModified = (origLen != curLen) || (std::memcmp(origData, currentVal.m_data, origLen) != 0);
+        g4_std::string::Destroy(&currentVal);
+
+        if (isModified)
+            return 1;
+    }
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -926,27 +1187,30 @@ uint32_t * sub_AA5890(int a1)
 // Function: sub_AA5BA0  (binary VA: 0xaa5ba0)
 // Original: sub_AA5BA0
 // ----------------------------------------------------------------------------
-int sub_AA5BA0(int a1, void *a2)
+int sub_AA5BA0(int outStrAddr, void *xmlNode)
 {
-  return (int)(uintptr_t)reinterpret_cast<uint32_t *(*)(uint32_t *, void *)>(&g4r_aa5ba0)((uint32_t *)(uintptr_t)a1, a2);
+    ConstructXmlAttributeString(reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(outStrAddr)), xmlNode, "type");
+    return outStrAddr;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_AA5C20  (binary VA: 0xaa5c20)
 // Original: sub_AA5C20
 // ----------------------------------------------------------------------------
-int sub_AA5C20(int a1, void *a2)
+int sub_AA5C20(int outStrAddr, void *xmlNode)
 {
-  return (int)(uintptr_t)reinterpret_cast<uint32_t *(*)(uint32_t *, void *)>(&g4r_aa5c20)((uint32_t *)(uintptr_t)a1, a2);
+    ConstructXmlAttributeString(reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(outStrAddr)), xmlNode, "name");
+    return outStrAddr;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_AA5CA0  (binary VA: 0xaa5ca0)
 // Original: sub_AA5CA0
 // ----------------------------------------------------------------------------
-int sub_AA5CA0(int a1, void *a2)
+int sub_AA5CA0(int outStrAddr, void *xmlNode)
 {
-  return (int)(uintptr_t)reinterpret_cast<uint32_t *(*)(uint32_t *, void *)>(&g4r_aa5ca0)((uint32_t *)(uintptr_t)a1, a2);
+    ConstructXmlAttributeString(reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(outStrAddr)), xmlNode, "value");
+    return outStrAddr;
 }
 
 
@@ -1315,9 +1579,32 @@ int sub_AA67A0(glf::debugger::Tweakable::Self *a1, char *s)
 // Function: sub_AA6830  (binary VA: 0xaa6830)
 // Original: sub_AA6830
 // ----------------------------------------------------------------------------
-int sub_AA6830(glf::debugger::Tweakable::Self *a1)
+int sub_AA6830(glf::debugger::Tweakable::Self *tweakableSelf)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_aa6830)((uint32_t)(uintptr_t)a1);
+    auto *tweakable = reinterpret_cast<::Tweakable *>(tweakableSelf);
+    G4CowStringRaw xmlPath{};
+    g4_std::string::construct_from_cstr(&xmlPath, reinterpret_cast<char *>(static_cast<uintptr_t>(off_20C17BC[0])));
+
+    const char *instanceName = tweakable->m_instanceName.data;
+    g4_std::string::append(&xmlPath, const_cast<char *>(instanceName), std::strlen(instanceName));
+    g4_std::string::append(&xmlPath, const_cast<char *>(".xml"), 4u);
+
+    int loaded = 0;
+    if (static_cast<uint8_t>(glf::fs::DoesFileExist(reinterpret_cast<glf::fs::Self *>(xmlPath.m_data))) != 0)
+    {
+        tweakable->m_flag55 = true;
+        glf::debugger::Tweakable::LoadXML(tweakableSelf, xmlPath.m_data);
+        tweakable->m_flag55 = false;
+        loaded = 1;
+    }
+
+    g4_std::string::Destroy(&xmlPath);
+    return loaded;
+}
+
+extern "C" int32_t g4w4a1_aa6830(uint32_t * g4p_a1)
+{
+    return static_cast<int32_t>(sub_AA6830(reinterpret_cast<glf::debugger::Tweakable::Self *>(g4p_a1)));
 }
 
 // ----------------------------------------------------------------------------
@@ -2311,9 +2598,20 @@ LABEL_8:
 // Function: sub_AA7860  (binary VA: 0xaa7860)
 // Original: sub_AA7860
 // ----------------------------------------------------------------------------
-long double sub_AA7860(int a1, uint32_t *a2)
+long double sub_AA7860(int modifierAddr, uint32_t *targetHandlePtr)
 {
-  return reinterpret_cast<double (*)(uint32_t, uint32_t)>(&g4r_aa7860)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
+    // Read-only constant table at x86 VA 0x1ca3418 ({ 0x3F800000, 0x459C4000 }).
+    static constexpr float kDefaultScaleTable[2] = { 1.0f, 5000.0f };
+
+    const uint32_t mode = *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(modifierAddr + 4));
+    const float factor = (mode <= 1u) ? kDefaultScaleTable[mode] : 0.0f;
+    const float baseVal = static_cast<float>(G4_VCALL<double>(*targetHandlePtr, 64));
+
+    if (mode == 0u)
+        return static_cast<long double>(baseVal * factor);
+    if (mode == 1u)
+        return static_cast<long double>(baseVal + factor);
+    return static_cast<long double>(baseVal);
 }
 
 // ----------------------------------------------------------------------------
@@ -2352,27 +2650,36 @@ const char * sub_AA7990(int a1)
 // Function: sub_AA79C0  (binary VA: 0xaa79c0)
 // Original: sub_AA79C0
 // ----------------------------------------------------------------------------
-int sub_AA79C0(int a1)
+int sub_AA79C0(int holderAddr)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_aa79c0)((uint32_t)a1);
+    const uint32_t obj = *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(holderAddr + 24));
+    if (obj == 0)
+        return 0;
+    return static_cast<int>(static_cast<float>(G4_VCALL<double>(obj, 76)));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_AA79F0  (binary VA: 0xaa79f0)
 // Original: sub_AA79F0
 // ----------------------------------------------------------------------------
-int sub_AA79F0(int a1)
+int sub_AA79F0(int holderAddr)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_aa79f0)((uint32_t)a1);
+    const uint32_t obj = *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(holderAddr + 24));
+    if (obj == 0)
+        return 0;
+    return static_cast<int>(static_cast<float>(G4_VCALL<double>(obj, 64)));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_AA7A20  (binary VA: 0xaa7a20)
 // Original: sub_AA7A20
 // ----------------------------------------------------------------------------
-int sub_AA7A20(int a1)
+int sub_AA7A20(int holderAddr)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_aa7a20)((uint32_t)a1);
+    const uint32_t obj = *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(holderAddr + 24));
+    if (obj == 0)
+        return 0;
+    return static_cast<int>(static_cast<float>(G4_VCALL<double>(obj, 68)));
 }
 
 // ----------------------------------------------------------------------------
@@ -2732,9 +3039,69 @@ int sub_AA7F10(int a1)
 // Function: xmldata::DataManager::GenerateHeaderFile  (binary VA: 0xaa9620)
 // Original: xmldata::DataManager::GenerateHeaderFile
 // ----------------------------------------------------------------------------
-int xmldata::DataManager::GenerateHeaderFile(int a1, int a2, char *a3)
+int xmldata::DataManager::GenerateHeaderFile(int selfAddr, int streamAddr, char *fileRaw)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_aa9620)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
+    (void)selfAddr;
+    auto *stream = reinterpret_cast<void *>(static_cast<uintptr_t>(streamAddr));
+    auto *file = reinterpret_cast<::DataManager::File *>(fileRaw);
+    char lineBuf[156];
+
+    WriteStreamBytes(stream, "#pragma once\n", 13);
+    WriteStreamBytes(stream, "\n", 1);
+    WriteStreamBytes(stream, "#include \"", 10);
+    WriteStreamBytes(stream, "Core/XmlData/", 13);
+    WriteStreamBytes(stream, "_base_constant.h\"\n", 18);
+    WriteStreamBytes(stream, "#include \"", 10);
+    WriteStreamBytes(stream, "Core/XmlData/", 13);
+    WriteStreamBytes(stream, "_base_struct.h\"\n", 16);
+    WriteStreamBytes(stream, "#include \"", 10);
+    WriteStreamBytes(stream, "Core/XmlData/", 13);
+    WriteStreamBytes(stream, "_base_array.h\"\n", 15);
+    WriteStreamBytes(stream, "\n", 1);
+
+    {
+        auto *const incBegin = static_cast<const char *const *>(file->m_includes.m_start);
+        auto *const incEnd = static_cast<const char *const *>(file->m_includes.m_finish);
+        for (auto *it = incBegin; it != incEnd; ++it)
+        {
+            std::sprintf(lineBuf, "#include \"%s.hpp\"\n", *it);
+            WriteStreamCStr(stream, lineBuf);
+        }
+    }
+
+    WriteStreamBytes(stream, "\n", 1);
+    WriteStreamBytes(stream, "namespace xmldata {\n", 20);
+
+    // NOTE: DataManagerReflection.h swaps m_arrays (+0x44, actually constants)
+    // and m_constants (+0x5c, actually arrays).
+    WriteStreamBytes(stream, "namespace constants {\n", 22);
+    {
+        auto *const begin = static_cast<::DataManager::Data *const *>(file->m_arrays.m_start);
+        auto *const end = static_cast<::DataManager::Data *const *>(file->m_arrays.m_finish);
+        for (auto *it = begin; it != end; ++it)
+            (*it)->CompileHpp(stream);
+    }
+    WriteStreamBytes(stream, "\n\n}; // namespace constants\n", 28);
+
+    WriteStreamBytes(stream, "namespace structures {\n", 23);
+    {
+        auto *const begin = static_cast<::DataManager::Data *const *>(file->m_structures.m_start);
+        auto *const end = static_cast<::DataManager::Data *const *>(file->m_structures.m_finish);
+        for (auto *it = begin; it != end; ++it)
+            (*it)->CompileHpp(stream);
+    }
+    WriteStreamBytes(stream, "\n\n}; // namespace structures\n", 29);
+
+    WriteStreamBytes(stream, "namespace arrays {\n", 19);
+    {
+        auto *const begin = static_cast<::DataManager::Data *const *>(file->m_constants.m_start);
+        auto *const end = static_cast<::DataManager::Data *const *>(file->m_constants.m_finish);
+        for (auto *it = begin; it != end; ++it)
+            (*it)->CompileHpp(stream);
+    }
+    WriteStreamBytes(stream, "\n\n}; // namespace arrays\n", 25);
+
+    return WriteStreamBytes(stream, "}; // namespace xmldata\n", 24);
 }
 
 // ----------------------------------------------------------------------------
@@ -4332,10 +4699,67 @@ LABEL_27:
 // Function: sub_ABD790  (binary VA: 0xabd790)
 // Original: sub_ABD790
 // ----------------------------------------------------------------------------
-extern "C" void g4r_abd790(void);
-long double sub_ABD790(char **a1)
+long double sub_ABD790(char **fieldRef)
 {
-  return (long double)reinterpret_cast<double (*)(char **)>(&g4r_abd790)(a1);
+    char *arrayName = fieldRef[0];
+    char *entryName = fieldRef[1];
+    const uint32_t entryIdx = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(fieldRef[2]));
+    char *fieldName = fieldRef[3];
+    auto *dataManager = reinterpret_cast<::DataManager *>(fieldRef[4]);
+    const uint32_t valueIdx = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(fieldRef[5]));
+
+    ++dataManager->m_fields68[5];
+    void *arrayNode = RbTreeFindStringNode(dataManager->m_map50, arrayName);
+    if (arrayNode == nullptr)
+    {
+        xmldata::DataManager::LogError("Can't find array '%s'\n", arrayName);
+        xmldata::DataManager::LogError("Can't find '%s::%s|%u::%s'\n", arrayName, entryName, entryIdx, fieldName);
+        return 0.0;
+    }
+
+    auto *arrayObj = *reinterpret_cast<::DataManager::Array **>(static_cast<char *>(arrayNode) + 20);
+    if (arrayObj == nullptr)
+    {
+        xmldata::DataManager::LogError("Can't find '%s::%s|%u::%s'\n", arrayName, entryName, entryIdx, fieldName);
+        return 0.0;
+    }
+
+    ::DataManager::Structure *entry = nullptr;
+    const uint32_t entryNameLen = *reinterpret_cast<const uint32_t *>(entryName - 12);
+    auto *const entriesBegin = static_cast<::DataManager::Structure *const *>(arrayObj->m_entries.m_start);
+    auto *const entriesEnd = static_cast<::DataManager::Structure *const *>(arrayObj->m_entries.m_finish);
+    const uint32_t entryCount = static_cast<uint32_t>(entriesEnd - entriesBegin);
+
+    if (entryNameLen == 0u && entryIdx < entryCount)
+    {
+        entry = entriesBegin[entryIdx];
+    }
+    else
+    {
+        if (RbTreeFindStringNode(arrayObj->m_entryMap, entryName) == nullptr)
+        {
+            xmldata::DataManager::LogError("Can't find '%s::%s|%u::%s'\n", arrayName, entryName, entryIdx, fieldName);
+            return 0.0;
+        }
+        entry = reinterpret_cast<::DataManager::Structure *>(
+            static_cast<uintptr_t>(sub_AB9940(static_cast<int>(reinterpret_cast<uintptr_t>(arrayObj)), entryName)));
+    }
+
+    if (entry == nullptr ||
+        static_cast<uint8_t>(sub_ABC8F0(static_cast<int>(reinterpret_cast<uintptr_t>(entry)), fieldName)) == 0)
+    {
+        xmldata::DataManager::LogError("Can't find '%s::%s|%u::%s'\n", arrayName, entryName, entryIdx, fieldName);
+        return 0.0;
+    }
+
+    ::DataManager::Structure::Field *field = entry->_GetField(fieldName);
+    if (field == nullptr)
+    {
+        xmldata::DataManager::LogError("Can't find structure field '%s.%s'\n", entry->m_name.data, fieldName);
+        return 0.0;
+    }
+
+    return static_cast<long double>(field->GetFloat(valueIdx));
 }
 
 // ----------------------------------------------------------------------------
@@ -4608,7 +5032,7 @@ LABEL_27:
 // ----------------------------------------------------------------------------
 int sub_ABE2A0(uint32_t *a1, void *a2)
 {
-  return (int)reinterpret_cast<int32_t (*)(void **, void *)>(&g4r_abe2a0)((void **)a1, a2);
+    return static_cast<int>(g4w4a1_abe2a0(reinterpret_cast<void **>(a1), a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -5137,7 +5561,7 @@ LABEL_6:
 // ----------------------------------------------------------------------------
 int xmldata::base_constant::GenerateHeader(uint32_t *a1, int a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_abf070)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
+    return static_cast<int>(g4w4a1_abf070(a1, reinterpret_cast<void *>(static_cast<uintptr_t>(a2))));
 }
 
 // ----------------------------------------------------------------------------
@@ -6586,9 +7010,44 @@ LABEL_59:
 // Function: sub_AC7A60  (binary VA: 0xac7a60)
 // Original: sub_AC7A60
 // ----------------------------------------------------------------------------
-int sub_AC7A60(uint32_t *a1, int a2, int a3, void *a4)
+int sub_AC7A60(uint32_t *structureRaw, int fieldNameAddr, int outVecAddr, void *unusedA4)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_ac7a60)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
+    (void)unusedA4;
+    auto *structure = reinterpret_cast<::DataManager::Structure *>(structureRaw);
+    const char *fieldName = reinterpret_cast<const char *>(static_cast<uintptr_t>(fieldNameAddr));
+    ::DataManager::Structure::Field *field = structure->_GetField(fieldName);
+
+    if (field == nullptr)
+    {
+        xmldata::DataManager::LogError("Can't find structure field '%s.%s'\n", structure->m_name.data, fieldName);
+        return 0;
+    }
+
+    G4CowStringRaw elemStr{};
+    elemStr.m_data = reinterpret_cast<char *>(&dword_213B814);
+
+    auto *outVec = reinterpret_cast<G4VectorRaw *>(static_cast<uintptr_t>(outVecAddr));
+    const int32_t count = static_cast<int32_t>(field->GetSize());
+    for (int32_t i = 0; i < count; ++i)
+    {
+        field->GetString(&elemStr, static_cast<uint32_t>(i));
+        if (outVec->m_finish == outVec->m_endOfStorage)
+        {
+            g4_std::vector_string_86c307::M_insert_aux(
+                reinterpret_cast<int *>(outVec),
+                static_cast<char *>(outVec->m_finish),
+                static_cast<int>(reinterpret_cast<uintptr_t>(&elemStr)));
+        }
+        else
+        {
+            if (outVec->m_finish != nullptr)
+                g4_std::string::construct_copy(outVec->m_finish, &elemStr);
+            outVec->m_finish = static_cast<char *>(outVec->m_finish) + 4;
+        }
+    }
+
+    g4_std::string::Destroy(&elemStr);
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -6790,10 +7249,137 @@ LABEL_8:
 // Function: sub_AD25E0  (binary VA: 0xad25e0)
 // Original: sub_AD25E0
 // ----------------------------------------------------------------------------
-int sub_AD25E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, char *a25, char *a26)
+int sub_AD25E0(int rangeAddr, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, char *a25, char *a26)
 {
-  // the lift lost track of this frame (locals read as arguments): use the recovered body
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_ad25e0)((uint32_t)a1);
+    (void)a2; (void)a3; (void)a4; (void)a5; (void)a6; (void)a7; (void)a8; (void)a9;
+    (void)a10; (void)a11; (void)a12; (void)a13; (void)a14; (void)a15; (void)a16; (void)a17;
+    (void)a18; (void)a19; (void)a20; (void)a21; (void)a22; (void)a23; (void)a24; (void)a25; (void)a26;
+
+    auto *range = reinterpret_cast<TweakerFilteredRange *>(static_cast<uintptr_t>(rangeAddr));
+    const bool wasFiltering = (static_cast<uint8_t>(range->m_field48) != 0);
+
+    ::Tweakable *owner = range->m_owner;
+    const int ownerGroupAddr = static_cast<int>(reinterpret_cast<uintptr_t>(owner->m_currentGroup));
+
+    // Save owner group path, temporarily switch to m_filterStrings, and refresh full item list.
+    uint32_t savedGroupPath[6] = {};
+    sub_AC71C0(savedGroupPath, ownerGroupAddr);
+    sub_7E5D80(owner, reinterpret_cast<void ***>(&range->m_filterStrings));
+
+    if (range->m_callback != nullptr)
+        range->m_callback->GetRange(&range->m_vec3C);
+
+    range->m_vec30.m_finish = range->m_vec30.m_start;
+
+    G4CowStringRaw filterLower{};
+    g4_std::string::construct_copy(&filterLower, &range->m_filterValue);
+    LowercaseCowStringInPlace(&filterLower.m_data);
+
+    const uint32_t filterRawLen = *reinterpret_cast<const uint32_t *>(range->m_filterValue.data - 12);
+    const uint32_t filterLowerLen = *reinterpret_cast<const uint32_t *>(filterLower.m_data - 12);
+
+    auto *const allBegin = static_cast<TweakerRangeType *const *>(range->m_vec3C.m_start);
+    auto *const allEnd = static_cast<TweakerRangeType *const *>(range->m_vec3C.m_finish);
+
+    for (auto *it = allBegin; it != allEnd; ++it)
+    {
+        TweakerRangeType *entry = *it;
+        const char *entryName = (entry != nullptr) ? entry->GetTweakerRangeName() : "";
+
+        G4CowStringRaw entryLower{};
+        g4_std::string::construct_from_cstr(&entryLower, const_cast<char *>(entryName));
+        LowercaseCowStringInPlace(&entryLower.m_data);
+
+        const uint32_t entryLen = *reinterpret_cast<const uint32_t *>(entryLower.m_data - 12);
+        bool include = false;
+        if (entryLen != 0u)
+        {
+            if (filterRawLen == 0u || static_cast<uint8_t>(range->m_field48) == 0)
+                include = true;
+            else if (g4_std::string::find(&entryLower, filterLower.m_data, 0u, filterLowerLen) != -1)
+                include = true;
+        }
+
+        if (include)
+        {
+            int entryInt = static_cast<int>(reinterpret_cast<uintptr_t>(entry));
+            if (range->m_vec30.m_finish != range->m_vec30.m_endOfStorage)
+            {
+                if (range->m_vec30.m_finish != nullptr)
+                    *static_cast<int *>(range->m_vec30.m_finish) = entryInt;
+                range->m_vec30.m_finish = static_cast<char *>(range->m_vec30.m_finish) + 4;
+            }
+            else
+            {
+                g4_std::vector_TweakerRangeType_46e8a4::M_insert_aux(
+                    static_cast<int>(reinterpret_cast<uintptr_t>(&range->m_vec30)),
+                    static_cast<char *>(range->m_vec30.m_finish),
+                    &entryInt);
+            }
+        }
+
+        g4_std::string::Destroy(&entryLower);
+    }
+
+    // Build "-1=none;0=<name0>;1=<name1>..." option string for the tweaker range control.
+    G4CowStringRaw enumSpec{};
+    enumSpec.m_data = reinterpret_cast<char *>(&dword_213B814);
+    g4_std::string::assign(&enumSpec, const_cast<char *>("-1=none"), 7u);
+
+    auto *const filtBegin = static_cast<TweakerRangeType *const *>(range->m_vec30.m_start);
+    auto *const filtEnd = static_cast<TweakerRangeType *const *>(range->m_vec30.m_finish);
+    int32_t idx = 0;
+    for (auto *it = filtBegin; it != filtEnd; ++it, ++idx)
+    {
+        const char *name = (*it != nullptr) ? (*it)->GetTweakerRangeName() : nullptr;
+        std::sprintf(byte_20D6D80, ";%d=%s", idx, name);
+        g4_std::string::append(&enumSpec, byte_20D6D80, std::strlen(byte_20D6D80));
+    }
+
+    // Update the owner group's entry matching range->m_name.
+    auto *groupTree = reinterpret_cast<const G4RbTreeRaw *>(
+        static_cast<const char *>(range->m_owner->m_currentGroup) + 4);
+    void *foundNode = RbTreeFindStringNode(*groupTree, range->m_name.data);
+    if (foundNode != nullptr)
+    {
+        auto *nodeWords = static_cast<const void **>(foundNode);
+        g4_std::string::assign(nodeWords + 7, enumSpec.m_data, std::strlen(enumSpec.m_data));
+        g4_std::string::assign(nodeWords + 8, const_cast<char *>(""), 0u);
+    }
+
+    // Clamp or reset the selected index.
+    const int32_t filteredCount = static_cast<int32_t>(filtEnd - filtBegin);
+    if (wasFiltering)
+    {
+        range->m_cachedValue = (filteredCount != 0) ? 0 : -1;
+    }
+    else if (filteredCount == 0)
+    {
+        const int32_t totalCount = static_cast<int32_t>(allEnd - allBegin);
+        if (range->m_cachedValue >= totalCount)
+            range->m_cachedValue = totalCount - 1;
+    }
+    else if (range->m_cachedValue >= filteredCount)
+    {
+        range->m_cachedValue = filteredCount - 1;
+    }
+
+    range->OnSetValue(&range->m_name);
+    sub_7E5D80(range->m_owner, reinterpret_cast<void ***>(savedGroupPath));
+
+    const int32_t resultValue = range->m_cachedValue;
+
+    g4_std::string::Destroy(&enumSpec);
+    g4_std::string::Destroy(&filterLower);
+
+    auto *pathBegin = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(savedGroupPath[0]));
+    auto *pathEnd = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(savedGroupPath[1]));
+    for (auto *it = pathBegin; it != pathEnd; ++it)
+        g4_std::string::Destroy(it);
+    if (pathBegin != nullptr)
+        opDelete(pathBegin);
+
+    return resultValue;
 }
 
 // ----------------------------------------------------------------------------
@@ -7486,7 +8072,7 @@ LABEL_3:
 // ----------------------------------------------------------------------------
 int sub_ADC530(int a1, void *a2)
 {
-  return (int)reinterpret_cast<int32_t (*)(int32_t, void *)>(&g4r_adc530)(a1, a2);
+    return static_cast<int>(g4w4a1_adc530(reinterpret_cast<void *>(static_cast<uintptr_t>(a1)), a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -7495,16 +8081,151 @@ int sub_ADC530(int a1, void *a2)
 // ----------------------------------------------------------------------------
 int sub_ADCDD0(int a1, int a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_adcdd0)((uint32_t)a1, (uint32_t)a2);
+    return static_cast<int>(g4w4a1_adcdd0(
+        reinterpret_cast<void *>(static_cast<uintptr_t>(a1)),
+        reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a2))));
 }
 
 // ----------------------------------------------------------------------------
 // Function: xmldata::DataManager::Unload  (binary VA: 0xaf0fc0)
 // Original: xmldata::DataManager::Unload
+// Note: Binary VA 0xaf0fc0 is actually StringManager::LoadStrInfo ("texts/str_info.bin");
+// exported C++ symbol name is preserved for DataManager.h compatibility.
 // ----------------------------------------------------------------------------
-int xmldata::DataManager::Unload(uint32_t *a1)
+int xmldata::DataManager::Unload(uint32_t *stringMgrRaw)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_af0fc0)((uint32_t)(uintptr_t)a1);
+    auto *stringMgr = reinterpret_cast<StringManager *>(stringMgrRaw);
+    alignas(16) uint32_t fileStream[16] = {};
+
+    glf::FileStreamImpl::Construct(reinterpret_cast<glf::FileStreamImpl::Self *>(fileStream));
+    fileStream[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2048D28));
+    glf::FileStreamImpl::Open(
+        fileStream,
+        const_cast<char *>("texts/str_info.bin"),
+        reinterpret_cast<char *>(static_cast<uintptr_t>(1)));
+
+    uint16_t packCount = 0;
+    glf::FileStreamImpl::Read(reinterpret_cast<glf::FileStreamImpl::Self *>(fileStream), &packCount, 2u);
+    ResizeStringVectorWithGameAlloc(stringMgr->m_packNames, packCount);
+
+    {
+        auto *packs = static_cast<G4CowStringRaw *>(stringMgr->m_packNames.m_start);
+        const uint32_t count = static_cast<uint32_t>(
+            static_cast<G4CowStringRaw *>(stringMgr->m_packNames.m_finish) - packs);
+        for (uint32_t i = 0; i < count; ++i)
+            ReadLowercasedStrInfoString(fileStream, packs[i]);
+    }
+
+    uint16_t sheetCount = 0;
+    glf::FileStreamImpl::Read(reinterpret_cast<glf::FileStreamImpl::Self *>(fileStream), &sheetCount, 2u);
+
+    {
+        StringManagerSheetRaw emptySheet{};
+        emptySheet.loaded = 0;
+        emptySheet.name.m_data = reinterpret_cast<char *>(&dword_213B814);
+
+        auto *sheetsStart = static_cast<StringManagerSheetRaw *>(stringMgr->m_sheets.m_start);
+        auto *sheetsFinish = static_cast<StringManagerSheetRaw *>(stringMgr->m_sheets.m_finish);
+        const uint32_t oldSheetCount = static_cast<uint32_t>(sheetsFinish - sheetsStart);
+
+        if (sheetCount > oldSheetCount)
+        {
+            g4_std::vector_StringManager_Sheet_Game_1ca119::M_fill_insert(
+                reinterpret_cast<int *>(&stringMgr->m_sheets),
+                static_cast<int>(reinterpret_cast<uintptr_t>(sheetsFinish)),
+                sheetCount - oldSheetCount,
+                static_cast<int>(reinterpret_cast<uintptr_t>(&emptySheet)));
+        }
+        else if (sheetCount < oldSheetCount)
+        {
+            for (uint32_t i = sheetCount; i < oldSheetCount; ++i)
+            {
+                auto *entryBegin = static_cast<StringManagerEntryRaw *>(sheetsStart[i].strings.m_start);
+                auto *entryEnd = static_cast<StringManagerEntryRaw *>(sheetsStart[i].strings.m_finish);
+                for (auto *e = entryBegin; e != entryEnd; ++e)
+                {
+                    ReleaseCiStringRep(e->ciText);
+                    g4_std::string::Destroy(&e->key);
+                }
+                if (entryBegin != nullptr)
+                    sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(entryBegin)));
+                g4_std::string::Destroy(&sheetsStart[i].name);
+            }
+            stringMgr->m_sheets.m_finish = sheetsStart + sheetCount;
+        }
+
+        // Destroy emptySheet temporary.
+        auto *tmpBegin = static_cast<StringManagerEntryRaw *>(emptySheet.strings.m_start);
+        auto *tmpEnd = static_cast<StringManagerEntryRaw *>(emptySheet.strings.m_finish);
+        for (auto *e = tmpBegin; e != tmpEnd; ++e)
+        {
+            ReleaseCiStringRep(e->ciText);
+            g4_std::string::Destroy(&e->key);
+        }
+        if (tmpBegin != nullptr)
+            sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(tmpBegin)));
+        g4_std::string::Destroy(&emptySheet.name);
+    }
+
+    const uint32_t totalSheets = static_cast<uint32_t>(
+        static_cast<StringManagerSheetRaw *>(stringMgr->m_sheets.m_finish) -
+        static_cast<StringManagerSheetRaw *>(stringMgr->m_sheets.m_start));
+
+    for (uint32_t s = 0; s < totalSheets; ++s)
+    {
+        auto &sheet = static_cast<StringManagerSheetRaw *>(stringMgr->m_sheets.m_start)[s];
+        sheet.loaded = 0;
+        ReadLowercasedStrInfoString(fileStream, sheet.name);
+
+        uint16_t strCount = 0;
+        glf::FileStreamImpl::Read(reinterpret_cast<glf::FileStreamImpl::Self *>(fileStream), &strCount, 2u);
+
+        {
+            StringManagerEntryRaw emptyEntry{};
+            emptyEntry.key.m_data = reinterpret_cast<char *>(&dword_213B814);
+            emptyEntry.ciText = reinterpret_cast<char *>(g4_empty_rep_ci + 12);
+
+            auto *entriesStart = static_cast<StringManagerEntryRaw *>(sheet.strings.m_start);
+            auto *entriesFinish = static_cast<StringManagerEntryRaw *>(sheet.strings.m_finish);
+            const uint32_t oldStrCount = static_cast<uint32_t>(entriesFinish - entriesStart);
+
+            if (strCount > oldStrCount)
+            {
+                g4_std::vector_StringManager_String_Gam_e0c0cc::M_fill_insert(
+                    reinterpret_cast<int *>(&sheet.strings),
+                    static_cast<int>(reinterpret_cast<uintptr_t>(entriesFinish)),
+                    strCount - oldStrCount,
+                    static_cast<int>(reinterpret_cast<uintptr_t>(&emptyEntry)));
+            }
+            else if (strCount < oldStrCount)
+            {
+                for (uint32_t j = strCount; j < oldStrCount; ++j)
+                {
+                    ReleaseCiStringRep(entriesStart[j].ciText);
+                    g4_std::string::Destroy(&entriesStart[j].key);
+                }
+                sheet.strings.m_finish = entriesStart + strCount;
+            }
+
+            ReleaseCiStringRep(emptyEntry.ciText);
+            g4_std::string::Destroy(&emptyEntry.key);
+        }
+
+        const uint32_t totalStrings = static_cast<uint32_t>(
+            static_cast<StringManagerEntryRaw *>(sheet.strings.m_finish) -
+            static_cast<StringManagerEntryRaw *>(sheet.strings.m_start));
+        for (uint32_t j = 0; j < totalStrings; ++j)
+        {
+            auto &entry = static_cast<StringManagerEntryRaw *>(sheet.strings.m_start)[j];
+            ReadLowercasedStrInfoString(fileStream, entry.key);
+        }
+    }
+
+    glf::FileStreamImpl::Close(reinterpret_cast<glf::FileStreamImpl::Self *>(fileStream));
+    sub_AC6170(stringMgrRaw);
+    fileStream[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2048D28));
+    glf::FileStreamImpl::Destroy(reinterpret_cast<glf::FileStreamImpl::Self *>(fileStream));
+    return 1;
 }
 
 // ============================================================================

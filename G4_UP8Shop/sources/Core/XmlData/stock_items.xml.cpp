@@ -657,42 +657,49 @@ void stock_items::Unload()
 }; // namespace arrays
 }; // namespace xmldata
 
-// ============================================================================
-// Schema Descriptor Registration Helper (0xaa9100) in libGangstar4.so
-// ============================================================================
-int sub_AA9100(int a1, char *s)
+// ----------------------------------------------------------------------------
+// Function: sub_AA9100  (binary VA: 0xaa9100)
+// Opens an XML binary data file from gamedata/XmlData/bins/ (or direct path
+// when the override flag at unk_1CA3DC4 is set) and wraps it in StreamGlfFile.
+// ----------------------------------------------------------------------------
+int sub_AA9100(int /*unused*/, char *fileName)
 {
-  glf::IOStream::Self *v2; // esi
-  size_t v4; // eax
-  int v5; // ebp
-  int v6; // [esp+1Ch] [ebp-30h]
-  int v7; // [esp+2Bh] [ebp-21h]
-  uint32_t v8[4]; // [esp+2Ch] [ebp-20h]
+  constexpr uint32_t kOpenFlagRead = 0x01;
+  constexpr uint32_t kOpenFlagDirectRead = 0x81;
 
-  if ( (*(uint32_t *)unk_1CA3DC4) == 0 )
+  void *fileStream = nullptr;
+  bool isOpened = false;
+
+  if ( unk_1CA3DC4[0] == 0 )
   {
-    sub_193A910((int)(uintptr_t)(v8), "gamedata/XmlData/bins/", (int)(uintptr_t)(&v7));
-    GLFUtils::ToLowerCase(v8, 0, -1);
-    v4 = strlen(s);
-    sub_1939E60((int)(uintptr_t)(v8), s, v4);
-    v5 = v8[0];
-    v2 = (glf::IOStream::Self *)sub_4EBBF0(0x34u, 1);
-    glf::FileStreamImpl::Construct(v2, v5, 1);
-    *(uint32_t *)v2 = ((uint32_t)(uintptr_t)&off_2048D28);
-    sub_1938B70(v8);
-    if ( (*(uint8_t (**)(glf::IOStream::Self *))(*(uint32_t *)v2 + 48))(v2) == 0 )
-      goto LABEL_3;
-LABEL_6:
-    v6 = sub_4EBBF0(0xCu, 1);
-    sub_A46990(v6, v2, 1, 0);
-    return v6;
+    char *fullPath = nullptr;
+    g4_std::string::construct_from_cstr(&fullPath, "gamedata/XmlData/bins/");
+    GLFUtils::ToLowerCase(&fullPath, 0, -1);
+    g4_std::string::append(&fullPath, fileName, strlen(fileName));
+
+    fileStream = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(0x34u, 1)));
+    glf::FileStreamImpl::Construct(fileStream, reinterpret_cast<uintptr_t>(fullPath), kOpenFlagRead);
+    *reinterpret_cast<uint32_t *>(fileStream) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2048D28));
+    g4_std::string::Destroy(&fullPath);
+
+    isOpened = G4_VCALL<uint8_t>(fileStream, 48) != 0;
   }
-  v2 = (glf::IOStream::Self *)sub_4EBBF0(0x34u, 1);
-  glf::FileStreamImpl::Construct(v2, (int)(uintptr_t)(s), 129);
-  *(uint32_t *)v2 = ((uint32_t)(uintptr_t)&off_2048D28);
-  if ( (uint8_t)glf::Stream::IsOpened(v2) != 0 )
-    goto LABEL_6;
-LABEL_3:
-  (*(void (**)(glf::IOStream::Self *))(*(uint32_t *)v2 + 4))(v2);
-  return 0;
+  else
+  {
+    fileStream = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(0x34u, 1)));
+    glf::FileStreamImpl::Construct(fileStream, reinterpret_cast<uintptr_t>(fileName), kOpenFlagDirectRead);
+    *reinterpret_cast<uint32_t *>(fileStream) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2048D28));
+
+    isOpened = static_cast<uint8_t>(glf::Stream::IsOpened(fileStream)) != 0;
+  }
+
+  if ( !isOpened )
+  {
+    G4_VCALL<void>(fileStream, 4);
+    return 0;
+  }
+
+  int streamWrapper = sub_4EBBF0(0xCu, 1);
+  sub_A46990(streamWrapper, reinterpret_cast<int>(fileStream), 1, 0);
+  return streamWrapper;
 }

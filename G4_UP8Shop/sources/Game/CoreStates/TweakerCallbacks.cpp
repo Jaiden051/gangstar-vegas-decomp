@@ -29,19 +29,19 @@ int32_t g4r_af5fc0(void *g4p_a1, void *g4p_a2);
 int32_t g4r_af5f20(void *g4p_a1, void *g4p_a2);
 int32_t g4r_af5e80(void *g4p_a1, void *g4p_a2);
 int32_t g4r_af5e70(void *g4p_a1, void *g4p_a2);
-int32_t g4r_af5dd0(void *g4p_a1, void *g4p_a2);
-int32_t g4r_af5d30(void *g4p_a1, void *g4p_a2);
+int32_t g4w4a1_af5dd0(void *g4p_a1, void *g4p_a2);
+int32_t g4w4a1_af5d30(void *g4p_a1, void *g4p_a2);
 int32_t g4r_af5d20(void *g4p_a1, void *g4p_a2);
-int32_t g4r_af5c80(void *g4p_a1, void *g4p_a2);
-int32_t g4r_af5be0(void *g4p_a1, void *g4p_a2);
-int32_t g4r_af5b40(void *g4p_a1, void *g4p_a2);
+int32_t g4w4a1_af5c80(void *g4p_a1, void *g4p_a2);
+int32_t g4w4a1_af5be0(void *g4p_a1, void *g4p_a2);
+int32_t g4w4a1_af5b40(void *g4p_a1, void *g4p_a2);
 int32_t g4r_af5aa0(void *g4p_a1, void *g4p_a2);
 int32_t g4r_af5a90(void *g4p_a1, void *g4p_a2);
 int32_t g4r_af5a80(void *g4p_a1, void *g4p_a2);
 int32_t g4r_af59e0(void *g4p_a1, void *g4p_a2);
 int32_t g4r_af59d0(void *g4p_a1, void *g4p_a2);
 int32_t g4r_af59c0(void *g4p_a1, void *g4p_a2);
-int32_t g4r_af5920(void *g4p_a1, void *g4p_a2);
+int32_t g4w4a1_af5920(void *g4p_a1, void *g4p_a2);
 int32_t g4r_bc22a0(void *g4p_a1, void *g4p_a2);
 int32_t g4r_bc2200(void *g4p_a1, void *g4p_a2);
 int32_t g4r_bc2160(void *g4p_a1, void *g4p_a2);
@@ -321,15 +321,15 @@ template <> void TweakerCallback<G4CowStringSlot, Owner_0206A4A0>::Set(const G4C
 template <> void TweakerCallback<G4CowStringSlot, Owner_0206A4A0>::GetRange(void *outVec) { sub_AF8730(reinterpret_cast<uint32_t *>(this), outVec); }
 template class TweakerCallback<G4CowStringSlot, Owner_0206A4A0>;
 
-// 0x0206a4b8: TweakerCallback<bool, DataManagerField_0206A4B8> ([0]=g4r_af5dd0, [1]=sub_AF8650, [2]=sub_AF5DE0, [3]=sub_AF86B0)
-template <> void TweakerCallback<bool, DataManagerField_0206A4B8>::SetObj(void *obj) { g4r_af5dd0(this, obj); }
+// 0x0206a4b8: TweakerCallback<bool, DataManagerField_0206A4B8> ([0]=g4w4a1_af5dd0, [1]=sub_AF8650, [2]=sub_AF5DE0, [3]=sub_AF86B0)
+template <> void TweakerCallback<bool, DataManagerField_0206A4B8>::SetObj(void *obj) { g4w4a1_af5dd0(this, obj); }
 template <> void TweakerCallback<bool, DataManagerField_0206A4B8>::Get(bool &outVal) { sub_AF8650(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint8_t *>(const_cast<void *>(static_cast<const void *>(&outVal)))); }
 template <> void TweakerCallback<bool, DataManagerField_0206A4B8>::Set(const bool &inVal) { sub_AF5DE0(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint8_t *>(const_cast<void *>(static_cast<const void *>(&inVal)))); }
 template <> void TweakerCallback<bool, DataManagerField_0206A4B8>::GetRange(void *outVec) { sub_AF86B0(reinterpret_cast<uint32_t *>(this), outVec); }
 template class TweakerCallback<bool, DataManagerField_0206A4B8>;
 
-// 0x0206a4d0: TweakerCallback<int32_t, DataManagerField_0206A4D0> ([0]=g4r_af5d30, [1]=sub_AF8570, [2]=sub_AF5D40, [3]=sub_AF85D0)
-template <> void TweakerCallback<int32_t, DataManagerField_0206A4D0>::SetObj(void *obj) { g4r_af5d30(this, obj); }
+// 0x0206a4d0: TweakerCallback<int32_t, DataManagerField_0206A4D0> ([0]=g4w4a1_af5d30, [1]=sub_AF8570, [2]=sub_AF5D40, [3]=sub_AF85D0)
+template <> void TweakerCallback<int32_t, DataManagerField_0206A4D0>::SetObj(void *obj) { g4w4a1_af5d30(this, obj); }
 template <> void TweakerCallback<int32_t, DataManagerField_0206A4D0>::Get(int32_t &outVal) { sub_AF8570(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(&outVal)))); }
 template <> void TweakerCallback<int32_t, DataManagerField_0206A4D0>::Set(const int32_t &inVal) { sub_AF5D40(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(&inVal)))); }
 template <> void TweakerCallback<int32_t, DataManagerField_0206A4D0>::GetRange(void *outVec) { sub_AF85D0(reinterpret_cast<uint32_t *>(this), outVec); }
@@ -342,22 +342,22 @@ template <> void TweakerCallback<G4CowStringSlot, Owner_0206A4E8>::Set(const G4C
 template <> void TweakerCallback<G4CowStringSlot, Owner_0206A4E8>::GetRange(void *outVec) { sub_AF84F0(reinterpret_cast<uint32_t *>(this), outVec); }
 template class TweakerCallback<G4CowStringSlot, Owner_0206A4E8>;
 
-// 0x0206a500: TweakerCallback<float, DataManagerField_0206A500> ([0]=g4r_af5c80, [1]=sub_AF8410, [2]=sub_AF5C90, [3]=sub_AF8470)
-template <> void TweakerCallback<float, DataManagerField_0206A500>::SetObj(void *obj) { g4r_af5c80(this, obj); }
+// 0x0206a500: TweakerCallback<float, DataManagerField_0206A500> ([0]=g4w4a1_af5c80, [1]=sub_AF8410, [2]=sub_AF5C90, [3]=sub_AF8470)
+template <> void TweakerCallback<float, DataManagerField_0206A500>::SetObj(void *obj) { g4w4a1_af5c80(this, obj); }
 template <> void TweakerCallback<float, DataManagerField_0206A500>::Get(float &outVal) { sub_AF8410(reinterpret_cast<uint32_t *>(this), reinterpret_cast<float *>(const_cast<void *>(static_cast<const void *>(&outVal)))); }
 template <> void TweakerCallback<float, DataManagerField_0206A500>::Set(const float &inVal) { sub_AF5C90(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(&inVal)))); }
 template <> void TweakerCallback<float, DataManagerField_0206A500>::GetRange(void *outVec) { sub_AF8470(reinterpret_cast<uint32_t *>(this), outVec); }
 template class TweakerCallback<float, DataManagerField_0206A500>;
 
-// 0x0206a518: TweakerCallback<int32_t, DataManagerField_0206A518> ([0]=g4r_af5be0, [1]=sub_AF8330, [2]=sub_AF5BF0, [3]=sub_AF8390)
-template <> void TweakerCallback<int32_t, DataManagerField_0206A518>::SetObj(void *obj) { g4r_af5be0(this, obj); }
+// 0x0206a518: TweakerCallback<int32_t, DataManagerField_0206A518> ([0]=g4w4a1_af5be0, [1]=sub_AF8330, [2]=sub_AF5BF0, [3]=sub_AF8390)
+template <> void TweakerCallback<int32_t, DataManagerField_0206A518>::SetObj(void *obj) { g4w4a1_af5be0(this, obj); }
 template <> void TweakerCallback<int32_t, DataManagerField_0206A518>::Get(int32_t &outVal) { sub_AF8330(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(&outVal)))); }
 template <> void TweakerCallback<int32_t, DataManagerField_0206A518>::Set(const int32_t &inVal) { sub_AF5BF0(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(&inVal)))); }
 template <> void TweakerCallback<int32_t, DataManagerField_0206A518>::GetRange(void *outVec) { sub_AF8390(reinterpret_cast<uint32_t *>(this), outVec); }
 template class TweakerCallback<int32_t, DataManagerField_0206A518>;
 
-// 0x0206a530: TweakerCallback<float, DataManagerField_0206A530> ([0]=g4r_af5b40, [1]=sub_AF8250, [2]=sub_AF5B50, [3]=sub_AF82B0)
-template <> void TweakerCallback<float, DataManagerField_0206A530>::SetObj(void *obj) { g4r_af5b40(this, obj); }
+// 0x0206a530: TweakerCallback<float, DataManagerField_0206A530> ([0]=g4w4a1_af5b40, [1]=sub_AF8250, [2]=sub_AF5B50, [3]=sub_AF82B0)
+template <> void TweakerCallback<float, DataManagerField_0206A530>::SetObj(void *obj) { g4w4a1_af5b40(this, obj); }
 template <> void TweakerCallback<float, DataManagerField_0206A530>::Get(float &outVal) { sub_AF8250(reinterpret_cast<uint32_t *>(this), reinterpret_cast<float *>(const_cast<void *>(static_cast<const void *>(&outVal)))); }
 template <> void TweakerCallback<float, DataManagerField_0206A530>::Set(const float &inVal) { sub_AF5B50(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(&inVal)))); }
 template <> void TweakerCallback<float, DataManagerField_0206A530>::GetRange(void *outVec) { sub_AF82B0(reinterpret_cast<uint32_t *>(this), outVec); }
@@ -405,8 +405,8 @@ template <> void TweakerCallback<G4CowStringSlot, Owner_0206A5C0>::Set(const G4C
 template <> void TweakerCallback<G4CowStringSlot, Owner_0206A5C0>::GetRange(void *outVec) { sub_AF7E90(reinterpret_cast<uint32_t *>(this), outVec); }
 template class TweakerCallback<G4CowStringSlot, Owner_0206A5C0>;
 
-// 0x0206a5d8: TweakerCallback<float, DataManagerField_0206A5D8> ([0]=g4r_af5920, [1]=sub_AF7DB0, [2]=sub_AF5930, [3]=sub_AF7E10)
-template <> void TweakerCallback<float, DataManagerField_0206A5D8>::SetObj(void *obj) { g4r_af5920(this, obj); }
+// 0x0206a5d8: TweakerCallback<float, DataManagerField_0206A5D8> ([0]=g4w4a1_af5920, [1]=sub_AF7DB0, [2]=sub_AF5930, [3]=sub_AF7E10)
+template <> void TweakerCallback<float, DataManagerField_0206A5D8>::SetObj(void *obj) { g4w4a1_af5920(this, obj); }
 template <> void TweakerCallback<float, DataManagerField_0206A5D8>::Get(float &outVal) { sub_AF7DB0(reinterpret_cast<uint32_t *>(this), reinterpret_cast<float *>(const_cast<void *>(static_cast<const void *>(&outVal)))); }
 template <> void TweakerCallback<float, DataManagerField_0206A5D8>::Set(const float &inVal) { sub_AF5930(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(&inVal)))); }
 template <> void TweakerCallback<float, DataManagerField_0206A5D8>::GetRange(void *outVec) { sub_AF7E10(reinterpret_cast<uint32_t *>(this), outVec); }

@@ -1924,26 +1924,527 @@ x86_va,old_name,new_name,evidence,confidence
 0xa18800,sub_A18800,TemplateData::GetName,"Vtable slot [4] (+0x10); calls GetMetaValue(\id\""","false)"""
 0xa18840,sub_A18840,TemplateData::GetParentName,"Vtable slot [5] (+0x14); calls GetMetaValue(\parent-id\""","false)"""
 0xa18880,sub_A18880,TemplateData::GetCppClassName,"Vtable slot [6] (+0x18); calls GetMetaValue(\cpp-class\""","true)"""
+0xa188c0,sub_A188C0,StreamGlfFile::~StreamGlfFile,Phase 2 class delegation to StreamGlfFile::~StreamGlfFile() [D1] (LinkerSymbolBridge.inl pinned),high
+0xa18a70,g4r_a18a70,xmldata::structures::AnimationSet::Init,xmldata::structures::AnimationSet vtable off_2067D30 slot [0] (animation_sets.xml.bin); initializes schema fields to defaults,high
+0xa1a070,sub_A1A070,xmldata::structures::AnimationSet::Load,xmldata::structures::AnimationSet vtable off_2067D30 slot [1] (animation_sets.xml.bin); deserializes schema fields from StreamBase,high
+0xa1da40,sub_A1DA40,xmldata::structures::AnimationDescriptor::Init,xmldata::structures::AnimationDescriptor vtable off_2067D48 slot [0] (animationdescriptors.xml.bin); initializes schema fields to defaults,high
+0xa1da70,sub_A1DA70,xmldata::structures::AnimationDescriptor::Load,xmldata::structures::AnimationDescriptor vtable off_2067D48 slot [1] (animationdescriptors.xml.bin); deserializes schema fields from StreamBase,high
+0xa1db00,sub_A1DB00,xmldata::structures::BatchGenerator::Init,xmldata::structures::BatchGenerator vtable off_2067D60 slot [0] (batch_generator.xml.bin); initializes schema fields to defaults,high
+0xa1db40,sub_A1DB40,xmldata::structures::SimpleBatchGenerator::Init,xmldata::structures::SimpleBatchGenerator vtable off_2067D78 slot [0] (batch_generator.xml.bin); initializes schema fields to defaults,high
+0xa1db80,sub_A1DB80,xmldata::structures::MasterCamera::Init,xmldata::structures::MasterCamera vtable off_2067D90 slot [0] (camera_presets.xml.bin); initializes schema fields to defaults,high
+0xa1dd60,sub_A1DD60,xmldata::structures::MasterCamera::Load,xmldata::structures::MasterCamera vtable off_2067D90 slot [1] (camera_presets.xml.bin); deserializes schema fields from StreamBase,high
+0xa1e3c0,sub_A1E3C0,xmldata::structures::CameraPresetGroup::Init,xmldata::structures::CameraPresetGroup vtable off_2067DA8 slot [0] (camera_presets_groups.xml.bin); initializes schema fields to defaults,high
+0xa1e3e0,sub_A1E3E0,xmldata::structures::CameraPresetGroup::Load,xmldata::structures::CameraPresetGroup vtable off_2067DA8 slot [1] (camera_presets_groups.xml.bin); deserializes schema fields from StreamBase,high
+0xa1e520,sub_A1E520,xmldata::structures::CharacterSoundFX::Init,xmldata::structures::CharacterSoundFX vtable off_2067DC0 slot [0] (character_sfx.xml.bin); initializes schema fields to defaults,high
+0xa1e660,sub_A1E660,xmldata::structures::CheatScript::Init,xmldata::structures::CheatScript vtable off_2067DD8 slot [0] (cheat_scripts.xml.bin); initializes schema fields to defaults,high
+0xa1e690,sub_A1E690,xmldata::structures::CheatSettingsSchema::Init,xmldata::structures::CheatSettingsSchema vtable off_2067DF0 slot [0] (cheat_settings.xml.bin); initializes schema fields to defaults (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa1e6b0,g4r_a1e6b0,xmldata::structures::Anim_ID::Init,xmldata::structures::Anim_ID vtable off_2067E08 slot [0] (classesanim_id.xml.bin); initializes schema fields to defaults,high
+0xa1e6d0,sub_A1E6D0,xmldata::structures::Anim_ID::Load,xmldata::structures::Anim_ID vtable off_2067E08 slot [1] (classesanim_id.xml.bin); deserializes schema fields from StreamBase,high
+0xa1e720,sub_A1E720,xmldata::structures::DialogID::Init,xmldata::structures::DialogID vtable off_2067E20 slot [0] (dialog_sounds.xml.bin); initializes schema fields to defaults,high
+0xa1e740,sub_A1E740,xmldata::structures::Dialog::Init,xmldata::structures::Dialog vtable off_2067E38 slot [0] (dialogs_.xml.bin); initializes schema fields to defaults,high
+0xa1e7a0,sub_A1E7A0,xmldata::structures::Faction::Init,xmldata::structures::Faction vtable off_2067E50 slot [0] (factions_.xml.bin); initializes schema fields to defaults,high
+0xa1e7c0,sub_A1E7C0,xmldata::structures::Faction::Load,xmldata::structures::Faction vtable off_2067E50 slot [1] (factions_.xml.bin); deserializes schema fields from StreamBase,high
+0xa1e830,sub_A1E830,xmldata::structures::Reputation::Init,xmldata::structures::Reputation vtable off_2067E68 slot [0] (factions_.xml.bin); initializes schema fields to defaults,high
+0xa1e850,sub_A1E850,xmldata::structures::Reputation::Load,xmldata::structures::Reputation vtable off_2067E68 slot [1] (factions_.xml.bin); deserializes schema fields from StreamBase,high
+0xa1e8c0,sub_A1E8C0,xmldata::structures::ReputationLevel::Init,xmldata::structures::ReputationLevel vtable off_2067E80 slot [0] (factions_.xml.bin); initializes schema fields to defaults,high
+0xa1e920,sub_A1E920,xmldata::structures::GangBattlesSchema::Init,xmldata::structures::GangBattlesSchema vtable off_2067E98 slot [0] (gang_battles.xml.bin); initializes schema fields to defaults (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa1e950,sub_A1E950,xmldata::structures::CustomCategory::Init,xmldata::structures::CustomCategory vtable off_2067EB0 slot [0] (gear_.xml.bin); initializes schema fields to defaults,high
+0xa1e980,sub_A1E980,xmldata::structures::VehicleCategory::Init,xmldata::structures::VehicleCategory vtable off_2067EC8 slot [0] (gear_.xml.bin); initializes schema fields to defaults,high
+0xa1e9b0,sub_A1E9B0,xmldata::structures::Gear::Init,xmldata::structures::Gear vtable off_2067EE0 slot [0] (gear_.xml.bin); initializes schema fields to defaults,high
+0xa1e9d0,sub_A1E9D0,xmldata::structures::Gear::Load,xmldata::structures::Gear vtable off_2067EE0 slot [1] (gear_.xml.bin); deserializes schema fields from StreamBase,high
+0xa1ea40,sub_A1EA40,xmldata::structures::SPCosts::Init,xmldata::structures::SPCosts vtable off_2067EF8 slot [0] (giv_abilities.xml.bin); initializes schema fields to defaults,high
+0xa1ea70,sub_A1EA70,xmldata::structures::SPCosts::Load,xmldata::structures::SPCosts vtable off_2067EF8 slot [1] (giv_abilities.xml.bin); deserializes schema fields from StreamBase,high
+0xa1eb10,sub_A1EB10,xmldata::structures::AbilitySections::Init,xmldata::structures::AbilitySections vtable off_2067F10 slot [0] (giv_abilities.xml.bin); initializes schema fields to defaults,high
+0xa1eb40,sub_A1EB40,xmldata::structures::Abilities::Init,xmldata::structures::Abilities vtable off_2067F28 slot [0] (giv_abilities.xml.bin); initializes schema fields to defaults,high
+0xa1ebc0,sub_A1EBC0,xmldata::structures::AbilityDefinitions::Init,xmldata::structures::AbilityDefinitions vtable off_2067F40 slot [0] (giv_abilities_definitions.xml.bin); initializes schema fields to defaults,high
+0xa1ec00,sub_A1EC00,xmldata::structures::AbilityDefinitions::Load,xmldata::structures::AbilityDefinitions vtable off_2067F40 slot [1] (giv_abilities_definitions.xml.bin); deserializes schema fields from StreamBase,high
+0xa1ecd0,sub_A1ECD0,xmldata::structures::AbilityModel::Init,xmldata::structures::AbilityModel vtable off_2067F58 slot [0] (giv_abilities_models.xml.bin); initializes schema fields to defaults,high
+0xa1ed00,g4r_a1ed00,xmldata::structures::AiProperties::Init,xmldata::structures::AiProperties vtable off_2067F70 slot [0] (giv_ai_properties.xml.bin); initializes schema fields to defaults,high
+0xa1edb0,sub_A1EDB0,xmldata::structures::AiProperties::Load,xmldata::structures::AiProperties vtable off_2067F70 slot [1] (giv_ai_properties.xml.bin); deserializes schema fields from StreamBase,high
+0xa1f050,sub_A1F050,xmldata::structures::CollectibleInfo::Init,xmldata::structures::CollectibleInfo vtable off_2067F88 slot [0] (giv_collectible.xml.bin); initializes schema fields to defaults,high
+0xa1f0c0,sub_A1F0C0,xmldata::structures::DailyGift::Init,xmldata::structures::DailyGift vtable off_2067FA0 slot [0] (giv_daily_gifts.xml.bin); initializes schema fields to defaults,high
+0xa1f0e0,sub_A1F0E0,xmldata::structures::DailyGift::Load,xmldata::structures::DailyGift vtable off_2067FA0 slot [1] (giv_daily_gifts.xml.bin); deserializes schema fields from StreamBase,high
+0xa1f150,sub_A1F150,xmldata::structures::DamageInfoStruct::Init,xmldata::structures::DamageInfoStruct vtable off_2067FB8 slot [0] (giv_damageinfo.xml.bin); initializes schema fields to defaults,high
+0xa1f180,sub_A1F180,xmldata::structures::DamageInfoStruct::Load,xmldata::structures::DamageInfoStruct vtable off_2067FB8 slot [1] (giv_damageinfo.xml.bin); deserializes schema fields from StreamBase,high
+0xa1f210,sub_A1F210,xmldata::structures::GivDaytimeSchema::Init,xmldata::structures::GivDaytimeSchema vtable off_2067FD0 slot [0] (giv_daytime.xml.bin); initializes schema fields to defaults (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa1f230,sub_A1F230,xmldata::structures::GivDaytimeSchema::Load,xmldata::structures::GivDaytimeSchema vtable off_2067FD0 slot [1] (giv_daytime.xml.bin); deserializes schema fields from StreamBase (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa1f2a0,sub_A1F2A0,xmldata::structures::FadeInfo::Init,xmldata::structures::FadeInfo vtable off_2067FE8 slot [0] (giv_fadeinfos.xml.bin); initializes schema fields to defaults,high
+0xa1f2d0,sub_A1F2D0,xmldata::structures::FadeInfo::Load,xmldata::structures::FadeInfo vtable off_2067FE8 slot [1] (giv_fadeinfos.xml.bin); deserializes schema fields from StreamBase,high
+0xa1f360,sub_A1F360,xmldata::structures::InteractionPropertiesPreset::Init,xmldata::structures::InteractionPropertiesPreset vtable off_2068000 slot [0] (giv_interaction_properties.xml.bin); initializes schema fields to defaults,high
+0xa1f390,sub_A1F390,xmldata::structures::TypeChoices::Init,xmldata::structures::TypeChoices vtable off_2068018 slot [0] (giv_loot.xml.bin); initializes schema fields to defaults,high
+0xa1f3b0,sub_A1F3B0,xmldata::structures::BestWeaponSubtype::Init,xmldata::structures::BestWeaponSubtype vtable off_2068030 slot [0] (giv_loot.xml.bin); initializes schema fields to defaults,high
+0xa1f3d0,sub_A1F3D0,xmldata::structures::WeaponChoices::Init,xmldata::structures::WeaponChoices vtable off_2068048 slot [0] (giv_loot.xml.bin); initializes schema fields to defaults,high
+0xa1f3f0,sub_A1F3F0,xmldata::structures::ClothChoices::Init,xmldata::structures::ClothChoices vtable off_2068060 slot [0] (giv_loot.xml.bin); initializes schema fields to defaults,high
+0xa1f410,sub_A1F410,xmldata::structures::VehicleChoices::Init,xmldata::structures::VehicleChoices vtable off_2068078 slot [0] (giv_loot.xml.bin); initializes schema fields to defaults,high
+0xa1f430,sub_A1F430,xmldata::structures::MiscChoices::Init,xmldata::structures::MiscChoices vtable off_2068090 slot [0] (giv_loot.xml.bin); initializes schema fields to defaults,high
+0xa1f450,sub_A1F450,xmldata::structures::LevelChoices::Init,xmldata::structures::LevelChoices vtable off_20680A8 slot [0] (giv_loot.xml.bin); initializes schema fields to defaults,high
+0xa1f470,sub_A1F470,xmldata::structures::RarityChoices::Init,xmldata::structures::RarityChoices vtable off_20680C0 slot [0] (giv_loot.xml.bin); initializes schema fields to defaults,high
+0xa1f490,sub_A1F490,xmldata::structures::CashChoices::Init,xmldata::structures::CashChoices vtable off_20680D8 slot [0] (giv_loot.xml.bin); initializes schema fields to defaults,high
+0xa1f4c0,sub_A1F4C0,xmldata::structures::AmmoChoices::Init,xmldata::structures::AmmoChoices vtable off_20680F0 slot [0] (giv_loot.xml.bin); initializes schema fields to defaults,high
+0xa1f4f0,sub_A1F4F0,xmldata::structures::LootTable::Init,xmldata::structures::LootTable vtable off_2068108 slot [0] (giv_loot.xml.bin); initializes schema fields to defaults,high
+0xa1f550,sub_A1F550,xmldata::structures::LootTable::Load,xmldata::structures::LootTable vtable off_2068108 slot [1] (giv_loot.xml.bin); deserializes schema fields from StreamBase,high
+0xa1f680,g4r_a1f680,xmldata::structures::GivLootExtraSchema::Init,xmldata::structures::GivLootExtraSchema vtable off_2068120 slot [0] (giv_loot.xml.bin); initializes schema fields to defaults (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa1f6a0,sub_A1F6A0,xmldata::structures::GivLootExtraSchema::Load,xmldata::structures::GivLootExtraSchema vtable off_2068120 slot [1] (giv_loot.xml.bin); deserializes schema fields from StreamBase (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa1f6f0,sub_A1F6F0,xmldata::structures::PaletteChoices::Init,xmldata::structures::PaletteChoices vtable off_2068138 slot [0] (giv_loot.xml.bin); initializes schema fields to defaults,high
+0xa1f720,sub_A1F720,xmldata::structures::CrateLoot::Init,xmldata::structures::CrateLoot vtable off_2068150 slot [0] (giv_loot_crate.xml.bin); initializes schema fields to defaults,high
+0xa1f760,g4r_a1f760,xmldata::structures::GivLoyaltyPrizesSchema0::Init,xmldata::structures::GivLoyaltyPrizesSchema0 vtable off_2068168 slot [0] (giv_loyalty_prizes.xml.bin); initializes schema fields to defaults (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa1f780,sub_A1F780,xmldata::structures::GivLoyaltyPrizesSchema0::Load,xmldata::structures::GivLoyaltyPrizesSchema0 vtable off_2068168 slot [1] (giv_loyalty_prizes.xml.bin); deserializes schema fields from StreamBase (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa1f7d0,sub_A1F7D0,xmldata::structures::GivLoyaltyPrizesSchema1::Init,xmldata::structures::GivLoyaltyPrizesSchema1 vtable off_2068180 slot [0] (giv_loyalty_prizes.xml.bin); initializes schema fields to defaults (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa1f7f0,sub_A1F7F0,xmldata::structures::GivLoyaltyPrizesSchema2::Init,xmldata::structures::GivLoyaltyPrizesSchema2 vtable off_2068198 slot [0] (giv_loyalty_prizes.xml.bin); initializes schema fields to defaults (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa1f810,sub_A1F810,xmldata::structures::GivLoyaltyPrizesSchema2::Load,xmldata::structures::GivLoyaltyPrizesSchema2 vtable off_2068198 slot [1] (giv_loyalty_prizes.xml.bin); deserializes schema fields from StreamBase (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa1f880,sub_A1F880,xmldata::structures::MaterialInfo::Init,xmldata::structures::MaterialInfo vtable off_20681B0 slot [0] (giv_material.xml.bin); initializes schema fields to defaults,high
+0xa1f920,sub_A1F920,xmldata::structures::MaterialSetDefinition::Init,xmldata::structures::MaterialSetDefinition vtable off_20681C8 slot [0] (giv_material.xml.bin); initializes schema fields to defaults,high
+0xa1f970,sub_A1F970,xmldata::structures::MaterialSetDefinition::Load,xmldata::structures::MaterialSetDefinition vtable off_20681C8 slot [1] (giv_material.xml.bin); deserializes schema fields from StreamBase,high
+0xa1fa70,sub_A1FA70,xmldata::structures::MeleeStrikes::Init,xmldata::structures::MeleeStrikes vtable off_20681E0 slot [0] (giv_melee_strikes.xml.bin); initializes schema fields to defaults,high
+0xa1fb00,sub_A1FB00,xmldata::structures::HudFeatureEnability::Init,xmldata::structures::HudFeatureEnability vtable off_20681F8 slot [0] (giv_menu_features_enability.xml.bin); initializes schema fields to defaults,high
+0xa1fb20,sub_A1FB20,xmldata::structures::HudFeatureEnability::Load,xmldata::structures::HudFeatureEnability vtable off_20681F8 slot [1] (giv_menu_features_enability.xml.bin); deserializes schema fields from StreamBase,high
+0xa1fbe0,g4r_a1fbe0,xmldata::structures::MenuFeatureEnability::Init,xmldata::structures::MenuFeatureEnability vtable off_2068210 slot [0] (giv_menu_features_enability.xml.bin); initializes schema fields to defaults,high
+0xa1fbf0,sub_A1FBF0,xmldata::structures::MenuFeatureEnability::Load,xmldata::structures::MenuFeatureEnability vtable off_2068210 slot [1] (giv_menu_features_enability.xml.bin); deserializes schema fields from StreamBase,high
+0xa1fc50,sub_A1FC50,xmldata::structures::MenuModel::Init,xmldata::structures::MenuModel vtable off_2068228 slot [0] (giv_menu_models.xml.bin); initializes schema fields to defaults,high
+0xa1fc90,sub_A1FC90,xmldata::structures::Language::Init,xmldata::structures::Language vtable off_2068240 slot [0] (giv_menu_options.xml.bin); initializes schema fields to defaults,high
+0xa1fcc0,sub_A1FCC0,xmldata::structures::GivMenuOptionsSchema0::Init,xmldata::structures::GivMenuOptionsSchema0 vtable off_2068258 slot [0] (giv_menu_options.xml.bin); initializes schema fields to defaults (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa1fce0,sub_A1FCE0,xmldata::structures::GivMenuOptionsSchema1::Init,xmldata::structures::GivMenuOptionsSchema1 vtable off_2068270 slot [0] (giv_menu_options.xml.bin); initializes schema fields to defaults (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa1fd20,sub_A1FD20,xmldata::structures::SlotMachineSetting::Init,xmldata::structures::SlotMachineSetting vtable off_2068288 slot [0] (giv_minigames_settings.xml.bin); initializes schema fields to defaults,high
+0xa1fd60,sub_A1FD60,xmldata::structures::PayTableSetting::Init,xmldata::structures::PayTableSetting vtable off_20682A0 slot [0] (giv_minigames_settings.xml.bin); initializes schema fields to defaults,high
+0xa1fda0,sub_A1FDA0,xmldata::structures::MissionLoadout::Init,xmldata::structures::MissionLoadout vtable off_20682B8 slot [0] (giv_mission_constants.xml.bin); initializes schema fields to defaults,high
+0xa1fdc0,sub_A1FDC0,xmldata::structures::RepeatableMissionGroups::Init,xmldata::structures::RepeatableMissionGroups vtable off_20682D0 slot [0] (giv_mission_constants.xml.bin); initializes schema fields to defaults,high
+0xa1fde0,sub_A1FDE0,xmldata::structures::RepeatableMissionGroups::Load,xmldata::structures::RepeatableMissionGroups vtable off_20682D0 slot [1] (giv_mission_constants.xml.bin); deserializes schema fields from StreamBase,high
+0xa1fe50,g4r_a1fe50,xmldata::structures::MissionSections::Init,xmldata::structures::MissionSections vtable off_20682E8 slot [0] (giv_mission_constants.xml.bin); initializes schema fields to defaults,high
+0xa1fe60,sub_A1FE60,xmldata::structures::MissionSections::Load,xmldata::structures::MissionSections vtable off_20682E8 slot [1] (giv_mission_constants.xml.bin); deserializes schema fields from StreamBase,high
+0xa1fe90,sub_A1FE90,xmldata::structures::MissionTypes::Init,xmldata::structures::MissionTypes vtable off_2068300 slot [0] (giv_mission_constants.xml.bin); initializes schema fields to defaults,high
+0xa1fed0,sub_A1FED0,xmldata::structures::MissionTypes::Load,xmldata::structures::MissionTypes vtable off_2068300 slot [1] (giv_mission_constants.xml.bin); deserializes schema fields from StreamBase,high
+0xa1ff90,sub_A1FF90,xmldata::structures::TraditionalRewards::Init,xmldata::structures::TraditionalRewards vtable off_2068318 slot [0] (giv_mission_constants.xml.bin); initializes schema fields to defaults,high
+0xa1ffc0,sub_A1FFC0,xmldata::structures::TraditionalRewards::Load,xmldata::structures::TraditionalRewards vtable off_2068318 slot [1] (giv_mission_constants.xml.bin); deserializes schema fields from StreamBase,high
+0xa20060,sub_A20060,xmldata::structures::RepeatableRewards::Init,xmldata::structures::RepeatableRewards vtable off_2068330 slot [0] (giv_mission_constants.xml.bin); initializes schema fields to defaults,high
+0xa20080,sub_A20080,xmldata::structures::RepeatableRewards::Load,xmldata::structures::RepeatableRewards vtable off_2068330 slot [1] (giv_mission_constants.xml.bin); deserializes schema fields from StreamBase,high
+0xa20110,sub_A20110,xmldata::structures::GIV_MissionGiver::Init,xmldata::structures::GIV_MissionGiver vtable off_2068348 slot [0] (giv_missions.xml.bin); initializes schema fields to defaults,high
+0xa20150,sub_A20150,xmldata::structures::ChapterList::Init,xmldata::structures::ChapterList vtable off_2068360 slot [0] (giv_missions.xml.bin); initializes schema fields to defaults,high
+0xa20170,sub_A20170,xmldata::structures::ChapterList::Load,xmldata::structures::ChapterList vtable off_2068360 slot [1] (giv_missions.xml.bin); deserializes schema fields from StreamBase,high
+0xa201e0,sub_A201E0,xmldata::structures::MissionList::Init,xmldata::structures::MissionList vtable off_2068378 slot [0] (giv_missions.xml.bin); initializes schema fields to defaults,high
+0xa20340,sub_A20340,xmldata::structures::GivOldUserGiftsSchema::Init,xmldata::structures::GivOldUserGiftsSchema vtable off_2068390 slot [0] (giv_old_user_gifts.xml.bin); initializes schema fields to defaults (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa20360,sub_A20360,xmldata::structures::GivOldUserGiftsSchema::Load,xmldata::structures::GivOldUserGiftsSchema vtable off_2068390 slot [1] (giv_old_user_gifts.xml.bin); deserializes schema fields from StreamBase (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa203d0,sub_A203D0,xmldata::structures::SocialFriend::Init,xmldata::structures::SocialFriend vtable off_20683A8 slot [0] (giv_online_federation.xml.bin); initializes schema fields to defaults,high
+0xa20400,sub_A20400,xmldata::structures::FakedNPC_Friend::Init,xmldata::structures::FakedNPC_Friend vtable off_20683C0 slot [0] (giv_online_federation.xml.bin); initializes schema fields to defaults,high
+0xa20430,sub_A20430,xmldata::structures::Leaderboard::Init,xmldata::structures::Leaderboard vtable off_20683D8 slot [0] (giv_online_federation.xml.bin); initializes schema fields to defaults,high
+0xa20460,sub_A20460,xmldata::structures::SeshatKey::Init,xmldata::structures::SeshatKey vtable off_20683F0 slot [0] (giv_online_federation.xml.bin); initializes schema fields to defaults,high
+0xa20490,sub_A20490,xmldata::structures::RewardInfo::Init,xmldata::structures::RewardInfo vtable off_2068408 slot [0] (giv_online_federation.xml.bin); initializes schema fields to defaults,high
+0xa204b0,sub_A204B0,xmldata::structures::GivOnlineFederationExtraSchema::Init,xmldata::structures::GivOnlineFederationExtraSchema vtable off_2068420 slot [0] (giv_online_federation.xml.bin); initializes schema fields to defaults (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa204d0,sub_A204D0,xmldata::structures::GivOnlineFederationExtraSchema::Load,xmldata::structures::GivOnlineFederationExtraSchema vtable off_2068420 slot [1] (giv_online_federation.xml.bin); deserializes schema fields from StreamBase (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa20540,sub_A20540,xmldata::structures::InAppConstant::Init,xmldata::structures::InAppConstant vtable off_2068438 slot [0] (giv_online_iap.xml.bin); initializes schema fields to defaults,high
+0xa20580,g4r_a20580,xmldata::structures::HelpMenuCategories::Init,xmldata::structures::HelpMenuCategories vtable off_2068450 slot [0] (giv_options_help.xml.bin); initializes schema fields to defaults,high
+0xa205a0,sub_A205A0,xmldata::structures::HelpMenuCategories::Load,xmldata::structures::HelpMenuCategories vtable off_2068450 slot [1] (giv_options_help.xml.bin); deserializes schema fields from StreamBase,high
+0xa205f0,sub_A205F0,xmldata::structures::HelpMenuContentSections::Init,xmldata::structures::HelpMenuContentSections vtable off_2068468 slot [0] (giv_options_help.xml.bin); initializes schema fields to defaults,high
+0xa20620,sub_A20620,xmldata::structures::ParachuteInfo::Init,xmldata::structures::ParachuteInfo vtable off_2068480 slot [0] (giv_parachute.xml.bin); initializes schema fields to defaults,high
+0xa206a0,sub_A206A0,xmldata::structures::PawnShop::Init,xmldata::structures::PawnShop vtable off_2068498 slot [0] (giv_pawn_shop.xml.bin); initializes schema fields to defaults,high
+0xa206d0,sub_A206D0,xmldata::structures::PawnShopOverrideItems::Init,xmldata::structures::PawnShopOverrideItems vtable off_20684B0 slot [0] (giv_pawn_shop.xml.bin); initializes schema fields to defaults,high
+0xa206f0,sub_A206F0,xmldata::structures::MoneyTrackerStat::Init,xmldata::structures::MoneyTrackerStat vtable off_20684C8 slot [0] (giv_player_status.xml.bin); initializes schema fields to defaults,high
+0xa20720,sub_A20720,xmldata::structures::RadioAd::Init,xmldata::structures::RadioAd vtable off_20684E0 slot [0] (giv_radio_blaster_station.xml.bin); initializes schema fields to defaults,high
+0xa20740,sub_A20740,xmldata::structures::RadioStation::Init,xmldata::structures::RadioStation vtable off_20684F8 slot [0] (giv_radio_blaster_station.xml.bin); initializes schema fields to defaults,high
+0xa207a0,sub_A207A0,xmldata::structures::Districts::Init,xmldata::structures::Districts vtable off_2068510 slot [0] (giv_real_estate.xml.bin); initializes schema fields to defaults,high
+0xa207f0,g4r_a207f0,xmldata::structures::GivRealEstateExtraSchema::Init,xmldata::structures::GivRealEstateExtraSchema vtable off_2068528 slot [0] (giv_real_estate.xml.bin); initializes schema fields to defaults (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa20810,sub_A20810,xmldata::structures::GivRealEstateExtraSchema::Load,xmldata::structures::GivRealEstateExtraSchema vtable off_2068528 slot [1] (giv_real_estate.xml.bin); deserializes schema fields from StreamBase (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa20860,sub_A20860,xmldata::structures::Properties::Init,xmldata::structures::Properties vtable off_2068540 slot [0] (giv_real_estate.xml.bin); initializes schema fields to defaults,high
+0xa208c0,sub_A208C0,xmldata::structures::RealEstateConstants::Init,xmldata::structures::RealEstateConstants vtable off_2068558 slot [0] (giv_real_estate_definitions.xml.bin); initializes schema fields to defaults,high
+0xa208e0,sub_A208E0,xmldata::structures::DistrictUpgradeOrder::Init,xmldata::structures::DistrictUpgradeOrder vtable off_2068570 slot [0] (giv_real_estate_definitions.xml.bin); initializes schema fields to defaults,high
+0xa20900,sub_A20900,xmldata::structures::DistrictUpgrades::Init,xmldata::structures::DistrictUpgrades vtable off_2068588 slot [0] (giv_real_estate_definitions.xml.bin); initializes schema fields to defaults,high
+0xa20950,sub_A20950,xmldata::structures::PropertySizes::Init,xmldata::structures::PropertySizes vtable off_20685A0 slot [0] (giv_real_estate_definitions.xml.bin); initializes schema fields to defaults,high
+0xa20970,sub_A20970,xmldata::structures::PropertySizes::Load,xmldata::structures::PropertySizes vtable off_20685A0 slot [1] (giv_real_estate_definitions.xml.bin); deserializes schema fields from StreamBase,high
+0xa209e0,g4r_a209e0,xmldata::structures::LevelUpRewards::Init,xmldata::structures::LevelUpRewards vtable off_20685B8 slot [0] (giv_respect.xml.bin); initializes schema fields to defaults,high
+0xa20a00,sub_A20A00,xmldata::structures::LevelUpRewards::Load,xmldata::structures::LevelUpRewards vtable off_20685B8 slot [1] (giv_respect.xml.bin); deserializes schema fields from StreamBase,high
+0xa20a50,sub_A20A50,xmldata::structures::RespectLevelCurve::Init,xmldata::structures::RespectLevelCurve vtable off_20685D0 slot [0] (giv_respect.xml.bin); initializes schema fields to defaults,high
+0xa20a70,sub_A20A70,xmldata::structures::RespectLevelCurve::Load,xmldata::structures::RespectLevelCurve vtable off_20685D0 slot [1] (giv_respect.xml.bin); deserializes schema fields from StreamBase,high
+0xa20ae0,sub_A20AE0,xmldata::structures::RespectActions::Init,xmldata::structures::RespectActions vtable off_20685E8 slot [0] (giv_respect.xml.bin); initializes schema fields to defaults,high
+0xa20b00,sub_A20B00,xmldata::structures::RespectActions::Load,xmldata::structures::RespectActions vtable off_20685E8 slot [1] (giv_respect.xml.bin); deserializes schema fields from StreamBase,high
+0xa20b70,sub_A20B70,xmldata::structures::TreeShaderInfo::Init,xmldata::structures::TreeShaderInfo vtable off_2068600 slot [0] (giv_shaders.xml.bin); initializes schema fields to defaults,high
+0xa20bb0,sub_A20BB0,xmldata::structures::SpawnInputsPreset::Init,xmldata::structures::SpawnInputsPreset vtable off_2068618 slot [0] (giv_spawn_manager.xml.bin); initializes schema fields to defaults,high
+0xa20c30,sub_A20C30,xmldata::structures::SpawnInfo::Init,xmldata::structures::SpawnInfo vtable off_2068630 slot [0] (giv_spawn_manager.xml.bin); initializes schema fields to defaults,high
+0xa20c50,sub_A20C50,xmldata::structures::SpawnInfo::Load,xmldata::structures::SpawnInfo vtable off_2068630 slot [1] (giv_spawn_manager.xml.bin); deserializes schema fields from StreamBase,high
+0xa20cc0,g4r_a20cc0,xmldata::structures::StatCounter::Init,xmldata::structures::StatCounter vtable off_2068648 slot [0] (giv_stat_counters.xml.bin); initializes schema fields to defaults,high
+0xa20cd0,sub_A20CD0,xmldata::structures::StatCounter::Load,xmldata::structures::StatCounter vtable off_2068648 slot [1] (giv_stat_counters.xml.bin); deserializes schema fields from StreamBase,high
+0xa20d00,sub_A20D00,xmldata::structures::NPCSteeringBehavior::Init,xmldata::structures::NPCSteeringBehavior vtable off_2068660 slot [0] (giv_steering_behaviors.xml.bin); initializes schema fields to defaults,high
+0xa20d80,sub_A20D80,xmldata::structures::NPCSteeringBehavior::Load,xmldata::structures::NPCSteeringBehavior vtable off_2068660 slot [1] (giv_steering_behaviors.xml.bin); deserializes schema fields from StreamBase,high
+0xa20f20,sub_A20F20,xmldata::structures::VehicleDrivingBehavior::Init,xmldata::structures::VehicleDrivingBehavior vtable off_2068678 slot [0] (giv_steering_behaviors.xml.bin); initializes schema fields to defaults,high
+0xa21080,sub_A21080,xmldata::structures::VehicleDrivingBehavior::Load,xmldata::structures::VehicleDrivingBehavior vtable off_2068678 slot [1] (giv_steering_behaviors.xml.bin); deserializes schema fields from StreamBase,high
+0xa214d0,sub_A214D0,xmldata::structures::Achievement::Init,xmldata::structures::Achievement vtable off_2068690 slot [0] (giv_tattoos_trophies.xml.bin); initializes schema fields to defaults,high
+0xa21560,sub_A21560,xmldata::structures::TeleportZones::Init,xmldata::structures::TeleportZones vtable off_20686A8 slot [0] (giv_teleportzones.xml.bin); initializes schema fields to defaults,high
+0xa21590,sub_A21590,xmldata::structures::VehicleCover::Init,xmldata::structures::VehicleCover vtable off_20686C0 slot [0] (giv_vehicle_cover.xml.bin); initializes schema fields to defaults,high
+0xa215c0,sub_A215C0,xmldata::structures::VehicleCoverList::Init,xmldata::structures::VehicleCoverList vtable off_20686D8 slot [0] (giv_vehicle_cover.xml.bin); initializes schema fields to defaults,high
+0xa215e0,sub_A215E0,xmldata::structures::VFXInfo::Init,xmldata::structures::VFXInfo vtable off_20686F0 slot [0] (giv_vfx.xml.bin); initializes schema fields to defaults,high
 0xa21680,g4r_a21680,xmldata::structures::WantedLevel::Init,WantedLevel vtable slot [0] (off_2068708); initializes all 14 XML fields to defaults,high
 0xa216f0,sub_A216F0,xmldata::structures::WantedLevel::Load,WantedLevel vtable slot [1] (off_2068708); deserializes all 14 fields from StreamBase,high
+0xa21870,sub_A21870,xmldata::structures::MayhemAction::Init,xmldata::structures::MayhemAction vtable off_2068720 slot [0] (giv_wanted_level.xml.bin); initializes schema fields to defaults,high
+0xa21890,sub_A21890,xmldata::structures::GivWeaponConstantsSchema::Init,xmldata::structures::GivWeaponConstantsSchema vtable off_2068738 slot [0] (giv_weapon_constants.xml.bin); initializes schema fields to defaults (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa218b0,sub_A218B0,xmldata::structures::GivWeaponConstantsSchema::Load,xmldata::structures::GivWeaponConstantsSchema vtable off_2068738 slot [1] (giv_weapon_constants.xml.bin); deserializes schema fields from StreamBase (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa21920,sub_A21920,xmldata::structures::MountedWeaponInfo::Init,xmldata::structures::MountedWeaponInfo vtable off_2068750 slot [0] (giv_weapon_mounted.xml.bin); initializes schema fields to defaults,high
+0xa21970,sub_A21970,xmldata::structures::WeaponPreset::Init,xmldata::structures::WeaponPreset vtable off_2068768 slot [0] (giv_weapon_presets.xml.bin); initializes schema fields to defaults,high
+0xa21990,sub_A21990,xmldata::structures::ProjectileInfo::Init,xmldata::structures::ProjectileInfo vtable off_2068780 slot [0] (giv_weapon_projectile.xml.bin); initializes schema fields to defaults,high
+0xa21a50,sub_A21A50,xmldata::structures::HighlightStruct::Init,xmldata::structures::HighlightStruct vtable off_2068798 slot [0] (highlights_array.xml.bin); initializes schema fields to defaults,high
+0xa21a80,sub_A21A80,xmldata::structures::HighlightStruct::Load,xmldata::structures::HighlightStruct vtable off_2068798 slot [1] (highlights_array.xml.bin); deserializes schema fields from StreamBase,high
+0xa21b20,sub_A21B20,xmldata::structures::Level::Init,xmldata::structures::Level vtable off_20687B0 slot [0] (levels_.xml.bin); initializes schema fields to defaults,high
+0xa21b60,sub_A21B60,xmldata::structures::Location::Init,xmldata::structures::Location vtable off_20687C8 slot [0] (locations_.xml.bin); initializes schema fields to defaults,high
+0xa21c00,sub_A21C00,xmldata::structures::InfoLod::Init,xmldata::structures::InfoLod vtable off_20687E0 slot [0] (lods_.xml.bin); initializes schema fields to defaults,high
+0xa21c20,sub_A21C20,xmldata::structures::InfoLod::Load,xmldata::structures::InfoLod vtable off_20687E0 slot [1] (lods_.xml.bin); deserializes schema fields from StreamBase,high
+0xa21c90,sub_A21C90,xmldata::structures::LodDesc::Init,xmldata::structures::LodDesc vtable off_20687F8 slot [0] (lods_.xml.bin); initializes schema fields to defaults,high
+0xa21ce0,sub_A21CE0,xmldata::structures::MaterialsPreloadEffectsSchema0::Init,xmldata::structures::MaterialsPreloadEffectsSchema0 vtable off_2068810 slot [0] (materials_preload_effects.xml.bin); initializes schema fields to defaults (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa21d00,sub_A21D00,xmldata::structures::MaterialsPreloadEffectsSchema1::Init,xmldata::structures::MaterialsPreloadEffectsSchema1 vtable off_2068828 slot [0] (materials_preload_effects.xml.bin); initializes schema fields to defaults (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa21d30,sub_A21D30,xmldata::structures::MenuConstantsExtraSchema::Init,xmldata::structures::MenuConstantsExtraSchema vtable off_2068840 slot [0] (menu_constants.xml.bin); initializes schema fields to defaults (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa21d60,sub_A21D60,xmldata::structures::FlashMenuType::Init,xmldata::structures::FlashMenuType vtable off_2068858 slot [0] (menu_constants.xml.bin); initializes schema fields to defaults,high
+0xa21da0,sub_A21DA0,xmldata::structures::Map::Init,xmldata::structures::Map vtable off_2068870 slot [0] (menu_constants.xml.bin); initializes schema fields to defaults,high
+0xa21dd0,sub_A21DD0,xmldata::structures::MenuTexture::Init,xmldata::structures::MenuTexture vtable off_2068888 slot [0] (menu_constants.xml.bin); initializes schema fields to defaults,high
+0xa21df0,sub_A21DF0,xmldata::structures::HUDElemGroup::Init,xmldata::structures::HUDElemGroup vtable off_20688A0 slot [0] (menu_hudelementgroup.xml.bin); initializes schema fields to defaults,high
+0xa21e10,sub_A21E10,xmldata::structures::MenuControlScheme::Init,xmldata::structures::MenuControlScheme vtable off_20688B8 slot [0] (menu_hudelementgroup.xml.bin); initializes schema fields to defaults,high
+0xa21e60,sub_A21E60,xmldata::structures::MenuModelSetting::Init,xmldata::structures::MenuModelSetting vtable off_20688D0 slot [0] (menu_settings.xml.bin); initializes schema fields to defaults,high
+0xa21e80,sub_A21E80,xmldata::structures::MenuModelSetting::Load,xmldata::structures::MenuModelSetting vtable off_20688D0 slot [1] (menu_settings.xml.bin); deserializes schema fields from StreamBase,high
+0xa21ef0,sub_A21EF0,xmldata::structures::MapTweaker::Init,xmldata::structures::MapTweaker vtable off_20688E8 slot [0] (menu_tweakers.xml.bin); initializes schema fields to defaults,high
+0xa21f40,sub_A21F40,xmldata::structures::MapTweaker::Load,xmldata::structures::MapTweaker vtable off_20688E8 slot [1] (menu_tweakers.xml.bin); deserializes schema fields from StreamBase,high
+0xa22080,sub_A22080,xmldata::structures::HudTweaker::Init,xmldata::structures::HudTweaker vtable off_2068900 slot [0] (menu_tweakers.xml.bin); initializes schema fields to defaults,high
+0xa220a0,sub_A220A0,xmldata::structures::HudTweaker::Load,xmldata::structures::HudTweaker vtable off_2068900 slot [1] (menu_tweakers.xml.bin); deserializes schema fields from StreamBase,high
+0xa22110,sub_A22110,xmldata::structures::MenuTweaker::Init,xmldata::structures::MenuTweaker vtable off_2068918 slot [0] (menu_tweakers.xml.bin); initializes schema fields to defaults,high
+0xa22130,sub_A22130,xmldata::structures::MenuTweaker::Load,xmldata::structures::MenuTweaker vtable off_2068918 slot [1] (menu_tweakers.xml.bin); deserializes schema fields from StreamBase,high
+0xa221a0,sub_A221A0,xmldata::structures::NewYearDecorationsSchema0::Init,xmldata::structures::NewYearDecorationsSchema0 vtable off_2068930 slot [0] (new_year_decorations.xml.bin); initializes schema fields to defaults (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa221c0,sub_A221C0,xmldata::structures::NewYearDecorationsSchema1::Init,xmldata::structures::NewYearDecorationsSchema1 vtable off_2068948 slot [0] (new_year_decorations.xml.bin); initializes schema fields to defaults (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa22200,sub_A22200,xmldata::structures::Palette::Init,xmldata::structures::Palette vtable off_2068960 slot [0] (palettes.xml.bin); initializes schema fields to defaults,high
+0xa22220,sub_A22220,xmldata::structures::Palette::Load,xmldata::structures::Palette vtable off_2068960 slot [1] (palettes.xml.bin); deserializes schema fields from StreamBase,high
+0xa222b0,sub_A222B0,xmldata::structures::PaletteSettings::Init,xmldata::structures::PaletteSettings vtable off_2068978 slot [0] (palettes.xml.bin); initializes schema fields to defaults,high
+0xa222d0,sub_A222D0,xmldata::structures::ParametricControllersSchema::Init,xmldata::structures::ParametricControllersSchema vtable off_2068990 slot [0] (parametric_controllers.xml.bin); initializes schema fields to defaults (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa222f0,sub_A222F0,xmldata::structures::ParametricControllersSchema::Load,xmldata::structures::ParametricControllersSchema vtable off_2068990 slot [1] (parametric_controllers.xml.bin); deserializes schema fields from StreamBase (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa22340,sub_A22340,xmldata::structures::ParamSet::Init,xmldata::structures::ParamSet vtable off_20689A8 slot [0] (parametric_controllers.xml.bin); initializes schema fields to defaults,high
+0xa223f0,sub_A223F0,xmldata::structures::SoundMaxPlayback::Init,xmldata::structures::SoundMaxPlayback vtable off_20689C0 slot [0] (phone_performance_profiles.xml.bin); initializes schema fields to defaults,high
+0xa22420,sub_A22420,xmldata::structures::PerfProfile::Init,xmldata::structures::PerfProfile vtable off_20689D8 slot [0] (phone_performance_profiles.xml.bin); initializes schema fields to defaults,high
+0xa229b0,sub_A229B0,xmldata::structures::physicsObject::Init,xmldata::structures::physicsObject vtable off_20689F0 slot [0] (physics.xml.bin); initializes schema fields to defaults,high
+0xa22a40,g4r_a22a40,xmldata::structures::PhysicRef::Init,xmldata::structures::PhysicRef vtable off_2068A08 slot [0] (physics.xml.bin); initializes schema fields to defaults,high
+0xa22a60,sub_A22A60,xmldata::structures::PhysicRef::Load,xmldata::structures::PhysicRef vtable off_2068A08 slot [1] (physics.xml.bin); deserializes schema fields from StreamBase,high
+0xa22ab0,sub_A22AB0,xmldata::structures::PhysicsExport::Init,xmldata::structures::PhysicsExport vtable off_2068A20 slot [0] (physics_export.xml.bin); initializes schema fields to defaults,high
+0xa22b00,sub_A22B00,xmldata::structures::PhysicsRenameFile::Init,xmldata::structures::PhysicsRenameFile vtable off_2068A38 slot [0] (physics_export.xml.bin); initializes schema fields to defaults,high
+0xa22b20,sub_A22B20,xmldata::structures::PhysicsWorld::Init,xmldata::structures::PhysicsWorld vtable off_2068A50 slot [0] (physics_settings.xml.bin); initializes schema fields to defaults,high
+0xa22b40,sub_A22B40,xmldata::structures::PhysicsWorld::Load,xmldata::structures::PhysicsWorld vtable off_2068A50 slot [1] (physics_settings.xml.bin); deserializes schema fields from StreamBase,high
+0xa22bb0,sub_A22BB0,xmldata::structures::Race::Init,xmldata::structures::Race vtable off_2068A68 slot [0] (races.xml.bin); initializes schema fields to defaults,high
+0xa22be0,sub_A22BE0,xmldata::structures::RenderLightzonesSchema::Init,xmldata::structures::RenderLightzonesSchema vtable off_2068A80 slot [0] (render_lightzones.xml.bin); initializes schema fields to defaults (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa22c10,sub_A22C10,xmldata::structures::RenderRtSettingsSchema0::Init,xmldata::structures::RenderRtSettingsSchema0 vtable off_2068A98 slot [0] (render_rt_settings.xml.bin); initializes schema fields to defaults (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa22c80,sub_A22C80,xmldata::structures::RenderRtSettingsSchema1::Init,xmldata::structures::RenderRtSettingsSchema1 vtable off_2068AB0 slot [0] (render_rt_settings.xml.bin); initializes schema fields to defaults (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa22ca0,sub_A22CA0,xmldata::structures::RenderRtSettingsSchema2::Init,xmldata::structures::RenderRtSettingsSchema2 vtable off_2068AC8 slot [0] (render_rt_settings.xml.bin); initializes schema fields to defaults (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa22cc0,sub_A22CC0,xmldata::structures::Skill::Init,xmldata::structures::Skill vtable off_2068AE0 slot [0] (skills_.xml.bin); initializes schema fields to defaults,high
+0xa22d00,sub_A22D00,xmldata::structures::SpawnEntry::Init,xmldata::structures::SpawnEntry vtable off_2068AF8 slot [0] (spawn_groups.xml.bin); initializes schema fields to defaults,high
+0xa22d40,sub_A22D40,xmldata::structures::SpawnGroupName::Init,xmldata::structures::SpawnGroupName vtable off_2068B10 slot [0] (spawn_groups.xml.bin); initializes schema fields to defaults,high
+0xa22d60,sub_A22D60,xmldata::structures::CustomBonus::Init,xmldata::structures::CustomBonus vtable off_2068B28 slot [0] (stock_items.xml.bin); initializes schema fields to defaults,high
+0xa22d80,sub_A22D80,xmldata::structures::CustomBonus::Load,xmldata::structures::CustomBonus vtable off_2068B28 slot [1] (stock_items.xml.bin); deserializes schema fields from StreamBase,high
+0xa22e60,sub_A22E60,xmldata::structures::StockItem::Init,xmldata::structures::StockItem vtable off_2068B40 slot [0] (stock_items.xml.bin); initializes schema fields to defaults,high
+0xa230c0,sub_A230C0,xmldata::structures::StockItemsExtraSchema::Init,xmldata::structures::StockItemsExtraSchema vtable off_2068B58 slot [0] (stock_items.xml.bin); initializes schema fields to defaults (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa23100,sub_A23100,xmldata::structures::StockSection::Init,xmldata::structures::StockSection vtable off_2068B70 slot [0] (stocks.xml.bin); initializes schema fields to defaults,high
+0xa231c0,g4r_a231c0,xmldata::structures::StocksExtraSchema::Init,xmldata::structures::StocksExtraSchema vtable off_2068B88 slot [0] (stocks.xml.bin); initializes schema fields to defaults (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa231e0,sub_A231E0,xmldata::structures::StocksExtraSchema::Load,xmldata::structures::StocksExtraSchema vtable off_2068B88 slot [1] (stocks.xml.bin); deserializes schema fields from StreamBase (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa23230,sub_A23230,xmldata::structures::TargetFactor::Init,xmldata::structures::TargetFactor vtable off_2068BA0 slot [0] (targeting_.xml.bin); initializes schema fields to defaults,high
+0xa23260,sub_A23260,xmldata::structures::TargetFactor::Load,xmldata::structures::TargetFactor vtable off_2068BA0 slot [1] (targeting_.xml.bin); deserializes schema fields from StreamBase,high
+0xa23300,g4r_a23300,xmldata::structures::ThreatFactor::Init,xmldata::structures::ThreatFactor vtable off_2068BB8 slot [0] (targeting_.xml.bin); initializes schema fields to defaults,high
+0xa23380,sub_A23380,xmldata::structures::ThreatFactor::Load,xmldata::structures::ThreatFactor vtable off_2068BB8 slot [1] (targeting_.xml.bin); deserializes schema fields from StreamBase,high
+0xa23500,sub_A23500,xmldata::structures::TextureBias::Init,xmldata::structures::TextureBias vtable off_2068BD0 slot [0] (texture_bias.xml.bin); initializes schema fields to defaults,high
+0xa23530,sub_A23530,xmldata::structures::WeaponInfoStruct::Init,xmldata::structures::WeaponInfoStruct vtable off_2068BE8 slot [0] (types_info.xml.bin); initializes schema fields to defaults,high
+0xa235b0,sub_A235B0,xmldata::structures::WeaponDeathAnimStruct::Init,xmldata::structures::WeaponDeathAnimStruct vtable off_2068C00 slot [0] (types_info.xml.bin); initializes schema fields to defaults,high
+0xa235e0,sub_A235E0,xmldata::structures::DoorsAndSeats::Init,xmldata::structures::DoorsAndSeats vtable off_2068C18 slot [0] (vehicle_doors_and_seats.xml.bin); initializes schema fields to defaults,high
+0xa23640,sub_A23640,xmldata::structures::DoorSeatsAndSeatDoorsStruct::Init,xmldata::structures::DoorSeatsAndSeatDoorsStruct vtable off_2068C30 slot [0] (vehicle_doors_and_seats.xml.bin); initializes schema fields to defaults,high
+0xa23690,sub_A23690,xmldata::structures::VehicleSoundSet::Init,xmldata::structures::VehicleSoundSet vtable off_2068C48 slot [0] (vehicle_soundsets.xml.bin); initializes schema fields to defaults,high
+0xa23720,sub_A23720,xmldata::structures::VehicleSteeringSetting::Init,xmldata::structures::VehicleSteeringSetting vtable off_2068C60 slot [0] (vehicle_steering_settings.xml.bin); initializes schema fields to defaults,high
+0xa23780,sub_A23780,xmldata::structures::VehicleSteeringSetting::Load,xmldata::structures::VehicleSteeringSetting vtable off_2068C60 slot [1] (vehicle_steering_settings.xml.bin); deserializes schema fields from StreamBase,high
+0xa239d0,sub_A239D0,xmldata::structures::StructExample::Init,xmldata::structures::StructExample vtable off_2068C78 slot [0] (xmldata_example.xml.bin); initializes schema fields to defaults,high
 0xa23b90,sub_A23B90,TemplateData::DebugPrint,Vtable slot [19] (+0x4c); walks m_valueMap.m_map04 RB-tree (logging stripped),high
+0xa23bd0,sub_A23BD0,DebugConsole::~DebugConsole,Phase 2 class delegation to DebugConsole::~DebugConsole() [D1] (LinkerSymbolBridge.inl pinned),high
+0xa23c20,sub_A23C20,xmldata::structures::VehicleSoundSet::Load,xmldata::structures::VehicleSoundSet vtable off_2068C48 slot [1] (vehicle_soundsets.xml.bin); deserializes schema fields from StreamBase,high
+0xa24090,sub_A24090,xmldata::structures::SpawnGroupName::Load,xmldata::structures::SpawnGroupName vtable off_2068B10 slot [1] (spawn_groups.xml.bin); deserializes schema fields from StreamBase,high
+0xa24130,sub_A24130,xmldata::structures::Race::Load,xmldata::structures::Race vtable off_2068A68 slot [1] (races.xml.bin); deserializes schema fields from StreamBase,high
+0xa24260,sub_A24260,xmldata::structures::PhysicsRenameFile::Load,xmldata::structures::PhysicsRenameFile vtable off_2068A38 slot [1] (physics_export.xml.bin); deserializes schema fields from StreamBase,high
+0xa24300,sub_A24300,xmldata::structures::ParamSet::Load,xmldata::structures::ParamSet vtable off_20689A8 slot [1] (parametric_controllers.xml.bin); deserializes schema fields from StreamBase,high
+0xa24f80,sub_A24F80,xmldata::structures::PaletteSettings::Load,xmldata::structures::PaletteSettings vtable off_2068978 slot [1] (palettes.xml.bin); deserializes schema fields from StreamBase,high
+0xa25070,sub_A25070,xmldata::structures::NewYearDecorationsSchema0::Load,xmldata::structures::NewYearDecorationsSchema0 vtable off_2068930 slot [1] (new_year_decorations.xml.bin); deserializes schema fields from StreamBase (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa25160,sub_A25160,xmldata::structures::MenuTexture::Load,xmldata::structures::MenuTexture vtable off_2068888 slot [1] (menu_constants.xml.bin); deserializes schema fields from StreamBase,high
+0xa25200,sub_A25200,xmldata::structures::MaterialsPreloadEffectsSchema0::Load,xmldata::structures::MaterialsPreloadEffectsSchema0 vtable off_2068810 slot [1] (materials_preload_effects.xml.bin); deserializes schema fields from StreamBase (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa252f0,sub_A252F0,xmldata::structures::VehicleCover::Load,xmldata::structures::VehicleCover vtable off_20686C0 slot [1] (giv_vehicle_cover.xml.bin); deserializes schema fields from StreamBase,high
+0xa253e0,sub_A253E0,xmldata::structures::RealEstateConstants::Load,xmldata::structures::RealEstateConstants vtable off_2068558 slot [1] (giv_real_estate_definitions.xml.bin); deserializes schema fields from StreamBase,high
+0xa25480,sub_A25480,xmldata::structures::RadioAd::Load,xmldata::structures::RadioAd vtable off_20684E0 slot [1] (giv_radio_blaster_station.xml.bin); deserializes schema fields from StreamBase,high
+0xa25590,sub_A25590,xmldata::structures::SeshatKey::Load,xmldata::structures::SeshatKey vtable off_20683F0 slot [1] (giv_online_federation.xml.bin); deserializes schema fields from StreamBase,high
+0xa256c0,sub_A256C0,xmldata::structures::MeleeStrikes::Load,xmldata::structures::MeleeStrikes vtable off_20681E0 slot [1] (giv_melee_strikes.xml.bin); deserializes schema fields from StreamBase,high
+0xa25d70,sub_A25D70,xmldata::structures::VehicleCategory::Load,xmldata::structures::VehicleCategory vtable off_2067EC8 slot [1] (gear_.xml.bin); deserializes schema fields from StreamBase,high
+0xa25ea0,sub_A25EA0,xmldata::structures::CustomCategory::Load,xmldata::structures::CustomCategory vtable off_2067EB0 slot [1] (gear_.xml.bin); deserializes schema fields from StreamBase,high
+0xa25fd0,sub_A25FD0,xmldata::structures::GangBattlesSchema::Load,xmldata::structures::GangBattlesSchema vtable off_2067E98 slot [1] (gang_battles.xml.bin); deserializes schema fields from StreamBase (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa26190,sub_A26190,xmldata::structures::CheatScript::Load,xmldata::structures::CheatScript vtable off_2067DD8 slot [1] (cheat_scripts.xml.bin); deserializes schema fields from StreamBase,high
+0xa262d0,sub_A262D0,xmldata::structures::CharacterSoundFX::Load,xmldata::structures::CharacterSoundFX vtable off_2067DC0 slot [1] (character_sfx.xml.bin); deserializes schema fields from StreamBase,high
+0xa276d0,sub_A276D0,xmldata::structures::DoorSeatsAndSeatDoorsStruct::Load,xmldata::structures::DoorSeatsAndSeatDoorsStruct vtable off_2068C30 slot [1] (vehicle_doors_and_seats.xml.bin); deserializes schema fields from StreamBase,high
+0xa27900,sub_A27900,xmldata::structures::DoorsAndSeats::Load,xmldata::structures::DoorsAndSeats vtable off_2068C18 slot [1] (vehicle_doors_and_seats.xml.bin); deserializes schema fields from StreamBase,high
+0xa27ce0,sub_A27CE0,xmldata::structures::WeaponDeathAnimStruct::Load,xmldata::structures::WeaponDeathAnimStruct vtable off_2068C00 slot [1] (types_info.xml.bin); deserializes schema fields from StreamBase,high
+0xa27df0,sub_A27DF0,xmldata::structures::TextureBias::Load,xmldata::structures::TextureBias vtable off_2068BD0 slot [1] (texture_bias.xml.bin); deserializes schema fields from StreamBase,high
+0xa27ea0,sub_A27EA0,xmldata::structures::SpawnEntry::Load,xmldata::structures::SpawnEntry vtable off_2068AF8 slot [1] (spawn_groups.xml.bin); deserializes schema fields from StreamBase,high
+0xa28090,sub_A28090,xmldata::structures::Skill::Load,xmldata::structures::Skill vtable off_2068AE0 slot [1] (skills_.xml.bin); deserializes schema fields from StreamBase,high
+0xa28230,sub_A28230,xmldata::structures::RenderRtSettingsSchema2::Load,xmldata::structures::RenderRtSettingsSchema2 vtable off_2068AC8 slot [1] (render_rt_settings.xml.bin); deserializes schema fields from StreamBase (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa282f0,sub_A282F0,xmldata::structures::RenderRtSettingsSchema1::Load,xmldata::structures::RenderRtSettingsSchema1 vtable off_2068AB0 slot [1] (render_rt_settings.xml.bin); deserializes schema fields from StreamBase (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa283c0,sub_A283C0,xmldata::structures::RenderLightzonesSchema::Load,xmldata::structures::RenderLightzonesSchema vtable off_2068A80 slot [1] (render_lightzones.xml.bin); deserializes schema fields from StreamBase (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa284d0,sub_A284D0,xmldata::structures::SoundMaxPlayback::Load,xmldata::structures::SoundMaxPlayback vtable off_20689C0 slot [1] (phone_performance_profiles.xml.bin); deserializes schema fields from StreamBase,high
+0xa28660,sub_A28660,xmldata::structures::NewYearDecorationsSchema1::Load,xmldata::structures::NewYearDecorationsSchema1 vtable off_2068948 slot [1] (new_year_decorations.xml.bin); deserializes schema fields from StreamBase (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa28830,sub_A28830,xmldata::structures::HUDElemGroup::Load,xmldata::structures::HUDElemGroup vtable off_20688A0 slot [1] (menu_hudelementgroup.xml.bin); deserializes schema fields from StreamBase,high
+0xa288f0,sub_A288F0,xmldata::structures::FlashMenuType::Load,xmldata::structures::FlashMenuType vtable off_2068858 slot [1] (menu_constants.xml.bin); deserializes schema fields from StreamBase,high
+0xa289c0,sub_A289C0,xmldata::structures::MaterialsPreloadEffectsSchema1::Load,xmldata::structures::MaterialsPreloadEffectsSchema1 vtable off_2068828 slot [1] (materials_preload_effects.xml.bin); deserializes schema fields from StreamBase (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa28ad0,sub_A28AD0,xmldata::structures::Level::Load,xmldata::structures::Level vtable off_20687B0 slot [1] (levels_.xml.bin); deserializes schema fields from StreamBase,high
+0xa28c60,sub_A28C60,xmldata::structures::WeaponPreset::Load,xmldata::structures::WeaponPreset vtable off_2068768 slot [1] (giv_weapon_presets.xml.bin); deserializes schema fields from StreamBase,high
+0xa28d30,sub_A28D30,xmldata::structures::MayhemAction::Load,xmldata::structures::MayhemAction vtable off_2068720 slot [1] (giv_wanted_level.xml.bin); deserializes schema fields from StreamBase,high
+0xa28df0,sub_A28DF0,xmldata::structures::VehicleCoverList::Load,xmldata::structures::VehicleCoverList vtable off_20686D8 slot [1] (giv_vehicle_cover.xml.bin); deserializes schema fields from StreamBase,high
+0xa28eb0,sub_A28EB0,xmldata::structures::TeleportZones::Load,xmldata::structures::TeleportZones vtable off_20686A8 slot [1] (giv_teleportzones.xml.bin); deserializes schema fields from StreamBase,high
+0xa28f70,sub_A28F70,xmldata::structures::SpawnInputsPreset::Load,xmldata::structures::SpawnInputsPreset vtable off_2068618 slot [1] (giv_spawn_manager.xml.bin); deserializes schema fields from StreamBase,high
+0xa29290,sub_A29290,xmldata::structures::DistrictUpgrades::Load,xmldata::structures::DistrictUpgrades vtable off_2068588 slot [1] (giv_real_estate_definitions.xml.bin); deserializes schema fields from StreamBase,high
+0xa29480,sub_A29480,xmldata::structures::DistrictUpgradeOrder::Load,xmldata::structures::DistrictUpgradeOrder vtable off_2068570 slot [1] (giv_real_estate_definitions.xml.bin); deserializes schema fields from StreamBase,high
+0xa29540,sub_A29540,xmldata::structures::Properties::Load,xmldata::structures::Properties vtable off_2068540 slot [1] (giv_real_estate.xml.bin); deserializes schema fields from StreamBase,high
+0xa296c0,sub_A296C0,xmldata::structures::Districts::Load,xmldata::structures::Districts vtable off_2068510 slot [1] (giv_real_estate.xml.bin); deserializes schema fields from StreamBase,high
+0xa297f0,sub_A297F0,xmldata::structures::MoneyTrackerStat::Load,xmldata::structures::MoneyTrackerStat vtable off_20684C8 slot [1] (giv_player_status.xml.bin); deserializes schema fields from StreamBase,high
+0xa298a0,sub_A298A0,xmldata::structures::PawnShopOverrideItems::Load,xmldata::structures::PawnShopOverrideItems vtable off_20684B0 slot [1] (giv_pawn_shop.xml.bin); deserializes schema fields from StreamBase,high
+0xa29960,sub_A29960,xmldata::structures::PawnShop::Load,xmldata::structures::PawnShop vtable off_2068498 slot [1] (giv_pawn_shop.xml.bin); deserializes schema fields from StreamBase,high
+0xa29a60,sub_A29A60,xmldata::structures::HelpMenuContentSections::Load,xmldata::structures::HelpMenuContentSections vtable off_2068468 slot [1] (giv_options_help.xml.bin); deserializes schema fields from StreamBase,high
+0xa29b70,sub_A29B70,xmldata::structures::InAppConstant::Load,xmldata::structures::InAppConstant vtable off_2068438 slot [1] (giv_online_iap.xml.bin); deserializes schema fields from StreamBase,high
+0xa29d10,sub_A29D10,xmldata::structures::RewardInfo::Load,xmldata::structures::RewardInfo vtable off_2068408 slot [1] (giv_online_federation.xml.bin); deserializes schema fields from StreamBase,high
+0xa29dd0,sub_A29DD0,xmldata::structures::Leaderboard::Load,xmldata::structures::Leaderboard vtable off_20683D8 slot [1] (giv_online_federation.xml.bin); deserializes schema fields from StreamBase,high
+0xa29ee0,sub_A29EE0,xmldata::structures::FakedNPC_Friend::Load,xmldata::structures::FakedNPC_Friend vtable off_20683C0 slot [1] (giv_online_federation.xml.bin); deserializes schema fields from StreamBase,high
+0xa29ff0,sub_A29FF0,xmldata::structures::SocialFriend::Load,xmldata::structures::SocialFriend vtable off_20683A8 slot [1] (giv_online_federation.xml.bin); deserializes schema fields from StreamBase,high
+0xa2a130,sub_A2A130,xmldata::structures::GIV_MissionGiver::Load,xmldata::structures::GIV_MissionGiver vtable off_2068348 slot [1] (giv_missions.xml.bin); deserializes schema fields from StreamBase,high
+0xa2a270,sub_A2A270,xmldata::structures::MissionLoadout::Load,xmldata::structures::MissionLoadout vtable off_20682B8 slot [1] (giv_mission_constants.xml.bin); deserializes schema fields from StreamBase,high
+0xa2a340,sub_A2A340,xmldata::structures::PayTableSetting::Load,xmldata::structures::PayTableSetting vtable off_20682A0 slot [1] (giv_minigames_settings.xml.bin); deserializes schema fields from StreamBase,high
+0xa2a410,sub_A2A410,xmldata::structures::SlotMachineSetting::Load,xmldata::structures::SlotMachineSetting vtable off_2068288 slot [1] (giv_minigames_settings.xml.bin); deserializes schema fields from StreamBase,high
+0xa2a580,sub_A2A580,xmldata::structures::GivMenuOptionsSchema1::Load,xmldata::structures::GivMenuOptionsSchema1 vtable off_2068270 slot [1] (giv_menu_options.xml.bin); deserializes schema fields from StreamBase (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa2a760,sub_A2A760,xmldata::structures::GivMenuOptionsSchema0::Load,xmldata::structures::GivMenuOptionsSchema0 vtable off_2068258 slot [1] (giv_menu_options.xml.bin); deserializes schema fields from StreamBase (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa2a840,sub_A2A840,xmldata::structures::Language::Load,xmldata::structures::Language vtable off_2068240 slot [1] (giv_menu_options.xml.bin); deserializes schema fields from StreamBase,high
+0xa2a8f0,sub_A2A8F0,xmldata::structures::GivLoyaltyPrizesSchema1::Load,xmldata::structures::GivLoyaltyPrizesSchema1 vtable off_2068180 slot [1] (giv_loyalty_prizes.xml.bin); deserializes schema fields from StreamBase (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa2a9b0,sub_A2A9B0,xmldata::structures::BestWeaponSubtype::Load,xmldata::structures::BestWeaponSubtype vtable off_2068030 slot [1] (giv_loot.xml.bin); deserializes schema fields from StreamBase,high
+0xa2aa70,sub_A2AA70,xmldata::structures::InteractionPropertiesPreset::Load,xmldata::structures::InteractionPropertiesPreset vtable off_2068000 slot [1] (giv_interaction_properties.xml.bin); deserializes schema fields from StreamBase,high
+0xa2abb0,sub_A2ABB0,xmldata::structures::CollectibleInfo::Load,xmldata::structures::CollectibleInfo vtable off_2067F88 slot [1] (giv_collectible.xml.bin); deserializes schema fields from StreamBase,high
+0xa2ae90,sub_A2AE90,xmldata::structures::AbilitySections::Load,xmldata::structures::AbilitySections vtable off_2067F10 slot [1] (giv_abilities.xml.bin); deserializes schema fields from StreamBase,high
+0xa2af50,sub_A2AF50,xmldata::structures::ReputationLevel::Load,xmldata::structures::ReputationLevel vtable off_2067E80 slot [1] (factions_.xml.bin); deserializes schema fields from StreamBase,high
+0xa2b220,sub_A2B220,xmldata::structures::DialogID::Load,xmldata::structures::DialogID vtable off_2067E20 slot [1] (dialog_sounds.xml.bin); deserializes schema fields from StreamBase,high
+0xa2b2e0,sub_A2B2E0,xmldata::structures::CheatSettingsSchema::Load,xmldata::structures::CheatSettingsSchema vtable off_2067DF0 slot [1] (cheat_settings.xml.bin); deserializes schema fields from StreamBase (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa2b3a0,sub_A2B3A0,xmldata::structures::SimpleBatchGenerator::Load,xmldata::structures::SimpleBatchGenerator vtable off_2067D78 slot [1] (batch_generator.xml.bin); deserializes schema fields from StreamBase,high
+0xa2b610,sub_A2B610,xmldata::structures::BatchGenerator::Load,xmldata::structures::BatchGenerator vtable off_2067D60 slot [1] (batch_generator.xml.bin); deserializes schema fields from StreamBase,high
+0xa2b8d0,sub_A2B8D0,xmldata::structures::WeaponInfoStruct::Load,xmldata::structures::WeaponInfoStruct vtable off_2068BE8 slot [1] (types_info.xml.bin); deserializes schema fields from StreamBase,high
+0xa2bc40,sub_A2BC40,xmldata::structures::RenderRtSettingsSchema0::Load,xmldata::structures::RenderRtSettingsSchema0 vtable off_2068A98 slot [1] (render_rt_settings.xml.bin); deserializes schema fields from StreamBase (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa2bdd0,sub_A2BDD0,xmldata::structures::MenuControlScheme::Load,xmldata::structures::MenuControlScheme vtable off_20688B8 slot [1] (menu_hudelementgroup.xml.bin); deserializes schema fields from StreamBase,high
+0xa2bf20,sub_A2BF20,xmldata::structures::Map::Load,xmldata::structures::Map vtable off_2068870 slot [1] (menu_constants.xml.bin); deserializes schema fields from StreamBase,high
+0xa2c040,sub_A2C040,xmldata::structures::MenuConstantsExtraSchema::Load,xmldata::structures::MenuConstantsExtraSchema vtable off_2068840 slot [1] (menu_constants.xml.bin); deserializes schema fields from StreamBase (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa2c150,sub_A2C150,xmldata::structures::Achievement::Load,xmldata::structures::Achievement vtable off_2068690 slot [1] (giv_tattoos_trophies.xml.bin); deserializes schema fields from StreamBase,high
+0xa2c430,sub_A2C430,xmldata::structures::RadioStation::Load,xmldata::structures::RadioStation vtable off_20684F8 slot [1] (giv_radio_blaster_station.xml.bin); deserializes schema fields from StreamBase,high
+0xa2c7b0,sub_A2C7B0,xmldata::structures::MissionList::Load,xmldata::structures::MissionList vtable off_2068378 slot [1] (giv_missions.xml.bin); deserializes schema fields from StreamBase,high
+0xa2d010,sub_A2D010,xmldata::structures::Dialog::Load,xmldata::structures::Dialog vtable off_2067E38 slot [1] (dialogs_.xml.bin); deserializes schema fields from StreamBase,high
+0xa2d1c0,sub_A2D1C0,xmldata::structures::StructExample::Load,xmldata::structures::StructExample vtable off_2068C78 slot [1] (xmldata_example.xml.bin); deserializes schema fields from StreamBase,high
+0xa2d5e0,sub_A2D5E0,xmldata::structures::StockSection::Load,xmldata::structures::StockSection vtable off_2068B70 slot [1] (stocks.xml.bin); deserializes schema fields from StreamBase,high
+0xa2d910,sub_A2D910,xmldata::structures::StockItemsExtraSchema::Load,xmldata::structures::StockItemsExtraSchema vtable off_2068B58 slot [1] (stock_items.xml.bin); deserializes schema fields from StreamBase (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa2dad0,sub_A2DAD0,xmldata::structures::StockItem::Load,xmldata::structures::StockItem vtable off_2068B40 slot [1] (stock_items.xml.bin); deserializes schema fields from StreamBase,high
+0xa2e500,sub_A2E500,xmldata::structures::PhysicsExport::Load,xmldata::structures::PhysicsExport vtable off_2068A20 slot [1] (physics_export.xml.bin); deserializes schema fields from StreamBase,high
+0xa2e730,sub_A2E730,xmldata::structures::physicsObject::Load,xmldata::structures::physicsObject vtable off_20689F0 slot [1] (physics.xml.bin); deserializes schema fields from StreamBase,high
+0xa2e910,sub_A2E910,xmldata::structures::PerfProfile::Load,xmldata::structures::PerfProfile vtable off_20689D8 slot [1] (phone_performance_profiles.xml.bin); deserializes schema fields from StreamBase,high
+0xa2fec0,sub_A2FEC0,xmldata::structures::LodDesc::Load,xmldata::structures::LodDesc vtable off_20687F8 slot [1] (lods_.xml.bin); deserializes schema fields from StreamBase,high
+0xa30110,sub_A30110,xmldata::structures::Location::Load,xmldata::structures::Location vtable off_20687C8 slot [1] (locations_.xml.bin); deserializes schema fields from StreamBase,high
+0xa305e0,sub_A305E0,xmldata::structures::ProjectileInfo::Load,xmldata::structures::ProjectileInfo vtable off_2068780 slot [1] (giv_weapon_projectile.xml.bin); deserializes schema fields from StreamBase,high
+0xa309a0,sub_A309A0,xmldata::structures::MountedWeaponInfo::Load,xmldata::structures::MountedWeaponInfo vtable off_2068750 slot [1] (giv_weapon_mounted.xml.bin); deserializes schema fields from StreamBase,high
+0xa30bf0,sub_A30BF0,xmldata::structures::VFXInfo::Load,xmldata::structures::VFXInfo vtable off_20686F0 slot [1] (giv_vfx.xml.bin); deserializes schema fields from StreamBase,high
+0xa31070,sub_A31070,xmldata::structures::TreeShaderInfo::Load,xmldata::structures::TreeShaderInfo vtable off_2068600 slot [1] (giv_shaders.xml.bin); deserializes schema fields from StreamBase,high
+0xa311a0,sub_A311A0,xmldata::structures::ParachuteInfo::Load,xmldata::structures::ParachuteInfo vtable off_2068480 slot [1] (giv_parachute.xml.bin); deserializes schema fields from StreamBase,high
+0xa31350,sub_A31350,xmldata::structures::MenuModel::Load,xmldata::structures::MenuModel vtable off_2068228 slot [1] (giv_menu_models.xml.bin); deserializes schema fields from StreamBase,high
+0xa31470,sub_A31470,xmldata::structures::MaterialInfo::Load,xmldata::structures::MaterialInfo vtable off_20681B0 slot [1] (giv_material.xml.bin); deserializes schema fields from StreamBase,high
+0xa31820,sub_A31820,xmldata::structures::CrateLoot::Load,xmldata::structures::CrateLoot vtable off_2068150 slot [1] (giv_loot_crate.xml.bin); deserializes schema fields from StreamBase,high
+0xa319a0,sub_A319A0,xmldata::structures::PaletteChoices::Load,xmldata::structures::PaletteChoices vtable off_2068138 slot [1] (giv_loot.xml.bin); deserializes schema fields from StreamBase,high
+0xa31af0,sub_A31AF0,xmldata::structures::AmmoChoices::Load,xmldata::structures::AmmoChoices vtable off_20680F0 slot [1] (giv_loot.xml.bin); deserializes schema fields from StreamBase,high
+0xa31c30,sub_A31C30,xmldata::structures::CashChoices::Load,xmldata::structures::CashChoices vtable off_20680D8 slot [1] (giv_loot.xml.bin); deserializes schema fields from StreamBase,high
+0xa31d70,sub_A31D70,xmldata::structures::RarityChoices::Load,xmldata::structures::RarityChoices vtable off_20680C0 slot [1] (giv_loot.xml.bin); deserializes schema fields from StreamBase,high
+0xa31e30,sub_A31E30,xmldata::structures::LevelChoices::Load,xmldata::structures::LevelChoices vtable off_20680A8 slot [1] (giv_loot.xml.bin); deserializes schema fields from StreamBase,high
+0xa31ef0,sub_A31EF0,xmldata::structures::MiscChoices::Load,xmldata::structures::MiscChoices vtable off_2068090 slot [1] (giv_loot.xml.bin); deserializes schema fields from StreamBase,high
+0xa31fb0,sub_A31FB0,xmldata::structures::VehicleChoices::Load,xmldata::structures::VehicleChoices vtable off_2068078 slot [1] (giv_loot.xml.bin); deserializes schema fields from StreamBase,high
+0xa32070,sub_A32070,xmldata::structures::ClothChoices::Load,xmldata::structures::ClothChoices vtable off_2068060 slot [1] (giv_loot.xml.bin); deserializes schema fields from StreamBase,high
+0xa32130,sub_A32130,xmldata::structures::WeaponChoices::Load,xmldata::structures::WeaponChoices vtable off_2068048 slot [1] (giv_loot.xml.bin); deserializes schema fields from StreamBase,high
+0xa321f0,sub_A321F0,xmldata::structures::TypeChoices::Load,xmldata::structures::TypeChoices vtable off_2068018 slot [1] (giv_loot.xml.bin); deserializes schema fields from StreamBase,high
+0xa322b0,sub_A322B0,xmldata::structures::AbilityModel::Load,xmldata::structures::AbilityModel vtable off_2067F58 slot [1] (giv_abilities_models.xml.bin); deserializes schema fields from StreamBase,high
+0xa32360,sub_A32360,xmldata::structures::Abilities::Load,xmldata::structures::Abilities vtable off_2067F28 slot [1] (giv_abilities.xml.bin); deserializes schema fields from StreamBase,high
+0xa32850,sub_A32850,xmldata::structures::StructExample::Unload,xmldata::structures::StructExample vtable off_2068C78 slot [2] (xmldata_example.xml.bin); frees schema buffers and calls Init(),high
+0xa32930,sub_A32930,xmldata::structures::VehicleSteeringSetting::Unload,xmldata::structures::VehicleSteeringSetting vtable off_2068C60 slot [2] (vehicle_steering_settings.xml.bin); frees schema buffers and calls Init(),high
+0xa32950,sub_A32950,xmldata::structures::VehicleSoundSet::Unload,xmldata::structures::VehicleSoundSet vtable off_2068C48 slot [2] (vehicle_soundsets.xml.bin); frees schema buffers and calls Init(),high
+0xa32ac0,sub_A32AC0,xmldata::structures::DoorSeatsAndSeatDoorsStruct::Unload,xmldata::structures::DoorSeatsAndSeatDoorsStruct vtable off_2068C30 slot [2] (vehicle_doors_and_seats.xml.bin); frees schema buffers and calls Init(),high
+0xa32b70,sub_A32B70,xmldata::structures::DoorsAndSeats::Unload,xmldata::structures::DoorsAndSeats vtable off_2068C18 slot [2] (vehicle_doors_and_seats.xml.bin); frees schema buffers and calls Init(),high
+0xa32d00,sub_A32D00,xmldata::structures::WeaponDeathAnimStruct::Unload,xmldata::structures::WeaponDeathAnimStruct vtable off_2068C00 slot [2] (types_info.xml.bin); frees schema buffers and calls Init(),high
+0xa32d70,sub_A32D70,xmldata::structures::WeaponInfoStruct::Unload,xmldata::structures::WeaponInfoStruct vtable off_2068BE8 slot [2] (types_info.xml.bin); frees schema buffers and calls Init(),high
+0xa32e70,sub_A32E70,xmldata::structures::TextureBias::Unload,xmldata::structures::TextureBias vtable off_2068BD0 slot [2] (texture_bias.xml.bin); frees schema buffers and calls Init(),high
+0xa32ec0,sub_A32EC0,xmldata::structures::ThreatFactor::Unload,xmldata::structures::ThreatFactor vtable off_2068BB8 slot [2] (targeting_.xml.bin); frees schema buffers and calls Init(),high
+0xa32ee0,sub_A32EE0,xmldata::structures::TargetFactor::Unload,xmldata::structures::TargetFactor vtable off_2068BA0 slot [2] (targeting_.xml.bin); frees schema buffers and calls Init(),high
+0xa32f00,sub_A32F00,xmldata::structures::StocksExtraSchema::Unload,xmldata::structures::StocksExtraSchema vtable off_2068B88 slot [2] (stocks.xml.bin); frees schema buffers and calls Init() (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa32f20,sub_A32F20,xmldata::structures::StockSection::Unload,xmldata::structures::StockSection vtable off_2068B70 slot [2] (stocks.xml.bin); frees schema buffers and calls Init(),high
+0xa32f90,sub_A32F90,xmldata::structures::StockItemsExtraSchema::Unload,xmldata::structures::StockItemsExtraSchema vtable off_2068B58 slot [2] (stock_items.xml.bin); frees schema buffers and calls Init() (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa33030,sub_A33030,xmldata::structures::StockItem::Unload,xmldata::structures::StockItem vtable off_2068B40 slot [2] (stock_items.xml.bin); frees schema buffers and calls Init(),high
+0xa33190,sub_A33190,xmldata::structures::CustomBonus::Unload,xmldata::structures::CustomBonus vtable off_2068B28 slot [2] (stock_items.xml.bin); frees schema buffers and calls Init(),high
+0xa331b0,sub_A331B0,xmldata::structures::SpawnGroupName::Unload,xmldata::structures::SpawnGroupName vtable off_2068B10 slot [2] (spawn_groups.xml.bin); frees schema buffers and calls Init(),high
+0xa33200,sub_A33200,xmldata::structures::SpawnEntry::Unload,xmldata::structures::SpawnEntry vtable off_2068AF8 slot [2] (spawn_groups.xml.bin); frees schema buffers and calls Init(),high
+0xa332d0,sub_A332D0,xmldata::structures::Skill::Unload,xmldata::structures::Skill vtable off_2068AE0 slot [2] (skills_.xml.bin); frees schema buffers and calls Init(),high
+0xa33360,sub_A33360,xmldata::structures::RenderRtSettingsSchema2::Unload,xmldata::structures::RenderRtSettingsSchema2 vtable off_2068AC8 slot [2] (render_rt_settings.xml.bin); frees schema buffers and calls Init() (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa333c0,sub_A333C0,xmldata::structures::RenderRtSettingsSchema1::Unload,xmldata::structures::RenderRtSettingsSchema1 vtable off_2068AB0 slot [2] (render_rt_settings.xml.bin); frees schema buffers and calls Init() (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa33420,sub_A33420,xmldata::structures::RenderRtSettingsSchema0::Unload,xmldata::structures::RenderRtSettingsSchema0 vtable off_2068A98 slot [2] (render_rt_settings.xml.bin); frees schema buffers and calls Init() (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa33470,sub_A33470,xmldata::structures::RenderLightzonesSchema::Unload,xmldata::structures::RenderLightzonesSchema vtable off_2068A80 slot [2] (render_lightzones.xml.bin); frees schema buffers and calls Init() (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa334e0,sub_A334E0,xmldata::structures::Race::Unload,xmldata::structures::Race vtable off_2068A68 slot [2] (races.xml.bin); frees schema buffers and calls Init(),high
+0xa33560,sub_A33560,xmldata::structures::PhysicsWorld::Unload,xmldata::structures::PhysicsWorld vtable off_2068A50 slot [2] (physics_settings.xml.bin); frees schema buffers and calls Init(),high
+0xa33580,sub_A33580,xmldata::structures::PhysicsRenameFile::Unload,xmldata::structures::PhysicsRenameFile vtable off_2068A38 slot [2] (physics_export.xml.bin); frees schema buffers and calls Init(),high
+0xa335d0,sub_A335D0,xmldata::structures::PhysicsExport::Unload,xmldata::structures::PhysicsExport vtable off_2068A20 slot [2] (physics_export.xml.bin); frees schema buffers and calls Init(),high
+0xa33680,sub_A33680,xmldata::structures::PhysicRef::Unload,xmldata::structures::PhysicRef vtable off_2068A08 slot [2] (physics.xml.bin); frees schema buffers and calls Init(),high
+0xa336a0,sub_A336A0,xmldata::structures::physicsObject::Unload,xmldata::structures::physicsObject vtable off_20689F0 slot [2] (physics.xml.bin); frees schema buffers and calls Init(),high
+0xa336f0,sub_A336F0,xmldata::structures::PerfProfile::Unload,xmldata::structures::PerfProfile vtable off_20689D8 slot [2] (phone_performance_profiles.xml.bin); frees schema buffers and calls Init(),high
+0xa338c0,sub_A338C0,xmldata::structures::SoundMaxPlayback::Unload,xmldata::structures::SoundMaxPlayback vtable off_20689C0 slot [2] (phone_performance_profiles.xml.bin); frees schema buffers and calls Init(),high
+0xa33970,sub_A33970,xmldata::structures::ParamSet::Unload,xmldata::structures::ParamSet vtable off_20689A8 slot [2] (parametric_controllers.xml.bin); frees schema buffers and calls Init(),high
+0xa33d50,sub_A33D50,xmldata::structures::ParametricControllersSchema::Unload,xmldata::structures::ParametricControllersSchema vtable off_2068990 slot [2] (parametric_controllers.xml.bin); frees schema buffers and calls Init() (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa33d70,sub_A33D70,xmldata::structures::PaletteSettings::Unload,xmldata::structures::PaletteSettings vtable off_2068978 slot [2] (palettes.xml.bin); frees schema buffers and calls Init(),high
+0xa33de0,sub_A33DE0,xmldata::structures::Palette::Unload,xmldata::structures::Palette vtable off_2068960 slot [2] (palettes.xml.bin); frees schema buffers and calls Init(),high
+0xa33e00,sub_A33E00,xmldata::structures::NewYearDecorationsSchema1::Unload,xmldata::structures::NewYearDecorationsSchema1 vtable off_2068948 slot [2] (new_year_decorations.xml.bin); frees schema buffers and calls Init() (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa33ec0,sub_A33EC0,xmldata::structures::NewYearDecorationsSchema0::Unload,xmldata::structures::NewYearDecorationsSchema0 vtable off_2068930 slot [2] (new_year_decorations.xml.bin); frees schema buffers and calls Init() (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa33f30,sub_A33F30,xmldata::structures::MenuTweaker::Unload,xmldata::structures::MenuTweaker vtable off_2068918 slot [2] (menu_tweakers.xml.bin); frees schema buffers and calls Init(),high
+0xa33f50,sub_A33F50,xmldata::structures::HudTweaker::Unload,xmldata::structures::HudTweaker vtable off_2068900 slot [2] (menu_tweakers.xml.bin); frees schema buffers and calls Init(),high
+0xa33f70,sub_A33F70,xmldata::structures::MapTweaker::Unload,xmldata::structures::MapTweaker vtable off_20688E8 slot [2] (menu_tweakers.xml.bin); frees schema buffers and calls Init(),high
+0xa33f90,sub_A33F90,xmldata::structures::MenuModelSetting::Unload,xmldata::structures::MenuModelSetting vtable off_20688D0 slot [2] (menu_settings.xml.bin); frees schema buffers and calls Init(),high
+0xa33fb0,sub_A33FB0,xmldata::structures::MenuControlScheme::Unload,xmldata::structures::MenuControlScheme vtable off_20688B8 slot [2] (menu_hudelementgroup.xml.bin); frees schema buffers and calls Init(),high
+0xa34000,sub_A34000,xmldata::structures::HUDElemGroup::Unload,xmldata::structures::HUDElemGroup vtable off_20688A0 slot [2] (menu_hudelementgroup.xml.bin); frees schema buffers and calls Init(),high
+0xa34060,sub_A34060,xmldata::structures::MenuTexture::Unload,xmldata::structures::MenuTexture vtable off_2068888 slot [2] (menu_constants.xml.bin); frees schema buffers and calls Init(),high
+0xa340b0,sub_A340B0,xmldata::structures::Map::Unload,xmldata::structures::Map vtable off_2068870 slot [2] (menu_constants.xml.bin); frees schema buffers and calls Init(),high
+0xa34100,sub_A34100,xmldata::structures::FlashMenuType::Unload,xmldata::structures::FlashMenuType vtable off_2068858 slot [2] (menu_constants.xml.bin); frees schema buffers and calls Init(),high
+0xa34150,sub_A34150,xmldata::structures::MenuConstantsExtraSchema::Unload,xmldata::structures::MenuConstantsExtraSchema vtable off_2068840 slot [2] (menu_constants.xml.bin); frees schema buffers and calls Init() (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa341c0,sub_A341C0,xmldata::structures::MaterialsPreloadEffectsSchema1::Unload,xmldata::structures::MaterialsPreloadEffectsSchema1 vtable off_2068828 slot [2] (materials_preload_effects.xml.bin); frees schema buffers and calls Init() (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa34230,sub_A34230,xmldata::structures::MaterialsPreloadEffectsSchema0::Unload,xmldata::structures::MaterialsPreloadEffectsSchema0 vtable off_2068810 slot [2] (materials_preload_effects.xml.bin); frees schema buffers and calls Init() (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa342a0,sub_A342A0,xmldata::structures::LodDesc::Unload,xmldata::structures::LodDesc vtable off_20687F8 slot [2] (lods_.xml.bin); frees schema buffers and calls Init(),high
+0xa34350,sub_A34350,xmldata::structures::InfoLod::Unload,xmldata::structures::InfoLod vtable off_20687E0 slot [2] (lods_.xml.bin); frees schema buffers and calls Init(),high
+0xa34370,sub_A34370,xmldata::structures::Location::Unload,xmldata::structures::Location vtable off_20687C8 slot [2] (locations_.xml.bin); frees schema buffers and calls Init(),high
+0xa344a0,sub_A344A0,xmldata::structures::Level::Unload,xmldata::structures::Level vtable off_20687B0 slot [2] (levels_.xml.bin); frees schema buffers and calls Init(),high
+0xa34530,sub_A34530,xmldata::structures::HighlightStruct::Unload,xmldata::structures::HighlightStruct vtable off_2068798 slot [2] (highlights_array.xml.bin); frees schema buffers and calls Init(),high
+0xa34550,sub_A34550,xmldata::structures::ProjectileInfo::Unload,xmldata::structures::ProjectileInfo vtable off_2068780 slot [2] (giv_weapon_projectile.xml.bin); frees schema buffers and calls Init(),high
+0xa345d0,sub_A345D0,xmldata::structures::WeaponPreset::Unload,xmldata::structures::WeaponPreset vtable off_2068768 slot [2] (giv_weapon_presets.xml.bin); frees schema buffers and calls Init(),high
+0xa34630,sub_A34630,xmldata::structures::MountedWeaponInfo::Unload,xmldata::structures::MountedWeaponInfo vtable off_2068750 slot [2] (giv_weapon_mounted.xml.bin); frees schema buffers and calls Init(),high
+0xa346e0,sub_A346E0,xmldata::structures::GivWeaponConstantsSchema::Unload,xmldata::structures::GivWeaponConstantsSchema vtable off_2068738 slot [2] (giv_weapon_constants.xml.bin); frees schema buffers and calls Init() (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa34700,sub_A34700,xmldata::structures::MayhemAction::Unload,xmldata::structures::MayhemAction vtable off_2068720 slot [2] (giv_wanted_level.xml.bin); frees schema buffers and calls Init(),high
 0xa34760,sub_A34760,xmldata::structures::WantedLevel::Unload,WantedLevel vtable slot [2] (off_2068708); clears m_isLoaded and calls Init(),high
+0xa34780,sub_A34780,xmldata::structures::VFXInfo::Unload,xmldata::structures::VFXInfo vtable off_20686F0 slot [2] (giv_vfx.xml.bin); frees schema buffers and calls Init(),high
+0xa34890,sub_A34890,xmldata::structures::VehicleCoverList::Unload,xmldata::structures::VehicleCoverList vtable off_20686D8 slot [2] (giv_vehicle_cover.xml.bin); frees schema buffers and calls Init(),high
+0xa348f0,sub_A348F0,xmldata::structures::VehicleCover::Unload,xmldata::structures::VehicleCover vtable off_20686C0 slot [2] (giv_vehicle_cover.xml.bin); frees schema buffers and calls Init(),high
+0xa34960,sub_A34960,xmldata::structures::TeleportZones::Unload,xmldata::structures::TeleportZones vtable off_20686A8 slot [2] (giv_teleportzones.xml.bin); frees schema buffers and calls Init(),high
+0xa349b0,sub_A349B0,xmldata::structures::Achievement::Unload,xmldata::structures::Achievement vtable off_2068690 slot [2] (giv_tattoos_trophies.xml.bin); frees schema buffers and calls Init(),high
+0xa34a60,sub_A34A60,xmldata::structures::VehicleDrivingBehavior::Unload,xmldata::structures::VehicleDrivingBehavior vtable off_2068678 slot [2] (giv_steering_behaviors.xml.bin); frees schema buffers and calls Init(),high
+0xa34a80,sub_A34A80,xmldata::structures::NPCSteeringBehavior::Unload,xmldata::structures::NPCSteeringBehavior vtable off_2068660 slot [2] (giv_steering_behaviors.xml.bin); frees schema buffers and calls Init(),high
+0xa34aa0,sub_A34AA0,xmldata::structures::StatCounter::Unload,xmldata::structures::StatCounter vtable off_2068648 slot [2] (giv_stat_counters.xml.bin); frees schema buffers and calls Init(),high
+0xa34ac0,sub_A34AC0,xmldata::structures::SpawnInfo::Unload,xmldata::structures::SpawnInfo vtable off_2068630 slot [2] (giv_spawn_manager.xml.bin); frees schema buffers and calls Init(),high
+0xa34ae0,sub_A34AE0,xmldata::structures::SpawnInputsPreset::Unload,xmldata::structures::SpawnInputsPreset vtable off_2068618 slot [2] (giv_spawn_manager.xml.bin); frees schema buffers and calls Init(),high
+0xa34bb0,sub_A34BB0,xmldata::structures::TreeShaderInfo::Unload,xmldata::structures::TreeShaderInfo vtable off_2068600 slot [2] (giv_shaders.xml.bin); frees schema buffers and calls Init(),high
+0xa34c10,sub_A34C10,xmldata::structures::RespectActions::Unload,xmldata::structures::RespectActions vtable off_20685E8 slot [2] (giv_respect.xml.bin); frees schema buffers and calls Init(),high
+0xa34c30,sub_A34C30,xmldata::structures::RespectLevelCurve::Unload,xmldata::structures::RespectLevelCurve vtable off_20685D0 slot [2] (giv_respect.xml.bin); frees schema buffers and calls Init(),high
+0xa34c50,sub_A34C50,xmldata::structures::LevelUpRewards::Unload,xmldata::structures::LevelUpRewards vtable off_20685B8 slot [2] (giv_respect.xml.bin); frees schema buffers and calls Init(),high
+0xa34c70,sub_A34C70,xmldata::structures::PropertySizes::Unload,xmldata::structures::PropertySizes vtable off_20685A0 slot [2] (giv_real_estate_definitions.xml.bin); frees schema buffers and calls Init(),high
+0xa34c90,sub_A34C90,xmldata::structures::DistrictUpgrades::Unload,xmldata::structures::DistrictUpgrades vtable off_2068588 slot [2] (giv_real_estate_definitions.xml.bin); frees schema buffers and calls Init(),high
+0xa34d20,sub_A34D20,xmldata::structures::DistrictUpgradeOrder::Unload,xmldata::structures::DistrictUpgradeOrder vtable off_2068570 slot [2] (giv_real_estate_definitions.xml.bin); frees schema buffers and calls Init(),high
+0xa34d80,sub_A34D80,xmldata::structures::RealEstateConstants::Unload,xmldata::structures::RealEstateConstants vtable off_2068558 slot [2] (giv_real_estate_definitions.xml.bin); frees schema buffers and calls Init(),high
+0xa34dd0,sub_A34DD0,xmldata::structures::Properties::Unload,xmldata::structures::Properties vtable off_2068540 slot [2] (giv_real_estate.xml.bin); frees schema buffers and calls Init(),high
+0xa34e40,sub_A34E40,xmldata::structures::GivRealEstateExtraSchema::Unload,xmldata::structures::GivRealEstateExtraSchema vtable off_2068528 slot [2] (giv_real_estate.xml.bin); frees schema buffers and calls Init() (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa34e60,sub_A34E60,xmldata::structures::Districts::Unload,xmldata::structures::Districts vtable off_2068510 slot [2] (giv_real_estate.xml.bin); frees schema buffers and calls Init(),high
+0xa34eb0,sub_A34EB0,xmldata::structures::RadioStation::Unload,xmldata::structures::RadioStation vtable off_20684F8 slot [2] (giv_radio_blaster_station.xml.bin); frees schema buffers and calls Init(),high
+0xa35010,sub_A35010,xmldata::structures::RadioAd::Unload,xmldata::structures::RadioAd vtable off_20684E0 slot [2] (giv_radio_blaster_station.xml.bin); frees schema buffers and calls Init(),high
+0xa350a0,sub_A350A0,xmldata::structures::MoneyTrackerStat::Unload,xmldata::structures::MoneyTrackerStat vtable off_20684C8 slot [2] (giv_player_status.xml.bin); frees schema buffers and calls Init(),high
+0xa350f0,sub_A350F0,xmldata::structures::PawnShopOverrideItems::Unload,xmldata::structures::PawnShopOverrideItems vtable off_20684B0 slot [2] (giv_pawn_shop.xml.bin); frees schema buffers and calls Init(),high
+0xa35150,sub_A35150,xmldata::structures::PawnShop::Unload,xmldata::structures::PawnShop vtable off_2068498 slot [2] (giv_pawn_shop.xml.bin); frees schema buffers and calls Init(),high
+0xa351b0,sub_A351B0,xmldata::structures::ParachuteInfo::Unload,xmldata::structures::ParachuteInfo vtable off_2068480 slot [2] (giv_parachute.xml.bin); frees schema buffers and calls Init(),high
+0xa35200,sub_A35200,xmldata::structures::HelpMenuContentSections::Unload,xmldata::structures::HelpMenuContentSections vtable off_2068468 slot [2] (giv_options_help.xml.bin); frees schema buffers and calls Init(),high
+0xa35270,sub_A35270,xmldata::structures::HelpMenuCategories::Unload,xmldata::structures::HelpMenuCategories vtable off_2068450 slot [2] (giv_options_help.xml.bin); frees schema buffers and calls Init(),high
+0xa35290,sub_A35290,xmldata::structures::InAppConstant::Unload,xmldata::structures::InAppConstant vtable off_2068438 slot [2] (giv_online_iap.xml.bin); frees schema buffers and calls Init(),high
+0xa35330,sub_A35330,xmldata::structures::GivOnlineFederationExtraSchema::Unload,xmldata::structures::GivOnlineFederationExtraSchema vtable off_2068420 slot [2] (giv_online_federation.xml.bin); frees schema buffers and calls Init() (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa35350,sub_A35350,xmldata::structures::RewardInfo::Unload,xmldata::structures::RewardInfo vtable off_2068408 slot [2] (giv_online_federation.xml.bin); frees schema buffers and calls Init(),high
+0xa353b0,sub_A353B0,xmldata::structures::SeshatKey::Unload,xmldata::structures::SeshatKey vtable off_20683F0 slot [2] (giv_online_federation.xml.bin); frees schema buffers and calls Init(),high
+0xa35430,sub_A35430,xmldata::structures::Leaderboard::Unload,xmldata::structures::Leaderboard vtable off_20683D8 slot [2] (giv_online_federation.xml.bin); frees schema buffers and calls Init(),high
+0xa354a0,sub_A354A0,xmldata::structures::FakedNPC_Friend::Unload,xmldata::structures::FakedNPC_Friend vtable off_20683C0 slot [2] (giv_online_federation.xml.bin); frees schema buffers and calls Init(),high
+0xa35510,sub_A35510,xmldata::structures::SocialFriend::Unload,xmldata::structures::SocialFriend vtable off_20683A8 slot [2] (giv_online_federation.xml.bin); frees schema buffers and calls Init(),high
+0xa35590,sub_A35590,xmldata::structures::GivOldUserGiftsSchema::Unload,xmldata::structures::GivOldUserGiftsSchema vtable off_2068390 slot [2] (giv_old_user_gifts.xml.bin); frees schema buffers and calls Init() (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa355b0,sub_A355B0,xmldata::structures::MissionList::Unload,xmldata::structures::MissionList vtable off_2068378 slot [2] (giv_missions.xml.bin); frees schema buffers and calls Init(),high
+0xa357a0,sub_A357A0,xmldata::structures::ChapterList::Unload,xmldata::structures::ChapterList vtable off_2068360 slot [2] (giv_missions.xml.bin); frees schema buffers and calls Init(),high
+0xa357c0,sub_A357C0,xmldata::structures::GIV_MissionGiver::Unload,xmldata::structures::GIV_MissionGiver vtable off_2068348 slot [2] (giv_missions.xml.bin); frees schema buffers and calls Init(),high
+0xa35840,sub_A35840,xmldata::structures::RepeatableRewards::Unload,xmldata::structures::RepeatableRewards vtable off_2068330 slot [2] (giv_mission_constants.xml.bin); frees schema buffers and calls Init(),high
+0xa35860,sub_A35860,xmldata::structures::TraditionalRewards::Unload,xmldata::structures::TraditionalRewards vtable off_2068318 slot [2] (giv_mission_constants.xml.bin); frees schema buffers and calls Init(),high
+0xa35880,sub_A35880,xmldata::structures::MissionTypes::Unload,xmldata::structures::MissionTypes vtable off_2068300 slot [2] (giv_mission_constants.xml.bin); frees schema buffers and calls Init(),high
+0xa358a0,sub_A358A0,xmldata::structures::MissionSections::Unload,xmldata::structures::MissionSections vtable off_20682E8 slot [2] (giv_mission_constants.xml.bin); frees schema buffers and calls Init(),high
+0xa358c0,sub_A358C0,xmldata::structures::RepeatableMissionGroups::Unload,xmldata::structures::RepeatableMissionGroups vtable off_20682D0 slot [2] (giv_mission_constants.xml.bin); frees schema buffers and calls Init(),high
+0xa358e0,sub_A358E0,xmldata::structures::MissionLoadout::Unload,xmldata::structures::MissionLoadout vtable off_20682B8 slot [2] (giv_mission_constants.xml.bin); frees schema buffers and calls Init(),high
+0xa35940,sub_A35940,xmldata::structures::PayTableSetting::Unload,xmldata::structures::PayTableSetting vtable off_20682A0 slot [2] (giv_minigames_settings.xml.bin); frees schema buffers and calls Init(),high
+0xa35990,sub_A35990,xmldata::structures::SlotMachineSetting::Unload,xmldata::structures::SlotMachineSetting vtable off_2068288 slot [2] (giv_minigames_settings.xml.bin); frees schema buffers and calls Init(),high
+0xa35a20,sub_A35A20,xmldata::structures::GivMenuOptionsSchema1::Unload,xmldata::structures::GivMenuOptionsSchema1 vtable off_2068270 slot [2] (giv_menu_options.xml.bin); frees schema buffers and calls Init() (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa35ac0,sub_A35AC0,xmldata::structures::GivMenuOptionsSchema0::Unload,xmldata::structures::GivMenuOptionsSchema0 vtable off_2068258 slot [2] (giv_menu_options.xml.bin); frees schema buffers and calls Init() (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa35b20,sub_A35B20,xmldata::structures::Language::Unload,xmldata::structures::Language vtable off_2068240 slot [2] (giv_menu_options.xml.bin); frees schema buffers and calls Init(),high
+0xa35b70,sub_A35B70,xmldata::structures::MenuModel::Unload,xmldata::structures::MenuModel vtable off_2068228 slot [2] (giv_menu_models.xml.bin); frees schema buffers and calls Init(),high
+0xa35be0,sub_A35BE0,xmldata::structures::MenuFeatureEnability::Unload,xmldata::structures::MenuFeatureEnability vtable off_2068210 slot [2] (giv_menu_features_enability.xml.bin); frees schema buffers and calls Init(),high
+0xa35c00,sub_A35C00,xmldata::structures::HudFeatureEnability::Unload,xmldata::structures::HudFeatureEnability vtable off_20681F8 slot [2] (giv_menu_features_enability.xml.bin); frees schema buffers and calls Init(),high
+0xa35c20,sub_A35C20,xmldata::structures::MeleeStrikes::Unload,xmldata::structures::MeleeStrikes vtable off_20681E0 slot [2] (giv_melee_strikes.xml.bin); frees schema buffers and calls Init(),high
+0xa35ec0,sub_A35EC0,xmldata::structures::MaterialSetDefinition::Unload,xmldata::structures::MaterialSetDefinition vtable off_20681C8 slot [2] (giv_material.xml.bin); frees schema buffers and calls Init(),high
+0xa35ee0,sub_A35EE0,xmldata::structures::MaterialInfo::Unload,xmldata::structures::MaterialInfo vtable off_20681B0 slot [2] (giv_material.xml.bin); frees schema buffers and calls Init(),high
+0xa35fe0,sub_A35FE0,xmldata::structures::GivLoyaltyPrizesSchema2::Unload,xmldata::structures::GivLoyaltyPrizesSchema2 vtable off_2068198 slot [2] (giv_loyalty_prizes.xml.bin); frees schema buffers and calls Init() (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa36000,sub_A36000,xmldata::structures::GivLoyaltyPrizesSchema1::Unload,xmldata::structures::GivLoyaltyPrizesSchema1 vtable off_2068180 slot [2] (giv_loyalty_prizes.xml.bin); frees schema buffers and calls Init() (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa36060,sub_A36060,xmldata::structures::GivLoyaltyPrizesSchema0::Unload,xmldata::structures::GivLoyaltyPrizesSchema0 vtable off_2068168 slot [2] (giv_loyalty_prizes.xml.bin); frees schema buffers and calls Init() (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa36080,sub_A36080,xmldata::structures::CrateLoot::Unload,xmldata::structures::CrateLoot vtable off_2068150 slot [2] (giv_loot_crate.xml.bin); frees schema buffers and calls Init(),high
+0xa36100,sub_A36100,xmldata::structures::PaletteChoices::Unload,xmldata::structures::PaletteChoices vtable off_2068138 slot [2] (giv_loot.xml.bin); frees schema buffers and calls Init(),high
+0xa36180,sub_A36180,xmldata::structures::GivLootExtraSchema::Unload,xmldata::structures::GivLootExtraSchema vtable off_2068120 slot [2] (giv_loot.xml.bin); frees schema buffers and calls Init() (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa361a0,sub_A361A0,xmldata::structures::LootTable::Unload,xmldata::structures::LootTable vtable off_2068108 slot [2] (giv_loot.xml.bin); frees schema buffers and calls Init(),high
+0xa361c0,sub_A361C0,xmldata::structures::AmmoChoices::Unload,xmldata::structures::AmmoChoices vtable off_20680F0 slot [2] (giv_loot.xml.bin); frees schema buffers and calls Init(),high
+0xa36240,sub_A36240,xmldata::structures::CashChoices::Unload,xmldata::structures::CashChoices vtable off_20680D8 slot [2] (giv_loot.xml.bin); frees schema buffers and calls Init(),high
+0xa362c0,sub_A362C0,xmldata::structures::RarityChoices::Unload,xmldata::structures::RarityChoices vtable off_20680C0 slot [2] (giv_loot.xml.bin); frees schema buffers and calls Init(),high
+0xa36320,sub_A36320,xmldata::structures::LevelChoices::Unload,xmldata::structures::LevelChoices vtable off_20680A8 slot [2] (giv_loot.xml.bin); frees schema buffers and calls Init(),high
+0xa36380,sub_A36380,xmldata::structures::MiscChoices::Unload,xmldata::structures::MiscChoices vtable off_2068090 slot [2] (giv_loot.xml.bin); frees schema buffers and calls Init(),high
+0xa363e0,sub_A363E0,xmldata::structures::VehicleChoices::Unload,xmldata::structures::VehicleChoices vtable off_2068078 slot [2] (giv_loot.xml.bin); frees schema buffers and calls Init(),high
+0xa36440,sub_A36440,xmldata::structures::ClothChoices::Unload,xmldata::structures::ClothChoices vtable off_2068060 slot [2] (giv_loot.xml.bin); frees schema buffers and calls Init(),high
+0xa364a0,sub_A364A0,xmldata::structures::WeaponChoices::Unload,xmldata::structures::WeaponChoices vtable off_2068048 slot [2] (giv_loot.xml.bin); frees schema buffers and calls Init(),high
+0xa36500,sub_A36500,xmldata::structures::BestWeaponSubtype::Unload,xmldata::structures::BestWeaponSubtype vtable off_2068030 slot [2] (giv_loot.xml.bin); frees schema buffers and calls Init(),high
+0xa36560,sub_A36560,xmldata::structures::TypeChoices::Unload,xmldata::structures::TypeChoices vtable off_2068018 slot [2] (giv_loot.xml.bin); frees schema buffers and calls Init(),high
+0xa365c0,sub_A365C0,xmldata::structures::InteractionPropertiesPreset::Unload,xmldata::structures::InteractionPropertiesPreset vtable off_2068000 slot [2] (giv_interaction_properties.xml.bin); frees schema buffers and calls Init(),high
+0xa36640,sub_A36640,xmldata::structures::FadeInfo::Unload,xmldata::structures::FadeInfo vtable off_2067FE8 slot [2] (giv_fadeinfos.xml.bin); frees schema buffers and calls Init(),high
+0xa36660,sub_A36660,xmldata::structures::GivDaytimeSchema::Unload,xmldata::structures::GivDaytimeSchema vtable off_2067FD0 slot [2] (giv_daytime.xml.bin); frees schema buffers and calls Init() (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa36680,sub_A36680,xmldata::structures::DamageInfoStruct::Unload,xmldata::structures::DamageInfoStruct vtable off_2067FB8 slot [2] (giv_damageinfo.xml.bin); frees schema buffers and calls Init(),high
+0xa366a0,sub_A366A0,xmldata::structures::DailyGift::Unload,xmldata::structures::DailyGift vtable off_2067FA0 slot [2] (giv_daily_gifts.xml.bin); frees schema buffers and calls Init(),high
+0xa366c0,sub_A366C0,xmldata::structures::CollectibleInfo::Unload,xmldata::structures::CollectibleInfo vtable off_2067F88 slot [2] (giv_collectible.xml.bin); frees schema buffers and calls Init(),high
+0xa36780,sub_A36780,xmldata::structures::AiProperties::Unload,xmldata::structures::AiProperties vtable off_2067F70 slot [2] (giv_ai_properties.xml.bin); frees schema buffers and calls Init(),high
+0xa367a0,sub_A367A0,xmldata::structures::AbilityModel::Unload,xmldata::structures::AbilityModel vtable off_2067F58 slot [2] (giv_abilities_models.xml.bin); frees schema buffers and calls Init(),high
+0xa367f0,sub_A367F0,xmldata::structures::AbilityDefinitions::Unload,xmldata::structures::AbilityDefinitions vtable off_2067F40 slot [2] (giv_abilities_definitions.xml.bin); frees schema buffers and calls Init(),high
+0xa36810,sub_A36810,xmldata::structures::Abilities::Unload,xmldata::structures::Abilities vtable off_2067F28 slot [2] (giv_abilities.xml.bin); frees schema buffers and calls Init(),high
+0xa368d0,sub_A368D0,xmldata::structures::AbilitySections::Unload,xmldata::structures::AbilitySections vtable off_2067F10 slot [2] (giv_abilities.xml.bin); frees schema buffers and calls Init(),high
+0xa36920,sub_A36920,xmldata::structures::SPCosts::Unload,xmldata::structures::SPCosts vtable off_2067EF8 slot [2] (giv_abilities.xml.bin); frees schema buffers and calls Init(),high
+0xa36940,sub_A36940,xmldata::structures::Gear::Unload,xmldata::structures::Gear vtable off_2067EE0 slot [2] (gear_.xml.bin); frees schema buffers and calls Init(),high
+0xa36960,sub_A36960,xmldata::structures::VehicleCategory::Unload,xmldata::structures::VehicleCategory vtable off_2067EC8 slot [2] (gear_.xml.bin); frees schema buffers and calls Init(),high
+0xa369e0,sub_A369E0,xmldata::structures::CustomCategory::Unload,xmldata::structures::CustomCategory vtable off_2067EB0 slot [2] (gear_.xml.bin); frees schema buffers and calls Init(),high
+0xa36a60,sub_A36A60,xmldata::structures::GangBattlesSchema::Unload,xmldata::structures::GangBattlesSchema vtable off_2067E98 slot [2] (gang_battles.xml.bin); frees schema buffers and calls Init() (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa36b00,sub_A36B00,xmldata::structures::ReputationLevel::Unload,xmldata::structures::ReputationLevel vtable off_2067E80 slot [2] (factions_.xml.bin); frees schema buffers and calls Init(),high
+0xa36bd0,sub_A36BD0,xmldata::structures::Reputation::Unload,xmldata::structures::Reputation vtable off_2067E68 slot [2] (factions_.xml.bin); frees schema buffers and calls Init(),high
+0xa36bf0,sub_A36BF0,xmldata::structures::Faction::Unload,xmldata::structures::Faction vtable off_2067E50 slot [2] (factions_.xml.bin); frees schema buffers and calls Init(),high
+0xa36c10,sub_A36C10,xmldata::structures::Dialog::Unload,xmldata::structures::Dialog vtable off_2067E38 slot [2] (dialogs_.xml.bin); frees schema buffers and calls Init(),high
+0xa36c80,sub_A36C80,xmldata::structures::DialogID::Unload,xmldata::structures::DialogID vtable off_2067E20 slot [2] (dialog_sounds.xml.bin); frees schema buffers and calls Init(),high
+0xa36ce0,sub_A36CE0,xmldata::structures::Anim_ID::Unload,xmldata::structures::Anim_ID vtable off_2067E08 slot [2] (classesanim_id.xml.bin); frees schema buffers and calls Init(),high
+0xa36d00,sub_A36D00,xmldata::structures::CheatSettingsSchema::Unload,xmldata::structures::CheatSettingsSchema vtable off_2067DF0 slot [2] (cheat_settings.xml.bin); frees schema buffers and calls Init() (v1.8.2f-only schema; class name from XmlDataSchemas.h),medium
+0xa36d60,sub_A36D60,xmldata::structures::CheatScript::Unload,xmldata::structures::CheatScript vtable off_2067DD8 slot [2] (cheat_scripts.xml.bin); frees schema buffers and calls Init(),high
+0xa36de0,sub_A36DE0,xmldata::structures::CharacterSoundFX::Unload,xmldata::structures::CharacterSoundFX vtable off_2067DC0 slot [2] (character_sfx.xml.bin); frees schema buffers and calls Init(),high
+0xa37450,sub_A37450,xmldata::structures::CameraPresetGroup::Unload,xmldata::structures::CameraPresetGroup vtable off_2067DA8 slot [2] (camera_presets_groups.xml.bin); frees schema buffers and calls Init(),high
+0xa37470,sub_A37470,xmldata::structures::MasterCamera::Unload,xmldata::structures::MasterCamera vtable off_2067D90 slot [2] (camera_presets.xml.bin); frees schema buffers and calls Init(),high
+0xa37490,sub_A37490,xmldata::structures::SimpleBatchGenerator::Unload,xmldata::structures::SimpleBatchGenerator vtable off_2067D78 slot [2] (batch_generator.xml.bin); frees schema buffers and calls Init(),high
+0xa37560,sub_A37560,xmldata::structures::BatchGenerator::Unload,xmldata::structures::BatchGenerator vtable off_2067D60 slot [2] (batch_generator.xml.bin); frees schema buffers and calls Init(),high
+0xa37650,sub_A37650,xmldata::structures::AnimationDescriptor::Unload,xmldata::structures::AnimationDescriptor vtable off_2067D48 slot [2] (animationdescriptors.xml.bin); frees schema buffers and calls Init(),high
+0xa37670,sub_A37670,xmldata::structures::AnimationSet::Unload,xmldata::structures::AnimationSet vtable off_2067D30 slot [2] (animation_sets.xml.bin); frees schema buffers and calls Init(),high
 0xa37690,g4r_a37690,GetXmlNodePropertyValue,"Migrated g4r_a37690 (regparm eax=xmlNode, edx=propertyName); exported g4w3d1_a37690; reads <property name=... attr=.../>",high
 0xa39a20,sub_A39A20,TemplateData::GetMeleeStats,Vtable slot [17] (+0x44); applies Melee_WeakStriking and Melee_StrongStriking modifiers,high
 0xa39bf0,sub_A39BF0,TemplateData::GetVehicleStats,Vtable slot [16] (+0x40); applies vehicle speed/accel/health modifiers via sub_8184F0/818410/8185D0,high
 0xa39e90,sub_A39E90,TemplateData::GetProjectileStats,Vtable slot [18] (+0x48); applies Thrown_Damage/Thrown_Range/Thrown_TotalHeld modifiers from projectile table,high
 0xa3a150,sub_A3A150,TemplateData::GetResolvedValue,Vtable slot [23] (+0x5c); resolves keyHash in m_valueMap.m_map04 with optional parent inheritance,high
+0xa3a260,sub_A3A260,TemplateManagerXMLLoader::~TemplateManagerXMLLoader,Phase 2 class delegation to TemplateManagerXMLLoader::~TemplateManagerXMLLoader() [D1] (LinkerSymbolBridge.inl pinned),high
 0xa3a390,sub_A3A390,TemplateManagerXMLLoader::~TemplateManagerXMLLoader,D0 deleting destructor for TemplateManagerXMLLoader (moved to TemplateManagers.cpp),high
 0xa3a4c0,sub_A3A4C0,TemplateData::InitParent,Vtable slot [21] (+0x54); reads parent-id and resolves m_parentTemplate via TemplateManager,high
 0xa3b2f0,g4r_a3b2f0,CloneValueTreeNode,"Migrated g4r_a3b2f0 (regparm eax,edx); exported g4w3d1_a3b2f0; deep-copies ValueMap RB-tree nodes (0x1C bytes)",high
+0xa3c1f0,sub_A3C1F0,ServerTimer::~ServerTimer,Phase 2 class delegation to ServerTimer::~ServerTimer() (LinkerSymbolBridge.inl pinned),high
 0xa3dc80,sub_A3DC80,TemplateData::GetMetaValue,Vtable slot [24] (+0x60); signed-char boost::hash_combine lookup in m_valueMap.m_map1C with parent fallback,high
 0xa3de10,sub_A3DE10,TemplateDataFromXML::TemplateDataFromXML,"C1 ctor for TemplateDataFromXML; base XmlMap(\TemplateData\"") hashes via signed char""",high
 0xa3e010,g4r_a3e010,TemplateDataFromXML::PopulateMetaAttributes,Migrated g4r_a3e010 (Direct-Inline); signed-char boost::hash_combine on XML attributes into m_valueMap.m_map1C,high
+0xa3e3d0,sub_A3E3D0,TemplateData::TemplateData,Phase 2 class delegation to TemplateData::TemplateData() in XmlDataTableHelpersImpl.cpp,high
+0xa3e840,sub_A3E840,TemplateManagerXMLLoader::TemplateManagerXMLLoader,Phase 2 class delegation to TemplateManagerXMLLoader::TemplateManagerXMLLoader(),high
 0xa3e880,g4r_a3e880,TemplateManagerXMLLoader::PopulateAllXmlTemplates,"Migrated g4r_a3e880 (Direct-Inline); populates all XML templates (2x signed-char hash loops, \Template was supposed to be XML","but it's not\"""
 0xa3f5c0,sub_A3F5C0,TemplateManagerXMLLoader::FindXmlTemplate,Looks up template in TemplateManager via sub_AB7E90 and checks IsXML(),high
 0xa3f680,g4r_a3f680,TemplateManagerXMLLoader::FindPropertyInParentChain,Migrated g4r_a3f680; exported g4w3d1_a3f680; walks parent-id chain assigning matching XML attribute/property into COW string,high
+0xa3f880,sub_A3F880,TimeBasedManager::TimeBasedManager,Phase 2 class delegation to TimeBasedManager::TimeBasedManager(),high
+0xa41350,sub_A41350,TimeBasedManager::GetServerTimeSec,Reads TimeBasedManager::m_useDebugTime/m_debugTimespecSec/m_serverTimeSec with clock_gettime(CLOCK_MONOTONIC),medium
+0xa41440,sub_A41440,TimeBasedManager::GetMonotonicTimeSec,Reads TimeBasedManager::m_useDebugTime/m_debugTimespecSec/m_field4C with clock_gettime(CLOCK_MONOTONIC),medium
+0xa41690,sub_A41690,TimeBasedManager::IsServerTimeSynced,Returns TimeBasedManager::m_useDebugTime || TimeBasedManager::m_serverTimeSynced,medium
+0xa46990,sub_A46990,StreamGlfFile::StreamGlfFile,"Phase 2 class delegation to StreamGlfFile::StreamGlfFile(void*, bool, bool)",high
 0xa54de0,sub_A54DE0,xmldata::WantedLevelTable::Load,Loads giv_wanted_level.xml.bin array into dword_20D9490/dword_20D94A0; called by DataManager.cpp:9601,high
 0xa54f30,sub_A54F30,xmldata::WantedLevelTable::Unload,Unloads and frees WantedLevel array via opDeleteArray,high
+0xa6a8f0,sub_A6A8F0,XmlMap::XmlMap,Phase 2 class delegation to XmlMap::XmlMap(const char*),high
 0xa6bf60,sub_A6BF60,EventManager::PlacementNew,Placement-new wrapper for EventManager singleton,high
 0xa6c280,sub_A6C280,EventManager::QueueAddListener,Allocates 20-byte listener op node (add=1) and pushes onto EventManager list at +44,high
 0xa6c300,sub_A6C300,EventManager::QueueRemoveListener,Allocates 20-byte listener op node (add=0) and pushes onto EventManager list at +44,high
@@ -1958,8 +2459,11 @@ x86_va,old_name,new_name,evidence,confidence
 0xa6db30,sub_A6DB30,AIController::ClearActiveStacks,Clears all slots in m_activeStacks and current m_nextStacks layer,high
 0xa6dbf0,sub_A6DBF0,AIController::GetActiveStackPath,Concatenates active stack behavior names separated by '.' into explicit 4-byte G4CowStringRaw out* (SysV sret ABI),high
 0xa6dca0,g4r_a6dca0,VirtualPadController::UpdateInput,"Migrated g4r_a6dca0 Direct-Inline; processes stick angle/magnitude, ATV/bike/boat steering, camera offset mode, and on-foot character movement",high
+0xa70b50,sub_A70B50,VersionUpdater::~VersionUpdater,Phase 2 class delegation to VersionUpdater::~VersionUpdater() [D1],high
 0xa70dd0,g4r_a70dd0,TemplateManagerXMLLoader::LoadPrimitivesXml,"Migrated g4r_a70dd0 (regparm eax=filePath, edx=xmlDoc) into TemplateManagers.cpp; exported g4w3d1_a70dd0; loads primitives/primitive nodes",high
 0xa72fd0,g4r_a72fd0,TemplateManagerXMLLoader::LoadXmlFile,"Migrated g4r_a72fd0 (Direct-Inline) into TemplateManagers.cpp; allocates 0xC8 xml_document, calls LoadPrimitivesXml, appends to m_xmlFiles",high
+0xa731a0,sub_A731A0,TimeBasedManager::~TimeBasedManager,Phase 2 class delegation to TimeBasedManager::~TimeBasedManager() [D1],high
+0xa732e0,sub_A732E0,EventManager::~EventManager,Phase 2 class delegation to EventManager::~EventManager() [D1],high
 0xa79a70,sub_A79A70,ParseValueMapRecords,Parses 0x1E-delimited key=value and backtick-prefixed meta records into std::deque<ValueMap>; signed-char hash on meta keys,medium
 0xa7a770,sub_A7A770,XmlMap::GetPropertyMap,Returns &s_propertyRegistry[m_classNameHash] from unk_20DCB10 singleton,high
 0xa7a840,sub_A7A840,XmlMap::GetPropertyMapConst,Identical to 0xa7a770; returns property map for m_classNameHash,high
@@ -1983,10 +2487,119 @@ x86_va,old_name,new_name,evidence,confidence
 0xa7e3e0,sub_A7E3E0,XmlMap::LoadFromXmlNodeWithParent,"Calls LoadPropertiesFromXmlNode(target, xmlNode, true) if xmlNode is non-empty",high
 0xa7e480,g4r_a7e480,TemplateManagerXMLLoader::LoadParentPropertiesFromXml,Migrated g4r_a7e480 (Direct-Inline); looks up parent-id XML template and calls LoadPropertiesFromXmlNode,high
 0xa86710,sub_A86710,TemplateDataFromXML::IsValid,Vtable slot [20] (+0x50) override; returns true if m_xmlNode valid or m_propsPopulated,high
+0xa8d8e0,sub_A8D8E0,TemplateData::~TemplateData,Phase 2 class delegation to TemplateData::~TemplateData() [D1],high
+0xa8d950,sub_A8D950,TemplateDataFromXML::~TemplateDataFromXML,Phase 2 class delegation to TemplateDataFromXML::~TemplateDataFromXML() [D1],high
 0xa8d9c0,sub_A8D9C0,TemplateData::~TemplateData,D0 deleting destructor bridge for TemplateData,high
 0xa8da40,sub_A8DA40,TemplateDataFromXML::~TemplateDataFromXML,D0 deleting destructor bridge for TemplateDataFromXML,high
+0xa95100,sub_A95100,DataManager::Array::CompileBin,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa95100); migrated in DataManagerReflection.cpp,high
+0xa95170,sub_A95170,DataManager::Array::Refresh,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa95170); migrated in DataManagerReflection.cpp,high
+0xa951a0,sub_A951A0,DataManager::Structure::Refresh,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa951a0); migrated in DataManagerReflection.cpp,high
+0xa951e0,sub_A951E0,DataManager::Structure::BoolField::CompileBin,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa951e0); migrated in DataManagerReflection.cpp,high
+0xa95220,sub_A95220,DataManager::Structure::BoolField::ExportBinary,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa95220); migrated in DataManagerReflection.cpp,high
+0xa95260,sub_A95260,DataManager::Structure::IntField::CompileBin,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa95260); migrated in DataManagerReflection.cpp,high
+0xa95290,sub_A95290,DataManager::Structure::IntField::ExportBinary,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa95290); migrated in DataManagerReflection.cpp,high
+0xa952c0,sub_A952C0,DataManager::Structure::HexField::CompileBin,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa952c0); migrated in DataManagerReflection.cpp,high
+0xa952f0,sub_A952F0,DataManager::Structure::HexField::ExportBinary,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa952f0); migrated in DataManagerReflection.cpp,high
+0xa95320,sub_A95320,DataManager::Structure::FloatField::CompileBin,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa95320); migrated in DataManagerReflection.cpp,high
+0xa95350,sub_A95350,DataManager::Structure::FloatField::ExportBinary,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa95350); migrated in DataManagerReflection.cpp,high
+0xa95380,sub_A95380,DataManager::Structure::StringField::CompileBin,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa95380); migrated in DataManagerReflection.cpp,high
+0xa953e0,sub_A953E0,DataManager::Structure::StringField::ExportBinary,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa953e0); migrated in DataManagerReflection.cpp,high
+0xa95460,sub_A95460,DataManager::Structure::ListField::ParseParams,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa95460); migrated in DataManagerReflection.cpp,high
+0xa95480,sub_A95480,DataManager::Structure::ListField::CompileBin,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa95480); migrated in DataManagerReflection.cpp,high
+0xa954f0,sub_A954F0,DataManager::Structure::ListField::Refresh,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa954f0); migrated in DataManagerReflection.cpp,high
+0xa95530,sub_A95530,DataManager::Structure::ListField::ExportBinary,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa95530); migrated in DataManagerReflection.cpp,high
+0xa955a0,sub_A955A0,DataManager::Structure::ListField::Resolve,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa955a0); migrated in DataManagerReflection.cpp,high
+0xa955e0,sub_A955E0,DataManager::Constant::SetParentFile,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa955e0); migrated in DataManagerReflection.cpp,high
+0xa95620,sub_A95620,DataManager::Structure::SetParentFile,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa95620); migrated in DataManagerReflection.cpp,high
+0xa95660,sub_A95660,DataManager::Array::SetParentFile,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa95660); migrated in DataManagerReflection.cpp,high
+0xa956a0,sub_A956A0,DataManager::Structure::Field::TweakerGetField,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa956a0); migrated in DataManagerReflection.cpp,high
+0xa958f0,sub_A958F0,DataManager::Structure::FloatRangeField::Clone,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa958f0); migrated in DataManagerReflection.cpp,high
+0xa95950,sub_A95950,DataManager::Structure::IntRangeField::Clone,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa95950); migrated in DataManagerReflection.cpp,high
+0xa959b0,sub_A959B0,DataManager::Structure::BoolField::SetString,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa959b0); migrated in DataManagerReflection.cpp,high
+0xa95a30,sub_A95A30,DataManager::Structure::FloatField::SetString,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa95a30); migrated in DataManagerReflection.cpp,high
+0xa95a70,sub_A95A70,DataManager::Structure::IntField::SetString,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa95a70); migrated in DataManagerReflection.cpp,high
+0xa95b30,sub_A95B30,XmlTweakerProperty::GetIntValue,Reads pugixml 'value' attribute and parses via atoi; paired with A95B90/A96640/A966D0/A972D0/A9C530 getters,high
+0xa95b90,sub_A95B90,XmlTweakerProperty::GetStringValue,Reads pugixml 'value' attribute into sret std::string via g4_std::string::construct_from_cstr,high
+0xa95c10,g4r_a95c10,DataManager::Structure::Field::WriteValue,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa95c10); migrated in DataManagerReflection.cpp,high
+0xa95cd0,sub_A95CD0,DataManager::Structure::StringField::GetFloat,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa95cd0); migrated in DataManagerReflection.cpp,high
+0xa95d20,sub_A95D20,DataManager::Structure::StringField::GetInt,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa95d20); migrated in DataManagerReflection.cpp,high
+0xa95d60,sub_A95D60,DataManager::Structure::FloatRangeField::WriteParams,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa95d60); migrated in DataManagerReflection.cpp,high
+0xa95e50,sub_A95E50,DataManager::Structure::IntRangeField::WriteParams,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa95e50); migrated in DataManagerReflection.cpp,high
+0xa95f30,g4r_a95f30,DataManager::Constant::UpdateXML,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa95f30); migrated in DataManagerReflection.cpp,high
+0xa95fe0,g4r_a95fe0,DataManager::Structure::UpdateXML,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa95fe0); migrated in DataManagerReflection.cpp,high
+0xa96090,g4r_a96090,DataManager::Structure::Write,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa96090); migrated in DataManagerReflection.cpp,high
+0xa96350,g4r_a96350,DataManager::Array::UpdateXML,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa96350); migrated in DataManagerReflection.cpp,high
+0xa96430,g4r_a96430,DataManager::Array::Write,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa96430); migrated in DataManagerReflection.cpp,high
+0xa96640,sub_A96640,XmlTweakerProperty::GetVector4dValue,Reads pugixml 'value' attribute and constructs glf::debugger::Tweakable::Vector4d into sret,high
+0xa966d0,sub_A966D0,XmlTweakerProperty::GetVector3dValue,Reads pugixml 'value' attribute and constructs glf::debugger::Tweakable::Vector3d into sret,high
+0xa96760,sub_A96760,DataManager::Structure::ListField::Clone,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa96760); migrated in DataManagerReflection.cpp,high
+0xa967c0,sub_A967C0,DataManager::Structure::HexField::SetString,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa967c0); migrated in DataManagerReflection.cpp,high
+0xa96840,g4r_a96840,TweakableXMLData::UpdateXMLValue,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa96840); migrated in DataManagerReflection.cpp,high
+0xa972d0,sub_A972D0,XmlTweakerProperty::GetBoolValue,Reads pugixml 'value' attribute and compares against '1',high
+0xa98090,g4r_a98090,DataManager::Structure::IntRangeField::WriteValue,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa98090); migrated in DataManagerReflection.cpp,high
+0xa98170,g4r_a98170,DataManager::Structure::FloatRangeField::WriteValue,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa98170); migrated in DataManagerReflection.cpp,high
+0xa98250,sub_A98250,SoundManager::RandomizePlayCursor,"Checks SoundManager::m_isInitialized (+0x48), queries VoxEngine::GetData/GetDuration, sets random cursor via lrand48() % int(min(a4, 1.0f) * duration)",high
+0xa98650,sub_A98650,DataManager::Structure::FlagField::GetString,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa98650); migrated in DataManagerReflection.cpp,high
+0xa98760,sub_A98760,DataManager::Structure::OidField::GetString,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa98760); migrated in DataManagerReflection.cpp,high
+0xa98800,sub_A98800,DataManager::Structure::EnumField::GetString,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa98800); migrated in DataManagerReflection.cpp,high
+0xa991e0,sub_A991E0,DataManager::Structure::ListField::ParseValue,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa991e0); migrated in DataManagerReflection.cpp,high
+0xa99cd0,g4r_a99cd0,DataManager::Structure::ListField::WriteValue,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa99cd0); migrated in DataManagerReflection.cpp,high
+0xa99ed0,sub_A99ED0,DataManager::Structure::ListField::GetCppValue,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa99ed0); migrated in DataManagerReflection.cpp,high
+0xa99fc0,sub_A99FC0,DataManager::Structure::StringField::GetCppUnloader,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa99fc0); migrated in DataManagerReflection.cpp,high
+0xa9a060,sub_A9A060,DataManager::Structure::StringField::GetCppLoader,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa9a060); migrated in DataManagerReflection.cpp,high
+0xa9a100,sub_A9A100,DataManager::Structure::StringField::SetFloat,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa9a100); migrated in DataManagerReflection.cpp,high
+0xa9a170,sub_A9A170,DataManager::Structure::StringField::SetInt,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa9a170); migrated in DataManagerReflection.cpp,high
+0xa9a1e0,sub_A9A1E0,DataManager::Structure::FloatField::GetString,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa9a1e0); migrated in DataManagerReflection.cpp,high
+0xa9a250,sub_A9A250,DataManager::Structure::HexField::GetString,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa9a250); migrated in DataManagerReflection.cpp,high
+0xa9a2c0,sub_A9A2C0,DataManager::Structure::IntField::GetString,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa9a2c0); migrated in DataManagerReflection.cpp,high
+0xa9a330,sub_A9A330,DataManager::Structure::BoolField::GetCppLoader,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa9a330); migrated in DataManagerReflection.cpp,high
+0xa9a3c0,g4r_a9a3c0,DataManager::Structure::ListField::GetCppUnloader,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa9a3c0); migrated in DataManagerReflection.cpp,high
+0xa9a4c0,g4r_a9a4c0,DataManager::Structure::ListField::GetCppLoader,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa9a4c0); migrated in DataManagerReflection.cpp,high
+0xa9a5e0,sub_A9A5E0,DataManager::Structure::OidField::SetString,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa9a5e0); migrated in DataManagerReflection.cpp,high
+0xa9a680,sub_A9A680,DataManager::Structure::EnumField::GetCppValue,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa9a680); migrated in DataManagerReflection.cpp,high
+0xa9a720,sub_A9A720,DataManager::Structure::FlagField::GetCppValue,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa9a720); migrated in DataManagerReflection.cpp,high
+0xa9acd0,sub_A9ACD0,TemplateTweakers::SpawnAndEquipWeapon,"Reads XML 'id' attribute, looks up TemplateManager (0x20d5080) via case-insensitive RB-tree, spawns via sub_5C9D10, attaches to player (sub_8F0680 vslot +664)",medium
+0xa9c1c0,sub_A9C1C0,XmlTweakerProperty::SetStringValue,Sets pugixml 'value' attribute from string and updates tweaker label with ' // Original Value: ' when modified,high
+0xa9c370,sub_A9C370,XmlTweakerProperty::SetBoolValue,Sets pugixml 'value' attribute to '1'/'0' and updates tweaker label with ' // Original Value: ' when modified,high
+0xa9c530,sub_A9C530,XmlTweakerProperty::GetFloatValue,Reads pugixml 'value' attribute and parses float via basic_stringstream (x86 fld dword ptr; ARM32 softfp double bridge),high
+0xa9c850,sub_A9C850,XmlTweakerProperty::SetVector4dValue,Formats 4 floats comma-separated into pugixml 'value' attribute and updates tweaker label with ' // Original Value: ',high
+0xa9ce50,sub_A9CE50,XmlTweakerProperty::SetVector3dValue,Formats 3 floats comma-separated into pugixml 'value' attribute and updates tweaker label with ' // Original Value: ',high
+0xa9d410,sub_A9D410,XmlTweakerProperty::SetFloatValue,Formats float via basic_stringstream into pugixml 'value' attribute and updates tweaker label with ' // Original Value: ',high
+0xa9d920,sub_A9D920,XmlTweakerProperty::SetIntValue,Formats int32 via basic_stringstream into pugixml 'value' attribute and updates tweaker label with ' // Original Value: ',high
 0xa9e890,sub_A9E890,SoundManager::FillInsertSingletonRadioSlots,GCC regparm(1) std::vector<RadioStationSlot>::_M_fill_insert for singleton m_emitters (0x20d4b40); called by SoundManager::SoundManager,high
 0xa9ed00,sub_A9ED00,SoundManager::SoundManager,C1 constructor for singleton SoundManager (vtable off_206A000),high
+0xa9f050,sub_A9F050,DataManager::Structure::ListField::CompileHpp,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa9f050); migrated in DataManagerReflection.cpp,high
+0xa9f180,g4r_a9f180,DataManager::Structure::ListField::CompileCppUnload,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa9f180); migrated in DataManagerReflection.cpp,high
+0xa9f460,g4r_a9f460,DataManager::Structure::ListField::CompileCppLoad,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa9f460); migrated in DataManagerReflection.cpp,high
+0xa9f6c0,sub_A9F6C0,DataManager::Structure::ListField::CompileCppInit,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa9f6c0); migrated in DataManagerReflection.cpp,high
+0xa9f7e0,sub_A9F7E0,DataManager::Structure::StringField::CompileCppUnload,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa9f7e0); migrated in DataManagerReflection.cpp,high
+0xa9f960,g4r_a9f960,DataManager::Structure::StringField::CompileCppLoad,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa9f960); migrated in DataManagerReflection.cpp,high
+0xa9fb40,g4r_a9fb40,DataManager::Structure::BoolField::CompileCppLoad,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa9fb40); migrated in DataManagerReflection.cpp,high
+0xa9fc40,sub_A9FC40,DataManager::Structure::Field::CompileHpp,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa9fc40); migrated in DataManagerReflection.cpp,high
+0xa9fd00,sub_A9FD00,DataManager::Structure::Field::CompileCppLoad,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa9fd00); migrated in DataManagerReflection.cpp,high
+0xa9fdc0,g4r_a9fdc0,DataManager::Array::CompileCpp,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xa9fdc0); migrated in DataManagerReflection.cpp,high
+0xaa0360,g4r_aa0360,DataManager::Structure::CompileCpp,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaa0360); migrated in DataManagerReflection.cpp,high
+0xaa08c0,sub_AA08C0,DataManager::Array::CompileMapper,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaa08c0); migrated in DataManagerReflection.cpp,high
+0xaa0a20,g4r_aa0a20,DataManager::Structure::Field::CompileCppInit,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaa0a20); migrated in DataManagerReflection.cpp,high
+0xaa0af0,g4r_aa0af0,DataManager::Array::CompileHpp,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaa0af0); migrated in DataManagerReflection.cpp,high
+0xaa1450,g4r_aa1450,DataManager::Structure::CompileHpp,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaa1450); migrated in DataManagerReflection.cpp,high
+0xaa5270,sub_AA5270,XmlTemplatePropertyList::BuildFromXmlNode,"Iterates pugi::xml_node children, normalizes 'bool' attributes ('1'/'true' -> '1', else '0'), saves originalValue, pushes into property vector",high
+0xaa56b0,sub_AA56B0,XmlTemplateNode::GetIdAttribute,Reads pugixml 'id' attribute into sret std::string,high
+0xaa5730,sub_AA5730,XmlTemplateNode::GetParentIdAttribute,Reads pugixml 'parent-id' attribute into sret std::string,high
+0xaa57b0,sub_AA57B0,XmlTemplatePropertyList::IsModified,Iterates property vector comparing current pugixml 'value' attribute against saved originalValue,high
+0xaa5ba0,sub_AA5BA0,XmlTemplateNode::GetTypeAttribute,Reads pugixml 'type' attribute into sret std::string,high
+0xaa5c20,sub_AA5C20,XmlTemplateNode::GetNameAttribute,Reads pugixml 'name' attribute into sret std::string,high
+0xaa5ca0,sub_AA5CA0,XmlTemplateNode::GetValueAttribute,Reads pugixml 'value' attribute into sret std::string,high
+0xaa6830,sub_AA6830,Tweakable::LoadFromXmlFile,"Builds '<baseDir><m_instanceName>.xml', checks glf::fs::DoesFileExist, sets m_flag55 (+0x55), calls glf::debugger::Tweakable::LoadXML",high
+0xaa9100,sub_AA9100,xmldata::OpenXmlDataFileStream,Opens an XmlData file via glf::FileSystem::OpenFile(prefix + relPath) and wraps it in StreamGlfFile,medium
+0xaa93f0,g4r_aa93f0,xmldata::DataManager::GenerateCppFile,Migrated from recovered_bulk.c:117081; emits StreamBase.h include and constants/structures/arrays CompileCpp,high
+0xaa9620,g4r_aa9620,xmldata::DataManager::GenerateHeaderFile,"Migrated from recovered_bulk.c:144758; emits #pragma once, _base_*.h includes, and constants/structures/arrays CompileHpp",high
+0xaa99c0,g4r_aa99c0,xmldata::DataManager::GenerateDataManagerFiles,Migrated from recovered_bulk.c:168103; emits DATAMGR__LOADER and DATAMGR__UNLOADER registration and Load/Unload code,high
+0xaaa140,sub_AAA140,DataManager::File::SaveXml,"Loads m_path via pugi::xml_document, queries data/{include,enum,flag,struct,array}, calls Data::UpdateXML, saves to destPath",high
+0xaaaee0,sub_AAAEE0,DataManager::Array::Array,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaaaee0); migrated in DataManagerReflection.cpp,high
+0xaab060,sub_AAB060,DataManager::Structure::Structure,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaab060); migrated in DataManagerReflection.cpp,high
+0xaab0e0,sub_AAB0E0,DataManager::Structure::IsDerivedFrom,Walks DataManager::Structure::m_field34 (+0x34 parent pointer) checking if candidateAncestor is in inheritance chain,high
+0xaae810,sub_AAE810,ResetCloudSavesCallback,Calls savemanager::SaveGameManager::GetInstance()->ResetCloud(),high
 0xab06c0,sub_AB06C0,SoundManager::ReconfigurePriorityBanks,Applies device profile priority bank voice caps via vox::VoxSoundPackXML::GetBankInfo and vox::VoxEngine::ReconfigurePriorityBank,high
 0xab10a0,sub_AB10A0,SoundManager::UpdateDuckingVolume,Migrated from g4r_ab10a0; updates 'paused' group ducking volume (m_flag96/m_masterVolume) with 0.05s fade,high
 0xab11c0,sub_AB11C0,SoundManager::StopGroupWithOptionalFade,"Migrated from g4r_ab11c0; calls vox::VoxEngine::StopGroup(name) if fade < 0 else StopGroup(name, fade)",high
@@ -2003,14 +2616,284 @@ x86_va,old_name,new_name,evidence,confidence
 0xab4a50,sub_AB4A50,SoundManager::IsSoundDataReady,Migrated from g4r_ab4a50; looks up soundUid in m_soundPacks and queries vox::VoxEngine::IsReady,high
 0xab5090,sub_AB5090,SoundManager::StopRadio,"Saves current radio progress (SaveCurrentRadioProgress), resets all radio slots, sets m_field50 = 1",high
 0xab5220,sub_AB5220,SoundManager::SaveCurrentRadioProgress,Stores remaining track ms and engine timestamp on current RadioStationSlot,high
+0xab8770,g4r_ab8770,DataManager::Structure::FindFieldRecursive,x86 0xab8770: recursively walks DataManager::Structure m_parent chain (root-first) searching m_fieldMap (+16),medium
+0xab8c10,sub_AB8C10,DataManager::SaveFileByName,Looks up fileName in DataManager::m_files (+8) and writes via sub_AAA140,medium
+0xab9090,sub_AB9090,DataManager::HasStructure,Checks structureName in DataManager::m_structures (+56) and increments DataManager::m_field50 (+80),medium
+0xab9140,sub_AB9140,DataManager::HasFile,Checks fileName in DataManager::m_files (+8),medium
+0xab91e0,sub_AB91E0,DataManager::GetFileByName,Looks up fileName in DataManager::m_files (+8) and returns DataManager::File* or nullptr,medium
+0xab92b0,sub_AB92B0,DataManager::HasArray,Increments DataManager::m_fields68[4] (+0x78) and checks DataManager::m_map50 (+0x50) for array name,high
+0xab9720,sub_AB9720,DataManager::Constant::HasValue,Checks DataManager::Constant::m_valueMap (+0x10) for constant value name,high
+0xab97c0,sub_AB97C0,DataManager::HasArray,Checks arrayName in DataManager::m_arrays (+32) and increments DataManager::m_field50 (+80),medium
+0xab9a20,sub_AB9A20,DataManager::Array::HasEntry,Checks DataManager::Array::m_entryMap (+0x10) for array entry name,high
+0xab9ad0,sub_AB9AD0,DataManager::Array::Entry::_GetField,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xab9ad0); migrated in DataManagerReflection.cpp,high
+0xab9db0,sub_AB9DB0,DataManager::Structure::HasField,Checks fieldName in DataManager::Structure::m_fieldMap (+16),medium
+0xab9e50,sub_AB9E50,DataManager::Structure::_GetField,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xab9e50); migrated in DataManagerReflection.cpp,high
+0xab9f30,sub_AB9F30,DataManager::Array::HasEntry,Checks entryName in DataManager::Array::m_entryMap (+16),medium
+0xabb5a0,g4r_abb5a0,DataManager::Structure::ParseFields,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xabb5a0); migrated in DataManagerReflection.cpp,high
+0xabb800,g4r_abb800,DataManager::Structure::AddField,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xabb800); migrated in DataManagerReflection.cpp,high
+0xabbd70,sub_ABBD70,DataManager::Structure::IntRangeField::ParseParams,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xabbd70); migrated in DataManagerReflection.cpp,high
+0xabbff0,sub_ABBFF0,DataManager::Structure::FloatRangeField::ParseParams,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xabbff0); migrated in DataManagerReflection.cpp,high
+0xabc400,g4r_abc400,TemplateDataRegistry::CollectParentChain,x86 0xabc400: recursively collects parent-chain entries (+116) into output vector using visited set,medium
+0xabc570,g4r_abc570,TemplateDataRegistry::FindEntryParentChain,x86 0xabc570: case-insensitive lookup in +28 rb-tree then recursively gathers parent chain via 0xabc400,medium
+0xabc8f0,sub_ABC8F0,DataManager::Structure::HasRootField,Walks DataManager::Structure::m_field34 (+0x34) to root structure and checks m_fieldMap (+0x10),high
+0xabd790,sub_ABD790,XmlDataFloatFieldRef::GetFloat,Resolves array::entry|idx::field[valueIdx] on DataManager and calls DataManager::Structure::Field::GetFloat (+0x48),high
+0xabe2a0,g4r_abe2a0,DataManager::Array::Parse,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xabe2a0); migrated in DataManagerReflection.cpp,high
+0xabf070,g4r_abf070,DataManager::Constant::CompileHpp,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xabf070); migrated in DataManagerReflection.cpp,high
+0xabf2c0,sub_ABF2C0,DataManager::Constant::CompileCpp,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xabf2c0); migrated in DataManagerReflection.cpp,high
+0xabf5b0,sub_ABF5B0,DataManager::Constant::Value::TweakerGetValue,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xabf5b0); migrated in DataManagerReflection.cpp,high
+0xabf830,g4r_abf830,DataManager::Constant::Write,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xabf830); migrated in DataManagerReflection.cpp,high
+0xabfae0,sub_ABFAE0,DataManager::Structure::EnumField::SetString,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xabfae0); migrated in DataManagerReflection.cpp,high
+0xac02a0,sub_AC02A0,TweakableXMLData::SetValue,Updates TweakableXMLData value string and marks parent DataManager::File modified in DataManagerTweakers,medium
+0xac0510,sub_AC0510,DataManager::Structure::OidField::Resolve,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xac0510); migrated in DataManagerReflection.cpp,high
+0xac0600,sub_AC0600,DataManager::Structure::Field::OnTweakerSetFloat,"Calls Field::SetFloat (vslot +88), updates m_isModified and parentFile->m_isModified, refreshes XMLData tweaker",high
+0xac08d0,sub_AC08D0,DataManager::Structure::Field::TweakerSetParsedValue,Parses string via Field::ParseValue (vslot +24) and marks parent File modified,medium
+0xac0b50,sub_AC0B50,DataManager::Structure::Field::OnTweakerSetInt,"Calls Field::SetInt (vslot +84), updates m_isModified and parentFile->m_isModified, refreshes XMLData tweaker",high
+0xac0e10,sub_AC0E10,DataManager::Structure::FloatField::TweakerSetFloat,"Sets Field float value (vslot +88), refreshes string via vslot +56, marks parent File modified",medium
+0xac10d0,sub_AC10D0,DataManager::Structure::IntField::TweakerSetInt,"Sets Field int value (vslot +84), refreshes string via vslot +56, marks parent File modified",medium
+0xac1390,sub_AC1390,DataManager::Structure::BoolField::TweakerSetBool,"Sets Field bool value (vslot +80), refreshes string via vslot +56, marks parent File modified",medium
+0xac1650,sub_AC1650,DataManager::Structure::Field::TweakerSetField,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xac1650); migrated in DataManagerReflection.cpp,high
+0xac18f0,sub_AC18F0,DataManager::Constant::Value::TweakerSetValue,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xac18f0); migrated in DataManagerReflection.cpp,high
+0xac1cc0,sub_AC1CC0,DataManager::Structure::IntField::UpdateTweakerTooltip,"Formats ""ResolvedValue='%d'"" using Field::GetInt(0) into tweaker tooltip via sub_AFD420",medium
+0xac1d20,sub_AC1D20,DataManager::Structure::IntField::UpdateFormulaTweakerTooltip,"Formats ""ResolvedValue='%d'"" into tweaker tooltip when m_isFormula (+52) is set",medium
+0xac1d80,g4r_ac1d80,DataManager::Structure::FloatField::UpdateTweakerTooltip,"x86 0xac1d80: formats ""ResolvedValue='%f'"" using Field::GetFloat(0) into tweaker tooltip via sub_AFD420",medium
+0xac1df0,sub_AC1DF0,DataManager::Structure::IntField::TweakerSetString,"Sets Field string, updates default string + int tooltip, marks parent File modified",medium
+0xac20c0,sub_AC20C0,DataManager::Structure::FormulaIntField::TweakerSetString,"Sets Field string, resolves references (vslot +44), updates int tooltip, marks parent File modified",medium
+0xac23a0,sub_AC23A0,DataManager::Structure::OidField::TweakerSelectRange,"Parses ""array::entry"" from TweakerRange into OidField::m_oidArray/m_oidEntry and marks File modified",medium
+0xac2740,g4r_ac2740,DataManager::Structure::EnumField::TweakerSelectRange,"x86 0xac2740: applies TweakerRange selection to Field string, resolves references, updates int tooltip",medium
+0xac2ab0,g4r_ac2ab0,DataManager::Structure::FloatField::TweakerSetString,"x86 0xac2ab0: sets Field string, marks File modified, resolves references, updates float tooltip via 0xac1d80",medium
 0xac2db0,sub_AC2DB0,SoundManager::ExecuteEventEmittersAction,"Resolves ev_ sound UID, queries active handles via GetEmitterHandles, and applies SoundActionFlag bitmask to each",high
 0xac3c50,sub_AC3C50,SoundManager_StartOrResumeRadio,"Migrated from g4r_ac3c50; resumes paused radio track at elapsed offset or starts next track with random start, tracks stats 109/110",high
 0xac4560,sub_AC4560,SoundManager_SwitchRadioStation,"Migrated from g4r_ac4560 (GCC regparm(2) clone of 0xac41a0); stops old radio station, switches to target, starts radio, notifies HUD event 38",high
 0xac4910,sub_AC4910,SoundManager_ControlPausedGroup,"Migrated from g4r_ac4910; controls 'paused' group (Play/Stop/Pause/Resume), syncs radio and player vehicle audio (sub_86EEF0/86EF40)",high
+0xac6170,sub_AC6170,LocalizationStringManager::PrecomputeUTF8CharCounts,"Walks loaded localization string tables and caches gameswf::String::charCountUTF8 per (tableIdx, entryIdx)",medium
+0xac6de0,g4r_ac6de0,TemplateDataRegistry::CollectParentChainAlt,x86 0xac6de0: recursively collects parent-chain entries (+116) into output vector using visited set,medium
+0xac6f50,g4r_ac6f50,DataManager::Array::WriteBinary,x86 0xac6f50: writes array entry count and each DataManager::Array::Entry's ordered field values to binary stream,medium
+0xac7880,sub_AC7880,DataManager::Structure::FlagField::SetString,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xac7880); migrated in DataManagerReflection.cpp,high
+0xac7a60,sub_AC7A60,DataManager::Structure::GetStringListField,"Looks up field via Structure::_GetField (+0x30), iterates Field::GetSize (+0x3c) calling Field::GetString (+0x4c) into std::vector<std::string>",high
+0xac8880,sub_AC8880,DataManager::Structure::BoolField::GenerateTweaker,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xac8880); migrated in DataManagerReflection.cpp,high
+0xac8da0,sub_AC8DA0,DataManager::Structure::IntField::GenerateTweaker,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xac8da0); migrated in DataManagerReflection.cpp,high
+0xac8eb0,sub_AC8EB0,DataManager::Structure::IntRangeField::GenerateTweaker,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xac8eb0); migrated in DataManagerReflection.cpp,high
+0xac94f0,sub_AC94F0,DataManager::Structure::FloatField::GenerateTweaker,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xac94f0); migrated in DataManagerReflection.cpp,high
+0xac9600,sub_AC9600,DataManager::Structure::FloatRangeField::GenerateTweaker,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xac9600); migrated in DataManagerReflection.cpp,high
+0xac9830,sub_AC9830,DataManager::Constant::Value::GenerateTweaker,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xac9830); migrated in DataManagerReflection.cpp,high
+0xacab30,g4r_acab30,DataManager::Structure::Field::GenerateTweaker,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xacab30); migrated in DataManagerReflection.cpp,high
+0xacac60,g4r_acac60,DataManager::Structure::HexField::GenerateTweaker,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xacac60); migrated in DataManagerReflection.cpp,high
+0xacad90,g4r_acad90,DataManager::Structure::FlagField::GenerateTweaker,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xacad90); migrated in DataManagerReflection.cpp,high
+0xacaee0,g4r_acaee0,DataManager::Structure::ListField::GenerateTweaker,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xacaee0); migrated in DataManagerReflection.cpp,high
+0xacb020,g4r_acb020,DataManager::Structure::OidField::GenerateTweaker,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xacb020); migrated in DataManagerReflection.cpp,high
+0xacb460,g4r_acb460,DataManager::Structure::EnumField::GenerateTweaker,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xacb460); migrated in DataManagerReflection.cpp,high
+0xacbab0,sub_ACBAB0,DataManager::Structure::CompileBin,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xacbab0); migrated in DataManagerReflection.cpp,high
+0xace780,g4r_ace780,DataManager::Constant::GenerateTweaker,x86 0xace780: pushes Tweakable group for constant and generates tweakers for all Constant::Value entries,medium
+0xace9a0,sub_ACE9A0,DataManager::Structure::GenerateTweaker,Generates Tweakable groups/widgets for a Structure's own fields and all base-class fields,medium
+0xad25e0,sub_AD25E0,TweakerFilteredRange::RebuildFilteredList,"Exact TU19 clone of TweakerFilteredRange refresh (filters m_vec3C into m_vec30, formats '-1=none;%d=%s', calls OnSetValue)",high
+0xad3960,g4r_ad3960,TemplateTweakers::BuildSortedNodeRanges,"x86 0xad3960: DFS topological sort of TemplateTweakers XML nodes by parent pointer (+8) building ""- <id>"" range list",medium
+0xad4bf0,sub_AD4BF0,DataManager::~DataManager,x86 vtable / LinkerSymbolBridge.inl pinned D1 destructor for DataManager,high
+0xad4c70,sub_AD4C70,DataManager::UnregisterFile,Unregisters all arrays/structures/constants owned by DataManager::File and resolves dependent files (vslot +44),medium
+0xad52f0,sub_AD52F0,DataManager::File::NewResourceDetected,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xad52f0); migrated in DataManagerReflection.cpp,high
+0xad5320,sub_AD5320,DataManager::~DataManager,Phase 2 class delegation to DataManager::~DataManager() [D0],high
+0xad53a0,g4r_ad53a0,DataManager::Structure::Parse,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xad53a0); migrated in DataManagerReflection.cpp,high
+0xad55d0,sub_AD55D0,DataManager::Array::Clear,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xad55d0); migrated in DataManagerReflection.cpp,high
+0xad5630,sub_AD5630,DataManager::Array::~Array,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xad5630); migrated in DataManagerReflection.cpp,high
+0xad56c0,sub_AD56C0,DataManager::Array::~Array,Phase 2 class delegation to DataManager::Array::~Array() [D0],high
+0xad5750,sub_AD5750,DataManager::Structure::~Structure,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xad5750); migrated in DataManagerReflection.cpp,high
+0xad57f0,sub_AD57F0,DataManager::Structure::~Structure,Phase 2 class delegation to DataManager::Structure::~Structure() [D0],high
 0xada1e0,sub_ADA1E0,SoundManager::~SoundManager,Complete destructor D1 at off_206A000 [0]; bridged by LinkerSymbolBridge.inl:467,high
 0xada580,sub_ADA580,SoundManager::ShutdownSoundManager,"Migrated from g4r_ada580; deletes world SoundEmitters, frees WorldSoundState, clears m_soundPacks, calls vox::VoxEngine::DestroyVoxEngine",high
 0xada6c0,sub_ADA6C0,SoundManager::LoadSoundPackXml,"Migrated from g4r_ada6c0; stops paused/radio, clears m_soundPacks, loads XML + banks/groups + gangstar_4.vxa",high
 0xada7f0,sub_ADA7F0,SoundManager::InitializeSoundManager,"Migrated from g4r_ada7f0; creates/initializes VoxEngine, loads sdd_gangstar_vegas.xml, allocates WorldSoundState, loads gangstar_reverb_presets.fxb",high
+0xadc100,g4r_adc100,DataManager::Array::AddEntry,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xadc100); migrated in DataManagerReflection.cpp,high
+0xadc530,g4r_adc530,DataManager::Constant::Parse,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xadc530); migrated in DataManagerReflection.cpp,high
+0xadcdd0,g4r_adcdd0,DataManager::Structure::AddField,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xadcdd0); migrated in DataManagerReflection.cpp,high
+0xaf0fc0,g4r_af0fc0,StringManager::LoadStrInfo,"Opens 'texts/str_info.bin' via glf::FileStreamImpl, populates StringManager::m_packNames and m_sheets, calls sub_AC6170 (kept under xmldata::DataManager::Unload C++ symbol)",high
+0xaf47a0,sub_AF47A0,IResource::NewResourceDetected,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf47a0); migrated in DataManagerReflection.cpp,high
+0xaf49c0,sub_AF49C0,DataManager::File::GetTweakerRangeName,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf49c0); migrated in DataManagerReflection.cpp,high
+0xaf49d0,sub_AF49D0,DataManager::ParentFile::SetParentFile,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf49d0); migrated in DataManagerReflection.cpp,high
+0xaf4a40,g4r_af4a40,DataManager::Data::SetParentFile,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4a40); migrated in DataManagerReflection.cpp,high
+0xaf4a50,g4r_af4a50,DataManager::Constant::Value::GetTweakerRangeName,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4a50); migrated in DataManagerReflection.cpp,high
+0xaf4a70,sub_AF4A70,DataManager::Constant::GetTweakerRangeName,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4a70); migrated in DataManagerReflection.cpp,high
+0xaf4a80,sub_AF4A80,DataManager::Structure::Field::Clone,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4a80); migrated in DataManagerReflection.cpp,high
+0xaf4ad0,sub_AF4AD0,DataManager::Structure::Field::ParseValue,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4ad0); migrated in DataManagerReflection.cpp,high
+0xaf4b20,sub_AF4B20,DataManager::Structure::Field::GetSize,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4b20); migrated in DataManagerReflection.cpp,high
+0xaf4b30,sub_AF4B30,DataManager::Structure::Field::GetCompiledValue,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4b30); migrated in DataManagerReflection.cpp,high
+0xaf4b60,sub_AF4B60,DataManager::Structure::Field::GetCppValue,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4b60); migrated in DataManagerReflection.cpp,high
+0xaf4bb0,sub_AF4BB0,DataManager::Structure::BoolField::GetBool,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4bb0); migrated in DataManagerReflection.cpp,high
+0xaf4bc0,sub_AF4BC0,DataManager::Structure::BoolField::GetInt,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4bc0); migrated in DataManagerReflection.cpp,high
+0xaf4bd0,sub_AF4BD0,DataManager::Structure::BoolField::GetFloat,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4bd0); migrated in DataManagerReflection.cpp,high
+0xaf4bf0,sub_AF4BF0,DataManager::Structure::BoolField::SetBool,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4bf0); migrated in DataManagerReflection.cpp,high
+0xaf4c00,sub_AF4C00,DataManager::Structure::BoolField::SetInt,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4c00); migrated in DataManagerReflection.cpp,high
+0xaf4c10,sub_AF4C10,DataManager::Structure::BoolField::SetFloat,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4c10); migrated in DataManagerReflection.cpp,high
+0xaf4c40,sub_AF4C40,DataManager::Structure::BoolField::GetCompiledType,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4c40); migrated in DataManagerReflection.cpp,high
+0xaf4c60,sub_AF4C60,DataManager::Structure::IntField::GetBool,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4c60); migrated in DataManagerReflection.cpp,high
+0xaf4c70,sub_AF4C70,DataManager::Structure::IntField::GetInt,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4c70); migrated in DataManagerReflection.cpp,high
+0xaf4c80,sub_AF4C80,DataManager::Structure::IntField::GetFloat,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4c80); migrated in DataManagerReflection.cpp,high
+0xaf4ca0,sub_AF4CA0,DataManager::Structure::IntField::SetBool,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4ca0); migrated in DataManagerReflection.cpp,high
+0xaf4cb0,sub_AF4CB0,DataManager::Structure::IntField::SetInt,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4cb0); migrated in DataManagerReflection.cpp,high
+0xaf4cc0,sub_AF4CC0,DataManager::Structure::IntField::SetFloat,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4cc0); migrated in DataManagerReflection.cpp,high
+0xaf4cd0,sub_AF4CD0,DataManager::Structure::IntField::GetCompiledType,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4cd0); migrated in DataManagerReflection.cpp,high
+0xaf4cf0,sub_AF4CF0,DataManager::Structure::HexField::GetBool,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4cf0); migrated in DataManagerReflection.cpp,high
+0xaf4d00,sub_AF4D00,DataManager::Structure::HexField::GetInt,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4d00); migrated in DataManagerReflection.cpp,high
+0xaf4d10,sub_AF4D10,DataManager::Structure::HexField::GetFloat,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4d10); migrated in DataManagerReflection.cpp,high
+0xaf4d50,sub_AF4D50,DataManager::Structure::HexField::SetBool,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4d50); migrated in DataManagerReflection.cpp,high
+0xaf4d60,sub_AF4D60,DataManager::Structure::HexField::SetInt,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4d60); migrated in DataManagerReflection.cpp,high
+0xaf4d70,sub_AF4D70,DataManager::Structure::HexField::SetFloat,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4d70); migrated in DataManagerReflection.cpp,high
+0xaf4d80,sub_AF4D80,DataManager::Structure::HexField::GetCompiledType,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4d80); migrated in DataManagerReflection.cpp,high
+0xaf4da0,sub_AF4DA0,DataManager::Structure::FloatField::GetBool,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4da0); migrated in DataManagerReflection.cpp,high
+0xaf4db0,sub_AF4DB0,DataManager::Structure::FloatField::GetInt,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4db0); migrated in DataManagerReflection.cpp,high
+0xaf4dc0,sub_AF4DC0,DataManager::Structure::FloatField::GetFloat,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4dc0); migrated in DataManagerReflection.cpp,high
+0xaf4dd0,sub_AF4DD0,DataManager::Structure::FloatField::SetBool,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4dd0); migrated in DataManagerReflection.cpp,high
+0xaf4df0,sub_AF4DF0,DataManager::Structure::FloatField::SetInt,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4df0); migrated in DataManagerReflection.cpp,high
+0xaf4e10,sub_AF4E10,DataManager::Structure::FloatField::SetFloat,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4e10); migrated in DataManagerReflection.cpp,high
+0xaf4e20,sub_AF4E20,DataManager::Structure::FloatField::GetCompiledType,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4e20); migrated in DataManagerReflection.cpp,high
+0xaf4e40,sub_AF4E40,DataManager::Structure::IntRangeField::SetBool,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4e40); migrated in DataManagerReflection.cpp,high
+0xaf4e60,sub_AF4E60,DataManager::Structure::IntRangeField::SetInt,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4e60); migrated in DataManagerReflection.cpp,high
+0xaf4e80,sub_AF4E80,DataManager::Structure::IntRangeField::SetFloat,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4e80); migrated in DataManagerReflection.cpp,high
+0xaf4eb0,sub_AF4EB0,DataManager::Structure::FloatRangeField::SetBool,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4eb0); migrated in DataManagerReflection.cpp,high
+0xaf4ef0,sub_AF4EF0,DataManager::Structure::FloatRangeField::SetInt,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4ef0); migrated in DataManagerReflection.cpp,high
+0xaf4f10,sub_AF4F10,DataManager::Structure::FloatRangeField::SetFloat,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4f10); migrated in DataManagerReflection.cpp,high
+0xaf4f30,sub_AF4F30,DataManager::Structure::StringField::GetBool,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4f30); migrated in DataManagerReflection.cpp,high
+0xaf4f40,sub_AF4F40,DataManager::Structure::StringField::GetCompiledType,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4f40); migrated in DataManagerReflection.cpp,high
+0xaf4f60,sub_AF4F60,DataManager::Structure::EnumField::Refresh,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4f60); migrated in DataManagerReflection.cpp,high
+0xaf4fb0,sub_AF4FB0,DataManager::Structure::EnumField::GetBool,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4fb0); migrated in DataManagerReflection.cpp,high
+0xaf4fc0,sub_AF4FC0,DataManager::Structure::EnumField::GetInt,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4fc0); migrated in DataManagerReflection.cpp,high
+0xaf4fd0,sub_AF4FD0,DataManager::Structure::EnumField::GetFloat,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf4fd0); migrated in DataManagerReflection.cpp,high
+0xaf5020,sub_AF5020,DataManager::Structure::FlagField::Refresh,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf5020); migrated in DataManagerReflection.cpp,high
+0xaf5070,sub_AF5070,DataManager::Structure::FlagField::GetBool,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf5070); migrated in DataManagerReflection.cpp,high
+0xaf5080,sub_AF5080,DataManager::Structure::FlagField::GetInt,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf5080); migrated in DataManagerReflection.cpp,high
+0xaf5090,sub_AF5090,DataManager::Structure::FlagField::GetFloat,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf5090); migrated in DataManagerReflection.cpp,high
+0xaf50e0,sub_AF50E0,DataManager::Structure::OidField::Refresh,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf50e0); migrated in DataManagerReflection.cpp,high
+0xaf5130,sub_AF5130,DataManager::Structure::OidField::GetBool,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf5130); migrated in DataManagerReflection.cpp,high
+0xaf5140,sub_AF5140,DataManager::Structure::OidField::GetInt,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf5140); migrated in DataManagerReflection.cpp,high
+0xaf5150,sub_AF5150,DataManager::Structure::OidField::GetFloat,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf5150); migrated in DataManagerReflection.cpp,high
+0xaf51a0,sub_AF51A0,DataManager::Structure::ListField::WriteParams,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf51a0); migrated in DataManagerReflection.cpp,high
+0xaf51d0,sub_AF51D0,DataManager::Structure::ListField::GetSize,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf51d0); migrated in DataManagerReflection.cpp,high
+0xaf51e0,sub_AF51E0,DataManager::Structure::ListField::GetBool,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf51e0); migrated in DataManagerReflection.cpp,high
+0xaf5210,sub_AF5210,DataManager::Structure::ListField::GetInt,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf5210); migrated in DataManagerReflection.cpp,high
+0xaf5240,sub_AF5240,DataManager::Structure::ListField::GetFloat,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf5240); migrated in DataManagerReflection.cpp,high
+0xaf5270,sub_AF5270,DataManager::Structure::ListField::GetString,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf5270); migrated in DataManagerReflection.cpp,high
+0xaf52a0,sub_AF52A0,DataManager::Structure::ListField::SetBool,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf52a0); migrated in DataManagerReflection.cpp,high
+0xaf52d0,sub_AF52D0,DataManager::Structure::ListField::SetInt,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf52d0); migrated in DataManagerReflection.cpp,high
+0xaf5300,sub_AF5300,DataManager::Structure::ListField::SetFloat,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf5300); migrated in DataManagerReflection.cpp,high
+0xaf5330,sub_AF5330,DataManager::Structure::ListField::SetString,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf5330); migrated in DataManagerReflection.cpp,high
+0xaf5360,sub_AF5360,DataManager::Structure::ListField::GetCompiledType,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf5360); migrated in DataManagerReflection.cpp,high
+0xaf5380,sub_AF5380,DataManager::Structure::GetTagName,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf5380); migrated in DataManagerReflection.cpp,high
+0xaf53b0,sub_AF53B0,DataManager::Structure::GetTweakerRangeName,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf53b0); migrated in DataManagerReflection.cpp,high
+0xaf53c0,sub_AF53C0,DataManager::Array::Entry::GetTagName,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf53c0); migrated in DataManagerReflection.cpp,high
+0xaf53e0,sub_AF53E0,DataManager::Array::GetTagName,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf53e0); migrated in DataManagerReflection.cpp,high
+0xaf5410,sub_AF5410,DataManager::Array::GetTweakerRangeName,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf5410); migrated in DataManagerReflection.cpp,high
+0xaf5550,sub_AF5550,DataManager::Data::~Data,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf5550); migrated in DataManagerReflection.cpp,high
+0xaf5580,sub_AF5580,DataManager::Structure::DebugDataField::~DebugDataField,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf5580); migrated in DataManagerReflection.cpp,high
+0xaf55b0,sub_AF55B0,TweakableXMLData::~TweakableXMLData,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf55b0); migrated in DataManagerReflection.cpp,high
+0xaf5650,g4r_af5650,DataManager::Structure::Field::Clone,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf5650); migrated in DataManagerReflection.cpp,high
+0xaf5920,g4r_af5920,"TweakerCallback<float, DataManagerField_0206A5D8>::SetObj","TweakerCallbacks.cpp vtable 0x206a5d8 slot [0] + x86 disasm (stores a1[1]=a2, not dtor)",high
+0xaf5930,sub_AF5930,"TweakerCallback<float, DataManagerField_0206A5D8>::Set",TweakerCallbacks.cpp vtable 0x206a5d8 slot [2] + x86 disasm,high
+0xaf5b40,g4r_af5b40,"TweakerCallback<float, DataManagerField_0206A530>::SetObj","TweakerCallbacks.cpp vtable 0x206a530 slot [0] + x86 disasm (stores a1[1]=a2, not dtor)",high
+0xaf5b50,sub_AF5B50,"TweakerCallback<float, DataManagerField_0206A530>::Set",TweakerCallbacks.cpp vtable 0x206a530 slot [2] + x86 disasm,high
+0xaf5be0,g4r_af5be0,"TweakerCallback<int32_t, DataManagerField_0206A518>::SetObj","TweakerCallbacks.cpp vtable 0x206a518 slot [0] + x86 disasm (stores a1[1]=a2, not dtor)",high
+0xaf5bf0,sub_AF5BF0,"TweakerCallback<int32_t, DataManagerField_0206A518>::Set",TweakerCallbacks.cpp vtable 0x206a518 slot [2] + x86 disasm,high
+0xaf5c80,g4r_af5c80,"TweakerCallback<float, DataManagerField_0206A500>::SetObj","TweakerCallbacks.cpp vtable 0x206a500 slot [0] + x86 disasm (stores a1[1]=a2, not dtor)",high
+0xaf5c90,sub_AF5C90,"TweakerCallback<float, DataManagerField_0206A500>::Set",TweakerCallbacks.cpp vtable 0x206a500 slot [2] + x86 disasm,high
+0xaf5d30,g4r_af5d30,"TweakerCallback<int32_t, DataManagerField_0206A4D0>::SetObj","TweakerCallbacks.cpp vtable 0x206a4d0 slot [0] + x86 disasm (stores a1[1]=a2, not dtor)",high
+0xaf5d40,sub_AF5D40,"TweakerCallback<int32_t, DataManagerField_0206A4D0>::Set",TweakerCallbacks.cpp vtable 0x206a4d0 slot [2] + x86 disasm,high
+0xaf5dd0,g4r_af5dd0,"TweakerCallback<bool, DataManagerField_0206A4B8>::SetObj","TweakerCallbacks.cpp vtable 0x206a4b8 slot [0] + x86 disasm (stores a1[1]=a2, not dtor)",high
+0xaf5de0,sub_AF5DE0,"TweakerCallback<bool, DataManagerField_0206A4B8>::Set",TweakerCallbacks.cpp vtable 0x206a4b8 slot [2] + x86 disasm,high
+0xaf6ba0,sub_AF6BA0,DataManager::Structure::StringField::GetString,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf6ba0); migrated in DataManagerReflection.cpp,high
+0xaf6bd0,sub_AF6BD0,DataManager::Structure::IntRangeField::Create,Allocates and constructs IntRangeField for DataManager field factory map,high
+0xaf6c70,sub_AF6C70,DataManager::Structure::IntRangeField::CreateInstance,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf6c70); migrated in DataManagerReflection.cpp,high
+0xaf6d10,sub_AF6D10,DataManager::Structure::IntField::Create,Allocates and constructs IntField for DataManager field factory map,high
+0xaf6d90,sub_AF6D90,DataManager::Structure::IntField::CreateInstance,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf6d90); migrated in DataManagerReflection.cpp,high
+0xaf6e10,sub_AF6E10,DataManager::Structure::FloatRangeField::Create,Allocates and constructs FloatRangeField for DataManager field factory map,high
+0xaf6ea0,sub_AF6EA0,DataManager::Structure::FloatRangeField::CreateInstance,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf6ea0); migrated in DataManagerReflection.cpp,high
+0xaf6f30,sub_AF6F30,DataManager::Structure::FloatField::Create,Allocates and constructs FloatField for DataManager field factory map,high
+0xaf6fb0,sub_AF6FB0,DataManager::Structure::FloatField::CreateInstance,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf6fb0); migrated in DataManagerReflection.cpp,high
+0xaf7030,sub_AF7030,DataManager::Structure::HexField::Create,Allocates and constructs HexField for DataManager field factory map,high
+0xaf70b0,sub_AF70B0,DataManager::Structure::HexField::CreateInstance,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf70b0); migrated in DataManagerReflection.cpp,high
+0xaf7130,sub_AF7130,DataManager::Structure::BoolField::Create,Allocates and constructs BoolField for DataManager field factory map,high
+0xaf71b0,sub_AF71B0,DataManager::Structure::BoolField::CreateInstance,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf71b0); migrated in DataManagerReflection.cpp,high
+0xaf7230,sub_AF7230,DataManager::Structure::OidField::Create,Allocates and constructs OidField for DataManager field factory map,high
+0xaf72c0,sub_AF72C0,DataManager::Structure::OidField::CreateInstance,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf72c0); migrated in DataManagerReflection.cpp,high
+0xaf7350,sub_AF7350,DataManager::Structure::FlagField::Create,Allocates and constructs FlagField for DataManager field factory map,high
+0xaf73f0,sub_AF73F0,DataManager::Structure::FlagField::CreateInstance,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf73f0); migrated in DataManagerReflection.cpp,high
+0xaf7490,sub_AF7490,DataManager::Structure::EnumField::Create,Allocates and constructs EnumField for DataManager field factory map,high
+0xaf7520,sub_AF7520,DataManager::Structure::EnumField::CreateInstance,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf7520); migrated in DataManagerReflection.cpp,high
+0xaf75b0,sub_AF75B0,DataManager::Structure::StringField::Create,Allocates and constructs StringField for DataManager field factory map,high
+0xaf7630,sub_AF7630,DataManager::Structure::StringField::CreateInstance,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf7630); migrated in DataManagerReflection.cpp,high
+0xaf76b0,sub_AF76B0,DataManager::Structure::ListField::CreateInstance,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf76b0); migrated in DataManagerReflection.cpp,high
+0xaf7db0,g4r_af7db0,"TweakerCallback<float, DataManagerField_0206A5D8>::Get",TweakerCallbacks.cpp vtable 0x206a5d8 slot [1] + x86 disasm (double softfp PMF getter),high
+0xaf7e10,sub_AF7E10,"TweakerCallback<float, DataManagerField_0206A5D8>::GetRange",TweakerCallbacks.cpp vtable 0x206a5d8 slot [3] + x86 disasm,high
+0xaf8250,g4r_af8250,"TweakerCallback<float, DataManagerField_0206A530>::Get",TweakerCallbacks.cpp vtable 0x206a530 slot [1] + x86 disasm (double softfp PMF getter),high
+0xaf82b0,sub_AF82B0,"TweakerCallback<float, DataManagerField_0206A530>::GetRange",TweakerCallbacks.cpp vtable 0x206a530 slot [3] + x86 disasm,high
+0xaf8330,sub_AF8330,"TweakerCallback<int32_t, DataManagerField_0206A518>::Get",TweakerCallbacks.cpp vtable 0x206a518 slot [1] + x86 disasm,high
+0xaf8390,sub_AF8390,"TweakerCallback<int32_t, DataManagerField_0206A518>::GetRange",TweakerCallbacks.cpp vtable 0x206a518 slot [3] + x86 disasm,high
+0xaf8410,g4r_af8410,"TweakerCallback<float, DataManagerField_0206A500>::Get",TweakerCallbacks.cpp vtable 0x206a500 slot [1] + x86 disasm (double softfp PMF getter),high
+0xaf8470,sub_AF8470,"TweakerCallback<float, DataManagerField_0206A500>::GetRange",TweakerCallbacks.cpp vtable 0x206a500 slot [3] + x86 disasm,high
+0xaf8570,sub_AF8570,"TweakerCallback<int32_t, DataManagerField_0206A4D0>::Get",TweakerCallbacks.cpp vtable 0x206a4d0 slot [1] + x86 disasm,high
+0xaf85d0,sub_AF85D0,"TweakerCallback<int32_t, DataManagerField_0206A4D0>::GetRange",TweakerCallbacks.cpp vtable 0x206a4d0 slot [3] + x86 disasm,high
+0xaf8650,sub_AF8650,"TweakerCallback<bool, DataManagerField_0206A4B8>::Get",TweakerCallbacks.cpp vtable 0x206a4b8 slot [1] + x86 disasm,high
+0xaf86b0,sub_AF86B0,"TweakerCallback<bool, DataManagerField_0206A4B8>::GetRange",TweakerCallbacks.cpp vtable 0x206a4b8 slot [3] + x86 disasm,high
+0xaf9c90,sub_AF9C90,DataManager::Structure::IntRangeField::SetString,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf9c90); migrated in DataManagerReflection.cpp,high
+0xaf9cf0,sub_AF9CF0,DataManager::Structure::IntRangeField::ParseValue,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf9cf0); migrated in DataManagerReflection.cpp,high
+0xaf9d50,sub_AF9D50,DataManager::Structure::FloatRangeField::SetString,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf9d50); migrated in DataManagerReflection.cpp,high
+0xaf9db0,sub_AF9DB0,DataManager::Structure::FloatRangeField::ParseValue,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xaf9db0); migrated in DataManagerReflection.cpp,high
+0xafa190,sub_AFA190,DataManager::Structure::Field::~Field,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xafa190); migrated in DataManagerReflection.cpp,high
+0xafa270,sub_AFA270,DataManager::Constant::Value::~Value,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xafa270); migrated in DataManagerReflection.cpp,high
+0xafa7f0,sub_AFA7F0,DataManager::Structure::ListField::GetCppType,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xafa7f0); migrated in DataManagerReflection.cpp,high
+0xafa850,sub_AFA850,DataManager::Structure::FloatField::GetCppValue,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xafa850); migrated in DataManagerReflection.cpp,high
+0xafa8b0,sub_AFA8B0,DataManager::Structure::FloatField::GetCompiledValue,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xafa8b0); migrated in DataManagerReflection.cpp,high
+0xafafc0,sub_AFAFC0,DataManager::Structure::ListField::~ListField,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xafafc0); migrated in DataManagerReflection.cpp,high
+0xafb090,sub_AFB090,DataManager::Structure::StringField::~StringField,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xafb090); migrated in DataManagerReflection.cpp,high
+0xafb490,sub_AFB490,DataManager::Structure::EnumField::~EnumField,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xafb490); migrated in DataManagerReflection.cpp,high
+0xafb540,sub_AFB540,DataManager::Structure::OidField::~OidField,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xafb540); migrated in DataManagerReflection.cpp,high
+0xafb9a0,sub_AFB9A0,DataManager::Structure::StringField::GetCppType,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xafb9a0); migrated in DataManagerReflection.cpp,high
+0xafb9e0,sub_AFB9E0,DataManager::Structure::StringField::SetString,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xafb9e0); migrated in DataManagerReflection.cpp,high
+0xafba30,sub_AFBA30,DataManager::Structure::StringField::SetBool,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xafba30); migrated in DataManagerReflection.cpp,high
+0xafba80,sub_AFBA80,DataManager::Structure::FloatField::GetCppType,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xafba80); migrated in DataManagerReflection.cpp,high
+0xafbac0,sub_AFBAC0,DataManager::Structure::HexField::GetCppType,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xafbac0); migrated in DataManagerReflection.cpp,high
+0xafbb00,sub_AFBB00,DataManager::Structure::IntField::GetCppType,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xafbb00); migrated in DataManagerReflection.cpp,high
+0xafbb40,sub_AFBB40,DataManager::Structure::BoolField::GetCppType,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xafbb40); migrated in DataManagerReflection.cpp,high
+0xafbb80,sub_AFBB80,DataManager::Structure::BoolField::GetCompiledValue,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xafbb80); migrated in DataManagerReflection.cpp,high
+0xafbbd0,sub_AFBBD0,DataManager::Structure::BoolField::GetString,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xafbbd0); migrated in DataManagerReflection.cpp,high
+0xafbc20,sub_AFBC20,DataManager::Structure::StringField::GetCppValue,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xafbc20); migrated in DataManagerReflection.cpp,high
+0xafbca0,sub_AFBCA0,DataManager::Structure::StringField::GetCompiledValue,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xafbca0); migrated in DataManagerReflection.cpp,high
+0xafbd20,sub_AFBD20,DataManager::Structure::Field::GetCppLoader,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xafbd20); migrated in DataManagerReflection.cpp,high
+0xafbd90,sub_AFBD90,DataManager::Structure::OidField::GetCppValue,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xafbd90); migrated in DataManagerReflection.cpp,high
+0xafbe00,sub_AFBE00,DataManager::Structure::OidField::GetCompiledValue,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xafbe00); migrated in DataManagerReflection.cpp,high
+0xafbe70,sub_AFBE70,DataManager::Structure::FlagField::GetCompiledValue,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xafbe70); migrated in DataManagerReflection.cpp,high
+0xafbee0,sub_AFBEE0,DataManager::Structure::EnumField::GetCompiledValue,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xafbee0); migrated in DataManagerReflection.cpp,high
+0xafbf60,sub_AFBF60,DataManager::Structure::FlagField::~FlagField,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xafbf60); migrated in DataManagerReflection.cpp,high
+0xafc030,sub_AFC030,DataManagerTweakers::~DataManagerTweakers,Non-virtual thunk (-104) to DataManagerTweakers::~DataManagerTweakers() [D1],high
+0xafc040,sub_AFC040,DataManagerTweakers::~DataManagerTweakers,Phase 2 class delegation to DataManagerTweakers::~DataManagerTweakers() [D1],high
+0xafc1a0,sub_AFC1A0,DataManager::Structure::FlagField::~FlagField,Non-virtual thunk (-16) to DataManager::Structure::FlagField::~FlagField() [D0],high
+0xafc1b0,sub_AFC1B0,DataManager::Structure::FlagField::~FlagField,Phase 2 class delegation to DataManager::Structure::FlagField::~FlagField() [D0],high
+0xafc280,sub_AFC280,DataManagerTweakers::~DataManagerTweakers,Non-virtual thunk (-104) to DataManagerTweakers::~DataManagerTweakers() [D0],high
+0xafc290,sub_AFC290,DataManagerTweakers::~DataManagerTweakers,Phase 2 class delegation to DataManagerTweakers::~DataManagerTweakers() [D0],high
+0xafc3f0,xmldata::RegisterSchema_xmldata_example,xmldata::RegisterEnumValue,Computes boost::hash_combine string hash and maps hash -> sequential index in schema enum table (571 callers across *.xml.cpp),high
+0xafc4b0,sub_AFC4B0,xmldata::RegisterSecondaryEnumValue,Identical boost::hash_combine string hash -> sequential index insertion for secondary schema enum tables,high
+0xafc570,sub_AFC570,TweakerFileSelector::OnSelectionChanged,Notifies child listeners via vslot +12/+8 and calls glf::debugger::Tweakable::SendValues,medium
+0xafc620,sub_AFC620,IResource::~IResource,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xafc620); migrated in DataManagerReflection.cpp,high
+0xafc710,sub_AFC710,IResource::~IResource,Phase 2 class delegation to IResource::~IResource() [D0],high
+0xafca30,std::op_char,"std::operator< <char, std::char_traits<char>, std::allocator<char>>",x86 symbol _ZStltIcSt11char_traitsIcESaIcEEbRKSbIT_T0_T1_ES8_,high
+0xafd1f0,sub_AFD1F0,DataManagerTweakers::SaveSelectedFile,"Saves currently selected XMLData file, optionally appending "".saved_from_tweaker""",medium
+0xafd2b0,sub_AFD2B0,DataManagerTweakers::SaveAllModifiedFiles,"Saves all modified XMLData files in selector dirty vector, optionally appending "".saved_from_tweaker""",medium
+0xafd380,sub_AFD380,DataManagerTweakers::SaveFileEntry,"Saves a single XMLData file entry via sub_AAA140, optionally appending "".saved_from_tweaker""",medium
+0xafd420,sub_AFD420,DataManagerTweakers::SetFormattedTooltip,Formats message via vsnprintf into static 512B buffer byte_20DD880 and calls vslot +32,medium
+0xafde50,g4r_afde50,glf::debugger::Tweakable::EnsureGroupKeyOrder,x86 0xafde50: appends keyName to current group's ordered std::vector<std::string> if absent from group rb-tree,medium
+0xafeb60,g4r_afeb60,DataManagerTweakers::OnConstantSelected,"Dispatched from sub_AFF480 on ""Cst""; logs ""Can't find constant '%s'"" + rebuilds XMLConstants container",high
+0xafed20,sub_AFED20,DataManagerTweakers::OnEntrySelected,"Dispatched from sub_AFF480 on ""Entries""; logs ""Can't find array entry '%s.%s'"" + rebuilds XMLArray container",high
+0xafef20,sub_AFEF20,DataManagerTweakers::OnStructSelected,"Dispatched from sub_AFF480 on ""Struct""; logs ""Can't find structure '%s'"" + rebuilds XMLStructs container",high
+0xaff0c0,sub_AFF0C0,DataManagerTweakers::OnArraySelected,"Dispatched from sub_AFF480 on ""Arrays""; logs ""Can't find array '%s'"" + refreshes Entries range and array container",high
+0xaff480,sub_AFF480,DataManagerTweakers::OnSetValue,TweakerSystem.h DataManagerTweakers vtable override dispatching Arrays/Entries/Cst/Struct selections,high
+0xaff5f0,g4r_aff5f0,DataManagerTweakers::Refresh,TweakerSystem.h DataManagerTweakers::Refresh vtable override creating XMLArray/XMLConstants/XMLStructs/Saving/Settings groups,high
+0xb04950,sub_B04950,DataManager::File::~File,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xb04950); migrated in DataManagerReflection.cpp,high
+0xb04a30,sub_B04A30,DataManager::File::~File,Phase 2 class delegation to DataManager::File::~File() [D0],high
+0xb051f0,sub_B051F0,DataManager::Constant::~Constant,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xb051f0); migrated in DataManagerReflection.cpp,high
+0xb05260,sub_B05260,DataManager::Constant::~Constant,Phase 2 class delegation to DataManager::Constant::~Constant() [D0],high
+0xb06190,g4r_b06190,DataManager::Constant::Value::Value,"x86 0xb06190: copy constructor for DataManager::Constant::Value (vptrs off_2069F48/off_2069F6C, deep-copies vector<pair<string,string>>)",high
+0xb066d0,sub_B066D0,DataManager::Array::Entry::~Entry,Phase 2 class delegation to DataManager::Array::Entry::~Entry() [D0],high
+0xb06790,sub_B06790,DataManager::Array::Entry::~Entry,DataManagerReflection.h vtable slot + v1.8.2f x86 disasm (0xb06790); migrated in DataManagerReflection.cpp,high
+0xb0c4c0,g4r_b0c4c0,"boost::io::detail::put<char, std::char_traits<char>, std::allocator<char>, const char* const&>",x86 0xb0c4c0: boost::format alt_ostringstream formatting for const char* const& (vtable off_206A68C/off_206A6A0),high
+0xb0d570,g4r_b0d570,"boost::io::detail::put<char, std::char_traits<char>, std::allocator<char>, char* const&>",x86 0xb0d570: boost::format alt_ostringstream formatting for char* (vtable off_206A68C/off_206A6A0),high
+0xb0e610,g4r_b0e610,xmldata::GetOrCreatePrimaryEnumTable,"x86 0xb0e610: std::map<uint32_t, std::map<uint32_t, int>>::operator[] on primary global enum table dword_20D7CC4",high
+0xb110b0,g4r_b110b0,xmldata::GetOrCreateSecondaryEnumTable,"x86 0xb110b0: std::map<uint32_t, std::map<uint32_t, int>>::operator[] on secondary global enum table dword_20D7CDC",high
 0xb65e20,sub_B65E20,vox::vs::VehicleSounds3DBase_Get3DEmitterParameters,Vtable slot [3] at off_206A868 (TU20MiddlewareTypes.h); copies 28 B emitterParams (+0x04),high
 0xb65e60,sub_B65E60,vox::vs::VehicleSounds3DBase_Set3DEmitterParameters,Vtable slot [6] at off_206A868 (TU20MiddlewareTypes.h); writes 28 B emitterParams (+0x04),high
 0xb65ea0,sub_B65EA0,vox::vs::VehicleSounds3DBase_Get3DPositionState,Vtable slot [4] at off_206A868 (TU20MiddlewareTypes.h); copies 48 B positionState (+0x20),high

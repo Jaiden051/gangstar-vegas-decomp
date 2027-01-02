@@ -4517,7 +4517,7 @@ extern char g4rx_a92e90[] __asm__("g4r_a92e90");
 #define G4C_aa6390 ((int32_t (*)(int32_t))((void *)g4sym_aa6390))
 #define G4C_aa6780 ((int32_t (*)(int32_t))((void *)g4sym_aa6780))
 #define G4C_aa7ed0 ((int32_t (*)(int32_t))((void *)g4sym_aa7ed0))
-extern char g4rx_aa8140[] __asm__("g4r_aa8140");
+extern char g4rx_aa8140[] __asm__("g4w4a1_aa8140");
 #define G4C_aa8140 ((uint32_t * (*)(uint32_t *, int32_t))((void *)g4rx_aa8140))
 #define G4C_aa8ef0 ((int32_t * (*)(int32_t))((void *)g4sym_aa8ef0))
 #define G4C_aa90f0 ((int32_t (*)(int32_t))((void *)g4sym_aa90f0))

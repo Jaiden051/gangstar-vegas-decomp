@@ -11,7 +11,7 @@
 extern "C" {
 int32_t  g4r_893950(void *g4p_a1);
 uint32_t g4r_ad05f0(int32_t *g4p_a1);
-int32_t  g4r_aff5f0(uint32_t *g4p_arg0);
+int32_t  g4w4a1_aff5f0(uint32_t *g4p_arg0);
 int32_t  g4r_bb6660(char *g4p_a1);
 void     g4r_bb6b40(void *g4p_a1);
 int32_t *g4r_bbe8c0(uint32_t *g4p_a1);
@@ -678,7 +678,7 @@ void DataManagerTweakers::OnSetValue(const void *nameStr) {
 }
 
 void DataManagerTweakers::Refresh() {
-    g4r_aff5f0(reinterpret_cast<uint32_t *>(this));
+    g4w4a1_aff5f0(reinterpret_cast<uint32_t *>(this));
 }
 
 void DataManagerTweakers::VerifyLayout() {
