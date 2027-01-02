@@ -8508,7 +8508,7 @@ extern char g4rx_6fd5f0[] __asm__("g4r_6fd5f0");
 #define G4C_6fd5f0 ((int32_t (*)(int32_t))((void *)g4rx_6fd5f0))
 #define G4C_6ff9d0 ((char (*)(int32_t, int32_t))((void *)g4sym_6ff9d0))
 #define G4C_70d580 ((int32_t * (*)(void))((void *)g4sym_70d580))
-extern char g4rx_71ff00[] __asm__("g4r_71ff00");
+extern char g4rx_71ff00[] __asm__("g4w3e_71ff00");
 #define G4C_71ff00 ((int32_t (*)(int32_t))((void *)g4rx_71ff00))
 extern char g4rx_72f060[] __asm__("g4r_72f060");
 #define G4C_72f060 ((int32_t (*)(int32_t))((void *)g4rx_72f060))
@@ -8528,7 +8528,7 @@ extern char g4rx_733020[] __asm__("_ZN10SwfManager17InitializeGameSwfEv");
 #define G4C_767e40 ((int32_t * (*)(int32_t, uint32_t, char, int32_t))((void *)g4sym_767e40))
 #define G4C_76c650 ((uint32_t (*)(int32_t))((void *)g4sym_76c650))
 #define G4C_776a10 ((void * (*)(void))((void *)g4sym_776a10))
-extern char g4rx_777050[] __asm__("g4r_777050");
+extern char g4rx_777050[] __asm__("g4w3e_777050");
 #define G4C_777050 ((int32_t (*)(int32_t, int32_t))((void *)g4rx_777050))
 #define G4C_784990 ((uint32_t * (*)(uint32_t *, uint32_t *))((void *)g4sym_784990))
 #define G4C_785a60 ((int32_t (*)(int32_t))((void *)g4sym_785a60))
@@ -18723,7 +18723,7 @@ extern char g4rx_577410[] __asm__("g4r_577410");
 #define G4V_73d500 ((void *)g4sym_73d500)
 #define G4V_767e40 ((void *)g4sym_767e40)
 #define G4V_76c650 ((void *)g4sym_76c650)
-extern char g4rx_76f420[] __asm__("g4r_76f420");
+extern char g4rx_76f420[] __asm__("g4w3e_76f420");
 #define G4V_76f420 ((void *)g4rx_76f420)
 #define G4V_776a10 ((void *)g4sym_776a10)
 #define G4V_777050 ((void *)g4rx_777050)
@@ -21086,7 +21086,6 @@ void g4r_584f40(int32_t g4p_a1);
 void g4r_606780(int32_t g4p_a1, int32_t * g4p_a2, int32_t * g4p_a3, int32_t * g4p_a4, int32_t g4p_a5);
 int32_t g4r_622970();
 float * g4r_6d6350(int32_t g4p_a1, float * g4p_a2, float g4p_a3, int32_t * g4p_a4, float * g4p_a5, int32_t g4p_a6, int32_t g4p_a7);
-void g4r_716e20(int32_t g4p_a1, float g4p_a2);
 int32_t g4r_72f060();
 int32_t g4r_72f180();
 double g4r_75c010();
@@ -224224,44 +224223,6 @@ LABEL_6:
 #undef v54
 #undef v55
 #undef v56
-
-// x86 VA 0x716e20  sub_716E20  (sp fixes: )
-void g4r_716e20(int32_t g4p_a1, float g4p_a2)
-{
-  unsigned char _g4sf[48] __attribute__((aligned(16)));
-  __builtin_memset(_g4sf, 0, sizeof(_g4sf));
-  G4R_ENTER(0x716e20u);
-  int32_t a1 = g4p_a1;
-  float a2 = g4p_a2;
-  float v3;
-  float v4;
-  float v5;
-  float v6;
-  float v7;
-#define x (*(double *)(_g4sf + 0))
-#define v9 (*(double *)(_g4sf + 16))
-  x = a2 * 0.5;
-  v9 = G4C_4bcadc(x);
-  v3 = G4C_4bcaec(x);
-  v4 = v9;
-  *(_DWORD *)a1 = 0;
-  *(_DWORD *)(a1 + 4) = 0;
-  v5 = (float)(v3 * v3) + (float)(v4 * v4);
-  *(float *)(a1 + 8) = v4;
-  *(float *)(a1 + 12) = v3;
-  if ( v5 != 0.0 )
-  {
-    v6 = 1.0 / fsqrt(v5);
-    *(_DWORD *)a1 = 0;
-    *(_DWORD *)(a1 + 4) = 0;
-    v7 = (float)((float)((float)(v5 * v6) * v6) + -3.0) * (float)(v6 * -0.5);
-    *(float *)(a1 + 8) = v4 * v7;
-    *(float *)(a1 + 12) = v7 * v3;
-  }
-}
-#undef x
-#undef v9
-
 // x86 VA 0x72f060  sub_72F060  (sp fixes: )
 int32_t g4r_72f060()
 {

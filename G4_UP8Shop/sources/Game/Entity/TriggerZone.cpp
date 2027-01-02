@@ -1,4 +1,6 @@
 #include "GrapherLegacyDecls.h"
+#include "VoxLegacyDecls.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "Core/Memory/GameAllocator.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Entity/TriggerZone.h"
@@ -6,21 +8,87 @@
 #include <cfloat>
 #include <cstring>
 
-extern "C" {
-int32_t g4r_720380(float *g4p_a1);
-int32_t g4r_717de0(void *g4p_a1);
-void g4r_7189a0(void *g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
-int32_t g4r_71b880(int32_t *g4p_a1, void *g4p_a2);
-void g4r_739fa0(void *g4p_a1, void *g4p_a2);
-void g4r_7455c0(void *g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
-void g4r_71b530(uint8_t *g4p_a1);
-int32_t g4r_717d20(void *g4p_a1);
-int32_t g4r_745e00(void *g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
-int32_t g4r_73d480(void *g4p_a1, void *g4p_a2);
-uint8_t g4r_715050(void *g4p_a1, void *g4p_a2);
-}
+extern "C" uint8_t g4_rw_020d62e4[];
 
 namespace {
+
+struct W3eZoneW3AsValueRaw {
+    uint8_t data[12];
+};
+
+struct W3eZoneW3DialogParam {
+    G4CowStringSlot     key;
+    W3eZoneW3AsValueRaw value;
+};
+
+static_assert(sizeof(W3eZoneW3AsValueRaw) == 12 && alignof(W3eZoneW3AsValueRaw) == 1, "W3eZoneW3AsValueRaw layout");
+static_assert(sizeof(W3eZoneW3DialogParam) == 16 && alignof(W3eZoneW3DialogParam) == 4, "W3eZoneW3DialogParam layout");
+
+inline void InitAsValueNumber(W3eZoneW3AsValueRaw *out, double number)
+{
+    out->data[0] = 2;
+    out->data[1] = 0;
+    std::memcpy(out->data + 4, &number, sizeof(double));
+}
+
+inline void PushDialogParam(G4VectorRaw &params, const char *keyText, double numberVal)
+{
+    W3eZoneW3AsValueRaw numVal;
+    InitAsValueNumber(&numVal, numberVal);
+
+    G4CowStringSlot keyStr = { nullptr };
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&keyStr), const_cast<char *>(keyText));
+
+    W3eZoneW3DialogParam pair;
+    g4_std::string::construct_copy(&pair.key, &keyStr);
+    pair.value.data[0] = 0;
+    pair.value.data[1] = 0;
+    gameswf::ASValue::opAssign(
+        reinterpret_cast<gameswf::ASValue::Self *>(&pair.value),
+        reinterpret_cast<const gameswf::ASValue::Self *>(&numVal));
+
+    auto *finish = static_cast<W3eZoneW3DialogParam *>(params.m_finish);
+    if (finish == static_cast<W3eZoneW3DialogParam *>(params.m_endOfStorage))
+    {
+        sub_7165A0(
+            reinterpret_cast<int *>(&params),
+            static_cast<int>(reinterpret_cast<uintptr_t>(finish)),
+            static_cast<int>(reinterpret_cast<uintptr_t>(&pair)));
+    }
+    else
+    {
+        if (finish != nullptr)
+        {
+            g4_std::string::construct_copy(&finish->key, &pair.key);
+            finish->value.data[0] = 0;
+            finish->value.data[1] = 0;
+            gameswf::ASValue::opAssign(
+                reinterpret_cast<gameswf::ASValue::Self *>(&finish->value),
+                reinterpret_cast<const gameswf::ASValue::Self *>(&pair.value));
+            finish = static_cast<W3eZoneW3DialogParam *>(params.m_finish);
+        }
+        params.m_finish = finish + 1;
+    }
+
+    gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&pair.value));
+    g4_std::string::Destroy(&pair.key);
+    g4_std::string::Destroy(&keyStr);
+    gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&numVal));
+}
+
+inline void DestroyDialogParams(G4VectorRaw &params)
+{
+    auto *cur = static_cast<W3eZoneW3DialogParam *>(params.m_start);
+    auto *end = static_cast<W3eZoneW3DialogParam *>(params.m_finish);
+    while (cur != end)
+    {
+        gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&cur->value));
+        g4_std::string::Destroy(&cur->key);
+        ++cur;
+    }
+    if (params.m_start != nullptr)
+        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(params.m_start)));
+}
 
 inline int *GetSingleton20D5240()
 {
@@ -42,6 +110,131 @@ inline int *GetSingleton20D6140()
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_780640), &dword_20D6140, &unk_20D1280);
     }
     return (byte_20D6144 == 0) ? reinterpret_cast<int *>(&dword_20D6140) : nullptr;
+}
+
+inline int *GetGameObjectManager()
+{
+    if (byte_20D4A50 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4A50)) != 0)
+    {
+        sub_5B3AF0(&dword_20D4A60);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4A50));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_5ABAF0), &dword_20D4A60, &unk_20D1280);
+    }
+    return (byte_20D4A64 == 0) ? reinterpret_cast<int *>(&dword_20D4A60) : nullptr;
+}
+
+inline uint8_t *GetGpsManager()
+{
+    if (byte_20D6390 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D6390)) != 0)
+    {
+        sub_7ADD70(&dword_20D63A0);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D6390));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_7ACFB0), &dword_20D63A0, &unk_20D1280);
+    }
+    return (byte_20D63A4 == 0) ? reinterpret_cast<uint8_t *>(&dword_20D63A0) : nullptr;
+}
+
+inline int *GetDialogManager()
+{
+    if (byte_20D5D70 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5D70)) != 0)
+    {
+        sub_785A60(static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D5D78)));
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5D70));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_785B80), &dword_20D5D78, &unk_20D1280);
+    }
+    return (byte_20D5D7C == 0) ? reinterpret_cast<int *>(&dword_20D5D78) : nullptr;
+}
+
+inline void *GetMenuEventManager()
+{
+    if (byte_20D2B90 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2B90)) != 0)
+    {
+        sub_793360(&unk_20D2B98);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2B90));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_77D630), &unk_20D2B98, &unk_20D1280);
+    }
+    return (byte_20D2B9C == 0) ? &unk_20D2B98 : nullptr;
+}
+
+inline int *GetHudManager()
+{
+    if (byte_20D4980 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4980)) != 0)
+    {
+        sub_82DAB0(&dword_20D49A0);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4980));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_835490), &dword_20D49A0, &unk_20D1280);
+    }
+    return (byte_20D49A8 == 0) ? reinterpret_cast<int *>(&dword_20D49A0) : nullptr;
+}
+
+inline int GetAudioManager()
+{
+    if (byte_20D4AB0 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4AB0)) != 0)
+    {
+        sub_ADB4E0(&dword_20D4AC0);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4AB0));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_ADA1E0), &dword_20D4AC0, &unk_20D1280);
+    }
+    return (byte_20D4AC4 == 0) ? static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D4AC0)) : 0;
+}
+
+inline int *GetSingleton20D5500()
+{
+    if (byte_20D54E0 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D54E0)) != 0)
+    {
+        sub_51DC30(&unk_20D5500);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D54E0));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_4EEA60), &unk_20D5500, &unk_20D1280);
+    }
+    return (byte_20D5514 == 0) ? reinterpret_cast<int *>(&unk_20D5500) : nullptr;
+}
+
+inline void EnsureGlobalState20D3300()
+{
+    if (byte_20D32F8 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D32F8)) != 0)
+    {
+        sub_A728F0(&byte_20D3300);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D32F8));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_545B10), &byte_20D3300, &unk_20D1280);
+    }
+}
+
+inline void FireGrapherEvent(const char *eventName, G4ActorContext &actorCtx)
+{
+    if (byte_20D5B50 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5B50)) != 0)
+        sub_715300();
+    grapher::ActorManager::FireManualEvent(
+        reinterpret_cast<grapher::ActorManager::Self *>(&unk_20D5B60),
+        eventName,
+        reinterpret_cast<grapher::ActorContext::Self *>(&actorCtx));
+}
+
+inline void UpdateZoneBoundsAndInvTransform(TriggerZone *zone)
+{
+    const G4Vec3f pos = zone->GetPosition();
+    const float halfX = zone->m_dimensions.x * 0.5f;
+    const float halfY = zone->m_dimensions.y * 0.5f;
+    const float dimZ = zone->m_dimensions.z;
+
+    zone->m_worldBounds.minEdge = { pos.x - halfX, pos.y - halfY, pos.z };
+    zone->m_worldBounds.maxEdge = { pos.x + halfX, pos.y + halfY, pos.z + dimZ };
+    zone->m_outerBounds.minEdge = { -halfX, -halfY, 0.0f };
+    zone->m_outerBounds.maxEdge = { halfX, halfY, dimZ };
+
+    const G4Quatf &rot = zone->GetRotation();
+    G4Vec3f posForMat = zone->GetPosition();
+    G4Vec3f unitScale = { 1.0f, 1.0f, 1.0f };
+    G4Mat4f invMat;
+    sub_7178C0(&invMat.m[0], &posForMat.x, const_cast<float *>(&rot.x), &unitScale.x);
+    zone->m_invTransform = invMat;
+}
+
+inline void ResetPlayerInputAfterMenuEvent()
+{
+    const int player = sub_8F0680();
+    sub_984000(player);
+    auto *playerPtr = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_8F0680()));
+    sub_984110(sub_8F0680() + 2912, playerPtr);
 }
 
 struct RealEstateZoneTailCheck : public RealEstateZone {
@@ -260,16 +453,42 @@ void TriggerZone::grabSceneNode(bool load)
     m_isVisualLoaded = false;
 }
 
-// [25] Binary VA: 0x720380 (g4r_720380)
+// [25] Binary VA: 0x720380
 void TriggerZone::enable()
 {
-    g4r_720380(reinterpret_cast<float *>(this));
+    BaseObject::enable();
+
+    void *sceneNode = GetGlitchSceneNode();
+    const bool hasRenderFlags =
+        (sceneNode != nullptr)
+        && ((*reinterpret_cast<uint32_t *>(static_cast<uint8_t *>(sceneNode) + 244u) & 0x18u) == 0x18u);
+    const uint32_t zoneType = hasRenderFlags ? 0u : 1u;
+
+    setType(zoneType);
+    int *objMgr = GetGameObjectManager();
+    G4_VCALL<void>(objMgr, 8, this);
+    sub_5B4460(GetGameObjectManager(), this, static_cast<int>(zoneType));
+
+    if (m_isGPSEnabled)
+    {
+        const int player = sub_8F0680();
+        const uint8_t gpsFlag = static_cast<uint8_t>(sub_8F0FC0(player, 1u));
+        sub_7AC130(
+            static_cast<int>(reinterpret_cast<uintptr_t>(GetGpsManager())),
+            1u,
+            static_cast<int>(reinterpret_cast<uintptr_t>(this)),
+            static_cast<char>(gpsFlag));
+    }
+
+    UpdateZoneBoundsAndInvTransform(this);
 }
 
-// [26] Binary VA: 0x717de0 (g4r_717de0)
+// [26] Binary VA: 0x717de0
 void TriggerZone::disable()
 {
-    g4r_717de0(this);
+    LevelObject::disable();
+    if (m_isGPSEnabled)
+        sub_7ACF50(GetGpsManager(), 1u);
 }
 
 // Binary VA: 0x76fb50 (shared helper for sret NRVO + legacy sub_76FB50 bridge)
@@ -316,24 +535,52 @@ G4ListRaw TriggerZone::GetSubMapIds() const
     return result;
 }
 
-// [91] Binary VA: 0x7189a0 (g4r_7189a0) + sec -460 thunk (0x718990)
+// [91] Binary VA: 0x7189a0 + sec -460 thunk (0x718990)
 void TriggerZone::OnMenuEvent(int32_t eventId, int32_t param)
 {
-    g4r_7189a0(this, eventId, param);
+    (void)eventId;
+    if (param == 1)
+    {
+        auto *player = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_8F0680()));
+        const int vehicle = G4_VCALL<int>(player, 456);
+        const bool playerInControllableVehicle =
+            (vehicle != 0)
+            && ((player[468] & 0x100u) != 0u)
+            && (static_cast<int32_t>(player[468]) >= 0)
+            && ((player[469] & 1u) == 0u)
+            && ((player[469] & 4u) == 0u);
+
+        if (playerInControllableVehicle)
+        {
+            const int playerVehicle = G4_VCALL<int>(sub_8F0680(), 456);
+            G4_VCALL<void>(playerVehicle, 76);
+        }
+        else
+        {
+            const auto *playerBytes = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(sub_8F0680()));
+            if (playerBytes[3201] == 0 && playerBytes[3202] == 0 && sub_9873E0(sub_8F0680()))
+                G4_VCALL<void>(sub_8F0680(), 76);
+            ResetPlayerInputAfterMenuEvent();
+        }
+
+        auto *playerObj = reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(sub_8F0680()));
+        if (Entered(playerObj))
+            FireGrapherEvent(m_onEnter.data, m_actorContext);
+    }
+    m_flag2B3 = false;
 }
 
-// [92] Binary VA: 0x75d750 (kept intact in TU09)
+// [92] Binary VA: 0x75d750 (kept intact in WorldZonesImpl.cpp)
 void TriggerZone::LoadVisual()
 {
     sub_75D750(this);
 }
 
-// [93] Binary VA: 0x71b880 (g4r_71b880)
+// [93] Binary VA: 0x71b880
 void TriggerZone::moveTo(LevelObject *target)
 {
-    g4r_71b880(
-        reinterpret_cast<int32_t *>(this),
-        target);
+    LevelObject::moveTo(static_cast<GameObjectInterface *>(target));
+    UpdateZoneBoundsAndInvTransform(this);
 }
 
 // [94] Binary VA: 0x774320
@@ -350,12 +597,11 @@ bool TriggerZone::Exited(LevelObject *obj)
     return true;
 }
 
-// [96] Binary VA: 0x739fa0 (g4r_739fa0)
+// [96] Binary VA: 0x739fa0
 void TriggerZone::JustEntered(LevelObject *obj)
 {
-    g4r_739fa0(
-        this,
-        obj);
+    if (!m_flag2B0 && obj == reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(sub_8F0680())))
+        sub_739DA0(reinterpret_cast<int *>(this));
 }
 
 // [97] Binary VA: 0x73eb80
@@ -512,22 +758,156 @@ int32_t RealEstateZone::GetMapIdx() const
     return m_propertyOid;
 }
 
-// [91] Binary VA: 0x7455c0 (g4r_7455c0) + sec -460 thunk (0x7455b0)
+// [91] Binary VA: 0x7455c0 + sec -460 thunk (0x7455b0)
 void RealEstateZone::OnMenuEvent(int32_t eventId, int32_t param)
 {
-    g4r_7455c0(this, eventId, param);
+    if (eventId == 13)
+    {
+        const int32_t mapIdx = GetMapIdx();
+        const int property = sub_786240(GetSingleton20D6140(), mapIdx);
+        if (property == 0)
+        {
+            m_flag2B3 = false;
+            m_flag2D4 = false;
+            return;
+        }
+
+        const int districtId = sub_786CE0(property);
+        const int propertyInfo = sub_786100(GetSingleton20D6140(), districtId);
+        if (propertyInfo == 0)
+        {
+            m_flag2B3 = false;
+            m_flag2D4 = false;
+            return;
+        }
+
+        G4VectorRaw dialogParams = { nullptr, nullptr, nullptr };
+        PushDialogParam(dialogParams, "propertyID", static_cast<double>(GetMapIdx()));
+
+        W3eZoneW3AsValueRaw iconValue;
+        InitAsValueNumber(&iconValue, static_cast<double>(getMapIcon()));
+
+        G4CowStringSlot emptyCategory = { nullptr };
+        G4CowStringSlot descStr = { nullptr };
+        G4CowStringSlot titleStr = { nullptr };
+        g4_std::string::construct_from_cstr(
+            reinterpret_cast<uint32_t *>(&emptyCategory),
+            reinterpret_cast<char *>(&unk_1B15112));
+        sub_786AA0(reinterpret_cast<uint32_t *>(&descStr), propertyInfo);
+        sub_786A00(reinterpret_cast<uint32_t *>(&titleStr), propertyInfo);
+
+        sub_7E2D40(
+            GetDialogManager(),
+            reinterpret_cast<uint8_t *>(const_cast<char *>("RealEstateDialog")),
+            static_cast<int>(reinterpret_cast<uintptr_t>(&titleStr)),
+            static_cast<int>(reinterpret_cast<uintptr_t>(&descStr)),
+            static_cast<int>(reinterpret_cast<uintptr_t>(&emptyCategory)),
+            1,
+            reinterpret_cast<gameswf::ASValue::Self *>(&iconValue),
+            static_cast<int>(reinterpret_cast<uintptr_t>(&dialogParams)),
+            0);
+
+        g4_std::string::Destroy(&titleStr);
+        g4_std::string::Destroy(&descStr);
+        g4_std::string::Destroy(&emptyCategory);
+        gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&iconValue));
+
+        sub_793820(GetMenuEventManager(), static_cast<menu::menuEventMgr::MenuEventHandler *>(this));
+        m_flag2D4 = true;
+        DestroyDialogParams(dialogParams);
+        return;
+    }
+
+    if (param == 10)
+    {
+        auto *playerObj = reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(sub_8F0680()));
+        if (Entered(playerObj))
+            FireGrapherEvent(m_onEnter.data, m_actorContext);
+
+        const int32_t mapIdx = GetMapIdx();
+        char *screenName = *reinterpret_cast<char **>(static_cast<uintptr_t>(dword_20D92F0 + 248u));
+        auto *menuMgr = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_656420()));
+        sub_7A08C0(menuMgr, screenName, 1, mapIdx, -1, -1);
+        sub_738620(static_cast<int>(reinterpret_cast<uintptr_t>(this)));
+    }
+    else if (param == 11)
+    {
+        auto *playerObj = reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(sub_8F0680()));
+        if (Entered(playerObj))
+            FireGrapherEvent(m_onEnter.data, m_actorContext);
+
+        const int32_t mapIdx = GetMapIdx();
+        const int property = sub_786240(GetSingleton20D6140(), mapIdx);
+        if (property != 0)
+        {
+            const int districtId = sub_786CE0(property);
+            char *screenName = *reinterpret_cast<char **>(static_cast<uintptr_t>(dword_20D92F0 + 224u));
+            auto *menuMgr = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_656420()));
+            sub_7A08C0(menuMgr, screenName, 1, districtId, -1, -1);
+        }
+    }
+
+    m_flag2B3 = false;
+    if (unk_20D1869[0] != 0)
+        sub_51DED0(static_cast<int>(reinterpret_cast<uintptr_t>(GetSingleton20D5500())));
+    m_flag2D4 = false;
 }
 
-// [92] Binary VA: 0x75db30 (kept intact in TU09)
+// [92] Binary VA: 0x75db30 (kept intact in WorldZonesImpl.cpp)
 void RealEstateZone::LoadVisual()
 {
     sub_75DB30(this);
 }
 
-// [98] Binary VA: 0x71b530 (g4r_71b530)
+// [98] Binary VA: 0x71b530
 void RealEstateZone::SetAsCurrentTriggerButton()
 {
-    g4r_71b530(reinterpret_cast<uint8_t *>(this));
+    if (m_flag2D4)
+    {
+        m_flag2D4 = false;
+        return;
+    }
+
+    const int32_t mapIdx = GetMapIdx();
+    const int property = sub_786240(GetSingleton20D6140(), mapIdx);
+    if (property == 0)
+        return;
+
+    G4VectorRaw dialogParams = { nullptr, nullptr, nullptr };
+    W3eZoneW3AsValueRaw iconValue;
+    InitAsValueNumber(&iconValue, static_cast<double>(getMapIcon()));
+
+    G4CowStringSlot categoryStr = { nullptr };
+    G4CowStringSlot descStr = { nullptr };
+    G4CowStringSlot titleStr = { nullptr };
+    g4_std::string::construct_from_cstr(
+        reinterpret_cast<uint32_t *>(&categoryStr),
+        const_cast<char *>(sub_786D60(property)));
+    g4_std::string::construct_from_cstr(
+        reinterpret_cast<uint32_t *>(&descStr),
+        const_cast<char *>(sub_786D10(property)));
+    g4_std::string::construct_from_cstr(
+        reinterpret_cast<uint32_t *>(&titleStr),
+        const_cast<char *>(sub_786D10(property)));
+
+    sub_7E2D40(
+        GetDialogManager(),
+        reinterpret_cast<uint8_t *>(const_cast<char *>("MissionZoneEnterDialog")),
+        static_cast<int>(reinterpret_cast<uintptr_t>(&titleStr)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(&descStr)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(&categoryStr)),
+        0,
+        reinterpret_cast<gameswf::ASValue::Self *>(&iconValue),
+        static_cast<int>(reinterpret_cast<uintptr_t>(&dialogParams)),
+        0);
+
+    g4_std::string::Destroy(&titleStr);
+    g4_std::string::Destroy(&descStr);
+    g4_std::string::Destroy(&categoryStr);
+    gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&iconValue));
+    DestroyDialogParams(dialogParams);
+
+    sub_793820(GetMenuEventManager(), static_cast<menu::menuEventMgr::MenuEventHandler *>(this));
 }
 
 // ============================================================================
@@ -614,10 +994,12 @@ void MissionZone::enable()
     TriggerZone::enable();
 }
 
-// [26] Binary VA: 0x717d20 (g4r_717d20)
+// [26] Binary VA: 0x717d20
 void MissionZone::disable()
 {
-    g4r_717d20(this);
+    LevelObject::disable();
+    if (m_isGPSEnabled)
+        sub_7ACF50(GetGpsManager(), 1u);
 }
 
 // [49] Binary VA: 0x714f10
@@ -634,26 +1016,178 @@ bool MissionZone::IsSubMapId() const
     return false;
 }
 
-// [91] Binary VA: 0x745e00 (g4r_745e00) + sec -460 thunk (0x745df0)
+// [91] Binary VA: 0x745e00 + sec -460 thunk (0x745df0)
 void MissionZone::OnMenuEvent(int32_t eventId, int32_t param)
 {
-    g4r_745e00(this, eventId, param);
+    if (eventId != 13)
+    {
+        EnsureGlobalState20D3300();
+        byte_20D3368 = g4_rw_020d62e4[4];
+
+        bool missionStarted = false;
+        if (param == 1)
+        {
+            sub_AB5090(0.0L, GetAudioManager());
+            const int32_t missionId = GetMapIdx();
+            if (sub_632470(static_cast<int>(reinterpret_cast<uintptr_t>(sub_655F30())), missionId) <= 0)
+            {
+                sub_73A240(reinterpret_cast<uint32_t *>(this), sub_8F0680());
+                missionStarted = true;
+            }
+            else
+            {
+                const int32_t retryMissionId = GetMapIdx();
+                auto *menuMgr = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_656420()));
+                sub_7A0E90(menuMgr, retryMissionId, 0, static_cast<int>(reinterpret_cast<uintptr_t>(this)));
+            }
+        }
+        else if (param == 9)
+        {
+            const int32_t missionId = GetMapIdx();
+            char *screenName = *reinterpret_cast<char **>(static_cast<uintptr_t>(dword_20D92F0 + 128u));
+            auto *menuMgr = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_656420()));
+            sub_7A08C0(menuMgr, screenName, 1, missionId, -1, -1);
+        }
+        else if (param == 0)
+        {
+            sub_82E600(reinterpret_cast<uint32_t *>(GetHudManager()));
+        }
+
+        m_flag2B3 = false;
+        if (unk_20D1869[0] != 0)
+        {
+            sub_51DED0(static_cast<int>(reinterpret_cast<uintptr_t>(GetSingleton20D5500())));
+            if (missionStarted)
+            {
+                const int32_t missionTitleId =
+                    *reinterpret_cast<int32_t *>(dword_20D9970 + 164 * GetMapIdx() + 12);
+                auto *trackerObj = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_4EBBF0(0xCu, 1)));
+                sub_63BDC0(trackerObj);
+                sub_51DCA0(GetSingleton20D5500(), static_cast<int>(reinterpret_cast<uintptr_t>(trackerObj)));
+                sub_630B40(static_cast<int>(reinterpret_cast<uintptr_t>(trackerObj)), missionTitleId);
+            }
+            else
+            {
+                sub_7B8F10(GetDialogManager(), -1, -1);
+            }
+        }
+        else if (!missionStarted)
+        {
+            sub_7B8F10(GetDialogManager(), -1, -1);
+        }
+        m_skipNextTriggerDialog = false;
+    }
+    else
+    {
+        const int player = sub_8F0680();
+        if (G4_VCALL<uint8_t>(player, 208) != 0)
+        {
+            sub_7B8F10(GetDialogManager(), -1, -1);
+        }
+        else
+        {
+            EnsureGlobalState20D3300();
+            g4_rw_020d62e4[4] = byte_20D3368;
+            byte_20D3368 = 1;
+
+            const char *descText = "Invalid String";
+            const char *titleText = "Invalid String";
+            const char *categoryText = "Invalid String";
+
+            if (m_missionOid >= 0 && static_cast<uint32_t>(m_missionOid) < static_cast<uint32_t>(dword_20D9980))
+            {
+                int32_t categoryStrId = -1;
+                const auto *entry = reinterpret_cast<const uint32_t *>(dword_20D9970 + 164 * m_missionOid);
+                const int32_t titleStrId = static_cast<int32_t>(entry[4]);
+                const int32_t descStrId = static_cast<int32_t>(entry[3]);
+                const int32_t categoryIdx = static_cast<int32_t>(entry[2]);
+                if (categoryIdx >= 0 && static_cast<uint32_t>(categoryIdx) < static_cast<uint32_t>(dword_20D9A20))
+                    categoryStrId = *reinterpret_cast<int32_t *>(dword_20D9A10 + 32 * categoryIdx + 8);
+                auto *locMgr = *reinterpret_cast<uint32_t **>(static_cast<uintptr_t>(dword_20DDDC0 + 864u));
+                descText = sub_AC5E50(locMgr, descStrId);
+                titleText = sub_AC5E50(locMgr, titleStrId);
+                categoryText = sub_AC5E50(locMgr, categoryStrId);
+            }
+
+            G4VectorRaw dialogParams = { nullptr, nullptr, nullptr };
+            PushDialogParam(dialogParams, "missionID", static_cast<double>(GetMapIdx()));
+
+            sub_7B8F10(GetDialogManager(), -1, -1);
+
+            if (param == 14)
+            {
+                sub_AC4910(0.0L, GetAudioManager(), 4, 0.0f);
+                sub_82A420(GetHudManager(), 1, 0);
+                sub_82AAB0(GetHudManager());
+
+                uint32_t emitterHandle[14] = {};
+                constexpr int kMenuPauseFadeBits = 1028443341; // 0x3d4ccccd (0.05f)
+                sub_AC4FE0(
+                    reinterpret_cast<vox::EmitterHandle::Self *>(emitterHandle),
+                    reinterpret_cast<const void *>(static_cast<uintptr_t>(GetAudioManager())),
+                    reinterpret_cast<glf::Self *>(const_cast<char *>("menu_pause")),
+                    kMenuPauseFadeBits);
+                vox::EmitterHandle::Destroy(reinterpret_cast<vox::EmitterHandle::Self *>(emitterHandle));
+
+                const int32_t missionId = GetMapIdx();
+                char *screenName = *reinterpret_cast<char **>(static_cast<uintptr_t>(dword_20D92F0 + 200u));
+                auto *menuMgr = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_656420()));
+                sub_7A08C0(menuMgr, screenName, 1, missionId, -1, -1);
+            }
+            else
+            {
+                W3eZoneW3AsValueRaw iconValue;
+                InitAsValueNumber(&iconValue, static_cast<double>(getMapIcon()));
+
+                G4CowStringSlot categoryStr = { nullptr };
+                G4CowStringSlot descStr = { nullptr };
+                G4CowStringSlot titleStr = { nullptr };
+                g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&categoryStr), const_cast<char *>(categoryText));
+                g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&descStr), const_cast<char *>(descText));
+                g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&titleStr), const_cast<char *>(titleText));
+
+                sub_7E2D40(
+                    GetDialogManager(),
+                    reinterpret_cast<uint8_t *>(const_cast<char *>("MissionStartDialog")),
+                    static_cast<int>(reinterpret_cast<uintptr_t>(&titleStr)),
+                    static_cast<int>(reinterpret_cast<uintptr_t>(&descStr)),
+                    static_cast<int>(reinterpret_cast<uintptr_t>(&categoryStr)),
+                    1,
+                    reinterpret_cast<gameswf::ASValue::Self *>(&iconValue),
+                    static_cast<int>(reinterpret_cast<uintptr_t>(&dialogParams)),
+                    0);
+
+                g4_std::string::Destroy(&titleStr);
+                g4_std::string::Destroy(&descStr);
+                g4_std::string::Destroy(&categoryStr);
+                gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&iconValue));
+
+                sub_793820(GetMenuEventManager(), static_cast<menu::menuEventMgr::MenuEventHandler *>(this));
+            }
+
+            m_skipNextTriggerDialog = true;
+            sub_7163C0(reinterpret_cast<int *>(&dialogParams));
+        }
+    }
+
+    ResetPlayerInputAfterMenuEvent();
 }
 
-// [94] Binary VA: 0x73d480 (g4r_73d480)
+// [94] Binary VA: 0x73d480
 bool MissionZone::Entered(LevelObject *obj)
 {
-    return g4r_73d480(
-        this,
-        obj) != 0;
+    if (obj != reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(sub_8F0680())))
+        return false;
+
+    if (m_missionOid >= 0 && static_cast<uint32_t>(m_missionOid) < static_cast<uint32_t>(dword_20D9980))
+        sub_64F5D0(static_cast<int>(reinterpret_cast<uintptr_t>(sub_655F30())), m_missionOid);
+    return true;
 }
 
-// [95] Binary VA: 0x715050 (g4r_715050)
+// [95] Binary VA: 0x715050
 bool MissionZone::Exited(LevelObject *obj)
 {
-    return g4r_715050(
-        this,
-        obj) != 0;
+    return obj == reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(sub_8F0680()));
 }
 
 // [97] Binary VA: 0x73fed0 (kept intact in TU09)

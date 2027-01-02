@@ -1,3 +1,6 @@
+// Spawn point & spawn zone world entities: RespawnPoint, ShopSpawnPoint,
+// SpawnPoint, ParkedSpawnPoint, RoadBlockSpawnPoint, SpawnZone.
+
 #include "Core/Utils/DecompTypes.h"
 #include "Game/CoreStates/PropertyAndPhysicsQuery.h"
 #include "Game/Spawn/SpawnEntities.h"
@@ -9,9 +12,15 @@
 namespace {
 
 template <typename Base>
-struct TailProbe : public Base {
+struct W3eSpawnW4TailProbe : public Base {
     uint8_t tailByte;
 };
+
+constexpr float kDebugSphereRadiusCm = 25.0f;
+constexpr int32_t kShopSpawnPointDebugColor = -12124316;       // 0xFF46FF64 (ARGB)
+constexpr int32_t kParkedSpawnPointDebugColor = -12124241;     // 0xFF46FFAF (ARGB)
+constexpr int32_t kRoadBlockSpawnPointDebugColor = -47516;     // 0xFFFF4664 (ARGB)
+constexpr int32_t kSpawnZoneDebugColor = -10184961;            // 0xFF6496FF (ARGB)
 
 inline void AddVec3Property(XmlMap *obj, const char *propName, uint32_t offset)
 {
@@ -56,6 +65,26 @@ inline int *GetGameObjectManagerSingleton()
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_5ABAF0), &dword_20D4A60, &unk_20D1280);
     }
     return (byte_20D4A64 == 0) ? reinterpret_cast<int *>(&dword_20D4A60) : nullptr;
+}
+
+inline bool IsCowStringNonEmpty(const G4CowStringSlot &str)
+{
+    return *reinterpret_cast<const uint32_t *>(str.data - 12) != 0;
+}
+
+inline bool MatchesRttiHierarchy(void *obj, const void *targetRtti)
+{
+    if (obj == nullptr)
+        return false;
+    auto *rtti = reinterpret_cast<const void *const *>(
+        static_cast<uintptr_t>(G4_VCALL<uint32_t>(obj, 16)));
+    while (rtti != nullptr)
+    {
+        if (rtti == targetRtti)
+            return true;
+        rtti = static_cast<const void *const *>(rtti[1]);
+    }
+    return false;
 }
 
 } // namespace
@@ -151,7 +180,7 @@ const void *ShopSpawnPoint::GetRtti() const
 void ShopSpawnPoint::DBG_Draw()
 {
     G4Vec3f pos = GetPosition();
-    sub_62DC90(&pos.x, 0.0f, 25.0f, -12124316);
+    sub_62DC90(&pos.x, 0.0f, kDebugSphereRadiusCm, kShopSpawnPointDebugColor);
 }
 
 // ============================================================================
@@ -241,7 +270,7 @@ const void *ParkedSpawnPoint::GetRtti() const
 void ParkedSpawnPoint::DBG_Draw()
 {
     G4Vec3f pos = GetPosition();
-    sub_62DC90(&pos.x, 0.0f, 25.0f, -12124241);
+    sub_62DC90(&pos.x, 0.0f, kDebugSphereRadiusCm, kParkedSpawnPointDebugColor);
 }
 
 // ============================================================================
@@ -274,8 +303,8 @@ void RoadBlockSpawnPoint::DeclareProperties()
 // Binary VA: 0x766d90 (D1) / 0x766350 (D0), thunks -12: 0x766d80 / 0x766340
 RoadBlockSpawnPoint::~RoadBlockSpawnPoint()
 {
-    uint32_t *begin = reinterpret_cast<uint32_t *>(m_spawnedHandles.m_start);
-    uint32_t *end = reinterpret_cast<uint32_t *>(m_spawnedHandles.m_finish);
+    auto *begin = reinterpret_cast<uint32_t *>(m_spawnedHandles.m_start);
+    auto *end = reinterpret_cast<uint32_t *>(m_spawnedHandles.m_finish);
     for (uint32_t *it = begin; it != end; ++it)
         sub_5F76C0(it, 0);
     if (begin != nullptr)
@@ -297,7 +326,7 @@ const void *RoadBlockSpawnPoint::GetRtti() const
 void RoadBlockSpawnPoint::DBG_Draw()
 {
     G4Vec3f pos = GetPosition();
-    sub_62DC90(&pos.x, 0.0f, 25.0f, -47516);
+    sub_62DC90(&pos.x, 0.0f, kDebugSphereRadiusCm, kRoadBlockSpawnPointDebugColor);
 }
 
 // ============================================================================
@@ -308,7 +337,7 @@ void SpawnZone::VerifyLayout()
 {
     static_assert(sizeof(SpawnZone) == 0xf8, "SpawnZone size mismatch");
     static_assert(alignof(SpawnZone) == 4, "SpawnZone align mismatch");
-    static_assert(offsetof(TailProbe<SpawnZone>, tailByte) == 0xf5, "SpawnZone dsize != 0xf5 (tail pad!)");
+    static_assert(offsetof(W3eSpawnW4TailProbe<SpawnZone>, tailByte) == 0xf5, "SpawnZone dsize != 0xf5 (tail pad!)");
     static_assert(offsetof(SpawnZone, m_dimensions) == 0x60, "SpawnZone::m_dimensions");
     static_assert(offsetof(SpawnZone, m_filter) == 0x6c, "SpawnZone::m_filter");
     static_assert(offsetof(SpawnZone, m_spawnType) == 0x70, "SpawnZone::m_spawnType");
@@ -347,7 +376,8 @@ SpawnZone::SpawnZone(const char *className)
     m_invTransform.m[10] = 1.0f;
     m_invTransform.m[15] = 1.0f;
 
-    uint32_t *node = reinterpret_cast<uint32_t *>(opNew(0xCu));
+    // Register this SpawnZone into the global std::list<SpawnZone*> rooted at dword_20D6200.
+    auto *node = reinterpret_cast<uint32_t *>(opNew(0xCu));
     if (node != nullptr)
         reinterpret_cast<void **>(node)[2] = this;
     sub_1901920(node, &dword_20D6200);
@@ -381,24 +411,24 @@ void SpawnZone::PostLoadProperties()
 
     G4Vec3f pos2 = GetPosition();
     const G4Quatf &rot = GetRotation();
-    float scale[3] = { 1.0f, 1.0f, 1.0f };
-    G4Mat4f mat;
+    float unitScale[3] = { 1.0f, 1.0f, 1.0f };
+    G4Mat4f invMat{};
     sub_7178C0(
-        mat.m,
+        invMat.m,
         &pos2.x,
         const_cast<float *>(&rot.x),
-        scale);
-    m_invTransform = mat;
+        unitScale);
+    m_invTransform = invMat;
 }
 
 // Binary VA: 0x71c7b0 (D1) / 0x71cba0 (D0), thunks -12: 0x71c7a0 / 0x71cb90
 SpawnZone::~SpawnZone()
 {
-    uint32_t *sentinel = reinterpret_cast<uint32_t *>(&dword_20D6200);
-    uint32_t *node = reinterpret_cast<uint32_t *>(dword_20D6200);
+    auto *sentinel = reinterpret_cast<uint32_t *>(&dword_20D6200);
+    auto *node = reinterpret_cast<uint32_t *>(dword_20D6200);
     while (node != sentinel)
     {
-        uint32_t *next = reinterpret_cast<uint32_t *>(node[0]);
+        auto *next = reinterpret_cast<uint32_t *>(node[0]);
         if (reinterpret_cast<void **>(node)[2] == this)
         {
             sub_1901940(node);
@@ -423,39 +453,25 @@ const void *SpawnZone::GetRtti() const
 // Binary VA: 0x717830
 void SpawnZone::DBG_Draw()
 {
-    float mat[19];
-    std::memset(mat, 0, 0x40u);
-    mat[0] = 1.0f;
-    mat[5] = 1.0f;
-    mat[10] = 1.0f;
-    mat[15] = 1.0f;
-    sub_715740(m_invTransform.m, mat);
-    sub_62B870(&m_worldBounds.minEdge.x, -10184961, mat);
+    G4Mat4f worldMat{};
+    worldMat.m[0] = 1.0f;
+    worldMat.m[5] = 1.0f;
+    worldMat.m[10] = 1.0f;
+    worldMat.m[15] = 1.0f;
+    sub_715740(m_invTransform.m, worldMat.m);
+    sub_62B870(&m_worldBounds.minEdge.x, kSpawnZoneDebugColor, worldMat.m);
 }
 
 // Binary VA: 0x71be70
 void SpawnZone::PostLoad()
 {
-    char *pathName = m_customPath.data;
-    if (*reinterpret_cast<const int *>(pathName - 12) == 0)
+    if (!IsCowStringNonEmpty(m_customPath))
         return;
 
-    int *obj = reinterpret_cast<int *>(sub_5C8D90(GetGameObjectManagerSingleton(), pathName, 0));
-    void *resolved = nullptr;
-    if (obj != nullptr)
-    {
-        int *rtti = reinterpret_cast<int *>(G4_VCALL<int>(obj, 16));
-        while (rtti != nullptr)
-        {
-            if (rtti == reinterpret_cast<int *>(&dword_20D70A4))
-            {
-                resolved = obj;
-                break;
-            }
-            rtti = reinterpret_cast<int *>(rtti[1]);
-        }
-    }
-    m_customPathPtr = resolved;
+    void *foundObj = reinterpret_cast<void *>(
+        static_cast<uintptr_t>(sub_5C8D90(GetGameObjectManagerSingleton(), m_customPath.data, 0)));
+    // Resolve customPath only if the named GameObject derives from Path (RTTI dword_20D70A4).
+    m_customPathPtr = MatchesRttiHierarchy(foundObj, &dword_20D70A4) ? foundObj : nullptr;
 }
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===

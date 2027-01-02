@@ -2,18 +2,36 @@
 #include "havok/HavokPhysicsLegacyDecls.h"
 #include "Game/Physics/PhysicsCollisionAndListeners.h"
 
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 
 extern "C" uint8_t g4r_5e6550(const void *g4p_a1);
-extern "C" void g4r_6586b0(const void *g4p_a1, const void *g4p_a2, void *g4p_a3);
-extern "C" int32_t g4r_672250(uint32_t *g4p_a1, void *g4p_a2);
-extern "C" void g4r_68a550(void *g4p_a1);
-extern "C" int32_t g4r_68b640(void *g4p_a1, const void *g4p_a2);
-extern "C" int32_t g4r_6aa960(uint32_t **g4p_a1);
+
+extern "C" {
+extern const uint32_t dword_1C82100[15];
+extern uint8_t unk_20308C0[];
+extern uint8_t unk_2030974[];
+} // extern "C"
 
 namespace {
+
+template <typename OutPtr, typename... Args>
+inline void VCallSret(OutPtr out, const void *obj, size_t byteOffset, Args... args)
+{
+    const uintptr_t vtbl = *reinterpret_cast<const uintptr_t *>(obj);
+    using Fn = void (*)(OutPtr, const void *, Args...);
+    (*reinterpret_cast<const Fn *>(vtbl + byteOffset))(out, obj, args...);
+}
+
+void *hkRouterAlloc(int32_t size)
+{
+    const uintptr_t addr = reinterpret_cast<uintptr_t>(
+        _emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
+    uint32_t *const heap = *reinterpret_cast<uint32_t **>(*reinterpret_cast<uint32_t *>(addr) + 44);
+    return G4_VCALL<void *>(heap, 8, size);
+}
 
 void hkRouterFree(void *ptr, int32_t size)
 {
@@ -23,6 +41,108 @@ void hkRouterFree(void *ptr, int32_t size)
         _emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
     uint32_t *const heap = *reinterpret_cast<uint32_t **>(*reinterpret_cast<uint32_t *>(addr) + 44);
     G4_VCALL<void>(heap, 12, ptr, size);
+}
+
+void hkAddReference(void *refObj)
+{
+    auto *const bytes = static_cast<uint8_t *>(refObj);
+    if (*reinterpret_cast<const uint16_t *>(bytes + 6) == 0)
+        return;
+    auto *const wordPtr = reinterpret_cast<volatile int32_t *>(bytes + 4);
+    int32_t prev = 0;
+    uint32_t next = 0;
+    do
+    {
+        prev = *wordPtr;
+        const uint32_t hi = static_cast<uint32_t>(prev) & 0xFFFF0000u;
+        const uint32_t lo = static_cast<uint16_t>(static_cast<uint32_t>(prev) + 1u);
+        next = hi | lo;
+    } while (prev != __sync_val_compare_and_swap(wordPtr, prev, static_cast<int32_t>(next)));
+}
+
+struct W3ePhysW1CollisionInputRaw {
+    G4Vec3f  localPoint;            // +0x00..+0x0b
+    G4Vec3f  contactPoint;          // +0x0c..+0x17
+    G4Vec3f  contactNormal;         // +0x18..+0x23
+    float    ownerPreNormalSpeed;   // +0x24
+    float    otherPreNormalSpeed;   // +0x28
+    float    impactEnergy;          // +0x2c
+    int32_t  field30;               // +0x30
+    int32_t  field34;               // +0x34
+    uint8_t  flag38;                // +0x38
+    uint8_t  processed;             // +0x39
+    uint8_t  pad3a[2];              // +0x3a..+0x3b
+    void    *otherBody;             // +0x3c
+};
+
+struct W3ePhysW1RagdollBoneEntry {
+    int32_t     boneIndex;
+    const char *boneName;
+    uint32_t    field08;
+};
+
+struct W3ePhysW1ExplosionCInfoRaw {
+    G4Vec3f position;               // +0x00..+0x0b
+    float   force;                  // +0x0c
+    float   minRadius;              // +0x10
+    float   innerRadius;            // +0x14
+    float   outerRadius;            // +0x18
+    uint8_t activeFlag;             // +0x1c
+};
+
+struct W3ePhysW1PhysicsSystemRaw {
+    uint32_t  vtable;               // +0x00
+    uint32_t  memSizeAndRefCount;   // +0x04
+    void    **rigidBodies;          // +0x08
+    int32_t   numRigidBodies;       // +0x0c
+    int32_t   capRigidBodies;       // +0x10
+    void    **constraints;          // +0x14
+    int32_t   numConstraints;       // +0x18
+};
+
+void pushCollisionInputPtr(G4VectorRaw &vec, W3ePhysW1CollisionInputRaw *entry)
+{
+    auto **const finish = static_cast<W3ePhysW1CollisionInputRaw **>(vec.m_finish);
+    auto **const storageEnd = static_cast<W3ePhysW1CollisionInputRaw **>(vec.m_endOfStorage);
+    if (finish != storageEnd)
+    {
+        if (finish != nullptr)
+        {
+            *finish = entry;
+        }
+        vec.m_finish = finish + 1;
+        return;
+    }
+
+    auto **const start = static_cast<W3ePhysW1CollisionInputRaw **>(vec.m_start);
+    const size_t oldCount = static_cast<size_t>(finish - start);
+    uint32_t allocBytes = 4u;
+    if (oldCount != 0)
+    {
+        const uint32_t doubled = static_cast<uint32_t>(2u * oldCount);
+        if (oldCount > doubled || doubled > 0x3FFFFFFFu)
+            allocBytes = static_cast<uint32_t>(-4);
+        else
+            allocBytes = 4u * doubled;
+    }
+
+    auto **const newBuf = reinterpret_cast<W3ePhysW1CollisionInputRaw **>(
+        static_cast<uintptr_t>(opNew(allocBytes)));
+    if (newBuf + oldCount != nullptr)
+    {
+        newBuf[oldCount] = entry;
+    }
+    if (oldCount != 0)
+    {
+        std::memmove(newBuf, start, oldCount * sizeof(void *));
+    }
+    if (start != nullptr)
+    {
+        opDelete(start);
+    }
+    vec.m_start = newBuf;
+    vec.m_finish = newBuf + oldCount + 1;
+    vec.m_endOfStorage = reinterpret_cast<uint8_t *>(newBuf) + allocBytes;
 }
 
 void destroyPhysicsBoxVector(G4VectorRaw &vec)
@@ -330,10 +450,250 @@ void PhysicsCollision::PreUpdate()
     sub_6835F0(this);
 }
 
-// Binary VA: 0x68a550 [g4r]
+// Binary VA: 0x68a550
 void PhysicsCollision::ProcessCollision()
 {
-    g4r_68a550(this);
+    auto **const inputsBegin = static_cast<W3ePhysW1CollisionInputRaw **>(m_collisionInputs.m_start);
+    auto **const inputsEnd = static_cast<W3ePhysW1CollisionInputRaw **>(m_collisionInputs.m_finish);
+    if (inputsBegin == inputsEnd)
+        return;
+
+    // Pass 1: compute kinetic impact energy for each unprocessed collision input.
+    for (auto **it = inputsBegin; it != inputsEnd; ++it)
+    {
+        W3ePhysW1CollisionInputRaw *const input = *it;
+        if (input->processed != 0)
+            continue;
+
+        G4Vec3f ownerVel{};
+        VCallSret(&ownerVel, m_ownerBody, 100); // PhysicsBody::getLinearVelocity (+0x64)
+        const float ownerPostNormalSpeed =
+            (input->contactNormal.y * ownerVel.y + input->contactNormal.x * ownerVel.x
+             + input->contactNormal.z * ownerVel.z) * 0.01f;
+        const float ownerDeltaSpeed =
+            std::fabs(input->ownerPreNormalSpeed) - std::fabs(ownerPostNormalSpeed);
+        const float ownerMass = static_cast<float>(G4_VCALL<double>(m_ownerBody, 180)); // getMass (+0xb4)
+        input->impactEnergy = (ownerDeltaSpeed * ownerDeltaSpeed * 0.5f) * ownerMass;
+
+        void *const otherBody = input->otherBody;
+        if (otherBody == nullptr || G4_VCALL<bool>(otherBody, 232)) // isFixed (+0xe8)
+        {
+            const float absorption = static_cast<float>(G4_VCALL<double>(m_ownerBody, 200)); // getAbsorptionFactor (+0xc8)
+            const float worldRestitution = static_cast<float>(G4_VCALL<double>(m_world, 124)); // PhysicsWorld::GetCollisionRestitution (+0x7c)
+            input->impactEnergy = (worldRestitution * absorption) * input->impactEnergy;
+            continue;
+        }
+
+        G4Vec3f otherVel{};
+        VCallSret(&otherVel, otherBody, 100); // getLinearVelocity (+0x64)
+        const float otherPostNormalSpeed =
+            (input->contactNormal.y * otherVel.y + input->contactNormal.x * otherVel.x
+             + input->contactNormal.z * otherVel.z) * 0.01f;
+        const float otherDeltaSpeed =
+            std::fabs(input->otherPreNormalSpeed) - std::fabs(otherPostNormalSpeed);
+        const float otherMass = static_cast<float>(G4_VCALL<double>(otherBody, 180));
+        const float otherEnergy = (otherDeltaSpeed * otherDeltaSpeed * 0.5f) * otherMass;
+
+        const float ownerAbsorption = static_cast<float>(G4_VCALL<double>(m_ownerBody, 200));
+        const float otherRestitution = static_cast<float>(G4_VCALL<double>(otherBody, 204)); // getRestitutionFactor (+0xcc)
+        if (input->otherPreNormalSpeed * input->ownerPreNormalSpeed <= 0.0f)
+        {
+            input->impactEnergy = (otherRestitution * ownerAbsorption) * (otherEnergy + input->impactEnergy);
+        }
+        else
+        {
+            input->impactEnergy = (otherRestitution * ownerAbsorption) * std::fabs(input->impactEnergy - otherEnergy);
+        }
+    }
+
+    // Pass 2: deduplicate nearby contacts against the same otherBody with similar normals, keeping highest energy.
+    auto **const dedupBegin = static_cast<W3ePhysW1CollisionInputRaw **>(m_collisionInputs.m_start);
+    auto **const dedupEnd = static_cast<W3ePhysW1CollisionInputRaw **>(m_collisionInputs.m_finish);
+    if (dedupBegin == dedupEnd)
+        return;
+
+    for (auto **itA = dedupBegin; itA + 1 != dedupEnd; ++itA)
+    {
+        W3ePhysW1CollisionInputRaw *const inputA = *itA;
+        if (inputA->processed != 0)
+            continue;
+
+        for (auto **itB = itA + 1; itB != dedupEnd; ++itB)
+        {
+            W3ePhysW1CollisionInputRaw *const inputB = *itB;
+            if (inputB->processed != 0 || inputA->otherBody != inputB->otherBody)
+                continue;
+
+            const float normalDot =
+                inputB->contactNormal.y * inputA->contactNormal.y
+                + inputB->contactNormal.x * inputA->contactNormal.x
+                + inputB->contactNormal.z * inputA->contactNormal.z;
+            if (normalDot <= 0.7f)
+                continue;
+
+            const float dx = inputA->contactPoint.x - inputB->contactPoint.x;
+            const float dy = inputA->contactPoint.y - inputB->contactPoint.y;
+            const float dz = inputA->contactPoint.z - inputB->contactPoint.z;
+            const float distSq = dy * dy + dx * dx + dz * dz;
+            if (distSq >= 10000.0f)
+                continue;
+
+            if (inputB->impactEnergy > inputA->impactEnergy)
+            {
+                inputA->processed = 1;
+                break;
+            }
+            inputB->processed = 1;
+        }
+    }
+
+    // Pass 3: distribute surviving collision inputs into overlapping PhysicsBox regions and accumulate damage.
+    auto **const boxPassBegin = static_cast<W3ePhysW1CollisionInputRaw **>(m_collisionInputs.m_start);
+    auto **const boxPassEnd = static_cast<W3ePhysW1CollisionInputRaw **>(m_collisionInputs.m_finish);
+    for (auto **it = boxPassBegin; it != boxPassEnd; ++it)
+    {
+        W3ePhysW1CollisionInputRaw *const input = *it;
+        if (input->processed != 0)
+            continue;
+
+        input->processed = 1;
+
+        auto *box = static_cast<PhysicsBox *>(m_physicsBoxes.m_start);
+        auto *const boxesEnd = static_cast<PhysicsBox *>(m_physicsBoxes.m_finish);
+        for (; box != boxesEnd; ++box)
+        {
+            if (input->localPoint.x < box->m_aabb.minEdge.x || input->localPoint.x > box->m_aabb.maxEdge.x ||
+                input->localPoint.y < box->m_aabb.minEdge.y || input->localPoint.y > box->m_aabb.maxEdge.y ||
+                input->localPoint.z < box->m_aabb.minEdge.z || input->localPoint.z > box->m_aabb.maxEdge.z)
+            {
+                continue;
+            }
+
+            pushCollisionInputPtr(box->m_entries30, input);
+
+            // PhysicsBox tail layout (+0x20..+0x73):
+            //   +0x20 destructionDamage, +0x24 visualDamage, +0x28 damageStage (0..6), +0x2c maxImpactEnergy
+            //   +0x3c..+0x54 energyThresholds[7], +0x58..+0x70 visualDamageWeights[7]
+            uint8_t *const boxBytes = reinterpret_cast<uint8_t *>(box);
+            auto *const destructionDamage = reinterpret_cast<float *>(boxBytes + 0x20);
+            auto *const visualDamage = reinterpret_cast<float *>(boxBytes + 0x24);
+            auto *const damageStage = reinterpret_cast<int32_t *>(boxBytes + 0x28);
+            auto *const maxImpactEnergy = reinterpret_cast<float *>(boxBytes + 0x2c);
+            const auto *const thresholds = reinterpret_cast<const float *>(boxBytes + 0x3c);
+            const auto *const weights = reinterpret_cast<const float *>(boxBytes + 0x58);
+
+            const float maxThreshold = thresholds[6];
+            if (maxThreshold <= 0.0f)
+                continue;
+
+            float energy = input->impactEnergy;
+            if (energy > *maxImpactEnergy)
+            {
+                *maxImpactEnergy = energy;
+                energy = input->impactEnergy;
+            }
+
+            // Piecewise-linear interpolation of visual damage across the 7 energy thresholds.
+            int32_t loIdx = -1;
+            int32_t hiIdx = 0;
+            float loThresh = 0.0f;
+            float hiThresh = 0.0f;
+            if (thresholds[0] > energy)
+            {
+                // Original v1.8.2f behavior: when energy < thresholds[0], reads thresholds[-1] (+0x38,
+                // m_entries30.m_endOfStorage as float) and weights[-1] (+0x54, thresholds[6]).
+                loIdx = -1;
+                hiIdx = 0;
+                loThresh = *reinterpret_cast<const float *>(boxBytes + 0x38);
+                hiThresh = thresholds[0];
+            }
+            else if (thresholds[1] > energy)
+            {
+                loIdx = 0; hiIdx = 1; loThresh = thresholds[0]; hiThresh = thresholds[1];
+            }
+            else if (thresholds[2] > energy)
+            {
+                loIdx = 1; hiIdx = 2; loThresh = thresholds[1]; hiThresh = thresholds[2];
+            }
+            else if (thresholds[3] > energy)
+            {
+                loIdx = 2; hiIdx = 3; loThresh = thresholds[2]; hiThresh = thresholds[3];
+            }
+            else if (thresholds[4] > energy)
+            {
+                loIdx = 3; hiIdx = 4; loThresh = thresholds[3]; hiThresh = thresholds[4];
+            }
+            else if (thresholds[5] > energy)
+            {
+                loIdx = 4; hiIdx = 5; loThresh = thresholds[4]; hiThresh = thresholds[5];
+            }
+            else if (maxThreshold > energy)
+            {
+                loIdx = 5; hiIdx = 6; loThresh = thresholds[5]; hiThresh = maxThreshold;
+            }
+            else
+            {
+                *visualDamage += weights[6];
+                loIdx = -2;
+            }
+
+            if (loIdx != -2)
+            {
+                const float span = hiThresh - loThresh;
+                if (span > 0.0f)
+                {
+                    const float loWeight = *reinterpret_cast<const float *>(boxBytes + 0x58 + 4 * loIdx);
+                    const float hiWeight = weights[hiIdx];
+                    *visualDamage = (*visualDamage + loWeight) + (hiWeight - loWeight) * ((energy - loThresh) / span);
+                }
+            }
+
+            // Advance destruction stage (0..6) for destructible boxes.
+            if (*damageStage <= 5 && box->IsDestructible())
+            {
+                int32_t stage = *damageStage;
+                const float impact = input->impactEnergy;
+                int32_t nextStage = stage + 1;
+                float curDamage = *destructionDamage;
+
+                if (impact > thresholds[nextStage])
+                {
+                    if (nextStage <= 6 && thresholds[nextStage] <= impact)
+                    {
+                        do
+                        {
+                            ++nextStage;
+                        } while (nextStage != 7 && impact >= thresholds[nextStage]);
+                    }
+                    if (nextStage != stage)
+                    {
+                        stage = nextStage - 1;
+                        *damageStage = stage;
+                        curDamage = thresholds[stage];
+                        *destructionDamage = curDamage;
+                    }
+                }
+
+                const float capThreshold = thresholds[6];
+                if (curDamage < capThreshold)
+                {
+                    if (stage != 6)
+                    {
+                        const float excess = input->impactEnergy - thresholds[stage];
+                        if (excess > 0.0f)
+                        {
+                            *destructionDamage = std::fmin(excess + curDamage, thresholds[stage + 1]);
+                        }
+                    }
+                }
+                else
+                {
+                    *destructionDamage = capThreshold;
+                    *damageStage = 6;
+                }
+            }
+        }
+    }
 }
 
 // Binary VA: 0x683610
@@ -602,11 +962,18 @@ PhysicsWaterEnvironment::~PhysicsWaterEnvironment()
 {
 }
 
-// Binary VA: 0x6586b0 [g4r]
-void PhysicsWaterEnvironment::getWaterPlaneInWorldSpace(const G4Vec3f &pos, G4Plane3Df &outPlane) const
+// Binary VA: 0x6586b0
+void PhysicsWaterEnvironment::getWaterPlaneInWorldSpace(const G4Vec3f & /*pos*/, G4Plane3Df &outPlane) const
 {
-    g4r_6586b0(
-        this, &pos, &outPlane);
+    void *const ownerBody = reinterpret_cast<void *>(static_cast<uintptr_t>(m_waterData04[6]));
+    if (ownerBody != nullptr &&
+        *reinterpret_cast<void *const *>(static_cast<const uint8_t *>(ownerBody) + 0x1c) != nullptr)
+    {
+        outPlane.m_normal = { 0.0f, 0.0f, 1.0f };
+        // PhysicsBody::getPropertyReal(key=2 [water height], defVal=0.0f) — softfp double return on ARM32.
+        const float waterHeight = static_cast<float>(G4_VCALL<double>(ownerBody, 72, 2u, 0.0f));
+        outPlane.m_d = -(waterHeight * 100.0f) * 0.01f;
+    }
 }
 
 void PhysicsStreamer::VerifyLayout()
@@ -789,10 +1156,101 @@ PhysicsHavokExplosion::~PhysicsHavokExplosion()
     hkpPhysicsSystem::Destroy(reinterpret_cast<hkpPhysicsSystem::Self *>(&m_physicsSystem34));
 }
 
-// Binary VA: 0x68b640 [g4r]
+// Binary VA: 0x68b640
 bool PhysicsHavokExplosion::Create(const PhysicsExplosionCInfo &info)
 {
-    return g4r_68b640(this, &info) != 0;
+    if (m_windRegion28 != nullptr)
+        return false;
+
+    const auto &cinfo = *reinterpret_cast<const W3ePhysW1ExplosionCInfoRaw *>(&info);
+    m_activeFlag20 = (cinfo.activeFlag != 0);
+
+    hkpWorld::Self *const world =
+        *reinterpret_cast<hkpWorld::Self **>(static_cast<uint8_t *>(m_world) + 180);
+
+    // Allocate and initialize PhysicsHavokWind (80 bytes, vtable off_204EB28).
+    auto *const wind = static_cast<uint8_t *>(hkRouterAlloc(80));
+    *reinterpret_cast<uint32_t *>(wind + 0x00) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204EB28));
+    *reinterpret_cast<int32_t *>(wind + 0x04) = -65535; // memSizeAndFlags=-1, refCount=1
+    std::memcpy(wind + 0x08, &cinfo, 29);
+
+    auto *const windFloats = reinterpret_cast<float *>(wind);
+    windFloats[15] = 0.0f;
+    windFloats[16] = 0.0f;
+    windFloats[17] = 0.0f;
+    windFloats[18] = 0.0f;
+    windFloats[19] = 0.0f;
+
+    // Convert centimeters to meters for Havok wind origin and radii.
+    constexpr float kCmToMeters = 0.01f;
+    const float posX = cinfo.position.x * kCmToMeters;
+    const float posY = cinfo.position.y * kCmToMeters;
+    const float posZ = cinfo.position.z * kCmToMeters;
+    windFloats[12] = posX;
+    windFloats[13] = posY;
+    windFloats[14] = posZ;
+
+    const float innerMeters = cinfo.innerRadius * kCmToMeters;
+    const float outerMeters = cinfo.outerRadius * kCmToMeters;
+    windFloats[6] = cinfo.minRadius * kCmToMeters;
+    windFloats[7] = innerMeters;
+    windFloats[8] = std::fmax(innerMeters, outerMeters);
+    windFloats[2] = posX;
+    windFloats[3] = posY;
+    windFloats[4] = posZ;
+    m_windRegion28 = wind;
+
+    // Build AABB in meters around the explosion center.
+    alignas(16) float aabb[8] = {
+        posX - outerMeters, posY - outerMeters, posZ - outerMeters, 0.0f,
+        posX + outerMeters, posY + outerMeters, posZ + outerMeters, 0.0f,
+    };
+
+    if (m_phantom30 != nullptr)
+    {
+        hkpAabbPhantom::setAabb(
+            reinterpret_cast<hkpAabbPhantom::Self *>(m_phantom30),
+            reinterpret_cast<const hkAabb::Self *>(aabb));
+    }
+    else
+    {
+        void *const phantom = hkRouterAlloc(208);
+        hkpAabbPhantom::Construct(
+            reinterpret_cast<hkpAabbPhantom::Self *>(phantom),
+            reinterpret_cast<const hkAabb::Self *>(aabb),
+            0u);
+        m_phantom30 = phantom;
+    }
+
+    if (m_phantom30 == nullptr)
+        return true;
+
+    // Allocate and initialize hkpWindRegion (36 bytes, MI vtables off_2052208 / off_2052228).
+    auto *const region = static_cast<uint32_t *>(hkRouterAlloc(36));
+    region[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2052208));
+    region[1] = static_cast<uint32_t>(-65535);
+    region[2] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2052228));
+    region[3] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(
+        static_cast<PhysicsHavokWindRegionListener *>(this)));
+    region[4] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m_phantom30));
+    region[5] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m_windRegion28));
+    region[6] = 0x3DCCCCCDu; // 0.1f resistance factor
+    region[7] = 0u;
+    region[8] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m_world));
+
+    hkAddReference(m_phantom30);
+    hkAddReference(reinterpret_cast<void *>(static_cast<uintptr_t>(region[5])));
+    m_listener2C = region;
+
+    hkpWorld::lock(world);
+    hkpWorld::addPhantom(world, m_phantom30);
+    const uintptr_t postCollideListener =
+        (m_listener2C != nullptr) ? (reinterpret_cast<uintptr_t>(m_listener2C) + 8u) : 0u;
+    hkpWorld::addWorldPostCollideListener(
+        reinterpret_cast<uint32_t *>(world),
+        static_cast<int>(postCollideListener));
+    hkpWorld::unlock(world);
+    return true;
 }
 
 // Binary VA: 0x68dba0
@@ -836,15 +1294,22 @@ void PhysicsRagdoll::VerifyLayout()
     static_assert(offsetof(PhysicsRagdoll, m_owner4C) == 0x4c, "m_owner4C offset mismatch");
 }
 
-// Binary VA: 0x672250 [g4r]
+// Binary VA: 0x672250
 PhysicsRagdoll::PhysicsRagdoll(void *world)
 {
-    uint32_t *const words = reinterpret_cast<uint32_t *>(this);
-    const uint32_t savedVptr = words[0];
-
-    g4r_672250(words, world);
-
-    words[0] = savedVptr;
+    for (int i = 0; i < 15; ++i)
+    {
+        m_boneHandles04[i] = 0;
+        sub_67E990(&m_boneHandles04[i], 0);
+    }
+    m_owner4C = nullptr;
+    m_field40 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(world));
+    m_str44.data = reinterpret_cast<char *>(&dword_213B814);
+    m_str48.data = reinterpret_cast<char *>(&dword_213B814);
+    for (int i = 0; i < 15; ++i)
+    {
+        sub_67E990(&m_boneHandles04[i], 0);
+    }
 }
 
 // Binary VA: 0x672570 [g4r] (D1) / 0x674790 (D0)
@@ -904,10 +1369,226 @@ void PhysicsHavokRagdoll::Destroy()
     sub_68D840(reinterpret_cast<uint32_t *>(this));
 }
 
-// Binary VA: 0x6aa960 [g4r]
+// Binary VA: 0x6aa960
 void PhysicsHavokRagdoll::Start()
 {
-    g4r_6aa960(reinterpret_cast<uint32_t **>(this));
+    auto *const physWorld = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(m_field40));
+    auto *const havokWorld = reinterpret_cast<hkpWorld::Self *>(static_cast<uintptr_t>(physWorld[45]));
+
+    auto activateSystemInWorld = [&]() {
+        if (!IsInRagdoll())
+        {
+            hkpWorld::lock(havokWorld);
+            hkpWorld::addPhysicsSystem(
+                havokWorld,
+                reinterpret_cast<const hkpPhysicsSystem::Self *>(m_havokRagdollInstance));
+            hkpWorld::unlock(havokWorld);
+        }
+    };
+
+    if (m_havokRagdollInstance != nullptr)
+    {
+        activateSystemInWorld();
+        return;
+    }
+
+    // Empty ragdoll asset name: nothing to load.
+    const auto *const nameHeader = reinterpret_cast<const uint32_t *>(m_str48.data);
+    if (*(nameHeader - 3) == 0)
+        return;
+
+    // Build a temporary PhysicsBodyCInfo and default bounding PhysicsBox for loading the ragdoll.
+    constexpr uint32_t kUninitializedPosBits = 0x4B3C614Fu; // "Oa<K" (~12345679.0f)
+    float uninitCoord = 0.0f;
+    std::memcpy(&uninitCoord, &kUninitializedPosBits, sizeof(uninitCoord));
+
+    PhysicsBodyCInfo bodyCInfo;
+    bodyCInfo.m_userData = m_owner4C;
+    auto *const waterFloats = reinterpret_cast<float *>(bodyCInfo.m_waterCInfo);
+    waterFloats[0] = 1.0f;
+    waterFloats[1] = 1000.0f;
+    waterFloats[2] = 1000.0f;
+    waterFloats[3] = 1.0f;
+    bodyCInfo.m_waterCInfo[16] = 1;
+    bodyCInfo.m_waterCInfo[17] = 1;
+    bodyCInfo.m_bodyFlag34 = false;
+    bodyCInfo.m_collisionEnabled = false;
+    bodyCInfo.m_collisionFilterInfo = 0;
+    bodyCInfo.m_absorptionFactor = 1.0f;
+    bodyCInfo.m_restitutionFactor = 0.0f;
+    bodyCInfo.m_initialPosition = { uninitCoord, uninitCoord, uninitCoord };
+    bodyCInfo.m_initialRotation = { 0.0f, 0.0f, 0.0f, 1.0f };
+    bodyCInfo.m_mass = -1.0f;
+    bodyCInfo.m_restitution = -1.0f;
+    bodyCInfo.m_friction = -1.0f;
+    auto *const padFloats = reinterpret_cast<float *>(bodyCInfo.m_pad6C);
+    padFloats[0] = 0.0f;
+    padFloats[1] = 0.0f;
+    padFloats[2] = 0.0f;
+    padFloats[3] = 1.0f;
+    padFloats[4] = 1.0f;
+    padFloats[5] = 1.0f;
+    padFloats[6] = 1.0f;
+    bodyCInfo.m_defaultPosition = { uninitCoord, uninitCoord, uninitCoord };
+
+    g4_std::string::assign_str(
+        reinterpret_cast<uint32_t **>(&bodyCInfo.m_name0C),
+        reinterpret_cast<uint32_t **>(&m_str48));
+
+    PhysicsBox defaultBox;
+    std::memset(reinterpret_cast<uint8_t *>(&defaultBox) + 4, 0, sizeof(PhysicsBox) - 4);
+    defaultBox.m_aabb.minEdge = { -100.0f, -100.0f, -100.0f };
+    defaultBox.m_aabb.maxEdge = { 100.0f, 100.0f, 100.0f };
+    g4_std::vector_PhysicsBox_543af4::M_insert_aux(
+        reinterpret_cast<int *>(&bodyCInfo.m_boxes),
+        static_cast<void **>(bodyCInfo.m_boxes.m_finish),
+        reinterpret_cast<uint32_t *>(&defaultBox));
+
+    G4VectorRaw loadedBodies{ nullptr, nullptr, nullptr };
+    auto cleanupLoadedBodies = [&]() {
+        auto *cur = static_cast<uint32_t *>(loadedBodies.m_start);
+        auto *const end = static_cast<uint32_t *>(loadedBodies.m_finish);
+        while (cur != end)
+        {
+            sub_67E990(cur, 0);
+            ++cur;
+        }
+        if (loadedBodies.m_start != nullptr)
+        {
+            opDelete(loadedBodies.m_start);
+            loadedBodies = { nullptr, nullptr, nullptr };
+        }
+    };
+
+    // Load the Havok physics system for this ragdoll via PhysicsHavokWorld::vslot_39 (+156).
+    G4CowStringRaw emptyFilter{};
+    g4_std::string::construct_from_cstr(
+        reinterpret_cast<uint32_t *>(&emptyFilter),
+        reinterpret_cast<char *>(unk_1B15112));
+    m_havokRagdollInstance = G4_VCALL<void *>(
+        physWorld, 156, m_str48.data, 0, 0, &emptyFilter);
+    g4_std::string::Destroy(reinterpret_cast<uint32_t *>(&emptyFilter));
+
+    if (m_havokRagdollInstance == nullptr)
+    {
+        cleanupLoadedBodies();
+        return;
+    }
+
+    auto *const sys = static_cast<W3ePhysW1PhysicsSystemRaw *>(m_havokRagdollInstance);
+    auto *const filterInfo = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(physWorld[8]));
+    const uint32_t systemGroup = filterInfo[1] + 1u;
+    filterInfo[1] = systemGroup;
+
+    hkpGroupFilterUtil::disableCollisionsBetweenConstraintBodies(
+        reinterpret_cast<hkpGroupFilterUtil::Self *>(sys->constraints),
+        reinterpret_cast<const hkpConstraintInstance::Self *const *>(static_cast<uintptr_t>(sys->numConstraints)),
+        static_cast<int>(systemGroup));
+    hkpInertiaTensorComputer::optimizeInertiasOfConstraintTree(
+        reinterpret_cast<hkpInertiaTensorComputer::Self *>(sys->constraints),
+        sys->numConstraints,
+        reinterpret_cast<hkpRigidBody::Self *>(sys->rigidBodies[0]),
+        reinterpret_cast<hkpRigidBody::Self *>(static_cast<uintptr_t>(0x3FC00000u))); // 1.5f
+
+    const uint32_t defaultFilterBits = (systemGroup < 0x10000u) ? ((systemGroup << 16) | 9u) : 0u;
+    for (int32_t i = 0; i < sys->numRigidBodies; ++i)
+    {
+        auto *const rb = static_cast<uint8_t *>(sys->rigidBodies[i]);
+        const uint8_t motionType = rb[232];
+        if (motionType == 5 || motionType == 4)
+        {
+            Destroy();
+            cleanupLoadedBodies();
+            return;
+        }
+        const float massInv = *reinterpret_cast<const float *>(rb + 428);
+        hkpRigidBody::setMassInv(reinterpret_cast<hkpRigidBody::Self *>(rb), 1.5f * massInv);
+        rb[42] = 3;
+        *reinterpret_cast<uint32_t *>(rb + 44) = defaultFilterBits;
+        const float maxLinVel = 50.0f;
+        hkUFloat8::opAssign(reinterpret_cast<hkUFloat8::Self *>(rb + 410), &maxLinVel);
+        *reinterpret_cast<uint16_t *>(rb + 166) = 10u;
+    }
+
+    for (int32_t i = 0; i < sys->numConstraints; ++i)
+    {
+        hkpConstraintInstance::setPriority(
+            static_cast<int>(reinterpret_cast<uintptr_t>(sys->constraints[i])),
+            3);
+    }
+
+    // Create wrapper PhysicsBody handles for each ragdoll bone via PhysicsHavokWorld::vslot_46 (+184).
+    if (!G4_VCALL<bool>(physWorld, 184, m_havokRagdollInstance, &bodyCInfo, &loadedBodies))
+    {
+        Destroy();
+        cleanupLoadedBodies();
+        return;
+    }
+
+    const auto *const boneTableBegin = reinterpret_cast<const W3ePhysW1RagdollBoneEntry *>(unk_20308C0);
+    const auto *const boneTableEnd = reinterpret_cast<const W3ePhysW1RagdollBoneEntry *>(unk_2030974);
+
+    auto *const bodiesBegin = static_cast<uint32_t *>(loadedBodies.m_start);
+    auto *const bodiesEnd = static_cast<uint32_t *>(loadedBodies.m_finish);
+    for (auto *it = bodiesBegin; it != bodiesEnd; ++it)
+    {
+        void *const boneBody = reinterpret_cast<void *>(static_cast<uintptr_t>(*it));
+        if (boneBody == nullptr)
+            continue;
+
+        bool matchedBone = false;
+        for (const auto *entry = boneTableBegin; entry != boneTableEnd; ++entry)
+        {
+            G4CowStringRaw boneName{};
+            VCallSret(&boneName, boneBody, 260); // PhysicsBody::getName (+0x104, sret)
+            const uint32_t patternLen = static_cast<uint32_t>(std::strlen(entry->boneName));
+            const int32_t pos = g4_std::string::find(
+                reinterpret_cast<uint32_t *>(&boneName),
+                entry->boneName,
+                0u,
+                patternLen);
+            g4_std::string::Destroy(reinterpret_cast<uint32_t *>(&boneName));
+
+            if (pos != -1 && entry->boneIndex >= 0 && entry->boneIndex <= 14)
+            {
+                sub_67E990(&m_boneHandles04[entry->boneIndex], static_cast<int>(reinterpret_cast<uintptr_t>(boneBody)));
+                matchedBone = true;
+            }
+        }
+        if (!matchedBone)
+        {
+            G4_VCALL<void>(boneBody, 4); // delete unmatched PhysicsBody
+        }
+    }
+
+    // Assign per-bone sub-system collision filter bits; fail if any required bone is missing.
+    for (const auto *entry = boneTableBegin; entry != boneTableEnd; ++entry)
+    {
+        void *const boneBody = reinterpret_cast<void *>(static_cast<uintptr_t>(m_boneHandles04[entry->boneIndex]));
+        if (boneBody == nullptr)
+        {
+            Destroy();
+            cleanupLoadedBodies();
+            return;
+        }
+        uint32_t filterBits = 0;
+        if (systemGroup <= 0xFFFFu)
+        {
+            const uint32_t boneIdx = static_cast<uint32_t>(entry->boneIndex);
+            const uint32_t collideWith = dword_1C82100[boneIdx];
+            if (boneIdx <= 31u && collideWith <= 31u)
+            {
+                filterBits = (collideWith << 10) | (systemGroup << 16) | 9u | (32u * boneIdx);
+            }
+        }
+        G4_VCALL<void>(boneBody, 48, filterBits); // PhysicsBody::setCollisionFilterInfo (+0x30)
+    }
+
+    cleanupLoadedBodies();
+    if (m_havokRagdollInstance != nullptr)
+    {
+        activateSystemInWorld();
+    }
 }
 
 // Binary VA: 0x6849a0

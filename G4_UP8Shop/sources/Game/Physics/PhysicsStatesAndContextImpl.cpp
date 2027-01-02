@@ -15,461 +15,402 @@
 #include "Game/Physics/PhysicsStates.h"
 #include "Game/Physics/PhysicsContextAndStateInfo.h"
 #include "Game/Navigation/TU08_NavMeshAndPlayerProfile.h"
+#include <cstring>
 #include <new>
 
+namespace {
 
+constexpr double kMetersToCm = 100.0;
+constexpr float  kKmhToCmPerSec = 27.777779f;
+constexpr float  kDegToRad = 0.017453292f;
 
-// recovered bodies (sources/Recovered)
-
-
-// recovered bodies (sources/Recovered)
-
-
-
-
-
-
-
-
-
-
-// recovered bodies (sources/Recovered)
-
-// recovered bodies (sources/Recovered)
-
-
-
-// recovered bodies (sources/Recovered)
-
-
-// recovered bodies (sources/Recovered)
-
-// recovered bodies (sources/Recovered)
-
-// recovered bodies (sources/Recovered)
-
-// recovered bodies (sources/Recovered)
-
-// recovered from x86 (sources/Recovered)
+} // namespace
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D41D0  (binary VA: 0x6d41d0)
-// Original: sub_6D41D0
+// Original: PhysicsAirplaneStateFalling::getType() const
 // ----------------------------------------------------------------------------
 int sub_6D41D0()
 {
-  return 10;
+  return kPhysicsStateAirplaneFalling;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4200  (binary VA: 0x6d4200)
-// Original: sub_6D4200
+// Original: PhysicsAirplaneStateFlying::getType() const
 // ----------------------------------------------------------------------------
 int sub_6D4200()
 {
-  return 9;
+  return kPhysicsStateAirplaneFlying;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4230  (binary VA: 0x6d4230)
-// Original: sub_6D4230
+// Original: PhysicsAirplaneStateFlyingInfo::setupToGameUnits()
 // ----------------------------------------------------------------------------
 float * sub_6D4230(float *a1)
 {
-  float v2; // xmm0_4
-
-  a1[1] = a1[1] * 100.0;
-  a1[2] = a1[2] * 100.0;
-  a1[3] = 27.777779f * a1[3];
-  a1[4] = a1[4] * 100.0;
-  a1[6] = a1[6] * 100.0;
-  v2 = 100.0 * a1[28];
-  a1[27] = a1[27] * 100.0;
-  a1[28] = v2;
-  a1[9] = a1[9] * 0.017453292f;
-  a1[11] = a1[11] * 0.017453292f;
-  a1[13] = a1[13] * 0.017453292f;
-  a1[14] = a1[14] * 0.017453292f;
-  a1[15] = a1[15] * 0.017453292f;
-  a1[16] = a1[16] * 0.017453292f;
-  a1[17] = a1[17] * 0.017453292f;
-  a1[18] = a1[18] * 0.017453292f;
-  a1[19] = 0.017453292f * a1[19];
+  auto *info = reinterpret_cast<PhysicsAirplaneStateFlyingInfo *>(a1);
+  info->m_params04[0] = static_cast<float>(info->m_params04[0] * kMetersToCm);
+  info->m_params04[1] = static_cast<float>(info->m_params04[1] * kMetersToCm);
+  info->m_params04[2] = kKmhToCmPerSec * info->m_params04[2];
+  info->m_params04[3] = static_cast<float>(info->m_params04[3] * kMetersToCm);
+  info->m_params04[5] = static_cast<float>(info->m_params04[5] * kMetersToCm);
+  info->m_params04[26] = static_cast<float>(info->m_params04[26] * kMetersToCm);
+  info->m_params04[27] = static_cast<float>(kMetersToCm * info->m_params04[27]);
+  info->m_params04[8] *= kDegToRad;
+  info->m_params04[10] *= kDegToRad;
+  info->m_params04[12] *= kDegToRad;
+  info->m_params04[13] *= kDegToRad;
+  info->m_params04[14] *= kDegToRad;
+  info->m_params04[15] *= kDegToRad;
+  info->m_params04[16] *= kDegToRad;
+  info->m_params04[17] *= kDegToRad;
+  info->m_params04[18] = kDegToRad * info->m_params04[18];
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4330  (binary VA: 0x6d4330)
-// Original: sub_6D4330
+// Original: PhysicsAirplaneStateFlyingInfo::isValid() const
 // ----------------------------------------------------------------------------
 bool sub_6D4330(int a1)
 {
-  return G4_VCALL<int>(a1, 16) == 9;
+  return reinterpret_cast<const PhysicsStateInfo *>(static_cast<uintptr_t>(a1))->getStateType() == kPhysicsStateAirplaneFlying;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4350  (binary VA: 0x6d4350)
-// Original: sub_6D4350
+// Original: PhysicsAirplaneStateOnGround::getType() const
 // ----------------------------------------------------------------------------
 int sub_6D4350()
 {
-  return 8;
+  return kPhysicsStateAirplaneOnGround;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4380  (binary VA: 0x6d4380)
-// Original: sub_6D4380
+// Original: PhysicsAirplaneStateOnGroundInfo::setupToGameUnits()
 // ----------------------------------------------------------------------------
 float * sub_6D4380(float *a1)
 {
-  float v2; // xmm0_4
-
-  a1[1] = a1[1] * 100.0;
-  a1[2] = a1[2] * 100.0;
-  a1[3] = a1[3] * 100.0;
-  a1[4] = a1[4] * 100.0;
-  v2 = 100.0 * a1[6];
-  a1[5] = a1[5] * 100.0;
-  a1[6] = v2;
-  a1[10] = 0.017453292f * a1[10];
+  auto *info = reinterpret_cast<PhysicsAirplaneStateOnGroundInfo *>(a1);
+  info->m_params04[0] = static_cast<float>(info->m_params04[0] * kMetersToCm);
+  info->m_params04[1] = static_cast<float>(info->m_params04[1] * kMetersToCm);
+  info->m_params04[2] = static_cast<float>(info->m_params04[2] * kMetersToCm);
+  info->m_params04[3] = static_cast<float>(info->m_params04[3] * kMetersToCm);
+  info->m_params04[4] = static_cast<float>(info->m_params04[4] * kMetersToCm);
+  info->m_params04[5] = static_cast<float>(kMetersToCm * info->m_params04[5]);
+  info->m_params04[9] = kDegToRad * info->m_params04[9];
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4400  (binary VA: 0x6d4400)
-// Original: sub_6D4400
+// Original: PhysicsAirplaneStateOnGroundInfo::isValid() const
 // ----------------------------------------------------------------------------
 bool sub_6D4400(int a1)
 {
-  return G4_VCALL<int>(a1, 16) == 8;
+  return reinterpret_cast<const PhysicsStateInfo *>(static_cast<uintptr_t>(a1))->getStateType() == kPhysicsStateAirplaneOnGround;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4420  (binary VA: 0x6d4420)
-// Original: sub_6D4420
+// Original: PhysicsBikeStateFalling::getType() const
 // ----------------------------------------------------------------------------
 int sub_6D4420()
 {
-  return 20;
+  return kPhysicsStateBikeFalling;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4430  (binary VA: 0x6d4430)
-// Original: sub_6D4430
+// Original: PhysicsBikeStateFalling::enterState(...)
 // ----------------------------------------------------------------------------
 void *sub_6D4430(const void *a1, const void *a2, int a3, const void *a4, void *a5_raw)
 {
-  uint8_t *a5 = static_cast<uint8_t *>(a5_raw);
-  *(uint8_t *)(a5 + 52) = 1;
-  return a5;
+  (void)a1; (void)a2; (void)a3; (void)a4;
+  auto *out = static_cast<PhysicsBikeContextOutput *>(a5_raw);
+  out->m_bikeFlag34 = true;
+  return a5_raw;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4460  (binary VA: 0x6d4460)
-// Original: sub_6D4460
+// Original: PhysicsBikeStateInAir::getType() const
 // ----------------------------------------------------------------------------
 int sub_6D4460()
 {
-  return 19;
+  return kPhysicsStateBikeInAir;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4490  (binary VA: 0x6d4490)
-// Original: sub_6D4490
+// Original: PhysicsBikeStateInAirInfo::setupToGameUnits()
 // ----------------------------------------------------------------------------
 float * sub_6D4490(float *a1)
 {
-  float v2; // xmm0_4
-
-  a1[1] = a1[1] * 0.017453292f;
-  a1[2] = a1[2] * 0.017453292f;
-  a1[3] = a1[3] * 0.017453292f;
-  a1[4] = a1[4] * 0.017453292f;
-  a1[5] = a1[5] * 0.017453292f;
-  a1[6] = a1[6] * 0.017453292f;
-  a1[7] = a1[7] * 0.017453292f;
-  v2 = 0.017453292f * a1[9];
-  a1[8] = a1[8] * 0.017453292f;
-  a1[9] = v2;
+  auto *info = reinterpret_cast<PhysicsBikeStateInAirInfo *>(a1);
+  for (int i = 0; i < 9; ++i)
+    info->m_params04[i] *= kDegToRad;
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4530  (binary VA: 0x6d4530)
-// Original: sub_6D4530
+// Original: PhysicsBikeStateInAirInfo::isValid() const
 // ----------------------------------------------------------------------------
 bool sub_6D4530(int a1)
 {
-  return G4_VCALL<int>(a1, 16) == 19;
+  return reinterpret_cast<const PhysicsStateInfo *>(static_cast<uintptr_t>(a1))->getStateType() == kPhysicsStateBikeInAir;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4550  (binary VA: 0x6d4550)
-// Original: sub_6D4550
+// Original: PhysicsBikeStateOnGround::getType() const
 // ----------------------------------------------------------------------------
 int sub_6D4550()
 {
-  return 17;
+  return kPhysicsStateBikeOnGround;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4580  (binary VA: 0x6d4580)
-// Original: sub_6D4580
+// Original: PhysicsBikeStateOnGroundInfo::setupToGameUnits()
 // ----------------------------------------------------------------------------
 float * sub_6D4580(float *a1)
 {
-  float v2; // xmm0_4
-  float v3; // xmm0_4
-
-  a1[1] = a1[1] * 100.0;
-  a1[2] = a1[2] * 100.0;
-  a1[5] = a1[5] * 100.0;
-  a1[18] = a1[18] * 100.0;
-  v2 = 100.0 * a1[10];
-  a1[19] = a1[19] * 100.0;
-  a1[10] = v2;
-  a1[3] = a1[3] * 0.017453292f;
-  a1[4] = a1[4] * 0.017453292f;
-  a1[6] = a1[6] * 0.017453292f;
-  a1[7] = a1[7] * 0.017453292f;
-  a1[8] = a1[8] * 0.017453292f;
-  a1[9] = a1[9] * 0.017453292f;
-  a1[11] = a1[11] * 0.017453292f;
-  a1[13] = a1[13] * 0.017453292f;
-  a1[15] = a1[15] * 0.017453292f;
-  a1[12] = a1[12] * 0.017453292f;
-  v3 = 0.017453292f * a1[16];
-  a1[14] = a1[14] * 0.017453292f;
-  a1[16] = v3;
+  auto *info = reinterpret_cast<PhysicsBikeStateOnGroundInfo *>(a1);
+  info->m_params04[0] = static_cast<float>(info->m_params04[0] * kMetersToCm);
+  info->m_params04[1] = static_cast<float>(info->m_params04[1] * kMetersToCm);
+  info->m_params04[4] = static_cast<float>(info->m_params04[4] * kMetersToCm);
+  info->m_params04[9] = static_cast<float>(kMetersToCm * info->m_params04[9]);
+  info->m_params04[17] = static_cast<float>(info->m_params04[17] * kMetersToCm);
+  info->m_params04[18] = static_cast<float>(info->m_params04[18] * kMetersToCm);
+  info->m_params04[2] *= kDegToRad;
+  info->m_params04[3] *= kDegToRad;
+  info->m_params04[5] *= kDegToRad;
+  info->m_params04[6] *= kDegToRad;
+  info->m_params04[7] *= kDegToRad;
+  info->m_params04[8] *= kDegToRad;
+  info->m_params04[10] *= kDegToRad;
+  info->m_params04[11] *= kDegToRad;
+  info->m_params04[12] *= kDegToRad;
+  info->m_params04[13] *= kDegToRad;
+  info->m_params04[14] *= kDegToRad;
+  info->m_params04[15] = kDegToRad * info->m_params04[15];
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D46A0  (binary VA: 0x6d46a0)
-// Original: sub_6D46A0
+// Original: PhysicsBikeStateOnGroundInfo::isValid() const
 // ----------------------------------------------------------------------------
 bool sub_6D46A0(int a1)
 {
-  return G4_VCALL<int>(a1, 16) == 17;
+  return reinterpret_cast<const PhysicsStateInfo *>(static_cast<uintptr_t>(a1))->getStateType() == kPhysicsStateBikeOnGround;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D46C0  (binary VA: 0x6d46c0)
-// Original: sub_6D46C0
+// Original: PhysicsBikeStateParked::getType() const
 // ----------------------------------------------------------------------------
 int sub_6D46C0()
 {
-  return 18;
+  return kPhysicsStateBikeParked;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D46F0  (binary VA: 0x6d46f0)
-// Original: sub_6D46F0
+// Original: PhysicsBikeStateParked::update(...)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D46F0(const void *a1, const void *a2, const void *a3, uint32_t *a4)
 {
-  a4[4] = 0;
-  a4[5] = 0;
-  a4[6] = 0;
+  (void)a1; (void)a2; (void)a3;
+  auto *out = reinterpret_cast<PhysicsContextOutput *>(a4);
+  out->m_angularVel = { 0.0f, 0.0f, 0.0f };
   return a4;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4700  (binary VA: 0x6d4700)
-// Original: sub_6D4700
+// Original: PhysicsBoatStateFalling::getType() const
 // ----------------------------------------------------------------------------
 int sub_6D4700()
 {
-  return 24;
+  return kPhysicsStateBoatFalling;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4740  (binary VA: 0x6d4740)
-// Original: sub_6D4740
+// Original: PhysicsBoatStateInAir::getType() const
 // ----------------------------------------------------------------------------
 int sub_6D4740()
 {
-  return 23;
+  return kPhysicsStateBoatInAir;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4770  (binary VA: 0x6d4770)
-// Original: sub_6D4770
+// Original: PhysicsBoatStateInAirInfo::setupToGameUnits()
 // ----------------------------------------------------------------------------
 float * sub_6D4770(float *a1)
 {
-  float v2; // xmm0_4
-
-  a1[1] = a1[1] * 0.017453292f;
-  a1[3] = a1[3] * 0.017453292f;
-  a1[4] = a1[4] * 0.017453292f;
-  a1[5] = a1[5] * 0.017453292f;
-  a1[2] = a1[2] * 0.017453292f;
-  v2 = 0.017453292f * a1[7];
-  a1[6] = a1[6] * 0.017453292f;
-  a1[7] = v2;
+  auto *info = reinterpret_cast<PhysicsBoatStateInAirInfo *>(a1);
+  for (int i = 0; i < 7; ++i)
+    info->m_params04[i] *= kDegToRad;
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D47F0  (binary VA: 0x6d47f0)
-// Original: sub_6D47F0
+// Original: PhysicsBoatStateInAirInfo::isValid() const
 // ----------------------------------------------------------------------------
 bool sub_6D47F0(int a1)
 {
-  return G4_VCALL<int>(a1, 16) == 23;
+  return reinterpret_cast<const PhysicsStateInfo *>(static_cast<uintptr_t>(a1))->getStateType() == kPhysicsStateBoatInAir;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4810  (binary VA: 0x6d4810)
-// Original: sub_6D4810
+// Original: PhysicsBoatStateOnGround::getType() const
 // ----------------------------------------------------------------------------
 int sub_6D4810()
 {
-  return 21;
+  return kPhysicsStateBoatOnGround;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4850  (binary VA: 0x6d4850)
-// Original: sub_6D4850
+// Original: PhysicsBoatStateOnWater::getType() const
 // ----------------------------------------------------------------------------
 int sub_6D4850()
 {
-  return 22;
+  return kPhysicsStateBoatOnWater;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4880  (binary VA: 0x6d4880)
-// Original: sub_6D4880
+// Original: PhysicsBoatStateOnWaterInfo::setupToGameUnits()
 // ----------------------------------------------------------------------------
 float * sub_6D4880(float *a1)
 {
-  float v2; // xmm0_4
-  float v3; // xmm0_4
-
-  a1[2] = a1[2] * 100.0;
-  a1[3] = a1[3] * 100.0;
-  a1[1] = 27.777779f * a1[1];
-  v2 = 100.0 * a1[16];
-  a1[6] = a1[6] * 100.0;
-  a1[16] = v2;
-  a1[4] = a1[4] * 0.017453292f;
-  a1[5] = a1[5] * 0.017453292f;
-  a1[7] = a1[7] * 0.017453292f;
-  a1[8] = a1[8] * 0.017453292f;
-  v3 = 0.017453292f * a1[10];
-  a1[9] = a1[9] * 0.017453292f;
-  a1[10] = v3;
+  auto *info = reinterpret_cast<PhysicsBoatStateOnWaterInfo *>(a1);
+  info->m_params04[0] = kKmhToCmPerSec * info->m_params04[0];
+  info->m_params04[1] = static_cast<float>(info->m_params04[1] * kMetersToCm);
+  info->m_params04[2] = static_cast<float>(info->m_params04[2] * kMetersToCm);
+  info->m_params04[5] = static_cast<float>(info->m_params04[5] * kMetersToCm);
+  info->m_params04[15] = static_cast<float>(kMetersToCm * info->m_params04[15]);
+  info->m_params04[3] *= kDegToRad;
+  info->m_params04[4] *= kDegToRad;
+  info->m_params04[6] *= kDegToRad;
+  info->m_params04[7] *= kDegToRad;
+  info->m_params04[8] *= kDegToRad;
+  info->m_params04[9] = kDegToRad * info->m_params04[9];
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4940  (binary VA: 0x6d4940)
-// Original: sub_6D4940
+// Original: PhysicsBoatStateOnWaterInfo::isValid() const
 // ----------------------------------------------------------------------------
 bool sub_6D4940(int a1)
 {
-  return G4_VCALL<int>(a1, 16) == 22;
+  return reinterpret_cast<const PhysicsStateInfo *>(static_cast<uintptr_t>(a1))->getStateType() == kPhysicsStateBoatOnWater;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4960  (binary VA: 0x6d4960)
-// Original: sub_6D4960
+// Original: PhysicsCharacterStateClimbing::getType() const
 // ----------------------------------------------------------------------------
 int sub_6D4960()
 {
-  return 6;
+  return kPhysicsStateCharacterClimbing;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4970  (binary VA: 0x6d4970)
-// Original: sub_6D4970
+// Original: PhysicsCharacterStateClimbing::update(...)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D4970(const void *a1, const void *a2, uint32_t *a3, uint32_t *a4)
 {
-  a4[7] = a3[2];
-  a4[8] = a3[3];
-  a4[9] = a3[4];
-  a4[1] = a3[35];
-  a4[2] = a3[36];
-  a4[3] = a3[37];
+  (void)a1; (void)a2;
+  const auto *in = reinterpret_cast<const PhysicsCharacterContextInput *>(a3);
+  auto *out = reinterpret_cast<PhysicsCharacterContextOutput *>(a4);
+  std::memcpy(out->m_charOut1C, &in->m_inputVecs08[0], sizeof(out->m_charOut1C));
+  out->m_linearVel = { in->m_charIn8C[0], in->m_charIn8C[1], in->m_charIn8C[2] };
   return a4;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D49B0  (binary VA: 0x6d49b0)
-// Original: sub_6D49B0
+// Original: PhysicsCharacterStateFlying::getType() const
 // ----------------------------------------------------------------------------
 int sub_6D49B0()
 {
-  return 7;
+  return kPhysicsStateCharacterFlying;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D49C0  (binary VA: 0x6d49c0)
-// Original: sub_6D49C0
+// Original: PhysicsCharacterStateFlying::update(...)
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D49C0(const void *a1, const void *a2, uint32_t *a3, uint32_t *a4)
 {
-  a4[7] = a3[2];
-  a4[8] = a3[3];
-  a4[9] = a3[4];
-  a4[1] = a3[35];
-  a4[2] = a3[36];
-  a4[3] = a3[37];
+  (void)a1; (void)a2;
+  const auto *in = reinterpret_cast<const PhysicsCharacterContextInput *>(a3);
+  auto *out = reinterpret_cast<PhysicsCharacterContextOutput *>(a4);
+  std::memcpy(out->m_charOut1C, &in->m_inputVecs08[0], sizeof(out->m_charOut1C));
+  out->m_linearVel = { in->m_charIn8C[0], in->m_charIn8C[1], in->m_charIn8C[2] };
   return a4;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4A00  (binary VA: 0x6d4a00)
-// Original: sub_6D4A00
+// Original: PhysicsCharacterStateInAir::getType() const
 // ----------------------------------------------------------------------------
 int sub_6D4A00()
 {
-  return 3;
+  return kPhysicsStateCharacterInAir;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4A30  (binary VA: 0x6d4a30)
-// Original: sub_6D4A30
+// Original: PhysicsCharacterStateInAirInfo::setupToGameUnits()
 // ----------------------------------------------------------------------------
 void sub_6D4A30()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4A40  (binary VA: 0x6d4a40)
-// Original: sub_6D4A40
+// Original: PhysicsCharacterStateInAirInfo::isValid() const
 // ----------------------------------------------------------------------------
 bool sub_6D4A40(int a1)
 {
-  return G4_VCALL<int>(a1, 16) == 3;
+  return reinterpret_cast<const PhysicsStateInfo *>(static_cast<uintptr_t>(a1))->getStateType() == kPhysicsStateCharacterInAir;
 }
-
-
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4D00  (binary VA: 0x6d4d00)
-// Original: sub_6D4D00
+// Original: PhysicsCharacterStateFlying::leaveState(...)
 // ----------------------------------------------------------------------------
 int sub_6D4D00(const void *a1_raw, void *a2_ptr)
 {
-  int a2 = (int)(uintptr_t)a2_ptr;
-  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
-  return sub_6C1940(a2, *(uint8_t *)(a1 + 4));
+  const auto *state = static_cast<const PhysicsCharacterStateFlying *>(a1_raw);
+  return sub_6C1940(static_cast<int>(reinterpret_cast<uintptr_t>(a2_ptr)), state->m_savedFlag40 ? 1 : 0);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4D30  (binary VA: 0x6d4d30)
-// Original: sub_6D4D30
+// Original: PhysicsCharacterStateFlying::enterState(...)
 // ----------------------------------------------------------------------------
 int sub_6D4D30(void *a1_raw, void *a2_ptr)
 {
-  int a2 = (int)(uintptr_t)a2_ptr;
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  *(uint8_t *)(a1 + 4) = *(uint8_t *)(a2 + 40);
-  return sub_6C1940(a2, 0);
+  auto *state = static_cast<PhysicsCharacterStateFlying *>(a1_raw);
+  const auto *ctx = static_cast<const PhysicsCharacterContext *>(a2_ptr);
+  state->m_savedFlag40 = ctx->m_charCtxFlag28;
+  return sub_6C1940(static_cast<int>(reinterpret_cast<uintptr_t>(a2_ptr)), 0);
 }
 
 // ----------------------------------------------------------------------------
@@ -567,396 +508,354 @@ uint32_t * sub_6D4F60(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D4F90  (binary VA: 0x6d4f90)
-// Original: sub_6D4F90
+// Original: PhysicsAirplaneStateFalling::update(...)
 // ----------------------------------------------------------------------------
 int sub_6D4F90(const void *a1, const void *a2, const void *a3_ptr, float *a4)
 {
-  int a3 = (int)(uintptr_t)a3_ptr;
-  int result;
-  float v5[8];
+  (void)a1; (void)a2;
+  const auto *in = static_cast<const PhysicsAirplaneContextInput *>(a3_ptr);
+  auto *out = reinterpret_cast<PhysicsContextOutput *>(a4);
 
-  sub_6627B0(v5);
-  result = sub_661830(*(uint32_t ***)(a3 + 140), (float *)(a3 + 32), a3 + 168, v5);
-  if ( *(uint8_t *)(a3 + 129) == 0 )
+  float aeroImpulse[8];
+  sub_6627B0(aeroImpulse);
+  const int result = sub_661830(
+      static_cast<uint32_t **>(in->m_aeroData8C),
+      const_cast<float *>(&in->m_inputVecs08[6]),
+      static_cast<int>(reinterpret_cast<uintptr_t>(in->m_airControlsA8)),
+      aeroImpulse);
+  if (!in->m_flag81)
   {
-    a4[1] = a4[1] + v5[0];
-    a4[2] = a4[2] + v5[1];
-    a4[3] = a4[3] + v5[2];
-    a4[4] = a4[4] + v5[3];
-    a4[5] = a4[5] + v5[4];
-    a4[6] = a4[6] + v5[5];
+    out->m_linearVel.x += aeroImpulse[0];
+    out->m_linearVel.y += aeroImpulse[1];
+    out->m_linearVel.z += aeroImpulse[2];
+    out->m_angularVel.x += aeroImpulse[3];
+    out->m_angularVel.y += aeroImpulse[4];
+    out->m_angularVel.z += aeroImpulse[5];
   }
   return result;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D5150  (binary VA: 0x6d5150)
-// Original: sub_6D5150
+// Original: PhysicsAirplaneStateFalling::change(...)
 // ----------------------------------------------------------------------------
 int sub_6D5150(const void *a1, void *a2, const void *a3_raw, void *a4)
 {
-  const uint8_t *a3 = static_cast<const uint8_t *>(a3_raw);
-  int result;
-
-  result = *(uint32_t *)(a3 + 4);
-  switch ( result )
+  (void)a1;
+  auto *ctx = static_cast<PhysicsContext *>(a2);
+  const auto *in = static_cast<const PhysicsContextInput *>(a3_raw);
+  auto *out = static_cast<PhysicsContextOutput *>(a4);
+  switch (in->m_stateType)
   {
-    case 8:
-      return G4_VCALL<int>(a2, 8, 8, a3, a4);
-    case 9:
-      return G4_VCALL<int>(a2, 8, 9, a3, a4);
-    case 13:
-      return G4_VCALL<int>(a2, 8, 13, a3, a4);
+    case kPhysicsStateAirplaneOnGround:
+    case kPhysicsStateAirplaneFlying:
+    case kPhysicsStateHelicopterFalling:
+      ctx->setState(in->m_stateType, *in, *out);
+      return 0;
     default:
-      return result;
+      return static_cast<int>(in->m_stateType);
   }
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D51E0  (binary VA: 0x6d51e0)
-// Original: sub_6D51E0
+// Original: PhysicsAirplaneStateFlying::change(...)
 // ----------------------------------------------------------------------------
 int sub_6D51E0(const void *a1, void *a2, const void *a3_raw, void *a4)
 {
-  const uint8_t *a3 = static_cast<const uint8_t *>(a3_raw);
-  int result;
-
-  result = *(uint32_t *)(a3 + 4);
-  switch ( result )
+  (void)a1;
+  auto *ctx = static_cast<PhysicsContext *>(a2);
+  const auto *in = static_cast<const PhysicsContextInput *>(a3_raw);
+  auto *out = static_cast<PhysicsContextOutput *>(a4);
+  switch (in->m_stateType)
   {
-    case 8:
-      return G4_VCALL<int>(a2, 8, 8, a3, a4);
-    case 10:
-      return G4_VCALL<int>(a2, 8, 10, a3, a4);
-    case 12:
-      return G4_VCALL<int>(a2, 8, 12, a3, a4);
+    case kPhysicsStateAirplaneOnGround:
+    case kPhysicsStateAirplaneFalling:
+    case kPhysicsStateHelicopterFlying:
+      ctx->setState(in->m_stateType, *in, *out);
+      return 0;
     default:
-      return result;
+      return static_cast<int>(in->m_stateType);
   }
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D5270  (binary VA: 0x6d5270)
-// Original: sub_6D5270
+// Original: PhysicsAirplaneStateOnGround::change(...)
 // ----------------------------------------------------------------------------
 int sub_6D5270(const void *a1, void *a2, const void *a3_raw, void *a4)
 {
-  const uint8_t *a3 = static_cast<const uint8_t *>(a3_raw);
-  int result;
-
-  result = *(uint32_t *)(a3 + 4);
-  switch ( result )
+  (void)a1;
+  auto *ctx = static_cast<PhysicsContext *>(a2);
+  const auto *in = static_cast<const PhysicsContextInput *>(a3_raw);
+  auto *out = static_cast<PhysicsContextOutput *>(a4);
+  switch (in->m_stateType)
   {
-    case 9:
-      return G4_VCALL<int>(a2, 8, 9, a3, a4);
-    case 10:
-      return G4_VCALL<int>(a2, 8, 10, a3, a4);
-    case 11:
-      return G4_VCALL<int>(a2, 8, 11, a3, a4);
+    case kPhysicsStateAirplaneFlying:
+    case kPhysicsStateAirplaneFalling:
+    case kPhysicsStateHelicopterOnGround:
+      ctx->setState(in->m_stateType, *in, *out);
+      return 0;
     default:
-      return result;
+      return static_cast<int>(in->m_stateType);
   }
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D5300  (binary VA: 0x6d5300)
-// Original: sub_6D5300
+// Original: PhysicsBikeStateFalling::change(...)
 // ----------------------------------------------------------------------------
 int sub_6D5300(const void *a1, void *a2, const void *a3_raw, void *a4)
 {
-  const uint8_t *a3 = static_cast<const uint8_t *>(a3_raw);
-  int result;
-
-  result = *(uint32_t *)(a3 + 4);
-  switch ( result )
+  (void)a1;
+  auto *ctx = static_cast<PhysicsContext *>(a2);
+  const auto *in = static_cast<const PhysicsContextInput *>(a3_raw);
+  auto *out = static_cast<PhysicsContextOutput *>(a4);
+  switch (in->m_stateType)
   {
-    case 17:
-      return G4_VCALL<int>(a2, 8, 17, a3, a4);
-    case 18:
-      return G4_VCALL<int>(a2, 8, 18, a3, a4);
-    case 19:
-      return G4_VCALL<int>(a2, 8, 19, a3, a4);
+    case kPhysicsStateBikeOnGround:
+    case kPhysicsStateBikeParked:
+    case kPhysicsStateBikeInAir:
+      ctx->setState(in->m_stateType, *in, *out);
+      return 0;
     default:
-      return result;
+      return static_cast<int>(in->m_stateType);
   }
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D5390  (binary VA: 0x6d5390)
-// Original: sub_6D5390
+// Original: PhysicsBikeStateInAir::change(...)
 // ----------------------------------------------------------------------------
 int sub_6D5390(const void *a1, void *a2, const void *a3_raw, void *a4)
 {
-  const uint8_t *a3 = static_cast<const uint8_t *>(a3_raw);
-  int result;
-
-  result = *(uint32_t *)(a3 + 4);
-  switch ( result )
+  (void)a1;
+  auto *ctx = static_cast<PhysicsContext *>(a2);
+  const auto *in = static_cast<const PhysicsContextInput *>(a3_raw);
+  auto *out = static_cast<PhysicsContextOutput *>(a4);
+  switch (in->m_stateType)
   {
-    case 17:
-      return G4_VCALL<int>(a2, 8, 17, a3, a4);
-    case 18:
-      return G4_VCALL<int>(a2, 8, 18, a3, a4);
-    case 20:
-      return G4_VCALL<int>(a2, 8, 20, a3, a4);
+    case kPhysicsStateBikeOnGround:
+    case kPhysicsStateBikeParked:
+    case kPhysicsStateBikeFalling:
+      ctx->setState(in->m_stateType, *in, *out);
+      return 0;
     default:
-      return result;
+      return static_cast<int>(in->m_stateType);
   }
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D5420  (binary VA: 0x6d5420)
-// Original: sub_6D5420
+// Original: PhysicsBikeStateOnGround::change(...)
 // ----------------------------------------------------------------------------
 int sub_6D5420(const void *a1, void *a2, const void *a3_raw, void *a4)
 {
-  const uint8_t *a3 = static_cast<const uint8_t *>(a3_raw);
-  int result;
-
-  result = *(uint32_t *)(a3 + 4);
-  switch ( result )
+  (void)a1;
+  auto *ctx = static_cast<PhysicsContext *>(a2);
+  const auto *in = static_cast<const PhysicsContextInput *>(a3_raw);
+  auto *out = static_cast<PhysicsContextOutput *>(a4);
+  switch (in->m_stateType)
   {
-    case 18:
-      return G4_VCALL<int>(a2, 8, 18, a3, a4);
-    case 19:
-      return G4_VCALL<int>(a2, 8, 19, a3, a4);
-    case 20:
-      return G4_VCALL<int>(a2, 8, 20, a3, a4);
+    case kPhysicsStateBikeParked:
+    case kPhysicsStateBikeInAir:
+    case kPhysicsStateBikeFalling:
+      ctx->setState(in->m_stateType, *in, *out);
+      return 0;
     default:
-      return result;
+      return static_cast<int>(in->m_stateType);
   }
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D54B0  (binary VA: 0x6d54b0)
-// Original: sub_6D54B0
+// Original: PhysicsBikeStateParked::change(...)
 // ----------------------------------------------------------------------------
 int sub_6D54B0(const void *a1, void *a2, const void *a3_raw, void *a4)
 {
-  const uint8_t *a3 = static_cast<const uint8_t *>(a3_raw);
-  int result;
-
-  result = *(uint32_t *)(a3 + 4);
-  switch ( result )
+  (void)a1;
+  auto *ctx = static_cast<PhysicsContext *>(a2);
+  const auto *in = static_cast<const PhysicsContextInput *>(a3_raw);
+  auto *out = static_cast<PhysicsContextOutput *>(a4);
+  switch (in->m_stateType)
   {
-    case 17:
-      return G4_VCALL<int>(a2, 8, 17, a3, a4);
-    case 19:
-      return G4_VCALL<int>(a2, 8, 19, a3, a4);
-    case 20:
-      return G4_VCALL<int>(a2, 8, 20, a3, a4);
+    case kPhysicsStateBikeOnGround:
+    case kPhysicsStateBikeInAir:
+    case kPhysicsStateBikeFalling:
+      ctx->setState(in->m_stateType, *in, *out);
+      return 0;
     default:
-      return result;
+      return static_cast<int>(in->m_stateType);
   }
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D5540  (binary VA: 0x6d5540)
-// Original: sub_6D5540
+// Original: PhysicsBoatStateFalling::change(...)
 // ----------------------------------------------------------------------------
 int sub_6D5540(const void *a1, void *a2, const void *a3_raw, void *a4)
 {
-  const uint8_t *a3 = static_cast<const uint8_t *>(a3_raw);
-  int result;
-
-  result = *(uint32_t *)(a3 + 4);
-  switch ( result )
+  (void)a1;
+  auto *ctx = static_cast<PhysicsContext *>(a2);
+  const auto *in = static_cast<const PhysicsContextInput *>(a3_raw);
+  auto *out = static_cast<PhysicsContextOutput *>(a4);
+  switch (in->m_stateType)
   {
-    case 21:
-      return G4_VCALL<int>(a2, 8, 21, a3, a4);
-    case 22:
-      return G4_VCALL<int>(a2, 8, 22, a3, a4);
-    case 23:
-      return G4_VCALL<int>(a2, 8, 23, a3, a4);
+    case kPhysicsStateBoatOnGround:
+    case kPhysicsStateBoatOnWater:
+    case kPhysicsStateBoatInAir:
+      ctx->setState(in->m_stateType, *in, *out);
+      return 0;
     default:
-      return result;
+      return static_cast<int>(in->m_stateType);
   }
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D55D0  (binary VA: 0x6d55d0)
-// Original: sub_6D55D0
+// Original: PhysicsBoatStateInAir::change(...)
 // ----------------------------------------------------------------------------
 int sub_6D55D0(const void *a1, void *a2, const void *a3_raw, void *a4)
 {
-  const uint8_t *a3 = static_cast<const uint8_t *>(a3_raw);
-  int result;
-
-  result = *(uint32_t *)(a3 + 4);
-  switch ( result )
+  (void)a1;
+  auto *ctx = static_cast<PhysicsContext *>(a2);
+  const auto *in = static_cast<const PhysicsContextInput *>(a3_raw);
+  auto *out = static_cast<PhysicsContextOutput *>(a4);
+  switch (in->m_stateType)
   {
-    case 21:
-      return G4_VCALL<int>(a2, 8, 21, a3, a4);
-    case 22:
-      return G4_VCALL<int>(a2, 8, 22, a3, a4);
-    case 24:
-      return G4_VCALL<int>(a2, 8, 24, a3, a4);
+    case kPhysicsStateBoatOnGround:
+    case kPhysicsStateBoatOnWater:
+    case kPhysicsStateBoatFalling:
+      ctx->setState(in->m_stateType, *in, *out);
+      return 0;
     default:
-      return result;
+      return static_cast<int>(in->m_stateType);
   }
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D5660  (binary VA: 0x6d5660)
-// Original: sub_6D5660
+// Original: PhysicsBoatStateOnGround::change(...)
 // ----------------------------------------------------------------------------
 int sub_6D5660(const void *a1, void *a2, const void *a3_raw, void *a4)
 {
-  const uint8_t *a3 = static_cast<const uint8_t *>(a3_raw);
-  int result;
-
-  result = *(uint32_t *)(a3 + 4);
-  switch ( result )
+  (void)a1;
+  auto *ctx = static_cast<PhysicsContext *>(a2);
+  const auto *in = static_cast<const PhysicsContextInput *>(a3_raw);
+  auto *out = static_cast<PhysicsContextOutput *>(a4);
+  switch (in->m_stateType)
   {
-    case 22:
-      return G4_VCALL<int>(a2, 8, 22, a3, a4);
-    case 23:
-      return G4_VCALL<int>(a2, 8, 23, a3, a4);
-    case 24:
-      return G4_VCALL<int>(a2, 8, 24, a3, a4);
+    case kPhysicsStateBoatOnWater:
+    case kPhysicsStateBoatInAir:
+    case kPhysicsStateBoatFalling:
+      ctx->setState(in->m_stateType, *in, *out);
+      return 0;
     default:
-      return result;
+      return static_cast<int>(in->m_stateType);
   }
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D56F0  (binary VA: 0x6d56f0)
-// Original: sub_6D56F0
+// Original: PhysicsBoatStateOnWater::change(...)
 // ----------------------------------------------------------------------------
 int sub_6D56F0(const void *a1, void *a2, const void *a3_raw, void *a4)
 {
-  const uint8_t *a3 = static_cast<const uint8_t *>(a3_raw);
-  int result;
-
-  result = *(uint32_t *)(a3 + 4);
-  switch ( result )
+  (void)a1;
+  auto *ctx = static_cast<PhysicsContext *>(a2);
+  const auto *in = static_cast<const PhysicsContextInput *>(a3_raw);
+  auto *out = static_cast<PhysicsContextOutput *>(a4);
+  switch (in->m_stateType)
   {
-    case 21:
-      return G4_VCALL<int>(a2, 8, 21, a3, a4);
-    case 23:
-      return G4_VCALL<int>(a2, 8, 23, a3, a4);
-    case 24:
-      return G4_VCALL<int>(a2, 8, 24, a3, a4);
+    case kPhysicsStateBoatOnGround:
+    case kPhysicsStateBoatInAir:
+    case kPhysicsStateBoatFalling:
+      ctx->setState(in->m_stateType, *in, *out);
+      return 0;
     default:
-      return result;
+      return static_cast<int>(in->m_stateType);
   }
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D5780  (binary VA: 0x6d5780)
-// Original: sub_6D5780
+// Original: PhysicsCharacterStateInAir::change(...)
 // ----------------------------------------------------------------------------
 int sub_6D5780(const void *a1, void *a2, const void *a3_raw, void *a4)
 {
-  const uint8_t *a3 = static_cast<const uint8_t *>(a3_raw);
-  int v4;
-  int result;
-
-  v4 = *(uint32_t *)(a3 + 4);
-  switch ( v4 )
+  (void)a1;
+  auto *ctx = static_cast<PhysicsContext *>(a2);
+  const auto *in = static_cast<const PhysicsCharacterContextInput *>(a3_raw);
+  auto *out = static_cast<PhysicsContextOutput *>(a4);
+  switch (in->m_stateType)
   {
-    case 6:
-      return G4_VCALL<int>(a2, 8, 6, a3, a4);
-    case 7:
-      return G4_VCALL<int>(a2, 8, 7, a3, a4);
-    case 5:
-      return G4_VCALL<int>(a2, 8, 5, a3, a4);
-    case 4:
-      return G4_VCALL<int>(a2, 8, 4, a3, a4);
-    case 1:
-      return G4_VCALL<int>(a2, 8, 1, a3, a4);
+    case kPhysicsStateCharacterInWater:
+    case kPhysicsStateCharacterSkydiving:
+    case kPhysicsStateCharacterParachute:
+    case kPhysicsStateCharacterClimbing:
+    case kPhysicsStateCharacterFlying:
+      ctx->setState(in->m_stateType, *in, *out);
+      return 0;
     default:
       break;
   }
-  result = *(uint32_t *)(a3 + 152);
-  if ( result != 0 )
-    return G4_VCALL<int>(a2, 8, 0, a3, a4);
-  return result;
+  if (in->m_charMode98 != 0u)
+  {
+    ctx->setState(kPhysicsStateCharacterOnGround, *in, *out);
+    return 0;
+  }
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D5890  (binary VA: 0x6d5890)
-// Original: sub_6D5890
+// Original: PhysicsCharacterStateFlying::change(...)
 // ----------------------------------------------------------------------------
 int sub_6D5890(const void *a1, void *a2, const void *a3_raw, void *a4)
 {
-  const uint8_t *a3 = static_cast<const uint8_t *>(a3_raw);
-  int result;
-
-  result = *(uint32_t *)(a3 + 4);
-  switch ( result )
+  (void)a1;
+  auto *ctx = static_cast<PhysicsContext *>(a2);
+  const auto *in = static_cast<const PhysicsContextInput *>(a3_raw);
+  auto *out = static_cast<PhysicsContextOutput *>(a4);
+  switch (in->m_stateType)
   {
-    case 0:
-      return G4_VCALL<int>(a2, 8, 0, a3, a4);
-    case 1:
-      return G4_VCALL<int>(a2, 8, 1, a3, a4);
-    case 3:
-      return G4_VCALL<int>(a2, 8, 3, a3, a4);
-    case 4:
-      return G4_VCALL<int>(a2, 8, 4, a3, a4);
-    case 5:
-      return G4_VCALL<int>(a2, 8, 5, a3, a4);
+    case kPhysicsStateCharacterOnGround:
+    case kPhysicsStateCharacterInWater:
+    case kPhysicsStateCharacterInAir:
+    case kPhysicsStateCharacterSkydiving:
+    case kPhysicsStateCharacterParachute:
+      ctx->setState(in->m_stateType, *in, *out);
+      return 0;
     default:
-      return result;
+      return static_cast<int>(in->m_stateType);
   }
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D5970  (binary VA: 0x6d5970)
-// Original: sub_6D5970
+// Original: PhysicsAirplaneContextInput::isValid() const
 // ----------------------------------------------------------------------------
 int sub_6D5970(uint32_t *a1)
 {
-  int result;
-
-  result = 0;
-  if ( (unsigned int)(a1[1] - 8) <= 2 && a1[35] != 0 )
-    return sub_6BB7F0(a1);
-  return result;
+  return reinterpret_cast<const PhysicsAirplaneContextInput *>(a1)->PhysicsAirplaneContextInput::isValid() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D59B0  (binary VA: 0x6d59b0)
-// Original: sub_6D59B0
+// Original: PhysicsBoatContextInput::isValid() const
 // ----------------------------------------------------------------------------
 int sub_6D59B0(int a1)
 {
-  int result;
-
-  result = 0;
-  if ( (unsigned int)(*(uint32_t *)(a1 + 4) - 21) <= 3 && *(float *)(a1 + 140) >= 0.000001f )
-    return sub_6BB7F0((uint32_t *)a1);
-  return result;
+  return reinterpret_cast<const PhysicsBoatContextInput *>(static_cast<uintptr_t>(a1))->PhysicsBoatContextInput::isValid() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D5A00  (binary VA: 0x6d5a00)
-// Original: sub_6D5A00
+// Original: PhysicsBikeContextInput::isValid() const
 // ----------------------------------------------------------------------------
 int sub_6D5A00(int a1)
 {
-  int v1;
-  float v2; // xmm0_4
-  float v3; // xmm0_4
-
-  v1 = 0;
-  if ( (unsigned int)(*(uint32_t *)(a1 + 4) - 17) <= 3 && *(float *)(a1 + 140) >= 0.000001f )
-  {
-    v2 = *(float *)(a1 + 144);
-    if ( v2 > -0.000001f && v2 < 1.000001f )
-    {
-      v3 = *(float *)(a1 + 148);
-      if ( v3 > -0.000001f
-        && v3 < 1.000001f
-        && ((int32_t)(*(uint32_t *)(a1 + 176) - *(uint32_t *)(a1 + 172))) >> 3 == 2
-        && sub_663A50(*(float **)(a1 + 172))
-        && sub_663A50((float *)(*(uint32_t *)(a1 + 172) + 8)) )
-      {
-        return sub_6BB7F0((uint32_t *)a1);
-      }
-    }
-  }
-  return v1;
+  return reinterpret_cast<const PhysicsBikeContextInput *>(static_cast<uintptr_t>(a1))->PhysicsBikeContextInput::isValid() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -991,64 +890,59 @@ void sub_6D5FE0(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D68E0  (binary VA: 0x6d68e0)
-// Original: sub_6D68E0
+// Original: PhysicsCharacterStateClimbing::change(...)
 // ----------------------------------------------------------------------------
 int sub_6D68E0(const void *a1, void *a2, const void *a3_ptr, void *a4)
 {
-  int a3 = (int)(uintptr_t)a3_ptr;
-  int result;
-
-  result = a3;
-  if ( *(uint32_t *)(a3 + 4) != 6 )
-    return G4_VCALL<int>(a2, 8, 3, a3, a4);
-  return result;
+  (void)a1;
+  auto *ctx = static_cast<PhysicsContext *>(a2);
+  const auto *in = static_cast<const PhysicsContextInput *>(a3_ptr);
+  auto *out = static_cast<PhysicsContextOutput *>(a4);
+  if (in->m_stateType != kPhysicsStateCharacterClimbing)
+  {
+    ctx->setState(kPhysicsStateCharacterInAir, *in, *out);
+    return 0;
+  }
+  return static_cast<int>(reinterpret_cast<uintptr_t>(a3_ptr));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D6B80  (binary VA: 0x6d6b80)
-// Original: sub_6D6B80
+// Original: PhysicsBoatContext::setState(...)
 // ----------------------------------------------------------------------------
 int sub_6D6B80(uint32_t *a1, int a2, float *a3, float *a4)
 {
-  int result;
-  float v5; // xmm3_4
-  float v6; // xmm0_4
-  float v7; // xmm2_4
+  const int result = sub_6BA880(a1, a2, a3, a4);
+  const auto *in = reinterpret_cast<const PhysicsContextInput *>(a3);
+  auto *out = reinterpret_cast<PhysicsBoatContextOutput *>(a4);
 
-  result = sub_6BA880(a1, a2, a3, a4);
-  v5 = a3[5];
-  a4[13] = v5;
-  v6 = a3[6];
-  a4[14] = v6;
-  v7 = a3[7];
-  a4[15] = v7;
-  a4[13] = (float)((float)(a3[17] * v6) + (float)(a3[16] * v5)) + (float)(a3[18] * v7);
-  a4[14] = (float)((float)(a3[21] * v6) + (float)(a3[20] * v5)) + (float)(a3[22] * v7);
-  a4[15] = (float)((float)(v6 * a3[25]) + (float)(v5 * a3[24])) + (float)(v7 * a3[26]);
+  const float vx = in->m_inputVecs08[3];
+  const float vy = in->m_inputVecs08[4];
+  const float vz = in->m_inputVecs08[5];
+  const float *m = in->m_transform.m;
+  out->m_boatOut1C[6] = ((m[1] * vy) + (m[0] * vx)) + (m[2] * vz);
+  out->m_boatOut1C[7] = ((m[5] * vy) + (m[4] * vx)) + (m[6] * vz);
+  out->m_boatOut1C[8] = ((vy * m[9]) + (vx * m[8])) + (vz * m[10]);
   return result;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D6C60  (binary VA: 0x6d6c60)
-// Original: sub_6D6C60
+// Original: PhysicsBikeContext::setState(...)
 // ----------------------------------------------------------------------------
 int sub_6D6C60(uint32_t *a1, int a2, float *a3, float *a4)
 {
-  int result;
-  float v5; // xmm3_4
-  float v6; // xmm0_4
-  float v7; // xmm2_4
+  const int result = sub_6BA880(a1, a2, a3, a4);
+  const auto *in = reinterpret_cast<const PhysicsContextInput *>(a3);
+  auto *out = reinterpret_cast<PhysicsBikeContextOutput *>(a4);
 
-  result = sub_6BA880(a1, a2, a3, a4);
-  v5 = a3[5];
-  a4[10] = v5;
-  v6 = a3[6];
-  a4[11] = v6;
-  v7 = a3[7];
-  a4[12] = v7;
-  a4[10] = (float)((float)(a3[17] * v6) + (float)(a3[16] * v5)) + (float)(a3[18] * v7);
-  a4[11] = (float)((float)(a3[21] * v6) + (float)(a3[20] * v5)) + (float)(a3[22] * v7);
-  a4[12] = (float)((float)(v6 * a3[25]) + (float)(v5 * a3[24])) + (float)(v7 * a3[26]);
+  const float vx = in->m_inputVecs08[3];
+  const float vy = in->m_inputVecs08[4];
+  const float vz = in->m_inputVecs08[5];
+  const float *m = in->m_transform.m;
+  out->m_bikeOut1C[3] = ((m[1] * vy) + (m[0] * vx)) + (m[2] * vz);
+  out->m_bikeOut1C[4] = ((m[5] * vy) + (m[4] * vx)) + (m[6] * vz);
+  out->m_bikeOut1C[5] = ((vy * m[9]) + (vx * m[8])) + (vz * m[10]);
   return result;
 }
 
@@ -3191,23 +3085,22 @@ int sub_6EEF30(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_6EEFD0  (binary VA: 0x6eefd0)
-// Original: sub_6EEFD0
+// Original: PhysicsBikeContextInput::PhysicsBikeContextInput(const PhysicsContextInput &)
 // ----------------------------------------------------------------------------
 int sub_6EEFD0(int a1, int a2)
 {
   sub_6CC6E0(a1, a2);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2058D88);
-  *(uint32_t *)(a1 + 156) = 0;
-  *(uint32_t *)(a1 + 160) = 0;
-  *(uint32_t *)(a1 + 164) = 0;
-  *(uint32_t *)(a1 + 172) = 0;
-  *(uint32_t *)(a1 + 176) = 0;
-  *(uint32_t *)(a1 + 180) = 0;
-  *(uint32_t *)(a1 + 140) = 1120403456;
-  *(uint32_t *)(a1 + 144) = 1065353216;
-  *(uint32_t *)(a1 + 148) = 0;
-  *(uint32_t *)(a1 + 152) = 1065353216;
-  *(uint8_t *)(a1 + 168) = 1;
+  auto *self = reinterpret_cast<PhysicsBikeContextInput *>(static_cast<uintptr_t>(a1));
+  *reinterpret_cast<void **>(self) = &off_2058D88;
+  self->m_bikeMass8C = 100.0f;
+  self->m_bikeIn90[0] = 1.0f;
+  self->m_bikeIn90[1] = 0.0f;
+  self->m_bikeIn90[2] = 1.0f;
+  self->m_bikeIn90[3] = 0.0f;
+  self->m_bikeIn90[4] = 0.0f;
+  self->m_bikeIn90[5] = 0.0f;
+  self->m_bikeFlagA8 = true;
+  self->m_wheelContacts = { nullptr, nullptr, nullptr };
   return 0;
 }
 

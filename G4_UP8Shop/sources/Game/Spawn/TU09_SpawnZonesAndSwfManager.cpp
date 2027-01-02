@@ -233,12 +233,7 @@ inline void ScanPickupableList(PickupableManager *self, G4VectorRaw &list, void 
 
 } // namespace
 extern "C" void g4r_75c7f0(void);
-extern "C" void g4r_765480(void);
-extern "C" void g4r_715050(void);
-extern "C" void g4r_717d20(void);
-extern "C" void g4r_717de0(void);
 extern "C" void g4r_718550(void);
-extern "C" void g4r_7189a0(void);
 extern "C" void g4r_726a50(void);
 extern "C" void g4r_726c40(void);
 extern "C" void g4r_726dc0(void);
@@ -263,15 +258,11 @@ extern "C" void g4r_732e40(void);
 extern "C" void g4r_733860(void);
 extern "C" void g4r_7339a0(void);
 extern "C" void g4r_7352c0(void);
-extern "C" void g4r_735730(void);
-extern "C" void g4r_736e30(void);
-extern "C" void g4r_739fa0(void);
 extern "C" void g4r_73a550(void);
 extern "C" void g4r_73ab20(void);
 extern "C" void g4r_73b960(void);
 extern "C" void g4r_73c170(void);
 extern "C" void g4r_73c470(void);
-extern "C" void g4r_73d480(void);
 extern "C" void g4r_73d590(void);
 extern "C" void g4r_73d650(void);
 extern "C" void g4r_73d6c0(void);
@@ -298,25 +289,12 @@ extern "C" void g4r_755810(void);
 extern "C" void g4r_7575a0(void);
 extern "C" void g4r_75c760(void);
 extern "C" void g4r_75c7c0(void);
-extern "C" void g4r_75d940(void);
-extern "C" void g4r_75dd20(void);
-extern "C" void g4r_75df10(void);
 extern "C" void g4r_762200(void);
-extern "C" void g4r_765b90(void);
-extern "C" void g4r_7669b0(void);
-extern "C" void g4r_76d270(void);
-extern "C" void g4r_76e880(void);
-extern "C" void g4r_76f2d0(void);
 extern "C" void g4r_76f5b0(void);
 extern "C" void g4r_770810(void);
-extern "C" void g4r_774fd0(void);
-extern "C" void g4r_7750b0(void);
-extern "C" void g4r_775150(void);
-extern "C" void g4r_775280(void);
 extern "C" void g4r_7753b0(void);
 extern "C" void g4r_7757a0(void);
 extern "C" void g4r_776670(void);
-extern "C" void g4r_777050(void);
 extern "C" void g4r_7771e0(void);
 extern "C" void g4r_75a210(void);
 
@@ -337,7 +315,6 @@ extern "C" void g4r_7449a0(void);
 extern "C" void g4r_7727c0(void);
 
 // recovered bodies (sources/Recovered)
-extern "C" void g4r_716e20(void);
 extern "C" void g4r_72c780(void);
 extern "C" void g4r_72f060(void);
 extern "C" void g4r_72f180(void);
@@ -346,18 +323,11 @@ extern "C" void g4r_75c010(void);
 
 
 // recovered bodies (sources/Recovered)
-extern "C" void g4r_71ff00(void);
-extern "C" void g4r_720380(void);
 extern "C" void g4r_722d00(void);
 extern "C" void g4r_733020(void);
-extern "C" void g4r_734e00(void);
 extern "C" void g4r_735470(void);
-extern "C" void g4r_737570(void);
-extern "C" void g4r_738620(void);
 extern "C" void g4r_738910(void);
-extern "C" void g4r_739da0(void);
 extern "C" void g4r_744300(void);
-extern "C" void g4r_75c9e0(void);
 
 
 
@@ -374,22 +344,17 @@ extern "C" void g4r_72c8c0(void);
 extern "C" void g4r_72c950(void);
 extern "C" void g4r_72c9f0(void);
 extern "C" void g4r_72ef00(void);
-extern "C" void g4r_7378f0(void);
 extern "C" void g4r_7428f0(void);
 extern "C" void g4r_748000(void);
 extern "C" void g4r_74f830(void);
 extern "C" void g4r_751a20(void);
 extern "C" void g4r_75a550(void);
 extern "C" void g4r_75e170(void);
-extern "C" void g4r_75e240(void);
 extern "C" void g4r_75f020(void);
 extern "C" void g4r_75faa0(void);
 extern "C" void g4r_760350(void);
 extern "C" void g4r_760fc0(void);
 extern "C" void g4r_764820(void);
-extern "C" void g4r_768e40(void);
-extern "C" void g4r_76bba0(void);
-extern "C" void g4r_76d440(void);
 
 
 // recovered bodies (sources/Recovered)
@@ -405,19 +370,14 @@ extern "C" void g4r_72c8c0(void);
 extern "C" void g4r_72c950(void);
 extern "C" void g4r_72c9f0(void);
 extern "C" void g4r_72ef00(void);
-extern "C" void g4r_7378f0(void);
 extern "C" void g4r_7428f0(void);
 extern "C" void g4r_748000(void);
 extern "C" void g4r_74f830(void);
 extern "C" void g4r_751a20(void);
 extern "C" void g4r_75a550(void);
 extern "C" void g4r_75e170(void);
-extern "C" void g4r_75e240(void);
 extern "C" void g4r_75faa0(void);
 extern "C" void g4r_764820(void);
-extern "C" void g4r_768e40(void);
-extern "C" void g4r_76bba0(void);
-extern "C" void g4r_76d440(void);
 
 // recovered from x86 (sources/Recovered)
 extern "C" {
@@ -429,8 +389,6 @@ void g4r_741060(void);
 
 // recovered from x86 (sources/Recovered)
 extern "C" {
-void g4r_737aa0(void);
-void g4r_7455b0(void);
 }
 
 // ----------------------------------------------------------------------------

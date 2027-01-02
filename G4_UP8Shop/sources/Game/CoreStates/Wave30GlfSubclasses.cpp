@@ -13,11 +13,11 @@
 #include <cstdlib>
 
 extern "C" {
-int32_t (**g4r_775500(uint32_t *g4p_a1))(int32_t);
-int32_t  g4r_774fd0(void);
-void    *g4r_7750b0(void);
-void     g4r_775150(void *g4p_a1, uint32_t *g4p_a2);
-void     g4r_775280(void *g4p_a1, uint32_t *g4p_a2);
+int32_t (**g4w3e_775500(uint32_t *g4p_a1))(int32_t);
+int32_t  g4w3e_774fd0(void);
+void    *g4w3e_7750b0(void);
+void     g4w3e_775150(void *g4p_a1, uint32_t *g4p_a2);
+void     g4w3e_775280(void *g4p_a1, uint32_t *g4p_a2);
 
 int32_t (**g4r_bd1de0(uint32_t *g4p_a1))(int32_t);
 int32_t  g4r_bd0960(void);
@@ -180,25 +180,25 @@ namespace glf {
 
 // [1] glf::TaskHandlerImpl_SpawnBase (glf::TaskHandlerBase::~TaskHandlerBase is trivial = default)
 TaskHandlerImpl_SpawnBase::~TaskHandlerImpl_SpawnBase() {
-    g4r_775500(reinterpret_cast<uint32_t *>(this));
+    g4w3e_775500(reinterpret_cast<uint32_t *>(this));
 }
 bool TaskHandlerImpl_SpawnBase::IsEquivalent(TaskHandlerBase *other) {
     return sub_774590(this, other);
 }
 void *TaskHandlerImpl_SpawnBase::GetTaskManagerPtr() {
-    return g4r_7750b0();
+    return g4w3e_7750b0();
 }
 void TaskHandlerImpl_SpawnBase::AddCondition(TaskCondition *cond) {
-    g4r_775150(this, reinterpret_cast<uint32_t *>(cond));
+    g4w3e_775150(this, reinterpret_cast<uint32_t *>(cond));
 }
 void TaskHandlerImpl_SpawnBase::RemoveCondition(TaskCondition *cond) {
-    g4r_775280(this, reinterpret_cast<uint32_t *>(cond));
+    g4w3e_775280(this, reinterpret_cast<uint32_t *>(cond));
 }
 
 // [2] glf::TaskHandlerImpl_Spawn (D1 0x775650 identical to SpawnBase -> = default!)
 TaskHandlerImpl_Spawn::~TaskHandlerImpl_Spawn() = default;
 int TaskHandlerImpl_Spawn::Consume() {
-    return g4r_774fd0();
+    return g4w3e_774fd0();
 }
 
 // [3] glf::TaskHandlerImpl_TU20ABase

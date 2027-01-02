@@ -12,40 +12,10 @@
 #include "Game/Physics/Havok/Wave32GameHavokTypes.h"
 #include "Game/Physics/TU06_PhysicsBodyAndSuspension.h"
 #include "Game/Entity/Handleable.h"
+#include <cmath>
+#include <cstring>
 #include <new>
 
-
-
-// recovered bodies (sources/Recovered)
-
-
-// recovered bodies (sources/Recovered)
-
-
-
-
-
-
-
-
-// recovered bodies (sources/Recovered)
-
-
-// recovered bodies (sources/Recovered)
-
-// recovered bodies (sources/Recovered)
-
-
-
-// recovered bodies (sources/Recovered)
-
-// recovered bodies (sources/Recovered)
-
-// recovered bodies (sources/Recovered)
-
-// recovered bodies (sources/Recovered)
-
-// recovered from x86 (sources/Recovered)
 // Wave 3B migrated C++ symbol aliases (replaces retired g4r_*)
 extern "C" void g4w3b_688c50(void) __asm__("_ZNK20PhysicsHavokVTOLBody23isChassisTouchingGroundEv");
 extern "C" void g4w3b_68d170(void) __asm__("_ZN15PhysicsBoatBody10stepActionEf");
@@ -57,52 +27,270 @@ extern "C" void g4w3b_6b3b30(void) __asm__("_ZN20PhysicsHavokMotoBody21updateVeh
 extern "C" void g4w3b_6b43c0(void) __asm__("_ZN36PhysicsVehicleLinearCastWheelCollide29vslot_13_wheelCollideCallbackEPKvhPv");
 extern "C" void g4w3b_6b5320(void) __asm__("_ZN22PhysicsVehicleInstance20vslot_05_applyActionEPKv");
 
+namespace {
 
-extern "C" void g4r_683dc0(void);
-extern "C" void g4r_683e80(void);
-extern "C" void g4r_683f90(void);
-extern "C" void g4r_6843f0(void);
-extern "C" void g4r_684490(void);
-extern "C" void g4r_684690(void);
-extern "C" void g4r_684710(void);
-extern "C" void g4r_684790(void);
-extern "C" void g4r_6847f0(void);
-extern "C" void g4r_6861a0(void);
-extern "C" void g4r_6862b0(void);
-extern "C" void g4r_686b30(void);
-extern "C" void g4r_687120(void);
-extern "C" void g4r_687750(void);
-extern "C" void g4r_687810(void);
-extern "C" void g4r_687de0(void);
-extern "C" void g4r_688820(void);
-extern "C" void g4r_68af20(void);
-extern "C" void g4r_68ba50(void);
-extern "C" void g4r_68bbd0(void);
-extern "C" void g4r_68bfd0(void);
-extern "C" void g4r_68c2c0(void);
-extern "C" void g4r_68ca60(void);
-extern "C" void g4r_68f170(void);
-extern "C" void g4r_691400(void);
-extern "C" void g4r_693a80(void);
-extern "C" void g4r_693b50(void);
-extern "C" void g4r_698620(void);
-extern "C" void g4r_699a50(void);
-extern "C" void g4r_69b5c0(void);
-extern "C" void g4r_69ba80(void);
-extern "C" void g4r_69bfd0(void);
-extern "C" void g4r_6a21e0(void);
-extern "C" void g4r_6a5150(void);
-extern "C" void g4r_6a6740(void);
-extern "C" void g4r_6a6a20(void);
-extern "C" void g4r_6a6b40(void);
-extern "C" void g4r_6a76c0(void);
-extern "C" void g4r_6a77c0(void);
-extern "C" void g4r_6a8470(void);
-extern "C" void g4r_6a8a30(void);
-extern "C" void g4r_6a9550(void);
-extern "C" void g4r_6aa830(void);
-extern "C" void g4r_6b0fb0(void);
-extern "C" void g4r_6b51a0(void);
+constexpr float kW3eCmToMeters = 0.01f;
+constexpr float kW3eKphToMph = 0.62150407f;
+
+// Invokes an sret-first virtual method (r0 = out, r1 = obj, r2+ = args...) without reversing ABI order.
+template <typename OutPtr, typename ObjPtr, typename... Args>
+inline void VCallSret(OutPtr out, ObjPtr obj, size_t byteOffset, Args... args)
+{
+    using Fn = void (*)(OutPtr, ObjPtr, Args...);
+    const uintptr_t vtable = *reinterpret_cast<const uintptr_t *>(obj);
+    Fn fn = *reinterpret_cast<const Fn *>(vtable + byteOffset);
+    fn(out, obj, args...);
+}
+
+inline int32_t floatBits(float v)
+{
+    int32_t bits = 0;
+    std::memcpy(&bits, &v, sizeof(bits));
+    return bits;
+}
+
+inline float floatFromBits(int32_t bits)
+{
+    float v = 0.0f;
+    std::memcpy(&v, &bits, sizeof(v));
+    return v;
+}
+
+inline float hkConvexDefaultRadiusFloat()
+{
+    float r = 0.0f;
+    std::memcpy(&r, &hkConvexShapeDefaultRadius, sizeof(r));
+    return r;
+}
+
+inline void *hkRouterAlloc(int32_t size)
+{
+    const uintptr_t addr = reinterpret_cast<uintptr_t>(
+        _emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
+    uint32_t *const heap = *reinterpret_cast<uint32_t **>(*reinterpret_cast<uint32_t *>(addr) + 44);
+    return G4_VCALL<void *>(heap, 8, size);
+}
+
+inline void destroyExtStringPtr(uint32_t *slot)
+{
+    const uint32_t tagged = *slot;
+    if ((tagged & 0xfffffffeu) != 0u) {
+        if ((tagged & 1u) != 0u) {
+            auto *const alloc = reinterpret_cast<hkMemoryRouter::Self *>(extAllocator::getInstance());
+            hkMemoryRouter::easyFree(
+                alloc, reinterpret_cast<hkMemoryAllocator::Self *>(static_cast<uintptr_t>(tagged - 1u)));
+        }
+        *slot = 0;
+    }
+}
+
+// Fast inverse square root with 2 Newton-Raphson iterations (matches Havok x86 0x698620).
+inline float fastRsqrtHkFloat(float x)
+{
+    const int32_t xi = floatBits(x);
+    const int32_t guessBits = ((xi + 0x7f800000) >> 31) & (0x5f375a86 - (xi >> 1));
+    float g = floatFromBits(guessBits);
+    const float halfX = 0.5f * x;
+    g = g * (1.5f - (g * g) * halfX);
+    g = g * (1.5f - (g * g) * halfX);
+    return g;
+}
+
+// Fast reciprocal with 3 Newton-Raphson iterations (matches Havok x86 0x698620).
+inline float fastRcpHkFloat(float x)
+{
+    const int32_t xi = floatBits(x);
+    const int32_t guessBits = (0x7f000000 - xi) & ((xi ^ (xi + 0x7f800000)) >> 31);
+    float g = floatFromBits(guessBits);
+    g = g * (2.0f - g * x);
+    g = g * (2.0f - g * x);
+    g = g * (2.0f - g * x);
+    return g;
+}
+
+// 1-step Newton-refined inverse sqrt (matches GCC -freciprocal-math in character cover/climb probes).
+inline float rsqrtNewton1(float lenSq)
+{
+    const float inv = 1.0f / std::sqrt(lenSq);
+    return ((lenSq * inv) * inv - 3.0f) * (inv * -0.5f);
+}
+
+inline void normalize2DNewton(float &x, float &y)
+{
+    const float lenSq = x * x + y * y;
+    if (lenSq != 0.0f) {
+        const float scale = rsqrtNewton1(lenSq);
+        x *= scale;
+        y *= scale;
+    }
+}
+
+inline uint8_t *getCharacterPhysicsBodyBase(int *charBody)
+{
+    const int32_t vbaseOffset = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(*charBody) - 12);
+    return reinterpret_cast<uint8_t *>(charBody) + vbaseOffset;
+}
+
+inline void *getCharacterPhysicsWorld(int *charBody)
+{
+    return *reinterpret_cast<void **>(getCharacterPhysicsBodyBase(charBody) + 28);
+}
+
+inline bool isIgnoredCharacterBodyType(uint32_t hitBodyPtr)
+{
+    if (hitBodyPtr == 0)
+        return false;
+    void *const body = reinterpret_cast<void *>(static_cast<uintptr_t>(hitBodyPtr));
+    if (G4_VCALL<int32_t>(body, 256) == 0)
+        return false;
+    const int32_t bodyType = G4_VCALL<int32_t>(body, 8);
+    return bodyType == 1024 || bodyType == 4 || bodyType == 4096;
+}
+
+struct alignas(16) W3ePhysW2HkVec4 {
+    float x;
+    float y;
+    float z;
+    float w;
+};
+static_assert(sizeof(W3ePhysW2HkVec4) == 16, "W3ePhysW2HkVec4 size mismatch");
+
+struct alignas(16) W3ePhysW2HkTransform {
+    float m[16];
+};
+static_assert(sizeof(W3ePhysW2HkTransform) == 64, "W3ePhysW2HkTransform size mismatch");
+
+struct W3ePhysW2HkArray {
+    void   *m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
+};
+static_assert(sizeof(W3ePhysW2HkArray) == 12, "W3ePhysW2HkArray size mismatch");
+
+struct alignas(16) W3ePhysW2HkRayCastOutput {
+    float    m_normal[4];       // +0x00..+0x0f
+    float    m_hitFraction;     // +0x10
+    int32_t  m_extraInfo;       // +0x14
+    int32_t  m_shapeKeys[10];   // +0x18..+0x3f ([2] @ +0x20 = -1)
+    int32_t  m_shapeKeyIndex;   // +0x40
+    uint32_t m_rootCollidable;  // +0x44
+    uint32_t m_pad48[4];        // +0x48..+0x57
+};
+static_assert(sizeof(W3ePhysW2HkRayCastOutput) == 96, "W3ePhysW2HkRayCastOutput size mismatch");
+
+struct W3ePhysW2RayCastCInfo {
+    const void *m_vtable;          // +0x00 (&off_204B138)
+    uint32_t    m_filterInfo;      // +0x04
+    uint32_t    m_collisionGroup;  // +0x08
+    uint8_t     m_flag0C;          // +0x0c
+    uint8_t     m_pad0D[3];        // +0x0d..+0x0f
+    uint32_t    m_field10;         // +0x10
+    G4Vec3f     m_start;           // +0x14..+0x1f
+    G4Vec3f     m_end;             // +0x20..+0x2b
+};
+static_assert(sizeof(W3ePhysW2RayCastCInfo) == 44, "W3ePhysW2RayCastCInfo size mismatch");
+
+struct W3ePhysW2RayCastResult {
+    int32_t  m_field00;     // +0x00 (-1)
+    uint32_t m_hitBody;     // +0x04 (ref-counted via sub_67E990)
+    uint32_t m_fields08[9]; // +0x08..+0x2b
+    int32_t  m_field2C;     // +0x2c (-1)
+    int32_t  m_field30;     // +0x30 (-1)
+    G4Vec3f  m_hitNormal;   // +0x34..+0x3f
+    G4Vec3f  m_hitPoint;    // +0x40..+0x4b
+    float    m_hitDistance; // +0x4c
+    uint32_t m_field50;     // +0x50
+};
+static_assert(sizeof(W3ePhysW2RayCastResult) == 84, "W3ePhysW2RayCastResult size mismatch");
+
+struct W3ePhysW2CapsuleShapeDesc {
+    const void *m_vtable;   // +0x00 (&off_2055378)
+    float       m_radius;   // +0x04 (5.0f)
+    G4Vec3f     m_vertexA;  // +0x08..+0x13 (0, 0, 100)
+    G4Vec3f     m_vertexB;  // +0x14..+0x1f (0, 0, 50)
+};
+static_assert(sizeof(W3ePhysW2CapsuleShapeDesc) == 32, "W3ePhysW2CapsuleShapeDesc size mismatch");
+
+struct W3ePhysW2ShapeCastCInfo {
+    const void *m_vtable;          // +0x00 (&off_2055388)
+    uint32_t    m_filterInfo;      // +0x04
+    uint32_t    m_collisionGroup;  // +0x08
+    uint8_t     m_flag0C;          // +0x0c
+    uint8_t     m_pad0D[3];        // +0x0d..+0x0f
+    G4Vec3f     m_start;           // +0x10..+0x1b
+    const void *m_shape;           // +0x1c (&W3ePhysW2CapsuleShapeDesc)
+    G4Vec3f     m_end;             // +0x20..+0x2b
+    float       m_maxDist;         // +0x2c (40.0f)
+};
+static_assert(sizeof(W3ePhysW2ShapeCastCInfo) == 48, "W3ePhysW2ShapeCastCInfo size mismatch");
+
+struct W3ePhysW2CoverOutput {
+    G4Vec3f                m_dir;        // +0x00..+0x0b
+    int32_t                m_coverType;  // +0x0c (-1, 0, 1, 2)
+    uint32_t               m_flags10;    // +0x10
+    uint32_t               m_flags14;    // +0x14
+    W3ePhysW2RayCastResult m_hit;        // +0x18..+0x6b
+    uint8_t                m_flag6C;     // +0x6c
+};
+static_assert(offsetof(W3ePhysW2CoverOutput, m_hit) == 24, "W3ePhysW2CoverOutput::m_hit offset mismatch");
+static_assert(offsetof(W3ePhysW2CoverOutput, m_flag6C) == 108, "W3ePhysW2CoverOutput::m_flag6C offset mismatch");
+
+struct W3ePhysW2ClimbRaySample {
+    uint8_t  m_hit;          // +0x00
+    uint8_t  m_pad01[3];     // +0x01..+0x03
+    float    m_hitDistance;  // +0x04
+    float    m_rayHeight;    // +0x08
+    uint32_t m_bodyType;     // +0x0c
+    G4Vec3f  m_hitNormal;    // +0x10..+0x1b
+    G4Vec3f  m_hitPoint;     // +0x1c..+0x27
+    uint32_t m_hitBody;      // +0x28
+};
+static_assert(sizeof(W3ePhysW2ClimbRaySample) == 44, "W3ePhysW2ClimbRaySample size mismatch");
+
+inline void initRayCastResult(W3ePhysW2RayCastResult &res)
+{
+    res.m_hitBody = 0;
+    sub_67E990(&res.m_hitBody, 0);
+    std::memset(res.m_fields08, 0, sizeof(res.m_fields08));
+    res.m_hitNormal = {0.0f, 0.0f, 0.0f};
+    res.m_hitPoint = {0.0f, 0.0f, 0.0f};
+    sub_67E990(&res.m_hitBody, 0);
+    res.m_field2C = -1;
+    res.m_field30 = -1;
+    res.m_field00 = -1;
+    res.m_hitDistance = 0.0f;
+    res.m_field50 = 0;
+}
+
+inline void releaseRayCastResult(W3ePhysW2RayCastResult &res)
+{
+    sub_67E990(&res.m_hitBody, 0);
+}
+
+inline void copyRayCastResult(W3ePhysW2RayCastResult &dst, const W3ePhysW2RayCastResult &src)
+{
+    dst.m_field00 = src.m_field00;
+    sub_67E990(&dst.m_hitBody, static_cast<int>(src.m_hitBody));
+    std::memcpy(dst.m_fields08, src.m_fields08, sizeof(dst.m_fields08));
+    dst.m_field2C = src.m_field2C;
+    dst.m_field30 = src.m_field30;
+    dst.m_hitNormal = src.m_hitNormal;
+    dst.m_hitPoint = src.m_hitPoint;
+    dst.m_hitDistance = src.m_hitDistance;
+    dst.m_field50 = src.m_field50;
+}
+
+inline void releaseShapeCastVector(G4VectorRaw &vec)
+{
+    auto *const begin = static_cast<W3ePhysW2RayCastResult *>(vec.m_start);
+    auto *const end = static_cast<W3ePhysW2RayCastResult *>(vec.m_finish);
+    for (auto *it = begin; it != end; ++it)
+        releaseRayCastResult(*it);
+    if (begin != nullptr)
+        opDelete(begin);
+}
+
+} // namespace
 
 // ----------------------------------------------------------------------------
 // Function: sub_681FB0  (binary VA: 0x681fb0)
@@ -1371,11 +1559,13 @@ int sub_683DB0(uint32_t *a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_683DC0  (binary VA: 0x683dc0)
-// Original: sub_683DC0
+// Original: PhysicsHavokRigidBody::applyLinearImpulse
 // ----------------------------------------------------------------------------
 int sub_683DC0(int a1, float *a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_683dc0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
+  reinterpret_cast<PhysicsHavokRigidBody *>(static_cast<uintptr_t>(a1))
+      ->PhysicsHavokRigidBody::applyLinearImpulse(*reinterpret_cast<const G4Vec3f *>(a2));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1389,11 +1579,15 @@ int sub_683E70(uint32_t *a1, int a2, int a3)
 
 // ----------------------------------------------------------------------------
 // Function: sub_683E80  (binary VA: 0x683e80)
-// Original: sub_683E80
+// Original: PhysicsHavokRigidBody::applyPointImpulse
 // ----------------------------------------------------------------------------
 int sub_683E80(int a1, int a2, int a3)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_683e80)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
+  reinterpret_cast<PhysicsHavokRigidBody *>(static_cast<uintptr_t>(a1))
+      ->PhysicsHavokRigidBody::applyPointImpulse(
+          *reinterpret_cast<const G4Vec3f *>(static_cast<uintptr_t>(a2)),
+          *reinterpret_cast<const G4Vec3f *>(static_cast<uintptr_t>(a3)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1407,11 +1601,13 @@ int sub_683F80(uint32_t *a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_683F90  (binary VA: 0x683f90)
-// Original: sub_683F90
+// Original: PhysicsHavokRigidBody::applyAngularImpulse
 // ----------------------------------------------------------------------------
 int sub_683F90(int a1, void **a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_683f90)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
+  reinterpret_cast<PhysicsHavokRigidBody *>(static_cast<uintptr_t>(a1))
+      ->PhysicsHavokRigidBody::applyAngularImpulse(*reinterpret_cast<const G4Vec3f *>(a2));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1548,11 +1744,13 @@ int sub_6843D0(uint32_t *a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_6843F0  (binary VA: 0x6843f0)
-// Original: sub_6843F0
+// Original: PhysicsHavokRigidBody::setPosition
 // ----------------------------------------------------------------------------
 int sub_6843F0(int a1, float *a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_6843f0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
+  reinterpret_cast<PhysicsHavokRigidBody *>(static_cast<uintptr_t>(a1))
+      ->PhysicsHavokRigidBody::setPosition(*reinterpret_cast<const G4Vec3f *>(a2), false);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1566,11 +1764,13 @@ int sub_684470(uint32_t *a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_684490  (binary VA: 0x684490)
-// Original: sub_684490
+// Original: PhysicsHavokRigidBody::setCenterOfMassLocal
 // ----------------------------------------------------------------------------
 int sub_684490(int a1, float *a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_684490)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
+  reinterpret_cast<PhysicsHavokRigidBody *>(static_cast<uintptr_t>(a1))
+      ->PhysicsHavokRigidBody::setCenterOfMassLocal(*reinterpret_cast<const G4Vec3f *>(a2));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1655,11 +1855,13 @@ int sub_684670(uint32_t *a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_684690  (binary VA: 0x684690)
-// Original: sub_684690
+// Original: PhysicsHavokRigidBody::setRotation
 // ----------------------------------------------------------------------------
 int sub_684690(int a1, uint32_t *a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_684690)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
+  reinterpret_cast<PhysicsHavokRigidBody *>(static_cast<uintptr_t>(a1))
+      ->PhysicsHavokRigidBody::setRotation(*reinterpret_cast<const G4Quatf *>(a2));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1673,12 +1875,13 @@ long double sub_684700(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_684710  (binary VA: 0x684710)
-// Original: sub_684710
+// Original: PhysicsHavokRigidBody::getMaxLinearVelocity
 // ----------------------------------------------------------------------------
-extern "C" void g4r_684710(void);
 long double sub_684710(int a1)
 {
-  return (long double)reinterpret_cast<double (*)(int32_t)>(&g4r_684710)(a1);
+  return static_cast<long double>(
+      reinterpret_cast<const PhysicsHavokRigidBody *>(static_cast<uintptr_t>(a1))
+          ->PhysicsHavokRigidBody::getMaxLinearVelocity());
 }
 
 // ----------------------------------------------------------------------------
@@ -1692,12 +1895,13 @@ long double sub_684770(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_684790  (binary VA: 0x684790)
-// Original: sub_684790
+// Original: PhysicsHavokRigidBody::getMaxAngularVelocity
 // ----------------------------------------------------------------------------
-extern "C" void g4r_684790(void);
 long double sub_684790(int a1)
 {
-  return (long double)reinterpret_cast<double (*)(int32_t)>(&g4r_684790)(a1);
+  return static_cast<long double>(
+      reinterpret_cast<const PhysicsHavokRigidBody *>(static_cast<uintptr_t>(a1))
+          ->PhysicsHavokRigidBody::getMaxAngularVelocity());
 }
 
 // ----------------------------------------------------------------------------
@@ -1711,11 +1915,12 @@ int sub_6847E0(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_6847F0  (binary VA: 0x6847f0)
-// Original: sub_6847F0
+// Original: PhysicsHavokRigidBody::isActive
 // ----------------------------------------------------------------------------
 int sub_6847F0(int a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_6847f0)((uint32_t)a1);
+  return reinterpret_cast<const PhysicsHavokRigidBody *>(static_cast<uintptr_t>(a1))
+      ->PhysicsHavokRigidBody::isActive() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -2652,22 +2857,88 @@ int sub_686060(int *a1, int *a2, int *a3, int a4, int a5)
 
 // ----------------------------------------------------------------------------
 // Function: sub_6861A0  (binary VA: 0x6861a0)
-// Original: sub_6861A0
+// Original: PhysicsHavokRigidBody::getRotationApprox
 // ----------------------------------------------------------------------------
 int sub_6861A0(long double a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, char a9, int a10, int a11, int a12, char a13, int a14, int a15, int a16, char a17, int a18, int a19, int a20, char a21)
 {
-  // the lift lost track of this frame (locals read as arguments): use the recovered body
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_6861a0)((uint32_t)a2, (uint32_t)a3);
+  (void)a1; (void)a4; (void)a5; (void)a6; (void)a7; (void)a8; (void)a9; (void)a10; (void)a11; (void)a12;
+  (void)a13; (void)a14; (void)a15; (void)a16; (void)a17; (void)a18; (void)a19; (void)a20; (void)a21;
+  *reinterpret_cast<G4Quatf *>(static_cast<uintptr_t>(a2)) =
+      reinterpret_cast<const PhysicsHavokRigidBody *>(static_cast<uintptr_t>(a3))
+          ->PhysicsHavokRigidBody::getRotationApprox();
+  return a2;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6862B0  (binary VA: 0x6862b0)
-// Original: sub_6862B0
+// Original: PhysicsVehicleRayCastWheelCollide::collideWheels (single-ray plane projection)
 // ----------------------------------------------------------------------------
 int sub_6862B0(int *a1, uint32_t *a2, float a3, int a4)
 {
-  // the lift lost track of this frame (locals read as arguments): use the recovered body
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_6862b0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3), (uint32_t)a4);
+  W3ePhysW2HkVec4 rayStart = {};
+  W3ePhysW2HkVec4 rayEnd = {};
+  W3ePhysW2HkRayCastOutput baseHit = {};
+  baseHit.m_hitFraction = 1.0f;
+  baseHit.m_extraInfo = -1;
+  baseHit.m_shapeKeys[2] = -1;
+  baseHit.m_shapeKeyIndex = 0;
+  baseHit.m_rootCollidable = 0;
+
+  G4_VCALL<void>(a1, 76, a2, &rayStart, &rayEnd);
+  G4_VCALL<void>(a1, 56, &rayStart, &rayEnd, &baseHit, 0, static_cast<uint8_t>(1));
+
+  float planeNx = 0.0f;
+  float planeNy = 0.0f;
+  float planeNz = 0.0f;
+  float planeD = 0.0f;
+  if (baseHit.m_rootCollidable != 0) {
+    planeNx = baseHit.m_normal[0];
+    planeNy = baseHit.m_normal[1];
+    planeNz = baseHit.m_normal[2];
+    const float hitX = (rayEnd.x - rayStart.x) * baseHit.m_hitFraction + rayStart.x;
+    const float hitY = (rayEnd.y - rayStart.y) * baseHit.m_hitFraction + rayStart.y;
+    const float hitZ = (rayEnd.z - rayStart.z) * baseHit.m_hitFraction + rayStart.z;
+    planeD = -(hitX * planeNx + hitY * planeNy + hitZ * planeNz);
+  }
+
+  const uint8_t numWheels = *reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(a2[7] + 32));
+  for (uint32_t wheelIdx = 0; wheelIdx < numWheels; ++wheelIdx) {
+    W3ePhysW2HkRayCastOutput wheelHit = baseHit;
+    void *const wheelOut = reinterpret_cast<void *>(static_cast<uintptr_t>(a4) + 96u * wheelIdx);
+    const uint8_t *const wheelInfo =
+        reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(a2[19]) + 224u * wheelIdx);
+
+    bool projectedHit = false;
+    if (baseHit.m_rootCollidable != 0) {
+      const float hpX = *reinterpret_cast<const float *>(wheelInfo + 80);
+      const float hpY = *reinterpret_cast<const float *>(wheelInfo + 84);
+      const float hpZ = *reinterpret_cast<const float *>(wheelInfo + 88);
+      const float endX = *reinterpret_cast<const float *>(wheelInfo + 96);
+      const float endY = *reinterpret_cast<const float *>(wheelInfo + 100);
+      const float endZ = *reinterpret_cast<const float *>(wheelInfo + 104);
+      const float denom = (endX - hpX) * planeNx + (endY - hpY) * planeNy + (endZ - hpZ) * planeNz;
+      if (denom != 0.0f) {
+        const float t = -(hpX * planeNx + hpY * planeNy + hpZ * planeNz + planeD) / denom;
+        if (t <= 1.0f) {
+          wheelHit.m_hitFraction = t;
+          G4_VCALL<void>(a1, 68, a2, static_cast<int32_t>(wheelIdx), &wheelHit, wheelOut);
+          projectedHit = true;
+        }
+      }
+    }
+    if (!projectedHit)
+      G4_VCALL<void>(a1, 72, a2, static_cast<int32_t>(wheelIdx), wheelOut);
+
+    G4_VCALL<void>(a1, 52, a2, static_cast<int32_t>(wheelIdx), wheelOut);
+  }
+
+  const float *const chassisBody = reinterpret_cast<const float *>(static_cast<uintptr_t>(a2[6]));
+  const float linSpeedSq =
+      chassisBody[108] * chassisBody[108] +
+      chassisBody[109] * chassisBody[109] +
+      chassisBody[110] * chassisBody[110];
+  const uint8_t isLowSpeed = (linSpeedSq < 0.1f) ? 1u : 0u;
+  return G4_VCALL<int>(a1, 60, a3, isLowSpeed);
 }
 
 // ----------------------------------------------------------------------------
@@ -2873,26 +3144,33 @@ float * sub_6868F0(float *result, float *a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_686B30  (binary VA: 0x686b30)
-// Original: sub_686B30
+// Original: PhysicsCharacterBody::UpdateMovement
 // ----------------------------------------------------------------------------
 int sub_686B30(uint32_t *a1, int a2, float *a3)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_686b30)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
+  reinterpret_cast<PhysicsCharacterBody *>(a1)->PhysicsCharacterBody::UpdateMovement(
+      *reinterpret_cast<const PhysicsCharacterInput *>(static_cast<uintptr_t>(a2)),
+      reinterpret_cast<PhysicsCharacterOutput *>(a3));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_687120  (binary VA: 0x687120)
-// Original: sub_687120
+// Original: PhysicsHavokRigidBody::getPositionApprox
 // ----------------------------------------------------------------------------
 float * sub_687120(long double a1, float *a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, float a13, float a14, float a15)
 {
-  // the lift lost track of this frame (locals read as arguments): use the recovered body
-  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_687120)((uint32_t)(uintptr_t)a2, (uint32_t)a3);
+  (void)a1; (void)a4; (void)a5; (void)a6; (void)a7; (void)a8; (void)a9; (void)a10; (void)a11; (void)a12;
+  (void)a13; (void)a14; (void)a15;
+  *reinterpret_cast<G4Vec3f *>(a2) =
+      reinterpret_cast<const PhysicsHavokRigidBody *>(static_cast<uintptr_t>(a3))
+          ->PhysicsHavokRigidBody::getPositionApprox();
+  return a2;
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_6876C0  (binary VA: 0x6871e0)
-// Original: sub_6876C0
+// Function: sub_6876C0  (binary VA: 0x6876c0)
+// Original: virtual-base thunk to PhysicsHavokRigidBody::setAngularVelocity
 // ----------------------------------------------------------------------------
 int sub_6876C0(uint32_t *a1, int a2)
 {
@@ -2934,11 +3212,13 @@ int sub_687740(uint32_t *a1, int a2, int a3)
 
 // ----------------------------------------------------------------------------
 // Function: sub_687750  (binary VA: 0x687750)
-// Original: sub_687750
+// Original: PhysicsHavokRigidBody::applyForce
 // ----------------------------------------------------------------------------
 int sub_687750(int a1, float *a2, int a3)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_687750)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
+  reinterpret_cast<PhysicsHavokRigidBody *>(static_cast<uintptr_t>(a1))
+      ->PhysicsHavokRigidBody::applyForce(*reinterpret_cast<const G4Vec3f *>(a2), floatFromBits(a3));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -2952,11 +3232,13 @@ int sub_687800(uint32_t *a1, int a2, int a3)
 
 // ----------------------------------------------------------------------------
 // Function: sub_687810  (binary VA: 0x687810)
-// Original: sub_687810
+// Original: PhysicsHavokRigidBody::applyTorque
 // ----------------------------------------------------------------------------
 int sub_687810(int a1, float *a2, int a3)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_687810)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
+  reinterpret_cast<PhysicsHavokRigidBody *>(static_cast<uintptr_t>(a1))
+      ->PhysicsHavokRigidBody::applyTorque(*reinterpret_cast<const G4Vec3f *>(a2), floatFromBits(a3));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -3043,11 +3325,13 @@ int sub_687DD0(uint32_t *a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_687DE0  (binary VA: 0x687de0)
-// Original: sub_687DE0
+// Original: PhysicsHavokRigidBody::setLinearVelocity
 // ----------------------------------------------------------------------------
 int sub_687DE0(int a1, float *a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_687de0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
+  reinterpret_cast<PhysicsHavokRigidBody *>(static_cast<uintptr_t>(a1))
+      ->PhysicsHavokRigidBody::setLinearVelocity(*reinterpret_cast<const G4Vec3f *>(a2));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -3228,12 +3512,13 @@ uint32_t * sub_6885D0(uint32_t *a1, const void *a2_raw, int a3)
 
 // ----------------------------------------------------------------------------
 // Function: sub_688820  (binary VA: 0x688820)
-// Original: sub_688820
+// Original: PhysicsHavokRigidBody::_isRigidBodyTouchingGround
 // ----------------------------------------------------------------------------
 int sub_688820(int *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11)
 {
-  // the lift lost track of this frame (locals read as arguments): use the recovered body
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_688820)((uint32_t)(uintptr_t)a1);
+  (void)a2; (void)a3; (void)a4; (void)a5; (void)a6; (void)a7; (void)a8; (void)a9; (void)a10; (void)a11;
+  return reinterpret_cast<const PhysicsHavokRigidBody *>(a1)
+      ->PhysicsHavokRigidBody::_isRigidBodyTouchingGround() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -3260,7 +3545,6 @@ int sub_688A20(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, i
     return 0;
 }
 
-extern "C" void g4r_688820(void);
 // ----------------------------------------------------------------------------
 // Function: sub_688A40  (binary VA: 0x688a40)
 // Original: sub_688A40
@@ -3766,12 +4050,17 @@ float * sub_68A1B0(float *a1, const void *a2_raw, int a3)
 
 // ----------------------------------------------------------------------------
 // Function: sub_68AF20  (binary VA: 0x68af20)
-// Original: sub_68AF20
+// Original: PhysicsHavokRigidBody::getAabb
 // ----------------------------------------------------------------------------
 float * sub_68AF20(float *a1, int a2, char a3, float a4, float a5, float a6, int a7, float a8, float a9, float a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27)
 {
-  // the lift lost track of this frame (locals read as arguments): use the recovered body
-  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_68af20)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
+  (void)a4; (void)a5; (void)a6; (void)a7; (void)a8; (void)a9; (void)a10; (void)a11; (void)a12;
+  (void)a13; (void)a14; (void)a15; (void)a16; (void)a17; (void)a18; (void)a19; (void)a20;
+  (void)a21; (void)a22; (void)a23; (void)a24; (void)a25; (void)a26; (void)a27;
+  *reinterpret_cast<G4AABBox3Df *>(a1) =
+      reinterpret_cast<const PhysicsHavokRigidBody *>(static_cast<uintptr_t>(a2))
+          ->PhysicsHavokRigidBody::getAabb(a3 != 0);
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -4082,21 +4371,30 @@ LABEL_34:
 
 // ----------------------------------------------------------------------------
 // Function: sub_68BA50  (binary VA: 0x68ba50)
-// Original: sub_68BA50
+// Original: PhysicsHavokRigidBody::getTransform
 // ----------------------------------------------------------------------------
 int sub_68BA50(int a1, int a2, int a3, int a4, int a5, int a6, int a7, float a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23)
 {
-  // the lift lost track of this frame (locals read as arguments): use the recovered body
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_68ba50)((uint32_t)a1, (uint32_t)a2);
+  (void)a3; (void)a4; (void)a5; (void)a6; (void)a7; (void)a8; (void)a9; (void)a10; (void)a11;
+  (void)a12; (void)a13; (void)a14; (void)a15; (void)a16; (void)a17; (void)a18; (void)a19;
+  (void)a20; (void)a21; (void)a22; (void)a23;
+  *reinterpret_cast<G4Mat4f *>(static_cast<uintptr_t>(a1)) =
+      reinterpret_cast<const PhysicsHavokRigidBody *>(static_cast<uintptr_t>(a2))
+          ->PhysicsHavokRigidBody::getTransform();
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_68BBD0  (binary VA: 0x68bbd0)
-// Original: sub_68BBD0
+// Original: virtual-base thunk to PhysicsHavokRigidBody::getShapeTransform (0x68bbf0)
 // ----------------------------------------------------------------------------
 int sub_68BBD0(int a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_68bbd0)((uint32_t)a1);
+  // Dead 1-arg legacy stub for the 5-insn virtual-base thunk 0x68bbd0 -> 0x68bbf0
+  // (true x86 ABI is 3-arg sret `(out, obj, shapeKey)`; 0 callers in C++/Recovered,
+  // native vtables dispatch through PhysicsHavokRigidBody::getShapeTransform).
+  (void)a1;
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -4208,31 +4506,45 @@ int sub_68BEE0(const void *a1_ptr, const void *a2_raw, int a3)
 
 // ----------------------------------------------------------------------------
 // Function: sub_68BFD0  (binary VA: 0x68bfd0)
-// Original: sub_68BFD0
+// Original: PhysicsHavokRigidBody::getTransformApprox
 // ----------------------------------------------------------------------------
 int sub_68BFD0(long double a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, float a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, char a25, int a26, int a27, int a28, int a29, int a30, int a31, int a32, int a33, int a34, int a35, int a36, float a37, float a38, float a39)
 {
-  // the lift lost track of this frame (locals read as arguments): use the recovered body
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_68bfd0)((uint32_t)a2, (uint32_t)a3);
+  (void)a1; (void)a4; (void)a5; (void)a6; (void)a7; (void)a8; (void)a9; (void)a10; (void)a11;
+  (void)a12; (void)a13; (void)a14; (void)a15; (void)a16; (void)a17; (void)a18; (void)a19; (void)a20;
+  (void)a21; (void)a22; (void)a23; (void)a24; (void)a25; (void)a26; (void)a27; (void)a28; (void)a29;
+  (void)a30; (void)a31; (void)a32; (void)a33; (void)a34; (void)a35; (void)a36; (void)a37; (void)a38; (void)a39;
+  *reinterpret_cast<G4Mat4f *>(static_cast<uintptr_t>(a2)) =
+      reinterpret_cast<const PhysicsHavokRigidBody *>(static_cast<uintptr_t>(a3))
+          ->PhysicsHavokRigidBody::getTransformApprox();
+  return a2;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_68C2B0  (binary VA: 0x68c2b0)
-// Original: sub_68C2B0
+// Original: virtual-base thunk to PhysicsCharacterBody::Create
 // ----------------------------------------------------------------------------
 int sub_68C2B0(uint32_t *a1, int a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_68c2c0)((uint32_t)(uintptr_t)((char *)a1 + *(uint32_t *)(*a1 - 20)), (uint32_t)a2);
+  const int32_t vbaseOffset = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(*a1) - 20);
+  auto *const self = reinterpret_cast<PhysicsCharacterBody *>(reinterpret_cast<char *>(a1) + vbaseOffset);
+  return self->PhysicsCharacterBody::Create(*reinterpret_cast<const PhysicsBodyCInfo *>(static_cast<uintptr_t>(a2))) ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_68C2C0  (binary VA: 0x68c2c0)
-// Original: sub_68C2C0
+// Original: PhysicsCharacterBody::Create
 // ----------------------------------------------------------------------------
 int sub_68C2C0(int *a1, uint32_t *a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, void **a20, void **a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31, int a32, int a33, int a34, int a35, int a36, int a37, int a38, int a39, int a40, int a41, int a42, int a43, int a44, int a45, int a46, int a47, int a48, int a49, int a50, int a51, int a52, int a53, int a54, int a55, int a56, int (**a57)(int))
 {
-  // the lift lost track of this frame (locals read as arguments): use the recovered body
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_68c2c0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
+  (void)a3; (void)a4; (void)a5; (void)a6; (void)a7; (void)a8; (void)a9; (void)a10; (void)a11; (void)a12;
+  (void)a13; (void)a14; (void)a15; (void)a16; (void)a17; (void)a18; (void)a19; (void)a20; (void)a21; (void)a22;
+  (void)a23; (void)a24; (void)a25; (void)a26; (void)a27; (void)a28; (void)a29; (void)a30; (void)a31; (void)a32;
+  (void)a33; (void)a34; (void)a35; (void)a36; (void)a37; (void)a38; (void)a39; (void)a40; (void)a41; (void)a42;
+  (void)a43; (void)a44; (void)a45; (void)a46; (void)a47; (void)a48; (void)a49; (void)a50; (void)a51; (void)a52;
+  (void)a53; (void)a54; (void)a55; (void)a56; (void)a57;
+  return reinterpret_cast<PhysicsCharacterBody *>(a1)
+      ->PhysicsCharacterBody::Create(*reinterpret_cast<const PhysicsBodyCInfo *>(a2)) ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -4285,11 +4597,14 @@ float * sub_68C8F0(float *a1, const void *a2, float *a3)
 
 // ----------------------------------------------------------------------------
 // Function: sub_68CA60  (binary VA: 0x68ca60)
-// Original: sub_68CA60
+// Original: PhysicsHavokRigidBody::getShapeAabb
 // ----------------------------------------------------------------------------
 float * sub_68CA60(float *a1, int a2, unsigned int a3, char a4)
 {
-  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_68ca60)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
+  *reinterpret_cast<G4AABBox3Df *>(a1) =
+      reinterpret_cast<const PhysicsHavokRigidBody *>(static_cast<uintptr_t>(a2))
+          ->PhysicsHavokRigidBody::getShapeAabb(a3, a4 != 0);
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -4902,12 +5217,17 @@ int sub_68F160(uint32_t *a1, int a2, int a3, int a4, int a5, int a6, int a7, int
 
 // ----------------------------------------------------------------------------
 // Function: sub_68F170  (binary VA: 0x68f170)
-// Original: sub_68F170
+// Original: PhysicsHavokCharacterBody::Create
 // ----------------------------------------------------------------------------
 int sub_68F170(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, char a27, char a28, int a29, int a30, int a31, float a32, float a33, float a34, int a35, int a36, int a37, int a38, int a39, int a40, int a41, int a42, int a43, int a44, int a45, int a46, int a47, int a48, int a49)
 {
-  // the lift lost track of this frame (locals read as arguments): use the recovered body
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_68f170)((uint32_t)a1, (uint32_t)a2);
+  (void)a3; (void)a4; (void)a5; (void)a6; (void)a7; (void)a8; (void)a9; (void)a10; (void)a11; (void)a12;
+  (void)a13; (void)a14; (void)a15; (void)a16; (void)a17; (void)a18; (void)a19; (void)a20; (void)a21; (void)a22;
+  (void)a23; (void)a24; (void)a25; (void)a26; (void)a27; (void)a28; (void)a29; (void)a30; (void)a31; (void)a32;
+  (void)a33; (void)a34; (void)a35; (void)a36; (void)a37; (void)a38; (void)a39; (void)a40; (void)a41; (void)a42;
+  (void)a43; (void)a44; (void)a45; (void)a46; (void)a47; (void)a48; (void)a49;
+  return reinterpret_cast<PhysicsHavokCharacterBody *>(static_cast<uintptr_t>(a1))
+      ->PhysicsHavokCharacterBody::Create(*reinterpret_cast<const PhysicsBodyCInfo *>(static_cast<uintptr_t>(a2))) ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -5629,11 +5949,27 @@ int sub_691380(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_691400  (binary VA: 0x691400)
-// Original: sub_691400
+// Original: PhysicsHavokVehicleBody::getVehicleStatus
 // ----------------------------------------------------------------------------
 int sub_691400(int a1, int a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_691400)((uint32_t)a1, (uint32_t)a2);
+  const uint8_t *const vehicle =
+      *reinterpret_cast<const uint8_t *const *>(static_cast<uintptr_t>(a1 + 24));
+  // Signed int8_t currentGear (-fsigned-char Havok field at +0x8d)
+  *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(a2 + 12)) =
+      *reinterpret_cast<const int8_t *>(vehicle + 141);
+  *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a2)) =
+      *reinterpret_cast<const uint32_t *>(vehicle + 164);
+
+  const float speedKph = static_cast<float>(G4_VCALL<double>(const_cast<uint8_t *>(vehicle), 60));
+  *reinterpret_cast<float *>(static_cast<uintptr_t>(a2 + 4)) = speedKph;
+  *reinterpret_cast<float *>(static_cast<uintptr_t>(a2 + 8)) = speedKph * kW3eKphToMph;
+
+  const uint8_t *const updatedVehicle =
+      *reinterpret_cast<const uint8_t *const *>(static_cast<uintptr_t>(a1 + 24));
+  *reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(a2 + 16)) =
+      (updatedVehicle[140] != 0) ? 1u : 0u;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(updatedVehicle));
 }
 
 // ----------------------------------------------------------------------------
@@ -7078,21 +7414,75 @@ int sub_693660(uint32_t *a2, const void *a3_ptr)
 
 // ----------------------------------------------------------------------------
 // Function: sub_693A80  (binary VA: 0x693a80)
-// Original: sub_693A80
+// Original: PhysicsHavokCarBody::setPosition
 // ----------------------------------------------------------------------------
 int sub_693A80(const void *a1_ptr, float *a2)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_693a80)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
+  const uint8_t *const carBody = static_cast<const uint8_t *>(a1_ptr);
+  const uint32_t *vehicle = *reinterpret_cast<const uint32_t *const *>(carBody + 24);
+  void *const wheelCollide = reinterpret_cast<void *>(static_cast<uintptr_t>(vehicle[15]));
+  G4_VCALL<void>(wheelCollide, 64);
+
+  vehicle = *reinterpret_cast<const uint32_t *const *>(carBody + 24);
+  if (*reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(vehicle[7] + 32)) != 0) {
+    int32_t wheelIdx = 0;
+    do {
+      auto *const wheelInfo = reinterpret_cast<hkpVehicleInstance::WheelInfo::Self *>(
+          static_cast<uintptr_t>(vehicle[19]) + 224u * static_cast<uint32_t>(wheelIdx));
+      hkpVehicleInstance::WheelInfo::init(wheelInfo);
+      ++wheelIdx;
+      vehicle = *reinterpret_cast<const uint32_t *const *>(carBody + 24);
+    } while (wheelIdx < static_cast<int32_t>(
+                 *reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(vehicle[7] + 32))));
+  }
+
+  W3ePhysW2HkVec4 posMeters = {
+      a2[0] * kW3eCmToMeters,
+      a2[1] * kW3eCmToMeters,
+      a2[2] * kW3eCmToMeters,
+      0.0f
+  };
+  auto *const rigidBody = reinterpret_cast<hkpRigidBody::Self *>(static_cast<uintptr_t>(vehicle[6]));
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      hkpRigidBody::setPosition(rigidBody, reinterpret_cast<const hkVector4f::Self *>(&posMeters))));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_693B50  (binary VA: 0x693b50)
-// Original: sub_693B50
+// Original: PhysicsHavokVehicleBody::updateVehicleBodyInfo
 // ----------------------------------------------------------------------------
 int sub_693B50(long double a1, int a2, char a3, int a4)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_693b50)((uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
+  (void)a1;
+  int result = 0;
+  if ((a3 & 4) != 0) {
+    const uint32_t vehicle = *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(a2 + 24));
+    const uint32_t transmission = *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(vehicle + 44));
+    const int32_t topGearIdx = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(a4 + 944));
+    const float maxSpeedMph = kW3eKphToMph * *reinterpret_cast<const float *>(static_cast<uintptr_t>(a4 + 1076));
+    const float wheelRadius = *reinterpret_cast<const float *>(static_cast<uintptr_t>(a4 + 1080));
+    const float maxRpm = *reinterpret_cast<const float *>(static_cast<uintptr_t>(a4 + 1084));
+    const float topGearRatio = *reinterpret_cast<const float *>(static_cast<uintptr_t>(a4 + 4 * topGearIdx + 960));
+    const double ratio = static_cast<double>(
+        hkpVehicleDefaultTransmission::calculatePrimaryTransmissionRatio(
+            reinterpret_cast<hkpVehicleDefaultTransmission::Self *>(
+                static_cast<uintptr_t>(static_cast<uint32_t>(floatBits(maxSpeedMph)))),
+            wheelRadius,
+            maxRpm,
+            topGearRatio));
+    *reinterpret_cast<float *>(static_cast<uintptr_t>(transmission + 16)) = static_cast<float>(ratio);
+    result = static_cast<int>(transmission);
+  }
+  if ((a3 & 2) != 0) {
+    const uint32_t vehicle = *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(a2 + 24));
+    const uint32_t engine = *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(vehicle + 40));
+    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(engine + 20)) =
+        *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(a4 + 904));
+    result = static_cast<int>(engine);
+  }
+  if ((a3 & 8) != 0)
+    return sub_689E50(a2, a4);
+  return result;
 }
 
 // ----------------------------------------------------------------------------
@@ -9156,11 +9546,263 @@ g4_m128_lane<float>(v34, 0) = -(float)((float)((float)(v88 * v116[0]) + (float)(
 
 // ----------------------------------------------------------------------------
 // Function: sub_698620  (binary VA: 0x698620)
-// Original: sub_698620
+// Original: PhysicsHavokWind::applyWindToConvexVerticesShape
 // ----------------------------------------------------------------------------
 int sub_698620(int a1, const hkpConvexVerticesShape::Self *a2, int a3)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_698620)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
+  auto *const ctx = reinterpret_cast<float *>(static_cast<uintptr_t>(a1));
+  const auto *const xf = reinterpret_cast<const float *>(static_cast<uintptr_t>(a3));
+  const auto *const shapeWords = reinterpret_cast<const uint32_t *>(a2);
+
+  uint32_t *const monStream = *reinterpret_cast<uint32_t **>(
+      _emutls_get_address(&g4_emutls_v_hkMonitorStream__m_instance));
+  {
+    uint32_t *const cur = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(monStream[1]));
+    if (reinterpret_cast<uintptr_t>(cur) < static_cast<uintptr_t>(monStream[3])) {
+      cur[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>("TtConvex verts"));
+      cur[1] = static_cast<uint32_t>(__rdtsc());
+      monStream[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(cur + 3));
+    }
+  }
+
+  W3ePhysW2HkVec4 centerVec = {};
+  G4_VCALL<void>(const_cast<hkpConvexVerticesShape::Self *>(a2), 48, &centerVec);
+  {
+    const float cx = centerVec.x;
+    const float cy = centerVec.y;
+    const float cz = centerVec.z;
+    centerVec.x = cx * xf[0] + cy * xf[4] + cz * xf[8] + xf[12];
+    centerVec.y = cx * xf[1] + cy * xf[5] + cz * xf[9] + xf[13];
+    centerVec.z = cx * xf[2] + cy * xf[6] + cz * xf[10] + xf[14];
+    centerVec.w = cx * xf[3] + cy * xf[7] + cz * xf[11] + xf[15];
+  }
+
+  W3ePhysW2HkVec4 relWind = {0.0f, 0.0f, 0.0f, 0.0f};
+  void *const windField = *reinterpret_cast<void **>(static_cast<uintptr_t>(a1 + 72));
+  if (windField != nullptr)
+    G4_VCALL<void>(windField, 20, &centerVec, &relWind);
+
+  const float dragFactor = *reinterpret_cast<const float *>(static_cast<uintptr_t>(a1 + 76));
+  if (dragFactor > 0.0f) {
+    const float *const body = *reinterpret_cast<const float *const *>(static_cast<uintptr_t>(a1 + 32));
+    if (body != nullptr) {
+      const float rx = centerVec.x - body[80];
+      const float ry = centerVec.y - body[81];
+      const float rz = centerVec.z - body[82];
+      const float wx = body[112];
+      const float wy = body[113];
+      const float wz = body[114];
+      const float negDrag = -dragFactor;
+      const float ptVx = body[108] + rz * wy - ry * wz;
+      const float ptVy = body[109] + rx * wz - rz * wx;
+      const float ptVz = body[110] + ry * wx - rx * wy;
+      relWind.x += ptVx * negDrag;
+      relWind.y += ptVy * negDrag;
+      relWind.z += ptVz * negDrag;
+      relWind.w += body[111] * negDrag;
+    }
+  }
+
+  int32_t connUtilDummy = 0;
+  hkpConvexVerticesConnectivityUtil::ensureConnectivity(
+      reinterpret_cast<hkpConvexVerticesConnectivityUtil::Self *>(&connUtilDummy), a2);
+  const uint32_t *const connectivity =
+      reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(shapeWords[24]));
+
+  const int32_t numVerts = G4_VCALL<int32_t>(const_cast<hkpConvexVerticesShape::Self *>(a2), 52);
+  uint32_t *const routerTls = _emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
+  char *lifoBuf = nullptr;
+  if (numVerts != 0) {
+    uint32_t *const lifo = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(*routerTls));
+    const int32_t alignedBytes = (16 * numVerts + 127) & ~127;
+    char *const curPtr = reinterpret_cast<char *>(static_cast<uintptr_t>(lifo[3]));
+    if (alignedBytes <= static_cast<int32_t>(lifo[2]) &&
+        reinterpret_cast<uintptr_t>(curPtr + alignedBytes) <= static_cast<uintptr_t>(lifo[4])) {
+      lifoBuf = curPtr;
+      lifo[3] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(curPtr + alignedBytes));
+    } else {
+      lifoBuf = reinterpret_cast<char *>(static_cast<uintptr_t>(
+          hkLifoAllocator::allocateFromNewSlab(reinterpret_cast<hkLifoAllocator::Self *>(lifo), alignedBytes)));
+    }
+  }
+
+  W3ePhysW2HkArray vertsArray = {
+      lifoBuf,
+      0,
+      numVerts | static_cast<int32_t>(0x80000000u)
+  };
+  hkpConvexVerticesShape::getOriginalVertices(
+      const_cast<hkpConvexVerticesShape::Self *>(a2),
+      reinterpret_cast<hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(&vertsArray));
+
+  const int32_t numFaces = static_cast<int32_t>(connectivity[6]);
+  const uint8_t *const faceVertCounts =
+      reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(connectivity[5]));
+  const uint16_t *const vertIndices =
+      reinterpret_cast<const uint16_t *>(static_cast<uintptr_t>(connectivity[2]));
+  const char *const vertBytes = static_cast<const char *>(vertsArray.m_data);
+
+  uint16_t indexCursor = 0;
+  for (int32_t faceIdx = 0; faceIdx < numFaces; ++faceIdx) {
+    const uint16_t vertCount = faceVertCounts[faceIdx];
+    if (vertCount <= 2u) {
+      indexCursor = static_cast<uint16_t>(indexCursor + vertCount);
+      continue;
+    }
+
+    const int32_t baseIdx = indexCursor;
+    uint16_t nextCursor = static_cast<uint16_t>(indexCursor + 2u);
+    const int32_t faceEnd = baseIdx + vertCount;
+    const float *const v0 = reinterpret_cast<const float *>(vertBytes + 16u * vertIndices[baseIdx]);
+    const float *prevVert = reinterpret_cast<const float *>(vertBytes + 16u * vertIndices[baseIdx + 1]);
+
+    float totalArea = 0.0f;
+    float sumCentroidX = 0.0f;
+    float sumCentroidY = 0.0f;
+    float sumCentroidZ = 0.0f;
+    W3ePhysW2HkVec4 faceNormal = centerVec;
+
+    int32_t curIdx = nextCursor;
+    int32_t pairIdx = curIdx + 1;
+    while (pairIdx < faceEnd) {
+      const float *const vA = reinterpret_cast<const float *>(vertBytes + 16u * vertIndices[curIdx]);
+      const float *const vB = reinterpret_cast<const float *>(vertBytes + 16u * vertIndices[pairIdx]);
+      const float e1x = vA[0] - v0[0];
+      const float e1y = vA[1] - v0[1];
+      const float e1z = vA[2] - v0[2];
+      const float e2x = vB[0] - prevVert[0];
+      const float e2y = vB[1] - prevVert[1];
+      const float e2z = vB[2] - prevVert[2];
+
+      const float nx = e2z * e1y - e2y * e1z;
+      const float ny = e1z * e2x - e2z * e1x;
+      const float nz = e2y * e1x - e1y * e2x;
+      const float lenSq = nx * nx + ny * ny + nz * nz;
+      float area = 0.0f;
+      if (lenSq > 0.0f) {
+        const float invLen = fastRsqrtHkFloat(lenSq);
+        faceNormal.x = nx * invLen;
+        faceNormal.y = ny * invLen;
+        faceNormal.z = nz * invLen;
+        area = lenSq * invLen;
+      } else {
+        faceNormal.x = 0.0f;
+        faceNormal.y = 0.0f;
+        faceNormal.z = 0.0f;
+      }
+      faceNormal.w = 0.0f;
+
+      totalArea += area;
+      sumCentroidX += ((prevVert[0] + v0[0]) + vA[0] + vB[0]) * area;
+      sumCentroidY += ((prevVert[1] + v0[1]) + vA[1] + vB[1]) * area;
+      sumCentroidZ += ((prevVert[2] + v0[2]) + vA[2] + vB[2]) * area;
+
+      nextCursor = static_cast<uint16_t>(nextCursor + 2u);
+      curIdx = nextCursor;
+      pairIdx = curIdx + 1;
+      prevVert = vB;
+    }
+
+    if (pairIdx == faceEnd) {
+      const float *const vLast = reinterpret_cast<const float *>(vertBytes + 16u * vertIndices[curIdx]);
+      const float e1x = prevVert[0] - v0[0];
+      const float e1y = prevVert[1] - v0[1];
+      const float e1z = prevVert[2] - v0[2];
+      const float e2x = vLast[0] - v0[0];
+      const float e2y = vLast[1] - v0[1];
+      const float e2z = vLast[2] - v0[2];
+
+      const float nx = e1y * e2z - e1z * e2y;
+      const float ny = e1z * e2x - e2z * e1x;
+      const float nz = e2y * e1x - e1y * e2x;
+      const float lenSq = nx * nx + ny * ny + nz * nz;
+      float area = 0.0f;
+      if (lenSq > 0.0f) {
+        const float invLen = fastRsqrtHkFloat(lenSq);
+        faceNormal.x = nx * invLen;
+        faceNormal.y = ny * invLen;
+        faceNormal.z = nz * invLen;
+        area = lenSq * invLen;
+      } else {
+        faceNormal.x = 0.0f;
+        faceNormal.y = 0.0f;
+        faceNormal.z = 0.0f;
+      }
+      faceNormal.w = 0.0f;
+
+      ++nextCursor;
+      totalArea += area;
+      sumCentroidX += ((e1x + e2x) * 1.3333334f + 4.0f * v0[0]) * area;
+      sumCentroidY += ((e1y + e2y) * 1.3333334f + 4.0f * v0[1]) * area;
+      sumCentroidZ += ((e1z + e2z) * 1.3333334f + 4.0f * v0[2]) * area;
+    }
+
+    centerVec = faceNormal;
+    hkVector4f::setRotatedDir(
+        reinterpret_cast<hkVector4f::Self *>(&centerVec),
+        reinterpret_cast<const hkMatrix3f::Self *>(xf),
+        reinterpret_cast<const hkVector4f::Self *>(&centerVec));
+    indexCursor = nextCursor;
+
+    const float windDotNormal =
+        relWind.x * centerVec.x + relWind.y * centerVec.y + relWind.z * centerVec.z;
+    if (windDotNormal < 0.0f) {
+      const float inv4Area = fastRcpHkFloat(4.0f * totalArea);
+      const float forceScale = (windDotNormal * 0.5f) * totalArea;
+      const float fx = centerVec.x * forceScale;
+      const float fy = centerVec.y * forceScale;
+      const float fz = centerVec.z * forceScale;
+      const float fw = centerVec.w * forceScale;
+
+      const float localCx = sumCentroidX * inv4Area;
+      const float localCy = sumCentroidY * inv4Area;
+      const float localCz = sumCentroidZ * inv4Area;
+      const float armX = (xf[12] - ctx[12]) + xf[0] * localCx + xf[4] * localCy + xf[8] * localCz;
+      const float armY = (xf[13] - ctx[13]) + xf[1] * localCx + xf[5] * localCy + xf[9] * localCz;
+      const float armZ = (xf[14] - ctx[14]) + xf[2] * localCx + xf[6] * localCy + xf[10] * localCz;
+
+      ctx[0] += fx;
+      ctx[1] += fy;
+      ctx[2] += fz;
+      ctx[3] += fw;
+      ctx[4] += armY * fz - fy * armZ;
+      ctx[5] += armZ * fx - fz * armX;
+      ctx[6] += armX * fy - armY * fx;
+    }
+  }
+
+  if (vertsArray.m_data == lifoBuf)
+    vertsArray.m_size = 0;
+
+  {
+    uint32_t *const lifo = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(*routerTls));
+    const int32_t freeBytes = (16 * numVerts + 127) & ~127;
+    if (freeBytes > static_cast<int32_t>(lifo[2]) ||
+        reinterpret_cast<void *>(static_cast<uintptr_t>(lifo[3])) != lifoBuf + freeBytes ||
+        lifoBuf == reinterpret_cast<void *>(static_cast<uintptr_t>(lifo[5]))) {
+      hkLifoAllocator::slowBlockFree(reinterpret_cast<hkLifoAllocator::Self *>(lifo), lifoBuf, freeBytes);
+    } else {
+      lifo[3] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(lifoBuf));
+    }
+  }
+
+  uint32_t retVal = static_cast<uint32_t>(vertsArray.m_capacityAndFlags);
+  vertsArray.m_size = 0;
+  if (vertsArray.m_capacityAndFlags >= 0) {
+    retVal = G4_VCALL<uint32_t>(
+        &hkContainerHeapAllocator::s_alloc, 20, vertsArray.m_data, 16 * vertsArray.m_capacityAndFlags);
+  }
+
+  {
+    uint32_t *const cur = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(monStream[1]));
+    if (reinterpret_cast<uintptr_t>(cur) < static_cast<uintptr_t>(monStream[3])) {
+      cur[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>("Et"));
+      retVal = static_cast<uint32_t>(__rdtsc());
+      cur[1] = retVal;
+      monStream[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(cur + 3));
+    }
+  }
+  return static_cast<int>(retVal);
 }
 
 // ----------------------------------------------------------------------------
@@ -9374,11 +10016,142 @@ void sub_699740(int a1, int a2, hkTransformf::Self *a3)
 
 // ----------------------------------------------------------------------------
 // Function: sub_699A50  (binary VA: 0x699a50)
-// Original: sub_699A50
+// Original: PhysicsHavokWind::visitShape
 // ----------------------------------------------------------------------------
 void sub_699A50(long double a1, float *a2, int a3, hkTransformf::Self *a4)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_699a50)((uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
+  (void)a1;
+  const uint8_t shapeType = *reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(a3 + 8));
+  switch (shapeType) {
+    case 0:
+      sub_694AF0(
+          static_cast<int>(reinterpret_cast<uintptr_t>(a2)),
+          a3,
+          static_cast<int>(reinterpret_cast<uintptr_t>(a4)));
+      break;
+    case 1:
+      sub_6972F0(
+          0.0L,
+          a2,
+          reinterpret_cast<float *>(static_cast<uintptr_t>(a3)),
+          reinterpret_cast<float *>(a4));
+      break;
+    case 2:
+      sub_6962C0(
+          static_cast<int>(reinterpret_cast<uintptr_t>(a2)),
+          reinterpret_cast<float *>(static_cast<uintptr_t>(a3)),
+          reinterpret_cast<float *>(a4));
+      break;
+    case 3:
+      sub_694EE0(
+          static_cast<int>(reinterpret_cast<uintptr_t>(a2)),
+          reinterpret_cast<float *>(static_cast<uintptr_t>(a3)),
+          reinterpret_cast<float *>(a4));
+      break;
+    case 4:
+      sub_697800(
+          a2,
+          reinterpret_cast<float *>(static_cast<uintptr_t>(a3)),
+          reinterpret_cast<float *>(a4));
+      break;
+    case 5:
+      if (a2[17] <= 0.0f) {
+        sub_698620(
+            static_cast<int>(reinterpret_cast<uintptr_t>(a2)),
+            reinterpret_cast<const hkpConvexVerticesShape::Self *>(static_cast<uintptr_t>(a3)),
+            static_cast<int>(reinterpret_cast<uintptr_t>(a4)));
+      } else {
+        sub_699740(static_cast<int>(reinterpret_cast<uintptr_t>(a2)), a3, a4);
+      }
+      break;
+    case 6:
+    case 8:
+    case 0x0D:
+    case 0x12:
+    case 0x1B: {
+      alignas(16) uint8_t shapeBuf[528];
+      void *const container = reinterpret_cast<void *>(static_cast<uintptr_t>(a3 + 16));
+      for (int32_t key = G4_VCALL<int32_t>(container, 12);
+           key != -1;
+           key = G4_VCALL<int32_t>(container, 16, key)) {
+        const int childShape = G4_VCALL<int>(container, 24, key, shapeBuf);
+        sub_699A50(0.0L, a2, childShape, a4);
+      }
+      break;
+    }
+    case 7:
+    case 9:
+    case 0x11:
+    case 0x16: {
+      alignas(16) uint8_t shapeBuf[528];
+      void *const container = G4_VCALL<void *>(reinterpret_cast<void *>(static_cast<uintptr_t>(a3)), 64);
+      for (int32_t key = G4_VCALL<int32_t>(container, 12);
+           key != -1;
+           key = G4_VCALL<int32_t>(container, 16, key)) {
+        const int childShape = G4_VCALL<int>(container, 24, key, shapeBuf);
+        sub_699A50(0.0L, a2, childShape, a4);
+      }
+      break;
+    }
+    case 0x0A: {
+      const int childShape = *reinterpret_cast<const int *>(static_cast<uintptr_t>(a3 + 24));
+      W3ePhysW2HkVec4 rotatedTrans = {};
+      hkVector4f::setRotatedDir(
+          reinterpret_cast<hkVector4f::Self *>(&rotatedTrans),
+          reinterpret_cast<const hkMatrix3f::Self *>(a4),
+          reinterpret_cast<const hkVector4f::Self *>(static_cast<uintptr_t>(a3 + 32)));
+      W3ePhysW2HkTransform childXf = {};
+      std::memcpy(&childXf, a4, sizeof(childXf));
+      childXf.m[12] += rotatedTrans.x;
+      childXf.m[13] += rotatedTrans.y;
+      childXf.m[14] += rotatedTrans.z;
+      childXf.m[15] += rotatedTrans.w;
+      sub_699A50(0.0L, a2, childShape, reinterpret_cast<hkTransformf::Self *>(&childXf));
+      break;
+    }
+    case 0x0B: {
+      const int childShape = *reinterpret_cast<const int *>(static_cast<uintptr_t>(a3 + 24));
+      W3ePhysW2HkTransform localXf = {};
+      W3ePhysW2HkTransform childXf = {};
+      hkQsTransformf::copyToTransformNoScale(
+          reinterpret_cast<hkQsTransformf::Self *>(static_cast<uintptr_t>(a3 + 32)),
+          reinterpret_cast<hkTransformf::Self *>(&localXf));
+      hkTransformf::setMul(
+          reinterpret_cast<hkTransformf::Self *>(&childXf),
+          a4,
+          reinterpret_cast<const hkTransformf::Self *>(&localXf));
+      sub_699A50(0.0L, a2, childShape, reinterpret_cast<hkTransformf::Self *>(&childXf));
+      break;
+    }
+    case 0x0E: {
+      const int childShape = *reinterpret_cast<const int *>(static_cast<uintptr_t>(a3 + 20));
+      W3ePhysW2HkTransform childXf = {};
+      hkTransformf::setMul(
+          reinterpret_cast<hkTransformf::Self *>(&childXf),
+          a4,
+          reinterpret_cast<const hkTransformf::Self *>(static_cast<uintptr_t>(a3 + 48)));
+      sub_699A50(0.0L, a2, childShape, reinterpret_cast<hkTransformf::Self *>(&childXf));
+      break;
+    }
+    case 0x1A: {
+      alignas(16) uint8_t shapeBuf[528];
+      void *const shapeObj = reinterpret_cast<void *>(static_cast<uintptr_t>(a3));
+      for (int32_t key = G4_VCALL<int32_t>(shapeObj, 88);
+           key != -1;
+           key = G4_VCALL<int32_t>(shapeObj, 92, key)) {
+        const int childShape = G4_VCALL<int>(shapeObj, 100, key, shapeBuf);
+        sub_699A50(0.0L, a2, childShape, a4);
+      }
+      break;
+    }
+    case 0x1E: {
+      const int childShape = *reinterpret_cast<const int *>(static_cast<uintptr_t>(a3 + 24));
+      sub_699A50(0.0L, a2, childShape, a4);
+      break;
+    }
+    default:
+      break;
+  }
 }
 
 // ----------------------------------------------------------------------------
@@ -9816,11 +10589,48 @@ g4_m128_raw(v17) = LODWORD(s_v41.v42);
 
 // ----------------------------------------------------------------------------
 // Function: sub_69B5C0  (binary VA: 0x69b5c0)
-// Original: sub_69B5C0
+// Original: PhysicsHavokWorld::Destroy
 // ----------------------------------------------------------------------------
 int sub_69B5C0(uint32_t *a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_69b5c0)((uint32_t)(uintptr_t)a1);
+  int32_t listenerCount = static_cast<int32_t>(a1[83]);
+  for (int32_t i = 0; i < listenerCount; ++i) {
+    void *const entry = *reinterpret_cast<void **>(static_cast<uintptr_t>(a1[82]) + 4u * static_cast<uint32_t>(i));
+    if (entry != nullptr) {
+      G4_VCALL<void>(entry, 4);
+      listenerCount = static_cast<int32_t>(a1[83]);
+    }
+  }
+  a1[83] = 0;
+
+  int32_t strCount = static_cast<int32_t>(a1[80]);
+  uint32_t *strData = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a1[79]));
+  if (strCount > 0) {
+    for (int32_t i = strCount - 1; i >= 0; --i)
+      destroyExtStringPtr(&strData[i]);
+    strCount = static_cast<int32_t>(a1[80]);
+    strData = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a1[79]));
+  }
+  if (strCount < 0) {
+    for (int32_t i = 0; i < -strCount; ++i)
+      strData[strCount + i] = 0;
+  }
+  a1[80] = 0;
+
+  if (a1[85] != 0) {
+    hkVisualDebugger::shutdown(reinterpret_cast<hkVisualDebugger::Self *>(static_cast<uintptr_t>(a1[85])));
+    sub_6B4810(reinterpret_cast<const void *>(static_cast<uintptr_t>(a1[85])));
+    a1[85] = 0;
+  }
+  if (a1[86] != 0) {
+    sub_6B4810(reinterpret_cast<const void *>(static_cast<uintptr_t>(a1[86])));
+    a1[86] = 0;
+  }
+  if (a1[75] != 0) {
+    sub_6B4810(reinterpret_cast<const void *>(static_cast<uintptr_t>(a1[75])));
+    a1[75] = 0;
+  }
+  return G4_VCALL<int>(a1, 24);
 }
 
 // ----------------------------------------------------------------------------
@@ -9843,11 +10653,45 @@ int sub_69B9D0()
 
 // ----------------------------------------------------------------------------
 // Function: sub_69BA80  (binary VA: 0x69ba80)
-// Original: sub_69BA80
+// Original: PhysicsHavokWorld::ShutdownVdbAndListeners
 // ----------------------------------------------------------------------------
 int sub_69BA80(uint32_t *a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_69ba80)((uint32_t)(uintptr_t)a1);
+  int32_t listenerCount = static_cast<int32_t>(a1[83]);
+  for (int32_t i = 0; i < listenerCount; ++i) {
+    void *const entry = *reinterpret_cast<void **>(static_cast<uintptr_t>(a1[82]) + 4u * static_cast<uint32_t>(i));
+    if (entry != nullptr) {
+      G4_VCALL<void>(entry, 4);
+      listenerCount = static_cast<int32_t>(a1[83]);
+    }
+  }
+  a1[83] = 0;
+
+  int32_t strCount = static_cast<int32_t>(a1[80]);
+  uint32_t *strData = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a1[79]));
+  if (strCount > 0) {
+    for (int32_t i = strCount - 1; i >= 0; --i)
+      destroyExtStringPtr(&strData[i]);
+    strCount = static_cast<int32_t>(a1[80]);
+    strData = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a1[79]));
+  }
+  if (strCount < 0) {
+    for (int32_t i = 0; i < -strCount; ++i)
+      strData[strCount + i] = 0;
+  }
+  a1[80] = 0;
+
+  if (a1[85] != 0) {
+    hkVisualDebugger::shutdown(reinterpret_cast<hkVisualDebugger::Self *>(static_cast<uintptr_t>(a1[85])));
+    sub_6B4810(reinterpret_cast<const void *>(static_cast<uintptr_t>(a1[85])));
+    a1[85] = 0;
+  }
+  int result = static_cast<int>(a1[86]);
+  if (result != 0) {
+    result = sub_6B4810(reinterpret_cast<const void *>(static_cast<uintptr_t>(a1[86])));
+    a1[86] = 0;
+  }
+  return result;
 }
 
 // ----------------------------------------------------------------------------
@@ -10029,11 +10873,42 @@ int sub_69BF50(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_69BFD0  (binary VA: 0x69bfd0)
-// Original: sub_69BFD0
+// Original: PhysicsHavokWorld::cacheRigidBodyCinfo
 // ----------------------------------------------------------------------------
 void sub_69BFD0(int a1, int a2, int a3, int a4, unsigned int a5)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_69bfd0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
+  if (a2 == 0)
+    return;
+
+  char keyBuf[1036];
+  char allocDummy[4];
+  const char *const baseName = reinterpret_cast<const char *>(static_cast<uintptr_t>(a2));
+  auto *const cinfoMap =
+      reinterpret_cast<hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> *>(
+          static_cast<uintptr_t>(a1 + 248));
+
+  std::sprintf(keyBuf, "%s_%u_%u", baseName, static_cast<unsigned int>(a3), static_cast<unsigned int>(a4));
+  void *strKey = nullptr;
+  g4_std::string::construct_from_cstr(
+      static_cast<int>(reinterpret_cast<uintptr_t>(&strKey)),
+      keyBuf,
+      static_cast<int>(reinterpret_cast<uintptr_t>(&allocDummy[0])));
+  const void *const internedKey = sub_6867F0(a1, &strKey);
+  g4_std::string::Destroy(&strKey);
+
+  if (hkCachedHashMap_hkStringMapOperations_hk_b9db0c::getWithDefault(
+          cinfoMap, reinterpret_cast<hkString::Self *>(const_cast<void *>(internedKey)), 0) == 0) {
+    std::sprintf(keyBuf, "%s_%u_%u", baseName, static_cast<unsigned int>(a3), static_cast<unsigned int>(a4));
+    void *strKeyInsert = nullptr;
+    g4_std::string::construct_from_cstr(
+        static_cast<int>(reinterpret_cast<uintptr_t>(&strKeyInsert)),
+        keyBuf,
+        static_cast<int>(reinterpret_cast<uintptr_t>(&allocDummy[1])));
+    const void *const internedKeyInsert = sub_6867F0(a1, &strKeyInsert);
+    g4_std::string::Destroy(&strKeyInsert);
+    hkCachedHashMap_hkStringMapOperations_hk_b9db0c::insert(
+        cinfoMap, reinterpret_cast<hkString::Self *>(const_cast<void *>(internedKeyInsert)), a5);
+  }
 }
 
 // ----------------------------------------------------------------------------
@@ -10224,7 +11099,87 @@ int sub_69C860(int a1, int a2, const hkTransformf::Self **a3, float *a4)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_69D0A0  (binary VA: 0x69cda0)
+// Function: sub_69CDA0  (binary VA: 0x69cda0)
+// Original: PhysicsHavokWorld::createPrimitiveShape
+// ----------------------------------------------------------------------------
+uint32_t * sub_69CDA0(int32_t a1, uint32_t *a2)
+{
+  (void)a1;
+  const int32_t shapeKind = G4_VCALL<int32_t>(a2, 4);
+  const float *const shapeParams = reinterpret_cast<const float *>(static_cast<uintptr_t>(a2[7]));
+  switch (shapeKind) {
+    case 0: {
+      const float radiusMeters = shapeParams[1] * kW3eCmToMeters;
+      void *const mem = hkRouterAlloc(32);
+      hkpSphereShape::Construct(static_cast<hkpSphereShape::Self *>(mem), radiusMeters);
+      return static_cast<uint32_t *>(mem);
+    }
+    case 1: {
+      W3ePhysW2HkVec4 vertexA = {
+          shapeParams[2] * kW3eCmToMeters,
+          shapeParams[3] * kW3eCmToMeters,
+          shapeParams[4] * kW3eCmToMeters,
+          0.0f
+      };
+      W3ePhysW2HkVec4 vertexB = {
+          shapeParams[5] * kW3eCmToMeters,
+          shapeParams[6] * kW3eCmToMeters,
+          shapeParams[7] * kW3eCmToMeters,
+          0.0f
+      };
+      const float radiusMeters = shapeParams[1] * kW3eCmToMeters;
+      void *const mem = hkRouterAlloc(64);
+      hkpCapsuleShape::Construct(
+          static_cast<hkpCapsuleShape::Self *>(mem),
+          reinterpret_cast<const hkVector4f::Self *>(&vertexA),
+          reinterpret_cast<const hkVector4f::Self *>(&vertexB),
+          radiusMeters);
+      return static_cast<uint32_t *>(mem);
+    }
+    case 2: {
+      W3ePhysW2HkVec4 halfExtents = {
+          shapeParams[17] * kW3eCmToMeters,
+          shapeParams[18] * kW3eCmToMeters,
+          shapeParams[19] * kW3eCmToMeters,
+          0.0f
+      };
+      void *const mem = hkRouterAlloc(48);
+      hkpBoxShape::Construct(
+          static_cast<hkpBoxShape::Self *>(mem),
+          reinterpret_cast<const hkVector4f::Self *>(&halfExtents),
+          hkConvexDefaultRadiusFloat());
+      return static_cast<uint32_t *>(mem);
+    }
+    case 3: {
+      W3ePhysW2HkVec4 vertexA = {
+          shapeParams[2] * kW3eCmToMeters,
+          shapeParams[3] * kW3eCmToMeters,
+          shapeParams[4] * kW3eCmToMeters,
+          0.0f
+      };
+      W3ePhysW2HkVec4 vertexB = {
+          shapeParams[5] * kW3eCmToMeters,
+          shapeParams[6] * kW3eCmToMeters,
+          shapeParams[7] * kW3eCmToMeters,
+          0.0f
+      };
+      const float radiusMeters = shapeParams[1] * kW3eCmToMeters;
+      void *const mem = hkRouterAlloc(96);
+      hkpCylinderShape::Construct(
+          static_cast<hkpCylinderShape::Self *>(mem),
+          reinterpret_cast<const hkVector4f::Self *>(&vertexA),
+          reinterpret_cast<const hkVector4f::Self *>(&vertexB),
+          radiusMeters,
+          hkConvexDefaultRadiusFloat());
+      return static_cast<uint32_t *>(mem);
+    }
+    default:
+      return nullptr;
+  }
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_69D0A0  (binary VA: 0x69d0a0)
 // Original: sub_69D0A0
 // ----------------------------------------------------------------------------
 float * sub_69D0A0(float *a1, int a2, int a3)
@@ -11547,11 +12502,14 @@ int sub_6A1F90(int *a1, int a2, int *a3)
 
 // ----------------------------------------------------------------------------
 // Function: sub_6A21E0  (binary VA: 0x6a21e0)
-// Original: sub_6A21E0
+// Original: PhysicsCharacterBody::CheckForGrab
 // ----------------------------------------------------------------------------
 uint32_t * sub_6A21E0(int *a1, int a2, uint32_t *a3)
 {
-  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_6a21e0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
+  reinterpret_cast<PhysicsCharacterBody *>(a1)->PhysicsCharacterBody::CheckForGrab(
+      *reinterpret_cast<const PhysicsClimbInput *>(static_cast<uintptr_t>(a2)),
+      *reinterpret_cast<PhysicsClimbOutput *>(a3));
+  return a3;
 }
 
 // ----------------------------------------------------------------------------
@@ -12018,74 +12976,529 @@ int sub_6A4E40(int a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_6A5150  (binary VA: 0x6a5150)
-// Original: sub_6A5150
+// Original: PhysicsCharacterBody::probeCoverWallRays
 // ----------------------------------------------------------------------------
 int sub_6A5150(int *a1, float *a2, float *a3, int a4, uint8_t *a5, int a6)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_6a5150)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)a6);
+  const uint8_t checkCornerFlags = *reinterpret_cast<const uint8_t *>(a3);
+  const float dirX = a3[1];
+  const float dirY = a3[2];
+  const float dirZ = a3[3];
+  const uint32_t filterInfo = *reinterpret_cast<const uint32_t *>(a3 + 5);
+
+  // 90-degree yaw rotation around Z (preserves original float-approx sin/cos constants).
+  float perpY = static_cast<float>(dirY * -0.00000004371139000186241 + dirX * 0.999999999999999);
+  float perpX = static_cast<float>(-0.00000004371139000186241 * dirX - 0.999999999999999 * dirY);
+  const float perpLenSq = perpX * perpX + perpY * perpY + dirZ * dirZ;
+  if (perpLenSq != 0.0f) {
+    const float scale = rsqrtNewton1(perpLenSq);
+    perpX *= scale;
+    perpY *= scale;
+  }
+
+  const float halfWidth = a2[0] * 0.5f;
+  const float offsetX = perpX * halfWidth;
+  const float offsetY = perpY * halfWidth;
+
+  uint8_t *const bodyBase = getCharacterPhysicsBodyBase(a1);
+  G4Vec3f posLeft = {};
+  G4Vec3f posCenter = {};
+  G4Vec3f posRight = {};
+  VCallSret(&posLeft, bodyBase, 140);
+  VCallSret(&posCenter, bodyBase, 140);
+  VCallSret(&posRight, bodyBase, 140);
+
+  posLeft.x += offsetX;
+  posLeft.y += offsetY;
+  posRight.x -= offsetX;
+  posRight.y -= offsetY;
+
+  const float probeDist = a2[3];
+  const float rayDx = dirX * probeDist;
+  const float rayDy = dirY * probeDist;
+  const float rayDz = dirZ * probeDist;
+  const float lowHeight = a2[1];
+  const float deltaHeight = a2[2];
+  posCenter.z += lowHeight + deltaHeight * 0.5f;
+
+  W3ePhysW2RayCastResult resCenter = {};
+  W3ePhysW2RayCastResult resLeftLow = {};
+  W3ePhysW2RayCastResult resLeftHigh = {};
+  W3ePhysW2RayCastResult resRightLow = {};
+  W3ePhysW2RayCastResult resRightHigh = {};
+  W3ePhysW2RayCastResult resSideLeft = {};
+  W3ePhysW2RayCastResult resSideRight = {};
+  initRayCastResult(resCenter);
+  initRayCastResult(resLeftLow);
+  initRayCastResult(resLeftHigh);
+  initRayCastResult(resRightLow);
+  initRayCastResult(resRightHigh);
+  initRayCastResult(resSideLeft);
+  initRayCastResult(resSideRight);
+
+  auto castCoverRay = [&](const G4Vec3f &start, const G4Vec3f &end, W3ePhysW2RayCastResult &outRes) -> uint8_t {
+    W3ePhysW2RayCastCInfo info = {};
+    info.m_vtable = &off_204B138;
+    info.m_filterInfo = filterInfo;
+    info.m_collisionGroup = 32786;
+    info.m_flag0C = 1;
+    info.m_field10 = 0;
+    info.m_start = start;
+    info.m_end = end;
+    void *const world = getCharacterPhysicsWorld(a1);
+    return G4_VCALL<uint8_t>(world, 48, &info, &outRes);
+  };
+
+  uint8_t hitCenter = castCoverRay(
+      posCenter, {posCenter.x + rayDx, posCenter.y + rayDy, posCenter.z + rayDz}, resCenter);
+
+  posLeft.z += lowHeight;
+  const G4Vec3f sideLeftEnd = {posLeft.x + offsetX * 0.5f, posLeft.y + offsetY * 0.5f, posLeft.z + deltaHeight * 0.5f};
+  uint8_t hitLeftLow = castCoverRay(
+      posLeft, {posLeft.x + rayDx, posLeft.y + rayDy, posLeft.z + rayDz}, resLeftLow);
+  posLeft.z += deltaHeight;
+  uint8_t hitLeftHigh = castCoverRay(
+      posLeft, {posLeft.x + rayDx, posLeft.y + rayDy, posLeft.z + rayDz}, resLeftHigh);
+
+  posRight.z += lowHeight;
+  const G4Vec3f sideRightEnd = {posRight.x - offsetX * 0.5f, posRight.y - offsetY * 0.5f, posRight.z + deltaHeight * 0.5f};
+  uint8_t hitRightLow = castCoverRay(
+      posRight, {posRight.x + rayDx, posRight.y + rayDy, posRight.z + rayDz}, resRightLow);
+  posRight.z += deltaHeight;
+  uint8_t hitRightHigh = castCoverRay(
+      posRight, {posRight.x + rayDx, posRight.y + rayDy, posRight.z + rayDz}, resRightHigh);
+
+  uint8_t hitSideLeft = castCoverRay(posCenter, sideLeftEnd, resSideLeft);
+  uint8_t hitSideRight = castCoverRay(posCenter, sideRightEnd, resSideRight);
+
+  if (checkCornerFlags != 0) {
+    const float maxDistDiff = a3[4];
+    if (hitLeftLow != 0 && std::fabs(resLeftLow.m_hitDistance - resCenter.m_hitDistance) > maxDistDiff)
+      hitLeftLow = 0;
+    if (hitLeftHigh != 0 && std::fabs(resLeftHigh.m_hitDistance - resCenter.m_hitDistance) > maxDistDiff)
+      hitLeftHigh = 0;
+    if (hitRightLow != 0 && std::fabs(resRightLow.m_hitDistance - resCenter.m_hitDistance) > maxDistDiff)
+      hitRightLow = 0;
+    if (hitRightHigh != 0 && std::fabs(resRightHigh.m_hitDistance - resCenter.m_hitDistance) > maxDistDiff)
+      hitRightHigh = 0;
+    if (hitSideLeft != 0 && std::fabs(resSideLeft.m_hitDistance - resCenter.m_hitDistance) > maxDistDiff)
+      hitSideLeft = 0;
+    if (hitSideRight != 0 && std::fabs(resSideRight.m_hitDistance - resCenter.m_hitDistance) > maxDistDiff)
+      hitSideRight = 0;
+  }
+
+  int retVal = 0;
+  bool slopeRejected = false;
+  if (hitLeftLow != 0 && hitLeftHigh != 0 && hitRightLow != 0 && hitRightHigh != 0) {
+    const float ldx = resLeftHigh.m_hitPoint.x - resLeftLow.m_hitPoint.x;
+    const float ldy = resLeftHigh.m_hitPoint.y - resLeftLow.m_hitPoint.y;
+    float ldz = resLeftHigh.m_hitPoint.z - resLeftLow.m_hitPoint.z;
+    const float lLenSq = ldx * ldx + ldy * ldy + ldz * ldz;
+    if (lLenSq != 0.0f)
+      ldz *= rsqrtNewton1(lLenSq);
+
+    const float rdx = resRightHigh.m_hitPoint.x - resRightLow.m_hitPoint.x;
+    const float rdy = resRightHigh.m_hitPoint.y - resRightLow.m_hitPoint.y;
+    float rdz = resRightHigh.m_hitPoint.z - resRightLow.m_hitPoint.z;
+    const float rLenSq = rdx * rdx + rdy * rdy + rdz * rdz;
+    if (rLenSq != 0.0f)
+      rdz *= rsqrtNewton1(rLenSq);
+
+    const float leftAngle = static_cast<float>(std::acos(static_cast<double>(std::fmin(std::fmax(ldz, -1.0f), 1.0f))));
+    const float rightAngle = static_cast<float>(std::acos(static_cast<double>(std::fmin(std::fmax(rdz, -1.0f), 1.0f))));
+    if (leftAngle > 0.3926991f || rightAngle > 0.3926991f)
+      slopeRejected = true;
+  }
+
+  if (!slopeRejected) {
+    const int32_t hitCount =
+        (hitCenter != 0 ? 1 : 0) +
+        (hitLeftLow != 0 ? 1 : 0) +
+        (hitLeftHigh != 0 ? 1 : 0) +
+        (hitRightLow != 0 ? 1 : 0) +
+        (hitRightHigh != 0 ? 1 : 0);
+    retVal = (hitCount == 5) ? 1 : 0;
+
+    if (hitCount == 0 && a5 != nullptr)
+      *a5 = 1;
+    if (hitCenter != 0 && a6 == 1)
+      retVal = hitCenter;
+
+    auto *const coverOut = reinterpret_cast<W3ePhysW2CoverOutput *>(static_cast<uintptr_t>(a4));
+    if (checkCornerFlags != 0) {
+      if (a6 != 1) {
+        if ((hitLeftHigh == 0 && hitLeftLow == 0) || hitSideLeft != 0)
+          coverOut->m_flags10 &= ~1u;
+        if ((hitLeftHigh == 0 || hitLeftLow == 0) && hitSideLeft == 0)
+          coverOut->m_flags14 |= 1u;
+        if ((hitRightHigh == 0 && hitRightLow == 0) || hitSideRight != 0)
+          coverOut->m_flags10 &= ~2u;
+        if ((hitRightHigh == 0 || hitRightLow == 0) && hitSideRight == 0)
+          coverOut->m_flags14 |= 2u;
+      }
+      if (a6 != -1) {
+        if (hitLeftLow != 0 || hitSideLeft != 0)
+          coverOut->m_flags14 &= ~1u;
+        if (hitRightLow != 0 || hitSideRight != 0)
+          coverOut->m_flags14 &= ~2u;
+      }
+      retVal = hitCenter;
+    }
+
+    copyRayCastResult(coverOut->m_hit, resCenter);
+  }
+
+  releaseRayCastResult(resSideRight);
+  releaseRayCastResult(resSideLeft);
+  releaseRayCastResult(resRightHigh);
+  releaseRayCastResult(resRightLow);
+  releaseRayCastResult(resLeftHigh);
+  releaseRayCastResult(resLeftLow);
+  releaseRayCastResult(resCenter);
+  return retVal;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6A6740  (binary VA: 0x6a6740)
-// Original: sub_6A6740
+// Original: PhysicsCharacterBody::probeFallDistance
 // ----------------------------------------------------------------------------
 long double sub_6A6740(int *a1, int a2, int a3, int a4, int a5)
 {
-  return reinterpret_cast<double (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_6a6740)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
+  (void)a2;
+  (void)a4;
+  uint8_t *const outIsWater = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(a5));
+  uint8_t *const bodyBase = getCharacterPhysicsBodyBase(a1);
+  G4Vec3f pos = {};
+  VCallSret(&pos, bodyBase, 140);
+
+  W3ePhysW2RayCastResult rayRes = {};
+  initRayCastResult(rayRes);
+
+  W3ePhysW2RayCastCInfo info = {};
+  info.m_vtable = &off_204B138;
+  info.m_filterInfo = static_cast<uint32_t>(a3);
+  info.m_collisionGroup = G4_VCALL<uint32_t>(getCharacterPhysicsBodyBase(a1), 44);
+  info.m_flag0C = 1;
+  info.m_field10 = 0;
+  info.m_start = {pos.x, pos.y, pos.z + 50.0f};
+  info.m_end = {pos.x, pos.y, pos.z - 150.0f};
+
+  void *const world = getCharacterPhysicsWorld(a1);
+  uint8_t hit = G4_VCALL<uint8_t>(world, 48, &info, &rayRes);
+  if (isIgnoredCharacterBodyType(rayRes.m_hitBody))
+    hit = 0;
+
+  float fallDist = 0.0f;
+  if (G4_VCALL<uint8_t>(a1, 44) == 0) {
+    if (hit != 0) {
+      if (rayRes.m_hitBody != 0) {
+        void *const hitBody = reinterpret_cast<void *>(static_cast<uintptr_t>(rayRes.m_hitBody));
+        *outIsWater = G4_VCALL<uint8_t>(hitBody, 228);
+      } else {
+        *outIsWater = 0;
+      }
+      fallDist = rayRes.m_hitDistance;
+    } else {
+      fallDist = 150.0f;
+      *outIsWater = 0;
+    }
+  }
+
+  releaseRayCastResult(rayRes);
+  return static_cast<long double>(fallDist);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6A6A20  (binary VA: 0x6a6a20)
-// Original: sub_6A6A20
+// Original: PhysicsCharacterBody::CheckForFall
 // ----------------------------------------------------------------------------
 float * sub_6A6A20(int *a1, uint32_t *a2, float *a3, int a4)
 {
-  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_6a6a20)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
+  return reinterpret_cast<PhysicsCharacterBody *>(a1)->PhysicsCharacterBody::CheckForFall(
+      *reinterpret_cast<const PhysicsClimbInput *>(a2),
+      a3,
+      reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(a4)));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6A6B40  (binary VA: 0x6a6b40)
-// Original: sub_6A6B40
+// Original: PhysicsCharacterBody::probeJumpGapDistance
 // ----------------------------------------------------------------------------
 long double sub_6A6B40(int *a1, int a2, int a3, float *a4)
 {
-  return reinterpret_cast<double (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_6a6b40)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
+  (void)a2;
+  G4Vec3f pos = {};
+  VCallSret(&pos, getCharacterPhysicsBodyBase(a1), 140);
+
+  W3ePhysW2RayCastResult rayRes = {};
+  auto castProbe = [&](const G4Vec3f &start, const G4Vec3f &end) -> bool {
+    initRayCastResult(rayRes);
+    W3ePhysW2RayCastCInfo info = {};
+    info.m_vtable = &off_204B138;
+    info.m_filterInfo = static_cast<uint32_t>(a3);
+    info.m_collisionGroup = G4_VCALL<uint32_t>(getCharacterPhysicsBodyBase(a1), 44);
+    info.m_flag0C = 1;
+    info.m_field10 = 0;
+    info.m_start = start;
+    info.m_end = end;
+    void *const world = getCharacterPhysicsWorld(a1);
+    const uint8_t hit = G4_VCALL<uint8_t>(world, 48, &info, &rayRes);
+    return hit != 0 && !isIgnoredCharacterBodyType(rayRes.m_hitBody);
+  };
+
+  // Forward obstacle check (200 cm at z + 100 cm).
+  const G4Vec3f fwdStart = {pos.x, pos.y, pos.z + 100.0f};
+  const G4Vec3f fwdEnd = {pos.x + a4[0] * 200.0f, pos.y + a4[1] * 200.0f, pos.z + 100.0f + a4[2] * 200.0f};
+  if (castProbe(fwdStart, fwdEnd)) {
+    releaseRayCastResult(rayRes);
+    return 0.0L;
+  }
+
+  // Downward floor checks at 60 cm, 105 cm, and 150 cm ahead.
+  static constexpr float kProbeDistances[3] = {60.0f, 105.0f, 150.0f};
+  for (float dist : kProbeDistances) {
+    releaseRayCastResult(rayRes);
+    const float px = pos.x + dist * a4[0];
+    const float py = pos.y + dist * a4[1];
+    const float pz = pos.z + dist * a4[2];
+    if (!castProbe({px, py, pz + 100.0f}, {px, py, pz - 150.0f})) {
+      releaseRayCastResult(rayRes);
+      return static_cast<long double>(dist);
+    }
+  }
+
+  releaseRayCastResult(rayRes);
+  return 0.0L;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6A76C0  (binary VA: 0x6a76c0)
-// Original: sub_6A76C0
+// Original: PhysicsCharacterBody::CheckForJump
 // ----------------------------------------------------------------------------
 float * sub_6A76C0(int *a1, int a2, float *a3)
 {
-  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_6a76c0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
+  reinterpret_cast<PhysicsCharacterBody *>(a1)->PhysicsCharacterBody::CheckForJump(
+      *reinterpret_cast<const PhysicsClimbInput *>(static_cast<uintptr_t>(a2)),
+      *reinterpret_cast<PhysicsJumpOutput *>(a3));
+  return a3;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6A77C0  (binary VA: 0x6a77c0)
-// Original: sub_6A77C0
+// Original: PhysicsCharacterBody::probeCoverShapeCast
 // ----------------------------------------------------------------------------
 int sub_6A77C0(int *a1, float *a2, int a3)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_6a77c0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
+  auto *const coverOut = reinterpret_cast<W3ePhysW2CoverOutput *>(static_cast<uintptr_t>(a3));
+  const uint32_t filterInfo = *reinterpret_cast<const uint32_t *>(a2 + 5);
+
+  W3ePhysW2CapsuleShapeDesc capsule = {};
+  capsule.m_vtable = &off_2055378;
+  capsule.m_radius = 5.0f;
+  capsule.m_vertexA = {0.0f, 0.0f, 100.0f};
+  capsule.m_vertexB = {0.0f, 0.0f, 50.0f};
+
+  auto castCapsule = [&](const G4Vec3f &start, const G4Vec3f &end, G4VectorRaw &hitsOut) -> uint8_t {
+    W3ePhysW2ShapeCastCInfo info = {};
+    info.m_vtable = &off_2055388;
+    info.m_filterInfo = filterInfo;
+    info.m_collisionGroup = G4_VCALL<uint32_t>(getCharacterPhysicsBodyBase(a1), 44);
+    info.m_flag0C = 1;
+    info.m_start = start;
+    info.m_shape = &capsule;
+    info.m_end = end;
+    info.m_maxDist = 40.0f;
+    hitsOut.m_start = nullptr;
+    hitsOut.m_finish = nullptr;
+    hitsOut.m_endOfStorage = nullptr;
+    void *const world = getCharacterPhysicsWorld(a1);
+    return G4_VCALL<uint8_t>(world, 60, &info, &hitsOut);
+  };
+
+  G4Vec3f posStart = {};
+  G4Vec3f posEnd = {};
+  VCallSret(&posStart, getCharacterPhysicsBodyBase(a1), 140);
+  VCallSret(&posEnd, getCharacterPhysicsBodyBase(a1), 140);
+
+  G4VectorRaw primaryHits = {};
+  uint8_t hitOk = castCapsule(
+      {posStart.x + a2[1] * 20.0f, posStart.y + a2[2] * 20.0f, posStart.z + a2[3] * 20.0f},
+      {posEnd.x + a2[1] * 190.0f, posEnd.y + a2[2] * 190.0f, posEnd.z + a2[3] * 190.0f},
+      primaryHits);
+
+  if (hitOk != 0 && primaryHits.m_start != primaryHits.m_finish) {
+    auto *const firstHit = static_cast<W3ePhysW2RayCastResult *>(primaryHits.m_start);
+    const bool isVehicleHit =
+        firstHit->m_hitBody != 0 &&
+        G4_VCALL<int32_t>(reinterpret_cast<void *>(static_cast<uintptr_t>(firstHit->m_hitBody)), 8) == 8;
+
+    if (isVehicleHit) {
+      coverOut->m_coverType = 2;
+      coverOut->m_flags10 = 3;
+      coverOut->m_flags14 = 3;
+      copyRayCastResult(coverOut->m_hit, *firstHit);
+      coverOut->m_dir = {a2[1], a2[2], a2[3]};
+      coverOut->m_hit.m_hitNormal = firstHit->m_hitNormal;
+
+      if (firstHit->m_hitBody != 0) {
+        G4Vec3f charPos = {};
+        G4Vec3f vehPos = {};
+        VCallSret(&charPos, getCharacterPhysicsBodyBase(a1), 140);
+        VCallSret(&vehPos, reinterpret_cast<void *>(static_cast<uintptr_t>(firstHit->m_hitBody)), 140);
+        float toVehX = vehPos.x - charPos.x;
+        float toVehY = vehPos.y - charPos.y;
+        normalize2DNewton(toVehX, toVehY);
+
+        G4Vec3f refineStartPos = {};
+        G4Vec3f refineEndPos = {};
+        VCallSret(&refineStartPos, getCharacterPhysicsBodyBase(a1), 140);
+        VCallSret(&refineEndPos, getCharacterPhysicsBodyBase(a1), 140);
+
+        G4VectorRaw refineHits = {};
+        hitOk = castCapsule(
+            {refineStartPos.x + toVehX * 20.0f, refineStartPos.y + toVehY * 20.0f, refineStartPos.z},
+            {refineEndPos.x + toVehX * 190.0f, refineEndPos.y + toVehY * 190.0f, refineEndPos.z},
+            refineHits);
+        if (hitOk != 0 && refineHits.m_start != refineHits.m_finish) {
+          const auto *const refineHit = static_cast<const W3ePhysW2RayCastResult *>(refineHits.m_start);
+          coverOut->m_hit.m_hitNormal = refineHit->m_hitNormal;
+        }
+        releaseShapeCastVector(refineHits);
+      }
+
+      coverOut->m_hit.m_hitNormal.z = 0.0f;
+      normalize2DNewton(coverOut->m_hit.m_hitNormal.x, coverOut->m_hit.m_hitNormal.y);
+    } else {
+      coverOut->m_hit.m_hitNormal.x = firstHit->m_hitNormal.x;
+      coverOut->m_hit.m_hitNormal.y = firstHit->m_hitNormal.y;
+      coverOut->m_hit.m_hitNormal.z = 0.0f;
+      normalize2DNewton(coverOut->m_hit.m_hitNormal.x, coverOut->m_hit.m_hitNormal.y);
+
+      firstHit->m_hitNormal.z = 0.0f;
+      normalize2DNewton(firstHit->m_hitNormal.x, firstHit->m_hitNormal.y);
+
+      G4Vec3f refineStartPos = {};
+      G4Vec3f refineEndPos = {};
+      VCallSret(&refineStartPos, getCharacterPhysicsBodyBase(a1), 140);
+      VCallSret(&refineEndPos, getCharacterPhysicsBodyBase(a1), 140);
+
+      G4VectorRaw refineHits = {};
+      hitOk = castCapsule(
+          {refineStartPos.x - firstHit->m_hitNormal.x * 20.0f,
+           refineStartPos.y - firstHit->m_hitNormal.y * 20.0f,
+           refineStartPos.z},
+          {refineEndPos.x - firstHit->m_hitNormal.x * 190.0f,
+           refineEndPos.y - firstHit->m_hitNormal.y * 190.0f,
+           refineEndPos.z - firstHit->m_hitNormal.z * 190.0f},
+          refineHits);
+
+      if (hitOk != 0 && refineHits.m_start != refineHits.m_finish) {
+        auto *const refineHit = static_cast<W3ePhysW2RayCastResult *>(refineHits.m_start);
+        refineHit->m_hitNormal.z = 0.0f;
+        normalize2DNewton(refineHit->m_hitNormal.x, refineHit->m_hitNormal.y);
+
+        const float dotVal =
+            refineHit->m_hitNormal.x * firstHit->m_hitNormal.x +
+            refineHit->m_hitNormal.y * firstHit->m_hitNormal.y;
+        const float normalAngle =
+            static_cast<float>(std::acos(static_cast<double>(std::fmin(std::fmax(dotVal, -1.0f), 1.0f))));
+        if (normalAngle > 0.01f) {
+          coverOut->m_hit.m_hitNormal = {-a2[1], -a2[2], 0.0f};
+          normalize2DNewton(coverOut->m_hit.m_hitNormal.x, coverOut->m_hit.m_hitNormal.y);
+        }
+      }
+      releaseShapeCastVector(refineHits);
+    }
+  }
+
+  releaseShapeCastVector(primaryHits);
+  return hitOk;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6A8470  (binary VA: 0x6a8470)
-// Original: sub_6A8470
+// Original: PhysicsCharacterBody::checkCoverDirection
 // ----------------------------------------------------------------------------
 bool sub_6A8470(int *a1, float *a2, int a3)
 {
-  return (bool)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_6a8470)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
+  auto *const coverOut = reinterpret_cast<W3ePhysW2CoverOutput *>(static_cast<uintptr_t>(a3));
+  const uint8_t shapeHit = static_cast<uint8_t>(sub_6A77C0(a1, a2, a3));
+  const G4Vec3f savedNormal = coverOut->m_hit.m_hitNormal;
+  const uint8_t requireCornerMode = *reinterpret_cast<const uint8_t *>(a2);
+
+  if ((requireCornerMode == 0 && shapeHit == 0) || (shapeHit != 0 && coverOut->m_coverType == 2)) {
+    G4Vec3f pos = {};
+    VCallSret(&pos, getCharacterPhysicsBodyBase(a1), 140);
+    const float highZ = pos.z + a2[11];
+
+    W3ePhysW2RayCastCInfo info = {};
+    info.m_vtable = &off_204B138;
+    info.m_filterInfo = *reinterpret_cast<const uint32_t *>(a2 + 5);
+    info.m_collisionGroup = 32786;
+    info.m_flag0C = 1;
+    info.m_field10 = 0;
+    info.m_start = {pos.x, pos.y, highZ};
+    info.m_end = {pos.x + a2[1] * 200.0f, pos.y + a2[2] * 200.0f, highZ + a2[3] * 200.0f};
+
+    W3ePhysW2RayCastResult rayRes = {};
+    initRayCastResult(rayRes);
+    void *const world = getCharacterPhysicsWorld(a1);
+    const uint8_t hit = G4_VCALL<uint8_t>(world, 48, &info, &rayRes);
+    coverOut->m_flag6C = hit ^ 1u;
+    coverOut->m_flags14 = (hit == 0) ? 3u : 0u;
+    releaseRayCastResult(rayRes);
+    return false;
+  }
+
+  const uint8_t lowCoverHit = static_cast<uint8_t>(sub_6A5150(a1, a2 + 6, a2, a3, nullptr, -1));
+  if (lowCoverHit != 0)
+    coverOut->m_coverType = 1;
+
+  W3ePhysW2CoverOutput highCoverOut = {};
+  highCoverOut.m_coverType = -1;
+  highCoverOut.m_flags10 = 3;
+  highCoverOut.m_flags14 = 0;
+  initRayCastResult(highCoverOut.m_hit);
+  highCoverOut.m_flag6C = 0;
+
+  if (lowCoverHit != 0 &&
+      static_cast<uint8_t>(sub_6A5150(
+          a1,
+          a2 + 10,
+          a2,
+          static_cast<int>(reinterpret_cast<uintptr_t>(&highCoverOut)),
+          &coverOut->m_flag6C,
+          coverOut->m_coverType)) != 0 &&
+      (coverOut->m_hit.m_hitDistance + 2.5f) >= highCoverOut.m_hit.m_hitDistance) {
+    const uint32_t prevFlags10 = coverOut->m_flags10;
+    const uint32_t prevFlags14 = coverOut->m_flags14;
+    coverOut->m_dir = highCoverOut.m_dir;
+    coverOut->m_coverType = 0;
+    coverOut->m_flags10 = prevFlags10;
+    coverOut->m_flags14 = prevFlags14;
+    copyRayCastResult(coverOut->m_hit, highCoverOut.m_hit);
+    coverOut->m_flag6C = highCoverOut.m_flag6C;
+  }
+
+  if (coverOut->m_coverType != -1) {
+    coverOut->m_dir = {a2[1], a2[2], a2[3]};
+    if (shapeHit != 0)
+      coverOut->m_hit.m_hitNormal = savedNormal;
+  }
+
+  releaseRayCastResult(highCoverOut.m_hit);
+  return coverOut->m_coverType != -1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6A8A30  (binary VA: 0x6a8a30)
-// Original: sub_6A8A30
+// Original: PhysicsCharacterBody::CheckForCover
 // ----------------------------------------------------------------------------
 bool sub_6A8A30(int *a1, float *a2, int a3)
 {
-  return (bool)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_6a8a30)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
+  return reinterpret_cast<PhysicsCharacterBody *>(a1)->PhysicsCharacterBody::CheckForCover(
+      *reinterpret_cast<const PhysicsCoverInput *>(a2),
+      *reinterpret_cast<PhysicsCoverOutput *>(static_cast<uintptr_t>(a3)));
 }
 
 // ----------------------------------------------------------------------------
@@ -12281,20 +13694,281 @@ LABEL_12:
 
 // ----------------------------------------------------------------------------
 // Function: sub_6A9550  (binary VA: 0x6a9550)
-// Original: sub_6A9550
+// Original: PhysicsCharacterBody::probeClimbLedgeRays
 // ----------------------------------------------------------------------------
 int sub_6A9550(int *a1, float *a2, float *a3, int32_t a4, int a5, char a6)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_6a9550)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6);
+  static constexpr float kClimbTierHeights[4] = {50.0f, 150.0f, 210.0f, 300.0f};
+
+  *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(a5 + 32)) = -1;
+  *reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(a5 + 36)) = 0;
+
+  W3ePhysW2ClimbRaySample samples[15] = {};
+
+  G4Vec3f charPos = {};
+  VCallSret(&charPos, getCharacterPhysicsBodyBase(a1), 140);
+
+  float curHeight = a2[1];
+  const float heightStep = (300.0f - curHeight) * 0.06666667f;
+  float maxDepthSpread = 50.0f;
+  int32_t staticHitCount = 0;
+  int32_t firstStaticHit = 0;
+  int32_t lastStaticHit = 0;
+
+  for (int32_t i = 0; i < 15; ++i) {
+    W3ePhysW2RayCastResult rayRes = {};
+    initRayCastResult(rayRes);
+
+    const float probeDist = a2[3];
+    W3ePhysW2RayCastCInfo info = {};
+    info.m_vtable = &off_204B138;
+    info.m_filterInfo = static_cast<uint32_t>(a4);
+    info.m_collisionGroup = G4_VCALL<uint32_t>(getCharacterPhysicsBodyBase(a1), 44);
+    info.m_flag0C = 1;
+    info.m_field10 = 0;
+    info.m_start = {charPos.x, charPos.y, charPos.z + curHeight};
+    info.m_end = {
+        charPos.x + a3[0] * probeDist,
+        charPos.y + a3[1] * probeDist,
+        (charPos.z + curHeight) + a3[2] * probeDist
+    };
+
+    void *const world = getCharacterPhysicsWorld(a1);
+    uint8_t hit = G4_VCALL<uint8_t>(world, 48, &info, &rayRes);
+    if (isIgnoredCharacterBodyType(rayRes.m_hitBody))
+      hit = 0;
+
+    auto &sample = samples[i];
+    bool skipRecord = false;
+    uint32_t bodyType = 0;
+    uint32_t recordedBody = 0;
+    if (rayRes.m_hitBody != 0) {
+      void *const hitBody = reinterpret_cast<void *>(static_cast<uintptr_t>(rayRes.m_hitBody));
+      if (G4_VCALL<int32_t>(hitBody, 44) == 10) {
+        sample.m_hit = 0;
+        sample.m_hitDistance = 0.0f;
+        sample.m_rayHeight = 0.0f;
+        sample.m_bodyType = 0;
+        sample.m_hitBody = 0;
+        skipRecord = true;
+      } else {
+        if (G4_VCALL<int32_t>(hitBody, 256) != 0)
+          bodyType = G4_VCALL<uint32_t>(hitBody, 8);
+        recordedBody = rayRes.m_hitBody;
+      }
+    }
+
+    if (!skipRecord) {
+      sample.m_hit = hit;
+      sample.m_bodyType = bodyType;
+      sample.m_hitDistance = rayRes.m_hitDistance;
+      sample.m_rayHeight = curHeight;
+      sample.m_hitNormal = rayRes.m_hitNormal;
+      sample.m_hitPoint = rayRes.m_hitPoint;
+      sample.m_hitBody = recordedBody;
+      if ((bodyType & 0x3f8u) == 0u) {
+        if (hit != 0) {
+          if (staticHitCount == 0)
+            firstStaticHit = i;
+          lastStaticHit = i;
+          ++staticHitCount;
+        }
+      } else {
+        maxDepthSpread = 300.0f;
+      }
+    }
+
+    releaseRayCastResult(rayRes);
+    curHeight += heightStep;
+  }
+
+  bool isIrregularSurface = false;
+  if (staticHitCount != 0) {
+    int32_t irregularSteps = 0;
+    for (int32_t k = firstStaticHit + 1; k <= lastStaticHit; ++k) {
+      if (std::fabs(samples[k - 1].m_hitDistance - samples[k].m_hitDistance) > 10.0f)
+        ++irregularSteps;
+    }
+    if ((staticHitCount >> 1) <= irregularSteps) {
+      isIrregularSurface = true;
+      for (int32_t k = firstStaticHit + 1; k <= lastStaticHit; ++k)
+        samples[k].m_hit = 0;
+    }
+  }
+
+  int32_t tierSampleIdx[4] = {-1, -1, -1, -1};
+  int32_t curTier = 0;
+  float minHitDist = a2[3];
+  for (int32_t i = 0; i < 15; ++i) {
+    const auto &sample = samples[i];
+    if (sample.m_hit != 0 &&
+        ((sample.m_bodyType & 0x3f8u) != 0u || std::fabs(sample.m_hitNormal.z) < 0.3f)) {
+      int32_t tier = curTier;
+      while (sample.m_rayHeight > kClimbTierHeights[tier]) {
+        if (++tier > 3)
+          break;
+      }
+      if (tier <= 3)
+        curTier = tier;
+      minHitDist = std::fmin(minHitDist, sample.m_hitDistance);
+      tierSampleIdx[curTier] = i;
+    }
+  }
+
+  int32_t selectedIdx = -1;
+  bool tierChosen = false;
+  if (tierSampleIdx[3] != -1 && tierSampleIdx[2] != -1 &&
+      maxDepthSpread > (samples[tierSampleIdx[2]].m_hitDistance - minHitDist) &&
+      maxDepthSpread > (samples[tierSampleIdx[3]].m_hitDistance - minHitDist)) {
+    W3ePhysW2RayCastResult clearRes = {};
+    initRayCastResult(clearRes);
+    const float probeDist = a2[3];
+    const float topZ = charPos.z + kClimbTierHeights[3] + 10.0f;
+    G4Vec3f rayStart = {charPos.x, charPos.y, topZ};
+    G4Vec3f rayEnd = {charPos.x + a3[0] * probeDist, charPos.y + a3[1] * probeDist, topZ + a3[2] * probeDist};
+    const uint8_t blocked = static_cast<uint8_t>(sub_686060(
+        a1,
+        reinterpret_cast<int *>(&rayStart),
+        reinterpret_cast<int *>(&rayEnd),
+        a4,
+        static_cast<int>(reinterpret_cast<uintptr_t>(&clearRes))));
+    releaseRayCastResult(clearRes);
+    if (blocked != 0)
+      return 0;
+    *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(a5 + 32)) = 3;
+    selectedIdx = tierSampleIdx[3];
+    tierChosen = true;
+  }
+
+  if (!tierChosen && tierSampleIdx[2] != -1 &&
+      maxDepthSpread > (samples[tierSampleIdx[2]].m_hitDistance - minHitDist)) {
+    *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(a5 + 32)) = 2;
+    selectedIdx = tierSampleIdx[2];
+    tierChosen = true;
+  }
+  if (!tierChosen && tierSampleIdx[1] != -1 &&
+      maxDepthSpread > (samples[tierSampleIdx[1]].m_hitDistance - minHitDist)) {
+    *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(a5 + 32)) = 1;
+    selectedIdx = tierSampleIdx[1];
+    tierChosen = true;
+  }
+  if (!tierChosen && tierSampleIdx[0] != -1 &&
+      maxDepthSpread > (samples[tierSampleIdx[0]].m_hitDistance - minHitDist)) {
+    *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(a5 + 32)) = 0;
+    selectedIdx = tierSampleIdx[0];
+    tierChosen = true;
+  }
+
+  if (!tierChosen || selectedIdx < 0)
+    return 0;
+
+  const auto &chosen = samples[selectedIdx];
+  const float chosenHeight = chosen.m_rayHeight;
+
+  // Overhead clearance raycast above character up to chosen ledge + 170 cm + step.
+  W3ePhysW2RayCastResult headRes = {};
+  initRayCastResult(headRes);
+  W3ePhysW2RayCastCInfo headInfo = {};
+  headInfo.m_vtable = &off_204B138;
+  headInfo.m_filterInfo = static_cast<uint32_t>(a4);
+  headInfo.m_collisionGroup = G4_VCALL<uint32_t>(getCharacterPhysicsBodyBase(a1), 44);
+  headInfo.m_flag0C = 1;
+  headInfo.m_field10 = 0;
+  headInfo.m_start = {charPos.x, charPos.y, charPos.z + a2[1]};
+  headInfo.m_end = {charPos.x, charPos.y, (charPos.z + chosenHeight) + 170.0f + heightStep};
+
+  void *const world = getCharacterPhysicsWorld(a1);
+  const uint8_t headHit = G4_VCALL<uint8_t>(world, 48, &headInfo, &headRes);
+  const bool headBlocked = (headHit != 0) && !isIgnoredCharacterBodyType(headRes.m_hitBody);
+  if (headBlocked) {
+    releaseRayCastResult(headRes);
+    return 0;
+  }
+
+  auto *const outF = reinterpret_cast<float *>(static_cast<uintptr_t>(a5));
+  outF[0] = chosenHeight;
+  outF[1] = chosen.m_hitDistance;
+  outF[2] = chosen.m_hitPoint.x;
+  outF[3] = chosen.m_hitPoint.y;
+  outF[4] = chosen.m_hitPoint.z;
+  outF[5] = chosen.m_hitNormal.x;
+  outF[6] = chosen.m_hitNormal.y;
+  outF[7] = chosen.m_hitNormal.z;
+  if ((chosen.m_bodyType & 0x3f8u) != 0u) {
+    sub_67E990(
+        reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a5 + 40)),
+        static_cast<int>(chosen.m_hitBody));
+  }
+
+  if (a6 != 0) {
+    float nx = outF[5];
+    float ny = outF[6];
+    normalize2DNewton(nx, ny);
+    const float cosAngle = std::fmin(std::fmax(-nx * a3[0] - ny * a3[1], -1.0f), 1.0f);
+    const float angle = static_cast<float>(std::acos(static_cast<double>(cosAngle)));
+    if (angle > 0.6981317f) {
+      releaseRayCastResult(headRes);
+      return 0;
+    }
+  }
+  releaseRayCastResult(headRes);
+
+  if (!isIrregularSurface) {
+    const float lx = outF[2] + 2.0f * a3[0];
+    const float ly = outF[3] + 2.0f * a3[1];
+    const float lz = outF[4] + 2.0f * a3[2];
+    G4Vec3f topStart = {lx, ly, lz + 150.0f};
+    G4Vec3f topEnd = {lx, ly, lz - 150.0f};
+    W3ePhysW2RayCastResult topRes = {};
+    initRayCastResult(topRes);
+    if (static_cast<uint8_t>(sub_686060(
+            a1,
+            reinterpret_cast<int *>(&topStart),
+            reinterpret_cast<int *>(&topEnd),
+            a4,
+            static_cast<int>(reinterpret_cast<uintptr_t>(&topRes)))) != 0) {
+      float refinedHeight = (topRes.m_hitPoint.z + outF[0] + 155.0f) - topStart.z;
+      if (refinedHeight <= outF[0])
+        refinedHeight = outF[0] + heightStep * 0.5f;
+      outF[0] = refinedHeight;
+    }
+    releaseRayCastResult(topRes);
+  }
+
+  if (outF[0] > (heightStep + a2[2]) || outF[0] == 0.0f)
+    return 0;
+
+  if (!isIrregularSurface) {
+    const float vx = outF[2] + 55.0f * a3[0];
+    const float vy = outF[3] + 55.0f * a3[1];
+    const float vz = outF[4] + 55.0f * a3[2];
+    G4Vec3f vaultStart = {vx, vy, vz + heightStep};
+    G4Vec3f vaultEnd = {vx, vy, vz - heightStep};
+    W3ePhysW2RayCastResult vaultRes = {};
+    initRayCastResult(vaultRes);
+    if (static_cast<uint8_t>(sub_686060(
+            a1,
+            reinterpret_cast<int *>(&vaultStart),
+            reinterpret_cast<int *>(&vaultEnd),
+            a4,
+            static_cast<int>(reinterpret_cast<uintptr_t>(&vaultRes)))) == 0) {
+      *reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(a5 + 36)) = 1;
+    }
+    releaseRayCastResult(vaultRes);
+  }
+  return 1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6AA830  (binary VA: 0x6aa830)
-// Original: sub_6AA830
+// Original: PhysicsCharacterBody::CheckForClimb
 // ----------------------------------------------------------------------------
 int sub_6AA830(int *a1, int a2, int a3, char a4)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_6aa830)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
+  return reinterpret_cast<PhysicsCharacterBody *>(a1)->PhysicsCharacterBody::CheckForClimb(
+      *reinterpret_cast<const PhysicsClimbInput *>(static_cast<uintptr_t>(a2)),
+      *reinterpret_cast<PhysicsClimbOutput *>(static_cast<uintptr_t>(a3)),
+      a4 != 0) ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -13241,11 +14915,11 @@ int sub_6B0FA0()
 
 // ----------------------------------------------------------------------------
 // Function: sub_6B0FB0  (binary VA: 0x6b0fb0)
-// Original: sub_6B0FB0
+// Original: PhysicsBody::isInDeepWater
 // ----------------------------------------------------------------------------
 int sub_6B0FB0(uint32_t *a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_6b0fb0)((uint32_t)(uintptr_t)a1);
+  return reinterpret_cast<const PhysicsBody *>(a1)->PhysicsBody::isInDeepWater() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -15347,12 +17021,35 @@ LABEL_5:
 
 // ----------------------------------------------------------------------------
 // Function: sub_6B51A0  (binary VA: 0x6b51a0)
-// Original: sub_6B51A0
+// Original: PhysicsHavokVehicleInstance::resetMotionAndWheels
 // ----------------------------------------------------------------------------
 uint32_t * sub_6B51A0(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
-  // the lift lost track of this frame (locals read as arguments): use the recovered body
-  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_6b51a0)((uint32_t)a1);
+  (void)a2; (void)a3; (void)a4; (void)a5; (void)a6; (void)a7;
+  W3ePhysW2HkVec4 zeroVec = {0.0f, 0.0f, 0.0f, 0.0f};
+
+  uint32_t *const bodyLin = *reinterpret_cast<uint32_t **>(static_cast<uintptr_t>(a1 + 24));
+  hkpEntity::activate(reinterpret_cast<hkpEntity::Self *>(bodyLin));
+  G4_VCALL<void>(bodyLin + 56, 80, &zeroVec);
+
+  uint32_t *const bodyAng = *reinterpret_cast<uint32_t **>(static_cast<uintptr_t>(a1 + 24));
+  hkpEntity::activate(reinterpret_cast<hkpEntity::Self *>(bodyAng));
+  G4_VCALL<void>(bodyAng + 56, 84, &zeroVec);
+
+  uint32_t *const bodyState = *reinterpret_cast<uint32_t **>(static_cast<uintptr_t>(a1 + 24));
+  std::memcpy(bodyState + 96, &zeroVec, sizeof(zeroVec));
+
+  const int32_t wheelCount = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(a1 + 80));
+  for (int32_t i = 0; i < wheelCount; ++i) {
+    const uintptr_t wheelArrayBase = *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(a1 + 76));
+    auto *const wheelInfo =
+        reinterpret_cast<hkpVehicleInstance::WheelInfo::Self *>(wheelArrayBase + 224u * static_cast<uint32_t>(i));
+    hkpVehicleInstance::WheelInfo::init(wheelInfo);
+  }
+
+  uint32_t *const driverState = *reinterpret_cast<uint32_t **>(static_cast<uintptr_t>(a1 + 72));
+  std::memset(driverState + 2, 0, 18u * sizeof(uint32_t));
+  return *reinterpret_cast<uint32_t **>(static_cast<uintptr_t>(a1 + 72));
 }
 
 // ----------------------------------------------------------------------------

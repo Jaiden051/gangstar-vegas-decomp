@@ -6,8 +6,8 @@
 
 extern "C" {
 void g4r_7bd090(void *g4p_a1);
-void g4r_65b680(void *g4p_a1, char *g4p_s, void *g4p_a3);
-int32_t g4r_6752c0(void *g4p_a1);
+void g4w3e_65b680(void *g4p_a1, char *g4p_s, void *g4p_a3);
+int32_t g4w3e_6752c0(void *g4p_a1);
 }
 
 namespace {
@@ -800,19 +800,19 @@ void PhysicsWorld::RemoveStateManager(const char *name)
         const_cast<char *>(name));
 }
 
-// Binary VA: 0x65b680 (non-circular delegation to g4r_65b680)
+// Binary VA: 0x65b680 (non-circular delegation to g4w3e_65b680)
 void PhysicsWorld::AddStateManager(const char *name, PhysicsStateManager *mgr)
 {
-    g4r_65b680(
+    g4w3e_65b680(
         this,
         const_cast<char *>(name),
         mgr);
 }
 
-// Binary VA: 0x6752c0 (non-circular delegation to g4r_6752c0)
+// Binary VA: 0x6752c0 (non-circular delegation to g4w3e_6752c0)
 void PhysicsWorld::FlushStateManager()
 {
-    g4r_6752c0(this);
+    g4w3e_6752c0(this);
 }
 
 // Binary VA: 0x674800 (one-way delegation to TU05)

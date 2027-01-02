@@ -14,22 +14,11 @@
 #include "Game/Entity/Handleable.h"
 
 #include <new>
-extern "C" void g4r_6883f0(void);
-extern "C" void g4r_69b5c0(void);
-extern "C" void g4r_69ba80(void);
-extern "C" void g4r_6abd20(void);
-extern "C" void g4r_693b50(void);
 extern "C" void g4r_69b3c0(void);
-extern "C" void g4r_6a92e0(void);
 extern "C" void g4r_69ff70(void);
-extern "C" void g4r_6aa960(void);
 
 // recovered bodies (sources/Recovered)
-extern "C" void g4r_685320(void);
-extern "C" void g4r_68a550(void);
-extern "C" void g4r_68e270(void);
-extern "C" void g4r_691400(void);
-extern "C" void g4r_693c30(void);
+extern "C" void g4w3e_693c30(void);
 
 
 // recovered bodies (sources/Recovered)
@@ -43,81 +32,27 @@ extern "C" void g4r_69c5f0(void);
 
 
 // recovered bodies (sources/Recovered)
-extern "C" void g4r_689a70(void);
-extern "C" void g4r_69bfd0(void);
-extern "C" void g4r_6a4530(void);
 
 
 // recovered bodies (sources/Recovered)
-extern "C" void g4r_68bbd0(void);
 
 // recovered bodies (sources/Recovered)
 
 
 
 // recovered bodies (sources/Recovered)
-extern "C" void g4r_683dc0(void);
-extern "C" void g4r_683e80(void);
-extern "C" void g4r_683f90(void);
-extern "C" void g4r_6843f0(void);
-extern "C" void g4r_684490(void);
-extern "C" void g4r_684690(void);
-extern "C" void g4r_687750(void);
-extern "C" void g4r_687810(void);
-extern "C" void g4r_687b80(void);
-extern "C" void g4r_687de0(void);
-extern "C" void g4r_68b640(void);
-extern "C" void g4r_693a80(void);
-extern "C" void g4r_698620(void);
-extern "C" void g4r_699a50(void);
-extern "C" void g4r_69d260(void);
-extern "C" void g4r_6a21e0(void);
-extern "C" void g4r_6a6740(void);
-extern "C" void g4r_6a6a20(void);
-extern "C" void g4r_6a6b40(void);
-extern "C" void g4r_6a76c0(void);
-extern "C" void g4r_6a77c0(void);
-extern "C" void g4r_6a8470(void);
-extern "C" void g4r_6a8a30(void);
-extern "C" void g4r_6a9550(void);
-extern "C" void g4r_6aa830(void);
-extern "C" void g4r_6b2c00(void);
 
 // recovered bodies (sources/Recovered)
-extern "C" void g4r_6847f0(void);
-extern "C" void g4r_686b30(void);
 extern "C" void g4r_69f960(void);
-extern "C" void g4r_6a32f0(void);
-extern "C" void g4r_6a5150(void);
-extern "C" void g4r_6b0540(void);
-extern "C" void g4r_6b0fb0(void);
 
 // recovered bodies (sources/Recovered)
-extern "C" void g4r_6847f0(void);
-extern "C" void g4r_686b30(void);
 extern "C" void g4r_69f960(void);
-extern "C" void g4r_6a32f0(void);
-extern "C" void g4r_6a5150(void);
-extern "C" void g4r_6b0540(void);
-extern "C" void g4r_6b0fb0(void);
 
 // recovered bodies (sources/Recovered)
-extern "C" void g4r_68ca60(void);
 
 // recovered from x86 (sources/Recovered)
 extern "C" {
-void g4r_6861a0(void);
-void g4r_6862b0(void);
-void g4r_687120(void);
-void g4r_688820(void);
-void g4r_68af20(void);
-void g4r_68ba50(void);
-void g4r_68bfd0(void);
-void g4r_68c2c0(void);
-void g4r_68f170(void);
 void g4r_69cac0(void);
-void g4r_6afb10(void);
-void g4r_6b51a0(void);
 }
 
 // Wave 3B migrated C++ symbol aliases (replaces retired g4r_*)
@@ -765,7 +700,7 @@ uint32_t * sub_691CE0(int a1, uint32_t *a2, int a3, uint32_t *a4)
 // ----------------------------------------------------------------------------
 long double sub_693C30(int a1, unsigned int a2, int a3, float a4)
 {
-  return reinterpret_cast<double (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_693c30)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, COERCE_UNSIGNED_INT(a4));
+  return reinterpret_cast<double (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4w3e_693c30)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, COERCE_UNSIGNED_INT(a4));
 }
 
 // ----------------------------------------------------------------------------

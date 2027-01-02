@@ -368,11 +368,17 @@ x86_va,old_name,new_name,evidence,confidence
 0x6569b0,sub_6569B0,WeaponVFXBehaviorType9::~WeaponVFXBehaviorType9,D0 deleting destructor at off_204B9C8 [1],high
 0x657dc0,g4r_657dc0,PhysicsVehicleBody::isInDeepWater,Vtable slot [8] at off_204D5EC; migrated from g4r_657dc0,high
 0x6580f0,sub_6580F0,PhysicsMotoBody::Create,Vtable slot [25] at off_204D2EC; reads PhysicsMotoBodyCInfo +0x7c0/+0x810/+0x838..+0x843,high
+0x6586b0,g4r_6586b0,PhysicsWaterEnvironment::getWaterPlaneInWorldSpace,PhysicsCollisionAndListeners.cpp; vtable PhysicsWaterEnvironment[2] (0x204ddf8); x86 disasm verified,high
 0x659080,sub_659080,LandingGear::ComputeWheelRotationQuat,"GCC regparm(eax=sret G4Quatf*, edx=LandingGear*) computing spin quat from m_wheels[i]+0x48..+0x6c",high
+0x659620,sub_659620,PhysicsVehicleBody::getWheelPosition,PhysicsWorldAndCollisionImpl.cpp; cleaned gotos/locals; dispatches to sub_659080 with wheel count bounds check,high
 0x65a110,g4r_65a110,PhysicsJetpackBody::stepAction,Vtable slot [25] at off_204CD4C; migrated from g4r_65a110,high
 0x65a970,g4r_65a970,PhysicsHelicopterBody::stepAction,Vtable slot [25] at off_204C7CC; migrated from g4r_65a970,high
+0x65b680,g4r_65b680,PhysicsWorld::AddStateManager,PhysicsWorldAndCollisionImpl.cpp (sub_65B680 + export g4w3e_65b680); vtable PhysicsWorld[35]; x86 disasm verified,high
 0x65fbf0,g4r_65fbf0,PhysicsMotoBody::stepAction,Vtable slot [26] at off_204D2EC; applies CenterOfMassFallingOffset (+0x7c) & ToppledOffset (+0x80),high
 0x660530,sub_660530,PhysicsMotoBodyCInfo::SetupToGameUnits,Converts km/h (+0x434 -> +0x7c4) and scales +0x838/+0x83c/+0x840 by 100.0f (m -> cm),high
+0x6605d0,g4r_6605d0,PhysicsVehicleSuspension::updateWheelRaycastEndpoints,PhysicsWorldAndCollisionImpl.cpp (sub_6605D0); transforms wheel hardpoints and suspension dirs via getTransform(+156); x86 disasm verified,high
+0x660a20,g4r_660a20,PhysicsVehicleSuspension::accumulateSuspensionImpulses,PhysicsWorldAndCollisionImpl.cpp (sub_660A20); applies clamped wheel forces to linear/angular delta velocity; x86 disasm verified,high
+0x660f30,g4r_660f30,PhysicsVehicleSuspension::accumulateWheelFrictionImpulses,PhysicsWorldAndCollisionImpl.cpp (sub_660F30); computes contact slip and Coulomb friction impulses across wheels; x86 disasm verified,high
 0x6618a0,sub_6618A0,LandingGear::ResetSuspensionLengths,Copies each wheelConfig+0x18 suspension length into m_wheels[i]+0x38,high
 0x6618f0,sub_6618F0,LandingGear::AreAllWheelsExtended,Checks every wheel's m_suspensionLength (+0x48) >= wheelConfig+0x18; called by isAirborne,high
 0x661940,sub_661940,LandingGear::IsAnyWheelTouchingGround,Checks if any of m_wheels[0..n-1] m_collideBody (+0x2c) vcall +0xe0 returns true,high
@@ -384,19 +390,104 @@ x86_va,old_name,new_name,evidence,confidence
 0x661d00,sub_661D00,LandingGear::SetCommonInfo,Allocates 196 B m_commonInfo (+0x04) via opNew(0xc4) and scales wheel radii by 100.0f,high
 0x661f00,sub_661F00,LandingGearWheelConfigs::LandingGearWheelConfigs,C1 constructor for 640 B (0x280 = 16*40 B) wheel config array,high
 0x662190,sub_662190,LandingGear::SetWheelInfos,Allocates 640 B m_wheelConfigs (+0x0c) via opNew(0x280) and scales hardpoints/suspLen by 100.0f,high
+0x6644d0,sub_6644D0,ParseDistrictIdFromAreaName,PhysicsWorldAndCollisionImpl.cpp; strips 'splitted_district_' prefix and parses decimal district ID,high
+0x664630,sub_664630,PhysicsWorld::RemoveExplosion,PhysicsWorldAndCollisionImpl.cpp; erases PhysicsExplosion* from PhysicsWorld::m_explosions (+0x7c),high
 0x670ae0,sub_670AE0,LandingGear::GetWheelTransform,SysV sret G4Mat4f building wheel transform from LandingGear wheel state,high
+0x672250,g4r_672250,PhysicsRagdoll::PhysicsRagdoll,PhysicsCollisionAndListeners.cpp; C1 ctor initializing 15 bone handles and name strings; x86 disasm verified,high
 0x6724f0,sub_6724F0,LandingGear::~LandingGear,"Frees m_commonInfo (+0x04), m_wheelConfigs (+0x0c), and releases 16 wheel m_collideBody handles",high
+0x672570,g4r_672570,PhysicsRagdoll::~PhysicsRagdoll,PhysicsCollisionAndListeners.cpp (existing Phase 2 dtor) + PhysicsWorldAndCollisionImpl.cpp qualified delegation; vtable PhysicsRagdoll[0],high
 0x673190,g4r_673190,PhysicsVTOLBody::stepAction,Vtable slot [24] at off_204DB4C; migrated from g4r_673190,high
 0x673dc0,sub_673DC0,LandingGear::LandingGear,C1 constructor for non-polymorphic 0x7e8-byte (2024 B) LandingGear,high
+0x6752c0,g4r_6752c0,PhysicsWorld::FlushStateManager,PhysicsWorldAndCollisionImpl.cpp (sub_6752C0 + export g4w3e_6752c0); vtable PhysicsWorld[36]; x86 disasm verified,high
+0x678d70,g4r_678d70,PhysicsStreamer::Update,PhysicsWorldAndCollisionImpl.cpp (sub_678D70); computes active cell set and unloads/loads streaming areas via glf::Task; x86 disasm verified,high
+0x67a670,g4r_67a670,PhysicsVehicleBodyCInfo::PhysicsVehicleBodyCInfo(const PhysicsVehicleBodyCInfo &),PhysicsWorldAndCollisionImpl.cpp (sub_67A670); copy ctor for PhysicsBodyCInfo + m_boxes + vehicle fields; x86 disasm verified,high
+0x67e840,sub_67E840,PhysicsStreamer::destroyCellVectorArray,PhysicsWorldAndCollisionImpl.cpp; frees vector array elements and array cookie via opDeleteArray,high
+0x6836c0,sub_6836C0,PhysicsCollision::isTouchingGround,PhysicsWorldAndCollisionImpl.cpp; vtable PhysicsCollision[9]; checks collision inputs against fixed bodies (+232),high
+0x683dc0,sub_683DC0,PhysicsHavokRigidBody::applyLinearImpulse,Phase 2 PhysicsBodyCharacter.h vtable PhysicsHavokRigidBody[16]; migrated g4r_683dc0; x86 disasm calls hkpEntity::activate + hkpMotion::applyLinearImpulse (+0x60),high
+0x683e80,sub_683E80,PhysicsHavokRigidBody::applyPointImpulse,Phase 2 PhysicsBodyCharacter.h vtable PhysicsHavokRigidBody[15]; migrated g4r_683e80; x86 disasm calls hkpEntity::activate + hkpMotion::applyPointImpulse (+0x64),high
+0x683f90,sub_683F90,PhysicsHavokRigidBody::applyAngularImpulse,Phase 2 PhysicsBodyCharacter.h vtable PhysicsHavokRigidBody[17]; migrated g4r_683f90; x86 disasm calls hkpEntity::activate + hkpMotion::applyAngularImpulse (+0x68),high
+0x6843f0,sub_6843F0,PhysicsHavokRigidBody::setPosition,Phase 2 PhysicsBodyCharacter.h vtable PhysicsHavokRigidBody[32]; migrated g4r_6843f0; x86 disasm calls hkpRigidBody::setPosition with cm->m scale 0.01f,high
+0x684490,sub_684490,PhysicsHavokRigidBody::setCenterOfMassLocal,Phase 2 PhysicsBodyCharacter.h vtable PhysicsHavokRigidBody[48]; migrated g4r_684490; x86 disasm calls hkpRigidBody::setCenterOfMassLocal with cm->m scale 0.01f,high
+0x684690,sub_684690,PhysicsHavokRigidBody::setRotation,Phase 2 PhysicsBodyCharacter.h vtable PhysicsHavokRigidBody[34]; migrated g4r_684690; x86 disasm calls hkpRigidBody::setRotation,high
+0x684710,sub_684710,PhysicsHavokRigidBody::getMaxLinearVelocity,Phase 2 PhysicsBodyCharacter.h vtable PhysicsHavokRigidBody[27]; migrated g4r_684710; x86 disasm decodes hkUFloat8 rb+0x154 and scales by 100.0f,high
+0x684790,sub_684790,PhysicsHavokRigidBody::getMaxAngularVelocity,Phase 2 PhysicsBodyCharacter.h vtable PhysicsHavokRigidBody[29]; migrated g4r_684790; x86 disasm decodes hkUFloat8 rb+0x155,high
+0x6847f0,sub_6847F0,PhysicsHavokRigidBody::isActive,Phase 2 PhysicsBodyCharacter.h vtable PhysicsHavokRigidBody[18]; migrated g4r_6847f0; x86 disasm calls hkpEntity::isActive,high
+0x685320,g4r_685320,PhysicsHavokWorld::UpdateThreaded,Wave32GameHavokTypes.cpp; vtable PhysicsHavokWorld[9]; steps hkpWorld fixed-step marker and post-update; x86 disasm verified,high
+0x685820,sub_685820,PhysicsHavokWorld::vslot_42_AddBreakablePieceEntry,PhysicsWorldAndCollisionImpl.cpp; vtable PhysicsHavokWorld[42]; deduplicated push to m_arr_130,high
+0x6861a0,sub_6861A0,PhysicsHavokRigidBody::getRotationApprox,Phase 2 PhysicsBodyCharacter.h vtable PhysicsHavokRigidBody[52]; migrated g4r_6861a0; x86 disasm calls hkpMotion::approxTransformAt + hkQuaternionf::set,high
+0x6862b0,sub_6862B0,PhysicsVehicleRayCastWheelCollide::collideWheels,Migrated g4r_6862b0; x86 disasm casts single chassis ray via vslot +76/+56 then projects plane hits per wheel (+68/+72/+52/+60),medium
+0x686b30,sub_686B30,PhysicsCharacterBody::UpdateMovement,Phase 2 PhysicsBodyCharacter.h vtable PhysicsCharacterBody[4]; migrated g4r_686b30; x86 disasm steps character state machine and applies output velocity,high
+0x687120,sub_687120,PhysicsHavokRigidBody::getPositionApprox,Phase 2 PhysicsBodyCharacter.h vtable PhysicsHavokRigidBody[51]; migrated g4r_687120; x86 disasm calls hkpMotion::approxTransformAt and scales translation by 100.0f,high
 0x6871e0,g4r_6871e0,PhysicsVehicleLinearCastWheelCollideBase::collideWheels,Vtable slot [6] at off_2052400; migrated from g4r_6871e0,high
+0x6876c0,sub_6876C0,PhysicsHavokRigidBody::setAngularVelocity_vbaseThunk,x86 disasm 5-insn virtual-base thunk adjusting this by [vtable-0x70] and jumping to 0x6876d0 (PhysicsHavokRigidBody::setAngularVelocity); fixed mislabeled VA comment 0x6871e0 -> 0x6876c0,high
+0x687750,sub_687750,PhysicsHavokRigidBody::applyForce,Phase 2 PhysicsBodyCharacter.h vtable PhysicsHavokRigidBody[13]; migrated g4r_687750; x86 disasm calls hkpEntity::activate + hkpMotion::applyForce (+0x6c),high
+0x687810,sub_687810,PhysicsHavokRigidBody::applyTorque,Phase 2 PhysicsBodyCharacter.h vtable PhysicsHavokRigidBody[14]; migrated g4r_687810; x86 disasm calls hkpEntity::activate + hkpMotion::applyTorque (+0x74),high
+0x687b80,g4r_687b80,PhysicsHavokEntityContactListener::contactPointCallback,Wave32GameHavokTypes.cpp; vtable PhysicsHavokEntityContactListener[0]; records contact input and material IDs; x86 disasm verified,high
+0x687de0,sub_687DE0,PhysicsHavokRigidBody::setLinearVelocity,Phase 2 PhysicsBodyCharacter.h vtable PhysicsHavokRigidBody[22]; migrated g4r_687de0; x86 disasm calls hkpEntity::activate + hkpMotion::setLinearVelocity (+0x50) with NaN guard,high
+0x6883f0,g4r_6883f0,PhysicsHavokWorld::vslot_52_DumpSceneInfo,Wave32GameHavokTypes.cpp; vtable PhysicsHavokWorld[52]; dumps active/inactive/fixed bodies and constraints via printf; x86 disasm verified,high
+0x688820,sub_688820,PhysicsHavokRigidBody::_isRigidBodyTouchingGround,Phase 2 PhysicsBodyCharacter.h vtable PhysicsHavokRigidBody[54]; migrated g4r_688820; x86 disasm scans hkpLinkedCollidable::getCollisionEntriesSorted with signed int8_t ownerOffset,high
 0x688c50,g4r_688c50,PhysicsHavokVTOLBody::isChassisTouchingGround,Vtable slot [27] at off_2051E0C; migrated from g4r_688c50 (signed int8_t),high
+0x689a70,g4r_689a70,PhysicsHavokWorld::SetCachePosition,Wave32GameHavokTypes.cpp; vtable PhysicsHavokWorld[18]; updates hkpAabbPhantom AABB in meters; x86 disasm verified,high
+0x68a2b0,g4r_68a2b0,PhysicsHavokWorld::vslot_48_ResetHavokWorld,Wave32GameHavokTypes.cpp; vtable PhysicsHavokWorld[48]; tears down/rebuilds VDB and hkpWorld and initializes thread memory router; x86 disasm verified,high
+0x68a550,g4r_68a550,PhysicsCollision::ProcessCollision,PhysicsCollisionAndListeners.cpp; vtable PhysicsCollision[4]; classifies impact energy into PhysicsBox damage entries; x86 disasm verified,high
+0x68ad60,sub_68AD60,PhysicsCharacterCollision::ProcessCollision,PhysicsWorldAndCollisionImpl.cpp; vtable PhysicsCharacterCollision[4]; delegates to PhysicsCollision::ProcessCollision and tracks min Z/priority,high
+0x68af20,sub_68AF20,PhysicsHavokRigidBody::getAabb,Phase 2 PhysicsBodyCharacter.h vtable PhysicsHavokRigidBody[35]; migrated g4r_68af20; x86 disasm calls hkpShape::getAabb (+24) and scales m->cm,high
+0x68b120,sub_68B120,PhysicsHavokWorld::UnmarkPieceBreakable,PhysicsWorldAndCollisionImpl.cpp; vtable PhysicsHavokWorld[20]; clears breakable flags on static compound child shape,high
+0x68b640,g4r_68b640,PhysicsHavokExplosion::Create,PhysicsCollisionAndListeners.cpp; vtable PhysicsHavokExplosion[2]; creates PhysicsHavokWind + hkpAabbPhantom + hkpWindRegion; x86 disasm verified,high
+0x68ba50,sub_68BA50,PhysicsHavokRigidBody::getTransform,Phase 2 PhysicsBodyCharacter.h vtable PhysicsHavokRigidBody[36]; migrated g4r_68ba50; x86 disasm calls hkTransformf::get4x4ColumnMajor on rb+0xf0 and scales translation m->cm,high
+0x68bbd0,sub_68BBD0,PhysicsHavokRigidBody::getShapeTransform_vbaseThunk,x86 disasm 5-insn virtual-base thunk adjusting this by [vtable-0xac] and jumping to 0x68bbf0 (PhysicsHavokRigidBody::getShapeTransform); migrated g4r_68bbd0 (0 callers),high
+0x68bfd0,sub_68BFD0,PhysicsHavokRigidBody::getTransformApprox,Phase 2 PhysicsBodyCharacter.h vtable PhysicsHavokRigidBody[53]; migrated g4r_68bfd0; x86 disasm calls hkpMotion::approxTransformAt + hkTransformf::get4x4ColumnMajor,high
+0x68c200,sub_68C200,PhysicsHavokWorld::vslot_43_IsStaticCompoundChildBreakable,PhysicsWorldAndCollisionImpl.cpp; vtable PhysicsHavokWorld[43]; walks hkpStaticCompoundShape and tests filter layer 11,high
+0x68c2b0,sub_68C2B0,PhysicsCharacterBody::Create_vbaseThunk,x86 disasm virtual-base thunk adjusting this by [vtable-0x14] and delegating to PhysicsCharacterBody::Create (0x68c2c0),high
+0x68c2c0,sub_68C2C0,PhysicsCharacterBody::Create,Phase 2 PhysicsBodyCharacter.h vtable PhysicsCharacterBody[3]; migrated g4r_68c2c0; x86 disasm registers CHARACTER state machine and creates collision,high
+0x68ca60,sub_68CA60,PhysicsHavokRigidBody::getShapeAabb,Phase 2 PhysicsBodyCharacter.h vtable PhysicsHavokRigidBody[39]; migrated g4r_68ca60; x86 disasm resolves child shape in hkpListShape (type 16) and calls hkpShape::getAabb (+24),high
 0x68d170,g4r_68d170,PhysicsBoatBody::stepAction,Vtable slot [25] at off_2052CAC; migrated from g4r_68d170,high
+0x68e270,g4r_68e270,PhysicsHavokWorld::Init,Wave32GameHavokTypes.cpp; vtable PhysicsHavokWorld[2]; constructs hkpWorld + collision filter + agents + listeners + broadphase border; x86 disasm verified,high
+0x68f170,sub_68F170,PhysicsHavokCharacterBody::Create,Phase 2 PhysicsBodyCharacter.h vtable PhysicsHavokCharacterBody[3]; migrated g4r_68f170; x86 disasm builds standing/crouch hkpCapsuleShape and constructs hkpCharacterRigidBody,high
+0x691400,sub_691400,PhysicsHavokVehicleBody::getVehicleStatus,"Migrated g4r_691400; x86 disasm reads signed int8_t currentGear (+0x8d), RPM (+0xa4), speed kph/mph (*0.62150407f), and brake/reversing flag (+0x8c)",high
+0x693a80,sub_693A80,PhysicsHavokCarBody::setPosition,"Phase 2 PhysicsVehicleBody.cpp:1462; migrated g4r_693a80; x86 disasm resets wheelCollide (+64), re-inits WheelInfo array, and calls hkpRigidBody::setPosition",high
+0x693b50,sub_693B50,PhysicsHavokVehicleBody::updateVehicleBodyInfo,"Migrated g4r_693b50; x86 disasm updates transmission via hkpVehicleDefaultTransmission::calculatePrimaryTransmissionRatio (flag 4), engine field (flag 2), and sub_689E50 (flag 8)",high
+0x693c30,g4r_693c30,PhysicsVehicleWheelFrictionCallback::InvokeWithClamp,PhysicsWorldAndCollisionImpl.cpp (export g4w3e_693c30); invokes WheelFrictionCallback(+0 softfp double) and clamps <10.0f; x86 disasm verified,high
+0x693f60,sub_693F60,PhysicsHavokWorld::vslot_wpcl_postCollideCallback,PhysicsWorldAndCollisionImpl.cpp; vtable PhysicsHavokWorld[53]; updates post-collide vehicle actions in m_bodiesToAdd (+0x64),high
+0x698620,sub_698620,PhysicsHavokWind::applyWindToConvexVerticesShape,"Migrated g4r_698620; x86 disasm pushes hkMonitorStream tag 'TtConvex verts', calls hkpConvexVerticesConnectivityUtil::ensureConnectivity + getOriginalVertices, integrates wind force/torque",high
+0x699a50,sub_699A50,PhysicsHavokWind::visitShape,Migrated g4r_699a50; x86 disasm switches on hkpShape::m_type (+8) dispatching sub_694AF0/6972F0/6962C0/694EE0/697800/698620/699740 and recursing containers/transforms,high
+0x69b5c0,sub_69B5C0,PhysicsHavokWorld::destroyWorldAndVdb,"Migrated g4r_69b5c0; x86 disasm destroys world listeners, extStringPtr array, hkVisualDebugger::shutdown, releases [85]/[86]/[75] via sub_6B4810, and calls vslot +24",high
+0x69ba80,sub_69BA80,PhysicsHavokWorld::shutdownVdbAndListeners,"Migrated g4r_69ba80; x86 disasm destroys world listeners, extStringPtr array, hkVisualDebugger::shutdown, and releases [85]/[86] via sub_6B4810",high
+0x69bfd0,sub_69BFD0,PhysicsHavokWorld::cacheRigidBodyCinfo,Migrated g4r_69bfd0; x86 disasm formats '%s_%u_%u' key and inserts hkpRigidBodyCinfo into world+0xf8 hkCachedHashMap; called by g4_sub_69C140,high
+0x69cda0,sub_69CDA0,PhysicsHavokWorld::createPrimitiveShape,"Migrated g4r_69cda0 (distinct from sub_69D0A0 at 0x69d0a0); x86 disasm constructs hkpSphereShape, hkpCapsuleShape, hkpBoxShape, or hkpCylinderShape",high
+0x69d260,g4r_69d260,PhysicsHavokWorld::CreateCache,Wave32GameHavokTypes.cpp; vtable PhysicsHavokWorld[16]; builds query shape + computes AABB + registers hkpAabbPhantom cache; x86 disasm verified,high
 0x69dbc0,g4r_69dbc0,PhysicsVehicleWheelCollideBase::castWheelRay,"x86 disasm: builds hkpWorldRayCastInput, tests cached triangle via hkpListShape::getChildShape, falls back to hkpWorldRayCaster::castRay/hkpWorld::castRay and caches hit triangle (replaces Unknown_69DBC0 in spec.md)",high
+0x6a1020,g4r_6a1020,PhysicsHavokWorld::CreateBodyImpl,Wave32GameHavokTypes.cpp; vtable PhysicsHavokWorld[23]; delegates to migrated sub_6A1020 in PhysicsRigidAndCharBodyImpl.cpp; x86 disasm verified,high
+0x6a21e0,sub_6A21E0,PhysicsCharacterBody::CheckForGrab,Phase 2 PhysicsBodyCharacter.h vtable PhysicsCharacterBody[16]; migrated g4r_6a21e0; x86 disasm ensures query point in bounds and clears output,high
 0x6a22c0,g4r_6a22c0,PhysicsAirplaneBody::Create,Vtable slot [24] at off_205272C; migrated from 2-arg g4r_6a22c0 (TU06 bloated 21 args),high
+0x6a32f0,g4r_6a32f0,PhysicsHavokWorld::vslot_44_BreakOffSubPart,Wave32GameHavokTypes.cpp; vtable PhysicsHavokWorld[44]; clones broken sub-part into dynamic hkpRigidBody with convex/child shape; x86 disasm verified,high
+0x6a4530,g4r_6a4530,"PhysicsHavokWorld::RayCast(const QueryCollideRay &, CollideOutput &)",Wave32GameHavokTypes.cpp; vtable PhysicsHavokWorld[12]; closest-hit raycast via hkpWorld/hkpAabbPhantom; x86 disasm verified,high
 0x6a47a0,g4r_6a47a0,PhysicsAirplaneBody::stepAction,Vtable slot [25] at off_205272C; migrated from g4r_6a47a0,high
+0x6a5150,sub_6A5150,PhysicsCharacterBody::probeCoverWallRays,"Migrated g4r_6a5150; x86 disasm casts 7 cover rays (center, left/right low/high, left/right side), checks wall verticality (<0.3926991 rad), and updates cover flags",high
+0x6a6740,sub_6A6740,PhysicsCharacterBody::probeFallDistance,Migrated g4r_6a6740; x86 disasm casts downward ray (+50 to -150 cm) returning fall distance and hit water flag; called by PhysicsCharacterBody::CheckForFall,high
+0x6a6a20,sub_6A6A20,PhysicsCharacterBody::CheckForFall,Phase 2 PhysicsBodyCharacter.h vtable PhysicsCharacterBody[17]; migrated g4r_6a6a20; x86 disasm ensures query point in bounds and calls sub_6A6740,high
+0x6a6b40,sub_6A6B40,PhysicsCharacterBody::probeJumpGapDistance,Migrated g4r_6a6b40; x86 disasm casts forward obstacle ray (200 cm) then 3 downward gap rays at 60/105/150 cm; called by PhysicsCharacterBody::CheckForJump,high
+0x6a76c0,sub_6A76C0,PhysicsCharacterBody::CheckForJump,Phase 2 PhysicsBodyCharacter.h vtable PhysicsCharacterBody[15]; migrated g4r_6a76c0; x86 disasm ensures query point in bounds and calls sub_6A6B40,high
+0x6a77c0,sub_6A77C0,PhysicsCharacterBody::probeCoverShapeCast,"Migrated g4r_6a77c0; x86 disasm casts capsule (r=5, z=50..100) via world vslot +60 with vehicle (type 8) and wall normal refinement; called by sub_6A8470",high
+0x6a8470,sub_6A8470,PhysicsCharacterBody::checkCoverDirection,Migrated g4r_6a8470; x86 disasm combines sub_6A77C0 shape-cast with low/high sub_6A5150 wall ray probes; called by PhysicsCharacterBody::CheckForCover,high
+0x6a8a30,sub_6A8A30,PhysicsCharacterBody::CheckForCover,"Phase 2 PhysicsBodyCharacter.h vtable PhysicsCharacterBody[13]; migrated g4r_6a8a30; x86 disasm probes cover in center, +10 deg, and -10 deg directions via sub_6A8470",high
+0x6a92e0,g4r_6a92e0,PhysicsHavokWorld::UnloadArea,Wave32GameHavokTypes.cpp; vtable PhysicsHavokWorld[7]; deletes area bodies and unloads packfile buffer from m_loadInPlaceMap; x86 disasm verified,high
+0x6a9550,sub_6A9550,PhysicsCharacterBody::probeClimbLedgeRays,"Migrated g4r_6a9550; x86 disasm casts 15 horizontal rays into 4 height tiers {50,150,210,300}, checks overhead clearance, wall angle, ledge top, and vault clearance",high
+0x6aa830,sub_6AA830,PhysicsCharacterBody::CheckForClimb,Phase 2 PhysicsBodyCharacter.h vtable PhysicsCharacterBody[14]; migrated g4r_6aa830; x86 disasm ensures query point in bounds and calls sub_6A9550,high
+0x6aa960,g4r_6aa960,PhysicsHavokRagdoll::Start,PhysicsCollisionAndListeners.cpp; vtable PhysicsHavokRagdoll[4]; loads ragdoll hkpPhysicsSystem + bone collision filter bits + adds to hkpWorld; x86 disasm verified,high
+0x6abd20,g4r_6abd20,PhysicsHavokWorld::~PhysicsHavokWorld,Wave32GameHavokTypes.cpp (existing Phase 2 dtor) + PhysicsWorldAndCollisionImpl.cpp qualified delegation; vtable PhysicsHavokWorld[0],high
+0x6ad560,g4r_6ad560,PhysicsHavokWorld::Query,Wave32GameHavokTypes.cpp; vtable PhysicsHavokWorld[15]; shape penetration/linearCast/closestPoints query with inlined 0x69cda0 shape factory; x86 disasm verified,high
+0x6aefa0,g4r_6aefa0,PhysicsHavokWorld::RayGroupCast,Wave32GameHavokTypes.cpp; vtable PhysicsHavokWorld[14]; multi-ray hkpWorldRayCaster batch cast preserving v1.8.2f x86 branch; x86 disasm verified,high
+0x6afb10,g4r_6afb10,"PhysicsHavokWorld::RayCast(const QueryCollideRay &, G4VectorRaw &)",Wave32GameHavokTypes.cpp; vtable PhysicsHavokWorld[13]; all-hits raycast appending CollideOutput entries; x86 disasm verified,high
+0x6b0540,g4r_6b0540,PhysicsHavokWorld::vslot_38_LoadHavokFile,Wave32GameHavokTypes.cpp; vtable PhysicsHavokWorld[38]; loads Havok .hkx via FileStreamImpl (in-place packfile or heap); x86 disasm verified,high
+0x6b0fb0,sub_6B0FB0,PhysicsBody::isInDeepWater,Phase 2 PhysicsBodyCharacter.h vtable PhysicsBody[62]; migrated g4r_6b0fb0; x86 disasm checks waterEnv depth threshold (+0x18) against waterEnv+0x0c..+0x14,high
+0x6b1c80,sub_6B1C80,Gangstar::Handleable::~Handleable,"x86 vtable Gangstar::Handleable slot [0] (D1 dtor, off_2054CA8)",high
+0x6b2c00,g4r_6b2c00,PhysicsHavokWorldBorder::vslot_05_maxPositionExceededCallback,Wave32GameHavokTypes.cpp; vtable PhysicsHavokWorldBorder[5]; removes out-of-bounds entity from hkpWorld and notifies body; x86 disasm verified,high
 0x6b2dc0,g4r_6b2dc0,PhysicsHavokMotoBody::getVehicleStatus,Vtable slot [5] at off_2050E0C; migrated from g4r_6b2dc0 (signed int8_t gear),high
 0x6b3b30,g4r_6b3b30,PhysicsHavokMotoBody::updateVehicleBodyInfo,Vtable slot [3] at off_2050E0C; migrated from 3-arg g4r_6b3b30 (TU06 phantom long double),high
+0x6b3e10,sub_6B3E10,Gangstar::Handleable::~Handleable,"x86 vtable Gangstar::Handleable slot [1] (D0 deleting dtor, off_2054CA8)",high
 0x6b43c0,g4r_6b43c0,PhysicsVehicleLinearCastWheelCollide::wheelCollideCallback,Vtable slot [13] at off_2054EC0; migrated from g4r_6b43c0 (signed int8_t),high
+0x6b51a0,sub_6B51A0,PhysicsHavokVehicleInstance::resetMotionAndWheels,"Migrated g4r_6b51a0; x86 disasm activates rigid body, zeroes linear/angular velocity and state, re-inits WheelInfo array, and clears driver state words",high
 0x6b5320,g4r_6b5320,PhysicsVehicleInstance::applyAction,Vtable slot [5] at off_2054E20; migrated from g4r_6b5320 (signed int8_t),high
 0x6ba320,sub_6BA320,PhysicsHelicopterStateFalling::getStateId,Returns state ID 13 (TU07),high
 0x6ba350,sub_6BA350,PhysicsHelicopterStateFlying::getStateId,Returns state ID 12 (TU07),high
@@ -501,7 +592,306 @@ x86_va,old_name,new_name,evidence,confidence
 0x6d37d0,sub_6D37D0,PhysicsHavokCarBody::getWheelTransformWS,Moved from TU07; vtable off_20582CC [11] (sret G4Mat4f),high
 0x6d38a0,sub_6D38A0,PhysicsHavokCarBody::getWheelTransform,Moved from TU07; vtable off_20582CC [10] (sret G4Mat4f),high
 0x6d3970,sub_6D3970,hkQsTransformf::setMul,"Computes lhs * rhs for hkQsTransformf (translation, quaternion, scale) and returns lhs",high
+0x6d3d20,sub_6D3D20,NavMeshPathFindingNode::~NavMeshPathFindingNode,"x86 vtable NavMeshPathFindingNode slot [0] (D1 dtor, off_2058748)",high
+0x6d3d40,sub_6D3D40,NavMeshPathFindingNode::GetPosition,Phase 2 NavMeshAndPathFinding.h virtual declaration + x86 vtable NavMeshPathFindingNode slot [2] (off_2058748),high
+0x6d3d50,sub_6D3D50,NavMeshPathFindingNode::GetFlags,Phase 2 NavMeshAndPathFinding.h virtual declaration + x86 vtable NavMeshPathFindingNode slot [8] (off_2058748),high
+0x6d3d60,sub_6D3D60,NavMeshPathFindingNode::GetFlag,Phase 2 NavMeshAndPathFinding.h virtual declaration + x86 vtable NavMeshPathFindingNode slot [9] (off_2058748),high
+0x6d3d80,sub_6D3D80,NavMeshPathFindingNode::SetFlag,Phase 2 NavMeshAndPathFinding.h virtual declaration + x86 vtable NavMeshPathFindingNode slot [10] (off_2058748),high
+0x6d3dd0,sub_6D3DD0,NavMeshPathFindingNode::SetFlags,Phase 2 NavMeshAndPathFinding.h virtual declaration + x86 vtable NavMeshPathFindingNode slot [11] (off_2058748),high
+0x6d3e20,sub_6D3E20,NavMeshPathFindingNode::GetNumNeighbors,Phase 2 NavMeshAndPathFinding.h virtual declaration + x86 vtable NavMeshPathFindingNode slot [3] (off_2058748),high
+0x6d3e30,sub_6D3E30,NavMeshPathFindingNode::GetNeighborId,Phase 2 NavMeshAndPathFinding.h virtual declaration + x86 vtable NavMeshPathFindingNode slot [14] (off_2058748),high
+0x6d3e40,sub_6D3E40,PathFindingNode::GetLine2d,Phase 2 Navigation\NavMeshAndPathFinding.cpp:85; vtable PathFindingNode[0] (0x20587a8),high
+0x6d3e60,sub_6D3E60,PathFindingNode::GetLine2d,Phase 2 Navigation\NavMeshAndPathFinding.cpp:85; vtable NavMeshPathFindingNode[7] (0x2058748),high
+0x6d3ea0,sub_6D3EA0,WaypointPathFindingEdge::GetLine2d,Phase 2 NavMeshAndPathFinding.h virtual declaration + x86 vtable WaypointPathFindingEdge slot [7] (off_2058808),high
+0x6d3ee0,sub_6D3EE0,WaypointPathFindingEdge::GetNeighborIdx,Phase 2 Navigation\NavMeshAndPathFinding.cpp:328; vtable WaypointPathFindingEdge[12] (0x2058808),high
+0x6d3f30,sub_6D3F30,WaypointPathFindingEdge::GetNumNeighbors,Phase 2 NavMeshAndPathFinding.h virtual declaration + x86 vtable WaypointPathFindingEdge slot [3] (off_2058808),high
+0x6d3f40,sub_6D3F40,WaypointPathFindingEdge::GetNeighbor,Phase 2 NavMeshAndPathFinding.h virtual declaration + x86 vtable WaypointPathFindingEdge slot [4] (off_2058808),high
+0x6d3f90,sub_6D3F90,WaypointPathFindingEdge::GetCostToGoal,Phase 2 NavMeshAndPathFinding.h virtual declaration + x86 vtable WaypointPathFindingEdge slot [6] (off_2058808),high
+0x6d4000,sub_6D4000,WaypointPathFindingEdge::GetCostToNeighbor,Phase 2 NavMeshAndPathFinding.h virtual declaration + x86 vtable WaypointPathFindingEdge slot [5] (off_2058808),high
+0x6d41d0,sub_6D41D0,PhysicsAirplaneStateFalling::getType,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsAirplaneStateFalling slot [2] (off_2058B08),high
+0x6d4200,sub_6D4200,PhysicsAirplaneStateFlying::getType,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsAirplaneStateFlying slot [2] (off_2058B48),high
+0x6d4230,sub_6D4230,PhysicsAirplaneStateFlyingInfo::setupToGameUnits,Phase 2 PhysicsContextAndStateInfo.h virtual declaration + x86 vtable PhysicsAirplaneStateFlyingInfo slot [2] (off_2058B70),high
+0x6d4330,sub_6D4330,PhysicsAirplaneStateFlyingInfo::isValid,Phase 2 PhysicsContextAndStateInfo.h virtual declaration + x86 vtable PhysicsAirplaneStateFlyingInfo slot [3] (off_2058B70),high
+0x6d4350,sub_6D4350,PhysicsAirplaneStateOnGround::getType,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsAirplaneStateOnGround slot [2] (off_2058BA8),high
+0x6d4380,sub_6D4380,PhysicsAirplaneStateOnGroundInfo::setupToGameUnits,Phase 2 PhysicsContextAndStateInfo.h virtual declaration + x86 vtable PhysicsAirplaneStateOnGroundInfo slot [2] (off_2058BD0),high
+0x6d4400,sub_6D4400,PhysicsAirplaneStateOnGroundInfo::isValid,Phase 2 PhysicsContextAndStateInfo.h virtual declaration + x86 vtable PhysicsAirplaneStateOnGroundInfo slot [3] (off_2058BD0),high
+0x6d4420,sub_6D4420,PhysicsBikeStateFalling::getType,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsBikeStateFalling slot [2] (off_2058C48),high
+0x6d4430,sub_6D4430,PhysicsBikeStateFalling::enterState,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsBikeStateFalling slot [3] (off_2058C48),high
+0x6d4460,sub_6D4460,PhysicsBikeStateInAir::getType,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsBikeStateInAir slot [2] (off_2058C88),high
+0x6d4490,sub_6D4490,PhysicsBikeStateInAirInfo::setupToGameUnits,Phase 2 PhysicsContextAndStateInfo.h virtual declaration + x86 vtable PhysicsBikeStateInAirInfo slot [2] (off_2058CB0),high
+0x6d4530,sub_6D4530,PhysicsBikeStateInAirInfo::isValid,Phase 2 PhysicsContextAndStateInfo.h virtual declaration + x86 vtable PhysicsBikeStateInAirInfo slot [3] (off_2058CB0),high
+0x6d4550,sub_6D4550,PhysicsBikeStateOnGround::getType,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsBikeStateOnGround slot [2] (off_2058CE8),high
+0x6d4580,sub_6D4580,PhysicsBikeStateOnGroundInfo::setupToGameUnits,Phase 2 PhysicsContextAndStateInfo.h virtual declaration + x86 vtable PhysicsBikeStateOnGroundInfo slot [2] (off_2058D10),high
+0x6d46a0,sub_6D46A0,PhysicsBikeStateOnGroundInfo::isValid,Phase 2 PhysicsContextAndStateInfo.h virtual declaration + x86 vtable PhysicsBikeStateOnGroundInfo slot [3] (off_2058D10),high
+0x6d46c0,sub_6D46C0,PhysicsBikeStateParked::getType,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsBikeStateParked slot [2] (off_2058D48),high
+0x6d46f0,sub_6D46F0,PhysicsBikeStateParked::update,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsBikeStateParked slot [5] (off_2058D48),high
+0x6d4700,sub_6D4700,PhysicsBoatStateFalling::getType,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsBoatStateFalling slot [2] (off_2058DC8),high
+0x6d4740,sub_6D4740,PhysicsBoatStateInAir::getType,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsBoatStateInAir slot [2] (off_2058E08),high
+0x6d4770,sub_6D4770,PhysicsBoatStateInAirInfo::setupToGameUnits,Phase 2 PhysicsContextAndStateInfo.h virtual declaration + x86 vtable PhysicsBoatStateInAirInfo slot [2] (off_2058E30),high
+0x6d47f0,sub_6D47F0,PhysicsBoatStateInAirInfo::isValid,Phase 2 PhysicsContextAndStateInfo.h virtual declaration + x86 vtable PhysicsBoatStateInAirInfo slot [3] (off_2058E30),high
+0x6d4810,sub_6D4810,PhysicsBoatStateOnGround::getType,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsBoatStateOnGround slot [2] (off_2058E68),high
+0x6d4850,sub_6D4850,PhysicsBoatStateOnWater::getType,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsBoatStateOnWater slot [2] (off_2058EA8),high
+0x6d4880,sub_6D4880,PhysicsBoatStateOnWaterInfo::setupToGameUnits,Phase 2 PhysicsContextAndStateInfo.h virtual declaration + x86 vtable PhysicsBoatStateOnWaterInfo slot [2] (off_2058ED0),high
+0x6d4940,sub_6D4940,PhysicsBoatStateOnWaterInfo::isValid,Phase 2 PhysicsContextAndStateInfo.h virtual declaration + x86 vtable PhysicsBoatStateOnWaterInfo slot [3] (off_2058ED0),high
+0x6d4960,sub_6D4960,PhysicsCharacterStateClimbing::getType,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsCharacterStateClimbing slot [2] (off_2058F48),high
+0x6d4970,sub_6D4970,PhysicsCharacterStateClimbing::update,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsCharacterStateClimbing slot [5] (off_2058F48),high
+0x6d49b0,sub_6D49B0,PhysicsCharacterStateFlying::getType,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsCharacterStateFlying slot [2] (off_2058F88),high
+0x6d49c0,sub_6D49C0,PhysicsCharacterStateFlying::update,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsCharacterStateFlying slot [5] (off_2058F88),high
+0x6d4a00,sub_6D4A00,PhysicsCharacterStateInAir::getType,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsCharacterStateInAir slot [2] (off_2058FC8),high
+0x6d4a30,sub_6D4A30,PhysicsCharacterStateInAirInfo::setupToGameUnits,Phase 2 PhysicsContextAndStateInfo.h virtual declaration + x86 vtable PhysicsCharacterStateInAirInfo slot [2] (off_2058FF0),high
+0x6d4a40,sub_6D4A40,PhysicsCharacterStateInAirInfo::isValid,Phase 2 PhysicsContextAndStateInfo.h virtual declaration + x86 vtable PhysicsCharacterStateInAirInfo slot [3] (off_2058FF0),high
+0x6d4ae0,sub_6D4AE0,PathFindingNode::GetLine2d,Phase 2 Navigation\NavMeshAndPathFinding.cpp:85; vtable PathFindingNode[1] (0x20587a8),high
+0x6d4b10,sub_6D4B10,NavMeshPathFindingNode::~NavMeshPathFindingNode,"x86 vtable NavMeshPathFindingNode slot [1] (D0 deleting dtor, off_2058748)",high
+0x6d4c70,sub_6D4C70,NavMesh::~NavMesh,Phase 2 Navigation\NavMeshAndPathFinding.cpp:38; vtable NavMesh[0] (0x20586d8),high
+0x6d4d00,sub_6D4D00,PhysicsCharacterStateFlying::leaveState,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsCharacterStateFlying slot [4] (off_2058F88),high
+0x6d4d30,sub_6D4D30,PhysicsCharacterStateFlying::enterState,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsCharacterStateFlying slot [3] (off_2058F88),high
+0x6d4d70,sub_6D4D70,PhysicsAirplaneContextOutput::isValid,Phase 2 PhysicsContextAndStateInfo.h virtual declaration + x86 vtable PhysicsAirplaneContextOutput slot [2] (off_2058C20),high
+0x6d4da0,sub_6D4DA0,PhysicsBoatContextOutput::isValid,Phase 2 PhysicsContextAndStateInfo.h virtual declaration + x86 vtable PhysicsBoatContextOutput slot [2] (off_2058F20),high
+0x6d4dd0,sub_6D4DD0,PhysicsBikeContextOutput::isValid,Phase 2 PhysicsContextAndStateInfo.h virtual declaration + x86 vtable PhysicsBikeContextOutput slot [2] (off_2058DA0),high
+0x6d4e00,sub_6D4E00,PhysicsBoatContext::Unknown_6D4E00,x86 vtable PhysicsBoatContext slot [3] (off_2058EF0); slot semantics need full caller check,low
+0x6d4e40,sub_6D4E40,PhysicsBikeContext::Unknown_6D4E40,x86 vtable PhysicsBikeContext slot [3] (off_2058D70); slot semantics need full caller check,low
+0x6d4e80,sub_6D4E80,PhysicsAirplaneContext::Unknown_6D4E80,x86 vtable PhysicsAirplaneContext slot [3] (off_2058BF0); slot semantics need full caller check,low
+0x6d4ec0,sub_6D4EC0,PhysicsAirplaneContext::Unknown_6D4EC0,x86 vtable PhysicsAirplaneContext slot [2] (off_2058BF0); slot semantics need full caller check,low
+0x6d4f00,sub_6D4F00,PhysicsBoatContext::~PhysicsBoatContext,"x86 vtable PhysicsBoatContext slot [0] (D1 dtor, off_2058EF0)",high
+0x6d4f30,sub_6D4F30,PhysicsBikeContext::~PhysicsBikeContext,"x86 vtable PhysicsBikeContext slot [0] (D1 dtor, off_2058D70)",high
+0x6d4f60,sub_6D4F60,PhysicsAirplaneContext::~PhysicsAirplaneContext,"x86 vtable PhysicsAirplaneContext slot [0] (D1 dtor, off_2058BF0)",high
+0x6d4f90,sub_6D4F90,PhysicsAirplaneStateFalling::update,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsAirplaneStateFalling slot [5] (off_2058B08),high
+0x6d5120,sub_6D5120,NavMeshPathFindingNode::AddNeighbor,Phase 2 NavMeshAndPathFinding.h virtual declaration + x86 vtable NavMeshPathFindingNode slot [13] (off_2058748),high
+0x6d5150,sub_6D5150,PhysicsAirplaneStateFalling::change,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsAirplaneStateFalling slot [6] (off_2058B08),high
+0x6d51e0,sub_6D51E0,PhysicsAirplaneStateFlying::change,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsAirplaneStateFlying slot [6] (off_2058B48),high
+0x6d5270,sub_6D5270,PhysicsAirplaneStateOnGround::change,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsAirplaneStateOnGround slot [6] (off_2058BA8),high
+0x6d5300,sub_6D5300,PhysicsBikeStateFalling::change,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsBikeStateFalling slot [6] (off_2058C48),high
+0x6d5390,sub_6D5390,PhysicsBikeStateInAir::change,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsBikeStateInAir slot [6] (off_2058C88),high
+0x6d5420,sub_6D5420,PhysicsBikeStateOnGround::change,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsBikeStateOnGround slot [6] (off_2058CE8),high
+0x6d54b0,sub_6D54B0,PhysicsBikeStateParked::change,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsBikeStateParked slot [6] (off_2058D48),high
+0x6d5540,sub_6D5540,PhysicsBoatStateFalling::change,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsBoatStateFalling slot [6] (off_2058DC8),high
+0x6d55d0,sub_6D55D0,PhysicsBoatStateInAir::change,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsBoatStateInAir slot [6] (off_2058E08),high
+0x6d5660,sub_6D5660,PhysicsBoatStateOnGround::change,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsBoatStateOnGround slot [6] (off_2058E68),high
+0x6d56f0,sub_6D56F0,PhysicsBoatStateOnWater::change,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsBoatStateOnWater slot [6] (off_2058EA8),high
+0x6d5780,sub_6D5780,PhysicsCharacterStateInAir::change,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsCharacterStateInAir slot [6] (off_2058FC8),high
+0x6d5890,sub_6D5890,PhysicsCharacterStateFlying::change,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsCharacterStateFlying slot [6] (off_2058F88),high
+0x6d5970,sub_6D5970,PhysicsAirplaneContextInput::isValid,Phase 2 PhysicsContextAndStateInfo.h virtual declaration + x86 vtable PhysicsAirplaneContextInput slot [2] (off_2058C08),high
+0x6d59b0,sub_6D59B0,PhysicsBoatContextInput::isValid,Phase 2 PhysicsContextAndStateInfo.h virtual declaration + x86 vtable PhysicsBoatContextInput slot [2] (off_2058F08),high
+0x6d5a00,sub_6D5A00,PhysicsBikeContextInput::isValid,Phase 2 PhysicsContextAndStateInfo.h virtual declaration + x86 vtable PhysicsBikeContextInput slot [2] (off_2058D88),high
+0x6d5f60,sub_6D5F60,PhysicsAirplaneContext::~PhysicsAirplaneContext,"x86 vtable PhysicsAirplaneContext slot [1] (D0 deleting dtor, off_2058BF0)",high
+0x6d5fa0,sub_6D5FA0,PhysicsBoatContext::~PhysicsBoatContext,"x86 vtable PhysicsBoatContext slot [1] (D0 deleting dtor, off_2058EF0)",high
+0x6d5fe0,sub_6D5FE0,PhysicsBikeContext::~PhysicsBikeContext,"x86 vtable PhysicsBikeContext slot [1] (D0 deleting dtor, off_2058D70)",high
+0x6d6070,sub_6D6070,WaypointPathFindingEdge::~WaypointPathFindingEdge,Phase 2 Navigation\NavMeshAndPathFinding.cpp:263; vtable WaypointPathFindingEdge[1] (0x2058808),high
+0x6d60c0,sub_6D60C0,NavMeshPathFinding::Update,Phase 2 NavMeshAndPathFinding.h virtual declaration + x86 vtable NavMeshPathFinding slot [2] (off_2058708),high
+0x6d68e0,sub_6D68E0,PhysicsCharacterStateClimbing::change,PhysicsStatesAndContextImpl.cpp verified implementation + x86 vtable PhysicsCharacterStateClimbing slot [6] (off_2058F48),high
+0x6d6b80,sub_6D6B80,PhysicsBoatContext::setState,Phase 2 Physics\PhysicsContextAndStateInfo.cpp:1042; vtable PhysicsBoatContext[2] (0x2058ef0),high
+0x6d6c60,sub_6D6C60,PhysicsBikeContext::setState,Phase 2 Physics\PhysicsContextAndStateInfo.cpp:1011; vtable PhysicsBikeContext[2] (0x2058d70),high
+0x6d7610,sub_6D7610,PhysicsBoatStateInAir::update,Phase 2 PhysicsStates.cpp + x86 vtable PhysicsBoatStateInAir slot [5] (off_2058E08),high
+0x6d7aa0,sub_6D7AA0,PhysicsBikeStateOnGround::update,Phase 2 PhysicsStates.cpp + x86 vtable PhysicsBikeStateOnGround slot [5] (off_2058CE8),high
+0x6d90f0,sub_6D90F0,NavMesh::~NavMesh,Phase 2 Navigation\NavMeshAndPathFinding.cpp:38; vtable NavMesh[1] (0x20586d8),high
+0x6da790,sub_6DA790,PhysicsAirplaneStateFlying::update,Phase 2 PhysicsStates.cpp + x86 vtable PhysicsAirplaneStateFlying slot [5] (off_2058B48),high
+0x6dbcf0,sub_6DBCF0,PhysicsBoatStateOnWater::update,Phase 2 PhysicsStates.cpp + x86 vtable PhysicsBoatStateOnWater slot [5] (off_2058EA8),high
+0x6dc770,sub_6DC770,PhysicsAirplaneStateOnGround::update,Phase 2 PhysicsStates.cpp + x86 vtable PhysicsAirplaneStateOnGround slot [5] (off_2058BA8),high
+0x6dced0,sub_6DCED0,PhysicsCharacterStateInAir::update,Phase 2 PhysicsStates.cpp + x86 vtable PhysicsCharacterStateInAir slot [5] (off_2058FC8),high
+0x6dd4f0,sub_6DD4F0,PhysicsBikeStateInAir::update,Phase 2 PhysicsStates.cpp + x86 vtable PhysicsBikeStateInAir slot [5] (off_2058C88),high
+0x6ddc80,sub_6DDC80,NavMeshPathFindingNode::GetCostToGoal,Phase 2 NavMeshAndPathFinding.h virtual declaration + x86 vtable NavMeshPathFindingNode slot [6] (off_2058748),high
+0x6dddf0,sub_6DDDF0,NavMeshPathFindingNode::GetNeighbor,Phase 2 NavMeshAndPathFinding.h virtual declaration + x86 vtable NavMeshPathFindingNode slot [4] (off_2058748),high
+0x6dedd0,sub_6DEDD0,NavMesh::NavMesh,Phase 2 Navigation\NavMeshAndPathFinding.cpp:28,high
+0x6dee80,sub_6DEE80,NavMesh::AddTriangleFromPrimStream,NavMeshAndPathFindingImpl.cpp; migrated g4r_6dee80 (recovered_slots.c:283406); builds triangle nodes/edges from Collada prim stream,high
+0x6dfaa0,sub_6DFAA0,NavMeshManager::NavMeshManager,Phase 2 Navigation\NavMeshManager.cpp:24,high
+0x6dff60,sub_6DFF60,NavMeshPathFinding::NavMeshPathFinding,Phase 2 Navigation\NavMeshAndPathFinding.cpp:438,high
+0x6e0b30,sub_6E0B30,NavMeshPathFindingNode::NavMeshPathFindingNode,Phase 2 Navigation\NavMeshAndPathFinding.cpp:106,high
+0x6e1980,sub_6E1980,NavMeshPathFindingNode::GetCostToNeighbor,Phase 2 NavMeshAndPathFinding.h virtual declaration + x86 vtable NavMeshPathFindingNode slot [5] (off_2058748),high
+0x6e23b0,sub_6E23B0,PathFindingNode::PathFindingNode,Phase 2 Navigation\NavMeshAndPathFinding.cpp:74,high
+0x6e2ee0,sub_6E2EE0,WaypointPathFinding::WaypointPathFinding,Phase 2 Navigation\NavMeshAndPathFinding.cpp:481,high
+0x6e35f0,sub_6E35F0,WaypointPathFindingEdge::WaypointPathFindingEdge,Phase 2 Navigation\NavMeshAndPathFinding.cpp:198,high
+0x6e3660,sub_6E3660,WaypointPathFindingEdge::WaypointPathFindingEdge,Phase 2 Navigation\NavMeshAndPathFinding.cpp:212,high
+0x6eea50,sub_6EEA50,PhysicsAirplaneContextInput::PhysicsAirplaneContextInput,Phase 2 Physics\PhysicsContextAndStateInfo.cpp:505,high
+0x6eef30,sub_6EEF30,PhysicsBikeContextInput::PhysicsBikeContextInput,Phase 2 Physics\PhysicsContextAndStateInfo.cpp:569,high
+0x6ef220,sub_6EF220,PhysicsBikeContextOutput::PhysicsBikeContextOutput,Phase 2 Physics\PhysicsContextAndStateInfo.cpp:751,high
+0x6ef5c0,sub_6EF5C0,PhysicsBoatContextOutput::PhysicsBoatContextOutput,Phase 2 Physics\PhysicsContextAndStateInfo.cpp:774,high
+0x6f1470,sub_6F1470,NavMeshPathFindingNode::DebugDrawNode,"NavMeshAndPathFindingImpl.cpp; migrated g4r_6f1470 (recovered_slots.c:68260); softfp float z-offset in int a3, delegates to sub_6DDF30",high
+0x6f1650,sub_6F1650,NavMeshPathFinding::DebugDrawPath,NavMeshAndPathFindingImpl.cpp; migrated g4r_6f1650 (recovered_flagged.c:182519); draws active NavMesh path nodes and neighbor links,high
+0x6fabe0,sub_6FABE0,NavMesh::BuildFromSceneNode,NavMeshAndPathFindingImpl.cpp; migrated g4r_6fabe0 (recovered_flagged.c:132351); parses CMesh vertex/index buffers and material surface tags (road/sidewalk/water/obstacle),high
+0x6fb870,sub_6FB870,NavMeshBaker::BakeColladaToBinFile,"NavMeshAndPathFindingImpl.cpp; migrated g4r_6fb870 (recovered_gameplay.c:102450); loads Collada DAE, builds NavMesh list, serializes to .bin via glf::MemoryStream/FileStreamImpl",high
+0x6fcbd0,sub_6FCBD0,NavMeshManager::~NavMeshManager,Phase 2 Navigation\NavMeshManager.cpp:32; vtable NavMeshManager[1] (0x20586e8),high
+0x6fcd50,sub_6FCD50,NavMeshPathFinding::ConstructGraph,Phase 2 NavMeshAndPathFinding.h virtual declaration + x86 vtable NavMeshPathFinding slot [3] (off_2058708),high
+0x6fcf10,sub_6FCF10,NavMeshPathFinding::~NavMeshPathFinding,Phase 2 Navigation\NavMeshAndPathFinding.cpp:450; vtable NavMeshPathFinding[0] (0x2058720),high
+0x6fcf20,sub_6FCF20,NavMeshPathFinding::~NavMeshPathFinding,Phase 2 Navigation\NavMeshAndPathFinding.cpp:450; vtable NavMeshPathFinding[0] (0x2058708),high
+0x6fd040,sub_6FD040,NavMeshPathFinding::~NavMeshPathFinding,Phase 2 Navigation\NavMeshAndPathFinding.cpp:450; vtable NavMeshPathFinding[1] (0x2058720),high
+0x6fd050,sub_6FD050,NavMeshPathFinding::~NavMeshPathFinding,Phase 2 Navigation\NavMeshAndPathFinding.cpp:450; vtable NavMeshPathFinding[1] (0x2058708),high
+0x6fd170,sub_6FD170,WaypointPathFindingEdge::GetNeighbors,Phase 2 NavMeshAndPathFinding.h virtual declaration + x86 vtable WaypointPathFindingEdge slot [13] (off_2058808),high
+0x704440,sub_704440,NavMeshManager::LoadOrBakeNavMesh,"NavMeshAndPathFindingImpl.cpp; migrated g4r_704440 (recovered_gameplay.c:59127); resolves slot in m_field20, loads .bin or falls back to DAE scene build under SpawnManager mutex",high
+0x7051b0,sub_7051B0,WaypointPathFinding::~WaypointPathFinding,Phase 2 Navigation\NavMeshAndPathFinding.cpp:489; vtable WaypointPathFinding[0] (0x20587e0),high
+0x705270,sub_705270,WaypointPathFinding::~WaypointPathFinding,Phase 2 Navigation\NavMeshAndPathFinding.cpp:489; vtable WaypointPathFinding[1] (0x20587e0),high
+0x7062e0,sub_7062E0,WaypointPathFinding::ConstructGraph,Phase 2 NavMeshAndPathFinding.h virtual declaration + x86 vtable WaypointPathFinding slot [3] (off_20587E0),high
+0x7078d0,sub_7078D0,WaypointPathFindingEdge::SortNeighbors,Phase 2 NavMeshAndPathFinding.h virtual declaration + x86 vtable WaypointPathFindingEdge slot [14] (off_2058808),high
+0x7091b0,sub_7091B0,NavMeshPathFindingNode::SetFlags,Phase 2 NavMeshAndPathFinding.h virtual declaration + x86 vtable NavMeshPathFindingNode slot [12] (off_2058748),high
+0x7091d0,sub_7091D0,NavMeshPathFindingNode::IsObstacle,Phase 2 NavMeshAndPathFinding.h virtual declaration + x86 vtable NavMeshPathFindingNode slot [15] (off_2058748),high
+0x7091e0,sub_7091E0,NavMeshPathFindingNode::IsObstructed,Phase 2 NavMeshAndPathFinding.h virtual declaration + x86 vtable NavMeshPathFindingNode slot [16] (off_2058748),high
+0x709220,sub_709220,PhysicsCharacterStateInAirInfo::getStateType,Phase 2 PhysicsContextAndStateInfo.h virtual declaration + x86 vtable PhysicsCharacterStateInAirInfo slot [4] (off_2058FF0),high
+0x709230,sub_709230,PhysicsCharacterStateInAirInfo::~PhysicsCharacterStateInAirInfo,"x86 vtable PhysicsCharacterStateInAirInfo slot [0] (D1 dtor, off_2058FF0)",high
+0x709250,sub_709250,WaypointPathFindingEdge::GetPosition,Phase 2 NavMeshAndPathFinding.h virtual declaration + x86 vtable WaypointPathFindingEdge slot [2] (off_2058808),high
+0x709260,sub_709260,WaypointPathFindingEdge::GetFlags,Phase 2 NavMeshAndPathFinding.h virtual declaration + x86 vtable WaypointPathFindingEdge slot [8] (off_2058808),high
+0x709270,sub_709270,WaypointPathFindingEdge::GetFlag,Phase 2 NavMeshAndPathFinding.h virtual declaration + x86 vtable WaypointPathFindingEdge slot [9] (off_2058808),high
+0x709280,sub_709280,WaypointPathFindingEdge::SetFlag,Phase 2 Navigation\NavMeshAndPathFinding.cpp:311; vtable WaypointPathFindingEdge[10] (0x2058808),high
+0x7092a0,sub_7092A0,WaypointPathFindingEdge::SetFlags,Phase 2 Navigation\NavMeshAndPathFinding.cpp:320; vtable WaypointPathFindingEdge[11] (0x2058808),high
+0x7092e0,sub_7092E0,PhysicsAirplaneStateOnGroundInfo::getStateType,Phase 2 PhysicsContextAndStateInfo.h virtual declaration + x86 vtable PhysicsAirplaneStateOnGroundInfo slot [4] (off_2058BD0),high
+0x7092f0,sub_7092F0,PhysicsAirplaneStateFlyingInfo::getStateType,Phase 2 PhysicsContextAndStateInfo.h virtual declaration + x86 vtable PhysicsAirplaneStateFlyingInfo slot [4] (off_2058B70),high
+0x709310,sub_709310,PhysicsAirplaneStateFlyingInfo::~PhysicsAirplaneStateFlyingInfo,"x86 vtable PhysicsAirplaneStateFlyingInfo slot [0] (D1 dtor, off_2058B70)",high
+0x709330,sub_709330,PhysicsAirplaneStateOnGroundInfo::~PhysicsAirplaneStateOnGroundInfo,"x86 vtable PhysicsAirplaneStateOnGroundInfo slot [0] (D1 dtor, off_2058BD0)",high
+0x7093d0,sub_7093D0,PhysicsBikeStateOnGroundInfo::getStateType,Phase 2 PhysicsContextAndStateInfo.h virtual declaration + x86 vtable PhysicsBikeStateOnGroundInfo slot [4] (off_2058D10),high
+0x7093f0,sub_7093F0,PhysicsBikeStateInAirInfo::getStateType,Phase 2 PhysicsContextAndStateInfo.h virtual declaration + x86 vtable PhysicsBikeStateInAirInfo slot [4] (off_2058CB0),high
+0x709400,sub_709400,PhysicsBikeStateOnGroundInfo::~PhysicsBikeStateOnGroundInfo,"x86 vtable PhysicsBikeStateOnGroundInfo slot [0] (D1 dtor, off_2058D10)",high
+0x709420,sub_709420,PhysicsBikeStateInAirInfo::~PhysicsBikeStateInAirInfo,"x86 vtable PhysicsBikeStateInAirInfo slot [0] (D1 dtor, off_2058CB0)",high
+0x709620,sub_709620,PhysicsBoatStateInAirInfo::getStateType,Phase 2 PhysicsContextAndStateInfo.h virtual declaration + x86 vtable PhysicsBoatStateInAirInfo slot [4] (off_2058E30),high
+0x709630,sub_709630,PhysicsBoatStateOnWaterInfo::getStateType,Phase 2 PhysicsContextAndStateInfo.h virtual declaration + x86 vtable PhysicsBoatStateOnWaterInfo slot [4] (off_2058ED0),high
+0x709640,sub_709640,PhysicsBoatContextOutput::~PhysicsBoatContextOutput,"x86 vtable PhysicsBoatContextOutput slot [0] (D1 dtor, off_2058F20)",high
+0x709660,sub_709660,PhysicsBoatContextInput::~PhysicsBoatContextInput,"x86 vtable PhysicsBoatContextInput slot [0] (D1 dtor, off_2058F08)",high
+0x709680,sub_709680,PhysicsBoatStateOnWaterInfo::~PhysicsBoatStateOnWaterInfo,"x86 vtable PhysicsBoatStateOnWaterInfo slot [0] (D1 dtor, off_2058ED0)",high
+0x7096a0,sub_7096A0,PhysicsBoatStateInAirInfo::~PhysicsBoatStateInAirInfo,"x86 vtable PhysicsBoatStateInAirInfo slot [0] (D1 dtor, off_2058E30)",high
+0x7096c0,sub_7096C0,PhysicsBikeContextOutput::~PhysicsBikeContextOutput,"x86 vtable PhysicsBikeContextOutput slot [0] (D1 dtor, off_2058DA0)",high
+0x7096e0,sub_7096E0,PhysicsAirplaneContextOutput::~PhysicsAirplaneContextOutput,"x86 vtable PhysicsAirplaneContextOutput slot [0] (D1 dtor, off_2058C20)",high
+0x709700,sub_709700,PhysicsAirplaneContextInput::~PhysicsAirplaneContextInput,"x86 vtable PhysicsAirplaneContextInput slot [0] (D1 dtor, off_2058C08)",high
+0x709b60,sub_709B60,PhysicsAirplaneContextInput::~PhysicsAirplaneContextInput,"x86 vtable PhysicsAirplaneContextInput slot [1] (D0 deleting dtor, off_2058C08)",high
+0x709b90,sub_709B90,PhysicsBoatContextInput::~PhysicsBoatContextInput,"x86 vtable PhysicsBoatContextInput slot [1] (D0 deleting dtor, off_2058F08)",high
+0x709bc0,sub_709BC0,PhysicsAirplaneContextOutput::~PhysicsAirplaneContextOutput,"x86 vtable PhysicsAirplaneContextOutput slot [1] (D0 deleting dtor, off_2058C20)",high
+0x709bf0,sub_709BF0,PhysicsBikeContextOutput::~PhysicsBikeContextOutput,"x86 vtable PhysicsBikeContextOutput slot [1] (D0 deleting dtor, off_2058DA0)",high
+0x709c20,sub_709C20,PhysicsBoatContextOutput::~PhysicsBoatContextOutput,"x86 vtable PhysicsBoatContextOutput slot [1] (D0 deleting dtor, off_2058F20)",high
+0x709c50,sub_709C50,PhysicsAirplaneStateFlyingInfo::~PhysicsAirplaneStateFlyingInfo,"x86 vtable PhysicsAirplaneStateFlyingInfo slot [1] (D0 deleting dtor, off_2058B70)",high
+0x709c80,sub_709C80,PhysicsAirplaneStateOnGroundInfo::~PhysicsAirplaneStateOnGroundInfo,"x86 vtable PhysicsAirplaneStateOnGroundInfo slot [1] (D0 deleting dtor, off_2058BD0)",high
+0x709cb0,sub_709CB0,PhysicsBikeStateInAirInfo::~PhysicsBikeStateInAirInfo,"x86 vtable PhysicsBikeStateInAirInfo slot [1] (D0 deleting dtor, off_2058CB0)",high
+0x709ce0,sub_709CE0,PhysicsBikeStateOnGroundInfo::~PhysicsBikeStateOnGroundInfo,"x86 vtable PhysicsBikeStateOnGroundInfo slot [1] (D0 deleting dtor, off_2058D10)",high
+0x709d10,sub_709D10,PhysicsBoatStateInAirInfo::~PhysicsBoatStateInAirInfo,"x86 vtable PhysicsBoatStateInAirInfo slot [1] (D0 deleting dtor, off_2058E30)",high
+0x709d40,sub_709D40,PhysicsBoatStateOnWaterInfo::~PhysicsBoatStateOnWaterInfo,"x86 vtable PhysicsBoatStateOnWaterInfo slot [1] (D0 deleting dtor, off_2058ED0)",high
+0x709d70,sub_709D70,PhysicsCharacterStateInAirInfo::~PhysicsCharacterStateInAirInfo,"x86 vtable PhysicsCharacterStateInAirInfo slot [1] (D0 deleting dtor, off_2058FF0)",high
+0x709e40,sub_709E40,PhysicsAirplaneStateFalling::~PhysicsAirplaneStateFalling,"x86 vtable PhysicsAirplaneStateFalling slot [0] (D1 dtor, off_2058B08)",high
+0x709e70,sub_709E70,PhysicsAirplaneStateFlying::~PhysicsAirplaneStateFlying,"x86 vtable PhysicsAirplaneStateFlying slot [0] (D1 dtor, off_2058B48)",high
+0x709ea0,sub_709EA0,PhysicsAirplaneStateOnGround::~PhysicsAirplaneStateOnGround,"x86 vtable PhysicsAirplaneStateOnGround slot [0] (D1 dtor, off_2058BA8)",high
+0x709ed0,sub_709ED0,PhysicsBikeStateFalling::~PhysicsBikeStateFalling,"x86 vtable PhysicsBikeStateFalling slot [0] (D1 dtor, off_2058C48)",high
+0x709f00,sub_709F00,PhysicsBikeStateInAir::~PhysicsBikeStateInAir,"x86 vtable PhysicsBikeStateInAir slot [0] (D1 dtor, off_2058C88)",high
+0x709f30,sub_709F30,PhysicsBikeStateOnGround::~PhysicsBikeStateOnGround,"x86 vtable PhysicsBikeStateOnGround slot [0] (D1 dtor, off_2058CE8)",high
+0x709f60,sub_709F60,PhysicsBikeStateParked::~PhysicsBikeStateParked,"x86 vtable PhysicsBikeStateParked slot [0] (D1 dtor, off_2058D48)",high
+0x709f90,sub_709F90,PhysicsBoatStateFalling::~PhysicsBoatStateFalling,"x86 vtable PhysicsBoatStateFalling slot [0] (D1 dtor, off_2058DC8)",high
+0x709fc0,sub_709FC0,PhysicsBoatStateInAir::~PhysicsBoatStateInAir,"x86 vtable PhysicsBoatStateInAir slot [0] (D1 dtor, off_2058E08)",high
+0x709ff0,sub_709FF0,PhysicsBoatStateOnGround::~PhysicsBoatStateOnGround,"x86 vtable PhysicsBoatStateOnGround slot [0] (D1 dtor, off_2058E68)",high
+0x70a020,sub_70A020,PhysicsBoatStateOnWater::~PhysicsBoatStateOnWater,"x86 vtable PhysicsBoatStateOnWater slot [0] (D1 dtor, off_2058EA8)",high
+0x70a050,sub_70A050,PhysicsCharacterStateClimbing::~PhysicsCharacterStateClimbing,"x86 vtable PhysicsCharacterStateClimbing slot [0] (D1 dtor, off_2058F48)",high
+0x70a080,sub_70A080,PhysicsCharacterStateFlying::~PhysicsCharacterStateFlying,"x86 vtable PhysicsCharacterStateFlying slot [0] (D1 dtor, off_2058F88)",high
+0x70a0b0,sub_70A0B0,PhysicsCharacterStateInAir::~PhysicsCharacterStateInAir,"x86 vtable PhysicsCharacterStateInAir slot [0] (D1 dtor, off_2058FC8)",high
+0x70a1f0,sub_70A1F0,PhysicsBoatStateOnGround::~PhysicsBoatStateOnGround,"x86 vtable PhysicsBoatStateOnGround slot [1] (D0 deleting dtor, off_2058E68)",high
+0x70a230,sub_70A230,PhysicsCharacterStateInAir::~PhysicsCharacterStateInAir,"x86 vtable PhysicsCharacterStateInAir slot [1] (D0 deleting dtor, off_2058FC8)",high
+0x70a270,sub_70A270,PhysicsCharacterStateClimbing::~PhysicsCharacterStateClimbing,"x86 vtable PhysicsCharacterStateClimbing slot [1] (D0 deleting dtor, off_2058F48)",high
+0x70a2b0,sub_70A2B0,PhysicsBoatStateOnWater::~PhysicsBoatStateOnWater,"x86 vtable PhysicsBoatStateOnWater slot [1] (D0 deleting dtor, off_2058EA8)",high
+0x70a2f0,sub_70A2F0,PhysicsCharacterStateFlying::~PhysicsCharacterStateFlying,"x86 vtable PhysicsCharacterStateFlying slot [1] (D0 deleting dtor, off_2058F88)",high
+0x70a330,sub_70A330,PhysicsAirplaneStateOnGround::~PhysicsAirplaneStateOnGround,"x86 vtable PhysicsAirplaneStateOnGround slot [1] (D0 deleting dtor, off_2058BA8)",high
+0x70a370,sub_70A370,PhysicsAirplaneStateFlying::~PhysicsAirplaneStateFlying,"x86 vtable PhysicsAirplaneStateFlying slot [1] (D0 deleting dtor, off_2058B48)",high
+0x70a3b0,sub_70A3B0,PhysicsAirplaneStateFalling::~PhysicsAirplaneStateFalling,"x86 vtable PhysicsAirplaneStateFalling slot [1] (D0 deleting dtor, off_2058B08)",high
+0x70a3f0,sub_70A3F0,PhysicsBikeStateParked::~PhysicsBikeStateParked,"x86 vtable PhysicsBikeStateParked slot [1] (D0 deleting dtor, off_2058D48)",high
+0x70a430,sub_70A430,PhysicsBoatStateFalling::~PhysicsBoatStateFalling,"x86 vtable PhysicsBoatStateFalling slot [1] (D0 deleting dtor, off_2058DC8)",high
+0x70a470,sub_70A470,PhysicsBoatStateInAir::~PhysicsBoatStateInAir,"x86 vtable PhysicsBoatStateInAir slot [1] (D0 deleting dtor, off_2058E08)",high
+0x70a4b0,sub_70A4B0,PhysicsBikeStateInAir::~PhysicsBikeStateInAir,"x86 vtable PhysicsBikeStateInAir slot [1] (D0 deleting dtor, off_2058C88)",high
+0x70a4f0,sub_70A4F0,PhysicsBikeStateFalling::~PhysicsBikeStateFalling,"x86 vtable PhysicsBikeStateFalling slot [1] (D0 deleting dtor, off_2058C48)",high
+0x70a530,sub_70A530,PhysicsBikeStateOnGround::~PhysicsBikeStateOnGround,"x86 vtable PhysicsBikeStateOnGround slot [1] (D0 deleting dtor, off_2058CE8)",high
+0x70a5c0,sub_70A5C0,PhysicsBikeContextInput::~PhysicsBikeContextInput,"x86 vtable PhysicsBikeContextInput slot [1] (D0 deleting dtor, off_2058D88)",high
+0x70ed00,sub_70ED00,NavMeshPathFinding::FindPathAStar,NavMeshAndPathFindingImpl.cpp; migrated g4r_70ed00 (recovered_havok.c:19925); A* search using m_map1C (closed) and m_map34 (open) RB-trees,high
+0x714ba0,sub_714BA0,Collectible::IsValid,Pickupable.cpp; vtable Collectible[15] (off_20595A8); checks m_name non-empty,high
+0x714bd0,sub_714BD0,Collectible::GetResourcePath,Pickupable.cpp; vtable Collectible[17] (off_20595A8); returns collectible BDAE path by type,high
+0x714c20,sub_714C20,Collectible::GetLowResResourcePath,Pickupable.cpp; vtable Collectible[18] (off_20595A8); returns low-res collectible BDAE path,high
+0x714c70,sub_714C70,Collectible::GetPickedUpSoundLabel,Pickupable.cpp; vtable Collectible[19] (off_20595A8); returns pickup SFX label by type,high
+0x714cc0,sub_714CC0,Collectible::GetStatCounterID,Pickupable.cpp; vtable Collectible[22] (off_20595A8); maps m_type to stat counter ID,high
+0x714d20,sub_714D20,Collectible::GetStockRewardID,Pickupable.cpp; vtable Collectible[23] (off_20595A8); maps m_type to stock reward ID,high
+0x714da0,sub_714DA0,ItemDrop::IsValid,Pickupable.cpp; vtable ItemDrop[15] (off_2059628); checks item drop validity flags,high
+0x714dd0,sub_714DD0,ItemDrop::GetResourcePath,Pickupable.cpp; vtable ItemDrop[17] (off_2059628); returns m_bdae c_str,high
+0x714df0,sub_714DF0,ItemDrop::GetLowResResourcePath,Pickupable.cpp; vtable ItemDrop[18] (off_2059628); returns m_bdaeLowRes or m_bdae,high
+0x714e40,sub_714E40,ItemDrop::GetPickedUpSoundLabel,Pickupable.cpp; vtable ItemDrop[19] (off_2059628); returns m_pickupSound c_str,high
+0x714e70,sub_714E70,ItemDrop::GetPickedUpVFXID,Pickupable.cpp; vtable ItemDrop[20] (off_2059628); returns m_vfxId,high
+0x714ee0,sub_714EE0,LocationZone::GetMapIdx,Phase 2 Entity\TriggerZone.cpp:428; vtable LocationZone[49] (0x20597a8),high
+0x714ef0,sub_714EF0,MissionZone::WillHandleDialogClose,Phase 2 Entity\TriggerZone.cpp:672; vtable MissionZone[1] (0x2059b10),high
+0x714f00,sub_714F00,MissionZone::WillHandleDialogClose,Phase 2 Entity\TriggerZone.cpp:672; vtable MissionZone[99] (0x2059968),high
+0x714f10,sub_714F10,MissionZone::GetMapIdx,Phase 2 Entity\TriggerZone.cpp:624; vtable MissionZone[49] (0x2059968),high
+0x714f20,sub_714F20,MissionZone::IsSubMapId,Phase 2 Entity\TriggerZone.cpp:630; vtable MissionZone[51] (0x2059968),high
+0x714f70,sub_714F70,RealEstateZone::GetMapIdx,Phase 2 Entity\TriggerZone.cpp:510; vtable RealEstateZone[49] (0x2059b28),high
+0x714fb0,sub_714FB0,TriggerZone::grabSceneNode,Phase 2 Entity\TriggerZone.cpp:255; vtable LocationZone[20] (0x20597a8),high
+0x715050,sub_715050,MissionZone::Exited,TriggerZone.cpp; vtable MissionZone[81] (0x205a288); migrated g4r_715050 (recovered_slots.c:218219); clears active trigger button & hides mission enter UI,high
+0x715080,sub_715080,TriggerZone::PostLoadProperties,Phase 2 Entity\TriggerZone.cpp:198; vtable TriggerZone[1] (0x2059ce8),high
+0x715110,sub_715110,ShopSpawnPoint::DBG_Draw,SpawnEntities.cpp; vtable ShopSpawnPoint[7] (off_20593C8),high
+0x715170,sub_715170,RoadBlockSpawnPoint::DBG_Draw,SpawnEntities.cpp; vtable RoadBlockSpawnPoint[7] (off_2059368),high
+0x7151d0,sub_7151D0,ParkedSpawnPoint::DBG_Draw,SpawnEntities.cpp; vtable ParkedSpawnPoint[7] (off_2059308),high
+0x715230,sub_715230,BaseObject::DeclareProperties,Phase 2 Entity\BaseObject.cpp:40; vtable BaseObject[0] (0x20592dc),high
+0x715240,sub_715240,BaseObject::DeclareProperties,Phase 2 Entity\BaseObject.cpp:40; vtable BaseObject[2] (0x2059168),high
+0x715280,sub_715280,ItemDrop::GetPickupRadius,Pickupable.cpp; vtable ItemDrop[16] (off_2059628); returns item pickup radius,medium
+0x715360,sub_715360,Collectible::GetPickedUpVFXID,Pickupable.cpp; vtable Collectible[20] (off_20595A8); returns collectible VFX ID by type,high
+0x7153b0,sub_7153B0,Collectible::GetPickupRadius,Pickupable.cpp; vtable Collectible[16] (off_20595A8); returns collectible pickup radius,medium
+0x715740,sub_715740,SpawnManager::IsEntityNearBlockingActor,SpawnSystemImpl.cpp; regparm(eax); checks distance from candidate position to player/world actors,medium
+0x716210,sub_716210,BaseObject::DeclareProperties,Phase 2 Entity\BaseObject.cpp:40; vtable BaseObject[1] (0x20592dc),high
+0x716220,sub_716220,BaseObject::DeclareProperties,Phase 2 Entity\BaseObject.cpp:40; vtable BaseObject[3] (0x2059168),high
+0x716cc0,sub_716CC0,Transformation::DeclareProperties,Phase 2 Entity\GameObjectInterface.cpp:145; vtable Transformation[0] (0x20594e8),high
+0x716e20,g4r_716e20,SpawnSystem::SetSceneNodeUniformScale,"SpawnSystemImpl.cpp; migrated g4r_716e20 (recovered_bulk.c:225862); regparm(eax,xmm0); sets 3x3 diagonal scale and calls setRelativeTransformation",high
+0x717760,sub_717760,LocationZone::DeclareProperties,Phase 2 Entity\TriggerZone.cpp:400; vtable LocationZone[1] (0x205993c),high
+0x717770,sub_717770,LocationZone::DeclareProperties,Phase 2 Entity\TriggerZone.cpp:400; vtable LocationZone[3] (0x20597a8),high
+0x717830,sub_717830,SpawnZone::DBG_Draw,SpawnEntities.cpp; vtable SpawnZone[7] (off_2059488); draws debug box using G4Mat4f,high
+0x717b40,sub_717B40,SpawnZone::PostLoadProperties,SpawnEntities.cpp; vtable SpawnZone[1] (off_2059488); resolves custom path reference,high
+0x717d20,sub_717D20,MissionZone::disable,"TriggerZone.cpp; vtable MissionZone[74] (0x205a288); migrated g4r_717d20 (recovered_slots.c:200226); disables MissionZone, clears GPS target and mission zone state",high
+0x717de0,sub_717DE0,TriggerZone::disable,"TriggerZone.cpp; vtable TriggerZone[74] (0x205a008); migrated g4r_717de0 (recovered_slots.c:199869); clears enabled state, active player overlap, and GPS route",high
+0x717ea0,sub_717EA0,TriggerZone::~TriggerZone,Phase 2 Entity\TriggerZone.cpp:174; vtable TriggerZone[0] (0x2059e7c),high
+0x717eb0,sub_717EB0,TriggerZone::~TriggerZone,Phase 2 Entity\TriggerZone.cpp:174; vtable TriggerZone[2] (0x2059ce8),high
+0x717f70,sub_717F70,MissionZone::~MissionZone,Phase 2 Entity\TriggerZone.cpp:559; vtable MissionZone[1] (0x2059b00),high
+0x717f80,sub_717F80,MissionZone::~MissionZone,Phase 2 Entity\TriggerZone.cpp:559; vtable MissionZone[3] (0x2059968),high
+0x718070,sub_718070,RealEstateZone::DeclareProperties,Phase 2 Entity\TriggerZone.cpp:466; vtable RealEstateZone[1] (0x2059cbc),high
+0x718080,sub_718080,RealEstateZone::DeclareProperties,Phase 2 Entity\TriggerZone.cpp:466; vtable RealEstateZone[3] (0x2059b28),high
+0x718140,sub_718140,TriggerZone::~TriggerZone,Phase 2 Entity\TriggerZone.cpp:174; vtable TriggerZone[1] (0x2059e7c),high
+0x718150,sub_718150,TriggerZone::~TriggerZone,Phase 2 Entity\TriggerZone.cpp:174; vtable TriggerZone[3] (0x2059ce8),high
+0x718210,sub_718210,RealEstateZone::DeclareProperties,Phase 2 Entity\TriggerZone.cpp:466; vtable RealEstateZone[0] (0x2059cbc),high
+0x718220,sub_718220,RealEstateZone::DeclareProperties,Phase 2 Entity\TriggerZone.cpp:466; vtable RealEstateZone[2] (0x2059b28),high
+0x7182e0,sub_7182E0,MissionZone::~MissionZone,Phase 2 Entity\TriggerZone.cpp:559; vtable MissionZone[0] (0x2059b00),high
+0x7182f0,sub_7182F0,MissionZone::~MissionZone,Phase 2 Entity\TriggerZone.cpp:559; vtable MissionZone[2] (0x2059968),high
+0x7183d0,sub_7183D0,LocationZone::DeclareProperties,Phase 2 Entity\TriggerZone.cpp:400; vtable LocationZone[0] (0x205993c),high
+0x7183e0,sub_7183E0,LocationZone::DeclareProperties,Phase 2 Entity\TriggerZone.cpp:400; vtable LocationZone[2] (0x20597a8),high
+0x7184a0,sub_7184A0,Transformation::~Transformation,"x86 vtable Transformation slot [1] (D0 deleting dtor, off_205952C)",high
+0x7184b0,sub_7184B0,Transformation::Unknown_7184B0,x86 vtable Transformation slot [3] (off_20594E8); slot semantics need full caller check,low
+0x718890,sub_718890,RealEstateZone::getMapIcon,Phase 2 Entity\TriggerZone.cpp:494; vtable RealEstateZone[43] (0x2059b28),high
+0x718990,sub_718990,TriggerZone::OnMenuEvent,Phase 2 Entity\TriggerZone.cpp:320; vtable LocationZone[0] (0x205994c),high
+0x7189a0,sub_7189A0,TriggerZone::OnMenuEvent,TriggerZone.cpp; vtable TriggerZone[78] (0x205a008); migrated g4r_7189a0 (recovered_slots.c:199449); handles menu trigger button events for TriggerZone,high
+0x71ac60,sub_71AC60,MissionZone::SetAsCurrentTriggerButton,Phase 2 Entity\TriggerZone.cpp:666; vtable MissionZone[98] (0x2059968),high
+0x71b100,sub_71B100,LocationZone::SetAsCurrentTriggerButton,Phase 2 Entity\TriggerZone.cpp:434; vtable LocationZone[98] (0x20597a8),high
+0x71b530,sub_71B530,RealEstateZone::SetAsCurrentTriggerButton,TriggerZone.cpp; vtable RealEstateZone[83] (0x205a4d0); migrated g4r_71b530 (recovered_slots.c:199235); opens RealEstateDialog or MissionZoneEnterDialog for property,high
+0x71b880,sub_71B880,TriggerZone::moveTo,TriggerZone.cpp; vtable TriggerZone[21] (0x205a008); migrated g4r_71b880 (recovered_slots.c:198531); snaps TriggerZone position to ground and rebuilds inverse local matrix,high
 0x71ba70,sub_71BA70,SwfManager::UnloadPendingMenus,GCC regparm(1) helper iterating m_menuStack (+0x28..+0x2c) to unload MenuInfo entries with m_pendingUnload (+0x08); called by 0x733680 and 0x733660,high
+0x71bcd0,sub_71BCD0,SpawnSystem::ProjectPointOntoSegment2D,"SpawnSystemImpl.cpp; regparm(eax,edx); projects 2D point onto road segment and returns clamped param",medium
+0x71be70,sub_71BE70,SpawnZone::PostLoad,SpawnEntities.cpp; vtable SpawnZone[8] (off_2059488); registers zone in dword_20D6200 list,high
+0x71bf80,sub_71BF80,ShopSpawnPoint::DeclareProperties,SpawnEntities.cpp; vtable ShopSpawnPoint[0] (off_20593C8),high
+0x71c140,sub_71C140,Pickupable::~Pickupable,"Pickupable.cpp; vtable Pickupable[0] (off_2059708, D1)",high
+0x71c210,sub_71C210,GameObjectInterface::~GameObjectInterface,Phase 2 Entity\GameObjectInterface.cpp:65; vtable GameObjectInterface[0] (0x205958c),high
+0x71c2b0,sub_71C2B0,ShopSpawnPoint::~ShopSpawnPoint,"SpawnEntities.cpp; vtable ShopSpawnPoint[1] (off_205940C, D0 deleting dtor)",high
+0x71c360,sub_71C360,Transformation::~Transformation,"x86 vtable Transformation slot [0] (D1 dtor, off_205952C)",high
+0x71c400,sub_71C400,GameObjectInterface::~GameObjectInterface,Phase 2 Entity\GameObjectInterface.cpp:65; vtable GameObjectInterface[1] (0x205958c),high
+0x71c410,sub_71C410,GameObjectInterface::~GameObjectInterface,Phase 2 Entity\GameObjectInterface.cpp:65; vtable GameObjectInterface[3] (0x2059548),high
+0x71c4b0,sub_71C4B0,ShopSpawnPoint::~ShopSpawnPoint,"SpawnEntities.cpp; vtable ShopSpawnPoint[0] (off_205940C, D1)",high
+0x71c550,sub_71C550,RespawnPoint::~RespawnPoint,"SpawnEntities.cpp; vtable RespawnPoint[0] (off_205976C, D1)",high
+0x71c610,sub_71C610,SpawnPoint::~SpawnPoint,"SpawnEntities.cpp; vtable SpawnPoint[0] (off_205946C, D1)",high
+0x71c6d0,sub_71C6D0,RespawnPoint::~RespawnPoint,"SpawnEntities.cpp; vtable RespawnPoint[1] (off_205976C, D0)",high
+0x71c7a0,sub_71C7A0,SpawnZone::~SpawnZone,"SpawnEntities.cpp; vtable SpawnZone[0] (off_20594CC, D1)",high
+0x71c930,sub_71C930,SpawnPoint::~SpawnPoint,"SpawnEntities.cpp; vtable SpawnPoint[1] (off_205946C, D0)",high
+0x71ca00,sub_71CA00,ParkedSpawnPoint::~ParkedSpawnPoint,"SpawnEntities.cpp; vtable ParkedSpawnPoint[0] (off_205934C, D1)",high
+0x71cac0,sub_71CAC0,ParkedSpawnPoint::~ParkedSpawnPoint,"SpawnEntities.cpp; vtable ParkedSpawnPoint[1] (off_205934C, D0)",high
+0x71cb90,sub_71CB90,SpawnZone::~SpawnZone,"SpawnEntities.cpp; vtable SpawnZone[1] (off_20594CC, D0)",high
+0x71cd20,sub_71CD20,Collectible::~Collectible,"Pickupable.cpp; vtable Collectible[0] (off_2059610, D1)",high
+0x71ce10,sub_71CE10,Collectible::~Collectible,"Pickupable.cpp; vtable Collectible[1] (off_2059610, D0)",high
+0x71cf00,sub_71CF00,Pickupable::~Pickupable,"Pickupable.cpp; vtable Pickupable[1] (off_2059708, D0)",high
+0x71cfe0,sub_71CFE0,ItemDrop::~ItemDrop,"Pickupable.cpp; vtable ItemDrop[0] (off_2059688, D1)",high
+0x71d0f0,sub_71D0F0,ItemDrop::~ItemDrop,"Pickupable.cpp; vtable ItemDrop[1] (off_2059688, D0)",high
+0x71d210,sub_71D210,Pickupable::DeclareProperties,Pickupable.cpp; vtable Pickupable[0] (off_20596A8),high
+0x71d370,sub_71D370,RoadBlockSpawnPoint::DeclareProperties,SpawnEntities.cpp; vtable RoadBlockSpawnPoint[0] (off_2059368),high
+0x71d6e0,sub_71D6E0,BaseObject::DeclareProperties,Phase 2 Entity\BaseObject.cpp:40; vtable BaseObject[0] (0x2059168),high
+0x71d850,sub_71D850,RespawnPoint::DeclareProperties,SpawnEntities.cpp; vtable RespawnPoint[0] (off_2059728),high
+0x71dab0,sub_71DAB0,ItemDrop::DeclareProperties,Pickupable.cpp; vtable ItemDrop[0] (off_2059628),high
+0x71e170,sub_71E170,Collectible::DeclareProperties,Pickupable.cpp; vtable Collectible[0] (off_20595A8),high
+0x71e450,sub_71E450,SpawnPoint::DeclareProperties,SpawnEntities.cpp; vtable SpawnPoint[0] (off_2059428),high
+0x71e730,sub_71E730,SpawnZone::DeclareProperties,SpawnEntities.cpp; vtable SpawnZone[0] (off_2059488),high
+0x71edc0,sub_71EDC0,TriggerZone::DeclareProperties,Phase 2 Entity\TriggerZone.cpp:192; vtable TriggerZone[0] (0x2059ce8),high
+0x71f9f0,sub_71F9F0,RealEstateZone::DeclareProperties,Phase 2 Entity\TriggerZone.cpp:466; vtable RealEstateZone[0] (0x2059b28),high
+0x71fb30,sub_71FB30,MissionZone::DeclareProperties,Phase 2 Entity\TriggerZone.cpp:565; vtable MissionZone[0] (0x2059968),high
+0x71fd10,sub_71FD10,LocationZone::DeclareProperties,Phase 2 Entity\TriggerZone.cpp:400; vtable LocationZone[0] (0x20597a8),high
+0x71ff00,g4r_71ff00,PickupableManager::PickupableManager,SpawnManagers.cpp & SpawnSystemImpl.cpp; migrated g4r_71ff00 (recovered_flagged.c:36352) + exported g4w3e_71ff00; creates Pickupables scene node via VCallSret(+96),high
+0x720140,sub_720140,PickupableManager::~PickupableManager,SpawnManagers.cpp; vtable PickupableManager[1] (off_2059718),high
+0x7201f0,sub_7201F0,BaseObject::enable,Phase 2 Entity\BaseObject.cpp:86; vtable BaseObject[25] (0x2059168),high
+0x720380,sub_720380,TriggerZone::enable,"TriggerZone.cpp; vtable TriggerZone[73] (0x205a008); migrated g4r_720380 (recovered_slots.c:196972); enables TriggerZone, shows visual node, and updates GPS waypoint",high
 0x732ce0,sub_732CE0,SwfManager::GetInstance,Reads SwfManager* at *(CApp + 0x390); bridged to CoreSubManagers.cpp:42,high
 0x732d00,sub_732D00,SwfManager::SwfManager,"C1 constructor zeroing m_menus[5], m_menuStack, m_needUnload, m_isVideoPlayerLoaded; CoreSubManagers.cpp:49",high
 0x732e40,g4r_732e40,SwfManager::~SwfManager,D1 non-virtual destructor tearing down m_menus[5] and m_menuStack; CoreSubManagers.cpp:59,high
@@ -518,8 +908,113 @@ x86_va,old_name,new_name,evidence,confidence
 0x733b30,sub_733B30,SwfManager::SetControllersEnabled,"Loops 1..count calling gameswf::RenderFX::setControllerEnabled(fx, i, enabled)",high
 0x733ba0,sub_733BA0,SwfManager::NotifyHudOfMenuState,"If MenuInfo::m_menuId == 1 (HUD), retrieves CHudManager singleton and updates HUD state",medium
 0x733c70,sub_733C70,SwfManager::ResetAllMenuRoots,Calls gameswf::RenderFX::getRoot() on m_menus[0..4] and resets root fields +0xec/+0xfc,high
+0x733d70,sub_733D70,BaseObject::BaseObject,Phase 2 Entity\BaseObject.cpp:30,high
+0x733dd0,sub_733DD0,BaseObject::initSceneNode,Phase 2 Entity\BaseObject.cpp:129,high
+0x733f90,sub_733F90,BaseObject::WarmUp,Phase 2 Entity\BaseObject.cpp:77; vtable BaseObject[5] (0x2059168),high
+0x734000,sub_734000,TriggerZone::WarmUp,Phase 2 Entity\TriggerZone.cpp:222; vtable LocationZone[5] (0x20597a8),high
+0x734330,sub_734330,SpawnPoint::SpawnPoint,SpawnEntities.cpp; constructor initializing SpawnPoint fields,high
+0x734400,sub_734400,SpawnZone::SpawnZone,SpawnEntities.cpp; constructor initializing SpawnZone fields,high
+0x734680,sub_734680,SpawnZone::ContainsPoint,SpawnSystemImpl.cpp; transforms point into zone local OBB and checks bounds,high
+0x734b10,sub_734B10,Transformation::SetPosition,Phase 2 Entity\GameObjectInterface.cpp:204,high
+0x734e00,g4r_734e00,PickupableManager::CollectPickupable,SpawnSystemImpl.cpp; migrated g4r_734e00 (recovered_flagged.c:36429); plays pickup SFX/VFX and invokes Pickupable::OnCollect(),high
+0x7350e0,g4r_7350e0,PickupableManager::CheckPlayerProximity,SpawnSystemImpl.cpp; migrated g4r_7350e0 (recovered_havok.c:566222); regparm(eax); checks 2m squared collect radius against player,high
+0x735730,g4r_735730,PickupableManager::UpdateAll,SpawnSystemImpl.cpp; migrated g4r_735730 (recovered_havok.c:448543) + exported g4w3e_735730; updates all active pickups within 100m,high
+0x7361d0,sub_7361D0,RespawnPoint::RespawnPoint,SpawnEntities.cpp; constructor initializing RespawnPoint fields,high
+0x736300,sub_736300,SpawnManager::RefreshWantedCopTargets,SpawnSystemImpl.cpp; updates cop spawn targets from WantedLevelManager,high
+0x7364f0,sub_7364F0,SpawnManager::RefreshAmbientCounts,SpawnSystemImpl.cpp; recomputes active ped/vehicle/boat counts,medium
+0x7367a0,sub_7367A0,SpawnManager::NeedsWantedSpawn,SpawnSystemImpl.cpp; returns non-zero when active wanted forces are below target,high
+0x736e30,g4r_736e30,SpawnManager::GetSpawnEntryLimit,SpawnSystemImpl.cpp; migrated g4r_736e30 (recovered_havok.c:493976); looks up persistent spawn cap for entry index,high
+0x736f80,sub_736F80,SpawnManager::IsSpawnEntryUnderLimit,SpawnSystemImpl.cpp; compares active count against GetSpawnEntryLimit,high
+0x737570,g4r_737570,SpawnSystem::SamplePointInAnnularSector,SpawnSystemImpl.cpp; migrated g4r_737570 (recovered_flagged.c:36519); samples random point around target using VCallSret(+52/+292),high
+0x7378f0,g4r_7378f0,SpawnTaskImpl::DiscardPendingObjects,SpawnSystemImpl.cpp; migrated g4r_7378f0 (recovered_gameplay.c:26362); destroys un-committed spawned objects and driver,high
+0x737aa0,sub_737AA0,WorldZones::RaycastGroundHeight,WorldZonesImpl.cpp; migrated g4r_737aa0 (recovered_gameplay.c:21448); casts downward Havok ray via PhysicsWorld::Raycast (+52) and returns ground hit position,high
+0x737ef0,sub_737EF0,MissionZone::MissionZone,Phase 2 Entity\TriggerZone.cpp:548,high
+0x738220,sub_738220,TriggerZone::FindMissionZoneByOid,WorldZonesImpl.cpp; iterates TriggerZone::ms_instances matching m_missionOid on MissionZone instances,high
+0x738620,sub_738620,RealEstateZone::UpdateVisualState,WorldZonesImpl.cpp; migrated g4r_738620 (recovered_gameplay.c:143038); toggles Available/Purchased child scene nodes based on property ownership,high
+0x738ba0,sub_738BA0,TriggerZone::TriggerZone,Phase 2 Entity\TriggerZone.cpp:113,high
+0x739330,sub_739330,TriggerZone::EnableMissionZoneByOid,WorldZonesImpl.cpp; enables or disables matching MissionZone via MissionZone vtable slots +292/+296,high
+0x739b70,sub_739B70,TriggerZone::StopEnterVfx,WorldZonesImpl.cpp; stops active TriggerZone VFX node at m_zoneField1B4 and releases handle,high
+0x739da0,sub_739DA0,TriggerZone::PlayEnterVfx,WorldZonesImpl.cpp; migrated g4r_739da0 (recovered_gameplay.c:150351) + exported g4w3e_739da0; spawns VFX at zone transform via sub_7B3590,high
+0x739fa0,sub_739FA0,TriggerZone::JustEntered,"TriggerZone.cpp; vtable TriggerZone[79] (0x205a008); migrated g4r_739fa0 (recovered_slots.c:171825); triggers enter VFX, audio/HUD button registration, and manual event",high
+0x73a240,sub_73A240,MissionZone::OnPlayerEnterOrStay,WorldZonesImpl.cpp; checks MissionManager status (sub_633950 == 1/3/5) and opens mission trigger prompt,high
+0x73d480,sub_73D480,MissionZone::Entered,TriggerZone.cpp; vtable MissionZone[80] (0x205a288); migrated g4r_73d480 (recovered_slots.c:167103); registers active mission zone trigger and notifies MissionManager (sub_64F5D0),high
+0x73eb80,sub_73EB80,TriggerZone::ShouldBeDisplayed,Phase 2 Entity\TriggerZone.cpp:362; vtable LocationZone[97] (0x20597a8),high
+0x73fed0,sub_73FED0,MissionZone::ShouldBeDisplayed,Phase 2 Entity\TriggerZone.cpp:660; vtable MissionZone[97] (0x2059968),high
+0x7455b0,sub_7455B0,RealEstateZone::OnMenuEvent_Thn460,"WorldZonesImpl.cpp; non-virtual -460 thunk (sub [esp+4], 0x1cc; jmp 0x7455c0) to RealEstateZone::OnMenuEvent; migrated g4r_7455b0 (recovered_slots.c:156360)",high
+0x7455c0,sub_7455C0,RealEstateZone::OnMenuEvent,TriggerZone.cpp; vtable RealEstateZone[78] (0x205a4d0); migrated g4r_7455c0 (recovered_slots.c:156669); handles RealEstate purchase/enter dialog actions and fires ActorManager manual event,high
+0x745e00,sub_745E00,MissionZone::OnMenuEvent,"TriggerZone.cpp; vtable MissionZone[78] (0x205a288); migrated g4r_745e00 (recovered_slots.c:155387); handles MissionStartDialog confirmation, SFX, HUD hide, and mission launch",high
+0x75c9e0,sub_75C9E0,TriggerZone::CheckPlayerContainment,WorldZonesImpl.cpp; migrated g4r_75c9e0 (recovered_gameplay.c:21825); transforms player/vehicle into zone local OBB/cylinder and drives JustEntered/Entered/Exited transitions,high
+0x75d130,sub_75D130,TriggerZone::UpdateZone,WorldZonesImpl.cpp; checks camera distance and invokes TriggerZone::CheckPlayerContainment,high
+0x75d280,sub_75D280,RealEstateZone::UpdateZone,"WorldZonesImpl.cpp; refreshes RealEstateZone visual state when manager dirty, checks camera distance and player containment",high
+0x75d490,sub_75D490,MissionZone::UpdateZone,WorldZonesImpl.cpp; checks camera distance and invokes TriggerZone::CheckPlayerContainment for MissionZone,high
+0x75d5e0,sub_75D5E0,LocationZone::UpdateZone,WorldZonesImpl.cpp; checks camera distance and invokes TriggerZone::CheckPlayerContainment for LocationZone,high
+0x75d750,sub_75D750,TriggerZone::LoadVisual,Phase 2 Entity\TriggerZone.cpp:326; vtable LocationZone[92] (0x20597a8),high
+0x75d940,g4r_75d940,Pickupable::Update,Pickupable.cpp; vtable Pickupable[6] (off_20596A8); migrated g4r_75d940 (recovered_havok.c:465545); hover/spin animation,high
+0x75db30,sub_75DB30,RealEstateZone::LoadVisual,Phase 2 Entity\TriggerZone.cpp:522; vtable RealEstateZone[92] (0x2059b28),high
+0x75dd20,g4r_75dd20,Collectible::Update,Pickupable.cpp; vtable Collectible[6] (off_20595A8); migrated g4r_75dd20 (recovered_havok.c:486534); delegates to Pickupable::Update,high
+0x75df10,g4r_75df10,ItemDrop::Update,Pickupable.cpp; vtable ItemDrop[6] (off_2059628); migrated g4r_75df10 (recovered_havok.c:499657); despawn timer + Pickupable::Update,high
+0x75e240,g4r_75e240,SpawnSystem::AddPickupableToList,SpawnSystemImpl.cpp; migrated g4r_75e240 (recovered_gameplay.c:60228); appends pickupable to manager vector,medium
+0x765480,g4r_765480,Pickupable::ShowPickupHudNotification,SpawnSystemImpl.cpp & Pickupable.cpp; migrated g4r_765480 (recovered_havok.c:523136); UTF-8/UTF-16 HUD popup text formatting,high
+0x765990,sub_765990,ItemDrop::OnCollect,Pickupable.cpp; vtable ItemDrop[21] (off_2059628); grants item/cash/ammo and raises EvItemObjectPicked,high
+0x765b90,g4r_765b90,Collectible::OnCollect,"Pickupable.cpp; vtable Collectible[21] (off_20595A8); migrated g4r_765b90 (recovered_havok.c:479213); grants collectible reward, HUD banner, stat counter",high
+0x766340,sub_766340,RoadBlockSpawnPoint::~RoadBlockSpawnPoint,"SpawnEntities.cpp; vtable RoadBlockSpawnPoint[1] (off_20593AC, D0)",high
+0x7669b0,g4r_7669b0,SpawnManager::StartAsyncSpawnTask,SpawnSystemImpl.cpp; migrated g4r_7669b0 (recovered_havok.c:468210); allocates SpawnTaskImpl + CGameTaskTU09 + SpawnZoneThreadRunnable and pushes to spawn TaskManager,high
+0x766d80,sub_766D80,RoadBlockSpawnPoint::~RoadBlockSpawnPoint,"SpawnEntities.cpp; vtable RoadBlockSpawnPoint[0] (off_20593AC, D1)",high
 0x767e40,sub_767E40,SwfManager::LoadMenu,"Loads/creates FlashFX/SwfHud/MenuFlashBase for menuId, optionally unloads others, pushes onto m_menuStack; TU09:30530",high
+0x768500,sub_768500,Collectible::Collectible,Pickupable.cpp; constructor initializing Collectible fields,high
+0x768700,sub_768700,ItemDrop::ItemDrop,Pickupable.cpp; constructor initializing ItemDrop fields,high
+0x768e40,g4r_768e40,SpawnTaskImpl::FindSpawnLocation,SpawnSystemImpl.cpp; migrated g4r_768e40 (recovered_gameplay.c:60685); selects road/ped/parked/roadblock/boat spawn transform,high
+0x76bba0,g4r_76bba0,SpawnTaskImpl::CreateSpawnedEntity,SpawnSystemImpl.cpp; migrated g4r_76bba0 (recovered_gameplay.c:104437); instantiates entity/vehicle+driver and loads BDAE model,high
+0x76c650,sub_76C650,SpawnManager::SpawnManager,SpawnManagers.cpp & SpawnSystemImpl.cpp; placement ctor wrapper,high
+0x76c710,sub_76C710,SpawnManager::SpawnManager,SpawnManagers.cpp & SpawnSystemImpl.cpp; singleton placement ctor at dword_20D5C20,high
+0x76c800,sub_76C800,SpawnTaskImpl::ResolveSpawnObjectName,SpawnSystemImpl.cpp; resolves spawn archetype from explicit/zone/parked/roadblock mode,high
+0x76d270,g4r_76d270,SpawnTaskImpl::Execute,SpawnSystemImpl.cpp; migrated g4r_76d270 (recovered_havok.c:420338); mutex-guarded FindSpawnLocation -> ResolveSpawnObjectName -> CreateSpawnedEntity,high
+0x76d440,g4r_76d440,SpawnTaskImpl::FinalizeSpawnedObject,"SpawnSystemImpl.cpp; migrated g4r_76d440 (recovered_gameplay.c:27151); floor raycast, scene attach, driver/path/initial velocity (softfp double +216/+668)",high
+0x76e6a0,sub_76E6A0,SpawnTaskImpl::CommitOrDiscard,SpawnSystemImpl.cpp; finalizes all handles or calls DiscardPendingObjects,high
+0x76e800,sub_76E800,SpawnManager::PollActiveTaskComplete,"SpawnSystemImpl.cpp; checks task state==4, commits objects, deletes task & runner",high
+0x76e880,g4r_76e880,SpawnManager::Update,SpawnSystemImpl.cpp; migrated g4r_76e880 (recovered_havok.c:459403) + exported g4w3e_76e880; main per-frame ambient & wanted spawn scheduler,high
+0x76f2d0,g4r_76f2d0,SpawnManager::CancelAndCleanupActiveTask,"SpawnSystemImpl.cpp; migrated g4r_76f2d0 (recovered_havok.c:423067) + exported g4w3e_76f2d0; waits for active task, discards objects, deletes task/runner",high
+0x76f420,g4r_76f420,SpawnManager::~SpawnManager,"SpawnManagers.cpp; migrated g4r_76f420 (recovered_havok.c:430669, 20 rec refs) + exported g4w3e_76f420; stops spawn threads, frees persistent vector, destroys mutex",high
+0x76f5b0,sub_76F5B0,SpawnManager::~SpawnManager,"SpawnManagers.cpp; vtable SpawnManager[1] (off_2059780, D0 deleting dtor)",high
+0x76fb50,sub_76FB50,TriggerZone::PopulateSubMapIds,Phase 2 Entity\TriggerZone.cpp:276; vtable LocationZone[50] (0x20597a8),high
+0x76fc50,sub_76FC50,MissionZone::PostLoadProperties,Phase 2 Entity\TriggerZone.cpp:571; vtable MissionZone[1] (0x2059968),high
+0x774120,sub_774120,GameObjectInterface::GetRtti,Phase 2 GameObjectInterface.h virtual declaration + x86 vtable GameObjectInterface slot [4] (off_2059548),high
+0x774140,sub_774140,GameObjectInterface::GetDefaultFrameActions,Phase 2 Entity\GameObjectInterface.cpp:101; vtable Transformation[9] (0x20594e8),high
+0x774150,sub_774150,Transformation::GetRtti,Phase 2 GameObjectInterface.h virtual declaration + x86 vtable Transformation slot [4] (off_20594E8),high
+0x774190,sub_774190,Transformation::GetPosition,Phase 2 Entity\GameObjectInterface.cpp:192; vtable Transformation[13] (0x20594e8),high
+0x7741b0,sub_7741B0,Transformation::GetRotation,Phase 2 GameObjectInterface.h virtual declaration + x86 vtable Transformation slot [14] (off_20594E8),high
+0x7741c0,sub_7741C0,RespawnPoint::GetRtti,SpawnEntities.cpp; vtable RespawnPoint[4] (off_2059728),high
+0x7741f0,sub_7741F0,Pickupable::GetRtti,Pickupable.cpp; vtable Pickupable[4] (off_20596A8),high
+0x774210,sub_774210,Pickupable::GetPickupableFrameActions,Pickupable.cpp; vtable Pickupable[9] (off_20596A8),high
+0x774220,sub_774220,Collectible::GetRtti,Pickupable.cpp; vtable Collectible[4] (off_20595A8),high
+0x774240,sub_774240,BaseObject::GetRtti,Phase 2 BaseObject.h virtual declaration + x86 vtable BaseObject slot [4] (off_2059168),high
+0x774260,sub_774260,SpawnPoint::GetRtti,SpawnEntities.cpp; vtable SpawnPoint[4] (off_2059428),high
+0x774280,sub_774280,ParkedSpawnPoint::GetRtti,SpawnEntities.cpp; vtable ParkedSpawnPoint[4] (off_2059308),high
+0x7742a0,sub_7742A0,RoadBlockSpawnPoint::GetRtti,SpawnEntities.cpp; vtable RoadBlockSpawnPoint[4] (off_2059368),high
+0x7742c0,sub_7742C0,ShopSpawnPoint::GetRtti,SpawnEntities.cpp; vtable ShopSpawnPoint[4] (off_20593C8),high
+0x7742e0,sub_7742E0,SpawnZone::GetRtti,SpawnEntities.cpp; vtable SpawnZone[4] (off_2059488),high
+0x774300,sub_774300,TriggerZone::GetRtti,Phase 2 TriggerZone.h virtual declaration + x86 vtable TriggerZone slot [4] (off_2059CE8),high
+0x774320,sub_774320,TriggerZone::Entered,Phase 2 Entity\TriggerZone.cpp:340; vtable LocationZone[94] (0x20597a8),high
+0x774330,sub_774330,TriggerZone::Exited,Phase 2 Entity\TriggerZone.cpp:347; vtable LocationZone[95] (0x20597a8),high
+0x774340,sub_774340,ItemDrop::GetRtti,Pickupable.cpp; vtable ItemDrop[4] (off_2059628),high
+0x7743c0,sub_7743C0,LocationZone::GetRtti,Phase 2 TriggerZone.h virtual declaration + x86 vtable LocationZone slot [4] (off_20597A8),high
+0x7743e0,sub_7743E0,MissionZone::GetRtti,Phase 2 TriggerZone.h virtual declaration + x86 vtable MissionZone slot [4] (off_2059968),high
+0x774400,sub_774400,RealEstateZone::GetRtti,Phase 2 TriggerZone.h virtual declaration + x86 vtable RealEstateZone slot [4] (off_2059B28),high
 0x774460,sub_774460,SwfHostInterface::~SwfHostInterface,D1 destructor at _ZTV16SwfHostInterface slot [0]; Wave30SwfSubclasses.cpp:58,high
+0x774fd0,g4r_774fd0,glf::TaskHandlerImpl_Spawn::ExecuteNextTask,SpawnSystemImpl.cpp; vtable TaskHandlerImpl_Spawn[2] (off_205A048); migrated g4r_774fd0 (recovered_havok.c:503246) + exported g4w3e_774fd0,high
+0x7750b0,g4r_7750b0,glf::TaskHandlerImpl_SpawnBase::GetTaskManagerPtr,SpawnSystemImpl.cpp; vtable TaskHandlerImpl_SpawnBase[4] (off_205A008); migrated g4r_7750b0 (recovered_havok.c:407872) + exported g4w3e_7750b0,high
+0x775150,g4r_775150,glf::TaskHandlerImpl_SpawnBase::AddCondition,SpawnSystemImpl.cpp; vtable TaskHandlerImpl_SpawnBase[5] (off_205A008); migrated g4r_775150 (recovered_havok.c:411465) + exported g4w3e_775150,high
+0x775280,g4r_775280,glf::TaskHandlerImpl_SpawnBase::RemoveCondition,SpawnSystemImpl.cpp; vtable TaskHandlerImpl_SpawnBase[6] (off_205A008); migrated g4r_775280 (recovered_havok.c:421318) + exported g4w3e_775280,high
+0x7753b0,sub_7753B0,glf::TaskHandlerImpl_Spawn::~TaskHandlerImpl_Spawn,"SpawnSystemImpl.cpp; vtable TaskHandlerImpl_Spawn[1] (off_205A048, D0)",high
+0x775500,g4r_775500,glf::TaskHandlerImpl_SpawnBase::~TaskHandlerImpl_SpawnBase,"SpawnSystemImpl.cpp; vtable TaskHandlerImpl_SpawnBase[0] (off_205A008, D1); migrated g4r_775500 (recovered_havok.c:436403) + exported g4w3e_775500",high
+0x7757a0,sub_7757A0,glf::TaskHandlerImpl_SpawnBase::~TaskHandlerImpl_SpawnBase,"SpawnSystemImpl.cpp; vtable TaskHandlerImpl_SpawnBase[1] (off_205A008, D0)",high
+0x7758f0,sub_7758F0,SpawnZoneTaskThread::Run,SpawnSystemImpl.cpp; vtable SpawnZoneTaskThread[2] (off_2059F98); worker loop popping tasks from spawn TaskManager,high
+0x776e60,sub_776E60,SpawnSystem::QueryNavmeshQuadtree,SpawnSystemImpl.cpp; recursive quadtree closest-polygon raycast query,high
+0x777050,g4r_777050,gameswf::WcharBuffer::Resize,"SpawnSystemImpl.cpp; migrated g4r_777050 (recovered_havok.c:405996, 11 rec refs) + exported g4w3e_777050; realloc_internal/malloc_internal/free_internal UTF-16 buffer",high
+0x777130,sub_777130,SpawnRequest::~SpawnRequest,SpawnSystemImpl.cpp; destroys spawnObjectName COW string and releases target handle,high
+0x777180,sub_777180,SpawnRequest::SpawnRequest,SpawnSystemImpl.cpp; initializes 48-byte spawn request struct,high
+0x777c70,sub_777C70,Handle_SpawnZone::Assign,SpawnSystemImpl.cpp; unlinks previous Handleable and registers handle in new Handleable vector,high
+0x778d70,sub_778D70,SpawnZoneThreadRunnable::Execute,SpawnSystemImpl.cpp; vtable SpawnZoneThreadRunnable[2] (off_205A070); sets thread name 'spawn thread' and runs SpawnTaskImpl under SpawnManager mutex,high
 0x779ad0,sub_779AD0,SwfHostInterface::~SwfHostInterface,D0 deleting destructor at _ZTV16SwfHostInterface slot [1]; Wave30SwfSubclasses.cpp:58,high
 0x79c460,g4r_79c460,SwfHostInterface::getTexture,Vtable slot [4] of SwfHostInterface (off_205A388); SysV sret returning G4GameSwfPtrSret,high
 0x79c7d0,g4r_79c7d0,SwfHostInterface::v_getTexture,Vtable slot [5] of SwfHostInterface (off_205A388); SysV sret returning G4GameSwfPtrSret,high

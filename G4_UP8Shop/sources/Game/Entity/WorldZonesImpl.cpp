@@ -42,6 +42,102 @@
 
 namespace {
 
+inline void *W3eZoneToObjPtr(void *p) { return p; }
+inline void *W3eZoneToObjPtr(const void *p) { return const_cast<void *>(p); }
+inline void *W3eZoneToObjPtr(uintptr_t p) { return reinterpret_cast<void *>(p); }
+inline void *W3eZoneToObjPtr(int32_t p) { return reinterpret_cast<void *>(static_cast<uintptr_t>(static_cast<uint32_t>(p))); }
+
+template <typename OutT, typename ObjT, typename... Args>
+inline void VCallSret(OutT *out, ObjT obj, size_t byteOffset, Args... args)
+{
+    void *objPtr = W3eZoneToObjPtr(obj);
+    void **vtable = *reinterpret_cast<void ***>(objPtr);
+    auto fn = reinterpret_cast<void (*)(OutT *, void *, Args...)>(
+        reinterpret_cast<uintptr_t>(vtable[byteOffset / sizeof(void *)]));
+    fn(out, objPtr, args...);
+}
+
+struct W3eZoneW3RaycastQuery {
+    void    *vtable;       // +0x00 (&off_204B138)
+    uint32_t field04;      // +0x04
+    uint32_t field08;      // +0x08
+    uint8_t  flag0C;       // +0x0c (+3 pad)
+    uint32_t field10;      // +0x10
+    G4Vec3f  startPos;     // +0x14..+0x1f
+    G4Vec3f  endPos;       // +0x20..+0x2b
+};
+static_assert(sizeof(W3eZoneW3RaycastQuery) == 44, "W3eZoneW3RaycastQuery size mismatch");
+
+struct W3eZoneW3RaycastHit {
+    uint32_t field00;      // +0x00
+    uint32_t body;         // +0x04
+    uint8_t  rest[76];     // +0x08..+0x53 (total 84 B)
+};
+static_assert(sizeof(W3eZoneW3RaycastHit) == 84, "W3eZoneW3RaycastHit size mismatch");
+
+inline void ReleaseGlitchIntrusivePtr(uint32_t *ptr)
+{
+    if (ptr == nullptr)
+        return;
+    const int32_t vbaseOffset = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(*ptr) - 16u);
+    auto *refBase = reinterpret_cast<volatile int32_t *>(reinterpret_cast<uint8_t *>(ptr) + vbaseOffset);
+    if (__sync_fetch_and_add(refBase + 1, -1) == 1)
+    {
+        G4_VCALL<void>(const_cast<int32_t *>(refBase), 8);
+        G4_VCALL<void>(const_cast<int32_t *>(refBase), 4);
+    }
+}
+
+inline void AddRefGlitchIntrusivePtr(uint32_t *ptr)
+{
+    const int32_t vbaseOffset = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(*ptr) - 16u);
+    auto *refBase = reinterpret_cast<volatile int32_t *>(reinterpret_cast<uint8_t *>(ptr) + vbaseOffset);
+    __sync_add_and_fetch(refBase + 1, 1);
+}
+
+inline int *GetDistrictManagerTU09()
+{
+    if (byte_20D6120 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D6120)) != 0)
+    {
+        sub_7BE4E0(&dword_20D6140);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D6120));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_780640), &dword_20D6140, &unk_20D1280);
+    }
+    return (byte_20D6144 == 0) ? reinterpret_cast<int *>(&dword_20D6140) : nullptr;
+}
+
+inline uint32_t *GetVfxManagerTU09()
+{
+    if (byte_20D4B60 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4B60)) != 0)
+    {
+        sub_7B3590(&dword_20D4B80, nullptr);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4B60));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_7B7D00), &dword_20D4B80, &unk_20D1280);
+    }
+    return (byte_20D4B84 == 0) ? reinterpret_cast<uint32_t *>(&dword_20D4B80) : nullptr;
+}
+
+inline void EnsureActorManagerTU09()
+{
+    if (byte_20D5B50 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5B50)) != 0)
+    {
+        grapher::ActorManager::Construct(reinterpret_cast<grapher::ActorManager::Self *>(&unk_20D5B60));
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5B50));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(grapher::ActorManager::Destroy), &unk_20D5B60, &unk_20D1280);
+    }
+}
+
+inline void *GetCameraManagerTU09()
+{
+    if (byte_20D4E40 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4E40)) != 0)
+    {
+        sub_9C9CC0(&unk_20D4E60);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4E40));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_992750), &unk_20D4E60, &unk_20D1280);
+    }
+    return (byte_20D4E64 == 0) ? &unk_20D4E60 : nullptr;
+}
+
 struct G4AsValueRaw {
     uint8_t data[12];
 };
@@ -317,42 +413,27 @@ extern "C" void g4w3b_6b3b30(void) __asm__("_ZN20PhysicsHavokMotoBody21updateVeh
 extern "C" void g4w3b_6b43c0(void) __asm__("_ZN36PhysicsVehicleLinearCastWheelCollide29vslot_13_wheelCollideCallbackEPKvhPv");
 extern "C" void g4w3b_6b5320(void) __asm__("_ZN22PhysicsVehicleInstance20vslot_05_applyActionEPKv");
 
-
-extern "C" void g4r_715050(void);
-extern "C" void g4r_717d20(void);
-extern "C" void g4r_717de0(void);
-extern "C" void g4r_7189a0(void);
-extern "C" void g4r_71b880(void);
-extern "C" void g4r_720380(void);
-extern "C" void g4r_737aa0(void);
-extern "C" void g4r_738620(void);
-extern "C" void g4r_739da0(void);
-extern "C" void g4r_739fa0(void);
-extern "C" void g4r_73d480(void);
-extern "C" void g4r_7455b0(void);
-extern "C" void g4r_75c9e0(void);
-
 // ----------------------------------------------------------------------------
 // Function: sub_714EE0  (binary VA: 0x714ee0)
-// Original: sub_714EE0
+// Original: LocationZone::GetMapIdx() const
 // ----------------------------------------------------------------------------
 int sub_714EE0(void *a1)
 {
-  return reinterpret_cast<const LocationZone *>(a1)->GetMapIdx();
+  return reinterpret_cast<const LocationZone *>(a1)->LocationZone::GetMapIdx();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_714EF0  (binary VA: 0x714ef0)
-// Original: sub_714EF0
+// Original: non-virtual thunk to MissionZone::WillHandleDialogClose()
 // ----------------------------------------------------------------------------
 int sub_714EF0(void *a1)
 {
-  return reinterpret_cast<MissionZone *>(static_cast<uint8_t *>(a1) - 460)->WillHandleDialogClose() ? 1 : 0;
+  return reinterpret_cast<MissionZone *>(static_cast<uint8_t *>(a1) - 460)->MissionZone::WillHandleDialogClose() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_714F00  (binary VA: 0x714f00)
-// Original: sub_714F00
+// Original: MissionZone::WillHandleDialogClose()
 // ----------------------------------------------------------------------------
 int sub_714F00()
 {
@@ -361,34 +442,34 @@ int sub_714F00()
 
 // ----------------------------------------------------------------------------
 // Function: sub_714F10  (binary VA: 0x714f10)
-// Original: sub_714F10
+// Original: MissionZone::GetMapIdx() const
 // ----------------------------------------------------------------------------
 int sub_714F10(void *a1)
 {
-  return reinterpret_cast<const MissionZone *>(a1)->GetMapIdx();
+  return reinterpret_cast<const MissionZone *>(a1)->MissionZone::GetMapIdx();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_714F20  (binary VA: 0x714f20)
-// Original: sub_714F20
+// Original: MissionZone::IsSubMapId() const
 // ----------------------------------------------------------------------------
 int sub_714F20(void *a1)
 {
-  return reinterpret_cast<const MissionZone *>(a1)->IsSubMapId() ? 1 : 0;
+  return reinterpret_cast<const MissionZone *>(a1)->MissionZone::IsSubMapId() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_714F70  (binary VA: 0x714f70)
-// Original: sub_714F70
+// Original: RealEstateZone::GetMapIdx() const
 // ----------------------------------------------------------------------------
 int sub_714F70(void *a1)
 {
-  return reinterpret_cast<const RealEstateZone *>(a1)->GetMapIdx();
+  return reinterpret_cast<const RealEstateZone *>(a1)->RealEstateZone::GetMapIdx();
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_714FB0  (binary VA: 0x714fb0)
-// Original: sub_714FB0
+// Original: TriggerZone::grabSceneNode(bool)
 // ----------------------------------------------------------------------------
 int sub_714FB0(void *a1)
 {
@@ -398,11 +479,12 @@ int sub_714FB0(void *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_715050  (binary VA: 0x715050)
-// Original: sub_715050
+// Original: MissionZone::Exited(LevelObject *)
 // ----------------------------------------------------------------------------
 bool sub_715050(int a1, int a2)
 {
-  return (bool)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_715050)((uint32_t)a1, (uint32_t)a2);
+  return reinterpret_cast<MissionZone *>(static_cast<uintptr_t>(a1))->MissionZone::Exited(
+      reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2)));
 }
 
 // ----------------------------------------------------------------------------
@@ -714,20 +796,22 @@ void sub_717770(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_717D20  (binary VA: 0x717d20)
-// Original: sub_717D20
+// Original: MissionZone::disable()
 // ----------------------------------------------------------------------------
 int sub_717D20(int a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_717d20)((uint32_t)a1);
+  reinterpret_cast<MissionZone *>(static_cast<uintptr_t>(a1))->MissionZone::disable();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_717DE0  (binary VA: 0x717de0)
-// Original: sub_717DE0
+// Original: TriggerZone::disable()
 // ----------------------------------------------------------------------------
 int sub_717DE0(int a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_717de0)((uint32_t)a1);
+  reinterpret_cast<TriggerZone *>(static_cast<uintptr_t>(a1))->TriggerZone::disable();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -907,11 +991,11 @@ int sub_718990(void *a1, int a2, int a3)
 
 // ----------------------------------------------------------------------------
 // Function: sub_7189A0  (binary VA: 0x7189a0)
-// Original: sub_7189A0
+// Original: TriggerZone::OnMenuEvent(int32_t, int32_t)
 // ----------------------------------------------------------------------------
 void sub_7189A0(int a1, int a2, int a3)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_7189a0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
+  reinterpret_cast<TriggerZone *>(static_cast<uintptr_t>(a1))->TriggerZone::OnMenuEvent(a2, a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1146,12 +1230,13 @@ int sub_71B100(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_71B880  (binary VA: 0x71b880)
-// Original: sub_71B880
+// Original: TriggerZone::moveTo(LevelObject *)
 // ----------------------------------------------------------------------------
 int sub_71B880(int *a1, int a2)
 {
-  extern int32_t g4r_71b880(int32_t *, void *) __asm__("g4r_71b880");
-  return (int)g4r_71b880((int32_t *)a1, (void *)(uintptr_t)a2);
+  reinterpret_cast<TriggerZone *>(a1)->TriggerZone::moveTo(
+      reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1292,11 +1377,12 @@ int sub_7201F0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_720380  (binary VA: 0x720380)
-// Original: sub_720380
+// Original: TriggerZone::enable()
 // ----------------------------------------------------------------------------
 int sub_720380(float *a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_720380)((uint32_t)(uintptr_t)a1);
+  reinterpret_cast<TriggerZone *>(a1)->TriggerZone::enable();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1379,7 +1465,7 @@ int sub_734A70(uint32_t *a1, char *a2)
 // ----------------------------------------------------------------------------
 uint32_t * sub_734B10(uint32_t *a1, uint32_t *a2)
 {
-  reinterpret_cast<Transformation *>(a1)->SetPosition(*reinterpret_cast<const G4Vec3f *>(a2));
+  reinterpret_cast<Transformation *>(a1)->Transformation::SetPosition(*reinterpret_cast<const G4Vec3f *>(a2));
   return a1;
 }
 
@@ -1387,19 +1473,56 @@ uint32_t * sub_734B10(uint32_t *a1, uint32_t *a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_737AA0  (binary VA: 0x737aa0)
-// Original: sub_737AA0
+// Original: Transformation/LocationZone ground raycast check
 // ----------------------------------------------------------------------------
 void sub_737AA0(int a1, int a2, int a3, char *a4, char *a5)
 {
-  // the lift lost track of this frame (locals read as arguments): use the recovered body
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_737aa0)((uint32_t)a1);
+  (void)a2;
+  (void)a3;
+  (void)a4;
+  (void)a5;
+
+  auto *objBytes = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(a1));
+  const float posX = *reinterpret_cast<const float *>(objBytes + 72u);
+  const float posY = *reinterpret_cast<const float *>(objBytes + 76u);
+  const float posZ = *reinterpret_cast<const float *>(objBytes + 80u);
+
+  W3eZoneW3RaycastQuery query{};
+  query.vtable = &off_204B138;
+  query.startPos = { posX, posY, posZ + 1000.0f };
+  query.endPos = { posX, posY, -100.0f };
+
+  G4VectorRaw hits = { nullptr, nullptr, nullptr };
+  const int physicsWorld = sub_6645E0();
+  G4_VCALL<void>(physicsWorld, 52, &query, &hits);
+
+  auto *hitBegin = static_cast<W3eZoneW3RaycastHit *>(hits.m_start);
+  auto *hitEnd = static_cast<W3eZoneW3RaycastHit *>(hits.m_finish);
+
+  bool hitGround = false;
+  if (hitBegin != hitEnd)
+  {
+    const uint32_t firstBody = hitBegin->body;
+    if (G4_VCALL<uint8_t>(firstBody, 228) != 0)
+      hitGround = true;
+  }
+  objBytes[52] = hitGround ? 1u : 0u;
+
+  for (W3eZoneW3RaycastHit *cur = hitBegin; cur != hitEnd; ++cur)
+  {
+    if (cur->body != 0u)
+      sub_5459F0(&cur->body, reinterpret_cast<void *>(static_cast<uintptr_t>(cur->body + 4u)));
+    cur->body = 0u;
+  }
+  if (hitBegin != nullptr)
+    opDelete(hitBegin);
 }
 
 
 
 // ----------------------------------------------------------------------------
 // Function: sub_737EF0  (binary VA: 0x737ef0)
-// Original: sub_737EF0
+// Original: MissionZone::MissionZone(const char *)
 // ----------------------------------------------------------------------------
 void *sub_737EF0(void *a1, const char *a2)
 {
@@ -1409,51 +1532,87 @@ void *sub_737EF0(void *a1, const char *a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_738220  (binary VA: 0x738220)
-// Original: sub_738220
+// Original: MissionZone::GetMissionStrings(const char **)
 // ----------------------------------------------------------------------------
 int sub_738220(int a1, const char **a2)
 {
-  int result;
-  int v3;
-  uint32_t *v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
+  const auto *self = reinterpret_cast<const MissionZone *>(static_cast<uintptr_t>(a1));
+  const int32_t missionOid = self->m_missionOid;
+  if (missionOid < 0 || static_cast<uint32_t>(missionOid) >= static_cast<uint32_t>(dword_20D9980))
+    return missionOid;
 
-  result = *(uint32_t *)(a1 + 724);
-  if ( result >= 0 && result < (unsigned int)dword_20D9980 )
-  {
-    v3 = -1;
-    v4 = (uint32_t *)(dword_20D9970 + 164 * result);
-    v5 = v4[4];
-    v6 = v4[3];
-    v7 = v4[2];
-    v8 = v5;
-    if ( v7 >= 0 && v7 < (unsigned int)dword_20D9A20 )
-      v3 = *(uint32_t *)(dword_20D9A10 + 32 * v7 + 8);
-    *a2 = sub_AC5E50(*(uint32_t **)(dword_20DDDC0 + 864), v6);
-    a2[1] = sub_AC5E50(*(uint32_t **)(dword_20DDDC0 + 864), v8);
-    result = (int)(uintptr_t)(sub_AC5E50(*(uint32_t **)(dword_20DDDC0 + 864), v3));
-    a2[2] = (const char *)result;
-  }
-  return result;
+  int32_t categoryStrId = -1;
+  const auto *missionEntry = reinterpret_cast<const uint32_t *>(dword_20D9970 + 164 * missionOid);
+  const int32_t titleStrId = static_cast<int32_t>(missionEntry[4]);
+  const int32_t descStrId = static_cast<int32_t>(missionEntry[3]);
+  const int32_t categoryIdx = static_cast<int32_t>(missionEntry[2]);
+  if (categoryIdx >= 0 && static_cast<uint32_t>(categoryIdx) < static_cast<uint32_t>(dword_20D9A20))
+    categoryStrId = *reinterpret_cast<const int32_t *>(dword_20D9A10 + 32 * categoryIdx + 8);
+
+  auto *locMgr = *reinterpret_cast<uint32_t **>(static_cast<uintptr_t>(dword_20DDDC0 + 864u));
+  a2[0] = sub_AC5E50(locMgr, descStrId);
+  a2[1] = sub_AC5E50(locMgr, titleStrId);
+  const char *categoryText = sub_AC5E50(locMgr, categoryStrId);
+  a2[2] = categoryText;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(categoryText));
 }
 
 
 
 // ----------------------------------------------------------------------------
 // Function: sub_738620  (binary VA: 0x738620)
-// Original: sub_738620
+// Original: RealEstateZone::UpdateVisualState()
 // ----------------------------------------------------------------------------
 char * sub_738620(int a1)
 {
-  return (char *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_738620)((uint32_t)a1);
+  auto *self = reinterpret_cast<RealEstateZone *>(static_cast<uintptr_t>(a1));
+  auto *rootNode = static_cast<uint32_t *>(self->GetGlitchSceneNode());
+  if (rootNode == nullptr)
+    return nullptr;
+
+  glitch::scene::ISceneNode::updateAbsolutePosition(
+      reinterpret_cast<glitch::scene::ISceneNode::Self *>(rootNode), true);
+  G4_VCALL<void>(rootNode, 76, 1);
+
+  uint32_t *availRefIn = rootNode;
+  AddRefGlitchIntrusivePtr(availRefIn);
+  uint32_t *availNode = nullptr;
+  sub_520C10(
+      reinterpret_cast<uint32_t *>(&availNode),
+      reinterpret_cast<const char **>(static_cast<void *>(&availRefIn)),
+      static_cast<int>(reinterpret_cast<uintptr_t>("real_estate_available_lod0")));
+  ReleaseGlitchIntrusivePtr(availNode);
+  ReleaseGlitchIntrusivePtr(availRefIn);
+
+  uint32_t *purchRefIn = rootNode;
+  AddRefGlitchIntrusivePtr(purchRefIn);
+  uint32_t *purchNode = nullptr;
+  sub_520C10(
+      reinterpret_cast<uint32_t *>(&purchNode),
+      reinterpret_cast<const char **>(static_cast<void *>(&purchRefIn)),
+      static_cast<int>(reinterpret_cast<uintptr_t>("real_estate_purchased_lod0")));
+  ReleaseGlitchIntrusivePtr(purchNode);
+  ReleaseGlitchIntrusivePtr(purchRefIn);
+
+  if (purchNode == nullptr || availNode == nullptr)
+    return nullptr;
+
+  bool isPurchased = false;
+  if (self->m_propertyOid >= 0 && static_cast<uint32_t>(self->m_propertyOid) < static_cast<uint32_t>(dword_20D9720))
+  {
+    const int32_t mapIdx = self->GetMapIdx();
+    const int property = sub_786240(GetDistrictManagerTU09(), mapIdx);
+    if (property != 0)
+      isPurchased = (static_cast<uint8_t>(sub_786C60(property)) != 0);
+  }
+
+  G4_VCALL<void>(availNode, 76, isPurchased ? 0 : 1);
+  return reinterpret_cast<char *>(static_cast<uintptr_t>(G4_VCALL<int>(purchNode, 76, isPurchased ? 1 : 0)));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_738BA0  (binary VA: 0x738ba0)
-// Original: sub_738BA0
+// Original: TriggerZone::TriggerZone(const char *)
 // ----------------------------------------------------------------------------
 void *sub_738BA0(void *a1, const char *a2)
 {
@@ -1463,166 +1622,144 @@ void *sub_738BA0(void *a1, const char *a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_739330  (binary VA: 0x739330)
-// Original: sub_739330
+// Original: GetActiveCameraWorldPosition(G4Vec3f *outPos)
 // ----------------------------------------------------------------------------
 float * sub_739330(float *a1)
 {
-  bool v1;
-  void *v2;
-  void *v3;
-  int *v4;
-  int v5;
-  float *v6;
-  float v7; // xmm0_4
-  float v8; // xmm1_4
-  float v9; // xmm2_4
-  float *v11;
+  a1[0] = 0.0f;
+  a1[1] = 0.0f;
+  a1[2] = 0.0f;
 
-  *a1 = 0.0;
-  v1 = byte_20D4E40 == 0;
-  a1[1] = 0.0;
-  a1[2] = 0.0;
-  if ( v1 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
+  void *camMgr = GetCameraManagerTU09();
+  if (sub_974E20(camMgr) != 0)
   {
-    sub_9C9CC0(&unk_20D4E60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
-    __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
-  }
-  v2 = nullptr;
-  if ( byte_20D4E64 == 0 )
-    v2 = &unk_20D4E60;
-  if ( sub_974E20(v2) != 0 )
-  {
-    if ( byte_20D4E40 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
+    auto *camNode = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_974E20(GetCameraManagerTU09())));
+    if ((reinterpret_cast<const uint8_t *>(camNode)[245] & 8u) != 0u)
     {
-      sub_9C9CC0(&unk_20D4E60);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
-      __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
-    }
-    v3 = nullptr;
-    if ( byte_20D4E64 == 0 )
-      v3 = &unk_20D4E60;
-    v4 = (int *)sub_974E20(v3);
-    v5 = *v4;
-    if ( (*((uint8_t *)v4 + 245) & 8) != 0 )
-    {
-      v11 = (float *)(*(int (**)(int *))(v5 + 64))(v4);
-      v9 = (float)(v11[3] + *v11) * 0.5;
-      v8 = (float)(v11[4] + v11[1]) * 0.5;
-      v7 = (float)(v11[5] + v11[2]) * 0.5;
+      const float *bbox = G4_VCALL<const float *>(camNode, 64);
+      a1[0] = (bbox[3] + bbox[0]) * 0.5f;
+      a1[1] = (bbox[4] + bbox[1]) * 0.5f;
+      a1[2] = (bbox[5] + bbox[2]) * 0.5f;
     }
     else
     {
-      v6 = (float *)(*(int (**)(int *))(v5 + 72))(v4);
-      v7 = v6[14];
-      v8 = v6[13];
-      v9 = v6[12];
+      const float *mat = G4_VCALL<const float *>(camNode, 72);
+      a1[0] = mat[12];
+      a1[1] = mat[13];
+      a1[2] = mat[14];
     }
-    *a1 = v9;
-    a1[1] = v8;
-    a1[2] = v7;
   }
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_739B70  (binary VA: 0x739b70)
-// Original: sub_739B70
+// Original: TriggerZone::UnloadVisual()
 // ----------------------------------------------------------------------------
 int sub_739B70(int a1)
 {
-  int result;
-  int v2;
-  int v3;
-  int *v4;
-  int *v5;
+  auto *self = reinterpret_cast<TriggerZone *>(static_cast<uintptr_t>(a1));
+  void *sceneNode = self->GetGlitchSceneNode();
+  if (sceneNode == nullptr)
+    return 0;
 
-  result = G4_VCALL<int>(a1, 168);
-  if ( result != 0 )
-  {
-    G4_VCALL<void>(a1, 68);
-    v2 = G4_VCALL<int>(a1, 168);
-    G4_VCALL<void>(v2, 76, 0);
-    v3 = G4_VCALL<int>(a1, 168);
-    G4_VCALL<void>(v3, 132);
-    G4_VCALL<void>(a1, 84);
-    sub_C163E0(a1, 1);
-    if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
-    {
-      sub_5B3AF0(&dword_20D4A60);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
-      __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
-    }
-    v4 = nullptr;
-    if ( byte_20D4A64 == 0 )
-      v4 = (int *)(&dword_20D4A60);
-    G4_VCALL<void>(v4, 8, a1);
-    if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
-    {
-      sub_5B3AF0(&dword_20D4A60);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
-      __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
-    }
-    v5 = nullptr;
-    if ( byte_20D4A64 == 0 )
-      v5 = (int *)(&dword_20D4A60);
-    return sub_5B4460((int)(uintptr_t)(v5), a1, 1);
-  }
-  return result;
+  self->clean();
+  G4_VCALL<void>(self->GetGlitchSceneNode(), 76, 0);
+  G4_VCALL<void>(self->GetGlitchSceneNode(), 132);
+  self->dropSceneNode();
+  self->setType(1u);
+
+  int *objMgr = GetGameObjectManagerTU09();
+  G4_VCALL<void>(objMgr, 8, self);
+  return sub_5B4460(GetGameObjectManagerTU09(), self, 1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_739DA0  (binary VA: 0x739da0)
-// Original: sub_739DA0
+// Original: TriggerZone::SpawnOnEnterVFX()
 // ----------------------------------------------------------------------------
 int sub_739DA0(int *a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_739da0)((uint32_t)(uintptr_t)a1);
-}
+  auto *self = reinterpret_cast<TriggerZone *>(a1);
+  const int32_t vfxId = self->m_onEnterVFXID;
+  uint32_t *vfxMgr = GetVfxManagerTU09();
+  if (!sub_78CBA0(static_cast<int>(reinterpret_cast<uintptr_t>(vfxMgr)), vfxId))
+    return 0;
 
-// ----------------------------------------------------------------------------
-// Function: sub_739FA0  (binary VA: 0x739fa0)
-// Original: sub_739FA0
-// ----------------------------------------------------------------------------
-void sub_739FA0(int a1, int a2)
-{
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_739fa0)((uint32_t)a1, (uint32_t)a2);
-}
+  G4Vec3f zonePos;
+  VCallSret(&zonePos, self, 52);
 
-// ----------------------------------------------------------------------------
-// Function: sub_73A240  (binary VA: 0x73a240)
-// Original: sub_73A240
-// ----------------------------------------------------------------------------
-int sub_73A240(uint32_t *a1, int a2)
-{
-  int result;
-  const char *v3;
+  uint32_t vfxHandle = 0;
+  uint32_t *sceneNodeRef = nullptr;
+  sub_7B30D0(
+      &vfxHandle,
+      static_cast<int>(reinterpret_cast<uintptr_t>(GetVfxManagerTU09())),
+      self->m_onEnterVFXID,
+      reinterpret_cast<uint32_t *>(&zonePos),
+      static_cast<int>(reinterpret_cast<uintptr_t>(self)),
+      &sceneNodeRef,
+      0);
 
-  result = G4_VCALL<int>(a1, 376, a2);
-  if ( (uint8_t)result != 0 )
+  int result = static_cast<int>(vfxHandle & 0xFFu);
+  if (vfxHandle != 0u)
+    result = sub_5459F0(&vfxHandle, reinterpret_cast<void *>(static_cast<uintptr_t>(vfxHandle + 4u)));
+  vfxHandle = 0u;
+
+  if (sceneNodeRef != nullptr)
   {
-    v3 = (const char *)a1[166];
-    if ( byte_20D5B50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
+    const int32_t vbaseOffset = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(*sceneNodeRef) - 16u);
+    auto *refBase = reinterpret_cast<volatile int32_t *>(reinterpret_cast<uint8_t *>(sceneNodeRef) + vbaseOffset);
+    result = __sync_fetch_and_add(refBase + 1, -1);
+    if (result == 1)
     {
-      grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-      __cxa_atexit((void (*)(void *))grapher::ActorManager::Destroy, &unk_20D5B60, &unk_20D1280);
+      G4_VCALL<void>(const_cast<int32_t *>(refBase), 8);
+      result = G4_VCALL<int>(const_cast<int32_t *>(refBase), 4);
     }
-    return (int)(uintptr_t)(grapher::ActorManager::FireManualEvent(
-             (grapher::ActorManager::Self *)&unk_20D5B60,
-             v3,
-             (grapher::ActorContext::Self *)(a1 + 116)));
   }
   return result;
 }
 
+// Mandatory Wave 3E extern "C" export for Recovered/*.c callers of 0x739da0.
+extern "C" char g4w3e_739da0(int32_t * g4p_arg0)
+{
+  return static_cast<char>(sub_739DA0(reinterpret_cast<int *>(g4p_arg0)));
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_739FA0  (binary VA: 0x739fa0)
+// Original: TriggerZone::JustEntered(LevelObject *)
+// ----------------------------------------------------------------------------
+void sub_739FA0(int a1, int a2)
+{
+  reinterpret_cast<TriggerZone *>(static_cast<uintptr_t>(a1))->TriggerZone::JustEntered(
+      reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2)));
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_73A240  (binary VA: 0x73a240)
+// Original: TriggerZone::TryEnterAndFireOnEnterEvent(LevelObject *)
+// ----------------------------------------------------------------------------
+int sub_73A240(uint32_t *a1, int a2)
+{
+  auto *self = reinterpret_cast<TriggerZone *>(a1);
+  if (!self->Entered(reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2))))
+    return 0;
+
+  EnsureActorManagerTU09();
+  return static_cast<int>(reinterpret_cast<uintptr_t>(grapher::ActorManager::FireManualEvent(
+      reinterpret_cast<grapher::ActorManager::Self *>(&unk_20D5B60),
+      self->m_onEnter.data,
+      reinterpret_cast<grapher::ActorContext::Self *>(&self->m_actorContext))));
+}
+
 // ----------------------------------------------------------------------------
 // Function: sub_73D480  (binary VA: 0x73d480)
-// Original: sub_73D480
+// Original: MissionZone::Entered(LevelObject *)
 // ----------------------------------------------------------------------------
 int sub_73D480(int a1, int a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_73d480)((uint32_t)a1, (uint32_t)a2);
+  return reinterpret_cast<MissionZone *>(static_cast<uintptr_t>(a1))->MissionZone::Entered(
+      reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2))) ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1664,67 +1801,208 @@ int sub_73FED0(const void *a1_raw)
 
 // ----------------------------------------------------------------------------
 // Function: sub_7455B0  (binary VA: 0x7455b0)
-// Original: sub_7455B0
+// Original: non-virtual thunk to RealEstateZone::OnMenuEvent(int32_t, int32_t)
 // ----------------------------------------------------------------------------
 void * sub_7455B0(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
-  // the lift lost track of this frame (locals read as arguments): use the recovered body
-  return (void *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_7455b0)((uint32_t)a5, (uint32_t)a6, (uint32_t)a7);
+  (void)a1;
+  (void)a2;
+  (void)a3;
+  (void)a4;
+  reinterpret_cast<RealEstateZone *>(static_cast<uintptr_t>(a5) - 460u)->RealEstateZone::OnMenuEvent(a6, a7);
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_75C9E0  (binary VA: 0x75c9e0)
-// Original: sub_75C9E0
+// Original: TriggerZone::EvaluatePlayerContainment()
 // ----------------------------------------------------------------------------
 float * sub_75C9E0(int a1, int a2)
 {
-  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_75c9e0)((uint32_t)a1, (uint32_t)a2);
+  (void)a2;
+  auto *self = reinterpret_cast<TriggerZone *>(static_cast<uintptr_t>(a1));
+  auto *player = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_8F0680()));
+  if (player == nullptr)
+    return nullptr;
+
+  float radiusMod = 1.0f;
+  const char *playerTemplateStr = reinterpret_cast<const char *>(static_cast<uintptr_t>(player[102]));
+  if (*reinterpret_cast<const uint32_t *>(playerTemplateStr - 12u) != 0u)
+  {
+    const uint32_t templateObj = player[101];
+    if (templateObj != 0u && (G4_VCALL<int>(templateObj, 32) & 2) != 0)
+    {
+      const uint32_t vehicle = G4_VCALL<uint32_t>(player, 456);
+      if (vehicle != 0u)
+      {
+        const char *vehTemplateStr =
+            *reinterpret_cast<const char *const *>(static_cast<uintptr_t>(vehicle + 408u));
+        if (*reinterpret_cast<const uint32_t *>(vehTemplateStr - 12u) != 0u
+            && static_cast<uint8_t>(sub_7765C0(static_cast<int>(vehicle + 400u))) != 0u)
+          radiusMod = self->m_flyingRadiiMod;
+        else
+          radiusMod = self->m_drivingRadiiMod;
+      }
+    }
+  }
+
+  G4Vec3f playerPos;
+  VCallSret(&playerPos, player, 52);
+
+  bool isInside = false;
+  if (self->m_radius > 0.0f)
+  {
+    G4Vec3f zonePos;
+    VCallSret(&zonePos, self, 52);
+    const float dx = playerPos.x - zonePos.x;
+    const float dy = playerPos.y - zonePos.y;
+    const float dz = playerPos.z - zonePos.z;
+    const float scaledRadius = self->m_radius * radiusMod;
+    isInside = (scaledRadius * scaledRadius) >= ((dy * dy + dx * dx) + dz * dz);
+  }
+  else if (self->m_outterRadius > 0.0f)
+  {
+    G4Vec3f zonePos;
+    VCallSret(&zonePos, self, 52);
+    const float dx = playerPos.x - zonePos.x;
+    const float dy = playerPos.y - zonePos.y;
+    const float dz = playerPos.z - zonePos.z;
+    const float scaledRadius = radiusMod * self->m_outterRadius;
+    isInside = (scaledRadius * scaledRadius) >= ((dy * dy + dx * dx) + dz * dz);
+  }
+  else if (self->m_isAABB)
+  {
+    isInside =
+        playerPos.x >= self->m_worldBounds.minEdge.x && playerPos.x <= self->m_worldBounds.maxEdge.x
+        && playerPos.y >= self->m_worldBounds.minEdge.y && playerPos.y <= self->m_worldBounds.maxEdge.y
+        && playerPos.z >= self->m_worldBounds.minEdge.z && playerPos.z <= self->m_worldBounds.maxEdge.z;
+  }
+  else
+  {
+    const float *m = self->m_invTransform.m;
+    const float localX = ((m[0] * playerPos.x + m[4] * playerPos.y) + m[12]) + (m[8] * playerPos.z);
+    const float localY = ((m[1] * playerPos.x + m[5] * playerPos.y) + m[13]) + (m[9] * playerPos.z);
+    const float localZ = ((playerPos.x * m[2] + playerPos.y * m[6]) + m[14]) + (playerPos.z * m[10]);
+    isInside =
+        localX >= self->m_outerBounds.minEdge.x && localX <= self->m_outerBounds.maxEdge.x
+        && localY >= self->m_outerBounds.minEdge.y && localY <= self->m_outerBounds.maxEdge.y
+        && localZ >= self->m_outerBounds.minEdge.z && localZ <= self->m_outerBounds.maxEdge.z;
+  }
+
+  auto *playerObj = reinterpret_cast<LevelObject *>(player);
+  if (self->m_flag2B1 != isInside)
+  {
+    if (!isInside)
+    {
+      self->m_flag2B1 = false;
+      if (self->Exited(playerObj))
+      {
+        EnsureActorManagerTU09();
+        grapher::ActorManager::FireManualEvent(
+            reinterpret_cast<grapher::ActorManager::Self *>(&unk_20D5B60),
+            self->m_onExit.data,
+            reinterpret_cast<grapher::ActorContext::Self *>(&self->m_actorContext));
+
+        const int32_t exitVfxId = self->m_onExitVFXID;
+        if (sub_78CBA0(static_cast<int>(reinterpret_cast<uintptr_t>(GetVfxManagerTU09())), exitVfxId))
+        {
+          G4Vec3f zonePos;
+          VCallSret(&zonePos, self, 52);
+
+          uint32_t vfxHandle[4] = {};
+          uint32_t *sceneNodeRef = nullptr;
+          sub_7B30D0(
+              vfxHandle,
+              sub_655B00(),
+              self->m_onExitVFXID,
+              reinterpret_cast<uint32_t *>(&zonePos),
+              static_cast<int>(reinterpret_cast<uintptr_t>(self)),
+              &sceneNodeRef,
+              0);
+          if (vfxHandle[0] != 0u)
+            sub_5459F0(vfxHandle, reinterpret_cast<void *>(static_cast<uintptr_t>(vfxHandle[0] + 4u)));
+          vfxHandle[0] = 0u;
+          if (sceneNodeRef != nullptr)
+          {
+            const int32_t vbaseOffset =
+                *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(*sceneNodeRef) - 16u);
+            sub_5459C0(reinterpret_cast<uint8_t *>(sceneNodeRef) + vbaseOffset);
+          }
+        }
+      }
+      self->m_flag2B3 = true;
+      self->m_flag2B0 = false;
+      return nullptr;
+    }
+
+    if (self->m_flag2B3 && self->m_useTriggerButton)
+      dword_20D6190 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+
+    if (!self->m_useTriggerButton || self->m_flag2B2)
+    {
+      self->m_flag2B1 = true;
+      ++self->m_triggerCounter;
+      self->m_flag2B2 = false;
+      if (self->Entered(playerObj))
+      {
+        EnsureActorManagerTU09();
+        grapher::ActorManager::FireManualEvent(
+            reinterpret_cast<grapher::ActorManager::Self *>(&unk_20D5B60),
+            self->m_onEnter.data,
+            reinterpret_cast<grapher::ActorContext::Self *>(&self->m_actorContext));
+      }
+      if (self->m_count > 0 && self->m_count <= self->m_triggerCounter)
+        self->disable();
+    }
+
+    if (!self->m_flag2B0)
+      self->JustEntered(playerObj);
+  }
+
+  if (!isInside)
+    self->m_flag2B3 = true;
+  self->m_flag2B0 = isInside;
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_75D130  (binary VA: 0x75d130)
-// Original: sub_75D130
+// Original: TriggerZone::Update(int32_t)
 // ----------------------------------------------------------------------------
 char sub_75D130(float *a1, int a2)
 {
-  int v2;
-  int *v3;
-  float v4; // xmm0_4
-  int v6;
-  float v7;
-  float v8[3];
-  alignas(8) float v9[6];
+  auto *self = reinterpret_cast<TriggerZone *>(a1);
+  if (!self->TestSnapToFloor())
+    return 0;
 
-  v2 = G4_VCALL<int>(a1, 180);
-  if ( (uint8_t)v2 != 0 )
+  char result = static_cast<char>(sub_C170A0(self));
+  if (result == 0)
+    return 0;
+
+  if (self->m_visualLoadedByRange)
   {
-    v2 = sub_C170A0(a1);
-    if ( (uint8_t)v2 != 0 )
-    {
-      if ( *((uint8_t *)a1 + 709) != 0 )
-      {
-        sub_739330(v8);
-        if ( G4_VCALL<int>(a1, 168, a1) != 0 )
-          v4 = a1[179];
-        else
-          v4 = a1[178];
-        (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(v9, (uint32_t)(uintptr_t)(a1));
-        v7 = sub_521C40(v8, v9);
-        if ( (float)(v4 * v4) < v7 )
-          sub_739B70((int)(uintptr_t)(a1));
-        else
-          G4_VCALL<void>(a1, 368);
-      }
-      sub_C16F50(a1, a2);
-      if ( *((uint8_t *)a1 + 694) != 0 || (v3 = (int *)(uintptr_t)(sub_655F30()), LOBYTE(v2) = sub_631070((int)(uintptr_t)(v3)), (uint8_t)v2 == 0) )
-      {
-        v2 = *((uint32_t *)a1 + 170);
-        if ( (int32_t)(*((uint32_t *)a1 + 171)) < v2 || v2 < 0 )
-          LOBYTE(v2) = (uint8_t)(uintptr_t)(sub_75C9E0)((int)(uintptr_t)(a1), v6);
-      }
-    }
+    G4Vec3f cameraPos;
+    sub_739330(&cameraPos.x);
+    const float rangeDistance = (self->GetGlitchSceneNode() != nullptr)
+        ? self->m_visualMaxDistance
+        : self->m_visualMinDistance;
+    G4Vec3f zonePos = self->GetPosition();
+    const float distSq = static_cast<float>(sub_521C40(&cameraPos.x, &zonePos.x));
+    if ((rangeDistance * rangeDistance) < distSq)
+      sub_739B70(static_cast<int>(reinterpret_cast<uintptr_t>(self)));
+    else
+      self->LoadVisual();
   }
-  return v2;
+
+  sub_C16F50(self, a2);
+  if (self->m_isAvailableDuringMission || !(result = sub_631070(sub_655F30()) ? 1 : 0))
+  {
+    result = static_cast<char>(self->m_count);
+    if (self->m_triggerCounter < self->m_count || self->m_count < 0)
+      result = static_cast<char>(reinterpret_cast<uintptr_t>(
+          sub_75C9E0(static_cast<int>(reinterpret_cast<uintptr_t>(self)), 0)));
+  }
+  return result;
 }
 
 // ----------------------------------------------------------------------------
@@ -1783,96 +2061,85 @@ char sub_75D280(const void *a1_ptr, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_75D490  (binary VA: 0x75d490)
-// Original: sub_75D490
+// Original: MissionZone::Update(int32_t)
 // ----------------------------------------------------------------------------
 char sub_75D490(float *a1, int a2)
 {
-  int v2;
-  int *v3;
-  float v4; // xmm0_4
-  int v6;
-  float v7;
-  float v8[3];
-  alignas(8) float v9[6];
+  auto *self = reinterpret_cast<MissionZone *>(a1);
+  if (!self->TestSnapToFloor())
+    return 0;
 
-  v2 = G4_VCALL<int>(a1, 180);
-  if ( (uint8_t)v2 != 0 )
+  char result = static_cast<char>(sub_C170A0(self));
+  if (result == 0)
+    return 0;
+
+  if (self->m_visualLoadedByRange)
   {
-    v2 = sub_C170A0(a1);
-    if ( (uint8_t)v2 != 0 )
-    {
-      if ( *((uint8_t *)a1 + 709) != 0 )
-      {
-        sub_739330(v8);
-        if ( G4_VCALL<int>(a1, 168, a1) != 0 )
-          v4 = a1[179];
-        else
-          v4 = a1[178];
-        (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(v9, (uint32_t)(uintptr_t)(a1));
-        v7 = sub_521C40(v8, v9);
-        if ( (float)(v4 * v4) < v7 )
-          sub_739B70((int)(uintptr_t)(a1));
-        else
-          G4_VCALL<void>(a1, 368);
-      }
-      sub_C16F50(a1, a2);
-      if ( *((uint8_t *)a1 + 694) != 0 || (v3 = (int *)(uintptr_t)(sub_655F30()), LOBYTE(v2) = sub_631070((int)(uintptr_t)(v3)), (uint8_t)v2 == 0) )
-      {
-        v2 = *((uint32_t *)a1 + 170);
-        if ( (int32_t)(*((uint32_t *)a1 + 171)) < v2 || v2 < 0 )
-          LOBYTE(v2) = (uint8_t)(uintptr_t)(sub_75C9E0)((int)(uintptr_t)(a1), v6);
-      }
-    }
+    G4Vec3f cameraPos;
+    sub_739330(&cameraPos.x);
+    const float rangeDistance = (self->GetGlitchSceneNode() != nullptr)
+        ? self->m_visualMaxDistance
+        : self->m_visualMinDistance;
+    G4Vec3f zonePos = self->GetPosition();
+    const float distSq = static_cast<float>(sub_521C40(&cameraPos.x, &zonePos.x));
+    if ((rangeDistance * rangeDistance) < distSq)
+      sub_739B70(static_cast<int>(reinterpret_cast<uintptr_t>(self)));
+    else
+      self->LoadVisual();
   }
-  return v2;
+
+  sub_C16F50(self, a2);
+  if (self->m_isAvailableDuringMission || !(result = sub_631070(sub_655F30()) ? 1 : 0))
+  {
+    result = static_cast<char>(self->m_count);
+    if (self->m_triggerCounter < self->m_count || self->m_count < 0)
+      result = static_cast<char>(reinterpret_cast<uintptr_t>(
+          sub_75C9E0(static_cast<int>(reinterpret_cast<uintptr_t>(self)), 0)));
+  }
+  return result;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_75D5E0  (binary VA: 0x75d5e0)
-// Original: sub_75D5E0
+// Original: LocationZone::Update(int32_t)
 // ----------------------------------------------------------------------------
 char sub_75D5E0(float *a1, int a2)
 {
-  int v2;
-  int *v3;
-  float v4; // xmm0_4
-  int v6;
-  float v7;
-  float v8[3];
-  alignas(8) float v9[6];
+  auto *self = reinterpret_cast<LocationZone *>(a1);
+  if (static_cast<uint8_t>(sub_C170A0(self)) == 0)
+    self->enable();
 
-  if ( (uint8_t)sub_C170A0(a1) == 0 )
-    G4_VCALL<void>(a1, 100);
-  v2 = G4_VCALL<int>(a1, 180);
-  if ( (uint8_t)v2 != 0 )
+  if (!self->TestSnapToFloor())
+    return 0;
+
+  char result = static_cast<char>(sub_C170A0(self));
+  if (result == 0)
+    return 0;
+
+  if (self->m_visualLoadedByRange)
   {
-    v2 = sub_C170A0(a1);
-    if ( (uint8_t)v2 != 0 )
-    {
-      if ( *((uint8_t *)a1 + 709) != 0 )
-      {
-        sub_739330(v8);
-        if ( G4_VCALL<int>(a1, 168, a1) != 0 )
-          v4 = a1[179];
-        else
-          v4 = a1[178];
-        (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(v9, (uint32_t)(uintptr_t)(a1));
-        v7 = sub_521C40(v8, v9);
-        if ( (float)(v4 * v4) < v7 )
-          sub_739B70((int)(uintptr_t)(a1));
-        else
-          G4_VCALL<void>(a1, 368);
-      }
-      sub_C16F50(a1, a2);
-      if ( *((uint8_t *)a1 + 694) != 0 || (v3 = (int *)(uintptr_t)(sub_655F30()), LOBYTE(v2) = sub_631070((int)(uintptr_t)(v3)), (uint8_t)v2 == 0) )
-      {
-        v2 = *((uint32_t *)a1 + 170);
-        if ( (int32_t)(*((uint32_t *)a1 + 171)) < v2 || v2 < 0 )
-          LOBYTE(v2) = (uint8_t)(uintptr_t)(sub_75C9E0)((int)(uintptr_t)(a1), v6);
-      }
-    }
+    G4Vec3f cameraPos;
+    sub_739330(&cameraPos.x);
+    const float rangeDistance = (self->GetGlitchSceneNode() != nullptr)
+        ? self->m_visualMaxDistance
+        : self->m_visualMinDistance;
+    G4Vec3f zonePos = self->GetPosition();
+    const float distSq = static_cast<float>(sub_521C40(&cameraPos.x, &zonePos.x));
+    if ((rangeDistance * rangeDistance) < distSq)
+      sub_739B70(static_cast<int>(reinterpret_cast<uintptr_t>(self)));
+    else
+      self->LoadVisual();
   }
-  return v2;
+
+  sub_C16F50(self, a2);
+  if (self->m_isAvailableDuringMission || !(result = sub_631070(sub_655F30()) ? 1 : 0))
+  {
+    result = static_cast<char>(self->m_count);
+    if (self->m_triggerCounter < self->m_count || self->m_count < 0)
+      result = static_cast<char>(reinterpret_cast<uintptr_t>(
+          sub_75C9E0(static_cast<int>(reinterpret_cast<uintptr_t>(self)), 0)));
+  }
+  return result;
 }
 
 // ----------------------------------------------------------------------------

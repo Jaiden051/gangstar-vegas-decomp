@@ -4,6 +4,7 @@
 #include "Game/CoreStates/Wave30GlfSubclasses.h"
 #include "GlitchColladaLegacyDecls.h"
 #include "GlitchSceneLegacyDecls.h"
+#include "GlitchVideoLegacyDecls.h"
 #include "gaia/GaiaLegacyDecls.h"
 #include "savemanager/SaveManagerTypes.h"
 #include "Game/Navigation/NavMeshManager.h"
@@ -15,50 +16,140 @@
 #include "Game/Physics/PhysicsStates.h"
 #include "Game/Physics/PhysicsContextAndStateInfo.h"
 #include "Game/Navigation/TU08_NavMeshAndPlayerProfile.h"
+#include <cmath>
+#include <cstdlib>
+#include <cstring>
 #include <new>
 
+int sub_4EBE40(int a1);
+extern const uint8_t g4_ro_1cab058[7] __asm__("_ZN6glitch5video6detail30SVertexAttributeTypeInspection13ValueTypeSizeE");
 
+namespace {
 
-// recovered bodies (sources/Recovered)
+inline void *W3eNavToObjPtr(void *p) { return p; }
+inline void *W3eNavToObjPtr(const void *p) { return const_cast<void *>(p); }
+inline void *W3eNavToObjPtr(uintptr_t p) { return reinterpret_cast<void *>(p); }
+inline void *W3eNavToObjPtr(int32_t p) { return reinterpret_cast<void *>(static_cast<uintptr_t>(static_cast<uint32_t>(p))); }
 
+template <typename OutT, typename ObjT, typename... Args>
+inline void VCallSret(OutT *out, ObjT obj, size_t byteOffset, Args... args)
+{
+    void *objPtr = W3eNavToObjPtr(obj);
+    void **vtable = *reinterpret_cast<void ***>(objPtr);
+    auto fn = reinterpret_cast<void (*)(OutT *, void *, Args...)>(
+        reinterpret_cast<uintptr_t>(vtable[byteOffset / sizeof(void *)]));
+    fn(out, objPtr, args...);
+}
 
-// recovered bodies (sources/Recovered)
+struct W3eNavW3Edge {
+    G4Vec3f  midpoint; // +0x00..+0x0b
+    uint16_t triA;     // +0x0c
+    uint16_t triB;     // +0x0e
+    uint16_t vertA;    // +0x10
+    uint16_t vertB;    // +0x12
+};
+static_assert(sizeof(W3eNavW3Edge) == 20, "W3eNavW3Edge size mismatch");
 
+struct W3eNavW3MemoryStreamRaw {
+    void    *vtable;      // +0x00
+    uint32_t words04[5];  // +0x04..+0x17
+    uint8_t  filePos[12]; // +0x18..+0x23 (glf::IOStream::FilePosition)
+    void    *buffer;      // +0x24
+};
+static_assert(offsetof(W3eNavW3MemoryStreamRaw, filePos) == 0x18, "W3eNavW3MemoryStreamRaw::filePos");
+static_assert(offsetof(W3eNavW3MemoryStreamRaw, buffer) == 0x24, "W3eNavW3MemoryStreamRaw::buffer");
 
+inline void ReleaseGlitchDirectRef(uint32_t *ptr)
+{
+    if (ptr != nullptr && __sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(ptr) + 1, -1) == 1)
+    {
+        G4_VCALL<void>(ptr, 8);
+        G4_VCALL<void>(ptr, 4);
+    }
+}
 
+inline void ReleaseGlitchVbaseRef(uint32_t *ptr)
+{
+    if (ptr == nullptr)
+        return;
+    const int32_t vbaseOffset = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(*ptr) - 16u);
+    auto *refBase = reinterpret_cast<volatile int32_t *>(reinterpret_cast<uint8_t *>(ptr) + vbaseOffset);
+    if (__sync_fetch_and_add(refBase + 1, -1) == 1)
+    {
+        G4_VCALL<void>(const_cast<int32_t *>(refBase), 8);
+        G4_VCALL<void>(const_cast<int32_t *>(refBase), 4);
+    }
+}
 
+inline void AddRefGlitchVbaseRef(uint32_t *ptr)
+{
+    if (ptr == nullptr)
+        return;
+    const int32_t vbaseOffset = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(*ptr) - 16u);
+    auto *refBase = reinterpret_cast<volatile int32_t *>(reinterpret_cast<uint8_t *>(ptr) + vbaseOffset);
+    __sync_add_and_fetch(refBase + 1, 1);
+}
 
+inline uint32_t *GetSpawnManagerNav()
+{
+    if (byte_20D5C00 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5C00)) != 0)
+    {
+        sub_76C650(static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D5C20)));
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5C00));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_76F420), &dword_20D5C20, &unk_20D1280);
+    }
+    return (byte_20D5C24 == 0) ? reinterpret_cast<uint32_t *>(&dword_20D5C20) : nullptr;
+}
 
+inline bool ReconstructNavPath(
+    NavMeshPathFindingNode *goalNode,
+    G4VectorRaw &outPath,
+    uint32_t *outTotalCost)
+{
+    *outTotalCost = *reinterpret_cast<const uint32_t *>(&goalNode->m_hCost);
 
+    NavMeshPathFindingNode *cur = goalNode;
+    while (cur != nullptr)
+    {
+        auto *finish = static_cast<NavMeshPathFindingNode **>(outPath.m_finish);
+        if (finish == static_cast<NavMeshPathFindingNode **>(outPath.m_endOfStorage))
+        {
+            g4_std::vector_NavMeshPathFindingNode_d304ec::M_insert_aux(
+                static_cast<int>(reinterpret_cast<uintptr_t>(&outPath)),
+                reinterpret_cast<char *>(finish),
+                reinterpret_cast<int *>(&cur));
+        }
+        else
+        {
+            if (finish != nullptr)
+            {
+                *finish = cur;
+                finish = static_cast<NavMeshPathFindingNode **>(outPath.m_finish);
+            }
+            outPath.m_finish = finish + 1;
+        }
+        cur = reinterpret_cast<NavMeshPathFindingNode *>(static_cast<uintptr_t>(cur->m_nodeField04));
+    }
 
+    auto *begin = static_cast<NavMeshPathFindingNode **>(outPath.m_start);
+    auto *end = static_cast<NavMeshPathFindingNode **>(outPath.m_finish);
+    if (begin != end)
+    {
+        auto *lo = begin;
+        auto *hi = end - 1;
+        while (lo < hi)
+        {
+            NavMeshPathFindingNode *tmp = *lo;
+            *lo = *hi;
+            *hi = tmp;
+            ++lo;
+            --hi;
+        }
+    }
+    return begin != end;
+}
 
-
-// recovered bodies (sources/Recovered)
-
-// recovered bodies (sources/Recovered)
-
-
-
-// recovered bodies (sources/Recovered)
-
-
-// recovered bodies (sources/Recovered)
-
-// recovered bodies (sources/Recovered)
-
-// recovered bodies (sources/Recovered)
-
-// recovered bodies (sources/Recovered)
-
-// recovered from x86 (sources/Recovered)
-
-extern "C" void g4r_6dee80(void);
-extern "C" void g4r_6f1470(void);
-extern "C" void g4r_6f1650(void);
-extern "C" void g4r_6fabe0(void);
-extern "C" void g4r_6fb870(void);
-extern "C" void g4r_704440(void);
-extern "C" void g4r_70ed00(void);
+} // namespace
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D3D20  (binary VA: 0x6d3d20)
@@ -72,91 +163,84 @@ uint32_t * sub_6D3D20(uint32_t *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D3D40  (binary VA: 0x6d3d40)
-// Original: sub_6D3D40
+// Original: NavMeshPathFindingNode::GetPosition
 // ----------------------------------------------------------------------------
 int sub_6D3D40(int a1)
 {
-  return a1 + 40;
+  auto *node = reinterpret_cast<NavMeshPathFindingNode *>(static_cast<uintptr_t>(a1));
+  return static_cast<int>(reinterpret_cast<uintptr_t>(&node->m_position));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D3D50  (binary VA: 0x6d3d50)
-// Original: sub_6D3D50
+// Original: NavMeshPathFindingNode::GetFlags
 // ----------------------------------------------------------------------------
 int sub_6D3D50(int a1)
 {
-  return *(uint16_t *)(a1 + 34) & 0x7FFF;
+  auto *node = reinterpret_cast<const NavMeshPathFindingNode *>(static_cast<uintptr_t>(a1));
+  return node->m_flags22 & 0x7FFFu;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D3D60  (binary VA: 0x6d3d60)
-// Original: sub_6D3D60
+// Original: NavMeshPathFindingNode::GetFlag
 // ----------------------------------------------------------------------------
 bool sub_6D3D60(int a1, uint16_t a2)
 {
-  return (*(uint16_t *)(a1 + 34) & 0x7FFF & a2) != 0;
+  auto *node = reinterpret_cast<const NavMeshPathFindingNode *>(static_cast<uintptr_t>(a1));
+  return (node->m_flags22 & 0x7FFFu & a2) != 0u;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D3D80  (binary VA: 0x6d3d80)
-// Original: sub_6D3D80
+// Original: NavMeshPathFindingNode::SetFlag
 // ----------------------------------------------------------------------------
 int sub_6D3D80(int a1, int16_t a2, char a3)
 {
-  int result;
-  int16_t v4; // si
-  int16_t v5;
-  int16_t v6;
-  int16_t v7;
-  int16_t v8;
-
-  result = a1;
-  if ( a3 != 0 )
-  {
-    v7 = *(uint16_t *)(a1 + 34);
-    v8 = v7 | a2;
-    v5 = v7 & 0x8000;
-    v6 = v8 & 0x7FFF;
-  }
-  else
-  {
-    v4 = *(uint16_t *)(a1 + 34);
-    v5 = v4 & 0x8000;
-    v6 = v4 & 0x7FFF & ~a2;
-  }
-  *(uint16_t *)(a1 + 34) = v6 | v5;
-  return result;
+  auto *node = reinterpret_cast<NavMeshPathFindingNode *>(static_cast<uintptr_t>(a1));
+  const uint16_t prevFlags = node->m_flags22;
+  const uint16_t highBit = prevFlags & 0x8000u;
+  const uint16_t mask = static_cast<uint16_t>(a2);
+  const uint16_t lowBits = (a3 != 0)
+      ? static_cast<uint16_t>((prevFlags | mask) & 0x7FFFu)
+      : static_cast<uint16_t>(prevFlags & 0x7FFFu & ~mask);
+  node->m_flags22 = static_cast<uint16_t>(lowBits | highBit);
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D3DD0  (binary VA: 0x6d3dd0)
-// Original: sub_6D3DD0
+// Original: NavMeshPathFindingNode::SetFlags
 // ----------------------------------------------------------------------------
 int16_t sub_6D3DD0(int a1, int16_t a2, int16_t a3)
 {
-  int16_t result;
-
-  result = *(uint16_t *)(a1 + 34) & 0x7FFF & ~a2 | a2 & a3 & 0x7FFF;
-  *(uint16_t *)(a1 + 34) = result | *(uint16_t *)(a1 + 34) & 0x8000;
-  return result;
+  auto *node = reinterpret_cast<NavMeshPathFindingNode *>(static_cast<uintptr_t>(a1));
+  const uint16_t prevFlags = node->m_flags22;
+  const uint16_t mask = static_cast<uint16_t>(a2);
+  const uint16_t value = static_cast<uint16_t>(a3);
+  const uint16_t updatedLow = static_cast<uint16_t>((prevFlags & 0x7FFFu & ~mask) | (mask & value & 0x7FFFu));
+  node->m_flags22 = static_cast<uint16_t>(updatedLow | (prevFlags & 0x8000u));
+  return static_cast<int16_t>(updatedLow);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D3E20  (binary VA: 0x6d3e20)
-// Original: sub_6D3E20
+// Original: NavMeshPathFindingNode::GetNumNeighbors
 // ----------------------------------------------------------------------------
 int sub_6D3E20(int a1)
 {
-  return *(uint8_t *)(a1 + 36);
+  auto *node = reinterpret_cast<const NavMeshPathFindingNode *>(static_cast<uintptr_t>(a1));
+  return node->m_neighborCount24;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D3E30  (binary VA: 0x6d3e30)
-// Original: sub_6D3E30
+// Original: NavMeshPathFindingNode::GetNeighborId
 // ----------------------------------------------------------------------------
 int sub_6D3E30(int a1, int a2)
 {
-  return *(uint16_t *)(a1 + 2 * a2 + 16);
+  auto *node = reinterpret_cast<const NavMeshPathFindingNode *>(static_cast<uintptr_t>(a1));
+  return node->m_neighborIds[a2];
 }
 
 // ----------------------------------------------------------------------------
@@ -182,39 +266,31 @@ double * sub_6D3E60(double *a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D3EA0  (binary VA: 0x6d3ea0)
-// Original: sub_6D3EA0
+// Original: WaypointPathFindingEdge::GetLine2d
 // ----------------------------------------------------------------------------
 uint32_t * sub_6D3EA0(uint32_t *a1, int a2)
 {
-  int *v3;
-  uint32_t *v4;
-  int v5;
-  int v6;
-  int v7;
-
-  v3 = *(int **)(a2 + 32);
-  v4 = *(uint32_t **)(a2 + 28);
-  v5 = v3[1];
-  v6 = v4[1];
-  v7 = *v3;
-  *a1 = *v4;
-  a1[1] = v6;
-  a1[2] = v7;
-  a1[3] = v5;
+  auto *edge = reinterpret_cast<const WaypointPathFindingEdge *>(static_cast<uintptr_t>(a2));
+  auto *outLine = reinterpret_cast<G4Line2Df *>(a1);
+  outLine->m_startX = edge->m_startPos->x;
+  outLine->m_startY = edge->m_startPos->y;
+  outLine->m_endX = edge->m_endPos->x;
+  outLine->m_endY = edge->m_endPos->y;
   return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D3EE0  (binary VA: 0x6d3ee0)
-// Original: sub_6D3EE0
+// Original: WaypointPathFindingEdge::GetNeighborIdx
 // ----------------------------------------------------------------------------
 int sub_6D3EE0(uint32_t *a1, int a2)
 {
-  int i;
-
-  for ( i = 0; i < G4_VCALL<int>(a1, 12, 1); ++i )
+  auto *edge = reinterpret_cast<const WaypointPathFindingEdge *>(a1);
+  auto *entries = static_cast<const uint32_t *>(edge->m_neighbors.m_start);
+  const int count = G4_VCALL<int>(a1, 12, 1);
+  for (int i = 0; i < count; ++i)
   {
-    if ( *(uint32_t *)(a1[4] + 8 * i) == a2 )
+    if (entries[2 * i] == static_cast<uint32_t>(a2))
       return i;
   }
   return -1;
@@ -222,25 +298,29 @@ int sub_6D3EE0(uint32_t *a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D3F30  (binary VA: 0x6d3f30)
-// Original: sub_6D3F30
+// Original: WaypointPathFindingEdge::GetNumNeighbors
 // ----------------------------------------------------------------------------
 int sub_6D3F30(int a1)
 {
-  return ((int32_t)(*(uint32_t *)(a1 + 20) - *(uint32_t *)(a1 + 16))) >> 3;
+  auto *edge = reinterpret_cast<const WaypointPathFindingEdge *>(static_cast<uintptr_t>(a1));
+  const uintptr_t beginAddr = reinterpret_cast<uintptr_t>(edge->m_neighbors.m_start);
+  const uintptr_t endAddr = reinterpret_cast<uintptr_t>(edge->m_neighbors.m_finish);
+  return static_cast<int32_t>(endAddr - beginAddr) >> 3;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D3F40  (binary VA: 0x6d3f40)
-// Original: sub_6D3F40
+// Original: WaypointPathFindingEdge::GetNeighbor
 // ----------------------------------------------------------------------------
 int sub_6D3F40(uint32_t *a1, int a2)
 {
-  int v2;
-
-  v2 = 0;
-  if ( a2 >= 0 && a2 < G4_VCALL<int>(a1, 12, 1) )
-    return *(uint32_t *)(a1[4] + 8 * a2);
-  return v2;
+  if (a2 >= 0 && a2 < G4_VCALL<int>(a1, 12, 1))
+  {
+    auto *edge = reinterpret_cast<const WaypointPathFindingEdge *>(a1);
+    auto *entries = static_cast<const uint32_t *>(edge->m_neighbors.m_start);
+    return static_cast<int>(entries[2 * a2]);
+  }
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -313,23 +393,19 @@ void sub_6D4C70(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D5120  (binary VA: 0x6d5120)
-// Original: sub_6D5120
+// Original: NavMeshPathFindingNode::AddNeighbor
 // ----------------------------------------------------------------------------
 int sub_6D5120(void *a1_raw, int16_t a2)
 {
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  int result;
-  uint8_t v3;
-
-  result = 0;
-  v3 = *(uint8_t *)(a1 + 36);
-  if ( v3 <= 2u )
+  auto *node = static_cast<NavMeshPathFindingNode *>(a1_raw);
+  const uint8_t count = node->m_neighborCount24;
+  if (count <= 2u)
   {
-    *(uint16_t *)(a1 + 2 * v3 + 16) = a2;
-    *(uint8_t *)(a1 + 36) = v3 + 1;
+    node->m_neighborIds[count] = static_cast<uint16_t>(a2);
+    node->m_neighborCount24 = static_cast<uint8_t>(count + 1u);
     return 1;
   }
-  return result;
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -680,11 +756,172 @@ int sub_6DEDD0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_6DEE80  (binary VA: 0x6dee80)
-// Original: sub_6DEE80
+// Original: NavMesh::AddSubMeshTriangles(const PrimitiveStream *, int32_t surfaceFlags, int32_t baseVertex)
 // ----------------------------------------------------------------------------
 int sub_6DEE80(int a1, uint32_t *a2, int a3, int a4)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_6dee80)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
+  auto *navMesh = reinterpret_cast<NavMesh *>(static_cast<uintptr_t>(a1));
+  const uint32_t indexCount = a2[2];
+  const auto *indexBuf = reinterpret_cast<const uint8_t *>(
+      static_cast<uintptr_t>(a2[1] + *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(a2[0] + 12u))));
+  if (indexCount == 0u)
+    return 1;
+
+  for (uint32_t triBase = 0u; triBase < indexCount; triBase += 3u)
+  {
+    auto *verts = static_cast<G4Vec3f *>(navMesh->m_vec04.m_start);
+    const uint32_t vertCount =
+        static_cast<uint32_t>(static_cast<G4Vec3f *>(navMesh->m_vec04.m_finish) - verts);
+
+    int32_t triVerts[3];
+    for (int corner = 0; corner < 3; ++corner)
+    {
+      const uint16_t rawIdx = *reinterpret_cast<const uint16_t *>(indexBuf + 2u * (triBase + static_cast<uint32_t>(corner)));
+      int32_t vIdx = a4 + static_cast<int32_t>(rawIdx);
+      triVerts[corner] = vIdx;
+      if (static_cast<uint32_t>(vIdx) >= vertCount)
+        return 0;
+
+      if (vIdx > 0)
+      {
+        const G4Vec3f &target = verts[vIdx];
+        for (int32_t prev = 0; prev < vIdx; ++prev)
+        {
+          const G4Vec3f &cand = verts[prev];
+          if (cand.x <= target.x + 0.0001f && cand.x >= target.x - 0.0001f
+              && cand.y <= target.y + 0.0001f && cand.y >= target.y - 0.0001f
+              && cand.z <= target.z + 0.0001f && cand.z >= target.z - 0.0001f)
+          {
+            triVerts[corner] = prev;
+            break;
+          }
+        }
+      }
+    }
+
+    const G4Vec3f &p0 = verts[triVerts[0]];
+    const G4Vec3f &p1 = verts[triVerts[1]];
+    const G4Vec3f &p2 = verts[triVerts[2]];
+    if (&p0 == &p1 || &p0 == &p2 || &p1 == &p2)
+      continue;
+
+    const uint16_t i0 = static_cast<uint16_t>(triVerts[0]);
+    const uint16_t i1 = static_cast<uint16_t>(triVerts[1]);
+    const uint16_t i2 = static_cast<uint16_t>(triVerts[2]);
+
+    W3eNavW3Edge triEdges[3] = {
+      { { 0.0f, 0.0f, 0.0f }, 0xFFFFu, 0xFFFFu, 0u, 0u },
+      { { 0.0f, 0.0f, 0.0f }, 0xFFFFu, 0xFFFFu, 0u, 0u },
+      { { 0.0f, 0.0f, 0.0f }, 0xFFFFu, 0xFFFFu, 0u, 0u },
+    };
+
+    if (p1.x > p0.x && p1.y > p0.y && p1.z > p0.z)
+    {
+      triEdges[0].vertA = i0;
+      triEdges[0].vertB = i1;
+    }
+    else
+    {
+      triEdges[0].vertA = i1;
+      triEdges[0].vertB = i0;
+    }
+
+    if (p2.x > p1.x && p2.y > p1.y && p2.z > p1.z)
+    {
+      triEdges[1].vertA = i1;
+      triEdges[1].vertB = i2;
+    }
+    else
+    {
+      triEdges[1].vertA = i2;
+      triEdges[1].vertB = i1;
+    }
+
+    if (p0.x > p2.x && p0.y > p2.y && p0.z > p2.z)
+    {
+      triEdges[2].vertA = i2;
+      triEdges[2].vertB = i0;
+    }
+    else
+    {
+      triEdges[2].vertA = i0;
+      triEdges[2].vertB = i2;
+    }
+
+    const uint16_t triIdx = navMesh->m_count18;
+    if (triIdx == 0xFFFFu)
+      return 0;
+
+    NavMeshPathFindingNode *node = &navMesh->m_nodes[triIdx];
+    navMesh->m_count18 = static_cast<uint16_t>(triIdx + 1u);
+    node->SetFlag(a3, true);
+
+    const float e2x = p2.x - p0.x;
+    const float e2y = p2.y - p0.y;
+    const float e2z = p2.z - p0.z;
+    const float e1x = p1.x - p0.x;
+    const float e1y = p1.y - p0.y;
+    const float e1z = p1.z - p0.z;
+    const int32_t crossZScaled = 4 * std::abs(static_cast<int32_t>(e1x * e2y - e1y * e2x));
+    if (crossZScaled < std::abs(static_cast<int32_t>(e1y * e2z - e2y * e1z))
+        || crossZScaled < std::abs(static_cast<int32_t>(e2x * e1z - e1x * e2z)))
+    {
+      const float maxZ = std::fmax(std::fmax(p0.z, p1.z), p2.z);
+      const float minZ = std::fmin(std::fmin(p1.z, p0.z), p2.z);
+      const float heightDelta = static_cast<float>(std::abs(static_cast<int32_t>(maxZ - minZ)));
+      if (heightDelta >= 180.0f)
+        node->SetFlag(1, true);
+      else if (heightDelta >= 90.0f)
+        node->SetFlag(2, true);
+      else if (heightDelta < 45.0f)
+        node->SetFlag(8, true);
+      else
+        node->SetFlag(4, true);
+    }
+
+    node->m_neighborIds[3] = i0;
+    node->m_neighborIds[4] = i1;
+    node->m_neighborIds[5] = i2;
+
+    node->m_position.x = (node->m_position.x + p0.x + p1.x + p2.x) * 0.33333334f;
+    node->m_position.y = (node->m_position.y + p0.y + p1.y + p2.y) * 0.33333334f;
+    node->m_position.z = (node->m_position.z + p0.z + p1.z + p2.z) * 0.33333334f;
+
+    auto *edgeTable = static_cast<W3eNavW3Edge *>(navMesh->m_array10);
+    for (int edgeIdx = 0; edgeIdx < 3; ++edgeIdx)
+    {
+      W3eNavW3Edge &edge = triEdges[edgeIdx];
+      const G4Vec3f &va = verts[edge.vertA];
+      const G4Vec3f &vb = verts[edge.vertB];
+      edge.midpoint.x = (vb.x + va.x) * 0.5f;
+      edge.midpoint.y = (vb.y + va.y) * 0.5f;
+      edge.midpoint.z = (vb.z + va.z) * 0.5f;
+
+      bool matchedExisting = false;
+      for (uint16_t k = 0u; k < navMesh->m_count1A; ++k)
+      {
+        if (edgeTable[k].midpoint.x == edge.midpoint.x
+            && edgeTable[k].midpoint.y == edge.midpoint.y
+            && edgeTable[k].midpoint.z == edge.midpoint.z)
+        {
+          edgeTable[k].triB = triIdx;
+          matchedExisting = true;
+          break;
+        }
+      }
+
+      if (!matchedExisting)
+      {
+        edge.triA = triIdx;
+        const uint16_t slot = navMesh->m_count1A;
+        if (slot == 0xFFFFu)
+          return 0;
+        navMesh->m_count1A = static_cast<uint16_t>(slot + 1u);
+        edgeTable[slot] = edge;
+      }
+    }
+  }
+  return 1;
 }
 
 // ----------------------------------------------------------------------------
@@ -2050,12 +2287,21 @@ long double sub_6E3D10(int a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_6F1470  (binary VA: 0x6f1470)
-// Original: sub_6F1470
+// Original: NavMeshPathFindingNode::DebugDraw(int32_t flagMask, float zOffset)
 // ----------------------------------------------------------------------------
 int sub_6F1470(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10)
 {
-  // the lift lost track of this frame (locals read as arguments): use the recovered body
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_6f1470)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
+  (void)a4; (void)a5; (void)a6; (void)a7; (void)a8; (void)a9; (void)a10;
+  auto *node = reinterpret_cast<NavMeshPathFindingNode *>(static_cast<uintptr_t>(a1));
+  const int32_t flags = node->GetFlags();
+  if ((a2 & flags) == 0)
+    return flags;
+
+  float zOffset = 0.0f;
+  std::memcpy(&zOffset, &a3, sizeof(float));
+  float offsetVec[3] = { 0.0f, 0.0f, zOffset };
+  int32_t color = node->IsObstructed() ? -2130771968 : -2130739072; // 0x80FF0000 : 0x80FF8080
+  return static_cast<int>(reinterpret_cast<uintptr_t>(sub_6DDF30(a1, offsetVec, &color)));
 }
 
 // ----------------------------------------------------------------------------
@@ -2106,11 +2352,52 @@ unsigned int sub_6F1510(uint32_t *a1, float a2, float *a3)
 
 // ----------------------------------------------------------------------------
 // Function: sub_6F1650  (binary VA: 0x6f1650)
-// Original: sub_6F1650
+// Original: NavMeshPathFindingNode::DebugDrawWithNeighbors(float zOffset, bool drawNeighbors, int32_t flagMask)
 // ----------------------------------------------------------------------------
 int sub_6F1650(uint8_t *a1, int a2, char a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_6f1650)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
+  (void)a5; (void)a6; (void)a7; (void)a8; (void)a9; (void)a10; (void)a11;
+  (void)a12; (void)a13; (void)a14; (void)a15; (void)a16; (void)a17; (void)a18; (void)a19;
+
+  auto *node = reinterpret_cast<NavMeshPathFindingNode *>(a1);
+  int result = node->GetFlags();
+  if ((result & a4) == 0)
+    return result;
+
+  float zOffset = 0.0f;
+  std::memcpy(&zOffset, &a2, sizeof(float));
+  float offsetVec[3] = { 0.0f, 0.0f, zOffset };
+  int32_t color = (a3 != 0) ? 0x00FFFF00 : static_cast<int32_t>(0x80FF8080u);
+  if (node->IsObstructed())
+    color = static_cast<int32_t>(0x80FF0000u);
+
+  result = static_cast<int>(reinterpret_cast<uintptr_t>(
+      sub_6DDF30(static_cast<int>(reinterpret_cast<uintptr_t>(node)), offsetVec, &color)));
+
+  if (a3 != 0)
+  {
+    const uint32_t meshSlot = static_cast<uint32_t>(a1[35] >> 7);
+    NavMeshManager *mgr = NavMeshManager::GetInstance();
+    auto *pfObj = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(mgr->m_field20[2u * meshSlot + 2u]));
+    auto *navMesh = *reinterpret_cast<NavMesh **>(pfObj + 112u);
+    result = static_cast<int>(reinterpret_cast<uintptr_t>(navMesh));
+
+    const uint8_t neighborCount = node->m_neighborCount24;
+    for (int i = 0; i < static_cast<int>(neighborCount); ++i)
+    {
+      NavMeshPathFindingNode *neighbor = &navMesh->m_nodes[node->m_neighborIds[i]];
+      if ((neighbor->GetFlags() & a4) != 0)
+      {
+        float nbrOffset[3] = { 0.0f, 0.0f, zOffset };
+        int32_t nbrColor = neighbor->IsObstructed()
+            ? static_cast<int32_t>(0x80FF0000u)
+            : static_cast<int32_t>(0x80FF8080u);
+        sub_6DDF30(static_cast<int>(reinterpret_cast<uintptr_t>(neighbor)), nbrOffset, &nbrColor);
+      }
+      result = static_cast<int>(node->m_neighborCount24);
+    }
+  }
+  return result;
 }
 
 // ----------------------------------------------------------------------------
@@ -2499,20 +2786,413 @@ LABEL_49:
 
 // ----------------------------------------------------------------------------
 // Function: sub_6FABE0  (binary VA: 0x6fabe0)
-// Original: sub_6FABE0
+// Original: NavMesh::LoadFromSceneNode(glitch::scene::ISceneNode **)
 // ----------------------------------------------------------------------------
 int sub_6FABE0(int a1, glitch::scene::ISceneNode::Self **a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_6fabe0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
+  auto *navMesh = reinterpret_cast<NavMesh *>(static_cast<uintptr_t>(a1));
+
+  G4VectorRaw meshNodes = { nullptr, nullptr, nullptr };
+  glitch::scene::ISceneNode::getSceneNodesFromType(
+      *a2,
+      reinterpret_cast<uint32_t *>(0x6D656164u),
+      static_cast<int>(reinterpret_cast<uintptr_t>(&meshNodes)));
+
+  constexpr uint32_t kMaxNavEntries = 0xFFFFu;
+  auto *edgeArray = reinterpret_cast<W3eNavW3Edge *>(
+      static_cast<uintptr_t>(sub_4EBC30(kMaxNavEntries * sizeof(W3eNavW3Edge), 1)));
+  for (uint32_t i = 0u; i < kMaxNavEntries; ++i)
+  {
+    edgeArray[i].midpoint = { 0.0f, 0.0f, 0.0f };
+    edgeArray[i].triA = 0xFFFFu;
+    edgeArray[i].triB = 0xFFFFu;
+  }
+  navMesh->m_array10 = edgeArray;
+
+  auto *nodeBlock = reinterpret_cast<uint32_t *>(
+      static_cast<uintptr_t>(sub_4EBC30(sizeof(uint32_t) + kMaxNavEntries * sizeof(NavMeshPathFindingNode), 1)));
+  *nodeBlock = kMaxNavEntries;
+  auto *nodes = reinterpret_cast<NavMeshPathFindingNode *>(nodeBlock + 1);
+  for (uint32_t i = 0u; i < kMaxNavEntries; ++i)
+    ::new (&nodes[i]) NavMeshPathFindingNode();
+  navMesh->m_nodes = nodes;
+
+  auto **nodeBegin = static_cast<uint32_t **>(meshNodes.m_start);
+  auto **nodeEnd = static_cast<uint32_t **>(meshNodes.m_finish);
+  uint8_t loadedOk = 0u;
+
+  if (nodeBegin != nodeEnd)
+  {
+    uint32_t *sceneNode = *nodeBegin;
+    float offsetX = 0.0f;
+    float offsetY = 0.0f;
+    float offsetZ = 0.0f;
+    if ((reinterpret_cast<const uint8_t *>(sceneNode)[245] & 8u) != 0u)
+    {
+      const float *bbox = G4_VCALL<const float *>(sceneNode, 64);
+      offsetX = (bbox[3] + bbox[0]) * 0.5f;
+      offsetY = (bbox[4] + bbox[1]) * 0.5f;
+      offsetZ = (bbox[5] + bbox[2]) * 0.5f;
+    }
+    else
+    {
+      const float *mat = G4_VCALL<const float *>(sceneNode, 72);
+      offsetX = mat[12];
+      offsetY = mat[13];
+      offsetZ = mat[14];
+    }
+
+    uint32_t *meshObj = nullptr;
+    VCallSret(&meshObj, sceneNode, 288);
+    uint32_t *subMesh0 = nullptr;
+    VCallSret(&subMesh0, meshObj, 20, 0);
+    ReleaseGlitchDirectRef(meshObj);
+
+    const uint8_t *vstream = *reinterpret_cast<const uint8_t *const *>(subMesh0 + 2);
+    const uint8_t elemSize = g4_ro_1cab058[*reinterpret_cast<const uint16_t *>(vstream + 30u)];
+    const uint32_t stride = *reinterpret_cast<const uint16_t *>(vstream + 34u);
+    auto *vbuf = *reinterpret_cast<uint32_t *const *>(vstream + 20u);
+    const uint32_t vertCount = vbuf[5] / stride;
+
+    __sync_add_and_fetch(reinterpret_cast<volatile int32_t *>(vbuf) + 1, 1);
+    __sync_add_and_fetch(reinterpret_cast<volatile int32_t *>(vbuf) + 1, 1);
+    const int mappedPtr = glitch::video::IBuffer::mapInternal(
+        reinterpret_cast<glitch::video::IBuffer::Self *>(vbuf), 0u, 0u, vbuf[5], 0u);
+    ReleaseGlitchDirectRef(vbuf);
+
+    if (vertCount > 0x15555555u)
+      sub_1900180(const_cast<char *>("vector::reserve"));
+
+    auto *vecStart = static_cast<G4Vec3f *>(navMesh->m_vec04.m_start);
+    auto *vecFinish = static_cast<G4Vec3f *>(navMesh->m_vec04.m_finish);
+    auto *vecCap = static_cast<G4Vec3f *>(navMesh->m_vec04.m_endOfStorage);
+    if (vertCount > static_cast<uint32_t>(vecCap - vecStart))
+    {
+      const uint32_t curCount = static_cast<uint32_t>(vecFinish - vecStart);
+      G4Vec3f *newBuf = (vertCount != 0u)
+          ? static_cast<G4Vec3f *>(operator new(vertCount * sizeof(G4Vec3f)))
+          : nullptr;
+      for (uint32_t i = 0u; i < curCount; ++i)
+        newBuf[i] = vecStart[i];
+      if (vecStart != nullptr)
+        opDelete(vecStart);
+      navMesh->m_vec04.m_start = newBuf;
+      navMesh->m_vec04.m_finish = newBuf + curCount;
+      navMesh->m_vec04.m_endOfStorage = newBuf + vertCount;
+    }
+
+    const uint32_t floatsPerVert = stride / elemSize;
+    const uint32_t totalFloats = floatsPerVert * vertCount;
+    if (totalFloats != 0u)
+    {
+      const auto *srcFloat = reinterpret_cast<const float *>(static_cast<uintptr_t>(mappedPtr));
+      for (uint32_t pos = floatsPerVert; ; pos += floatsPerVert)
+      {
+        G4Vec3f v = { srcFloat[0] + offsetX, srcFloat[1] + offsetY, srcFloat[2] + offsetZ };
+        auto *curEnd = static_cast<G4Vec3f *>(navMesh->m_vec04.m_finish);
+        if (curEnd == static_cast<G4Vec3f *>(navMesh->m_vec04.m_endOfStorage))
+        {
+          g4_std::vector_vector3d_float_e112fa::M_insert_aux(
+              static_cast<int>(reinterpret_cast<uintptr_t>(&navMesh->m_vec04)),
+              reinterpret_cast<char *>(curEnd),
+              reinterpret_cast<int *>(&v));
+        }
+        else
+        {
+          if (curEnd != nullptr)
+          {
+            *curEnd = v;
+            curEnd = static_cast<G4Vec3f *>(navMesh->m_vec04.m_finish);
+          }
+          navMesh->m_vec04.m_finish = curEnd + 1;
+        }
+        srcFloat += floatsPerVert;
+        if (pos >= totalFloats)
+          break;
+      }
+    }
+
+    if (mappedPtr != 0)
+      glitch::video::IBuffer::unmap(reinterpret_cast<glitch::video::IBuffer::Self *>(vbuf));
+    ReleaseGlitchDirectRef(vbuf);
+    ReleaseGlitchDirectRef(subMesh0);
+
+    G4CowStringSlot strStreet = { nullptr };
+    G4CowStringSlot strFreeRoam = { nullptr };
+    G4CowStringSlot strSidewalks = { nullptr };
+    G4CowStringSlot strCrosswalk = { nullptr };
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&strStreet), const_cast<char *>("street"));
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&strFreeRoam), const_cast<char *>("free_roam"));
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&strSidewalks), const_cast<char *>("sidewalks"));
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&strCrosswalk), const_cast<char *>("crosswalk"));
+
+    for (uint32_t subIdx = 0u; ; ++subIdx)
+    {
+      uint32_t *meshForCount = nullptr;
+      VCallSret(&meshForCount, sceneNode, 288);
+      const uint32_t subMeshCount = G4_VCALL<uint32_t>(meshForCount, 16);
+      ReleaseGlitchDirectRef(meshForCount);
+      if (subIdx >= subMeshCount)
+        break;
+
+      uint32_t *meshForSub = nullptr;
+      VCallSret(&meshForSub, sceneNode, 288);
+      uint32_t *subMesh = nullptr;
+      VCallSret(&subMesh, meshForSub, 20, subIdx);
+      ReleaseGlitchDirectRef(meshForSub);
+
+      auto *primStream = subMesh + 3;
+      const uint8_t *subVStream = *reinterpret_cast<const uint8_t *const *>(subMesh + 2);
+      const uint32_t baseVertex =
+          *reinterpret_cast<const uint32_t *>(subVStream + 24u)
+          / static_cast<uint32_t>(*reinterpret_cast<const uint16_t *>(subVStream + 34u));
+
+      uint32_t *matObj = nullptr;
+      VCallSret(&matObj, sceneNode, 156, subIdx);
+      const char *matNameRaw = (matObj[9] != 0u)
+          ? reinterpret_cast<const char *>(static_cast<uintptr_t>(matObj[9] + 4u))
+          : nullptr;
+
+      G4CowStringSlot matName = { nullptr };
+      g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&matName), const_cast<char *>(matNameRaw));
+
+      if (matObj != nullptr)
+      {
+        const bool isLastShared = (*matObj == 2u);
+        __sync_synchronize();
+        if (isLastShared)
+          glitch::video::CMaterial::removeFromRootSceneNode(
+              reinterpret_cast<glitch::video::CMaterial::Self *>(matObj));
+        if (__sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(matObj), -1) == 1)
+        {
+          glitch::video::CMaterial::Destroy(reinterpret_cast<glitch::video::CMaterial::Self *>(matObj));
+          sub_4EBE40(static_cast<int>(reinterpret_cast<uintptr_t>(matObj)));
+        }
+      }
+
+      const uint32_t matLen = *reinterpret_cast<const uint32_t *>(matName.data - 12);
+      int32_t surfaceFlags = 32;
+      if (matLen == *reinterpret_cast<const uint32_t *>(strStreet.data - 12)
+          && std::memcmp(matName.data, strStreet.data, matLen) == 0)
+      {
+        surfaceFlags = 32;
+      }
+      else if (matLen == *reinterpret_cast<const uint32_t *>(strFreeRoam.data - 12)
+          && std::memcmp(matName.data, strFreeRoam.data, matLen) == 0)
+      {
+        surfaceFlags = 64;
+      }
+      else if (matLen == *reinterpret_cast<const uint32_t *>(strSidewalks.data - 12)
+          && std::memcmp(matName.data, strSidewalks.data, matLen) == 0)
+      {
+        surfaceFlags = 128;
+      }
+      else if (matLen == *reinterpret_cast<const uint32_t *>(strCrosswalk.data - 12)
+          && std::memcmp(matName.data, strCrosswalk.data, matLen) == 0)
+      {
+        surfaceFlags = 256;
+      }
+
+      sub_6DEE80(a1, primStream, surfaceFlags, static_cast<int>(baseVertex));
+      g4_std::string::Destroy(&matName);
+      ReleaseGlitchDirectRef(subMesh);
+    }
+
+    g4_std::string::Destroy(&strCrosswalk);
+    g4_std::string::Destroy(&strSidewalks);
+    g4_std::string::Destroy(&strFreeRoam);
+    g4_std::string::Destroy(&strStreet);
+
+    auto *edges = static_cast<W3eNavW3Edge *>(navMesh->m_array10);
+    for (uint16_t edgeIdx = 0u; edgeIdx < navMesh->m_count1A; ++edgeIdx)
+    {
+      const uint16_t triCount = navMesh->m_count18;
+      const uint16_t triA = edges[edgeIdx].triA;
+      if (triA < triCount)
+      {
+        NavMeshPathFindingNode &nodeA = navMesh->m_nodes[triA];
+        for (int slot = 6; slot < 9; ++slot)
+        {
+          if (nodeA.m_neighborIds[slot] == 0xFFFFu)
+          {
+            nodeA.m_neighborIds[slot] = edgeIdx;
+            break;
+          }
+        }
+      }
+
+      const uint16_t triB = edges[edgeIdx].triB;
+      if (triB < triCount)
+      {
+        NavMeshPathFindingNode &nodeB = navMesh->m_nodes[triB];
+        for (int slot = 6; slot < 9; ++slot)
+        {
+          if (nodeB.m_neighborIds[slot] == 0xFFFFu)
+          {
+            nodeB.m_neighborIds[slot] = edgeIdx;
+            break;
+          }
+        }
+      }
+
+      if (triA < triCount && triB < triCount)
+      {
+        navMesh->m_nodes[triA].AddNeighbor(triB);
+        navMesh->m_nodes[triB].AddNeighbor(triA);
+      }
+    }
+    loadedOk = 1u;
+  }
+
+  for (auto **cur = nodeBegin; cur != nodeEnd; ++cur)
+    ReleaseGlitchVbaseRef(*cur);
+  if (nodeBegin != nullptr)
+    sub_4EBE40(static_cast<int>(reinterpret_cast<uintptr_t>(nodeBegin)));
+
+  return loadedOk;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6FB870  (binary VA: 0x6fb870)
-// Original: sub_6FB870
+// Original: NavMeshBaker::BakeColladaToBinFile(const char *daePath, const char *binPath)
 // ----------------------------------------------------------------------------
 void sub_6FB870(int *a1, const char *a2, int a3)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_6fb870)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
+  uint32_t colladaDb[5] = {};
+  glitch::collada::CColladaDatabase::Construct(
+      reinterpret_cast<glitch::collada::CColladaDatabase::Self *>(colladaDb),
+      reinterpret_cast<glitch::collada::CColladaDatabase::Self *>(const_cast<char *>(a2)),
+      nullptr);
+  if (colladaDb[0] == 0u)
+  {
+    glitch::collada::CColladaDatabase::Destroy(
+        reinterpret_cast<glitch::collada::CColladaDatabase::Self *>(colladaDb));
+    return;
+  }
+
+  uint32_t *sceneTmp = nullptr;
+  auto *engineRoot = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(*a1));
+  glitch::collada::CColladaDatabase::constructScene(
+      reinterpret_cast<glitch::collada::CColladaDatabase::Self *>(&sceneTmp),
+      reinterpret_cast<glitch::video::IVideoDriver::Self *>(colladaDb),
+      reinterpret_cast<glitch::video::IVideoDriver::Self *>(static_cast<uintptr_t>(engineRoot[2])),
+      0u);
+
+  uint32_t *sceneRoot = sceneTmp;
+  if (sceneTmp != nullptr)
+  {
+    AddRefGlitchVbaseRef(sceneTmp);
+    ReleaseGlitchVbaseRef(sceneTmp);
+  }
+
+  G4VectorRaw daeNodes = { nullptr, nullptr, nullptr };
+  const uint32_t sceneMgr = engineRoot[4];
+  G4_VCALL<void>(sceneMgr, 36, 0x6D656164, &daeNodes, &sceneRoot);
+
+  auto **daeStart = static_cast<uint32_t **>(daeNodes.m_start);
+  auto **daeFinish = static_cast<uint32_t **>(daeNodes.m_finish);
+  const uint32_t daeCount = static_cast<uint32_t>(daeFinish - daeStart);
+
+  NavMesh **meshesBegin = nullptr;
+  NavMesh **meshesEnd = nullptr;
+  NavMesh **meshesCap = nullptr;
+  bool bakeFailed = false;
+
+  for (uint32_t idx = 0u; idx < daeCount; ++idx)
+  {
+    auto *meshMem = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(NavMesh), 1)));
+    NavMesh *mesh = ::new (meshMem) NavMesh();
+
+    uint32_t *nodeRef = daeStart[idx];
+    AddRefGlitchVbaseRef(nodeRef);
+    const int ok = sub_6FABE0(
+        static_cast<int>(reinterpret_cast<uintptr_t>(mesh)),
+        reinterpret_cast<glitch::scene::ISceneNode::Self **>(&nodeRef));
+    ReleaseGlitchVbaseRef(nodeRef);
+
+    if (static_cast<uint8_t>(ok) == 0u)
+    {
+      bakeFailed = true;
+      break;
+    }
+
+    if (meshesEnd == meshesCap)
+    {
+      const uint32_t oldCount = static_cast<uint32_t>(meshesCap - meshesBegin);
+      uint32_t newBytes = 4u;
+      if (oldCount != 0u)
+        newBytes = (oldCount <= 2u * oldCount && 2u * oldCount <= 0x3FFFFFFFu) ? (8u * oldCount) : 0xFFFFFFFCu;
+      auto **newBuf = static_cast<NavMesh **>(operator new(newBytes));
+      newBuf[oldCount] = mesh;
+      if (oldCount != 0u)
+        std::memmove(newBuf, meshesBegin, oldCount * sizeof(NavMesh *));
+      if (meshesBegin != nullptr)
+        opDelete(meshesBegin);
+      meshesBegin = newBuf;
+      meshesEnd = newBuf + oldCount + 1u;
+      meshesCap = reinterpret_cast<NavMesh **>(reinterpret_cast<uint8_t *>(newBuf) + newBytes);
+    }
+    else
+    {
+      if (meshesEnd != nullptr)
+        *meshesEnd = mesh;
+      ++meshesEnd;
+    }
+  }
+
+  if (!bakeFailed)
+  {
+    W3eNavW3MemoryStreamRaw memStream{};
+    glf::MemoryStream::Construct(reinterpret_cast<glf::MemoryStream::Self *>(&memStream));
+    memStream.vtable = &off_2059028;
+
+    uint32_t fileStream[19] = {};
+    glf::FileStreamImpl::Construct(
+        reinterpret_cast<glf::IOStream::Self *>(fileStream),
+        reinterpret_cast<char *>(static_cast<uintptr_t>(a3)),
+        reinterpret_cast<char *>(static_cast<uintptr_t>(26)));
+
+    void *scratchBuf = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBC30(0x100000u, 1)));
+    glf::MemoryStream::Open(reinterpret_cast<void **>(&memStream), scratchBuf, 0x100000u, true);
+
+    if (glf::Stream::IsOpened(reinterpret_cast<glf::Stream::Self *>(&memStream)) != 0)
+    {
+      int32_t meshCount = static_cast<int32_t>(meshesEnd - meshesBegin);
+      G4_VCALL<void>(&memStream, 20, &meshCount, 4);
+      for (int32_t i = 0; i < meshCount; ++i)
+        sub_6DF6D0(
+            static_cast<int>(reinterpret_cast<uintptr_t>(meshesBegin[i])),
+            static_cast<int>(reinterpret_cast<uintptr_t>(&memStream)));
+      for (int32_t i = 0; i < meshCount; ++i)
+      {
+        if (meshesBegin[i] != nullptr)
+          G4_VCALL<void>(meshesBegin[i], 4);
+        meshesBegin[i] = nullptr;
+      }
+    }
+
+    const uint32_t writtenBytes = static_cast<uint32_t>(
+        glf::IOStream::FilePosition::Tell(reinterpret_cast<glf::IOStream::FilePosition::Self *>(memStream.filePos)));
+    glf::FileStreamImpl::Write(
+        reinterpret_cast<glf::FileStreamImpl::Self *>(fileStream),
+        memStream.buffer,
+        writtenBytes);
+    glf::IOStream::FilePosition::Seek(
+        reinterpret_cast<glf::IOStream::FilePosition::Self *>(memStream.filePos), 0, 0);
+    glf::MemoryStream::Close(reinterpret_cast<void **>(&memStream));
+    glf::FileStreamImpl::Close(reinterpret_cast<glf::FileStreamImpl::Self *>(fileStream));
+    memStream.vtable = &off_2059028;
+    glf::FileStreamImpl::Destroy(reinterpret_cast<glf::FileStreamImpl::Self *>(fileStream));
+    glf::MemoryStream::Destroy(reinterpret_cast<void **>(&memStream));
+  }
+
+  if (meshesBegin != nullptr)
+    opDelete(meshesBegin);
+  g4_std::vector_intrusive_ptr_scene_ISce_5cc57c::Destroy(
+      reinterpret_cast<std::vector<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, glitch::core::SAllocator<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, (glitch::memory::E_MEMORY_HINT)0>> *>(&daeNodes));
+  ReleaseGlitchVbaseRef(sceneRoot);
+  glitch::collada::CColladaDatabase::Destroy(
+      reinterpret_cast<glitch::collada::CColladaDatabase::Self *>(colladaDb));
 }
 
 // ----------------------------------------------------------------------------
@@ -3223,11 +3903,150 @@ int sub_6FD560(int a1, int a2)
 
 // ----------------------------------------------------------------------------
 // Function: sub_704440  (binary VA: 0x704440)
-// Original: sub_704440
+// Original: NavMeshManager::LoadNavMesh(const std::string &path)
 // ----------------------------------------------------------------------------
 int sub_704440(uint32_t *a1, const char **a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_704440)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
+  auto *mgr = reinterpret_cast<NavMeshManager *>(a1);
+  const char *path = *a2;
+  if (*reinterpret_cast<const uint32_t *>(path - 12) == 0u)
+    return 0;
+
+  uint32_t hash = 0u;
+  const char *end = path + std::strlen(path);
+  for (const char *p = path; p != end; ++p)
+    hash ^= (hash << 6) + (hash >> 2) - 1640531527u + static_cast<uint32_t>(static_cast<int32_t>(*p));
+
+  int32_t slotIdx = 0;
+  if (mgr->m_navMeshes.m_nodeCount != 0u)
+  {
+    if (mgr->m_field20[0] == hash)
+    {
+      slotIdx = 0;
+      hash = 0u;
+    }
+    else
+    {
+      slotIdx = (hash != 0u) ? 1 : 0;
+    }
+  }
+  else
+  {
+    mgr->m_field20[0] = hash;
+    slotIdx = 0;
+    hash = 0u;
+  }
+
+  auto *sentinel = reinterpret_cast<uint32_t *>(&mgr->m_navMeshes.m_headerColor);
+  uint32_t *foundNode = sentinel;
+  auto *cur = static_cast<uint32_t *>(mgr->m_navMeshes.m_parent);
+  while (cur != nullptr)
+  {
+    if (hash <= cur[4])
+    {
+      foundNode = cur;
+      cur = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(cur[2]));
+    }
+    else
+    {
+      cur = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(cur[3]));
+    }
+  }
+  if (foundNode != sentinel && hash < foundNode[4])
+    foundNode = sentinel;
+
+  glf::Mutex::Lock(reinterpret_cast<glf::Mutex::Self *>(GetSpawnManagerNav() + 3));
+
+  NavMeshPathFinding *resultPF = nullptr;
+  if (foundNode == sentinel)
+  {
+    G4CowStringSlot binPath = { nullptr };
+    g4_std::string::construct_copy(&binPath, a2);
+    g4_std::string::append(reinterpret_cast<size_t **>(&binPath), const_cast<char *>(".bin"), 4u);
+
+    auto *meshMem = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(NavMesh), 1)));
+    NavMesh *navMesh = ::new (meshMem) NavMesh();
+
+    auto *pfMem = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(NavMeshPathFinding), 1)));
+    resultPF = ::new (pfMem) NavMeshPathFinding();
+
+    mgr->m_field20[2 * slotIdx + 1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(navMesh));
+    mgr->m_field20[2 * slotIdx + 2] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(resultPF));
+
+    if (static_cast<uint8_t>(sub_6F98F0(
+            static_cast<int>(reinterpret_cast<uintptr_t>(navMesh)),
+            static_cast<int>(reinterpret_cast<uintptr_t>(binPath.data)))) == 0u)
+    {
+      glitch::scene::ISceneNode::Self *loadedScene = nullptr;
+      sub_87F170(
+          &loadedScene,
+          reinterpret_cast<glf::Self *>(const_cast<char *>(*a2)),
+          nullptr,
+          1,
+          0);
+      if (loadedScene == nullptr)
+      {
+        G4_VCALL<void>(navMesh, 4);
+        G4_VCALL<void>(resultPF, 4);
+        auto *spawnMgr = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_655EA0()));
+        glf::Mutex::Unlock(reinterpret_cast<glf::Mutex::Self *>(spawnMgr + 3));
+        sub_5EDFE0(reinterpret_cast<uint32_t **>(&loadedScene));
+        g4_std::string::Destroy(&binPath);
+        return 0;
+      }
+
+      G4VectorRaw daeNodes = { nullptr, nullptr, nullptr };
+      uint8_t *engineCtx = sub_B97E00();
+      const uint32_t sceneMgr = *reinterpret_cast<const uint32_t *>(engineCtx + 16u);
+      G4_VCALL<void>(sceneMgr, 36, 0x6D656164, &daeNodes, &loadedScene);
+
+      auto **daeArr = static_cast<uint32_t **>(daeNodes.m_start);
+      uint32_t *firstNode = daeArr[0];
+      AddRefGlitchVbaseRef(firstNode);
+      sub_6FABE0(
+          static_cast<int>(reinterpret_cast<uintptr_t>(navMesh)),
+          reinterpret_cast<glitch::scene::ISceneNode::Self **>(&firstNode));
+      ReleaseGlitchVbaseRef(firstNode);
+      g4_std::vector_intrusive_ptr_scene_ISce_5cc57c::Destroy(
+          reinterpret_cast<std::vector<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, glitch::core::SAllocator<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, (glitch::memory::E_MEMORY_HINT)0>> *>(&daeNodes));
+      ReleaseGlitchVbaseRef(reinterpret_cast<uint32_t *>(loadedScene));
+    }
+
+    resultPF->m_navFields70[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(navMesh));
+    resultPF->ConstructGraph();
+
+    auto **pfNodesBegin = static_cast<uint8_t **>(resultPF->m_nodes.m_start);
+    auto **pfNodesEnd = static_cast<uint8_t **>(resultPF->m_nodes.m_finish);
+    const uint8_t slotHighBit = static_cast<uint8_t>(slotIdx << 7);
+    const int32_t nodeCount = static_cast<int32_t>(pfNodesEnd - pfNodesBegin);
+    for (int32_t i = 0; i < nodeCount; ++i)
+    {
+      uint8_t *nodeBytes = static_cast<uint8_t **>(resultPF->m_nodes.m_start)[i];
+      nodeBytes[35] = static_cast<uint8_t>(slotHighBit | (nodeBytes[35] & 0x7Fu));
+    }
+
+    uint32_t mapEntry[3] = {
+      hash,
+      static_cast<uint32_t>(reinterpret_cast<uintptr_t>(navMesh)),
+      static_cast<uint32_t>(reinterpret_cast<uintptr_t>(resultPF))
+    };
+    int32_t insertedIter[4] = {};
+    g4_std::Rb_tree_unsigned_int_pair_unsign_e4a9de::M_insert_unique(
+        insertedIter,
+        reinterpret_cast<uint32_t *>(&mgr->m_navMeshes),
+        static_cast<int>(reinterpret_cast<uintptr_t>(foundNode)),
+        mapEntry);
+    g4_std::string::Destroy(&binPath);
+  }
+  else
+  {
+    resultPF = reinterpret_cast<NavMeshPathFinding *>(static_cast<uintptr_t>(foundNode[6]));
+    mgr->m_field20[2 * slotIdx + 1] = foundNode[5];
+    mgr->m_field20[2 * slotIdx + 2] = foundNode[6];
+  }
+
+  glf::Mutex::Unlock(reinterpret_cast<glf::Mutex::Self *>(GetSpawnManagerNav() + 3));
+  return static_cast<int>(reinterpret_cast<uintptr_t>(resultPF));
 }
 
 // ----------------------------------------------------------------------------
@@ -7512,11 +8331,225 @@ void sub_70EC70(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_70ED00  (binary VA: 0x70ed00)
-// Original: sub_70ED00
+// Original: PathFinding<NavMeshPathFindingNode *>::FindPath(...)
 // ----------------------------------------------------------------------------
 bool sub_70ED00(int a1, int a2, float *a3, char **a4, uint32_t *a5, char a6, int a7, int a8, int a9)
 {
-  return (bool)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_70ed00)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)a6, (uint32_t)a7, (uint32_t)a8, (uint32_t)a9);
+  auto *pf = reinterpret_cast<PathFinding<NavMeshPathFindingNode *> *>(static_cast<uintptr_t>(a1));
+  auto *startNode = reinterpret_cast<NavMeshPathFindingNode *>(static_cast<uintptr_t>(a2));
+  auto *goalNode = reinterpret_cast<NavMeshPathFindingNode *>(a3);
+  auto *outPath = reinterpret_cast<G4VectorRaw *>(a4);
+  auto *character = reinterpret_cast<Character *>(static_cast<uintptr_t>(a7));
+  const int32_t maxIterations = a8;
+  const int32_t edgeFlags = a9;
+
+  outPath->m_finish = outPath->m_start;
+  if (goalNode == nullptr || startNode == nullptr)
+    return false;
+
+  if (startNode == goalNode)
+  {
+    auto *finish = static_cast<NavMeshPathFindingNode **>(outPath->m_finish);
+    if (finish == static_cast<NavMeshPathFindingNode **>(outPath->m_endOfStorage))
+    {
+      g4_std::vector_NavMeshPathFindingNode_d304ec::M_insert_aux(
+          static_cast<int>(reinterpret_cast<uintptr_t>(outPath)),
+          reinterpret_cast<char *>(finish),
+          reinterpret_cast<int *>(&startNode));
+    }
+    else
+    {
+      if (finish != nullptr)
+      {
+        *finish = startNode;
+        finish = static_cast<NavMeshPathFindingNode **>(outPath->m_finish);
+      }
+      outPath->m_finish = finish + 1;
+    }
+    return true;
+  }
+
+  // Reset f-score (m_gCost) and g-score (m_hCost) on all nodes left in closed/open sets.
+  auto *closedHeader = reinterpret_cast<uint32_t *>(&pf->m_map1C.m_headerColor);
+  for (uint32_t *it = static_cast<uint32_t *>(pf->m_map1C.m_left); it != closedHeader;
+       it = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_19048E0(static_cast<int>(reinterpret_cast<uintptr_t>(it))))))
+  {
+    auto *n = reinterpret_cast<NavMeshPathFindingNode *>(static_cast<uintptr_t>(it[4]));
+    n->m_hCost = -1.0f;
+    n->m_gCost = -1.0f;
+  }
+
+  auto *openHeader = reinterpret_cast<uint32_t *>(&pf->m_map34.m_headerColor);
+  for (uint32_t *it = static_cast<uint32_t *>(pf->m_map34.m_left); it != openHeader;
+       it = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_19048E0(static_cast<int>(reinterpret_cast<uintptr_t>(it))))))
+  {
+    auto *n = reinterpret_cast<NavMeshPathFindingNode *>(static_cast<uintptr_t>(it[4]));
+    n->m_hCost = -1.0f;
+    n->m_gCost = -1.0f;
+  }
+
+  g4_std::Rb_tree_NavMeshPathFindingNode_N_eba8f8::M_erase(
+      &pf->m_map1C, static_cast<uint32_t *>(pf->m_map1C.m_parent));
+  pf->m_map1C.m_left = closedHeader;
+  pf->m_map1C.m_right = closedHeader;
+  pf->m_map1C.m_parent = nullptr;
+  pf->m_map1C.m_nodeCount = 0u;
+
+  g4_std::Rb_tree_NavMeshPathFindingNode_N_eba8f8::M_erase(
+      &pf->m_map34, static_cast<uint32_t *>(pf->m_map34.m_parent));
+  pf->m_map34.m_left = openHeader;
+  pf->m_map34.m_right = openHeader;
+  pf->m_map34.m_parent = nullptr;
+  pf->m_map34.m_nodeCount = 0u;
+
+  // Insert start node into open set.
+  startNode->m_nodeField04 = 0u;
+  startNode->m_hCost = 0.0f;
+  startNode->m_gCost = static_cast<float>(startNode->GetCostToGoal());
+
+  {
+    uint32_t *parent = openHeader;
+    bool insertLeft = true;
+    auto *walk = static_cast<uint32_t *>(pf->m_map34.m_parent);
+    if (walk != nullptr)
+    {
+      const float startF = startNode->m_gCost;
+      for (;;)
+      {
+        const float curF = reinterpret_cast<NavMeshPathFindingNode *>(static_cast<uintptr_t>(walk[4]))->m_gCost;
+        uint32_t *child = (curF > startF)
+            ? reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(walk[2]))
+            : reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(walk[3]));
+        if (child == nullptr)
+        {
+          parent = walk;
+          insertLeft = (walk == openHeader) ? true : (curF > startF);
+          break;
+        }
+        walk = child;
+      }
+    }
+    auto *rbNode = static_cast<uint32_t *>(operator new(20u));
+    rbNode[4] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(startNode));
+    sub_1904970(insertLeft ? 1 : 0, rbNode, parent, openHeader);
+    ++pf->m_map34.m_nodeCount;
+  }
+
+  for (int32_t iter = 0; pf->m_map34.m_nodeCount != 0u; ++iter)
+  {
+    if (iter >= maxIterations)
+      return false;
+
+    auto *bestOpenRb = static_cast<uint32_t *>(pf->m_map34.m_left);
+    auto *curNode = reinterpret_cast<NavMeshPathFindingNode *>(static_cast<uintptr_t>(bestOpenRb[4]));
+    if (curNode == goalNode)
+      return ReconstructNavPath(curNode, *outPath, a5);
+
+    auto *unlinkedOpen = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_1904AE0(bestOpenRb, openHeader)));
+    opDelete(unlinkedOpen);
+    --pf->m_map34.m_nodeCount;
+
+    // Insert curNode into closed set.
+    {
+      uint32_t *parent = closedHeader;
+      bool insertLeft = true;
+      auto *walk = static_cast<uint32_t *>(pf->m_map1C.m_parent);
+      if (walk != nullptr)
+      {
+        const float curNodeF = curNode->m_gCost;
+        for (;;)
+        {
+          const float walkF = reinterpret_cast<NavMeshPathFindingNode *>(static_cast<uintptr_t>(walk[4]))->m_gCost;
+          uint32_t *child = (walkF > curNodeF)
+              ? reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(walk[2]))
+              : reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(walk[3]));
+          if (child == nullptr)
+          {
+            parent = walk;
+            insertLeft = (walk == closedHeader) ? true : (walkF > curNodeF);
+            break;
+          }
+          walk = child;
+        }
+      }
+      auto *rbNode = static_cast<uint32_t *>(operator new(20u));
+      rbNode[4] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(curNode));
+      sub_1904970(insertLeft ? 1 : 0, rbNode, parent, closedHeader);
+      ++pf->m_map1C.m_nodeCount;
+    }
+
+    const int32_t neighborCount = curNode->GetNumNeighbors(true);
+    for (int32_t nbrIdx = 0; nbrIdx < neighborCount; ++nbrIdx)
+    {
+      auto *neighbor = static_cast<NavMeshPathFindingNode *>(curNode->GetNeighbor(nbrIdx, true));
+      if (a6 == 0 && neighbor == goalNode)
+      {
+        neighbor->m_nodeField04 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(curNode));
+        return ReconstructNavPath(neighbor, *outPath, a5);
+      }
+
+      // Check if neighbor is already in closed set (keyed by f-score m_gCost).
+      uint32_t *closedMatch = closedHeader;
+      auto *closedWalk = static_cast<uint32_t *>(pf->m_map1C.m_parent);
+      const float nbrF = neighbor->m_gCost;
+      while (closedWalk != nullptr)
+      {
+        if (nbrF <= reinterpret_cast<NavMeshPathFindingNode *>(static_cast<uintptr_t>(closedWalk[4]))->m_gCost)
+        {
+          closedMatch = closedWalk;
+          closedWalk = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(closedWalk[2]));
+        }
+        else
+        {
+          closedWalk = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(closedWalk[3]));
+        }
+      }
+      if (closedMatch != closedHeader
+          && nbrF >= reinterpret_cast<NavMeshPathFindingNode *>(static_cast<uintptr_t>(closedMatch[4]))->m_gCost)
+      {
+        continue;
+      }
+
+      const float stepCost = static_cast<float>(curNode->GetCostToNeighbor(character, nbrIdx, edgeFlags));
+      const float tentativeG = stepCost + curNode->m_hCost;
+
+      // Check if neighbor is already in open set.
+      uint32_t *openMatch = openHeader;
+      auto *openWalk = static_cast<uint32_t *>(pf->m_map34.m_parent);
+      while (openWalk != nullptr)
+      {
+        if (nbrF <= reinterpret_cast<NavMeshPathFindingNode *>(static_cast<uintptr_t>(openWalk[4]))->m_gCost)
+        {
+          openMatch = openWalk;
+          openWalk = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(openWalk[2]));
+        }
+        else
+        {
+          openWalk = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(openWalk[3]));
+        }
+      }
+      if (openMatch != openHeader
+          && nbrF >= reinterpret_cast<NavMeshPathFindingNode *>(static_cast<uintptr_t>(openMatch[4]))->m_gCost)
+      {
+        if (tentativeG >= neighbor->m_hCost)
+          continue;
+        auto *unlinked = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_1904AE0(openMatch, openHeader)));
+        opDelete(unlinked);
+        --pf->m_map34.m_nodeCount;
+      }
+
+      neighbor->m_hCost = tentativeG;
+      neighbor->m_nodeField04 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(curNode));
+      neighbor->m_gCost = static_cast<float>(neighbor->GetCostToGoal()) + tentativeG;
+
+      int32_t insertedOpenIter = 0;
+      g4_std::multiset_NavMeshPathFindingNode_P_80d1db::insert(
+          &insertedOpenIter,
+          reinterpret_cast<uint32_t *>(&pf->m_map34),
+          static_cast<int>(reinterpret_cast<uintptr_t>(&neighbor)));
+    }
+  }
+  return false;
 }
 
 // ----------------------------------------------------------------------------

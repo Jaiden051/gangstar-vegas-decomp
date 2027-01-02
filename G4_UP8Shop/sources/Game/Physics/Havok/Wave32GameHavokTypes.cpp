@@ -3,12 +3,13 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <cstdio>
 #include <cstring>
 
 extern "C" {
-// Recovered g4r_* virtual slot targets (non-vehicle classes only)
-int32_t  g4_rec_687b80(const void *, const void *) __asm__("g4r_687b80");
-int32_t  g4_rec_6b2c00(const void *, const void *) __asm__("g4r_6b2c00");
+// Havok SDK global singletons / allocators (resolved in NativeRwData_3C*.cpp)
+extern uint32_t g4_hkTempAlloc[8] __asm__("_ZN24hkContainerTempAllocator7s_allocE");
+extern void *g4_hkBuiltinTypeRegistry __asm__("_ZN11hkSingletonIN21hkBuiltinTypeRegistry4SelfEE10s_instanceE");
 
 // Havok & game physics helpers used by migrated Wave 3B vehicle/buoyancy methods
 int32_t  g4_kfn_6baf00(const void *) __asm__("_Z10sub_6BAF00PN9hkpAction4SelfE");
@@ -20,16 +21,111 @@ void *   g4_hkLifoAllocator_slowBlockFree(void *, char *, int32_t) __asm__("_ZN1
 void *   g4_hkVector4f_setRotatedDirMat(void *, const void *, const void *) __asm__("_ZN10hkVector4f13setRotatedDirEPNS_4SelfEPKN10hkMatrix3f4SelfEPKS0_");
 void *   g4_hkVector4f_setRotatedDirQuat(void *, const void *, const void *) __asm__("_ZN10hkVector4f13setRotatedDirEPNS_4SelfEPKN13hkQuaternionf4SelfEPKS0_");
 int32_t  g4_hkArrayUtil_reserveMore(void *, void *, int32_t, int32_t) __asm__("_ZN11hkArrayUtil11reserveMoreEPNS_4SelfEPN17hkMemoryAllocator4SelfEii");
+void *   g4_hkArrayUtil_reserve(void *, void *, void *, int32_t, int32_t) __asm__("_ZN11hkArrayUtil7reserveEPNS_4SelfEPN17hkMemoryAllocator4SelfEPiii");
 void *   g4_hkpListShape_Construct(void *, const void *, int32_t, int32_t) __asm__("_ZN12hkpListShape9ConstructEiiii");
 void *   g4_hkpListShape_castRay(void *, const void *, const void *, void *) __asm__("_ZN12hkpListShape7castRayEPciiPj");
 void *   g4_hkpListShape_getChildShape(const void *, int32_t) __asm__("_ZN12hkpListShape13getChildShapeEii");
 void     g4_hkpListShape_Destroy(void *) __asm__("_ZN12hkpListShape7DestroyEPNS_4SelfE");
 int32_t  g4_hkpWorldRayCaster_castRay(void *, const void *, const void *, const void *, const void *, void *) __asm__("_ZN17hkpWorldRayCaster7castRayEPjiPiiii");
+int32_t  g4_hkpWorldRayCaster_castRaysFromSinglePoint(void *, const void *, const void *, int32_t, const void *, const void *, void *, int32_t) __asm__("_ZN17hkpWorldRayCaster23castRaysFromSinglePointEPjiPiiiiii");
 int32_t  g4_hkpWorld_castRay(const void *, const void *, void *) __asm__("_ZN8hkpWorld7castRayEiPii");
 void     g4_hkpEntity_activate(void *) __asm__("_ZN9hkpEntity8activateEPNS_4SelfE");
 void     g4_hkpEntity_addEntityListener(void *, void *) __asm__("_ZN9hkpEntity17addEntityListenerEPvS0_");
 int32_t  g4_hkpBvCompressedMeshShape_getPrimitiveUserData(const void *, uint32_t) __asm__("_ZN24hkpBvCompressedMeshShape20getPrimitiveUserDataEPNS_4SelfEj");
 void *   g4_hkpVehicleInstance_applyAction(void *, const void *) __asm__("_ZN18hkpVehicleInstance11applyActionEPNS_4SelfEi");
+
+// Havok SDK & Engine helpers used by migrated Wave 3E non-vehicle methods
+void *   g4_hkClass_getName(const void *) __asm__("_ZN7hkClass7getNameEPKNS_4SelfE");
+int32_t  g4_hkRefObj_lockAll(void) __asm__("_ZN18hkReferencedObject7lockAllEv");
+int32_t  g4_hkRefObj_unlockAll(void) __asm__("_ZN18hkReferencedObject9unlockAllEv");
+void *   g4_hkHashMap_getWithDefault(const void *, const void *, int32_t) __asm__("_ZN47hkCachedHashMap_hkStringMapOperations_hk_b9db0c14getWithDefaultEP15hkCachedHashMapI21hkStringMapOperationsN24hkContainerHeapAllocator4SelfEEPN8hkString4SelfEi");
+void *   g4_hkMemorySystem_getInstance(void) __asm__("_ZN14hkMemorySystem11getInstanceEv");
+void     g4_hkMemoryAllocator_Destroy(void *) __asm__("_ZN17hkMemoryAllocator7DestroyEPNS_4SelfE");
+void *   g4_hkBaseSystem_initThread(void *, void *) __asm__("_ZN12hkBaseSystem10initThreadEPNS_4SelfEPN14hkMemoryRouter4SelfE");
+void *   g4_hkBaseSystem_quitThread(void *) __asm__("_ZN12hkBaseSystem10quitThreadEPNS_4SelfE");
+void     g4_hkMemoryRouter_Construct(void *) __asm__("_ZN14hkMemoryRouter9ConstructEPNS_4SelfE");
+void     g4_hkStringPtr_Construct(void *) __asm__("_ZN11hkStringPtr9ConstructEPNS_4SelfE");
+void     g4_hkStringPtr_Destroy(void *) __asm__("_ZN11hkStringPtr7DestroyEPNS_4SelfE");
+void *   g4_hkStringPtr_opAssign(void *, const void *) __asm__("_ZN11hkStringPtr8opAssignEPNS_4SelfEPN8hkString4SelfE");
+void *   g4_hkTransformf_set4x4ColumnMajor(void *, const float *) __asm__("_ZN12hkTransformf17set4x4ColumnMajorEPNS_4SelfEPKf");
+void *   g4_hkVector4f_setTransformedPos(void *, const void *, const void *) __asm__("_ZN10hkVector4f17setTransformedPosEPNS_4SelfEPKN12hkTransformf4SelfEPKS0_");
+void     g4_hkStringBuf_Construct(void *, const void *) __asm__("_ZN11hkStringBuf9ConstructEPNS_4SelfEPN8hkString4SelfE");
+void     g4_hkpSphereShape_Construct(void *, float) __asm__("_ZN14hkpSphereShape9ConstructEPNS_4SelfEf");
+void     g4_hkpCylinderShape_Construct(void *, const void *, const void *, float, float) __asm__("_ZN16hkpCylinderShape9ConstructEPNS_4SelfEPKN10hkVector4f4SelfES5_ff");
+void *   g4_hkpCollidableBvd_Construct(void *) __asm__("_ZN13hkpCollidable18BoundingVolumeData18BoundingVolumeDataEPNS0_4SelfE");
+void     g4_hkpCapsuleShape_Construct(void *, const void *, const void *, float) __asm__("_ZN15hkpCapsuleShape9ConstructEPNS_4SelfEPKN10hkVector4f4SelfES5_f");
+void     g4_hkpCollisionFilter_Construct(void *) __asm__("_ZN18hkpCollisionFilter9ConstructEPNS_4SelfE");
+int32_t  g4_hkpAgentRegisterUtil_registerAllAgents(void *) __asm__("_ZN20hkpAgentRegisterUtil17registerAllAgentsEPNS_4SelfE");
+void     g4_hkpConvexVerticesShape_Construct(void *, float) __asm__("_ZN22hkpConvexVerticesShape9ConstructEPNS_4SelfEf");
+void     g4_hkpBoxShape_Construct(void *, const void *, float) __asm__("_ZN11hkpBoxShape9ConstructEPNS_4SelfEPKN10hkVector4f4SelfEf");
+int32_t  g4_hkpBroadPhaseBorder_Construct(void *, void *, int32_t, int32_t) __asm__("_ZN19hkpBroadPhaseBorder9ConstructEPNS_4SelfEPN8hkpWorld4SelfEii");
+void     g4_hkpRigidBodyCinfo_Construct(void *) __asm__("_ZN17hkpRigidBodyCinfo9ConstructEPNS_4SelfE");
+int32_t  g4_hkpWorld_addWorldPostCollideListener(void *, const void *) __asm__("_ZN8hkpWorld27addWorldPostCollideListenerEPji");
+int32_t  g4_hkpWorld_addContactListener(void *, void *) __asm__("_ZN8hkpWorld18addContactListenerEPji");
+int32_t  g4_hkpWorld_setFrameTimeMarker(void *, float) __asm__("_ZN8hkpWorld18setFrameTimeMarkerEPPN13hkpSimulation4SelfEf");
+int32_t  g4_hkpWorld_isSimulationAtMarker(void *) __asm__("_ZN8hkpWorld20isSimulationAtMarkerEPPN13hkpSimulation4SelfE");
+int32_t  g4_hkpWorld_isSimulationAtPsi(void *) __asm__("_ZN8hkpWorld17isSimulationAtPsiEPPN13hkpSimulation4SelfE");
+int32_t  g4_hkpWorld_setBroadPhaseBorder(void *, void *) __asm__("_ZN8hkpWorld19setBroadPhaseBorderEPNS_4SelfEPN19hkpBroadPhaseBorder4SelfE");
+int32_t  g4_hkpWorld_getClosestPoints(void *, void *, void *, void *) __asm__("_ZN8hkpWorld16getClosestPointsEiPjii");
+int32_t  g4_hkpWorld_getPenetrations(void *, void *, void *, void *) __asm__("_ZN8hkpWorld15getPenetrationsEiPjii");
+int32_t  g4_hkpWorld_linearCast(void *, void *, void *, void *, void *) __asm__("_ZN8hkpWorld10linearCastEPjiiii");
+void *   g4_hkpWorld_addPhantom(void *, void *) __asm__("_ZN8hkpWorld10addPhantomEPNS_4SelfEPN10hkpPhantom4SelfE");
+int32_t  g4_hkpWorld_lock(void *) __asm__("_ZN8hkpWorld4lockEPNS_4SelfE");
+int32_t  g4_hkpWorld_unlock(void *) __asm__("_ZN8hkpWorld6unlockEPNS_4SelfE");
+int32_t  g4_hkpWorld_stepDeltaTime(void *, float) __asm__("_ZN8hkpWorld13stepDeltaTimeEPNS_4SelfEf");
+int32_t  g4_hkpWorld_advanceTime(void *) __asm__("_ZN8hkpWorld11advanceTimeEPNS_4SelfE");
+void     g4_hkpWorld_Construct(void *, const void *, uint32_t) __asm__("_ZN8hkpWorld9ConstructEPNS_4SelfEPKN13hkpWorldCinfo4SelfEPc");
+void     g4_hkpAabbPhantom_Construct(void *, const void *, uint32_t) __asm__("_ZN14hkpAabbPhantom9ConstructEPNS_4SelfEPKN6hkAabb4SelfEj");
+int32_t  g4_hkpAabbPhantom_setAabb(void *, const void *) __asm__("_ZN14hkpAabbPhantom7setAabbEPNS_4SelfEPKN6hkAabb4SelfE");
+int32_t  g4_hkpAabbPhantom_castRay(void *, const void *, void *) __asm__("_ZN14hkpAabbPhantom7castRayEPjii");
+int32_t  g4_hkpAabbPhantom_linearCast(void *, void *, void *, void *, void *) __asm__("_ZN14hkpAabbPhantom10linearCastEPjS0_Pfii");
+void     g4_hkpWorldCinfo_Construct(void *) __asm__("_ZN13hkpWorldCinfo9ConstructEPNS_4SelfE");
+void *   g4_hkpWorldCinfo_setBroadPhaseWorldSize(void *, uint32_t) __asm__("_ZN13hkpWorldCinfo22setBroadPhaseWorldSizeEPNS_4SelfEj");
+void *   g4_hkpWorldCinfo_setupSolverInfo(void *, int32_t) __asm__("_ZN13hkpWorldCinfo15setupSolverInfoEPji");
+void     g4_hkpRigidBody_Construct(void *, const void *) __asm__("_ZN12hkpRigidBody9ConstructEPNS_4SelfEPKN17hkpRigidBodyCinfo4SelfE");
+void *   g4_hkpRigidBody_setPosition(void *, const void *) __asm__("_ZN12hkpRigidBody11setPositionEPNS_4SelfEPKN10hkVector4f4SelfE");
+void     g4_hkpInertiaTensor_setShapeVolumeMassProperties(const void *, float, void *) __asm__("_ZN24hkpInertiaTensorComputer28setShapeVolumeMassPropertiesEPKN8hkpShape4SelfEfPN17hkpRigidBodyCinfo4SelfE");
+void *   g4_hkpPhysicsData_staticClass(void) __asm__("_ZN14hkpPhysicsData11staticClassEv");
+void     g4_hkpPhysicsContext_addWorld(void *, void *) __asm__("_ZN17hkpPhysicsContext8addWorldEPNS_4SelfEPN8hkpWorld4SelfE");
+int32_t  g4_hkpPhysicsContext_findWorld(void *, void *) __asm__("_ZN17hkpPhysicsContext9findWorldEPNS_4SelfEPN8hkpWorld4SelfE");
+void *   g4_hkpCharacterRigidBody_getRigidBody(void *) __asm__("_ZN21hkpCharacterRigidBody12getRigidBodyEPNS_4SelfE");
+void *   g4_hkSerializeUtil_loadOnHeap(char *, void *, int32_t, int32_t, uint32_t) __asm__("_ZN15hkSerializeUtil10loadOnHeapEPcPNS_11LoadOptions4SelfEiij");
+void *   g4_hkRootLevelContainer_findObjectByType(void *, const void *, const void *) __asm__("_ZN20hkRootLevelContainer16findObjectByTypeEPNS_4SelfEPN8hkString4SelfEPKv");
+void *   g4_hkNativePackfileUtils_loadInPlace(void *, uint32_t, int32_t, char **) __asm__("_ZN21hkNativePackfileUtils11loadInPlaceEPNS_4SelfEPviPPKc");
+void *   g4_hkNativePackfileUtils_unloadInPlace(void *) __asm__("_ZN21hkNativePackfileUtils13unloadInPlaceEPNS_4SelfE");
+void *   g4_hkRootLevelContainer_staticClass(void) __asm__("_ZN20hkRootLevelContainer11staticClassEv");
+void *   g4_rbTree_rebalanceForErase(void *, void *) __asm__("_Z11sub_1904AE0PjS_");
+void *   g4_stdString_assign(void *, const void *, uint32_t) __asm__("_ZN6g4_std6string6assignEPPKvPij");
+void     g4_stdString_copyConstruct(void *, const void *) __asm__("_Z11sub_193A2E0PPjS0_");
+void     g4_stdString_constructFromCstr(void *, const char *) __asm__("_ZN6g4_std6string19construct_from_cstrEPjPc");
+void *   g4_opNew(uint32_t) __asm__("_Znwj");
+void *   g4_allocMem(uint32_t, int8_t) __asm__("_Z10sub_4EBBF0jc");
+void *   g4_allocAlignedScratch(uint32_t, int8_t) __asm__("_Z10sub_4EBC30jc");
+void     g4_kfn_658750(void *, uint32_t, int8_t) __asm__("_Z10sub_658750Pjic");
+uint32_t g4_kfn_6644d0(const char *) __asm__("_Z10sub_6644D0Pc");
+void *   g4_kfn_665130(const void *, uint32_t, uint32_t, uint8_t *) __asm__("_Z10sub_665130iiiPh");
+void     g4_kfn_665250(const void *, void *, void *) __asm__("_Z10sub_665250iii");
+void *   g4_kfn_67e990(void *, void *) __asm__("_Z10sub_67E990Pji");
+void     g4_kfn_684fc0(void *) __asm__("_Z10sub_684FC0i");
+void *   g4_kfn_6867f0(const void *, void *) __asm__("_Z10sub_6867F0iPPv");
+void     g4_kfn_69bba0(void *, const char *, void *) __asm__("_Z10sub_69BBA0iPcj");
+void     g4_kfn_69c7b0(const void *, uint32_t, const void *, int32_t *) __asm__("_Z10sub_69C7B0ijPiPj");
+void     g4_kfn_69c860(const void *, uint32_t, const void *, float *) __asm__("_Z10sub_69C860iiPPKN12hkTransformf4SelfEPf");
+float *  g4_kfn_69d0a0(float *, const void *, const void *) __asm__("_Z10sub_69D0A0Pfii");
+void *   g4_kfn_6a1020(void *, const void *) __asm__("_Z10sub_6A1020PiPPPFijE");
+void     g4_kfn_6a4050(const void *, const void *, const void *, const void *, int32_t, void *) __asm__("_Z10sub_6A4050iiiiii");
+void     g4_kfn_6a42b0(const void *, const void *, const void *, void *) __asm__("_Z10sub_6A42B0iiii");
+void     g4_kfn_6b4fb0(void *) __asm__("_Z10sub_6B4FB0Pj");
+float *  g4_kfn_6b5c70(float *, const void *) __asm__("_Z10sub_6B5C70Pfi");
+void *   g4_kfn_6b5d40(void *, void *, const void *) __asm__("_ZN6g4_std35map_string_LoadInPlaceBuffer_f82c084findEPjiPPv");
+void *   g4_kfn_6b5e20(void *) __asm__("_Z10sub_6B5E20Pj");
+void *   g4_kfn_6b6b70(void *, const void *) __asm__("_ZN6g4_std35map_string_vector_Gangstar_H_5c11dd7opIndexEPjPPKv");
+void     g4_kfn_6b8440(void *, void *, uint32_t, const void *) __asm__("_ZN6g4_std38vector_PhysicsWorld_CollideOutp_39a41813M_fill_insertEPiPcjPj");
+void     g4_kfn_6b96f0(void *, uint32_t, const void *) __asm__("_ZN6g4_std38vector_PhysicsWorld_CollideOutp_39a4186resizeEPijPj");
+void *   g4_kfn_6b9ac0(void *, void *, void *, const void *) __asm__("_ZN6g4_std39Rb_tree_string_pair_string_const_16ee7915M_insert_uniqueEPiPjii");
+void *   g4_kfn_6cb240(void *, void *) __asm__("_Z10sub_6CB240PiS_");
+void     g4_glf_FileStreamImpl_Construct(void *, const void *, uint32_t) __asm__("_ZN3glf14FileStreamImpl9ConstructEPNS_8IOStream4SelfEPcS4_");
+uint8_t  g4_glf_Stream_IsOpened(void *) __asm__("_ZN3glf6Stream8IsOpenedEPNS0_4SelfE");
 
 // Verified legacy TU06 / TU07 / PhysicsHavokBuoyancyAction / glf / Havok helpers
 void     g4_kfn_6b4810(const void *) __asm__("_Z10sub_6B4810PKv");
@@ -99,23 +195,11 @@ int32_t  g4_kfn_6bceb0(const void *) __asm__("_ZN26PhysicsHavokBuoyancyAction15r
 void *   g4_glf_getFilename(void *) __asm__("_ZN3glf14FileStreamImpl11GetFilenameEPNS0_4SelfE");
 void     g4_hkpEntity_removeEntityListener(const void *, const void *) __asm__("_ZN9hkpEntity20removeEntityListenerEPKvS1_");
 
-// Recovered g4r_* virtual slot targets & D1 helpers for PhysicsHavokWorld (0x2052248 / 0x2052328)
-int32_t  g4_rec_68e270(void *) __asm__("g4r_68e270");
-void     g4_rec_6a92e0(const void *, void **) __asm__("g4r_6a92e0");
-void     g4_rec_685320(void *, int32_t, int32_t) __asm__("g4r_685320");
-uint8_t  g4_rec_6a4530(void *, const void *, const void *) __asm__("g4r_6a4530");
-int32_t  g4_rec_6afb10(void *, const void *, void *) __asm__("g4r_6afb10");
-int32_t  g4_rec_6aefa0(void *, int32_t, int32_t, int32_t, char *, int32_t *) __asm__("g4r_6aefa0");
-int32_t  g4_rec_6ad560(const void *, const void *, void *) __asm__("g4r_6ad560");
-int32_t  g4_rec_69d260(const void *, const void *) __asm__("g4r_69d260");
-int32_t  g4_rec_689a70(const void *, char *, float *) __asm__("g4r_689a70");
-void *   g4_rec_6a1020(void *, const void *) __asm__("g4r_6a1020");
-int32_t  g4_rec_6b0540(const void *, void *, int32_t, void **) __asm__("g4r_6b0540");
-void *   g4_rec_6a32f0(void *, int32_t) __asm__("g4r_6a32f0");
-void *   g4_rec_68a2b0(void *) __asm__("g4r_68a2b0");
-void     g4_rec_6883f0(const void *) __asm__("g4r_6883f0");
+// Havok SDK 3rd-party hkStringOld helpers (remain in sources/Recovered)
 void     g4_rec_156cac0(void *) __asm__("g4r_156cac0");
 void     g4_rec_156dc00(void *) __asm__("g4r_156dc00");
+void     g4_rec_156f0c0(void *, const void *) __asm__("g4r_156f0c0");
+void     g4_rec_156f130(void *, const char *) __asm__("g4r_156f130");
 
 // Legacy TU06 / Havok / glf / std helpers for PhysicsHavokWorld
 int32_t  g4_kfn_6840c0(const void *, const void *) __asm__("_Z10sub_6840C0iPj");
@@ -153,6 +237,14 @@ void     g4_kfn_6b74f0(const void *, void *) __asm__("_ZN6g4_std39Rb_tree_string
 namespace {
 // g4_u32 removed: all file-local extern "C" decls accept pointers directly
 inline uint32_t g4_f2u(float f) { uint32_t u = 0; std::memcpy(&u, &f, sizeof(u)); return u; }
+inline float g4_u2f(uint32_t u) { float f = 0.0f; std::memcpy(&f, &u, sizeof(f)); return f; }
+
+template <typename OutPtr, typename... Args>
+inline void VCallSret(OutPtr out, const void *obj, size_t byteOffset, Args... args) {
+    const uintptr_t vtbl = *reinterpret_cast<const uintptr_t *>(obj);
+    using Fn = void (*)(OutPtr, const void *, Args...);
+    (*reinterpret_cast<const Fn *>(vtbl + byteOffset))(out, obj, args...);
+}
 
 void hkHeapArrayDestroy(G4HkArrayRaw *arr, int32_t elemSize) {
     const int32_t capAndFlags = arr->m_capacityAndFlags;
@@ -164,6 +256,233 @@ void hkHeapArrayDestroy(G4HkArrayRaw *arr, int32_t elemSize) {
     }
     arr->m_data = nullptr;
     arr->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
+}
+
+void HkMemoryRouterHeapFree(void *ptr, int32_t sizeBytes) {
+    if (ptr == nullptr)
+        return;
+    const uintptr_t tlsAddr = reinterpret_cast<uintptr_t>(
+        _emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
+    void *const heap = *reinterpret_cast<void **>(*reinterpret_cast<uintptr_t *>(tlsAddr) + 44);
+    G4_VCALL<void>(heap, 12, ptr, sizeBytes);
+}
+
+void HkAddReference(void *refObj) {
+    if (refObj == nullptr)
+        return;
+    auto *const bytes = static_cast<uint8_t *>(refObj);
+    if (*reinterpret_cast<const uint16_t *>(bytes + 6) == 0)
+        return;
+    auto *const wordPtr = reinterpret_cast<volatile int32_t *>(bytes + 4);
+    int32_t prev = 0;
+    uint32_t next = 0;
+    do {
+        prev = *wordPtr;
+        const uint32_t hi = static_cast<uint32_t>(prev) & 0xFFFF0000u;
+        const uint32_t lo = static_cast<uint16_t>(static_cast<uint32_t>(prev) + 1u);
+        next = hi | lo;
+    } while (prev != __sync_val_compare_and_swap(wordPtr, prev, static_cast<int32_t>(next)));
+}
+
+inline float HkFastRecip(float value) {
+    int32_t bits = 0;
+    std::memcpy(&bits, &value, sizeof(bits));
+    const int32_t guessBits = (0x7F000000 - bits) & ((bits ^ (bits + 0x7F800000)) >> 31);
+    float r = 0.0f;
+    std::memcpy(&r, &guessBits, sizeof(r));
+    r = (2.0f - r * value) * r;
+    r = (2.0f - r * value) * r;
+    r = (2.0f - r * value) * r;
+    return r;
+}
+
+int32_t HkResolveShapeMaterialId(const uint8_t *shape, uint32_t shapeKey) {
+    constexpr uint8_t kShapeTypeStaticCompound = 16;
+    constexpr uint8_t kShapeTypeBvCompressedMesh = 17;
+    if (shape[0x08] == kShapeTypeStaticCompound) {
+        while (shapeKey != 0xFFFFFFFFu && shape != nullptr && shape[0x08] == kShapeTypeStaticCompound) {
+            // Explicit int8_t: x86 uses movsx on hkpStaticCompoundShape::m_numBitsForChildShapeKey (+0x18).
+            const int8_t shift = *reinterpret_cast<const int8_t *>(shape + 0x18);
+            const uint32_t mask = *reinterpret_cast<const uint32_t *>(shape + 0x1c);
+            const int32_t childIdx = static_cast<int32_t>(shapeKey >> (static_cast<uint8_t>(shift) & 31u));
+            shapeKey &= mask;
+            const int32_t numInstances = *reinterpret_cast<const int32_t *>(shape + 0x24);
+            if (childIdx >= numInstances) {
+                shape = nullptr;
+            } else {
+                const uint8_t *const instances = *reinterpret_cast<const uint8_t *const *>(shape + 0x20);
+                shape = *reinterpret_cast<const uint8_t *const *>(instances + (static_cast<uintptr_t>(childIdx) << 6) + 0x30);
+            }
+        }
+        if (shape == nullptr)
+            return -1;
+    }
+    if (shape[0x08] == kShapeTypeBvCompressedMesh) {
+        return g4_hkpBvCompressedMeshShape_getPrimitiveUserData(shape, shapeKey);
+    }
+    return *reinterpret_cast<const int32_t *>(shape + 0x0c);
+}
+
+void HkExtractHitTriangleOrOriginCm(const uint8_t *havokWorld, const uint32_t *collidable, uint32_t shapeKey, float *outTri9Floats) {
+    if (collidable == nullptr)
+        return;
+    const uint8_t *const rootShape = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(collidable[0]));
+    const uint8_t *const dispatcher = *reinterpret_cast<const uint8_t *const *>(havokWorld + 120);
+    const uint8_t shapeFlags = dispatcher[4 * static_cast<uint32_t>(rootShape[8]) + 274];
+
+    if (shapeKey != 0xFFFFFFFFu && (shapeFlags & 0x40u) != 0) {
+        void *const container = G4_VCALL<void *>(rootShape, 64); // hkpShape::getContainer
+        alignas(16) uint8_t shapeBuf[512];
+        const uint8_t *const childShape = G4_VCALL<const uint8_t *>(container, 24, shapeKey, shapeBuf);
+        if (childShape[8] == 2) { // HKCD_SHAPE_TYPE_TRIANGLE
+            const void *const transform = reinterpret_cast<const void *>(static_cast<uintptr_t>(collidable[2]));
+            alignas(16) float v0[4], v1[4], v2[4];
+            g4_hkVector4f_setTransformedPos(v0, transform, childShape + 32);
+            g4_hkVector4f_setTransformedPos(v1, transform, childShape + 48);
+            g4_hkVector4f_setTransformedPos(v2, transform, childShape + 64);
+            outTri9Floats[0] = v0[0] * 100.0f;
+            outTri9Floats[1] = v0[1] * 100.0f;
+            outTri9Floats[2] = v0[2] * 100.0f;
+            outTri9Floats[3] = v1[0] * 100.0f;
+            outTri9Floats[4] = v1[1] * 100.0f;
+            outTri9Floats[5] = v1[2] * 100.0f;
+            outTri9Floats[6] = v2[0] * 100.0f;
+            outTri9Floats[7] = v2[1] * 100.0f;
+            outTri9Floats[8] = v2[2] * 100.0f;
+            return;
+        }
+    }
+
+    const auto *const transformFloats = reinterpret_cast<const float *>(static_cast<uintptr_t>(collidable[2]));
+    const float ox = transformFloats[12] * 100.0f;
+    const float oy = transformFloats[13] * 100.0f;
+    const float oz = transformFloats[14] * 100.0f;
+    outTri9Floats[0] = ox; outTri9Floats[1] = oy; outTri9Floats[2] = oz;
+    outTri9Floats[3] = ox; outTri9Floats[4] = oy; outTri9Floats[5] = oz;
+    outTri9Floats[6] = ox; outTri9Floats[7] = oy; outTri9Floats[8] = oz;
+}
+
+void *W3ePhysW1LookupCachedPhantom(const PhysicsHavokWorld *world, const char *cacheName) {
+    if (cacheName == nullptr)
+        return nullptr;
+    G4CowStringRaw keyStr{};
+    g4_stdString_constructFromCstr(&keyStr, cacheName);
+    void *const internedName = g4_kfn_6867f0(world, &keyStr);
+    g4_kfn_1938b70(&keyStr);
+    return g4_hkHashMap_getWithDefault(&world->m_hashMap_118, internedName, 0);
+}
+
+void W3ePhysW1InitDefaultCollideOutput(uint32_t *outWords21) {
+    outWords21[1] = 0;
+    g4_kfn_67e990(&outWords21[1], nullptr);
+    std::memset(&outWords21[2], 0, 36);
+    std::memset(&outWords21[13], 0, 24);
+    g4_kfn_67e990(&outWords21[1], nullptr);
+    outWords21[11] = 0xFFFFFFFFu;
+    outWords21[12] = 0xFFFFFFFFu;
+    outWords21[0] = 0xFFFFFFFFu;
+    outWords21[19] = 0;
+    outWords21[20] = 0;
+}
+
+void W3ePhysW1ResizeCollideOutputVec(G4VectorRaw *outVec, uint32_t newCount) {
+    uint32_t defaultElem[21];
+    W3ePhysW1InitDefaultCollideOutput(defaultElem);
+    auto *const start = static_cast<uint8_t *>(outVec->m_start);
+    auto *const finish = static_cast<uint8_t *>(outVec->m_finish);
+    const uint32_t oldCount = static_cast<uint32_t>(static_cast<size_t>(finish - start) / 84u);
+    if (newCount > oldCount) {
+        g4_kfn_6b8440(outVec, finish, newCount - oldCount, defaultElem);
+    } else if (newCount < oldCount) {
+        auto *const newFinish = start + 84u * newCount;
+        for (uint8_t *cur = newFinish; cur != finish; cur += 84) {
+            g4_kfn_67e990(cur + 4, nullptr);
+        }
+        outVec->m_finish = newFinish;
+    }
+    g4_kfn_67e990(&defaultElem[1], nullptr);
+}
+
+struct W3ePhysW1HavokRayInput {
+    float from[4];                        // +0x00..+0x0f
+    float to[4];                          // +0x10..+0x1f
+    uint8_t enableShapeCollectionFilter;  // +0x20
+    uint8_t pad21[3];                     // +0x21..+0x23
+    uint32_t filterInfo;                  // +0x24
+    uint32_t userData;                    // +0x28
+    uint32_t pad2c;                       // +0x2c
+};
+
+struct W3ePhysW1ClosestRayCollector {
+    uint32_t vtable;                      // +0x00 (&off_2055208)
+    float earlyOutHitFraction;            // +0x04 (1.0f)
+    uint32_t pad08[2];                    // +0x08..+0x0f
+    uint32_t rayHitOutput[18];            // +0x10..+0x57 (72 B; +0x54 = rootCollidable)
+    uint32_t pad58[2];                    // +0x58..+0x5f
+    void *ignoreCollidable;               // +0x60
+    uint32_t pad64[3];                    // +0x64..+0x6f (112 B)
+};
+
+// Binary VA: 0x69cda0 (inlined query-shape factory for PhysicsHavokWorld::Query)
+void *HkMemoryRouterHeapAlloc(int32_t sizeBytes);
+
+void *W3ePhysW1CreateHavokQueryShape(const uint32_t *queryInput) {
+    const int32_t shapeType = G4_VCALL<int32_t>(queryInput, 4);
+    const auto *const shapeData = reinterpret_cast<const float *>(static_cast<uintptr_t>(queryInput[7]));
+    constexpr float kCmToM = 0.01f;
+    switch (shapeType) {
+        case 0: { // Sphere
+            const float radius = shapeData[1] * kCmToM;
+            void *const shape = HkMemoryRouterHeapAlloc(32);
+            g4_hkpSphereShape_Construct(shape, radius);
+            return shape;
+        }
+        case 1: { // Capsule
+            alignas(16) float ptA[4] = { shapeData[2] * kCmToM, shapeData[3] * kCmToM, shapeData[4] * kCmToM, 0.0f };
+            alignas(16) float ptB[4] = { shapeData[5] * kCmToM, shapeData[6] * kCmToM, shapeData[7] * kCmToM, 0.0f };
+            const float radius = shapeData[1] * kCmToM;
+            void *const shape = HkMemoryRouterHeapAlloc(64);
+            g4_hkpCapsuleShape_Construct(shape, ptA, ptB, radius);
+            return shape;
+        }
+        case 2: { // Box
+            alignas(16) float halfExtents[4] = { shapeData[17] * kCmToM, shapeData[18] * kCmToM, shapeData[19] * kCmToM, 0.0f };
+            void *const shape = HkMemoryRouterHeapAlloc(48);
+            g4_hkpBoxShape_Construct(shape, halfExtents, g4_u2f(hkConvexShapeDefaultRadius));
+            return shape;
+        }
+        case 3: { // Cylinder
+            alignas(16) float ptA[4] = { shapeData[2] * kCmToM, shapeData[3] * kCmToM, shapeData[4] * kCmToM, 0.0f };
+            alignas(16) float ptB[4] = { shapeData[5] * kCmToM, shapeData[6] * kCmToM, shapeData[7] * kCmToM, 0.0f };
+            const float radius = shapeData[1] * kCmToM;
+            void *const shape = HkMemoryRouterHeapAlloc(96);
+            g4_hkpCylinderShape_Construct(shape, ptA, ptB, radius, g4_u2f(hkConvexShapeDefaultRadius));
+            return shape;
+        }
+        default:
+            return nullptr;
+    }
+}
+
+void *W3ePhysW1AllocQueryCollidable(void *shape, void *transform, uint32_t filterInfo) {
+    auto *const col = static_cast<uint8_t *>(HkMemoryRouterHeapAlloc(80));
+    *reinterpret_cast<void **>(col + 0x00) = shape;
+    *reinterpret_cast<uint32_t *>(col + 0x04) = 0xFFFFFFFFu;
+    *reinterpret_cast<void **>(col + 0x08) = transform;
+    *reinterpret_cast<uint32_t *>(col + 0x0c) = 0;
+    col[0x10] = 0;
+    col[0x11] = 8;
+    *reinterpret_cast<uint16_t *>(col + 0x12) = 0;
+    *reinterpret_cast<uint32_t *>(col + 0x14) = 0;
+    col[0x18] = 0;
+    col[0x19] = 127;
+    col[0x1a] = 0xFFu;
+    *reinterpret_cast<uint32_t *>(col + 0x1c) = 0;
+    g4_hkpCollidableBvd_Construct(col + 0x20);
+    *reinterpret_cast<uint32_t *>(col + 0x4c) = 0xBF800000u; // -1.0f
+    col[0x19] = static_cast<uint8_t>(-20);
+    *reinterpret_cast<uint32_t *>(col + 0x1c) = filterInfo;
+    return col;
 }
 
 // Fast 3-iteration Havok-equivalent reciprocal sqrt & vector length used in vehicle physics.
@@ -294,8 +613,56 @@ void G4HkpEntityListenerForAction::entityDeletedCallback(void *) {}
 // ============================================================================
 
 // 1. PhysicsHavokEntityContactListener (_ZTV 0x204ea80, 84B)
+// Binary VA: 0x687b80
 void PhysicsHavokEntityContactListener::contactPointCallback(const hkpContactPointEvent &e) {
-    g4_rec_687b80(this, &e);
+    const auto *const eventWords = reinterpret_cast<const uint32_t *>(&e);
+    uint8_t *const selfEntity = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(m_userData));
+    uint8_t *otherEntity = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(eventWords[1]));
+    if (selfEntity == otherEntity) {
+        otherEntity = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(eventWords[2]));
+    }
+
+    // Only project velocities when both bodies share the same Havok motion type (+0xe8).
+    if (selfEntity[232] != otherEntity[232])
+        return;
+
+    void *const contactMgr = reinterpret_cast<void *>(static_cast<uintptr_t>(eventWords[3]));
+    const float deltaPosX = *reinterpret_cast<const float *>(selfEntity + 288) - *reinterpret_cast<const float *>(otherEntity + 288);
+    const float deltaPosY = *reinterpret_cast<const float *>(selfEntity + 292) - *reinterpret_cast<const float *>(otherEntity + 292);
+    const float deltaPosZ = *reinterpret_cast<const float *>(selfEntity + 296) - *reinterpret_cast<const float *>(otherEntity + 296);
+
+    G4HkArrayRaw contactPointIds{ nullptr, 0, static_cast<int32_t>(0x80000000u) };
+    G4_VCALL<void>(contactMgr, 56, &contactPointIds); // getAllContactPointIds
+
+    for (int32_t i = 0; i < contactPointIds.m_size; ++i) {
+        const uint16_t cpId = static_cast<const uint16_t *>(contactPointIds.m_data)[i];
+        const auto *const contactPt = G4_VCALL<const float *>(contactMgr, 52, static_cast<int32_t>(cpId)); // getContactPoint
+        if (contactPt == nullptr)
+            continue;
+
+        const float velX = *reinterpret_cast<const float *>(otherEntity + 432);
+        const float velY = *reinterpret_cast<const float *>(otherEntity + 436);
+        const float velZ = *reinterpret_cast<const float *>(otherEntity + 440);
+        const float velW = *reinterpret_cast<const float *>(otherEntity + 444);
+
+        if (deltaPosY * velY + deltaPosX * velX + deltaPosZ * velZ >= 0.0f) {
+            const float normX = contactPt[4];
+            const float normY = contactPt[5];
+            const float normZ = contactPt[6];
+            const float normW = contactPt[7];
+            const float proj = velY * normY + velX * normX + velZ * normZ;
+            alignas(16) float newVel[4] = {
+                velX - normX * proj,
+                velY - normY * proj,
+                velZ - normZ * proj,
+                velW - normW * proj,
+            };
+            g4_hkpEntity_activate(otherEntity);
+            G4_VCALL<void>(otherEntity + 224, 80, newVel); // hkpMotion::setLinearVelocity
+        }
+    }
+
+    hkHeapArrayDestroy(&contactPointIds, 2);
 }
 void PhysicsHavokEntityContactListener::collisionAddedCallback(const hkpCollisionEvent &) {}
 void PhysicsHavokEntityContactListener::collisionRemovedCallback(const hkpCollisionEvent &) {}
@@ -1075,8 +1442,36 @@ int32_t PhysicsVehicleLinearCastWheelCollide::vslot_13_wheelCollideCallback(cons
 
 // 12. PhysicsHavokWorldBorder (_ZTV 0x2055040, 124B)
 PhysicsHavokWorldBorder::~PhysicsHavokWorldBorder() = default;
-int32_t PhysicsHavokWorldBorder::vslot_05_maxPositionExceededCallback(void *a0) {
-    return g4_rec_6b2c00(this, a0);
+// Binary VA: 0x6b2c00
+int32_t PhysicsHavokWorldBorder::vslot_05_maxPositionExceededCallback(void *rigidBody) {
+    auto *const bodyWords = static_cast<uint32_t *>(rigidBody);
+    const auto *const bodyFloats = static_cast<const float *>(rigidBody);
+    const char *const entityName = reinterpret_cast<const char *>(static_cast<uintptr_t>(bodyWords[30] & 0xFFFFFFFEu));
+    std::printf(
+        "WARNING: Entity %s exited broadphase border: %6.2f %6.2f %6.2f\n",
+        entityName,
+        bodyFloats[72],
+        bodyFloats[73],
+        bodyFloats[74]);
+
+    constexpr float kBorderResetZ = 1500.0f; // 0x44BB8000 (1153138688)
+    alignas(16) float clampedPos[4];
+    if (std::fabs(bodyFloats[74]) > 4999.9f) {
+        clampedPos[0] = bodyFloats[72];
+        clampedPos[1] = bodyFloats[73];
+        clampedPos[2] = kBorderResetZ;
+        clampedPos[3] = bodyFloats[75];
+    } else {
+        clampedPos[0] = 0.0f;
+        clampedPos[1] = 0.0f;
+        clampedPos[2] = kBorderResetZ;
+        clampedPos[3] = 0.0f;
+    }
+    g4_hkpRigidBody_setPosition(rigidBody, clampedPos);
+
+    alignas(16) float zeroVel[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+    g4_hkpEntity_activate(rigidBody);
+    return G4_VCALL<int32_t>(bodyWords + 56, 80, zeroVel); // hkpMotion::setLinearVelocity
 }
 
 // 13. WaterTriggerVolume (_ZTV 0x2055140, 168B)
@@ -1226,43 +1621,911 @@ PhysicsHavokWorld::~PhysicsHavokWorld() {
     g4_kfn_6b7930(&m_loadInPlaceMap, m_loadInPlaceMap.m_parent);
     g4_kfn_6b74f0(&m_areaBodyMap, m_areaBodyMap.m_parent);
 }
-bool PhysicsHavokWorld::Init() { return g4_rec_68e270(this) != 0; }
+// Binary VA: 0x68e270
+bool PhysicsHavokWorld::Init() {
+    if (m_havokData_b0[1] != 0)
+        return true;
+
+    if (m_havokData_b0[2] == 0) {
+        auto *const filter = static_cast<uint32_t *>(HkMemoryRouterHeapAlloc(52));
+        g4_hkpCollisionFilter_Construct(filter);
+        filter[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204EBA8));
+        filter[2] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204EBE4));
+        filter[3] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204EBF8));
+        filter[4] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204EC14));
+        filter[5] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204EC28));
+        filter[8] = 4u;
+        filter[12] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m_filterInfo));
+        m_havokData_b0[2] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(filter));
+    }
+
+    alignas(16) uint32_t worldCinfo[60];
+    std::memset(worldCinfo, 0, sizeof(worldCinfo));
+    g4_hkpWorldCinfo_Construct(worldCinfo);
+    auto *const cinfoBytes = reinterpret_cast<uint8_t *>(worldCinfo);
+    cinfoBytes[0x28] = 0; // m_simulationType = SIMULATION_TYPE_SINGLE_THREADED
+    g4_hkpWorldCinfo_setupSolverInfo(worldCinfo, 1);
+    g4_hkpWorldCinfo_setBroadPhaseWorldSize(worldCinfo, 0x461C4000u); // 10000.0f
+    // m_gravity = (0, 0, -9.80665f, 0)
+    worldCinfo[4] = 0;
+    worldCinfo[5] = 0;
+    worldCinfo[6] = 0xC11CE803u; // -9.80665f (-1055066685)
+    worldCinfo[7] = 0;
+    cinfoBytes[0x29] = 3;   // m_broadPhaseBorderBehaviour
+    cinfoBytes[0x70] = 1;   // m_fireCollisionCallbacks
+    const float fixedStep = static_cast<float>(this->GetFixedTimestep());
+    std::memcpy(cinfoBytes + 0x64, &fixedStep, sizeof(fixedStep)); // m_expectedMinPsiDeltaTime
+
+    void *const collisionFilter = reinterpret_cast<void *>(static_cast<uintptr_t>(m_havokData_b0[2]));
+    HkAddReference(collisionFilter);
+    void *&cinfoFilter = *reinterpret_cast<void **>(cinfoBytes + 0x54);
+    if (cinfoFilter != nullptr) {
+        g4_kfn_6b4810(cinfoFilter);
+    }
+    cinfoFilter = collisionFilter;
+    worldCinfo[20] = 0x3C75C28Fu; // 0.015f m_collisionTolerance (1014350479)
+
+    void *const havokWorld = HkMemoryRouterHeapAlloc(896);
+    g4_hkpWorld_Construct(havokWorld, worldCinfo, 20140100u);
+    m_havokData_b0[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(havokWorld));
+
+    g4_hkpWorld_lock(havokWorld);
+
+    // Install world-wide PhysicsContactListener (8 bytes, vtable off_2055008).
+    auto *const contactListener = static_cast<uint32_t *>(g4_opNew(8u));
+    contactListener[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2055008));
+    contactListener[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this));
+    g4_hkpWorld_addContactListener(havokWorld, contactListener);
+    g4_hkpWorld_addWorldPostCollideListener(havokWorld, static_cast<hkpWorldPostCollideListener *>(this));
+
+    // Install PhysicsHavokWorldBorder (72 bytes, MI vtables off_2055048..off_20550AC).
+    auto *const border = static_cast<uint32_t *>(HkMemoryRouterHeapAlloc(72));
+    g4_hkpBroadPhaseBorder_Construct(border, havokWorld, 0, 0);
+    border[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2055048));
+    border[2] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205507C));
+    border[3] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2055094));
+    border[4] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20550AC));
+    border[17] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this));
+    g4_hkpWorld_setBroadPhaseBorder(havokWorld, border);
+
+    // Configure process collision input tolerance (0.1f) and register all collision agents.
+    auto *const worldBytes = static_cast<uint8_t *>(havokWorld);
+    uint32_t *const collisionInput = *reinterpret_cast<uint32_t **>(worldBytes + 112);
+    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(collisionInput[28])) = 0x3DCCCCCDu; // 0.1f
+    void *const dispatcher = *reinterpret_cast<void **>(worldBytes + 120);
+    g4_hkpAgentRegisterUtil_registerAllAgents(dispatcher);
+
+    G4_VCALL<void>(g4_hkBuiltinTypeRegistry, 32, &dword_20D5FC4, &unk_20D5FE0);
+
+    if (m_field_128 == 0) {
+        auto *const refObj = static_cast<uint32_t *>(HkMemoryRouterHeapAlloc(8));
+        refObj[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20A1E28));
+        refObj[1] = static_cast<uint32_t>(-65535);
+        m_field_128 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(refObj));
+    }
+
+    g4_hkpWorld_unlock(havokWorld);
+
+    // Destroy stack hkpWorldCinfo references.
+    worldCinfo[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20550C8));
+    void *&cinfoWatchDog = *reinterpret_cast<void **>(cinfoBytes + 0x68);
+    if (cinfoWatchDog != nullptr) {
+        g4_kfn_6b4810(cinfoWatchDog);
+        cinfoWatchDog = nullptr;
+    }
+    void *&cinfoConvexFilter = *reinterpret_cast<void **>(cinfoBytes + 0x58);
+    if (cinfoConvexFilter != nullptr) {
+        g4_kfn_6b4810(cinfoConvexFilter);
+        cinfoConvexFilter = nullptr;
+    }
+    if (cinfoFilter != nullptr) {
+        g4_kfn_6b4810(cinfoFilter);
+    }
+    return true;
+}
+
 bool PhysicsHavokWorld::Init(const PhysicsWorldCInfo &info) { return g4_kfn_6840c0(this, &info) != 0; }
 void PhysicsHavokWorld::Terminate() {}
 bool PhysicsHavokWorld::Load(const G4CowStringSlot &path, const PhysicsBodyCInfo &info) {
     return g4_kfn_6a9490(this, &path, &info) != 0;
 }
 void PhysicsHavokWorld::Unload() { g4_kfn_6aba20(this); }
+
+// Binary VA: 0x6a92e0
 void PhysicsHavokWorld::UnloadArea(const G4CowStringSlot &area) {
-    g4_rec_6a92e0(this, const_cast<void **>(reinterpret_cast<const void *const *>(&area)));
+    auto *const bodyVec = static_cast<G4VectorRaw *>(g4_kfn_6b6b70(&m_areaBodyMap, &area));
+    auto **start = static_cast<void **>(bodyVec->m_start);
+    auto **finish = static_cast<void **>(bodyVec->m_finish);
+    const size_t initialCount = static_cast<size_t>(finish - start);
+    if (initialCount != 0) {
+        for (size_t i = 0; i < static_cast<size_t>(finish - start); ++i) {
+            if (start[i] != nullptr) {
+                G4_VCALL<void>(start[i], 4); // delete body
+                start = static_cast<void **>(bodyVec->m_start);
+                finish = static_cast<void **>(bodyVec->m_finish);
+            }
+        }
+    }
+    for (auto **cur = start; cur != finish; ++cur) {
+        g4_kfn_67e990(cur, nullptr);
+    }
+    bodyVec->m_finish = start;
+
+    // Locate and erase matching LoadInPlaceBuffer node in m_loadInPlaceMap.
+    auto *node = static_cast<uint32_t *>(m_loadInPlaceMap.m_parent);
+    if (node == nullptr)
+        return;
+
+    auto *const endSentinel = reinterpret_cast<uint32_t *>(&m_loadInPlaceMap.m_headerColor);
+    const char *const areaChars = area.data;
+    const uint32_t areaLen = *(reinterpret_cast<const uint32_t *>(areaChars) - 3);
+    uint32_t *lowerBound = endSentinel;
+
+    while (node != nullptr) {
+        const char *const nodeChars = reinterpret_cast<const char *>(static_cast<uintptr_t>(node[4]));
+        const uint32_t nodeLen = *(reinterpret_cast<const uint32_t *>(nodeChars) - 3);
+        const uint32_t minLen = (areaLen <= nodeLen) ? areaLen : nodeLen;
+        int32_t cmp = std::memcmp(nodeChars, areaChars, minLen);
+        if (cmp == 0) {
+            cmp = static_cast<int32_t>(nodeLen - areaLen);
+        }
+        if (cmp >= 0) {
+            lowerBound = node;
+            node = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node[2])); // left
+        } else {
+            node = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node[3])); // right
+        }
+    }
+
+    if (lowerBound != endSentinel) {
+        const char *const lbChars = reinterpret_cast<const char *>(static_cast<uintptr_t>(lowerBound[4]));
+        const uint32_t lbLen = *(reinterpret_cast<const uint32_t *>(lbChars) - 3);
+        const uint32_t minLen = (areaLen <= lbLen) ? areaLen : lbLen;
+        int32_t cmp = std::memcmp(areaChars, lbChars, minLen);
+        if (cmp == 0) {
+            cmp = static_cast<int32_t>(areaLen - lbLen);
+        }
+        if (cmp >= 0) {
+            g4_hkNativePackfileUtils_unloadInPlace(
+                reinterpret_cast<void *>(static_cast<uintptr_t>(lowerBound[6])));
+            g4_kfn_4ebb90(reinterpret_cast<void *>(static_cast<uintptr_t>(lowerBound[5])));
+            auto *const erasedNode = static_cast<uint32_t *>(g4_rbTree_rebalanceForErase(lowerBound, endSentinel));
+            g4_kfn_1938b70(&erasedNode[4]);
+            g4_kfn_4ebb90(erasedNode);
+            --m_loadInPlaceMap.m_nodeCount;
+        }
+    }
 }
+
 void PhysicsHavokWorld::Update(float dt, bool flag) {
     g4_kfn_684dc0(this, g4_f2u(dt), flag ? 1u : 0u);
 }
+
+// Binary VA: 0x685320
 void PhysicsHavokWorld::UpdateThreaded(float dt, bool flag) {
-    g4_rec_685320(this, static_cast<int32_t>(g4_f2u(dt)), flag ? 1 : 0);
+    g4_kfn_658750(this, g4_f2u(dt), flag ? 1 : 0);
+    void *const havokWorld = reinterpret_cast<void *>(static_cast<uintptr_t>(m_havokData_b0[1]));
+    m_field10 = 0;
+    if (havokWorld == nullptr || dt <= 0.0001f)
+        return;
+
+    using StepCallback = void (*)(uint32_t, int32_t, uint32_t);
+    auto *const stepCb = reinterpret_cast<StepCallback>(static_cast<uintptr_t>(m_cinfoField08));
+
+    if (!flag) {
+        if (stepCb != nullptr) {
+            stepCb(g4_f2u(dt), 1, m_cinfoField0C);
+        }
+        return;
+    }
+
+    void *const memSystem = g4_hkMemorySystem_getInstance();
+    alignas(16) uint32_t workerRouter[24];
+    std::memset(workerRouter, 0, sizeof(workerRouter));
+    g4_hkMemoryRouter_Construct(workerRouter);
+    uint8_t baseSystemGuard[4] = {};
+
+    const bool useThreadInit = (*reinterpret_cast<const uint8_t *>(
+        static_cast<uintptr_t>(dword_20D90F0) + 540u * dword_20BAD70 + 372u) != 0);
+    if (useThreadInit) {
+        G4_VCALL<void>(memSystem, 16, workerRouter, "worker", 3);
+        g4_hkBaseSystem_initThread(baseSystemGuard, workerRouter);
+    }
+
+    g4_hkpWorld_setFrameTimeMarker(havokWorld, std::fmin(dt, 0.1f));
+    g4_hkpWorld_advanceTime(havokWorld);
+
+    float accumTime = 0.0f;
+    while (static_cast<uint8_t>(g4_hkpWorld_isSimulationAtMarker(havokWorld)) == 0) {
+        g4_hkpWorld_isSimulationAtPsi(havokWorld);
+        const float stepDt = static_cast<float>(this->GetFixedTimestep());
+        accumTime += stepDt;
+        auto *const loopCb = reinterpret_cast<StepCallback>(static_cast<uintptr_t>(m_cinfoField08));
+        if (loopCb != nullptr) {
+            loopCb(g4_f2u(accumTime), 0, m_cinfoField0C);
+        }
+        this->vslot_48();
+        const float simStep = static_cast<float>(this->GetFixedTimestep());
+        if (g4_hkpWorld_stepDeltaTime(havokWorld, simStep) != 0)
+            break;
+        this->ProcessCollision();
+    }
+
+    std::memcpy(&m_field10, &accumTime, sizeof(accumTime));
+    auto *const finalCb = reinterpret_cast<StepCallback>(static_cast<uintptr_t>(m_cinfoField08));
+    if (finalCb != nullptr && accumTime > 0.0001f) {
+        finalCb(g4_f2u(accumTime), 1, m_cinfoField0C);
+    }
+
+    if (useThreadInit) {
+        g4_hkBaseSystem_quitThread(baseSystemGuard);
+        G4_VCALL<void>(memSystem, 20, workerRouter, 3);
+    }
+    workerRouter[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2097368));
+    g4_hkMemoryAllocator_Destroy(workerRouter);
 }
+
 void PhysicsHavokWorld::WaitUpdate() {}
 double PhysicsHavokWorld::GetFixedTimestep() const { return static_cast<double>(g4_kfn_6b1320()); }
+
+// Binary VA: 0x6a4530
 bool PhysicsHavokWorld::RayCast(const QueryCollideRay &ray, CollideOutput &out) {
-    return g4_rec_6a4530(this, &ray, &out) != 0;
+    const auto *const rayWords = reinterpret_cast<const uint32_t *>(&ray);
+    const auto *const rayFloats = reinterpret_cast<const float *>(&ray);
+    const auto *const rayBytes = reinterpret_cast<const uint8_t *>(&ray);
+
+    void *ignoreCollidable = nullptr;
+    if (rayWords[4] != 0) {
+        const uintptr_t rigidBody = static_cast<uintptr_t>(this->vslot_41(static_cast<int32_t>(rayWords[4])));
+        ignoreCollidable = reinterpret_cast<void *>(rigidBody + 16u);
+    }
+
+    alignas(16) W3ePhysW1ClosestRayCollector collector{};
+    collector.vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2055208));
+    collector.earlyOutHitFraction = 1.0f;
+    collector.rayHitOutput[4] = 0x3F800000u; // hitFraction = 1.0f
+    collector.rayHitOutput[5] = 0xFFFFFFFFu; // extraInfo = -1
+    collector.rayHitOutput[8] = 0xFFFFFFFFu; // shapeKeys[0] = -1
+    collector.rayHitOutput[16] = 0;          // shapeKeyIndex = 0
+    collector.rayHitOutput[17] = 0;          // rootCollidable = nullptr
+    collector.ignoreCollidable = ignoreCollidable;
+
+    constexpr float kCmToM = 0.01f;
+    alignas(16) W3ePhysW1HavokRayInput rayInput{};
+    rayInput.from[0] = rayFloats[5] * kCmToM;
+    rayInput.from[1] = rayFloats[6] * kCmToM;
+    rayInput.from[2] = rayFloats[7] * kCmToM;
+    rayInput.from[3] = 0.0f;
+    rayInput.to[0] = rayFloats[8] * kCmToM;
+    rayInput.to[1] = rayFloats[9] * kCmToM;
+    rayInput.to[2] = rayFloats[10] * kCmToM;
+    rayInput.to[3] = 0.0f;
+    rayInput.enableShapeCollectionFilter = rayBytes[12];
+    rayInput.filterInfo = rayWords[2];
+    rayInput.userData = 0;
+
+    const char *const cacheName = reinterpret_cast<const char *>(static_cast<uintptr_t>(rayWords[1]));
+    void *const phantom = W3ePhysW1LookupCachedPhantom(this, cacheName);
+    if (phantom != nullptr) {
+        g4_hkpAabbPhantom_castRay(phantom, &rayInput, &collector);
+    } else {
+        void *const havokWorld = reinterpret_cast<void *>(static_cast<uintptr_t>(m_havokData_b0[1]));
+        g4_hkpWorld_castRay(havokWorld, &rayInput, &collector);
+    }
+
+    if (collector.rayHitOutput[17] != 0) {
+        g4_kfn_6a42b0(this, &rayInput, collector.rayHitOutput, &out);
+        return true;
+    }
+    return false;
 }
+
+// Binary VA: 0x6afb10
 bool PhysicsHavokWorld::RayCast(const QueryCollideRay &ray, G4VectorRaw &outList) {
-    return g4_rec_6afb10(this, &ray, &outList) != 0;
+    const auto *const rayWords = reinterpret_cast<const uint32_t *>(&ray);
+    const auto *const rayFloats = reinterpret_cast<const float *>(&ray);
+    const auto *const rayBytes = reinterpret_cast<const uint8_t *>(&ray);
+
+    void *ignoreCollidable = nullptr;
+    if (rayWords[4] != 0) {
+        const uintptr_t rigidBody = static_cast<uintptr_t>(this->vslot_41(static_cast<int32_t>(rayWords[4])));
+        ignoreCollidable = reinterpret_cast<void *>(rigidBody + 16u);
+    }
+
+    struct W3ePhysW1AllHitsCollector {
+        uint32_t vtable;          // +0x00 (&off_2055220)
+        float earlyOutHitFraction;// +0x04 (1.0f)
+        void *ignoreCollidable;   // +0x08
+        G4HkArrayRaw hits;        // +0x0c..+0x17 (elemSize=80)
+        int32_t hitCount;         // +0x18
+    };
+    W3ePhysW1AllHitsCollector collector{};
+    collector.vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2055220));
+    collector.earlyOutHitFraction = 1.0f;
+    collector.ignoreCollidable = ignoreCollidable;
+
+    int32_t allocBytes = 640; // 8 * 80 bytes
+    void *const alloc = &hkContainerHeapAllocator::s_alloc;
+    auto *const hitBuf = G4_VCALL<uint32_t *>(alloc, 16, &allocBytes);
+    const int32_t cap = allocBytes / 80;
+    collector.hits.m_data = hitBuf;
+    collector.hits.m_size = 8;
+    collector.hits.m_capacityAndFlags = (cap == 0) ? static_cast<int32_t>(0x80000000u) : cap;
+    collector.hitCount = 0;
+
+    for (int32_t i = 0; i < collector.hits.m_size; ++i) {
+        uint32_t *const slot = &hitBuf[20 * i];
+        slot[4] = 0x3F800000u; // hitFraction = 1.0f
+        slot[5] = 0xFFFFFFFFu; // extraInfo = -1
+        slot[8] = 0xFFFFFFFFu; // shapeKeys[0] = -1
+        slot[16] = 0;          // shapeKeyIndex = 0
+        slot[17] = 0;          // rootCollidable = nullptr
+    }
+
+    constexpr float kCmToM = 0.01f;
+    alignas(16) W3ePhysW1HavokRayInput rayInput{};
+    rayInput.from[0] = rayFloats[5] * kCmToM;
+    rayInput.from[1] = rayFloats[6] * kCmToM;
+    rayInput.from[2] = rayFloats[7] * kCmToM;
+    rayInput.from[3] = 0.0f;
+    rayInput.to[0] = rayFloats[8] * kCmToM;
+    rayInput.to[1] = rayFloats[9] * kCmToM;
+    rayInput.to[2] = rayFloats[10] * kCmToM;
+    rayInput.to[3] = 0.0f;
+    rayInput.enableShapeCollectionFilter = rayBytes[12];
+    rayInput.filterInfo = rayWords[2];
+    rayInput.userData = 0;
+
+    const char *const cacheName = reinterpret_cast<const char *>(static_cast<uintptr_t>(rayWords[1]));
+    void *const phantom = W3ePhysW1LookupCachedPhantom(this, cacheName);
+    if (phantom != nullptr) {
+        g4_hkpAabbPhantom_castRay(phantom, &rayInput, &collector);
+    } else {
+        void *const havokWorld = reinterpret_cast<void *>(static_cast<uintptr_t>(m_havokData_b0[1]));
+        g4_hkpWorld_castRay(havokWorld, &rayInput, &collector);
+    }
+
+    const bool anyHit = (collector.hitCount != 0);
+    if (anyHit) {
+        W3ePhysW1ResizeCollideOutputVec(&outList, static_cast<uint32_t>(collector.hitCount));
+
+        const auto *const havokWorldBytes = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(m_havokData_b0[1]));
+        auto *const hitsArray = static_cast<uint32_t *>(collector.hits.m_data);
+
+        for (int32_t i = 0; i < collector.hitCount; ++i) {
+            const uint32_t *const hit = &hitsArray[20 * i];
+            uint8_t *const dstBytes = static_cast<uint8_t *>(outList.m_start) + 84u * static_cast<size_t>(i);
+            auto *const dstWords = reinterpret_cast<uint32_t *>(dstBytes);
+            auto *const dstFloats = reinterpret_cast<float *>(dstBytes);
+
+            float hitFraction = 0.0f;
+            std::memcpy(&hitFraction, &hit[4], sizeof(hitFraction));
+            const float dx = (rayInput.to[0] - rayInput.from[0]) * hitFraction;
+            const float dy = (rayInput.to[1] - rayInput.from[1]) * hitFraction;
+            const float dz = (rayInput.to[2] - rayInput.from[2]) * hitFraction;
+
+            dstWords[0] = 0;
+            dstWords[20] = hit[4];
+            dstFloats[19] = HkFastLength3(dx, dy, dz) * 100.0f;
+            dstFloats[16] = (dx + rayInput.from[0]) * 100.0f;
+            dstFloats[17] = (dy + rayInput.from[1]) * 100.0f;
+            dstFloats[18] = (dz + rayInput.from[2]) * 100.0f;
+            dstWords[13] = hit[0];
+            dstWords[14] = hit[1];
+            dstWords[15] = hit[2];
+
+            const auto *const hitCollidable = reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(hit[17]));
+            const auto *const colBytes = reinterpret_cast<const uint8_t *>(hitCollidable);
+            const int8_t ownerOffset = *reinterpret_cast<const int8_t *>(colBytes + 16);
+            void *const ownerBody = *reinterpret_cast<void *const *>(colBytes + ownerOffset + 12);
+            g4_kfn_67e990(dstBytes + 4, ownerBody);
+
+            uint32_t leafShapeKey = hit[8];
+            if (leafShapeKey != 0xFFFFFFFFu) {
+                int32_t keyIdx = 0;
+                while (hit[keyIdx + 9] != 0xFFFFFFFFu) {
+                    ++keyIdx;
+                }
+                leafShapeKey = hit[keyIdx + 8];
+            }
+            dstWords[12] = leafShapeKey;
+
+            const auto *const rootShape = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(hitCollidable[0]));
+            dstWords[11] = static_cast<uint32_t>(HkResolveShapeMaterialId(rootShape, leafShapeKey));
+            HkExtractHitTriangleOrOriginCm(havokWorldBytes, hitCollidable, leafShapeKey, &dstFloats[2]);
+        }
+    }
+
+    hkHeapArrayDestroy(&collector.hits, 80);
+    return anyHit;
 }
-bool PhysicsHavokWorld::RayGroupCast(int32_t a1, int32_t count, bool flag, char *a4, int32_t *a5) {
-    return g4_rec_6aefa0(this, a1, count, flag ? 1 : 0, a4, a5) != 0;
+
+// Binary VA: 0x6aefa0
+bool PhysicsHavokWorld::RayGroupCast(int32_t raysPtr, int32_t count, bool fromSinglePoint, char *cacheName, int32_t *outListPtr) {
+    // Original v1.8.2f behavior: x86 tests (count <= 0 || raysPtr != 0) and returns false immediately.
+    if (count <= 0 || raysPtr != 0)
+        return false;
+
+    G4HkArrayRaw rayInputs{ nullptr, 0, static_cast<int32_t>(0x80000000u) };
+    G4HkArrayRaw collectors{ nullptr, 0, static_cast<int32_t>(0x80000000u) };
+
+    const uint8_t *rayCursor = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(raysPtr));
+    constexpr float kCmToM = 0.01f;
+    for (int32_t i = 0; i < count; ++i) {
+        if (rayInputs.m_size == (rayInputs.m_capacityAndFlags & 0x3FFFFFFF)) {
+            g4_hkArrayUtil_reserveMore(&hkContainerHeapAllocator::s_alloc, &rayInputs, 48, 0);
+        }
+        auto *const dst = reinterpret_cast<W3ePhysW1HavokRayInput *>(
+            static_cast<uint8_t *>(rayInputs.m_data) + 48 * rayInputs.m_size);
+        const auto *const rf = reinterpret_cast<const float *>(rayCursor);
+        dst->from[0] = rf[5] * kCmToM;
+        dst->from[1] = rf[6] * kCmToM;
+        dst->from[2] = rf[7] * kCmToM;
+        dst->from[3] = 0.0f;
+        dst->to[0] = rf[8] * kCmToM;
+        dst->to[1] = rf[9] * kCmToM;
+        dst->to[2] = rf[10] * kCmToM;
+        dst->to[3] = 0.0f;
+        dst->enableShapeCollectionFilter = rayCursor[12];
+        dst->filterInfo = *reinterpret_cast<const uint32_t *>(rayCursor + 8);
+        dst->userData = 0;
+        ++rayInputs.m_size;
+        rayCursor += 44;
+    }
+
+    const uintptr_t ignoreCollidable = static_cast<uintptr_t>(this->vslot_41(196611)) + 16u;
+    if (count > (collectors.m_capacityAndFlags & 0x3FFFFFFF)) {
+        int32_t newCap = 2 * (collectors.m_capacityAndFlags & 0x3FFFFFFF);
+        if (count >= newCap) newCap = count;
+        uint8_t resOut[16];
+        g4_hkArrayUtil_reserve(resOut, &hkContainerHeapAllocator::s_alloc, &collectors, newCap, 112);
+    }
+    auto *const colArr = static_cast<W3ePhysW1ClosestRayCollector *>(collectors.m_data);
+    for (int32_t i = 0; i < count; ++i) {
+        W3ePhysW1ClosestRayCollector &col = colArr[i];
+        col.vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2055208));
+        col.earlyOutHitFraction = 1.0f;
+        std::memset(col.rayHitOutput, 0, sizeof(col.rayHitOutput));
+        col.rayHitOutput[4] = 0x3F800000u;
+        col.rayHitOutput[5] = 0xFFFFFFFFu;
+        col.rayHitOutput[8] = 0xFFFFFFFFu;
+        col.ignoreCollidable = reinterpret_cast<void *>(ignoreCollidable);
+    }
+    collectors.m_size = count;
+
+    alignas(16) uint32_t rayCaster[23];
+    std::memset(rayCaster, 0, sizeof(rayCaster));
+    rayCaster[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20998E0));
+
+    alignas(16) float cacheAabb[8] = { -0.001f, -0.001f, -0.001f, -0.001f, 0.001f, 0.001f, 0.001f, 0.001f };
+    const char *const effectiveName = (cacheName != nullptr) ? cacheName : "default_phantom_aabb_cache";
+    void *const havokWorld = reinterpret_cast<void *>(static_cast<uintptr_t>(m_havokData_b0[1]));
+
+    void *existingPhantom = W3ePhysW1LookupCachedPhantom(this, effectiveName);
+    g4_hkpWorld_lock(havokWorld);
+    if (existingPhantom == nullptr) {
+        void *const newPhantom = HkMemoryRouterHeapAlloc(208);
+        g4_hkpAabbPhantom_Construct(newPhantom, cacheAabb, 0xDu);
+        g4_hkpWorld_addPhantom(havokWorld, newPhantom);
+        g4_kfn_69bba0(this, effectiveName, newPhantom);
+        g4_kfn_6b4810(newPhantom);
+    }
+    g4_hkpWorld_unlock(havokWorld);
+
+    void *const phantom = W3ePhysW1LookupCachedPhantom(this, effectiveName);
+    bool anyHit = false;
+    if (phantom != nullptr) {
+        g4_hkpWorld_lock(havokWorld);
+        g4_hkpAabbPhantom_setAabb(phantom, cacheAabb);
+
+        const auto *const worldBytes = static_cast<const uint8_t *>(havokWorld);
+        void *const broadPhase = *reinterpret_cast<void *const *>(worldBytes + 88);
+        void *const collisionFilter = *reinterpret_cast<void *const *>(worldBytes + 116);
+        const int32_t cacheSize = G4_VCALL<int32_t>(broadPhase, 112);
+        void *const bpCache = HkLifoStackAlloc(cacheSize);
+        G4_VCALL<void>(broadPhase, 120, static_cast<uint8_t *>(phantom) + 192, bpCache);
+
+        if (fromSinglePoint) {
+            g4_hkpWorldRayCaster_castRaysFromSinglePoint(
+                rayCaster, broadPhase, rayInputs.m_data, count, collisionFilter, bpCache, collectors.m_data, 112);
+        } else {
+            for (int32_t i = 0; i < count; ++i) {
+                g4_hkpWorldRayCaster_castRay(
+                    rayCaster,
+                    broadPhase,
+                    static_cast<uint8_t *>(rayInputs.m_data) + 48 * i,
+                    collisionFilter,
+                    bpCache,
+                    static_cast<uint8_t *>(collectors.m_data) + 112 * i);
+            }
+        }
+
+        HkLifoStackFree(bpCache, cacheSize);
+        g4_hkpWorld_unlock(havokWorld);
+
+        auto *const outVec = reinterpret_cast<G4VectorRaw *>(outListPtr);
+        W3ePhysW1ResizeCollideOutputVec(outVec, static_cast<uint32_t>(count));
+
+        for (int32_t i = 0; i < count; ++i) {
+            W3ePhysW1ClosestRayCollector &col = static_cast<W3ePhysW1ClosestRayCollector *>(collectors.m_data)[i];
+            if (col.rayHitOutput[17] != 0) {
+                anyHit = true;
+                g4_kfn_6a42b0(
+                    this,
+                    static_cast<uint8_t *>(rayInputs.m_data) + 48 * i,
+                    col.rayHitOutput,
+                    static_cast<uint8_t *>(outVec->m_start) + 84u * static_cast<size_t>(i));
+            }
+        }
+    }
+
+    rayCaster[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2055238));
+    for (int32_t i = collectors.m_size - 1; i >= 0; --i) {
+        G4_VCALL<void>(static_cast<uint8_t *>(collectors.m_data) + 112 * i, 4);
+    }
+    hkHeapArrayDestroy(&collectors, 112);
+    hkHeapArrayDestroy(&rayInputs, 48);
+    return anyHit;
 }
+
+// Binary VA: 0x6ad560
 bool PhysicsHavokWorld::Query(const QueryInput &input, G4VectorRaw &outList) {
-    return g4_rec_6ad560(this, &input, &outList) != 0;
+    const auto *const queryWords = reinterpret_cast<const uint32_t *>(&input);
+    const auto *const queryFloats = reinterpret_cast<const float *>(&input);
+
+    const int32_t queryKind = G4_VCALL<int32_t>(queryWords, 0);
+    const int32_t shapeType = G4_VCALL<int32_t>(queryWords, 4);
+    if (queryKind == -1 || shapeType == -1)
+        return false;
+
+    constexpr float kCmToM = 0.01f;
+    alignas(16) float queryTransform[16];
+    std::memset(queryTransform, 0, sizeof(queryTransform));
+
+    if (shapeType == 2) {
+        // Box query: convert 4x4 matrix and translation (in cm -> m).
+        const auto *const boxData = reinterpret_cast<const float *>(static_cast<uintptr_t>(queryWords[7]));
+        // Original v1.8.2f behavior: allocates a temporary hkpBoxShape before calling W3ePhysW1CreateHavokQueryShape.
+        alignas(16) float halfExtents[4] = { boxData[17] * kCmToM, boxData[18] * kCmToM, boxData[19] * kCmToM, 0.0f };
+        void *const tmpBox = HkMemoryRouterHeapAlloc(48);
+        g4_hkpBoxShape_Construct(tmpBox, halfExtents, g4_u2f(hkConvexShapeDefaultRadius));
+
+        alignas(16) float colMajor[16];
+        std::memcpy(colMajor, boxData + 1, sizeof(colMajor));
+        g4_hkTransformf_set4x4ColumnMajor(queryTransform, colMajor);
+        queryTransform[12] = boxData[13] * kCmToM;
+        queryTransform[13] = boxData[14] * kCmToM;
+        queryTransform[14] = boxData[15] * kCmToM;
+        queryTransform[15] = 0.0f;
+    } else {
+        queryTransform[0] = 1.0f;
+        queryTransform[5] = 1.0f;
+        queryTransform[10] = 1.0f;
+        queryTransform[12] = queryFloats[4] * kCmToM;
+        queryTransform[13] = queryFloats[5] * kCmToM;
+        queryTransform[14] = queryFloats[6] * kCmToM;
+        queryTransform[15] = 0.0f;
+    }
+
+    void *const havokShape = W3ePhysW1CreateHavokQueryShape(queryWords);
+    void *const havokWorld = reinterpret_cast<void *>(static_cast<uintptr_t>(m_havokData_b0[1]));
+    const auto *const worldBytes = static_cast<const uint8_t *>(havokWorld);
+    bool hasHit = false;
+
+    g4_hkpWorld_lock(havokWorld);
+
+    if (queryKind == 3) { // LinearCast
+        const float targetX = queryFloats[8] * kCmToM;
+        const float targetY = queryFloats[9] * kCmToM;
+        const float targetZ = queryFloats[10] * kCmToM;
+        const float maxExtraPenetration = queryFloats[11] * kCmToM;
+
+        alignas(16) struct {
+            float to[4];
+            float maxExtraPenetration;
+            float startPointTolerance;
+        } castInput = {
+            { targetX, targetY, targetZ, 0.0f },
+            maxExtraPenetration,
+            g4_u2f(0x34000000u),
+        };
+
+        alignas(16) struct {
+            uint32_t vtable;
+            uint32_t earlyOutDistance;
+            uint32_t pad08[2];
+            float point[4];      // +0x10..+0x1f (v172..v175)
+            uint32_t normal[4];  // +0x20..+0x2f
+            uint32_t distance;   // +0x30 (v179)
+            void *rootCollidable;// +0x34 (v180)
+            uint32_t tail[10];
+        } closestCollector{};
+        closestCollector.vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20998B0));
+        closestCollector.earlyOutDistance = 0x7F7FFFEEu;
+        closestCollector.distance = 0x7F7FFFEEu;
+        closestCollector.rootCollidable = nullptr;
+
+        void *const collidable = W3ePhysW1AllocQueryCollidable(havokShape, queryTransform, queryWords[2]);
+        const char *const cacheName = reinterpret_cast<const char *>(static_cast<uintptr_t>(queryWords[1]));
+        void *const phantom = W3ePhysW1LookupCachedPhantom(this, cacheName);
+        if (phantom != nullptr) {
+            g4_hkpAabbPhantom_linearCast(phantom, collidable, &castInput, &closestCollector, nullptr);
+        } else {
+            g4_hkpWorld_linearCast(havokWorld, collidable, &castInput, &closestCollector, nullptr);
+        }
+
+        if (closestCollector.rootCollidable != nullptr) {
+            uint32_t defaultOut[21];
+            g4_kfn_6b5e20(defaultOut);
+            g4_kfn_6b96f0(&outList, 1u, defaultOut);
+            g4_kfn_67e990(&defaultOut[1], nullptr);
+
+            g4_kfn_6a4050(this, closestCollector.point, collidable, phantom, 2, outList.m_start);
+
+            alignas(16) float startToHit[4] = {
+                queryTransform[12] - closestCollector.point[0],
+                queryTransform[13] - closestCollector.point[1],
+                queryTransform[14] - closestCollector.point[2],
+                queryTransform[15] - closestCollector.point[3],
+            };
+            alignas(16) float startToEnd[4] = {
+                targetX - queryTransform[12],
+                targetY - queryTransform[13],
+                targetZ - queryTransform[14],
+                -queryTransform[15],
+            };
+            float hitLenVec[3] = {};
+            g4_kfn_6b5c70(hitLenVec, startToHit);
+            auto *const outFloats = static_cast<float *>(outList.m_start);
+            outFloats[19] = hitLenVec[0] * 100.0f;
+
+            float totalLenVec[3] = {};
+            g4_kfn_6b5c70(totalLenVec, startToEnd);
+            const float totalLen = totalLenVec[0];
+            g4_kfn_6b5c70(hitLenVec, startToHit);
+            outFloats[20] = hitLenVec[0] * HkFastRecip(totalLen);
+            hasHit = true;
+        } else {
+            auto *const start = static_cast<uint8_t *>(outList.m_start);
+            auto *const finish = static_cast<uint8_t *>(outList.m_finish);
+            for (uint8_t *cur = start; cur != finish; cur += 84) {
+                g4_kfn_67e990(cur + 4, nullptr);
+            }
+            outList.m_finish = start;
+        }
+
+        closestCollector.vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2055250));
+        HkMemoryRouterHeapFree(collidable, 80);
+    } else if (queryKind == 2) { // GetClosestPoints
+        alignas(16) struct {
+            uint32_t vtable;
+            uint32_t earlyOutDistance;
+            uint32_t pad08[2];
+            void *hitsData;
+            int32_t hitsSize;
+            int32_t hitsCap;
+            uint32_t pad1c;
+            uint8_t inlineBuf[384]; // 8 * 48 bytes
+        } cpCollector{};
+        cpCollector.vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2099D40));
+        cpCollector.earlyOutDistance = 0x7F7FFFEEu;
+        cpCollector.hitsData = cpCollector.inlineBuf;
+        cpCollector.hitsSize = 0;
+        cpCollector.hitsCap = static_cast<int32_t>(0x80000008u);
+
+        void *const collidable = W3ePhysW1AllocQueryCollidable(havokShape, queryTransform, queryWords[2]);
+        void *const collisionInput = *reinterpret_cast<void *const *>(worldBytes + 112);
+        g4_hkpWorld_getClosestPoints(havokWorld, collidable, collisionInput, &cpCollector);
+
+        const int32_t hitCount = cpCollector.hitsSize;
+        uint32_t defaultOut[21];
+        W3ePhysW1InitDefaultCollideOutput(defaultOut);
+        g4_kfn_6b96f0(&outList, static_cast<uint32_t>(hitCount), defaultOut);
+        g4_kfn_67e990(&defaultOut[1], nullptr);
+
+        if (hitCount > 0) {
+            const float originDist = HkFastLength3(-queryTransform[12], -queryTransform[13], -queryTransform[14]);
+            const float invOriginDist = HkFastRecip(originDist);
+
+            for (int32_t i = 0; i < hitCount; ++i) {
+                const auto *const hitBytes = static_cast<const uint8_t *>(cpCollector.hitsData) + 48 * i;
+                const auto *const hitWords = reinterpret_cast<const uint32_t *>(hitBytes);
+                const auto *const hitFloats = reinterpret_cast<const float *>(hitBytes);
+
+                auto *const dstBytes = static_cast<uint8_t *>(outList.m_start) + 84u * static_cast<size_t>(i);
+                auto *const dstWords = reinterpret_cast<uint32_t *>(dstBytes);
+                auto *const dstFloats = reinterpret_cast<float *>(dstBytes);
+                dstWords[0] = 1;
+
+                const auto *const colA = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(hitWords[8]));
+                const auto *const colB = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(hitWords[10]));
+                const int8_t offA = *reinterpret_cast<const int8_t *>(colA + 16);
+                const int8_t offB = *reinterpret_cast<const int8_t *>(colB + 16);
+
+                if (collidable == colA + offA) {
+                    void *const ownerB = *reinterpret_cast<void *const *>(colB + offB + 12);
+                    g4_kfn_67e990(dstBytes + 4, ownerB);
+                    dstWords[12] = hitWords[11];
+                    g4_kfn_69c7b0(this, hitWords[11], colB, reinterpret_cast<int32_t *>(dstBytes + 44));
+                    g4_kfn_69c860(this, hitWords[11], colB, &dstFloats[2]);
+                } else if (collidable == colB + offB) {
+                    void *const ownerA = *reinterpret_cast<void *const *>(colA + offA + 12);
+                    g4_kfn_67e990(dstBytes + 4, ownerA);
+                    dstWords[12] = hitWords[9];
+                    const auto *const colAWords = reinterpret_cast<const uint32_t *>(colA);
+                    const auto *const rootShapeA = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(colAWords[0]));
+                    dstWords[11] = static_cast<uint32_t>(HkResolveShapeMaterialId(rootShapeA, hitWords[9]));
+                    HkExtractHitTriangleOrOriginCm(worldBytes, colAWords, hitWords[9], &dstFloats[2]);
+                }
+
+                dstWords[13] = hitWords[4];
+                dstWords[14] = hitWords[5];
+                dstWords[15] = hitWords[6];
+                dstFloats[16] = hitFloats[0] * 100.0f;
+                dstFloats[17] = hitFloats[1] * 100.0f;
+                dstFloats[18] = hitFloats[2] * 100.0f;
+
+                const float dx = queryTransform[12] - hitFloats[0];
+                const float dy = queryTransform[13] - hitFloats[1];
+                const float dz = queryTransform[14] - hitFloats[2];
+                const float hitDist = HkFastLength3(dx, dy, dz);
+                dstFloats[19] = hitDist * 100.0f;
+                dstFloats[20] = hitDist * invOriginDist;
+            }
+            hasHit = true;
+        }
+
+        cpCollector.vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2099D40));
+        if (cpCollector.hitsCap >= 0) {
+            void *const alloc = &hkContainerHeapAllocator::s_alloc;
+            G4_VCALL<void>(alloc, 20, cpCollector.hitsData, 48 * cpCollector.hitsCap);
+        }
+        cpCollector.vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2055250));
+        HkMemoryRouterHeapFree(collidable, 80);
+    } else if (queryKind == 1) { // GetPenetrations
+        alignas(16) struct {
+            uint32_t vtable;
+            uint8_t earlyOut;
+            uint8_t pad05[3];
+            void *hitsData;
+            int32_t hitsSize;
+            int32_t hitsCap;
+            uint8_t inlineBuf[256]; // 16 * 16 bytes
+        } penCollector{};
+        penCollector.vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_209A620));
+        penCollector.earlyOut = 0;
+        penCollector.hitsData = penCollector.inlineBuf;
+        penCollector.hitsSize = 0;
+        penCollector.hitsCap = static_cast<int32_t>(0x80000010u);
+
+        void *const collidable = W3ePhysW1AllocQueryCollidable(havokShape, queryTransform, queryWords[2]);
+        void *const collisionInput = *reinterpret_cast<void *const *>(worldBytes + 112);
+        g4_hkpWorld_getPenetrations(havokWorld, collidable, collisionInput, &penCollector);
+
+        const int32_t hitCount = penCollector.hitsSize;
+        uint32_t defaultOut[21];
+        W3ePhysW1InitDefaultCollideOutput(defaultOut);
+        g4_kfn_6b96f0(&outList, static_cast<uint32_t>(hitCount), defaultOut);
+        g4_kfn_67e990(&defaultOut[1], nullptr);
+
+        if (hitCount > 0) {
+            for (int32_t i = 0; i < hitCount; ++i) {
+                const auto *const hitWords = reinterpret_cast<const uint32_t *>(
+                    static_cast<const uint8_t *>(penCollector.hitsData) + 16 * i);
+                auto *const dstBytes = static_cast<uint8_t *>(outList.m_start) + 84u * static_cast<size_t>(i);
+                auto *const dstWords = reinterpret_cast<uint32_t *>(dstBytes);
+                auto *const dstFloats = reinterpret_cast<float *>(dstBytes);
+
+                dstWords[0] = 0;
+                const auto *const hitCol = reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(hitWords[2]));
+                const auto *const colBytes = reinterpret_cast<const uint8_t *>(hitCol);
+                const int8_t ownerOff = *reinterpret_cast<const int8_t *>(colBytes + 16);
+                void *const ownerBody = *reinterpret_cast<void *const *>(colBytes + ownerOff + 12);
+                g4_kfn_67e990(dstBytes + 4, ownerBody);
+                dstWords[12] = hitWords[3];
+
+                const auto *const rootShape = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(hitCol[0]));
+                dstWords[11] = static_cast<uint32_t>(HkResolveShapeMaterialId(rootShape, hitWords[3]));
+                HkExtractHitTriangleOrOriginCm(worldBytes, hitCol, hitWords[3], &dstFloats[2]);
+            }
+            hasHit = true;
+        }
+
+        penCollector.vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_209A620));
+        if (penCollector.hitsCap >= 0) {
+            void *const alloc = &hkContainerHeapAllocator::s_alloc;
+            G4_VCALL<void>(alloc, 20, penCollector.hitsData, 16 * penCollector.hitsCap);
+        }
+        penCollector.vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2055268));
+        HkMemoryRouterHeapFree(collidable, 80);
+    }
+
+    g4_hkpWorld_unlock(havokWorld);
+    g4_kfn_6b4810(havokShape);
+    return hasHit;
 }
+
+// Binary VA: 0x69d260
 int32_t PhysicsHavokWorld::CreateCache(const QueryCollideShape &shape) {
-    return g4_rec_69d260(this, &shape);
+    const auto *const shapeWords = reinterpret_cast<const uint32_t *>(&shape);
+    if (G4_VCALL<int32_t>(shapeWords, 4) == 2) {
+        // Original v1.8.2f behavior: mirrors box setup before computing AABB via sub_69D0A0.
+        constexpr float kCmToM = 0.01f;
+        const auto *const boxData = reinterpret_cast<const float *>(static_cast<uintptr_t>(shapeWords[7]));
+        alignas(16) float halfExtents[4] = { boxData[17] * kCmToM, boxData[18] * kCmToM, boxData[19] * kCmToM, 0.0f };
+        void *const tmpBox = HkMemoryRouterHeapAlloc(48);
+        g4_hkpBoxShape_Construct(tmpBox, halfExtents, g4_u2f(hkConvexShapeDefaultRadius));
+        alignas(16) float colMajor[16];
+        std::memcpy(colMajor, boxData + 1, sizeof(colMajor));
+        alignas(16) float tmpTransform[16];
+        g4_hkTransformf_set4x4ColumnMajor(tmpTransform, colMajor);
+    }
+
+    alignas(16) float aabb[8];
+    g4_kfn_69d0a0(aabb, this, &shape);
+
+    const char *const cacheName = reinterpret_cast<const char *>(static_cast<uintptr_t>(shapeWords[1]));
+    if (cacheName == nullptr)
+        return 0;
+
+    if (W3ePhysW1LookupCachedPhantom(this, cacheName) != nullptr)
+        return 1;
+
+    void *const phantom = HkMemoryRouterHeapAlloc(208);
+    g4_hkpAabbPhantom_Construct(phantom, aabb, shapeWords[2]);
+    void *const havokWorld = reinterpret_cast<void *>(static_cast<uintptr_t>(m_havokData_b0[1]));
+    g4_hkpWorld_lock(havokWorld);
+    g4_hkpWorld_addPhantom(havokWorld, phantom);
+    g4_kfn_69bba0(this, cacheName, phantom);
+    g4_kfn_6b4810(phantom);
+    g4_hkpWorld_unlock(havokWorld);
+
+    return (W3ePhysW1LookupCachedPhantom(this, cacheName) != nullptr) ? 1 : 0;
 }
+
 void PhysicsHavokWorld::ReleaseCache(const char *name) { g4_kfn_68e600(this, name); }
+
+// Binary VA: 0x689a70
 void PhysicsHavokWorld::SetCachePosition(const char *name, const G4Vec3f &pos) {
-    g4_rec_689a70(this, const_cast<char *>(name), const_cast<float *>(&pos.x));
+    if (name == nullptr)
+        return;
+
+    auto *const phantom = static_cast<float *>(W3ePhysW1LookupCachedPhantom(this, name));
+    if (phantom == nullptr)
+        return;
+
+    const float minX = phantom[40];
+    const float minY = phantom[41];
+    const float minZ = phantom[42];
+    const float maxX = phantom[44];
+    const float maxY = phantom[45];
+    const float maxZ = phantom[46];
+
+    constexpr float kHalfMetersToCm = 50.0f;
+    const float dx = (minX + maxX) * kHalfMetersToCm - pos.x;
+    const float dy = (minY + maxY) * kHalfMetersToCm - pos.y;
+    const float dz = (minZ + maxZ) * kHalfMetersToCm - pos.z;
+    if (dy * dy + dx * dx + dz * dz <= 10.0f)
+        return;
+
+    const float halfX = (maxX - minX) * kHalfMetersToCm;
+    const float halfY = (maxY - minY) * kHalfMetersToCm;
+    const float halfZ = (maxZ - minZ) * kHalfMetersToCm;
+    constexpr float kCmToM = 0.01f;
+    const float loX = (pos.x - halfX) * kCmToM;
+    const float hiX = (pos.x + halfX) * kCmToM;
+    const float loY = (pos.y - halfY) * kCmToM;
+    const float hiY = (pos.y + halfY) * kCmToM;
+    const float loZ = (pos.z - halfZ) * kCmToM;
+    const float hiZ = (pos.z + halfZ) * kCmToM;
+
+    alignas(16) float newAabb[8] = {
+        std::fmin(loX, hiX), std::fmin(loY, hiY), std::fmin(loZ, hiZ), 0.0f,
+        std::fmax(loX, hiX), std::fmax(hiY, loY), std::fmax(hiZ, loZ), 0.0f,
+    };
+    g4_hkpAabbPhantom_setAabb(phantom, newAabb);
 }
+
 void PhysicsHavokWorld::MarkPieceBreakable(const BreakablePieceInfo &info) {
     g4_kfn_684090(this, &info);
 }
@@ -1271,13 +2534,158 @@ void *PhysicsHavokWorld::CreateRagdoll(PhysicsRagdollCInfo &info) { return g4_kf
 PhysicsExplosion *PhysicsHavokWorld::CreateExplosion(const PhysicsExplosionCInfo &info) {
     return static_cast<PhysicsExplosion *>(g4_kfn_6882d0(this, &info));
 }
+
+// Binary VA: 0x6a1020
 PhysicsBody *PhysicsHavokWorld::CreateBodyImpl(const PhysicsBodyCInfo &info) {
-    return static_cast<PhysicsBody *>(g4_rec_6a1020(this, &info));
+    return static_cast<PhysicsBody *>(g4_kfn_6a1020(this, &info));
 }
+
 void PhysicsHavokWorld::ProcessCollision() { g4_kfn_684020(this); }
-int32_t PhysicsHavokWorld::vslot_38(void *a1, int8_t a2, void **a3) {
-    return g4_rec_6b0540(this, a1, static_cast<int32_t>(a2), a3);
+
+// Binary VA: 0x6b0540
+int32_t PhysicsHavokWorld::vslot_38(void *assetPath, int8_t loadInPlace, void **areaKey) {
+    uint32_t errorStringPtr = 0;
+    g4_hkStringPtr_Construct(&errorStringPtr);
+    int32_t resultObj = 0;
+
+    if (loadInPlace != 0) {
+        void *findIter[3] = {};
+        void *const endSentinel = reinterpret_cast<void *>(&m_loadInPlaceMap.m_headerColor);
+        g4_kfn_6b5d40(findIter, &m_loadInPlaceMap, areaKey);
+        if (findIter[0] == endSentinel) {
+            auto *stream = static_cast<uint32_t *>(g4_allocMem(0x34u, 1));
+            g4_glf_FileStreamImpl_Construct(stream, assetPath, 1u);
+            stream[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2048D28));
+            if (g4_glf_Stream_IsOpened(stream) == 0 || !G4_VCALL<bool>(stream, 44)) {
+                G4_VCALL<void>(stream, 4);
+                stream = static_cast<uint32_t *>(g4_allocMem(0x34u, 1));
+                g4_glf_FileStreamImpl_Construct(stream, assetPath, 129u);
+                stream[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2048D28));
+                if (g4_glf_Stream_IsOpened(stream) == 0 || !G4_VCALL<bool>(stream, 44)) {
+                    G4_VCALL<void>(stream, 4);
+                    g4_hkStringPtr_Destroy(&errorStringPtr);
+                    return 0;
+                }
+            }
+
+            const uint32_t fileSize = G4_VCALL<uint32_t>(stream, 52);
+            if (fileSize == 0) {
+                G4_VCALL<void>(stream, 8);
+                G4_VCALL<void>(stream, 4);
+                g4_hkStringPtr_Destroy(&errorStringPtr);
+                return 0;
+            }
+
+            void *const rawBuf = g4_allocAlignedScratch(fileSize + 15u, 1);
+            const uintptr_t rawAddr = reinterpret_cast<uintptr_t>(rawBuf);
+            const uintptr_t alignedAddr = ((rawAddr & 0xFu) != 0) ? (rawAddr - (rawAddr & 0xFu) + 16u) : rawAddr;
+            void *const alignedBuf = reinterpret_cast<void *>(alignedAddr);
+
+            G4_VCALL<void>(stream, 12, alignedBuf, fileSize);
+            G4_VCALL<void>(stream, 8);
+            G4_VCALL<void>(stream, 4);
+
+            char *errOut = nullptr;
+            void *const rootContainer = g4_hkNativePackfileUtils_loadInPlace(alignedBuf, fileSize, 0, &errOut);
+            void *const physDataTypeName = g4_hkClass_getName(&hkpPhysicsDataClass);
+            resultObj = static_cast<int32_t>(reinterpret_cast<uintptr_t>(
+                g4_hkRootLevelContainer_findObjectByType(rootContainer, physDataTypeName, nullptr)));
+
+            // Insert or update m_loadInPlaceMap[*areaKey] = { rawBuf, alignedBuf, fileSize }.
+            auto *node = static_cast<uint32_t *>(m_loadInPlaceMap.m_parent);
+            auto *targetNode = static_cast<uint32_t *>(endSentinel);
+            const char *const keyChars = static_cast<const char *>(*areaKey);
+            const uint32_t keyLen = *(reinterpret_cast<const uint32_t *>(keyChars) - 3);
+            bool foundExisting = false;
+            if (node != nullptr) {
+                while (node != nullptr) {
+                    const char *const nodeChars = reinterpret_cast<const char *>(static_cast<uintptr_t>(node[4]));
+                    const uint32_t nodeLen = *(reinterpret_cast<const uint32_t *>(nodeChars) - 3);
+                    const uint32_t minLen = (nodeLen <= keyLen) ? nodeLen : keyLen;
+                    int32_t cmp = std::memcmp(nodeChars, keyChars, minLen);
+                    if (cmp == 0) cmp = static_cast<int32_t>(nodeLen - keyLen);
+                    if (cmp >= 0) {
+                        targetNode = node;
+                        node = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node[2]));
+                    } else {
+                        node = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node[3]));
+                    }
+                }
+                if (targetNode != endSentinel) {
+                    const char *const tnChars = reinterpret_cast<const char *>(static_cast<uintptr_t>(targetNode[4]));
+                    const uint32_t tnLen = *(reinterpret_cast<const uint32_t *>(tnChars) - 3);
+                    const uint32_t minLen = (tnLen <= keyLen) ? tnLen : keyLen;
+                    int32_t cmp = std::memcmp(keyChars, tnChars, minLen);
+                    if (cmp == 0) cmp = static_cast<int32_t>(keyLen - tnLen);
+                    foundExisting = (cmp >= 0);
+                }
+            }
+
+            if (!foundExisting) {
+                uint32_t mapPair[4] = {};
+                g4_stdString_copyConstruct(&mapPair[0], areaKey);
+                void *insertRet[3] = {};
+                g4_kfn_6b9ac0(insertRet, &m_loadInPlaceMap, targetNode, mapPair);
+                targetNode = static_cast<uint32_t *>(insertRet[0]);
+                g4_kfn_1938b70(&mapPair[0]);
+            }
+            targetNode[5] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(rawBuf));
+            targetNode[6] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(alignedBuf));
+            targetNode[7] = fileSize;
+        }
+    } else {
+        struct {
+            char *data;
+            int32_t size;
+            int32_t capAndFlags;
+            char inlineChars[128];
+        } pathBuf{};
+        g4_hkStringBuf_Construct(&pathBuf, assetPath);
+
+        struct {
+            int32_t errorCode;
+            uint32_t errorMsg;
+            uint32_t flags[3];
+        } errorDetails = { 0, errorStringPtr, { 0, 0, 0 } };
+
+        void *const resource = g4_hkSerializeUtil_loadOnHeap(pathBuf.data, &errorDetails, 0, 0, 0u);
+        errorStringPtr = errorDetails.errorMsg;
+
+        if (resource != nullptr) {
+            void *const resTypeName = G4_VCALL<void *>(resource, 36); // getContentsTypeName
+            void *const rootClassName = g4_hkClass_getName(g4_hkRootLevelContainer_staticClass());
+            if (resTypeName == rootClassName) {
+                void *const typeRegistry = G4_VCALL<void *>(g4_hkBuiltinTypeRegistry, 20);
+                void *const rootObj = G4_VCALL<void *>(resource, 32, rootClassName, typeRegistry);
+                void *const physDataTypeName = g4_hkClass_getName(&hkpPhysicsDataClass);
+                resultObj = static_cast<int32_t>(reinterpret_cast<uintptr_t>(
+                    g4_hkRootLevelContainer_findObjectByType(rootObj, physDataTypeName, nullptr)));
+                if (resultObj != 0 && *reinterpret_cast<const uint16_t *>(static_cast<uintptr_t>(resultObj) + 6u) != 0) {
+                    g4_kfn_684fc0(reinterpret_cast<void *>(static_cast<uintptr_t>(resultObj)));
+                }
+            } else {
+                void *const physClassName = g4_hkClass_getName(g4_hkpPhysicsData_staticClass());
+                if (resTypeName == physClassName) {
+                    void *const typeRegistry = G4_VCALL<void *>(g4_hkBuiltinTypeRegistry, 20);
+                    resultObj = static_cast<int32_t>(reinterpret_cast<uintptr_t>(
+                        G4_VCALL<void *>(resource, 32, physClassName, typeRegistry)));
+                    if (resultObj != 0 && *reinterpret_cast<const uint16_t *>(static_cast<uintptr_t>(resultObj) + 6u) != 0) {
+                        g4_kfn_684fc0(reinterpret_cast<void *>(static_cast<uintptr_t>(resultObj)));
+                    }
+                }
+            }
+            g4_kfn_6b4810(resource);
+        }
+
+        if (pathBuf.capAndFlags >= 0) {
+            G4_VCALL<void>(g4_hkTempAlloc, 20, pathBuf.data, pathBuf.capAndFlags & 0x3FFFFFFF);
+        }
+    }
+
+    g4_hkStringPtr_Destroy(&errorStringPtr);
+    return resultObj;
 }
+
 int32_t PhysicsHavokWorld::vslot_39(int32_t a1, int32_t a2, uint8_t a3, int32_t a4) {
     return g4_kfn_68ded0(this, a1, a2, a3, a4);
 }
@@ -1287,7 +2695,264 @@ uint32_t PhysicsHavokWorld::vslot_40(const char *a1, uint32_t a2, uint32_t a3, u
 int32_t PhysicsHavokWorld::vslot_41(int32_t a1) { return g4_kfn_684bd0(this, a1); }
 int32_t PhysicsHavokWorld::vslot_42(void *a1) { return g4_kfn_685820(this, a1); }
 bool PhysicsHavokWorld::vslot_43(int32_t a1, uint32_t a2) { return g4_kfn_68c200(this, a1, a2); }
-void *PhysicsHavokWorld::vslot_44(int32_t a1) { return g4_rec_6a32f0(this, a1); }
+
+// Binary VA: 0x6a32f0
+void *PhysicsHavokWorld::vslot_44(int32_t breakInfoPtr) {
+    const auto *const breakInfoWords = reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(breakInfoPtr));
+    const auto *const breakInfoFloats = reinterpret_cast<const float *>(static_cast<uintptr_t>(breakInfoPtr));
+    const auto *const sourceEntity = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(breakInfoWords[1]));
+    const void *const sourceBody = *reinterpret_cast<const void *const *>(sourceEntity + 12);
+
+    G4CowStringRaw bodyName{};
+    VCallSret(&bodyName, sourceBody, 260); // PhysicsBody::getName (+0x104, sret)
+    const uint32_t bodyHash = g4_kfn_6644d0(bodyName.m_data);
+    g4_kfn_1938b70(&bodyName);
+
+    uint8_t foundBreakable = 0;
+    auto *const breakEntry = static_cast<uint32_t *>(
+        g4_kfn_665130(this, bodyHash, breakInfoWords[2], &foundBreakable));
+    if (foundBreakable == 0)
+        return nullptr;
+
+    auto **const handlesBegin = reinterpret_cast<void ***>(static_cast<uintptr_t>(breakEntry[7]));
+    auto **const handlesEnd = reinterpret_cast<void ***>(static_cast<uintptr_t>(breakEntry[8]));
+    if (handlesBegin == handlesEnd)
+        return nullptr;
+
+    void *detachedRigidBody = nullptr;
+    if (*handlesBegin[0] != nullptr) {
+        detachedRigidBody = reinterpret_cast<void *>(static_cast<uintptr_t>(
+            this->vslot_41(static_cast<int32_t>(reinterpret_cast<uintptr_t>(*handlesBegin[0])))));
+        if (detachedRigidBody == nullptr) {
+            for (auto **it = handlesBegin; it != handlesEnd; ++it) {
+                if (**it == nullptr) {
+                    g4_kfn_67e990(*it, nullptr);
+                }
+            }
+            return nullptr;
+        }
+        const int32_t vbaseOff = *reinterpret_cast<const int32_t *>(
+            *reinterpret_cast<const uintptr_t *>(detachedRigidBody) - 12);
+        void *const bodyBase = reinterpret_cast<uint8_t *>(detachedRigidBody) + vbaseOff;
+        for (auto **it = handlesBegin; it != handlesEnd; ++it) {
+            if (**it == nullptr) {
+                g4_kfn_67e990(*it, bodyBase);
+            }
+        }
+    } else {
+        // Walk hkpStaticCompoundShape hierarchy to find the convex leaf instance to detach.
+        int32_t instanceIdx = -1;
+        const uint8_t *parentCompound = nullptr;
+        const uint8_t *curShape = *reinterpret_cast<const uint8_t *const *>(sourceEntity + 16);
+        uint32_t key = breakInfoWords[2];
+
+        while (true) {
+            if (key == 0xFFFFFFFFu || curShape == nullptr) {
+                if (parentCompound == nullptr || curShape == nullptr)
+                    return nullptr;
+                break;
+            }
+            if (curShape[8] != 16) {
+                if (parentCompound == nullptr)
+                    return nullptr;
+                break;
+            }
+            const int8_t shift = *reinterpret_cast<const int8_t *>(curShape + 24);
+            const uint32_t mask = *reinterpret_cast<const uint32_t *>(curShape + 28);
+            instanceIdx = static_cast<int32_t>(key >> (static_cast<uint8_t>(shift) & 31u));
+            key &= mask;
+            const int32_t numInstances = *reinterpret_cast<const int32_t *>(curShape + 36);
+            parentCompound = curShape;
+            curShape = (instanceIdx < numInstances)
+                ? *reinterpret_cast<const uint8_t *const *>(
+                    *reinterpret_cast<const uint8_t *const *>(curShape + 32) + (static_cast<uintptr_t>(instanceIdx) << 6) + 48)
+                : nullptr;
+        }
+
+        if (curShape[8] != 5) // HKCD_SHAPE_TYPE_CONVEX_VERTICES
+            return nullptr;
+
+        uint8_t *const instancesBase = *reinterpret_cast<uint8_t *const *>(parentCompound + 32);
+        uint8_t *const instBytes = instancesBase + (static_cast<uintptr_t>(instanceIdx) << 6);
+        *reinterpret_cast<uint32_t *>(instBytes + 12) |= 0x3F000010u; // Disable instance in static compound
+
+        char partName[516];
+        partName[0] = '\0';
+        const char *const sourceName = reinterpret_cast<const char *>(
+            static_cast<uintptr_t>(*reinterpret_cast<const uint32_t *>(sourceEntity + 120) & 0xFFFFFFFEu));
+        std::sprintf(partName, "%s_part_%d", sourceName, instanceIdx);
+
+        const uint8_t *const srcLeafShape = *reinterpret_cast<const uint8_t *const *>(instBytes + 48);
+        alignas(16) float identityTransform[16] = {
+            1.0f, 0.0f, 0.0f, 0.0f,
+            0.0f, 1.0f, 0.0f, 0.0f,
+            0.0f, 0.0f, 1.0f, 0.0f,
+            0.0f, 0.0f, 0.0f, 0.0f,
+        };
+        alignas(16) uint32_t scratchAabb[8];
+        G4_VCALL<void>(srcLeafShape, 24, identityTransform, 0x3A83126Fu, scratchAabb); // getAabb(id, 0.001f)
+
+        // Clone hkpConvexVerticesShape (112 bytes).
+        auto *const clonedShape = static_cast<uint32_t *>(HkMemoryRouterHeapAlloc(112));
+        g4_hkpConvexVerticesShape_Construct(clonedShape, g4_u2f(hkConvexShapeDefaultRadius));
+        std::memcpy(&clonedShape[12], srcLeafShape + 48, 16);
+        std::memcpy(&clonedShape[8], srcLeafShape + 32, 16);
+        reinterpret_cast<uint8_t *>(clonedShape)[10] = srcLeafShape[10];
+        clonedShape[19] = *reinterpret_cast<const uint32_t *>(srcLeafShape + 76);
+        clonedShape[3] = *reinterpret_cast<const uint32_t *>(srcLeafShape + 12);
+
+        const auto *const srcVertsArr = reinterpret_cast<const G4HkArrayRaw *>(srcLeafShape + 64);
+        auto *const dstVertsArr = reinterpret_cast<G4HkArrayRaw *>(&clonedShape[16]);
+        if (srcVertsArr->m_size > (dstVertsArr->m_capacityAndFlags & 0x3FFFFFFF)) {
+            int32_t newCap = 2 * (dstVertsArr->m_capacityAndFlags & 0x3FFFFFFF);
+            if (newCap < srcVertsArr->m_size) newCap = srcVertsArr->m_size;
+            uint8_t resOut[16];
+            g4_hkArrayUtil_reserve(resOut, &hkContainerHeapAllocator::s_alloc, dstVertsArr, newCap, 48);
+        }
+        dstVertsArr->m_size = srcVertsArr->m_size;
+        if (srcVertsArr->m_size > 0) {
+            std::memcpy(dstVertsArr->m_data, srcVertsArr->m_data, static_cast<size_t>(srcVertsArr->m_size) * 48u);
+        }
+
+        const auto *const srcPlanesArr = reinterpret_cast<const G4HkArrayRaw *>(srcLeafShape + 84);
+        auto *const dstPlanesArr = reinterpret_cast<G4HkArrayRaw *>(&clonedShape[21]);
+        if (srcPlanesArr->m_size > (dstPlanesArr->m_capacityAndFlags & 0x3FFFFFFF)) {
+            int32_t newCap = 2 * (dstPlanesArr->m_capacityAndFlags & 0x3FFFFFFF);
+            if (newCap < srcPlanesArr->m_size) newCap = srcPlanesArr->m_size;
+            uint8_t resOut[16];
+            g4_hkArrayUtil_reserve(resOut, &hkContainerHeapAllocator::s_alloc, dstPlanesArr, newCap, 16);
+        }
+        dstPlanesArr->m_size = srcPlanesArr->m_size;
+        if (srcPlanesArr->m_size > 0) {
+            std::memcpy(dstPlanesArr->m_data, srcPlanesArr->m_data, static_cast<size_t>(srcPlanesArr->m_size) * 16u);
+        }
+
+        // Build hkpRigidBodyCinfo for the detached piece.
+        const auto *const instFloats = reinterpret_cast<const float *>(instBytes);
+        const auto *const instWords = reinterpret_cast<const uint32_t *>(instBytes);
+        const uint32_t pieceFilterInfo = instWords[13];
+
+        float nudgeX = 0.0f, nudgeY = 0.0f, nudgeZ = 0.0f, nudgeW = 0.0f;
+        if (breakInfoWords[0] != 0) {
+            nudgeX = 0.032f * breakInfoFloats[12];
+            nudgeY = 0.032f * breakInfoFloats[13];
+            nudgeZ = 0.0f; // Original v1.8.2f: (1.0f * 0.032f - 0.032f) * breakInfoFloats[14]
+            nudgeW = 0.032f * breakInfoFloats[15];
+        }
+
+        alignas(16) uint8_t rbCinfo[224];
+        std::memset(rbCinfo, 0, sizeof(rbCinfo));
+        g4_hkpRigidBodyCinfo_Construct(rbCinfo);
+        *reinterpret_cast<void **>(rbCinfo + 0x04) = clonedShape;
+        auto *const cinfoFloats = reinterpret_cast<float *>(rbCinfo);
+        cinfoFloats[4] = instFloats[0] + nudgeX;
+        cinfoFloats[5] = instFloats[1] + nudgeY;
+        cinfoFloats[6] = (instFloats[2] + 0.4f) + nudgeZ;
+        cinfoFloats[7] = instFloats[3] + nudgeW;
+        std::memcpy(rbCinfo + 0x20, instBytes + 16, 16);        // rotation
+        std::memcpy(rbCinfo + 0x30, sourceEntity + 432, 32);    // linear + angular velocity
+        const float pieceMass = *reinterpret_cast<const float *>(&breakEntry[5]);
+        *reinterpret_cast<float *>(rbCinfo + 0x90) = pieceMass;
+        rbCinfo[0xc8] = 4; // MOTION_BOX_INERTIA
+        g4_hkpInertiaTensor_setShapeVolumeMassProperties(clonedShape, pieceMass, rbCinfo);
+
+        g4_hkRefObj_lockAll();
+        detachedRigidBody = HkMemoryRouterHeapAlloc(544);
+        g4_hkpRigidBody_Construct(detachedRigidBody, rbCinfo);
+        g4_kfn_6b4810(clonedShape);
+        g4_hkRefObj_unlockAll();
+        g4_hkStringPtr_opAssign(static_cast<uint8_t *>(detachedRigidBody) + 120, partName);
+
+        // Wrap in a PhysicsHavokBody (88 bytes) and register it.
+        auto *const havokBody = static_cast<uint32_t *>(HkMemoryRouterHeapAlloc(88));
+        g4_kfn_6cb240(havokBody, this);
+        havokBody[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(detachedRigidBody));
+
+        // Stack PhysicsBodyCInfo (148 bytes).
+        alignas(4) uint32_t bodyCInfo[37];
+        std::memset(bodyCInfo, 0, sizeof(bodyCInfo));
+        bodyCInfo[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1F0));
+        bodyCInfo[2] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&dword_213B814));
+        bodyCInfo[3] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&dword_213B814));
+        bodyCInfo[7] = 0x3F800000u;  // 1.0f
+        bodyCInfo[8] = 0x447A0000u;  // 1000.0f
+        bodyCInfo[9] = 0x447A0000u;  // 1000.0f
+        bodyCInfo[10] = 0x3F800000u; // 1.0f
+        reinterpret_cast<uint8_t *>(bodyCInfo)[0x34] = 0;
+        reinterpret_cast<uint8_t *>(bodyCInfo)[0x35] = 1;
+        bodyCInfo[14] = pieceFilterInfo;
+        bodyCInfo[15] = 0;
+        bodyCInfo[16] = g4_f2u(static_cast<float>(this->GetCollisionRestitution()));
+        bodyCInfo[17] = 0x4B3C614Fu; // sentinel "Oa<K"
+        bodyCInfo[18] = 0x4B3C614Fu;
+        bodyCInfo[19] = 0x4B3C614Fu;
+        bodyCInfo[23] = 0x3F800000u; // quat.w = 1.0f
+        bodyCInfo[24] = 0xBF800000u; // mass = -1.0f
+        bodyCInfo[25] = g4_f2u(static_cast<float>(this->GetRestitution()));
+        bodyCInfo[26] = 0x3F000000u; // friction = 0.5f
+        bodyCInfo[30] = 0x3F800000u;
+        bodyCInfo[31] = 0x3F800000u;
+        bodyCInfo[32] = 0x3F800000u;
+        bodyCInfo[33] = 0x3F800000u;
+        bodyCInfo[34] = 0x4B3C614Fu;
+        bodyCInfo[35] = 0x4B3C614Fu;
+        bodyCInfo[36] = 0x4B3C614Fu;
+
+        g4_stdString_assign(&bodyCInfo[2], partName, static_cast<uint32_t>(std::strlen(partName)));
+        const bool created = G4_VCALL<bool>(havokBody, 220, bodyCInfo); // PhysicsHavokBody::Create
+        if (!created) {
+            G4_VCALL<void>(havokBody, 4);
+            g4_kfn_6b4fb0(bodyCInfo);
+            return nullptr;
+        }
+
+        const int32_t vbaseOff = *reinterpret_cast<const int32_t *>(
+            *reinterpret_cast<const uintptr_t *>(havokBody) - 12);
+        void *const bodyBase = reinterpret_cast<uint8_t *>(havokBody) + vbaseOff;
+        for (auto **it = handlesBegin; it != handlesEnd; ++it) {
+            g4_kfn_67e990(*it, bodyBase);
+        }
+
+        void *const impactBody = (breakInfoWords[0] != 0)
+            ? *reinterpret_cast<void *const *>(static_cast<uintptr_t>(breakInfoWords[0]) + 12u)
+            : nullptr;
+        g4_kfn_665250(this, impactBody, breakEntry);
+        g4_kfn_6b4fb0(bodyCInfo);
+    }
+
+    if (detachedRigidBody == nullptr)
+        return nullptr;
+
+    const uint8_t srcMotionType = sourceEntity[232];
+    if (srcMotionType != 5 && srcMotionType != 4)
+        return detachedRigidBody;
+
+    auto *const rbWords = static_cast<uint32_t *>(detachedRigidBody);
+    const float impulseMag = breakInfoFloats[3];
+    if (impulseMag > 0.01f) {
+        const float scale = -(impulseMag * *reinterpret_cast<const float *>(&breakEntry[3]));
+        alignas(16) float impulse[4] = {
+            breakInfoFloats[4] * scale,
+            breakInfoFloats[5] * scale,
+            breakInfoFloats[6] * scale,
+            breakInfoFloats[7] * scale,
+        };
+        g4_hkpEntity_activate(detachedRigidBody);
+        G4_VCALL<void>(rbWords + 56, 100, impulse, rbWords + 80); // applyPointImpulse
+    } else if (breakInfoWords[0] != 0) {
+        const float velScale = *reinterpret_cast<const float *>(&breakEntry[4]);
+        alignas(16) float linVel[4] = {
+            breakInfoFloats[12] * velScale,
+            breakInfoFloats[13] * velScale,
+            breakInfoFloats[14] * velScale,
+            breakInfoFloats[15] * velScale,
+        };
+        g4_hkpEntity_activate(detachedRigidBody);
+        G4_VCALL<void>(rbWords + 56, 80, linVel); // setLinearVelocity
+    }
+    return detachedRigidBody;
+}
+
 int32_t PhysicsHavokWorld::vslot_45(int32_t a1, int32_t a2, uint8_t a3, int32_t a4) {
     return g4_kfn_68de00(this, a1, a2, a3, a4);
 }
@@ -1295,13 +2960,93 @@ int32_t PhysicsHavokWorld::vslot_46(int32_t a1, int32_t a2, int32_t a3) {
     return g4_kfn_6ac0d0(this, a1, a2, a3);
 }
 int32_t PhysicsHavokWorld::vslot_47() { return g4_kfn_682d60(); }
-void *PhysicsHavokWorld::vslot_48() { return g4_rec_68a2b0(this); }
+
+// Binary VA: 0x68a2b0
+void *PhysicsHavokWorld::vslot_48() {
+    void *result = this->vslot_49(0);
+    auto **cur = static_cast<void **>(m_bodiesToRemove.m_start);
+    auto **end = static_cast<void **>(m_bodiesToRemove.m_finish);
+    while (cur != end) {
+        void *const body = *cur;
+        if (body != nullptr) {
+            auto *const charBody = static_cast<uint8_t *>(G4_VCALL<void *>(body, 264)); // getThis (+0x108)
+            const float stepDt = static_cast<float>(this->GetFixedTimestep());
+            void *const hkCharRb = *reinterpret_cast<void **>(charBody + 84);
+            if (hkCharRb != nullptr) {
+                auto *const moveSteps = reinterpret_cast<int32_t *>(charBody + 112);
+                const auto *const targetPos = reinterpret_cast<const float *>(charBody + 96);
+                if (*moveSteps == 1) {
+                    *moveSteps = 0;
+                    void *const rb = g4_hkpCharacterRigidBody_getRigidBody(hkCharRb);
+                    g4_hkpRigidBody_setPosition(rb, targetPos);
+                } else if (*moveSteps > 1) {
+                    auto *const rbFloats = static_cast<float *>(g4_hkpCharacterRigidBody_getRigidBody(hkCharRb));
+                    const float dx = targetPos[0] - rbFloats[72];
+                    const float dy = targetPos[1] - rbFloats[73];
+                    const float dz = targetPos[2] - rbFloats[74];
+                    const float dw = targetPos[3] - rbFloats[75];
+                    const float distSq = dy * dy + dx * dx + dz * dz;
+
+                    if (distSq < 4.0f && distSq > 0.005f) {
+                        const float invDt = 1.0f / stepDt;
+                        alignas(16) float stepVel[4] = { dx * invDt, dy * invDt, dz * invDt, dw * invDt };
+                        void *const rb = g4_hkpCharacterRigidBody_getRigidBody(hkCharRb);
+                        g4_hkpEntity_activate(rb);
+                        G4_VCALL<void>(static_cast<uint8_t *>(rb) + 224, 80, stepVel); // setLinearVelocity
+                        --(*moveSteps);
+                    } else if (distSq <= 0.005f) {
+                        *moveSteps = 0;
+                        alignas(16) float zeroVel[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+                        void *const rb = g4_hkpCharacterRigidBody_getRigidBody(hkCharRb);
+                        g4_hkpEntity_activate(rb);
+                        G4_VCALL<void>(static_cast<uint8_t *>(rb) + 224, 80, zeroVel);
+                    } else {
+                        void *const rb = g4_hkpCharacterRigidBody_getRigidBody(hkCharRb);
+                        g4_hkpRigidBody_setPosition(rb, targetPos);
+                        *moveSteps = 0;
+                    }
+                }
+            }
+            result = this;
+            end = static_cast<void **>(m_bodiesToRemove.m_finish);
+        } else {
+            result = nullptr;
+        }
+        ++cur;
+    }
+    return result;
+}
+
 void *PhysicsHavokWorld::vslot_49(int32_t a1) { return g4_kfn_6a4cf0(this, a1); }
 void PhysicsHavokWorld::vslot_50(int32_t a1, float a2, float a3, int32_t a4) {
     g4_kfn_689490(this, a1, g4_f2u(a2), a3, a4);
 }
 int32_t PhysicsHavokWorld::vslot_51() { return g4_kfn_68d740(this); }
-void PhysicsHavokWorld::vslot_52() { g4_rec_6883f0(this); }
+
+// Binary VA: 0x6883f0
+void PhysicsHavokWorld::vslot_52() {
+    void *const havokWorld = reinterpret_cast<void *>(static_cast<uintptr_t>(m_havokData_b0[1]));
+    if (havokWorld != nullptr && m_physicsContext != nullptr) {
+        if (g4_hkpPhysicsContext_findWorld(m_physicsContext, havokWorld) < 0) {
+            g4_hkpPhysicsContext_addWorld(m_physicsContext, havokWorld);
+        }
+    }
+
+    auto appendVdbViewerName = [&](const char *viewerName) {
+        uint32_t hkStr = 0;
+        g4_rec_156f130(&hkStr, viewerName);
+        if (m_extStrings_13c.m_size == (m_extStrings_13c.m_capacityAndFlags & 0x3FFFFFFF)) {
+            g4_hkArrayUtil_reserveMore(&hkContainerHeapAllocator::s_alloc, &m_extStrings_13c, 4, 0);
+        }
+        auto *const slots = static_cast<uint32_t *>(m_extStrings_13c.m_data);
+        g4_rec_156f0c0(&slots[m_extStrings_13c.m_size], &hkStr);
+        ++m_extStrings_13c.m_size;
+        g4_rec_156dc00(&hkStr);
+    };
+    appendVdbViewerName("Shapes");
+    appendVdbViewerName("Phantoms");
+    appendVdbViewerName("Debug Display");
+}
 int32_t PhysicsHavokWorld::vslot_wpcl_postCollideCallback(void *a0, const void *a1) {
     return g4_kfn_693f60(this, a0, a1);
 }
