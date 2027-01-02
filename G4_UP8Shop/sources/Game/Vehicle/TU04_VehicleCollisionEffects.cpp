@@ -12679,7 +12679,7 @@ void sub_63CD50(uint32_t *a1)
 // Function: sub_63CE70  (binary VA: 0x63ce70)
 // Original: sub_63CE70
 // ----------------------------------------------------------------------------
-int sub_63CE70(long double a1, int a2)
+int sub_63CE70(int a2)
 {
   int result;
   int v3;
@@ -12761,7 +12761,7 @@ int sub_63CE70(long double a1, int a2)
           v23 = nullptr;
           if ( v22 )
             v23 = (uint8_t *)v21[42];
-          sub_5130E0(a1, v23, 3u, 0);
+          sub_5130E0(0.0L, v23, 3u, 0);
           v25 = (uint32_t *)(sub_548500());
           v26 = sub_557AC0(1);
           v27 = 0;
@@ -12898,9 +12898,9 @@ LABEL_18:
   if ( byte_20D5786 != 0 )
   {
     dword_20D57C0 = 0;
-    if ( sub_732CE0(0, 0) != 0 )
+    if ( sub_732CE0() != 0 )
     {
-      v13 = sub_732CE0(0, 0);
+      v13 = sub_732CE0();
       if ( sub_733A60(v13, 1) != 0 )
         sub_638050(0);
     }

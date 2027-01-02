@@ -6753,7 +6753,7 @@ int sub_833C80_ea833c80(grapher::ActorBase::Self *a1, grapher::ActorContext::Sel
     int v13;
   } s_arg;
 
-  sub_837C70((uint32_t *)(v7), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), a2, 0, 0, 0, 0, 0, 0, 0);
+  sub_837C70((uint32_t *)(v7), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), a2);
   if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
   {
     sub_ADB4E0(&dword_20D4AC0);
@@ -6828,7 +6828,7 @@ int sub_834450_ea834450(grapher::ActorBase::Self *a1, grapher::ActorContext::Sel
   int v6;
   int v7[8];
 
-  sub_837C70((uint32_t *)(v4), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), a2, 0, 0, 0, 0, 0, 0, 0);
+  sub_837C70((uint32_t *)(v4), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), a2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v3), "END_", (int)(uintptr_t)(&alloc_tmp));
   g4_std::string::construct_copy(&str_tmp, &v3);
   g4_std::string::append_str(&str_tmp, v4);
@@ -6853,7 +6853,7 @@ int sub_834450_ea834450(grapher::ActorBase::Self *a1, grapher::ActorContext::Sel
   if ( dword_20DA2A0 == 0 )
   {
 
-    sub_837C70((uint32_t *)(&v5), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), nullptr, 0, 0, 0, 0, 0, 0, 0);
+    sub_837C70((uint32_t *)(&v5), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), nullptr);
     v6 = (int)(uintptr_t)(&dword_213B814);
     sub_1939B80(&v6, *(uint32_t *)(v5 - 12) + 10);
     g4_std::string::append((int)(uintptr_t)(&v6), "COMPLETED_", 0xAu);
@@ -8400,7 +8400,7 @@ int sub_837730(void *a1, grapher::ActorVariable::Self *a2, grapher::ActorContext
 // Function: sub_837C70  (binary VA: 0x837c70)
 // Original: sub_837C70
 // ----------------------------------------------------------------------------
-uint32_t * sub_837C70(uint32_t *a1, int a2, grapher::ActorVariable::Self *a3, grapher::ActorContext::Self *a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11)
+uint32_t * sub_837C70(uint32_t *a1, int a2, grapher::ActorVariable::Self *a3, grapher::ActorContext::Self *a4)
 {
   // the lift lost track of this frame (locals read as arguments): use the recovered body
   return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_837c70)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);

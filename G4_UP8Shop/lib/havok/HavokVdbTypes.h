@@ -235,7 +235,7 @@ public:
     static hkDebugDisplayHandler::Self * doesSupportHashes(hkDebugDisplayHandler::Self *self);
     static hkDebugDisplayHandler::Self * addGeometryHash(hkDebugDisplayHandler::Self *self, const hkReferencedObject::Self *a2, hkDisplayGeometryBuilder::Self *a3, const uint64_t *a4, const hkAabb::Self *a5, unsigned int a6, const hkTransformf::Self *a7, unsigned int a8, int a9);
     static hkDebugDisplayHandler::Self * updateGeometryVerts(hkDebugDisplayHandler::Self *self, unsigned int a2, const hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *a3, int a4);
-    static hkDebugDisplayHandler::Self * updateGeometries(hkDebugDisplayHandler::Self *self, const hkTransformf::Self *a2, const unsigned int *a3, int a4, int a5);
+    static hkDebugDisplayHandler::Self * updateGeometries(hkDebugDisplayHandler::Self *sret, hkDebugDisplayHandler::Self *self, const hkTransformf::Self *a3, const unsigned int *a4, int a5, int a6);
     static void Destroy_ea18e8740(hkDebugDisplayHandler::Self *self);
     static hkDebugDisplayHandler::Self * addGeometry(hkDebugDisplayHandler::Self *self, hkDisplayGeometry *a2, unsigned int a3, int a4, unsigned int a5, int a6);
     static hkDebugDisplayHandler::Self * updateGeometry(hkDebugDisplayHandler::Self *self, const hkQsTransformf::Self *a2, const hkQsTransformf::Self *a3, int a4, int a5);
@@ -243,7 +243,7 @@ public:
     static const hkVector4f::Self * displayArrow(hkDebugDisplayHandler::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, unsigned int a4, int a5, int a6);
     static const hkVector4f::Self * displayFrame(hkDebugDisplayHandler::Self *self, const hkQsTransformf::Self *a2, unsigned int a3);
     static const hkVector4f::Self * displayFrame(hkDebugDisplayHandler::Self *self, const hkTransformf::Self *a2, unsigned int a3);
-    static float * displayStar(hkDebugDisplayHandler::Self *self, const hkVector4f::Self *a2, float a3);
+    static float * displayStar(hkDebugDisplayHandler::Self *self, const hkVector4f::Self *a2, float a3, unsigned int a4, int a5, int a6);
     static int displayModelSpacePose(hkDebugDisplayHandler::Self *self, int a2, const int16_t *a3, const hkQsTransformf::Self *a4, const hkQsTransformf::Self *a5, unsigned int a6, int a7, int a8);
     static hkLifoAllocator::Self * displayLocalSpacePose(hkDebugDisplayHandler::Self *self, int a2, int16_t *a3, const hkQsTransformf::Self *a4, const hkQsTransformf::Self *a5, unsigned int a6, int a7, int a8);
     static hkDebugDisplayHandler::Self * addGeometryHash(hkDebugDisplayHandler::Self *self, const hkReferencedObject::Self *a2, hkDisplayGeometryBuilder::Self *a3, const uint64_t *a4, unsigned int a5, int a6, int a7);

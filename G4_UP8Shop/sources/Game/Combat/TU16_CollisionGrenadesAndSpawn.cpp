@@ -21049,9 +21049,9 @@ uint32_t * sub_902F90(uint32_t *a1)
 // Function: sub_9039A0  (binary VA: 0x9039a0)
 // Original: sub_9039A0
 // ----------------------------------------------------------------------------
-uint32_t * sub_9039A0(int a1)
+uint32_t * sub_9039A0()
 {
-  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_9039a0)((uint32_t)a1);
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)()>(&g4r_9039a0)();
 }
 
 // ----------------------------------------------------------------------------
@@ -24656,7 +24656,7 @@ char sub_90C1F0(int *a1, int a2)
           v5 = v16;
           if ( (uint32_t)v4 != 0 )
           {
-            sub_9039A0(0);
+            sub_9039A0();
             _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5530);
             LOBYTE(v4) = __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_901820), &dword_20D5540, &unk_20D1280);
             v5 = v16;
@@ -31150,7 +31150,7 @@ int sub_91DD40(void *a1_raw)
 // Function: sub_91DEB0  (binary VA: 0x91deb0)
 // Original: sub_91DEB0
 // ----------------------------------------------------------------------------
-int sub_91DEB0(int a1, int a2, int a3)
+int sub_91DEB0(int a1, int a2)
 {
   int *v3;
   int v4;
@@ -31538,7 +31538,7 @@ int sub_91E860(int a1, int a2)
   if ( (uint8_t)result != 0 )
     result = (int)(uintptr_t)(sub_BDEE30(a1 + 5468, v18));
   if ( v9 > 0 )
-    return sub_91DEB0(a1, v9, a1);
+    return sub_91DEB0(a1, v9);
   return result;
 }
 
@@ -31617,7 +31617,7 @@ int sub_91EC20(int a1, int a2)
         v8 = (int *)(&dword_20D3C40);
       result = sub_631600((int)(uintptr_t)(v8), a2) - *(uint32_t *)(a1 + 3388);
       if ( result > 0 )
-        return sub_91DEB0(a1, result, a1);
+        return sub_91DEB0(a1, result);
     }
   }
   return result;
@@ -31697,7 +31697,7 @@ int sub_91EF20(int a1, int a2)
       v9 = (int *)(&dword_20D3C40);
     result = sub_631600((int)(uintptr_t)(v9), v3) - *(uint32_t *)(a1 + 3388);
     if ( result > 0 )
-      return sub_91DEB0(a1, result, a1);
+      return sub_91DEB0(a1, result);
   }
   return result;
 }
@@ -35739,7 +35739,7 @@ int sub_92A570(const void *a1_ptr)
       v7 = (int *)(&dword_20D3C40);
     v8 = sub_631600((int)(uintptr_t)(v7), v2) - *(uint32_t *)(a1 + 3388);
     if ( v8 > 0 )
-      sub_91DEB0(a1, v8, 0);
+      sub_91DEB0(a1, v8);
   }
   v9 = G4_VCALL<int>(a1, 428);
   v10 = -1;

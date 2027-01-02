@@ -62,9 +62,10 @@ int hkpInertiaTensorComputer::computeShapeVolumeMassProperties(hkpInertiaTensorC
 // Function: hkpInertiaTensorComputer::setShapeVolumeMassProperties  (binary VA: 0x1828400)
 // Original: hkpInertiaTensorComputer::setShapeVolumeMassProperties
 // ----------------------------------------------------------------------------
-int hkpInertiaTensorComputer::setShapeVolumeMassProperties(hkpInertiaTensorComputer::Self *self, const hkpShape::Self *a2, float a3)
+void hkpInertiaTensorComputer::setShapeVolumeMassProperties(const hkpShape::Self *shape, float mass, hkpRigidBodyCinfo::Self *result)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1828400)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3));
+  reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1828400)(
+    (uint32_t)(uintptr_t)shape, COERCE_UNSIGNED_INT(mass), (uint32_t)(uintptr_t)result);
 }
 
 // ----------------------------------------------------------------------------

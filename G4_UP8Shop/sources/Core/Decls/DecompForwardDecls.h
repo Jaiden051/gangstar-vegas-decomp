@@ -8516,8 +8516,8 @@ namespace iap {
     int setFederationMode(iap::Controller::Self **self, bool a2);
     int isFederationOffline(iap::Store::Self *self);
     char * GetEcommerceReceiptID(iap::Store::Self *self);
-    int GetItemByEntryId(int a1);
-    iap::Store::Self * GetPromoEndDate(iap::Store::Self *self);
+    void * GetItemByEntryId(void *sret, iap::Store::Self *self, const void *entryId);
+    void * GetPromoEndDate(void *sret, iap::Store::Self *self);
     int Initialize(iap::Store::Self *self, glwebtools::JsonWriter::Self *a2);
     int Shutdown(iap::Controller::Self **self);
     void Destroy(iap::Store::Self *self);
@@ -10894,7 +10894,7 @@ int sub_ADDCB0(int a1, int *a2);
 int sub_ADDE70(int a1, int *a2);
 void sub_AF0E90(const void *a1);
 int sub_AF1C80(uint32_t *a1);
-int sub_AF1D00(uint32_t *a1, int a2, char *a3, int a4);
+int sub_AF1D00(uint32_t *a1, int a2, const char *a3, int a4 = 0);
 int sub_AF1D00_var(uint32_t *a1, int a2, char *a3, ...);
 uint32_t * sub_AF4660(uint32_t *a1);
 int sub_AF4680(int a1);
@@ -13554,7 +13554,7 @@ bool sub_989380(uint32_t *a1);
 long double sub_9893C0(int a1, float a2);
 bool sub_9896A0(int a1, int a2);
 void sub_989890(int a1, uint32_t *a2);
-int sub_989DA0(int a1);
+int sub_989DA0(int a1, int a2);
 uint16_t * sub_989EA0(int a1);
 float * sub_98A020(float *a1, int a2);
 int sub_98A0B0(int a1, float *a2);
@@ -13797,7 +13797,7 @@ int sub_9C2410(int a1, int a2);
 void sub_9C2720(uint8_t *a1);
 int sub_9C2B10(uint32_t *a1, char a2);
 __m128 * sub_9C3A90(__m128 *a1, int *a2, float a3);
-float sub_9C44E0(uint32_t *a1, float result, int a3);
+float sub_9C44E0(uint32_t *a1, float result);
 int sub_9C5560(int a1, float a2);
 int sub_9C55E0(int a1);
 void sub_9C5C00(int a1);
@@ -14587,7 +14587,7 @@ int sub_902820(uint32_t *a1, char a2);
 uint32_t * sub_902B40(const void *a1, char a2);
 int sub_902CA0(void *a1);
 uint32_t * sub_902F90(uint32_t *a1);
-uint32_t * sub_9039A0(int a1);
+uint32_t * sub_9039A0();
 int sub_9043D0();
 void sub_904420();
 void sub_9044C0();
@@ -14702,7 +14702,7 @@ int sub_91D720(int a1, int a2);
 int sub_91D950(uint32_t *a1);
 void sub_91DB90(int a2);
 int sub_91DD40(void *a1);
-int sub_91DEB0(int a1, int a2, int a3);
+int sub_91DEB0(int a1, int a2);
 int sub_91E860(int a1, int a2);
 int sub_91EC20(int a1, int a2);
 int sub_91EF20(int a1, int a2);
@@ -16521,7 +16521,7 @@ int sub_B92C10(int a1);
 int sub_B92D40(int a1, int a2);
 int sub_B92D90(int a1, uint32_t *a2);
 int sub_B930F0(int a1, uint32_t *a2);
-int sub_B93260(int a1, int32_t **a2, int a3, uint32_t a4, int a5, int a6, int a7, uint64_t a8, int32_t a9, __m128i a10, char a11, int32_t a12, __m128i a13, int a14, int32_t a15, __m128i a16, int a17, int32_t a18);
+int sub_B93260(int a1, int32_t **a2);
 void sub_B936E0(int a1);
 void nullsub_495();
 void sub_B937F0(int a1);
@@ -17366,7 +17366,7 @@ void sub_808170(uint32_t *a1);
 int sub_8082D0(int a1);
 void sub_8082F0(int a1, uint32_t *a2, float *a3, float a4, float a5, float a6, uint32_t *a7, int a8, char a9, int a10, uint32_t *a11);
 void sub_808430(int a1, float *a2, float a3, float a4, float a5, uint32_t *a6, int a7, char a8, int a9, uint32_t *a10);
-float * sub_808700(float *a1, float *a2, char a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, float a24, float a25, int a26, float a27, float a28, float a29, int a30, float a31, float a32, unsigned int a33, unsigned int a34, float a35, float a36, unsigned int a37, unsigned int a38, float a39, float a40, float a41, int a42, float a43, float a44, float a45, int a46, float a47, float a48, unsigned int a49, unsigned int a50, float a51, float a52, unsigned int a53, unsigned int a54, float a55, float a56, float a57, int a58, float a59, float a60, float a61, int a62, float a63, float a64);
+float * sub_808700(float *a1, float *a2, char a3);
 void sub_808BB0(const void *a1, unsigned int a2);
 int sub_808F10();
 int sub_8092B0(void *a1, unsigned int a2);
@@ -17664,7 +17664,7 @@ void sub_BFB3D0(float *a1, int a2);
 int sub_BFB650(int a1, char a2);
 uint32_t * sub_BFB670(uint32_t *a1, int a2, int *a3, int *a4);
 int sub_BFB790(int a1, int *a2);
-int sub_BFB870(const char *a1, int *a2);
+int sub_BFB870(const char *a1);
 int sub_BFBB80(int *a1, int a2);
 int sub_BFBEB0(int a1, int a2, int a3, char a4);
 int sub_BFC860(int a1, int a2);
@@ -18369,7 +18369,7 @@ int sub_6E7360(int a1, char *haystack);
 int sub_6E74A0();
 int sub_6E74F0(int a1);
 __time_t sub_6EC560(int a1, int a2);
-int sub_6EC7E0(int16_t a1, int a2);
+int sub_6EC7E0(void *a1, const char *a2);
 bool sub_6EC990(int a1, char *a2, uint32_t *a3);
 bool sub_6ECBC0(int a1, char *a2, uint32_t *a3);
 int sub_6ECDF0(int a1);
@@ -19241,7 +19241,7 @@ int sub_7BEE50(int a1);
 void sub_7BF030(void **a1);
 uint32_t * sub_7BF090(uint32_t *a1, int a2, int *a3, int *a4);
 int sub_7BF1B0(int a1, int *a2);
-char sub_7BF290(int a1, int a2, int a3);
+char sub_7BF290(int a1, int a2);
 int sub_7C6010(int a1, g4_cxa_guard_t *a2);
 int sub_7C65E0(char *s, char *haystack);
 int sub_7C6640(int a1, gaia::BaseJSONServiceResponse::Self **a2);
@@ -22688,7 +22688,7 @@ int * sub_768340(int a1, char *a2, unsigned int a3);
 int sub_768500(void *a1, char *a2);
 uint32_t * sub_768700(void *a1, char *a2);
 char * sub_768BB0(int a1, int a2);
-void sub_768E40(int a1, int a2);
+void sub_768E40(int a1);
 void sub_76BAD0(int a1);
 char sub_76BBA0(int a1);
 unsigned int sub_76C300(uint32_t *a1);
@@ -23150,7 +23150,7 @@ int sub_63C6B0(int a1, char a2, g4_cxa_guard_t *a3, char a4);
 int sub_63C9D0();
 int sub_63CAC0();
 void sub_63CD50(uint32_t *a1);
-int sub_63CE70(long double a1, int a2);
+int sub_63CE70(int a2);
 int sub_63D5E0(const void *a1, int a2);
 bool sub_63D6A0(int a1, int a2);
 int sub_63D700(int a1, int a2, int a3, char a4, char a5, char a6);
@@ -24592,7 +24592,7 @@ int sub_4BFF00(int a1, int a2, int a3, ...);
 uint32_t * sub_4C0730(int *a1);
 uint32_t * sub_4C0F70(int *a1);
 int sub_4C17B0(int a1, int a2, int a3, ...);
-int InGameBrowser_showForum(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
+int InGameBrowser_showForum();
 void Java_com_gameloft_android_GAND_GloftGGSS_GLUtils_SUtils_onVideoFinished();
 uint32_t * Java_com_gameloft_android_GAND_GloftGGSS_GLUtils_NetworkStateReceiver_setConnectionType(int a1, int a2, GameUtils::Self *a3);
 int Java_com_gameloft_android_GAND_GloftGGSS_GLUtils_SUtils_nativeInit(int a1, int a2);
@@ -24602,7 +24602,7 @@ void sub_4C8B92();
 int zip_mkstemp(char *file);
 int zip_add(int a1, char *a2, int a3);
 int zip_add_dir(int a1, char *s);
-int sub_4C8FC0(int a1, int (*a2)(int, int *, int, int), int a3, int a4, FILE *s, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, ...);
+int sub_4C8FC0(int a1, int (*a2)(int, int *, int, int), int a3, int a4, FILE *s);
 int sub_4C92A0(FILE *a1, int a2, FILE *s, int a4);
 int sub_4C93F0(int a1, int a2);
 int sub_4C9420(int (*a1)(int, uint32_t *, int, int), int a2, uint32_t *a3, FILE *s, uint32_t *a5);
@@ -25340,17 +25340,17 @@ uint32_t * sub_1917E70(uint32_t *a1, int *a2);
 uint32_t * sub_19180D0(uint32_t *a1, int a2);
 uint32_t * sub_1918140(uint32_t *a1, int a2);
 uint32_t * sub_1918180(uint32_t *a1, int a2);
-int * sub_1918200(int *a1);
-int * sub_1918370(int *a1);
-int * sub_19184E0(int *a1);
-int * sub_1918650(int *a1);
-int * sub_19187C0(int *a1);
-int * sub_1918930(int *a1);
-int * sub_1918AA0(int *a1);
-int * sub_1918C10(int *a1);
-int * sub_1918D80(int *a1);
-int * sub_1918EF0(int *a1);
-int * sub_1919060(int *a1);
+int * sub_1918200(int *a1, void *a2);
+int * sub_1918370(int *a1, void *a2);
+int * sub_19184E0(int *a1, void *a2);
+int * sub_1918650(int *a1, void *a2);
+int * sub_19187C0(int *a1, void *a2);
+int * sub_1918930(int *a1, void *a2);
+int * sub_1918AA0(int *a1, void *a2);
+int * sub_1918C10(int *a1, void *a2);
+int * sub_1918D80(int *a1, void *a2);
+int * sub_1918EF0(int *a1, void *a2);
+int * sub_1919060(int *a1, void *a2);
 int sub_19191D0(int a1);
 int sub_19191E0(int a1);
 int sub_19191F0(int a1);
@@ -29516,7 +29516,7 @@ uint32_t * CRYPTO_THREADID_set_numeric(uint32_t *a1, int a2);
 uint32_t * CRYPTO_THREADID_set_pointer(uint32_t *a1, int a2);
 int CRYPTO_THREADID_set_callback(int a1);
 int CRYPTO_THREADID_get_callback();
-uint32_t * CRYPTO_THREADID_current(int a1, int a2, uint32_t *a3);
+uint32_t * CRYPTO_THREADID_current(uint32_t *a1);
 int CRYPTO_THREADID_cmp(void *s1, void *s2);
 uint32_t * CRYPTO_THREADID_cpy(uint32_t *a1, uint32_t *a2);
 int CRYPTO_THREADID_hash(int a1);
@@ -38938,7 +38938,6 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, u
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, size_t *>::value && g4_can_pass<A2, size_t>::value)), int>::type = 0> inline size_t BUF_MEM_grow_clean(A1 a1, A2 a2) { return ::BUF_MEM_grow_clean(g4_arg_cast<size_t *>(a1), g4_arg_cast<size_t>(a2)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, uint32_t *>::value)), int>::type = 0> inline int CMS_RecipientInfo_ktri_get0_algs(A1 a1, A2 a2, A3 a3, A4 a4) { return ::CMS_RecipientInfo_ktri_get0_algs(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<uint32_t *>(a4)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, uint32_t *>::value)), int>::type = 0> inline uint32_t * CMS_SignerInfo_get0_algs(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::CMS_SignerInfo_get0_algs(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<uint32_t *>(a5)); }
-template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> inline uint32_t * CRYPTO_THREADID_current(A1 a1, A2 a2, A3 a3) { return ::CRYPTO_THREADID_current(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int CRYPTO_set_id_callback(A1 a1) { return ::CRYPTO_set_id_callback(g4_arg_cast<int>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int CRYPTO_set_locking_callback(A1 a1) { return ::CRYPTO_set_locking_callback(g4_arg_cast<int>(a1)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, char>::value)), int>::type = 0> inline uint32_t * Curl_cookie_init(A1 a1, A2 a2, A3 a3, A4 a4) { return ::Curl_cookie_init(g4_arg_cast<int>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<char>(a4)); }
@@ -41878,7 +41877,6 @@ template <typename A1, typename std::enable_if<!((g4_can_pass<A1, char *>::value
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, char *>::value)), int>::type = 0> inline void sub_71CE20(A1 a1) { ::sub_71CE20(g4_arg_cast<char *>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, char *>::value)), int>::type = 0> inline void sub_71D100(A1 a1) { ::sub_71D100(g4_arg_cast<char *>(a1)); }
 template <typename A1> inline int sub_732CB0(A1) { return ::sub_732CB0(); }
-template <typename A1, typename A2> inline uint8_t * sub_732CE0(A1, A2) { return ::sub_732CE0(); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int sub_733D70(A1 a1, A2 a2) { return ::sub_733D70(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> inline int sub_734330(A1 a1, A2 a2) { return ::sub_734330(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<char *>(a2)); }
 template <typename A1, typename A2, typename A3> inline int sub_735730(A1, A2, A3) { return ::sub_735730(); }
@@ -42330,7 +42328,6 @@ template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::v
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, char *>::value)), int>::type = 0> inline void sub_ADA0B0(A1 a1) { ::sub_ADA0B0(g4_arg_cast<char *>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline int sub_ADBDB0(A1 a1) { return ::sub_ADBDB0(g4_arg_cast<uint32_t *>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline int sub_AF1C80(A1 a1) { return ::sub_AF1C80(g4_arg_cast<uint32_t *>(a1)); }
-template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int sub_AF1D00(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_AF1D00(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<int>(a4)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline int sub_AF5610(A1 a1) { return ::sub_AF5610(g4_arg_cast<uint32_t *>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline void sub_AF9E70(A1 a1) { ::sub_AF9E70(g4_arg_cast<uint32_t *>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline int sub_AFA270(A1 a1) { return ::sub_AFA270(g4_arg_cast<uint32_t *>(a1)); }
@@ -43254,7 +43251,6 @@ namespace xmldata { namespace DataManager {
 
 // Batch 18A: OOL decls, missing stubs, SFINAE & arity adapters from _core_build19_all.log
 template <typename A1, typename A2> inline int * sub_18F81E0(A1, A2) { return ::sub_18F81E0(); }
-template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int16_t>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int sub_6EC7E0(A1 a1, A2 a2) { return ::sub_6EC7E0(g4_arg_cast<int16_t>(a1), g4_arg_cast<int>(a2)); }
 namespace glotv3 { namespace SingletonMutexedProcessor {
   glotv3::SingletonMutexedProcessor::Self *FinishNetworkWorkers( Self *self, int a2);
   // [Step 2: glotv3::SingletonMutexedProcessor::TryToAcquireNetworkWorker wired at end of header]

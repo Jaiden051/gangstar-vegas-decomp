@@ -23354,7 +23354,7 @@ int sub_B930F0(int a1, uint32_t *a2)
 // Function: sub_B93260  (binary VA: 0xb93260)
 // Original: sub_B93260
 // ----------------------------------------------------------------------------
-int sub_B93260(int a1, int32_t **a2, int a3, uint32_t a4, int a5, int a6, int a7, uint64_t a8, int32_t a9, __m128i a10, char a11, int32_t a12, __m128i a13, int a14, int32_t a15, __m128i a16, int a17, int32_t a18)
+int sub_B93260(int a1, int32_t **a2)
 {
   // the lift lost track of this frame (locals read as arguments): use the recovered body
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b93260)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
@@ -23527,25 +23527,7 @@ int sub_B93B60(__m128i a1, __m128i a2, __m128i a3, int *a4, int a5, int a6, int3
   {
     byte_tmp = -1;
     sub_BC1960((char *)&ctx, &byte_tmp, 1);
-    sub_B93260(
-      (int)(uintptr_t)(&ctx),
-      (int32_t **)v8,
-      0,
-      0u,
-      0,
-      0,
-      0,
-      0ULL,
-      0,
-      a1,
-      0,
-      0,
-      a2,
-      0,
-      0,
-      a3,
-      0,
-      0);
+    sub_B93260((int)(uintptr_t)(&ctx), (int32_t **)v8);
   }
   return ctx.v17;
 }
@@ -23606,25 +23588,7 @@ int sub_B93CF0(__m128i a1, __m128i a2, __m128i a3, int *a4, int a5, int a6, int3
   {
     byte_tmp = -1;
     sub_BC1960((char *)&ctx, &byte_tmp, 1);
-    sub_B93260(
-      (int)(uintptr_t)(&ctx),
-      (int32_t **)v8,
-      0,
-      0u,
-      0,
-      0,
-      0,
-      0ULL,
-      0,
-      a1,
-      0,
-      0,
-      a2,
-      0,
-      0,
-      a3,
-      0,
-      0);
+    sub_B93260((int)(uintptr_t)(&ctx), (int32_t **)v8);
   }
   return ctx.v17;
 }

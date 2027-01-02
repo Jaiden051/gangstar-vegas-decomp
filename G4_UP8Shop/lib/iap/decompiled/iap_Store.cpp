@@ -2308,24 +2308,27 @@ char * iap::Store::GetEcommerceReceiptID(iap::Store::Self *self)
 // Function: iap::Store::GetItemByEntryId  (binary VA: 0x14f8c00)
 // Original: iap::Store::GetItemByEntryId
 // ----------------------------------------------------------------------------
-int iap::Store::GetItemByEntryId(int a1)
+void * iap::Store::GetItemByEntryId(void *sret, iap::Store::Self *self, const void *entryId)
 {
   int v2;
+  (void)self;
+  (void)entryId;
 
-  g4_std::string::construct_from_cstr(a1, (char *)&unk_1B15112, (int)(uintptr_t)(&v2));
-  return a1;
+  g4_std::string::construct_from_cstr((int)(uintptr_t)sret, (char *)&unk_1B15112, (int)(uintptr_t)(&v2));
+  return sret;
 }
 
 // ----------------------------------------------------------------------------
 // Function: iap::Store::GetPromoEndDate  (binary VA: 0x14f8c50)
 // Original: iap::Store::GetPromoEndDate
 // ----------------------------------------------------------------------------
-iap::Store::Self * iap::Store::GetPromoEndDate(iap::Store::Self *self)
+void * iap::Store::GetPromoEndDate(void *sret, iap::Store::Self *self)
 {
   int v2;
+  (void)self;
 
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(self), (char *)&unk_1B15112, (int)(uintptr_t)(&v2));
-  return self;
+  g4_std::string::construct_from_cstr((int)(uintptr_t)sret, (char *)&unk_1B15112, (int)(uintptr_t)(&v2));
+  return sret;
 }
 
 // ----------------------------------------------------------------------------

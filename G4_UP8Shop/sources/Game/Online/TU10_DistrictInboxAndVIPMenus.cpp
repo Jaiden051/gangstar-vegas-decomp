@@ -33954,7 +33954,7 @@ LABEL_9:
 // Function: sub_7BF290  (binary VA: 0x7bf290)
 // Original: sub_7BF290
 // ----------------------------------------------------------------------------
-char sub_7BF290(int a1, int a2, int a3)
+char sub_7BF290(int a1, int a2)
 {
   gameswf::Self *v3;
   gameswf::Self *v4;
@@ -37144,7 +37144,7 @@ LABEL_11:
     v8 = *((const char **)v2 + 15);
   if ( strcmp(v8, "managers") != 0 )
   {
-    v2 = (__typeof__(v2))(uintptr_t)(sub_7BF290((int)(uintptr_t)(a1), (int)(uintptr_t)(a2), 0));
+    v2 = (__typeof__(v2))(uintptr_t)(sub_7BF290((int)(uintptr_t)(a1), (int)(uintptr_t)(a2)));
     return (char)(uintptr_t)(v2);
   }
   v9 = (char *)a2 + 41;

@@ -529,7 +529,7 @@ public:
     static char * threadQuit(int a1, hkMemUtil::Self *a2, char a3);
     static int solverCanAllocSingleBlock(hkFreeListMemorySystem::Self *self, int a2);
     static hkFreeListMemorySystem::Self * garbageCollectThread(hkFreeListMemorySystem::Self *self, hkMemoryRouter::Self *a2);
-    static int printStatistics(hkFreeListMemorySystem::Self *self, int64_t a2, pthread_mutex_t *a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31, int a32, int a33, int a34);
+    static int printStatistics(hkFreeListMemorySystem::Self *self, void *a2);
     static hkFreeListMemorySystem::Self * getMemorySnapshot(hkFreeListMemorySystem::Self *self, hkMemorySnapshot::Self *a2, hkMemorySnapshot::Self *a3);
     static int Construct(uint32_t *a1, hkMemoryAllocator::Self *a2, int a3, int a4, int a5);
     static void Destroy(hkFreeListMemorySystem::Self *self);

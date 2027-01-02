@@ -2836,7 +2836,7 @@ LABEL_4:
   if ( param != 0 )
   {
     v6 = (uint32_t *)BN_BLINDING_thread_id(param);
-    CRYPTO_THREADID_current(0, 0, v6);
+    CRYPTO_THREADID_current(v6);
   }
   else
   {

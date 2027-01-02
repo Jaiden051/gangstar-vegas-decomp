@@ -10473,7 +10473,7 @@ LABEL_8:
 // Function: glitch::collada::CSceneNodeAnimatorSynchronizedBlender::prepareAnimationHandlingValues  (binary VA: 0xd60ea0)
 // Original: glitch::collada::CSceneNodeAnimatorSynchronizedBlender::prepareAnimationHandlingValues
 // ----------------------------------------------------------------------------
-int glitch::collada::CSceneNodeAnimatorSynchronizedBlender::prepareAnimationHandlingValues(glitch::collada::CAnimationFilterBase::Self **a1, float a2, unsigned int a3)
+int glitch::collada::CSceneNodeAnimatorSynchronizedBlender::prepareAnimationHandlingValues(glitch::collada::CAnimationFilterBase::Self **a1, float a2, unsigned int a3, int a4)
 {
   int v3;
   int v4;
@@ -10635,6 +10635,7 @@ LABEL_48:
         if ( v29 == v36 )
           goto LABEL_29;
       }
+      uint8_t v_flag = *(uint8_t *)(*((uint32_t *)v38 + 12) + v39);
       v31 = blendBuf.cookie;
       v26 = a1[19];
       v32 = 0;
@@ -10642,8 +10643,14 @@ LABEL_48:
       v34 = nullptr;
       for ( i = *(uint8_t *)(**((uint32_t **)blendBuf.cookie + 13) + v39); ; i = *(uint8_t *)(**((uint32_t **)blendBuf.cookie + 13) + v39) )
       {
+        uint32_t a4_cookie = *(uint32_t *)((char *)(uintptr_t)a4 + 4);
+        uint8_t dst_elem = *(uint8_t *)(**(uint32_t **)(a4_cookie + 52) + v39);
+        uint16_t dst_idx = *(uint16_t *)(**(uint32_t **)(a4_cookie + 56) + 2 * v39);
+        uintptr_t dst_ptr = *(uint32_t *)((char *)(uintptr_t)a4 + 8)
+                          + *(uint32_t *)((char *)(uintptr_t)a4 + 12) * dst_idx
+                          + (uintptr_t)v34 * dst_elem;
         v25 = (char *)blendBuf.buf + blendBuf.stride * *(uint16_t *)(**((uint32_t **)v31 + 14) + 2 * v39) + v32 * i;
-        G4_VCALL<void>(v21, 24);
+        G4_VCALL<void>(v21, 24, v25, v30, (int)v_flag, (void *)dst_ptr);
         v34 = (glitch::collada::CAnimationFilterBase::Self *)((char *)v34 + 1);
         v32 += v30;
         if ( v26 == v34 )

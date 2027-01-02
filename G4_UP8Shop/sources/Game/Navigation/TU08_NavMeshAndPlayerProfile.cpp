@@ -9475,9 +9475,9 @@ __time_t sub_6EC560(int a1, int a2)
 // Function: sub_6EC7E0  (binary VA: 0x6ec7e0)
 // Original: sub_6EC7E0
 // ----------------------------------------------------------------------------
-int sub_6EC7E0(int16_t a1, int a2)
+int sub_6EC7E0(void *a1, const char *a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_6ec7e0)((uint32_t)a1, (uint32_t)a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_6ec7e0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

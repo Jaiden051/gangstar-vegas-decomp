@@ -557,7 +557,7 @@ namespace CSceneNodeAnimatorSynchronizedBlender {
       int setCurrentAnimation(glitch::collada::CSceneNodeAnimatorSynchronizedBlender::Self *self, int a2, int a3, int a4);
       int prepareAnimationHandlingValuesEx(glitch::collada::ISceneNodeAnimator::Self *a1, float a2, unsigned int a3, int a4);
       int prepareAnimationNoHandlingValuesEx(uint32_t *a1, float a2, int a3, int a4);
-      int prepareAnimationHandlingValues(glitch::collada::CAnimationFilterBase::Self **a1, float a2, unsigned int a3);
+      int prepareAnimationHandlingValues(glitch::collada::CAnimationFilterBase::Self **a1, float a2, unsigned int a3, int a4);
       glitch::collada::CAnimationFilterBase::Self * prepareAnimationValues(glitch::collada::CAnimationFilterBase::Self **a1, float a2, int a3, int a4);
       int computeAnimationValues(glitch::collada::ISceneNodeAnimator::Self *a1, float a2, volatile int32_t **a3, uint32_t *a4);
       volatile int32_t * applyAnimationValues(glitch::collada::ISceneNodeAnimator::Self *a1, float a2, int *a3);

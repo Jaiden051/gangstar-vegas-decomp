@@ -144,7 +144,7 @@ int sub_834450(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2)
   int v7[8];
 
 
-  sub_837C70((uint32_t *)(v4), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), a2, 0, 0, 0, 0, 0, 0, 0);
+  sub_837C70((uint32_t *)(v4), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), a2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v3), "END_", (int)(uintptr_t)(v2));
   g4_std::string::construct_copy(&v2[1], &v3);
   g4_std::string::append_str(&v2[1], v4);
@@ -169,7 +169,7 @@ int sub_834450(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2)
   if ( dword_20DA2A0 == 0 )
   {
 
-    sub_837C70((uint32_t *)(&v5), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), nullptr, 0, 0, 0, 0, 0, 0, 0);
+    sub_837C70((uint32_t *)(&v5), (int)(uintptr_t)(a1), (grapher::ActorVariable::Self *)(uintptr_t)grapher::ActorBase::GetVariable((grapher::ActorBase::Self *)(a1), 0), nullptr);
     v6 = (int)(uintptr_t)(&dword_213B814);
     sub_1939B80(&v6, *(uint32_t *)(v5 - 12) + 10);
     g4_std::string::append((int)(uintptr_t)(&v6), "COMPLETED_", 0xAu);

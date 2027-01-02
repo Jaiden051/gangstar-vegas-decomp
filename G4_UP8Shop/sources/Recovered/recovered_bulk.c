@@ -1567,8 +1567,8 @@ extern char g4sym_14efe90[] __asm__("_ZN6g4_std39Rb_tree_int_pair_int_const_stri
 extern char g4sym_14f1b20[] __asm__("_ZN13g4_std_compat21introsort_loop_1daf8bEPiS0_iPFiS0_S0_E");
 extern char g4sym_14f2690[] __asm__("_ZN13g4_std_compat21introsort_loop_3714e6EPiS0_iPFiS0_S0_E");
 extern char g4sym_14f64d0[] __asm__("_ZN3iap5Store11GetInstanceEv");
-extern char g4sym_14f8c00[] __asm__("_ZN3iap5Store16GetItemByEntryIdEi");
-extern char g4sym_14f8c50[] __asm__("_ZN3iap5Store15GetPromoEndDateEPNS0_4SelfE");
+extern char g4sym_14f8c00[] __asm__("_ZN3iap5Store16GetItemByEntryIdEPvPNS0_4SelfEPKv");
+extern char g4sym_14f8c50[] __asm__("_ZN3iap5Store15GetPromoEndDateEPvPNS0_4SelfE");
 extern char g4sym_14fae90[] __asm__("_ZN6g4_std39Rb_tree_iap_Rule_iap_Rule_Identi_1dae337M_eraseEiPj");
 extern char g4sym_14fc0e0[] __asm__("_ZN6g4_std38Rb_tree_iap_RuleSet_iap_RuleSet_86d84f7M_eraseEiPj");
 extern char g4sym_14ff970[] __asm__("_ZN3iap13BillingMethod7GetNameEPNS0_4SelfE");

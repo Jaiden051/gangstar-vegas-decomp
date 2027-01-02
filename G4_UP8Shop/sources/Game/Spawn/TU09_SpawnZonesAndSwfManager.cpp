@@ -17740,7 +17740,7 @@ int sub_73C680(int a1)
       v20 = *(gameswf::Player::Self **)(dword_20DDDC0 + 864);
       v36[0] = (char *)&dword_213B814;
       v8 = (char *)sub_AC5E50(v20, 13407);
-      sub_AF1D00(v20, (int)(uintptr_t)(v36), v8, (int)(uintptr_t)(v35));
+      sub_AF1D00((uint32_t *)v20, (int)(uintptr_t)(v36), v8, (int)(uintptr_t)(v35));
       v63[0] = 0;
       v63[1] = 0;
       gameswf::ASValue::setString((gameswf::ASValue::Self *)v63, v36[0]);
@@ -18311,7 +18311,7 @@ int sub_73E410(int a1)
       v16 = v6;
       v13 = (gameswf::ASValue::Self *)*v20;
       v7 = (char *)sub_AC5E50(v6, 13407);
-      sub_AF1D00(v16, (int)(uintptr_t)(v22), v7, (int)(uintptr_t)(v13));
+      sub_AF1D00((uint32_t *)v16, (int)(uintptr_t)(v22), v7, (int)(uintptr_t)(v13));
       v32[0] = 0;
       v32[1] = 0;
       gameswf::ASValue::setString((gameswf::ASValue::Self *)v32, v22[0]);
@@ -31502,9 +31502,9 @@ char * sub_768BB0(int a1, int a2)
 // Function: sub_768E40  (binary VA: 0x768e40)
 // Original: sub_768E40
 // ----------------------------------------------------------------------------
-void sub_768E40(int a1, int a2)
+void sub_768E40(int a1)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_768e40)((uint32_t)a1, (uint32_t)a2);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_768e40)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -31542,7 +31542,7 @@ void sub_76BAD0(int a1)
     v5 = *(uint32_t *)(*(uint32_t *)(a1 + 32) - 12) != 0;
   }
   if ( *(uint32_t *)(a1 + 4) != 0 && v1 && v5 && v4 )
-    sub_768E40(a1, a1);
+    sub_768E40(a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -38247,7 +38247,7 @@ int sub_778D70(void *a1_ptr)
       v9 = *(uint32_t *)(*(uint32_t *)(v3 + 32) - 12) != 0;
     }
     if ( *(uint32_t *)(v3 + 4) != 0 && v6 && v9 && v8 )
-      sub_768E40(v3, 0);
+      sub_768E40(v3);
     sub_76C800(v3);
     if ( *(uint32_t *)(*(uint32_t *)(v3 + 68) - 12) == 0 )
       sub_76BBA0(v3);

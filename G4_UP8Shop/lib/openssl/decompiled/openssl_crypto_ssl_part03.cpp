@@ -249,7 +249,7 @@ int ERR_remove_thread_state(int a1, int a2, uint32_t *a3)
   if ( a3 != nullptr )
     CRYPTO_THREADID_cpy(v4, a3);
   else
-    CRYPTO_THREADID_current(a1, a2, v4);
+    CRYPTO_THREADID_current(v4);
   sub_19AF690();
   return (*(int (**)(uint32_t *))(dword_2140620 + 36))(v4);
 }

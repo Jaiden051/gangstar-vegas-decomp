@@ -5171,7 +5171,7 @@ uint32_t * sub_1918180(uint32_t *a1, int a2)
 // Function: sub_1918200  (binary VA: 0x1918200)
 // Original: sub_1918200
 // ----------------------------------------------------------------------------
-int * sub_1918200(int *a1)
+int * sub_1918200(int *a1, void *a2)
 {
   int v1;
   int v2;
@@ -5179,9 +5179,7 @@ int * sub_1918200(int *a1)
   alignas(8) uint8_t v5[19];
   char v6;
   int v7;
-  uint64_t dummy_val;
 
-  dummy_val = 0;
   sub_19163C0(&v6, a1, 0);
   if ( v6 != 0 )
   {
@@ -5192,9 +5190,8 @@ int * sub_1918200(int *a1)
       sub_18FFF30();
     {
       char *g4_ios = (char *)a1 + *(uint32_t *)(v1 - 12);
-      // NOTE: x86 passes 2nd param (T& val) at [esp+0x74]; DecompForwardDecls.h declares 1-arg (int *a1).
       (*(void (**)(uint8_t *, int, uint32_t, int, int, int, char *, int *, void *))(*(uint32_t *)v2 + 16))(
-        v5, v2, *((uint32_t *)g4_ios + 31), -1, 0, -1, g4_ios, &v7, &dummy_val);
+        v5, v2, *((uint32_t *)g4_ios + 31), -1, 0, -1, g4_ios, &v7, a2);
     }
     if ( v7 != 0 )
     {
@@ -5210,7 +5207,7 @@ int * sub_1918200(int *a1)
 // Function: sub_1918370  (binary VA: 0x1918370)
 // Original: sub_1918370
 // ----------------------------------------------------------------------------
-int * sub_1918370(int *a1)
+int * sub_1918370(int *a1, void *a2)
 {
   int v1;
   int v2;
@@ -5218,9 +5215,7 @@ int * sub_1918370(int *a1)
   alignas(8) uint8_t v5[19];
   char v6;
   int v7;
-  uint64_t dummy_val;
 
-  dummy_val = 0;
   sub_19163C0(&v6, a1, 0);
   if ( v6 != 0 )
   {
@@ -5231,9 +5226,8 @@ int * sub_1918370(int *a1)
       sub_18FFF30();
     {
       char *g4_ios = (char *)a1 + *(uint32_t *)(v1 - 12);
-      // NOTE: x86 passes 2nd param (T& val) at [esp+0x74]; DecompForwardDecls.h declares 1-arg (int *a1).
       (*(void (**)(uint8_t *, int, uint32_t, int, int, int, char *, int *, void *))(*(uint32_t *)v2 + 20))(
-        v5, v2, *((uint32_t *)g4_ios + 31), -1, 0, -1, g4_ios, &v7, &dummy_val);
+        v5, v2, *((uint32_t *)g4_ios + 31), -1, 0, -1, g4_ios, &v7, a2);
     }
     if ( v7 != 0 )
     {
@@ -5249,7 +5243,7 @@ int * sub_1918370(int *a1)
 // Function: sub_19184E0  (binary VA: 0x19184e0)
 // Original: sub_19184E0
 // ----------------------------------------------------------------------------
-int * sub_19184E0(int *a1)
+int * sub_19184E0(int *a1, void *a2)
 {
   int v1;
   int v2;
@@ -5257,9 +5251,7 @@ int * sub_19184E0(int *a1)
   alignas(8) uint8_t v5[19];
   char v6;
   int v7;
-  uint64_t dummy_val;
 
-  dummy_val = 0;
   sub_19163C0(&v6, a1, 0);
   if ( v6 != 0 )
   {
@@ -5270,9 +5262,8 @@ int * sub_19184E0(int *a1)
       sub_18FFF30();
     {
       char *g4_ios = (char *)a1 + *(uint32_t *)(v1 - 12);
-      // NOTE: x86 passes 2nd param (T& val) at [esp+0x74]; DecompForwardDecls.h declares 1-arg (int *a1).
       (*(void (**)(uint8_t *, int, uint32_t, int, int, int, char *, int *, void *))(*(uint32_t *)v2 + 12))(
-        v5, v2, *((uint32_t *)g4_ios + 31), -1, 0, -1, g4_ios, &v7, &dummy_val);
+        v5, v2, *((uint32_t *)g4_ios + 31), -1, 0, -1, g4_ios, &v7, a2);
     }
     if ( v7 != 0 )
     {
@@ -5288,7 +5279,7 @@ int * sub_19184E0(int *a1)
 // Function: sub_1918650  (binary VA: 0x1918650)
 // Original: sub_1918650
 // ----------------------------------------------------------------------------
-int * sub_1918650(int *a1)
+int * sub_1918650(int *a1, void *a2)
 {
   int v1;
   int v2;
@@ -5296,9 +5287,7 @@ int * sub_1918650(int *a1)
   alignas(8) uint8_t v5[19];
   char v6;
   int v7;
-  uint64_t dummy_val;
 
-  dummy_val = 0;
   sub_19163C0(&v6, a1, 0);
   if ( v6 != 0 )
   {
@@ -5309,9 +5298,8 @@ int * sub_1918650(int *a1)
       sub_18FFF30();
     {
       char *g4_ios = (char *)a1 + *(uint32_t *)(v1 - 12);
-      // NOTE: x86 passes 2nd param (T& val) at [esp+0x74]; DecompForwardDecls.h declares 1-arg (int *a1).
       (*(void (**)(uint8_t *, int, uint32_t, int, int, int, char *, int *, void *))(*(uint32_t *)v2 + 24))(
-        v5, v2, *((uint32_t *)g4_ios + 31), -1, 0, -1, g4_ios, &v7, &dummy_val);
+        v5, v2, *((uint32_t *)g4_ios + 31), -1, 0, -1, g4_ios, &v7, a2);
     }
     if ( v7 != 0 )
     {
@@ -5327,7 +5315,7 @@ int * sub_1918650(int *a1)
 // Function: sub_19187C0  (binary VA: 0x19187c0)
 // Original: sub_19187C0
 // ----------------------------------------------------------------------------
-int * sub_19187C0(int *a1)
+int * sub_19187C0(int *a1, void *a2)
 {
   int v1;
   int v2;
@@ -5335,9 +5323,7 @@ int * sub_19187C0(int *a1)
   alignas(8) uint8_t v5[19];
   char v6;
   int v7;
-  uint64_t dummy_val;
 
-  dummy_val = 0;
   sub_19163C0(&v6, a1, 0);
   if ( v6 != 0 )
   {
@@ -5348,9 +5334,8 @@ int * sub_19187C0(int *a1)
       sub_18FFF30();
     {
       char *g4_ios = (char *)a1 + *(uint32_t *)(v1 - 12);
-      // NOTE: x86 passes 2nd param (T& val) at [esp+0x74]; DecompForwardDecls.h declares 1-arg (int *a1).
       (*(void (**)(uint8_t *, int, uint32_t, int, int, int, char *, int *, void *))(*(uint32_t *)v2 + 8))(
-        v5, v2, *((uint32_t *)g4_ios + 31), -1, 0, -1, g4_ios, &v7, &dummy_val);
+        v5, v2, *((uint32_t *)g4_ios + 31), -1, 0, -1, g4_ios, &v7, a2);
     }
     if ( v7 != 0 )
     {
@@ -5366,7 +5351,7 @@ int * sub_19187C0(int *a1)
 // Function: sub_1918930  (binary VA: 0x1918930)
 // Original: sub_1918930
 // ----------------------------------------------------------------------------
-int * sub_1918930(int *a1)
+int * sub_1918930(int *a1, void *a2)
 {
   int v1;
   int v2;
@@ -5374,9 +5359,7 @@ int * sub_1918930(int *a1)
   alignas(8) uint8_t v5[19];
   char v6;
   int v7;
-  uint64_t dummy_val;
 
-  dummy_val = 0;
   sub_19163C0(&v6, a1, 0);
   if ( v6 != 0 )
   {
@@ -5387,9 +5370,8 @@ int * sub_1918930(int *a1)
       sub_18FFF30();
     {
       char *g4_ios = (char *)a1 + *(uint32_t *)(v1 - 12);
-      // NOTE: x86 passes 2nd param (T& val) at [esp+0x74]; DecompForwardDecls.h declares 1-arg (int *a1).
       (*(void (**)(uint8_t *, int, uint32_t, int, int, int, char *, int *, void *))(*(uint32_t *)v2 + 28))(
-        v5, v2, *((uint32_t *)g4_ios + 31), -1, 0, -1, g4_ios, &v7, &dummy_val);
+        v5, v2, *((uint32_t *)g4_ios + 31), -1, 0, -1, g4_ios, &v7, a2);
     }
     if ( v7 != 0 )
     {
@@ -5405,7 +5387,7 @@ int * sub_1918930(int *a1)
 // Function: sub_1918AA0  (binary VA: 0x1918aa0)
 // Original: sub_1918AA0
 // ----------------------------------------------------------------------------
-int * sub_1918AA0(int *a1)
+int * sub_1918AA0(int *a1, void *a2)
 {
   int v1;
   int v2;
@@ -5413,9 +5395,7 @@ int * sub_1918AA0(int *a1)
   alignas(8) uint8_t v5[19];
   char v6;
   int v7;
-  uint64_t dummy_val;
 
-  dummy_val = 0;
   sub_19163C0(&v6, a1, 0);
   if ( v6 != 0 )
   {
@@ -5426,9 +5406,8 @@ int * sub_1918AA0(int *a1)
       sub_18FFF30();
     {
       char *g4_ios = (char *)a1 + *(uint32_t *)(v1 - 12);
-      // NOTE: x86 passes 2nd param (T& val) at [esp+0x74]; DecompForwardDecls.h declares 1-arg (int *a1).
       (*(void (**)(uint8_t *, int, uint32_t, int, int, int, char *, int *, void *))(*(uint32_t *)v2 + 32))(
-        v5, v2, *((uint32_t *)g4_ios + 31), -1, 0, -1, g4_ios, &v7, &dummy_val);
+        v5, v2, *((uint32_t *)g4_ios + 31), -1, 0, -1, g4_ios, &v7, a2);
     }
     if ( v7 != 0 )
     {
@@ -5444,7 +5423,7 @@ int * sub_1918AA0(int *a1)
 // Function: sub_1918C10  (binary VA: 0x1918c10)
 // Original: sub_1918C10
 // ----------------------------------------------------------------------------
-int * sub_1918C10(int *a1)
+int * sub_1918C10(int *a1, void *a2)
 {
   int v1;
   int v2;
@@ -5452,9 +5431,7 @@ int * sub_1918C10(int *a1)
   alignas(8) uint8_t v5[19];
   char v6;
   int v7;
-  uint64_t dummy_val;
 
-  dummy_val = 0;
   sub_19163C0(&v6, a1, 0);
   if ( v6 != 0 )
   {
@@ -5465,9 +5442,8 @@ int * sub_1918C10(int *a1)
       sub_18FFF30();
     {
       char *g4_ios = (char *)a1 + *(uint32_t *)(v1 - 12);
-      // NOTE: x86 passes 2nd param (T& val) at [esp+0x74]; DecompForwardDecls.h declares 1-arg (int *a1).
       (*(void (**)(uint8_t *, int, uint32_t, int, int, int, char *, int *, void *))(*(uint32_t *)v2 + 36))(
-        v5, v2, *((uint32_t *)g4_ios + 31), -1, 0, -1, g4_ios, &v7, &dummy_val);
+        v5, v2, *((uint32_t *)g4_ios + 31), -1, 0, -1, g4_ios, &v7, a2);
     }
     if ( v7 != 0 )
     {
@@ -5483,7 +5459,7 @@ int * sub_1918C10(int *a1)
 // Function: sub_1918D80  (binary VA: 0x1918d80)
 // Original: sub_1918D80
 // ----------------------------------------------------------------------------
-int * sub_1918D80(int *a1)
+int * sub_1918D80(int *a1, void *a2)
 {
   int v1;
   int v2;
@@ -5491,9 +5467,7 @@ int * sub_1918D80(int *a1)
   alignas(8) uint8_t v5[19];
   char v6;
   int v7;
-  uint64_t dummy_val;
 
-  dummy_val = 0;
   sub_19163C0(&v6, a1, 0);
   if ( v6 != 0 )
   {
@@ -5504,9 +5478,8 @@ int * sub_1918D80(int *a1)
       sub_18FFF30();
     {
       char *g4_ios = (char *)a1 + *(uint32_t *)(v1 - 12);
-      // NOTE: x86 passes 2nd param (T& val) at [esp+0x74]; DecompForwardDecls.h declares 1-arg (int *a1).
       (*(void (**)(uint8_t *, int, uint32_t, int, int, int, char *, int *, void *))(*(uint32_t *)v2 + 40))(
-        v5, v2, *((uint32_t *)g4_ios + 31), -1, 0, -1, g4_ios, &v7, &dummy_val);
+        v5, v2, *((uint32_t *)g4_ios + 31), -1, 0, -1, g4_ios, &v7, a2);
     }
     if ( v7 != 0 )
     {
@@ -5522,7 +5495,7 @@ int * sub_1918D80(int *a1)
 // Function: sub_1918EF0  (binary VA: 0x1918ef0)
 // Original: sub_1918EF0
 // ----------------------------------------------------------------------------
-int * sub_1918EF0(int *a1)
+int * sub_1918EF0(int *a1, void *a2)
 {
   int v1;
   int v2;
@@ -5530,9 +5503,7 @@ int * sub_1918EF0(int *a1)
   alignas(8) uint8_t v5[19];
   char v6;
   int v7;
-  uint64_t dummy_val;
 
-  dummy_val = 0;
   sub_19163C0(&v6, a1, 0);
   if ( v6 != 0 )
   {
@@ -5543,9 +5514,8 @@ int * sub_1918EF0(int *a1)
       sub_18FFF30();
     {
       char *g4_ios = (char *)a1 + *(uint32_t *)(v1 - 12);
-      // NOTE: x86 passes 2nd param (T& val) at [esp+0x74]; DecompForwardDecls.h declares 1-arg (int *a1).
       (*(void (**)(uint8_t *, int, uint32_t, int, int, int, char *, int *, void *))(*(uint32_t *)v2 + 44))(
-        v5, v2, *((uint32_t *)g4_ios + 31), -1, 0, -1, g4_ios, &v7, &dummy_val);
+        v5, v2, *((uint32_t *)g4_ios + 31), -1, 0, -1, g4_ios, &v7, a2);
     }
     if ( v7 != 0 )
     {
@@ -5561,7 +5531,7 @@ int * sub_1918EF0(int *a1)
 // Function: sub_1919060  (binary VA: 0x1919060)
 // Original: sub_1919060
 // ----------------------------------------------------------------------------
-int * sub_1919060(int *a1)
+int * sub_1919060(int *a1, void *a2)
 {
   int v1;
   int v2;
@@ -5569,9 +5539,7 @@ int * sub_1919060(int *a1)
   alignas(8) uint8_t v5[19];
   char v6;
   int v7;
-  uint64_t dummy_val;
 
-  dummy_val = 0;
   sub_19163C0(&v6, a1, 0);
   if ( v6 != 0 )
   {
@@ -5582,9 +5550,8 @@ int * sub_1919060(int *a1)
       sub_18FFF30();
     {
       char *g4_ios = (char *)a1 + *(uint32_t *)(v1 - 12);
-      // NOTE: x86 passes 2nd param (T& val) at [esp+0x74]; DecompForwardDecls.h declares 1-arg (int *a1).
       (*(void (**)(uint8_t *, int, uint32_t, int, int, int, char *, int *, void *))(*(uint32_t *)v2 + 48))(
-        v5, v2, *((uint32_t *)g4_ios + 31), -1, 0, -1, g4_ios, &v7, &dummy_val);
+        v5, v2, *((uint32_t *)g4_ios + 31), -1, 0, -1, g4_ios, &v7, a2);
     }
     if ( v7 != 0 )
     {

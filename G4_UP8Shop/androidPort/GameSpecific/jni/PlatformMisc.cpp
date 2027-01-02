@@ -1273,61 +1273,50 @@ int sub_4C17B0(int a1, int a2, int a3, ...)
 // Function: InGameBrowser_showForum  (binary VA: 0x4c1ec0)
 // Original: InGameBrowser_showForum
 // ----------------------------------------------------------------------------
-int InGameBrowser_showForum(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11)
+int InGameBrowser_showForum()
 {
   void *v11;
   int v12;
   int v13;
   int result;
   void *v15;
-  char v28;
-  int v16 = 0;
-  int v17 = 0;
-  int v18 = 0;
-  int v19 = 0;
-  int v20 = 0;
-  int v21 = 0;
-  int v22 = 0;
-  int v23 = 0;
-  int v24 = 0;
-  int v25 = 0;
-  int v26 = 0;
-  uint32_t v27[5];
+  char attached;
+  uint32_t env = 0;
+  uint32_t clsName = 0;
+  uint32_t fullName = 0;
+  char alloc[4];
 
-  v27[0] = 0;
-  if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v27, 65542, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26) == -2 )
+  if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &env, 65542) == -2 )
   {
-    G4_VCALL<void>(AndroidOS_JavaVM, 16, v27, 0);
-    v28 = 1;
+    G4_VCALL<void>(AndroidOS_JavaVM, 16, &env, 0);
+    attached = 1;
   }
   else
   {
-    v28 = 0;
+    attached = 0;
   }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)&a8, "com/gameloft/android/GAND/GloftGGSS", (int)(uintptr_t)&a7 + 1);
-  g4_std::string::construct_copy(&a11, &a8);
-  g4_std::string::append((int)(uintptr_t)&a11, "/InGameBrowser", 0xEu);
-  g4_std::string::assign_str(&a8, &a11);
-  v11 = (void *)(a11 - 12);
-  if ( (void *)(a11 - 12) != &unk_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(a11 - 4), 0xFFFFFFFF) <= 0 )
+  g4_std::string::construct_from_cstr((int)(uintptr_t)&clsName, "com/gameloft/android/GAND/GloftGGSS", (int)(uintptr_t)&alloc[0]);
+  g4_std::string::construct_copy(&fullName, &clsName);
+  g4_std::string::append((int)(uintptr_t)&fullName, "/InGameBrowser", 0xEu);
+  g4_std::string::assign_str(&clsName, &fullName);
+  v11 = (void *)(uintptr_t)(fullName - 12);
+  if ( v11 != &unk_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(uintptr_t)(fullName - 4), 0xFFFFFFFF) <= 0 )
   {
-    v27[3] = (uint32_t)(uintptr_t)((char *)&a7 + 2);
     g4_std::string::Rep::M_destroy(v11);
   }
-  v12 = G4_VCALL<int>(a10, 24, a8);
-  v13 = G4_VCALL<int>(a10, 452, v12, "showForum", "()V");
+  v12 = G4_VCALL<int>(env, 24, clsName);
+  v13 = G4_VCALL<int>(env, 452, v12, "showForum", "()V");
   if ( v13 != 0 )
-    sub_4BFF00(a10, v12, v13);
-  result = a8;
-  v15 = (void *)(a8 - 12);
-  if ( (void *)(a8 - 12) != &unk_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(a8 - 4), 0xFFFFFFFF) <= 0 )
+    sub_4BFF00(env, v12, v13);
+  result = (int)clsName;
+  v15 = (void *)(uintptr_t)(clsName - 12);
+  if ( v15 != &unk_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(uintptr_t)(clsName - 4), 0xFFFFFFFF) <= 0 )
   {
-    v27[3] = (uint32_t)(uintptr_t)((char *)&a7 + 3);
     g4_std::string::Rep::M_destroy(v15);
   }
-  if ( v28 != 0 )
+  if ( attached != 0 )
     return G4_VCALL<int>(AndroidOS_JavaVM, 20);
   return result;
 }
@@ -1620,7 +1609,7 @@ LABEL_5:
 // Function: sub_4C8FC0  (binary VA: 0x4c8fc0)
 // Original: sub_4C8FC0
 // ----------------------------------------------------------------------------
-int sub_4C8FC0(int a1, int (*a2)(int, int *, int, int), int a3, int a4, FILE *s, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, ...)
+int sub_4C8FC0(int a1, int (*a2)(int, int *, int, int), int a3, int a4, FILE *s)
 {
   int archive_flag;
   int v14;
@@ -1629,7 +1618,6 @@ int sub_4C8FC0(int a1, int (*a2)(int, int *, int, int), int a3, int a4, FILE *s,
   unsigned int v17;
   unsigned int v18;
   size_t v19;
-  va_list va;
   int v21;
   int v22;
   int v25[2];
@@ -1650,7 +1638,6 @@ int sub_4C8FC0(int a1, int (*a2)(int, int *, int, int), int a3, int a4, FILE *s,
   alignas(4) uint8_t v33[8192];
   alignas(4) uint8_t ptr[8204];
 
-  va_start(va, a13);
   *(uint16_t *)(a4 + 24) = 8;
   *(uint32_t *)(a4 + 16) = 0;
   *(uint32_t *)(a4 + 20) = 0;
@@ -1721,7 +1708,6 @@ LABEL_8:
     *(uint32_t *)(a1 + 8) = 20;
     *(uint32_t *)(a1 + 12) = 0;
   }
-  (void)va;
   deflateEnd(&zs.next_in);
   return -1;
 }

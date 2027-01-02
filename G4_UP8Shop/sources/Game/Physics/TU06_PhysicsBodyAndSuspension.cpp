@@ -10231,9 +10231,9 @@ char * sub_694010(long double a1, uint32_t *a2, int a3)
       v19 = s_v44.v54;
       s_v44.v55 = 4;
       hkpInertiaTensorComputer::setShapeVolumeMassProperties(
-        s_v44.v45,
-        (const hkpShape::Self *)LODWORD(v19),
-        COERCE_FLOAT(&s_v44.v44));
+        reinterpret_cast<const hkpShape::Self *>(s_v44.v45),
+        v19,
+        reinterpret_cast<hkpRigidBodyCinfo::Self *>(&s_v44.v44));
       hkReferencedObject::lockAll();
       v24 = (*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
               *(uint32_t *)(*(uint32_t *)address + 44),

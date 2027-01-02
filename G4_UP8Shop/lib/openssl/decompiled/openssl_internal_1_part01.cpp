@@ -23643,7 +23643,7 @@ void sub_1A23140(int a1, int a2, int a3, double a4)
   alignas(4) void *v17[13];
 
   if ( dword_2141EC4 == 0
-    || (CRYPTO_THREADID_current((int)(uintptr_t)(&unk_1B15112), a1, v15),
+    || (CRYPTO_THREADID_current((uint32_t *)v15),
         CRYPTO_lock(5, 19, (int)(uintptr_t)(&unk_1B15112), 0),
         v10 = CRYPTO_THREADID_cmp(&unk_2141EC8, v15),
         CRYPTO_lock(6, 19, (int)(uintptr_t)(&unk_1B15112), 0),
@@ -23771,7 +23771,7 @@ bool sub_1A23BC0(int a1, int a2)
   int v5;
   alignas(8) uint32_t v6[5];
 
-  CRYPTO_THREADID_current(a1, a2, v6);
+  CRYPTO_THREADID_current(v6);
   if ( dword_2141EC4 == 0
     || (CRYPTO_lock(5, 19, (int)(uintptr_t)(&unk_1B15112), 0),
         v5 = CRYPTO_THREADID_cmp((&dword_2141EC8), v6),
@@ -24380,7 +24380,7 @@ int sub_1A25100(int a1, uint32_t *a2, int *a3)
     }
   }
   v8 = v5;
-  CRYPTO_THREADID_current((int)(uintptr_t)(v10), v5, v10);
+  CRYPTO_THREADID_current(v10);
   v6 = (void *)BN_BLINDING_thread_id(v4);
   if ( CRYPTO_THREADID_cmp(v10, v6) == 0 )
   {

@@ -15750,8 +15750,8 @@ size_t **sub_19623B0(size_t **a1, int a2, Json::Value::Self *a3, int a4)
   }
   if ( *(uint8_t *)(a4 + 2) == 0 )
     return a1;
-  iap::Store::GetInstance();
-  iap::Store::GetItemByEntryId((int)(uintptr_t)(&v13));
+  iap::Store::Self *v_store = iap::Store::GetInstance();
+  iap::Store::GetItemByEntryId(&v13, v_store, (const void *)(uintptr_t)(a4 + 4));
   g4_std::string::append(a1, "&item=", 6u);
   if ( g4_std::string::compare((const void **)&v13, (char *)&unk_1B15112) != 0 )
     sub_19618F0((size_t **)&v14, &v13, 0);
@@ -15759,8 +15759,8 @@ size_t **sub_19623B0(size_t **a1, int a2, Json::Value::Self *a3, int a4)
     g4_std::string::construct_from_cstr(&v14, "notfound");
   g4_std::string::append_str(a1, (uint8_t **)&v14);
   g4_std::string::Destroy(&v14);
-  iap::Store::GetInstance();
-  iap::Store::GetPromoEndDate((iap::Store::Self *)&v15);
+  iap::Store::Self *v_store2 = iap::Store::GetInstance();
+  iap::Store::GetPromoEndDate(&v15, v_store2);
   g4_std::string::append(a1, "&end_date=", 0xAu);
   if ( g4_std::string::compare((const void **)&v15, (char *)&unk_1B15112) != 0 )
     sub_19618F0((size_t **)v16, &v15, 0);

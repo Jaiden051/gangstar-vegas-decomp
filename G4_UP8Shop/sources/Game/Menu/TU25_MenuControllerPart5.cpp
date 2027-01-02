@@ -728,9 +728,8 @@ LABEL_9:
 // Function: sub_BFB870  (binary VA: 0xbfb870)
 // Original: sub_BFB870
 // ----------------------------------------------------------------------------
-int sub_BFB870(const char *a1, int *a2)
+int sub_BFB870(const char *a1)
 {
-  (void)a2;
   return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_bfb870)((uint32_t)(uintptr_t)a1);
 }
 
@@ -1467,17 +1466,7 @@ int sub_BFEDE0(float a1, int a2, int a3, float a4)
                     }
                     v306 = v347;
                     v285 = (v294 <= 0.0);
-                    sub_808700(
-                      v325,
-                      v330,
-                      1,
-                      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-                      0);
+                    sub_808700(v325, v330, 1);
                     v97 = v285;
                     if ( v311[3904] != 0 || v311[1064] != 0 )
                     {
@@ -1689,7 +1678,7 @@ LABEL_86:
                       *(uint8_t *)(v4 + 324) = 0;
                       v284 = dword_20DA1B0;
                       v180 = (const char *)(*(int (**)(int))(v179 + 72))(v4);
-                      v309 = v307 * *(float *)(v284 + 264 * sub_BFB870(v180, nullptr) + 56);
+                      v309 = v307 * *(float *)(v284 + 264 * sub_BFB870(v180) + 56);
                     }
                     else
                     {
@@ -1798,7 +1787,7 @@ LABEL_86:
                       *(uint8_t *)(v4 + 324) = 0;
                       v283 = dword_20DA1B0;
                       v152 = (const char *)(*(int (**)(int))(v151 + 72))(v4);
-                      v309 = v307 * *(float *)(v283 + 264 * sub_BFB870(v152, nullptr) + 56);
+                      v309 = v307 * *(float *)(v283 + 264 * sub_BFB870(v152) + 56);
                       if ( v311 == nullptr )
                         goto LABEL_110;
                     }
@@ -1806,7 +1795,7 @@ LABEL_86:
                     {
                       v215 = dword_20DA1B0;
                       v216 = (const char *)G4_VCALL<int>(v4, 72);
-                      v218 = sub_BFB870(v216, nullptr);
+                      v218 = sub_BFB870(v216);
                       v158 = *(float *)(v4 + 64);
                       result = 264 * v218;
                       v159 = *(float *)(v215 + result + 52);
@@ -1818,7 +1807,7 @@ LABEL_86:
                     {
                       v195 = dword_20DA1B0;
                       v196 = (const char *)G4_VCALL<int>(v4, 72);
-                      v198 = sub_BFB870(v196, nullptr);
+                      v198 = sub_BFB870(v196);
                       v158 = *(float *)(v4 + 64);
                       result = 264 * v198;
                       v159 = *(float *)(v195 + result + 48);
@@ -1837,7 +1826,7 @@ LABEL_177:
 LABEL_110:
                     v154 = dword_20DA1B0;
                     v155 = (const char *)G4_VCALL<int>(v4, 72);
-                    v157 = sub_BFB870(v155, nullptr);
+                    v157 = sub_BFB870(v155);
                     v158 = *(float *)(v4 + 64);
                     result = 264 * v157;
                     v159 = *(float *)(v154 + result + 44);
@@ -1901,22 +1890,22 @@ LABEL_110:
           v315 = v53 - *(float *)(v4 + 8);
           v274 = dword_20DA1B0;
           v54 = (const char *)G4_VCALL<int>(v4, 72);
-          if ( v315 <= *(float *)(v274 + 264 * sub_BFB870(v54, nullptr) + 36) )
+          if ( v315 <= *(float *)(v274 + 264 * sub_BFB870(v54) + 36) )
           {
             v276 = dword_20DA1B0;
             v210 = (const char *)G4_VCALL<int>(v4, 72);
-            if ( v315 < *(float *)(v276 + 264 * sub_BFB870(v210, nullptr) + 32) )
+            if ( v315 < *(float *)(v276 + 264 * sub_BFB870(v210) + 32) )
             {
               v212 = dword_20DA1B0;
               v213 = (const char *)G4_VCALL<int>(v4, 72);
-              v315 = *(float *)(v212 + 264 * sub_BFB870(v213, nullptr) + 32);
+              v315 = *(float *)(v212 + 264 * sub_BFB870(v213) + 32);
             }
           }
           else
           {
             v56 = dword_20DA1B0;
             v57 = (const char *)G4_VCALL<int>(v4, 72);
-            v315 = *(float *)(v56 + 264 * sub_BFB870(v57, nullptr) + 36);
+            v315 = *(float *)(v56 + 264 * sub_BFB870(v57) + 36);
           }
           v59 = acos(fminf(fmaxf(-1.0, v312), 1.0)) * 57.2957763671875;
           if ( v308 > 0.0 )

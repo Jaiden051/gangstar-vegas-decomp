@@ -16186,22 +16186,22 @@ int CRYPTO_THREADID_get_callback()
 // Function: CRYPTO_THREADID_current  (binary VA: 0x1981c50)
 // Original: CRYPTO_THREADID_current
 // ----------------------------------------------------------------------------
-uint32_t * CRYPTO_THREADID_current(int a1, int a2, uint32_t *a3)
+uint32_t * CRYPTO_THREADID_current(uint32_t *a1)
 {
   int v4;
   int v5;
 
   if ( dword_2140538 != 0 )
-    return (uint32_t *)((int (*)(uint32_t *))dword_2140538)(a3);
+    return (uint32_t *)((int (*)(uint32_t *))dword_2140538)(a1);
   if ( dword_214053C != 0 )
   {
     v4 = ((int (*)(void))dword_214053C)();
-    return CRYPTO_THREADID_set_numeric(a3, v4);
+    return CRYPTO_THREADID_set_numeric(a1, v4);
   }
   else
   {
-    v5 = (int)(uintptr_t)(__errno(a1, a2));
-    return CRYPTO_THREADID_set_pointer(a3, v5);
+    v5 = (int)(uintptr_t)(__errno());
+    return CRYPTO_THREADID_set_pointer(a1, v5);
   }
 }
 
@@ -17126,7 +17126,7 @@ bool CRYPTO_is_mem_check_on(int a1, int a2)
   result = false;
   if ( (dword_2140560 & 1) != 0 )
   {
-    CRYPTO_THREADID_current(a1, a2, v5);
+    CRYPTO_THREADID_current(v5);
     CRYPTO_lock(5, 20, (int)(uintptr_t)(&unk_1B15112), 0);
     v3 = true;
     if ( (dword_2140560 & 2) == 0 )

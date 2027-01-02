@@ -7715,7 +7715,7 @@ int sub_C57AF0(grapher::ActorBase::Self *a1, grapher::ActorContext::Self *a2)
 
   Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a1, 7);
   v3 = 0;
-  sub_837C70(v10, (int)(uintptr_t)(a1), Variable, a2, 0, 0, 0, 0, 0, 0, 0);
+  sub_837C70(v10, (int)(uintptr_t)(a1), Variable, a2);
   if ( *(uint32_t *)(v10[0] - 12) != 0 )
   {
     if ( byte_20D60F0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D60F0) != 0 )

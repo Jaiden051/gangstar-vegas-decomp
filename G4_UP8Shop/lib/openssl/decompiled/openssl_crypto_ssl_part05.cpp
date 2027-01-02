@@ -14274,7 +14274,7 @@ signed int ERR_print_errors_cb(int a1, int a2, int (*a3)(char *, unsigned int, i
   alignas(4) char v12[256];
   alignas(4) char v13[4124];
 
-  CRYPTO_THREADID_current(a1, a2, v11);
+  CRYPTO_THREADID_current(v11);
   v6 = CRYPTO_THREADID_hash((int)(uintptr_t)(v11));
   do
   {

@@ -21250,49 +21250,28 @@ LABEL_24:
 // Function: sub_989DA0  (binary VA: 0x989da0)
 // Original: sub_989DA0
 // ----------------------------------------------------------------------------
-int sub_989DA0(int a1)
+int sub_989DA0(int a1, int a2)
 {
-  float *v2;
-  float *v3;
-  int (*v4)(int, float *);
-  float *v5;
-  float v6; // xmm1_4
-  float v7; // xmm0_4
-  float v9;
-  float v10;
-  float v11;
-  struct alignas(4) {
-    float v12;
-    float v13;
-    float v14;
-  } s_v12;
-  struct alignas(4) {
-    float v15;
-    float v16;
-    float v17;
-  } s_v15;
-  float v18[6];
+  float tmp[3];
+  float diff[3];
+  float out[3];
 
-  v9 = 0.0f;
-  v11 = 0.0f;
-  v2 = (float *)G4_VCALL<int>(a1, 12);
-  (*(void (**)(float *, int))(*(uint32_t *)a1 + 16))(&s_v12.v12, a1);
-  s_v15.v15 = s_v12.v12;
-  s_v15.v16 = s_v12.v13;
-  s_v15.v17 = s_v12.v14;
-  s_v15.v15 = s_v12.v12 - *v2;
-  s_v15.v16 = s_v12.v13 - v2[1];
-  s_v15.v17 = s_v12.v14 - v2[2];
-  v3 = sub_5ED3D0(&s_v15.v15);
-  v4 = *(int (**)(int, float *))(*(uint32_t *)a1 + 8);
-  v10 = (float)a1 * v3[2];
-  v5 = (float *)G4_VCALL<int>(a1, 12);
-  v6 = v5[1] + v10;
-  v7 = v5[2] + v11;
-  v18[0] = v9 + *v5;
-  v18[1] = v6;
-  v18[2] = v7;
-  return v4(a1, v18);
+  float *p0 = (float *)G4_VCALL<int>(a1, 12);
+  (*(void (**)(float *, int))(*(uint32_t *)a1 + 16))(tmp, a1);
+  diff[0] = tmp[0] - p0[0];
+  diff[1] = tmp[1] - p0[1];
+  diff[2] = tmp[2] - p0[2];
+  float *norm = sub_5ED3D0(diff);
+  float scale = (float)a2;
+  float sx = norm[0] * scale;
+  float sy = norm[1] * scale;
+  float sz = norm[2] * scale;
+  int (*setter)(int, float *) = *(int (**)(int, float *))(*(uint32_t *)a1 + 8);
+  float *p1 = (float *)G4_VCALL<int>(a1, 12);
+  out[0] = p1[0] + sx;
+  out[1] = p1[1] + sy;
+  out[2] = p1[2] + sz;
+  return setter(a1, out);
 }
 
 // ----------------------------------------------------------------------------
@@ -35641,9 +35620,9 @@ __m128 * sub_9C3A90(__m128 *a1, int *a2, float a3)
 // Function: sub_9C44E0  (binary VA: 0x9c44e0)
 // Original: sub_9C44E0
 // ----------------------------------------------------------------------------
-float sub_9C44E0(uint32_t *a1, float result, int a3)
+float sub_9C44E0(uint32_t *a1, float result)
 {
-  return reinterpret_cast<float (*)(uint32_t, uint32_t, uint32_t)>(&g4r_9c44e0)((uint32_t)(uintptr_t)a1, COERCE_UNSIGNED_INT(result), (uint32_t)a3);
+  return reinterpret_cast<float (*)(uint32_t, uint32_t)>(&g4r_9c44e0)((uint32_t)(uintptr_t)a1, COERCE_UNSIGNED_INT(result));
 }
 
 // ----------------------------------------------------------------------------
@@ -35666,7 +35645,7 @@ int sub_9C5560(int a1, float a2)
     v3 = sub_5F5550();
     *(float *)&result = a2;
     if ( !sub_9767E0((int)(uintptr_t)(v3)) )
-      *(float *)&result = sub_9C44E0((uint32_t *)a1, a2, a1);
+      *(float *)&result = sub_9C44E0((uint32_t *)a1, a2);
   }
   return result;
 }
@@ -36351,8 +36330,7 @@ LABEL_40:
                       if ( !sub_9767E0((int)(uintptr_t)(v23)) )
                         sub_9C44E0(
                           v2,
-                          (float)((float)((float)HIWORD(v22) * 65536.0) + (float)(uint16_t)v22) * 0.001f,
-                          0);
+                          (float)((float)((float)HIWORD(v22) * 65536.0) + (float)(uint16_t)v22) * 0.001f);
                     }
                   }
                   return;

@@ -113,7 +113,7 @@ extern char g4sym_175c420[] __asm__("_ZN12hkpRigidBody9ConstructEPNS_4SelfEPKN17
 extern char g4sym_176f4b0[] __asm__("_ZN13hkpSimulation34collideEntitiesNarrowPhaseDiscreteEiiiii");
 extern char g4sym_177e1d0[] __asm__("_Z21hkRigidMotionUtilStepiiii");
 extern char g4sym_17e3480[] __asm__("_ZN24hkpBvCompressedMeshShape24hkpBvCompressedMeshShapeEii");
-extern char g4sym_1828400[] __asm__("_ZN24hkpInertiaTensorComputer28setShapeVolumeMassPropertiesEPNS_4SelfEPKN8hkpShape4SelfEf");
+extern char g4sym_1828400[] __asm__("_ZN24hkpInertiaTensorComputer28setShapeVolumeMassPropertiesEPKN8hkpShape4SelfEfPN17hkpRigidBodyCinfo4SelfE");
 extern char g4sym_1840610[] __asm__("_ZN17hkpFirstPersonGun20calcVelocityToTargetEPNS_4SelfEPKN10hkVector4f4SelfES5_fPf");
 extern char g4sym_1884510[] __asm__("_ZN18hkContentPredicate13findPredicateEs");
 extern char g4sym_188f480[] __asm__("_ZN13hkTypeManager4Type12getTupleSizeEPNS0_4SelfE");

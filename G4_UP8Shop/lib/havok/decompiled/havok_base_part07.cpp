@@ -1336,10 +1336,10 @@ hkDebugDisplayHandler::Self * hkDebugDisplayHandler::updateGeometryVerts(hkDebug
 // Function: hkDebugDisplayHandler::updateGeometries  (binary VA: 0x18e86b0)
 // Original: hkDebugDisplayHandler::updateGeometries
 // ----------------------------------------------------------------------------
-hkDebugDisplayHandler::Self * hkDebugDisplayHandler::updateGeometries(hkDebugDisplayHandler::Self *self, const hkTransformf::Self *a2, const unsigned int *a3, int a4, int a5)
+hkDebugDisplayHandler::Self * hkDebugDisplayHandler::updateGeometries(hkDebugDisplayHandler::Self *sret, hkDebugDisplayHandler::Self *self, const hkTransformf::Self *a3, const unsigned int *a4, int a5, int a6)
 {
   int v5;
-  const hkTransformf::Self *v9;
+  const uint8_t *v_xform = (const uint8_t *)a3;
   alignas(4) uint32_t v10[3];
 
   v5 = 0;
@@ -1347,26 +1347,23 @@ hkDebugDisplayHandler::Self * hkDebugDisplayHandler::updateGeometries(hkDebugDis
   {
     while ( 1 )
     {
-      v9 = a2;
-      // TODO(x86 0x18e86b0): vslot +36 call dropped 4 args (a2, a3, a4[v5], tag) and function
-      // signature is missing 6th param tag ([ebp+0x1c]) — coordinate signature/vtable fix in T48.
-      (*(void (**)(uint32_t *))(*(uint32_t *)a2 + 36))(v10);
-      a2 = v9;
+      (*(void (**)(uint32_t *, hkDebugDisplayHandler::Self *, const void *, unsigned int, int))(*(uint32_t *)self + 36))(
+        v10, self, v_xform, a4[v5], a6);
       if ( v10[0] == 1 )
         break;
       ++v5;
-      a3 += 16;
+      v_xform += 64;
       if ( v5 == a5 )
         goto LABEL_6;
     }
-    *(uint32_t *)self = 1;
-    return self;
+    *(uint32_t *)sret = 1;
+    return sret;
   }
   else
   {
 LABEL_6:
-    *(uint32_t *)self = 0;
-    return self;
+    *(uint32_t *)sret = 0;
+    return sret;
   }
 }
 
@@ -1504,7 +1501,7 @@ const hkVector4f::Self * hkDebugDisplayHandler::displayFrame(hkDebugDisplayHandl
 // Function: hkDebugDisplayHandler::displayStar  (binary VA: 0x18e9400)
 // Original: hkDebugDisplayHandler::displayStar
 // ----------------------------------------------------------------------------
-float * hkDebugDisplayHandler::displayStar(hkDebugDisplayHandler::Self *self, const hkVector4f::Self *a2, float a3)
+float * hkDebugDisplayHandler::displayStar(hkDebugDisplayHandler::Self *self, const hkVector4f::Self *a2, float a3, unsigned int a4, int a5, int a6)
 {
   float *result;
   hkDebugDisplayHandler::Self *v5;
@@ -1544,9 +1541,8 @@ float * hkDebugDisplayHandler::displayStar(hkDebugDisplayHandler::Self *self, co
     end[2] = v8 - delta[2];
     start[3] = delta[3] + v10;
     end[3] = v10 - delta[3];
-    // TODO(x86 0x18e9400): vslot +72 call dropped 6 args (self, start, end, color, id, tag) and
-    // function signature is missing trailing params (color, id, tag) — coordinate fix in T48.
-    (*(void (**)(uint8_t *))(v9 + 72))(v13);
+    (*(void (**)(uint8_t *, hkDebugDisplayHandler::Self *, float *, float *, unsigned int, int, int))(v9 + 72))(
+      v13, v5, start, end, a4, a5, a6);
     result = v12;
   }
   return result;

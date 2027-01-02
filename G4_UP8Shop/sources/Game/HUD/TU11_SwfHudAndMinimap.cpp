@@ -9652,7 +9652,7 @@ void sub_808430(int a1, float *a2, float a3, float a4, float a5, uint32_t *a6, i
 // Function: sub_808700  (binary VA: 0x808700)
 // Original: sub_808700
 // ----------------------------------------------------------------------------
-float * sub_808700(float *a1, float *a2, char a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, float a24, float a25, int a26, float a27, float a28, float a29, int a30, float a31, float a32, unsigned int a33, unsigned int a34, float a35, float a36, unsigned int a37, unsigned int a38, float a39, float a40, float a41, int a42, float a43, float a44, float a45, int a46, float a47, float a48, unsigned int a49, unsigned int a50, float a51, float a52, unsigned int a53, unsigned int a54, float a55, float a56, float a57, int a58, float a59, float a60, float a61, int a62, float a63, float a64)
+float * sub_808700(float *a1, float *a2, char a3)
 {
   // the lift lost track of this frame (locals read as arguments): use the recovered body
   return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_808700)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
@@ -12419,7 +12419,7 @@ void sub_813890(const void *a1_raw, int a2, char a3)
     v41 = &dword_213B814;
     v29 = *(uint32_t *)(dword_20D9550 + v33 + 52);
     v7 = sub_AC5E50(v32, *(uint32_t *)(dword_20D9550 + v33 + 12));
-    sub_AF1D00(v32, &v41, v7, v29);
+    sub_AF1D00(v32, (int)(uintptr_t)&v41, v7, v29);
     if ( a3 != 0 )
     {
       v39[0] = (uint32_t)(uintptr_t)(&dword_213B814);
@@ -12849,7 +12849,7 @@ void sub_814400(const void *a1_ptr, int a2, char a3)
     v7 = a3;
     if ( v30 == 1 )
     {
-      sub_AF1D00(v31, &v33_str, v6, **(uint32_t **)(dword_20D9530 + v4 + 40));
+      sub_AF1D00(v31, (int)(uintptr_t)&v33_str, v6, **(uint32_t **)(dword_20D9530 + v4 + 40));
       v7 = a3;
     }
     else if ( v30 > 1 )

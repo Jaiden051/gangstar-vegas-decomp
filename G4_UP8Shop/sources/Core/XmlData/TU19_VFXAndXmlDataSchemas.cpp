@@ -1599,7 +1599,7 @@ int sub_A96D50(const char **a1, const char **a2)
     v8 = a2;
     if ( v7 != 0 )
     {
-      sub_6EC7E0((int16_t)(uintptr_t)(v10), (int)(uintptr_t)(*a2));
+      sub_6EC7E0(v10, *a2);
       v8 = a2;
     }
     v5 = glf::Fs::CopyFile(glf::Fs::sFs, *a1, 4099, *v8, 4099);
@@ -4171,7 +4171,7 @@ bool sub_A9B2F0(int a1, unsigned int a2)
       g4_std::string::Destroy(&v13);
       v4 = v8 != 0;
     }
-    sub_6EC7E0((int16_t)(uintptr_t)(v2), (int)(uintptr_t)("tmp0001.sav"));
+    sub_6EC7E0(v2, "tmp0001.sav");
     g4_std::string::Destroy(&v12);
   }
   g4_std::string::Destroy(&v11_str);
@@ -4216,7 +4216,7 @@ int sub_A9B570(const char **a1, unsigned int a2)
   g4_std::string::Destroy(&v9);
   glf::Mutex::Lock((glf::Mutex::Self *)(v7 + 60));
   if ( (uint8_t)sub_6ECF10(v7, *(int *)&v8[1]) != 0 )
-    sub_6EC7E0(v7, *(int *)&v8[1]);
+    sub_6EC7E0((void *)(uintptr_t)v7, *(const char **)&v8[1]);
   v6 = sub_A96D50(a1, (const char **)&v8[1]);
   glf::Mutex::Unlock((glf::Mutex::Self *)(v7 + 60));
   g4_std::string::Destroy(&v8[1]);
@@ -8298,7 +8298,7 @@ int sub_AACC50(int a1, const char **a2, const char **a3)
   if ( v4 != 0 )
   {
     if ( (uint8_t)sub_6ECF10(v7, *a3) != 0 )
-      sub_6EC7E0((int16_t)(uintptr_t)(v7), *a3);
+      sub_6EC7E0(v7, *a3);
     v5 = glf::Fs::CopyFile(glf::Fs::sFs, *a2, 4099, *a3, 4099);
   }
   sub_6D4BF0(v7);
@@ -8341,7 +8341,7 @@ int sub_AACD80(int a1, const char **a2, unsigned int a3)
     g4_std::string::Destroy(v8);
     glf::Mutex::Lock((glf::Mutex::Self *)(v4 + 15));
     if ( (uint8_t)sub_6ECF10(v4, *(uint32_t *)&v6[1]) != 0 )
-      sub_6EC7E0((int16_t)(uintptr_t)(v4), *(uint32_t *)&v6[1]);
+      sub_6EC7E0(v4, *(const char **)&v6[1]);
     v5 = sub_AACC50(a1, a2, (const char **)&v6[1]);
     glf::Mutex::Unlock((glf::Mutex::Self *)(v4 + 15));
     g4_std::string::Destroy(&v6[1]);
@@ -8594,7 +8594,7 @@ int sub_AAD690(int a1, unsigned int a2, unsigned int a3)
     g4_std::string::Destroy(&v10);
     g4_std::string::Destroy(&v9);
     if ( v4 != 0 )
-      sub_6EC7E0((int16_t)(uintptr_t)(v15), (int)v6_str);
+      sub_6EC7E0(v15, (const char *)(uintptr_t)v6_str);
   }
   g4_std::string::Destroy(&v6_str);
   sub_6D4BF0(v15);
@@ -8633,7 +8633,7 @@ LABEL_8:
     sub_6D4BF0(v14);
     sub_6E55D0(v13);
 LABEL_9:
-    v3 = sub_6EC7E0((int16_t)(uintptr_t)(v13), v7);
+    v3 = sub_6EC7E0(v13, (const char *)(uintptr_t)v7);
     goto LABEL_7;
   }
   while ( 1 )
@@ -30301,9 +30301,9 @@ int sub_AF1D00_var(uint32_t *a1, int a2, char *a3, ...)
   return r;
 }
 
-int sub_AF1D00(uint32_t *a1, int a2, char *a3, int a4)
+int sub_AF1D00(uint32_t *a1, int a2, const char *a3, int a4)
 {
-  return sub_AF1D00_var(a1, a2, a3, a4, "", "", "", "");
+  return sub_AF1D00_var(a1, a2, const_cast<char *>(a3), a4, "", "", "", "");
 }
 
 // ----------------------------------------------------------------------------

@@ -635,7 +635,7 @@ uint32_t * sub_1984590(int a1, int a2)
   v2 = nullptr;
   if ( dword_2140574 != 0 )
   {
-    CRYPTO_THREADID_current(a1, a2, v8);
+    CRYPTO_THREADID_current(v8);
     v3 = (uint32_t *)lh_delete(dword_2140574, v8);
     v2 = v3;
     if ( v3 != nullptr )

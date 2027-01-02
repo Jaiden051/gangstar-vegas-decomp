@@ -973,7 +973,7 @@ namespace hkpInertiaTensorComputer {
   float * setAndScaleToDensity(float *a1, float *a2, int a3);
   int clipInertia(hkpInertiaTensorComputer::Self *self, float a2);
   int computeShapeVolumeMassProperties(hkpInertiaTensorComputer::Self *self, const hkcdShape::Self *a2, int32_t *a3);
-  int setShapeVolumeMassProperties(hkpInertiaTensorComputer::Self *self, const hkpShape::Self *a2, float a3);
+  void setShapeVolumeMassProperties(const hkpShape::Self *shape, float mass, hkpRigidBodyCinfo::Self *result);
   int optimizeInertiasOfConstraintTree(hkpInertiaTensorComputer::Self *self, int a2, hkpRigidBody::Self *a3, hkpRigidBody::Self *a4);
 } // namespace hkpInertiaTensorComputer
 namespace hkpJacobianSchema {
@@ -1875,9 +1875,6 @@ namespace hkpGsk {
 }
 namespace hkpGskCache {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkpGskCache::Self *>::value && g4_can_pass<A2, const hkpConvexShape::Self *>::value && g4_can_pass<A3, const hkpConvexShape::Self *>::value && g4_can_pass<A4, const hkTransformf::Self *>::value)), int>::type = 0> inline hkpGskCache::Self * init(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpGskCache::init(g4_arg_cast<hkpGskCache::Self *>(a1), g4_arg_cast<const hkpConvexShape::Self *>(a2), g4_arg_cast<const hkpConvexShape::Self *>(a3), g4_arg_cast<const hkTransformf::Self *>(a4)); }
-}
-namespace hkpInertiaTensorComputer {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpInertiaTensorComputer::Self *>::value && g4_can_pass<A2, const hkpShape::Self *>::value && g4_can_pass<A3, float>::value)), int>::type = 0> inline int setShapeVolumeMassProperties(A1 a1, A2 a2, A3 a3) { return hkpInertiaTensorComputer::setShapeVolumeMassProperties(g4_arg_cast<hkpInertiaTensorComputer::Self *>(a1), g4_arg_cast<const hkpShape::Self *>(a2), g4_arg_cast<float>(a3)); }
 }
 namespace hkpModifierConstraintAtom {
 }
