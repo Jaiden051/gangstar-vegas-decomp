@@ -1544,22 +1544,21 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_86c733:
   float v24; // xmm1_4
   float v26;
   float x;
-  union {
-    alignas(16) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u0;
-  float &v28 = _g4_u0._m0;
-  float &v29 = _g4_u0._s1._m;
-  float &v30 = _g4_u0._s2._m;
-  float v31;
+  struct alignas(16) Quaternion {
+    float x;
+    float y;
+    float z;
+    float w;
+  };
+  static_assert(sizeof(Quaternion) == 16, "glitch::core::quaternion must be 16 bytes");
+  static_assert(alignof(Quaternion) == 16, "glitch::core::quaternion must be 16-byte aligned");
+  Quaternion q;
 
   v4 = 0;
-  v28 = 0.0;
-  v29 = 0.0;
-  v30 = 0.0;
-  v31 = 1.0;
+  q.x = 0.0;
+  q.y = 0.0;
+  q.z = 0.0;
+  q.w = 1.0;
   v5 = *(uint32_t *)a2;
   v6 = *(uint32_t *)(*(uint32_t *)a2 + 28);
   v7 = *(uint32_t *)a2 + 28;
@@ -1592,11 +1591,11 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_86c733:
   v22 = v20[1] * v26;
   v23 = *a4;
   v24 = v26 * *v20;
-  v30 = v20[2] * v26;
-  v31 = v21;
-  v29 = v22;
-  v28 = v24;
-  return (*(int (**)(int *, float *))(v23 + 176))(a4, &v28);
+  q.z = v20[2] * v26;
+  q.w = v21;
+  q.y = v22;
+  q.x = v24;
+  return (*(int (**)(int *, float *))(v23 + 176))(a4, &q.x);
 }
 
 // ----------------------------------------------------------------------------
@@ -3214,22 +3213,21 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_7ce6c9:
   float v24; // xmm1_4
   float v26;
   float x;
-  union {
-    alignas(16) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u0;
-  float &v28 = _g4_u0._m0;
-  float &v29 = _g4_u0._s1._m;
-  float &v30 = _g4_u0._s2._m;
-  float v31;
+  struct alignas(16) Quaternion {
+    float x;
+    float y;
+    float z;
+    float w;
+  };
+  static_assert(sizeof(Quaternion) == 16, "glitch::core::quaternion must be 16 bytes");
+  static_assert(alignof(Quaternion) == 16, "glitch::core::quaternion must be 16-byte aligned");
+  Quaternion q;
 
   v4 = 0;
-  v28 = 0.0;
-  v29 = 0.0;
-  v30 = 0.0;
-  v31 = 1.0;
+  q.x = 0.0;
+  q.y = 0.0;
+  q.z = 0.0;
+  q.w = 1.0;
   v5 = *(uint32_t *)a2;
   v6 = *(uint32_t *)(*(uint32_t *)a2 + 28);
   v7 = *(uint32_t *)a2 + 28;
@@ -3262,11 +3260,11 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_7ce6c9:
   v22 = v20[1] * v26;
   v23 = *a4;
   v24 = v26 * *v20;
-  v30 = v20[2] * v26;
-  v31 = v21;
-  v29 = v22;
-  v28 = v24;
-  return (*(int (**)(int *, float *))(v23 + 176))(a4, &v28);
+  q.z = v20[2] * v26;
+  q.w = v21;
+  q.y = v22;
+  q.x = v24;
+  return (*(int (**)(int *, float *))(v23 + 176))(a4, &q.x);
 }
 
 // ----------------------------------------------------------------------------

@@ -9316,21 +9316,20 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_5b4482:
   float v14; // xmm2_4
   float v15; // xmm1_4
   float v17;
-  union {
-    alignas(16) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u0;
-  float &v18 = _g4_u0._m0;
-  float &v19 = _g4_u0._s1._m;
-  float &v20 = _g4_u0._s2._m;
-  float v21;
+  struct alignas(16) Quaternion {
+    float x;
+    float y;
+    float z;
+    float w;
+  };
+  static_assert(sizeof(Quaternion) == 16, "glitch::core::quaternion must be 16 bytes");
+  static_assert(alignof(Quaternion) == 16, "glitch::core::quaternion must be 16-byte aligned");
+  Quaternion q;
 
-  v18 = 0.0;
-  v19 = 0.0;
-  v20 = 0.0;
-  v21 = 1.0;
+  q.x = 0.0;
+  q.y = 0.0;
+  q.z = 0.0;
+  q.w = 1.0;
   v4 = *(uint32_t *)a2;
   v5 = (float *)sub_D8C1A0(*(uint32_t *)a2, *((uint32_t *)a2 + 1), a3);
   v6 = *(uint32_t *)(v4 + 24);
@@ -9346,11 +9345,11 @@ int glitch::collada::animation_track::CVirtualEx_collada_animation_track_5b4482:
   v13 = v10[2] * v17;
   v14 = v10[1] * v17;
   v15 = v17 * *v10;
-  v21 = v11;
-  v20 = v13;
-  v19 = v14;
-  v18 = v15;
-  return (*(int (**)(int *, float *))(v12 + 176))(a4, &v18);
+  q.w = v11;
+  q.z = v13;
+  q.y = v14;
+  q.x = v15;
+  return (*(int (**)(int *, float *))(v12 + 176))(a4, &q.x);
 }
 
 // ----------------------------------------------------------------------------

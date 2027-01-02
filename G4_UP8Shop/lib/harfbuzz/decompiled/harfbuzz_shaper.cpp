@@ -16111,52 +16111,53 @@ int OT::PairPosFormat2::apply(OT::PairPosFormat2::Self *self, OT::hb_apply_conte
   uint8_t v23;
   unsigned int v24;
   unsigned int v25;
-  union {
-    alignas(16) uint8_t _g4_raw[40];
-    uint32_t _m0[3];
-    struct { uint8_t _p[12]; bool _m; } _s1;
-    struct { uint8_t _p[13]; char _m; } _s2;
-    struct { uint8_t _p[16]; int _m; } _s3;
-    struct { uint8_t _p[20]; char _m; } _s4;
-    struct { uint8_t _p[24]; int _m; } _s5;
-    struct { uint8_t _p[28]; int _m; } _s6;
-    struct { uint8_t _p[32]; int _m; } _s7;
-    struct { uint8_t _p[36]; int _m; } _s8;
-  } _g4_u0;
-  uint32_t (&v26)[3] = _g4_u0._m0;
-  bool &v27 = _g4_u0._s1._m;
-  char &v28 = _g4_u0._s2._m;
-  int &v29 = _g4_u0._s3._m;
-  char &v30 = _g4_u0._s4._m;
-  int &v31 = _g4_u0._s5._m;
-  int &v32 = _g4_u0._s6._m;
-  int &v33 = _g4_u0._s7._m;
-  int &v34 = _g4_u0._s8._m;
-  unsigned int v35;
+  struct alignas(4) SkippingForwardIterator {
+    uint32_t idx;
+    uint32_t c;
+    uint32_t lookup_props;
+    bool ignore_zwnj;
+    char ignore_zwj;
+    int mask;
+    char syllable;
+    int match_func;
+    int match_data;
+    int match_glyph_data;
+    unsigned int num_items;
+    unsigned int end;
+  };
+  static_assert(sizeof(SkippingForwardIterator) == 44, "skipping_forward_iterator_t must be 44 bytes");
+  static_assert(offsetof(SkippingForwardIterator, ignore_zwnj) == 12, "ignore_zwnj at +0x0c");
+  static_assert(offsetof(SkippingForwardIterator, ignore_zwj) == 13, "ignore_zwj at +0x0d");
+  static_assert(offsetof(SkippingForwardIterator, mask) == 16, "mask at +0x10");
+  static_assert(offsetof(SkippingForwardIterator, syllable) == 20, "syllable at +0x14");
+  static_assert(offsetof(SkippingForwardIterator, match_func) == 24, "match_func at +0x18");
+  static_assert(offsetof(SkippingForwardIterator, num_items) == 36, "num_items at +0x24");
+  static_assert(offsetof(SkippingForwardIterator, end) == 40, "end at +0x28");
+  SkippingForwardIterator iter;
 
-  v26[1] = (uint32_t)(uintptr_t)(a2);
-  v30 = 0;
-  v31 = 0;
-  v32 = 0;
-  v33 = 0;
-  v34 = 1;
+  iter.c = (uint32_t)(uintptr_t)(a2);
+  iter.syllable = 0;
+  iter.match_func = 0;
+  iter.match_data = 0;
+  iter.match_glyph_data = 0;
+  iter.num_items = 1;
   v2 = *((uint32_t **)a2 + 3);
   v3 = *(uint32_t *)a2 != 1;
-  v27 = *(uint32_t *)a2 == 1;
+  iter.ignore_zwnj = *(uint32_t *)a2 == 1;
   v4 = v2[21];
   v25 = v2[22];
-  v35 = v25;
+  iter.end = v25;
   v5 = *((uint32_t *)a2 + 9);
-  v26[0] = v4;
-  v26[2] = v5;
+  iter.idx = v4;
+  iter.lookup_props = v5;
   v6 = 1;
   if ( v3 )
     v6 = *((uint8_t *)a2 + 24);
-  v28 = v6;
-  v29 = *((uint32_t *)a2 + 5);
+  iter.ignore_zwj = v6;
+  iter.mask = *((uint32_t *)a2 + 5);
   v23 = 0;
   v7 = v2[25];
-  v30 = *(uint8_t *)(v7 + 20 * v4 + 15);
+  iter.syllable = *(uint8_t *)(v7 + 20 * v4 + 15);
   if ( v4 + 1 < v25 )
   {
     v17 = *(uint32_t *)(v7 + 20 * v4);
@@ -16165,7 +16166,7 @@ int OT::PairPosFormat2::apply(OT::PairPosFormat2::Self *self, OT::hb_apply_conte
     if ( v8 == 0 )
       v9 = (OT::Coverage::Self *)&unk_2116E00;
     if ( OT::Coverage::get_coverage(v9, v17) != -1
-      && (uint8_t)OT::hb_apply_context_t::skipping_forward_iterator_t::next((OT::hb_apply_context_t::skipping_forward_iterator_t::Self *)v26) != 0 )
+      && (uint8_t)OT::hb_apply_context_t::skipping_forward_iterator_t::next((OT::hb_apply_context_t::skipping_forward_iterator_t::Self *)&iter) != 0 )
     {
       v22 = _popcountsi2((uint16_t)(*((uint8_t *)self + 5) + (*((uint8_t *)self + 4) << 8)));
       v21 = _popcountsi2((uint16_t)(*((uint8_t *)self + 7) + (*((uint8_t *)self + 6) << 8)));
@@ -16181,7 +16182,7 @@ int OT::PairPosFormat2::apply(OT::PairPosFormat2::Self *self, OT::hb_apply_conte
                                                     + *((uint8_t *)self + 11))));
       if ( (*((uint8_t *)self + 10) << 8) + *((uint8_t *)self + 11) == 0 )
         v12 = (OT::ClassDef::Self *)&unk_2116E00;
-      v13 = OT::ClassDef::get_class(v12, *(uint32_t *)(v18 + 20 * v26[0]));
+      v13 = OT::ClassDef::get_class(v12, *(uint32_t *)(v18 + 20 * iter.idx));
       if ( v24 < (uint16_t)(*((uint8_t *)self + 13) + (*((uint8_t *)self + 12) << 8)) )
       {
         v14 = (uint16_t)(*((uint8_t *)self + 15) + (*((uint8_t *)self + 14) << 8));
@@ -16201,9 +16202,9 @@ int OT::PairPosFormat2::apply(OT::PairPosFormat2::Self *self, OT::hb_apply_conte
             *((uint32_t *)a2 + 4),
             (int)(uintptr_t)(self),
             &v19[2 * v22],
-            (int *)(v2[27] + 20 * v26[0]));
-          v15 = v26[0];
-          v2[21] = v26[0];
+            (int *)(v2[27] + 20 * iter.idx));
+          v15 = iter.idx;
+          v2[21] = iter.idx;
           if ( v21 != 0 )
             v2[21] = v15 + 1;
           return 1;
@@ -16889,53 +16890,54 @@ int OT::PairPosFormat1::apply(OT::PairPosFormat1::Self *self, OT::hb_apply_conte
   union { int v21; uint32_t *v22; };
   union { int v25; char v23; uint8_t v24; };
   union { unsigned int v26; int v27; };
-  union {
-    alignas(16) uint8_t _g4_raw[40];
-    uint32_t _m0[3];
-    struct { uint8_t _p[12]; bool _m; } _s1;
-    struct { uint8_t _p[13]; char _m; } _s2;
-    struct { uint8_t _p[16]; int _m; } _s3;
-    struct { uint8_t _p[20]; char _m; } _s4;
-    struct { uint8_t _p[24]; int _m; } _s5;
-    struct { uint8_t _p[28]; int _m; } _s6;
-    struct { uint8_t _p[32]; int _m; } _s7;
-    struct { uint8_t _p[36]; int _m; } _s8;
-  } _g4_u0;
-  uint32_t (&v28)[3] = _g4_u0._m0;
-  bool &v29 = _g4_u0._s1._m;
-  char &v30 = _g4_u0._s2._m;
-  int &v31 = _g4_u0._s3._m;
-  char &v32 = _g4_u0._s4._m;
-  int &v33 = _g4_u0._s5._m;
-  int &v34 = _g4_u0._s6._m;
-  int &v35 = _g4_u0._s7._m;
-  int &v36 = _g4_u0._s8._m;
-  unsigned int v37;
+  struct alignas(4) SkippingForwardIterator {
+    uint32_t idx;
+    uint32_t c;
+    uint32_t lookup_props;
+    bool ignore_zwnj;
+    char ignore_zwj;
+    int mask;
+    char syllable;
+    int match_func;
+    int match_data;
+    int match_glyph_data;
+    unsigned int num_items;
+    unsigned int end;
+  };
+  static_assert(sizeof(SkippingForwardIterator) == 44, "skipping_forward_iterator_t must be 44 bytes");
+  static_assert(offsetof(SkippingForwardIterator, ignore_zwnj) == 12, "ignore_zwnj at +0x0c");
+  static_assert(offsetof(SkippingForwardIterator, ignore_zwj) == 13, "ignore_zwj at +0x0d");
+  static_assert(offsetof(SkippingForwardIterator, mask) == 16, "mask at +0x10");
+  static_assert(offsetof(SkippingForwardIterator, syllable) == 20, "syllable at +0x14");
+  static_assert(offsetof(SkippingForwardIterator, match_func) == 24, "match_func at +0x18");
+  static_assert(offsetof(SkippingForwardIterator, num_items) == 36, "num_items at +0x24");
+  static_assert(offsetof(SkippingForwardIterator, end) == 40, "end at +0x28");
+  SkippingForwardIterator iter;
 
-  v28[1] = (uint32_t)(uintptr_t)(a2);
-  v32 = 0;
-  v33 = 0;
-  v34 = 0;
-  v35 = 0;
-  v36 = 1;
+  iter.c = (uint32_t)(uintptr_t)(a2);
+  iter.syllable = 0;
+  iter.match_func = 0;
+  iter.match_data = 0;
+  iter.match_glyph_data = 0;
+  iter.num_items = 1;
   v2 = *((uint32_t **)a2 + 3);
   v3 = *(uint32_t *)a2 == 1;
   v23 = 1;
   v4 = v2[21];
   v26 = v2[22];
-  v37 = v26;
+  iter.end = v26;
   v5 = *((uint32_t *)a2 + 9);
-  v28[0] = v4;
-  v28[2] = v5;
-  v29 = v3;
+  iter.idx = v4;
+  iter.lookup_props = v5;
+  iter.ignore_zwnj = v3;
   if ( !v3 )
     v23 = *((uint8_t *)a2 + 24);
   v6 = v2[25];
-  v30 = v23;
-  v31 = *((uint32_t *)a2 + 5);
+  iter.ignore_zwj = v23;
+  iter.mask = *((uint32_t *)a2 + 5);
   v24 = 0;
   v21 = 20 * v4;
-  v32 = *(uint8_t *)(v6 + 20 * v4 + 15);
+  iter.syllable = *(uint8_t *)(v6 + 20 * v4 + 15);
   if ( v4 + 1 < v26 )
   {
     v7 = (OT::Coverage::Self *)((OT::PairPosFormat1::Self *)((char *)self
@@ -16944,9 +16946,9 @@ int OT::PairPosFormat1::apply(OT::PairPosFormat1::Self *self, OT::hb_apply_conte
       v7 = (OT::Coverage::Self *)&unk_2116E00;
     coverage = OT::Coverage::get_coverage(v7, *(uint32_t *)(v6 + v21));
     if ( coverage != -1
-      && (uint8_t)OT::hb_apply_context_t::skipping_forward_iterator_t::next((OT::hb_apply_context_t::skipping_forward_iterator_t::Self *)v28) != 0 )
+      && (uint8_t)OT::hb_apply_context_t::skipping_forward_iterator_t::next((OT::hb_apply_context_t::skipping_forward_iterator_t::Self *)&iter) != 0 )
     {
-      v20 = v28[0];
+      v20 = iter.idx;
       v9 = (uint8_t *)self + 2 * coverage + 10;
       if ( coverage >= (uint16_t)(*((uint8_t *)self + 9) + (*((uint8_t *)self + 8) << 8)) )
         v9 = (uint8_t *)&unk_2116E00;

@@ -27000,55 +27000,56 @@ int sub_12CB8A0(
   uint32_t *v41;
   int v43;
   union { int v44; uint8_t v45; };
-  union {
-    alignas(4) uint8_t _g4_raw[40];
-    uint32_t _m0[3];
-    struct { uint8_t _p[12]; bool _m; } _s1;
-    struct { uint8_t _p[13]; char _m; } _s2;
-    struct { uint8_t _p[16]; int _m; } _s3;
-    struct { uint8_t _p[20]; char _m; } _s4;
-    struct { uint8_t _p[24]; int _m; } _s5;
-    struct { uint8_t _p[28]; int _m; } _s6;
-    struct { uint8_t _p[32]; int _m; } _s7;
-    struct { uint8_t _p[36]; unsigned int _m; } _s8;
-  } _g4_u0;
-  uint32_t (&v46)[3] = _g4_u0._m0;
-  bool &v47 = _g4_u0._s1._m;
-  char &v48 = _g4_u0._s2._m;
-  int &v49 = _g4_u0._s3._m;
-  char &v50 = _g4_u0._s4._m;
-  int &v51 = _g4_u0._s5._m;
-  int &v52 = _g4_u0._s6._m;
-  int &v53 = _g4_u0._s7._m;
-  unsigned int &v54 = _g4_u0._s8._m;
-  unsigned int v55;
+  struct alignas(4) SkippingForwardIterator {
+    uint32_t idx;
+    uint32_t c;
+    uint32_t lookup_props;
+    bool ignore_zwnj;
+    char ignore_zwj;
+    int mask;
+    char syllable;
+    int match_func;
+    int match_data;
+    int match_glyph_data;
+    unsigned int num_items;
+    unsigned int end;
+  };
+  static_assert(sizeof(SkippingForwardIterator) == 44, "skipping_forward_iterator_t must be 44 bytes");
+  static_assert(offsetof(SkippingForwardIterator, ignore_zwnj) == 12, "ignore_zwnj at +0x0c");
+  static_assert(offsetof(SkippingForwardIterator, ignore_zwj) == 13, "ignore_zwj at +0x0d");
+  static_assert(offsetof(SkippingForwardIterator, mask) == 16, "mask at +0x10");
+  static_assert(offsetof(SkippingForwardIterator, syllable) == 20, "syllable at +0x14");
+  static_assert(offsetof(SkippingForwardIterator, match_func) == 24, "match_func at +0x18");
+  static_assert(offsetof(SkippingForwardIterator, num_items) == 36, "num_items at +0x24");
+  static_assert(offsetof(SkippingForwardIterator, end) == 40, "end at +0x28");
+  SkippingForwardIterator iter;
 
   v41 = *(uint32_t **)(a1 + 12);
-  v46[1] = a1;
+  iter.c = a1;
   v38 = a2 - 1;
   v9 = a2 - 1;
   v10 = v41[21];
   v11 = v41[22];
   v12 = *(uint32_t *)a1 == 1;
-  v54 = v9;
-  v46[2] = *(uint32_t *)(a1 + 36);
-  v46[0] = v10;
-  v50 = 0;
-  v51 = 0;
-  v52 = 0;
-  v53 = 0;
-  v55 = v11;
-  v47 = v12;
+  iter.num_items = v9;
+  iter.lookup_props = *(uint32_t *)(a1 + 36);
+  iter.idx = v10;
+  iter.syllable = 0;
+  iter.match_func = 0;
+  iter.match_data = 0;
+  iter.match_glyph_data = 0;
+  iter.end = v11;
+  iter.ignore_zwnj = v12;
   v13 = 1;
   if ( !v12 )
     v13 = *(uint8_t *)(a1 + 24);
-  v48 = v13;
+  iter.ignore_zwj = v13;
   v14 = v41;
-  v49 = *(uint32_t *)(a1 + 20);
-  v50 = *(uint8_t *)(v41[25] + 20 * v10 + 15);
-  v51 = a4;
-  v52 = a5;
-  v53 = a3;
+  iter.mask = *(uint32_t *)(a1 + 20);
+  iter.syllable = *(uint8_t *)(v41[25] + 20 * v10 + 15);
+  iter.match_func = a4;
+  iter.match_data = a5;
+  iter.match_glyph_data = a3;
   if ( a2 != 1 )
   {
     result = 0;
@@ -27103,11 +27104,11 @@ LABEL_46:
       v39 = v19;
       do
       {
-        if ( (uint8_t)OT::hb_apply_context_t::skipping_forward_iterator_t::next((OT::hb_apply_context_t::skipping_forward_iterator_t::Self *)v46) == 0 )
+        if ( (uint8_t)OT::hb_apply_context_t::skipping_forward_iterator_t::next((OT::hb_apply_context_t::skipping_forward_iterator_t::Self *)&iter) == 0 )
           return 0;
-        v29 = v46[0];
-        v37 = v46[0];
-        a7[v28] = v46[0];
+        v29 = iter.idx;
+        v37 = iter.idx;
+        a7[v28] = iter.idx;
         v30 = v41[25] + 20 * v29;
         v31 = *(uint8_t *)(v30 + 14);
         v32 = v31 & 0xF;
@@ -27138,11 +27139,11 @@ LABEL_45:
   }
   v20 = 1;
   v39 = v19;
-  while ( (uint8_t)OT::hb_apply_context_t::skipping_forward_iterator_t::next((OT::hb_apply_context_t::skipping_forward_iterator_t::Self *)v46) != 0 )
+  while ( (uint8_t)OT::hb_apply_context_t::skipping_forward_iterator_t::next((OT::hb_apply_context_t::skipping_forward_iterator_t::Self *)&iter) != 0 )
   {
-    v10 = v46[0];
-    v21 = 5 * v46[0];
-    a7[v20] = v46[0];
+    v10 = iter.idx;
+    v21 = 5 * iter.idx;
+    a7[v20] = iter.idx;
     v22 = v41[25] + 4 * v21;
     v23 = *(uint8_t *)(v22 + 14);
     v45 = v23;
@@ -27212,52 +27213,53 @@ int sub_12CBCF0(int a1, int a2, int a3, int a4, int a5, int a6)
   int v11;
   int result;
   int v13;
-  union {
-    alignas(4) uint8_t _g4_raw[40];
-    uint32_t _m0[3];
-    struct { uint8_t _p[12]; char _m; } _s1;
-    struct { uint8_t _p[13]; char _m; } _s2;
-    struct { uint8_t _p[16]; int _m; } _s3;
-    struct { uint8_t _p[20]; char _m; } _s4;
-    struct { uint8_t _p[24]; int _m; } _s5;
-    struct { uint8_t _p[28]; int _m; } _s6;
-    struct { uint8_t _p[32]; int _m; } _s7;
-    struct { uint8_t _p[36]; int _m; } _s8;
-  } _g4_u0;
-  uint32_t (&v14)[3] = _g4_u0._m0;
-  char &v15 = _g4_u0._s1._m;
-  char &v16 = _g4_u0._s2._m;
-  int &v17 = _g4_u0._s3._m;
-  char &v18 = _g4_u0._s4._m;
-  int &v19 = _g4_u0._s5._m;
-  int &v20 = _g4_u0._s6._m;
-  int &v21 = _g4_u0._s7._m;
-  int &v22 = _g4_u0._s8._m;
-  unsigned int v23;
+  struct alignas(4) SkippingForwardIterator {
+    uint32_t idx;
+    uint32_t c;
+    uint32_t lookup_props;
+    bool ignore_zwnj;
+    char ignore_zwj;
+    int mask;
+    char syllable;
+    int match_func;
+    int match_data;
+    int match_glyph_data;
+    unsigned int num_items;
+    unsigned int end;
+  };
+  static_assert(sizeof(SkippingForwardIterator) == 44, "skipping_forward_iterator_t must be 44 bytes");
+  static_assert(offsetof(SkippingForwardIterator, ignore_zwnj) == 12, "ignore_zwnj at +0x0c");
+  static_assert(offsetof(SkippingForwardIterator, ignore_zwj) == 13, "ignore_zwj at +0x0d");
+  static_assert(offsetof(SkippingForwardIterator, mask) == 16, "mask at +0x10");
+  static_assert(offsetof(SkippingForwardIterator, syllable) == 20, "syllable at +0x14");
+  static_assert(offsetof(SkippingForwardIterator, match_func) == 24, "match_func at +0x18");
+  static_assert(offsetof(SkippingForwardIterator, num_items) == 36, "num_items at +0x24");
+  static_assert(offsetof(SkippingForwardIterator, end) == 40, "end at +0x28");
+  SkippingForwardIterator iter;
 
   v7 = *(uint32_t **)(a1 + 12);
-  v14[1] = a1;
-  v14[2] = *(uint32_t *)(a1 + 36);
+  iter.c = a1;
+  iter.lookup_props = *(uint32_t *)(a1 + 36);
   v8 = 0;
-  v17 = -1;
-  v18 = 0;
+  iter.mask = -1;
+  iter.syllable = 0;
   v9 = v7[21];
   v10 = v7[22];
-  v19 = 0;
-  v20 = 0;
-  v21 = 0;
-  v22 = a2;
-  v23 = v10;
-  v15 = 1;
+  iter.match_func = 0;
+  iter.match_data = 0;
+  iter.match_glyph_data = 0;
+  iter.num_items = a2;
+  iter.end = v10;
+  iter.ignore_zwnj = true;
   v11 = a6 + v9 - 1;
-  v14[0] = v11;
-  v16 = 1;
+  iter.idx = v11;
+  iter.ignore_zwj = 1;
   if ( v9 == v11 )
     v8 = *(uint8_t *)(v7[25] + 20 * v11 + 15);
-  v18 = v8;
-  v19 = a4;
-  v20 = a5;
-  v21 = a3;
+  iter.syllable = v8;
+  iter.match_func = a4;
+  iter.match_data = a5;
+  iter.match_glyph_data = a3;
   result = 1;
   if ( a2 != 0 )
   {
@@ -27267,7 +27269,7 @@ int sub_12CBCF0(int a1, int a2, int a3, int a4, int a5, int a6)
       v13 = 0;
       do
       {
-        if ( (uint8_t)OT::hb_apply_context_t::skipping_forward_iterator_t::next((OT::hb_apply_context_t::skipping_forward_iterator_t::Self *)v14) == 0 )
+        if ( (uint8_t)OT::hb_apply_context_t::skipping_forward_iterator_t::next((OT::hb_apply_context_t::skipping_forward_iterator_t::Self *)&iter) == 0 )
           return 0;
         ++v13;
       }

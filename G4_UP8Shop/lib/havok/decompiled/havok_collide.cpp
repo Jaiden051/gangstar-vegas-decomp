@@ -26474,7 +26474,6 @@ int hkcdPlanarGeometryPredicates::edgeOnPlane(hkcdPlanarGeometryPredicates::Self
   double v4; // xmm3_8
   double v5; // xmm0_8
   int v6;
-  int v8;
   union {
     alignas(16) uint8_t _g4_raw[32];
     __m128 _m0;
@@ -26503,122 +26502,35 @@ int hkcdPlanarGeometryPredicates::edgeOnPlane(hkcdPlanarGeometryPredicates::Self
   int64_t &v16 = _g4_u2._s1._m;
   int64_t &v17 = _g4_u2._s2._m;
   alignas(16) uint64_t v18[4];
-  union {
-    alignas(16) uint8_t _g4_raw[48];
-    int64_t _m0;
-    struct { uint8_t _p[8]; double _m; } _s1;
-    struct { uint8_t _p[16]; double _m; } _s2;
-    struct { uint8_t _p[24]; double _m; } _s3;
-    struct { uint8_t _p[32]; int _m; } _s4;
-    struct { uint8_t _p[36]; int _m; } _s5;
-    struct { uint8_t _p[40]; int _m; } _s6;
-    struct { uint8_t _p[44]; int _m; } _s7;
-  } _g4_u3;
-  int64_t &v19 = _g4_u3._m0;
-  double &v20 = _g4_u3._s1._m;
-  double &v21 = _g4_u3._s2._m;
-  double &v22 = _g4_u3._s3._m;
-  int &v23 = _g4_u3._s4._m;
-  int &v24 = _g4_u3._s5._m;
-  int &v25 = _g4_u3._s6._m;
-  int &v26 = _g4_u3._s7._m;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  int v33;
-  int v34;
-  int v35;
-  int v36;
-  int v37;
-  int v38;
-  int v39;
-  int v40;
-  int v41;
-  int v42;
-  int v43;
-  int v44;
-  int v45;
-  int v46;
-  int v47;
-  int v48;
-  int v49;
-  int v50;
-  int v51;
-  int v52;
-  int v53;
-  int v54;
-  int v55;
-  int v56;
-  int v57;
-  int v58;
-  int v59;
-  int v60;
-  int v61;
-  int v62;
+  struct alignas(16) PlaneRaw {
+    int64_t iEqn[4];
+    double fEqn[4];
+  };
+  static_assert(sizeof(PlaneRaw) == 64, "hkcdPlanarGeometryPrimitives::Plane must be 64 bytes");
+  static_assert(offsetof(PlaneRaw, fEqn) == 32, "Plane::fEqn must be at +0x20");
+  alignas(16) double det[8];
+  static_assert(sizeof(det) == 64, "hkcdMathErrorBoundsCalculator::Vector must be 64 bytes");
+  alignas(16) PlaneRaw planes[3];
+  static_assert(sizeof(planes) == 192, "Plane[3] must be 192 bytes");
 
   hkcdPlanarGeometryPredicates::computeIntersectionDeterminants(
     (int64_t *)self + 4,
     (int)(uintptr_t)(a2) + 32,
     (int64_t *)a3 + 4,
-    (int)(uintptr_t)(&v19));
-  v3 = fabs(*(double *)&v19);
-  v4 = fabs(v20);
-  v5 = fabs(v21);
+    (int)(uintptr_t)(det));
+  v3 = fabs(det[0]);
+  v4 = fabs(det[1]);
+  v5 = fabs(det[2]);
   v6 = v5 >= 19.0 ? 4 : 0;
-  if ( fabs(v22) >= 0.0000011324882507324219 )
+  if ( fabs(det[3]) >= 0.0000011324882507324219 )
     v6 = v5 < 19.0 ? 8 : 12;
   if ( (v6 | (v3 >= 19.0) | (v4 >= 19.0 ? 2 : 0)) != 0 )
     return 0;
-  v19 = *(uint64_t *)self;
-  v20 = *((double *)self + 1);
-  v21 = *((double *)self + 2);
-  v22 = *((double *)self + 3);
-  v23 = *((uint32_t *)self + 8);
-  v24 = *((uint32_t *)self + 9);
-  v25 = *((uint32_t *)self + 10);
-  v26 = *((uint32_t *)self + 11);
-  v27 = *((uint32_t *)self + 12);
-  v28 = *((uint32_t *)self + 13);
-  v8 = *((uint32_t *)self + 15);
-  v29 = *((uint32_t *)self + 14);
-  v30 = v8;
-  v31 = *(uint32_t *)a2;
-  v32 = *((uint32_t *)a2 + 1);
-  v33 = *((uint32_t *)a2 + 2);
-  v34 = *((uint32_t *)a2 + 3);
-  v35 = *((uint32_t *)a2 + 4);
-  v36 = *((uint32_t *)a2 + 5);
-  v37 = *((uint32_t *)a2 + 6);
-  v38 = *((uint32_t *)a2 + 7);
-  v39 = *((uint32_t *)a2 + 8);
-  v40 = *((uint32_t *)a2 + 9);
-  v41 = *((uint32_t *)a2 + 10);
-  v42 = *((uint32_t *)a2 + 11);
-  v43 = *((uint32_t *)a2 + 12);
-  v44 = *((uint32_t *)a2 + 13);
-  v45 = *((uint32_t *)a2 + 14);
-  v46 = *((uint32_t *)a2 + 15);
-  v47 = *(uint32_t *)a3;
-  v48 = *((uint32_t *)a3 + 1);
-  v49 = *((uint32_t *)a3 + 2);
-  v50 = *((uint32_t *)a3 + 3);
-  v51 = *((uint32_t *)a3 + 4);
-  v52 = *((uint32_t *)a3 + 5);
-  v53 = *((uint32_t *)a3 + 6);
-  v54 = *((uint32_t *)a3 + 7);
-  v55 = *((uint32_t *)a3 + 8);
-  v56 = *((uint32_t *)a3 + 9);
-  v57 = *((uint32_t *)a3 + 10);
-  v58 = *((uint32_t *)a3 + 11);
-  v59 = *((uint32_t *)a3 + 12);
-  v60 = *((uint32_t *)a3 + 13);
-  v61 = *((uint32_t *)a3 + 14);
-  v62 = *((uint32_t *)a3 + 15);
+  memcpy(&planes[0], self, sizeof(PlaneRaw));
+  memcpy(&planes[1], a2, sizeof(PlaneRaw));
+  memcpy(&planes[2], a3, sizeof(PlaneRaw));
   hkcdPlanarGeometryPredicates::computeIntersectionDeterminants(
-    (hkcdPlanarGeometryPredicates::Self *)&v19,
+    (hkcdPlanarGeometryPredicates::Self *)planes,
     &v9,
     &v12,
     &v15,

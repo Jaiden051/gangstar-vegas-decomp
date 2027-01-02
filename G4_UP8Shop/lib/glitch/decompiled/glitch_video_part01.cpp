@@ -6601,26 +6601,32 @@ int glitch::video::CCommonGLDriverBase::CBufferBase::swapInternal(glitch::video:
 void glitch::video::CCommonGLDriverBase::CBufferBase::deferredBindImpl(glitch::video::CCommonGLDriverBase::CBufferBase::Self *self, unsigned int a2, unsigned int a3)
 {
   int *v3;
-  uint32_t v4[9];
-  volatile int32_t *v5;
-  unsigned int v6;
+  struct alignas(4) DeferredBindBufferTask {
+    uint32_t base[9];
+    volatile int32_t *buffer;
+    unsigned int flags;
+  };
+  static_assert(sizeof(DeferredBindBufferTask) == 44, "DeferredBindBufferTask must be 44 bytes");
+  static_assert(offsetof(DeferredBindBufferTask, buffer) == 0x24, "buffer must be at +0x24");
+  static_assert(offsetof(DeferredBindBufferTask, flags) == 0x28, "flags must be at +0x28");
+  DeferredBindBufferTask task;
 
   if ( self != nullptr )
     sub_8B1B00((volatile int32_t *)self + 1);
   if ( (a2 & 2) != 0 )
   {
-    glf::Task::Construct((glf::Task::Self *)v4, false);
-    v5 = (volatile int32_t *)self;
-    v4[0] = ((uint32_t)(uintptr_t)&off_20316A0);
+    glf::Task::Construct((glf::Task::Self *)&task, false);
+    task.buffer = (volatile int32_t *)self;
+    task.base[0] = ((uint32_t)(uintptr_t)&off_20316A0);
     if ( self != nullptr )
       sub_8B1B00((volatile int32_t *)self + 1);
-    v6 = a2 & 0xFFFFFFFD;
-    sub_D8DC70((int)(uintptr_t)(v4));
-    glf::Task::Wait((glf::Task::Self *)v4, a3);
-    v4[0] = ((uint32_t)(uintptr_t)&off_20316A0);
-    if ( v5 != nullptr )
-      sub_5459C0(v5);
-    glf::Task::Destroy((glf::Task::Self *)v4);
+    task.flags = a2 & 0xFFFFFFFD;
+    sub_D8DC70((int)(uintptr_t)(&task));
+    glf::Task::Wait((glf::Task::Self *)&task, a3);
+    task.base[0] = ((uint32_t)(uintptr_t)&off_20316A0);
+    if ( task.buffer != nullptr )
+      sub_5459C0(task.buffer);
+    glf::Task::Destroy((glf::Task::Self *)&task);
   }
   else
   {
@@ -6646,12 +6652,21 @@ void glitch::video::CCommonGLDriverBase::CBufferBase::subDataTask(glitch::video:
   int v6;
   void *dest;
   union { int *v8; int *v9; };
-  alignas(8) uint32_t v10[9];
-  volatile int32_t *v11;
-  unsigned int v12;
-  size_t v13;
-  void *v14;
-  unsigned int v15;
+  struct alignas(8) SubDataImplTask {
+    uint32_t base[9];
+    volatile int32_t *buffer;
+    unsigned int offset;
+    size_t size;
+    void *data;
+    unsigned int flags;
+  };
+  static_assert(sizeof(SubDataImplTask) == 56, "SubDataImplTask must be 56 bytes");
+  static_assert(offsetof(SubDataImplTask, buffer) == 0x24, "buffer must be at +0x24");
+  static_assert(offsetof(SubDataImplTask, offset) == 0x28, "offset must be at +0x28");
+  static_assert(offsetof(SubDataImplTask, size) == 0x2c, "size must be at +0x2c");
+  static_assert(offsetof(SubDataImplTask, data) == 0x30, "data must be at +0x30");
+  static_assert(offsetof(SubDataImplTask, flags) == 0x34, "flags must be at +0x34");
+  SubDataImplTask task;
 
   if ( (a5 & 0x10) != 0 )
   {
@@ -6696,32 +6711,32 @@ LABEL_5:
   if ( self != nullptr )
   {
     sub_8B1B00((volatile int32_t *)self + 1);
-    glf::Task::Construct((glf::Task::Self *)v10, false);
-    v10[0] = ((uint32_t)(uintptr_t)&off_207C4D0);
-    v11 = (volatile int32_t *)self;
+    glf::Task::Construct((glf::Task::Self *)&task, false);
+    task.base[0] = ((uint32_t)(uintptr_t)&off_207C4D0);
+    task.buffer = (volatile int32_t *)self;
     sub_8B1B00((volatile int32_t *)self + 1);
-    v12 = a2;
-    v13 = n;
-    v14 = src;
-    v15 = a5;
+    task.offset = a2;
+    task.size = n;
+    task.data = src;
+    task.flags = a5;
     sub_5459C0((volatile int32_t *)self);
   }
   else
   {
-    glf::Task::Construct((glf::Task::Self *)v10, false);
-    v12 = a2;
-    v11 = nullptr;
-    v14 = src;
-    v15 = a5;
-    v10[0] = ((uint32_t)(uintptr_t)&off_207C4D0);
-    v13 = n;
+    glf::Task::Construct((glf::Task::Self *)&task, false);
+    task.offset = a2;
+    task.buffer = nullptr;
+    task.data = src;
+    task.flags = a5;
+    task.base[0] = ((uint32_t)(uintptr_t)&off_207C4D0);
+    task.size = n;
   }
-  sub_D8DC70((int)(uintptr_t)(v10));
-  glf::Task::Wait((glf::Task::Self *)v10, a6);
-  v10[0] = ((uint32_t)(uintptr_t)&off_207C4D0);
-  if ( v11 != nullptr )
-    sub_5459C0(v11);
-  glf::Task::Destroy((glf::Task::Self *)v10);
+  sub_D8DC70((int)(uintptr_t)(&task));
+  glf::Task::Wait((glf::Task::Self *)&task, a6);
+  task.base[0] = ((uint32_t)(uintptr_t)&off_207C4D0);
+  if ( task.buffer != nullptr )
+    sub_5459C0(task.buffer);
+  glf::Task::Destroy((glf::Task::Self *)&task);
 }
 
 
@@ -9363,8 +9378,15 @@ int glitch::video::CCommonGLDriverBase::CTextureBase::deferredBindImpl(glitch::v
   glitch::video::CCommonGLDriverBase::CTextureBase::Self *v4;
   bool v5;
   glitch::video::CCommonGLDriverBase::CTextureBase::Self *v7;
-  alignas(16) uint32_t v8[9];
-  int v9[5];
+  struct alignas(4) DeferredBindTextureTask {
+    uint32_t base[9];
+    int texture;
+    unsigned int flags;
+  };
+  static_assert(sizeof(DeferredBindTextureTask) == 44, "DeferredBindTextureTask must be 44 bytes");
+  static_assert(offsetof(DeferredBindTextureTask, texture) == 0x24, "texture must be at +0x24");
+  static_assert(offsetof(DeferredBindTextureTask, flags) == 0x28, "flags must be at +0x28");
+  DeferredBindTextureTask task;
 
   if ( (a2 & 1) != 0 )
     *(uint16_t *)(*((uint32_t *)self + 4) + 42) |= 8u;
@@ -9375,17 +9397,17 @@ int glitch::video::CCommonGLDriverBase::CTextureBase::deferredBindImpl(glitch::v
     sub_8B1B00((volatile int32_t *)self + 1);
   if ( (a2 & 2) != 0 )
   {
-    glf::Task::Construct((glf::Task::Self *)v8, false);
-    v8[0] = ((uint32_t)(uintptr_t)&off_20316B8);
-    v9[0] = (int)(uintptr_t)(v7);
+    glf::Task::Construct((glf::Task::Self *)&task, false);
+    task.base[0] = ((uint32_t)(uintptr_t)&off_20316B8);
+    task.texture = (int)(uintptr_t)(v7);
     if ( v7 != nullptr )
       sub_8B1B00((volatile int32_t *)v7 + 1);
-    v9[1] = a2 & 0xFFFFFFFD;
-    sub_D8DC70((int)(uintptr_t)(v8));
-    glf::Task::Wait((glf::Task::Self *)v8, a3);
-    v8[0] = ((uint32_t)(uintptr_t)&off_20316B8);
-    sub_5ED480(v9);
-    glf::Task::Destroy((glf::Task::Self *)v8);
+    task.flags = a2 & 0xFFFFFFFD;
+    sub_D8DC70((int)(uintptr_t)(&task));
+    glf::Task::Wait((glf::Task::Self *)&task, a3);
+    task.base[0] = ((uint32_t)(uintptr_t)&off_20316B8);
+    sub_5ED480(&task.texture);
+    glf::Task::Destroy((glf::Task::Self *)&task);
   }
   else
   {
