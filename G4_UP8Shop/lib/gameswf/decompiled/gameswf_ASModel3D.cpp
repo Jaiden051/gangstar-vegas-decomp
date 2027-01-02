@@ -178,19 +178,9 @@ int gameswf::ASModel3D::setLightPosition(int a1)
   float v7; // xmm0_4
   int (*v8)(int *, uint32_t *);
   float v9; // xmm0_4
-  typedef double _g4_t_v11;
-  typedef double _g4_t_v12;
-  typedef uint32_t _g4_t_v13[6];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v11)) > _g4_s0 ? (8u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v12)) > _g4_s1 ? (16u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (36u + sizeof(_g4_t_v13)) > _g4_s2 ? (36u + sizeof(_g4_t_v13)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 16u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 36u);
+  double v11;
+  double v12;
+  uint32_t v13[6];
 
   v1 = *(uint32_t **)(a1 + 4);
   if ( v1 != nullptr && (*(uint8_t (**)(uint32_t, int))(*v1 + 8))(*(uint32_t *)(a1 + 4), 67) == 0 )
@@ -310,22 +300,10 @@ int gameswf::ASModel3D::load(uint32_t *a1)
   int v8;
   int v9;
   int v11;
-  typedef gameswf::Self *_g4_t_lpdso_handle;
-  typedef g4_cxa_guard_t *_g4_t_v13;
-  typedef uint8_t _g4_t_v14[20];
-  typedef uint8_t _g4_t_v15[48];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (8u + sizeof(_g4_t_lpdso_handle)) > _g4_s0 ? (8u + sizeof(_g4_t_lpdso_handle)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v13)) > _g4_s1 ? (28u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (40u + sizeof(_g4_t_v14)) > _g4_s2 ? (40u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (60u + sizeof(_g4_t_v15)) > _g4_s3 ? (60u + sizeof(_g4_t_v15)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_lpdso_handle &lpdso_handle = *reinterpret_cast<_g4_t_lpdso_handle *>(_g4_sf + 8u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 28u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 40u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 60u);
+  gameswf::Self *lpdso_handle;
+  g4_cxa_guard_t *v13;
+  alignas(4) uint8_t v14[20];
+  alignas(4) uint8_t v15[48];
 
   v1 = a1[1];
   if ( v1 != 0 && (*(uint8_t (**)(uint32_t, int))(*(uint32_t *)v1 + 8))(a1[1], 67) == 0 )

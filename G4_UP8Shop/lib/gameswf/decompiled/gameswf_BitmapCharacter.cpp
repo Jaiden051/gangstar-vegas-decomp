@@ -65,41 +65,21 @@ char * gameswf::BitmapCharacter::display(gameswf::BitmapCharacter::Self *self, v
   gameswf::RenderHandler::Self *v5;
   int v6;
   int v7;
-  typedef int _g4_t_v8;
-  typedef void *_g4_t_v10;
-  typedef int16_t _g4_t_v11;
-  typedef int16_t _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v8)) > _g4_s0 ? (8u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v10)) > _g4_s1 ? (16u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v11)) > _g4_s2 ? (20u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (22u + sizeof(_g4_t_v12)) > _g4_s3 ? (22u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v13)) > _g4_s4 ? (24u + sizeof(_g4_t_v13)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v14)) > _g4_s5 ? (28u + sizeof(_g4_t_v14)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v15)) > _g4_s6 ? (32u + sizeof(_g4_t_v15)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_v16)) > _g4_s7 ? (36u + sizeof(_g4_t_v16)) : _g4_s7,
-    _g4_s9 = (40u + sizeof(_g4_t_v17)) > _g4_s8 ? (40u + sizeof(_g4_t_v17)) : _g4_s8,
-    _g4_s10 = (44u + sizeof(_g4_t_v18)) > _g4_s9 ? (44u + sizeof(_g4_t_v18)) : _g4_s9
+  struct alignas(4) LocalDrawParams {
+    int flags;
+    uint32_t vertices;
+    void *indices;
+    int16_t vertCount;
+    int16_t idxCount;
+    int f16;
+    int f20;
+    int f24;
+    int f28;
+    int f32;
+    int f36;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 16u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 20u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 22u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 24u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 28u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 32u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 36u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 40u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 44u);
-  *(uint32_t *)(_g4_sf + 12u) = (uint32_t)(uintptr_t)((char *)self + 48);  // the tail of a struct passed by address
+  LocalDrawParams drawParams;
+  drawParams.vertices = (uint32_t)(uintptr_t)((char *)self + 48);
 
   WorldMatrix = gameswf::Character::getWorldMatrix(a2);
   v3 = (uint32_t *)(gameswf::s_render_handler);
@@ -117,7 +97,7 @@ char * gameswf::BitmapCharacter::display(gameswf::BitmapCharacter::Self *self, v
   if ( gameswf::s_render_handler != nullptr )
   {
     v6 = *(uint32_t *)result;
-    LOBYTE(v8) = 0;
+    LOBYTE(drawParams.flags) = 0;
     gameswf::s_render_handler[35] = v6;
     *((uint32_t *)v5 + 36) = *((uint32_t *)result + 1);
     *((uint32_t *)v5 + 37) = *((uint32_t *)result + 2);
@@ -135,17 +115,17 @@ char * gameswf::BitmapCharacter::display(gameswf::BitmapCharacter::Self *self, v
     v7 = gameswf::Matrix::identity[5];
     *((uint32_t *)v5 + 48) = gameswf::Matrix::identity[4];
     *((uint32_t *)v5 + 49) = v7;
-    BYTE1(v8) = 0;
-    v13 = 0;
-    v10 = &g4_fnstatic_b1e7ab4a55;
-    v14 = *((uint32_t *)self + 8);
-    v15 = *((uint32_t *)self + 9);
-    v16 = *((uint32_t *)self + 10);
-    v17 = *((uint32_t *)self + 11);
-    v18 = 0;
-    v11 = 4;
-    v12 = 6;
-    return (char *)gameswf::RenderHandler::draw(v5, (int)(uintptr_t)(&v8));
+    BYTE1(drawParams.flags) = 0;
+    drawParams.f16 = 0;
+    drawParams.indices = &g4_fnstatic_b1e7ab4a55;
+    drawParams.f20 = *((uint32_t *)self + 8);
+    drawParams.f24 = *((uint32_t *)self + 9);
+    drawParams.f28 = *((uint32_t *)self + 10);
+    drawParams.f32 = *((uint32_t *)self + 11);
+    drawParams.f36 = 0;
+    drawParams.vertCount = 4;
+    drawParams.idxCount = 6;
+    return (char *)gameswf::RenderHandler::draw(v5, (int)(uintptr_t)(&drawParams));
   }
   return result;
 }

@@ -975,94 +975,42 @@ pthread_mutex_t ** gameswf::Player::createMovie(gameswf::Player::Self *self, gam
   int v20;
   int v21;
   unsigned int v22;
-  typedef const char *_g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef char *_g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef unsigned int _g4_t_v33;
-  typedef char *_g4_t_ChardefLibrary;
-  typedef gameswf::String::Self *_g4_t_v35;
-  typedef char *_g4_t_v36;
-  typedef gameswf::RefCounted::Self *_g4_t_v37[4];
-  typedef uint32_t _g4_t_v38[4];
-  typedef unsigned int _g4_t_v39;
-  typedef int _g4_t_v40;
-  typedef uint32_t _g4_t_v41[5];
-  typedef uint32_t _g4_t_v42[5];
-  typedef gameswf::RefCounted::Self *_g4_t_v43;
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (4u + sizeof(_g4_t_v23)) > _g4_s0 ? (4u + sizeof(_g4_t_v23)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v24)) > _g4_s1 ? (8u + sizeof(_g4_t_v24)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v25)) > _g4_s2 ? (12u + sizeof(_g4_t_v25)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v26)) > _g4_s3 ? (16u + sizeof(_g4_t_v26)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v27)) > _g4_s4 ? (20u + sizeof(_g4_t_v27)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v28)) > _g4_s5 ? (24u + sizeof(_g4_t_v28)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v29)) > _g4_s6 ? (28u + sizeof(_g4_t_v29)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v30)) > _g4_s7 ? (32u + sizeof(_g4_t_v30)) : _g4_s7,
-    _g4_s9 = (36u + sizeof(_g4_t_v31)) > _g4_s8 ? (36u + sizeof(_g4_t_v31)) : _g4_s8,
-    _g4_s10 = (40u + sizeof(_g4_t_v32)) > _g4_s9 ? (40u + sizeof(_g4_t_v32)) : _g4_s9,
-    _g4_s11 = (44u + sizeof(_g4_t_v33)) > _g4_s10 ? (44u + sizeof(_g4_t_v33)) : _g4_s10,
-    _g4_s12 = (48u + sizeof(_g4_t_ChardefLibrary)) > _g4_s11 ? (48u + sizeof(_g4_t_ChardefLibrary)) : _g4_s11,
-    _g4_s13 = (52u + sizeof(_g4_t_v35)) > _g4_s12 ? (52u + sizeof(_g4_t_v35)) : _g4_s12,
-    _g4_s14 = (56u + sizeof(_g4_t_v36)) > _g4_s13 ? (56u + sizeof(_g4_t_v36)) : _g4_s13,
-    _g4_s15 = (64u + sizeof(_g4_t_v37)) > _g4_s14 ? (64u + sizeof(_g4_t_v37)) : _g4_s14,
-    _g4_s16 = (80u + sizeof(_g4_t_v38)) > _g4_s15 ? (80u + sizeof(_g4_t_v38)) : _g4_s15,
-    _g4_s17 = (96u + sizeof(_g4_t_v39)) > _g4_s16 ? (96u + sizeof(_g4_t_v39)) : _g4_s16,
-    _g4_s18 = (100u + sizeof(_g4_t_v40)) > _g4_s17 ? (100u + sizeof(_g4_t_v40)) : _g4_s17,
-    _g4_s19 = (104u + sizeof(_g4_t_v41)) > _g4_s18 ? (104u + sizeof(_g4_t_v41)) : _g4_s18,
-    _g4_s20 = (124u + sizeof(_g4_t_v42)) > _g4_s19 ? (124u + sizeof(_g4_t_v42)) : _g4_s19,
-    _g4_s21 = (144u + sizeof(_g4_t_v43)) > _g4_s20 ? (144u + sizeof(_g4_t_v43)) : _g4_s20
+  char *v31;
+  int v32;
+  unsigned int v33;
+  char *ChardefLibrary;
+  gameswf::String::Self *v35;
+  char *v36;
+  gameswf::RefCounted::Self *v37[4];
+  struct alignas(4) LocalString {
+    uint32_t data[4];
+    unsigned int flags;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s21];
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 4u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 8u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 12u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 16u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 20u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 24u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 28u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 32u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 36u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 40u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 44u);
-  _g4_t_ChardefLibrary &ChardefLibrary = *reinterpret_cast<_g4_t_ChardefLibrary *>(_g4_sf + 48u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 52u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 56u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 64u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 80u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 96u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 100u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 104u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 124u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 144u);
+  LocalString v38_str;
+  uint32_t v41[5];
+  uint32_t v42[5];
+  gameswf::RefCounted::Self *v43;
 
   if ( gameswf::s_use_cached_movie_def != 0 )
   {
-    sub_776320((gameswf::String::Self *)v38, a2);
+    sub_776320((gameswf::String::Self *)&v38_str, a2);
     ChardefLibrary = gameswf::Player::getChardefLibrary(self);
     v2 = *(uint32_t *)ChardefLibrary;
     if ( *(uint32_t *)ChardefLibrary == 0 )
       goto LABEL_6;
-    v33 = v39;
-    v3 = (int)(v39 << 9) >> 9;
-    if ( (uint8_t *)(v39 & 0x7FFFFF) == ((uint8_t *)(uintptr_t)0x7FFFFF) )
+    v33 = v38_str.flags;
+    v3 = (int)(v38_str.flags << 9) >> 9;
+    if ( (uint8_t *)(v38_str.flags & 0x7FFFFF) == ((uint8_t *)(uintptr_t)0x7FFFFF) )
     {
-      if ( LOBYTE(v38[0]) == 0xFF )
+      if ( LOBYTE(v38_str.data[0]) == 0xFF )
       {
-        v18 = (char *)v38[3];
-        v19 = v38[1] - 1;
+        v18 = (char *)v38_str.data[3];
+        v19 = v38_str.data[1] - 1;
       }
       else
       {
-        v18 = (char *)v38 + 1;
-        v19 = SLOBYTE(v38[0]) - 1;
+        v18 = (char *)v38_str.data + 1;
+        v19 = SLOBYTE(v38_str.data[0]) - 1;
       }
       v3 = 5381;
       v20 = 5381;
@@ -1082,7 +1030,7 @@ pthread_mutex_t ** gameswf::Player::createMovie(gameswf::Player::Self *self, gam
         v20 = v20 << 9 >> 9;
         v3 = v20;
       }
-      v39 = v20 & 0x7FFFFF | v39 & 0xFF800000;
+      v38_str.flags = v20 & 0x7FFFFF | v38_str.flags & 0xFF800000;
       v2 = *(uint32_t *)ChardefLibrary;
     }
     v35 = *(gameswf::String::Self **)(v2 + 4);
@@ -1094,17 +1042,17 @@ pthread_mutex_t ** gameswf::Player::createMovie(gameswf::Player::Self *self, gam
     v7 = *(uint32_t *)(v2 + v5 + 12);
     if ( v4 != (v7 & (unsigned int)(uintptr_t)(v35)) )
       goto LABEL_6;
-    v36 = (char *)v38 + 1;
+    v36 = (char *)v38_str.data + 1;
     v15 = ChardefLibrary;
     while ( 1 )
     {
       if ( v7 == v3 )
       {
-        if ( v38 == v6 + 2 )
+        if ( v38_str.data == v6 + 2 )
           break;
-        v16 = (char *)v38 + 1;
-        if ( LOBYTE(v38[0]) == 0xFF )
-          v16 = (char *)v38[3];
+        v16 = (char *)v38_str.data + 1;
+        if ( LOBYTE(v38_str.data[0]) == 0xFF )
+          v16 = (char *)v38_str.data[3];
         v33 = (unsigned int)(uintptr_t)(v16);
         v35 = *((uint8_t *)v6 + 8) == 0xFF ? (gameswf::String::Self *)v6[5] : (gameswf::String::Self *)((char *)v6 + 9);
         v31 = v15;
@@ -1132,11 +1080,11 @@ pthread_mutex_t ** gameswf::Player::createMovie(gameswf::Player::Self *self, gam
 LABEL_6:
       v8 = nullptr;
     }
-    sub_59CE50((int)(uintptr_t)(v38));
+    sub_59CE50((int)(uintptr_t)(&v38_str));
     if ( v8 != nullptr )
     {
       v9 = nullptr;
-      v10 = G4_VCALL<int>(v8, 8, 14, v24, v25, v26, v27, v28, v29, v30, v31, v32, v33, ChardefLibrary, v35, v36, v38, v37[0], v37[1], v37[2], v37[3], v38[0], v38[1], v38[2], v38[3], v39, v40, v41[0], v41[1], v41[2], v41[3], v41[4], v42[0], v42[1], v42[2], v42[3], v42[4]);
+      v10 = G4_VCALL<int>(v8, 8, 14);
       v43 = v8;
       if ( v10 != 0 )
         v9 = v8;
@@ -1194,7 +1142,7 @@ LABEL_6:
   else
   {
     v13 = nullptr;
-    gameswf::logError((gameswf::Self *)"error: no host interface; can't create movie,\n", v23);
+    gameswf::logError((gameswf::Self *)"error: no host interface; can't create movie,\n");
   }
   return v13;
 }

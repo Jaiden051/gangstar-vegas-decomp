@@ -50,63 +50,26 @@ void gameswf::BufferedRenderer::Construct(gameswf::BufferedRenderer::Self *self,
   int v40;
   bool v41; // cc
   void *v42;
-  typedef int _g4_t_v43;
-  typedef int _g4_t_v44;
-  typedef int _g4_t_v45;
-  typedef volatile int32_t *_g4_t_v46;
-  typedef volatile int32_t *_g4_t_v47;
-  typedef volatile int32_t *_g4_t_v48;
-  typedef gameswf::BufferedRenderer::Self *_g4_t_v49;
-  typedef glitch::video::IVideoDriver::Self *_g4_t_v50;
-  typedef void *_g4_t_v51;
-  typedef int _g4_t_v52[4];
-  typedef uint32_t _g4_t_v53[6];
-  typedef char _g4_t_v54;
-  typedef char _g4_t_v55;
-  typedef uint32_t _g4_t_v56[4];
-  typedef char _g4_t_v57;
-  typedef char _g4_t_v58;
-  typedef gameswf::BufferedRenderer::Self **_g4_t_v59;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v43)) > _g4_s0 ? (0u + sizeof(_g4_t_v43)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v44)) > _g4_s1 ? (0u + sizeof(_g4_t_v44)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_v45)) > _g4_s2 ? (0u + sizeof(_g4_t_v45)) : _g4_s2,
-    _g4_s4 = (4u + sizeof(_g4_t_v46)) > _g4_s3 ? (4u + sizeof(_g4_t_v46)) : _g4_s3,
-    _g4_s5 = (4u + sizeof(_g4_t_v47)) > _g4_s4 ? (4u + sizeof(_g4_t_v47)) : _g4_s4,
-    _g4_s6 = (4u + sizeof(_g4_t_v48)) > _g4_s5 ? (4u + sizeof(_g4_t_v48)) : _g4_s5,
-    _g4_s7 = (8u + sizeof(_g4_t_v49)) > _g4_s6 ? (8u + sizeof(_g4_t_v49)) : _g4_s6,
-    _g4_s8 = (12u + sizeof(_g4_t_v50)) > _g4_s7 ? (12u + sizeof(_g4_t_v50)) : _g4_s7,
-    _g4_s9 = (12u + sizeof(_g4_t_v51)) > _g4_s8 ? (12u + sizeof(_g4_t_v51)) : _g4_s8,
-    _g4_s10 = (16u + sizeof(_g4_t_v52)) > _g4_s9 ? (16u + sizeof(_g4_t_v52)) : _g4_s9,
-    _g4_s11 = (32u + sizeof(_g4_t_v53)) > _g4_s10 ? (32u + sizeof(_g4_t_v53)) : _g4_s10,
-    _g4_s12 = (56u + sizeof(_g4_t_v54)) > _g4_s11 ? (56u + sizeof(_g4_t_v54)) : _g4_s11,
-    _g4_s13 = (57u + sizeof(_g4_t_v55)) > _g4_s12 ? (57u + sizeof(_g4_t_v55)) : _g4_s12,
-    _g4_s14 = (60u + sizeof(_g4_t_v56)) > _g4_s13 ? (60u + sizeof(_g4_t_v56)) : _g4_s13,
-    _g4_s15 = (76u + sizeof(_g4_t_v57)) > _g4_s14 ? (76u + sizeof(_g4_t_v57)) : _g4_s14,
-    _g4_s16 = (77u + sizeof(_g4_t_v58)) > _g4_s15 ? (77u + sizeof(_g4_t_v58)) : _g4_s15,
-    _g4_s17 = (88u + sizeof(_g4_t_v59)) > _g4_s16 ? (88u + sizeof(_g4_t_v59)) : _g4_s16
+  struct alignas(4) LocalSBufferDesc {
+    uint32_t words[4];
+    char b16;
+    char b17;
+    uint8_t pad[2];
   };
-  alignas(16) uint8_t _g4_sf[_g4_s17];
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 0u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 0u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 0u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 4u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 4u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 4u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 8u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 12u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 12u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 16u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 32u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 56u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 57u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 60u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 76u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 77u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 88u);
+  int v43;
+  int v44;
+  int v45;
+  volatile int32_t *v46;
+  volatile int32_t *v47;
+  volatile int32_t *v48;
+  gameswf::BufferedRenderer::Self *v49;
+  glitch::video::IVideoDriver::Self *v50;
+  void *v51;
+  int v52[4];
+  uint32_t sret2[2];
+  LocalSBufferDesc bufDesc1;
+  LocalSBufferDesc bufDesc2;
 
-  v59 = &self;
   v2 = self;
   v50 = a2;
   *(uint32_t *)self = 0;
@@ -238,20 +201,20 @@ LABEL_13:
   *((uint32_t *)v49 + 369) = 0;
   if ( v50 != nullptr )
   {
-    v53[2] = 0;
-    v53[3] = 4;
-    v53[4] = 0;
-    v53[5] = 0;
-    v54 = 1;
-    v55 = 1;
+    bufDesc1.words[0] = 0;
+    bufDesc1.words[1] = 4;
+    bufDesc1.words[2] = 0;
+    bufDesc1.words[3] = 0;
+    bufDesc1.b16 = 1;
+    bufDesc1.b17 = 1;
     v14 = *(uint32_t *)v50;
-    v56[0] = 1;
-    v56[1] = 4;
-    v56[2] = 0;
-    v56[3] = 0;
-    v57 = 1;
-    v58 = 1;
-    (*(void (**)(int *, glitch::video::IVideoDriver::Self *, uint32_t *))(v14 + 88))(v52, v50, &v53[2]);
+    bufDesc2.words[0] = 1;
+    bufDesc2.words[1] = 4;
+    bufDesc2.words[2] = 0;
+    bufDesc2.words[3] = 0;
+    bufDesc2.b16 = 1;
+    bufDesc2.b17 = 1;
+    (*(void (**)(int *, glitch::video::IVideoDriver::Self *, uint32_t *))(v14 + 88))(v52, v50, bufDesc1.words);
     v15 = v52[0];
     if ( v52[0] != 0 )
       __sync_add_and_fetch((volatile int32_t *)(v52[0] + 4), 1u);
@@ -268,10 +231,10 @@ LABEL_13:
       G4_VCALL<void>(v17, 8);
       G4_VCALL<void>(v17, 4);
     }
-    (*(void (**)(uint32_t *, glitch::video::IVideoDriver::Self *, uint32_t *))(*(uint32_t *)v50 + 88))(v53, v50, v56);
-    v18 = v53[0];
-    if ( v53[0] != 0 )
-      __sync_add_and_fetch((volatile int32_t *)(v53[0] + 4), 1u);
+    (*(void (**)(uint32_t *, glitch::video::IVideoDriver::Self *, uint32_t *))(*(uint32_t *)v50 + 88))(sret2, v50, bufDesc2.words);
+    v18 = sret2[0];
+    if ( sret2[0] != 0 )
+      __sync_add_and_fetch((volatile int32_t *)(sret2[0] + 4), 1u);
     v19 = *((volatile int32_t **)v49 + 7);
     *((uint32_t *)v49 + 7) = v18;
     if ( v19 != nullptr && __sync_fetch_and_add(v19 + 1, 0xFFFFFFFF) == 1 )
@@ -279,8 +242,8 @@ LABEL_13:
       G4_VCALL<void>(v19, 8);
       G4_VCALL<void>(v19, 4);
     }
-    v20 = v53[0];
-    if ( v53[0] != 0 && __sync_fetch_and_add((volatile int32_t *)(v53[0] + 4), 0xFFFFFFFF) == 1 )
+    v20 = sret2[0];
+    if ( sret2[0] != 0 && __sync_fetch_and_add((volatile int32_t *)(sret2[0] + 4), 0xFFFFFFFF) == 1 )
     {
       G4_VCALL<void>(v20, 8);
       G4_VCALL<void>(v20, 4);

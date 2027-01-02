@@ -330,16 +330,8 @@ int gameswf::File::copyBytes(gameswf::File::Self *self, gameswf::File::Self *a2,
   int v5;
   int v6;
   int v7;
-  typedef gameswf::File::Self *_g4_t_v9;
-  typedef uint8_t _g4_t_v10[4108];
-  enum : size_t {
-    _g4_s0 = 4192u,
-    _g4_s1 = (12u + sizeof(_g4_t_v9)) > _g4_s0 ? (12u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v10)) > _g4_s1 ? (16u + sizeof(_g4_t_v10)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 16u);
+  gameswf::File::Self *v9;
+  alignas(4) uint8_t v10[4108];
 
   if ( a3 != 0 )
   {

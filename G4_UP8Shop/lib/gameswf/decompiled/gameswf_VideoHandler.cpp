@@ -217,34 +217,13 @@ int gameswf::VideoHandler::createBitmaps(gameswf::VideoHandler::Self *self)
   void *v15;
   char *v16;
   int v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef char *_g4_t_v23;
-  typedef const char *_g4_t_v24;
-  typedef char _g4_t_s[60];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_v18)) > _g4_s0 ? (12u + sizeof(_g4_t_v18)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v19)) > _g4_s1 ? (12u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v20)) > _g4_s2 ? (12u + sizeof(_g4_t_v20)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v21)) > _g4_s3 ? (16u + sizeof(_g4_t_v21)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v22)) > _g4_s4 ? (20u + sizeof(_g4_t_v22)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v23)) > _g4_s5 ? (24u + sizeof(_g4_t_v23)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v24)) > _g4_s6 ? (28u + sizeof(_g4_t_v24)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_s)) > _g4_s7 ? (32u + sizeof(_g4_t_s)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 12u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 12u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 16u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 20u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 24u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 28u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 32u);
+  int v18;
+  int v19;
+  int v20;
+  int v22;
+  char *v23;
+  const char *v24;
+  alignas(4) char s[60];
 
   result = gameswf::s_videoBufferSize;
   if ( (int)gameswf::s_videoBufferSize > 0 )
@@ -267,7 +246,7 @@ int gameswf::VideoHandler::createBitmaps(gameswf::VideoHandler::Self *self)
                              s,
                              (int)(uintptr_t)(v24),
                              v18,
-                             v21,
+                             0,
                              v22,
                              (int)(uintptr_t)(v23),
                              (int)(uintptr_t)(v24),
@@ -309,7 +288,7 @@ int gameswf::VideoHandler::createBitmaps(gameswf::VideoHandler::Self *self)
                s,
                (int)(uintptr_t)("VideoCb"),
                v19,
-               v21,
+               0,
                v22,
                (int)(uintptr_t)(v23),
                (int)(uintptr_t)(v24),
@@ -351,7 +330,7 @@ int gameswf::VideoHandler::createBitmaps(gameswf::VideoHandler::Self *self)
                 s,
                 (int)(uintptr_t)("VideoCr"),
                 v20,
-                v21,
+                0,
                 v22,
                 (int)(uintptr_t)(v23),
                 (int)(uintptr_t)(v24),

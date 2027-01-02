@@ -1433,901 +1433,347 @@ void gameswf::AS3Function::execute(long double nan_arg, gameswf::AS3Function::Se
   char v358;
   int v359;
   gameswf::ASObject::Self *v360;
-  typedef gameswf::Player::Self *_g4_t_v361;
-  typedef unsigned int *_g4_t_v362;
-  typedef const uint8_t *_g4_t_v363;
-  typedef const uint8_t *_g4_t_v364;
-  typedef const uint8_t *_g4_t_v365;
-  typedef const uint8_t *_g4_t_v366;
-  typedef const uint8_t *_g4_t_v367;
-  typedef const uint8_t *_g4_t_v368;
-  typedef const uint8_t *_g4_t_v369;
-  typedef gameswf::RefCounted::Self *_g4_t_v370;
-  typedef gameswf::RefCounted::Self *_g4_t_v371;
-  typedef gameswf::RefCounted::Self *_g4_t_v372;
-  typedef gameswf::RefCounted::Self *_g4_t_v373;
-  typedef gameswf::RefCounted::Self *_g4_t_v374;
-  typedef gameswf::RefCounted::Self *_g4_t_v375;
-  typedef gameswf::RefCounted::Self *_g4_t_v376;
-  typedef gameswf::RefCounted::Self *_g4_t_v377;
-  typedef gameswf::RefCounted::Self *_g4_t_v378;
-  typedef gameswf::RefCounted::Self *_g4_t_v379;
-  typedef gameswf::RefCounted::Self *_g4_t_v380;
-  typedef gameswf::RefCounted::Self *_g4_t_v381;
-  typedef gameswf::RefCounted::Self *_g4_t_v382;
-  typedef gameswf::RefCounted::Self *_g4_t_v383;
-  typedef gameswf::RefCounted::Self *_g4_t_v384;
-  typedef gameswf::RefCounted::Self *_g4_t_v385;
-  typedef gameswf::RefCounted::Self *_g4_t_v386;
-  typedef gameswf::RefCounted::Self *_g4_t_v387;
-  typedef gameswf::RefCounted::Self *_g4_t_v388;
-  typedef gameswf::RefCounted::Self *_g4_t_v389;
-  typedef gameswf::RefCounted::Self *_g4_t_v390;
-  typedef gameswf::RefCounted::Self *_g4_t_v391;
-  typedef gameswf::RefCounted::Self *_g4_t_v392;
-  typedef gameswf::RefCounted::Self *_g4_t_v393;
-  typedef gameswf::RefCounted::Self *_g4_t_v394;
-  typedef gameswf::RefCounted::Self *_g4_t_v395;
-  typedef gameswf::RefCounted::Self *_g4_t_v396;
-  typedef gameswf::RefCounted::Self *_g4_t_v397;
-  typedef gameswf::RefCounted::Self *_g4_t_v398;
-  typedef gameswf::RefCounted::Self *_g4_t_v399;
-  typedef gameswf::RefCounted::Self *_g4_t_v400;
-  typedef gameswf::RefCounted::Self *_g4_t_v401;
-  typedef gameswf::RefCounted::Self *_g4_t_v402;
-  typedef gameswf::RefCounted::Self *_g4_t_v403;
-  typedef gameswf::RefCounted::Self *_g4_t_v404;
-  typedef gameswf::RefCounted::Self *_g4_t_v405;
-  typedef gameswf::RefCounted::Self *_g4_t_v406;
-  typedef gameswf::RefCounted::Self *_g4_t_v407;
-  typedef gameswf::RefCounted::Self *_g4_t_v408;
-  typedef gameswf::RefCounted::Self *_g4_t_v409;
-  typedef gameswf::RefCounted::Self *_g4_t_v410;
-  typedef gameswf::RefCounted::Self *_g4_t_v411;
-  typedef gameswf::RefCounted::Self *_g4_t_v412;
-  typedef char _g4_t_v413;
-  typedef gameswf::RefCounted::Self *_g4_t_v414;
-  typedef gameswf::RefCounted::Self *_g4_t_v415;
-  typedef gameswf::RefCounted::Self *_g4_t_v416;
-  typedef gameswf::RefCounted::Self *_g4_t_v417;
-  typedef gameswf::RefCounted::Self *_g4_t_v418;
-  typedef gameswf::RefCounted::Self *_g4_t_v419;
-  typedef gameswf::RefCounted::Self *_g4_t_v420;
-  typedef gameswf::RefCounted::Self *_g4_t_v421;
-  typedef gameswf::RefCounted::Self *_g4_t_v422;
-  typedef gameswf::RefCounted::Self *_g4_t_v423;
-  typedef gameswf::RefCounted::Self *_g4_t_v424;
-  typedef gameswf::RefCounted::Self *_g4_t_v425;
-  typedef gameswf::RefCounted::Self *_g4_t_v426;
-  typedef char _g4_t_v427;
-  typedef char _g4_t_v428;
-  typedef char _g4_t_v429;
-  typedef char _g4_t_v430;
-  typedef char _g4_t_v431;
-  typedef char _g4_t_v432;
-  typedef gameswf::RefCounted::Self *_g4_t_v433;
-  typedef gameswf::RefCounted::Self *_g4_t_v434;
-  typedef gameswf::RefCounted::Self *_g4_t_v435;
-  typedef gameswf::RefCounted::Self *_g4_t_v436;
-  typedef gameswf::RefCounted::Self *_g4_t_v437;
-  typedef char _g4_t_v438;
-  typedef gameswf::RefCounted::Self *_g4_t_v439;
-  typedef gameswf::RefCounted::Self *_g4_t_v440;
-  typedef gameswf::RefCounted::Self *_g4_t_v441;
-  typedef gameswf::Self *_g4_t_v442;
-  typedef gameswf::Self *_g4_t_v443;
-  typedef int _g4_t_v444;
-  typedef int _g4_t_v445;
-  typedef int _g4_t_v446;
-  typedef int _g4_t_v447;
-  typedef gameswf::RefCounted::Self *_g4_t_v448;
-  typedef int _g4_t_v449;
-  typedef int _g4_t_v450;
-  typedef gameswf::Self **_g4_t_v451;
-  typedef gameswf::RefCounted::Self *_g4_t_v452;
-  typedef int _g4_t_v453;
-  typedef int _g4_t_v454;
-  typedef int _g4_t_v455;
-  typedef gameswf::RefCounted::Self *_g4_t_v456;
-  typedef int _g4_t_v457;
-  typedef const gameswf::String::Self *_g4_t_v458;
-  typedef gameswf::RefCounted::Self *_g4_t_v459;
-  typedef uint8_t _g4_t_v460;
-  typedef int _g4_t_v461;
-  typedef int _g4_t_v462;
-  typedef int _g4_t_v463;
-  typedef int _g4_t_v464;
-  typedef int _g4_t_v465;
-  typedef int _g4_t_v466;
-  typedef int _g4_t_v467;
-  typedef gameswf::RefCounted::Self *_g4_t_v468;
-  typedef char _g4_t_v469;
-  typedef int _g4_t_v470;
-  typedef uint8_t _g4_t_v471;
-  typedef uint8_t _g4_t_v472;
-  typedef uint8_t _g4_t_v473;
-  typedef uint8_t _g4_t_v474;
-  typedef uint8_t _g4_t_v475;
-  typedef uint8_t _g4_t_v476;
-  typedef uint8_t _g4_t_v477;
-  typedef uint8_t _g4_t_v478;
-  typedef gameswf::String::Self *_g4_t_VU30;
-  typedef gameswf::String::Self *_g4_t_v480;
-  typedef gameswf::String::Self *_g4_t_v481;
-  typedef gameswf::String::Self *_g4_t_v482;
-  typedef int _g4_t_v483;
-  typedef gameswf::ASValue::Self *_g4_t_v484;
-  typedef gameswf::RefCounted::Self **_g4_t_v485;
-  typedef gameswf::array<gameswf::smart_ptr<gameswf::ASObject::Self>> *_g4_t_v486;
-  typedef gameswf::RefCounted::Self *_g4_t_v487;
-  typedef gameswf::RefCounted::Self *_g4_t_v488;
-  typedef uint8_t _g4_t_v489;
-  typedef uint8_t _g4_t_v490;
-  typedef uint8_t _g4_t_v491;
-  typedef uint8_t _g4_t_v492;
-  typedef uint8_t _g4_t_v493;
-  typedef uint8_t _g4_t_v494;
-  typedef uint8_t _g4_t_v495;
-  typedef uint8_t _g4_t_v496;
-  typedef uint8_t _g4_t_v497;
-  typedef uint8_t _g4_t_v498;
-  typedef uint8_t _g4_t_v499;
-  typedef uint8_t _g4_t_v500;
-  typedef uint8_t _g4_t_v501;
-  typedef uint8_t _g4_t_v502;
-  typedef char _g4_t_v503;
-  typedef int _g4_t_MemberIndex;
-  typedef gameswf::RefCounted::Self *_g4_t_v505;
-  typedef gameswf::RefCounted::Self *_g4_t_v506;
-  typedef gameswf::RefCounted::Self *_g4_t_v507;
-  typedef gameswf::RefCounted::Self *_g4_t_v508;
-  typedef gameswf::RefCounted::Self *_g4_t_v509;
-  typedef gameswf::RefCounted::Self *_g4_t_v510;
-  typedef char _g4_t_v511;
-  typedef gameswf::RefCounted::Self *_g4_t_v512;
-  typedef gameswf::RefCounted::Self *_g4_t_v513;
-  typedef gameswf::RefCounted::Self *_g4_t_v514;
-  typedef gameswf::RefCounted::Self *_g4_t_v515;
-  typedef int _g4_t_v516;
-  typedef char *_g4_t_v517;
-  typedef char *_g4_t_v518;
-  typedef uint8_t _g4_t_v519;
-  typedef uint8_t _g4_t_v520;
-  typedef uint8_t _g4_t_v521;
-  typedef uint8_t _g4_t_v522;
-  typedef uint8_t _g4_t_v523;
-  typedef uint8_t _g4_t_v524;
-  typedef uint8_t _g4_t_v525;
-  typedef gameswf::String::Self *_g4_t_v526;
-  typedef int _g4_t_v527;
-  typedef char *_g4_t_v528;
-  typedef int _g4_t_v529;
-  typedef char *_g4_t_v530;
-  typedef unsigned int *_g4_t_v531;
-  typedef int _g4_t_v532;
-  typedef int _g4_t_v533;
-  typedef char _g4_t_v534;
-  typedef int _g4_t_v535;
-  typedef gameswf::String::Self *_g4_t_v536;
-  typedef uint8_t _g4_t_v537;
-  typedef uint8_t _g4_t_v538;
-  typedef uint8_t _g4_t_v539;
-  typedef uint8_t _g4_t_v540;
-  typedef uint8_t _g4_t_v541;
-  typedef uint8_t _g4_t_v542;
-  typedef uint8_t _g4_t_v543;
-  typedef int _g4_t_v544;
-  typedef gameswf::RefCounted::Self *_g4_t_v545;
-  typedef gameswf::String::Self *_g4_t_v546;
-  typedef int _g4_t_v547;
-  typedef gameswf::Player::Self *_g4_t_v548;
-  typedef int _g4_t_v549;
-  typedef int _g4_t_v550;
-  typedef gameswf::AS3Function::Self *_g4_t_v551;
-  typedef gameswf::RefCounted::Self *_g4_t_v552;
-  typedef gameswf::RefCounted::Self *_g4_t_ExceptionHandlerInfo;
-  typedef gameswf::RefCounted::Self *_g4_t_v554;
-  typedef gameswf::RefCounted::Self *_g4_t_v555;
-  typedef gameswf::RefCounted::Self *_g4_t_v556;
-  typedef int _g4_t_v557;
-  typedef gameswf::RefCounted::Self *_g4_t_v558;
-  typedef gameswf::RefCounted::Self *_g4_t_v559;
-  typedef gameswf::RefCounted::Self *_g4_t_v560;
-  typedef gameswf::RefCounted::Self *_g4_t_v561;
-  typedef gameswf::RefCounted::Self *_g4_t_v562;
-  typedef gameswf::RefCounted::Self *_g4_t_Array;
-  typedef gameswf::RefCounted::Self *_g4_t_v564;
-  typedef gameswf::RefCounted::Self *_g4_t_v565;
-  typedef gameswf::RefCounted::Self *_g4_t_v566;
-  typedef int _g4_t_v567;
-  typedef bool _g4_t_v568;
-  typedef bool _g4_t_v569;
-  typedef gameswf::ASObject::Self *_g4_t_v570;
-  typedef unsigned int _g4_t_v571;
-  typedef int _g4_t_v572;
-  typedef int _g4_t_v573[4];
-  typedef char _g4_t_v574;
-  typedef char _g4_t_v575;
-  typedef uint8_t _g4_t_v576[4];
-  typedef gameswf::RefCounted::Self *_g4_t_v577;
-  typedef uint8_t _g4_t_v578[24];
-  typedef uint8_t _g4_t_v579[4];
-  typedef int _g4_t_v580;
-  typedef uint8_t _g4_t_v581[12];
-  typedef uint8_t _g4_t_v582[4];
-  typedef int _g4_t_v583;
-  typedef uint8_t _g4_t_v584[12];
-  typedef uint8_t _g4_t_v585[12];
-  typedef uint8_t _g4_t_v586[4];
-  typedef int _g4_t_v587;
-  typedef uint8_t _g4_t_v588[12];
-  typedef uint8_t _g4_t_v589[12];
-  typedef uint8_t _g4_t_v590[4];
-  typedef int _g4_t_v591;
-  typedef uint8_t _g4_t_v592[12];
-  typedef uint8_t _g4_t_v593[12];
-  typedef uint8_t _g4_t_v594[12];
-  typedef uint8_t _g4_t_v595[12];
-  typedef uint8_t _g4_t_v596[4];
-  typedef int _g4_t_v597;
-  typedef uint8_t _g4_t_v598[12];
-  typedef uint8_t _g4_t_v599[4];
-  typedef gameswf::RefCounted::Self *_g4_t_v600;
-  typedef uint8_t _g4_t_v601[12];
-  typedef uint8_t _g4_t_v602[4];
-  typedef int _g4_t_v603;
-  typedef uint8_t _g4_t_v604[12];
-  typedef uint8_t _g4_t_v605[4];
-  typedef gameswf::RefCounted::Self *_g4_t_v606;
-  typedef uint8_t _g4_t_v607[12];
-  typedef uint8_t _g4_t_v608[4];
-  typedef gameswf::RefCounted::Self *_g4_t_v609;
-  typedef uint8_t _g4_t_v610[4];
-  typedef gameswf::RefCounted::Self *_g4_t_v611;
-  typedef uint8_t _g4_t_v612[12];
-  typedef uint8_t _g4_t_v613[4];
-  typedef int _g4_t_v614;
-  typedef uint8_t _g4_t_v615[12];
-  typedef char _g4_t_v616;
-  typedef char _g4_t_v617;
-  typedef gameswf::RefCounted::Self *_g4_t_v618;
-  typedef uint8_t _g4_t_v619[12];
-  typedef unsigned int _g4_t_v620;
-  typedef gameswf::ASObject::Self *_g4_t_v621;
-  typedef uint8_t _g4_t_v622[12];
-  typedef uint8_t _g4_t_v623[4];
-  typedef double _g4_t_v624;
-  typedef uint8_t _g4_t_v625[4];
-  typedef double _g4_t_v626 __attribute__((aligned(1)));
-  typedef uint8_t _g4_t_v627[4];
-  typedef double _g4_t_v628;
-  typedef uint8_t _g4_t_v629[12];
-  typedef uint8_t _g4_t_v630[12];
-  typedef uint8_t _g4_t_v631[12];
-  typedef uint8_t _g4_t_v632[12];
-  typedef uint8_t _g4_t_v633[12];
-  typedef uint8_t _g4_t_v634[8];
-  typedef gameswf::Self *_g4_t_v635;
-  typedef int _g4_t_v636;
-  typedef uint8_t _g4_t_v637[8];
-  typedef gameswf::Self *_g4_t_v638;
-  typedef int16_t _g4_t_v639;
-  typedef char _g4_t_v640;
-  typedef char _g4_t_v641;
-  typedef uint8_t _g4_t_v642[8];
-  typedef gameswf::Self *_g4_t_v643;
-  typedef char _g4_t_v644;
-  typedef int _g4_t_v645;
-  typedef char *_g4_t_v646;
-  typedef gameswf::Self *_g4_t_v647;
-  typedef int16_t _g4_t_v648;
-  typedef char _g4_t_v649;
-  typedef char _g4_t_v650;
-  typedef char _g4_t_v651[52];
-  typedef gameswf::AS3Function::Self **_g4_t_v652;
-  enum : size_t {
-    _g4_s0 = 1120u,
-    _g4_s1 = (0u + sizeof(_g4_t_v361)) > _g4_s0 ? (0u + sizeof(_g4_t_v361)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v362)) > _g4_s1 ? (4u + sizeof(_g4_t_v362)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v363)) > _g4_s2 ? (4u + sizeof(_g4_t_v363)) : _g4_s2,
-    _g4_s4 = (4u + sizeof(_g4_t_v364)) > _g4_s3 ? (4u + sizeof(_g4_t_v364)) : _g4_s3,
-    _g4_s5 = (4u + sizeof(_g4_t_v365)) > _g4_s4 ? (4u + sizeof(_g4_t_v365)) : _g4_s4,
-    _g4_s6 = (4u + sizeof(_g4_t_v366)) > _g4_s5 ? (4u + sizeof(_g4_t_v366)) : _g4_s5,
-    _g4_s7 = (4u + sizeof(_g4_t_v367)) > _g4_s6 ? (4u + sizeof(_g4_t_v367)) : _g4_s6,
-    _g4_s8 = (4u + sizeof(_g4_t_v368)) > _g4_s7 ? (4u + sizeof(_g4_t_v368)) : _g4_s7,
-    _g4_s9 = (4u + sizeof(_g4_t_v369)) > _g4_s8 ? (4u + sizeof(_g4_t_v369)) : _g4_s8,
-    _g4_s10 = (40u + sizeof(_g4_t_v370)) > _g4_s9 ? (40u + sizeof(_g4_t_v370)) : _g4_s9,
-    _g4_s11 = (52u + sizeof(_g4_t_v371)) > _g4_s10 ? (52u + sizeof(_g4_t_v371)) : _g4_s10,
-    _g4_s12 = (52u + sizeof(_g4_t_v372)) > _g4_s11 ? (52u + sizeof(_g4_t_v372)) : _g4_s11,
-    _g4_s13 = (52u + sizeof(_g4_t_v373)) > _g4_s12 ? (52u + sizeof(_g4_t_v373)) : _g4_s12,
-    _g4_s14 = (52u + sizeof(_g4_t_v374)) > _g4_s13 ? (52u + sizeof(_g4_t_v374)) : _g4_s13,
-    _g4_s15 = (52u + sizeof(_g4_t_v375)) > _g4_s14 ? (52u + sizeof(_g4_t_v375)) : _g4_s14,
-    _g4_s16 = (52u + sizeof(_g4_t_v376)) > _g4_s15 ? (52u + sizeof(_g4_t_v376)) : _g4_s15,
-    _g4_s17 = (52u + sizeof(_g4_t_v377)) > _g4_s16 ? (52u + sizeof(_g4_t_v377)) : _g4_s16,
-    _g4_s18 = (52u + sizeof(_g4_t_v378)) > _g4_s17 ? (52u + sizeof(_g4_t_v378)) : _g4_s17,
-    _g4_s19 = (52u + sizeof(_g4_t_v379)) > _g4_s18 ? (52u + sizeof(_g4_t_v379)) : _g4_s18,
-    _g4_s20 = (52u + sizeof(_g4_t_v380)) > _g4_s19 ? (52u + sizeof(_g4_t_v380)) : _g4_s19,
-    _g4_s21 = (52u + sizeof(_g4_t_v381)) > _g4_s20 ? (52u + sizeof(_g4_t_v381)) : _g4_s20,
-    _g4_s22 = (52u + sizeof(_g4_t_v382)) > _g4_s21 ? (52u + sizeof(_g4_t_v382)) : _g4_s21,
-    _g4_s23 = (52u + sizeof(_g4_t_v383)) > _g4_s22 ? (52u + sizeof(_g4_t_v383)) : _g4_s22,
-    _g4_s24 = (52u + sizeof(_g4_t_v384)) > _g4_s23 ? (52u + sizeof(_g4_t_v384)) : _g4_s23,
-    _g4_s25 = (52u + sizeof(_g4_t_v385)) > _g4_s24 ? (52u + sizeof(_g4_t_v385)) : _g4_s24,
-    _g4_s26 = (52u + sizeof(_g4_t_v386)) > _g4_s25 ? (52u + sizeof(_g4_t_v386)) : _g4_s25,
-    _g4_s27 = (52u + sizeof(_g4_t_v387)) > _g4_s26 ? (52u + sizeof(_g4_t_v387)) : _g4_s26,
-    _g4_s28 = (52u + sizeof(_g4_t_v388)) > _g4_s27 ? (52u + sizeof(_g4_t_v388)) : _g4_s27,
-    _g4_s29 = (52u + sizeof(_g4_t_v389)) > _g4_s28 ? (52u + sizeof(_g4_t_v389)) : _g4_s28,
-    _g4_s30 = (52u + sizeof(_g4_t_v390)) > _g4_s29 ? (52u + sizeof(_g4_t_v390)) : _g4_s29,
-    _g4_s31 = (52u + sizeof(_g4_t_v391)) > _g4_s30 ? (52u + sizeof(_g4_t_v391)) : _g4_s30,
-    _g4_s32 = (52u + sizeof(_g4_t_v392)) > _g4_s31 ? (52u + sizeof(_g4_t_v392)) : _g4_s31,
-    _g4_s33 = (52u + sizeof(_g4_t_v393)) > _g4_s32 ? (52u + sizeof(_g4_t_v393)) : _g4_s32,
-    _g4_s34 = (52u + sizeof(_g4_t_v394)) > _g4_s33 ? (52u + sizeof(_g4_t_v394)) : _g4_s33,
-    _g4_s35 = (52u + sizeof(_g4_t_v395)) > _g4_s34 ? (52u + sizeof(_g4_t_v395)) : _g4_s34,
-    _g4_s36 = (52u + sizeof(_g4_t_v396)) > _g4_s35 ? (52u + sizeof(_g4_t_v396)) : _g4_s35,
-    _g4_s37 = (52u + sizeof(_g4_t_v397)) > _g4_s36 ? (52u + sizeof(_g4_t_v397)) : _g4_s36,
-    _g4_s38 = (52u + sizeof(_g4_t_v398)) > _g4_s37 ? (52u + sizeof(_g4_t_v398)) : _g4_s37,
-    _g4_s39 = (52u + sizeof(_g4_t_v399)) > _g4_s38 ? (52u + sizeof(_g4_t_v399)) : _g4_s38,
-    _g4_s40 = (52u + sizeof(_g4_t_v400)) > _g4_s39 ? (52u + sizeof(_g4_t_v400)) : _g4_s39,
-    _g4_s41 = (52u + sizeof(_g4_t_v401)) > _g4_s40 ? (52u + sizeof(_g4_t_v401)) : _g4_s40,
-    _g4_s42 = (52u + sizeof(_g4_t_v402)) > _g4_s41 ? (52u + sizeof(_g4_t_v402)) : _g4_s41,
-    _g4_s43 = (52u + sizeof(_g4_t_v403)) > _g4_s42 ? (52u + sizeof(_g4_t_v403)) : _g4_s42,
-    _g4_s44 = (52u + sizeof(_g4_t_v404)) > _g4_s43 ? (52u + sizeof(_g4_t_v404)) : _g4_s43,
-    _g4_s45 = (52u + sizeof(_g4_t_v405)) > _g4_s44 ? (52u + sizeof(_g4_t_v405)) : _g4_s44,
-    _g4_s46 = (52u + sizeof(_g4_t_v406)) > _g4_s45 ? (52u + sizeof(_g4_t_v406)) : _g4_s45,
-    _g4_s47 = (52u + sizeof(_g4_t_v407)) > _g4_s46 ? (52u + sizeof(_g4_t_v407)) : _g4_s46,
-    _g4_s48 = (52u + sizeof(_g4_t_v408)) > _g4_s47 ? (52u + sizeof(_g4_t_v408)) : _g4_s47,
-    _g4_s49 = (52u + sizeof(_g4_t_v409)) > _g4_s48 ? (52u + sizeof(_g4_t_v409)) : _g4_s48,
-    _g4_s50 = (52u + sizeof(_g4_t_v410)) > _g4_s49 ? (52u + sizeof(_g4_t_v410)) : _g4_s49,
-    _g4_s51 = (52u + sizeof(_g4_t_v411)) > _g4_s50 ? (52u + sizeof(_g4_t_v411)) : _g4_s50,
-    _g4_s52 = (52u + sizeof(_g4_t_v412)) > _g4_s51 ? (52u + sizeof(_g4_t_v412)) : _g4_s51,
-    _g4_s53 = (52u + sizeof(_g4_t_v413)) > _g4_s52 ? (52u + sizeof(_g4_t_v413)) : _g4_s52,
-    _g4_s54 = (52u + sizeof(_g4_t_v414)) > _g4_s53 ? (52u + sizeof(_g4_t_v414)) : _g4_s53,
-    _g4_s55 = (52u + sizeof(_g4_t_v415)) > _g4_s54 ? (52u + sizeof(_g4_t_v415)) : _g4_s54,
-    _g4_s56 = (52u + sizeof(_g4_t_v416)) > _g4_s55 ? (52u + sizeof(_g4_t_v416)) : _g4_s55,
-    _g4_s57 = (52u + sizeof(_g4_t_v417)) > _g4_s56 ? (52u + sizeof(_g4_t_v417)) : _g4_s56,
-    _g4_s58 = (52u + sizeof(_g4_t_v418)) > _g4_s57 ? (52u + sizeof(_g4_t_v418)) : _g4_s57,
-    _g4_s59 = (52u + sizeof(_g4_t_v419)) > _g4_s58 ? (52u + sizeof(_g4_t_v419)) : _g4_s58,
-    _g4_s60 = (52u + sizeof(_g4_t_v420)) > _g4_s59 ? (52u + sizeof(_g4_t_v420)) : _g4_s59,
-    _g4_s61 = (52u + sizeof(_g4_t_v421)) > _g4_s60 ? (52u + sizeof(_g4_t_v421)) : _g4_s60,
-    _g4_s62 = (52u + sizeof(_g4_t_v422)) > _g4_s61 ? (52u + sizeof(_g4_t_v422)) : _g4_s61,
-    _g4_s63 = (52u + sizeof(_g4_t_v423)) > _g4_s62 ? (52u + sizeof(_g4_t_v423)) : _g4_s62,
-    _g4_s64 = (52u + sizeof(_g4_t_v424)) > _g4_s63 ? (52u + sizeof(_g4_t_v424)) : _g4_s63,
-    _g4_s65 = (52u + sizeof(_g4_t_v425)) > _g4_s64 ? (52u + sizeof(_g4_t_v425)) : _g4_s64,
-    _g4_s66 = (56u + sizeof(_g4_t_v426)) > _g4_s65 ? (56u + sizeof(_g4_t_v426)) : _g4_s65,
-    _g4_s67 = (56u + sizeof(_g4_t_v427)) > _g4_s66 ? (56u + sizeof(_g4_t_v427)) : _g4_s66,
-    _g4_s68 = (56u + sizeof(_g4_t_v428)) > _g4_s67 ? (56u + sizeof(_g4_t_v428)) : _g4_s67,
-    _g4_s69 = (56u + sizeof(_g4_t_v429)) > _g4_s68 ? (56u + sizeof(_g4_t_v429)) : _g4_s68,
-    _g4_s70 = (56u + sizeof(_g4_t_v430)) > _g4_s69 ? (56u + sizeof(_g4_t_v430)) : _g4_s69,
-    _g4_s71 = (56u + sizeof(_g4_t_v431)) > _g4_s70 ? (56u + sizeof(_g4_t_v431)) : _g4_s70,
-    _g4_s72 = (56u + sizeof(_g4_t_v432)) > _g4_s71 ? (56u + sizeof(_g4_t_v432)) : _g4_s71,
-    _g4_s73 = (56u + sizeof(_g4_t_v433)) > _g4_s72 ? (56u + sizeof(_g4_t_v433)) : _g4_s72,
-    _g4_s74 = (56u + sizeof(_g4_t_v434)) > _g4_s73 ? (56u + sizeof(_g4_t_v434)) : _g4_s73,
-    _g4_s75 = (56u + sizeof(_g4_t_v435)) > _g4_s74 ? (56u + sizeof(_g4_t_v435)) : _g4_s74,
-    _g4_s76 = (56u + sizeof(_g4_t_v436)) > _g4_s75 ? (56u + sizeof(_g4_t_v436)) : _g4_s75,
-    _g4_s77 = (56u + sizeof(_g4_t_v437)) > _g4_s76 ? (56u + sizeof(_g4_t_v437)) : _g4_s76,
-    _g4_s78 = (56u + sizeof(_g4_t_v438)) > _g4_s77 ? (56u + sizeof(_g4_t_v438)) : _g4_s77,
-    _g4_s79 = (56u + sizeof(_g4_t_v439)) > _g4_s78 ? (56u + sizeof(_g4_t_v439)) : _g4_s78,
-    _g4_s80 = (56u + sizeof(_g4_t_v440)) > _g4_s79 ? (56u + sizeof(_g4_t_v440)) : _g4_s79,
-    _g4_s81 = (56u + sizeof(_g4_t_v441)) > _g4_s80 ? (56u + sizeof(_g4_t_v441)) : _g4_s80,
-    _g4_s82 = (60u + sizeof(_g4_t_v442)) > _g4_s81 ? (60u + sizeof(_g4_t_v442)) : _g4_s81,
-    _g4_s83 = (60u + sizeof(_g4_t_v443)) > _g4_s82 ? (60u + sizeof(_g4_t_v443)) : _g4_s82,
-    _g4_s84 = (60u + sizeof(_g4_t_v444)) > _g4_s83 ? (60u + sizeof(_g4_t_v444)) : _g4_s83,
-    _g4_s85 = (60u + sizeof(_g4_t_v445)) > _g4_s84 ? (60u + sizeof(_g4_t_v445)) : _g4_s84,
-    _g4_s86 = (60u + sizeof(_g4_t_v446)) > _g4_s85 ? (60u + sizeof(_g4_t_v446)) : _g4_s85,
-    _g4_s87 = (60u + sizeof(_g4_t_v447)) > _g4_s86 ? (60u + sizeof(_g4_t_v447)) : _g4_s86,
-    _g4_s88 = (60u + sizeof(_g4_t_v448)) > _g4_s87 ? (60u + sizeof(_g4_t_v448)) : _g4_s87,
-    _g4_s89 = (60u + sizeof(_g4_t_v449)) > _g4_s88 ? (60u + sizeof(_g4_t_v449)) : _g4_s88,
-    _g4_s90 = (60u + sizeof(_g4_t_v450)) > _g4_s89 ? (60u + sizeof(_g4_t_v450)) : _g4_s89,
-    _g4_s91 = (60u + sizeof(_g4_t_v451)) > _g4_s90 ? (60u + sizeof(_g4_t_v451)) : _g4_s90,
-    _g4_s92 = (60u + sizeof(_g4_t_v452)) > _g4_s91 ? (60u + sizeof(_g4_t_v452)) : _g4_s91,
-    _g4_s93 = (60u + sizeof(_g4_t_v453)) > _g4_s92 ? (60u + sizeof(_g4_t_v453)) : _g4_s92,
-    _g4_s94 = (60u + sizeof(_g4_t_v454)) > _g4_s93 ? (60u + sizeof(_g4_t_v454)) : _g4_s93,
-    _g4_s95 = (60u + sizeof(_g4_t_v455)) > _g4_s94 ? (60u + sizeof(_g4_t_v455)) : _g4_s94,
-    _g4_s96 = (60u + sizeof(_g4_t_v456)) > _g4_s95 ? (60u + sizeof(_g4_t_v456)) : _g4_s95,
-    _g4_s97 = (60u + sizeof(_g4_t_v457)) > _g4_s96 ? (60u + sizeof(_g4_t_v457)) : _g4_s96,
-    _g4_s98 = (60u + sizeof(_g4_t_v458)) > _g4_s97 ? (60u + sizeof(_g4_t_v458)) : _g4_s97,
-    _g4_s99 = (60u + sizeof(_g4_t_v459)) > _g4_s98 ? (60u + sizeof(_g4_t_v459)) : _g4_s98,
-    _g4_s100 = (60u + sizeof(_g4_t_v460)) > _g4_s99 ? (60u + sizeof(_g4_t_v460)) : _g4_s99,
-    _g4_s101 = (60u + sizeof(_g4_t_v461)) > _g4_s100 ? (60u + sizeof(_g4_t_v461)) : _g4_s100,
-    _g4_s102 = (60u + sizeof(_g4_t_v462)) > _g4_s101 ? (60u + sizeof(_g4_t_v462)) : _g4_s101,
-    _g4_s103 = (60u + sizeof(_g4_t_v463)) > _g4_s102 ? (60u + sizeof(_g4_t_v463)) : _g4_s102,
-    _g4_s104 = (60u + sizeof(_g4_t_v464)) > _g4_s103 ? (60u + sizeof(_g4_t_v464)) : _g4_s103,
-    _g4_s105 = (60u + sizeof(_g4_t_v465)) > _g4_s104 ? (60u + sizeof(_g4_t_v465)) : _g4_s104,
-    _g4_s106 = (60u + sizeof(_g4_t_v466)) > _g4_s105 ? (60u + sizeof(_g4_t_v466)) : _g4_s105,
-    _g4_s107 = (60u + sizeof(_g4_t_v467)) > _g4_s106 ? (60u + sizeof(_g4_t_v467)) : _g4_s106,
-    _g4_s108 = (60u + sizeof(_g4_t_v468)) > _g4_s107 ? (60u + sizeof(_g4_t_v468)) : _g4_s107,
-    _g4_s109 = (60u + sizeof(_g4_t_v469)) > _g4_s108 ? (60u + sizeof(_g4_t_v469)) : _g4_s108,
-    _g4_s110 = (60u + sizeof(_g4_t_v470)) > _g4_s109 ? (60u + sizeof(_g4_t_v470)) : _g4_s109,
-    _g4_s111 = (84u + sizeof(_g4_t_v471)) > _g4_s110 ? (84u + sizeof(_g4_t_v471)) : _g4_s110,
-    _g4_s112 = (84u + sizeof(_g4_t_v472)) > _g4_s111 ? (84u + sizeof(_g4_t_v472)) : _g4_s111,
-    _g4_s113 = (84u + sizeof(_g4_t_v473)) > _g4_s112 ? (84u + sizeof(_g4_t_v473)) : _g4_s112,
-    _g4_s114 = (84u + sizeof(_g4_t_v474)) > _g4_s113 ? (84u + sizeof(_g4_t_v474)) : _g4_s113,
-    _g4_s115 = (84u + sizeof(_g4_t_v475)) > _g4_s114 ? (84u + sizeof(_g4_t_v475)) : _g4_s114,
-    _g4_s116 = (84u + sizeof(_g4_t_v476)) > _g4_s115 ? (84u + sizeof(_g4_t_v476)) : _g4_s115,
-    _g4_s117 = (84u + sizeof(_g4_t_v477)) > _g4_s116 ? (84u + sizeof(_g4_t_v477)) : _g4_s116,
-    _g4_s118 = (84u + sizeof(_g4_t_v478)) > _g4_s117 ? (84u + sizeof(_g4_t_v478)) : _g4_s117,
-    _g4_s119 = (84u + sizeof(_g4_t_VU30)) > _g4_s118 ? (84u + sizeof(_g4_t_VU30)) : _g4_s118,
-    _g4_s120 = (84u + sizeof(_g4_t_v480)) > _g4_s119 ? (84u + sizeof(_g4_t_v480)) : _g4_s119,
-    _g4_s121 = (84u + sizeof(_g4_t_v481)) > _g4_s120 ? (84u + sizeof(_g4_t_v481)) : _g4_s120,
-    _g4_s122 = (84u + sizeof(_g4_t_v482)) > _g4_s121 ? (84u + sizeof(_g4_t_v482)) : _g4_s121,
-    _g4_s123 = (88u + sizeof(_g4_t_v483)) > _g4_s122 ? (88u + sizeof(_g4_t_v483)) : _g4_s122,
-    _g4_s124 = (92u + sizeof(_g4_t_v484)) > _g4_s123 ? (92u + sizeof(_g4_t_v484)) : _g4_s123,
-    _g4_s125 = (96u + sizeof(_g4_t_v485)) > _g4_s124 ? (96u + sizeof(_g4_t_v485)) : _g4_s124,
-    _g4_s126 = (100u + sizeof(_g4_t_v486)) > _g4_s125 ? (100u + sizeof(_g4_t_v486)) : _g4_s125,
-    _g4_s127 = (104u + sizeof(_g4_t_v487)) > _g4_s126 ? (104u + sizeof(_g4_t_v487)) : _g4_s126,
-    _g4_s128 = (104u + sizeof(_g4_t_v488)) > _g4_s127 ? (104u + sizeof(_g4_t_v488)) : _g4_s127,
-    _g4_s129 = (104u + sizeof(_g4_t_v489)) > _g4_s128 ? (104u + sizeof(_g4_t_v489)) : _g4_s128,
-    _g4_s130 = (104u + sizeof(_g4_t_v490)) > _g4_s129 ? (104u + sizeof(_g4_t_v490)) : _g4_s129,
-    _g4_s131 = (104u + sizeof(_g4_t_v491)) > _g4_s130 ? (104u + sizeof(_g4_t_v491)) : _g4_s130,
-    _g4_s132 = (104u + sizeof(_g4_t_v492)) > _g4_s131 ? (104u + sizeof(_g4_t_v492)) : _g4_s131,
-    _g4_s133 = (104u + sizeof(_g4_t_v493)) > _g4_s132 ? (104u + sizeof(_g4_t_v493)) : _g4_s132,
-    _g4_s134 = (104u + sizeof(_g4_t_v494)) > _g4_s133 ? (104u + sizeof(_g4_t_v494)) : _g4_s133,
-    _g4_s135 = (104u + sizeof(_g4_t_v495)) > _g4_s134 ? (104u + sizeof(_g4_t_v495)) : _g4_s134,
-    _g4_s136 = (104u + sizeof(_g4_t_v496)) > _g4_s135 ? (104u + sizeof(_g4_t_v496)) : _g4_s135,
-    _g4_s137 = (104u + sizeof(_g4_t_v497)) > _g4_s136 ? (104u + sizeof(_g4_t_v497)) : _g4_s136,
-    _g4_s138 = (104u + sizeof(_g4_t_v498)) > _g4_s137 ? (104u + sizeof(_g4_t_v498)) : _g4_s137,
-    _g4_s139 = (104u + sizeof(_g4_t_v499)) > _g4_s138 ? (104u + sizeof(_g4_t_v499)) : _g4_s138,
-    _g4_s140 = (104u + sizeof(_g4_t_v500)) > _g4_s139 ? (104u + sizeof(_g4_t_v500)) : _g4_s139,
-    _g4_s141 = (104u + sizeof(_g4_t_v501)) > _g4_s140 ? (104u + sizeof(_g4_t_v501)) : _g4_s140,
-    _g4_s142 = (104u + sizeof(_g4_t_v502)) > _g4_s141 ? (104u + sizeof(_g4_t_v502)) : _g4_s141,
-    _g4_s143 = (104u + sizeof(_g4_t_v503)) > _g4_s142 ? (104u + sizeof(_g4_t_v503)) : _g4_s142,
-    _g4_s144 = (104u + sizeof(_g4_t_MemberIndex)) > _g4_s143 ? (104u + sizeof(_g4_t_MemberIndex)) : _g4_s143,
-    _g4_s145 = (104u + sizeof(_g4_t_v505)) > _g4_s144 ? (104u + sizeof(_g4_t_v505)) : _g4_s144,
-    _g4_s146 = (104u + sizeof(_g4_t_v506)) > _g4_s145 ? (104u + sizeof(_g4_t_v506)) : _g4_s145,
-    _g4_s147 = (104u + sizeof(_g4_t_v507)) > _g4_s146 ? (104u + sizeof(_g4_t_v507)) : _g4_s146,
-    _g4_s148 = (104u + sizeof(_g4_t_v508)) > _g4_s147 ? (104u + sizeof(_g4_t_v508)) : _g4_s147,
-    _g4_s149 = (104u + sizeof(_g4_t_v509)) > _g4_s148 ? (104u + sizeof(_g4_t_v509)) : _g4_s148,
-    _g4_s150 = (104u + sizeof(_g4_t_v510)) > _g4_s149 ? (104u + sizeof(_g4_t_v510)) : _g4_s149,
-    _g4_s151 = (104u + sizeof(_g4_t_v511)) > _g4_s150 ? (104u + sizeof(_g4_t_v511)) : _g4_s150,
-    _g4_s152 = (104u + sizeof(_g4_t_v512)) > _g4_s151 ? (104u + sizeof(_g4_t_v512)) : _g4_s151,
-    _g4_s153 = (104u + sizeof(_g4_t_v513)) > _g4_s152 ? (104u + sizeof(_g4_t_v513)) : _g4_s152,
-    _g4_s154 = (104u + sizeof(_g4_t_v514)) > _g4_s153 ? (104u + sizeof(_g4_t_v514)) : _g4_s153,
-    _g4_s155 = (104u + sizeof(_g4_t_v515)) > _g4_s154 ? (104u + sizeof(_g4_t_v515)) : _g4_s154,
-    _g4_s156 = (104u + sizeof(_g4_t_v516)) > _g4_s155 ? (104u + sizeof(_g4_t_v516)) : _g4_s155,
-    _g4_s157 = (108u + sizeof(_g4_t_v517)) > _g4_s156 ? (108u + sizeof(_g4_t_v517)) : _g4_s156,
-    _g4_s158 = (108u + sizeof(_g4_t_v518)) > _g4_s157 ? (108u + sizeof(_g4_t_v518)) : _g4_s157,
-    _g4_s159 = (108u + sizeof(_g4_t_v519)) > _g4_s158 ? (108u + sizeof(_g4_t_v519)) : _g4_s158,
-    _g4_s160 = (108u + sizeof(_g4_t_v520)) > _g4_s159 ? (108u + sizeof(_g4_t_v520)) : _g4_s159,
-    _g4_s161 = (108u + sizeof(_g4_t_v521)) > _g4_s160 ? (108u + sizeof(_g4_t_v521)) : _g4_s160,
-    _g4_s162 = (108u + sizeof(_g4_t_v522)) > _g4_s161 ? (108u + sizeof(_g4_t_v522)) : _g4_s161,
-    _g4_s163 = (108u + sizeof(_g4_t_v523)) > _g4_s162 ? (108u + sizeof(_g4_t_v523)) : _g4_s162,
-    _g4_s164 = (108u + sizeof(_g4_t_v524)) > _g4_s163 ? (108u + sizeof(_g4_t_v524)) : _g4_s163,
-    _g4_s165 = (108u + sizeof(_g4_t_v525)) > _g4_s164 ? (108u + sizeof(_g4_t_v525)) : _g4_s164,
-    _g4_s166 = (108u + sizeof(_g4_t_v526)) > _g4_s165 ? (108u + sizeof(_g4_t_v526)) : _g4_s165,
-    _g4_s167 = (108u + sizeof(_g4_t_v527)) > _g4_s166 ? (108u + sizeof(_g4_t_v527)) : _g4_s166,
-    _g4_s168 = (108u + sizeof(_g4_t_v528)) > _g4_s167 ? (108u + sizeof(_g4_t_v528)) : _g4_s167,
-    _g4_s169 = (108u + sizeof(_g4_t_v529)) > _g4_s168 ? (108u + sizeof(_g4_t_v529)) : _g4_s168,
-    _g4_s170 = (108u + sizeof(_g4_t_v530)) > _g4_s169 ? (108u + sizeof(_g4_t_v530)) : _g4_s169,
-    _g4_s171 = (108u + sizeof(_g4_t_v531)) > _g4_s170 ? (108u + sizeof(_g4_t_v531)) : _g4_s170,
-    _g4_s172 = (108u + sizeof(_g4_t_v532)) > _g4_s171 ? (108u + sizeof(_g4_t_v532)) : _g4_s171,
-    _g4_s173 = (108u + sizeof(_g4_t_v533)) > _g4_s172 ? (108u + sizeof(_g4_t_v533)) : _g4_s172,
-    _g4_s174 = (108u + sizeof(_g4_t_v534)) > _g4_s173 ? (108u + sizeof(_g4_t_v534)) : _g4_s173,
-    _g4_s175 = (108u + sizeof(_g4_t_v535)) > _g4_s174 ? (108u + sizeof(_g4_t_v535)) : _g4_s174,
-    _g4_s176 = (108u + sizeof(_g4_t_v536)) > _g4_s175 ? (108u + sizeof(_g4_t_v536)) : _g4_s175,
-    _g4_s177 = (116u + sizeof(_g4_t_v537)) > _g4_s176 ? (116u + sizeof(_g4_t_v537)) : _g4_s176,
-    _g4_s178 = (116u + sizeof(_g4_t_v538)) > _g4_s177 ? (116u + sizeof(_g4_t_v538)) : _g4_s177,
-    _g4_s179 = (116u + sizeof(_g4_t_v539)) > _g4_s178 ? (116u + sizeof(_g4_t_v539)) : _g4_s178,
-    _g4_s180 = (116u + sizeof(_g4_t_v540)) > _g4_s179 ? (116u + sizeof(_g4_t_v540)) : _g4_s179,
-    _g4_s181 = (116u + sizeof(_g4_t_v541)) > _g4_s180 ? (116u + sizeof(_g4_t_v541)) : _g4_s180,
-    _g4_s182 = (116u + sizeof(_g4_t_v542)) > _g4_s181 ? (116u + sizeof(_g4_t_v542)) : _g4_s181,
-    _g4_s183 = (116u + sizeof(_g4_t_v543)) > _g4_s182 ? (116u + sizeof(_g4_t_v543)) : _g4_s182,
-    _g4_s184 = (116u + sizeof(_g4_t_v544)) > _g4_s183 ? (116u + sizeof(_g4_t_v544)) : _g4_s183,
-    _g4_s185 = (116u + sizeof(_g4_t_v545)) > _g4_s184 ? (116u + sizeof(_g4_t_v545)) : _g4_s184,
-    _g4_s186 = (116u + sizeof(_g4_t_v546)) > _g4_s185 ? (116u + sizeof(_g4_t_v546)) : _g4_s185,
-    _g4_s187 = (116u + sizeof(_g4_t_v547)) > _g4_s186 ? (116u + sizeof(_g4_t_v547)) : _g4_s186,
-    _g4_s188 = (116u + sizeof(_g4_t_v548)) > _g4_s187 ? (116u + sizeof(_g4_t_v548)) : _g4_s187,
-    _g4_s189 = (116u + sizeof(_g4_t_v549)) > _g4_s188 ? (116u + sizeof(_g4_t_v549)) : _g4_s188,
-    _g4_s190 = (116u + sizeof(_g4_t_v550)) > _g4_s189 ? (116u + sizeof(_g4_t_v550)) : _g4_s189,
-    _g4_s191 = (124u + sizeof(_g4_t_v551)) > _g4_s190 ? (124u + sizeof(_g4_t_v551)) : _g4_s190,
-    _g4_s192 = (128u + sizeof(_g4_t_v552)) > _g4_s191 ? (128u + sizeof(_g4_t_v552)) : _g4_s191,
-    _g4_s193 = (128u + sizeof(_g4_t_ExceptionHandlerInfo)) > _g4_s192 ? (128u + sizeof(_g4_t_ExceptionHandlerInfo)) : _g4_s192,
-    _g4_s194 = (128u + sizeof(_g4_t_v554)) > _g4_s193 ? (128u + sizeof(_g4_t_v554)) : _g4_s193,
-    _g4_s195 = (128u + sizeof(_g4_t_v555)) > _g4_s194 ? (128u + sizeof(_g4_t_v555)) : _g4_s194,
-    _g4_s196 = (128u + sizeof(_g4_t_v556)) > _g4_s195 ? (128u + sizeof(_g4_t_v556)) : _g4_s195,
-    _g4_s197 = (128u + sizeof(_g4_t_v557)) > _g4_s196 ? (128u + sizeof(_g4_t_v557)) : _g4_s196,
-    _g4_s198 = (128u + sizeof(_g4_t_v558)) > _g4_s197 ? (128u + sizeof(_g4_t_v558)) : _g4_s197,
-    _g4_s199 = (128u + sizeof(_g4_t_v559)) > _g4_s198 ? (128u + sizeof(_g4_t_v559)) : _g4_s198,
-    _g4_s200 = (128u + sizeof(_g4_t_v560)) > _g4_s199 ? (128u + sizeof(_g4_t_v560)) : _g4_s199,
-    _g4_s201 = (128u + sizeof(_g4_t_v561)) > _g4_s200 ? (128u + sizeof(_g4_t_v561)) : _g4_s200,
-    _g4_s202 = (128u + sizeof(_g4_t_v562)) > _g4_s201 ? (128u + sizeof(_g4_t_v562)) : _g4_s201,
-    _g4_s203 = (128u + sizeof(_g4_t_Array)) > _g4_s202 ? (128u + sizeof(_g4_t_Array)) : _g4_s202,
-    _g4_s204 = (128u + sizeof(_g4_t_v564)) > _g4_s203 ? (128u + sizeof(_g4_t_v564)) : _g4_s203,
-    _g4_s205 = (128u + sizeof(_g4_t_v565)) > _g4_s204 ? (128u + sizeof(_g4_t_v565)) : _g4_s204,
-    _g4_s206 = (132u + sizeof(_g4_t_v566)) > _g4_s205 ? (132u + sizeof(_g4_t_v566)) : _g4_s205,
-    _g4_s207 = (136u + sizeof(_g4_t_v567)) > _g4_s206 ? (136u + sizeof(_g4_t_v567)) : _g4_s206,
-    _g4_s208 = (142u + sizeof(_g4_t_v568)) > _g4_s207 ? (142u + sizeof(_g4_t_v568)) : _g4_s207,
-    _g4_s209 = (143u + sizeof(_g4_t_v569)) > _g4_s208 ? (143u + sizeof(_g4_t_v569)) : _g4_s208,
-    _g4_s210 = (144u + sizeof(_g4_t_v570)) > _g4_s209 ? (144u + sizeof(_g4_t_v570)) : _g4_s209,
-    _g4_s211 = (148u + sizeof(_g4_t_v571)) > _g4_s210 ? (148u + sizeof(_g4_t_v571)) : _g4_s210,
-    _g4_s212 = (152u + sizeof(_g4_t_v572)) > _g4_s211 ? (152u + sizeof(_g4_t_v572)) : _g4_s211,
-    _g4_s213 = (156u + sizeof(_g4_t_v573)) > _g4_s212 ? (156u + sizeof(_g4_t_v573)) : _g4_s212,
-    _g4_s214 = (172u + sizeof(_g4_t_v574)) > _g4_s213 ? (172u + sizeof(_g4_t_v574)) : _g4_s213,
-    _g4_s215 = (173u + sizeof(_g4_t_v575)) > _g4_s214 ? (173u + sizeof(_g4_t_v575)) : _g4_s214,
-    _g4_s216 = (188u + sizeof(_g4_t_v576)) > _g4_s215 ? (188u + sizeof(_g4_t_v576)) : _g4_s215,
-    _g4_s217 = (192u + sizeof(_g4_t_v577)) > _g4_s216 ? (192u + sizeof(_g4_t_v577)) : _g4_s216,
-    _g4_s218 = (204u + sizeof(_g4_t_v578)) > _g4_s217 ? (204u + sizeof(_g4_t_v578)) : _g4_s217,
-    _g4_s219 = (228u + sizeof(_g4_t_v579)) > _g4_s218 ? (228u + sizeof(_g4_t_v579)) : _g4_s218,
-    _g4_s220 = (232u + sizeof(_g4_t_v580)) > _g4_s219 ? (232u + sizeof(_g4_t_v580)) : _g4_s219,
-    _g4_s221 = (240u + sizeof(_g4_t_v581)) > _g4_s220 ? (240u + sizeof(_g4_t_v581)) : _g4_s220,
-    _g4_s222 = (252u + sizeof(_g4_t_v582)) > _g4_s221 ? (252u + sizeof(_g4_t_v582)) : _g4_s221,
-    _g4_s223 = (256u + sizeof(_g4_t_v583)) > _g4_s222 ? (256u + sizeof(_g4_t_v583)) : _g4_s222,
-    _g4_s224 = (264u + sizeof(_g4_t_v584)) > _g4_s223 ? (264u + sizeof(_g4_t_v584)) : _g4_s223,
-    _g4_s225 = (276u + sizeof(_g4_t_v585)) > _g4_s224 ? (276u + sizeof(_g4_t_v585)) : _g4_s224,
-    _g4_s226 = (288u + sizeof(_g4_t_v586)) > _g4_s225 ? (288u + sizeof(_g4_t_v586)) : _g4_s225,
-    _g4_s227 = (292u + sizeof(_g4_t_v587)) > _g4_s226 ? (292u + sizeof(_g4_t_v587)) : _g4_s226,
-    _g4_s228 = (300u + sizeof(_g4_t_v588)) > _g4_s227 ? (300u + sizeof(_g4_t_v588)) : _g4_s227,
-    _g4_s229 = (312u + sizeof(_g4_t_v589)) > _g4_s228 ? (312u + sizeof(_g4_t_v589)) : _g4_s228,
-    _g4_s230 = (324u + sizeof(_g4_t_v590)) > _g4_s229 ? (324u + sizeof(_g4_t_v590)) : _g4_s229,
-    _g4_s231 = (328u + sizeof(_g4_t_v591)) > _g4_s230 ? (328u + sizeof(_g4_t_v591)) : _g4_s230,
-    _g4_s232 = (336u + sizeof(_g4_t_v592)) > _g4_s231 ? (336u + sizeof(_g4_t_v592)) : _g4_s231,
-    _g4_s233 = (348u + sizeof(_g4_t_v593)) > _g4_s232 ? (348u + sizeof(_g4_t_v593)) : _g4_s232,
-    _g4_s234 = (360u + sizeof(_g4_t_v594)) > _g4_s233 ? (360u + sizeof(_g4_t_v594)) : _g4_s233,
-    _g4_s235 = (372u + sizeof(_g4_t_v595)) > _g4_s234 ? (372u + sizeof(_g4_t_v595)) : _g4_s234,
-    _g4_s236 = (384u + sizeof(_g4_t_v596)) > _g4_s235 ? (384u + sizeof(_g4_t_v596)) : _g4_s235,
-    _g4_s237 = (388u + sizeof(_g4_t_v597)) > _g4_s236 ? (388u + sizeof(_g4_t_v597)) : _g4_s236,
-    _g4_s238 = (396u + sizeof(_g4_t_v598)) > _g4_s237 ? (396u + sizeof(_g4_t_v598)) : _g4_s237,
-    _g4_s239 = (408u + sizeof(_g4_t_v599)) > _g4_s238 ? (408u + sizeof(_g4_t_v599)) : _g4_s238,
-    _g4_s240 = (412u + sizeof(_g4_t_v600)) > _g4_s239 ? (412u + sizeof(_g4_t_v600)) : _g4_s239,
-    _g4_s241 = (420u + sizeof(_g4_t_v601)) > _g4_s240 ? (420u + sizeof(_g4_t_v601)) : _g4_s240,
-    _g4_s242 = (432u + sizeof(_g4_t_v602)) > _g4_s241 ? (432u + sizeof(_g4_t_v602)) : _g4_s241,
-    _g4_s243 = (436u + sizeof(_g4_t_v603)) > _g4_s242 ? (436u + sizeof(_g4_t_v603)) : _g4_s242,
-    _g4_s244 = (444u + sizeof(_g4_t_v604)) > _g4_s243 ? (444u + sizeof(_g4_t_v604)) : _g4_s243,
-    _g4_s245 = (456u + sizeof(_g4_t_v605)) > _g4_s244 ? (456u + sizeof(_g4_t_v605)) : _g4_s244,
-    _g4_s246 = (460u + sizeof(_g4_t_v606)) > _g4_s245 ? (460u + sizeof(_g4_t_v606)) : _g4_s245,
-    _g4_s247 = (468u + sizeof(_g4_t_v607)) > _g4_s246 ? (468u + sizeof(_g4_t_v607)) : _g4_s246,
-    _g4_s248 = (480u + sizeof(_g4_t_v608)) > _g4_s247 ? (480u + sizeof(_g4_t_v608)) : _g4_s247,
-    _g4_s249 = (484u + sizeof(_g4_t_v609)) > _g4_s248 ? (484u + sizeof(_g4_t_v609)) : _g4_s248,
-    _g4_s250 = (492u + sizeof(_g4_t_v610)) > _g4_s249 ? (492u + sizeof(_g4_t_v610)) : _g4_s249,
-    _g4_s251 = (496u + sizeof(_g4_t_v611)) > _g4_s250 ? (496u + sizeof(_g4_t_v611)) : _g4_s250,
-    _g4_s252 = (504u + sizeof(_g4_t_v612)) > _g4_s251 ? (504u + sizeof(_g4_t_v612)) : _g4_s251,
-    _g4_s253 = (516u + sizeof(_g4_t_v613)) > _g4_s252 ? (516u + sizeof(_g4_t_v613)) : _g4_s252,
-    _g4_s254 = (520u + sizeof(_g4_t_v614)) > _g4_s253 ? (520u + sizeof(_g4_t_v614)) : _g4_s253,
-    _g4_s255 = (528u + sizeof(_g4_t_v615)) > _g4_s254 ? (528u + sizeof(_g4_t_v615)) : _g4_s254,
-    _g4_s256 = (540u + sizeof(_g4_t_v616)) > _g4_s255 ? (540u + sizeof(_g4_t_v616)) : _g4_s255,
-    _g4_s257 = (541u + sizeof(_g4_t_v617)) > _g4_s256 ? (541u + sizeof(_g4_t_v617)) : _g4_s256,
-    _g4_s258 = (544u + sizeof(_g4_t_v618)) > _g4_s257 ? (544u + sizeof(_g4_t_v618)) : _g4_s257,
-    _g4_s259 = (560u + sizeof(_g4_t_v619)) > _g4_s258 ? (560u + sizeof(_g4_t_v619)) : _g4_s258,
-    _g4_s260 = (572u + sizeof(_g4_t_v620)) > _g4_s259 ? (572u + sizeof(_g4_t_v620)) : _g4_s259,
-    _g4_s261 = (576u + sizeof(_g4_t_v621)) > _g4_s260 ? (576u + sizeof(_g4_t_v621)) : _g4_s260,
-    _g4_s262 = (592u + sizeof(_g4_t_v622)) > _g4_s261 ? (592u + sizeof(_g4_t_v622)) : _g4_s261,
-    _g4_s263 = (604u + sizeof(_g4_t_v623)) > _g4_s262 ? (604u + sizeof(_g4_t_v623)) : _g4_s262,
-    _g4_s264 = (608u + sizeof(_g4_t_v624)) > _g4_s263 ? (608u + sizeof(_g4_t_v624)) : _g4_s263,
-    _g4_s265 = (616u + sizeof(_g4_t_v625)) > _g4_s264 ? (616u + sizeof(_g4_t_v625)) : _g4_s264,
-    _g4_s266 = (620u + sizeof(_g4_t_v626)) > _g4_s265 ? (620u + sizeof(_g4_t_v626)) : _g4_s265,
-    _g4_s267 = (628u + sizeof(_g4_t_v627)) > _g4_s266 ? (628u + sizeof(_g4_t_v627)) : _g4_s266,
-    _g4_s268 = (632u + sizeof(_g4_t_v628)) > _g4_s267 ? (632u + sizeof(_g4_t_v628)) : _g4_s267,
-    _g4_s269 = (640u + sizeof(_g4_t_v629)) > _g4_s268 ? (640u + sizeof(_g4_t_v629)) : _g4_s268,
-    _g4_s270 = (652u + sizeof(_g4_t_v630)) > _g4_s269 ? (652u + sizeof(_g4_t_v630)) : _g4_s269,
-    _g4_s271 = (664u + sizeof(_g4_t_v631)) > _g4_s270 ? (664u + sizeof(_g4_t_v631)) : _g4_s270,
-    _g4_s272 = (676u + sizeof(_g4_t_v632)) > _g4_s271 ? (676u + sizeof(_g4_t_v632)) : _g4_s271,
-    _g4_s273 = (688u + sizeof(_g4_t_v633)) > _g4_s272 ? (688u + sizeof(_g4_t_v633)) : _g4_s272,
-    _g4_s274 = (700u + sizeof(_g4_t_v634)) > _g4_s273 ? (700u + sizeof(_g4_t_v634)) : _g4_s273,
-    _g4_s275 = (712u + sizeof(_g4_t_v635)) > _g4_s274 ? (712u + sizeof(_g4_t_v635)) : _g4_s274,
-    _g4_s276 = (716u + sizeof(_g4_t_v636)) > _g4_s275 ? (716u + sizeof(_g4_t_v636)) : _g4_s275,
-    _g4_s277 = (732u + sizeof(_g4_t_v637)) > _g4_s276 ? (732u + sizeof(_g4_t_v637)) : _g4_s276,
-    _g4_s278 = (744u + sizeof(_g4_t_v638)) > _g4_s277 ? (744u + sizeof(_g4_t_v638)) : _g4_s277,
-    _g4_s279 = (748u + sizeof(_g4_t_v639)) > _g4_s278 ? (748u + sizeof(_g4_t_v639)) : _g4_s278,
-    _g4_s280 = (750u + sizeof(_g4_t_v640)) > _g4_s279 ? (750u + sizeof(_g4_t_v640)) : _g4_s279,
-    _g4_s281 = (751u + sizeof(_g4_t_v641)) > _g4_s280 ? (751u + sizeof(_g4_t_v641)) : _g4_s280,
-    _g4_s282 = (764u + sizeof(_g4_t_v642)) > _g4_s281 ? (764u + sizeof(_g4_t_v642)) : _g4_s281,
-    _g4_s283 = (776u + sizeof(_g4_t_v643)) > _g4_s282 ? (776u + sizeof(_g4_t_v643)) : _g4_s282,
-    _g4_s284 = (783u + sizeof(_g4_t_v644)) > _g4_s283 ? (783u + sizeof(_g4_t_v644)) : _g4_s283,
-    _g4_s285 = (796u + sizeof(_g4_t_v645)) > _g4_s284 ? (796u + sizeof(_g4_t_v645)) : _g4_s284,
-    _g4_s286 = (800u + sizeof(_g4_t_v646)) > _g4_s285 ? (800u + sizeof(_g4_t_v646)) : _g4_s285,
-    _g4_s287 = (808u + sizeof(_g4_t_v647)) > _g4_s286 ? (808u + sizeof(_g4_t_v647)) : _g4_s286,
-    _g4_s288 = (812u + sizeof(_g4_t_v648)) > _g4_s287 ? (812u + sizeof(_g4_t_v648)) : _g4_s287,
-    _g4_s289 = (814u + sizeof(_g4_t_v649)) > _g4_s288 ? (814u + sizeof(_g4_t_v649)) : _g4_s288,
-    _g4_s290 = (815u + sizeof(_g4_t_v650)) > _g4_s289 ? (815u + sizeof(_g4_t_v650)) : _g4_s289,
-    _g4_s291 = (976u + sizeof(_g4_t_v651)) > _g4_s290 ? (976u + sizeof(_g4_t_v651)) : _g4_s290,
-    _g4_s292 = (1028u + sizeof(_g4_t_v652)) > _g4_s291 ? (1028u + sizeof(_g4_t_v652)) : _g4_s291
+  // Standalone scalar spills (disjoint x86 spill slots 40..131)
+  gameswf::RefCounted::Self *v370;
+  gameswf::RefCounted::Self *v371;
+  gameswf::RefCounted::Self *v372;
+  gameswf::RefCounted::Self *v373;
+  gameswf::RefCounted::Self *v374;
+  gameswf::RefCounted::Self *v375;
+  gameswf::RefCounted::Self *v376;
+  gameswf::RefCounted::Self *v377;
+  gameswf::RefCounted::Self *v378;
+  gameswf::RefCounted::Self *v379;
+  gameswf::RefCounted::Self *v380;
+  gameswf::RefCounted::Self *v381;
+  gameswf::RefCounted::Self *v382;
+  gameswf::RefCounted::Self *v383;
+  gameswf::RefCounted::Self *v384;
+  gameswf::RefCounted::Self *v385;
+  gameswf::RefCounted::Self *v386;
+  gameswf::RefCounted::Self *v387;
+  gameswf::RefCounted::Self *v388;
+  gameswf::RefCounted::Self *v389;
+  gameswf::RefCounted::Self *v390;
+  gameswf::RefCounted::Self *v391;
+  gameswf::RefCounted::Self *v392;
+  gameswf::RefCounted::Self *v393;
+  gameswf::RefCounted::Self *v394;
+  gameswf::RefCounted::Self *v395;
+  gameswf::RefCounted::Self *v396;
+  gameswf::RefCounted::Self *v397;
+  gameswf::RefCounted::Self *v398;
+  gameswf::RefCounted::Self *v399;
+  gameswf::RefCounted::Self *v400;
+  gameswf::RefCounted::Self *v401;
+  gameswf::RefCounted::Self *v402;
+  gameswf::RefCounted::Self *v403;
+  gameswf::RefCounted::Self *v404;
+  gameswf::RefCounted::Self *v405;
+  gameswf::RefCounted::Self *v406;
+  gameswf::RefCounted::Self *v407;
+  gameswf::RefCounted::Self *v408;
+  gameswf::RefCounted::Self *v409;
+  gameswf::RefCounted::Self *v410;
+  gameswf::RefCounted::Self *v411;
+  gameswf::RefCounted::Self *v412;
+  char v413;
+  gameswf::RefCounted::Self *v414;
+  gameswf::RefCounted::Self *v415;
+  gameswf::RefCounted::Self *v416;
+  gameswf::RefCounted::Self *v417;
+  gameswf::RefCounted::Self *v418;
+  gameswf::RefCounted::Self *v419;
+  gameswf::RefCounted::Self *v420;
+  gameswf::RefCounted::Self *v421;
+  gameswf::RefCounted::Self *v422;
+  gameswf::RefCounted::Self *v423;
+  gameswf::RefCounted::Self *v424;
+  gameswf::RefCounted::Self *v425;
+  gameswf::RefCounted::Self *v426;
+  char v427;
+  char v428;
+  char v429;
+  char v430;
+  char v431;
+  char v432;
+  gameswf::RefCounted::Self *v433;
+  gameswf::RefCounted::Self *v434;
+  gameswf::RefCounted::Self *v435;
+  gameswf::RefCounted::Self *v436;
+  gameswf::RefCounted::Self *v437;
+  char v438;
+  gameswf::RefCounted::Self *v439;
+  gameswf::RefCounted::Self *v440;
+  gameswf::RefCounted::Self *v441;
+  gameswf::Self *v442;
+  gameswf::Self *v443;
+  int v444;
+  int v445;
+  int v446;
+  int v447;
+  gameswf::RefCounted::Self *v448;
+  int v449;
+  int v450;
+  gameswf::Self **v451;
+  gameswf::RefCounted::Self *v452;
+  int v453;
+  int v454;
+  int v455;
+  gameswf::RefCounted::Self *v456;
+  int v457;
+  const gameswf::String::Self *v458;
+  gameswf::RefCounted::Self *v459;
+  uint8_t v460;
+  int v461;
+  int v462;
+  int v463;
+  int v464;
+  int v465;
+  int v466;
+  int v467;
+  gameswf::RefCounted::Self *v468;
+  char v469;
+  int v470;
+  uint8_t v471;
+  uint8_t v472;
+  uint8_t v473;
+  uint8_t v474;
+  uint8_t v475;
+  uint8_t v476;
+  uint8_t v477;
+  uint8_t v478;
+  gameswf::String::Self *VU30;
+  gameswf::String::Self *v480;
+  gameswf::String::Self *v481;
+  gameswf::String::Self *v482;
+  int v483;
+  gameswf::ASValue::Self *v484;
+  gameswf::RefCounted::Self **v485;
+  gameswf::array<gameswf::smart_ptr<gameswf::ASObject::Self>> *v486;
+  gameswf::RefCounted::Self *v487;
+  gameswf::RefCounted::Self *v488;
+  uint8_t v489;
+  uint8_t v490;
+  uint8_t v491;
+  uint8_t v492;
+  uint8_t v493;
+  uint8_t v494;
+  uint8_t v495;
+  uint8_t v496;
+  uint8_t v497;
+  uint8_t v498;
+  uint8_t v499;
+  uint8_t v500;
+  uint8_t v501;
+  uint8_t v502;
+  char v503;
+  int MemberIndex;
+  gameswf::RefCounted::Self *v505;
+  gameswf::RefCounted::Self *v506;
+  gameswf::RefCounted::Self *v507;
+  gameswf::RefCounted::Self *v508;
+  gameswf::RefCounted::Self *v509;
+  gameswf::RefCounted::Self *v510;
+  char v511;
+  gameswf::RefCounted::Self *v512;
+  gameswf::RefCounted::Self *v513;
+  gameswf::RefCounted::Self *v514;
+  gameswf::RefCounted::Self *v515;
+  int v516;
+  char *v517;
+  char *v518;
+  uint8_t v519;
+  uint8_t v520;
+  uint8_t v521;
+  uint8_t v522;
+  uint8_t v523;
+  uint8_t v524;
+  uint8_t v525;
+  gameswf::String::Self *v526;
+  int v527;
+  char *v528;
+  int v529;
+  char *v530;
+  unsigned int *v531;
+  int v532;
+  int v533;
+  char v534;
+  int v535;
+  gameswf::String::Self *v536;
+  uint8_t v537;
+  uint8_t v538;
+  uint8_t v539;
+  uint8_t v540;
+  uint8_t v541;
+  uint8_t v542;
+  uint8_t v543;
+  int v544;
+  gameswf::RefCounted::Self *v545;
+  gameswf::String::Self *v546;
+  int v547;
+  gameswf::Player::Self *v548;
+  int v549;
+  int v550;
+  gameswf::AS3Function::Self *v551;
+  gameswf::RefCounted::Self *v552;
+  gameswf::RefCounted::Self *ExceptionHandlerInfo;
+  gameswf::RefCounted::Self *v554;
+  gameswf::RefCounted::Self *v555;
+  gameswf::RefCounted::Self *v556;
+  int v557;
+  gameswf::RefCounted::Self *v558;
+  gameswf::RefCounted::Self *v559;
+  gameswf::RefCounted::Self *v560;
+  gameswf::RefCounted::Self *v561;
+  gameswf::RefCounted::Self *v562;
+  gameswf::RefCounted::Self *Array;
+  gameswf::RefCounted::Self *v564;
+  gameswf::RefCounted::Self *v565;
+  struct alignas(4) LocalHashIter {
+    gameswf::RefCounted::Self *table;
+    int index;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s292];
-  _g4_t_v361 &v361 = *reinterpret_cast<_g4_t_v361 *>(_g4_sf + 0u);
-  _g4_t_v362 &v362 = *reinterpret_cast<_g4_t_v362 *>(_g4_sf + 4u);
-  _g4_t_v363 &v363 = *reinterpret_cast<_g4_t_v363 *>(_g4_sf + 4u);
-  _g4_t_v364 &v364 = *reinterpret_cast<_g4_t_v364 *>(_g4_sf + 4u);
-  _g4_t_v365 &v365 = *reinterpret_cast<_g4_t_v365 *>(_g4_sf + 4u);
-  _g4_t_v366 &v366 = *reinterpret_cast<_g4_t_v366 *>(_g4_sf + 4u);
-  _g4_t_v367 &v367 = *reinterpret_cast<_g4_t_v367 *>(_g4_sf + 4u);
-  _g4_t_v368 &v368 = *reinterpret_cast<_g4_t_v368 *>(_g4_sf + 4u);
-  _g4_t_v369 &v369 = *reinterpret_cast<_g4_t_v369 *>(_g4_sf + 4u);
-  _g4_t_v370 &v370 = *reinterpret_cast<_g4_t_v370 *>(_g4_sf + 40u);
-  _g4_t_v371 &v371 = *reinterpret_cast<_g4_t_v371 *>(_g4_sf + 52u);
-  _g4_t_v372 &v372 = *reinterpret_cast<_g4_t_v372 *>(_g4_sf + 52u);
-  _g4_t_v373 &v373 = *reinterpret_cast<_g4_t_v373 *>(_g4_sf + 52u);
-  _g4_t_v374 &v374 = *reinterpret_cast<_g4_t_v374 *>(_g4_sf + 52u);
-  _g4_t_v375 &v375 = *reinterpret_cast<_g4_t_v375 *>(_g4_sf + 52u);
-  _g4_t_v376 &v376 = *reinterpret_cast<_g4_t_v376 *>(_g4_sf + 52u);
-  _g4_t_v377 &v377 = *reinterpret_cast<_g4_t_v377 *>(_g4_sf + 52u);
-  _g4_t_v378 &v378 = *reinterpret_cast<_g4_t_v378 *>(_g4_sf + 52u);
-  _g4_t_v379 &v379 = *reinterpret_cast<_g4_t_v379 *>(_g4_sf + 52u);
-  _g4_t_v380 &v380 = *reinterpret_cast<_g4_t_v380 *>(_g4_sf + 52u);
-  _g4_t_v381 &v381 = *reinterpret_cast<_g4_t_v381 *>(_g4_sf + 52u);
-  _g4_t_v382 &v382 = *reinterpret_cast<_g4_t_v382 *>(_g4_sf + 52u);
-  _g4_t_v383 &v383 = *reinterpret_cast<_g4_t_v383 *>(_g4_sf + 52u);
-  _g4_t_v384 &v384 = *reinterpret_cast<_g4_t_v384 *>(_g4_sf + 52u);
-  _g4_t_v385 &v385 = *reinterpret_cast<_g4_t_v385 *>(_g4_sf + 52u);
-  _g4_t_v386 &v386 = *reinterpret_cast<_g4_t_v386 *>(_g4_sf + 52u);
-  _g4_t_v387 &v387 = *reinterpret_cast<_g4_t_v387 *>(_g4_sf + 52u);
-  _g4_t_v388 &v388 = *reinterpret_cast<_g4_t_v388 *>(_g4_sf + 52u);
-  _g4_t_v389 &v389 = *reinterpret_cast<_g4_t_v389 *>(_g4_sf + 52u);
-  _g4_t_v390 &v390 = *reinterpret_cast<_g4_t_v390 *>(_g4_sf + 52u);
-  _g4_t_v391 &v391 = *reinterpret_cast<_g4_t_v391 *>(_g4_sf + 52u);
-  _g4_t_v392 &v392 = *reinterpret_cast<_g4_t_v392 *>(_g4_sf + 52u);
-  _g4_t_v393 &v393 = *reinterpret_cast<_g4_t_v393 *>(_g4_sf + 52u);
-  _g4_t_v394 &v394 = *reinterpret_cast<_g4_t_v394 *>(_g4_sf + 52u);
-  _g4_t_v395 &v395 = *reinterpret_cast<_g4_t_v395 *>(_g4_sf + 52u);
-  _g4_t_v396 &v396 = *reinterpret_cast<_g4_t_v396 *>(_g4_sf + 52u);
-  _g4_t_v397 &v397 = *reinterpret_cast<_g4_t_v397 *>(_g4_sf + 52u);
-  _g4_t_v398 &v398 = *reinterpret_cast<_g4_t_v398 *>(_g4_sf + 52u);
-  _g4_t_v399 &v399 = *reinterpret_cast<_g4_t_v399 *>(_g4_sf + 52u);
-  _g4_t_v400 &v400 = *reinterpret_cast<_g4_t_v400 *>(_g4_sf + 52u);
-  _g4_t_v401 &v401 = *reinterpret_cast<_g4_t_v401 *>(_g4_sf + 52u);
-  _g4_t_v402 &v402 = *reinterpret_cast<_g4_t_v402 *>(_g4_sf + 52u);
-  _g4_t_v403 &v403 = *reinterpret_cast<_g4_t_v403 *>(_g4_sf + 52u);
-  _g4_t_v404 &v404 = *reinterpret_cast<_g4_t_v404 *>(_g4_sf + 52u);
-  _g4_t_v405 &v405 = *reinterpret_cast<_g4_t_v405 *>(_g4_sf + 52u);
-  _g4_t_v406 &v406 = *reinterpret_cast<_g4_t_v406 *>(_g4_sf + 52u);
-  _g4_t_v407 &v407 = *reinterpret_cast<_g4_t_v407 *>(_g4_sf + 52u);
-  _g4_t_v408 &v408 = *reinterpret_cast<_g4_t_v408 *>(_g4_sf + 52u);
-  _g4_t_v409 &v409 = *reinterpret_cast<_g4_t_v409 *>(_g4_sf + 52u);
-  _g4_t_v410 &v410 = *reinterpret_cast<_g4_t_v410 *>(_g4_sf + 52u);
-  _g4_t_v411 &v411 = *reinterpret_cast<_g4_t_v411 *>(_g4_sf + 52u);
-  _g4_t_v412 &v412 = *reinterpret_cast<_g4_t_v412 *>(_g4_sf + 52u);
-  _g4_t_v413 &v413 = *reinterpret_cast<_g4_t_v413 *>(_g4_sf + 52u);
-  _g4_t_v414 &v414 = *reinterpret_cast<_g4_t_v414 *>(_g4_sf + 52u);
-  _g4_t_v415 &v415 = *reinterpret_cast<_g4_t_v415 *>(_g4_sf + 52u);
-  _g4_t_v416 &v416 = *reinterpret_cast<_g4_t_v416 *>(_g4_sf + 52u);
-  _g4_t_v417 &v417 = *reinterpret_cast<_g4_t_v417 *>(_g4_sf + 52u);
-  _g4_t_v418 &v418 = *reinterpret_cast<_g4_t_v418 *>(_g4_sf + 52u);
-  _g4_t_v419 &v419 = *reinterpret_cast<_g4_t_v419 *>(_g4_sf + 52u);
-  _g4_t_v420 &v420 = *reinterpret_cast<_g4_t_v420 *>(_g4_sf + 52u);
-  _g4_t_v421 &v421 = *reinterpret_cast<_g4_t_v421 *>(_g4_sf + 52u);
-  _g4_t_v422 &v422 = *reinterpret_cast<_g4_t_v422 *>(_g4_sf + 52u);
-  _g4_t_v423 &v423 = *reinterpret_cast<_g4_t_v423 *>(_g4_sf + 52u);
-  _g4_t_v424 &v424 = *reinterpret_cast<_g4_t_v424 *>(_g4_sf + 52u);
-  _g4_t_v425 &v425 = *reinterpret_cast<_g4_t_v425 *>(_g4_sf + 52u);
-  _g4_t_v426 &v426 = *reinterpret_cast<_g4_t_v426 *>(_g4_sf + 56u);
-  _g4_t_v427 &v427 = *reinterpret_cast<_g4_t_v427 *>(_g4_sf + 56u);
-  _g4_t_v428 &v428 = *reinterpret_cast<_g4_t_v428 *>(_g4_sf + 56u);
-  _g4_t_v429 &v429 = *reinterpret_cast<_g4_t_v429 *>(_g4_sf + 56u);
-  _g4_t_v430 &v430 = *reinterpret_cast<_g4_t_v430 *>(_g4_sf + 56u);
-  _g4_t_v431 &v431 = *reinterpret_cast<_g4_t_v431 *>(_g4_sf + 56u);
-  _g4_t_v432 &v432 = *reinterpret_cast<_g4_t_v432 *>(_g4_sf + 56u);
-  _g4_t_v433 &v433 = *reinterpret_cast<_g4_t_v433 *>(_g4_sf + 56u);
-  _g4_t_v434 &v434 = *reinterpret_cast<_g4_t_v434 *>(_g4_sf + 56u);
-  _g4_t_v435 &v435 = *reinterpret_cast<_g4_t_v435 *>(_g4_sf + 56u);
-  _g4_t_v436 &v436 = *reinterpret_cast<_g4_t_v436 *>(_g4_sf + 56u);
-  _g4_t_v437 &v437 = *reinterpret_cast<_g4_t_v437 *>(_g4_sf + 56u);
-  _g4_t_v438 &v438 = *reinterpret_cast<_g4_t_v438 *>(_g4_sf + 56u);
-  _g4_t_v439 &v439 = *reinterpret_cast<_g4_t_v439 *>(_g4_sf + 56u);
-  _g4_t_v440 &v440 = *reinterpret_cast<_g4_t_v440 *>(_g4_sf + 56u);
-  _g4_t_v441 &v441 = *reinterpret_cast<_g4_t_v441 *>(_g4_sf + 56u);
-  _g4_t_v442 &v442 = *reinterpret_cast<_g4_t_v442 *>(_g4_sf + 60u);
-  _g4_t_v443 &v443 = *reinterpret_cast<_g4_t_v443 *>(_g4_sf + 60u);
-  _g4_t_v444 &v444 = *reinterpret_cast<_g4_t_v444 *>(_g4_sf + 60u);
-  _g4_t_v445 &v445 = *reinterpret_cast<_g4_t_v445 *>(_g4_sf + 60u);
-  _g4_t_v446 &v446 = *reinterpret_cast<_g4_t_v446 *>(_g4_sf + 60u);
-  _g4_t_v447 &v447 = *reinterpret_cast<_g4_t_v447 *>(_g4_sf + 60u);
-  _g4_t_v448 &v448 = *reinterpret_cast<_g4_t_v448 *>(_g4_sf + 60u);
-  _g4_t_v449 &v449 = *reinterpret_cast<_g4_t_v449 *>(_g4_sf + 60u);
-  _g4_t_v450 &v450 = *reinterpret_cast<_g4_t_v450 *>(_g4_sf + 60u);
-  _g4_t_v451 &v451 = *reinterpret_cast<_g4_t_v451 *>(_g4_sf + 60u);
-  _g4_t_v452 &v452 = *reinterpret_cast<_g4_t_v452 *>(_g4_sf + 60u);
-  _g4_t_v453 &v453 = *reinterpret_cast<_g4_t_v453 *>(_g4_sf + 60u);
-  _g4_t_v454 &v454 = *reinterpret_cast<_g4_t_v454 *>(_g4_sf + 60u);
-  _g4_t_v455 &v455 = *reinterpret_cast<_g4_t_v455 *>(_g4_sf + 60u);
-  _g4_t_v456 &v456 = *reinterpret_cast<_g4_t_v456 *>(_g4_sf + 60u);
-  _g4_t_v457 &v457 = *reinterpret_cast<_g4_t_v457 *>(_g4_sf + 60u);
-  _g4_t_v458 &v458 = *reinterpret_cast<_g4_t_v458 *>(_g4_sf + 60u);
-  _g4_t_v459 &v459 = *reinterpret_cast<_g4_t_v459 *>(_g4_sf + 60u);
-  _g4_t_v460 &v460 = *reinterpret_cast<_g4_t_v460 *>(_g4_sf + 60u);
-  _g4_t_v461 &v461 = *reinterpret_cast<_g4_t_v461 *>(_g4_sf + 60u);
-  _g4_t_v462 &v462 = *reinterpret_cast<_g4_t_v462 *>(_g4_sf + 60u);
-  _g4_t_v463 &v463 = *reinterpret_cast<_g4_t_v463 *>(_g4_sf + 60u);
-  _g4_t_v464 &v464 = *reinterpret_cast<_g4_t_v464 *>(_g4_sf + 60u);
-  _g4_t_v465 &v465 = *reinterpret_cast<_g4_t_v465 *>(_g4_sf + 60u);
-  _g4_t_v466 &v466 = *reinterpret_cast<_g4_t_v466 *>(_g4_sf + 60u);
-  _g4_t_v467 &v467 = *reinterpret_cast<_g4_t_v467 *>(_g4_sf + 60u);
-  _g4_t_v468 &v468 = *reinterpret_cast<_g4_t_v468 *>(_g4_sf + 60u);
-  _g4_t_v469 &v469 = *reinterpret_cast<_g4_t_v469 *>(_g4_sf + 60u);
-  _g4_t_v470 &v470 = *reinterpret_cast<_g4_t_v470 *>(_g4_sf + 60u);
-  _g4_t_v471 &v471 = *reinterpret_cast<_g4_t_v471 *>(_g4_sf + 84u);
-  _g4_t_v472 &v472 = *reinterpret_cast<_g4_t_v472 *>(_g4_sf + 84u);
-  _g4_t_v473 &v473 = *reinterpret_cast<_g4_t_v473 *>(_g4_sf + 84u);
-  _g4_t_v474 &v474 = *reinterpret_cast<_g4_t_v474 *>(_g4_sf + 84u);
-  _g4_t_v475 &v475 = *reinterpret_cast<_g4_t_v475 *>(_g4_sf + 84u);
-  _g4_t_v476 &v476 = *reinterpret_cast<_g4_t_v476 *>(_g4_sf + 84u);
-  _g4_t_v477 &v477 = *reinterpret_cast<_g4_t_v477 *>(_g4_sf + 84u);
-  _g4_t_v478 &v478 = *reinterpret_cast<_g4_t_v478 *>(_g4_sf + 84u);
-  _g4_t_VU30 &VU30 = *reinterpret_cast<_g4_t_VU30 *>(_g4_sf + 84u);
-  _g4_t_v480 &v480 = *reinterpret_cast<_g4_t_v480 *>(_g4_sf + 84u);
-  _g4_t_v481 &v481 = *reinterpret_cast<_g4_t_v481 *>(_g4_sf + 84u);
-  _g4_t_v482 &v482 = *reinterpret_cast<_g4_t_v482 *>(_g4_sf + 84u);
-  _g4_t_v483 &v483 = *reinterpret_cast<_g4_t_v483 *>(_g4_sf + 88u);
-  _g4_t_v484 &v484 = *reinterpret_cast<_g4_t_v484 *>(_g4_sf + 92u);
-  _g4_t_v485 &v485 = *reinterpret_cast<_g4_t_v485 *>(_g4_sf + 96u);
-  _g4_t_v486 &v486 = *reinterpret_cast<_g4_t_v486 *>(_g4_sf + 100u);
-  _g4_t_v487 &v487 = *reinterpret_cast<_g4_t_v487 *>(_g4_sf + 104u);
-  _g4_t_v488 &v488 = *reinterpret_cast<_g4_t_v488 *>(_g4_sf + 104u);
-  _g4_t_v489 &v489 = *reinterpret_cast<_g4_t_v489 *>(_g4_sf + 104u);
-  _g4_t_v490 &v490 = *reinterpret_cast<_g4_t_v490 *>(_g4_sf + 104u);
-  _g4_t_v491 &v491 = *reinterpret_cast<_g4_t_v491 *>(_g4_sf + 104u);
-  _g4_t_v492 &v492 = *reinterpret_cast<_g4_t_v492 *>(_g4_sf + 104u);
-  _g4_t_v493 &v493 = *reinterpret_cast<_g4_t_v493 *>(_g4_sf + 104u);
-  _g4_t_v494 &v494 = *reinterpret_cast<_g4_t_v494 *>(_g4_sf + 104u);
-  _g4_t_v495 &v495 = *reinterpret_cast<_g4_t_v495 *>(_g4_sf + 104u);
-  _g4_t_v496 &v496 = *reinterpret_cast<_g4_t_v496 *>(_g4_sf + 104u);
-  _g4_t_v497 &v497 = *reinterpret_cast<_g4_t_v497 *>(_g4_sf + 104u);
-  _g4_t_v498 &v498 = *reinterpret_cast<_g4_t_v498 *>(_g4_sf + 104u);
-  _g4_t_v499 &v499 = *reinterpret_cast<_g4_t_v499 *>(_g4_sf + 104u);
-  _g4_t_v500 &v500 = *reinterpret_cast<_g4_t_v500 *>(_g4_sf + 104u);
-  _g4_t_v501 &v501 = *reinterpret_cast<_g4_t_v501 *>(_g4_sf + 104u);
-  _g4_t_v502 &v502 = *reinterpret_cast<_g4_t_v502 *>(_g4_sf + 104u);
-  _g4_t_v503 &v503 = *reinterpret_cast<_g4_t_v503 *>(_g4_sf + 104u);
-  _g4_t_MemberIndex &MemberIndex = *reinterpret_cast<_g4_t_MemberIndex *>(_g4_sf + 104u);
-  _g4_t_v505 &v505 = *reinterpret_cast<_g4_t_v505 *>(_g4_sf + 104u);
-  _g4_t_v506 &v506 = *reinterpret_cast<_g4_t_v506 *>(_g4_sf + 104u);
-  _g4_t_v507 &v507 = *reinterpret_cast<_g4_t_v507 *>(_g4_sf + 104u);
-  _g4_t_v508 &v508 = *reinterpret_cast<_g4_t_v508 *>(_g4_sf + 104u);
-  _g4_t_v509 &v509 = *reinterpret_cast<_g4_t_v509 *>(_g4_sf + 104u);
-  _g4_t_v510 &v510 = *reinterpret_cast<_g4_t_v510 *>(_g4_sf + 104u);
-  _g4_t_v511 &v511 = *reinterpret_cast<_g4_t_v511 *>(_g4_sf + 104u);
-  _g4_t_v512 &v512 = *reinterpret_cast<_g4_t_v512 *>(_g4_sf + 104u);
-  _g4_t_v513 &v513 = *reinterpret_cast<_g4_t_v513 *>(_g4_sf + 104u);
-  _g4_t_v514 &v514 = *reinterpret_cast<_g4_t_v514 *>(_g4_sf + 104u);
-  _g4_t_v515 &v515 = *reinterpret_cast<_g4_t_v515 *>(_g4_sf + 104u);
-  _g4_t_v516 &v516 = *reinterpret_cast<_g4_t_v516 *>(_g4_sf + 104u);
-  _g4_t_v517 &v517 = *reinterpret_cast<_g4_t_v517 *>(_g4_sf + 108u);
-  _g4_t_v518 &v518 = *reinterpret_cast<_g4_t_v518 *>(_g4_sf + 108u);
-  _g4_t_v519 &v519 = *reinterpret_cast<_g4_t_v519 *>(_g4_sf + 108u);
-  _g4_t_v520 &v520 = *reinterpret_cast<_g4_t_v520 *>(_g4_sf + 108u);
-  _g4_t_v521 &v521 = *reinterpret_cast<_g4_t_v521 *>(_g4_sf + 108u);
-  _g4_t_v522 &v522 = *reinterpret_cast<_g4_t_v522 *>(_g4_sf + 108u);
-  _g4_t_v523 &v523 = *reinterpret_cast<_g4_t_v523 *>(_g4_sf + 108u);
-  _g4_t_v524 &v524 = *reinterpret_cast<_g4_t_v524 *>(_g4_sf + 108u);
-  _g4_t_v525 &v525 = *reinterpret_cast<_g4_t_v525 *>(_g4_sf + 108u);
-  _g4_t_v526 &v526 = *reinterpret_cast<_g4_t_v526 *>(_g4_sf + 108u);
-  _g4_t_v527 &v527 = *reinterpret_cast<_g4_t_v527 *>(_g4_sf + 108u);
-  _g4_t_v528 &v528 = *reinterpret_cast<_g4_t_v528 *>(_g4_sf + 108u);
-  _g4_t_v529 &v529 = *reinterpret_cast<_g4_t_v529 *>(_g4_sf + 108u);
-  _g4_t_v530 &v530 = *reinterpret_cast<_g4_t_v530 *>(_g4_sf + 108u);
-  _g4_t_v531 &v531 = *reinterpret_cast<_g4_t_v531 *>(_g4_sf + 108u);
-  _g4_t_v532 &v532 = *reinterpret_cast<_g4_t_v532 *>(_g4_sf + 108u);
-  _g4_t_v533 &v533 = *reinterpret_cast<_g4_t_v533 *>(_g4_sf + 108u);
-  _g4_t_v534 &v534 = *reinterpret_cast<_g4_t_v534 *>(_g4_sf + 108u);
-  _g4_t_v535 &v535 = *reinterpret_cast<_g4_t_v535 *>(_g4_sf + 108u);
-  _g4_t_v536 &v536 = *reinterpret_cast<_g4_t_v536 *>(_g4_sf + 108u);
-  _g4_t_v537 &v537 = *reinterpret_cast<_g4_t_v537 *>(_g4_sf + 116u);
-  _g4_t_v538 &v538 = *reinterpret_cast<_g4_t_v538 *>(_g4_sf + 116u);
-  _g4_t_v539 &v539 = *reinterpret_cast<_g4_t_v539 *>(_g4_sf + 116u);
-  _g4_t_v540 &v540 = *reinterpret_cast<_g4_t_v540 *>(_g4_sf + 116u);
-  _g4_t_v541 &v541 = *reinterpret_cast<_g4_t_v541 *>(_g4_sf + 116u);
-  _g4_t_v542 &v542 = *reinterpret_cast<_g4_t_v542 *>(_g4_sf + 116u);
-  _g4_t_v543 &v543 = *reinterpret_cast<_g4_t_v543 *>(_g4_sf + 116u);
-  _g4_t_v544 &v544 = *reinterpret_cast<_g4_t_v544 *>(_g4_sf + 116u);
-  _g4_t_v545 &v545 = *reinterpret_cast<_g4_t_v545 *>(_g4_sf + 116u);
-  _g4_t_v546 &v546 = *reinterpret_cast<_g4_t_v546 *>(_g4_sf + 116u);
-  _g4_t_v547 &v547 = *reinterpret_cast<_g4_t_v547 *>(_g4_sf + 116u);
-  _g4_t_v548 &v548 = *reinterpret_cast<_g4_t_v548 *>(_g4_sf + 116u);
-  _g4_t_v549 &v549 = *reinterpret_cast<_g4_t_v549 *>(_g4_sf + 116u);
-  _g4_t_v550 &v550 = *reinterpret_cast<_g4_t_v550 *>(_g4_sf + 116u);
-  _g4_t_v551 &v551 = *reinterpret_cast<_g4_t_v551 *>(_g4_sf + 124u);
-  _g4_t_v552 &v552 = *reinterpret_cast<_g4_t_v552 *>(_g4_sf + 128u);
-  _g4_t_ExceptionHandlerInfo &ExceptionHandlerInfo = *reinterpret_cast<_g4_t_ExceptionHandlerInfo *>(_g4_sf + 128u);
-  _g4_t_v554 &v554 = *reinterpret_cast<_g4_t_v554 *>(_g4_sf + 128u);
-  _g4_t_v555 &v555 = *reinterpret_cast<_g4_t_v555 *>(_g4_sf + 128u);
-  _g4_t_v556 &v556 = *reinterpret_cast<_g4_t_v556 *>(_g4_sf + 128u);
-  _g4_t_v557 &v557 = *reinterpret_cast<_g4_t_v557 *>(_g4_sf + 128u);
-  _g4_t_v558 &v558 = *reinterpret_cast<_g4_t_v558 *>(_g4_sf + 128u);
-  _g4_t_v559 &v559 = *reinterpret_cast<_g4_t_v559 *>(_g4_sf + 128u);
-  _g4_t_v560 &v560 = *reinterpret_cast<_g4_t_v560 *>(_g4_sf + 128u);
-  _g4_t_v561 &v561 = *reinterpret_cast<_g4_t_v561 *>(_g4_sf + 128u);
-  _g4_t_v562 &v562 = *reinterpret_cast<_g4_t_v562 *>(_g4_sf + 128u);
-  _g4_t_Array &Array = *reinterpret_cast<_g4_t_Array *>(_g4_sf + 128u);
-  _g4_t_v564 &v564 = *reinterpret_cast<_g4_t_v564 *>(_g4_sf + 128u);
-  _g4_t_v565 &v565 = *reinterpret_cast<_g4_t_v565 *>(_g4_sf + 128u);
-  _g4_t_v566 &v566 = *reinterpret_cast<_g4_t_v566 *>(_g4_sf + 132u);
-  _g4_t_v567 &v567 = *reinterpret_cast<_g4_t_v567 *>(_g4_sf + 136u);
-  _g4_t_v568 &v568 = *reinterpret_cast<_g4_t_v568 *>(_g4_sf + 142u);
-  _g4_t_v569 &v569 = *reinterpret_cast<_g4_t_v569 *>(_g4_sf + 143u);
-  _g4_t_v570 &v570 = *reinterpret_cast<_g4_t_v570 *>(_g4_sf + 144u);
-  _g4_t_v571 &v571 = *reinterpret_cast<_g4_t_v571 *>(_g4_sf + 148u);
-  _g4_t_v572 &v572 = *reinterpret_cast<_g4_t_v572 *>(_g4_sf + 152u);
-  _g4_t_v573 &v573 = *reinterpret_cast<_g4_t_v573 *>(_g4_sf + 156u);
-  _g4_t_v574 &v574 = *reinterpret_cast<_g4_t_v574 *>(_g4_sf + 172u);
-  _g4_t_v575 &v575 = *reinterpret_cast<_g4_t_v575 *>(_g4_sf + 173u);
-  _g4_t_v576 &v576 = *reinterpret_cast<_g4_t_v576 *>(_g4_sf + 188u);
-  _g4_t_v577 &v577 = *reinterpret_cast<_g4_t_v577 *>(_g4_sf + 192u);
-  _g4_t_v578 &v578 = *reinterpret_cast<_g4_t_v578 *>(_g4_sf + 204u);
-  _g4_t_v579 &v579 = *reinterpret_cast<_g4_t_v579 *>(_g4_sf + 228u);
-  _g4_t_v580 &v580 = *reinterpret_cast<_g4_t_v580 *>(_g4_sf + 232u);
-  _g4_t_v581 &v581 = *reinterpret_cast<_g4_t_v581 *>(_g4_sf + 240u);
-  _g4_t_v582 &v582 = *reinterpret_cast<_g4_t_v582 *>(_g4_sf + 252u);
-  _g4_t_v583 &v583 = *reinterpret_cast<_g4_t_v583 *>(_g4_sf + 256u);
-  _g4_t_v584 &v584 = *reinterpret_cast<_g4_t_v584 *>(_g4_sf + 264u);
-  _g4_t_v585 &v585 = *reinterpret_cast<_g4_t_v585 *>(_g4_sf + 276u);
-  _g4_t_v586 &v586 = *reinterpret_cast<_g4_t_v586 *>(_g4_sf + 288u);
-  _g4_t_v587 &v587 = *reinterpret_cast<_g4_t_v587 *>(_g4_sf + 292u);
-  _g4_t_v588 &v588 = *reinterpret_cast<_g4_t_v588 *>(_g4_sf + 300u);
-  _g4_t_v589 &v589 = *reinterpret_cast<_g4_t_v589 *>(_g4_sf + 312u);
-  _g4_t_v590 &v590 = *reinterpret_cast<_g4_t_v590 *>(_g4_sf + 324u);
-  _g4_t_v591 &v591 = *reinterpret_cast<_g4_t_v591 *>(_g4_sf + 328u);
-  _g4_t_v592 &v592 = *reinterpret_cast<_g4_t_v592 *>(_g4_sf + 336u);
-  _g4_t_v593 &v593 = *reinterpret_cast<_g4_t_v593 *>(_g4_sf + 348u);
-  _g4_t_v594 &v594 = *reinterpret_cast<_g4_t_v594 *>(_g4_sf + 360u);
-  _g4_t_v595 &v595 = *reinterpret_cast<_g4_t_v595 *>(_g4_sf + 372u);
-  _g4_t_v596 &v596 = *reinterpret_cast<_g4_t_v596 *>(_g4_sf + 384u);
-  _g4_t_v597 &v597 = *reinterpret_cast<_g4_t_v597 *>(_g4_sf + 388u);
-  _g4_t_v598 &v598 = *reinterpret_cast<_g4_t_v598 *>(_g4_sf + 396u);
-  _g4_t_v599 &v599 = *reinterpret_cast<_g4_t_v599 *>(_g4_sf + 408u);
-  _g4_t_v600 &v600 = *reinterpret_cast<_g4_t_v600 *>(_g4_sf + 412u);
-  _g4_t_v601 &v601 = *reinterpret_cast<_g4_t_v601 *>(_g4_sf + 420u);
-  _g4_t_v602 &v602 = *reinterpret_cast<_g4_t_v602 *>(_g4_sf + 432u);
-  _g4_t_v603 &v603 = *reinterpret_cast<_g4_t_v603 *>(_g4_sf + 436u);
-  _g4_t_v604 &v604 = *reinterpret_cast<_g4_t_v604 *>(_g4_sf + 444u);
-  _g4_t_v605 &v605 = *reinterpret_cast<_g4_t_v605 *>(_g4_sf + 456u);
-  _g4_t_v606 &v606 = *reinterpret_cast<_g4_t_v606 *>(_g4_sf + 460u);
-  _g4_t_v607 &v607 = *reinterpret_cast<_g4_t_v607 *>(_g4_sf + 468u);
-  _g4_t_v608 &v608 = *reinterpret_cast<_g4_t_v608 *>(_g4_sf + 480u);
-  _g4_t_v609 &v609 = *reinterpret_cast<_g4_t_v609 *>(_g4_sf + 484u);
-  _g4_t_v610 &v610 = *reinterpret_cast<_g4_t_v610 *>(_g4_sf + 492u);
-  _g4_t_v611 &v611 = *reinterpret_cast<_g4_t_v611 *>(_g4_sf + 496u);
-  _g4_t_v612 &v612 = *reinterpret_cast<_g4_t_v612 *>(_g4_sf + 504u);
-  _g4_t_v613 &v613 = *reinterpret_cast<_g4_t_v613 *>(_g4_sf + 516u);
-  _g4_t_v614 &v614 = *reinterpret_cast<_g4_t_v614 *>(_g4_sf + 520u);
-  _g4_t_v615 &v615 = *reinterpret_cast<_g4_t_v615 *>(_g4_sf + 528u);
-  _g4_t_v616 &v616 = *reinterpret_cast<_g4_t_v616 *>(_g4_sf + 540u);
-  _g4_t_v617 &v617 = *reinterpret_cast<_g4_t_v617 *>(_g4_sf + 541u);
-  _g4_t_v618 &v618 = *reinterpret_cast<_g4_t_v618 *>(_g4_sf + 544u);
-  _g4_t_v619 &v619 = *reinterpret_cast<_g4_t_v619 *>(_g4_sf + 560u);
-  _g4_t_v620 &v620 = *reinterpret_cast<_g4_t_v620 *>(_g4_sf + 572u);
-  _g4_t_v621 &v621 = *reinterpret_cast<_g4_t_v621 *>(_g4_sf + 576u);
-  _g4_t_v622 &v622 = *reinterpret_cast<_g4_t_v622 *>(_g4_sf + 592u);
-  _g4_t_v623 &v623 = *reinterpret_cast<_g4_t_v623 *>(_g4_sf + 604u);
-  _g4_t_v624 &v624 = *reinterpret_cast<_g4_t_v624 *>(_g4_sf + 608u);
-  _g4_t_v625 &v625 = *reinterpret_cast<_g4_t_v625 *>(_g4_sf + 616u);
-  _g4_t_v626 &v626 = *reinterpret_cast<_g4_t_v626 *>(_g4_sf + 620u);
-  _g4_t_v627 &v627 = *reinterpret_cast<_g4_t_v627 *>(_g4_sf + 628u);
-  _g4_t_v628 &v628 = *reinterpret_cast<_g4_t_v628 *>(_g4_sf + 632u);
-  _g4_t_v629 &v629 = *reinterpret_cast<_g4_t_v629 *>(_g4_sf + 640u);
-  _g4_t_v630 &v630 = *reinterpret_cast<_g4_t_v630 *>(_g4_sf + 652u);
-  _g4_t_v631 &v631 = *reinterpret_cast<_g4_t_v631 *>(_g4_sf + 664u);
-  _g4_t_v632 &v632 = *reinterpret_cast<_g4_t_v632 *>(_g4_sf + 676u);
-  _g4_t_v633 &v633 = *reinterpret_cast<_g4_t_v633 *>(_g4_sf + 688u);
-  _g4_t_v634 &v634 = *reinterpret_cast<_g4_t_v634 *>(_g4_sf + 700u);
-  _g4_t_v635 &v635 = *reinterpret_cast<_g4_t_v635 *>(_g4_sf + 712u);
-  _g4_t_v636 &v636 = *reinterpret_cast<_g4_t_v636 *>(_g4_sf + 716u);
-  _g4_t_v637 &v637 = *reinterpret_cast<_g4_t_v637 *>(_g4_sf + 732u);
-  _g4_t_v638 &v638 = *reinterpret_cast<_g4_t_v638 *>(_g4_sf + 744u);
-  _g4_t_v639 &v639 = *reinterpret_cast<_g4_t_v639 *>(_g4_sf + 748u);
-  _g4_t_v640 &v640 = *reinterpret_cast<_g4_t_v640 *>(_g4_sf + 750u);
-  _g4_t_v641 &v641 = *reinterpret_cast<_g4_t_v641 *>(_g4_sf + 751u);
-  _g4_t_v642 &v642 = *reinterpret_cast<_g4_t_v642 *>(_g4_sf + 764u);
-  _g4_t_v643 &v643 = *reinterpret_cast<_g4_t_v643 *>(_g4_sf + 776u);
-  _g4_t_v644 &v644 = *reinterpret_cast<_g4_t_v644 *>(_g4_sf + 783u);
-  _g4_t_v645 &v645 = *reinterpret_cast<_g4_t_v645 *>(_g4_sf + 796u);
-  _g4_t_v646 &v646 = *reinterpret_cast<_g4_t_v646 *>(_g4_sf + 800u);
-  _g4_t_v647 &v647 = *reinterpret_cast<_g4_t_v647 *>(_g4_sf + 808u);
-  _g4_t_v648 &v648 = *reinterpret_cast<_g4_t_v648 *>(_g4_sf + 812u);
-  _g4_t_v649 &v649 = *reinterpret_cast<_g4_t_v649 *>(_g4_sf + 814u);
-  _g4_t_v650 &v650 = *reinterpret_cast<_g4_t_v650 *>(_g4_sf + 815u);
-  _g4_t_v651 &v651 = *reinterpret_cast<_g4_t_v651 *>(_g4_sf + 976u);
-  _g4_t_v652 &v652 = *reinterpret_cast<_g4_t_v652 *>(_g4_sf + 1028u);
+  struct alignas(4) LocalASValueChar {
+    char b0;
+    char b1;
+    uint8_t pad[10];
+  };
+  struct alignas(4) LocalASValueRef {
+    uint8_t head[4];
+    gameswf::RefCounted::Self *ptr;
+    uint32_t pad;
+  };
+  struct alignas(4) LocalASValueInt {
+    uint8_t head[4];
+    int val;
+    uint32_t pad;
+  };
+  struct alignas(4) LocalASValue616 {
+    char b0;
+    char b1;
+    uint8_t pad0[2];
+    gameswf::RefCounted::Self *ptr;
+    uint32_t pad1;
+  };
+  struct alignas(4) LocalASValue620 {
+    unsigned int head;
+    gameswf::ASObject::Self *ptr;
+    uint32_t pad;
+  };
+  struct alignas(4) LocalASValueDouble {
+    uint8_t head[4];
+    uint8_t payload[8];
+  };
+  struct alignas(4) LocalString634 {
+    uint8_t head[8];
+    uint32_t pad;
+    gameswf::Self *data;
+    int hash_flags;
+  };
+  struct alignas(4) LocalString637 {
+    uint8_t head[8];
+    uint32_t pad;
+    gameswf::Self *data;
+    int16_t hash_lo;
+    char hash_b2;
+    char flags;
+  };
+  struct alignas(4) LocalString642 {
+    uint8_t head[8];
+    uint32_t pad;
+    gameswf::Self *data;
+    uint8_t pad2[3];
+    char flags;
+  };
+  struct alignas(4) LocalASEnv645 {
+    int data;
+    char *size;
+    uint8_t body[172];
+    char m_exception[52];
+  };
+  struct alignas(4) LocalASValue645 {
+    int head;
+    char *payload;
+    uint32_t pad;
+  };
+  struct alignas(4) LocalString645 {
+    int head0;
+    uint32_t pad1;
+    uint32_t pad2;
+    gameswf::Self *data;
+    int16_t hash_lo;
+    char hash_b2;
+    char flags;
+  };
+  LocalHashIter iter566;
+  bool v568;
+  bool v569;
+  gameswf::ASObject::Self *v570;
+  unsigned int v571;
+  int v572;
+  int v573[4];
+  LocalASValueChar val574;
+  LocalASValueRef val576;
+  alignas(4) uint8_t v578[24];
+  LocalASValueInt val579;
+  alignas(4) uint8_t v581[12];
+  LocalASValueInt val582;
+  alignas(4) uint8_t v584[12];
+  alignas(4) uint8_t v585[12];
+  LocalASValueInt val586;
+  alignas(4) uint8_t v588[12];
+  alignas(4) uint8_t v589[12];
+  LocalASValueInt val590;
+  alignas(4) uint8_t v592[12];
+  alignas(4) uint8_t v593[12];
+  alignas(4) uint8_t v594[12];
+  alignas(4) uint8_t v595[12];
+  LocalASValueInt val596;
+  alignas(4) uint8_t v598[12];
+  LocalASValueRef val599;
+  alignas(4) uint8_t v601[12];
+  LocalASValueInt val602;
+  alignas(4) uint8_t v604[12];
+  LocalASValueRef val605;
+  alignas(4) uint8_t v607[12];
+  LocalASValueRef val608;
+  LocalASValueRef val610;
+  alignas(4) uint8_t v612[12];
+  LocalASValueInt val613;
+  alignas(4) uint8_t v615[12];
+  LocalASValue616 val616;
+  alignas(4) uint8_t v619[12];
+  LocalASValue620 val620;
+  alignas(4) uint8_t v622[12];
+  LocalASValueDouble val623;
+  LocalASValueDouble val625;
+  LocalASValueDouble val627;
+  alignas(4) uint8_t v629[12];
+  alignas(4) uint8_t v630[12];
+  alignas(4) uint8_t v631[12];
+  alignas(4) uint8_t v632[12];
+  alignas(4) uint8_t v633[12];
+  LocalString634 s634;
+  LocalString637 s637;
+  LocalString642 s642;
+  LocalASEnv645 env645;
+  LocalASValue645 val645;
+  LocalString645 str645;
 
   ExceptionTarget = 0;
-  v652 = &a2;
   v486 = a5;
   v551 = a2;
   v484 = a6;
   v485 = a3;
-  v8 = (v636 | 0x7FFFFFu) >> 16;
+  v8 = (s634.hash_flags | 0x7FFFFFu) >> 16;
   v9 = a4;
-  LOWORD(v636) = -1;
+  LOWORD(s634.hash_flags) = -1;
   v483 = a7;
-  v634[0] = 1;
-  v634[1] = 0;
-  BYTE2(v636) = v8 & 0x7F;
-  HIBYTE(v636) |= 1u;
+  s634.head[0] = 1;
+  s634.head[1] = 0;
+  BYTE2(s634.hash_flags) = v8 & 0x7F;
+  HIBYTE(s634.hash_flags) |= 1u;
   while ( 2 )
   {
     v552 = (gameswf::RefCounted::Self *)(ExceptionTarget + 1);
@@ -2343,17 +1789,17 @@ void gameswf::AS3Function::execute(long double nan_arg, gameswf::AS3Function::Se
       case 3u:
         v12 = *((uint32_t *)v9 + 1);
         v13 = *(uint32_t *)v9;
-        LOWORD(v645) = 0;
-        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)&v645, (const gameswf::ASValue::Self *)(v13 + 4 * (3 * v12 - 3)));
+        LOWORD(val645.head) = 0;
+        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)&val645.head, (const gameswf::ASValue::Self *)(v13 + 4 * (3 * v12 - 3)));
         gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 1);
         ExceptionHandlerInfo = (gameswf::RefCounted::Self *)gameswf::AS3Function::getExceptionHandlerInfo(
                                                         v551,
-                                                        (gameswf::ASValue::Self *)&v645,
+                                                        (gameswf::ASValue::Self *)&val645.head,
                                                         (int)(uintptr_t)(v552));
         if ( ExceptionHandlerInfo == nullptr )
         {
-          gameswf::ASValue::opAssign((gameswf::ASValue::Self *)(v483 + 180), (const gameswf::ASValue::Self *)&v645);
-          gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v645);
+          gameswf::ASValue::opAssign((gameswf::ASValue::Self *)(v483 + 180), (const gameswf::ASValue::Self *)&val645.head);
+          gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&val645.head);
           goto LABEL_4;
         }
         gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, 0);
@@ -2370,22 +1816,22 @@ void gameswf::AS3Function::execute(long double nan_arg, gameswf::AS3Function::Se
         {
           *(uint8_t *)v16 = 0;
           *((uint8_t *)v16 + 1) = 0;
-          gameswf::ASValue::opAssign(v16, (const gameswf::ASValue::Self *)&v645);
+          gameswf::ASValue::opAssign(v16, (const gameswf::ASValue::Self *)&val645.head);
         }
         *((uint32_t *)v9 + 1) = v15;
         ExceptionTarget = *((uint32_t *)ExceptionHandlerInfo + 2);
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v645);
+        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&val645.head);
         goto LABEL_10;
       case 4u:
         ExceptionTarget = (int)(uintptr_t)(v552)
-                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
         v442 = *(gameswf::Self **)(*(uint32_t *)(*(uint32_t *)(*((uint32_t *)v551 + 10) + 172) + 16)
                            + 4 * *(uint32_t *)(*(uint32_t *)(*((uint32_t *)v551 + 10) + 108) + 4 * v573[0]));
-        gameswf::ASEnvironment::Construct((gameswf::ASEnvironment::Self *)&v645, *((gameswf::Player::Self **)v551 + 4), 1);
-        v616 = 0;
-        v617 = 0;
-        gameswf::AS3Function::prepareCall(v551, (gameswf::ASValue::Self *)&v616, (gameswf::ASEnvironment::Self *)&v645, v9, 0);
-        LOWORD(v620) = 0;
+        gameswf::ASEnvironment::Construct((gameswf::ASEnvironment::Self *)&env645.data, *((gameswf::Player::Self **)v551 + 4), 1);
+        val616.b0 = 0;
+        val616.b1 = 0;
+        gameswf::AS3Function::prepareCall(v551, (gameswf::ASValue::Self *)&val616.b0, (gameswf::ASEnvironment::Self *)&env645.data, v9, 0);
+        LOWORD(val620.head) = 0;
         v17 = *((gameswf::RefCounted::Self **)v551 + 11);
         if ( v17 != nullptr )
         {
@@ -2394,42 +1840,41 @@ void gameswf::AS3Function::execute(long double nan_arg, gameswf::AS3Function::Se
           else
             v18 = (char *)v442 + 1;
           v517 = v18;
-          v580 = *((uint32_t *)v551 + 11);
-          v579[0] = 5;
-          v579[1] = 0;
-          v487 = (gameswf::RefCounted::Self *)(v646 - 1);
+          val579.val = *((uint32_t *)v551 + 11);
+          val579.head[0] = 5;
+          val579.head[1] = 0;
+          v487 = (gameswf::RefCounted::Self *)(env645.size - 1);
           gameswf::RefCounted::addRef(v17);
           gameswf::call_method(
             (gameswf::Self *)v581,
-            (const gameswf::ASValue::Self *)v579,
-            (gameswf::ASEnvironment::Self *)&v645,
-            (const gameswf::ASValue::Self *)&v616,
+            (const gameswf::ASValue::Self *)val579.head,
+            (gameswf::ASEnvironment::Self *)&env645.data,
+            (const gameswf::ASValue::Self *)&val616.b0,
             0,
             (int)(uintptr_t)(v487),
             v517);
-          gameswf::ASValue::opAssign((gameswf::ASValue::Self *)&v620, (const gameswf::ASValue::Self *)v581);
+          gameswf::ASValue::opAssign((gameswf::ASValue::Self *)&val620.head, (const gameswf::ASValue::Self *)v581);
           gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v581);
-          gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v579);
+          gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)val579.head);
         }
-        else if ( v616 == 5 && v618 != nullptr )
+        else if ( val616.b0 == 5 && val616.ptr != nullptr )
         {
           StandardMemberID = gameswf::getStandardMemberID(v442);
           v343 = nullptr;
           if ( StandardMemberID != -1 )
           {
-            if ( v616 == 5 )
-              v343 = v618;
+            if ( val616.b0 == 5 )
+              v343 = val616.ptr;
             v370 = v343;
             v344 = gameswf::getStandardMemberID(v442);
             v345 = v442;
             if ( v344 == -1
-              || (v362 = &v620,
-                  v358 = G4_VCALL<int>(v370, 36, v344, &v620),
+              || (
+                  v358 = G4_VCALL<int>(v370, 36, v344, &val620.head),
                   v345 = v442,
                   v358 == 0) )
             {
-              v362 = &v620;
-              G4_VCALL<void>(v370, 44, v345, &v620);
+              G4_VCALL<void>(v370, 44, v345, &val620.head);
             }
           }
         }
@@ -2448,20 +1893,20 @@ void gameswf::AS3Function::execute(long double nan_arg, gameswf::AS3Function::Se
           *(uint8_t *)v21 = 0;
           *((uint8_t *)v21 + 1) = 0;
           v371 = (gameswf::RefCounted::Self *)v20;
-          gameswf::ASValue::opAssign(v21, (const gameswf::ASValue::Self *)&v620);
+          gameswf::ASValue::opAssign(v21, (const gameswf::ASValue::Self *)&val620.head);
           v20 = (int)(uintptr_t)(v371);
         }
         goto LABEL_26;
       case 5u:
         ExceptionTarget = (int)(uintptr_t)(v552)
-                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
         v443 = *(gameswf::Self **)(*(uint32_t *)(*(uint32_t *)(*((uint32_t *)v551 + 10) + 172) + 16)
                            + 4 * *(uint32_t *)(*(uint32_t *)(*((uint32_t *)v551 + 10) + 108) + 4 * v573[0]));
-        gameswf::ASEnvironment::Construct((gameswf::ASEnvironment::Self *)&v645, *((gameswf::Player::Self **)v551 + 4), 2);
-        v616 = 0;
-        v617 = 0;
-        gameswf::AS3Function::prepareCall(v551, (gameswf::ASValue::Self *)&v616, (gameswf::ASEnvironment::Self *)&v645, v9, 1);
-        LOWORD(v620) = 0;
+        gameswf::ASEnvironment::Construct((gameswf::ASEnvironment::Self *)&env645.data, *((gameswf::Player::Self **)v551 + 4), 2);
+        val616.b0 = 0;
+        val616.b1 = 0;
+        gameswf::AS3Function::prepareCall(v551, (gameswf::ASValue::Self *)&val616.b0, (gameswf::ASEnvironment::Self *)&env645.data, v9, 1);
+        LOWORD(val620.head) = 0;
         v22 = *((gameswf::RefCounted::Self **)v551 + 11);
         if ( v22 != nullptr )
         {
@@ -2470,37 +1915,37 @@ void gameswf::AS3Function::execute(long double nan_arg, gameswf::AS3Function::Se
           else
             v23 = (char *)v443 + 1;
           v518 = v23;
-          v583 = *((uint32_t *)v551 + 11);
-          v582[0] = 5;
-          v582[1] = 0;
-          v488 = (gameswf::RefCounted::Self *)(v646 - 1);
+          val582.val = *((uint32_t *)v551 + 11);
+          val582.head[0] = 5;
+          val582.head[1] = 0;
+          v488 = (gameswf::RefCounted::Self *)(env645.size - 1);
           gameswf::RefCounted::addRef(v22);
           gameswf::call_method(
             (gameswf::Self *)v584,
-            (const gameswf::ASValue::Self *)v582,
-            (gameswf::ASEnvironment::Self *)&v645,
-            (const gameswf::ASValue::Self *)&v616,
+            (const gameswf::ASValue::Self *)val582.head,
+            (gameswf::ASEnvironment::Self *)&env645.data,
+            (const gameswf::ASValue::Self *)&val616.b0,
             1,
             (int)(uintptr_t)(v488),
             v518);
           gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v584);
-          gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v582);
+          gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)val582.head);
         }
-        else if ( v616 == 5 && v618 != nullptr )
+        else if ( val616.b0 == 5 && val616.ptr != nullptr )
         {
           v340 = gameswf::getStandardMemberID(v443);
           v341 = 0;
           if ( v340 != -1 )
           {
-            if ( v616 == 5 )
-              v341 = (int)(uintptr_t)(v618);
-            sub_776540(v341, v443, v645 + 4 * (3 * (uint32_t)(uintptr_t)(v646) - 3));
+            if ( val616.b0 == 5 )
+              v341 = (int)(uintptr_t)(val616.ptr);
+            sub_776540(v341, v443, env645.data + 4 * (3 * (uint32_t)(uintptr_t)(env645.size) - 3));
           }
         }
         goto LABEL_295;
       case 8u:
         ExceptionTarget = (int)(uintptr_t)(v552)
-                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
         v426 = (gameswf::RefCounted::Self *)((char *)*v485 + 12 * v573[0]);
         gameswf::ASValue::dropRefs(v426);
         *(uint8_t *)v426 = 0;
@@ -2723,7 +2168,7 @@ void gameswf::AS3Function::execute(long double nan_arg, gameswf::AS3Function::Se
         v543 = *((uint8_t *)v552 + v10);
         v525 = *((uint8_t *)v552 + v10 + 1);
         v503 = *((uint8_t *)v552 + v10 + 2);
-        VU30 = (gameswf::String::Self *)gameswf::readVU30((gameswf::Self *)v573, (int *)(v60 + v10), (const uint8_t *)v362);
+        VU30 = (gameswf::String::Self *)gameswf::readVU30((gameswf::Self *)v573, (int *)(v60 + v10));
         v61 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
         if ( v61 < 0 || v61 > v573[0] )
         {
@@ -2744,8 +2189,8 @@ void gameswf::AS3Function::execute(long double nan_arg, gameswf::AS3Function::Se
       case 0x1Eu:
         v64 = *((uint32_t *)v9 + 1);
         v65 = *(uint32_t *)v9;
-        LOWORD(v645) = 0;
-        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)&v645, (const gameswf::ASValue::Self *)(v65 + 4 * (3 * v64 - 3)));
+        LOWORD(val645.head) = 0;
+        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)&val645.head, (const gameswf::ASValue::Self *)(v65 + 4 * (3 * v64 - 3)));
         v66 = *(uint32_t *)v9 + 12 * (*((uint32_t *)v9 + 1) - 2);
         if ( *(uint8_t *)v66 != 5 )
         {
@@ -2761,13 +2206,13 @@ LABEL_84:
         gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 2);
         if ( v464 == 0 )
           goto LABEL_84;
-        if ( (uint8_t)v645 == 3 )
+        if ( (uint8_t)val645.head == 3 )
         {
-          v308 = v646;
+          v308 = val645.payload;
         }
-        else if ( (uint8_t)v645 == 4 )
+        else if ( (uint8_t)val645.head == 4 )
         {
-          v308 = v646;
+          v308 = val645.payload;
         }
         else
         {
@@ -2775,20 +2220,19 @@ LABEL_84:
           if ( byte_20D6370 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6370) != 0 )
             v308 = sub_106F070();
         }
-        v362 = &v620;
-        v620 = (unsigned int)(uintptr_t)(v308);
-        gameswf::hash_gameswf_StringIPointer_g_5eef2f::find((uint32_t *)&v566, (uint32_t *)(uintptr_t)(v464 + 12), (char **)&v620);
-        if ( v566 != nullptr && (v309 = *(uint32_t *)v566, *(uint32_t *)v566 != 0) && v567 <= (int32_t)*(uint32_t *)(v309 + 4) )
+        val620.head = (unsigned int)(uintptr_t)(v308);
+        gameswf::hash_gameswf_StringIPointer_g_5eef2f::find((uint32_t *)&iter566.table, (uint32_t *)(uintptr_t)(v464 + 12), (char **)&val620.head);
+        if ( iter566.table != nullptr && (v309 = *(uint32_t *)iter566.table, *(uint32_t *)iter566.table != 0) && iter566.index <= (int32_t)*(uint32_t *)(v309 + 4) )
         {
-          sub_7763C0((gameswf::String::Self *)v637, *(char **)(v309 + 24 * v567 + 16));
+          sub_7763C0((gameswf::String::Self *)s637.head, *(char **)(v309 + 24 * iter566.index + 16));
         }
         else
         {
-          v637[0] = 1;
-          v639 = -1;
-          v637[1] = 0;
-          v640 = 127;
-          v641 |= 1u;
+          s637.head[0] = 1;
+          s637.hash_lo = -1;
+          s637.head[1] = 0;
+          s637.hash_b2 = 127;
+          s637.flags |= 1u;
         }
         v310 = *((uint32_t *)v9 + 1);
         v311 = v310 + 1;
@@ -2803,31 +2247,31 @@ LABEL_84:
           *(uint8_t *)v312 = 0;
           *(uint8_t *)(v312 + 1) = 0;
           *(uint32_t *)(v312 + 4) = 0;
-          gameswf::ASValue::setString((gameswf::ASValue::Self *)v312, (const gameswf::String::Self *)v637);
+          gameswf::ASValue::setString((gameswf::ASValue::Self *)v312, (const gameswf::String::Self *)s637.head);
         }
         *((uint32_t *)v9 + 1) = v311;
-        if ( v637[0] == 0xFF && (v641 & 1) != 0 )
-          gameswf::free_internal(v638);
+        if ( s637.head[0] == 0xFF && (s637.flags & 1) != 0 )
+          gameswf::free_internal(s637.data);
         goto LABEL_99;
       case 0x20u:
         v67 = *((uint32_t *)v9 + 1);
-        v586[0] = 5;
-        v586[1] = 0;
-        v587 = 0;
+        val586.head[0] = 5;
+        val586.head[1] = 0;
+        val586.val = 0;
         v68 = v67 + 1;
         if ( v67 + 1 > (int32_t)(*((uint32_t *)v9 + 2)) )
         {
           gameswf::array_gameswf_ASValue_3ea8a1::reserve(v9, v68 + (v68 >> 1));
           v67 = *((uint32_t *)v9 + 1);
         }
-        v69 = (gameswf::ASValue::Self *)v586;
+        v69 = (gameswf::ASValue::Self *)val586.head;
         v70 = (gameswf::ASValue::Self *)(*(uint32_t *)v9 + 12 * v67);
         if ( v70 != nullptr )
         {
           *(uint8_t *)v70 = 0;
           *((uint8_t *)v70 + 1) = 0;
-          gameswf::ASValue::opAssign(v70, (const gameswf::ASValue::Self *)v586);
-          v69 = (gameswf::ASValue::Self *)v586;
+          gameswf::ASValue::opAssign(v70, (const gameswf::ASValue::Self *)val586.head);
+          v69 = (gameswf::ASValue::Self *)val586.head;
         }
         goto LABEL_90;
       case 0x21u:
@@ -2857,8 +2301,8 @@ LABEL_90:
       case 0x23u:
         v73 = *((uint32_t *)v9 + 1);
         v74 = *(uint32_t *)v9;
-        LOWORD(v645) = 0;
-        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)&v645, (const gameswf::ASValue::Self *)(v74 + 4 * (3 * v73 - 3)));
+        LOWORD(val645.head) = 0;
+        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)&val645.head, (const gameswf::ASValue::Self *)(v74 + 4 * (3 * v73 - 3)));
         v75 = *(uint32_t *)v9 + 12 * (*((uint32_t *)v9 + 1) - 2);
         if ( *(uint8_t *)v75 != 5 )
         {
@@ -2874,13 +2318,13 @@ LABEL_98:
         gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 2);
         if ( v465 == 0 )
           goto LABEL_98;
-        if ( (uint8_t)v645 == 3 )
+        if ( (uint8_t)val645.head == 3 )
         {
-          v317 = v646;
+          v317 = val645.payload;
         }
-        else if ( (uint8_t)v645 == 4 )
+        else if ( (uint8_t)val645.head == 4 )
         {
-          v317 = v646;
+          v317 = val645.payload;
         }
         else
         {
@@ -2888,19 +2332,18 @@ LABEL_98:
           if ( byte_20D6370 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6370) != 0 )
             v317 = sub_106F070();
         }
-        v362 = &v620;
-        v620 = (unsigned int)(uintptr_t)(v317);
-        gameswf::hash_gameswf_StringIPointer_g_5eef2f::find((uint32_t *)&v566, (uint32_t *)(uintptr_t)(v465 + 12), (char **)&v620);
-        if ( v566 != nullptr && (v318 = *(uint32_t *)v566, *(uint32_t *)v566 != 0) && v567 <= (int32_t)*(uint32_t *)(v318 + 4) )
+        val620.head = (unsigned int)(uintptr_t)(v317);
+        gameswf::hash_gameswf_StringIPointer_g_5eef2f::find((uint32_t *)&iter566.table, (uint32_t *)(uintptr_t)(v465 + 12), (char **)&val620.head);
+        if ( iter566.table != nullptr && (v318 = *(uint32_t *)iter566.table, *(uint32_t *)iter566.table != 0) && iter566.index <= (int32_t)*(uint32_t *)(v318 + 4) )
         {
-          v574 = 0;
-          v575 = 0;
-          gameswf::ASValue::opAssign((gameswf::ASValue::Self *)&v574, (const gameswf::ASValue::Self *)(v318 + 24 * v567 + 20));
+          val574.b0 = 0;
+          val574.b1 = 0;
+          gameswf::ASValue::opAssign((gameswf::ASValue::Self *)&val574.b0, (const gameswf::ASValue::Self *)(v318 + 24 * iter566.index + 20));
         }
         else
         {
-          v574 = 0;
-          v575 = 0;
+          val574.b0 = 0;
+          val574.b1 = 0;
         }
         v319 = *((uint32_t *)v9 + 1);
         v320 = v319 + 1;
@@ -2914,12 +2357,12 @@ LABEL_98:
         {
           *(uint8_t *)v321 = 0;
           *((uint8_t *)v321 + 1) = 0;
-          gameswf::ASValue::opAssign(v321, (const gameswf::ASValue::Self *)&v574);
+          gameswf::ASValue::opAssign(v321, (const gameswf::ASValue::Self *)&val574.b0);
         }
         *((uint32_t *)v9 + 1) = v320;
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v574);
+        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&val574.b0);
 LABEL_99:
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v645);
+        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&val645.head);
         ExceptionTarget = (int)(uintptr_t)(v552);
         goto LABEL_10;
       case 0x24u:
@@ -2947,7 +2390,7 @@ LABEL_99:
         goto LABEL_10;
       case 0x25u:
         ExceptionTarget = (int)(uintptr_t)(v552)
-                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
         v80 = *((uint32_t *)v9 + 1);
         v81 = v80 + 1;
         if ( v80 + 1 > (int32_t)(*((uint32_t *)v9 + 2)) )
@@ -3030,8 +2473,8 @@ LABEL_99:
       case 0x2Au:
         v93 = *((uint32_t *)v9 + 1);
         v94 = *(uint32_t *)v9;
-        LOWORD(v645) = 0;
-        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)&v645, (const gameswf::ASValue::Self *)(v94 + 4 * (3 * v93 - 3)));
+        LOWORD(val645.head) = 0;
+        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)&val645.head, (const gameswf::ASValue::Self *)(v94 + 4 * (3 * v93 - 3)));
         v95 = *((uint32_t *)v9 + 1);
         v96 = v95 + 1;
         if ( v95 + 1 > (int32_t)(*((uint32_t *)v9 + 2)) )
@@ -3044,29 +2487,29 @@ LABEL_99:
         {
           *(uint8_t *)v97 = 0;
           *((uint8_t *)v97 + 1) = 0;
-          gameswf::ASValue::opAssign(v97, (const gameswf::ASValue::Self *)&v645);
+          gameswf::ASValue::opAssign(v97, (const gameswf::ASValue::Self *)&val645.head);
         }
         *((uint32_t *)v9 + 1) = v96;
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v645);
+        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&val645.head);
         ExceptionTarget = (int)(uintptr_t)(v552);
         goto LABEL_10;
       case 0x2Bu:
         v98 = *((uint32_t *)v9 + 1);
         v99 = *(uint32_t *)v9;
-        LOWORD(v645) = 0;
-        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)&v645, (const gameswf::ASValue::Self *)(v99 + 4 * (3 * v98 - 3)));
+        LOWORD(val645.head) = 0;
+        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)&val645.head, (const gameswf::ASValue::Self *)(v99 + 4 * (3 * v98 - 3)));
         gameswf::ASValue::opAssign(
           (gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)),
           (const gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
         gameswf::ASValue::opAssign(
           (gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)),
-          (const gameswf::ASValue::Self *)&v645);
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v645);
+          (const gameswf::ASValue::Self *)&val645.head);
+        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&val645.head);
         ++ExceptionTarget;
         goto LABEL_10;
       case 0x2Cu:
         ExceptionTarget = (int)(uintptr_t)(v552)
-                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
         v100 = *(const gameswf::String::Self **)(*(uint32_t *)(*(uint32_t *)(*((uint32_t *)v551 + 10) + 172) + 16)
                                          + 4 * *(uint32_t *)(*(uint32_t *)(*((uint32_t *)v551 + 10) + 116) + 4 * v573[0]));
         v101 = *((uint32_t *)v9 + 1);
@@ -3095,7 +2538,7 @@ LABEL_99:
         goto LABEL_10;
       case 0x2Du:
         ExceptionTarget = (int)(uintptr_t)(v552)
-                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
         v104 = *(uint32_t *)(*(uint32_t *)(*((uint32_t *)v551 + 10) + 40) + 4 * v573[0]);
         v105 = *((uint32_t *)v9 + 1);
         v106 = v105 + 1;
@@ -3119,7 +2562,7 @@ LABEL_99:
         goto LABEL_10;
       case 0x2Fu:
         ExceptionTarget = (int)(uintptr_t)(v552)
-                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
         v265 = *(uint64_t *)(*(uint32_t *)(*((uint32_t *)v551 + 10) + 56) + 8 * v573[0]);
         v266 = *((uint32_t *)v9 + 1);
         v267 = v266 + 1;
@@ -3151,16 +2594,16 @@ LABEL_99:
         goto LABEL_10;
       case 0x32u:
         v269 = (char *)v552
-             + gameswf::readVU30((gameswf::Self *)&v572, (int *)((char *)v552 + v10), (const uint8_t *)v362);
-        ExceptionTarget = (int)(uintptr_t)(&v269[gameswf::readVU30((gameswf::Self *)v573, (int *)&v269[*((uint32_t *)v551 + 21)], v367)]);
+             + gameswf::readVU30((gameswf::Self *)&v572, (int *)((char *)v552 + v10));
+        ExceptionTarget = (int)(uintptr_t)(&v269[gameswf::readVU30((gameswf::Self *)v573, (int *)&v269[*((uint32_t *)v551 + 21)])]);
         v532 = 0;
         v270 = (int)(uintptr_t)(*v485) + 12 * v572;
         if ( *(uint8_t *)v270 == 5 )
           v532 = *(uint32_t *)(v270 + 4);
         v271 = (char *)gameswf::ASValue::toString(
                          (gameswf::RefCounted::Self *)((char *)*v485 + 12 * v573[0]),
-                         (gameswf::String::Self *)v634);
-        sub_7763C0((gameswf::String::Self *)&v645, v271);
+                         (gameswf::String::Self *)s634.head);
+        sub_7763C0((gameswf::String::Self *)&str645.head0, v271);
         if ( *((uint8_t *)*v485 + 12 * v573[0]) == 2 )
         {
           v314 = *(uint32_t *)(v532 + 12);
@@ -3192,11 +2635,10 @@ LABEL_99:
         }
         else
         {
-          v362 = &v571;
-          v571 = (unsigned int)(uintptr_t)(&v645);
-          gameswf::hash_gameswf_StringIPointer_g_5eef2f::find((uint32_t *)&v566, (uint32_t *)(uintptr_t)(v532 + 12), (char **)&v571);
-          v562 = v566;
-          v272 = v567;
+          v571 = (unsigned int)(uintptr_t)(&str645.head0);
+          gameswf::hash_gameswf_StringIPointer_g_5eef2f::find((uint32_t *)&iter566.table, (uint32_t *)(uintptr_t)(v532 + 12), (char **)&v571);
+          v562 = iter566.table;
+          v272 = iter566.index;
           v511 = 0;
         }
         if ( v562 == nullptr
@@ -3217,7 +2659,7 @@ LABEL_348:
         if ( v272 + 1 > v533 )
         {
 LABEL_531:
-          sub_776320((gameswf::String::Self *)v642, (gameswf::Self *)&unk_1B15112);
+          sub_776320((gameswf::String::Self *)s642.head, (gameswf::Self *)&unk_1B15112);
           v333 = (gameswf::RefCounted::Self *)v516;
         }
         else
@@ -3246,22 +2688,22 @@ LABEL_531:
           }
 LABEL_504:
           v467 = v272;
-          sub_7763C0((gameswf::String::Self *)v642, *(char **)(v273 + 24 * v272 + 16));
+          sub_7763C0((gameswf::String::Self *)s642.head, *(char **)(v273 + 24 * v272 + 16));
           v333 = (gameswf::RefCounted::Self *)v467;
         }
         v468 = v333;
-        v590[0] = 0;
-        v590[1] = 0;
-        v591 = 0;
-        gameswf::ASValue::setString((gameswf::ASValue::Self *)v590, (const gameswf::String::Self *)v642);
+        val590.head[0] = 0;
+        val590.head[1] = 0;
+        val590.val = 0;
+        gameswf::ASValue::setString((gameswf::ASValue::Self *)val590.head, (const gameswf::String::Self *)s642.head);
         gameswf::ASValue::opAssign(
           (gameswf::RefCounted::Self *)((char *)*v485 + 12 * v573[0]),
-          (const gameswf::ASValue::Self *)v590);
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v590);
+          (const gameswf::ASValue::Self *)val590.head);
+        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)val590.head);
         v334 = v468;
-        if ( v642[0] == 0xFF && (v644 & 1) != 0 )
+        if ( s642.head[0] == 0xFF && (s642.flags & 1) != 0 )
         {
-          gameswf::free_internal(v643);
+          gameswf::free_internal(s642.data);
           v334 = v468;
         }
         v335 = false;
@@ -3291,13 +2733,13 @@ LABEL_504:
         *((uint32_t *)v9 + 1) = v337;
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v592);
 LABEL_349:
-        if ( (uint8_t)v645 == 0xFF && (v650 & 1) != 0 )
+        if ( (uint8_t)str645.head0 == 0xFF && (str645.flags & 1) != 0 )
 LABEL_351:
-          gameswf::free_internal(v647);
+          gameswf::free_internal(str645.data);
         goto LABEL_10;
       case 0x40u:
         ExceptionTarget = (int)(uintptr_t)(v552)
-                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
         v548 = *((gameswf::Player::Self **)v551 + 4);
         v560 = *(gameswf::RefCounted::Self **)(*(uint32_t *)(*((uint32_t *)v551 + 10) + 132) + 4 * v573[0]);
         v228 = nullptr;
@@ -3348,31 +2790,31 @@ LABEL_351:
         goto LABEL_10;
       case 0x42u:
         ExceptionTarget = (int)(uintptr_t)(v552)
-                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
         gameswf::ASEnvironment::Construct(
-          (gameswf::ASEnvironment::Self *)&v645,
+          (gameswf::ASEnvironment::Self *)&env645.data,
           *((gameswf::Player::Self **)v551 + 4),
           v573[0] + 1);
-        v616 = 0;
-        v617 = 0;
-        gameswf::AS3Function::prepareCall(v551, (gameswf::ASValue::Self *)&v616, (gameswf::ASEnvironment::Self *)&v645, v9, v573[0]);
-        if ( v616 == 5
-          && v618 != nullptr
-          && (v414 = v618,
-              G4_VCALL<uint8_t>(v618, 8, 45) != 0) )
+        val616.b0 = 0;
+        val616.b1 = 0;
+        gameswf::AS3Function::prepareCall(v551, (gameswf::ASValue::Self *)&val616.b0, (gameswf::ASEnvironment::Self *)&env645.data, v9, v573[0]);
+        if ( val616.b0 == 5
+          && val616.ptr != nullptr
+          && (v414 = val616.ptr,
+              G4_VCALL<uint8_t>(val616.ptr, 8, 45) != 0) )
         {
           v514 = (gameswf::RefCounted::Self *)gameswf::ASClass::newOp(v414, *((gameswf::Player::Self **)v551 + 4));
           gameswf::ASClass::initializeInstance((gameswf::abc_def::Self ***)v414, v514);
           v322 = *((gameswf::ASObject::Self **)v414 + 16);
-          LOWORD(v620) = 5;
-          v621 = v322;
+          LOWORD(val620.head) = 5;
+          val620.ptr = v322;
           if ( v322 != nullptr )
             gameswf::RefCounted::addRef(v322);
-          v576[0] = 5;
-          v576[1] = 0;
+          val576.head[0] = 5;
+          val576.head[1] = 0;
           v323 = v573[0];
-          v535 = (int)(uintptr_t)(v646 - 1);
-          v577 = v514;
+          v535 = (int)(uintptr_t)(env645.size - 1);
+          val576.ptr = v514;
           if ( v514 != nullptr )
           {
             v466 = v573[0];
@@ -3381,14 +2823,14 @@ LABEL_351:
           }
           gameswf::call_method(
             (gameswf::Self *)v594,
-            (const gameswf::ASValue::Self *)&v620,
-            (gameswf::ASEnvironment::Self *)&v645,
-            (const gameswf::ASValue::Self *)v576,
+            (const gameswf::ASValue::Self *)&val620.head,
+            (gameswf::ASEnvironment::Self *)&env645.data,
+            (const gameswf::ASValue::Self *)val576.head,
             v323,
             v535,
             "constructor");
           gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v594);
-          gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v576);
+          gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)val576.head);
           v324 = *((uint32_t *)v9 + 1);
           v325 = v324 + 1;
           if ( v324 + 1 > (int32_t)(*((uint32_t *)v9 + 2)) )
@@ -3412,7 +2854,7 @@ LABEL_351:
             }
           }
           *((uint32_t *)v9 + 1) = v325;
-          gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v620);
+          gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&val620.head);
         }
         else
         {
@@ -3421,23 +2863,23 @@ LABEL_351:
           gameswf::array_gameswf_ASValue_3ea8a1::push_back_gameswf_ASValue_0fae14(v9, (const gameswf::ASValue::Self *)v595);
           gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v595);
         }
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v616);
-        gameswf::ASEnvironment::Destroy((gameswf::ASEnvironment::Self *)&v645);
+        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&val616.b0);
+        gameswf::ASEnvironment::Destroy((gameswf::ASEnvironment::Self *)&env645.data);
         goto LABEL_10;
       case 0x45u:
         v251 = (char *)v552
-             + gameswf::readVU30((gameswf::Self *)&v572, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+             + gameswf::readVU30((gameswf::Self *)&v572, (int *)((char *)v552 + v10));
         v387 = *(gameswf::RefCounted::Self **)(*(uint32_t *)(*(uint32_t *)(*((uint32_t *)v551 + 10) + 172) + 16)
                                        + 4 * *(uint32_t *)(*(uint32_t *)(*((uint32_t *)v551 + 10) + 108) + 4 * v572));
-        ExceptionTarget = (int)(uintptr_t)(&v251[gameswf::readVU30((gameswf::Self *)v573, (int *)&v251[*((uint32_t *)v551 + 21)], v366)]);
+        ExceptionTarget = (int)(uintptr_t)(&v251[gameswf::readVU30((gameswf::Self *)v573, (int *)&v251[*((uint32_t *)v551 + 21)])]);
         gameswf::ASEnvironment::Construct(
-          (gameswf::ASEnvironment::Self *)&v645,
+          (gameswf::ASEnvironment::Self *)&env645.data,
           *((gameswf::Player::Self **)v551 + 4),
           v573[0] + 1);
-        v616 = 0;
-        v617 = 0;
-        gameswf::AS3Function::prepareCall(v551, (gameswf::ASValue::Self *)&v616, (gameswf::ASEnvironment::Self *)&v645, v9, v573[0]);
-        LOWORD(v620) = 0;
+        val616.b0 = 0;
+        val616.b1 = 0;
+        gameswf::AS3Function::prepareCall(v551, (gameswf::ASValue::Self *)&val616.b0, (gameswf::ASEnvironment::Self *)&env645.data, v9, v573[0]);
+        LOWORD(val620.head) = 0;
         v252 = *((gameswf::RefCounted::Self **)v551 + 11);
         if ( v252 != nullptr )
         {
@@ -3446,23 +2888,23 @@ LABEL_351:
           else
             v253 = (char *)v387 + 1;
           v530 = v253;
-          v597 = *((uint32_t *)v551 + 11);
-          v596[0] = 5;
-          v596[1] = 0;
-          v509 = (gameswf::RefCounted::Self *)(v646 - 1);
+          val596.val = *((uint32_t *)v551 + 11);
+          val596.head[0] = 5;
+          val596.head[1] = 0;
+          v509 = (gameswf::RefCounted::Self *)(env645.size - 1);
           v388 = (gameswf::RefCounted::Self *)v573[0];
           gameswf::RefCounted::addRef(v252);
           gameswf::call_method(
             (gameswf::Self *)v598,
-            (const gameswf::ASValue::Self *)v596,
-            (gameswf::ASEnvironment::Self *)&v645,
-            (const gameswf::ASValue::Self *)&v616,
+            (const gameswf::ASValue::Self *)val596.head,
+            (gameswf::ASEnvironment::Self *)&env645.data,
+            (const gameswf::ASValue::Self *)&val616.b0,
             (int)(uintptr_t)(v388),
             (int)(uintptr_t)(v509),
             v530);
-          gameswf::ASValue::opAssign((gameswf::ASValue::Self *)&v620, (const gameswf::ASValue::Self *)v598);
+          gameswf::ASValue::opAssign((gameswf::ASValue::Self *)&val620.head, (const gameswf::ASValue::Self *)v598);
           gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v598);
-          gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v596);
+          gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)val596.head);
         }
         v254 = *((uint32_t *)v9 + 1);
         v20 = v254 + 1;
@@ -3479,37 +2921,37 @@ LABEL_351:
           *(uint8_t *)v255 = 0;
           *((uint8_t *)v255 + 1) = 0;
           v389 = (gameswf::RefCounted::Self *)v20;
-          gameswf::ASValue::opAssign(v255, (const gameswf::ASValue::Self *)&v620);
+          gameswf::ASValue::opAssign(v255, (const gameswf::ASValue::Self *)&val620.head);
           v20 = (int)(uintptr_t)(v389);
         }
 LABEL_26:
         *((uint32_t *)v9 + 1) = v20;
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v620);
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v616);
-        gameswf::ASEnvironment::Destroy((gameswf::ASEnvironment::Self *)&v645);
+        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&val620.head);
+        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&val616.b0);
+        gameswf::ASEnvironment::Destroy((gameswf::ASEnvironment::Self *)&env645.data);
         goto LABEL_10;
       case 0x46u:
         v274 = (char *)v552
-             + gameswf::readVU30((gameswf::Self *)&v572, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+             + gameswf::readVU30((gameswf::Self *)&v572, (int *)((char *)v552 + v10));
         v275 = *((uint32_t *)v551 + 10);
         v512 = *(gameswf::RefCounted::Self **)(*(uint32_t *)(*(uint32_t *)(v275 + 172) + 16)
                                        + 4 * *(uint32_t *)(*(uint32_t *)(v275 + 108) + 4 * v572));
         v391 = *(gameswf::RefCounted::Self **)(*(uint32_t *)(v275 + 108) + 4 * v572);
-        ExceptionTarget = (int)(uintptr_t)(&v274[gameswf::readVU30((gameswf::Self *)v573, (int *)&v274[*((uint32_t *)v551 + 21)], v368)]);
+        ExceptionTarget = (int)(uintptr_t)(&v274[gameswf::readVU30((gameswf::Self *)v573, (int *)&v274[*((uint32_t *)v551 + 21)])]);
         gameswf::ASEnvironment::Construct(
-          (gameswf::ASEnvironment::Self *)&v645,
+          (gameswf::ASEnvironment::Self *)&env645.data,
           *((gameswf::Player::Self **)v551 + 4),
           v573[0] + 1);
-        v616 = 0;
-        v617 = 0;
-        gameswf::AS3Function::prepareCall(v551, (gameswf::ASValue::Self *)&v616, (gameswf::ASEnvironment::Self *)&v645, v9, v573[0]);
-        LOWORD(v620) = 0;
+        val616.b0 = 0;
+        val616.b1 = 0;
+        gameswf::AS3Function::prepareCall(v551, (gameswf::ASValue::Self *)&val616.b0, (gameswf::ASEnvironment::Self *)&env645.data, v9, v573[0]);
+        LOWORD(val620.head) = 0;
         gameswf::AS3Function::getProperty(
           (gameswf::Player::Self **)v551,
-          (gameswf::ASValue::Self *)&v616,
+          (gameswf::ASValue::Self *)&val616.b0,
           (int)(uintptr_t)(v391),
           (const gameswf::String::Self *)(v512),
-          (gameswf::ASValue::Self *)&v620,
+          (gameswf::ASValue::Self *)&val620.head,
           false);
         MultiNamespace = (const gameswf::String::Self *)gameswf::abc_def::getMultiNamespace(
                                                     *((gameswf::abc_def::Self **)v551 + 10),
@@ -3520,13 +2962,13 @@ LABEL_26:
                                          v512,
                                          false);
         if ( Class != nullptr
-          && (v600 = Class,
+          && (val599.ptr = Class,
               v392 = Class,
-              v599[0] = 5,
-              v599[1] = 0,
+              val599.head[0] = 5,
+              val599.head[1] = 0,
               gameswf::RefCounted::addRef(Class),
-              v438 = gameswf::ASValue::opEq((gameswf::ASValue::Self *)&v620, (const gameswf::ASValue::Self *)v599),
-              gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v599),
+              v438 = gameswf::ASValue::opEq((gameswf::ASValue::Self *)&val620.head, (const gameswf::ASValue::Self *)val599.head),
+              gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)val599.head),
               v438 != 0) )
         {
           if ( *((uint8_t *)v392 + 110) != 0 )
@@ -3536,11 +2978,11 @@ LABEL_26:
               v278 = *((char **)v512 + 3);
             gameswf::call_method(
               (gameswf::Self *)v601,
-              (const gameswf::ASValue::Self *)&v620,
-              (gameswf::ASEnvironment::Self *)&v645,
-              (const gameswf::ASValue::Self *)&v616,
+              (const gameswf::ASValue::Self *)&val620.head,
+              (gameswf::ASEnvironment::Self *)&env645.data,
+              (const gameswf::ASValue::Self *)&val616.b0,
               v573[0],
-              (int)(uintptr_t)(v646 - 1),
+              (int)(uintptr_t)(env645.size - 1),
               v278);
             v279 = *((uint32_t *)v9 + 1);
             v280 = v279 + 1;
@@ -3565,20 +3007,20 @@ LABEL_26:
           }
           else if ( (uint8_t)gameswf::AS3Function::isInstanceOf(
                                        v551,
-                                       (gameswf::ASValue::Self *)(v645 + 4 * (3 * (uint32_t)(uintptr_t)(v646) - 3)),
+                                       (gameswf::ASValue::Self *)(env645.data + 4 * (3 * (uint32_t)(uintptr_t)(env645.size) - 3)),
                                        (gameswf::ASClass::Self *)(v392)) != 0 )
           {
             gameswf::array_gameswf_ASValue_3ea8a1::push_back_gameswf_ASValue_0fae14(
               v9,
-              (const gameswf::ASValue::Self *)(v645 + 4 * (3 * (uint32_t)(uintptr_t)(v646) - 3)));
+              (const gameswf::ASValue::Self *)(env645.data + 4 * (3 * (uint32_t)(uintptr_t)(env645.size) - 3)));
           }
           else
           {
-            v602[0] = 5;
-            v602[1] = 0;
-            v603 = 0;
-            gameswf::array_gameswf_ASValue_3ea8a1::push_back_gameswf_ASValue_0fae14(v9, (const gameswf::ASValue::Self *)v602);
-            gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v602);
+            val602.head[0] = 5;
+            val602.head[1] = 0;
+            val602.val = 0;
+            gameswf::array_gameswf_ASValue_3ea8a1::push_back_gameswf_ASValue_0fae14(v9, (const gameswf::ASValue::Self *)val602.head);
+            gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)val602.head);
           }
         }
         else
@@ -3588,11 +3030,11 @@ LABEL_26:
             v294 = *((char **)v512 + 3);
           gameswf::call_method(
             (gameswf::Self *)v604,
-            (const gameswf::ASValue::Self *)&v620,
-            (gameswf::ASEnvironment::Self *)&v645,
-            (const gameswf::ASValue::Self *)&v616,
+            (const gameswf::ASValue::Self *)&val620.head,
+            (gameswf::ASEnvironment::Self *)&env645.data,
+            (const gameswf::ASValue::Self *)&val616.b0,
             v573[0],
-            (int)(uintptr_t)(v646 - 1),
+            (int)(uintptr_t)(env645.size - 1),
             v294);
           v295 = *((uint32_t *)v9 + 1);
           v296 = v295 + 1;
@@ -3626,59 +3068,59 @@ LABEL_26:
         goto LABEL_4;
       case 0x49u:
         ExceptionTarget = (int)(uintptr_t)(v552)
-                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
         gameswf::ASEnvironment::Construct(
-          (gameswf::ASEnvironment::Self *)&v645,
+          (gameswf::ASEnvironment::Self *)&env645.data,
           *((gameswf::Player::Self **)v551 + 4),
           v573[0] + 1);
-        v616 = 0;
-        v617 = 0;
-        gameswf::AS3Function::prepareCall(v551, (gameswf::ASValue::Self *)&v616, (gameswf::ASEnvironment::Self *)&v645, v9, v573[0]);
-        LOWORD(v620) = 0;
+        val616.b0 = 0;
+        val616.b1 = 0;
+        gameswf::AS3Function::prepareCall(v551, (gameswf::ASValue::Self *)&val616.b0, (gameswf::ASEnvironment::Self *)&env645.data, v9, v573[0]);
+        LOWORD(val620.head) = 0;
         if ( *((uint32_t *)v551 + 11) != 0 )
         {
-          v529 = (int)(uintptr_t)(v646 - 1);
-          v606 = *((gameswf::RefCounted::Self **)v551 + 11);
+          v529 = (int)(uintptr_t)(env645.size - 1);
+          val605.ptr = *((gameswf::RefCounted::Self **)v551 + 11);
           v450 = v573[0];
-          v605[0] = 5;
-          v605[1] = 0;
-          gameswf::RefCounted::addRef(v606);
+          val605.head[0] = 5;
+          val605.head[1] = 0;
+          gameswf::RefCounted::addRef(val605.ptr);
           gameswf::call_method(
             (gameswf::Self *)v607,
-            (const gameswf::ASValue::Self *)v605,
-            (gameswf::ASEnvironment::Self *)&v645,
-            (const gameswf::ASValue::Self *)&v616,
+            (const gameswf::ASValue::Self *)val605.head,
+            (gameswf::ASEnvironment::Self *)&env645.data,
+            (const gameswf::ASValue::Self *)&val616.b0,
             v450,
             v529,
             "constructor");
           gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v607);
-          gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v605);
+          gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)val605.head);
         }
         goto LABEL_295;
       case 0x4Au:
         v239 = (char *)v552
-             + gameswf::readVU30((gameswf::Self *)&v572, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+             + gameswf::readVU30((gameswf::Self *)&v572, (int *)((char *)v552 + v10));
         v240 = *((uint32_t *)v551 + 10);
         v506 = *(gameswf::RefCounted::Self **)(*(uint32_t *)(*(uint32_t *)(v240 + 172) + 16)
                                        + 4 * *(uint32_t *)(*(uint32_t *)(v240 + 108) + 4 * v572));
         v383 = *(gameswf::RefCounted::Self **)(*(uint32_t *)(v240 + 108) + 4 * v572);
-        ExceptionTarget = (int)(uintptr_t)(&v239[gameswf::readVU30((gameswf::Self *)v573, (int *)&v239[*((uint32_t *)v551 + 21)], v365)]);
+        ExceptionTarget = (int)(uintptr_t)(&v239[gameswf::readVU30((gameswf::Self *)v573, (int *)&v239[*((uint32_t *)v551 + 21)])]);
         gameswf::ASEnvironment::Construct(
-          (gameswf::ASEnvironment::Self *)&v645,
+          (gameswf::ASEnvironment::Self *)&env645.data,
           *((gameswf::Player::Self **)v551 + 4),
           v573[0] + 1);
-        v616 = 0;
-        v617 = 0;
-        gameswf::AS3Function::prepareCall(v551, (gameswf::ASValue::Self *)&v616, (gameswf::ASEnvironment::Self *)&v645, v9, v573[0]);
-        LOWORD(v620) = 0;
+        val616.b0 = 0;
+        val616.b1 = 0;
+        gameswf::AS3Function::prepareCall(v551, (gameswf::ASValue::Self *)&val616.b0, (gameswf::ASEnvironment::Self *)&env645.data, v9, v573[0]);
+        LOWORD(val620.head) = 0;
         gameswf::AS3Function::getProperty(
           (gameswf::Player::Self **)v551,
-          (gameswf::ASValue::Self *)&v616,
+          (gameswf::ASValue::Self *)&val616.b0,
           (int)(uintptr_t)(v383),
           (const gameswf::String::Self *)(v506),
-          (gameswf::ASValue::Self *)&v620,
+          (gameswf::ASValue::Self *)&val620.head,
           false);
-        v241 = (gameswf::Self **)gameswf::ASValue::toFunction((gameswf::ASValue::Self *)&v620);
+        v241 = (gameswf::Self **)gameswf::ASValue::toFunction((gameswf::ASValue::Self *)&val620.head);
         if ( v241 != nullptr
           || (v354 = (const gameswf::String::Self *)gameswf::abc_def::getMultiNamespace(
                                                 *((gameswf::abc_def::Self **)v551 + 10),
@@ -3710,11 +3152,11 @@ LABEL_26:
                                             *((gameswf::abc_def::Self **)v551 + 10),
                                             (gameswf::RefCounted::Self *)((char *)v507 + 48),
                                             v480);
-          v610[0] = 5;
-          v610[1] = 0;
-          v611 = Object;
+          val610.head[0] = 5;
+          val610.head[1] = 0;
+          val610.ptr = Object;
           v246 = v452;
-          v481 = (gameswf::String::Self *)(v646 - 1);
+          v481 = (gameswf::String::Self *)(env645.size - 1);
           v508 = (gameswf::RefCounted::Self *)v573[0];
           if ( Object != nullptr )
           {
@@ -3724,20 +3166,20 @@ LABEL_26:
             Object = v384;
           }
           v385 = Object;
-          v609 = v246;
-          v608[0] = 5;
-          v608[1] = 0;
+          val608.ptr = v246;
+          val608.head[0] = 5;
+          val608.head[1] = 0;
           gameswf::RefCounted::addRef(v246);
           gameswf::call_method(
             (gameswf::Self *)v578,
-            (const gameswf::ASValue::Self *)v608,
-            (gameswf::ASEnvironment::Self *)&v645,
-            (const gameswf::ASValue::Self *)v610,
+            (const gameswf::ASValue::Self *)val608.head,
+            (gameswf::ASEnvironment::Self *)&env645.data,
+            (const gameswf::ASValue::Self *)val610.head,
             (int)(uintptr_t)(v508),
             (int)(uintptr_t)(v481),
             "constructor");
-          gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v608);
-          gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v610);
+          gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)val608.head);
+          gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)val610.head);
           v247 = *((uint32_t *)v9 + 1);
           v248 = v385;
           if ( v578[0] != 0 )
@@ -3799,18 +3241,18 @@ LABEL_26:
         goto LABEL_295;
       case 0x4Eu:
         v234 = (char *)v552
-             + gameswf::readVU30((gameswf::Self *)&v572, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+             + gameswf::readVU30((gameswf::Self *)&v572, (int *)((char *)v552 + v10));
         v381 = *(gameswf::RefCounted::Self **)(*(uint32_t *)(*(uint32_t *)(*((uint32_t *)v551 + 10) + 172) + 16)
                                        + 4 * *(uint32_t *)(*(uint32_t *)(*((uint32_t *)v551 + 10) + 108) + 4 * v572));
-        ExceptionTarget = (int)(uintptr_t)(&v234[gameswf::readVU30((gameswf::Self *)v573, (int *)&v234[*((uint32_t *)v551 + 21)], v364)]);
+        ExceptionTarget = (int)(uintptr_t)(&v234[gameswf::readVU30((gameswf::Self *)v573, (int *)&v234[*((uint32_t *)v551 + 21)])]);
         gameswf::ASEnvironment::Construct(
-          (gameswf::ASEnvironment::Self *)&v645,
+          (gameswf::ASEnvironment::Self *)&env645.data,
           *((gameswf::Player::Self **)v551 + 4),
           v573[0] + 1);
-        v616 = 0;
-        v617 = 0;
-        gameswf::AS3Function::prepareCall(v551, (gameswf::ASValue::Self *)&v616, (gameswf::ASEnvironment::Self *)&v645, v9, v573[0]);
-        LOWORD(v620) = 0;
+        val616.b0 = 0;
+        val616.b1 = 0;
+        gameswf::AS3Function::prepareCall(v551, (gameswf::ASValue::Self *)&val616.b0, (gameswf::ASEnvironment::Self *)&env645.data, v9, v573[0]);
+        LOWORD(val620.head) = 0;
         v235 = *((gameswf::RefCounted::Self **)v551 + 11);
         if ( v235 != nullptr )
         {
@@ -3819,46 +3261,46 @@ LABEL_26:
           else
             v236 = (char *)v381 + 1;
           v528 = v236;
-          v614 = *((uint32_t *)v551 + 11);
-          v613[0] = 5;
-          v613[1] = 0;
-          v505 = (gameswf::RefCounted::Self *)(v646 - 1);
+          val613.val = *((uint32_t *)v551 + 11);
+          val613.head[0] = 5;
+          val613.head[1] = 0;
+          v505 = (gameswf::RefCounted::Self *)(env645.size - 1);
           v382 = (gameswf::RefCounted::Self *)v573[0];
           gameswf::RefCounted::addRef(v235);
           gameswf::call_method(
             (gameswf::Self *)v615,
-            (const gameswf::ASValue::Self *)v613,
-            (gameswf::ASEnvironment::Self *)&v645,
-            (const gameswf::ASValue::Self *)&v616,
+            (const gameswf::ASValue::Self *)val613.head,
+            (gameswf::ASEnvironment::Self *)&env645.data,
+            (const gameswf::ASValue::Self *)&val616.b0,
             (int)(uintptr_t)(v382),
             (int)(uintptr_t)(v505),
             v528);
           gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v615);
-          gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v613);
+          gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)val613.head);
         }
         goto LABEL_295;
       case 0x4Fu:
         v282 = (char *)v552
-             + gameswf::readVU30((gameswf::Self *)&v572, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+             + gameswf::readVU30((gameswf::Self *)&v572, (int *)((char *)v552 + v10));
         v283 = *((uint32_t *)v551 + 10);
         v513 = *(gameswf::RefCounted::Self **)(*(uint32_t *)(*(uint32_t *)(v283 + 172) + 16)
                                        + 4 * *(uint32_t *)(*(uint32_t *)(v283 + 108) + 4 * v572));
         v394 = *(gameswf::RefCounted::Self **)(*(uint32_t *)(v283 + 108) + 4 * v572);
-        ExceptionTarget = (int)(uintptr_t)(&v282[gameswf::readVU30((gameswf::Self *)v573, (int *)&v282[*((uint32_t *)v551 + 21)], v369)]);
+        ExceptionTarget = (int)(uintptr_t)(&v282[gameswf::readVU30((gameswf::Self *)v573, (int *)&v282[*((uint32_t *)v551 + 21)])]);
         gameswf::ASEnvironment::Construct(
-          (gameswf::ASEnvironment::Self *)&v645,
+          (gameswf::ASEnvironment::Self *)&env645.data,
           *((gameswf::Player::Self **)v551 + 4),
           v573[0] + 1);
-        v616 = 0;
-        v617 = 0;
-        gameswf::AS3Function::prepareCall(v551, (gameswf::ASValue::Self *)&v616, (gameswf::ASEnvironment::Self *)&v645, v9, v573[0]);
-        LOWORD(v620) = 0;
+        val616.b0 = 0;
+        val616.b1 = 0;
+        gameswf::AS3Function::prepareCall(v551, (gameswf::ASValue::Self *)&val616.b0, (gameswf::ASEnvironment::Self *)&env645.data, v9, v573[0]);
+        LOWORD(val620.head) = 0;
         gameswf::AS3Function::getProperty(
           (gameswf::Player::Self **)v551,
-          (gameswf::ASValue::Self *)&v616,
+          (gameswf::ASValue::Self *)&val616.b0,
           (int)(uintptr_t)(v394),
           (const gameswf::String::Self *)(v513),
-          (gameswf::ASValue::Self *)&v620,
+          (gameswf::ASValue::Self *)&val620.head,
           false);
         if ( *(uint8_t *)v513 == 0xFF )
           v284 = *((char **)v513 + 3);
@@ -3866,18 +3308,18 @@ LABEL_26:
           v284 = (char *)v513 + 1;
         gameswf::call_method(
           (gameswf::Self *)v619,
-          (const gameswf::ASValue::Self *)&v620,
-          (gameswf::ASEnvironment::Self *)&v645,
-          (const gameswf::ASValue::Self *)&v616,
+          (const gameswf::ASValue::Self *)&val620.head,
+          (gameswf::ASEnvironment::Self *)&env645.data,
+          (const gameswf::ASValue::Self *)&val616.b0,
           v573[0],
-          (int)(uintptr_t)(v646 - 1),
+          (int)(uintptr_t)(env645.size - 1),
           v284);
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v619);
-        if ( v651[0] == 0 )
+        if ( env645.m_exception[0] == 0 )
           goto LABEL_295;
         ExceptionTarget = gameswf::AS3Function::getExceptionTarget(
                             v551,
-                            (gameswf::ASValue::Self *)v651,
+                            (gameswf::ASValue::Self *)env645.m_exception,
                             ExceptionTarget,
                             (gameswf::array<gameswf::ASValue::Self> *)(v9),
                             v483);
@@ -3885,24 +3327,24 @@ LABEL_26:
         {
           gameswf::array_gameswf_smart_ptr_gamesw_b135e5::resize(v486, 0);
 LABEL_295:
-          gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v620);
-          gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v616);
-          gameswf::ASEnvironment::Destroy((gameswf::ASEnvironment::Self *)&v645);
+          gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&val620.head);
+          gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&val616.b0);
+          gameswf::ASEnvironment::Destroy((gameswf::ASEnvironment::Self *)&env645.data);
 LABEL_10:
           if ( ExceptionTarget >= (int)(*((uint32_t *)v551 + 22) << 8) >> 8 )
             goto LABEL_4;
           continue;
         }
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v620);
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v616);
-        gameswf::ASEnvironment::Destroy((gameswf::ASEnvironment::Self *)&v645);
+        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&val620.head);
+        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&val616.b0);
+        gameswf::ASEnvironment::Destroy((gameswf::ASEnvironment::Self *)&env645.data);
 LABEL_4:
-        if ( v634[0] == 0xFF && (v636 & 0x1000000) != 0 )
-          gameswf::free_internal(v635);
+        if ( s634.head[0] == 0xFF && (s634.hash_flags & 0x1000000) != 0 )
+          gameswf::free_internal(s634.data);
         return;
       case 0x55u:
         ExceptionTarget = (int)(uintptr_t)(v552)
-                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
         v390 = *((gameswf::RefCounted::Self **)v551 + 4);
         v549 = opNew(0x28u);
         gameswf::ASObject::ConstructLegacy((gameswf::ASObject::Self *)v549, v390);
@@ -3959,9 +3401,8 @@ LABEL_4:
             v531 = (unsigned int *)(v261 + 4 * (3 * v260 - 3));
             v259 = gameswf::getStandardMemberID(v263);
             if ( v259 == -1
-              || (v362 = v531, G4_VCALL<uint8_t>(v549, 32, v259, v531) == 0) )
+              || (G4_VCALL<uint8_t>(v549, 32, v259, v531) == 0) )
             {
-              v362 = v531;
               G4_VCALL<void>(v549, 48, v263, v531);
             }
             gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 2);
@@ -3993,8 +3434,8 @@ LABEL_4:
         goto LABEL_10;
       case 0x56u:
         ExceptionTarget = (int)(uintptr_t)(v552)
-                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
-        Array = (gameswf::RefCounted::Self *)gameswf::createArray(*((gameswf::Self **)v551 + 4), v361);
+                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
+        Array = (gameswf::RefCounted::Self *)gameswf::createArray(*((gameswf::Self **)v551 + 4));
         gameswf::array_gameswf_ASValue_3ea8a1::reserve((gameswf::RefCounted::Self *)((char *)Array + 60), v573[0]);
         v285 = v573[0];
         if ( v573[0] - 1 >= 0 )
@@ -4099,7 +3540,7 @@ LABEL_4:
         goto LABEL_10;
       case 0x58u:
         ExceptionTarget = (int)(uintptr_t)(v552)
-                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
         v166 = *((uint32_t *)v9 + 1) - 1;
         v167 = *(uint32_t *)v9 + 12 * v166;
         if ( *(uint8_t *)v167 == 5 )
@@ -4154,7 +3595,7 @@ LABEL_4:
         goto LABEL_10;
       case 0x5Au:
         ExceptionTarget = (int)(uintptr_t)(v552)
-                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
         v214 = *((uint32_t *)v486 + 1) - 1;
         if ( v214 < 0 )
         {
@@ -4226,7 +3667,7 @@ LABEL_262:
         goto LABEL_10;
       case 0x5Du:
         ExceptionTarget = (int)(uintptr_t)(v552)
-                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
         PropStrict = (gameswf::RefCounted::Self *)(gameswf::AS3Function::findPropStrict(
                        v551,
                        (uint32_t *)(v486),
@@ -4261,7 +3702,7 @@ LABEL_262:
         goto LABEL_10;
       case 0x5Eu:
         ExceptionTarget = (int)(uintptr_t)(v552)
-                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
         v198 = (gameswf::RefCounted::Self *)(gameswf::AS3Function::findPropStrict(
                  v551,
                  (uint32_t *)(v486),
@@ -4296,22 +3737,22 @@ LABEL_262:
         goto LABEL_10;
       case 0x60u:
         ExceptionTarget = (int)(uintptr_t)(v552)
-                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
         v202 = *((uint32_t *)v551 + 10);
         v557 = *(uint32_t *)(*(uint32_t *)(v202 + 108) + 4 * v573[0]);
         v546 = *(gameswf::String::Self **)(*(uint32_t *)(*(uint32_t *)(v202 + 172) + 16) + 4 * v557);
-        LOWORD(v620) = 0;
+        LOWORD(val620.head) = 0;
         v203 = (gameswf::RefCounted::Self *)(gameswf::AS3Function::findPropStrict(v551, (uint32_t *)(v486), v573[0], v546));
-        LOWORD(v645) = 5;
-        v646 = (char *)v203;
+        LOWORD(val645.head) = 5;
+        val645.payload = (char *)v203;
         if ( v203 != nullptr )
           gameswf::RefCounted::addRef(v203);
         gameswf::AS3Function::getProperty(
           (gameswf::Player::Self **)v551,
-          (gameswf::ASValue::Self *)&v645,
+          (gameswf::ASValue::Self *)&val645.head,
           v557,
           v546,
-          (gameswf::ASValue::Self *)&v620,
+          (gameswf::ASValue::Self *)&val620.head,
           true);
         v204 = *((uint32_t *)v9 + 1);
         v205 = v204 + 1;
@@ -4328,25 +3769,25 @@ LABEL_262:
           *(uint8_t *)v206 = 0;
           *((uint8_t *)v206 + 1) = 0;
           v378 = (gameswf::RefCounted::Self *)v205;
-          gameswf::ASValue::opAssign(v206, (const gameswf::ASValue::Self *)&v620);
+          gameswf::ASValue::opAssign(v206, (const gameswf::ASValue::Self *)&val620.head);
           v205 = (int)(uintptr_t)(v378);
         }
         *((uint32_t *)v9 + 1) = v205;
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v645);
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v620);
+        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&val645.head);
+        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&val620.head);
         goto LABEL_10;
       case 0x61u:
       case 0x68u:
         ExceptionTarget = (int)(uintptr_t)(v552)
-                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
         v207 = *(uint32_t *)(*((uint32_t *)v551 + 10) + 80);
         v208 = *((uint32_t *)v9 + 1);
-        v616 = 0;
-        v617 = 0;
-        LOWORD(v645) = 0;
+        val616.b0 = 0;
+        val616.b1 = 0;
+        LOWORD(val645.head) = 0;
         v435 = (gameswf::RefCounted::Self *)(v207 + 8 * v573[0]);
         gameswf::ASValue::opAssign(
-          (gameswf::ASValue::Self *)&v645,
+          (gameswf::ASValue::Self *)&val645.head,
           (const gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * v208 - 3)));
         gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 1);
         if ( *(uint8_t *)v435 == 27 )
@@ -4355,15 +3796,15 @@ LABEL_262:
           if ( (uint8_t)(*v304 - 3) <= 1u )
           {
             v356 = sub_106F530(*v304, (int)(uintptr_t)(v304 + 4));
-            gameswf::String::opAssign((gameswf::String::Self *)v634, (const gameswf::String::Self *)v356);
+            gameswf::String::opAssign((gameswf::String::Self *)s634.head, (const gameswf::String::Self *)v356);
             v305 = *((uint32_t *)v9 + 1);
             v357 = *(uint32_t *)v9 + 4 * (3 * v305 - 6);
-            v306 = (gameswf::RefCounted::Self *)v634;
+            v306 = (gameswf::RefCounted::Self *)s634.head;
             if ( *(uint8_t *)v357 == 5 && (v360 = *(gameswf::ASObject::Self **)(v357 + 4)) != nullptr )
             {
-              MemberIndex = gameswf::ASObject::getMemberIndex(v360, (const gameswf::String::Self *)v634);
+              MemberIndex = gameswf::ASObject::getMemberIndex(v360, (const gameswf::String::Self *)s634.head);
               v305 = *((uint32_t *)v9 + 1);
-              v306 = (gameswf::RefCounted::Self *)v634;
+              v306 = (gameswf::RefCounted::Self *)s634.head;
             }
             else
             {
@@ -4375,9 +3816,9 @@ LABEL_262:
             if ( *v304 != 5 )
               gameswf::ASValue::toString(
                 (gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)),
-                (gameswf::String::Self *)v634);
+                (gameswf::String::Self *)s634.head);
             gameswf::ASValue::opAssign(
-              (gameswf::ASValue::Self *)&v616,
+              (gameswf::ASValue::Self *)&val616.b0,
               (const gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
             v305 = *((uint32_t *)v9 + 1);
             v306 = nullptr;
@@ -4395,32 +3836,31 @@ LABEL_262:
         }
         v211 = *((uint32_t *)v9 + 1);
         v212 = *(uint32_t *)v9;
-        LOWORD(v620) = 0;
+        LOWORD(val620.head) = 0;
         v379 = v210;
-        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)&v620, (const gameswf::ASValue::Self *)(v212 + 4 * (3 * v211 - 3)));
+        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)&val620.head, (const gameswf::ASValue::Self *)(v212 + 4 * (3 * v211 - 3)));
         gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 1);
         v213 = (const gameswf::String::Self *)(v379);
         if ( v379 == nullptr )
-          v213 = (const gameswf::String::Self *)v634;
-        if ( (uint8_t)v620 == 5 && v621 != nullptr )
+          v213 = (const gameswf::String::Self *)s634.head;
+        if ( (uint8_t)val620.head == 5 && val620.ptr != nullptr )
         {
-          if ( v616 != 0 )
+          if ( val616.b0 != 0 )
           {
-            v362 = (unsigned int *)&v645;
-            G4_VCALL<void>(v621, 56, &v616, &v645);
+            G4_VCALL<void>(val620.ptr, 56, &val616.b0, &val645.head);
           }
           else
           {
-            gameswf::ASObject::setMemberAt(v621, MemberIndex, v213, (const gameswf::ASValue::Self *)&v645);
+            gameswf::ASObject::setMemberAt(val620.ptr, MemberIndex, v213, (const gameswf::ASValue::Self *)&val645.head);
           }
         }
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v620);
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v645);
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v616);
+        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&val620.head);
+        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&val645.head);
+        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&val616.b0);
         goto LABEL_10;
       case 0x62u:
         ExceptionTarget = (int)(uintptr_t)(v552)
-                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
         v225 = *((uint32_t *)v9 + 1);
         v226 = v573[0];
         v559 = *v485;
@@ -4443,7 +3883,7 @@ LABEL_262:
         goto LABEL_10;
       case 0x63u:
         ExceptionTarget = (int)(uintptr_t)(v552)
-                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
         gameswf::ASValue::opAssign(
           (gameswf::RefCounted::Self *)((char *)*v485 + 12 * v573[0]),
           (const gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
@@ -4503,28 +3943,28 @@ LABEL_262:
         goto LABEL_10;
       case 0x66u:
         ExceptionTarget = (int)(uintptr_t)(v552)
-                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
         v181 = *((uint32_t **)v551 + 10);
         v182 = (uint8_t *)(v181[20] + 8 * v573[0]);
-        LOWORD(v620) = 0;
-        LOWORD(v645) = 0;
+        LOWORD(val620.head) = 0;
+        LOWORD(val645.head) = 0;
         if ( *v182 == 27 )
         {
           v298 = (char *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3));
           if ( (uint8_t)(*v298 - 3) <= 1u )
           {
             v346 = sub_106F530(*v298, (int)(uintptr_t)(v298 + 4));
-            gameswf::String::opAssign((gameswf::String::Self *)v634, (const gameswf::String::Self *)v346);
+            gameswf::String::opAssign((gameswf::String::Self *)s634.head, (const gameswf::String::Self *)v346);
             v299 = *((uint32_t *)v9 + 1);
-            v300 = (gameswf::RefCounted::Self *)v634;
+            v300 = (gameswf::RefCounted::Self *)s634.head;
             v565 = (gameswf::RefCounted::Self *)(*(uint32_t *)v9 + 4 * (3 * v299 - 6));
             if ( *(uint8_t *)v565 == 5 )
             {
               v347 = *((gameswf::ASObject::Self **)v565 + 1);
               if ( v347 != nullptr )
               {
-                v573[0] = gameswf::ASObject::getMemberIndex(v347, (const gameswf::String::Self *)v634);
-                v300 = (gameswf::RefCounted::Self *)v634;
+                v573[0] = gameswf::ASObject::getMemberIndex(v347, (const gameswf::String::Self *)s634.head);
+                v300 = (gameswf::RefCounted::Self *)s634.head;
                 v299 = *((uint32_t *)v9 + 1);
               }
             }
@@ -4532,7 +3972,7 @@ LABEL_262:
           else
           {
             gameswf::ASValue::opAssign(
-              (gameswf::ASValue::Self *)&v620,
+              (gameswf::ASValue::Self *)&val620.head,
               (const gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
             v299 = *((uint32_t *)v9 + 1);
             v300 = nullptr;
@@ -4552,14 +3992,13 @@ LABEL_262:
                   v184,
                   v573[0],
                   (const gameswf::String::Self *)(v398),
-                  (gameswf::ASValue::Self *)&v645,
+                  (gameswf::ASValue::Self *)&val645.head,
                   true);
                 v184 = (gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3));
               }
-              else if ( (uint8_t)v620 != 0 )
+              else if ( (uint8_t)val620.head != 0 )
               {
-                v362 = (unsigned int *)&v645;
-                G4_VCALL<void>(v301, 52, &v620, &v645);
+                G4_VCALL<void>(v301, 52, &val620.head, &val645.head);
                 v184 = (gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3));
               }
             }
@@ -4573,19 +4012,19 @@ LABEL_262:
             (gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)),
             v183,
             *(const gameswf::String::Self **)(*(uint32_t *)(v181[43] + 16) + 4 * v183),
-            (gameswf::ASValue::Self *)&v645,
+            (gameswf::ASValue::Self *)&val645.head,
             true);
           v184 = (gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3));
         }
-        gameswf::ASValue::opAssign(v184, (const gameswf::ASValue::Self *)&v645);
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v645);
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v620);
+        gameswf::ASValue::opAssign(v184, (const gameswf::ASValue::Self *)&val645.head);
+        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&val645.head);
+        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&val620.head);
         goto LABEL_10;
       case 0x6Au:
         ExceptionTarget = (int)(uintptr_t)(v552)
-                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
         v185 = *(uint32_t *)(*((uint32_t *)v551 + 10) + 80);
-        LOWORD(v645) = 0;
+        LOWORD(val645.head) = 0;
         if ( *(uint8_t *)(v185 + 8 * v573[0]) == 27 )
         {
           v302 = *((uint32_t *)v9 + 1) - 1;
@@ -4594,16 +4033,16 @@ LABEL_262:
           if ( (uint8_t)(*(uint8_t *)v303 - 3) <= 1u )
           {
             v355 = sub_106F530(v534, (int)(uintptr_t)(v303) + 4);
-            gameswf::String::opAssign((gameswf::String::Self *)v634, (const gameswf::String::Self *)v355);
+            gameswf::String::opAssign((gameswf::String::Self *)s634.head, (const gameswf::String::Self *)v355);
             v302 = *((uint32_t *)v9 + 1) - 1;
-            v555 = (gameswf::RefCounted::Self *)v634;
+            v555 = (gameswf::RefCounted::Self *)s634.head;
           }
           else
           {
             v555 = nullptr;
             if ( v534 == 5 )
             {
-              gameswf::ASValue::opAssign((gameswf::ASValue::Self *)&v645, v303);
+              gameswf::ASValue::opAssign((gameswf::ASValue::Self *)&val645.head, v303);
               v302 = *((uint32_t *)v9 + 1) - 1;
             }
           }
@@ -4643,9 +4082,9 @@ LABEL_262:
           }
           *((uint32_t *)v9 + 1) = v191;
         }
-        else if ( (uint8_t)v645 != 0 )
+        else if ( (uint8_t)val645.head != 0 )
         {
-          v568 = G4_VCALL<int>(v444, 60, &v645);
+          v568 = G4_VCALL<int>(v444, 60, &val645.head);
           gameswf::array_gameswf_ASValue_3ea8a1::push_back_bool_id_c12604(v9, &v568);
         }
         else
@@ -4654,11 +4093,11 @@ LABEL_262:
                              + 4 * *(uint32_t *)(*(uint32_t *)(*((uint32_t *)v551 + 10) + 108) + 4 * v573[0])));
           gameswf::array_gameswf_ASValue_3ea8a1::push_back_bool_id_c12604(v9, &v569);
         }
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v645);
+        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&val645.head);
         goto LABEL_10;
       case 0x6Cu:
         ExceptionTarget = (int)(uintptr_t)(v552)
-                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
         v193 = (gameswf::RefCounted::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3));
         if ( *(uint8_t *)v193 != 5 )
           goto LABEL_225;
@@ -4679,7 +4118,7 @@ LABEL_225:
         goto LABEL_10;
       case 0x6Du:
         ExceptionTarget = (int)(uintptr_t)(v552)
-                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
         v194 = *((uint32_t *)v9 + 1);
         v556 = (gameswf::RefCounted::Self *)(*(uint32_t *)v9 + 4 * (3 * v194 - 3));
         v195 = *(uint32_t *)v9 + 4 * (3 * v194 - 6);
@@ -4715,7 +4154,7 @@ LABEL_225:
         goto LABEL_10;
       case 0x80u:
         ExceptionTarget = (int)(uintptr_t)(v552)
-                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
         v110 = gameswf::AS3Function::findPropStrict(
                  v551,
                  (uint32_t *)(v486),
@@ -4728,18 +4167,18 @@ LABEL_225:
       case 0x85u:
         v111 = (const gameswf::String::Self *)gameswf::ASValue::toString(
                                           (gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)),
-                                          (gameswf::String::Self *)v634);
-        LOWORD(v645) = 0;
-        v646 = nullptr;
-        gameswf::ASValue::setString((gameswf::ASValue::Self *)&v645, v111);
+                                          (gameswf::String::Self *)s634.head);
+        LOWORD(val645.head) = 0;
+        val645.payload = nullptr;
+        gameswf::ASValue::setString((gameswf::ASValue::Self *)&val645.head, v111);
         v622[0] = 0;
         v622[1] = 0;
-        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)v622, (const gameswf::ASValue::Self *)&v645);
+        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)v622, (const gameswf::ASValue::Self *)&val645.head);
         gameswf::ASValue::opAssign(
           (gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)),
           (const gameswf::ASValue::Self *)v622);
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v622);
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v645);
+        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&val645.head);
         ++ExceptionTarget;
         goto LABEL_10;
       case 0x87u:
@@ -4771,12 +4210,15 @@ LABEL_225:
           double _a = (double)gameswf::ASValue::toNumber((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
           v116 = *((uint32_t *)v9 + 1);
           v117 = *(uint32_t *)v9;
-          v623[0] = 2;
-          v623[1] = 0;
-          v624 = -_a;
+          val623.head[0] = 2;
+          val623.head[1] = 0;
+          {
+            double _d = -_a;
+            std::memcpy(val623.payload, &_d, sizeof(_d));
+          }
         }
-        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)(v117 + 4 * (3 * v116 - 3)), (const gameswf::ASValue::Self *)v623);
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v623);
+        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)(v117 + 4 * (3 * v116 - 3)), (const gameswf::ASValue::Self *)val623.head);
+        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)val623.head);
         ++ExceptionTarget;
         goto LABEL_10;
       case 0x91u:
@@ -4821,24 +4263,24 @@ LABEL_225:
           ExceptionTarget = (int)(uintptr_t)(v552);
           goto LABEL_10;
         }
-        v648 = -1;
-        LOWORD(v645) = 1;
-        v649 = 127;
-        v650 |= 1u;
+        str645.hash_lo = -1;
+        LOWORD(str645.head0) = 1;
+        str645.hash_b2 = 127;
+        str645.flags |= 1u;
         v327 = (const gameswf::String::Self *)gameswf::ASValue::toString(
                                           (gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)),
-                                          (gameswf::String::Self *)v634);
-        gameswf::String::opAssign((gameswf::String::Self *)&v645, v327);
+                                          (gameswf::String::Self *)s634.head);
+        gameswf::String::opAssign((gameswf::String::Self *)&str645.head0, v327);
         v328 = (const gameswf::String::Self *)gameswf::ASValue::toString(
                                           (gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)),
-                                          (gameswf::String::Self *)v634);
-        gameswf::String::opAddAssign((gameswf::String::Self *)&v645, v328);
+                                          (gameswf::String::Self *)s634.head);
+        gameswf::String::opAddAssign((gameswf::String::Self *)&str645.head0, v328);
         gameswf::ASValue::setString(
           (gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)),
-          (const gameswf::String::Self *)&v645);
+          (const gameswf::String::Self *)&str645.head0);
         gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 1);
         ++ExceptionTarget;
-        if ( (uint8_t)v645 == 0xFF && (v650 & 1) != 0 )
+        if ( (uint8_t)str645.head0 == 0xFF && (str645.flags & 1) != 0 )
           goto LABEL_351;
         goto LABEL_10;
       case 0xA1u:
@@ -4884,28 +4326,34 @@ LABEL_225:
       case 0xA5u:
         v131 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
         v132 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
-        v625[0] = 2;
-        v625[1] = 0;
+        val625.head[0] = 2;
+        val625.head[1] = 0;
         v133 = (double)(v131 << ((v132) & 31));
         v134 = *((uint32_t *)v9 + 1);
         v135 = *(uint32_t *)v9;
-        v626 = v133;
-        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)(v135 + 4 * (3 * v134 - 6)), (const gameswf::ASValue::Self *)v625);
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v625);
+        {
+          double _d = v133;
+          std::memcpy(val625.payload, &_d, sizeof(_d));
+        }
+        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)(v135 + 4 * (3 * v134 - 6)), (const gameswf::ASValue::Self *)val625.head);
+        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)val625.head);
         gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 1);
         ExceptionTarget = (int)(uintptr_t)(v552);
         goto LABEL_10;
       case 0xA6u:
         v136 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 6)));
         v137 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(*(uint32_t *)v9 + 4 * (3 * *((uint32_t *)v9 + 1) - 3)));
-        v627[0] = 2;
-        v627[1] = 0;
+        val627.head[0] = 2;
+        val627.head[1] = 0;
         v138 = (double)(v136 >> ((v137) & 31));
         v139 = *((uint32_t *)v9 + 1);
         v140 = *(uint32_t *)v9;
-        v628 = v138;
-        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)(v140 + 4 * (3 * v139 - 6)), (const gameswf::ASValue::Self *)v627);
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v627);
+        {
+          double _d = v138;
+          std::memcpy(val627.payload, &_d, sizeof(_d));
+        }
+        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)(v140 + 4 * (3 * v139 - 6)), (const gameswf::ASValue::Self *)val627.head);
+        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)val627.head);
         gameswf::array_gameswf_ASValue_3ea8a1::resize(v9, *((uint32_t *)v9 + 1) - 1);
         ExceptionTarget = (int)(uintptr_t)(v552);
         goto LABEL_10;
@@ -5016,7 +4464,7 @@ LABEL_225:
         goto LABEL_10;
       case 0xC2u:
         ExceptionTarget = (int)(uintptr_t)(v552)
-                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
         v433 = (gameswf::RefCounted::Self *)((char *)*v485 + 12 * v573[0]);
         {
           double _a = (double)gameswf::ASValue::toNumber(v433);
@@ -5060,14 +4508,14 @@ LABEL_225:
       case 0xEFu:
         v161 = ExceptionTarget
              + 2
-             + gameswf::readVU30((gameswf::Self *)&v572, (int *)(ExceptionTarget + 2 + v10), (const uint8_t *)v362)
+             + gameswf::readVU30((gameswf::Self *)&v572, (int *)(ExceptionTarget + 2 + v10))
              + 1;
-        ExceptionTarget = gameswf::readVU30((gameswf::Self *)v573, (int *)(*((uint32_t *)v551 + 21) + v161), v363) + v161;
+        ExceptionTarget = gameswf::readVU30((gameswf::Self *)v573, (int *)(*((uint32_t *)v551 + 21) + v161)) + v161;
         goto LABEL_10;
       case 0xF0u:
       case 0xF1u:
         ExceptionTarget = (int)(uintptr_t)(v552)
-                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10), (const uint8_t *)v362);
+                        + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
         goto LABEL_10;
       default:
         gameswf::logMsg((gameswf::Self *)"TODO opcode 0x%02X\n", (const char *)v11);
@@ -5103,91 +4551,53 @@ int gameswf::AS3Function::opCall(long double a1, int a2, int a3)
   int v19;
   gameswf::ASValue::Self *v20;
   int v21;
-  typedef gameswf::ASValue::Self *_g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef uint32_t _g4_t_v32[3];
-  typedef gameswf::RefCounted::Self **_g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef int _g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef gameswf::RefCounted::Self *_g4_t_v38[2];
-  typedef int _g4_t_v39;
-  typedef int _g4_t_v40;
-  typedef int _g4_t_v41;
-  typedef uint32_t _g4_t_v42[4];
-  typedef int _g4_t_v43;
-  enum : size_t {
-    _g4_s0 = 480u,
-    _g4_s1 = (12u + sizeof(_g4_t_v22)) > _g4_s0 ? (12u + sizeof(_g4_t_v22)) : _g4_s0,
-    _g4_s2 = (52u + sizeof(_g4_t_v23)) > _g4_s1 ? (52u + sizeof(_g4_t_v23)) : _g4_s1,
-    _g4_s3 = (52u + sizeof(_g4_t_v24)) > _g4_s2 ? (52u + sizeof(_g4_t_v24)) : _g4_s2,
-    _g4_s4 = (52u + sizeof(_g4_t_v25)) > _g4_s3 ? (52u + sizeof(_g4_t_v25)) : _g4_s3,
-    _g4_s5 = (56u + sizeof(_g4_t_v26)) > _g4_s4 ? (56u + sizeof(_g4_t_v26)) : _g4_s4,
-    _g4_s6 = (60u + sizeof(_g4_t_v27)) > _g4_s5 ? (60u + sizeof(_g4_t_v27)) : _g4_s5,
-    _g4_s7 = (64u + sizeof(_g4_t_v28)) > _g4_s6 ? (64u + sizeof(_g4_t_v28)) : _g4_s6,
-    _g4_s8 = (68u + sizeof(_g4_t_v29)) > _g4_s7 ? (68u + sizeof(_g4_t_v29)) : _g4_s7,
-    _g4_s9 = (72u + sizeof(_g4_t_v30)) > _g4_s8 ? (72u + sizeof(_g4_t_v30)) : _g4_s8,
-    _g4_s10 = (72u + sizeof(_g4_t_v31)) > _g4_s9 ? (72u + sizeof(_g4_t_v31)) : _g4_s9,
-    _g4_s11 = (80u + sizeof(_g4_t_v32)) > _g4_s10 ? (80u + sizeof(_g4_t_v32)) : _g4_s10,
-    _g4_s12 = (92u + sizeof(_g4_t_v33)) > _g4_s11 ? (92u + sizeof(_g4_t_v33)) : _g4_s11,
-    _g4_s13 = (96u + sizeof(_g4_t_v34)) > _g4_s12 ? (96u + sizeof(_g4_t_v34)) : _g4_s12,
-    _g4_s14 = (100u + sizeof(_g4_t_v35)) > _g4_s13 ? (100u + sizeof(_g4_t_v35)) : _g4_s13,
-    _g4_s15 = (104u + sizeof(_g4_t_v36)) > _g4_s14 ? (104u + sizeof(_g4_t_v36)) : _g4_s14,
-    _g4_s16 = (108u + sizeof(_g4_t_v37)) > _g4_s15 ? (108u + sizeof(_g4_t_v37)) : _g4_s15,
-    _g4_s17 = (172u + sizeof(_g4_t_v38)) > _g4_s16 ? (172u + sizeof(_g4_t_v38)) : _g4_s16,
-    _g4_s18 = (180u + sizeof(_g4_t_v39)) > _g4_s17 ? (180u + sizeof(_g4_t_v39)) : _g4_s17,
-    _g4_s19 = (184u + sizeof(_g4_t_v40)) > _g4_s18 ? (184u + sizeof(_g4_t_v40)) : _g4_s18,
-    _g4_s20 = (188u + sizeof(_g4_t_v41)) > _g4_s19 ? (188u + sizeof(_g4_t_v41)) : _g4_s19,
-    _g4_s21 = (284u + sizeof(_g4_t_v42)) > _g4_s20 ? (284u + sizeof(_g4_t_v42)) : _g4_s20,
-    _g4_s22 = (300u + sizeof(_g4_t_v43)) > _g4_s21 ? (300u + sizeof(_g4_t_v43)) : _g4_s21
+  struct alignas(4) LocalScopeStack {
+    gameswf::RefCounted::Self **data;
+    int size;
+    int cap;
+    int is_static;
+    gameswf::RefCounted::Self *storage[16];
   };
-  alignas(16) uint8_t _g4_sf[_g4_s22];
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 12u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 52u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 52u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 52u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 56u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 60u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 64u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 68u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 72u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 72u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 80u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 92u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 96u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 100u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 104u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 108u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 172u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 180u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 184u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 188u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 284u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 300u);
+  struct alignas(4) LocalRegsStack {
+    gameswf::RefCounted::Self *data;
+    gameswf::RefCounted::Self *size;
+    int cap;
+    int is_static;
+    uint8_t storage[96];
+  };
+  struct alignas(4) LocalOpStack {
+    uint32_t header[4];
+    uint8_t storage[96];
+  };
+  gameswf::ASValue::Self *v22;
+  int v23;
+  int v24;
+  int v25;
+  int v26;
+  int v27;
+  int v28;
+  int v29;
+  int v30;
+  int v31;
+  uint32_t v32[3];
+  LocalScopeStack scopeStack;
+  LocalRegsStack regsStack;
+  LocalOpStack opStack;
 
-  v38[0] = nullptr;
-  v38[1] = nullptr;
-  v39 = 0;
-  v40 = 0;
+  regsStack.data = nullptr;
+  regsStack.size = nullptr;
+  regsStack.cap = 0;
+  regsStack.is_static = 0;
   v3 = *(gameswf::RefCounted::Self **)(a3 + 4);
   v28 = *(uint32_t *)(a3 + 12);
   v4 = *(uint16_t *)(a2 + 70) + 1;
   if ( v4 <= 8 )
   {
-    v39 = 8;
-    v38[0] = (gameswf::RefCounted::Self *)&v41;
-    v40 = 1;
+    regsStack.cap = 8;
+    regsStack.data = (gameswf::RefCounted::Self *)regsStack.storage;
+    regsStack.is_static = 1;
   }
-  gameswf::array_gameswf_ASValue_3ea8a1::resize((gameswf::array<gameswf::ASValue::Self> *)v38, v4);
+  gameswf::array_gameswf_ASValue_3ea8a1::resize((gameswf::array<gameswf::ASValue::Self> *)&regsStack, v4);
   LOWORD(v32[0]) = 5;
   v32[1] = (uint32_t)(uintptr_t)(v3);
   v5 = a3;
@@ -5197,7 +4607,7 @@ int gameswf::AS3Function::opCall(long double a1, int a2, int a3)
     v5 = a3;
   }
   v23 = v5;
-  gameswf::ASValue::opAssign(v38[0], (const gameswf::ASValue::Self *)v32);
+  gameswf::ASValue::opAssign(regsStack.data, (const gameswf::ASValue::Self *)v32);
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v32);
   v6 = v23;
   v7 = *(uint32_t *)(v23 + 16);
@@ -5213,7 +4623,7 @@ int gameswf::AS3Function::opCall(long double a1, int a2, int a3)
     {
       v10 = *(uint32_t *)(v6 + 20) - v9++;
       v24 = v6;
-      v22 = (gameswf::ASValue::Self *)((gameswf::RefCounted::Self *)((char *)v38[0] + v8));
+      v22 = (gameswf::ASValue::Self *)((gameswf::RefCounted::Self *)((char *)regsStack.data + v8));
       v8 += 12;
       gameswf::ASValue::opAssign(v22, (const gameswf::ASValue::Self *)(**(uint32_t **)(v6 + 12) + 12 * v10));
       v6 = v24;
@@ -5232,7 +4642,7 @@ int gameswf::AS3Function::opCall(long double a1, int a2, int a3)
       v19 = 12 * (v11 + 1);
       while ( 1 )
       {
-        v20 = (gameswf::ASValue::Self *)((gameswf::RefCounted::Self *)((char *)v38[0] + v19));
+        v20 = (gameswf::ASValue::Self *)((gameswf::RefCounted::Self *)((char *)regsStack.data + v19));
         v19 += 12;
         v25 = v17;
         v26 = v18;
@@ -5250,22 +4660,22 @@ int gameswf::AS3Function::opCall(long double a1, int a2, int a3)
       v6 = v27;
     }
   }
-  memset(v42, 0, sizeof(v42));
+  memset(opStack.header, 0, sizeof(opStack.header));
   if ( (unsigned int)*(uint16_t *)(a2 + 68) + 1 <= 8 )
   {
-    v42[2] = 8;
-    v42[0] = (uint32_t)(uintptr_t)(&v43);
-    v42[3] = 1;
+    opStack.header[2] = 8;
+    opStack.header[0] = (uint32_t)(uintptr_t)(opStack.storage);
+    opStack.header[3] = 1;
   }
-  v33 = nullptr;
-  v34 = 0;
-  v35 = 0;
-  v36 = 0;
+  scopeStack.data = nullptr;
+  scopeStack.size = 0;
+  scopeStack.cap = 0;
+  scopeStack.is_static = 0;
   if ( (unsigned int)*(uint16_t *)(a2 + 72) + 1 <= 0x10 )
   {
-    v35 = 16;
-    v33 = (gameswf::RefCounted::Self **)&v37;
-    v36 = 1;
+    scopeStack.cap = 16;
+    scopeStack.data = scopeStack.storage;
+    scopeStack.is_static = 1;
   }
   v12 = *(uint32_t *)(a2 + 100);
   if ( v12 != 0 )
@@ -5274,21 +4684,21 @@ int gameswf::AS3Function::opCall(long double a1, int a2, int a3)
     gameswf::AS3Function::execute(
       a1,
       (gameswf::AS3Function::Self *)a2,
-      v38,
-      (gameswf::String::Self *)v42,
-      (gameswf::array<gameswf::smart_ptr<gameswf::ASObject::Self>> *)&v33,
+      &regsStack.data,
+      (gameswf::String::Self *)&opStack,
+      (gameswf::array<gameswf::smart_ptr<gameswf::ASObject::Self>> *)&scopeStack,
       *(gameswf::ASValue::Self **)v6,
       v28);
-  v13 = v34;
-  if ( v34 <= 0 )
+  v13 = scopeStack.size;
+  if ( scopeStack.size <= 0 )
   {
-    if ( v34 < 0 )
+    if ( scopeStack.size < 0 )
     {
-      v21 = v34;
+      v21 = scopeStack.size;
       do
       {
-        if ( &v33[v21] != nullptr )
-          v33[v21] = nullptr;
+        if ( &scopeStack.data[v21] != nullptr )
+          scopeStack.data[v21] = nullptr;
         ++v21;
         ++v13;
       }
@@ -5297,25 +4707,25 @@ int gameswf::AS3Function::opCall(long double a1, int a2, int a3)
   }
   else
   {
-    v14 = v34;
+    v14 = scopeStack.size;
     for ( i = 0; i != v14; ++i )
     {
-      if ( v33[i] != nullptr )
-        gameswf::RefCounted::dropRef(v33[i]);
+      if ( scopeStack.data[i] != nullptr )
+        gameswf::RefCounted::dropRef(scopeStack.data[i]);
     }
   }
-  v34 = 0;
-  if ( v36 == 0 )
+  scopeStack.size = 0;
+  if ( scopeStack.is_static == 0 )
   {
-    v35 = 0;
-    if ( v33 != nullptr )
-      gameswf::free_internal((gameswf::Self *)v33);
-    v33 = nullptr;
+    scopeStack.cap = 0;
+    if ( scopeStack.data != nullptr )
+      gameswf::free_internal((gameswf::Self *)scopeStack.data);
+    scopeStack.data = nullptr;
   }
-  gameswf::array_gameswf_ASValue_3ea8a1::resize((gameswf::array<gameswf::ASValue::Self> *)v42, 0);
-  gameswf::array_gameswf_ASValue_3ea8a1::reserve((gameswf::array<gameswf::ASValue::Self> *)v42, 0);
-  gameswf::array_gameswf_ASValue_3ea8a1::resize((gameswf::array<gameswf::ASValue::Self> *)v38, 0);
-  return (int)(uintptr_t)(gameswf::array_gameswf_ASValue_3ea8a1::reserve((gameswf::array<gameswf::ASValue::Self> *)v38, 0));
+  gameswf::array_gameswf_ASValue_3ea8a1::resize((gameswf::array<gameswf::ASValue::Self> *)&opStack, 0);
+  gameswf::array_gameswf_ASValue_3ea8a1::reserve((gameswf::array<gameswf::ASValue::Self> *)&opStack, 0);
+  gameswf::array_gameswf_ASValue_3ea8a1::resize((gameswf::array<gameswf::ASValue::Self> *)&regsStack, 0);
+  return (int)(uintptr_t)(gameswf::array_gameswf_ASValue_3ea8a1::reserve((gameswf::array<gameswf::ASValue::Self> *)&regsStack, 0));
 }
 // ----------------------------------------------------------------------------
 // Function: gameswf::AS3Function::is  (binary VA: 0x1079850)

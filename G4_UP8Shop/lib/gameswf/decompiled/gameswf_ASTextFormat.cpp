@@ -49,37 +49,19 @@ int gameswf::ASTextFormat::ctor(int a1)
   int v18;
   int v19;
   int result;
-  typedef gameswf::ASTextFormat::Self *_g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef char _g4_t_v26;
-  typedef char _g4_t_v27;
-  typedef char *_g4_t_v28;
-  typedef gameswf::Self *_g4_t_v29;
-  typedef int _g4_t_v30;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v22)) > _g4_s0 ? (12u + sizeof(_g4_t_v22)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v23)) > _g4_s1 ? (16u + sizeof(_g4_t_v23)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v24)) > _g4_s2 ? (20u + sizeof(_g4_t_v24)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v25)) > _g4_s3 ? (24u + sizeof(_g4_t_v25)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v26)) > _g4_s4 ? (32u + sizeof(_g4_t_v26)) : _g4_s4,
-    _g4_s6 = (33u + sizeof(_g4_t_v27)) > _g4_s5 ? (33u + sizeof(_g4_t_v27)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v28)) > _g4_s6 ? (36u + sizeof(_g4_t_v28)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v29)) > _g4_s7 ? (44u + sizeof(_g4_t_v29)) : _g4_s7,
-    _g4_s9 = (48u + sizeof(_g4_t_v30)) > _g4_s8 ? (48u + sizeof(_g4_t_v30)) : _g4_s8
+  gameswf::ASTextFormat::Self *v22;
+  int v23;
+  int v24;
+  int v25;
+  struct alignas(4) LocalString {
+    char tag;
+    char sso[3];
+    char *len;
+    uint32_t cap;
+    gameswf::Self *heap;
+    int flags;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 12u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 16u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 20u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 24u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 32u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 33u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 36u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 44u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 48u);
+  LocalString v26_str;
 
   v1 = *(uint32_t *)(a1 + 12);
   v2 = *(gameswf::Player::Self **)(v1 + 212);
@@ -109,36 +91,36 @@ int gameswf::ASTextFormat::ctor(int a1)
       v12 = *(int **)(v4 + 12);
       v13 = *(uint32_t *)(v4 + 20) - v25;
       v14 = *v12;
-      v26 = 1;
-      v27 = 0;
+      v26_str.tag = 1;
+      v26_str.sso[0] = 0;
       v24 = v14 + 12 * v13;
       v15 = (char *)&unk_2115620 + 20 * v25;
       if ( *v15 == -1 )
         v5 = *((uint32_t *)v15 + 1) - 1;
       else
         v5 = *v15 - 1;
-      gameswf::String::resize((gameswf::String::Self *)&v26, v5);
+      gameswf::String::resize((gameswf::String::Self *)&v26_str, v5);
       v6 = (gameswf::Self *)(v15 + 1);
       if ( *v15 == -1 )
       {
-        LOBYTE(v7) = v26;
+        LOBYTE(v7) = v26_str.tag;
         v6 = *((gameswf::Self **)v15 + 3);
-        if ( v26 == -1 )
+        if ( v26_str.tag == -1 )
         {
 LABEL_31:
-          v7 = v28;
-          v8 = v29;
+          v7 = v26_str.len;
+          v8 = v26_str.heap;
           goto LABEL_11;
         }
       }
       else
       {
-        LOBYTE(v7) = v26;
-        if ( v26 == -1 )
+        LOBYTE(v7) = v26_str.tag;
+        if ( v26_str.tag == -1 )
           goto LABEL_31;
       }
       v7 = (char *)(char)(uintptr_t)v7;
-      v8 = (gameswf::Self *)&v27;
+      v8 = (gameswf::Self *)v26_str.sso;
 LABEL_11:
       gameswf::Strcpy_s(v8, v7, v6);
       v23 = *((uint32_t *)v15 + 4);
@@ -176,18 +158,18 @@ LABEL_11:
       {
         v9 = v23 << 9 >> 9;
       }
-      v10 = v9 & 0x7FFFFF | v30 & 0xFF800000;
-      LOWORD(v30) = v9;
-      BYTE2(v30) = BYTE2(v10) & 0x7F;
-      HIBYTE(v30) = HIBYTE(v10) | 1;
-      StandardMemberID = gameswf::getStandardMemberID((gameswf::Self *)&v26);
+      v10 = v9 & 0x7FFFFF | v26_str.flags & 0xFF800000;
+      LOWORD(v26_str.flags) = v9;
+      BYTE2(v26_str.flags) = BYTE2(v10) & 0x7F;
+      HIBYTE(v26_str.flags) = HIBYTE(v10) | 1;
+      StandardMemberID = gameswf::getStandardMemberID((gameswf::Self *)&v26_str);
       if ( StandardMemberID == -1
         || G4_VCALL<uint8_t>(v22, 32, StandardMemberID, v24) == 0 )
       {
-        G4_VCALL<void>(v22, 48, &v26, v24);
+        G4_VCALL<void>(v22, 48, &v26_str, v24);
       }
-      if ( v26 == -1 && (v30 & 0x1000000) != 0 )
-        gameswf::free_internal(v29);
+      if ( v26_str.tag == -1 && (v26_str.flags & 0x1000000) != 0 )
+        gameswf::free_internal(v26_str.heap);
       v4 = a1;
       ++v25;
     }

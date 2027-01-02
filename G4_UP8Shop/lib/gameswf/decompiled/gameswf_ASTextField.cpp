@@ -175,40 +175,20 @@ char * gameswf::ASTextField::appendText(int a2)
   char *v26;
   int v27;
   int v28;
-  typedef int _g4_t_v29;
-  typedef gameswf::Player::Self ***_g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef char *_g4_t_v32;
-  typedef bool _g4_t_v33;
-  typedef char _g4_t_v34;
-  typedef uint8_t _g4_t_v35[3];
-  typedef char *_g4_t_v36;
-  typedef gameswf::Self *_g4_t_v37;
-  typedef int _g4_t_v38;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v29)) > _g4_s0 ? (12u + sizeof(_g4_t_v29)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v30)) > _g4_s1 ? (16u + sizeof(_g4_t_v30)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v31)) > _g4_s2 ? (20u + sizeof(_g4_t_v31)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v32)) > _g4_s3 ? (24u + sizeof(_g4_t_v32)) : _g4_s3,
-    _g4_s5 = (30u + sizeof(_g4_t_v33)) > _g4_s4 ? (30u + sizeof(_g4_t_v33)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v34)) > _g4_s5 ? (32u + sizeof(_g4_t_v34)) : _g4_s5,
-    _g4_s7 = (33u + sizeof(_g4_t_v35)) > _g4_s6 ? (33u + sizeof(_g4_t_v35)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_v36)) > _g4_s7 ? (36u + sizeof(_g4_t_v36)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v37)) > _g4_s8 ? (44u + sizeof(_g4_t_v37)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v38)) > _g4_s9 ? (48u + sizeof(_g4_t_v38)) : _g4_s9
+  int v29;
+  gameswf::Player::Self ***v30;
+  int v31;
+  char *v32;
+  bool v33;
+  struct alignas(4) LocalString {
+    char tag;
+    uint8_t sso[3];
+    char *len;
+    uint32_t cap;
+    gameswf::Self *heap;
+    int flags;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 12u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 16u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 20u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 24u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 30u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 32u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 33u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 36u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 44u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 48u);
+  LocalString v34_str;
 
   v2 = *(gameswf::Player::Self ****)(a2 + 4);
   if ( v2 != nullptr && ((uint8_t (*)(uint32_t, int))(*v2)[2])(*(uint32_t *)(a2 + 4), 37) == 0 )
@@ -223,27 +203,27 @@ char * gameswf::ASTextField::appendText(int a2)
   v6 = (char *)(v2 + 117);
   if ( !v5 )
     v6 = (char *)(v2 + 122);
-  v34 = 1;
+  v34_str.tag = 1;
   v32 = v6;
-  v35[0] = 0;
+  v34_str.sso[0] = 0;
   v7 = *v6;
   if ( v7 == -1 )
     v8 = *((uint32_t *)v32 + 1) - 1;
   else
     v8 = v7 - 1;
-  gameswf::String::resize((gameswf::String::Self *)&v34, v8);
+  gameswf::String::resize((gameswf::String::Self *)&v34_str, v8);
   v9 = (gameswf::Self *)(v32 + 1);
   if ( *v32 == -1 )
     v9 = *((gameswf::Self **)v32 + 3);
-  if ( v34 == -1 )
+  if ( v34_str.tag == -1 )
   {
-    v10 = v36;
-    v11 = v37;
+    v10 = v34_str.len;
+    v11 = v34_str.heap;
   }
   else
   {
-    v10 = (char *)v34;
-    v11 = (gameswf::Self *)v35;
+    v10 = (char *)v34_str.tag;
+    v11 = (gameswf::Self *)v34_str.sso;
   }
   gameswf::Strcpy_s(v11, v10, v9);
   v31 = *((uint32_t *)v32 + 4);
@@ -282,10 +262,10 @@ char * gameswf::ASTextField::appendText(int a2)
   {
     v12 = v31 << 9 >> 9;
   }
-  v13 = v12 & 0x7FFFFF | v38 & 0xFF800000;
-  LOWORD(v38) = v12;
-  HIBYTE(v38) = HIBYTE(v13) | 1;
-  BYTE2(v38) = BYTE2(v13) & 0x7F;
+  v13 = v12 & 0x7FFFFF | v34_str.flags & 0xFF800000;
+  LOWORD(v34_str.flags) = v12;
+  HIBYTE(v34_str.flags) = HIBYTE(v13) | 1;
+  BYTE2(v34_str.flags) = BYTE2(v13) & 0x7F;
   v14 = **(uint32_t **)(a2 + 12) + 12 * *(uint32_t *)(a2 + 20);
   if ( *(uint8_t *)v14 == 3 || *(uint8_t *)v14 == 4 )
   {
@@ -294,9 +274,9 @@ char * gameswf::ASTextField::appendText(int a2)
     if ( *v15 != -1 )
       goto LABEL_20;
 LABEL_40:
-    v17 = v34;
+    v17 = v34_str.tag;
     v18 = *((uint32_t *)v15 + 1) - 1;
-    if ( v34 != -1 )
+    if ( v34_str.tag != -1 )
       goto LABEL_21;
     goto LABEL_41;
   }
@@ -316,38 +296,38 @@ LABEL_40:
   if ( byte_20D6378 == -1 )
     goto LABEL_40;
 LABEL_20:
-  v17 = v34;
+  v17 = v34_str.tag;
   v18 = v16 - 1;
-  if ( v34 != -1 )
+  if ( v34_str.tag != -1 )
   {
 LABEL_21:
     v19 = v17 - 1;
     goto LABEL_22;
   }
 LABEL_41:
-  v19 = (int)(uintptr_t)(v36 - 1);
+  v19 = (int)(uintptr_t)(v34_str.len - 1);
 LABEL_22:
   v29 = v19;
-  gameswf::String::resize((gameswf::String::Self *)&v34, v19 + v18);
+  gameswf::String::resize((gameswf::String::Self *)&v34_str, v19 + v18);
   if ( *v15 == -1 )
     v20 = *((gameswf::Self **)v15 + 3);
   else
     v20 = (gameswf::Self *)(v15 + 1);
-  if ( v34 == -1 )
+  if ( v34_str.tag == -1 )
   {
-    v21 = v36;
-    v22 = v37;
+    v21 = v34_str.len;
+    v22 = v34_str.heap;
   }
   else
   {
-    v21 = (char *)v34;
-    v22 = (gameswf::Self *)v35;
+    v21 = (char *)v34_str.tag;
+    v22 = (gameswf::Self *)v34_str.sso;
   }
   gameswf::Strcpy_s((gameswf::Self *)((char *)v22 + v29), v21, v20);
-  v38 |= 0x7FFFFFu;
-  result = gameswf::EditTextCharacter::setTextValue(a1, v2, (const gameswf::String::Self *)&v34, v33);
-  if ( v34 == -1 && (v38 & 0x1000000) != 0 )
-    return (char *)gameswf::free_internal(v37);
+  v34_str.flags |= 0x7FFFFFu;
+  result = gameswf::EditTextCharacter::setTextValue(a1, v2, (const gameswf::String::Self *)&v34_str, v33);
+  if ( v34_str.tag == -1 && (v34_str.flags & 0x1000000) != 0 )
+    return (char *)gameswf::free_internal(v34_str.heap);
   return result;
 }
 

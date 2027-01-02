@@ -968,424 +968,152 @@ int gameswf::html_reader::parse(long double a1, gameswf::html_reader::Self *self
   unsigned int v173;
   unsigned int v174;
   unsigned int v175;
-  typedef gameswf::Self *_g4_t_v176;
-  typedef char _g4_t_v177;
-  typedef char _g4_t_v178;
-  typedef const char *_g4_t_v179;
-  typedef char *_g4_t_v180;
-  typedef int _g4_t_v181;
-  typedef char *_g4_t_v182;
-  typedef char _g4_t_v183;
-  typedef char *_g4_t_v184;
-  typedef char *_g4_t_v185;
-  typedef int _g4_t_v186;
-  typedef int _g4_t_v187;
-  typedef char _g4_t_v188;
-  typedef int _g4_t_v189;
-  typedef int _g4_t_v190;
-  typedef gameswf::RefCounted::Self *_g4_t_v191;
-  typedef char *_g4_t_v192;
-  typedef char *_g4_t_v193;
-  typedef bool _g4_t_v194;
-  typedef char _g4_t_v195;
-  typedef char *_g4_t_v196;
-  typedef char _g4_t_v197;
-  typedef char _g4_t_v198;
-  typedef char _g4_t_v199;
-  typedef int _g4_t_v200;
-  typedef char *_g4_t_v201;
-  typedef int _g4_t_v202;
-  typedef int _g4_t_v203;
-  typedef char *_g4_t_v204;
-  typedef float _g4_t_v205;
-  typedef char _g4_t_v206;
-  typedef uint8_t _g4_t_v207;
-  typedef char _g4_t_v208;
-  typedef const void *_g4_t_v209;
-  typedef int _g4_t_v210;
-  typedef int _g4_t_v211;
-  typedef int _g4_t_v212;
-  typedef unsigned int _g4_t_v213[4];
-  typedef gameswf::hash<gameswf::StringI::Self, gameswf::String::Self, gameswf::stringi_hash_functor<gameswf::StringI::Self>> *_g4_t_v214[4];
-  typedef int _g4_t_v215;
-  typedef uint8_t _g4_t_v216[12];
-  typedef gameswf::Self *_g4_t_v217[3];
-  typedef const char *_g4_t_v218;
-  typedef int16_t _g4_t_v219;
-  typedef char _g4_t_v220;
-  typedef char _g4_t_v221;
-  typedef char _g4_t_v222;
-  typedef char _g4_t_v223;
-  typedef gameswf::Self *_g4_t_v224;
-  typedef int16_t _g4_t_v225;
-  typedef char _g4_t_v226;
-  typedef char _g4_t_v227;
-  typedef gameswf::Self *_g4_t_v228[3];
-  typedef char *_g4_t_v229;
-  typedef int16_t _g4_t_v230;
-  typedef int16_t _g4_t_v231;
-  typedef gameswf::Self *_g4_t_v232[4];
-  typedef int16_t _g4_t_v233;
-  typedef char _g4_t_v234;
-  typedef char _g4_t_v235;
-  typedef char _g4_t_v236;
-  typedef char _g4_t_v237;
-  typedef gameswf::Self *_g4_t_v238;
-  typedef int16_t _g4_t_v239;
-  typedef char _g4_t_v240;
-  typedef char _g4_t_v241;
-  typedef char _g4_t_v242;
-  typedef uint8_t _g4_t_v243[3];
-  typedef int _g4_t_v244;
-  typedef gameswf::Self *_g4_t_v245;
-  typedef unsigned int _g4_t_v246;
-  typedef char _g4_t_v247;
-  typedef char _g4_t_v248;
-  typedef gameswf::Self *_g4_t_v249;
-  typedef int16_t _g4_t_v250;
-  typedef char _g4_t_v251;
-  typedef char _g4_t_v252;
-  typedef char _g4_t_v253;
-  typedef char _g4_t_v254;
-  typedef gameswf::Self *_g4_t_v255;
-  typedef int16_t _g4_t_v256;
-  typedef char _g4_t_v257;
-  typedef char _g4_t_v258;
-  typedef gameswf::Self *_g4_t_v259[4];
-  typedef int16_t _g4_t_v260;
-  typedef int16_t _g4_t_v261;
-  typedef gameswf::Self *_g4_t_v262[4];
-  typedef int16_t _g4_t_v263;
-  typedef int16_t _g4_t_v264;
-  typedef char _g4_t_v265;
-  typedef char _g4_t_v266;
-  typedef gameswf::Self *_g4_t_v267;
-  typedef int16_t _g4_t_v268;
-  typedef char _g4_t_v269;
-  typedef char _g4_t_v270;
-  typedef uint32_t _g4_t_v271[5];
-  typedef uint8_t _g4_t_v272[20];
-  typedef uint8_t _g4_t_v273[20];
-  typedef uint8_t _g4_t_v274[20];
-  typedef gameswf::Self *_g4_t_v275[4];
-  typedef int16_t _g4_t_v276;
-  typedef int16_t _g4_t_v277;
-  typedef gameswf::Self *_g4_t_v278[4];
-  typedef int16_t _g4_t_v279;
-  typedef int16_t _g4_t_v280;
-  typedef gameswf::Self *_g4_t_v281;
-  typedef int _g4_t_v282;
-  typedef char *_g4_t_v283;
-  typedef int16_t _g4_t_v284;
-  typedef int16_t _g4_t_v285;
-  typedef char _g4_t_v286[4];
-  typedef char *_g4_t_v287;
-  typedef char *_g4_t_v288;
-  typedef unsigned int _g4_t_v289;
-  typedef uint8_t _g4_t_v290[20];
-  typedef uint8_t _g4_t_v291[20];
-  typedef uint8_t _g4_t_v292[20];
-  typedef uint8_t _g4_t_v293[20];
-  typedef uint8_t _g4_t_v294[20];
-  typedef gameswf::Self *_g4_t_v295[3];
-  typedef const char *_g4_t_v296;
-  typedef int16_t _g4_t_v297;
-  typedef char _g4_t_v298;
-  typedef char _g4_t_v299;
-  typedef uint8_t _g4_t_v300[20];
-  typedef uint32_t _g4_t_v301[5];
-  typedef int _g4_t_v302;
-  typedef int _g4_t_v303;
-  typedef int _g4_t_v304;
-  typedef const char *_g4_t_v305;
-  typedef int _g4_t_v306;
-  typedef int _g4_t_v307;
-  typedef int _g4_t_v308;
-  typedef int _g4_t_v309;
-  typedef int _g4_t_v310;
-  typedef int _g4_t_v311;
-  typedef int _g4_t_v312;
-  typedef uint32_t _g4_t_dest[131];
-  enum : size_t {
-    _g4_s0 = 1488u,
-    _g4_s1 = (0u + sizeof(_g4_t_v176)) > _g4_s0 ? (0u + sizeof(_g4_t_v176)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v177)) > _g4_s1 ? (44u + sizeof(_g4_t_v177)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v178)) > _g4_s2 ? (44u + sizeof(_g4_t_v178)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v179)) > _g4_s3 ? (44u + sizeof(_g4_t_v179)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v180)) > _g4_s4 ? (44u + sizeof(_g4_t_v180)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v181)) > _g4_s5 ? (44u + sizeof(_g4_t_v181)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_v182)) > _g4_s6 ? (44u + sizeof(_g4_t_v182)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v183)) > _g4_s7 ? (44u + sizeof(_g4_t_v183)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v184)) > _g4_s8 ? (44u + sizeof(_g4_t_v184)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v185)) > _g4_s9 ? (48u + sizeof(_g4_t_v185)) : _g4_s9,
-    _g4_s11 = (48u + sizeof(_g4_t_v186)) > _g4_s10 ? (48u + sizeof(_g4_t_v186)) : _g4_s10,
-    _g4_s12 = (48u + sizeof(_g4_t_v187)) > _g4_s11 ? (48u + sizeof(_g4_t_v187)) : _g4_s11,
-    _g4_s13 = (48u + sizeof(_g4_t_v188)) > _g4_s12 ? (48u + sizeof(_g4_t_v188)) : _g4_s12,
-    _g4_s14 = (56u + sizeof(_g4_t_v189)) > _g4_s13 ? (56u + sizeof(_g4_t_v189)) : _g4_s13,
-    _g4_s15 = (60u + sizeof(_g4_t_v190)) > _g4_s14 ? (60u + sizeof(_g4_t_v190)) : _g4_s14,
-    _g4_s16 = (64u + sizeof(_g4_t_v191)) > _g4_s15 ? (64u + sizeof(_g4_t_v191)) : _g4_s15,
-    _g4_s17 = (68u + sizeof(_g4_t_v192)) > _g4_s16 ? (68u + sizeof(_g4_t_v192)) : _g4_s16,
-    _g4_s18 = (76u + sizeof(_g4_t_v193)) > _g4_s17 ? (76u + sizeof(_g4_t_v193)) : _g4_s17,
-    _g4_s19 = (80u + sizeof(_g4_t_v194)) > _g4_s18 ? (80u + sizeof(_g4_t_v194)) : _g4_s18,
-    _g4_s20 = (84u + sizeof(_g4_t_v195)) > _g4_s19 ? (84u + sizeof(_g4_t_v195)) : _g4_s19,
-    _g4_s21 = (84u + sizeof(_g4_t_v196)) > _g4_s20 ? (84u + sizeof(_g4_t_v196)) : _g4_s20,
-    _g4_s22 = (84u + sizeof(_g4_t_v197)) > _g4_s21 ? (84u + sizeof(_g4_t_v197)) : _g4_s21,
-    _g4_s23 = (88u + sizeof(_g4_t_v198)) > _g4_s22 ? (88u + sizeof(_g4_t_v198)) : _g4_s22,
-    _g4_s24 = (92u + sizeof(_g4_t_v199)) > _g4_s23 ? (92u + sizeof(_g4_t_v199)) : _g4_s23,
-    _g4_s25 = (92u + sizeof(_g4_t_v200)) > _g4_s24 ? (92u + sizeof(_g4_t_v200)) : _g4_s24,
-    _g4_s26 = (92u + sizeof(_g4_t_v201)) > _g4_s25 ? (92u + sizeof(_g4_t_v201)) : _g4_s25,
-    _g4_s27 = (92u + sizeof(_g4_t_v202)) > _g4_s26 ? (92u + sizeof(_g4_t_v202)) : _g4_s26,
-    _g4_s28 = (96u + sizeof(_g4_t_v203)) > _g4_s27 ? (96u + sizeof(_g4_t_v203)) : _g4_s27,
-    _g4_s29 = (96u + sizeof(_g4_t_v204)) > _g4_s28 ? (96u + sizeof(_g4_t_v204)) : _g4_s28,
-    _g4_s30 = (100u + sizeof(_g4_t_v205)) > _g4_s29 ? (100u + sizeof(_g4_t_v205)) : _g4_s29,
-    _g4_s31 = (100u + sizeof(_g4_t_v206)) > _g4_s30 ? (100u + sizeof(_g4_t_v206)) : _g4_s30,
-    _g4_s32 = (104u + sizeof(_g4_t_v207)) > _g4_s31 ? (104u + sizeof(_g4_t_v207)) : _g4_s31,
-    _g4_s33 = (104u + sizeof(_g4_t_v208)) > _g4_s32 ? (104u + sizeof(_g4_t_v208)) : _g4_s32,
-    _g4_s34 = (104u + sizeof(_g4_t_v209)) > _g4_s33 ? (104u + sizeof(_g4_t_v209)) : _g4_s33,
-    _g4_s35 = (104u + sizeof(_g4_t_v210)) > _g4_s34 ? (104u + sizeof(_g4_t_v210)) : _g4_s34,
-    _g4_s36 = (104u + sizeof(_g4_t_v211)) > _g4_s35 ? (104u + sizeof(_g4_t_v211)) : _g4_s35,
-    _g4_s37 = (104u + sizeof(_g4_t_v212)) > _g4_s36 ? (104u + sizeof(_g4_t_v212)) : _g4_s36,
-    _g4_s38 = (112u + sizeof(_g4_t_v213)) > _g4_s37 ? (112u + sizeof(_g4_t_v213)) : _g4_s37,
-    _g4_s39 = (128u + sizeof(_g4_t_v214)) > _g4_s38 ? (128u + sizeof(_g4_t_v214)) : _g4_s38,
-    _g4_s40 = (144u + sizeof(_g4_t_v215)) > _g4_s39 ? (144u + sizeof(_g4_t_v215)) : _g4_s39,
-    _g4_s41 = (148u + sizeof(_g4_t_v216)) > _g4_s40 ? (148u + sizeof(_g4_t_v216)) : _g4_s40,
-    _g4_s42 = (160u + sizeof(_g4_t_v217)) > _g4_s41 ? (160u + sizeof(_g4_t_v217)) : _g4_s41,
-    _g4_s43 = (172u + sizeof(_g4_t_v218)) > _g4_s42 ? (172u + sizeof(_g4_t_v218)) : _g4_s42,
-    _g4_s44 = (176u + sizeof(_g4_t_v219)) > _g4_s43 ? (176u + sizeof(_g4_t_v219)) : _g4_s43,
-    _g4_s45 = (178u + sizeof(_g4_t_v220)) > _g4_s44 ? (178u + sizeof(_g4_t_v220)) : _g4_s44,
-    _g4_s46 = (179u + sizeof(_g4_t_v221)) > _g4_s45 ? (179u + sizeof(_g4_t_v221)) : _g4_s45,
-    _g4_s47 = (192u + sizeof(_g4_t_v222)) > _g4_s46 ? (192u + sizeof(_g4_t_v222)) : _g4_s46,
-    _g4_s48 = (193u + sizeof(_g4_t_v223)) > _g4_s47 ? (193u + sizeof(_g4_t_v223)) : _g4_s47,
-    _g4_s49 = (204u + sizeof(_g4_t_v224)) > _g4_s48 ? (204u + sizeof(_g4_t_v224)) : _g4_s48,
-    _g4_s50 = (208u + sizeof(_g4_t_v225)) > _g4_s49 ? (208u + sizeof(_g4_t_v225)) : _g4_s49,
-    _g4_s51 = (210u + sizeof(_g4_t_v226)) > _g4_s50 ? (210u + sizeof(_g4_t_v226)) : _g4_s50,
-    _g4_s52 = (211u + sizeof(_g4_t_v227)) > _g4_s51 ? (211u + sizeof(_g4_t_v227)) : _g4_s51,
-    _g4_s53 = (224u + sizeof(_g4_t_v228)) > _g4_s52 ? (224u + sizeof(_g4_t_v228)) : _g4_s52,
-    _g4_s54 = (236u + sizeof(_g4_t_v229)) > _g4_s53 ? (236u + sizeof(_g4_t_v229)) : _g4_s53,
-    _g4_s55 = (240u + sizeof(_g4_t_v230)) > _g4_s54 ? (240u + sizeof(_g4_t_v230)) : _g4_s54,
-    _g4_s56 = (242u + sizeof(_g4_t_v231)) > _g4_s55 ? (242u + sizeof(_g4_t_v231)) : _g4_s55,
-    _g4_s57 = (256u + sizeof(_g4_t_v232)) > _g4_s56 ? (256u + sizeof(_g4_t_v232)) : _g4_s56,
-    _g4_s58 = (272u + sizeof(_g4_t_v233)) > _g4_s57 ? (272u + sizeof(_g4_t_v233)) : _g4_s57,
-    _g4_s59 = (274u + sizeof(_g4_t_v234)) > _g4_s58 ? (274u + sizeof(_g4_t_v234)) : _g4_s58,
-    _g4_s60 = (275u + sizeof(_g4_t_v235)) > _g4_s59 ? (275u + sizeof(_g4_t_v235)) : _g4_s59,
-    _g4_s61 = (288u + sizeof(_g4_t_v236)) > _g4_s60 ? (288u + sizeof(_g4_t_v236)) : _g4_s60,
-    _g4_s62 = (289u + sizeof(_g4_t_v237)) > _g4_s61 ? (289u + sizeof(_g4_t_v237)) : _g4_s61,
-    _g4_s63 = (300u + sizeof(_g4_t_v238)) > _g4_s62 ? (300u + sizeof(_g4_t_v238)) : _g4_s62,
-    _g4_s64 = (304u + sizeof(_g4_t_v239)) > _g4_s63 ? (304u + sizeof(_g4_t_v239)) : _g4_s63,
-    _g4_s65 = (306u + sizeof(_g4_t_v240)) > _g4_s64 ? (306u + sizeof(_g4_t_v240)) : _g4_s64,
-    _g4_s66 = (307u + sizeof(_g4_t_v241)) > _g4_s65 ? (307u + sizeof(_g4_t_v241)) : _g4_s65,
-    _g4_s67 = (320u + sizeof(_g4_t_v242)) > _g4_s66 ? (320u + sizeof(_g4_t_v242)) : _g4_s66,
-    _g4_s68 = (321u + sizeof(_g4_t_v243)) > _g4_s67 ? (321u + sizeof(_g4_t_v243)) : _g4_s67,
-    _g4_s69 = (324u + sizeof(_g4_t_v244)) > _g4_s68 ? (324u + sizeof(_g4_t_v244)) : _g4_s68,
-    _g4_s70 = (332u + sizeof(_g4_t_v245)) > _g4_s69 ? (332u + sizeof(_g4_t_v245)) : _g4_s69,
-    _g4_s71 = (336u + sizeof(_g4_t_v246)) > _g4_s70 ? (336u + sizeof(_g4_t_v246)) : _g4_s70,
-    _g4_s72 = (352u + sizeof(_g4_t_v247)) > _g4_s71 ? (352u + sizeof(_g4_t_v247)) : _g4_s71,
-    _g4_s73 = (353u + sizeof(_g4_t_v248)) > _g4_s72 ? (353u + sizeof(_g4_t_v248)) : _g4_s72,
-    _g4_s74 = (364u + sizeof(_g4_t_v249)) > _g4_s73 ? (364u + sizeof(_g4_t_v249)) : _g4_s73,
-    _g4_s75 = (368u + sizeof(_g4_t_v250)) > _g4_s74 ? (368u + sizeof(_g4_t_v250)) : _g4_s74,
-    _g4_s76 = (370u + sizeof(_g4_t_v251)) > _g4_s75 ? (370u + sizeof(_g4_t_v251)) : _g4_s75,
-    _g4_s77 = (371u + sizeof(_g4_t_v252)) > _g4_s76 ? (371u + sizeof(_g4_t_v252)) : _g4_s76,
-    _g4_s78 = (384u + sizeof(_g4_t_v253)) > _g4_s77 ? (384u + sizeof(_g4_t_v253)) : _g4_s77,
-    _g4_s79 = (385u + sizeof(_g4_t_v254)) > _g4_s78 ? (385u + sizeof(_g4_t_v254)) : _g4_s78,
-    _g4_s80 = (396u + sizeof(_g4_t_v255)) > _g4_s79 ? (396u + sizeof(_g4_t_v255)) : _g4_s79,
-    _g4_s81 = (400u + sizeof(_g4_t_v256)) > _g4_s80 ? (400u + sizeof(_g4_t_v256)) : _g4_s80,
-    _g4_s82 = (402u + sizeof(_g4_t_v257)) > _g4_s81 ? (402u + sizeof(_g4_t_v257)) : _g4_s81,
-    _g4_s83 = (403u + sizeof(_g4_t_v258)) > _g4_s82 ? (403u + sizeof(_g4_t_v258)) : _g4_s82,
-    _g4_s84 = (416u + sizeof(_g4_t_v259)) > _g4_s83 ? (416u + sizeof(_g4_t_v259)) : _g4_s83,
-    _g4_s85 = (432u + sizeof(_g4_t_v260)) > _g4_s84 ? (432u + sizeof(_g4_t_v260)) : _g4_s84,
-    _g4_s86 = (434u + sizeof(_g4_t_v261)) > _g4_s85 ? (434u + sizeof(_g4_t_v261)) : _g4_s85,
-    _g4_s87 = (448u + sizeof(_g4_t_v262)) > _g4_s86 ? (448u + sizeof(_g4_t_v262)) : _g4_s86,
-    _g4_s88 = (464u + sizeof(_g4_t_v263)) > _g4_s87 ? (464u + sizeof(_g4_t_v263)) : _g4_s87,
-    _g4_s89 = (466u + sizeof(_g4_t_v264)) > _g4_s88 ? (466u + sizeof(_g4_t_v264)) : _g4_s88,
-    _g4_s90 = (480u + sizeof(_g4_t_v265)) > _g4_s89 ? (480u + sizeof(_g4_t_v265)) : _g4_s89,
-    _g4_s91 = (481u + sizeof(_g4_t_v266)) > _g4_s90 ? (481u + sizeof(_g4_t_v266)) : _g4_s90,
-    _g4_s92 = (492u + sizeof(_g4_t_v267)) > _g4_s91 ? (492u + sizeof(_g4_t_v267)) : _g4_s91,
-    _g4_s93 = (496u + sizeof(_g4_t_v268)) > _g4_s92 ? (496u + sizeof(_g4_t_v268)) : _g4_s92,
-    _g4_s94 = (498u + sizeof(_g4_t_v269)) > _g4_s93 ? (498u + sizeof(_g4_t_v269)) : _g4_s93,
-    _g4_s95 = (499u + sizeof(_g4_t_v270)) > _g4_s94 ? (499u + sizeof(_g4_t_v270)) : _g4_s94,
-    _g4_s96 = (504u + sizeof(_g4_t_v271)) > _g4_s95 ? (504u + sizeof(_g4_t_v271)) : _g4_s95,
-    _g4_s97 = (524u + sizeof(_g4_t_v272)) > _g4_s96 ? (524u + sizeof(_g4_t_v272)) : _g4_s96,
-    _g4_s98 = (544u + sizeof(_g4_t_v273)) > _g4_s97 ? (544u + sizeof(_g4_t_v273)) : _g4_s97,
-    _g4_s99 = (564u + sizeof(_g4_t_v274)) > _g4_s98 ? (564u + sizeof(_g4_t_v274)) : _g4_s98,
-    _g4_s100 = (584u + sizeof(_g4_t_v275)) > _g4_s99 ? (584u + sizeof(_g4_t_v275)) : _g4_s99,
-    _g4_s101 = (600u + sizeof(_g4_t_v276)) > _g4_s100 ? (600u + sizeof(_g4_t_v276)) : _g4_s100,
-    _g4_s102 = (602u + sizeof(_g4_t_v277)) > _g4_s101 ? (602u + sizeof(_g4_t_v277)) : _g4_s101,
-    _g4_s103 = (604u + sizeof(_g4_t_v278)) > _g4_s102 ? (604u + sizeof(_g4_t_v278)) : _g4_s102,
-    _g4_s104 = (620u + sizeof(_g4_t_v279)) > _g4_s103 ? (620u + sizeof(_g4_t_v279)) : _g4_s103,
-    _g4_s105 = (622u + sizeof(_g4_t_v280)) > _g4_s104 ? (622u + sizeof(_g4_t_v280)) : _g4_s104,
-    _g4_s106 = (624u + sizeof(_g4_t_v281)) > _g4_s105 ? (624u + sizeof(_g4_t_v281)) : _g4_s105,
-    _g4_s107 = (628u + sizeof(_g4_t_v282)) > _g4_s106 ? (628u + sizeof(_g4_t_v282)) : _g4_s106,
-    _g4_s108 = (636u + sizeof(_g4_t_v283)) > _g4_s107 ? (636u + sizeof(_g4_t_v283)) : _g4_s107,
-    _g4_s109 = (640u + sizeof(_g4_t_v284)) > _g4_s108 ? (640u + sizeof(_g4_t_v284)) : _g4_s108,
-    _g4_s110 = (642u + sizeof(_g4_t_v285)) > _g4_s109 ? (642u + sizeof(_g4_t_v285)) : _g4_s109,
-    _g4_s111 = (656u + sizeof(_g4_t_v286)) > _g4_s110 ? (656u + sizeof(_g4_t_v286)) : _g4_s110,
-    _g4_s112 = (660u + sizeof(_g4_t_v287)) > _g4_s111 ? (660u + sizeof(_g4_t_v287)) : _g4_s111,
-    _g4_s113 = (668u + sizeof(_g4_t_v288)) > _g4_s112 ? (668u + sizeof(_g4_t_v288)) : _g4_s112,
-    _g4_s114 = (672u + sizeof(_g4_t_v289)) > _g4_s113 ? (672u + sizeof(_g4_t_v289)) : _g4_s113,
-    _g4_s115 = (684u + sizeof(_g4_t_v290)) > _g4_s114 ? (684u + sizeof(_g4_t_v290)) : _g4_s114,
-    _g4_s116 = (704u + sizeof(_g4_t_v291)) > _g4_s115 ? (704u + sizeof(_g4_t_v291)) : _g4_s115,
-    _g4_s117 = (724u + sizeof(_g4_t_v292)) > _g4_s116 ? (724u + sizeof(_g4_t_v292)) : _g4_s116,
-    _g4_s118 = (744u + sizeof(_g4_t_v293)) > _g4_s117 ? (744u + sizeof(_g4_t_v293)) : _g4_s117,
-    _g4_s119 = (764u + sizeof(_g4_t_v294)) > _g4_s118 ? (764u + sizeof(_g4_t_v294)) : _g4_s118,
-    _g4_s120 = (784u + sizeof(_g4_t_v295)) > _g4_s119 ? (784u + sizeof(_g4_t_v295)) : _g4_s119,
-    _g4_s121 = (796u + sizeof(_g4_t_v296)) > _g4_s120 ? (796u + sizeof(_g4_t_v296)) : _g4_s120,
-    _g4_s122 = (800u + sizeof(_g4_t_v297)) > _g4_s121 ? (800u + sizeof(_g4_t_v297)) : _g4_s121,
-    _g4_s123 = (802u + sizeof(_g4_t_v298)) > _g4_s122 ? (802u + sizeof(_g4_t_v298)) : _g4_s122,
-    _g4_s124 = (803u + sizeof(_g4_t_v299)) > _g4_s123 ? (803u + sizeof(_g4_t_v299)) : _g4_s123,
-    _g4_s125 = (808u + sizeof(_g4_t_v300)) > _g4_s124 ? (808u + sizeof(_g4_t_v300)) : _g4_s124,
-    _g4_s126 = (828u + sizeof(_g4_t_v301)) > _g4_s125 ? (828u + sizeof(_g4_t_v301)) : _g4_s125,
-    _g4_s127 = (848u + sizeof(_g4_t_v302)) > _g4_s126 ? (848u + sizeof(_g4_t_v302)) : _g4_s126,
-    _g4_s128 = (852u + sizeof(_g4_t_v303)) > _g4_s127 ? (852u + sizeof(_g4_t_v303)) : _g4_s127,
-    _g4_s129 = (856u + sizeof(_g4_t_v304)) > _g4_s128 ? (856u + sizeof(_g4_t_v304)) : _g4_s128,
-    _g4_s130 = (860u + sizeof(_g4_t_v305)) > _g4_s129 ? (860u + sizeof(_g4_t_v305)) : _g4_s129,
-    _g4_s131 = (864u + sizeof(_g4_t_v306)) > _g4_s130 ? (864u + sizeof(_g4_t_v306)) : _g4_s130,
-    _g4_s132 = (868u + sizeof(_g4_t_v307)) > _g4_s131 ? (868u + sizeof(_g4_t_v307)) : _g4_s131,
-    _g4_s133 = (872u + sizeof(_g4_t_v308)) > _g4_s132 ? (872u + sizeof(_g4_t_v308)) : _g4_s132,
-    _g4_s134 = (876u + sizeof(_g4_t_v309)) > _g4_s133 ? (876u + sizeof(_g4_t_v309)) : _g4_s133,
-    _g4_s135 = (880u + sizeof(_g4_t_v310)) > _g4_s134 ? (880u + sizeof(_g4_t_v310)) : _g4_s134,
-    _g4_s136 = (884u + sizeof(_g4_t_v311)) > _g4_s135 ? (884u + sizeof(_g4_t_v311)) : _g4_s135,
-    _g4_s137 = (888u + sizeof(_g4_t_v312)) > _g4_s136 ? (888u + sizeof(_g4_t_v312)) : _g4_s136,
-    _g4_s138 = (896u + sizeof(_g4_t_dest)) > _g4_s137 ? (896u + sizeof(_g4_t_dest)) : _g4_s137
+  struct alignas(4) LocalStrA {
+    gameswf::Self *head[3];
+    const char *data;
+    int16_t hash_lo;
+    char hash_hi;
+    char flags_hi;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s138];
-  _g4_t_v176 &v176 = *reinterpret_cast<_g4_t_v176 *>(_g4_sf + 0u);
-  _g4_t_v177 &v177 = *reinterpret_cast<_g4_t_v177 *>(_g4_sf + 44u);
-  _g4_t_v178 &v178 = *reinterpret_cast<_g4_t_v178 *>(_g4_sf + 44u);
-  _g4_t_v179 &v179 = *reinterpret_cast<_g4_t_v179 *>(_g4_sf + 44u);
-  _g4_t_v180 &v180 = *reinterpret_cast<_g4_t_v180 *>(_g4_sf + 44u);
-  _g4_t_v181 &v181 = *reinterpret_cast<_g4_t_v181 *>(_g4_sf + 44u);
-  _g4_t_v182 &v182 = *reinterpret_cast<_g4_t_v182 *>(_g4_sf + 44u);
-  _g4_t_v183 &v183 = *reinterpret_cast<_g4_t_v183 *>(_g4_sf + 44u);
-  _g4_t_v184 &v184 = *reinterpret_cast<_g4_t_v184 *>(_g4_sf + 44u);
-  _g4_t_v185 &v185 = *reinterpret_cast<_g4_t_v185 *>(_g4_sf + 48u);
-  _g4_t_v186 &v186 = *reinterpret_cast<_g4_t_v186 *>(_g4_sf + 48u);
-  _g4_t_v187 &v187 = *reinterpret_cast<_g4_t_v187 *>(_g4_sf + 48u);
-  _g4_t_v188 &v188 = *reinterpret_cast<_g4_t_v188 *>(_g4_sf + 48u);
-  _g4_t_v189 &v189 = *reinterpret_cast<_g4_t_v189 *>(_g4_sf + 56u);
-  _g4_t_v190 &v190 = *reinterpret_cast<_g4_t_v190 *>(_g4_sf + 60u);
-  _g4_t_v191 &v191 = *reinterpret_cast<_g4_t_v191 *>(_g4_sf + 64u);
-  _g4_t_v192 &v192 = *reinterpret_cast<_g4_t_v192 *>(_g4_sf + 68u);
-  _g4_t_v193 &v193 = *reinterpret_cast<_g4_t_v193 *>(_g4_sf + 76u);
-  _g4_t_v194 &v194 = *reinterpret_cast<_g4_t_v194 *>(_g4_sf + 80u);
-  _g4_t_v195 &v195 = *reinterpret_cast<_g4_t_v195 *>(_g4_sf + 84u);
-  _g4_t_v196 &v196 = *reinterpret_cast<_g4_t_v196 *>(_g4_sf + 84u);
-  _g4_t_v197 &v197 = *reinterpret_cast<_g4_t_v197 *>(_g4_sf + 84u);
-  _g4_t_v198 &v198 = *reinterpret_cast<_g4_t_v198 *>(_g4_sf + 88u);
-  _g4_t_v199 &v199 = *reinterpret_cast<_g4_t_v199 *>(_g4_sf + 92u);
-  _g4_t_v200 &v200 = *reinterpret_cast<_g4_t_v200 *>(_g4_sf + 92u);
-  _g4_t_v201 &v201 = *reinterpret_cast<_g4_t_v201 *>(_g4_sf + 92u);
-  _g4_t_v202 &v202 = *reinterpret_cast<_g4_t_v202 *>(_g4_sf + 92u);
-  _g4_t_v203 &v203 = *reinterpret_cast<_g4_t_v203 *>(_g4_sf + 96u);
-  _g4_t_v204 &v204 = *reinterpret_cast<_g4_t_v204 *>(_g4_sf + 96u);
-  _g4_t_v205 &v205 = *reinterpret_cast<_g4_t_v205 *>(_g4_sf + 100u);
-  _g4_t_v206 &v206 = *reinterpret_cast<_g4_t_v206 *>(_g4_sf + 100u);
-  _g4_t_v207 &v207 = *reinterpret_cast<_g4_t_v207 *>(_g4_sf + 104u);
-  _g4_t_v208 &v208 = *reinterpret_cast<_g4_t_v208 *>(_g4_sf + 104u);
-  _g4_t_v209 &v209 = *reinterpret_cast<_g4_t_v209 *>(_g4_sf + 104u);
-  _g4_t_v210 &v210 = *reinterpret_cast<_g4_t_v210 *>(_g4_sf + 104u);
-  _g4_t_v211 &v211 = *reinterpret_cast<_g4_t_v211 *>(_g4_sf + 104u);
-  _g4_t_v212 &v212 = *reinterpret_cast<_g4_t_v212 *>(_g4_sf + 104u);
-  _g4_t_v213 &v213 = *reinterpret_cast<_g4_t_v213 *>(_g4_sf + 112u);
-  _g4_t_v214 &v214 = *reinterpret_cast<_g4_t_v214 *>(_g4_sf + 128u);
-  _g4_t_v215 &v215 = *reinterpret_cast<_g4_t_v215 *>(_g4_sf + 144u);
-  _g4_t_v216 &v216 = *reinterpret_cast<_g4_t_v216 *>(_g4_sf + 148u);
-  _g4_t_v217 &v217 = *reinterpret_cast<_g4_t_v217 *>(_g4_sf + 160u);
-  _g4_t_v218 &v218 = *reinterpret_cast<_g4_t_v218 *>(_g4_sf + 172u);
-  _g4_t_v219 &v219 = *reinterpret_cast<_g4_t_v219 *>(_g4_sf + 176u);
-  _g4_t_v220 &v220 = *reinterpret_cast<_g4_t_v220 *>(_g4_sf + 178u);
-  _g4_t_v221 &v221 = *reinterpret_cast<_g4_t_v221 *>(_g4_sf + 179u);
-  _g4_t_v222 &v222 = *reinterpret_cast<_g4_t_v222 *>(_g4_sf + 192u);
-  _g4_t_v223 &v223 = *reinterpret_cast<_g4_t_v223 *>(_g4_sf + 193u);
-  _g4_t_v224 &v224 = *reinterpret_cast<_g4_t_v224 *>(_g4_sf + 204u);
-  _g4_t_v225 &v225 = *reinterpret_cast<_g4_t_v225 *>(_g4_sf + 208u);
-  _g4_t_v226 &v226 = *reinterpret_cast<_g4_t_v226 *>(_g4_sf + 210u);
-  _g4_t_v227 &v227 = *reinterpret_cast<_g4_t_v227 *>(_g4_sf + 211u);
-  _g4_t_v228 &v228 = *reinterpret_cast<_g4_t_v228 *>(_g4_sf + 224u);
-  _g4_t_v229 &v229 = *reinterpret_cast<_g4_t_v229 *>(_g4_sf + 236u);
-  _g4_t_v230 &v230 = *reinterpret_cast<_g4_t_v230 *>(_g4_sf + 240u);
-  _g4_t_v231 &v231 = *reinterpret_cast<_g4_t_v231 *>(_g4_sf + 242u);
-  _g4_t_v232 &v232 = *reinterpret_cast<_g4_t_v232 *>(_g4_sf + 256u);
-  _g4_t_v233 &v233 = *reinterpret_cast<_g4_t_v233 *>(_g4_sf + 272u);
-  _g4_t_v234 &v234 = *reinterpret_cast<_g4_t_v234 *>(_g4_sf + 274u);
-  _g4_t_v235 &v235 = *reinterpret_cast<_g4_t_v235 *>(_g4_sf + 275u);
-  _g4_t_v236 &v236 = *reinterpret_cast<_g4_t_v236 *>(_g4_sf + 288u);
-  _g4_t_v237 &v237 = *reinterpret_cast<_g4_t_v237 *>(_g4_sf + 289u);
-  _g4_t_v238 &v238 = *reinterpret_cast<_g4_t_v238 *>(_g4_sf + 300u);
-  _g4_t_v239 &v239 = *reinterpret_cast<_g4_t_v239 *>(_g4_sf + 304u);
-  _g4_t_v240 &v240 = *reinterpret_cast<_g4_t_v240 *>(_g4_sf + 306u);
-  _g4_t_v241 &v241 = *reinterpret_cast<_g4_t_v241 *>(_g4_sf + 307u);
-  _g4_t_v242 &v242 = *reinterpret_cast<_g4_t_v242 *>(_g4_sf + 320u);
-  _g4_t_v243 &v243 = *reinterpret_cast<_g4_t_v243 *>(_g4_sf + 321u);
-  _g4_t_v244 &v244 = *reinterpret_cast<_g4_t_v244 *>(_g4_sf + 324u);
-  _g4_t_v245 &v245 = *reinterpret_cast<_g4_t_v245 *>(_g4_sf + 332u);
-  _g4_t_v246 &v246 = *reinterpret_cast<_g4_t_v246 *>(_g4_sf + 336u);
-  _g4_t_v247 &v247 = *reinterpret_cast<_g4_t_v247 *>(_g4_sf + 352u);
-  _g4_t_v248 &v248 = *reinterpret_cast<_g4_t_v248 *>(_g4_sf + 353u);
-  _g4_t_v249 &v249 = *reinterpret_cast<_g4_t_v249 *>(_g4_sf + 364u);
-  _g4_t_v250 &v250 = *reinterpret_cast<_g4_t_v250 *>(_g4_sf + 368u);
-  _g4_t_v251 &v251 = *reinterpret_cast<_g4_t_v251 *>(_g4_sf + 370u);
-  _g4_t_v252 &v252 = *reinterpret_cast<_g4_t_v252 *>(_g4_sf + 371u);
-  _g4_t_v253 &v253 = *reinterpret_cast<_g4_t_v253 *>(_g4_sf + 384u);
-  _g4_t_v254 &v254 = *reinterpret_cast<_g4_t_v254 *>(_g4_sf + 385u);
-  _g4_t_v255 &v255 = *reinterpret_cast<_g4_t_v255 *>(_g4_sf + 396u);
-  _g4_t_v256 &v256 = *reinterpret_cast<_g4_t_v256 *>(_g4_sf + 400u);
-  _g4_t_v257 &v257 = *reinterpret_cast<_g4_t_v257 *>(_g4_sf + 402u);
-  _g4_t_v258 &v258 = *reinterpret_cast<_g4_t_v258 *>(_g4_sf + 403u);
-  _g4_t_v259 &v259 = *reinterpret_cast<_g4_t_v259 *>(_g4_sf + 416u);
-  _g4_t_v260 &v260 = *reinterpret_cast<_g4_t_v260 *>(_g4_sf + 432u);
-  _g4_t_v261 &v261 = *reinterpret_cast<_g4_t_v261 *>(_g4_sf + 434u);
-  _g4_t_v262 &v262 = *reinterpret_cast<_g4_t_v262 *>(_g4_sf + 448u);
-  _g4_t_v263 &v263 = *reinterpret_cast<_g4_t_v263 *>(_g4_sf + 464u);
-  _g4_t_v264 &v264 = *reinterpret_cast<_g4_t_v264 *>(_g4_sf + 466u);
-  _g4_t_v265 &v265 = *reinterpret_cast<_g4_t_v265 *>(_g4_sf + 480u);
-  _g4_t_v266 &v266 = *reinterpret_cast<_g4_t_v266 *>(_g4_sf + 481u);
-  _g4_t_v267 &v267 = *reinterpret_cast<_g4_t_v267 *>(_g4_sf + 492u);
-  _g4_t_v268 &v268 = *reinterpret_cast<_g4_t_v268 *>(_g4_sf + 496u);
-  _g4_t_v269 &v269 = *reinterpret_cast<_g4_t_v269 *>(_g4_sf + 498u);
-  _g4_t_v270 &v270 = *reinterpret_cast<_g4_t_v270 *>(_g4_sf + 499u);
-  _g4_t_v271 &v271 = *reinterpret_cast<_g4_t_v271 *>(_g4_sf + 504u);
-  _g4_t_v272 &v272 = *reinterpret_cast<_g4_t_v272 *>(_g4_sf + 524u);
-  _g4_t_v273 &v273 = *reinterpret_cast<_g4_t_v273 *>(_g4_sf + 544u);
-  _g4_t_v274 &v274 = *reinterpret_cast<_g4_t_v274 *>(_g4_sf + 564u);
-  _g4_t_v275 &v275 = *reinterpret_cast<_g4_t_v275 *>(_g4_sf + 584u);
-  _g4_t_v276 &v276 = *reinterpret_cast<_g4_t_v276 *>(_g4_sf + 600u);
-  _g4_t_v277 &v277 = *reinterpret_cast<_g4_t_v277 *>(_g4_sf + 602u);
-  _g4_t_v278 &v278 = *reinterpret_cast<_g4_t_v278 *>(_g4_sf + 604u);
-  _g4_t_v279 &v279 = *reinterpret_cast<_g4_t_v279 *>(_g4_sf + 620u);
-  _g4_t_v280 &v280 = *reinterpret_cast<_g4_t_v280 *>(_g4_sf + 622u);
-  _g4_t_v281 &v281 = *reinterpret_cast<_g4_t_v281 *>(_g4_sf + 624u);
-  _g4_t_v282 &v282 = *reinterpret_cast<_g4_t_v282 *>(_g4_sf + 628u);
-  _g4_t_v283 &v283 = *reinterpret_cast<_g4_t_v283 *>(_g4_sf + 636u);
-  _g4_t_v284 &v284 = *reinterpret_cast<_g4_t_v284 *>(_g4_sf + 640u);
-  _g4_t_v285 &v285 = *reinterpret_cast<_g4_t_v285 *>(_g4_sf + 642u);
-  _g4_t_v286 &v286 = *reinterpret_cast<_g4_t_v286 *>(_g4_sf + 656u);
-  _g4_t_v287 &v287 = *reinterpret_cast<_g4_t_v287 *>(_g4_sf + 660u);
-  _g4_t_v288 &v288 = *reinterpret_cast<_g4_t_v288 *>(_g4_sf + 668u);
-  _g4_t_v289 &v289 = *reinterpret_cast<_g4_t_v289 *>(_g4_sf + 672u);
-  _g4_t_v290 &v290 = *reinterpret_cast<_g4_t_v290 *>(_g4_sf + 684u);
-  _g4_t_v291 &v291 = *reinterpret_cast<_g4_t_v291 *>(_g4_sf + 704u);
-  _g4_t_v292 &v292 = *reinterpret_cast<_g4_t_v292 *>(_g4_sf + 724u);
-  _g4_t_v293 &v293 = *reinterpret_cast<_g4_t_v293 *>(_g4_sf + 744u);
-  _g4_t_v294 &v294 = *reinterpret_cast<_g4_t_v294 *>(_g4_sf + 764u);
-  _g4_t_v295 &v295 = *reinterpret_cast<_g4_t_v295 *>(_g4_sf + 784u);
-  _g4_t_v296 &v296 = *reinterpret_cast<_g4_t_v296 *>(_g4_sf + 796u);
-  _g4_t_v297 &v297 = *reinterpret_cast<_g4_t_v297 *>(_g4_sf + 800u);
-  _g4_t_v298 &v298 = *reinterpret_cast<_g4_t_v298 *>(_g4_sf + 802u);
-  _g4_t_v299 &v299 = *reinterpret_cast<_g4_t_v299 *>(_g4_sf + 803u);
-  _g4_t_v300 &v300 = *reinterpret_cast<_g4_t_v300 *>(_g4_sf + 808u);
-  _g4_t_v301 &v301 = *reinterpret_cast<_g4_t_v301 *>(_g4_sf + 828u);
-  _g4_t_v302 &v302 = *reinterpret_cast<_g4_t_v302 *>(_g4_sf + 848u);
-  _g4_t_v303 &v303 = *reinterpret_cast<_g4_t_v303 *>(_g4_sf + 852u);
-  _g4_t_v304 &v304 = *reinterpret_cast<_g4_t_v304 *>(_g4_sf + 856u);
-  _g4_t_v305 &v305 = *reinterpret_cast<_g4_t_v305 *>(_g4_sf + 860u);
-  _g4_t_v306 &v306 = *reinterpret_cast<_g4_t_v306 *>(_g4_sf + 864u);
-  _g4_t_v307 &v307 = *reinterpret_cast<_g4_t_v307 *>(_g4_sf + 868u);
-  _g4_t_v308 &v308 = *reinterpret_cast<_g4_t_v308 *>(_g4_sf + 872u);
-  _g4_t_v309 &v309 = *reinterpret_cast<_g4_t_v309 *>(_g4_sf + 876u);
-  _g4_t_v310 &v310 = *reinterpret_cast<_g4_t_v310 *>(_g4_sf + 880u);
-  _g4_t_v311 &v311 = *reinterpret_cast<_g4_t_v311 *>(_g4_sf + 884u);
-  _g4_t_v312 &v312 = *reinterpret_cast<_g4_t_v312 *>(_g4_sf + 888u);
-  _g4_t_dest &dest = *reinterpret_cast<_g4_t_dest *>(_g4_sf + 896u);
+  struct alignas(4) LocalStrB {
+    char tag;
+    char sso[11];
+    gameswf::Self *data;
+    int16_t hash_lo;
+    char hash_hi;
+    char flags_hi;
+  };
+  struct alignas(4) LocalStrC3 {
+    gameswf::Self *head[3];
+    char *data;
+    int16_t hash_lo;
+    int16_t hash_hi_flags;
+  };
+  struct alignas(4) LocalStrC4b {
+    gameswf::Self *head[4];
+    int16_t hash_lo;
+    char hash_hi;
+    char flags_hi;
+  };
+  struct alignas(4) LocalStrC4w {
+    gameswf::Self *head[4];
+    int16_t hash_lo;
+    int16_t hash_hi_flags;
+  };
+  struct alignas(4) LocalStrD {
+    char tag;
+    uint8_t sso[3];
+    int len;
+    int cap;
+    gameswf::Self *data;
+    unsigned int flags;
+  };
+  struct alignas(4) LocalStrE {
+    gameswf::Self *head0;
+    int len;
+    int cap;
+    char *data;
+    int16_t hash_lo;
+    int16_t hash_hi_flags;
+  };
+  struct alignas(4) LocalStrF {
+    char head[4];
+    char *len;
+    int cap;
+    char *data;
+    unsigned int flags;
+  };
+  struct alignas(4) LocalTextAttrs {
+    int f0;
+    int f1;
+    int f2;
+    const char *f3;
+    int f4;
+    int f5;
+    int f6;
+    int f7;
+    int f8;
+    int f9;
+    int f10;
+  };
+  struct alignas(4) LocalStrTail {
+    int head0;
+    int len;
+    int cap;
+    const char *data;
+    int flags;
+  };
+  gameswf::Self *v176;
+  char v177;
+  char v178;
+  const char *v179;
+  char *v180;
+  int v181;
+  char *v182;
+  char v183;
+  char *v184;
+  char *v185;
+  int v186;
+  int v187;
+  char v188;
+  int v189;
+  int v190;
+  gameswf::RefCounted::Self *v191;
+  char *v192;
+  char *v193;
+  bool v194;
+  char v195;
+  char *v196;
+  char v197;
+  char v198;
+  char v199;
+  int v200;
+  char *v201;
+  int v202;
+  int v203;
+  char *v204;
+  float v205;
+  char v206;
+  uint8_t v207;
+  char v208;
+  const void *v209;
+  int v210;
+  int v211;
+  int v212;
+  unsigned int v213[4];
+  gameswf::hash<gameswf::StringI::Self, gameswf::String::Self, gameswf::stringi_hash_functor<gameswf::StringI::Self>> *v214[4];
+  int v215;
+  alignas(4) uint8_t v216[12];
+  LocalStrA s1;
+  LocalStrB s2;
+  LocalStrC3 s3;
+  LocalStrC4b s4;
+  LocalStrB s5;
+  LocalStrD s6;
+  LocalStrB s7;
+  LocalStrB s8;
+  LocalStrC4w s9;
+  LocalStrC4w s10;
+  LocalStrB s11;
+  uint32_t v271[5];
+  alignas(4) uint8_t v272[20];
+  alignas(4) uint8_t v273[20];
+  alignas(4) uint8_t v274[20];
+  LocalStrC4w s12;
+  LocalStrC4w s13;
+  LocalStrE s14;
+  LocalStrF s15;
+  alignas(4) uint8_t v290[20];
+  alignas(4) uint8_t v291[20];
+  alignas(4) uint8_t v292[20];
+  alignas(4) uint8_t v293[20];
+  alignas(4) uint8_t v294[20];
+  LocalStrA s16;
+  alignas(4) uint8_t v300[20];
+  uint32_t v301[5];
+  LocalTextAttrs textAttrs;
+  LocalStrTail tailStr;
+  uint32_t dest[131];
 
   v3 = *((uint8_t *)a3 + 488);
   if ( v3 == -1 )
@@ -1525,40 +1253,40 @@ LABEL_77:
             v43 = (char *)dest + strlen((const char *)dest);
         }
         v44 = v43 - (char *)dest;
-        v45 = (char *)&v281 + 1;
-        LOWORD(v281) = 1;
-        gameswf::String::resize((gameswf::String::Self *)&v281, v43 - (char *)dest);
-        v46 = (char *)&v281 + 1;
-        if ( (uint8_t)(uintptr_t)(v281) == 0xFF )
-          v46 = v283;
+        v45 = (char *)&s14.head0 + 1;
+        LOWORD(s14.head0) = 1;
+        gameswf::String::resize((gameswf::String::Self *)&s14.head0, v43 - (char *)dest);
+        v46 = (char *)&s14.head0 + 1;
+        if ( (uint8_t)(uintptr_t)(s14.head0) == 0xFF )
+          v46 = s14.data;
         memcpy(v46, dest, v44);
-        if ( (uint8_t)(uintptr_t)(v281) == 0xFF )
-          v45 = v283;
+        if ( (uint8_t)(uintptr_t)(s14.head0) == 0xFF )
+          v45 = s14.data;
         v45[v44] = 0;
-        v284 = -1;
-        v265 = 1;
-        LOBYTE(v285) = 127;
-        HIBYTE(v285) |= 1u;
-        v266 = 0;
-        gameswf::String::resize((gameswf::String::Self *)&v265, 4);
-        v47 = (gameswf::Self *)&v266;
-        if ( v265 == -1 )
-          v47 = v267;
+        s14.hash_lo = -1;
+        s11.tag = 1;
+        LOBYTE(s14.hash_hi_flags) = 127;
+        HIBYTE(s14.hash_hi_flags) |= 1u;
+        s11.sso[0] = 0;
+        gameswf::String::resize((gameswf::String::Self *)&s11.tag, 4);
+        v47 = (gameswf::Self *)&s11.sso[0];
+        if ( s11.tag == -1 )
+          v47 = s11.data;
         gameswf::Strcpy_s(v47, (char *)&loc_4 + 1, (gameswf::Self *)"name");
-        v268 = -1;
-        v269 = 127;
-        v270 |= 1u;
+        s11.hash_lo = -1;
+        s11.hash_hi = 127;
+        s11.flags_hi |= 1u;
         index = gameswf::hash_gameswf_StringI_gameswf_a0f678::find_index(
                   (gameswf::hash<gameswf::StringI::Self, gameswf::String::Self, gameswf::stringi_hash_functor<gameswf::StringI::Self>> *)v214,
-                  (const gameswf::StringI::Self *)&v265);
+                  (const gameswf::StringI::Self *)&s11.tag);
         if ( index < 0 )
           gameswf::hash_gameswf_StringI_gameswf_a0f678::add(
             v214,
-            (const gameswf::StringI::Self *)&v265,
-            (const gameswf::String::Self *)&v281);
+            (const gameswf::StringI::Self *)&s11.tag,
+            (const gameswf::String::Self *)&s14.head0);
         else
-          gameswf::String::opAssign((gameswf::Self **)v214[0] + 12 * index + 9, &v281);
-        sub_59CE50((int)(uintptr_t)(&v265));
+          gameswf::String::opAssign((gameswf::Self **)v214[0] + 12 * index + 9, &s14.head0);
+        sub_59CE50((int)(uintptr_t)(&s11.tag));
         v49 = (char *)(strchr((const char *)dest, 61));
         if ( v49 != nullptr )
         {
@@ -1601,56 +1329,56 @@ LABEL_77:
             v54 = v180;
             if ( v201 == nullptr )
               break;
-            v286[0] = 1;
-            v286[1] = 0;
+            s15.head[0] = 1;
+            s15.head[1] = 0;
             if ( v51 != (char *)-1 )
             {
               v55 = v50 - v51;
-              gameswf::String::resize((gameswf::String::Self *)v286, v55 - 1);
-              v56 = &v286[1];
-              if ( v286[0] == -1 )
-                v56 = v288;
+              gameswf::String::resize((gameswf::String::Self *)s15.head, v55 - 1);
+              v56 = &s15.head[1];
+              if ( s15.head[0] == -1 )
+                v56 = s15.data;
               memcpy(v56, v51 + 1, v55 - 1);
-              v57 = &v286[1];
-              if ( v286[0] == -1 )
-                v57 = v288;
+              v57 = &s15.head[1];
+              if ( s15.head[0] == -1 )
+                v57 = s15.data;
               v57[v55 - 1] = 0;
               v54 = v180;
             }
-            LOWORD(v295[0]) = 1;
-            LOWORD(v289) = -1;
-            HIBYTE(v289) = ((uint16_t)(HIWORD(v289) | 0x7F) >> 8) | 1;
-            BYTE2(v289) = 127;
+            LOWORD(s16.head[0]) = 1;
+            LOWORD(s15.flags) = -1;
+            HIBYTE(s15.flags) = ((uint16_t)(HIWORD(s15.flags) | 0x7F) >> 8) | 1;
+            BYTE2(s15.flags) = 127;
             if ( v209 != nullptr )
             {
               v58 = (char *)(v201 - v54);
-              v59 = (char *)v295 + 1;
+              v59 = (char *)s16.head + 1;
               v186 = v201 - v54 - 1;
-              gameswf::String::resize((gameswf::String::Self *)v295, v186);
-              v60 = (char *)v295 + 1;
-              if ( LOBYTE(v295[0]) == 0xFF )
-                v60 = (char *)v296;
+              gameswf::String::resize((gameswf::String::Self *)s16.head, v186);
+              v60 = (char *)s16.head + 1;
+              if ( LOBYTE(s16.head[0]) == 0xFF )
+                v60 = (char *)s16.data;
               memcpy(v60, v209, v186);
-              if ( LOBYTE(v295[0]) == 0xFF )
-                v59 = (char *)v296;
+              if ( LOBYTE(s16.head[0]) == 0xFF )
+                v59 = (char *)s16.data;
               v58[(uint32_t)(uintptr_t)(v59) - 1] = 0;
             }
-            v297 = -1;
-            v298 = 127;
-            v299 |= 1u;
+            s16.hash_lo = -1;
+            s16.hash_hi = 127;
+            s16.flags_hi |= 1u;
             if ( v214[0] == nullptr )
               goto LABEL_149;
-            if ( (uint8_t *)(v289 & 0x7FFFFF) == ((uint8_t *)(uintptr_t)0x7FFFFF) )
+            if ( (uint8_t *)(s15.flags & 0x7FFFFF) == ((uint8_t *)(uintptr_t)0x7FFFFF) )
             {
-              if ( v286[0] == -1 )
+              if ( s15.head[0] == -1 )
               {
-                v82 = v288;
-                v83 = (int)(uintptr_t)(v287 - 1);
+                v82 = s15.data;
+                v83 = (int)(uintptr_t)(s15.len - 1);
               }
               else
               {
-                v82 = &v286[1];
-                v83 = v286[0] - 1;
+                v82 = &s15.head[1];
+                v83 = s15.head[0] - 1;
               }
               v61 = 5381;
               v84 = 5381;
@@ -1669,11 +1397,11 @@ LABEL_77:
                 v84 = v84 << 9 >> 9;
                 v61 = v84;
               }
-              v289 = v84 & 0x7FFFFF | v289 & 0xFF800000;
+              s15.flags = v84 & 0x7FFFFF | s15.flags & 0xFF800000;
             }
             else
             {
-              v61 = (int)(v289 << 9) >> 9;
+              v61 = (int)(s15.flags << 9) >> 9;
             }
             v210 = *((uint32_t *)v214[0] + 1);
             v62 = 48 * (v61 & v210);
@@ -1690,12 +1418,12 @@ LABEL_77:
             {
               if ( v64 == v67 )
               {
-                if ( v286 == v63 + 8 )
+                if ( s15.head == v63 + 8 )
                   break;
                 v68 = (gameswf::String::Self *)(v63 + 9);
-                v69 = &v286[1];
-                if ( v286[0] == -1 )
-                  v69 = v288;
+                v69 = &s15.head[1];
+                if ( s15.head[0] == -1 )
+                  v69 = s15.data;
                 if ( v63[8] == -1 )
                   v68 = *((gameswf::String::Self **)v63 + 5);
                 v181 = v67;
@@ -1711,82 +1439,82 @@ LABEL_77:
               v64 = *((uint32_t *)v63 + 1);
             }
             if ( v66 >= 0 )
-              gameswf::String::opAssign((gameswf::Self **)v214[0] + 12 * v66 + 9, v295);
+              gameswf::String::opAssign((gameswf::Self **)v214[0] + 12 * v66 + 9, s16.head);
             else
 LABEL_149:
               gameswf::hash_gameswf_StringI_gameswf_a0f678::add(
                 v214,
-                (const gameswf::StringI::Self *)v286,
-                (const gameswf::String::Self *)v295);
+                (const gameswf::StringI::Self *)s15.head,
+                (const gameswf::String::Self *)s16.head);
             v182 = strchr(v201, 61);
-            sub_59CE50((int)(uintptr_t)(v295));
-            sub_59CE50((int)(uintptr_t)(v286));
+            sub_59CE50((int)(uintptr_t)(s16.head));
+            sub_59CE50((int)(uintptr_t)(s15.head));
             v49 = v182;
           }
           while ( v182 != nullptr );
         }
-        sub_59CE50((int)(uintptr_t)(&v281));
+        sub_59CE50((int)(uintptr_t)(&s14.head0));
       }
-      v302 = 0;
-      v303 = 12;
-      v304 = 0x1000000;
-      LOWORD(v305) = 256;
+      textAttrs.f0 = 0;
+      textAttrs.f1 = 12;
+      textAttrs.f2 = 0x1000000;
+      LOWORD(textAttrs.f3) = 256;
       v71 = *((uint32_t *)self + 1);
-      v306 = 0;
+      textAttrs.f4 = 0;
       v72 = *(uint32_t *)self + 44 * (v71 - 1);
-      v307 = 0;
-      v308 = 0;
-      v309 = 0;
-      v310 = 0;
-      v311 = 0;
-      v312 = 0;
+      textAttrs.f5 = 0;
+      textAttrs.f6 = 0;
+      textAttrs.f7 = 0;
+      textAttrs.f8 = 0;
+      textAttrs.f9 = 0;
+      textAttrs.f10 = 0;
       v73 = *(gameswf::RefCounted::Self **)v72;
       if ( *(uint32_t *)v72 != 0 )
       {
-        v302 = *(uint32_t *)v72;
+        textAttrs.f0 = *(uint32_t *)v72;
         gameswf::RefCounted::addRef(v73);
       }
       v74 = *(uint32_t *)(v72 + 4);
-      LOWORD(v217[0]) = 1;
-      v303 = v74;
-      v304 = *(uint32_t *)(v72 + 8);
-      v222 = 1;
-      LOWORD(v305) = *(uint16_t *)(v72 + 12);
-      v306 = *(uint32_t *)(v72 + 16);
-      v307 = *(uint32_t *)(v72 + 20);
-      v308 = *(uint32_t *)(v72 + 24);
-      v309 = *(uint32_t *)(v72 + 28);
-      v310 = *(uint32_t *)(v72 + 32);
-      v311 = *(uint32_t *)(v72 + 36);
-      v312 = *(uint32_t *)(v72 + 40);
-      v219 = -1;
-      v223 = 0;
-      v220 = 127;
-      v221 |= 1u;
-      gameswf::String::resize((gameswf::String::Self *)&v222, 4);
-      v75 = (gameswf::Self *)&v223;
-      if ( v222 == -1 )
-        v75 = v224;
+      LOWORD(s1.head[0]) = 1;
+      textAttrs.f1 = v74;
+      textAttrs.f2 = *(uint32_t *)(v72 + 8);
+      s2.tag = 1;
+      LOWORD(textAttrs.f3) = *(uint16_t *)(v72 + 12);
+      textAttrs.f4 = *(uint32_t *)(v72 + 16);
+      textAttrs.f5 = *(uint32_t *)(v72 + 20);
+      textAttrs.f6 = *(uint32_t *)(v72 + 24);
+      textAttrs.f7 = *(uint32_t *)(v72 + 28);
+      textAttrs.f8 = *(uint32_t *)(v72 + 32);
+      textAttrs.f9 = *(uint32_t *)(v72 + 36);
+      textAttrs.f10 = *(uint32_t *)(v72 + 40);
+      s1.hash_lo = -1;
+      s2.sso[0] = 0;
+      s1.hash_hi = 127;
+      s1.flags_hi |= 1u;
+      gameswf::String::resize((gameswf::String::Self *)&s2.tag, 4);
+      v75 = (gameswf::Self *)&s2.sso[0];
+      if ( s2.tag == -1 )
+        v75 = s2.data;
       v76 = 0;
       gameswf::Strcpy_s(v75, (char *)&loc_4 + 1, (gameswf::Self *)"name");
-      v225 = -1;
-      v226 = 127;
-      v227 |= 1u;
+      s2.hash_lo = -1;
+      s2.hash_hi = 127;
+      s2.flags_hi |= 1u;
       v77 = gameswf::hash_gameswf_StringI_gameswf_a0f678::find_index(
               (gameswf::hash<gameswf::StringI::Self, gameswf::String::Self, gameswf::stringi_hash_functor<gameswf::StringI::Self>> *)v214,
-              (const gameswf::StringI::Self *)&v222);
+              (const gameswf::StringI::Self *)&s2.tag);
       if ( v77 >= 0 )
       {
         v76 = 1;
-        gameswf::String::opAssign(v217, (gameswf::Self **)v214[0] + 12 * v77 + 9);
+        gameswf::String::opAssign(s1.head, (gameswf::Self **)v214[0] + 12 * v77 + 9);
       }
-      sub_59CE50((int)(uintptr_t)(&v222));
+      sub_59CE50((int)(uintptr_t)(&s2.tag));
       if ( v76 == 0 )
       {
 LABEL_134:
-        sub_59CE50((int)(uintptr_t)(v217));
-        if ( v302 != 0 )
-          gameswf::RefCounted::dropRef((gameswf::RefCounted::Self *)v302);
+        sub_59CE50((int)(uintptr_t)(s1.head));
+        if ( textAttrs.f0 != 0 )
+          gameswf::RefCounted::dropRef((gameswf::RefCounted::Self *)textAttrs.f0);
         v78 = (gameswf::Self *)(v214[0]);
         if ( v214[0] != nullptr )
         {
@@ -1823,77 +1551,77 @@ LABEL_134:
         }
         goto LABEL_77;
       }
-      LOWORD(v228[0]) = 1;
-      v230 = -1;
-      LOWORD(v232[0]) = 1;
-      HIBYTE(v231) = ((uint16_t)(v231 | 0x7F) >> 8) | 1;
-      LOBYTE(v231) = 127;
-      v233 = -1;
-      v234 = 127;
-      v235 |= 1u;
-      v236 = 1;
-      v237 = 0;
-      gameswf::String::resize((gameswf::String::Self *)&v236, 5);
-      v87 = (gameswf::Self *)&v237;
-      if ( v236 == -1 )
-        v87 = v238;
+      LOWORD(s3.head[0]) = 1;
+      s3.hash_lo = -1;
+      LOWORD(s4.head[0]) = 1;
+      HIBYTE(s3.hash_hi_flags) = ((uint16_t)(s3.hash_hi_flags | 0x7F) >> 8) | 1;
+      LOBYTE(s3.hash_hi_flags) = 127;
+      s4.hash_lo = -1;
+      s4.hash_hi = 127;
+      s4.flags_hi |= 1u;
+      s5.tag = 1;
+      s5.sso[0] = 0;
+      gameswf::String::resize((gameswf::String::Self *)&s5.tag, 5);
+      v87 = (gameswf::Self *)&s5.sso[0];
+      if ( s5.tag == -1 )
+        v87 = s5.data;
       v88 = false;
       gameswf::Strcpy_s(v87, (char *)&loc_6, (gameswf::Self *)"class");
-      v239 = -1;
-      v240 = 127;
-      v241 |= 1u;
+      s5.hash_lo = -1;
+      s5.hash_hi = 127;
+      s5.flags_hi |= 1u;
       v89 = gameswf::hash_gameswf_StringI_gameswf_a0f678::find_index(
               (gameswf::hash<gameswf::StringI::Self, gameswf::String::Self, gameswf::stringi_hash_functor<gameswf::StringI::Self>> *)v214,
-              (const gameswf::StringI::Self *)&v236);
+              (const gameswf::StringI::Self *)&s5.tag);
       if ( v89 >= 0 )
       {
-        gameswf::String::opAssign(v228, (gameswf::Self **)v214[0] + 12 * v89 + 9);
+        gameswf::String::opAssign(s3.head, (gameswf::Self **)v214[0] + 12 * v89 + 9);
         v88 = v190 != 0;
       }
-      sub_59CE50((int)(uintptr_t)(&v236));
+      sub_59CE50((int)(uintptr_t)(&s5.tag));
       if ( v88 )
       {
-        if ( LOBYTE(v228[0]) != 0xFF )
+        if ( LOBYTE(s3.head[0]) != 0xFF )
         {
-          v242 = 1;
-          v243[0] = 0;
-          v90 = (char *)v228 + 1;
+          s6.tag = 1;
+          s6.sso[0] = 0;
+          v90 = (char *)s3.head + 1;
           goto LABEL_169;
         }
-        v90 = v229;
-        v242 = 1;
-        v243[0] = 0;
-        v94 = &v242;
-        if ( v229 != nullptr )
+        v90 = s3.data;
+        s6.tag = 1;
+        s6.sso[0] = 0;
+        v94 = &s6.tag;
+        if ( s3.data != nullptr )
         {
 LABEL_169:
           v91 = strlen(v90);
           v92 = (char *)(v91 + 1);
-          gameswf::String::resize((gameswf::String::Self *)&v242, v91);
-          v93 = (gameswf::Self *)v243;
-          if ( v242 == -1 )
-            v93 = v245;
+          gameswf::String::resize((gameswf::String::Self *)&s6.tag, v91);
+          v93 = (gameswf::Self *)s6.sso;
+          if ( s6.tag == -1 )
+            v93 = s6.data;
           gameswf::Strcpy_s(v93, v92, (gameswf::Self *)v90);
-          v94 = &v242;
+          v94 = &s6.tag;
         }
-        LOWORD(v246) = -1;
-        BYTE2(v246) = 127;
-        HIBYTE(v246) |= 1u;
+        LOWORD(s6.flags) = -1;
+        BYTE2(s6.flags) = 127;
+        HIBYTE(s6.flags) |= 1u;
         v95 = *(uint32_t *)(v190 + 40);
         if ( v95 == 0 )
           goto LABEL_176;
         v212 = -1;
-        if ( (uint8_t *)(v246 & 0x7FFFFF) == ((uint8_t *)(uintptr_t)0x7FFFFF) )
+        if ( (uint8_t *)(s6.flags & 0x7FFFFF) == ((uint8_t *)(uintptr_t)0x7FFFFF) )
         {
-          if ( v242 == -1 )
+          if ( s6.tag == -1 )
           {
-            v144 = v245;
-            v145 = v244 - 1;
+            v144 = s6.data;
+            v145 = s6.len - 1;
           }
           else
           {
-            v144 = (gameswf::Self *)v243;
-            v145 = v242 - 1;
+            v144 = (gameswf::Self *)s6.sso;
+            v145 = s6.tag - 1;
           }
           v212 = 5381;
           v146 = 5381;
@@ -1912,7 +1640,7 @@ LABEL_169:
             v146 = v146 << 9 >> 9;
             v212 = v146;
           }
-          v246 = v146 & 0x7FFFFF | v246 & 0xFF800000;
+          s6.flags = v146 & 0x7FFFFF | s6.flags & 0xFF800000;
         }
         v96 = *(uint32_t *)(v95 + 4);
         v97 = v96 & v212;
@@ -1928,9 +1656,9 @@ LABEL_169:
           {
             if ( v94 == (char *)(v98 + 8) )
               break;
-            v141 = (char *)(v243);
+            v141 = (char *)(s6.sso);
             if ( *v94 == -1 )
-              v141 = (char *)v245;
+              v141 = (char *)s6.data;
             v142 = (gameswf::String::Self *)(v98 + 9);
             if ( *(uint8_t *)(v98 + 8) == 0xFF )
               v142 = *(gameswf::String::Self **)(v98 + 20);
@@ -1961,59 +1689,59 @@ LABEL_176:
             gameswf::html_reader::setAttributesFromStyle(
               (int)(uintptr_t)(self),
               *((gameswf::Player::Self **)a3 + 4),
-              (int)(uintptr_t)(&v302),
+              (int)(uintptr_t)(&textAttrs.f0),
               (int *)(v101 + 32 * v97 + 36));
         }
       }
       else
       {
-        v247 = 1;
-        v248 = 0;
-        gameswf::String::resize((gameswf::String::Self *)&v247, 3);
-        v117 = (gameswf::Self *)&v248;
-        if ( v247 == -1 )
-          v117 = v249;
+        s7.tag = 1;
+        s7.sso[0] = 0;
+        gameswf::String::resize((gameswf::String::Self *)&s7.tag, 3);
+        v117 = (gameswf::Self *)&s7.sso[0];
+        if ( s7.tag == -1 )
+          v117 = s7.data;
         v118 = 0;
         gameswf::Strcpy_s(v117, (char *)&loc_4, (gameswf::Self *)"dir");
-        v250 = -1;
-        v251 = 127;
-        v252 |= 1u;
+        s7.hash_lo = -1;
+        s7.hash_hi = 127;
+        s7.flags_hi |= 1u;
         v119 = gameswf::hash_gameswf_StringI_gameswf_a0f678::find_index(
                  (gameswf::hash<gameswf::StringI::Self, gameswf::String::Self, gameswf::stringi_hash_functor<gameswf::StringI::Self>> *)v214,
-                 (const gameswf::StringI::Self *)&v247);
+                 (const gameswf::StringI::Self *)&s7.tag);
         if ( v119 >= 0 )
         {
           v118 = 1;
-          gameswf::String::opAssign(v232, (gameswf::Self **)v214[0] + 12 * v119 + 9);
+          gameswf::String::opAssign(s4.head, (gameswf::Self **)v214[0] + 12 * v119 + 9);
         }
-        sub_59CE50((int)(uintptr_t)(&v247));
+        sub_59CE50((int)(uintptr_t)(&s7.tag));
         if ( v118 != 0 )
         {
-          v120 = (gameswf::String::Self *)((char *)v232 + 1);
-          if ( LOBYTE(v232[0]) == 0xFF )
-            v120 = (gameswf::String::Self *)(v232[3]);
-          BYTE1(v305) = gameswf::String::stricmp(v120, "rtl") != 0;
+          v120 = (gameswf::String::Self *)((char *)s4.head + 1);
+          if ( LOBYTE(s4.head[0]) == 0xFF )
+            v120 = (gameswf::String::Self *)(s4.head[3]);
+          BYTE1(textAttrs.f3) = gameswf::String::stricmp(v120, "rtl") != 0;
         }
       }
-      v102 = (char *)v217 + 1;
-      if ( LOBYTE(v217[0]) == 0xFF )
-        v102 = v218;
+      v102 = (char *)s1.head + 1;
+      if ( LOBYTE(s1.head[0]) == 0xFF )
+        v102 = s1.data;
       if ( strcmp(v102, "p") != 0 )
       {
-        v110 = (char *)v217 + 1;
-        if ( LOBYTE(v217[0]) == 0xFF )
-          v110 = v218;
+        v110 = (char *)s1.head + 1;
+        if ( LOBYTE(s1.head[0]) == 0xFF )
+          v110 = s1.data;
         if ( strcmp(v110, "span") != 0 )
         {
-          v111 = (char *)v217 + 1;
-          if ( LOBYTE(v217[0]) == 0xFF )
-            v111 = v218;
+          v111 = (char *)s1.head + 1;
+          if ( LOBYTE(s1.head[0]) == 0xFF )
+            v111 = s1.data;
           if ( strcmp(v111, "font") == 0 )
           {
-            LOWORD(v295[0]) = 1;
-            v297 = -1;
-            v298 = 127;
-            v299 |= 1u;
+            LOWORD(s16.head[0]) = 1;
+            s16.hash_lo = -1;
+            s16.hash_hi = 127;
+            s16.flags_hi |= 1u;
             sub_776320((gameswf::String::Self *)v272, (gameswf::Self *)"face");
             v125 = 0;
             v126 = gameswf::hash_gameswf_StringI_gameswf_a0f678::find_index(
@@ -2022,7 +1750,7 @@ LABEL_176:
             if ( v126 >= 0 )
             {
               v125 = 1;
-              gameswf::String::opAssign(v295, (gameswf::Self **)v214[0] + 12 * v126 + 9);
+              gameswf::String::opAssign(s16.head, (gameswf::Self **)v214[0] + 12 * v126 + 9);
             }
             sub_59CE50((int)(uintptr_t)(v272));
             if ( v125 != 0 )
@@ -2030,22 +1758,22 @@ LABEL_176:
               v161 = *((gameswf::Player::Self **)a3 + 4);
               v162 = (gameswf::Self **)opNew(0x84u);
               gameswf::Font::Construct((gameswf::Font::Self *)v162, v161);
-              gameswf::Font::copyFrom((gameswf::Font::Self *)v162, (gameswf::Font::Self *)v302);
-              gameswf::String::opAssign(v162 + 11, v295);
-              gameswf::smart_ptr_gameswf_Font_623e9a::set_ref((gameswf::RefCounted::Self **)&v302, (gameswf::Font::Self *)v162);
+              gameswf::Font::copyFrom((gameswf::Font::Self *)v162, (gameswf::Font::Self *)textAttrs.f0);
+              gameswf::String::opAssign(v162 + 11, s16.head);
+              gameswf::smart_ptr_gameswf_Font_623e9a::set_ref((gameswf::RefCounted::Self **)&textAttrs.f0, (gameswf::Font::Self *)v162);
             }
-            LOWORD(v281) = 1;
-            v284 = -1;
-            LOBYTE(v285) = 127;
-            HIBYTE(v285) |= 1u;
+            LOWORD(s14.head0) = 1;
+            s14.hash_lo = -1;
+            LOBYTE(s14.hash_hi_flags) = 127;
+            HIBYTE(s14.hash_hi_flags) |= 1u;
             sub_776320((gameswf::String::Self *)v273, (gameswf::Self *)"color");
             v127 = gameswf::hash_gameswf_StringI_gameswf_a0f678::find_index(
                      (gameswf::hash<gameswf::StringI::Self, gameswf::String::Self, gameswf::stringi_hash_functor<gameswf::StringI::Self>> *)v214,
                      (const gameswf::StringI::Self *)v273);
             if ( v127 < 0
-              || ((gameswf::String::opAssign(&v281, (gameswf::Self **)v214[0] + 12 * v127 + 9), (uint8_t)(uintptr_t)(v281) == 0xFF)
-                ? (v128 = v282 - 1)
-                : (v128 = (char)(uintptr_t)(v281) - 1),
+              || ((gameswf::String::opAssign(&s14.head0, (gameswf::Self **)v214[0] + 12 * v127 + 9), (uint8_t)(uintptr_t)(s14.head0) == 0xFF)
+                ? (v128 = s14.len - 1)
+                : (v128 = (char)(uintptr_t)(s14.head0) - 1),
                   v129 = 1,
                   v128 <= 0) )
             {
@@ -2054,15 +1782,15 @@ LABEL_176:
             sub_59CE50((int)(uintptr_t)(v273));
             if ( v129 != 0 )
             {
-              v130 = (char *)&v281 + 1;
-              v131 = (char *)&v281 + 1;
-              if ( (uint8_t)(uintptr_t)(v281) == 0xFF )
-                v131 = v283;
+              v130 = (char *)&s14.head0 + 1;
+              v131 = (char *)&s14.head0 + 1;
+              if ( (uint8_t)(uintptr_t)(s14.head0) == 0xFF )
+                v131 = s14.data;
               if ( *v131 == 35 )
               {
-                v156 = (char)(uintptr_t)(v281) - 1;
-                if ( (uint8_t)(uintptr_t)(v281) == 0xFF )
-                  v156 = v282 - 1;
+                v156 = (char)(uintptr_t)(s14.head0) - 1;
+                if ( (uint8_t)(uintptr_t)(s14.head0) == 0xFF )
+                  v156 = s14.len - 1;
                 v157 = v156 - 1;
                 if ( v156 - 1 <= 0 )
                 {
@@ -2072,9 +1800,9 @@ LABEL_176:
                 }
                 else
                 {
-                  v158 = (char *)&v281 + 1;
-                  if ( (uint8_t)(uintptr_t)(v281) == 0xFF )
-                    v158 = v283;
+                  v158 = (char *)&s14.head0 + 1;
+                  if ( (uint8_t)(uintptr_t)(s14.head0) == 0xFF )
+                    v158 = s14.data;
                   v197 = 0;
                   v159 = -16777216;
                   do
@@ -2098,28 +1826,28 @@ LABEL_176:
                   v175 = HIWORD(v173);
                   v174 = v173 >> 8;
                 }
-                LOBYTE(v304) = v175;
-                BYTE1(v304) = v174;
-                BYTE2(v304) = v173;
-                HIBYTE(v304) = -1;
+                LOBYTE(textAttrs.f2) = v175;
+                BYTE1(textAttrs.f2) = v174;
+                BYTE2(textAttrs.f2) = v173;
+                HIBYTE(textAttrs.f2) = -1;
               }
               else
               {
-                if ( (uint8_t)(uintptr_t)(v281) == 0xFF )
-                  v130 = v283;
+                if ( (uint8_t)(uintptr_t)(s14.head0) == 0xFF )
+                  v130 = s14.data;
                 v132 = atoi(v130);
-                HIBYTE(v304) = -1;
+                HIBYTE(textAttrs.f2) = -1;
                 v133 = (double)(int)(v132 | 0xFF000000);
-                BYTE2(v304) = (int)v133;
-                LOBYTE(v304) = (unsigned int)(int)v133 >> 16;
-                BYTE1(v304) = (uint16_t)(int)v133 >> 8;
+                BYTE2(textAttrs.f2) = (int)v133;
+                LOBYTE(textAttrs.f2) = (unsigned int)(int)v133 >> 16;
+                BYTE1(textAttrs.f2) = (uint16_t)(int)v133 >> 8;
               }
             }
-            v286[0] = 1;
-            LOWORD(v289) = -1;
-            v286[1] = 0;
-            BYTE2(v289) = 127;
-            HIBYTE(v289) |= 1u;
+            s15.head[0] = 1;
+            LOWORD(s15.flags) = -1;
+            s15.head[1] = 0;
+            BYTE2(s15.flags) = 127;
+            HIBYTE(s15.flags) |= 1u;
             sub_776320((gameswf::String::Self *)v274, (gameswf::Self *)"size");
             v134 = gameswf::hash_gameswf_StringI_gameswf_a0f678::find_index(
                      (gameswf::hash<gameswf::StringI::Self, gameswf::String::Self, gameswf::stringi_hash_functor<gameswf::StringI::Self>> *)v214,
@@ -2127,254 +1855,254 @@ LABEL_176:
             v135 = 0;
             if ( v134 >= 0 )
             {
-              gameswf::String::opAssign((gameswf::Self **)v286, (gameswf::Self **)v214[0] + 12 * v134 + 9);
+              gameswf::String::opAssign((gameswf::Self **)s15.head, (gameswf::Self **)v214[0] + 12 * v134 + 9);
               v135 = 1;
             }
             v183 = v135;
             sub_59CE50((int)(uintptr_t)(v274));
             if ( v183 != 0 )
             {
-              v136 = &v286[1];
-              v137 = &v286[1];
-              if ( v286[0] == -1 )
-                v137 = v288;
-              v206 = v286[0];
+              v136 = &s15.head[1];
+              v137 = &s15.head[1];
+              if ( s15.head[0] == -1 )
+                v137 = s15.data;
+              v206 = s15.head[0];
               if ( strchr(v137, 37) != nullptr )
               {
                 if ( v206 == -1 )
                 {
-                  v138 = v287;
-                  v136 = v288;
-                  v139 = (int)(uintptr_t)(v287 - 2);
-                  v140 = &v287[(uint32_t)(uintptr_t)(v288) - 1];
+                  v138 = s15.len;
+                  v136 = s15.data;
+                  v139 = (int)(uintptr_t)(s15.len - 2);
+                  v140 = &s15.len[(uint32_t)(uintptr_t)(s15.data) - 1];
                 }
                 else
                 {
                   v138 = (char *)v206;
                   v139 = v206 - 2;
-                  v140 = &v286[v206];
+                  v140 = &((char *)&s15)[v206];
                 }
                 gameswf::Strcpy_s((gameswf::Self *)&v136[v139], v138, (gameswf::Self *)v140);
-                if ( v286[0] == -1 )
-                  v153 = (int)(uintptr_t)(v287 - 1);
+                if ( s15.head[0] == -1 )
+                  v153 = (int)(uintptr_t)(s15.len - 1);
                 else
-                  v153 = v286[0] - 1;
-                gameswf::String::resize((gameswf::String::Self *)v286, v153 - 1);
-                v289 |= 0x7FFFFFu;
-                v155 = &v286[1];
-                if ( v286[0] == -1 )
-                  v155 = v288;
+                  v153 = s15.head[0] - 1;
+                gameswf::String::resize((gameswf::String::Self *)s15.head, v153 - 1);
+                s15.flags |= 0x7FFFFFu;
+                v155 = &s15.head[1];
+                if ( s15.head[0] == -1 )
+                  v155 = s15.data;
                 v154 = *(uint32_t *)(*(uint32_t *)self + 44 * (*((uint32_t *)self + 1) - 1) + 4);
-                v303 = atoi(v155) * v154 / 100;
+                textAttrs.f1 = atoi(v155) * v154 / 100;
               }
               else
               {
                 if ( v206 == -1 )
                 {
-                  v136 = v288;
-                  v148 = strchr(v288, 43);
+                  v136 = s15.data;
+                  v148 = strchr(s15.data, 43);
                 }
                 else
                 {
-                  v148 = strchr(&v286[1], 43);
+                  v148 = strchr(&s15.head[1], 43);
                 }
                 if ( v148 == v136 )
                 {
-                  v172 = &v286[1];
+                  v172 = &s15.head[1];
                   if ( v206 == -1 )
-                    v172 = v288;
+                    v172 = s15.data;
                   v171 = *(uint32_t *)(*(uint32_t *)self + 44 * (*((uint32_t *)self + 1) - 1) + 4);
-                  v303 = v171 + (int)(float)atoi(v172 + 1);
+                  textAttrs.f1 = v171 + (int)(float)atoi(v172 + 1);
                 }
                 else
                 {
                   if ( v206 == -1 )
                   {
-                    v149 = v288;
-                    v150 = strchr(v288, 45);
+                    v149 = s15.data;
+                    v150 = strchr(s15.data, 45);
                   }
                   else
                   {
-                    v149 = &v286[1];
-                    v150 = strchr(&v286[1], 45);
+                    v149 = &s15.head[1];
+                    v150 = strchr(&s15.head[1], 45);
                   }
                   if ( v150 == v149 )
                   {
-                    v170 = &v286[1];
+                    v170 = &s15.head[1];
                     if ( v206 == -1 )
-                      v170 = v288;
+                      v170 = s15.data;
                     v169 = *(uint32_t *)(*(uint32_t *)self + 44 * (*((uint32_t *)self + 1) - 1) + 4);
-                    v303 = v169 - (int)(float)atoi(v170 + 1);
+                    textAttrs.f1 = v169 - (int)(float)atoi(v170 + 1);
                   }
                   else
                   {
-                    v151 = &v286[1];
+                    v151 = &s15.head[1];
                     if ( v206 == -1 )
-                      v151 = v288;
+                      v151 = s15.data;
                     if ( atoi(v151) > 0 )
                     {
-                      v152 = &v286[1];
-                      if ( v286[0] == -1 )
-                        v152 = v288;
-                      v303 = (int)(float)atoi(v152);
+                      v152 = &s15.head[1];
+                      if ( s15.head[0] == -1 )
+                        v152 = s15.data;
+                      textAttrs.f1 = (int)(float)atoi(v152);
                     }
                   }
                 }
               }
             }
-            gameswf::array_gameswf_TextAttributes_8af716::push_back_gameswf_TextAttributes_8f9e3b((int)(uintptr_t)(self), (int)(uintptr_t)(&v302));
-            sub_59CE50((int)(uintptr_t)(v286));
-            sub_59CE50((int)(uintptr_t)(&v281));
-            sub_59CE50((int)(uintptr_t)(v295));
+            gameswf::array_gameswf_TextAttributes_8af716::push_back_gameswf_TextAttributes_8f9e3b((int)(uintptr_t)(self), (int)(uintptr_t)(&textAttrs.f0));
+            sub_59CE50((int)(uintptr_t)(s15.head));
+            sub_59CE50((int)(uintptr_t)(&s14.head0));
+            sub_59CE50((int)(uintptr_t)(s16.head));
             goto LABEL_232;
           }
-          v112 = (char *)v217 + 1;
-          if ( LOBYTE(v217[0]) == 0xFF )
-            v112 = v218;
+          v112 = (char *)s1.head + 1;
+          if ( LOBYTE(s1.head[0]) == 0xFF )
+            v112 = s1.data;
           if ( strcmp(v112, "b") == 0 )
           {
             v124 = *((gameswf::Player::Self **)a3 + 4);
             v122 = (gameswf::Font::Self *)opNew(0x84u);
             gameswf::Font::Construct(v122, v124);
-            gameswf::Font::copyFrom(v122, (gameswf::Font::Self *)v302);
+            gameswf::Font::copyFrom(v122, (gameswf::Font::Self *)textAttrs.f0);
             *((uint8_t *)v122 + 73) = 1;
-            v123 = (gameswf::RefCounted::Self *)v302;
-            if ( v122 == (gameswf::Font::Self *)v302 )
+            v123 = (gameswf::RefCounted::Self *)textAttrs.f0;
+            if ( v122 == (gameswf::Font::Self *)textAttrs.f0 )
               goto LABEL_252;
           }
           else
           {
-            v113 = (char *)v217 + 1;
-            if ( LOBYTE(v217[0]) == 0xFF )
-              v113 = v218;
+            v113 = (char *)s1.head + 1;
+            if ( LOBYTE(s1.head[0]) == 0xFF )
+              v113 = s1.data;
             if ( strcmp(v113, "i") != 0 )
             {
-              v114 = (char *)v217 + 1;
-              if ( LOBYTE(v217[0]) == 0xFF )
-                v114 = v218;
+              v114 = (char *)s1.head + 1;
+              if ( LOBYTE(s1.head[0]) == 0xFF )
+                v114 = s1.data;
               if ( strcmp(v114, "u") != 0 )
               {
-                v115 = (char *)v217 + 1;
-                if ( LOBYTE(v217[0]) == 0xFF )
-                  v115 = v218;
+                v115 = (char *)s1.head + 1;
+                if ( LOBYTE(s1.head[0]) == 0xFF )
+                  v115 = s1.data;
                 if ( strcmp(v115, (const char *)&off_1B1FE25) == 0 )
                 {
-                  LOWORD(v275[0]) = 1;
-                  v276 = -1;
-                  LOWORD(v278[0]) = 1;
-                  HIBYTE(v277) = ((uint16_t)(v277 | 0x7F) >> 8) | 1;
-                  LOBYTE(v277) = 127;
-                  v279 = -1;
-                  LOWORD(v259[0]) = 1;
-                  HIBYTE(v280) = ((uint16_t)(v280 | 0x7F) >> 8) | 1;
-                  LOBYTE(v280) = 127;
-                  v260 = -1;
-                  LOWORD(v262[0]) = 1;
-                  HIBYTE(v261) = ((uint16_t)(v261 | 0x7F) >> 8) | 1;
-                  LOBYTE(v261) = 127;
-                  v263 = -1;
-                  LOWORD(v281) = 1;
-                  HIBYTE(v264) = ((uint16_t)(v264 | 0x7F) >> 8) | 1;
-                  LOBYTE(v264) = 127;
-                  v284 = -1;
-                  v286[0] = 1;
-                  v286[1] = 0;
-                  HIBYTE(v285) = ((uint16_t)(v285 | 0x7F) >> 8) | 1;
-                  LOBYTE(v285) = 127;
-                  LOWORD(v289) = -1;
-                  BYTE2(v289) = 127;
-                  HIBYTE(v289) |= 1u;
+                  LOWORD(s12.head[0]) = 1;
+                  s12.hash_lo = -1;
+                  LOWORD(s13.head[0]) = 1;
+                  HIBYTE(s12.hash_hi_flags) = ((uint16_t)(s12.hash_hi_flags | 0x7F) >> 8) | 1;
+                  LOBYTE(s12.hash_hi_flags) = 127;
+                  s13.hash_lo = -1;
+                  LOWORD(s9.head[0]) = 1;
+                  HIBYTE(s13.hash_hi_flags) = ((uint16_t)(s13.hash_hi_flags | 0x7F) >> 8) | 1;
+                  LOBYTE(s13.hash_hi_flags) = 127;
+                  s9.hash_lo = -1;
+                  LOWORD(s10.head[0]) = 1;
+                  HIBYTE(s9.hash_hi_flags) = ((uint16_t)(s9.hash_hi_flags | 0x7F) >> 8) | 1;
+                  LOBYTE(s9.hash_hi_flags) = 127;
+                  s10.hash_lo = -1;
+                  LOWORD(s14.head0) = 1;
+                  HIBYTE(s10.hash_hi_flags) = ((uint16_t)(s10.hash_hi_flags | 0x7F) >> 8) | 1;
+                  LOBYTE(s10.hash_hi_flags) = 127;
+                  s14.hash_lo = -1;
+                  s15.head[0] = 1;
+                  s15.head[1] = 0;
+                  HIBYTE(s14.hash_hi_flags) = ((uint16_t)(s14.hash_hi_flags | 0x7F) >> 8) | 1;
+                  LOBYTE(s14.hash_hi_flags) = 127;
+                  LOWORD(s15.flags) = -1;
+                  BYTE2(s15.flags) = 127;
+                  HIBYTE(s15.flags) |= 1u;
                   sub_776320((gameswf::String::Self *)v290, (gameswf::Self *)"id");
                   gameswf::hash_gameswf_StringI_gameswf_a0f678::get(
                     (gameswf::hash<gameswf::StringI::Self, gameswf::String::Self, gameswf::stringi_hash_functor<gameswf::StringI::Self>> *)v214,
                     (const gameswf::StringI::Self *)v290,
-                    v275);
+                    s12.head);
                   sub_59CE50((int)(uintptr_t)(v290));
                   sub_776320((gameswf::String::Self *)v291, (gameswf::Self *)"src");
                   gameswf::hash_gameswf_StringI_gameswf_a0f678::get(
                     (gameswf::hash<gameswf::StringI::Self, gameswf::String::Self, gameswf::stringi_hash_functor<gameswf::StringI::Self>> *)v214,
                     (const gameswf::StringI::Self *)v291,
-                    v278);
+                    s13.head);
                   sub_59CE50((int)(uintptr_t)(v291));
                   sub_776320((gameswf::String::Self *)v292, (gameswf::Self *)"width");
                   gameswf::hash_gameswf_StringI_gameswf_a0f678::get(
                     (gameswf::hash<gameswf::StringI::Self, gameswf::String::Self, gameswf::stringi_hash_functor<gameswf::StringI::Self>> *)v214,
                     (const gameswf::StringI::Self *)v292,
-                    v259);
+                    s9.head);
                   sub_59CE50((int)(uintptr_t)(v292));
                   sub_776320((gameswf::String::Self *)v293, (gameswf::Self *)"height");
                   gameswf::hash_gameswf_StringI_gameswf_a0f678::get(
                     (gameswf::hash<gameswf::StringI::Self, gameswf::String::Self, gameswf::stringi_hash_functor<gameswf::StringI::Self>> *)v214,
                     (const gameswf::StringI::Self *)v293,
-                    v262);
+                    s10.head);
                   sub_59CE50((int)(uintptr_t)(v293));
                   sub_776320((gameswf::String::Self *)v294, (gameswf::Self *)"style");
                   v164 = gameswf::hash_gameswf_StringI_gameswf_a0f678::get(
                            (gameswf::hash<gameswf::StringI::Self, gameswf::String::Self, gameswf::stringi_hash_functor<gameswf::StringI::Self>> *)v214,
                            (const gameswf::StringI::Self *)v294,
-                           &v281);
+                           &s14.head0);
                   sub_59CE50((int)(uintptr_t)(v294));
                   if ( v164 != 0 )
                   {
-                    sub_776320((gameswf::String::Self *)v295, (gameswf::Self *)"{");
-                    gameswf::String::opAddAssign((gameswf::String::Self *)v295, (const gameswf::String::Self *)&v281);
-                    gameswf::String::opAddAssign((gameswf::String::Self *)v295, (gameswf::Self *)"}");
+                    sub_776320((gameswf::String::Self *)s16.head, (gameswf::Self *)"{");
+                    gameswf::String::opAddAssign((gameswf::String::Self *)s16.head, (const gameswf::String::Self *)&s14.head0);
+                    gameswf::String::opAddAssign((gameswf::String::Self *)s16.head, (gameswf::Self *)"}");
                     v215 = 0;
-                    gameswf::parseStyleSheetStyle(&v215, v295);
+                    gameswf::parseStyleSheetStyle(&v215, s16.head);
                     gameswf::html_reader::setAttributesFromStyle(
                       (int)(uintptr_t)(self),
                       *((gameswf::Player::Self **)a3 + 4),
-                      (int)(uintptr_t)(&v302),
+                      (int)(uintptr_t)(&textAttrs.f0),
                       &v215);
                     gameswf::hash_gameswf_StringI_gameswf_a0f678::clear((gameswf::hash<gameswf::StringI::Self, gameswf::String::Self, gameswf::stringi_hash_functor<gameswf::StringI::Self>> **)&v215);
-                    sub_59CE50((int)(uintptr_t)(v295));
+                    sub_59CE50((int)(uintptr_t)(s16.head));
                   }
                   sub_776320((gameswf::String::Self *)v300, (gameswf::Self *)"align");
                   v188 = gameswf::hash_gameswf_StringI_gameswf_a0f678::get(
                            (gameswf::hash<gameswf::StringI::Self, gameswf::String::Self, gameswf::stringi_hash_functor<gameswf::StringI::Self>> *)v214,
                            (const gameswf::StringI::Self *)v300,
-                           (gameswf::Self **)v286);
+                           (gameswf::Self **)s15.head);
                   sub_59CE50((int)(uintptr_t)(v300));
                   if ( v188 != 0 )
                   {
-                    if ( sub_7E5E50((int)(uintptr_t)(v286), "left") )
+                    if ( sub_7E5E50((int)(uintptr_t)(s15.head), "left") )
                     {
-                      v310 = 1;
+                      textAttrs.f8 = 1;
                     }
-                    else if ( sub_7E5E50((int)(uintptr_t)(v286), "right") )
+                    else if ( sub_7E5E50((int)(uintptr_t)(s15.head), "right") )
                     {
-                      v310 = 2;
+                      textAttrs.f8 = 2;
                     }
                   }
                   if ( *((uint32_t *)self + 17) != 0 && *((uint32_t *)self + 9) != 0 && *((uint32_t *)self + 13) != 0 )
                     sub_1102850(self, a3, a1);
-                  v165 = (char *)v262 + 1;
-                  if ( LOBYTE(v262[0]) == 0xFF )
-                    v165 = (const char *)v262[3];
+                  v165 = (char *)s10.head + 1;
+                  if ( LOBYTE(s10.head[0]) == 0xFF )
+                    v165 = (const char *)s10.head[3];
                   v166 = atoi(v165);
-                  v167 = (char *)v259 + 1;
-                  if ( LOBYTE(v259[0]) == 0xFF )
-                    v167 = (const char *)v259[3];
+                  v167 = (char *)s9.head + 1;
+                  if ( LOBYTE(s9.head[0]) == 0xFF )
+                    v167 = (const char *)s9.head[3];
                   v168 = atoi(v167);
                   gameswf::EditTextCharacter::appendImage(
                     (int)(uintptr_t)(a3),
-                    (gameswf::String::Self *)v275,
-                    (gameswf::Self *)v278,
+                    (gameswf::String::Self *)s12.head,
+                    (gameswf::Self *)s13.head,
                     v168,
                     v166,
-                    (int)(uintptr_t)(&v302));
-                  sub_59CE50((int)(uintptr_t)(v286));
-                  sub_59CE50((int)(uintptr_t)(&v281));
-                  sub_59CE50((int)(uintptr_t)(v262));
-                  sub_59CE50((int)(uintptr_t)(v259));
-                  sub_59CE50((int)(uintptr_t)(v278));
-                  sub_59CE50((int)(uintptr_t)(v275));
+                    (int)(uintptr_t)(&textAttrs.f0));
+                  sub_59CE50((int)(uintptr_t)(s15.head));
+                  sub_59CE50((int)(uintptr_t)(&s14.head0));
+                  sub_59CE50((int)(uintptr_t)(s10.head));
+                  sub_59CE50((int)(uintptr_t)(s9.head));
+                  sub_59CE50((int)(uintptr_t)(s13.head));
+                  sub_59CE50((int)(uintptr_t)(s12.head));
                 }
                 else
                 {
-                  v116 = (char *)v217 + 1;
-                  if ( LOBYTE(v217[0]) == 0xFF )
-                    v116 = v218;
+                  v116 = (char *)s1.head + 1;
+                  if ( LOBYTE(s1.head[0]) == 0xFF )
+                    v116 = s1.data;
                   if ( strcmp(v116, "br") == 0 )
                   {
                     v163 = *(uint32_t *)self + 44 * (*((uint32_t *)self + 1) - 1);
@@ -2385,80 +2113,80 @@ LABEL_176:
                 }
                 goto LABEL_232;
               }
-              LOBYTE(v305) = 1;
+              LOBYTE(textAttrs.f3) = 1;
 LABEL_252:
-              gameswf::array_gameswf_TextAttributes_8af716::push_back_gameswf_TextAttributes_8f9e3b((int)(uintptr_t)(self), (int)(uintptr_t)(&v302));
+              gameswf::array_gameswf_TextAttributes_8af716::push_back_gameswf_TextAttributes_8f9e3b((int)(uintptr_t)(self), (int)(uintptr_t)(&textAttrs.f0));
 LABEL_232:
-              sub_59CE50((int)(uintptr_t)(v232));
-              sub_59CE50((int)(uintptr_t)(v228));
+              sub_59CE50((int)(uintptr_t)(s4.head));
+              sub_59CE50((int)(uintptr_t)(s3.head));
               goto LABEL_134;
             }
             v121 = *((gameswf::Player::Self **)a3 + 4);
             v122 = (gameswf::Font::Self *)opNew(0x84u);
             gameswf::Font::Construct(v122, v121);
-            gameswf::Font::copyFrom(v122, (gameswf::Font::Self *)v302);
+            gameswf::Font::copyFrom(v122, (gameswf::Font::Self *)textAttrs.f0);
             *((uint8_t *)v122 + 72) = 1;
-            v123 = (gameswf::RefCounted::Self *)v302;
-            if ( v122 == (gameswf::Font::Self *)v302 )
+            v123 = (gameswf::RefCounted::Self *)textAttrs.f0;
+            if ( v122 == (gameswf::Font::Self *)textAttrs.f0 )
               goto LABEL_252;
           }
           if ( v123 != nullptr )
             gameswf::RefCounted::dropRef(v123);
-          v302 = (int)(uintptr_t)(v122);
+          textAttrs.f0 = (int)(uintptr_t)(v122);
           gameswf::RefCounted::addRef(v122);
           goto LABEL_252;
         }
       }
-      LOWORD(v295[0]) = 1;
-      v297 = -1;
-      v298 = 127;
-      v299 |= 1u;
-      v253 = 1;
-      v254 = 0;
-      gameswf::String::resize((gameswf::String::Self *)&v253, 5);
-      v103 = (gameswf::Self *)&v254;
-      if ( v253 == -1 )
-        v103 = v255;
+      LOWORD(s16.head[0]) = 1;
+      s16.hash_lo = -1;
+      s16.hash_hi = 127;
+      s16.flags_hi |= 1u;
+      s8.tag = 1;
+      s8.sso[0] = 0;
+      gameswf::String::resize((gameswf::String::Self *)&s8.tag, 5);
+      v103 = (gameswf::Self *)&s8.sso[0];
+      if ( s8.tag == -1 )
+        v103 = s8.data;
       v104 = 0;
       gameswf::Strcpy_s(v103, (char *)&loc_6, (gameswf::Self *)"align");
-      v256 = -1;
-      v257 = 127;
-      v258 |= 1u;
+      s8.hash_lo = -1;
+      s8.hash_hi = 127;
+      s8.flags_hi |= 1u;
       v105 = gameswf::hash_gameswf_StringI_gameswf_a0f678::find_index(
                (gameswf::hash<gameswf::StringI::Self, gameswf::String::Self, gameswf::stringi_hash_functor<gameswf::StringI::Self>> *)v214,
-               (const gameswf::StringI::Self *)&v253);
+               (const gameswf::StringI::Self *)&s8.tag);
       if ( v105 >= 0 )
       {
         v104 = 1;
-        gameswf::String::opAssign(v295, (gameswf::Self **)v214[0] + 12 * v105 + 9);
+        gameswf::String::opAssign(s16.head, (gameswf::Self **)v214[0] + 12 * v105 + 9);
       }
-      sub_59CE50((int)(uintptr_t)(&v253));
+      sub_59CE50((int)(uintptr_t)(&s8.tag));
       if ( v104 != 0 )
       {
-        v106 = (char *)v295 + 1;
-        if ( LOBYTE(v295[0]) == 0xFF )
-          v106 = v296;
+        v106 = (char *)s16.head + 1;
+        if ( LOBYTE(s16.head[0]) == 0xFF )
+          v106 = s16.data;
         if ( strcmp(v106, "left") == 0 )
         {
-          v311 = 0;
+          textAttrs.f9 = 0;
         }
-        else if ( sub_7E5E50((int)(uintptr_t)(v295), "right") )
+        else if ( sub_7E5E50((int)(uintptr_t)(s16.head), "right") )
         {
-          v311 = 1;
+          textAttrs.f9 = 1;
         }
-        else if ( sub_7E5E50((int)(uintptr_t)(v295), "center") )
+        else if ( sub_7E5E50((int)(uintptr_t)(s16.head), "center") )
         {
-          v311 = 2;
+          textAttrs.f9 = 2;
         }
-        else if ( sub_7E5E50((int)(uintptr_t)(v295), "justify") )
+        else if ( sub_7E5E50((int)(uintptr_t)(s16.head), "justify") )
         {
-          v311 = 3;
+          textAttrs.f9 = 3;
         }
       }
-      gameswf::array_gameswf_TextAttributes_8af716::push_back_gameswf_TextAttributes_8f9e3b((int)(uintptr_t)(self), (int)(uintptr_t)(&v302));
-      v107 = (char *)v217 + 1;
-      if ( LOBYTE(v217[0]) == 0xFF )
-        v107 = v218;
+      gameswf::array_gameswf_TextAttributes_8af716::push_back_gameswf_TextAttributes_8f9e3b((int)(uintptr_t)(self), (int)(uintptr_t)(&textAttrs.f0));
+      v107 = (char *)s1.head + 1;
+      if ( LOBYTE(s1.head[0]) == 0xFF )
+        v107 = s1.data;
       if ( strcmp(v107, "p") == 0 )
       {
         if ( v189 != 0 )
@@ -2470,7 +2198,7 @@ LABEL_232:
         }
         ++v189;
       }
-      sub_59CE50((int)(uintptr_t)(v295));
+      sub_59CE50((int)(uintptr_t)(s16.head));
       goto LABEL_232;
     }
     v177 = v13;
@@ -2484,32 +2212,32 @@ LABEL_232:
       v196 = &v193[v17];
     }
     v18 = v196 - v16;
-    LOWORD(v302) = 1;
-    gameswf::String::resize((gameswf::String::Self *)&v302, v196 - v16);
-    v19 = (char *)&v302 + 1;
-    if ( (uint8_t)v302 == 0xFF )
-      v19 = (char *)v305;
+    LOWORD(tailStr.head0) = 1;
+    gameswf::String::resize((gameswf::String::Self *)&tailStr.head0, v196 - v16);
+    v19 = (char *)&tailStr.head0 + 1;
+    if ( (uint8_t)tailStr.head0 == 0xFF )
+      v19 = (char *)tailStr.data;
     memcpy(v19, v16, v18);
-    v20 = (char *)&v302 + 1;
-    if ( (uint8_t)v302 == 0xFF )
-      v20 = (char *)v305;
+    v20 = (char *)&tailStr.head0 + 1;
+    if ( (uint8_t)tailStr.head0 == 0xFF )
+      v20 = (char *)tailStr.data;
     v20[v18] = 0;
-    LOWORD(v306) = -1;
-    BYTE2(v306) = 127;
-    HIBYTE(v306) |= 1u;
-    v21 = (char *)&v302 + 1;
-    if ( (uint8_t)v302 == 0xFF )
-      v21 = v305;
-    v208 = v302;
+    LOWORD(tailStr.flags) = -1;
+    BYTE2(tailStr.flags) = 127;
+    HIBYTE(tailStr.flags) |= 1u;
+    v21 = (char *)&tailStr.head0 + 1;
+    if ( (uint8_t)tailStr.head0 == 0xFF )
+      v21 = tailStr.data;
+    v208 = tailStr.head0;
     v22 = (char *)(strchr(v21, 38));
-    v23 = (char *)&v302 + 1;
+    v23 = (char *)&tailStr.head0 + 1;
     if ( v22 != nullptr )
     {
       LOWORD(dest[0]) = 1;
       dest[4] |= 0x7FFFFFu;
       v24 = HIBYTE(dest[4]) | 1;
       if ( v208 == -1 )
-        v23 = (char *)v305;
+        v23 = (char *)tailStr.data;
       BYTE2(dest[4]) &= ~0x80u;
       v204 = v23;
       HIBYTE(dest[4]) = v24;
@@ -2609,18 +2337,18 @@ LABEL_53:
       if ( v194 )
       {
 LABEL_161:
-        sub_59CE50((int)(uintptr_t)(&v302));
+        sub_59CE50((int)(uintptr_t)(&tailStr.head0));
         break;
       }
     }
     else
     {
-      gameswf::html_reader::bufferText((int)(uintptr_t)(self), a3, &v302, *(uint32_t *)self + 44 * (*((uint32_t *)self + 1) - 1));
+      gameswf::html_reader::bufferText((int)(uintptr_t)(self), a3, &tailStr.head0, *(uint32_t *)self + 44 * (*((uint32_t *)self + 1) - 1));
       if ( v194 )
         goto LABEL_161;
     }
     v14 = v196 - v193;
-    sub_59CE50((int)(uintptr_t)(&v302));
+    sub_59CE50((int)(uintptr_t)(&tailStr.head0));
     LOBYTE(v13) = *((uint8_t *)a3 + 488);
     v15 = (char)v13 - 1;
     if ( (uint8_t)v13 == 0xFF )

@@ -219,46 +219,37 @@ int gameswf::ASDictionary::setMemberByKey(gameswf::ASDictionary::Self *self, con
   int StandardMemberID;
   char v4;
   int result;
-  typedef uint8_t _g4_t_v6;
-  typedef gameswf::Self *_g4_t_v7[4];
-  typedef int16_t _g4_t_v8;
-  typedef int16_t _g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v7)) > _g4_s1 ? (16u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v8)) > _g4_s2 ? (32u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (34u + sizeof(_g4_t_v9)) > _g4_s3 ? (34u + sizeof(_g4_t_v9)) : _g4_s3
+  uint8_t v6;
+  struct alignas(4) LocalString {
+    gameswf::Self *data[4];
+    int16_t hash_lo;
+    int16_t hash_hi;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 16u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 34u);
+  LocalString v7_str;
 
-  v8 = -1;
-  HIBYTE(v9) = ((uint16_t)(v9 | 0x7F) >> 8) | 1;
-  LOBYTE(v9) = 127;
-  LOWORD(v7[0]) = 1;
-  gameswf::ASDictionary::getIdentity(self, a2, v7);
-  StandardMemberID = gameswf::getStandardMemberID((gameswf::Self *)v7);
+  v7_str.hash_lo = -1;
+  HIBYTE(v7_str.hash_hi) = ((uint16_t)(v7_str.hash_hi | 0x7F) >> 8) | 1;
+  LOBYTE(v7_str.hash_hi) = 127;
+  LOWORD(v7_str.data[0]) = 1;
+  gameswf::ASDictionary::getIdentity(self, a2, v7_str.data);
+  StandardMemberID = gameswf::getStandardMemberID((gameswf::Self *)&v7_str);
   if ( StandardMemberID == -1
     || (v4 = G4_VCALL<int>(self, 32, StandardMemberID, a3),
         result = 1,
         v4 == 0) )
   {
-    result = G4_VCALL<int>(self, 48, v7, a3);
-    if ( LOBYTE(v7[0]) != 0xFF )
+    result = G4_VCALL<int>(self, 48, &v7_str, a3);
+    if ( LOBYTE(v7_str.data[0]) != 0xFF )
       return result;
   }
-  else if ( LOBYTE(v7[0]) != 0xFF )
+  else if ( LOBYTE(v7_str.data[0]) != 0xFF )
   {
     return result;
   }
-  if ( (v9 & 0x100) != 0 )
+  if ( (v7_str.hash_hi & 0x100) != 0 )
   {
     v6 = result;
-    gameswf::free_internal(v7[3]);
+    gameswf::free_internal(v7_str.data[3]);
     return v6;
   }
   return result;
@@ -273,46 +264,37 @@ int gameswf::ASDictionary::getMemberByKey(gameswf::ASDictionary::Self *self, con
   int StandardMemberID;
   char v4;
   int result;
-  typedef uint8_t _g4_t_v6;
-  typedef gameswf::Self *_g4_t_v7[4];
-  typedef int16_t _g4_t_v8;
-  typedef int16_t _g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v7)) > _g4_s1 ? (16u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v8)) > _g4_s2 ? (32u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (34u + sizeof(_g4_t_v9)) > _g4_s3 ? (34u + sizeof(_g4_t_v9)) : _g4_s3
+  uint8_t v6;
+  struct alignas(4) LocalString {
+    gameswf::Self *data[4];
+    int16_t hash_lo;
+    int16_t hash_hi;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 16u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 34u);
+  LocalString v7_str;
 
-  v8 = -1;
-  HIBYTE(v9) = ((uint16_t)(v9 | 0x7F) >> 8) | 1;
-  LOBYTE(v9) = 127;
-  LOWORD(v7[0]) = 1;
-  gameswf::ASDictionary::getIdentity(self, a2, v7);
-  StandardMemberID = gameswf::getStandardMemberID((gameswf::Self *)v7);
+  v7_str.hash_lo = -1;
+  HIBYTE(v7_str.hash_hi) = ((uint16_t)(v7_str.hash_hi | 0x7F) >> 8) | 1;
+  LOBYTE(v7_str.hash_hi) = 127;
+  LOWORD(v7_str.data[0]) = 1;
+  gameswf::ASDictionary::getIdentity(self, a2, v7_str.data);
+  StandardMemberID = gameswf::getStandardMemberID((gameswf::Self *)&v7_str);
   if ( StandardMemberID == -1
     || (v4 = G4_VCALL<int>(self, 36, StandardMemberID, a3),
         result = 1,
         v4 == 0) )
   {
-    result = G4_VCALL<int>(self, 44, v7, a3);
-    if ( LOBYTE(v7[0]) != 0xFF )
+    result = G4_VCALL<int>(self, 44, &v7_str, a3);
+    if ( LOBYTE(v7_str.data[0]) != 0xFF )
       return result;
   }
-  else if ( LOBYTE(v7[0]) != 0xFF )
+  else if ( LOBYTE(v7_str.data[0]) != 0xFF )
   {
     return result;
   }
-  if ( (v9 & 0x100) != 0 )
+  if ( (v7_str.hash_hi & 0x100) != 0 )
   {
     v6 = result;
-    gameswf::free_internal(v7[3]);
+    gameswf::free_internal(v7_str.data[3]);
     return v6;
   }
   return result;

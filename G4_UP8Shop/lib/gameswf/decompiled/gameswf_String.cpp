@@ -77,25 +77,11 @@ int gameswf::String::appendWideChar(gameswf::String::Self *self, uint16_t a2)
   char *v4;
   char *v5;
   int result;
-  typedef unsigned int _g4_t_v7;
-  typedef const char *_g4_t_v8;
-  typedef char _g4_t_v9[4];
-  typedef char _g4_t_v10[20];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v8)) > _g4_s1 ? (12u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v9)) > _g4_s2 ? (20u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v10)) > _g4_s3 ? (24u + sizeof(_g4_t_v10)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 20u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 24u);
+  alignas(4) char v9[4];
+  alignas(4) char v10[20];
 
   *(uint32_t *)v9 = 0;
-  gameswf::encodeUnicodeCharacter((gameswf::Self *)v10, v9, (int *)a2, v7);
+  gameswf::encodeUnicodeCharacter((gameswf::Self *)v10, v9, (unsigned int)a2);
   v10[*(uint32_t *)v9] = 0;
   v2 = &v10[strlen(v10)];
   v3 = *(char *)self - 1;
@@ -113,7 +99,7 @@ int gameswf::String::appendWideChar(gameswf::String::Self *self, uint16_t a2)
     v4 = (char *)(char)(uintptr_t)v4;
     v5 = (char *)self + 1;
   }
-  result = gameswf::Strcpy_s((gameswf::Self *)&v5[v3], v4, (gameswf::Self *)v10, v8);
+  result = gameswf::Strcpy_s((gameswf::Self *)&v5[v3], v4, (gameswf::Self *)v10);
   *((uint32_t *)self + 4) |= 0x7FFFFFu;
   return result;
 }
@@ -129,25 +115,11 @@ int gameswf::String::appendWideChar(gameswf::String::Self *self, int *a2)
   char *v4;
   char *v5;
   int result;
-  typedef unsigned int _g4_t_v7;
-  typedef const char *_g4_t_v8;
-  typedef char _g4_t_v9[4];
-  typedef char _g4_t_v10[20];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v8)) > _g4_s1 ? (12u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v9)) > _g4_s2 ? (20u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v10)) > _g4_s3 ? (24u + sizeof(_g4_t_v10)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 20u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 24u);
+  alignas(4) char v9[4];
+  alignas(4) char v10[20];
 
   *(uint32_t *)v9 = 0;
-  gameswf::encodeUnicodeCharacter((gameswf::Self *)v10, v9, a2, v7);
+  gameswf::encodeUnicodeCharacter((gameswf::Self *)v10, v9, (unsigned int)(uintptr_t)a2);
   v10[*(uint32_t *)v9] = 0;
   v2 = &v10[strlen(v10)];
   v3 = *(char *)self - 1;
@@ -165,7 +137,7 @@ int gameswf::String::appendWideChar(gameswf::String::Self *self, int *a2)
     v4 = (char *)(char)(uintptr_t)v4;
     v5 = (char *)self + 1;
   }
-  result = gameswf::Strcpy_s((gameswf::Self *)&v5[v3], v4, (gameswf::Self *)v10, v8);
+  result = gameswf::Strcpy_s((gameswf::Self *)&v5[v3], v4, (gameswf::Self *)v10);
   *((uint32_t *)self + 4) |= 0x7FFFFFu;
   return result;
 }
@@ -642,16 +614,7 @@ gameswf::String::Self * gameswf::String::formatUnicodeText(gameswf::String::Self
   char *v4; // kr00_4
   gameswf::Self *v5;
   int v6;
-  typedef const char *_g4_t_v8;
-  typedef char _g4_t_v9[2060];
-  enum : size_t {
-    _g4_s0 = 2160u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v9)) > _g4_s1 ? (16u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
+  alignas(4) char v9[2060];
 
   if ( *(uint8_t *)a2 == 0xFF )
     v3 = *(gameswf::String::Self **)(a2 + 12);
@@ -665,7 +628,7 @@ gameswf::String::Self * gameswf::String::formatUnicodeText(gameswf::String::Self
   v5 = (gameswf::Self *)((gameswf::String::Self *)((char *)self + 1));
   if ( *(uint8_t *)self == 0xFF )
     v5 = *((gameswf::Self **)self + 3);
-  gameswf::Strcpy_s(v5, (char *)(v4 - v9 + 1), (gameswf::Self *)v9, v8);
+  gameswf::Strcpy_s(v5, (char *)(v4 - v9 + 1), (gameswf::Self *)v9);
   v6 = *((uint32_t *)self + 4) | 0x7FFFFF;
   *((uint32_t *)self + 4) = v6;
   *((uint8_t *)self + 18) = BYTE2(v6) & 0x7F;

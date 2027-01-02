@@ -135,60 +135,44 @@ void (**gameswf::render::DummyBitmapInfo::ConstructLegacy(
   int v11;
   int v12;
   int v13;
-  typedef char _g4_t_v14;
-  typedef char _g4_t_v15;
-  typedef char _g4_t_v16;
-  typedef uint8_t _g4_t_v17[3];
-  typedef int _g4_t_v18;
-  typedef gameswf::Self *_g4_t_v19;
-  typedef unsigned int _g4_t_v20;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (14u + sizeof(_g4_t_v14)) > _g4_s0 ? (14u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (59u + sizeof(_g4_t_v15)) > _g4_s1 ? (59u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (60u + sizeof(_g4_t_v16)) > _g4_s2 ? (60u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (61u + sizeof(_g4_t_v17)) > _g4_s3 ? (61u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (64u + sizeof(_g4_t_v18)) > _g4_s4 ? (64u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (72u + sizeof(_g4_t_v19)) > _g4_s5 ? (72u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (76u + sizeof(_g4_t_v20)) > _g4_s6 ? (76u + sizeof(_g4_t_v20)) : _g4_s6
+  char v14;
+  struct alignas(4) LocalString {
+    char tag;
+    uint8_t sso[3];
+    int len;
+    uint32_t cap;
+    gameswf::Self *heap;
+    unsigned int flags;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 14u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 59u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 60u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 61u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 64u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 72u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 76u);
+  LocalString v16_str;
 
   v1 = (gameswf::render::DummyBitmapInfo::Self *)self;
-  LOWORD(v20) = -1;
-  BYTE2(v20) = 127;
-  HIBYTE(v20) |= 1u;
-  v15 = 0;
-  v16 = 1;
-  v17[0] = 0;
+  LOWORD(v16_str.flags) = -1;
+  BYTE2(v16_str.flags) = 127;
+  HIBYTE(v16_str.flags) |= 1u;
+  v16_str.tag = 1;
+  v16_str.sso[0] = 0;
   gameswf::RefCounted::ConstructLegacy((gameswf::RefCounted::Self *)self);
   *(self + 5) = nullptr;
   *self = (gameswf::Self *)((uint32_t)(uintptr_t)&off_208EE08);
   *(self + 3) = nullptr;
   *(self + 4) = nullptr;
   *(self + 6) = nullptr;
-  v2 = v16;
+  v2 = v16_str.tag;
   *(self + 7) = nullptr;
   *(self + 8) = (gameswf::Self *)1065353216;
   *(self + 9) = (gameswf::Self *)1065353216;
   *((uint8_t *)self + 40) = 1;
   *((uint8_t *)self + 41) = 0;
   if ( v2 == -1 )
-    v3 = v18 - 1;
+    v3 = v16_str.len - 1;
   else
     v3 = v2 - 1;
   gameswf::String::resize((gameswf::String::Self *)(self + 10), v3);
   LOBYTE(v4) = *((uint8_t *)self + 40);
-  v5 = (gameswf::Self *)v17;
-  if ( v16 == -1 )
-    v5 = v19;
+  v5 = (gameswf::Self *)v16_str.sso;
+  if ( v16_str.tag == -1 )
+    v5 = v16_str.heap;
   if ( (uint8_t)(uintptr_t)v4 == 0xFF )
   {
     v4 = (char *)*(self + 11);
@@ -200,18 +184,18 @@ void (**gameswf::render::DummyBitmapInfo::ConstructLegacy(
     v6 = (gameswf::Self *)((char *)self + 41);
   }
   gameswf::Strcpy_s(v6, v4, v5);
-  if ( (uint8_t *)(v20 & 0x7FFFFF) == ((uint8_t *)(uintptr_t)0x7FFFFF) )
+  if ( (uint8_t *)(v16_str.flags & 0x7FFFFF) == ((uint8_t *)(uintptr_t)0x7FFFFF) )
   {
-    v14 = v16;
-    if ( v16 == -1 )
+    v14 = v16_str.tag;
+    if ( v16_str.tag == -1 )
     {
-      v10 = v19;
-      v11 = v18 - 1;
+      v10 = v16_str.heap;
+      v11 = v16_str.len - 1;
     }
     else
     {
-      v10 = (gameswf::Self *)v17;
-      v11 = v16 - 1;
+      v10 = (gameswf::Self *)v16_str.sso;
+      v11 = v16_str.tag - 1;
     }
     v7 = 5381;
     if ( v11 > 0 )
@@ -229,19 +213,19 @@ void (**gameswf::render::DummyBitmapInfo::ConstructLegacy(
       v1 = (gameswf::render::DummyBitmapInfo::Self *)self;
       v7 = v7 << 9 >> 9;
     }
-    v20 = v7 & 0x7FFFFF | v20 & 0xFF800000;
+    v16_str.flags = v7 & 0x7FFFFF | v16_str.flags & 0xFF800000;
   }
   else
   {
-    v14 = v16;
-    v7 = (int)(v20 << 9) >> 9;
+    v14 = v16_str.tag;
+    v7 = (int)(v16_str.flags << 9) >> 9;
   }
   v8 = v7 & 0x7FFFFF | *((uint32_t *)v1 + 14) & 0xFF800000;
   *((uint32_t *)v1 + 14) = v8;
   *((uint8_t *)v1 + 58) = BYTE2(v8) & 0x7F;
   *((uint8_t *)v1 + 59) = HIBYTE(v8) | 1;
-  if ( v14 == -1 && (v20 & 0x1000000) != 0 )
-    gameswf::free_internal(v19);
+  if ( v14 == -1 && (v16_str.flags & 0x1000000) != 0 )
+    gameswf::free_internal(v16_str.heap);
   *(uint32_t *)v1 = ((uint32_t)(uintptr_t)&off_208EE68);
   return (void (**)(gameswf::render::DummyBitmapInfo::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_208EE68));
 }

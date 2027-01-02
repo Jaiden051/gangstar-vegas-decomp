@@ -98,63 +98,23 @@ unsigned int * gameswf::SceneNode::collectUVs(int a1, uint32_t *a2, glitch::vide
   int v32; // xmm0_4
   int v33;
   uint32_t *v34;
-  typedef gameswf::Point::Self *_g4_t_v35;
-  typedef signed int _g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef unsigned int _g4_t_v39;
-  typedef char *_g4_t_v40;
-  typedef char *_g4_t_v41;
-  typedef int _g4_t_v42;
-  typedef int _g4_t_v43;
-  typedef int _g4_t_v44;
-  typedef glitch::video::SVertexStream::Self *_g4_t_v45;
-  typedef int _g4_t_v46;
-  typedef int _g4_t_v47;
-  typedef signed int _g4_t_v48;
-  typedef unsigned int _g4_t_v49;
-  typedef int _g4_t_v50;
-  typedef uint32_t _g4_t_v51[9];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (0u + sizeof(_g4_t_v35)) > _g4_s0 ? (0u + sizeof(_g4_t_v35)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v36)) > _g4_s1 ? (24u + sizeof(_g4_t_v36)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v37)) > _g4_s2 ? (24u + sizeof(_g4_t_v37)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v38)) > _g4_s3 ? (28u + sizeof(_g4_t_v38)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v39)) > _g4_s4 ? (32u + sizeof(_g4_t_v39)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v40)) > _g4_s5 ? (36u + sizeof(_g4_t_v40)) : _g4_s5,
-    _g4_s7 = (40u + sizeof(_g4_t_v41)) > _g4_s6 ? (40u + sizeof(_g4_t_v41)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v42)) > _g4_s7 ? (44u + sizeof(_g4_t_v42)) : _g4_s7,
-    _g4_s9 = (48u + sizeof(_g4_t_v43)) > _g4_s8 ? (48u + sizeof(_g4_t_v43)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v44)) > _g4_s9 ? (48u + sizeof(_g4_t_v44)) : _g4_s9,
-    _g4_s11 = (52u + sizeof(_g4_t_v45)) > _g4_s10 ? (52u + sizeof(_g4_t_v45)) : _g4_s10,
-    _g4_s12 = (56u + sizeof(_g4_t_v46)) > _g4_s11 ? (56u + sizeof(_g4_t_v46)) : _g4_s11,
-    _g4_s13 = (56u + sizeof(_g4_t_v47)) > _g4_s12 ? (56u + sizeof(_g4_t_v47)) : _g4_s12,
-    _g4_s14 = (60u + sizeof(_g4_t_v48)) > _g4_s13 ? (60u + sizeof(_g4_t_v48)) : _g4_s13,
-    _g4_s15 = (60u + sizeof(_g4_t_v49)) > _g4_s14 ? (60u + sizeof(_g4_t_v49)) : _g4_s14,
-    _g4_s16 = (68u + sizeof(_g4_t_v50)) > _g4_s15 ? (68u + sizeof(_g4_t_v50)) : _g4_s15,
-    _g4_s17 = (72u + sizeof(_g4_t_v51)) > _g4_s16 ? (72u + sizeof(_g4_t_v51)) : _g4_s16
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s17];
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 0u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 24u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 24u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 28u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 32u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 36u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 40u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 44u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 48u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 48u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 52u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 56u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 56u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 60u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 60u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 68u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 72u);
+  signed int v36;
+  int v37;
+  int v38;
+  unsigned int v39;
+  char *v40;
+  char *v41;
+  int v42;
+  int v43;
+  int v44;
+  glitch::video::SVertexStream::Self *v45;
+  int v46;
+  int v47;
+  signed int v48;
+  unsigned int v49;
+  int v50;
+  uint32_t v51[8];
 
-  v51[8] = (uint32_t)(uintptr_t)(&a1);
   v4 = a2;
   v45 = a3;
   v48 = a4;
@@ -250,22 +210,22 @@ unsigned int * gameswf::SceneNode::collectUVs(int a1, uint32_t *a2, glitch::vide
           switch ( *(uint16_t *)(v7 + 46) )
           {
             case 0:
-              gameswf::collect_signed_char_8e8080((gameswf::Self *)v51, (const unsigned int *)(v49 / 3), v7 + 36, v45, v35);
+              gameswf::collect_signed_char_8e8080((gameswf::Self *)v51, (const unsigned int *)(v49 / 3), v7 + 36, v45);
               break;
             case 1:
-              gameswf::collect_unsigned_char_95eae6((gameswf::Self *)v51, (const unsigned int *)(v49 / 3), v7 + 36, v45, v35);
+              gameswf::collect_unsigned_char_95eae6((gameswf::Self *)v51, (const unsigned int *)(v49 / 3), v7 + 36, v45);
               break;
             case 2:
-              gameswf::collect_short_id_68abf2((gameswf::Self *)v51, (const unsigned int *)(v49 / 3), v7 + 36, v45, v35);
+              gameswf::collect_short_id_68abf2((gameswf::Self *)v51, (const unsigned int *)(v49 / 3), v7 + 36, v45);
               break;
             case 3:
-              gameswf::collect_unsigned_short_d0e121((gameswf::Self *)v51, (const unsigned int *)(v49 / 3), v7 + 36, v45, v35);
+              gameswf::collect_unsigned_short_d0e121((gameswf::Self *)v51, (const unsigned int *)(v49 / 3), v7 + 36, v45);
               break;
             case 4:
-              gameswf::collect_int_id_811f7a((gameswf::Self *)v51, (const unsigned int *)(v49 / 3), v7 + 36, v45, v35);
+              gameswf::collect_int_id_811f7a((gameswf::Self *)v51, (const unsigned int *)(v49 / 3), v7 + 36, v45);
               break;
             case 5:
-              gameswf::collect_unsigned_int_3a8354((gameswf::Self *)v51, (const unsigned int *)(v49 / 3), v7 + 36, v45, v35);
+              gameswf::collect_unsigned_int_3a8354((gameswf::Self *)v51, (const unsigned int *)(v49 / 3), v7 + 36, v45);
               break;
             case 6:
               v39 = v49 / 3;
