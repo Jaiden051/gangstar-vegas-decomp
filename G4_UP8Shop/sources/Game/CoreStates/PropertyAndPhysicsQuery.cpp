@@ -1,4 +1,5 @@
 #include "Game/CoreStates/PropertyAndPhysicsQuery.h"
+#include "Core/Memory/GameAllocator.h"
 
 #include "Core/Utils/DecompTypes.h"
 
@@ -149,7 +150,7 @@ void SimpleTypePropertyCoreImpl<int32_t>::ResetToDefault(void *obj) const
 template <>
 Property *SimpleTypePropertyCoreImpl<int32_t>::Clone() const
 {
-    void *mem = Core::Memory::AllocateTracked(0x10u, 0, 0, 1);
+    void *mem = Core::Memory::AllocateTracked(0x10u, ((const char *)(uintptr_t)(0)), 0, (1) != 0);
     auto *dst = ::new (mem) SimpleTypePropertyCoreImpl<int32_t>();
     dst->m_offset = m_offset;
     g4_std::string::assign_str(&dst->m_name, &m_name);
@@ -197,7 +198,7 @@ void SimpleTypePropertyCoreImpl<float>::ResetToDefault(void *obj) const
 template <>
 Property *SimpleTypePropertyCoreImpl<float>::Clone() const
 {
-    void *mem = Core::Memory::AllocateTracked(0x10u, 0, 0, 1);
+    void *mem = Core::Memory::AllocateTracked(0x10u, ((const char *)(uintptr_t)(0)), 0, (1) != 0);
     auto *dst = ::new (mem) SimpleTypePropertyCoreImpl<float>();
     dst->m_offset = m_offset;
     g4_std::string::assign_str(&dst->m_name, &m_name);
@@ -245,7 +246,7 @@ void SimpleTypePropertyCoreImpl<uint32_t>::ResetToDefault(void *obj) const
 template <>
 Property *SimpleTypePropertyCoreImpl<uint32_t>::Clone() const
 {
-    void *mem = Core::Memory::AllocateTracked(0x10u, 0, 0, 1);
+    void *mem = Core::Memory::AllocateTracked(0x10u, ((const char *)(uintptr_t)(0)), 0, (1) != 0);
     auto *dst = ::new (mem) SimpleTypePropertyCoreImpl<uint32_t>();
     dst->m_offset = m_offset;
     g4_std::string::assign_str(&dst->m_name, &m_name);
@@ -293,7 +294,7 @@ void SimpleTypePropertyCoreImpl<bool>::ResetToDefault(void *obj) const
 template <>
 Property *SimpleTypePropertyCoreImpl<bool>::Clone() const
 {
-    void *mem = Core::Memory::AllocateTracked(0x10u, 0, 0, 1);
+    void *mem = Core::Memory::AllocateTracked(0x10u, ((const char *)(uintptr_t)(0)), 0, (1) != 0);
     auto *dst = ::new (mem) SimpleTypePropertyCoreImpl<bool>();
     dst->m_offset = m_offset;
     g4_std::string::assign_str(&dst->m_name, &m_name);
@@ -341,7 +342,7 @@ void SimpleTypePropertyCoreImpl<G4CowStringSlot>::ResetToDefault(void *obj) cons
 template <>
 Property *SimpleTypePropertyCoreImpl<G4CowStringSlot>::Clone() const
 {
-    void *mem = Core::Memory::AllocateTracked(0x10u, 0, 0, 1);
+    void *mem = Core::Memory::AllocateTracked(0x10u, ((const char *)(uintptr_t)(0)), 0, (1) != 0);
     auto *dst = ::new (mem) SimpleTypePropertyCoreImpl<G4CowStringSlot>();
     dst->m_offset = m_offset;
     g4_std::string::assign_str(&dst->m_name, &m_name);
@@ -389,7 +390,7 @@ void SimpleTypePropertyCoreImpl<G4PropColor>::ResetToDefault(void *obj) const
 template <>
 Property *SimpleTypePropertyCoreImpl<G4PropColor>::Clone() const
 {
-    void *mem = Core::Memory::AllocateTracked(0x10u, 0, 0, 1);
+    void *mem = Core::Memory::AllocateTracked(0x10u, ((const char *)(uintptr_t)(0)), 0, (1) != 0);
     auto *dst = ::new (mem) SimpleTypePropertyCoreImpl<G4PropColor>();
     dst->m_offset = m_offset;
     g4_std::string::assign_str(&dst->m_name, &m_name);
@@ -437,7 +438,7 @@ void SimpleTypePropertyCoreImpl<G4PropVec3>::ResetToDefault(void *obj) const
 template <>
 Property *SimpleTypePropertyCoreImpl<G4PropVec3>::Clone() const
 {
-    void *mem = Core::Memory::AllocateTracked(0x18u, 0, 0, 1);
+    void *mem = Core::Memory::AllocateTracked(0x18u, ((const char *)(uintptr_t)(0)), 0, (1) != 0);
     auto *dst = ::new (mem) SimpleTypePropertyCoreImpl<G4PropVec3>();
     dst->m_offset = m_offset;
     g4_std::string::assign_str(&dst->m_name, &m_name);
@@ -485,7 +486,7 @@ void SimpleTypePropertyCoreImpl<G4PropIntVec>::ResetToDefault(void *obj) const
 template <>
 Property *SimpleTypePropertyCoreImpl<G4PropIntVec>::Clone() const
 {
-    void *mem = Core::Memory::AllocateTracked(0x18u, 0, 0, 1);
+    void *mem = Core::Memory::AllocateTracked(0x18u, ((const char *)(uintptr_t)(0)), 0, (1) != 0);
     auto *dst = ::new (mem) SimpleTypePropertyCoreImpl<G4PropIntVec>();
     dst->m_offset = m_offset;
     g4_std::string::assign_str(&dst->m_name, &m_name);
@@ -494,7 +495,7 @@ Property *SimpleTypePropertyCoreImpl<G4PropIntVec>::Clone() const
     const uint32_t count = static_cast<uint32_t>(srcEnd - srcBegin);
     if (count != 0) {
         const uint32_t byteSize = count * 4u;
-        uint32_t *buf = static_cast<uint32_t *>(Core::Memory::AllocateTracked(byteSize, 0, 0, 1));
+        uint32_t *buf = static_cast<uint32_t *>(Core::Memory::AllocateTracked(byteSize, ((const char *)(uintptr_t)(0)), 0, (1) != 0));
         if (buf != nullptr) {
             std::memcpy(buf, srcBegin, byteSize);
         }
@@ -545,7 +546,7 @@ void SimpleTypePropertyCoreImpl<G4PropGlitchQuat>::ResetToDefault(void *obj) con
 template <>
 Property *SimpleTypePropertyCoreImpl<G4PropGlitchQuat>::Clone() const
 {
-    void *mem = Core::Memory::AllocateTracked(0x1Cu, 0, 0, 1);
+    void *mem = Core::Memory::AllocateTracked(0x1Cu, ((const char *)(uintptr_t)(0)), 0, (1) != 0);
     auto *dst = ::new (mem) SimpleTypePropertyCoreImpl<G4PropGlitchQuat>();
     dst->m_offset = m_offset;
     g4_std::string::assign_str(&dst->m_name, &m_name);
@@ -593,7 +594,7 @@ void SimpleTypePropertyCoreImpl<G4PropGlitchVec3>::ResetToDefault(void *obj) con
 template <>
 Property *SimpleTypePropertyCoreImpl<G4PropGlitchVec3>::Clone() const
 {
-    void *mem = Core::Memory::AllocateTracked(0x18u, 0, 0, 1);
+    void *mem = Core::Memory::AllocateTracked(0x18u, ((const char *)(uintptr_t)(0)), 0, (1) != 0);
     auto *dst = ::new (mem) SimpleTypePropertyCoreImpl<G4PropGlitchVec3>();
     dst->m_offset = m_offset;
     g4_std::string::assign_str(&dst->m_name, &m_name);
@@ -641,7 +642,7 @@ void SimpleTypePropertyCoreImpl<G4PropStrVec>::ResetToDefault(void *obj) const
 template <>
 Property *SimpleTypePropertyCoreImpl<G4PropStrVec>::Clone() const
 {
-    void *mem = Core::Memory::AllocateTracked(0x18u, 0, 0, 1);
+    void *mem = Core::Memory::AllocateTracked(0x18u, ((const char *)(uintptr_t)(0)), 0, (1) != 0);
     auto *dst = ::new (mem) SimpleTypePropertyCoreImpl<G4PropStrVec>();
     dst->m_offset = m_offset;
     g4_std::string::assign_str(&dst->m_name, &m_name);
@@ -742,7 +743,7 @@ void SimpleTypeProperty<G4CowStringSlot>::FromVariant(void *obj, const void *val
 // 0x5e9130
 Property *SimpleTypeProperty<G4CowStringSlot>::Clone() const
 {
-    void *mem = Core::Memory::AllocateTracked(0x14u, 0, 0, 1);
+    void *mem = Core::Memory::AllocateTracked(0x14u, ((const char *)(uintptr_t)(0)), 0, (1) != 0);
     auto *dst = ::new (mem) SimpleTypeProperty<G4CowStringSlot>();
     dst->m_offset = m_offset;
     g4_std::string::assign_str(&dst->m_name, &m_name);

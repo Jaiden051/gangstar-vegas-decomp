@@ -13586,7 +13586,7 @@ LABEL_41:
 // ----------------------------------------------------------------------------
 int sub_4EBC30(size_t a1, char a2)
 {
-  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, 0, 0, a2);
+  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, ((const char *)(uintptr_t)(0)), 0, (a2) != 0);
 }
 
 // ----------------------------------------------------------------------------
@@ -13595,7 +13595,7 @@ int sub_4EBC30(size_t a1, char a2)
 // ----------------------------------------------------------------------------
 int sub_4EBC70(int a1)
 {
-  sub_5240B0((int *)(uintptr_t)a1);
+  Core::Memory::FreeTracked(((void *)(uintptr_t)((int *)(uintptr_t)a1)));
   return 0;
 }
 
@@ -13605,7 +13605,7 @@ int sub_4EBC70(int a1)
 // ----------------------------------------------------------------------------
 int sub_4EBCA0(int a1)
 {
-  sub_5240B0((int *)(uintptr_t)a1);
+  Core::Memory::FreeTracked(((void *)(uintptr_t)((int *)(uintptr_t)a1)));
   return 0;
 }
 
@@ -13615,7 +13615,7 @@ int sub_4EBCA0(int a1)
 // ----------------------------------------------------------------------------
 int sub_4EBCD0(size_t a1)
 {
-  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, 0, 0, 1);
+  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, ((const char *)(uintptr_t)(0)), 0, (1) != 0);
 }
 
 // ----------------------------------------------------------------------------
@@ -13627,7 +13627,7 @@ void * sub_4EBD10(size_t n, int a2)
   void *s;
   void *v3;
 
-  s = (void *)Core::Memory::AllocateTracked(n, 0, 0, 1);
+  s = (void *)Core::Memory::AllocateTracked(n, ((const char *)(uintptr_t)(0)), 0, (1) != 0);
   v3 = s;
   if ( a2 == 1 )
     memset(s, 0, n);
@@ -13640,7 +13640,7 @@ void * sub_4EBD10(size_t n, int a2)
 // ----------------------------------------------------------------------------
 int sub_4EBD90(int a1)
 {
-  sub_5240B0((int *)(uintptr_t)a1);
+  Core::Memory::FreeTracked(((void *)(uintptr_t)((int *)(uintptr_t)a1)));
   return 0;
 }
 
@@ -13650,7 +13650,7 @@ int sub_4EBD90(int a1)
 // ----------------------------------------------------------------------------
 int sub_4EBDC0(size_t a1)
 {
-  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, 0, 0, 1);
+  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, ((const char *)(uintptr_t)(0)), 0, (1) != 0);
 }
 
 // ----------------------------------------------------------------------------
@@ -13659,7 +13659,7 @@ int sub_4EBDC0(size_t a1)
 // ----------------------------------------------------------------------------
 int sub_4EBE00(size_t a1, int a2, int a3, int a4, int a5)
 {
-  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, a4, a5, 1);
+  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, ((const char *)(uintptr_t)(a4)), a5, (1) != 0);
 }
 
 // ----------------------------------------------------------------------------
@@ -13668,7 +13668,7 @@ int sub_4EBE00(size_t a1, int a2, int a3, int a4, int a5)
 // ----------------------------------------------------------------------------
 int gll_operator_delete_arr(int a1)
 {
-  sub_5240B0((int *)(uintptr_t)a1);
+  Core::Memory::FreeTracked(((void *)(uintptr_t)((int *)(uintptr_t)a1)));
   return 0;
 }
 
@@ -13678,7 +13678,7 @@ int gll_operator_delete_arr(int a1)
 // ----------------------------------------------------------------------------
 int sub_4EBE70(size_t a1, int a2, int a3, int a4, int a5)
 {
-  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, a3, a5, 1);
+  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, ((const char *)(uintptr_t)(a3)), a5, (1) != 0);
 }
 
 // ----------------------------------------------------------------------------
@@ -13696,7 +13696,7 @@ void * sub_4EBEB0(void *ptr, size_t size)
 // ----------------------------------------------------------------------------
 int sub_4EBEE0(int a1)
 {
-  sub_5240B0((int *)(uintptr_t)a1);
+  Core::Memory::FreeTracked(((void *)(uintptr_t)((int *)(uintptr_t)a1)));
   return 0;
 }
 
@@ -13706,7 +13706,7 @@ int sub_4EBEE0(int a1)
 // ----------------------------------------------------------------------------
 int sub_4EBF10(size_t a1)
 {
-  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, 0, 0, 1);
+  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, ((const char *)(uintptr_t)(0)), 0, (1) != 0);
 }
 
 // ----------------------------------------------------------------------------
@@ -13715,7 +13715,7 @@ int sub_4EBF10(size_t a1)
 // ----------------------------------------------------------------------------
 int sub_4EBF50(size_t a1, int a2, int a3, int a4)
 {
-  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, a3, a4, 1);
+  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, ((const char *)(uintptr_t)(a3)), a4, (1) != 0);
 }
 
 // ----------------------------------------------------------------------------
@@ -13724,7 +13724,7 @@ int sub_4EBF50(size_t a1, int a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 int sub_4EBF90(int a1)
 {
-  sub_5240B0((int *)(uintptr_t)a1);
+  Core::Memory::FreeTracked(((void *)(uintptr_t)((int *)(uintptr_t)a1)));
   return 0;
 }
 
@@ -13752,7 +13752,7 @@ void sub_4EBFF0(void *ptr)
 // ----------------------------------------------------------------------------
 int sub_4EC020(size_t a1, int a2, int a3, int a4)
 {
-  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, a2, a4, 1);
+  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, ((const char *)(uintptr_t)(a2)), a4, (1) != 0);
 }
 
 // ----------------------------------------------------------------------------
@@ -13761,7 +13761,7 @@ int sub_4EC020(size_t a1, int a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 int sub_4EC060(size_t a1)
 {
-  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, 0, 0, 1);
+  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, ((const char *)(uintptr_t)(0)), 0, (1) != 0);
 }
 
 // ----------------------------------------------------------------------------
@@ -13770,7 +13770,7 @@ int sub_4EC060(size_t a1)
 // ----------------------------------------------------------------------------
 int sub_4EC0A0(size_t a1, int a2, int a3, int a4, int a5)
 {
-  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, a3, a5, 1);
+  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, ((const char *)(uintptr_t)(a3)), a5, (1) != 0);
 }
 
 // ----------------------------------------------------------------------------
@@ -13779,7 +13779,7 @@ int sub_4EC0A0(size_t a1, int a2, int a3, int a4, int a5)
 // ----------------------------------------------------------------------------
 int sub_4EC0E0(size_t a1)
 {
-  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, 0, 0, 1);
+  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, ((const char *)(uintptr_t)(0)), 0, (1) != 0);
 }
 
 // ----------------------------------------------------------------------------
@@ -13788,7 +13788,7 @@ int sub_4EC0E0(size_t a1)
 // ----------------------------------------------------------------------------
 int sub_4EC120(int a1)
 {
-  sub_5240B0((int *)(uintptr_t)a1);
+  Core::Memory::FreeTracked(((void *)(uintptr_t)((int *)(uintptr_t)a1)));
   return 0;
 }
 
@@ -13798,7 +13798,7 @@ int sub_4EC120(int a1)
 // ----------------------------------------------------------------------------
 int sub_4EC150(size_t a1)
 {
-  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, 0, 0, 1);
+  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, ((const char *)(uintptr_t)(0)), 0, (1) != 0);
 }
 
 // ----------------------------------------------------------------------------
@@ -13807,7 +13807,7 @@ int sub_4EC150(size_t a1)
 // ----------------------------------------------------------------------------
 int sub_4EC190(int a1)
 {
-  sub_5240B0((int *)(uintptr_t)a1);
+  Core::Memory::FreeTracked(((void *)(uintptr_t)((int *)(uintptr_t)a1)));
   return 0;
 }
 

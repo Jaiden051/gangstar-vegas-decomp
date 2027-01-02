@@ -1,6 +1,7 @@
 ﻿#include "Game/CoreStates/Wave30GlfSubclasses.h"
 
 #include "Core/Utils/DecompTypes.h"
+#include "Core/Memory/GameAllocator.h"
 #include "GlfLegacyDecls.h"
 #include "GlitchCoreLegacyDecls.h"
 #include "gameswf/GameSwfLegacyDecls.h"
@@ -430,7 +431,7 @@ Application::~Application() {
         void *node = *reinterpret_cast<void **>(head);
         while (node != head) {
             void *next = *reinterpret_cast<void **>(node);
-            sub_5240B0(reinterpret_cast<int *>(node));
+            Core::Memory::FreeTracked(((void *)(uintptr_t)(reinterpret_cast<int *>(node))));
             node = next;
         }
         reinterpret_cast<void **>(head)[0] = head;

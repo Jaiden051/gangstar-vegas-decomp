@@ -1,3 +1,4 @@
+#include "Core/Memory/MmapFile.h"
 #include "Core/Utils/DecompTypes.h"
 #include <cstdio>
 #include <cstring>
@@ -11,8 +12,9 @@ extern "C" void g4r_524680(void);
 // Function: sub_524220  (binary VA: 0x524220)
 // Original: sub_524220
 // ----------------------------------------------------------------------------
-uint32_t * sub_524220(uint32_t *a1)
+Core::Memory::MmapFile::MmapFile()
 {
+  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
   int v2;
 
   *a1 = 0;
@@ -21,15 +23,15 @@ uint32_t * sub_524220(uint32_t *a1)
   a1[2] = 0;
   a1[3] = 0;
   a1[4] = v2;
-  return a1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_524260  (binary VA: 0x524260)
 // Original: sub_524260
 // ----------------------------------------------------------------------------
-int sub_524260(int a1)
+void Core::Memory::MmapFile::Close()
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   int result;
 
   if ( *(uint32_t *)(a1 + 20) != 0 )
@@ -38,15 +40,16 @@ int sub_524260(int a1)
     result = fclose(*(FILE **)(a1 + 20));
     *(uint32_t *)(a1 + 20) = 0;
   }
-  return result;
+  
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5242C0  (binary VA: 0x5242c0)
 // Original: sub_5242C0
 // ----------------------------------------------------------------------------
-int sub_5242C0(int a1)
+Core::Memory::MmapFile::~MmapFile()
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   int result;
 
   result = *(uint32_t *)(a1 + 20);
@@ -56,15 +59,16 @@ int sub_5242C0(int a1)
     result = fclose(*(FILE **)(a1 + 20));
     *(uint32_t *)(a1 + 20) = 0;
   }
-  return result;
+  
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_524320  (binary VA: 0x524320)
 // Original: sub_524320
 // ----------------------------------------------------------------------------
-int sub_524320(int a1, int a2, int a3)
+int Core::Memory::MmapFile::SyncRange(uint32_t a2, uint32_t a3)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   size_t len;
 
   len = 0;
@@ -77,8 +81,9 @@ int sub_524320(int a1, int a2, int a3)
 // Function: sub_524380  (binary VA: 0x524380)
 // Original: sub_524380
 // ----------------------------------------------------------------------------
-int sub_524380(int a1)
+int Core::Memory::MmapFile::SyncAll()
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   size_t len;
   int v2;
 
@@ -93,35 +98,36 @@ int sub_524380(int a1)
 // Function: sub_5243E0  (binary VA: 0x5243e0)
 // Original: sub_5243E0
 // ----------------------------------------------------------------------------
-int sub_5243E0(int a1, int a2, const char *length, int a4)
+bool Core::Memory::MmapFile::OpenBackingFile(const char *relPath, int32_t length, int32_t openExisting)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_5243e0)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)length, (uint32_t)a4);
+  return reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_5243e0)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(relPath)), static_cast<uint32_t>(length), static_cast<uint32_t>(openExisting)) != 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_524570  (binary VA: 0x524570)
 // Original: sub_524570
 // ----------------------------------------------------------------------------
-int sub_524570(uint32_t *a1, int a2, const char *length, int a4)
+bool Core::Memory::MmapFile::Open(const char *a2, int32_t length, int32_t a4)
 {
+  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
   void *v5;
   int v6;
 
-  if ( (uint8_t)sub_5243E0((int)(uintptr_t)(a1), a2, length, a4) == 0 )
+  if ( !OpenBackingFile(a2, length, a4) )
     return 0;
   v5 = mmap(nullptr, a1[3], 3, 1, fileno((FILE *)(uintptr_t)a1[5]), 0);
   a1[2] = (uint32_t)(uintptr_t)(v5);
   printf("create mmap handle 0x%08x\n", v5);
-  LOBYTE(v6) = a1[2] != 0;
-  return v6;
+  return a1[2] != 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_524620  (binary VA: 0x524620)
 // Original: sub_524620
 // ----------------------------------------------------------------------------
-int sub_524620(uint32_t *a1, void *src, size_t n)
+bool Core::Memory::MmapFile::Write(const void *src, size_t n)
 {
+  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
   int result;
 
   result = 0;
@@ -138,17 +144,18 @@ int sub_524620(uint32_t *a1, void *src, size_t n)
 // Function: sub_524680  (binary VA: 0x524680)
 // Original: sub_524680
 // ----------------------------------------------------------------------------
-int sub_524680(int *a1, int a2)
+bool Core::Memory::MmapFile::WriteRecord(const void *record)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_524680)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
+  return reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_524680)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(record))) != 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_524750  (binary VA: 0x524750)
 // Original: sub_524750
 // ----------------------------------------------------------------------------
-int sub_524750(uint32_t *a1, void *dest, size_t n)
+bool Core::Memory::MmapFile::Read(void *dest, size_t n)
 {
+  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
   int result;
   int v4;
 
@@ -167,8 +174,10 @@ int sub_524750(uint32_t *a1, void *dest, size_t n)
 // Function: sub_5247B0  (binary VA: 0x5247b0)
 // Original: sub_5247B0
 // ----------------------------------------------------------------------------
-int sub_5247B0(uint32_t *a1, int a2)
+bool Core::Memory::MmapFile::ReadRecord(void *record)
 {
+  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
+  int a2 = static_cast<int>(reinterpret_cast<uintptr_t>(record));
   int result;
   int v3;
   int v4;
@@ -234,8 +243,9 @@ int sub_5247B0(uint32_t *a1, int a2)
 // Function: sub_5248D0  (binary VA: 0x5248d0)
 // Original: sub_5248D0
 // ----------------------------------------------------------------------------
-int sub_5248D0(uint32_t *a1, void *dest, size_t n)
+bool Core::Memory::MmapFile::Peek(void *dest, size_t n)
 {
+  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
   int result;
   int v4;
 
@@ -253,8 +263,9 @@ int sub_5248D0(uint32_t *a1, void *dest, size_t n)
 // Function: sub_524950  (binary VA: 0x524950)
 // Original: sub_524950
 // ----------------------------------------------------------------------------
-int sub_524950(int a1)
+void Core::Memory::MmapReadOnlyFile::Close()
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   int result;
 
   result = *(uint32_t *)(a1 + 8);
@@ -264,24 +275,25 @@ int sub_524950(int a1)
     result = fclose(*(FILE **)(a1 + 8));
     *(uint32_t *)(a1 + 8) = 0;
   }
-  return result;
+  
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5249B0  (binary VA: 0x5249b0)
 // Original: sub_5249B0
 // ----------------------------------------------------------------------------
-int sub_5249B0(int a1, int a2)
+bool Core::Memory::MmapReadOnlyFile::OpenBackingFile(const char *relPath)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_5249b0)((uint32_t)a1, (uint32_t)a2);
+  return reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_5249b0)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(relPath))) != 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_524D30  (binary VA: 0x524d30)
 // Original: sub_524D30
 // ----------------------------------------------------------------------------
-int sub_524D30(int a1)
+Core::Memory::MmapReadOnlyFile::~MmapReadOnlyFile()
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   int result;
 
   result = *(uint32_t *)(a1 + 8);
@@ -291,6 +303,6 @@ int sub_524D30(int a1)
     result = fclose(*(FILE **)(a1 + 8));
     *(uint32_t *)(a1 + 8) = 0;
   }
-  return result;
+  
 }
 

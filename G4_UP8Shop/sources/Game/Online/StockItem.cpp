@@ -1,4 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
+#include <new>
+#include "Core/Utils/G4SecureInt32.h"
+#include "Core/Memory/GameAllocator.h"
 #include "Game/Online/StockItem.h"
 
 #include <cstddef>
@@ -26,7 +29,7 @@ StockItem::~StockItem()
 {
     sub_5F76C0(reinterpret_cast<uint32_t *>(&m_resourceHandle), 0);
     if (m_ownedData94 != nullptr)
-        sub_5240B0(reinterpret_cast<int *>(m_ownedData94));
+        Core::Memory::FreeTracked(((void *)(uintptr_t)(reinterpret_cast<int *>(m_ownedData94))));
     if (m_ownedData88 != nullptr)
         opDelete(static_cast<uint32_t *>(m_ownedData88));
     g4_std::string::Destroy(&m_itemDescStr78);
@@ -75,20 +78,20 @@ void StockItem::VerifyLayout()
 ItemWithQuantity::ItemWithQuantity(int32_t itemIdx)
     : StockItem(itemIdx, false)
 {
-    sub_BDECE0(reinterpret_cast<uint32_t *>(&m_quantity), 0);
+    (new (((void *)(uintptr_t)(reinterpret_cast<uint32_t *>(&m_quantity)))) G4SecureInt32(0));
 }
 
 ItemWithQuantity::~ItemWithQuantity() = default;
 
 int32_t ItemWithQuantity::GetQty() const
 {
-    sub_BDED60(const_cast<int32_t *>(&m_quantity.m_value));
-    return sub_BDEDA0(&m_quantity);
+    ((const G4SecureInt32 *)(uintptr_t)(const_cast<int32_t *>(&m_quantity.m_value)))->VerifyAndRepair();
+    return ((const G4SecureInt32 *)(uintptr_t)(&m_quantity))->GetRawValue();
 }
 
 void ItemWithQuantity::SetQty(int32_t qty)
 {
-    sub_BDECE0(reinterpret_cast<uint32_t *>(&m_quantity), qty);
+    (new (((void *)(uintptr_t)(reinterpret_cast<uint32_t *>(&m_quantity)))) G4SecureInt32(qty));
 }
 
 void ItemWithQuantity::VerifyLayout()
@@ -110,7 +113,7 @@ VehicleItem::VehicleItem(int32_t itemIdx)
       m_vehicleFlagE8(false)
 {
     const uintptr_t row = static_cast<uintptr_t>(dword_20D7E90) + 276u * static_cast<uint32_t>(itemIdx);
-    sub_BDECE0(reinterpret_cast<uint32_t *>(&m_vehicleParamD8), *reinterpret_cast<const int32_t *>(row + 68u));
+    (new (((void *)(uintptr_t)(reinterpret_cast<uint32_t *>(&m_vehicleParamD8)))) G4SecureInt32(*reinterpret_cast<const int32_t *>(row + 68u)));
     m_vehicleFieldE0 = *reinterpret_cast<const int32_t *>(row + 112u);
     const uint32_t groupIdx = *reinterpret_cast<const uint32_t *>(row + 196u);
     m_vehicleFieldE4 = *reinterpret_cast<const int32_t *>(
@@ -232,7 +235,7 @@ WeaponItem::WeaponItem(int32_t itemIdx)
       m_weaponFieldEC(-1)
 {
     const uintptr_t row = static_cast<uintptr_t>(dword_20D7E90) + 276u * static_cast<uint32_t>(itemIdx);
-    sub_BDECE0(reinterpret_cast<uint32_t *>(&m_ammoCount), *reinterpret_cast<const int32_t *>(row + 36u));
+    (new (((void *)(uintptr_t)(reinterpret_cast<uint32_t *>(&m_ammoCount)))) G4SecureInt32(*reinterpret_cast<const int32_t *>(row + 36u)));
 
     if (byte_20D5130 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5130)) != 0)
     {

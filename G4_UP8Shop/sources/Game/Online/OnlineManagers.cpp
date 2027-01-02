@@ -207,15 +207,29 @@ namespace socialNetwork {
 
 void SocialNetworkManager::VerifyLayout()
 {
+    static_assert(sizeof(SNLink) == 0x1c, "SNLink size mismatch");
+    static_assert(alignof(SNLink) == 4, "SNLink align mismatch");
+    static_assert(offsetof(SNLink, m_snsTypeFlag) == 0x04, "SNLink::m_snsTypeFlag");
+    static_assert(offsetof(SNLink, m_isPrimary) == 0x09, "SNLink::m_isPrimary");
+    static_assert(offsetof(SNLink, m_isSecondary) == 0x0a, "SNLink::m_isSecondary");
+    static_assert(offsetof(SNLink, m_userId) == 0x0c, "SNLink::m_userId");
+    static_assert(offsetof(SNLink, m_accessToken) == 0x10, "SNLink::m_accessToken");
     static_assert(sizeof(SocialNetworkManager) == 0x220, "SocialNetworkManager size mismatch");
     static_assert(alignof(SocialNetworkManager) == 4, "SocialNetworkManager align mismatch");
     static_assert(offsetof(SocialNetworkManager, m_fbAnswersFilename) == 0x08, "SocialNetworkManager::m_fbAnswersFilename");
     static_assert(offsetof(SocialNetworkManager, m_snsLinks) == 0x10, "SocialNetworkManager::m_snsLinks");
     static_assert(offsetof(SocialNetworkManager, m_deque70) == 0x70, "SocialNetworkManager::m_deque70");
+    static_assert(offsetof(SocialNetworkManager, m_runningState) == 0xa8, "SocialNetworkManager::m_runningState");
     static_assert(offsetof(SocialNetworkManager, m_mutexAC) == 0xac, "SocialNetworkManager::m_mutexAC");
+    static_assert(offsetof(SocialNetworkManager, m_fbFirstLoginNotified) == 0xc4, "SocialNetworkManager::m_fbFirstLoginNotified");
+    static_assert(offsetof(SocialNetworkManager, m_relinkSnsType) == 0xec, "SocialNetworkManager::m_relinkSnsType");
     static_assert(offsetof(SocialNetworkManager, m_publicDataKey) == 0x114, "SocialNetworkManager::m_publicDataKey");
-    static_assert(offsetof(SocialNetworkManager, m_deque140) == 0x140, "SocialNetworkManager::m_deque140");
+    static_assert(offsetof(SocialNetworkManager, m_stateHistoryDeque) == 0x140, "SocialNetworkManager::m_stateHistoryDeque");
+    static_assert(offsetof(SocialNetworkManager, m_hasPublishPermission) == 0x174, "SocialNetworkManager::m_hasPublishPermission");
+    static_assert(offsetof(SocialNetworkManager, m_publishPermissionStatus) == 0x194, "SocialNetworkManager::m_publishPermissionStatus");
+    static_assert(offsetof(SocialNetworkManager, m_readPermissionStatus) == 0x198, "SocialNetworkManager::m_readPermissionStatus");
     static_assert(offsetof(SocialNetworkManager, m_avatarMap19C) == 0x19c, "SocialNetworkManager::m_avatarMap19C");
+    static_assert(offsetof(SocialNetworkManager, m_savedRunningState) == 0x204, "SocialNetworkManager::m_savedRunningState");
     static_assert(offsetof(SocialNetworkManager, m_avatarMap208) == 0x208, "SocialNetworkManager::m_avatarMap208");
 }
 

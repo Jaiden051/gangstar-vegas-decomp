@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Core/Memory/GameAllocator.h"
 #include "GlitchVideoLegacyDecls.h"
 #include "Game/Rendering/VFXAndRenderEffects.h"
 
@@ -249,7 +250,7 @@ void curveSetKey(G4RbTreeRaw &tree, float t, const T &val)
     }
 
     auto *node = static_cast<CurveRbNode<T> *>(
-        Core::Memory::AllocateTracked(sizeof(CurveRbNode<T>), 0, 0, 0));
+        Core::Memory::AllocateTracked(sizeof(CurveRbNode<T>), ((const char *)(uintptr_t)(0)), 0, (0) != 0));
     node->key = t;
     node->value = val;
     rbTreeInsertAndRebalance(insertLeft, node, parent, header);

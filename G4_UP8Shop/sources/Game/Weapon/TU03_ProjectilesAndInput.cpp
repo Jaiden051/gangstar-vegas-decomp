@@ -1,4 +1,5 @@
 #include "Game/CoreStates/PropertyAndPhysicsQuery.h"
+#include "Core/Utils/G4SecureInt32.h"
 #include "Game/CoreStates/Wave24GameManagerDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Character/WantedLevelManager.h"
@@ -6015,7 +6016,7 @@ int sub_5B18C0(int a1)
 // ----------------------------------------------------------------------------
 int sub_5B18D0(int a1)
 {
-  return ((sub_BDED60(a1 + 540)), (int)0);
+  return ((((const G4SecureInt32 *)(uintptr_t)(a1 + 540))->VerifyAndRepair()), (int)0);
 }
 
 // ----------------------------------------------------------------------------
@@ -6024,7 +6025,7 @@ int sub_5B18D0(int a1)
 // ----------------------------------------------------------------------------
 int sub_5B1900(int a1)
 {
-  return sub_BDEDA0(a1 + 540);
+  return ((const G4SecureInt32 *)(uintptr_t)(a1 + 540))->GetRawValue();
 }
 
 // ----------------------------------------------------------------------------
@@ -6045,9 +6046,9 @@ int sub_5B1960(int a1, int a2)
   int (*v2)(uint32_t, int);
   int v3;
 
-  sub_BDEE30(a1 + 540, a2);
+  (&(((G4SecureInt32 *)(uintptr_t)(a1 + 540))->operator=(a2)));
   v2 = *(int (**)(uint32_t, int))(**(uint32_t **)(a1 + 844) + 56);
-  v3 = sub_BDED20(a1 + 540);
+  v3 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 540))->GetValue();
   return v2(*(uint32_t *)(a1 + 844), v3);
 }
 
@@ -6451,7 +6452,7 @@ int sub_5B22C0(int a1)
   int v1;
   float v3;
 
-  v1 = sub_BDEDA0(a1 + 524);
+  v1 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 524))->GetRawValue();
   v3 = sub_5B1C90(a1, 5);
   return (int)((float)((float)v1 * v3) + 0.5);
 }
@@ -6466,8 +6467,8 @@ int sub_5B2340(int a1)
   float v3;
 
   if ( *(uint32_t *)(a1 + 496) == 0 )
-    return sub_BDEDA0(a1 + 504);
-  v2 = sub_BDEDA0(a1 + 504);
+    return ((const G4SecureInt32 *)(uintptr_t)(a1 + 504))->GetRawValue();
+  v2 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 504))->GetRawValue();
   v3 = sub_5B1C90(a1, 4);
   return (int)((float)((float)v2 * v3) + 0.5);
 }
@@ -6611,20 +6612,20 @@ int sub_5B2500(const void *a1_ptr)
   int32_t scaledClipSize;
   if ( weapon->m_weaponInfoID != 0 )
   {
-    const int32_t baseClipSize = sub_BDEDA0(clipSizePtr);
+    const int32_t baseClipSize = ((const G4SecureInt32 *)(uintptr_t)(clipSizePtr))->GetRawValue();
     const float clipSizeScale = static_cast<float>(
         sub_5B1C90(static_cast<int>(reinterpret_cast<uintptr_t>(weapon)), 4));
     scaledClipSize = static_cast<int32_t>(static_cast<float>(baseClipSize) * clipSizeScale + 0.5);
   }
   else
   {
-    scaledClipSize = sub_BDEDA0(clipSizePtr);
+    scaledClipSize = ((const G4SecureInt32 *)(uintptr_t)(clipSizePtr))->GetRawValue();
   }
-  sub_BDEE30(&weapon->m_clip, scaledClipSize);
-  if ( sub_BDEF50(&weapon->m_maxNumClip, 0) )
+  (&(((G4SecureInt32 *)(uintptr_t)(&weapon->m_clip))->operator=(scaledClipSize)));
+  if ( (((const G4SecureInt32 *)(uintptr_t)(&weapon->m_maxNumClip))->operator>(0)) )
   {
-    const int32_t totalMaxAmmo = sub_BDF100(&weapon->m_clip, &weapon->m_maxNumClip);
-    sub_BDEE30(&weapon->m_maxAmmo, totalMaxAmmo);
+    const int32_t totalMaxAmmo = (((const G4SecureInt32 *)(uintptr_t)(&weapon->m_clip))->operator*(*((const G4SecureInt32 *)(uintptr_t)(&weapon->m_maxNumClip))));
+    (&(((G4SecureInt32 *)(uintptr_t)(&weapon->m_maxAmmo))->operator=(totalMaxAmmo)));
   }
   const int32_t pellets = weapon->m_pellets;
   const float coneZoomTime = weapon->m_coneZoomTime;
@@ -6685,14 +6686,14 @@ int sub_5B2B10(int a1, int a2)
     if ( *(uint32_t *)(a1 + 496) == 0 )
     {
 LABEL_8:
-      v5 = sub_BDEDA0(v11);
+      v5 = ((const G4SecureInt32 *)(uintptr_t)(v11))->GetRawValue();
 LABEL_9:
       v2 = a1 + 540;
-      sub_BDEE30(a1 + 540, v5);
+      (&(((G4SecureInt32 *)(uintptr_t)(a1 + 540))->operator=(v5)));
       goto LABEL_3;
     }
 LABEL_16:
-    v10 = sub_BDEDA0(v11);
+    v10 = ((const G4SecureInt32 *)(uintptr_t)(v11))->GetRawValue();
     v13 = sub_5B1C90(a1, 4);
     v5 = (int)((float)((float)v10 * v13) + 0.5);
     goto LABEL_9;
@@ -6700,26 +6701,26 @@ LABEL_16:
   v12 = a1 + 504;
   if ( *(uint32_t *)(a1 + 496) != 0 )
   {
-    v18 = sub_BDEDA0(v12);
+    v18 = ((const G4SecureInt32 *)(uintptr_t)(v12))->GetRawValue();
     v14 = sub_5B1C90(a1, 4);
     v7 = v15;
     v6 = (int)((float)((float)v18 * v14) + 0.5);
   }
   else
   {
-    v6 = sub_BDEDA0(v12);
+    v6 = ((const G4SecureInt32 *)(uintptr_t)(v12))->GetRawValue();
     v7 = v15;
   }
   v16 = v7;
-  v8 = sub_BDF400(v6, a1 + 540);
+  v8 = ((v6) - (*((const G4SecureInt32 *)(uintptr_t)(a1 + 540))));
   v9 = v16;
   if ( v8 <= v16 )
     v9 = v8;
   v17 = v9;
-  sub_BDEDB0(a1 + 540, v9);
+  (&(((G4SecureInt32 *)(uintptr_t)(a1 + 540))->operator+=(v9)));
   sub_8ED440(a2, a1, -v17);
 LABEL_3:
-  result = sub_BDED20(v2);
+  result = ((const G4SecureInt32 *)(uintptr_t)(v2))->GetValue();
   if ( result != 0 )
     return (*(int (**)(uint32_t, int, uint32_t))(**(uint32_t **)(a1 + 844) + 44))(*(uint32_t *)(a1 + 844), 2, 0);
   return result;
@@ -6832,9 +6833,9 @@ int sub_5B2F00(int a1)
   int (*v1)(uint32_t, int);
   int v2;
 
-  sub_BDF340(a1 + 540);
+  (&(((G4SecureInt32 *)(uintptr_t)(a1 + 540))->operator--(0)));
   v1 = *(int (**)(uint32_t, int))(**(uint32_t **)(a1 + 844) + 56);
-  v2 = sub_BDED20(a1 + 540);
+  v2 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 540))->GetValue();
   return v1(*(uint32_t *)(a1 + 844), v2);
 }
 
@@ -13273,7 +13274,7 @@ void sub_5BD570(int a1, uint32_t *a2)
   void *v3;
   const char *v4[4];
 
-  if ( *(uint8_t *)(a1 + 76) != 0 && sub_BDED20(a1 + 152) != 0 )
+  if ( *(uint8_t *)(a1 + 76) != 0 && ((const G4SecureInt32 *)(uintptr_t)(a1 + 152))->GetValue() != 0 )
   {
     *(uint8_t *)(a1 + 86) = 1;
     if ( (uint8_t)sub_B97EF0(dword_20DDDC0) != 0 )
@@ -13291,7 +13292,7 @@ void sub_5BD570(int a1, uint32_t *a2)
       sub_585420((int)(uintptr_t)(v3), v4);
       g4_std::string::Destroy(v4);
     }
-    else if ( sub_BDED20(a1 + 92) == 0 && sub_BDED20(a1 + 100) == 0 )
+    else if ( ((const G4SecureInt32 *)(uintptr_t)(a1 + 92))->GetValue() == 0 && ((const G4SecureInt32 *)(uintptr_t)(a1 + 100))->GetValue() == 0 )
     {
       v2 = (int)(uintptr_t)(sub_B7A8A0());
       G4_VCALL<void>(v2, 28, *a2, 0, 0, 5);
@@ -13368,7 +13369,7 @@ int sub_5BD7E0(int a1)
   int v17_str;
   alignas(4) char numbuf[32];
 
-  v14 = sub_BDED20(a1 + 92);
+  v14 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 92))->GetValue();
   v16 = (int)(uintptr_t)(&dword_213B814);
   v1 = __builtin_abs(v14);
   for ( i = (uint8_t *)(numbuf + sizeof(numbuf)); ; --i )
@@ -13389,7 +13390,7 @@ int sub_5BD7E0(int a1)
   Instance = (SecureStorageManager::Self *)SecureStorageManager::GetInstance();
   SecureStorageManager::SaveValueToKeychain(Instance, (DataSharingGangstar::Self *)"G4V_PAU", v4);
   v6 = (uint8_t *)(numbuf + sizeof(numbuf));
-  v15 = sub_BDED20(a1 + 100);
+  v15 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 100))->GetValue();
   v17_str = (int)(uintptr_t)(&dword_213B814);
   v7 = __builtin_abs(v15);
   while ( 1 )
@@ -13535,7 +13536,7 @@ LABEL_24:
         }
         if ( !v10 )
           goto LABEL_54;
-        sub_BDEE30(a1 + 92, v9);
+        (&(((G4SecureInt32 *)(uintptr_t)(a1 + 92))->operator=(v9)));
         goto LABEL_3;
       }
       while ( (char)*v7 != -1 && (*(uint8_t *)(ctype_ + *v7 + 1) & 4) != 0 )
@@ -13545,7 +13546,7 @@ LABEL_24:
       }
     }
   }
-  sub_BDEE30(a1 + 92, 0);
+  (&(((G4SecureInt32 *)(uintptr_t)(a1 + 92))->operator=(0)));
 LABEL_3:
   v3 = (const char *)SecureStorageManager::GetInstance(v25);
   SecureStorageManager::GetValueFromKeychain(
@@ -13636,14 +13637,14 @@ LABEL_77:
     }
     if ( v17 )
     {
-      sub_BDEE30(a1 + 100, v22);
+      (&(((G4SecureInt32 *)(uintptr_t)(a1 + 100))->operator=(v22)));
       goto LABEL_5;
     }
 LABEL_54:
     std::terminate();
   }
 LABEL_4:
-  sub_BDEE30(a1 + 100, 0);
+  (&(((G4SecureInt32 *)(uintptr_t)(a1 + 100))->operator=(0)));
 LABEL_5:
   g4_std::string::Destroy(v36);
   return ((g4_std::string::Destroy(&v35)), (int)0);
@@ -15784,7 +15785,7 @@ void sub_5C3FA0(int a1, uint32_t *a2)
   v2 = a1 - *(uint32_t *)a1;
   if ( *(uint32_t *)(v2 + 500) == 1
     || *(uint32_t *)(v2 + 492) == 126
-    || (int)sub_BDEDA0(v2 + 540) > 0
+    || (int)((const G4SecureInt32 *)(uintptr_t)(v2 + 540))->GetRawValue() > 0
     || (uint8_t)sub_8ED5F0(a2[283], a1 - *(uint32_t *)a1) != 0 )
   {
     *(uint8_t *)(a1 + 9) = 1;
@@ -15808,7 +15809,7 @@ void sub_5C4040(int a1, uint32_t *a2)
   v3 = v2 - *(uint32_t *)v2;
   if ( *(uint32_t *)(v3 + 500) == 1
     || *(uint32_t *)(v3 + 492) == 126
-    || (int)sub_BDEDA0(v3 + 540) > 0
+    || (int)((const G4SecureInt32 *)(uintptr_t)(v3 + 540))->GetRawValue() > 0
     || (uint8_t)sub_8ED5F0(a2[283], v2 - *(uint32_t *)v2) != 0 )
   {
     *(uint8_t *)(v2 + 9) = 1;
@@ -18637,7 +18638,7 @@ int sub_5CF420(int *a1, float *a2)
   if ( (weapon->m_weaponFlags & 4u) == 0 )
   {
     G4SecureInt32 *clipSlot = &weapon->m_clip;
-    if ( sub_BDEDA0(clipSlot) <= 0 && sub_97FD30(shooter) )
+    if ( ((const G4SecureInt32 *)(uintptr_t)(clipSlot))->GetRawValue() <= 0 && sub_97FD30(shooter) )
     {
       weapon->m_lastShootTimeMs = static_cast<uint32_t>(dword_20DDD80);
       auto *soundBehavior = reinterpret_cast<WeaponSoundBehavior *>(weapon->m_soundBehavior);
@@ -18647,9 +18648,9 @@ int sub_5CF420(int *a1, float *a2)
     }
     if ( (weapon->m_weaponFlags & 4u) == 0 )
     {
-      sub_BDF340(clipSlot);
+      (&(((G4SecureInt32 *)(uintptr_t)(clipSlot))->operator--(0)));
       auto *shootBehavior = reinterpret_cast<IWeaponShootBehavior *>(weapon->m_shootBehavior);
-      const int32_t clipValue = sub_BDED20(clipSlot);
+      const int32_t clipValue = ((const G4SecureInt32 *)(uintptr_t)(clipSlot))->GetValue();
       shootBehavior->vslot14_onToggle(clipValue);
     }
   }
@@ -22011,7 +22012,7 @@ void sub_5DE610(char *a1)
     if ( ProfileField == 0 )
     {
       v10 = Json::Value::asInt((Json::Value::Self *)v19);
-      sub_BDEE30(a1 + 92, v10);
+      (&(((G4SecureInt32 *)(uintptr_t)(a1 + 92))->operator=(v10)));
       v6 = 1;
     }
     v13 = v6;
@@ -22032,7 +22033,7 @@ LABEL_8:
     else
     {
       v9 = Json::Value::asInt((Json::Value::Self *)v20);
-      sub_BDEE30(a1 + 100, v9);
+      (&(((G4SecureInt32 *)(uintptr_t)(a1 + 100))->operator=(v9)));
     }
     sub_5BD7E0((int)(uintptr_t)(a1));
     goto LABEL_8;
@@ -22368,7 +22369,7 @@ int sub_5E0000(int a1, char **a2, char a3)
   g4_std::string::clear(&v12[1], 0, v3, 0);
   v4 = 0;
   g4_std::string::Destroy(&v13);
-  if ( sub_BDED20(a1 + 152) != 0 )
+  if ( ((const G4SecureInt32 *)(uintptr_t)(a1 + 152))->GetValue() != 0 )
   {
     g4_std::string::construct_copy(v14, &v12[1]);
     if ( byte_20D2560 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2560) != 0 )
@@ -22463,7 +22464,7 @@ int sub_5E0250(int a1, char **a2, char a3)
   g4_std::string::clear(&v18[1], 0, v4, 0);
   v5 = 0;
   g4_std::string::Destroy(&v20);
-  if ( sub_BDED20(a1 + 152) != 0 )
+  if ( ((const G4SecureInt32 *)(uintptr_t)(a1 + 152))->GetValue() != 0 )
   {
     g4_std::string::construct_copy(&v19, &v18[1]);
     if ( byte_20D2560 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2560) != 0 )
@@ -22644,9 +22645,9 @@ int sub_5E0710(int a1, uint32_t *a2)
   alignas(8) char *v9;
   int v10;
 
-  if ( sub_BDED20(a1 + 160) != 0 && (g4_std::string::compare((int)(uintptr_t)(a2), "igm") == 0 || g4_std::string::compare((int)(uintptr_t)(a2), "main_menu") == 0) )
-    return (int)(uintptr_t)(sub_BDEE30(a1 + 160, 0));
-  result = sub_BDED20(a1 + 152);
+  if ( ((const G4SecureInt32 *)(uintptr_t)(a1 + 160))->GetValue() != 0 && (g4_std::string::compare((int)(uintptr_t)(a2), "igm") == 0 || g4_std::string::compare((int)(uintptr_t)(a2), "main_menu") == 0) )
+    return (int)(uintptr_t)((&(((G4SecureInt32 *)(uintptr_t)(a1 + 160))->operator=(0))));
+  result = ((const G4SecureInt32 *)(uintptr_t)(a1 + 152))->GetValue();
   if ( result != 0 && *(uint8_t *)(a1 + 85) == 0 )
   {
     if ( (uint8_t)sub_B97EF0(dword_20DDDC0) != 0 )
@@ -22687,10 +22688,10 @@ int sub_5E0710(int a1, uint32_t *a2)
     }
     else
     {
-      result = sub_BDED20(a1 + 92);
+      result = ((const G4SecureInt32 *)(uintptr_t)(a1 + 92))->GetValue();
       if ( result == 0 )
       {
-        result = sub_BDED20(a1 + 100);
+        result = ((const G4SecureInt32 *)(uintptr_t)(a1 + 100))->GetValue();
         if ( result == 0 )
         {
           result = g4_std::string::compare((int)(uintptr_t)(a2), "launch");
@@ -22792,7 +22793,7 @@ void sub_5E0BE0(int a1, int a2)
   alignas(8) char *v8;
   int v9;
 
-  if ( *(uint8_t *)(a1 + 76) != 0 && sub_BDED20(a1 + 152) != 0 && *(int *)(a1 + 148) <= 0 )
+  if ( *(uint8_t *)(a1 + 76) != 0 && ((const G4SecureInt32 *)(uintptr_t)(a1 + 152))->GetValue() != 0 && *(int *)(a1 + 148) <= 0 )
   {
     if ( (uint8_t)sub_B97EF0(dword_20DDDC0) != 0 )
     {

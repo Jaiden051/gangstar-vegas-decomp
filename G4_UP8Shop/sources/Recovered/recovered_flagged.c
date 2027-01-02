@@ -2672,11 +2672,11 @@ extern char g4sym_bd4350[] __asm__("_Z10sub_BD4350PPh");
 extern char g4sym_bd67e0[] __asm__("_Z10sub_BD67E0i");
 extern char g4sym_bd7300[] __asm__("_Z10sub_BD7300PiiPc");
 extern char g4sym_bdd200[] __asm__("_ZN6g4_std38vector_GrapherTweakers_GrapherE_a16f8f12M_insert_auxEPiS1_i");
-extern char g4sym_bded20[] __asm__("_Z10sub_BDED20Pi");
-extern char g4sym_bdeda0[] __asm__("_Z10sub_BDEDA0PKv");
-extern char g4sym_bdee30[] __asm__("_Z10sub_BDEE30Pji");
-extern char g4sym_bdee50[] __asm__("_Z10sub_BDEE50Pii");
-extern char g4sym_bdee90[] __asm__("_Z10sub_BDEE90Pii");
+extern char g4sym_bded20[] __asm__("_ZNK13G4SecureInt328GetValueEv");
+extern char g4sym_bdeda0[] __asm__("_ZNK13G4SecureInt3211GetRawValueEv");
+extern char g4sym_bdee30[] __asm__("_ZN13G4SecureInt32aSEi");
+extern char g4sym_bdee50[] __asm__("_ZNK13G4SecureInt32eqEi");
+extern char g4sym_bdee90[] __asm__("_ZNK13G4SecureInt32leEi");
 extern char g4sym_bfb3d0[] __asm__("_Z10sub_BFB3D0Pfi");
 extern char g4sym_bfb650[] __asm__("_Z10sub_BFB650ic");
 extern char g4sym_bfc860[] __asm__("_Z10sub_BFC860ii");
@@ -2727,12 +2727,12 @@ extern char g4sym_c1bb90[] __asm__("_Z10sub_C1BB90Pj");
 extern char g4sym_c1e6f0[] __asm__("_Z10sub_C1E6F0ic");
 extern char g4sym_c1fb80[] __asm__("_Z10sub_C1FB80iih");
 extern char g4sym_c21360[] __asm__("_Z10sub_C21360iii");
-extern char g4sym_c21cc0[] __asm__("_Z10sub_C21CC0i");
-extern char g4sym_c21eb0[] __asm__("_Z10sub_C21EB0i");
-extern char g4sym_c21f30[] __asm__("_Z10sub_C21F30i");
-extern char g4sym_c22150[] __asm__("_Z10sub_C22150i");
-extern char g4sym_c223c0[] __asm__("_Z10sub_C223C0PjPKcc");
-extern char g4sym_c22a30[] __asm__("_Z10sub_C22A30i");
+extern char g4sym_c21cc0[] __asm__("_ZN10FileStream4SizeEv");
+extern char g4sym_c21eb0[] __asm__("_ZN10FileStream5CloseEv");
+extern char g4sym_c21f30[] __asm__("_ZN10FileStreamD1Ev");
+extern char g4sym_c22150[] __asm__("_ZNK10FileStream7IsValidEv");
+extern char g4sym_c223c0[] __asm__("_ZN10FileStreamC1EPKci");
+extern char g4sym_c22a30[] __asm__("_ZN6Stream4ReadEv");
 extern char g4sym_c3ee10[] __asm__("_ZN6g4_std24vector_quaternion_3bf68212M_insert_auxEPiPdPj");
 extern char g4sym_c58100[] __asm__("_Z10sub_C58100PN7grapher9ActorBase4SelfEPNS_12ActorContext4SelfEc");
 extern char g4sym_c6c4a0[] __asm__("_ZN3glf5AllocEj");
@@ -6329,7 +6329,7 @@ extern char g4rx_c1fb80[] __asm__("g4r_c1fb80");
 #define G4C_c21eb0 ((int32_t (*)(int32_t))((void *)g4sym_c21eb0))
 #define G4C_c21f30 ((__typeof__(int32_t (*)(int32_t)) * (*)(int32_t))((void *)g4sym_c21f30))
 #define G4C_c22150 ((char (*)(int32_t))((void *)g4sym_c22150))
-#define G4C_c223c0 ((char (*)(uint32_t *, char *, char))((void *)g4sym_c223c0))
+#define G4C_c223c0 ((char (*)(uint32_t *, char *, int32_t))((void *)g4sym_c223c0))
 #define G4C_c22a30 ((int32_t (*)(int32_t))((void *)g4sym_c22a30))
 #define G4C_c3ee10 ((uint32_t * (*)(int32_t *, double *, uint32_t *))((void *)g4sym_c3ee10))
 extern char g4rx_c58100[] __asm__("g4r_c58100");

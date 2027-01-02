@@ -1,4 +1,6 @@
 #include "Game/CoreStates/PropertyAndPhysicsQuery.h"
+#include "Core/Utils/G4SecureInt32.h"
+#include "Core/Memory/GameAllocator.h"
 #include "Game/Online/SmallSingletons.h"
 
 #include "Core/Utils/DecompTypes.h"
@@ -148,15 +150,15 @@ AdsCRMConfig::AdsCRMConfig()
     , m_flag56(false)
     , m_flag57(false)
     , m_flag58(false)
-    , m_secInt5C{0, 0}
-    , m_secInt64{0, 0}
+    , m_secInt5C()
+    , m_secInt64()
     , m_strVec6C{nullptr, nullptr, nullptr}
     , m_strVec78{nullptr, nullptr, nullptr}
     , m_strVec84{nullptr, nullptr, nullptr}
     , m_flag90(false)
     , m_field94(0)
-    , m_secInt98{0, 0}
-    , m_secIntA0{0, 0}
+    , m_secInt98()
+    , m_secIntA0()
 {
     g4_std::string::construct_from_cstr(
         reinterpret_cast<uint32_t *>(&m_configFilename),
@@ -164,11 +166,11 @@ AdsCRMConfig::AdsCRMConfig()
     g4_std::string::construct_from_cstr(
         reinterpret_cast<uint32_t *>(&m_str1C),
         reinterpret_cast<char *>(&unk_1B15112));
-    sub_BDECE0(reinterpret_cast<uint32_t *>(&m_secInt5C), 0);
-    sub_BDECE0(reinterpret_cast<uint32_t *>(&m_secInt64), 0);
+    (new (((void *)(uintptr_t)(reinterpret_cast<uint32_t *>(&m_secInt5C)))) G4SecureInt32(0));
+    (new (((void *)(uintptr_t)(reinterpret_cast<uint32_t *>(&m_secInt64)))) G4SecureInt32(0));
     uint8_t flagVal = *reinterpret_cast<uint8_t *>(dword_20D90F0 + 540 * dword_20BAD70 + 157) ^ 1u;
-    sub_BDECE0(reinterpret_cast<uint32_t *>(&m_secInt98), flagVal);
-    sub_BDECE0(reinterpret_cast<uint32_t *>(&m_secIntA0), 1);
+    (new (((void *)(uintptr_t)(reinterpret_cast<uint32_t *>(&m_secInt98)))) G4SecureInt32(flagVal));
+    (new (((void *)(uintptr_t)(reinterpret_cast<uint32_t *>(&m_secIntA0)))) G4SecureInt32(1));
     sub_5DE820(reinterpret_cast<char *>(this));
     sub_5BD9C0(reinterpret_cast<char *>(this));
     sub_5DA910(reinterpret_cast<char *>(this));
@@ -414,7 +416,7 @@ DoorClearCache::DoorClearCache()
 DoorClearCache::~DoorClearCache()
 {
     if (m_cachedClearPtr != nullptr && m_ownsPtr)
-        sub_5240B0(reinterpret_cast<int *>(m_cachedClearPtr));
+        Core::Memory::FreeTracked(((void *)(uintptr_t)(reinterpret_cast<int *>(m_cachedClearPtr))));
 }
 
 // ============================================================================

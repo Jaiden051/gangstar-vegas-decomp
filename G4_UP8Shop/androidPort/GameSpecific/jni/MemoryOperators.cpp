@@ -12,7 +12,7 @@
 // ----------------------------------------------------------------------------
 int gll_operator_new(size_t a1, const void *a2, int a3)
 {
-  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, (int)(uintptr_t)a2, a3, 1);
+  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, ((const char *)(uintptr_t)((int)(uintptr_t)a2)), a3, (1) != 0);
 }
 
 // ----------------------------------------------------------------------------
@@ -21,7 +21,7 @@ int gll_operator_new(size_t a1, const void *a2, int a3)
 // ----------------------------------------------------------------------------
 int sub_4EB800(int a1)
 {
-  sub_5240B0((int *)(uintptr_t)a1);
+  Core::Memory::FreeTracked(((void *)(uintptr_t)((int *)(uintptr_t)a1)));
   return 0;
 }
 
@@ -31,7 +31,7 @@ int sub_4EB800(int a1)
 // ----------------------------------------------------------------------------
 int sub_4EB830(size_t a1)
 {
-  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, 0, 0, 1);
+  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, ((const char *)(uintptr_t)(0)), 0, (1) != 0);
 }
 
 // ----------------------------------------------------------------------------
@@ -40,7 +40,7 @@ int sub_4EB830(size_t a1)
 // ----------------------------------------------------------------------------
 int sub_4EB870(int a1)
 {
-  sub_5240B0((int *)(uintptr_t)a1);
+  Core::Memory::FreeTracked(((void *)(uintptr_t)((int *)(uintptr_t)a1)));
   return 0;
 }
 
@@ -50,7 +50,7 @@ int sub_4EB870(int a1)
 // ----------------------------------------------------------------------------
 int opNew(size_t a1)
 {
-  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, 0, 0, 0);
+  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, ((const char *)(uintptr_t)(0)), 0, (0) != 0);
 }
 
 // ----------------------------------------------------------------------------
@@ -198,7 +198,7 @@ LABEL_12:
 // ----------------------------------------------------------------------------
 int opNewArray(size_t a1)
 {
-  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, 0, 0, 0);
+  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, ((const char *)(uintptr_t)(0)), 0, (0) != 0);
 }
 
 // ----------------------------------------------------------------------------
@@ -207,7 +207,7 @@ int opNewArray(size_t a1)
 // ----------------------------------------------------------------------------
 void opDelete(void *a1)
 {
-  sub_5240B0((int *)a1);
+  Core::Memory::FreeTracked(((void *)(uintptr_t)((int *)a1)));
 }
 
 // ----------------------------------------------------------------------------
@@ -216,7 +216,7 @@ void opDelete(void *a1)
 // ----------------------------------------------------------------------------
 void opDeleteArray(void *a1)
 {
-  sub_5240B0((int *)a1);
+  Core::Memory::FreeTracked(((void *)(uintptr_t)((int *)a1)));
 }
 
 // ----------------------------------------------------------------------------
@@ -225,7 +225,7 @@ void opDeleteArray(void *a1)
 // ----------------------------------------------------------------------------
 int sub_4EBBF0(size_t a1, char a2)
 {
-  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, 0, 0, a2);
+  return (int)(uintptr_t)Core::Memory::AllocateTracked(a1, ((const char *)(uintptr_t)(0)), 0, (a2) != 0);
 }
 
 void operator delete(void *p) noexcept
@@ -237,7 +237,7 @@ void operator delete(void *p) noexcept
     free(p);
     return;
   }
-  sub_5240B0((int *)p);
+  Core::Memory::FreeTracked(((void *)(uintptr_t)((int *)p)));
 }
 
 void operator delete[](void *p) noexcept
@@ -249,6 +249,6 @@ void operator delete[](void *p) noexcept
     free(p);
     return;
   }
-  sub_5240B0((int *)p);
+  Core::Memory::FreeTracked(((void *)(uintptr_t)((int *)p)));
 }
 

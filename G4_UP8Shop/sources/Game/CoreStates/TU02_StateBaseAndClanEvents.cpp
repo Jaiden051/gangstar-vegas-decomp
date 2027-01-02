@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Core/Utils/G4SecureInt32.h"
 #include "gaia/GaiaLegacyDecls.h"
 #include "gameswf/GameSwfLegacyDecls.h"
 #include "iap/IapLegacyDecls.h"
@@ -2125,8 +2126,8 @@ int sub_5515A0(int a1, int a2)
   int *v4;
 
   v2 = a1 + 5436;
-  sub_BDEE30(a1 + 5436, a2);
-  v3 = sub_BDED20(v2);
+  (&(((G4SecureInt32 *)(uintptr_t)(a1 + 5436))->operator=(a2)));
+  v3 = ((const G4SecureInt32 *)(uintptr_t)(v2))->GetValue();
   if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
   {
     sub_5B54D0(&dword_20D34C0);
@@ -3750,7 +3751,7 @@ LABEL_7:
     g4_std::string::Destroy(v20);
   }
   while ( v1 != 6 );
-  v17 = sub_BDEDA0(a1 + 8);
+  v17 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 8))->GetRawValue();
   v19 = (int)(uintptr_t)(&unk_213B814);
   v6 = __builtin_abs(v17);
   for ( i = (uint8_t *)(numbuf + sizeof(numbuf)); ; --i )
@@ -3827,8 +3828,8 @@ int sub_5540E0(int a1, int a2, unsigned int a3, unsigned int a4, int a5, char a6
   int v13;
 
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&unk_213B814);
-  sub_BDECE0(a1 + 4, 0);
-  sub_BDECE0(a1 + 12, 0);
+  (new (((void *)(uintptr_t)(a1 + 4))) G4SecureInt32(0));
+  (new (((void *)(uintptr_t)(a1 + 12))) G4SecureInt32(0));
   *(uint32_t *)(a1 + 36) = 0;
   *(uint64_t *)(a1 + 20) = 0;
   *(uint32_t *)(a1 + 40) = 0;
@@ -3845,7 +3846,7 @@ int sub_5540E0(int a1, int a2, unsigned int a3, unsigned int a4, int a5, char a6
   *(uint8_t *)(a1 + 76) = 0;
   *(uint8_t *)(a1 + 84) = 0;
   *(uint8_t *)(a1 + 92) = 0;
-  sub_BDEE30(a1 + 4, a5);
+  (&(((G4SecureInt32 *)(uintptr_t)(a1 + 4))->operator=(a5)));
   *(uint8_t *)(a1 + 47) = a6;
   *(double *)(a1 + 20) = (double)a7;
   if ( a3 > 9 )
@@ -6679,8 +6680,8 @@ int sub_558860(int a1, int a2, unsigned int a3, unsigned int a4, int a5, char a6
   if ( v7 != 0 )
   {
     *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&unk_213B814);
-    sub_BDECE0(a1 + 4, 0);
-    sub_BDECE0(a1 + 12, 0);
+    (new (((void *)(uintptr_t)(a1 + 4))) G4SecureInt32(0));
+    (new (((void *)(uintptr_t)(a1 + 12))) G4SecureInt32(0));
     *(uint32_t *)(a1 + 36) = 0;
     *(uint64_t *)(a1 + 20) = 0;
     *(uint32_t *)(a1 + 40) = 0;
@@ -6697,7 +6698,7 @@ int sub_558860(int a1, int a2, unsigned int a3, unsigned int a4, int a5, char a6
     *(uint8_t *)(a1 + 76) = 0;
     *(uint8_t *)(a1 + 84) = 0;
     *(uint8_t *)(a1 + 92) = 0;
-    sub_BDEE30(a1 + 4, a5);
+    (&(((G4SecureInt32 *)(uintptr_t)(a1 + 4))->operator=(a5)));
     *(uint8_t *)(a1 + 47) = a6;
     *(double *)(a1 + 20) = (double)a7;
     if ( a3 > 9 )
@@ -6766,8 +6767,8 @@ LABEL_8:
     return a1;
   }
   v21 = &unk_213B814;
-  sub_BDECE0(v22, 0);
-  sub_BDECE0(v23, 0);
+  (new (((void *)(uintptr_t)(v22))) G4SecureInt32(0));
+  (new (((void *)(uintptr_t)(v23))) G4SecureInt32(0));
   v24 = 0.0;
   v25 = 0;
   v26 = 0;
@@ -6784,7 +6785,7 @@ LABEL_8:
   v42 = 0;
   v44 = 0;
   v46 = 0;
-  sub_BDEE30(v22, a5);
+  (&(((G4SecureInt32 *)(uintptr_t)(v22))->operator=(a5)));
   v31 = a6;
   v24 = (double)a7;
   g4_std::string::construct_copy(a1, &v21);
@@ -12639,7 +12640,7 @@ LABEL_60:
     }
     if ( v16 )
     {
-      sub_BDEE30(a1 + 2, v22);
+      (&(((G4SecureInt32 *)(uintptr_t)(a1 + 2))->operator=(v22)));
       return ((g4_std::string::Destroy(&v33)), (int)0);
     }
 LABEL_13:
@@ -12686,7 +12687,7 @@ int sub_5644C0()
   {
     dword_20D32A0 = (int)(uintptr_t)(&off_2049390);
     byte_20D32A4 = 0;
-    sub_BDECE0(dword_20D32A8, 0);
+    (new (((void *)(uintptr_t)(dword_20D32A8))) G4SecureInt32(0));
     dword_20D32BC = (int)(uintptr_t)(&dword_20D32B4);
     dword_20D32C0 = (int)(uintptr_t)(&dword_20D32B4);
     dword_20D32C8 = (int)(uintptr_t)(&unk_213B814);
@@ -12733,7 +12734,7 @@ LABEL_9:
     {
       dword_20D32A0 = (int)(uintptr_t)(&off_2049390);
       byte_20D32A4 = 0;
-      sub_BDECE0(dword_20D32A8, 0);
+      (new (((void *)(uintptr_t)(dword_20D32A8))) G4SecureInt32(0));
       dword_20D32BC = (int)(uintptr_t)(&dword_20D32B4);
       dword_20D32C0 = (int)(uintptr_t)(&dword_20D32B4);
       dword_20D32C8 = (int)(uintptr_t)(&unk_213B814);

@@ -1,4 +1,5 @@
 #include "TU01_CoreAppAndOnlineTracking.h"
+#include "Core/Utils/G4SecureInt32.h"
 #include "Game/Character/WantedLevelManager.h"
 #include "GlitchColladaLegacyDecls.h"
 #include "Game/Rendering/GameColladaFactories.h"
@@ -18889,19 +18890,19 @@ int sub_51AB30()
   alignas(16) char s[284];
 
   v0 = sub_502770((int *)dword_20D1890, 0);
-  sub_BDECE0(v12, v0);
+  (new (((void *)(uintptr_t)(v12))) G4SecureInt32(v0));
   v1 = sub_502770((int *)dword_20D1890, 1);
-  sub_BDECE0(v13, v1);
+  (new (((void *)(uintptr_t)(v13))) G4SecureInt32(v1));
   v2 = sub_502770((int *)dword_20D1890, 2);
-  sub_BDECE0(v14, v2);
+  (new (((void *)(uintptr_t)(v14))) G4SecureInt32(v2));
   v3 = sub_502770((int *)dword_20D1890, 3);
-  sub_BDECE0(v15, v3);
+  (new (((void *)(uintptr_t)(v15))) G4SecureInt32(v3));
   time((time_t *)&timer[1]);
   v8 = *(glotv3::EventValue::Self **)&timer[1];
-  v9 = (glotv3::EventValue::Self *)sub_BDED20(v15);
-  v4 = sub_BDED20(v14);
-  v5 = sub_BDED20(v13);
-  v6 = sub_BDED20(v12);
+  v9 = (glotv3::EventValue::Self *)((const G4SecureInt32 *)(uintptr_t)(v15))->GetValue();
+  v4 = ((const G4SecureInt32 *)(uintptr_t)(v14))->GetValue();
+  v5 = ((const G4SecureInt32 *)(uintptr_t)(v13))->GetValue();
+  v6 = ((const G4SecureInt32 *)(uintptr_t)(v12))->GetValue();
   sprintf(s, "%d|%d|%d|%d|%li", v6, v5, v4, v9, v8);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v11), s, (int)(uintptr_t)(timer));
   if ( dword_20D18C0 != 0 )
@@ -23092,11 +23093,11 @@ void sub_526100(int a1, int a2)
 
   if ( a2 == 64 )
   {
-    sub_524DA0(a1, 0);
+    ((online::socialNetwork::SocialNetworkManager *)(uintptr_t)(a1))->SetRunningState(0);
   }
   else
   {
-    sub_524DA0(a1, 10);
+    ((online::socialNetwork::SocialNetworkManager *)(uintptr_t)(a1))->SetRunningState(10);
     v2 = 7;
     if ( a2 != 8 )
     {
@@ -25221,7 +25222,7 @@ void sub_529B80(int a1, int a2)
       sub_529320(v19, 0, nullptr);
       v15 = (int)(uintptr_t)(v19);
     }
-    sub_524DA0(v15, 0);
+    ((online::socialNetwork::SocialNetworkManager *)(uintptr_t)(v15))->SetRunningState(0);
   }
   else
   {
@@ -25325,7 +25326,7 @@ LABEL_23:
         sub_580BC0(v14);
       }
     }
-    sub_524DA0((int)(uintptr_t)(v19), 11);
+    ((online::socialNetwork::SocialNetworkManager *)(uintptr_t)((int)(uintptr_t)(v19)))->SetRunningState(11);
   }
   v7 = v24;
   v8 = (char *)v23;
@@ -28893,7 +28894,7 @@ unsigned int * sub_534D20(uint32_t *a1, int a2, char a3)
   }
   sociallib::ClientSNSInterface::logout(v10, v8);
   sub_537310(a1, a2);
-  sub_524DA0((int)(uintptr_t)(a1), 0);
+  ((online::socialNetwork::SocialNetworkManager *)(uintptr_t)((int)(uintptr_t)(a1)))->SetRunningState(0);
   return sub_529320(a1, 0, nullptr);
 }
 
@@ -29029,7 +29030,7 @@ LABEL_29:
   {
     case 2:
 LABEL_39:
-      sub_525AA0(a1, a2);
+      ((online::socialNetwork::SocialNetworkManager *)(uintptr_t)(a1))->OnSnsLoggedIn(a2);
       return;
     case 4:
       v20 = 4;
@@ -29052,11 +29053,11 @@ LABEL_39:
       }
       if ( (uint8_t)sociallib::ClientSNSInterface::isLoggedIn(v8, 4) != 0 )
         sub_537EF0(a1, 4);
-      sub_524DA0(a1, 17);
+      ((online::socialNetwork::SocialNetworkManager *)(uintptr_t)(a1))->SetRunningState(17);
       break;
     case 16:
       v20 = 5;
-      sub_524DA0(a1, 17);
+      ((online::socialNetwork::SocialNetworkManager *)(uintptr_t)(a1))->SetRunningState(17);
       v12 = dword_20D2420;
       if ( dword_20D2420 == 0 )
       {
@@ -29257,7 +29258,7 @@ LABEL_24:
     }
     sociallib::ClientSNSInterface::cancelAllRequests(v17);
     sub_529320(a1, 0, a1 + 38);
-    sub_524DA0((int)(uintptr_t)(a1), 0);
+    ((online::socialNetwork::SocialNetworkManager *)(uintptr_t)((int)(uintptr_t)(a1)))->SetRunningState(0);
     a1[38] = -1;
     a1[39] = 0;
     a1[40] = 0x80000000;
@@ -29450,7 +29451,7 @@ LABEL_23:
       }
       sociallib::ClientSNSInterface::cancelAllRequests(v17);
       sub_529320((uint32_t *)a1, 0, (unsigned int *)(a1 + 152));
-      sub_524DA0(a1, 0);
+      ((online::socialNetwork::SocialNetworkManager *)(uintptr_t)(a1))->SetRunningState(0);
       *(uint32_t *)(a1 + 152) = -1;
       *(uint32_t *)(a1 + 156) = 0;
       *(uint32_t *)(a1 + 160) = 0x80000000;
@@ -29656,7 +29657,7 @@ void sub_536EA0(int a1, int a2)
     sub_5366E0(a1, v7, 0);
     return;
   }
-  sub_524DA0(a1, 18);
+  ((online::socialNetwork::SocialNetworkManager *)(uintptr_t)(a1))->SetRunningState(18);
   v4 = 7;
   if ( a2 != 8 )
   {
@@ -30235,7 +30236,7 @@ int sub_538EA0(int a1, int a2)
   v2 = a1;
   v3 = a2;
   if ( *(uint8_t *)(a1 + 164) == 0 )
-    return sub_524DA0(a1, 0);
+    { ((online::socialNetwork::SocialNetworkManager *)(uintptr_t)(a1))->SetRunningState(0); return 0; }
   v4 = *(uint32_t *)(a1 + 16);
   v5 = *(uint32_t *)(a1 + 20);
   if ( v5 == v4 )
@@ -30316,7 +30317,7 @@ LABEL_12:
           {
             if ( (uint8_t)sub_561CD0(v13) != 0 )
             {
-              sub_524DA0(v19, 0);
+              ((online::socialNetwork::SocialNetworkManager *)(uintptr_t)(v19))->SetRunningState(0);
               goto LABEL_23;
             }
             v11 = *(uint32_t *)(v19 + 20);
@@ -30339,7 +30340,7 @@ LABEL_12:
     sociallib::ClientSNSInterface::removeCurrentSNSRequestFromQueue(v8);
     if ( v3 == 16 )
       *(uint8_t *)(v2 + 400) = 0;
-    sub_525AA0(v2, v3);
+    ((online::socialNetwork::SocialNetworkManager *)(uintptr_t)(v2))->OnSnsLoggedIn(v3);
 LABEL_23:
     g4_std::string::Destroy(&s1);
   }
@@ -30412,7 +30413,7 @@ LABEL_9:
     }
     v12 = 4;
 LABEL_12:
-    sub_525AA0((int)(uintptr_t)(a1), v12);
+    ((online::socialNetwork::SocialNetworkManager *)(uintptr_t)((int)(uintptr_t)(a1)))->OnSnsLoggedIn(v12);
     return;
   }
   s = (char *)sub_AC5E50(*(uint32_t **)(dword_20DDDC0 + 864), 12954);

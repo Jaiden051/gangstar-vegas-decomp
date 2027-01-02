@@ -1,4 +1,5 @@
 #include "Game/CoreStates/CheatSystem.h"
+#include "Core/Memory/GameAllocator.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Core/Data/GlobalSymbols.h"
 
@@ -58,7 +59,7 @@ Cheat::~Cheat() {
     m_items.m_finish = it;
     g4_std::string::Destroy(reinterpret_cast<uint32_t *>(&m_filter));
     if (m_items.m_start != nullptr) {
-        sub_5240B0(reinterpret_cast<int *>(m_items.m_start));
+        Core::Memory::FreeTracked(((void *)(uintptr_t)(reinterpret_cast<int *>(m_items.m_start))));
     }
     g4_std::string::Destroy(reinterpret_cast<uint32_t *>(&m_name));
 }
@@ -332,10 +333,10 @@ CheatMenu::~CheatMenu() {
     destroyCheatVector(m_scriptCheats);
     g4_std::string::Destroy(reinterpret_cast<uint32_t *>(&m_filter));
     if (m_scriptCheats.m_start != nullptr) {
-        sub_5240B0(reinterpret_cast<int *>(m_scriptCheats.m_start));
+        Core::Memory::FreeTracked(((void *)(uintptr_t)(reinterpret_cast<int *>(m_scriptCheats.m_start))));
     }
     if (m_cheats.m_start != nullptr) {
-        sub_5240B0(reinterpret_cast<int *>(m_cheats.m_start));
+        Core::Memory::FreeTracked(((void *)(uintptr_t)(reinterpret_cast<int *>(m_cheats.m_start))));
     }
 }
 

@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Core/Memory/GameAllocator.h"
 #include "GlitchSceneLegacyDecls.h"
 #include "Game/CoreStates/PropertyAndPhysicsQuery.h"
 #include "Game/Entity/BaseObject.h"
@@ -45,7 +46,7 @@ void BaseObject::DeclareProperties()
     G4CowStringSlot tmpCopy = { nullptr };
     g4_std::string::construct_copy(&tmpCopy, &defaultVal);
     const char *label = m_alwaysNeedSymbols ? "name" : "NonEmptyString";
-    void *mem = Core::Memory::AllocateTracked(sizeof(SimpleTypeProperty<G4CowStringSlot>), 0, 0, 0);
+    void *mem = Core::Memory::AllocateTracked(sizeof(SimpleTypeProperty<G4CowStringSlot>), ((const char *)(uintptr_t)(0)), 0, (0) != 0);
     auto *prop = ::new (mem) SimpleTypeProperty<G4CowStringSlot>(
         static_cast<uint32_t>(offsetof(LevelObject, m_id)), label, tmpCopy, defaultVal);
     g4_std::string::Destroy(&tmpCopy);

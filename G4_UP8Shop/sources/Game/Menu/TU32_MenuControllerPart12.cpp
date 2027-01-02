@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Core/Utils/G4SecureInt32.h"
 #include "Game/Character/WantedLevelManager.h"
 #include "GlitchCoreLegacyDecls.h"
 #include "GlitchSceneLegacyDecls.h"
@@ -3422,7 +3423,7 @@ int sub_C166A0(void *a1_raw)
   if ( v1 >= 4 )
     v1 = 0;
   *(uint32_t *)(a1 + 184) = v1;
-  v2 = (int *)(sub_BDEE30((uint32_t *)(a1 + 280), *(uint32_t *)(a1 + 296)));
+  v2 = (int *)((&(((G4SecureInt32 *)(uintptr_t)((uint32_t *)(a1 + 280)))->operator=(*(uint32_t *)(a1 + 296)))));
   v3 = v2[1];
   v4 = *(uint8_t *)(a1 + 277) == 0;
   v5 = *v2;
@@ -4847,7 +4848,7 @@ int sub_C19020(uint32_t *a1)
   int v2;
   int result;
 
-  v1 = (int *)(sub_BDEE30(a1 + 70, a1[74]));
+  v1 = (int *)((&(((G4SecureInt32 *)(uintptr_t)(a1 + 70))->operator=(a1[74]))));
   v2 = v1[1];
   result = *v1;
   a1[72] = result;

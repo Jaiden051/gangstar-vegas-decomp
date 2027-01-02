@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Core/Memory/GameAllocator.h"
 #include "GlfLegacyDecls.h"
 #include "gameswf/GameSwfLegacyDecls.h"
 #include "Game/Menu/GamepadAndButtonMapping.h"
@@ -24,7 +25,7 @@ namespace {
 template <typename T>
 T *allocHudMapping()
 {
-    void *mem = Core::Memory::AllocateTracked(sizeof(T), 0, 0, 1);
+    void *mem = Core::Memory::AllocateTracked(sizeof(T), ((const char *)(uintptr_t)(0)), 0, (1) != 0);
     return new (mem) T();
 }
 
@@ -142,7 +143,7 @@ GamepadControllerManager::GamepadControllerManager()
     m_profileData = profile;
     m_active = false;
 
-    uint8_t *dev = static_cast<uint8_t *>(Core::Memory::AllocateTracked(0xA0u, 0, 0, 0));
+    uint8_t *dev = static_cast<uint8_t *>(Core::Memory::AllocateTracked(0xA0u, ((const char *)(uintptr_t)(0)), 0, (0) != 0));
     glf::InputDevice::Construct(reinterpret_cast<glf::InputDevice::Self *>(dev));
     *reinterpret_cast<void **>(dev) = &off_206B708;
     *reinterpret_cast<uint32_t *>(dev + 80) = 0;

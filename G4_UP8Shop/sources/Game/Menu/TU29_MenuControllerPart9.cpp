@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/IO/FileStream.h"
 #include "gaia/GaiaLegacyDecls.h"
 #include "Game/Online/OnlineClanAndVip.h"
 #include "TU29_MenuControllerPart9.h"
@@ -1457,14 +1458,14 @@ int sub_C08240(int a1)
   uint32_t v30[4];
   int v31[19];
 
-  sub_C223C0((int)(uintptr_t)(v31), *(char **)(a1 + 12), 129);
-  v1 = sub_C22150(v31);
+  (new (((void *)(uintptr_t)((int)(uintptr_t)(v31)))) FileStream(((const char *)(uintptr_t)(*(char **)(a1 + 12))), static_cast<int>(129)));
+  v1 = ((const FileStream *)(uintptr_t)(v31))->IsValid();
   v2 = 0;
   if ( v1 == 0 )
     goto LABEL_2;
   sub_C21360(v30, v31, 0);
   sub_6E4630(a1, v30);
-  v4 = sub_C21CC0(v31);
+  v4 = ((FileStream *)(uintptr_t)(v31))->Size();
   v5 = 0;
   if ( v4 <= 0 )
     goto LABEL_17;
@@ -1595,13 +1596,13 @@ LABEL_16:
 LABEL_17:
   v15 = v5;
   sub_6E4630(a1, 0);
-  sub_C21EB0(v31);
+  ((FileStream *)(uintptr_t)(v31))->Close();
   *(uint8_t *)(a1 + 336) = 1;
   v30[0] = (uint32_t)(uintptr_t)(&off_206B7E8);
   v2 = v15;
 LABEL_2:
   v13 = v2;
-  sub_C21F30(v31);
+  ((FileStream *)(uintptr_t)(v31))->~FileStream();
   return v13;
 }
 
@@ -1657,9 +1658,9 @@ int sub_C08660(int a1)
   uint32_t v45[4];
   alignas(4) uint32_t v46[16];
 
-  sub_C223C0((int)(uintptr_t)(v46), *(char **)(a1 + 12), 178);
+  (new (((void *)(uintptr_t)((int)(uintptr_t)(v46)))) FileStream(((const char *)(uintptr_t)(*(char **)(a1 + 12))), static_cast<int>(178)));
   v39 = 0;
-  if ( (uint8_t)sub_C22150(v46) != 0 )
+  if ( (uint8_t)((const FileStream *)(uintptr_t)(v46))->IsValid() != 0 )
   {
     sub_C21360(v42, v46, 0);
     sub_6E4630(a1, v42);
@@ -1810,7 +1811,7 @@ LABEL_31:
           v45[1] = 2989;
           sub_6E4640(a1, v45);
           sub_6E4630(a1, 0);
-          sub_C21EB0(v46);
+          ((FileStream *)(uintptr_t)(v46))->Close();
           v45[0] = (uint32_t)(uintptr_t)(&off_2058860);
           v43[0] = (uint32_t)(uintptr_t)(&off_2058860);
           v42[0] = (uint32_t)(uintptr_t)(&off_206B7E8);
@@ -1866,7 +1867,7 @@ LABEL_16:
     goto LABEL_17;
   }
 LABEL_2:
-  sub_C21F30(v46);
+  ((FileStream *)(uintptr_t)(v46))->~FileStream();
   return v39;
 }
 

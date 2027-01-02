@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include <new>
+#include "Core/Utils/G4SecureInt32.h"
 #include "Game/Weapon/Inventory.h"
 
 extern "C" int32_t g4r_93f690(uint32_t *g4p_a1);
@@ -302,7 +304,7 @@ done_search:
     uint32_t *entry = reinterpret_cast<uint32_t *>(
         g4_std::map_int_GrenadeDefinition_e33f47::opIndex(
             reinterpret_cast<std::map<int, GrenadeDefinition> *>(&m_grenades), &key));
-    sub_BDEE30(entry, count);
+    (&(((G4SecureInt32 *)(uintptr_t)(entry))->operator=(count)));
 
     if (byte_20D4980 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4980)) != 0)
     {

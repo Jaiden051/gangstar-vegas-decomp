@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include <new>
+#include "Core/Utils/G4SecureInt32.h"
 #include "GlitchSceneLegacyDecls.h"
 #include "VoxLegacyDecls.h"
 #include "Game/Entity/GameObject.h"
@@ -290,7 +292,7 @@ void GameObject::resetCollisions()
 // [52] Binary VA: 0x8dd160
 bool GameObject::isDead() const
 {
-    return sub_BDEDA0(&m_maxHealthSecure) == 0;
+    return ((const G4SecureInt32 *)(uintptr_t)(&m_maxHealthSecure))->GetRawValue() == 0;
 }
 
 // [58] Binary VA: 0x8db670

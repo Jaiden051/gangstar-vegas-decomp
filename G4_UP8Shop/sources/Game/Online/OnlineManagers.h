@@ -130,6 +130,20 @@ public:
 
 namespace socialNetwork {
 
+// 28-byte entry in SocialNetworkManager::m_snsLinks (proven by 0x525050..0x525d70).
+struct SNLink {
+    bool            m_isLoggedIn;   // +0x00
+    uint8_t         m_pad01[3];     // +0x01..+0x03
+    int32_t         m_snsTypeFlag;  // +0x04 (2, 4=Facebook, 8, 16, 64; 0x40000000=none)
+    uint8_t         m_field08;      // +0x08
+    bool            m_isPrimary;    // +0x09
+    bool            m_isSecondary;  // +0x0a
+    uint8_t         m_pad0B;        // +0x0b
+    G4CowStringSlot m_userId;       // +0x0c
+    G4CowStringSlot m_accessToken;  // +0x10
+    uint32_t        m_fields14[2];  // +0x14..+0x1b
+};
+
 // 3. online::socialNetwork::SocialNetworkManager (TU01, .bss unk_20D13C0, guard byte_20D13A8,
 //    vtable off_2048440 [2 slots], sizeof == 544, dsize == 544, align == 4).
 //    D1 delegates directly to g4r_529ee0 (recovered_havok.c).
@@ -137,6 +151,21 @@ class SocialNetworkManager : public glf::Singleton<SocialNetworkManager> {
 public:
     SocialNetworkManager();                      // C1: 0x52a480
     ~SocialNetworkManager() override;            // +0x00 D1 (0x529ee0 -> g4r_529ee0), +0x04 D0 (0x52a440)
+
+    void SetRunningState(int32_t state);                                // 0x524da0
+    void RestoreRunningState();                                         // 0x524e90
+    void OnPermissionStatusRetrieved(const void *event);                // 0x524eb0
+    void RequestRelinkAccount();                                        // 0x525050
+    void RequestLinkAccount();                                          // 0x525190
+    void Unknown_5252D0();                                              // 0x5252d0
+    void FetchFriends(int32_t snsFlags);                                // 0x5253b0
+    void Unknown_5254F0();                                              // 0x5254f0
+    void RequestLinkSecondaryNetwork(int32_t targetSnsFlags);           // 0x5255d0
+    void RequestUid(int32_t snsFlags);                                  // 0x525870
+    void OnSnsLoggedIn(int32_t snsFlags);                               // 0x525aa0
+    void LoginGaiaWithPrimarySns();                                     // 0x525d70
+    // Keeps unused 2nd param matching v1.8.2f x86 caller 0x539d8e (recovered_bulk.c:G4C_525fd0).
+    void OnUidRetrievedForPrimaryLogin(int32_t unusedArg = 0);          // 0x525fd0
 
     static SocialNetworkManager *GetInstance();
     static void VerifyLayout();
@@ -157,22 +186,22 @@ public:
     int32_t         m_fieldA0;                   // +0xa0 (0x80000000)
     bool            m_snsInitialized;            // +0xa4
     bool            m_flagA5;                    // +0xa5 (+2 pad)
-    uint32_t        m_fieldA8;                   // +0xa8
+    int32_t         m_runningState;              // +0xa8
     G4MutexRaw      m_mutexAC;                   // +0xac
     G4MutexRaw      m_mutexB0;                   // +0xb0
     G4CowStringSlot m_stringsB4[3];              // +0xb4..+0xbf
     uint32_t        m_fieldC0;                   // +0xc0 (0x40000000)
-    bool            m_flagC4;                    // +0xc4
+    bool            m_fbFirstLoginNotified;      // +0xc4
     bool            m_flagC5;                    // +0xc5
     bool            m_flagC6;                    // +0xc6 (1, +1 pad)
     uint32_t        m_fieldC8;                   // +0xc8
-    uint32_t        m_fieldCC;                   // +0xcc (0x40000000)
-    G4CowStringSlot m_stringsD0[4];              // +0xd0..+0xdf
-    bool            m_flagE0;                    // +0xe0
+    uint32_t        m_pendingSnsType;            // +0xcc (0x40000000)
+    G4CowStringSlot m_pendingLoginStrings[4];    // +0xd0..+0xdf
+    bool            m_isPrimaryLogin;            // +0xe0
     bool            m_flagE1;                    // +0xe1 (+2 pad)
     void           *m_urlConnE4;                 // +0xe4 (glwebtools::UrlConnection*)
     G4CowStringSlot m_strE8;                     // +0xe8
-    int32_t         m_fieldEC;                   // +0xec (0x80000000)
+    int32_t         m_relinkSnsType;             // +0xec (0x80000000)
     uint32_t        m_fieldF0;                   // +0xf0
     G4CowStringSlot m_strF4;                     // +0xf4
     G4CowStringSlot m_strF8;                     // +0xf8
@@ -188,13 +217,13 @@ public:
     uint32_t        m_field134;                  // +0x134
     uint32_t        m_field138;                  // +0x138
     bool            m_flag13C;                   // +0x13c (+3 pad)
-    G4DequeRaw      m_deque140;                  // +0x140..+0x167 (40 B)
+    G4DequeRaw      m_stateHistoryDeque;         // +0x140..+0x167 (40 B, std::deque<RunningState>)
     G4VectorRaw     m_gaiaResponses;             // +0x168..+0x173
-    bool            m_flag174;                   // +0x174 (1, +3 pad)
+    bool            m_hasPublishPermission;      // +0x174 (1, +3 pad)
     G4RbTreeRaw     m_userMap178;                // +0x178..+0x18f
     bool            m_flag190;                   // +0x190 (+3 pad)
-    int32_t         m_field194;                  // +0x194 (-1)
-    uint32_t        m_uninit198;                 // +0x198
+    int32_t         m_publishPermissionStatus;   // +0x194 (-1)
+    int32_t         m_readPermissionStatus;      // +0x198
     G4RbTreeRaw     m_avatarMap19C;              // +0x19c..+0x1b3
     uint32_t        m_field1B4;                  // +0x1b4
     uint32_t        m_field1B8;                  // +0x1b8
@@ -202,7 +231,7 @@ public:
     G4RbTreeRaw     m_avatarMap1E4;              // +0x1e4..+0x1fb
     G4CowStringSlot m_avatarsPath;               // +0x1fc (SaveFolder + "/avatars")
     G4MutexRaw      m_avatarMutex;               // +0x200
-    uint32_t        m_uninit204;                 // +0x204
+    int32_t         m_savedRunningState;         // +0x204
     G4RbTreeRaw     m_avatarMap208;              // +0x208..+0x21f
 };
 

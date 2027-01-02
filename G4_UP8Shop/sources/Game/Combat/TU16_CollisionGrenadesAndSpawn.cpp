@@ -1,4 +1,5 @@
 #include "Game/CoreStates/PropertyAndPhysicsQuery.h"
+#include "Core/Utils/G4SecureInt32.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Character/WantedLevelManager.h"
 #include "GlitchColladaLegacyDecls.h"
@@ -3635,7 +3636,7 @@ int sub_8DF380(uint32_t *a1, int a2)
   int v3;
   uint32_t v5[2];
 
-  sub_BDECE0(v5, a2);
+  (new (((void *)(uintptr_t)(v5))) G4SecureInt32(a2));
   v2 = v5[1];
   a1[52] = v5[0];
   v3 = dword_20D7070;
@@ -3968,10 +3969,10 @@ int sub_8DFC90(uint32_t *a1, int a2, int a3, int a4, const void *a5_ptr)
   {
     if ( (a1[44] & 0x2000) == 0 )
     {
-      v13 = sub_BDED20(a1 + 72) - a2;
+      v13 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 72))->GetValue() - a2;
       if ( v13 < 0 )
         v13 = 0;
-      sub_BDEE30(a1 + 72, v13);
+      (&(((G4SecureInt32 *)(uintptr_t)(a1 + 72))->operator=(v13)));
     }
     G4_VCALL<void>(a1, 380, 2, a5);
     G4_VCALL<void>(a1, 280, a5);
@@ -5068,7 +5069,7 @@ char sub_8E1C90(void *a1_raw)
           if ( (unsigned int)v1 <= 0x38 )
           {
             v4 = *(uint32_t *)(v3 + 16) + 12 * v1;
-            if ( *(uint8_t *)(v4 + 8) != 0 || (LOBYTE(v1) = sub_BDEF50(v4, 0), (uint8_t)v1 != 0) )
+            if ( *(uint8_t *)(v4 + 8) != 0 || (LOBYTE(v1) = (((const G4SecureInt32 *)(uintptr_t)(v4))->operator>(0)), (uint8_t)v1 != 0) )
             {
               v1 = sub_9878E0(a1);
               if ( (uint8_t)v1 != 0 )
@@ -7714,7 +7715,7 @@ LABEL_24:
       if ( v6 == v13 )
       {
         v30 = v13;
-        sub_BDECE0(&v38, 0);
+        (new (((void *)(uintptr_t)(&v38))) G4SecureInt32(0));
         LOBYTE(v40) = 0;
         v42 = v38;
         v43 = v39;
@@ -7753,7 +7754,7 @@ LABEL_34:
         goto LABEL_16;
     }
     v28 = (int)(uintptr_t)(v13);
-    sub_BDECE0(&v38, 0);
+    (new (((void *)(uintptr_t)(&v38))) G4SecureInt32(0));
     v14 = v28;
     v42 = v38;
     v43 = v39;
@@ -11249,13 +11250,13 @@ int sub_8ED370(int a1, unsigned int a2, int a3, int a4)
     if ( *(uint8_t *)(result + 8) == 0 )
     {
       v7 = 12 * a2;
-      v5 = sub_BDED20(result);
+      v5 = ((const G4SecureInt32 *)(uintptr_t)(result))->GetValue();
       v6 = 12 * a2;
       if ( a3 <= 0 )
       {
         if ( a3 != 0 )
         {
-          v5 = sub_BDF080(v7 + *(uint32_t *)(a1 + 16), a3);
+          v5 = (((const G4SecureInt32 *)(uintptr_t)(v7 + *(uint32_t *)(a1 + 16)))->operator+(a3));
           v6 = 12 * a2;
           if ( v5 < 0 )
             v5 = 0;
@@ -11263,12 +11264,12 @@ int sub_8ED370(int a1, unsigned int a2, int a3, int a4)
       }
       else
       {
-        v5 = sub_BDF080(v7 + *(uint32_t *)(a1 + 16), a3);
+        v5 = (((const G4SecureInt32 *)(uintptr_t)(v7 + *(uint32_t *)(a1 + 16)))->operator+(a3));
         v6 = 12 * a2;
         if ( v5 > a4 )
           v5 = a4;
       }
-      return (int)(uintptr_t)(sub_BDEE30(*(uint32_t *)(a1 + 16) + v6, v5));
+      return (int)(uintptr_t)((&(((G4SecureInt32 *)(uintptr_t)(*(uint32_t *)(a1 + 16) + v6))->operator=(v5))));
     }
   }
   return result;
@@ -11296,23 +11297,23 @@ void sub_8ED440(int a1, int a2, int a3)
       v5 = *(uint32_t *)(a1 + 16) + 12 * v3;
       if ( *(uint8_t *)(v5 + 8) == 0 )
       {
-        v6 = sub_BDED20(v5);
+        v6 = ((const G4SecureInt32 *)(uintptr_t)(v5))->GetValue();
         if ( a3 <= 0 )
         {
           if ( a3 != 0 )
           {
-            v6 = sub_BDF080(v4 + *(uint32_t *)(a1 + 16), a3);
+            v6 = (((const G4SecureInt32 *)(uintptr_t)(v4 + *(uint32_t *)(a1 + 16)))->operator+(a3));
             if ( v6 < 0 )
               v6 = 0;
           }
         }
         else
         {
-          v6 = sub_BDF080(v4 + *(uint32_t *)(a1 + 16), a3);
+          v6 = (((const G4SecureInt32 *)(uintptr_t)(v4 + *(uint32_t *)(a1 + 16)))->operator+(a3));
           if ( v6 > v7 )
             v6 = v7;
         }
-        sub_BDEE30(*(uint32_t *)(a1 + 16) + v4, v6);
+        (&(((G4SecureInt32 *)(uintptr_t)(*(uint32_t *)(a1 + 16) + v4))->operator=(v6)));
       }
     }
   }
@@ -11331,7 +11332,7 @@ unsigned int sub_8ED510(int a1, int a2, int a3)
   {
     result = sub_5B18B0(a2);
     if ( result <= 0x38 )
-      return (unsigned int)(uintptr_t)(sub_BDEE30(*(uint32_t *)(a1 + 16) + 12 * result, a3));
+      return (unsigned int)(uintptr_t)((&(((G4SecureInt32 *)(uintptr_t)(*(uint32_t *)(a1 + 16) + 12 * result))->operator=(a3))));
   }
   return result;
 }
@@ -11346,7 +11347,7 @@ unsigned int sub_8ED570(int a1, unsigned int a2, int a3)
 
   result = a2;
   if ( a2 <= 0x38 )
-    return (unsigned int)(uintptr_t)(sub_BDEE30(*(uint32_t *)(a1 + 16) + 12 * a2, a3));
+    return (unsigned int)(uintptr_t)((&(((G4SecureInt32 *)(uintptr_t)(*(uint32_t *)(a1 + 16) + 12 * a2))->operator=(a3))));
   return result;
 }
 
@@ -11360,7 +11361,7 @@ int sub_8ED5B0(int a1, unsigned int a2)
 
   result = 0;
   if ( a2 <= 0x38 )
-    return sub_BDED20(*(uint32_t *)(a1 + 16) + 12 * a2);
+    return ((const G4SecureInt32 *)(uintptr_t)(*(uint32_t *)(a1 + 16) + 12 * a2))->GetValue();
   return result;
 }
 
@@ -11379,7 +11380,7 @@ int sub_8ED5F0(int a1, int a2)
     && (unsigned int)(v3 = sub_5B18B0(a2)) <= 0x38
     && (v2 = 1, *(uint8_t *)((v4 = *(uint32_t *)(a1 + 16) + 12 * v3) + 8) == 0) )
   {
-    return sub_BDEF50(v4, 0);
+    return (((const G4SecureInt32 *)(uintptr_t)(v4))->operator>(0));
   }
   else
   {
@@ -11546,7 +11547,7 @@ LABEL_23:
       if ( v4 == v12 )
       {
         v31 = v12;
-        sub_BDECE0(&v40, 0);
+        (new (((void *)(uintptr_t)(&v40))) G4SecureInt32(0));
         v44 = v40;
         LOBYTE(v42) = 0;
         v45 = v41;
@@ -11580,7 +11581,7 @@ LABEL_23:
       if ( v6 >= (int32_t)v12[4] )
         goto LABEL_33;
       v29 = (int)(uintptr_t)(v12);
-      sub_BDECE0(&v40, 0);
+      (new (((void *)(uintptr_t)(&v40))) G4SecureInt32(0));
       v13 = v29;
       v44 = v40;
       v45 = v41;
@@ -13664,8 +13665,8 @@ int sub_8F2440(int a1, int a2)
     byte_20D3236 = 0;
     byte_20D3237 = 0;
     byte_20D3238 = 0;
-    sub_BDECE0(&unk_20D323C, 0);
-    sub_BDECE0(&unk_20D3244, 0);
+    (new (((void *)(uintptr_t)(&unk_20D323C))) G4SecureInt32(0));
+    (new (((void *)(uintptr_t)(&unk_20D3244))) G4SecureInt32(0));
     dword_20D324C = 0;
     dword_20D3250 = 0;
     dword_20D3254 = 0;
@@ -13677,8 +13678,8 @@ int sub_8F2440(int a1, int a2)
     dword_20D326C = 0;
     byte_20D3270 = 0;
     dword_20D3274 = 0;
-    sub_BDECE0(&unk_20D3278, *(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 157) ^ 1);
-    sub_BDECE0(&unk_20D3280, 1);
+    (new (((void *)(uintptr_t)(&unk_20D3278))) G4SecureInt32(*(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 157) ^ 1));
+    (new (((void *)(uintptr_t)(&unk_20D3280))) G4SecureInt32(1));
     sub_5DE820((int)(uintptr_t)(&dword_20D31E8 - 2));
     sub_5BD9C0((int)(uintptr_t)(&dword_20D31E8 - 2));
     sub_5DA910(&dword_20D31E8 - 2);
@@ -14067,9 +14068,9 @@ int sub_8F2FE0(uint32_t *a1, int a2)
   int v4;
   int *v5;
 
-  sub_BDEDB0(a1 + 463, a2);
-  v2 = sub_BDED20(a1 + 465);
-  result = sub_BDEF50(a1 + 463, v2);
+  (&(((G4SecureInt32 *)(uintptr_t)(a1 + 463))->operator+=(a2)));
+  v2 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 465))->GetValue();
+  result = (((const G4SecureInt32 *)(uintptr_t)(a1 + 463))->operator>(v2));
   if ( (uint8_t)result != 0 )
   {
     result = a1[465];
@@ -14670,7 +14671,7 @@ int sub_8F3DE0(int a1, int a2)
   g4_cxa_guard_t *v18;
 
   v2 = a1 + 5468;
-  sub_BDEE30(a1 + 5468, a2);
+  (&(((G4SecureInt32 *)(uintptr_t)(a1 + 5468))->operator=(a2)));
   if ( byte_20D3C30 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
   {
     sub_630BF0((int)(uintptr_t)(&dword_20D3C40));
@@ -14691,9 +14692,9 @@ int sub_8F3DE0(int a1, int a2)
   if ( byte_20D3C44 == 0 )
     v5 = (int *)(&dword_20D3C40);
   v6 = sub_631660((int)(uintptr_t)(v5), v4);
-  result = sub_BDEF50(v2, v6);
+  result = (((const G4SecureInt32 *)(uintptr_t)(v2))->operator>(v6));
   if ( (uint8_t)result != 0 )
-    result = (int)(uintptr_t)(sub_BDEE30(v2, v6));
+    result = (int)(uintptr_t)((&(((G4SecureInt32 *)(uintptr_t)(v2))->operator=(v6))));
   if ( *(int *)(a1 + 3388) > 0 )
   {
     if ( byte_20D3C30 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
@@ -14727,7 +14728,7 @@ int sub_8F3DE0(int a1, int a2)
     if ( v9 != -1 )
       v12 = v9 == 24;
     v16 = v12;
-    v13 = sub_BDED20(v2);
+    v13 = ((const G4SecureInt32 *)(uintptr_t)(v2))->GetValue();
     v14 = sub_631600((int)(uintptr_t)(v11), v13);
     if ( v14 == 24 || v16 )
     {
@@ -14741,7 +14742,7 @@ int sub_8F3DE0(int a1, int a2)
       v15 = sub_631660((int)(uintptr_t)(v11), (int)(uintptr_t)(v17) + 1);
       result = 0;
       if ( v18 != (g4_cxa_guard_t *)v15 )
-        result = (int)(float)((float)((float)(int)sub_BDF0C0(v2, v18) * 100.0) / (float)(v15 - (int)(uintptr_t)(v18)));
+        result = (int)(float)((float)((float)(int)(((const G4SecureInt32 *)(uintptr_t)(v2))->operator-((int32_t)(uintptr_t)(v18))) * 100.0) / (float)(v15 - (int)(uintptr_t)(v18)));
       *(uint32_t *)(a1 + 5040) = result;
     }
     *(uint32_t *)(a1 + 5036) = result;
@@ -14780,7 +14781,7 @@ int sub_8F4130(int a1)
   if ( v2 != -1 )
     v3 = v2 == 24;
   v9 = v3;
-  v4 = sub_BDED20(a1 + 5468);
+  v4 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 5468))->GetValue();
   v5 = sub_631600((int)(uintptr_t)(v1), v4);
   if ( v5 == 24 || v9 )
   {
@@ -14794,7 +14795,7 @@ int sub_8F4130(int a1)
     v8 = sub_631660((int)(uintptr_t)(v1), v7);
     result = 0;
     if ( v10 != v8 )
-      result = (int)(float)((float)((float)(int)sub_BDF0C0(a1 + 5468, v10) * 100.0) / (float)(v8 - v10));
+      result = (int)(float)((float)((float)(int)(((const G4SecureInt32 *)(uintptr_t)(a1 + 5468))->operator-(v10)) * 100.0) / (float)(v8 - v10));
     *(uint32_t *)(a1 + 5040) = result;
   }
   return result;
@@ -15004,7 +15005,7 @@ int sub_8F4B50(int a1)
   int v1;
   int *v2;
 
-  v1 = sub_BDEDA0(a1 + 5468);
+  v1 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 5468))->GetRawValue();
   if ( byte_20D3C30 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
   {
     sub_630BF0((int)(uintptr_t)(&dword_20D3C40));
@@ -15188,7 +15189,7 @@ int sub_8F5010()
   v1 = *(uint32_t *)(dword_20D7070 + 4988);
   if ( v1 != 0 )
   {
-    result = sub_BDEDA0(v1 + 288);
+    result = ((const G4SecureInt32 *)(uintptr_t)(v1 + 288))->GetRawValue();
     if ( result <= 9 )
       return sub_87B210(v1, 1);
   }
@@ -16698,7 +16699,7 @@ int sub_8F7860(int a1, int a2, char a3)
 
   v3 = (int *)a1;
   *(uint32_t *)a1 = a2;
-  sub_BDECE0(a1 + 4, 0);
+  (new (((void *)(uintptr_t)(a1 + 4))) G4SecureInt32(0));
   *(uint8_t *)(a1 + 12) = 0;
   *(uint32_t *)(a1 + 16) = 0;
   *(uint32_t *)(a1 + 20) = 0;
@@ -16723,7 +16724,7 @@ int sub_8F7860(int a1, int a2, char a3)
   *(uint32_t *)(a1 + 76) = -1;
   *(uint32_t *)(a1 + 80) = -1;
   *(uint32_t *)(a1 + 84) = -1;
-  sub_BDECE0(a1 + 88, 0);
+  (new (((void *)(uintptr_t)(a1 + 88))) G4SecureInt32(0));
   *(uint32_t *)(a1 + 96) = 0;
   *(uint32_t *)(a1 + 100) = 0;
   *(uint32_t *)(a1 + 104) = -1;
@@ -16750,7 +16751,7 @@ int sub_8F7860(int a1, int a2, char a3)
     v5 = (uint32_t *)(dword_20D7E90 + 276 * a2);
     *(uint32_t *)(a1 + 16) = v5[3];
     *(uint32_t *)(a1 + 20) = v5[4];
-    sub_BDEE30(result, v5[6]);
+    (&(((G4SecureInt32 *)(uintptr_t)(result))->operator=(v5[6])));
     v6 = dword_20D7E90 + 276 * a2;
     *(uint8_t *)(a1 + 12) = *(uint8_t *)(v6 + 28);
     v7 = *(char **)(v6 + 20);
@@ -16790,7 +16791,7 @@ int sub_8F7860(int a1, int a2, char a3)
     *(uint32_t *)(a1 + 76) = v14[60];
     *(uint32_t *)(a1 + 80) = v14[61];
     *(uint32_t *)(a1 + 84) = v14[62];
-    sub_BDEE30(a1 + 88, v14[63]);
+    (&(((G4SecureInt32 *)(uintptr_t)(a1 + 88))->operator=(v14[63])));
     v15 = (uint32_t *)(dword_20D7E90 + 276 * a2);
     *(uint32_t *)(a1 + 96) = v15[65];
     *(uint32_t *)(a1 + 100) = v15[67];
@@ -18438,7 +18439,7 @@ void sub_8FA8F0(int *a1)
   a1[1] = 0;
   a1[2] = 0;
   a1[3] = 0;
-  sub_BDECE0(a1 + 4, 0);
+  (new (((void *)(uintptr_t)(a1 + 4))) G4SecureInt32(0));
   a1[6] = 1;
   a1[7] = 0;
   a1[8] = -1;
@@ -18466,7 +18467,7 @@ int sub_8FA980()
     v1[1] = 0;
     v1[2] = 0;
     v1[3] = 0;
-    sub_BDECE0(v1 + 4, 0);
+    (new (((void *)(uintptr_t)(v1 + 4))) G4SecureInt32(0));
     v1[6] = 1;
     v1[7] = 0;
     v1[8] = -1;
@@ -23582,24 +23583,24 @@ int sub_909C90(uint32_t *a1, const void *a2_raw)
         if ( *(uint8_t *)(v11 + 8) == 0 )
         {
           v12 = (int)v7;
-          v13 = sub_BDED20(v11);
+          v13 = ((const G4SecureInt32 *)(uintptr_t)(v11))->GetValue();
           if ( (int)v7 <= 0 )
           {
             if ( v12 != 0 )
             {
-              v13 = sub_BDF080(v10 + *(uint32_t *)(v9 + 16), v12);
+              v13 = (((const G4SecureInt32 *)(uintptr_t)(v10 + *(uint32_t *)(v9 + 16)))->operator+(v12));
               if ( v13 < 0 )
                 v13 = 0;
             }
           }
           else
           {
-            v13 = sub_BDF080(v10 + *(uint32_t *)(v9 + 16), v12);
+            v13 = (((const G4SecureInt32 *)(uintptr_t)(v10 + *(uint32_t *)(v9 + 16)))->operator+(v12));
             if ( v13 > v12 )
               v13 = (int)v7;
           }
           v2 = 1;
-          sub_BDEE30(*(uint32_t *)(v9 + 16) + v10, v13);
+          (&(((G4SecureInt32 *)(uintptr_t)(*(uint32_t *)(v9 + 16) + v10))->operator=(v13)));
         }
       }
     }
@@ -27061,7 +27062,7 @@ LABEL_3:
       do
       {
         v12 = 4 * v9;
-        if ( (int)sub_BDEDA0(*(uint32_t *)(v11 + 4 * v9) + 288) > 0 )
+        if ( (int)((const G4SecureInt32 *)(uintptr_t)(*(uint32_t *)(v11 + 4 * v9) + 288))->GetRawValue() > 0 )
         {
           if ( a2 == 0 )
             goto LABEL_21;
@@ -27536,7 +27537,7 @@ LABEL_17:
 LABEL_24:
         if ( a2 > 0 )
         {
-          if ( (float)((float)a2 / (float)(int)sub_BDED20(a1 + 70)) < 20.0 )
+          if ( (float)((float)a2 / (float)(int)((const G4SecureInt32 *)(uintptr_t)(a1 + 70))->GetValue()) < 20.0 )
             sub_913030((int)(uintptr_t)(a1), 46, 0, (int *)0xBF800000);
           else
             sub_913030((int)(uintptr_t)(a1), 47, 0, (int *)0xBF800000);
@@ -27660,7 +27661,7 @@ int sub_913F10(const void *a1_ptr, int a2, int a3, g4_cxa_guard_t a4, g4_cxa_gua
     self->m_tookMeleeOrGunDamageFlag = true;
   }
 
-  if ( static_cast<uint8_t>(sub_BDEE90(reinterpret_cast<int *>(&self->m_maxHealthSecure), 0)) != 0
+  if ( static_cast<uint8_t>((((const G4SecureInt32 *)(uintptr_t)(reinterpret_cast<int *>(&self->m_maxHealthSecure)))->operator<=(0))) != 0
     && attackerObj != nullptr )
   {
     void *ragdoll = self->m_ragdollInstance;
@@ -27714,7 +27715,7 @@ int sub_913F10(const void *a1_ptr, int a2, int a3, g4_cxa_guard_t a4, g4_cxa_gua
       sub_8F4990(
           static_cast<int>(reinterpret_cast<uintptr_t>(creditedPlayer)),
           static_cast<int>(reinterpret_cast<uintptr_t>(self)));
-      if ( static_cast<uint8_t>(sub_BDEE90(reinterpret_cast<int *>(&self->m_maxHealthSecure), 0)) != 0 )
+      if ( static_cast<uint8_t>((((const G4SecureInt32 *)(uintptr_t)(reinterpret_cast<int *>(&self->m_maxHealthSecure)))->operator<=(0))) != 0 )
       {
         sub_8F1100(static_cast<int>(dword_20D7070), static_cast<int>(reinterpret_cast<uintptr_t>(self)));
         if ( byte_20D3C30 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
@@ -28832,10 +28833,10 @@ int sub_91D250(int a1, int a2)
   void *v6;
   unsigned int v8;
 
-  v2 = sub_BDEDA0(a2 + 88);
+  v2 = ((const G4SecureInt32 *)(uintptr_t)(a2 + 88))->GetRawValue();
   v3 = *(uint8_t *)(a2 + 12);
   v8 = v2;
-  v4 = sub_BDEDA0(a2 + 4);
+  v4 = ((const G4SecureInt32 *)(uintptr_t)(a2 + 4))->GetRawValue();
   v5 = *(uint32_t *)a2;
   v6 = sub_548500();
   sub_558860(a1, (int)(uintptr_t)(v6), 0, v5, v4, v3, v8);
@@ -28852,7 +28853,7 @@ int sub_91D2F0(int a1, int a2)
   unsigned int v3;
   void *v4;
 
-  v2 = sub_BDEDA0(a2 + 216);
+  v2 = ((const G4SecureInt32 *)(uintptr_t)(a2 + 216))->GetRawValue();
   v3 = *(uint32_t *)(a2 + 4);
   v4 = sub_548500();
   sub_558860(a1, (int)(uintptr_t)(v4), 7u, v3, v2, 0, 0);
@@ -28949,11 +28950,11 @@ int sub_91D580(int a1)
   uint8_t (&v6)[4] = _g4_u0._m0;
   uint8_t (&v7)[108] = _g4_u0._s1._m;
 
-  v1 = sub_BDEDA0(a1 + 216);
+  v1 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 216))->GetRawValue();
   v2 = *(uint32_t *)(a1 + 4);
   v3 = sub_548500();
   sub_558860((int)(uintptr_t)(v6), (int)(uintptr_t)(v3), 7u, v2, v1, 0, 0);
-  v4 = sub_BDED20(v7);
+  v4 = ((const G4SecureInt32 *)(uintptr_t)(v7))->GetValue();
   g4_std::string::Destroy(v6);
   return v4;
 }
@@ -28980,11 +28981,11 @@ int sub_91D640(int a1)
   result = 0;
   if ( *(uint8_t *)(a1 + 232) == 0 )
   {
-    v2 = sub_BDEDA0(a1 + 216);
+    v2 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 216))->GetRawValue();
     v3 = *(uint32_t *)(a1 + 4);
     v4 = sub_548500();
     sub_558860((int)(uintptr_t)(v6), (int)(uintptr_t)(v4), 8u, v3, v2, 0, 0);
-    v5 = sub_BDED20(v7);
+    v5 = ((const G4SecureInt32 *)(uintptr_t)(v7))->GetValue();
     g4_std::string::Destroy(v6);
     return v5;
   }
@@ -29043,8 +29044,8 @@ int sub_91D720(int a1, int a2)
   if ( *(uint8_t *)(a2 + 232) != 0 )
   {
     v14 = &dword_213B814;
-    sub_BDECE0(v15, 0);
-    sub_BDECE0(v16, 0);
+    (new (((void *)(uintptr_t)(v15))) G4SecureInt32(0));
+    (new (((void *)(uintptr_t)(v16))) G4SecureInt32(0));
     v17 = 0;
     v19 = 0;
     v18 = 0;
@@ -29061,7 +29062,7 @@ int sub_91D720(int a1, int a2)
     v35 = 0;
     v37 = 0;
     v39 = 0;
-    sub_BDEE30(v15, 0);
+    (&(((G4SecureInt32 *)(uintptr_t)(v15))->operator=(0)));
     v20 = 0;
     g4_std::string::construct_copy(v3, &v14);
     v4 = v15[1];
@@ -29101,7 +29102,7 @@ int sub_91D720(int a1, int a2)
   }
   else
   {
-    v10 = sub_BDEDA0(a2 + 216);
+    v10 = ((const G4SecureInt32 *)(uintptr_t)(a2 + 216))->GetRawValue();
     v11 = *(uint32_t *)(v2 + 4);
     v13 = v10;
     v12 = sub_548500();
@@ -29672,7 +29673,7 @@ int sub_91E860(int a1, int a2)
     v8 = (int *)(&dword_20D3C40);
   v17 = (void *)v7;
   v9 = sub_631600((int)(uintptr_t)(v8), v7) - *(uint32_t *)(a1 + 3388);
-  sub_BDEE30(a1 + 5468, v17);
+  (&(((G4SecureInt32 *)(uintptr_t)(a1 + 5468))->operator=((int32_t)(uintptr_t)(v17))));
   if ( byte_20D3C30 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
   {
     sub_630BF0((int)(uintptr_t)(&dword_20D3C40));
@@ -29700,9 +29701,9 @@ int sub_91E860(int a1, int a2)
   if ( byte_20D3C44 == 0 )
     v12 = (int *)(&dword_20D3C40);
   v18 = (void *)sub_631660((int)(uintptr_t)(v12), v11);
-  result = sub_BDEF50(a1 + 5468, v18);
+  result = (((const G4SecureInt32 *)(uintptr_t)(a1 + 5468))->operator>((int32_t)(uintptr_t)(v18)));
   if ( (uint8_t)result != 0 )
-    result = (int)(uintptr_t)(sub_BDEE30(a1 + 5468, v18));
+    result = (int)(uintptr_t)((&(((G4SecureInt32 *)(uintptr_t)(a1 + 5468))->operator=((int32_t)(uintptr_t)(v18)))));
   if ( v9 > 0 )
     return sub_91DEB0(a1, v9);
   return result;
@@ -29726,13 +29727,13 @@ int sub_91EC20(int a1, int a2)
   void *v11;
 
   v2 = a1 + 5468;
-  result = sub_BDEE50(a1 + 5468, a2);
+  result = (((const G4SecureInt32 *)(uintptr_t)(a1 + 5468))->operator==(a2));
   if ( (uint8_t)result == 0 )
   {
     result = *(uint32_t *)(a1 + 3388);
     if ( result >= 0 )
     {
-      sub_BDEE30(v2, a2);
+      (&(((G4SecureInt32 *)(uintptr_t)(v2))->operator=(a2)));
       if ( byte_20D3C30 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
       {
         sub_630BF0((int)(uintptr_t)(&dword_20D3C40));
@@ -29760,8 +29761,8 @@ int sub_91EC20(int a1, int a2)
       if ( byte_20D3C44 == 0 )
         v6 = (int *)(&dword_20D3C40);
       v10 = (void *)sub_631660((int)(uintptr_t)(v6), v5);
-      if ( (uint8_t)sub_BDEF50(v2, v10) != 0 )
-        sub_BDEE30(v2, v10);
+      if ( (uint8_t)(((const G4SecureInt32 *)(uintptr_t)(v2))->operator>((int32_t)(uintptr_t)(v10))) != 0 )
+        (&(((G4SecureInt32 *)(uintptr_t)(v2))->operator=((int32_t)(uintptr_t)(v10))));
       if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
       {
         sub_82DAB0((int)(uintptr_t)(&dword_20D49A0));
@@ -29808,11 +29809,11 @@ int sub_91EF20(int a1, int a2)
   void *v12;
 
   v2 = a1 + 5468;
-  v3 = sub_BDF080(a1 + 5468, a2);
-  result = sub_BDEE50(a1 + 5468, v3);
+  v3 = (((const G4SecureInt32 *)(uintptr_t)(a1 + 5468))->operator+(a2));
+  result = (((const G4SecureInt32 *)(uintptr_t)(a1 + 5468))->operator==(v3));
   if ( (uint8_t)result == 0 && *(int *)(a1 + 3388) >= 0 )
   {
-    sub_BDEE30(v2, v3);
+    (&(((G4SecureInt32 *)(uintptr_t)(v2))->operator=(v3)));
     if ( byte_20D3C30 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
     {
       sub_630BF0((int)(uintptr_t)(&dword_20D3C40));
@@ -29840,8 +29841,8 @@ int sub_91EF20(int a1, int a2)
     if ( byte_20D3C44 == 0 )
       v7 = (int *)(&dword_20D3C40);
     v11 = (void *)sub_631660((int)(uintptr_t)(v7), v6);
-    if ( (uint8_t)sub_BDEF50(v2, v11) != 0 )
-      sub_BDEE30(v2, v11);
+    if ( (uint8_t)(((const G4SecureInt32 *)(uintptr_t)(v2))->operator>((int32_t)(uintptr_t)(v11))) != 0 )
+      (&(((G4SecureInt32 *)(uintptr_t)(v2))->operator=((int32_t)(uintptr_t)(v11))));
     if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
     {
       sub_82DAB0((int)(uintptr_t)(&dword_20D49A0));
@@ -30118,14 +30119,14 @@ LABEL_15:
         v82 = nullptr;
         v83 = nullptr;
         v84 = nullptr;
-        v5 = sub_BDED20(v2 + 4);
+        v5 = ((const G4SecureInt32 *)(uintptr_t)(v2 + 4))->GetValue();
         v69 = 8 * v5;
         v60 = 0;
         v64 = 0;
         v72 = v2;
         while ( 1 )
         {
-          if ( (int32_t)(sub_BDF080(v65, v63)) <= (signed int)v5 )
+          if ( (int32_t)((((const G4SecureInt32 *)(uintptr_t)(v65))->operator+(v63))) <= (signed int)v5 )
           {
             v19 = v72;
             v20 = (uint32_t *)(sub_548500());
@@ -30192,7 +30193,7 @@ LABEL_15:
                 }
               }
             }
-            sub_BDEDB0(v65, v63);
+            (&(((G4SecureInt32 *)(uintptr_t)(v65))->operator+=(v63)));
             if ( v62 < 0 )
             {
               if ( byte_20D12E0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D12E0) != 0 )
@@ -30616,11 +30617,11 @@ int sub_9205E0(uint32_t *a1, void *a2_raw)
         v33 = sub_59D770();
         sub_5B8020((int)(uintptr_t)(v33), 0);
       }
-      v40 = (g4_cxa_guard_t *)sub_BDEDA0(a1 + 54);
+      v40 = (g4_cxa_guard_t *)((const G4SecureInt32 *)(uintptr_t)(a1 + 54))->GetRawValue();
       v48 = a1[1];
       v5 = sub_548500();
       sub_558860((int)(uintptr_t)(s_v61.v61), (int)(uintptr_t)(v5), 7u, v48, (int)(uintptr_t)(v40), 0, 0);
-      v49 = sub_BDED20(s_v61.v62);
+      v49 = ((const G4SecureInt32 *)(uintptr_t)(s_v61.v62))->GetValue();
       g4_std::string::Destroy(s_v61.v61);
       v6 = a1[1];
       if ( byte_20D5130 == 0 )
@@ -30660,13 +30661,13 @@ int sub_9205E0(uint32_t *a1, void *a2_raw)
         {
           v37 = *(uint32_t *)(a2 + 1132);
           v41 = (g4_cxa_guard_t *)a1[56];
-          v12 = sub_BDED20(v11);
+          v12 = ((const G4SecureInt32 *)(uintptr_t)(v11))->GetValue();
           v13 = v37;
           if ( (int)(uintptr_t)(v41) <= 0 )
           {
             if ( v41 != nullptr )
             {
-              v12 = sub_BDF080(*(uint32_t *)(v37 + 16) + v51, v41);
+              v12 = (((const G4SecureInt32 *)(uintptr_t)(*(uint32_t *)(v37 + 16) + v51))->operator+((int32_t)(uintptr_t)(v41)));
               v13 = v37;
               if ( v12 < 0 )
                 v12 = 0;
@@ -30674,13 +30675,13 @@ int sub_9205E0(uint32_t *a1, void *a2_raw)
           }
           else
           {
-            v14 = sub_BDF080(*(uint32_t *)(v37 + 16) + v51, v41);
+            v14 = (((const G4SecureInt32 *)(uintptr_t)(*(uint32_t *)(v37 + 16) + v51))->operator+((int32_t)(uintptr_t)(v41)));
             v13 = v37;
             v12 = (int)v9;
             if ( v14 <= (int)v9 )
               v12 = v14;
           }
-          sub_BDEE30(*(uint32_t *)(v13 + 16) + v51, v12);
+          (&(((G4SecureInt32 *)(uintptr_t)(*(uint32_t *)(v13 + 16) + v51))->operator=(v12)));
         }
       }
       if ( *(uint8_t *)(a2 + 5460) == 0 )
@@ -30703,11 +30704,11 @@ int sub_9205E0(uint32_t *a1, void *a2_raw)
           }
         }
       }
-      v38 = sub_BDEDA0(a1 + 54);
+      v38 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 54))->GetRawValue();
       v42 = (g4_cxa_guard_t *)a1[1];
       v15 = sub_548500();
       sub_558860((int)(uintptr_t)(s_v63.v63), (int)(uintptr_t)(v15), 7u, (unsigned int)(uintptr_t)(v42), v38, 0, 0);
-      v52 = sub_BDED20(s_v63.v64);
+      v52 = ((const G4SecureInt32 *)(uintptr_t)(s_v63.v64))->GetValue();
       g4_std::string::Destroy(s_v63.v63);
       v16 = *(uint32_t *)(dword_20D97B0 + 76);
       if ( v16 >= 0 && v16 < (unsigned int)dword_20D95C0 )
@@ -30750,7 +30751,7 @@ int sub_9205E0(uint32_t *a1, void *a2_raw)
         v18 = nullptr;
         if ( byte_20D32A4 == 0 )
           v18 = (int *)(&dword_20D32A0);
-        sub_BDF3C0(v18 + 2);
+        (&(((G4SecureInt32 *)(uintptr_t)(v18 + 2))->operator++(0)));
         sub_6E54B0(v60);
         v19 = (char *)sub_6E54F0();
         sub_6F5DF0((int)(uintptr_t)(v60), v19);
@@ -30806,10 +30807,10 @@ int sub_920D80(int a1)
   unsigned int v8;
   alignas(4) uint8_t v9[112];
 
-  v1 = sub_BDEDA0(a1 + 88);
+  v1 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 88))->GetRawValue();
   v2 = *(uint8_t *)(a1 + 12);
   v8 = v1;
-  v3 = sub_BDEDA0(a1 + 4);
+  v3 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 4))->GetRawValue();
   v4 = *(uint32_t *)a1;
   v5 = sub_548500();
   sub_558860((int)(uintptr_t)(v9), (int)(uintptr_t)(v5), 0, v4, v3, v2, v8);
@@ -30848,9 +30849,9 @@ int sub_920E50(int a1)
   v1 = *((uint32_t *)sub_548500() + 41);
   if ( v1 != 0 )
     sub_554660(v1);
-  v12 = sub_BDEDA0(a1 + 92);
+  v12 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 92))->GetRawValue();
   v7 = *(uint8_t *)(a1 + 16);
-  v13 = sub_BDEDA0(a1 + 8);
+  v13 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 8))->GetRawValue();
   v14 = *(uint32_t *)(a1 + 4);
   v2 = sub_548500();
   sub_558860((int)(uintptr_t)(v15), (int)(uintptr_t)(v2), 0, v14, v13, v7, v12);
@@ -30859,9 +30860,9 @@ int sub_920E50(int a1)
   result = 0;
   if ( v9 != 0 )
   {
-    v4 = sub_BDEDA0(a1 + 92);
+    v4 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 92))->GetRawValue();
     v8 = *(uint8_t *)(a1 + 16);
-    v5 = sub_BDEDA0(a1 + 8);
+    v5 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 8))->GetRawValue();
     v10 = *(uint32_t *)(a1 + 4);
     v6 = sub_548500();
     sub_558860((int)(uintptr_t)(v16), (int)(uintptr_t)(v6), 0, v10, v5, v8, v4);
@@ -30913,9 +30914,9 @@ int sub_920FE0(int a1)
       v3 = v2;
     v15 = (float)v3;
   }
-  v16 = sub_BDEDA0(a1 + 92);
+  v16 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 92))->GetRawValue();
   v11 = *(uint8_t *)(a1 + 16);
-  v17 = sub_BDEDA0(a1 + 8);
+  v17 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 8))->GetRawValue();
   v18 = *(uint32_t *)(a1 + 4);
   v4 = sub_548500();
   sub_558860((int)(uintptr_t)(v19), (int)(uintptr_t)(v4), 0, v18, v17, v11, v16);
@@ -30924,10 +30925,10 @@ int sub_920FE0(int a1)
   result = 0;
   if ( v12 != 0 )
   {
-    v6 = sub_BDEDA0(a1 + 92);
+    v6 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 92))->GetRawValue();
     v7 = *(uint8_t *)(a1 + 16);
     v13 = v6;
-    v8 = sub_BDEDA0(a1 + 8);
+    v8 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 8))->GetRawValue();
     v9 = *(uint32_t *)(a1 + 4);
     v10 = sub_548500();
     sub_558860((int)(uintptr_t)(v20), (int)(uintptr_t)(v10), 0, v9, v8, v7, v13);
@@ -30997,10 +30998,10 @@ int sub_9211A0(int a1)
       v6 = v5;
     v22 = (float)v6;
   }
-  v7 = sub_BDEDA0(a1 + 92);
+  v7 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 92))->GetRawValue();
   v18 = *(uint8_t *)(a1 + 16);
   v23 = v7;
-  v26 = sub_BDEDA0(a1 + 8);
+  v26 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 8))->GetRawValue();
   v29 = *(uint32_t *)(a1 + 4);
   v8 = sub_548500();
   v9 = 0;
@@ -31009,9 +31010,9 @@ int sub_9211A0(int a1)
   g4_std::string::Destroy(v30);
   if ( v19 != 0 )
   {
-    v24 = sub_BDEDA0(a1 + 92);
+    v24 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 92))->GetRawValue();
     v27 = *(uint8_t *)(a1 + 16);
-    v10 = sub_BDEDA0(a1 + 8);
+    v10 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 8))->GetRawValue();
     v21 = *(uint32_t *)(a1 + 4);
     v11 = sub_548500();
     sub_558860((int)(uintptr_t)(v31), (int)(uintptr_t)(v11), 0, v21, v10, v27, v24);
@@ -31142,14 +31143,14 @@ LABEL_5:
   }
   else
   {
-    v7 = sub_BDEDA0(a1 + 88);
+    v7 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 88))->GetRawValue();
     v8 = *(uint8_t *)(a1 + 12);
     v11 = v7;
-    v9 = sub_BDEDA0(a1 + 4);
+    v9 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 4))->GetRawValue();
     v12 = *(uint32_t *)a1;
     v10 = sub_548500();
     sub_558860((int)(uintptr_t)(v15), (int)(uintptr_t)(v10), 0, v12, v9, v8, v11);
-    v13 = sub_BDED20(v16);
+    v13 = ((const G4SecureInt32 *)(uintptr_t)(v16))->GetValue();
     g4_std::string::Destroy(v15);
     return v13;
   }
@@ -31181,9 +31182,9 @@ int sub_9217A0(int a1)
   uint8_t (&v16)[96] = _g4_u0._m0;
   int &v17 = _g4_u0._s1._m;
 
-  v12 = sub_BDEDA0(a1 + 88);
+  v12 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 88))->GetRawValue();
   v8 = *(uint8_t *)(a1 + 12);
-  v13 = sub_BDEDA0(a1 + 4);
+  v13 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 4))->GetRawValue();
   v14 = *(uint32_t *)a1;
   v1 = sub_548500();
   sub_558860((int)(uintptr_t)(v15), (int)(uintptr_t)(v1), 0, v14, v13, v8, v12);
@@ -31191,10 +31192,10 @@ int sub_9217A0(int a1)
   g4_std::string::Destroy(v15);
   if ( v9 == 0 )
     return *(uint32_t *)(a1 + 100);
-  v3 = sub_BDEDA0(a1 + 88);
+  v3 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 88))->GetRawValue();
   v4 = *(uint8_t *)(a1 + 12);
   v10 = v3;
-  v5 = sub_BDEDA0(a1 + 4);
+  v5 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 4))->GetRawValue();
   v6 = *(uint32_t *)a1;
   v7 = sub_548500();
   sub_558860((int)(uintptr_t)(v16), (int)(uintptr_t)(v7), 0, v6, v5, v4, v10);
@@ -31243,9 +31244,9 @@ int sub_921910(int a1)
   v2 = 0;
   if ( (uint8_t)sub_795DB0((int)(uintptr_t)(v1), 7u) == 0 )
   {
-    v13 = sub_BDEDA0(a1 + 88);
+    v13 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 88))->GetRawValue();
     v10 = *(uint8_t *)(a1 + 12);
-    v14 = sub_BDEDA0(a1 + 4);
+    v14 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 4))->GetRawValue();
     v15 = *(uint32_t *)a1;
     v4 = sub_548500();
     sub_558860((int)(uintptr_t)(v16), (int)(uintptr_t)(v4), 0, v15, v14, v10, v13);
@@ -31253,10 +31254,10 @@ int sub_921910(int a1)
     g4_std::string::Destroy(v16);
     if ( v11 != 0 )
     {
-      v5 = sub_BDEDA0(a1 + 88);
+      v5 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 88))->GetRawValue();
       v6 = *(uint8_t *)(a1 + 12);
       v12 = v5;
-      v7 = sub_BDEDA0(a1 + 4);
+      v7 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 4))->GetRawValue();
       v8 = *(uint32_t *)a1;
       v9 = sub_548500();
       sub_558860((int)(uintptr_t)(v17), (int)(uintptr_t)(v9), 0, v8, v7, v6, v12);
@@ -31431,9 +31432,9 @@ LABEL_8:
       v25 = &unk_20D2580;
     sub_585D50((int)(uintptr_t)(v25), &v58);
     g4_std::string::Destroy(&v58);
-    v26 = sub_BDEDA0(v53 + 92);
+    v26 = ((const G4SecureInt32 *)(uintptr_t)(v53 + 92))->GetRawValue();
     v27 = *(uint8_t *)(v53 + 16);
-    v44 = (void *)sub_BDEDA0(v53 + 8);
+    v44 = (void *)((const G4SecureInt32 *)(uintptr_t)(v53 + 8))->GetRawValue();
     v52 = *(uint32_t *)(v53 + 4);
     v28 = sub_548500();
     sub_558860((int)(uintptr_t)(v62), (int)(uintptr_t)(v28), 0, v52, (int)(uintptr_t)(v44), v27, v26);
@@ -31591,15 +31592,15 @@ bool sub_922190(int a1, int a2, int a3, int a4, char a5)
           v28 = sub_59D770();
           sub_5B8020((int)(uintptr_t)(v28), 0);
         }
-        v36 = (g4_cxa_guard_t *)sub_BDEDA0(a1 + 92);
+        v36 = (g4_cxa_guard_t *)((const G4SecureInt32 *)(uintptr_t)(a1 + 92))->GetRawValue();
         v39 = *(uint8_t *)(a1 + 16);
-        v29 = sub_BDEDA0(a1 + 8);
+        v29 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 8))->GetRawValue();
         v42 = *(uint32_t *)(a1 + 4);
         v10 = sub_548500();
         sub_558860((int)(uintptr_t)(v45), (int)(uintptr_t)(v10), 0, v42, v29, v39, (unsigned int)(uintptr_t)(v36));
         v37 = v45[47];
         g4_std::string::Destroy(v45);
-        v11 = sub_BDF080(a2 + 5468, *(uint32_t *)(a1 + 124) * a4);
+        v11 = (((const G4SecureInt32 *)(uintptr_t)(a2 + 5468))->operator+(*(uint32_t *)(a1 + 124) * a4));
         sub_91EC20(a2, v11);
         if ( v37 != 0 )
         {
@@ -31653,7 +31654,7 @@ bool sub_922190(int a1, int a2, int a3, int a4, char a5)
           v17 = nullptr;
           if ( byte_20D32A4 == 0 )
             v17 = (int *)(&dword_20D32A0);
-          sub_BDF3C0(v17 + 2);
+          (&(((G4SecureInt32 *)(uintptr_t)(v17 + 2))->operator++(0)));
           sub_6E54B0(v44);
           v18 = (char *)sub_6E54F0();
           sub_6F5DF0((int)(uintptr_t)(v44), v18);
@@ -31806,7 +31807,7 @@ LABEL_6:
       if ( *(uint8_t *)(v5 + 8) == 0 )
       {
         v6 = (int)(uintptr_t)(g4_std::map_int_GrenadeDefinition_e33f47::opIndex((std::map<int,GrenadeDefinition> *)(a1 + 7), &a2));
-        return sub_BDEF50(v6, 0);
+        return (((const G4SecureInt32 *)(uintptr_t)(v6))->operator>(0));
       }
     }
   }
@@ -31846,7 +31847,7 @@ LABEL_6:
     if ( a1 + 8 != v4 && a2 >= (int32_t)v4[4] )
     {
       v5 = (int)(uintptr_t)(g4_std::map_int_GrenadeDefinition_e33f47::opIndex((std::map<int,GrenadeDefinition> *)(a1 + 7), &a2));
-      return sub_BDED20(v5);
+      return ((const G4SecureInt32 *)(uintptr_t)(v5))->GetValue();
     }
   }
   return result;
@@ -31900,19 +31901,19 @@ LABEL_6:
       if ( *(uint8_t *)(result + 8) == 0 )
       {
         v9 = result;
-        v8 = sub_BDED20(result);
+        v8 = ((const G4SecureInt32 *)(uintptr_t)(result))->GetValue();
         if ( v4 <= 0 )
         {
           if ( v4 != 0 )
           {
-            v8 = sub_BDF080(v9, v4);
+            v8 = (((const G4SecureInt32 *)(uintptr_t)(v9))->operator+(v4));
             if ( v8 < 0 )
               v8 = (int)(uintptr_t)(v6);
           }
         }
         else
         {
-          v8 = sub_BDF080(v9, v4);
+          v8 = (((const G4SecureInt32 *)(uintptr_t)(v9))->operator+(v4));
           if ( v8 > a4 )
             v8 = a4;
         }
@@ -31963,7 +31964,7 @@ LABEL_6:
     if ( v2 + 8 != v5 && v1 >= (int32_t)v5[4] )
     {
       v6 = (int)(uintptr_t)(g4_std::map_int_GrenadeDefinition_e33f47::opIndex((std::map<int,GrenadeDefinition> *)(v2 + 7), v7));
-      return sub_BDED20(v6);
+      return ((const G4SecureInt32 *)(uintptr_t)(v6))->GetValue();
     }
   }
   return result;
@@ -33825,10 +33826,10 @@ int sub_92A570(const void *a1_ptr)
   {
     return v1;
   }
-  v2 = sub_BDF080(a1 + 5468, *(uint32_t *)(dword_20D9630 + 440));
-  if ( (uint8_t)sub_BDEE50(a1 + 5468, v2) == 0 && *(int *)(a1 + 3388) >= 0 )
+  v2 = (((const G4SecureInt32 *)(uintptr_t)(a1 + 5468))->operator+(*(uint32_t *)(dword_20D9630 + 440)));
+  if ( (uint8_t)(((const G4SecureInt32 *)(uintptr_t)(a1 + 5468))->operator==(v2)) == 0 && *(int *)(a1 + 3388) >= 0 )
   {
-    sub_BDEE30(a1 + 5468, v2);
+    (&(((G4SecureInt32 *)(uintptr_t)(a1 + 5468))->operator=(v2)));
     if ( byte_20D3C30 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
     {
       sub_630BF0((int)(uintptr_t)(&dword_20D3C40));
@@ -33856,8 +33857,8 @@ int sub_92A570(const void *a1_ptr)
     if ( byte_20D3C44 == 0 )
       v5 = (int *)(&dword_20D3C40);
     v33 = (void *)sub_631660((int)(uintptr_t)(v5), v4);
-    if ( (uint8_t)sub_BDEF50(a1 + 5468, v33) != 0 )
-      sub_BDEE30(a1 + 5468, v33);
+    if ( (uint8_t)(((const G4SecureInt32 *)(uintptr_t)(a1 + 5468))->operator>((int32_t)(uintptr_t)(v33))) != 0 )
+      (&(((G4SecureInt32 *)(uintptr_t)(a1 + 5468))->operator=((int32_t)(uintptr_t)(v33))));
     if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
     {
       sub_82DAB0((int)(uintptr_t)(&dword_20D49A0));
@@ -34326,9 +34327,9 @@ int sub_92B4F0(void *a1_ptr, int a2, char a3)
   v3 = *((uint32_t *)sub_548500() + 41);
   if ( v3 != 0 )
     sub_554660(v3);
-  v17 = sub_BDEDA0(a1 + 92);
+  v17 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 92))->GetRawValue();
   v13 = *(uint8_t *)(a1 + 16);
-  v19 = sub_BDEDA0(a1 + 8);
+  v19 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 8))->GetRawValue();
   v20 = *(uint32_t *)(a1 + 4);
   v4 = sub_548500();
   sub_558860((int)(uintptr_t)(v21), (int)(uintptr_t)(v4), 0, v20, v19, v13, v17);
@@ -34338,10 +34339,10 @@ int sub_92B4F0(void *a1_ptr, int a2, char a3)
   v6 = 0;
   if ( v15 != 0 )
   {
-    v7 = sub_BDEDA0(a1 + 92);
+    v7 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 92))->GetRawValue();
     v18 = *(uint8_t *)(a1 + 16);
     v14 = v7;
-    v8 = sub_BDEDA0(a1 + 8);
+    v8 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 8))->GetRawValue();
     v9 = *(uint32_t *)(a1 + 4);
     v16 = v8;
     v10 = sub_548500();
@@ -35092,13 +35093,13 @@ int sub_92D4B0(int a1)
       if ( *(uint8_t *)(a1 + 3378) == 0
         && *(uint8_t *)(a1 + 1944) != 0
         && (*(uint8_t (**)(int))(*(uint32_t *)a1 + 248))(a1) != 0
-        || (v3 = (*(int (**)(int))(*(uint32_t *)a1 + 456))(a1), (int)sub_BDEDA0(v3 + 288) <= 0)
+        || (v3 = (*(int (**)(int))(*(uint32_t *)a1 + 456))(a1), (int)((const G4SecureInt32 *)(uintptr_t)(v3 + 288))->GetRawValue() <= 0)
         || (v4 = (*(int (**)(int))(*(uint32_t *)a1 + 456))(a1),
             (*(int (**)(int, int))(*(uint32_t *)v4 + 116))(v4, 220) != 0) )
       {
         v5 = *(void (**)(int, uint32_t, bool))(*(uint32_t *)a1 + 668);
         v6 = G4_VCALL<int>(a1, 456);
-        v7 = sub_BDEDA0(v6 + 288);
+        v7 = ((const G4SecureInt32 *)(uintptr_t)(v6 + 288))->GetRawValue();
         v5(a1, 0, v7 <= 0);
       }
       if ( (*(uint8_t *)(a1 + 1876) & 0x10) != 0 )
@@ -36672,7 +36673,7 @@ void g4_Player_InitOwnFields(Player *self)
   *(uint32_t *)(a1 + 5424) = 0;
   *(uint32_t *)(a1 + 5428) = 0;
   *(uint32_t *)(a1 + 5432) = (uint32_t)(uintptr_t)(&dword_213B814);
-  sub_BDECE0(a1 + 5436, 0);
+  (new (((void *)(uintptr_t)(a1 + 5436))) G4SecureInt32(0));
   *(uint32_t *)(a1 + 5444) = 0;
   sub_5F76C0((uint32_t *)(a1 + 5444), 0);
   *(uint32_t *)(a1 + 5448) = 0;
@@ -36685,8 +36686,8 @@ void g4_Player_InitOwnFields(Player *self)
   *(uint8_t *)(a1 + 5465) = 0;
   *(uint8_t *)(a1 + 5466) = 0;
   *(uint8_t *)(a1 + 5467) = 0;
-  sub_BDECE0(a1 + 5468, 0);
-  sub_BDECC0(a1 + 5476);
+  (new (((void *)(uintptr_t)(a1 + 5468))) G4SecureInt32(0));
+  (new (((void *)(uintptr_t)(a1 + 5476))) G4SecureInt32());
   *(uint32_t *)(a1 + 5484) = 0;
   *(uint32_t *)(a1 + 5488) = 0;
   *(uint8_t *)(a1 + 5492) = 0;
@@ -41490,7 +41491,7 @@ void sub_95B9C0(const void *a1_raw, int a2)
   char *v10;
   alignas(8) uint32_t v11[5];
 
-  sub_BDECE0(v11, a2);
+  (new (((void *)(uintptr_t)(v11))) G4SecureInt32(a2));
   v2 = v11[1];
   v3 = *(uint8_t *)(a1 + 62) == 0;
   *(uint32_t *)(a1 + 208) = v11[0];
@@ -41699,11 +41700,11 @@ void sub_95CFB0(void *a1_ptr, char a2, uint8_t a3)
       else
       {
         v17 = *(g4_cxa_guard_t **)(a1 + 228);
-        v15 = (void *)sub_BDEDA0(a1 + 216);
+        v15 = (void *)((const G4SecureInt32 *)(uintptr_t)(a1 + 216))->GetRawValue();
         v13 = *(uint32_t *)(a1 + 4);
         v4 = sub_548500();
         sub_558860((int)(uintptr_t)(v22), (int)(uintptr_t)(v4), 8u, v13, (int)(uintptr_t)(v15), 0, 0);
-        v14 = (g4_cxa_guard_t *)sub_BDED20(v23);
+        v14 = (g4_cxa_guard_t *)((const G4SecureInt32 *)(uintptr_t)(v23))->GetValue();
         g4_std::string::Destroy(v22);
         v5 = *(uint32_t *)(a1 + 4);
         v19 = (uint32_t *)(sub_548500());
@@ -43609,7 +43610,7 @@ int sub_95F4A0(int a1, int a2)
 {
   int64_t v3;
 
-  sub_BDECE0(&v3, a2);
+  (new (((void *)(uintptr_t)(&v3))) G4SecureInt32(a2));
   *(uint64_t *)(a1 + 208) = v3;
   return a1;
 }
@@ -43620,8 +43621,8 @@ int sub_95F4A0(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_95F500(int a1)
 {
-  sub_BDED60(a1 + 208);
-  return sub_BDEDA0(a1 + 208);
+  ((const G4SecureInt32 *)(uintptr_t)(a1 + 208))->VerifyAndRepair();
+  return ((const G4SecureInt32 *)(uintptr_t)(a1 + 208))->GetRawValue();
 }
 
 // ----------------------------------------------------------------------------
@@ -46036,7 +46037,7 @@ LABEL_6:
     {
       if ( (int32_t)v4[4] <= v3 )
         return v4 + 5;
-      sub_BDECE0(&v18, 0);
+      (new (((void *)(uintptr_t)(&v18))) G4SecureInt32(0));
       v22 = v18;
       v23 = v19;
       LOBYTE(v20) = 0;
@@ -46098,7 +46099,7 @@ LABEL_24:
       return v4 + 5;
     }
   }
-  sub_BDECE0(&v18, 0);
+  (new (((void *)(uintptr_t)(&v18))) G4SecureInt32(0));
   LOBYTE(v20) = 0;
   v11 = *a2;
   v22 = v18;

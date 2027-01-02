@@ -1,4 +1,5 @@
 #include "Game/Grapher/TU20MiddlewareTypes.h"
+#include "Core/Utils/G4SecureInt32.h"
 #include "Game/CoreStates/Wave24GameManagerDecls.h"
 #include "Game/Grapher/GameActorLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
@@ -1632,7 +1633,7 @@ int sub_B672E0()
   int v0;
 
   v0 = sub_8FA980();
-  return (int)(uintptr_t)(sub_BDEE30(v0 + 16, 0));
+  return (int)(uintptr_t)((&(((G4SecureInt32 *)(uintptr_t)(v0 + 16))->operator=(0))));
 }
 
 // ----------------------------------------------------------------------------
@@ -1685,8 +1686,8 @@ int sub_B673A0()
   v1 = result;
   if ( result != 0 )
   {
-    v2 = sub_BDEDA0(result + 280);
-    return (int)(uintptr_t)(sub_BDEE30(v1 + 288, v2));
+    v2 = ((const G4SecureInt32 *)(uintptr_t)(result + 280))->GetRawValue();
+    return (int)(uintptr_t)((&(((G4SecureInt32 *)(uintptr_t)(v1 + 288))->operator=(v2))));
   }
   return result;
 }
@@ -7947,10 +7948,10 @@ int sub_B71280()
   int *v5;
 
   v0 = sub_8F0680();
-  v1 = sub_BDED20(v0 + 5436) + 100;
+  v1 = ((const G4SecureInt32 *)(uintptr_t)(v0 + 5436))->GetValue() + 100;
   v2 = sub_8F0680() + 5436;
-  sub_BDEE30(v2, v1);
-  v3 = sub_BDED20(v2);
+  (&(((G4SecureInt32 *)(uintptr_t)(v2))->operator=(v1)));
+  v3 = ((const G4SecureInt32 *)(uintptr_t)(v2))->GetValue();
   if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
   {
     sub_5B54D0(&dword_20D34C0);
@@ -7987,10 +7988,10 @@ int sub_B713F0()
   int *v5;
 
   v0 = sub_8F0680();
-  v1 = sub_BDED20(v0 + 5436) + 250;
+  v1 = ((const G4SecureInt32 *)(uintptr_t)(v0 + 5436))->GetValue() + 250;
   v2 = sub_8F0680() + 5436;
-  sub_BDEE30(v2, v1);
-  v3 = sub_BDED20(v2);
+  (&(((G4SecureInt32 *)(uintptr_t)(v2))->operator=(v1)));
+  v3 = ((const G4SecureInt32 *)(uintptr_t)(v2))->GetValue();
   if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
   {
     sub_5B54D0(&dword_20D34C0);
@@ -8027,10 +8028,10 @@ int sub_B71560()
   int *v5;
 
   v0 = sub_8F0680();
-  v1 = sub_BDED20(v0 + 5436) + 500;
+  v1 = ((const G4SecureInt32 *)(uintptr_t)(v0 + 5436))->GetValue() + 500;
   v2 = sub_8F0680() + 5436;
-  sub_BDEE30(v2, v1);
-  v3 = sub_BDED20(v2);
+  (&(((G4SecureInt32 *)(uintptr_t)(v2))->operator=(v1)));
+  v3 = ((const G4SecureInt32 *)(uintptr_t)(v2))->GetValue();
   if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
   {
     sub_5B54D0(&dword_20D34C0);
@@ -9807,10 +9808,10 @@ int sub_B75030()
   if ( result != 0 )
   {
     v2 = sub_8F0680();
-    v3 = sub_BDED20(v2 + 5436) + 2750;
+    v3 = ((const G4SecureInt32 *)(uintptr_t)(v2 + 5436))->GetValue() + 2750;
     v4 = sub_8F0680() + 5436;
-    sub_BDEE30(v4, v3);
-    v5 = sub_BDED20(v4);
+    (&(((G4SecureInt32 *)(uintptr_t)(v4))->operator=(v3)));
+    v5 = ((const G4SecureInt32 *)(uintptr_t)(v4))->GetValue();
     if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
     {
       sub_5B54D0(&dword_20D34C0);

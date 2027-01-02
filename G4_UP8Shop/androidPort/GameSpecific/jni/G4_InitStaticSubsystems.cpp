@@ -53,7 +53,7 @@ extern "C" {
   void g4_ctor_a184f0(void) __asm__("_Z10sub_A184F0v"); // [ 23] G4_UP8Shop/sources/Game/AI/TU18_TemplateLoaderAndAICamera.cpp:431
   void g4_ctor_a94830(void) __asm__("_Z10sub_A94830v"); // [ 24] G4_UP8Shop/sources/Core/XmlData/TU19_VFXAndXmlDataSchemas.cpp:198
   void g4_ctor_b657c0(void) __asm__("_Z10sub_B657C0v"); // [ 25] G4_UP8Shop/sources/Game/Grapher/TU20_GLAdsPugixmlAndActorRegistry.cpp:272
-  void g4_ctor_bde430(void) __asm__("_Z10sub_BDE430v"); // [ 26] G4_UP8Shop/sources/Game/Menu/TU21_MenuControllerPart1.cpp:21
+  void g4_ctor_bde430(void) __asm__("_Z26G4SecureInt32_TuStaticInitv"); // [ 26] G4_UP8Shop/sources/Core/Utils/G4SecureInt32.cpp
   void g4_ctor_bdf5f0(void) __asm__("_Z10sub_BDF5F0v"); // [ 27] G4_UP8Shop/sources/Game/Menu/TU22_VirtualButtonAndCasinoGames.cpp:20
   void g4_ctor_be0250(void) __asm__("_Z10sub_BE0250v"); // [ 28] G4_UP8Shop/sources/Game/Menu/TU23_MenuControllerPart3.cpp:45
   void g4_ctor_bf9ec0(void) __asm__("_Z10sub_BF9EC0v"); // [ 29] G4_UP8Shop/sources/Game/Menu/TU24_MenuControllerPart4.cpp:12
@@ -68,8 +68,7 @@ extern "C" {
   void g4_ctor_c1c5f0(void) __asm__("_Z10sub_C1C5F0v"); // [ 38] G4_UP8Shop/sources/Game/Menu/TU33_MenuControllerPart13.cpp:39
   void g4_ctor_c205f0(void) __asm__("_Z10sub_C205F0v"); // [ 39] G4_UP8Shop/sources/Game/Menu/TU34_MenuControllerPart14.cpp:11
   void g4_ctor_c211b0(void) __asm__("_Z10sub_C211B0v"); // [ 40] G4_UP8Shop/sources/Game/Menu/TU35_MenuControllerPart15.cpp:12
-  void g4_ctor_c21bc0(void) __asm__("_Z10sub_C21BC0v"); // [ 41] G4_UP8Shop/sources/Game/Animation/TU36_AnimationDescriptor.cpp:12
-  void g4_ctor_c22820(void) __asm__("_Z10sub_C22820v"); // [ 42] G4_UP8Shop/sources/Game/Online/TU37_VIPSettingStorage.cpp:9
+  // [ 41] 0xc21bc0 (TU36) & [ 42] 0xc22820 (TU37) retired (Decision D-01: 0 reads of their globals across binary)
   void g4_ctor_c22af0(void) __asm__("_Z10sub_C22AF0v"); // [ 43] G4_UP8Shop/sources/Game/Menu/TU38_GSInGameMenuAndControllers.cpp:53
   void g4_ctor_c2aba0(void) __asm__("_Z10sub_C2ABA0v"); // [ 44] G4_UP8Shop/sources/Game/Grapher/TU39_GrapherActorsBatch3_MenuMission.cpp:57
   void g4_ctor_c3f080(void) __asm__("_Z10sub_C3F080v"); // [ 45] G4_UP8Shop/sources/Game/Grapher/TU40_GrapherActorsBatch4_VehicleZone.cpp:95
@@ -243,7 +242,7 @@ extern "C" void G4_InitStaticSubsystems() {
   g4_ctor_a184f0(); // [ 23] 0xa184f0 G4_UP8Shop/sources/Game/AI/TU18_TemplateLoaderAndAICamera.cpp:431
   g4_ctor_a94830(); // [ 24] 0xa94830 G4_UP8Shop/sources/Core/XmlData/TU19_VFXAndXmlDataSchemas.cpp:198
   g4_ctor_b657c0(); // [ 25] 0xb657c0 G4_UP8Shop/sources/Game/Grapher/TU20_GLAdsPugixmlAndActorRegistry.cpp:272
-  g4_ctor_bde430(); // [ 26] 0xbde430 G4_UP8Shop/sources/Game/Menu/TU21_MenuControllerPart1.cpp:21
+  g4_ctor_bde430(); // [ 26] 0xbde430 G4_UP8Shop/sources/Core/Utils/G4SecureInt32.cpp
   g4_ctor_bdf5f0(); // [ 27] 0xbdf5f0 G4_UP8Shop/sources/Game/Menu/TU22_VirtualButtonAndCasinoGames.cpp:20
   g4_ctor_be0250(); // [ 28] 0xbe0250 G4_UP8Shop/sources/Game/Menu/TU23_MenuControllerPart3.cpp:45
   g4_ctor_bf9ec0(); // [ 29] 0xbf9ec0 G4_UP8Shop/sources/Game/Menu/TU24_MenuControllerPart4.cpp:12
@@ -258,8 +257,7 @@ extern "C" void G4_InitStaticSubsystems() {
   g4_ctor_c1c5f0(); // [ 38] 0xc1c5f0 G4_UP8Shop/sources/Game/Menu/TU33_MenuControllerPart13.cpp:39
   g4_ctor_c205f0(); // [ 39] 0xc205f0 G4_UP8Shop/sources/Game/Menu/TU34_MenuControllerPart14.cpp:11
   g4_ctor_c211b0(); // [ 40] 0xc211b0 G4_UP8Shop/sources/Game/Menu/TU35_MenuControllerPart15.cpp:12
-  g4_ctor_c21bc0(); // [ 41] 0xc21bc0 G4_UP8Shop/sources/Game/Animation/TU36_AnimationDescriptor.cpp:12
-  g4_ctor_c22820(); // [ 42] 0xc22820 G4_UP8Shop/sources/Game/Online/TU37_VIPSettingStorage.cpp:9
+  // [ 41] 0xc21bc0 & [ 42] 0xc22820 retired (Decision D-01)
   g4_ctor_c22af0(); // [ 43] 0xc22af0 G4_UP8Shop/sources/Game/Menu/TU38_GSInGameMenuAndControllers.cpp:53
   g4_ctor_c2aba0(); // [ 44] 0xc2aba0 G4_UP8Shop/sources/Game/Grapher/TU39_GrapherActorsBatch3_MenuMission.cpp:57
   g4_ctor_c3f080(); // [ 45] 0xc3f080 G4_UP8Shop/sources/Game/Grapher/TU40_GrapherActorsBatch4_VehicleZone.cpp:95
@@ -383,5 +381,5 @@ extern "C" void G4_InitStaticSubsystems() {
   G4_InitHavokReflection_Part2();
 
   __android_log_print(ANDROID_LOG_INFO, "Gangstar4Native",
-    "G4_InitStaticSubsystems DONE (157 ctors + Havok Part1/Part2, 0 runtime relocs)");
+    "G4_InitStaticSubsystems DONE (155 ctors + Havok Part1/Part2, 0 runtime relocs)");
 }

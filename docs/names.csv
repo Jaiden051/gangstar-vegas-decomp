@@ -1,63 +1,158 @@
 x86_va,old_name,new_name,evidence,confidence
-0x7f3f50,sub_7F3F50,WantedMeter::CheckShowOnHUDChange,"HudElement vtable slot +0x2c (off_205B328); delegates to Poke()",high
-0x7f6520,sub_7F6520,WantedMeter::update,"HudElement::update vtable slot +0x08 (off_205B328); syncs SWF frozen property with WantedLevelManager::IsEscapeTimerActive()",high
-0x7fd190,sub_7FD190,WantedMeter::Poke,"HudElement::Poke vtable slot +0x0c (off_205B328); updates star value and WarningBloodyInnerGlow_mc transparency",high
-0x801520,sub_801520,WantedMeter::WantedMeter,"Ctor called at 0x830b97 in CHudManager setup (slot 37); initializes WarningBloodyInnerGlow_mc and m_maxWantedLevel",high
-0x80d8f0,sub_80D8F0,WantedMeter::~WantedMeter,"Complete destructor D1 at off_205B328 +0x00; destroys m_warningGlowName and calls HudElement::~HudElement()",high
-0x80df10,sub_80DF10,WantedMeter::~WantedMeter,"Deleting destructor D0 at off_205B328 +0x04; destroys WantedMeter and calls opDelete",high
-0x964d20,sub_964D20,WantedLevelManager::~WantedLevelManager,"Non-virtual thunk -8 to D1 destructor at off_206693C +0x00 (IUpdatable subobject)",high
-0x964d30,sub_964D30,WantedLevelManager::~WantedLevelManager,"Complete destructor D1 at off_2066928 +0x00; registered with __cxa_atexit for singleton dword_20D3BC0",high
-0x9657a0,sub_9657A0,WantedLevelManager::~WantedLevelManager,"Non-virtual thunk -8 to D0 deleting destructor at off_206693C +0x04",high
-0x9657b0,sub_9657B0,WantedLevelManager::~WantedLevelManager,"Deleting destructor D0 at off_2066928 +0x04; calls opDelete",high
-0x968680,sub_968680,WantedLevelManager::ConstructSingleton,"0-arg GCC IPA-CP clone of WantedLevelManager ctor hardcoding &dword_20D3BC0; called by 4 TU17 functions",high
+0x5237c0,sub_5237C0,Core::Memory::SmallHeapPool::GetHeaps,Meyer singleton initializing SmallHeap[16] (0xa00 B at dword_20D19A0) with atexit dtor 0x542480,high
+0x523880,sub_523880,Core::Memory::SmallHeapPool::Allocate,Allocates <=64 B block from 16 fixed-size pools (4..64 B) under glf::debugger::ScopeMutex,high
+0x523a40,sub_523A40,Core::Memory::SmallHeapPool::Free,Returns pointer to matching SmallHeap[16] chunk freelist under ScopeMutex; returns bool,high
+0x523b90,sub_523B90,Core::Memory::SmallHeapPool::GetStatsReport,SysV sret (ret 0x4) formatting Heap[%d] %d/%d and Potential/Current savings %f Mb strings,high
+0x5240b0,sub_5240B0,Core::Memory::FreeTracked,"Frees pointer via SmallHeapPool[16] if owned, else falls back to free(ptr); 14 x86 callers",high
+0x524220,sub_524220,Core::Memory::MmapFile::MmapFile,Zeroes 24-byte MmapFile fields and stores _page_size at +0x10,high
+0x524260,sub_524260,Core::Memory::MmapFile::Close,Unmaps m_mappedBase (+0x08) and closes FILE* m_file (+0x14),high
+0x5242c0,sub_5242C0,Core::Memory::MmapFile::~MmapFile,Destructor unmapping m_mappedBase and closing m_file,high
+0x524320,sub_524320,Core::Memory::MmapFile::SyncRange,"Page-aligns length with m_pageSize (+0x10) and calls msync(base+offset, len, MS_SYNC)",high
+0x524380,sub_524380,Core::Memory::MmapFile::SyncAll,"Page-aligns m_mappedSize (+0x0c) and calls msync(m_mappedBase, len, MS_SYNC)",high
+0x5243e0,sub_5243E0,Core::Memory::MmapFile::OpenBackingFile,"Migrated from g4r_5243e0; joins GetHomeDir() path, fopen r+b/w+b, ftruncate, prints create mmap file",high
+0x524570,sub_524570,Core::Memory::MmapFile::Open,"Calls OpenBackingFile then mmap(PROT_READ|PROT_WRITE, MAP_SHARED), prints create mmap handle",high
+0x524620,sub_524620,Core::Memory::MmapFile::Write,Bounds-checked memcpy into m_mappedBase + m_writeOffset (+0x00) and advances m_writeOffset,high
+0x524680,sub_524680,Core::Memory::MmapFile::WriteRecord,Migrated from g4r_524680; writes 12-byte off_2058860 header + length + NUL-terminated string,medium
+0x524750,sub_524750,Core::Memory::MmapFile::Read,Bounds-checked memcpy from m_mappedBase + m_readOffset (+0x04) and advances m_readOffset,high
+0x5247b0,sub_5247B0,Core::Memory::MmapFile::ReadRecord,Reads 12-byte off_2058860 header + length + <=4096 B string from mapped buffer,medium
+0x5248d0,sub_5248D0,Core::Memory::MmapFile::Peek,Bounds-checked memcpy from m_mappedBase + m_readOffset without advancing m_readOffset,high
+0x524950,sub_524950,Core::Memory::MmapReadOnlyFile::Close,Unmaps m_mappedBase (+0x00) and closes FILE* m_file (+0x08),high
+0x5249b0,sub_5249B0,Core::Memory::MmapReadOnlyFile::OpenBackingFile,"Migrated from g4r_5249b0; closes old file, VJoinPath('.', relPath), fopen rb, fseek/ftell",high
+0x524d30,sub_524D30,Core::Memory::MmapReadOnlyFile::~MmapReadOnlyFile,Destructor unmapping m_mappedBase and closing m_file,high
+0x524da0,sub_524DA0,online::socialNetwork::SocialNetworkManager::SetRunningState,"Sets m_runningState (+0xa8) and pushes to deque<SocialNetworkManager::RunningState> (+0x140, cap 20)",high
+0x524e90,sub_524E90,online::socialNetwork::SocialNetworkManager::RestoreRunningState,Calls SetRunningState(m_savedRunningState) (+0x204),high
+0x524eb0,sub_524EB0,online::socialNetwork::SocialNetworkManager::OnPermissionStatusRetrieved,Reads ClientSNSInterface::retrievePermissionStatus() and updates read/publish permission fields (+0x194/+0x198),high
+0x525050,sub_525050,online::socialNetwork::SocialNetworkManager::RequestRelinkAccount,"Sets state 21, locates m_snsLinks entry for m_relinkSnsType (+0xec), calls Gaia relink (mode=1)",high
+0x525190,sub_525190,online::socialNetwork::SocialNetworkManager::RequestLinkAccount,"Sets state 20, locates m_snsLinks entry for m_relinkSnsType (+0xec), calls Gaia sub_581D90 (mode=0)",medium
+0x5252d0,sub_5252D0,online::socialNetwork::SocialNetworkManager::Unknown_5252D0,"If Gaia +5 set, calls sub_580EB0 and sets state 12; else sets state 19",low
+0x5253b0,sub_5253B0,online::socialNetwork::SocialNetworkManager::FetchFriends,"Maps snsFlags to ClientSNSEnum, sets state 10, calls ClientSNSInterface::getFriends",high
+0x5254f0,sub_5254F0,online::socialNetwork::SocialNetworkManager::Unknown_5254F0,"Migrated from g4r_5254f0; if Gaia +5 set, calls 0x581bd0 and sets state 8; else sets state 19",low
+0x5255d0,sub_5255D0,online::socialNetwork::SocialNetworkManager::RequestLinkSecondaryNetwork,"Finds active primary link and target link in m_snsLinks, calls Gaia sub_5810D0, sets state 14",medium
+0x525870,sub_525870,online::socialNetwork::SocialNetworkManager::RequestUid,"Resets pending login slot (+0xc8..+0xe1), calls ClientSNSInterface::getUid, sets state 1",high
+0x525aa0,sub_525AA0,online::socialNetwork::SocialNetworkManager::OnSnsLoggedIn,"Marks SNLink active/primary/secondary, calls RequestUid, queries Facebook permissions 1 and 2",high
+0x525d70,sub_525D70,online::socialNetwork::SocialNetworkManager::LoginGaiaWithPrimarySns,"Copies primary SNLink credentials, sets state 5, calls Gaia Login wrapper sub_581F20",high
+0x525fd0,sub_525FD0,online::socialNetwork::SocialNetworkManager::OnUidRetrievedForPrimaryLogin,Sets state 3/4 via Gaia::IsInitialized() and dispatches off_20BB820[0] event; unused 2nd param from 0x539d8e,medium
+0x7f3f50,sub_7F3F50,WantedMeter::CheckShowOnHUDChange,HudElement vtable slot +0x2c (off_205B328); delegates to Poke(),high
+0x7f6520,sub_7F6520,WantedMeter::update,HudElement::update vtable slot +0x08 (off_205B328); syncs SWF frozen property with WantedLevelManager::IsEscapeTimerActive(),high
+0x7fd190,sub_7FD190,WantedMeter::Poke,HudElement::Poke vtable slot +0x0c (off_205B328); updates star value and WarningBloodyInnerGlow_mc transparency,high
+0x801520,sub_801520,WantedMeter::WantedMeter,Ctor called at 0x830b97 in CHudManager setup (slot 37); initializes WarningBloodyInnerGlow_mc and m_maxWantedLevel,high
+0x80d8f0,sub_80D8F0,WantedMeter::~WantedMeter,Complete destructor D1 at off_205B328 +0x00; destroys m_warningGlowName and calls HudElement::~HudElement(),high
+0x80df10,sub_80DF10,WantedMeter::~WantedMeter,Deleting destructor D0 at off_205B328 +0x04; destroys WantedMeter and calls opDelete,high
+0x964d20,sub_964D20,WantedLevelManager::~WantedLevelManager,Non-virtual thunk -8 to D1 destructor at off_206693C +0x00 (IUpdatable subobject),high
+0x964d30,sub_964D30,WantedLevelManager::~WantedLevelManager,Complete destructor D1 at off_2066928 +0x00; registered with __cxa_atexit for singleton dword_20D3BC0,high
+0x9657a0,sub_9657A0,WantedLevelManager::~WantedLevelManager,Non-virtual thunk -8 to D0 deleting destructor at off_206693C +0x04,high
+0x9657b0,sub_9657B0,WantedLevelManager::~WantedLevelManager,Deleting destructor D0 at off_2066928 +0x04; calls opDelete,high
+0x968680,sub_968680,WantedLevelManager::ConstructSingleton,0-arg GCC IPA-CP clone of WantedLevelManager ctor hardcoding &dword_20D3BC0; called by 4 TU17 functions,high
 0x971d40,sub_971D40,WantedLevelManager::WantedLevelManager,"C1/C2 constructor taking this; sets vtables off_2066928/off_206693C, zeroes 0x70-byte fields, loads Wanted_PoliceConnections",high
-0x971ee0,sub_971EE0,WantedLevelManager::IsValidLevel,"Instance method checking 0 <= level < g_wantedLevelCount (giv_wanted_level.xml.bin)",high
-0x971f10,sub_971F10,WantedLevelManager::IsMaxLevel,"Instance method checking level == g_wantedLevelCount - 1",high
-0x971f30,sub_971F30,WantedLevelManager::GetWantedLevel,"Reads obfuscated m_secureStarLevel G4SecureInt32 with bounds check; 46 callers including WantedMeter",high
+0x971ee0,sub_971EE0,WantedLevelManager::IsValidLevel,Instance method checking 0 <= level < g_wantedLevelCount (giv_wanted_level.xml.bin),high
+0x971f10,sub_971F10,WantedLevelManager::IsMaxLevel,Instance method checking level == g_wantedLevelCount - 1,high
+0x971f30,sub_971F30,WantedLevelManager::GetWantedLevel,Reads obfuscated m_secureStarLevel G4SecureInt32 with bounds check; 46 callers including WantedMeter,high
 0x971f80,sub_971F80,WantedLevelManager::SetWantedLevel,"Updates m_currentStarLevel/m_secureStarLevel/anchor pos, pokes CHudManager slot 37 (WantedMeter), records stat 116 and OnlineTrackingPayload peak level",high
-0x9722f0,sub_9722F0,WantedLevelManager::update,"Non-virtual thunk -8 to IUpdatable::update at off_206693C +0x08",high
+0x9722f0,sub_9722F0,WantedLevelManager::update,Non-virtual thunk -8 to IUpdatable::update at off_206693C +0x08,high
 0x972300,sub_972300,WantedLevelManager::update,"IUpdatable::update vtable slot +0x08 (off_2066928); runs lock timer, search radius check, evasion/decay state machine, and auto-escalation",high
 0x972630,sub_972630,WantedLevelManager::ForceWantedLevel,"Bounds-checks level, clears m_isEvading, sets m_crimeHeat to level MayhemPoints, calls SetWantedLevel",high
 0x9726a0,sub_9726A0,WantedLevelManager::DecreaseWantedLevel,"Drops star level by delta, syncs m_crimeHeat, adjusts m_evasionTimerMs by escape timeout difference",high
 0x9727c0,sub_9727C0,WantedLevelManager::ResetWantedLevel,"Unlocks level, calls SetWantedLevel(0), clears m_previousStarLevel/pursuers/escalation/heat/alert",high
-0x972810,sub_972810,WantedLevelManager::RestoreSavedCrimeHeat,"Restores m_crimeHeat from m_savedCrimeHeat (+0x30) and recomputes star level from MayhemPoints table",high
-0x9728a0,sub_9728A0,WantedLevelManager::UpdateLevelFromCrimeHeat,"Recomputes star level by scanning giv_wanted_level MayhemPoints thresholds against m_crimeHeat",high
+0x972810,sub_972810,WantedLevelManager::RestoreSavedCrimeHeat,Restores m_crimeHeat from m_savedCrimeHeat (+0x30) and recomputes star level from MayhemPoints table,high
+0x9728a0,sub_9728A0,WantedLevelManager::UpdateLevelFromCrimeHeat,Recomputes star level by scanning giv_wanted_level MayhemPoints thresholds against m_crimeHeat,high
 0x972930,sub_972930,WantedLevelManager::ForceAndLockWantedLevel,"Saves m_previousStarLevel, forces star level, sets m_isLevelLocked=true and m_lockTimerMs=durationMs",high
-0x9729a0,sub_9729A0,WantedLevelManager::UnlockWantedLevel,"Clears m_isLevelLocked (+0x46 = false)",high
-0x9729b0,sub_9729B0,WantedLevelManager::CanActorTriggerWanted,"Returns true if m_allowMissionActorsCrime (+0x49) or !LevelObject::IsMissionOrAliasedObject(actor); 5 crime-event callers in TU16",medium
-0x972a00,sub_972A00,WantedLevelManager::GetCurrentEscapeTimeoutMs,"Returns static_cast<int>(WantedLevel::EscapeTimeout * m_policeConnectionsMod) for current star level",high
-0x972ab0,sub_972AB0,WantedLevelManager::IsEscapeTimerActive,"Returns static_cast<int>(m_evasionTimerMs) > 0 for valid current level; drives WantedMeter frozen state",high
-0x972b50,sub_972B50,WantedLevelManager::GetEscapeTimeoutMs,"Returns static_cast<int>(WantedLevel::EscapeTimeout * m_policeConnectionsMod) for given level",high
-0x972b90,sub_972B90,WantedLevelManager::DoesCurrentLevelRamTarget,"Reads xmldata::structures::WantedLevel::WantsToRamTarget (+0x34) for current level (DataManager.cpp:9592)",high
-0x972c30,sub_972C30,WantedLevelManager::DoesLevelRamTarget,"Reads xmldata::structures::WantedLevel::WantsToRamTarget (+0x34) for given level (DataManager.cpp:9592)",high
-0x972c70,sub_972C70,WantedLevelManager::RefreshPoliceConnectionsModifier,"Reloads AbilityManager Wanted_PoliceConnections modifier into m_policeConnectionsMod (+0x4c)",high
+0x9729a0,sub_9729A0,WantedLevelManager::UnlockWantedLevel,Clears m_isLevelLocked (+0x46 = false),high
+0x9729b0,sub_9729B0,WantedLevelManager::CanActorTriggerWanted,Returns true if m_allowMissionActorsCrime (+0x49) or !LevelObject::IsMissionOrAliasedObject(actor); 5 crime-event callers in TU16,medium
+0x972a00,sub_972A00,WantedLevelManager::GetCurrentEscapeTimeoutMs,Returns static_cast<int>(WantedLevel::EscapeTimeout * m_policeConnectionsMod) for current star level,high
+0x972ab0,sub_972AB0,WantedLevelManager::IsEscapeTimerActive,Returns static_cast<int>(m_evasionTimerMs) > 0 for valid current level; drives WantedMeter frozen state,high
+0x972b50,sub_972B50,WantedLevelManager::GetEscapeTimeoutMs,Returns static_cast<int>(WantedLevel::EscapeTimeout * m_policeConnectionsMod) for given level,high
+0x972b90,sub_972B90,WantedLevelManager::DoesCurrentLevelRamTarget,Reads xmldata::structures::WantedLevel::WantsToRamTarget (+0x34) for current level (DataManager.cpp:9592),high
+0x972c30,sub_972C30,WantedLevelManager::DoesLevelRamTarget,Reads xmldata::structures::WantedLevel::WantsToRamTarget (+0x34) for given level (DataManager.cpp:9592),high
+0x972c70,sub_972C70,WantedLevelManager::RefreshPoliceConnectionsModifier,Reloads AbilityManager Wanted_PoliceConnections modifier into m_policeConnectionsMod (+0x4c),high
 0x972d30,sub_972D30,WantedLevelManager::NotifyPlayerSpotted,"Sets m_needsAnchorPos (+0x47) and m_hasActiveAlert (+0x48); both x86 callers (0x8edfb0, 0x910b50) pass (this, Character* spotter)",high
-0x972d40,sub_972D40,WantedLevelManager::Unknown_972D40,"SysV sret (ret 0x4) returning empty std::string from 0x1b15112; likely compiled-out Release debug info getter paired with nullsub_391",low
-0x972da0,sub_972DA0,WantedLevelManager::GetCurrentMaxCops,"Reads xmldata::structures::WantedLevel::NumCops (+0x20) for current level (DataManager.cpp:9587)",high
+0x972d40,sub_972D40,WantedLevelManager::Unknown_972D40,SysV sret (ret 0x4) returning empty std::string from 0x1b15112; likely compiled-out Release debug info getter paired with nullsub_391,low
+0x972da0,sub_972DA0,WantedLevelManager::GetCurrentMaxCops,Reads xmldata::structures::WantedLevel::NumCops (+0x20) for current level (DataManager.cpp:9587),high
 0x972e10,sub_972E10,WantedLevelManager::GetCurrentVehicleCopRatio,"Returns float vehicle cop ratio clamped to [0,1] using World::m_isOutdoor (+0xb8), player vehicle state, RatioInVehicleIfOnFoot/InVehicle, and m_vehicleCopRatioBias (+0x5c)",high
-0x972f80,sub_972F80,WantedLevelManager::GetCurrentOnFootCopRatio,"Returns float 1.0f - GetCurrentVehicleCopRatio() (or 1.0f indoors)",high
-0x973100,sub_973100,WantedLevelManager::GetTargetOnFootCopCount,"Computes rounded NumCops * onFootRatio clamped to SpawnManager::m_maxSpawnCivilians (+0x38); called by 0x7364f0",high
+0x972f80,sub_972F80,WantedLevelManager::GetCurrentOnFootCopRatio,Returns float 1.0f - GetCurrentVehicleCopRatio() (or 1.0f indoors),high
+0x973100,sub_973100,WantedLevelManager::GetTargetOnFootCopCount,Computes rounded NumCops * onFootRatio clamped to SpawnManager::m_maxSpawnCivilians (+0x38); called by 0x7364f0,high
 0x973370,sub_973370,WantedLevelManager::GetTargetVehicleCopCount,"Computes rounded NumCops * vehicleRatio clamped to min(SpawnManager::m_maxSpawnVehicles (+0x3c), m_maxSpawnCivilians (+0x38)); called by 0x7364f0",high
-0x973650,sub_973650,WantedLevelManager::GetMinMayhemPointsForLevel,"Reads xmldata::structures::WantedLevel::MayhemPoints (+0x08) for given level (DataManager.cpp:9581)",high
-0x973680,sub_973680,WantedLevelManager::GetMinMayhemPoints,"Reads xmldata::structures::WantedLevel::MayhemPoints (+0x08) for level 0",high
-0x9736b0,sub_9736B0,WantedLevelManager::GetMaxMayhemPoints,"Reads xmldata::structures::WantedLevel::MayhemPoints (+0x08) for max level (count - 1)",high
-0x973700,sub_973700,WantedLevelManager::GetMaxWantedLevel,"Returns g_wantedLevelCount - 1",high
-0x973720,sub_973720,WantedLevelManager::PickRandomSpawnFromGroupId,"Instance method looking up SpawnGroupName[id].Name (spawn_groups.xml.bin) in SpawnGroupManager (sub_8F7270)",high
-0x973810,sub_973810,WantedLevelManager::PickRandomOnFootCopSpawn,"Resolves current WantedLevel::OnFootSpawns (+0x2c) via SpawnGroupName table and SpawnGroupManager; called by 0x76e880",high
-0x973930,sub_973930,WantedLevelManager::PickRandomVehicleCopSpawn,"Resolves current WantedLevel::VehicleSpawns (+0x30) via SpawnGroupName table and SpawnGroupManager; called by 0x76e880",high
-0x973a50,sub_973A50,WantedLevelManager::GetSpawnGroupName,"Instance method returning xmldata::structures::SpawnGroupName[id].Name (dword_20D8F70 + 12*id + 8)",high
+0x973650,sub_973650,WantedLevelManager::GetMinMayhemPointsForLevel,Reads xmldata::structures::WantedLevel::MayhemPoints (+0x08) for given level (DataManager.cpp:9581),high
+0x973680,sub_973680,WantedLevelManager::GetMinMayhemPoints,Reads xmldata::structures::WantedLevel::MayhemPoints (+0x08) for level 0,high
+0x9736b0,sub_9736B0,WantedLevelManager::GetMaxMayhemPoints,Reads xmldata::structures::WantedLevel::MayhemPoints (+0x08) for max level (count - 1),high
+0x973700,sub_973700,WantedLevelManager::GetMaxWantedLevel,Returns g_wantedLevelCount - 1,high
+0x973720,sub_973720,WantedLevelManager::PickRandomSpawnFromGroupId,Instance method looking up SpawnGroupName[id].Name (spawn_groups.xml.bin) in SpawnGroupManager (sub_8F7270),high
+0x973810,sub_973810,WantedLevelManager::PickRandomOnFootCopSpawn,Resolves current WantedLevel::OnFootSpawns (+0x2c) via SpawnGroupName table and SpawnGroupManager; called by 0x76e880,high
+0x973930,sub_973930,WantedLevelManager::PickRandomVehicleCopSpawn,Resolves current WantedLevel::VehicleSpawns (+0x30) via SpawnGroupName table and SpawnGroupManager; called by 0x76e880,high
+0x973a50,sub_973A50,WantedLevelManager::GetSpawnGroupName,Instance method returning xmldata::structures::SpawnGroupName[id].Name (dword_20D8F70 + 12*id + 8),high
 0x973a80,sub_973A80,WantedLevelManager::GetCurrentSearchRadiusMeters,"Returns float(WantedLevel::Radius) (+0x0c) for current level; called by minimap (0x743040, 0x8113f0)",high
-0x973af0,sub_973AF0,WantedLevelManager::GetStuckDespawnTimeoutMs,"Instance method returning 15000 ms; caller 0xc18d50 pushes this and compares against g_gameTimeMs delta for stuck-cop despawn",high
-0x973b00,sub_973B00,WantedLevelManager::GetStuckDespawnMoveThresholdSqCm,"Instance method returning 25.0f cm^2; caller 0xc18d50 pushes this and compares against squared movement distance for stuck-cop despawn",high
-0x973b20,sub_973B20,WantedLevelManager::GetCurrentStuckDespawnRadiusSqCm,"Returns float((WantedLevel::StuckDespawnRadius * 100.0f)^2) (+0x10); called by 0x63ace0 alongside 0xc18d50",high
-0x973ba0,sub_973BA0,WantedLevelManager::ShouldCurrentLevelSpawnRoadBlocks,"Reads xmldata::structures::WantedLevel::SpawnRoadBlocks (+0x35) for current level (DataManager.cpp:9593); called by 0x76e880",high
-0x973c10,sub_973C10,WantedLevelManager::MetersToSquaredCentimeters,"Static float helper (no this; float arg at [esp+4]) computing (100.0f * meters)^2",high
-0x973c40,sub_973C40,WantedLevelManager::SquaredCentimetersToMeters,"Static float helper (no this; float arg at [esp+4]) computing sqrtf(distSqCm) * 0.01f",high
-0x973c70,sub_973C70,WantedLevelManager::RecordCrimeAlert,"Records player position into m_crimeAlertPos (+0x60..+0x6b) and g_gameTimeMs into m_crimeAlertTimestampMs (+0x6c); called by 0x5cf420",high
-0x973ce0,sub_973CE0,WantedLevelManager::ClearCrimeAlert,"Clears m_crimeAlertTimestampMs (+0x6c = 0); called by 0x911c10",high
-0x973cf0,sub_973CF0,WantedLevelManager::IsWithinRecentCrimeAlert,"Checks entity is within 10000 ms and 50 m (25000000.0f cm^2) of m_crimeAlertPos; called by 0x95da80",high
-0xa21680,g4r_a21680,xmldata::structures::WantedLevel::Init,"WantedLevel vtable slot [0] (off_2068708); initializes all 14 XML fields to defaults",high
-0xa216f0,sub_A216F0,xmldata::structures::WantedLevel::Load,"WantedLevel vtable slot [1] (off_2068708); deserializes all 14 fields from StreamBase",high
-0xa34760,sub_A34760,xmldata::structures::WantedLevel::Unload,"WantedLevel vtable slot [2] (off_2068708); clears m_isLoaded and calls Init()",high
-0xa54de0,sub_A54DE0,xmldata::WantedLevelTable::Load,"Loads giv_wanted_level.xml.bin array into dword_20D9490/dword_20D94A0; called by DataManager.cpp:9601",high
-0xa54f30,sub_A54F30,xmldata::WantedLevelTable::Unload,"Unloads and frees WantedLevel array via opDeleteArray",high
+0x973af0,sub_973AF0,WantedLevelManager::GetStuckDespawnTimeoutMs,Instance method returning 15000 ms; caller 0xc18d50 pushes this and compares against g_gameTimeMs delta for stuck-cop despawn,high
+0x973b00,sub_973B00,WantedLevelManager::GetStuckDespawnMoveThresholdSqCm,Instance method returning 25.0f cm^2; caller 0xc18d50 pushes this and compares against squared movement distance for stuck-cop despawn,high
+0x973b20,sub_973B20,WantedLevelManager::GetCurrentStuckDespawnRadiusSqCm,Returns float((WantedLevel::StuckDespawnRadius * 100.0f)^2) (+0x10); called by 0x63ace0 alongside 0xc18d50,high
+0x973ba0,sub_973BA0,WantedLevelManager::ShouldCurrentLevelSpawnRoadBlocks,Reads xmldata::structures::WantedLevel::SpawnRoadBlocks (+0x35) for current level (DataManager.cpp:9593); called by 0x76e880,high
+0x973c10,sub_973C10,WantedLevelManager::MetersToSquaredCentimeters,Static float helper (no this; float arg at [esp+4]) computing (100.0f * meters)^2,high
+0x973c40,sub_973C40,WantedLevelManager::SquaredCentimetersToMeters,Static float helper (no this; float arg at [esp+4]) computing sqrtf(distSqCm) * 0.01f,high
+0x973c70,sub_973C70,WantedLevelManager::RecordCrimeAlert,Records player position into m_crimeAlertPos (+0x60..+0x6b) and g_gameTimeMs into m_crimeAlertTimestampMs (+0x6c); called by 0x5cf420,high
+0x973ce0,sub_973CE0,WantedLevelManager::ClearCrimeAlert,Clears m_crimeAlertTimestampMs (+0x6c = 0); called by 0x911c10,high
+0x973cf0,sub_973CF0,WantedLevelManager::IsWithinRecentCrimeAlert,Checks entity is within 10000 ms and 50 m (25000000.0f cm^2) of m_crimeAlertPos; called by 0x95da80,high
+0xa21680,g4r_a21680,xmldata::structures::WantedLevel::Init,WantedLevel vtable slot [0] (off_2068708); initializes all 14 XML fields to defaults,high
+0xa216f0,sub_A216F0,xmldata::structures::WantedLevel::Load,WantedLevel vtable slot [1] (off_2068708); deserializes all 14 fields from StreamBase,high
+0xa34760,sub_A34760,xmldata::structures::WantedLevel::Unload,WantedLevel vtable slot [2] (off_2068708); clears m_isLoaded and calls Init(),high
+0xa54de0,sub_A54DE0,xmldata::WantedLevelTable::Load,Loads giv_wanted_level.xml.bin array into dword_20D9490/dword_20D94A0; called by DataManager.cpp:9601,high
+0xa54f30,sub_A54F30,xmldata::WantedLevelTable::Unload,Unloads and frees WantedLevel array via opDeleteArray,high
+0xbde430,sub_BDE430,G4SecureInt32_TuStaticInit,".init_array[26] static initializer for TU21/TU20/TU10 globals, glf::TlsNode, and glf::Mutex",high
+0xbdec80,sub_BDEC80,G4SecureInt32::InitKey,Seeds srand48(time(0)) and initializes g_secureIntKey (dword_20DE620) and dword_20DE624,high
+0xbdecc0,sub_BDECC0,G4SecureInt32::G4SecureInt32,Default ctor setting m_value=0 and m_salted=g_secureIntKey,high
+0xbdece0,sub_BDECE0,G4SecureInt32::G4SecureInt32,Value ctor setting m_value=v and m_salted=v+g_secureIntKey,high
+0xbded00,sub_BDED00,G4SecureInt32::SetValue,"Identical 2-arg setter (m_value=v, m_salted=v+g_secureIntKey); 0 x86 callers",medium
+0xbded20,sub_BDED20,G4SecureInt32::GetValue,"Decodes m_salted-g_secureIntKey (sentinel -1), repairs tamper mismatch, returns int32_t",high
+0xbded60,sub_BDED60,G4SecureInt32::VerifyAndRepair,Void tamper-check/repair of m_value from m_salted-g_secureIntKey,high
+0xbdeda0,sub_BDEDA0,G4SecureInt32::GetRawValue,Unchecked read returning m_value (+0x00); 73 Recovered and 94 C++ call sites,high
+0xbdedb0,sub_BDEDB0,G4SecureInt32::operator+=,"Decodes value, adds delta, re-salts, returns G4SecureInt32&",high
+0xbdedf0,sub_BDEDF0,G4SecureInt32::operator-=,"Decodes value, subtracts delta, re-salts, returns G4SecureInt32&",high
+0xbdee30,sub_BDEE30,G4SecureInt32::operator=,"Assigns m_value=v and m_salted=v+g_secureIntKey, returns G4SecureInt32&",high
+0xbdee50,sub_BDEE50,G4SecureInt32::operator==,"x86 cmp rhs,val + sete -> this == rhs",high
+0xbdee90,sub_BDEE90,G4SecureInt32::operator<=,"x86 cmp rhs,val + setge -> rhs >= val (this <= rhs)",high
+0xbdeed0,sub_BDEED0,G4SecureInt32::operator<,"x86 cmp rhs,val + setg -> rhs > val (this < rhs)",high
+0xbdef10,sub_BDEF10,G4SecureInt32::operator>=,"x86 cmp rhs,val + setle -> rhs <= val (this >= rhs)",high
+0xbdef50,sub_BDEF50,G4SecureInt32::operator>,"x86 cmp rhs,val + setl -> rhs < val (this > rhs)",high
+0xbdef90,sub_BDEF90,G4SecureInt32::operator*,Decodes value and returns val * rhs (int32_t),high
+0xbdefd0,sub_BDEFD0,G4SecureInt32::operator/,Decodes value and returns val / rhs (int32_t),high
+0xbdf030,sub_BDF030,G4SecureInt32::operator/,Decodes value and returns static_cast<int32_t>(float(val) / rhs),high
+0xbdf080,sub_BDF080,G4SecureInt32::operator+,Decodes value and returns val + rhs (int32_t),high
+0xbdf0c0,sub_BDF0C0,G4SecureInt32::operator-,Decodes value and returns val - rhs (int32_t),high
+0xbdf100,sub_BDF100,G4SecureInt32::operator*,Decodes both G4SecureInt32 operands and returns lhs * rhs,high
+0xbdf170,sub_BDF170,G4SecureInt32::operator/,Decodes both G4SecureInt32 operands and returns lhs / rhs,high
+0xbdf1e0,sub_BDF1E0,G4SecureInt32::operator+,Decodes both G4SecureInt32 operands and returns lhs + rhs,high
+0xbdf250,sub_BDF250,G4SecureInt32::operator-,Decodes both G4SecureInt32 operands and returns lhs - rhs,high
+0xbdf2c0,sub_BDF2C0,G4SecureInt32::operator-,Unary negation returning -GetValue(),high
+0xbdf300,sub_BDF300,G4SecureInt32::operator--,Prefix decrement returning G4SecureInt32&; 0 x86 callers,high
+0xbdf340,sub_BDF340,G4SecureInt32::operator--,"Postfix decrement taking unused int dummy (proven by callers 0x5b2f34, 0x5cf7ba); returns *this",high
+0xbdf380,sub_BDF380,G4SecureInt32::operator++,Prefix increment returning G4SecureInt32&; 0 x86 callers,high
+0xbdf3c0,sub_BDF3C0,G4SecureInt32::operator++,Postfix increment taking unused int dummy (proven by 6 x86 and 3 Recovered callers); returns *this,high
+0xbdf400,sub_BDF400,operator-,Non-member int32_t - G4SecureInt32,high
+0xbdf440,sub_BDF440,operator+,Non-member int32_t + G4SecureInt32,high
+0xbdf480,sub_BDF480,operator*,Non-member int32_t * G4SecureInt32,high
+0xbdf4c0,sub_BDF4C0,operator/,Non-member int32_t / G4SecureInt32,high
+0xbdf520,sub_BDF520,operator<=,"Non-member x86 cmp lhs,val + setle -> lhs <= rhs",high
+0xbdf560,sub_BDF560,G4SecureInt32_WriteToStream,Writes G4SecureInt32::m_value to g4_std::ostream; 0 x86 callers,high
+0xbdf5a0,sub_BDF5A0,G4SecureInt32_WriteToStreamByValue,Dead by-value ostream overload calling infinite-recursion clone 0xbdec30; 0 x86 callers,medium
+0xc21cc0,sub_C21CC0,FileStream::Size,FileStream vtable +0x24 (off_206B7A8); already implemented in Game/IO/FileStream.cpp,high
+0xc21d10,sub_C21D10,FileStream::Tell,FileStream vtable +0x18 (off_206B7A8); already implemented in Game/IO/FileStream.cpp,high
+0xc21d60,sub_C21D60,FileStream::Seek,FileStream vtable +0x14 (off_206B7A8); already implemented in Game/IO/FileStream.cpp,high
+0xc21df0,sub_C21DF0,FileStream::Write,FileStream vtable +0x10 (off_206B7A8); already implemented in Game/IO/FileStream.cpp,high
+0xc21e40,sub_C21E40,FileStream::Read,FileStream vtable +0x0c (off_206B7A8); already implemented in Game/IO/FileStream.cpp,high
+0xc21eb0,sub_C21EB0,FileStream::Close,FileStream vtable +0x08 (off_206B7A8); already implemented in Game/IO/FileStream.cpp,high
+0xc21f30,sub_C21F30,FileStream::~FileStream,FileStream D1 dtor at off_206B7A8 +0x00; already implemented in Game/IO/FileStream.cpp,high
+0xc22010,sub_C22010,FileStream::~FileStream,FileStream D0 deleting dtor at off_206B7A8 +0x04; already implemented in Game/IO/FileStream.cpp,high
+0xc220f0,sub_C220F0,FileStream::FileStream,FileStream default ctor; already implemented in Game/IO/FileStream.cpp,high
+0xc22150,sub_C22150,FileStream::IsValid,FileStream open check; already implemented in Game/IO/FileStream.cpp,high
+0xc221a0,sub_C221A0,FileStream::Open,FileStream open (GLF writable paths vs CGlfReadFile); already implemented in Game/IO/FileStream.cpp,high
+0xc22380,sub_C22380,FileStream::Create,FileStream create helper (Open mode 32 + Close); already implemented in Game/IO/FileStream.cpp,high
+0xc223c0,sub_C223C0,FileStream::FileStream,"FileStream(const char*, int) ctor tail-calling Open; already implemented in Game/IO/FileStream.cpp",high
+0xc22440,sub_C22440,FileStream::Exist,Static FileStream existence check; already implemented in Game/IO/FileStream.cpp,high
+0xc225f0,sub_C225F0,FileStream::Delete,Static FileStream delete helper; already implemented in Game/IO/FileStream.cpp,high
+0xc227c0,sub_C227C0,FileStream::AssignReadFile,Static intrusive_ptr<CGlfReadFile> assignment; already implemented in Game/IO/FileStream.cpp,high
+0xc22920,sub_C22920,Stream::Close,Stream vtable +0x08 (off_206B7E8); already implemented in Game/IO/Stream.cpp,high
+0xc22930,sub_C22930,Stream::Write,"Stream::Write(Stream&, int) vtable +0x1c (off_206B7E8); already implemented in Game/IO/Stream.cpp",high
+0xc229b0,sub_C229B0,Stream::Peek,Stream::Peek vtable +0x20 (off_206B7E8); already implemented in Game/IO/Stream.cpp,high
+0xc22a10,sub_C22A10,Stream::Stream,Stream abstract base ctor; already implemented in Game/IO/Stream.cpp,high
+0xc22a30,sub_C22A30,Stream::Read,Stream::Read() single-byte reader; already implemented in Game/IO/Stream.cpp,high
+0xc22a60,sub_C22A60,Stream::Write,Stream::Write(char) single-byte writer; already implemented in Game/IO/Stream.cpp,high
+0xc22a90,sub_C22A90,Stream::~Stream,Stream D1 dtor at off_206B7E8 +0x00; already implemented in Game/IO/Stream.cpp,high
+0xc22ab0,sub_C22AB0,Stream::Size,Stream::Size vtable +0x24 (off_206B7E8); already implemented in Game/IO/Stream.cpp,high
+0xc22ac0,sub_C22AC0,Stream::~Stream,Stream D0 deleting dtor at off_206B7E8 +0x04; already implemented in Game/IO/Stream.cpp,high

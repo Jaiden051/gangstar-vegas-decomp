@@ -1,3 +1,4 @@
+#include "Game/Online/OnlineManagers.h"
 #include "Core/Utils/DecompTypes.h"
 #include "gaia/GaiaLegacyDecls.h"
 #include "gameswf/GameSwfLegacyDecls.h"
@@ -9,8 +10,9 @@ extern "C" void g4r_5254f0(void);
 // Function: sub_524DA0  (binary VA: 0x524da0)
 // Original: sub_524DA0
 // ----------------------------------------------------------------------------
-int sub_524DA0(int a1, int a2)
+void online::socialNetwork::SocialNetworkManager::SetRunningState(int32_t a2)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   int v2;
   int *v4;
   int v5;
@@ -36,24 +38,27 @@ int sub_524DA0(int a1, int a2)
       *(uint32_t *)(a1 + 328) = v2 + 4;
     }
   }
-  return (int)(uintptr_t)(g4_std::deque_online_socialNetwork_Soc_e93ba4::push_back(a1 + 320, a1 + 168));
+  g4_std::deque_online_socialNetwork_Soc_e93ba4::push_back(a1 + 320, a1 + 168);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_524E90  (binary VA: 0x524e90)
 // Original: sub_524E90
 // ----------------------------------------------------------------------------
-int sub_524E90(int a1)
+void online::socialNetwork::SocialNetworkManager::RestoreRunningState()
 {
-  return sub_524DA0(a1, *(uint32_t *)(a1 + 516));
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
+  SetRunningState(*(uint32_t *)(a1 + 516));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_524EB0  (binary VA: 0x524eb0)
 // Original: sub_524EB0
 // ----------------------------------------------------------------------------
-int sub_524EB0(int a1, int a2)
+void online::socialNetwork::SocialNetworkManager::OnPermissionStatusRetrieved(const void *event)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
+  int a2 = static_cast<int>(reinterpret_cast<uintptr_t>(event));
   sociallib::ClientSNSInterface::Self *v2;
   int PermissionStatus;
   int result;
@@ -91,7 +96,7 @@ int sub_524EB0(int a1, int a2)
         v7 = &unk_20D2D60;
       sub_79A420(v7, 29);
       *(uint32_t *)(a1 + 516) = *(uint32_t *)(a1 + 168);
-      return sub_524DA0(a1, 26);
+      { SetRunningState(26); return; }
     }
     else
     {
@@ -103,18 +108,19 @@ int sub_524EB0(int a1, int a2)
       sub_6E54B0(v8);
       sub_6F5DF0(v8, v6);
       sub_6D4B90(v8);
-      return sub_501310(a1);
+      { sub_501310(a1); return; }
     }
   }
-  return result;
+  return;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_525050  (binary VA: 0x525050)
 // Original: sub_525050
 // ----------------------------------------------------------------------------
-int sub_525050(uint32_t *a1)
+void online::socialNetwork::SocialNetworkManager::RequestRelinkAccount()
 {
+  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
   int v1;
   int v2;
   int v3;
@@ -123,20 +129,20 @@ int sub_525050(uint32_t *a1)
   int v6;
   int v7;
 
-  sub_524DA0((int)(uintptr_t)(a1), 21);
+  SetRunningState(21);
   v1 = a1[4];
   v2 = a1[5];
   v3 = a1[59];
   if ( v1 == v2 )
-    return sub_524DA0((int)(uintptr_t)(a1), 0);
+    { SetRunningState(0); return; }
   while ( v3 != *(uint32_t *)(v1 + 4) )
   {
     v1 += 28;
     if ( v1 == v2 )
-      return sub_524DA0((int)(uintptr_t)(a1), 0);
+      { SetRunningState(0); return; }
   }
   if ( v1 == 0 )
-    return sub_524DA0((int)(uintptr_t)(a1), 0);
+    { SetRunningState(0); return; }
   if ( byte_20D2560 == 0 )
   {
     if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2560) != 0 )
@@ -163,15 +169,16 @@ int sub_525050(uint32_t *a1)
         v7 = 0;
     }
   }
-  return sub_581D90(v4, v7, v5, v6, 1);
+  { sub_581D90(v4, v7, v5, v6, 1); return; }
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_525190  (binary VA: 0x525190)
 // Original: sub_525190
 // ----------------------------------------------------------------------------
-int sub_525190(uint32_t *a1)
+void online::socialNetwork::SocialNetworkManager::RequestLinkAccount()
 {
+  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
   int v1;
   int v2;
   int v3;
@@ -180,20 +187,20 @@ int sub_525190(uint32_t *a1)
   int v6;
   int v7;
 
-  sub_524DA0((int)(uintptr_t)(a1), 20);
+  SetRunningState(20);
   v1 = a1[4];
   v2 = a1[5];
   v3 = a1[59];
   if ( v1 == v2 )
-    return sub_524DA0((int)(uintptr_t)(a1), 0);
+    { SetRunningState(0); return; }
   while ( v3 != *(uint32_t *)(v1 + 4) )
   {
     v1 += 28;
     if ( v1 == v2 )
-      return sub_524DA0((int)(uintptr_t)(a1), 0);
+      { SetRunningState(0); return; }
   }
   if ( v1 == 0 )
-    return sub_524DA0((int)(uintptr_t)(a1), 0);
+    { SetRunningState(0); return; }
   if ( byte_20D2560 == 0 )
   {
     if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2560) != 0 )
@@ -220,15 +227,16 @@ int sub_525190(uint32_t *a1)
         v7 = 0;
     }
   }
-  return sub_581D90(v4, v7, v5, v6, 0);
+  { sub_581D90(v4, v7, v5, v6, 0); return; }
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5252D0  (binary VA: 0x5252d0)
 // Original: sub_5252D0
 // ----------------------------------------------------------------------------
-int sub_5252D0(int a1)
+void online::socialNetwork::SocialNetworkManager::Unknown_5252D0()
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   uint8_t *v1;
 
   if ( byte_20D2560 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2560) != 0 )
@@ -241,17 +249,18 @@ int sub_5252D0(int a1)
   if ( byte_20D2584 == 0 )
     v1 = (uint8_t *)(&unk_20D2580);
   if ( v1[5] == 0 )
-    return sub_524DA0(a1, 19);
+    { SetRunningState(19); return; }
   sub_580EB0(v1);
-  return sub_524DA0(a1, 12);
+  { SetRunningState(12); return; }
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5253B0  (binary VA: 0x5253b0)
 // Original: sub_5253B0
 // ----------------------------------------------------------------------------
-void sub_5253B0(int a1, int a2)
+void online::socialNetwork::SocialNetworkManager::FetchFriends(int32_t a2)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   int v2;
   sociallib::ClientSNSInterface::Self *v3;
   char *v4;
@@ -269,11 +278,11 @@ void sub_5253B0(int a1, int a2)
 
   if ( a2 == 64 )
   {
-    sub_524DA0(a1, 0);
+    SetRunningState(0);
   }
   else
   {
-    sub_524DA0(a1, 10);
+    SetRunningState(10);
     v2 = 7;
     if ( a2 != 8 )
     {
@@ -327,17 +336,18 @@ void sub_5253B0(int a1, int a2)
 // Function: sub_5254F0  (binary VA: 0x5254f0)
 // Original: sub_5254F0
 // ----------------------------------------------------------------------------
-int sub_5254F0(int a1)
+void online::socialNetwork::SocialNetworkManager::Unknown_5254F0()
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_5254f0)((uint32_t)a1);
+  reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_5254f0)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_5255D0  (binary VA: 0x5255d0)
 // Original: sub_5255D0
 // ----------------------------------------------------------------------------
-int sub_5255D0(int a1, int a2)
+void online::socialNetwork::SocialNetworkManager::RequestLinkSecondaryNetwork(int32_t a2)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   int v2;
   int v3;
   int v4;
@@ -363,20 +373,20 @@ int sub_5255D0(int a1, int a2)
   v2 = a1;
   v3 = *(uint32_t *)(a1 + 16);
   if ( v3 == *(uint32_t *)(a1 + 20) )
-    return sub_524DA0(v2, 0);
+    { SetRunningState(0); return; }
   while ( (uint8_t)sub_561CD0(v3) == 0 || *(uint8_t *)(v3 + 9) == 0 || *(uint8_t *)(a1 + 165) == 0 )
   {
     v3 += 28;
     if ( v3 == *(uint32_t *)(a1 + 20) )
-      return sub_524DA0(v2, 0);
+      { SetRunningState(0); return; }
   }
   v4 = *(uint32_t *)(v3 + 4);
   if ( v4 == 0x80000000 )
-    return sub_524DA0(v2, 0);
+    { SetRunningState(0); return; }
   v5 = *(uint32_t *)(a1 + 16);
   v6 = *(uint32_t *)(a1 + 20);
   if ( v5 == v6 )
-    return sub_524DA0(v2, 0);
+    { SetRunningState(0); return; }
   v16 = v4;
   while ( 1 )
   {
@@ -394,7 +404,7 @@ int sub_5255D0(int a1, int a2)
     {
 LABEL_20:
       v2 = a1;
-      return sub_524DA0(v2, 0);
+      { SetRunningState(0); return; }
     }
   }
   v7 = v16;
@@ -460,17 +470,18 @@ LABEL_21:
     v13 = (gaia::Gaia::Self *)&unk_20D2580;
   sub_5810D0(v13, v11, v12, &v17);
   *(uint32_t *)(a1 + 272) = 0;
-  sub_524DA0(a1, 14);
+  SetRunningState(14);
   g4_std::string::Destroy(v18);
-  return ((g4_std::string::Destroy(&v17)), (int)0);
+  g4_std::string::Destroy(&v17);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_525870  (binary VA: 0x525870)
 // Original: sub_525870
 // ----------------------------------------------------------------------------
-int sub_525870(int a1, int a2)
+void online::socialNetwork::SocialNetworkManager::RequestUid(int32_t a2)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   int v2;
   bool v3;
   char v4;
@@ -568,15 +579,16 @@ LABEL_14:
   }
 LABEL_10:
   sociallib::ClientSNSInterface::getUid(v6, v5);
-  return sub_524DA0(a1, 1);
+  { SetRunningState(1); return; }
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_525AA0  (binary VA: 0x525aa0)
 // Original: sub_525AA0
 // ----------------------------------------------------------------------------
-void sub_525AA0(int a1, int a2)
+void online::socialNetwork::SocialNetworkManager::OnSnsLoggedIn(int32_t a2)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   int v2;
   int v3;
   int v4;
@@ -622,7 +634,7 @@ LABEL_5:
       *(uint8_t *)v3 = 1;
       *(uint8_t *)(v3 + 9) = v5;
       *(uint8_t *)(v3 + 10) = v6;
-      sub_525870(a1, a2);
+      RequestUid(a2);
       if ( a2 == 4 )
       {
         if ( byte_20D2450 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2450) != 0 )
@@ -689,8 +701,9 @@ LABEL_5:
 // Function: sub_525D70  (binary VA: 0x525d70)
 // Original: sub_525D70
 // ----------------------------------------------------------------------------
-int sub_525D70(int a1)
+void online::socialNetwork::SocialNetworkManager::LoginGaiaWithPrimarySns()
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   int v1;
   int v2;
   int v4;
@@ -737,7 +750,7 @@ LABEL_6:
     else if ( v1 != 2 )
     {
 LABEL_9:
-      sub_524DA0(a1, 0);
+      SetRunningState(0);
       goto LABEL_10;
     }
   }
@@ -767,7 +780,7 @@ LABEL_31:
   g4_std::string::assign_str(v10, v12);
   g4_std::string::Destroy(v12);
   g4_std::string::Destroy(&v11);
-  sub_524DA0(a1, 5);
+  SetRunningState(5);
   v6 = 13;
   if ( v1 != 16 )
   {
@@ -791,15 +804,17 @@ LABEL_31:
   sub_581F20(v7, v6, &v9);
 LABEL_10:
   g4_std::string::Destroy(v10);
-  return ((g4_std::string::Destroy(&v9)), (int)0);
+  g4_std::string::Destroy(&v9);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_525FD0  (binary VA: 0x525fd0)
 // Original: sub_525FD0
 // ----------------------------------------------------------------------------
-int sub_525FD0(int a1)
+void online::socialNetwork::SocialNetworkManager::OnUidRetrievedForPrimaryLogin(int32_t unusedArg)
 {
+  (void)unusedArg;
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   char *v1;
   void *v2;
   int result;
@@ -808,9 +823,9 @@ int sub_525FD0(int a1)
 
   gaia::Gaia::GetInstance(v4);
   if ( (uint8_t)gaia::Gaia::IsInitialized(v5) != 0 )
-    sub_524DA0(a1, 3);
+    SetRunningState(3);
   else
-    sub_524DA0(a1, 4);
+    SetRunningState(4);
   memset(v6, 0, 12);
   v1 = (char *)(uintptr_t)(off_20BB820[0]);
   if ( byte_20D2B90 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2B90) != 0 )
@@ -825,8 +840,9 @@ int sub_525FD0(int a1)
   sub_7B8B70(v2, v1, v6, 0);
   result = v6[0];
   if ( v6[0] != 0 )
-    return sub_4EB870(v6[0]);
-  return result;
+    sub_4EB870(v6[0]);
+    return;
+  return;
 }
 
 

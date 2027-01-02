@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Core/Memory/GameAllocator.h"
 #include "Game/Physics/PhysicsVehicleBody.h"
 
 #include <cstddef>
@@ -281,7 +282,7 @@ PhysicsBoatBody::PhysicsBoatBody()
     const int mgr = G4_VCALL<int>(m_world, 132, "BOAT");
     if (mgr != 0)
     {
-        auto *ctx = static_cast<uint32_t *>(Core::Memory::AllocateTracked(0x14u, 0, 0, 1));
+        auto *ctx = static_cast<uint32_t *>(Core::Memory::AllocateTracked(0x14u, ((const char *)(uintptr_t)(0)), 0, (1) != 0));
         sub_6EF440(ctx, mgr, 24);
         m_context = reinterpret_cast<PhysicsBoatContext *>(ctx);
     }
@@ -405,7 +406,7 @@ PhysicsHelicopterBody::PhysicsHelicopterBody()
     const int mgr = G4_VCALL<int>(m_world, 132, "HELICOPTER");
     if (mgr != 0)
     {
-        auto *ctx = static_cast<uint32_t *>(Core::Memory::AllocateTracked(0x14u, 0, 0, 1));
+        auto *ctx = static_cast<uint32_t *>(Core::Memory::AllocateTracked(0x14u, ((const char *)(uintptr_t)(0)), 0, (1) != 0));
         sub_6C4330(ctx, mgr, 13);
         m_context = reinterpret_cast<PhysicsHelicopterContext *>(ctx);
     }
@@ -559,7 +560,7 @@ PhysicsJetpackBody::PhysicsJetpackBody()
     const int mgr = G4_VCALL<int>(m_world, 132, "JETPACK");
     if (mgr != 0)
     {
-        auto *ctx = static_cast<uint32_t *>(Core::Memory::AllocateTracked(0x14u, 0, 0, 1));
+        auto *ctx = static_cast<uint32_t *>(Core::Memory::AllocateTracked(0x14u, ((const char *)(uintptr_t)(0)), 0, (1) != 0));
         sub_6C4880(ctx, mgr, 16);
         m_context = reinterpret_cast<PhysicsJetpackContext *>(ctx);
     }
@@ -724,7 +725,7 @@ PhysicsAirplaneBody::PhysicsAirplaneBody()
     const int mgr = G4_VCALL<int>(m_world, 132, "AIRPLANE");
     if (mgr != 0)
     {
-        auto *ctx = static_cast<uint32_t *>(Core::Memory::AllocateTracked(0x14u, 0, 0, 1));
+        auto *ctx = static_cast<uint32_t *>(Core::Memory::AllocateTracked(0x14u, ((const char *)(uintptr_t)(0)), 0, (1) != 0));
         sub_6EEA00(ctx, mgr, 10);
         m_context = reinterpret_cast<PhysicsAirplaneContext *>(ctx);
     }
@@ -942,7 +943,7 @@ PhysicsMotoBody::PhysicsMotoBody()
     const int mgr = G4_VCALL<int>(m_world, 132, "BIKE");
     if (mgr != 0)
     {
-        auto *ctx = static_cast<uint32_t *>(Core::Memory::AllocateTracked(0x14u, 0, 0, 1));
+        auto *ctx = static_cast<uint32_t *>(Core::Memory::AllocateTracked(0x14u, ((const char *)(uintptr_t)(0)), 0, (1) != 0));
         sub_6EEEE0(ctx, mgr, 18);
         m_context = reinterpret_cast<PhysicsBikeContext *>(ctx);
     }
@@ -1074,7 +1075,7 @@ PhysicsVTOLBody::PhysicsVTOLBody()
     const int mgr = G4_VCALL<int>(m_world, 132, "VTOL");
     if (mgr != 0)
     {
-        auto *ctx = static_cast<uint32_t *>(Core::Memory::AllocateTracked(0x14u, 0, 0, 1));
+        auto *ctx = static_cast<uint32_t *>(Core::Memory::AllocateTracked(0x14u, ((const char *)(uintptr_t)(0)), 0, (1) != 0));
         sub_6C4EA0(ctx, mgr, 13);
         m_context = reinterpret_cast<PhysicsVTOLContext *>(ctx);
     }

@@ -1,4 +1,5 @@
 #include "Game/CoreStates/Wave24GameManagerDecls.h"
+#include "Core/Utils/G4SecureInt32.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Character/WantedLevelManager.h"
 #include "GlfLegacyDecls.h"
@@ -1703,7 +1704,7 @@ LABEL_8:
         }
         if ( a1 != a9
           && a9 != nullptr
-          && (int)sub_BDEDA0(a1 + 72) <= 0
+          && (int)((const G4SecureInt32 *)(uintptr_t)(a1 + 72))->GetRawValue() <= 0
           && G4_VCALL<uint8_t>(a1, 208) == 0 )
         {
           v19 = (int *)G4_VCALL<int>(a1, 16);
@@ -8613,7 +8614,7 @@ int sub_805DB0(unsigned int *a1)
       if ( byte_20D2464 == 0 )
         v8 = &unk_20D2460;
       sub_558860((int)(uintptr_t)(v12), (int)(uintptr_t)(v8), v6, v7, v5, 0, 0);
-      v1 = sub_BDED20(v13);
+      v1 = ((const G4SecureInt32 *)(uintptr_t)(v13))->GetValue();
       g4_std::string::Destroy(v12);
     }
   }
@@ -8729,7 +8730,7 @@ int sub_8063C0(int a1, int a2)
         v12 = nullptr;
         if ( byte_20D32A4 == 0 )
           v12 = (int *)(&dword_20D32A0);
-        sub_BDF3C0(v12 + 2);
+        (&(((G4SecureInt32 *)(uintptr_t)(v12 + 2))->operator++(0)));
         sub_6E54B0(v19);
         v13 = (char *)sub_6E54F0();
         sub_6F5DF0((int)(uintptr_t)(v19), v13);

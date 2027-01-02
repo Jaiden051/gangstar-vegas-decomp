@@ -1,4 +1,5 @@
 #include "Game/Grapher/GameActorLegacyDecls.h"
+#include "Core/Memory/GameAllocator.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Grapher/GrapherHelpers.h"
 
@@ -47,7 +48,7 @@ bool ActorGameBase::GetObjectsFunctor::operator()(LevelObject *obj, void *userDa
     (void)userData;
     if (m_predicate != nullptr && m_predicate(obj))
     {
-        auto *node = static_cast<uint8_t *>(Core::Memory::AllocateTracked(0xCu, 0, 0, 0));
+        auto *node = static_cast<uint8_t *>(Core::Memory::AllocateTracked(0xCu, ((const char *)(uintptr_t)(0)), 0, (0) != 0));
         if (node != nullptr)
             *reinterpret_cast<GameObjectInterface **>(node + 8) = obj;
         sub_1901920(node, m_outList);

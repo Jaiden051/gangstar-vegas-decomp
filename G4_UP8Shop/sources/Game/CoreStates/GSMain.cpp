@@ -1,4 +1,5 @@
 #include "GrapherLegacyDecls.h"
+#include "Core/Memory/GameAllocator.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/CoreStates/GSMain.h"
 #include "Game/CoreStates/StateMachine.h"
@@ -56,7 +57,7 @@ int *getVoxListenerSingleton()
 
 void appendPopupNode(void *listHead, int32_t popupId)
 {
-    auto *node = static_cast<uint8_t *>(Core::Memory::AllocateTracked(0xCu, 0, 0, 1));
+    auto *node = static_cast<uint8_t *>(Core::Memory::AllocateTracked(0xCu, ((const char *)(uintptr_t)(0)), 0, (1) != 0));
     if (node != nullptr)
         *reinterpret_cast<uint32_t *>(node + 8) = static_cast<uint32_t>(popupId);
     sub_1901920(node, listHead);

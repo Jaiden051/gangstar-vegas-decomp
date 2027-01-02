@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include <new>
+#include "Core/Utils/G4SecureInt32.h"
 #include "GlitchSceneLegacyDecls.h"
 #include "VoxLegacyDecls.h"
 #include "Game/Entity/LevelObject.h"
@@ -134,8 +136,8 @@ LevelObject::LevelObject(const char *className)
     m_isTargetable = false;
     m_collisionsEnabled = false;
 
-    sub_BDECE0(&m_health, 100);
-    sub_BDECE0(&m_maxHealthSecure, 100);
+    (new (((void *)(uintptr_t)(&m_health))) G4SecureInt32(100));
+    (new (((void *)(uintptr_t)(&m_maxHealthSecure))) G4SecureInt32(100));
 
     m_diffuseTexture.data = reinterpret_cast<char *>(&dword_213B814);
     m_maxHealth = 100;
@@ -786,9 +788,9 @@ void LevelObject::tagForKill(bool /*tag*/)
 // [69] Binary VA: 0xc114c0
 uint8_t LevelObject::addHealth(int32_t delta, bool clamp)
 {
-    sub_BDEDB0(&m_maxHealthSecure, delta);
-    int curHealth = sub_BDED20(&m_health);
-    int exceeded = sub_BDEF50(&m_maxHealthSecure, curHealth);
+    (&(((G4SecureInt32 *)(uintptr_t)(&m_maxHealthSecure))->operator+=(delta)));
+    int curHealth = ((const G4SecureInt32 *)(uintptr_t)(&m_health))->GetValue();
+    int exceeded = (((const G4SecureInt32 *)(uintptr_t)(&m_maxHealthSecure))->operator>(curHealth));
     if (static_cast<uint8_t>(exceeded) != 0)
     {
         if (clamp)

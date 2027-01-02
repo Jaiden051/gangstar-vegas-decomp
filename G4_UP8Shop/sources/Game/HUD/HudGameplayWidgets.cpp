@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include <new>
+#include "Core/Utils/G4SecureInt32.h"
 #include "Game/HUD/HudGameplayWidgets.h"
 
 #include <cstdio>
@@ -397,7 +399,7 @@ void DirectionIndicator::update(int dt)
     for (TargetInfo *it = begin; it != end; ++it)
     {
         if (it->m_targetHandle != nullptr
-            && static_cast<int>(sub_BDEDA0(reinterpret_cast<uint8_t *>(it->m_targetHandle) + 288u)) > 0)
+            && static_cast<int>(((const G4SecureInt32 *)(uintptr_t)(reinterpret_cast<uint8_t *>(it->m_targetHandle) + 288u))->GetRawValue()) > 0)
         {
             UpdateValues(dt, *it);
         }

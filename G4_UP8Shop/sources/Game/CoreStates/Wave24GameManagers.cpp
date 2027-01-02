@@ -1,4 +1,5 @@
 #include "Game/CoreStates/Wave24GameManagers.h"
+#include "Core/Memory/GameAllocator.h"
 
 #include <cstring>
 #include <new>
@@ -131,7 +132,7 @@ AbilityManager::AbilityManager()
         uint32_t idx = 0;
         do
         {
-            uint8_t *def = static_cast<uint8_t *>(Core::Memory::AllocateTracked(0x10u, 0, 0, 1));
+            uint8_t *def = static_cast<uint8_t *>(Core::Memory::AllocateTracked(0x10u, ((const char *)(uintptr_t)(0)), 0, (1) != 0));
             *reinterpret_cast<uint32_t *>(def + 0) = idx;
             *reinterpret_cast<uint32_t *>(def + 8) = 1065353216u;
             *reinterpret_cast<uint32_t *>(def + 4) = 0u;
@@ -308,7 +309,7 @@ GameObjectManager::GameObjectManager()
       m_flag39(false),
       m_vec3C{ nullptr, nullptr, nullptr }
 {
-    uint32_t *raw = static_cast<uint32_t *>(Core::Memory::AllocateTracked(0x64u, 0, 0, 1));
+    uint32_t *raw = static_cast<uint32_t *>(Core::Memory::AllocateTracked(0x64u, ((const char *)(uintptr_t)(0)), 0, (1) != 0));
     raw[0] = 4u;
     for (int i = 0; i < 4; ++i)
     {
@@ -545,7 +546,7 @@ void PhysicsWorld::ConstructBase(PhysicsWorld *self)
     self->m_vec88 = { nullptr, nullptr, nullptr };
     InitEmptyRbTree(self->m_stateManagers);
 
-    uint32_t *matInfo = static_cast<uint32_t *>(Core::Memory::AllocateTracked(0x24u, 0, 0, 0));
+    uint32_t *matInfo = static_cast<uint32_t *>(Core::Memory::AllocateTracked(0x24u, ((const char *)(uintptr_t)(0)), 0, (0) != 0));
     void **matSlots = reinterpret_cast<void **>(matInfo);
     matSlots[0] = &off_204D000;
     matInfo[2] = 0;
@@ -558,11 +559,11 @@ void PhysicsWorld::ConstructBase(PhysicsWorld *self)
     sub_67B940(matInfo);
     self->m_materialInfo = reinterpret_cast<PhysicsMaterialInfo *>(matInfo);
 
-    uint32_t *filtInfo = static_cast<uint32_t *>(Core::Memory::AllocateTracked(0x88u, 0, 0, 0));
+    uint32_t *filtInfo = static_cast<uint32_t *>(Core::Memory::AllocateTracked(0x88u, ((const char *)(uintptr_t)(0)), 0, (0) != 0));
     sub_65DD50(filtInfo);
     self->m_filterInfo = reinterpret_cast<PhysicsFilterInfo *>(filtInfo);
 
-    uint8_t *const streamer = static_cast<uint8_t *>(Core::Memory::AllocateTracked(0xA0u, 0, 0, 0));
+    uint8_t *const streamer = static_cast<uint8_t *>(Core::Memory::AllocateTracked(0xA0u, ((const char *)(uintptr_t)(0)), 0, (0) != 0));
     *reinterpret_cast<void **>(streamer + 0) = &off_204DEC8;
     *reinterpret_cast<void **>(streamer + 4) = self;
     *reinterpret_cast<uint32_t *>(streamer + 40) = 0;
@@ -894,7 +895,7 @@ StringManager::~StringManager()
                             {
                                 if (*(strData - 1) > 0)
                                 {
-                                    uint8_t *newRep = static_cast<uint8_t *>(Core::Memory::AllocateTracked(0xDu, 0, 0, 0));
+                                    uint8_t *newRep = static_cast<uint8_t *>(Core::Memory::AllocateTracked(0xDu, ((const char *)(uintptr_t)(0)), 0, (0) != 0));
                                     *reinterpret_cast<uint32_t *>(newRep + 4) = 0;
                                     *reinterpret_cast<uint32_t *>(newRep + 8) = 0;
                                     uint8_t *oldData = *reinterpret_cast<uint8_t **>(entryPtr + 4);

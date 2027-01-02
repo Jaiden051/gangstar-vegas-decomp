@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Core/Utils/G4SecureInt32.h"
 #include "Game/Character/WantedLevelManager.h"
 #include "Game/Character/Character.h"
 #include "Game/CoreStates/Wave24GameManagers.h"
@@ -36,17 +37,17 @@ Character *GetPlayerCharacter()
 
 void InitSecureInt32(G4SecureInt32 &slot, int32_t value)
 {
-    sub_BDECE0(reinterpret_cast<uint32_t *>(&slot), value);
+    (new (((void *)(uintptr_t)(reinterpret_cast<uint32_t *>(&slot)))) G4SecureInt32(value));
 }
 
 int32_t ReadSecureInt32(const G4SecureInt32 &slot)
 {
-    return sub_BDEDA0(const_cast<G4SecureInt32 *>(&slot));
+    return ((const G4SecureInt32 *)(uintptr_t)(const_cast<G4SecureInt32 *>(&slot)))->GetRawValue();
 }
 
 void WriteSecureInt32(G4SecureInt32 &slot, int32_t value)
 {
-    sub_BDEE30(&slot, value);
+    (&(((G4SecureInt32 *)(uintptr_t)(&slot))->operator=(value)));
 }
 
 void PokeHudElement(CHudManager *hudManager, int32_t elementId)
@@ -176,7 +177,7 @@ WantedLevelManager::WantedLevelManager()
     : glf::Singleton<WantedLevelManager>()
     , IUpdatable()
     , m_currentStarLevel(0)
-    , m_secureStarLevel{0, 0}
+    , m_secureStarLevel()
     , m_previousStarLevel(0)
     , m_activePursuerCount(0)
     , m_escalationTimerMs(0)

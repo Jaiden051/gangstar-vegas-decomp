@@ -5,6 +5,7 @@
 // ============================================================================
 
 #include "iap/IapLegacyDecls.h"
+#include "Core/Memory/GameAllocator.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -361,7 +362,7 @@ AndroidBilling::~AndroidBilling() {
     while (evNode != evHead) {
         EventData::Self **next = reinterpret_cast<EventData::Self **>(*evNode);
         iap::Event::Destroy(evNode + 2);
-        sub_5240B0(reinterpret_cast<int *>(evNode));
+        Core::Memory::FreeTracked(((void *)(uintptr_t)(reinterpret_cast<int *>(evNode))));
         evNode = next;
     }
 
@@ -369,7 +370,7 @@ AndroidBilling::~AndroidBilling() {
     void **reqHead = reinterpret_cast<void **>(self + 14);
     while (reqNode != reqHead) {
         void **next = reinterpret_cast<void **>(*reqNode);
-        sub_5240B0(reinterpret_cast<int *>(reqNode));
+        Core::Memory::FreeTracked(((void *)(uintptr_t)(reinterpret_cast<int *>(reqNode))));
         reqNode = next;
     }
 

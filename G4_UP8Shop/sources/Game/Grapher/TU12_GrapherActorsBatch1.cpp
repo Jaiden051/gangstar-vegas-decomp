@@ -1,4 +1,5 @@
 #include "Game/Grapher/GameActorLegacyDecls.h"
+#include "Core/Utils/G4SecureInt32.h"
 #include "Core/Utils/DecompTypes.h"
 #include "VoxLegacyDecls.h"
 #include "gameswf/GameSwfLegacyDecls.h"
@@ -1271,11 +1272,11 @@ int sub_820CD0(int *a1)
   {
     while ( *(uint32_t *)v1 != 0 )
     {
-      result = sub_BDEDA0(*(uint32_t *)v1 + 280);
+      result = ((const G4SecureInt32 *)(uintptr_t)(*(uint32_t *)v1 + 280))->GetRawValue();
       v3 = result;
       if ( result != 0 )
       {
-        v6 = sub_BDEDA0(*(uint32_t *)v1 + 288);
+        v6 = ((const G4SecureInt32 *)(uintptr_t)(*(uint32_t *)v1 + 288))->GetRawValue();
         g4_std::string::construct_copy(v7, v1 + 4);
         g4_std::string::append((int)(uintptr_t)(v7), ".", 1u);
         g4_std::string::append((int)(uintptr_t)(v7), "mc_hp_bar", 9u);
@@ -1530,8 +1531,8 @@ int sub_821560(const void *a1_ptr, int a2)
     v6 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
     if ( v6 != 0 )
       G4_VCALL<void>(v6, 44, &off_1B1FE25, s, v9, v11);
-    v10 = sub_BDEDA0(*v3 + 288);
-    v7 = sub_BDEDA0(*v3 + 280);
+    v10 = ((const G4SecureInt32 *)(uintptr_t)(*v3 + 288))->GetRawValue();
+    v7 = ((const G4SecureInt32 *)(uintptr_t)(*v3 + 280))->GetRawValue();
     v8 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
     if ( v8 != 0 )
       G4_VCALL<void>(v8, 40, "value", (float)(int)(float)((float)((float)v10 / (float)v7) * 100.0), v9, v3[1]);

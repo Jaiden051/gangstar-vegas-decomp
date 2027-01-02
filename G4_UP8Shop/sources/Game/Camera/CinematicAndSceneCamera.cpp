@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Core/Memory/GameAllocator.h"
 #include "GlitchSceneLegacyDecls.h"
 #include "Game/Camera/CameraManager.h"
 #include "Game/Camera/CinematicAndSceneCamera.h"
@@ -131,9 +132,9 @@ SceneCamera::SceneCamera(const char *className)
 {
     g4r_9a5c10(reinterpret_cast<float *>(this), nullptr);
 
-    auto *lookAt = static_cast<Camera::LookAt *>(Core::Memory::AllocateTracked(0x10u, 0, 0, 1));
+    auto *lookAt = static_cast<Camera::LookAt *>(Core::Memory::AllocateTracked(0x10u, ((const char *)(uintptr_t)(0)), 0, (1) != 0));
     auto *lookAtNode = static_cast<glitch::scene::CEmptySceneNode::Self *>(
-        Core::Memory::AllocateTracked(0x128u, 0, 0, 1));
+        Core::Memory::AllocateTracked(0x128u, ((const char *)(uintptr_t)(0)), 0, (1) != 0));
     glitch::scene::CEmptySceneNode::Construct(lookAtNode, 0);
     lookAt->m_object = reinterpret_cast<LevelObject *>(lookAtNode);
     if (lookAtNode != nullptr)
@@ -147,7 +148,7 @@ SceneCamera::SceneCamera(const char *className)
     m_lookAtObj = lookAt;
 
     auto *camNode = static_cast<glitch::scene::CEmptySceneNode::Self *>(
-        Core::Memory::AllocateTracked(0x128u, 0, 0, 1));
+        Core::Memory::AllocateTracked(0x128u, ((const char *)(uintptr_t)(0)), 0, (1) != 0));
     glitch::scene::CEmptySceneNode::Construct(camNode, 0);
     void *newNode = nullptr;
     if (camNode != nullptr)

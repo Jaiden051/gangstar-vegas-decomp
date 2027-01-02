@@ -1,4 +1,6 @@
 #include "Game/CoreStates/PropertyAndPhysicsQuery.h"
+#include "Core/Utils/G4SecureInt32.h"
+#include "Core/Memory/GameAllocator.h"
 #include "Game/CoreStates/Wave30WorldStreamsAndPhysics.h"
 #include "Game/CoreStates/Wave30GlfSubclasses.h"
 #include "Game/CoreStates/Wave24GameManagerDecls.h"
@@ -1424,16 +1426,16 @@ int sub_85CAB0(const void *a1_ptr, char a2)
     v8 = sub_8185D0((int)(uintptr_t)(v7), v6);
     v2 = v8;
   }
-  sub_BDEE30(a1 + 280, (int)(float)((float)*(int *)(a1 + 296) * v2));
-  v3 = sub_BDEDA0(a1 + 280);
-  v4 = (float)(int)sub_BDEDA0(a1 + 288) * v2;
+  (&(((G4SecureInt32 *)(uintptr_t)(a1 + 280))->operator=((int)(float)((float)*(int *)(a1 + 296) * v2))));
+  v3 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 280))->GetRawValue();
+  v4 = (float)(int)((const G4SecureInt32 *)(uintptr_t)(a1 + 288))->GetRawValue() * v2;
   if ( (int)v4 <= v3 )
   {
     v3 = 0;
     if ( (int)v4 >= 0 )
       v3 = (int)v4;
   }
-  return (int)(uintptr_t)(sub_BDEE30(a1 + 288, v3));
+  return (int)(uintptr_t)((&(((G4SecureInt32 *)(uintptr_t)(a1 + 288))->operator=(v3))));
 }
 
 // ----------------------------------------------------------------------------
@@ -7053,7 +7055,7 @@ LABEL_26:
 LABEL_38:
       v21 = (uint32_t *)(v5 + 72);
       if ( *((uint8_t *)v5 + 190) == 0 )
-        sub_BDEDF0(v5 + 72, a2);
+        (&(((G4SecureInt32 *)(uintptr_t)(v5 + 72))->operator-=(a2)));
 LABEL_40:
       if ( a5 != nullptr )
       {
@@ -7075,7 +7077,7 @@ LABEL_73:
             sub_82A560((int)(uintptr_t)(v35), 39);
             v40 = a5;
 LABEL_47:
-            if ( (uint8_t)sub_BDEE90(v21, 0) != 0 && v40 != nullptr )
+            if ( (uint8_t)(((const G4SecureInt32 *)(uintptr_t)(v21))->operator<=(0)) != 0 && v40 != nullptr )
             {
               sub_8F1100(v40, v5);
               v23 = v5[274];
@@ -7175,8 +7177,8 @@ LABEL_37:
       goto LABEL_40;
     goto LABEL_38;
   }
-  v8 = sub_BDED20(a1 + 70);
-  sub_BDEE30(a1 + 72, (int)(float)((float)v8 * (float)(1.0 - (float)((float)a2 * 0.01f))));
+  v8 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 70))->GetValue();
+  (&(((G4SecureInt32 *)(uintptr_t)(a1 + 72))->operator=((int)(float)((float)v8 * (float)(1.0 - (float)((float)a2 * 0.01f))))));
 LABEL_13:
   v9 = *v5;
   v5[340] = a4;
@@ -11591,8 +11593,8 @@ int sub_86FC70(int a1)
   if ( G4_VCALL<uint8_t>(a1, 208) == 0
     && (G4_VCALL<uint8_t>(a1, 432) == 0 || *(uint8_t *)(a1 + 1135) != 0) )
   {
-    v3 = sub_BDEDA0(a1 + 288);
-    v4 = (float)v3 / (float)(int)sub_BDEDA0(a1 + 280);
+    v3 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 288))->GetRawValue();
+    v4 = (float)v3 / (float)(int)((const G4SecureInt32 *)(uintptr_t)(a1 + 280))->GetRawValue();
     v1 = 1;
     if ( (float)(v4 * 100.0) >= 20.0 && *(uint32_t *)(a1 + 1184) == 0 )
       return *(uint8_t *)(a1 + 1001);
@@ -11614,8 +11616,8 @@ bool sub_86FD40(int a1)
 
   if ( G4_VCALL<uint8_t>(a1, 208) != 0
     || G4_VCALL<uint8_t>(a1, 432) != 0 && *(uint8_t *)(a1 + 1135) == 0
-    || (v3 = sub_BDEDA0(a1 + 288),
-        v4 = (float)v3 / (float)(int)sub_BDEDA0(a1 + 280),
+    || (v3 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 288))->GetRawValue(),
+        v4 = (float)v3 / (float)(int)((const G4SecureInt32 *)(uintptr_t)(a1 + 280))->GetRawValue(),
         result = true,
         (float)(v4 * 100.0) >= 20.0)
     && *(uint32_t *)(a1 + 1184) == 0
@@ -11631,8 +11633,8 @@ bool sub_86FD40(int a1)
     }
     else
     {
-      v5 = sub_BDEDA0(a1 + 288);
-      return (float)((float)((float)v5 / (float)(int)sub_BDEDA0(a1 + 280)) * 100.0) < 35.0;
+      v5 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 288))->GetRawValue();
+      return (float)((float)((float)v5 / (float)(int)((const G4SecureInt32 *)(uintptr_t)(a1 + 280))->GetRawValue()) * 100.0) < 35.0;
     }
   }
   return result;
@@ -20946,17 +20948,17 @@ LABEL_11:
   a1[369] = v6;
   if ( (float)v6 > 1000.0 )
   {
-    v29 = sub_BDED20(a1 + 72);
-    if ( (float)v29 <= (float)((float)(int)sub_BDED20(a1 + 70) * 1.0) )
+    v29 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 72))->GetValue();
+    if ( (float)v29 <= (float)((float)(int)((const G4SecureInt32 *)(uintptr_t)(a1 + 70))->GetValue() * 1.0) )
     {
       v31 = *(void (**)(int *, int, int, int, uint32_t))(*a1 + 140);
-      v24 = sub_BDED20(a1 + 70);
+      v24 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 70))->GetValue();
       v31(a1, (int)(float)((float)v24 * 0.03f), 6, 10, 0);
     }
     else
     {
-      v7 = sub_BDED20(a1 + 70);
-      sub_BDEE30(a1 + 72, (int)(float)((float)v7 * 0.2f));
+      v7 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 70))->GetValue();
+      (&(((G4SecureInt32 *)(uintptr_t)(a1 + 72))->operator=((int)(float)((float)v7 * 0.2f))));
     }
 LABEL_16:
     a1[369] = 0;
@@ -20964,7 +20966,7 @@ LABEL_16:
   if ( a1[175] != 0 && *((uint8_t *)a1 + 1188) == 0 )
   {
     v30 = *((float *)a1 + 370);
-    v17 = sub_BDEDA0(a1 + 70);
+    v17 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 70))->GetRawValue();
     v18 = (double)a2 * 0.001;
     v19 = *a1;
     v20 = (float)((float)(v18 * 0.015f) * (float)v17) + v30;
@@ -21057,8 +21059,8 @@ LABEL_39:
   if ( !v3 )
     return;
 LABEL_25:
-  v9 = sub_BDED20(a1 + 72);
-  if ( (float)((float)v9 / (float)(int)sub_BDED20(a1 + 70)) < 0.5 )
+  v9 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 72))->GetValue();
+  if ( (float)((float)v9 / (float)(int)((const G4SecureInt32 *)(uintptr_t)(a1 + 70))->GetValue()) < 0.5 )
   {
     v32 = nullptr;
     if ( (uint8_t)sub_520300((int)(uintptr_t)(a1 + 236)) != 0 && a1[238] != 0 )
@@ -23465,7 +23467,7 @@ LABEL_5:
       v7 = (uint8_t *)v6[3];
       if ( v7 == nullptr )
       {
-        v7 = (uint8_t *)(Core::Memory::AllocateTracked(1u, 0, 0, 1));
+        v7 = (uint8_t *)(Core::Memory::AllocateTracked(1u, ((const char *)(uintptr_t)(0)), 0, (1) != 0));
         v6[3] = (int)(uintptr_t)(v7);
         *((uint8_t *)v6 + 20) = 1;
       }
@@ -34243,7 +34245,7 @@ bool sub_8AF200(int a1)
 bool sub_8AF230(const void *a1_ptr)
 {
   int a1 = (int)(uintptr_t)a1_ptr;
-  return (int32_t)(sub_BDEDA0(a1 + 288)) <= 0;
+  return (int32_t)(((const G4SecureInt32 *)(uintptr_t)(a1 + 288))->GetRawValue()) <= 0;
 }
 
 // ----------------------------------------------------------------------------

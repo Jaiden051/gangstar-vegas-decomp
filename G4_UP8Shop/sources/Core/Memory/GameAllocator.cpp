@@ -38,15 +38,14 @@ void nullsub_17()
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_5237C0  (binary VA: 0x5237c0)
-// Original: sub_5237C0
+// Function: Core::Memory::SmallHeapPool::GetHeaps  (binary VA: 0x5237c0)
 // ----------------------------------------------------------------------------
-int * sub_5237C0()
+Core::Memory::SmallHeap * Core::Memory::SmallHeapPool::GetHeaps()
 {
   int *v1;
 
   if ( byte_20D1980 != 0 || _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D1980) == 0 )
-    return (int *)(dword_20D19A0);
+    return reinterpret_cast<Core::Memory::SmallHeap *>(dword_20D19A0);
   v1 = (int *)(dword_20D19A0);
   do
   {
@@ -63,14 +62,13 @@ int * sub_5237C0()
   while ( v1 != (int *)&unk_20D23A0 );
   _cxa_guard_release((g4_cxa_guard_t *)&byte_20D1980);
   __cxa_atexit((void (*)(void *))sub_542480, dword_20D19A0, &unk_20D1280);
-  return (int *)(dword_20D19A0);
+  return reinterpret_cast<Core::Memory::SmallHeap *>(dword_20D19A0);
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_523880  (binary VA: 0x523880)
-// Original: sub_523880
+// Function: Core::Memory::SmallHeapPool::Allocate  (binary VA: 0x523880)
 // ----------------------------------------------------------------------------
-int * sub_523880(unsigned int a1)
+void * Core::Memory::SmallHeapPool::Allocate(uint32_t a1)
 {
   int *result;
   int *v2;
@@ -169,11 +167,11 @@ LABEL_4:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_523A40  (binary VA: 0x523a40)
-// Original: sub_523A40
+// Function: Core::Memory::SmallHeapPool::Free  (binary VA: 0x523a40)
 // ----------------------------------------------------------------------------
-int sub_523A40(int *a1)
+bool Core::Memory::SmallHeapPool::Free(void *ptr)
 {
+  int *a1 = static_cast<int *>(ptr);
   int v1;
   int *v2;
   int v3;
@@ -236,11 +234,12 @@ LABEL_12:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_523B90  (binary VA: 0x523b90)
-// Original: sub_523B90
+// Function: Core::Memory::SmallHeapPool::GetStatsReport  (binary VA: 0x523b90)
 // ----------------------------------------------------------------------------
-int sub_523B90(int a1)
+G4StdStringSret Core::Memory::SmallHeapPool::GetStatsReport()
 {
+  G4StdStringSret out;
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(&out));
   int i;
   int v2;
   int *v3;
@@ -308,7 +307,7 @@ int sub_523B90(int a1)
   sprintf(s, "Current savings : %f Mb\n", (float)((float)v11 * 0.0000009536743f));
   g4_std::string::append(a1, s, strlen(s));
   glf::debugger::ScopeMutex::Destroy((glf::debugger::ScopeMutex::Self *)&v12);
-  return a1;
+  return out;
 }
 
 // Android's old dlmalloc left at least 12 usable bytes (then 8n + 4) in every block. The game
@@ -321,10 +320,11 @@ static void *g4_malloc_with_slack(size_t size)
 
 // ----------------------------------------------------------------------------
 // Function: Core::Memory::AllocateTracked  (binary VA: 0x523eb0)
-// Original: Core::Memory::AllocateTracked
 // ----------------------------------------------------------------------------
-void * Core::Memory::AllocateTracked(size_t a1, int a2, int a3, char a4)
+void * Core::Memory::AllocateTracked(size_t a1, const char *file, int line, bool a4)
 {
+  (void)file;
+  (void)line;
   size_t size;
   void *result;
   int *v6;
@@ -426,11 +426,11 @@ LABEL_11:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_5240B0  (binary VA: 0x5240b0)
-// Original: sub_5240B0
+// Function: Core::Memory::FreeTracked  (binary VA: 0x5240b0)
 // ----------------------------------------------------------------------------
-void sub_5240B0(int *ptr)
+void Core::Memory::FreeTracked(void *rawPtr)
 {
+  int *ptr = static_cast<int *>(rawPtr);
   int v1;
   int *v2;
   int v3;

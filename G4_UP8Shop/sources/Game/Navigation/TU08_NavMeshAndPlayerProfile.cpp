@@ -1,4 +1,5 @@
 #include "GrapherLegacyDecls.h"
+#include "Game/IO/FileStream.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/CoreStates/Wave30GlfSubclasses.h"
 #include "GlitchColladaLegacyDecls.h"
@@ -8858,7 +8859,7 @@ int sub_6E7360(int a1, char *haystack)
   union { alignas(8) int v3; uint8_t _g4_pad_v3[5]; };
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v3) + 1, haystack, (int)(uintptr_t)(&v3));
-  sub_C225F0(haystack, 128);
+  FileStream::Delete(((const char *)(uintptr_t)(haystack)), static_cast<int>(128));
   return ((g4_std::string::Destroy((char *)&v3 + 1)), (int)0);
 }
 
@@ -10135,13 +10136,13 @@ int (**sub_6EE6E0())(int)
   time_t v1;
   alignas(16) int v2[17];
 
-  sub_C223C0((int)(uintptr_t)(v2), "sv_ctrl.sav", 178);
-  if ( (uint8_t)sub_C22150(v2) == 0 )
-    return (int (**)(int))(uintptr_t)(sub_C21F30((int)(uintptr_t)(v2)));
+  (new (((void *)(uintptr_t)((int)(uintptr_t)(v2)))) FileStream(((const char *)(uintptr_t)("sv_ctrl.sav")), static_cast<int>(178)));
+  if ( (uint8_t)((const FileStream *)(uintptr_t)(v2))->IsValid() == 0 )
+  { ((FileStream *)(uintptr_t)(v2))->~FileStream(); return nullptr; }
   v1 = time(nullptr);
-  sub_C21DF0((int)(uintptr_t)(v2), &v1, 4u);
-  sub_C21EB0(v2);
-  return (int (**)(int))(uintptr_t)(sub_C21F30((int)(uintptr_t)(v2)));
+  ((FileStream *)(uintptr_t)((int)(uintptr_t)(v2)))->Write(((const void *)(uintptr_t)(&v1)), static_cast<int>(4u));
+  ((FileStream *)(uintptr_t)(v2))->Close();
+  { ((FileStream *)(uintptr_t)(v2))->~FileStream(); return nullptr; }
 }
 
 
@@ -10155,10 +10156,10 @@ int (**sub_6EE780(int a1))(int)
   int v2[16];
 
   *(uint32_t *)(a1 + 56) = 0;
-  sub_C223C0((int)(uintptr_t)(v2), "sv_ctrl.sav", 129);
-  if ( (uint8_t)sub_C22150(v2) != 0 )
-    sub_C21E40(v2, a1 + 56, 4u);
-  return (int (**)(int))(uintptr_t)(sub_C21F30((int)(uintptr_t)(v2)));
+  (new (((void *)(uintptr_t)((int)(uintptr_t)(v2)))) FileStream(((const char *)(uintptr_t)("sv_ctrl.sav")), static_cast<int>(129)));
+  if ( (uint8_t)((const FileStream *)(uintptr_t)(v2))->IsValid() != 0 )
+    ((FileStream *)(uintptr_t)(v2))->Read(((void *)(uintptr_t)(a1 + 56)), static_cast<int>(4u));
+  { ((FileStream *)(uintptr_t)(v2))->~FileStream(); return nullptr; }
 }
 // ----------------------------------------------------------------------------
 // Function: sub_6EE820  (binary VA: 0x6ee820)
@@ -12889,8 +12890,8 @@ int sub_6F5DF0(int a1, char *a2)
     glf::Mutex::Destroy((glf::Mutex::Self *)s_v86.v88);
     s_v86.v86 = (int (**)(int))(uintptr_t)(&off_2058850);
   }
-  sub_C223C0((int)(uintptr_t)(v109), v3, 178);
-  v4 = sub_C22150(v109);
+  (new (((void *)(uintptr_t)((int)(uintptr_t)(v109)))) FileStream(((const char *)(uintptr_t)(v3)), static_cast<int>(178)));
+  v4 = ((const FileStream *)(uintptr_t)(v109))->IsValid();
   v5 = 0;
   if ( v4 != 0 )
   {
@@ -13338,7 +13339,7 @@ LABEL_49:
     s_v76.v77 = 2989;
     sub_6E4640(v2, (int)(uintptr_t)(&s_v76.v76));
     *(uint32_t *)(v2 + 4) = 0;
-    sub_C21EB0(v109);
+    ((FileStream *)(uintptr_t)(v109))->Close();
     s_v102.v102[0] = (uint32_t)(uintptr_t)(&off_2058860);
     s_v94.v94[0] = (uint32_t)(uintptr_t)(&off_2058860);
     s_v92.v92[0] = (uint32_t)(uintptr_t)(&off_2058860);
@@ -13359,7 +13360,7 @@ LABEL_49:
     v5 = 1;
   }
   v56 = v5;
-  sub_C21F30((int)(uintptr_t)(v109));
+  ((FileStream *)(uintptr_t)((int)(uintptr_t)(v109)))->~FileStream();
   glf::Mutex::Unlock(v67);
   return v56;
 }
@@ -13489,8 +13490,8 @@ int sub_6F77C0(int a1, char a2)
       return v2;
   }
   v2 = 0;
-  sub_C223C0((int)(uintptr_t)(v102), "gangstar4.preferences", 129);
-  if ( (uint8_t)sub_C22150(v102) == 0 )
+  (new (((void *)(uintptr_t)((int)(uintptr_t)(v102)))) FileStream(((const char *)(uintptr_t)("gangstar4.preferences")), static_cast<int>(129)));
+  if ( (uint8_t)((const FileStream *)(uintptr_t)(v102))->IsValid() == 0 )
     goto LABEL_4;
   sub_C21360(v101, v102, 0);
   v4 = byte_20D4980 == 0;
@@ -13502,7 +13503,7 @@ int sub_6F77C0(int a1, char a2)
     __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
   }
   v2 = 0;
-  if ( (int)sub_C21CC0(v102) <= 0 )
+  if ( (int)((FileStream *)(uintptr_t)(v102))->Size() <= 0 )
     goto LABEL_32;
   s_v94.v94 = (int (**)(int))(uintptr_t)(&off_2058860);
   s_v96.v96 = (int (**)(int))(uintptr_t)(&off_2058880);
@@ -14042,10 +14043,10 @@ LABEL_31:
   s_v94.v94 = (int (**)(int))(uintptr_t)(&off_2058860);
 LABEL_32:
   *(uint32_t *)(a1 + 4) = 0;
-  sub_C21EB0(v102);
+  ((FileStream *)(uintptr_t)(v102))->Close();
   v101[0] = (uint32_t)(uintptr_t)(&off_206B7E8);
 LABEL_4:
-  sub_C21F30((int)(uintptr_t)(v102));
+  ((FileStream *)(uintptr_t)((int)(uintptr_t)(v102)))->~FileStream();
   return v2;
 }
 
@@ -15552,20 +15553,20 @@ int sub_6FF7F0(int a1, char a2)
   if ( *(float *)(a1 + 36) <= 0.0 )
   {
     *(uint32_t *)(a1 + 56) = 0;
-    sub_C223C0((int)(uintptr_t)(v8), "sv_ctrl.sav", 129);
-    if ( (uint8_t)sub_C22150(v8) != 0 )
-      sub_C21E40(v8, a1 + 56, 4u);
-    sub_C21F30((int)(uintptr_t)(v8));
+    (new (((void *)(uintptr_t)((int)(uintptr_t)(v8)))) FileStream(((const char *)(uintptr_t)("sv_ctrl.sav")), static_cast<int>(129)));
+    if ( (uint8_t)((const FileStream *)(uintptr_t)(v8))->IsValid() != 0 )
+      ((FileStream *)(uintptr_t)(v8))->Read(((void *)(uintptr_t)(a1 + 56)), static_cast<int>(4u));
+    ((FileStream *)(uintptr_t)((int)(uintptr_t)(v8)))->~FileStream();
     v3 = a2;
     v2 = *(uint32_t *)(a1 + 56) == 0;
   }
   if ( v3 == 0 && !v2 )
   {
     *(uint32_t *)(a1 + 56) = 0;
-    sub_C223C0((int)(uintptr_t)(v8), "sv_ctrl.sav", 129);
-    if ( (uint8_t)sub_C22150(v8) != 0 )
-      sub_C21E40(v8, a1 + 56, 4u);
-    sub_C21F30((int)(uintptr_t)(v8));
+    (new (((void *)(uintptr_t)((int)(uintptr_t)(v8)))) FileStream(((const char *)(uintptr_t)("sv_ctrl.sav")), static_cast<int>(129)));
+    if ( (uint8_t)((const FileStream *)(uintptr_t)(v8))->IsValid() != 0 )
+      ((FileStream *)(uintptr_t)(v8))->Read(((void *)(uintptr_t)(a1 + 56)), static_cast<int>(4u));
+    ((FileStream *)(uintptr_t)((int)(uintptr_t)(v8)))->~FileStream();
     v6 = time(nullptr);
     v7 = difftime(v6, *(uint32_t *)(a1 + 56));
     v2 = true;

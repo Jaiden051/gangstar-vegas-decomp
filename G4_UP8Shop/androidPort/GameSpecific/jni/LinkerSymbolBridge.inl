@@ -8347,18 +8347,6 @@ __asm__(
   "  b _Z11sub_1902050Pj\n"
   ".thumb\n"
 );
-// sub_C21F30(...) -> sub_C21F30(int)
-__asm__(
-  ".section .text.g4_bridge_684,\"ax\",%progbits\n"
-  ".syntax unified\n"
-  ".arm\n"
-  ".balign 4\n"
-  ".globl _Z10sub_C21F30z\n"
-  ".type _Z10sub_C21F30z, %function\n"
-  "_Z10sub_C21F30z:\n"
-  "  b _Z10sub_C21F30i\n"
-  ".thumb\n"
-);
 // sub_1902580(...) -> sub_1902580(unsigned int*, int*, int volatile*)
 __asm__(
   ".section .text.g4_bridge_685,\"ax\",%progbits\n"

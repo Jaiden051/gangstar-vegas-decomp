@@ -1,4 +1,5 @@
 #include "GrapherLegacyDecls.h"
+#include "Core/Memory/GameAllocator.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Entity/TriggerZone.h"
 
@@ -291,7 +292,7 @@ void TriggerZone::PopulateSubMapIds(G4ListRaw *out, const TriggerZone *self)
                 int *mgr = reinterpret_cast<int *>(sub_655F30());
                 uint8_t flag = static_cast<uint8_t>(
                     sub_63D5E0(mgr, missionId));
-                auto *node = static_cast<uint8_t *>(Core::Memory::AllocateTracked(0x10u, 0, 0, 1));
+                auto *node = static_cast<uint8_t *>(Core::Memory::AllocateTracked(0x10u, ((const char *)(uintptr_t)(0)), 0, (1) != 0));
                 if (node != nullptr)
                 {
                     *reinterpret_cast<uint32_t *>(node + 8) = static_cast<uint32_t>(missionId);

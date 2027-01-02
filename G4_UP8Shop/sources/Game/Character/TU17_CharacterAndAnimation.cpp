@@ -1,4 +1,6 @@
 #include "Game/CoreStates/PropertyAndPhysicsQuery.h"
+#include "Core/Utils/G4SecureInt32.h"
+#include "Core/Memory/GameAllocator.h"
 #include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "GlfLegacyDecls.h"
@@ -1449,20 +1451,20 @@ int sub_965C50(const void *a1_ptr, int a2)
   v2 = a2;
   if ( a2 > 16777214 )
   {
-    sub_BDEE30(a1 + 1852, 0);
+    (&(((G4SecureInt32 *)(uintptr_t)(a1 + 1852))->operator=(0)));
   }
   else
   {
     v3 = a1 + 1852;
-    if ( (uint8_t)sub_BDEED0(a1 + 1852, a2) != 0 )
+    if ( (uint8_t)(((const G4SecureInt32 *)(uintptr_t)(a1 + 1852))->operator<(a2)) != 0 )
     {
-      v2 = sub_BDF400(a2, v3);
-      sub_BDEE30(v3, 0);
+      v2 = ((a2) - (*((const G4SecureInt32 *)(uintptr_t)(v3))));
+      (&(((G4SecureInt32 *)(uintptr_t)(v3))->operator=(0)));
     }
     else
     {
       v2 = 0;
-      sub_BDEDF0(v3, a2);
+      (&(((G4SecureInt32 *)(uintptr_t)(v3))->operator-=(a2)));
     }
   }
   return v2;
@@ -7514,7 +7516,7 @@ long double sub_971990(const void *a1_ptr, const void *a2_ptr)
   float v14;
 
   v2 = 1.0;
-  if ( (int)sub_BDEDA0(a2 + 288) <= 150 )
+  if ( (int)((const G4SecureInt32 *)(uintptr_t)(a2 + 288))->GetRawValue() <= 150 )
     v2 = (float)*(int *)(dword_20D7DF0 + 68 * *(uint32_t *)(a1 + 2440) + 32) * 0.01f;
   if ( sub_5ECA00(a2) )
   {
@@ -14130,8 +14132,8 @@ LABEL_16:
   v25 = (float)v26;
 LABEL_17:
   v14 = v13 + 280;
-  v15 = sub_BDEDA0(v14);
-  result = sub_BDEDA0(v14);
+  v15 = ((const G4SecureInt32 *)(uintptr_t)(v14))->GetRawValue();
+  result = ((const G4SecureInt32 *)(uintptr_t)(v14))->GetRawValue();
   v17 = dword_20D9EF0 + 104 * *(uint32_t *)(a1 + 1896);
   v18 = *(uint32_t *)(v17 + 16);
   v19 = *(uint32_t *)(v17 + 8);
@@ -18393,7 +18395,7 @@ int sub_987DB0(int a1)
   int v1;
 
   v1 = 0;
-  if ( (int)sub_BDEDA0(a1 + 288) > 0
+  if ( (int)((const G4SecureInt32 *)(uintptr_t)(a1 + 288))->GetRawValue() > 0
     && (uint8_t)sub_5EC9B0((uint32_t *)a1) == 0
     && *(uint8_t *)(a1 + 3752) == 0
     && *(uint8_t *)(a1 + 3750) == 0
@@ -22457,10 +22459,10 @@ int sub_99A4A0(int a1)
     if ( sub_5B7F30((int)(uintptr_t)(v3), 6) > 0 )
     {
       v4 = sub_8F0680();
-      v5 = sub_BDEDA0(v4 + 1852);
-      if ( (uint8_t)sub_BDEF50(a1 + 1860, v5) != 0 )
+      v5 = ((const G4SecureInt32 *)(uintptr_t)(v4 + 1852))->GetRawValue();
+      if ( (uint8_t)(((const G4SecureInt32 *)(uintptr_t)(a1 + 1860))->operator>(v5)) != 0 )
       {
-        v6 = sub_BDED20(a1 + 1860);
+        v6 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 1860))->GetValue();
         v7 = (uint32_t *)sub_8F0680();
         sub_8F2FE0(v7, v6);
         v8 = sub_8F0680();
@@ -22517,10 +22519,10 @@ int sub_99A610(int a1)
       v4 = (int *)(&dword_20D34C0);
     v5 = sub_5B5800((int)(uintptr_t)(v4), 739);
     v6 = sub_8F81D0((int)(uintptr_t)(v5 + 4));
-    v7 = (int32_t)(sub_BDEDA0(a1 + 288) * v6) / 100;
+    v7 = (int32_t)(((const G4SecureInt32 *)(uintptr_t)(a1 + 288))->GetRawValue() * v6) / 100;
     if ( v7 <= 0 )
       v7 = 1;
-    sub_BDEE30(a1 + 288, v7);
+    (&(((G4SecureInt32 *)(uintptr_t)(a1 + 288))->operator=(v7)));
     v8 = sub_8F0680();
     v3 = 0;
     if ( a1 == v8 )
@@ -22563,11 +22565,11 @@ int sub_99A800(int a1)
   v2 = 0;
   if ( sub_5B7F30((int)(uintptr_t)(v1), 5) > 0 )
   {
-    v8 = sub_BDEDA0(a1 + 288);
-    if ( v8 < (int32_t)(sub_BDEDA0(a1 + 280)) )
+    v8 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 288))->GetRawValue();
+    if ( v8 < (int32_t)(((const G4SecureInt32 *)(uintptr_t)(a1 + 280))->GetRawValue()) )
     {
-      v3 = sub_BDEDA0(a1 + 280);
-      sub_BDEE30(a1 + 288, v3);
+      v3 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 280))->GetRawValue();
+      (&(((G4SecureInt32 *)(uintptr_t)(a1 + 288))->operator=(v3)));
       if ( a1 == sub_8F0680() )
       {
         v5 = sub_8F0680();
@@ -27479,7 +27481,7 @@ void sub_9ABCF0(uint32_t *a1)
 
   if ( byte_20C16E4 != 0 && a1[1026] != 0 )
   {
-    if ( (uint8_t)sub_BDEF50(a1 + 72, 0) != 0 )
+    if ( (uint8_t)(((const G4SecureInt32 *)(uintptr_t)(a1 + 72))->operator>(0)) != 0 )
     {
       v1 = (uint32_t *)a1[1026];
       if ( (a1[1063] & 0x10) != 0 && (v1[1016] != 0) + ((v1[1019] - v1[1018]) >> 2) + ((v1[1022] - v1[1021]) >> 2) == 1 )
@@ -28120,11 +28122,11 @@ int sub_9ACE60(int a1, char a2, char a3)
 // ----------------------------------------------------------------------------
 void g4_CControlManager_InitOwnFields(CControlManager *self)
 {
-  self->m_handlers[0] = new (Core::Memory::AllocateTracked(sizeof(OnFootControlHandler), 0, 0, 1)) OnFootControlHandler();
-  self->m_handlers[1] = new (Core::Memory::AllocateTracked(sizeof(DrivingControlHandler), 0, 0, 1)) DrivingControlHandler();
-  self->m_handlers[2] = new (Core::Memory::AllocateTracked(sizeof(FlyingControlHandler), 0, 0, 1)) FlyingControlHandler();
-  self->m_handlers[3] = new (Core::Memory::AllocateTracked(sizeof(SniperControlHandler), 0, 0, 1)) SniperControlHandler();
-  self->m_handlers[4] = new (Core::Memory::AllocateTracked(sizeof(TurretControlHandler), 0, 0, 1)) TurretControlHandler();
+  self->m_handlers[0] = new (Core::Memory::AllocateTracked(sizeof(OnFootControlHandler), ((const char *)(uintptr_t)(0)), 0, (1) != 0)) OnFootControlHandler();
+  self->m_handlers[1] = new (Core::Memory::AllocateTracked(sizeof(DrivingControlHandler), ((const char *)(uintptr_t)(0)), 0, (1) != 0)) DrivingControlHandler();
+  self->m_handlers[2] = new (Core::Memory::AllocateTracked(sizeof(FlyingControlHandler), ((const char *)(uintptr_t)(0)), 0, (1) != 0)) FlyingControlHandler();
+  self->m_handlers[3] = new (Core::Memory::AllocateTracked(sizeof(SniperControlHandler), ((const char *)(uintptr_t)(0)), 0, (1) != 0)) SniperControlHandler();
+  self->m_handlers[4] = new (Core::Memory::AllocateTracked(sizeof(TurretControlHandler), ((const char *)(uintptr_t)(0)), 0, (1) != 0)) TurretControlHandler();
   self->m_handlers[0]->setTarget(reinterpret_cast<LevelObject *>(
       static_cast<uintptr_t>(static_cast<uint32_t>(sub_8F0680())))); // G4_PTR32
   self->m_handlers[3]->setTarget(reinterpret_cast<LevelObject *>(
@@ -28334,8 +28336,8 @@ void g4_Character_InitOwnFields(Character *self)
   self->m_interactionTargetHandle.ptr = nullptr;
   sub_6567A0(reinterpret_cast<uint32_t *>(&self->m_interactionTargetHandle), 0);
   self->m_field738[0] = 0;
-  sub_BDECE0(&self->m_field738[1], 0);
-  sub_BDECE0(&self->m_field738[3], 0);
+  (new (((void *)(uintptr_t)(&self->m_field738[1]))) G4SecureInt32(0));
+  (new (((void *)(uintptr_t)(&self->m_field738[3]))) G4SecureInt32(0));
   self->m_field738[5] = 0;
   self->m_charStateFlagsLo = 0;
   self->m_charStateFlagsHi = 0;
@@ -36837,10 +36839,10 @@ float * sub_9D4C70(void *a1_raw, uint8_t a2)
 
 LABEL_APPLY_FALL_DAMAGE:
   self->m_fallDuration = effectiveFallTime;
-  const int curHealth = sub_BDED20(reinterpret_cast<int *>(&self->m_health));
+  const int curHealth = ((const G4SecureInt32 *)(uintptr_t)(reinterpret_cast<int *>(&self->m_health)))->GetValue();
   self->applyDamage(static_cast<int32_t>(static_cast<float>(curHealth) * static_cast<float>(0.5 * self->m_fallDuration)), 11, 0, nullptr);
   self->m_fallDuration = 0.0f;
-  result = reinterpret_cast<float *>(static_cast<uintptr_t>(sub_BDEE90(reinterpret_cast<int *>(&self->m_maxHealthSecure), 0)));
+  result = reinterpret_cast<float *>(static_cast<uintptr_t>((((const G4SecureInt32 *)(uintptr_t)(reinterpret_cast<int *>(&self->m_maxHealthSecure)))->operator<=(0))));
   if ( static_cast<uint8_t>(reinterpret_cast<uintptr_t>(result)) != 0 )
   {
     sub_913030(selfAddr, 59, 0, reinterpret_cast<int *>(0xBF800000));
@@ -38964,7 +38966,7 @@ int sub_9D9CA0(uint8_t *a1, uint32_t *a2, float a3, float a4, uint8_t a5)
   if ( G4_VCALL<int>(a1, 168) == 0 )
     return 0;
   a1[4878] = 1;
-  if ( (uint8_t)sub_BDEE90(a1 + 288, 0) != 0 )
+  if ( (uint8_t)(((const G4SecureInt32 *)(uintptr_t)(a1 + 288))->operator<=(0)) != 0 )
     return 0;
   else
     return sub_9D78D0((int)(uintptr_t)(a1), a2, a3, a4, a5);
@@ -39646,7 +39648,7 @@ int sub_9DC990(int a1)
   }
   if ( *(uint8_t *)(a1 + 3202) != 0 )
     *(uint8_t *)(a1 + 3202) = 0;
-  if ( (int)sub_BDEDA0(a1 + 288) > 0 )
+  if ( (int)((const G4SecureInt32 *)(uintptr_t)(a1 + 288))->GetRawValue() > 0 )
     sub_9DA760(a1, *(float *)(a1 + 3908), 1);
   result = sub_8F0680();
   if ( a1 == result )
@@ -40917,7 +40919,7 @@ int sub_9E5400(uint32_t *a1)
     if ( v2 != 0 )
       (*(void (**)(uint32_t))(*(uint32_t *)v2 + 4))(a1[1220]);
     a1[1220] = 0;
-    if ( (uint8_t)sub_BDEF50(a1 + 72, 0) != 0 )
+    if ( (uint8_t)(((const G4SecureInt32 *)(uintptr_t)(a1 + 72))->operator>(0)) != 0 )
     {
       return sub_9E4EF0((int)(uintptr_t)(a1));
     }
@@ -41159,7 +41161,7 @@ int sub_9E9C10(const void *a1_ptr, const void *a2_ptr)
     if ( self->m_ragdollInstance != nullptr )
       G4_VCALL<void>(self->m_ragdollInstance, 4);
     self->m_ragdollInstance = nullptr;
-    if ( sub_BDEF50(reinterpret_cast<int *>(&self->m_maxHealthSecure), 0) )
+    if ( (((const G4SecureInt32 *)(uintptr_t)(reinterpret_cast<int *>(&self->m_maxHealthSecure)))->operator>(0)) )
     {
       sub_9E4EF0(selfAddr);
     }
@@ -44228,7 +44230,7 @@ int sub_A01DE0(const void *a1_ptr)
       if ( self->m_ragdollInstance != nullptr )
         G4_VCALL<void>(self->m_ragdollInstance, 4);
       self->m_ragdollInstance = nullptr;
-      if ( sub_BDEF50(reinterpret_cast<int *>(&self->m_maxHealthSecure), 0) )
+      if ( (((const G4SecureInt32 *)(uintptr_t)(reinterpret_cast<int *>(&self->m_maxHealthSecure)))->operator>(0)) )
       {
         sub_9E4EF0(selfAddr);
       }

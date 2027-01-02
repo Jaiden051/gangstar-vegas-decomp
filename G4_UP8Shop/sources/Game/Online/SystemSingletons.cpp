@@ -1,4 +1,5 @@
 #include "Game/Online/SystemSingletons.h"
+#include "Core/Utils/G4SecureInt32.h"
 
 #include "Core/Utils/DecompTypes.h"
 #include "glwebtools/GlWebToolsLegacyDecls.h"
@@ -109,12 +110,12 @@ BanManager *BanManager::GetInstance()
 
 // Binary VA: 0x564440
 BanManager::BanManager()
-    : m_banVersion{0, 0}
+    : m_banVersion()
     , m_banStates{0, 0, nullptr, &m_banStates.m_headerColor, &m_banStates.m_headerColor, 0}
     , m_banMessage{reinterpret_cast<char *>(&unk_213B814)}
     , m_field2C(0)
 {
-    sub_BDECE0(reinterpret_cast<uint32_t *>(&m_banVersion), 0);
+    (new (((void *)(uintptr_t)(reinterpret_cast<uint32_t *>(&m_banVersion)))) G4SecureInt32(0));
     sub_564040(reinterpret_cast<uint32_t *>(this));
 }
 

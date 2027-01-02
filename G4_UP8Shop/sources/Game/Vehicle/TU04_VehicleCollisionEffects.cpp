@@ -1,4 +1,5 @@
 #include "Game/CoreStates/PropertyAndPhysicsQuery.h"
+#include "Core/Utils/G4SecureInt32.h"
 #include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Character/WantedLevelManager.h"
@@ -1115,7 +1116,7 @@ int sub_61FC70(const void *a1_ptr, int a2)
   {
     owner = reinterpret_cast<Weapon *>(
       reinterpret_cast<uint8_t *>(&self->m_ownerRelOffset) - self->m_ownerRelOffset);
-    bool isClipEmpty = sub_BDEE50(reinterpret_cast<int *>(&owner->m_clip), 0);
+    bool isClipEmpty = (((const G4SecureInt32 *)(uintptr_t)(reinterpret_cast<int *>(&owner->m_clip)))->operator==(0));
     if ( isClipEmpty )
       self->m_shootBehavior->vslot11_setAnimState(0, 0);
     else
@@ -2826,7 +2827,7 @@ unsigned int sub_621F90(const void *a1_ptr, int a2)
     {
       owner = reinterpret_cast<Weapon *>(
         reinterpret_cast<uint8_t *>(&self->m_ownerRelOffset) - self->m_ownerRelOffset);
-      if ( sub_BDEE50(reinterpret_cast<int *>(&owner->m_clip), 0) )
+      if ( (((const G4SecureInt32 *)(uintptr_t)(reinterpret_cast<int *>(&owner->m_clip)))->operator==(0)) )
         self->m_shootBehavior->vslot11_setAnimState(0, 0);
       else
         self->m_shootBehavior->vslot11_setAnimState(2, 0);
@@ -8301,7 +8302,7 @@ LABEL_24:
         {
           v22 = *(uint32_t *)(result + 44);
           v23 = sub_8F0680(&dword_20D9970);
-          v24 = sub_BDEDA0(v23 + 5468);
+          v24 = ((const G4SecureInt32 *)(uintptr_t)(v23 + 5468))->GetRawValue();
           result = sub_631600(a1, v24) + 1;
           if ( v22 <= result )
           {
@@ -8364,7 +8365,7 @@ LABEL_6:
 LABEL_14:
   v29 = *(uint32_t *)(v32 + 44);
   v12 = sub_8F0680(v7);
-  result = sub_BDEDA0(v12 + 5468);
+  result = ((const G4SecureInt32 *)(uintptr_t)(v12 + 5468))->GetRawValue();
   v13 = *(uint32_t *)(a1 + 64);
   v14 = ((int32_t)(*(uint32_t *)(a1 + 68) - v13)) >> 2;
   v15 = v14 - 1;

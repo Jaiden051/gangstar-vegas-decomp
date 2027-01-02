@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Core/Utils/G4SecureInt32.h"
 
 
 
@@ -17,7 +18,7 @@ extern "C" int g4_noop_ret0();
 // Function: sub_BDE430  (binary VA: 0xbde430)
 // Original: sub_BDE430
 // ----------------------------------------------------------------------------
-const char * sub_BDE430()
+const char * G4SecureInt32_TuStaticInit()
 {
   const char *result;
   union {
@@ -200,7 +201,7 @@ const char * sub_BDE430()
 // Function: sub_BDEC30  (binary VA: 0xbdec30)
 // Original: sub_BDEC30
 // ----------------------------------------------------------------------------
-int sub_BDEC30(int a1, uint32_t *a2)
+static int sub_BDEC30(int a1, uint32_t *a2)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_bdec30)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
@@ -209,7 +210,7 @@ int sub_BDEC30(int a1, uint32_t *a2)
 // Function: sub_BDEC80  (binary VA: 0xbdec80)
 // Original: sub_BDEC80
 // ----------------------------------------------------------------------------
-int sub_BDEC80()
+void G4SecureInt32::InitKey()
 {
   time_t v0;
   int result;
@@ -219,48 +220,46 @@ int sub_BDEC80()
   dword_20DE624 = lrand48();
   result = lrand48();
   dword_20DE620 = result;
-  return result;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_BDECC0  (binary VA: 0xbdecc0)
 // Original: sub_BDECC0
 // ----------------------------------------------------------------------------
-uint32_t * sub_BDECC0(uint32_t *a1)
+G4SecureInt32::G4SecureInt32()
 {
-  *a1 = 0;
-  a1[1] = dword_20DE620;
-  return a1;
+  m_value = 0;
+  m_salted = dword_20DE620;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_BDECE0  (binary VA: 0xbdece0)
 // Original: sub_BDECE0
 // ----------------------------------------------------------------------------
-uint32_t * sub_BDECE0(uint32_t *a1, int a2)
+G4SecureInt32::G4SecureInt32(int32_t a2)
 {
-  *a1 = a2;
-  a1[1] = dword_20DE620 + a2;
-  return a1;
+  m_value = a2;
+  m_salted = dword_20DE620 + a2;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_BDED00  (binary VA: 0xbded00)
 // Original: sub_BDED00
 // ----------------------------------------------------------------------------
-uint32_t * sub_BDED00(uint32_t *a1, int a2)
+G4SecureInt32 * G4SecureInt32::SetValue(int32_t a2)
 {
-  *a1 = a2;
-  a1[1] = dword_20DE620 + a2;
-  return a1;
+  m_value = a2;
+  m_salted = dword_20DE620 + a2;
+  return this;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_BDED20  (binary VA: 0xbded20)
 // Original: sub_BDED20
 // ----------------------------------------------------------------------------
-int sub_BDED20(int *a1)
+int32_t G4SecureInt32::GetValue() const
 {
+  int *a1 = reinterpret_cast<int *>(const_cast<G4SecureInt32 *>(this));
   int result;
 
   result = -1;
@@ -280,8 +279,9 @@ int sub_BDED20(int *a1)
 // Function: sub_BDED60  (binary VA: 0xbded60)
 // Original: sub_BDED60
 // ----------------------------------------------------------------------------
-void sub_BDED60(int *a1)
+void G4SecureInt32::VerifyAndRepair() const
 {
+  int *a1 = reinterpret_cast<int *>(const_cast<G4SecureInt32 *>(this));
   int v1;
 
   if ( *a1 != -1 )
@@ -299,68 +299,61 @@ void sub_BDED60(int *a1)
 // Function: sub_BDEDA0  (binary VA: 0xbdeda0)
 // Original: sub_BDEDA0
 // ----------------------------------------------------------------------------
-int sub_BDEDA0(const void *a1)
+int32_t G4SecureInt32::GetRawValue() const
 {
-  return *(uint32_t *)a1;
+  return m_value;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_BDEDB0  (binary VA: 0xbdedb0)
 // Original: sub_BDEDB0
 // ----------------------------------------------------------------------------
-uint32_t * sub_BDEDB0(uint32_t *a1, int a2)
+G4SecureInt32 & G4SecureInt32::operator+=(int32_t a2)
 {
-  uint32_t *result;
-  int v3;
-  int v4;
-
-  result = a1;
-  v3 = -1;
-  if ( *a1 != -1 )
-    v3 = a1[1] - dword_20DE620;
-  v4 = a2 + v3;
-  *a1 = v4;
-  a1[1] = dword_20DE620 + v4;
-  return result;
+  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
+  int v3 = -1;
+  if ( *a1 != static_cast<uint32_t>(-1) )
+    v3 = static_cast<int>(a1[1]) - dword_20DE620;
+  int v4 = a2 + v3;
+  *a1 = static_cast<uint32_t>(v4);
+  a1[1] = static_cast<uint32_t>(dword_20DE620 + v4);
+  return *this;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_BDEDF0  (binary VA: 0xbdedf0)
 // Original: sub_BDEDF0
 // ----------------------------------------------------------------------------
-uint32_t * sub_BDEDF0(uint32_t *a1, int a2)
+G4SecureInt32 & G4SecureInt32::operator-=(int32_t a2)
 {
-  uint32_t *result;
-  int v3;
-  int v4;
-
-  result = a1;
-  v3 = -1;
-  if ( *a1 != -1 )
-    v3 = a1[1] - dword_20DE620;
-  v4 = v3 - a2;
-  *a1 = v4;
-  a1[1] = dword_20DE620 + v4;
-  return result;
+  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
+  int v3 = -1;
+  if ( *a1 != static_cast<uint32_t>(-1) )
+    v3 = static_cast<int>(a1[1]) - dword_20DE620;
+  int v4 = v3 - a2;
+  *a1 = static_cast<uint32_t>(v4);
+  a1[1] = static_cast<uint32_t>(dword_20DE620 + v4);
+  return *this;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_BDEE30  (binary VA: 0xbdee30)
 // Original: sub_BDEE30
 // ----------------------------------------------------------------------------
-uint32_t * sub_BDEE30(uint32_t *a1, int a2)
+G4SecureInt32 & G4SecureInt32::operator=(int32_t a2)
 {
-  *a1 = a2;
-  a1[1] = dword_20DE620 + a2;
-  return a1;
+  m_value = a2;
+  m_salted = dword_20DE620 + a2;
+  return *this;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_BDEE50  (binary VA: 0xbdee50)
 // Original: sub_BDEE50
 // ----------------------------------------------------------------------------
-bool sub_BDEE50(int *a1, int a2)
+bool G4SecureInt32::operator==(int32_t a2) const
 {
+  int *a1 = reinterpret_cast<int *>(const_cast<G4SecureInt32 *>(this));
   int v2;
 
   v2 = -1;
@@ -380,8 +373,9 @@ bool sub_BDEE50(int *a1, int a2)
 // Function: sub_BDEE90  (binary VA: 0xbdee90)
 // Original: sub_BDEE90
 // ----------------------------------------------------------------------------
-bool sub_BDEE90(int *a1, int a2)
+bool G4SecureInt32::operator<=(int32_t a2) const
 {
+  int *a1 = reinterpret_cast<int *>(const_cast<G4SecureInt32 *>(this));
   int v2;
 
   v2 = -1;
@@ -401,8 +395,9 @@ bool sub_BDEE90(int *a1, int a2)
 // Function: sub_BDEED0  (binary VA: 0xbdeed0)
 // Original: sub_BDEED0
 // ----------------------------------------------------------------------------
-bool sub_BDEED0(int *a1, int a2)
+bool G4SecureInt32::operator<(int32_t a2) const
 {
+  int *a1 = reinterpret_cast<int *>(const_cast<G4SecureInt32 *>(this));
   int v2;
 
   v2 = -1;
@@ -422,8 +417,9 @@ bool sub_BDEED0(int *a1, int a2)
 // Function: sub_BDEF10  (binary VA: 0xbdef10)
 // Original: sub_BDEF10
 // ----------------------------------------------------------------------------
-bool sub_BDEF10(int *a1, int a2)
+bool G4SecureInt32::operator>=(int32_t a2) const
 {
+  int *a1 = reinterpret_cast<int *>(const_cast<G4SecureInt32 *>(this));
   int v2;
 
   v2 = -1;
@@ -443,8 +439,9 @@ bool sub_BDEF10(int *a1, int a2)
 // Function: sub_BDEF50  (binary VA: 0xbdef50)
 // Original: sub_BDEF50
 // ----------------------------------------------------------------------------
-bool sub_BDEF50(int *a1, int a2)
+bool G4SecureInt32::operator>(int32_t a2) const
 {
+  int *a1 = reinterpret_cast<int *>(const_cast<G4SecureInt32 *>(this));
   int v2;
 
   v2 = -1;
@@ -464,8 +461,9 @@ bool sub_BDEF50(int *a1, int a2)
 // Function: sub_BDEF90  (binary VA: 0xbdef90)
 // Original: sub_BDEF90
 // ----------------------------------------------------------------------------
-int sub_BDEF90(int *a1, int a2)
+int32_t G4SecureInt32::operator*(int32_t a2) const
 {
+  int *a1 = reinterpret_cast<int *>(const_cast<G4SecureInt32 *>(this));
   int v2;
 
   v2 = -1;
@@ -485,8 +483,9 @@ int sub_BDEF90(int *a1, int a2)
 // Function: sub_BDEFD0  (binary VA: 0xbdefd0)
 // Original: sub_BDEFD0
 // ----------------------------------------------------------------------------
-int sub_BDEFD0(int *a1, int a2)
+int32_t G4SecureInt32::operator/(int32_t a2) const
 {
+  int *a1 = reinterpret_cast<int *>(const_cast<G4SecureInt32 *>(this));
   int v2;
 
   v2 = -1;
@@ -506,8 +505,9 @@ int sub_BDEFD0(int *a1, int a2)
 // Function: sub_BDF030  (binary VA: 0xbdf030)
 // Original: sub_BDF030
 // ----------------------------------------------------------------------------
-int sub_BDF030(int *a1, float a2)
+int32_t G4SecureInt32::operator/(float a2) const
 {
+  int *a1 = reinterpret_cast<int *>(const_cast<G4SecureInt32 *>(this));
   int v2;
 
   v2 = -1;
@@ -527,8 +527,9 @@ int sub_BDF030(int *a1, float a2)
 // Function: sub_BDF080  (binary VA: 0xbdf080)
 // Original: sub_BDF080
 // ----------------------------------------------------------------------------
-int sub_BDF080(int *a1, int a2)
+int32_t G4SecureInt32::operator+(int32_t a2) const
 {
+  int *a1 = reinterpret_cast<int *>(const_cast<G4SecureInt32 *>(this));
   int v2;
 
   v2 = -1;
@@ -548,8 +549,9 @@ int sub_BDF080(int *a1, int a2)
 // Function: sub_BDF0C0  (binary VA: 0xbdf0c0)
 // Original: sub_BDF0C0
 // ----------------------------------------------------------------------------
-int sub_BDF0C0(int *a1, int a2)
+int32_t G4SecureInt32::operator-(int32_t a2) const
 {
+  int *a1 = reinterpret_cast<int *>(const_cast<G4SecureInt32 *>(this));
   int v2;
 
   v2 = -1;
@@ -569,8 +571,10 @@ int sub_BDF0C0(int *a1, int a2)
 // Function: sub_BDF100  (binary VA: 0xbdf100)
 // Original: sub_BDF100
 // ----------------------------------------------------------------------------
-int sub_BDF100(int *a1, int *a2)
+int32_t G4SecureInt32::operator*(const G4SecureInt32 &rhs) const
 {
+  int *a1 = reinterpret_cast<int *>(const_cast<G4SecureInt32 *>(this));
+  int *a2 = reinterpret_cast<int *>(const_cast<G4SecureInt32 *>(&rhs));
   int v2;
   int v3;
 
@@ -601,8 +605,10 @@ int sub_BDF100(int *a1, int *a2)
 // Function: sub_BDF170  (binary VA: 0xbdf170)
 // Original: sub_BDF170
 // ----------------------------------------------------------------------------
-int sub_BDF170(int *a1, int *a2)
+int32_t G4SecureInt32::operator/(const G4SecureInt32 &rhs) const
 {
+  int *a1 = reinterpret_cast<int *>(const_cast<G4SecureInt32 *>(this));
+  int *a2 = reinterpret_cast<int *>(const_cast<G4SecureInt32 *>(&rhs));
   int v2;
   int v3;
 
@@ -633,8 +639,10 @@ int sub_BDF170(int *a1, int *a2)
 // Function: sub_BDF1E0  (binary VA: 0xbdf1e0)
 // Original: sub_BDF1E0
 // ----------------------------------------------------------------------------
-int sub_BDF1E0(int *a1, int *a2)
+int32_t G4SecureInt32::operator+(const G4SecureInt32 &rhs) const
 {
+  int *a1 = reinterpret_cast<int *>(const_cast<G4SecureInt32 *>(this));
+  int *a2 = reinterpret_cast<int *>(const_cast<G4SecureInt32 *>(&rhs));
   int v2;
   int v3;
 
@@ -665,8 +673,10 @@ int sub_BDF1E0(int *a1, int *a2)
 // Function: sub_BDF250  (binary VA: 0xbdf250)
 // Original: sub_BDF250
 // ----------------------------------------------------------------------------
-int sub_BDF250(int *a1, int *a2)
+int32_t G4SecureInt32::operator-(const G4SecureInt32 &rhs) const
 {
+  int *a1 = reinterpret_cast<int *>(const_cast<G4SecureInt32 *>(this));
+  int *a2 = reinterpret_cast<int *>(const_cast<G4SecureInt32 *>(&rhs));
   int v2;
   int v3;
 
@@ -697,8 +707,9 @@ int sub_BDF250(int *a1, int *a2)
 // Function: sub_BDF2C0  (binary VA: 0xbdf2c0)
 // Original: sub_BDF2C0
 // ----------------------------------------------------------------------------
-int sub_BDF2C0(int *a1)
+int32_t G4SecureInt32::operator-() const
 {
+  int *a1 = reinterpret_cast<int *>(const_cast<G4SecureInt32 *>(this));
   int v1;
 
   v1 = -1;
@@ -718,88 +729,69 @@ int sub_BDF2C0(int *a1)
 // Function: sub_BDF300  (binary VA: 0xbdf300)
 // Original: sub_BDF300
 // ----------------------------------------------------------------------------
-int * sub_BDF300(int *a1)
+G4SecureInt32 & G4SecureInt32::operator--()
 {
-  int *result;
-  int v2;
-  int v3;
-
-  result = a1;
-  v2 = -1;
-  if ( *a1 != -1 )
-    v2 = a1[1] - dword_20DE620;
-  v3 = v2 - 1;
-  *a1 = v3;
-  a1[1] = dword_20DE620 + v3;
-  return result;
+  int v2 = -1;
+  if ( m_value != -1 )
+    v2 = m_salted - dword_20DE620;
+  int v3 = v2 - 1;
+  m_value = v3;
+  m_salted = dword_20DE620 + v3;
+  return *this;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_BDF340  (binary VA: 0xbdf340)
 // Original: sub_BDF340
 // ----------------------------------------------------------------------------
-int * sub_BDF340(int *a1)
+G4SecureInt32 & G4SecureInt32::operator--(int)
 {
-  int *result;
-  int v2;
-  int v3;
-
-  result = a1;
-  v2 = -1;
-  if ( *a1 != -1 )
-    v2 = a1[1] - dword_20DE620;
-  v3 = v2 - 1;
-  *a1 = v3;
-  a1[1] = dword_20DE620 + v3;
-  return result;
+  int v2 = -1;
+  if ( m_value != -1 )
+    v2 = m_salted - dword_20DE620;
+  int v3 = v2 - 1;
+  m_value = v3;
+  m_salted = dword_20DE620 + v3;
+  return *this;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_BDF380  (binary VA: 0xbdf380)
 // Original: sub_BDF380
 // ----------------------------------------------------------------------------
-int * sub_BDF380(int *a1)
+G4SecureInt32 & G4SecureInt32::operator++()
 {
-  int *result;
-  int v2;
-  int v3;
-
-  result = a1;
-  v2 = -1;
-  if ( *a1 != -1 )
-    v2 = a1[1] - dword_20DE620;
-  v3 = v2 + 1;
-  *a1 = v3;
-  a1[1] = dword_20DE620 + v3;
-  return result;
+  int v2 = -1;
+  if ( m_value != -1 )
+    v2 = m_salted - dword_20DE620;
+  int v3 = v2 + 1;
+  m_value = v3;
+  m_salted = dword_20DE620 + v3;
+  return *this;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_BDF3C0  (binary VA: 0xbdf3c0)
 // Original: sub_BDF3C0
 // ----------------------------------------------------------------------------
-int * sub_BDF3C0(int *a1)
+G4SecureInt32 & G4SecureInt32::operator++(int)
 {
-  int *result;
-  int v2;
-  int v3;
-
-  result = a1;
-  v2 = -1;
-  if ( *a1 != -1 )
-    v2 = a1[1] - dword_20DE620;
-  v3 = v2 + 1;
-  *a1 = v3;
-  a1[1] = dword_20DE620 + v3;
-  return result;
+  int v2 = -1;
+  if ( m_value != -1 )
+    v2 = m_salted - dword_20DE620;
+  int v3 = v2 + 1;
+  m_value = v3;
+  m_salted = dword_20DE620 + v3;
+  return *this;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_BDF400  (binary VA: 0xbdf400)
 // Original: sub_BDF400
 // ----------------------------------------------------------------------------
-int sub_BDF400(int a1, int *a2)
+int32_t operator-(int32_t a1, const G4SecureInt32 &rhs)
 {
+  int *a2 = reinterpret_cast<int *>(const_cast<G4SecureInt32 *>(&rhs));
   int v2;
 
   v2 = -1;
@@ -819,8 +811,9 @@ int sub_BDF400(int a1, int *a2)
 // Function: sub_BDF440  (binary VA: 0xbdf440)
 // Original: sub_BDF440
 // ----------------------------------------------------------------------------
-int sub_BDF440(int a1, int *a2)
+int32_t operator+(int32_t a1, const G4SecureInt32 &rhs)
 {
+  int *a2 = reinterpret_cast<int *>(const_cast<G4SecureInt32 *>(&rhs));
   int v2;
 
   v2 = -1;
@@ -840,8 +833,9 @@ int sub_BDF440(int a1, int *a2)
 // Function: sub_BDF480  (binary VA: 0xbdf480)
 // Original: sub_BDF480
 // ----------------------------------------------------------------------------
-int sub_BDF480(int a1, int *a2)
+int32_t operator*(int32_t a1, const G4SecureInt32 &rhs)
 {
+  int *a2 = reinterpret_cast<int *>(const_cast<G4SecureInt32 *>(&rhs));
   int v2;
 
   v2 = -1;
@@ -861,8 +855,9 @@ int sub_BDF480(int a1, int *a2)
 // Function: sub_BDF4C0  (binary VA: 0xbdf4c0)
 // Original: sub_BDF4C0
 // ----------------------------------------------------------------------------
-int sub_BDF4C0(int a1, int *a2)
+int32_t operator/(int32_t a1, const G4SecureInt32 &rhs)
 {
+  int *a2 = reinterpret_cast<int *>(const_cast<G4SecureInt32 *>(&rhs));
   int v2;
 
   v2 = -1;
@@ -882,8 +877,9 @@ int sub_BDF4C0(int a1, int *a2)
 // Function: sub_BDF520  (binary VA: 0xbdf520)
 // Original: sub_BDF520
 // ----------------------------------------------------------------------------
-bool sub_BDF520(int a1, int *a2)
+bool operator<=(int32_t a1, const G4SecureInt32 &rhs)
 {
+  int *a2 = reinterpret_cast<int *>(const_cast<G4SecureInt32 *>(&rhs));
   int v2;
 
   v2 = -1;
@@ -903,18 +899,22 @@ bool sub_BDF520(int a1, int *a2)
 // Function: sub_BDF560  (binary VA: 0xbdf560)
 // Original: sub_BDF560
 // ----------------------------------------------------------------------------
-int sub_BDF560(int a1, uint32_t *a2)
+void * G4SecureInt32_WriteToStream(void *os, const G4SecureInt32 &rhs)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(os));
+  uint32_t *a2 = reinterpret_cast<uint32_t *>(const_cast<G4SecureInt32 *>(&rhs));
   g4_std::ostream::op_shl_int(a1, *a2);
-  return a1;
+  return reinterpret_cast<void *>(static_cast<uintptr_t>(a1));
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_BDF5A0  (binary VA: 0xbdf5a0)
 // Original: sub_BDF5A0
 // ----------------------------------------------------------------------------
-int sub_BDF5A0(int a1, uint32_t *a2)
+void * G4SecureInt32_WriteToStreamByValue(void *os, const G4SecureInt32 &rhs)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(os));
+  uint32_t *a2 = reinterpret_cast<uint32_t *>(const_cast<G4SecureInt32 *>(&rhs));
   int v2;
   uint32_t v4[4];
 
@@ -922,7 +922,7 @@ int sub_BDF5A0(int a1, uint32_t *a2)
   v4[0] = *a2;
   v4[1] = v2;
   sub_BDEC30(a1, v4);
-  return a1;
+  return reinterpret_cast<void *>(static_cast<uintptr_t>(a1));
 }
 
 

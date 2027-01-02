@@ -1,4 +1,7 @@
 #include "Game/CoreStates/Wave24GameManagerDecls.h"
+#include "Game/IO/FileStream.h"
+#include "Game/Online/OnlineManagers.h"
+#include "Core/Utils/G4SecureInt32.h"
 #include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/CoreStates/Wave30GlfSubclasses.h"
@@ -7490,7 +7493,7 @@ int sub_7854F0(int *a1, int a2, int a3)
 
   result = a2;
   if ( a2 >= 0 && a2 < *a1 )
-    return (int)(uintptr_t)(sub_BDEDB0(a1[1] + 8 * a2, a3));
+    return (int)(uintptr_t)((&(((G4SecureInt32 *)(uintptr_t)(a1[1] + 8 * a2))->operator+=(a3))));
   return result;
 }
 
@@ -7505,10 +7508,10 @@ void sub_785530(int *a1, int a2, int a3)
   if ( a2 >= 0 && a2 < *a1 )
   {
     v3 = 8 * a2;
-    if ( a3 > (int32_t)(sub_BDED20(8 * a2 + a1[1])) )
-      sub_BDEE30(a1[1] + v3, 0);
+    if ( a3 > (int32_t)(((const G4SecureInt32 *)(uintptr_t)(8 * a2 + a1[1]))->GetValue()) )
+      (&(((G4SecureInt32 *)(uintptr_t)(a1[1] + v3))->operator=(0)));
     else
-      sub_BDEDF0(a1[1] + v3, a3);
+      (&(((G4SecureInt32 *)(uintptr_t)(a1[1] + v3))->operator-=(a3)));
   }
 }
 
@@ -7522,7 +7525,7 @@ int sub_7855C0(int *a1, int a2, int a3)
 
   result = a2;
   if ( a2 >= 0 && a2 < *a1 )
-    return (int)(uintptr_t)(sub_BDEE30(a1[1] + 8 * a2, a3));
+    return (int)(uintptr_t)((&(((G4SecureInt32 *)(uintptr_t)(a1[1] + 8 * a2))->operator=(a3))));
   return result;
 }
 
@@ -7536,7 +7539,7 @@ int sub_785600(int *a1, int a2)
 
   result = 0;
   if ( a2 >= 0 && a2 < *a1 )
-    return sub_BDED20(a1[1] + 8 * a2);
+    return ((const G4SecureInt32 *)(uintptr_t)(a1[1] + 8 * a2))->GetValue();
   return result;
 }
 
@@ -8574,7 +8577,7 @@ int sub_786BF0(int a1)
 
   v1 = dword_20D9710 + 44 * *(uint32_t *)(a1 + 4);
   *(uint32_t *)(a1 + 12) = *(uint32_t *)(dword_20D9630 + 16 * *(uint32_t *)(v1 + 32) + 8);
-  return (int)(uintptr_t)(sub_BDEE30(a1 + 16, *(uint32_t *)(dword_20D9690 + 16 * *(uint32_t *)(v1 + 24) + 8)));
+  return (int)(uintptr_t)((&(((G4SecureInt32 *)(uintptr_t)(a1 + 16))->operator=(*(uint32_t *)(dword_20D9690 + 16 * *(uint32_t *)(v1 + 24) + 8)))));
 }
 
 // ----------------------------------------------------------------------------
@@ -11115,23 +11118,23 @@ int (**sub_78B8C0(int a1))(int)
   unsigned int v2;
   int v4[23];
 
-  sub_C223C0((int)(uintptr_t)(v4), "ln.sav", 178);
-  if ( (uint8_t)sub_C22150(v4) == 0 )
-    return (int (**)(int))(uintptr_t)(sub_C21F30((int)(uintptr_t)(v4)));
+  (new (((void *)(uintptr_t)((int)(uintptr_t)(v4)))) FileStream(((const char *)(uintptr_t)("ln.sav")), static_cast<int>(178)));
+  if ( (uint8_t)((const FileStream *)(uintptr_t)(v4))->IsValid() == 0 )
+  { ((FileStream *)(uintptr_t)(v4))->~FileStream(); return nullptr; }
   v1 = *(uint32_t *)(a1 + 20);
   if ( (unsigned int)(*(uint32_t *)(a1 + 24) - v1) >> 2 != 0 )
   {
     v2 = 0;
     do
     {
-      sub_C21DF0((int)(uintptr_t)(v4), (void *)(v1 + 4 * v2), 4u);
+      ((FileStream *)(uintptr_t)((int)(uintptr_t)(v4)))->Write(((const void *)(uintptr_t)((void *)(v1 + 4 * v2))), static_cast<int>(4u));
       v1 = *(uint32_t *)(a1 + 20);
       ++v2;
     }
     while ( v2 < (*(uint32_t *)(a1 + 24) - v1) >> 2 );
   }
-  sub_C21EB0(v4);
-  return (int (**)(int))(uintptr_t)(sub_C21F30((int)(uintptr_t)(v4)));
+  ((FileStream *)(uintptr_t)(v4))->Close();
+  { ((FileStream *)(uintptr_t)(v4))->~FileStream(); return nullptr; }
 }
 // ----------------------------------------------------------------------------
 // Function: sub_78B970  (binary VA: 0x78b970)
@@ -42444,13 +42447,13 @@ int (**sub_7D6150(int a1))(int)
   alignas(16) int v5[23];
 
   *(uint32_t *)(a1 + 24) = *(uint32_t *)(a1 + 20);
-  sub_C223C0((int)(uintptr_t)(v5), "ln.sav", 129);
-  if ( (uint8_t)sub_C22150(v5) != 0 )
+  (new (((void *)(uintptr_t)((int)(uintptr_t)(v5)))) FileStream(((const char *)(uintptr_t)("ln.sav")), static_cast<int>(129)));
+  if ( (uint8_t)((const FileStream *)(uintptr_t)(v5))->IsValid() != 0 )
   {
     while ( 1 )
     {
       v4 = 0;
-      if ( sub_C21E40(v5, &v4, 4u) != 4 )
+      if ( ((FileStream *)(uintptr_t)(v5))->Read(((void *)(uintptr_t)(&v4)), static_cast<int>(4u)) != 4 )
         break;
       v2 = *(uint32_t **)(a1 + 24);
       if ( v2 == *(uint32_t **)(a1 + 28) )
@@ -42470,7 +42473,7 @@ int (**sub_7D6150(int a1))(int)
     }
     g4_std::sort_gnu_cxx_normal_iterator_fa73e4(*(char **)(a1 + 20), *(char **)(a1 + 24));
   }
-  return (int (**)(int))(uintptr_t)(sub_C21F30((int)(uintptr_t)(v5)));
+  { ((FileStream *)(uintptr_t)(v5))->~FileStream(); return nullptr; }
 }
 // ----------------------------------------------------------------------------
 // Function: sub_7D6220  (binary VA: 0x7d6220)
@@ -42916,23 +42919,23 @@ LABEL_9:
     }
     while ( v27 < -991146299 * ((a1[3] - v3) >> 2) );
   }
-  sub_C223C0((int)(uintptr_t)(v35), "ln.sav", 178);
-  if ( (uint8_t)sub_C22150(v35) == 0 )
-    return (int (**)(int))(uintptr_t)(sub_C21F30((int)(uintptr_t)(v35)));
+  (new (((void *)(uintptr_t)((int)(uintptr_t)(v35)))) FileStream(((const char *)(uintptr_t)("ln.sav")), static_cast<int>(178)));
+  if ( (uint8_t)((const FileStream *)(uintptr_t)(v35))->IsValid() == 0 )
+  { ((FileStream *)(uintptr_t)(v35))->~FileStream(); return nullptr; }
   v24 = a1[5];
   if ( (unsigned int)(a1[6] - v24) >> 2 != 0 )
   {
     v25 = 0;
     do
     {
-      sub_C21DF0((int)(uintptr_t)(v35), (void *)(v24 + 4 * v25), 4u);
+      ((FileStream *)(uintptr_t)((int)(uintptr_t)(v35)))->Write(((const void *)(uintptr_t)((void *)(v24 + 4 * v25))), static_cast<int>(4u));
       v24 = a1[5];
       ++v25;
     }
     while ( v25 < (a1[6] - v24) >> 2 );
   }
-  sub_C21EB0(v35);
-  return (int (**)(int))(uintptr_t)(sub_C21F30((int)(uintptr_t)(v35)));
+  ((FileStream *)(uintptr_t)(v35))->Close();
+  { ((FileStream *)(uintptr_t)(v35))->~FileStream(); return nullptr; }
 }
 
 
@@ -45055,7 +45058,7 @@ LABEL_54:
         v16 = &unk_20D5038;
       sub_804A70((int)(uintptr_t)(v16), (float)(int64_t)qword_20D554C);  // x86 0x7db641: fild qword_20D554C
       v17 = sub_548620();
-      if ( sub_BDED20(v17 + 40) != 0 )
+      if ( ((const G4SecureInt32 *)(uintptr_t)(v17 + 40))->GetValue() != 0 )
       {
         v24 = sub_548620();
         sub_5BCE40((int)(uintptr_t)(v24));
@@ -46038,7 +46041,7 @@ void sub_7DFBB0(int a1)
       v54 = v27;
       if ( v57 != 1 )
         goto LABEL_59;
-      sub_525190(v27);
+      ((online::socialNetwork::SocialNetworkManager *)(uintptr_t)(v27))->RequestLinkAccount();
       return;
     case 11:
       if ( byte_20D13A8 == 0 )
@@ -46084,7 +46087,7 @@ LABEL_59:
       }
       else
       {
-        sub_525050(v28);
+        ((online::socialNetwork::SocialNetworkManager *)(uintptr_t)(v28))->RequestRelinkAccount();
       }
       return;
     case 12:
@@ -46233,7 +46236,7 @@ LABEL_44:
         v6 = (uint32_t *)(sub_54A7C0());
         sub_52BD30(v6, 0);
         v7 = sub_54A7C0();
-        sub_524E90((int)(uintptr_t)(v7));
+        ((online::socialNetwork::SocialNetworkManager *)(uintptr_t)((int)(uintptr_t)(v7)))->RestoreRunningState();
       }
       return;
     case 30:
@@ -46720,10 +46723,10 @@ int sub_7E20B0(int a1)
     }
     else
     {
-      v3 = sub_BDED20(a1 + 16);
+      v3 = ((const G4SecureInt32 *)(uintptr_t)(a1 + 16))->GetValue();
       v4 = sub_548500();
       sub_558860((int)(uintptr_t)(v6), (int)(uintptr_t)(v4), 6u, v1, v3, 0, 0);
-      v5 = sub_BDED20(v7);
+      v5 = ((const G4SecureInt32 *)(uintptr_t)(v7))->GetValue();
       g4_std::string::Destroy(v6);
       return v5;
     }

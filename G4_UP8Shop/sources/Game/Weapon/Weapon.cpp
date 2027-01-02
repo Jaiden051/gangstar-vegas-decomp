@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include <new>
+#include "Core/Utils/G4SecureInt32.h"
 #include "Game/Weapon/Weapon.h"
 
 #include <cstring>
@@ -75,13 +77,13 @@ Weapon::Weapon(const char *className)
     m_weaponInfoID = 0;
     m_weaponCategory = 0;
 
-    sub_BDECE0(&m_clipSize, 0);
-    sub_BDECE0(&m_maxNumClip, 0);
+    (new (((void *)(uintptr_t)(&m_clipSize))) G4SecureInt32(0));
+    (new (((void *)(uintptr_t)(&m_maxNumClip))) G4SecureInt32(0));
     m_field208 = 0;
-    sub_BDECE0(&m_maxAmmo, 0);
+    (new (((void *)(uintptr_t)(&m_maxAmmo))) G4SecureInt32(0));
     m_field214 = 0;
     m_angle = 0;
-    sub_BDECE0(&m_clip, 0);
+    (new (((void *)(uintptr_t)(&m_clip))) G4SecureInt32(0));
     m_radius = 0;
     m_field228 = 0;
     m_invConeZoomTime = 0.0f;

@@ -39,12 +39,7 @@ public:
     // Uses Core::Memory::AllocateTracked referencing ActorFactoryRegistry.h:76
     template <typename T>
     static Actor* CreateActor() {
-        void* mem = Core::Memory::AllocateTracked(
-            sizeof(T),
-            "../../../../../lib/grapher/inc/grapher/Core/ActorFactoryRegistry.h",
-            76,
-            false
-        );
+        void* mem = Core::Memory::AllocateTracked(sizeof(T), ((const char *)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorFactoryRegistry.h")), 76, (false) != 0);
         return new (mem) T();
     }
 

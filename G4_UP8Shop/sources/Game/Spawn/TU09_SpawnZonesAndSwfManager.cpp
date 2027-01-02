@@ -1,4 +1,5 @@
 #include "Game/CoreStates/PropertyAndPhysicsQuery.h"
+#include "Core/Utils/G4SecureInt32.h"
 #include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Character/WantedLevelManager.h"
@@ -7517,7 +7518,7 @@ int sub_726F00(gameswf::ASValue::Self **a1)
   double v2; // xmm0_8
 
   v1 = sub_8FA980();
-  v2 = (double)(int)sub_BDEDA0(v1 + 16);
+  v2 = (double)(int)((const G4SecureInt32 *)(uintptr_t)(v1 + 16))->GetRawValue();
   return gameswf::ASValue::setDouble(*a1, v2);
 }
 
@@ -7544,7 +7545,7 @@ int sub_726F80()
   int *v2;
 
   v0 = sub_8FA980();
-  sub_BDEE30(v0 + 16, 0);
+  (&(((G4SecureInt32 *)(uintptr_t)(v0 + 16))->operator=(0)));
   v1 = sub_8FA980();
   sub_8EC5C0(v1);
   if ( byte_20D2CF0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2CF0) != 0 )
@@ -10903,8 +10904,8 @@ int sub_72DB90(gameswf::ASValue::Self **a1)
     byte_20D3236 = 0;
     byte_20D3237 = 0;
     byte_20D3238 = 0;
-    sub_BDECE0(&unk_20D323C, 0);
-    sub_BDECE0(&unk_20D3244, 0);
+    (new (((void *)(uintptr_t)(&unk_20D323C))) G4SecureInt32(0));
+    (new (((void *)(uintptr_t)(&unk_20D3244))) G4SecureInt32(0));
     dword_20D324C = 0;
     dword_20D3250 = 0;
     dword_20D3254 = 0;
@@ -10916,8 +10917,8 @@ int sub_72DB90(gameswf::ASValue::Self **a1)
     dword_20D326C = 0;
     byte_20D3270 = 0;
     dword_20D3274 = 0;
-    sub_BDECE0(&unk_20D3278, *(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 157) ^ 1);
-    sub_BDECE0(&unk_20D3280, 1);
+    (new (((void *)(uintptr_t)(&unk_20D3278))) G4SecureInt32(*(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 157) ^ 1));
+    (new (((void *)(uintptr_t)(&unk_20D3280))) G4SecureInt32(1));
     sub_5DE820((int)(uintptr_t)(&dword_20D31E8 - 2));
     sub_5BD9C0((int)(uintptr_t)(&dword_20D31E8 - 2));
     sub_5DA910(&dword_20D31E8 - 2);
@@ -10969,8 +10970,8 @@ int sub_72DE60(gameswf::ASValue::Self **a1)
     byte_20D3236 = 0;
     byte_20D3237 = 0;
     byte_20D3238 = 0;
-    sub_BDECE0(&unk_20D323C, 0);
-    sub_BDECE0(&unk_20D3244, 0);
+    (new (((void *)(uintptr_t)(&unk_20D323C))) G4SecureInt32(0));
+    (new (((void *)(uintptr_t)(&unk_20D3244))) G4SecureInt32(0));
     dword_20D324C = 0;
     dword_20D3250 = 0;
     dword_20D3254 = 0;
@@ -10982,8 +10983,8 @@ int sub_72DE60(gameswf::ASValue::Self **a1)
     dword_20D326C = 0;
     byte_20D3270 = 0;
     dword_20D3274 = 0;
-    sub_BDECE0(&unk_20D3278, *(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 157) ^ 1);
-    sub_BDECE0(&unk_20D3280, 1);
+    (new (((void *)(uintptr_t)(&unk_20D3278))) G4SecureInt32(*(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 157) ^ 1));
+    (new (((void *)(uintptr_t)(&unk_20D3280))) G4SecureInt32(1));
     sub_5DE820((int)(uintptr_t)(&dword_20D31E8 - 2));
     sub_5BD9C0((int)(uintptr_t)(&dword_20D31E8 - 2));
     sub_5DA910(&dword_20D31E8 - 2);
@@ -11034,8 +11035,8 @@ int sub_72E100()
     byte_20D3236 = 0;
     byte_20D3237 = 0;
     byte_20D3238 = 0;
-    sub_BDECE0(&unk_20D323C, 0);
-    sub_BDECE0(&unk_20D3244, 0);
+    (new (((void *)(uintptr_t)(&unk_20D323C))) G4SecureInt32(0));
+    (new (((void *)(uintptr_t)(&unk_20D3244))) G4SecureInt32(0));
     dword_20D324C = 0;
     dword_20D3250 = 0;
     dword_20D3254 = 0;
@@ -11047,8 +11048,8 @@ int sub_72E100()
     dword_20D326C = 0;
     byte_20D3270 = 0;
     dword_20D3274 = 0;
-    sub_BDECE0(&unk_20D3278, *(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 157) ^ 1);
-    sub_BDECE0(&unk_20D3280, 1);
+    (new (((void *)(uintptr_t)(&unk_20D3278))) G4SecureInt32(*(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 157) ^ 1));
+    (new (((void *)(uintptr_t)(&unk_20D3280))) G4SecureInt32(1));
     sub_5DE820((int)(uintptr_t)(&dword_20D31E8 - 2));
     sub_5BD9C0((int)(uintptr_t)(&dword_20D31E8 - 2));
     sub_5DA910(&dword_20D31E8 - 2);
@@ -11107,8 +11108,8 @@ int sub_72E3D0(int a1)
     byte_20D3236 = 0;
     byte_20D3237 = 0;
     byte_20D3238 = 0;
-    sub_BDECE0(&unk_20D323C, 0);
-    sub_BDECE0(&unk_20D3244, 0);
+    (new (((void *)(uintptr_t)(&unk_20D323C))) G4SecureInt32(0));
+    (new (((void *)(uintptr_t)(&unk_20D3244))) G4SecureInt32(0));
     dword_20D324C = 0;
     dword_20D3250 = 0;
     dword_20D3254 = 0;
@@ -11120,8 +11121,8 @@ int sub_72E3D0(int a1)
     dword_20D326C = 0;
     byte_20D3270 = 0;
     dword_20D3274 = 0;
-    sub_BDECE0(&unk_20D3278, *(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 157) ^ 1);
-    sub_BDECE0(&unk_20D3280, 1);
+    (new (((void *)(uintptr_t)(&unk_20D3278))) G4SecureInt32(*(uint8_t *)(dword_20D90F0 + 540 * dword_20BAD70 + 157) ^ 1));
+    (new (((void *)(uintptr_t)(&unk_20D3280))) G4SecureInt32(1));
     sub_5DE820((int)(uintptr_t)(&dword_20D31E8 - 2));
     sub_5BD9C0((int)(uintptr_t)(&dword_20D31E8 - 2));
     sub_5DA910(&dword_20D31E8 - 2);
@@ -23386,7 +23387,7 @@ LABEL_9:
     v54 = *(uint32_t *)(dword_20D9970 + v61 + 52);
     v18 = sub_548500();
     sub_558860((int)(uintptr_t)(s140.v140), (int)(uintptr_t)(v18), 9u, (unsigned int)(uintptr_t)(v39), v54, 0, 0);
-    _g4_dtmp = ((double)(int)sub_BDED20(s140.v141)); std::memcpy(av_v88.payload, &_g4_dtmp, 8);
+    _g4_dtmp = ((double)(int)((const G4SecureInt32 *)(uintptr_t)(s140.v141))->GetValue()); std::memcpy(av_v88.payload, &_g4_dtmp, 8);
     av_v88.tag[0] = 2;
     av_v88.tag[1] = 0;
     sub_776320((gameswf::String::Self *)v123, (gameswf::Self *)"skipPrice");
@@ -24713,7 +24714,7 @@ LABEL_6:
     v11 = *(uint32_t *)(dword_20D9970 + 164 * v1 + 52);
     v8 = sub_548500();
     sub_558860((int)(uintptr_t)(v14), (int)(uintptr_t)(v8), 9u, v1, v11, 0, 0);
-    sub_BDED20(v15);
+    ((const G4SecureInt32 *)(uintptr_t)(v15))->GetValue();
     g4_std::string::Destroy(v14);
     v10 = *(uint32_t *)(dword_20D9970 + 164 * v1 + 56);
   }

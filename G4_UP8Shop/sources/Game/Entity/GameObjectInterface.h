@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Core/Utils/G4SecureInt32.h"
 #include "Game/Camera/Camera.h"
 #include "Game/Entity/Handleable.h"
 #include "Game/Entity/XmlMap.h"
@@ -13,12 +14,6 @@ class GameObjectList;
 struct G4AABBox3Df {
     G4Vec3f minEdge;
     G4Vec3f maxEdge;
-};
-
-// Salted/obfuscated 32-bit integer (sub_BDECE0, 8 bytes, align 4).
-struct G4SecureInt32 {
-    int32_t m_value;
-    int32_t m_salted;
 };
 
 // TemplateID (sub_AB7AC0, 12 bytes, align 4).

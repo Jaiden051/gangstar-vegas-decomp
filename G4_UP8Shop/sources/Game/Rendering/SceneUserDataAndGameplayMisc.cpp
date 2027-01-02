@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Core/Utils/G4SecureInt32.h"
 #include "GlitchVideoLegacyDecls.h"
 #include "gameswf/GameSwfLegacyDecls.h"
 #include "Game/Rendering/SceneUserDataAndGameplayMisc.h"
@@ -229,13 +230,13 @@ DistrictManager::Property::Property(int32_t id)
       m_cost(0),
       m_encrypted{ 0, 0 }
 {
-    sub_BDECE0(reinterpret_cast<uint32_t *>(m_encrypted), 0);
+    (new (((void *)(uintptr_t)(reinterpret_cast<uint32_t *>(m_encrypted)))) G4SecureInt32(0));
     const uint8_t *rowPtr = dword_20D9710 + 44 * m_id;
     const int costIdx = *reinterpret_cast<const int *>(rowPtr + 32);
     const int rewardIdx = *reinterpret_cast<const int *>(rowPtr + 24);
     m_cost = *reinterpret_cast<int32_t *>(dword_20D9630 + 16 * costIdx + 8);
     const int32_t rewardVal = *reinterpret_cast<int32_t *>(dword_20D9690 + 16 * rewardIdx + 8);
-    sub_BDEE30(reinterpret_cast<uint32_t *>(m_encrypted), rewardVal);
+    (&(((G4SecureInt32 *)(uintptr_t)(reinterpret_cast<uint32_t *>(m_encrypted)))->operator=(rewardVal)));
 }
 
 // Binary VA: 0x77a5c0 (D1) / 0x77a700 (D0)

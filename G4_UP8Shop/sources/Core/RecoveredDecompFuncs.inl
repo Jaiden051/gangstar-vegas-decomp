@@ -8768,7 +8768,7 @@ int sub_18876F0(int a1,
 // Binary VA: 0x4ebe40 (recovered via IDA MCP)
 int sub_4EBE40(int a1)
 {
-  { sub_5240B0((int *)(uintptr_t)a1); return 0; }
+  { Core::Memory::FreeTracked((void *)(uintptr_t)a1); return 0; }
 }
 
 // ============================================================================
