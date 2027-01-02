@@ -22,21 +22,21 @@ window.STATUS = {
 
   // One-line headline shown in the big Metro tile at the top.
   headline: {
-    phase: "STAGE 1 (MAKE IT READABLE) IN PROGRESS — Wave 2 100% DONE (-746 g4r_* across HUD, Menus, Game Audio & ALL 472 Gameloft lib/vox!) · 673 Hardware Tests PASS (32.51 MiB stripped)",
-    summary: "Stage 1 (Phase 5: Make It Readable on main, v1.8.2f) has completed Pilot, Wave 0, Wave 1A/1B, and ALL of Wave 2 — Wave 2A (HUD & SwfManager, 79 g4r_*), Wave 2B (Menus/States/Controllers/VIP/LevelObject, 64 g4r_*, 15 TUs dissolved), Wave 2C-1 (Game Audio, 131 g4r_*), and Wave 2C-2 (ALL 118 Gameloft lib/vox units, 472/472 g4r_* + 126 VoxTypes.cpp sites + batched Wave 2 DecompForwardDecls.h prune) — all hardware-verified on Sony Xperia 1 III through Phone Test 673 (34,087,824 B / 32.51 MiB stripped [-689 KB vs Phase 4], MD5 6a6ed5617469349e1a3a0e9db4367745, 5/5 screenshots verified, active OpenSL ES audio 3916433, fresh profile0.gs4 15,000 B persisted, 144 static ctors, 0 crashes, 0 unmapped). Totals: 824 live Game+Engine g4r_* migrated + 1,479 dead pruned (12,292 live g4r_* left, ~4,640 Game+Engine), 1,231 verified rows in docs/names.csv, 6 compiled KEEP_SF _g4_sf[], 43,530 lines in DecompForwardDecls.h. Rolling directly into Wave 3A (Weapons & Projectiles, 42 g4r_*), followed by Waves 3B–5, tag v1.8.2f-readable, and Phase 6 (Stage 2: Upgrade to 2.8.0j)."
+    phase: "STAGE 1 (MAKE IT READABLE) IN PROGRESS — Wave 3 100% DONE (-455 g4r_* across Weapons, Vehicles, Combat, Character/AI & Physics/Nav/Spawn!) · 679 Hardware Tests PASS (32.28 MiB stripped)",
+    summary: "Stage 1 (Phase 5: Make It Readable on main, v1.8.2f) has completed Pilot, Wave 0, Wave 1A/1B, Wave 2 (2A–2C), and ALL of Wave 3 — Wave 3A (Weapons & Projectiles, 43 g4r_*), Wave 3B (Vehicles & Driving Physics, 94 g4r_*), Wave 3C (Combat & SpawnGroups, 9 g4r_*, -14,179 net lines), Wave 3D-1 & 3D-2 (Character/AI/Camera, 181 g4r_* + 89 VCallSret & 14 Character:: fixes), and Wave 3E (Physics/Nav/Entity Zones/Spawn, 128/128 g4r_* first-try PASS!) — all hardware-verified on Sony Xperia 1 III through Phone Test 679 (33,852,312 B / 32.28 MiB stripped [-924 KB vs Phase 4], MD5 0fcd0dd2e19db7412205512be843d5f3, 5/5 screenshots verified, active OpenSL ES audio 3916585, fresh profile0.gs4 15,000 B persisted, 144 static ctors, 0 crashes, 0 unmapped). Totals: 1,279 live Game+Engine g4r_* migrated + 1,479 dead pruned (11,836 live g4r_* left, ~4,185 Game+Engine), 2,742 verified rows in docs/names.csv, 6 compiled KEEP_SF _g4_sf[], 43,534 lines in DecompForwardDecls.h. Rolling directly into Wave 4A-1 (Core/XmlData, 120 g4r_*), followed by Waves 4A-2..5E, tag v1.8.2f-readable, and Phase 6 (Stage 2: Upgrade to 2.8.0j)."
   },
 
   // Quick-fact Metro tiles under the headline.
   // Optional "statKey" auto-syncs the tile from docs/stats.js when loaded.
   stats: [
-    { label: "Translation units",   value: "1,742",         sub: "1,763 incl. JNI & generator", statKey: "coreTranslationUnits" },
+    { label: "Translation units",   value: "1,758",         sub: "1,779 incl. JNI & generator", statKey: "coreTranslationUnits" },
     { label: "Phase 2 classes",     value: "3,103 / 3,103", sub: "100.0% · 103 slices" },
     { label: "x86 data images",     value: "0 B",           sub: "rodata + rwdata retired" },
     { label: "Zero-fill shims",     value: "0 / 1,428",     sub: "100% cleared · balanced scan" },
-    { label: "Hardware tests",      value: "673",           sub: "Sony Xperia 1 III (live 3D)" },
-    { label: "Crashes / unmapped",  value: "0 / 0",         sub: "Live Gameplay Test 673 PASS" },
-    { label: "Git commits",         value: "920",           sub: "live from git history",       statKey: "totalCommits" },
-    { label: "Target ABI",          value: "armeabi-v7a",   sub: "32.51 MiB stripped · 16 KB" }
+    { label: "Hardware tests",      value: "679",           sub: "Sony Xperia 1 III (live 3D)" },
+    { label: "Crashes / unmapped",  value: "0 / 0",         sub: "Live Gameplay Test 679 PASS" },
+    { label: "Git commits",         value: "940",           sub: "live from git history",       statKey: "totalCommits" },
+    { label: "Target ABI",          value: "armeabi-v7a",   sub: "32.28 MiB stripped · 16 KB" }
   ],
 
   // 6-phase Roadmap strip (Phases 1-6).
@@ -77,8 +77,8 @@ window.STATUS = {
       phase: "Phase 5",
       name: "Stage 1: Make It Readable",
       status: "progress",
-      percent: 35,
-      summary: "On main (v1.8.2f): Pilot, Wave 0 (-1,479 dead g4r_*), ARCHITECTURE.md, Wave 1A/1B (-76 g4r_*), and ALL of Wave 2 (-746 g4r_*: 2A HUD [79], 2B Menus [64, 15 TUs dissolved], 2C-1 Game Audio [131], 2C-2 Gameloft lib/vox [472/472] + batched DFD prune) are complete (Phone Tests 665–673 PASS; 1,231 rows in docs/names.csv; 12,292 live g4r_* left, ~4,640 Game+Engine). Rolling into Wave 3A (Weapons & Projectiles).",
+      percent: 52,
+      summary: "On main (v1.8.2f): Pilot, Wave 0 (-1,479 dead g4r_*), ARCHITECTURE.md, Wave 1A/1B (-76 g4r_*), Wave 2A–2C (-746 g4r_*), and ALL of Wave 3 (-455 g4r_*: 3A Weapons [43], 3B Vehicles [94], 3C Combat/SpawnGroups [9], 3D Character/AI/Camera [181], 3E Physics/Nav/Zones/Spawn [128]) are complete (Phone Tests 665–679 PASS; 2,742 rows in docs/names.csv; 11,836 live g4r_* left, ~4,185 Game+Engine; 32.28 MiB stripped). Rolling into Wave 4A-1 (Core/XmlData).",
       doneWhen: "No sub_/v1/a1/raw-offset gameplay code left (beyond written exceptions), 20-function blind-reader check + full gameplay phone pass green, tagged v1.8.2f-readable"
     },
     {
@@ -92,7 +92,7 @@ window.STATUS = {
   ],
 
   // Phase 5 (Stage 1) Wave Breakdown & Phase 6 (Stage 2) Step Breakdown.
-  stage1Note: "Stage 1 (Phase 5) on main (v1.8.2f): 7 of 11 major tracks done + all 9/9 x86 blueprints through Wave 5 complete on disk (824 live Game+Engine g4r_* migrated + 1,479 dead pruned; 1,231 verified names in docs/names.csv; ~4,640 Game+Engine g4r_* left across Waves 3–5).",
+  stage1Note: "Stage 1 (Phase 5) on main (v1.8.2f): 8 of 11 major tracks done + all 9/9 x86 blueprints through Wave 5 complete on disk (1,279 live Game+Engine g4r_* migrated + 1,479 dead pruned; 2,742 verified names in docs/names.csv; ~4,185 Game+Engine g4r_* left across Waves 4–5).",
   stage1Waves: [
     {
       wave: "Style Guide, Registry & Pilot (S1-01)",
@@ -145,17 +145,17 @@ window.STATUS = {
     },
     {
       wave: "Wave 3: Core Gameplay — Weapons, Vehicles, Combat, Character/AI, Physics/Nav (S1-09..13)",
-      status: "progress",
-      percent: 5,
-      g4r: "0 / 476 (W3A starting)",
-      scope: "All 5 x86 specs complete on disk: W3A Weapons/Projectiles (42, starting now), W3B Vehicles/Driving (101), W3C Combat/SpawnGroups (9), W3D Character/AI/Camera (181), W3E Physics/Nav/Spawn (143)."
+      status: "done",
+      percent: 100,
+      g4r: "455 migrated (3A:43, 3B:94, 3C:9, 3D:181, 3E:128)",
+      scope: "100% DONE & hardware-verified (Tests 674–679 PASS, 32.28 MiB stripped, +1,511 names.csv rows -> 2,742): split & cleaned Weapons, Vehicles, Combat/SpawnGroups (-14,179 net lines), Character/AI/Camera (651 TU17 split + 89 VCallSret & 14 Character:: fixes), and Physics/Nav/Zones/Spawn (1,250 TU05/06/08/09 split, first-try PASS!)."
     },
     {
       wave: "Wave 4: XmlData, Rendering/VFX, Online/Store, CoreStates & Grapher Actors (S1-14..15)",
-      status: "todo",
-      percent: 0,
-      g4r: "893 planned",
-      scope: "Both x86 specs complete on disk: W4A-1..4 XmlData/Rendering/Online/CoreStates (619 g4r_*, dissolve TU02) + W4B Grapher Actors (274 g4r_* + 939 dead _ea* duplicates + D-02 bridge retirement)."
+      status: "progress",
+      percent: 5,
+      g4r: "0 / 893 (W4A-1 XmlData starting)",
+      scope: "Both x86 specs complete on disk: W4A-1..4 XmlData (120 g4r_*, starting now), Rendering (124), Online/Store (283, dissolve TU02), CoreStates (92) + W4B Grapher Actors (274 g4r_* + 939 dead _ea* duplicates + D-02 bridge retirement)."
     },
     {
       wave: "Wave 5: Gameloft Engine Libs & Legacy Header Retirement (S1-16..17)",
@@ -229,11 +229,11 @@ window.STATUS = {
   ],
 
   milestones: [
-    { name: "Decompile & recover source", status: "done",     note: "1,742 compiled core C/C++ translation units (1,763 total incl. JNI & generator) plus 12,292 live g4r_* x86-recovered functions (1,479 dead pruned in Wave 0 + 76 migrated in Wave 1 + 746 migrated across Wave 2A–2C); 0 dead switch tables, 0 naked asm thunks" },
+    { name: "Decompile & recover source", status: "done",     note: "1,758 compiled core C/C++ translation units (1,779 total incl. JNI & generator) plus 11,836 live g4r_* x86-recovered functions (1,479 dead pruned in Wave 0 + 76 migrated in Wave 1 + 746 in Wave 2 + 455 in Wave 3); 0 dead switch tables, 0 naked asm thunks" },
     { name: "Phase 2 type recovery",      status: "done",     note: "3,103 / 3,103 (100.0%) user polymorphic C++ classes recovered across 103 hardware-verified slices (3,705 sub-vtables, 46,858 primary slots, 0 size mismatches)" },
     { name: "Phase 3 x86 image removal",  status: "done",     note: "0 B x86 .rodata/.rwdata images, 0 startup relocations, 0 g4r_data()/g4r_fn() lookups, 3,020 native user/engine vtables + 121 native libstdc++ vtables + 146 live _ZTIs + 5,116 RW clusters (Phone Test 528 PASS)" },
     { name: "Phase 4 clean C++",          status: "done",     note: "0 / 1,428 zero-fill shims, 0 _g4_sf[] in Game & JNI (6 compiled KEEP_SF left after Wave 2C-1), G4_PTR32 closed at 9 structural markers, 3,452+ dead g4_arg_cast wrappers pruned (Phone Test 664 PASS)" },
-    { name: "Phase 5 (Stage 1): Make it readable", status: "progress", percent: 35, note: "Pilot, Wave 0, Waves 1A–2C (ALL of Wave 2 incl. 472/472 Gameloft lib/vox!) & all 9 x86 blueprints complete (824 Game+Engine g4r_* migrated, 1,231 names.csv rows, Test 673 PASS); Wave 3A Weapons/Projectiles next" },
+    { name: "Phase 5 (Stage 1): Make it readable", status: "progress", percent: 52, note: "Pilot, Wave 0, Waves 1A–3E (ALL of Core Gameplay!) & all 9 x86 blueprints complete (1,279 Game+Engine g4r_* migrated, 2,742 names.csv rows, 32.28 MiB stripped, Test 679 PASS); Wave 4A-1 Core/XmlData next" },
     { name: "Phase 6 (Stage 2): Upgrade to 2.8.0j", status: "todo", note: "Planned on branch 2.8.0j after v1.8.2f-readable tag: map all v2.8.0j functions into docs/UPGRADE_2.8.0j.md and upgrade engine, layouts, gameplay, UI, JNI, and shaders" },
     { name: "Build for Android ARM32",    status: "done",     note: "Clean --no-undefined link, 16 KB aligned, packages & signs APK" },
     { name: "Boot on device",             status: "done",     note: "Native library loads, mounts OBB, and runs with 0 crashes and 0 unmapped call targets" },
@@ -251,9 +251,9 @@ window.STATUS = {
 
   // Current focus / next steps (rendered as clean non-red Metro tiles).
   nextSteps: [
-    { tag: "Stage 1 Wave 3A–3C", text: "Wave 2 (HUD + Menus + Game Audio + ALL 472/472 Gameloft lib/vox) is 100% DONE (Phone Test 673 PASS, 32.51 MiB stripped)! Starting Wave 3A Weapons & Projectiles (367 VAs, 42 g4r_*), followed by Wave 3B Vehicles & Driving Physics (101 g4r_*) and Wave 3C Combat & SpawnGroups (9 g4r_*)." },
-    { tag: "Stage 1 Wave 3D–3E", text: "Clean and split Character/AI/Camera (W3D: 181 g4r_*) and World Physics/Nav/Spawn (W3E: 143 g4r_*) — all x86 blueprints already complete on disk!" },
-    { tag: "Stage 1 Waves 4–5", text: "Clean CoreStates/Online/Rendering/XmlData (W4A: 619 g4r_*, spec complete), Grapher Actors + D-02 retirement (W4B: 274 g4r_* + 939 dead _ea* duplicates, spec complete), and Gameloft engine libs (W5: glf/gameswf/glitch/online, 2,425 g4r_*, spec complete!), pass 20-random-function blind-reader check + full gameplay phone pass, and tag v1.8.2f-readable." },
+    { tag: "Stage 1 Wave 4A-1..4", text: "Wave 3 (Weapons, Vehicles, Combat, Character/AI/Camera, Physics/Nav/Spawn) is 100% DONE (Phone Test 679 PASS, 32.28 MiB stripped, 11,836 live g4r_*)! Starting Wave 4A-1 Core/XmlData (120 g4r_*, 440 TU19 + 793 TU18 split), followed by 4A-2 Rendering/VFX (124), 4A-3 Online/Clans/Store (283, dissolve TU02), and 4A-4 CoreStates/Tweakers (92)." },
+    { tag: "Stage 1 Wave 4B", text: "Clean 176 Game Grapher actors (274 live g4r_*), kill 939 dead _ea* duplicates + g4r_bb8480 via template registration, dissolve TU13/TU39/TU40/TU41, and retire Decision D-02 bridges." },
+    { tag: "Stage 1 Wave 5 & Gate", text: "Clean Gameloft engine libs (W5: glf 169, gameswf 214, glitch 1,147, online libs 895 = 2,425 g4r_*; retire 19 *LegacyDecls.h & DecompForwardDecls.h), pass 20-random-function blind-reader check + full gameplay phone pass, and tag v1.8.2f-readable." },
     { tag: "Stage 2 (2.8.0j)", text: "After v1.8.2f-readable is tagged: cut branch 2.8.0j (never merged into main), open separate 2.8.0j x86 IDA DB, multi-clue match all v2.8.0j functions into docs/UPGRADE_2.8.0j.md, and upgrade engine, layouts, gameplay, UI, JNI, and v2.8.0j shaders." }
   ],
 
@@ -262,6 +262,7 @@ window.STATUS = {
 
   // Newest entries first.
   log: [
+    { date: "2027-01-02", text: "MILESTONE — STAGE 1 WAVE 3 100% COMPLETE! ALL CORE GAMEPLAY MIGRATED (-455 LIVE g4r_*, 2,742 VERIFIED NAMES, 32.28 MiB STRIPPED!) — Phone Tests 674–679 ALL PASS on Sony Xperia 1 III (final Test 679 p5_s1_w3e, mode=save, FIRST-TRY PASS: 33,852,312 B / 32.28 MiB stripped [-235.5 KB across Wave 3, -924.3 KB vs Phase 4], MD5 0fcd0dd2e19db7412205512be843d5f3, 5/5 screenshots verified across Main Menu, Fremont Street 3D Free-Roam with live pedestrians/TriggerZone/collision/NavMesh, movement, Pause, and Resume, active OpenSL ES audio 3916585, fresh profile0.gs4 15,000 B persisted, 0 crashes, 0 unmapped): (1) Wave 3A Weapons & Projectiles (ef6453d3, Test 674): -43 g4r_*. (2) Wave 3B Vehicles & Driving Physics (094fd461, Test 675): -94 g4r_* + TU09 sub_772FA0 stack buffer fix. (3) Wave 3C Combat & SpawnGroups (53a39378, Test 676): -9 g4r_*, collapsed 12,696-line g4r_940d80 into table-driven 129-group SpawnGroupManager_LoadSpawnGroups (-14,179 net lines). (4) Wave 3D-1 & 3D-2 Character, AI & Camera (d0f95569..37fadf95, Tests 677–678): extracted Camera/AI/TemplateLoader/Cinematic/Player/NPC + 651 Character TU17 functions, migrated 181 g4r_* (55 + 126, breaking below 12,000!), and fixed 14 unqualified Character:: wrappers + 89 reversed SysV sret virtual calls (VCallSret). (5) Wave 3E World Physics, Navigation, Entity Zones & Spawn (a8dc55d7..cc482dba, Test 679): extracted 1,250 functions from TU05/06/08/09 into 6 domain files and migrated all 128/128 live g4r_* (-16,530 net lines, +495 names.csv rows -> 2,742, 11,836 live g4r_* left). Rolling directly into Wave 4A-1 (Core/XmlData, 120 g4r_*)!" },
     { date: "2027-01-02", text: "MILESTONE — STAGE 1 WAVE 2 100% COMPLETE! ALL 472/472 GAMELOFT lib/vox g4r_* MIGRATED (-40,411 NET LINES, 126 VoxTypes.cpp SITES WIRED, -105 KB STRIPPED -> 32.51 MiB!) & BATCHED WAVE 2 DFD PRUNE VERIFIED ON HARDWARE (74e6f139..970e31f3, Phone Test 673 PASS!) — Live Gameplay Phone Test 673 (p5_s1_w2c2, mode=save) PASS on Sony Xperia 1 III (34,087,824 B / 32.51 MiB stripped [-155.2 KB across Wave 2C, -688.8 KB vs Phase 4], MD5 6a6ed5617469349e1a3a0e9db4367745, 5/5 screenshots verified across Main Menu, Fremont Street 3D Free-Roam, movement, Pause, and Resume, active OpenSL ES audio 3916433, fresh profile0.gs4 15,000 B persisted, 144 static ctors, 0 crashes, 0 unmapped): cleaned ALL 118 Gameloft lib/vox decompiled/Plugins .cpp units across 8 parallel workers (VoxEngine, VoxEngineInternal, EmitterObj, MiniBus/AuxBus/Manager, Groups/Snapshots/PriorityBank, Native/MSWav/Raw/MPC8/StbVorbis decoders, DriverAndroid OpenSL ES, FileSystem/CZipReader/Streams/XML/JSON/ReverbHQ/Ambience/vox_vs, leaving 3rd-party libjpeg L1–5473, 8 libmpcdec funcs, vox_mpc_codec, and stb_vorbis strictly untouched per Rule 8), wired all 126 VoxTypes.cpp virtual call sites (0 g4r_* in VoxTypes.cpp), moved DecoderMPC8Cursor::CheckForEndOfSample (0xfe07d0) out of RecoveredGroupCFuncs.inl, deleted all 472/472 Gameloft lib/vox g4r_* from sources/Recovered/*.c (12,764 -> 12,292 live g4r_*, ~4,640 Game+Engine left; -40,411 net lines), and retired g4r_fdab00/g4r_fdab30 + 251 zero-reference Wave 2A–2C sub_*/nullsub_* lines from DecompForwardDecls.h (43,786 -> 43,530 lines, 0 strong ELF diff across all 1,728 TUs). Rolling directly into Wave 3A (Weapons & Projectiles)!" },
     { date: "2027-01-02", text: "MILESTONE — STAGE 1 WAVE 2C-1 GAME AUDIO (-131 g4r_*, 1,231 VERIFIED NAMES, ALL 9 STAGE 1 X86 BLUEPRINTS COMPLETE!) VERIFIED ON HARDWARE & STATUS PAGE EXPANDED TO PHASES 1–6 (789fcdc7..164852c3, Phone Test 672 PASS, 32.61 MiB stripped!) — Live Gameplay Phone Test 672 (p5_s1_w2c1, mode=save) PASS on Sony Xperia 1 III (34,192,136 B / 32.61 MiB stripped [-50.9 KB vs Wave 2B], MD5 818bc91e73f09457760dd2b485832ce5, 5/5 screenshots verified across Main Menu, Fremont Street 3D Free-Roam, movement, Pause, and Resume, active OpenSL ES audio 3916417, fresh profile0.gs4 15,000 B persisted, 144 static ctors, 0 crashes, 0 unmapped): extracted VehicleAudio, SoundManager, VehicleSoundsCore, and VehicleSoundsEvents out of TU15/TU19/TU20, cleaned SoundEmitter, unwrapped KEEP_SF _g4_sf[] in sub_AB3030 (7 -> 6 compiled KEEP_SF), pruned 124 dead bridges, and migrated all 131/131 Game Audio g4r_* (-11,655 net lines -> 12,764 live g4r_* left, ~5,112 Game+Engine; 1,231 verified rows in docs/names.csv). All 9 Stage 1 x86 blueprints through Wave 5 are now complete on disk, Wave 2C-2a (lib/vox core) is running across 4 parallel workers, and the status page now tracks Phases 1–6 including dedicated Stage 1 wave & Stage 2 step breakdowns." },
     { date: "2027-01-02", text: "MILESTONE — STAGE 1 WAVE 2A (HUD & SwfManager, -79 g4r_*) & WAVE 2B (ALL 15 Game/Menu/TU22..38 DISSOLVED, -64 g4r_*, 1,037 VERIFIED NAMES!) VERIFIED ON HARDWARE (a1b334ae..c532422b, Phone Tests 670b–671 PASS, 32.66 MiB stripped!) — Live Gameplay Phone Tests 670b (p5_s1_w2a_fix) and 671 (p5_s1_w2b, mode=save) ALL PASS on Sony Xperia 1 III (Test 671: 34,242,992 B / 32.66 MiB stripped [-114.2 KB across Wave 2A–2B, -533.6 KB vs Phase 4], MD5 3ad85f5a5be597acda3bb9e6df6261b4, 5/5 screenshots verified across Main Menu, Fremont Street 3D Free-Roam, movement, Pause, and Resume, active OpenSL ES audio 3916401, fresh profile0.gs4 15,000 B persisted, 144 static ctors, 0 crashes, 0 unmapped): (1) Step 0 & Wave 2A (a1b334ae..d6cc713c, Test 670b PASS): retired IdaAbsConstAliases.cpp (fixing 8 IDA-symbolized immediate constants), split SwfManager/GraphicHUD/SwfMinimapHud/SwfHud out of TU11/TU09, pruned 171 dead bridges, cleaned all 18 Game/HUD/*.cpp files, diagnosed & fixed all 11 inverted sret G4_VCALL<G4Vec3f> calls across MiniMap/HudGameplayWidgets/FPSCamera, and migrated all 79/79 live HUD g4r_* (-9,080 net lines, +339 names.csv rows). (2) Wave 2B (f3406456 Move, 2677bcc4 Rename/Prune, c532422b Logic, Test 671 PASS): dissolved all 15 misnamed Game/Menu/TU22..TU35 & TU38 pairs (30 files deleted) into G4SecureUInt32, MenuVirtualButtonController, VirtualButtonManager, FollowCamera/Camera::LookAt, FlyingControlHandler, AnimationSetManager, VipPlayerStatus, VipCrmManager, GSInGameMenu, GSMain, LevelObject, GamepadAndButtonMapping, BufferStream, and DataStream; retired 11 dead .init_array ctors (Decision D-04), 153 dead bridges, g4pad_c0e430, and Wave 2A's temporary sub_800D50 bridge; migrated all 64/64 live Wave 2B g4r_* (-26,348 net lines, +448 names.csv rows). Totals: 1,037 verified entries in docs/names.csv, 12,895 live g4r_* left (5,243 Game+Engine). All read-only x86 blueprints through Wave 4B (W2C, W3A–W3E, W4A, W4B) are now complete on disk — rolling directly into Wave 2C-1 (Game Audio)!" },
