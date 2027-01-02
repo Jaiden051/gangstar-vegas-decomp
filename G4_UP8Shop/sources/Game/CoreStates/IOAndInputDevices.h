@@ -151,6 +151,27 @@ public:
 // 4. TouchScreenBase / TouchScreenGlf
 // ============================================================================
 
+// Per-finger touch state slot (4 slots allocated as 0xB0 B array in TouchScreenBase::m_touchSlots;
+// sizeof == 0x2c [44 B], align == 4).
+struct TouchSlot {
+    int16_t m_downX;          // +0x00 (initial touch-down X)
+    int16_t m_downY;          // +0x02 (initial touch-down Y)
+    int16_t m_curX;           // +0x04 (current touch X)
+    int16_t m_curY;           // +0x06 (current touch Y)
+    int16_t m_prevUpdateX;    // +0x08 (last update() X)
+    int16_t m_prevUpdateY;    // +0x0a (last update() Y)
+    int16_t m_dispX;          // +0x0c (per-frame displacement X = cur - prevUpdate)
+    int16_t m_dispY;          // +0x0e (per-frame displacement Y = cur - prevUpdate)
+    int16_t m_prevEventX;     // +0x10 (X prior to last down/move event)
+    int16_t m_prevEventY;     // +0x12 (Y prior to last down/move event)
+    int32_t m_lastEventTime;  // +0x14 (timestamp of last event; drives timeout expiry)
+    bool    m_isPressed;      // +0x18 (+3 implicit pad)
+    int32_t m_moveCount;      // +0x1c (init 1 on down, incremented in onTouchMove)
+    int32_t m_swipeDirection; // +0x20 (0=none, 1=left, 2=right once distSq > 143)
+    bool    m_isActive;       // +0x24 (+3 implicit pad)
+    int32_t m_touchId;        // +0x28 (reset to -1 on release/timeout)
+};
+
 // Abstract multi-touch input handler (TU03, off_2049F88 [20 slots], C1: 0x5bc9b0,
 // sizeof == 0x14 [20 B], align == 4).
 class TouchScreenBase : public IUpdatable {
@@ -179,7 +200,7 @@ public:
     static void ConstructBase(TouchScreenBase *self);
     static void VerifyLayout();
 
-    uint8_t *m_touchSlots;                                          // +0x04 (4 * 44 B = 0xB0)
+    TouchSlot *m_touchSlots;                                        // +0x04 (4 * 44 B = 0xB0)
     int32_t  m_lastUpdateTime;                                      // +0x08
     bool     m_enabled;                                             // +0x0c (+3 pad)
     int32_t  m_maxActiveTouches;                                    // +0x10

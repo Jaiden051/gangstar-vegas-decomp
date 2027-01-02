@@ -91,7 +91,7 @@ void gaia::defaultCRMConfig::GetIAPConfig(int a1, int a2, int a3)
   alignas(16) uint8_t v7[28];
 
   glwebtools::JsonReader::Construct((glwebtools::Json::Value::Self *)v5, a1 + 4);
-  glwebtools::JsonReader::opIndex((glwebtools::JsonReader::Self *)v6, (glwebtools::Json::Value::Self *)v5, a3);
+  glwebtools::JsonReader::opIndex((glwebtools::JsonReader::Self *)v6, (glwebtools::Json::Value::Self *)v5, (const char **)a3);
   if ( glwebtools::JsonReader::size((glwebtools::JsonReader::Self *)v6) == 0 )
   {
     glwebtools::JsonReader::opIndex((glwebtools::JsonReader::Self *)v7, (glwebtools::Json::Value::Self *)v5, "en");

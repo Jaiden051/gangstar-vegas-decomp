@@ -111,13 +111,12 @@ int hkpWorldAgentUtil::invalidateTim(int a1, uint32_t *a2)
 // Function: hkpWorldAgentUtil::warpTime  (binary VA: 0x175b810)
 // Original: hkpWorldAgentUtil::warpTime
 // ----------------------------------------------------------------------------
-int hkpWorldAgentUtil::warpTime(void *island, float oldTime, float newTime, const void *input)
+void hkpWorldAgentUtil::warpTime(void *island, float oldTime, float newTime, const void *input)
 {
-  int a1 = (int)(uintptr_t)island; // G4_PTR32
+  uint8_t *a1 = static_cast<uint8_t *>(island);
   int64_t a2 = (int64_t)g4_pack64(oldTime, newTime);
   uint32_t *a3 = (uint32_t *)const_cast<void *>(input);
   int v3;
-  int result;
   int v5;
   unsigned int v6;
   unsigned int v7;
@@ -129,19 +128,19 @@ int hkpWorldAgentUtil::warpTime(void *island, float oldTime, float newTime, cons
   int v13;
 
   v12 = 0;
-  v3 = *(uint32_t *)(a1 + 120);
+  v3 = *reinterpret_cast<int *>(a1 + 120);
   while ( 1 )
   {
-    result = a1;
     if ( v12 >= v3 )
       break;
     while ( 1 )
     {
       v5 = v12++;
-      v6 = *(uint32_t *)(*(uint32_t *)(result + 116) + 4 * v5);
+      uint32_t *entryPtrs = *reinterpret_cast<uint32_t **>(a1 + 116);
+      v6 = entryPtrs[v5];
       v7 = v6 + 512;
       if ( v12 == v3 )
-        v7 = v6 + *(uint16_t *)(a1 + 112);
+        v7 = v6 + *reinterpret_cast<uint16_t *>(a1 + 112);
       if ( v7 <= v6 )
         break;
       do
@@ -150,28 +149,24 @@ int hkpWorldAgentUtil::warpTime(void *island, float oldTime, float newTime, cons
         v6 += *(uint8_t *)(v6 + 3);
       }
       while ( v7 > v6 );
-      v3 = *(uint32_t *)(a1 + 120);
-      result = a1;
+      v3 = *reinterpret_cast<int *>(a1 + 120);
       if ( v12 >= v3 )
         goto LABEL_8;
     }
   }
 LABEL_8:
-  v8 = *(uint32_t *)(result + 100);
+  v8 = *reinterpret_cast<int *>(a1 + 100);
   v13 = 0;
   while ( v13 < v8 )
   {
     while ( 1 )
     {
       v9 = v13++;
-      result = *(uint32_t *)(a1 + 96);
-      v10 = *(uint32_t *)(result + 4 * v9);
+      uint32_t *trackPtrs = *reinterpret_cast<uint32_t **>(a1 + 96);
+      v10 = trackPtrs[v9];
       v11 = v10 + 512;
       if ( v13 == v8 )
-      {
-        result = a1;
-        v11 = v10 + *(uint16_t *)(a1 + 92);
-      }
+        v11 = v10 + *reinterpret_cast<uint16_t *>(a1 + 92);
       if ( v11 <= v10 )
         break;
       do
@@ -180,13 +175,11 @@ LABEL_8:
         v10 += *(uint8_t *)(v10 + 3);
       }
       while ( v11 > v10 );
-      result = a1;
-      v8 = *(uint32_t *)(a1 + 100);
+      v8 = *reinterpret_cast<int *>(a1 + 100);
       if ( v13 >= v8 )
-        return result;
+        return;
     }
   }
-  return result;
 }
 
 

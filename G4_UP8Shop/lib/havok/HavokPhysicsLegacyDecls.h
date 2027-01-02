@@ -455,7 +455,7 @@ namespace hkCapsuleTriangleAgent3 {
 } // namespace hkCapsuleTriangleAgent3
 namespace hkConvexListAgent3 {
   unsigned int invalidateTim(int a1, unsigned int a2, uint32_t *a3);
-  unsigned int warpTime(void *entry, void *agentData, float oldTime, float newTime, const void *input);
+  void warpTime(void *entry, void *agentData, float oldTime, float newTime, const void *input);
   int create(hkpConvexShape::Self ***a1, int a2, hkpGskCache::Self *a3);
   uint8_t * destroy(int a1, int a2, int a3, int a4, int a5);
   void * sepNormal(int a1, int a2, int a3, int a4);
@@ -1560,7 +1560,7 @@ namespace hkpWorldAgentUtil {
   int removeAgentAndItsToiEvents(unsigned int a1);
   int updateEntityShapeCollectionFilter(int a1, uint32_t *a2);
   int invalidateTim(int a1, uint32_t *a2);
-  int warpTime(void *island, float oldTime, float newTime, const void *input);
+  void warpTime(void *island, float oldTime, float newTime, const void *input);
 } // namespace hkpWorldAgentUtil
 namespace hkpWorldCallbackUtil {
   int fireActionAdded(hkpWorldCallbackUtil::Self *self, hkpWorld::Self *a2);

@@ -258,10 +258,10 @@ int gaia::CrmFatigueGroup::Deserialize(gaia::CrmFatigueGroup::Self *self, const 
       v36 = v2;
       do
       {
-        v11 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v47, v10);
+        v11 = (Json::Value::Self *)Json::Value::opIndex((const Json::Value::Self *)v47, (unsigned int)v10);
         if ( !Json::Value::isNull(v11) && Json::Value::isInt(v11) )
         {
-          v12 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v47, v10);
+          v12 = (Json::Value::Self *)Json::Value::opIndex((const Json::Value::Self *)v47, (unsigned int)v10);
           v13 = Json::Value::asInt(v12);
           v14 = *((int **)v36 + 12);
           if ( v14 == (int *)(*((uint32_t *)v36 + 14) - 4) )
@@ -441,9 +441,9 @@ int gaia::CrmFatigueGroup::InitializeFatigueGroup(gaia::CrmFatigueGroup::Self *s
     {
       while ( v4 < Json::Value::size(v5) )
       {
-        v6 = (Json::Value::Self *)Json::Value::opIndex(v5, v4);
+        v6 = (Json::Value::Self *)Json::Value::opIndex((const Json::Value::Self *)v5, (unsigned int)v4);
         v12 = (Json::Value::Self *)Json::Value::opIndex(v6, (const char **)&v17);
-        v7 = (Json::Value::Self *)Json::Value::opIndex(v5, v4);
+        v7 = (Json::Value::Self *)Json::Value::opIndex((const Json::Value::Self *)v5, (unsigned int)v4);
         v13 = (Json::Value::Self *)Json::Value::opIndex(v7, (const char **)&v18);
         if ( Json::Value::isNull(v12)
           || Json::Value::isConvertibleTo(v12, 1) == 0

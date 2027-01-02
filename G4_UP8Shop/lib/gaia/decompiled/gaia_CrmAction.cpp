@@ -107,7 +107,7 @@ int gaia::CrmAction::Deserialize(gaia::CrmAction::Self *self, const Json::Value:
   if ( !Json::Value::isNull(v2) && Json::Value::type(v2) == 4 && *(uint32_t *)(*((uint32_t *)self + 9) - 12) != 0 )
   {
     Json::Value::asString((Json::Value::Self *)&s2, (int)(uintptr_t)(v2));
-    v9 = (int)(uintptr_t)(Json::Value::opIndex((gaia::CrmAction::Self *)((char *)self + 52), &gaia::k_szCampaignID));
+    v9 = (int)(uintptr_t)(Json::Value::opIndex((const Json::Value::Self *)((char *)self + 52), &gaia::k_szCampaignID));
     Json::Value::asString((Json::Value::Self *)&s1, v9);
     v37 = *((Json::Value::Self **)s1 - 3);
     v38 = *((uint32_t *)s2 - 3);
@@ -285,14 +285,14 @@ int gaia::CrmAction::ExtractTags(int a1, Json::Value::Self *a2, uint32_t *a3)
   if ( v11 > 0 )
   {
     v4 = *(uint32_t *)(*a3 - 12);
-    v5 = Json::Value::opIndex(v10, 0u);
+    v5 = Json::Value::opIndex((const Json::Value::Self *)v10, 0u);
     Json::Value::asString((Json::Value::Self *)&v12, (int)(uintptr_t)(v5));
     sub_1939B80(a3, v4 + v11 * (*(uint32_t *)(v12 - 12) + 1));
     v6 = 0;
     g4_std::string::Destroy(&v12);
     while ( 1 )
     {
-      v7 = Json::Value::opIndex(v10, v6);
+      v7 = Json::Value::opIndex((const Json::Value::Self *)v10, (unsigned int)v6);
       Json::Value::asString((Json::Value::Self *)&v13, (int)(uintptr_t)(v7));
       g4_std::string::append_str(a3, &v13);
       v8 = (void *)(v13 - 12);

@@ -370,7 +370,7 @@ public:
     static void Construct(hkpEntity::Self *self, const hkpShape::Self *a2);
     static hkpEntity::Self * updateCachedAabb(hkpEntity::Self *self);
     static void setCachedShapeData(hkpEntity::Self *self, const hkpWorld::Self *a2, const hkpShape::Self *a3);
-    static int addEntityListener(int a1, int a2);
+    static int addEntityListener(void *a1, void *a2);
     static int removeEntityListener(const void *a1, const void *a2);
     static int addEntityActivationListener(int a1, int a2);
     static uint32_t * removeEntityActivationListener(int a1, int a2);
@@ -397,7 +397,7 @@ public:
     static hkpEntity::Self * sortConstraintsSlavesDeterministically(int self);
     static void * staticClass();
     static void (**Construct(int a1, int a2))(hkpKeyframedRigidMotion::Self * self);
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, int>::value), int>::type = 0> static inline int addEntityListener(A1 a1, A2 a2) { return hkpEntity::addEntityListener(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, void *>::value && g4_can_pass<A2, void *>::value), int>::type = 0> static inline int addEntityListener(A1 a1, A2 a2) { return hkpEntity::addEntityListener(g4_arg_cast<void *>(a1), g4_arg_cast<void *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpEntity::Self *>::value && g4_can_pass<A2, int *>::value)), int>::type = 0> static inline int getAllConstraints(A1 a1, A2 a2) { return hkpEntity::getAllConstraints(g4_arg_cast<hkpEntity::Self *>(a1), g4_arg_cast<int *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpEntity::Self *>::value && g4_can_pass<A2, const hkpShape::Self *>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2) { hkpEntity::Construct(g4_arg_cast<hkpEntity::Self *>(a1), g4_arg_cast<const hkpShape::Self *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int addContactListener(A1 a1, A2 a2) { return hkpEntity::addContactListener(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }

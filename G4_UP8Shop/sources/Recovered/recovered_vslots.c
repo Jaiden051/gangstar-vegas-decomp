@@ -859,7 +859,7 @@ extern char g4sym_13e39e0[] __asm__("_ZN10glwebtools10JsonWriter5writeEPNS0_4Sel
 extern char g4sym_13f5f90[] __asm__("_ZN10glwebtools4Json5Value8CZString9ConstructEPiii");
 extern char g4sym_13f6060[] __asm__("_ZN10glwebtools4Json5Value8CZString7DestroyEPNS2_4SelfE");
 extern char g4sym_13f6120[] __asm__("_ZN10glwebtools4Json5Value8CZString4opLtEPPKcS5_");
-extern char g4sym_13f6f30[] __asm__("_ZN10glwebtools4Json5Value8isMemberEPNS1_4SelfEPPc");
+extern char g4sym_13f6f30[] __asm__("_ZN10glwebtools4Json5Value8isMemberEPKNS1_4SelfEPPKc");
 extern char g4sym_13f96b0[] __asm__("_ZN10glwebtools4Json5Value7DestroyEPNS1_4SelfE");
 extern char g4sym_13fa620[] __asm__("_ZN10glwebtools4Json5Value8opAssignEPNS1_4SelfEPKS2_");
 extern char g4sym_1405480[] __asm__("_ZN10glwebtools7Console5PrintEv");

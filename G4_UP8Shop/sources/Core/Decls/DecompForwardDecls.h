@@ -8231,7 +8231,7 @@ namespace glwebtools {
   } // namespace TaskQueue
   namespace Thread {
     glwebtools::Thread::Self * Construct(glwebtools::Thread::Self *self, void (*a2)(void *, void *), void *a3, void *a4, char *s);
-    int Start(uint32_t *arg);
+    int Start(uint32_t *arg, int priority);
     glwebtools::Thread::Self * Join(pthread_t **self);
     void Destroy(glwebtools::Thread::Self *self);
     int GetState(glwebtools::Thread::Self *self);
@@ -21109,7 +21109,7 @@ void sub_85D8C0(const void *a1, const void *a2, int a3);
 uint32_t * sub_85D9E0(int a1, int a2, int a3, int a4);
 int sub_85DA70(int a1, int a2);
 unsigned int sub_85DCA0(char *a1, char *a2, uint32_t *a3);
-uint32_t * sub_85DD00(uint32_t *a1);
+uint32_t * sub_85DD00(void *a1);
 size_t sub_85DE80(int *a1, uint32_t *a2);
 int sub_85E010(int *a1, int a2);
 void sub_85E1D0(int a1, uint32_t *a2);
@@ -23664,7 +23664,7 @@ int sub_5BC940();
 int sub_5BC980(int a1);
 int sub_5BC9B0(int a1);
 void nullsub_44();
-int sub_5BCA80(int a1);
+int sub_5BCA80(void *a1);
 char sub_5BCAD0(int a1, int a2);
 int sub_5BCB60(int a1);
 int sub_5BCB70(int a1);
@@ -27178,7 +27178,7 @@ uint32_t * sub_CD18F0(int a1, uint32_t *a2);
 int sub_CD19F0();
 uint32_t * sub_CD1A90(int a1, uint32_t *a2);
 uint32_t * sub_CD1BF0(int a1, uint32_t *a2);
-unsigned int sub_CD1CF0(int a1, int a2, int a3, int a4, int a5);
+unsigned int sub_CD1CF0(const uint8_t *a1, int a2, int a3, int a4, int a5);
 void * sub_CD3740(uint32_t *a1, unsigned int a2);
 int sub_CD38A0(int a1);
 uint32_t * sub_CD39B0(uint32_t *a1, const char *s);
@@ -38887,7 +38887,6 @@ namespace glwebtools { namespace TaskQueue {
 } }
 namespace glwebtools { namespace Thread {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Thread::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { glwebtools::Thread::Destroy(g4_arg_cast<glwebtools::Thread::Self *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline int Start(A1 a1) { return glwebtools::Thread::Start(g4_arg_cast<uint32_t *>(a1)); }
 } }
 namespace iap { namespace Command {
 } }

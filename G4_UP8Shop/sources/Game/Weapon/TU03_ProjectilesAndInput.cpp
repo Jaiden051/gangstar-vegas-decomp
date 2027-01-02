@@ -13383,16 +13383,17 @@ void nullsub_44()
 // Function: sub_5BCA80  (binary VA: 0x5bca80)
 // Original: sub_5BCA80
 // ----------------------------------------------------------------------------
-int sub_5BCA80(int a1)
+int sub_5BCA80(void *a1_raw)
 {
-  int result;
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
+  uint8_t *result;
 
-  *(uint8_t *)(*(uint32_t *)(a1 + 4) + 36) = 0;
-  *(uint8_t *)(*(uint32_t *)(a1 + 4) + 80) = 0;
-  *(uint8_t *)(*(uint32_t *)(a1 + 4) + 124) = 0;
-  result = *(uint32_t *)(a1 + 4);
-  *(uint8_t *)(result + 168) = 0;
-  return result;
+  *(uint8_t *)(*reinterpret_cast<uint8_t **>(a1 + 4) + 36) = 0;
+  *(uint8_t *)(*reinterpret_cast<uint8_t **>(a1 + 4) + 80) = 0;
+  *(uint8_t *)(*reinterpret_cast<uint8_t **>(a1 + 4) + 124) = 0;
+  result = *reinterpret_cast<uint8_t **>(a1 + 4);
+  *(result + 168) = 0;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(result));
 }
 
 // ----------------------------------------------------------------------------
@@ -22550,7 +22551,7 @@ LABEL_20:
         nb = v90;
         v94 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v149, (char *)("Labels"));
 
-        Json::Value::asString((Json::Value::Self *)v146, (int)(uintptr_t)(Json::Value::opIndex(v94, v93)));
+        Json::Value::asString((Json::Value::Self *)v146, (int)(uintptr_t)(Json::Value::opIndex(v94, (char **)(uintptr_t)v93)));
         v145 = atoi(*((const char **)*nb + (uint32_t)(uintptr_t)(srca)));
         v95 = (int)(uintptr_t)(g4_std::map_int_string_4b92f9::opIndex((std::map<int,std::string> *)(v136 + 172), &v145));
         g4_std::string::assign_str(v95, v146);

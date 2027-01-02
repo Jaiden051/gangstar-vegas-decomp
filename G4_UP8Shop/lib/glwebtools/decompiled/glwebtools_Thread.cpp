@@ -33,8 +33,9 @@ glwebtools::Thread::Self * glwebtools::Thread::Construct(glwebtools::Thread::Sel
 // Function: glwebtools::Thread::Start  (binary VA: 0x13e9a50)
 // Original: glwebtools::Thread::Start
 // ----------------------------------------------------------------------------
-int glwebtools::Thread::Start(uint32_t *arg)
+int glwebtools::Thread::Start(uint32_t *arg, int priority)
 {
+  (void)priority;
   int result;
   pthread_t *v2;
   int v3;

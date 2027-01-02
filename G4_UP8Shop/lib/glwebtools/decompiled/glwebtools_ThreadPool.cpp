@@ -526,7 +526,7 @@ LABEL_6:
     g4_std::string::Rep::M_destroy(v5);
   if ( v17 != nullptr )
   {
-    v16 = glwebtools::JobRunner::Start(v17);
+    v16 = glwebtools::JobRunner::Start((uint32_t *)v17, *((int *)self + 4));
     if ( glwebtools::IsOperationSuccess((glwebtools::Self *)v16) )
     {
       v8 = *(glwebtools::ThreadPool::Self **)self;

@@ -812,7 +812,7 @@ extern char g4sym_13f5f90[] __asm__("_ZN10glwebtools4Json5Value8CZString9Constru
 extern char g4sym_13f6060[] __asm__("_ZN10glwebtools4Json5Value8CZString7DestroyEPNS2_4SelfE");
 extern char g4sym_13f6120[] __asm__("_ZN10glwebtools4Json5Value8CZString4opLtEPPKcS5_");
 extern char g4sym_13f62a0[] __asm__("_ZN10glwebtools4Json5Value9ConstructEiPj");
-extern char g4sym_13f6f30[] __asm__("_ZN10glwebtools4Json5Value8isMemberEPNS1_4SelfEPPc");
+extern char g4sym_13f6f30[] __asm__("_ZN10glwebtools4Json5Value8isMemberEPKNS1_4SelfEPPKc");
 extern char g4sym_13f96b0[] __asm__("_ZN10glwebtools4Json5Value7DestroyEPNS1_4SelfE");
 extern char g4sym_13fa620[] __asm__("_ZN10glwebtools4Json5Value8opAssignEPNS1_4SelfEPKS2_");
 extern char g4sym_1405480[] __asm__("_ZN10glwebtools7Console5PrintEv");
@@ -1972,7 +1972,7 @@ extern char g4sym_82e600[] __asm__("_Z10sub_82E600Pj");
 extern char g4sym_835490[] __asm__("_Z10sub_835490i");
 extern char g4sym_85bf60[] __asm__("_Z10sub_85BF60i");
 extern char g4sym_85d300[] __asm__("_Z10sub_85D300v");
-extern char g4sym_85dd00[] __asm__("_Z10sub_85DD00Pj");
+extern char g4sym_85dd00[] __asm__("_Z10sub_85DD00Pv");
 extern char g4sym_85e1d0[] __asm__("_Z10sub_85E1D0iPj");
 extern char g4sym_85ebc0[] __asm__("_Z10sub_85EBC0PiPcS_");
 extern char g4sym_85f9a0[] __asm__("_Z10sub_85F9A0Pii");

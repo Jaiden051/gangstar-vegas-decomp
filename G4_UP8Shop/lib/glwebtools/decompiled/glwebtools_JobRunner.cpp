@@ -128,7 +128,7 @@ bool glwebtools::JobRunner::IsEnding(glwebtools::JobRunner::Self *self)
 // Function: glwebtools::JobRunner::Start  (binary VA: 0x13e9f40)
 // Original: glwebtools::JobRunner::Start
 // ----------------------------------------------------------------------------
-int glwebtools::JobRunner::Start(uint32_t *a1)
+int glwebtools::JobRunner::Start(uint32_t *a1, int a2)
 {
   int v1;
   glwebtools::Mutex::Self *v3;
@@ -148,7 +148,7 @@ int glwebtools::JobRunner::Start(uint32_t *a1)
     {
       a1[14] = 0;
       a1[15] = 0;
-      glwebtools::Thread::Start(a1 + 3);
+      glwebtools::Thread::Start(a1 + 3, a2);
       if ( glwebtools::Thread::GetState((glwebtools::Thread::Self *)(a1 + 3)) != 3 )
       {
         v1 = 0;

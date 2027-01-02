@@ -19251,7 +19251,7 @@ bool sub_1969B90(char *a1)
   if ( v6 != nullptr )
   {
     a1[5] = 1;
-    glwebtools::Thread::Start(v6);
+    glwebtools::Thread::Start((uint32_t *)v6, 2);
     result = glwebtools::Thread::GetState(*((glwebtools::Thread::Self **)a1 + 14)) != 3;
   }
   a1[4] = result;

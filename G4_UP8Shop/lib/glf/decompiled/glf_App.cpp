@@ -972,7 +972,7 @@ int glf::App::Init(glf::App::Self *a1, uint32_t *a2)
   uint8_t *v113;
   int v114;
   uint8_t allocTmp;
-  uint32_t argvStr;
+  char *argvStr;
   uint32_t launchCountKey;
   uint32_t buildUuid;
   uint32_t buildUuidKey;
@@ -993,7 +993,7 @@ int glf::App::Init(glf::App::Self *a1, uint32_t *a2)
   volatile int32_t *tmpStr3;
   uint32_t tmpStr4;
   char uidHexBuf[64];
-  uint32_t currentOptStr;
+  char *currentOptStr;
   PropertyResult propRes;
   LibstdcxxStringStream ss;
   uint32_t argStr;
@@ -1017,7 +1017,7 @@ int glf::App::Init(glf::App::Self *a1, uint32_t *a2)
   dest[18] = v3;
   v4 = 0;
   v106 = (glf::PropertyMap::Self *)glf::PropertyMap::sThis;
-  argvStr = (uint32_t)(uintptr_t)(&dword_213B814); // G4_PTR32
+  argvStr = reinterpret_cast<char *>(&dword_213B814);
   while ( v4 < (int32_t)(*(uint32_t *)(glf::GetGlobals() + 576)) )
   {
     v5 = *(const char **)(*(uint32_t *)(glf::GetGlobals() + 580) + 4 * v4++);
@@ -1472,7 +1472,7 @@ LABEL_56:
     glf::App::SetSupportedOrientations(v95, dest[18]);
   v107 = *(glf::PropertyMap::Self **)(glf::GetGlobals() + 580);
   v112 = *(uint32_t *)(glf::GetGlobals() + 576);
-  currentOptStr = (uint32_t)(uintptr_t)(&dword_213B814); // G4_PTR32
+  currentOptStr = reinterpret_cast<char *>(&dword_213B814);
   if ( v112 > 1 )
   {
     for ( i = 1; i != v112; ++i )
@@ -1498,15 +1498,15 @@ LABEL_56:
         {
           g4_std::string::Rep::M_destroy(v43);
         }
-        if ( glf::Stricmp((glf::Self *)(uintptr_t)currentOptStr, "functionalTest") == 0 )
+        if ( glf::Stricmp(reinterpret_cast<glf::Self *>(currentOptStr), "functionalTest") == 0 )
           glf::FunctionalTest::SetEnabled((glf::FunctionalTest::Self *)((char *)&dword_0 + 1));
       }
       else
       {
 LABEL_70:
-        if ( glf::Stricmp((glf::Self *)(uintptr_t)currentOptStr, "startHomeMacro") != 0 )
+        if ( glf::Stricmp(reinterpret_cast<glf::Self *>(currentOptStr), "startHomeMacro") != 0 )
         {
-          if ( glf::Stricmp((glf::Self *)(uintptr_t)currentOptStr, "startDataMacro") == 0 )
+          if ( glf::Stricmp(reinterpret_cast<glf::Self *>(currentOptStr), "startDataMacro") == 0 )
           {
             EventMgr = glf::GetEventMgr();
             srch = (glf::Macro::Self *)opNew(0x148u);

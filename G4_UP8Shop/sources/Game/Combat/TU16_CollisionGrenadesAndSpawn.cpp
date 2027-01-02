@@ -18028,7 +18028,7 @@ unsigned int sub_8FA050(int a1, Json::Value::Self *a2)
     if ( v2 >= result )
       break;
     v5 = (Json::Value::Self *)Json::Value::opIndex(a2, (char *)"milestoneDays");
-    v6 = (Json::Value::Self *)Json::Value::opIndex(v5, v2++);
+    v6 = (Json::Value::Self *)Json::Value::opIndex((const Json::Value::Self *)v5, (unsigned int)(v2++));
     v10[0] = Json::Value::asInt(v6);
     g4_std::vector_int_id_9b8903::push_back((std::vector<int> *)(a1 + 36), v10);
   }
@@ -22466,11 +22466,11 @@ int sub_907CC0(std::vector<int> *a1, Json::Value::Self *a2, int a3)
   const void *v5;
   int v6;
 
-  result = Json::Value::isMember(a2, a3);
+  result = Json::Value::isMember((const Json::Value::Self *)a2, (const char **)(uintptr_t)a3);
   if ( (uint8_t)result != 0 )
   {
 
-    Json::Value::asString((Json::Value::Self *)&v5, (int)(uintptr_t)(Json::Value::opIndex(a2, a3)));
+    Json::Value::asString((Json::Value::Self *)&v5, (int)(uintptr_t)(Json::Value::opIndex((const Json::Value::Self *)a2, (const char **)(uintptr_t)a3)));
     v4 = sub_59D770();
     v6 = sub_5B8B10((int)(uintptr_t)(v4), &v5);
     g4_std::vector_int_id_9b8903::push_back(a1, &v6);
@@ -23565,11 +23565,11 @@ int sub_909460(std::vector<int> *a1, Json::Value::Self *a2, int a3)
   alignas(8) const void *v7;
   int v8[4];
 
-  result = Json::Value::isMember(a2, a3);
+  result = Json::Value::isMember((const Json::Value::Self *)a2, (const char **)(uintptr_t)a3);
   if ( (uint8_t)result != 0 )
   {
 
-    Json::Value::asString((Json::Value::Self *)&v7, (int)(uintptr_t)(Json::Value::opIndex(a2, a3)));
+    Json::Value::asString((Json::Value::Self *)&v7, (int)(uintptr_t)(Json::Value::opIndex((const Json::Value::Self *)a2, (const char **)(uintptr_t)a3)));
     v6 = sub_59D770();
     v8[0] = sub_5B8B10((int)(uintptr_t)(v6), &v7);
     g4_std::vector_int_id_9b8903::push_back(a1, v8);
@@ -23629,7 +23629,7 @@ int * sub_909500(std::vector<int> *a1, Json::Value::Self *a2)
               break;
             v7 = (Json::Value::Self *)Json::Value::opIndex(a2, "districtsPrizes");
 
-            Json::Value::asString((Json::Value::Self *)v24, (int)(uintptr_t)(Json::Value::opIndex(v7, v5++)));
+            Json::Value::asString((Json::Value::Self *)v24, (int)(uintptr_t)(Json::Value::opIndex((const Json::Value::Self *)v7, (unsigned int)(v5++))));
             v8 = sub_59D770();
             HIDWORD(v18) = sub_5B8B10((int)(uintptr_t)(v8), v24);
             g4_std::vector_int_id_9b8903::push_back(a1, (const int *)&v18 + 1);
@@ -23758,7 +23758,7 @@ void sub_909800(std::vector<int> *a1)
                   break;
                 v9 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v32, "districtsPrizes");
 
-                Json::Value::asString((Json::Value::Self *)&v25, (int)(uintptr_t)(Json::Value::opIndex(v9, v7++)));
+                Json::Value::asString((Json::Value::Self *)&v25, (int)(uintptr_t)(Json::Value::opIndex((const Json::Value::Self *)v9, (unsigned int)(v7++))));
                 v10 = sub_59D770();
                 HIDWORD(v24) = sub_5B8B10((int)(uintptr_t)(v10), &v25);
                 g4_std::vector_int_id_9b8903::push_back(v20, (const int *)&v24 + 1);

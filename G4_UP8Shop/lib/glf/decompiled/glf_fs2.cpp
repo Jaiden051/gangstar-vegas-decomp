@@ -3148,7 +3148,7 @@ glf::fs2::FileSystem::Self * glf::fs2::FileSystem::IndexAll(glf::fs2::FileSystem
   glf::Self **v28;
   glf::Self *fsRef;
   glf::Self *searchPaths[2];
-  uint32_t savedTlsList[2];
+  void *savedTlsList[2];
   Fs2MountPointBuf mp;
 
   v24 = (glf::fs2::FileSystem::Self *)a2;
@@ -3193,8 +3193,8 @@ glf::fs2::FileSystem::Self * glf::fs2::FileSystem::IndexAll(glf::fs2::FileSystem
       v3 = (glf::TlsNode::Self **)v26;
     }
   }
-  savedTlsList[0] = (uint32_t)(uintptr_t)(savedTlsList); // G4_PTR32
-  savedTlsList[1] = (uint32_t)(uintptr_t)(savedTlsList); // G4_PTR32
+  savedTlsList[0] = savedTlsList;
+  savedTlsList[1] = savedTlsList;
   *((uint32_t *)v24 + 28) = (uint32_t)(uintptr_t)(v25);
   *((uint32_t *)v24 + 29) = (uint32_t)(uintptr_t)(v25);
   Value = glf::TlsNode::GetValue((glf::fs2::FileSystem::Self *)((char *)v24 + 124), true);
@@ -3220,7 +3220,7 @@ glf::fs2::FileSystem::Self * glf::fs2::FileSystem::IndexAll(glf::fs2::FileSystem
   v8 = glf::TlsNode::GetValue((glf::fs2::FileSystem::Self *)((char *)v24 + 124), true);
   sub_1901820(savedTlsList, v8);
   v9 = (glf::TlsNode::Self **)savedTlsList[0];
-  if ( (uint32_t *)savedTlsList[0] != savedTlsList )
+  if ( (void **)savedTlsList[0] != savedTlsList )
   {
     while ( 1 )
     {

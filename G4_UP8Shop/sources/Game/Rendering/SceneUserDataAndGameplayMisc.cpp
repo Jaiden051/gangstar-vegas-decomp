@@ -172,10 +172,10 @@ DistrictManager::District::District(int32_t id)
 
     const uint32_t tier = m_field0C;
     const int rowOff = 40 * m_id;
-    const uintptr_t rowPtr = static_cast<uintptr_t>(dword_20D9750 + rowOff); // G4_PTR32
+    const uint8_t *rowPtr = dword_20D9750 + rowOff;
     if (tier <= 3u)
     {
-        const int idx = *reinterpret_cast<int *>(rowPtr + 16);
+        const int idx = *reinterpret_cast<const int *>(rowPtr + 16);
         if (idx >= 0 && static_cast<uint32_t>(idx) < static_cast<uint32_t>(dword_20D96C0))
         {
             uint32_t *entry = reinterpret_cast<uint32_t *>(dword_20D96B0 + 44 * idx);
@@ -194,7 +194,7 @@ DistrictManager::District::District(int32_t id)
             }
         }
     }
-    const int nameIdx = *reinterpret_cast<int *>(rowPtr + 32);
+    const int nameIdx = *reinterpret_cast<const int *>(rowPtr + 32);
     m_field14 = *reinterpret_cast<uint32_t *>(dword_20D9630 + 16 * nameIdx + 8);
 }
 

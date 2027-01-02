@@ -704,7 +704,7 @@ void CStreamingRegistererItem::operator delete(void *p) noexcept {
     if (byte_20D6CFC == 0u) {
         byte_20D6CFC = 1u;
         g4_w30_SpinLock_Construct(&unk_20D6D00);
-        dword_20D6D04 = 0u;
+        dword_20D6D04 = nullptr;
         dword_20D6D08 = 0u;
         dword_20D6D0C = 0u;
         dword_20D6D10 = 16u;
@@ -713,8 +713,8 @@ void CStreamingRegistererItem::operator delete(void *p) noexcept {
         dword_20D6D1C = 0u;
     }
     g4r_c80160(&unk_20D6D00);
-    *slot = dword_20D6D04;
-    dword_20D6D04 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(slot)); // G4_PTR32
+    *reinterpret_cast<void **>(slot) = dword_20D6D04;
+    dword_20D6D04 = slot;
     g4_w30_SpinLock_Unlock(&unk_20D6D00);
 }
 CStreamingRegistererItem::~CStreamingRegistererItem() = default;

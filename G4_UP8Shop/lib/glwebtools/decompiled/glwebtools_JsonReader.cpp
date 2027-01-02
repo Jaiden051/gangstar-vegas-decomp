@@ -892,7 +892,7 @@ glwebtools::JsonReader::Iterator::Self * glwebtools::JsonReader::Iterator::opMul
 // Function: glwebtools::JsonReader::opIndex  (binary VA: 0x13e0ff0)
 // Original: glwebtools::JsonReader::operator[]
 // ----------------------------------------------------------------------------
-glwebtools::JsonReader::Self * glwebtools::JsonReader::opIndex(glwebtools::JsonReader::Self *self, glwebtools::Json::Value::Self *a2, unsigned int a3)
+glwebtools::JsonReader::Self * glwebtools::JsonReader::opIndex(glwebtools::JsonReader::Self *self, const glwebtools::Json::Value::Self *a2, unsigned int a3)
 {
   const glwebtools::Json::Value::Self *v3;
 
@@ -900,7 +900,7 @@ glwebtools::JsonReader::Self * glwebtools::JsonReader::opIndex(glwebtools::JsonR
     && (uint8_t)glwebtools::JsonReader::isArray(a2) != 0
     && (uint8_t)glwebtools::Json::Value::isValidIndex(a2, a3) != 0 )
   {
-    v3 = (const glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex((const glwebtools::Json::Value::Self *)a2, a3);
+    v3 = (const glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(a2, a3);
     glwebtools::JsonReader::Construct(self, v3);
   }
   else
@@ -914,7 +914,7 @@ glwebtools::JsonReader::Self * glwebtools::JsonReader::opIndex(glwebtools::JsonR
 // Function: glwebtools::JsonReader::opIndex  (binary VA: 0x13e1090)
 // Original: glwebtools::JsonReader::operator[]
 // ----------------------------------------------------------------------------
-glwebtools::JsonReader::Self * glwebtools::JsonReader::opIndex(glwebtools::JsonReader::Self *a1, glwebtools::Json::Value::Self *a2, int a3)
+glwebtools::JsonReader::Self * glwebtools::JsonReader::opIndex(glwebtools::JsonReader::Self *a1, const glwebtools::Json::Value::Self *a2, const char **a3)
 {
   const glwebtools::Json::Value::Self *v3;
 
@@ -922,7 +922,7 @@ glwebtools::JsonReader::Self * glwebtools::JsonReader::opIndex(glwebtools::JsonR
     && (uint8_t)glwebtools::JsonReader::isObject(a2) != 0
     && (uint8_t)glwebtools::Json::Value::isMember(a2, a3) != 0 )
   {
-    v3 = (const glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex((const glwebtools::Json::Value::Self *)a2, (const char **)(uintptr_t)a3);
+    v3 = (const glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(a2, a3);
     glwebtools::JsonReader::Construct(a1, v3);
   }
   else
@@ -936,7 +936,7 @@ glwebtools::JsonReader::Self * glwebtools::JsonReader::opIndex(glwebtools::JsonR
 // Function: glwebtools::JsonReader::opIndex  (binary VA: 0x13e1130)
 // Original: glwebtools::JsonReader::operator[]
 // ----------------------------------------------------------------------------
-glwebtools::JsonReader::Self * glwebtools::JsonReader::opIndex(glwebtools::JsonReader::Self *self, glwebtools::Json::Value::Self *a2, char *a3)
+glwebtools::JsonReader::Self * glwebtools::JsonReader::opIndex(glwebtools::JsonReader::Self *self, const glwebtools::Json::Value::Self *a2, const char *a3)
 {
   const glwebtools::Json::Value::Self *v3;
 
@@ -945,7 +945,7 @@ glwebtools::JsonReader::Self * glwebtools::JsonReader::opIndex(glwebtools::JsonR
     && (uint8_t)glwebtools::JsonReader::isObject(a2) != 0
     && (uint8_t)glwebtools::Json::Value::isMember(a2, a3) != 0 )
   {
-    v3 = (const glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex((const glwebtools::Json::Value::Self *)a2, (const char *)a3);
+    v3 = (const glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(a2, a3);
     glwebtools::JsonReader::Construct(self, v3);
   }
   else

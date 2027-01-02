@@ -652,7 +652,7 @@ gaia::Self * gaia::ParseApplistJsonFile(gaia::Self *self)
   if ( sub_190AC60(v46) == 0 )
     sub_1911530((char *)&v44 + *(uint32_t *)(v44 - 12), *(int *)((char *)&v44 + *(uint32_t *)(v44 - 12) + 20) | 4);
   if ( v2 != 0 )
-    Json::Value::Construct(self, (const Json::Value::Self *)v31);
+    Json::Value::Construct((Json::Value::Self *)self, (const Json::Value::Self *)v31);
   else
     Json::Value::Construct((int)(uintptr_t)(self), nullptr);
   v3 = (void *)(v43 - 12);

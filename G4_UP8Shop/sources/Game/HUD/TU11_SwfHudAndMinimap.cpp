@@ -7664,7 +7664,7 @@ int sub_804B50(int a1)
   int result;
   int v3;
   unsigned int v4;
-  int v5;
+  uint8_t *v5;
   float v6; // xmm1_4
 
   v1 = dword_20D9F40;
@@ -8255,7 +8255,7 @@ int * sub_8054D0(int a1, int a2, unsigned int a3)
   int v13;
   int v14;
   int v15;
-  int v16;
+  uint8_t *v16;
   float v17; // xmm1_4
   float v18; // xmm0_4
   int v19;
@@ -8271,10 +8271,10 @@ int * sub_8054D0(int a1, int a2, unsigned int a3)
   int *v29;
   int *v30;
   int v31;
-  int v32;
-  int v33;
-  int v34;
-  int v35;
+  uint8_t *v32;
+  uint8_t *v33;
+  uint8_t *v34;
+  uint8_t *v35;
   char v36; // si
   int v37;
   int v38;
@@ -8289,7 +8289,7 @@ int * sub_8054D0(int a1, int a2, unsigned int a3)
   typedef int *_g4_t_v47;
   typedef char _g4_t_v48;
   typedef int *_g4_t_v49;
-  typedef int _g4_t_v50;
+  typedef uint8_t *_g4_t_v50;
   typedef unsigned int _g4_t_v51;
   typedef int _g4_t_v52;
   typedef uint32_t _g4_t_v53[3];
@@ -9028,7 +9028,8 @@ int sub_807250(uint32_t *a1, unsigned int a2, char a3)
   int v4;
   int v5;
   int v6;
-  int v7;
+  uint8_t *v7;
+  uint8_t *row;
   int v8;
   float v9; // xmm1_4
   float v10; // xmm0_4
@@ -9056,28 +9057,28 @@ int sub_807250(uint32_t *a1, unsigned int a2, char a3)
             switch ( *(uint32_t *)(v3 + 4) )
             {
               case 1:
-                v3 = v7 + 36 * *(uint32_t *)v11;
-                v9 = *(float *)(v3 + 12);
+                row = v7 + 36 * *(uint32_t *)v11;
+                v9 = *(float *)(row + 12);
                 *(float *)(v11 + 8) = v9;
-                v10 = (float)(*(float *)(v3 + 16) - v9) * 0.01f;
+                v10 = (float)(*(float *)(row + 16) - v9) * 0.01f;
                 break;
               case 2:
-                v3 = v7 + 36 * *(uint32_t *)v11;
-                v9 = *(float *)(v3 + 16);
+                row = v7 + 36 * *(uint32_t *)v11;
+                v9 = *(float *)(row + 16);
                 *(float *)(v11 + 8) = v9;
-                v10 = (float)(*(float *)(v3 + 20) - v9) * 0.01f;
+                v10 = (float)(*(float *)(row + 20) - v9) * 0.01f;
                 break;
               case 3:
-                v3 = v7 + 36 * *(uint32_t *)v11;
-                v9 = *(float *)(v3 + 20);
+                row = v7 + 36 * *(uint32_t *)v11;
+                v9 = *(float *)(row + 20);
                 *(float *)(v11 + 8) = v9;
-                v10 = (float)(*(float *)(v3 + 24) - v9) * 0.01f;
+                v10 = (float)(*(float *)(row + 24) - v9) * 0.01f;
                 break;
               case 4:
-                v3 = v7 + 36 * *(uint32_t *)v11;
-                v9 = *(float *)(v3 + 24);
+                row = v7 + 36 * *(uint32_t *)v11;
+                v9 = *(float *)(row + 24);
                 *(float *)(v11 + 8) = v9;
-                v10 = (float)(*(float *)(v3 + 28) - v9) * 0.01f;
+                v10 = (float)(*(float *)(row + 28) - v9) * 0.01f;
                 break;
               case 5:
                 v10 = 0.0;
@@ -9085,10 +9086,10 @@ int sub_807250(uint32_t *a1, unsigned int a2, char a3)
                 v9 = *(float *)(v7 + 36 * *(uint32_t *)v11 + 28);
                 break;
               default:
-                v3 = v7 + 36 * *(uint32_t *)v11;
-                v9 = *(float *)(v3 + 8);
+                row = v7 + 36 * *(uint32_t *)v11;
+                v9 = *(float *)(row + 8);
                 *(float *)(v11 + 8) = v9;
-                v10 = (float)(*(float *)(v3 + 12) - v9) * 0.01f;
+                v10 = (float)(*(float *)(row + 12) - v9) * 0.01f;
                 break;
             }
             *(float *)(v11 + 12) = v10;
@@ -9116,7 +9117,7 @@ int sub_807250(uint32_t *a1, unsigned int a2, char a3)
 // ----------------------------------------------------------------------------
 int sub_807420(int a1, int a2)
 {
-  int v3;
+  uint8_t *v3;
   float v4; // xmm1_4
 
   *(uint32_t *)a1 = a2;
@@ -9144,14 +9145,14 @@ void nullsub_273()
 // ----------------------------------------------------------------------------
 int sub_807490(int a1)
 {
-  int result;
+  uint8_t *result;
   float v2; // xmm1_4
 
   result = dword_20D9F30 + 36 * *(uint32_t *)a1;
   v2 = *(float *)(result + 8);
   *(float *)(a1 + 8) = 0.01f * v2;
   *(float *)(a1 + 12) = *(float *)(result + 12) - v2;
-  return result;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(result));
 }
 
 // ----------------------------------------------------------------------------
@@ -9180,13 +9181,13 @@ int sub_807560(int a1)
 {
   int result;
   int v2;
-  int v3;
+  uint8_t *v3;
   float v4; // xmm1_4
   float v5; // xmm0_4
-  int v6;
-  int v7;
-  int v8;
-  int v9;
+  uint8_t *v6;
+  uint8_t *v7;
+  uint8_t *v8;
+  uint8_t *v9;
 
   result = 0;
   v2 = *(uint32_t *)(a1 + 4);
@@ -9243,20 +9244,20 @@ int sub_807560(int a1)
 int sub_8076E0(int a1)
 {
   int result;
-  int v2;
+  uint8_t *v2;
   float v3; // xmm1_4
   float v4; // xmm0_4
   float v5; // xmm1_4
-  int v6;
+  uint8_t *v6;
   float v7; // xmm1_4
   float v8; // xmm0_4
-  int v9;
+  uint8_t *v9;
   float v10; // xmm1_4
   float v11; // xmm0_4
-  int v12;
+  uint8_t *v12;
   float v13; // xmm1_4
   float v14; // xmm0_4
-  int v15;
+  uint8_t *v15;
   float v16; // xmm1_4
   float v17; // xmm0_4
 
@@ -14083,7 +14084,7 @@ int sub_815380(uint32_t *a1)
   int v2;
   unsigned int v3;
   int v4;
-  int v5;
+  uint8_t *v5;
   float v6; // xmm1_4
 
   v1 = dword_20D9F40;
@@ -14127,7 +14128,7 @@ int sub_815440(uint32_t *a1)
   int v7;
   unsigned int v8;
   int v9;
-  int v10;
+  uint8_t *v10;
   float v11; // xmm1_4
   unsigned int v13;
 

@@ -2878,7 +2878,7 @@ void sub_77DC10(void *a1)
 int sub_77DC50(uint32_t *a1)
 {
   int v2;
-  int v3;
+  uint8_t *v3;
   int v4;
   int result;
   int v6;
@@ -8449,7 +8449,7 @@ int sub_786770(int a1)
 int sub_7867A0(uint32_t *a1, char a2)
 {
   int v2;
-  int v3;
+  uint8_t *v3;
   int v4;
   int result;
   int v6;
@@ -8854,11 +8854,11 @@ int sub_786E70(uint32_t *a1, Json::Value::Self *a2)
           g4_std::string::append_str((char *)&v19 + 1, v20);
           g4_std::string::Destroy(v20);
           v7 = (Json::Value::Self *)Json::Value::opIndex(a2, (char *)"RefillCostInDiamonds");
-          v8 = (Json::Value::Self *)Json::Value::opIndex(v7, v6 - 1);
+          v8 = (Json::Value::Self *)Json::Value::opIndex((const Json::Value::Self *)v7, (unsigned int)(v6 - 1));
           if ( (uint8_t)Json::Value::isMember(v8, (char **)((uintptr_t)(&v19) + 1)) != 0 )
           {
             v9 = (Json::Value::Self *)Json::Value::opIndex(a2, (char *)"RefillCostInDiamonds");
-            v10 = (Json::Value::Self *)Json::Value::opIndex(v9, v6 - 1);
+            v10 = (Json::Value::Self *)Json::Value::opIndex((const Json::Value::Self *)v9, (unsigned int)(v6 - 1));
             v11 = (Json::Value::Self *)Json::Value::opIndex(v10, (const char **)((uintptr_t)(&v19) + 1));
             v12 = Json::Value::asInt(v11);
             v21[0] = v12;
@@ -22348,7 +22348,7 @@ int sub_7A4D30(uint32_t *a1)
   int *v1;
   unsigned int v2;
   int v3;
-  int v4;
+  uint8_t *v4;
   int v5;
   uint32_t *v6;
   int v7;
@@ -22714,7 +22714,7 @@ int sub_7A5480(uint32_t *a1)
   int v13;
   int *v14;
   int v16;
-  int v17;
+  uint8_t *v17;
   uint32_t *v18;
 
   if ( *(uint8_t *)(dword_20D9B50 + 5) != 0 )

@@ -295,13 +295,13 @@ void hkpSingleBodyConstraintViewer::Destroy_ea184b9d0(hkpSingleBodyConstraintVie
 uint8_t * hkpSingleBodyConstraintViewer::pickObject(uint8_t *sret, hkpSingleBodyConstraintViewer::Self *self, uint64_t id, const hkVector4f::Self *worldPos)
 {
   (void)worldPos;
-  uint32_t v3 = (uint32_t)id;
-  int v5;
+  uintptr_t v3 = static_cast<uintptr_t>(id);
+  uint8_t *v5;
 
   if ( (v3 & 3u) == 3u )
   {
-    v3 &= 0xFFFFFFFCu;
-    if ( *(uint8_t *)(uintptr_t)(v3 + 24) != 1 )
+    v3 &= ~static_cast<uintptr_t>(3);
+    if ( *reinterpret_cast<uint8_t *>(v3 + 24) != 1 )
     {
       *sret = 1;
       return sret;
@@ -312,19 +312,19 @@ uint8_t * hkpSingleBodyConstraintViewer::pickObject(uint8_t *sret, hkpSingleBody
     *sret = 0;
     return sret;
   }
-  else if ( *(uint8_t *)(uintptr_t)(v3 + 24) != 1 )
+  else if ( *reinterpret_cast<uint8_t *>(v3 + 24) != 1 )
   {
     *sret = 1;
     return sret;
   }
 
-  v5 = (int)(v3 + *(int8_t *)(uintptr_t)(v3 + 16));
-  if ( v5 != 0 && *(uint32_t *)((char *)self + 52) != (uint32_t)v5 )
+  v5 = reinterpret_cast<uint8_t *>(v3) + *reinterpret_cast<int8_t *>(v3 + 16);
+  if ( v5 != nullptr && *reinterpret_cast<uint8_t **>(reinterpret_cast<char *>(self) + 52) != v5 )
   {
     hkpSingleBodyConstraintViewer::releaseObject(self);
-    *(uint32_t *)((char *)self + 52) = (uint32_t)v5;
-    *(uint32_t *)((char *)self + 48) = *(uint32_t *)(uintptr_t)(v5 + 8);
-    hkpEntity::addEntityListener(v5, (int)(uintptr_t)((char *)self + 44)); // G4_PTR32
+    *reinterpret_cast<uint8_t **>(reinterpret_cast<char *>(self) + 52) = v5;
+    *reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(self) + 48) = *reinterpret_cast<uint32_t *>(v5 + 8);
+    hkpEntity::addEntityListener(v5, reinterpret_cast<char *>(self) + 44);
   }
   *sret = 1;
   return sret;

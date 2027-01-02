@@ -622,42 +622,42 @@ int sub_AA47E0(int a1, Json::Value::Self *a2, int a3)
   v49 = a3 + 8;
   while ( v54 < Json::Value::size(v3) )
   {
-    v61 = (Json::Value::Self *)Json::Value::opIndex(v60, v54);
+    v61 = (Json::Value::Self *)Json::Value::opIndex((const Json::Value::Self *)v60, (unsigned int)v54);
     v4 = (Json::Value::Self *)Json::Value::opIndex(v61, "children");
     v62 = v4;
     for ( i = 0; i < Json::Value::size(v4); ++i )
     {
-      v63 = (Json::Value::Self *)Json::Value::opIndex(v62, i);
+      v63 = (Json::Value::Self *)Json::Value::opIndex((const Json::Value::Self *)v62, (unsigned int)i);
       v5 = (Json::Value::Self *)Json::Value::opIndex(v63, "children");
       v64 = v5;
       for ( j = 0; j < Json::Value::size(v5); ++j )
       {
-        v65 = (Json::Value::Self *)Json::Value::opIndex(v64, j);
+        v65 = (Json::Value::Self *)Json::Value::opIndex((const Json::Value::Self *)v64, (unsigned int)j);
         v6 = (Json::Value::Self *)Json::Value::opIndex(v65, "children");
         v66 = v6;
         for ( k = 0; k < Json::Value::size(v6); ++k )
         {
-          v67 = (Json::Value::Self *)Json::Value::opIndex(v66, k);
+          v67 = (Json::Value::Self *)Json::Value::opIndex((const Json::Value::Self *)v66, (unsigned int)k);
           v68 = (Json::Value::Self *)Json::Value::opIndex(v67, "children");
           for ( m = 0; m < Json::Value::size(v68); ++m )
           {
-            v69 = (Json::Value::Self *)Json::Value::opIndex(v68, m);
+            v69 = (Json::Value::Self *)Json::Value::opIndex((const Json::Value::Self *)v68, (unsigned int)m);
             v70 = (Json::Value::Self *)Json::Value::opIndex(v69, "children");
             for ( n = 0; n < Json::Value::size(v70); ++n )
             {
-              v71 = (Json::Value::Self *)Json::Value::opIndex(v70, n);
+              v71 = (Json::Value::Self *)Json::Value::opIndex((const Json::Value::Self *)v70, (unsigned int)n);
               v53 = (Json::Value::Self *)Json::Value::opIndex(v71, "children");
               for ( ii = 0; ii < Json::Value::size(v53); ++ii )
               {
-                v52 = (Json::Value::Self *)Json::Value::opIndex(v53, ii);
+                v52 = (Json::Value::Self *)Json::Value::opIndex((const Json::Value::Self *)v53, (unsigned int)ii);
                 v50 = (Json::Value::Self *)Json::Value::opIndex(v52, "children");
                 for ( jj = 0; jj < Json::Value::size(v50); ++jj )
                 {
-                  v48 = (Json::Value::Self *)Json::Value::opIndex(v50, jj);
+                  v48 = (Json::Value::Self *)Json::Value::opIndex((const Json::Value::Self *)v50, (unsigned int)jj);
                   v7 = (Json::Value::Self *)Json::Value::opIndex(v48, "children");
                   for ( kk = 0; kk < Json::Value::size(v7); ++kk )
                   {
-                    v9 = (Json::Value::Self *)Json::Value::opIndex(v7, kk);
+                    v9 = (Json::Value::Self *)Json::Value::opIndex((const Json::Value::Self *)v7, (unsigned int)kk);
                     sub_AA47E0(a1, v9, a3);
                   }
                   v10 = (Json::Value::Self *)Json::Value::opIndex(v48, "name");

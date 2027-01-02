@@ -4233,15 +4233,14 @@ unsigned int hkConvexListAgent3::invalidateTim(int a1, unsigned int a2, uint32_t
 // Function: hkConvexListAgent3::warpTime  (binary VA: 0x17097a0)
 // Original: hkConvexListAgent3::warpTime
 // ----------------------------------------------------------------------------
-unsigned int hkConvexListAgent3::warpTime(void *entry, void *agentData, float oldTime, float newTime, const void *input)
+void hkConvexListAgent3::warpTime(void *entry, void *agentData, float oldTime, float newTime, const void *input)
 {
   (void)entry;
   if ( (*((uint8_t *)agentData + 11) & 0x20) == 0 )
-    return hkAgent1nMachine_WarpTime(
+    hkAgent1nMachine_WarpTime(
       (uint32_t **)((char *)agentData + 16),
       (int64_t)g4_pack64(oldTime, newTime),
       (uint32_t *)const_cast<void *>(input));
-  return (unsigned int)(uintptr_t)agentData; // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------

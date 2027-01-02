@@ -1593,7 +1593,7 @@ uint32_t * sub_CD1BF0(int a1, uint32_t *a2)
 // Function: sub_CD1CF0  (binary VA: 0xcd1cf0)
 // Original: sub_CD1CF0
 // ----------------------------------------------------------------------------
-unsigned int sub_CD1CF0(int a1, int a2, int a3, int a4, int a5)
+unsigned int sub_CD1CF0(const uint8_t *a1, int a2, int a3, int a4, int a5)
 {
   unsigned int result;
   unsigned int v6;
@@ -1809,7 +1809,7 @@ unsigned int sub_CD1CF0(int a1, int a2, int a3, int a4, int a5)
         v122 = v13;
         v15 = 1;
         v16 = 0;
-        curBlocks[0] = (unsigned int *)(uintptr_t)(a1 + 8 * v14); // G4_PTR32
+        curBlocks[0] = reinterpret_cast<unsigned int *>(const_cast<uint8_t *>(a1 + 8 * v14));
         v17 = 1;
         v18 = 0;
         do
@@ -1826,7 +1826,7 @@ unsigned int sub_CD1CF0(int a1, int a2, int a3, int a4, int a5)
         }
         while ( v128 > v17 );
         v20 = 1;
-        curBlocks[1] = (unsigned int *)(uintptr_t)(a1 + 8 * (v18 | (v122 >> ((v16) & 31) << (((2 * v16)) & 31)))); // G4_PTR32
+        curBlocks[1] = reinterpret_cast<unsigned int *>(const_cast<uint8_t *>(a1 + 8 * (v18 | (v122 >> ((v16) & 31) << (((2 * v16)) & 31)))));
         v21 = (v78 & v87) / v89;
         if ( v82 >= v83 )
           v21 = v66 & (v114 + 1);
@@ -1854,7 +1854,7 @@ unsigned int sub_CD1CF0(int a1, int a2, int a3, int a4, int a5)
         v130 = v26;
         v28 = 1;
         v29 = 0;
-        curBlocks[2] = (unsigned int *)(uintptr_t)(a1 + 8 * v27); // G4_PTR32
+        curBlocks[2] = reinterpret_cast<unsigned int *>(const_cast<uint8_t *>(a1 + 8 * v27));
         v30 = 1;
         v31 = 0;
         do
@@ -1870,7 +1870,7 @@ unsigned int sub_CD1CF0(int a1, int a2, int a3, int a4, int a5)
           ++v29;
         }
         while ( v128 > v30 );
-        curBlocks[3] = (unsigned int *)(uintptr_t)(a1 + 8 * (v31 | (v130 >> ((v29) & 31) << (((2 * v29)) & 31)))); // G4_PTR32
+        curBlocks[3] = reinterpret_cast<unsigned int *>(const_cast<uint8_t *>(a1 + 8 * (v31 | (v130 >> ((v29) & 31) << (((2 * v29)) & 31)))));
         if ( memcmp(prevBlocks, curBlocks, sizeof(curBlocks)) != 0 )
         {
           v115 = modModes;
@@ -2999,7 +2999,7 @@ void sub_CD6CF0(int a1, glf::Console::Self *a2, __gnuc_va_list __varargs)
   int v7;
   size_t dynLen;
   char *dynBuf = nullptr;
-  uint32_t logEvent[3];
+  struct CLogEventBuf { uint16_t eventType; uint16_t flags; const char *msg; int level; } logEvent;
   char s[1024];
 
   EventMgr = (glf::EventManager::Self *)glf::GetEventMgr();
@@ -3018,14 +3018,14 @@ LABEL_10:
       memset(dynBuf, 0, dynLen);
     vsnprintf(dynBuf, dynLen, (const char *)a2, __varargs);
   }
-  glitch::CLogEvent::Construct((glitch::CLogEvent::Self *)logEvent);
+  glitch::CLogEvent::Construct(reinterpret_cast<glitch::CLogEvent::Self *>(&logEvent));
   v5 = dynBuf;
   if ( dynBuf == nullptr )
     v5 = s;
-  logEvent[1] = (uint32_t)(uintptr_t)(v5); // G4_PTR32
-  logEvent[2] = a1;
+  logEvent.msg = v5;
+  logEvent.level = a1;
   v6 = (glf::EventManager::Self *)glf::GetEventMgr();
-  if ( (uint8_t)glf::EventManager::SendEvent(v6, (uint16_t *)logEvent) == 0 )
+  if ( (uint8_t)glf::EventManager::SendEvent(v6, reinterpret_cast<uint16_t *>(&logEvent)) == 0 )
   {
     if ( dynBuf != nullptr )
       opDeleteArray(dynBuf);
@@ -3086,7 +3086,7 @@ glitch::streaming::SGeometricObject::Self * sub_CD96F0(const glitch::streaming::
 // ----------------------------------------------------------------------------
 unsigned int PVRTCDecompress(const void *a1, int a2, int a3, int a4, uint8_t *a5)
 {
-  return sub_CD1CF0((int)(uintptr_t)(a1), a2, a3, a4, (int)(uintptr_t)(a5));
+  return sub_CD1CF0(static_cast<const uint8_t *>(a1), a2, a3, a4, (int)(uintptr_t)(a5));
 }
 
 // ----------------------------------------------------------------------------

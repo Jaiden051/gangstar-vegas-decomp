@@ -19147,11 +19147,11 @@ LABEL_18:
   v67 = v65;
   if ( (uint8_t)glwebtools::JsonReader::IsValid((glwebtools::JsonReader::Self *)v72) != 0
     && (uint8_t)glwebtools::JsonReader::isObject((glwebtools::JsonReader::Self *)v72) != 0
-    && (uint8_t)glwebtools::Json::Value::isMember((glwebtools::Json::Value::Self *)v72, (int)(uintptr_t)(&v66)) != 0 )
+    && (uint8_t)glwebtools::Json::Value::isMember((const glwebtools::Json::Value::Self *)v72, (const char **)(&v66)) != 0 )
   {
     v30 = (const glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(
-                                             (glwebtools::Json::Value::Self *)v72,
-                                             (int)(uintptr_t)(&v66));
+                                             (const glwebtools::Json::Value::Self *)v72,
+                                             (const char **)(&v66));
     glwebtools::JsonReader::Construct((glwebtools::JsonReader::Self *)v73, v30);
     v39 = v67;
     v70 = (int)(uintptr_t)(&unk_213B814);
@@ -19390,10 +19390,10 @@ void sub_576470(gaia::GaiaRequest::Self *a1)
         while ( 1 )
         {
           JSONMessage = (Json::Value::Self *)gaia::BaseJSONServiceResponse::GetJSONMessage(v3);
-          if ( (uint8_t)Json::Value::isMember(JSONMessage, (int)(uintptr_t)(&unk_20D4078)) != 0 )
+          if ( (uint8_t)Json::Value::isMember(JSONMessage, (const char **)(&unk_20D4078)) != 0 )
           {
             g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), "_shared_profile", (int)(uintptr_t)(&v12));
-            isMember = Json::Value::isMember(JSONMessage, (int)(uintptr_t)(&v13));
+            isMember = Json::Value::isMember(JSONMessage, (const char **)(&v13));
             g4_std::string::Destroy(&v13);
             if ( isMember != 0 )
               break;

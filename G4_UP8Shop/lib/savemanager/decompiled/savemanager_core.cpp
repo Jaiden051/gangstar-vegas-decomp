@@ -1432,7 +1432,7 @@ LABEL_22:
     opDelete(ptra);
     goto LABEL_22;
   }
-  glwebtools::Thread::Start(v26);
+  glwebtools::Thread::Start((uint32_t *)v26, 1);
   v6 = 0;
   glwebtools::Mutex::Unlock(v27);
 LABEL_11:

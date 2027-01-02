@@ -467,9 +467,9 @@ unsigned int gaia::UserProfile::GetProfileField(int a1, char **a2, Json::Value::
     v3 = gaia::UserProfile::DecodeData(a1, &v6, (Json::Value::Self *)v7);
     if ( v3 == 0 )
     {
-      if ( Json::Value::isMember((Json::Value::Self *)v7, a2) )
+      if ( Json::Value::isMember((const Json::Value::Self *)v7, (const char **)a2) )
       {
-        v5 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v7, a2);
+        v5 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v7, (char **)a2);
         Json::Value::opAssign(a3, v5);
       }
       else

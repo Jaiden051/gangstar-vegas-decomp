@@ -2577,9 +2577,9 @@ void sub_C09DC0(int a1, Json::Value::Self *a2, std::map<int,int> *a3, int a4)
   int v13;
   uint8_t v14[28];
 
-  if ( (uint8_t)Json::Value::isMember(a2, a4) != 0 )
+  if ( (uint8_t)Json::Value::isMember((const Json::Value::Self *)a2, (const char **)(uintptr_t)a4) != 0 )
   {
-    v4 = (const Json::Value::Self *)Json::Value::opIndex(a2, a4);
+    v4 = (const Json::Value::Self *)Json::Value::opIndex(a2, (char **)(uintptr_t)a4);
     Json::Value::Construct((Json::Value::Self *)v14, v4);
     if ( (uint8_t)Json::Value::isObject((Json::Value::Self *)v14) != 0
       && (uint8_t)Json::Value::isMember((Json::Value::Self *)v14, "bronze") != 0
@@ -2621,7 +2621,7 @@ void sub_C09F40(Json::Value::Self *a1, std::map<int,int> *a2, int a3)
   int v13;
   uint8_t v14[28];
 
-  v4 = (const Json::Value::Self *)Json::Value::opIndex(a1, a3);
+  v4 = (const Json::Value::Self *)(uintptr_t)Json::Value::opIndex(a1, (char **)(uintptr_t)a3);
   Json::Value::Construct((Json::Value::Self *)v14, v4);
   if ( (uint8_t)Json::Value::isObject((Json::Value::Self *)v14) != 0
     && (uint8_t)Json::Value::isMember((Json::Value::Self *)v14, "bronze") != 0

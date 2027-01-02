@@ -135,11 +135,11 @@ AbilityManager::AbilityManager()
             *reinterpret_cast<uint32_t *>(def + 0) = idx;
             *reinterpret_cast<uint32_t *>(def + 8) = 1065353216u;
             *reinterpret_cast<uint32_t *>(def + 4) = 0u;
-            const uintptr_t rowPtr = static_cast<uintptr_t>(dword_20D9F30 + rowOff); // G4_PTR32
+            const uint8_t *rowPtr = dword_20D9F30 + rowOff;
             rowOff += 36;
-            const float val = *reinterpret_cast<float *>(rowPtr + 8);
+            const float val = *reinterpret_cast<const float *>(rowPtr + 8);
             *reinterpret_cast<float *>(def + 8) = 0.01f * val;
-            *reinterpret_cast<float *>(def + 12) = *reinterpret_cast<float *>(rowPtr + 12) - val;
+            *reinterpret_cast<float *>(def + 12) = *reinterpret_cast<const float *>(rowPtr + 12) - val;
             reinterpret_cast<uint8_t **>(m_definitions.m_start)[idx++] = def;
         }
         while (idx < m_definitionCount);

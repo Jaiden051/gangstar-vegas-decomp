@@ -99,12 +99,16 @@ namespace Json {
     int asBool(Json::Value::Self *self);
     char isConvertibleTo(uint8_t *a1, int a2);
     int size(const Json::Value::Self *self);
-    void * opIndex(Json::Value::Self *self, unsigned int a2);
+    void * opIndex(const Json::Value::Self *self, unsigned int a2);
+    void * opIndex(const Json::Value::Self *self, int a2) = delete;
     bool isValidIndex(Json::Value::Self *self, unsigned int a2);
-    void * opIndex(Json::Value::Self *self, const char *a2);
-    void * opIndex(Json::Value::Self *a1, const char **a2);
-    bool isMember(Json::Value::Self *self, const char *a2);
-    bool isMember(Json::Value::Self *a1, char **a2);
+    void * opIndex(const Json::Value::Self *self, const char *a2);
+    void * opIndex(const Json::Value::Self *a1, const char **a2);
+    inline void * opIndex(const Json::Value::Self *self, uintptr_t *a2) { return opIndex(self, reinterpret_cast<const char **>(a2)); }
+    bool isMember(const Json::Value::Self *self, const char *a2);
+    bool isMember(const Json::Value::Self *a1, const char **a2);
+    inline bool isMember(const Json::Value::Self *a1, char **a2) { return isMember(a1, const_cast<const char **>(a2)); }
+    inline bool isMember(const Json::Value::Self *self, uintptr_t *a2) { return isMember(self, reinterpret_cast<const char **>(a2)); }
     bool isNull(Json::Value::Self *self);
     bool opNot(Json::Value::Self *self);
     bool isBool(Json::Value::Self *self);
@@ -139,6 +143,7 @@ namespace Json {
     int opIndex(Json::Value::Self *self, char *a2);
     int opIndex(Json::Value::Self *a1, char **a2);
     int opIndex_ea11a4430(Json::Value::Self *self, unsigned int a2);
+    int opIndex(Json::Value::Self *self, int a2) = delete;
     Json::Value::Self * append(Json::Value::Self *self, const Json::Value::Self *a2);
     Json::Value::Self * removeMember(Json::Value::Self *self, const char *a2, int a3);
     Json::Value::Self * removeMember(Json::Value::Self *a1, char *a2, int *a3);
@@ -214,8 +219,6 @@ namespace Json { namespace Value { namespace CommentInfo {
   struct glwebtools::Json::Value::CommentInfo::Self *CommentInfo( glwebtools::Json::Value::CommentInfo::Self *self);
 } } }
 namespace Json { namespace Value {
-  template <typename A1, typename A2, typename std::enable_if<!std::is_convertible<A1, Json::Value::Self *>::value, int>::type = 0> inline void * opIndex(A1 a1, A2 a2) { return opIndex((Json::Value::Self *)(uintptr_t)a1, (const char *)(uintptr_t)a2); }
-  inline void * opIndex(Json::Value::Self *self, uintptr_t *a2) { return opIndex(self, reinterpret_cast<const char *>(a2)); }
   template <typename A1, typename A2, typename std::enable_if<!std::is_convertible<A1, Json::Value::Self *>::value, int>::type = 0> inline uint32_t * Construct(A1 a1, A2 a2) { return Construct((int)(uintptr_t)a1, (uint32_t *)(uintptr_t)a2); }
 } }
 namespace Json { namespace Value {
@@ -253,7 +256,6 @@ namespace g4_std { namespace deque_Json_Value_849cbf {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, std::deque<Json::Value::Self> *>::value && g4_can_pass<A2, const Json::Value::Self *>::value)), int>::type = 0> inline Json::Value::Self * push_back(A1 a1, A2 a2) { return g4_std::deque_Json_Value_849cbf::push_back(g4_arg_cast<std::deque<Json::Value::Self> *>(a1), g4_arg_cast<const Json::Value::Self *>(a2)); }
 } }
 namespace Json { namespace Value {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Json::Value::Self *>::value && g4_can_pass<A2, const char *>::value) || (g4_can_pass<A1, Json::Value::Self *>::value && g4_can_pass<A2, char **>::value)), int>::type = 0> inline bool isMember(A1 a1, A2 a2) { return Json::Value::isMember(g4_arg_cast<Json::Value::Self *>(a1), g4_arg_cast<const char *>(a2)); }
 } }
 
 namespace Json { namespace Value {

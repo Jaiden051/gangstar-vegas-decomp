@@ -1528,7 +1528,7 @@ glwebtools::Self * iap::Store::Buy(iap::Store::Self *self, char *a2, char *a3)
   if ( v9 == nullptr )
   {
     glwebtools::JsonReader::opIndex((glwebtools::JsonReader::Self *)v20, (glwebtools::Json::Value::Self *)v19, "billing_methods");
-    glwebtools::JsonReader::opIndex((glwebtools::JsonReader::Self *)v21, (glwebtools::Json::Value::Self *)v20, 0);
+    glwebtools::JsonReader::opIndex((glwebtools::JsonReader::Self *)v21, (glwebtools::Json::Value::Self *)v20, 0u);
     v9 = (glwebtools::Self *)glwebtools::JsonReader::read((glwebtools::JsonReader::Self *)v21, (glwebtools::JSONObject::Self *)&jsonObj);
     glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v21);
     glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v20);

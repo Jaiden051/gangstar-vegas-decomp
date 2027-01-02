@@ -4168,7 +4168,7 @@ int Json::Value::size(const Json::Value::Self *self)
 // Function: Json::Value::opIndex  (binary VA: 0x11a28d0)
 // Original: Json::Value::operator[]
 // ----------------------------------------------------------------------------
-void * Json::Value::opIndex(Json::Value::Self *self, unsigned int a2)
+void * Json::Value::opIndex(const Json::Value::Self *self, unsigned int a2)
 {
   int v3;
   int v4;
@@ -4179,8 +4179,6 @@ void * Json::Value::opIndex(Json::Value::Self *self, unsigned int a2)
 
   if ( *((uint8_t *)self + 8) == 0 )
     return &Json::Value::null;
-  if ( *((uint8_t *)self + 8) == 7 && a2 >= 0x10000u )
-    return Json::Value::opIndex(self, (const char **)(uintptr_t)a2);
   Json::Value::CZString::Construct((Json::Value::CZString::Self *)v8, a2);
   v3 = *(uint32_t *)(*(uint32_t *)self + 8);
   v6 = *(uint32_t *)self + 4;
@@ -4232,7 +4230,7 @@ bool Json::Value::isValidIndex(Json::Value::Self *self, unsigned int a2)
 // Function: Json::Value::opIndex  (binary VA: 0x11a2a00)
 // Original: Json::Value::operator[]
 // ----------------------------------------------------------------------------
-void * Json::Value::opIndex(Json::Value::Self *self, const char *a2)
+void * Json::Value::opIndex(const Json::Value::Self *self, const char *a2)
 {
   return (void *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_11a2a00)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
@@ -4241,7 +4239,7 @@ void * Json::Value::opIndex(Json::Value::Self *self, const char *a2)
 // Function: Json::Value::opIndex  (binary VA: 0x11a2b00)
 // Original: Json::Value::operator[]
 // ----------------------------------------------------------------------------
-void * Json::Value::opIndex(Json::Value::Self *a1, const char **a2)
+void * Json::Value::opIndex(const Json::Value::Self *a1, const char **a2)
 {
   return (void *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_11a2b00)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
 }
@@ -4250,7 +4248,7 @@ void * Json::Value::opIndex(Json::Value::Self *a1, const char **a2)
 // Function: Json::Value::isMember  (binary VA: 0x11a2b30)
 // Original: Json::Value::isMember
 // ----------------------------------------------------------------------------
-bool Json::Value::isMember(Json::Value::Self *self, const char *a2)
+bool Json::Value::isMember(const Json::Value::Self *self, const char *a2)
 {
   return (uintptr_t *)(intptr_t)(Json::Value::opIndex(self, (const char *)a2)) != &Json::Value::null;
 }
@@ -4259,7 +4257,7 @@ bool Json::Value::isMember(Json::Value::Self *self, const char *a2)
 // Function: Json::Value::isMember  (binary VA: 0x11a2b70)
 // Original: Json::Value::isMember
 // ----------------------------------------------------------------------------
-bool Json::Value::isMember(Json::Value::Self *a1, char **a2)
+bool Json::Value::isMember(const Json::Value::Self *a1, const char **a2)
 {
   return Json::Value::isMember(a1, *a2);
 }
@@ -5309,7 +5307,7 @@ Json::Value::Self * Json::Value::get_ea11a4160(Json::Value::Self *self, Json::Va
 {
   const Json::Value::Self *v4;
 
-  v4 = (const Json::Value::Self *)Json::Value::opIndex(a2, (unsigned int)(uintptr_t)(a3));
+  v4 = (const Json::Value::Self *)Json::Value::opIndex((const Json::Value::Self *)a2, (unsigned int)(uintptr_t)(a3));
   if ( v4 == (const Json::Value::Self *)&Json::Value::null )
     v4 = a4;
   Json::Value::Construct(self, v4);
@@ -6732,7 +6730,7 @@ void Json::StyledStreamWriter::writeValue(long double a1, Json::StyledStreamWrit
         while ( 1 )
         {
           int quotedName;
-          child = (const Json::Value::Self *)Json::Value::opIndex(a3, (int)(uintptr_t)(it));
+          child = (const Json::Value::Self *)Json::Value::opIndex(a3, it);
           Json::StyledStreamWriter::writeCommentBeforeValue(self, child);
           Json::valueToQuotedString((Json::Self *)&quotedName, *it);
           Json::StyledStreamWriter::writeWithIndent(self, (uint32_t *)(uintptr_t)((int)(uintptr_t)(&quotedName)));
@@ -7072,7 +7070,7 @@ void Json::StyledWriter::writeValue(Json::StyledWriter::Self *self, const Json::
         while ( 1 )
         {
           int quotedName;
-          child = (const Json::Value::Self *)Json::Value::opIndex(a3, (int)(uintptr_t)(it));
+          child = (const Json::Value::Self *)Json::Value::opIndex(a3, it);
           Json::StyledWriter::writeCommentBeforeValue(self, child);
           Json::valueToQuotedString((Json::Self *)&quotedName, *it);
           Json::StyledWriter::writeWithIndent(self, (int)(uintptr_t)(&quotedName));
@@ -7357,7 +7355,7 @@ void Json::GLOTWriter::writeValue(Json::GLOTWriter::Self *self, const Json::Valu
       {
         while ( 1 )
         {
-          const Json::Value::Self *elem = (const Json::Value::Self *)Json::Value::opIndex(a2, idx++);
+          const Json::Value::Self *elem = (const Json::Value::Self *)Json::Value::opIndex((const Json::Value::Self *)a2, (unsigned int)(idx++));
           Json::GLOTWriter::writeValue(self, elem, a3);
           if ( count == idx )
             break;

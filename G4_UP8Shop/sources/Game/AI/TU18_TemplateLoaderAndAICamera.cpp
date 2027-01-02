@@ -25972,9 +25972,9 @@ uint32_t * sub_A463F0(uint32_t *a1, int a2)
       v8 = &unk_20D2580;
     if ( (uint8_t)sub_55F300((int)(uintptr_t)(v8), (Json::Value::Self *)v24) != 0
       && Json::Value::type((Json::Value::Self *)v24) == 7
-      && (uint8_t)Json::Value::isMember((Json::Value::Self *)v24, (int)(uintptr_t)(v21)) != 0 )
+      && (uint8_t)Json::Value::isMember((const Json::Value::Self *)v24, (const char **)v21) != 0 )
     {
-      v9 = (const Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v24, (int)(uintptr_t)(v21));
+      v9 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v24, (char **)v21);
       Json::Value::Construct((Json::Value::Self *)v25, v9);
       v16 = v4;
       v10 = v17;
@@ -25984,12 +25984,12 @@ uint32_t * sub_A463F0(uint32_t *a1, int a2)
         v12 = (const Json::Value::Self *)Json::Value::opIndex_ea11a4430((Json::Value::Self *)v25, i);
         Json::Value::Construct((Json::Value::Self *)v26, v12);
         v13 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v26, (char *)("lang_id"));
-        if ( v10 == Json::Value::asInt(v13) && (uint8_t)Json::Value::isMember((Json::Value::Self *)v26, (int)(uintptr_t)(v20)) != 0 )
+        if ( v10 == Json::Value::asInt(v13) && (uint8_t)Json::Value::isMember((const Json::Value::Self *)v26, (const char **)v20) != 0 )
         {
           v4 = v16;
           v2 = v18;
 
-          Json::Value::asString((Json::Value::Self *)v23, (int)(uintptr_t)(Json::Value::opIndex_ea11a4430((Json::Value::Self *)v26, (int)(uintptr_t)(v20))));
+          Json::Value::asString((Json::Value::Self *)v23, (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v26, (char **)v20)));
           g4_std::string::assign_str(v22, v23);
           g4_std::string::Destroy(v23);
           Json::Value::Destroy((Json::Value::Self *)v26);

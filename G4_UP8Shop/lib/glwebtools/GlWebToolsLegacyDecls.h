@@ -73,7 +73,7 @@ namespace glwebtools {
     bool IsWaiting(glwebtools::JobRunner::Self *self);
     bool IsRunning(glwebtools::JobRunner::Self *self);
     bool IsEnding(glwebtools::JobRunner::Self *self);
-    int Start(uint32_t *a1);
+    int Start(uint32_t *a1, int a2);
     int Join(glwebtools::JobRunner::Self *self);
     void Destroy(glwebtools::JobRunner::Self *self);
     int Update(glwebtools::JobRunner::Self *self, uint64_t a2);
@@ -142,12 +142,17 @@ namespace glwebtools {
       char isConvertibleTo(uint8_t *a1, int a2);
       int size(glwebtools::Json::Value::Self *self);
       void * opIndex(const glwebtools::Json::Value::Self *self, unsigned int a2);
+      void * opIndex(const glwebtools::Json::Value::Self *self, int a2) = delete;
       bool isValidIndex(glwebtools::Json::Value::Self *self, unsigned int a2);
       void * opIndex(const glwebtools::Json::Value::Self *self, const char *a2);
       void * opIndex(const glwebtools::Json::Value::Self *a1, const char **a2);
       inline void * opIndex(const glwebtools::JsonReader::Self *a1, const char **a2) { return opIndex(reinterpret_cast<const glwebtools::Json::Value::Self *>(a1), a2); }
-      bool isMember(glwebtools::Json::Value::Self *self, char *a2);
-      bool isMember(glwebtools::Json::Value::Self *a1, char **a2);
+      bool isMember(const glwebtools::Json::Value::Self *self, const char *a2);
+      bool isMember(const glwebtools::Json::Value::Self *a1, const char **a2);
+      inline bool isMember(const glwebtools::Json::Value::Self *a1, char **a2) { return isMember(a1, const_cast<const char **>(a2)); }
+      inline bool isMember(const glwebtools::JsonReader::Self *a1, const char *a2) { return isMember(reinterpret_cast<const glwebtools::Json::Value::Self *>(a1), a2); }
+      inline bool isMember(const glwebtools::JsonReader::Self *a1, const char **a2) { return isMember(reinterpret_cast<const glwebtools::Json::Value::Self *>(a1), a2); }
+      inline bool isMember(const glwebtools::JsonReader::Self *a1, char **a2) { return isMember(reinterpret_cast<const glwebtools::Json::Value::Self *>(a1), const_cast<const char **>(a2)); }
       bool isNull(glwebtools::Json::Value::Self *self);
       bool opNot(glwebtools::Json::Value::Self *self);
       bool isBool(glwebtools::Json::Value::Self *self);
@@ -187,6 +192,7 @@ namespace glwebtools {
       int opIndex(glwebtools::Json::Value::Self *self, char *a2);
       int opIndex(glwebtools::Json::Value::Self *a1, char **a2);
       int opIndex_ea13fa890(glwebtools::Json::Value::Self *self, unsigned int a2);
+      int opIndex(glwebtools::Json::Value::Self *self, int a2) = delete;
       glwebtools::Json::Value::Self * append(glwebtools::Json::Value::Self *self, const glwebtools::Json::Value::Self *a2);
       glwebtools::Json::Value::Self * removeMember(glwebtools::Json::Value::Self *self, const char *a2, int a3);
       glwebtools::Json::Value::Self * removeMember(glwebtools::Json::Value::Self *a1, char *a2, int *a3);
@@ -202,9 +208,14 @@ namespace glwebtools {
     unsigned int Construct(glwebtools::Json::Value::Self *a1, int a2);
     int read(glwebtools::Json::Value::Self *a1, int a2);
     glwebtools::JsonReader::Self * Construct(glwebtools::JsonReader::Self *self, const glwebtools::Json::Value::Self *a2);
-    glwebtools::JsonReader::Self * opIndex(glwebtools::JsonReader::Self *self, glwebtools::Json::Value::Self *a2, unsigned int a3);
-    glwebtools::JsonReader::Self * opIndex(glwebtools::JsonReader::Self *a1, glwebtools::Json::Value::Self *a2, int a3);
-    glwebtools::JsonReader::Self * opIndex(glwebtools::JsonReader::Self *self, glwebtools::Json::Value::Self *a2, char *a3);
+    glwebtools::JsonReader::Self * opIndex(glwebtools::JsonReader::Self *self, const glwebtools::Json::Value::Self *a2, unsigned int a3);
+    glwebtools::JsonReader::Self * opIndex(glwebtools::JsonReader::Self *a1, const glwebtools::Json::Value::Self *a2, const char **a3);
+    glwebtools::JsonReader::Self * opIndex(glwebtools::JsonReader::Self *self, const glwebtools::Json::Value::Self *a2, const char *a3);
+    inline glwebtools::JsonReader::Self * opIndex(glwebtools::JsonReader::Self *self, const glwebtools::JsonReader::Self *a2, unsigned int a3) { return opIndex(self, reinterpret_cast<const glwebtools::Json::Value::Self *>(a2), a3); }
+    inline glwebtools::JsonReader::Self * opIndex(glwebtools::JsonReader::Self *self, const glwebtools::JsonReader::Self *a2, const char **a3) { return opIndex(self, reinterpret_cast<const glwebtools::Json::Value::Self *>(a2), a3); }
+    inline glwebtools::JsonReader::Self * opIndex(glwebtools::JsonReader::Self *self, const glwebtools::JsonReader::Self *a2, const char *a3) { return opIndex(self, reinterpret_cast<const glwebtools::Json::Value::Self *>(a2), a3); }
+    glwebtools::JsonReader::Self * opIndex(glwebtools::JsonReader::Self *self, const glwebtools::Json::Value::Self *a2, int a3) = delete;
+    glwebtools::JsonReader::Self * opIndex(glwebtools::JsonReader::Self *self, const glwebtools::JsonReader::Self *a2, int a3) = delete;
     int ToString(glwebtools::Json::Value::Self *a1, int a2);
   } // namespace JsonReader
   namespace JsonWriter {
@@ -266,7 +277,6 @@ namespace glwebtools { namespace ThreadPool { namespace CreationSettings {
 } } }
 namespace glwebtools { namespace Json { namespace Value {
   template <typename A1, typename std::enable_if<!std::is_convertible<A1, glwebtools::Json::Value::Self *>::value && !std::is_same<A1, int>::value, int>::type = 0> inline glwebtools::Json::Value::Self * Construct(A1 a1, unsigned int a2) { return Construct((glwebtools::Json::Value::Self *)(uintptr_t)a1, a2); }
-  template <typename A1, typename A2> inline bool isMember(A1 a1, A2 a2) { return isMember((glwebtools::Json::Value::Self *)(uintptr_t)a1, (char *)(uintptr_t)a2); }
 } } }
 namespace glwebtools { namespace Json { namespace Value {
   glwebtools::Json::Value::Self * Construct(glwebtools::Json::Value::Self *self, int a2);
@@ -323,7 +333,6 @@ namespace glwebtools {
 } // namespace glwebtools
 namespace glwebtools { namespace JobRunner {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::JobRunner::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { glwebtools::JobRunner::Destroy(g4_arg_cast<glwebtools::JobRunner::Self *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline int Start(A1 a1) { return glwebtools::JobRunner::Start(g4_arg_cast<uint32_t *>(a1)); }
 } }
 namespace glwebtools {
   namespace Json {
@@ -342,7 +351,6 @@ namespace glwebtools { namespace Json { namespace Value {
 } } }
 namespace glwebtools {
   namespace JsonReader {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glwebtools::JsonReader::Self *>::value && g4_can_pass<A2, glwebtools::Json::Value::Self *>::value && g4_can_pass<A3, char *>::value) || (g4_can_pass<A1, glwebtools::JsonReader::Self *>::value && g4_can_pass<A2, glwebtools::Json::Value::Self *>::value && g4_can_pass<A3, unsigned int>::value) || (g4_can_pass<A1, glwebtools::JsonReader::Self *>::value && g4_can_pass<A2, glwebtools::Json::Value::Self *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline glwebtools::JsonReader::Self * opIndex(A1 a1, A2 a2, A3 a3) { return glwebtools::JsonReader::opIndex(g4_arg_cast<glwebtools::JsonReader::Self *>(a1), g4_arg_cast<glwebtools::Json::Value::Self *>(a2), g4_arg_cast<char *>(a3)); }
   } // namespace JsonReader
 } // namespace glwebtools
 namespace glwebtools { namespace TaskGroup {

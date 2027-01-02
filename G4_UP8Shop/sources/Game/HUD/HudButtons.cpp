@@ -569,10 +569,10 @@ void WeaponSelector::OnProcessTouch(int touchId)
     if (static_cast<uint32_t>(touchId) <= 3u)
     {
         uint16_t touchDelta[12] = {};
-        typedef int (*GetTouchDeltaFn)(uint16_t *, int, int);
+        typedef int (*GetTouchDeltaFn)(uint16_t *, void *, int);
         (*reinterpret_cast<GetTouchDeltaFn *>(*reinterpret_cast<uint32_t *>(dword_20D42C0) + 68))(
             touchDelta,
-            static_cast<int>(dword_20D42C0),
+            dword_20D42C0,
             touchId);
         if (touchDelta[0] != 0 || touchDelta[1] != 0)
             m_isTap = false;

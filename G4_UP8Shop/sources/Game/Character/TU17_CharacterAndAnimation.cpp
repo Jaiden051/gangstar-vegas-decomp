@@ -10767,7 +10767,7 @@ int sub_976840(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 int sub_976860(int a1)
 {
-  int v1;
+  void *v1;
   alignas(8) int v3;
   int v4;
   alignas(16) float v5[4];

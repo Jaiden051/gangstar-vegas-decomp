@@ -91,9 +91,9 @@ void hkpEntity::setCachedShapeData(hkpEntity::Self *self, const hkpWorld::Self *
 // Function: hkpEntity::addEntityListener  (binary VA: 0x1731d20)
 // Original: hkpEntity::addEntityListener
 // ----------------------------------------------------------------------------
-int hkpEntity::addEntityListener(int a1, int a2)
+int hkpEntity::addEntityListener(void *a1, void *a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1731d20)((uint32_t)a1, (uint32_t)a2);
+  return g4_recovered_call<int, 2>(&g4r_1731d20, a1, a2);
 }
 
 // ----------------------------------------------------------------------------

@@ -2408,7 +2408,7 @@ int oi::StoreOfflineItem::read(oi::StoreOfflineItem::Self *self, const glwebtool
           goto LABEL_24;
         }
         v27 = (const glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(
-                                                 (glwebtools::Json::Value::Self *)v89,
+                                                 (const glwebtools::Json::Value::Self *)v89,
                                                  (unsigned int)(uintptr_t)(v64));
         glwebtools::JsonReader::Construct((glwebtools::JsonReader::Self *)v90, v27);
         v60 = (glwebtools::Json::Value::Self *)glwebtools::JsonReader::read((glwebtools::Json::Value::Self *)v90, (int)(uintptr_t)(v69));

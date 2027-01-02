@@ -5359,7 +5359,7 @@ int glitch::collada::ISkinnedMesh::releaseProcessBuffer(
         glitch::video::IVideoDriver::Self *a2,
         unsigned int a3)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_d04910)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, a3); // G4_PTR32
+  return (int)reinterpret_cast<int32_t (*)(void *, void *, uint32_t)>(&g4r_d04910)(self, a2, a3);
 }
 
 

@@ -2164,8 +2164,9 @@ unsigned int sub_85DCA0(char *a1, char *a2, uint32_t *a3)
 // Function: sub_85DD00  (binary VA: 0x85dd00)
 // Original: sub_85DD00
 // ----------------------------------------------------------------------------
-uint32_t * sub_85DD00(uint32_t *a1)
+uint32_t * sub_85DD00(void *a1_raw)
 {
+  uint32_t *a1 = static_cast<uint32_t *>(a1_raw);
   unsigned int v2;
   uint32_t *v3;
   unsigned int v4;
@@ -36575,8 +36576,8 @@ int sub_8B07C0(uint32_t *a1)
               dword_20D6D1C = 0;
             }
             glf::SpinLock::Lock((glf::SpinLock::Self *)&unk_20D6D00);
-            *i = dword_20D6D04;
-            dword_20D6D04 = (int)(uintptr_t)(i);
+            *reinterpret_cast<void **>(i) = dword_20D6D04;
+            dword_20D6D04 = i;
             glf::SpinLock::Unlock((glf::SpinLock::Self *)&unk_20D6D00);
             if ( v43 )
               break;
@@ -47164,7 +47165,7 @@ void sub_8C3D90(glitch::scene::ICullerBase::Self *a1, uint32_t *a2, int *a3)
   glf::SpinLock::Lock((glf::SpinLock::Self *)&unk_20D6D00);
   v22 = (uint32_t *)dword_20D6D04;
   if ( dword_20D6D04 != 0 )
-    dword_20D6D04 = *(uint32_t *)dword_20D6D04;
+    dword_20D6D04 = *reinterpret_cast<void **>(dword_20D6D04);
   else
     v22 = sub_85DD00(&dword_20D6D04);
   v42 = v22;
@@ -55235,7 +55236,7 @@ uint32_t * sub_8D8DE0(__m128d a1, uint32_t *a2, int a3, unsigned int a4)
   glf::SpinLock::Lock((glf::SpinLock::Self *)&unk_20D6D00);
   v5 = (volatile int32_t *)dword_20D6D04;
   if ( dword_20D6D04 != 0 )
-    dword_20D6D04 = *(uint32_t *)dword_20D6D04;
+    dword_20D6D04 = *reinterpret_cast<void **>(dword_20D6D04);
   else
     v5 = (volatile int32_t *)(sub_85DD00(&dword_20D6D04));
   v9 = v5;

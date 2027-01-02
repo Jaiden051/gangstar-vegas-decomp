@@ -1130,7 +1130,7 @@ int glwebtools::GlWebToolsCore::Initialize(glwebtools::GlWebToolsCore::Self *sel
     if ( v7 == nullptr )
       return v2;
     *((uint8_t *)self + 224) = 1;
-    glwebtools::Thread::Start(v7);
+    glwebtools::Thread::Start((uint32_t *)v7, *((int *)self + 40));
   }
   v2 = glwebtools::GlWebToolsCore::AddDefaultTaskGroup(self);
   if ( !glwebtools::IsOperationSuccess((glwebtools::Self *)v2) )

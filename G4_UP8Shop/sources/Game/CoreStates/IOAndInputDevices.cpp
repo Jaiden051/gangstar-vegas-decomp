@@ -35,23 +35,15 @@ void initTouchSlots(TouchScreenBase *self)
 {
     self->m_enabled = true;
     self->m_maxActiveTouches = 0;
-    uint8_t *slots = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(sub_4EBC30(0xB0u, 1)));
-    slots[80] = 0;
-    slots[124] = 0;
-    slots[168] = 0;
-    slots[24] = 0;
-    slots[68] = 0;
-    slots[112] = 0;
-    slots[156] = 0;
+    TouchSlot *slots = reinterpret_cast<TouchSlot *>(
+        static_cast<uintptr_t>(sub_4EBC30(4u * sizeof(TouchSlot), 1)));
+    for (int i = 0; i < 4; ++i)
+    {
+        slots[i].m_isPressed = false;
+        slots[i].m_isActive = false;
+        slots[i].m_touchId = -1;
+    }
     self->m_touchSlots = slots;
-    slots[36] = 0;
-    *reinterpret_cast<int32_t *>(self->m_touchSlots + 40) = -1;
-    self->m_touchSlots[80] = 0;
-    *reinterpret_cast<int32_t *>(self->m_touchSlots + 84) = -1;
-    self->m_touchSlots[124] = 0;
-    *reinterpret_cast<int32_t *>(self->m_touchSlots + 128) = -1;
-    self->m_touchSlots[168] = 0;
-    *reinterpret_cast<int32_t *>(self->m_touchSlots + 172) = -1;
     self->m_lastUpdateTime = 0;
 }
 
@@ -314,6 +306,14 @@ Accelerometer::~Accelerometer()
 
 void TouchScreenBase::VerifyLayout()
 {
+    static_assert(sizeof(TouchSlot) == 0x2c, "TouchSlot size mismatch");
+    static_assert(alignof(TouchSlot) == 4, "TouchSlot align mismatch");
+    static_assert(offsetof(TouchSlot, m_lastEventTime) == 0x14, "TouchSlot::m_lastEventTime offset mismatch");
+    static_assert(offsetof(TouchSlot, m_isPressed) == 0x18, "TouchSlot::m_isPressed offset mismatch");
+    static_assert(offsetof(TouchSlot, m_moveCount) == 0x1c, "TouchSlot::m_moveCount offset mismatch");
+    static_assert(offsetof(TouchSlot, m_swipeDirection) == 0x20, "TouchSlot::m_swipeDirection offset mismatch");
+    static_assert(offsetof(TouchSlot, m_isActive) == 0x24, "TouchSlot::m_isActive offset mismatch");
+    static_assert(offsetof(TouchSlot, m_touchId) == 0x28, "TouchSlot::m_touchId offset mismatch");
     static_assert(sizeof(G4TouchPointSret) == 4, "G4TouchPointSret size mismatch");
     static_assert(sizeof(TouchScreenBase) == 0x14, "TouchScreenBase size mismatch");
     static_assert(alignof(TouchScreenBase) == 4, "TouchScreenBase align mismatch");
@@ -338,10 +338,8 @@ void TouchScreenBase::ConstructBase(TouchScreenBase *self)
 // Binary VA: 0x5a8950 (D1) / 0x5ac270 (D0)
 TouchScreenBase::~TouchScreenBase()
 {
-    m_touchSlots[36] = 0;
-    m_touchSlots[80] = 0;
-    m_touchSlots[124] = 0;
-    m_touchSlots[168] = 0;
+    for (int i = 0; i < 4; ++i)
+        m_touchSlots[i].m_isActive = false;
     if (m_touchSlots != nullptr)
         opDeleteArray(m_touchSlots);
     m_touchSlots = nullptr;
@@ -453,7 +451,7 @@ TouchScreenGlf::TouchScreenGlf()
     : TouchScreenBase()
 {
     m_maxActiveTouches = 0;
-    dword_20D42C0 = static_cast<int>(reinterpret_cast<uintptr_t>(this)); // G4_PTR32
+    dword_20D42C0 = this;
 }
 
 // Binary VA: 0x5ea310 (D1) / 0x5ea2a0 (D0)
