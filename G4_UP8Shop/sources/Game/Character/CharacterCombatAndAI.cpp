@@ -45,6 +45,14 @@ bool LevelObject_RaycastToFloor(
 
 namespace {
 
+template <typename OutPtr, typename ObjPtr, typename... Args>
+inline void VCallSret(OutPtr out, ObjPtr obj, size_t byteOffset, Args... args)
+{
+    const auto vtableAddr = *reinterpret_cast<const uintptr_t *>(obj);
+    const auto fnAddr = *reinterpret_cast<const uintptr_t *>(vtableAddr + byteOffset);
+    reinterpret_cast<void (*)(OutPtr, ObjPtr, Args...)>(fnAddr)(out, obj, args...);
+}
+
 // ============================================================================
 // Constants & Shared Layout Structs
 // ============================================================================
@@ -399,7 +407,7 @@ inline bool IsRttiDerivedFrom(const void *obj, const void *targetRtti)
 inline G4Vec3f GetObjectWorldPos(const void *obj)
 {
     G4Vec3f pos{};
-    G4_VCALL<void>(const_cast<void *>(obj), 52, &pos);
+    VCallSret(&pos, const_cast<void *>(obj), 52);
     return pos;
 }
 
@@ -915,15 +923,15 @@ void ComputeVehicleRoadPath(
     charWords[253] = targetPosRaw[2];
 
     float startPos[3]{};
-    G4_VCALL<void>(character, 52, startPos);
+    VCallSret(startPos, character, 52);
     float startXY[2]{startPos[0], startPos[1]};
 
     float forwardDir[3]{};
     void *activeVeh = reinterpret_cast<void *>(static_cast<uintptr_t>(G4_VCALL<uint32_t>(character, 456)));
     if (activeVeh != nullptr)
-        G4_VCALL<void>(activeVeh, 296, forwardDir);
+        VCallSret(forwardDir, activeVeh, 296);
     else
-        G4_VCALL<void>(character, 296, forwardDir);
+        VCallSret(forwardDir, character, 296);
 
     struct NodeVec {
         CharCombatPathNodeInfo *begin;
@@ -1708,7 +1716,7 @@ int sub_995C20(uint32_t *characterRaw)
                 const int32_t vbaseOff = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(*physObj) - 12u);
                 void *physIfc = reinterpret_cast<char *>(physObj) + vbaseOff;
                 G4Vec3f linVel{};
-                G4_VCALL<void>(physIfc, 100, &linVel);
+                VCallSret(&linVel, physIfc, 100);
                 if (std::sqrt(linVel.y * linVel.y + linVel.x * linVel.x + linVel.z * linVel.z) > 1000.0f)
                     shouldLaunchRagdoll = true;
             }
@@ -1996,7 +2004,7 @@ void sub_996170(int characterAddr, int deltaMs)
         sub_6645E0();
 
         float rightVec[3]{};
-        G4_VCALL<void>(character, 292, rightVec);
+        VCallSret(rightVec, character, 292);
         float rotMat[16]{};
         rotMat[0] = -rightVec[0];
         rotMat[1] = -rightVec[1];
@@ -3476,7 +3484,7 @@ int sub_9A27E0(int *characterWords)
     G4Vec3f rayOrigin = GetObjectWorldPos(character);
     rayOrigin.z += 50.0f;
     float forwardDir[3]{};
-    G4_VCALL<void>(character, 296, forwardDir);
+    VCallSret(forwardDir, character, 296);
 
     CharCombatPhysicsRayQuery rayQuery{};
     rayQuery.vptr = &off_204B138;
@@ -3553,7 +3561,7 @@ void sub_9A2B80(float *camMgrRaw, float deltaSec)
 
         float lookAtPos[3]{0.0f, 0.0f, 0.0f};
         if (camMgr->activeCamera != nullptr)
-            G4_VCALL<void>(camMgr->activeCamera, 16, lookAtPos);
+            VCallSret(lookAtPos, camMgr->activeCamera, 16);
 
         float forwardAxis[3]{
             lookAtPos[0] - camPos[0],
@@ -3657,7 +3665,7 @@ void sub_9A2B80(float *camMgrRaw, float deltaSec)
                 camMgr->posInterp.end[0] = targetCamPos[0];
                 camMgr->posInterp.end[1] = targetCamPos[1];
                 camMgr->posInterp.end[2] = targetCamPos[2];
-                G4_VCALL<void>(camMgr->activeCamera, 16, camMgr->lookAtInterp.end);
+                VCallSret(camMgr->lookAtInterp.end, camMgr->activeCamera, 16);
             }
         }
         else
@@ -3675,7 +3683,7 @@ void sub_9A2B80(float *camMgrRaw, float deltaSec)
         if (camMgr->isTransitioning == 0 || camMgr->lookAtInterp.mode == 0 || camMgr->lookAtInterp.t >= 1.0f)
         {
             float targetLookAt[3]{};
-            G4_VCALL<void>(camMgr->activeCamera, 16, targetLookAt);
+            VCallSret(targetLookAt, camMgr->activeCamera, 16);
             const auto *curLookAt = reinterpret_cast<const float *>(
                 static_cast<uintptr_t>(G4_VCALL<uint32_t>(camMgr->sceneCameraNode, 300)));
             const float dx = curLookAt[0] - targetLookAt[0];
@@ -3700,7 +3708,7 @@ void sub_9A2B80(float *camMgrRaw, float deltaSec)
             SetVec3InterpImmediate(camMgr->posInterp, curScenePos, targetCamPos, dur);
 
             float targetLookAt[3]{};
-            G4_VCALL<void>(camMgr->activeCamera, 16, targetLookAt);
+            VCallSret(targetLookAt, camMgr->activeCamera, 16);
             const auto *curLookAt = reinterpret_cast<const float *>(
                 static_cast<uintptr_t>(G4_VCALL<uint32_t>(camMgr->sceneCameraNode, 300)));
             SetVec3InterpImmediate(camMgr->lookAtInterp, curLookAt, targetLookAt, dur);
@@ -3812,7 +3820,7 @@ void sub_9A2B80(float *camMgrRaw, float deltaSec)
 
             const G4Vec3f tgtPos = GetObjectWorldPos(reinterpret_cast<void *>(static_cast<uintptr_t>(camMgr->activeCamera[3])));
             float lookAtVec[3]{};
-            G4_VCALL<void>(camMgr->activeCamera, 16, lookAtVec);
+            VCallSret(lookAtVec, camMgr->activeCamera, 16);
 
             CharCombatSphereSweepQuery sweep{};
             sweep.vptr = &off_2055388;
@@ -4265,7 +4273,7 @@ uint32_t * sub_9A83B0(int cameraAddr)
 
         void *targetObj = reinterpret_cast<void *>(static_cast<uintptr_t>(words[3]));
         float forwardDir[3]{};
-        G4_VCALL<void>(targetObj, 296, forwardDir);
+        VCallSret(forwardDir, targetObj, 296);
 
         auto *boneNode = reinterpret_cast<int *>(sub_520290(static_cast<uint8_t *>(targetObj) + 544));
         float bonePos[3]{};
@@ -4278,7 +4286,7 @@ uint32_t * sub_9A83B0(int cameraAddr)
         };
         const float lookDist = *reinterpret_cast<const float *>(static_cast<uintptr_t>(dword_20DA1B0) + 15256u);
         float targetForward[3]{};
-        G4_VCALL<void>(reinterpret_cast<void *>(static_cast<uintptr_t>(words[3])), 296, targetForward);
+        VCallSret(targetForward, reinterpret_cast<void *>(static_cast<uintptr_t>(words[3])), 296);
         const float lookX = targetForward[0] * lookDist + camPos[0];
         const float lookY = targetForward[1] * lookDist + camPos[1];
         const float lookZ = targetForward[2] * lookDist + camPos[2];
@@ -6180,7 +6188,7 @@ int32_t sub_9AFC10(uint32_t *characterRaw)
 
     void *sceneNode = reinterpret_cast<void *>(static_cast<uintptr_t>(G4_VCALL<uint32_t>(character, 168)));
     uint32_t *material = nullptr;
-    G4_VCALL<void>(sceneNode, 156, &material, 0);
+    VCallSret(&material, sceneNode, 156, 0);
     if (material != nullptr)
     {
         const uint32_t matNamePtr = material[9];
@@ -6191,7 +6199,7 @@ int32_t sub_9AFC10(uint32_t *characterRaw)
         {
             void *sceneNode2 = reinterpret_cast<void *>(static_cast<uintptr_t>(G4_VCALL<uint32_t>(character, 168)));
             uint32_t *altMaterial = nullptr;
-            G4_VCALL<void>(sceneNode2, 156, &altMaterial, 1);
+            VCallSret(&altMaterial, sceneNode2, 156, 1);
             if (altMaterial != nullptr)
                 __sync_add_and_fetch(reinterpret_cast<volatile int32_t *>(altMaterial), 1);
             uint32_t *oldMaterial = material;
@@ -6791,7 +6799,7 @@ void sub_9B49D0(int characterAddr)
     }
 
     float sideDir[3]{};
-    G4_VCALL<void>(target, 292, sideDir);
+    VCallSret(sideDir, target, 292);
     if (charWords[271] == 2u)
     {
         sideDir[0] = -sideDir[0];
@@ -6800,7 +6808,7 @@ void sub_9B49D0(int characterAddr)
     }
 
     float fwdDir[3]{};
-    G4_VCALL<void>(target, 296, fwdDir);
+    VCallSret(fwdDir, target, 296);
     const G4Vec3f curTgtPos = GetObjectWorldPos(target);
     G4Vec3f flankGoal{
         (sideDir[0] * 250.0f + curTgtPos.x) - fwdDir[0] * 150.0f,
@@ -6870,7 +6878,7 @@ char sub_9B4EB0(int characterAddr)
     }
 
     float sideDir[3]{};
-    G4_VCALL<void>(target, 292, sideDir);
+    VCallSret(sideDir, target, 292);
     if (charWords[271] == 2u)
     {
         sideDir[0] = -sideDir[0];
@@ -6879,7 +6887,7 @@ char sub_9B4EB0(int characterAddr)
     }
 
     float fwdDir[3]{};
-    G4_VCALL<void>(target, 296, fwdDir);
+    VCallSret(fwdDir, target, 296);
     const G4Vec3f curTgtPos = GetObjectWorldPos(target);
     G4Vec3f interceptGoal{
         (fwdDir[0] * 300.0f + sideDir[0] * 500.0f) + curTgtPos.x,
@@ -6943,7 +6951,7 @@ void sub_9B5340(int characterAddr, char preferWalk)
         }
         else if ((reinterpret_cast<const uint8_t *>(targetObj)[1017] & 8u) != 0)
         {
-            G4_VCALL<void>(targetObj, 772, &goalPos, character);
+            VCallSret(&goalPos, targetObj, 772, character);
             arrivalRadius = static_cast<int32_t>(charWords[294]);
             moveMode = 2;
         }
@@ -8197,7 +8205,7 @@ float * sub_9BBB00(float *outPos, uint32_t *characterRaw, float *centerPos, floa
 
     if (entries.begin != nullptr)
         opDelete(entries.begin);
-    G4_VCALL<void>(characterRaw, 52, outPos);
+    VCallSret(outPos, characterRaw, 52);
     return outPos;
 }
 

@@ -43,6 +43,14 @@ int32_t g4w3d2_a00190(int32_t g4p_eax0, int32_t g4p__114);
 
 namespace {
 
+template <typename OutPtr, typename ObjPtr, typename... Args>
+inline void VCallSret(OutPtr out, ObjPtr obj, size_t byteOffset, Args... args)
+{
+    const auto vtableAddr = *reinterpret_cast<const uintptr_t *>(obj);
+    const auto fnAddr = *reinterpret_cast<const uintptr_t *>(vtableAddr + byteOffset);
+    reinterpret_cast<void (*)(OutPtr, ObjPtr, Args...)>(fnAddr)(out, obj, args...);
+}
+
 template <typename Base>
 struct TailProbe : public Base {
     uint8_t m_probe;
@@ -903,7 +911,7 @@ int32_t EjectFromMotoImpl(Character *self, const G4Vec3f &vel)
     FieldAt<uint32_t>(self, 0x136c) = 1;
     void *physBase = ResolveVirtualBaseSubobject(self->m_physicsCharacterBody, -12);
     G4Vec3f ignoredPhysPos{};
-    G4_VCALL<void>(physBase, 100, &ignoredPhysPos);
+    VCallSret(&ignoredPhysPos, physBase, 100);
 
     self->m_explosionImpulse = vel;
     const float impulseDuration = (self->m_type == kLevelObjectTypePlayer)
@@ -1223,7 +1231,7 @@ uint32_t *CleanCharacterImpl(Character *self)
             for (int32_t matIdx = 0; ; ++matIdx)
             {
                 uint32_t materialHandle[3] = { 0, 0, 0 };
-                G4_VCALL<void>(sceneNode, 156, materialHandle, matIdx);
+                VCallSret(materialHandle, sceneNode, 156, matIdx);
                 auto *material = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(materialHandle[0]));
                 if (material != nullptr)
                 {
@@ -1373,7 +1381,7 @@ int32_t UpdateCharacterPhysicsImpl(Character *self, int32_t deltaMs)
 
         void *physBase = ResolveVirtualBaseSubobject(self->m_physicsCharacterBody, -12);
         G4Vec3f physPos{};
-        G4_VCALL<void>(physBase, 140, &physPos);
+        VCallSret(&physPos, physBase, 140);
         G4Vec3f syncedPos{
             physPos.x + FieldAt<float>(self, 0xcb0),
             physPos.y + FieldAt<float>(self, 0xcb4),
@@ -3005,7 +3013,7 @@ int32_t Character::getProperty(int32_t propId) const
                 return 0;
             G4Vec3f myPos = GetPosition();
             G4Vec3f pickupPos{};
-            G4_VCALL<void>(targetVeh, 772, &pickupPos, self);
+            VCallSret(&pickupPos, targetVeh, 772, self);
             if ((static_cast<uint32_t>(sub_97EBD0(selfAddr)) & 0xFFu) != 0)
             {
                 myPos.z = 0.0f;

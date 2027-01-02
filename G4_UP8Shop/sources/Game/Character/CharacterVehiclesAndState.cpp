@@ -53,6 +53,14 @@ extern "C" int32_t *g4w3d2_9fe1a0(int32_t g4p_a1);
 
 namespace {
 
+template <typename OutPtr, typename ObjPtr, typename... Args>
+inline void VCallSret(OutPtr out, ObjPtr obj, size_t byteOffset, Args... args)
+{
+    const auto vtableAddr = *reinterpret_cast<const uintptr_t *>(obj);
+    const auto fnAddr = *reinterpret_cast<const uintptr_t *>(vtableAddr + byteOffset);
+    reinterpret_cast<void (*)(OutPtr, ObjPtr, Args...)>(fnAddr)(out, obj, args...);
+}
+
 // ============================================================================
 // Shared Math, Bit, Intrusive-Pointer, RTTI & Singleton Helpers
 // ============================================================================
@@ -468,7 +476,7 @@ char AttachCharacterToVehicleDoor(uint32_t *ch, uint8_t keepWorldPos, char playI
     if (vehicle[195] != 0 && G4_VCALL<uint8_t>(vehicle, 432) != 0)
     {
       G4Vec3f charWorldPos = {};
-      G4_VCALL<void>(ch, 52, PtrToInt32(&charWorldPos));
+      VCallSret(&charWorldPos, ch, 52);
       void *vehBody = GetVirtualBaseSubobject(Int32ToPtr(static_cast<int32_t>(vehicle[195])), -12);
       const float waterLevelMeters = static_cast<float>(G4_VCALL<double>(vehBody, 72, 2, 0));
       const float depthBelowWater = charWorldPos.z - waterLevelMeters * 100.0f;
@@ -608,7 +616,7 @@ void UpdateCharacterCore(int32_t *ch, int32_t dtMs, int32_t /*unusedFlag*/)
       sub_995690(chU32);
 
       G4Vec3f vehVel = {};
-      G4_VCALL<void>(Int32ToPtr(ch[808]), 220, PtrToInt32(&vehVel));
+      VCallSret(&vehVel, Int32ToPtr(ch[808]), 220);
       const float clampedSpeed = std::fmin(std::fmax(Length3(vehVel), 5.0f), 25.0f);
       const G4Vec3f dir = NormalizeVec3(vehVel);
       ch[1240] = FloatToIntBits(500.0f); // 1140457472
@@ -847,21 +855,21 @@ void UpdateCharacterCore(int32_t *ch, int32_t dtMs, int32_t /*unusedFlag*/)
         {
           G4Vec3f selfPos = {};
           G4Vec3f tgtPos = {};
-          G4_VCALL<void>(ch, 52, PtrToInt32(&selfPos));
-          G4_VCALL<void>(Int32ToPtr(ch[574]), 52, PtrToInt32(&tgtPos));
+          VCallSret(&selfPos, ch, 52);
+          VCallSret(&tgtPos, Int32ToPtr(ch[574]), 52);
           aimDir = NormalizeVec3(Sub3(tgtPos, selfPos));
         }
         else
         {
           auto *camMgr = reinterpret_cast<uint32_t *>(sub_5F2A60());
           if (camMgr[5] != 0)
-            G4_VCALL<void>(Int32ToPtr(static_cast<int32_t>(camMgr[5])), 36, PtrToInt32(&aimDir));
+            VCallSret(&aimDir, Int32ToPtr(static_cast<int32_t>(camMgr[5])), 36);
         }
         G4Vec3f fwd1 = {};
         G4Vec3f fwd2 = {};
-        G4_VCALL<void>(ch, 296, PtrToInt32(&fwd1));
+        VCallSret(&fwd1, ch, 296);
         const float angleRad = std::acos(Dot3(aimDir, fwd1));
-        G4_VCALL<void>(ch, 296, PtrToInt32(&fwd2));
+        VCallSret(&fwd2, ch, 296);
         sub_9D29D0(chAddr, kRadToDegFloat * angleRad, aimDir.y * fwd2.x - aimDir.x * fwd2.y);
       }
     }
@@ -922,8 +930,8 @@ void UpdateCharacterCore(int32_t *ch, int32_t dtMs, int32_t /*unusedFlag*/)
             {
               G4Vec3f selfPos = {};
               G4Vec3f tgtPos = {};
-              G4_VCALL<void>(ch, 52, PtrToInt32(&selfPos));
-              G4_VCALL<void>(Int32ToPtr(ch[574]), 52, PtrToInt32(&tgtPos));
+              VCallSret(&selfPos, ch, 52);
+              VCallSret(&tgtPos, Int32ToPtr(ch[574]), 52);
               G4Vec3f dir = NormalizeVec3(Sub3(tgtPos, selfPos));
               sub_98EFF0(chAddr, PtrToInt32(&dir), 1);
               sub_9D29D0(chAddr, 0.0f, 0.0f);
@@ -931,7 +939,7 @@ void UpdateCharacterCore(int32_t *ch, int32_t dtMs, int32_t /*unusedFlag*/)
             else
             {
               G4Vec3f selfPos = {};
-              G4_VCALL<void>(ch, 52, PtrToInt32(&selfPos));
+              VCallSret(&selfPos, ch, 52);
               G4Vec3f dir = NormalizeVec3({ chF32[619] - selfPos.x, chF32[620] - selfPos.y, chF32[621] - selfPos.z });
               sub_98EFF0(chAddr, PtrToInt32(&dir), 1);
             }
@@ -1011,7 +1019,7 @@ void UpdateCharacterCore(int32_t *ch, int32_t dtMs, int32_t /*unusedFlag*/)
   {
     void *bodySub = GetVirtualBaseSubobject(Int32ToPtr(ch[459]), -12);
     G4Vec3f linVel = {};
-    G4_VCALL<void>(bodySub, 100, PtrToInt32(&linVel));
+    VCallSret(&linVel, bodySub, 100);
     speedKmh = Length3(linVel) * 0.036000002f;
   }
   chF32[793] = speedKmh;
@@ -1115,7 +1123,7 @@ void UpdateCharacterCore(int32_t *ch, int32_t dtMs, int32_t /*unusedFlag*/)
             ? (chBytes[2406] != 0)
             : (chF32[1049] < 0.0f);
     G4Vec3f selfPos = {};
-    G4_VCALL<void>(ch, 52, PtrToInt32(&selfPos));
+    VCallSret(&selfPos, ch, 52);
     G4Vec3f desiredDir = {};
     if (faceForward || chBytes[2357] != 0)
       desiredDir = { chF32[598] - selfPos.x, chF32[599] - selfPos.y, 0.0f };
@@ -1323,7 +1331,7 @@ void UpdateCharacterCore(int32_t *ch, int32_t dtMs, int32_t /*unusedFlag*/)
       auto *charNode = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(G4_VCALL<int>(ch, 168)));
       AddRefGlitchVbase(charNode, -16);
       G4Vec3f charPos = {};
-      G4_VCALL<void>(ch, 52, PtrToInt32(&charPos));
+      VCallSret(&charPos, ch, 52);
       const int32_t vfxMgr = sub_655B00();
       uint32_t spawnedHandle = 0;
       sub_7B30D0(&spawnedHandle, vfxMgr, desiredVfxId, reinterpret_cast<uint32_t *>(&charPos), chAddr, &charNode, 0);
@@ -1801,12 +1809,12 @@ int sub_9C2B10(uint32_t *a1, char a2)
   }
   else
   {
-    G4_VCALL<void>(a1, 296, PtrToInt32(&refDir));
-    G4_VCALL<void>(a1, 52, PtrToInt32(&refOrigin));
+    VCallSret(&refDir, a1, 296);
+    VCallSret(&refOrigin, a1, 52);
   }
 
   G4Vec3f selfPos = {};
-  G4_VCALL<void>(a1, 52, PtrToInt32(&selfPos));
+  VCallSret(&selfPos, a1, 52);
 
   struct CharVehCandVec {
     CharVehTargetCandidate *begin;
@@ -1856,11 +1864,11 @@ int sub_9C2B10(uint32_t *a1, char a2)
     G4Vec3f p1 = {};
     G4Vec3f p2 = {};
     G4Vec3f p3 = {};
-    G4_VCALL<void>(curTarget, 52, PtrToInt32(&p1));
+    VCallSret(&p1, curTarget, 52);
     minDistSqCam = DistSq3(refOrigin, p1);
-    G4_VCALL<void>(curTarget, 52, PtrToInt32(&p2));
+    VCallSret(&p2, curTarget, 52);
     minDistSqChar = DistSq3(selfPos, p2);
-    G4_VCALL<void>(curTarget, 52, PtrToInt32(&p3));
+    VCallSret(&p3, curTarget, 52);
     const G4Vec3f dir = NormalizeVec3(Sub3(p3, refOrigin));
     minAngleErr = 1.0f - std::fmin(std::fmax(Dot3(refDir, dir), -1.0f), 1.0f);
     CharVehTargetCandidate cand = { curTarget, minDistSqChar, minDistSqCam, minAngleErr };
@@ -1876,9 +1884,9 @@ int sub_9C2B10(uint32_t *a1, char a2)
     {
       G4Vec3f plPos1 = {};
       G4Vec3f plPos2 = {};
-      G4_VCALL<void>(Int32ToPtr(sub_8F0680()), 52, PtrToInt32(&plPos1));
+      VCallSret(&plPos1, Int32ToPtr(sub_8F0680()), 52);
       minDistSqChar = DistSq3(refOrigin, plPos1);
-      G4_VCALL<void>(Int32ToPtr(sub_8F0680()), 52, PtrToInt32(&plPos2));
+      VCallSret(&plPos2, Int32ToPtr(sub_8F0680()), 52);
       const G4Vec3f dir = NormalizeVec3(Sub3(plPos2, refOrigin));
       minAngleErr = 1.0f - std::fmin(std::fmax(Dot3(refDir, dir), -1.0f), 1.0f);
       CharVehTargetCandidate cand = { Int32ToPtr(sub_8F0680()), minDistSqChar, minDistSqCam, minAngleErr };
@@ -1967,15 +1975,15 @@ int sub_9C2B10(uint32_t *a1, char a2)
       G4Vec3f pChar = {};
       G4Vec3f pCam = {};
       G4Vec3f pDir = {};
-      G4_VCALL<void>(obj, 52, PtrToInt32(&pChar));
+      VCallSret(&pChar, obj, 52);
       const float dChar = DistSq3(selfPos, pChar);
       minDistSqChar = (minDistSqChar == 0.0f) ? dChar : std::fmin(minDistSqChar, dChar);
 
-      G4_VCALL<void>(obj, 52, PtrToInt32(&pCam));
+      VCallSret(&pCam, obj, 52);
       const float dCam = DistSq3(refOrigin, pCam);
       minDistSqCam = (minDistSqCam == 0.0f) ? dCam : std::fmin(minDistSqCam, dCam);
 
-      G4_VCALL<void>(obj, 52, PtrToInt32(&pDir));
+      VCallSret(&pDir, obj, 52);
       const G4Vec3f dir = NormalizeVec3(Sub3(pDir, refOrigin));
       const float angErr = 1.0f - std::fmin(std::fmax(Dot3(refDir, dir), -1.0f), 1.0f);
       minAngleErr = (minAngleErr == 0.0f) ? angErr : std::fmin(minAngleErr, angErr);
@@ -2067,7 +2075,7 @@ __m128 * sub_9C3A90(__m128 *a1, int *a2, float a3)
     G4Vec3f camLook = { 0.0f, 0.0f, 0.0f };
     auto *camMgr = reinterpret_cast<uint32_t *>(sub_5F2A60());
     if (camMgr[5] != 0)
-      G4_VCALL<void>(Int32ToPtr(static_cast<int32_t>(camMgr[5])), 16, PtrToInt32(&camLook));
+      VCallSret(&camLook, Int32ToPtr(static_cast<int32_t>(camMgr[5])), 16);
 
     G4Vec3f camFwdXY = NormalizeVec3({ camLook.x - camPos.x, camLook.y - camPos.y, 0.0f });
     G4Quatf inputYawQuat = {};
@@ -2108,12 +2116,12 @@ __m128 * sub_9C3A90(__m128 *a1, int *a2, float a3)
   // Camera-locked mode (byte_20D75E8 != 0): apply incremental yaw toward strafe axis.
   const G4Vec3f camPos = GetActiveCameraPosition();
   G4Vec3f charPos = {};
-  G4_VCALL<void>(a2, 52, PtrToInt32(&charPos));
+  VCallSret(&charPos, a2, 52);
   const G4Vec3f toChar = NormalizeVec3(Sub3(charPos, camPos));
   const G4Vec3f camRight = NormalizeVec3({ -toChar.y, toChar.x, 0.0f });
 
   G4Vec3f charFwd = {};
-  G4_VCALL<void>(a2, 296, PtrToInt32(&charFwd));
+  VCallSret(&charFwd, a2, 296);
   G4Quatf negInputQuat = {};
   sub_968860(PtrToInt32(&negInputQuat), -a3);
   const G4Vec3f rotatedFwd = RotateVec3ByQuat(negInputQuat, charFwd);
@@ -2188,7 +2196,7 @@ int sub_9C55E0(int a1)
   }
 
   G4Vec3f vehPos = {};
-  G4_VCALL<void>(veh, 52, PtrToInt32(&vehPos));
+  VCallSret(&vehPos, veh, 52);
   const G4Vec3f goalPos = {
     *reinterpret_cast<float *>(chBytes + 1164),
     *reinterpret_cast<float *>(chBytes + 1168),
@@ -2202,18 +2210,18 @@ int sub_9C55E0(int a1)
     toGoal.z
   };
   G4Vec3f vehFwd = {};
-  G4_VCALL<void>(veh, 296, PtrToInt32(&vehFwd));
+  VCallSret(&vehFwd, veh, 296);
   const float sideDot = Dot3(perpToGoal, vehFwd);
 
   G4Vec3f vehPos2 = {};
-  G4_VCALL<void>(veh, 52, PtrToInt32(&vehPos2));
+  VCallSret(&vehPos2, veh, 52);
   const G4Vec3f toGoal2 = Sub3(goalPos, vehPos2);
   G4Vec3f vehFwd2 = {};
-  G4_VCALL<void>(veh, 296, PtrToInt32(&vehFwd2));
+  VCallSret(&vehFwd2, veh, 296);
   const float distSq = LengthSq3(toGoal2);
   const float negDot = -(vehFwd2.x * toGoal2.x + vehFwd2.y * toGoal2.y + vehFwd2.z * toGoal2.z);
   G4Vec3f vehFwd3 = {};
-  G4_VCALL<void>(veh, 296, PtrToInt32(&vehFwd3));
+  VCallSret(&vehFwd3, veh, 296);
   const float cosAngle = std::fmin(std::fmax(negDot / (-Length3(vehFwd3) * std::sqrt(distSq)), -1.0f), 1.0f);
   const float angleToGoal = (distSq < 0.1f) ? 0.0f : static_cast<float>(std::acos(static_cast<double>(cosAngle)));
 
@@ -2242,7 +2250,7 @@ int sub_9C55E0(int a1)
 
     auto *curVehBytes = static_cast<uint8_t *>(Int32ToPtr(*reinterpret_cast<int32_t *>(chBytes + 1840)));
     G4Vec3f fwdCheck = {};
-    G4_VCALL<void>(curVehBytes, 296, PtrToInt32(&fwdCheck));
+    VCallSret(&fwdCheck, curVehBytes, 296);
     const G4Vec3f vehVel = {
       *reinterpret_cast<float *>(curVehBytes + 1412),
       *reinterpret_cast<float *>(curVehBytes + 1416),
@@ -2284,7 +2292,7 @@ int sub_9C55E0(int a1)
 
     auto *curVehBytes = static_cast<uint8_t *>(Int32ToPtr(*reinterpret_cast<int32_t *>(chBytes + 1840)));
     G4Vec3f fwdCheck = {};
-    G4_VCALL<void>(curVehBytes, 296, PtrToInt32(&fwdCheck));
+    VCallSret(&fwdCheck, curVehBytes, 296);
     const G4Vec3f vehVel = {
       *reinterpret_cast<float *>(curVehBytes + 1412),
       *reinterpret_cast<float *>(curVehBytes + 1416),
@@ -3175,7 +3183,7 @@ int sub_9C9460(int a1, int a2)
   void *cam = Int32ToPtr(a1);
   const auto *pos = reinterpret_cast<const float *>(static_cast<uintptr_t>(G4_VCALL<int>(cam, 12)));
   G4Vec3f target = {};
-  G4_VCALL<void>(cam, 16, PtrToInt32(&target));
+  VCallSret(&target, cam, 16);
   const G4Vec3f fwd = NormalizeVec3({ target.x - pos[0], target.y - pos[1], target.z - pos[2] });
 
   void *camNode = GetActiveCameraSceneNode();
@@ -3296,7 +3304,7 @@ void sub_9CBFC0(int a1, unsigned int a2, float a3, int a4, char a5)
     prevPos[0] = p[0];
     prevPos[1] = p[1];
     prevPos[2] = p[2];
-    G4_VCALL<void>(Int32ToPtr(*reinterpret_cast<int32_t *>(mgrBytes + 20)), 16, PtrToInt32(prevTarget));
+    VCallSret(prevTarget, Int32ToPtr(*reinterpret_cast<int32_t *>(mgrBytes + 20)), 16);
     prevOffset[0] = *reinterpret_cast<int32_t *>(mgrBytes + 332);
     prevOffset[1] = *reinterpret_cast<int32_t *>(mgrBytes + 336);
     prevOffset[2] = *reinterpret_cast<int32_t *>(mgrBytes + 340);
@@ -3406,10 +3414,10 @@ void sub_9CBFC0(int a1, unsigned int a2, float a3, int a4, char a5)
     writeVec3Interp(92, startPos, endPos, a3);
 
     int32_t endTarget[3] = {};
-    G4_VCALL<void>(Int32ToPtr(*reinterpret_cast<int32_t *>(mgrBytes + 20)), 16, PtrToInt32(endTarget));
+    VCallSret(endTarget, Int32ToPtr(*reinterpret_cast<int32_t *>(mgrBytes + 20)), 16);
     int32_t startTarget[3] = { prevTarget[0], prevTarget[1], prevTarget[2] };
     if (a3 == 0.0f)
-      G4_VCALL<void>(Int32ToPtr(*reinterpret_cast<int32_t *>(mgrBytes + 20)), 16, PtrToInt32(startTarget));
+      VCallSret(startTarget, Int32ToPtr(*reinterpret_cast<int32_t *>(mgrBytes + 20)), 16);
     writeVec3Interp(236, startTarget, endTarget, a3);
 
     const auto *curCamWords = reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(mgrBytes + 20)));
@@ -3453,7 +3461,7 @@ void sub_9CBFC0(int a1, unsigned int a2, float a3, int a4, char a5)
 
       int32_t anchorPos[3] = { 0, 0, 0 };
       if (curCamWords[3] != 0)
-        G4_VCALL<void>(Int32ToPtr(curCamWords[3]), 52, PtrToInt32(anchorPos));
+        VCallSret(anchorPos, Int32ToPtr(curCamWords[3]), 52);
       *reinterpret_cast<int32_t *>(mgrBytes + 80) = anchorPos[0];
       *reinterpret_cast<int32_t *>(mgrBytes + 84) = anchorPos[1];
       *reinterpret_cast<int32_t *>(mgrBytes + 88) = anchorPos[2];
@@ -3469,7 +3477,7 @@ void sub_9CBFC0(int a1, unsigned int a2, float a3, int a4, char a5)
     G4_VCALL<void>(camNode, 184, G4_VCALL<int>(curCam, 12));
 
     int32_t lookAt[3] = {};
-    G4_VCALL<void>(Int32ToPtr(*reinterpret_cast<int32_t *>(mgrBytes + 20)), 16, PtrToInt32(lookAt));
+    VCallSret(lookAt, Int32ToPtr(*reinterpret_cast<int32_t *>(mgrBytes + 20)), 16);
     G4_VCALL<void>(Int32ToPtr(*reinterpret_cast<int32_t *>(mgrBytes + 12)), 296, PtrToInt32(lookAt));
 
     const auto *curCamWords = reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(mgrBytes + 20)));
@@ -3489,8 +3497,8 @@ void sub_9CBFC0(int a1, unsigned int a2, float a3, int a4, char a5)
 
     int32_t endTarget[3] = {};
     int32_t startTarget[3] = {};
-    G4_VCALL<void>(Int32ToPtr(*reinterpret_cast<int32_t *>(mgrBytes + 20)), 16, PtrToInt32(endTarget));
-    G4_VCALL<void>(Int32ToPtr(*reinterpret_cast<int32_t *>(mgrBytes + 20)), 16, PtrToInt32(startTarget));
+    VCallSret(endTarget, Int32ToPtr(*reinterpret_cast<int32_t *>(mgrBytes + 20)), 16);
+    VCallSret(startTarget, Int32ToPtr(*reinterpret_cast<int32_t *>(mgrBytes + 20)), 16);
     writeVec3Interp(236, startTarget, endTarget, a3);
 
     *reinterpret_cast<int32_t *>(mgrBytes + 380) = newFovBits;
@@ -3508,7 +3516,7 @@ void sub_9CBFC0(int a1, unsigned int a2, float a3, int a4, char a5)
     if (activeCam[3] != 0)
     {
       int32_t anchorPos[3] = {};
-      G4_VCALL<void>(Int32ToPtr(static_cast<int32_t>(activeCam[3])), 52, PtrToInt32(anchorPos));
+      VCallSret(anchorPos, Int32ToPtr(static_cast<int32_t>(activeCam[3])), 52);
       *reinterpret_cast<int32_t *>(mgrBytes + 80) = anchorPos[0];
       *reinterpret_cast<int32_t *>(mgrBytes + 84) = anchorPos[1];
       *reinterpret_cast<int32_t *>(mgrBytes + 88) = anchorPos[2];
@@ -3713,7 +3721,7 @@ void sub_9CD5F0(int a1, int a2)
       const int32_t player = sub_8F0680();
       sub_9CBFC0(PtrToInt32(sub_5F2A60()), 5u, 0.0f, player, 1);
       int32_t charPos[3] = {};
-      G4_VCALL<void>(*reinterpret_cast<void **>(tabBytes + 104), 52, PtrToInt32(charPos));
+      VCallSret(charPos, *reinterpret_cast<void **>(tabBytes + 104), 52);
       sub_9741D0(PtrToInt32(sub_5F2A60()), PtrToInt32(charPos));
     }
   }
@@ -7441,7 +7449,7 @@ void sub_9DD280(int a1, int a2, int a3)
         void *bodySub2 = GetVirtualBaseSubobject(*reinterpret_cast<void **>(curOwner + 1836), -12);
         const float waterLevelMeters = static_cast<float>(G4_VCALL<double>(bodySub2, 72, 2, 0));
         G4Vec3f charPos = {};
-        G4_VCALL<void>(curOwner, 52, PtrToInt32(&charPos));
+        VCallSret(&charPos, curOwner, 52);
         if ((waterLevelMeters * 100.0f) - (minWaterDepth + charPos.z) >= 0.001f)
           stepIn.motionMode = 1;
       }
@@ -7578,7 +7586,7 @@ void sub_9DD280(int a1, int a2, int a3)
         {
           uint32_t *nullNode = nullptr;
           uint32_t splashPos[3] = {};
-          G4_VCALL<void>(chU32, 52, PtrToInt32(splashPos));
+          VCallSret(splashPos, chU32, 52);
           void *vfxMgr = GetVfxManagerSingleton();
           uint32_t spawnedHandle = 0;
           sub_7B30D0(&spawnedHandle, PtrToInt32(vfxMgr), 213, splashPos, PtrToInt32(chU32), &nullNode, 0);
@@ -7644,7 +7652,7 @@ int32_t HandleCharacterAnimEventImpl(uint32_t *eventStr, int32_t *argVecWords, u
 
   auto playSfx3DAtChar = [&](const char *sfxName) {
     int32_t pos[3] = {};
-    G4_VCALL<void>(chBytes, 52, PtrToInt32(pos));
+    VCallSret(pos, chBytes, 52);
     uint8_t emitterBuf[32] = {};
     sub_AC50D0(
         reinterpret_cast<vox::EmitterHandle::Self *>(emitterBuf),
@@ -7791,7 +7799,7 @@ int32_t HandleCharacterAnimEventImpl(uint32_t *eventStr, int32_t *argVecWords, u
         uint32_t *nullNode = nullptr;
         sub_967F40(reinterpret_cast<uint32_t *>(&nullNode), nullptr);
         uint32_t charPos[3] = {};
-        G4_VCALL<void>(chBytes, 52, PtrToInt32(charPos));
+        VCallSret(charPos, chBytes, 52);
         uint32_t spawnedHandle = 0;
         sub_7B30D0(&spawnedHandle, sub_655B00(), vfxHash, charPos, chAddr, &nullNode, 0);
         sub_5F7820(&spawnedHandle, 0);
@@ -9127,7 +9135,7 @@ static_assert(sizeof(CharVehClimbQueryOut) == 44, "CharVehClimbQueryOut size mis
 
 static inline void InitClimbQuery(uint8_t *chBytes, CharVehClimbQueryIn &qIn, CharVehClimbQueryOut &qOut)
 {
-  G4_VCALL<void>(chBytes, 296, PtrToInt32(qIn.forward));
+  VCallSret(qIn.forward, chBytes, 296);
   qIn.field0C = 0;
   qIn.tagName = "PLAYER_COVER_CYLINDER";
   qIn.param14 = 80.0f;
@@ -9895,7 +9903,7 @@ void sub_9EB410(int a1, int a2, int a3)
           float targetPos[3] = {0.0f, 0.0f, 0.0f};
           auto *myNode = reinterpret_cast<int *>(sub_520290(chWords + 127));
           sub_5EBF20(myPos, myNode);
-          G4_VCALL<void>(Int32ToPtr(chWords[574]), 52, targetPos);
+          VCallSret(targetPos, Int32ToPtr(chWords[574]), 52);
           float dirToTarget[3] = {targetPos[0] - myPos[0], targetPos[1] - myPos[1], 0.0f};
           sub_5ED3D0(dirToTarget);
           uint32_t targetQuat[4] = {0u, 0u, 0u, FloatToBits(1.0f)};
@@ -10068,11 +10076,11 @@ void sub_9EB410(int a1, int a2, int a3)
         float myPos[3] = {};
         float targetPos[3] = {};
         float forward[3] = {};
-        G4_VCALL<void>(ch, 52, myPos);
-        G4_VCALL<void>(Int32ToPtr(chWords[574]), 52, targetPos);
+        VCallSret(myPos, ch, 52);
+        VCallSret(targetPos, Int32ToPtr(chWords[574]), 52);
         float toTarget[3] = {targetPos[0] - myPos[0], targetPos[1] - myPos[1], 0.0f};
         sub_5ED3D0(toTarget);
-        G4_VCALL<void>(ch, 296, forward);
+        VCallSret(forward, ch, 296);
         const float dotVal = std::fmin(
             std::fmax(toTarget[0] * forward[0] + toTarget[1] * forward[1] + toTarget[2] * forward[2], -1.0f), 1.0f);
         if (std::acos(dotVal) >= 0.7853982f)
@@ -10300,7 +10308,7 @@ void sub_9EB410(int a1, int a2, int a3)
       else
       {
         sub_5EBF20(myPos, reinterpret_cast<int *>(sub_520290(chWords + 139)));
-        G4_VCALL<void>(Int32ToPtr(chWords[574]), 52, targetPos);
+        VCallSret(targetPos, Int32ToPtr(chWords[574]), 52);
       }
       targetVec[0] = targetPos[0] - myPos[0];
       targetVec[1] = targetPos[1] - myPos[1];
@@ -10519,8 +10527,8 @@ int sub_9ED550(int a1)
       {
         float camDir[3] = {};
         float charPos[3] = {};
-        G4_VCALL<void>(camMgr[5], 36, camDir);
-        G4_VCALL<void>(ch, 52, charPos);
+        VCallSret(camDir, camMgr[5], 36);
+        VCallSret(charPos, ch, 52);
         *reinterpret_cast<float *>(ch + 2476) = charPos[0] + camDir[0] * 500.0f;
         *reinterpret_cast<float *>(ch + 2480) = charPos[1] + camDir[1] * 500.0f;
         *reinterpret_cast<float *>(ch + 2484) = charPos[2] + camDir[2] * 500.0f;
@@ -11984,7 +11992,7 @@ static void LoadAndPlayCinematicImpl(int32_t mgrAddr, char *sceneName, int32_t a
     void *sceneRoot = *reinterpret_cast<void **>(mgr + 60);
     void *anchorPtr = *reinterpret_cast<void **>(mgr + 136);
     float anchorPos[3] = {};
-    G4_VCALL<void>(anchorPtr, 52, anchorPos);
+    VCallSret(anchorPos, anchorPtr, 52);
     G4_VCALL<void>(sceneRoot, 184, anchorPos);
     G4_VCALL<void>(sceneRoot, 176, G4_VCALL<int>(anchorPtr, 56));
     glitch::scene::ISceneNode::updateAbsolutePosition(
@@ -12465,7 +12473,7 @@ int sub_9F7790(float *a1, int a2)
         const float minHitSq = isPlayer ? 944784.0f : 308025.0f;
 
         float bodyVel[3] = {};
-        G4_VCALL<void>(Int32ToPtr(otherBody), 100, bodyVel);
+        VCallSret(bodyVel, Int32ToPtr(otherBody), 100);
         const float speedSq = LengthSq3(bodyVel);
         if (speedSq <= minHitSq)
           continue;
@@ -12554,7 +12562,7 @@ int sub_9F7790(float *a1, int a2)
     if (boneIdx != 0)
     {
       float boneMat[16] = {};
-      G4_VCALL<void>(Int32ToPtr(boneBody), 156, boneMat);
+      VCallSret(boneMat, Int32ToPtr(boneBody), 156);
       glitch::scene::ISceneNode::setAbsoluteTransformation(
           reinterpret_cast<glitch::scene::ISceneNode::Self *>(Int32ToPtr(static_cast<int32_t>(boneNodeRaw))),
           reinterpret_cast<const glitch::core::CMatrix4<float> *>(boneMat));
@@ -12562,10 +12570,10 @@ int sub_9F7790(float *a1, int a2)
     else
     {
       float pelvisMat[16] = {};
-      G4_VCALL<void>(Int32ToPtr(boneBody), 156, pelvisMat);
+      VCallSret(pelvisMat, Int32ToPtr(boneBody), 156);
       float pelvisPos[3] = {pelvisMat[12], pelvisMat[13], pelvisMat[14]};
       float spineMat[16] = {};
-      G4_VCALL<void>(*reinterpret_cast<void **>(Int32ToPtr(chWords[1220] + 20)), 156, spineMat);
+      VCallSret(spineMat, *reinterpret_cast<void **>(Int32ToPtr(chWords[1220] + 20)), 156);
       float bodyAxis[3] = {spineMat[12] - pelvisPos[0], spineMat[13] - pelvisPos[1], 0.0f};
       sub_5ED3D0(bodyAxis);
 
@@ -12573,7 +12581,7 @@ int sub_9F7790(float *a1, int a2)
       {
         float deltaQuat[4] = {0.0f, 0.0f, 0.0f, 1.0f};
         float charFwd[3] = {};
-        G4_VCALL<void>(ch, 296, charFwd);
+        VCallSret(charFwd, ch, 296);
         charFwd[2] = 0.0f;
         sub_5ED3D0(charFwd);
         sub_5EB5D0(PtrToInt32(deltaQuat), charFwd, bodyAxis);
@@ -12651,7 +12659,7 @@ int sub_9F7790(float *a1, int a2)
       {
         const int32_t bodyObj = *reinterpret_cast<int32_t *>(Int32ToPtr(chWords[1220] + 4 * boneIdx + 4));
         float vel[4] = {};
-        G4_VCALL<void>(Int32ToPtr(bodyObj), 100, vel);
+        VCallSret(vel, Int32ToPtr(bodyObj), 100);
         const float factor = a1[1241] * (1.0f / a1[1240]);
         vel[0] += a1[1237] * factor;
         vel[1] += a1[1238] * factor;
