@@ -695,37 +695,18 @@ int gameswf::ASNetStream::play(gameswf::Player::Self **self, char *s)
   int v19;
   int v20;
   uint32_t *v21;
-  typedef gameswf::Self *_g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef size_t _g4_t_v24;
-  typedef gameswf::Self *_g4_t_v25;
-  typedef char _g4_t_v26;
-  typedef uint8_t _g4_t_v27[3];
-  typedef char *_g4_t_v28;
-  typedef gameswf::Self *_g4_t_v29;
-  typedef unsigned int _g4_t_v30;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v22)) > _g4_s0 ? (12u + sizeof(_g4_t_v22)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v23)) > _g4_s1 ? (12u + sizeof(_g4_t_v23)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v24)) > _g4_s2 ? (16u + sizeof(_g4_t_v24)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v25)) > _g4_s3 ? (24u + sizeof(_g4_t_v25)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v26)) > _g4_s4 ? (32u + sizeof(_g4_t_v26)) : _g4_s4,
-    _g4_s6 = (33u + sizeof(_g4_t_v27)) > _g4_s5 ? (33u + sizeof(_g4_t_v27)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v28)) > _g4_s6 ? (36u + sizeof(_g4_t_v28)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v29)) > _g4_s7 ? (44u + sizeof(_g4_t_v29)) : _g4_s7,
-    _g4_s9 = (48u + sizeof(_g4_t_v30)) > _g4_s8 ? (48u + sizeof(_g4_t_v30)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 12u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 12u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 16u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 24u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 32u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 33u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 36u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 44u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 48u);
+  gameswf::Self *v22;
+  int v23;
+  size_t v24;
+  gameswf::Self *v25;
+  struct alignas(4) {
+    char v26;
+    uint8_t v27[3];
+    char *v28;
+    int _pad_cap;
+    gameswf::Self *v29;
+    unsigned int v30;
+  } s_v26;
 
   v2 = (gameswf::ASNetStream::Self *)self;
   if ( *(self + 27) == nullptr )
@@ -740,68 +721,68 @@ int gameswf::ASNetStream::play(gameswf::Player::Self **self, char *s)
     *(self + 27) = (gameswf::Player::Self *)v21;
   }
   Workdir = gameswf::Player::getWorkdir(*(self + 4));
-  v26 = 1;
-  v27[0] = 0;
+  s_v26.v26 = 1;
+  s_v26.v27[0] = 0;
   if ( Workdir != nullptr )
   {
     v22 = (gameswf::Self *)Workdir;
     v24 = strlen(Workdir);
-    gameswf::String::resize((gameswf::String::Self *)&v26, v24);
-    v4 = (gameswf::Self *)v27;
-    if ( v26 == -1 )
-      v4 = v29;
+    gameswf::String::resize((gameswf::String::Self *)&s_v26, v24);
+    v4 = (gameswf::Self *)s_v26.v27;
+    if ( s_v26.v26 == -1 )
+      v4 = s_v26.v29;
     gameswf::Strcpy_s(v4, (char *)(v24 + 1), v22);
   }
-  LOWORD(v30) = -1;
-  BYTE2(v30) = 127;
-  HIBYTE(v30) |= 1u;
+  LOWORD(s_v26.v30) = -1;
+  BYTE2(s_v26.v30) = 127;
+  HIBYTE(s_v26.v30) |= 1u;
   if ( strchr(s, 58) != nullptr || (v7 = s, *s == 47) )
   {
-    gameswf::String::resize((gameswf::String::Self *)&v26, 0);
-    if ( v26 == -1 )
+    gameswf::String::resize((gameswf::String::Self *)&s_v26, 0);
+    if ( s_v26.v26 == -1 )
     {
-      v5 = v28;
-      v6 = v29;
+      v5 = s_v26.v28;
+      v6 = s_v26.v29;
     }
     else
     {
-      v5 = (char *)v26;
-      v6 = (gameswf::Self *)v27;
+      v5 = (char *)s_v26.v26;
+      v6 = (gameswf::Self *)s_v26.v27;
     }
     gameswf::Strcpy_s(v6, v5, (gameswf::Self *)&unk_1B15112);
-    v30 |= 0x7FFFFFu;
+    s_v26.v30 |= 0x7FFFFFu;
     v7 = s;
   }
   v8 = strlen(v7);
-  if ( v26 == -1 )
-    v9 = (int)(uintptr_t)(v28 - 1);
+  if ( s_v26.v26 == -1 )
+    v9 = (int)(uintptr_t)(s_v26.v28 - 1);
   else
-    v9 = v26 - 1;
+    v9 = s_v26.v26 - 1;
   v23 = v9;
-  gameswf::String::resize((gameswf::String::Self *)&v26, v9 + v8);
-  if ( v26 == -1 )
+  gameswf::String::resize((gameswf::String::Self *)&s_v26, v9 + v8);
+  if ( s_v26.v26 == -1 )
   {
-    v10 = v28;
-    v25 = v29;
+    v10 = s_v26.v28;
+    v25 = s_v26.v29;
   }
   else
   {
-    v25 = (gameswf::Self *)v27;
-    v10 = (char *)v26;
+    v25 = (gameswf::Self *)s_v26.v27;
+    v10 = (char *)s_v26.v26;
   }
   gameswf::Strcpy_s((gameswf::Self *)((char *)v25 + v23), v10, (gameswf::Self *)s);
-  v30 |= 0x7FFFFFu;
-  if ( self + 14 != (gameswf::Player::Self **)&v26 )
+  s_v26.v30 |= 0x7FFFFFu;
+  if ( self + 14 != (gameswf::Player::Self **)&s_v26 )
   {
-    if ( v26 == -1 )
-      v11 = (int)(uintptr_t)(v28 - 1);
+    if ( s_v26.v26 == -1 )
+      v11 = (int)(uintptr_t)(s_v26.v28 - 1);
     else
-      v11 = v26 - 1;
+      v11 = s_v26.v26 - 1;
     gameswf::String::resize((gameswf::String::Self *)(self + 14), v11);
     LOBYTE(v12) = *((uint8_t *)self + 56);
-    v13 = (gameswf::Self *)v27;
-    if ( v26 == -1 )
-      v13 = v29;
+    v13 = (gameswf::Self *)s_v26.v27;
+    if ( s_v26.v26 == -1 )
+      v13 = s_v26.v29;
     if ( (uint8_t)(uintptr_t)(v12) == 0xFF )
     {
       v12 = (char *)*(self + 15);
@@ -813,17 +794,17 @@ int gameswf::ASNetStream::play(gameswf::Player::Self **self, char *s)
       v14 = (gameswf::Self *)((char *)self + 57);
     }
     gameswf::Strcpy_s(v14, v12, v13);
-    if ( (uint8_t *)(v30 & 0x7FFFFF) == ((uint8_t *)(uintptr_t)0x7FFFFF) )
+    if ( (uint8_t *)(s_v26.v30 & 0x7FFFFF) == ((uint8_t *)(uintptr_t)0x7FFFFF) )
     {
-      if ( v26 == -1 )
+      if ( s_v26.v26 == -1 )
       {
-        v17 = v29;
-        v18 = (int)(uintptr_t)(v28 - 1);
+        v17 = s_v26.v29;
+        v18 = (int)(uintptr_t)(s_v26.v28 - 1);
       }
       else
       {
-        v17 = (gameswf::Self *)v27;
-        v18 = v26 - 1;
+        v17 = (gameswf::Self *)s_v26.v27;
+        v18 = s_v26.v26 - 1;
       }
       v15 = 5381;
       if ( v18 > 0 )
@@ -841,19 +822,19 @@ int gameswf::ASNetStream::play(gameswf::Player::Self **self, char *s)
         v2 = (gameswf::ASNetStream::Self *)self;
         v15 = v15 << 9 >> 9;
       }
-      v30 = v15 & 0x7FFFFF | v30 & 0xFF800000;
+      s_v26.v30 = v15 & 0x7FFFFF | s_v26.v30 & 0xFF800000;
     }
     else
     {
-      v15 = (int)(v30 << 9) >> 9;
+      v15 = (int)(s_v26.v30 << 9) >> 9;
     }
     *((uint32_t *)v2 + 18) = v15 & 0x7FFFFF | *((uint32_t *)v2 + 18) & 0xFF800000;
   }
   *((uint8_t *)v2 + 77) = 1;
   glf::Condition::Signal((gameswf::ASNetStream::Self *)((char *)v2 + 116));
   result = gameswf::VideoHandler::reinit(*((gameswf::VideoHandler::Self **)v2 + 30));
-  if ( v26 == -1 && (v30 & 0x1000000) != 0 )
-    return gameswf::free_internal(v29);
+  if ( s_v26.v26 == -1 && (s_v26.v30 & 0x1000000) != 0 )
+    return gameswf::free_internal(s_v26.v29);
   return result;
 }
 
@@ -972,98 +953,74 @@ int gameswf::ASNetStream::setStatus(gameswf::ASNetStream::Self *self, char *s, g
   int v35;
   int v36;
   int v37;
-  typedef char *_g4_t_v38;
-  typedef char *_g4_t_v39;
-  typedef int _g4_t_v40;
-  typedef char _g4_t_v41;
-  typedef uint8_t _g4_t_v42[3];
-  typedef char *_g4_t_v43;
-  typedef gameswf::Self *_g4_t_v44;
-  typedef unsigned int _g4_t_v45;
-  typedef char _g4_t_v46;
-  typedef uint8_t _g4_t_v47[3];
-  typedef char *_g4_t_v48;
-  typedef gameswf::Self *_g4_t_v49;
-  typedef unsigned int _g4_t_v50;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v38)) > _g4_s0 ? (0u + sizeof(_g4_t_v38)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v39)) > _g4_s1 ? (0u + sizeof(_g4_t_v39)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v40)) > _g4_s2 ? (4u + sizeof(_g4_t_v40)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v41)) > _g4_s3 ? (16u + sizeof(_g4_t_v41)) : _g4_s3,
-    _g4_s5 = (17u + sizeof(_g4_t_v42)) > _g4_s4 ? (17u + sizeof(_g4_t_v42)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v43)) > _g4_s5 ? (20u + sizeof(_g4_t_v43)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v44)) > _g4_s6 ? (28u + sizeof(_g4_t_v44)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v45)) > _g4_s7 ? (32u + sizeof(_g4_t_v45)) : _g4_s7,
-    _g4_s9 = (36u + sizeof(_g4_t_v46)) > _g4_s8 ? (36u + sizeof(_g4_t_v46)) : _g4_s8,
-    _g4_s10 = (37u + sizeof(_g4_t_v47)) > _g4_s9 ? (37u + sizeof(_g4_t_v47)) : _g4_s9,
-    _g4_s11 = (40u + sizeof(_g4_t_v48)) > _g4_s10 ? (40u + sizeof(_g4_t_v48)) : _g4_s10,
-    _g4_s12 = (48u + sizeof(_g4_t_v49)) > _g4_s11 ? (48u + sizeof(_g4_t_v49)) : _g4_s11,
-    _g4_s13 = (52u + sizeof(_g4_t_v50)) > _g4_s12 ? (52u + sizeof(_g4_t_v50)) : _g4_s12
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s13];
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 0u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 0u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 4u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 16u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 17u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 20u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 28u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 32u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 36u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 37u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 40u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 48u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 52u);
+  char *v38;
+  char *v39;
+  int v40;
+  struct alignas(4) {
+    char v41;
+    uint8_t v42[3];
+    char *v43;
+    int _pad_cap;
+    gameswf::Self *v44;
+    unsigned int v45;
+  } s_v41;
+  struct alignas(4) {
+    char v46;
+    uint8_t v47[3];
+    char *v48;
+    int _pad_cap;
+    gameswf::Self *v49;
+    unsigned int v50;
+  } s_v46;
 
   result = *((uint8_t *)self + 76);
   if ( (uint8_t)result != 0 )
   {
     GlobalMutex = (pthread_mutex_t **)gameswf::getGlobalMutex();
     glf::Mutex::Lock(GlobalMutex);
-    v41 = 1;
-    v42[0] = 0;
-    LOWORD(v45) = -1;
-    v46 = 1;
-    v47[0] = 0;
-    HIBYTE(v45) = ((uint16_t)(HIWORD(v45) | 0x7F) >> 8) | 1;
-    BYTE2(v45) = 127;
-    LOWORD(v50) = -1;
-    BYTE2(v50) = 127;
-    HIBYTE(v50) |= 1u;
+    s_v41.v41 = 1;
+    s_v41.v42[0] = 0;
+    LOWORD(s_v41.v45) = -1;
+    s_v46.v46 = 1;
+    s_v46.v47[0] = 0;
+    HIBYTE(s_v41.v45) = ((uint16_t)(HIWORD(s_v41.v45) | 0x7F) >> 8) | 1;
+    BYTE2(s_v41.v45) = 127;
+    LOWORD(s_v46.v50) = -1;
+    BYTE2(s_v46.v50) = 127;
+    HIBYTE(s_v46.v50) |= 1u;
     if ( s != nullptr )
     {
       v5 = strlen(s);
-      gameswf::String::resize((gameswf::String::Self *)&v46, v5);
-      if ( v46 == -1 )
+      gameswf::String::resize((gameswf::String::Self *)&s_v46, v5);
+      if ( s_v46.v46 == -1 )
       {
-        v6 = v48;
-        v7 = v49;
+        v6 = s_v46.v48;
+        v7 = s_v46.v49;
       }
       else
       {
-        v6 = (char *)v46;
-        v7 = (gameswf::Self *)v47;
+        v6 = (char *)s_v46.v46;
+        v7 = (gameswf::Self *)s_v46.v47;
       }
       gameswf::Strcpy_s(v7, v6, (gameswf::Self *)s);
-      v50 |= 0x7FFFFFu;
+      s_v46.v50 |= 0x7FFFFFu;
     }
     if ( a3 != nullptr )
     {
       v8 = strlen((const char *)a3);
-      gameswf::String::resize((gameswf::String::Self *)&v41, v8);
-      if ( v41 == -1 )
+      gameswf::String::resize((gameswf::String::Self *)&s_v41, v8);
+      if ( s_v41.v41 == -1 )
       {
-        v9 = v43;
-        v10 = v44;
+        v9 = s_v41.v43;
+        v10 = s_v41.v44;
       }
       else
       {
-        v9 = (char *)v41;
-        v10 = (gameswf::Self *)v42;
+        v9 = (char *)s_v41.v41;
+        v10 = (gameswf::Self *)s_v41.v42;
       }
       gameswf::Strcpy_s(v10, v9, a3);
-      v45 |= 0x7FFFFFu;
+      s_v41.v45 |= 0x7FFFFFu;
     }
     v11 = *((uint32_t *)self + 24);
     v12 = *((uint32_t *)self + 25);
@@ -1101,15 +1058,15 @@ int gameswf::ASNetStream::setStatus(gameswf::ASNetStream::Self *self, char *s, g
     {
       *v14 = 1;
       v14[1] = 0;
-      if ( v41 == -1 )
-        v15 = (int)(uintptr_t)(v43 - 1);
+      if ( s_v41.v41 == -1 )
+        v15 = (int)(uintptr_t)(s_v41.v43 - 1);
       else
-        v15 = v41 - 1;
+        v15 = s_v41.v41 - 1;
       gameswf::String::resize((gameswf::String::Self *)v14, v15);
       LOBYTE(v16) = *v14;
-      v17 = (gameswf::Self *)v42;
-      if ( v41 == -1 )
-        v17 = v44;
+      v17 = (gameswf::Self *)s_v41.v42;
+      if ( s_v41.v41 == -1 )
+        v17 = s_v41.v44;
       if ( (uint8_t)(uintptr_t)(v16) == 0xFF )
       {
         v16 = *((char **)v14 + 1);
@@ -1121,17 +1078,17 @@ int gameswf::ASNetStream::setStatus(gameswf::ASNetStream::Self *self, char *s, g
         v18 = (gameswf::Self *)(v14 + 1);
       }
       gameswf::Strcpy_s(v18, v16, v17);
-      if ( (uint8_t *)(v45 & 0x7FFFFF) == ((uint8_t *)(uintptr_t)0x7FFFFF) )
+      if ( (uint8_t *)(s_v41.v45 & 0x7FFFFF) == ((uint8_t *)(uintptr_t)0x7FFFFF) )
       {
-        if ( v41 == -1 )
+        if ( s_v41.v41 == -1 )
         {
-          v34 = v44;
-          v35 = (int)(uintptr_t)(v43 - 1);
+          v34 = s_v41.v44;
+          v35 = (int)(uintptr_t)(s_v41.v43 - 1);
         }
         else
         {
-          v34 = (gameswf::Self *)v42;
-          v35 = v41 - 1;
+          v34 = (gameswf::Self *)s_v41.v42;
+          v35 = s_v41.v41 - 1;
         }
         v19 = 5381;
         if ( v35 > 0 )
@@ -1150,11 +1107,11 @@ int gameswf::ASNetStream::setStatus(gameswf::ASNetStream::Self *self, char *s, g
           v14 = v39;
           v19 = v19 << 9 >> 9;
         }
-        v45 = v19 & 0x7FFFFF | v45 & 0xFF800000;
+        s_v41.v45 = v19 & 0x7FFFFF | s_v41.v45 & 0xFF800000;
       }
       else
       {
-        v19 = (int)(v45 << 9) >> 9;
+        v19 = (int)(s_v41.v45 << 9) >> 9;
       }
       v20 = *((uint32_t *)v14 + 4) & 0xFF800000;
       v14[20] = 1;
@@ -1163,15 +1120,15 @@ int gameswf::ASNetStream::setStatus(gameswf::ASNetStream::Self *self, char *s, g
       *((uint32_t *)v14 + 4) = v21;
       v14[18] = BYTE2(v21) & 0x7F;
       v14[19] = HIBYTE(v21) | 1;
-      if ( v46 == -1 )
-        v22 = (int)(uintptr_t)(v48 - 1);
+      if ( s_v46.v46 == -1 )
+        v22 = (int)(uintptr_t)(s_v46.v48 - 1);
       else
-        v22 = v46 - 1;
+        v22 = s_v46.v46 - 1;
       gameswf::String::resize((gameswf::String::Self *)(v14 + 20), v22);
       LOBYTE(v23) = v14[20];
-      v24 = (gameswf::Self *)v47;
-      if ( v46 == -1 )
-        v24 = v49;
+      v24 = (gameswf::Self *)s_v46.v47;
+      if ( s_v46.v46 == -1 )
+        v24 = s_v46.v49;
       if ( (uint8_t)(uintptr_t)(v23) == 0xFF )
       {
         v23 = *((char **)v14 + 6);
@@ -1183,17 +1140,17 @@ int gameswf::ASNetStream::setStatus(gameswf::ASNetStream::Self *self, char *s, g
         v25 = (gameswf::Self *)(v14 + 21);
       }
       gameswf::Strcpy_s(v25, v23, v24);
-      if ( (uint8_t *)(v50 & 0x7FFFFF) == ((uint8_t *)(uintptr_t)0x7FFFFF) )
+      if ( (uint8_t *)(s_v46.v50 & 0x7FFFFF) == ((uint8_t *)(uintptr_t)0x7FFFFF) )
       {
-        if ( v46 == -1 )
+        if ( s_v46.v46 == -1 )
         {
-          v30 = v49;
-          v31 = (int)(uintptr_t)(v48 - 1);
+          v30 = s_v46.v49;
+          v31 = (int)(uintptr_t)(s_v46.v48 - 1);
         }
         else
         {
-          v30 = (gameswf::Self *)v47;
-          v31 = v46 - 1;
+          v30 = (gameswf::Self *)s_v46.v47;
+          v31 = s_v46.v46 - 1;
         }
         v26 = 5381;
         if ( v31 > 0 )
@@ -1212,11 +1169,11 @@ int gameswf::ASNetStream::setStatus(gameswf::ASNetStream::Self *self, char *s, g
           v14 = v38;
           v26 = v26 << 9 >> 9;
         }
-        v50 = v26 & 0x7FFFFF | v50 & 0xFF800000;
+        s_v46.v50 = v26 & 0x7FFFFF | s_v46.v50 & 0xFF800000;
       }
       else
       {
-        v26 = (int)(v50 << 9) >> 9;
+        v26 = (int)(s_v46.v50 << 9) >> 9;
       }
       v27 = v26 & 0x7FFFFF | *((uint32_t *)v14 + 9) & 0xFF800000;
       *((uint32_t *)v14 + 9) = v27;
@@ -1226,10 +1183,10 @@ int gameswf::ASNetStream::setStatus(gameswf::ASNetStream::Self *self, char *s, g
     *((uint32_t *)self + 24) = v40;
     v28 = (pthread_mutex_t **)gameswf::getGlobalMutex();
     result = glf::Mutex::Unlock(v28);
-    if ( v46 == -1 && (v50 & 0x1000000) != 0 )
-      result = gameswf::free_internal(v49);
-    if ( v41 == -1 && (v45 & 0x1000000) != 0 )
-      return gameswf::free_internal(v44);
+    if ( s_v46.v46 == -1 && (s_v46.v50 & 0x1000000) != 0 )
+      result = gameswf::free_internal(s_v46.v49);
+    if ( s_v41.v41 == -1 && (s_v41.v45 & 0x1000000) != 0 )
+      return gameswf::free_internal(s_v41.v44);
   }
   return result;
 }
@@ -1351,25 +1308,11 @@ int gameswf::ASNetStream::openStream(gameswf::ASNetStream::Self *a1, uint32_t *a
   char v29; // di
   unsigned int v30;
   unsigned int v31;
-  typedef uint32_t *_g4_t_v32;
-  typedef uint32_t *_g4_t_v33;
-  typedef uint32_t *_g4_t_v34;
-  typedef uint32_t *_g4_t_v35;
-  typedef uint32_t _g4_t_v36[97];
-  enum : size_t {
-    _g4_s0 = 496u,
-    _g4_s1 = (12u + sizeof(_g4_t_v32)) > _g4_s0 ? (12u + sizeof(_g4_t_v32)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v33)) > _g4_s1 ? (16u + sizeof(_g4_t_v33)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v34)) > _g4_s2 ? (24u + sizeof(_g4_t_v34)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v35)) > _g4_s3 ? (28u + sizeof(_g4_t_v35)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v36)) > _g4_s4 ? (40u + sizeof(_g4_t_v36)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 12u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 16u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 24u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 28u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 40u);
+  uint32_t *v32;
+  uint32_t *v33;
+  uint32_t *v34;
+  uint32_t *v35;
+  alignas(8) uint32_t v36[97];
 
   result = 0;
   if ( *(uint32_t *)*a2 != 0 )
@@ -2359,79 +2302,35 @@ int gameswf::ASNetStream::run(long double a1, gameswf::ASNetStream::Self *self)
   gameswf::Self *v6;
   char v7;
   uint8_t *v8;
-  typedef pthread_mutex_t **_g4_t_v9;
-  typedef uint8_t _g4_t_v10[40];
-  typedef int _g4_t_v11;
-  typedef char _g4_t_v12;
-  typedef char _g4_t_v13;
-  typedef gameswf::Self *_g4_t_v14;
-  typedef int16_t _g4_t_v15;
-  typedef char _g4_t_v16;
-  typedef char _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef uint8_t _g4_t_v20[376];
-  typedef uint32_t _g4_t_v21[112];
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef uint8_t _g4_t_v31[49];
-  enum : size_t {
-    _g4_s0 = 1152u,
-    _g4_s1 = (4u + sizeof(_g4_t_v9)) > _g4_s0 ? (4u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v10)) > _g4_s1 ? (16u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (56u + sizeof(_g4_t_v11)) > _g4_s2 ? (56u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (60u + sizeof(_g4_t_v12)) > _g4_s3 ? (60u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (61u + sizeof(_g4_t_v13)) > _g4_s4 ? (61u + sizeof(_g4_t_v13)) : _g4_s4,
-    _g4_s6 = (72u + sizeof(_g4_t_v14)) > _g4_s5 ? (72u + sizeof(_g4_t_v14)) : _g4_s5,
-    _g4_s7 = (76u + sizeof(_g4_t_v15)) > _g4_s6 ? (76u + sizeof(_g4_t_v15)) : _g4_s6,
-    _g4_s8 = (78u + sizeof(_g4_t_v16)) > _g4_s7 ? (78u + sizeof(_g4_t_v16)) : _g4_s7,
-    _g4_s9 = (79u + sizeof(_g4_t_v17)) > _g4_s8 ? (79u + sizeof(_g4_t_v17)) : _g4_s8,
-    _g4_s10 = (112u + sizeof(_g4_t_v18)) > _g4_s9 ? (112u + sizeof(_g4_t_v18)) : _g4_s9,
-    _g4_s11 = (116u + sizeof(_g4_t_v19)) > _g4_s10 ? (116u + sizeof(_g4_t_v19)) : _g4_s10,
-    _g4_s12 = (144u + sizeof(_g4_t_v20)) > _g4_s11 ? (144u + sizeof(_g4_t_v20)) : _g4_s11,
-    _g4_s13 = (520u + sizeof(_g4_t_v21)) > _g4_s12 ? (520u + sizeof(_g4_t_v21)) : _g4_s12,
-    _g4_s14 = (968u + sizeof(_g4_t_v22)) > _g4_s13 ? (968u + sizeof(_g4_t_v22)) : _g4_s13,
-    _g4_s15 = (972u + sizeof(_g4_t_v23)) > _g4_s14 ? (972u + sizeof(_g4_t_v23)) : _g4_s14,
-    _g4_s16 = (976u + sizeof(_g4_t_v24)) > _g4_s15 ? (976u + sizeof(_g4_t_v24)) : _g4_s15,
-    _g4_s17 = (980u + sizeof(_g4_t_v25)) > _g4_s16 ? (980u + sizeof(_g4_t_v25)) : _g4_s16,
-    _g4_s18 = (984u + sizeof(_g4_t_v26)) > _g4_s17 ? (984u + sizeof(_g4_t_v26)) : _g4_s17,
-    _g4_s19 = (988u + sizeof(_g4_t_v27)) > _g4_s18 ? (988u + sizeof(_g4_t_v27)) : _g4_s18,
-    _g4_s20 = (992u + sizeof(_g4_t_v28)) > _g4_s19 ? (992u + sizeof(_g4_t_v28)) : _g4_s19,
-    _g4_s21 = (996u + sizeof(_g4_t_v29)) > _g4_s20 ? (996u + sizeof(_g4_t_v29)) : _g4_s20,
-    _g4_s22 = (1000u + sizeof(_g4_t_v30)) > _g4_s21 ? (1000u + sizeof(_g4_t_v30)) : _g4_s21,
-    _g4_s23 = (1004u + sizeof(_g4_t_v31)) > _g4_s22 ? (1004u + sizeof(_g4_t_v31)) : _g4_s22
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s23];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 4u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 16u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 56u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 60u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 61u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 72u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 76u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 78u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 79u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 112u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 116u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 144u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 520u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 968u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 972u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 976u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 980u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 984u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 988u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 992u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 996u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 1000u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 1004u);
+  pthread_mutex_t **v9;
+  alignas(4) uint8_t v10[40];
+  struct alignas(8) {
+    int v11;
+    char v12;
+    char v13;
+    uint8_t _pad6[10];
+    gameswf::Self *v14;
+    int16_t v15;
+    char v16;
+    char v17;
+    uint8_t _pad24[32];
+    int v18;
+    int v19;
+    uint8_t _pad64[24];
+    uint8_t v20[376];
+    uint32_t v21[112];
+    int v22;
+    int v23;
+    int v24;
+    int v25;
+    int v26;
+    int v27;
+    int v28;
+    int v29;
+    int v30;
+    uint8_t v31[49];
+    uint8_t _pad_tail[3];
+  } ctx;
 
   result = *((uint8_t *)self + 76);
   if ( (uint8_t)result != 0 )
@@ -2454,26 +2353,26 @@ int gameswf::ASNetStream::run(long double a1, gameswf::ASNetStream::Self *self)
         goto LABEL_15;
 LABEL_4:
       gameswf::File::Construct((gameswf::File::Self *)v10, v3, "rb");
-      v11 = (int)(uintptr_t)(v10);
-      v12 = 1;
-      v15 = -1;
-      v13 = 0;
-      v16 = 127;
-      v17 |= 1u;
-      memset(v31, 0, sizeof(v31));
-      v18 = 0;
-      v21[110] = 0;
-      v21[111] = 0;
-      v22 = 0;
-      v23 = 0;
-      v24 = 0;
-      v25 = 0;
-      v26 = 1;
-      v27 = 0;
-      v28 = 0;
-      v29 = 0;
-      v30 = 0;
-      v4 = gameswf::ASNetStream::openStream(self, (uint32_t *)(&v11));
+      ctx.v11 = (int)(uintptr_t)(v10);
+      ctx.v12 = 1;
+      ctx.v15 = -1;
+      ctx.v13 = 0;
+      ctx.v16 = 127;
+      ctx.v17 |= 1u;
+      memset(ctx.v31, 0, sizeof(ctx.v31));
+      ctx.v18 = 0;
+      ctx.v21[110] = 0;
+      ctx.v21[111] = 0;
+      ctx.v22 = 0;
+      ctx.v23 = 0;
+      ctx.v24 = 0;
+      ctx.v25 = 0;
+      ctx.v26 = 1;
+      ctx.v27 = 0;
+      ctx.v28 = 0;
+      ctx.v29 = 0;
+      ctx.v30 = 0;
+      v4 = gameswf::ASNetStream::openStream(self, (uint32_t *)(&ctx));
       gameswf::String::resize((gameswf::ASNetStream::Self *)((char *)self + 56), 0);
       LOBYTE(v5) = *((uint8_t *)self + 56);
       if ( (uint8_t)(uintptr_t)(v5) == 0xFF )
@@ -2490,23 +2389,23 @@ LABEL_4:
       *((uint32_t *)self + 18) |= 0x7FFFFFu;
       if ( v4 == 0 )
       {
-        if ( v12 != -1 )
+        if ( ctx.v12 != -1 )
           goto LABEL_8;
 LABEL_21:
-        if ( (v17 & 1) != 0 )
-          gameswf::free_internal(v14);
+        if ( (ctx.v17 & 1) != 0 )
+          gameswf::free_internal(ctx.v14);
         goto LABEL_8;
       }
       gameswf::ASNetStream::setStatus(self, "status", (gameswf::Self *)"NetStream.Play.Start");
-      v24 = 0;
-      while ( (int)ogg_sync_pageout(&v19, v20) > 0 )
+      ctx.v24 = 0;
+      while ( (int)ogg_sync_pageout(&ctx.v19, ctx.v20) > 0 )
       {
-        if ( v22 != 0 )
-          ogg_stream_pagein(v21, v20);
+        if ( ctx.v22 != 0 )
+          ogg_stream_pagein(ctx.v21, ctx.v20);
       }
-      gameswf::ASNetStream::readStream(a1, (gameswf::timer::Self *)(self), (int)(uintptr_t)(&v11));
-      gameswf::ASNetStream::closeStream((int)(uintptr_t)(self), (int)(uintptr_t)(&v11));
-      if ( v12 == -1 )
+      gameswf::ASNetStream::readStream(a1, (gameswf::timer::Self *)(self), (int)(uintptr_t)(&ctx));
+      gameswf::ASNetStream::closeStream((int)(uintptr_t)(self), (int)(uintptr_t)(&ctx));
+      if ( ctx.v12 == -1 )
         goto LABEL_21;
 LABEL_8:
       gameswf::File::Destroy((gameswf::File::Self *)v10);
