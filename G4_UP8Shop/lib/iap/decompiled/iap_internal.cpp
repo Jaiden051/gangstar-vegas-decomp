@@ -5460,10 +5460,12 @@ static int g4_compat_def_2(
   union { uint8_t v16; uint8_t v17; };
   uint32_t *v18;
   int v19;
-  alignas(16) int v20;
-  uint32_t *v21;
-  alignas(8) int v22;
-  int v23;
+  struct SharedPtrPair {
+    int px;
+    uint32_t *pn;
+  };
+  SharedPtrPair lhs;
+  SharedPtrPair rhs;
 
   v2 = (uint32_t *)a1[1];
   v19 = *a1;
@@ -5472,20 +5474,20 @@ static int g4_compat_def_2(
   v3 = a1;
   for ( i = a1 - 2; ; i -= 2 )
   {
-    v22 = *i;
+    rhs.px = *i;
     v18 = i;
-    v23 = i[1];
-    if ( v23 != 0 )
-      ++*(uint32_t *)(v23 + 4);
-    v20 = v19;
-    v21 = v2;
+    rhs.pn = (uint32_t *)i[1];
+    if ( rhs.pn != nullptr )
+      ++rhs.pn[1];
+    lhs.px = v19;
+    lhs.pn = v2;
     if ( v2 != nullptr )
       ++v2[1];
-    v9 = a2(&v20, &v22);
-    v10 = v21;
-    if ( v21 != nullptr )
+    v9 = a2(reinterpret_cast<int *>(&lhs), reinterpret_cast<int *>(&rhs));
+    v10 = lhs.pn;
+    if ( lhs.pn != nullptr )
     {
-      v6 = v21[1]-- == 1;
+      v6 = lhs.pn[1]-- == 1;
       if ( v6 )
       {
         v13 = v10;
@@ -5495,20 +5497,20 @@ static int g4_compat_def_2(
         v9 = v16;
         if ( v6 )
         {
-          (*(void (**)(uint32_t, uint32_t *))(*v13 + 12))(v16, v13);
+          G4_VCALL<void>(v13, 12);
           v9 = v16;
         }
       }
     }
-    result = v23;
-    if ( v23 != 0 )
+    result = (int)(uintptr_t)rhs.pn;
+    if ( rhs.pn != nullptr )
     {
-      v6 = (*(uint32_t *)(v23 + 4))-- == 1;
+      v6 = rhs.pn[1]-- == 1;
       if ( v6 )
       {
-        v14 = (uint32_t *)result;
+        v14 = rhs.pn;
         v17 = v9;
-        G4_VCALL<void>(result, 8);
+        G4_VCALL<void>(rhs.pn, 8);
         result = (int)(uintptr_t)v14;
         v6 = v14[2]-- == 1;
         v9 = v17;
@@ -5540,7 +5542,7 @@ LABEL_7:
     }
     v3 = v18;
   }
-  result = (*(int (**)(uint32_t, uint32_t *))(*v14 + 12))(v17, v14);
+  result = G4_VCALL<int>(v14, 12);
   if ( v17 != 0 )
     goto LABEL_7;
 LABEL_22:
@@ -5615,10 +5617,12 @@ void g4_std_compat::insertion_sort_b55e4c(
   uint32_t *v24;
   int *v25;
   int v26;
-  alignas(16) int v27;
-  uint32_t *v28;
-  alignas(8) int v29;
-  uint32_t *v30;
+  struct SharedPtrPair {
+    int px;
+    uint32_t *pn;
+  };
+  SharedPtrPair lhs;
+  SharedPtrPair rhs;
 
   if ( a2 != a1 )
   {
@@ -5628,20 +5632,20 @@ void g4_std_compat::insertion_sort_b55e4c(
       v21 = -v3;
       do
       {
-        v29 = *a1;
-        v30 = (uint32_t *)a1[1];
-        if ( v30 != nullptr )
-          ++v30[1];
-        v27 = *(uint32_t *)v3;
-        v28 = *(uint32_t **)(v3 + 4);
-        if ( v28 != nullptr )
-          ++v28[1];
-        v4 = a3(&v27, &v29);
-        v5 = v28;
+        rhs.px = *a1;
+        rhs.pn = (uint32_t *)a1[1];
+        if ( rhs.pn != nullptr )
+          ++rhs.pn[1];
+        lhs.px = *(uint32_t *)v3;
+        lhs.pn = *(uint32_t **)(v3 + 4);
+        if ( lhs.pn != nullptr )
+          ++lhs.pn[1];
+        v4 = a3(reinterpret_cast<int *>(&lhs), reinterpret_cast<int *>(&rhs));
+        v5 = lhs.pn;
         v6 = v4;
-        if ( v28 != nullptr )
+        if ( lhs.pn != nullptr )
         {
-          v7 = v28[1]-- == 1;
+          v7 = lhs.pn[1]-- == 1;
           if ( v7 )
           {
             v20 = v4;
@@ -5655,9 +5659,9 @@ void g4_std_compat::insertion_sort_b55e4c(
             }
           }
         }
-        v8 = v30;
-        if ( v30 != nullptr
-          && (v7 = v30[1] == 1, --v30[1], v7)
+        v8 = rhs.pn;
+        if ( rhs.pn != nullptr
+          && (v7 = rhs.pn[1] == 1, --rhs.pn[1], v7)
           && (v19 = v6, G4_VCALL<void>(v8, 8), v7 = v8[2] == 1, --v8[2], v6 = v19, v7) )
         {
           G4_VCALL<void>(v8, 12);
@@ -5706,7 +5710,7 @@ LABEL_13:
                   if ( --v17 == 0 )
                     goto LABEL_24;
                 }
-                (*(void (**)(uint32_t *, uint32_t *))(*v15 + 12))(v18, v15);
+                G4_VCALL<void>(v15, 12);
                 v7 = v17-- == 1;
                 v11 = v18;
               }
@@ -6404,10 +6408,12 @@ static int g4_compat_def_3(
   union { uint8_t v16; uint8_t v17; };
   uint32_t *v18;
   int v19;
-  alignas(16) int v20;
-  uint32_t *v21;
-  alignas(8) int v22;
-  int v23;
+  struct SharedPtrPair {
+    int px;
+    uint32_t *pn;
+  };
+  SharedPtrPair lhs;
+  SharedPtrPair rhs;
 
   v2 = (uint32_t *)a1[1];
   v19 = *a1;
@@ -6416,20 +6422,20 @@ static int g4_compat_def_3(
   v3 = a1;
   for ( i = a1 - 2; ; i -= 2 )
   {
-    v22 = *i;
+    rhs.px = *i;
     v18 = i;
-    v23 = i[1];
-    if ( v23 != 0 )
-      ++*(uint32_t *)(v23 + 4);
-    v20 = v19;
-    v21 = v2;
+    rhs.pn = (uint32_t *)i[1];
+    if ( rhs.pn != nullptr )
+      ++rhs.pn[1];
+    lhs.px = v19;
+    lhs.pn = v2;
     if ( v2 != nullptr )
       ++v2[1];
-    v9 = a2(&v20, &v22);
-    v10 = v21;
-    if ( v21 != nullptr )
+    v9 = a2(reinterpret_cast<int *>(&lhs), reinterpret_cast<int *>(&rhs));
+    v10 = lhs.pn;
+    if ( lhs.pn != nullptr )
     {
-      v6 = v21[1]-- == 1;
+      v6 = lhs.pn[1]-- == 1;
       if ( v6 )
       {
         v13 = v10;
@@ -6439,20 +6445,20 @@ static int g4_compat_def_3(
         v9 = v16;
         if ( v6 )
         {
-          (*(void (**)(uint32_t, uint32_t *))(*v13 + 12))(v16, v13);
+          G4_VCALL<void>(v13, 12);
           v9 = v16;
         }
       }
     }
-    result = v23;
-    if ( v23 != 0 )
+    result = (int)(uintptr_t)rhs.pn;
+    if ( rhs.pn != nullptr )
     {
-      v6 = (*(uint32_t *)(v23 + 4))-- == 1;
+      v6 = rhs.pn[1]-- == 1;
       if ( v6 )
       {
-        v14 = (uint32_t *)result;
+        v14 = rhs.pn;
         v17 = v9;
-        G4_VCALL<void>(result, 8);
+        G4_VCALL<void>(rhs.pn, 8);
         result = (int)(uintptr_t)v14;
         v6 = v14[2]-- == 1;
         v9 = v17;
@@ -6484,7 +6490,7 @@ LABEL_7:
     }
     v3 = v18;
   }
-  result = (*(int (**)(uint32_t, uint32_t *))(*v14 + 12))(v17, v14);
+  result = G4_VCALL<int>(v14, 12);
   if ( v17 != 0 )
     goto LABEL_7;
 LABEL_22:
@@ -6559,10 +6565,12 @@ void g4_std_compat::insertion_sort_bd9356(
   uint32_t *v24;
   int *v25;
   int v26;
-  alignas(16) int v27;
-  uint32_t *v28;
-  alignas(8) int v29;
-  uint32_t *v30;
+  struct SharedPtrPair {
+    int px;
+    uint32_t *pn;
+  };
+  SharedPtrPair lhs;
+  SharedPtrPair rhs;
 
   if ( a2 != a1 )
   {
@@ -6572,20 +6580,20 @@ void g4_std_compat::insertion_sort_bd9356(
       v21 = -v3;
       do
       {
-        v29 = *a1;
-        v30 = (uint32_t *)a1[1];
-        if ( v30 != nullptr )
-          ++v30[1];
-        v27 = *(uint32_t *)v3;
-        v28 = *(uint32_t **)(v3 + 4);
-        if ( v28 != nullptr )
-          ++v28[1];
-        v4 = a3(&v27, &v29);
-        v5 = v28;
+        rhs.px = *a1;
+        rhs.pn = (uint32_t *)a1[1];
+        if ( rhs.pn != nullptr )
+          ++rhs.pn[1];
+        lhs.px = *(uint32_t *)v3;
+        lhs.pn = *(uint32_t **)(v3 + 4);
+        if ( lhs.pn != nullptr )
+          ++lhs.pn[1];
+        v4 = a3(reinterpret_cast<int *>(&lhs), reinterpret_cast<int *>(&rhs));
+        v5 = lhs.pn;
         v6 = v4;
-        if ( v28 != nullptr )
+        if ( lhs.pn != nullptr )
         {
-          v7 = v28[1]-- == 1;
+          v7 = lhs.pn[1]-- == 1;
           if ( v7 )
           {
             v20 = v4;
@@ -6599,9 +6607,9 @@ void g4_std_compat::insertion_sort_bd9356(
             }
           }
         }
-        v8 = v30;
-        if ( v30 != nullptr
-          && (v7 = v30[1] == 1, --v30[1], v7)
+        v8 = rhs.pn;
+        if ( rhs.pn != nullptr
+          && (v7 = rhs.pn[1] == 1, --rhs.pn[1], v7)
           && (v19 = v6, G4_VCALL<void>(v8, 8), v7 = v8[2] == 1, --v8[2], v6 = v19, v7) )
         {
           G4_VCALL<void>(v8, 12);
@@ -6650,7 +6658,7 @@ LABEL_13:
                   if ( --v17 == 0 )
                     goto LABEL_24;
                 }
-                (*(void (**)(uint32_t *, uint32_t *))(*v15 + 12))(v18, v15);
+                G4_VCALL<void>(v15, 12);
                 v7 = v17-- == 1;
                 v11 = v18;
               }

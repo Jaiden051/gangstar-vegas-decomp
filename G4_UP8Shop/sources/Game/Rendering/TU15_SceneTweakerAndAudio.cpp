@@ -51370,19 +51370,18 @@ int sub_8CF450(int a1, uint16_t *a2)
   union { float v27; float v28; float v29; float v30; };
   int v31;
   int *v32;
-  alignas(8) float v33;
-  float v34;
-  float v35;
-  float v36;
-  float v37;
-  float v38;
+  struct Aabbox3df {
+    float minX;
+    float minY;
+    float minZ;
+    float maxX;
+    float maxY;
+    float maxZ;
+  } bbox = {
+    3.4028235e38f, 3.4028235e38f, 3.4028235e38f,
+    -3.4028235e38f, -3.4028235e38f, -3.4028235e38f
+  };
 
-  v33 = 3.4028235e38f;
-  v34 = 3.4028235e38f;
-  v35 = 3.4028235e38f;
-  v36 = -3.4028235e38f;
-  v37 = -3.4028235e38f;
-  v38 = -3.4028235e38f;
   result = *(uint32_t *)(*(uint32_t *)(a1 + 68) + 4 * (*a2 + *(uint32_t *)(a1 + 52) * (a2[1] - 0x8000) - 0x8000));
   v32 = (int *)result;
 LABEL_2:
@@ -51400,94 +51399,94 @@ LABEL_2:
         v31 = *v4;
         v5 = glitch::os::Timer::TickCount[0];
         v26 = (*(int (**)(uint32_t))(**(uint32_t **)(a1 + 120) + 356))(*(uint32_t *)(a1 + 120));
-        G4_VCALL<void>(*v3, 68, v31, &v33);
+        G4_VCALL<void>(*v3, 68, v31, &bbox);
         if ( v4[1] == v5 )
           goto LABEL_11;
-        if ( v36 < *(float *)(v26 + 108) )
+        if ( bbox.maxX < *(float *)(v26 + 108) )
           goto LABEL_11;
-        if ( v37 < *(float *)(v26 + 112) )
+        if ( bbox.maxY < *(float *)(v26 + 112) )
           goto LABEL_11;
-        if ( v38 < *(float *)(v26 + 116) )
+        if ( bbox.maxZ < *(float *)(v26 + 116) )
           goto LABEL_11;
-        if ( v33 > *(float *)(v26 + 120) )
+        if ( bbox.minX > *(float *)(v26 + 120) )
           goto LABEL_11;
-        if ( v34 > *(float *)(v26 + 124) )
+        if ( bbox.minY > *(float *)(v26 + 124) )
           goto LABEL_11;
-        if ( v35 > *(float *)(v26 + 128) )
+        if ( bbox.minZ > *(float *)(v26 + 128) )
           goto LABEL_11;
         v6 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), g4_m128_from<__m128>(*(const float *)(v26 + 12)));
         v7 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), g4_m128_from<__m128>(*(const float *)(v26 + 16)));
         v8 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), g4_m128_from<__m128>(*(const float *)(v26 + 20)));
         if ( (float)((float)((float)((float)(COERCE_FLOAT(
-g4_m128_lane<uint32_t>(_mm_andnot_ps(v6, g4_m128_from<__m128>(LODWORD(v36))), 0)
-                                             | LODWORD(v33) &g4_m128_lane<int32_t>(v6, 0))
+g4_m128_lane<uint32_t>(_mm_andnot_ps(v6, g4_m128_from<__m128>(LODWORD(bbox.maxX))), 0)
+                                             | LODWORD(bbox.minX) &g4_m128_lane<int32_t>(v6, 0))
                                            * *(float *)(v26 + 12))
                                    + *(float *)(v26 + 24))
                            + (float)(COERCE_FLOAT(
-                                       COERCE_UNSIGNED_INT(g4_m128_lane<float>(_mm_andnot_ps(v7, g4_m128_from<__m128>(LODWORD(v37))), 0))
-                                     | LODWORD(v34) &g4_m128_lane<int32_t>(v7, 0))
+                                       COERCE_UNSIGNED_INT(g4_m128_lane<float>(_mm_andnot_ps(v7, g4_m128_from<__m128>(LODWORD(bbox.maxY))), 0))
+                                     | LODWORD(bbox.minY) &g4_m128_lane<int32_t>(v7, 0))
                                    * *(float *)(v26 + 16)))
-                   + (float)(COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_andnot_ps(v8, g4_m128_from<__m128>(LODWORD(v38))), 0) | LODWORD(v35)
+                   + (float)(COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_andnot_ps(v8, g4_m128_from<__m128>(LODWORD(bbox.maxZ))), 0) | LODWORD(bbox.minZ)
                                                                                               &g4_m128_lane<int32_t>(v8, 0))
                            * *(float *)(v26 + 20))) > 0.0 )
           goto LABEL_11;
         v9 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), g4_m128_from<__m128>(*(const float *)(v26 + 28)));
         v10 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), g4_m128_from<__m128>(*(const float *)(v26 + 32)));
-        LODWORD(v27) = COERCE_UNSIGNED_INT(g4_m128_lane<float>(_mm_andnot_ps(v10, g4_m128_from<__m128>(LODWORD(v37))), 0))
-                     | LODWORD(v34) &g4_m128_lane<int32_t>(v10, 0);
+        LODWORD(v27) = COERCE_UNSIGNED_INT(g4_m128_lane<float>(_mm_andnot_ps(v10, g4_m128_from<__m128>(LODWORD(bbox.maxY))), 0))
+                     | LODWORD(bbox.minY) &g4_m128_lane<int32_t>(v10, 0);
         v11 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), g4_m128_from<__m128>(*(const float *)(v26 + 36)));
         if ( (float)((float)((float)((float)(COERCE_FLOAT(
-g4_m128_lane<uint32_t>(_mm_andnot_ps(v9, g4_m128_from<__m128>(LODWORD(v36))), 0)
-                                             | LODWORD(v33) &g4_m128_lane<int32_t>(v9, 0))
+g4_m128_lane<uint32_t>(_mm_andnot_ps(v9, g4_m128_from<__m128>(LODWORD(bbox.maxX))), 0)
+                                             | LODWORD(bbox.minX) &g4_m128_lane<int32_t>(v9, 0))
                                            * *(float *)(v26 + 28))
                                    + *(float *)(v26 + 40))
                            + (float)(v27 * *(float *)(v26 + 32)))
-                   + (float)(COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_andnot_ps(v11, g4_m128_from<__m128>(LODWORD(v38))), 0) | LODWORD(v35)
+                   + (float)(COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_andnot_ps(v11, g4_m128_from<__m128>(LODWORD(bbox.maxZ))), 0) | LODWORD(bbox.minZ)
                                                                                                &g4_m128_lane<int32_t>(v11, 0))
                            * *(float *)(v26 + 36))) > 0.0 )
           goto LABEL_11;
         v12 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), g4_m128_from<__m128>(*(const float *)(v26 + 44)));
         v13 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), g4_m128_from<__m128>(*(const float *)(v26 + 48)));
-        LODWORD(v28) = COERCE_UNSIGNED_INT(g4_m128_lane<float>(_mm_andnot_ps(v13, g4_m128_from<__m128>(LODWORD(v37))), 0))
-                     | LODWORD(v34) &g4_m128_lane<int32_t>(v13, 0);
+        LODWORD(v28) = COERCE_UNSIGNED_INT(g4_m128_lane<float>(_mm_andnot_ps(v13, g4_m128_from<__m128>(LODWORD(bbox.maxY))), 0))
+                     | LODWORD(bbox.minY) &g4_m128_lane<int32_t>(v13, 0);
         v14 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), g4_m128_from<__m128>(*(const float *)(v26 + 52)));
         if ( (float)((float)((float)((float)(COERCE_FLOAT(
-g4_m128_lane<uint32_t>(_mm_andnot_ps(v12, g4_m128_from<__m128>(LODWORD(v36))), 0)
-                                             | LODWORD(v33) &g4_m128_lane<int32_t>(v12, 0))
+g4_m128_lane<uint32_t>(_mm_andnot_ps(v12, g4_m128_from<__m128>(LODWORD(bbox.maxX))), 0)
+                                             | LODWORD(bbox.minX) &g4_m128_lane<int32_t>(v12, 0))
                                            * *(float *)(v26 + 44))
                                    + *(float *)(v26 + 56))
                            + (float)(v28 * *(float *)(v26 + 48)))
-                   + (float)(COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_andnot_ps(v14, g4_m128_from<__m128>(LODWORD(v38))), 0) | LODWORD(v35)
+                   + (float)(COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_andnot_ps(v14, g4_m128_from<__m128>(LODWORD(bbox.maxZ))), 0) | LODWORD(bbox.minZ)
                                                                                                &g4_m128_lane<int32_t>(v14, 0))
                            * *(float *)(v26 + 52))) > 0.0 )
           goto LABEL_11;
         v15 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), g4_m128_from<__m128>(*(const float *)(v26 + 60)));
         v16 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), g4_m128_from<__m128>(*(const float *)(v26 + 64)));
-        LODWORD(v29) = COERCE_UNSIGNED_INT(g4_m128_lane<float>(_mm_andnot_ps(v16, g4_m128_from<__m128>(LODWORD(v37))), 0))
-                     | LODWORD(v34) &g4_m128_lane<int32_t>(v16, 0);
+        LODWORD(v29) = COERCE_UNSIGNED_INT(g4_m128_lane<float>(_mm_andnot_ps(v16, g4_m128_from<__m128>(LODWORD(bbox.maxY))), 0))
+                     | LODWORD(bbox.minY) &g4_m128_lane<int32_t>(v16, 0);
         v17 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), g4_m128_from<__m128>(*(const float *)(v26 + 68)));
         if ( (float)((float)((float)((float)(COERCE_FLOAT(
-g4_m128_lane<uint32_t>(_mm_andnot_ps(v15, g4_m128_from<__m128>(LODWORD(v36))), 0)
-                                             | LODWORD(v33) &g4_m128_lane<int32_t>(v15, 0))
+g4_m128_lane<uint32_t>(_mm_andnot_ps(v15, g4_m128_from<__m128>(LODWORD(bbox.maxX))), 0)
+                                             | LODWORD(bbox.minX) &g4_m128_lane<int32_t>(v15, 0))
                                            * *(float *)(v26 + 60))
                                    + *(float *)(v26 + 72))
                            + (float)(v29 * *(float *)(v26 + 64)))
-                   + (float)(COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_andnot_ps(v17, g4_m128_from<__m128>(LODWORD(v38))), 0) | LODWORD(v35)
+                   + (float)(COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_andnot_ps(v17, g4_m128_from<__m128>(LODWORD(bbox.maxZ))), 0) | LODWORD(bbox.minZ)
                                                                                                &g4_m128_lane<int32_t>(v17, 0))
                            * *(float *)(v26 + 68))) > 0.0 )
           goto LABEL_11;
         v18 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), g4_m128_from<__m128>(*(const float *)(v26 + 76)));
         v19 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), g4_m128_from<__m128>(*(const float *)(v26 + 80)));
-        LODWORD(v30) = COERCE_UNSIGNED_INT(g4_m128_lane<float>(_mm_andnot_ps(v19, g4_m128_from<__m128>(LODWORD(v37))), 0))
-                     | LODWORD(v34) &g4_m128_lane<int32_t>(v19, 0);
+        LODWORD(v30) = COERCE_UNSIGNED_INT(g4_m128_lane<float>(_mm_andnot_ps(v19, g4_m128_from<__m128>(LODWORD(bbox.maxY))), 0))
+                     | LODWORD(bbox.minY) &g4_m128_lane<int32_t>(v19, 0);
         v20 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), g4_m128_from<__m128>(*(const float *)(v26 + 84)));
         if ( (float)((float)((float)((float)(COERCE_FLOAT(
-g4_m128_lane<uint32_t>(_mm_andnot_ps(v18, g4_m128_from<__m128>(LODWORD(v36))), 0)
-                                             | LODWORD(v33) &g4_m128_lane<int32_t>(v18, 0))
+g4_m128_lane<uint32_t>(_mm_andnot_ps(v18, g4_m128_from<__m128>(LODWORD(bbox.maxX))), 0)
+                                             | LODWORD(bbox.minX) &g4_m128_lane<int32_t>(v18, 0))
                                            * *(float *)(v26 + 76))
                                    + *(float *)(v26 + 88))
                            + (float)(v30 * *(float *)(v26 + 80)))
-                   + (float)(COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_andnot_ps(v20, g4_m128_from<__m128>(LODWORD(v38))), 0) | LODWORD(v35)
+                   + (float)(COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_andnot_ps(v20, g4_m128_from<__m128>(LODWORD(bbox.maxZ))), 0) | LODWORD(bbox.minZ)
                                                                                                &g4_m128_lane<int32_t>(v20, 0))
                            * *(float *)(v26 + 84))) > 0.0
           || (v21 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), g4_m128_from<__m128>(*(const float *)(v26 + 92))),
@@ -51496,15 +51495,15 @@ g4_m128_lane<int32_t>(v22, 0) = *(uint32_t *)(v26 + 96),
 g4_m128_lane<int32_t>(v24, 0) = *(uint32_t *)(v26 + 100),
               v25 = _mm_cmple_ss(g4_m128_from<__m128>(0LL), v24),
               (float)((float)((float)((float)(COERCE_FLOAT(
-g4_m128_lane<uint32_t>(_mm_andnot_ps(v21, g4_m128_from<__m128>(LODWORD(v36))), 0)
-                                              | LODWORD(v33) &g4_m128_lane<int32_t>(v21, 0))
+g4_m128_lane<uint32_t>(_mm_andnot_ps(v21, g4_m128_from<__m128>(LODWORD(bbox.maxX))), 0)
+                                              | LODWORD(bbox.minX) &g4_m128_lane<int32_t>(v21, 0))
                                             * *(float *)(v26 + 92))
                                     + *(float *)(v26 + 104))
                             + (float)(COERCE_FLOAT(
-g4_m128_lane<uint32_t>(_mm_andnot_ps(v23, g4_m128_from<__m128>(LODWORD(v37))), 0)
-                                      | LODWORD(v34) &g4_m128_lane<int32_t>(v23, 0))
+g4_m128_lane<uint32_t>(_mm_andnot_ps(v23, g4_m128_from<__m128>(LODWORD(bbox.maxY))), 0)
+                                      | LODWORD(bbox.minY) &g4_m128_lane<int32_t>(v23, 0))
                                     *g4_m128_lane<float>(v22, 0)))
-                    + (float)(COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_andnot_ps(v25, g4_m128_from<__m128>(LODWORD(v38))), 0) | LODWORD(v35)
+                    + (float)(COERCE_FLOAT(g4_m128_lane<uint32_t>(_mm_andnot_ps(v25, g4_m128_from<__m128>(LODWORD(bbox.maxZ))), 0) | LODWORD(bbox.minZ)
                                                                                                 &g4_m128_lane<int32_t>(v25, 0))
                             *g4_m128_lane<float>(v24, 0))) > 0.0) )
         {

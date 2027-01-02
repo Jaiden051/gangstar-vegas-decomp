@@ -8772,17 +8772,21 @@ int glitch::video::SRenderPass::deserializeAttributes(int a1, int a2)
     int (*v85)(int, const char *, char **);
     int (*v86)(int, const char *, char **);
   };
-  char v87;
+  uint8_t v87;
   char v88;
   char v89;
-  char v90;
-  char v91;
-  char v92;
-  alignas(16) char v93[32];
+  uint8_t v90;
+  uint8_t v91;
+  uint8_t v92;
+  uint32_t blendColor = 0;
 
   G4_VCALL<void>(a2, 48, "Render States");
   v3 = -(G4_VCALL<uint8_t>(a2, 228, "BlendEnable") == 0);
-  (*(void (**)(char *, int, const char *))(*(uint32_t *)a2 + 292))(v93, a2, "BlendColor");
+  (*(void (**)(uint32_t *, int, const char *))(*(uint32_t *)a2 + 292))(&blendColor, a2, "BlendColor");
+  v91 = (uint8_t)blendColor;
+  v87 = (uint8_t)(blendColor >> 8);
+  v92 = (uint8_t)(blendColor >> 16);
+  v90 = (uint8_t)(blendColor >> 24);
   auto v76_fn = *(int (**)(int, const char *, char **))(*(uint32_t *)a2 + 256);
   char **v76_strs = glitch::video::getStringsInternal_eae25300();
   v4 = ((v3 & 0x80000000) - 1879113727) | (v76_fn(a2, "BlendEquation", v76_strs) << 28);

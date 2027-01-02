@@ -15747,16 +15747,16 @@ int glitch::collada::CSceneNodeAnimatorSnapShot::computeAnimationValues(int a1, 
   char v15;
   int v16;
   int v17;
-  alignas(16) uint32_t *v18;
-  int v19;
+  struct CBlendingUnitLocal {
+    uint32_t *data;
+    int index;
+  } blendingUnit = { *(uint32_t **)(a1 + 84), 0 };
 
-  v19 = 0;
-  v18 = *(uint32_t **)(a1 + 84);
   v4 = *(uint32_t *)(a1 + 92);
   if ( v4 == 0
     || *(uint8_t *)(a1 + 96) != 0
     || (*(uint8_t *)(a1 + 96) = 1,
-        v15 = (*(int (**)(int, int, int *, uint32_t **))(*(uint32_t *)v4 + 104))(v4, a2, a3, &v18),
+        v15 = (*(int (**)(int, int, int *, CBlendingUnitLocal *))(*(uint32_t *)v4 + 104))(v4, a2, a3, &blendingUnit),
         *(uint8_t *)(a1 + 96) = 0,
         result = 1,
         v15 == 0) )
@@ -15793,9 +15793,9 @@ int glitch::collada::CSceneNodeAnimatorSnapShot::computeAnimationValues(int a1, 
             (void *)(*(uint32_t *)(*a4 + 8)
                    + a4[1] * v14
                    + *(uint32_t *)(*a4 + 12) * *(uint16_t *)(**(uint32_t **)(v13 + 56) + 2 * v12)),
-            (const void *)(v18[2]
-                         + v19 * *(uint8_t *)(**(uint32_t **)(v18[1] + 52) + v12)
-                         + v18[3] * *(uint16_t *)(**(uint32_t **)(v18[1] + 56) + 2 * v12)),
+            (const void *)(blendingUnit.data[2]
+                         + blendingUnit.index * *(uint8_t *)(**(uint32_t **)(blendingUnit.data[1] + 52) + v12)
+                         + blendingUnit.data[3] * *(uint16_t *)(**(uint32_t **)(blendingUnit.data[1] + 56) + 2 * v12)),
             v14);
         }
         v11 += 2;
