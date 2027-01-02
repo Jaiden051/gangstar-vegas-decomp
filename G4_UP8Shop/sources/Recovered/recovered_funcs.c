@@ -875,7 +875,7 @@ extern char g4sym_b81260[] __asm__("_Z10sub_B81260i");
 extern char g4sym_b81290[] __asm__("_Z10sub_B81290ii");
 extern char g4sym_b81600[] __asm__("_Z10sub_B81600ii");
 extern char g4sym_baf000[] __asm__("_Z10sub_BAF000PiS_Pj");
-extern char g4sym_c17c30[] __asm__("_Z10sub_C17C30iPc");
+extern char g4sym_c17c30[] __asm__("_Z21LevelObject_SetIdCStrP11LevelObjectPKc");
 #define G4C_13d3790 ((int32_t (*)(int32_t *, int32_t, int32_t))((void *)g4sym_13d3790))
 #define G4C_1937d50 ((int32_t (*)(uint32_t *, char *, uint32_t, uint32_t))((void *)g4sym_1937d50))
 #define G4C_1938df0 ((int32_t * * (*)(int32_t * *, char *, uint32_t))((void *)g4sym_1938df0))

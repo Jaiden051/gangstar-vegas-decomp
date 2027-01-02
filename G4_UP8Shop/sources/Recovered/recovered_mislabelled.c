@@ -206,7 +206,7 @@ extern char g4sym_9c9cc0[] __asm__("_Z10sub_9C9CC0Pv");
 extern char g4sym_b97e20[] __asm__("_Z10sub_B97E20v");
 extern char g4sym_ba06a0[] __asm__("_Z10sub_BA06A0v");
 extern char g4sym_ba06b0[] __asm__("_Z10sub_BA06B0v");
-extern char g4sym_c00f90[] __asm__("_Z10sub_C00F90v");
+extern char g4sym_c00f90[] __asm__("_Z36AnimationSetManager_DestroySingletonv");
 extern char g4sym_c7e6d0[] __asm__("_ZN3glf11PropertyMap14SavePersistantEiiiiPNS0_4SelfE");
 extern char g4sym_cd6760[] __asm__("_Z5opNewj");
 extern char g4sym_cd6b40[] __asm__("_Z10opNewArrayj");

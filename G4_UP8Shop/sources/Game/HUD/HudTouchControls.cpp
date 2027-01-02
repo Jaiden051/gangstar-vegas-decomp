@@ -1207,12 +1207,6 @@ void *sub_800CB0(void *a1, float a2)
     return a1;
 }
 
-// Stage 1 temporary ABI bridge — remove in Wave 2B when g4r_c25190 migrates (Binary VA: 0x800d50).
-long double sub_800D50(const void *a1)
-{
-    return static_cast<long double>(reinterpret_cast<const SlideControl *>(a1)->GetSlidePosition());
-}
-
 // Stage 1 temporary ABI bridge for unmigrated callers (Binary VA: 0x808f10).
 int sub_808F10()
 {

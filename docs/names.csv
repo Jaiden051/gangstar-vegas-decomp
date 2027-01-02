@@ -472,6 +472,428 @@ x86_va,old_name,new_name,evidence,confidence
 0xbdf520,sub_BDF520,operator<=,"Non-member x86 cmp lhs,val + setle -> lhs <= rhs",high
 0xbdf560,sub_BDF560,G4SecureInt32_WriteToStream,Writes G4SecureInt32::m_value to g4_std::ostream; 0 x86 callers,high
 0xbdf5a0,sub_BDF5A0,G4SecureInt32_WriteToStreamByValue,Dead by-value ostream overload calling infinite-recursion clone 0xbdec30; 0 x86 callers,medium
+0xbdf6f0,g4r_bdf6f0,G4SecureUInt32_WriteToStreamByValueImpl,regparm(2) helper called by 0xbe0200; preserves original x86 infinite self-recursion quirk mirroring G4SecureInt32 0xbdec30,high
+0xbdf740,sub_BDF740,G4SecureUInt32::InitKey,Seeds srand48(time(NULL)) and sets salt globals dword_20DE654/dword_20DE650; mirrors G4SecureInt32::InitKey (0xbdec80),high
+0xbdf780,sub_BDF780,G4SecureUInt32::G4SecureUInt32,Default ctor zeroing value and storing salt dword_20DE650 at +0x04; mirrors 0xbdecc0,high
+0xbdf7a0,sub_BDF7A0,G4SecureUInt32::G4SecureUInt32,Value ctor storing val and val + dword_20DE650; mirrors 0xbdece0,high
+0xbdf7c0,sub_BDF7C0,G4SecureUInt32::SetValue,Sets m_value and m_salted = value + dword_20DE650; mirrors 0xbded00,high
+0xbdf7e0,sub_BDF7E0,G4SecureUInt32::GetValue,Decodes m_salted - dword_20DE650 with 0xFFFFFFFF sentinel bypass and tamper self-repair; mirrors 0xbded20,high
+0xbdf830,sub_BDF830,G4SecureUInt32::operator+=,"Decodes unrepaired value, adds delta, and re-salts; mirrors 0xbdedb0",high
+0xbdf870,sub_BDF870,G4SecureUInt32::operator-=,"Decodes unrepaired value, subtracts delta, and re-salts; mirrors 0xbdedf0",high
+0xbdf8b0,sub_BDF8B0,G4SecureUInt32::operator=,Assigns value and re-salts with dword_20DE650; mirrors 0xbdee30,high
+0xbdf8d0,sub_BDF8D0,G4SecureUInt32_EqualsInt,Decodes/repairs and compares == int32 rhs; mirrors 0xbdee50,high
+0xbdf910,sub_BDF910,G4SecureUInt32_EqualsUInt,Decodes/repairs and compares == uint32 rhs,medium
+0xbdf950,sub_BDF950,G4SecureUInt32_LessOrEqualInt,Decodes/repairs and compares unsigned <= rhs (overload 1),medium
+0xbdf990,sub_BDF990,G4SecureUInt32_LessOrEqualUInt,Decodes/repairs and compares unsigned <= rhs (overload 2),medium
+0xbdf9d0,sub_BDF9D0,G4SecureUInt32_LessThanInt,Decodes/repairs and compares unsigned < rhs (overload 1),medium
+0xbdfa10,sub_BDFA10,G4SecureUInt32_LessThanUInt,Decodes/repairs and compares unsigned < rhs (overload 2),medium
+0xbdfa50,sub_BDFA50,G4SecureUInt32_GreaterOrEqual,Decodes/repairs and compares unsigned >= rhs; mirrors 0xbdef10,high
+0xbdfa90,sub_BDFA90,G4SecureUInt32_GreaterThan,Decodes/repairs and compares unsigned > rhs; mirrors 0xbdef50,high
+0xbdfad0,sub_BDFAD0,G4SecureUInt32_MulScalar,Decodes/repairs and multiplies by uint32 scalar; mirrors 0xbdef90,high
+0xbdfb10,sub_BDFB10,G4SecureUInt32_DivScalar,Decodes/repairs and unsigned-divides by uint32 scalar; mirrors 0xbdefd0,high
+0xbdfb70,sub_BDFB70,G4SecureUInt32_AddScalar,Decodes/repairs and adds uint32 scalar; mirrors 0xbdf080,high
+0xbdfbb0,sub_BDFBB0,G4SecureUInt32_SubScalar,Decodes/repairs and subtracts uint32 scalar; mirrors 0xbdf0c0,high
+0xbdfbf0,sub_BDFBF0,G4SecureUInt32_MulSecure,Decodes/repairs both G4SecureUInt32 operands and multiplies; mirrors 0xbdf100,high
+0xbdfc60,sub_BDFC60,G4SecureUInt32_DivSecure,Decodes/repairs both G4SecureUInt32 operands and unsigned-divides; mirrors 0xbdf170,high
+0xbdfcd0,sub_BDFCD0,G4SecureUInt32_AddSecure,Decodes/repairs both G4SecureUInt32 operands and adds; mirrors 0xbdf1e0,high
+0xbdfd40,sub_BDFD40,G4SecureUInt32_SubSecure,Decodes/repairs both G4SecureUInt32 operands and subtracts; mirrors 0xbdf250,high
+0xbdfdb0,sub_BDFDB0,G4SecureUInt32_Negate,Unary negation of decoded value; mirrors 0xbdf2c0,high
+0xbdfdf0,sub_BDFDF0,G4SecureUInt32_PreDecrement,Prefix decrement returning *this; mirrors 0xbdf300,high
+0xbdfe30,sub_BDFE30,G4SecureUInt32_PostDecrement,Postfix decrement returning *this (original v1.8.2f quirk); mirrors 0xbdf340,high
+0xbdfe70,sub_BDFE70,G4SecureUInt32_PreIncrement,Prefix increment returning *this; mirrors 0xbdf380,high
+0xbdfeb0,sub_BDFEB0,G4SecureUInt32_PostIncrement,Postfix increment returning *this (original v1.8.2f quirk); mirrors 0xbdf3c0,high
+0xbdfef0,sub_BDFEF0,G4SecureUInt32_SubScalarLhs,"Free operator-(uint32, const G4SecureUInt32&); mirrors 0xbdf400",high
+0xbdff30,sub_BDFF30,G4SecureUInt32_AddScalarLhs,"Free operator+(int32, const G4SecureUInt32&); mirrors 0xbdf440",medium
+0xbdff70,sub_BDFF70,G4SecureUInt32_AddUIntLhs,"Free operator+(uint32, const G4SecureUInt32&); mirrors 0xbdf440",medium
+0xbdffb0,sub_BDFFB0,G4SecureUInt32_MulScalarLhs,"Free operator*(uint32, const G4SecureUInt32&); mirrors 0xbdf480",high
+0xbdfff0,sub_BDFFF0,G4SecureUInt32_DivScalarLhs,"Free unsigned operator/(uint32, const G4SecureUInt32&); mirrors 0xbdf4c0",high
+0xbe0050,sub_BE0050,G4SecureUInt32_DivFloatLhs,"Free operator/(float, const G4SecureUInt32&) returning uint32 via SSE2 cvttps2dq",high
+0xbe00e0,sub_BE00E0,G4SecureUInt32_DivUIntLhs,"Free unsigned operator/(uint32, const G4SecureUInt32&) overload",medium
+0xbe0140,sub_BE0140,G4SecureUInt32_LteScalarLhs,"Free operator<=(uint32, const G4SecureUInt32&) overload 1; mirrors 0xbdf520",medium
+0xbe0180,sub_BE0180,G4SecureUInt32_LteUIntLhs,"Free operator<=(uint32, const G4SecureUInt32&) overload 2; mirrors 0xbdf520",medium
+0xbe01c0,sub_BE01C0,G4SecureUInt32_WriteToStream,Calls ostream::operator<<(uint32) (sub_192D8B0) on rhs.m_value; mirrors 0xbdf560,high
+0xbe0200,sub_BE0200,G4SecureUInt32_WriteToStreamByValue,Builds salted copy and calls 0xbdf6f0; mirrors 0xbdf5a0,high
+0xbe0350,sub_BE0350,MenuNav::IsSwfElementVisibleByCowStr,Finds SWF CharacterHandle by COW string path on swfMenuId and returns isVisible(),high
+0xbe0440,g4r_be0440,MenuNav::SendSimulatedTouchToButtonClone,Migrated from g4r_be0440; regparm clone of 0xbe7650 sending simulated touch/release at SWF element center,high
+0xbe07f0,sub_BE07F0,MenuNav::PushBackButton,Appends VirtualButtonManager* to vector<VirtualButtonManager*> with geometric growth,high
+0xbe0950,g4r_be0950,MenuNav::InsertButtonPageAux,Migrated from g4r_be0950 (true 3-arg regparm replacing broken 4-arg sub_BE0950); vector<vector<VirtualButtonManager*>>::_M_insert_aux,high
+0xbe12a0,sub_BE12A0,MenuNav::HideMapCursor,Hides map_cursor CharacterHandle and resets map cursor visibility flag,high
+0xbe1500,sub_BE1500,MenuNav::NoopCallback,Empty callback bridged via sub_BE1500 for PlatformMisc.cpp,high
+0xbe1510,sub_BE1510,MenuNav::SetInGameSwfMenuContext,Switches m_activeSwfMenuId between main (0) and pause/in-game (2) SWF menu context; bridged via sub_BE1510 for TU10,high
+0xbe1840,sub_BE1840,MenuNav::DestroyController,Destroys MenuVirtualButtonControllerState vectors and CharacterHandle at exit,high
+0xbe18b0,g4r_be18b0,MenuNav::SwipeStatusScreen,Migrated from g4r_be18b0; simulates horizontal swipe touch on status screen by direction,high
+0xbe1b20,g4r_be1b20,MenuNav::NavigateShopOrStoreList,Migrated from g4r_be1b20; simulates touch navigation on shop/store list items by direction,high
+0xbe2300,g4r_be2300,MenuNav::NavigateMissionList,Migrated from g4r_be2300; navigates mission list items with directional input and touch simulation,high
+0xbe29e0,g4r_be29e0,MenuNav::ZoomMapWithPinch,Migrated from g4r_be29e0; simulates two-finger pinch gesture to zoom map in/out,high
+0xbe2ed0,g4r_be2ed0,MenuNav::PanMapWithCursor,Migrated from g4r_be2ed0; pans map view and updates map_cursor position from directional input,high
+0xbe3560,sub_BE3560,MenuNav::IsMapMenuActive,Returns true when current menu name matches map menu,high
+0xbe35a0,sub_BE35A0,MenuNav::HandleDirectionalShortcut,Dispatches context-specific directional shortcuts (status swipe, shop/mission list
+0xbe37b0,sub_BE37B0,MenuNav::OnTopMenuDetected,Updates active menu name and resets selection when MenusStack top menu changes,high
+0xbe4940,sub_BE4940,MenuNav::SyncPageIndexFromMenuName,Maps current SWF menu name string to kMenuPages index (0..23),high
+0xbe4bb0,sub_BE4BB0,MenuNav::IsConfirmAlertPromptVisible,Returns true when confirm/alert popup SWF element is visible,high
+0xbe4cb0,g4r_be4cb0,MenuNav::RefreshCurrentMenu,Migrated from g4r_be4cb0; queries MenusStack.getMenuOnTopOfStack().name and refreshes active page/selection; bridged via sub_BE4CB0 for PlatformMisc.cpp,high
+0xbe5c70,g4r_be5c70,MenuNav::AdjustOptionsSlider,Migrated from g4r_be5c70; adjusts SWF options slider value via simulated touch drag,high
+0xbe6540,g4r_be6540,MenuNav::ActivateCurrentButton,Migrated from g4r_be6540; activates selected VirtualButtonManager or map cursor target on confirm press/release,high
+0xbe7480,sub_BE7480,MenuNav::IsSwfElementVisible,Checks visibility of SWF element path on swfMenuId; bridged via sub_BE7480 for recovered_gameplay.c:g4r_5c6b50,high
+0xbe7560,sub_BE7560,MenuNav::GetSwfElementCurrentFrame,Queries currentFrame of SWF CharacterHandle at path on active menu,high
+0xbe7650,g4r_be7650,MenuNav::SendSimulatedTouchToButton,Migrated from g4r_be7650; computes center of SWF element and sends simulated touch down/up; bridged via sub_BE7650 for TU20 and recovered_gameplay.c,high
+0xbe7a00,g4r_be7a00,MenuNav::ScrollVerticalList,Migrated from g4r_be7a00; simulates vertical drag gesture to scroll list container,high
+0xbe7c70,g4r_be7c70,MenuNav::BuildMenuButtonTables,Migrated from g4r_be7c70; populates all 24 menu pages (175 VirtualButtonManager entries) from kMenuButtons/kMenuPages tables,high
+0xbf62b0,sub_BF62B0,MenuNav::InitController,Initializes 96-byte MenuVirtualButtonControllerState and builds menu button tables,high
+0xbf6360,sub_BF6360,MenuVirtualButtonController::GetInstance,Meyer singleton at unk_20DE820 guarded by byte_20DE800; bridged via sub_BF6360 for PlatformMisc/GSMain/TU10/TU20/Recovered,high
+0xbf9e30,sub_BF9E30,g4_std::vector_vector_VirtualButtonMana_50d193::at,Bounds-checked element access on vector<vector<VirtualButtonManager*>>,high
+0xbf9e80,sub_BF9E80,g4_std::vector_VirtualButtonManager_5a7cee::at,Bounds-checked element access on vector<VirtualButtonManager*>,high
+0xbf9fc0,sub_BF9FC0,VirtualButtonManager::ConstructLegacyBridge,Legacy placement-new bridge invoking VirtualButtonManager ctor (0xbf9fc0),high
+0xbfa060,sub_BFA060,VirtualButtonManager::SetHighlightTextColor,Sets SWF text color (0xFF0000 selected / 0xFFFFFF unselected) on m_str08 target; bridged via sub_BFA060,high
+0xbfa330,sub_BFA330,VirtualButtonManager::SetVirtualButtonSelected,Applies focus/unfocus frame and highlight color to m_str04/m_str00 (fixes strippedPath arg to RenderFX::find at 0xbfa43e); bridged via sub_BFA330,high
+0xbfa660,sub_BFA660,FollowCamera::getLookAt,FollowCamera vtable slot [4] (off_206B388); sret G4Vec3f,high
+0xbfa690,sub_BFA690,FollowCamera::setPosition,FollowCamera vtable slot [2] (off_206B388); takes const G4Vec3f&,high
+0xbfa720,sub_BFA720,FollowCamera::setPosition,"FollowCamera vtable slot [23] (off_206B388); timed overload (const G4Vec3f&, int timeMs)",high
+0xbfa7f0,sub_BFA7F0,FollowCamera::getCameraPreset,FollowCamera vtable slot [18] (off_206B388); returns FollowCameraExterior/FollowCameraInterior,high
+0xbfa820,sub_BFA820,FollowCamera::enter,FollowCamera vtable slot [7] (off_206B388),high
+0xbfa870,sub_BFA870,FollowCamera::~FollowCamera,Complete destructor D1 at off_206B388 [0],high
+0xbfa8a0,sub_BFA8A0,FollowCamera::resetLock,FollowCamera vtable slot [12] (off_206B388),high
+0xbfb040,sub_BFB040,FollowCamera::~FollowCamera,Deleting destructor D0 at off_206B388 [1],high
+0xbfb320,sub_BFB320,FollowCamera::hasCollisions,FollowCamera vtable slot [17] (off_206B388),high
+0xbfb3d0,sub_BFB3D0,FollowCamera::goBehind,FollowCamera method recovered in FollowCamera.cpp,high
+0xbfb650,sub_BFB650,FollowCamera::setClimbingMode,FollowCamera method recovered in FollowCamera.cpp; 7 callers in TU17,high
+0xbfb870,g4r_bfb870,FollowCamera_LookupCameraPresetIndex,Hashes preset name with -fsigned-char boost::hash_range and looks up row index in dword_20D7CDC/dword_20DA1B0,high
+0xbfbb80,g4r_bfbb80,FollowCamera::setGlobals,FollowCamera method in FollowCamera.cpp; migrated from g4r_bfbb80,high
+0xbfbeb0,g4r_bfbeb0,FollowCamera::_init,FollowCamera method in FollowCamera.cpp; migrated from g4r_bfbeb0,high
+0xbfc860,sub_BFC860,FollowCamera::setFollowMode,FollowCamera method recovered in FollowCamera.cpp,high
+0xbfc8c0,sub_BFC8C0,FollowCamera::init,FollowCamera vtable slot [5] (off_206B388),high
+0xbfc900,sub_BFC900,FollowCamera::FollowCamera,FollowCamera C1 ctor recovered in FollowCamera.cpp,high
+0xbfcb10,g4r_bfcb10,FollowCamera::update,Orphan FDE tail-called by FollowCamera::update (0xbfede0); inlined directly into FollowCamera::update,high
+0xbfede0,g4r_bfede0,FollowCamera::update,FollowCamera vtable slot [6] (off_206B388); migrated from g4r_bfede0/g4r_bfcb10,high
+0xbfee60,sub_BFEE60,Camera::LookAt::getPosition,Camera::LookAt method recovered in Camera.cpp; sret G4Vec3f,high
+0xbfef40,sub_BFEF40,FollowCamera::setCameraPreset,FollowCamera vtable slot [19] (off_206B388),high
+0xbff090,sub_BFF090,FlyingControlHandler::getTarget,FlyingControlHandler vtable slot [10] (off_206B408); returns m_target (+0x04),high
+0xbff0a0,sub_BFF0A0,FlyingControlHandler::enter,FlyingControlHandler vtable slot [3] (off_206B408); enters camera and enables flight controls,high
+0xbff270,sub_BFF270,FlyingControlHandler::exit,FlyingControlHandler vtable slot [4] (off_206B408); disables flight controls,high
+0xbff300,g4r_bff300,FlyingControlHandler::HandlePauseMenuAction,regparm(1) helper taking bool openMap in eax; fires OpenInGameMap/OpenInGameMenu and menu_pause SFX; migrated from g4r_bff300,high
+0xbff5c0,sub_BFF5C0,FlyingControlHandler::deactivate,FlyingControlHandler vtable slot [8] (off_206B408); unregisters event listeners 6..14 and restores HUD flags,high
+0xbff790,sub_BFF790,FlyingControlHandler::activate,FlyingControlHandler vtable slot [7] (off_206B408); sets HUD context by aircraft type and registers events 6..14,high
+0xc00080,g4r_c00080,FlyingControlHandler_HandleFlightStickEvent,Flight stick input handler called by FlyingControlHandler::onEvent case 7; migrated from g4r_c00080,medium
+0xc00220,sub_C00220,FlyingControlHandler_HandleFlightStickRelease,Flight stick release handler called by FlyingControlHandler::onEvent case 8,medium
+0xc00500,sub_C00500,FlyingControlHandler_HandleVehicleRollAction,Roll action helper called by FlyingControlHandler::HandleControlEvent cases 14/15,medium
+0xc00590,g4r_c00590,FlyingControlHandler::HandleControlEvent,2-arg event dispatch switch (cases 0..15) called by FlyingControlHandler::onEvent; migrated from g4r_c00590,high
+0xc00920,g4r_c00920,FlyingControlHandler::onEvent,FlyingControlHandler vtable slot [2] (off_206B408); migrated from g4r_c00920,high
+0xc00aa0,sub_C00AA0,FlyingControlHandler::~FlyingControlHandler,Deleting destructor D0 at off_206B408 [1],high
+0xc00c10,sub_C00C10,FlyingControlHandler::setTarget,FlyingControlHandler vtable slot [9] (off_206B408),high
+0xc00ce0,sub_C00CE0,FlyingControlHandler::~FlyingControlHandler,Complete destructor D1 at off_206B408 [0],high
+0xc00e50,sub_C00E50,FlyingControlHandler::FlyingControlHandler,C1 ctor in ControlHandlers.cpp,high
+0xc00f90,sub_C00F90,AnimationSetManager_DestroySingleton,"Frees dword_20DE700 inner vectors, clears dword_20DE710, deletes dword_20DE720 singleton",high
+0xc01030,sub_C01030,AnimationSetManager_Construct,Initializes AnimationSetManager::m_slotCount (+0x48) to 0,high
+0xc01040,sub_C01040,AnimationSetManager_ClearTables,Frees dword_20DE700 inner vectors and clears dword_20DE700/dword_20DE710,high
+0xc010a0,sub_C010A0,AnimationSetManager_ApplyVehicleAnimSet,Merges vehicle->m_animSetId (+0x280) set into character->m_animSlots (+0x1d0),high
+0xc011b0,sub_C011B0,AnimationSetManager_MergeAnimSetIntoSlots,Merges src anim set into dst slots resolving -4 base inheritance and skipping -3 keep-current,high
+0xc01270,sub_C01270,AnimationSetManager_CopyAnimSlot,Copies one animation slot ID from src vector to dst vector with bounds clamp,high
+0xc012c0,sub_C012C0,AnimationSetManager_ApplyWeaponAnimSet,Resets character anim overrides/blend vectors and merges weapon anim set by mounted/cover/stance state,high
+0xc01660,sub_C01660,AnimationSetManager_ApplyBaseAndDefaultOverlayAnimSets,Applies character->m_baseAnimSetId (+0x1dc) then overlays default set index 75,high
+0xc01840,sub_C01840,AnimationSetManager_IsAnimType1Or4Or6,"Checks Data::AnimationDescriptor::type (+0x04) in {1, 4, 6}",medium
+0xc018d0,sub_C018D0,AnimationSetManager_IsAnimType6Or8,"Checks Data::AnimationDescriptor::type (+0x04) in {6, 8}",medium
+0xc01940,sub_C01940,AnimationSetManager_IsAnimType7Or8,"Checks Data::AnimationDescriptor::type (+0x04) in {7, 8}",medium
+0xc019b0,sub_C019B0,AnimationSetManager_IsAnimType3Or7Or8OrInvalid,"Returns true if animId < 0 or Data::AnimationDescriptor::type in {3, 7, 8}",medium
+0xc01a30,sub_C01A30,AnimationSetManager_IsAnimTypeNot3Or7Or8,"Returns true if animId >= 0 and Data::AnimationDescriptor::type not in {3, 7, 8}",medium
+0xc01ab0,sub_C01AB0,AnimationSetManager_IsAnimType5,Checks Data::AnimationDescriptor::type (+0x04) == 5,medium
+0xc01b00,sub_C01B00,AnimationSetManager_IsAnimType4,Checks Data::AnimationDescriptor::type (+0x04) == 4,medium
+0xc01b50,sub_C01B50,AnimationSetManager_IsRequestAnimType5,Checks AnimRequestEntry::m_animType (+0x18) == 5,medium
+0xc01b60,sub_C01B60,AnimationSetManager_IsPairedAnimTransition,"2-arg x86 check for 4 paired anim slot transitions (162->163, 160->200, 155->77, 76->78); keeps Option B 3-arg sub_C01B60 bridge",high
+0xc01bc0,sub_C01BC0,AnimationSetManager_LoadDescriptors,Resizes dword_20DE710 to 2529 and loads Data::AnimationDescriptor records from XML table dword_20DA210,high
+0xc01e70,sub_C01E70,AnimationSetManager_GetDescriptorCount,Returns element count of dword_20DE710 (Data::AnimationDescriptor table),high
+0xc01e90,sub_C01E90,AnimationSetManager_GetDescriptor,Returns clamped pointer to Data::AnimationDescriptor in dword_20DE710,high
+0xc01ed0,sub_C01ED0,AnimationSetManager_GetAnimSet,Returns clamped pointer to animation set vector<int> in dword_20DE700,high
+0xc01f40,sub_C01F40,AnimationSetManager_GetAnimIdFromSet,Reads slotIndex from clamped animation set in dword_20DE700,high
+0xc01fb0,sub_C01FB0,AnimationSetManager_GetSlotAnimId,Reads animSlots->begin[slotIndex],high
+0xc02000,sub_C02000,AnimationSetManager_AllowsActionTransition,Switch filtering disallowed action IDs (case 5 checks animSlots[207] != animId),medium
+0xc020a0,sub_C020A0,AnimationSetManager_AlwaysTrueStub,Constant stub returning 1,medium
+0xc020b0,sub_C020B0,AnimationSetManager_LoadAnimSets,Resizes dword_20DE700 to dword_20DA240 sets of 571 slots and loads from XML table dword_20DA230,high
+0xc025a0,sub_C025A0,AnimationSetManager_LoadAll,Calls AnimationSetManager_LoadDescriptors then AnimationSetManager_LoadAnimSets,high
+0xc02650,sub_C02650,AnimationSetManager_CopyXmlSetSlots,Copies 571 int32 animation slot IDs from AnimationSetXmlRecord (+0x08..+0x8f3) into set vector,high
+0xc044e0,sub_C044E0,AnimationSetManager_TuStaticInit,.init_array[33] initializing dword_20DE710 (vector<Data::AnimationDescriptor>) and dword_20DE700 (vector<vector<int>>),high
+0xc04650,sub_C04650,VipPlayerStatus_Construct,"Initializes VipPlayerStatus salted fields (+0x04/+0x0c/+0x18), flags, and countdown timer (+0x24)",high
+0xc046d0,sub_C046D0,VipPlayerStatus_Destroy,Empty destructor nop for VipPlayerStatus,high
+0xc046e0,sub_C046E0,VipPlayerStatus_SetSubscriptionActive,Sets VipPlayerStatus::m_isSubscriptionActive (+0x00),high
+0xc046f0,sub_C046F0,VipPlayerStatus_IsSubscriptionActive,Reads VipPlayerStatus::m_isSubscriptionActive (+0x00),high
+0xc04700,sub_C04700,VipPlayerStatus::SetVipLevel,Clamps level <= 3 and updates salted G4SecureUInt32 at +0x04 (keeps Option B 3-arg sub_C04700 bridge),high
+0xc04770,sub_C04770,VipPlayerStatus::GetVipLevel,Reads salted VIP level G4SecureUInt32 at +0x04,high
+0xc047a0,sub_C047A0,VipPlayerStatus::AddVipPoints,"Adds points to +0x0c, queries VipCrmManager for tier promotion & skill point rewards, notifies online tracker",high
+0xc049b0,g4r_c049b0,VipPlayerStatus_SetVipPoints,"Sets salted VIP points (+0x0c) and promotes VIP level (+0x04, clamped <= 3) via VipCrmManager",high
+0xc04a40,sub_C04A40,VipPlayerStatus::GetVipPoints,Reads salted VIP points G4SecureUInt32 at +0x0c,high
+0xc04a70,sub_C04A70,VipPlayerStatus::HasPendingLevelUpReward,Reads bool flag m_hasPendingLevelUpReward at +0x14,high
+0xc04a80,sub_C04A80,VipPlayerStatus::SetPendingLevelUpReward,Sets bool flag m_hasPendingLevelUpReward at +0x14,high
+0xc04a90,sub_C04A90,VipPlayerStatus::ClaimPendingLevelUpReward,"Grants pending skill points (+0x18), tracks analytics, clears +0x14/+0x18, and triggers save",high
+0xc04cd0,g4r_c04cd0,VipPlayerStatus_GetSkillPointsRewardForLevel,Delegates to VipCrmManager::GetInstance() + VipCrmManager_GetSkillPointsReward(level),high
+0xc04d00,sub_C04D00,VipPlayerStatus::IsVipActiveAndUnlocked,Checks +0x20 enabled flag and u3m01_cellunlock/u3m01/u3m02_cellunlock mission completion,high
+0xc04f80,sub_C04F80,VipPlayerStatus::IsVipActiveRaw,Reads bool flag m_isVipEnabled at +0x20,high
+0xc04f90,sub_C04F90,VipPlayerStatus_SetVipEnabled,Sets m_isVipEnabled (+0x20) and triggers save if online session flag is clear,high
+0xc050c0,sub_C050C0,VipPlayerStatus::GetPendingSkillPoints,Reads salted G4SecureUInt32 m_pendingSkillPoints at +0x18,high
+0xc050f0,sub_C050F0,VipPlayerStatus::SetPendingSkillPoints,Sets salted G4SecureUInt32 m_pendingSkillPoints at +0x18,high
+0xc05120,g4r_c05120,VipPlayerStatus_SyncVipLevelFromPoints,Recomputes VIP tier from m_vipPoints via VipCrmManager and updates m_vipLevel (optional onlyIfHigher),high
+0xc051b0,sub_C051B0,VipPlayerStatus_SetTimerDuration,Sets countdown timer (+0x24) duration in seconds and triggers save,high
+0xc05270,g4r_c05270,VipPlayerStatus_UpdateSubscriptionTimer,"Migrates legacy/last_purchase VIP timer via gaia::UserProfile, ticks timer (+0x24), updates m_isSubscriptionActive",high
+0xc05650,sub_C05650,VipPlayerStatus_GetTimerRemainingSec,Delegates to sub_AA7BD0 on countdown timer (+0x24),medium
+0xc05680,sub_C05680,VipPlayerStatus_LoadTimerFromStream,Delegates to sub_AA7DC0 on countdown timer (+0x24),medium
+0xc056b0,sub_C056B0,VipPlayerStatus_SaveTimerToStream,Delegates to sub_AA7E40 on countdown timer (+0x24),medium
+0xc056e0,sub_C056E0,VipPlayerStatus_IsTimerRunning,Delegates to sub_AA7BE0 on countdown timer (+0x24),medium
+0xc05830,sub_C05830,vip_crm_detail::InsertIntIntNode,"std::_Rb_tree<int, pair<const int, int>>::_M_insert_ helper for VipCrmManager maps",high
+0xc058f0,sub_C058F0,vip_crm_detail::AdjustIapPointHeap,std::__adjust_heap for IapPointEntry sorted by VIP points,high
+0xc05aa0,sub_C05AA0,vip_crm_detail::InsertionSortIapPoints,std::__insertion_sort for IapPointEntry sorted by VIP points,high
+0xc05c20,sub_C05C20,vip_crm_detail::InsertUniqueIntInt,"std::_Rb_tree<int, pair<const int, int>>::_M_insert_unique helper",high
+0xc05d60,sub_C05D60,VipCrmManager_ResizeIntVector,Zero-filling resize helper for std::vector<int> in VipCrmManager,high
+0xc06040,g4r_c06040,vip_crm_detail::IntrosortIapPointEntries,std::__introsort_loop for IapPointEntry sorted by VIP points (only caller: 0xc07b80),high
+0xc06ee0,sub_C06EE0,vip_crm_detail::InsertUniqueHintIntInt,"std::_Rb_tree<int, pair<const int, int>>::_M_insert_unique_ hint helper",high
+0xc07180,sub_C07180,vip_crm_detail::InsertStrUIntNode,"std::_Rb_tree<string, pair<const string, uint32_t>>::_M_insert_ helper",high
+0xc07290,sub_C07290,vip_crm_detail::InsertStrMissionInfoNode,"std::_Rb_tree<string, pair<const string, MissionInfo>>::_M_insert_ helper",high
+0xc073a0,sub_C073A0,vip_crm_detail::InsertUniqueStrMissionInfo,"std::_Rb_tree<string, pair<const string, MissionInfo>>::_M_insert_unique helper",high
+0xc07590,sub_C07590,VipCrmManager_GetIapVipPoints,Looks up IAP key in m_iapPointsMap (+0x10) and scales by player VIP tier iap multiplier (+0x120),high
+0xc07780,sub_C07780,VipCrmManager_GetIapVipTimeDays,Looks up IAP key in m_iapTimeDaysMap (+0x28),high
+0xc07850,g4r_c07850,VipCrmManager_GetPerMissionMultiplier,"Looks up vipLevel in m_perMissionMultiplierMap (+0xf0), defaulting to 1",high
+0xc07910,sub_C07910,VipCrmManager_GetDailyBonusVipPoints,Scales m_dailyBonusPoints (+0x44) by player VIP tier daily multiplier (+0x108),high
+0xc07a50,sub_C07A50,VipCrmManager_GetMissionRespectPercent,"Looks up vipLevel in m_missionRespectPercentMap (+0x138), defaulting to 0",high
+0xc07b10,sub_C07B10,VipCrmManager_GetLevelForPoints,Maps VIP points against m_levelPointThresholds[0..3] (+0x4c..+0x58) returning tier 0..3,high
+0xc07b60,sub_C07B60,VipCrmManager_GetLevelPointThreshold,Returns m_levelPointThresholds[level <= 3 ? level : 0] (+0x4c),high
+0xc07b80,g4r_c07b80,VipCrmManager_FindBestDiamondIapForPoints,Sorts m_iapPointsMap ascending and returns smallest diamonds IAP >= minPoints (explicit sret r0),high
+0xc08070,sub_C08070,VipCrmManager_SetDailyBonusItemId,"Stores itemId at slotIndex in m_selectedDailyBonusIds (+0xcc), resizing if needed",high
+0xc08110,sub_C08110,VipCrmManager_GetSecondsSinceDailyReset,"Returns serverTime - m_dailyResetTimestamp (+0x158), or -1 if server time unsynced",high
+0xc08240,sub_C08240,VipCrmManager_LoadDailyBonusSave,Reads vipStatus.save tags 0 (reset timestamp) and 1..4 (daily bonus item IDs),high
+0xc08660,sub_C08660,VipCrmManager_SaveDailyBonusSave,"Writes vipStatus.save tags 0 (reset timestamp), 1..4 (daily bonus item IDs), and 2989 EOF",high
+0xc08c40,sub_C08C40,VipCrmManager_RefreshDailyBonusItems,Loads vipStatus.save and randomly selects 1 bonus item per tier from m_bonusItemIds[0..3],high
+0xc09440,sub_C09440,VipCrmManager_AdvanceDailyResetAndRefresh,Sets m_dailyResetTimestamp = serverTime + 86400 and forces daily bonus refresh,high
+0xc09510,sub_C09510,VipCrmManager_GetDailyBonusItemsUpToLevel,Returns copy of m_selectedDailyBonusIds[0..maxLevel] via explicit sret vector* in r0,high
+0xc096f0,sub_C096F0,VipCrmManager_GetActivationItem,Copies m_activationItem (+0x48) into explicit sret G4CowStringRaw* in r0,high
+0xc09730,sub_C09730,VipCrmManager_GetSkillPointsReward,Returns m_levelSkillPointsReward[level] (+0x5c),high
+0xc09a90,g4r_c09a90,VipCrmManager_GetMissionVipPoints,Looks up mission name in m_perMissionInfoMap (+0xd8) returning points + starCount * starBonus (default 5),high
+0xc09dc0,sub_C09DC0,VipCrmManager_ParseTierMultipliersIfPresent,Checks Json::Value::isMember then delegates to VipCrmManager_ParseTierMultipliers,high
+0xc09f40,sub_C09F40,VipCrmManager_ParseTierMultipliers,Parses bronze/silver/gold integers from JSON object into map keys 1/2/3,high
+0xc0a2a0,g4r_c0a2a0,VipCrmManager_ParseVipJsonConfig,"Parses vip_levels_table, vip_iaps_points, per_mission_values, multipliers_for_vip_level, and bonus item IDs",high
+0xc0b5a0,sub_C0B5A0,VipCrmManager_ApplyOnlineCrmConfig,Reads Vip section from gaia::CrmManager::GetGameSpecificValues and syncs player VIP level,high
+0xc0b740,sub_C0B740,VipCrmManager_LoadConfigFromFile,Loads and parses crmGameConfig.json Vip section via glf::FileStreamImpl and Json::Reader,high
+0xc0bdd0,sub_C0BDD0,VipCrmManager::GetInstance,"Singleton accessor constructing dword_20DE760 (VipCrmManager, sizeof 0x15c)",high
+0xc0c850,sub_C0C850,GSInGameMenu::~GSInGameMenu,Complete destructor D1 at off_206B468 [0],high
+0xc0cac0,g4r_c0cac0,GSInGameMenu::dtor,GSInGameMenu vtable slot [4] (off_206B468); migrated from g4r_c0cac0,high
+0xc0ce10,sub_C0CE10,GSInGameMenu::ctor,GSInGameMenu vtable slot [3] (off_206B468),high
+0xc0d0d0,sub_C0D0D0,GSInGameMenu::~GSInGameMenu,Deleting destructor D0 at off_206B468 [1],high
+0xc0d440,sub_C0D440,GSInGameMenu::SetOpenedMenuName,Already in GSInGameMenu.cpp,high
+0xc0d530,sub_C0D530,GSInGameMenu::swapTexturesToSaveSpace,Static method in GSInGameMenu.cpp; swaps world textures to empty_texture.tga,high
+0xc0dca0,sub_C0DCA0,GSInGameMenu::GSInGameMenu,C1 ctor in GSInGameMenu.cpp,high
+0xc0de10,sub_C0DE10,GSInGameMenu::restoreTextures,Static method in GSInGameMenu.cpp; restores textures from backup map dword_20DE784,high
+0xc0e430,g4r_c0e430,GSInGameMenu::stopGameAndGoToMainMenu,0-arg static method in GSInGameMenu.cpp; migrated from g4r_c0e430,high
+0xc0ecc0,g4r_c0ecc0,GSInGameMenu::update,GSInGameMenu vtable slot [7] (off_206B468); migrated from g4r_c0ecc0,high
+0xc0f250,sub_C0F250,GSInGameMenu::GetRtti,GSInGameMenu vtable slot [2] (off_206B468); returns &dword_20DE798,high
+0xc0f270,nullsub_521,GSInGameMenu::wakeup,GSInGameMenu vtable slot [13] (off_206B468),high
+0xc0f2b0,sub_C0F2B0,GSInGameMenu_TuStaticInit,.init_array[36] initializing GSInGameMenu RTTI (dword_20DE798) and texture backup map (dword_20DE784),high
+0xc0f430,sub_C0F430,GSMain::~GSMain,Complete destructor D1 at off_206B4A8 [0],high
+0xc0f450,sub_C0F450,GSMain::~GSMain,Deleting destructor D0 at off_206B4A8 [1],high
+0xc0f480,sub_C0F480,GSMain::LoadingMenu::~LoadingMenu,Complete destructor D1 at off_206B4E8 [0],high
+0xc0f4e0,sub_C0F4E0,GSMain::LoadingMenu::update,GSMain::LoadingMenu vtable slot [2] (off_206B4E8),high
+0xc0f560,sub_C0F560,GSMain::LoadingMenu::~LoadingMenu,Deleting destructor D0 at off_206B4E8 [1],high
+0xc0f5c0,sub_C0F5C0,GSMain::update,GSMain vtable slot [7] (off_206B4A8),high
+0xc0f930,sub_C0F930,GSMain::MainMenu::update,GSMain::MainMenu vtable slot [2] (off_206B500),high
+0xc0fa40,sub_C0FA40,GSMain::dtor,GSMain vtable slot [4] (off_206B4A8),high
+0xc0fb20,sub_C0FB20,GSMain::ctor,GSMain vtable slot [3] (off_206B4A8),high
+0xc0fbd0,sub_C0FBD0,GSMain::MainMenu::~MainMenu,Complete destructor D1 at off_206B500 [0],high
+0xc0ff00,sub_C0FF00,GSMain::MainMenu::~MainMenu,Deleting destructor D0 at off_206B500 [1],high
+0xc0ff40,sub_C0FF40,GSMain::GSMain,C1 ctor in GSMain.cpp,high
+0xc0fff0,sub_C0FFF0,GSMain::GetAvailablePopups,Already in GSMain.cpp,high
+0xc10300,sub_C10300,GSMain::LoadingMenu::LoadingMenu,C1 ctor in GSMain.cpp,high
+0xc10450,sub_C10450,GSMain::MainMenu::MainMenu,C1 ctor in GSMain.cpp,high
+0xc10790,g4r_c10790,GSMain::draw2d,GSMain vtable slot [9] (off_206B4A8); migrated from g4r_c10790,high
+0xc10c00,sub_C10C00,GSMain::GetRtti,GSMain vtable slot [2] (off_206B4A8); returns &dword_20DE7C4,high
+0xc10c20,sub_C10C20,GSMain::IntraState::~IntraState,Complete destructor D1 at off_206B518 [0],high
+0xc10c40,sub_C10C40,GSMain::IntraState::~IntraState,Deleting destructor D0 at off_206B518 [1],high
+0xc10c70,sub_C10C70,GSMain_TuStaticInit,.init_array[37] initializing GSMain RTTI (dword_20DE7C4),high
+0xc10e90,sub_C10E90,LevelObject::GetRtti,vtable slot 5 returning LevelObject RTTI descriptor dword_20DE814,high
+0xc10ea0,sub_C10EA0,LevelObject::getProperty,vtable slot 29 returning -1 default property value; g4sym_c10ea0 in recovered_slots.c,high
+0xc10ec0,sub_C10EC0,LevelObject::hasCollisions,vtable slot 39 returning m_collisionsEnabled (+0x122),high
+0xc10ed0,sub_C10ED0,LevelObject::getMapIcon,vtable slot 43 returning m_mapIcon (+0x138),high
+0xc10ee0,sub_C10EE0,LevelObject::moveTo(GameObjectInterface*),vtable slot 81 copying position (vslot +0x34) and rotation (+0x38) from target into moveTo(pos rot),high
+0xc10f30,sub_C10F30,LevelObject::isTaggedForKill,vtable slot 46 returning m_isTaggedForKill (+0x18e),high
+0xc10f40,sub_C10F40,LevelObject::isAttacked,vtable slot 61 returning m_attacker.ptr != nullptr,high
+0xc10f50,sub_C10F50,LevelObject::loadSceneNode,vtable slot 14 no-op virtual override,high
+0xc10f60,sub_C10F60,LevelObject::Stop,vtable slot 19 no-op virtual override,high
+0xc10f70,sub_C10F70,LevelObject::DoOnPostSpawn,vtable slot 23 no-op virtual override,high
+0xc10f80,sub_C10F80,LevelObject::OnDespawn,vtable slot 24 no-op virtual override,high
+0xc10f90,sub_C10F90,LevelObject::SetFlag,vtable slot 10 setting or clearing bit in m_flags (+0x58),high
+0xc10fb0,sub_C10FB0,LevelObject::isDead,vtable slot 52 returning m_health.Get() <= 0,high
+0xc10fd0,sub_C10FD0,LevelObject::isAlive,vtable slot 53 returning !isDead(),high
+0xc10fe0,sub_C10FE0,LevelObject::TestSnapToFloor,vtable slot 45 calling ShouldSnapToFloor() && SnapToFloor() returning true,high
+0xc11020,sub_C11020,LevelObject::getTargetingOffset,vtable slot 47 returning m_targetingOffset (+0x124),high
+0xc11030,sub_C11030,LevelObject::GetMapIdx,vtable slot 49 returning m_mapElementIndex (+0x1b0),high
+0xc11040,sub_C11040,LevelObject::GetGlitchSceneNode,vtable slot 42 returning m_sceneNode (+0x50),high
+0xc11050,sub_C11050,LevelObject::getSpeed,vtable slot 54 returning 0.0,high
+0xc11060,sub_C11060,LevelObject::getHeight,vtable slot 56 returning 100.0,high
+0xc11070,sub_C11070,LevelObject::getLockOffset,vtable slot 57 returning 0.0,high
+0xc11080,sub_C11080,LevelObject::getSkinMesh,vtable slot 58 returning nullptr,high
+0xc11090,sub_C11090,LevelObject::hasLod,vtable slot 60 returning m_field1A0 != 0,high
+0xc110a0,sub_C110A0,LevelObject::canDelete,vtable slot 61 returning true,high
+0xc110b0,sub_C110B0,LevelObject::getAttacker,vtable slot 63 returning m_attacker.ptr,high
+0xc110c0,sub_C110C0,LevelObject::WasAttackedThisFrame,vtable slot 64 returning m_wasAttackedThisFrame (+0x1b4),high
+0xc110d0,sub_C110D0,LevelObject::setInvulnerable,vtable slot 65 writing m_isInvulnerable (+0x18c),high
+0xc110e0,sub_C110E0,LevelObject::GetPhysicsBody,vtable slot 82 returning nullptr,high
+0xc110f0,sub_C110F0,LevelObject::GetSecondaryNodePointer,vtable slot 83 returning nullptr,high
+0xc11100,sub_C11100,LevelObject::getSunOcclusion,vtable slot 87 returning m_sunOcclusion (+0x1bc),high
+0xc11110,sub_C11110,LevelObject::GetLastDamageFilter,vtable slot 40 returning 0,high
+0xc11120,sub_C11120,LevelObject::vslot41_v182_added,vtable slot 41 returning 0,medium
+0xc11130,sub_C11130,LevelObject::ShouldSnapToFloor,vtable slot 44 returning m_snapToFloor (+0x120),high
+0xc11140,sub_C11140,LevelObject::getSpawnType,vtable slot 48 returning m_spawnType (+0x19c),high
+0xc11150,sub_C11150,LevelObject::IsSubMapId,vtable slot 51 returning false,high
+0xc11160,sub_C11160,LevelObject::getBoundingBox,vtable slot 59 returning *G4_VCALL<const G4AABBox3Df*>(GetGlitchSceneNode() 64),high
+0xc11180,sub_C11180,LevelObject::onSetLod,vtable slot 33 toggling LOD bucket visibility in m_field1A0 and returning applied LOD byte,high
+0xc114c0,sub_C114C0,LevelObject::addHealth,vtable slot 69 adjusting m_health G4SecureInt32 with optional clamp to m_maxHealthSecure,high
+0xc11570,sub_C11570,LevelObject::moveTo(pos rot),vtable slot 80 calling SetPosition(pos) and SetRotation(rot),high
+0xc115d0,sub_C115D0,LevelObject::SetPosition,vtable slot 77 updating m_position (+0x104) and scene node translation/scale,high
+0xc117f0,sub_C117F0,RawPtrVectorPushBack,file-local vector<uint32_t>::push_back used exclusively by migrated setLodNodes (g4r_c19230),high
+0xc11970,sub_C11970,Matrix3x3ToQuaternion,file-local 3x3 rotation matrix to quaternion helper used exclusively by migrated g4r_c184b0,high
+0xc11b90,sub_C11B90,LevelObject::SetRotation(euler),vtable slot 78 converting degrees XYZ Euler to quaternion and updating scene node,high
+0xc12000,sub_C12000,LevelObject::SetRotation(quat),vtable slot 79 updating m_rotation (+0x110) and scene node rotation,high
+0xc12080,sub_C12080,Matrix4x4Multiply,file-local 4x4 matrix multiply helper used exclusively by migrated g4r_c184b0 and g4r_c18a00,high
+0xc12620,sub_C12620,LevelObject::hide,vtable slot 27 clearing kFlagVisible and hiding scene node,high
+0xc12660,sub_C12660,LevelObject::show,vtable slot 28 setting kFlagVisible and showing scene node,high
+0xc126e0,sub_C126E0,LevelObject::GetPosition,vtable slot 12 (sret G4Vec3f) reading scene node AABB center or world matrix translation,high
+0xc127c0,g4r_c127c0,LevelObject::GetRight,vtable slot 73 (sret G4Vec3f) migrated from g4r_c127c0; returns normalized world matrix X axis,high
+0xc12a20,g4r_c12a20,LevelObject::GetFront2d,vtable slot 76 (sret G4Vec3f) migrated from g4r_c12a20; returns normalized XY projection of -Y axis,high
+0xc12b10,g4r_c12b10,LevelObject::GetRight2d,vtable slot 75 (sret G4Vec3f) migrated from g4r_c12b10; returns normalized XY projection of X axis,high
+0xc12c00,g4r_c12c00,LevelObject::GetFront,vtable slot 74 (sret G4Vec3f) migrated from g4r_c12c00; returns normalized world matrix -Y axis,high
+0xc12d00,sub_C12D00,LevelObject::DeclareProperties,vtable slot 3 registering all 51 LevelObject XML properties via sub_A7A910,high
+0xc14bb0,sub_C14BB0,ApplyIrradianceShaderTechniques,file-local helper switching scene node material shader techniques for irradiance lighting,high
+0xc15940,sub_C15940,LevelObject::DoOnSpawn,vtable slot 22 spawning ambient 3D sound emitter and applying initial transform/visibility,high
+0xc15d00,sub_C15D00,LevelObject::dropSceneNode,vtable slot 21 releasing LOD buckets scene node and sun occlusion data,high
+0xc15fd0,g4r_c15fd0,LevelObject::grabSceneNode,vtable slot 20 migrated from g4r_c15fd0; loads BDAE scene node attaches to scene root and initializes LOD/sun occlusion,high
+0xc16270,sub_C16270,LevelObject_SetTemplateId,copies G4TemplateID m_name and checks sub_A3E5C0(m_template),high
+0xc162e0,sub_C162E0,LevelObject_CallVslot84,dispatches vtable slot 84 (+0x150) with (a2 a3 a4),medium
+0xc16310,sub_C16310,LevelObject_SetLodIndex,updates m_byte18D via onSetLod vtable +0x84 when LOD changes; g4sym_c16310 in recovered_flagged.c,high
+0xc163a0,sub_C163A0,LevelObject_SetMapIcon,sets m_mapIcon (+0x138) and returns self,high
+0xc163c0,sub_C163C0,LevelObject_GetMapIconCategory,returns m_mapIconCategory (+0x13c),high
+0xc163d0,sub_C163D0,LevelObject::GetMapFlags,returns m_mapFlags (+0x140); declared in LevelObject.h,high
+0xc163e0,sub_C163E0,LevelObject::setType,sets m_type (+0x128) and returns m_type,high
+0xc16400,sub_C16400,LevelObject_MoveToObjectManagerList,removes self from m_ownerList and re-inserts into m_objManager list index,high
+0xc16450,sub_C16450,LevelObject_SpawnFromTemplate,registers with GameObjectManager sets kFlagSpawnedFromTemplate calls setSpawnType and DoOnSpawn,high
+0xc165a0,sub_C165A0,ApplyInitialTransformAndVisibility,file-local helper loading scene node applying rotation/scale/visibility and highlight,high
+0xc166a0,sub_C166A0,LevelObject::PostLoadProperties,vtable slot 4 validating template/flags calling SetPosition SetRotation and init,high
+0xc16750,sub_C16750,LevelObject_CallDoOnSpawn,calls virtual DoOnSpawn(flag),high
+0xc16770,sub_C16770,LevelObject_CallDoOnPostSpawn,calls virtual DoOnPostSpawn(); g4sym_c16770 in recovered_gameplay.c,high
+0xc16790,sub_C16790,LevelObject_ShowDefaultHighlight,if m_autoShowHighlight calls vslot72_v182_added(m_highlight true 1); g4sym_c16790 in recovered_{flagged havok}.c,high
+0xc167d0,sub_C167D0,LevelObject_SetMapElementIndex,sets m_mapElementIndex (+0x1b0) and returns self,high
+0xc16830,sub_C16830,LevelObject_IsActiveInZone,queries GameObjectManager via sub_5B4AE0 when kFlagZoneManaged is set,high
+0xc168f0,sub_C168F0,LevelObject_HasFlag0x20,returns (m_flags & 0x20) != 0,medium
+0xc16910,sub_C16910,UpdateSunOcclusionData,file-local helper polling probe manager sub_64F270 and smoothing SunOcclusionFactor material parameter,high
+0xc16a00,sub_C16A00,LevelObject::updateSunOcclusion,vtable slot 88 (ARM32 softfp double) updating m_sunOcclusion data at GetPosition(),high
+0xc16c90,sub_C16C90,LevelObject_UpdateLodByDistance,computes camera distance in meters picks LOD threshold and dispatches onSetLod vtable +0x84,high
+0xc16f50,sub_C16F50,LevelObject::Update,vtable slot 7 advancing elapsed timer updating VFX highlight wanted state and LOD distance,high
+0xc170a0,sub_C170A0,LevelObject_IsEnabled,returns m_flags & kFlagEnabled,high
+0xc170b0,sub_C170B0,LevelObject_DetachStuckArrows,finds gun_arrow-node children via getSceneNodeFromUID reattaches to scene root and hides them,high
+0xc17240,sub_C17240,LevelObject_IsInCameraFrustum,tests skin mesh or object AABB against active camera 6-plane frustum (+0x164),high
+0xc17b30,sub_C17B30,LevelObject_SetRotationQuatNonVirtual,non-virtual call to LevelObject::SetRotation(const G4Quatf&),high
+0xc17bb0,sub_C17BB0,LevelObject_GetRotationCopy,sret G4Quatf copy of scene node or stored m_rotation,high
+0xc17c30,sub_C17C30,LevelObject_SetIdCStr,assigns C-string to m_id (+0x70); g4sym_c17c30 in 7 Recovered/*.c files,high
+0xc17c80,sub_C17C80,LevelObject_SetIdString,assigns G4CowStringSlot to m_id (+0x70); g4sym_c17c80 in recovered_flagged.c,high
+0xc17cb0,sub_C17CB0,LevelObject_GenerateUniqueId,formats auto-incrementing id_object_%d string into m_id,high
+0xc17d80,sub_C17D80,LevelObject_FormatDebugInfo,formats object debug summary and queries GameObjectManager name via sub_5B4B30,medium
+0xc180d0,sub_C180D0,sub_C180D0,ARM32 4-byte POD COW string sret returning &unk_20D3E78 empty string; kept explicit sret param,high
+0xc180f0,g4r_c180f0,LevelObject_NotifyTemplateBitFlag,migrated from g4r_c180f0; invokes m_templateId.m_template vtable +0x3c with 64-bit bitmask,high
+0xc18150,sub_C18150,LevelObject_SetIrradianceEnabled,toggles irradiance shader techniques on GetGlitchSceneNode() when lighting enabled,high
+0xc181c0,sub_C181C0,LevelObject_UpdateSceneNodeIrradiance,refreshes scene node irradiance techniques based on LightingSettings singleton; g4sym_c181c0 in recovered_flagged.c,high
+0xc182b0,sub_C182B0,LevelObject_SetSceneNodeIrradianceEnabled,forces irradiance shader techniques on or off on an arbitrary scene node,high
+0xc18320,sub_C18320,LevelObject_ShouldUpdateSunOcclusion,checks whether sun occlusion should update for this object,high
+0xc18390,sub_C18390,LevelObject_HasOptimizationFlag,tests optimization bitmask against quality profile flags; g4sym_c18390 in recovered_{gameplay havok vslots}.c,high
+0xc18410,sub_C18410,LevelObject_EnsureVisible,re-enables visibility on scene node if kFlagVisible is set,high
+0xc184b0,g4r_c184b0,LevelObject_AttachChildObject,migrated from g4r_c184b0 (true 2-arg x86 sig); computes parent-relative transform and reparents child scene node,high
+0xc18a00,g4r_c18a00,LevelObject_DetachChildObject,migrated from g4r_c18a00 (true 2-arg x86 sig); detaches child scene node back to world transform,high
+0xc18d50,sub_C18D50,LevelObject_IsStuckForDespawn,tracks horizontal motion over 1.0s window to detect stuck despawn candidates; g4sym_c18d50 in recovered_havok.c,high
+0xc18fc0,sub_C18FC0,LevelObject_SetInitialPosition,stores initial m_position (+0x104) and returns self,high
+0xc18ff0,sub_C18FF0,LevelObject_SetInitialRotation,stores initial m_rotation (+0x110) and returns self; g4sym_c18ff0 in recovered_{flagged gameplay}.c,high
+0xc19020,sub_C19020,LevelObject_ResetHealthToMax,resets m_health G4SecureInt32 to m_maxHealthSecure; g4sym_c19020 in recovered_{flagged havok}.c,high
+0xc19080,sub_C19080,LevelObject_GetActiveBdaePath,returns m_bdaeLowRes or m_bdae depending on quality profile byte +161; g4sym_c19080 in recovered_gameplay.c,high
+0xc19230,g4r_c19230,LevelObject::setLodNodes,vtable slot 85 migrated from g4r_c19230; parses LOD hierarchy into 4 buckets and configures culling,high
+0xc1a3e0,sub_C1A3E0,LevelObject::LevelObject,constructor initializing LevelObject fields strings G4SecureInt32 health and vtables,high
+0xc1a860,sub_C1A860,LevelObject_ClearHighlightAndMapMarkers,clears VFX highlight handle m_handle8C and removes minimap markers via sub_82B920,high
+0xc1aa10,sub_C1AA10,LevelObject::disable,vtable slot 26 clearing kFlagEnabled hiding nodes and moving to disabled pool,high
+0xc1ab20,sub_C1AB20,LevelObject_DisableAndRelist,disables scene nodes moves object to active(1) or disabled(3) pool and clears highlight/map markers,high
+0xc1acb0,sub_C1ACB0,LevelObject::~LevelObject,destructor releasing template highlight scene node attacker handle strings and ambient sound; g4sym_c1acb0,high
+0xc1ae70,g4r_c1ae70,LevelObject_RaycastToFloor,migrated from g4r_c1ae70 (true 5-arg x86 sig); casts vertical Havok ray and updates posInOut.z,high
+0xc1b080,g4r_c1b080,LevelObject::SnapToFloor,vtable slot 86 migrated from g4r_c1b080; raycasts position onto floor and calls SetPosition,high
+0xc1b2d0,sub_C1B2D0,LevelObject_AttachHighlightTarget,binds m_handle8C VFX highlight to target GameObjectInterface handleable list,high
+0xc1b440,g4r_c1b440,LevelObject::vslot72_v182_added,vtable slot 72 migrated from g4r_c1b440; spawns highlight VFX and minimap marker for object,high
+0xc1b7f0,sub_C1B7F0,InitSunOcclusionMaterials,file-local helper collecting materials with SunOcclusionFactor shader parameter,high
+0xc1bb90,sub_C1BB90,LevelObject_InitSunOcclusion,allocates/initializes m_sunOcclusion data from GetGlitchSceneNode(),high
+0xc1bbf0,sub_C1BBF0,LevelObject::enable,vtable slot 25 setting kFlagEnabled updating visibility and re-adding to GameObjectManager,high
+0xc1c090,sub_C1C090,LevelObject_GetLodDistanceConfig,looks up LOD distance table row in dword_20D9BB0 by category hash via sub_5A5890,high
+0xc1c5f0,sub_C1C5F0,LevelObject_TuStaticInit,.init_array[38] static initializer for LevelObject RTTI and static strings (G4_InitStaticSubsystems.cpp),high
+0xc1c730,sub_C1C730,GamepadControllerManager::vslot1_onEventB,Updates m_activeContext (+0x5c) when <=7 and marks m_flag80 dirty,high
+0xc1c750,sub_C1C750,GamepadControllerManager::InsertKeyStateNode,std::_Rb_tree::_M_insert_ for m_map2C (map<int, bool>)
+0xc1c810,sub_C1C810,GamepadControllerManager::InsertAnalogStickNode,std::_Rb_tree::_M_insert_ for m_map44 (map<int, AnalogStickInfo>)
+0xc1c8e0,sub_C1C8E0,GamepadControllerManager::ReplaceSpacesWithUnderscores,Copies profile name string replacing ASCII spaces (0x20) with underscores (0x5f),high
+0xc1c960,g4r_c1c960,GamepadControllerManager::vslot0_onEventA,Migrated from g4r_c1c960; updates active gamepad mapping, invokes sub_5C6B50 and m_mappings[m_activeContext]->vslot2_update
+0xc1cc50,sub_C1CC50,GamepadControllerManager::InsertUniqueKeyState,std::_Rb_tree::_M_insert_unique for m_map2C (map<int, bool>)
+0xc1cd90,sub_C1CD90,GamepadControllerManager::InsertUniqueAnalogStick,std::_Rb_tree::_M_insert_unique for m_map44 (map<int, AnalogStickInfo>)
+0xc1cee0,sub_C1CEE0,GamepadControllerManager::FindOrInsertAnalogStickNode,std::_Rb_tree::_M_insert_unique_ for m_map44 (map<int, AnalogStickInfo>)
+0xc1d160,sub_C1D160,GamepadControllerManager::FindOrInsertKeyStateNode,std::_Rb_tree::_M_insert_unique_ for m_map2C (map<int, bool>)
+0xc1d440,sub_C1D440,GamepadControllerManager::GetInstance,Meyer singleton at dword_20DE8A0 guarded by byte_20DE880 setting dword_20D42D0; bridged via sub_C1D440 for TU03/Recovered,high
+0xc1dad0,sub_C1DAD0,GamepadControllerManager::OnControllerKeyUp,Clears keyCode pressed state in m_map2C and sets m_flag80 dirty; bridged via sub_C1DAD0 for PlatformMisc.cpp,high
+0xc1dc10,sub_C1DC10,GamepadControllerManager::OnAnalogStickMove,Stores (axisX, axisY
+0xc1ded0,sub_C1DED0,GamepadControllerManager::NoopCallback,Empty callback bridged via sub_C1DED0 for PlatformMisc.cpp,high
+0xc1dee0,sub_C1DEE0,GamepadControllerManager::HasAnyPressedKey,Iterates m_map2C via m_field98 checking if any key is currently pressed,high
+0xc1df50,sub_C1DF50,GamepadControllerManager::GetProfileButtonNames,Returns pointer to profile button-names vector at m_profileData + 200; bridged via sub_C1DF50 for recovered_havok.c,high
+0xc1df60,sub_C1DF60,GamepadControllerManager::ApplyButtonsMappingToHud,Calls documents.menus_hud.actionButtonsVisibility and sets documents.menus_hud.setButtonsMapping ASArray,high
+0xc1e6f0,sub_C1E6F0,GamepadControllerManager::SetShowTouchButtons,Stores m_flags10[2] and invokes ApplyButtonsMappingToHud; bridged via sub_C1E6F0 for TU09/Recovered,high
+0xc1e710,sub_C1E710,GamepadControllerManager::TryOpenPauseOrDisconnectedDialog,Opens localized disconnect dialog (13864) or fires OpenInGameMenu ActorManager event; bridged via sub_C1E710 for PlatformMisc.cpp,high
+0xc1e8c0,sub_C1E8C0,GamepadControllerManager::ReloadAndSaveControllerProfile,Reloads <controller>.json and saves normalized controller profile name; bridged via sub_C1E8C0 for TU09,high
+0xc1ecb0,g4r_c1ecb0,GamepadControllerManager::HideMogaCustomControlsSection,Migrated from g4r_c1ecb0; invokes menus.options.MogaHelp.hideCustomControlsSection when menu_moga is visible,high
+0xc1f020,sub_C1F020,GamepadControllerManager::GetActiveMenuSwfInfo,Returns SwfManager::GetMenuInfo(0) or fallback GetMenuInfo(2),high
+0xc1f070,g4r_c1f070,GamepadControllerManager::HandleControllerKeyDown,Migrated from g4r_c1f070; handles MogaHelp.currentKey remapping or sets key down in m_map2C; bridged via sub_C1F070 for PlatformMisc.cpp,high
+0xc1fa10,sub_C1FA10,GamepadControllerManager::DisconnectController,Resets active controller state, hides Moga custom controls
+0xc1fb80,g4r_c1fb80,GamepadControllerManager::ConnectControllerProfile,Migrated from g4r_c1fb80; loads Moga/Shield/Nyko/Samsung/Generic/Keyboard/customController JSON profile; bridged via sub_C1FB80,high
+0xc207e0,sub_C207E0,BufferStream::GetPtr,BufferStream vtable slot [10] (off_206B728),high
+0xc207f0,sub_C207F0,BufferStream::GetBufferPtr,BufferStream vtable slot [11] (off_206B728),high
+0xc20800,sub_C20800,BufferStream::Read,BufferStream vtable slot [3] (off_206B728),high
+0xc20870,sub_C20870,BufferStream::Close,BufferStream vtable slot [2] (off_206B728),high
+0xc208e0,sub_C208E0,BufferStream::AllocateBuffer,Already in BufferStream.cpp,high
+0xc20980,sub_C20980,BufferStream::~BufferStream,Deleting destructor D0 at off_206B728 [1],high
+0xc20a00,sub_C20A00,BufferStream::~BufferStream,Complete destructor D1 at off_206B728 [0],high
+0xc20a80,sub_C20A80,BufferStream::Seek,BufferStream vtable slot [5] (off_206B728),high
+0xc20b10,sub_C20B10,BufferStream::Write,BufferStream vtable slot [7] (off_206B728); Stream& overload,high
+0xc20c00,sub_C20C00,BufferStream::Write,BufferStream vtable slot [4] (off_206B728); const void* overload,high
+0xc20cf0,sub_C20CF0,BufferStream::ReserveBuffer,Already in BufferStream.cpp,high
+0xc20d90,sub_C20D90,BufferStream::BufferStream,Default ctor in BufferStream.cpp,high
+0xc20df0,sub_C20DF0,BufferStream::BufferStream,"4-arg ctor (mode, size, buf, ownsBuffer) in BufferStream.cpp",high
+0xc20ec0,sub_C20EC0,BufferStream::BufferStream,"3-arg ctor (mode, size, buf) in BufferStream.cpp",high
+0xc20f90,sub_C20F90,BufferStream::Open,4-arg Open in BufferStream.cpp,high
+0xc21030,sub_C21030,BufferStream::Open,3-arg Open in BufferStream.cpp,high
+0xc210c0,sub_C210C0,BufferStream::ReadString,Already in BufferStream.cpp,high
+0xc21150,sub_C21150,BufferStream::GetBytes,Already in BufferStream.cpp,high
+0xc21190,sub_C21190,BufferStream::Size,BufferStream vtable slot [9] (off_206B728),high
+0xc211a0,sub_C211A0,BufferStream::Tell,BufferStream vtable slot [6] (off_206B728),high
+0xc212b0,sub_C212B0,DataStream::Read,DataStream vtable slot [3] (off_206B768),high
+0xc212e0,sub_C212E0,DataStream::Write,DataStream vtable slot [4] (off_206B768),high
+0xc21310,sub_C21310,DataStream::Seek,DataStream vtable slot [5] (off_206B768),high
+0xc21340,sub_C21340,DataStream::Tell,DataStream vtable slot [6] (off_206B768),high
+0xc21360,sub_C21360,DataStream::DataStream,C1 ctor in DataStream.cpp,high
+0xc213c0,sub_C213C0,DataStream::Skip,Already in DataStream.cpp,high
+0xc213f0,sub_C213F0,DataStream::ReadBoolean,Already in DataStream.cpp,high
+0xc21420,sub_C21420,DataStream::ReadByte,Already in DataStream.cpp,high
+0xc21450,sub_C21450,DataStream::ReadUnsignedByte,Already in DataStream.cpp,high
+0xc21480,sub_C21480,DataStream::ReadShort,Already in DataStream.cpp,high
+0xc214d0,sub_C214D0,DataStream::ReadUnsignedShort,Already in DataStream.cpp,high
+0xc21520,sub_C21520,DataStream::ReadInt,Already in DataStream.cpp,high
+0xc21570,sub_C21570,DataStream::ReadFloat,Already in DataStream.cpp (x86 fld dword -> float),high
+0xc215c0,sub_C215C0,DataStream::SkipWhite,Already in DataStream.cpp,high
+0xc21610,sub_C21610,DataStream::ReadUTF,Already in DataStream.cpp,high
+0xc21690,sub_C21690,DataStream::ReadString,char* overload in DataStream.cpp,high
+0xc21700,g4r_c21700,DataStream::ReadStringShortSize,Migrated from g4r_c21700 into DataStream.cpp,high
+0xc217e0,g4r_c217e0,DataStream::ReadString,std::string overload migrated from g4r_c217e0 into DataStream.cpp,high
+0xc218b0,sub_C218B0,DataStream::WriteBoolean,Already in DataStream.cpp,high
+0xc218e0,sub_C218E0,DataStream::WriteByte,Already in DataStream.cpp,high
+0xc21910,sub_C21910,DataStream::WriteShort,Already in DataStream.cpp,high
+0xc21960,sub_C21960,DataStream::WriteInt,Already in DataStream.cpp,high
+0xc219a0,sub_C219A0,DataStream::WriteFloat,Already in DataStream.cpp,high
+0xc219e0,sub_C219E0,DataStream::WriteUTF,Already in DataStream.cpp,high
+0xc21a70,sub_C21A70,DataStream::Peek1,Already in DataStream.cpp,high
+0xc21aa0,sub_C21AA0,DataStream::Peek2,Already in DataStream.cpp,high
+0xc21af0,sub_C21AF0,DataStream::Peek4,Already in DataStream.cpp,high
+0xc21b50,sub_C21B50,DataStream::~DataStream,Complete destructor D1 at off_206B768 [0],high
+0xc21b70,sub_C21B70,DataStream::Size,DataStream vtable slot [9] (off_206B768),high
+0xc21b90,sub_C21B90,DataStream::~DataStream,Deleting destructor D0 at off_206B768 [1],high
 0xc21cc0,sub_C21CC0,FileStream::Size,FileStream vtable +0x24 (off_206B7A8); already implemented in Game/IO/FileStream.cpp,high
 0xc21d10,sub_C21D10,FileStream::Tell,FileStream vtable +0x18 (off_206B7A8); already implemented in Game/IO/FileStream.cpp,high
 0xc21d60,sub_C21D60,FileStream::Seek,FileStream vtable +0x14 (off_206B7A8); already implemented in Game/IO/FileStream.cpp,high
@@ -497,6 +919,32 @@ x86_va,old_name,new_name,evidence,confidence
 0xc22a90,sub_C22A90,Stream::~Stream,Stream D1 dtor at off_206B7E8 +0x00; already implemented in Game/IO/Stream.cpp,high
 0xc22ab0,sub_C22AB0,Stream::Size,Stream::Size vtable +0x24 (off_206B7E8); already implemented in Game/IO/Stream.cpp,high
 0xc22ac0,sub_C22AC0,Stream::~Stream,Stream D0 deleting dtor at off_206B7E8 +0x04; already implemented in Game/IO/Stream.cpp,high
+0xc22bf0,sub_C22BF0,HudGamepadController::vslot1_onEventB,Switches m_activeMapping calling vslot4_onUp on old mapping and vslot3_onDown on new mapping,high
+0xc22dd0,sub_C22DD0,HudButtonMappingBase::PushButtonEventNode,Allocates 28-byte HudButtonEventNode and links into intrusive std::list,high
+0xc22e40,sub_C22E40,HudButtonMappingBase::InitSwfStringFromCstr,Resizes and copies C-string into inline/heap gameswf::String with hash sentinel,high
+0xc22fd0,g4r_c22fd0,HudButtonMappingBase::DispatchSwfButtonEvent,Migrated from g4r_c22fd0 (true 4-arg replacing broken 3-arg sub_C22FD0); dispatches SWF event with controllerID/stageX/stageY,high
+0xc234b0,g4r_c234b0,HudButtonMappingBase::vslot3_onDown,Migrated from g4r_c234b0; dispatches mouseDown SWF events for currently held buttons in m_list0C,high
+0xc23610,sub_C23610,HudButtonMappingSpecial::vslot3_onDown,Caches BrakeSmall_mc.mc_mapping handle then chains HudButtonMappingBase::vslot3_onDown,high
+0xc236f0,sub_C236F0,HudButtonMappingDriveArrows::vslot3_onDown,5-byte jmp thunk forwarding to HudButtonMappingBase::vslot3_onDown (0xc234b0),high
+0xc23700,g4r_c23700,HudButtonMappingBase::vslot4_onUp,Migrated from g4r_c23700; dispatches mouseUp SWF events and releases virtual touch slots for buttons in m_list14,high
+0xc23850,sub_C23850,HudButtonMappingSpecial::vslot4_onUp,Caches BrakeSmall_mc.mc_mapping handle then chains HudButtonMappingBase::vslot4_onUp,high
+0xc23930,sub_C23930,HudButtonMappingDriveArrows::vslot4_onUp,5-byte jmp thunk forwarding to HudButtonMappingBase::vslot4_onUp (0xc23700),high
+0xc23940,sub_C23940,HudButtonMappingSniper::vslot8_sniperExtra,Clamps sniper aim stick to [-1, 1] in m_sniperFields30[0..1] when outside deadzone
+0xc242e0,g4r_c242e0,HudButtonMappingBase::UpdateMappedButtonsAndSkip,Migrated from g4r_c242e0; processes pressed/released/held SWF button lists and btn_skip press/release,high
+0xc248b0,sub_C248B0,HudButtonMappingParachute::vslot2_update,Updates mapped buttons, axis
+0xc24970,g4r_c24970,HudButtonMappingVehicle::vslot2_update,Migrated from g4r_c24970; updates vehicle buttons, camera stick
+0xc24e00,g4r_c24e00,HudButtonMappingDriveArrows::vslot2_update,Migrated from g4r_c24e00; chains vehicle update, toggles VTOL_mc on button 1 release
+0xc25050,sub_C25050,HudButtonMappingDriveAlt::vslot2_update,Chains vehicle update with omnidirectional stick mode (useLeftRightMode=0),high
+0xc250f0,sub_C250F0,HudButtonMappingDrive::vslot2_update,Chains vehicle update with left/right steering mode (useLeftRightMode=1),high
+0xc25190,g4r_c25190,HudButtonMappingSpecial::vslot2_update,Migrated from g4r_c25190; drives SlideControl (element[29]) via GetSlidePosition/SetSlidePosition, triggers Character::brake(1.0f)
+0xc25a40,g4r_c25a40,HudButtonMappingSniper::vslot2_update,Migrated from g4r_c25a40 (true 2-arg fixing TU38 15-arg bloat); updates sniper camera look delta and mapped buttons,high
+0xc25d70,sub_C25D70,HudButtonMappingOnFoot::vslot2_update,Updates on-foot buttons, dpad
+0xc27dd0,g4r_c27dd0,HudGamepadController::DispatchGamepadButtonReleasedEvent,Migrated from g4r_c27dd0; dispatches gamepadButton*Released SWF events via sub_7B8B70; bridged via sub_C27DD0 for recovered_gameplay.c,high
+0xc285a0,sub_C285A0,HudGamepadController::vslot0_onEventA,Polls glf::InputManager::GetGamepad, toggles AnalogStick_mc visibility
+0xc28d30,g4r_c28d30,HudButtonMappingBase::vslot5_handleAxis,Migrated from g4r_c28d30; dispatches EvStickMove/EvLeftRightStickMove and release events via ControlEventMgr,high
+0xc294c0,sub_C294C0,HudButtonMappingBase::vslot6_updateStick,Applies right stick camera look delta (*10.0f) and updates HUD touch screen active state,high
+0xc29c40,sub_C29C40,HudButtonMappingBase::vslot7_handleButton,Checks dpad buttons 4..7 release state and dispatches EvStickReleased/EvLeftRightStickReleased/Move,high
+0xc2ab10,sub_C2AB10,HudButtonMappingBase::GetControllerStick,Bounds-checked glf::InputDevice stick operator[] logging inputDevice.h:233 once,high
 0x137d870,g4r_137d870,savemanager::CloudSave::CloudSave,ELF symbol _ZN11savemanager9CloudSaveC1ERKS0_ (copy ctor); migrated from recovered_havok.c,high
 0x137e850,g4r_137e850,savemanager::SaveGameManager::SaveGameManager,"ELF symbol _ZN11savemanager15SaveGameManagerC1Ev; initializes SavesStorageWrapper vptr, m_mutex, and Gaia::GetInstance()",high
 0x137e8e0,g4r_137e8e0,savemanager::SaveGameManager::Initialize,ELF symbol _ZN11savemanager15SaveGameManager10InitializeESs; sets backupSaveFile.dat and m_isInitialized,high

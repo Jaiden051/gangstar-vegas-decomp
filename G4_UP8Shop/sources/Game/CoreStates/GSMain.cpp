@@ -1,7 +1,6 @@
 #include "GrapherLegacyDecls.h"
 #include "Core/Memory/GameAllocator.h"
 #include "Core/Utils/DecompTypes.h"
-#include <new>
 #include "Core/Utils/G4SecureInt32.h"
 #include "Game/Character/WantedLevelManager.h"
 #include "GlitchCoreLegacyDecls.h"
@@ -9,16 +8,63 @@
 #include "GlitchVideoLegacyDecls.h"
 #include "VoxLegacyDecls.h"
 #include "Game/Entity/LevelObject.h"
-#include <new>
 #include "Game/CoreStates/GSMain.h"
 #include "Game/CoreStates/StateMachine.h"
 
 #include <cstdlib>
+#include <new>
 
-// Recovered body (sources/Recovered/recovered_flagged.c)
-extern "C" void g4r_c10790(void);
+extern "C" uint8_t unk_20DDAE8; // 0x20ddae8 (splash logo centered mode flag)
+extern "C" int g4_noop_ret0();
 
 namespace {
+
+constexpr uint32_t kHalfFloatBits = 0x3F000000u; // 0.5f
+constexpr uint32_t kRttiMagicFourCC = 0x72747469u; // 'rtti'
+constexpr int32_t kSplashBadgeRefWidthPx = 2560;
+constexpr int32_t kSplashBadgeMarginPx = 10;
+
+void ReleaseTextureRef(uint32_t texPtr)
+{
+    if (texPtr == 0)
+        return;
+
+    while (true)
+    {
+        int32_t refCount = *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(texPtr) + 4u);
+        _mm_mfence();
+        if (refCount == 2)
+        {
+            if (*reinterpret_cast<uint16_t *>(static_cast<uintptr_t>(texPtr) + 32u) != 0xFFFFu)
+            {
+                glitch::video::ITexture::removeFromTextureManager(
+                    reinterpret_cast<glitch::video::ITexture::Self *>(static_cast<uintptr_t>(texPtr)));
+                continue;
+            }
+        }
+        else if (refCount == 1)
+        {
+            G4_VCALL<void>(texPtr, 4);
+            return;
+        }
+        if (__sync_val_compare_and_swap(
+                reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(texPtr) + 4u),
+                refCount, refCount - 1) == refCount)
+        {
+            return;
+        }
+    }
+}
+
+void DrawImage2D(int videoDriver, uint32_t *texPtr, const int32_t (&dstRect)[4], const int32_t (&srcRect)[4])
+{
+    glitch::video::C2DDriver::draw2DImage(
+        videoDriver,
+        texPtr,
+        static_cast<int>(reinterpret_cast<uintptr_t>(dstRect)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(srcRect)),
+        0, 0, 0);
+}
 
 uint8_t *getMainMenuFlowSingleton()
 {
@@ -315,7 +361,112 @@ void GSMain::update(StateMachine * /*sm*/)
 // Binary VA: 0xc10790
 void GSMain::Draw2dImpl()
 {
-    reinterpret_cast<uint32_t (*)()>(&g4r_c10790)();
+    uint32_t splashTex = dword_20DDAF0;
+    if (splashTex == 0)
+        return;
+
+    __sync_add_and_fetch(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(splashTex) + 4u), 1);
+
+    const uint32_t renderCtx = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(dword_20DDDC0) + 832u);
+    const int videoDriver = static_cast<int>(*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(renderCtx) + 8u));
+    const int32_t *viewport = **reinterpret_cast<const int32_t ***>(static_cast<uintptr_t>(videoDriver) + 300u);
+    const int32_t screenW = viewport[7] - viewport[5];
+    const int32_t screenH = viewport[8] - viewport[6];
+
+    const int32_t texW = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(splashTex) + 20u);
+    const int32_t texH = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(splashTex) + 24u);
+
+    if (unk_20DDAE8 != 0)
+    {
+        // Centered splash logo mode: fit within 90% screen width and screen height,
+        // scaling small logos up to 80% screen width if narrower than 45% screen width.
+        const float fScreenW = static_cast<float>(screenW);
+        const float fTexW = static_cast<float>(texW);
+        const float fTexH = static_cast<float>(texH);
+        const float maxLogoW = 0.9f * fScreenW;
+
+        float drawW = fTexW;
+        float drawH = fTexH;
+        if (fTexW > maxLogoW)
+        {
+            const float scale = maxLogoW / fTexW;
+            drawW = scale * fTexW;
+            drawH = scale * fTexH;
+        }
+        if (drawH > static_cast<float>(screenH))
+        {
+            const float scale = static_cast<float>(screenH) / drawH;
+            drawW *= scale;
+            drawH *= scale;
+        }
+        if (0.45f * fScreenW > fTexW)
+        {
+            const float scale = (0.8f * fScreenW) / fTexW;
+            drawW = scale * fTexW;
+            drawH = scale * fTexH;
+        }
+
+        const int32_t srcRect[4] = {
+            0, 0, texW, *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(splashTex) + 24u)
+        };
+        const float centerX = static_cast<float>(screenW / 2);
+        const float centerY = static_cast<float>(screenH / 2);
+        const float halfW = drawW * 0.5f;
+        const float halfH = drawH * 0.5f;
+        const int32_t dstRect[4] = {
+            static_cast<int32_t>(centerX - halfW),
+            static_cast<int32_t>(centerY - halfH),
+            static_cast<int32_t>(halfW + centerX),
+            static_cast<int32_t>(halfH + centerY)
+        };
+        DrawImage2D(videoDriver, &splashTex, dstRect, srcRect);
+    }
+    else
+    {
+        // Fullscreen splash + bottom-left and bottom-right legal/engine badges.
+        // Original v1.8.2f behavior: background dstRect uses square {0, 0, screenW, screenW}.
+        const int32_t bgDstRect[4] = { 0, 0, screenW, screenW };
+        const int32_t bgSrcRect[4] = {
+            0, 0, *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(splashTex) + 20u), texH
+        };
+        DrawImage2D(videoDriver, &splashTex, bgDstRect, bgSrcRect);
+
+        // Bottom-left badge texture (dword_20D575C).
+        uint32_t badgeTex = dword_20D575C;
+        if (badgeTex != 0)
+            __sync_add_and_fetch(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(badgeTex) + 4u), 1);
+        const int32_t leftW = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(badgeTex) + 20u);
+        const int32_t leftH = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(badgeTex) + 24u);
+        const int32_t scaledLeftW = screenW * leftW / kSplashBadgeRefWidthPx;
+        const int32_t leftSrcRect[4] = { 0, 0, leftW, leftH };
+        const int32_t leftDstRect[4] = {
+            kSplashBadgeMarginPx,
+            screenH - scaledLeftW * leftH / leftW - kSplashBadgeMarginPx,
+            scaledLeftW + kSplashBadgeMarginPx,
+            screenH - kSplashBadgeMarginPx
+        };
+        DrawImage2D(videoDriver, &badgeTex, leftDstRect, leftSrcRect);
+        sub_5ED480(reinterpret_cast<int *>(&badgeTex));
+
+        // Bottom-right badge texture (dword_20D5758).
+        badgeTex = dword_20D5758;
+        if (badgeTex != 0)
+            __sync_add_and_fetch(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(badgeTex) + 4u), 1);
+        const int32_t rightW = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(badgeTex) + 20u);
+        const int32_t rightH = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(badgeTex) + 24u);
+        const int32_t scaledRightW = screenW * rightW / kSplashBadgeRefWidthPx;
+        const int32_t rightSrcRect[4] = { 0, 0, rightW, rightH };
+        const int32_t rightDstRect[4] = {
+            screenW - scaledRightW,
+            screenH - scaledRightW * rightH / rightW,
+            screenW,
+            screenH
+        };
+        DrawImage2D(videoDriver, &badgeTex, rightDstRect, rightSrcRect);
+        sub_5ED480(reinterpret_cast<int *>(&badgeTex));
+    }
+
+    ReleaseTextureRef(splashTex);
 }
 
 void GSMain::draw2d(const StateMachine * /*sm*/)
@@ -375,91 +526,79 @@ void GSMain::GetAvailablePopups(void *listHead)
 
 
 // ============================================================================
-// Moved verbatim from Game/Menu/TU22..TU38 (Stage 1 Wave 2B Move)
+// TU static initializer (.init_array[37], moved from TU32) & Stage 1 ABI bridges
 // ============================================================================
-extern "C" int g4_noop_ret0();
 
-// ----------------------------------------------------------------------------
-// Function: sub_C0FF40  (binary VA: 0xc0ff40)
-// Original: GSMain::GSMain()
-// ----------------------------------------------------------------------------
-uint8_t * sub_C0FF40(int a1)
+// Binary VA: 0xc10c70 (.init_array[37])
+int GSMain_TuStaticInit()
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) GSMain();
-  return nullptr;
+    sub_1900D70(&unk_20DE7D0);
+    __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_19014D0), &unk_20DE7D0, &unk_20D1280);
+
+    void (*const cowStrDestroy)(void *) =
+        reinterpret_cast<void (*)(void *)>(static_cast<void (*)(uint32_t *)>(g4_std::string::Destroy));
+
+    g4_std::string::construct_from_cstr(&unk_20DE7D4, "UNKNOWN");
+    __cxa_atexit(cowStrDestroy, &unk_20DE7D4, &unk_20D1280);
+    g4_std::string::construct_from_cstr(&unk_20DE7D8, "IMEI");
+    __cxa_atexit(cowStrDestroy, &unk_20DE7D8, &unk_20D1280);
+    g4_std::string::construct_from_cstr(&unk_20DE7DC, "HDIDFV");
+    __cxa_atexit(cowStrDestroy, &unk_20DE7DC, &unk_20D1280);
+
+    dword_20DE7E0 = kHalfFloatBits;
+    dword_20DE7E4 = kHalfFloatBits;
+    dword_20DE7E8 = kHalfFloatBits;
+
+    uint32_t *const staticEmptyStrings[] = {
+        &dword_20DE7EC, &dword_20DE7F0, &dword_20DE7F4, &dword_20DE7F8,
+        &dword_20DE7FC, &dword_20DE800, &dword_20DE804, &dword_20DE808
+    };
+    for (uint32_t *slot : staticEmptyStrings)
+    {
+        *slot = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&dword_213B814));
+        __cxa_atexit(cowStrDestroy, slot, &unk_20D1280);
+    }
+
+    dword_20DE80C = static_cast<uint32_t>(opNewArray(0x10u));
+
+    // Register GSMain RTTI descriptor (parent StateBase at dword_20D1870).
+    dword_20DE7C8 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&dword_20D1870));
+    dword_20DE7C4 = kRttiMagicFourCC;
+    dword_20DE7CC = static_cast<uint32_t>(reinterpret_cast<uintptr_t>("GSMain"));
+    return __cxa_atexit(reinterpret_cast<void (*)(void *)>(&g4_noop_ret0), &dword_20DE7C4, &unk_20D1280);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C0FFF0  (binary VA: 0xc0fff0)
-// Original: GSMain::GetAvailablePopups(std::list<int>&)
-// ----------------------------------------------------------------------------
-int sub_C0FFF0(int a1, int a2)
+// Binary VA: 0xc0ff40
+// Stage 1 temporary ABI bridge for unmigrated TU04 callers (remove once migrated).
+uint8_t *sub_C0FF40(int self)
 {
-  reinterpret_cast<GSMain *>(static_cast<uintptr_t>(a1))->GetAvailablePopups(
-      reinterpret_cast<void *>(static_cast<uintptr_t>(a2)));
-  return 0;
+    new (reinterpret_cast<void *>(static_cast<uintptr_t>(self))) GSMain();
+    return nullptr;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C10300  (binary VA: 0xc10300)
-// Original: GSMain::LoadingMenu::LoadingMenu()
-// ----------------------------------------------------------------------------
-int sub_C10300(int a1)
+// Binary VA: 0xc0fff0
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+int sub_C0FFF0(int self, int listHead)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) GSMain::LoadingMenu();
-  return dword_20DE7C0;
+    reinterpret_cast<GSMain *>(static_cast<uintptr_t>(self))->GetAvailablePopups(
+        reinterpret_cast<void *>(static_cast<uintptr_t>(listHead)));
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C10450  (binary VA: 0xc10450)
-// Original: GSMain::MainMenu::MainMenu()
-// ----------------------------------------------------------------------------
-int sub_C10450(uint32_t *a1)
+// Binary VA: 0xc10300
+// Stage 1 temporary ABI bridge for unmigrated TU04 callers (remove once migrated).
+int sub_C10300(int self)
 {
-  new (a1) GSMain::MainMenu();
-  return 0;
+    new (reinterpret_cast<void *>(static_cast<uintptr_t>(self))) GSMain::LoadingMenu();
+    return dword_20DE7C0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C10C70  (binary VA: 0xc10c70)
-// Original: sub_C10C70
-// ----------------------------------------------------------------------------
-int sub_C10C70()
+// Binary VA: 0xc10450
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+int sub_C10450(uint32_t *self)
 {
-  int v1;
-
-  sub_1900D70(&unk_20DE7D0);
-  __cxa_atexit((void (*)(void *))sub_19014D0, &unk_20DE7D0, &unk_20D1280);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&unk_20DE7D4), "UNKNOWN", (int)(uintptr_t)(&v1) + 2);
-  __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &unk_20DE7D4, &unk_20D1280);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&unk_20DE7D8), "IMEI", (int)(uintptr_t)(&v1) + 1);
-  __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &unk_20DE7D8, &unk_20D1280);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&unk_20DE7DC), "HDIDFV", (int)(uintptr_t)(&v1));
-  __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &unk_20DE7DC, &unk_20D1280);
-  dword_20DE7E0 = 1056964608;
-  dword_20DE7E4 = 1056964608;
-  dword_20DE7E8 = 1056964608;
-  dword_20DE7EC = (int)(uintptr_t)(&dword_213B814);
-  __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &dword_20DE7EC, &unk_20D1280);
-  dword_20DE7F0 = (int)(uintptr_t)(&dword_213B814);
-  __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &dword_20DE7F0, &unk_20D1280);
-  dword_20DE7F4 = (int)(uintptr_t)(&dword_213B814);
-  __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &dword_20DE7F4, &unk_20D1280);
-  dword_20DE7F8 = (int)(uintptr_t)(&dword_213B814);
-  __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &dword_20DE7F8, &unk_20D1280);
-  dword_20DE7FC = (int)(uintptr_t)(&dword_213B814);
-  __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &dword_20DE7FC, &unk_20D1280);
-  dword_20DE800 = (int)(uintptr_t)(&dword_213B814);
-  __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &dword_20DE800, &unk_20D1280);
-  dword_20DE804 = (int)(uintptr_t)(&dword_213B814);
-  __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &dword_20DE804, &unk_20D1280);
-  dword_20DE808 = (int)(uintptr_t)(&dword_213B814);
-  __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &dword_20DE808, &unk_20D1280);
-  dword_20DE80C = opNewArray(0x10u);
-  dword_20DE7C8 = (int)(uintptr_t)(&dword_20D1870);
-  dword_20DE7C4 = 1920234601;
-  dword_20DE7CC = (int)(uintptr_t)("GSMain");
-  return __cxa_atexit((void (*)(void *))(&g4_noop_ret0), &dword_20DE7C4, &unk_20D1280);
+    new (self) GSMain::MainMenu();
+    return 0;
 }
 
 

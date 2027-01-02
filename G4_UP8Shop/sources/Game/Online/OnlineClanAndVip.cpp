@@ -5,6 +5,8 @@
 #include <new>
 #include "jsoncpp/JsonLegacyDecls.h"
 #include "Game/Online/OnlineClanAndVip.h"
+#include "Game/Online/VipPlayerStatus.h"
+#include "iap/IapLegacyDecls.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -777,8 +779,607 @@ OnlinePlayerProfile::~OnlinePlayerProfile()
 }
 
 // ============================================================================
-// 6. VipCrmManager
+// 6. VipCrmManager (TU29 + 5 migrated g4r_* bodies)
 // ============================================================================
+
+// Clean cross-TU helper defined in VipPlayerStatus.cpp.
+struct G4SecureUInt32;
+G4SecureUInt32 *VipPlayerStatus_SyncVipLevelFromPoints(VipPlayerStatus *self, bool onlyIfHigher);
+
+namespace vip_crm_detail {
+
+constexpr int32_t  kVipTierCount                = 4;
+constexpr int32_t  kDefaultMissionStarBonus     = 5;
+constexpr int32_t  kSecondsPerDay               = 86400;
+constexpr int32_t  kSaveTagResetTimestamp       = 0;
+constexpr int32_t  kSaveTagBonusItemBase        = 1;
+constexpr int32_t  kSaveTagEndOfFile            = 2989;
+constexpr int32_t  kBonusItemIdKey              = 0;
+constexpr int32_t  kBonusItemIdCash             = 1;
+constexpr int32_t  kBonusItemIdAmmo             = 2;
+constexpr ptrdiff_t kIntrosortInsertionThreshold = 16;
+
+// GNU libstdc++ 32-bit RB-tree node header (sizeof == 16).
+struct RbNodeBase {
+    uint32_t    color;
+    RbNodeBase *parent;
+    RbNodeBase *left;
+    RbNodeBase *right;
+};
+static_assert(sizeof(RbNodeBase) == 16, "RbNodeBase size");
+
+// GNU libstdc++ 32-bit std::_Rb_tree / std::map (sizeof == 24).
+struct G4RbTreeRaw {
+    uint32_t   comparatorPad; // +0x00
+    RbNodeBase header;        // +0x04 (parent = root, left = leftmost, right = rightmost)
+    uint32_t   nodeCount;     // +0x14
+
+    void InitEmpty()
+    {
+        header.color = 0;
+        header.parent = nullptr;
+        header.left = &header;
+        header.right = &header;
+        nodeCount = 0;
+    }
+};
+static_assert(sizeof(G4RbTreeRaw) == 24, "G4RbTreeRaw size");
+static_assert(offsetof(G4RbTreeRaw, header) == 4, "G4RbTreeRaw::header");
+static_assert(offsetof(G4RbTreeRaw, nodeCount) == 20, "G4RbTreeRaw::nodeCount");
+
+struct IntIntNode {
+    RbNodeBase base;  // +0x00
+    int32_t    key;   // +0x10
+    int32_t    value; // +0x14
+};
+static_assert(sizeof(IntIntNode) == 0x18, "IntIntNode size");
+
+struct StrUIntNode {
+    RbNodeBase     base;  // +0x00
+    G4CowStringRaw key;   // +0x10
+    uint32_t       value; // +0x14
+};
+static_assert(sizeof(StrUIntNode) == 0x18, "StrUIntNode size");
+
+struct MissionInfo {
+    int32_t points;    // +0x00
+    int32_t starBonus; // +0x04
+};
+static_assert(sizeof(MissionInfo) == 8, "MissionInfo size");
+
+struct StrMissionInfoNode {
+    RbNodeBase     base; // +0x00
+    G4CowStringRaw key;  // +0x10
+    MissionInfo    info; // +0x14
+};
+static_assert(sizeof(StrMissionInfoNode) == 0x1c, "StrMissionInfoNode size");
+
+// GNU libstdc++ 32-bit std::vector<int> / std::vector<std::string> (sizeof == 12).
+struct G4IntVectorRaw {
+    int32_t *begin;
+    int32_t *end;
+    int32_t *cap;
+
+    size_t Size() const { return static_cast<size_t>(end - begin); }
+};
+static_assert(sizeof(G4IntVectorRaw) == 12, "G4IntVectorRaw size");
+
+struct G4StringVectorRaw {
+    G4CowStringRaw *begin;
+    G4CowStringRaw *end;
+    G4CowStringRaw *cap;
+
+    size_t Size() const { return static_cast<size_t>(end - begin); }
+};
+static_assert(sizeof(G4StringVectorRaw) == 12, "G4StringVectorRaw size");
+
+// Pair<G4CowStringRaw, uint32_t> sorted by points in FindBestDiamondIapForPoints.
+struct IapPointEntry {
+    G4CowStringRaw key;    // +0x00
+    uint32_t       points; // +0x04
+};
+static_assert(sizeof(IapPointEntry) == 8, "IapPointEntry size");
+
+// Verified layout overlay for VipCrmManager (sizeof == 0x15c = 348 B).
+struct VipCrmManagerData {
+    uint8_t           m_persistenceBase[8];       // +0x00..+0x07 (Persistence base)
+    G4CowStringRaw    m_configFile;               // +0x08 ("crmGameConfig.json")
+    G4CowStringRaw    m_saveFile;                 // +0x0c ("vipStatus.save")
+    G4RbTreeRaw       m_iapPointsMap;             // +0x10 (map<string, uint32_t>)
+    G4RbTreeRaw       m_iapTimeDaysMap;           // +0x28 (map<string, uint32_t>)
+    uint32_t          m_missionPoints;            // +0x40
+    uint32_t          m_dailyBonusPoints;         // +0x44
+    G4CowStringRaw    m_activationItem;           // +0x48
+    uint32_t          m_levelPointThresholds[4];  // +0x4c..+0x5b
+    uint32_t          m_levelSkillPointsReward[4];// +0x5c..+0x6b
+    G4StringVectorRaw m_bonusItemNames[4];        // +0x6c..+0x9b
+    G4IntVectorRaw    m_bonusItemIds[4];          // +0x9c..+0xcb
+    G4IntVectorRaw    m_selectedDailyBonusIds;    // +0xcc..+0xd7
+    G4RbTreeRaw       m_perMissionInfoMap;        // +0xd8 (map<string, MissionInfo>)
+    G4RbTreeRaw       m_perMissionMultiplierMap;  // +0xf0 (map<int, int>)
+    G4RbTreeRaw       m_dailyMultiplierMap;       // +0x108 (map<int, int>)
+    G4RbTreeRaw       m_iapMultiplierMap;         // +0x120 (map<int, int>)
+    G4RbTreeRaw       m_missionRespectPercentMap; // +0x138 (map<int, int>)
+    uint8_t           m_isSaveLoaded;             // +0x150
+    uint8_t           pad151[3];
+    int32_t           m_unknown154;               // +0x154 (-1)
+    int32_t           m_dailyResetTimestamp;      // +0x158 (-1)
+};
+static_assert(sizeof(VipCrmManagerData) == 0x15c, "VipCrmManagerData size");
+static_assert(offsetof(VipCrmManagerData, m_iapPointsMap) == 0x10, "m_iapPointsMap");
+static_assert(offsetof(VipCrmManagerData, m_iapTimeDaysMap) == 0x28, "m_iapTimeDaysMap");
+static_assert(offsetof(VipCrmManagerData, m_missionPoints) == 0x40, "m_missionPoints");
+static_assert(offsetof(VipCrmManagerData, m_dailyBonusPoints) == 0x44, "m_dailyBonusPoints");
+static_assert(offsetof(VipCrmManagerData, m_activationItem) == 0x48, "m_activationItem");
+static_assert(offsetof(VipCrmManagerData, m_levelPointThresholds) == 0x4c, "m_levelPointThresholds");
+static_assert(offsetof(VipCrmManagerData, m_levelSkillPointsReward) == 0x5c, "m_levelSkillPointsReward");
+static_assert(offsetof(VipCrmManagerData, m_bonusItemNames) == 0x6c, "m_bonusItemNames");
+static_assert(offsetof(VipCrmManagerData, m_bonusItemIds) == 0x9c, "m_bonusItemIds");
+static_assert(offsetof(VipCrmManagerData, m_selectedDailyBonusIds) == 0xcc, "m_selectedDailyBonusIds");
+static_assert(offsetof(VipCrmManagerData, m_perMissionInfoMap) == 0xd8, "m_perMissionInfoMap");
+static_assert(offsetof(VipCrmManagerData, m_perMissionMultiplierMap) == 0xf0, "m_perMissionMultiplierMap");
+static_assert(offsetof(VipCrmManagerData, m_dailyMultiplierMap) == 0x108, "m_dailyMultiplierMap");
+static_assert(offsetof(VipCrmManagerData, m_iapMultiplierMap) == 0x120, "m_iapMultiplierMap");
+static_assert(offsetof(VipCrmManagerData, m_missionRespectPercentMap) == 0x138, "m_missionRespectPercentMap");
+static_assert(offsetof(VipCrmManagerData, m_isSaveLoaded) == 0x150, "m_isSaveLoaded");
+static_assert(offsetof(VipCrmManagerData, m_dailyResetTimestamp) == 0x158, "m_dailyResetTimestamp");
+
+VipCrmManagerData &Layout(VipCrmManager *self)
+{
+    return *reinterpret_cast<VipCrmManagerData *>(self);
+}
+
+const VipCrmManagerData &Layout(const VipCrmManager *self)
+{
+    return *reinterpret_cast<const VipCrmManagerData *>(self);
+}
+
+// GNU COW std::string helpers.
+size_t CowLength(const G4CowStringRaw &s)
+{
+    return *(reinterpret_cast<const uint32_t *>(s.m_data) - 3);
+}
+
+int CowCompare(const G4CowStringRaw &a, const G4CowStringRaw &b)
+{
+    const size_t lenA = CowLength(a);
+    const size_t lenB = CowLength(b);
+    const size_t minLen = (lenA < lenB) ? lenA : lenB;
+    const int cmp = std::memcmp(a.m_data, b.m_data, minLen);
+    return (cmp != 0) ? cmp : static_cast<int>(lenA - lenB);
+}
+
+void CowConstructFromCStr(G4CowStringRaw *dst, const char *cstr)
+{
+    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(dst), const_cast<char *>(cstr));
+}
+
+void CowCopyConstruct(G4CowStringRaw *dst, const G4CowStringRaw *src)
+{
+    g4_std::string::construct_copy(
+        reinterpret_cast<size_t **>(dst),
+        reinterpret_cast<size_t **>(const_cast<G4CowStringRaw *>(src)));
+}
+
+void CowAssign(G4CowStringRaw *dst, const G4CowStringRaw *src)
+{
+    g4_std::string::assign_str(
+        reinterpret_cast<size_t **>(dst),
+        reinterpret_cast<size_t **>(const_cast<G4CowStringRaw *>(src)));
+}
+
+void CowSwap(G4CowStringRaw *a, G4CowStringRaw *b)
+{
+    sub_1937C90(reinterpret_cast<int *>(a), reinterpret_cast<int *>(b));
+}
+
+void CowDestroy(G4CowStringRaw *s)
+{
+    g4_std::string::Destroy(reinterpret_cast<uint32_t *>(s));
+}
+
+void SwapIapPointEntries(IapPointEntry &a, IapPointEntry &b)
+{
+    CowSwap(&a.key, &b.key);
+    const uint32_t tmp = a.points;
+    a.points = b.points;
+    b.points = tmp;
+}
+
+// RB-tree runtime helpers (libstdc++ _Rb_tree_{increment,decrement,insert_and_rebalance}).
+RbNodeBase *RbIncrement(RbNodeBase *node)
+{
+    return reinterpret_cast<RbNodeBase *>(
+        static_cast<uintptr_t>(sub_19048E0(static_cast<int>(reinterpret_cast<uintptr_t>(node)))));
+}
+
+RbNodeBase *RbDecrement(RbNodeBase *node)
+{
+    return reinterpret_cast<RbNodeBase *>(
+        static_cast<uintptr_t>(sub_19048F0(reinterpret_cast<uint32_t *>(node))));
+}
+
+RbNodeBase *RbDecrementConst(RbNodeBase *node)
+{
+    return reinterpret_cast<RbNodeBase *>(
+        static_cast<uintptr_t>(sub_1904940(static_cast<int>(reinterpret_cast<uintptr_t>(node)))));
+}
+
+void RbInsertAndRebalance(bool insertLeft, RbNodeBase *newNode, RbNodeBase *parent, RbNodeBase *header)
+{
+    sub_1904970(
+        insertLeft ? 1 : 0,
+        reinterpret_cast<uint32_t *>(newNode),
+        reinterpret_cast<uint32_t *>(parent),
+        reinterpret_cast<uint32_t *>(header));
+}
+
+// Lower-bound lookup helpers for RB-tree maps.
+const IntIntNode *FindIntIntNode(const G4RbTreeRaw &tree, int32_t key)
+{
+    const RbNodeBase *cur = tree.header.parent;
+    const RbNodeBase *candidate = &tree.header;
+    while (cur != nullptr)
+    {
+        const auto *node = reinterpret_cast<const IntIntNode *>(cur);
+        if (node->key >= key)
+        {
+            candidate = cur;
+            cur = cur->left;
+        }
+        else
+        {
+            cur = cur->right;
+        }
+    }
+    if (candidate == &tree.header)
+        return nullptr;
+    const auto *found = reinterpret_cast<const IntIntNode *>(candidate);
+    return (found->key == key) ? found : nullptr;
+}
+
+const StrUIntNode *FindStrUIntNode(const G4RbTreeRaw &tree, const G4CowStringRaw &key)
+{
+    const RbNodeBase *cur = tree.header.parent;
+    const RbNodeBase *candidate = &tree.header;
+    while (cur != nullptr)
+    {
+        const auto *node = reinterpret_cast<const StrUIntNode *>(cur);
+        if (CowCompare(node->key, key) >= 0)
+        {
+            candidate = cur;
+            cur = cur->left;
+        }
+        else
+        {
+            cur = cur->right;
+        }
+    }
+    if (candidate == &tree.header)
+        return nullptr;
+    const auto *found = reinterpret_cast<const StrUIntNode *>(candidate);
+    return (CowCompare(key, found->key) >= 0) ? found : nullptr;
+}
+
+const StrMissionInfoNode *FindMissionInfoNode(const G4RbTreeRaw &tree, const G4CowStringRaw &key)
+{
+    const RbNodeBase *cur = tree.header.parent;
+    const RbNodeBase *candidate = &tree.header;
+    while (cur != nullptr)
+    {
+        const auto *node = reinterpret_cast<const StrMissionInfoNode *>(cur);
+        if (CowCompare(node->key, key) >= 0)
+        {
+            candidate = cur;
+            cur = cur->left;
+        }
+        else
+        {
+            cur = cur->right;
+        }
+    }
+    if (candidate == &tree.header)
+        return nullptr;
+    const auto *found = reinterpret_cast<const StrMissionInfoNode *>(candidate);
+    return (CowCompare(key, found->key) >= 0) ? found : nullptr;
+}
+
+// Clean RAII wrapper for Boost shared_ptr<VipPlayerStatus> returned by sub_8F5CD0.
+struct ScopedVipPlayerStatus {
+    VipPlayerStatus *ptr;
+    uint32_t        *ctrl;
+
+    ScopedVipPlayerStatus()
+        : ptr(nullptr), ctrl(nullptr)
+    {
+        const int playerAddr = sub_8F0680();
+        uint32_t pairBuf[2] = { 0, 0 };
+        sub_8F5CD0(pairBuf, playerAddr);
+        ptr = reinterpret_cast<VipPlayerStatus *>(static_cast<uintptr_t>(pairBuf[0]));
+        ctrl = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(pairBuf[1]));
+    }
+
+    ~ScopedVipPlayerStatus()
+    {
+        if (ctrl != nullptr && --ctrl[1] == 0)
+        {
+            G4_VCALL<void>(ctrl, 8);
+            if (--ctrl[2] == 0)
+                G4_VCALL<void>(ctrl, 12);
+        }
+    }
+};
+
+// Boundary helpers for uncleaned singletons & subsystems.
+int GetServerTimeManagerAddr()
+{
+    if (byte_20D12E0 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D12E0)) != 0)
+    {
+        sub_A3F880(static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D1300)));
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D12E0));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_A731A0), &dword_20D1300, &unk_20D1280);
+    }
+    return (byte_20D1304 == 0)
+               ? static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D1300))
+               : 0;
+}
+
+uint32_t *GetOnlineStoreManager()
+{
+    if (byte_20D2450 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2450)) != 0)
+    {
+        sub_557B70(&unk_20D2460);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2450));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_550A70), &unk_20D2460, &unk_20D1280);
+    }
+    return (byte_20D2464 == 0) ? reinterpret_cast<uint32_t *>(&unk_20D2460) : nullptr;
+}
+
+int GetInventoryManagerAddr()
+{
+    if (byte_20D34B0 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D34B0)) != 0)
+    {
+        sub_5B54D0(&dword_20D34C0);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D34B0));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_5D43D0), &dword_20D34C0, &unk_20D1280);
+    }
+    return (byte_20D34C4 == 0)
+               ? static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D34C0))
+               : 0;
+}
+
+int GetMissionManagerAddr()
+{
+    if (byte_20D3C30 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D3C30)) != 0)
+    {
+        sub_630BF0(&dword_20D3C40);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D3C30));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_6467F0), &dword_20D3C40, &unk_20D1280);
+    }
+    return (byte_20D3C44 == 0)
+               ? static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D3C40))
+               : 0;
+}
+
+void PushBackInt(G4IntVectorRaw *vec, int32_t value)
+{
+    if (vec->end != vec->cap)
+    {
+        *vec->end++ = value;
+        return;
+    }
+
+    const size_t oldSize = vec->Size();
+    size_t newCap = (oldSize == 0) ? 1u : (oldSize * 2u);
+    if (oldSize > newCap || newCap > 0x3FFFFFFFu)
+        newCap = 0x3FFFFFFFu;
+
+    auto *newBuf = static_cast<int32_t *>(reinterpret_cast<void *>(static_cast<uintptr_t>(
+        opNew(newCap * sizeof(int32_t)))));
+    if (oldSize > 0)
+        std::memmove(newBuf, vec->begin, oldSize * sizeof(int32_t));
+    newBuf[oldSize] = value;
+
+    if (vec->begin != nullptr)
+        opDelete(vec->begin);
+    vec->begin = newBuf;
+    vec->end = newBuf + oldSize + 1u;
+    vec->cap = newBuf + newCap;
+}
+
+void PushBackString(G4StringVectorRaw *vec, const G4CowStringRaw &str)
+{
+    if (vec->end != vec->cap)
+    {
+        CowCopyConstruct(vec->end, &str);
+        ++vec->end;
+    }
+    else
+    {
+        g4_std::vector_string_86c307::M_insert_aux(
+            reinterpret_cast<int *>(vec),
+            reinterpret_cast<char *>(vec->end),
+            static_cast<int>(reinterpret_cast<uintptr_t>(&str)));
+    }
+}
+
+void ClearIntMap(G4RbTreeRaw *tree)
+{
+    g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase(
+        tree,
+        reinterpret_cast<uint32_t *>(tree->header.parent));
+    tree->InitEmpty();
+}
+
+void ClearStrUIntMap(G4RbTreeRaw *tree)
+{
+    g4_std::Rb_tree_string_pair_string_const_46467f::M_erase(
+        tree,
+        reinterpret_cast<uint32_t *>(tree->header.parent));
+    tree->InitEmpty();
+}
+
+void ClearMissionInfoMap(G4RbTreeRaw *tree)
+{
+    g4_std::Rb_tree_string_pair_string_const_d5a7e2::M_erase(
+        tree,
+        reinterpret_cast<uint32_t *>(tree->header.parent));
+    tree->InitEmpty();
+}
+
+// JsonCpp boundary helpers to avoid overload ambiguity on legacy Self* decls.
+Json::Value::Self *JsonIndexConst(const Json::Value::Self *obj, const char *key)
+{
+    return reinterpret_cast<Json::Value::Self *>(Json::Value::opIndex(obj, key));
+}
+
+Json::Value::Self *JsonIndexMut(Json::Value::Self *obj, const char *key)
+{
+    return reinterpret_cast<Json::Value::Self *>(
+        static_cast<uintptr_t>(Json::Value::opIndex(obj, const_cast<char *>(key))));
+}
+
+Json::Value::Self *JsonIndexMutStr(Json::Value::Self *obj, G4CowStringRaw *key)
+{
+    return reinterpret_cast<Json::Value::Self *>(
+        static_cast<uintptr_t>(Json::Value::opIndex(obj, &key->m_data)));
+}
+
+void JsonAsString(G4CowStringRaw *out, const Json::Value::Self *val)
+{
+    Json::Value::asString(
+        reinterpret_cast<Json::Value::Self *>(out),
+        static_cast<int>(reinterpret_cast<uintptr_t>(val)));
+}
+
+// Stack-allocated Json::Value RAII wrapper (sizeof == 16, matching x86 Json::Value).
+struct ScopedJsonValue {
+    alignas(8) uint8_t storage[16];
+
+    ScopedJsonValue()
+    {
+        Json::Value::Construct(Ptr(), 0u);
+    }
+
+    explicit ScopedJsonValue(const Json::Value::Self *copyFrom)
+    {
+        Json::Value::Construct(Ptr(), copyFrom);
+    }
+
+    ~ScopedJsonValue()
+    {
+        Json::Value::Destroy(Ptr());
+    }
+
+    Json::Value::Self *Ptr() { return reinterpret_cast<Json::Value::Self *>(storage); }
+    const Json::Value::Self *Ptr() const { return reinterpret_cast<const Json::Value::Self *>(storage); }
+};
+
+// Stack-allocated Json::Reader with GCC's inlined destructor teardown (sizeof == 136).
+struct ScopedJsonReader {
+    struct DequeRaw {
+        void    **map;         // +0x00
+        uint32_t  mapSize;     // +0x04
+        char     *startCur;    // +0x08
+        char     *startFirst;  // +0x0c
+        char     *startLast;   // +0x10
+        void    **startNode;   // +0x14
+        char     *finishCur;   // +0x18
+        char     *finishFirst; // +0x1c
+        char     *finishLast;  // +0x20
+        void    **finishNode;  // +0x24
+    };
+    static_assert(sizeof(DequeRaw) == 40, "DequeRaw size");
+
+    DequeRaw       nodesDeque;  // +0x00..+0x27
+    DequeRaw       errorsDeque; // +0x28..+0x4f (20-byte ErrorInfo entries; string at +12)
+    G4CowStringRaw documentStr; // +0x50 (+80)
+    uint32_t       pad54[5];    // +0x54..+0x67
+    G4CowStringRaw lastComment; // +0x68 (+104)
+    uint32_t       tail[7];     // +0x6c..+0x87
+
+    ScopedJsonReader()
+    {
+        Json::Reader::Construct(reinterpret_cast<Json::Reader::Self *>(this));
+    }
+
+    ~ScopedJsonReader()
+    {
+        CowDestroy(&lastComment);
+        CowDestroy(&documentStr);
+
+        // Destroy ErrorInfo::message strings inside errorsDeque (500-byte chunks = 25 * 20 B).
+        if (errorsDeque.startNode == errorsDeque.finishNode)
+        {
+            for (char *p = errorsDeque.startCur; p != errorsDeque.finishCur; p += 20)
+                CowDestroy(reinterpret_cast<G4CowStringRaw *>(p + 12));
+        }
+        else
+        {
+            for (void **node = errorsDeque.startNode + 1; node < errorsDeque.finishNode; ++node)
+            {
+                char *chunk = static_cast<char *>(*node);
+                for (char *p = chunk; p != chunk + 500; p += 20)
+                    CowDestroy(reinterpret_cast<G4CowStringRaw *>(p + 12));
+            }
+            for (char *p = errorsDeque.startCur; p != errorsDeque.startLast; p += 20)
+                CowDestroy(reinterpret_cast<G4CowStringRaw *>(p + 12));
+            for (char *p = errorsDeque.finishFirst; p != errorsDeque.finishCur; p += 20)
+                CowDestroy(reinterpret_cast<G4CowStringRaw *>(p + 12));
+        }
+
+        if (errorsDeque.map != nullptr)
+        {
+            for (void **node = errorsDeque.startNode; node <= errorsDeque.finishNode; ++node)
+                opDelete(*node);
+            opDelete(errorsDeque.map);
+        }
+        if (nodesDeque.map != nullptr)
+        {
+            for (void **node = nodesDeque.startNode; node <= nodesDeque.finishNode; ++node)
+                opDelete(*node);
+            opDelete(nodesDeque.map);
+        }
+    }
+
+    Json::Reader::Self *Ptr() { return reinterpret_cast<Json::Reader::Self *>(this); }
+};
+static_assert(sizeof(ScopedJsonReader) == 136, "ScopedJsonReader size");
+static_assert(offsetof(ScopedJsonReader, errorsDeque) == 40, "errorsDeque");
+static_assert(offsetof(ScopedJsonReader, documentStr) == 80, "documentStr");
+static_assert(offsetof(ScopedJsonReader, lastComment) == 104, "lastComment");
+
+struct PersistenceRecordHeader {
+    void    *vtable;
+    int32_t  tag;
+    int32_t  size;
+};
+
+struct PersistenceIntRecord {
+    void    *vtable;
+    int32_t  tag;
+    int32_t  size;
+    int32_t  value;
+};
+
+// Forward declarations for internal VipCrmManager helpers.
+int32_t *InsertIntIntNode(G4RbTreeRaw *tree, RbNodeBase *parent, bool forceLeft, const int32_t pair[2]);
+int32_t *InsertUniqueHintIntInt(G4RbTreeRaw *tree, RbNodeBase *hint, const int32_t pair[2]);
+void     InsertUniqueStrUInt(G4RbTreeRaw *tree, const G4CowStringRaw &key, uint32_t value);
+void     InsertStrUIntNode(G4RbTreeRaw *tree, RbNodeBase *parent, bool forceLeft, const G4CowStringRaw &key, uint32_t value);
+StrMissionInfoNode *InsertStrMissionInfoNode(G4RbTreeRaw *tree, RbNodeBase *parent, bool forceLeft, const G4CowStringRaw &key, MissionInfo info);
+StrMissionInfoNode *InsertUniqueStrMissionInfo(G4RbTreeRaw *tree, const G4CowStringRaw &key, MissionInfo info, bool *outInserted);
+
+} // namespace vip_crm_detail
+
+// Forward declarations for internal cross-calls inside VipCrmManager section.
+void VipCrmManager_LoadConfigFromFile(VipCrmManager *self);
+void VipCrmManager_ParseVipJsonConfig(VipCrmManager *self, Json::Value::Self *vipJson);
+void VipCrmManager_ParseTierMultipliers(Json::Value::Self *rootJson, std::map<int, int> *outMap, const G4CowStringRaw *keyStr);
+int32_t VipCrmManager_RefreshDailyBonusItems(VipCrmManager *self, bool forceRefresh);
+int32_t VipCrmManager_SaveDailyBonusSave(VipCrmManager *self);
+int32_t VipCrmManager_LoadDailyBonusSave(VipCrmManager *self);
+void VipCrmManager_ResizeIntVector(uint32_t *vecRaw, size_t newSize);
 
 void VipCrmManager::VerifyLayout()
 {
@@ -792,3544 +1393,1526 @@ void VipCrmManager::VerifyLayout()
 VipCrmManager::VipCrmManager()
     : Persistence()
 {
-    const uintptr_t base = reinterpret_cast<uintptr_t>(this);
-    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(base + 8), const_cast<char *>("crmGameConfig.json"));
-    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(base + 12), const_cast<char *>("vipStatus.save"));
+    using namespace vip_crm_detail;
+    VipCrmManagerData &data = Layout(this);
 
-    initRbTreeAt(base, 20);
-    initRbTreeAt(base, 44);
-    *reinterpret_cast<uint32_t *>(base + 64) = 0;
-    *reinterpret_cast<uint32_t *>(base + 68) = 0;
-    *reinterpret_cast<void **>(base + 72) = &dword_213B814;
-    std::memset(reinterpret_cast<void *>(base + 108), 0, 96);
-    *reinterpret_cast<uint32_t *>(base + 204) = 0;
-    *reinterpret_cast<uint32_t *>(base + 208) = 0;
-    *reinterpret_cast<uint32_t *>(base + 212) = 0;
-    initRbTreeAt(base, 220);
-    initRbTreeAt(base, 244);
-    initRbTreeAt(base, 268);
-    initRbTreeAt(base, 292);
-    initRbTreeAt(base, 316);
-    *reinterpret_cast<uint8_t *>(base + 336) = 0;
-    *reinterpret_cast<int32_t *>(base + 340) = -1;
-    *reinterpret_cast<int32_t *>(base + 344) = -1;
-    sub_C0B740(static_cast<size_t>(base));
+    CowConstructFromCStr(&data.m_configFile, "crmGameConfig.json");
+    CowConstructFromCStr(&data.m_saveFile, "vipStatus.save");
+
+    data.m_iapPointsMap.InitEmpty();
+    data.m_iapTimeDaysMap.InitEmpty();
+    data.m_missionPoints = 0;
+    data.m_dailyBonusPoints = 0;
+    data.m_activationItem.m_data = emptyCowRep();
+
+    std::memset(data.m_bonusItemNames, 0, sizeof(data.m_bonusItemNames));
+    std::memset(data.m_bonusItemIds, 0, sizeof(data.m_bonusItemIds));
+    data.m_selectedDailyBonusIds = { nullptr, nullptr, nullptr };
+
+    data.m_perMissionInfoMap.InitEmpty();
+    data.m_perMissionMultiplierMap.InitEmpty();
+    data.m_dailyMultiplierMap.InitEmpty();
+    data.m_iapMultiplierMap.InitEmpty();
+    data.m_missionRespectPercentMap.InitEmpty();
+
+    data.m_isSaveLoaded = 0;
+    data.m_unknown154 = -1;
+    data.m_dailyResetTimestamp = -1;
+
+    VipCrmManager_LoadConfigFromFile(this);
 }
 
 // Binary VA: 0xc0a0a0 (D1) / 0xc0a260 (D0)
 // NOTE: C++ automatically chains ~Persistence() after this body (do NOT call sub_6D4070).
 VipCrmManager::~VipCrmManager()
 {
-    const uintptr_t base = reinterpret_cast<uintptr_t>(this);
-    g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase(reinterpret_cast<const void *>(base + 312), *reinterpret_cast<uint32_t **>(base + 320));
-    g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase(reinterpret_cast<const void *>(base + 288), *reinterpret_cast<uint32_t **>(base + 296));
-    g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase(reinterpret_cast<const void *>(base + 264), *reinterpret_cast<uint32_t **>(base + 272));
-    g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase(reinterpret_cast<const void *>(base + 240), *reinterpret_cast<uint32_t **>(base + 248));
-    g4_std::Rb_tree_string_pair_string_const_d5a7e2::M_erase(reinterpret_cast<const void *>(base + 216), *reinterpret_cast<uint32_t **>(base + 224));
-    if (*reinterpret_cast<uint32_t *>(base + 204) != 0)
-        opDelete(*reinterpret_cast<void **>(base + 204));
-    for (uintptr_t p = base + 204; p != base + 156; p -= 12)
+    using namespace vip_crm_detail;
+    VipCrmManagerData &data = Layout(this);
+
+    ClearIntMap(&data.m_missionRespectPercentMap);
+    ClearIntMap(&data.m_iapMultiplierMap);
+    ClearIntMap(&data.m_dailyMultiplierMap);
+    ClearIntMap(&data.m_perMissionMultiplierMap);
+    ClearMissionInfoMap(&data.m_perMissionInfoMap);
+
+    if (data.m_selectedDailyBonusIds.begin != nullptr)
+        opDelete(data.m_selectedDailyBonusIds.begin);
+
+    for (int i = kVipTierCount - 1; i >= 0; --i)
     {
-        if (*reinterpret_cast<uint32_t *>(p - 12) != 0)
-            opDelete(*reinterpret_cast<void **>(p - 12));
+        if (data.m_bonusItemIds[i].begin != nullptr)
+            opDelete(data.m_bonusItemIds[i].begin);
     }
-    uintptr_t pEnd = base + 156;
-    void **vecEndPtr = reinterpret_cast<void **>(base + 148);
-    do
+
+    for (int i = kVipTierCount - 1; i >= 0; --i)
     {
-        char *endStr = static_cast<char *>(*vecEndPtr);
-        char *curStr = static_cast<char *>(*(vecEndPtr - 1));
-        while (curStr != endStr)
+        G4StringVectorRaw &names = data.m_bonusItemNames[i];
+        for (G4CowStringRaw *it = names.begin; it != names.end; ++it)
+            CowDestroy(it);
+        if (names.begin != nullptr)
+            opDelete(names.begin);
+    }
+
+    CowDestroy(&data.m_activationItem);
+    ClearStrUIntMap(&data.m_iapTimeDaysMap);
+    ClearStrUIntMap(&data.m_iapPointsMap);
+    CowDestroy(&data.m_saveFile);
+    CowDestroy(&data.m_configFile);
+}
+
+// Binary VA: 0xc0bdd0
+VipCrmManager *VipCrmManager::GetInstance()
+{
+    if (dword_20DE760 == 0)
+    {
+        void *mem = reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(VipCrmManager))));
+        auto *instance = new (mem) VipCrmManager();
+        dword_20DE760 = static_cast<int>(reinterpret_cast<uintptr_t>(instance));
+        return instance;
+    }
+    return reinterpret_cast<VipCrmManager *>(static_cast<uintptr_t>(dword_20DE760));
+}
+
+namespace vip_crm_detail {
+
+// Binary VA: 0xc05830 (std::_Rb_tree<int, pair<const int, int>>::_M_insert_)
+int32_t *InsertIntIntNode(G4RbTreeRaw *tree, RbNodeBase *parent, bool forceLeft, const int32_t pair[2])
+{
+    const bool insertLeft = forceLeft || parent == &tree->header || pair[0] < reinterpret_cast<const IntIntNode *>(parent)->key;
+    auto *node = static_cast<IntIntNode *>(reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(IntIntNode)))));
+    node->key = pair[0];
+    node->value = pair[1];
+    RbInsertAndRebalance(insertLeft, &node->base, parent, &tree->header);
+    ++tree->nodeCount;
+    return reinterpret_cast<int32_t *>(node);
+}
+
+// Binary VA: 0xc05c20 (std::_Rb_tree<int, pair<const int, int>>::_M_insert_unique)
+RbNodeBase *InsertUniqueIntInt(G4RbTreeRaw *tree, const int32_t pair[2])
+{
+    RbNodeBase *cur = tree->header.parent;
+    RbNodeBase *parent = &tree->header;
+    bool goLeft = true;
+
+    while (cur != nullptr)
+    {
+        parent = cur;
+        goLeft = pair[0] < reinterpret_cast<const IntIntNode *>(cur)->key;
+        cur = goLeft ? cur->left : cur->right;
+    }
+
+    RbNodeBase *checkNode = parent;
+    if (goLeft)
+    {
+        if (parent == tree->header.left)
+            return reinterpret_cast<RbNodeBase *>(InsertIntIntNode(tree, parent, false, pair));
+        checkNode = RbDecrement(parent);
+    }
+
+    if (reinterpret_cast<const IntIntNode *>(checkNode)->key < pair[0])
+        return reinterpret_cast<RbNodeBase *>(InsertIntIntNode(tree, parent, false, pair));
+
+    return checkNode;
+}
+
+// Binary VA: 0xc06ee0 (std::_Rb_tree<int, pair<const int, int>>::_M_insert_unique_)
+int32_t *InsertUniqueHintIntInt(G4RbTreeRaw *tree, RbNodeBase *hint, const int32_t pair[2])
+{
+    if (hint == &tree->header)
+    {
+        if (tree->nodeCount > 0 && reinterpret_cast<const IntIntNode *>(tree->header.right)->key < pair[0])
+            return InsertIntIntNode(tree, tree->header.right, false, pair);
+        return reinterpret_cast<int32_t *>(InsertUniqueIntInt(tree, pair));
+    }
+
+    const int32_t hintKey = reinterpret_cast<const IntIntNode *>(hint)->key;
+    if (pair[0] < hintKey)
+    {
+        if (hint == tree->header.left)
+            return InsertIntIntNode(tree, hint, true, pair);
+        RbNodeBase *before = RbDecrementConst(hint);
+        if (reinterpret_cast<const IntIntNode *>(before)->key < pair[0])
         {
-            g4_std::string::Destroy(curStr);
-            curStr += 4;
+            if (before->right == nullptr)
+                return InsertIntIntNode(tree, before, false, pair);
+            return InsertIntIntNode(tree, hint, true, pair);
         }
-        if (*reinterpret_cast<uint32_t *>(pEnd - 12) != 0)
-            opDelete(*reinterpret_cast<void **>(pEnd - 12));
-        pEnd -= 12;
-        vecEndPtr -= 3;
+        return reinterpret_cast<int32_t *>(InsertUniqueIntInt(tree, pair));
     }
-    while (base + 108 != pEnd);
 
-    g4_std::string::Destroy(reinterpret_cast<uint32_t *>(base + 72));
-    g4_std::Rb_tree_string_pair_string_const_46467f::M_erase(reinterpret_cast<const void *>(base + 40), *reinterpret_cast<uint32_t **>(base + 48));
-    g4_std::Rb_tree_string_pair_string_const_46467f::M_erase(reinterpret_cast<const void *>(base + 16), *reinterpret_cast<uint32_t **>(base + 24));
-    g4_std::string::Destroy(&m_saveFile);
-    g4_std::string::Destroy(&m_configFile);
-}
-
-
-// ============================================================================
-// Moved verbatim from Game/Menu/TU22..TU38 (Stage 1 Wave 2B Move)
-// ============================================================================
-extern "C" void g4r_c06040(void);
-extern "C" void g4r_c07850(void);
-extern "C" void g4r_c07b80(void);
-extern "C" void g4r_c09a90(void);
-extern "C" void g4r_c0a2a0(void);
-void sub_C09DC0(int a1, Json::Value::Self *a2, std::map<int,int> *a3, int a4);
-void sub_C09F40(Json::Value::Self *a1, std::map<int,int> *a2, int a3);
-void sub_C0A2A0(size_t a1, Json::Value::Self *a2);
-
-// ----------------------------------------------------------------------------
-// Function: sub_C05830  (binary VA: 0xc05830)
-// Original: sub_C05830
-// ----------------------------------------------------------------------------
-int * sub_C05830(int *a1, int a2, int a3, int a4, int *a5)
-{
-  int v7;
-  int v8;
-  int v9;
-  int v11;
-  char v12;
-  int v13;
-
-  v7 = a2 + 4;
-  v12 = 1;
-  v11 = v7;
-  if ( a3 == 0 && a4 != v7 )
-    v12 = *a5 < (int32_t)*(uint32_t *)(a4 + 16);
-  v8 = opNew(0x18u);
-  if ( v8 != -16 )
-  {
-    v9 = *a5;
-    *(uint32_t *)(v8 + 20) = a5[1];
-    *(uint32_t *)(v8 + 16) = v9;
-  }
-  v13 = v8;
-  sub_1904970(v12, v8, a4, v11);
-  ++*(uint32_t *)(a2 + 20);
-  *a1 = v13;
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C058F0  (binary VA: 0xc058f0)
-// Original: sub_C058F0
-// ----------------------------------------------------------------------------
-int sub_C058F0(int a1, int a2, int a3, int a4)
-{
-  int v4;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  union { int v11; int v12; };
-  int v13;
-  alignas(16) int v16;
-  unsigned int v17;
-
-  v4 = a2;
-  if ( a2 < (a3 - 1) / 2 )
-  {
-    while ( 1 )
+    if (hintKey < pair[0])
     {
-      v9 = 2 * (v4 + 1) - 1;
-      v10 = a1 + 8 * v9;
-      if ( *(uint32_t *)(16 * (v4 + 1) + a1 + 4) >= *(uint32_t *)(v10 + 4) )
-      {
-        v10 = 16 * (v4 + 1) + a1;
-        v9 = 2 * (v4 + 1);
-      }
-      v11 = a1 + 8 * v4;
-      g4_std::string::assign_str(v11, v10);
-      *(uint32_t *)(v11 + 4) = *(uint32_t *)(v10 + 4);
-      if ( v9 >= (a3 - 1) / 2 )
-        break;
-      v4 = v9;
-    }
-  }
-  else
-  {
-    v9 = a2;
-    v10 = a1 + 8 * a2;
-  }
-  if ( (a3 & 1) == 0 && v9 == (a3 - 2) / 2 )
-  {
-    v9 = 2 * v9 + 1;
-    g4_std::string::assign_str(v10, a1 + 8 * v9);
-    *(uint32_t *)(v10 + 4) = *(uint32_t *)(a1 + 8 * v9 + 4);
-    v10 = a1 + 8 * v9;
-  }
-  g4_std::string::construct_copy(&v16, a4);
-  v17 = *(uint32_t *)(a4 + 4);
-  if ( v9 > a2 && *(uint32_t *)(a1 + 8 * ((v9 - 1) / 2) + 4) < v17 )
-  {
-    v6 = a1;
-    v7 = (v9 - 1) / 2;
-    do
-    {
-      v8 = v9;
-      v10 = v6 + 8 * v7;
-      v9 = v7;
-      v13 = v6;
-      v12 = v6 + 8 * v8;
-      g4_std::string::assign_str(v12, v10);
-      *(uint32_t *)(v12 + 4) = *(uint32_t *)(v10 + 4);
-      v6 = v13;
-      if ( a2 >= v9 )
-        break;
-      v7 = (v9 - 1) / 2;
-    }
-    while ( *(uint32_t *)(v13 + 8 * v7 + 4) < v17 );
-  }
-  g4_std::string::assign_str(v10, &v16);
-  *(uint32_t *)(v10 + 4) = v17;
-  { g4_std::string::Destroy(&v16); return 0; }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C05AA0  (binary VA: 0xc05aa0)
-// Original: sub_C05AA0
-// ----------------------------------------------------------------------------
-int sub_C05AA0(int result, int a2)
-{
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  bool v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  union { int v13; int v14; };
-  union { int v15; int v16; };
-  int v17;
-  int v18;
-  int v19;
-  alignas(8) uint8_t v21[4];
-  unsigned int v22;
-
-  v18 = result;
-  if ( result != a2 )
-  {
-    v2 = result + 8;
-    while ( a2 != v2 )
-    {
-      v3 = v2;
-      if ( *(uint32_t *)(v2 + 4) >= *(uint32_t *)(v18 + 4) )
-      {
-        g4_std::string::construct_copy(v21, v2);
-        v7 = *(uint32_t *)(v2 + 4) < *(uint32_t *)(v2 - 4);
-        v22 = *(uint32_t *)(v2 + 4);
-        v8 = v2;
-        if ( v7 )
+        if (hint == tree->header.right)
+            return InsertIntIntNode(tree, hint, false, pair);
+        RbNodeBase *after = RbIncrement(hint);
+        if (pair[0] < reinterpret_cast<const IntIntNode *>(after)->key)
         {
-          v9 = v2 - 8;
-          v10 = v2 - 4;
-          v16 = v2;
-          while ( 1 )
-          {
-            v14 = v10;
-            v11 = v9;
-            g4_std::string::assign_str(v3, v9);
-            v10 = v14;
-            v12 = v9 - v16;
-            v9 -= 8;
-            *(uint32_t *)(v3 + 4) = *(uint32_t *)(v12 + v14 + 8);
-            if ( v22 >= *(uint32_t *)(v9 + 4) )
-              break;
-            v3 = v11;
-          }
-          v8 = v11;
-          v2 = v16;
+            if (hint->right == nullptr)
+                return InsertIntIntNode(tree, hint, false, pair);
+            return InsertIntIntNode(tree, after, true, pair);
         }
-        v2 += 8;
-        g4_std::string::assign_str(v8, v21);
-        *(uint32_t *)(v8 + 4) = v22;
-        g4_std::string::Destroy(v21);
-      }
-      else
-      {
-        g4_std::string::construct_copy(v21, v2);
-        v22 = *(uint32_t *)(v2 + 4);
-        v19 = v2 + 8;
-        if ( (v2 - v18) >> 3 > 0 )
-        {
-          v4 = v2;
-          v5 = v2 - 4;
-          v17 = v2;
-          v15 = v2 + 4;
-          v6 = (v2 - v18) >> 3;
-          do
-          {
-            v13 = v5;
-            g4_std::string::assign_str(v4, v4 - 8);
-            v5 = v13;
-            --v6;
-            *(uint32_t *)(v4 - v17 + v15) = *(uint32_t *)(v4 - v17 + v13);
-            v4 -= 8;
-          }
-          while ( v6 != 0 );
-        }
-        g4_std::string::assign_str(v18, v21);
-        *(uint32_t *)(v18 + 4) = v22;
-        g4_std::string::Destroy(v21);
-        v2 = v19;
-      }
+        return reinterpret_cast<int32_t *>(InsertUniqueIntInt(tree, pair));
     }
-  }
-  return result;
+
+    return reinterpret_cast<int32_t *>(hint);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C05C20  (binary VA: 0xc05c20)
-// Original: sub_C05C20
-// ----------------------------------------------------------------------------
-int sub_C05C20(int a1, uint32_t *a2, int *a3)
+// Binary VA: 0xc07180 (std::_Rb_tree<string, pair<const string, uint32_t>>::_M_insert_)
+void InsertStrUIntNode(
+    G4RbTreeRaw *tree,
+    RbNodeBase *parent,
+    bool forceLeft,
+    const G4CowStringRaw &key,
+    uint32_t value)
 {
-  uint32_t *v4;
-  uint32_t *v5;
-  int v6;
-  uint32_t *v7;
-  char v8; // bp
-  int v9;
-  char v11; // bp
-  int v12;
-  int v13;
-  int v14;
-  uint32_t *v16;
-  uint32_t *v17;
-  int v18[8];
-
-  v4 = (uint32_t *)a2[2];
-  v5 = a2 + 1;
-  v17 = v5;
-  if ( v4 == nullptr )
-  {
-    v4 = v5;
-    goto LABEL_12;
-  }
-  v6 = *a3;
-  while ( 1 )
-  {
-    v9 = v4[4];
-    if ( v9 <= v6 )
-      break;
-    v7 = (uint32_t *)v4[2];
-    v8 = 1;
-    if ( v7 == nullptr )
-      goto LABEL_7;
-LABEL_4:
-    v4 = v7;
-  }
-  v7 = (uint32_t *)v4[3];
-  v8 = 0;
-  if ( v7 != nullptr )
-    goto LABEL_4;
-LABEL_7:
-  v16 = v4;
-  if ( v8 == 0 )
-  {
-    if ( v9 >= v6 )
-      goto LABEL_9;
-LABEL_14:
-    v11 = 1;
-    if ( v17 != v16 )
-      v11 = (int32_t)v16[4] > v6;
-    v12 = opNew(0x18u);
-    if ( v12 != -16 )
-    {
-      v13 = *a3;
-      *(uint32_t *)(v12 + 20) = a3[1];
-      *(uint32_t *)(v12 + 16) = v13;
-    }
-    sub_1904970(v11, v12, v16, v17);
-    *(uint32_t *)a1 = v12;
-    *(uint8_t *)(a1 + 4) = 1;
-    ++a2[5];
-    return a1;
-  }
-LABEL_12:
-  if ( (uint32_t *)a2[3] == v4 )
-  {
-    sub_C05830(v18, (int)(uintptr_t)(a2), 0, (int)(uintptr_t)(v4), a3);
-    v14 = v18[0];
-    *(uint8_t *)(a1 + 4) = 1;
-    *(uint32_t *)a1 = v14;
-  }
-  else
-  {
-    v16 = v4;
-    v4 = (uint32_t *)sub_19048F0(v4);
-    v6 = *a3;
-    if ( (int32_t)v4[4] < *a3 )
-      goto LABEL_14;
-LABEL_9:
-    *(uint32_t *)a1 = (uint32_t)(uintptr_t)(v4);
-    *(uint8_t *)(a1 + 4) = 0;
-  }
-  return a1;
+    const bool insertLeft = forceLeft || parent == &tree->header
+                            || CowCompare(key, reinterpret_cast<const StrUIntNode *>(parent)->key) < 0;
+    auto *node = static_cast<StrUIntNode *>(reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(StrUIntNode)))));
+    CowCopyConstruct(&node->key, &key);
+    node->value = value;
+    RbInsertAndRebalance(insertLeft, &node->base, parent, &tree->header);
+    ++tree->nodeCount;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C05D60  (binary VA: 0xc05d60)
-// Original: sub_C05D60
-// ----------------------------------------------------------------------------
-char * sub_C05D60(int a1, unsigned int a2)
+void InsertUniqueStrUInt(G4RbTreeRaw *tree, const G4CowStringRaw &key, uint32_t value)
 {
-  uint32_t *v3;
-  char *result;
-  unsigned int v5;
-  unsigned int v6;
-  unsigned int v7;
-  uint32_t *v8;
-  unsigned int i;
-  __m128i *v10;
-  unsigned int v11;
-  unsigned int v12;
-  bool v13;
-  unsigned int v14;
-  int v15;
-  unsigned int v16;
-  uint32_t *v17;
-  unsigned int v18;
-  unsigned int j;
-  __m128i *v20;
-  unsigned int v21;
-  int v22;
-  int v23;
-  char *v24;
-  int v25;
-  int v26;
-  char *v27;
-  char *v28;
-  int v29;
-  unsigned int v30;
-  int v31;
-  unsigned int v32;
-  unsigned int v33;
-  unsigned int v34;
-  char *v35;
-  int v36;
-  uint32_t *v37;
-  unsigned int v38;
-  uint8_t *v39;
+    RbNodeBase *cur = tree->header.parent;
+    RbNodeBase *parent = &tree->header;
+    bool goLeft = true;
 
-  v3 = *(uint32_t **)(a1 + 4);
-  result = *(char **)a1;
-  v39 = *(uint8_t **)(a1 + 4);
-  v5 = (v39 - (uint8_t *)(result)) >> 2;
-  if ( v5 < a2 )
-  {
-    v6 = a2 - v5;
-    v38 = v6;
-    if ( v6 == 0 )
-      return result;
-    if ( v6 <= ((int32_t)(*(uint32_t *)(a1 + 8) - (int)(uintptr_t)(v3))) >> 2 )
+    while (cur != nullptr)
     {
-      v7 = -((uint8_t)((uint8_t)(uintptr_t)v3 & 0xF) >> 2) & 3;
-      if ( v7 > v6 )
-        v7 = v6;
-      if ( v7 != 0 )
-      {
-        v8 = v3;
-        for ( i = 0; i < v7; ++i )
+        parent = cur;
+        goLeft = CowCompare(key, reinterpret_cast<const StrUIntNode *>(cur)->key) < 0;
+        cur = goLeft ? cur->left : cur->right;
+    }
+
+    RbNodeBase *checkNode = parent;
+    if (goLeft)
+    {
+        if (parent == tree->header.left)
         {
-          --v6;
-          *v8++ = 0;
+            InsertStrUIntNode(tree, parent, false, key, value);
+            return;
         }
-        if ( v38 == v7 )
-        {
-LABEL_15:
-          result = (char *)(4 * v38);
-          *(uint32_t *)(a1 + 4) += 4 * v38;
-          return result;
-        }
-      }
-      else
-      {
-        v8 = *(uint32_t **)(a1 + 4);
-      }
-      v32 = v38 - v7;
-      v34 = (v38 - v7) >> 2;
-      v36 = 4 * v34;
-      if ( 4 * v34 == 0 )
-        goto LABEL_51;
-      v10 = (__m128i *)&v39[4 * v7];
-      v11 = 0;
-      do
-      {
-        ++v11;
-        *v10++ = g4_m128_from<__m128i>(0LL);
-      }
-      while ( v34 > v11 );
-      v6 -= v36;
-      v8 += 4 * v34;
-      if ( v32 != v36 )
-      {
-LABEL_51:
-        do
-        {
-          --v6;
-          *v8++ = 0;
-        }
-        while ( v6 != 0 );
-      }
-      goto LABEL_15;
+        checkNode = RbDecrement(parent);
     }
-    if ( v6 > 0x3FFFFFFF - v5 )
-      sub_1900180("vector::_M_fill_insert");
-    v12 = v6;
-    if ( v6 < v5 )
-      v12 = v5;
-    v29 = -4;
-    v13 = __CFADD__(v5, v12);
-    v14 = v5 + v12;
-    if ( v13 || v14 > 0x3FFFFFFF )
-    {
-      v15 = opNew(0xFFFFFFFC);
-    }
-    else
-    {
-      if ( v14 == 0 )
-      {
-        v35 = nullptr;
-        v29 = 0;
-        v15 = 0;
-        goto LABEL_25;
-      }
-      v29 = 4 * v14;
-      v15 = opNew(4 * v14);
-    }
-    v35 = (char *)v15;
-LABEL_25:
-    v16 = v38;
-    v17 = (uint32_t *)(v15 + 4 * v5);
-    v37 = v17;
-    v18 = -((uint8_t)((uint8_t)(uintptr_t)v17 & 0xF) >> 2) & 3;
-    if ( v18 > v38 )
-      v18 = v38;
-    if ( v18 == 0 )
-      goto LABEL_52;
-    for ( j = 0; j < v18; ++j )
-    {
-      --v16;
-      *v17++ = 0;
-    }
-    if ( v18 != v38 )
-    {
-LABEL_52:
-      v30 = v38 - v18;
-      v33 = (v38 - v18) >> 2;
-      v31 = 4 * v33;
-      if ( 4 * v33 == 0 )
-        goto LABEL_53;
-      v20 = (__m128i *)&v37[v18];
-      v21 = 0;
-      do
-      {
-        ++v21;
-        *v20++ = g4_m128_from<__m128i>(0LL);
-      }
-      while ( v33 > v21 );
-      v16 -= v31;
-      v17 += 4 * v33;
-      if ( v30 != v31 )
-      {
-LABEL_53:
-        do
-        {
-          --v16;
-          *v17++ = 0;
-        }
-        while ( v16 != 0 );
-      }
-    }
-    v22 = 0;
-    v23 = (int)(uintptr_t)(&v39[-*(uint32_t *)a1]) >> 2;
-    if ( v23 != 0 )
-    {
-      v22 = 4 * v23;
-      memmove(v35, *(const void **)a1, 4 * v23);
-    }
-    v24 = &v35[4 * v38 + v22];
-    v25 = 0;
-    v26 = ((int32_t)(*(uint32_t *)(a1 + 4) - (int)(uintptr_t)(v39))) >> 2;
-    if ( v26 != 0 )
-    {
-      v25 = 4 * v26;
-      v28 = v24;
-      memmove(v24, v39, 4 * v26);
-      v24 = v28;
-    }
-    v27 = &v24[v25];
-    if ( *(uint32_t *)a1 != 0 )
-      opDelete(*(void **)a1);
-    *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(v27);
-    *(uint32_t *)a1 = (uint32_t)(uintptr_t)(v35);
-    *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(&v35[v29]);
-    return &v35[v29];
-  }
-  if ( v5 > a2 )
-  {
-    result += 4 * a2;
-    *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(result);
-  }
-  return result;
+
+    if (CowCompare(reinterpret_cast<const StrUIntNode *>(checkNode)->key, key) < 0)
+        InsertStrUIntNode(tree, parent, false, key, value);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C06EE0  (binary VA: 0xc06ee0)
-// Original: sub_C06EE0
-// ----------------------------------------------------------------------------
-int * sub_C06EE0(int *result, uint32_t *a2, int a3, int *a4)
+// Binary VA: 0xc07290 (std::_Rb_tree<string, pair<const string, MissionInfo>>::_M_insert_)
+StrMissionInfoNode *InsertStrMissionInfoNode(
+    G4RbTreeRaw *tree,
+    RbNodeBase *parent,
+    bool forceLeft,
+    const G4CowStringRaw &key,
+    MissionInfo info)
 {
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  char v13;
-  union { uint32_t *v14; uint32_t *v15; };
-  union { int v16; int v17; int v18; };
-  int *v19;
-  union { int v20; int v21; int v22; };
-  alignas(8) int v23[5];
+    const bool insertLeft = forceLeft || parent == &tree->header
+                            || CowCompare(key, reinterpret_cast<const StrMissionInfoNode *>(parent)->key) < 0;
+    auto *node = static_cast<StrMissionInfoNode *>(
+        reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(sizeof(StrMissionInfoNode)))));
+    CowCopyConstruct(&node->key, &key);
+    node->info = info;
+    RbInsertAndRebalance(insertLeft, &node->base, parent, &tree->header);
+    ++tree->nodeCount;
+    return node;
+}
 
-  v19 = result;
-  if ( (uint32_t *)a3 == a2 + 1 )
-  {
-    if ( a2[5] == 0 )
-      goto LABEL_19;
-    v10 = a2[4];
-    v22 = v10;
-    if ( (int32_t)*(uint32_t *)(v10 + 16) >= *a4 )
-      goto LABEL_19;
-    v13 = a3 == v10;
-    v11 = opNew(0x18u);
-    if ( v11 != -16 )
+// Binary VA: 0xc073a0 (std::_Rb_tree<string, pair<const string, MissionInfo>>::_M_insert_unique)
+StrMissionInfoNode *InsertUniqueStrMissionInfo(
+    G4RbTreeRaw *tree,
+    const G4CowStringRaw &key,
+    MissionInfo info,
+    bool *outInserted)
+{
+    RbNodeBase *cur = tree->header.parent;
+    RbNodeBase *parent = &tree->header;
+    bool goLeft = true;
+
+    while (cur != nullptr)
     {
-      v12 = *a4;
-      *(uint32_t *)(v11 + 20) = a4[1];
-      *(uint32_t *)(v11 + 16) = v12;
+        parent = cur;
+        goLeft = CowCompare(key, reinterpret_cast<const StrMissionInfoNode *>(cur)->key) < 0;
+        cur = goLeft ? cur->left : cur->right;
     }
-    v18 = v11;
-    sub_1904970(v13, v11, v22, a3);
-    ++a2[5];
-    *v19 = v18;
-    return v19;
-  }
-  else
-  {
-    if ( *a4 < (int32_t)*(uint32_t *)(a3 + 16) )
+
+    RbNodeBase *checkNode = parent;
+    if (goLeft)
     {
-      if ( a3 == a2[3] )
-      {
-        sub_C05830(result, (int)(uintptr_t)(a2), a3, a3, a4);
-        return v19;
-      }
-      v16 = *a4;
-      v14 = a2 + 1;
-      v5 = sub_1904940(a3);
-      if ( v16 > (int32_t)*(uint32_t *)(v5 + 16) )
-      {
-        if ( *(uint32_t *)(v5 + 12) != 0 )
+        if (parent == tree->header.left)
         {
-          v6 = opNew(0x18u);
-          v20 = v6;
-          if ( v6 != -16 )
-          {
-            v7 = a4[1];
-            *(uint32_t *)(v6 + 16) = *a4;
-            *(uint32_t *)(v6 + 20) = v7;
-          }
-          sub_1904970(1, v6, a3, v14);
-          ++a2[5];
-          *v19 = v20;
-          return v19;
+            if (outInserted != nullptr)
+                *outInserted = true;
+            return InsertStrMissionInfoNode(tree, parent, false, key, info);
         }
-        sub_C05830(v19, (int)(uintptr_t)(a2), 0, v5, a4);
-        return v19;
-      }
-LABEL_19:
-      sub_C05C20((int)(uintptr_t)(v23), a2, a4);
-      *v19 = v23[0];
-      return v19;
+        checkNode = RbDecrement(parent);
     }
-    if ( *a4 <= (int32_t)*(uint32_t *)(a3 + 16) )
+
+    if (CowCompare(reinterpret_cast<const StrMissionInfoNode *>(checkNode)->key, key) < 0)
     {
-      *result = a3;
-      return result;
+        if (outInserted != nullptr)
+            *outInserted = true;
+        return InsertStrMissionInfoNode(tree, parent, false, key, info);
     }
-    if ( a3 == a2[4] )
-      goto LABEL_26;
-    v17 = *a4;
-    v15 = a2 + 1;
-    v21 = sub_19048E0(a3);
-    if ( v17 >= (int32_t)*(uint32_t *)(v21 + 16) )
-      goto LABEL_19;
-    if ( *(uint32_t *)(a3 + 12) == 0 )
-    {
-LABEL_26:
-      sub_C05830(v19, (int)(uintptr_t)(a2), 0, a3, a4);
-      return v19;
-    }
-    v8 = opNew(0x18u);
-    if ( v8 != -16 )
-    {
-      v9 = *a4;
-      *(uint32_t *)(v8 + 20) = a4[1];
-      *(uint32_t *)(v8 + 16) = v9;
-    }
-    sub_1904970(1, v8, v21, v15);
-    ++a2[5];
-    *v19 = v8;
-    return v19;
-  }
+
+    if (outInserted != nullptr)
+        *outInserted = false;
+    return reinterpret_cast<StrMissionInfoNode *>(checkNode);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C07180  (binary VA: 0xc07180)
-// Original: sub_C07180
-// ----------------------------------------------------------------------------
-int * sub_C07180(int *a1, int a2, int a3, int a4, int a5)
+// Binary VA: 0xc058f0 (std::__adjust_heap for IapPointEntry sorted by points)
+void AdjustIapPointHeap(IapPointEntry *first, ptrdiff_t holeIndex, ptrdiff_t len, const IapPointEntry &value)
 {
-  int v7;
-  int v8;
-  size_t n;
-  unsigned int v11;
-  int v12;
-  int v13;
-  unsigned int v14;
-  size_t v15;
-  int v16;
-  size_t v17;
+    const ptrdiff_t topIndex = holeIndex;
+    ptrdiff_t secondChild = holeIndex;
 
-  v7 = a2 + 4;
-  LOBYTE(v14) = 1;
-  v16 = v7;
-  if ( a3 == 0 && a4 != v7 )
-  {
-    v15 = *(uint32_t *)(*(uint32_t *)a5 - 12);
-    v17 = *(uint32_t *)(*(uint32_t *)(a4 + 16) - 12);
-    n = v15;
-    if ( v17 <= v15 )
-      n = *(uint32_t *)(*(uint32_t *)(a4 + 16) - 12);
-    v11 = memcmp(*(const void **)a5, *(const void **)(a4 + 16), n);
-    if ( v11 == 0 )
-      v11 = v15 - v17;
-    v14 = v11 >> 31;
-  }
-  v8 = opNew(0x18u);
-  if ( v8 != -16 )
-  {
-    v12 = v8;
-    g4_std::string::construct_copy(v8 + 16, a5);
-    v8 = v12;
-    *(uint32_t *)(v12 + 20) = *(uint32_t *)(a5 + 4);
-  }
-  v13 = v8;
-  sub_1904970(v14, v8, a4, v16);
-  ++*(uint32_t *)(a2 + 20);
-  *a1 = v13;
-  return a1;
+    while (secondChild < (len - 1) / 2)
+    {
+        secondChild = 2 * (secondChild + 1);
+        if (first[secondChild].points < first[secondChild - 1].points)
+            --secondChild;
+        CowAssign(&first[holeIndex].key, &first[secondChild].key);
+        first[holeIndex].points = first[secondChild].points;
+        holeIndex = secondChild;
+    }
+
+    if ((len & 1) == 0 && secondChild == (len - 2) / 2)
+    {
+        secondChild = 2 * (secondChild + 1) - 1;
+        CowAssign(&first[holeIndex].key, &first[secondChild].key);
+        first[holeIndex].points = first[secondChild].points;
+        holeIndex = secondChild;
+    }
+
+    IapPointEntry copy;
+    CowCopyConstruct(&copy.key, &value.key);
+    copy.points = value.points;
+
+    ptrdiff_t parent = (holeIndex - 1) / 2;
+    while (holeIndex > topIndex && first[parent].points < copy.points)
+    {
+        CowAssign(&first[holeIndex].key, &first[parent].key);
+        first[holeIndex].points = first[parent].points;
+        holeIndex = parent;
+        parent = (holeIndex - 1) / 2;
+    }
+
+    CowAssign(&first[holeIndex].key, &copy.key);
+    first[holeIndex].points = copy.points;
+    CowDestroy(&copy.key);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C07290  (binary VA: 0xc07290)
-// Original: sub_C07290
-// ----------------------------------------------------------------------------
-int * sub_C07290(int *a1, int a2, int a3, int a4, int a5)
+// Binary VA: 0xc05aa0 (std::__insertion_sort for IapPointEntry sorted by points)
+void InsertionSortIapPoints(IapPointEntry *first, IapPointEntry *last)
 {
-  int v7;
-  int v8;
-  int v9;
-  size_t n;
-  unsigned int v12;
-  int v13;
-  int v14;
-  unsigned int v15;
-  size_t v16;
-  int v17;
-  size_t v18;
+    if (first == last)
+        return;
 
-  v7 = a2 + 4;
-  LOBYTE(v15) = 1;
-  v17 = v7;
-  if ( a3 == 0 && a4 != v7 )
-  {
-    v16 = *(uint32_t *)(*(uint32_t *)a5 - 12);
-    v18 = *(uint32_t *)(*(uint32_t *)(a4 + 16) - 12);
-    n = v16;
-    if ( v18 <= v16 )
-      n = *(uint32_t *)(*(uint32_t *)(a4 + 16) - 12);
-    v12 = memcmp(*(const void **)a5, *(const void **)(a4 + 16), n);
-    if ( v12 == 0 )
-      v12 = v16 - v18;
-    v15 = v12 >> 31;
-  }
-  v8 = opNew(0x1Cu);
-  if ( v8 != -16 )
-  {
-    v13 = v8;
-    g4_std::string::construct_copy(v8 + 16, a5);
-    v8 = v13;
-    v9 = *(uint32_t *)(a5 + 4);
-    *(uint32_t *)(v13 + 24) = *(uint32_t *)(a5 + 8);
-    *(uint32_t *)(v13 + 20) = v9;
-  }
-  v14 = v8;
-  sub_1904970(v15, v8, a4, v17);
-  ++*(uint32_t *)(a2 + 20);
-  *a1 = v14;
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C073A0  (binary VA: 0xc073a0)
-// Original: sub_C073A0
-// ----------------------------------------------------------------------------
-int sub_C073A0(int a1, uint32_t *a2, void **a3)
-{
-  size_t v3;
-  uint32_t *v4;
-  size_t v5;
-  size_t i;
-  size_t v7;
-  uint32_t *v8;
-  size_t v9;
-  size_t n;
-  int v11;
-  uint32_t *v12;
-  int v13;
-  size_t v14;
-  uint32_t *v15;
-  int v16;
-  int v17;
-  int v19;
-  int v20;
-  int v21;
-  void *v22;
-  size_t v23;
-  char v24;
-  void *s1;
-  union { size_t v28; size_t v29; };
-  uint32_t *v30;
-  int v31[8];
-
-  v3 = a2[2];
-  v4 = a2 + 1;
-  v30 = v4;
-  if ( v3 == 0 )
-  {
-    v13 = (int)(uintptr_t)(v4);
-    goto LABEL_17;
-  }
-  s1 = *a3;
-  v5 = *((uint32_t *)*a3 - 3);
-  for ( i = v3; ; i = v7 )
-  {
-    v8 = *(uint32_t **)(i + 16);
-    v9 = *(v8 - 3);
-    n = v9;
-    v23 = i;
-    if ( v5 <= v9 )
-      n = v5;
-    v28 = n;
-    v11 = memcmp(s1, *(const void **)(i + 16), n);
-    if ( v11 == 0 )
-      v11 = v5 - v9;
-    if ( v11 >= 0 )
-      break;
-    v7 = *(uint32_t *)(v23 + 8);
-    v24 = 1;
-    if ( v7 == 0 )
-      goto LABEL_11;
-LABEL_4:
-    ;
-  }
-  v7 = *(uint32_t *)(v23 + 12);
-  v24 = 0;
-  if ( v7 != 0 )
-    goto LABEL_4;
-LABEL_11:
-  v12 = v8;
-  v13 = v23;
-  v14 = v28;
-  v15 = v12;
-  v29 = v23;
-  if ( v24 == 0 )
-    goto LABEL_12;
-LABEL_17:
-  if ( a2[3] == v13 )
-  {
-    sub_C07290(v31, (int)(uintptr_t)(a2), 0, v13, (int)(uintptr_t)(a3));
-    *(uint32_t *)a1 = v31[0];
-    *(uint8_t *)(a1 + 4) = 1;
-    return a1;
-  }
-  else
-  {
-    v19 = sub_19048F0(v13);
-    v15 = *(uint32_t **)(v19 + 16);
-    v29 = v13;
-    v13 = v19;
-    v9 = *(v15 - 3);
-    s1 = *a3;
-    v5 = *((uint32_t *)*a3 - 3);
-    v14 = v5;
-    if ( v9 <= v5 )
-      v14 = *(v15 - 3);
-LABEL_12:
-    v16 = memcmp(v15, s1, v14);
-    v17 = v9 - v5;
-    if ( v16 != 0 )
-      v17 = v16;
-    if ( v17 < 0 )
+    for (IapPointEntry *it = first + 1; it != last; ++it)
     {
-      LOBYTE(v20) = 1;
-      if ( v30 != (uint32_t *)v29 )
-        v20 = g4_std::string::compare_str(a3, v29 + 16) >> 31;
-      v21 = opNew(0x1Cu);
-      if ( v21 != -16 )
-      {
-        g4_std::string::construct_copy(v21 + 16, a3);
-        v22 = a3[1];
-        *(uint32_t *)(v21 + 24) = (uint32_t)(uintptr_t)(a3[2]);
-        *(uint32_t *)(v21 + 20) = (uint32_t)(uintptr_t)(v22);
-      }
-      sub_1904970(v20, v21, v29, v30);
-      ++a2[5];
-      *(uint32_t *)a1 = v21;
-      *(uint8_t *)(a1 + 4) = 1;
-      return a1;
-    }
-    else
-    {
-      *(uint32_t *)a1 = v13;
-      *(uint8_t *)(a1 + 4) = 0;
-      return a1;
-    }
-  }
-}
+        IapPointEntry val;
+        CowCopyConstruct(&val.key, &it->key);
+        val.points = it->points;
 
-// ----------------------------------------------------------------------------
-// Function: sub_C07590  (binary VA: 0xc07590)
-// Original: sub_C07590
-// ----------------------------------------------------------------------------
-int sub_C07590(uint32_t *a1, void **a2)
-{
-  int result;
-  int v3;
-  size_t v4;
-  size_t v5;
-  size_t n;
-  int v7;
-  int v8;
-  size_t v9;
-  size_t v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  uint32_t *v15;
-  int v16;
-  bool v17;
-  int v18;
-  uint32_t *v19;
-  uint32_t *v20;
-  uint32_t *v21;
-  uint32_t *v22;
-  int v23;
-  void *s2;
-  uint32_t *v25;
-  int v26;
-  union {
-    alignas(16) uint8_t _g4_raw[8];
-    int _m0;
-    struct { uint8_t _p[4]; uint32_t *_m; } _s1;
-  } _g4_u0;
-  int &v27 = _g4_u0._m0;
-  uint32_t *&v28 = _g4_u0._s1._m;
-  alignas(8) int v29[9];
-
-  result = 0;
-  v3 = a1[6];
-  if ( v3 != 0 )
-  {
-    v25 = a1 + 5;
-    s2 = *a2;
-    v4 = *((uint32_t *)*a2 - 3);
-    do
-    {
-      while ( 1 )
-      {
-        v5 = *(uint32_t *)(*(uint32_t *)(v3 + 16) - 12);
-        n = v5;
-        if ( v4 <= v5 )
-          n = v4;
-        v7 = v5 - v4;
-        v8 = memcmp(*(const void **)(v3 + 16), s2, n);
-        if ( v8 != 0 )
-          v7 = v8;
-        if ( v7 < 0 )
-          break;
-        v25 = (uint32_t *)v3;
-        v3 = *(uint32_t *)(v3 + 8);
-        if ( v3 == 0 )
-          goto LABEL_10;
-      }
-      v3 = *(uint32_t *)(v3 + 12);
-    }
-    while ( v3 != 0 );
-LABEL_10:
-    if ( a1 + 5 == v25 )
-      return 0;
-    v9 = *(uint32_t *)(v25[4] - 12);
-    v10 = v9;
-    if ( v4 <= v9 )
-      v10 = v4;
-    v11 = v4 - v9;
-    v12 = memcmp(s2, (const void *)v25[4], v10);
-    if ( v12 != 0 )
-      v11 = v12;
-    result = 0;
-    if ( v11 >= 0 )
-    {
-      v13 = sub_8F0680();
-      sub_8F5CD0(&v27, v13);
-      v14 = sub_C04770(v27);
-      v15 = v28;
-      v16 = v14;
-      if ( v28 != nullptr
-        && (v17 = v28[1] == 1, --v28[1], v17)
-        && (G4_VCALL<void>(v15, 8), v17 = v15[2] == 1, --v15[2], v17) )
-      {
-        G4_VCALL<void>(v15, 12);
-        v18 = 1;
-        if ( v16 <= 0 )
-          return v25[5] * v18;
-      }
-      else
-      {
-        v18 = 1;
-        if ( v16 <= 0 )
-          return v25[5] * v18;
-      }
-      v19 = (uint32_t *)a1[74];
-      if ( v19 != nullptr )
-      {
-        v20 = (uint32_t *)a1[74];
-        v21 = a1 + 73;
-        v22 = a1 + 73;
-        do
+        if (val.points < first->points)
         {
-          while ( v16 <= (int32_t)v20[4] )
-          {
-            v22 = v20;
-            v20 = (uint32_t *)v20[2];
-            if ( v20 == nullptr )
-              goto LABEL_24;
-          }
-          v20 = (uint32_t *)v20[3];
-        }
-        while ( v20 != nullptr );
-LABEL_24:
-        v18 = 1;
-        if ( v21 != v22 && v16 >= (int32_t)v22[4] )
-        {
-          v23 = (int)(uintptr_t)(a1 + 73);
-          do
-          {
-            while ( v16 <= (int32_t)v19[4] )
+            for (IapPointEntry *cur = it; cur != first; --cur)
             {
-              v23 = (int)(uintptr_t)(v19);
-              v19 = (uint32_t *)v19[2];
-              if ( v19 == nullptr )
-                goto LABEL_30;
+                CowAssign(&cur->key, &(cur - 1)->key);
+                cur->points = (cur - 1)->points;
             }
-            v19 = (uint32_t *)v19[3];
-          }
-          while ( v19 != nullptr );
-LABEL_30:
-          if ( v21 == (uint32_t *)v23 || v16 < (int32_t)*(uint32_t *)(v23 + 16) )
-          {
-            v29[0] = v16;
-            v29[1] = 0;
-            sub_C06EE0(&v26, a1 + 72, v23, v29);
-            v23 = v26;
-          }
-          v18 = *(uint32_t *)(v23 + 20);
+            CowAssign(&first->key, &val.key);
+            first->points = val.points;
         }
-      }
-      return v25[5] * v18;
-    }
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C07780  (binary VA: 0xc07780)
-// Original: sub_C07780
-// ----------------------------------------------------------------------------
-int sub_C07780(int a1, void **a2)
-{
-  int result;
-  int v3;
-  size_t v4;
-  size_t n;
-  size_t v6;
-  int v7;
-  int v8;
-  size_t v9;
-  size_t v10;
-  int v11;
-  int v12;
-  void *s2;
-  int v14;
-
-  result = 0;
-  v3 = *(uint32_t *)(a1 + 48);
-  if ( v3 != 0 )
-  {
-    v14 = a1 + 44;
-    s2 = *a2;
-    v4 = *((uint32_t *)*a2 - 3);
-    do
-    {
-      while ( 1 )
-      {
-        n = v4;
-        v6 = *(uint32_t *)(*(uint32_t *)(v3 + 16) - 12);
-        if ( v6 <= v4 )
-          n = *(uint32_t *)(*(uint32_t *)(v3 + 16) - 12);
-        v7 = v6 - v4;
-        v8 = memcmp(*(const void **)(v3 + 16), s2, n);
-        if ( v8 != 0 )
-          v7 = v8;
-        if ( v7 < 0 )
-          break;
-        v14 = v3;
-        v3 = *(uint32_t *)(v3 + 8);
-        if ( v3 == 0 )
-          goto LABEL_10;
-      }
-      v3 = *(uint32_t *)(v3 + 12);
-    }
-    while ( v3 != 0 );
-LABEL_10:
-    if ( a1 + 44 == v14 )
-    {
-      return 0;
-    }
-    else
-    {
-      v9 = v4;
-      v10 = *(uint32_t *)(*(uint32_t *)(v14 + 16) - 12);
-      if ( v10 <= v4 )
-        v9 = *(uint32_t *)(*(uint32_t *)(v14 + 16) - 12);
-      v11 = v4 - v10;
-      v12 = memcmp(s2, *(const void **)(v14 + 16), v9);
-      if ( v12 != 0 )
-        v11 = v12;
-      result = 0;
-      if ( v11 >= 0 )
-        return *(uint32_t *)(v14 + 20);
-    }
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C07850  (binary VA: 0xc07850)
-// Original: sub_C07850
-// ----------------------------------------------------------------------------
-int sub_C07850(uint32_t *a1, int a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c07850)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C07910  (binary VA: 0xc07910)
-// Original: sub_C07910
-// ----------------------------------------------------------------------------
-int sub_C07910(uint32_t *a1)
-{
-  int v1;
-  int v2;
-  uint32_t *v3;
-  int v4;
-  bool v5;
-  int v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  uint32_t *v9;
-  int v10;
-  int v12;
-  union {
-    alignas(16) uint8_t _g4_raw[8];
-    int _m0;
-    struct { uint8_t _p[4]; uint32_t *_m; } _s1;
-  } _g4_u0;
-  int &v13 = _g4_u0._m0;
-  uint32_t *&v14 = _g4_u0._s1._m;
-  alignas(8) int v15[9];
-
-  v1 = sub_8F0680();
-  sub_8F5CD0(&v13, v1);
-  v2 = sub_C04770(v13);
-  v3 = v14;
-  v4 = v2;
-  if ( v14 != nullptr )
-  {
-    v5 = v14[1]-- == 1;
-    if ( v5 )
-    {
-      G4_VCALL<void>(v3, 8);
-      v5 = v3[2]-- == 1;
-      if ( v5 )
-        G4_VCALL<void>(v3, 12);
-    }
-  }
-  v6 = 1;
-  if ( v4 > 0 )
-  {
-    v7 = (uint32_t *)a1[68];
-    if ( v7 != nullptr )
-    {
-      v8 = a1 + 67;
-      v6 = a1[68];
-      v9 = a1 + 67;
-      do
-      {
-        while ( v4 <= (int32_t)*(uint32_t *)(v6 + 16) )
+        else
         {
-          v9 = (uint32_t *)v6;
-          v6 = *(uint32_t *)(v6 + 8);
-          if ( v6 == 0 )
-            goto LABEL_9;
-        }
-        v6 = *(uint32_t *)(v6 + 12);
-      }
-      while ( v6 != 0 );
-LABEL_9:
-      if ( v9 == v8 )
-      {
-        v6 = 1;
-      }
-      else
-      {
-        LOBYTE(v6) = 1;
-        if ( v4 >= (int32_t)v9[4] )
-        {
-          v10 = (int)(uintptr_t)(a1 + 67);
-          do
-          {
-            while ( v4 <= (int32_t)v7[4] )
+            IapPointEntry *hole = it;
+            while (val.points < (hole - 1)->points)
             {
-              v10 = (int)(uintptr_t)(v7);
-              v7 = (uint32_t *)v7[2];
-              if ( v7 == nullptr )
-                goto LABEL_15;
+                CowAssign(&hole->key, &(hole - 1)->key);
+                hole->points = (hole - 1)->points;
+                --hole;
             }
-            v7 = (uint32_t *)v7[3];
-          }
-          while ( v7 != nullptr );
-LABEL_15:
-          if ( v8 == (uint32_t *)v10 || v4 < (int32_t)*(uint32_t *)(v10 + 16) )
-          {
-            v15[0] = v4;
-            v15[1] = 0;
-            sub_C06EE0(&v12, a1 + 66, v10, v15);
-            v10 = v12;
-          }
-          v6 = *(uint32_t *)(v10 + 20);
+            CowAssign(&hole->key, &val.key);
+            hole->points = val.points;
         }
-      }
+
+        CowDestroy(&val.key);
     }
-  }
-  return v6 * a1[17];
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C07A50  (binary VA: 0xc07a50)
-// Original: sub_C07A50
-// ----------------------------------------------------------------------------
-uint32_t * sub_C07A50(uint32_t *a1, int a2)
+void PartialHeapSortIapPoints(IapPointEntry *first, IapPointEntry *last)
 {
-  uint32_t *result;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  int v6;
-  int v7[3];
-  alignas(8) int v8[5];
+    const ptrdiff_t len = last - first;
+    if (len < 2)
+        return;
 
-  result = nullptr;
-  if ( a2 > 0 )
-  {
-    v3 = (uint32_t *)a1[80];
-    if ( v3 != nullptr )
+    for (ptrdiff_t parent = (len - 2) / 2; ; --parent)
     {
-      v4 = a1 + 79;
-      result = (uint32_t *)a1[80];
-      v5 = a1 + 79;
-      do
-      {
-        while ( (int32_t)result[4] >= a2 )
-        {
-          v5 = result;
-          result = (uint32_t *)result[2];
-          if ( result == nullptr )
-            goto LABEL_7;
-        }
-        result = (uint32_t *)result[3];
-      }
-      while ( result != nullptr );
-LABEL_7:
-      if ( v4 == v5 )
-      {
-        return nullptr;
-      }
-      else if ( (int32_t)v5[4] <= a2 )
-      {
-        v6 = (int)(uintptr_t)(a1 + 79);
-        do
-        {
-          while ( (int32_t)v3[4] >= a2 )
-          {
-            v6 = (int)(uintptr_t)(v3);
-            v3 = (uint32_t *)v3[2];
-            if ( v3 == nullptr )
-              goto LABEL_13;
-          }
-          v3 = (uint32_t *)v3[3];
-        }
-        while ( v3 != nullptr );
-LABEL_13:
-        if ( v4 == (uint32_t *)v6 || (int32_t)*(uint32_t *)(v6 + 16) > a2 )
-        {
-          v8[0] = a2;
-          v8[1] = 0;
-          sub_C06EE0(v7, a1 + 78, v6, v8);
-          v6 = v7[0];
-        }
-        return *(uint32_t **)(v6 + 20);
-      }
+        IapPointEntry tmp;
+        CowCopyConstruct(&tmp.key, &first[parent].key);
+        tmp.points = first[parent].points;
+        AdjustIapPointHeap(first, parent, len, tmp);
+        CowDestroy(&tmp.key);
+        if (parent == 0)
+            break;
     }
-  }
-  return result;
+
+    for (IapPointEntry *end = last; end - first > 1; )
+    {
+        --end;
+        IapPointEntry tmp;
+        CowCopyConstruct(&tmp.key, &end->key);
+        tmp.points = end->points;
+        CowAssign(&end->key, &first->key);
+        end->points = first->points;
+        AdjustIapPointHeap(first, 0, end - first, tmp);
+        CowDestroy(&tmp.key);
+    }
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C07B10  (binary VA: 0xc07b10)
-// Original: sub_C07B10
-// ----------------------------------------------------------------------------
-int sub_C07B10(uint32_t *a1, unsigned int a2)
+// Binary VA: 0xc06040 (migrated from g4r_c06040; std::__introsort_loop for IapPointEntry)
+void IntrosortIapPointEntries(IapPointEntry *first, IapPointEntry *last, int32_t depthLimit)
 {
-  int result;
+    while (last - first > kIntrosortInsertionThreshold)
+    {
+        if (depthLimit == 0)
+        {
+            PartialHeapSortIapPoints(first, last);
+            return;
+        }
+        --depthLimit;
 
-  if ( a2 >= a1[19] )
-  {
-    result = 0;
-    if ( a2 < a1[20] )
-      return result;
-LABEL_6:
-    result = 1;
-    if ( a2 < a1[21] )
-      return result;
-    return 3 - (a2 < a1[22]);
-  }
-  if ( a2 >= a1[20] )
-    goto LABEL_6;
-  if ( a1[21] > a2 )
+        IapPointEntry *mid = first + (last - first) / 2;
+        IapPointEntry *back = last - 1;
+
+        // Place median of (first, mid, back) at first.
+        if (first->points < mid->points)
+        {
+            if (mid->points < back->points)
+                SwapIapPointEntries(*first, *mid);
+            else if (first->points < back->points)
+                SwapIapPointEntries(*first, *back);
+        }
+        else if (first->points >= back->points)
+        {
+            if (mid->points < back->points)
+                SwapIapPointEntries(*first, *back);
+            else
+                SwapIapPointEntries(*first, *mid);
+        }
+
+        const uint32_t pivotPoints = first->points;
+        IapPointEntry *lo = first + 1;
+        IapPointEntry *hi = last;
+        for (;;)
+        {
+            while (lo->points < pivotPoints)
+                ++lo;
+            --hi;
+            while (pivotPoints < hi->points)
+                --hi;
+            if (lo >= hi)
+                break;
+            SwapIapPointEntries(*lo, *hi);
+            ++lo;
+        }
+
+        IntrosortIapPointEntries(lo, last, depthLimit);
+        last = lo;
+    }
+}
+
+void SortIapPointEntries(IapPointEntry *first, IapPointEntry *last)
+{
+    const ptrdiff_t count = last - first;
+    if (count <= 1)
+        return;
+
+    int32_t log2Count = 0;
+    for (ptrdiff_t n = count; n > 1; n >>= 1)
+        ++log2Count;
+
+    IntrosortIapPointEntries(first, last, log2Count * 2);
+    InsertionSortIapPoints(first, last);
+}
+
+int32_t LookupIntMultiplier(G4RbTreeRaw &tree, int32_t vipLevel, int32_t defaultVal)
+{
+    if (vipLevel <= 0 || tree.header.parent == nullptr)
+        return defaultVal;
+    const IntIntNode *node = FindIntIntNode(tree, vipLevel);
+    return (node != nullptr) ? node->value : defaultVal;
+}
+
+} // namespace vip_crm_detail
+
+// Binary VA: 0xc05d60
+void VipCrmManager_ResizeIntVector(uint32_t *vecRaw, size_t newSize)
+{
+    auto *vec = reinterpret_cast<vip_crm_detail::G4IntVectorRaw *>(vecRaw);
+    const size_t curSize = vec->Size();
+    if (newSize < curSize)
+    {
+        vec->end = vec->begin + newSize;
+        return;
+    }
+    if (newSize == curSize)
+        return;
+
+    const size_t needed = newSize - curSize;
+    const size_t available = static_cast<size_t>(vec->cap - vec->end);
+    if (needed <= available)
+    {
+        std::memset(vec->end, 0, needed * sizeof(int32_t));
+        vec->end += needed;
+        return;
+    }
+
+    if (needed > 0x3FFFFFFFu - curSize)
+        sub_1900180("vector::_M_fill_insert");
+
+    const size_t growBy = (needed < curSize) ? curSize : needed;
+    const size_t newCap = curSize + growBy;
+    auto *newBuf = static_cast<int32_t *>(reinterpret_cast<void *>(static_cast<uintptr_t>(
+        opNew(newCap * sizeof(int32_t)))));
+    if (curSize > 0)
+        std::memmove(newBuf, vec->begin, curSize * sizeof(int32_t));
+    std::memset(newBuf + curSize, 0, needed * sizeof(int32_t));
+
+    if (vec->begin != nullptr)
+        opDelete(vec->begin);
+    vec->begin = newBuf;
+    vec->end = newBuf + newSize;
+    vec->cap = newBuf + newCap;
+}
+
+// Binary VA: 0xc07590
+int32_t VipCrmManager_GetIapVipPoints(VipCrmManager *self, const G4CowStringRaw *iapKey)
+{
+    using namespace vip_crm_detail;
+    VipCrmManagerData &data = Layout(self);
+
+    const StrUIntNode *entry = FindStrUIntNode(data.m_iapPointsMap, *iapKey);
+    if (entry == nullptr)
+        return 0;
+
+    int32_t vipLevel = 0;
+    {
+        ScopedVipPlayerStatus vipStatus;
+        vipLevel = static_cast<int32_t>(vipStatus.ptr->GetVipLevel());
+    }
+
+    const int32_t multiplier = LookupIntMultiplier(data.m_iapMultiplierMap, vipLevel, 1);
+    return static_cast<int32_t>(entry->value) * multiplier;
+}
+
+// Binary VA: 0xc07780
+int32_t VipCrmManager_GetIapVipTimeDays(const VipCrmManager *self, const G4CowStringRaw *iapKey)
+{
+    using namespace vip_crm_detail;
+    const StrUIntNode *entry = FindStrUIntNode(Layout(self).m_iapTimeDaysMap, *iapKey);
+    return (entry != nullptr) ? static_cast<int32_t>(entry->value) : 0;
+}
+
+// Binary VA: 0xc07850 (migrated from g4r_c07850)
+int32_t VipCrmManager_GetPerMissionMultiplier(VipCrmManager *self, int32_t vipLevel)
+{
+    return vip_crm_detail::LookupIntMultiplier(
+        vip_crm_detail::Layout(self).m_perMissionMultiplierMap,
+        vipLevel,
+        1);
+}
+
+// Binary VA: 0xc07910
+int32_t VipCrmManager_GetDailyBonusVipPoints(VipCrmManager *self)
+{
+    using namespace vip_crm_detail;
+    VipCrmManagerData &data = Layout(self);
+
+    int32_t vipLevel = 0;
+    {
+        ScopedVipPlayerStatus vipStatus;
+        vipLevel = static_cast<int32_t>(vipStatus.ptr->GetVipLevel());
+    }
+
+    const int32_t multiplier = LookupIntMultiplier(data.m_dailyMultiplierMap, vipLevel, 1);
+    return multiplier * static_cast<int32_t>(data.m_dailyBonusPoints);
+}
+
+// Binary VA: 0xc07a50
+int32_t VipCrmManager_GetMissionRespectPercent(VipCrmManager *self, int32_t vipLevel)
+{
+    return vip_crm_detail::LookupIntMultiplier(
+        vip_crm_detail::Layout(self).m_missionRespectPercentMap,
+        vipLevel,
+        0);
+}
+
+// Binary VA: 0xc07b10
+int32_t VipCrmManager_GetLevelForPoints(const VipCrmManager *self, uint32_t points)
+{
+    const uint32_t *thresholds = vip_crm_detail::Layout(self).m_levelPointThresholds;
+    if (points >= thresholds[0] && points < thresholds[1])
+        return 0;
+    if (points >= thresholds[1] && points < thresholds[2])
+        return 1;
+    if (points >= thresholds[2] && points < thresholds[3])
+        return 2;
     return 3;
-  return 3 - (a2 < a1[22]);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C07B60  (binary VA: 0xc07b60)
-// Original: sub_C07B60
-// ----------------------------------------------------------------------------
-int sub_C07B60(int a1, unsigned int a2)
+// Binary VA: 0xc07b60
+uint32_t VipCrmManager_GetLevelPointThreshold(const VipCrmManager *self, uint32_t level)
 {
-  if ( a2 <= 3 )
-    return *(uint32_t *)(a1 + 4 * a2 + 76);
-  else
-    return *(uint32_t *)(a1 + 76);
+    const uint32_t *thresholds = vip_crm_detail::Layout(self).m_levelPointThresholds;
+    return (level <= 3u) ? thresholds[level] : thresholds[0];
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C07B80  (binary VA: 0xc07b80)
-// Original: sub_C07B80
-// ----------------------------------------------------------------------------
-int sub_C07B80(int a1, int a2, unsigned int a3)
+// Binary VA: 0xc07b80 (migrated from g4r_c07b80; explicit sret G4CowStringRaw* in r0)
+G4CowStringRaw *VipCrmManager_FindBestDiamondIapForPoints(
+    G4CowStringRaw *out,
+    const VipCrmManager *self,
+    uint32_t minPoints)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c07b80)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
-}
+    using namespace vip_crm_detail;
+    const VipCrmManagerData &data = Layout(self);
 
-// ----------------------------------------------------------------------------
-// Function: sub_C08070  (binary VA: 0xc08070)
-// Original: sub_C08070
-// ----------------------------------------------------------------------------
-int sub_C08070(int a1, int a2, int a3)
-{
-  int v3;
+    // Collect all IAP entries from m_iapPointsMap into a local array and sort by points ascending.
+    IapPointEntry *entries = nullptr;
+    size_t count = 0;
+    size_t capacity = 0;
 
-  v3 = *(uint32_t *)(a1 + 204);
-  if ( a3 + 1 > (unsigned int)(((int32_t)(*(uint32_t *)(a1 + 208) - v3)) >> 2) )
-  {
-    sub_C05D60(a1 + 204, a3 + 1);
-    v3 = *(uint32_t *)(a1 + 204);
-  }
-  *(uint32_t *)(v3 + 4 * a3) = a2;
-  return a2;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C08110  (binary VA: 0xc08110)
-// Original: sub_C08110
-// ----------------------------------------------------------------------------
-int sub_C08110(int a1)
-{
-  int *v1;
-  char v2;
-  int result;
-  int *v4;
-
-  if ( byte_20D12E0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D12E0) != 0 )
-  {
-    sub_A3F880((int)(uintptr_t)(&dword_20D1300));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D12E0);
-    __cxa_atexit((void (*)(void *))sub_A731A0, &dword_20D1300, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D1304 == 0 )
-    v1 = (int *)(&dword_20D1300);
-  v2 = sub_A41690((int)(uintptr_t)(v1));
-  result = -1;
-  if ( v2 != 0 )
-  {
-    if ( byte_20D12E0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D12E0) != 0 )
+    for (RbNodeBase *node = data.m_iapPointsMap.header.left;
+         node != &data.m_iapPointsMap.header;
+         node = RbIncrement(node))
     {
-      sub_A3F880((int)(uintptr_t)(&dword_20D1300));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D12E0);
-      __cxa_atexit((void (*)(void *))sub_A731A0, &dword_20D1300, &unk_20D1280);
-    }
-    v4 = nullptr;
-    if ( byte_20D1304 == 0 )
-      v4 = (int *)(&dword_20D1300);
-    return sub_A41350((int)(uintptr_t)(v4)) - *(uint32_t *)(a1 + 344);
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C08240  (binary VA: 0xc08240)
-// Original: sub_C08240
-// ----------------------------------------------------------------------------
-int sub_C08240(int a1)
-{
-  char v1;
-  char v2;
-  int v4;
-  char v5;
-  uint32_t *v6;
-  char v7;
-  int *v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  uint8_t v13;
-  char v14;
-  char v15;
-  char v16;
-  char v17;
-  char v18;
-  char v19;
-  char v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  struct alignas(4) ReaderHdr {
-    int (**vtable)(int);
-    int tag;
-    int size;
-  } hdr;
-  struct alignas(4) ReaderVal {
-    uint32_t hdr[3];
-    int val;
-  } rval;
-  uint32_t v30[4];
-  int v31[19];
-
-  (new (((void *)(uintptr_t)((int)(uintptr_t)(v31)))) FileStream(((const char *)(uintptr_t)(*(char **)(a1 + 12))), static_cast<int>(129)));
-  v1 = ((const FileStream *)(uintptr_t)(v31))->IsValid();
-  v2 = 0;
-  if ( v1 == 0 )
-    goto LABEL_2;
-  sub_C21360(v30, v31, 0);
-  sub_6E4630(a1, v30);
-  v4 = ((FileStream *)(uintptr_t)(v31))->Size();
-  v5 = 0;
-  if ( v4 <= 0 )
-    goto LABEL_17;
-  hdr.vtable = (int (**)(int))(uintptr_t)(&off_2058860);
-  while ( (uint8_t)sub_6E46B0(a1, &hdr) != 0 )
-  {
-    if ( hdr.tag == 2 )
-    {
-      rval.hdr[0] = (uint32_t)(uintptr_t)(&off_2058880);
-      v5 = sub_6E4750(a1, &rval);
-      if ( v5 != 0 )
-      {
-        v9 = *(uint32_t *)(a1 + 204);
-        v23 = rval.val;
-        if ( (unsigned int)(*(uint32_t *)(a1 + 208) - v9) <= 7 )
+        const auto *mapNode = reinterpret_cast<const StrUIntNode *>(node);
+        if (count == capacity)
         {
-          v17 = v5;
-          sub_C05D60(a1 + 204, 2u);
-          v9 = *(uint32_t *)(a1 + 204);
-          v5 = v17;
-        }
-        *(uint32_t *)(v9 + 4) = v23;
-      }
-      goto LABEL_15;
-    }
-    if ( hdr.tag > 2 )
-    {
-      if ( hdr.tag == 4 )
-      {
-        rval.hdr[0] = (uint32_t)(uintptr_t)(&off_2058880);
-        v5 = sub_6E4750(a1, &rval);
-        if ( v5 != 0 )
-        {
-          v11 = *(uint32_t *)(a1 + 204);
-          v25 = rval.val;
-          if ( (unsigned int)(*(uint32_t *)(a1 + 208) - v11) <= 0xF )
-          {
-            v19 = v5;
-            sub_C05D60(a1 + 204, 4u);
-            v11 = *(uint32_t *)(a1 + 204);
-            v5 = v19;
-          }
-          *(uint32_t *)(v11 + 12) = v25;
-        }
-        goto LABEL_15;
-      }
-      if ( hdr.tag < 4 )
-      {
-        rval.hdr[0] = (uint32_t)(uintptr_t)(&off_2058880);
-        v5 = sub_6E4750(a1, &rval);
-        if ( v5 != 0 )
-        {
-          v10 = *(uint32_t *)(a1 + 204);
-          v24 = rval.val;
-          if ( (unsigned int)(*(uint32_t *)(a1 + 208) - v10) <= 0xB )
-          {
-            v18 = v5;
-            sub_C05D60(a1 + 204, 3u);
-            v10 = *(uint32_t *)(a1 + 204);
-            v5 = v18;
-          }
-          *(uint32_t *)(v10 + 8) = v24;
-        }
-        goto LABEL_15;
-      }
-      if ( hdr.tag == 2989 )
-        break;
-    }
-    else
-    {
-      if ( hdr.tag == 0 )
-      {
-        rval.hdr[0] = (uint32_t)(uintptr_t)(&off_2058880);
-        v7 = sub_6E4750(a1, &rval);
-        v5 = v7;
-        if ( v7 != 0 && *(uint32_t *)(a1 + 344) == -1 )
-        {
-          v22 = rval.val;
-          if ( byte_20D12E0 == 0 )
-          {
-            v20 = v7;
-            v12 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D12E0);
-            v5 = v20;
-            if ( v12 != 0 )
+            const size_t newCap = (capacity == 0) ? 1u : (capacity * 2u);
+            auto *newBuf = static_cast<IapPointEntry *>(reinterpret_cast<void *>(static_cast<uintptr_t>(
+                opNew(newCap * sizeof(IapPointEntry)))));
+            for (size_t i = 0; i < count; ++i)
             {
-              sub_A3F880(&dword_20D1300);
-              _cxa_guard_release((g4_cxa_guard_t *)&byte_20D12E0);
-              __cxa_atexit((void (*)(void *))sub_A731A0, &dword_20D1300, &unk_20D1280);
-              v5 = v20;
+                CowCopyConstruct(&newBuf[i].key, &entries[i].key);
+                newBuf[i].points = entries[i].points;
+                CowDestroy(&entries[i].key);
             }
-          }
-          v8 = nullptr;
-          v16 = v5;
-          if ( byte_20D1304 == 0 )
-            v8 = (int *)(&dword_20D1300);
-          *(uint32_t *)(a1 + 344) = sub_A40990(v8, v22);
-          v5 = v16;
+            if (entries != nullptr)
+                opDelete(entries);
+            entries = newBuf;
+            capacity = newCap;
         }
-        goto LABEL_15;
-      }
-      if ( hdr.tag == 1 )
-      {
-        rval.hdr[0] = (uint32_t)(uintptr_t)(&off_2058880);
-        v5 = sub_6E4750(a1, &rval);
-        if ( v5 != 0 )
-        {
-          v6 = *(uint32_t **)(a1 + 204);
-          v21 = rval.val;
-          if ( (unsigned int)(*(uint32_t *)(a1 + 208) - (uint32_t)(uintptr_t)(v6)) >> 2 == 0 )
-          {
-            v14 = v5;
-            sub_C05D60(a1 + 204, 1u);
-            v6 = *(uint32_t **)(a1 + 204);
-            v5 = v14;
-          }
-          *v6 = v21;
-        }
-LABEL_15:
-        rval.hdr[0] = (uint32_t)(uintptr_t)(&off_2058860);
-        if ( v5 == 0 )
-          goto LABEL_16;
-      }
+        CowCopyConstruct(&entries[count].key, &mapNode->key);
+        entries[count].points = mapNode->value;
+        ++count;
     }
-  }
-  v5 = 1;
-LABEL_16:
-  hdr.vtable = (int (**)(int))(uintptr_t)(&off_2058860);
-LABEL_17:
-  v15 = v5;
-  sub_6E4630(a1, 0);
-  ((FileStream *)(uintptr_t)(v31))->Close();
-  *(uint8_t *)(a1 + 336) = 1;
-  v30[0] = (uint32_t)(uintptr_t)(&off_206B7E8);
-  v2 = v15;
-LABEL_2:
-  v13 = v2;
-  ((FileStream *)(uintptr_t)(v31))->~FileStream();
-  return v13;
+
+    if (count > 0)
+        SortIapPointEntries(entries, entries + count);
+
+    uint32_t *storeMgr = GetOnlineStoreManager();
+    const int storeCatalogAddr = static_cast<int>(storeMgr[40]);
+
+    bool found = false;
+    for (size_t i = 0; i < count; ++i)
+    {
+        iap::StoreItemLegacy::Self *storeItem = sub_562A50(
+            storeCatalogAddr,
+            static_cast<int>(reinterpret_cast<uintptr_t>(&entries[i].key)));
+        if (entries[i].points >= minPoints && storeItem != nullptr && storeCatalogAddr != 0)
+        {
+            G4CowStringRaw diamondsTag;
+            G4CowStringRaw itemTypeStr;
+            CowConstructFromCStr(&diamondsTag, "diamonds");
+            const char *typeCStr = reinterpret_cast<const char *>(
+                static_cast<uintptr_t>(iap::StoreItemLegacy::GetType(storeItem)));
+            CowConstructFromCStr(&itemTypeStr, typeCStr);
+
+            const bool isDiamonds = sub_A45170(
+                reinterpret_cast<const void **>(&itemTypeStr),
+                reinterpret_cast<const void **>(&diamondsTag),
+                0);
+            CowDestroy(&itemTypeStr);
+            CowDestroy(&diamondsTag);
+
+            if (isDiamonds)
+            {
+                CowCopyConstruct(out, &entries[i].key);
+                found = true;
+                break;
+            }
+        }
+    }
+
+    if (!found)
+    {
+        if (count > 0)
+            CowCopyConstruct(out, &entries[count - 1].key);
+        else
+            CowConstructFromCStr(out, "");
+    }
+
+    for (size_t i = 0; i < count; ++i)
+        CowDestroy(&entries[i].key);
+    if (entries != nullptr)
+        opDelete(entries);
+
+    return out;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C08660  (binary VA: 0xc08660)
-// Original: sub_C08660
-// ----------------------------------------------------------------------------
-int sub_C08660(int a1)
+// Binary VA: 0xc08070
+int32_t VipCrmManager_SetDailyBonusItemId(VipCrmManager *self, int32_t itemId, int32_t slotIndex)
 {
-  int v2;
-  int *v3;
-  uint32_t *v4;
-  void *v5;
-  int v6;
-  int v7;
-  uint32_t *v8;
-  int v9;
-  unsigned int v10;
-  char *v11;
-  bool v12;
-  char *v13;
-  uint32_t *v14;
-  int v15;
-  unsigned int v16;
-  int v17;
-  size_t v18;
-  unsigned int v19;
-  char *v20;
-  char *v21;
-  int v22;
-  void *v23;
-  void *v24;
-  uint32_t *v25;
-  uint32_t *v26;
-  uint32_t *v27;
-  char *v28;
-  char *v29;
-  uint32_t *v30;
-  unsigned int v31;
-  char *v32;
-  char *v33;
-  unsigned int v34;
-  size_t v35;
-  size_t v36;
-  char *v37;
-  unsigned int v38;
-  uint8_t v39;
-  uint32_t *v40;
-  int v41;
-  uint32_t v42[4];
-  uint32_t v43[4];
-  uint32_t v44[4];
-  uint32_t v45[4];
-  alignas(4) uint32_t v46[16];
+    vip_crm_detail::G4IntVectorRaw &vec = vip_crm_detail::Layout(self).m_selectedDailyBonusIds;
+    if (static_cast<size_t>(slotIndex + 1) > vec.Size())
+        VipCrmManager_ResizeIntVector(reinterpret_cast<uint32_t *>(&vec), static_cast<size_t>(slotIndex + 1));
+    vec.begin[slotIndex] = itemId;
+    return itemId;
+}
 
-  (new (((void *)(uintptr_t)((int)(uintptr_t)(v46)))) FileStream(((const char *)(uintptr_t)(*(char **)(a1 + 12))), static_cast<int>(178)));
-  v39 = 0;
-  if ( (uint8_t)((const FileStream *)(uintptr_t)(v46))->IsValid() != 0 )
-  {
-    sub_C21360(v42, v46, 0);
-    sub_6E4630(a1, v42);
-    v43[1] = 0;
-    v2 = *(uint32_t *)(a1 + 344);
-    v43[0] = (uint32_t)(uintptr_t)(&off_2058880);
-    if ( byte_20D12E0 == 0 )
+// Binary VA: 0xc08110
+int32_t VipCrmManager_GetSecondsSinceDailyReset(const VipCrmManager *self)
+{
+    const int timeMgrAddr = vip_crm_detail::GetServerTimeManagerAddr();
+    if (static_cast<uint8_t>(sub_A41690(timeMgrAddr)) == 0)
+        return -1;
+    return sub_A41350(vip_crm_detail::GetServerTimeManagerAddr())
+         - vip_crm_detail::Layout(self).m_dailyResetTimestamp;
+}
+
+// Binary VA: 0xc08240
+int32_t VipCrmManager_LoadDailyBonusSave(VipCrmManager *self)
+{
+    using namespace vip_crm_detail;
+    VipCrmManagerData &data = Layout(self);
+    const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(self));
+
+    alignas(8) uint8_t fileStreamBuf[76];
+    auto *fileStream = new (fileStreamBuf) FileStream(data.m_saveFile.m_data, 129);
+
+    bool loadedOk = false;
+    if (fileStream->IsValid())
     {
-      v22 = v2;
-      v9 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D12E0);
-      v2 = v22;
-      if ( v9 != 0 )
-      {
-        sub_A3F880(&dword_20D1300);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D12E0);
-        __cxa_atexit((void (*)(void *))sub_A731A0, &dword_20D1300, &unk_20D1280);
-        v2 = v22;
-      }
-    }
-    v3 = nullptr;
-    if ( byte_20D1304 == 0 )
-      v3 = (int *)(&dword_20D1300);
-    v43[3] = sub_A409A0(v3, v2);
-    sub_6E4640(a1, v43);
-    if ( (unsigned int)(*(uint32_t *)(a1 + 208) - *(uint32_t *)(a1 + 204)) <= 0xF )
-      sub_C08C40(a1, 0);
-    v40 = *(uint32_t **)(a1 + 204);
-    v4 = (uint32_t *)opNew(4u);
-    v5 = v4;
-    if ( v4 != nullptr )
-    {
-      *v4 = *v40;
-      v6 = *(uint32_t *)(a1 + 204);
-      v7 = (int)(uintptr_t)(v4 + 1);
-    }
-    else
-    {
-      v6 = *(uint32_t *)(a1 + 204);
-      v7 = 4;
-    }
-    v8 = (uint32_t *)(v6 + 4);
-    v31 = (v7 - (int)(uintptr_t)(v5)) >> 2;
-    if ( v31 != 0 )
-    {
-      v36 = 0xFFFFFFFC;
-      v10 = 2 * v31;
-      if ( v31 > 2 * v31 || v10 > 0x3FFFFFFF )
-        goto LABEL_16;
-      if ( v10 == 0 )
-      {
-        v36 = 0;
-        v21 = nullptr;
-LABEL_17:
-        v33 = &v21[4 * v31];
-        if ( v33 != nullptr )
-          *(uint32_t *)v33 = *v8;
-        if ( v31 != 0 )
+        uint32_t dataStreamBuf[4];
+        sub_C21360(
+            static_cast<int>(reinterpret_cast<uintptr_t>(dataStreamBuf)),
+            static_cast<int>(reinterpret_cast<uintptr_t>(fileStream)),
+            0);
+        sub_6E4630(selfAddr, static_cast<int>(reinterpret_cast<uintptr_t>(dataStreamBuf)));
+
+        if (fileStream->Size() > 0)
         {
-          v24 = v5;
-          memmove(v21, v5, 4 * v31);
-          v5 = v24;
+            PersistenceRecordHeader hdr{};
+            hdr.vtable = &off_2058860;
+            PersistenceIntRecord rec{};
+
+            bool ok = true;
+            while (sub_6E46B0(selfAddr, static_cast<int>(reinterpret_cast<uintptr_t>(&hdr))))
+            {
+                if (hdr.tag == kSaveTagEndOfFile)
+                {
+                    ok = true;
+                    break;
+                }
+
+                if (hdr.tag == kSaveTagResetTimestamp)
+                {
+                    rec.vtable = &off_2058880;
+                    ok = sub_6E4750(selfAddr, static_cast<int>(reinterpret_cast<uintptr_t>(&rec)));
+                    if (ok && data.m_dailyResetTimestamp == -1)
+                        data.m_dailyResetTimestamp = sub_A40990(GetServerTimeManagerAddr(), rec.value);
+                    rec.vtable = &off_2058860;
+                    if (!ok)
+                        break;
+                }
+                else if (hdr.tag >= kSaveTagBonusItemBase && hdr.tag < kSaveTagBonusItemBase + kVipTierCount)
+                {
+                    rec.vtable = &off_2058880;
+                    ok = sub_6E4750(selfAddr, static_cast<int>(reinterpret_cast<uintptr_t>(&rec)));
+                    if (ok)
+                    {
+                        const size_t slotIdx = static_cast<size_t>(hdr.tag - kSaveTagBonusItemBase);
+                        if (data.m_selectedDailyBonusIds.Size() <= slotIdx)
+                        {
+                            VipCrmManager_ResizeIntVector(
+                                reinterpret_cast<uint32_t *>(&data.m_selectedDailyBonusIds),
+                                slotIdx + 1u);
+                        }
+                        data.m_selectedDailyBonusIds.begin[slotIdx] = rec.value;
+                    }
+                    rec.vtable = &off_2058860;
+                    if (!ok)
+                        break;
+                }
+            }
+            loadedOk = ok;
         }
-        v11 = v33 + 4;
-        if ( v5 != nullptr )
+
+        sub_6E4630(selfAddr, 0);
+        fileStream->Close();
+        data.m_isSaveLoaded = 1;
+        dataStreamBuf[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_206B7E8));
+    }
+
+    fileStream->~FileStream();
+    return loadedOk ? 1 : 0;
+}
+
+// Binary VA: 0xc08660
+int32_t VipCrmManager_SaveDailyBonusSave(VipCrmManager *self)
+{
+    using namespace vip_crm_detail;
+    VipCrmManagerData &data = Layout(self);
+    const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(self));
+
+    alignas(8) uint8_t fileStreamBuf[64];
+    auto *fileStream = new (fileStreamBuf) FileStream(data.m_saveFile.m_data, 178);
+
+    bool savedOk = false;
+    if (fileStream->IsValid())
+    {
+        uint32_t dataStreamBuf[4];
+        sub_C21360(
+            static_cast<int>(reinterpret_cast<uintptr_t>(dataStreamBuf)),
+            static_cast<int>(reinterpret_cast<uintptr_t>(fileStream)),
+            0);
+        sub_6E4630(selfAddr, static_cast<int>(reinterpret_cast<uintptr_t>(dataStreamBuf)));
+
+        PersistenceIntRecord tsRec{};
+        tsRec.vtable = &off_2058880;
+        tsRec.tag = kSaveTagResetTimestamp;
+        tsRec.value = sub_A409A0(GetServerTimeManagerAddr(), data.m_dailyResetTimestamp);
+        sub_6E4640(selfAddr, static_cast<int>(reinterpret_cast<uintptr_t>(&tsRec)));
+
+        if (data.m_selectedDailyBonusIds.Size() < static_cast<size_t>(kVipTierCount))
+            VipCrmManager_RefreshDailyBonusItems(self, false);
+
+        int32_t bonusIds[kVipTierCount];
+        for (int i = 0; i < kVipTierCount; ++i)
+            bonusIds[i] = data.m_selectedDailyBonusIds.begin[i];
+
+        PersistenceIntRecord itemRec{};
+        itemRec.vtable = &off_2058880;
+        for (int i = 0; i < kVipTierCount; ++i)
         {
-          opDelete(v5);
-          v11 = v33 + 4;
+            itemRec.tag = kSaveTagBonusItemBase + i;
+            itemRec.value = bonusIds[i];
+            sub_6E4640(selfAddr, static_cast<int>(reinterpret_cast<uintptr_t>(&itemRec)));
         }
-        v12 = &v21[v36] == v11;
-        v37 = &v21[v36];
-        v41 = *(uint32_t *)(a1 + 204);
-        if ( !v12 )
+        itemRec.vtable = &off_2058860;
+
+        PersistenceIntRecord eofRec{};
+        eofRec.vtable = &off_2058880;
+        eofRec.tag = kSaveTagEndOfFile;
+        sub_6E4640(selfAddr, static_cast<int>(reinterpret_cast<uintptr_t>(&eofRec)));
+
+        sub_6E4630(selfAddr, 0);
+        fileStream->Close();
+        eofRec.vtable = &off_2058860;
+        tsRec.vtable = &off_2058860;
+        dataStreamBuf[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_206B7E8));
+        savedOk = true;
+    }
+
+    fileStream->~FileStream();
+    return savedOk ? 1 : 0;
+}
+
+// Binary VA: 0xc08c40
+int32_t VipCrmManager_RefreshDailyBonusItems(VipCrmManager *self, bool forceRefresh)
+{
+    using namespace vip_crm_detail;
+    VipCrmManagerData &data = Layout(self);
+
+    const int32_t loaded = VipCrmManager_LoadDailyBonusSave(self);
+    const int32_t elapsedSec = VipCrmManager_GetSecondsSinceDailyReset(self);
+
+    if (static_cast<uint8_t>(loaded) == 0 && elapsedSec <= 0 && !forceRefresh)
+        return loaded;
+
+    data.m_selectedDailyBonusIds.end = data.m_selectedDailyBonusIds.begin;
+    for (int tier = 0; tier < kVipTierCount; ++tier)
+    {
+        const G4IntVectorRaw &pool = data.m_bonusItemIds[tier];
+        const int32_t poolSize = static_cast<int32_t>(pool.Size());
+        if (poolSize != 0)
         {
-          if ( v11 != nullptr )
-          {
-            *((uint32_t *)v33 + 1) = *(uint32_t *)(v41 + 8);
-            v41 = *(uint32_t *)(a1 + 204);
-          }
-          v13 = v33 + 8;
-          goto LABEL_27;
+            const int32_t chosenIdx = sub_A45060(0, poolSize - 1);
+            PushBackInt(&data.m_selectedDailyBonusIds, pool.begin[chosenIdx]);
         }
-        v38 = (v11 - v21) >> 2;
-        if ( v38 != 0 )
+    }
+
+    return VipCrmManager_SaveDailyBonusSave(self);
+}
+
+// Binary VA: 0xc09440
+int32_t VipCrmManager_AdvanceDailyResetAndRefresh(VipCrmManager *self)
+{
+    using namespace vip_crm_detail;
+    Layout(self).m_dailyResetTimestamp = sub_A41350(GetServerTimeManagerAddr()) + kSecondsPerDay;
+    return VipCrmManager_RefreshDailyBonusItems(self, true);
+}
+
+// Binary VA: 0xc09510 (explicit sret std::vector<int>* in r0)
+uint32_t *VipCrmManager_GetDailyBonusItemsUpToLevel(
+    uint32_t *outVecRaw,
+    VipCrmManager *self,
+    uint32_t maxLevel)
+{
+    using namespace vip_crm_detail;
+    VipCrmManagerData &data = Layout(self);
+
+    if (static_cast<int32_t>(maxLevel + 1u) > static_cast<int32_t>(data.m_selectedDailyBonusIds.Size()))
+        VipCrmManager_RefreshDailyBonusItems(self, false);
+
+    auto *outVec = reinterpret_cast<G4IntVectorRaw *>(outVecRaw);
+    *outVec = { nullptr, nullptr, nullptr };
+    for (uint32_t i = 0; i <= maxLevel; ++i)
+        PushBackInt(outVec, data.m_selectedDailyBonusIds.begin[i]);
+
+    return outVecRaw;
+}
+
+// Binary VA: 0xc096f0 (explicit sret G4CowStringRaw* in r0)
+G4CowStringRaw *VipCrmManager_GetActivationItem(G4CowStringRaw *out, const VipCrmManager *self)
+{
+    vip_crm_detail::CowCopyConstruct(out, &vip_crm_detail::Layout(self).m_activationItem);
+    return out;
+}
+
+// Binary VA: 0xc09730
+int32_t VipCrmManager_GetSkillPointsReward(const VipCrmManager *self, int32_t level)
+{
+    return static_cast<int32_t>(vip_crm_detail::Layout(self).m_levelSkillPointsReward[level]);
+}
+
+// Binary VA: 0xc09a90 (migrated from g4r_c09a90)
+int32_t VipCrmManager_GetMissionVipPoints(VipCrmManager *self, int32_t missionId, int32_t starCount)
+{
+    using namespace vip_crm_detail;
+    VipCrmManagerData &data = Layout(self);
+
+    int32_t basePoints = 0;
+    {
+        G4CowStringRaw missionName;
+        sub_6342F0(
+            static_cast<int>(reinterpret_cast<uintptr_t>(&missionName)),
+            GetMissionManagerAddr(),
+            missionId);
+        const StrMissionInfoNode *node = FindMissionInfoNode(data.m_perMissionInfoMap, missionName);
+        if (node != nullptr)
+            basePoints = node->info.points;
+        CowDestroy(&missionName);
+    }
+
+    int32_t starBonus = kDefaultMissionStarBonus;
+    {
+        G4CowStringRaw missionName;
+        sub_6342F0(
+            static_cast<int>(reinterpret_cast<uintptr_t>(&missionName)),
+            GetMissionManagerAddr(),
+            missionId);
+        const StrMissionInfoNode *node = FindMissionInfoNode(data.m_perMissionInfoMap, missionName);
+        if (node != nullptr)
+            starBonus = node->info.starBonus;
+        CowDestroy(&missionName);
+    }
+
+    return basePoints + starCount * starBonus;
+}
+
+// Binary VA: 0xc09dc0
+void VipCrmManager_ParseTierMultipliersIfPresent(
+    const VipCrmManager * /*self*/,
+    Json::Value::Self *rootJson,
+    std::map<int, int> *outMap,
+    const G4CowStringRaw *keyStr)
+{
+    if (!Json::Value::isMember(rootJson, reinterpret_cast<const char **>(const_cast<G4CowStringRaw *>(keyStr))))
+        return;
+    VipCrmManager_ParseTierMultipliers(rootJson, outMap, keyStr);
+}
+
+// Binary VA: 0xc09f40
+void VipCrmManager_ParseTierMultipliers(
+    Json::Value::Self *rootJson,
+    std::map<int, int> *outMap,
+    const G4CowStringRaw *keyStr)
+{
+    using namespace vip_crm_detail;
+    ScopedJsonValue tierObj(JsonIndexMutStr(rootJson, const_cast<G4CowStringRaw *>(keyStr)));
+    if (Json::Value::isObject(tierObj.Ptr()) != 0
+        && Json::Value::isMember(tierObj.Ptr(), "bronze")
+        && Json::Value::isMember(tierObj.Ptr(), "silver")
+        && Json::Value::isMember(tierObj.Ptr(), "gold"))
+    {
+        int tierKey = 1;
+        *g4_std::map_int_int_f837c9::opIndex(outMap, &tierKey) =
+            static_cast<uint32_t>(Json::Value::asInt(JsonIndexMut(tierObj.Ptr(), "bronze")));
+        tierKey = 2;
+        *g4_std::map_int_int_f837c9::opIndex(outMap, &tierKey) =
+            static_cast<uint32_t>(Json::Value::asInt(JsonIndexMut(tierObj.Ptr(), "silver")));
+        tierKey = 3;
+        *g4_std::map_int_int_f837c9::opIndex(outMap, &tierKey) =
+            static_cast<uint32_t>(Json::Value::asInt(JsonIndexMut(tierObj.Ptr(), "gold")));
+    }
+}
+
+// Binary VA: 0xc0a2a0 (migrated from g4r_c0a2a0)
+void VipCrmManager_ParseVipJsonConfig(VipCrmManager *self, Json::Value::Self *vipJson)
+{
+    using namespace vip_crm_detail;
+    VipCrmManagerData &data = Layout(self);
+
+    // 1. Parse vip_levels_table (thresholds, skill point rewards, and bonus item name pools).
+    if (Json::Value::isMember(vipJson, "vip_levels_table"))
+    {
+        ScopedJsonValue levelsTable(JsonIndexConst(vipJson, "vip_levels_table"));
+        alignas(8) uint8_t iterBuf[8];
+        alignas(8) uint8_t endBuf[8];
+        Json::Value::begin_ea11a30e0(
+            reinterpret_cast<Json::Value::Self *>(iterBuf),
+            reinterpret_cast<uint8_t *>(levelsTable.Ptr()));
+
+        for (int tierIdx = 0; ; ++tierIdx)
         {
-          v35 = 0xFFFFFFFC;
-          v19 = 2 * v38;
-          if ( v38 > 2 * v38 || v19 > 0x3FFFFFFF )
-            goto LABEL_47;
-          if ( v19 == 0 )
-          {
-            v35 = 0;
-            v20 = nullptr;
-            goto LABEL_48;
-          }
+            Json::Value::end_ea11a3150(
+                reinterpret_cast<Json::Value::Self *>(endBuf),
+                static_cast<int>(reinterpret_cast<uintptr_t>(levelsTable.Ptr())));
+            if (Json::ValueIteratorBase::isEqual(
+                    reinterpret_cast<Json::ValueIteratorBase::Self *>(iterBuf),
+                    reinterpret_cast<const Json::ValueIteratorBase::Self *>(endBuf)) != 0)
+            {
+                break;
+            }
+
+            auto *tierEntry = reinterpret_cast<Json::Value::Self *>(
+                static_cast<uintptr_t>(Json::ValueIteratorBase::deref(
+                    reinterpret_cast<Json::ValueIteratorBase::Self *>(iterBuf))));
+
+            G4CowStringRaw levelKeyStr;
+            JsonAsString(&levelKeyStr, JsonIndexConst(tierEntry, "vip_level_key"));
+
+            data.m_levelPointThresholds[tierIdx] =
+                static_cast<uint32_t>(Json::Value::asUInt(JsonIndexConst(tierEntry, "vip_level_value")));
+            data.m_levelSkillPointsReward[tierIdx] =
+                static_cast<uint32_t>(Json::Value::asUInt(JsonIndexConst(tierEntry, "vip_level_skill_points_reward")));
+
+            if (Json::Value::isMember(tierEntry, "vip_bonus_items"))
+            {
+                G4StringVectorRaw &bonusNames = data.m_bonusItemNames[tierIdx];
+                for (G4CowStringRaw *it = bonusNames.begin; it != bonusNames.end; ++it)
+                    CowDestroy(it);
+                bonusNames.end = bonusNames.begin;
+
+                Json::Value::Self *bonusArr = JsonIndexConst(tierEntry, "vip_bonus_items");
+                alignas(8) uint8_t constBeginBuf[8];
+                alignas(8) uint8_t itemIterBuf[8];
+                alignas(8) uint8_t itemEndBuf[8];
+                Json::Value::begin(
+                    reinterpret_cast<Json::Value::Self *>(constBeginBuf),
+                    reinterpret_cast<uint8_t *>(bonusArr));
+                Json::ValueIterator::Construct(
+                    reinterpret_cast<Json::ValueIterator::Self *>(itemIterBuf),
+                    reinterpret_cast<const Json::ValueConstIterator::Self *>(constBeginBuf));
+
+                for (;;)
+                {
+                    Json::Value::Self *bonusArrEnd = JsonIndexConst(tierEntry, "vip_bonus_items");
+                    Json::Value::end(
+                        reinterpret_cast<Json::Value::Self *>(itemEndBuf),
+                        static_cast<int>(reinterpret_cast<uintptr_t>(bonusArrEnd)));
+                    if (Json::ValueIteratorBase::isEqual(
+                            reinterpret_cast<Json::ValueIteratorBase::Self *>(itemIterBuf),
+                            reinterpret_cast<const Json::ValueIteratorBase::Self *>(itemEndBuf)) != 0)
+                    {
+                        break;
+                    }
+
+                    auto *itemVal = reinterpret_cast<Json::Value::Self *>(
+                        static_cast<uintptr_t>(Json::ValueIteratorBase::deref(
+                            reinterpret_cast<Json::ValueIteratorBase::Self *>(itemIterBuf))));
+                    G4CowStringRaw itemStr;
+                    JsonAsString(&itemStr, itemVal);
+                    PushBackString(&bonusNames, itemStr);
+                    CowDestroy(&itemStr);
+
+                    Json::ValueIteratorBase::increment(
+                        reinterpret_cast<Json::ValueIteratorBase::Self *>(itemIterBuf));
+                }
+            }
+
+            CowDestroy(&levelKeyStr);
+            Json::ValueIteratorBase::increment(
+                reinterpret_cast<Json::ValueIteratorBase::Self *>(iterBuf));
+        }
+    }
+
+    // 2. Parse vip_iaps_points (IAP product ID -> VIP points & VIP subscription days).
+    if (Json::Value::isMember(vipJson, "vip_iaps_points"))
+    {
+        ClearStrUIntMap(&data.m_iapPointsMap);
+        ClearStrUIntMap(&data.m_iapTimeDaysMap);
+
+        ScopedJsonValue iapsTable(JsonIndexConst(vipJson, "vip_iaps_points"));
+        alignas(8) uint8_t iterBuf[8];
+        alignas(8) uint8_t endBuf[8];
+        Json::Value::begin_ea11a30e0(
+            reinterpret_cast<Json::Value::Self *>(iterBuf),
+            reinterpret_cast<uint8_t *>(iapsTable.Ptr()));
+
+        for (;;)
+        {
+            Json::Value::end_ea11a3150(
+                reinterpret_cast<Json::Value::Self *>(endBuf),
+                static_cast<int>(reinterpret_cast<uintptr_t>(iapsTable.Ptr())));
+            if (Json::ValueIteratorBase::isEqual(
+                    reinterpret_cast<Json::ValueIteratorBase::Self *>(iterBuf),
+                    reinterpret_cast<const Json::ValueIteratorBase::Self *>(endBuf)) != 0)
+            {
+                break;
+            }
+
+            auto *iapEntry = reinterpret_cast<Json::Value::Self *>(
+                static_cast<uintptr_t>(Json::ValueIteratorBase::deref(
+                    reinterpret_cast<Json::ValueIteratorBase::Self *>(iterBuf))));
+
+            G4CowStringRaw rawKey;
+            G4CowStringRaw normalizedKey;
+            JsonAsString(&rawKey, JsonIndexConst(iapEntry, "vip_iap_key"));
+            sub_784990(
+                static_cast<int>(reinterpret_cast<uintptr_t>(&normalizedKey)),
+                reinterpret_cast<uint32_t *>(&rawKey));
+            CowDestroy(&rawKey);
+
+            const uint32_t iapPoints =
+                static_cast<uint32_t>(Json::Value::asUInt(JsonIndexConst(iapEntry, "vip_iap_value")));
+            InsertUniqueStrUInt(&data.m_iapPointsMap, normalizedKey, iapPoints);
+
+            if (Json::Value::isMember(iapEntry, "vip_time_days"))
+            {
+                const uint32_t iapDays =
+                    static_cast<uint32_t>(Json::Value::asUInt(JsonIndexConst(iapEntry, "vip_time_days")));
+                InsertUniqueStrUInt(&data.m_iapTimeDaysMap, normalizedKey, iapDays);
+            }
+
+            CowDestroy(&normalizedKey);
+            Json::ValueIteratorBase::increment(
+                reinterpret_cast<Json::ValueIteratorBase::Self *>(iterBuf));
+        }
+    }
+
+    // 3. Parse scalar VIP point settings & activation item name.
+    if (Json::Value::isMember(vipJson, "vip_mission_points"))
+    {
+        ScopedJsonValue val(JsonIndexConst(vipJson, "vip_mission_points"));
+        data.m_missionPoints = static_cast<uint32_t>(Json::Value::asUInt(val.Ptr()));
+    }
+    if (Json::Value::isMember(vipJson, "vip_bonus_points"))
+    {
+        ScopedJsonValue val(JsonIndexConst(vipJson, "vip_bonus_points"));
+        data.m_dailyBonusPoints = static_cast<uint32_t>(Json::Value::asUInt(val.Ptr()));
+    }
+    if (Json::Value::isMember(vipJson, "vip_activation_item"))
+    {
+        ScopedJsonValue val(JsonIndexConst(vipJson, "vip_activation_item"));
+        G4CowStringRaw rawItem;
+        G4CowStringRaw normalizedItem;
+        JsonAsString(&rawItem, val.Ptr());
+        sub_784990(
+            static_cast<int>(reinterpret_cast<uintptr_t>(&normalizedItem)),
+            reinterpret_cast<uint32_t *>(&rawItem));
+        CowAssign(&data.m_activationItem, &normalizedItem);
+        CowDestroy(&normalizedItem);
+        CowDestroy(&rawItem);
+    }
+
+    // 4. Resolve each tier's bonus item names into numeric item IDs.
+    for (int tier = 0; tier < kVipTierCount; ++tier)
+    {
+        G4IntVectorRaw &ids = data.m_bonusItemIds[tier];
+        ids.end = ids.begin;
+
+        const G4StringVectorRaw &names = data.m_bonusItemNames[tier];
+        for (G4CowStringRaw *it = names.begin; it != names.end; ++it)
+        {
+            int32_t itemId = 0;
+            if (g4_std::string::compare(static_cast<int>(reinterpret_cast<uintptr_t>(it)), "Key") == 0)
+            {
+                itemId = kBonusItemIdKey;
+            }
+            else if (g4_std::string::compare(static_cast<int>(reinterpret_cast<uintptr_t>(it)), "Cash") == 0)
+            {
+                itemId = kBonusItemIdCash;
+            }
+            else if (g4_std::string::compare(static_cast<int>(reinterpret_cast<uintptr_t>(it)), "Ammo") == 0)
+            {
+                itemId = kBonusItemIdAmmo;
+            }
+            else
+            {
+                itemId = sub_5B8B10(GetInventoryManagerAddr(), reinterpret_cast<const void **>(it));
+            }
+            PushBackInt(&ids, itemId);
+        }
+    }
+
+    // 5. Parse per_mission_values (mission name -> {points, star_bonus}).
+    if (Json::Value::isMember(vipJson, "per_mission_values"))
+    {
+        ClearMissionInfoMap(&data.m_perMissionInfoMap);
+
+        ScopedJsonValue missionsObj(JsonIndexConst(vipJson, "per_mission_values"));
+        if (Json::Value::isObject(missionsObj.Ptr()) != 0)
+        {
+            G4StringVectorRaw memberNames = { nullptr, nullptr, nullptr };
+            Json::Value::getMemberNames(
+                0,
+                reinterpret_cast<Json::Value::Self *>(&memberNames),
+                reinterpret_cast<uint8_t *>(missionsObj.Ptr()));
+
+            for (G4CowStringRaw *nameIt = memberNames.begin; nameIt != memberNames.end; ++nameIt)
+            {
+                ScopedJsonValue missionCfg(JsonIndexMutStr(missionsObj.Ptr(), nameIt));
+                if (Json::Value::isObject(missionCfg.Ptr()) != 0)
+                {
+                    auto *info = reinterpret_cast<MissionInfo *>(static_cast<uintptr_t>(
+                        g4_std::map_string_VIPSettingStorage_5b10c4::opIndex(
+                            reinterpret_cast<uint32_t *>(&data.m_perMissionInfoMap),
+                            reinterpret_cast<const void **>(nameIt))));
+                    info->points = Json::Value::isMember(missionCfg.Ptr(), "points")
+                                       ? Json::Value::asInt(JsonIndexMut(missionCfg.Ptr(), "points"))
+                                       : 0;
+                    info->starBonus = Json::Value::isMember(missionCfg.Ptr(), "star_bonus")
+                                          ? Json::Value::asInt(JsonIndexMut(missionCfg.Ptr(), "star_bonus"))
+                                          : 0;
+                }
+            }
+
+            g4_std::vector_string_86c307::Destroy(
+                reinterpret_cast<std::vector<std::string> *>(&memberNames));
+        }
+    }
+
+    // 6. Parse multipliers_for_vip_level (per_mission, daily, iap, missionRespectPercent).
+    if (Json::Value::isMember(vipJson, "multipliers_for_vip_level"))
+    {
+        ClearIntMap(&data.m_perMissionMultiplierMap);
+        ClearIntMap(&data.m_dailyMultiplierMap);
+        ClearIntMap(&data.m_iapMultiplierMap);
+        ClearIntMap(&data.m_missionRespectPercentMap);
+
+        ScopedJsonValue multObj(JsonIndexConst(vipJson, "multipliers_for_vip_level"));
+        if (Json::Value::isObject(multObj.Ptr()) != 0)
+        {
+            const struct {
+                const char                  *key;
+                vip_crm_detail::G4RbTreeRaw *targetMap;
+            } kMultiplierTables[] = {
+                { "per_mission",           &data.m_perMissionMultiplierMap  },
+                { "daily",                 &data.m_dailyMultiplierMap       },
+                { "iap",                   &data.m_iapMultiplierMap         },
+                { "missionRespectPercent", &data.m_missionRespectPercentMap },
+            };
+
+            for (const auto &entry : kMultiplierTables)
+            {
+                G4CowStringRaw keyStr;
+                CowConstructFromCStr(&keyStr, entry.key);
+                ScopedJsonValue copyObj(multObj.Ptr());
+                if (Json::Value::isMember(copyObj.Ptr(), reinterpret_cast<const char **>(&keyStr)))
+                {
+                    VipCrmManager_ParseTierMultipliers(
+                        copyObj.Ptr(),
+                        reinterpret_cast<std::map<int, int> *>(entry.targetMap),
+                        &keyStr);
+                }
+                CowDestroy(&keyStr);
+            }
+        }
+    }
+}
+
+// Binary VA: 0xc0b5a0
+void VipCrmManager_ApplyOnlineCrmConfig(VipCrmManager *self)
+{
+    using namespace vip_crm_detail;
+
+    gaia::CrmManager::Self *unusedSelf = nullptr;
+    auto *crmInstance = reinterpret_cast<gaia::CrmManager::Self *>(
+        gaia::CrmManager::GetInstance(unusedSelf));
+    auto *gameValues = reinterpret_cast<Json::Value::Self *>(
+        gaia::CrmManager::GetGameSpecificValues(crmInstance));
+
+    if (static_cast<uint8_t>(Json::Value::isNull(gameValues)) != 0)
+        return;
+
+    G4StringVectorRaw memberNames = { nullptr, nullptr, nullptr };
+    Json::Value::getMemberNames(
+        0,
+        reinterpret_cast<Json::Value::Self *>(&memberNames),
+        reinterpret_cast<uint8_t *>(gameValues));
+
+    for (G4CowStringRaw *it = memberNames.begin; it != memberNames.end; ++it)
+    {
+        if (g4_std::string::compare(static_cast<int>(reinterpret_cast<uintptr_t>(it)), "Vip") == 0)
+        {
+            const auto *vipNode = reinterpret_cast<const Json::Value::Self *>(
+                Json::Value::opIndex(gameValues, reinterpret_cast<const char **>(it)));
+            ScopedJsonValue vipVal(vipNode);
+            VipCrmManager_ParseVipJsonConfig(self, vipVal.Ptr());
+
+            if (sub_8F0680() != 0)
+            {
+                ScopedVipPlayerStatus vipStatus;
+                VipPlayerStatus_SyncVipLevelFromPoints(vipStatus.ptr, true);
+            }
+            break;
+        }
+    }
+
+    for (G4CowStringRaw *it = memberNames.begin; it != memberNames.end; ++it)
+        CowDestroy(it);
+    if (memberNames.begin != nullptr)
+        opDelete(memberNames.begin);
+}
+
+// Binary VA: 0xc0b740
+void VipCrmManager_LoadConfigFromFile(VipCrmManager *self)
+{
+    using namespace vip_crm_detail;
+    VipCrmManagerData &data = Layout(self);
+
+    ScopedJsonValue rootJson;
+
+    uint32_t fileStream[13];
+    glf::FileStreamImpl::Construct(
+        reinterpret_cast<glf::IOStream::Self *>(fileStream),
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(data.m_configFile.m_data)),
+        1);
+    fileStream[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2048D28));
+
+    uint8_t pathScratch[4];
+    char *pathCStr = reinterpret_cast<char *>(
+        glf::FileStreamImpl::GetPath(fileStream, reinterpret_cast<char *>(&pathScratch[1])));
+    G4CowStringRaw pathStr;
+    CowConstructFromCStr(&pathStr, pathCStr);
+
+    const size_t fileSize = glf::FileStreamImpl::GetSize(reinterpret_cast<glf::FileStreamImpl::Self *>(fileStream));
+    void *rawBuf = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBC30(fileSize, 1)));
+    glf::FileStreamImpl::Read(reinterpret_cast<glf::FileStreamImpl::Self *>(fileStream), rawBuf, fileSize);
+    glf::FileStreamImpl::Close(reinterpret_cast<glf::FileStreamImpl::Self *>(fileStream));
+
+    {
+        ScopedJsonReader reader;
+        char *textBuf = reinterpret_cast<char *>(static_cast<uintptr_t>(sub_4EBC30(fileSize + 1u, 1)));
+        std::memcpy(textBuf, rawBuf, fileSize);
+        textBuf[fileSize] = '\0';
+        Json::Reader::parse(reader.Ptr(), textBuf, textBuf + fileSize, rootJson.Ptr(), true);
+
+        G4StringVectorRaw memberNames = { nullptr, nullptr, nullptr };
+        Json::Value::getMemberNames(
+            0,
+            reinterpret_cast<Json::Value::Self *>(&memberNames),
+            reinterpret_cast<uint8_t *>(rootJson.Ptr()));
+
+        for (G4CowStringRaw *it = memberNames.begin; it != memberNames.end; ++it)
+        {
+            if (g4_std::string::compare(static_cast<int>(reinterpret_cast<uintptr_t>(it)), "Vip") == 0)
+            {
+                const auto *vipNode = reinterpret_cast<const Json::Value::Self *>(
+                    Json::Value::opIndex(rootJson.Ptr(), reinterpret_cast<const char **>(it)));
+                ScopedJsonValue vipVal(vipNode);
+                VipCrmManager_ParseVipJsonConfig(self, vipVal.Ptr());
+                break;
+            }
+        }
+
+        if (textBuf != nullptr)
+            opDeleteArray(textBuf);
+        if (rawBuf != nullptr)
+            opDeleteArray(rawBuf);
+
+        for (G4CowStringRaw *it = memberNames.begin; it != memberNames.end; ++it)
+            CowDestroy(it);
+        if (memberNames.begin != nullptr)
+            opDelete(memberNames.begin);
+    }
+
+    CowDestroy(&pathStr);
+    fileStream[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2048D28));
+    glf::FileStreamImpl::Destroy(reinterpret_cast<glf::FileStreamImpl::Self *>(fileStream));
+}
+
+// Binary VA: 0xc0be20
+// Original: std::map<std::string,VIPSettingStorage::MissionInfo>::operator[]
+int g4_std::map_string_VIPSettingStorage_5b10c4::opIndex(uint32_t *selfRaw, const void **keyRaw)
+{
+    using namespace vip_crm_detail;
+    auto *tree = reinterpret_cast<vip_crm_detail::G4RbTreeRaw *>(selfRaw);
+    const auto *key = reinterpret_cast<const G4CowStringRaw *>(keyRaw);
+
+    const StrMissionInfoNode *existing = FindMissionInfoNode(*tree, *key);
+    if (existing != nullptr)
+        return static_cast<int>(reinterpret_cast<uintptr_t>(&existing->info));
+
+    const MissionInfo zeroInfo{ 0, 0 };
+    StrMissionInfoNode *inserted = InsertUniqueStrMissionInfo(tree, *key, zeroInfo, nullptr);
+    return static_cast<int>(reinterpret_cast<uintptr_t>(&inserted->info));
+}
+
+// Binary VA: 0xc0c240
+// Original: std::map<int,int>::operator[]
+uint32_t *g4_std::map_int_int_f837c9::opIndex(std::map<int, int> *self, int *keyPtr)
+{
+    using namespace vip_crm_detail;
+    auto *tree = reinterpret_cast<vip_crm_detail::G4RbTreeRaw *>(self);
+    const int32_t key = *keyPtr;
+
+    RbNodeBase *cur = tree->header.parent;
+    RbNodeBase *candidate = &tree->header;
+    while (cur != nullptr)
+    {
+        if (reinterpret_cast<const IntIntNode *>(cur)->key >= key)
+        {
+            candidate = cur;
+            cur = cur->left;
         }
         else
         {
-          v19 = 1;
+            cur = cur->right;
         }
-        v35 = 4 * v19;
-LABEL_47:
-        v20 = (char *)opNew(v35);
-LABEL_48:
-        v32 = &v20[4 * v38];
-        if ( v32 != nullptr )
-          *(uint32_t *)v32 = *(uint32_t *)(v41 + 8);
-        if ( v38 != 0 )
-        {
-          v28 = v20;
-          memmove(v20, v21, 4 * v38);
-          v20 = v28;
-        }
-        v13 = v32 + 4;
-        if ( v21 != nullptr )
-        {
-          v29 = v20;
-          opDelete(v21);
-          v13 = v32 + 4;
-          v20 = v29;
-        }
-        v21 = v20;
-        v37 = &v20[v35];
-        v41 = *(uint32_t *)(a1 + 204);
-LABEL_27:
-        if ( v13 != v37 )
-        {
-          if ( v13 != nullptr )
-            *(uint32_t *)v13 = *(uint32_t *)(v41 + 12);
-          v14 = (uint32_t *)(v21);
-LABEL_31:
-          v44[1] = 1;
-          v44[0] = (uint32_t)(uintptr_t)(&off_2058880);
-          v44[3] = *v14;
-          v25 = v14;
-          sub_6E4640(a1, v44);
-          v44[1] = 2;
-          v44[3] = v25[1];
-          sub_6E4640(a1, v44);
-          v44[1] = 3;
-          v44[3] = v25[2];
-          sub_6E4640(a1, v44);
-          v44[1] = 4;
-          v44[3] = v25[3];
-          sub_6E4640(a1, v44);
-          v44[0] = (uint32_t)(uintptr_t)(&off_2058860);
-          opDelete(v25);
-          v45[0] = (uint32_t)(uintptr_t)(&off_2058880);
-          v45[1] = 2989;
-          sub_6E4640(a1, v45);
-          sub_6E4630(a1, 0);
-          ((FileStream *)(uintptr_t)(v46))->Close();
-          v45[0] = (uint32_t)(uintptr_t)(&off_2058860);
-          v43[0] = (uint32_t)(uintptr_t)(&off_2058860);
-          v42[0] = (uint32_t)(uintptr_t)(&off_206B7E8);
-          v39 = 1;
-          goto LABEL_2;
-        }
-        v15 = (v13 - v21) >> 2;
-        v16 = 1;
-        v34 = v15;
-        if ( v15 != 0 )
-        {
-          v17 = v15;
-          v18 = 0xFFFFFFFC;
-          v16 = 2 * v17;
-          if ( v34 > v16 || v16 > 0x3FFFFFFF )
-            goto LABEL_34;
-          v14 = nullptr;
-          if ( v16 == 0 )
-            goto LABEL_35;
-        }
-        v18 = 4 * v16;
-LABEL_34:
-        v14 = (uint32_t *)opNew(v18);
-LABEL_35:
-        if ( &v14[v34] != nullptr )
-          v14[v34] = *(uint32_t *)(v41 + 12);
-        if ( v34 != 0 )
-        {
-          v26 = v14;
-          memmove(v14, v21, 4 * v34);
-          v14 = v26;
-        }
-        if ( v21 != nullptr )
-        {
-          v27 = v14;
-          opDelete(v21);
-          v14 = v27;
-        }
-        goto LABEL_31;
-      }
     }
-    else
+
+    if (candidate == &tree->header || reinterpret_cast<const IntIntNode *>(candidate)->key > key)
     {
-      v10 = 1;
+        const int32_t pair[2] = { key, 0 };
+        candidate = reinterpret_cast<RbNodeBase *>(InsertUniqueHintIntInt(tree, candidate, pair));
     }
-    v36 = 4 * v10;
-LABEL_16:
-    v23 = v5;
-    v30 = v8;
-    v21 = (char *)opNew(v36);
-    v5 = v23;
-    v8 = v30;
-    goto LABEL_17;
-  }
-LABEL_2:
-  ((FileStream *)(uintptr_t)(v46))->~FileStream();
-  return v39;
+
+    return reinterpret_cast<uint32_t *>(&reinterpret_cast<IntIntNode *>(candidate)->value);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C08C40  (binary VA: 0xc08c40)
-// Original: sub_C08C40
-// ----------------------------------------------------------------------------
-int sub_C08C40(int a1, char a2)
+// Binary VA: 0xc0c2b0
+// Original: std::_Rb_tree<std::string,std::pair<std::string const,unsigned int>,...>::_M_erase
+void g4_std::Rb_tree_string_pair_string_const_46467f::M_erase(const void *selfPtr, uint32_t *nodeRaw)
 {
-  int v2;
-  int *v3;
-  char v4;
-  int v5;
-  int *v6;
-  int result;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  uint32_t *v13;
-  uint32_t *v14;
-  int v15;
-  int v16;
-  uint32_t *v17;
-  uint32_t *v18;
-  int v19;
-  int v20;
-  uint32_t *v21;
-  uint32_t *v22;
-  int v23;
-  int v24;
-  uint32_t *v25;
-  uint32_t *v26;
-  int v27;
-  unsigned int v28;
-  size_t v29;
-  char *v30;
-  char *v31;
-  int v32;
-  int v33;
-  char *v34;
-  int v35;
-  int v36;
-  void *v37;
-  char *v38;
-  unsigned int v39;
-  size_t v40;
-  char *v41;
-  size_t v42;
-  int v43;
-  int v44;
-  char *v45;
-  int v46;
-  int v47;
-  void *v48;
-  char *v49;
-  unsigned int v50;
-  size_t v51;
-  char *v52;
-  size_t v53;
-  int v54;
-  int v55;
-  char *v56;
-  int v57;
-  int v58;
-  void *v59;
-  char *v60;
-  unsigned int v61;
-  size_t v62;
-  char *v63;
-  size_t v64;
-  int v65;
-  int v66;
-  char *v67;
-  int v68;
-  int v69;
-  void *v70;
-  char *v71;
-  int v72;
-  char *v73;
-  size_t v74;
-  size_t v75;
-  size_t v76;
-  size_t v77;
-  size_t v78;
-  size_t v79;
-  size_t v80;
-  size_t v81;
-  size_t v82;
-  char *v83;
-  char *v84;
-  char *v85;
-  int v86;
-  int v87;
-  int v88;
-  char *v89;
-  char *v90;
-  char *v91;
-  char *dest;
-  char *desta;
-  char *destb;
-  char *destc;
-
-  v2 = sub_C08240(a1);
-  if ( byte_20D12E0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D12E0) != 0 )
-  {
-    sub_A3F880(&dword_20D1300);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D12E0);
-    __cxa_atexit((void (*)(void *))sub_A731A0, &dword_20D1300, &unk_20D1280);
-  }
-  v3 = nullptr;
-  if ( byte_20D1304 == 0 )
-    v3 = (int *)(&dword_20D1300);
-  v4 = sub_A41690(v3);
-  v5 = -1;
-  if ( v4 != 0 )
-  {
-    if ( byte_20D12E0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D12E0) != 0 )
+    using namespace vip_crm_detail;
+    auto *node = reinterpret_cast<StrUIntNode *>(nodeRaw);
+    while (node != nullptr)
     {
-      sub_A3F880(&dword_20D1300);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D12E0);
-      __cxa_atexit((void (*)(void *))sub_A731A0, &dword_20D1300, &unk_20D1280);
+        M_erase(selfPtr, reinterpret_cast<uint32_t *>(node->base.right));
+        auto *left = reinterpret_cast<StrUIntNode *>(node->base.left);
+        CowDestroy(&node->key);
+        opDelete(node);
+        node = left;
     }
-    v6 = nullptr;
-    if ( byte_20D1304 == 0 )
-      v6 = (int *)(&dword_20D1300);
-    v5 = sub_A41350(v6) - *(uint32_t *)(a1 + 344);
-  }
-  result = v2;
-  if ( (uint8_t)v2 != 0 || v5 > 0 || a2 != 0 )
-  {
-    *(uint32_t *)(a1 + 208) = *(uint32_t *)(a1 + 204);
-    v8 = ((int32_t)(*(uint32_t *)(a1 + 160) - *(uint32_t *)(a1 + 156))) >> 2;
-    if ( v8 != 0 )
-    {
-      v24 = sub_A45060(0, v8 - 1);
-      v25 = *(uint32_t **)(a1 + 208);
-      v26 = (uint32_t *)(*(uint32_t *)(a1 + 156) + 4 * v24);
-      if ( v25 == *(uint32_t **)(a1 + 212) )
-      {
-        v50 = ((int32_t)((int)(uintptr_t)(v25) - *(uint32_t *)(a1 + 204))) >> 2;
-        v51 = 4;
-        if ( v50 != 0 )
-        {
-          v51 = 0xFFFFFFFC;
-          if ( v50 <= 2 * v50 && 2 * v50 <= 0x3FFFFFFF )
-            v51 = 8 * v50;
-        }
-        v87 = ((int32_t)((int)(uintptr_t)(v25) - *(uint32_t *)(a1 + 204))) >> 2;
-        v76 = v51;
-        v52 = (char *)opNew(v51);
-        destb = v52;
-        v53 = v76;
-        if ( &v52[4 * v87] != nullptr )
-          *(uint32_t *)&v52[4 * v87] = *v26;
-        v54 = ((int32_t)((int)(uintptr_t)(v25) - *(uint32_t *)(a1 + 204))) >> 2;
-        if ( v54 != 0 )
-        {
-          v55 = 4 * v54;
-          memmove(v52, *(const void **)(a1 + 204), 4 * v54);
-          v53 = v76;
-        }
-        else
-        {
-          v55 = 0;
-        }
-        v56 = &destb[v55 + 4];
-        v57 = ((int32_t)(*(uint32_t *)(a1 + 208) - (int)(uintptr_t)(v25))) >> 2;
-        if ( v57 != 0 )
-        {
-          v58 = 4 * v57;
-          v90 = v56;
-          v81 = v53;
-          memmove(v56, v25, 4 * v57);
-          v56 = v90;
-          v53 = v81;
-        }
-        else
-        {
-          v58 = 0;
-        }
-        v59 = *(void **)(a1 + 204);
-        v60 = &v56[v58];
-        if ( v59 != nullptr )
-        {
-          v77 = v53;
-          opDelete(v59);
-          v53 = v77;
-        }
-        *(uint32_t *)(a1 + 208) = (uint32_t)(uintptr_t)(v60);
-        *(uint32_t *)(a1 + 204) = (uint32_t)(uintptr_t)(destb);
-        *(uint32_t *)(a1 + 212) = (uint32_t)(uintptr_t)(&destb[v53]);
-      }
-      else
-      {
-        if ( v25 != nullptr )
-        {
-          *v25 = *v26;
-          v27 = *(uint32_t *)(a1 + 208);
-        }
-        else
-        {
-          v27 = 0;
-        }
-        *(uint32_t *)(a1 + 208) = v27 + 4;
-      }
-    }
-    v9 = ((int32_t)(*(uint32_t *)(a1 + 172) - *(uint32_t *)(a1 + 168))) >> 2;
-    if ( v9 != 0 )
-    {
-      v20 = sub_A45060(0, v9 - 1);
-      v21 = *(uint32_t **)(a1 + 208);
-      v22 = (uint32_t *)(*(uint32_t *)(a1 + 168) + 4 * v20);
-      if ( v21 == *(uint32_t **)(a1 + 212) )
-      {
-        v39 = ((int32_t)((int)(uintptr_t)(v21) - *(uint32_t *)(a1 + 204))) >> 2;
-        v40 = 4;
-        if ( v39 != 0 )
-        {
-          v40 = 0xFFFFFFFC;
-          if ( v39 <= 2 * v39 && 2 * v39 <= 0x3FFFFFFF )
-            v40 = 8 * v39;
-        }
-        v86 = ((int32_t)((int)(uintptr_t)(v21) - *(uint32_t *)(a1 + 204))) >> 2;
-        v74 = v40;
-        v41 = (char *)opNew(v40);
-        desta = v41;
-        v42 = v74;
-        if ( &v41[4 * v86] != nullptr )
-          *(uint32_t *)&v41[4 * v86] = *v22;
-        v43 = ((int32_t)((int)(uintptr_t)(v21) - *(uint32_t *)(a1 + 204))) >> 2;
-        if ( v43 != 0 )
-        {
-          v44 = 4 * v43;
-          memmove(v41, *(const void **)(a1 + 204), 4 * v43);
-          v42 = v74;
-        }
-        else
-        {
-          v44 = 0;
-        }
-        v45 = &desta[v44 + 4];
-        v46 = ((int32_t)(*(uint32_t *)(a1 + 208) - (int)(uintptr_t)(v21))) >> 2;
-        if ( v46 != 0 )
-        {
-          v47 = 4 * v46;
-          v91 = v45;
-          v82 = v42;
-          memmove(v45, v21, 4 * v46);
-          v45 = v91;
-          v42 = v82;
-        }
-        else
-        {
-          v47 = 0;
-        }
-        v48 = *(void **)(a1 + 204);
-        v49 = &v45[v47];
-        if ( v48 != nullptr )
-        {
-          v75 = v42;
-          opDelete(v48);
-          v42 = v75;
-        }
-        *(uint32_t *)(a1 + 208) = (uint32_t)(uintptr_t)(v49);
-        *(uint32_t *)(a1 + 204) = (uint32_t)(uintptr_t)(desta);
-        *(uint32_t *)(a1 + 212) = (uint32_t)(uintptr_t)(&desta[v42]);
-      }
-      else
-      {
-        if ( v21 != nullptr )
-        {
-          *v21 = *v22;
-          v23 = *(uint32_t *)(a1 + 208);
-        }
-        else
-        {
-          v23 = 0;
-        }
-        *(uint32_t *)(a1 + 208) = v23 + 4;
-      }
-    }
-    v10 = ((int32_t)(*(uint32_t *)(a1 + 184) - *(uint32_t *)(a1 + 180))) >> 2;
-    if ( v10 != 0 )
-    {
-      v16 = sub_A45060(0, v10 - 1);
-      v17 = *(uint32_t **)(a1 + 208);
-      v18 = (uint32_t *)(*(uint32_t *)(a1 + 180) + 4 * v16);
-      if ( v17 == *(uint32_t **)(a1 + 212) )
-      {
-        v61 = ((int32_t)((int)(uintptr_t)(v17) - *(uint32_t *)(a1 + 204))) >> 2;
-        v62 = 4;
-        if ( v61 != 0 )
-        {
-          v62 = 0xFFFFFFFC;
-          if ( v61 <= 2 * v61 && 2 * v61 <= 0x3FFFFFFF )
-            v62 = 8 * v61;
-        }
-        v88 = ((int32_t)((int)(uintptr_t)(v17) - *(uint32_t *)(a1 + 204))) >> 2;
-        v78 = v62;
-        v63 = (char *)opNew(v62);
-        destc = v63;
-        v64 = v78;
-        if ( &v63[4 * v88] != nullptr )
-          *(uint32_t *)&v63[4 * v88] = *v18;
-        v65 = ((int32_t)((int)(uintptr_t)(v17) - *(uint32_t *)(a1 + 204))) >> 2;
-        if ( v65 != 0 )
-        {
-          v66 = 4 * v65;
-          memmove(v63, *(const void **)(a1 + 204), 4 * v65);
-          v64 = v78;
-        }
-        else
-        {
-          v66 = 0;
-        }
-        v67 = &destc[v66 + 4];
-        v68 = ((int32_t)(*(uint32_t *)(a1 + 208) - (int)(uintptr_t)(v17))) >> 2;
-        if ( v68 != 0 )
-        {
-          v69 = 4 * v68;
-          v89 = v67;
-          v80 = v64;
-          memmove(v67, v17, 4 * v68);
-          v67 = v89;
-          v64 = v80;
-        }
-        else
-        {
-          v69 = 0;
-        }
-        v70 = *(void **)(a1 + 204);
-        v71 = &v67[v69];
-        if ( v70 != nullptr )
-        {
-          v79 = v64;
-          opDelete(v70);
-          v64 = v79;
-        }
-        *(uint32_t *)(a1 + 208) = (uint32_t)(uintptr_t)(v71);
-        *(uint32_t *)(a1 + 204) = (uint32_t)(uintptr_t)(destc);
-        *(uint32_t *)(a1 + 212) = (uint32_t)(uintptr_t)(&destc[v64]);
-      }
-      else
-      {
-        if ( v17 != nullptr )
-        {
-          *v17 = *v18;
-          v19 = *(uint32_t *)(a1 + 208);
-        }
-        else
-        {
-          v19 = 0;
-        }
-        *(uint32_t *)(a1 + 208) = v19 + 4;
-      }
-    }
-    v11 = ((int32_t)(*(uint32_t *)(a1 + 196) - *(uint32_t *)(a1 + 192))) >> 2;
-    if ( v11 != 0 )
-    {
-      v12 = sub_A45060(0, v11 - 1);
-      v13 = *(uint32_t **)(a1 + 208);
-      v14 = (uint32_t *)(*(uint32_t *)(a1 + 192) + 4 * v12);
-      if ( v13 == *(uint32_t **)(a1 + 212) )
-      {
-        v28 = ((int32_t)((int)(uintptr_t)(v13) - *(uint32_t *)(a1 + 204))) >> 2;
-        v29 = 4;
-        if ( v28 != 0 )
-        {
-          v29 = 0xFFFFFFFC;
-          if ( v28 <= 2 * v28 && 2 * v28 <= 0x3FFFFFFF )
-            v29 = 8 * v28;
-        }
-        v83 = (char *)v29;
-        v72 = ((int32_t)((int)(uintptr_t)(v13) - *(uint32_t *)(a1 + 204))) >> 2;
-        v30 = (char *)opNew(v29);
-        dest = v30;
-        v31 = v83;
-        if ( &v30[4 * v72] != nullptr )
-          *(uint32_t *)&v30[4 * v72] = *v14;
-        v32 = 0;
-        v33 = ((int32_t)((int)(uintptr_t)(v13) - *(uint32_t *)(a1 + 204))) >> 2;
-        if ( v33 != 0 )
-        {
-          v32 = 4 * v33;
-          memmove(v30, *(const void **)(a1 + 204), 4 * v33);
-          v31 = v83;
-        }
-        v34 = &dest[v32 + 4];
-        v35 = 0;
-        v36 = ((int32_t)(*(uint32_t *)(a1 + 208) - (int)(uintptr_t)(v13))) >> 2;
-        if ( v36 != 0 )
-        {
-          v35 = 4 * v36;
-          v84 = v31;
-          v73 = v34;
-          memmove(v34, v13, 4 * v36);
-          v34 = v73;
-          v31 = v84;
-        }
-        v37 = *(void **)(a1 + 204);
-        v38 = &v34[v35];
-        if ( v37 != nullptr )
-        {
-          v85 = v31;
-          opDelete(v37);
-          v31 = v85;
-        }
-        *(uint32_t *)(a1 + 208) = (uint32_t)(uintptr_t)(v38);
-        *(uint32_t *)(a1 + 204) = (uint32_t)(uintptr_t)(dest);
-        *(uint32_t *)(a1 + 212) = (uint32_t)(uintptr_t)(&v31[(uint32_t)(uintptr_t)(dest)]);
-      }
-      else
-      {
-        v15 = 0;
-        if ( v13 != nullptr )
-        {
-          *v13 = *v14;
-          v15 = *(uint32_t *)(a1 + 208);
-        }
-        *(uint32_t *)(a1 + 208) = v15 + 4;
-      }
-    }
-    return sub_C08660(a1);
-  }
-  return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C09440  (binary VA: 0xc09440)
-// Original: sub_C09440
-// ----------------------------------------------------------------------------
-int sub_C09440(int a1)
+// Binary VA: 0xc0c4f0
+// Original: std::_Rb_tree<std::string,std::pair<std::string const,VIPSettingStorage::MissionInfo>,...>::_M_erase
+void g4_std::Rb_tree_string_pair_string_const_d5a7e2::M_erase(const void *selfPtr, uint32_t *nodeRaw)
 {
-  int *v1;
-
-  if ( byte_20D12E0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D12E0) != 0 )
-  {
-    sub_A3F880((int)(uintptr_t)(&dword_20D1300));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D12E0);
-    __cxa_atexit((void (*)(void *))sub_A731A0, &dword_20D1300, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D1304 == 0 )
-    v1 = (int *)(&dword_20D1300);
-  *(uint32_t *)(a1 + 344) = sub_A41350((int)(uintptr_t)(v1)) + 86400;
-  return sub_C08C40(a1, 1);
+    using namespace vip_crm_detail;
+    auto *node = reinterpret_cast<StrMissionInfoNode *>(nodeRaw);
+    while (node != nullptr)
+    {
+        M_erase(selfPtr, reinterpret_cast<uint32_t *>(node->base.right));
+        auto *left = reinterpret_cast<StrMissionInfoNode *>(node->base.left);
+        CowDestroy(&node->key);
+        opDelete(node);
+        node = left;
+    }
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C09510  (binary VA: 0xc09510)
-// Original: sub_C09510
-// ----------------------------------------------------------------------------
-const void ** sub_C09510(const void **a1, int a2, unsigned int a3)
+// ============================================================================
+// Stage 1 temporary ABI bridges for unmigrated external C++ & high-fanout
+// sources/Recovered/*.c callers (remove once callers are migrated).
+// ============================================================================
+
+// Stage 1 temporary ABI bridge for unmigrated TU09 caller.
+int sub_C07850(uint32_t *self, int vipLevel)
 {
-  int v3;
-  const void **v4;
-  char *v5;
-  char *src;
-  int v7;
-  unsigned int v8;
-  char *v9;
-  uint32_t *v10;
-  unsigned int v11;
-  unsigned int v12;
-  size_t v13;
-  char *v15;
-  int v16;
-  int v17;
-  char *v18;
-  int v19;
-  int v20;
-  int i;
-  const void **v22;
-  const void **v23;
-  const void **v24;
-  char *v25;
-  unsigned int v26;
-  char *dest;
-  int v28;
-
-  v3 = a2;
-  v4 = a1;
-  if ( a3 + 1 > ((int32_t)(*(uint32_t *)(a2 + 208) - *(uint32_t *)(a2 + 204))) >> 2 )
-  {
-    sub_C08C40(a2, 0);
-    v3 = a2;
-    v4 = a1;
-  }
-  *v4 = nullptr;
-  v4[1] = nullptr;
-  v4[2] = nullptr;
-  v5 = nullptr;
-  src = nullptr;
-  v7 = 0;
-  v8 = 0;
-  for ( i = v3; ; v3 = i )
-  {
-    v10 = (uint32_t *)(*(uint32_t *)(v3 + 204) + 4 * v7);
-    if ( src == v5 )
-    {
-      v11 = (src - (char *)((uint8_t *)*v4)) >> 2;
-      v12 = 1;
-      v26 = v11;
-      if ( v11 != 0 && ((v12 = 2 * v11, v11 > 2 * v11) || v12 > 0x3FFFFFFF) )
-      {
-        v28 = -4;
-        v13 = 0xFFFFFFFC;
-      }
-      else
-      {
-        v13 = 4 * v12;
-        v28 = v13;
-      }
-      v22 = v4;
-      dest = (char *)opNew(v13);
-      v4 = v22;
-      v15 = &dest[4 * v26];
-      if ( v15 != nullptr )
-        *(uint32_t *)v15 = *v10;
-      v16 = 0;
-      v17 = (src - (char *)((uint8_t *)*v22)) >> 2;
-      if ( v17 != 0 )
-      {
-        v16 = 4 * v17;
-        memmove(dest, *v22, 4 * v17);
-        v4 = v22;
-      }
-      v18 = &dest[v16 + 4];
-      v19 = 0;
-      v20 = ((uint8_t *)v4[1] - (uint8_t *)(src)) >> 2;
-      if ( v20 != 0 )
-      {
-        v19 = 4 * v20;
-        v23 = v4;
-        v25 = v18;
-        memmove(v18, src, 4 * v20);
-        v18 = v25;
-        v4 = v23;
-      }
-      src = &v18[v19];
-      if ( *v4 != nullptr )
-      {
-        v24 = v4;
-        opDelete((void *)*v4);
-        v4 = v24;
-      }
-      v4[1] = src;
-      *v4 = dest;
-      v4[2] = &dest[v28];
-    }
-    else
-    {
-      v9 = nullptr;
-      if ( src != nullptr )
-      {
-        *(uint32_t *)src = *v10;
-        v9 = (char *)v4[1];
-      }
-      src = v9 + 4;
-      v4[1] = v9 + 4;
-    }
-    v7 = ++v8;
-    if ( a3 < v8 )
-      break;
-    v5 = (char *)v4[2];
-  }
-  return v4;
+    return VipCrmManager_GetPerMissionMultiplier(reinterpret_cast<VipCrmManager *>(self), vipLevel);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C096F0  (binary VA: 0xc096f0)
-// Original: sub_C096F0
-// ----------------------------------------------------------------------------
-int sub_C096F0(int a1, int a2)
+// Stage 1 temporary ABI bridge for unmigrated TU09 & recovered_bulk.c callers.
+int sub_C07910(uint32_t *self)
 {
-  g4_std::string::construct_copy(a1, a2 + 72);
-  return a1;
+    return VipCrmManager_GetDailyBonusVipPoints(reinterpret_cast<VipCrmManager *>(self));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C09730  (binary VA: 0xc09730)
-// Original: sub_C09730
-// ----------------------------------------------------------------------------
-int sub_C09730(int a1, int a2)
+// Stage 1 temporary ABI bridge for unmigrated TU09 & recovered_gameplay.c callers.
+uint32_t *sub_C07A50(uint32_t *self, int vipLevel)
 {
-  return *(uint32_t *)(a1 + 4 * a2 + 92);
+    return reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(
+        static_cast<uint32_t>(VipCrmManager_GetMissionRespectPercent(
+            reinterpret_cast<VipCrmManager *>(self),
+            vipLevel))));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C09A90  (binary VA: 0xc09a90)
-// Original: sub_C09A90
-// ----------------------------------------------------------------------------
-int sub_C09A90(int a1, int a2, int a3)
+// Stage 1 temporary ABI bridge for unmigrated TU09 & recovered_havok.c callers.
+int sub_C07B10(uint32_t *self, unsigned int points)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c09a90)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
+    return VipCrmManager_GetLevelForPoints(reinterpret_cast<const VipCrmManager *>(self), points);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C09DC0  (binary VA: 0xc09dc0)
-// Original: sub_C09DC0
-// ----------------------------------------------------------------------------
-void sub_C09DC0(int a1, Json::Value::Self *a2, std::map<int,int> *a3, int a4)
+// Stage 1 temporary ABI bridge for unmigrated TU09 caller.
+int sub_C07B60(int self, unsigned int level)
 {
-  const Json::Value::Self *v4;
-  Json::Value::Self *v5;
-  uint32_t *v6;
-  Json::Value::Self *v7;
-  uint32_t *v8;
-  Json::Value::Self *v9;
-  uint32_t *v10;
-  int v11;
-  int v12;
-  int v13;
-  uint8_t v14[28];
-
-  if ( (uint8_t)Json::Value::isMember((const Json::Value::Self *)a2, (const char **)(uintptr_t)a4) != 0 )
-  {
-    v4 = (const Json::Value::Self *)Json::Value::opIndex(a2, (char **)(uintptr_t)a4);
-    Json::Value::Construct((Json::Value::Self *)v14, v4);
-    if ( (uint8_t)Json::Value::isObject((Json::Value::Self *)v14) != 0
-      && (uint8_t)Json::Value::isMember((Json::Value::Self *)v14, "bronze") != 0
-      && (uint8_t)Json::Value::isMember((Json::Value::Self *)v14, "silver") != 0
-      && (uint8_t)Json::Value::isMember((Json::Value::Self *)v14, "gold") != 0 )
-    {
-      v11 = 1;
-      v10 = (uint32_t *)g4_std::map_int_int_f837c9::opIndex(a3, &v11);
-      v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v14, (char *)("bronze"));
-      *v10 = Json::Value::asInt(v5);
-      v12 = 2;
-      v6 = (uint32_t *)g4_std::map_int_int_f837c9::opIndex(a3, &v12);
-      v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v14, (char *)("silver"));
-      *v6 = Json::Value::asInt(v7);
-      v13 = 3;
-      v8 = (uint32_t *)g4_std::map_int_int_f837c9::opIndex(a3, &v13);
-      v9 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v14, (char *)("gold"));
-      *v8 = Json::Value::asInt(v9);
-    }
-    Json::Value::Destroy((Json::Value::Self *)v14);
-  }
+    return static_cast<int>(VipCrmManager_GetLevelPointThreshold(
+        reinterpret_cast<const VipCrmManager *>(static_cast<uintptr_t>(self)),
+        level));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C09F40  (binary VA: 0xc09f40)
-// Original: sub_C09F40
-// ----------------------------------------------------------------------------
-void sub_C09F40(Json::Value::Self *a1, std::map<int,int> *a2, int a3)
+// Stage 1 temporary ABI bridge for unmigrated TU09 caller (explicit sret in r0).
+int sub_C07B80(int outStr, int self, unsigned int minPoints)
 {
-  const Json::Value::Self *v4;
-  Json::Value::Self *v5;
-  uint32_t *v6;
-  Json::Value::Self *v7;
-  uint32_t *v8;
-  Json::Value::Self *v9;
-  uint32_t *v10;
-  int v11;
-  int v12;
-  int v13;
-  uint8_t v14[28];
-
-  v4 = (const Json::Value::Self *)(uintptr_t)Json::Value::opIndex(a1, (char **)(uintptr_t)a3);
-  Json::Value::Construct((Json::Value::Self *)v14, v4);
-  if ( (uint8_t)Json::Value::isObject((Json::Value::Self *)v14) != 0
-    && (uint8_t)Json::Value::isMember((Json::Value::Self *)v14, "bronze") != 0
-    && (uint8_t)Json::Value::isMember((Json::Value::Self *)v14, "silver") != 0
-    && (uint8_t)Json::Value::isMember((Json::Value::Self *)v14, "gold") != 0 )
-  {
-    v11 = 1;
-    v10 = (uint32_t *)g4_std::map_int_int_f837c9::opIndex(a2, &v11);
-    v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v14, (char *)("bronze"));
-    *v10 = Json::Value::asInt(v5);
-    v12 = 2;
-    v6 = (uint32_t *)g4_std::map_int_int_f837c9::opIndex(a2, &v12);
-    v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v14, (char *)("silver"));
-    *v6 = Json::Value::asInt(v7);
-    v13 = 3;
-    v8 = (uint32_t *)g4_std::map_int_int_f837c9::opIndex(a2, &v13);
-    v9 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v14, (char *)("gold"));
-    *v8 = Json::Value::asInt(v9);
-  }
-  Json::Value::Destroy((Json::Value::Self *)v14);
+    return static_cast<int>(reinterpret_cast<uintptr_t>(VipCrmManager_FindBestDiamondIapForPoints(
+        reinterpret_cast<G4CowStringRaw *>(static_cast<uintptr_t>(outStr)),
+        reinterpret_cast<const VipCrmManager *>(static_cast<uintptr_t>(self)),
+        minPoints)));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C0A2A0  (binary VA: 0xc0a2a0)
-// Original: sub_C0A2A0
-// ----------------------------------------------------------------------------
-void sub_C0A2A0(size_t a1, Json::Value::Self *a2)
+// Stage 1 temporary ABI bridge for unmigrated TU09 & recovered_vslots.c callers.
+int sub_C08110(int self)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_c0a2a0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
+    return VipCrmManager_GetSecondsSinceDailyReset(
+        reinterpret_cast<const VipCrmManager *>(static_cast<uintptr_t>(self)));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C0B5A0  (binary VA: 0xc0b5a0)
-// Original: sub_C0B5A0
-// ----------------------------------------------------------------------------
-void sub_C0B5A0(size_t a1)
+// Stage 1 temporary ABI bridge for unmigrated TU08 caller.
+int sub_C08660(int self)
 {
-  gaia::CrmManager::Self *Instance;
-  char *v2;
-  char *v3;
-  int v4;
-  const Json::Value::Self *v5;
-  int v6;
-  uint32_t *v7;
-  bool v8;
-  char *v9;
-  union { gaia::CrmManager::Self *v10; char *v11; };
-  size_t v12;
-  Json::Value::Self *GameSpecificValues;
-  int v14;
-  union {
-    alignas(8) uint8_t _g4_raw[8];
-    int _m0;
-    struct { uint8_t _p[4]; uint32_t *_m; } _s1;
-  } _g4_u0;
-  int &v15 = _g4_u0._m0;
-  uint32_t *&v16 = _g4_u0._s1._m;
-  union {
-    alignas(16) uint8_t _g4_raw[12];
-    void *_m0;
-    struct { uint8_t _p[4]; char *_m; } _s1;
-  } _g4_u1;
-  void *&v17 = _g4_u1._m0;
-  char *&v18 = _g4_u1._s1._m;
-  alignas(16) uint32_t v19[10];
-
-  v19[6] = (uint32_t)(uintptr_t)(&a1);
-  v12 = a1;
-  Instance = (gaia::CrmManager::Self *)gaia::CrmManager::GetInstance(v10);
-  GameSpecificValues = (Json::Value::Self *)gaia::CrmManager::GetGameSpecificValues(Instance);
-  if ( (uint8_t)Json::Value::isNull(GameSpecificValues) == 0 )
-  {
-    Json::Value::getMemberNames(0, (Json::Value::Self *)&v17, (uint8_t *)GameSpecificValues);
-    v2 = v18;
-    v3 = (char *)v17;
-    v14 = (v18 - (char *)((uint8_t *)v17)) >> 2;
-    if ( v14 > 0 )
-    {
-      v4 = 0;
-      while ( g4_std::string::compare((int)(uintptr_t)(&v3[4 * v4]), "Vip") != 0 )
-      {
-        if ( ++v4 == v14 )
-        {
-          v2 = v18;
-          v3 = (char *)v17;
-          goto LABEL_12;
-        }
-        v3 = (char *)v17;
-      }
-      v5 = (const Json::Value::Self *)Json::Value::opIndex(GameSpecificValues, (const char **)((uintptr_t)(v17) + 4 * v4));
-      Json::Value::Construct((Json::Value::Self *)v19, v5);
-      sub_C0A2A0(v12, (Json::Value::Self *)v19);
-      if ( sub_8F0680() != 0 )
-      {
-        v6 = sub_8F0680();
-        sub_8F5CD0(&v15, v6);
-        sub_C05120(v15, 1);
-        v7 = v16;
-        if ( v16 != nullptr )
-        {
-          v8 = v16[1]-- == 1;
-          if ( v8 )
-          {
-            G4_VCALL<void>(v7, 8);
-            v8 = v7[2]-- == 1;
-            if ( v8 )
-              G4_VCALL<void>(v7, 12);
-          }
-        }
-      }
-      Json::Value::Destroy((Json::Value::Self *)v19);
-      v2 = v18;
-      v3 = (char *)v17;
-    }
-LABEL_12:
-    if ( v2 != v3 )
-    {
-      v9 = v3;
-      do
-      {
-        v11 = v9;
-        v9 += 4;
-        g4_std::string::Destroy(v11);
-      }
-      while ( v9 != v2 );
-      v3 = (char *)v17;
-    }
-    if ( v3 != nullptr )
-      opDelete(v3);
-  }
+    return VipCrmManager_SaveDailyBonusSave(
+        reinterpret_cast<VipCrmManager *>(static_cast<uintptr_t>(self)));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C0B740  (binary VA: 0xc0b740)
-// Original: sub_C0B740
-// ----------------------------------------------------------------------------
-void sub_C0B740(size_t a1)
+// Stage 1 temporary ABI bridge for unmigrated TU09 & recovered_gameplay.c callers.
+int sub_C09A90(int self, int missionId, int starCount)
 {
-  char *Path;
-  size_t Size;
-  char * v3;
-  void *v4;
-  int v5;
-  const Json::Value::Self *v6;
-  char *v7;
-  char *v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  char *v14;
-  char *v15;
-  void *v16;
-  void **v17;
-  unsigned int v18;
-  void *v19;
-  void *v20;
-  void **v21;
-  unsigned int v22;
-  void *v23;
-  char *v24;
-  char *v25;
-  char *v26;
-  char *v27;
-  int v28;
-  union { size_t v29; int v30; };
-  union { void *src; char *srca; };
-  union { char *dest; int *desta; };
-  int *v35;
-  union { int v36; int *v37; };
-  union {
-    alignas(16) uint8_t _g4_raw[12];
-    struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
-  } _g4_u0;
-  uint8_t (&v38)[4] = _g4_u0._s0._m;
-  int v39;
-  union {
-    alignas(16) uint8_t _g4_raw[12];
-    void *_m0;
-    struct { uint8_t _p[4]; char *_m; } _s1;
-  } _g4_u1;
-  void *&v40 = _g4_u1._m0;
-  char *&v41 = _g4_u1._s1._m;
-  alignas(4) uint8_t v42[16];
-  alignas(4) uint8_t v43[16];
-  uint32_t v44[13];
-  union {
-    alignas(16) uint8_t _g4_raw[136];
-    void *_m0[5];
-    struct { uint8_t _p[20]; unsigned int _m; } _s1;
-    struct { uint8_t _p[36]; int _m; } _s2;
-    struct { uint8_t _p[40]; void *_m; } _s3;
-    struct { uint8_t _p[48]; int _m; } _s4;
-    struct { uint8_t _p[56]; int _m; } _s5;
-    struct { uint8_t _p[60]; unsigned int _m; } _s6;
-    struct { uint8_t _p[64]; char *_m; } _s7;
-    struct { uint8_t _p[68]; char *_m; } _s8;
-    struct { uint8_t _p[76]; unsigned int _m; } _s9;
-    struct { uint8_t _p[80]; char _m[24]; } _s10;
-    struct { uint8_t _p[104]; uint32_t _m[8]; } _s11;
-  } _g4_u2;
-  void *(&v45)[5] = _g4_u2._m0;
-  unsigned int &v46 = _g4_u2._s1._m;
-  int &v47 = _g4_u2._s2._m;
-  void *&v48 = _g4_u2._s3._m;
-  int &v49 = _g4_u2._s4._m;
-  int &v50 = _g4_u2._s5._m;
-  unsigned int &v51 = _g4_u2._s6._m;
-  char *&v52 = _g4_u2._s7._m;
-  char *&v53 = _g4_u2._s8._m;
-  unsigned int &v54 = _g4_u2._s9._m;
-  char (&v55)[24] = _g4_u2._s10._m;
-  uint32_t (&v56)[8] = _g4_u2._s11._m;
-
-  v56[4] = (uint32_t)(uintptr_t)(&a1);
-  v29 = a1;
-  Json::Value::Construct(v42, 0);
-  glf::FileStreamImpl::Construct((glf::IOStream::Self *)v44, *(uint32_t *)(v29 + 8), 1);
-  v44[0] = ((uint32_t)(uintptr_t)&off_2048D28);
-  Path = (char *)glf::FileStreamImpl::GetPath(v44, (char *)&v38 + 1);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v39), Path, (int)(uintptr_t)(&v38));
-  Size = glf::FileStreamImpl::GetSize((glf::FileStreamImpl::Self *)v44);
-  src = (void *)sub_4EBC30(Size, 1);
-  glf::FileStreamImpl::Read((glf::FileStreamImpl::Self *)v44, src, Size);
-  glf::FileStreamImpl::Close((glf::FileStreamImpl::Self *)v44);
-  Json::Reader::Construct((Json::Reader::Self *)v45);
-  dest = (char *)sub_4EBC30(Size + 1, 1);
-  memcpy(dest, src, Size);
-  v3 = &dest[Size];
-  *((char *)v3) = 0;
-  Json::Reader::parse((Json::Reader::Self *)v45, dest, v3, (Json::Value::Self *)v42, true);
-  Json::Value::getMemberNames(0, (Json::Value::Self *)&v40, (uint8_t *)v42);
-  v4 = v40;
-  v36 = (v41 - (char *)((uint8_t *)v40)) >> 2;
-  if ( v36 > 0 )
-  {
-    v5 = 0;
-    while ( g4_std::string::compare((int)(uintptr_t)(v4) + 4 * v5, "Vip") != 0 )
-    {
-      if ( ++v5 == v36 )
-        goto LABEL_7;
-      v4 = v40;
-    }
-    v6 = (const Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v42, (const char **)((uintptr_t)(v40) + 4 * v5));
-    Json::Value::Construct((Json::Value::Self *)v43, v6);
-    sub_C0A2A0(v29, (Json::Value::Self *)v43);
-    Json::Value::Destroy((Json::Value::Self *)v43);
-  }
-LABEL_7:
-  if ( dest != nullptr )
-    opDeleteArray(dest);
-  if ( src != nullptr )
-    opDeleteArray(src);
-  v7 = v41;
-  v8 = (char *)v40;
-  if ( v41 != v40 )
-  {
-    do
-    {
-      v26 = v8;
-      v8 += 4;
-      g4_std::string::Destroy(v26);
-    }
-    while ( v7 != v8 );
-    v8 = (char *)v40;
-  }
-  if ( v8 != nullptr )
-    opDelete(v8);
-  g4_std::string::Destroy(v56);
-  g4_std::string::Destroy(v55);
-  v27 = v53;
-  srca = v52;
-  v30 = v49;
-  v35 = (int *)v54;
-  desta = (int *)v51;
-  v28 = v50;
-  v37 = (int *)(v51 + 4);
-  if ( v54 > v51 + 4 )
-  {
-    do
-    {
-      v9 = *v37;
-      v10 = *v37 + 500;
-      do
-      {
-        v11 = v9 + 12;
-        v9 += 20;
-        g4_std::string::Destroy(v11);
-      }
-      while ( v9 != v10 );
-      ++v37;
-    }
-    while ( v35 > v37 );
-  }
-  if ( v35 == desta )
-  {
-    if ( srca != (char *)v30 )
-    {
-      v24 = (char *)v30;
-      do
-      {
-        v25 = v24 + 12;
-        v24 += 20;
-        g4_std::string::Destroy(v25);
-      }
-      while ( srca != v24 );
-    }
-  }
-  else
-  {
-    if ( v30 != v28 )
-    {
-      v12 = v30;
-      do
-      {
-        v13 = v12 + 12;
-        v12 += 20;
-        g4_std::string::Destroy(v13);
-      }
-      while ( v28 != v12 );
-    }
-    if ( srca != v27 )
-    {
-      v14 = v27;
-      do
-      {
-        v15 = v14 + 12;
-        v14 += 20;
-        g4_std::string::Destroy(v15);
-      }
-      while ( srca != v14 );
-    }
-  }
-  v16 = v48;
-  if ( v48 != nullptr )
-  {
-    v17 = (void **)v51;
-    v18 = v54 + 4;
-    if ( v54 + 4 > v51 )
-    {
-      do
-      {
-        v19 = *v17++;
-        opDelete(v19);
-      }
-      while ( v18 > (unsigned int)(uintptr_t)(v17) );
-      v16 = v48;
-    }
-    opDelete(v16);
-  }
-  v20 = v45[0];
-  if ( v45[0] != nullptr )
-  {
-    v21 = (void **)v46;
-    v22 = v47 + 4;
-    if ( v47 + 4 > v46 )
-    {
-      do
-      {
-        v23 = *v21++;
-        opDelete(v23);
-      }
-      while ( v22 > (unsigned int)(uintptr_t)(v21) );
-      v20 = v45[0];
-    }
-    opDelete(v20);
-  }
-  g4_std::string::Destroy(&v39);
-  v44[0] = ((uint32_t)(uintptr_t)&off_2048D28);
-  glf::FileStreamImpl::Destroy((glf::FileStreamImpl::Self *)v44);
-  Json::Value::Destroy((Json::Value::Self *)v42);
+    return VipCrmManager_GetMissionVipPoints(
+        reinterpret_cast<VipCrmManager *>(static_cast<uintptr_t>(self)),
+        missionId,
+        starCount);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C0BBB0  (binary VA: 0xc0bbb0)
-// Original: sub_C0BBB0
-// ----------------------------------------------------------------------------
-void sub_C0BBB0(size_t a1)
+// Stage 1 temporary ABI bridge for unmigrated TU03 & recovered_flagged.c callers.
+void sub_C0B5A0(size_t self)
 {
-  new (reinterpret_cast<void *>(a1)) VipCrmManager();
+    VipCrmManager_ApplyOnlineCrmConfig(reinterpret_cast<VipCrmManager *>(self));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C0BDD0  (binary VA: 0xc0bdd0)
-// Original: sub_C0BDD0
-// ----------------------------------------------------------------------------
+// Stage 1 temporary ABI bridge for unmigrated TU03/TU08/TU09 & sources/Recovered/*.c callers.
 int sub_C0BDD0()
 {
-  int result;
-  size_t v1;
-
-  result = dword_20DE760;
-  if ( dword_20DE760 == 0 )
-  {
-    v1 = opNew(0x15Cu);
-    sub_C0BBB0(v1);
-    dword_20DE760 = v1;
-    return v1;
-  }
-  return result;
+    return static_cast<int>(reinterpret_cast<uintptr_t>(VipCrmManager::GetInstance()));
 }
-
-// ----------------------------------------------------------------------------
-// Function: g4_std::map_string_VIPSettingStorage_5b10c4::opIndex  (binary VA: 0xc0be20)
-// Original: std::map<std::string,VIPSettingStorage::MissionInfo>::operator[]
-// ----------------------------------------------------------------------------
-int g4_std::map_string_VIPSettingStorage_5b10c4::opIndex(uint32_t *a1, const void **a2)
-{
-  int v2;
-  size_t v3;
-  size_t v4;
-  size_t v5;
-  int v6;
-  int v7;
-  size_t v8;
-  size_t v9;
-  int v10;
-  uint32_t *v11;
-  size_t v12;
-  int v13;
-  int v14;
-  uint32_t *v15;
-  size_t v16;
-  size_t v17;
-  int v18;
-  int v19;
-  int v20;
-  int v22;
-  int v23;
-  uint32_t *v24;
-  size_t v25;
-  size_t v26;
-  int v27;
-  size_t v28;
-  size_t v29;
-  size_t v30;
-  int v31;
-  int v32;
-  union { size_t v33; uint32_t *v34; };
-  size_t v35;
-  int v36;
-  uint32_t *v37;
-  int v38;
-  union { const void *v39; size_t v40; int v41; };
-  alignas(16) uint32_t v42[3];
-  int v43;
-  union {
-    alignas(16) uint8_t _g4_raw[12];
-    uint32_t *_m0;
-    struct { uint8_t _p[4]; int _m; } _s1;
-    struct { uint8_t _p[8]; int _m; } _s2;
-  } _g4_u0;
-  uint32_t *&v44 = _g4_u0._m0;
-  int &v45 = _g4_u0._s1._m;
-  int &v46 = _g4_u0._s2._m;
-
-  v2 = a1[2];
-  if ( v2 != 0 )
-  {
-    v37 = a1 + 1;
-    v38 = (int)(uintptr_t)(a1 + 1);
-    v39 = *a2;
-    v3 = *((uint32_t *)*a2 - 3);
-    do
-    {
-      while ( 1 )
-      {
-        v4 = *(uint32_t *)(*(uint32_t *)(v2 + 16) - 12);
-        v5 = v4;
-        v33 = v3;
-        if ( v3 <= v4 )
-          v5 = v3;
-        v6 = memcmp(*(const void **)(v2 + 16), v39, v5);
-        v3 = v33;
-        v7 = v4 - v33;
-        if ( v6 == 0 )
-          v6 = v7;
-        if ( v6 < 0 )
-          break;
-        v38 = v2;
-        v2 = *(uint32_t *)(v2 + 8);
-        if ( v2 == 0 )
-          goto LABEL_10;
-      }
-      v2 = *(uint32_t *)(v2 + 12);
-    }
-    while ( v2 != 0 );
-LABEL_10:
-    v36 = v38;
-    if ( v37 != (uint32_t *)v38 )
-    {
-      v8 = *(uint32_t *)(*(uint32_t *)(v38 + 16) - 12);
-      v9 = v8;
-      if ( v33 <= v8 )
-        v9 = v33;
-      v10 = memcmp(v39, *(const void **)(v38 + 16), v9);
-      if ( v10 == 0 )
-        v10 = v33 - v8;
-      if ( v10 < 0 )
-      {
-        g4_std::string::construct_copy(&v44, a2);
-        v45 = 0;
-        v46 = 0;
-        v11 = *(uint32_t **)(v38 + 16);
-        v12 = *(v44 - 3);
-        v40 = v12;
-        v34 = v44;
-        v35 = *(v11 - 3);
-        if ( v35 <= v12 )
-          v12 = *(v11 - 3);
-        v13 = memcmp(v44, *(const void **)(v38 + 16), v12);
-        if ( v13 == 0 )
-          v13 = v40 - v35;
-        if ( v13 < 0 )
-        {
-          if ( a1[3] == v38 )
-          {
-            sub_C07290(&v43, (int)(uintptr_t)(a1), v38, v38, (int)(uintptr_t)(&v44));
-            v38 = v43;
-            goto LABEL_31;
-          }
-          v14 = sub_1904940(v38);
-          v15 = *(uint32_t **)(v14 + 16);
-          v16 = v40;
-          v17 = *(v15 - 3);
-          if ( v17 <= v40 )
-            v16 = *(v15 - 3);
-          v18 = memcmp(v15, v34, v16);
-          v19 = v17 - v40;
-          if ( v18 == 0 )
-            v18 = v19;
-          if ( v18 < 0 )
-          {
-            if ( *(uint32_t *)(v14 + 12) != 0 )
-            {
-              v38 = opNew(0x1Cu);
-              if ( v38 != -16 )
-              {
-                g4_std::string::construct_copy(v38 + 16, &v44);
-                v20 = v46;
-                *(uint32_t *)(v38 + 20) = v45;
-                *(uint32_t *)(v38 + 24) = v20;
-              }
-              sub_1904970(1, v38, v36, v37);
-              ++a1[5];
-              goto LABEL_31;
-            }
-            sub_C07290(&v43, (int)(uintptr_t)(a1), 0, v14, (int)(uintptr_t)(&v44));
-            goto LABEL_44;
-          }
-          goto LABEL_52;
-        }
-        v22 = memcmp(v11, v34, v12);
-        if ( v22 == 0 )
-          v22 = v35 - v40;
-        if ( v22 >= 0 )
-          goto LABEL_31;
-        if ( a1[4] == v38 )
-        {
-          sub_C07290(&v43, (int)(uintptr_t)(a1), 0, v38, (int)(uintptr_t)(&v44));
-          v38 = v43;
-          goto LABEL_31;
-        }
-        v23 = sub_19048E0(v38);
-        v24 = *(uint32_t **)(v23 + 16);
-        v25 = v40;
-        v26 = *(v24 - 3);
-        if ( v26 <= v40 )
-          v25 = *(v24 - 3);
-        v27 = memcmp(v34, v24, v25);
-        if ( v27 == 0 )
-          v27 = v40 - v26;
-        if ( v27 >= 0 )
-        {
-LABEL_52:
-          sub_C073A0((int)(uintptr_t)(v42), a1, (void **)&v44);
-LABEL_53:
-          v38 = v42[0];
-          goto LABEL_31;
-        }
-        if ( *(uint32_t *)(v38 + 12) != 0 )
-          sub_C07290(&v43, (int)(uintptr_t)(a1), v23, v23, (int)(uintptr_t)(&v44));
-        else
-          sub_C07290(&v43, (int)(uintptr_t)(a1), 0, v38, (int)(uintptr_t)(&v44));
-LABEL_44:
-        v38 = v43;
-LABEL_31:
-        g4_std::string::Destroy(&v44);
-      }
-      return v38 + 20;
-    }
-  }
-  g4_std::string::construct_copy(&v44, a2);
-  v45 = 0;
-  v46 = 0;
-  if ( a1[5] != 0 )
-  {
-    v41 = a1[4];
-    v28 = *(uint32_t *)(*(uint32_t *)(v41 + 16) - 12);
-    v29 = *(v44 - 3);
-    v30 = v28;
-    if ( v29 <= v28 )
-      v30 = *(v44 - 3);
-    v31 = v28 - v29;
-    v32 = memcmp(*(const void **)(v41 + 16), v44, v30);
-    if ( v32 == 0 )
-      v32 = v31;
-    if ( v32 < 0 )
-    {
-      sub_C07290(&v43, (int)(uintptr_t)(a1), 0, v41, (int)(uintptr_t)(&v44));
-      goto LABEL_44;
-    }
-  }
-  sub_C073A0((int)(uintptr_t)(v42), a1, (void **)&v44);
-  goto LABEL_53;
-}
-
-// ----------------------------------------------------------------------------
-// Function: g4_std::map_int_int_f837c9::opIndex  (binary VA: 0xc0c240)
-// Original: std::map<int,int>::operator[]
-// ----------------------------------------------------------------------------
-uint32_t * g4_std::map_int_int_f837c9::opIndex(std::map<int,int> *self, int *a2)
-{
-  uint32_t *v2;
-  int v3;
-  uint32_t *v4;
-  int v6[3];
-  alignas(8) int v7[5];
-
-  v2 = *((uint32_t **)self + 2);
-  v3 = *a2;
-  v4 = (uint32_t *)((char *)self + 4);
-  if ( v2 == nullptr )
-    goto LABEL_8;
-  do
-  {
-    while ( v3 <= (int32_t)v2[4] )
-    {
-      v4 = v2;
-      v2 = (uint32_t *)v2[2];
-      if ( v2 == nullptr )
-        goto LABEL_6;
-    }
-    v2 = (uint32_t *)v2[3];
-  }
-  while ( v2 != nullptr );
-LABEL_6:
-  if ( (uint32_t *)((char *)self + 4) == v4 || (int32_t)v4[4] > v3 )
-  {
-LABEL_8:
-    v7[0] = *a2;
-    v7[1] = 0;
-    sub_C06EE0(v6, self, (int)(uintptr_t)(v4), v7);
-    v4 = (uint32_t *)v6[0];
-  }
-  return v4 + 5;
-}
-
-// ----------------------------------------------------------------------------
-// Function: g4_std::Rb_tree_string_pair_string_const_46467f::M_erase  (binary VA: 0xc0c2b0)
-// Original: std::_Rb_tree<std::string,std::pair<std::string const,unsigned int>,std::_Select1st<std::pair<std::string const,unsigned int>>,std::less<std::string>,std::allocator<std::pair<std::string const,unsigned int>>>::_M_erase
-// ----------------------------------------------------------------------------
-void g4_std::Rb_tree_string_pair_string_const_46467f::M_erase(const void *a1_ptr, uint32_t *a2)
-{
-  int a1 = (int)(uintptr_t)a1_ptr;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  int v9;
-  int v10;
-  uint32_t *v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  uint32_t *v14;
-  uint32_t *v15;
-  uint32_t *v16;
-  uint32_t *v17;
-  uint32_t *v18;
-  uint32_t *v19;
-  uint32_t *v20;
-  uint32_t *v21;
-  uint32_t *v22;
-  uint32_t *v23;
-  uint32_t *v24;
-  uint32_t *v25;
-
-  if ( a2 != nullptr )
-  {
-    while ( 1 )
-    {
-      v2 = (uint32_t *)a2[3];
-      v21 = v2;
-      if ( v2 != nullptr )
-      {
-        while ( 1 )
-        {
-          v3 = (uint32_t *)v2[3];
-          v22 = v3;
-          if ( v3 != nullptr )
-          {
-            while ( 1 )
-            {
-              v4 = (uint32_t *)v3[3];
-              v23 = v4;
-              if ( v4 != nullptr )
-              {
-                while ( 1 )
-                {
-                  v5 = (uint32_t *)v4[3];
-                  v24 = v5;
-                  if ( v5 != nullptr )
-                  {
-                    while ( 1 )
-                    {
-                      v6 = (uint32_t *)v5[3];
-                      v25 = v6;
-                      if ( v6 != nullptr )
-                      {
-                        while ( 1 )
-                        {
-                          v7 = (uint32_t *)v6[3];
-                          v20 = v7;
-                          if ( v7 != nullptr )
-                          {
-                            while ( 1 )
-                            {
-                              v8 = (uint32_t *)v7[3];
-                              v19 = v8;
-                              if ( v8 != nullptr )
-                              {
-                                while ( 1 )
-                                {
-                                  v9 = v8[3];
-                                  if ( v9 != 0 )
-                                  {
-                                    while ( 1 )
-                                    {
-                                      g4_std::Rb_tree_string_pair_string_const_46467f::M_erase(
-                                        a1,
-                                        *(void **)(v9 + 12));
-                                      v10 = *(uint32_t *)(v9 + 8);
-                                      g4_std::string::Destroy(v9 + 16);
-                                      opDelete((void *)v9);
-                                      if ( v10 == 0 )
-                                        break;
-                                      v9 = v10;
-                                    }
-                                  }
-                                  v11 = (uint32_t *)v19[2];
-                                  g4_std::string::Destroy(v19 + 4);
-                                  opDelete(v19);
-                                  if ( v11 == nullptr )
-                                    break;
-                                  v19 = v11;
-                                  v8 = v11;
-                                }
-                              }
-                              v12 = (uint32_t *)v20[2];
-                              g4_std::string::Destroy(v20 + 4);
-                              opDelete(v20);
-                              if ( v12 == nullptr )
-                                break;
-                              v20 = v12;
-                              v7 = v12;
-                            }
-                          }
-                          v13 = (uint32_t *)v25[2];
-                          g4_std::string::Destroy(v25 + 4);
-                          opDelete(v25);
-                          if ( v13 == nullptr )
-                            break;
-                          v25 = v13;
-                          v6 = v13;
-                        }
-                      }
-                      v14 = (uint32_t *)v24[2];
-                      g4_std::string::Destroy(v24 + 4);
-                      opDelete(v24);
-                      if ( v14 == nullptr )
-                        break;
-                      v24 = v14;
-                      v5 = v14;
-                    }
-                  }
-                  v15 = (uint32_t *)v23[2];
-                  g4_std::string::Destroy(v23 + 4);
-                  opDelete(v23);
-                  if ( v15 == nullptr )
-                    break;
-                  v23 = v15;
-                  v4 = v15;
-                }
-              }
-              v16 = (uint32_t *)v22[2];
-              g4_std::string::Destroy(v22 + 4);
-              opDelete(v22);
-              if ( v16 == nullptr )
-                break;
-              v22 = v16;
-              v3 = v16;
-            }
-          }
-          v17 = (uint32_t *)v21[2];
-          g4_std::string::Destroy(v21 + 4);
-          opDelete(v21);
-          if ( v17 == nullptr )
-            break;
-          v21 = v17;
-          v2 = v17;
-        }
-      }
-      v18 = (uint32_t *)a2[2];
-      g4_std::string::Destroy(a2 + 4);
-      opDelete(a2);
-      if ( v18 == nullptr )
-        break;
-      a2 = v18;
-    }
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: g4_std::Rb_tree_string_pair_string_const_d5a7e2::M_erase  (binary VA: 0xc0c4f0)
-// Original: std::_Rb_tree<std::string,std::pair<std::string const,VIPSettingStorage::MissionInfo>,std::_Select1st<std::pair<std::string const,VIPSettingStorage::MissionInfo>>,std::less<std::string>,std::allocator<std::pair<std::string const,VIPSettingStorage::MissionInfo>>>::_M_erase
-// ----------------------------------------------------------------------------
-void g4_std::Rb_tree_string_pair_string_const_d5a7e2::M_erase(const void *a1_ptr, uint32_t *a2)
-{
-  int a1 = (int)(uintptr_t)a1_ptr;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  int v9;
-  int v10;
-  uint32_t *v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  uint32_t *v14;
-  uint32_t *v15;
-  uint32_t *v16;
-  uint32_t *v17;
-  uint32_t *v18;
-  uint32_t *v19;
-  uint32_t *v20;
-  uint32_t *v21;
-  uint32_t *v22;
-  uint32_t *v23;
-  uint32_t *v24;
-  uint32_t *v25;
-
-  if ( a2 != nullptr )
-  {
-    while ( 1 )
-    {
-      v2 = (uint32_t *)a2[3];
-      v21 = v2;
-      if ( v2 != nullptr )
-      {
-        while ( 1 )
-        {
-          v3 = (uint32_t *)v2[3];
-          v22 = v3;
-          if ( v3 != nullptr )
-          {
-            while ( 1 )
-            {
-              v4 = (uint32_t *)v3[3];
-              v23 = v4;
-              if ( v4 != nullptr )
-              {
-                while ( 1 )
-                {
-                  v5 = (uint32_t *)v4[3];
-                  v24 = v5;
-                  if ( v5 != nullptr )
-                  {
-                    while ( 1 )
-                    {
-                      v6 = (uint32_t *)v5[3];
-                      v25 = v6;
-                      if ( v6 != nullptr )
-                      {
-                        while ( 1 )
-                        {
-                          v7 = (uint32_t *)v6[3];
-                          v20 = v7;
-                          if ( v7 != nullptr )
-                          {
-                            while ( 1 )
-                            {
-                              v8 = (uint32_t *)v7[3];
-                              v19 = v8;
-                              if ( v8 != nullptr )
-                              {
-                                while ( 1 )
-                                {
-                                  v9 = v8[3];
-                                  if ( v9 != 0 )
-                                  {
-                                    while ( 1 )
-                                    {
-                                      g4_std::Rb_tree_string_pair_string_const_d5a7e2::M_erase(
-                                        a1,
-                                        *(void **)(v9 + 12));
-                                      v10 = *(uint32_t *)(v9 + 8);
-                                      g4_std::string::Destroy(v9 + 16);
-                                      opDelete((void *)v9);
-                                      if ( v10 == 0 )
-                                        break;
-                                      v9 = v10;
-                                    }
-                                  }
-                                  v11 = (uint32_t *)v19[2];
-                                  g4_std::string::Destroy(v19 + 4);
-                                  opDelete(v19);
-                                  if ( v11 == nullptr )
-                                    break;
-                                  v19 = v11;
-                                  v8 = v11;
-                                }
-                              }
-                              v12 = (uint32_t *)v20[2];
-                              g4_std::string::Destroy(v20 + 4);
-                              opDelete(v20);
-                              if ( v12 == nullptr )
-                                break;
-                              v20 = v12;
-                              v7 = v12;
-                            }
-                          }
-                          v13 = (uint32_t *)v25[2];
-                          g4_std::string::Destroy(v25 + 4);
-                          opDelete(v25);
-                          if ( v13 == nullptr )
-                            break;
-                          v25 = v13;
-                          v6 = v13;
-                        }
-                      }
-                      v14 = (uint32_t *)v24[2];
-                      g4_std::string::Destroy(v24 + 4);
-                      opDelete(v24);
-                      if ( v14 == nullptr )
-                        break;
-                      v24 = v14;
-                      v5 = v14;
-                    }
-                  }
-                  v15 = (uint32_t *)v23[2];
-                  g4_std::string::Destroy(v23 + 4);
-                  opDelete(v23);
-                  if ( v15 == nullptr )
-                    break;
-                  v23 = v15;
-                  v4 = v15;
-                }
-              }
-              v16 = (uint32_t *)v22[2];
-              g4_std::string::Destroy(v22 + 4);
-              opDelete(v22);
-              if ( v16 == nullptr )
-                break;
-              v22 = v16;
-              v3 = v16;
-            }
-          }
-          v17 = (uint32_t *)v21[2];
-          g4_std::string::Destroy(v21 + 4);
-          opDelete(v21);
-          if ( v17 == nullptr )
-            break;
-          v21 = v17;
-          v2 = v17;
-        }
-      }
-      v18 = (uint32_t *)a2[2];
-      g4_std::string::Destroy(a2 + 4);
-      opDelete(a2);
-      if ( v18 == nullptr )
-        break;
-      a2 = v18;
-    }
-  }
-}
-
-
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
 #include "Core/Utils/G4VtableBind.h"

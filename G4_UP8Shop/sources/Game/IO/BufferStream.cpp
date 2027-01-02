@@ -308,46 +308,54 @@ uint8_t *BufferStream::GetBytes(int count)
 
 
 // ============================================================================
-// Moved verbatim from Game/Menu/TU22..TU38 (Stage 1 Wave 2B Move)
+// Stage 1 temporary ABI bridges for unmigrated TU08 & sources/Recovered/*.c callers
 // ============================================================================
 
-// Function: sub_C207F0  (binary VA: 0xc207f0) -> BufferStream::GetBufferPtr
-const void *sub_C207F0(const void *a1)
+// Binary VA: 0xc207f0
+// Stage 1 temporary ABI bridge for unmigrated TU08 callers (remove once migrated).
+const void *sub_C207F0(const void *self)
 {
-  return static_cast<const BufferStream *>(a1)->BufferStream::GetBufferPtr();
+    return static_cast<const BufferStream *>(self)->BufferStream::GetBufferPtr();
 }
 
-// Function: sub_C20870  (binary VA: 0xc20870) -> BufferStream::Close
-void sub_C20870(int a1)
+// Binary VA: 0xc20870
+// Stage 1 temporary ABI bridge for unmigrated TU08 & sources/Recovered/*.c callers (remove once migrated).
+void sub_C20870(int self)
 {
-  reinterpret_cast<BufferStream *>(a1)->BufferStream::Close();
+    reinterpret_cast<BufferStream *>(static_cast<uintptr_t>(self))->BufferStream::Close();
 }
 
-// Function: sub_C20A00  (binary VA: 0xc20a00) -> BufferStream::~BufferStream (D1)
-int (**sub_C20A00(int a1))(int)
+// Binary VA: 0xc20a00
+// Stage 1 temporary ABI bridge for unmigrated TU08 & sources/Recovered/*.c callers (remove once migrated).
+int (**sub_C20A00(int self))(int)
 {
-  reinterpret_cast<BufferStream *>(a1)->BufferStream::~BufferStream();
-  return (int (**)(int))(uintptr_t)(&off_206B7E8);
+    reinterpret_cast<BufferStream *>(static_cast<uintptr_t>(self))->BufferStream::~BufferStream();
+    return reinterpret_cast<int (**)(int)>(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(&off_206B7E8)));
 }
 
-// Function: sub_C20A80  (binary VA: 0xc20a80) -> BufferStream::Seek
-int sub_C20A80(int a1, int a2, int a3)
+// Binary VA: 0xc20a80
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+int sub_C20A80(int self, int offset, int origin)
 {
-  return reinterpret_cast<BufferStream *>(a1)->BufferStream::Seek(a2, a3);
+    return reinterpret_cast<BufferStream *>(static_cast<uintptr_t>(self))->BufferStream::Seek(offset, origin);
 }
 
-// Function: sub_C20DF0  (binary VA: 0xc20df0) -> BufferStream::BufferStream(int, int, void*, bool)
-int sub_C20DF0(int a1, int a2, int a3, int a4, uint8_t a5)
+// Binary VA: 0xc20df0
+// Stage 1 temporary ABI bridge for unmigrated TU08 & sources/Recovered/*.c callers (remove once migrated).
+int sub_C20DF0(int self, int mode, int size, int buffer, uint8_t ownsBuffer)
 {
-  new (reinterpret_cast<void *>(a1)) BufferStream(a2, a3, reinterpret_cast<void *>(a4), a5 != 0);
-  return a5;
+    new (reinterpret_cast<void *>(static_cast<uintptr_t>(self)))
+        BufferStream(mode, size, reinterpret_cast<void *>(static_cast<uintptr_t>(buffer)), ownsBuffer != 0);
+    return ownsBuffer;
 }
 
-// Function: sub_C20EC0  (binary VA: 0xc20ec0) -> BufferStream::BufferStream(int, int, void*)
-int sub_C20EC0(int a1, int a2, int a3, int a4)
+// Binary VA: 0xc20ec0
+// Stage 1 temporary ABI bridge for unmigrated TU08 & sources/Recovered/*.c callers (remove once migrated).
+int sub_C20EC0(int self, int mode, int size, int buffer)
 {
-  new (reinterpret_cast<void *>(a1)) BufferStream(a2, a3, reinterpret_cast<void *>(a4));
-  return a2;
+    new (reinterpret_cast<void *>(static_cast<uintptr_t>(self)))
+        BufferStream(mode, size, reinterpret_cast<void *>(static_cast<uintptr_t>(buffer)));
+    return mode;
 }
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===

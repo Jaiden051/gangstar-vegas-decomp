@@ -1,846 +1,376 @@
 #include "Core/Utils/G4SecureUInt32.h"
 #include "Core/Utils/DecompTypes.h"
 
-#include <cstring>
+#include <cstdlib>
+#include <ctime>
 #include <new>
 
-extern "C" void g4r_bdf6f0(void);
+namespace {
+
+constexpr uint32_t kSentinelBypassValue = 0xFFFFFFFFu;
+
+// Global salt backing G4SecureUInt32 (dword_20DE650, initialized by G4SecureUInt32::InitKey).
+uint32_t &SecureUIntKey()
+{
+    return reinterpret_cast<uint32_t &>(dword_20DE650);
+}
+
+// Decodes without repairing m_value/m_salted (used by mutating operators +=, -=, ++, --).
+uint32_t DecodeUnrepaired(const G4SecureUInt32 &slot)
+{
+    if (slot.m_value == kSentinelBypassValue)
+        return kSentinelBypassValue;
+    return slot.m_salted - SecureUIntKey();
+}
+
+// Decodes and repairs m_value/m_salted if tampered (sentinel 0xFFFFFFFF bypasses decode).
+uint32_t DecodeAndRepair(const G4SecureUInt32 &slot)
+{
+    if (slot.m_value == kSentinelBypassValue)
+        return kSentinelBypassValue;
+    const uint32_t decoded = slot.m_salted - SecureUIntKey();
+    if (slot.m_value != decoded)
+    {
+        slot.m_value = decoded;
+        slot.m_salted = decoded + SecureUIntKey();
+    }
+    return decoded;
+}
+
+} // namespace
+
+// Binary VA: 0xbdf6f0 (migrated from g4r_bdf6f0)
+// Original v1.8.2f behavior: infinite self-recursion when called by value
+// (regparm(2) clone of operator<<(ostream&, G4SecureUInt32), mirroring G4SecureInt32 0xbdec30).
+void *G4SecureUInt32_WriteToStreamByValueImpl(void *os, const G4SecureUInt32 *rhs)
+{
+    G4SecureUInt32 copy;
+    copy.m_value = rhs->m_value;
+    copy.m_salted = rhs->m_value + SecureUIntKey();
+    G4SecureUInt32_WriteToStreamByValueImpl(os, &copy);
+    return os;
+}
+
+// Binary VA: 0xbdf740
+void G4SecureUInt32::InitKey()
+{
+    srand48(std::time(nullptr));
+    dword_20DE654 = static_cast<int>(lrand48());
+    SecureUIntKey() = static_cast<uint32_t>(lrand48());
+}
+
+// Binary VA: 0xbdf780
+G4SecureUInt32::G4SecureUInt32()
+    : m_value(0u)
+    , m_salted(SecureUIntKey())
+{
+}
+
+// Binary VA: 0xbdf7a0
+G4SecureUInt32::G4SecureUInt32(uint32_t value)
+    : m_value(value)
+    , m_salted(value + SecureUIntKey())
+{
+}
+
+// Binary VA: 0xbdf7c0
+G4SecureUInt32 *G4SecureUInt32::SetValue(uint32_t value)
+{
+    m_value = value;
+    m_salted = value + SecureUIntKey();
+    return this;
+}
+
+// Binary VA: 0xbdf7e0
+uint32_t G4SecureUInt32::GetValue() const
+{
+    return DecodeAndRepair(*this);
+}
+
+// Binary VA: 0xbdf830
+G4SecureUInt32 &G4SecureUInt32::operator+=(uint32_t delta)
+{
+    const uint32_t updated = DecodeUnrepaired(*this) + delta;
+    m_value = updated;
+    m_salted = updated + SecureUIntKey();
+    return *this;
+}
+
+// Binary VA: 0xbdf870
+G4SecureUInt32 &G4SecureUInt32::operator-=(uint32_t delta)
+{
+    const uint32_t updated = DecodeUnrepaired(*this) - delta;
+    m_value = updated;
+    m_salted = updated + SecureUIntKey();
+    return *this;
+}
+
+// Binary VA: 0xbdf8b0
+G4SecureUInt32 &G4SecureUInt32::operator=(uint32_t value)
+{
+    m_value = value;
+    m_salted = value + SecureUIntKey();
+    return *this;
+}
+
+// Binary VA: 0xbdf8d0
+bool G4SecureUInt32_EqualsInt(const G4SecureUInt32 &lhs, int32_t rhs)
+{
+    return static_cast<int32_t>(DecodeAndRepair(lhs)) == rhs;
+}
+
+// Binary VA: 0xbdf910
+bool G4SecureUInt32_EqualsUInt(const G4SecureUInt32 &lhs, uint32_t rhs)
+{
+    return DecodeAndRepair(lhs) == rhs;
+}
+
+// Binary VA: 0xbdf950
+bool G4SecureUInt32_LessOrEqualInt(const G4SecureUInt32 &lhs, uint32_t rhs)
+{
+    return DecodeAndRepair(lhs) <= rhs;
+}
+
+// Binary VA: 0xbdf990
+bool G4SecureUInt32_LessOrEqualUInt(const G4SecureUInt32 &lhs, uint32_t rhs)
+{
+    return DecodeAndRepair(lhs) <= rhs;
+}
+
+// Binary VA: 0xbdf9d0
+bool G4SecureUInt32_LessThanInt(const G4SecureUInt32 &lhs, uint32_t rhs)
+{
+    return DecodeAndRepair(lhs) < rhs;
+}
+
+// Binary VA: 0xbdfa10
+bool G4SecureUInt32_LessThanUInt(const G4SecureUInt32 &lhs, uint32_t rhs)
+{
+    return DecodeAndRepair(lhs) < rhs;
+}
+
+// Binary VA: 0xbdfa50
+bool G4SecureUInt32_GreaterOrEqual(const G4SecureUInt32 &lhs, uint32_t rhs)
+{
+    return DecodeAndRepair(lhs) >= rhs;
+}
+
+// Binary VA: 0xbdfa90
+bool G4SecureUInt32_GreaterThan(const G4SecureUInt32 &lhs, uint32_t rhs)
+{
+    return DecodeAndRepair(lhs) > rhs;
+}
+
+// Binary VA: 0xbdfad0
+uint32_t G4SecureUInt32_MulScalar(const G4SecureUInt32 &lhs, uint32_t rhs)
+{
+    return DecodeAndRepair(lhs) * rhs;
+}
+
+// Binary VA: 0xbdfb10
+uint32_t G4SecureUInt32_DivScalar(const G4SecureUInt32 &lhs, uint32_t rhs)
+{
+    return DecodeAndRepair(lhs) / rhs;
+}
+
+// Binary VA: 0xbdfb70
+uint32_t G4SecureUInt32_AddScalar(const G4SecureUInt32 &lhs, uint32_t rhs)
+{
+    return DecodeAndRepair(lhs) + rhs;
+}
+
+// Binary VA: 0xbdfbb0
+uint32_t G4SecureUInt32_SubScalar(const G4SecureUInt32 &lhs, uint32_t rhs)
+{
+    return DecodeAndRepair(lhs) - rhs;
+}
+
+// Binary VA: 0xbdfbf0
+uint32_t G4SecureUInt32_MulSecure(const G4SecureUInt32 &lhs, const G4SecureUInt32 &rhs)
+{
+    const uint32_t lhsVal = DecodeAndRepair(lhs);
+    const uint32_t rhsVal = DecodeAndRepair(rhs);
+    return lhsVal * rhsVal;
+}
+
+// Binary VA: 0xbdfc60
+uint32_t G4SecureUInt32_DivSecure(const G4SecureUInt32 &lhs, const G4SecureUInt32 &rhs)
+{
+    const uint32_t lhsVal = DecodeAndRepair(lhs);
+    const uint32_t rhsVal = DecodeAndRepair(rhs);
+    return lhsVal / rhsVal;
+}
+
+// Binary VA: 0xbdfcd0
+uint32_t G4SecureUInt32_AddSecure(const G4SecureUInt32 &lhs, const G4SecureUInt32 &rhs)
+{
+    const uint32_t lhsVal = DecodeAndRepair(lhs);
+    const uint32_t rhsVal = DecodeAndRepair(rhs);
+    return lhsVal + rhsVal;
+}
+
+// Binary VA: 0xbdfd40
+uint32_t G4SecureUInt32_SubSecure(const G4SecureUInt32 &lhs, const G4SecureUInt32 &rhs)
+{
+    const uint32_t lhsVal = DecodeAndRepair(lhs);
+    const uint32_t rhsVal = DecodeAndRepair(rhs);
+    return lhsVal - rhsVal;
+}
+
+// Binary VA: 0xbdfdb0
+uint32_t G4SecureUInt32_Negate(const G4SecureUInt32 &slot)
+{
+    return static_cast<uint32_t>(-static_cast<int32_t>(DecodeAndRepair(slot)));
+}
+
+// Binary VA: 0xbdfdf0
+G4SecureUInt32 &G4SecureUInt32_PreDecrement(G4SecureUInt32 &slot)
+{
+    const uint32_t updated = DecodeUnrepaired(slot) - 1u;
+    slot.m_value = updated;
+    slot.m_salted = updated + SecureUIntKey();
+    return slot;
+}
+
+// Binary VA: 0xbdfe30
+// Original v1.8.2f behavior: postfix -- returns *this by reference rather than a pre-decrement copy.
+G4SecureUInt32 &G4SecureUInt32_PostDecrement(G4SecureUInt32 &slot)
+{
+    const uint32_t updated = DecodeUnrepaired(slot) - 1u;
+    slot.m_value = updated;
+    slot.m_salted = updated + SecureUIntKey();
+    return slot;
+}
+
+// Binary VA: 0xbdfe70
+G4SecureUInt32 &G4SecureUInt32_PreIncrement(G4SecureUInt32 &slot)
+{
+    const uint32_t updated = DecodeUnrepaired(slot) + 1u;
+    slot.m_value = updated;
+    slot.m_salted = updated + SecureUIntKey();
+    return slot;
+}
+
+// Binary VA: 0xbdfeb0
+// Original v1.8.2f behavior: postfix ++ returns *this by reference rather than a pre-increment copy.
+G4SecureUInt32 &G4SecureUInt32_PostIncrement(G4SecureUInt32 &slot)
+{
+    const uint32_t updated = DecodeUnrepaired(slot) + 1u;
+    slot.m_value = updated;
+    slot.m_salted = updated + SecureUIntKey();
+    return slot;
+}
+
+// Binary VA: 0xbdfef0
+uint32_t G4SecureUInt32_SubScalarLhs(uint32_t lhs, const G4SecureUInt32 &rhs)
+{
+    return lhs - DecodeAndRepair(rhs);
+}
+
+// Binary VA: 0xbdff30
+uint32_t G4SecureUInt32_AddScalarLhs(int32_t lhs, const G4SecureUInt32 &rhs)
+{
+    return static_cast<uint32_t>(lhs) + DecodeAndRepair(rhs);
+}
+
+// Binary VA: 0xbdff70
+uint32_t G4SecureUInt32_AddUIntLhs(uint32_t lhs, const G4SecureUInt32 &rhs)
+{
+    return lhs + DecodeAndRepair(rhs);
+}
+
+// Binary VA: 0xbdffb0
+uint32_t G4SecureUInt32_MulScalarLhs(uint32_t lhs, const G4SecureUInt32 &rhs)
+{
+    return lhs * DecodeAndRepair(rhs);
+}
+
+// Binary VA: 0xbdfff0
+uint32_t G4SecureUInt32_DivScalarLhs(uint32_t lhs, const G4SecureUInt32 &rhs)
+{
+    return lhs / DecodeAndRepair(rhs);
+}
+
+// Binary VA: 0xbe0050
+uint32_t G4SecureUInt32_DivFloatLhs(float lhs, const G4SecureUInt32 &rhs)
+{
+    const uint32_t decoded = DecodeAndRepair(rhs);
+    return static_cast<uint32_t>(lhs / static_cast<float>(decoded));
+}
+
+// Binary VA: 0xbe00e0
+uint32_t G4SecureUInt32_DivUIntLhs(uint32_t lhs, const G4SecureUInt32 &rhs)
+{
+    return lhs / DecodeAndRepair(rhs);
+}
+
+// Binary VA: 0xbe0140
+bool G4SecureUInt32_LteScalarLhs(uint32_t lhs, const G4SecureUInt32 &rhs)
+{
+    return lhs <= DecodeAndRepair(rhs);
+}
+
+// Binary VA: 0xbe0180
+bool G4SecureUInt32_LteUIntLhs(uint32_t lhs, const G4SecureUInt32 &rhs)
+{
+    return lhs <= DecodeAndRepair(rhs);
+}
+
+// Binary VA: 0xbe01c0
+void *G4SecureUInt32_WriteToStream(void *os, const G4SecureUInt32 &rhs)
+{
+    sub_192D8B0(reinterpret_cast<uint32_t *>(os), static_cast<int>(rhs.m_value));
+    return os;
+}
+
+// Binary VA: 0xbe0200
+// Original v1.8.2f behavior: builds salted copy and forwards to infinite-recursion clone 0xbdf6f0.
+void *G4SecureUInt32_WriteToStreamByValue(void *os, const G4SecureUInt32 &rhs)
+{
+    G4SecureUInt32 copy;
+    copy.m_value = rhs.m_value;
+    copy.m_salted = rhs.m_value + SecureUIntKey();
+    G4SecureUInt32_WriteToStreamByValueImpl(os, &copy);
+    return os;
+}
 
 // ============================================================================
-// Moved verbatim from Game/Menu/TU22..TU38 (Stage 1 Wave 2B Move)
+// Stage 1 temporary ABI bridges for unmigrated external C++ & high-fanout
+// sources/Recovered/*.c callers (remove once callers are migrated).
 // ============================================================================
-// ----------------------------------------------------------------------------
-// Function: sub_BDF6F0  (binary VA: 0xbdf6f0)
-// Original: sub_BDF6F0
-// ----------------------------------------------------------------------------
-int sub_BDF6F0(int a1, uint32_t *a2)
+
+// Stage 1 temporary ABI bridge for unmigrated SceneUserDataAndGameplayMisc.cpp caller.
+uint32_t *sub_BDF780(uint32_t *self)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_bdf6f0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
+    return reinterpret_cast<uint32_t *>(new (self) G4SecureUInt32());
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_BDF740  (binary VA: 0xbdf740)
-// Original: sub_BDF740
-// ----------------------------------------------------------------------------
-int sub_BDF740()
+// Stage 1 temporary ABI bridge for unmigrated TU16/TU09 & sources/Recovered/*.c callers.
+uint32_t *sub_BDF7A0(uint32_t *self, int value)
 {
-  time_t v0;
-  int result;
-
-  v0 = time(nullptr);
-  srand48(v0);
-  dword_20DE654 = lrand48();
-  result = lrand48();
-  dword_20DE650 = result;
-  return result;
+    return reinterpret_cast<uint32_t *>(new (self) G4SecureUInt32(static_cast<uint32_t>(value)));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_BDF780  (binary VA: 0xbdf780)
-// Original: sub_BDF780
-// ----------------------------------------------------------------------------
-uint32_t * sub_BDF780(uint32_t *a1)
+// Stage 1 temporary ABI bridge for unmigrated TU20 & sources/Recovered/*.c callers.
+int sub_BDF7E0(int *self)
 {
-  *a1 = 0;
-  a1[1] = dword_20DE650;
-  return a1;
+    return static_cast<int>(reinterpret_cast<const G4SecureUInt32 *>(self)->GetValue());
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_BDF7A0  (binary VA: 0xbdf7a0)
-// Original: sub_BDF7A0
-// ----------------------------------------------------------------------------
-uint32_t * sub_BDF7A0(uint32_t *a1, int a2)
+// Stage 1 temporary ABI bridge for unmigrated TU11 callers.
+bool sub_BDFA10(unsigned int *self, unsigned int rhs)
 {
-  *a1 = a2;
-  a1[1] = dword_20DE650 + a2;
-  return a1;
+    return G4SecureUInt32_LessThanUInt(*reinterpret_cast<const G4SecureUInt32 *>(self), rhs);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_BDF7C0  (binary VA: 0xbdf7c0)
-// Original: sub_BDF7C0
-// ----------------------------------------------------------------------------
-uint32_t * sub_BDF7C0(uint32_t *a1, int a2)
+// Stage 1 temporary ABI bridge for unmigrated TU16 & recovered_gameplay.c callers.
+bool sub_BDFA50(unsigned int *self, unsigned int rhs)
 {
-  *a1 = a2;
-  a1[1] = dword_20DE650 + a2;
-  return a1;
+    return G4SecureUInt32_GreaterOrEqual(*reinterpret_cast<const G4SecureUInt32 *>(self), rhs);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_BDF7E0  (binary VA: 0xbdf7e0)
-// Original: sub_BDF7E0
-// ----------------------------------------------------------------------------
-int sub_BDF7E0(int *a1)
+// Stage 1 temporary ABI bridge for unmigrated TU11 & sources/Recovered/*.c callers.
+int sub_BDFB10(unsigned int *self, unsigned int rhs)
 {
-  int result;
-
-  result = -1;
-  if ( *a1 != -1 )
-  {
-    result = a1[1] - dword_20DE650;
-    if ( *a1 != result )
-    {
-      *a1 = result;
-      a1[1] = result + dword_20DE650;
-    }
-  }
-  return result;
+    return static_cast<int>(G4SecureUInt32_DivScalar(*reinterpret_cast<const G4SecureUInt32 *>(self), rhs));
 }
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDF830  (binary VA: 0xbdf830)
-// Original: sub_BDF830
-// ----------------------------------------------------------------------------
-uint32_t * sub_BDF830(uint32_t *a1, int a2)
-{
-  uint32_t *result;
-  int v3;
-  int v4;
-
-  result = a1;
-  v3 = -1;
-  if ( *a1 != -1 )
-    v3 = a1[1] - dword_20DE650;
-  v4 = a2 + v3;
-  *a1 = v4;
-  a1[1] = dword_20DE650 + v4;
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDF870  (binary VA: 0xbdf870)
-// Original: sub_BDF870
-// ----------------------------------------------------------------------------
-uint32_t * sub_BDF870(uint32_t *a1, int a2)
-{
-  uint32_t *result;
-  int v3;
-  int v4;
-
-  result = a1;
-  v3 = -1;
-  if ( *a1 != -1 )
-    v3 = a1[1] - dword_20DE650;
-  v4 = v3 - a2;
-  *a1 = v4;
-  a1[1] = dword_20DE650 + v4;
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDF8B0  (binary VA: 0xbdf8b0)
-// Original: sub_BDF8B0
-// ----------------------------------------------------------------------------
-uint32_t * sub_BDF8B0(uint32_t *a1, int a2)
-{
-  *a1 = a2;
-  a1[1] = dword_20DE650 + a2;
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDF8D0  (binary VA: 0xbdf8d0)
-// Original: sub_BDF8D0
-// ----------------------------------------------------------------------------
-bool sub_BDF8D0(int *a1, int a2)
-{
-  int v2;
-
-  v2 = -1;
-  if ( *a1 != -1 )
-  {
-    v2 = a1[1] - dword_20DE650;
-    if ( *a1 != v2 )
-    {
-      *a1 = v2;
-      a1[1] = v2 + dword_20DE650;
-    }
-  }
-  return a2 == v2;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDF910  (binary VA: 0xbdf910)
-// Original: sub_BDF910
-// ----------------------------------------------------------------------------
-bool sub_BDF910(int *a1, int a2)
-{
-  int v2;
-
-  v2 = -1;
-  if ( *a1 != -1 )
-  {
-    v2 = a1[1] - dword_20DE650;
-    if ( *a1 != v2 )
-    {
-      *a1 = v2;
-      a1[1] = v2 + dword_20DE650;
-    }
-  }
-  return a2 == v2;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDF950  (binary VA: 0xbdf950)
-// Original: sub_BDF950
-// ----------------------------------------------------------------------------
-bool sub_BDF950(unsigned int *a1, unsigned int a2)
-{
-  unsigned int v2;
-
-  v2 = 0xFFFFFFFF;
-  if ( *a1 != -1 )
-  {
-    v2 = a1[1] - dword_20DE650;
-    if ( *a1 != v2 )
-    {
-      *a1 = v2;
-      a1[1] = v2 + dword_20DE650;
-    }
-  }
-  return a2 >= v2;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDF990  (binary VA: 0xbdf990)
-// Original: sub_BDF990
-// ----------------------------------------------------------------------------
-bool sub_BDF990(unsigned int *a1, unsigned int a2)
-{
-  unsigned int v2;
-
-  v2 = 0xFFFFFFFF;
-  if ( *a1 != -1 )
-  {
-    v2 = a1[1] - dword_20DE650;
-    if ( *a1 != v2 )
-    {
-      *a1 = v2;
-      a1[1] = v2 + dword_20DE650;
-    }
-  }
-  return a2 >= v2;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDF9D0  (binary VA: 0xbdf9d0)
-// Original: sub_BDF9D0
-// ----------------------------------------------------------------------------
-bool sub_BDF9D0(unsigned int *a1, unsigned int a2)
-{
-  unsigned int v2;
-
-  v2 = 0xFFFFFFFF;
-  if ( *a1 != -1 )
-  {
-    v2 = a1[1] - dword_20DE650;
-    if ( *a1 != v2 )
-    {
-      *a1 = v2;
-      a1[1] = v2 + dword_20DE650;
-    }
-  }
-  return a2 > v2;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDFA10  (binary VA: 0xbdfa10)
-// Original: sub_BDFA10
-// ----------------------------------------------------------------------------
-bool sub_BDFA10(unsigned int *a1, unsigned int a2)
-{
-  unsigned int v2;
-
-  v2 = 0xFFFFFFFF;
-  if ( *a1 != -1 )
-  {
-    v2 = a1[1] - dword_20DE650;
-    if ( *a1 != v2 )
-    {
-      *a1 = v2;
-      a1[1] = v2 + dword_20DE650;
-    }
-  }
-  return a2 > v2;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDFA50  (binary VA: 0xbdfa50)
-// Original: sub_BDFA50
-// ----------------------------------------------------------------------------
-bool sub_BDFA50(unsigned int *a1, unsigned int a2)
-{
-  unsigned int v2;
-
-  v2 = 0xFFFFFFFF;
-  if ( *a1 != -1 )
-  {
-    v2 = a1[1] - dword_20DE650;
-    if ( *a1 != v2 )
-    {
-      *a1 = v2;
-      a1[1] = v2 + dword_20DE650;
-    }
-  }
-  return a2 <= v2;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDFA90  (binary VA: 0xbdfa90)
-// Original: sub_BDFA90
-// ----------------------------------------------------------------------------
-bool sub_BDFA90(unsigned int *a1, unsigned int a2)
-{
-  unsigned int v2;
-
-  v2 = 0xFFFFFFFF;
-  if ( *a1 != -1 )
-  {
-    v2 = a1[1] - dword_20DE650;
-    if ( *a1 != v2 )
-    {
-      *a1 = v2;
-      a1[1] = v2 + dword_20DE650;
-    }
-  }
-  return a2 < v2;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDFAD0  (binary VA: 0xbdfad0)
-// Original: sub_BDFAD0
-// ----------------------------------------------------------------------------
-int sub_BDFAD0(int *a1, int a2)
-{
-  int v2;
-
-  v2 = -1;
-  if ( *a1 != -1 )
-  {
-    v2 = a1[1] - dword_20DE650;
-    if ( *a1 != v2 )
-    {
-      *a1 = v2;
-      a1[1] = v2 + dword_20DE650;
-    }
-  }
-  return a2 * v2;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDFB10  (binary VA: 0xbdfb10)
-// Original: sub_BDFB10
-// ----------------------------------------------------------------------------
-int sub_BDFB10(unsigned int *a1, unsigned int a2)
-{
-  unsigned int v2;
-
-  v2 = 0xFFFFFFFF;
-  if ( *a1 != -1 )
-  {
-    v2 = a1[1] - dword_20DE650;
-    if ( *a1 != v2 )
-    {
-      *a1 = v2;
-      a1[1] = v2 + dword_20DE650;
-    }
-  }
-  return v2 / a2;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDFB70  (binary VA: 0xbdfb70)
-// Original: sub_BDFB70
-// ----------------------------------------------------------------------------
-int sub_BDFB70(int *a1, int a2)
-{
-  int v2;
-
-  v2 = -1;
-  if ( *a1 != -1 )
-  {
-    v2 = a1[1] - dword_20DE650;
-    if ( *a1 != v2 )
-    {
-      *a1 = v2;
-      a1[1] = v2 + dword_20DE650;
-    }
-  }
-  return a2 + v2;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDFBB0  (binary VA: 0xbdfbb0)
-// Original: sub_BDFBB0
-// ----------------------------------------------------------------------------
-int sub_BDFBB0(int *a1, int a2)
-{
-  int v2;
-
-  v2 = -1;
-  if ( *a1 != -1 )
-  {
-    v2 = a1[1] - dword_20DE650;
-    if ( *a1 != v2 )
-    {
-      *a1 = v2;
-      a1[1] = v2 + dword_20DE650;
-    }
-  }
-  return v2 - a2;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDFBF0  (binary VA: 0xbdfbf0)
-// Original: sub_BDFBF0
-// ----------------------------------------------------------------------------
-int sub_BDFBF0(int *a1, int *a2)
-{
-  int v2;
-  int v3;
-
-  v2 = -1;
-  if ( *a1 != -1 )
-  {
-    v2 = a1[1] - dword_20DE650;
-    if ( *a1 != v2 )
-    {
-      *a1 = v2;
-      a1[1] = v2 + dword_20DE650;
-    }
-  }
-  v3 = -1;
-  if ( *a2 != -1 )
-  {
-    v3 = a2[1] - dword_20DE650;
-    if ( *a2 != v3 )
-    {
-      *a2 = v3;
-      a2[1] = v3 + dword_20DE650;
-    }
-  }
-  return v2 * v3;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDFC60  (binary VA: 0xbdfc60)
-// Original: sub_BDFC60
-// ----------------------------------------------------------------------------
-int sub_BDFC60(unsigned int *a1, unsigned int *a2)
-{
-  unsigned int v2;
-  unsigned int v3;
-
-  v2 = 0xFFFFFFFF;
-  if ( *a1 != -1 )
-  {
-    v2 = a1[1] - dword_20DE650;
-    if ( *a1 != v2 )
-    {
-      *a1 = v2;
-      a1[1] = v2 + dword_20DE650;
-    }
-  }
-  v3 = 0xFFFFFFFF;
-  if ( *a2 != -1 )
-  {
-    v3 = a2[1] - dword_20DE650;
-    if ( *a2 != v3 )
-    {
-      *a2 = v3;
-      a2[1] = v3 + dword_20DE650;
-    }
-  }
-  return v2 / v3;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDFCD0  (binary VA: 0xbdfcd0)
-// Original: sub_BDFCD0
-// ----------------------------------------------------------------------------
-int sub_BDFCD0(int *a1, int *a2)
-{
-  int v2;
-  int v3;
-
-  v2 = -1;
-  if ( *a1 != -1 )
-  {
-    v2 = a1[1] - dword_20DE650;
-    if ( *a1 != v2 )
-    {
-      *a1 = v2;
-      a1[1] = v2 + dword_20DE650;
-    }
-  }
-  v3 = -1;
-  if ( *a2 != -1 )
-  {
-    v3 = a2[1] - dword_20DE650;
-    if ( *a2 != v3 )
-    {
-      *a2 = v3;
-      a2[1] = v3 + dword_20DE650;
-    }
-  }
-  return v2 + v3;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDFD40  (binary VA: 0xbdfd40)
-// Original: sub_BDFD40
-// ----------------------------------------------------------------------------
-int sub_BDFD40(int *a1, int *a2)
-{
-  int v2;
-  int v3;
-
-  v2 = -1;
-  if ( *a1 != -1 )
-  {
-    v2 = a1[1] - dword_20DE650;
-    if ( *a1 != v2 )
-    {
-      *a1 = v2;
-      a1[1] = v2 + dword_20DE650;
-    }
-  }
-  v3 = -1;
-  if ( *a2 != -1 )
-  {
-    v3 = a2[1] - dword_20DE650;
-    if ( *a2 != v3 )
-    {
-      *a2 = v3;
-      a2[1] = v3 + dword_20DE650;
-    }
-  }
-  return v2 - v3;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDFDB0  (binary VA: 0xbdfdb0)
-// Original: sub_BDFDB0
-// ----------------------------------------------------------------------------
-int sub_BDFDB0(int *a1)
-{
-  int v1;
-
-  v1 = -1;
-  if ( *a1 != -1 )
-  {
-    v1 = a1[1] - dword_20DE650;
-    if ( *a1 != v1 )
-    {
-      *a1 = v1;
-      a1[1] = v1 + dword_20DE650;
-    }
-  }
-  return -v1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDFDF0  (binary VA: 0xbdfdf0)
-// Original: sub_BDFDF0
-// ----------------------------------------------------------------------------
-int * sub_BDFDF0(int *a1)
-{
-  int *result;
-  int v2;
-  int v3;
-
-  result = a1;
-  v2 = -1;
-  if ( *a1 != -1 )
-    v2 = a1[1] - dword_20DE650;
-  v3 = v2 - 1;
-  *a1 = v3;
-  a1[1] = dword_20DE650 + v3;
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDFE30  (binary VA: 0xbdfe30)
-// Original: sub_BDFE30
-// ----------------------------------------------------------------------------
-int * sub_BDFE30(int *a1)
-{
-  int *result;
-  int v2;
-  int v3;
-
-  result = a1;
-  v2 = -1;
-  if ( *a1 != -1 )
-    v2 = a1[1] - dword_20DE650;
-  v3 = v2 - 1;
-  *a1 = v3;
-  a1[1] = dword_20DE650 + v3;
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDFE70  (binary VA: 0xbdfe70)
-// Original: sub_BDFE70
-// ----------------------------------------------------------------------------
-int * sub_BDFE70(int *a1)
-{
-  int *result;
-  int v2;
-  int v3;
-
-  result = a1;
-  v2 = -1;
-  if ( *a1 != -1 )
-    v2 = a1[1] - dword_20DE650;
-  v3 = v2 + 1;
-  *a1 = v3;
-  a1[1] = dword_20DE650 + v3;
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDFEB0  (binary VA: 0xbdfeb0)
-// Original: sub_BDFEB0
-// ----------------------------------------------------------------------------
-int * sub_BDFEB0(int *a1)
-{
-  int *result;
-  int v2;
-  int v3;
-
-  result = a1;
-  v2 = -1;
-  if ( *a1 != -1 )
-    v2 = a1[1] - dword_20DE650;
-  v3 = v2 + 1;
-  *a1 = v3;
-  a1[1] = dword_20DE650 + v3;
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDFEF0  (binary VA: 0xbdfef0)
-// Original: sub_BDFEF0
-// ----------------------------------------------------------------------------
-int sub_BDFEF0(int a1, int *a2)
-{
-  int v2;
-
-  v2 = -1;
-  if ( *a2 != -1 )
-  {
-    v2 = a2[1] - dword_20DE650;
-    if ( *a2 != v2 )
-    {
-      *a2 = v2;
-      a2[1] = v2 + dword_20DE650;
-    }
-  }
-  return a1 - v2;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDFF30  (binary VA: 0xbdff30)
-// Original: sub_BDFF30
-// ----------------------------------------------------------------------------
-int sub_BDFF30(int a1, int *a2)
-{
-  int v2;
-
-  v2 = -1;
-  if ( *a2 != -1 )
-  {
-    v2 = a2[1] - dword_20DE650;
-    if ( *a2 != v2 )
-    {
-      *a2 = v2;
-      a2[1] = v2 + dword_20DE650;
-    }
-  }
-  return a1 + v2;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDFF70  (binary VA: 0xbdff70)
-// Original: sub_BDFF70
-// ----------------------------------------------------------------------------
-int sub_BDFF70(int a1, int *a2)
-{
-  int v2;
-
-  v2 = -1;
-  if ( *a2 != -1 )
-  {
-    v2 = a2[1] - dword_20DE650;
-    if ( *a2 != v2 )
-    {
-      *a2 = v2;
-      a2[1] = v2 + dword_20DE650;
-    }
-  }
-  return a1 + v2;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDFFB0  (binary VA: 0xbdffb0)
-// Original: sub_BDFFB0
-// ----------------------------------------------------------------------------
-int sub_BDFFB0(int a1, int *a2)
-{
-  int v2;
-
-  v2 = -1;
-  if ( *a2 != -1 )
-  {
-    v2 = a2[1] - dword_20DE650;
-    if ( *a2 != v2 )
-    {
-      *a2 = v2;
-      a2[1] = v2 + dword_20DE650;
-    }
-  }
-  return a1 * v2;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BDFFF0  (binary VA: 0xbdfff0)
-// Original: sub_BDFFF0
-// ----------------------------------------------------------------------------
-int sub_BDFFF0(unsigned int a1, unsigned int *a2)
-{
-  unsigned int v2;
-
-  v2 = 0xFFFFFFFF;
-  if ( *a2 != -1 )
-  {
-    v2 = a2[1] - dword_20DE650;
-    if ( *a2 != v2 )
-    {
-      *a2 = v2;
-      a2[1] = v2 + dword_20DE650;
-    }
-  }
-  return a1 / v2;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BE0050  (binary VA: 0xbe0050)
-// Original: sub_BE0050
-// ----------------------------------------------------------------------------
-int sub_BE0050(float a1, unsigned int *a2)
-{
-  unsigned int v2;
-  __m128 v3;
-  __m128 v4;
-  v2 = 0xFFFFFFFF;
-  if ( *a2 != -1 )
-  {
-    v2 = a2[1] - dword_20DE650;
-    if ( *a2 != v2 )
-    {
-      *a2 = v2;
-      a2[1] = v2 + dword_20DE650;
-    }
-  }
-g4_m128_raw(v3) = 0;
-g4_m128_lane<float>(v3, 0) = a1 / (float)((float)((float)HIWORD(v2) * 65536.0) + (float)(uint16_t)v2);
-  v4 = _mm_cmple_ps(G4_BITCAST<__m128>(xmmword_1C7C220), v3);
-  return _mm_cvtsi128_si32(
-           _mm_xor_si128(
-             _mm_cvttps_epi32(_mm_sub_ps(v3, _mm_and_ps(G4_BITCAST<__m128>(xmmword_1C7C220), v4))),
-             _mm_slli_epi32(g4_m128_raw(G4_BITCAST<__m128i>(v4)), 0x1Fu)));
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BE00E0  (binary VA: 0xbe00e0)
-// Original: sub_BE00E0
-// ----------------------------------------------------------------------------
-int sub_BE00E0(unsigned int a1, unsigned int *a2)
-{
-  unsigned int v2;
-
-  v2 = 0xFFFFFFFF;
-  if ( *a2 != -1 )
-  {
-    v2 = a2[1] - dword_20DE650;
-    if ( *a2 != v2 )
-    {
-      *a2 = v2;
-      a2[1] = v2 + dword_20DE650;
-    }
-  }
-  return a1 / v2;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BE0140  (binary VA: 0xbe0140)
-// Original: sub_BE0140
-// ----------------------------------------------------------------------------
-bool sub_BE0140(unsigned int a1, unsigned int *a2)
-{
-  unsigned int v2;
-
-  v2 = 0xFFFFFFFF;
-  if ( *a2 != -1 )
-  {
-    v2 = a2[1] - dword_20DE650;
-    if ( *a2 != v2 )
-    {
-      *a2 = v2;
-      a2[1] = v2 + dword_20DE650;
-    }
-  }
-  return a1 <= v2;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BE0180  (binary VA: 0xbe0180)
-// Original: sub_BE0180
-// ----------------------------------------------------------------------------
-bool sub_BE0180(unsigned int a1, unsigned int *a2)
-{
-  unsigned int v2;
-
-  v2 = 0xFFFFFFFF;
-  if ( *a2 != -1 )
-  {
-    v2 = a2[1] - dword_20DE650;
-    if ( *a2 != v2 )
-    {
-      *a2 = v2;
-      a2[1] = v2 + dword_20DE650;
-    }
-  }
-  return a1 <= v2;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BE01C0  (binary VA: 0xbe01c0)
-// Original: sub_BE01C0
-// ----------------------------------------------------------------------------
-int sub_BE01C0(int a1, uint32_t *a2)
-{
-  sub_192D8B0(a1, *a2);
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BE0200  (binary VA: 0xbe0200)
-// Original: sub_BE0200
-// ----------------------------------------------------------------------------
-int sub_BE0200(int a1, uint32_t *a2)
-{
-  int v2;
-  uint32_t v4[4];
-
-  v2 = *a2 + dword_20DE650;
-  v4[0] = *a2;
-  v4[1] = v2;
-  sub_BDF6F0(a1, v4);
-  return a1;
-}
-
-

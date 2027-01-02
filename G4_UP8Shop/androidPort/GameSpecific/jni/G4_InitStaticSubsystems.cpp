@@ -55,11 +55,11 @@ extern "C" {
   void g4_ctor_b657c0(void) __asm__("_Z10sub_B657C0v"); // [ 25] G4_UP8Shop/sources/Game/Grapher/TU20_GLAdsPugixmlAndActorRegistry.cpp:272
   void g4_ctor_bde430(void) __asm__("_Z26G4SecureInt32_TuStaticInitv"); // [ 26] G4_UP8Shop/sources/Core/Utils/G4SecureInt32.cpp
   // [ 27..32] 0xbdf5f0..0xc00e90 (TU22..TU27) retired (Decision D-04: 0 non-boilerplate side effects)
-  void g4_ctor_c044e0(void) __asm__("_Z10sub_C044E0v"); // [ 33] G4_UP8Shop/sources/Game/Animation/AnimationSetManager.cpp (was TU28)
+  void g4_ctor_c044e0(void) __asm__("_Z32AnimationSetManager_TuStaticInitv"); // [ 33] G4_UP8Shop/sources/Game/Animation/AnimationSetManager.cpp (was TU28)
   // [ 34..35] 0xc05710 (TU29) & 0xc0c730 (TU30, redundant sp_typeid_<void>) retired (Decision D-04)
-  void g4_ctor_c0f2b0(void) __asm__("_Z10sub_C0F2B0v"); // [ 36] G4_UP8Shop/sources/Game/CoreStates/GSInGameMenu.cpp (was TU31)
-  void g4_ctor_c10c70(void) __asm__("_Z10sub_C10C70v"); // [ 37] G4_UP8Shop/sources/Game/CoreStates/GSMain.cpp (was TU32)
-  void g4_ctor_c1c5f0(void) __asm__("_Z10sub_C1C5F0v"); // [ 38] G4_UP8Shop/sources/Game/Entity/LevelObject.cpp (was TU33)
+  void g4_ctor_c0f2b0(void) __asm__("_Z25GSInGameMenu_TuStaticInitv"); // [ 36] G4_UP8Shop/sources/Game/CoreStates/GSInGameMenu.cpp (was TU31)
+  void g4_ctor_c10c70(void) __asm__("_Z19GSMain_TuStaticInitv"); // [ 37] G4_UP8Shop/sources/Game/CoreStates/GSMain.cpp (was TU32)
+  void g4_ctor_c1c5f0(void) __asm__("_Z24LevelObject_TuStaticInitv"); // [ 38] G4_UP8Shop/sources/Game/Entity/LevelObject.cpp (was TU33)
   // [ 39..43] 0xc205f0 (TU34), 0xc211b0 (TU35), 0xc21bc0 (TU36), 0xc22820 (TU37), 0xc22af0 (TU38) retired (Decisions D-01, D-04)
   void g4_ctor_c2aba0(void) __asm__("_Z10sub_C2ABA0v"); // [ 44] G4_UP8Shop/sources/Game/Grapher/TU39_GrapherActorsBatch3_MenuMission.cpp:57
   void g4_ctor_c3f080(void) __asm__("_Z10sub_C3F080v"); // [ 45] G4_UP8Shop/sources/Game/Grapher/TU40_GrapherActorsBatch4_VehicleZone.cpp:95

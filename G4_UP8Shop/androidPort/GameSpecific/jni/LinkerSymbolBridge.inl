@@ -7100,7 +7100,7 @@ __asm__(
   "  b _Z10sub_71C220i\n"
   ".thumb\n"
 );
-// sub_C1ACB0(...) -> sub_C1ACB0(unsigned int*)
+// sub_C1ACB0(...) -> LevelObject::~LevelObject()
 __asm__(
   ".section .text.g4_bridge_581,\"ax\",%progbits\n"
   ".syntax unified\n"
@@ -7109,7 +7109,7 @@ __asm__(
   ".globl _Z10sub_C1ACB0z\n"
   ".type _Z10sub_C1ACB0z, %function\n"
   "_Z10sub_C1ACB0z:\n"
-  "  b _Z10sub_C1ACB0Pj\n"
+  "  b _ZN11LevelObjectD1Ev\n"
   ".thumb\n"
 );
 // sub_1904220(...) -> sub_1904220(unsigned int*, int)
@@ -8312,7 +8312,7 @@ __asm__(
   "  b _Z11sub_1905D60PjPwiw\n"
   ".thumb\n"
 );
-// sub_C27320(...) -> sub_C27320(unsigned int*)
+// sub_C27320(...) -> HudButtonMappingDriveAlt::HudButtonMappingDriveAlt()
 __asm__(
   ".section .text.g4_bridge_682,\"ax\",%progbits\n"
   ".syntax unified\n"
@@ -8321,7 +8321,7 @@ __asm__(
   ".globl _Z10sub_C27320z\n"
   ".type _Z10sub_C27320z, %function\n"
   "_Z10sub_C27320z:\n"
-  "  b _Z10sub_C27320Pj\n"
+  "  b _ZN24HudButtonMappingDriveAltC1Ev\n"
   ".thumb\n"
 );
 // sub_1902050(...) -> sub_1902050(unsigned int*)

@@ -4,30 +4,274 @@
 #include "Core/Memory/GameAllocator.h"
 #include "GlfLegacyDecls.h"
 #include "gameswf/GameSwfLegacyDecls.h"
+#include "Game/HUD/SwfManager.h"
+#include "Game/HUD/CHudManager.h"
+#include "Game/HUD/HudTouchControls.h"
 #include "Game/Menu/GamepadAndButtonMapping.h"
 
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 #include <new>
 
-extern "C" {
-int32_t  g4r_c1c960(void *g4p_a1);
-void     g4r_c234b0(uint32_t *g4p_a1, int32_t g4p_a2);
-void     g4r_c23700(uint32_t *g4p_a1, int32_t g4p_a2);
-uint32_t g4r_c28d30(void *g4p_a1, int32_t g4p_a2, float g4p_a3, int32_t g4p_a4, int32_t g4p_a5, float g4p_a6);
-int32_t  g4r_c25a40(float *g4p_a1, int32_t g4p_a2);
-void     g4r_c24970(uint32_t *g4p_a1, int32_t g4p_a2);
-int32_t  g4r_c24e00(uint32_t *g4p_a1, int32_t g4p_a2);
-void     g4r_c25190(float *g4p_a1, int32_t g4p_a2);
-}
-
 namespace {
+
+// ============================================================================
+// Constants
+// ============================================================================
+
+constexpr float   kAnalogDeadzone       = 0.25f;
+constexpr float   kDigitalDeadzone      = 0.05f;
+constexpr float   kDpadThreshold        = 0.5f;
+constexpr float   kCameraLookScale      = 10.0f;
+constexpr float   kSlideStepPerMsRaw    = 0.000000015259022f * 0.4f;
+constexpr float   kSlideMaxDeltaRaw     = 65535.0f;
+constexpr int32_t kDisconnectTimeoutMs  = 6000;
+constexpr int32_t kVirtualTouchIdBase   = 4;
+constexpr int32_t kMaxVirtualTouchSlots = 4;
+constexpr int32_t kNumGamepadButtons    = 12;
+
+constexpr uint32_t kSwfMenuMain   = 0u;
+constexpr uint32_t kSwfMenuHud    = 1u;
+constexpr uint32_t kSwfMenuPause  = 2u;
+
+constexpr int32_t kControllerMogaPocket  = 0;
+constexpr int32_t kControllerMogaModeA   = 1;
+constexpr int32_t kControllerMogaHid     = 2;
+constexpr int32_t kControllerXperia      = 3;
+constexpr int32_t kControllerShield      = 4;
+constexpr int32_t kControllerNyko        = 6;
+constexpr int32_t kControllerSamsung     = 7;
+constexpr int32_t kControllerGeneric     = 8;
+constexpr int32_t kControllerKeyboard    = 9;
+constexpr int32_t kControllerCustom      = 10;
+
+// ============================================================================
+// Internal Layout Helpers & RAII Wrappers
+// ============================================================================
+
+struct CHudManagerAccess : public CHudManager {
+    HudElement **GetElements() const { return m_elements; }
+    void        *GetTouchScreenPtr() const { return reinterpret_cast<void *>(static_cast<uintptr_t>(m_field28)); }
+    bool         IsCrosshairControlActive() const { return m_field4A; }
+};
+
+struct HudButtonEventNode {
+    HudButtonEventNode *next;
+    HudButtonEventNode *prev;
+    int32_t             buttonId;
+    uint32_t            swfMenuId;
+    const char         *mcPath;
+    const char         *eventName;
+    int32_t             controllerSlot;
+};
+static_assert(sizeof(HudButtonEventNode) == 0x1c, "HudButtonEventNode size mismatch");
+
+struct RbTreeNodeBase {
+    uint32_t        color;
+    RbTreeNodeBase *parent;
+    RbTreeNodeBase *left;
+    RbTreeNodeBase *right;
+};
+
+struct KeyStateNode : public RbTreeNodeBase {
+    int32_t key;
+    uint8_t isPressed;
+    uint8_t pad[3];
+};
+static_assert(sizeof(KeyStateNode) == 0x18, "KeyStateNode size mismatch");
+
+struct AnalogStickNode : public RbTreeNodeBase {
+    int32_t key;
+    int32_t axisX;
+    int32_t axisY;
+    int32_t axisZ;
+};
+static_assert(sizeof(AnalogStickNode) == 0x20, "AnalogStickNode size mismatch");
+
+struct alignas(4) SwfScopedString {
+    uint8_t        m_flag;
+    char           m_inline[7];
+    void          *m_cap;
+    gameswf::Self *m_ptr;
+    int16_t        m_hashLo;
+    uint8_t        m_hashB2;
+    uint8_t        m_flags;
+
+    SwfScopedString()
+        : m_flag(1u),
+          m_cap(nullptr),
+          m_ptr(nullptr),
+          m_hashLo(-1),
+          m_hashB2(127u),
+          m_flags(1u)
+    {
+        m_inline[0] = '\0';
+    }
+
+    explicit SwfScopedString(const char *str)
+        : m_flag(1u),
+          m_cap(nullptr),
+          m_ptr(nullptr),
+          m_hashLo(-1),
+          m_hashB2(127u),
+          m_flags(1u)
+    {
+        m_inline[0] = '\0';
+        Assign(str);
+    }
+
+    ~SwfScopedString()
+    {
+        if (m_flag == 0xFFu && (m_flags & 1u) != 0u) {
+            gameswf::free_internal(m_ptr, m_cap, 0u);
+        }
+    }
+
+    void Assign(const char *str)
+    {
+        if (str != nullptr) {
+            const size_t len = std::strlen(str);
+            gameswf::String::resize(reinterpret_cast<gameswf::String::Self *>(this), static_cast<int>(len));
+            gameswf::Self *dst = (m_flag == 0xFFu)
+                ? m_ptr
+                : reinterpret_cast<gameswf::Self *>(m_inline);
+            gameswf::Strcpy_s(dst, reinterpret_cast<char *>(static_cast<uintptr_t>(len + 1u)),
+                              reinterpret_cast<gameswf::Self *>(const_cast<char *>(str)), nullptr);
+        }
+        m_hashLo = -1;
+        m_hashB2 = 127u;
+        m_flags |= 1u;
+    }
+
+    gameswf::String::Self *AsSelf() { return reinterpret_cast<gameswf::String::Self *>(this); }
+    const gameswf::String::Self *AsConstSelf() const { return reinterpret_cast<const gameswf::String::Self *>(this); }
+};
+static_assert(sizeof(SwfScopedString) == 20, "SwfScopedString size mismatch");
+
+struct alignas(4) SwfASValue {
+    uint8_t m_type;
+    uint8_t m_pad[3];
+    uint8_t m_payload[8];
+
+    SwfASValue()
+        : m_type(0u),
+          m_pad{ 0u, 0u, 0u },
+          m_payload{ 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u }
+    {
+    }
+
+    ~SwfASValue()
+    {
+        gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(this));
+    }
+
+    void SetBool(bool value)
+    {
+        m_type = 1u;
+        m_pad[0] = 0u;
+        m_payload[0] = value ? 1u : 0u;
+    }
+
+    void SetNumber(double value)
+    {
+        m_type = 2u;
+        m_pad[0] = 0u;
+        std::memcpy(m_payload, &value, sizeof(double));
+    }
+
+    void SetObject(void *obj)
+    {
+        m_type = 5u;
+        m_pad[0] = 0u;
+        const uint32_t ptrVal = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj));
+        std::memcpy(m_payload, &ptrVal, sizeof(uint32_t));
+    }
+
+    void SetString(const char *str)
+    {
+        m_type = 0u;
+        m_pad[0] = 0u;
+        gameswf::ASValue::setString(reinterpret_cast<gameswf::ASValue::Self *>(this), str);
+    }
+
+    uint32_t GetPtrWord() const
+    {
+        uint32_t word = 0u;
+        std::memcpy(&word, m_payload, sizeof(uint32_t));
+        return word;
+    }
+
+    gameswf::ASValue::Self *AsSelf() { return reinterpret_cast<gameswf::ASValue::Self *>(this); }
+    const gameswf::ASValue::Self *AsConstSelf() const { return reinterpret_cast<const gameswf::ASValue::Self *>(this); }
+};
+static_assert(sizeof(SwfASValue) == 12, "SwfASValue size mismatch");
+
+struct alignas(4) SwfASMember {
+    SwfScopedString m_name;
+    SwfASValue      m_value;
+};
+static_assert(sizeof(SwfASMember) == 32, "SwfASMember size mismatch");
+
+struct SwfASClassHandle {
+    gameswf::Self *m_ref;
+    uint32_t       m_reserved;
+
+    SwfASClassHandle() : m_ref(nullptr), m_reserved(0u) {}
+
+    ~SwfASClassHandle()
+    {
+        if (m_ref != nullptr) {
+            uint16_t *refCount = reinterpret_cast<uint16_t *>(m_ref);
+            if ((*refCount)-- == 1u) {
+                gameswf::free_internal(m_ref, nullptr, 0u);
+            }
+        }
+    }
+};
+
+struct SwfCharHandle {
+    G4SwfCharHandleRaw m_raw;
+
+    SwfCharHandle()
+    {
+        gameswf::CharacterHandle::Construct(AsSelf(), nullptr);
+    }
+
+    ~SwfCharHandle()
+    {
+        gameswf::CharacterHandle::Destroy(AsSelf());
+    }
+
+    gameswf::CharacterHandle::Self *AsSelf()
+    {
+        return reinterpret_cast<gameswf::CharacterHandle::Self *>(&m_raw);
+    }
+};
+
+struct G4StdStringSlot {
+    uint32_t m_word;
+};
+
+struct InputStickEvent {
+    uint32_t vtable;
+    uint32_t eventId;
+    uint32_t field08;
+    uint32_t field0C;
+};
+
+struct InputStickMoveEvent {
+    uint32_t vtable;
+    uint32_t eventId;
+    float    angle;
+    float    magnitude;
+};
 
 template <typename T>
 T *allocHudMapping()
 {
-    void *mem = Core::Memory::AllocateTracked(sizeof(T), ((const char *)(uintptr_t)(0)), 0, (1) != 0);
+    void *mem = Core::Memory::AllocateTracked(sizeof(T), nullptr, 0, true);
     return new (mem) T();
 }
 
@@ -35,8 +279,7 @@ void freeIntrusiveList(void **sentinel)
 {
     void **head = sentinel;
     void **node = static_cast<void **>(*head);
-    while (node != head)
-    {
+    while (node != head) {
         void **next = static_cast<void **>(*node);
         opDelete(node);
         node = next;
@@ -51,6 +294,966 @@ void initRbTree(G4RbTreeRaw &tree)
     tree.m_left = &tree.m_headerColor;
     tree.m_right = &tree.m_headerColor;
     tree.m_nodeCount = 0;
+}
+
+float LoadFloatBits(uint32_t bits)
+{
+    float value = 0.0f;
+    std::memcpy(&value, &bits, sizeof(float));
+    return value;
+}
+
+uint32_t StoreFloatBits(float value)
+{
+    uint32_t bits = 0u;
+    std::memcpy(&bits, &value, sizeof(uint32_t));
+    return bits;
+}
+
+// ============================================================================
+// Singleton Accessors
+// ============================================================================
+
+void *GetTimeMgr()
+{
+    if (byte_20D54E0 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D54E0)) != 0) {
+        sub_51DC30(static_cast<int>(reinterpret_cast<uintptr_t>(&unk_20D5500)));
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D54E0));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_4EEA60), &unk_20D5500, &unk_20D1280);
+    }
+    return (byte_20D5514 == 0) ? static_cast<void *>(&unk_20D5500) : nullptr;
+}
+
+void *GetMenuMgr()
+{
+    if (byte_20D2D50 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2D50)) != 0) {
+        sub_7D7730(&unk_20D2D60);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2D50));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_77E4C0), &unk_20D2D60, &unk_20D1280);
+    }
+    return (byte_20D2D64 == 0) ? static_cast<void *>(&unk_20D2D60) : nullptr;
+}
+
+void *GetInputEventDispatcher()
+{
+    if (byte_20D2B90 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2B90)) != 0) {
+        sub_793360(&unk_20D2B98);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2B90));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_77D630), &unk_20D2B98, &unk_20D1280);
+    }
+    return (byte_20D2B9C == 0) ? static_cast<void *>(&unk_20D2B98) : nullptr;
+}
+
+CHudManagerAccess *GetHudMgr()
+{
+    if (byte_20D4980 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4980)) != 0) {
+        sub_82DAB0(&dword_20D49A0);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4980));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_835490), &dword_20D49A0, &unk_20D1280);
+    }
+    return (byte_20D49A8 == 0) ? reinterpret_cast<CHudManagerAccess *>(&dword_20D49A0) : nullptr;
+}
+
+void *GetCameraMgr()
+{
+    if (byte_20D4E40 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4E40)) != 0) {
+        sub_9C9CC0(&unk_20D4E60);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4E40));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_992750), &unk_20D4E60, &unk_20D1280);
+    }
+    return (byte_20D4E64 == 0) ? static_cast<void *>(&unk_20D4E60) : nullptr;
+}
+
+void *GetActiveCamera()
+{
+    uint32_t *camMgr = static_cast<uint32_t *>(GetCameraMgr());
+    return reinterpret_cast<void *>(static_cast<uintptr_t>(camMgr[5]));
+}
+
+void *GetControlEventMgr()
+{
+    if (byte_20D5480 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5480)) != 0) {
+        sub_A6BF60(static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D54A0)));
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5480));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_A732E0), &dword_20D54A0, &unk_20D1280);
+    }
+    return (byte_20D54A8 == 0) ? static_cast<void *>(&dword_20D54A0) : nullptr;
+}
+
+void *GetCutsceneMgr()
+{
+    if (byte_20D5220 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5220)) != 0) {
+        sub_976230(&dword_20D5240);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5220));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_992DE0), &dword_20D5240, &unk_20D1280);
+    }
+    return (byte_20D5248 == 0) ? static_cast<void *>(&dword_20D5240) : nullptr;
+}
+
+bool IsGamePausedOrCutscene()
+{
+    const int mgr = static_cast<int>(reinterpret_cast<uintptr_t>(GetCutsceneMgr()));
+    return sub_9767E0(mgr) || sub_977850(mgr);
+}
+
+void *GetPopupMgr()
+{
+    if (byte_20D3C30 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D3C30)) != 0) {
+        sub_630BF0(&dword_20D3C40);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D3C30));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_6467F0), &dword_20D3C40, &unk_20D1280);
+    }
+    return (byte_20D3C44 == 0) ? static_cast<void *>(&dword_20D3C40) : nullptr;
+}
+
+// ============================================================================
+// Input Device & SWF Helpers
+// ============================================================================
+
+glf::SimpleButton::Self *GetControllerButton(int32_t inputDevice, uint32_t idx)
+{
+    const uint32_t *dev = reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(inputDevice));
+    uint32_t numButtons = dev[1];
+    if (idx >= numButtons && byte_20D6580 == 0) {
+        glf::Console::Println(
+            reinterpret_cast<glf::Console::Self *>(const_cast<char *>("%s(%d): %s - %s")),
+            "../../../../../lib/glf/include/glf/input/inputDevice.h",
+            233,
+            "operator[]",
+            "idx >= mNum");
+        byte_20D6580 = 1;
+        numButtons = dev[1];
+    }
+    const uint32_t clamped = (idx < numButtons) ? idx : numButtons;
+    return reinterpret_cast<glf::SimpleButton::Self *>(static_cast<uintptr_t>(dev[2]) + 4u * clamped);
+}
+
+// Binary VA: 0xc2ab10
+const float *GetControllerStick(int32_t inputDevice, uint32_t idx, bool useLine242)
+{
+    const uint32_t *dev = reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(inputDevice));
+    uint32_t numSticks = dev[3];
+    uint8_t &warned = useLine242 ? byte_20DEA34 : byte_20DEA35;
+    if (idx >= numSticks && warned == 0) {
+        glf::Console::Println(
+            reinterpret_cast<glf::Console::Self *>(const_cast<char *>("%s(%d): %s - %s")),
+            "../../../../../lib/glf/include/glf/input/inputDevice.h",
+            useLine242 ? 242 : 233,
+            "operator[]",
+            "idx >= mNum");
+        warned = 1;
+        numSticks = dev[3];
+    }
+    const uint32_t clamped = (idx < numSticks) ? idx : numSticks;
+    return reinterpret_cast<const float *>(static_cast<uintptr_t>(dev[4]) + 8u * clamped);
+}
+
+bool HasAnalogSticks(int32_t inputDevice)
+{
+    return inputDevice != 0 &&
+           *reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(inputDevice) + 152) != 0;
+}
+
+float GetDeadzone(int32_t inputDevice)
+{
+    return HasAnalogSticks(inputDevice) ? kAnalogDeadzone : kDigitalDeadzone;
+}
+
+int32_t GetUseStick0Flag(int32_t inputDevice)
+{
+    return HasAnalogSticks(inputDevice) ? 0 : 1;
+}
+
+void FindSwfCharacter(void *flashFx, const char *path, SwfCharHandle &outHandle)
+{
+    SwfCharHandle rootScope;
+    gameswf::RenderFX::find(
+        outHandle.AsSelf(),
+        static_cast<gameswf::Root::Self **>(flashFx),
+        const_cast<char *>(path),
+        rootScope.AsSelf());
+}
+
+void InvokeSwfMethodNoArgs(SwfCharHandle &handle, const char *methodName)
+{
+    SwfASValue retVal;
+    gameswf::CharacterHandle::invokeMethod(
+        reinterpret_cast<gameswf::CharacterHandle::Self *>(&retVal),
+        handle.AsSelf(),
+        reinterpret_cast<const gameswf::ASValue::Self *>(methodName),
+        nullptr,
+        0u);
+}
+
+// Binary VA: 0xc1f020
+SwfManager::MenuInfo *GetActiveMenuSwfInfo()
+{
+    SwfManager *swfMgr = SwfManager::GetInstance();
+    SwfManager::MenuInfo *info = swfMgr->GetMenuInfo(kSwfMenuMain);
+    if (info == nullptr) {
+        info = swfMgr->GetMenuInfo(kSwfMenuPause);
+    }
+    return info;
+}
+
+// Binary VA: 0xc22e40
+void InitSwfStringFromCstr(SwfScopedString &str, const char *cstr)
+{
+    str.Assign(cstr);
+}
+
+// Binary VA: 0xc22fd0 (true 4-arg implementation; replaces TU38's broken 3-arg sub_C22FD0)
+void DispatchSwfButtonEventImpl(uint32_t swfMenuId, const char *mcPath, const char *eventName, int32_t controllerSlot)
+{
+    SwfManager *swfMgr = SwfManager::GetInstance();
+    SwfManager::MenuInfo *menuInfo = swfMgr->GetMenuInfo(swfMenuId);
+    if (menuInfo == nullptr || menuInfo->m_flashFx == nullptr) {
+        return;
+    }
+
+    SwfCharHandle target;
+    FindSwfCharacter(menuInfo->m_flashFx, mcPath, target);
+    if (gameswf::CharacterHandle::isValid(target.AsSelf()) != 0 &&
+        gameswf::CharacterHandle::isEnabled(target.AsSelf()) != 0)
+    {
+        SwfASMember members[3];
+
+        members[0].m_name.Assign("controllerID");
+        {
+            SwfASValue idVal;
+            idVal.SetNumber(static_cast<double>(controllerSlot + kVirtualTouchIdBase));
+            gameswf::ASValue::opAssign(members[0].m_value.AsSelf(), idVal.AsConstSelf());
+        }
+
+        members[1].m_name.Assign("stageX");
+        {
+            SwfASValue xVal;
+            xVal.SetNumber(0.0);
+            gameswf::ASValue::opAssign(members[1].m_value.AsSelf(), xVal.AsConstSelf());
+        }
+
+        members[2].m_name.Assign("stageY");
+        {
+            SwfASValue yVal;
+            yVal.SetNumber(0.0);
+            gameswf::ASValue::opAssign(members[2].m_value.AsSelf(), yVal.AsConstSelf());
+        }
+
+        SwfScopedString eventStr(eventName);
+        gameswf::CharacterHandle::dispatchEvent(
+            target.AsSelf(),
+            eventStr.AsSelf(),
+            reinterpret_cast<gameswf::Self *>(members),
+            3);
+    }
+}
+
+// Binary VA: 0xc22dd0
+void PushButtonEventNode(void **listHead, const uint32_t entry[5])
+{
+    uint32_t *node = reinterpret_cast<uint32_t *>(opNew(sizeof(HudButtonEventNode)));
+    if (node != nullptr) {
+        node[2] = entry[0];
+        node[3] = entry[1];
+        node[4] = entry[2];
+        node[5] = entry[3];
+        node[6] = entry[4];
+    }
+    sub_1901920(node, listHead);
+}
+
+// ============================================================================
+// Controller Profile Name & String Helpers
+// ============================================================================
+
+const char *GetControllerProfileBaseName(int32_t controllerType)
+{
+    switch (controllerType) {
+        case kControllerMogaPocket: return "Moga pocket";
+        case kControllerMogaModeA:  return "Moga mode A";
+        case kControllerMogaHid:    return "Moga hid";
+        case kControllerXperia:     return "Xperia";
+        case kControllerShield:     return "Shield";
+        case kControllerNyko:       return "Nyko";
+        case kControllerSamsung:    return "Samsung game pad";
+        case kControllerGeneric:    return "Generic";
+        case kControllerKeyboard:   return "Keyboard";
+        default:                    return nullptr;
+    }
+}
+
+// Binary VA: 0xc1c8e0
+void ReplaceSpacesWithUnderscores(G4StdStringSlot &outStr, G4StdStringSlot &srcStr)
+{
+    uint8_t *buf = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(srcStr.m_word));
+    int32_t refCount = *reinterpret_cast<const int32_t *>(buf - 4);
+    if (refCount >= 0) {
+        sub_19397C0(reinterpret_cast<const void **>(&srcStr.m_word));
+        buf = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(srcStr.m_word));
+        refCount = *reinterpret_cast<const int32_t *>(buf - 4);
+    }
+
+    for (uint8_t *cur = buf; ; ++cur) {
+        if (refCount >= 0) {
+            const ptrdiff_t offset = cur - buf;
+            sub_19397C0(reinterpret_cast<const void **>(&srcStr.m_word));
+            buf = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(srcStr.m_word));
+            cur = buf + offset;
+        }
+        const uint32_t len = *reinterpret_cast<const uint32_t *>(buf - 12);
+        if (cur == buf + len) {
+            break;
+        }
+        if (*cur == ' ') {
+            *cur = '_';
+            buf = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(srcStr.m_word));
+        }
+        refCount = *reinterpret_cast<const int32_t *>(buf - 4);
+    }
+
+    g4_std::string::construct_copy(&outStr.m_word, &srcStr.m_word);
+}
+
+// ============================================================================
+// RB-Tree Helpers for GamepadControllerManager::m_map2C / m_map44
+// ============================================================================
+
+// Binary VA: 0xc1c750 / 0xc1cc50 / 0xc1d160
+KeyStateNode *FindOrInsertKeyStateNode(G4RbTreeRaw &tree, int32_t key)
+{
+    RbTreeNodeBase *header = reinterpret_cast<RbTreeNodeBase *>(&tree.m_headerColor);
+    RbTreeNodeBase *cur = static_cast<RbTreeNodeBase *>(tree.m_parent);
+    RbTreeNodeBase *parent = header;
+    bool insertLeft = true;
+
+    while (cur != nullptr) {
+        parent = cur;
+        const int32_t nodeKey = static_cast<KeyStateNode *>(cur)->key;
+        if (key < nodeKey) {
+            insertLeft = true;
+            cur = cur->left;
+        } else if (key > nodeKey) {
+            insertLeft = false;
+            cur = cur->right;
+        } else {
+            return static_cast<KeyStateNode *>(cur);
+        }
+    }
+
+    KeyStateNode *node = reinterpret_cast<KeyStateNode *>(opNew(sizeof(KeyStateNode)));
+    node->key = key;
+    node->isPressed = 0u;
+    const bool goLeft = (parent == header) || insertLeft;
+    sub_1904970(goLeft ? 1 : 0, node, parent, header);
+    ++tree.m_nodeCount;
+    return node;
+}
+
+// Binary VA: 0xc1c810 / 0xc1cd90 / 0xc1cee0
+AnalogStickNode *FindOrInsertAnalogStickNode(G4RbTreeRaw &tree, int32_t key)
+{
+    RbTreeNodeBase *header = reinterpret_cast<RbTreeNodeBase *>(&tree.m_headerColor);
+    RbTreeNodeBase *cur = static_cast<RbTreeNodeBase *>(tree.m_parent);
+    RbTreeNodeBase *parent = header;
+    bool insertLeft = true;
+
+    while (cur != nullptr) {
+        parent = cur;
+        const int32_t nodeKey = static_cast<AnalogStickNode *>(cur)->key;
+        if (key < nodeKey) {
+            insertLeft = true;
+            cur = cur->left;
+        } else if (key > nodeKey) {
+            insertLeft = false;
+            cur = cur->right;
+        } else {
+            return static_cast<AnalogStickNode *>(cur);
+        }
+    }
+
+    AnalogStickNode *node = reinterpret_cast<AnalogStickNode *>(opNew(sizeof(AnalogStickNode)));
+    node->key = key;
+    node->axisX = 0;
+    node->axisY = 0;
+    node->axisZ = 0;
+    const bool goLeft = (parent == header) || insertLeft;
+    sub_1904970(goLeft ? 1 : 0, node, parent, header);
+    ++tree.m_nodeCount;
+    return node;
+}
+
+// Binary VA: 0xc1dee0
+bool HasAnyPressedKey(GamepadControllerManager &mgr)
+{
+    RbTreeNodeBase *header = reinterpret_cast<RbTreeNodeBase *>(&mgr.m_map2C.m_headerColor);
+    RbTreeNodeBase *node = static_cast<RbTreeNodeBase *>(mgr.m_map2C.m_left);
+    mgr.m_field98 = node;
+    while (node != header) {
+        if (static_cast<KeyStateNode *>(node)->isPressed != 0u) {
+            return true;
+        }
+        node = reinterpret_cast<RbTreeNodeBase *>(static_cast<uintptr_t>(sub_19048E0(node)));
+        mgr.m_field98 = node;
+    }
+    return false;
+}
+
+void ResetRbTree(G4RbTreeRaw &tree, bool isAnalogMap)
+{
+    if (isAnalogMap) {
+        g4_std::Rb_tree_int_pair_int_const_Analo_5877fa::M_erase(
+            &tree,
+            static_cast<uint32_t *>(tree.m_parent));
+    } else {
+        g4_std::Rb_tree_int_pair_int_const_bool_c1a45c::M_erase(
+            &tree,
+            static_cast<uint32_t *>(tree.m_parent));
+    }
+    tree.m_parent = nullptr;
+    tree.m_left = &tree.m_headerColor;
+    tree.m_right = &tree.m_headerColor;
+    tree.m_nodeCount = 0;
+}
+
+// ============================================================================
+// GamepadControllerManager Internal Logic (migrated from TU33 & g4r_*)
+// ============================================================================
+
+// Binary VA: 0xc1ecb0 (migrated g4r_c1ecb0)
+void HideMogaCustomControlsSection(GamepadControllerManager * /*mgr*/)
+{
+    SwfManager::MenuInfo *menuInfo = GetActiveMenuSwfInfo();
+    if (menuInfo == nullptr || menuInfo->m_flashFx == nullptr) {
+        return;
+    }
+
+    SwfCharHandle menuMoga;
+    FindSwfCharacter(menuInfo->m_flashFx, "menu_moga", menuMoga);
+    if (gameswf::CharacterHandle::isVisible(menuMoga.AsSelf()) != 0) {
+        SwfScopedString methodName("hideCustomControlsSection");
+        SwfScopedString className("MogaHelp");
+        SwfScopedString pkgName("menus.options");
+        SwfASClassHandle cls;
+        SwfASValue retVal;
+
+        gameswf::RenderFX::findClass(
+            reinterpret_cast<gameswf::RenderFX::Self *>(&cls),
+            static_cast<const gameswf::String::Self *>(menuInfo->m_flashFx),
+            pkgName.AsConstSelf(),
+            className.AsSelf());
+        gameswf::ASClassHandle::invokeStaticMethod(
+            reinterpret_cast<gameswf::ASClassHandle::Self *>(&retVal),
+            reinterpret_cast<const gameswf::String::Self *>(&cls),
+            reinterpret_cast<const gameswf::ASValue::Self *>(methodName.AsConstSelf()),
+            nullptr,
+            0);
+    }
+}
+
+// Binary VA: 0xc1e8c0
+void ReloadAndSaveControllerProfile(GamepadControllerManager *mgr)
+{
+    if (mgr->m_profileData == nullptr) {
+        return;
+    }
+
+    const char *baseName = GetControllerProfileBaseName(mgr->m_ids14[2]);
+    if (baseName == nullptr) {
+        return;
+    }
+
+    // Load "<baseName_with_underscores>.json"
+    {
+        G4StdStringSlot rawName{ 0u };
+        G4StdStringSlot normName{ 0u };
+        G4StdStringSlot jsonName{ 0u };
+        g4_std::string::construct_from_cstr(&rawName.m_word, const_cast<char *>(baseName));
+        ReplaceSpacesWithUnderscores(normName, rawName);
+        g4_std::string::construct_copy(&jsonName.m_word, &normName.m_word);
+        g4_std::string::append(static_cast<int>(reinterpret_cast<uintptr_t>(&jsonName.m_word)),
+                               const_cast<char *>(".json"), 5u);
+        sub_5D9810(static_cast<int>(reinterpret_cast<uintptr_t>(mgr->m_profileData)), &jsonName.m_word);
+        g4_std::string::Destroy(&jsonName.m_word);
+        g4_std::string::Destroy(&normName.m_word);
+        g4_std::string::Destroy(&rawName.m_word);
+    }
+
+    // Save normalized profile name
+    {
+        G4StdStringSlot rawName{ 0u };
+        G4StdStringSlot normName{ 0u };
+        g4_std::string::construct_from_cstr(&rawName.m_word, const_cast<char *>(baseName));
+        ReplaceSpacesWithUnderscores(normName, rawName);
+        sub_5BAA10(static_cast<int *>(mgr->m_profileData), reinterpret_cast<int *>(&normName.m_word));
+        g4_std::string::Destroy(&normName.m_word);
+        g4_std::string::Destroy(&rawName.m_word);
+    }
+}
+
+// Binary VA: 0xc1f070 (migrated g4r_c1f070)
+void HandleControllerKeyDown(GamepadControllerManager *mgr, int32_t keyCode)
+{
+    // If currently listening for a custom key remapping in MogaHelp options:
+    if (mgr->m_ids14[0] != -1) {
+        if (mgr->m_profileData == nullptr) {
+            return;
+        }
+
+        SwfManager *swfMgr = SwfManager::GetInstance();
+        SwfManager::MenuInfo *menuInfo = swfMgr->GetMenuInfo(kSwfMenuPause);
+        if (menuInfo == nullptr) {
+            menuInfo = swfMgr->GetMenuInfo(kSwfMenuMain);
+        }
+
+        if (menuInfo != nullptr) {
+            SwfScopedString memberName("currentKey");
+            SwfScopedString className("MogaHelp");
+            SwfScopedString pkgName("menus.options");
+            SwfASClassHandle cls;
+            SwfASValue currentKeyVal;
+
+            gameswf::RenderFX::findClass(
+                reinterpret_cast<gameswf::RenderFX::Self *>(&cls),
+                static_cast<const gameswf::String::Self *>(menuInfo->m_flashFx),
+                pkgName.AsConstSelf(),
+                className.AsSelf());
+            gameswf::ASClassHandle::getMember(
+                reinterpret_cast<gameswf::ASClassHandle::Self *>(&currentKeyVal),
+                reinterpret_cast<const gameswf::String::Self *>(&cls),
+                memberName.AsSelf());
+
+            const char *keyStr = nullptr;
+            if (currentKeyVal.m_type == 3u || currentKeyVal.m_type == 4u) {
+                const uint8_t *swfStr = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(currentKeyVal.GetPtrWord()));
+                keyStr = (*swfStr == 0xFFu)
+                    ? *reinterpret_cast<const char *const *>(swfStr + 12)
+                    : reinterpret_cast<const char *>(swfStr + 1);
+            } else {
+                if (byte_20D6370 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D6370)) != 0) {
+                    dword_20D6388 |= 0x7FFFFFu;
+                    byte_20D6378 = 1u;
+                    byte_20D6379 = 0u;
+                    *(reinterpret_cast<uint8_t *>(&dword_20D6388) + 2) &= ~0x80u;
+                    *(reinterpret_cast<uint8_t *>(&dword_20D6388) + 3) |= 1u;
+                    _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D6370));
+                    __cxa_atexit(
+                        +[](void *obj) { sub_59CE50(static_cast<int>(reinterpret_cast<uintptr_t>(obj))); },
+                        &byte_20D6378,
+                        &unk_20D1280);
+                }
+                const uint8_t *emptyStr = &byte_20D6378;
+                keyStr = (*emptyStr == 0xFFu)
+                    ? *reinterpret_cast<const char *const *>(emptyStr + 12)
+                    : reinterpret_cast<const char *>(emptyStr + 1);
+            }
+
+            if (*keyStr == '\0') {
+                mgr->m_ids14[0] = -1;
+                HandleControllerKeyDown(mgr, keyCode);
+                return;
+            }
+        }
+
+        uint8_t remapped = 1u;
+        char **keyLabelPtr = reinterpret_cast<char **>(
+            sub_5C69B0(static_cast<uint32_t *>(mgr->m_profileData), mgr->m_ids14[0], keyCode, &remapped));
+        if (remapped != 0u) {
+            sub_5C6220(static_cast<int>(reinterpret_cast<uintptr_t>(mgr->m_profileData)));
+
+            const char *baseName = GetControllerProfileBaseName(mgr->m_ids14[2]);
+            G4StdStringSlot rawName{ 0u };
+            G4StdStringSlot normName{ 0u };
+            if (baseName != nullptr) {
+                g4_std::string::construct_from_cstr(&rawName.m_word, const_cast<char *>(baseName));
+            }
+            ReplaceSpacesWithUnderscores(normName, rawName);
+            sub_5BAA10(static_cast<int *>(mgr->m_profileData), reinterpret_cast<int *>(&normName.m_word));
+            g4_std::string::Destroy(&normName.m_word);
+            g4_std::string::Destroy(&rawName.m_word);
+
+            if (menuInfo != nullptr) {
+                SwfASValue labelVal;
+                labelVal.SetString(*keyLabelPtr);
+
+                SwfScopedString memberName("currentKey");
+                SwfScopedString className("MogaHelp");
+                SwfScopedString pkgName("menus.options");
+                SwfASClassHandle cls;
+
+                gameswf::RenderFX::findClass(
+                    reinterpret_cast<gameswf::RenderFX::Self *>(&cls),
+                    static_cast<const gameswf::String::Self *>(menuInfo->m_flashFx),
+                    pkgName.AsConstSelf(),
+                    className.AsSelf());
+                gameswf::ASClassHandle::setMember(
+                    reinterpret_cast<gameswf::ASClassHandle::Self *>(&cls),
+                    memberName.AsConstSelf(),
+                    labelVal.AsConstSelf());
+
+                mgr->ApplyButtonsMappingToHud(mgr->m_flags10[2]);
+            }
+            mgr->m_ids14[0] = -1;
+        }
+        return;
+    }
+
+    // Normal gameplay/menu key press: mark key as down in m_map2C
+    KeyStateNode *node = FindOrInsertKeyStateNode(mgr->m_map2C, keyCode);
+    if (node->isPressed == 0u) {
+        mgr->m_flag80 = true;
+        node->isPressed = 1u;
+    }
+}
+
+// Binary VA: 0xc1fb80 (migrated g4r_c1fb80)
+int32_t ConnectControllerProfile(GamepadControllerManager *mgr, int32_t controllerType, uint8_t isCustom)
+{
+    int32_t result = static_cast<int32_t>(isCustom);
+    if (mgr->m_active && controllerType == kControllerGeneric) {
+        return result;
+    }
+
+    if (isCustom == 0u) {
+        mgr->m_ids14[2] = controllerType;
+    }
+    if (mgr->m_field28 == controllerType) {
+        return result;
+    }
+
+    const int profilePtr = static_cast<int>(reinterpret_cast<uintptr_t>(mgr->m_profileData));
+
+    if (controllerType == kControllerGeneric) {
+        mgr->m_flags10[1] = true;
+        mgr->m_ids14[1] = kControllerGeneric;
+        sub_5BB5A0(profilePtr);
+        mgr->m_flags10[0] = (isCustom != 0u);
+
+        G4StdStringSlot jsonFile{ 0u };
+        g4_std::string::construct_from_cstr(&jsonFile.m_word, const_cast<char *>("Generic.json"));
+        sub_5D9810(profilePtr, &jsonFile.m_word);
+        g4_std::string::Destroy(&jsonFile.m_word);
+        mgr->m_field28 = kControllerGeneric;
+    } else {
+        mgr->m_ids14[1] = controllerType;
+        if (controllerType == kControllerCustom) {
+            mgr->m_flags10[0] = (isCustom != 0u);
+            const char *baseName = GetControllerProfileBaseName(mgr->m_ids14[2]);
+            G4StdStringSlot rawName{ 0u };
+            G4StdStringSlot normName{ 0u };
+            if (baseName != nullptr) {
+                g4_std::string::construct_from_cstr(&rawName.m_word, const_cast<char *>(baseName));
+            }
+            ReplaceSpacesWithUnderscores(normName, rawName);
+
+            G4StdStringSlot customPrefix{ static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&dword_213B814)) };
+            const uint32_t normLen = *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(normName.m_word) - 12);
+            sub_1939B80(reinterpret_cast<size_t **>(&customPrefix.m_word), normLen + 16u);
+            g4_std::string::append(static_cast<int>(reinterpret_cast<uintptr_t>(&customPrefix.m_word)),
+                                   const_cast<char *>("customController"), 16u);
+            g4_std::string::append_str(&customPrefix.m_word, &normName.m_word);
+
+            G4StdStringSlot jsonFile{ 0u };
+            g4_std::string::construct_copy(&jsonFile.m_word, &customPrefix.m_word);
+            g4_std::string::append(static_cast<int>(reinterpret_cast<uintptr_t>(&jsonFile.m_word)),
+                                   const_cast<char *>(".json"), 5u);
+
+            sub_5D9810(profilePtr, &jsonFile.m_word);
+            g4_std::string::Destroy(&jsonFile.m_word);
+            g4_std::string::Destroy(&customPrefix.m_word);
+            g4_std::string::Destroy(&normName.m_word);
+            g4_std::string::Destroy(&rawName.m_word);
+            mgr->m_field28 = kControllerCustom;
+        } else {
+            sub_5BB5A0(profilePtr);
+            mgr->m_flags10[0] = (isCustom != 0u);
+
+            const char *profileJson = "Dummy.json";
+            int32_t loadedType = -1;
+            switch (controllerType) {
+                case kControllerMogaPocket:
+                    profileJson = "Moga_pocket.json";
+                    mgr->m_field24 = 1;
+                    loadedType = kControllerMogaPocket;
+                    break;
+                case kControllerMogaModeA:
+                    profileJson = "Moga_mode_A.json";
+                    mgr->m_field24 = 2;
+                    loadedType = kControllerMogaModeA;
+                    break;
+                case kControllerMogaHid:
+                    profileJson = "Moga_hid.json";
+                    loadedType = kControllerMogaHid;
+                    break;
+                case kControllerShield:
+                    profileJson = "Shield.json";
+                    loadedType = kControllerShield;
+                    break;
+                case kControllerNyko:
+                    profileJson = "Nyko.json";
+                    loadedType = kControllerNyko;
+                    break;
+                case kControllerSamsung:
+                    profileJson = "Samsung_game_pad.json";
+                    loadedType = kControllerSamsung;
+                    break;
+                case kControllerKeyboard:
+                    profileJson = "Keyboard.json";
+                    loadedType = kControllerKeyboard;
+                    break;
+                default:
+                    mgr->m_ids14[2] = -1;
+                    loadedType = -1;
+                    break;
+            }
+
+            G4StdStringSlot jsonFile{ 0u };
+            g4_std::string::construct_from_cstr(&jsonFile.m_word, const_cast<char *>(profileJson));
+            sub_5D9810(profilePtr, &jsonFile.m_word);
+            g4_std::string::Destroy(&jsonFile.m_word);
+            mgr->m_field28 = loadedType;
+        }
+    }
+
+    mgr->m_active = true;
+    mgr->ApplyButtonsMappingToHud(mgr->m_flags10[2]);
+    ResetRbTree(mgr->m_map2C, false);
+    ResetRbTree(mgr->m_map44, true);
+    mgr->m_flag80 = true;
+    return static_cast<int32_t>(reinterpret_cast<uintptr_t>(&mgr->m_map44.m_headerColor));
+}
+
+// Binary VA: 0xc1e710
+int32_t TryOpenPauseOrDisconnectedDialog()
+{
+    if (!sub_629790()) {
+        return 0;
+    }
+
+    if (byte_20D186A != 0 || byte_20D186E != 0) {
+        uint32_t *locTable = *reinterpret_cast<uint32_t **>(static_cast<uintptr_t>(dword_20DDDC0) + 864u);
+        const char *msgText = sub_AC5E50(locTable, 13864);
+        G4StdStringSlot msgStr{ 0u };
+        g4_std::string::construct_from_cstr(&msgStr.m_word, const_cast<char *>(msgText));
+        sub_7BDAA0(static_cast<uint32_t *>(GetMenuMgr()),
+                   static_cast<int>(reinterpret_cast<uintptr_t>(&msgStr.m_word)), 1, 33);
+        g4_std::string::Destroy(&msgStr.m_word);
+        return 1;
+    }
+
+    if (unk_20D1865[0] == 0u) {
+        unk_20D1865[0] = 1u;
+        if (byte_20D5B50 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5B50)) != 0) {
+            grapher::ActorManager::Construct(reinterpret_cast<grapher::ActorManager::Self *>(&unk_20D5B60));
+            _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5B50));
+            __cxa_atexit(reinterpret_cast<void (*)(void *)>(g4_noop_dtor), &unk_20D5B60, &unk_20D1280);
+        }
+        grapher::ActorManager::FireManualEvent(
+            reinterpret_cast<grapher::ActorManager::Self *>(&unk_20D5B60), "OpenInGameMenu", nullptr);
+    }
+    return 0;
+}
+
+// Binary VA: 0xc20180 (atexit thunk for global GamepadControllerManager singleton)
+void DestroyGamepadControllerManagerAtExit(void *obj)
+{
+    static_cast<GamepadControllerManager *>(obj)->~GamepadControllerManager();
+}
+
+// ============================================================================
+// HUD Button Mapping & Gamepad Internal Logic (migrated from TU38 & g4r_*)
+// ============================================================================
+
+// Binary VA: 0xc27dd0 (migrated g4r_c27dd0)
+void DispatchGamepadButtonReleasedEvent(int32_t /*controller*/, int32_t buttonIndex)
+{
+    const char *eventName = nullptr;
+    switch (buttonIndex) {
+        case 0:
+            eventName = "gamepadButtonAReleased";
+            break;
+        case 1: {
+            void *menuMgr = GetMenuMgr();
+            if (static_cast<uint8_t>(sub_795DB0(static_cast<int>(reinterpret_cast<uintptr_t>(menuMgr)), 0u)) != 0u ||
+                static_cast<uint8_t>(sub_795DB0(static_cast<int>(reinterpret_cast<uintptr_t>(menuMgr)), 5u)) != 0u)
+            {
+                return;
+            }
+            const int altMenuMgr = sub_656420();
+            if (static_cast<uint8_t>(sub_795DB0(altMenuMgr, 7u)) != 0u) {
+                return;
+            }
+            eventName = "gamepadButtonBReleased";
+            break;
+        }
+        case 2:
+            eventName = "gamepadButtonXReleased";
+            break;
+        case 3:
+            eventName = "gamepadButtonYReleased";
+            break;
+        case 4:
+            eventName = "gamepadButtonUpReleased";
+            break;
+        case 5:
+            eventName = "gamepadButtonRightReleased";
+            break;
+        case 6:
+            eventName = "gamepadButtonDownReleased";
+            break;
+        case 7:
+            eventName = "gamepadButtonLeftReleased";
+            break;
+        case 8:
+            eventName = "gamepadButtonLSReleased";
+            break;
+        case 10:
+            eventName = "gamepadButtonRSReleased";
+            break;
+        default:
+            return;
+    }
+
+    int32_t eventArgs[3] = { 0, 0, 0 };
+    void *dispatcher = GetInputEventDispatcher();
+    sub_7B8B70(
+        static_cast<int>(reinterpret_cast<uintptr_t>(dispatcher)),
+        reinterpret_cast<gameswf::Self *>(const_cast<char *>(eventName)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(eventArgs)),
+        0);
+    if (eventArgs[0] != 0) {
+        sub_4EB870(eventArgs[0]);
+    }
+}
+
+// Binary VA: 0xc242e0 (migrated g4r_c242e0)
+void UpdateMappedButtonsAndSkip(HudButtonMappingBase *mapping, int32_t inputDevice)
+{
+    if (inputDevice == 0) {
+        return;
+    }
+
+    // 1. Newly pressed buttons (mouseDown list at m_list0C)
+    {
+        HudButtonEventNode *sentinel = reinterpret_cast<HudButtonEventNode *>(mapping->m_list0C);
+        for (HudButtonEventNode *node = sentinel->next; node != sentinel; node = node->next) {
+            glf::SimpleButton::Self *btn = GetControllerButton(inputDevice, static_cast<uint32_t>(node->buttonId));
+            if (static_cast<uint8_t>(glf::SimpleButton::WasPressed(btn)) == 0u) {
+                continue;
+            }
+            node->controllerSlot = -1;
+            for (int32_t slot = 0; slot < kMaxVirtualTouchSlots; ++slot) {
+                if (mapping->m_ids1C[slot] == -1) {
+                    node->controllerSlot = slot;
+                    mapping->m_ids1C[slot] = node->buttonId;
+                    DispatchSwfButtonEventImpl(node->swfMenuId, node->mcPath, node->eventName, slot);
+                    break;
+                }
+            }
+        }
+    }
+
+    // 2. Newly released buttons (mouseUp list at m_list14)
+    {
+        HudButtonEventNode *sentinel = reinterpret_cast<HudButtonEventNode *>(mapping->m_list14);
+        for (HudButtonEventNode *node = sentinel->next; node != sentinel; node = node->next) {
+            glf::SimpleButton::Self *btn = GetControllerButton(inputDevice, static_cast<uint32_t>(node->buttonId));
+            if (static_cast<uint8_t>(glf::SimpleButton::WasReleased(btn)) == 0u) {
+                continue;
+            }
+            node->controllerSlot = -1;
+            for (int32_t slot = 0; slot < kMaxVirtualTouchSlots; ++slot) {
+                if (mapping->m_ids1C[slot] == node->buttonId) {
+                    node->controllerSlot = slot;
+                    DispatchSwfButtonEventImpl(node->swfMenuId, node->mcPath, node->eventName, slot);
+                    mapping->m_ids1C[slot] = -1;
+                    break;
+                }
+            }
+        }
+    }
+
+    // 3. Held buttons (continuous list at m_list04)
+    {
+        HudButtonEventNode *sentinel = reinterpret_cast<HudButtonEventNode *>(mapping->m_list04);
+        for (HudButtonEventNode *node = sentinel->next; node != sentinel; node = node->next) {
+            glf::SimpleButton::Self *btn = GetControllerButton(inputDevice, static_cast<uint32_t>(node->buttonId));
+            if (static_cast<uint8_t>(glf::SimpleButton::IsDown(btn)) == 0u) {
+                continue;
+            }
+            node->controllerSlot = -1;
+            for (int32_t slot = 0; slot < kMaxVirtualTouchSlots; ++slot) {
+                if (mapping->m_ids1C[slot] == node->buttonId) {
+                    node->controllerSlot = slot;
+                    DispatchSwfButtonEventImpl(node->swfMenuId, node->mcPath, node->eventName, slot);
+                    break;
+                }
+            }
+        }
+    }
+
+    // 4. Cutscene/mission skip button ("btn_skip") mapped to button 0 (A)
+    const bool btn0Pressed  = (static_cast<uint8_t>(glf::SimpleButton::WasPressed(GetControllerButton(inputDevice, 0u))) != 0u);
+    const bool btn0Released = (!btn0Pressed &&
+                               static_cast<uint8_t>(glf::SimpleButton::WasReleased(GetControllerButton(inputDevice, 0u))) != 0u);
+    if (btn0Pressed || btn0Released) {
+        SwfManager::MenuInfo *hudMenu = SwfManager::GetInstance()->GetMenuInfo(kSwfMenuHud);
+        if (hudMenu != nullptr && hudMenu->m_flashFx != nullptr) {
+            SwfCharHandle btnSkip;
+            FindSwfCharacter(hudMenu->m_flashFx, "btn_skip", btnSkip);
+            if (gameswf::CharacterHandle::opNe(btnSkip.AsSelf(),
+                                               static_cast<const gameswf::Character::Self *>(nullptr)) &&
+                gameswf::CharacterHandle::isVisible(btnSkip.AsSelf()) != 0)
+            {
+                const bool isPressedNow =
+                    (static_cast<uint8_t>(glf::SimpleButton::WasPressed(GetControllerButton(inputDevice, 0u))) != 0u);
+                InvokeSwfMethodNoArgs(btnSkip, isPressedNow ? "press" : "release");
+            }
+        }
+    }
+}
+
+void ToggleVtolIfButton1Released(int32_t inputDevice)
+{
+    glf::SimpleButton::Self *btn1 = GetControllerButton(inputDevice, 1u);
+    if (static_cast<uint8_t>(glf::SimpleButton::WasReleased(btn1)) == 0u) {
+        return;
+    }
+
+    SwfManager::MenuInfo *hudMenu = SwfManager::GetInstance()->GetMenuInfo(kSwfMenuHud);
+    if (hudMenu == nullptr || hudMenu->m_flashFx == nullptr) {
+        return;
+    }
+
+    SwfCharHandle vtolBtn;
+    FindSwfCharacter(hudMenu->m_flashFx, "VTOL_mc", vtolBtn);
+    if (gameswf::CharacterHandle::isVisible(vtolBtn.AsSelf()) != 0) {
+        InvokeSwfMethodNoArgs(vtolBtn, "toggle");
+    }
+}
+
+void DispatchStickReleaseEvent(bool useLeftRightMode)
+{
+    InputStickEvent ev{};
+    if (useLeftRightMode) {
+        ev.vtable  = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205B668));
+        ev.eventId = 10u;
+    } else {
+        ev.vtable  = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205C558));
+        ev.eventId = 8u;
+    }
+    sub_A736A0(static_cast<uint32_t *>(GetControlEventMgr()), &ev);
+}
+
+void CacheSpecialBrakeMappingHandle(HudButtonMappingSpecial *special)
+{
+    SwfManager::MenuInfo *hudMenu = SwfManager::GetInstance()->GetMenuInfo(kSwfMenuHud);
+    if (hudMenu != nullptr && hudMenu->m_flashFx != nullptr) {
+        SwfCharHandle found;
+        FindSwfCharacter(hudMenu->m_flashFx, "BrakeSmall_mc.mc_mapping", found);
+        gameswf::CharacterHandle::opAssign(
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&special->m_swfHandle),
+            found.AsSelf());
+    }
 }
 
 } // namespace
@@ -108,7 +1311,19 @@ void GamepadControllerManager::VerifyLayout()
     static_assert(offsetof(GamepadControllerManager, m_fieldC4) == 0xc4, "m_fieldC4 offset mismatch");
 }
 
-// Binary VA: 0xc1d7f0 / 0xc1d440
+// Binary VA: 0xc1d440
+GamepadControllerManager *GamepadControllerManager::GetInstance()
+{
+    if (byte_20DE880 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20DE880)) != 0) {
+        new (&dword_20DE8A0) GamepadControllerManager();
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20DE880));
+        __cxa_atexit(&DestroyGamepadControllerManagerAtExit, &dword_20DE8A0, &unk_20D1280);
+    }
+    dword_20D42D0 = reinterpret_cast<uint8_t *>(&dword_20DE8A0);
+    return reinterpret_cast<GamepadControllerManager *>(&dword_20DE8A0);
+}
+
+// Binary VA: 0xc1d7f0
 GamepadControllerManager::GamepadControllerManager()
     : IGamepadControllerBase(),
       m_profileData(nullptr),
@@ -118,11 +1333,13 @@ GamepadControllerManager::GamepadControllerManager()
       m_field24(0),
       m_field28(-1),
       m_activeContext(-1),
+      m_mappings{ nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr },
       m_flag80(true),
       m_inputDevice(nullptr),
+      m_fields88{ 0u, 0u, 0u, 0u },
       m_field98(nullptr),
-      m_fieldC0(0),
-      m_fieldC4(0)
+      m_fieldC0(0u),
+      m_fieldC4(0u)
 {
     initRbTree(m_map2C);
     initRbTree(m_map44);
@@ -145,61 +1362,236 @@ GamepadControllerManager::GamepadControllerManager()
     m_profileData = profile;
     m_active = false;
 
-    uint8_t *dev = static_cast<uint8_t *>(Core::Memory::AllocateTracked(0xA0u, ((const char *)(uintptr_t)(0)), 0, (0) != 0));
+    uint8_t *dev = static_cast<uint8_t *>(Core::Memory::AllocateTracked(0xA0u, nullptr, 0, false));
     glf::InputDevice::Construct(reinterpret_cast<glf::InputDevice::Self *>(dev));
     *reinterpret_cast<void **>(dev) = &off_206B708;
-    *reinterpret_cast<uint32_t *>(dev + 80) = 0;
-    *reinterpret_cast<uint32_t *>(dev + 84) = 0;
-    *reinterpret_cast<uint32_t *>(dev + 88) = 0;
-    *reinterpret_cast<uint32_t *>(dev + 92) = 0;
-    *reinterpret_cast<uint32_t *>(dev + 96) = 0;
-    *reinterpret_cast<uint32_t *>(dev + 100) = 0;
-    for (int off = 104; off < 152; off += 4)
-        glf::SimpleButton::SimpleButton(
-            reinterpret_cast<glf::SimpleButton::Self *>(dev + off));
-    *reinterpret_cast<uint32_t *>(dev + 4) = 12;
-    *reinterpret_cast<uint32_t *>(dev + 12) = 3;
+    std::memset(dev + 80, 0, 24u);
+    for (int off = 104; off < 152; off += 4) {
+        glf::SimpleButton::SimpleButton(reinterpret_cast<glf::SimpleButton::Self *>(dev + off));
+    }
+    *reinterpret_cast<uint32_t *>(dev + 4) = kNumGamepadButtons;
+    *reinterpret_cast<uint32_t *>(dev + 12) = 3u;
     *reinterpret_cast<void **>(dev + 156) = &dword_213B814;
     *reinterpret_cast<void **>(dev + 8) = dev + 104;
-    *(dev + 152) = 1;
-    *(dev + 153) = 0;
+    *(dev + 152) = 1u;
+    *(dev + 153) = 0u;
     *reinterpret_cast<void **>(dev + 16) = dev + 80;
     g4_std_compat::string_assign(dev + 156, "Generic", 7u);
     m_inputDevice = dev;
 }
 
+// Binary VA: 0xc1c960 (migrated g4r_c1c960)
 int32_t GamepadControllerManager::vslot0_onEventA()
 {
-    return g4r_c1c960(this);
+    glf::InputManager::Self *appInputMgr = reinterpret_cast<glf::InputManager::Self *>(
+        static_cast<uintptr_t>(glf::App::GetInputMgr(
+            reinterpret_cast<glf::App::Self *>(static_cast<uintptr_t>(dword_20DDDC0)))));
+    int32_t gamepad = glf::InputManager::GetGamepad(appInputMgr);
+    m_field08 = reinterpret_cast<void *>(static_cast<uintptr_t>(gamepad));
+
+    if (!m_flag20) {
+        const bool gameReady = sub_629790();
+        gamepad = (gamepad & ~0xFF) | (gameReady ? 1 : 0);
+        if (gameReady) {
+            m_flag20 = true;
+        }
+    }
+
+    if (m_active && m_profileData != nullptr && m_flag20) {
+        glf::App::Self *app = reinterpret_cast<glf::App::Self *>(
+            static_cast<uintptr_t>(glf::App::GetInstance(nullptr)));
+        const int inputMgr = glf::App::GetInputMgr(app);
+        glf::InputManager::EmulateGamepadWin32(inputMgr, 9);
+
+        if (m_profileData != nullptr) {
+            if (m_flag80) {
+                sub_5C6B50(
+                    static_cast<int>(reinterpret_cast<uintptr_t>(m_profileData)),
+                    static_cast<glf::Gamepad::Self *>(m_inputDevice),
+                    reinterpret_cast<std::map<int, bool> *>(&m_map2C),
+                    reinterpret_cast<std::map<int, AnalogStickMov> *>(&m_map44));
+            }
+
+            if (m_activeContext != -1 && m_mappings[m_activeContext] != nullptr) {
+                m_mappings[m_activeContext]->vslot2_update(
+                    static_cast<int32_t>(reinterpret_cast<uintptr_t>(m_inputDevice)));
+            }
+
+            const int player = sub_8F0680();
+            if (player != 0) {
+                const uint32_t playerFlags = *reinterpret_cast<const uint32_t *>(
+                    static_cast<uintptr_t>(player) + 1872u);
+                if ((playerFlags & 0x2000u) != 0u && (playerFlags & 0x1000u) == 0u) {
+                    void *timeMgr = GetTimeMgr();
+                    if (byte_20D1866 != 0 && !sub_631070(GetPopupMgr()) && HasAnyPressedKey(*this)) {
+                        sub_51DED0(static_cast<int>(reinterpret_cast<uintptr_t>(timeMgr)));
+                    }
+                }
+            }
+        }
+
+        glf::InputManager::EmulateGamepadWin32(inputMgr, 5);
+        m_flag80 = false;
+    }
+
+    return gamepad;
 }
 
-int32_t GamepadControllerManager::vslot1_onEventB(int32_t arg)
+// Binary VA: 0xc1c730
+int32_t GamepadControllerManager::vslot1_onEventB(int32_t contextId)
 {
-    return sub_C1C730(this, arg);
+    if (m_activeContext != contextId && m_activeContext <= 7) {
+        m_activeContext = contextId;
+    }
+    m_flag80 = true;
+    return static_cast<int32_t>(reinterpret_cast<uintptr_t>(this));
+}
+
+// Binary VA: 0xc1df60
+void GamepadControllerManager::ApplyButtonsMappingToHud(bool showTouchButtons)
+{
+    if (!m_flag20) {
+        return;
+    }
+
+    SwfManager::MenuInfo *hudMenu = SwfManager::GetInstance()->GetMenuInfo(kSwfMenuHud);
+    if (hudMenu == nullptr || hudMenu->m_flashFx == nullptr) {
+        return;
+    }
+
+    const bool showActions = (m_field28 == -1) || showTouchButtons;
+
+    // 1. Call documents.menus_hud.actionButtonsVisibility(showActions)
+    SwfASValue visArg;
+    visArg.SetBool(showActions);
+    {
+        SwfScopedString methodName("actionButtonsVisibility");
+        SwfScopedString className("menus_hud");
+        SwfScopedString pkgName("documents");
+        SwfASClassHandle cls;
+        SwfASValue retVal;
+
+        gameswf::RenderFX::findClass(
+            reinterpret_cast<gameswf::RenderFX::Self *>(&cls),
+            static_cast<const gameswf::String::Self *>(hudMenu->m_flashFx),
+            pkgName.AsConstSelf(),
+            className.AsSelf());
+        gameswf::ASClassHandle::invokeStaticMethod(
+            reinterpret_cast<gameswf::ASClassHandle::Self *>(&retVal),
+            reinterpret_cast<const gameswf::String::Self *>(&cls),
+            reinterpret_cast<const gameswf::ASValue::Self *>(methodName.AsConstSelf()),
+            visArg.AsSelf(),
+            1);
+    }
+
+    // 2. Build ASArray of button mapping labels and assign documents.menus_hud.setButtonsMapping
+    gameswf::Player::Self *player = static_cast<gameswf::Player::Self **>(hudMenu->m_flashFx)[9];
+    gameswf::ASArray::Self *asArray = reinterpret_cast<gameswf::ASArray::Self *>(
+        static_cast<uintptr_t>(sub_4EBBF0(0x4Cu, 1)));
+    gameswf::ASArray::Construct(asArray, player);
+
+    const uint8_t *profileBytes = static_cast<const uint8_t *>(m_profileData);
+    const uint32_t vecStart = *reinterpret_cast<const uint32_t *>(profileBytes + 200);
+    const uint32_t vecEnd   = *reinterpret_cast<const uint32_t *>(profileBytes + 204);
+    const uint32_t count    = (vecEnd - vecStart) >> 2;
+
+    const char **copiedNames = nullptr;
+    if (count != 0u) {
+        if (count > 0x3FFFFFFFu) {
+            sub_18FFEE0();
+        }
+        copiedNames = reinterpret_cast<const char **>(opNew(4u * count));
+    }
+
+    const char **copyOut = copiedNames;
+    for (uint32_t cur = vecStart; cur != vecEnd; cur += 4u) {
+        if (copyOut != nullptr) {
+            g4_std::string::construct_copy(copyOut, cur);
+        }
+        ++copyOut;
+    }
+
+    if (showActions && copiedNames != copyOut) {
+        for (const char **it = copiedNames; it != copyOut; ++it) {
+            SwfASValue labelVal;
+            labelVal.SetString(*it);
+            gameswf::ASArray::push(asArray, labelVal.AsConstSelf());
+        }
+    }
+
+    {
+        SwfASValue arrayVal;
+        arrayVal.SetObject(asArray);
+        if (asArray != nullptr) {
+            gameswf::RefCounted::addRef(asArray);
+        }
+
+        SwfScopedString memberName("setButtonsMapping");
+        SwfScopedString className("menus_hud");
+        SwfScopedString pkgName("documents");
+        SwfASClassHandle cls;
+
+        gameswf::RenderFX::findClass(
+            reinterpret_cast<gameswf::RenderFX::Self *>(&cls),
+            static_cast<const gameswf::String::Self *>(hudMenu->m_flashFx),
+            pkgName.AsConstSelf(),
+            className.AsSelf());
+        gameswf::ASClassHandle::setMember(
+            reinterpret_cast<gameswf::ASClassHandle::Self *>(&cls),
+            memberName.AsConstSelf(),
+            arrayVal.AsConstSelf());
+    }
+
+    if (copiedNames != copyOut) {
+        for (const char **it = copiedNames; it != copyOut; ++it) {
+            g4_std::string::Destroy(it);
+        }
+    }
+    if (copiedNames != nullptr) {
+        opDelete(copiedNames);
+    }
+}
+
+// Binary VA: 0xc1fa10
+void GamepadControllerManager::DisconnectController()
+{
+    if (!m_active || m_profileData == nullptr) {
+        return;
+    }
+
+    m_flags10[0] = false;
+    sub_5BB5A0(static_cast<int>(reinterpret_cast<uintptr_t>(m_profileData)));
+    m_ids14[2] = -1;
+    m_field28 = -1;
+    m_active = false;
+    HideMogaCustomControlsSection(this);
+    ResetRbTree(m_map2C, false);
+    ResetRbTree(m_map44, true);
+    m_flag80 = true;
+
+    sub_7A9D50(static_cast<uint32_t *>(GetMenuMgr()), 22);
+    ApplyButtonsMappingToHud(true);
 }
 
 // Binary VA: 0xc20180 (D1) / 0xc20330 (D0)
 GamepadControllerManager::~GamepadControllerManager()
 {
     uint32_t *profile = static_cast<uint32_t *>(m_profileData);
-    if (profile != nullptr)
-    {
+    if (profile != nullptr) {
         void **profileSlots = reinterpret_cast<void **>(profile);
         auto *endStr = static_cast<gameswf::CharacterHandle::Self *>(profileSlots[51]);
         auto *curStr = static_cast<gameswf::CharacterHandle::Self *>(profileSlots[50]);
-        if (endStr != curStr)
-        {
-            do
-            {
+        if (endStr != curStr) {
+            do {
                 auto *item = curStr;
                 curStr = reinterpret_cast<gameswf::CharacterHandle::Self *>(reinterpret_cast<char *>(curStr) + 4);
                 g4_std::string::Destroy(item);
-            }
-            while (endStr != curStr);
+            } while (endStr != curStr);
             curStr = static_cast<gameswf::CharacterHandle::Self *>(profileSlots[50]);
         }
-        if (curStr != nullptr)
+        if (curStr != nullptr) {
             opDelete(curStr);
+        }
         g4_std::Rb_tree_int_pair_int_const_strin_314bef::M_erase(
             profile + 43,
             static_cast<uint32_t *>(profileSlots[45]));
@@ -207,16 +1599,17 @@ GamepadControllerManager::~GamepadControllerManager()
     }
     m_profileData = nullptr;
 
-    if (m_inputDevice != nullptr)
+    if (m_inputDevice != nullptr) {
         G4_VCALL<void>(m_inputDevice, 20);
+    }
     m_inputDevice = nullptr;
 
     sub_5BC940();
 
-    for (int i = 0; i < 8; ++i)
-    {
-        if (m_mappings[i] != nullptr)
+    for (int i = 0; i < 8; ++i) {
+        if (m_mappings[i] != nullptr) {
             G4_VCALL<void>(m_mappings[i], 4);
+        }
         m_mappings[i] = nullptr;
     }
 
@@ -253,9 +1646,11 @@ void HudGamepadController::VerifyLayout()
 HudGamepadController::HudGamepadController()
     : IGamepadControllerBase(),
       m_activeMapping(-1),
+      m_mappings{ nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr },
+      m_buttonWasDown{ false, false, false, false, false, false, false, false, false, false, false, false },
       m_prevStickX(0.0f),
       m_prevStickY(0.0f),
-      m_disconnectTimeoutMs(6000)
+      m_disconnectTimeoutMs(kDisconnectTimeoutMs)
 {
     m_active = false;
     m_mappings[0] = allocHudMapping<HudButtonMappingOnFoot>();
@@ -267,23 +1662,117 @@ HudGamepadController::HudGamepadController()
     m_mappings[7] = allocHudMapping<HudButtonMappingParachute>();
 }
 
+// Binary VA: 0xc285a0
 int32_t HudGamepadController::vslot0_onEventA()
 {
-    return sub_C285A0(this);
+    glf::App::Self *app = reinterpret_cast<glf::App::Self *>(
+        static_cast<uintptr_t>(glf::App::GetInstance(nullptr)));
+    const int inputMgr = glf::App::GetInputMgr(app);
+    glf::InputManager::EmulateGamepadWin32(inputMgr, 9);
+
+    glf::InputManager::Self *appInputMgr = reinterpret_cast<glf::InputManager::Self *>(
+        static_cast<uintptr_t>(glf::App::GetInputMgr(
+            reinterpret_cast<glf::App::Self *>(static_cast<uintptr_t>(dword_20DDDC0)))));
+    const int32_t gamepad = glf::InputManager::GetGamepad(appInputMgr);
+    bool connected = (gamepad != 0) &&
+                     (*reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(gamepad) + 72u) != 0u);
+
+    if (!m_active && connected) {
+        m_disconnectTimeoutMs = kDisconnectTimeoutMs;
+        if (sub_629790()) {
+            SwfManager::MenuInfo *hudMenu = SwfManager::GetInstance()->GetMenuInfo(kSwfMenuHud);
+            if (hudMenu != nullptr && hudMenu->m_flashFx != nullptr) {
+                SwfCharHandle analogStick;
+                FindSwfCharacter(hudMenu->m_flashFx, "AnalogStick_mc", analogStick);
+                gameswf::CharacterHandle::setVisible(analogStick.AsSelf(), false);
+            }
+        }
+    } else {
+        SwfManager::MenuInfo *hudMenu = SwfManager::GetInstance()->GetMenuInfo(kSwfMenuHud);
+        if (hudMenu != nullptr && hudMenu->m_flashFx != nullptr) {
+            SwfCharHandle analogStick;
+            FindSwfCharacter(hudMenu->m_flashFx, "AnalogStick_mc", analogStick);
+            gameswf::CharacterHandle::setVisible(analogStick.AsSelf(), true);
+        }
+    }
+
+    if (m_active && !connected) {
+        m_disconnectTimeoutMs -= sub_51DF40(static_cast<int>(reinterpret_cast<uintptr_t>(GetTimeMgr())));
+        if (m_disconnectTimeoutMs < 0) {
+            m_active = false;
+            sub_7A9D50(static_cast<uint32_t *>(GetMenuMgr()), 22);
+        }
+        connected = m_active;
+    } else {
+        m_active = connected;
+    }
+
+    m_field08 = reinterpret_cast<void *>(static_cast<uintptr_t>(gamepad));
+
+    if (connected) {
+        if (m_activeMapping != -1 && m_mappings[m_activeMapping] != nullptr) {
+            m_mappings[m_activeMapping]->vslot2_update(gamepad);
+        }
+
+        for (uint32_t btnIdx = 0u; btnIdx < static_cast<uint32_t>(kNumGamepadButtons); ++btnIdx) {
+            if (m_buttonWasDown[btnIdx]) {
+                if (static_cast<uint8_t>(glf::SimpleButton::IsDown(GetControllerButton(gamepad, btnIdx))) == 0u) {
+                    DispatchGamepadButtonReleasedEvent(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)),
+                                                       static_cast<int32_t>(btnIdx));
+                }
+            }
+            m_buttonWasDown[btnIdx] =
+                (static_cast<uint8_t>(glf::SimpleButton::IsDown(GetControllerButton(gamepad, btnIdx))) != 0u);
+        }
+
+        const float *stick = GetControllerStick(gamepad, 1u, true);
+        const float stickX = stick[0];
+        if (stickX > kDpadThreshold && m_prevStickX < kDpadThreshold) {
+            DispatchGamepadButtonReleasedEvent(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), 5);
+        } else if (stickX < -kDpadThreshold && m_prevStickX > -kDpadThreshold) {
+            DispatchGamepadButtonReleasedEvent(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), 7);
+        }
+
+        const float *stickForY = GetControllerStick(gamepad, 1u, true);
+        const float stickY = stickForY[1];
+        if (stickY > kDpadThreshold && m_prevStickY < kDpadThreshold) {
+            DispatchGamepadButtonReleasedEvent(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), 4);
+        } else if (stickY < -kDpadThreshold && m_prevStickY > -kDpadThreshold) {
+            DispatchGamepadButtonReleasedEvent(static_cast<int32_t>(reinterpret_cast<uintptr_t>(this)), 6);
+        }
+
+        m_prevStickY = GetControllerStick(gamepad, 1u, true)[1];
+        m_prevStickX = GetControllerStick(gamepad, 1u, true)[0];
+    }
+
+    glf::InputManager::EmulateGamepadWin32(inputMgr, 5);
+    return 0;
 }
 
-int32_t HudGamepadController::vslot1_onEventB(int32_t arg)
+// Binary VA: 0xc22bf0
+int32_t HudGamepadController::vslot1_onEventB(int32_t mappingId)
 {
-    return sub_C22BF0(this, arg);
+    int32_t result = m_activeMapping;
+    if (result != mappingId) {
+        if (result != -1 && m_mappings[result] != nullptr) {
+            m_mappings[result]->vslot4_onUp(static_cast<int32_t>(reinterpret_cast<uintptr_t>(m_field08)));
+        }
+        m_activeMapping = mappingId;
+        if (mappingId != -1 && m_mappings[mappingId] != nullptr) {
+            m_mappings[mappingId]->vslot3_onDown(static_cast<int32_t>(reinterpret_cast<uintptr_t>(m_field08)));
+            return 0;
+        }
+    }
+    return result;
 }
 
 // Binary VA: 0xc22cf0 (D1) / 0xc22ee0 (D0)
 HudGamepadController::~HudGamepadController()
 {
-    for (int i = 0; i < 8; ++i)
-    {
-        if (m_mappings[i] != nullptr)
+    for (int i = 0; i < 8; ++i) {
+        if (m_mappings[i] != nullptr) {
             G4_VCALL<void>(m_mappings[i], 4);
+        }
         m_mappings[i] = nullptr;
     }
 }
@@ -326,20 +1815,26 @@ void HudButtonMappingBase::ConstructBase(HudButtonMappingBase *self)
     self->initBaseFields();
 }
 
+// Binary VA: 0xc22fd0 (migrated g4r_c22fd0; note GamepadAndButtonMapping.h:113 names params 2..4 differently)
+void HudButtonMappingBase::DispatchSwfButtonEvent(
+    uint32_t swfObj, const char *eventName, int32_t stageX, int32_t stageY)
+{
+    // True x86 4-arg semantics: (swfMenuId, mcPath, eventName, controllerSlot)
+    DispatchSwfButtonEventImpl(
+        swfObj,
+        eventName,
+        reinterpret_cast<const char *>(static_cast<uintptr_t>(stageX)),
+        stageY);
+}
+
 void HudButtonMappingBase::registerButtonEvent(
     uint32_t listByteOffset, int32_t btnId, int32_t flag,
     const char *mcName, const char *eventName)
 {
     uint32_t entry[5];
-    sub_5BC910(
-        entry,
-        btnId,
-        flag,
-        mcName,
-        eventName,
-        0);
-    sub_C22DD0(
-        reinterpret_cast<uint8_t *>(this) + listByteOffset,
+    sub_5BC910(entry, btnId, flag, mcName, eventName, 0);
+    PushButtonEventNode(
+        reinterpret_cast<void **>(reinterpret_cast<uint8_t *>(this) + listByteOffset),
         entry);
 }
 
@@ -357,32 +1852,191 @@ HudButtonMappingBase::~HudButtonMappingBase()
     freeIntrusiveList(m_list04);
 }
 
-void HudButtonMappingBase::vslot3_onDown(int32_t arg)
+// Binary VA: 0xc234b0 (migrated g4r_c234b0)
+void HudButtonMappingBase::vslot3_onDown(int32_t inputDevice)
 {
-    g4r_c234b0(reinterpret_cast<uint32_t *>(this), arg);
+    if (inputDevice == 0) {
+        return;
+    }
+
+    HudButtonEventNode *sentinel = reinterpret_cast<HudButtonEventNode *>(m_list0C);
+    for (HudButtonEventNode *node = sentinel->next; node != sentinel; node = node->next) {
+        glf::SimpleButton::Self *btn = GetControllerButton(inputDevice, static_cast<uint32_t>(node->buttonId));
+        if (static_cast<uint8_t>(glf::SimpleButton::IsDown(btn)) == 0u) {
+            continue;
+        }
+        node->controllerSlot = -1;
+        for (int32_t slot = 0; slot < kMaxVirtualTouchSlots; ++slot) {
+            if (m_ids1C[slot] == -1) {
+                node->controllerSlot = slot;
+                m_ids1C[slot] = node->buttonId;
+                DispatchSwfButtonEventImpl(node->swfMenuId, node->mcPath, node->eventName, slot);
+                break;
+            }
+        }
+    }
 }
 
-void HudButtonMappingBase::vslot4_onUp(int32_t arg)
+// Binary VA: 0xc23700 (migrated g4r_c23700)
+void HudButtonMappingBase::vslot4_onUp(int32_t inputDevice)
 {
-    g4r_c23700(reinterpret_cast<uint32_t *>(this), arg);
+    if (inputDevice == 0) {
+        return;
+    }
+
+    HudButtonEventNode *sentinel = reinterpret_cast<HudButtonEventNode *>(m_list14);
+    for (HudButtonEventNode *node = sentinel->next; node != sentinel; node = node->next) {
+        glf::SimpleButton::Self *btn = GetControllerButton(inputDevice, static_cast<uint32_t>(node->buttonId));
+        if (static_cast<uint8_t>(glf::SimpleButton::IsDown(btn)) == 0u) {
+            continue;
+        }
+        node->controllerSlot = -1;
+        for (int32_t slot = 0; slot < kMaxVirtualTouchSlots; ++slot) {
+            if (m_ids1C[slot] == node->buttonId) {
+                node->controllerSlot = slot;
+                DispatchSwfButtonEventImpl(node->swfMenuId, node->mcPath, node->eventName, slot);
+                m_ids1C[slot] = -1;
+                break;
+            }
+        }
+    }
 }
 
+// Binary VA: 0xc28d30 (migrated g4r_c28d30)
 uint32_t HudButtonMappingBase::vslot5_handleAxis(
-    int32_t a2, float a3, int32_t a4, int32_t a5, float a6)
+    int32_t inputDevice, float deadzone, int32_t useStick0, int32_t useLeftRightMode, float scale)
 {
-    return g4r_c28d30(
-        this,
-        a2, a3, a4, a5, a6);
+    const uint32_t player = static_cast<uint32_t>(sub_8F0680());
+    if (player == 0u || IsGamePausedOrCutscene()) {
+        return 0u;
+    }
+
+    const uint32_t numSticks = reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(inputDevice))[3];
+    uint32_t stickIdx = 0u;
+    if (useStick0 != 0) {
+        stickIdx = 0u;
+    } else {
+        if (numSticks == 0u) {
+            return 0u;
+        }
+        stickIdx = 1u;
+    }
+
+    const float *stick = GetControllerStick(inputDevice, stickIdx, false);
+    const float sx = stick[0];
+    const float sy = stick[1];
+    const bool active = (sx > deadzone) || (sy > deadzone) || (sx < -deadzone) || (sy < -deadzone);
+
+    if (active) {
+        if (scale <= 0.0f) {
+            scale = 1.0f;
+        }
+
+        if (useLeftRightMode != 0) {
+            const float steerX = fminf(fmaxf(sx / scale, -1.0f), 1.0f);
+            InputStickEvent ev{};
+            ev.vtable  = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205B680));
+            ev.eventId = 9u;
+            ev.field08 = (steerX > 0.0f) ? 1u : 0u;
+            ev.field0C = StoreFloatBits(std::fabs(steerX));
+            sub_A736A0(static_cast<uint32_t *>(GetControlEventMgr()), &ev);
+        } else {
+            const float normX = sx / scale;
+            const float normY = sy / scale;
+            InputStickMoveEvent ev{};
+            ev.vtable    = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205C570));
+            ev.eventId   = 7u;
+            ev.angle     = std::atan2(-normX, normY);
+            ev.magnitude = fminf(std::sqrt(normX * normX + normY * normY), 1.0f);
+            sub_A736A0(static_cast<uint32_t *>(GetControlEventMgr()), &ev);
+        }
+
+        m_flags2C[stickIdx] = true;
+        return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this));
+    }
+
+    if (m_flags2C[stickIdx]) {
+        m_flags2C[stickIdx] = false;
+        DispatchStickReleaseEvent(useLeftRightMode != 0);
+    }
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this));
 }
 
-void HudButtonMappingBase::vslot6_updateStick(int32_t a2, float a3)
+// Binary VA: 0xc294c0
+void HudButtonMappingBase::vslot6_updateStick(int32_t inputDevice, float deadzone)
 {
-    sub_C294C0(this, a2, a3);
+    if (inputDevice == 0 || IsGamePausedOrCutscene()) {
+        return;
+    }
+
+    const uint32_t numSticks = reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(inputDevice))[3];
+    if (numSticks <= 1u) {
+        return;
+    }
+
+    const float *stick = GetControllerStick(inputDevice, 2u, false);
+    const float sx = stick[0];
+    const float sy = stick[1];
+    const bool active = (sx > deadzone) || (sy > deadzone) || (sx < -deadzone) || (sy < -deadzone);
+
+    if (!active) {
+        if (m_flags2C[2]) {
+            void *hudScreen = GetHudMgr()->GetTouchScreenPtr();
+            if (hudScreen != nullptr) {
+                uint8_t *screenBytes = static_cast<uint8_t *>(hudScreen);
+                *reinterpret_cast<uint32_t *>(screenBytes + 144) = 0u;
+                uint8_t *ctrlInfo = *reinterpret_cast<uint8_t **>(screenBytes + 140);
+                ctrlInfo[1] = 0u;
+            }
+            m_flags2C[2] = false;
+        }
+        return;
+    }
+
+    void *activeCam = GetActiveCamera();
+    if (activeCam != nullptr) {
+        const float dx = sx * kCameraLookScale;
+        const float dy = -sy * kCameraLookScale;
+        G4_VCALL<void>(activeCam, 40, dx, dy);
+    }
+
+    void *hudScreen = GetHudMgr()->GetTouchScreenPtr();
+    if (hudScreen != nullptr) {
+        uint8_t *screenBytes = static_cast<uint8_t *>(hudScreen);
+        *reinterpret_cast<uint32_t *>(screenBytes + 144) = 0u;
+        uint8_t *ctrlInfo = *reinterpret_cast<uint8_t **>(screenBytes + 140);
+        ctrlInfo[1] = 1u;
+    }
+    m_flags2C[2] = true;
 }
 
-char HudButtonMappingBase::vslot7_handleButton(int32_t a2, char a3)
+// Binary VA: 0xc29c40
+char HudButtonMappingBase::vslot7_handleButton(int32_t inputDevice, char useLeftRightMode)
 {
-    return sub_C29C40(this, a2, a3);
+    int result = sub_8F0680();
+    if (result == 0 || IsGamePausedOrCutscene() || !m_flags2C[3]) {
+        return static_cast<char>(result);
+    }
+
+    const bool allDpadUp =
+        (static_cast<uint8_t>(glf::SimpleButton::IsUp(GetControllerButton(inputDevice, 7u))) != 0u) &&
+        (static_cast<uint8_t>(glf::SimpleButton::IsUp(GetControllerButton(inputDevice, 5u))) != 0u) &&
+        (static_cast<uint8_t>(glf::SimpleButton::IsUp(GetControllerButton(inputDevice, 4u))) != 0u) &&
+        (static_cast<uint8_t>(glf::SimpleButton::IsUp(GetControllerButton(inputDevice, 6u))) != 0u);
+
+    if (allDpadUp) {
+        m_flags2C[3] = false;
+        DispatchStickReleaseEvent(useLeftRightMode != 0);
+        return 0;
+    }
+
+    if (m_flags2C[3] && useLeftRightMode != 0) {
+        InputStickEvent ev{};
+        ev.vtable  = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205B680));
+        ev.eventId = 9u;
+        result = sub_A736A0(static_cast<uint32_t *>(GetControlEventMgr()), &ev);
+    }
+    return static_cast<char>(result);
 }
 
 void HudButtonMappingOnFoot::VerifyLayout()
@@ -432,9 +2086,16 @@ HudButtonMappingOnFoot::HudButtonMappingOnFoot()
 // Binary VA: 0xc2a200 (D1) / 0xc2a450 (D0)
 HudButtonMappingOnFoot::~HudButtonMappingOnFoot() = default;
 
+// Binary VA: 0xc25d70
 int32_t HudButtonMappingOnFoot::vslot2_update(int32_t inputDevice)
 {
-    return sub_C25D70(reinterpret_cast<uint32_t *>(this), inputDevice);
+    UpdateMappedButtonsAndSkip(this, inputDevice);
+    const float deadzone = GetDeadzone(inputDevice);
+    const int32_t useStick0 = GetUseStick0Flag(inputDevice);
+    vslot7_handleButton(inputDevice, 0);
+    vslot5_handleAxis(inputDevice, deadzone, useStick0, 0, 2.0f);
+    vslot6_updateStick(inputDevice, deadzone);
+    return 0;
 }
 
 void HudButtonMappingSniper::VerifyLayout()
@@ -447,7 +2108,7 @@ void HudButtonMappingSniper::VerifyLayout()
 // Binary VA: 0xc266b0
 HudButtonMappingSniper::HudButtonMappingSniper()
     : HudButtonMappingBase(),
-      m_sniperFields30{ 0, 0 }
+      m_sniperFields30{ 0u, 0u }
 {
     registerButtonEvent(12, 0, 1, "ActionButton_mc", "mouseDown");
     registerButtonEvent(20, 0, 1, "ActionButton_mc", "mouseUp");
@@ -469,15 +2130,54 @@ HudButtonMappingSniper::HudButtonMappingSniper()
 // Binary VA: 0xc2a170 (D1) / 0xc2a4f0 (D0)
 HudButtonMappingSniper::~HudButtonMappingSniper() = default;
 
+// Binary VA: 0xc25a40 (migrated g4r_c25a40; true 2-arg signature)
 int32_t HudButtonMappingSniper::vslot2_update(int32_t inputDevice)
 {
-    return g4r_c25a40(reinterpret_cast<float *>(this), inputDevice);
+    const bool hasAnalog = HasAnalogSticks(inputDevice);
+    const float deadzone = hasAnalog ? kAnalogDeadzone : kDigitalDeadzone;
+    const int32_t useStick0 = hasAnalog ? 0 : 1;
+    const uint32_t activeStickIdx = hasAnalog ? 1u : 0u;
+
+    vslot8_sniperExtra(inputDevice, deadzone, useStick0);
+
+    void *activeCam = GetActiveCamera();
+    if (m_flags2C[activeStickIdx]) {
+        const float sensitivity =
+            *reinterpret_cast<const float *>(static_cast<const uint8_t *>(GetMenuMgr()) + 44u);
+        const float aimX = LoadFloatBits(m_sniperFields30[0]);
+        const float aimY = LoadFloatBits(m_sniperFields30[1]);
+        const float dx = (aimX * sensitivity) * kCameraLookScale;
+        const float dy = (sensitivity * aimY) * kCameraLookScale;
+        G4_VCALL<void>(activeCam, 40, dx, -dy);
+
+        void *hudScreen = GetHudMgr()->GetTouchScreenPtr();
+        *(static_cast<uint8_t *>(hudScreen) + 152) = 1u;
+    } else {
+        G4_VCALL<void>(activeCam, 40, 0.0f, 0.0f);
+    }
+
+    UpdateMappedButtonsAndSkip(this, inputDevice);
+    return 0;
 }
 
 // Binary VA: 0xc23940
-void HudButtonMappingSniper::vslot8_sniperExtra(int32_t a3, float a4, int32_t a5_raw)
+void HudButtonMappingSniper::vslot8_sniperExtra(int32_t inputDevice, float deadzone, int32_t useStick0Raw)
 {
-    sub_C23940(this, a3, a4, a5_raw);
+    if (sub_8F0680() == 0) {
+        return;
+    }
+
+    const uint32_t stickIdx = static_cast<uint32_t>(static_cast<uint8_t>(useStick0Raw) ^ 1u);
+    m_flags2C[stickIdx] = false;
+
+    const float *stick = GetControllerStick(inputDevice, stickIdx, false);
+    const float sx = stick[0];
+    const float sy = stick[1];
+    if (sx > deadzone || sy > deadzone || sx < -deadzone || sy < -deadzone) {
+        m_sniperFields30[0] = StoreFloatBits(fminf(fmaxf(sx, -1.0f), 1.0f));
+        m_sniperFields30[1] = StoreFloatBits(fminf(fmaxf(-1.0f, sy), 1.0f));
+        m_flags2C[stickIdx] = true;
+    }
 }
 
 void HudButtonMappingVehicle::VerifyLayout()
@@ -519,9 +2219,44 @@ HudButtonMappingVehicle::HudButtonMappingVehicle()
 // Binary VA: 0xc2a290 (D1) / 0xc2a800 (D0)
 HudButtonMappingVehicle::~HudButtonMappingVehicle() = default;
 
+// Binary VA: 0xc24970 (migrated g4r_c24970)
 int32_t HudButtonMappingVehicle::vslot2_update(int32_t inputDevice)
 {
-    g4r_c24970(reinterpret_cast<uint32_t *>(this), inputDevice);
+    UpdateMappedButtonsAndSkip(this, inputDevice);
+    vslot6_updateStick(inputDevice, GetDeadzone(inputDevice));
+
+    // Crosshair firing via button 0 when vehicle crosshair mode is active
+    if (GetHudMgr()->IsCrosshairControlActive()) {
+        if (static_cast<uint8_t>(glf::SimpleButton::WasPressed(GetControllerButton(inputDevice, 0u))) != 0u) {
+            SwfManager::MenuInfo *hudMenu = SwfManager::GetInstance()->GetMenuInfo(kSwfMenuHud);
+            if (hudMenu != nullptr && hudMenu->m_flashFx != nullptr) {
+                SwfCharHandle crosshair;
+                FindSwfCharacter(hudMenu->m_flashFx, "mc_crosshair", crosshair);
+                if (gameswf::CharacterHandle::isVisible(crosshair.AsSelf()) != 0) {
+                    const bool pressedNow =
+                        (static_cast<uint8_t>(glf::SimpleButton::WasPressed(GetControllerButton(inputDevice, 0u))) != 0u);
+                    SwfScopedString evtName;
+                    InitSwfStringFromCstr(evtName, pressedNow ? "mouseDown" : "mouseUp");
+                    gameswf::CharacterHandle::dispatchEvent(
+                        crosshair.AsSelf(),
+                        evtName.AsSelf(),
+                        static_cast<gameswf::Self *>(nullptr),
+                        -1);
+                }
+            }
+        }
+    }
+
+    // Next radio station via button 11
+    if (static_cast<uint8_t>(glf::SimpleButton::WasPressed(GetControllerButton(inputDevice, 11u))) != 0u) {
+        SwfManager::MenuInfo *hudMenu = SwfManager::GetInstance()->GetMenuInfo(kSwfMenuHud);
+        if (hudMenu != nullptr && hudMenu->m_flashFx != nullptr) {
+            SwfCharHandle radio;
+            FindSwfCharacter(hudMenu->m_flashFx, "RadioAnimated_mc.Radio_mc", radio);
+            InvokeSwfMethodNoArgs(radio, "nextStation");
+        }
+    }
+
     return 0;
 }
 
@@ -546,9 +2281,12 @@ HudButtonMappingDrive::HudButtonMappingDrive()
 // Binary VA: 0xc2a590 (D1) / 0xc2aa70 (D0)
 HudButtonMappingDrive::~HudButtonMappingDrive() = default;
 
+// Binary VA: 0xc250f0
 int32_t HudButtonMappingDrive::vslot2_update(int32_t inputDevice)
 {
-    return sub_C250F0(reinterpret_cast<uint32_t *>(this), inputDevice);
+    HudButtonMappingVehicle::vslot2_update(inputDevice);
+    vslot5_handleAxis(inputDevice, GetDeadzone(inputDevice), GetUseStick0Flag(inputDevice), 1, 1.0f);
+    return static_cast<int32_t>(vslot7_handleButton(inputDevice, 1));
 }
 
 void HudButtonMappingDriveAlt::VerifyLayout()
@@ -566,9 +2304,12 @@ HudButtonMappingDriveAlt::HudButtonMappingDriveAlt()
 // Binary VA: 0xc2a940 (D1) / 0xc2a9d0 (D0)
 HudButtonMappingDriveAlt::~HudButtonMappingDriveAlt() = default;
 
+// Binary VA: 0xc25050
 int32_t HudButtonMappingDriveAlt::vslot2_update(int32_t inputDevice)
 {
-    return sub_C25050(reinterpret_cast<uint32_t *>(this), inputDevice);
+    HudButtonMappingVehicle::vslot2_update(inputDevice);
+    vslot5_handleAxis(inputDevice, GetDeadzone(inputDevice), GetUseStick0Flag(inputDevice), 0, 1.0f);
+    return static_cast<int32_t>(vslot7_handleButton(inputDevice, 0));
 }
 
 void HudButtonMappingDriveArrows::VerifyLayout()
@@ -592,21 +2333,27 @@ HudButtonMappingDriveArrows::HudButtonMappingDriveArrows()
 // Binary VA: 0xc2a770 (D1) / 0xc2a8a0 (D0)
 HudButtonMappingDriveArrows::~HudButtonMappingDriveArrows() = default;
 
+// Binary VA: 0xc24e00 (migrated g4r_c24e00)
 int32_t HudButtonMappingDriveArrows::vslot2_update(int32_t inputDevice)
 {
-    return g4r_c24e00(reinterpret_cast<uint32_t *>(this), inputDevice);
+    HudButtonMappingVehicle::vslot2_update(inputDevice);
+    const float deadzone = GetDeadzone(inputDevice);
+    const int32_t useStick0 = GetUseStick0Flag(inputDevice);
+    ToggleVtolIfButton1Released(inputDevice);
+    vslot5_handleAxis(inputDevice, deadzone, useStick0, 0, 1.0f);
+    return static_cast<int32_t>(vslot7_handleButton(inputDevice, 0));
 }
 
 // Binary VA: 0xc236f0 (5-byte jmp thunk -> 0xc234b0)
-void HudButtonMappingDriveArrows::vslot3_onDown(int32_t arg)
+void HudButtonMappingDriveArrows::vslot3_onDown(int32_t inputDevice)
 {
-    g4r_c234b0(reinterpret_cast<uint32_t *>(this), arg);
+    HudButtonMappingBase::vslot3_onDown(inputDevice);
 }
 
 // Binary VA: 0xc23930 (5-byte jmp thunk -> 0xc23700)
-void HudButtonMappingDriveArrows::vslot4_onUp(int32_t arg)
+void HudButtonMappingDriveArrows::vslot4_onUp(int32_t inputDevice)
 {
-    g4r_c23700(reinterpret_cast<uint32_t *>(this), arg);
+    HudButtonMappingBase::vslot4_onUp(inputDevice);
 }
 
 void HudButtonMappingSpecial::VerifyLayout()
@@ -620,7 +2367,7 @@ void HudButtonMappingSpecial::VerifyLayout()
 // Binary VA: 0xc276b0
 HudButtonMappingSpecial::HudButtonMappingSpecial()
     : HudButtonMappingVehicle(),
-      m_field30(0)
+      m_field30(0u)
 {
     gameswf::CharacterHandle::Construct(
         reinterpret_cast<gameswf::CharacterHandle::Self *>(&m_swfHandle), nullptr);
@@ -633,20 +2380,105 @@ HudButtonMappingSpecial::~HudButtonMappingSpecial()
         reinterpret_cast<gameswf::CharacterHandle::Self *>(&m_swfHandle));
 }
 
+// Binary VA: 0xc25190 (migrated g4r_c25190)
 int32_t HudButtonMappingSpecial::vslot2_update(int32_t inputDevice)
 {
-    g4r_c25190(reinterpret_cast<float *>(this), inputDevice);
+    HudButtonMappingVehicle::vslot2_update(inputDevice);
+    vslot5_handleAxis(inputDevice, GetDeadzone(inputDevice), GetUseStick0Flag(inputDevice), 0, 1.0f);
+    vslot7_handleButton(inputDevice, 0);
+
+    gameswf::CharacterHandle::Self *brakeMappingHandle =
+        reinterpret_cast<gameswf::CharacterHandle::Self *>(&m_swfHandle);
+    if (gameswf::CharacterHandle::isValid(brakeMappingHandle) != 0) {
+        gameswf::CharacterHandle::setVisible(brakeMappingHandle, false);
+    }
+
+    // Throttle/lift slide control driven by button 10 (up/accel) and button 8 (down/brake)
+    const bool accelDown = (static_cast<uint8_t>(glf::SimpleButton::IsDown(GetControllerButton(inputDevice, 10u))) != 0u);
+    const bool brakeDown = (static_cast<uint8_t>(glf::SimpleButton::IsDown(GetControllerButton(inputDevice, 8u))) != 0u);
+    if (accelDown || brakeDown) {
+        int32_t deltaInt = 0;
+        float deltaRaw = 0.0f;
+        bool brakingOnly = false;
+
+        if (accelDown) {
+            deltaInt = 0xFFFF;
+            deltaRaw = kSlideMaxDeltaRaw;
+        }
+        if (brakeDown) {
+            if (accelDown) {
+                deltaInt = 0;
+                deltaRaw = 0.0f;
+            } else {
+                deltaInt = -0xFFFF;
+                deltaRaw = -kSlideMaxDeltaRaw;
+                brakingOnly = true;
+            }
+        }
+
+        SlideControl *slide = static_cast<SlideControl *>(GetHudMgr()->GetElements()[29]);
+        if (slide != nullptr) {
+            slide->processTouch(0);
+            const float currentPos = slide->GetSlidePosition();
+            m_field30 = StoreFloatBits(currentPos);
+
+            if (deltaInt != 0) {
+                const int32_t dtMs = *reinterpret_cast<const int32_t *>(
+                    static_cast<uintptr_t>(dword_20DDDC0) + 1076u);
+                const float nextPos = fminf(
+                    fmaxf((kSlideStepPerMsRaw * static_cast<float>(dtMs)) * deltaRaw + currentPos, 0.0f),
+                    1.0f);
+                m_field30 = StoreFloatBits(nextPos);
+                slide->SetSlidePosition(nextPos);
+
+                SwfManager::MenuInfo *hudMenu = SwfManager::GetInstance()->GetMenuInfo(kSwfMenuHud);
+                SwfCharHandle brakeBtn;
+                if (hudMenu != nullptr && hudMenu->m_flashFx != nullptr) {
+                    SwfCharHandle found;
+                    FindSwfCharacter(hudMenu->m_flashFx, "BrakeSmall_mc", found);
+                    gameswf::CharacterHandle::opAssign(brakeBtn.AsSelf(), found.AsSelf());
+                }
+
+                if (brakingOnly &&
+                    nextPos == 0.0f &&
+                    gameswf::CharacterHandle::opNe(brakeBtn.AsSelf(),
+                                                   static_cast<const gameswf::Character::Self *>(nullptr)) &&
+                    gameswf::CharacterHandle::isVisible(brakeBtn.AsSelf()) != 0 &&
+                    gameswf::CharacterHandle::isEnabled(brakeBtn.AsSelf()) != 0)
+                {
+                    const int player = sub_8F0680();
+                    G4_VCALL<void>(player, 400, 1.0f);
+                }
+            }
+        }
+    }
+
+    const bool accelReleased = (static_cast<uint8_t>(glf::SimpleButton::WasReleased(GetControllerButton(inputDevice, 10u))) != 0u);
+    const bool brakeReleased = (!accelReleased &&
+                                static_cast<uint8_t>(glf::SimpleButton::WasReleased(GetControllerButton(inputDevice, 8u))) != 0u);
+    if (accelReleased || brakeReleased) {
+        SlideControl *slide = static_cast<SlideControl *>(GetHudMgr()->GetElements()[29]);
+        if (slide != nullptr) {
+            slide->processTouchRelease(0);
+        }
+    }
+
+    ToggleVtolIfButton1Released(inputDevice);
     return 0;
 }
 
-void HudButtonMappingSpecial::vslot3_onDown(int32_t arg)
+// Binary VA: 0xc23610
+void HudButtonMappingSpecial::vslot3_onDown(int32_t inputDevice)
 {
-    sub_C23610(reinterpret_cast<uint32_t *>(this), arg);
+    CacheSpecialBrakeMappingHandle(this);
+    HudButtonMappingBase::vslot3_onDown(inputDevice);
 }
 
-void HudButtonMappingSpecial::vslot4_onUp(int32_t arg)
+// Binary VA: 0xc23850
+void HudButtonMappingSpecial::vslot4_onUp(int32_t inputDevice)
 {
-    sub_C23850(reinterpret_cast<uint32_t *>(this), arg);
+    CacheSpecialBrakeMappingHandle(this);
+    HudButtonMappingBase::vslot4_onUp(inputDevice);
 }
 
 void HudButtonMappingParachute::VerifyLayout()
@@ -671,2938 +2503,122 @@ HudButtonMappingParachute::HudButtonMappingParachute()
 // Binary VA: 0xc2a320 (D1) / 0xc2a3b0 (D0)
 HudButtonMappingParachute::~HudButtonMappingParachute() = default;
 
+// Binary VA: 0xc248b0
 int32_t HudButtonMappingParachute::vslot2_update(int32_t inputDevice)
 {
-    return sub_C248B0(reinterpret_cast<uint32_t *>(this), inputDevice);
+    UpdateMappedButtonsAndSkip(this, inputDevice);
+    const float deadzone = GetDeadzone(inputDevice);
+    const int32_t useStick0 = GetUseStick0Flag(inputDevice);
+    vslot5_handleAxis(inputDevice, deadzone, useStick0, 0, 1.0f);
+    vslot6_updateStick(inputDevice, deadzone);
+    return static_cast<int32_t>(vslot7_handleButton(inputDevice, 0));
 }
-
 
 // ============================================================================
-// Moved verbatim from Game/Menu/TU22..TU38 (Stage 1 Wave 2B Move)
+// Stage 1 Temporary ABI Bridges (external C++ / Recovered/*.c callers)
 // ============================================================================
-extern "C" void g4r_c1ecb0(void);
-extern "C" void g4r_c1f070(void);
-extern "C" void g4r_c1fb80(void);
-extern "C" void g4r_c242e0(void);
-extern "C" void g4r_c27dd0(void);
 
-// ----------------------------------------------------------------------------
-// Function: sub_C1C730  (binary VA: 0xc1c730)
-// Original: sub_C1C730
-// ----------------------------------------------------------------------------
-int sub_C1C730(const void *a1_ptr, int a2)
+// Stage 1 temporary ABI bridge (external callers: TU03, recovered_gameplay.c)
+// Binary VA: 0xc1d440
+int *sub_C1D440()
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int result;
-  int v3;
-
-  result = a1;
-  v3 = *(uint32_t *)(a1 + 92);
-  if ( v3 != a2 && v3 <= 7 )
-    *(uint32_t *)(a1 + 92) = a2;
-  *(uint8_t *)(a1 + 128) = 1;
-  return result;
+    GamepadControllerManager::GetInstance();
+    return reinterpret_cast<int *>(&dword_20D42D0);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C1C750  (binary VA: 0xc1c750)
-// Original: sub_C1C750
-// ----------------------------------------------------------------------------
-int * sub_C1C750(int *a1, int a2, int a3, int a4, int *a5)
+// Stage 1 temporary ABI bridge (external callers: PlatformMisc.cpp)
+// Binary VA: 0xc1dad0
+int *sub_C1DAD0(int mgrPtr, int keyCode)
 {
-  int v7;
-  int v8;
-  int v9;
-  int v11;
-  char v12;
-  int v13;
-
-  v7 = a2 + 4;
-  v12 = 1;
-  v11 = v7;
-  if ( a3 == 0 && a4 != v7 )
-    v12 = *a5 < (int32_t)*(uint32_t *)(a4 + 16);
-  v8 = opNew(0x18u);
-  if ( v8 != -16 )
-  {
-    v9 = *a5;
-    *(uint32_t *)(v8 + 20) = a5[1];
-    *(uint32_t *)(v8 + 16) = v9;
-  }
-  v13 = v8;
-  sub_1904970(v12, v8, a4, v11);
-  ++*(uint32_t *)(a2 + 20);
-  *a1 = v13;
-  return a1;
+    auto *mgr = reinterpret_cast<GamepadControllerManager *>(static_cast<uintptr_t>(mgrPtr));
+    mgr->m_flag80 = true;
+    KeyStateNode *node = FindOrInsertKeyStateNode(mgr->m_map2C, keyCode);
+    node->isPressed = 0u;
+    return reinterpret_cast<int *>(node);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C1C810  (binary VA: 0xc1c810)
-// Original: sub_C1C810
-// ----------------------------------------------------------------------------
-uint32_t * sub_C1C810(uint32_t *a1, int a2, int a3, int a4, uint32_t *a5)
+// Stage 1 temporary ABI bridge (external callers: PlatformMisc.cpp)
+// Binary VA: 0xc1dc10
+int *sub_C1DC10(int mgrPtr, int axisX, int axisY, int axisZ, int stickKey)
 {
-  int v7;
-  uint32_t *v8;
-  int v9;
-  char v11;
-  int v12;
-  uint32_t *v13;
-
-  v11 = 1;
-  v7 = a2 + 4;
-  if ( a3 == 0 && a4 != v7 )
-    v11 = (int32_t)(*a5) < (int32_t)*(uint32_t *)(a4 + 16);
-  v12 = v7;
-  v8 = (uint32_t *)opNew(0x20u);
-  v9 = v12;
-  if ( v8 != (uint32_t *)-16 )
-  {
-    v8[4] = *a5;
-    v8[5] = a5[1];
-    v8[6] = a5[2];
-    v8[7] = a5[3];
-  }
-  v13 = v8;
-  sub_1904970(v11, v8, a4, v9);
-  ++*(uint32_t *)(a2 + 20);
-  *a1 = (uint32_t)(uintptr_t)(v13);
-  return a1;
+    auto *mgr = reinterpret_cast<GamepadControllerManager *>(static_cast<uintptr_t>(mgrPtr));
+    AnalogStickNode *node = FindOrInsertAnalogStickNode(mgr->m_map44, stickKey);
+    node->axisZ = axisZ;
+    node->axisX = axisX;
+    node->axisY = axisY;
+    mgr->m_flag80 = true;
+    return reinterpret_cast<int *>(node);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C1C8E0  (binary VA: 0xc1c8e0)
-// Original: sub_C1C8E0
-// ----------------------------------------------------------------------------
-int sub_C1C8E0(int a1, uint32_t *a2)
-{
-  uint8_t *v4;
-  int v5;
-  uint8_t *i;
-
-  v4 = (uint8_t *)*a2;
-  v5 = *(uint32_t *)(*a2 - 4);
-  if ( v5 >= 0 )
-  {
-    sub_19397C0(a2);
-    v4 = (uint8_t *)*a2;
-    v5 = *(uint32_t *)(*a2 - 4);
-  }
-  for ( i = v4; ; ++i )
-  {
-    if ( v5 >= 0 )
-    {
-      sub_19397C0(a2);
-      v4 = (uint8_t *)*a2;
-    }
-    if ( i == &v4[*((uint32_t *)v4 - 3)] )
-      break;
-    if ( *i == 32 )
-    {
-      *i = 95;
-      v4 = (uint8_t *)*a2;
-    }
-    v5 = *((uint32_t *)v4 - 1);
-  }
-  g4_std::string::construct_copy(a1, a2);
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C1CC50  (binary VA: 0xc1cc50)
-// Original: sub_C1CC50
-// ----------------------------------------------------------------------------
-int sub_C1CC50(int a1, uint32_t *a2, int *a3)
-{
-  uint32_t *v4;
-  uint32_t *v5;
-  int v6;
-  uint32_t *v7;
-  char v8; // bp
-  int v9;
-  char v11; // bp
-  int v12;
-  int v13;
-  int v14;
-  uint32_t *v16;
-  uint32_t *v17;
-  int v18[8];
-
-  v4 = (uint32_t *)a2[2];
-  v5 = a2 + 1;
-  v17 = v5;
-  if ( v4 == nullptr )
-  {
-    v4 = v5;
-    goto LABEL_12;
-  }
-  v6 = *a3;
-  while ( 1 )
-  {
-    v9 = v4[4];
-    if ( v9 <= v6 )
-      break;
-    v7 = (uint32_t *)v4[2];
-    v8 = 1;
-    if ( v7 == nullptr )
-      goto LABEL_7;
-LABEL_4:
-    v4 = v7;
-  }
-  v7 = (uint32_t *)v4[3];
-  v8 = 0;
-  if ( v7 != nullptr )
-    goto LABEL_4;
-LABEL_7:
-  v16 = v4;
-  if ( v8 == 0 )
-  {
-    if ( v9 >= v6 )
-      goto LABEL_9;
-LABEL_14:
-    v11 = 1;
-    if ( v17 != v16 )
-      v11 = (int32_t)v16[4] > v6;
-    v12 = opNew(0x18u);
-    if ( v12 != -16 )
-    {
-      v13 = *a3;
-      *(uint32_t *)(v12 + 20) = a3[1];
-      *(uint32_t *)(v12 + 16) = v13;
-    }
-    sub_1904970(v11, v12, v16, v17);
-    *(uint32_t *)a1 = v12;
-    *(uint8_t *)(a1 + 4) = 1;
-    ++a2[5];
-    return a1;
-  }
-LABEL_12:
-  if ( (uint32_t *)a2[3] == v4 )
-  {
-    sub_C1C750(v18, (int)(uintptr_t)(a2), 0, (int)(uintptr_t)(v4), a3);
-    v14 = v18[0];
-    *(uint8_t *)(a1 + 4) = 1;
-    *(uint32_t *)a1 = v14;
-  }
-  else
-  {
-    v16 = v4;
-    v4 = (uint32_t *)sub_19048F0(v4);
-    v6 = *a3;
-    if ( (int32_t)v4[4] < *a3 )
-      goto LABEL_14;
-LABEL_9:
-    *(uint32_t *)a1 = (uint32_t)(uintptr_t)(v4);
-    *(uint8_t *)(a1 + 4) = 0;
-  }
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C1CD90  (binary VA: 0xc1cd90)
-// Original: sub_C1CD90
-// ----------------------------------------------------------------------------
-int sub_C1CD90(int a1, uint32_t *a2, int *a3)
-{
-  uint32_t *v4;
-  uint32_t *v5;
-  int v6;
-  uint32_t *v7;
-  char v8; // bp
-  int v9;
-  char v11; // bp
-  uint32_t *v12;
-  uint32_t *v13;
-  int v14;
-  uint32_t *v16;
-  uint32_t *v17;
-  int v18[8];
-
-  v4 = (uint32_t *)a2[2];
-  v5 = a2 + 1;
-  v17 = v5;
-  if ( v4 == nullptr )
-  {
-    v4 = v5;
-    goto LABEL_12;
-  }
-  v6 = *a3;
-  while ( 1 )
-  {
-    v9 = v4[4];
-    if ( v9 <= v6 )
-      break;
-    v7 = (uint32_t *)v4[2];
-    v8 = 1;
-    if ( v7 == nullptr )
-      goto LABEL_7;
-LABEL_4:
-    v4 = v7;
-  }
-  v7 = (uint32_t *)v4[3];
-  v8 = 0;
-  if ( v7 != nullptr )
-    goto LABEL_4;
-LABEL_7:
-  v16 = v4;
-  if ( v8 == 0 )
-  {
-    if ( v9 >= v6 )
-      goto LABEL_9;
-LABEL_14:
-    v11 = 1;
-    if ( v17 != v16 )
-      v11 = (int32_t)v16[4] > v6;
-    v12 = (uint32_t *)opNew(0x20u);
-    v13 = v12;
-    if ( v12 != (uint32_t *)-16 )
-    {
-      v12[4] = *a3;
-      v12[5] = a3[1];
-      v12[6] = a3[2];
-      v12[7] = a3[3];
-    }
-    sub_1904970(v11, v12, v16, v17);
-    *(uint32_t *)a1 = (uint32_t)(uintptr_t)(v13);
-    *(uint8_t *)(a1 + 4) = 1;
-    ++a2[5];
-    return a1;
-  }
-LABEL_12:
-  if ( (uint32_t *)a2[3] == v4 )
-  {
-    sub_C1C810(v18, (int)(uintptr_t)(a2), 0, (int)(uintptr_t)(v4), a3);
-    v14 = v18[0];
-    *(uint8_t *)(a1 + 4) = 1;
-    *(uint32_t *)a1 = v14;
-  }
-  else
-  {
-    v16 = v4;
-    v4 = (uint32_t *)sub_19048F0(v4);
-    v6 = *a3;
-    if ( (int32_t)v4[4] < *a3 )
-      goto LABEL_14;
-LABEL_9:
-    *(uint32_t *)a1 = (uint32_t)(uintptr_t)(v4);
-    *(uint8_t *)(a1 + 4) = 0;
-  }
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C1CEE0  (binary VA: 0xc1cee0)
-// Original: sub_C1CEE0
-// ----------------------------------------------------------------------------
-int * sub_C1CEE0(int *a1, uint32_t *a2, int a3, int *a4)
-{
-  int *v6;
-  int v7;
-  uint32_t *v8;
-  uint32_t *v10;
-  uint32_t *v11;
-  int v12;
-  char v13;
-  uint32_t *v14;
-  int v15;
-  uint32_t *v16;
-  union { int v17; uint32_t *v18; int v19; };
-  int v20;
-  union { int v21; bool v22; };
-  alignas(8) int v23[5];
-
-  v6 = a4;
-  if ( (uint32_t *)a3 == a2 + 1 )
-  {
-    if ( a2[5] != 0 )
-    {
-      v12 = a2[4];
-      v20 = v12;
-      if ( (int32_t)*(uint32_t *)(v12 + 16) < *a4 )
-      {
-        v22 = a3 == v12;
-        v8 = (uint32_t *)opNew(0x20u);
-        if ( v8 != (uint32_t *)-16 )
-        {
-          v8[4] = *a4;
-          v8[5] = a4[1];
-          v8[6] = a4[2];
-          v8[7] = a4[3];
-        }
-        v16 = (uint32_t *)a3;
-        v15 = v20;
-        v14 = v8;
-        v13 = v22;
-LABEL_9:
-        v18 = v8;
-        sub_1904970(v13, v14, v15, v16);
-        ++a2[5];
-        *a1 = (int)(uintptr_t)(v18);
-        return a1;
-      }
-    }
-LABEL_20:
-    sub_C1CD90((int)(uintptr_t)(v23), a2, v6);
-    *a1 = v23[0];
-    return a1;
-  }
-  if ( *a4 < (int32_t)*(uint32_t *)(a3 + 16) )
-  {
-    if ( a3 == a2[3] )
-    {
-      sub_C1C810(a1, (int)(uintptr_t)(a2), a3, a3, a4);
-      return a1;
-    }
-    v17 = *a4;
-    v7 = sub_1904940(a3);
-    v6 = a4;
-    if ( v17 > (int32_t)*(uint32_t *)(v7 + 16) )
-    {
-      if ( *(uint32_t *)(v7 + 12) == 0 )
-      {
-        sub_C1C810(a1, (int)(uintptr_t)(a2), 0, v7, a4);
-        return a1;
-      }
-      v8 = (uint32_t *)opNew(0x20u);
-      if ( v8 != (uint32_t *)-16 )
-      {
-        v8[4] = *a4;
-        v8[5] = a4[1];
-        v8[6] = a4[2];
-        v8[7] = a4[3];
-      }
-      v15 = a3;
-      v16 = a2 + 1;
-      v14 = v8;
-      v13 = 1;
-      goto LABEL_9;
-    }
-    goto LABEL_20;
-  }
-  if ( *a4 <= (int32_t)*(uint32_t *)(a3 + 16) )
-  {
-    *a1 = a3;
-    return a1;
-  }
-  if ( a3 != a2[4] )
-  {
-    v19 = *a4;
-    v21 = sub_19048E0(a3);
-    v6 = a4;
-    if ( v19 >= (int32_t)*(uint32_t *)(v21 + 16) )
-      goto LABEL_20;
-    if ( *(uint32_t *)(a3 + 12) != 0 )
-    {
-      v10 = (uint32_t *)opNew(0x20u);
-      v11 = v10;
-      if ( v10 != (uint32_t *)-16 )
-      {
-        v10[4] = *a4;
-        v10[5] = a4[1];
-        v10[6] = a4[2];
-        v10[7] = a4[3];
-      }
-      sub_1904970(1, v10, v21, a2 + 1);
-      ++a2[5];
-      *a1 = (int)(uintptr_t)(v11);
-      return a1;
-    }
-  }
-  sub_C1C810(a1, (int)(uintptr_t)(a2), 0, a3, v6);
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C1D160  (binary VA: 0xc1d160)
-// Original: sub_C1D160
-// ----------------------------------------------------------------------------
-int * sub_C1D160(int *result, uint32_t *a2, int a3, int *a4)
-{
-  uint32_t *v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  char v15;
-  union { uint32_t *v16; uint32_t *v17; };
-  union { int v18; int v19; int v20; };
-  int *v21;
-  union { uint32_t *v22; int v23; int v24; int v25; };
-  alignas(8) int v26[5];
-
-  v21 = result;
-  if ( (uint32_t *)a3 == a2 + 1 )
-  {
-    if ( a2[5] == 0 )
-      goto LABEL_19;
-    v10 = a2[4];
-    v25 = v10;
-    if ( (int32_t)*(uint32_t *)(v10 + 16) >= *a4 )
-      goto LABEL_19;
-    v15 = a3 == v10;
-    v11 = opNew(0x18u);
-    if ( v11 != -16 )
-    {
-      v12 = *a4;
-      *(uint32_t *)(v11 + 20) = a4[1];
-      *(uint32_t *)(v11 + 16) = v12;
-    }
-    v20 = v11;
-    sub_1904970(v15, v11, v25, a3);
-    ++a2[5];
-    *v21 = v20;
-    return v21;
-  }
-  else
-  {
-    if ( *a4 < (int32_t)*(uint32_t *)(a3 + 16) )
-    {
-      if ( a3 == a2[3] )
-      {
-        sub_C1C750(result, (int)(uintptr_t)(a2), a3, a3, a4);
-        return v21;
-      }
-      v18 = *a4;
-      v16 = a2 + 1;
-      v5 = (uint32_t *)sub_1904940(a3);
-      v22 = v5;
-      if ( v18 > (int32_t)v5[4] )
-      {
-        if ( v5[3] != 0 )
-        {
-          v6 = opNew(0x18u);
-          v23 = v6;
-          if ( v6 != -16 )
-          {
-            v7 = a4[1];
-            *(uint32_t *)(v6 + 16) = *a4;
-            *(uint32_t *)(v6 + 20) = v7;
-          }
-          sub_1904970(1, v6, a3, v16);
-          ++a2[5];
-          *v21 = v23;
-          return v21;
-        }
-        else
-        {
-          v13 = opNew(0x18u);
-          if ( v13 != -16 )
-          {
-            v14 = *a4;
-            *(uint32_t *)(v13 + 20) = a4[1];
-            *(uint32_t *)(v13 + 16) = v14;
-          }
-          sub_1904970(v16 == v22, v13, v22, v16);
-          ++a2[5];
-          *v21 = v13;
-          return v21;
-        }
-      }
-LABEL_19:
-      sub_C1CC50((int)(uintptr_t)(v26), a2, a4);
-      *v21 = v26[0];
-      return v21;
-    }
-    if ( *a4 <= (int32_t)*(uint32_t *)(a3 + 16) )
-    {
-      *result = a3;
-      return result;
-    }
-    if ( a3 == a2[4] )
-      goto LABEL_27;
-    v19 = *a4;
-    v17 = a2 + 1;
-    v24 = sub_19048E0(a3);
-    if ( v19 >= (int32_t)*(uint32_t *)(v24 + 16) )
-      goto LABEL_19;
-    if ( *(uint32_t *)(a3 + 12) == 0 )
-    {
-LABEL_27:
-      sub_C1C750(v21, (int)(uintptr_t)(a2), 0, a3, a4);
-      return v21;
-    }
-    v8 = opNew(0x18u);
-    if ( v8 != -16 )
-    {
-      v9 = *a4;
-      *(uint32_t *)(v8 + 20) = a4[1];
-      *(uint32_t *)(v8 + 16) = v9;
-    }
-    sub_1904970(1, v8, v24, v17);
-    ++a2[5];
-    *v21 = v8;
-    return v21;
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C1D440  (binary VA: 0xc1d440)
-// Original: sub_C1D440
-// ----------------------------------------------------------------------------
-int * sub_C1D440()
-{
-  if ( byte_20DE880 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20DE880) != 0 )
-  {
-    new (&dword_20DE8A0) GamepadControllerManager();
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20DE880);
-    __cxa_atexit((void (*)(void *))sub_C20180, &dword_20DE8A0, &unk_20D1280);
-  }
-  dword_20D42D0 = reinterpret_cast<uint8_t *>(&dword_20DE8A0);
-  return (int *)(&dword_20D42D0);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C1DAD0  (binary VA: 0xc1dad0)
-// Original: sub_C1DAD0
-// ----------------------------------------------------------------------------
-int * sub_C1DAD0(int a1, int a2)
-{
-  int *result;
-  int v3;
-  int v4[3];
-  union {
-    alignas(8) uint8_t _g4_raw[8];
-    int _m0;
-    struct { uint8_t _p[4]; char _m; } _s1;
-  } _g4_u0;
-  int &v5 = _g4_u0._m0;
-  char &v6 = _g4_u0._s1._m;
-
-  result = *(int **)(a1 + 52);
-  *(uint8_t *)(a1 + 128) = 1;
-  v3 = a1 + 48;
-  if ( result == nullptr )
-    goto LABEL_8;
-  do
-  {
-    while ( result[4] >= a2 )
-    {
-      v3 = (int)(uintptr_t)(result);
-      result = (int *)result[2];
-      if ( result == nullptr )
-        goto LABEL_6;
-    }
-    result = (int *)result[3];
-  }
-  while ( result != nullptr );
-LABEL_6:
-  if ( a1 + 48 == v3 || (int32_t)*(uint32_t *)(v3 + 16) > a2 )
-  {
-LABEL_8:
-    v5 = a2;
-    v6 = 0;
-    result = sub_C1D160(v4, (uint32_t *)(a1 + 44), v3, &v5);
-    v3 = v4[0];
-  }
-  *(uint8_t *)(v3 + 20) = 0;
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C1DB50  (binary VA: 0xc1db50)
-// Original: sub_C1DB50
-// ----------------------------------------------------------------------------
-uint32_t * sub_C1DB50(int a1, int a2)
-{
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *result;
-  uint32_t *v5;
-  uint32_t *v6;
-
-  v2 = *(uint32_t **)(a1 + 52);
-  if ( v2 == nullptr )
-    return nullptr;
-  v3 = (uint32_t *)(a1 + 48);
-  result = *(uint32_t **)(a1 + 52);
-  v5 = (uint32_t *)(a1 + 48);
-  do
-  {
-    while ( (int32_t)result[4] >= a2 )
-    {
-      v5 = result;
-      result = (uint32_t *)result[2];
-      if ( result == nullptr )
-        goto LABEL_6;
-    }
-    result = (uint32_t *)result[3];
-  }
-  while ( result != nullptr );
-LABEL_6:
-  if ( v3 == v5 )
-    return nullptr;
-  if ( (int32_t)v5[4] <= a2 )
-  {
-    v6 = (uint32_t *)(a1 + 48);
-    do
-    {
-      while ( (int32_t)v2[4] >= a2 )
-      {
-        v6 = v2;
-        v2 = (uint32_t *)v2[2];
-        if ( v2 == nullptr )
-          goto LABEL_12;
-      }
-      v2 = (uint32_t *)v2[3];
-    }
-    while ( v2 != nullptr );
-LABEL_12:
-    if ( v3 == v6 || (int32_t)v6[4] > a2 )
-      sub_1900210("map::at");
-    return (uint32_t *)*((uint8_t *)v6 + 20);
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C1DC10  (binary VA: 0xc1dc10)
-// Original: sub_C1DC10
-// ----------------------------------------------------------------------------
-int * sub_C1DC10(int a1, int a2, int a3, int a4, int a5)
-{
-  uint32_t *v5;
-  int v6;
-  int v7;
-  uint32_t *v8;
-  int v9;
-  uint32_t *v10;
-  int v11;
-  int *result;
-  int v13;
-  uint32_t *v14;
-  int v15;
-  uint32_t *v16;
-  int v17;
-  alignas(16) int v18[4];
-  alignas(16) int v19[4];
-  alignas(16) int v20[4];
-  alignas(16) int v21[4];
-  alignas(16) int v22[11];
-
-  v5 = *(uint32_t **)(a1 + 76);
-  v6 = a1 + 72;
-  v7 = a1 + 72;
-  if ( v5 == nullptr )
-    goto LABEL_40;
-  do
-  {
-    while ( (int32_t)v5[4] >= a5 )
-    {
-      v7 = (int)(uintptr_t)(v5);
-      v5 = (uint32_t *)v5[2];
-      if ( v5 == nullptr )
-        goto LABEL_6;
-    }
-    v5 = (uint32_t *)v5[3];
-  }
-  while ( v5 != nullptr );
-LABEL_6:
-  if ( v6 == v7 || (int32_t)*(uint32_t *)(v7 + 16) > a5 )
-  {
-LABEL_40:
-    v18[0] = a5;
-    memset(&v18[1], 0, 12);
-    sub_C1CEE0(&v17, (uint32_t *)(a1 + 68), v7, v18);
-    v7 = v17;
-  }
-  *(uint32_t *)(v7 + 28) = a4;
-  v8 = *(uint32_t **)(a1 + 76);
-  v9 = a1 + 72;
-  if ( v8 == nullptr )
-    goto LABEL_41;
-  do
-  {
-    while ( (int32_t)v8[4] >= a5 )
-    {
-      v9 = (int)(uintptr_t)(v8);
-      v8 = (uint32_t *)v8[2];
-      if ( v8 == nullptr )
-        goto LABEL_13;
-    }
-    v8 = (uint32_t *)v8[3];
-  }
-  while ( v8 != nullptr );
-LABEL_13:
-  if ( v6 == v9 || (int32_t)*(uint32_t *)(v9 + 16) > a5 )
-  {
-LABEL_41:
-    v19[0] = a5;
-    memset(&v19[1], 0, 12);
-    sub_C1CEE0(&v17, (uint32_t *)(a1 + 68), v9, v19);
-    v9 = v17;
-  }
-  *(uint32_t *)(v9 + 20) = a2;
-  v10 = *(uint32_t **)(a1 + 76);
-  v11 = a1 + 72;
-  if ( v10 == nullptr )
-    goto LABEL_42;
-  do
-  {
-    while ( (int32_t)v10[4] >= a5 )
-    {
-      v11 = (int)(uintptr_t)(v10);
-      v10 = (uint32_t *)v10[2];
-      if ( v10 == nullptr )
-        goto LABEL_20;
-    }
-    v10 = (uint32_t *)v10[3];
-  }
-  while ( v10 != nullptr );
-LABEL_20:
-  if ( v6 == v11 || (int32_t)*(uint32_t *)(v11 + 16) > a5 )
-  {
-LABEL_42:
-    v20[0] = a5;
-    memset(&v20[1], 0, 12);
-    sub_C1CEE0(&v17, (uint32_t *)(a1 + 68), v11, v20);
-    v11 = v17;
-  }
-  *(uint32_t *)(v11 + 24) = a3;
-  result = *(int **)(a1 + 76);
-  v13 = a1 + 72;
-  if ( result == nullptr )
-    goto LABEL_45;
-  v14 = *(uint32_t **)(a1 + 76);
-  do
-  {
-    while ( (int32_t)v14[4] >= a5 )
-    {
-      v13 = (int)(uintptr_t)(v14);
-      v14 = (uint32_t *)v14[2];
-      if ( v14 == nullptr )
-        goto LABEL_27;
-    }
-    v14 = (uint32_t *)v14[3];
-  }
-  while ( v14 != nullptr );
-LABEL_27:
-  if ( v6 == v13 || (int32_t)*(uint32_t *)(v13 + 16) > a5 )
-  {
-LABEL_45:
-    v21[0] = a5;
-    memset(&v21[1], 0, 12);
-    sub_C1CEE0(&v17, (uint32_t *)(a1 + 68), v13, v21);
-    result = *(int **)(a1 + 76);
-    v16 = (uint32_t *)(a1 + 68);
-    if ( result == nullptr )
-    {
-      v15 = a1 + 72;
-      goto LABEL_36;
-    }
-  }
-  v15 = a1 + 72;
-  do
-  {
-    while ( result[4] >= a5 )
-    {
-      v15 = (int)(uintptr_t)(result);
-      result = (int *)result[2];
-      if ( result == nullptr )
-        goto LABEL_33;
-    }
-    result = (int *)result[3];
-  }
-  while ( result != nullptr );
-LABEL_33:
-  if ( v6 == v15 || (int32_t)*(uint32_t *)(v15 + 16) > a5 )
-  {
-    v16 = (uint32_t *)(a1 + 68);
-LABEL_36:
-    v22[0] = a5;
-    memset(&v22[1], 0, 12);
-    result = sub_C1CEE0(&v17, v16, v15, v22);
-  }
-  *(uint8_t *)(a1 + 128) = 1;
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C1DED0  (binary VA: 0xc1ded0)
-// Original: sub_C1DED0
-// ----------------------------------------------------------------------------
+// Stage 1 temporary ABI bridge (external callers: PlatformMisc.cpp)
+// Binary VA: 0xc1ded0
 void sub_C1DED0()
 {
-  ;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C1DEE0  (binary VA: 0xc1dee0)
-// Original: sub_C1DEE0
-// ----------------------------------------------------------------------------
-int sub_C1DEE0(int a1)
+// Stage 1 temporary ABI bridge (external callers: recovered_havok.c)
+// Binary VA: 0xc1df50
+int sub_C1DF50(int mgrPtr)
 {
-  int v1;
-  int v2;
-
-  v1 = 0;
-  v2 = *(uint32_t *)(a1 + 56);
-  *(uint32_t *)(a1 + 152) = v2;
-  if ( v2 == a1 + 48 )
-    return v1;
-  v1 = 1;
-  if ( *(uint8_t *)(v2 + 20) != 0 )
-    return v1;
-  do
-  {
-    v2 = sub_19048E0(v2);
-    *(uint32_t *)(a1 + 152) = v2;
-    if ( v2 == a1 + 48 )
-      return 0;
-  }
-  while ( *(uint8_t *)(v2 + 20) == 0 );
-  return 1;
+    const auto *mgr = reinterpret_cast<const GamepadControllerManager *>(static_cast<uintptr_t>(mgrPtr));
+    return static_cast<int>(reinterpret_cast<uintptr_t>(mgr->m_profileData) + 200u);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C1DF50  (binary VA: 0xc1df50)
-// Original: sub_C1DF50
-// ----------------------------------------------------------------------------
-int sub_C1DF50(int a1)
+// Stage 1 temporary ABI bridge (external callers: TU09, recovered_flagged.c)
+// Binary VA: 0xc1e6f0
+void sub_C1E6F0(int mgrPtr, char showTouchButtons)
 {
-  return *(uint32_t *)(a1 + 12) + 200;
+    auto *mgr = reinterpret_cast<GamepadControllerManager *>(static_cast<uintptr_t>(mgrPtr));
+    mgr->m_flags10[2] = (showTouchButtons != 0);
+    mgr->ApplyButtonsMappingToHud(showTouchButtons != 0);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C1DF60  (binary VA: 0xc1df60)
-// Original: sub_C1DF60
-// ----------------------------------------------------------------------------
-void sub_C1DF60(int a1, char a2)
-{
-  int v2;
-  int v3;
-  uint8_t *v4;
-  const gameswf::String::Self **v5;
-  gameswf::Self *v6;
-  gameswf::Self *v7;
-  gameswf::Self *v8;
-  gameswf::Self *v9;
-  bool v10;
-  gameswf::ASArray::Self *v11;
-  int v12;
-  int v13;
-  unsigned int v14;
-  const char **v15;
-  int v16;
-  gameswf::Self *v17;
-  gameswf::Self *v18;
-  gameswf::Self *v19;
-  gameswf::Self *v20;
-  const char **v21;
-  gameswf::ASArray::Self *v22;
-  const char **v23;
-  const char **v24;
-  const char *v25;
-  union { unsigned int v26; unsigned int v27; };
-  union {
-    const char *v28;
-    const char *v29;
-    const char *v30;
-    const char *v31;
-    const char *v32;
-    const char *v33;
-  };
-  union { gameswf::Player::Self *v35; char v34; };
-  gameswf::ASArray::Self *v36;
-  char v37;
-  const gameswf::String::Self **v38;
-  const char **v39;
-  union { int v40; const char **v41; };
-  alignas(16) gameswf::Self *v42[2];
-  alignas(8) gameswf::Self *v43[2];
-  alignas(16) unsigned int v44[3];
-  alignas(4) char v45[12];
-  alignas(8) uint8_t v46[12];
-  alignas(4) uint8_t v47[12];
-  union {
-    alignas(16) uint8_t _g4_raw[20];
-    char _m0;
-    struct { uint8_t _p[1]; char _m; } _s1;
-    struct { uint8_t _p[8]; void *_m; } _s2;
-    struct { uint8_t _p[12]; gameswf::Self *_m; } _s3;
-    struct { uint8_t _p[16]; int16_t _m; } _s4;
-    struct { uint8_t _p[18]; char _m; } _s5;
-    struct { uint8_t _p[19]; char _m; } _s6;
-  } _g4_u0;
-  char &v48 = _g4_u0._m0;
-  char &v49 = _g4_u0._s1._m;
-  void *&v50 = _g4_u0._s2._m;
-  gameswf::Self *&v51 = _g4_u0._s3._m;
-  int16_t &v52 = _g4_u0._s4._m;
-  char &v53 = _g4_u0._s5._m;
-  char &v54 = _g4_u0._s6._m;
-  union {
-    alignas(16) uint8_t _g4_raw[20];
-    char _m0;
-    struct { uint8_t _p[1]; char _m; } _s1;
-    struct { uint8_t _p[8]; void *_m; } _s2;
-    struct { uint8_t _p[12]; gameswf::Self *_m; } _s3;
-    struct { uint8_t _p[16]; int16_t _m; } _s4;
-    struct { uint8_t _p[18]; char _m; } _s5;
-    struct { uint8_t _p[19]; char _m; } _s6;
-  } _g4_u1;
-  char &v55 = _g4_u1._m0;
-  char &v56 = _g4_u1._s1._m;
-  void *&v57 = _g4_u1._s2._m;
-  gameswf::Self *&v58 = _g4_u1._s3._m;
-  int16_t &v59 = _g4_u1._s4._m;
-  char &v60 = _g4_u1._s5._m;
-  char &v61 = _g4_u1._s6._m;
-  union {
-    alignas(16) uint8_t _g4_raw[25];
-    unsigned int _m0[3];
-    struct { uint8_t _p[12]; gameswf::Self *_m; } _s1;
-    struct { uint8_t _p[16]; int16_t _m; } _s2;
-    struct { uint8_t _p[18]; char _m; } _s3;
-    struct { uint8_t _p[19]; char _m; } _s4;
-  } _g4_u2;
-  unsigned int (&v62)[3] = _g4_u2._m0;
-  gameswf::Self *&v63 = _g4_u2._s1._m;
-  int16_t &v64 = _g4_u2._s2._m;
-  char &v65 = _g4_u2._s3._m;
-  char &v66 = _g4_u2._s4._m;
-  union {
-    alignas(16) uint8_t _g4_raw[20];
-    char _m0;
-    struct { uint8_t _p[1]; char _m; } _s1;
-    struct { uint8_t _p[8]; void *_m; } _s2;
-    struct { uint8_t _p[12]; gameswf::Self *_m; } _s3;
-    struct { uint8_t _p[16]; int16_t _m; } _s4;
-    struct { uint8_t _p[18]; char _m; } _s5;
-    struct { uint8_t _p[19]; char _m; } _s6;
-  } _g4_u3;
-  char &v67 = _g4_u3._m0;
-  char &v68 = _g4_u3._s1._m;
-  void *&v69 = _g4_u3._s2._m;
-  gameswf::Self *&v70 = _g4_u3._s3._m;
-  int16_t &v71 = _g4_u3._s4._m;
-  char &v72 = _g4_u3._s5._m;
-  char &v73 = _g4_u3._s6._m;
-  union {
-    alignas(16) uint8_t _g4_raw[20];
-    char _m0;
-    struct { uint8_t _p[1]; char _m; } _s1;
-    struct { uint8_t _p[8]; void *_m; } _s2;
-    struct { uint8_t _p[12]; gameswf::Self *_m; } _s3;
-    struct { uint8_t _p[16]; int16_t _m; } _s4;
-    struct { uint8_t _p[18]; char _m; } _s5;
-    struct { uint8_t _p[19]; char _m; } _s6;
-  } _g4_u4;
-  char &v74 = _g4_u4._m0;
-  char &v75 = _g4_u4._s1._m;
-  void *&v76 = _g4_u4._s2._m;
-  gameswf::Self *&v77 = _g4_u4._s3._m;
-  int16_t &v78 = _g4_u4._s4._m;
-  char &v79 = _g4_u4._s5._m;
-  char &v80 = _g4_u4._s6._m;
-  union {
-    alignas(16) uint8_t _g4_raw[20];
-    char _m0;
-    struct { uint8_t _p[1]; char _m; } _s1;
-    struct { uint8_t _p[8]; void *_m; } _s2;
-    struct { uint8_t _p[12]; gameswf::Self *_m; } _s3;
-    struct { uint8_t _p[16]; int16_t _m; } _s4;
-    struct { uint8_t _p[18]; char _m; } _s5;
-    struct { uint8_t _p[19]; char _m; } _s6;
-  } _g4_u5;
-  char &v81 = _g4_u5._m0;
-  char &v82 = _g4_u5._s1._m;
-  void *&v83 = _g4_u5._s2._m;
-  gameswf::Self *&v84 = _g4_u5._s3._m;
-  int16_t &v85 = _g4_u5._s4._m;
-  char &v86 = _g4_u5._s5._m;
-  char &v87 = _g4_u5._s6._m;
-  int *v88;
-
-  v88 = &a1;
-  v2 = a1;
-  v3 = *(uint32_t *)(a1 + 40);
-  if ( *(uint8_t *)(a1 + 32) != 0 )
-  {
-    v34 = a2;
-    v4 = sub_732CE0();
-    v5 = (const gameswf::String::Self **)sub_733A60(v4, 1);
-    v38 = v5;
-    if ( v5 != nullptr && *v5 != nullptr )
-    {
-      v45[0] = 1;
-      v45[1] = 0;
-      v37 = (v3 == -1) | v34;
-      v45[4] = v37;
-      LOWORD(v62[0]) = 1;
-      gameswf::String::resize((gameswf::String::Self *)v62, 23);
-      v6 = (gameswf::Self *)((char *)v62 + 1);
-      if ( LOBYTE(v62[0]) == 0xFF )
-        v6 = v63;
-      gameswf::Strcpy_s(v6, (char *)&dword_18, (gameswf::Self *)"actionButtonsVisibility", v28);
-      v64 = -1;
-      v55 = 1;
-      v65 = 127;
-      v66 |= 1u;
-      v56 = 0;
-      gameswf::String::resize((gameswf::String::Self *)&v55, 9);
-      v7 = (gameswf::Self *)&v56;
-      if ( v55 == -1 )
-        v7 = v58;
-      gameswf::Strcpy_s(v7, &byte_9[1], (gameswf::Self *)"menus_hud", v29);
-      v48 = 1;
-      v59 = -1;
-      v49 = 0;
-      v60 = 127;
-      v61 |= 1u;
-      gameswf::String::resize((gameswf::String::Self *)&v48, 9);
-      v8 = (gameswf::Self *)&v49;
-      if ( v48 == -1 )
-        v8 = v51;
-      gameswf::Strcpy_s(v8, &byte_9[1], (gameswf::Self *)"documents", v30);
-      v52 = -1;
-      v53 = 127;
-      v54 |= 1u;
-      gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v42, *v38, (const gameswf::String::Self *)&v48, (gameswf::String::Self *)&v55);
-      gameswf::ASClassHandle::invokeStaticMethod(
-        (gameswf::ASClassHandle::Self *)v46,
-        (const gameswf::String::Self *)v42,
-        (const gameswf::ASValue::Self *)v62,
-        (gameswf::ASValue::Self *)v45,
-        1);
-      gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v46);
-      v9 = v42[0];
-      if ( v42[0] != nullptr )
-      {
-        v10 = (*(uint16_t *)v42[0])-- == 1;
-        if ( v10 )
-          gameswf::free_internal(v9, nullptr, v26);
-      }
-      if ( v48 == -1 && (v54 & 1) != 0 )
-        gameswf::free_internal(v51, v50, v26);
-      if ( v55 == -1 && (v61 & 1) != 0 )
-        gameswf::free_internal(v58, v57, v26);
-      if ( LOBYTE(v62[0]) == 0xFF && (v66 & 1) != 0 )
-        gameswf::free_internal(v63, (void *)v62[2], v26);
-      v35 = *((gameswf::Player::Self **)*v38 + 9);
-      v11 = (gameswf::ASArray::Self *)sub_4EBBF0(0x4Cu, 1);
-      gameswf::ASArray::Construct(v11, v35);
-      v12 = *(uint32_t *)(v2 + 12);
-      v39 = nullptr;
-      v13 = *(uint32_t *)(v12 + 200);
-      v40 = *(uint32_t *)(v12 + 204);
-      v14 = (v40 - v13) >> 2;
-      if ( v14 != 0 )
-      {
-        if ( v14 > 0x3FFFFFFF )
-          sub_18FFEE0(v40, v14);
-        v39 = (const char **)opNew(4 * v14);
-        v40 = *(uint32_t *)(v12 + 204);
-        v13 = *(uint32_t *)(v12 + 200);
-      }
-      v15 = v39;
-      if ( v40 != v13 )
-      {
-        v36 = v11;
-        v16 = v13;
-        do
-        {
-          if ( v15 != nullptr )
-            g4_std::string::construct_copy(v15, v16);
-          ++v15;
-          v16 += 4;
-        }
-        while ( v40 != v16 );
-        v11 = v36;
-      }
-      if ( v37 != 0 && v39 != v15 )
-      {
-        v41 = v15;
-        v22 = v11;
-        v23 = v39;
-        do
-        {
-          v25 = *v23;
-          v47[0] = 0;
-          v47[1] = 0;
-          ++v23;
-          gameswf::ASValue::setString((gameswf::ASValue::Self *)v47, v25);
-          gameswf::ASArray::push(v22, (const gameswf::ASValue::Self *)v47);
-          gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v47);
-        }
-        while ( v41 != v23 );
-        v11 = v22;
-        v15 = v41;
-      }
-      LOWORD(v44[0]) = 5;
-      v44[1] = (unsigned int)(uintptr_t)(v11);
-      if ( v11 != nullptr )
-        gameswf::RefCounted::addRef(v11);
-      v81 = 1;
-      v82 = 0;
-      gameswf::String::resize((gameswf::String::Self *)&v81, 17);
-      v17 = (gameswf::Self *)&v82;
-      if ( v81 == -1 )
-        v17 = v84;
-      gameswf::Strcpy_s(v17, (char *)&word_12, (gameswf::Self *)"setButtonsMapping", v31);
-      v85 = -1;
-      v74 = 1;
-      v86 = 127;
-      v87 |= 1u;
-      v75 = 0;
-      gameswf::String::resize((gameswf::String::Self *)&v74, 9);
-      v18 = (gameswf::Self *)&v75;
-      if ( v74 == -1 )
-        v18 = v77;
-      gameswf::Strcpy_s(v18, &byte_9[1], (gameswf::Self *)"menus_hud", v32);
-      v67 = 1;
-      v78 = -1;
-      v68 = 0;
-      v79 = 127;
-      v80 |= 1u;
-      gameswf::String::resize((gameswf::String::Self *)&v67, 9);
-      v19 = (gameswf::Self *)&v68;
-      if ( v67 == -1 )
-        v19 = v70;
-      gameswf::Strcpy_s(v19, &byte_9[1], (gameswf::Self *)"documents", v33);
-      v71 = -1;
-      v72 = 127;
-      v73 |= 1u;
-      gameswf::RenderFX::findClass((gameswf::RenderFX::Self *)v43, *v38, (const gameswf::String::Self *)&v67, (gameswf::String::Self *)&v74);
-      gameswf::ASClassHandle::setMember(
-        (gameswf::ASClassHandle::Self *)v43,
-        (const gameswf::String::Self *)&v81,
-        (const gameswf::ASValue::Self *)v44);
-      v20 = v43[0];
-      if ( v43[0] != nullptr )
-      {
-        v10 = (*(uint16_t *)v43[0])-- == 1;
-        if ( v10 )
-          gameswf::free_internal(v20, nullptr, v27);
-      }
-      if ( v67 == -1 && (v73 & 1) != 0 )
-        gameswf::free_internal(v70, v69, v27);
-      if ( v74 == -1 && (v80 & 1) != 0 )
-        gameswf::free_internal(v77, v76, v27);
-      if ( v81 == -1 && (v87 & 1) != 0 )
-        gameswf::free_internal(v84, v83, v27);
-      gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v44);
-      if ( v39 != v15 )
-      {
-        v21 = v39;
-        do
-        {
-          v24 = v21++;
-          g4_std::string::Destroy(v24);
-        }
-        while ( v15 != v21 );
-      }
-      if ( v39 != nullptr )
-        opDelete(v39);
-      gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v45);
-    }
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C1E6F0  (binary VA: 0xc1e6f0)
-// Original: sub_C1E6F0
-// ----------------------------------------------------------------------------
-void sub_C1E6F0(int a1, char a2)
-{
-  *(uint8_t *)(a1 + 18) = a2;
-  sub_C1DF60(a1, a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C1E710  (binary VA: 0xc1e710)
-// Original: sub_C1E710
-// ----------------------------------------------------------------------------
+// Stage 1 temporary ABI bridge (external callers: PlatformMisc.cpp)
+// Binary VA: 0xc1e710
 int sub_C1E710()
 {
-  bool v0;
-  int v1;
-  char *v3;
-  uint32_t *v4;
-  int v5[4];
-
-  v0 = sub_629790();
-  v1 = 0;
-  if ( v0 )
-  {
-    if ( byte_20D186A != 0 || byte_20D186E != 0 )
-    {
-      v3 = (char *)sub_AC5E50(*(uint32_t **)(dword_20DDDC0 + 864), 13864);
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(v5) + 1, v3, (int)(uintptr_t)(v5));
-      if ( byte_20D2D50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
-      {
-        sub_7D7730(&unk_20D2D60);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
-        __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
-      }
-      v4 = nullptr;
-      if ( byte_20D2D64 == 0 )
-        v4 = (uint32_t *)(&unk_20D2D60);
-      sub_7BDAA0(v4, (int)(uintptr_t)(v5) + 1, 1, 33);
-      g4_std::string::Destroy((char *)v5 + 1);
-      return 1;
-    }
-    else if ( (*(uint8_t *)unk_20D1865) == 0 )
-    {
-      *(uint8_t *)(unk_20D1865) = (uint8_t)(uintptr_t)(1);
-      if ( byte_20D5B50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
-      {
-        grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-        __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D5B60, &unk_20D1280);
-      }
-      grapher::ActorManager::FireManualEvent((grapher::ActorManager::Self *)&unk_20D5B60, "OpenInGameMenu", nullptr);
-      return 0;
-    }
-  }
-  return v1;
+    return TryOpenPauseOrDisconnectedDialog();
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C1E8C0  (binary VA: 0xc1e8c0)
-// Original: sub_C1E8C0
-// ----------------------------------------------------------------------------
-void sub_C1E8C0(int a1)
+// Stage 1 temporary ABI bridge (external callers: TU09)
+// Binary VA: 0xc1e8c0
+void sub_C1E8C0(int mgrPtr)
 {
-  uint8_t *v1;
-  int v2;
-  uint8_t *i;
-  int v4;
-  int v5;
-  uint8_t *j;
-  char *v7;
-  char *v8;
-  uint8_t *v9;
-  char alloc_tmp;
-  uint32_t v15[4];
-  int v16;
-  int v17;
-  int v18;
-  alignas(4) uint8_t v19[16];
-
-  if ( *(uint32_t *)(a1 + 12) != 0 )
-  {
-    switch ( *(uint32_t *)(a1 + 28) )
-    {
-      case 0:
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Moga pocket", (int)(uintptr_t)(&alloc_tmp));
-        break;
-      case 1:
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Moga mode A", (int)(uintptr_t)(&alloc_tmp));
-        break;
-      case 2:
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Moga hid", (int)(uintptr_t)(&alloc_tmp));
-        break;
-      case 3:
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Xperia", (int)(uintptr_t)(&alloc_tmp));
-        break;
-      case 4:
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Shield", (int)(uintptr_t)(&alloc_tmp));
-        break;
-      case 6:
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Nyko", (int)(uintptr_t)(&alloc_tmp));
-        break;
-      case 7:
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Samsung game pad", (int)(uintptr_t)(&alloc_tmp));
-        break;
-      case 8:
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Generic", (int)(uintptr_t)(&alloc_tmp));
-        break;
-      case 9:
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Keyboard", (int)(uintptr_t)(&alloc_tmp));
-        break;
-      default:
-        break;
-    }
-    v1 = (uint8_t *)v15[0];
-    v2 = *(uint32_t *)(v15[0] - 4);
-    if ( v2 >= 0 )
-    {
-      sub_19397C0(v15);
-      v1 = (uint8_t *)v15[0];
-      v2 = *(uint32_t *)(v15[0] - 4);
-    }
-    for ( i = v1; ; ++i )
-    {
-      if ( v2 >= 0 )
-      {
-        v9 = i;
-        sub_19397C0(v15);
-        v1 = (uint8_t *)v15[0];
-        i = v9;
-      }
-      if ( i == &v1[*((uint32_t *)v1 - 3)] )
-        break;
-      if ( *i == 32 )
-      {
-        *i = 95;
-        v1 = (uint8_t *)v15[0];
-      }
-      v2 = *((uint32_t *)v1 - 1);
-    }
-    g4_std::string::construct_copy(&v17, v15);
-    g4_std::string::construct_copy(&v18, &v17);
-    g4_std::string::append((int)(uintptr_t)(&v18), ".json", 5u);
-    sub_5D9810(*(uint32_t *)(a1 + 12), &v18);
-    g4_std::string::Destroy(&v18);
-    g4_std::string::Destroy(&v17);
-    g4_std::string::Destroy(v15);
-    switch ( *(uint32_t *)(a1 + 28) )
-    {
-      case 0:
-        v8 = &alloc_tmp;
-        v7 = "Moga pocket";
-        goto LABEL_36;
-      case 1:
-        v8 = &alloc_tmp;
-        v7 = "Moga mode A";
-        goto LABEL_36;
-      case 2:
-        v8 = &alloc_tmp;
-        v7 = "Moga hid";
-        goto LABEL_36;
-      case 3:
-        v8 = &alloc_tmp;
-        v7 = "Xperia";
-        goto LABEL_36;
-      case 4:
-        v8 = &alloc_tmp;
-        v7 = "Shield";
-        goto LABEL_36;
-      case 6:
-        v8 = &alloc_tmp;
-        v7 = "Nyko";
-        goto LABEL_36;
-      case 7:
-        v8 = &alloc_tmp;
-        v7 = "Samsung game pad";
-        goto LABEL_36;
-      case 8:
-        v8 = &alloc_tmp;
-        v7 = "Generic";
-        goto LABEL_36;
-      case 9:
-        v8 = &alloc_tmp;
-        v7 = "Keyboard";
-LABEL_36:
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), v7, (int)(uintptr_t)(v8));
-        v4 = v16;
-        v5 = *(uint32_t *)(v16 - 4);
-        if ( v5 < 0 )
-          goto LABEL_17;
-        goto LABEL_16;
-      default:
-        v4 = v16;
-        v5 = *(uint32_t *)(v16 - 4);
-        if ( v5 >= 0 )
-        {
-LABEL_16:
-          sub_19397C0(&v16);
-          v4 = v16;
-          v5 = *(uint32_t *)(v16 - 4);
-        }
-LABEL_17:
-        for ( j = (uint8_t *)v4; ; ++j )
-        {
-          if ( v5 >= 0 )
-          {
-            sub_19397C0(&v16);
-            v4 = v16;
-          }
-          if ( j == (uint8_t *)(v4 + *(uint32_t *)(v4 - 12)) )
-            break;
-          if ( *j == 32 )
-          {
-            *j = 95;
-            v4 = v16;
-          }
-          v5 = *(uint32_t *)(v4 - 4);
-        }
-        g4_std::string::construct_copy(v19, &v16);
-        sub_5BAA10(*(uint32_t *)(a1 + 12), v19);
-        g4_std::string::Destroy(v19);
-        g4_std::string::Destroy(&v16);
-        break;
-    }
-  }
+    ReloadAndSaveControllerProfile(
+        reinterpret_cast<GamepadControllerManager *>(static_cast<uintptr_t>(mgrPtr)));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C1ECB0  (binary VA: 0xc1ecb0)
-// Original: sub_C1ECB0
-// ----------------------------------------------------------------------------
-void sub_C1ECB0(int a1)
+// Stage 1 temporary ABI bridge (external callers: PlatformMisc.cpp)
+// Binary VA: 0xc1f070
+void sub_C1F070(uint32_t *mgrPtr, int keyCode)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_c1ecb0)((uint32_t)a1);
+    HandleControllerKeyDown(reinterpret_cast<GamepadControllerManager *>(mgrPtr), keyCode);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C1F020  (binary VA: 0xc1f020)
-// Original: sub_C1F020
-// ----------------------------------------------------------------------------
-int sub_C1F020()
+// Stage 1 temporary ABI bridge (external callers: PlatformMisc.cpp, recovered_gameplay.c)
+// Binary VA: 0xc1fa10
+void sub_C1FA10(int mgrPtr)
 {
-  uint8_t *v0;
-  int result;
-  uint8_t *v2;
-
-  v0 = sub_732CE0();
-  result = sub_733A60(v0, 0);
-  if ( result == 0 )
-  {
-    v2 = sub_732CE0();
-    return sub_733A60(v2, 2u);
-  }
-  return result;
+    reinterpret_cast<GamepadControllerManager *>(static_cast<uintptr_t>(mgrPtr))->DisconnectController();
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C1F070  (binary VA: 0xc1f070)
-// Original: sub_C1F070
-// ----------------------------------------------------------------------------
-void sub_C1F070(uint32_t *a1, int a2)
+// Stage 1 temporary ABI bridge (external callers: PlatformMisc.cpp, TU09, recovered_flagged.c, recovered_gameplay.c)
+// Binary VA: 0xc1fb80
+int sub_C1FB80(int mgrPtr, int controllerType, uint8_t isCustom)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_c1f070)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
+    return ConnectControllerProfile(
+        reinterpret_cast<GamepadControllerManager *>(static_cast<uintptr_t>(mgrPtr)),
+        controllerType,
+        isCustom);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C1FA10  (binary VA: 0xc1fa10)
-// Original: sub_C1FA10
-// ----------------------------------------------------------------------------
-void sub_C1FA10(int a1)
+// Stage 1 temporary ABI bridge (external callers: recovered_gameplay.c)
+// Binary VA: 0xc27dd0
+int sub_C27DD0(int controllerPtr, int buttonIndex)
 {
-  int v1;
-  bool v2;
-  uint32_t *v3;
-
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    v1 = *(uint32_t *)(a1 + 12);
-    if ( v1 != 0 )
-    {
-      *(uint8_t *)(a1 + 16) = 0;
-      sub_5BB5A0(v1);
-      *(uint32_t *)(a1 + 28) = -1;
-      *(uint32_t *)(a1 + 40) = -1;
-      *(uint8_t *)(a1 + 4) = 0;
-      sub_C1ECB0(a1);
-      g4_std::Rb_tree_int_pair_int_const_bool_c1a45c::M_erase(
-        a1 + 44,
-        *(uint32_t **)(a1 + 52));
-      *(uint32_t *)(a1 + 52) = 0;
-      *(uint32_t *)(a1 + 56) = a1 + 48;
-      *(uint32_t *)(a1 + 60) = a1 + 48;
-      *(uint32_t *)(a1 + 64) = 0;
-      g4_std::Rb_tree_int_pair_int_const_Analo_5877fa::M_erase(
-        a1 + 68,
-        *(uint32_t **)(a1 + 76));
-      v2 = byte_20D2D50 == 0;
-      *(uint32_t *)(a1 + 76) = 0;
-      *(uint32_t *)(a1 + 80) = a1 + 72;
-      *(uint32_t *)(a1 + 84) = a1 + 72;
-      *(uint32_t *)(a1 + 88) = 0;
-      *(uint8_t *)(a1 + 128) = 1;
-      if ( v2 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
-      {
-        sub_7D7730(&unk_20D2D60);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
-        __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
-      }
-      v3 = nullptr;
-      if ( byte_20D2D64 == 0 )
-        v3 = (uint32_t *)(&unk_20D2D60);
-      sub_7A9D50(v3, 22);
-      sub_C1DF60(a1, 1);
-    }
-  }
+    DispatchGamepadButtonReleasedEvent(controllerPtr, buttonIndex);
+    return 0;
 }
-
-// ----------------------------------------------------------------------------
-// Function: sub_C1FB80  (binary VA: 0xc1fb80)
-// Original: sub_C1FB80
-// ----------------------------------------------------------------------------
-int sub_C1FB80(int a1, int a2, uint8_t a3)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c1fb80)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C20180  (binary VA: 0xc20180)
-// Original: sub_C20180
-// ----------------------------------------------------------------------------
-uint32_t * sub_C20180(int a1)
-{
-  reinterpret_cast<GamepadControllerManager *>((void *)(uintptr_t)a1)->GamepadControllerManager::~GamepadControllerManager();
-  return (uint32_t *)(uintptr_t)a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C20520  (binary VA: 0xc20520)
-// Original: sub_C20520
-// ----------------------------------------------------------------------------
-int sub_C20520(int a1, char a2)
-{
-  *(uint8_t *)(a1 + 32) = a2;
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C22BF0  (binary VA: 0xc22bf0)
-// Original: sub_C22BF0
-// ----------------------------------------------------------------------------
-int sub_C22BF0(void *a1_raw, int a2)
-{
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  int result;
-
-  result = *(uint32_t *)(a1 + 12);
-  if ( result != a2 )
-  {
-    if ( result != -1 )
-    {
-      result = *(uint32_t *)(a1 + 4 * result + 16);
-      if ( result != 0 )
-        result = G4_VCALL<int>(result, 16, *(uint32_t *)(a1 + 8));
-    }
-    *(uint32_t *)(a1 + 12) = a2;
-    if ( a2 != -1 )
-    {
-      result = *(uint32_t *)(a1 + 4 * a2 + 16);
-      if ( result != 0 )
-        return G4_VCALL<int>(result, 12, *(uint32_t *)(a1 + 8));
-    }
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C22DD0  (binary VA: 0xc22dd0)
-// Original: sub_C22DD0
-// ----------------------------------------------------------------------------
-int sub_C22DD0(const void *a1_ptr, uint32_t *a2)
-{
-  int a1 = (int)(uintptr_t)a1_ptr;
-  uint32_t *v4;
-
-  v4 = (uint32_t *)opNew(0x1Cu);
-  if ( v4 != (uint32_t *)-8 )
-  {
-    v4[2] = *a2;
-    v4[3] = a2[1];
-    v4[4] = a2[2];
-    v4[5] = a2[3];
-    v4[6] = a2[4];
-  }
-  return sub_1901920(v4, a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C22E40  (binary VA: 0xc22e40)
-// Original: sub_C22E40
-// ----------------------------------------------------------------------------
-int sub_C22E40(int a1, char *s)
-{
-  size_t v4;
-  char *v5;
-  gameswf::Self *v6;
-  unsigned int v7;
-  int v8;
-  int result;
-  const char *v10;
-
-  *(uint8_t *)a1 = 1;
-  *(uint8_t *)(a1 + 1) = 0;
-  if ( s != nullptr )
-  {
-    v4 = strlen(s);
-    v5 = (char *)(v4 + 1);
-    gameswf::String::resize((gameswf::String::Self *)a1, v4);
-    v6 = (gameswf::Self *)(a1 + 1);
-    if ( *(uint8_t *)a1 == 0xFF )
-      v6 = *(gameswf::Self **)(a1 + 12);
-    gameswf::Strcpy_s(v6, v5, (gameswf::Self *)s, v10);
-  }
-  v7 = *(uint32_t *)(a1 + 16) | 0x7FFFFF;
-  *(uint32_t *)(a1 + 16) = v7;
-  v8 = HIWORD(v7) & 0x7F;
-  result = HIBYTE(v7) | 1;
-  *(uint8_t *)(a1 + 18) = v8;
-  *(uint8_t *)(a1 + 19) = result;
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C22FD0  (binary VA: 0xc22fd0)
-// Original: sub_C22FD0
-// ----------------------------------------------------------------------------
-void sub_C22FD0(unsigned int a1, char *a2, int a3)
-{
-  uint8_t *v4;
-  uint8_t *v5;
-  char *v6;
-  gameswf::Self *v7;
-  char *v8;
-  gameswf::Self *v9;
-  char *v10;
-  gameswf::Self *v11;
-  gameswf::Self *v12;
-  gameswf::CharacterHandle::Self *v17;
-  int v18;
-  char *s;
-  struct alignas(4) ASValueIntBuf {
-    uint8_t hdr[4];
-    int lo;
-    int hi;
-  } asv0, asv1;
-  struct alignas(8) ASValueDblBuf {
-    uint8_t hdr[4];
-    double val __attribute__((packed, aligned(4)));
-  } asv2;
-  struct alignas(4) GameswfStringBuf {
-    char flag;
-    char inline_ch;
-    uint8_t pad[6];
-    void *cap;
-    gameswf::Self *ptr;
-    int16_t hash_lo;
-    char hash_b2;
-    char flags;
-  } evt_str;
-  alignas(4) uint8_t v35[36];
-  alignas(4) char v36[36];
-  struct alignas(4) ASMemberBuf {
-    char flag;
-    char inline_ch;
-    uint8_t pad[2];
-    char *len;
-    void *cap;
-    gameswf::Self *ptr;
-    int hash_flags;
-    uint8_t val[12];
-  } members[3];
-
-  s = a2;
-  v18 = a3;
-  v4 = sub_732CE0();
-  if ( sub_733A60(v4, a1) != 0 )
-  {
-    v5 = sub_732CE0();
-    if ( *(uint32_t *)sub_733A60(v5, a1) != 0 )
-    {
-      gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v36, nullptr);
-      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v35, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)(uintptr_t)sub_733A60(v5, a1)), (char *)(uintptr_t)a2, (gameswf::CharacterHandle::Self *)v36);
-      gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v36);
-      if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v35) != 0
-        && (uint8_t)gameswf::CharacterHandle::isEnabled((gameswf::CharacterHandle::Self *)v35) != 0 )
-      {
-        members[0].flag = 1;
-        members[0].inline_ch = 0;
-        LOWORD(members[0].hash_flags) = -1;
-        members[0].val[0] = 0;
-        HIBYTE(members[0].hash_flags) = ((uint16_t)(HIWORD(members[0].hash_flags) | 0x7F) >> 8) | 1;
-        BYTE2(members[0].hash_flags) = 127;
-        LOWORD(members[1].hash_flags) = -1;
-        members[0].val[1] = 0;
-        members[1].flag = 1;
-        HIBYTE(members[1].hash_flags) = ((uint16_t)(HIWORD(members[1].hash_flags) | 0x7F) >> 8) | 1;
-        BYTE2(members[1].hash_flags) = 127;
-        LOWORD(members[2].hash_flags) = -1;
-        members[1].inline_ch = 0;
-        BYTE2(members[2].hash_flags) = 127;
-        members[1].val[0] = 0;
-        members[1].val[1] = 0;
-        members[2].flag = 1;
-        members[2].inline_ch = 0;
-        HIBYTE(members[2].hash_flags) |= 1u;
-        members[2].val[0] = 0;
-        members[2].val[1] = 0;
-        gameswf::String::resize((gameswf::String::Self *)&members[0], 12);
-        if ( members[0].flag == -1 )
-        {
-          v6 = members[0].len;
-          v7 = members[0].ptr;
-        }
-        else
-        {
-          v6 = (char *)members[0].flag;
-          v7 = (gameswf::Self *)&members[0].inline_ch;
-        }
-        gameswf::Strcpy_s(v7, v6, (gameswf::Self *)"controllerID", 0);
-        members[0].hash_flags |= 0x7FFFFFu;
-        asv2.hdr[0] = 2;
-        asv2.val = (double)(v18 + 4);
-        asv2.hdr[1] = 0;
-        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)members[0].val, (const gameswf::ASValue::Self *)&asv2);
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&asv2);
-        gameswf::String::resize((gameswf::String::Self *)&members[1], 6);
-        if ( members[1].flag == -1 )
-        {
-          v8 = members[1].len;
-          v9 = members[1].ptr;
-        }
-        else
-        {
-          v8 = (char *)members[1].flag;
-          v9 = (gameswf::Self *)&members[1].inline_ch;
-        }
-        gameswf::Strcpy_s(v9, v8, (gameswf::Self *)"stageX", 0);
-        members[1].hash_flags |= 0x7FFFFFu;
-        asv1.hdr[0] = 2;
-        asv1.hdr[1] = 0;
-        asv1.lo = 0;
-        asv1.hi = 0;
-        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)members[1].val, (const gameswf::ASValue::Self *)&asv1);
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&asv1);
-        gameswf::String::resize((gameswf::String::Self *)&members[2], 6);
-        if ( members[2].flag == -1 )
-        {
-          v10 = members[2].len;
-          v11 = members[2].ptr;
-        }
-        else
-        {
-          v10 = (char *)members[2].flag;
-          v11 = (gameswf::Self *)&members[2].inline_ch;
-        }
-        gameswf::Strcpy_s(v11, v10, (gameswf::Self *)"stageY", 0);
-        members[2].hash_flags |= 0x7FFFFFu;
-        asv0.hdr[0] = 2;
-        asv0.hdr[1] = 0;
-        asv0.lo = 0;
-        asv0.hi = 0;
-        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)members[2].val, (const gameswf::ASValue::Self *)&asv0);
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&asv0);
-        evt_str.flag = 1;
-        evt_str.inline_ch = 0;
-        if ( s != nullptr )
-        {
-          v17 = (gameswf::CharacterHandle::Self *)strlen(s);
-          gameswf::String::resize((gameswf::String::Self *)&evt_str, (int)(uintptr_t)(v17));
-          v12 = (gameswf::Self *)&evt_str.inline_ch;
-          if ( evt_str.flag == -1 )
-            v12 = evt_str.ptr;
-          gameswf::Strcpy_s(v12, (char *)v17 + 1, (gameswf::Self *)s, 0);
-        }
-        evt_str.hash_lo = -1;
-        evt_str.hash_b2 = 127;
-        evt_str.flags |= 1u;
-        gameswf::CharacterHandle::dispatchEvent((gameswf::CharacterHandle::Self *)v35, (gameswf::String::Self *)&evt_str, (int)(uintptr_t)(members), 3);
-        if ( evt_str.flag == -1 && (evt_str.flags & 1) != 0 )
-          gameswf::free_internal(evt_str.ptr, evt_str.cap, 0);
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)members[2].val);
-        if ( members[2].flag == -1 && (members[2].hash_flags & 0x1000000) != 0 )
-          gameswf::free_internal(members[2].ptr, members[2].cap, 0);
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)members[1].val);
-        if ( members[1].flag == -1 && (members[1].hash_flags & 0x1000000) != 0 )
-          gameswf::free_internal(members[1].ptr, members[1].cap, 0);
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)members[0].val);
-        if ( members[0].flag == -1 && (members[0].hash_flags & 0x1000000) != 0 )
-          gameswf::free_internal(members[0].ptr, members[0].cap, 0);
-      }
-      gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v35);
-    }
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C234B0  (binary VA: 0xc234b0)
-// Original: sub_C234B0
-// ----------------------------------------------------------------------------
-void sub_C234B0(uint32_t *a1, int a2)
-{
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_c234b0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C23610  (binary VA: 0xc23610)
-// Original: sub_C23610
-// ----------------------------------------------------------------------------
-void sub_C23610(uint32_t *a1, int a2)
-{
-  uint8_t *v2;
-  alignas(8) uint8_t v3[36];
-  alignas(4) uint8_t v4[48];
-
-  v2 = sub_732CE0();
-  if ( *(uint32_t *)sub_733A60(v2, 1u) != 0 )
-  {
-    gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v3, nullptr);
-    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v4, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)(uintptr_t)sub_733A60(v2, 1u)), (char *)"BrakeSmall_mc.mc_mapping", (gameswf::CharacterHandle::Self *)v3);
-    gameswf::CharacterHandle::opAssign((int)(uintptr_t)(a1 + 13), (gameswf::CharacterHandle::Self *)v4);
-    gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v4);
-    gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v3);
-  }
-  sub_C234B0(a1, a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C23700  (binary VA: 0xc23700)
-// Original: sub_C23700
-// ----------------------------------------------------------------------------
-void sub_C23700(uint32_t *a1, int a2)
-{
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_c23700)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C23850  (binary VA: 0xc23850)
-// Original: sub_C23850
-// ----------------------------------------------------------------------------
-void sub_C23850(uint32_t *a1, int a2)
-{
-  uint8_t *v2;
-  alignas(8) uint8_t v3[36];
-  alignas(4) uint8_t v4[48];
-
-  v2 = sub_732CE0();
-  if ( *(uint32_t *)sub_733A60(v2, 1u) != 0 )
-  {
-    gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v3, nullptr);
-    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v4, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)(uintptr_t)sub_733A60(v2, 1u)), (char *)"BrakeSmall_mc.mc_mapping", (gameswf::CharacterHandle::Self *)v3);
-    gameswf::CharacterHandle::opAssign((int)(uintptr_t)(a1 + 13), (gameswf::CharacterHandle::Self *)v4);
-    gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v4);
-    gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v3);
-  }
-  sub_C23700(a1, a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C23940  (binary VA: 0xc23940)
-// Original: sub_C23940
-// ----------------------------------------------------------------------------
-void sub_C23940(void *a2_raw, int a3, float a4, int a5_raw)
-{
-  uint8_t *a2 = static_cast<uint8_t *>(a2_raw);
-  uint8_t a5 = (uint8_t)a5_raw;
-  float result = 0.0f;
-  unsigned int v5;
-  unsigned int v6;
-  unsigned int v7;
-  float *v8;
-  unsigned int v9;
-  int v10;
-  unsigned int v11;
-  unsigned int v12;
-  unsigned int v13;
-  unsigned int v14;
-  unsigned int v15;
-  unsigned int v16;
-  unsigned int v17;
-  unsigned int v18;
-  unsigned int v19;
-
-  if ( sub_8F0680() != 0 )
-  {
-    v5 = a5 ^ 1;
-    *(uint8_t *)(a2 + v5 + 44) = 0;
-    v6 = *(uint32_t *)(a3 + 12);
-    if ( v5 >= v6 && byte_20DEA35 == 0 )
-    {
-      glf::Console::Println(
-        (glf::Console::Self *)"%s(%d): %s - %s",
-        "../../../../../lib/glf/include/glf/input/inputDevice.h",
-        233,
-        "operator[]",
-        "idx >= mNum");
-      byte_20DEA35 = 1;
-      v6 = *(uint32_t *)(a3 + 12);
-      v5 = a5 ^ 1;
-    }
-    v7 = v5;
-    if ( v6 <= v5 )
-      v7 = v6;
-    v8 = (float *)(*(uint32_t *)(a3 + 16) + 8 * v7);
-    if ( a4 < *v8 )
-      goto LABEL_7;
-    if ( v5 >= v6 && byte_20DEA35 == 0 )
-    {
-      v18 = v5;
-      glf::Console::Println(
-        (glf::Console::Self *)"%s(%d): %s - %s",
-        "../../../../../lib/glf/include/glf/input/inputDevice.h",
-        233,
-        "operator[]",
-        "idx >= mNum");
-      v6 = *(uint32_t *)(a3 + 12);
-      v5 = v18;
-      v13 = v6;
-      byte_20DEA35 = 1;
-      if ( v18 <= v6 )
-        v13 = v18;
-      v8 = (float *)(*(uint32_t *)(a3 + 16) + 8 * v13);
-    }
-    if ( a4 < v8[1] )
-      goto LABEL_7;
-    if ( v5 >= v6 && byte_20DEA35 == 0 )
-    {
-      v17 = v5;
-      glf::Console::Println(
-        (glf::Console::Self *)"%s(%d): %s - %s",
-        "../../../../../lib/glf/include/glf/input/inputDevice.h",
-        233,
-        "operator[]",
-        "idx >= mNum");
-      v6 = *(uint32_t *)(a3 + 12);
-      v5 = v17;
-      v12 = v6;
-      byte_20DEA35 = 1;
-      if ( v17 <= v6 )
-        v12 = v17;
-      v8 = (float *)(*(uint32_t *)(a3 + 16) + 8 * v12);
-    }
-    result = -a4;
-    if ( (float)-a4 > *v8 )
-      goto LABEL_7;
-    if ( v5 >= v6 && byte_20DEA35 == 0 )
-    {
-      v19 = v5;
-      glf::Console::Println(
-        (glf::Console::Self *)"%s(%d): %s - %s",
-        "../../../../../lib/glf/include/glf/input/inputDevice.h",
-        233,
-        "operator[]",
-        "idx >= mNum");
-      v6 = *(uint32_t *)(a3 + 12);
-      v5 = v19;
-      v14 = v6;
-      byte_20DEA35 = 1;
-      if ( v19 <= v6 )
-        v14 = v19;
-      v8 = (float *)(*(uint32_t *)(a3 + 16) + 8 * v14);
-    }
-    if ( result > v8[1] )
-    {
-LABEL_7:
-      if ( v5 >= v6 && byte_20DEA35 == 0 )
-      {
-        v15 = v5;
-        glf::Console::Println(
-          (glf::Console::Self *)"%s(%d): %s - %s",
-          "../../../../../lib/glf/include/glf/input/inputDevice.h",
-          233,
-          "operator[]",
-          "idx >= mNum");
-        v9 = *(uint32_t *)(a3 + 12);
-        v5 = v15;
-        v10 = *(uint32_t *)(a3 + 16);
-        byte_20DEA35 = 1;
-        if ( v15 <= v9 )
-          v9 = v15;
-        v8 = (float *)(v10 + 8 * v9);
-      }
-      *(float *)(a2 + 48) = fminf(fmaxf(*v8, -1.0), 1.0);
-      v11 = *(uint32_t *)(a3 + 12);
-      if ( v5 >= v11 && byte_20DEA35 == 0 )
-      {
-        v16 = v5;
-        glf::Console::Println(
-          (glf::Console::Self *)"%s(%d): %s - %s",
-          "../../../../../lib/glf/include/glf/input/inputDevice.h",
-          233,
-          "operator[]",
-          "idx >= mNum");
-        byte_20DEA35 = 1;
-        v11 = *(uint32_t *)(a3 + 12);
-        v5 = v16;
-      }
-      if ( v11 > v5 )
-        v11 = v5;
-      result = fminf(fmaxf(-1.0, *(float *)(*(uint32_t *)(a3 + 16) + 8 * v11 + 4)), 1.0);
-      *(float *)(a2 + 52) = result;
-      *(uint8_t *)(a2 + v5 + 44) = 1;
-    }
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C242E0  (binary VA: 0xc242e0)
-// Original: sub_C242E0
-// ----------------------------------------------------------------------------
-void sub_C242E0(uint32_t *a1, int a2)
-{
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_c242e0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C248B0  (binary VA: 0xc248b0)
-// Original: sub_C248B0
-// ----------------------------------------------------------------------------
-int sub_C248B0(uint32_t *a1, int a2)
-{
-  int v2;
-  int v3;
-
-  sub_C242E0(a1, a2);
-  if ( a2 != 0 && *(uint8_t *)(a2 + 152) != 0 )
-  {
-    v2 = 0;
-    v3 = 1048576000;
-  }
-  else
-  {
-    v2 = 1;
-    v3 = 1028443341;
-  }
-  G4_VCALL<void>(a1, 20, a2, v3, v2, 0, 1065353216);
-  G4_VCALL<void>(a1, 24, a2, v3);
-  return G4_VCALL<int>(a1, 28, a2, 0);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C24970  (binary VA: 0xc24970)
-// Original: sub_C24970
-// ----------------------------------------------------------------------------
-void sub_C24970(uint32_t *a1, int a2)
-{
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_c24970)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C25050  (binary VA: 0xc25050)
-// Original: sub_C25050
-// ----------------------------------------------------------------------------
-int sub_C25050(uint32_t *a1, int a2)
-{
-  int v2;
-  int v3;
-
-  sub_C24970(a1, a2);
-  if ( a2 != 0 && *(uint8_t *)(a2 + 152) != 0 )
-  {
-    v2 = 0;
-    v3 = 1048576000;
-  }
-  else
-  {
-    v2 = 1;
-    v3 = 1028443341;
-  }
-  G4_VCALL<void>(a1, 20, a2, v3, v2, 0, 1065353216);
-  return G4_VCALL<int>(a1, 28, a2, 0);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C250F0  (binary VA: 0xc250f0)
-// Original: sub_C250F0
-// ----------------------------------------------------------------------------
-int sub_C250F0(uint32_t *a1, int a2)
-{
-  int v2;
-  int v3;
-
-  sub_C24970(a1, a2);
-  if ( a2 != 0 && *(uint8_t *)(a2 + 152) != 0 )
-  {
-    v2 = 0;
-    v3 = 1048576000;
-  }
-  else
-  {
-    v2 = 1;
-    v3 = 1028443341;
-  }
-  G4_VCALL<void>(a1, 20, a2, v3, v2, 1, 1065353216);
-  return G4_VCALL<int>(a1, 28, a2, 1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C25D70  (binary VA: 0xc25d70)
-// Original: sub_C25D70
-// ----------------------------------------------------------------------------
-int sub_C25D70(uint32_t *a1, int a2)
-{
-  int v2;
-  int v4;
-
-  sub_C242E0(a1, a2);
-  if ( a2 != 0 && *(uint8_t *)(a2 + 152) != 0 )
-  {
-    v4 = 0;
-    v2 = 1048576000;
-  }
-  else
-  {
-    v4 = 1;
-    v2 = 1028443341;
-  }
-  G4_VCALL<void>(a1, 28, a2, 0);
-  G4_VCALL<void>(a1, 20, a2, v2, v4, 0, 0x40000000);
-  return G4_VCALL<int>(a1, 24, a2, v2);
-}
-
-// Address:   0xc27320 (size: 461 bytes)
-// Symbol:    sub_C27320
-// Demangled: sub_C27320
-// ============================================================================
-int (**sub_C27320(uint32_t *a1))(int)
-{
-  new (a1) HudButtonMappingDriveAlt();
-  return (int (**)(int))(uintptr_t)(&off_206B988);
-}
-// ----------------------------------------------------------------------------
-// Function: sub_C27DD0  (binary VA: 0xc27dd0)
-// Original: sub_C27DD0
-// ----------------------------------------------------------------------------
-int sub_C27DD0(int a1, int a2)
-{
-  // the lift lost track of this frame (locals read as arguments): use the recovered body
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c27dd0)((uint32_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C285A0  (binary VA: 0xc285a0)
-// Original: sub_C285A0
-// ----------------------------------------------------------------------------
-int sub_C285A0(const void *a1_ptr)
-{
-  int a1 = (int)(uintptr_t)a1_ptr;
-  glf::App::Self *Instance;
-  glf::InputManager::Self *v2;
-  int Gamepad;
-  uint32_t *v4;
-  uint8_t *v5;
-  uint32_t *v6;
-  int v7;
-  int v8;
-  unsigned int i;
-  unsigned int v10;
-  unsigned int v11;
-  unsigned int v12;
-  float v13; // xmm1_4
-  float v14; // xmm1_4
-  int v15;
-  unsigned int v16;
-  void *v18;
-  int v19;
-  uint8_t *v20;
-  uint32_t *v21;
-  bool v22;
-  void *v23;
-  void *obj;
-  const char *lpdso_handle;
-  uint8_t *v27;
-  char v28;
-  int InputMgr;
-  alignas(4) uint8_t v30[36];
-  alignas(4) uint8_t v31[36];
-  alignas(4) uint8_t v32[36];
-  alignas(4) uint8_t v33[64];
-
-  Instance = (glf::App::Self *)glf::App::GetInstance((glf::App::Self *)nullptr);
-  InputMgr = glf::App::GetInputMgr(Instance);
-  glf::InputManager::EmulateGamepadWin32(InputMgr, 9);
-  v2 = (glf::InputManager::Self *)glf::App::GetInputMgr((glf::App::Self *)dword_20DDDC0);
-  Gamepad = glf::InputManager::GetGamepad(v2);
-  v4 = (uint32_t *)Gamepad;
-  v28 = 0;
-  if ( Gamepad != 0 )
-    v28 = *(uint8_t *)(Gamepad + 72);
-  if ( *(uint8_t *)(a1 + 4) == 0 && v28 != 0 )
-  {
-    *(uint32_t *)(a1 + 68) = 6000;
-    if ( (uint8_t)sub_629790() != 0 )
-    {
-      v20 = sub_732CE0();
-      v21 = (uint32_t *)sub_733A60(v20, 1);
-      if ( v21 != nullptr && *v21 != 0 )
-      {
-        gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v30, nullptr);
-        v27 = v30;
-        lpdso_handle = "AnalogStick_mc";
-        gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v31, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v21), (char *)"AnalogStick_mc", (gameswf::CharacterHandle::Self *)v30);
-        gameswf::CharacterHandle::setVisible((gameswf::CharacterHandle::Self *)v31, false);
-        gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v31);
-        gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v30);
-      }
-    }
-  }
-  else
-  {
-    v5 = sub_732CE0();
-    v6 = (uint32_t *)sub_733A60(v5, 1);
-    if ( v6 != nullptr && *v6 != 0 )
-    {
-      gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v32, nullptr);
-      v27 = v32;
-      lpdso_handle = "AnalogStick_mc";
-      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v33, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)v6), (char *)"AnalogStick_mc", (gameswf::CharacterHandle::Self *)v32);
-      gameswf::CharacterHandle::setVisible((gameswf::CharacterHandle::Self *)v33, true);
-      gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v33);
-      gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v32);
-    }
-  }
-  if ( *(uint8_t *)(a1 + 4) != 0 && v28 == 0 )
-  {
-    if ( byte_20D54E0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D54E0) != 0 )
-    {
-      sub_51DC30(&unk_20D5500);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D54E0);
-      __cxa_atexit((void (*)(void *))sub_4EEA60, &unk_20D5500, &unk_20D1280);
-    }
-    v18 = nullptr;
-    if ( byte_20D5514 == 0 )
-      v18 = &unk_20D5500;
-    v19 = *(uint32_t *)(a1 + 68) - sub_51DF40(v18);
-    *(uint32_t *)(a1 + 68) = v19;
-    if ( v19 < 0 )
-    {
-      v22 = byte_20D2D50 == 0;
-      *(uint8_t *)(a1 + 4) = 0;
-      if ( v22 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
-      {
-        sub_7D7730(&unk_20D2D60);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
-        __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
-      }
-      v23 = nullptr;
-      if ( byte_20D2D64 == 0 )
-        v23 = &unk_20D2D60;
-      sub_7A9D50(v23, 22);
-    }
-    v28 = *(uint8_t *)(a1 + 4);
-  }
-  else
-  {
-    *(uint8_t *)(a1 + 4) = v28;
-  }
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(v4);
-  if ( v28 != 0 )
-  {
-    v7 = *(uint32_t *)(a1 + 12);
-    if ( v7 != -1 )
-    {
-      v8 = *(uint32_t *)(a1 + 4 * v7 + 16);
-      if ( v8 != 0 )
-        G4_VCALL<void>(v8, 8, v4, lpdso_handle, v27);
-    }
-    for ( i = 0; i != 12; ++i )
-    {
-      if ( *(uint8_t *)(a1 + i + 48) != 0 )
-      {
-        v11 = v4[1];
-        if ( v11 <= i && byte_20D6580 == 0 )
-        {
-          glf::Console::Println(
-            (glf::Console::Self *)"%s(%d): %s - %s",
-            "../../../../../lib/glf/include/glf/input/inputDevice.h",
-            233,
-            "operator[]",
-            "idx >= mNum");
-          byte_20D6580 = 1;
-          v11 = v4[1];
-        }
-        if ( i <= v11 )
-          v11 = i;
-        if ( (uint8_t)glf::SimpleButton::IsDown((glf::SimpleButton::Self *)(v4[2] + 4 * v11)) == 0 )
-          sub_C27DD0(a1, i);
-      }
-      v10 = v4[1];
-      if ( v10 <= i && byte_20D6580 == 0 )
-      {
-        glf::Console::Println(
-          (glf::Console::Self *)"%s(%d): %s - %s",
-          "../../../../../lib/glf/include/glf/input/inputDevice.h",
-          233,
-          "operator[]",
-          "idx >= mNum");
-        byte_20D6580 = 1;
-        v10 = v4[1];
-      }
-      if ( v10 > i )
-        v10 = i;
-      *(uint8_t *)(a1 + i + 48) = glf::SimpleButton::IsDown((glf::SimpleButton::Self *)(v4[2] + 4 * v10));
-    }
-    v12 = v4[3];
-    if ( v12 <= 1 && byte_20DEA34 == 0 )
-    {
-      glf::Console::Println(
-        (glf::Console::Self *)"%s(%d): %s - %s",
-        "../../../../../lib/glf/include/glf/input/inputDevice.h",
-        242,
-        "operator[]",
-        "idx >= mNum");
-      byte_20DEA34 = 1;
-      v12 = v4[3];
-    }
-    v13 = *(float *)(v4[4] + 8 * (v12 != 0));
-    if ( v13 <= 0.5 || *(float *)(a1 + 60) >= 0.5 )
-    {
-      if ( v12 <= 1 && byte_20DEA34 == 0 )
-      {
-        glf::Console::Println(
-          (glf::Console::Self *)"%s(%d): %s - %s",
-          "../../../../../lib/glf/include/glf/input/inputDevice.h",
-          242,
-          "operator[]",
-          "idx >= mNum");
-        v12 = v4[3];
-        byte_20DEA34 = 1;
-        v13 = *(float *)(v4[4] + 8 * (v12 != 0));
-      }
-      if ( v13 >= -0.5 || *(float *)(a1 + 60) <= -0.5 )
-        goto LABEL_41;
-      obj = &loc_6 + 1;
-    }
-    else
-    {
-      obj = &loc_4 + 1;
-    }
-    sub_C27DD0(a1, (int)(uintptr_t)(obj));
-    v12 = v4[3];
-LABEL_41:
-    if ( v12 <= 1 && byte_20DEA34 == 0 )
-    {
-      glf::Console::Println(
-        (glf::Console::Self *)"%s(%d): %s - %s",
-        "../../../../../lib/glf/include/glf/input/inputDevice.h",
-        242,
-        "operator[]",
-        "idx >= mNum");
-      byte_20DEA34 = 1;
-      v12 = v4[3];
-    }
-    v14 = *(float *)(v4[4] + 8 * (v12 != 0) + 4);
-    if ( v14 > 0.5 && *(float *)(a1 + 64) < 0.5 )
-    {
-      sub_C27DD0(a1, 4);
-      v12 = v4[3];
-    }
-    else
-    {
-      if ( v12 <= 1 && byte_20DEA34 == 0 )
-      {
-        glf::Console::Println(
-          (glf::Console::Self *)"%s(%d): %s - %s",
-          "../../../../../lib/glf/include/glf/input/inputDevice.h",
-          242,
-          "operator[]",
-          "idx >= mNum");
-        v12 = v4[3];
-        v15 = v4[4];
-        byte_20DEA34 = 1;
-        v14 = *(float *)(v15 + 8 * (v12 != 0) + 4);
-      }
-      if ( v14 < -0.5 && *(float *)(a1 + 64) > -0.5 )
-      {
-        sub_C27DD0(a1, 6);
-        v12 = v4[3];
-      }
-    }
-    if ( v12 <= 1 && byte_20DEA34 == 0 )
-    {
-      glf::Console::Println(
-        (glf::Console::Self *)"%s(%d): %s - %s",
-        "../../../../../lib/glf/include/glf/input/inputDevice.h",
-        242,
-        "operator[]",
-        "idx >= mNum");
-      byte_20DEA34 = 1;
-      v12 = v4[3];
-    }
-    *(uint32_t *)(a1 + 64) = *(uint32_t *)(v4[4] + 8 * (v12 != 0) + 4);
-    v16 = v4[3];
-    if ( v16 <= 1 && byte_20DEA34 == 0 )
-    {
-      glf::Console::Println(
-        (glf::Console::Self *)"%s(%d): %s - %s",
-        "../../../../../lib/glf/include/glf/input/inputDevice.h",
-        242,
-        "operator[]",
-        "idx >= mNum");
-      byte_20DEA34 = 1;
-      v16 = v4[3];
-    }
-    *(uint32_t *)(a1 + 60) = *(uint32_t *)(v4[4] + 8 * (v16 != 0));
-  }
-  return ((glf::InputManager::EmulateGamepadWin32(InputMgr, 5)), (int)0);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C294C0  (binary VA: 0xc294c0)
-// Original: sub_C294C0
-// ----------------------------------------------------------------------------
-void sub_C294C0(const void *a1_ptr, int a2, float a3)
-{
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int *v3;
-  int *v4;
-  unsigned int v5;
-  int v6;
-  int v7;
-  char v8;
-  uint32_t *v9;
-  uint32_t *v10;
-  int v11;
-  unsigned int v12;
-  int v13;
-  float v14; // xmm0_4
-  int v15;
-  char v16;
-  int *v17;
-  int *v18;
-  int v19;
-  int v20;
-  int v21;
-  char v22;
-  int *v23;
-  int *v24;
-  int v25;
-  void (*v26)(int, uint32_t, uint32_t);
-
-  if ( a2 != 0 )
-  {
-    if ( byte_20D5220 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
-    {
-      sub_976230(&dword_20D5240);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
-      __cxa_atexit((void (*)(void *))sub_992DE0, &dword_20D5240, &unk_20D1280);
-    }
-    v3 = nullptr;
-    if ( byte_20D5248 == 0 )
-      v3 = (int *)(&dword_20D5240);
-    if ( (uint8_t)sub_9767E0(v3) == 0 )
-    {
-      if ( byte_20D5220 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
-      {
-        sub_976230(&dword_20D5240);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
-        __cxa_atexit((void (*)(void *))sub_992DE0, &dword_20D5240, &unk_20D1280);
-      }
-      v4 = nullptr;
-      if ( byte_20D5248 == 0 )
-        v4 = (int *)(&dword_20D5240);
-      if ( (uint8_t)sub_977850(v4) == 0 )
-      {
-        v5 = *(uint32_t *)(a2 + 12);
-        if ( v5 > 1 )
-        {
-          if ( v5 != 2
-            || byte_20DEA35 != 0
-            || (glf::Console::Println(
-                  (glf::Console::Self *)"%s(%d): %s - %s",
-                  "../../../../../lib/glf/include/glf/input/inputDevice.h",
-                  233,
-                  "operator[]",
-                  "idx >= mNum"),
-                v5 = *(uint32_t *)(a2 + 12),
-                byte_20DEA35 = 1,
-                v5 > 1) )
-          {
-            v6 = 16;
-          }
-          else
-          {
-            v6 = 8 * v5;
-          }
-          v7 = *(uint32_t *)(a2 + 16);
-          if ( a3 >= *(float *)(v7 + v6) )
-          {
-            v20 = 16;
-            if ( v5 <= 2 )
-            {
-              if ( byte_20DEA35 == 0 )
-              {
-                glf::Console::Println(
-                  (glf::Console::Self *)"%s(%d): %s - %s",
-                  "../../../../../lib/glf/include/glf/input/inputDevice.h",
-                  233,
-                  "operator[]",
-                  "idx >= mNum");
-                byte_20DEA35 = 1;
-                v5 = *(uint32_t *)(a2 + 12);
-                v7 = *(uint32_t *)(a2 + 16);
-              }
-              v20 = 16;
-              if ( v5 <= 1 )
-                v20 = 8 * v5;
-            }
-            if ( a3 >= *(float *)(v7 + v20 + 4) )
-            {
-              v21 = 16;
-              if ( v5 <= 2 )
-              {
-                if ( byte_20DEA35 == 0 )
-                {
-                  glf::Console::Println(
-                    (glf::Console::Self *)"%s(%d): %s - %s",
-                    "../../../../../lib/glf/include/glf/input/inputDevice.h",
-                    233,
-                    "operator[]",
-                    "idx >= mNum");
-                  byte_20DEA35 = 1;
-                  v5 = *(uint32_t *)(a2 + 12);
-                  v7 = *(uint32_t *)(a2 + 16);
-                }
-                v21 = 16;
-                if ( v5 <= 1 )
-                  v21 = 8 * v5;
-              }
-              if ( (float)-a3 <= *(float *)(v7 + v21) && (float)-a3 <= *(float *)(sub_C2AB10(a2 + 12, 2) + 4) )
-              {
-                if ( *(uint8_t *)(a1 + 46) != 0 )
-                {
-                  if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-                  {
-                    sub_82DAB0(&dword_20D49A0);
-                    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-                    __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-                  }
-                  v22 = byte_20D49A8;
-                  v23 = nullptr;
-                  if ( byte_20D49A8 == 0 )
-                    v23 = (int *)(&dword_20D49A0);
-                  if ( v23[10] != 0 )
-                  {
-                    if ( byte_20D4980 == 0 )
-                    {
-                      if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-                      {
-                        sub_82DAB0(&dword_20D49A0);
-                        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-                        __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-                      }
-                      v22 = byte_20D49A8;
-                    }
-                    v24 = nullptr;
-                    if ( v22 == 0 )
-                      v24 = (int *)(&dword_20D49A0);
-                    v25 = v24[10];
-                    *(uint32_t *)(v25 + 144) = 0;
-                    *(uint8_t *)(*(uint32_t *)(v25 + 140) + 1) = 0;
-                  }
-                  *(uint8_t *)(a1 + 46) = 0;
-                }
-                return;
-              }
-            }
-          }
-          if ( byte_20D4E40 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
-          {
-            sub_9C9CC0(&unk_20D4E60);
-            _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
-            __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
-          }
-          v8 = byte_20D4E64;
-          v9 = nullptr;
-          if ( byte_20D4E64 == 0 )
-            v9 = (uint32_t *)(&unk_20D4E60);
-          if ( v9[5] == 0 )
-          {
-LABEL_39:
-            if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-            {
-              sub_82DAB0(&dword_20D49A0);
-              _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-              __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-            }
-            v16 = byte_20D49A8;
-            v17 = nullptr;
-            if ( byte_20D49A8 == 0 )
-              v17 = (int *)(&dword_20D49A0);
-            if ( v17[10] != 0 )
-            {
-              if ( byte_20D4980 == 0 )
-              {
-                if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-                {
-                  sub_82DAB0(&dword_20D49A0);
-                  _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-                  __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-                }
-                v16 = byte_20D49A8;
-              }
-              v18 = nullptr;
-              if ( v16 == 0 )
-                v18 = (int *)(&dword_20D49A0);
-              v19 = v18[10];
-              *(uint32_t *)(v19 + 144) = 0;
-              *(uint8_t *)(*(uint32_t *)(v19 + 140) + 1) = 1;
-            }
-            *(uint8_t *)(a1 + 46) = 1;
-            return;
-          }
-          if ( byte_20D4E40 == 0 )
-          {
-            if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
-            {
-              sub_9C9CC0(&unk_20D4E60);
-              _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
-              __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
-            }
-            v8 = byte_20D4E64;
-          }
-          v10 = nullptr;
-          if ( v8 == 0 )
-            v10 = (uint32_t *)(&unk_20D4E60);
-          v11 = v10[5];
-          v26 = *(void (**)(int, uint32_t, uint32_t))(*(uint32_t *)v11 + 40);
-          v12 = *(uint32_t *)(a2 + 12);
-          if ( v12 > 2 )
-            goto LABEL_37;
-          if ( byte_20DEA35 == 0 )
-          {
-            glf::Console::Println(
-              (glf::Console::Self *)"%s(%d): %s - %s",
-              "../../../../../lib/glf/include/glf/input/inputDevice.h",
-              233,
-              "operator[]",
-              "idx >= mNum");
-            byte_20DEA35 = 1;
-            v12 = *(uint32_t *)(a2 + 12);
-          }
-          if ( v12 > 1 )
-          {
-LABEL_37:
-            v13 = *(uint32_t *)(a2 + 16);
-            v15 = 16;
-            v14 = (float)-*(float *)(v13 + 20) * 10.0;
-            if ( v12 != 2 )
-            {
-LABEL_38:
-              v26(v11, COERCE_INT((float)(10.0 * *(float *)(v13 + v15))), LODWORD(v14));
-              goto LABEL_39;
-            }
-          }
-          else
-          {
-            v13 = *(uint32_t *)(a2 + 16);
-            v14 = (float)-*(float *)(v13 + 8 * v12 + 4) * 10.0;
-          }
-          if ( byte_20DEA35 == 0 )
-          {
-            glf::Console::Println(
-              (glf::Console::Self *)"%s(%d): %s - %s",
-              "../../../../../lib/glf/include/glf/input/inputDevice.h",
-              233,
-              "operator[]",
-              "idx >= mNum");
-            byte_20DEA35 = 1;
-            v12 = *(uint32_t *)(a2 + 12);
-            v13 = *(uint32_t *)(a2 + 16);
-          }
-          v15 = 16;
-          if ( v12 <= 1 )
-            v15 = 8 * v12;
-          goto LABEL_38;
-        }
-      }
-    }
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C29C40  (binary VA: 0xc29c40)
-// Original: sub_C29C40
-// ----------------------------------------------------------------------------
-char sub_C29C40(const void *a1_ptr, int a2, char a3)
-{
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int v3;
-  int *v4;
-  int *v5;
-  unsigned int v6;
-  int v7;
-  int *v8;
-  unsigned int v9;
-  int v10;
-  unsigned int v11;
-  int v12;
-  glf::SimpleButton::Self *v13;
-  int *v14;
-  int *v15;
-  uint32_t v17[4];
-  uint32_t v18[4];
-  uint32_t v19[4];
-
-  v3 = sub_8F0680();
-  if ( v3 != 0 )
-  {
-    if ( byte_20D5220 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
-    {
-      sub_976230((int)(uintptr_t)(&dword_20D5240));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
-      __cxa_atexit((void (*)(void *))sub_992DE0, &dword_20D5240, &unk_20D1280);
-    }
-    v4 = nullptr;
-    if ( byte_20D5248 == 0 )
-      v4 = (int *)(&dword_20D5240);
-    v3 = sub_9767E0((int)(uintptr_t)(v4));
-    if ( (uint8_t)v3 == 0 )
-    {
-      if ( byte_20D5220 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
-      {
-        sub_976230((int)(uintptr_t)(&dword_20D5240));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
-        __cxa_atexit((void (*)(void *))sub_992DE0, &dword_20D5240, &unk_20D1280);
-      }
-      v5 = nullptr;
-      if ( byte_20D5248 == 0 )
-        v5 = (int *)(&dword_20D5240);
-      v3 = sub_977850((int)(uintptr_t)(v5));
-      if ( (uint8_t)v3 == 0 && *(uint8_t *)(a1 + 47) != 0 )
-      {
-        v6 = *(uint32_t *)(a2 + 4);
-        v7 = 28;
-        if ( v6 <= 7 )
-        {
-          if ( byte_20D6580 == 0 )
-          {
-            glf::Console::Println(
-              (glf::Console::Self *)"%s(%d): %s - %s",
-              "../../../../../lib/glf/include/glf/input/inputDevice.h",
-              233,
-              "operator[]",
-              "idx >= mNum");
-            byte_20D6580 = 1;
-            v6 = *(uint32_t *)(a2 + 4);
-          }
-          v7 = 28;
-          if ( v6 <= 6 )
-            v7 = 4 * v6;
-        }
-        v3 = glf::SimpleButton::IsUp((glf::SimpleButton::Self *)(*(uint32_t *)(a2 + 8) + v7));
-        if ( (uint8_t)v3 == 0 )
-          goto LABEL_21;
-        v9 = *(uint32_t *)(a2 + 4);
-        v10 = 20;
-        if ( v9 <= 5 )
-        {
-          if ( byte_20D6580 == 0 )
-          {
-            glf::Console::Println(
-              (glf::Console::Self *)"%s(%d): %s - %s",
-              "../../../../../lib/glf/include/glf/input/inputDevice.h",
-              233,
-              "operator[]",
-              "idx >= mNum");
-            byte_20D6580 = 1;
-            v9 = *(uint32_t *)(a2 + 4);
-          }
-          v10 = 20;
-          if ( v9 <= 4 )
-            v10 = 4 * v9;
-        }
-        v3 = glf::SimpleButton::IsUp((glf::SimpleButton::Self *)(*(uint32_t *)(a2 + 8) + v10));
-        if ( (uint8_t)v3 == 0 )
-          goto LABEL_21;
-        v11 = *(uint32_t *)(a2 + 4);
-        v12 = 16;
-        if ( v11 <= 4 )
-        {
-          if ( byte_20D6580 == 0 )
-          {
-            glf::Console::Println(
-              (glf::Console::Self *)"%s(%d): %s - %s",
-              "../../../../../lib/glf/include/glf/input/inputDevice.h",
-              233,
-              "operator[]",
-              "idx >= mNum");
-            byte_20D6580 = 1;
-            v11 = *(uint32_t *)(a2 + 4);
-          }
-          v12 = 16;
-          if ( v11 <= 3 )
-            v12 = 4 * v11;
-        }
-        v3 = glf::SimpleButton::IsUp((glf::SimpleButton::Self *)(*(uint32_t *)(a2 + 8) + v12));
-        if ( (uint8_t)v3 != 0
-          && (v13 = (glf::SimpleButton::Self *)sub_7EAAC0((unsigned int *)(a2 + 4), 6u),
-              LOBYTE(v3) = glf::SimpleButton::IsUp(v13),
-              (uint8_t)v3 != 0) )
-        {
-          *(uint8_t *)(a1 + 47) = 0;
-          if ( a3 != 0 )
-          {
-            v19[1] = 10;
-            v19[0] = (uint32_t)(uintptr_t)(&off_205B668);
-            LOBYTE(v19[2]) = 0;
-            v19[3] = 0;
-            if ( byte_20D5480 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-            {
-              sub_A6BF60((int)(uintptr_t)(&dword_20D54A0));
-              _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-              __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-            }
-            v14 = nullptr;
-            if ( byte_20D54A8 == 0 )
-              v14 = (int *)(&dword_20D54A0);
-            v3 = sub_A736A0(v14, (int)(uintptr_t)(v19));
-          }
-          else
-          {
-            v17[1] = 8;
-            v17[0] = (uint32_t)(uintptr_t)(&off_205C558);
-            v17[2] = 0;
-            v17[3] = 0;
-            if ( byte_20D5480 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-            {
-              sub_A6BF60((int)(uintptr_t)(&dword_20D54A0));
-              _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-              __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-            }
-            v15 = nullptr;
-            if ( byte_20D54A8 == 0 )
-              v15 = (int *)(&dword_20D54A0);
-            v3 = sub_A736A0(v15, (int)(uintptr_t)(v17));
-          }
-        }
-        else
-        {
-LABEL_21:
-          if ( *(uint8_t *)(a1 + 47) != 0 && a3 != 0 )
-          {
-            v18[1] = 9;
-            v18[0] = (uint32_t)(uintptr_t)(&off_205B680);
-            LOBYTE(v18[2]) = 0;
-            v18[3] = 0;
-            if ( byte_20D5480 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-            {
-              sub_A6BF60((int)(uintptr_t)(&dword_20D54A0));
-              _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-              __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-            }
-            v8 = nullptr;
-            if ( byte_20D54A8 == 0 )
-              v8 = (int *)(&dword_20D54A0);
-            v3 = sub_A736A0(v8, (int)(uintptr_t)(v18));
-          }
-        }
-      }
-    }
-  }
-  return v3;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C2AB10  (binary VA: 0xc2ab10)
-// Original: sub_C2AB10
-// ----------------------------------------------------------------------------
-int sub_C2AB10(unsigned int *a1, unsigned int a2)
-{
-  unsigned int v2;
-
-  v2 = *a1;
-  if ( *a1 <= a2 && byte_20DEA35 == 0 )
-  {
-    glf::Console::Println(
-      (glf::Console::Self *)"%s(%d): %s - %s",
-      "../../../../../lib/glf/include/glf/input/inputDevice.h",
-      233,
-      "operator[]",
-      "idx >= mNum");
-    byte_20DEA35 = 1;
-    v2 = *a1;
-  }
-  if ( v2 > a2 )
-    v2 = a2;
-  return a1[1] + 8 * v2;
-}
-
-
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
 #include "Core/Utils/G4VtableBind.h"

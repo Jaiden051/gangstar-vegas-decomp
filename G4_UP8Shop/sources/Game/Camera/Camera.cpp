@@ -290,22 +290,6 @@ void Camera::clean()
 }
 
 
-// ============================================================================
-// Moved verbatim from Game/Menu/TU22..TU38 (Stage 1 Wave 2B Move)
-// ============================================================================
-
-// ----------------------------------------------------------------------------
-// Function: sub_BFEE60  (binary VA: 0xbfee60)
-// Original: Camera::LookAt::getPosition() const
-// ----------------------------------------------------------------------------
-float * sub_BFEE60(float *a1, float *a2)
-{
-  G4Vec3f v = reinterpret_cast<const Camera::LookAt *>(a2)->getPosition();
-  std::memcpy(a1, &v, sizeof(v));
-  return a1;
-}
-
-
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
 #include "Core/Utils/G4VtableBind.h"
 G4_BIND_VTABLE(off_2066968, _ZTV6Camera, 8); // [ZTV] 0x2066968

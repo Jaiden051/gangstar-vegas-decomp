@@ -1,18 +1,27 @@
 #include "Core/Utils/DecompTypes.h"
-#include <new>
-#include <new>
 #include "Game/IO/DataStream.h"
 
 #include <cstring>
-
-// Recovered libstdc++ COW std::string readers (sources/Recovered/recovered_flagged.c)
-extern "C" int32_t g4r_c21700(void *g4p_a1, void *g4p_a2);
-extern "C" uint32_t g4r_c217e0(void *g4p_a1, void *g4p_a2);
+#include <new>
 
 namespace {
 inline uint16_t Swap16(uint16_t v)
 {
     return static_cast<uint16_t>((v << 8) | (v >> 8));
+}
+
+// Prepares a GNU libstdc++ COW std::string buffer for direct in-place writes.
+char *ResizeAndUnshareCowString(void *outStdString, size_t length)
+{
+    auto **cowStr = static_cast<size_t **>(outStdString);
+    sub_1939D80(cowStr, length, '\0');
+
+    // GNU libstdc++ COW _Rep::_M_refcount sits at data - 4; non-negative means sharable/unleaked.
+    auto *refCountPtr = reinterpret_cast<int32_t *>(*cowStr) - 1;
+    if (*refCountPtr >= 0)
+        sub_19397C0(reinterpret_cast<const void **>(outStdString));
+
+    return reinterpret_cast<char *>(*cowStr);
 }
 } // namespace
 
@@ -176,13 +185,31 @@ char *DataStream::ReadString(char *outBuf, int /*maxLen*/)
 // Binary VA: 0xc21700
 int DataStream::ReadStringShortSize(void *outStdString)
 {
-    return static_cast<int>(g4r_c21700(this, outStdString));
+    uint16_t length16 = 0;
+    Read(&length16, 2);
+    if (m_swapEndian)
+        length16 = Swap16(length16);
+
+    const uint32_t length = length16;
+    char *dest = ResizeAndUnshareCowString(outStdString, length);
+    const int bytesRead = Read(dest, static_cast<int>(length));
+    const int matched = (bytesRead == static_cast<int>(length)) ? 1 : 0;
+    m_stream->Read(); // Discard trailing NUL terminator in stream.
+    return matched;
 }
 
 // Binary VA: 0xc217e0
 size_t DataStream::ReadString(void *outStdString)
 {
-    return static_cast<size_t>(g4r_c217e0(this, outStdString));
+    uint32_t length = 0;
+    Read(&length, 4);
+    if (m_swapEndian)
+        length = __builtin_bswap32(length);
+    if (length == 0)
+        return 0;
+
+    char *dest = ResizeAndUnshareCowString(outStdString, length);
+    return static_cast<size_t>(Read(dest, static_cast<int>(length)));
 }
 
 // Binary VA: 0xc218b0
@@ -266,16 +293,17 @@ int DataStream::Peek4()
 
 
 // ============================================================================
-// Moved verbatim from Game/Menu/TU22..TU38 (Stage 1 Wave 2B Move)
+// Stage 1 temporary ABI bridge for unmigrated TU08, OnlineClanAndVip & sources/Recovered/*.c callers
 // ============================================================================
 
-// Function: sub_C21360  (binary VA: 0xc21360) -> DataStream::DataStream(Stream&, endian)
-int sub_C21360(int a1, int a2, int a3)
+// Binary VA: 0xc21360
+// Stage 1 temporary ABI bridge for unmigrated TU08, OnlineClanAndVip & sources/Recovered/*.c callers (remove once migrated).
+int sub_C21360(int self, int stream, int endianMode)
 {
-  DataStream *ds = new (reinterpret_cast<void *>(a1)) DataStream(
-      *reinterpret_cast<Stream *>(a2),
-      static_cast<DataStream::endian>(a3));
-  return ds->IsOpen() ? 1 : 0;
+    DataStream *ds = new (reinterpret_cast<void *>(static_cast<uintptr_t>(self))) DataStream(
+        *reinterpret_cast<Stream *>(static_cast<uintptr_t>(stream)),
+        static_cast<DataStream::endian>(endianMode));
+    return ds->IsOpen() ? 1 : 0;
 }
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
