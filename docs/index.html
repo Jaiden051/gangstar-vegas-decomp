@@ -38,8 +38,8 @@
   .stat .l { color: var(--dim); font-size: .82rem; margin-top: 4px; text-transform: uppercase; letter-spacing: .5px; }
   .stat .sl { color: #8c8c99; font-size: .78rem; margin-top: 3px; font-variant-numeric: tabular-nums; }
 
-  /* Roadmap Phases 1-4 Metro Strip */
-  .roadmap { grid-template-columns: repeat(4, 1fr); }
+  /* Roadmap Phases 1-6 Metro Strip */
+  .roadmap { grid-template-columns: repeat(3, 1fr); }
   @media (max-width: 980px) { .roadmap { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 560px) { .roadmap { grid-template-columns: 1fr; } }
   .rm { border-top: 4px solid var(--grey); display: flex; flex-direction: column; justify-content: space-between; min-height: 184px; }
@@ -59,6 +59,17 @@
   .rm.done .bar > i { background: var(--green); }
   .rm.progress .bar > i { background: var(--orange); }
   .rm.next .bar > i { background: var(--teal); }
+
+  /* Phase 5 (Stage 1) & Phase 6 (Stage 2) Breakdown */
+  .stage-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+  @media (max-width: 760px) { .stage-grid { grid-template-columns: 1fr; } }
+  .stage-meta { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+  .wave-bar { display: inline-flex; align-items: center; gap: 8px; min-width: 112px; justify-content: flex-end; }
+  .wave-bar .bar { width: 68px; margin: 0; }
+  .wave-bar .bar > i.done { background: var(--green); }
+  .wave-bar .bar > i.progress { background: var(--orange); }
+  .wave-bar .bar > i.next { background: var(--teal); }
+  .wave-bar .bar > i.todo { background: var(--grey); }
 
   /* Overall segmented bar */
   .summarybar { display: flex; height: 14px; margin: 10px 0 8px; gap: 2px; }
@@ -187,8 +198,15 @@
   <div class="hero"><div class="phase" id="phase"></div><div class="summary" id="summary"></div></div>
   <div class="grid stats" id="stats"></div>
 
-  <h2>Roadmap (Phases 1–4)</h2>
+  <h2>Roadmap (Phases 1–6)</h2>
   <div class="grid roadmap" id="roadmap"></div>
+
+  <h2>Phase 5 (Stage 1: Make It Readable) &amp; Phase 6 (Stage 2: 2.8.0j)</h2>
+  <div class="legend" id="stagesNote"></div>
+  <div class="summarybar" id="stage1bar"></div>
+  <div class="table-wrap" id="stage1table"></div>
+  <h3 style="margin-top:22px">Phase 6 &mdash; Stage 2: Upgrade to v2.8.0j (Planned on branch <code>2.8.0j</code>)</h3>
+  <div class="grid stage-grid" id="stage2steps"></div>
 
   <h2>Overall milestone progress</h2>
   <div class="summarybar" id="summarybar"></div>
@@ -279,7 +297,7 @@
       (sub ? '<div class="sl">' + esc(sub) + '</div>' : '') + '</div>';
   }).join("");
 
-  // Roadmap Phases 1-4 Metro Strip
+  // Roadmap Phases 1-6 Metro Strip
   $("roadmap").innerHTML = (S.roadmap || []).map(function (r) {
     var st = r.status || "todo";
     var pct = typeof r.percent === "number" ? r.percent : (st === "done" ? 100 : 0);
@@ -292,6 +310,49 @@
         '<div class="desc">' + esc(r.summary) + '</div>' +
       '</div>' +
       '<div class="donewhen"><strong>Done when:</strong> ' + esc(r.doneWhen) + '</div>' +
+    '</div>';
+  }).join("");
+
+  // Phase 5 (Stage 1) Wave Breakdown & Phase 6 (Stage 2) Step Breakdown
+  var s1Waves = S.stage1Waves || [];
+  $("stagesNote").textContent = S.stage1Note || "";
+  if (s1Waves.length) {
+    var s1Counts = { done: 0, progress: 0, next: 0, blocked: 0, todo: 0 };
+    s1Waves.forEach(function (w) {
+      var st = w.status || "todo";
+      s1Counts[st] = (s1Counts[st] || 0) + 1;
+    });
+    $("stage1bar").innerHTML = ["done", "progress", "next", "blocked", "todo"].map(function (k) {
+      return s1Counts[k] ? '<span style="flex:' + s1Counts[k] + ';background:' + COLOR[k] + '" title="' + LABEL[k] + ': ' + s1Counts[k] + '"></span>' : "";
+    }).join("");
+    $("stage1table").innerHTML =
+      '<table><thead><tr>' +
+        '<th class="left">Wave</th>' +
+        '<th class="left">Status</th>' +
+        '<th>Progress</th>' +
+        '<th>g4r_*</th>' +
+        '<th class="left">Scope &amp; Verified Results</th>' +
+      '</tr></thead><tbody>' +
+      s1Waves.map(function (w) {
+        var st = w.status || "todo";
+        var pct = typeof w.percent === "number" ? w.percent : (st === "done" ? 100 : 0);
+        return '<tr>' +
+          '<td class="left"><strong>' + esc(w.wave) + '</strong></td>' +
+          '<td class="left"><span class="badge ' + esc(st) + '">' + esc(LABEL[st] || st) + '</span></td>' +
+          '<td><div class="wave-bar"><span>' + pct + '%</span><div class="bar"><i class="' + esc(st) + '" style="width:' + pct + '%"></i></div></div></td>' +
+          '<td>' + esc(w.g4r || "—") + '</td>' +
+          '<td class="left dim-text">' + esc(w.scope || "") + '</td>' +
+        '</tr>';
+      }).join("") +
+      '</tbody></table>';
+  }
+  var s2Steps = S.stage2Steps || [];
+  $("stage2steps").innerHTML = s2Steps.map(function (step) {
+    var st = step.status || "todo";
+    return '<div class="tile ms ' + esc(st) + '">' +
+      '<div class="top"><span class="name">' + esc(step.step + " — " + step.name) + '</span>' +
+      '<span class="badge ' + esc(st) + '">' + esc(LABEL[st] || st) + '</span></div>' +
+      '<div class="note">' + esc(step.note || "") + '</div>' +
     '</div>';
   }).join("");
 
