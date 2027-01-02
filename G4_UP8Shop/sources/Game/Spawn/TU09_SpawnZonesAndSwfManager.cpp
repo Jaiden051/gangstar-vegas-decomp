@@ -32838,7 +32838,7 @@ void sub_772FA0(int a1)
   struct alignas(4) { uint8_t tag[4]; uint8_t payload[8]; } av134;
   struct alignas(4) { void *v136[2]; int v137; int v138; int v139; unsigned int v140; uint32_t *v141; uint32_t *v142; uint32_t *v143; uint32_t *v144; } dq136;
   struct alignas(4) { void *v145[2]; int v146; int v147; int v148; unsigned int v149; uint32_t *v150; uint32_t *v151; uint32_t *v152; uint32_t *v153; } dq145;
-  struct alignas(4) { uint8_t v154[40]; int v155; } s154;
+  struct alignas(4) { uint8_t v154[40]; int v155; uint8_t _pad_tail[56]; } s154;
   struct alignas(4) { int v156; int v157; int v158; } vec156;
   struct alignas(4) { uint8_t head[24]; char v159[92]; char v160[8]; int v161; uint8_t pad1[4]; void *v162; uint8_t pad2[8]; int v163; uint8_t tail[24]; } elem156;
 
