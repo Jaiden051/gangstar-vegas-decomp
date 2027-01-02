@@ -16,14 +16,14 @@
 window.STATUS = {
   title: "Gangstar Vegas Decomp",
   subtitle: "Decompiled libGangstar4.so (v1.8.2f) running natively on Android (armeabi-v7a)",
-  updated: "2026-12-31",
+  updated: "2027-01-02",
   device: "Sony Xperia 1 III (Android 17)",
   repo: "https://github.com/Jaiden051/gangstar-vegas-decomp",
 
   // One-line headline shown in the big Metro tile at the top.
   headline: {
-    phase: "Phase 4 In Progress (90%) — SMASHED PAST 5,000 CORE _g4_sf[] UNWRAPPED & UNDER 2,350 (2,345 left, 5,025 core + 76 JNI unwrapped = -68.2%), 646 Hardware Tests & 67 G4_PTR32 (-97.3%!)",
-    summary: "Phase 4A is 100% done (0 / 1,411 zero-fill shims, 24 real bugs fixed). Phase 4B SMASHED PAST 5,000 CORE _g4_sf[] FRAMES UNWRAPPED & UNDER 2,350 REMAINING (5,025 core + 76 JNI unwrapped: 7,370 -> 2,345 core, -68.2% via 3,600+ x86-verified callee rules, automated x86-ELF v1–v7, CFG-sound leaf/non-escaping/regparm/1-hop interprocedural x86 bounds extractors, and Engine v8/U15–U18 typed G4_VCALL, G4_MEM_CALL, strcpy-literal & indirect fnptr recognition — Waves CS–DT unwrapped 492 more frames across 145 files!). Phase 4C achieved 100% extinction of g4_ptr32()/g4_u32()/g4_ptr32_i32() across ALL 43 helpers repo-wide AND smashed G4_PTR32 to 67 remaining (2,444 -> 67, -97.3% cleared, only 2 left in all of lib/!). Live Gameplay Phone Tests 556–646 verified on Sony Xperia 1 III (33.29 MiB stripped)."
+    phase: "Phase 4 In Progress (91%) — 10 Middleware Libraries @ 0 _g4_sf[] (2,075 Core Left, -71.8%!), Priority 1 ABI/Split-Struct Audits Closed (0 Live Bugs), 649 Hardware Tests",
+    summary: "Phase 4A & Priority 1 ABI sweeps are 100% done (0 / 1,428 zero-fill shims incl. 17 nested-template shims, 5 dangerous DecompTypes.h bit-pun overloads deleted, 0 live split-struct bugs, 0 live dropped-movlps SSE bugs, 0 live merged-64bit ABI bugs). Phase 4B cleared 10 entire middleware libraries to 0 _g4_sf[] frames (savemanager, tinyxml, oi, jsoncpp, grapher, sociallib, vox, glf, Glotv3, ChatLibv2 — 5,295 core + 76 JNI unwrapped: 7,370 -> 2,075 core, -71.8%). Live Gameplay Phone Tests 647–649 (p4_orch_b1b..b3) verified on Sony Xperia 1 III (33.26 MiB stripped, 0 crashes, 0 unmapped, active audio, fresh profile0.gs4 save)."
   },
 
   // Quick-fact Metro tiles under the headline.
@@ -32,11 +32,11 @@ window.STATUS = {
     { label: "Translation units",   value: "1,748",         sub: "1,769 incl. JNI & generator", statKey: "coreTranslationUnits" },
     { label: "Phase 2 classes",     value: "3,103 / 3,103", sub: "100.0% · 103 slices" },
     { label: "x86 data images",     value: "0 B",           sub: "rodata + rwdata retired" },
-    { label: "Zero-fill shims",     value: "0 / 1,411",     sub: "100% cleared · 24 bugs fixed" },
-    { label: "Hardware tests",      value: "646",           sub: "Sony Xperia 1 III (live 3D)" },
-    { label: "Crashes / unmapped",  value: "0 / 0",         sub: "Live Gameplay Test 646 PASS" },
-    { label: "Git commits",         value: "835",           sub: "live from git history",       statKey: "totalCommits" },
-    { label: "Target ABI",          value: "armeabi-v7a",   sub: "33.29 MiB stripped · 16 KB" }
+    { label: "Zero-fill shims",     value: "0 / 1,428",     sub: "100% cleared · balanced scan" },
+    { label: "Hardware tests",      value: "649",           sub: "Sony Xperia 1 III (live 3D)" },
+    { label: "Crashes / unmapped",  value: "0 / 0",         sub: "Live Gameplay Test 649 PASS" },
+    { label: "Git commits",         value: "850",           sub: "live from git history",       statKey: "totalCommits" },
+    { label: "Target ABI",          value: "armeabi-v7a",   sub: "33.26 MiB stripped · 16 KB" }
   ],
 
   // 4-phase Roadmap strip (Phases 1-4).
@@ -69,8 +69,8 @@ window.STATUS = {
       phase: "Phase 4",
       name: "Clean C++",
       status: "progress",
-      percent: 90,
-      summary: "Phase 4A 100% done (0 / 1,411 zero-fill shims, 24 real bugs + 80-site opNewArray misroute fixed), Phase 4B SMASHED PAST 5,000 CORE _g4_sf[] UNWRAPPED & UNDER 2,350 REMAINING (5,025 core + 76 JNI unwrapped: 7,370 -> 2,345 core, -68.2% via 3,600+ x86-verified callee rules + automated x86-ELF v1–v7, STL Rb_tree/vector/list, and CFG-sound leaf/non-escaping/regparm/1-hop x86 extractors + Engine v8/U15–U18 typed G4_VCALL, G4_MEM_CALL, strcpy-literal & indirect fnptr recognition), Phase 4C shrank GlobalSymbols.h -73.8% (60,157 -> 15,732), DecompForwardDecls.h (48,328 -> 45,810), *LegacyDecls.h (24,394 -> 22,452), DecompStaticVars.cpp -50.9% (926 -> 455), achieved 100% EXTINCTION of g4_ptr32() (1,954 -> 0), g4_u32() (3,290 -> 0) and g4_ptr32_i32() (0 left) across ALL 43 helpers repo-wide, and burned down 2,377 G4_PTR32 markers (2,444 -> 67, -97.3%, only 2 left in all of lib/!). Live Gameplay Phone Test 646 PASS.",
+      percent: 91,
+      summary: "Phase 4A & Priority 1 ABI sweeps 100% done (0 / 1,428 zero-fill shims incl. 17 nested-template shims, 5 dangerous DecompTypes.h bit-pun overloads deleted, 0 live split-struct/movlps/merged-64bit ABI bugs). Phase 4B cleared 10 entire middleware libraries to 0 _g4_sf[] (savemanager, tinyxml, oi, jsoncpp, grapher, sociallib, vox, glf, Glotv3, ChatLibv2 — 5,295 core + 76 JNI unwrapped: 7,370 -> 2,075 core, -71.8%). Phase 4C shrank GlobalSymbols.h -73.8% (15,732), DecompForwardDecls.h (45,804), *LegacyDecls.h (22,428), DecompStaticVars.cpp (455), and reduced G4_PTR32 to 70 (-97.1%). Live Gameplay Phone Test 649 PASS (33.26 MiB stripped).",
       doneWhen: "Code reads as normal C++ with zero 32-bit layout assumptions"
     }
   ],
@@ -124,10 +124,10 @@ window.STATUS = {
 
   // Current focus / next steps (rendered as clean non-red Metro tiles).
   nextSteps: [
-    { tag: "Phase 4B",   text: "Continue burning down emulated _g4_sf[] stack frames (2,837 core left — under 2,850!; 4,533 core + 76 JNI unwrapped = -61.5% via 3,450+ x86-verified callee rules + CFG-sound leaf/non-escaping/1-hop x86 extractors + Engine v8/U15/U16 typed G4_VCALLs)." },
-    { tag: "Phase 4C",   text: "Wrap up remaining 67 G4_PTR32 markers (2,377 cleared = -97.3%; 0 g4_ptr32(), 0 g4_u32(), 0 g4_ptr32_i32() left repo-wide!), and continue shrinking DecompForwardDecls.h (45,810 lines) & *LegacyDecls.h (22,452 lines)." },
-    { tag: "Cleanup",    text: "Remove retired Phase 3 legacy source/table files (currently excluded in CMakeLists.txt pending user sign-off)." },
-    { tag: "Minor note", text: "The 3D GANGSTAR VEGAS aerial title logo renders vertically flipped on androidultra (original x86 Gameloft device-family check in sub_64D8C0)." }
+    { tag: "Phase 4C/5", text: "Apply T37 G4_PTR32 shared-header lockstep (70 left) and T38/T39/T40 g4_arg_cast cleanup (pruning verified-dead wrappers + eliminating 20,142 const_cast_ptr casts)." },
+    { tag: "Phase 4B",   text: "Continue clearing remaining libraries & Game TUs of _g4_sf[] frames (2,075 core left; 10 entire libraries already @ 0: savemanager, tinyxml, oi, jsoncpp, grapher, sociallib, vox, glf, Glotv3, ChatLibv2)." },
+    { tag: "Stage 1",    text: "After Phase 4 finishes: write docs/STYLE.md & docs/names.csv, clean gameplay naming/methods/TU splits on main, verify on phone, and tag v1.8.2f-readable." },
+    { tag: "Stage 2",    text: "After v1.8.2f-readable is tagged: cut branch 2.8.0j, map all v2.8.0j x86 functions, and upgrade engine, gameplay, UI, JNI, and shaders." }
   ],
 
   // Real crashes or active blockers (rendered in red; leave empty when nothing is blocking).
@@ -135,6 +135,7 @@ window.STATUS = {
 
   // Newest entries first.
   log: [
+    { date: "2027-01-02", text: "MILESTONE — 10 MIDDLEWARE LIBRARIES @ 0 _g4_sf[] (2,075 CORE LEFT, -71.8%!) + ALL PRIORITY 1 ABI / SPLIT-STRUCT / HIDDEN ZERO-FILL AUDITS CLOSED (23330b1a..031c3005, Phone Tests 647–649 PASS) — Live Gameplay Phone Tests 647 (p4_orch_b1b), 648 (p4_orch_b2), and 649 (p4_orch_b3, save mode) ALL PASS on Sony Xperia 1 III (0 crashes, 0 unmapped, active OpenSL ES audio, fresh profile0.gs4 persisted, stripped libGangstar4.so down to 34,878,416 B / 33.26 MiB [-29.2 KB]): (1) Build 1 (23330b1a..59a767fb): unwrapped all 270 _g4_sf[] frames across 10 entire libraries (savemanager, tinyxml, oi, jsoncpp, grapher, sociallib, vox, glf, Glotv3, ChatLibv2 -> all @ 0!), fixed 7 Wave DO/DR/DT split-struct + BlendColor + 6 vtable+12 bugs + Glotv3/ChatLibv2 alignment & NULL-deref bugs, and cleared 9 G4_PTR32 markers. (2) Build 2 (0c48aec0, 793374b3): fixed all 17 remaining Phase 4B split-struct bugs across 11 files (Glitch Collada/Video, Havok edgeOnPlane 64B det[8], HarfBuzz skipping_forward_iterator_t, TU10, IAP, OpenSSL ASN1_const_CTX, Gaia GLUID, glwebtools); repo-wide sweep confirmed 0 new split-struct bugs across all 3,510 files. (3) Build 3 (d3530c83, 031c3005): fixed g4r_1aa11e0 1-arg _mm_loadh_ps cleanup trap + all Priority 1 ABI/narrowing bugs from T06/T06B (Gaia strptime/gmtimeMx, Vox 64-bit Serialize, Havok 14 warpTime + 2 pickObject + queryObb + hkRotationd::setAxisAngle, Glitch ISkinnedMesh::releaseProcessBuffer + live recovered_havok.c G4C_d04910, glwebtools Console::_Print, OpenSSL 5 SMIME/ASN1/PEM 32-bit flags, sub_6E6AB0, sub_7CD0C0, 8 float/double bit-pun sites), removed 17 hidden nested-template zero-fill shims + 5 dangerous DecompTypes.h bit-pun overloads + 6 dead AbiThunks.cpp warpTime thunks, and upgraded tools/status_stats.py to an O(n) balanced-angle-bracket scanner (0 zero-fill shims, 0 live merged-64bit ABI bugs repo-wide!)." },
     { date: "2026-12-31", text: "MILESTONE — SMASHED PAST 5,000 CORE _g4_sf[] UNWRAPPED & UNDER 2,350 (2,345 CORE LEFT, 5,025 CORE + 76 JNI UNWRAPPED = -68.2%!) & PHASE 4 WAVES DP–DT (e7dda59d..8ad2af72 — 45 MORE _g4_sf[] UNWRAPPED, -2.7 KB STRIPPED .so!) — Live Gameplay Phone Tests 640–646 verified on Sony Xperia 1 III (0 crashes, 0 unmapped on final Test 646, stripped libGangstar4.so down to 34,907,584 B / 33.29 MiB, 100% Zero-PCH, exact 149,901/149,901 exported symbol parity): added global Engine U16i (G4_MEM_CALL hkArrayUtil::_reserve/_reserveMore -> 5 frames in havok_internal_2.cpp) + gameswf::encodeUnicodeCharacter (2 frames in gameswf_String.cpp) + union-ready Tier3A_overlap POD-union sweeps across Havok (quickSortRecursive 16B/24B/hkBool sret, hkpVehicle), OpenSSL (X509_verify_cert, 1,050-line sub_19761D0, sub_19F2660, quickSortRecursive), Glitch (collada/io/scene/video), Game (TU06/11/15/17/20), Glotv3, HarfBuzz, Vox, IAP & GameSwf (catching & reverting 2 split-struct sites in TU03::sub_607210 and CEventsManager::dispatchEvents via live gameplay testing) — crossing 5,025 core frames unwrapped and 2,345 remaining!" },
     { date: "2026-12-31", text: "MILESTONE — SMASHED UNDER 2,400 _g4_sf[] (2,390 CORE LEFT, 4,980 CORE + 76 JNI UNWRAPPED = -67.6%!) & PHASE 4 WAVES CS–DO (ce1a6949..a10a8a30 — 447 MORE _g4_sf[] UNWRAPPED, -18.2 KB STRIPPED .so!) — Live Gameplay Phone Tests 617–639 (23 consecutive PASS runs!) ALL PASS on Sony Xperia 1 III (0 crashes, 0 unmapped, 0 new tombstones, stripped libGangstar4.so down to 34,910,304 B / 33.29 MiB [-18.2 KB], 100% Zero-PCH, exact 149,901/149,901 exported symbol parity): added x86-ELF v7 + CFG-sound regparm/1-hop extractors, Engine U15b POD-union aligned(1) 8B scalars, Engine U16d/g/h (BIO_ctrl GET_*, ioctl FIONBIO/FIONREAD, strcpy string-literal bounds), global COW basic_string::opAssign & hkStringPtr copy ctor, and Engine U17 typed indirect-fnptr/G4_VCALL recognition across Game (TU03/04/05/06/09/10/11/15/16/17/18/19/20), Glitch (io/scene/video/streaming/collada/libpng), OpenSSL (ssl/ASN1/ENGINE/PEM/ERR), Boost/STL (G4_PMF_IS_VIRTUAL/seekoff/error_category), Havok (hkStreamReader/quickSortRecursive), GameSwf, GLF, VOX, Gaia, OI & IAP — smashing through <2,800, <2,700, <2,600, <2,500 AND <2,400 (2,837 -> 2,390 core remaining)!" },
     { date: "2026-12-31", text: "MILESTONE — SMASHED UNDER 2,850 _g4_sf[] (2,837 CORE LEFT, 4,533 CORE + 76 JNI UNWRAPPED = -61.5%!) & PHASE 4 WAVES CK–CR (70f482c7..592be2f3 — 237 MORE _g4_sf[] UNWRAPPED, -10.2 KB STRIPPED .so!) — Live Gameplay Phone Tests 609–616 ALL PASS on Sony Xperia 1 III (0 crashes, 0 unmapped, 0 new tombstones, stripped libGangstar4.so down to 34,928,528 B / 33.31 MiB [-10.2 KB], 100% Zero-PCH, exact 149,901/149,901 non-thunk symbol parity): built x86-ELF v6 (hkHandle/deque/stack), automated x86 retl $0x4 sret extractor, CFG-sound multi-exit leaf (100 rules), non-escaping arg (187 rules), and 1-hop interprocedural x86 bounds extractors (42 rules), PLUS Engine U16 typed G4_VCALL recognition (U16a AndroidOS_JavaVM GetEnv/AttachCurrentThread slots 16/24 -> 118 frames across 13 files incl. 35 in sociallib & 76 across 9 JNI files; U16b gameswf::ASObject slots 32–60 -> 16 frames across 12 files; U16c glf::Stream::Read slot 40 -> 65 frames in TU18), unwrapping 237 more _g4_sf[] frames across 57 files (2,998 -> 2,837 core remaining, smashing under 2,900 and past 61% cleared!)." },
