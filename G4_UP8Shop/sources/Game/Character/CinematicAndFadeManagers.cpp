@@ -65,8 +65,8 @@ extern uint8_t  byte_20DCAAF;
 }
 
 // Unmigrated TU17-g4rOnly callees (outside Wave 3D-1 Worker 3 scope).
-extern "C" void g4r_99c580(void);
-extern "C" void g4r_9fe1a0(void);
+extern "C" void g4w3d2_99c580(void);
+extern "C" void g4w3d2_9fe1a0(void);
 
 namespace {
 
@@ -3532,7 +3532,7 @@ int sub_99C580(const void *a1_ptr, long double a2, const void *a3_ptr)
     int a1 = PtrToAddr(a1_ptr);
     int a3 = PtrToAddr(a3_ptr);
     (void)a2;
-    return reinterpret_cast<int32_t (*)(int32_t, int32_t)>(&g4r_99c580)(a1, a3);
+    return reinterpret_cast<int32_t (*)(int32_t, int32_t)>(&g4w3d2_99c580)(a1, a3);
 }
 
 // Binary VA: 0x99c9a0
@@ -4226,7 +4226,7 @@ int *sub_9FE1A0(int a1, int a2, int a3)
 {
     (void)a2;
     (void)a3;
-    return reinterpret_cast<int *>(reinterpret_cast<int32_t *(*)(int32_t)>(&g4r_9fe1a0)(a1));
+    return reinterpret_cast<int *>(reinterpret_cast<int32_t *(*)(int32_t)>(&g4w3d2_9fe1a0)(a1));
 }
 
 // Binary VA: 0x9fece0

@@ -17,10 +17,10 @@ extern "C" void g4r_9368f0(void);
 // recovered bodies (sources/Recovered)
 
 // recovered bodies (sources/Recovered)
-extern "C" void g4r_9d5250(void);
-extern "C" void g4r_9b8a30(void);
+extern "C" void g4w3d2_9d5250(void);
+extern "C" void g4w3d2_9b8a30(void);
 extern "C" void g4r_12c3090(void);
-extern "C" void g4r_9d5c90(void);
+extern "C" void g4w3d2_9d5c90(void);
 extern "C" void g4r_7b76e0(void);
 extern "C" void g4r_18883f0(void);
 extern "C" void g4r_940d80(void);
@@ -76,10 +76,10 @@ inline int sub_9CB030(A1 a1, A2 a2, A3 a3, A4 a4) {
 extern "C" void g4r_9335e0(void);
 extern "C" void g4r_936790(void);
 extern "C" void g4r_936630(void);
-extern "C" void g4r_a00190(void);
+extern "C" void g4w3d2_a00190(void);
 extern "C" void g4r_939820(void);
-extern "C" void g4r_9e54b0(void);
-extern "C" void g4r_9b2010(void);
+extern "C" void g4w3d2_9e54b0(void);
+extern "C" void g4w3d2_9b2010(void);
 extern "C" void g4r_b99a40(void);
 extern "C" void g4r_63b030(void);
 int sub_9E54B0(__m128d a1, int a2);
@@ -162,7 +162,7 @@ float sub_16F4B90(hkpConvexVerticesShape::Self *a1, int a2, float *a3);
 // Group C [sub_9E54B0] (VA 0x9e54b0) | bad sp value at call has been detected, the output may be wrong!
 int sub_9E54B0(__m128d a1, int a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_9e54b0)((uint32_t)a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4w3d2_9e54b0)((uint32_t)a2);
 }
 
 // Group C [sub_902580] (VA 0x902580) | bad sp value at call has been detected, the output may be wrong!
@@ -257,19 +257,19 @@ int sub_5CF850(uint32_t **a1, int a2)
 // Group C [sub_9D5250] (VA 0x9d5250)
 void sub_9D5250(int a1)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_9d5250)((uint32_t)a1);
+  reinterpret_cast<void (*)(uint32_t)>(&g4w3d2_9d5250)((uint32_t)a1);
 }
 
 // Group C [sub_9B2010] (VA 0x9b2010)
 void sub_9B2010(int a1, uint32_t *a2, char a3, int a4)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_9b2010)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4w3d2_9b2010)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // Group C [sub_9B8A30] (VA 0x9b8a30)
 void sub_9B8A30(int *a1, int *a2, char a3, int a4)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_9b8a30)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4w3d2_9b8a30)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // Group C [sub_9335E0] (VA 0x9335e0) | bad sp value at call has been detected, the output may be wrong!
@@ -312,13 +312,13 @@ void sub_B73820(int64_t a1)
 // Group C [sub_9D5C90] (VA 0x9d5c90)
 char sub_9D5C90(int *a1, uint8_t a2, char a3)
 {
-  return (char)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_9d5c90)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
+  return (char)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4w3d2_9d5c90)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // Group C [sub_A00190] (VA 0xa00190) | bad sp value at call has been detected, the output may be wrong!
 int sub_A00190(int a1, int a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_a00190)((uint32_t)a1, (uint32_t)a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4w3d2_a00190)((uint32_t)a1, (uint32_t)a2);
 }
 
 // Group C [sub_BA8B80] (VA 0xba8b80)

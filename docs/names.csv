@@ -1016,8 +1016,10 @@ x86_va,old_name,new_name,evidence,confidence
 0x940c30,sub_940C30,SpawnGroupEntry::SpawnGroupEntry,GCC regparm(eax) IPA-CP clone of 0x940410; called 129x by SpawnGroupManager::LoadSpawnGroups,high
 0x940d80,sub_940D80,SpawnGroupManager::LoadSpawnGroups,"Migrated from 12,696-line g4r_940d80; populates all 129 SpawnGroup_* tables from 258 DataManager XML globals",high
 0x958890,g4r_958890,Helicopter::getElevation,Vtable slot [173] at off_2065BA8; migrated from g4r_958890,high
+0x959350,g4r_959350,Character::takeCover,Migrated from g4r_959350 into Character.cpp; Character vslot [179] (TU16 cover override),high
 0x9593c0,g4r_9593c0,Player::takeCover,P2 Player.cpp [179] direct g4r_9593c0 migrated into Player::takeCover,high
 0x959870,g4r_959870,Player::leaveCover,P2 Player.cpp [180] direct g4r_959870 migrated into Player::leaveCover,high
+0x95a810,g4r_95a810,Character::pollForCover,Migrated from g4r_95a810 into Character.cpp; Character vslot [178] (TU16 cover cylinder probe),high
 0x95a8e0,g4r_95a8e0,Player::pollForCover,P2 Player.cpp [178] direct g4r_95a8e0 migrated into Player::pollForCover,high
 0x95b7e0,sub_95B7E0,Exoskeleton::CopyFromCharacter,Unequips destination Character exoskeleton and copies source Character exoskeleton template or falls back to sub_95B620,high
 0x95ecc0,sub_95ECC0,CoverObject::GetRtti,CoverObject vtable slot [4] at off_2063FC8 -> &dword_20D70F4,high
@@ -1038,9 +1040,25 @@ x86_va,old_name,new_name,evidence,confidence
 0x9627e0,sub_9627E0,SpawnGroup::operator=,"Correction to spec.md §5 (InsertGroupAux): x86 0x9627e0 copy-assigns m_totalWeight (+0x00), m_name (+0x04 via assign_str), and m_entries (+0x08 vector<SpawnGroupEntry>::operator= with self-assign check and SpawnGroupEntryDestroy on shrink)",high
 0x964d20,sub_964D20,WantedLevelManager::~WantedLevelManager,Non-virtual thunk -8 to D1 destructor at off_206693C +0x00 (IUpdatable subobject),high
 0x964d30,sub_964D30,WantedLevelManager::~WantedLevelManager,Complete destructor D1 at off_2066928 +0x00; registered with __cxa_atexit for singleton dword_20D3BC0,high
+0x965130,sub_965130,Character::accelerate,P2 Character/Character.cpp vslot [99]; delegates to PhysicsCharacterBody vslot +64,high
+0x965160,sub_965160,Character::brake,P2 Character/Character.cpp vslot [100]; delegates to PhysicsCharacterBody vslot +68,high
+0x965190,sub_965190,Character::turn,P2 Character/Character.cpp vslot [101]; delegates to PhysicsCharacterBody vslot +72/+76,high
+0x9651f0,sub_9651F0,Character::lift,P2 Character/Character.cpp vslot [102]; delegates to PhysicsCharacterBody vslot +80,high
+0x965220,sub_965220,Character::tilt,P2 Character/Character.cpp vslot [103]; delegates to PhysicsCharacterBody vslot +84,high
+0x965280,sub_965280,Character::removeCollisions,P2 Character/Character.cpp vslot [126]; detaches m_physicsCharacterBody via sub_E17210,high
+0x9652b0,g4r_9652b0,Character::resetCollisions,Migrated from g4r_9652b0 into Character.cpp; Character vslot [38] (resets physics box collisions),high
+0x965380,sub_965380,Character::GenerateWaypointCostFactors,P2 Character/Character.cpp vslot [123]; fills 64-entry navmesh waypoint cost factor array,high
+0x9654d0,sub_9654D0,Character::GetNavMeshCostToNeighbor,P2 Character/Character.cpp vslot [124]; softfp double navmesh edge cost lookup,high
+0x9656d0,sub_9656D0,Character::isAlive,P2 Character/Character.cpp vslot [53]; checks m_health (G4SecureInt32) > 0,high
 0x9657a0,sub_9657A0,WantedLevelManager::~WantedLevelManager,Non-virtual thunk -8 to D0 deleting destructor at off_206693C +0x04,high
 0x9657b0,sub_9657B0,WantedLevelManager::~WantedLevelManager,Deleting destructor D0 at off_2066928 +0x04; calls opDelete,high
+0x9659f0,g4r_9659f0,Character::GetWaypointCostToNeighbor,"Migrated from g4r_9659f0 into Character.cpp; Character vslot [125] (softfp double return, x86 fld dword)",high
 0x965b70,g4r_965b70,Camera::updateAngles,Camera.cpp: migrated Direct-Inline g4r_965b70; scales screen-space dx/dy by viewport size and sensitivity settings (dword_20DA1B0+14976..14988),high
+0x965de0,sub_965DE0,Character::isOnGround,Reads PhysicsCharacterBody virtual base vslot +56 grounded flag,medium
+0x965e30,sub_965E30,Character::updateVehicleEntryCooldown,Advances timer at +0xB1C and clears pending vehicle entry flag at +0xB18,medium
+0x965e60,sub_965E60,Character::resetAiTimers,Resets per-character AI timer/counter fields (+0x7B0..+0x920),medium
+0x966060,sub_966060,Character::enterCombatIdleState,Clears combat action flags and invokes vslot +492 / sub_974210,medium
+0x9660f0,sub_9660F0,Character::updateRagdollAudioAndImpact,Checks ragdoll bone impulses and triggers impact sound via sub_965FD0,medium
 0x966250,sub_966250,CinematicDialog::OnSoundEventCallback,Vox handle callback registered via sub_AB0E30 in sub_9FC980/sub_9FECE0; handles event 4 audio finish and tail clamping (+/-150),high
 0x9664e0,sub_9664E0,UninitializedCopyFadeContexts,Copies 36-byte FadeContext ranges; called by sub_96AA40 and vector_FadeContext_eec450::M_fill_insert,high
 0x967150,sub_967150,FadeManager::~FadeManager,D0 deleting destructor for FadeManager (vtable off_2067090),high
@@ -1048,20 +1066,34 @@ x86_va,old_name,new_name,evidence,confidence
 0x968330,g4r_968330,sub_968330,"CharacterAnimAndSpawnTasks.cpp migrated g4r_968330 (recursive ISceneNode child strstr search; regparm(edx,eax) Option-A export g4w3d1_968330)",high
 0x968680,sub_968680,WantedLevelManager::ConstructSingleton,0-arg GCC IPA-CP clone of WantedLevelManager ctor hardcoding &dword_20D3BC0; called by 4 TU17 functions,high
 0x968860,g4r_968860,BuildZAxisRotationQuat,"CameraImpl.cpp: migrated Option-B regparm(eax) g4r_968860 + exported g4w3d1_968860; constructs (0,0,sin(a/2),cos(a/2)) Z-axis quaternion",high
+0x968930,g4r_968930,BehaviorGraph::CollectPaths,"x86 regparm(edx=node,eax=parentNode); recursively collects root-to-leaf paths in behavior graph",medium
 0x969b60,g4r_969b60,Character::ResetPathWaypointTimers,CameraImpl.cpp: migrated Option-B regparm(eax) g4r_969b60 + exported g4w3d1_969b60; clears path wait/stuck timers (+4316..+4332) and snaps path target,high
+0x969f50,sub_969F50,Character::ResolveNpcMeleeImpactSfx,Matches ev_impact_npc_kick/punch_high/low strings against voice SFX table dword_20D7D90; 4-byte sret,high
 0x96aa40,sub_96AA40,FadeManager::FillInsertSingletonContexts,Singleton-specialized vector<FadeContext>::_M_fill_insert operating on dword_20D5DB4..C,high
 0x96aec0,sub_96AEC0,FadeManager::FadeManager,0-arg .bss singleton constructor for FadeManager (dword_20D5DA8),high
 0x96bf20,g4r_96bf20,Character::Flip180AroundZ,"CameraImpl.cpp: migrated Option-B regparm(eax,edx) g4r_96bf20 (bloated 6->2 in sub_96BF20) + exported g4w3d1_96bf20; flips character & root bone rotation 180 deg around Z",high
 0x96c600,sub_96C600,CinematicManager::CinematicManager,0-arg .bss singleton constructor for CinematicManager (dword_20D5240),high
 0x96c8e0,sub_96C8E0,CinematicManager::RegisterCinematicEntity,Calls entity vslot +108(1) and appends entity pointer to CinematicManager::m_listC8,high
+0x96ca30,sub_96CA30,QuadBatchSceneNode::~QuadBatchSceneNode_deleting,Deleting dtor for vtable off_2067200; releases CVertexStreams and CMaterial,medium
 0x96cc40,g4r_96cc40,CinematicCamera::update,CinematicAndSceneCamera.cpp: migrated Direct-Inline g4r_96cc40; updates world/local matrix via sub_5EBF20 and clamps near plane 1.0f->20.0f,high
+0x96d020,sub_96D020,Character::PostLoadProperties,P2 Character/Character.cpp vslot [1]; configures steering behavior and properties post-load,high
+0x96d3d0,g4r_96d3d0,Character::RandomizeAnimOverrides,"x86 regparm(eax=char,edx=useVariantA); rolls lrand48%100 to swap default walk/idle anim IDs from dword_20D7DF0",medium
+0x96d610,sub_96D610,Character::ShouldSnapToFloor,P2 Character/Character.cpp vslot [44]; checks ground snap eligibility,high
+0x96d660,sub_96D660,Character::TestSnapToFloor,P2 Character/Character.cpp vslot [45]; queries PhysicsCharacterBody floor snap,high
+0x96d6d0,sub_96D6D0,Character::getLinearVelocity,P2 Character/Character.cpp vslot [55]; SysV sret G4Vec3f via PhysicsCharacterBody vslot +100,high
+0x96d740,g4r_96d740,Character::getSpeed,"Migrated from g4r_96d740 into Character.cpp; Character vslot [54] (TU17 g4r-only, softfp double return)",high
+0x96d790,sub_96D790,Character::GetPosition,P2 Character/Character.cpp vslot [13]; SysV sret G4Vec3f from PhysicsCharacterBody or scene node,high
+0x96d860,sub_96D860,Character::Stop,P2 Character/Character.cpp vslot [19]; zeroes velocity and clears movement input,high
+0x96d9b0,sub_96D9B0,Character::SetPosition,P2 Character/Character.cpp vslot [77]; teleports PhysicsCharacterBody and syncs scene node,high
 0x96df10,sub_96DF10,Behavior::~Behavior,"Destroys Behavior transition vectors (new[2] cookie), 3 ActorInputEvent vectors, condition buffers, and COW m_name; called by BehaviorManager::~BehaviorManager and ClearBehaviors",high
+0x96e100,g4r_96e100,BehaviorState::Deserialize,"Reads behavior name, transition IDs, and ActorManager event records from binary stream (TU17 had 26-arg bloated stub)",medium
 0x96eaa0,sub_96EAA0,Behavior::ResolveLinks,Resolves transition target names and parent behavior name via BehaviorManager::m_behaviors map and frees temporary name strings,high
 0x96f310,sub_96F310,BehaviorManager::BehaviorManager,Constructor for BehaviorManager (vtable off_2066908),high
 0x96f350,sub_96F350,BehaviorManager::ResolveAllBehaviorLinks,Iterates BehaviorManager::m_behaviors RB-tree and invokes Behavior::ResolveLinks on each entry,high
 0x96f3e0,sub_96F3E0,BehaviorManager::FinalizeLoadedBehaviors,Clears BehaviorManager::m_isEnabled and resolves all behavior links,high
 0x96f440,g4r_96f440,BehaviorManager::LoadFromFile,"Migrated g4r_96f440 (export g4w3d1_96f440); reads binary behavior file via glf::FileStreamImpl, loads transitions/ActorInputEvents, caches Player/Die/Shutdown/Character behaviors",high
 0x970860,sub_970860,BehaviorManager::RegisterBehavior,Replaces existing Behavior* entry by m_name in BehaviorManager::m_behaviors and sets m_isEnabled = true,high
+0x971990,sub_971990,Character::getThreatFactor,P2 Character/Character.cpp vslot [145]; softfp double threat score from weapon and vehicle state,high
 0x971d40,sub_971D40,WantedLevelManager::WantedLevelManager,"C1/C2 constructor taking this; sets vtables off_2066928/off_206693C, zeroes 0x70-byte fields, loads Wanted_PoliceConnections",high
 0x971ee0,sub_971EE0,WantedLevelManager::IsValidLevel,Instance method checking 0 <= level < g_wantedLevelCount (giv_wanted_level.xml.bin),high
 0x971f10,sub_971F10,WantedLevelManager::IsMaxLevel,Instance method checking level == g_wantedLevelCount - 1,high
@@ -1127,6 +1159,8 @@ x86_va,old_name,new_name,evidence,confidence
 0x976a20,sub_976A20,CinematicManager::SyncEntityToCinematicNode,Syncs entity position/rotation to visible Collada scene node or hides it via sub_5D8870 and removes from m_listC8,high
 0x976d00,sub_976D00,CinematicManager::IsAnimationStillRunning,Checks m_interface80 current frame + 1 < frameCount and !m_field1A,high
 0x976d60,g4r_976d60,CinematicManager::ClearCinematicVfx,Migrated g4r_976d60 Direct-Inline; clears VFXManager entries matching tag hash 0xC14EC14E (-1051803314),high
+0x976e30,sub_976E30,Character::BuildLowresMeshPath,Strips _lowres suffix from _lowres.bdae path at +0x94; SysV 4-byte sret G4CowStringRaw,high
+0x976ec0,sub_976EC0,Character::BuildMeshVariantPath,Builds .bdae / _lowres.bdae / _%03d mesh variant path at +0x98,high
 0x977800,sub_977800,CinematicManager::GetCurrentAnimTime,"Reads float at m_interface80 + 4; x86 fld dword (softfp long double return, G4C=2)",high
 0x977810,sub_977810,CinematicManager::GetAnimDuration,"Calls m_interface80 vslot +40(frameCount - 1); x86 st(0) (softfp long double return, G4C=2)",high
 0x977850,sub_977850,CinematicManager::HasLoadedCinematicScene,Returns m_handle3C (+0x3c) != nullptr,high
@@ -1140,49 +1174,256 @@ x86_va,old_name,new_name,evidence,confidence
 0x977ac0,sub_977AC0,FadeManager::Draw,P2 FadeManager::Draw() bridge,high
 0x977b30,sub_977B30,FadeManager::IsRenderingFullyOpaque,P2 FadeManager::IsRenderingFullyOpaque(),high
 0x977b50,sub_977B50,FadeManager::IsFullyIdle,P2 FadeManager::IsFullyIdle(),high
+0x978990,sub_978990,TiltSteeringConfig::EvaluateCurve,"Evaluates tilt/steering deadzone, power, and sine sensitivity curve; softfp double return",medium
+0x978c90,sub_978C90,InputController::EvaluateTiltAxis,Delegates to TiltSteeringConfig::EvaluateCurve when active mode == 3; softfp double return,medium
+0x979160,g4r_979160,HudHandler::HandleEnterCarInteraction,Sends EnterCar_Press / EnterCar_Release / EnterCar_Click / EnterCar_ClickHold SWF HUD events and triggers player enter-vehicle,high
+0x979ba0,g4r_979ba0,QuadBatchRenderer::InitBuffers,"Allocates 4-vertex/6-index dynamic quad batch CVertexStreams, CMaterial, and texture buffers via IVideoDriver",high
+0x97a990,g4r_97a990,QuadBatchRenderer::QuadBatchRenderer,Initializes QuadBatchRenderer vtable off_2067200 and calls InitBuffers (0x979ba0),medium
+0x97b650,g4r_97b650,SceneNode::OffsetXY,Adds deltaPos.x/y to scene node position via getPosition/setPosition,medium
+0x97c450,sub_97C450,CharacterAnimator::GetAnimatorNode,Calls glitch::collada::CAnimationGraph::getAnimatorNode for slot a3; SysV 4-byte sret intrusive_ptr,high
+0x97c540,g4r_97c540,CharacterAnimBlender::TriggerSnapshotBlend,"x86 regparm(eax=blender,edx=playFlag); captures CSceneNodeAnimatorSnapShot frame and starts main/sub blend",high
+0x97c840,g4r_97c840,CharacterAnimBlender::TriggerSnapshotBlendThunk,"x86 regparm(eax,edx) tail-jump thunk into CharacterAnimBlender::TriggerSnapshotBlend (0x97c540)",high
+0x97c970,g4r_97c970,CharacterAnimBlender::GetSlotDurationMs,Queries CAnimationGraph animator node total duration (ms) for slot index,high
+0x97c9f0,g4r_97c9f0,CharacterAnimBlender::GetSlotProgress,Computes normalized [0..1] playback progress for animator slot; softfp double return,high
+0x97cc40,g4r_97cc40,CharacterAnimBlender::GetSlotElapsedMs,Queries CAnimationGraph animator node elapsed time (ms) for slot index,high
+0x97cd30,g4r_97cd30,CharacterAnimBlender::SetSlotTimeOffsetMs,Sets time offset (ms) on CAnimationGraph animator node for slot index,high
+0x97d5f0,g4r_97d5f0,CharacterAnimBlender::SyncSlotElapsedTime,Copies elapsed time (ms) from srcSlot to dstSlot on CharacterAnimBlender,high
+0x97d8b0,g4r_97d8b0,CharacterAnimBlender::UpdateWeights,Advances snapshot and cross-fade blend timers (ms) and updates CAnimationGraph blender weights,high
+0x97ddc0,g4r_97ddc0,CustomMeshSceneNode::~CustomMeshSceneNodeBase,"VTT base destructor releasing CVertexStreams, CMaterial, and ref-counted buffers for vtable off_2067200",medium
+0x97e740,sub_97E740,Character::ResolveMeleeImpactSfx,Matches ev_impact_pc/npc_kick/punch_high/low strings against SFX table; SysV 4-byte sret,high
+0x97f450,sub_97F450,Character::DebugDrawPatrolPath,"Draws patrol path waypoints, active target offset, and loop closing line via sub_62B340/sub_62AD70",high
+0x97f820,sub_97F820,Character::DebugDrawCoverNodes,"Draws active cover node, candidate cover nodes, and neighbor links via sub_62B340/sub_62AD70",high
+0x97fd80,sub_97FD80,Character::UpdateSpeedFromPhysics,Computes Character::m_speed in km/h from PhysicsCharacterBody linear velocity (cm/s * 0.036),high
+0x97fec0,g4r_97fec0,Character::AddRagdollLinearVelocity,Iterates 15 ragdoll rigid bodies and adds deltaVel via vslot +100/+96 (called by AirVehicles.cpp),high
+0x97ff70,g4r_97ff70,Character::AddRagdollAngularVelocity,Computes per-bone lever-arm cross product and adds angular+linear velocity to 15 ragdoll bodies (called by AirVehicles.cpp),high
 0x980de0,g4r_980de0,Character::FindBlockingVehicleOrCharacter,CameraImpl.cpp: migrated Direct-Inline g4r_980de0; scans vehicle/character lists along path segment to find closest obstacle,high
+0x981a10,g4r_981a10,Character::IsMovingFastOnVehicleType3,Checks vehicle type 3 and linear velocity >= 200 cm/s,medium
+0x981ac0,g4r_981ac0,Character::SetLeanParamIfEligible,Updates lean parameter at +0x424 when character is not in blocked locomotion states,medium
+0x982190,g4r_982190,Character::ResolveIdleOrCoverAnimId,Selects idle/cover/vehicle-specific animation ID using vehicle RTTI chain and weapon/cover state,medium
+0x982630,g4r_982630,Character::SetVfxHandleIfValid,Stores VFX handle at +0x12D0 if VFXManager validates the handle,medium
 0x9826f0,g4r_9826f0,Camera::ClampAngleDeltaDeg,"CameraImpl.cpp: migrated Direct-Inline g4r_9826f0 (bloated 24->3 in sub_9826F0); wraps angle delta to [-180,180] and clamps by maxDelta",high
+0x982c00,sub_982C00,Character::IsTargetInFrontRangedCone,"Checks target distance in (50, 1200) cm and angle < pi/4 while holding ranged weapon",high
+0x982e60,sub_982E60,Character::OnAttackedByEntity,"Resolves attacker (character/driver/projectile owner), checks faction hostility, and rolls combat reaction",medium
+0x9837f0,sub_9837F0,Character::HasNearbyAllyEngagingTarget,Scans world object list for allied character engaging same target within 1000/2000 cm,medium
+0x983a50,g4r_983a50,Character::IsTargetWithinWeaponRange,Checks target distance against equipped weapon effective range (vslot +428 / +376),high
+0x9879b0,g4r_9879b0,Character::SetStateFlagB30WithTimestamp,"x86 packed int64_t(char, enabled); toggles bit 30 of state flags at +0x750 and records dword_20DDD80 timestamp",medium
+0x987aa0,sub_987AA0,Character::IsCurrentCoverValidForTarget,Queries sub_92D9F0 cover list for combat target and checks membership of current cover node,high
 0x987b60,g4r_987b60,Character::FlipCoverSide,CameraImpl.cpp: migrated Option-A g4r_987b60 + exported g4w3d1_987b60; toggles cover side state bits (0x1000000/0x2000000) and mirror flag (+1956),high
+0x988330,g4r_988330,CharacterAnimator::GetMain0DurationMs,Calls CharacterAnimBlender::GetSlotDurationMs on channel 0 (Main0),high
+0x9883e0,g4r_9883e0,CharacterAnimator::GetMain1DurationMs,Calls CharacterAnimBlender::GetSlotDurationMs on channel 1 (Main1),high
+0x988460,g4r_988460,CharacterAnimator::TryGetTransitionElapsedMs,Checks active Main0/Main1 action IDs against requested transition pair and returns elapsed ms,high
+0x989010,sub_989010,Character::EvaluateMeleeRingSpacing,Evaluates inner/outer melee ring spacing hysteresis for behaviors 225/226/227 against group leader,medium
+0x9893c0,sub_9893C0,Character::ComputePatrolRubberBandSpeed,Computes rubber-banding speed multiplier along patrol waypoint direction; softfp double return,medium
+0x989da0,g4r_989da0,LookAtController::AdvanceAlongViewDir,Offsets look-at target along camera/entity facing vector by scalar distance,medium
 0x98a020,g4r_98a020,Camera::getFacing,Camera.cpp: migrated Direct-Inline g4r_98a020 (sret G4Vec3f); returns unit direction from camera position to look-at target,high
 0x98b220,g4r_98b220,SceneCamera::update,"CinematicAndSceneCamera.cpp: migrated Direct-Inline g4r_98b220; updates look-at/node/orbit/target modes, applies 1.0f->20.0f near clamp, and optionally resets camera on completion",high
+0x98c400,g4r_98c400,Character::UpdateUpperBodyAimAndHeadLook,Computes pitch/yaw blend weights for upper-body aim and head-look animators toward target,high
+0x98cba0,g4r_98cba0,Character::DebugDrawDetectionCone,Builds and submits triangle fan mesh for character vision/detection cone debug visualization,high
+0x98d1d0,g4r_98d1d0,Character::DBG_Draw,Migrated from g4r_98d1d0 into Character.cpp; Character vslot [7] (draws path/navmesh/steering/combat debug overlays),high
 0x98e880,g4r_98e880,FPSCamera::enter,"CameraSubclasses.cpp: migrated Direct-Inline g4r_98e880; sets crosshair/HUD state, applies sniper FOV zoom, and aligns target yaw with camera",high
+0x98ed40,sub_98ED40,Character::SetPatrolPoseFromForward,Builds quaternion aligning +Y to normalized forward vector and applies patrol position+rotation,medium
+0x9927b0,sub_9927B0,Character::updateSunOcclusion,P2 LevelObject vslot [88] (+0x160); updates character and weapon SunOcclusionFactor; softfp double return,high
+0x992a00,g4r_992a00,Character::DetachSceneNodeToWorld,"Reparents character scene node to root scene node, optionally preserving world transform",high
 0x992fc0,sub_992FC0,CinematicManager::~CinematicManager,D0 non-virtual thunk -4 delegating to sub_992FD0,high
 0x992fd0,sub_992FD0,CinematicManager::~CinematicManager,D0 deleting destructor for CinematicManager,high
+0x993170,g4r_993170,Character::AttachSceneNodeToParent,Reparents character scene node to target parent node with optional pos/rot preservation (TU17 had 64-arg bloated stub),high
+0x993b70,sub_993B70,Character::CacheSkeletonBoneNodes,"Caches Bip01-node, Bip01_Neck-node, shadow-node, Bip01_Head-node, Bip01_Spine-node and registers anim event callback",high
+0x994260,sub_994260,Character::grabSceneNode,P2 Character/Character.cpp vslot [20]; attaches mesh scene node and caches skeleton bones,high
 0x994620,g4r_994620,Character::AttachWeaponToHand,CameraImpl.cpp: migrated Option-A g4r_994620 (G4C=30) + exported g4w3d1_994620; attaches active weapon mesh to primary (+3852) or alt (+3856) hand bone,high
 0x9947e0,g4r_9947e0,CinematicManager::RestoreEntitiesAfterCinematic,"Migrated g4r_9947e0 (export g4w3d1_9947e0); syncs world entities and player to Collada scene nodes, clears m_listC8",high
+0x995690,g4r_995690,Character::ActivateRagdoll,Creates 15-bone ragdoll physics body from off_20308C8 bone map (Bip01_Pelvis..Bip01_R_Forearm) and enables ragdoll mode,high
+0x995c20,sub_995C20,Character::SnapToGroundOrLaunchRagdoll,"Migrated from g4r_995c20; checks vehicle water level (+72) & subtype 8/11 speed > 1000, calls LevelObject_RaycastToFloor or launches ragdoll via sub_97FEC0/sub_97FF70",high
+0x996010,sub_996010,Character::HandleVehicleEjectKO,"Rolls KO chance from dword_20D9EF0+56, sets m_charStateFlagsLo bit 29, detaches via sub_992A00 and snaps/ragdolls via sub_995C20",high
+0x996170,sub_996170,Character::UpdateVehicleEnterExitAndIK,"Migrated from g4r_996170; advances m_enterVehicleTask timer, slerps orientation during actions 38/39/40, runs bike/seat IK alignment (+2872)",high
+0x997090,g4r_997090,Character::ejectFromMoto,Migrated from g4r_997090 into Character.cpp; Character vslot [176] (moto ejection ragdoll and detach),high
+0x997260,g4r_997260,Character::PhysicsExplosionCallback,Migrated from g4r_997260 into Character.cpp; Character vslot [115] (applies explosion impulse and ragdoll knockback),high
 0x997620,sub_997620,CinematicManager::ReleaseCinematicResources,"Releases cinematic entity bindings (dword_20D7670..4), scene handles, both CColladaDatabase slots, and m_cinematicDialog",high
+0x997a80,sub_997A80,Character::SetActiveModularMeshModule,Iterates dword_20D7670 entries and calls CModularSkinnedMeshSceneNode::getCategoryId/getModuleId/setCategoryModule,high
+0x997c60,sub_997C60,Character::FindModularSkinnedMeshNode,Migrated from g4r_997c60; queries sceneMgr vcall+36 with kModularSkinnedMeshNodeTypeId (1298489700),high
+0x997d40,sub_997D40,Character::GetModularMeshCategoryModuleCount,Migrated from g4r_997d40 (bloated 10->2 TU17 stub); calls CModularSkinnedMeshSceneNode::getCategoryId and getCategoryModuleCount,high
+0x997e40,sub_997E40,Character::GetModularMeshCategoryCount,Migrated from g4r_997e40 (bloated 10->1 TU17 stub); calls CModularSkinnedMeshSceneNode::getCategoryCount,high
+0x997f30,g4r_997f30,Character::vslot98_v182_detachModularMesh,Migrated from g4r_997f30 into Character.cpp; Character vslot [98] (queries CModularSkinnedMeshSceneNode::getCurrentModuleName; bloated TU17 wrapper preserved),high
+0x998030,g4r_998030,Character::vslot97_v182_attachModularMesh,Migrated from g4r_998030 into Character.cpp; Character vslot [97] (sets modular skinned mesh category module; bloated TU17 wrapper preserved),high
 0x998200,g4r_998200,sub_998200,CharacterAnimAndSpawnTasks.cpp migrated g4r_998200 (sync modular skinned mesh modules & ColorVar1..4 params; Option-A export g4w3d1_998200),high
 0x999100,g4r_999100,sub_999100,CharacterAnimAndSpawnTasks.cpp migrated g4r_999100 (recursive cutscene marker_/go_ attachment resolver into caller vec; Option-A export g4w3d1_999100),high
 0x999b20,g4r_999b20,sub_999B20,"CharacterAnimAndSpawnTasks.cpp migrated g4r_999b20 (recursive cutscene marker_/go_ attachment resolver into global vec dword_20D7670; regparm(eax,edx) Option-A export g4w3d1_999b20)",high
+0x99a4a0,sub_99A4A0,Character::UseArmorVestItem,"Checks inventory item 6, restores player armor to max via sub_8F2FE0, plays sfx_use_vest",high
+0x99a610,sub_99A610,Character::UseHealthlessPackItem,"Checks inventory item 739, scales player HP by XML percentage, plays sfx_healthless_pack",high
+0x99a800,sub_99A800,Character::UseHealthPackItem,"Checks inventory item 5, restores player HP to max, plays sfx_use_health",high
 0x99b4d0,sub_99B4D0,FadeContext::SetState,"Updates FadeContext state (0..3), initial alpha, resets timers, and notifies audio via sub_AB1040",high
+0x99b5a0,sub_99B5A0,CinematicManager::ComputeAudioSyncDeltaMs,Reads vox playback seconds via sub_AB0D10*1000 and returns delta from m_fieldBC,high
+0x99b6e0,sub_99B6E0,CinematicManager::StopSoundEmitterIfPlaying,Checks sub_AB0DA0 on m_soundEmitter and calls sub_AB2470,high
+0x99b750,sub_99B750,CinematicManager::SeekToEndAndFadeAudio,g4pad_99b750 long double ABI preserved; seeks m_interface80/84 to end time (vcall+52/+16) and calls sub_AB2FA0,high
 0x99bc10,sub_99BC10,CinematicDialog::Stop,"Stops vox emitter handle, hides active UI dialog via sub_7CCAF0, and sets m_isIdle = 1",high
+0x99bd80,sub_99BD80,CinematicManager::OnAnimTrackFinished,Migrated from g4r_99bd80 (bloated 17->1 TU17 stub); advances cinematic anim track index or stops audio/VFX and sets m_flagC2,high
+0x99c000,sub_99C000,FadeManager::StartFadeIn,"Looks up XML fade row at dword_20D9E50, sets context state=1 (fade-in) and mutes/unmutes audio via sub_AB1040",high
+0x99c110,sub_99C110,FadeManager::StartFadeOut,"Looks up XML fade row at dword_20D9E50, sets context state=3 (fade-out) and mutes/unmutes audio via sub_AB1040",high
 0x99c220,sub_99C220,CinematicManager::UpdatePlaybackAndDebugScrub,"Updates scene node animator playback modes, starts cinematic sound emitter, and processes debug keyboard scrubbing",high
 0x99c530,sub_99C530,CinematicManager::StepPlaybackIfReady,Calls UpdatePlaybackAndDebugScrub when !m_field2D and !sub_62ED90(),high
+0x99c580,g4r_99c580,CinematicManager::SkipCurrentCinematic,"Migrated TU17-g4rOnly (regparm eax); stops tagged VFX (-1051803314), plays menu_cutscene_skip, invokes m_playActor/m_stopActor, clears subtitles/HUD",high
 0x99c9c0,sub_99C9C0,CinematicManager::onEvent,"P2 CinematicManager::onEvent(const IEvent*, const EventManager*)",high
+0x99cab0,sub_99CAB0,FadeManager::Update,Advances all FadeContext entries (states 0/1/2/3) and updates m_activeContext,high
+0x99cc00,sub_99CC00,FadeContext::Update,Advances single FadeContext alpha for fade-in (state 1) or fade-out (state 3),high
+0x99cea0,sub_99CEA0,FadeContext::SetStaticAlpha,Sets FadeContext alpha directly and resets fadeInMs/fadeOutMs timers,high
+0x99d0e0,sub_99D0E0,DebugTab::AddTweakableProperty,Creates string/scalar tweakable property nodes using m_alwaysNeedSymbols and NonEmptyString label,high
+0x99e870,g4r_99e870,Character::getProperty,Migrated from g4r_99e870 into Character.cpp; Character vslot [29] (200-case character property getter),high
+0x9a1190,sub_9A1190,DebugTweakableGroup::FindOrCreateChild,Searches child vector (+40) by g4_std::string::compare or inserts new tweakable node,high
+0x9a1c30,sub_9A1C30,Character::ResolveCoverEndPosition,Migrated from g4r_9a1c30; raycasts left/right around cover corner and updates cover end position (+44..+52),medium
+0x9a1e30,sub_9A1E30,Character::ComputeFlankingApproachPosition,Migrated from g4r_9a1e30; computes offset position perpendicular/behind target with optional physics raycast check,medium
+0x9a27e0,sub_9A27E0,Character::IsTargetInVehicleRange,Migrated from g4r_9a27e0; checks distance and LOS/vehicle bounds against combat target,medium
+0x9a2b80,sub_9A2B80,CameraManager::Update,"Migrated from g4r_9a2b80; updates active camera, advances pos/collision/lookAt/targetOffset/fov interpolators, sphere-sweep collision, roll/shake, and audio listener",high
+0x9a5670,sub_9A5670,CameraManager::UpdateFollowTargetHandle,Migrated from g4r_9a5670; updates weak handle to target LevelObject in camera manager,high
+0x9a5700,sub_9A5700,CameraManager::GetModeCamera,Switches activeMode (0..7) to return follow/vehicle/flying/fps/debug/scene/cinematic/turret camera,high
+0x9a5920,sub_9A5920,CameraManager::GetActiveCameraHandle,SysV 4-byte sret (ret 0x4) returning handle/pointer to active camera,medium
 0x9a5c10,g4r_9a5c10,SceneCamera::init,"CinematicAndSceneCamera.cpp: migrated Direct-Inline g4r_9a5c10; initializes scene camera from RIO node, calls DeclareProperties (vslot +0x60), and resolves position/look-at/FOV",high
 0x9a5f80,sub_9A5F80,FlyingCamera::init,CameraSubclasses.cpp & CameraImpl.cpp: inlined clean body in FlyingCamera::init with 1-line sub_9A5F80 forwarder,high
 0x9a6530,g4r_9a6530,DebugCamera::init,CameraSubclasses.cpp: migrated Direct-Inline g4r_9a6530; resets debug camera orientation/FOV and optionally clones active camera transform,high
+0x9a6d10,sub_9A6D10,CameraManager::SetAnchorPosition,Migrated from g4r_9a6d10; writes anchor position (+0x50..+0x5b) and updates camera look-at,medium
+0x9a6da0,sub_9A6DA0,CameraManager::ApplyTransitionBlend,Migrated from g4r_9a6da0; configures posInterp/lookAtInterp/fovInterp transition duration from pendingBlendDurMs,high
+0x9a83b0,sub_9A83B0,CameraManager::ConstructCinematicCamera,Migrated from g4r_9a83b0; placement-constructs CinematicCamera or scene camera,medium
+0x9a86f0,sub_9A86F0,CameraManager::SetActiveMode,Migrated from g4r_9a86f0; transitions activeMode (+0x10) and updates activeCamera (+0x14) with blend,high
+0x9a8b80,g4r_9a8b80,Character::notifyAttacked,Migrated from g4r_9a8b80 into Character.cpp; Character vslot [131] (records attacker and alerts nearby friendly characters),high
+0x9a93f0,sub_9A93F0,Character::AssignCombatTokenOwner,Binds target combat token owner (+4028) and reciprocal target handle (+4100) with expiry timestamp,high
+0x9a9450,sub_9A9450,Character::ClearFireEffect,"Clears on-fire byte (+2248), stops fire VFX (+3940), resets damage attacker handle (+1128)",high
+0x9a9570,sub_9A9570,Character::ClearMeleeTokenOwner,"Clears melee token owner (+4064), reciprocal owner back-link (+4104), and expiry (+4068)",high
+0x9a95c0,sub_9A95C0,Character::ResetCombatToken,Clears combat token owner (+4028) and empties combat token requester list (+4048..+4052),high
+0x9a9da0,sub_9A9DA0,Character::RequestCombatToken,Prints '%s Request %s Combat Token' and '[isCurrentOwnerTimerExpired]'/'[isCurrentOwnerDead]'/etc. when byte_20D75D4 is set,high
+0x9aa620,sub_9AA620,Character::GrantCombatTokenToRandomRequester,Prints '%s giving combat token to %s' and assigns random requester from +4048..+4052 with 3000 ms expiry,high
+0x9aa730,sub_9AA730,Character::ResetMeleeTokens,"Clears melee token owner (+4064), co-owner list (+4072), and requester list (+4084)",high
+0x9aa800,sub_9AA800,Character::UpdateOnFireDamage,Applies fire tick damage via vcall+140 (type 8) and extinguishes after 10000 ms or in deep water,high
+0x9aa950,sub_9AA950,Character::RelinquishCombatToken,Prints '%s Relinquish %s Combat Token' and clears target combat token + requester list,high
+0x9aac80,sub_9AAC80,Character::RemoveMeleeCoOwner,Erases member from melee co-owner list (+4072..+4076) and clears member+4104 handle,high
+0x9aad50,sub_9AAD50,Character::RemoveMeleeRequester,Erases member from melee requester list (+4084..+4088) and clears member+4104 handle,high
+0x9ab9e0,sub_9AB9E0,Character::RemoveFromMeleeToken,Migrated from g4r_9ab9e0; prints '%s removed owner/co-owner/requesters %s' or transfers owner to random co-owner,high
+0x9abcf0,sub_9ABCF0,Character::RelinquishMeleeToken,Prints '%s relinquished %s melee token' and calls sub_9AB9E0,high
+0x9abdf0,sub_9ABDF0,Character::NotifyDespawned,Clears combat/melee token references to despawned Character (RTTI dword_20D75F0),high
 0x9abf10,g4r_9abf10,BehaviorManager::ClearBehaviors,Migrated g4r_9abf10 Direct-Inline; destroys all Behavior* values in m_behaviors and resets RB-tree,high
 0x9abfa0,g4r_9abfa0,BehaviorManager::ClearSingletonBehaviors,Migrated g4r_9abfa0 (export g4w3d1_9abfa0); invokes ClearBehaviors on BehaviorManager::GetInstance(),high
 0x9ac180,sub_9AC180,BehaviorManager::~BehaviorManager,D0 deleting destructor for BehaviorManager,high
+0x9ac350,sub_9AC350,Character::SetVehicle,"Binds m_vehicle handle (+1840) and updates skinned mesh render priority (150 for open-top vehicles, else 0)",high
+0x9acd20,sub_9ACD20,Character::TriggerEnterVehicle,"Sets m_targetVehicleHandle, sets m_vehicleInteractFlags|=2, calls sub_891840",high
+0x9ace60,g4r_9ace60,Character::triggerExitVehicle,Migrated from g4r_9ace60 into Character.cpp; Character vslot [167] (starts vehicle exit sequence and 5s timeout),high
+0x9ad330,sub_9AD330,Character::OnActionAnimationFinished,"Unlocks m_lockedAnimActionId and handles completion for actions 4, 5, 41, 152, 466",high
+0x9ad540,sub_9AD540,Character::StopWaterSplashVfx,Stops water splash VFX (+3944) via sub_7B1980 and clears handle via sub_5F7820,high
+0x9af650,sub_9AF650,Character::SpawnWaterSplashVfx,Migrated from g4r_9af650 (regparm eax); spawns VFX id charWords[988] at character pos via sub_7B30D0 and stores at +3944,high
+0x9afc10,sub_9AFC10,Character::ApplyBurnedMaterialAndDeathVfx,"Migrated from g4r_9afc10; spawns m_onDeathVFX (+2416), checks char_ material, applies L1_----_Al_----_----_----_Dm technique",high
+0x9affd0,g4r_9affd0,Character::vslot84_v182_added,Migrated from g4r_9affd0 into Character.cpp; Character vslot [84] (handles damage/ragdoll impact VFX and SFX),high
+0x9b0440,sub_9B0440,Character::UseCarRepairKitItem,"Migrated from g4r_9b0440; checks inventory item 8, repairs player vehicle via sub_87B210, plays sfx_car_health and spawns VFX 120",high
+0x9b0890,sub_9B0890,Character::EnsureWaterSplashVfx,Migrated from g4r_9b0890; updates player water VFX id (+3952) and respawns via sub_9AF650 when id changes,high
+0x9b09e0,sub_9B09E0,Character::UpdateWaterSplashVfx,"Migrated from g4r_9b09e0; stops water splash VFX when out of water, or ensures default VFX 211 via sub_9B0890",high
 0x9b0ec0,g4r_9b0ec0,CinematicManager::CaptureCameraKeyframe,"Migrated g4r_9b0ec0 (regparm(eax,edx), export g4w3d1_9b0ec0); updates camera ancestor transforms up to m_handle3C and saves pos/target/up into m_vecF4[frameIndex]",high
 0x9b1190,sub_9B1190,CinematicManager::SampleCameraAtTime,Evaluates animation controller + animator at sampleTime and captures camera keyframe into m_vecF4[frameIndex],high
+0x9b1bb0,g4r_9b1bb0,Character::initPhysic,Migrated from g4r_9b1bb0 into Character.cpp; Character vslot [128] (initializes character physics controller and ragdoll),high
+0x9b2010,g4r_9b2010,Character::ComputeVehicleRoadPath,"Migrated TU17-g4rOnly (Mislabeled Pair #1 real 0x9b2010); queries road waypoint graph (sub_705340/sub_705F20), blocks U-turns, computes lanes & corner waypoints into embedded Path (+1276)",high
+0x9b4460,sub_9B4460,Character::NavigateToPointIfNeeded,Checks ShouldRecomputeVehiclePath or sub_986600; falls back to sub_9B3800,high
+0x9b4550,sub_9B4550,Character::UpdateVehicleStopNearTarget,Migrated from g4r_9b4550; brakes vehicle (vcall+444) when within 500 cm of target stop point or path failed,high
+0x9b47f0,sub_9B47F0,Character::UpdateVehicleChaseTarget,"Checks IsVehicleObject and WantedLevelManager::DoesCurrentLevelRamTarget(), navigates to target vehicle",high
+0x9b49d0,sub_9B49D0,Character::UpdateVehicleFlankPursuit,"Migrated from g4r_9b49d0; computes side/behind flank offset (+250 side, -150 fwd) around target vehicle",high
+0x9b4eb0,sub_9B4EB0,Character::UpdateVehicleInterceptPursuit,"Migrated from g4r_9b4eb0; computes ahead/side intercept offset (+300 fwd, +500 side) and transitions state to 3 within 1000 cm",high
+0x9b5340,sub_9B5340,Character::NavigateAroundTargetVehicle,"Queries car_body-node AABB, builds 7-node corner/door graph, tests AABB slab intersection, appends shortest non-intersecting path",high
+0x9b71d0,sub_9B71D0,Character::SetApproachTargetWithMode,"Sets target handle (+4244), arrival tolerance (+1176), and calls sub_9B5340(self, preferWalk)",high
+0x9b73a0,sub_9B73A0,Character::SetApproachTarget,Identical to sub_9B71D0 with preferWalk=1,high
+0x9b7550,sub_9B7550,Character::ActivateNextAssignedPath,Promotes pending path (+4284->+4280) or navigates to Marker position (+4352),high
+0x9b7760,sub_9B7760,Character::SetVehicleAutopilotEnabled,"Migrated from g4r_9b7760; enables vehicle AI speed (sub_86F550, vcall+668*0.2777778f) and sets m_charStateFlagsLo bit 9, or disables via sub_86F8E0",high
+0x9b7830,sub_9B7830,Character::UpdateVehiclePursuitWaypoints,Migrated from g4r_9b7830; appends pursuit waypoints to path using dword_20D9570 profile thresholds and sub_930080,high
+0x9b7d50,g4r_9b7d50,Character::setProperty,Migrated from g4r_9b7d50 into Character.cpp; Character vslot [30] (character property setter switch),high
+0x9b8920,sub_9B8920,Character::SetFollowLeader,"Binds follow leader handle (+1160), notifies player follower list (sub_9280B0/sub_927960), toggles m_charStateFlagsLo bit 24",high
+0x9b8a30,g4r_9b8a30,Character::ComputeOnFootNavPath,"Migrated TU17-g4rOnly; queries navmesh zone (sub_5B9750/sub_707A10/sub_7080F0), projects outside-triangle start onto nearest edge, writes waypoints into embedded Path (+1276)",high
+0x9b9e50,sub_9B9E50,Character::AssignPath,"Assigns path (+4280), loop/reverse/combat/mode/waitTime/tolerance fields, initializes vehicle/pedestrian path speed",high
+0x9ba270,sub_9BA270,Character::UpdateVehicleDirectApproach,"Drives directly toward combat target XY until within 500 cm (250000 sq), then sets pursuit state 0",high
+0x9ba510,sub_9BA510,Character::PushDebugWeaponTrajectoryLines,Pushes two 28-byte Character::DebugWeaponInfo trajectory segments into vector (+3520),high
+0x9bb3d0,sub_9BB3D0,PopulateCharacterDataIdTables,Resizes and populates dword_20D7620/62C/638 ID tables from XML arrays dword_20DA0D0/110/0F0,high
+0x9bb5e0,sub_9BB5E0,LoadCharacterPresetXmlTables,Loads 3 character preset XML tables via sub_8F6420/sub_8F6610 and calls sub_9BB3D0,high
+0x9bb650,sub_9BB650,WaypointQuadtreeNode::QueryRange,"Migrated from g4r_9bb650 (regparm eax,edx); recursive 4-child quadtree range query skipping flag 8, appends to vector<PathFindingNodeDist<Waypoint>>",high
+0x9bb8a0,sub_9BB8A0,NavMeshQuadtreeNode::QueryRange,"Migrated from g4r_9bb8a0 (regparm eax,edx); recursive 4-child quadtree range query skipping flags 0x120, appends to vector<PathFindingNodeDist<NavMesh>>",high
+0x9bbb00,sub_9BBB00,Character::FindRandomNearbyNavPoint,Migrated from g4r_9bbb00 (SysV 12-byte sret); expanding-radius query on road waypoint or navmesh quadtree returning random nearby point,high
+0x9bc3d0,sub_9BC3D0,RbTree::InsertUniqueKeyNode,"Allocates 44-byte Rb_tree node, deep-copies inner Rb_tree via M_copy, inserts into dword_20D7CDC",high
+0x9bc4f0,sub_9BC4F0,RbTree::InsertUnique,Inserts unique uint32 key into global Rb_tree rooted at dword_20D7CE0 using sub_9BC3D0,high
 0x9bc7d0,g4r_9bc7d0,LookupDefaultAnimIdByName,"Migrated g4r_9bc7d0 Direct-Inline; looks up animation ID by signed-char Boost hash_combine (movsx ecx, byte ptr [esi] at x86 0x9bc931) in anim map bucket 0xA347D0D1",high
 0x9c0920,sub_9C0920,VehicleCamera::init,CameraSubclasses.cpp & CameraImpl.cpp: inlined clean body in VehicleCamera::init with 1-line sub_9C0920 forwarder,high
+0x9c10f0,sub_9C10F0,Character::SetAimingEnabled,"Notifies player follow camera (sub_BFB650), updates aiming flag (+3202), clears flags 0x180000",high
+0x9c11a0,sub_9C11A0,Character::HasLineOfSightToObject,"Migrated from g4r_9c11a0; runs multi-hit physics raycast (vcall+52 with off_204B138) from head/vehicle to target, ignoring own vehicle",high
+0x9c1770,sub_9C1770,Character::CanEnterVehicleCandidate,"Tests sub_86F300, max enter range (+4844), and LOS via sub_9C11A0",high
+0x9c18f0,sub_9C18F0,Character::CanSeeTarget,"Checks view range (dword_20D9EF0+72 multiplier), FOV/alert (sub_9837F0), and throttled 1000 ms LOS raycast (sub_9C11A0)",high
+0x9c1b10,sub_9C1B10,WantedLevel::CanAnyCopSeePlayer,"Scans LevelObjectManager for police Characters (byte+189), tests LOS (sub_9C11A0) from nearest and one random cop",high
+0x9c1eb0,sub_9C1EB0,Character::UpdateTargetVisibility,Evaluates target visibility (with optional cooldown reset) and stores cached result in byte+1089,high
+0x9c20f0,sub_9C20F0,WantedLevel::IsPlayerSeenByFirstPoliceCharacter,Scans LevelObjectManager for first police Character (byte+189) and updates its visibility of the player,high
+0x9c2410,sub_9C2410,WantedLevelManager::AddCrimeWantedPoints,"Applies crime table dword_20D9470 and Wanted_PoliceBribery ability multiplier, clamps points, updates SetWantedLevel, plays sfx_wanted",high
+0x9c2720,sub_9C2720,WantedLevel::OnCharacterWitnessedCrime,Checks Character RTTI (dword_20D75F0) and police flag (+189); reports crime ID 12 to WantedLevelManager,high
+0x9c2b10,sub_9C2B10,Character::UpdateVehicleEntryAndExitTransitions,"Migrated from g4r_9c2b10 (export g4w3d2_9c2b10); drives seat/door enter-exit state machine, vehicle target validation, and door attachment",high
+0x9c3a90,sub_9C3A90,Character::EvaluateClimbAndVaultTarget,"Migrated from g4r_9c3a90 (16B sret, export g4w3d2_9c3a90); casts climb/vault probe rays and returns 16-byte contact/target result",high
 0x9c44e0,g4r_9c44e0,Character::UpdatePathStuckRecovery,"CameraImpl.cpp: migrated Option-B regparm(eax) g4r_9c44e0 + exported g4w3d1_9c44e0; tracks waypoint progress timers, frustum visibility, and teleports stuck offscreen vehicles",high
+0x9c5560,sub_9C5560,Character::ApplyClimbOrVaultRequest,Wraps sub_9C55E0 after reading character climb target state,medium
+0x9c55e0,sub_9C55E0,Character::SelectBestClimbOrVaultCandidate,Migrated from g4r_9c55e0 (export g4w3d2_9c55e0); scores candidate climb/vault targets by camera/forward alignment and distance,high
+0x9c5c00,sub_9C5C00,Character::AttachToVehicleSeatOrRoot,Migrated from g4r_9c5c00 (export g4w3d2_9c5c00); re-parents character scene node via sub_993170 and resets seat transform,high
 0x9c74e0,sub_9C74E0,UpdateAccelerometerSteeringInput,Applies accelerometer/gyro tilt steering and camera roll when CinematicManager is inactive and GameFlow state == 0x8000,high
 0x9c8890,sub_9C8890,FPSCamera::update,CameraSubclasses.cpp & CameraImpl.cpp: inlined clean body in FPSCamera::update with 1-line sub_9C8890 forwarder,high
 0x9c9240,g4r_9c9240,FPSCamera::exit,"CameraSubclasses.cpp: migrated Direct-Inline g4r_9c9240; restores camera preset FOV, clears HUD sniper flag, and unregisters HUD lock target",high
+0x9c9460,sub_9C9460,Character::ApplyVehicleDoorRootTransform,Migrated from g4r_9c9460 (export g4w3d2_9c9460); aligns character position/rotation to vehicle door anchor node,high
 0x9c98d0,g4r_9c98d0,DebugCamera::UpdateTouchInput,CameraImpl.cpp: migrated Direct-Inline g4r_9c98d0; queries active touch list via sret vslot +0x4c and updates debug camera orbit/pan/zoom,high
+0x9cbfc0,sub_9CBFC0,CameraManager::StartCameraTransition,"Migrated from g4r_9cbfc0 (regparm edx/eax, export g4w3d2_9cbfc0); switches active camera mode/target with blend duration",high
+0x9cd080,sub_9CD080,CinematicManager::BindCinematicCameraNode,Migrated from g4r_9cd080 (export g4w3d2_9cd080); binds active camera scene node to cinematic manager (+240),high
+0x9cd5f0,sub_9CD5F0,Character::UpdateVehicleDriverAndPassengerBehavior,"Migrated from g4r_9cd5f0 (export g4w3d2_9cd5f0); updates in-vehicle animations, steering/lean pose, and drive-by state",high
+0x9ce370,sub_9CE370,Character::RequestMeleeOrRangedAttack,Migrated from g4r_9ce370 (export g4w3d2_9ce370); validates combat state and dispatches attack animation/action,medium
 0x9ce8e0,g4r_9ce8e0,FlyingCamera::update,"CameraSubclasses.cpp: migrated Direct-Inline g4r_9ce8e0; updates aircraft chase camera orbit, touch/gamepad input, quaternion slerp, and collision check",high
 0x9cf9e0,g4r_9cf9e0,VehicleCamera::update,"CameraSubclasses.cpp: migrated Direct-Inline g4r_9cf9e0; updates vehicle chase camera speed/boost curve, auto-center orbit, rear-view flip, and terrain collision",high
+0x9d40b0,sub_9D40B0,CharacterAnimator::StartBaseLayerAction,"Migrated from g4r_9d40b0 (export g4w3d2_9d40b0); configures base animation layer slot, playback rate, and blend time",high
+0x9d4450,sub_9D4450,Character::PlayActionAnimation,"Resolves action ID via anim manager, checks lock/interrupt rules (prints Prevented main %i from interrupting main %i), starts base or upper layer",high
+0x9d4c70,sub_9D4C70,Character::OnLandFromFall,"Plays landing anim 112/122, computes fall damage from m_fallDuration, triggers ragdoll impulse if health <= 0",high
+0x9d5250,g4r_9d5250,Character::AttachCharacterToVehicleSeat,"TU17-g4rOnly (export g4w3d2_9d5250, Pair #2 true 0x9d5250); attaches character to vehicle seat node and disables on-foot physics",high
+0x9d5520,sub_9D5520,Character::EndPushOutOfVehicle,"Pair #2 true 0x9d5520 (header fixed from 0x9d5250); clears hijack/push flag, releases occupant, calls AttachCharacterToVehicleSeat",high
+0x9d5630,sub_9D5630,Character::FinishEnterVehicleSeat,Completes vehicle entry sequence or delegates to AttachCharacterToVehicleSeat and notifies vehicle via sub_86D5E0,high
+0x9d5700,g4r_9d5700,Character::moveToVehicle,Migrated from g4r_9d5700 into Character.cpp; Character vslot [166] (navigates character to target vehicle entry door),high
+0x9d5c90,g4r_9d5c90,Character::AttachCharacterToVehicleDoor,"TU17-g4rOnly (export g4w3d2_9d5c90, Pair #3 true 0x9d5c90); attaches/detaches character relative to vehicle door for enter/exit/eject",high
+0x9d6090,sub_9D6090,Character::UpdateFreeClimb,Pair #3 true 0x9d6090 (header fixed from 0x9d5c90); reads FreeClimb_Speed config and dispatches free-climb sub-states 1..11,high
+0x9d6530,sub_9D6530,Character::RestoreIdleOrStanceAnimation,Restores idle/stance action (200/163/77/157) when current upper-body action permits interruption,high
+0x9da470,sub_9DA470,Character::ClearBlendOverrides,Migrated from g4r_9da470 (export g4w3d2_9da470); resets directional blend overrides and aim blend state,medium
+0x9da760,sub_9DA760,Character::UpdateLocomotionAndTurnBlend,"Migrated from g4r_9da760 (softfp long double/double return, export g4w3d2_9da760); updates walk/run/strafe/turn animation blend weights",high
+0x9dbc20,sub_9DBC20,Character::ResetVehicleAndActionState,"Detaches from vehicle seat/door, clears interaction/combat flags, resets movement state and enter-vehicle task",high
+0x9dcd00,g4r_9dcd00,Character::move,Migrated from g4r_9dcd00 into Character.cpp; Character vslot [143] (TU17 g4r-only locomotion facing and speed update),high
+0x9dd280,sub_9DD280,CharacterAnimator::ApplyRootMotionDelta,"Migrated from g4r_9dd280 (regparm eax, export g4w3d2_9dd280); applies animation root-motion displacement to character physics controller",high
+0x9ddef0,sub_9DDEF0,Character::DispatchAnimEventWrapper,Forwards character animation event callback into sub_9DDF90,medium
+0x9ddf90,sub_9DDF90,Character::HandleAnimEventPrimary,"Migrated from g4r_9ddf90 (Direct-Inline, shares HandleCharacterAnimEventImpl with 0x9def80); handles footsteps, VFX, weapon/combat/vehicle anim events",high
+0x9def80,sub_9DEF80,Character::HandleAnimEventSecondary,"Migrated from g4r_9def80 (regparm eax, export g4w3d2_9def80, shares HandleCharacterAnimEventImpl); handles secondary character anim event callbacks",high
+0x9dffc0,sub_9DFFC0,Character::UpdateTurnInPlacePhase,Migrated from g4r_9dffc0 (export g4w3d2_9dffc0); advances turn-in-place phase timer (+2348) and updates rotation blend,medium
+0x9e0320,sub_9E0320,Character::OnAimBlendFinished,Handles post-blend transitions for drive-by actions 12/13 and 15/16 -> 26/27 and re-enables aim ready flag (+2881),high
+0x9e1580,sub_9E1580,Character::StartReloadAnim,Migrated from g4r_9e1580 (export g4w3d2_9e1580); starts cover reload (392/393/412/413) or standing reload (79) using weapon reload rate,high
+0x9e17e0,sub_9E17E0,Character::PlayDeathAnimation,"Selects water/ragdoll/special/standing death animation (103/104/337/338/11), stops weapon & voice SFX, releases vehicle driver state",high
+0x9e28d0,g4r_9e28d0,Character::applyDamage,"Migrated from g4r_9e28d0 into Character.cpp; Character vslot [35] (damage filter, armor/health reduction, hit reaction, crime, and death)",high
+0x9e54b0,g4r_9e54b0,Character::clean,Migrated from g4r_9e54b0 into Character.cpp; Character vslot [17] (exports g4w3d2_9e54b0 for NPC.cpp and LinkerSymbolBridge.inl:9308; distinct from 0x9e62b0),high
+0x9e62b0,sub_9E62B0,Character::UpdateClimbLedgeDetection,"Migrated from g4r_9e62b0 (export g4w3d2_9e62b0, Pair #4 header fixed from 0x9e54b0); sweeps ledge/climb rays and starts climb states",high
+0x9e6d90,sub_9E6D90,Character::StartVehicleHijackOrEnter,"Migrated from g4r_9e6d90 (regparm edx/eax, export g4w3d2_9e6d90); validates vehicle door/occupant and starts enter or hijack sequence",high
+0x9e7900,sub_9E7900,Character::ProbeFreeClimbSurface,Migrated from g4r_9e7900 (export g4w3d2_9e7900); performs free-climb surface raycast probe via CharVehClimbQueryIn/Out,high
+0x9e7c40,g4r_9e7c40,Character::updatePhysic,"Migrated from g4r_9e7c40 into Character.cpp; Character vslot [108] (steps character physics proxy, ground state, and fall probe)",high
+0x9e9740,sub_9E9740,Character::EjectFromVehicle,"Plays eject anim 40 if available, detaches via AttachCharacterToVehicleDoor, restores collisions, releases seat and topples vehicle",high
+0x9e99d0,g4r_9e99d0,Character::startThrowOutOfVehicle,Migrated from g4r_9e99d0 into Character.cpp; Character vslot [158] (initiates carjack throw-out sequence),high
+0x9ea830,g4r_9ea830,Character::startPushOutOfVehicle,Migrated from g4r_9ea830 into Character.cpp; Character vslot [163] (initiates carjack push-out sequence),high
+0x9eace0,sub_9EACE0,Character::StopAimingOrCombatAction,"Migrated from g4r_9eace0 (regparm eax/edx, export g4w3d2_9eace0); cancels aim/drive-by pose, restores stance/idle anim, stops weapon & voice emitter",high
+0x9eb410,sub_9EB410,Character::UpdateAimAndUpperBodyPose,"Migrated from g4r_9eb410 (regparm eax, export g4w3d2_9eb410); updates drive-by, cover-aim, and on-foot upper-body aim IK, slerp, and pose transitions",high
+0x9ed550,sub_9ED550,Character::RequestStartAimOrFire,"Validates player/cover/vehicle weapon state and initiates aim/drive-by firing state (+968, +2424)",high
+0x9ee090,sub_9EE090,Character::AttachWeaponMeshesToHands,Migrated from g4r_9ee090 (export g4w3d2_9ee090); binds primary/secondary weapon meshes to l_h_weapon-node and r_h_weapon-node (swapping for non-ATV drivers),high
+0x9f1f40,sub_9F1F40,Character::OnAnimationFinished,"Migrated from g4r_9f1f40 (export g4w3d2_9f1f40); main animation completion state machine handling climb, cover, reload, vehicle, and combat follow-ups",high
 0x9f3350,sub_9F3350,CinematicDialog::PlayEndAnimation,Resolves m_endAnimName via LookupDefaultAnimIdByName and plays single or random-variant end animation on m_speakerCharacter,high
 0x9f34f0,sub_9F34F0,CinematicDialog::Update,"Ticks dialog delay/display/audio timers, triggers end animation when start animation finishes, and stops dialog on expiry or skip",high
 0x9f3aa0,g4r_9f3aa0,CinematicManager::SetPlaybackState,"Migrated g4r_9f3aa0 (G4C=9, export g4w3d1_9f3aa0); transitions cinematic playback state (0/1/3/4), locks/restores WantedLevelManager, hides/restores HUD/VFX/characters",high
 0x9f4720,g4r_9f4720,CinematicManager::StopAndCleanup,"Migrated g4r_9f4720 (export g4w3d1_9f4720); stops cinematic audio, restores entities/camera/gameflow, and releases Collada resources",high
+0x9f4a70,sub_9F4A70,CinematicManager::LoadAndPlayCinematic,"Migrated from g4r_9f4a70 (g4pad=3, export g4w3d2_9f4a70); loads .bdae/_lowres/_clips/_events/.cut Collada scenes, binds camera/animators, samples camera track",high
 0x9f6de0,sub_9F6DE0,CinematicManager::Update,"Updates streaming camera keyframe ring buffer ('Animation streaming reset'), playback state machine, fade-out stop check, and global CinematicDialog; g4pad_9f6de0 target",high
+0x9f7790,sub_9F7790,Character::UpdateCollisionsAndRagdoll,"Migrated from g4r_9f7790 (export g4w3d2_9f7790); processes vehicle impact damage/ragdoll launch, syncs 15 ragdoll bone matrices, captures snapshot frame",high
+0x9f8c90,sub_9F8C90,CharacterAnimator::Update,"Migrated from g4r_9f8c90 (export g4w3d2_9f8c90); updates anim graph blend weights, 6 track wrap/end states, root motion, completion callbacks, and aim update",high
+0x9fa1a0,g4r_9fa1a0,Character::UpdateCharacterCore,"TU17-g4rOnly (regparm edx/eax, export g4w3d2_9fa1a0); main per-frame Character update (movement, climb, water, vehicles, combat, ragdoll, animator)",high
+0x9fc930,g4r_9fc930,Character::Update,Migrated from g4r_9fc930 into Character.cpp; Character vslot [6] (exports g4w3d2_9fc930; calls TestSnapToFloor and tail-calls g4w3d2_9fa1a0),high
 0x9fc980,sub_9FC980,CinematicDialog::ShowSimpleDialog,"Formats '<b>%s:</b> ', maps dialogType 0..29 (DefaultDialog..VehicleDialog), dispatches HUD dialog and starts voice audio",high
+0x9fd4a0,g4r_9fd4a0,CinematicManager::DispatchCinematicOrCharacterAnimEvent,"TU17-g4rOnly (export g4w3d2_9fd4a0); dispatches Collada animation event tags (VFX, SFX, fade, weapon, camera) for cinematics and characters",high
+0x9fe180,sub_9FE180,CinematicManager::AnimEventForwarder,"Migrated from g4r_9fe180 (Direct-Inline, bloated 6->2 C++ sig kept verbatim); forwards non-null event payload (a6) to DispatchCinematicOrCharacterAnimEvent(a5, a6)",high
+0x9fe1a0,g4r_9fe1a0,CinematicManager::OnCinematicAnimEvent,"TU17-g4rOnly (export g4w3d2_9fe1a0, called by CinematicAndFadeManagers.cpp and 0x9f4a70); Collada cinematic animation event callback",high
 0x9fece0,sub_9FECE0,CinematicDialog::ShowCharacterDialog,Shows speaker-bound HUD dialog with start/variant character animation and voice audio,high
+0x9ff990,sub_9FF990,Character::CancelClimbAndResetMovement,"Cancels active climb/vault/fall states, resets camera/physics/root offsets, returns to idle anim 156",high
+0xa00190,g4r_a00190,Character::ComputeVehicleEnterExitRootOffset,"TU17-g4rOnly (regparm eax, export g4w3d2_a00190, Pair #5 true 0xa00190); computes animated root offset between character and vehicle door/seat",high
+0xa00e50,sub_A00E50,Character::RefreshVehicleEnterExitRootOffset,Pair #5 true 0xa00e50 (header fixed from 0xa00190 + fixed broken lifted getAnimatorNode 3rd arg); refreshes vehicle enter/exit root offset via 0xa00190,high
+0xa00f00,sub_A00F00,Character::ExitVehicle,"Stops character, leaves combat pose, plays vehicle exit anim 39 (or immediate detach), calls AttachCharacterToVehicleDoor and ComputeVehicleEnterExitRootOffset",high
+0xa01190,g4r_a01190,Character::startThrownOutVehicle,Migrated from g4r_a01190 into Character.cpp; Character vslot [173] (starts thrown-out animation state and calls g4w3d2_a00190),high
+0xa02540,g4r_a02540,Character::init,"Migrated from g4r_a02540 into Character.cpp; Character vslot [16] (exports g4w3d2_a02540; initializes character runtime state, anims, and health)",high
 0xa049d0,sub_A049D0,BindCinematicAnimationStreamHandle,Binds intrusive-refcounted animation stream handle onto its holder slot and marks dirty,medium
 0xa160a0,g4_std::vector_CameraParameters_2b7d80::M_fill_insert,g4_std::vector_CameraParameters_2b7d80::M_fill_insert,CameraImpl.cpp: replaced 650-line unrolled SIMD fill-insert with clean 36-byte CameraParamRaw copy/memmove implementation,high
 0xa18800,sub_A18800,TemplateData::GetName,"Vtable slot [4] (+0x10); calls GetMetaValue(\id\""","false)"""

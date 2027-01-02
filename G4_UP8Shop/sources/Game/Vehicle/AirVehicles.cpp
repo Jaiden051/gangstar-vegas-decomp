@@ -31,8 +31,8 @@ extern "C" {
 // Non-Wave3B boundary helpers still in Recovered/*.c
 int32_t   g4r_8a62d0(int32_t g4p_a1);
 int32_t   g4r_9335e0(uint32_t *g4p_eax0, int32_t g4p_a2);
-int32_t   g4r_97fec0(int32_t g4p_a1, float *g4p_a2);
-float    *g4r_97ff70(int32_t g4p_a1, float *g4p_a2);
+int32_t   g4w3d2_97fec0(int32_t g4p_a1, float *g4p_a2);
+float    *g4w3d2_97ff70(int32_t g4p_a1, float *g4p_a2);
 int32_t   g4r_9cb030(int32_t g4p_a1, uint32_t g4p_a2, int32_t g4p_a3, float g4p_a4,
                      int32_t g4p_a5, int32_t g4p_a6, int32_t g4p_a7, float g4p_a8);
 uint32_t *g4r_d505d0(uint32_t *g4p_this, char *g4p_a2, uint32_t *g4p_a3, int32_t g4p_a4);
@@ -1452,7 +1452,7 @@ void Jetpack::vslot160_v182_added(bool a2, uint8_t a3, bool a4)
     const int32_t driverAddr = static_cast<int32_t>(reinterpret_cast<uintptr_t>(driver));
     sub_995690(driver);
     sub_9873B0(driverAddr);
-    g4r_97fec0(driverAddr, ejectVel);
+    g4w3d2_97fec0(driverAddr, ejectVel);
 
     // Preserve exact lrand48() call ordering (Z, Y, X) from v1.8.2f x86.
     const long rz = lrand48();
@@ -1470,7 +1470,7 @@ void Jetpack::vslot160_v182_added(bool a2, uint8_t a3, bool a4)
         randDir[1] * m_afterExplosionPlayerAngularVelocity,
         randDir[2] * m_afterExplosionPlayerAngularVelocity,
     };
-    g4r_97ff70(driverAddr, ejectAngVel);
+    g4w3d2_97ff70(driverAddr, ejectAngVel);
 
     auto *camSubObj = *reinterpret_cast<void **>(static_cast<uint8_t *>(sub_5F2A60()) + 24);
     if (camSubObj != nullptr)

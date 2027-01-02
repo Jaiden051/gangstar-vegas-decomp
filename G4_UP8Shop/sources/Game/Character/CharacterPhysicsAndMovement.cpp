@@ -28,230 +28,1935 @@
 #include "Game/Rendering/SceneUserDataAndGameplayMisc.h"
 #include "Game/Vehicle/Vehicle.h"
 #include "Game/Character/TU17_CharacterAndAnimation.h"
+#include <cmath>
 #include <cstddef>
+#include <cstdio>
 #include <cstring>
 #include <new>
 
-extern "C" void g4r_968930(void);
-extern "C" void g4r_96d3d0(void);
-extern "C" void g4r_96e100(void);
-extern "C" void g4r_97a990(void);
-extern "C" void g4r_97b650(void);
-extern "C" void g4r_97c540(void);
-extern "C" void g4r_97c840(void);
-extern "C" void g4r_97c970(void);
-extern "C" void g4r_97c9f0(void);
-extern "C" void g4r_97cc40(void);
-extern "C" void g4r_97cd30(void);
-extern "C" void g4r_97d5f0(void);
-extern "C" void g4r_97d8b0(void);
-extern "C" void g4r_97ddc0(void);
-extern "C" void g4r_97ff70(void);
-extern "C" void g4r_981a10(void);
-extern "C" void g4r_981ac0(void);
-extern "C" void g4r_982190(void);
-extern "C" void g4r_982630(void);
-extern "C" void g4r_983a50(void);
-extern "C" void g4r_9879b0(void);
-extern "C" void g4r_988330(void);
-extern "C" void g4r_9883e0(void);
-extern "C" void g4r_988460(void);
-extern "C" void g4r_98c400(void);
-extern "C" void g4r_98cba0(void);
-extern "C" void g4r_992a00(void);
-extern "C" void g4r_993170(void);
-extern "C" void g4r_995690(void);
-extern "C" void g4r_9fe180(void);
+// Runtime tracked-allocator free (Core/RecoveredDecompFuncs.inl, 0x4ebe40).
+int sub_4EBE40(int a1);
+// Ragdoll bone mapping table in NativeRwData_3C3b.cpp (15 entries x 3 words: ragdollName, boneName, index).
+extern "C" uint32_t off_20308C8[];
 
-// ----------------------------------------------------------------------------
-// Function: sub_965130  (binary VA: 0x965130)
-// Original: sub_965130
-// ----------------------------------------------------------------------------
-int sub_965130(void *a1_raw, int a2)
+namespace {
+
+constexpr float kDegreesToRadiansF = 0.017453292f;
+constexpr double kDegreesToRadiansD = 0.017453292519943295;
+constexpr uint32_t kMaxPtrVecElements = 0x3FFFFFFFu;
+constexpr uint32_t kMaxTripleWordVecElements = 0x15555555u;
+constexpr int kRagdollBoneCount = 15;
+constexpr int kQuadBatchCapacity = 100;
+
+struct CharPhysPtrVec {
+    void **begin;
+    void **end;
+    void **cap;
+};
+
+struct CharPhysPtrVecList {
+    CharPhysPtrVec *begin;
+    CharPhysPtrVec *end;
+    CharPhysPtrVec *cap;
+};
+
+struct CharPhysActorEventItem {
+    void *vptr;
+    void *actor;
+    int32_t pinIndex;
+};
+
+struct CharPhysActorEventVec {
+    CharPhysActorEventItem *begin;
+    CharPhysActorEventItem *end;
+    CharPhysActorEventItem *cap;
+};
+
+struct CharPhysSwfString {
+    int8_t mode;
+    char inlineBuf[7];
+    int32_t allocTag;
+    void *heapPtr;
+    int16_t field10;
+    uint8_t field12;
+    uint8_t flags;
+};
+static_assert(sizeof(CharPhysSwfString) == 20, "CharPhysSwfString size mismatch");
+
+struct CharPhysSwfEventArg {
+    CharPhysSwfString name;
+    uint8_t value[12];
+};
+static_assert(sizeof(CharPhysSwfEventArg) == 32, "CharPhysSwfEventArg size mismatch");
+
+struct CharPhysQuadBatchEntry {
+    uint32_t words[29];
+};
+static_assert(sizeof(CharPhysQuadBatchEntry) == 116, "CharPhysQuadBatchEntry size mismatch");
+
+struct CharPhysBufferDesc {
+    uint32_t type;
+    uint32_t usage;
+    uint32_t byteSize;
+    uint32_t initialData;
+    uint8_t flag10;
+    uint8_t flag11;
+    uint8_t pad12[2];
+};
+
+struct CharPhysRagdollCreateInfo {
+    void *vptr;
+    void *owner;
+    void *emptyName;
+    void *ragdollPath;
+};
+
+struct CharPhysRagdollBoneMapEntry {
+    const char *ragdollBoneName;
+    const char *sceneBoneName;
+    uint32_t boneIndex;
+};
+
+template <typename... Args>
+void CharPhysVCallSret(void *outSret, void *obj, size_t byteOffset, Args... args)
 {
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  int result;
-
-  result = *(uint32_t *)(a1 + 1840);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 440, a2);
-  return result;
+    using Fn = void (*)(void *, void *, Args...);
+    const auto *vtable = *reinterpret_cast<const uint8_t * const *>(obj);
+    const auto fn = *reinterpret_cast<const Fn *>(vtable + byteOffset);
+    fn(outSret, obj, args...);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_965160  (binary VA: 0x965160)
-// Original: sub_965160
-// ----------------------------------------------------------------------------
-int sub_965160(const void *a1_raw, int a2)
+void CharPhysReleaseRefCounted(void *obj)
 {
-  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
-  int result;
-
-  result = *(uint32_t *)(a1 + 1840);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 444, a2);
-  return result;
+    if (obj == nullptr)
+        return;
+    const auto vtable = *reinterpret_cast<uint32_t * const *>(obj);
+    const int32_t baseOffset = *reinterpret_cast<const int32_t *>(reinterpret_cast<const uint8_t *>(vtable) - 12);
+    sub_5459C0(reinterpret_cast<uint8_t *>(obj) + baseOffset);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_965190  (binary VA: 0x965190)
-// Original: sub_965190
-// ----------------------------------------------------------------------------
-uint32_t * sub_965190(void *a1_raw, uint8_t a2, int a3)
+void CharPhysAddRefAtVtableOffset(void *obj, int32_t vtableDisp)
 {
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  uint32_t *result;
-
-  result = *(uint32_t **)(a1 + 1840);
-  if ( result != nullptr )
-  {
-    (*(void (**)(uint32_t, uint32_t, int))(*result + 448))(*(uint32_t *)(a1 + 1840), a2, a3);
-    result = *(uint32_t **)(a1 + 1840);
-    result[125] = 0;
-  }
-  return result;
+    if (obj == nullptr)
+        return;
+    const auto vtable = *reinterpret_cast<uint32_t * const *>(obj);
+    const int32_t baseOffset = *reinterpret_cast<const int32_t *>(reinterpret_cast<const uint8_t *>(vtable) + vtableDisp);
+    __sync_add_and_fetch(reinterpret_cast<volatile uint32_t *>(reinterpret_cast<uint8_t *>(obj) + baseOffset + 4), 1u);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9651F0  (binary VA: 0x9651f0)
-// Original: sub_9651F0
-// ----------------------------------------------------------------------------
-int sub_9651F0(void *a1_raw, int a2)
+void CharPhysReleaseVertexStreams(glitch::video::CVertexStreams::Self *streams)
 {
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  int result;
-
-  result = *(uint32_t *)(a1 + 1840);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 452, a2);
-  return result;
+    if (streams != nullptr &&
+        __sync_fetch_and_add(reinterpret_cast<volatile uint32_t *>(streams), 0xFFFFFFFFu) == 1u)
+    {
+        glitch::video::CVertexStreams::Destroy(streams);
+        sub_4EBE40(static_cast<int>(reinterpret_cast<uintptr_t>(streams)));
+    }
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_965220  (binary VA: 0x965220)
-// Original: sub_965220
-// ----------------------------------------------------------------------------
-int sub_965220(void *a1_raw, int a2, int a3)
+void CharPhysReleaseMaterial(glitch::video::CMaterial::Self *material)
 {
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  int result;
-
-  result = *(uint32_t *)(a1 + 1840);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 456, a2, a3);
-  return result;
+    if (material == nullptr)
+        return;
+    const bool lastInRoot = (*reinterpret_cast<uint32_t *>(material) == 2u);
+    __sync_synchronize();
+    if (lastInRoot)
+        glitch::video::CMaterial::removeFromRootSceneNode(material);
+    if (__sync_fetch_and_add(reinterpret_cast<volatile uint32_t *>(material), 0xFFFFFFFFu) == 1u)
+    {
+        glitch::video::CMaterial::Destroy(material);
+        sub_4EBE40(static_cast<int>(reinterpret_cast<uintptr_t>(material)));
+    }
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_965280  (binary VA: 0x965280)
-// Original: sub_965280
-// ----------------------------------------------------------------------------
-uint32_t * sub_965280(void *a1_raw)
+void CharPhysDestroyGlitchStringRep(char *data)
 {
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  uint32_t *result;
-
-  result = *(uint32_t **)(a1 + 1836);
-  if ( result != nullptr )
-    return (uint32_t *)(*(int (**)(int, uint32_t))(*(uint32_t *)((char *)result + *(uint32_t *)(*result - 12)) + 52))(
-                       (int)(uintptr_t)(result) + *(uint32_t *)(*result - 12),
-                       0);
-  return result;
+    int32_t *rep = reinterpret_cast<int32_t *>(data - 12);
+    if (rep != reinterpret_cast<int32_t *>(&unk_20D3E6C) &&
+        __sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(data) - 1, -1) <= 0)
+    {
+        sub_4EBE40(static_cast<int>(reinterpret_cast<uintptr_t>(rep)));
+    }
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_965380  (binary VA: 0x965380)
-// Original: sub_965380
-// ----------------------------------------------------------------------------
-int sub_965380(const void *a1_ptr)
+void CharPhysPtrVecCopyInit(CharPhysPtrVec *dst, const CharPhysPtrVec *src)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  uint16_t *v1;
-  unsigned int v2;
-  uint16_t *v3;
-  uint16_t *v4;
-  unsigned int v5;
-  uint16_t *v6;
-
-  v1 = (uint16_t *)(a1 + 1208);
-  *(uint32_t *)(a1 + 1272) = 0;
-  v2 = 32;
-  if ( ((a1 + 1208) & 1) != 0 )
-  {
-    v1 = (uint16_t *)(a1 + 1209);
-    *(uint8_t *)(a1 + 1208) = 0;
-    LOWORD(v2) = 31;
-    if ( ((a1 + 1209) & 2) == 0 )
-      goto LABEL_3;
-  }
-  else if ( (((uint8_t)a1 - 72) & 2) == 0 )
-  {
-    goto LABEL_3;
-  }
-  *v1 = 0;
-  v2 -= 2;
-  ++v1;
-LABEL_3:
-  memset(v1, 0, 4 * (v2 >> 2));
-  v3 = &v1[2 * (v2 >> 2)];
-  if ( (v2 & 2) != 0 )
-    *v3++ = 0;
-  if ( (v2 & 1) != 0 )
-    *(uint8_t *)v3 = 0;
-  v4 = (uint16_t *)(a1 + 1240);
-  v5 = 32;
-  if ( ((a1 + 1240) & 1) != 0 )
-  {
-    v4 = (uint16_t *)(a1 + 1241);
-    *(uint8_t *)(a1 + 1240) = 0;
-    LOWORD(v5) = 31;
-    if ( ((a1 + 1241) & 2) == 0 )
-      goto LABEL_9;
-  }
-  else if ( (((uint8_t)a1 - 40) & 2) == 0 )
-  {
-    goto LABEL_9;
-  }
-  *v4 = 0;
-  v5 -= 2;
-  ++v4;
-LABEL_9:
-  memset(v4, 0, 4 * (v5 >> 2));
-  v6 = &v4[2 * (v5 >> 2)];
-  if ( (v5 & 2) != 0 )
-    *v6++ = 0;
-  if ( (v5 & 1) != 0 )
-    *(uint8_t *)v6 = 0;
-  *(uint32_t *)(a1 + 1272) = 1;
-  *(uint32_t *)(a1 + 1240) = 8;
-  *(uint32_t *)(a1 + 1208) = 1203982336;
-  return 1203982336;
+    dst->begin = nullptr;
+    dst->end = nullptr;
+    dst->cap = nullptr;
+    const uint32_t count = static_cast<uint32_t>(src->end - src->begin);
+    if (count == 0u)
+        return;
+    if (count > kMaxPtrVecElements)
+        sub_18FFEE0();
+    const size_t byteSize = static_cast<size_t>(count) * sizeof(void *);
+    auto *mem = static_cast<void **>(::operator new(byteSize));
+    dst->begin = mem;
+    dst->end = mem;
+    dst->cap = mem + count;
+    std::memmove(mem, src->begin, byteSize);
+    dst->end = mem + count;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9654D0  (binary VA: 0x9654d0)
-// Original: sub_9654D0
-// ----------------------------------------------------------------------------
-long double sub_9654D0(const void *a1_ptr, void *a2, int a3, float a4)
+void CharPhysPtrVecPushBack(CharPhysPtrVec *vec, void *value)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int v4;
-  int v5;
+    if (vec->end != vec->cap)
+    {
+        if (vec->end != nullptr)
+            *vec->end = value;
+        ++vec->end;
+        return;
+    }
+    const uint32_t oldCount = static_cast<uint32_t>(vec->end - vec->begin);
+    uint32_t newCap = 1u;
+    if (oldCount != 0u)
+    {
+        const uint32_t doubled = oldCount * 2u;
+        newCap = (oldCount > doubled || doubled > kMaxPtrVecElements) ? kMaxPtrVecElements : doubled;
+    }
+    auto *newMem = static_cast<void **>(::operator new(static_cast<size_t>(newCap) * sizeof(void *)));
+    if (newMem + oldCount != nullptr)
+        newMem[oldCount] = value;
+    if (oldCount != 0u)
+        std::memmove(newMem, vec->begin, static_cast<size_t>(oldCount) * sizeof(void *));
+    if (vec->begin != nullptr)
+        opDelete(vec->begin);
+    vec->begin = newMem;
+    vec->end = newMem + oldCount + 1u;
+    vec->cap = newMem + newCap;
+}
 
-  if ( *(int *)(a1 + 1272) > 0 )
-  {
-    v4 = a1;
-    v5 = 0;
+void CharPhysPtrVecListPushBackCopy(CharPhysPtrVecList *list, const CharPhysPtrVec *src)
+{
+    if (list->end != list->cap)
+    {
+        if (list->end != nullptr)
+            CharPhysPtrVecCopyInit(list->end, src);
+        ++list->end;
+        return;
+    }
+    const uint32_t oldCount = static_cast<uint32_t>(list->end - list->begin);
+    uint32_t newCap = 1u;
+    if (oldCount != 0u)
+    {
+        const uint32_t doubled = oldCount * 2u;
+        newCap = (oldCount > doubled || doubled > kMaxTripleWordVecElements) ? kMaxTripleWordVecElements : doubled;
+    }
+    auto *newMem = static_cast<CharPhysPtrVec *>(::operator new(static_cast<size_t>(newCap) * sizeof(CharPhysPtrVec)));
+    if (newMem + oldCount != nullptr)
+        CharPhysPtrVecCopyInit(&newMem[oldCount], src);
+    for (uint32_t i = 0; i < oldCount; ++i)
+        CharPhysPtrVecCopyInit(&newMem[i], &list->begin[i]);
+    for (CharPhysPtrVec *it = list->begin; it != list->end; ++it)
+    {
+        if (it->begin != nullptr)
+            opDelete(it->begin);
+    }
+    if (list->begin != nullptr)
+        opDelete(list->begin);
+    list->begin = newMem;
+    list->end = newMem + oldCount + 1u;
+    list->cap = newMem + newCap;
+}
+
+// Binary VA: 0x968930
+// Recursively collects paths from `node` to terminal nodes (`*(uint8_t*)(child + 24) != 0`), avoiding backtracking to `parentNode`.
+uint32_t CollectBehaviorGraphPaths(uintptr_t node, uintptr_t parentNode, CharPhysPtrVecList *outPaths, CharPhysPtrVec *currentPath)
+{
+    uint32_t result = (*reinterpret_cast<uint32_t *>(node + 16) - *reinterpret_cast<uint32_t *>(node + 12)) >> 2;
+    if (result == 0u)
+        return result;
+
+    uint32_t childIdx = 0;
     do
     {
-      if ( G4_VCALL<uint8_t>(a2, 36, *(uint32_t *)(v4 + 1240)) != 0 )
-        a4 = a4 * *(float *)(v4 + 1208);
-      ++v5;
-      v4 += 4;
+        CharPhysPtrVec nextPath;
+        CharPhysPtrVecCopyInit(&nextPath, currentPath);
+
+        result = *reinterpret_cast<uint32_t *>(node + 12);
+        auto **childSlot = reinterpret_cast<void **>(static_cast<uintptr_t>(result) + 4u * childIdx);
+        CharPhysPtrVecPushBack(&nextPath, *childSlot);
+
+        result = *reinterpret_cast<uint32_t *>(node + 12);
+        const uintptr_t childNode = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(result) + 4u * childIdx);
+        if (*reinterpret_cast<uint8_t *>(childNode + 24) != 0)
+        {
+            CharPhysPtrVecListPushBackCopy(outPaths, &nextPath);
+            if (nextPath.begin != nullptr)
+                opDelete(nextPath.begin);
+            result = *reinterpret_cast<uint32_t *>(node + 12);
+        }
+        else if (parentNode != 0 && childNode == parentNode)
+        {
+            if (nextPath.begin != nullptr)
+            {
+                opDelete(nextPath.begin);
+                result = *reinterpret_cast<uint32_t *>(node + 12);
+            }
+        }
+        else
+        {
+            CollectBehaviorGraphPaths(childNode, node, outPaths, &nextPath);
+            if (nextPath.begin != nullptr)
+                opDelete(nextPath.begin);
+            result = *reinterpret_cast<uint32_t *>(node + 12);
+        }
+        ++childIdx;
     }
-    while ( (int32_t)*(uint32_t *)(a1 + 1272) > v5 );
+    while (childIdx < static_cast<uint32_t>(static_cast<int32_t>(*reinterpret_cast<uint32_t *>(node + 16) - result) >> 2));
+    return result;
+}
+
+// Binary VA: 0x96d3d0
+// Randomizes character animation slot overrides (slots 150, 103, 6, 7) on m_vec04 (+0x1d0).
+int32_t RandomizeCharacterAnimOverrides(Character *character, bool useVariantA, bool forceSecondSet)
+{
+    character->m_padEA6 = 1;
+    character->m_isSpecialDeathMode = false;
+
+    const bool coinA = (lrand48() & 1) == 0;
+    const bool coinB = (lrand48() & 1) == 0;
+    const bool coinC = (lrand48() & 1) == 0;
+
+    int32_t animSlot7 = 0;
+    int32_t animSlot6 = 0;
+    int32_t animSlot150And103 = 0;
+
+    if (useVariantA)
+    {
+        if ((lrand48() & 1) != 0)
+        {
+            if (coinA)
+            {
+                animSlot7 = 265;
+                animSlot6 = coinB ? 299 : 300;
+                animSlot150And103 = coinC ? 295 : 296;
+            }
+            else
+            {
+                animSlot7 = 264;
+                animSlot6 = coinB ? 297 : 298;
+                animSlot150And103 = 290;
+            }
+        }
+        else
+        {
+            character->m_isSpecialDeathMode = true;
+            animSlot7 = 339;
+            animSlot6 = 332;
+            animSlot150And103 = 336;
+        }
+    }
+    else if (forceSecondSet || coinA)
+    {
+        animSlot7 = 463;
+        animSlot6 = coinB ? 460 : 461;
+        animSlot150And103 = coinC ? 295 : 296;
+    }
+    else
+    {
+        animSlot7 = 462;
+        animSlot6 = coinB ? 458 : 459;
+        animSlot150And103 = 290;
+    }
+
+    auto *animVec = reinterpret_cast<uint32_t *>(&character->m_vec04);
+    sub_C01270(sub_A04BF0(), animVec, 150, animVec, animSlot150And103);
+    sub_C01270(sub_A04BF0(), animVec, 103, animVec, animSlot150And103);
+    sub_C01270(sub_A04BF0(), animVec, 6, animVec, animSlot6);
+    return sub_C01270(sub_A04BF0(), animVec, 7, animVec, animSlot7);
+}
+
+void ReadStreamCowString(void *stream, size_t **cowStrSlot)
+{
+    uint32_t strLen = 0;
+    G4_VCALL<void>(stream, 40, &strLen, 4);
+    if (strLen == 0u)
+    {
+        sub_1939D80(cowStrSlot, 0, 0);
+        return;
+    }
+    sub_1939D80(cowStrSlot, strLen, 0);
+    size_t *buf = *cowStrSlot;
+    if ((*(buf - 1) & 0x80000000u) == 0u)
+    {
+        sub_19397C0(reinterpret_cast<const void **>(static_cast<void *>(cowStrSlot)));
+        buf = *cowStrSlot;
+    }
+    G4_VCALL<void>(stream, 40, buf, strLen);
+}
+
+void DestroyActorManagerAtExit(void *ptr)
+{
+    reinterpret_cast<grapher::ActorManager *>(ptr)->~ActorManager();
+}
+
+void CharPhysActorEventVecPushBack(CharPhysActorEventVec *vec, const CharPhysActorEventItem &item)
+{
+    if (vec->end != vec->cap)
+    {
+        if (vec->end != nullptr)
+        {
+            vec->end->vptr = &off_20678D0;
+            vec->end->actor = item.actor;
+            vec->end->pinIndex = item.pinIndex;
+        }
+        ++vec->end;
+        return;
+    }
+    const uint32_t oldCount = static_cast<uint32_t>(vec->end - vec->begin);
+    uint32_t newCap = 1u;
+    if (oldCount != 0u)
+    {
+        const uint32_t doubled = oldCount * 2u;
+        newCap = (oldCount > doubled || doubled > kMaxTripleWordVecElements) ? 0x55555555u : doubled;
+    }
+    auto *newMem = reinterpret_cast<CharPhysActorEventItem *>(
+        static_cast<uintptr_t>(gll_operator_new(static_cast<size_t>(newCap) * sizeof(CharPhysActorEventItem),
+                                                "../../../../../lib/grapher/inc/grapher/../config.h", 146)));
+    if (newMem + oldCount != nullptr)
+    {
+        newMem[oldCount].vptr = &off_20678D0;
+        newMem[oldCount].actor = item.actor;
+        newMem[oldCount].pinIndex = item.pinIndex;
+    }
+    for (uint32_t i = 0; i < oldCount; ++i)
+    {
+        newMem[i].vptr = &off_20678D0;
+        newMem[i].actor = vec->begin[i].actor;
+        newMem[i].pinIndex = vec->begin[i].pinIndex;
+    }
+    for (CharPhysActorEventItem *it = vec->begin; it != vec->end; ++it)
+        G4_VCALL<void>(it, 0);
+    if (vec->begin != nullptr)
+        sub_4EB800(static_cast<int>(reinterpret_cast<uintptr_t>(vec->begin)));
+    vec->begin = newMem;
+    vec->end = newMem + oldCount + 1u;
+    vec->cap = newMem + newCap;
+}
+
+// Binary VA: 0x96e100
+// Deserializes a Grapher/Behavior state definition from a binary stream and registers Player/Die/Shutdown/Character globals.
+int32_t DeserializeBehaviorState(uint32_t *state, void *stream)
+{
+    auto **stateName = reinterpret_cast<size_t **>(&state[8]);
+    ReadStreamCowString(stream, stateName);
+
+    auto **subName = reinterpret_cast<size_t **>(static_cast<uintptr_t>(sub_4EBBF0(4u, 1)));
+    *subName = reinterpret_cast<size_t *>(&dword_213B814);
+    state[7] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(subName));
+    ReadStreamCowString(stream, subName);
+
+    uint8_t hasBlob = 0;
+    G4_VCALL<void>(stream, 40, &hasBlob, 1);
+    if (hasBlob != 0)
+    {
+        void *blobA = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBC30(0x100u, 1)));
+        state[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(blobA));
+        G4_VCALL<void>(stream, 40, blobA, 256);
+    }
+
+    G4_VCALL<void>(stream, 40, &hasBlob, 1);
+    if (hasBlob != 0)
+    {
+        void *blobB = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBC30(0x100u, 1)));
+        state[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(blobB));
+        G4_VCALL<void>(stream, 40, blobB, 256);
+    }
+
+    auto *vecArrayBlock = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_4EBC30(0x1Cu, 1)));
+    vecArrayBlock[0] = 2u;
+    std::memset(vecArrayBlock + 1, 0, 24u);
+    auto *childVecs = reinterpret_cast<CharPhysPtrVec *>(vecArrayBlock + 1);
+    state[3] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(childVecs));
+
+    for (int listIdx = 0; listIdx < 2; ++listIdx)
+    {
+        int16_t entryCount = 0;
+        G4_VCALL<void>(stream, 40, &entryCount, 2);
+        for (int i = 0; i < entryCount; ++i)
+        {
+            auto *entry = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_4EBBF0(0x10u, 1)));
+            entry[0] = 0;
+            entry[1] = 0;
+            entry[2] = 0;
+            entry[3] = 0;
+            auto **entryName = reinterpret_cast<size_t **>(static_cast<uintptr_t>(sub_4EBBF0(4u, 1)));
+            *entryName = reinterpret_cast<size_t *>(&dword_213B814);
+            entry[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(entryName));
+            ReadStreamCowString(stream, entryName);
+
+            uint8_t hasEntryBlob = 0;
+            G4_VCALL<void>(stream, 40, &hasEntryBlob, 1);
+            if (hasEntryBlob != 0)
+            {
+                void *entryBlob = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_4EBC30(0x100u, 1)));
+                entry[3] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(entryBlob));
+                G4_VCALL<void>(stream, 40, entryBlob, 256);
+            }
+            CharPhysPtrVecPushBack(&childVecs[listIdx], entry);
+        }
+    }
+
+    for (int eventGroup = 0; eventGroup < 3; ++eventGroup)
+    {
+        auto *eventVec = reinterpret_cast<CharPhysActorEventVec *>(static_cast<uintptr_t>(sub_4EBBF0(0xCu, 1)));
+        eventVec->begin = nullptr;
+        eventVec->end = nullptr;
+        eventVec->cap = nullptr;
+        state[eventGroup + 4] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(eventVec));
+
+        int16_t eventCount = 0;
+        G4_VCALL<void>(stream, 40, &eventCount, 2);
+        for (int i = 0; i < eventCount; ++i)
+        {
+            uint32_t actorId = 0;
+            int32_t pinIndex = 0;
+            G4_VCALL<void>(stream, 40, &actorId, 4);
+            G4_VCALL<void>(stream, 40, &pinIndex, 4);
+
+            if (byte_20D5B50 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5B50)) != 0)
+            {
+                grapher::ActorManager::Construct(reinterpret_cast<grapher::ActorManager::Self *>(&unk_20D5B60));
+                _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5B50));
+                __cxa_atexit(DestroyActorManagerAtExit, &unk_20D5B60, &unk_20D1280);
+            }
+
+            grapher::ActorBase *actor = reinterpret_cast<grapher::ActorManager *>(&unk_20D5B60)->GetActor(actorId);
+            alignas(4) uint8_t eventBuf[sizeof(CharPhysActorEventItem)];
+            new (eventBuf) grapher::ActorInputEvent(actor, pinIndex);
+            const auto *constructed = reinterpret_cast<const CharPhysActorEventItem *>(eventBuf);
+            CharPhysActorEventVecPushBack(eventVec, *constructed);
+        }
+    }
+
+    const auto **nameRef = reinterpret_cast<const void **>(static_cast<void *>(stateName));
+    if (g4_std::string::compare(nameRef, const_cast<char *>("Player")) == 0)
+    {
+        dword_20D76E0 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(state));
+    }
+    else if (g4_std::string::compare(nameRef, const_cast<char *>("Die")) == 0)
+    {
+        dword_20D76D0 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(state));
+    }
+    else if (g4_std::string::compare(nameRef, const_cast<char *>("Shutdown")) == 0)
+    {
+        dword_20D76C0 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(state));
+    }
+    else if (g4_std::string::compare(nameRef, const_cast<char *>("Character")) == 0)
+    {
+        dword_20D76B0 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(state));
+    }
+    return 1;
+}
+
+void CharPhysInitSwfString(CharPhysSwfString *str)
+{
+    std::memset(str, 0, sizeof(*str));
+    str->mode = 1;
+    str->inlineBuf[0] = '\0';
+    str->field10 = -1;
+    str->field12 = 127;
+    str->flags = 1;
+}
+
+void CharPhysDestroySwfString(CharPhysSwfString *str)
+{
+    if (str->mode == -1 && (str->flags & 1u) != 0u)
+        gameswf::free_internal(reinterpret_cast<gameswf::Self *>(str->heapPtr));
+}
+
+// Binary VA: 0x979160
+// Dispatches HUD "EnterCar_mc" "mouseUp" event or triggers enter-vehicle interaction on owner.
+void HandleEnterCarHudInteraction(void *handlerObj, const void *eventData)
+{
+    void *hudMgr = sub_732CE0();
+    auto **swfRoot = *reinterpret_cast<gameswf::Root::Self ***>(static_cast<uintptr_t>(sub_733A60(hudMgr, 1u)));
+
+    alignas(4) uint8_t defaultHandleBuf[36];
+    alignas(4) uint8_t targetHandleBuf[36];
+    auto *defaultHandle = reinterpret_cast<gameswf::CharacterHandle::Self *>(defaultHandleBuf);
+    auto *targetHandle = reinterpret_cast<gameswf::CharacterHandle::Self *>(targetHandleBuf);
+
+    gameswf::CharacterHandle::Construct(defaultHandle, nullptr);
+    gameswf::RenderFX::find(targetHandle, swfRoot, const_cast<char *>("EnterCar_mc"), defaultHandle);
+    gameswf::CharacterHandle::Destroy(defaultHandle);
+
+    CharPhysSwfEventArg args[3];
+    for (int i = 0; i < 3; ++i)
+    {
+        CharPhysInitSwfString(&args[i].name);
+        std::memset(args[i].value, 0, sizeof(args[i].value));
+    }
+
+    const int32_t eventKind = *reinterpret_cast<const int32_t *>(static_cast<const uint8_t *>(eventData) + 8);
+    if (eventKind == 0)
+    {
+        void *owner = *reinterpret_cast<void **>(static_cast<uint8_t *>(handlerObj) + 4);
+        G4_VCALL<void>(owner, 624, 1, 0, 1);
+    }
+    else if (eventKind == 1)
+    {
+        CharPhysSwfString eventName;
+        std::memset(&eventName, 0, sizeof(eventName));
+        eventName.mode = 1;
+        eventName.inlineBuf[0] = '\0';
+        gameswf::String::resize(reinterpret_cast<gameswf::String::Self *>(&eventName), 7);
+        void *dstBuf = (eventName.mode == -1) ? eventName.heapPtr : static_cast<void *>(eventName.inlineBuf);
+        gameswf::Strcpy_s(reinterpret_cast<gameswf::Self *>(dstBuf),
+                          reinterpret_cast<char *>(static_cast<uintptr_t>(8)),
+                          reinterpret_cast<gameswf::Self *>(const_cast<char *>("mouseUp")));
+        eventName.field10 = -1;
+        eventName.field12 = 127;
+        eventName.flags |= 1u;
+
+        gameswf::CharacterHandle::dispatchEvent(targetHandle,
+                                                reinterpret_cast<gameswf::String::Self *>(&eventName),
+                                                reinterpret_cast<gameswf::Self *>(args),
+                                                3);
+        CharPhysDestroySwfString(&eventName);
+    }
+
+    for (int i = 2; i >= 0; --i)
+    {
+        gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(args[i].value));
+        CharPhysDestroySwfString(&args[i].name);
+    }
+    gameswf::CharacterHandle::Destroy(targetHandle);
+}
+
+// Binary VA: 0x979ba0
+// Initializes the 100-quad dynamic vertex/index buffer and material (type 6) for a quad batch renderer.
+int32_t InitQuadBatchRendererBuffers(uint8_t *batchObj)
+{
+    auto *videoDriver = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_B97E20()));
+    CharPhysAddRefAtVtableOffset(videoDriver, -12);
+
+    auto *vecBegin = reinterpret_cast<CharPhysQuadBatchEntry **>(batchObj + 9624);
+    auto *vecEnd = reinterpret_cast<CharPhysQuadBatchEntry **>(batchObj + 9628);
+    auto *vecCap = reinterpret_cast<CharPhysQuadBatchEntry **>(batchObj + 9632);
+
+    *vecEnd = *vecBegin;
+    if (static_cast<size_t>(*vecCap - *vecBegin) < static_cast<size_t>(kQuadBatchCapacity))
+    {
+        auto *buf = static_cast<CharPhysQuadBatchEntry *>(::operator new(kQuadBatchCapacity * sizeof(CharPhysQuadBatchEntry)));
+        if (*vecBegin != nullptr)
+            opDelete(*vecBegin);
+        *vecBegin = buf;
+        *vecEnd = buf;
+        *vecCap = buf + kQuadBatchCapacity;
+    }
+
+    CharPhysQuadBatchEntry defaultEntry;
+    std::memset(&defaultEntry, 0, sizeof(defaultEntry));
+    defaultEntry.words[4] = 0x3F800000u; // 1.0f
+
+    if (static_cast<size_t>(*vecCap - *vecBegin) >= static_cast<size_t>(kQuadBatchCapacity))
+    {
+        for (int i = 0; i < kQuadBatchCapacity; ++i)
+            (*vecBegin)[i] = defaultEntry;
+        *vecEnd = *vecBegin + kQuadBatchCapacity;
+    }
+    else
+    {
+        auto *newBuf = static_cast<CharPhysQuadBatchEntry *>(::operator new(kQuadBatchCapacity * sizeof(CharPhysQuadBatchEntry)));
+        for (int i = 0; i < kQuadBatchCapacity; ++i)
+            newBuf[i] = defaultEntry;
+        if (*vecBegin != nullptr)
+            opDelete(*vecBegin);
+        *vecBegin = newBuf;
+        *vecEnd = newBuf + kQuadBatchCapacity;
+        *vecCap = newBuf + kQuadBatchCapacity;
+    }
+
+    glitch::video::CVertexStreams::Self *streamsTmp = nullptr;
+    glitch::video::CVertexStreams::allocate(&streamsTmp, 0x20003u);
+    if (streamsTmp != nullptr)
+        __sync_add_and_fetch(reinterpret_cast<volatile uint32_t *>(streamsTmp), 1u);
+    auto **streamsSlot = reinterpret_cast<glitch::video::CVertexStreams::Self **>(batchObj + 9612);
+    auto *oldStreams = *streamsSlot;
+    *streamsSlot = streamsTmp;
+    CharPhysReleaseVertexStreams(oldStreams);
+    CharPhysReleaseVertexStreams(streamsTmp);
+
+    CharPhysBufferDesc vbufDesc = {};
+    vbufDesc.type = 0u;
+    vbufDesc.usage = 4u;
+    vbufDesc.byteSize = 9600u;
+    vbufDesc.initialData = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(batchObj + 8));
+    vbufDesc.flag10 = 0;
+    vbufDesc.flag11 = 1;
+
+    void *vbTmp = nullptr;
+    CharPhysVCallSret(&vbTmp, videoDriver, 88, &vbufDesc);
+    if (vbTmp != nullptr)
+        __sync_add_and_fetch(reinterpret_cast<volatile uint32_t *>(vbTmp) + 1, 1u);
+    auto **vbSlot = reinterpret_cast<void **>(batchObj + 9616);
+    void *oldVb = *vbSlot;
+    *vbSlot = vbTmp;
+    if (oldVb != nullptr)
+        sub_5459C0(oldVb);
+    if (vbTmp != nullptr)
+        sub_5459C0(vbTmp);
+
+    glitch::video::CVertexStreams::setupStreams(*streamsSlot, reinterpret_cast<volatile int32_t **>(static_cast<void *>(vbSlot)), -1, 0, 0);
+    *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(*streamsSlot) + 8) = 400u;
+
+    uint16_t indices[600];
+    for (int quad = 0; quad < kQuadBatchCapacity; ++quad)
+    {
+        const uint16_t base = static_cast<uint16_t>(quad * 4);
+        indices[quad * 6 + 0] = base;
+        indices[quad * 6 + 1] = static_cast<uint16_t>(base + 1);
+        indices[quad * 6 + 2] = static_cast<uint16_t>(base + 2);
+        indices[quad * 6 + 3] = base;
+        indices[quad * 6 + 4] = static_cast<uint16_t>(base + 2);
+        indices[quad * 6 + 5] = static_cast<uint16_t>(base + 3);
+    }
+
+    CharPhysBufferDesc ibufDesc = {};
+    ibufDesc.type = 1u;
+    ibufDesc.usage = 0u;
+    ibufDesc.byteSize = 1200u;
+    ibufDesc.initialData = 0u;
+    ibufDesc.flag10 = 0;
+    ibufDesc.flag11 = 1;
+
+    void *ibTmp = nullptr;
+    CharPhysVCallSret(&ibTmp, videoDriver, 88, &ibufDesc);
+    if (ibTmp != nullptr)
+        __sync_add_and_fetch(reinterpret_cast<volatile uint32_t *>(ibTmp) + 1, 1u);
+    auto **ibSlot = reinterpret_cast<void **>(batchObj + 9620);
+    void *oldIb = *ibSlot;
+    *ibSlot = ibTmp;
+    if (oldIb != nullptr)
+        sub_5459C0(oldIb);
+    if (ibTmp != nullptr)
+        sub_5459C0(ibTmp);
+
+    auto *indexBuffer = reinterpret_cast<glitch::video::IBuffer::Self *>(*ibSlot);
+    glitch::video::IBuffer::bind(indexBuffer, 2u, 0u);
+    glitch::video::IBuffer::subData(indexBuffer, 0u, 0x4B0u, indices, 0u, 0u);
+
+    const int driverPtrA = sub_B97E20();
+    const int matMgr = *reinterpret_cast<int *>(static_cast<uintptr_t>(driverPtrA) + 452);
+    const int driverPtrB = sub_B97E20();
+
+    glitch::video::CMaterial::Self *matTmp = nullptr;
+    glitch::video::CMaterialRendererManager::createMaterialInstance(&matTmp, matMgr, driverPtrB, 6, nullptr, nullptr);
+    if (matTmp != nullptr)
+        __sync_add_and_fetch(reinterpret_cast<volatile uint32_t *>(matTmp), 1u);
+    auto **matSlot = reinterpret_cast<glitch::video::CMaterial::Self **>(batchObj + 9608);
+    auto *oldMat = *matSlot;
+    *matSlot = matTmp;
+    CharPhysReleaseMaterial(oldMat);
+    CharPhysReleaseMaterial(matTmp);
+
+    const auto vtable = *reinterpret_cast<uint32_t * const *>(videoDriver);
+    const int32_t baseOffset = *reinterpret_cast<const int32_t *>(reinterpret_cast<const uint8_t *>(vtable) - 12);
+    return sub_5459C0(reinterpret_cast<uint8_t *>(videoDriver) + baseOffset);
+}
+
+// Binary VA: 0x97a990
+int32_t ConstructQuadBatchRenderer(uint32_t *batchWords)
+{
+    batchWords[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2067200));
+    batchWords[1] = 0u;
+    std::memset(batchWords + 2, 0, 9600u);
+    for (int i = 2402; i <= 2408; ++i)
+        batchWords[i] = 0u;
+    return InitQuadBatchRendererBuffers(reinterpret_cast<uint8_t *>(batchWords));
+}
+
+// Binary VA: 0x97b650
+int32_t OffsetSceneNodeXY(void *sceneNode, const G4Vec3f *deltaPos)
+{
+    const auto *curPos = G4_VCALL<const G4Vec3f *>(sceneNode, 180);
+    G4Vec3f newPos;
+    newPos.x = deltaPos->x + curPos->x;
+    newPos.y = deltaPos->y + curPos->y;
+    newPos.z = deltaPos->z;
+    return G4_VCALL<int32_t>(sceneNode, 184, &newPos);
+}
+
+void *GetAnimGraphNodeBorrowed(uint32_t animGraph, int32_t nodeId)
+{
+    void *node = nullptr;
+    glitch::collada::CAnimationGraph::getAnimatorNode(
+        reinterpret_cast<glitch::collada::CAnimationGraph::Self *>(&node),
+        animGraph,
+        nodeId);
+    CharPhysReleaseRefCounted(node);
+    return node;
+}
+
+void *GetAnimGraphNodeOwned(uint32_t animGraph, int32_t nodeId)
+{
+    void *node = nullptr;
+    glitch::collada::CAnimationGraph::getAnimatorNode(
+        reinterpret_cast<glitch::collada::CAnimationGraph::Self *>(&node),
+        animGraph,
+        nodeId);
+    return node;
+}
+
+void SetBlenderWeight(uint32_t *blender, int32_t channel, int32_t inputIdx, float weight)
+{
+    uint32_t *node = sub_97C4D0(static_cast<int>(reinterpret_cast<uintptr_t>(blender)), channel);
+    sub_A04A90(node + 10, inputIdx, COERCE_INT(weight));
+}
+
+// Binary VA: 0x97c540
+int32_t TriggerAnimBlenderSnapshotBlend(uint32_t *blender, uint8_t playFlag, uint32_t *blendDurationPtr, uint8_t resetTimeline)
+{
+    SetBlenderWeight(blender, 3, 0, 0.0f);
+    SetBlenderWeight(blender, 3, 1, 0.0f);
+    SetBlenderWeight(blender, 3, 2, 1.0f);
+
+    void *node7A = (static_cast<int32_t>(blender[7]) >= 0) ? GetAnimGraphNodeBorrowed(blender[25], static_cast<int32_t>(blender[7])) : nullptr;
+    sub_A04A90(reinterpret_cast<uint32_t *>(node7A) + 10, 0, COERCE_INT(1.0f));
+
+    void *node7B = (static_cast<int32_t>(blender[7]) >= 0) ? GetAnimGraphNodeBorrowed(blender[25], static_cast<int32_t>(blender[7])) : nullptr;
+    sub_A04A90(reinterpret_cast<uint32_t *>(node7B) + 10, 1, 0);
+
+    SetBlenderWeight(blender, 4, 0, 1.0f);
+    SetBlenderWeight(blender, 4, 1, 0.0f);
+
+    const int32_t blendDurationMs = static_cast<int32_t>(reinterpret_cast<uintptr_t>(blendDurationPtr));
+    if (blendDurationMs > 0)
+    {
+        void *snapNode = GetAnimGraphNodeBorrowed(blender[25], static_cast<int32_t>(blender[20]));
+        glitch::collada::CSceneNodeAnimatorSnapShot::captureFrame(
+            reinterpret_cast<glitch::collada::CSceneNodeAnimatorSnapShot::Self *>(snapNode));
+        blender[3] = static_cast<uint32_t>(blendDurationMs);
+        blender[4] = static_cast<uint32_t>(blendDurationMs);
+    }
+
+    void *node22 = GetAnimGraphNodeOwned(blender[25], static_cast<int32_t>(blender[22]));
+    void **timelinePtr = G4_VCALL<void **>(node22, 68);
+    G4_VCALL<void>(*timelinePtr, 72, static_cast<int32_t>(playFlag));
+    CharPhysReleaseRefCounted(node22);
+
+    if (resetTimeline != 0)
+    {
+        void *node22Reset = GetAnimGraphNodeOwned(blender[25], static_cast<int32_t>(blender[22]));
+        void **resetTimelinePtr = G4_VCALL<void **>(node22Reset, 68);
+        G4_VCALL<void>(*resetTimelinePtr, 16, 0);
+        const auto vtable = *reinterpret_cast<uint32_t * const *>(node22Reset);
+        const int32_t baseOffset = *reinterpret_cast<const int32_t *>(reinterpret_cast<const uint8_t *>(vtable) - 12);
+        return sub_5459C0(reinterpret_cast<uint8_t *>(node22Reset) + baseOffset);
+    }
+    return 0;
+}
+
+// Binary VA: 0x97c970
+int32_t GetAnimBlenderSlotDurationMs(const uint8_t *blender, int32_t slotIndex)
+{
+    const uint32_t graph = *reinterpret_cast<const uint32_t *>(blender + 100);
+    const int32_t nodeId = *reinterpret_cast<const int32_t *>(blender + 4 * slotIndex + 56);
+    void *node = GetAnimGraphNodeBorrowed(graph, nodeId);
+    void **timelinePtr = G4_VCALL<void **>(node, 68);
+    return static_cast<int32_t>(static_cast<float>(G4_VCALL<double>(*timelinePtr, 56)));
+}
+
+// Binary VA: 0x97c9f0
+double GetAnimBlenderSlotProgress(const uint8_t *blender, int32_t slotIndex)
+{
+    const uint32_t graph = *reinterpret_cast<const uint32_t *>(blender + 100);
+    const int32_t nodeId = *reinterpret_cast<const int32_t *>(blender + 4 * slotIndex + 56);
+    if (slotIndex <= 7)
+    {
+        void *nodeA = GetAnimGraphNodeBorrowed(graph, nodeId);
+        const float curTime = *reinterpret_cast<const float *>(G4_VCALL<const uint8_t *>(nodeA, 68) + 4);
+
+        void *nodeB = GetAnimGraphNodeBorrowed(graph, nodeId);
+        void **timelineB = G4_VCALL<void **>(nodeB, 68);
+        const float startTime = static_cast<float>(G4_VCALL<double>(*timelineB, 48));
+
+        void *nodeC = GetAnimGraphNodeBorrowed(graph, nodeId);
+        void **timelineC = G4_VCALL<void **>(nodeC, 68);
+        const float duration = static_cast<float>(G4_VCALL<double>(*timelineC, 56));
+
+        return static_cast<double>(static_cast<float>((curTime - startTime) / duration));
+    }
+
+    void *nodeA = GetAnimGraphNodeOwned(graph, nodeId);
+    const float curTime = *reinterpret_cast<const float *>(G4_VCALL<const uint8_t *>(nodeA, 68) + 4);
+    CharPhysReleaseRefCounted(nodeA);
+
+    void *nodeB = GetAnimGraphNodeOwned(graph, nodeId);
+    const float totalTime = *reinterpret_cast<const float *>(G4_VCALL<const uint8_t *>(nodeB, 68) + 20);
+    CharPhysReleaseRefCounted(nodeB);
+
+    if (totalTime != 0.0f)
+        return static_cast<double>(static_cast<float>(curTime / totalTime));
+    return 0.0;
+}
+
+// Binary VA: 0x97cc40
+int32_t GetAnimBlenderSlotElapsedMs(const uint8_t *blender, int32_t slotIndex)
+{
+    const uint32_t graph = *reinterpret_cast<const uint32_t *>(blender + 100);
+    const int32_t nodeId = *reinterpret_cast<const int32_t *>(blender + 4 * slotIndex + 56);
+
+    void *nodeA = GetAnimGraphNodeBorrowed(graph, nodeId);
+    const float curTime = *reinterpret_cast<const float *>(G4_VCALL<const uint8_t *>(nodeA, 68) + 4);
+
+    void *nodeB = GetAnimGraphNodeBorrowed(graph, nodeId);
+    void **timelineB = G4_VCALL<void **>(nodeB, 68);
+    const float startTime = static_cast<float>(G4_VCALL<double>(*timelineB, 48));
+
+    return static_cast<int32_t>(curTime - startTime);
+}
+
+// Binary VA: 0x97cd30
+int32_t SetAnimBlenderSlotTimeOffsetMs(const uint8_t *blender, int32_t slotIndex, int32_t offsetMs)
+{
+    const uint32_t graph = *reinterpret_cast<const uint32_t *>(blender + 100);
+    const int32_t nodeId = *reinterpret_cast<const int32_t *>(blender + 4 * slotIndex + 56);
+
+    void *nodeA = GetAnimGraphNodeBorrowed(graph, nodeId);
+    void **timelineA = G4_VCALL<void **>(nodeA, 68);
+    const float startTime = static_cast<float>(G4_VCALL<double>(*timelineA, 48));
+
+    void *nodeB = GetAnimGraphNodeBorrowed(graph, nodeId);
+    void **timelineB = G4_VCALL<void **>(nodeB, 68);
+    const float targetTime = static_cast<float>(offsetMs + static_cast<int32_t>(startTime));
+    return G4_VCALL<int32_t>(*timelineB, 16, COERCE_INT(targetTime));
+}
+
+// Binary VA: 0x97d5f0
+int32_t SyncAnimBlenderSlotElapsedTime(const uint8_t *blender, int32_t srcSlot, int32_t dstSlot)
+{
+    const int32_t elapsedMs = GetAnimBlenderSlotElapsedMs(blender, srcSlot);
+    return SetAnimBlenderSlotTimeOffsetMs(blender, dstSlot, elapsedMs);
+}
+
+// Binary VA: 0x97d8b0
+int32_t UpdateAnimBlenderWeights(uint32_t *blender, int32_t deltaMs)
+{
+    int32_t anyActive = 0;
+    if (blender[25] == 0u)
+        return 0;
+
+    const int32_t snapRemain = static_cast<int32_t>(blender[3]);
+    if (snapRemain <= 0)
+    {
+        SetBlenderWeight(blender, 4, 0, 1.0f);
+        SetBlenderWeight(blender, 4, 1, 0.0f);
+    }
+    else
+    {
+        const int32_t nextRemain = snapRemain - deltaMs;
+        blender[3] = static_cast<uint32_t>(nextRemain);
+        float blendOutWeight = 0.0f;
+        if (nextRemain <= 0)
+        {
+            blender[4] = 0u;
+            blender[3] = 0u;
+            SetBlenderWeight(blender, 4, 0, 1.0f);
+        }
+        else
+        {
+            const int32_t totalMs = static_cast<int32_t>(blender[4]);
+            const float denom = (totalMs <= 0) ? 1.0f : static_cast<float>(totalMs);
+            blendOutWeight = static_cast<float>(nextRemain) / denom;
+            SetBlenderWeight(blender, 4, 0, 1.0f - blendOutWeight);
+        }
+        SetBlenderWeight(blender, 4, 1, blendOutWeight);
+        anyActive = 1;
+    }
+
+    if (static_cast<int32_t>(blender[5]) > 0)
+    {
+        void *nodeA = GetAnimGraphNodeBorrowed(blender[25], static_cast<int32_t>(blender[18]));
+        void **tlA = G4_VCALL<void **>(nodeA, 68);
+        const float endTime = static_cast<float>(G4_VCALL<double>(*tlA, 40, 0));
+
+        void *nodeB = GetAnimGraphNodeBorrowed(blender[25], static_cast<int32_t>(blender[18]));
+        void **tlB = G4_VCALL<void **>(nodeB, 68);
+        const float startTime = static_cast<float>(G4_VCALL<double>(*tlB, 36, 0));
+
+        void *nodeC = GetAnimGraphNodeBorrowed(blender[25], static_cast<int32_t>(blender[18]));
+        const float curTime = *reinterpret_cast<const float *>(G4_VCALL<const uint8_t *>(nodeC, 68) + 4);
+
+        const int32_t remainingMs = static_cast<int32_t>(endTime - startTime) - static_cast<int32_t>(curTime);
+        if (static_cast<int32_t>(blender[5]) <= remainingMs)
+        {
+            SetBlenderWeight(blender, 3, 0, 0.0f);
+            SetBlenderWeight(blender, 3, 1, 1.0f);
+        }
+        else
+        {
+            const int32_t totalMs = static_cast<int32_t>(blender[6]);
+            blender[5] = static_cast<uint32_t>(remainingMs);
+            const float denom = (totalMs <= 0) ? 1.0f : static_cast<float>(totalMs);
+            const float w = static_cast<float>(remainingMs) / denom;
+            SetBlenderWeight(blender, 3, 0, 1.0f - w);
+            SetBlenderWeight(blender, 3, 1, w);
+        }
+        SetBlenderWeight(blender, 3, 2, 0.0f);
+    }
+
+    const int32_t ragdollRemain = static_cast<int32_t>(blender[1]);
+    if (ragdollRemain > 0)
+    {
+        const int32_t nextRemain = ragdollRemain - deltaMs;
+        blender[1] = static_cast<uint32_t>(nextRemain);
+        float blendOutWeight = 0.0f;
+        if (nextRemain <= 0)
+        {
+            blender[2] = 0u;
+            blender[1] = 0u;
+            SetBlenderWeight(blender, 6, 0, 1.0f);
+        }
+        else
+        {
+            const int32_t totalMs = static_cast<int32_t>(blender[2]);
+            const float denom = (totalMs <= 0) ? 1.0f : static_cast<float>(totalMs);
+            blendOutWeight = static_cast<float>(nextRemain) / denom;
+            SetBlenderWeight(blender, 6, 0, 1.0f - blendOutWeight);
+        }
+        SetBlenderWeight(blender, 6, 1, blendOutWeight);
+        anyActive = 1;
+    }
+
+    return anyActive;
+}
+
+// Binary VA: 0x97ddc0
+void DestroyCustomMeshSceneNodeBase(uint32_t *nodeWords, int32_t *vtt)
+{
+    const uint32_t primaryVptr = static_cast<uint32_t>(vtt[0]);
+    nodeWords[0] = primaryVptr;
+    const int32_t vbaseOff12 = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(primaryVptr) - 12);
+    *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(nodeWords) + vbaseOff12) = static_cast<uint32_t>(vtt[4]);
+    const int32_t vbaseOff16 = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(nodeWords[0]) - 16);
+    *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(nodeWords) + vbaseOff16) = static_cast<uint32_t>(vtt[5]);
+
+    if (nodeWords[71] != 0u)
+        sub_5459C0(reinterpret_cast<void *>(static_cast<uintptr_t>(nodeWords[71])));
+    CharPhysReleaseVertexStreams(reinterpret_cast<glitch::video::CVertexStreams::Self *>(static_cast<uintptr_t>(nodeWords[70])));
+    CharPhysReleaseMaterial(reinterpret_cast<glitch::video::CMaterial::Self *>(static_cast<uintptr_t>(nodeWords[69])));
+    if (nodeWords[65] != 0u)
+        opDelete(reinterpret_cast<void *>(static_cast<uintptr_t>(nodeWords[65])));
+
+    glitch::scene::ISceneNode::Destroy(reinterpret_cast<volatile int32_t **>(nodeWords),
+                                       reinterpret_cast<volatile int32_t **>(vtt + 1));
+}
+
+// Binary VA: 0x97fec0
+// Adds linear velocity delta to all active ragdoll rigid bodies on a Character.
+int32_t AddRagdollLinearVelocity(Character *character, const float *deltaVel)
+{
+    auto *charBytes = reinterpret_cast<uint8_t *>(character);
+    int32_t lastResult = 0;
+    for (int i = 0; i < kRagdollBoneCount; ++i)
+    {
+        lastResult = *reinterpret_cast<int32_t *>(charBytes + 4 * i + 4884);
+        if (lastResult == 0)
+            continue;
+        auto *ragdoll = *reinterpret_cast<uint32_t **>(charBytes + 4880);
+        lastResult = static_cast<int32_t>(ragdoll[i + 1]);
+        if (lastResult == 0)
+            continue;
+        void *body = reinterpret_cast<void *>(static_cast<uintptr_t>(ragdoll[i + 1]));
+        G4Vec3f vel;
+        CharPhysVCallSret(&vel, body, 100); // getLinearVelocity (sret)
+        vel.x += deltaVel[0];
+        vel.y += deltaVel[1];
+        vel.z += deltaVel[2];
+        ragdoll = *reinterpret_cast<uint32_t **>(charBytes + 4880);
+        body = reinterpret_cast<void *>(static_cast<uintptr_t>(ragdoll[i + 1]));
+        lastResult = G4_VCALL<int32_t>(body, 96, &vel); // setLinearVelocity
+    }
+    return lastResult;
+}
+
+// Binary VA: 0x97ff70
+// Adds angular velocity impulse (omega x (bodyPos - com)) to all active ragdoll bodies.
+float *AddRagdollAngularVelocity(Character *character, float *omega)
+{
+    auto *charBytes = reinterpret_cast<uint8_t *>(character);
+    float weightedX = 0.0f;
+    float weightedY = 0.0f;
+    float weightedZ = 0.0f;
+    float totalMass = 0.0f;
+
+    for (int i = 0; i < kRagdollBoneCount; ++i)
+    {
+        if (*reinterpret_cast<uint32_t *>(charBytes + 4 * i + 4884) == 0u)
+            continue;
+        auto *ragdoll = *reinterpret_cast<uint32_t **>(charBytes + 4880);
+        if (ragdoll[i + 1] == 0u)
+            continue;
+        void *body = reinterpret_cast<void *>(static_cast<uintptr_t>(ragdoll[i + 1]));
+        const float mass = static_cast<float>(G4_VCALL<double>(body, 180)); // getMass (softfp double)
+        totalMass += mass;
+        ragdoll = *reinterpret_cast<uint32_t **>(charBytes + 4880);
+        body = reinterpret_cast<void *>(static_cast<uintptr_t>(ragdoll[i + 1]));
+        G4Vec3f pos;
+        CharPhysVCallSret(&pos, body, 140); // getPosition (sret)
+        weightedX += pos.x * mass;
+        weightedY += pos.y * mass;
+        weightedZ += mass * pos.z;
+    }
+
+    const float invMass = 1.0f / totalMass;
+    const float comX = weightedX * invMass;
+    const float comY = weightedY * invMass;
+    const float comZ = invMass * weightedZ;
+
+    for (int i = 0; i < kRagdollBoneCount; ++i)
+    {
+        if (*reinterpret_cast<uint32_t *>(charBytes + 4 * i + 4884) == 0u)
+            continue;
+        auto *ragdoll = *reinterpret_cast<uint32_t **>(charBytes + 4880);
+        if (ragdoll[i + 1] == 0u)
+            continue;
+        void *body = reinterpret_cast<void *>(static_cast<uintptr_t>(ragdoll[i + 1]));
+        G4Vec3f pos;
+        CharPhysVCallSret(&pos, body, 140);
+
+        const float rx = pos.x - comX;
+        const float ry = pos.y - comY;
+        const float rz = pos.z - comZ;
+
+        ragdoll = *reinterpret_cast<uint32_t **>(charBytes + 4880);
+        body = reinterpret_cast<void *>(static_cast<uintptr_t>(ragdoll[i + 1]));
+        G4Vec3f vel;
+        CharPhysVCallSret(&vel, body, 100);
+
+        vel.x = (rz * omega[1] + vel.x) - (ry * omega[2]);
+        vel.y = (rx * omega[2] - omega[0] * rz) + vel.y;
+        vel.z = (ry * omega[0] + vel.z) - (rx * omega[1]);
+
+        ragdoll = *reinterpret_cast<uint32_t **>(charBytes + 4880);
+        body = reinterpret_cast<void *>(static_cast<uintptr_t>(ragdoll[i + 1]));
+        G4_VCALL<void>(body, 96, &vel);
+    }
+    return omega;
+}
+
+// Binary VA: 0x981a10
+int32_t IsCharacterMovingFastOnVehicleType3(uint8_t *characterBytes)
+{
+    if (characterBytes[3904] != 0 || sub_5EC9B0(reinterpret_cast<uint32_t *>(characterBytes)) == 0)
+        return 0;
+    void *vehicle = G4_VCALL<void *>(characterBytes, 456);
+    if (G4_VCALL<uint8_t>(vehicle, 616) == 0)
+        return 0;
+    void *vehicleCheck = G4_VCALL<void *>(characterBytes, 456);
+    if (*reinterpret_cast<int32_t *>(static_cast<uint8_t *>(vehicleCheck) + 752) != 3)
+        return 0;
+    void *vehicleSpeedObj = G4_VCALL<void *>(characterBytes, 456);
+    const float speed = static_cast<float>(G4_VCALL<double>(vehicleSpeedObj, 216));
+    return (speed > 5.0f) ? 1 : 0;
+}
+
+// Binary VA: 0x981ac0
+void SetCharacterLeanParamIfEligible(Character *character, int32_t value)
+{
+    const float lean = static_cast<float>(G4_VCALL<double>(character, 732));
+    if (lean == 2.0f && (character->m_charStateFlagsHi & 1u) == 0u)
+        *reinterpret_cast<int32_t *>(reinterpret_cast<uint8_t *>(character) + 1056) = value;
+}
+
+bool VehicleMatchesRttiChain(void *vehicle, const uint32_t *targetRtti)
+{
+    if (vehicle == nullptr)
+        return false;
+    const auto *rtti = G4_VCALL<const uint32_t *>(vehicle, 16);
+    while (rtti != nullptr)
+    {
+        if (rtti == targetRtti)
+            return true;
+        rtti = reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(rtti[1]));
+    }
+    return false;
+}
+
+// Binary VA: 0x982190
+int32_t ResolveCharacterIdleOrCoverAnimId(Character *character)
+{
+    auto *charBytes = reinterpret_cast<uint8_t *>(character);
+    const bool inVehicle = (sub_5EC9B0(reinterpret_cast<uint32_t *>(character)) != 0);
+    bool useOnFootLogic = !inVehicle;
+    if (!useOnFootLogic)
+    {
+        const int32_t seatIdx = character->m_seatIndex;
+        if (seatIdx != -1)
+        {
+            void *veh = G4_VCALL<void *>(character, 456);
+            if (static_cast<uint8_t>(sub_8706A0(static_cast<int>(reinterpret_cast<uintptr_t>(veh)), seatIdx)) != 0)
+                useOnFootLogic = true;
+        }
+    }
+
+    if (useOnFootLogic)
+    {
+        const uint32_t flags = character->m_charStateFlagsLo;
+        if ((flags & 1u) != 0u)
+        {
+            if ((flags & 0x400000u) != 0u)
+                return 69;
+            if ((flags & 0x200000u) != 0u)
+                return 70;
+            if ((flags & 0x80000u) != 0u)
+                return 68;
+            return ((flags & 0x100000u) != 0x100000u) ? 66 : 67;
+        }
+        if (!character->m_isInCover)
+            return 66;
+        const bool isHighCover = (*reinterpret_cast<int32_t *>(charBytes + 2040) != 0);
+        const uint8_t coverMask = charBytes[2044];
+        const bool coverEdgeActive = (charBytes[2136] != 0);
+        if (charBytes[1970] != 0)
+        {
+            if ((coverMask & 2u) != 0u && coverEdgeActive)
+                return 404;
+            return isHighCover ? 400 : 402;
+        }
+        if ((coverMask & 1u) != 0u && coverEdgeActive)
+            return 405;
+        return isHighCover ? 401 : 403;
+    }
+
+    if (character->m_isAnimLockedOrRagdoll)
+    {
+        if (VehicleMatchesRttiChain(G4_VCALL<void *>(character, 456), &dword_20D6920))
+            return 18;
+        if (VehicleMatchesRttiChain(G4_VCALL<void *>(character, 456), &dword_20D6EC0))
+            return 19;
+        return sub_A04D90(static_cast<int>(reinterpret_cast<uintptr_t>(character))) ? 14 : 17;
+    }
+    if (inVehicle)
+        return (character->m_seatIndex == 0) ? 14 : 17;
+    void *veh = G4_VCALL<void *>(character, 456);
+    if (veh != nullptr && (charBytes[1873] & 8u) != 0u)
+        return (character->m_seatIndex == 0) ? 14 : 17;
+    return 17;
+}
+
+// Binary VA: 0x982630
+uint8_t SetCharacterVfxHandleIfValid(uint8_t *characterBytes, uint32_t vfxId)
+{
+    if (byte_20D4B60 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4B60)) != 0)
+    {
+        sub_7B3590(&unk_20D4B80, nullptr);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4B60));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_7B7D00), &unk_20D4B80, &unk_20D1280);
+    }
+    void *vfxMgr = (byte_20D4B84 == 0) ? static_cast<void *>(&unk_20D4B80) : nullptr;
+    if (!sub_78CBA0(static_cast<int>(reinterpret_cast<uintptr_t>(vfxMgr)), static_cast<int>(vfxId)))
+        return 0;
+    *reinterpret_cast<uint32_t *>(characterBytes + 3952) = vfxId;
+    return static_cast<uint8_t>(reinterpret_cast<uintptr_t>(characterBytes));
+}
+
+// Binary VA: 0x983a50
+uint8_t IsTargetWithinWeaponRange(Character *character, LevelObject *target)
+{
+    if (target == nullptr)
+        return 0;
+    G4Vec3f selfPos;
+    G4Vec3f targetPos;
+    CharPhysVCallSret(&selfPos, character, 52);
+    CharPhysVCallSret(&targetPos, target, 52);
+    const float dx = targetPos.x - selfPos.x;
+    const float dy = targetPos.y - selfPos.y;
+    const float dz = targetPos.z - selfPos.z;
+    const float distSq = (dy * dy + dx * dx) + dz * dz;
+    void *weapon = G4_VCALL<void *>(character, 428);
+    const float rangeSq = *reinterpret_cast<const float *>(static_cast<const uint8_t *>(weapon) + 644);
+    return (distSq <= rangeSq) ? 1u : 0u;
+}
+
+// Binary VA: 0x9879b0
+int32_t SetCharacterStateFlagB30WithTimestamp(Character *character, uint8_t enabled)
+{
+    const bool wasEnabled = character->m_flagB30;
+    character->m_flagB30 = (enabled != 0);
+    auto *timestampSlot = reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(character) + 2868);
+    if (wasEnabled)
+    {
+        if (enabled == 0)
+            *timestampSlot = 0u;
+    }
+    else if (enabled != 0)
+    {
+        *timestampSlot = dword_20DDD80;
+    }
+    return static_cast<int32_t>(reinterpret_cast<uintptr_t>(character));
+}
+
+// Binary VA: 0x988330
+int32_t GetCharacterAnimatorMain0DurationMs(const uint8_t *animatorBytes)
+{
+    const auto *blender = *reinterpret_cast<const uint8_t * const *>(animatorBytes + 140);
+    if (blender == nullptr)
+        return 0;
+    return GetAnimBlenderSlotDurationMs(blender, 0);
+}
+
+// Binary VA: 0x9883e0
+int32_t GetCharacterAnimatorMain1DurationMs(const uint8_t *animatorBytes)
+{
+    const auto *blender = *reinterpret_cast<const uint8_t * const *>(animatorBytes + 140);
+    if (blender == nullptr)
+        return 0;
+    return GetAnimBlenderSlotDurationMs(blender, 1);
+}
+
+// Binary VA: 0x988460
+int32_t TryGetActionPairTransitionElapsedMs(const uint8_t *animatorBytes, uint32_t *outElapsedMs, int32_t fromActionId, int32_t toActionId)
+{
+    const bool isMatchedPair = (fromActionId == 162 && toActionId == 142) || (fromActionId == 142 && toActionId == 162);
+    if (!isMatchedPair)
+        return 0;
+    const auto *blender = *reinterpret_cast<const uint8_t * const *>(animatorBytes + 140);
+    *outElapsedMs = static_cast<uint32_t>(GetAnimBlenderSlotElapsedMs(blender, 0));
+    return 1;
+}
+
+// Binary VA: 0x989da0
+int32_t AdvanceLookAtAlongViewDir(void *lookAtObj, int32_t distance)
+{
+    const auto *pos = G4_VCALL<const float *>(lookAtObj, 12);
+    float targetPos[3];
+    CharPhysVCallSret(targetPos, lookAtObj, 16);
+    float dir[3] = { targetPos[0] - pos[0], targetPos[1] - pos[1], targetPos[2] - pos[2] };
+    const float *normDir = sub_5ED3D0(dir);
+    const float scale = static_cast<float>(distance);
+    const float dx = normDir[0] * scale;
+    const float dy = normDir[1] * scale;
+    const float dz = normDir[2] * scale;
+    const auto *curPos = G4_VCALL<const float *>(lookAtObj, 12);
+    float newPos[3] = { curPos[0] + dx, curPos[1] + dy, curPos[2] + dz };
+    return G4_VCALL<int32_t>(lookAtObj, 8, newPos);
+}
+
+// Binary VA: 0x98c400
+void UpdateCharacterUpperBodyAimAndHeadLook(Character *character)
+{
+    auto *charBytes = reinterpret_cast<uint8_t *>(character);
+    if (character->m_isAnimLockedOrRagdoll && character->m_fieldB44 >= 0)
+    {
+        float aimDir[3] = {
+            *reinterpret_cast<float *>(charBytes + 3576),
+            *reinterpret_cast<float *>(charBytes + 3580),
+            *reinterpret_cast<float *>(charBytes + 3584),
+        };
+        sub_5ED3D0(aimDir);
+
+        int32_t aimLayer = character->m_fieldB48;
+        if (static_cast<uint32_t>(aimLayer - 21) > 9u)
+        {
+            aimLayer = character->m_fieldB44;
+            if (aimLayer <= 4)
+                aimLayer = -1;
+            else if (aimLayer <= 9)
+                aimLayer += 5;
+            else if (static_cast<uint32_t>(aimLayer - 15) >= 6u)
+                aimLayer = -1;
+        }
+
+        const int aimController = sub_8F6840(*reinterpret_cast<int *>(charBytes + 604),
+                                             static_cast<int>(reinterpret_cast<uintptr_t>(character)),
+                                             aimLayer);
+        if (aimController != 0)
+        {
+            const auto *blender = *reinterpret_cast<const uint8_t * const *>(charBytes + 600);
+            void *aimNode = GetAnimGraphNodeOwned(*reinterpret_cast<const uint32_t *>(blender + 100),
+                                                  *reinterpret_cast<const int32_t *>(blender + 92));
+            G4_VCALL<void>(reinterpret_cast<void *>(static_cast<uintptr_t>(aimController)), 24, &aimNode, aimDir, charBytes + 3632);
+            CharPhysReleaseRefCounted(aimNode);
+        }
+
+        auto *blenderPtr = *reinterpret_cast<uint32_t **>(charBytes + 600);
+        const bool hasSpecialWeapon = (*reinterpret_cast<uint32_t *>(charBytes + 2424) == 0u) ||
+                                      sub_5B1A50(G4_VCALL<int>(character, 428));
+        if (!hasSpecialWeapon)
+        {
+            if (character->m_fieldB48 <= 0)
+            {
+                SetBlenderWeight(blenderPtr, 5, 1, 0.0f);
+                return;
+            }
+            if (charBytes[1916] == 0)
+            {
+                SetBlenderWeight(blenderPtr, 5, 1, 1.0f);
+                return;
+            }
+        }
+        if (character->m_fieldB48 <= 20)
+            SetBlenderWeight(blenderPtr, 5, 1, 0.0f);
+        return;
+    }
+
+    if (*reinterpret_cast<int32_t *>(charBytes + 168) == 22)
+        return;
+
+    const float halfPitch = -(*reinterpret_cast<float *>(charBytes + 2364)) * 0.5f;
+    const float sinPitch = std::sinf(halfPitch);
+    const float cosPitch = std::cosf(halfPitch);
+    const float halfYaw = -(*reinterpret_cast<float *>(charBytes + 2360)) * 0.5f;
+    const float sinYaw = std::sinf(halfYaw);
+    const float cosYaw = std::cosf(halfYaw);
+
+    void *boneSlot = charBytes + 568;
+    void *boneNode = sub_520290(boneSlot);
+    const float *q = G4_VCALL<const float *>(boneNode, 172);
+    const float qx = q[0];
+    const float qy = q[1];
+    const float qz = q[2];
+    const float qw = q[3];
+    const float negSinYawSinPitch = -(sinYaw * sinPitch);
+
+    float outQuat[4];
+    outQuat[0] = (((cosYaw * sinPitch) * qw + (cosYaw * cosPitch) * qx) - (cosPitch * sinYaw) * qy) + qz * negSinYawSinPitch;
+    outQuat[1] = (((cosPitch * sinYaw) * qx + (cosYaw * cosPitch) * qy) - qz * (cosYaw * sinPitch)) + negSinYawSinPitch * qw;
+    outQuat[2] = (((cosPitch * sinYaw) * qw + qz * (cosYaw * cosPitch)) + (cosYaw * sinPitch) * qy) - negSinYawSinPitch * qx;
+    outQuat[3] = ((qw * (cosYaw * cosPitch) - qx * (cosYaw * sinPitch)) - negSinYawSinPitch * qy) - (cosPitch * sinYaw) * qz;
+
+    void *boneNodeSet = sub_520290(boneSlot);
+    G4_VCALL<void>(boneNodeSet, 176, outQuat);
+    auto *boneNodeUpdate = reinterpret_cast<glitch::scene::ISceneNode::Self *>(sub_520290(boneSlot));
+    glitch::scene::ISceneNode::updateAbsolutePosition(boneNodeUpdate, true);
+}
+
+// Binary VA: 0x98cba0
+uint16_t *DebugDrawCharacterDetectionCone(float *charFloats)
+{
+    auto *charBytes = reinterpret_cast<uint8_t *>(charFloats);
+    int32_t debugColor = -1; // RGBA white (0xFFFFFFFF)
+    void *player = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_8F0680()));
+
+    G4Vec3f selfPos;
+    G4Vec3f playerPos;
+    CharPhysVCallSret(&selfPos, charFloats, 52);
+    CharPhysVCallSret(&playerPos, player, 52);
+
+    const float dx = playerPos.x - selfPos.x;
+    const float dy = playerPos.y - selfPos.y;
+    const float dz = playerPos.z - selfPos.z;
+    const float distSq = (dy * dy + dx * dx) + dz * dz;
+
+    const float nearRadius = charFloats[1212];
+    const float farRadius = charFloats[1211];
+    const float coneHalfAngleDeg = charFloats[1213];
+
+    bool detected = (nearRadius * nearRadius >= distSq);
+    if (!detected && (farRadius * farRadius >= distSq))
+    {
+        if (charBytes[1089] != 0)
+        {
+            detected = true;
+        }
+        else
+        {
+            G4Vec3f pSelf;
+            G4Vec3f pPlayer;
+            CharPhysVCallSret(&pSelf, charFloats, 52);
+            CharPhysVCallSret(&pPlayer, player, 52);
+            float toPlayer[3] = { pPlayer.x - pSelf.x, pPlayer.y - pSelf.y, pPlayer.z - pSelf.z };
+            const float *dir = sub_5ED3D0(toPlayer);
+            float facing[3];
+            CharPhysVCallSret(facing, charFloats, 296);
+            const float cosLimit = std::cosf(kDegreesToRadiansF * coneHalfAngleDeg);
+            const float dot = (dir[1] * facing[1] + dir[0] * facing[0]) + dir[2] * facing[2];
+            if (dot >= cosLimit)
+                detected = true;
+        }
+    }
+    if (detected)
+        debugColor = -16776961; // RGBA red (0xFF0000FF)
+
+    G4Vec3f origin;
+    CharPhysVCallSret(&origin, charFloats, 52);
+    origin.z += 100.0f;
+
+    float facingDir[3];
+    CharPhysVCallSret(facingDir, charFloats, 296);
+
+    const float tipX = facingDir[0] * farRadius + origin.x;
+    const float tipY = farRadius * facingDir[1] + origin.y;
+
+    float cosPos = -1.0f;
+    float sinPos = 1.2246469e-16f;
+    float cosNeg = -1.0f;
+    float sinNeg = -1.2246469e-16f;
+    if (charBytes[1089] == 0)
+    {
+        const double posRad = static_cast<double>(coneHalfAngleDeg) * kDegreesToRadiansD;
+        cosPos = static_cast<float>(std::cos(posRad));
+        sinPos = static_cast<float>(std::sin(posRad));
+        const double negRad = static_cast<double>(-coneHalfAngleDeg) * kDegreesToRadiansD;
+        cosNeg = static_cast<float>(std::cos(negRad));
+        sinNeg = static_cast<float>(std::sin(negRad));
+    }
+
+    float rayLeft[3] = {
+        (cosPos * (tipX - origin.x) + origin.x) - sinPos * (tipY - origin.y),
+        ((tipX - origin.x) * sinPos + (tipY - origin.y) * cosPos) + origin.y,
+        origin.z,
+    };
+    sub_62AB50(reinterpret_cast<int *>(&origin), reinterpret_cast<int *>(rayLeft), debugColor);
+
+    float rayRight[3] = {
+        (cosNeg * (tipX - origin.x) + origin.x) - sinNeg * (tipY - origin.y),
+        ((tipX - origin.x) * sinNeg + (tipY - origin.y) * cosNeg) + origin.y,
+        origin.z,
+    };
+    sub_62AB50(reinterpret_cast<int *>(&origin), reinterpret_cast<int *>(rayRight), debugColor);
+
+    sub_62B340(static_cast<int>(reinterpret_cast<uintptr_t>(&origin)), charFloats[1210], 360u, &debugColor);
+    sub_62B340(static_cast<int>(reinterpret_cast<uintptr_t>(&origin)), farRadius, 360u, &debugColor);
+    sub_62B340(static_cast<int>(reinterpret_cast<uintptr_t>(&origin)), nearRadius, 360u, &debugColor);
+
+    auto *combatTarget = *reinterpret_cast<uint16_t **>(charBytes + 2296);
+    if (combatTarget != nullptr)
+    {
+        auto *selfBone = reinterpret_cast<int *>(sub_520290(charBytes + 544));
+        sub_5EBF20(rayLeft, selfBone);
+        auto *targetBone = reinterpret_cast<int *>(sub_520290(reinterpret_cast<uint8_t *>(combatTarget) + 544));
+        sub_5EBF20(rayRight, targetBone);
+        return sub_62AB50(reinterpret_cast<int *>(rayLeft), reinterpret_cast<int *>(rayRight), debugColor);
+    }
+    return combatTarget;
+}
+
+// Binary VA: 0x992a00
+uint32_t *DetachCharacterSceneNodeToWorld(uint32_t *characterWords, bool updateAbsPos)
+{
+    auto *sceneNode = G4_VCALL<uint32_t *>(characterWords, 168);
+    if (sceneNode == nullptr)
+        return nullptr;
+
+    auto *parentNode = *reinterpret_cast<glitch::scene::ISceneNode::Self **>(
+        reinterpret_cast<uint8_t *>(G4_VCALL<void *>(characterWords, 168)) + 208);
+    if (parentNode != nullptr && updateAbsPos)
+        glitch::scene::ISceneNode::updateAbsolutePosition(parentNode, true);
+
+    float dir2d[2];
+    CharPhysVCallSret(dir2d, characterWords, 292);
+
+    float rotMat[16];
+    std::memset(rotMat, 0, sizeof(rotMat));
+    rotMat[0] = -dir2d[0];
+    rotMat[1] = -dir2d[1];
+    rotMat[4] = dir2d[1];
+    rotMat[5] = -dir2d[0];
+    rotMat[10] = 1.0f;
+    rotMat[15] = 1.0f;
+
+    float quat[4];
+    sub_A041C0(quat, rotMat);
+    sub_C17B30(characterWords, reinterpret_cast<uint32_t *>(quat));
+
+    float worldPos[3];
+    sub_5EBF20(worldPos, G4_VCALL<int *>(characterWords, 168));
+
+    if (byte_20D4D70 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4D70)) != 0)
+    {
+        sub_5BEF40(&unk_20D4D80);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4D70));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_5BEE10), &unk_20D4D80, &unk_20D1280);
+    }
+    const void *sceneMgr = (byte_20D4D84 == 0) ? static_cast<const void *>(&unk_20D4D80) : nullptr;
+    void *rootNode = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_5B9810(sceneMgr)));
+    auto *nodeRef = G4_VCALL<uint32_t *>(characterWords, 168);
+    CharPhysAddRefAtVtableOffset(nodeRef, -16);
+    G4_VCALL<void>(rootNode, 104, &nodeRef);
+    sub_5EDFE0(&nodeRef);
+
+    uint32_t *result = G4_VCALL<uint32_t *>(characterWords, 308, worldPos);
+    if (updateAbsPos)
+    {
+        auto *nodeToUpdate = G4_VCALL<glitch::scene::ISceneNode::Self *>(characterWords, 168);
+        return reinterpret_cast<uint32_t *>(glitch::scene::ISceneNode::updateAbsolutePosition(nodeToUpdate, true));
+    }
+    return result;
+}
+
+// Binary VA: 0x993170
+uint32_t *AttachCharacterSceneNodeToParent(uint32_t *characterWords, uint32_t *parentNode, bool preservePos, bool preserveRot)
+{
+    auto *charNode = G4_VCALL<uint32_t *>(characterWords, 168);
+    if (charNode == nullptr || parentNode == nullptr)
+        return charNode;
+
+    glitch::scene::ISceneNode::updateAbsolutePosition(reinterpret_cast<glitch::scene::ISceneNode::Self *>(charNode), false);
+    glitch::scene::ISceneNode::updateAbsolutePosition(reinterpret_cast<glitch::scene::ISceneNode::Self *>(parentNode), false);
+
+    float parentMat[16];
+    sub_969B00(reinterpret_cast<uint32_t *>(parentMat), G4_VCALL<uint32_t *>(parentNode, 72));
+
+    float localMat[16];
+    std::memset(localMat, 0, sizeof(localMat));
+    localMat[0] = 1.0f;
+    localMat[5] = 1.0f;
+    localMat[10] = 1.0f;
+    localMat[15] = 1.0f;
+
+    if (preservePos || preserveRot)
+    {
+        std::memcpy(localMat, G4_VCALL<const void *>(charNode, 72), sizeof(localMat));
+        if (preservePos && !preserveRot)
+        {
+            localMat[0] = parentMat[0];
+            localMat[1] = parentMat[1];
+            localMat[2] = parentMat[2];
+            localMat[4] = parentMat[4];
+            localMat[5] = parentMat[5];
+            localMat[6] = parentMat[6];
+            localMat[8] = parentMat[8];
+            localMat[9] = parentMat[9];
+            localMat[10] = parentMat[10];
+        }
+        else if (!preservePos && preserveRot)
+        {
+            localMat[12] = parentMat[12];
+            localMat[13] = parentMat[13];
+            localMat[14] = parentMat[14];
+        }
+
+        float invParent[16];
+        if (static_cast<uint8_t>(sub_966680(parentMat, invParent)) != 0)
+            std::memcpy(parentMat, invParent, sizeof(parentMat));
+
+        float mulOut[16];
+        for (int row = 0; row < 4; ++row)
+        {
+            const float a0 = localMat[row * 4 + 0];
+            const float a1 = localMat[row * 4 + 1];
+            const float a2 = localMat[row * 4 + 2];
+            const float a3 = localMat[row * 4 + 3];
+            for (int col = 0; col < 4; ++col)
+            {
+                mulOut[row * 4 + col] =
+                    ((a1 * parentMat[4 + col] + a0 * parentMat[0 + col]) + a2 * parentMat[8 + col]) + a3 * parentMat[12 + col];
+            }
+        }
+        std::memcpy(localMat, mulOut, sizeof(localMat));
+    }
+
+    uint32_t *nodeRef = charNode;
+    CharPhysAddRefAtVtableOffset(nodeRef, -16);
+    G4_VCALL<void>(parentNode, 104, &nodeRef);
+    sub_5EDFE0(&nodeRef);
+
+    float localQuat[4];
+    sub_A041C0(localQuat, localMat);
+    G4_VCALL<void>(charNode, 176, localQuat);
+
+    float localPos[3] = { localMat[12], localMat[13], localMat[14] };
+    G4_VCALL<void>(charNode, 184, localPos);
+
+    uint32_t scale[3] = { characterWords[58], characterWords[59], characterWords[60] };
+    return G4_VCALL<uint32_t *>(charNode, 168, scale);
+}
+
+// Binary VA: 0x995690
+// Creates and activates the character's 15-bone physics ragdoll and transitions animation/state to ragdoll mode.
+uint32_t *ActivateCharacterRagdoll(uint32_t *characterWords)
+{
+    auto *character = reinterpret_cast<Character *>(characterWords);
+    auto *charBytes = reinterpret_cast<uint8_t *>(characterWords);
+
+    if (sub_5EC9B0(characterWords) != 0)
+        G4_VCALL<void>(characterWords, 468);
+
+    uint32_t *ragdoll = reinterpret_cast<uint32_t *>(character->m_ragdollInstance);
+    bool shouldActivate = false;
+
+    if (charBytes[3380] == 0)
+    {
+        if (ragdoll != nullptr)
+        {
+            ragdoll = G4_VCALL<uint32_t *>(ragdoll, 24);
+            if (static_cast<uint8_t>(reinterpret_cast<uintptr_t>(ragdoll)) == 0)
+                shouldActivate = true;
+        }
+        else
+        {
+            const char *ragdollAsset = character->m_physicsRagdoll.data;
+            if (*reinterpret_cast<const uint32_t *>(ragdollAsset - 12) != 0u)
+            {
+                CharPhysRagdollCreateInfo info;
+                info.vptr = &off_2067AC8;
+                info.owner = characterWords;
+                info.emptyName = &dword_213B814;
+                info.ragdollPath = &dword_213B814;
+
+                void *pathResolver = *reinterpret_cast<void **>(
+                    *reinterpret_cast<uint8_t **>(static_cast<uintptr_t>(dword_20DDDC0) + 832) + 32);
+                uint32_t assetStr[4];
+                sub_9681D0(assetStr, ragdollAsset);
+                char *resolvedPath = nullptr;
+                CharPhysVCallSret(&resolvedPath, pathResolver, 56, assetStr);
+
+                g4_std::string::assign(reinterpret_cast<const void **>(static_cast<void *>(&info.ragdollPath)),
+                                       reinterpret_cast<int *>(resolvedPath),
+                                       std::strlen(resolvedPath));
+                CharPhysDestroyGlitchStringRep(resolvedPath);
+                CharPhysDestroyGlitchStringRep(reinterpret_cast<char *>(static_cast<uintptr_t>(assetStr[0])));
+
+                void *physMgr = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_6645E0()));
+                character->m_ragdollInstance = G4_VCALL<void *>(physMgr, 84, &info);
+                info.vptr = &off_2067AC8;
+                g4_std::string::Destroy(reinterpret_cast<uint32_t *>(&info.ragdollPath));
+                g4_std::string::Destroy(reinterpret_cast<uint32_t *>(&info.emptyName));
+
+                ragdoll = reinterpret_cast<uint32_t *>(character->m_ragdollInstance);
+                if (ragdoll != nullptr)
+                {
+                    ragdoll = G4_VCALL<uint32_t *>(ragdoll, 24);
+                    if (static_cast<uint8_t>(reinterpret_cast<uintptr_t>(ragdoll)) == 0)
+                        shouldActivate = true;
+                }
+            }
+        }
+    }
+    else if (ragdoll != nullptr)
+    {
+        ragdoll = G4_VCALL<uint32_t *>(ragdoll, 24);
+        if (static_cast<uint8_t>(reinterpret_cast<uintptr_t>(ragdoll)) == 0)
+            shouldActivate = true;
+    }
+
+    uint32_t *result = ragdoll;
+    if (shouldActivate)
+    {
+        result = G4_VCALL<uint32_t *>(characterWords, 168);
+        if (result != nullptr)
+        {
+            if (G4_VCALL<uint8_t>(character->m_ragdollInstance, 16) != 0)
+            {
+                uint32_t *curBoneNode = nullptr;
+                const auto *boneTable = reinterpret_cast<const CharPhysRagdollBoneMapEntry *>(off_20308C8);
+                bool allBonesBound = true;
+
+                for (int i = 0; i < kRagdollBoneCount; ++i)
+                {
+                    const char *ragdollBoneName = boneTable[i].ragdollBoneName;
+                    auto *rootSceneNode = G4_VCALL<uint32_t *>(characterWords, 168);
+                    CharPhysAddRefAtVtableOffset(rootSceneNode, -16);
+
+                    uint32_t *foundBone = nullptr;
+                    sub_520B60(reinterpret_cast<uint32_t *>(&foundBone),
+                               reinterpret_cast<const char **>(static_cast<void *>(&rootSceneNode)),
+                               static_cast<int>(reinterpret_cast<uintptr_t>(ragdollBoneName)));
+
+                    uint32_t *newBoneRef = foundBone;
+                    CharPhysAddRefAtVtableOffset(newBoneRef, -16);
+                    uint32_t *oldCurBone = curBoneNode;
+                    curBoneNode = newBoneRef;
+                    sub_5EDFE0(&oldCurBone);
+                    sub_5EDFE0(&foundBone);
+                    sub_5EDFE0(&rootSceneNode);
+
+                    auto *ragdollPtr = reinterpret_cast<uint32_t *>(character->m_ragdollInstance);
+                    if (curBoneNode == nullptr || ragdollPtr[i + 1] == 0u)
+                    {
+                        G4_VCALL<void>(ragdollPtr, 20);
+                        result = sub_5EDFE0(&curBoneNode);
+                        allBonesBound = false;
+                        break;
+                    }
+
+                    uint32_t *storedRef = curBoneNode;
+                    CharPhysAddRefAtVtableOffset(storedRef, -16);
+                    auto *oldSlotBone = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(characterWords[i + 1221]));
+                    characterWords[i + 1221] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(storedRef));
+                    sub_5EDFE0(&oldSlotBone);
+
+                    void *ragdollBody = reinterpret_cast<void *>(static_cast<uintptr_t>(ragdollPtr[i + 1]));
+                    const void *boneTransform = G4_VCALL<const void *>(curBoneNode, 72);
+                    G4_VCALL<void>(ragdollBody, 160, boneTransform);
+                }
+
+                if (allBonesBound)
+                {
+                    character->m_explosionImpulse.x = 0.0f;
+                    character->m_explosionImpulse.y = 0.0f;
+                    character->m_explosionImpulse.z = 0.0f;
+                    character->m_ragdollImpulseTimer = 0.0f;
+                    character->m_field1368[0] = 0x461C4000u; // 10000.0f
+                    character->m_field1368[1] = 0xFFFFFFFFu;
+
+                    if (character->m_physicsCharacterBody != nullptr)
+                    {
+                        auto *bodyWords = reinterpret_cast<uint32_t *>(character->m_physicsCharacterBody);
+                        const int32_t baseOffset = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(bodyWords[0]) - 12);
+                        G4_VCALL<void>(reinterpret_cast<uint8_t *>(bodyWords) + baseOffset, 52, 0);
+                    }
+
+                    character->m_movementState = 19;
+                    if (*reinterpret_cast<const G4SecureInt32 *>(characterWords + 72) <= 0)
+                        sub_A6DB00(static_cast<int>(characterWords[287]), static_cast<int>(dword_20D76D0));
+
+                    auto *blender = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(characterWords[150]));
+                    SetBlenderWeight(blender, 6, 0, 0.0f);
+                    SetBlenderWeight(blender, 6, 1, 1.0f);
+
+                    void *snapNode = GetAnimGraphNodeBorrowed(blender[25], static_cast<int32_t>(blender[21]));
+                    glitch::collada::CSceneNodeAnimatorSnapShot::captureFrame(
+                        reinterpret_cast<glitch::collada::CSceneNodeAnimatorSnapShot::Self *>(snapNode));
+
+                    character->m_isInCombatPose = false;
+                    characterWords[806] = 0u;
+                    character->m_flag79A = false;
+                    character->m_charStateFlagsLo = (character->m_charStateFlagsLo & 0xFFE7FFFFu) | 0x80000u;
+                    charBytes[3236] = 0;
+                    character->m_isCrouching = false;
+
+                    void *sceneNodeNow = G4_VCALL<void *>(characterWords, 168);
+                    if (sceneNodeNow != nullptr)
+                    {
+                        const auto *posWords = G4_VCALL<const uint32_t *>(sceneNodeNow, 180);
+                        characterWords[232] = posWords[0];
+                        characterWords[233] = posWords[1];
+                        characterWords[234] = posWords[2];
+                        void *animRoot = GetAnimGraphNodeBorrowed(blender[25], static_cast<int32_t>(blender[13]));
+                        G4_VCALL<void>(animRoot, 16, sceneNodeNow, 0);
+                    }
+                    result = sub_5EDFE0(&curBoneNode);
+                }
+            }
+            else
+            {
+                charBytes[3380] = 1;
+                if (character->m_ragdollInstance != nullptr)
+                    result = G4_VCALL<uint32_t *>(character->m_ragdollInstance, 4);
+                character->m_ragdollInstance = nullptr;
+            }
+        }
+    }
+
+    character->m_flag1370 = false;
+    return result;
+}
+
+// 2-arg callback adapter for sub_9FE180 (0x9fe180, whose bloated TU17 signature takes 6 args and uses a5/a6).
+void CharPhysAnimEventCallbackThunk(int32_t ownerAddr, void *eventPtr)
+{
+    sub_9FE180(0, 0, 0, 0, ownerAddr, static_cast<int32_t>(reinterpret_cast<uintptr_t>(eventPtr)));
+}
+
+struct CharPhysTagName {
+    int32_t header[2];
+    char *strData;
+};
+
+bool IsTriggerZoneEntity(const uint8_t *entityBytes)
+{
+    const auto *typeNamePtr = *reinterpret_cast<const char *const *>(entityBytes + 408);
+    if (*reinterpret_cast<const uint32_t *>(typeNamePtr - 12) == 0u)
+        return false;
+    if (*reinterpret_cast<const uint32_t *>(entityBytes + 404) == 0u)
+        return false;
+
+    CharPhysTagName tagA = {};
+    sub_AB7AC0(tagA.header, reinterpret_cast<glf::Self *>(const_cast<char *>("TriggerZone")));
+    bool isZone = (glf::Stricmp(reinterpret_cast<glf::Self *>(const_cast<char *>(typeNamePtr)), tagA.strData) == 0);
+    if (!isZone)
+    {
+        CharPhysTagName tagB = {};
+        sub_AB7AC0(tagB.header, reinterpret_cast<glf::Self *>(const_cast<char *>("TriggerZone_Rect")));
+        isZone = (glf::Stricmp(reinterpret_cast<glf::Self *>(const_cast<char *>(typeNamePtr)), tagB.strData) == 0);
+        g4_std::string::Destroy(&tagB.strData);
+    }
+    g4_std::string::Destroy(&tagA.strData);
+    return isZone;
+}
+
+} // namespace
+
+// Binary VA: 0x965130
+int sub_965130(void *a1_raw, int a2)
+{
+  auto *character = static_cast<Character *>(a1_raw);
+  if (character->m_vehicle != nullptr)
+    return G4_VCALL<int>(character->m_vehicle, 440, a2);
+  return 0;
+}
+
+// Binary VA: 0x965160
+int sub_965160(const void *a1_raw, int a2)
+{
+  const auto *character = static_cast<const Character *>(a1_raw);
+  if (character->m_vehicle != nullptr)
+    return G4_VCALL<int>(character->m_vehicle, 444, a2);
+  return 0;
+}
+
+// Binary VA: 0x965190
+uint32_t * sub_965190(void *a1_raw, uint8_t a2, int a3)
+{
+  auto *character = static_cast<Character *>(a1_raw);
+  if (character->m_vehicle == nullptr)
+    return nullptr;
+  G4_VCALL<void>(character->m_vehicle, 448, static_cast<uint32_t>(a2), a3);
+  auto *vehWords = reinterpret_cast<uint32_t *>(character->m_vehicle);
+  vehWords[125] = 0u;
+  return vehWords;
+}
+
+// Binary VA: 0x9651f0
+int sub_9651F0(void *a1_raw, int a2)
+{
+  auto *character = static_cast<Character *>(a1_raw);
+  if (character->m_vehicle != nullptr)
+    return G4_VCALL<int>(character->m_vehicle, 452, a2);
+  return 0;
+}
+
+// Binary VA: 0x965220
+int sub_965220(void *a1_raw, int a2, int a3)
+{
+  auto *character = static_cast<Character *>(a1_raw);
+  if (character->m_vehicle != nullptr)
+    return G4_VCALL<int>(character->m_vehicle, 456, a2, a3);
+  return 0;
+}
+
+// Binary VA: 0x965280
+uint32_t * sub_965280(void *a1_raw)
+{
+  auto *character = static_cast<Character *>(a1_raw);
+  if (character->m_physicsCharacterBody == nullptr)
+    return nullptr;
+  auto *bodyWords = reinterpret_cast<uint32_t *>(character->m_physicsCharacterBody);
+  const int32_t baseOffset = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(bodyWords[0]) - 12);
+  return G4_VCALL<uint32_t *>(reinterpret_cast<uint8_t *>(bodyWords) + baseOffset, 52, 0u);
+}
+
+// Binary VA: 0x965380
+int sub_965380(const void *a1_ptr)
+{
+  auto *character = const_cast<Character *>(reinterpret_cast<const Character *>(a1_ptr));
+  character->m_navMeshCostCount = 0;
+  std::memset(character->m_navMeshCostFactors, 0, sizeof(character->m_navMeshCostFactors));
+  std::memset(character->m_navMeshCostFlags, 0, sizeof(character->m_navMeshCostFlags));
+  character->m_navMeshCostCount = 1;
+  character->m_navMeshCostFlags[0] = 8u;
+  character->m_navMeshCostFactors[0] = 100000.0f;
+  return COERCE_INT(100000.0f);
+}
+
+// Binary VA: 0x9654d0
+long double sub_9654D0(const void *a1_ptr, void *a2, int a3, float a4)
+{
+  (void)a3;
+  const auto *character = reinterpret_cast<const Character *>(a1_ptr);
+  float cost = a4;
+  for (int32_t i = 0; i < character->m_navMeshCostCount; ++i)
+  {
+    if (G4_VCALL<uint8_t>(a2, 36, character->m_navMeshCostFlags[i]) != 0)
+      cost *= character->m_navMeshCostFactors[i];
   }
-  return a4;
+  return cost;
 }
 
 // ----------------------------------------------------------------------------
@@ -350,27 +2055,16 @@ int sub_9656A0(const void *a1_ptr, uint8_t a2)
   return sub_C11180((const void *)(uintptr_t)(a1), a2);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9656D0  (binary VA: 0x9656d0)
-// Original: sub_9656D0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x9656d0
 int sub_9656D0(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  char v1;
-  int v2;
-  int v3;
-
-  v1 = sub_C10FD0(a1);
-  v2 = 0;
-  if ( v1 == 0 )
-    return v2;
-  v3 = *(uint32_t *)(a1 + 1872);
-  v2 = 1;
-  if ( (v3 & 0x2000) == 0 )
-    return v2;
-  LOBYTE(v2) = (v3 & 0x1000) != 0;
-  return v2;
+  const auto *character = reinterpret_cast<const Character *>(a1_ptr);
+  if (sub_C10FD0(static_cast<int>(reinterpret_cast<uintptr_t>(character))) == 0)
+    return 0;
+  const uint32_t flags = character->m_charStateFlagsLo;
+  if ((flags & 0x2000u) == 0u)
+    return 1;
+  return ((flags & 0x1000u) != 0u) ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -392,27 +2086,22 @@ int sub_965730(const void *a1_ptr, int a2, uint8_t a3, int a4)
 
 
 
-// ----------------------------------------------------------------------------
-// Function: sub_965840  (binary VA: 0x965840)
-// Original: sub_965840
-// ----------------------------------------------------------------------------
+// Binary VA: 0x965840
 int sub_965840(uint32_t *a1)
 {
-  int result;
-  int v2;
-
-  G4_VCALL<void>(a1, 504, 0);
-  result = sub_8F0680();
-  if ( a1 != (uint32_t *)result )
+  auto *character = reinterpret_cast<Character *>(a1);
+  G4_VCALL<void>(character, 504, 0);
+  int result = sub_8F0680();
+  if (a1 != reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(result)))
   {
-    v2 = a1[459];
-    if ( v2 != 0 )
-      (*(void (**)(uint32_t))(*(uint32_t *)v2 + 4))(a1[459]);
-    result = a1[1220];
-    a1[459] = 0;
-    if ( result != 0 )
-      result = G4_VCALL<int>(result, 4);
-    a1[1220] = 0;
+    if (character->m_physicsCharacterBody != nullptr)
+      G4_VCALL<void>(character->m_physicsCharacterBody, 4);
+    character->m_physicsCharacterBody = nullptr;
+    if (character->m_ragdollInstance != nullptr)
+      result = G4_VCALL<int>(character->m_ragdollInstance, 4);
+    else
+      result = 0;
+    character->m_ragdollInstance = nullptr;
   }
   return result;
 }
@@ -525,60 +2214,40 @@ int sub_965D00(void *a1, uint8_t a2)
   return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_965DE0  (binary VA: 0x965de0)
-// Original: sub_965DE0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x965de0
 int sub_965DE0(const void *a1_raw)
 {
-  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
-  uint32_t *v1;
-  char v2;
-  int result;
-
-  v1 = *(uint32_t **)(a1 + 1836);
-  if ( v1 == nullptr
-    || (v2 = (*(int (**)(int))(*(uint32_t *)((char *)v1 + *(uint32_t *)(*v1 - 12)) + 56))((int)(uintptr_t)(v1) + *(uint32_t *)(*v1 - 12)),
-        result = 1,
-        v2 == 0) )
+  const auto *character = static_cast<const Character *>(a1_raw);
+  if (character->m_physicsCharacterBody != nullptr)
   {
-    result = *(uint32_t *)(a1 + 4880);
-    if ( result != 0 )
-      return (*(int (**)(uint32_t))(*(uint32_t *)result + 24))(*(uint32_t *)(a1 + 4880));
+    const auto *bodyWords = reinterpret_cast<const uint32_t *>(character->m_physicsCharacterBody);
+    const int32_t baseOffset = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(bodyWords[0]) - 12);
+    if (G4_VCALL<uint8_t>(reinterpret_cast<const uint8_t *>(bodyWords) + baseOffset, 56) != 0)
+      return 1;
   }
-  return result;
+  if (character->m_ragdollInstance != nullptr)
+    return G4_VCALL<int>(character->m_ragdollInstance, 24);
+  return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_965E30  (binary VA: 0x965e30)
-// Original: sub_965E30
-// ----------------------------------------------------------------------------
+// Binary VA: 0x965e30
 int sub_965E30(uint32_t *a1, char a2)
 {
-  int result;
-
-  result = (int)(uintptr_t)(a1);
-  a1[468] |= 0x400u;
-  a1[469] = a1[469];
-  if ( a2 != 0 )
-    return G4_VCALL<int>(a1, 440);
-  return result;
+  auto *character = reinterpret_cast<Character *>(a1);
+  character->m_charStateFlagsLo |= 0x400u;
+  if (a2 != 0)
+    return G4_VCALL<int>(character, 440);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(character));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_965E60  (binary VA: 0x965e60)
-// Original: sub_965E60
-// ----------------------------------------------------------------------------
+// Binary VA: 0x965e60
 int sub_965E60(uint32_t *a1, char a2)
 {
-  int result;
-
-  result = (int)(uintptr_t)(a1);
-  a1[468] &= ~0x400u;
-  a1[469] = a1[469];
-  if ( a2 != 0 )
-    return G4_VCALL<int>(a1, 440);
-  return result;
+  auto *character = reinterpret_cast<Character *>(a1);
+  character->m_charStateFlagsLo &= ~0x400u;
+  if (a2 != 0)
+    return G4_VCALL<int>(character, 440);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(character));
 }
 
 // ----------------------------------------------------------------------------
@@ -621,44 +2290,32 @@ int sub_965E90(const void *a1_ptr)
   }
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_966060  (binary VA: 0x966060)
-// Original: sub_966060
-// ----------------------------------------------------------------------------
+// Binary VA: 0x966060
 void sub_966060(uint32_t *a1)
 {
-  int v1;
-
-  v1 = a1[951];
-  if ( v1 == 12 )
+  auto *character = reinterpret_cast<Character *>(a1);
+  if (character->m_movementState == 12)
   {
-    sub_913030((int)(uintptr_t)(a1), 61, 1, (int *)0x40000000);
+    sub_913030(static_cast<int>(reinterpret_cast<uintptr_t>(a1)), 61, 1, reinterpret_cast<int *>(static_cast<uintptr_t>(COERCE_UNSIGNED_INT(2.0f))));
   }
-  else if ( v1 == 13 )
+  else if (character->m_movementState == 13)
   {
-    sub_9129C0(a1, 61, 1065353216);
+    sub_9129C0(a1, 61, COERCE_INT(1.0f));
   }
   else
   {
-    sub_9129C0(a1, 61, 1045220557);
+    sub_9129C0(a1, 61, COERCE_INT(0.2f));
   }
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9660F0  (binary VA: 0x9660f0)
-// Original: sub_9660F0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x9660f0
 bool sub_9660F0(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  bool result;
-
-  if ( *(uint32_t *)(a1 + 168) != 22 )
-    return *(uint32_t *)(a1 + 2180) == 1;
-  result = false;
-  if ( *(uint8_t *)(a1 + 1968) != 0 )
-    return *(uint32_t *)(a1 + 2180) == 1;
-  return result;
+  const auto *character = reinterpret_cast<const Character *>(a1_ptr);
+  const auto *charBytes = static_cast<const uint8_t *>(a1_ptr);
+  if (*reinterpret_cast<const uint32_t *>(charBytes + 168) == 22u && !character->m_isInCover)
+    return false;
+  return *reinterpret_cast<const uint32_t *>(charBytes + 2180) == 1u;
 }
 
 // ----------------------------------------------------------------------------
@@ -1712,7 +3369,10 @@ unsigned int sub_9685E0(int a1)
 // ----------------------------------------------------------------------------
 unsigned int sub_968930(int a1, int a2, void ***a3, unsigned int *a4)
 {
-  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_968930)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
+  return CollectBehaviorGraphPaths(static_cast<uintptr_t>(static_cast<uint32_t>(a1)),
+                                   static_cast<uintptr_t>(static_cast<uint32_t>(a2)),
+                                   reinterpret_cast<CharPhysPtrVecList *>(a3),
+                                   reinterpret_cast<CharPhysPtrVec *>(a4));
 }
 
 // ----------------------------------------------------------------------------
@@ -1735,51 +3395,31 @@ int sub_969080(float *a1)
   return v3;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_969F50  (binary VA: 0x969f50)
-// Original: sub_969F50
-// ----------------------------------------------------------------------------
+// Binary VA: 0x969f50
 int sub_969F50(int a1, int a2, int a3)
 {
-  int v5;
-  char *s;
-  size_t v7;
-  int v9;
-
   g4_std::string::construct_copy(a1, a3);
-  v5 = *(uint32_t *)(a2 + 3420);
-  if ( v5 >= 0 && (int32_t)dword_20D7DA0 > v5 )
+  const int32_t voiceIdx = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(a2) + 3420);
+  if (voiceIdx < 0 || voiceIdx >= static_cast<int32_t>(dword_20D7DA0))
+    return a1;
+
+  const uintptr_t entry = static_cast<uintptr_t>(dword_20D7D90) + (static_cast<uintptr_t>(voiceIdx) << 6);
+  const int32_t sfxCount = *reinterpret_cast<const int32_t *>(entry + 48);
+  const char *const *sfxList = *reinterpret_cast<const char *const **>(entry + 44);
+  int32_t sfxSlot = -1;
+  if (g4_std::string::compare(a3, "ev_impact_npc_kick") == 0)
+    sfxSlot = 0;
+  else if (g4_std::string::compare(a3, "ev_impact_npc_kick_low") == 0)
+    sfxSlot = 1;
+  else if (g4_std::string::compare(a3, "ev_impact_npc_punch_high") == 0)
+    sfxSlot = 2;
+  else if (g4_std::string::compare(a3, "ev_impact_npc_punch_low") == 0)
+    sfxSlot = 3;
+
+  if (sfxSlot >= 0 && sfxSlot < sfxCount)
   {
-    v9 = *(uint32_t *)(dword_20D7D90 + (v5 << 6) + 48);
-    if ( g4_std::string::compare(a3, "ev_impact_npc_kick") != 0 )
-    {
-      if ( g4_std::string::compare(a3, "ev_impact_npc_kick_low") == 0 )
-      {
-        if ( v9 <= 1 )
-          return a1;
-        s = *(char **)(*(uint32_t *)(dword_20D7D90 + (*(uint32_t *)(a2 + 3420) << 6) + 44) + 4);
-        goto LABEL_6;
-      }
-      if ( g4_std::string::compare(a3, "ev_impact_npc_punch_high") == 0 )
-      {
-        if ( v9 <= 2 )
-          return a1;
-        s = *(char **)(*(uint32_t *)(dword_20D7D90 + (*(uint32_t *)(a2 + 3420) << 6) + 44) + 8);
-        goto LABEL_6;
-      }
-      if ( g4_std::string::compare(a3, "ev_impact_npc_punch_low") == 0 && v9 > 3 )
-      {
-        s = *(char **)(*(uint32_t *)(dword_20D7D90 + (*(uint32_t *)(a2 + 3420) << 6) + 44) + 12);
-        goto LABEL_6;
-      }
-    }
-    else if ( v9 > 0 )
-    {
-      s = **(char ***)(dword_20D7D90 + (*(uint32_t *)(a2 + 3420) << 6) + 44);
-LABEL_6:
-      v7 = strlen(s);
-      g4_std_compat::string_assign(a1, s, v7);
-    }
+    const char *overrideSfx = sfxList[sfxSlot];
+    g4_std_compat::string_assign(a1, overrideSfx, std::strlen(overrideSfx));
   }
   return a1;
 }
@@ -1878,70 +3518,29 @@ int sub_96C230(glitch::scene::ISceneNode::Self *a1)
 
 
 
-// ----------------------------------------------------------------------------
-// Function: sub_96CA30  (binary VA: 0x96ca30)
-// Original: sub_96CA30
-// ----------------------------------------------------------------------------
+// Binary VA: 0x96ca30
 void sub_96CA30(void *a1)
 {
-  glitch::video::CVertexStreams::Self *v1;
-  glitch::video::CMaterial::Self *v2;
-  bool v3;
-  glitch::video::CVertexStreams::Self *v4;
-  glitch::video::CMaterial::Self *v5;
+  auto *words = static_cast<uint32_t *>(a1);
+  auto *streams = reinterpret_cast<glitch::video::CVertexStreams::Self *>(static_cast<uintptr_t>(words[2403]));
+  words[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2067200));
+  words[2403] = 0;
+  CharPhysReleaseVertexStreams(streams);
 
-  v1 = *((glitch::video::CVertexStreams::Self **)a1 + 2403);
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2067200);
-  *((uint32_t *)a1 + 2403) = 0;
-  if ( v1 != nullptr && __sync_fetch_and_add((volatile int32_t *)v1, 0xFFFFFFFF) == 1 )
-  {
-    glitch::video::CVertexStreams::Destroy(v1);
-    gll_operator_delete_arr((int)(uintptr_t)(v1));
-  }
-  v2 = *((glitch::video::CMaterial::Self **)a1 + 2402);
-  *((uint32_t *)a1 + 2402) = 0;
-  if ( v2 != nullptr )
-  {
-    v3 = *(uint32_t *)v2 == 2;
-    _mm_mfence();
-    if ( v3 )
-      glitch::video::CMaterial::removeFromRootSceneNode(v2);
-    if ( __sync_fetch_and_add((volatile int32_t *)v2, 0xFFFFFFFF) == 1 )
-    {
-      glitch::video::CMaterial::Destroy(v2);
-      gll_operator_delete_arr((int)(uintptr_t)(v2));
-    }
-  }
-  if ( *((uint32_t *)a1 + 2406) != 0 )
-    opDelete(*((void **)a1 + 2406));
-  if ( *((uint32_t *)a1 + 2405) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 2405));
-  if ( *((uint32_t *)a1 + 2404) != 0 )
-    sub_5459C0(*((volatile int32_t **)a1 + 2404));
-  v4 = *((glitch::video::CVertexStreams::Self **)a1 + 2403);
-  if ( v4 != nullptr && __sync_fetch_and_add((volatile int32_t *)v4, 0xFFFFFFFF) == 1 )
-  {
-    glitch::video::CVertexStreams::Destroy(v4);
-    gll_operator_delete_arr((int)(uintptr_t)(v4));
-  }
-  v5 = *((glitch::video::CMaterial::Self **)a1 + 2402);
-  if ( v5 == nullptr )
-    goto LABEL_22;
-  v3 = *(uint32_t *)v5 == 2;
-  _mm_mfence();
-  if ( v3 )
-    glitch::video::CMaterial::removeFromRootSceneNode(v5);
-  if ( __sync_fetch_and_add((volatile int32_t *)v5, 0xFFFFFFFF) == 1 )
-  {
-    glitch::video::CMaterial::Destroy(v5);
-    gll_operator_delete_arr((int)(uintptr_t)(v5));
-    opDelete(a1);
-  }
-  else
-  {
-LABEL_22:
-    opDelete(a1);
-  }
+  auto *material = reinterpret_cast<glitch::video::CMaterial::Self *>(static_cast<uintptr_t>(words[2402]));
+  words[2402] = 0;
+  CharPhysReleaseMaterial(material);
+
+  if (words[2406] != 0)
+    opDelete(reinterpret_cast<void *>(static_cast<uintptr_t>(words[2406])));
+  if (words[2405] != 0)
+    sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(words[2405])));
+  if (words[2404] != 0)
+    sub_5459C0(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(words[2404])));
+
+  CharPhysReleaseVertexStreams(reinterpret_cast<glitch::video::CVertexStreams::Self *>(static_cast<uintptr_t>(words[2403])));
+  CharPhysReleaseMaterial(reinterpret_cast<glitch::video::CMaterial::Self *>(static_cast<uintptr_t>(words[2402])));
+  opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -2089,274 +3688,173 @@ void sub_96D020(const void *a1_ptr)
 // Function: sub_96D3D0  (binary VA: 0x96d3d0)
 // Original: sub_96D3D0
 // ----------------------------------------------------------------------------
-extern "C" void g4r_96d3d0(void);
 int sub_96D3D0(int a1, char a2, char a3)
 {
-  return reinterpret_cast<int32_t (*)(int32_t, int32_t, int32_t)>(&g4r_96d3d0)(a1, (int32_t)(unsigned char)a2, (int32_t)(unsigned char)a3);
+  return RandomizeCharacterAnimOverrides(reinterpret_cast<Character *>(static_cast<uintptr_t>(a1)),
+                                         static_cast<uint8_t>(a2) != 0,
+                                         static_cast<uint8_t>(a3) != 0);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_96D5A0  (binary VA: 0x96d5a0)
-// Original: sub_96D5A0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x96d5a0
 uint32_t * sub_96D5A0(uint32_t *a1, uint8_t a2)
 {
-  char v2;
-  bool v3;
-  int v4;
-  uint32_t *result;
-
-  v2 = sub_5EC9B0(a1);
-  v3 = false;
-  if ( v2 == 0 )
+  auto *character = reinterpret_cast<Character *>(a1);
+  const bool canEnable = (sub_5EC9B0(a1) == 0) &&
+                         (static_cast<int32_t>(character->m_charStateFlagsLo) >= 0) &&
+                         ((character->m_charStateFlagsHi & 5u) == 0u);
+  auto *bodyWords = reinterpret_cast<uint32_t *>(character->m_physicsCharacterBody);
+  if (bodyWords != nullptr && canEnable)
   {
-    v4 = a1[469];
-    if ( (int)a1[468] >= 0 && (v4 & 1) == 0 )
-      v3 = (v4 & 4) == 0;
+    const int32_t baseOffset = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(bodyWords[0]) - 12);
+    return G4_VCALL<uint32_t *>(reinterpret_cast<uint8_t *>(bodyWords) + baseOffset, 52, static_cast<uint32_t>(a2));
   }
-  result = (uint32_t *)a1[459];
-  if ( result != nullptr && v3 )
-    return (uint32_t *)(*(int (**)(int, uint32_t))(*(uint32_t *)((char *)result + *(uint32_t *)(*result - 12)) + 52))(
-                       (int)(uintptr_t)(result) + *(uint32_t *)(*result - 12),
-                       a2);
-  return result;
+  return bodyWords;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_96D610  (binary VA: 0x96d610)
-// Original: sub_96D610
-// ----------------------------------------------------------------------------
+// Binary VA: 0x96d610
 int sub_96D610(uint32_t *a1)
 {
-  char v1;
-  int v2;
-  int v3;
-
-  v1 = sub_5EC9B0(a1);
-  v2 = 0;
-  if ( v1 == 0 )
-  {
-    v3 = a1[469];
-    if ( (int)a1[468] >= 0 && (v3 & 1) == 0 && (v3 & 4) == 0 )
-      LOBYTE(v2) = (int32_t)a1[76] > 0;
-  }
-  return v2;
+  const auto *character = reinterpret_cast<const Character *>(a1);
+  if (sub_5EC9B0(a1) != 0)
+    return 0;
+  if (static_cast<int32_t>(character->m_charStateFlagsLo) < 0)
+    return 0;
+  if ((character->m_charStateFlagsHi & 5u) != 0u)
+    return 0;
+  return (static_cast<int32_t>(a1[76]) > 0) ? 1 : 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_96D660  (binary VA: 0x96d660)
-// Original: sub_96D660
-// ----------------------------------------------------------------------------
+// Binary VA: 0x96d660
 int sub_96D660(uint32_t *a1)
 {
-  int v2;
-
-  if ( (uint8_t)sub_5EC9B0(a1) == 0 )
+  if (static_cast<uint8_t>(sub_5EC9B0(a1)) == 0)
     return sub_C10FE0(a1);
-  v2 = G4_VCALL<int>(a1, 456);
-  return G4_VCALL<int>(v2, 180);
+  void *vehicle = G4_VCALL<void *>(a1, 456);
+  return G4_VCALL<int>(vehicle, 180);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_96D6D0  (binary VA: 0x96d6d0)
-// Original: sub_96D6D0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x96d6d0
 int sub_96D6D0(const void *a1_ptr, uint32_t *a2)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int v3;
-
-  if ( (uint8_t)sub_5EC9B0(a2) != 0 )
+  void *outVel = const_cast<void *>(a1_ptr);
+  if (static_cast<uint8_t>(sub_5EC9B0(a2)) != 0)
   {
-    v3 = G4_VCALL<int>(a2, 456);
-    (*(void (**)(int, int))(*(uint32_t *)v3 + 220))(a1, v3);
+    void *vehicle = G4_VCALL<void *>(a2, 456);
+    CharPhysVCallSret(outVel, vehicle, 220);
   }
   else
   {
-    (*(void (**)(int, int))(*(uint32_t *)(*(uint32_t *)(*(uint32_t *)a2[459] - 12) + a2[459]) + 100))(a1, (int)(uintptr_t)((uint32_t *)(*(uint32_t *)(*(uint32_t *)a2[459] - 12) + a2[459])));
+    auto *character = reinterpret_cast<Character *>(a2);
+    auto *bodyWords = reinterpret_cast<uint32_t *>(character->m_physicsCharacterBody);
+    const int32_t baseOffset = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(bodyWords[0]) - 12);
+    CharPhysVCallSret(outVel, reinterpret_cast<uint8_t *>(bodyWords) + baseOffset, 100);
   }
-  return a1;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(outVel));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_96D740  (binary VA: 0x96d740)
-// Original: sub_96D740
-// ----------------------------------------------------------------------------
+// Binary VA: 0x96d740
 long double sub_96D740(int a1)
 {
-  long double result; // fst7
-  int v2;
-
-  if ( (uint8_t)sub_5EC9B0((uint32_t *)a1) == 0 )
-    return *(float *)(a1 + 3172);
-  v2 = G4_VCALL<int>(a1, 456);
-  result = G4_VCALL<long double>(v2, 216);
-  return result;
+  auto *character = reinterpret_cast<Character *>(static_cast<uintptr_t>(a1));
+  if (static_cast<uint8_t>(sub_5EC9B0(reinterpret_cast<uint32_t *>(character))) == 0)
+    return character->m_speed;
+  void *vehicle = G4_VCALL<void *>(character, 456);
+  return G4_VCALL<long double>(vehicle, 216);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_96D790  (binary VA: 0x96d790)
-// Original: sub_96D790
-// ----------------------------------------------------------------------------
+// Binary VA: 0x96d790
 uint32_t * sub_96D790(uint32_t *a1, const void *a2_raw)
 {
-  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
-  int v2;
-  int v4;
-  struct alignas(4) {
-    uint8_t v5[48];
-    int v6;
-    int v7;
-    int v8;
-    uint8_t _tail[4];
-  } s_v5;
-
-  if ( (uint8_t)sub_5EC9B0((uint32_t *)a2) != 0 )
+  const auto *character = static_cast<const Character *>(a2_raw);
+  if (static_cast<uint8_t>(sub_5EC9B0(const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(character)))) != 0)
   {
-    (*(void (**)(uint32_t *, uint32_t))(**(uint32_t **)(a2 + 1840) + 52))(a1, *(uint32_t *)(a2 + 1840));
+    CharPhysVCallSret(a1, character->m_vehicle, 52);
+  }
+  else if (character->m_ragdollInstance != nullptr &&
+           G4_VCALL<uint8_t>(character->m_ragdollInstance, 24) != 0 &&
+           reinterpret_cast<const uint32_t *>(character->m_ragdollInstance)[1] != 0u)
+  {
+    void *pelvisBody = reinterpret_cast<void *>(static_cast<uintptr_t>(
+        reinterpret_cast<const uint32_t *>(character->m_ragdollInstance)[1]));
+    uint32_t transformMat[16];
+    CharPhysVCallSret(transformMat, pelvisBody, 156);
+    a1[0] = transformMat[12];
+    a1[1] = transformMat[13];
+    a1[2] = transformMat[14];
   }
   else
   {
-    v2 = *(uint32_t *)(a2 + 4880);
-    if ( v2 != 0
-      && (*(uint8_t (**)(uint32_t))(*(uint32_t *)v2 + 24))(*(uint32_t *)(a2 + 4880)) != 0
-      && (v4 = *(uint32_t *)(*(uint32_t *)(a2 + 4880) + 4)) != 0 )
-    {
-      (*(void (**)(uint8_t *, uint32_t))(*(uint32_t *)v4 + 156))(s_v5.v5, (uint32_t)v4);
-      *a1 = s_v5.v6;
-      a1[1] = s_v5.v7;
-      a1[2] = s_v5.v8;
-    }
-    else
-    {
-      sub_C126E0((float *)a1, (float *)a2);
-    }
+    sub_C126E0(reinterpret_cast<float *>(a1), const_cast<float *>(reinterpret_cast<const float *>(a2_raw)));
   }
   return a1;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_96D860  (binary VA: 0x96d860)
-// Original: sub_96D860
-// ----------------------------------------------------------------------------
+// Binary VA: 0x96d860
 int sub_96D860(uint32_t *a1)
 {
-  int v1;
-  int result;
-  int v3;
-  int v4;
-  char v5;
-  unsigned int v6;
-
+  auto *character = reinterpret_cast<Character *>(a1);
   sub_C10F80(a1);
-  v1 = *a1;
-  a1[468] &= 0xFFE7FFFE;
-  a1[469] = a1[469];
-  a1[977] = 0;
-  if ( (*(uint8_t (**)(uint32_t *))(v1 + 208))(a1) != 0
-    || (uint8_t)sub_5EC9B0(a1) != 0
-    || (v4 = a1[469], (int)a1[468] < 0)
-    || (v4 & 1) != 0
-    || (v4 & 4) != 0
-    || (v4 & 8) != 0
-    || a1[169] == 119 )
+  character->m_charStateFlagsLo &= 0xFFE7FFFEu;
+  a1[977] = 0u;
+  const bool cannotMoveOnFoot =
+      (G4_VCALL<uint8_t>(character, 208) != 0) ||
+      (static_cast<uint8_t>(sub_5EC9B0(a1)) != 0) ||
+      (static_cast<int32_t>(character->m_charStateFlagsLo) < 0) ||
+      ((character->m_charStateFlagsHi & 0xDu) != 0u) ||
+      (a1[169] == 119u);
+  if (cannotMoveOnFoot)
   {
-    result = G4_VCALL<int>(a1, 456);
-    if ( result != 0 )
-    {
-      v3 = G4_VCALL<int>(a1, 456);
-      return G4_VCALL<int>(v3, 76);
-    }
+    void *vehicle = G4_VCALL<void *>(character, 456);
+    if (vehicle != nullptr)
+      return G4_VCALL<int>(vehicle, 76);
+    return 0;
   }
-  else
+
+  if (character->m_isInCombatPose)
   {
-    if ( *((uint8_t *)a1 + 2336) != 0 )
-    {
-      if ( a1[731] == 0 )
-        a1[731] = dword_20DDD80;
-      sub_9129C0(a1, 52, -1082130432);
-      sub_913030((int)(uintptr_t)(a1), 60, 1, (int *)0xBF800000);
-      v5 = *((uint8_t *)a1 + 2336);
-      *((uint8_t *)a1 + 2338) = 0;
-      *((uint8_t *)a1 + 2337) = v5;
-      v6 = a1[468] & 0xFFE7FFFF;
-      *((uint8_t *)a1 + 2336) = 0;
-      a1[468] = v6;
-    }
-    return G4_VCALL<int>(a1, 572, 0, 0);
+    if (character->m_lastCombatPoseExitTimeMs == 0u)
+      character->m_lastCombatPoseExitTimeMs = dword_20DDD80;
+    sub_9129C0(a1, 52, COERCE_INT(-1.0f));
+    sub_913030(static_cast<int>(reinterpret_cast<uintptr_t>(a1)), 60, 1,
+               reinterpret_cast<int *>(static_cast<uintptr_t>(COERCE_UNSIGNED_INT(-1.0f))));
+    character->m_combatFlag922 = false;
+    character->m_combatFlag921 = character->m_isInCombatPose;
+    character->m_isInCombatPose = false;
+    character->m_charStateFlagsLo &= 0xFFE7FFFFu;
   }
-  return result;
+  return G4_VCALL<int>(character, 572, 0, 0);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_96D9B0  (binary VA: 0x96d9b0)
-// Original: sub_96D9B0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x96d9b0
 uint32_t * sub_96D9B0(uint32_t *a1, float *a2)
 {
-  float v2;
-  int *v3;
-  uint32_t *result;
-  int v5;
-  int *v6;
-  struct alignas(4) {
-    float v7;
-    int v8;
-    float v9;
-  } s_v7;
-  uint32_t v10[6];
+  auto *character = reinterpret_cast<Character *>(a1);
+  G4Vec3f pos = { a2[0], a2[1], a2[2] };
 
-  s_v7.v7 = *a2;
-  v2 = a2[2];
-  s_v7.v8 = *((uint32_t *)a2 + 1);
-  s_v7.v9 = v2;
-  if ( a1 != nullptr )
+  if (VehicleMatchesRttiChain(a1, &dword_20D707C))
   {
-    v3 = (int *)G4_VCALL<int>(a1, 16);
-    if ( v3 != nullptr )
+    if (byte_20D3C30 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D3C30)) != 0)
     {
-      if ( v3 == (int *)(uintptr_t)(&dword_20D707C) )
-      {
-LABEL_10:
-        if ( byte_20D3C30 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
-        {
-          sub_630BF0((int)(uintptr_t)(&dword_20D3C40));
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3C30);
-          __cxa_atexit((void (*)(void *))sub_6467F0, &dword_20D3C40, &unk_20D1280);
-        }
-        v6 = nullptr;
-        if ( byte_20D3C44 == 0 )
-          v6 = (int *)(&dword_20D3C40);
-        if ( *(uint32_t *)(v6[13] + 36) == 49 && (uint8_t)sub_5EC9B0(a1) == 0 )
-          s_v7.v9 = s_v7.v9 + 120.0;
-      }
-      else
-      {
-        while ( 1 )
-        {
-          v3 = (int *)v3[1];
-          if ( v3 == nullptr )
-            break;
-          if ( v3 == (int *)(uintptr_t)(&dword_20D707C) )
-            goto LABEL_10;
-        }
-      }
+      sub_630BF0(static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D3C40)));
+      _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D3C30));
+      __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_6467F0), &dword_20D3C40, &unk_20D1280);
+    }
+    const auto *gameStateMgr = (byte_20D3C44 == 0) ? reinterpret_cast<const int *>(&dword_20D3C40) : nullptr;
+    if (*reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(gameStateMgr[13]) + 36) == 49u &&
+        static_cast<uint8_t>(sub_5EC9B0(a1)) == 0)
+    {
+      pos.z += 120.0f;
     }
   }
-  sub_C115D0(a1, &s_v7.v7);
-  result = (uint32_t *)a1[459];
-  if ( result != nullptr )
+
+  sub_C115D0(a1, &pos.x);
+  auto *bodyWords = reinterpret_cast<uint32_t *>(character->m_physicsCharacterBody);
+  if (bodyWords != nullptr)
   {
-    v5 = *(uint32_t *)((char *)result + *(uint32_t *)(*result - 12));
-    *(float *)v10 = s_v7.v7;
-    v10[1] = s_v7.v8;
-    *(float *)&v10[2] = s_v7.v9;
-    return (uint32_t *)(*(int (**)(int, uint32_t *, uint32_t))(v5 + 144))(
-                       (int)(uintptr_t)(result) + *(uint32_t *)(*result - 12),
-                       v10,
-                       0);
+    const int32_t baseOffset = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(bodyWords[0]) - 12);
+    return G4_VCALL<uint32_t *>(reinterpret_cast<uint8_t *>(bodyWords) + baseOffset, 144, &pos, 0u);
   }
-  return result;
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------
@@ -2538,8 +4036,11 @@ uint32_t * sub_96DEC0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_96E100(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int16_t a20, int a21, unsigned int a22, size_t a23, int (**a24)(int), int a25, int a26)
 {
-  // the lift lost track of this frame (locals read as arguments): use the recovered body
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_96e100)((uint32_t)a1, (uint32_t)a2);
+  (void)a3; (void)a4; (void)a5; (void)a6; (void)a7; (void)a8; (void)a9; (void)a10;
+  (void)a11; (void)a12; (void)a13; (void)a14; (void)a15; (void)a16; (void)a17; (void)a18;
+  (void)a19; (void)a20; (void)a21; (void)a22; (void)a23; (void)a24; (void)a25; (void)a26;
+  return DeserializeBehaviorState(reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a1)),
+                                  reinterpret_cast<void *>(static_cast<uintptr_t>(a2)));
 }
 
 // ----------------------------------------------------------------------------
@@ -2864,107 +4365,100 @@ int sub_971920(int a1)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_971990  (binary VA: 0x971990)
-// Original: sub_971990
-// ----------------------------------------------------------------------------
+// Binary VA: 0x971990
 long double sub_971990(const void *a1_ptr, const void *a2_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int a2 = (int)(uintptr_t)a2_ptr;
-  float v2; // xmm0_4
-  bool v3;
-  int v4;
-  int *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  float v9; // xmm1_4
-  int v11;
-  int v12;
-  int v13;
-  float v14;
+  const auto *self = reinterpret_cast<const Character *>(a1_ptr);
+  const auto *selfBytes = static_cast<const uint8_t *>(a1_ptr);
+  const auto *targetBytes = static_cast<const uint8_t *>(a2_ptr);
+  const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(a1_ptr));
+  const int targetAddr = static_cast<int>(reinterpret_cast<uintptr_t>(a2_ptr));
 
-  v2 = 1.0;
-  if ( (int)((const G4SecureInt32 *)(uintptr_t)(a2 + 288))->GetRawValue() <= 150 )
-    v2 = (float)*(int *)(dword_20D7DF0 + 68 * *(uint32_t *)(a1 + 2440) + 32) * 0.01f;
-  if ( sub_5ECA00(a2) )
+  const auto *profile = reinterpret_cast<const int *>(
+      static_cast<uintptr_t>(dword_20D7DF0) + 68u * static_cast<uint32_t>(self->m_threatProfileIndex));
+
+  float threat = 1.0f;
+  if (reinterpret_cast<const G4SecureInt32 *>(targetBytes + 288)->GetRawValue() <= 150)
+    threat = static_cast<float>(profile[8]) * 0.01f;
+
+  if (sub_5ECA00(targetAddr))
   {
-    if ( a2 == *(uint32_t *)(a1 + 2296)
-      && *(uint8_t *)(a2 + 3752) == 0
-      && *(uint8_t *)(a2 + 1915) == 0
-      && (*(uint32_t *)(a1 + 168) == 22
-       || !sub_5ECA00(a2)
-       || (v12 = *(uint32_t *)(a1 + 4100)) != 0 && a1 == *(uint32_t *)(v12 + 4028)) )
+    const auto *targetChar = reinterpret_cast<const Character *>(a2_ptr);
+    const bool isSelfCombatTarget = (self->m_combatTarget == targetChar);
+    const bool targetNotSpecial = (targetBytes[3752] == 0 && targetBytes[1915] == 0);
+    bool groupLeaderOk = (*reinterpret_cast<const uint32_t *>(selfBytes + 168) == 22u) || !sub_5ECA00(targetAddr);
+    if (!groupLeaderOk)
     {
-      v2 = v2 * (float)((float)*(int *)(dword_20D7DF0 + 68 * *(uint32_t *)(a1 + 2440) + 40) * 0.01f);
+      const uint32_t groupPtr = *reinterpret_cast<const uint32_t *>(selfBytes + 4100);
+      groupLeaderOk = (groupPtr != 0u && selfAddr == *reinterpret_cast<const int *>(static_cast<uintptr_t>(groupPtr) + 4028));
     }
-    if ( (uint8_t)sub_5EC9B0((uint32_t *)a2) != 0 )
-      v2 = v2 * (float)((float)*(int *)(dword_20D7DF0 + 68 * *(uint32_t *)(a1 + 2440) + 24) * 0.01f);
-    v3 = a2 == sub_8F0680();
-    v4 = *(uint32_t *)(a1 + 2440);
-    if ( v3 )
+    if (isSelfCombatTarget && targetNotSpecial && groupLeaderOk)
+      threat *= static_cast<float>(profile[10]) * 0.01f;
+
+    if (static_cast<uint8_t>(sub_5EC9B0(const_cast<uint32_t *>(reinterpret_cast<const uint32_t *>(a2_ptr)))) != 0)
+      threat *= static_cast<float>(profile[6]) * 0.01f;
+
+    if (targetAddr == sub_8F0680())
     {
-      v5 = (int *)(dword_20D7DF0 + 68 * v4);
-      v2 = v2 * (float)((float)v5[12] * 0.01f);
-      if ( *(uint8_t *)(a1 + 189) != 0 )
-        v2 = v2 + v2;
+      threat *= static_cast<float>(profile[12]) * 0.01f;
+      if (selfBytes[189] != 0)
+        threat += threat;
     }
-    else
+
+    if (targetChar->m_combatTarget == self)
+      threat *= static_cast<float>(profile[4]) * 0.01f;
+    if (targetBytes[3752] != 0)
+      threat *= static_cast<float>(profile[5]) * 0.01f;
+    if (targetBytes[1915] != 0)
+      threat *= static_cast<float>(profile[7]) * 0.01f;
+
+    const auto *squad = *reinterpret_cast<const uint32_t * const *>(targetBytes + 4104);
+    if (squad != nullptr)
     {
-      v5 = (int *)(dword_20D7DF0 + 68 * v4);
-    }
-    if ( a1 == *(uint32_t *)(a2 + 2296) )
-      v2 = v2 * (float)((float)v5[4] * 0.01f);
-    if ( *(uint8_t *)(a2 + 3752) != 0 )
-      v2 = v2 * (float)((float)v5[5] * 0.01f);
-    if ( *(uint8_t *)(a2 + 1915) != 0 )
-      v2 = v2 * (float)((float)v5[7] * 0.01f);
-    v6 = *(uint32_t **)(a2 + 4104);
-    if ( v6 != nullptr )
-    {
-      if ( a2 != v6[1016] )
+      bool inSquad = (static_cast<uint32_t>(targetAddr) == squad[1016]);
+      if (!inSquad)
       {
-        v7 = (uint32_t *)v6[1018];
-        v8 = (uint32_t *)v6[1019];
-        if ( v8 == v7 )
-          goto LABEL_22;
-        while ( a2 != *v7 )
+        const auto *it = reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(squad[1018]));
+        const auto *end = reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(squad[1019]));
+        for (; it != end; ++it)
         {
-          if ( v8 == ++v7 )
-            goto LABEL_22;
+          if (static_cast<uint32_t>(targetAddr) == *it)
+          {
+            inSquad = true;
+            break;
+          }
         }
       }
-      v2 = v2 * (float)((float)v5[9] * 0.01f);
+      if (inSquad)
+        threat *= static_cast<float>(profile[9]) * 0.01f;
     }
-LABEL_22:
-    if ( *(uint32_t *)(a2 + 1892) == 1 )
-      v9 = (float)v5[11] * 0.01f;
-    else
-      v9 = (float)v5[2] * 0.01f;
-    v14 = v2 * v9;
-    v2 = v2 * v9;
-    if ( G4_VCALL<int>(a2, 428) != 0 )
-      return (float)((float)(v14 * 0.01f) * (float)*(int *)(G4_VCALL<int>(a2, 428) + 648));
-    return v2;
-  }
-  if ( a2 != 0 && *(uint32_t *)(*(uint32_t *)(a2 + 408) - 12) != 0 )
-  {
-    v11 = *(uint32_t *)(a2 + 404);
-    if ( v11 != 0 )
+
+    const float genderFactor = (*reinterpret_cast<const uint32_t *>(targetBytes + 1892) == 1u)
+        ? (static_cast<float>(profile[11]) * 0.01f)
+        : (static_cast<float>(profile[2]) * 0.01f);
+    threat *= genderFactor;
+
+    void *targetWeapon = G4_VCALL<void *>(const_cast<void *>(a2_ptr), 428);
+    if (targetWeapon != nullptr)
     {
-      if ( ((*(int (**)(uint32_t))(*(uint32_t *)v11 + 32))(*(uint32_t *)(a2 + 404)) & 8) != 0 )
-      {
-        return (float)(v2 * (float)((float)*(int *)(dword_20D7DF0 + 68 * *(uint32_t *)(a1 + 2440) + 44) * 0.01f));
-      }
-      else if ( *(uint32_t *)(*(uint32_t *)(a2 + 408) - 12) != 0 )
-      {
-        v13 = *(uint32_t *)(a2 + 404);
-        if ( v13 != 0 && (*(uint8_t (**)(uint32_t))(*(uint32_t *)v13 + 36))(*(uint32_t *)(a2 + 404)) != 0 )
-          return 0.0;
-      }
+      const int weaponThreat = *reinterpret_cast<const int *>(static_cast<const uint8_t *>(targetWeapon) + 648);
+      return static_cast<float>((threat * 0.01f) * static_cast<float>(weaponThreat));
+    }
+    return threat;
+  }
+
+  if (a2_ptr != nullptr && *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(*reinterpret_cast<const uint32_t *>(targetBytes + 408)) - 12) != 0u)
+  {
+    void *objProp = *reinterpret_cast<void * const *>(targetBytes + 404);
+    if (objProp != nullptr)
+    {
+      if ((G4_VCALL<int>(objProp, 32) & 8) != 0)
+        return static_cast<float>(threat * (static_cast<float>(profile[11]) * 0.01f));
+      if (G4_VCALL<uint8_t>(objProp, 36) != 0)
+        return 0.0;
     }
   }
-  return v2;
+  return threat;
 }
 
 
@@ -2984,78 +4478,69 @@ bool sub_9767E0(int a1)
   return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_976E30  (binary VA: 0x976e30)
-// Original: sub_976E30
-// ----------------------------------------------------------------------------
+// Binary VA: 0x976e30
+// BuildLowresMeshPath (4-byte sret in a1: strips "_lowres" from "_lowres.bdae").
 int sub_976E30(int a1, int a2)
 {
-  int v2;
-
   g4_std::string::construct_copy(a1, a2 + 148);
-  v2 = g4_std_compat::string_find(a1, "_lowres.bdae", 0, 12);
-  if ( v2 != -1 )
-    sub_193A9B0(a1, v2, 7, &unk_1B15112, 0);
+  const int lowresPos = g4_std_compat::string_find(a1, "_lowres.bdae", 0, 12);
+  if (lowresPos != -1)
+    sub_193A9B0(a1, lowresPos, 7, &unk_1B15112, 0);
   return a1;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_976EC0  (binary VA: 0x976ec0)
-// Original: sub_976EC0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x976ec0
+// BuildMeshVariantPath: derives variant path from base .bdae path when explicit override is empty.
 int sub_976EC0(int a1, int a2, int a3)
 {
-  int v4;
-  int v5;
-  int v6;
-  char *v7;
-  size_t v8;
-  char *v9;
-  alignas(16) int v10;
-  int v11;
-  alignas(8) int v12;
-  alignas(4) uint8_t v13[16];
-
-  g4_std::string::construct_copy(&v10, a2);
-  if ( *(uint32_t *)(v10 - 12) == 0 && *(uint32_t *)(*(uint32_t *)(a1 + 148) - 12) != 0 )
+  alignas(16) int variantPath;
+  g4_std::string::construct_copy(&variantPath, a2);
+  if (*reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(variantPath) - 12) == 0 &&
+      *reinterpret_cast<const uint32_t *>(
+          static_cast<uintptr_t>(*reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(a1) + 148)) - 12) != 0)
   {
-    g4_std::string::construct_copy(&v11, a1 + 148);
-    v4 = g4_std_compat::string_find(&v11, "_lowres.bdae", 0, 12);
-    if ( v4 != -1 )
-      sub_193A9B0((int)(uintptr_t)(&v11), v4, 7, &unk_1B15112, 0);
-    g4_std::string::assign_str(&v10, &v11);
-    g4_std::string::Destroy(&v11);
-    v5 = sub_1937F30((int)(uintptr_t)(&v10), ".bdae", -1, 5u);
-    if ( v5 != -1 )
+    int basePath;
+    g4_std::string::construct_copy(&basePath, a1 + 148);
+    const int lowresPos = g4_std_compat::string_find(&basePath, "_lowres.bdae", 0, 12);
+    if (lowresPos != -1)
+      sub_193A9B0(static_cast<int>(reinterpret_cast<uintptr_t>(&basePath)), lowresPos, 7, &unk_1B15112, 0);
+    g4_std::string::assign_str(&variantPath, &basePath);
+    g4_std::string::Destroy(&basePath);
+
+    const int extPos = sub_1937F30(static_cast<int>(reinterpret_cast<uintptr_t>(&variantPath)), ".bdae", -1, 5u);
+    if (extPos != -1)
     {
-      v9 = (char *)v5;
-      g4_std::string::construct_copy(&v12, a1 + 148);
-      v6 = g4_std_compat::string_find(&v12, "_lowres.bdae", 0, 12);
-      v7 = v9;
-      if ( v6 != -1 )
+      alignas(8) int stemSource;
+      g4_std::string::construct_copy(&stemSource, a1 + 148);
+      const int stemLowresPos = g4_std_compat::string_find(&stemSource, "_lowres.bdae", 0, 12);
+      if (stemLowresPos != -1)
+        sub_193A9B0(static_cast<int>(reinterpret_cast<uintptr_t>(&stemSource)), stemLowresPos, 7, &unk_1B15112, 0);
+
+      alignas(4) uint8_t stemSlice[16];
+      sub_193A6F0(stemSlice, &stemSource, 0, reinterpret_cast<char *>(static_cast<uintptr_t>(extPos)));
+      g4_std::string::assign_str(&variantPath, stemSlice);
+      g4_std::string::Destroy(stemSlice);
+      g4_std::string::Destroy(&stemSource);
+
+      if (*reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(a1) + 64) != 0)
       {
-        sub_193A9B0((int)(uintptr_t)(&v12), v6, 7, &unk_1B15112, 0);
-        v7 = v9;
-      }
-      sub_193A6F0(v13, &v12, 0, v7);
-      g4_std::string::assign_str(&v10, v13);
-      g4_std::string::Destroy(v13);
-      g4_std::string::Destroy(&v12);
-      if ( *(uint32_t *)(a1 + 64) != 0 )
-      {
-        sprintf(((char *)(&byte_20D76E8)), "_%03d", a3);
-        v8 = strlen(((char *)(&byte_20D76E8)));
-        g4_std::string::append((int)(uintptr_t)(&v10), ((char *)(&byte_20D76E8)), v8);
+        char *suffixBuf = reinterpret_cast<char *>(&byte_20D76E8);
+        std::sprintf(suffixBuf, "_%03d", a3);
+        g4_std::string::append(static_cast<int>(reinterpret_cast<uintptr_t>(&variantPath)),
+                               suffixBuf,
+                               std::strlen(suffixBuf));
       }
     }
   }
-  g4_std::string::assign_str(a1 + 152, &v10);
-  if ( g4_std::string::compare(a1 + 152, (char *)&unk_1B15112) != 0 )
+
+  g4_std::string::assign_str(a1 + 152, &variantPath);
+  if (g4_std::string::compare(a1 + 152, reinterpret_cast<char *>(&unk_1B15112)) != 0)
   {
-    *(uint8_t *)(a1 + 192) = 1;
-    *(uint8_t *)(a1 + 193) = 0;
+    *reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(a1) + 192) = 1;
+    *reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(a1) + 193) = 0;
   }
-  return ((g4_std::string::Destroy(&v10)), (int)0);
+  g4_std::string::Destroy(&variantPath);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -3417,135 +4902,96 @@ uint32_t * sub_978740(uint32_t *a1, int a2)
   return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_978990  (binary VA: 0x978990)
-// Original: sub_978990
-// ----------------------------------------------------------------------------
+// Binary VA: 0x978990
+// Evaluates tilt/steering input sensitivity curve (softfp long double return).
 long double sub_978990(int a1, float a2)
 {
-  bool v2;
-  float v3; // xmm3_4
-  int v4;
-  float v5; // xmm0_4
-  float v6; // xmm5_4
-  float v7; // xmm4_4
-  float v8; // xmm0_4
-  float v9; // xmm1_4
-  float v10; // xmm5_4
-  float v11; // xmm5_4
-  float v12; // xmm0_4
-  float v13; // xmm1_4
-  float v14; // xmm0_4
-  int v16;
-  float v17; // xmm1_4
-  float v18; // xmm0_4
-  float *v19;
-  double v20;
+  auto *cfg = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(a1));
+  const int32_t profileIdx = *reinterpret_cast<const int32_t *>(cfg + 92);
+  const bool validProfile =
+      profileIdx >= 0 && static_cast<uint32_t>(profileIdx) < static_cast<uint32_t>(dword_20D7D20);
 
-  v2 = false;
-  v3 = a2;
-  v4 = *(uint32_t *)(a1 + 92);
-  if ( v4 >= 0 )
-    v2 = v4 < (unsigned int)dword_20D7D20;
-  if ( *(uint8_t *)(a1 + 52) == 0 && v2 )
+  float sensitivity = *reinterpret_cast<const float *>(cfg + 56);
+  if (cfg[52] == 0 && validProfile)
   {
-    v16 = dword_20D7D10 + 104 * v4;
-    v17 = *(float *)(v16 + 8);
-    v18 = *(float *)(v16 + 12) - v17;
-    if ( byte_20D2D50 == 0 )
+    const uintptr_t entry = static_cast<uintptr_t>(dword_20D7D10) + 104u * static_cast<uintptr_t>(profileIdx);
+    const float minSens = *reinterpret_cast<const float *>(entry + 8);
+    const float sensRange = *reinterpret_cast<const float *>(entry + 12) - minSens;
+    if (byte_20D2D50 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2D50)) != 0)
     {
-      v3 = a2;
-      if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
-      {
-        sub_7D7730(&unk_20D2D60);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
-        __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
-        v3 = a2;
-      }
+      sub_7D7730(&unk_20D2D60);
+      _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2D50));
+      __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_77E4C0), &unk_20D2D60, &unk_20D1280);
     }
-    v19 = nullptr;
-    if ( byte_20D2D64 == 0 )
-      v19 = (float *)&unk_20D2D60;
-    v5 = (float)(v18 * v19[10]) + v17;
+    const float *settings = (byte_20D2D64 == 0) ? reinterpret_cast<const float *>(&unk_20D2D60) : nullptr;
+    sensitivity = (sensRange * settings[10]) + minSens;
+  }
+
+  const float absAngle = std::fabs(a2);
+  const float invSens = 1.0f - sensitivity;
+  const float maxRad =
+      ((*reinterpret_cast<const float *>(cfg + 60) - *reinterpret_cast<const float *>(cfg + 64)) * invSens +
+       *reinterpret_cast<const float *>(cfg + 64)) *
+      0.017453292f;
+
+  float shaped = 0.0f;
+  if (absAngle > maxRad)
+  {
+    shaped = 1.0f;
   }
   else
   {
-    v5 = *(float *)(a1 + 56);
+    const float deadzoneRad =
+        ((*reinterpret_cast<const float *>(cfg + 68) - *reinterpret_cast<const float *>(cfg + 72)) * invSens +
+         *reinterpret_cast<const float *>(cfg + 72)) *
+        0.017453292f;
+    if (absAngle > deadzoneRad)
+    {
+      const float normalized = static_cast<float>((static_cast<double>(absAngle) - deadzoneRad) / (maxRad - deadzoneRad));
+      const float exponent =
+          (*reinterpret_cast<const float *>(cfg + 76) - *reinterpret_cast<const float *>(cfg + 80)) * invSens +
+          *reinterpret_cast<const float *>(cfg + 80);
+      const float curved = static_cast<float>(std::pow(normalized, exponent));
+      const float sineScale = static_cast<float>(
+          ((*reinterpret_cast<const float *>(cfg + 84) - *reinterpret_cast<const float *>(cfg + 88)) * invSens +
+           *reinterpret_cast<const float *>(cfg + 88)) *
+          3.141592653589793);
+      const float denom = static_cast<float>((std::sin(sineScale - 1.5707963267948966) + 1.0) * 0.5);
+      shaped = static_cast<float>(((std::sin(static_cast<float>(curved * sineScale) - 1.5707963267948966) + 1.0) * 0.5) /
+                                  denom);
+    }
   }
-  v6 = fabs(v3);
-  v7 = 1.0 - v5;
-  v8 = (float)((float)((float)(*(float *)(a1 + 60) - *(float *)(a1 + 64)) * (float)(1.0 - v5)) + *(float *)(a1 + 64))
-     * 0.017453292f;
-  if ( v6 > v8 )
-  {
-    v14 = 1.0;
-    goto LABEL_11;
-  }
-  v9 = (float)((float)((float)(*(float *)(a1 + 68) - *(float *)(a1 + 72)) * v7) + *(float *)(a1 + 72)) * 0.017453292f;
-  if ( v6 <= v9 )
-  {
-    v14 = 0.0;
-LABEL_11:
-    if ( v3 >= 0.0 )
-      return fminf(fmaxf(v14, -1.0), 1.0);
-    goto LABEL_9;
-  }
-  v10 = ((double)v6 - v9) / (float)(v8 - v9);
-  v20 = pow(v10, (float)((float)((float)(*(float *)(a1 + 76) - *(float *)(a1 + 80)) * v7) + *(float *)(a1 + 80)));
-  v11 = (float)((float)((float)(*(float *)(a1 + 84) - *(float *)(a1 + 88)) * v7) + *(float *)(a1 + 88))
-      * 3.141592653589793;
-  v12 = v20;
-  v13 = (sin(v11 - 1.5707963267948966) + 1.0) * 0.5;
-  v14 = (sin((float)(v12 * v11) - 1.5707963267948966) + 1.0) * 0.5 / v13;
-  if ( v3 < 0.0 )
-LABEL_9:
-    v14 = -v14;
-  return fminf(fmaxf(v14, -1.0), 1.0);
+
+  if (a2 < 0.0f)
+    shaped = -shaped;
+  return fminf(fmaxf(shaped, -1.0f), 1.0f);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_978C90  (binary VA: 0x978c90)
-// Original: sub_978C90
-// ----------------------------------------------------------------------------
+// Binary VA: 0x978c90
 long double sub_978C90(int *a1, float a2)
 {
-  long double result; // fst7
-
-  result = a2;
-  if ( a1[1] == a1[3] && a1[10] == 3 )
+  if (a1[1] == a1[3] && a1[10] == 3)
     return sub_978990(a1[1], a2);
-  return result;
+  return a2;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_978CC0  (binary VA: 0x978cc0)
-// Original: sub_978CC0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x978cc0
 void sub_978CC0(int a1, int a2)
 {
-  int v2;
-  uint8_t *v3;
-  int v4;
-  int v5;
-
-  v2 = *(uint32_t *)(a2 + 8);
-  if ( v2 == 1 )
-    goto LABEL_7;
-  if ( v2 <= 1 )
+  (void)a1;
+  const int32_t phase = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(a2) + 8);
+  if (phase == 0)
   {
-    if ( v2 != 0 )
-      return;
-    v3 = (uint8_t *)sub_8F0680();
-    sub_8F4C10(v3);
-LABEL_7:
-    v4 = sub_8F0680();
-    sub_90E4D0(v4);
-    return;
+    sub_8F4C10(reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(sub_8F0680())));
+    sub_90E4D0(sub_8F0680());
   }
-  if ( v2 <= 3 )
+  else if (phase == 1)
   {
-    v5 = sub_8F0680();
-    sub_90E610(v5);
+    sub_90E4D0(sub_8F0680());
+  }
+  else if (phase == 2 || phase == 3)
+  {
+    sub_90E610(sub_8F0680());
   }
 }
 
@@ -3644,41 +5090,26 @@ int sub_978F10(int a1, int a2)
   return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9790D0  (binary VA: 0x9790d0)
-// Original: sub_9790D0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x9790d0
 void sub_9790D0(int a1, int a2)
 {
-  int v2;
-  uint8_t *v3;
-  int v4;
-  int v5;
-  uint32_t *v6;
+  (void)a1;
+  if ((*reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(sub_8F0680()) + 4252) & 2u) != 0)
+    sub_8F3420(reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_8F0680())));
 
-  if ( (*(uint8_t *)(sub_8F0680() + 4252) & 2) != 0 )
+  const int32_t phase = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(a2) + 8);
+  if (phase == 0)
   {
-    v6 = (uint32_t *)sub_8F0680();
-    sub_8F3420(v6);
+    sub_8F4C10(reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(sub_8F0680())));
+    sub_90E4D0(sub_8F0680());
   }
-  v2 = *(uint32_t *)(a2 + 8);
-  if ( v2 == 1 )
-    goto LABEL_9;
-  if ( v2 <= 1 )
+  else if (phase == 1)
   {
-    if ( v2 != 0 )
-      return;
-    v3 = (uint8_t *)sub_8F0680();
-    sub_8F4C10(v3);
-LABEL_9:
-    v4 = sub_8F0680();
-    sub_90E4D0(v4);
-    return;
+    sub_90E4D0(sub_8F0680());
   }
-  if ( v2 <= 3 )
+  else if (phase == 2 || phase == 3)
   {
-    v5 = sub_8F0680();
-    sub_90E610(v5);
+    sub_90E610(sub_8F0680());
   }
 }
 
@@ -3782,7 +5213,7 @@ int sub_979B30(int a1)
 // ----------------------------------------------------------------------------
 int sub_97A990(uint32_t *a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_97a990)((uint32_t)(uintptr_t)a1);
+  return ConstructQuadBatchRenderer(a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -4251,8 +5682,8 @@ int sub_97B570(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_97B650(int a1, int *a2, int a3, int a4, int a5)
 {
-  // the lift lost track of this frame (locals read as arguments): use the recovered body
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_97b650)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
+  (void)a1; (void)a3; (void)a4;
+  return OffsetSceneNodeXY(a2, reinterpret_cast<const G4Vec3f *>(static_cast<uintptr_t>(a5)));
 }
 
 // ----------------------------------------------------------------------------
@@ -4311,25 +5742,24 @@ int sub_97BFB0(uint32_t *a1, void *a2, void *a3)
   return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_97C450  (binary VA: 0x97c450)
-// Original: sub_97C450
-// ----------------------------------------------------------------------------
+// Binary VA: 0x97c450
+// GetAnimatorNode (4-byte sret in a1: returns add-ref'd animator node smart pointer for slot a3).
 uint32_t * sub_97C450(uint32_t *a1, int a2, int a3)
 {
-  uint32_t *v2;
-  bool v3;
-  uint32_t *v5;
+  uint32_t *node = nullptr;
+  const uintptr_t blenderAddr = static_cast<uintptr_t>(a2);
+  const uint32_t graph = *reinterpret_cast<const uint32_t *>(blenderAddr + 100);
+  const int nodeId = *reinterpret_cast<const int *>(blenderAddr + 4u * static_cast<uintptr_t>(a3) + 56);
+  glitch::collada::CAnimationGraph::getAnimatorNode(
+      reinterpret_cast<glitch::collada::CAnimationGraph::Self *>(&node), graph, nodeId);
 
-  glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v5, *(uint32_t *)(a2 + 100), *(int *)(a2 + 4 * a3 + 56));
-  v2 = v5;
-  v3 = v5 == nullptr;
-  *a1 = (uint32_t)(uintptr_t)(v5);
-  if ( !v3 )
+  *a1 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(node));
+  if (node != nullptr)
   {
-    __sync_add_and_fetch((uint32_t *)((char *)v2 + *(uint32_t *)(*v2 - 12) + 4), 1u);
-    if ( v5 != nullptr )
-      sub_5459C0((uint32_t *)((char *)v5 + *(uint32_t *)(*v5 - 12)));
+    const int32_t baseOffset = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(*node) - 12);
+    auto *refBase = reinterpret_cast<uint32_t *>(reinterpret_cast<char *>(node) + baseOffset);
+    __sync_add_and_fetch(refBase + 1, 1u);
+    sub_5459C0(refBase);
   }
   return a1;
 }
@@ -4356,7 +5786,7 @@ uint32_t * sub_97C4D0(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_97C540(uint32_t *a1, uint8_t a2, int a3, uint8_t a4)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_97c540)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
+  return TriggerAnimBlenderSnapshotBlend(a1, a2, reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a3)), a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -4365,7 +5795,7 @@ int sub_97C540(uint32_t *a1, uint8_t a2, int a3, uint8_t a4)
 // ----------------------------------------------------------------------------
 int sub_97C840(uint32_t *a1, uint8_t a2, int a3, uint8_t a4)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_97c840)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
+  return TriggerAnimBlenderSnapshotBlend(a1, a2, reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a3)), a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -4422,7 +5852,7 @@ int sub_97C920(int a1, int a2, int a3, int a4)
 // ----------------------------------------------------------------------------
 int sub_97C970(int a1, int a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_97c970)((uint32_t)a1, (uint32_t)a2);
+  return GetAnimBlenderSlotDurationMs(reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(a1)), a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -4431,7 +5861,7 @@ int sub_97C970(int a1, int a2)
 // ----------------------------------------------------------------------------
 long double sub_97C9F0(int a1, int a2)
 {
-  return reinterpret_cast<double (*)(uint32_t, uint32_t)>(&g4r_97c9f0)((uint32_t)a1, (uint32_t)a2);
+  return GetAnimBlenderSlotProgress(reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(a1)), a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -4440,7 +5870,7 @@ long double sub_97C9F0(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_97CC40(int a1, int a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_97cc40)((uint32_t)a1, (uint32_t)a2);
+  return GetAnimBlenderSlotElapsedMs(reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(a1)), a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -4449,7 +5879,7 @@ int sub_97CC40(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_97CD30(int a1, int a2, int a3)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_97cd30)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
+  return SetAnimBlenderSlotTimeOffsetMs(reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(a1)), a2, a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -4666,7 +6096,7 @@ int sub_97D320(uint32_t *a1, int a2, uint8_t a3, int a4, uint8_t a5)
 // ----------------------------------------------------------------------------
 int sub_97D5F0(int a1, int a2, int a3)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_97d5f0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
+  return SyncAnimBlenderSlotElapsedTime(reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(a1)), a2, a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -4711,7 +6141,7 @@ int sub_97D780(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_97D8B0(uint32_t *a1, int a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_97d8b0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
+  return UpdateAnimBlenderWeights(a1, a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -4720,7 +6150,7 @@ int sub_97D8B0(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_97DDC0(glitch::scene::ISceneNode::Self *a1, int *a2)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_97ddc0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
+  DestroyCustomMeshSceneNodeBase(reinterpret_cast<uint32_t *>(a1), a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -4996,50 +6426,32 @@ int sub_97E680(int a1)
   return v2;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_97E740  (binary VA: 0x97e740)
-// Original: sub_97E740
-// ----------------------------------------------------------------------------
+// Binary VA: 0x97e740
+// Resolves melee impact SFX override from the character's sound-set table (SysV sret 4-byte G4CowStringRaw).
 int sub_97E740(int a1, int a2, int a3)
 {
-  int v3;
-  char *s;
-  size_t v5;
-  int v7;
-
   g4_std::string::construct_copy(a1, a3);
-  v3 = *(uint32_t *)(a2 + 3420);
-  if ( v3 >= 0 && (int32_t)dword_20D7DA0 > v3 )
+  const int32_t soundTableIdx = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(a2) + 3420);
+  if (soundTableIdx >= 0 && soundTableIdx < static_cast<int32_t>(dword_20D7DA0))
   {
-    v7 = *(uint32_t *)(dword_20D7D90 + (v3 << 6) + 48);
-    if ( g4_std::string::compare(a3, "ev_impact_npc_kick") != 0 )
+    const uintptr_t entryBase = static_cast<uintptr_t>(dword_20D7D90) + (static_cast<uintptr_t>(soundTableIdx) << 6);
+    const int32_t overrideCount = *reinterpret_cast<const int32_t *>(entryBase + 48);
+    const auto *const *overrideTable = *reinterpret_cast<const char *const **>(entryBase + 44);
+
+    int slotIndex = -1;
+    if (g4_std::string::compare(a3, "ev_impact_npc_kick") == 0)
+      slotIndex = 0;
+    else if (g4_std::string::compare(a3, "ev_impact_npc_kick_low") == 0)
+      slotIndex = 1;
+    else if (g4_std::string::compare(a3, "ev_impact_npc_punch_high") == 0)
+      slotIndex = 2;
+    else if (g4_std::string::compare(a3, "ev_impact_npc_punch_low") == 0)
+      slotIndex = 3;
+
+    if (slotIndex >= 0 && overrideCount > slotIndex)
     {
-      if ( g4_std::string::compare(a3, "ev_impact_npc_kick_low") == 0 )
-      {
-        if ( v7 <= 1 )
-          return a1;
-        s = *(char **)(*(uint32_t *)(dword_20D7D90 + (*(uint32_t *)(a2 + 3420) << 6) + 44) + 4);
-        goto LABEL_6;
-      }
-      if ( g4_std::string::compare(a3, "ev_impact_npc_punch_high") == 0 )
-      {
-        if ( v7 <= 2 )
-          return a1;
-        s = *(char **)(*(uint32_t *)(dword_20D7D90 + (*(uint32_t *)(a2 + 3420) << 6) + 44) + 8);
-        goto LABEL_6;
-      }
-      if ( g4_std::string::compare(a3, "ev_impact_npc_punch_low") == 0 && v7 > 3 )
-      {
-        s = *(char **)(*(uint32_t *)(dword_20D7D90 + (*(uint32_t *)(a2 + 3420) << 6) + 44) + 12);
-        goto LABEL_6;
-      }
-    }
-    else if ( v7 > 0 )
-    {
-      s = **(char ***)(dword_20D7D90 + (*(uint32_t *)(a2 + 3420) << 6) + 44);
-LABEL_6:
-      v5 = strlen(s);
-      g4_std_compat::string_assign(a1, s, v5);
+      const char *sfxName = overrideTable[slotIndex];
+      g4_std_compat::string_assign(a1, const_cast<char *>(sfxName), std::strlen(sfxName));
     }
   }
   return a1;
@@ -5087,80 +6499,54 @@ int sub_97E970(int a1, int a2)
   return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_97E9D0  (binary VA: 0x97e9d0)
-// Original: sub_97E9D0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x97e9d0
 bool sub_97E9D0(int a1, uint8_t *a2)
 {
-  uint8_t *v2;
-  int v3;
-  float v4; // xmm2_4
-  float v5; // xmm1_4
-  float v6; // xmm0_4
-  float v7; // xmm1_4
-  bool result;
-  char v9;
-  int v10;
-  float v11;
-  union {
-    alignas(16) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u0;
-  float &v12 = _g4_u0._m0;
-  float &v13 = _g4_u0._s1._m;
-  float &v14 = _g4_u0._s2._m;
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u1;
-  float &v15 = _g4_u1._m0;
-  float &v16 = _g4_u1._s1._m;
-  float &v17 = _g4_u1._s2._m;
-
-  v2 = a2;
-  if ( a2 == nullptr )
+  auto *selfBytes = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(a1));
+  uint8_t *target = a2;
+  if (target == nullptr)
   {
-    v2 = *(uint32_t *)(a1 + 168) == 22 ? *(uint8_t **)(a1 + 2312) : *(uint8_t **)(a1 + 2296);
-    if ( v2 == nullptr )
+    target = (*reinterpret_cast<uint32_t *>(selfBytes + 168) == 22u)
+        ? *reinterpret_cast<uint8_t **>(selfBytes + 2312)
+        : *reinterpret_cast<uint8_t **>(selfBytes + 2296);
+    if (target == nullptr)
       return false;
   }
-  if ( !sub_5ECA00((int)(uintptr_t)(v2)) || (v9 = sub_5EC9B0(v2), result = false, v9 == 0) )
+
+  const int targetAddr = static_cast<int>(reinterpret_cast<uintptr_t>(target));
+  if (sub_5ECA00(targetAddr) && static_cast<uint8_t>(sub_5EC9B0(reinterpret_cast<uint32_t *>(target))) != 0)
+    return false;
+
+  G4Vec3f targetPos;
+  G4Vec3f selfPos;
+  CharPhysVCallSret(&targetPos, target, 52);
+  CharPhysVCallSret(&selfPos, selfBytes, 52);
+
+  const float dx = selfPos.x - targetPos.x;
+  const float dy = selfPos.y - targetPos.y;
+  const float dz = selfPos.z - targetPos.z;
+  const float distSq = (dy * dy + dx * dx) + dz * dz;
+
+  const int32_t meleeRange = *reinterpret_cast<int32_t *>(selfBytes + 2892);
+  float maxRangeSq = 0.0f;
+  if (static_cast<uint32_t>(meleeRange - 1) <= 0x95u)
   {
-    (*(void (**)(float *, uint32_t))(*(uint32_t *)v2 + 52))(&v15, (uint32_t)(uintptr_t)(v2));
-    (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(&v12, (uint32_t)(uintptr_t)(a1));
-    v3 = *(uint32_t *)(a1 + 2892);
-    v4 = (float)(v12 - v15) * (float)(v12 - v15);
-    v5 = (float)(v14 - v17) * (float)(v14 - v17);
-    v6 = (float)((float)((float)(v13 - v16) * (float)(v13 - v16)) + v4) + v5;
-    if ( (unsigned int)(v3 - 1) > 0x95 )
-    {
-      v11 = (float)((float)((float)(v13 - v16) * (float)(v13 - v16)) + v4) + v5;
-      v6 = v11;
-      if ( a1 != sub_8F0680() || (v6 = v11, sub_5ECA00((int)(uintptr_t)(v2))) && v2[3752] != 0 )
-      {
-        v7 = 22500.0;
-      }
-      else
-      {
-        v10 = *(uint32_t *)(G4_VCALL<int>(a1, 428) + 640);
-        v6 = v11;
-        v7 = (float)(int32_t)((*(uint32_t *)((*(int (**)(int))(*(uint32_t *)a1 + 428))(a1) + 640) * v10));
-      }
-    }
-    else
-    {
-      v7 = (float)(v3 * v3);
-    }
-    if ( v2 == *(uint8_t **)(a1 + 2296) && *(uint8_t *)(a1 + 4144) != 0 )
-      v7 = v7 + v7;
-    return v7 >= v6;
+    maxRangeSq = static_cast<float>(meleeRange * meleeRange);
   }
-  return result;
+  else if (a1 != sub_8F0680() || (sub_5ECA00(targetAddr) && target[3752] != 0))
+  {
+    maxRangeSq = 22500.0f;
+  }
+  else
+  {
+    const uint32_t rangeA = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(G4_VCALL<int>(selfBytes, 428)) + 640);
+    const uint32_t rangeB = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(G4_VCALL<int>(selfBytes, 428)) + 640);
+    maxRangeSq = static_cast<float>(static_cast<int32_t>(rangeB * rangeA));
+  }
+
+  if (target == *reinterpret_cast<uint8_t **>(selfBytes + 2296) && selfBytes[4144] != 0)
+    maxRangeSq += maxRangeSq;
+  return maxRangeSq >= distSq;
 }
 
 // ----------------------------------------------------------------------------
@@ -5267,143 +6653,101 @@ int sub_97F2C0(int a1, uint32_t *a2)
   return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_97F450  (binary VA: 0x97f450)
-// Original: sub_97F450
-// ----------------------------------------------------------------------------
+// Binary VA: 0x97f450
+// Debug-draws character patrol path waypoints, offset target, and loop closing segment.
 void sub_97F450(int *a1)
 {
-  int v1;
-  int v2;
-  int v3;
-  int i;
-  bool v5;
-  int v6;
-  float v7; // xmm3_4
-  int v8;
-  int v9;
-  float v10; // xmm1_4
-  int v11;
-  alignas(16) int v12[3];
-  int v13;
-  union {
-    alignas(16) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u0;
-  float &v14 = _g4_u0._m0;
-  float &v15 = _g4_u0._s1._m;
-  float &v16 = _g4_u0._s2._m;
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    int _m0;
-    struct { uint8_t _p[4]; int _m; } _s1;
-    struct { uint8_t _p[8]; int _m; } _s2;
-  } _g4_u1;
-  int &v17 = _g4_u1._m0;
-  int &v18 = _g4_u1._s1._m;
-  int &v19 = _g4_u1._s2._m;
-  union {
-    alignas(8) uint8_t _g4_raw[12];
-    int _m0;
-    struct { uint8_t _p[4]; int _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u2;
-  int &v20 = _g4_u2._m0;
-  int &v21 = _g4_u2._s1._m;
-  float &v22 = _g4_u2._s2._m;
-  float v23[3];
-  alignas(16) uint32_t v24[3];
-  uint32_t v25[3];
-  alignas(8) uint32_t v26[3];
-  uint32_t v27[6];
+  int path = a1[1070];
+  if (path == 0)
+    return;
 
-  v1 = a1[1070];
-  v2 = v1;
-  if ( v1 != 0 )
+  G4Vec3f waypointPos = {0.0f, 0.0f, 0.0f};
+  G4Vec3f firstPos = {0.0f, 0.0f, 0.0f};
+  G4Vec3f nextPos = {0.0f, 0.0f, 0.0f};
+  alignas(16) int colorBuf[3] = {0, 0, 0};
+
+  const int32_t initialSpan =
+      static_cast<int32_t>(*reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(path) + 532) -
+                           *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(path) + 528));
+  if (initialSpan > 19)
   {
-    v3 = *(uint32_t *)(v1 + 532) - *(uint32_t *)(v1 + 528);
-    v14 = 0.0;
-    v15 = 0.0;
-    v16 = 0.0;
-    v17 = 0;
-    v18 = 0;
-    v19 = 0;
-    v20 = 0;
-    v21 = 0;
-    v22 = 0.0;
-    v12[0] = 0;
-    if ( v3 > 19 )
+    for (int i = 0; ; ++i)
     {
-      for ( i = 0; i < (int32_t)(-858993459 * (((int32_t)(*(uint32_t *)(v1 + 532) - *(uint32_t *)(v1 + 528))) >> 2)); ++i )
+      const int32_t count = -858993459 *
+          (static_cast<int32_t>(*reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(path) + 532) -
+                                *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(path) + 528)) >> 2);
+      if (i >= count)
+        break;
+
+      const bool isActiveWaypoint = (a1[1075] == i);
+      colorBuf[0] = isActiveWaypoint ? static_cast<int>(0xFF0000FFu) : -1;
+
+      sub_8EFD40(path, i, &waypointPos.x);
+      waypointPos.z += 200.0f;
+      sub_62B340(static_cast<int>(reinterpret_cast<uintptr_t>(&waypointPos)), 100.0f, 0x168u, colorBuf);
+
+      if (isActiveWaypoint && a1[1085] > 0)
       {
-        v5 = a1[1075] == i;
-        HIBYTE(v12[0]) = -1;
-        LOBYTE(v12[0]) = -1;
-        if ( v5 )
-          *(uint16_t *)((char *)v12 + 1) = 0;
-        else
-          *(uint16_t *)((char *)v12 + 1) = -1;
-        sub_8EFD40(v1, i, &v14);
-        v16 = v16 + 200.0;
-        sub_62B340((int)(uintptr_t)(&v14), 100.0, 0x168u, v12);
-        if ( a1[1075] == i && a1[1085] > 0 )
+        int grayColor = -8355712;
+        float zOffset = 0.0f;
+        if (G4_VCALL<int>(a1, 456) != 0)
         {
-          v6 = *a1;
-          v13 = -8355712;
-          v7 = 0.0;
-          if ( (*(int (**)(int *))(v6 + 456))(a1) != 0 )
+          const int curPath = a1[1070];
+          if (curPath == 0 || *reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(curPath) + 552) != 0)
           {
-            v8 = a1[1070];
-            if ( v8 == 0 || (v7 = 0.0, *(uint8_t *)(v8 + 552) != 0) )
-            {
-              v11 = dword_20D9570;
-              v9 = G4_VCALL<int>(a1, 456);
-              v7 = (float)*(int *)(v11 + 184 * sub_86F9D0(v9) + 40);
-            }
-          }
-          v10 = *((float *)a1 + 1087) + v15;
-          v23[0] = *((float *)a1 + 1086) + v14;
-          v23[1] = v10;
-          v23[2] = v16 + v7;
-          sub_62B340((int)(uintptr_t)(v23), 100.0, 0x168u, &v13);
-        }
-        if ( i == 0 )
-        {
-          sub_62B340((int)(uintptr_t)(&v14), 10.0, 0x168u, v12);
-          if ( *((uint8_t *)a1 + 4294) == 0 )
-          {
-            v2 = a1[1070];
-            if ( (int32_t)(*(uint32_t *)(v2 + 532) - *(uint32_t *)(v2 + 528)) <= 39 )
-              break;
-            sub_8EFD40(v2, 1, &v20);
-            v25[0] = v20;
-            v25[1] = v21;
-            *(float *)v24 = v14;
-            *(float *)&v24[1] = v15;
-            *(float *)&v24[2] = v16;
-            v22 = v22 + 200.0;
-            *(float *)&v25[2] = v22;
-            sub_62AD70((int)(uintptr_t)(v24), (int)(uintptr_t)(v25), 0.0, v12[0]);
+            const int vehicle = G4_VCALL<int>(a1, 456);
+            zOffset = static_cast<float>(*reinterpret_cast<const int32_t *>(
+                static_cast<uintptr_t>(dword_20D9570) + 184u * static_cast<uintptr_t>(sub_86F9D0(vehicle)) + 40u));
           }
         }
-        v1 = a1[1070];
-        v2 = v1;
+        float offsetPos[3] = {
+            reinterpret_cast<const float *>(a1)[1086] + waypointPos.x,
+            reinterpret_cast<const float *>(a1)[1087] + waypointPos.y,
+            waypointPos.z + zOffset,
+        };
+        sub_62B340(static_cast<int>(reinterpret_cast<uintptr_t>(offsetPos)), 100.0f, 0x168u, &grayColor);
       }
+
+      if (i == 0)
+      {
+        sub_62B340(static_cast<int>(reinterpret_cast<uintptr_t>(&waypointPos)), 10.0f, 0x168u, colorBuf);
+        if (reinterpret_cast<const uint8_t *>(a1)[4294] == 0)
+        {
+          path = a1[1070];
+          const int32_t span =
+              static_cast<int32_t>(*reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(path) + 532) -
+                                   *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(path) + 528));
+          if (span <= 39)
+            break;
+          sub_8EFD40(path, 1, &nextPos.x);
+          nextPos.z += 200.0f;
+          alignas(16) G4Vec3f segStart = waypointPos;
+          G4Vec3f segEnd = nextPos;
+          sub_62AD70(static_cast<int>(reinterpret_cast<uintptr_t>(&segStart)),
+                     static_cast<int>(reinterpret_cast<uintptr_t>(&segEnd)),
+                     0.0f,
+                     colorBuf[0]);
+        }
+      }
+
+      path = a1[1070];
     }
-    if ( a1[1072] != 0 && *((uint8_t *)a1 + 4292) == 0 )
-    {
-      sub_8EFD40(v2, 0, &v17);
-      sub_8EFD40(a1[1070], -858993459 * ((*(uint32_t *)(a1[1070] + 532) - *(uint32_t *)(a1[1070] + 528)) >> 2) - 1, &v20);
-      v27[0] = v20;
-      v27[1] = v21;
-      *(float *)&v27[2] = v22;
-      v26[0] = v17;
-      v26[1] = v18;
-      v26[2] = v19;
-      sub_62AD70((int)(uintptr_t)(v26), (int)(uintptr_t)(v27), 200.0, -1);
-    }
+  }
+
+  if (a1[1072] != 0 && reinterpret_cast<const uint8_t *>(a1)[4292] == 0)
+  {
+    sub_8EFD40(path, 0, &firstPos.x);
+    const int curPath = a1[1070];
+    const int32_t lastIdx = -858993459 *
+        (static_cast<int32_t>(*reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(curPath) + 532) -
+                              *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(curPath) + 528)) >> 2) - 1;
+    sub_8EFD40(curPath, lastIdx, &nextPos.x);
+    alignas(8) G4Vec3f loopStart = firstPos;
+    G4Vec3f loopEnd = nextPos;
+    sub_62AD70(static_cast<int>(reinterpret_cast<uintptr_t>(&loopStart)),
+               static_cast<int>(reinterpret_cast<uintptr_t>(&loopEnd)),
+               200.0f,
+               -1);
   }
 }
 
@@ -5576,32 +6920,23 @@ bool sub_97FD50(int a1)
   return sub_8F0680() == a1;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_97FD80  (binary VA: 0x97fd80)
-// Original: sub_97FD80
-// ----------------------------------------------------------------------------
+// Binary VA: 0x97fd80
+// Updates Character::m_speed (km/h) from PhysicsCharacterBody linear velocity (cm/s * 0.036).
 uint32_t * sub_97FD80(int a1)
 {
-  float v1; // xmm0_4
-  uint32_t *result;
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u0;
-  float &v3 = _g4_u0._m0;
-  float &v4 = _g4_u0._s1._m;
-  float &v5 = _g4_u0._s2._m;
-
-  v1 = 0.0;
-  result = *(uint32_t **)(a1 + 1836);
-  if ( result != nullptr )
+  auto *character = reinterpret_cast<Character *>(static_cast<uintptr_t>(a1));
+  float speedKmh = 0.0f;
+  auto *bodyWords = reinterpret_cast<uint32_t *>(character->m_physicsCharacterBody);
+  uint32_t *result = bodyWords;
+  if (bodyWords != nullptr)
   {
-    result = (uint32_t *)(*(int (**)(float *, int))(*(uint32_t *)((char *)result + *(uint32_t *)(*result - 12)) + 100))(&v3, (int)(uintptr_t)((uint32_t *)((char *)result + *(uint32_t *)(*result - 12))));
-    v1 = fsqrt((float)((float)(v4 * v4) + (float)(v3 * v3)) + (float)(v5 * v5)) * 0.036000002f;
+    const int32_t baseOffset = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(bodyWords[0]) - 12);
+    G4Vec3f vel;
+    CharPhysVCallSret(&vel, reinterpret_cast<uint8_t *>(bodyWords) + baseOffset, 100);
+    speedKmh = std::sqrt((vel.y * vel.y + vel.x * vel.x) + vel.z * vel.z) * 0.036000002f;
+    result = reinterpret_cast<uint32_t *>(&vel);
   }
-  *(float *)(a1 + 3172) = v1;
+  character->m_speed = speedKmh;
   return result;
 }
 
@@ -5640,44 +6975,13 @@ uint32_t * sub_97FE00(uint32_t *a1)
   return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_97FEC0  (binary VA: 0x97fec0)
-// Original: sub_97FEC0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x97fec0
+// Legacy TU17 1-arg Hex-Rays wrapper (real x86 2-arg implementation is AddRagdollLinearVelocity / g4w3d2_97fec0).
 int sub_97FEC0(int a1)
 {
-  int i;
-  int result;
-  int v3;
-  float v4;
-  union {
-    alignas(8) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-  } _g4_u0;
-  float &v5 = _g4_u0._m0;
-  float &v6 = _g4_u0._s1._m;
-
-  for ( i = 0; i != 15; ++i )
-  {
-    result = *(uint32_t *)(a1 + 4 * i + 4884);
-    if ( result != 0 )
-    {
-      result = *(uint32_t *)(*(uint32_t *)(a1 + 4880) + 4 * i + 4);
-      if ( result != 0 )
-      {
-        (*(void (**)(float *, uint32_t))(*(uint32_t *)result + 100))(
-          &v5,
-          *(uint32_t *)(*(uint32_t *)(a1 + 4880) + 4 * i + 4));
-        v3 = *(uint32_t *)(a1 + 4880);
-        v4 = v4 + *(float *)a1;
-        v5 = v5 + *(float *)(a1 + 4);
-        v6 = v6 + *(float *)(a1 + 8);
-        result = (*(int (**)(uint32_t))(**(uint32_t **)(v3 + 4 * i + 4) + 96))(*(uint32_t *)(v3 + 4 * i + 4));
-      }
-    }
-  }
-  return result;
+  const float zeroDelta[3] = {0.0f, 0.0f, 0.0f};
+  return static_cast<int>(
+      AddRagdollLinearVelocity(reinterpret_cast<Character *>(static_cast<uintptr_t>(a1)), zeroDelta));
 }
 
 // ----------------------------------------------------------------------------
@@ -5686,7 +6990,9 @@ int sub_97FEC0(int a1)
 // ----------------------------------------------------------------------------
 int sub_97FF70(int a1, float a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_97ff70)((uint32_t)a1, COERCE_UNSIGNED_INT(a2));
+  auto *omegaPtr = reinterpret_cast<float *>(static_cast<uintptr_t>(COERCE_UNSIGNED_INT(a2)));
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      AddRagdollAngularVelocity(reinterpret_cast<Character *>(static_cast<uintptr_t>(a1)), omegaPtr)));
 }
 
 // ----------------------------------------------------------------------------
@@ -5782,47 +7088,21 @@ int sub_980410(int a1, char a2)
   return sub_8ED6E0(*(uint32_t **)(a1 + 1132), a2);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_980450  (binary VA: 0x980450)
-// Original: sub_980450
-// ----------------------------------------------------------------------------
+// Binary VA: 0x980450
 bool sub_980450(uint32_t *a1, float a2)
 {
-  int v2;
-  bool result;
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u0;
-  float &v4 = _g4_u0._m0;
-  float &v5 = _g4_u0._s1._m;
-  float &v6 = _g4_u0._s2._m;
-  union {
-    alignas(8) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u1;
-  float &v7 = _g4_u1._m0;
-  float &v8 = _g4_u1._s1._m;
-  float &v9 = _g4_u1._s2._m;
+  void *target = reinterpret_cast<void *>(static_cast<uintptr_t>(a1[42] == 22 ? a1[578] : a1[574]));
+  if (target == nullptr)
+    return false;
 
-  if ( a1[42] == 22 )
-    v2 = a1[578];
-  else
-    v2 = a1[574];
-  result = false;
-  if ( v2 != 0 )
-  {
-    (*(void (**)(float *, uint32_t))(*(uint32_t *)v2 + 52))(&v7, (uint32_t)(uintptr_t)(v2));
-    (*(void (**)(float *, int))(*a1 + 52))(&v4, (int)(uintptr_t)(a1));
-    return (float)(a2 * a2) >= (float)((float)((float)((float)(v5 - v8) * (float)(v5 - v8))
-                                             + (float)((float)(v4 - v7) * (float)(v4 - v7)))
-                                     + (float)((float)(v6 - v9) * (float)(v6 - v9)));
-  }
-  return result;
+  G4Vec3f targetPos;
+  G4Vec3f selfPos;
+  CharPhysVCallSret(&targetPos, target, 52);
+  CharPhysVCallSret(&selfPos, a1, 52);
+  const float dx = selfPos.x - targetPos.x;
+  const float dy = selfPos.y - targetPos.y;
+  const float dz = selfPos.z - targetPos.z;
+  return (a2 * a2) >= ((dy * dy + dx * dx) + dz * dz);
 }
 
 // ----------------------------------------------------------------------------
@@ -5843,121 +7123,42 @@ int sub_980500(int64_t a1)
   return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_980540  (binary VA: 0x980540)
-// Original: sub_980540
-// ----------------------------------------------------------------------------
+// Binary VA: 0x980540
+// Checks if `a2` lies within a 30-degree horizontal front cone of `a1`.
 bool sub_980540(int a1, int a2)
 {
-  bool result;
-  float v3; // xmm2_4
-  double v4; // xmm2_8
-  float v5; // xmm0_4
-  float v6;
-  float v7;
-  alignas(8) float v8[3];
-  float v9[3];
-  union {
-    alignas(16) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-  } _g4_u0;
-  float &v10 = _g4_u0._m0;
-  float &v11 = _g4_u0._s1._m;
+  void *selfObj = reinterpret_cast<void *>(static_cast<uintptr_t>(a1));
+  void *targetObj = reinterpret_cast<void *>(static_cast<uintptr_t>(a2));
 
-  (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(v9, (uint32_t)(uintptr_t)(a1));
-  (*(void (**)(float *, uint32_t))(*(uint32_t *)a2 + 52))(v8, (uint32_t)(uintptr_t)(a2));
-  v7 = v8[0] - v9[0];
-  v6 = v8[1] - v9[1];
-  (*(void (**)(float *, int))(*(uint32_t *)a1 + 296))(&v10, (int)(uintptr_t)((uint32_t *)a1));
-  result = false;
-  v3 = (float)(v6 * v11) + (float)(v7 * v10);
-  if ( v3 >= 0.0 )
-  {
-    v4 = v3;
-    result = false;
-    if ( v4 != 0.0 )
-    {
-      v5 = acos(
-             fmin(
-               fmax(
-                 v4
-               / ((double)fsqrt((float)(v11 * v11) + (float)(v10 * v10))
-                * fsqrt((float)(v6 * v6) + (float)(v7 * v7))),
-                 -1.0),
-               1.0))
-         * 57.29577951308232;
-      return v5 <= 30.0;
-    }
-  }
-  return result;
+  G4Vec3f selfPos;
+  G4Vec3f targetPos;
+  G4Vec3f facing;
+  CharPhysVCallSret(&selfPos, selfObj, 52);
+  CharPhysVCallSret(&targetPos, targetObj, 52);
+  CharPhysVCallSret(&facing, selfObj, 296);
+
+  const float dx = targetPos.x - selfPos.x;
+  const float dy = targetPos.y - selfPos.y;
+  const float dot = dy * facing.y + dx * facing.x;
+  if (dot <= 0.0f)
+    return false;
+
+  const double denom = static_cast<double>(std::sqrt(facing.y * facing.y + facing.x * facing.x)) *
+                       std::sqrt(static_cast<double>(dy * dy + dx * dx));
+  const double cosAngle = std::fmin(std::fmax(static_cast<double>(dot) / denom, -1.0), 1.0);
+  const float angleDeg = static_cast<float>(std::acos(cosAngle) * 57.29577951308232);
+  return angleDeg <= 30.0f;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_980690  (binary VA: 0x980690)
-// Original: sub_980690
-// ----------------------------------------------------------------------------
+// Binary VA: 0x980690
+// Clears the character's navmesh cost factor/flag tables.
 int sub_980690(int a1)
 {
-  unsigned int v1;
-  uint16_t *v2;
-  uint16_t *v3;
-  uint16_t *v4;
-  unsigned int v5;
-  int result;
-  uint16_t *v7;
-
-  v1 = 32;
-  v2 = (uint16_t *)(a1 + 1208);
-  *(uint32_t *)(a1 + 1272) = 0;
-  if ( ((a1 + 1208) & 1) != 0 )
-  {
-    v2 = (uint16_t *)(a1 + 1209);
-    *(uint8_t *)(a1 + 1208) = 0;
-    LOBYTE(v1) = 31;
-    if ( ((a1 + 1209) & 2) == 0 )
-      goto LABEL_3;
-  }
-  else if ( (((uint8_t)a1 - 72) & 2) == 0 )
-  {
-    goto LABEL_3;
-  }
-  *v2 = 0;
-  v1 -= 2;
-  ++v2;
-LABEL_3:
-  memset(v2, 0, 4 * (v1 >> 2));
-  v3 = &v2[2 * (v1 >> 2)];
-  if ( (v1 & 2) != 0 )
-    *v3++ = 0;
-  if ( (v1 & 1) != 0 )
-    *(uint8_t *)v3 = 0;
-  v4 = (uint16_t *)(a1 + 1240);
-  v5 = 32;
-  if ( ((a1 + 1240) & 1) != 0 )
-  {
-    v4 = (uint16_t *)(a1 + 1241);
-    *(uint8_t *)(a1 + 1240) = 0;
-    LOBYTE(v5) = 31;
-    if ( ((a1 + 1241) & 2) == 0 )
-      goto LABEL_9;
-  }
-  else if ( (((uint8_t)a1 - 40) & 2) == 0 )
-  {
-    goto LABEL_9;
-  }
-  *v4 = 0;
-  v5 -= 2;
-  ++v4;
-LABEL_9:
-  result = 0;
-  memset(v4, 0, 4 * (v5 >> 2));
-  v7 = &v4[2 * (v5 >> 2)];
-  if ( (v5 & 2) != 0 )
-    *v7++ = 0;
-  if ( (v5 & 1) != 0 )
-    *(uint8_t *)v7 = 0;
-  return result;
+  auto *character = reinterpret_cast<Character *>(static_cast<uintptr_t>(a1));
+  character->m_navMeshCostCount = 0;
+  std::memset(character->m_navMeshCostFactors, 0, sizeof(character->m_navMeshCostFactors));
+  std::memset(character->m_navMeshCostFlags, 0, sizeof(character->m_navMeshCostFlags));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -6478,7 +7679,7 @@ int sub_9819D0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_981A10(uint8_t *a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_981a10)((uint32_t)(uintptr_t)a1);
+  return IsCharacterMovingFastOnVehicleType3(a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -6487,7 +7688,7 @@ int sub_981A10(uint8_t *a1)
 // ----------------------------------------------------------------------------
 void sub_981AC0(int a1, int a2)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_981ac0)((uint32_t)a1, (uint32_t)a2);
+  SetCharacterLeanParamIfEligible(reinterpret_cast<Character *>(static_cast<uintptr_t>(a1)), a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -6741,7 +7942,7 @@ bool sub_981FC0(int a1)
 // ----------------------------------------------------------------------------
 int sub_982190(int a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_982190)((uint32_t)a1);
+  return ResolveCharacterIdleOrCoverAnimId(reinterpret_cast<Character *>(static_cast<uintptr_t>(a1)));
 }
 
 // ----------------------------------------------------------------------------
@@ -6817,7 +8018,7 @@ long double sub_9825A0(int a1, float a2)
 // ----------------------------------------------------------------------------
 bool sub_982630(int a1, int a2)
 {
-  return (bool)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_982630)((uint32_t)a1, (uint32_t)a2);
+  return SetCharacterVfxHandleIfValid(reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(a1)), static_cast<uint32_t>(a2)) != 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -6876,70 +8077,36 @@ LABEL_4:
   return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_982C00  (binary VA: 0x982c00)
-// Original: sub_982C00
-// ----------------------------------------------------------------------------
+// Binary VA: 0x982c00
+// Checks if target is within 50..1200 cm and inside a 45-degree front cone while wielding a ranged weapon.
 int sub_982C00(int a1)
 {
-  int v1;
-  int v3;
-  float v4; // xmm1_4
-  int v5;
-  float v6;
-  float v7;
-  float v8;
-  float v9;
-  union {
-    alignas(8) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u0;
-  float &v10 = _g4_u0._m0;
-  float &v11 = _g4_u0._s1._m;
-  float &v12 = _g4_u0._s2._m;
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u1;
-  float &v13 = _g4_u1._m0;
-  float &v14 = _g4_u1._s1._m;
-  float &v15 = _g4_u1._s2._m;
-  alignas(16) float v16[3];
+  auto *selfBytes = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(a1));
+  void *target = *reinterpret_cast<void **>(selfBytes + 2296);
+  if (selfBytes[3404] != 0 || target == nullptr || (selfBytes[1874] & 0x10u) == 0)
+    return 0;
 
-  v1 = 0;
-  if ( *(uint8_t *)(a1 + 3404) == 0
-    && *(uint32_t *)(a1 + 2296) != 0
-    && (*(uint8_t *)(a1 + 1874) & 0x10) != 0
-    && (*(int (**)(int))(*(uint32_t *)a1 + 428))(a1) != 0 )
-  {
-    v3 = G4_VCALL<int>(a1, 428);
-    if ( sub_5B1A50(v3) )
-    {
-      (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(&v13, (uint32_t)(uintptr_t)(a1));
-      (*(void (**)(float *, int))(**(uint32_t **)(a1 + 2296) + 52))(&v10, (int)(uintptr_t)(*(uint32_t **)(a1 + 2296)));
-      v4 = fsqrt(
-             (float)((float)((float)(v11 - v14) * (float)(v11 - v14)) + (float)((float)(v10 - v13) * (float)(v10 - v13)))
-           + (float)((float)(v12 - v15) * (float)(v12 - v15)));
-      if ( v4 < 1200.0 && v4 > 50.0 )
-      {
-        v8 = v11 - v14;
-        v7 = v12 - v15;
-        v9 = v10 - v13;
-        (*(void (**)(float *, int))(*(uint32_t *)a1 + 296))(v16, (int)(uintptr_t)((uint32_t *)a1));
-        v6 = acosf(
-               fminf(
-                 fmaxf((float)((float)((float)(v8 * v16[1]) + (float)(v9 * v16[0])) + (float)(v7 * v16[2])) / v4, -1.0),
-                 1.0));
-        LOBYTE(v5) = v6 < 0.7853982f;
-        return v5;
-      }
-    }
-  }
-  return v1;
+  if (G4_VCALL<int>(selfBytes, 428) == 0)
+    return 0;
+  const int weapon = G4_VCALL<int>(selfBytes, 428);
+  if (!sub_5B1A50(weapon))
+    return 0;
+
+  G4Vec3f selfPos;
+  G4Vec3f targetPos;
+  CharPhysVCallSret(&selfPos, selfBytes, 52);
+  CharPhysVCallSret(&targetPos, target, 52);
+  const float dx = targetPos.x - selfPos.x;
+  const float dy = targetPos.y - selfPos.y;
+  const float dz = targetPos.z - selfPos.z;
+  const float dist = std::sqrt((dy * dy + dx * dx) + dz * dz);
+  if (dist >= 1200.0f || dist <= 50.0f)
+    return 0;
+
+  alignas(16) G4Vec3f facing;
+  CharPhysVCallSret(&facing, selfBytes, 296);
+  const float cosAngle = fminf(fmaxf(((dy * facing.y + dx * facing.x) + dz * facing.z) / dist, -1.0f), 1.0f);
+  return (std::acos(cosAngle) < 0.7853982f) ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -6961,126 +8128,94 @@ int sub_982DD0(uint32_t *a1, int a2, int a3, char a4)
   return v4;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_982E60  (binary VA: 0x982e60)
-// Original: sub_982E60
-// ----------------------------------------------------------------------------
+// Binary VA: 0x982e60
+// Resolves attacker (character, vehicle driver, or projectile owner), updates hostility and reaction state.
 int sub_982E60(int a1, int a2, char a3)
 {
-  g4_cxa_guard_t *v3;
-  bool v4;
-  int result;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  uint32_t *v10;
-  int v11;
-  bool v12;
-  int v13;
-  int v14;
-  int v15;
-  g4_cxa_guard_t *v16;
+  auto *selfBytes = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(a1));
+  uint32_t *resolvedAttacker = nullptr;
 
-  v3 = (g4_cxa_guard_t *)a2;
-  if ( a2 == 0 )
-    goto LABEL_6;
-  if ( sub_5ECA00(a2) )
-    goto LABEL_3;
-  if ( *(uint32_t *)(*(uint32_t *)(a2 + 408) - 12) == 0 )
-    goto LABEL_6;
-  v11 = *(uint32_t *)(a2 + 404);
-  if ( v11 == 0 )
-    goto LABEL_6;
-  if ( (*(uint8_t (**)(uint32_t))(*(uint32_t *)v11 + 36))(*(uint32_t *)(a2 + 404)) != 0 )
+  if (a2 != 0)
   {
-    if ( *(int *)(a2 + 1096) > 0 )
+    auto *attackerBytes = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(a2));
+    if (sub_5ECA00(a2))
     {
-      v3 = **(g4_cxa_guard_t ***)(a2 + 1104);
-      goto LABEL_21;
+      resolvedAttacker = reinterpret_cast<uint32_t *>(attackerBytes);
     }
-LABEL_6:
-    v3 = nullptr;
-    v4 = false;
-    goto LABEL_4;
-  }
-  if ( *(uint32_t *)(*(uint32_t *)(a2 + 408) - 12) == 0 )
-    goto LABEL_6;
-  v14 = *(uint32_t *)(a2 + 404);
-  if ( v14 == 0 )
-    goto LABEL_6;
-  if ( ((*(int (**)(uint32_t))(*(uint32_t *)v14 + 32))(*(uint32_t *)(a2 + 404)) & 8) == 0 )
-    goto LABEL_6;
-  v16 = (g4_cxa_guard_t *)G4_VCALL<int>(a2, 252);
-  if ( !sub_5ECA00(a2) )
-    goto LABEL_6;
-  v3 = v16;
-LABEL_21:
-  if ( v3 == nullptr )
-  {
-    v4 = false;
-    goto LABEL_4;
-  }
-LABEL_3:
-  v4 = true;
-  if ( a3 != 0 )
-  {
-    v8 = v3[473];
-    v9 = *(uint32_t *)(a1 + 1892);
-    if ( byte_20D5DE0 == 0 )
+    else if (*reinterpret_cast<const uint32_t *>(
+                 static_cast<uintptr_t>(*reinterpret_cast<const uint32_t *>(attackerBytes + 408)) - 12) != 0)
     {
-      v15 = v3[473];
-      v13 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5DE0);
-      v8 = v15;
-      if ( v13 != 0 )
+      void *typeInfo = *reinterpret_cast<void **>(attackerBytes + 404);
+      if (typeInfo != nullptr)
       {
-        sub_787620((int)(uintptr_t)(&unk_20D5E00));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5DE0);
-        __cxa_atexit((void (*)(void *))sub_7BEFE0, &unk_20D5E00, &unk_20D1280);
-        v8 = v15;
+        if (G4_VCALL<uint8_t>(typeInfo, 36) != 0)
+        {
+          if (*reinterpret_cast<const int32_t *>(attackerBytes + 1096) > 0)
+            resolvedAttacker = **reinterpret_cast<uint32_t ***>(attackerBytes + 1104);
+        }
+        else if (*reinterpret_cast<const uint32_t *>(
+                     static_cast<uintptr_t>(*reinterpret_cast<const uint32_t *>(attackerBytes + 408)) - 12) != 0)
+        {
+          void *typeInfo2 = *reinterpret_cast<void **>(attackerBytes + 404);
+          if (typeInfo2 != nullptr && (G4_VCALL<int>(typeInfo2, 32) & 8) != 0)
+          {
+            auto *owner = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(G4_VCALL<int>(a2, 252)));
+            if (sub_5ECA00(a2))
+              resolvedAttacker = owner;
+          }
+        }
       }
     }
-    v10 = nullptr;
-    if ( byte_20D5E04 == 0 )
-      v10 = (uint32_t *)(&unk_20D5E00);
-    v4 = false;
-    if ( v8 != v9 )
-      v4 = sub_7CD120(v10, v9, v8) <= 0;
   }
-LABEL_4:
-  *(uint8_t *)(a1 + 4160) = v4;
-  result = G4_VCALL<int>(a1, 248);
-  if ( (uint8_t)result != 0 )
+
+  bool isHostile = false;
+  if (resolvedAttacker != nullptr)
   {
-    G4_VCALL<void>(a1, 280, v3);
-    v6 = lrand48();
-    result = dword_20D9EF0 + 104 * *(uint32_t *)(a1 + 1896);
-    v7 = *(uint32_t *)(result + 56);
-    if ( *(uint8_t *)(a1 + 1944) != 0 && (*(uint8_t *)(a1 + 3195) != 0 || (result = v6 >> 31, v6 % 100 < v7)) )
+    isHostile = true;
+    if (a3 != 0)
     {
-      v12 = byte_20D4D70 == 0;
-      *(uint8_t *)(a1 + 3194) = 1;
-      if ( v12 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
+      const int attackerFaction = static_cast<int>(resolvedAttacker[473]);
+      const int selfFaction = *reinterpret_cast<const int32_t *>(selfBytes + 1892);
+      if (byte_20D5DE0 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5DE0)) != 0)
+      {
+        sub_787620(static_cast<int>(reinterpret_cast<uintptr_t>(&unk_20D5E00)));
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5DE0));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_7BEFE0), &unk_20D5E00, &unk_20D1280);
+      }
+      uint32_t *factionMgr = (byte_20D5E04 == 0) ? reinterpret_cast<uint32_t *>(&unk_20D5E00) : nullptr;
+      isHostile = (attackerFaction != selfFaction) && (sub_7CD120(factionMgr, selfFaction, attackerFaction) <= 0);
+    }
+  }
+
+  selfBytes[4160] = isHostile ? 1 : 0;
+  int result = G4_VCALL<int>(a1, 248);
+  if (static_cast<uint8_t>(result) != 0)
+  {
+    G4_VCALL<void>(a1, 280, resolvedAttacker);
+    const int roll = lrand48();
+    const uintptr_t aiEntry =
+        static_cast<uintptr_t>(dword_20D9EF0) + 104u * *reinterpret_cast<const uint32_t *>(selfBytes + 1896);
+    const int32_t fightChance = *reinterpret_cast<const int32_t *>(aiEntry + 56);
+    result = static_cast<int>(aiEntry);
+    if (selfBytes[1944] != 0 && (selfBytes[3195] != 0 || (result = roll >> 31, roll % 100 < fightChance)))
+    {
+      selfBytes[3194] = 1;
+      if (byte_20D4D70 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4D70)) != 0)
       {
         sub_5BEF40(&unk_20D4D80);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
-        __cxa_atexit((void (*)(void *))sub_5BEE10, &unk_20D4D80, &unk_20D1280);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4D70));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_5BEE10), &unk_20D4D80, &unk_20D1280);
       }
-      result = 0;
-      if ( byte_20D4D84 == 0 )
-        result = (int)(uintptr_t)(&unk_20D4D80);
-      if ( *(uint8_t *)(result + 184) != 0 )
-      {
-        *(uint32_t *)(a1 + 1872) |= 0x20000000u;
-        *(uint32_t *)(a1 + 1876) = *(uint32_t *)(a1 + 1876);
-      }
+      result = (byte_20D4D84 == 0) ? static_cast<int>(reinterpret_cast<uintptr_t>(&unk_20D4D80)) : 0;
+      if (*reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(result) + 184) != 0)
+        *reinterpret_cast<uint32_t *>(selfBytes + 1872) |= 0x20000000u;
     }
     else
     {
-      *(uint8_t *)(a1 + 3194) = 0;
+      selfBytes[3194] = 0;
     }
-    if ( *(uint8_t *)(a1 + 3194) == 0 )
-      *(uint8_t *)(a1 + 3378) = 1;
+    if (selfBytes[3194] == 0)
+      selfBytes[3378] = 1;
   }
   return result;
 }
@@ -7283,102 +8418,54 @@ int sub_983780(int a1)
   return a1 + 4352;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9837F0  (binary VA: 0x9837f0)
-// Original: sub_9837F0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x9837f0
+// Returns 1 if any nearby allied character in the world list is actively engaging target a2.
 int sub_9837F0(uint32_t *a1, int a2)
 {
-  int v2;
-  int result;
-  int v4;
-  int v5;
-  uint32_t *v6;
-  int v7;
-  int v8;
-  int v9;
-  float v10;
-  float v11;
-  union {
-    alignas(16) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u0;
-  float &v12 = _g4_u0._m0;
-  float &v13 = _g4_u0._s1._m;
-  float &v14 = _g4_u0._s2._m;
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u1;
-  float &v15 = _g4_u1._m0;
-  float &v16 = _g4_u1._s1._m;
-  float &v17 = _g4_u1._s2._m;
+  if (byte_20D5DE0 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5DE0)) != 0)
+  {
+    sub_787620(static_cast<int>(reinterpret_cast<uintptr_t>(&unk_20D5E00)));
+    _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5DE0));
+    __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_7BEFE0), &unk_20D5E00, &unk_20D1280);
+  }
 
-  if ( byte_20D5DE0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5DE0) != 0 )
+  uintptr_t worldList = *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(a1[16]) + 32);
+  uintptr_t cur = *reinterpret_cast<const uint32_t *>(worldList + 16);
+  while (cur != 0)
   {
-    sub_787620((int)(uintptr_t)(&unk_20D5E00));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5DE0);
-    __cxa_atexit((void (*)(void *))sub_7BEFE0, &unk_20D5E00, &unk_20D1280);
-  }
-  v2 = *(uint32_t *)(*(uint32_t *)(a1[16] + 32) + 16);
-  result = 0;
-  if ( v2 != 0 )
-  {
-    do
+    auto *other = reinterpret_cast<uint8_t *>(cur);
+    if (a1 != reinterpret_cast<uint32_t *>(other) && sub_5ECA00(static_cast<int>(cur)))
     {
-      if ( a1 != (uint32_t *)v2 && sub_5ECA00(v2) )
+      const int selfFaction = static_cast<int>(a1[473]);
+      const int otherFaction = *reinterpret_cast<const int32_t *>(other + 1892);
+      if (byte_20D5DE0 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5DE0)) != 0)
       {
-        v4 = a1[473];
-        v5 = *(uint32_t *)(v2 + 1892);
-        if ( byte_20D5DE0 == 0 )
-        {
-          v9 = a1[473];
-          v8 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5DE0);
-          v4 = v9;
-          if ( v8 != 0 )
-          {
-            sub_787620((int)(uintptr_t)(&unk_20D5E00));
-            _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5DE0);
-            __cxa_atexit((void (*)(void *))sub_7BEFE0, &unk_20D5E00, &unk_20D1280);
-            v4 = v9;
-          }
-        }
-        v6 = nullptr;
-        if ( byte_20D5E04 == 0 )
-          v6 = (uint32_t *)(&unk_20D5E00);
-        if ( (v4 == v5 || sub_7CD120(v6, v5, v4) > 0) && a2 == *(uint32_t *)(v2 + 2296) && *(uint8_t *)(v2 + 1089) != 0 )
-        {
-          (*(void (**)(float *, int))(*a1 + 52))(&v15, (int)(uintptr_t)(a1));
-          (*(void (**)(float *, uint32_t))(*(uint32_t *)v2 + 52))(&v12, (uint32_t)(uintptr_t)(v2));
-          v10 = (float)((float)((float)(v12 - v15) * (float)(v12 - v15))
-                      + (float)((float)(v13 - v16) * (float)(v13 - v16)))
-              + (float)((float)(v14 - v17) * (float)(v14 - v17));
-          if ( (uint8_t)sub_5EC9B0(a1) != 0 )
-          {
-            v7 = 1240736768;
-            v11 = 4000000.0;
-          }
-          else
-          {
-            v11 = 2000000.0;
-            v7 = 1232348160;
-          }
-          if ( (uint8_t)sub_5EC9B0(a1) == 0 )
-            v11 = *(float *)&v7;
-          if ( v11 >= v10 )
-            return 1;
-        }
+        sub_787620(static_cast<int>(reinterpret_cast<uintptr_t>(&unk_20D5E00)));
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5DE0));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_7BEFE0), &unk_20D5E00, &unk_20D1280);
       }
-      v2 = *(uint32_t *)(v2 + 444);
+      uint32_t *factionMgr = (byte_20D5E04 == 0) ? reinterpret_cast<uint32_t *>(&unk_20D5E00) : nullptr;
+      if ((selfFaction == otherFaction || sub_7CD120(factionMgr, otherFaction, selfFaction) > 0) &&
+          *reinterpret_cast<const int32_t *>(other + 2296) == a2 &&
+          other[1089] != 0)
+      {
+        G4Vec3f selfPos;
+        G4Vec3f otherPos;
+        CharPhysVCallSret(&selfPos, a1, 52);
+        CharPhysVCallSret(&otherPos, other, 52);
+        const float dx = otherPos.x - selfPos.x;
+        const float dy = otherPos.y - selfPos.y;
+        const float dz = otherPos.z - selfPos.z;
+        const float distSq = (dx * dx + dy * dy) + dz * dz;
+        const bool inVehicle = static_cast<uint8_t>(sub_5EC9B0(a1)) != 0;
+        const float maxDistSq = inVehicle ? 4000000.0f : 1000000.0f;
+        if (maxDistSq >= distSq)
+          return 1;
+      }
     }
-    while ( v2 != 0 );
-    return 0;
+    cur = *reinterpret_cast<const uint32_t *>(other + 444);
   }
-  return result;
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -7387,7 +8474,8 @@ int sub_9837F0(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 bool sub_983A50(int a1, int a2)
 {
-  return (bool)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_983a50)((uint32_t)a1, (uint32_t)a2);
+  return IsTargetWithinWeaponRange(reinterpret_cast<Character *>(static_cast<uintptr_t>(a1)),
+                                   reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2))) != 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -8402,58 +9490,26 @@ int sub_9857D0(int a1)
   return v1;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_985850  (binary VA: 0x985850)
-// Original: sub_985850
-// ----------------------------------------------------------------------------
+// Binary VA: 0x985850
 int sub_985850(int a1)
 {
-  int v1;
-  int *v2;
-  int v3;
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u0;
-  float &v5 = _g4_u0._m0;
-  float &v6 = _g4_u0._s1._m;
-  float &v7 = _g4_u0._s2._m;
-  union {
-    alignas(8) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u1;
-  float &v8 = _g4_u1._m0;
-  float &v9 = _g4_u1._s1._m;
-  float &v10 = _g4_u1._s2._m;
+  if (a1 == 0)
+    return 0;
 
-  v1 = 0;
-  if ( a1 == 0 )
-    return v1;
-  v2 = (int *)G4_VCALL<int>(a1, 16);
-  if ( v2 == nullptr )
-    return v1;
-  if ( v2 == (int *)(uintptr_t)(&dword_20D75F0) )
-  {
-LABEL_4:
-    (*(void (**)(float *, int))(*(uint32_t *)dword_20D75D0 + 52))(&v8, (int)(uintptr_t)((uint32_t *)dword_20D75D0));
-    v3 = (*(int (**)(float *, int))(*(uint32_t *)a1 + 52))(&v5, (int)(uintptr_t)((uint32_t *)a1));
-    LOBYTE(v3) = (float)((float)((float)((float)(v6 - v9) * (float)(v6 - v9))
-                               + (float)((float)(v5 - v8) * (float)(v5 - v8)))
-                       + (float)((float)(v7 - v10) * (float)(v7 - v10))) <= 9000000.0;
-    return v3;
-  }
-  while ( 1 )
-  {
-    v2 = (int *)v2[1];
-    if ( v2 == nullptr )
-      return 0;
-    if ( v2 == (int *)(uintptr_t)(&dword_20D75F0) )
-      goto LABEL_4;
-  }
+  auto *typeNode = reinterpret_cast<const int *>(static_cast<uintptr_t>(G4_VCALL<int>(a1, 16)));
+  while (typeNode != nullptr && typeNode != reinterpret_cast<const int *>(&dword_20D75F0))
+    typeNode = reinterpret_cast<const int *>(static_cast<uintptr_t>(typeNode[1]));
+  if (typeNode == nullptr)
+    return 0;
+
+  G4Vec3f refPos;
+  G4Vec3f selfPos;
+  CharPhysVCallSret(&refPos, reinterpret_cast<void *>(static_cast<uintptr_t>(dword_20D75D0)), 52);
+  CharPhysVCallSret(&selfPos, reinterpret_cast<void *>(static_cast<uintptr_t>(a1)), 52);
+  const float dx = selfPos.x - refPos.x;
+  const float dy = selfPos.y - refPos.y;
+  const float dz = selfPos.z - refPos.z;
+  return (((dy * dy + dx * dx) + dz * dz) <= 9000000.0f) ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -8673,25 +9729,16 @@ int sub_985E30(int a1, uint32_t *a2)
   return v2;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_985ED0  (binary VA: 0x985ed0)
-// Original: sub_985ED0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x985ed0
 bool sub_985ED0(int a1)
 {
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-  } _g4_u0;
-  float &v2 = _g4_u0._m0;
-  float &v3 = _g4_u0._s1._m;
-
-  (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(&v2, (uint32_t)(uintptr_t)(a1));
-  return (float)(int32_t)((*(uint32_t *)(a1 + 1176) * *(uint32_t *)(a1 + 1176))) >= (float)((float)((float)(v3 - *(float *)(a1 + 1008))
-                                                                                   * (float)(v3 - *(float *)(a1 + 1008)))
-                                                                           + (float)((float)(v2 - *(float *)(a1 + 1004))
-                                                                                   * (float)(v2 - *(float *)(a1 + 1004))));
+  auto *charBytes = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(a1));
+  G4Vec3f pos;
+  CharPhysVCallSret(&pos, charBytes, 52);
+  const float dx = pos.x - *reinterpret_cast<const float *>(charBytes + 1004);
+  const float dy = pos.y - *reinterpret_cast<const float *>(charBytes + 1008);
+  const int32_t radius = *reinterpret_cast<const int32_t *>(charBytes + 1176);
+  return static_cast<float>(radius * radius) >= (dy * dy + dx * dx);
 }
 
 // ----------------------------------------------------------------------------
@@ -8863,268 +9910,124 @@ uint32_t * sub_986390(uint32_t *a1, uint32_t *a2)
   return a1;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9863F0  (binary VA: 0x9863f0)
-// Original: sub_9863F0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x9863f0
 bool sub_9863F0(int a1)
 {
-  int v1;
-  bool v2; // bp
-  union { const char *v4; const char *v5; };
-  union {
-    alignas(8) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u0;
-  float &v6 = _g4_u0._m0;
-  float &v7 = _g4_u0._s1._m;
-  float &v8 = _g4_u0._s2._m;
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u1;
-  float &v9 = _g4_u1._m0;
-  float &v10 = _g4_u1._s1._m;
-  float &v11 = _g4_u1._s2._m;
-  union {
-    alignas(16) uint8_t _g4_raw[12];
-    int _m0;
-    struct { uint8_t _p[8]; char *_m; } _s1;
-  } _g4_u2;
-  int &v12 = _g4_u2._m0;
-  char *&v13 = _g4_u2._s1._m;
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    int _m0;
-    struct { uint8_t _p[8]; char *_m; } _s1;
-  } _g4_u3;
-  int &v14 = _g4_u3._m0;
-  char *&v15 = _g4_u3._s1._m;
-  union {
-    alignas(8) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u4;
-  float &v16 = _g4_u4._m0;
-  float &v17 = _g4_u4._s1._m;
-  float &v18 = _g4_u4._s2._m;
+  auto *charBytes = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(a1));
+  auto *zoneObj = *reinterpret_cast<uint8_t **>(charBytes + 4256);
+  const int32_t radius = *reinterpret_cast<const int32_t *>(charBytes + 4272);
+  const float radiusSq = static_cast<float>(radius * radius);
 
-  v1 = *(uint32_t *)(a1 + 4256);
-  if ( v1 != 0 )
+  if (zoneObj != nullptr)
   {
-    if ( *(uint32_t *)(*(uint32_t *)(v1 + 408) - 12) != 0 && *(uint32_t *)(v1 + 404) != 0 )
-    {
-      sub_AB7AC0(&v12, (glf::Self *)"TriggerZone");
-      v2 = true;
-      if ( glf::Stricmp(*(glf::Self **)(v1 + 408), v13) != 0 )
-      {
-        sub_AB7AC0(&v14, (glf::Self *)"TriggerZone_Rect");
-        v2 = glf::Stricmp(*(glf::Self **)(v1 + 408), v15) == 0;
-        g4_std::string::Destroy(&v15);
-      }
-      g4_std::string::Destroy(&v13);
-      if ( v2 )
-        return !sub_7394D0(*(uint32_t *)(a1 + 4256), a1, 1);
-      v1 = *(uint32_t *)(a1 + 4256);
-    }
-    (*(void (**)(float *, uint32_t))(*(uint32_t *)v1 + 52))(&v9, (uint32_t)(uintptr_t)(v1));
-    (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(&v6, (uint32_t)(uintptr_t)(a1));
-    return (float)((float)((float)((float)(v7 - v10) * (float)(v7 - v10)) + (float)((float)(v6 - v9) * (float)(v6 - v9)))
-                 + (float)((float)(v8 - v11) * (float)(v8 - v11))) > (float)(int32_t)((*(uint32_t *)(a1 + 4272)
-                                                                           * *(uint32_t *)(a1 + 4272)));
+    if (IsTriggerZoneEntity(zoneObj))
+      return !sub_7394D0(static_cast<int>(reinterpret_cast<uintptr_t>(zoneObj)), a1, 1);
+    G4Vec3f zonePos;
+    G4Vec3f selfPos;
+    CharPhysVCallSret(&zonePos, zoneObj, 52);
+    CharPhysVCallSret(&selfPos, charBytes, 52);
+    const float dx = selfPos.x - zonePos.x;
+    const float dy = selfPos.y - zonePos.y;
+    const float dz = selfPos.z - zonePos.z;
+    return ((dy * dy + dx * dx) + dz * dz) > radiusSq;
   }
-  else
-  {
-    (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(&v16, (uint32_t)(uintptr_t)(a1));
-    return (float)((float)((float)((float)(v17 - *(float *)(a1 + 4264)) * (float)(v17 - *(float *)(a1 + 4264)))
-                         + (float)((float)(v16 - *(float *)(a1 + 4260)) * (float)(v16 - *(float *)(a1 + 4260))))
-                 + (float)((float)(v18 - *(float *)(a1 + 4268)) * (float)(v18 - *(float *)(a1 + 4268)))) > (float)(int32_t)((*(uint32_t *)(a1 + 4272) * *(uint32_t *)(a1 + 4272)));
-  }
+
+  G4Vec3f selfPos;
+  CharPhysVCallSret(&selfPos, charBytes, 52);
+  const float dx = selfPos.x - *reinterpret_cast<const float *>(charBytes + 4260);
+  const float dy = selfPos.y - *reinterpret_cast<const float *>(charBytes + 4264);
+  const float dz = selfPos.z - *reinterpret_cast<const float *>(charBytes + 4268);
+  return ((dy * dy + dx * dx) + dz * dz) > radiusSq;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_986600  (binary VA: 0x986600)
-// Original: sub_986600
-// ----------------------------------------------------------------------------
+// Binary VA: 0x986600
 bool sub_986600(int a1, float *a2)
 {
-  int v2;
-  int v4;
-  char v5;
-  const char *v6;
-  const char *v7;
-  char v8;
-  bool v9;
-  float v10[3];
-  struct alignas(4) {
-    float v11;
-    float v12;
-    float v13;
-  } s_v11;
-  struct alignas(4) {
-    int v14;
-    uint8_t _pad_4[4];
-    char *v15;
-  } s_v14;
-  struct alignas(4) {
-    int v16;
-    uint8_t _pad_4[4];
-    char *v17;
-  } s_v16;
+  auto *charBytes = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(a1));
+  auto *zoneObj = *reinterpret_cast<uint8_t **>(charBytes + 4256);
+  const int32_t radius = *reinterpret_cast<const int32_t *>(charBytes + 4272);
+  const float radiusSq = static_cast<float>(radius * radius);
 
-  v6 = nullptr;
-  v7 = nullptr;
-  v2 = *(uint32_t *)(a1 + 4256);
-  if ( v2 != 0 )
+  if (zoneObj != nullptr)
   {
-    if ( *(uint32_t *)(*(uint32_t *)(v2 + 408) - 12) != 0 && *(uint32_t *)(v2 + 404) != 0 )
+    if (IsTriggerZoneEntity(zoneObj))
     {
-      sub_AB7AC0(&s_v14.v14, (glf::Self *)"TriggerZone");
-      v4 = glf::Stricmp(*(glf::Self **)(v2 + 408), s_v14.v15);
-      v5 = 1;
-      if ( v4 != 0 )
-      {
-        sub_AB7AC0(&s_v16.v16, (glf::Self *)"TriggerZone_Rect");
-        v9 = glf::Stricmp(*(glf::Self **)(v2 + 408), s_v16.v17) == 0;
-        g4_std::string::Destroy(&s_v16.v17);
-        v5 = v9;
-      }
-      v8 = v5;
-      g4_std::string::Destroy(&s_v14.v15);
-      if ( v8 != 0 )
-      {
-        v10[0] = *a2;
-        v10[1] = a2[1];
-        v10[2] = a2[2];
-        return !sub_739870(*(uint32_t *)(a1 + 4256), v10, 1.0, 1);
-      }
-      v2 = *(uint32_t *)(a1 + 4256);
+      float pt[3] = { a2[0], a2[1], a2[2] };
+      return !sub_739870(static_cast<int>(reinterpret_cast<uintptr_t>(zoneObj)), pt, 1.0f, 1);
     }
-    (*(void (**)(float *, uint32_t))(*(uint32_t *)v2 + 52))(&s_v11.v11, (uint32_t)(uintptr_t)(v2));
-    return (float)((float)((float)((float)(a2[1] - s_v11.v12) * (float)(a2[1] - s_v11.v12))
-                         + (float)((float)(*a2 - s_v11.v11) * (float)(*a2 - s_v11.v11)))
-                 + (float)((float)(a2[2] - s_v11.v13) * (float)(a2[2] - s_v11.v13))) > (float)(int32_t)((*(uint32_t *)(a1 + 4272)
-                                                                                 * *(uint32_t *)(a1 + 4272)));
+    G4Vec3f zonePos;
+    CharPhysVCallSret(&zonePos, zoneObj, 52);
+    const float dx = a2[0] - zonePos.x;
+    const float dy = a2[1] - zonePos.y;
+    const float dz = a2[2] - zonePos.z;
+    return ((dy * dy + dx * dx) + dz * dz) > radiusSq;
   }
-  return (float)((float)((float)((float)(a2[1] - *(float *)(a1 + 4264)) * (float)(a2[1] - *(float *)(a1 + 4264)))
-                       + (float)((float)(*a2 - *(float *)(a1 + 4260)) * (float)(*a2 - *(float *)(a1 + 4260))))
-               + (float)((float)(a2[2] - *(float *)(a1 + 4268)) * (float)(a2[2] - *(float *)(a1 + 4268)))) > (float)(int32_t)((*(uint32_t *)(a1 + 4272) * *(uint32_t *)(a1 + 4272)));
+
+  const float dx = a2[0] - *reinterpret_cast<const float *>(charBytes + 4260);
+  const float dy = a2[1] - *reinterpret_cast<const float *>(charBytes + 4264);
+  const float dz = a2[2] - *reinterpret_cast<const float *>(charBytes + 4268);
+  return ((dy * dy + dx * dx) + dz * dz) > radiusSq;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_986810  (binary VA: 0x986810)
-// Original: sub_986810
-// ----------------------------------------------------------------------------
+// Binary VA: 0x986810
 bool sub_986810(int a1)
 {
-  int v1;
-  float v2; // xmm2_4
-  float v3; // xmm0_4
-  float v4; // xmm1_4
-  alignas(16) float v6[3];
-  float v7[3];
-  alignas(8) float v8[6];
+  auto *charBytes = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(a1));
+  auto *zoneObj = *reinterpret_cast<uint8_t **>(charBytes + 4256);
+  G4Vec3f selfPos;
+  CharPhysVCallSret(&selfPos, charBytes, 52);
 
-  v1 = *(uint32_t *)(a1 + 4256);
-  if ( v1 != 0 )
+  float dx, dy, dz;
+  if (zoneObj != nullptr)
   {
-    (*(void (**)(float *, uint32_t))(*(uint32_t *)v1 + 52))(v7, (uint32_t)(uintptr_t)(v1));
-    (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(v6, (uint32_t)(uintptr_t)(a1));
-    v2 = v6[0] - v7[0];
-    v3 = v6[1] - v7[1];
-    v4 = v6[2] - v7[2];
+    G4Vec3f zonePos;
+    CharPhysVCallSret(&zonePos, zoneObj, 52);
+    dx = selfPos.x - zonePos.x;
+    dy = selfPos.y - zonePos.y;
+    dz = selfPos.z - zonePos.z;
   }
   else
   {
-    (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(v8, (uint32_t)(uintptr_t)(a1));
-    v2 = v8[0] - *(float *)(a1 + 4260);
-    v3 = v8[1] - *(float *)(a1 + 4264);
-    v4 = v8[2] - *(float *)(a1 + 4268);
+    dx = selfPos.x - *reinterpret_cast<const float *>(charBytes + 4260);
+    dy = selfPos.y - *reinterpret_cast<const float *>(charBytes + 4264);
+    dz = selfPos.z - *reinterpret_cast<const float *>(charBytes + 4268);
   }
-  return (float)(int32_t)((*(uint32_t *)(a1 + 4276) * *(uint32_t *)(a1 + 4276))) >= (float)((float)((float)(v3 * v3) + (float)(v2 * v2))
-                                                                           + (float)(v4 * v4));
+  const int32_t radius = *reinterpret_cast<const int32_t *>(charBytes + 4276);
+  return static_cast<float>(radius * radius) >= ((dy * dy + dx * dx) + dz * dz);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9868E0  (binary VA: 0x9868e0)
-// Original: sub_9868E0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x9868e0
 int sub_9868E0(int *a1)
 {
-  int v1;
-  float v2; // xmm0_4
-  float v3; // xmm0_4
-  int v4;
-  int result;
-  bool v6; // bp
-  union { const char *v7; const char *v8; };
-  alignas(8) int v9;
-  int v10;
-  alignas(16) int v11;
-  int v12;
-  alignas(8) uint8_t v13[12];
-  alignas(4) uint8_t v14[12];
-  union {
-    alignas(16) uint8_t _g4_raw[12];
-    int _m0;
-    struct { uint8_t _p[8]; char *_m; } _s1;
-  } _g4_u0;
-  int &v15 = _g4_u0._m0;
-  char *&v16 = _g4_u0._s1._m;
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    int _m0;
-    struct { uint8_t _p[8]; char *_m; } _s1;
-  } _g4_u1;
-  int &v17 = _g4_u1._m0;
-  char *&v18 = _g4_u1._s1._m;
-
-  v1 = a1[1064];
-  if ( v1 != 0 )
+  auto *zoneObj = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(a1[1064]));
+  if (zoneObj != nullptr)
   {
-    if ( *(uint32_t *)(*(uint32_t *)(v1 + 408) - 12) != 0 && *(uint32_t *)(v1 + 404) != 0 )
+    if (IsTriggerZoneEntity(zoneObj))
     {
-      sub_AB7AC0(&v15, (glf::Self *)"TriggerZone");
-      v6 = true;
-      if ( glf::Stricmp(*(glf::Self **)(v1 + 408), v16) != 0 )
-      {
-        sub_AB7AC0(&v17, (glf::Self *)"TriggerZone_Rect");
-        v6 = glf::Stricmp(*(glf::Self **)(v1 + 408), v18) == 0;
-        g4_std::string::Destroy(&v18);
-      }
-      g4_std::string::Destroy(&v16);
-      if ( v6 )
-      {
-        sub_73A310(a1[1064]);
-        goto LABEL_4;
-      }
-      v1 = a1[1064];
+      sub_73A310(a1[1064]);
     }
-    v2 = (float)a1[1068];
-    v9 = 33023;
-    (*(void (**)(uint8_t *, uint32_t))(*(uint32_t *)v1 + 52))(v13, (uint32_t)(uintptr_t)(v1));
-    sub_62B340((int)(uintptr_t)(v13), v2, 0x20u, &v9);
-LABEL_4:
-    v3 = (float)a1[1069];
-    v4 = a1[1064];
-    v10 = 0xFFFFFF;
-    (*(void (**)(uint8_t *, uint32_t))(*(uint32_t *)v4 + 52))(v14, (uint32_t)(uintptr_t)(v4));
-    return sub_62B340((int)(uintptr_t)(v14), v3, 0x20u, &v10);
+    else
+    {
+      int color = 33023;
+      G4Vec3f zonePos;
+      CharPhysVCallSret(&zonePos, zoneObj, 52);
+      sub_62B340(static_cast<int>(reinterpret_cast<uintptr_t>(&zonePos)), static_cast<float>(a1[1068]), 0x20u, &color);
+    }
+    int innerColor = 0xFFFFFF;
+    G4Vec3f zonePos;
+    CharPhysVCallSret(&zonePos, reinterpret_cast<void *>(static_cast<uintptr_t>(a1[1064])), 52);
+    return sub_62B340(static_cast<int>(reinterpret_cast<uintptr_t>(&zonePos)), static_cast<float>(a1[1069]), 0x20u, &innerColor);
   }
-  result = a1[1068];
-  if ( result > 0 )
+
+  const int outerRadius = a1[1068];
+  if (outerRadius > 0)
   {
-    v11 = 33023;
-    sub_62B340((int)(uintptr_t)(a1 + 1065), (float)result, 0x20u, &v11);
-    v12 = 0xFFFFFF;
-    return sub_62B340((int)(uintptr_t)(a1 + 1065), (float)a1[1069], 0x20u, &v12);
+    int outerColor = 33023;
+    sub_62B340(static_cast<int>(reinterpret_cast<uintptr_t>(a1 + 1065)), static_cast<float>(outerRadius), 0x20u, &outerColor);
+    int innerColor = 0xFFFFFF;
+    return sub_62B340(static_cast<int>(reinterpret_cast<uintptr_t>(a1 + 1065)), static_cast<float>(a1[1069]), 0x20u, &innerColor);
   }
-  return result;
+  return outerRadius;
 }
 
 // ----------------------------------------------------------------------------
@@ -9209,29 +10112,18 @@ int sub_986CC0(int a1, int a2)
   return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_986CE0  (binary VA: 0x986ce0)
-// Original: sub_986CE0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x986ce0
 int sub_986CE0(int a1)
 {
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    int _m0[2];
-    struct { uint8_t _p[8]; uint8_t _m[4]; } _s1;
-  } _g4_u0;
-  int (&v2)[2] = _g4_u0._m0;
-  uint8_t (&v3)[4] = _g4_u0._s1._m;
-
-  sub_8F61F0((uint32_t *)a1, (int)(uintptr_t)("RioTransformation"));
-  *(uint8_t *)(a1 + 504) = 0;
-  *(uint32_t *)(a1 + 488) = 0;
-  *(uint32_t *)(a1 + 492) = 0;
-  *(uint32_t *)(a1 + 496) = 0;
-  *(uint32_t *)(a1 + 500) = 0;
-  sub_AB7AC0(v2, (glf::Self *)"Marker");
-  sub_C16270(a1, v2);
-  return ((g4_std::string::Destroy(v3)), (int)0);
+  auto *objBytes = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(a1));
+  sub_8F61F0(reinterpret_cast<uint32_t *>(objBytes), static_cast<int>(reinterpret_cast<uintptr_t>("RioTransformation")));
+  objBytes[504] = 0;
+  std::memset(objBytes + 488, 0, 16u);
+  CharPhysTagName tag = {};
+  sub_AB7AC0(tag.header, reinterpret_cast<glf::Self *>(const_cast<char *>("Marker")));
+  sub_C16270(a1, tag.header);
+  g4_std::string::Destroy(&tag.strData);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -9508,10 +10400,9 @@ char sub_9878F0(int a1)
 // Function: sub_9879B0  (binary VA: 0x9879b0)
 // Original: sub_9879B0
 // ----------------------------------------------------------------------------
-extern "C" void g4r_9879b0(void);
 int sub_9879B0(int a1, uint8_t a2)
 {
-  return reinterpret_cast<int32_t (*)(int64_t)>(&g4r_9879b0)((int64_t)(((uint64_t)(uint32_t)a1) | ((uint64_t)(uint32_t)a2 << 32)));
+  return SetCharacterStateFlagB30WithTimestamp(reinterpret_cast<Character *>(static_cast<uintptr_t>(a1)), a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -9545,58 +10436,31 @@ int sub_987A80(int a1, char a2)
   return a1;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_987AA0  (binary VA: 0x987aa0)
-// Original: sub_987AA0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x987aa0
+// Returns 1 if the character's current cover node is valid against the current combat target.
 int sub_987AA0(int a1)
 {
-  int result;
-  int v2;
-  int v3;
-  int v4;
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    void *_m0;
-    struct { uint8_t _p[4]; int _m; } _s1;
-    struct { uint8_t _p[8]; int _m; } _s2;
-  } _g4_u0;
-  void *&v5 = _g4_u0._m0;
-  int &v6 = _g4_u0._s1._m;
-  int &v7 = _g4_u0._s2._m;
+  const auto *selfBytes = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(a1));
+  const uint32_t target = *reinterpret_cast<const uint32_t *>(selfBytes + 2296);
+  void *curCover = *reinterpret_cast<void *const *>(selfBytes + 2184);
+  if (target == 0 || curCover == nullptr)
+    return 0;
 
-  result = 0;
-  if ( *(uint32_t *)(a1 + 2296) != 0 && *(uint32_t *)(a1 + 2184) != 0 )
+  CharPhysPtrVec coverList = {nullptr, nullptr, nullptr};
+  sub_92D9F0(a1, target, static_cast<int>(reinterpret_cast<uintptr_t>(&coverList)));
+
+  int found = 0;
+  for (void **it = coverList.begin; it != coverList.end; ++it)
   {
-    v4 = *(uint32_t *)(a1 + 2296);
-    v5 = nullptr;
-    v6 = 0;
-    v7 = 0;
-    sub_92D9F0(a1, v4, (int)(uintptr_t)(&v5));
-    if ( (v6 - (int)(uintptr_t)(v5)) >> 2 != 0 )
+    if (*it == curCover)
     {
-      v2 = *(uint32_t *)(a1 + 2184);
-      v3 = 0;
-      if ( *(uint32_t *)v5 == v2 )
-      {
-LABEL_11:
-        opDelete(v5);
-        return 1;
-      }
-      while ( ++v3 != (v6 - (int)(uintptr_t)(v5)) >> 2 )
-      {
-        if ( *((uint32_t *)v5 + v3) == v2 )
-          goto LABEL_11;
-      }
-    }
-    result = 0;
-    if ( v5 != nullptr )
-    {
-      opDelete(v5);
-      return 0;
+      found = 1;
+      break;
     }
   }
-  return result;
+  if (coverList.begin != nullptr)
+    opDelete(coverList.begin);
+  return found;
 }
 
 // ----------------------------------------------------------------------------
@@ -9822,7 +10686,7 @@ int sub_988310(int a1, char a2)
 // ----------------------------------------------------------------------------
 int sub_988330(int a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_988330)((uint32_t)a1);
+  return GetCharacterAnimatorMain0DurationMs(reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(a1)));
 }
 
 // ----------------------------------------------------------------------------
@@ -9847,7 +10711,7 @@ long double sub_9883B0(int a1)
 // ----------------------------------------------------------------------------
 int sub_9883E0(int a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_9883e0)((uint32_t)a1);
+  return GetCharacterAnimatorMain1DurationMs(reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(a1)));
 }
 
 // ----------------------------------------------------------------------------
@@ -9856,7 +10720,9 @@ int sub_9883E0(int a1)
 // ----------------------------------------------------------------------------
 int sub_988460(int a1, uint32_t *a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_988460)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7, (uint32_t)a8, (uint32_t)a9, (uint32_t)a10, (uint32_t)a11, (uint32_t)a12, (uint32_t)a13, (uint32_t)a14, (uint32_t)a15, (uint32_t)a16, (uint32_t)a17, (uint32_t)a18, (uint32_t)a19, (uint32_t)a20);
+  (void)a3; (void)a4; (void)a5; (void)a6; (void)a7; (void)a8; (void)a10; (void)a11;
+  (void)a12; (void)a13; (void)a14; (void)a15; (void)a16; (void)a17; (void)a18; (void)a19;
+  return TryGetActionPairTransitionElapsedMs(reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(a1)), a2, a9, a20);
 }
 
 // ----------------------------------------------------------------------------
@@ -10290,176 +11156,120 @@ int sub_988DD0(int a1)
   return v30;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_989010  (binary VA: 0x989010)
-// Original: sub_989010
-// ----------------------------------------------------------------------------
+// Binary VA: 0x989010
+// Evaluates melee combat spacing hysteresis against group leader for behaviors 225, 226, 227.
 bool sub_989010(int a1, int a2)
 {
-  bool result;
-  uint32_t *v3;
-  char v4; // bp
-  uint32_t *v5;
-  uint32_t *v6;
-  float v7; // xmm0_4
-  int v8;
-  int v9;
-  bool v10; // si
-  bool v11;
-  int v12;
-  float v13; // xmm1_4
-  float v14; // xmm2_4
-  int v15;
-  int *v16;
-  int v17;
-  int v18;
-  int *v19;
-  char v20;
-  int *v21;
-  int *v22;
-  int *v23;
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u0;
-  float &v24 = _g4_u0._m0;
-  float &v25 = _g4_u0._s1._m;
-  float &v26 = _g4_u0._s2._m;
-  union {
-    alignas(8) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u1;
-  float &v27 = _g4_u1._m0;
-  float &v28 = _g4_u1._s1._m;
-  float &v29 = _g4_u1._s2._m;
+  auto *selfBytes = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(a1));
+  auto *leader = *reinterpret_cast<uint32_t **>(selfBytes + 4104);
+  if (leader == nullptr)
+    return false;
 
-  result = false;
-  v3 = *(uint32_t **)(a1 + 4104);
-  if ( v3 != nullptr )
+  const bool isPrimary = (static_cast<uint32_t>(a1) == leader[1016]);
+  bool isInnerRing = false;
+  if (!isPrimary)
   {
-    v4 = 1;
-    v20 = 0;
-    if ( a1 != v3[1016] )
+    auto *it = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(leader[1018]));
+    auto *end = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(leader[1019]));
+    for (; it != end; ++it)
     {
-      v5 = (uint32_t *)v3[1018];
-      v6 = (uint32_t *)v3[1019];
-      v4 = 0;
-      if ( v6 != v5 )
+      if (*it == static_cast<uint32_t>(a1))
       {
-        v20 = 1;
-        if ( a1 != *v5 )
-        {
-          do
-          {
-            if ( v6 == ++v5 )
-            {
-              v4 = 0;
-              v20 = 0;
-              goto LABEL_5;
-            }
-          }
-          while ( a1 != *v5 );
-          v4 = 0;
-          v20 = 1;
-        }
+        isInnerRing = true;
+        break;
       }
     }
-LABEL_5:
-    (*(void (**)(float *, int))(*v3 + 52))(&v27, (int)(uintptr_t)(v3));
-    (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(&v24, (uint32_t)(uintptr_t)(a1));
-    v7 = (float)((float)((float)(v25 - v28) * (float)(v25 - v28)) + (float)((float)(v24 - v27) * (float)(v24 - v27)))
-       + (float)((float)(v26 - v29) * (float)(v26 - v29));
-    if ( byte_20D75C0 != 0 )
+  }
+
+  G4Vec3f leaderPos;
+  G4Vec3f selfPos;
+  CharPhysVCallSret(&leaderPos, leader, 52);
+  CharPhysVCallSret(&selfPos, selfBytes, 52);
+  const float dx = selfPos.x - leaderPos.x;
+  const float dy = selfPos.y - leaderPos.y;
+  const float dz = selfPos.z - leaderPos.z;
+  const float distSq = (dy * dy + dx * dx) + dz * dz;
+
+  int primaryMax = 0;
+  int innerMin = 0;
+  int innerMax = 0;
+  int primaryMin = 0;
+  int outerMin = 0;
+  int outerMax = 0;
+  if (byte_20D75C0 != 0)
+  {
+    primaryMax = static_cast<int>(static_cast<uintptr_t>(off_20C16D0[0]));
+    innerMin = static_cast<int>(static_cast<uintptr_t>(off_20C16C0[0]));
+    innerMax = static_cast<int>(static_cast<uintptr_t>(off_20C16B0[0]));
+    primaryMin = static_cast<int>(off_20C16E0);
+    outerMin = static_cast<int>(static_cast<uintptr_t>(off_20C16A0[0]));
+    outerMax = static_cast<int>(off_20C1690);
+  }
+  else
+  {
+    outerMin = static_cast<int>(static_cast<uintptr_t>(&dword_104));
+    innerMax = static_cast<int>(static_cast<uintptr_t>(&dword_104));
+    innerMin = static_cast<int>(static_cast<uintptr_t>(&dword_B4));
+    primaryMax = static_cast<int>(static_cast<uintptr_t>(&dword_B4));
+    primaryMin = 100;
+    outerMax = 340;
+  }
+
+  if (a2 == 225)
+  {
+    const bool active = (selfBytes[1874] & 0x10u) != 0;
+    const float enterLimit = static_cast<float>(2 * outerMax * 2 * outerMax);
+    const float stayLimit = static_cast<float>(outerMax * outerMax);
+    return active ? (distSq > stayLimit) : (distSq > enterLimit);
+  }
+
+  if (a2 == 226)
+  {
+    const uint32_t flags = *reinterpret_cast<const uint32_t *>(selfBytes + 1872);
+    const bool active = (flags & 0x180000u) != 0;
+    int bandOuter = 0;
+    int bandMid = 0;
+    if (isPrimary)
     {
-      v23 = (int *)(uintptr_t)(off_20C16D0[0]);
-      v21 = (int *)(uintptr_t)(off_20C16C0[0]);
-      v19 = (int *)(uintptr_t)(off_20C16B0[0]);
-      v8 = (int)off_20C16E0;
-      v22 = (int *)(uintptr_t)(off_20C16A0[0]);
-      v9 = (int)off_20C1690;
-      if ( a2 != 225 )
-      {
-LABEL_7:
-        if ( a2 == 226 )
-        {
-          v17 = *(uint32_t *)(a1 + 1872);
-          v10 = true;
-          if ( (v17 & 0x80000) == 0 )
-            v10 = (v17 & 0x100000) != 0;
-          if ( v4 != 0 )
-          {
-            v18 = ((int)(uintptr_t)(v23) + v8) / 2;
-          }
-          else if ( v20 != 0 )
-          {
-            v8 = (int)(uintptr_t)(v19);
-            v18 = ((int)(uintptr_t)(v21) + (int)(uintptr_t)(v19)) / 2;
-          }
-          else
-          {
-            v8 = v9;
-            v18 = ((int)(uintptr_t)(v22) + v9) / 2;
-          }
-          if ( v18 - v8 + 40 > 0 )
-            v8 = v18 + 40;
-          v11 = v7 > (float)(v8 * v8);
-          result = v7 > (float)(v18 * v18);
-        }
-        else
-        {
-          result = false;
-          if ( a2 != 227 )
-            return result;
-          v12 = *(uint32_t *)(a1 + 1872);
-          v10 = true;
-          if ( (v12 & 0x200000) == 0 )
-            v10 = (v12 & 0x400000) != 0;
-          v13 = 1600.0;
-          v14 = 0.0;
-          if ( v4 == 0 )
-          {
-            v15 = (int)(uintptr_t)(v19);
-            v16 = v21;
-            if ( v20 == 0 )
-            {
-              v16 = v22;
-              v15 = ((int)(uintptr_t)(v22) + v9) / 2;
-            }
-            v14 = (float)((int)(uintptr_t)(v16) * (int)(uintptr_t)(v16));
-            if ( (int)(uintptr_t)(v16) - v15 + 40 > 0 )
-              v13 = (float)((int)(uintptr_t)(v16 + 10) * (int)(uintptr_t)(v16 + 10));
-            else
-              v13 = (float)(v15 * v15);
-          }
-          v11 = v14 >= v7;
-          result = v13 >= v7;
-        }
-        goto LABEL_15;
-      }
+      bandOuter = primaryMin;
+      bandMid = (primaryMax + primaryMin) / 2;
+    }
+    else if (isInnerRing)
+    {
+      bandOuter = innerMax;
+      bandMid = (innerMin + innerMax) / 2;
     }
     else
     {
-      v22 = (int *)(&dword_104);
-      v19 = (int *)(&dword_104);
-      v21 = (int *)(&dword_B4);
-      v23 = (int *)(&dword_B4);
-      v8 = 100;
-      v9 = 340;
-      if ( a2 != 225 )
-        goto LABEL_7;
+      bandOuter = outerMax;
+      bandMid = (outerMin + outerMax) / 2;
     }
-    v10 = (*(uint8_t *)(a1 + 1874) & 0x10) != 0;
-    v11 = v7 > (float)(2 * v9 * 2 * v9);
-    result = v7 > (float)(v9 * v9);
-LABEL_15:
-    if ( !v10 )
-      return v11;
+    if (bandMid - bandOuter + 40 > 0)
+      bandOuter = bandMid + 40;
+    return active ? (distSq > static_cast<float>(bandMid * bandMid))
+                  : (distSq > static_cast<float>(bandOuter * bandOuter));
   }
-  return result;
+
+  if (a2 == 227)
+  {
+    const uint32_t flags = *reinterpret_cast<const uint32_t *>(selfBytes + 1872);
+    const bool active = (flags & 0x600000u) != 0;
+    float stayLimitSq = 1600.0f;
+    float enterLimitSq = 0.0f;
+    if (!isPrimary)
+    {
+      const int minR = isInnerRing ? innerMin : outerMin;
+      const int midR = isInnerRing ? innerMax : ((outerMin + outerMax) / 2);
+      enterLimitSq = static_cast<float>(minR * minR);
+      if (minR - midR + 40 > 0)
+        stayLimitSq = static_cast<float>((minR + 40) * (minR + 40));
+      else
+        stayLimitSq = static_cast<float>(midR * midR);
+    }
+    return active ? (stayLimitSq >= distSq) : (enterLimitSq >= distSq);
+  }
+
+  return false;
 }
 
 // ----------------------------------------------------------------------------
@@ -10495,363 +11305,190 @@ bool sub_989380(uint32_t *a1)
   return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9893C0  (binary VA: 0x9893c0)
-// Original: sub_9893C0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x9893c0
+// Computes rubber-banding target speed along patrol path (softfp long double return).
 long double sub_9893C0(int a1, float a2)
 {
-  int v2;
-  float v3; // xmm1_4
-  int v4;
-  int v5;
-  int v6;
-  float v7; // xmm2_4
-  union { float v10; float v9; };
-  union { float v11; float v12; };
-  union { float v13; float v14; };
-  float v15;
-  union {
-    alignas(16) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u0;
-  float &v16 = _g4_u0._m0;
-  float &v17 = _g4_u0._s1._m;
-  float &v18 = _g4_u0._s2._m;
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u1;
-  float &v19 = _g4_u1._m0;
-  float &v20 = _g4_u1._s1._m;
-  float &v21 = _g4_u1._s2._m;
-  alignas(8) float v22[3];
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u2;
-  float &v23 = _g4_u2._m0;
-  float &v24 = _g4_u2._s1._m;
-  float &v25 = _g4_u2._s2._m;
-  int *v26;
+  auto *selfBytes = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(a1));
+  const int path = *reinterpret_cast<const int32_t *>(selfBytes + 4280);
+  if (path == 0)
+    return -1.0f;
 
-  v26 = &a1;
-  v2 = a1;
-  v16 = 0.0;
-  v17 = 0.0;
-  v15 = a2;
-  v18 = 0.0;
-  v3 = -1.0;
-  v4 = *(uint32_t *)(a1 + 4280);
-  if ( v4 == 0 )
-    return v3;
-  v5 = *(uint32_t *)(a1 + 4300);
-  if ( v5 < 0 )
+  int32_t nextIdx = *reinterpret_cast<const int32_t *>(selfBytes + 4300);
+  if (nextIdx < 0)
   {
-    v5 = 0;
+    nextIdx = 0;
   }
   else
   {
-    v6 = -858993459 * (((int32_t)(*(uint32_t *)(v4 + 532) - *(uint32_t *)(v4 + 528))) >> 2);
-    if ( v5 < v6 - 1 )
+    const int32_t count = -858993459 *
+        (static_cast<int32_t>(*reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(path) + 532) -
+                              *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(path) + 528)) >> 2);
+    if (nextIdx < count - 1)
     {
-      if ( *(uint8_t *)(a1 + 4294) == 0 )
-      {
-        ++v5;
-        goto LABEL_8;
-      }
-      if ( v5 == 0 && *(uint32_t *)(a1 + 4288) != 0 && v6 > 1 )
-      {
-        v5 = 1;
-        goto LABEL_8;
-      }
+      if (selfBytes[4294] == 0)
+        ++nextIdx;
+      else if (nextIdx == 0 && *reinterpret_cast<const uint32_t *>(selfBytes + 4288) != 0 && count > 1)
+        nextIdx = 1;
+      else
+        --nextIdx;
     }
-    else if ( *(uint8_t *)(a1 + 4292) == 0 || v6 <= 1 )
+    else if (selfBytes[4292] == 0 || count <= 1)
     {
-      if ( *(uint32_t *)(a1 + 4288) != 0 )
-        v5 = 0;
-      goto LABEL_8;
-    }
-    --v5;
-  }
-LABEL_8:
-  v3 = -1.0;
-  if ( sub_8EFDA0(v4, v5) )
-  {
-    v3 = -1.0;
-    if ( (uint8_t)sub_8EFD40(*(uint32_t *)(v2 + 4280), v5, &v16) != 0 && *(uint32_t *)(v2 + 3556) != 0 )
-    {
-      (*(void (**)(float *, uint32_t))(*(uint32_t *)v2 + 52))(&v19, (uint32_t)(uintptr_t)(v2));
-      v13 = v16 - v19;
-      v11 = v17 - v20;
-      v9 = v18 - v21;
-      (*(void (**)(float *, int))(**(uint32_t **)(v2 + 3556) + 52))(v22, (int)(uintptr_t)(*(uint32_t **)(v2 + 3556)));
-      v23 = v13;
-      v24 = v11;
-      v25 = v9;
-      v12 = v22[1] - v20;
-      v10 = v22[2] - v21;
-      v14 = v22[0] - v19;
-      sub_5ED3D0(&v23);
-      v7 = (float)((float)((float)(v12 * v24) + (float)(v14 * v23)) + (float)(v10 * v25)) + (float)*(int *)(v2 + 3568);
-      return (float)((float)(1.0
-                           - (float)(fminf(
-                                       fmaxf(
-                                         (float)((float)((float)((float)-(float)(v7 * v23) * v23)
-                                                       - (float)((float)(v24 * v7) * v24))
-                                               - (float)((float)(v7 * v25) * v25))
-                                       / (float)*(int *)(v2 + 3564),
-                                         -1.0),
-                                       1.0)
-                                   * *(float *)(v2 + 3560)))
-                   * v15);
-    }
-  }
-  return v3;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_9896A0  (binary VA: 0x9896a0)
-// Original: sub_9896A0
-// ----------------------------------------------------------------------------
-bool sub_9896A0(int a1, int a2)
-{
-  bool result;
-  float v3; // xmm0_4
-  float *v4;
-  float v5;
-  float v6;
-  float v7;
-  float v8;
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u0;
-  float &v9 = _g4_u0._m0;
-  float &v10 = _g4_u0._s1._m;
-  float &v11 = _g4_u0._s2._m;
-  union {
-    alignas(8) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u1;
-  float &v12 = _g4_u1._m0;
-  float &v13 = _g4_u1._s1._m;
-  float &v14 = _g4_u1._s2._m;
-  float v15[3];
-  alignas(16) float v16[3];
-  float v17[3];
-  alignas(8) float v18[6];
-
-  (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(&v12, (uint32_t)(uintptr_t)(a1));
-  (*(void (**)(float *, uint32_t))(*(uint32_t *)a2 + 52))(&v9, (uint32_t)(uintptr_t)(a2));
-  result = true;
-  v3 = (float)((float)((float)(v10 - v13) * (float)(v10 - v13)) + (float)((float)(v9 - v12) * (float)(v9 - v12)))
-     + (float)((float)(v11 - v14) * (float)(v11 - v14));
-  if ( (float)(*(float *)(a1 + 4848) * *(float *)(a1 + 4848)) < v3 )
-  {
-    if ( (float)(*(float *)(a1 + 4844) * *(float *)(a1 + 4844)) < v3 )
-    {
-      return false;
-    }
-    else if ( *(uint8_t *)(a1 + 1089) == 0 )
-    {
-      (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(v16, (uint32_t)(uintptr_t)(a1));
-      (*(void (**)(float *, uint32_t))(*(uint32_t *)a2 + 52))(v15, (uint32_t)(uintptr_t)(a2));
-      v17[0] = v15[0] - v16[0];
-      v17[1] = v15[1] - v16[1];
-      v17[2] = v15[2] - v16[2];
-      v4 = sub_5ED3D0(v17);
-      v7 = v4[1];
-      v6 = v4[2];
-      v8 = *v4;
-      (*(void (**)(float *, int))(*(uint32_t *)a1 + 296))(v18, (int)(uintptr_t)((uint32_t *)a1));
-      v5 = cosf(0.017453292f * *(float *)(a1 + 4852));
-      return (float)((float)((float)(v7 * v18[1]) + (float)(v8 * v18[0])) + (float)(v6 * v18[2])) >= v5;
-    }
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_989890  (binary VA: 0x989890)
-// Original: sub_989890
-// ----------------------------------------------------------------------------
-void sub_989890(int a1, uint32_t *a2)
-{
-  int v2;
-  int v3;
-  int v4;
-  int *v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  bool v12;
-  int v13;
-  float *v14;
-  float v15; // xmm0_4
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  bool v20;
-  int v21;
-  float v22;
-  float v23;
-  bool v24;
-  float v25;
-  float v26[3];
-  float v27[3];
-  float v28[3];
-  float v29[3];
-  float v30[6];
-
-  v2 = a2[170];
-  if ( sub_8ED2E0(a2[283]) )
-  {
-    if ( *(uint8_t *)(a1 + 3752) != 0 && *(uint8_t *)(a1 + 3753) == 0 )
-      goto LABEL_24;
-    v7 = a2[170];
-    if ( v7 + 35 <= 319 )
-    {
-      v8 = 301;
-      if ( v7 + 35 > 300 )
-        v8 = v7 + 35;
-      *(uint32_t *)(a1 + 4148) = v8;
-      if ( v7 != 280 )
-      {
-LABEL_10:
-        if ( v7 != 329 && v7 != 277 && v7 != 275 && v7 != 266 && v7 != 285 && v7 != 282 && v7 != 281 && v7 != 279 )
-        {
-          sub_913030(a1, 46, 0, (int *)0xBF800000);
-          return;
-        }
-      }
+      if (*reinterpret_cast<const uint32_t *>(selfBytes + 4288) != 0)
+        nextIdx = 0;
     }
     else
     {
-      *(uint32_t *)(a1 + 4148) = 319;
-      if ( v7 != 280 )
-        goto LABEL_10;
+      --nextIdx;
     }
-    sub_913030(a1, 47, 0, (int *)0xBF800000);
+  }
+
+  G4Vec3f waypointPos = {0.0f, 0.0f, 0.0f};
+  if (!sub_8EFDA0(path, nextIdx))
+    return -1.0f;
+  void *rubberTarget = *reinterpret_cast<void **>(selfBytes + 3556);
+  if (static_cast<uint8_t>(sub_8EFD40(*reinterpret_cast<uint32_t *>(selfBytes + 4280), nextIdx, &waypointPos.x)) == 0 ||
+      rubberTarget == nullptr)
+  {
+    return -1.0f;
+  }
+
+  G4Vec3f selfPos;
+  G4Vec3f targetPos;
+  CharPhysVCallSret(&selfPos, selfBytes, 52);
+  CharPhysVCallSret(&targetPos, rubberTarget, 52);
+
+  G4Vec3f dir = {waypointPos.x - selfPos.x, waypointPos.y - selfPos.y, waypointPos.z - selfPos.z};
+  sub_5ED3D0(&dir.x);
+
+  const float relX = targetPos.x - selfPos.x;
+  const float relY = targetPos.y - selfPos.y;
+  const float relZ = targetPos.z - selfPos.z;
+  const float proj = ((relY * dir.y + relX * dir.x) + relZ * dir.z) +
+                     static_cast<float>(*reinterpret_cast<const int32_t *>(selfBytes + 3568));
+  const float signedNorm =
+      (((-proj * dir.x) * dir.x - (dir.y * proj) * dir.y) - (proj * dir.z) * dir.z) /
+      static_cast<float>(*reinterpret_cast<const int32_t *>(selfBytes + 3564));
+  const float clamped = fminf(fmaxf(signedNorm, -1.0f), 1.0f);
+  return static_cast<float>((1.0f - (clamped * *reinterpret_cast<const float *>(selfBytes + 3560))) * a2);
+}
+
+// Binary VA: 0x9896a0
+bool sub_9896A0(int a1, int a2)
+{
+  auto *selfBytes = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(a1));
+  void *targetObj = reinterpret_cast<void *>(static_cast<uintptr_t>(a2));
+
+  G4Vec3f selfPos;
+  G4Vec3f targetPos;
+  CharPhysVCallSret(&selfPos, selfBytes, 52);
+  CharPhysVCallSret(&targetPos, targetObj, 52);
+
+  const float dx = targetPos.x - selfPos.x;
+  const float dy = targetPos.y - selfPos.y;
+  const float dz = targetPos.z - selfPos.z;
+  const float distSq = (dy * dy + dx * dx) + dz * dz;
+
+  const float nearRadius = *reinterpret_cast<const float *>(selfBytes + 4848);
+  if (nearRadius * nearRadius >= distSq)
+    return true;
+
+  const float farRadius = *reinterpret_cast<const float *>(selfBytes + 4844);
+  if (farRadius * farRadius < distSq)
+    return false;
+
+  if (selfBytes[1089] != 0)
+    return true;
+
+  G4Vec3f pSelf;
+  G4Vec3f pTarget;
+  CharPhysVCallSret(&pSelf, selfBytes, 52);
+  CharPhysVCallSret(&pTarget, targetObj, 52);
+  float toTarget[3] = { pTarget.x - pSelf.x, pTarget.y - pSelf.y, pTarget.z - pSelf.z };
+  const float *dir = sub_5ED3D0(toTarget);
+
+  float facing[3];
+  CharPhysVCallSret(facing, selfBytes, 296);
+  const float cosLimit = std::cosf(kDegreesToRadiansF * (*reinterpret_cast<const float *>(selfBytes + 4852)));
+  const float dot = (dir[1] * facing[1] + dir[0] * facing[0]) + dir[2] * facing[2];
+  return dot >= cosLimit;
+}
+
+// Binary VA: 0x989890
+void sub_989890(int a1, uint32_t *a2)
+{
+  auto *selfBytes = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(a1));
+  const int32_t attackerAction = static_cast<int32_t>(a2[170]);
+  const bool useDirectionalReaction = (selfBytes[3752] != 0 && selfBytes[3753] == 0);
+
+  if (!useDirectionalReaction)
+  {
+    if (sub_8ED2E0(a2[283]))
+    {
+      int32_t reactionId = attackerAction + 35;
+      if (reactionId > 319)
+        reactionId = 319;
+      else if (reactionId <= 300)
+        reactionId = 301;
+      *reinterpret_cast<int32_t *>(selfBytes + 4148) = reactionId;
+
+      const bool isHeavyStrike =
+          attackerAction == 280 || attackerAction == 329 || attackerAction == 277 ||
+          attackerAction == 275 || attackerAction == 266 || attackerAction == 285 ||
+          attackerAction == 282 || attackerAction == 281 || attackerAction == 279;
+      sub_913030(a1, isHeavyStrike ? 47 : 46, 0, reinterpret_cast<int *>(static_cast<uintptr_t>(COERCE_UNSIGNED_INT(-1.0f))));
+      return;
+    }
+
+    const int32_t weaponAnimGroup = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(G4_VCALL<int>(a2, 428)) + 476);
+    int *animEntry = reinterpret_cast<int *>(static_cast<uintptr_t>(sub_C01ED0(sub_A04BF0(), weaponAnimGroup)));
+    sub_C011B0(sub_A04BF0(), a1, reinterpret_cast<uint32_t *>(selfBytes + 464), animEntry);
+    if (attackerAction == 346)
+      *reinterpret_cast<int32_t *>(selfBytes + 4148) = 351;
+    else if (attackerAction == 348)
+      *reinterpret_cast<int32_t *>(selfBytes + 4148) = 352;
+    else if (attackerAction == 349)
+      *reinterpret_cast<int32_t *>(selfBytes + 4148) = 353;
     return;
   }
-  if ( *(uint8_t *)(a1 + 3752) == 0 || *(uint8_t *)(a1 + 3753) != 0 )
-  {
-    v3 = *(uint32_t *)(G4_VCALL<int>(a2, 428) + 476);
-    v4 = sub_A04BF0();
-    v5 = (int *)sub_C01ED0(v4, v3);
-    v6 = sub_A04BF0();
-    sub_C011B0(v6, a1, (uint32_t *)(a1 + 464), v5);
-    switch ( v2 )
-    {
-      case 346:
-        *(uint32_t *)(a1 + 4148) = 351;
-        break;
-      case 348:
-        *(uint32_t *)(a1 + 4148) = 352;
-        break;
-      case 349:
-        *(uint32_t *)(a1 + 4148) = 353;
-        break;
-      default:
-        break;
-    }
+
+  const int32_t curAnim = *reinterpret_cast<const int32_t *>(selfBytes + 664);
+  const bool isTypeA = (curAnim == sub_C01FB0(sub_A04BF0(), a1 + 464, 290));
+  const bool isTypeB = (curAnim == sub_C01FB0(sub_A04BF0(), a1 + 464, 295)) ||
+                       (curAnim == sub_C01FB0(sub_A04BF0(), a1 + 464, 296));
+  if (!isTypeA && !isTypeB)
     return;
-  }
-LABEL_24:
-  v21 = *(uint32_t *)(a1 + 664);
-  v9 = sub_A04BF0();
-  v24 = v21 == sub_C01FB0(v9, a1 + 464, 290);
-  v10 = sub_A04BF0();
-  v11 = sub_C01FB0(v10, a1 + 464, 295);
-  v12 = true;
-  if ( v21 != v11 )
+
+  G4Vec3f attackerPos;
+  G4Vec3f selfPos;
+  CharPhysVCallSret(&attackerPos, a2, 52);
+  CharPhysVCallSret(&selfPos, selfBytes, 52);
+
+  float delta[3] = { selfPos.x - attackerPos.x, selfPos.y - attackerPos.y, selfPos.z - attackerPos.z };
+  const float *dir = sub_5ED3D0(delta);
+
+  float rightVec[3];
+  CharPhysVCallSret(rightVec, selfBytes, 292);
+  const float rightDot = (dir[1] * rightVec[1] + dir[0] * rightVec[0]) + dir[2] * rightVec[2];
+
+  if (rightDot > 0.75f)
   {
-    v13 = sub_A04BF0();
-    v12 = v21 == sub_C01FB0(v13, a1 + 464, 296);
+    *reinterpret_cast<int32_t *>(selfBytes + 4148) = isTypeA ? ((attackerAction == 345) ? 350 : 289) : 294;
   }
-  if ( v24 || v12 )
+  else if (rightDot < -0.75f)
   {
-    v20 = v12;
-    (*(void (**)(float *, int))(*a2 + 52))(v27, (int)(uintptr_t)(a2));
-    (*(void (**)(float *, uint32_t))(*(uint32_t *)a1 + 52))(v26, (uint32_t)(uintptr_t)(a1));
-    v28[1] = v26[1] - v27[1];
-    v28[2] = v26[2] - v27[2];
-    v28[0] = v26[0] - v27[0];
-    v14 = sub_5ED3D0(v28);
-    v22 = *v14;
-    v23 = v14[1];
-    v25 = v14[2];
-    (*(void (**)(float *, int))(*(uint32_t *)a1 + 292))(v29, (int)(uintptr_t)((uint32_t *)a1));
-    v15 = (float)((float)(v23 * v29[1]) + (float)(v22 * v29[0])) + (float)(v25 * v29[2]);
-    if ( v15 <= 0.75 )
-    {
-      if ( v15 >= -0.75 )
-      {
-        (*(void (**)(float *, int))(*(uint32_t *)a1 + 296))(v30, (int)(uintptr_t)((uint32_t *)a1));
-        if ( (float)((float)((float)(v23 * v30[1]) + (float)(v22 * v30[0])) + (float)(v25 * v30[2])) < 0.0 )
-        {
-          if ( v24 )
-          {
-            v19 = 350;
-            if ( v2 != 345 )
-              v19 = 287;
-            *(uint32_t *)(a1 + 4148) = v19;
-          }
-          else if ( v20 )
-          {
-            *(uint32_t *)(a1 + 4148) = 292;
-          }
-        }
-        else if ( v24 )
-        {
-          v18 = 350;
-          if ( v2 != 345 )
-            v18 = 286;
-          *(uint32_t *)(a1 + 4148) = v18;
-        }
-        else if ( v20 )
-        {
-          *(uint32_t *)(a1 + 4148) = 291;
-        }
-      }
-      else if ( v24 )
-      {
-        v17 = 350;
-        if ( v2 != 345 )
-          v17 = 288;
-        *(uint32_t *)(a1 + 4148) = v17;
-      }
-      else if ( v20 )
-      {
-        *(uint32_t *)(a1 + 4148) = 293;
-      }
-    }
-    else if ( v24 )
-    {
-      v16 = 350;
-      if ( v2 != 345 )
-        v16 = 289;
-      *(uint32_t *)(a1 + 4148) = v16;
-    }
-    else if ( v20 )
-    {
-      *(uint32_t *)(a1 + 4148) = 294;
-    }
+    *reinterpret_cast<int32_t *>(selfBytes + 4148) = isTypeA ? ((attackerAction == 345) ? 350 : 288) : 293;
+  }
+  else
+  {
+    float forwardVec[3];
+    CharPhysVCallSret(forwardVec, selfBytes, 296);
+    const float fwdDot = (dir[1] * forwardVec[1] + dir[0] * forwardVec[0]) + dir[2] * forwardVec[2];
+    if (fwdDot < 0.0f)
+      *reinterpret_cast<int32_t *>(selfBytes + 4148) = isTypeA ? ((attackerAction == 345) ? 350 : 287) : 292;
+    else
+      *reinterpret_cast<int32_t *>(selfBytes + 4148) = isTypeA ? ((attackerAction == 345) ? 350 : 286) : 291;
   }
 }
 
@@ -10861,204 +11498,103 @@ LABEL_24:
 // ----------------------------------------------------------------------------
 int sub_989DA0(int a1, int a2)
 {
-  float tmp[3];
-  float diff[3];
-  float out[3];
-
-  float *p0 = (float *)G4_VCALL<int>(a1, 12);
-  (*(void (**)(float *, int))(*(uint32_t *)a1 + 16))(tmp, a1);
-  diff[0] = tmp[0] - p0[0];
-  diff[1] = tmp[1] - p0[1];
-  diff[2] = tmp[2] - p0[2];
-  float *norm = sub_5ED3D0(diff);
-  float scale = (float)a2;
-  float sx = norm[0] * scale;
-  float sy = norm[1] * scale;
-  float sz = norm[2] * scale;
-  int (*setter)(int, float *) = *(int (**)(int, float *))(*(uint32_t *)a1 + 8);
-  float *p1 = (float *)G4_VCALL<int>(a1, 12);
-  out[0] = p1[0] + sx;
-  out[1] = p1[1] + sy;
-  out[2] = p1[2] + sz;
-  return setter(a1, out);
+  return AdvanceLookAtAlongViewDir(reinterpret_cast<void *>(static_cast<uintptr_t>(a1)), a2);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_989EA0  (binary VA: 0x989ea0)
-// Original: sub_989EA0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x989ea0
 uint16_t * sub_989EA0(int a1)
 {
-  int v2;
-  float *v3;
-  float *v4;
-  float v5; // xmm0_4
-  union {
-    alignas(16) uint8_t _g4_raw[20];
-    struct { uint8_t _p[8]; int64_t _m; } _s0;
-    struct { uint8_t _p[16]; float _m; } _s1;
-  } _g4_u0;
-  int64_t &v7 = _g4_u0._s0._m;
-  float &v8 = _g4_u0._s1._m;
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u1;
-  float &v9 = _g4_u1._m0;
-  float &v10 = _g4_u1._s1._m;
-  float &v11 = _g4_u1._s2._m;
-  union {
-    alignas(16) uint8_t _g4_raw[12];
-    int64_t _m0;
-    struct { uint8_t _p[8]; float _m; } _s1;
-  } _g4_u2;
-  int64_t &v12 = _g4_u2._m0;
-  float &v13 = _g4_u2._s1._m;
-  int v14[3];
-  union {
-    alignas(8) uint8_t _g4_raw[12];
-    int64_t _m0;
-    struct { uint8_t _p[8]; float _m; } _s1;
-  } _g4_u3;
-  int64_t &v15 = _g4_u3._m0;
-  float &v16 = _g4_u3._s1._m;
+  void *player = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_8F0680()));
+  G4Vec3f playerPos;
+  CharPhysVCallSret(&playerPos, player, 52);
 
-  v2 = sub_8F0680();
-  (*(void (**)(int64_t *, int))(*(uint32_t *)v2 + 52))(&v7, v2);
-  (*(void (**)(uint32_t))(**(uint32_t **)(a1 + 12) + 180))(*(uint32_t *)(a1 + 12));
-  v3 = (float *)(*(int (**)(uint32_t))(**(uint32_t **)(a1 + 12) + 180))(*(uint32_t *)(a1 + 12));
-  v4 = (float *)(*(int (**)(uint32_t))(**(uint32_t **)(a1 + 12) + 300))(*(uint32_t *)(a1 + 12));
-  v9 = *v4;
-  v10 = v4[1];
-  v11 = v4[2];
-  v9 = v9 - *v3;
-  v5 = v10 - v3[1];
-  v11 = 0.0;
-  v10 = v5;
-  sub_5ED3D0(&v9);
-  v12 = v7;
-  v13 = v8 + 200.0;
-  *(float *)&v14[1] = (float)(v10 * 100.0) + *((float *)&v7 + 1);
-  *(float *)&v14[2] = (float)(v8 + 200.0) + (float)(v11 * 100.0);
-  *(float *)v14 = (float)(v9 * 100.0) + *(float *)&v7;
-  sub_62AB50((int *)&v12, v14, -16711936);
-  v15 = v12;
-  v16 = v13 + 100.0;
-  return sub_62AB50((int *)&v12, (int *)&v15, -16776961);
+  void *camNode = *reinterpret_cast<void **>(static_cast<uintptr_t>(a1) + 12);
+  G4_VCALL<void>(camNode, 180);
+  const auto *camPos = G4_VCALL<const float *>(camNode, 180);
+  const auto *camTarget = G4_VCALL<const float *>(camNode, 300);
+
+  float dir[3] = { camTarget[0] - camPos[0], camTarget[1] - camPos[1], 0.0f };
+  sub_5ED3D0(dir);
+
+  G4Vec3f basePt = { playerPos.x, playerPos.y, playerPos.z + 200.0f };
+  G4Vec3f forwardTip = {
+      dir[0] * 100.0f + playerPos.x,
+      dir[1] * 100.0f + playerPos.y,
+      basePt.z + dir[2] * 100.0f,
+  };
+  sub_62AB50(reinterpret_cast<int *>(&basePt), reinterpret_cast<int *>(&forwardTip), -16711936);
+
+  G4Vec3f upTip = { basePt.x, basePt.y, basePt.z + 100.0f };
+  return sub_62AB50(reinterpret_cast<int *>(&basePt), reinterpret_cast<int *>(&upTip), -16776961);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_98A0B0  (binary VA: 0x98a0b0)
-// Original: sub_98A0B0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x98a0b0
 int sub_98A0B0(int a1, float *a2)
 {
-  float v3; // xmm3_4
-  float v4; // xmm1_4
-  float v5; // xmm4_4
-  float v6;
-  union {
-    alignas(16) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u0;
-  float &v8 = _g4_u0._m0;
-  float &v9 = _g4_u0._s1._m;
-  float &v10 = _g4_u0._s2._m;
-
-  v3 = a2[2];
-  v8 = 0.0;
-  v4 = a2[1];
-  v9 = -v3;
-  v10 = v4;
-  v5 = *a2;
-  if ( fabs((float)(v9 * v9) + (float)(v4 * v4)) <= 0.000001f )
+  float axis[3] = { 0.0f, -a2[2], a2[1] };
+  if (std::fabs(axis[1] * axis[1] + a2[1] * a2[1]) <= 0.000001f)
   {
-    v9 = 0.0;
-    v8 = v3;
-    v10 = -v5;
+    axis[0] = a2[2];
+    axis[1] = 0.0f;
+    axis[2] = -a2[0];
   }
-  sub_5ED3D0(&v8);
-  v6 = v8;
-  *(uint32_t *)(a1 + 12) = -1287930578;
-  *(float *)a1 = v6;
-  *(float *)(a1 + 4) = v9;
-  *(float *)(a1 + 8) = v10;
+  sub_5ED3D0(axis);
+  auto *out = reinterpret_cast<float *>(static_cast<uintptr_t>(a1));
+  out[0] = axis[0];
+  out[1] = axis[1];
+  out[2] = axis[2];
+  *reinterpret_cast<int32_t *>(out + 3) = -1287930578; // -4.371139e-8f (cos(pi/2))
   return a1;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_98A6D0  (binary VA: 0x98a6d0)
-// Original: sub_98A6D0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x98a6d0
 float * sub_98A6D0(int a1)
 {
-  float *result;
-  char v2;
-  int *v3;
-  int v4;
-  int v5;
-  float *v6;
-  float v7; // xmm0_4
-  float dir[3];
-  float pos[3];
+  auto *objBytes = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(a1));
+  auto *activeCam = *reinterpret_cast<float **>(objBytes + 20);
+  if (activeCam == *reinterpret_cast<float **>(objBytes + 44) ||
+      activeCam == *reinterpret_cast<float **>(objBytes + 48))
+    return activeCam;
 
-  result = *(float **)(a1 + 20);
-  if ( result != *(float **)(a1 + 44) && result != *(float **)(a1 + 48) )
+  if (byte_20D4980 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4980)) != 0)
   {
-    if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
+    sub_82DAB0(static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D49A0)));
+    _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4980));
+    __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_835490), &dword_20D49A0, &unk_20D1280);
+  }
+
+  auto *mgr = (byte_20D49A8 == 0) ? reinterpret_cast<uint32_t *>(&dword_20D49A0) : nullptr;
+  float *result = reinterpret_cast<float *>(mgr);
+  bool shouldUpdate = false;
+  if (mgr[10] != 0u)
+  {
+    const uintptr_t subObj = static_cast<uintptr_t>(mgr[10]);
+    const uintptr_t tableBase = *reinterpret_cast<const uint32_t *>(subObj + 140);
+    const uint32_t idx = *reinterpret_cast<const uint32_t *>(subObj + 144);
+    result = reinterpret_cast<float *>(static_cast<uintptr_t>(idx));
+    if (idx <= 3u)
     {
-      sub_82DAB0((int)(uintptr_t)(&dword_20D49A0));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-      __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
+      result = reinterpret_cast<float *>(static_cast<uintptr_t>(32u * idx));
+      if (*reinterpret_cast<const uint8_t *>(tableBase + 32u * idx + 1u) != 0)
+        shouldUpdate = true;
     }
-    v2 = byte_20D49A8;
-    result = nullptr;
-    if ( byte_20D49A8 == 0 )
-      result = (float *)&dword_20D49A0;
-    if ( *((uint32_t *)result + 10) != 0 )
-    {
-      if ( byte_20D4980 == 0 )
-      {
-        if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-        {
-          sub_82DAB0((int)(uintptr_t)(&dword_20D49A0));
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-          __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-        }
-        v2 = byte_20D49A8;
-      }
-      v3 = nullptr;
-      if ( v2 == 0 )
-        v3 = (int *)(&dword_20D49A0);
-      v4 = v3[10];
-      v5 = *(uint32_t *)(v4 + 140);
-      result = *(float **)(v4 + 144);
-      if ( (unsigned int)(uintptr_t)(result) <= 3 )
-      {
-        result = (float *)(32 * (uint32_t)(uintptr_t)(result));
-        if ( *((uint8_t *)result + v5 + 1) != 0 )
-          goto LABEL_13;
-      }
-    }
-    if ( *(uint8_t *)(a1 + 72) != 0 )
-    {
-LABEL_13:
-      v6 = (float *)(*(int (**)(uint32_t))(**(uint32_t **)(a1 + 20) + 12))(*(uint32_t *)(a1 + 20));
-      (*(void (**)(float *, uint32_t))(**(uint32_t **)(a1 + 20) + 16))(pos, *(uint32_t *)(a1 + 20));
-      dir[0] = pos[0] - *v6;
-      dir[1] = pos[1] - v6[1];
-      dir[2] = 0.0f;
-      sub_5ED3D0(dir);
-      v7 = (float)(6.123234e-17f * dir[1]) - dir[0];
-      dir[0] = (float)(dir[0] * 6.123234e-17f) + dir[1];
-      dir[1] = v7;
-      result = sub_5ED3D0(dir);
-      *(uint8_t *)(a1 + 72) = 0;
-    }
+  }
+  if (!shouldUpdate && objBytes[72] != 0)
+    shouldUpdate = true;
+
+  if (shouldUpdate)
+  {
+    void *camPtr = *reinterpret_cast<void **>(objBytes + 20);
+    const auto *camPos = G4_VCALL<const float *>(camPtr, 12);
+    float lookPos[3];
+    CharPhysVCallSret(lookPos, camPtr, 16);
+    float dir[3] = { lookPos[0] - camPos[0], lookPos[1] - camPos[1], 0.0f };
+    sub_5ED3D0(dir);
+    const float rotY = 6.123234e-17f * dir[1] - dir[0];
+    dir[0] = dir[0] * 6.123234e-17f + dir[1];
+    dir[1] = rotY;
+    result = sub_5ED3D0(dir);
+    objBytes[72] = 0;
   }
   return result;
 }
@@ -11369,7 +11905,7 @@ unsigned int sub_98A8E0(int a1, float a2)
 // ----------------------------------------------------------------------------
 void sub_98C400(int a1)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_98c400)((uint32_t)a1);
+  UpdateCharacterUpperBodyAimAndHeadLook(reinterpret_cast<Character *>(static_cast<uintptr_t>(a1)));
 }
 
 // ----------------------------------------------------------------------------
@@ -11489,153 +12025,91 @@ void sub_98C880(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 uint16_t * sub_98CBA0(int a1)
 {
-  return (uint16_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_98cba0)((uint32_t)a1);
+  return DebugDrawCharacterDetectionCone(reinterpret_cast<float *>(static_cast<uintptr_t>(a1)));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_98ED40  (binary VA: 0x98ed40)
-// Original: sub_98ED40
-// ----------------------------------------------------------------------------
+// Binary VA: 0x98ed40
+// Sets patrol transform position (a2) and rotation quaternion from forward direction (a3) relative to +Y.
 uint32_t * sub_98ED40(int a1, uint32_t *a2, float *a3)
 {
-  float v3; // xmm6_4
-  __m128 v4;
-  float v6; // xmm0_4
-  float v7;
-  uint32_t v8[3];
-  struct alignas(4) {
-    float v9;
-    float v10;
-    float v11;
-  } s_v9;
-  alignas(16) __m128 v12;
-  alignas(16) __m128 v13;
+  alignas(16) float quat[4] = {0.0f, 0.0f, 0.0f, 1.0f};
+  alignas(16) float refForward[4] = {0.0f, 1.0f, 0.0f, 0.0f};
+  G4Vec3f targetDir = {a3[0], a3[1], a3[2]};
 
-g4_m128_lane<uint64_t>(v12, 0) = 0;
-g4_m128_lane<uint64_t>(v12, 1) = 0x3F80000000000000LL;
-g4_m128_lane<uint64_t>(v13, 0) = 0x3F80000000000000LL;
-  s_v9.v9 = *a3;
-  s_v9.v10 = a3[1];
-  s_v9.v11 = a3[2];
-g4_m128_lane<int32_t>(v13, 2) = 0;
-  sub_5ED3D0(&s_v9.v9);
-  sub_5ED3D0(g4_m128_ptr<float>(v13));
-  v3 = (float)((float)(g4_m128_lane<float>(v13, 1) * s_v9.v10) + (float)(g4_m128_lane<float>(v13, 0) * s_v9.v9)) + (float)(g4_m128_lane<float>(v13, 2) * s_v9.v11);
-  if ( v3 >= 0.999999f )
+  sub_5ED3D0(&targetDir.x);
+  sub_5ED3D0(refForward);
+
+  const float dot = (refForward[1] * targetDir.y + refForward[0] * targetDir.x) + refForward[2] * targetDir.z;
+  float lenSq = 0.0f;
+  if (dot >= 0.999999f)
   {
-g4_m128_raw(v12) = xmmword_1C7C230;
-g4_m128_raw(v4) = 0x3F800000u;
-    goto LABEL_6;
+    std::memcpy(quat, &xmmword_1C7C230, sizeof(quat));
+    lenSq = 1.0f;
   }
-  if ( v3 <= -0.999999f )
+  else if (dot <= -0.999999f)
   {
-    sub_98A0B0((int)(uintptr_t)(&v12), a3);
-g4_m128_raw(v4) =g4_m128_lane<uint32_t>(v12, 1);
-g4_m128_lane<float>(v4, 0) = (float)((float)((float)(g4_m128_lane<float>(v4, 0) *g4_m128_lane<float>(v4, 0))
-                                   + (float)(g4_m128_lane<float>(v12, 0) *g4_m128_lane<float>(v12, 0)))
-                           + (float)(g4_m128_lane<float>(v12, 2) *g4_m128_lane<float>(v12, 2)))
-                   + (float)(g4_m128_lane<float>(v12, 3) *g4_m128_lane<float>(v12, 3));
-    if (g4_m128_lane<float>(v4, 0) == 0.0 )
-      goto LABEL_4;
-LABEL_6:
-    v6 = 1.0 / fsqrt(g4_m128_lane<float>(v4, 0));
-g4_m128_lane<float>(v4, 0) = (float)((float)((float)(g4_m128_lane<float>(v4, 0) * v6) * v6) + -3.0) * (float)(v6 * -0.5);
-    v12 = _mm_mul_ps(_mm_shuffle_ps(v4, v4, 0), v12);
-    goto LABEL_4;
+    sub_98A0B0(static_cast<int>(reinterpret_cast<uintptr_t>(quat)), a3);
+    lenSq = (quat[1] * quat[1] + quat[0] * quat[0]) + quat[2] * quat[2] + quat[3] * quat[3];
   }
-  v7 = fsqrt((float)(v3 + 1.0) + (float)(v3 + 1.0));
-g4_m128_raw(v4) =g4_m128_lane<uint32_t>(v13, 2);
-g4_m128_lane<float>(v12, 3) = v7 * 0.5;
-g4_m128_lane<float>(v12, 0) = (float)((float)(g4_m128_lane<float>(v13, 2) * s_v9.v10) - (float)(s_v9.v11 *g4_m128_lane<float>(v13, 1))) * (float)(1.0 / v7);
-g4_m128_lane<float>(v12, 1) = (float)((float)(s_v9.v11 *g4_m128_lane<float>(v13, 0)) - (float)(g4_m128_lane<float>(v13, 2) * s_v9.v9)) * (float)(1.0 / v7);
-g4_m128_lane<float>(v12, 2) = (float)((float)(s_v9.v9 *g4_m128_lane<float>(v13, 1)) - (float)(g4_m128_lane<float>(v13, 0) * s_v9.v10)) * (float)(1.0 / v7);
-g4_m128_lane<float>(v4, 0) = (float)((float)((float)(g4_m128_lane<float>(v12, 0) *g4_m128_lane<float>(v12, 0))
-                                 + (float)(g4_m128_lane<float>(v12, 1) *g4_m128_lane<float>(v12, 1)))
-                         + (float)(g4_m128_lane<float>(v12, 3) *g4_m128_lane<float>(v12, 3)))
-                 + (float)(g4_m128_lane<float>(v12, 2) *g4_m128_lane<float>(v12, 2));
-  if (g4_m128_lane<float>(v4, 0) != 0.0 )
-    goto LABEL_6;
-LABEL_4:
-  v8[0] = *a2;
-  v8[1] = a2[1];
-  v8[2] = a2[2];
-  v13 = v12;
-  sub_8DB9C0((uint32_t *)(a1 + 4352), v8);
-  return sub_8DB9F0((uint32_t *)(a1 + 4352), &v13);
+  else
+  {
+    const float s = std::sqrt((dot + 1.0f) + (dot + 1.0f));
+    const float invS = 1.0f / s;
+    quat[0] = (refForward[2] * targetDir.y - targetDir.z * refForward[1]) * invS;
+    quat[1] = (targetDir.z * refForward[0] - refForward[2] * targetDir.x) * invS;
+    quat[2] = (targetDir.x * refForward[1] - refForward[0] * targetDir.y) * invS;
+    quat[3] = s * 0.5f;
+    lenSq = (quat[0] * quat[0] + quat[1] * quat[1]) + quat[3] * quat[3] + quat[2] * quat[2];
+  }
+
+  if (lenSq != 0.0f)
+  {
+    const float rsqrt = 1.0f / std::sqrt(lenSq);
+    const float scale = ((lenSq * rsqrt) * rsqrt - 3.0f) * (rsqrt * -0.5f);
+    quat[0] *= scale;
+    quat[1] *= scale;
+    quat[2] *= scale;
+    quat[3] *= scale;
+  }
+
+  uint32_t posCopy[3] = {a2[0], a2[1], a2[2]};
+  alignas(16) float quatCopy[4] = {quat[0], quat[1], quat[2], quat[3]};
+  sub_8DB9C0(reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a1) + 4352), posCopy);
+  return sub_8DB9F0(reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a1) + 4352), quatCopy);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9927B0  (binary VA: 0x9927b0)
-// Original: sub_9927B0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x9927b0
+// Character::updateSunOcclusion (LevelObject vslot [88], softfp double return).
 long double sub_9927B0(int *a1)
 {
-  int *v1;
-  long double result; // fst7
-  long double v3; // fst7
-  int v4;
-  int v5;
-  int v6;
-  uint32_t *v7;
-  int v8;
-  int16_t ParameterID;
-  glitch::video::CMaterial::Self *v10;
-  bool v11;
-  alignas(16) float v12[2];
-  alignas(8) uint32_t *v13;
-  glitch::video::CMaterial::Self *v14[5];
+  if (static_cast<uint8_t>(sub_C18320(a1)) == 0)
+    return 1.0;
 
-  v14[4] = (glitch::video::CMaterial::Self *)&a1;
-  v1 = a1;
-  result = 1.0;
-  if ( (uint8_t)sub_C18320(a1) != 0 )
+  float occlusionFactor = static_cast<float>(sub_C16A00(a1));
+  void *weapon = G4_VCALL<void *>(a1, 428);
+  if (weapon != nullptr && G4_VCALL<void *>(weapon, 168) != nullptr)
   {
-    v3 = sub_C16A00(v1);
-    v4 = *v1;
-    v12[0] = v3;
-    v5 = (*(int (**)(int *))(v4 + 428))(v1);
-    v6 = v5;
-    if ( v5 != 0 && G4_VCALL<int>(v5, 168) != 0 )
+    auto *weaponSceneNode = G4_VCALL<uint32_t *>(weapon, 168);
+    CharPhysAddRefAtVtableOffset(weaponSceneNode, -16);
+    if (G4_VCALL<int>(weaponSceneNode, 160) != 0)
     {
-      v7 = (uint32_t *)G4_VCALL<int>(v6, 168);
-      v13 = v7;
-      if ( v7 != nullptr )
-      {
-        __sync_add_and_fetch((uint32_t *)((char *)v7 + *(uint32_t *)(*v7 - 16) + 4), 1u);
-        v7 = v13;
-      }
-      if ( G4_VCALL<int>(v7, 160) != 0 )
-      {
-        v8 = G4_VCALL<int>(v6, 168);
-        (*(void (**)(glitch::video::CMaterial::Self **, int, uint32_t))(*(uint32_t *)v8 + 156))(v14, v8, 0);
-        ParameterID = glitch::video::CMaterialRenderer::getParameterID(
-                        *((glitch::video::CMaterialRenderer::Self **)v14[0] + 1),
-                        "SunOcclusionFactor",
-                        0);
-        glitch::video::detail::IMaterialParameters_video_CMaterial_ISharedM_2c2257::setParameter_float_id_ca1afb(
-          v14[0],
-          ParameterID,
+      void *nodeForMat = G4_VCALL<void *>(weapon, 168);
+      glitch::video::CMaterial::Self *material = nullptr;
+      CharPhysVCallSret(&material, nodeForMat, 156, 0u);
+      const int16_t paramId = glitch::video::CMaterialRenderer::getParameterID(
+          reinterpret_cast<glitch::video::CMaterialRenderer::Self **>(material)[1],
+          "SunOcclusionFactor",
+          0);
+      glitch::video::detail::IMaterialParameters_video_CMaterial_ISharedM_2c2257::setParameter_float_id_ca1afb(
+          material,
+          paramId,
           0,
-          v12);
-        v10 = v14[0];
-        if ( v14[0] != nullptr )
-        {
-          v11 = *(uint32_t *)v14[0] == 2;
-          _mm_mfence();
-          if ( v11 )
-            glitch::video::CMaterial::removeFromRootSceneNode(v10);
-          if ( __sync_fetch_and_add((volatile int32_t *)v10, 0xFFFFFFFF) == 1 )
-          {
-            glitch::video::CMaterial::Destroy(v10);
-            gll_operator_delete_arr((int)(uintptr_t)(v10));
-          }
-        }
-      }
-      sub_5EDFE0(&v13);
+          &occlusionFactor);
+      CharPhysReleaseMaterial(material);
     }
-    return v12[0];
+    sub_5EDFE0(&weaponSceneNode);
   }
-  return result;
+  return occlusionFactor;
 }
 
 // ----------------------------------------------------------------------------
@@ -11644,7 +12118,8 @@ long double sub_9927B0(int *a1)
 // ----------------------------------------------------------------------------
 int sub_992A00(int a1, char a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_992a00)((uint32_t)a1, (uint32_t)a2);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      DetachCharacterSceneNodeToWorld(reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a1)), a2 != 0)));
 }
 
 // ----------------------------------------------------------------------------
@@ -11711,331 +12186,183 @@ int sub_992D70(void *a1)
 // ----------------------------------------------------------------------------
 glitch::scene::ISceneNode::Self * sub_993170(uint32_t *a1, glitch::scene::ISceneNode::Self *a2, char a3, char a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, glitch::scene::ISceneNode::Self *a13, float a14, float a15, float a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, float a24, float a25, float a26, float a27, float a28, float a29, float a30, float a31, float a32, float a33, float a34, float a35, float a36, float a37, float a38, float a39, float a40, float a41, float a42, float a43, float a44, float a45, float a46, float a47, float a48, float a49, float a50, float a51, float a52, float a53, float a54, float a55, float a56, float a57, float a58, float a59, float a60, float a61, float a62, float a63, float a64)
 {
-  // the lift lost track of this frame (locals read as arguments): use the recovered body
-  return (glitch::scene::ISceneNode::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_993170)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
+  (void)a5; (void)a6; (void)a7; (void)a8; (void)a9; (void)a10; (void)a11; (void)a12;
+  (void)a13; (void)a14; (void)a15; (void)a16; (void)a17; (void)a18; (void)a19; (void)a20;
+  (void)a21; (void)a22; (void)a23; (void)a24; (void)a25; (void)a26; (void)a27; (void)a28;
+  (void)a29; (void)a30; (void)a31; (void)a32; (void)a33; (void)a34; (void)a35; (void)a36;
+  (void)a37; (void)a38; (void)a39; (void)a40; (void)a41; (void)a42; (void)a43; (void)a44;
+  (void)a45; (void)a46; (void)a47; (void)a48; (void)a49; (void)a50; (void)a51; (void)a52;
+  (void)a53; (void)a54; (void)a55; (void)a56; (void)a57; (void)a58; (void)a59; (void)a60;
+  (void)a61; (void)a62; (void)a63; (void)a64;
+  return reinterpret_cast<glitch::scene::ISceneNode::Self *>(
+      AttachCharacterSceneNodeToParent(a1, reinterpret_cast<uint32_t *>(a2), a3 != 0, a4 != 0));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_993B70  (binary VA: 0x993b70)
-// Original: sub_993B70
-// ----------------------------------------------------------------------------
+// Binary VA: 0x993b70
+// Character::CacheSkeletonBoneNodes: binds Bip01/Neck/shadow/Head/Spine/Spine1/Pelvis bone nodes & blender.
 uint32_t * sub_993B70(int a1)
 {
-  uint32_t *v1;
-  int v2;
-  int v3;
-  int v4;
-  uint32_t *v5;
-  volatile int32_t *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  int *v9;
-  int v10;
-  int *v11;
-  int v12;
-  uint8_t *v13;
-  union { const char *v15; const char *v16; const char *v17; };
-  void (*v18)(void *, uint32_t **);
-  void *v19;
-  alignas(16) uint32_t *v20;
-  uint32_t *v21;
-  alignas(8) uint32_t *v22;
-  uint32_t *v23;
-  alignas(16) uint32_t *v24;
-  uint32_t *v25;
-  alignas(8) uint32_t *v26;
-  uint32_t *v27;
-  alignas(16) uint32_t *v28;
-  uint32_t *v29;
-  alignas(8) uint32_t *v30;
-  uint32_t *v31;
-  alignas(16) uint32_t *v32;
-  uint32_t *v33;
-  union {
-    alignas(8) uint8_t _g4_raw[12];
-    uint32_t *_m0;
-    struct { uint8_t _p[4]; int _m; } _s1;
-    struct { uint8_t _p[8]; uint32_t *_m; } _s2;
-  } _g4_u0;
-  uint32_t *&v34 = _g4_u0._m0;
-  int &v35 = _g4_u0._s1._m;
-  uint32_t *&v36 = _g4_u0._s2._m;
-  uint32_t *v37;
-  alignas(8) uint32_t v38[3];
-  uint32_t v39[10];
+  auto *charBytes = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(a1));
+  auto *sceneNode = G4_VCALL<uint32_t *>(charBytes, 168);
+  if (sceneNode == nullptr)
+    return sub_5EDFE0(&sceneNode);
+  CharPhysAddRefAtVtableOffset(sceneNode, -16);
 
-  v1 = (uint32_t *)G4_VCALL<int>(a1, 168);
-  v19 = v1;
-  if ( v1 == nullptr )
-    return sub_5EDFE0((uint32_t **)&v19);
-  __sync_add_and_fetch((uint32_t *)((char *)v1 + *(uint32_t *)(*v1 - 16) + 4), 1u);
-  v2 = glf::Stricmp((glf::Self *)off_20C1744[0], *(const char **)(a1 + 3408));
-  v3 = 0;
-  if ( v2 != 0 )
+  const char *animClass = *reinterpret_cast<const char **>(charBytes + 3408);
+  int32_t animClassIdx = 0;
+  if (glf::Stricmp(reinterpret_cast<glf::Self *>(off_20C1744[0]), animClass) != 0)
   {
-    v4 = glf::Stricmp((glf::Self *)off_20C1748[0], *(const char **)(a1 + 3408));
-    v3 = 1;
-    if ( v4 != 0 )
-      v3 = glf::Stricmp((glf::Self *)off_20C174C[0], *(const char **)(a1 + 3408)) == 0 ? 2 : 0;
+    if (glf::Stricmp(reinterpret_cast<glf::Self *>(off_20C1748[0]), animClass) == 0)
+      animClassIdx = 1;
+    else if (glf::Stricmp(reinterpret_cast<glf::Self *>(off_20C174C[0]), animClass) == 0)
+      animClassIdx = 2;
   }
-  *(uint32_t *)(a1 + 604) = v3;
-  sub_8F7060(a1 + 2944, v3);
-  sub_97B6C0(a1 + 3016, v19, a1 + 2944);
-  if ( *(int *)(a1 + 3060) >= 0 )
+
+  *reinterpret_cast<int32_t *>(charBytes + 604) = animClassIdx;
+  sub_8F7060(a1 + 2944, animClassIdx);
+  sub_97B6C0(a1 + 3016, sceneNode, a1 + 2944);
+
+  const int32_t upperBodyNodeId = *reinterpret_cast<const int32_t *>(charBytes + 3060);
+  if (upperBodyNodeId >= 0)
   {
-    glitch::collada::CAnimationGraph::getAnimatorNode((glitch::collada::CAnimationGraph::Self *)&v36, *(uint32_t *)(a1 + 3116), *(int *)((char *)&(*(uint32_t *)(a1 + 3116)) - 100 + 0x2c));
-    if ( v36 != nullptr )
+    const uint32_t animGraph = *reinterpret_cast<const uint32_t *>(charBytes + 3116);
+    void *checkNode = GetAnimGraphNodeBorrowed(animGraph, upperBodyNodeId);
+    if (checkNode != nullptr)
     {
-      v5 = nullptr;
-      sub_5459C0((uint32_t *)((char *)v36 + *(uint32_t *)(*v36 - 12)));
-      if ( *(int *)(a1 + 3060) >= 0 )
+      auto *trackNode = reinterpret_cast<uint32_t *>(GetAnimGraphNodeBorrowed(animGraph, upperBodyNodeId));
+      auto *weights = reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(trackNode[21]));
+      if (weights != nullptr)
       {
-        glitch::collada::CAnimationGraph::getAnimatorNode(
-          (glitch::collada::CAnimationGraph::Self *)&v37, *(uint32_t *)(a1 + 3116), *(int *)((char *)&(*(uint32_t *)(a1 + 3116)) - 100 + 0x2c));
-        v5 = v37;
-        if ( v37 != nullptr )
-          sub_5459C0((uint32_t *)((char *)v37 + *(uint32_t *)(*v37 - 12)));
-      }
-      v6 = (volatile int32_t *)v5[21];
-      if ( v6 != nullptr )
-      {
-        __sync_add_and_fetch(v6 + 1, 1u);
-        glitch::collada::CAnimationTrackWeights::setWeight((glitch::collada::CAnimationTrackWeights::Self *)v6, 1.0);
-        glitch::collada::CAnimationTrackWeights::setWeight((glitch::collada::CAnimationTrackWeights::Self *)v6, v19, 0.0);
-        sub_5459C0(v6);
+        __sync_add_and_fetch(weights + 1, 1u);
+        glitch::collada::CAnimationTrackWeights::setWeight(reinterpret_cast<glitch::collada::CAnimationTrackWeights::Self *>(const_cast<int32_t *>(weights)), 1.0f);
+        glitch::collada::CAnimationTrackWeights::setWeight(reinterpret_cast<glitch::collada::CAnimationTrackWeights::Self *>(const_cast<int32_t *>(weights)), sceneNode, 0.0f);
+        sub_5459C0(weights);
       }
       else
       {
-        glitch::collada::CAnimationTrackWeights::setWeight(nullptr, 1.0);
-        glitch::collada::CAnimationTrackWeights::setWeight(nullptr, v19, 0.0);
+        glitch::collada::CAnimationTrackWeights::setWeight(nullptr, 1.0f);
+        glitch::collada::CAnimationTrackWeights::setWeight(nullptr, sceneNode, 0.0f);
       }
     }
   }
-  *(uint32_t *)(a1 + 1880) = *(uint32_t *)(a1 + 604);
-  v7 = sub_628040(v19, 1919246692);
-  sub_520270(a1 + 496, (int)(uintptr_t)(v7), a1);
-  v20 = (uint32_t *)(v19);
-  if ( v19 != nullptr )
-    __sync_add_and_fetch((volatile int32_t *)((char *)v19 + *(uint32_t *)(*(uint32_t *)v19 - 16) + 4), 1u);
-  sub_520B60(&v21, (const char **)&v20, (int)(uintptr_t)("Bip01-node"));
-  sub_520270(a1 + 508, (int)(uintptr_t)(v21), a1);
-  sub_5EDFE0(&v21);
-  sub_5EDFE0(&v20);
-  v22 = (uint32_t *)(v19);
-  if ( v19 != nullptr )
-    __sync_add_and_fetch((volatile int32_t *)((char *)v19 + *(uint32_t *)(*(uint32_t *)v19 - 16) + 4), 1u);
-  sub_520B60(&v23, (const char **)&v22, (int)(uintptr_t)("Bip01_Neck-node"));
-  sub_520270(a1 + 520, (int)(uintptr_t)(v23), a1);
-  sub_5EDFE0(&v23);
-  sub_5EDFE0(&v22);
-  v24 = (uint32_t *)(v19);
-  if ( v19 != nullptr )
-    __sync_add_and_fetch((volatile int32_t *)((char *)v19 + *(uint32_t *)(*(uint32_t *)v19 - 16) + 4), 1u);
-  sub_520B60(&v25, (const char **)&v24, (int)(uintptr_t)("shadow-node"));
-  sub_520270(a1 + 532, (int)(uintptr_t)(v25), a1);
-  sub_5EDFE0(&v25);
-  sub_5EDFE0(&v24);
-  v26 = (uint32_t *)(v19);
-  if ( v19 != nullptr )
-    __sync_add_and_fetch((volatile int32_t *)((char *)v19 + *(uint32_t *)(*(uint32_t *)v19 - 16) + 4), 1u);
-  sub_520B60(&v27, (const char **)&v26, (int)(uintptr_t)("Bip01_Head-node"));
-  sub_520270(a1 + 544, (int)(uintptr_t)(v27), a1);
-  sub_5EDFE0(&v27);
-  sub_5EDFE0(&v26);
-  v28 = (uint32_t *)(v19);
-  if ( v19 != nullptr )
-    __sync_add_and_fetch((volatile int32_t *)((char *)v19 + *(uint32_t *)(*(uint32_t *)v19 - 16) + 4), 1u);
-  sub_520B60(&v29, (const char **)&v28, (int)(uintptr_t)("Bip01_Spine-node"));
-  sub_520270(a1 + 556, (int)(uintptr_t)(v29), a1);
-  sub_5EDFE0(&v29);
-  sub_5EDFE0(&v28);
-  v30 = (uint32_t *)(v19);
-  if ( v19 != nullptr )
-    __sync_add_and_fetch((volatile int32_t *)((char *)v19 + *(uint32_t *)(*(uint32_t *)v19 - 16) + 4), 1u);
-  sub_520B60(&v31, (const char **)&v30, (int)(uintptr_t)("Bip01_Spine1-node"));
-  sub_520270(a1 + 568, (int)(uintptr_t)(v31), a1);
-  sub_5EDFE0(&v31);
-  sub_5EDFE0(&v30);
-  v32 = (uint32_t *)(v19);
-  if ( v19 != nullptr )
-    __sync_add_and_fetch((volatile int32_t *)((char *)v19 + *(uint32_t *)(*(uint32_t *)v19 - 16) + 4), 1u);
-  sub_520B60(&v33, (const char **)&v32, (int)(uintptr_t)("Bip01_Pelvis-node"));
-  sub_520270(a1 + 580, (int)(uintptr_t)(v33), a1);
-  sub_5EDFE0(&v33);
-  sub_5EDFE0(&v32);
-  if ( sub_520290(a1 + 532) != 0 )
+
+  *reinterpret_cast<int32_t *>(charBytes + 1880) = *reinterpret_cast<int32_t *>(charBytes + 604);
+  uint32_t *skinMesh = sub_628040(sceneNode, 1919246692);
+  sub_520270(a1 + 496, static_cast<int>(reinterpret_cast<uintptr_t>(skinMesh)), a1);
+
+  static const char *const kSkeletonBoneNames[7] = {
+      "Bip01-node",
+      "Bip01_Neck-node",
+      "shadow-node",
+      "Bip01_Head-node",
+      "Bip01_Spine-node",
+      "Bip01_Spine1-node",
+      "Bip01_Pelvis-node",
+  };
+  for (int i = 0; i < 7; ++i)
   {
-    v18 = *(void (**)(void *, uint32_t **))(*(uint32_t *)v19 + 104);
-    v8 = (uint32_t *)sub_520290(a1 + 532);
-    v34 = v8;
-    if ( v8 != nullptr )
-      __sync_add_and_fetch((uint32_t *)((char *)v8 + *(uint32_t *)(*v8 - 16) + 4), 1u);
-    v18(v19, &v34);
-    sub_5EDFE0(&v34);
-    v9 = (int *)sub_520290(a1 + 532);
-    v10 = *v9;
-    v38[0] = 0;
-    v38[1] = 0;
-    v38[2] = 1084227584;
-    (*(void (**)(int *, uint32_t *))(v10 + 184))(v9, v38);
-    v11 = (int *)sub_520290(a1 + 532);
-    v12 = *v11;
-    v39[0] = 1065353216;
-    v39[1] = 1065353216;
-    v39[2] = 1065353216;
-    (*(void (**)(int *, uint32_t *))(v12 + 168))(v11, v39);
+    uint32_t *rootRef = sceneNode;
+    CharPhysAddRefAtVtableOffset(rootRef, -16);
+    uint32_t *boneNode = nullptr;
+    sub_520B60(reinterpret_cast<uint32_t *>(&boneNode),
+               reinterpret_cast<const char **>(static_cast<void *>(&rootRef)),
+               static_cast<int>(reinterpret_cast<uintptr_t>(kSkeletonBoneNames[i])));
+    sub_520270(a1 + 508 + 12 * i, static_cast<int>(reinterpret_cast<uintptr_t>(boneNode)), a1);
+    sub_5EDFE0(&boneNode);
+    sub_5EDFE0(&rootRef);
   }
-  v13 = sub_520290(a1 + 532);
-  sub_873680(&v35, (int)(uintptr_t)v13);
-  if ( v35 != 0 )
-    G4_VCALL<void>(v35, 12);
-  *(uint32_t *)(a1 + 600) = a1 + 3016;
-  *(uint32_t *)(a1 + 596) = a1 + 2944;
-  sub_97BFB0((uint32_t *)(a1 + 3016), reinterpret_cast<void *>(&g4r_9fe180), reinterpret_cast<void *>(static_cast<uintptr_t>(a1)));
-  return sub_5EDFE0((uint32_t **)&v19);
+
+  if (sub_520290(charBytes + 532) != nullptr)
+  {
+    auto *shadowNode = reinterpret_cast<uint32_t *>(sub_520290(charBytes + 532));
+    CharPhysAddRefAtVtableOffset(shadowNode, -16);
+    G4_VCALL<void>(sceneNode, 104, &shadowNode);
+    sub_5EDFE0(&shadowNode);
+
+    void *shadowPosNode = sub_520290(charBytes + 532);
+    float shadowPos[3] = { 0.0f, 0.0f, 5.0f };
+    G4_VCALL<void>(shadowPosNode, 184, shadowPos);
+
+    void *shadowScaleNode = sub_520290(charBytes + 532);
+    float shadowScale[3] = { 1.0f, 1.0f, 1.0f };
+    G4_VCALL<void>(shadowScaleNode, 168, shadowScale);
+  }
+
+  uint8_t *shadowMesh = sub_520290(charBytes + 532);
+  int shadowHelper = 0;
+  sub_873680(&shadowHelper, static_cast<int>(reinterpret_cast<uintptr_t>(shadowMesh)));
+  if (shadowHelper != 0)
+    G4_VCALL<void>(reinterpret_cast<void *>(static_cast<uintptr_t>(shadowHelper)), 12);
+
+  *reinterpret_cast<uint32_t *>(charBytes + 600) = static_cast<uint32_t>(a1 + 3016);
+  *reinterpret_cast<uint32_t *>(charBytes + 596) = static_cast<uint32_t>(a1 + 2944);
+  sub_97BFB0(reinterpret_cast<uint32_t *>(charBytes + 3016),
+             reinterpret_cast<void *>(&CharPhysAnimEventCallbackThunk),
+             reinterpret_cast<void *>(static_cast<uintptr_t>(a1)));
+  return sub_5EDFE0(&sceneNode);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_994260  (binary VA: 0x994260)
-// Original: sub_994260
-// ----------------------------------------------------------------------------
+// Binary VA: 0x994260
+// Character::grabSceneNode: enables shadow casting, caches skeleton bones, and hides *_lod child nodes.
 int sub_994260(const void *a1_ptr, uint8_t a2)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int v2;
-  glitch::scene::ISceneNode::Self *v3;
-  glitch::scene::ISceneNode::Self *v4;
-  uint32_t **Children;
-  uint32_t *v6;
-  uint32_t *i;
-  uint32_t *v8;
-  const char *haystack;
-  int v11;
-  char v12[29];
-
-  v11 = sub_C15FD0(a1);
-  if ( v11 != 0 )
+  (void)a2;
+  const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(a1_ptr));
+  const int loaded = sub_C15FD0(selfAddr);
+  if (loaded != 0)
   {
-    v2 = *(uint32_t *)a1;
-    v12[0] = 1;
-    v3 = (glitch::scene::ISceneNode::Self *)(*(int (**)(int))(v2 + 168))(a1);
-    glitch::scene::SSetAsShadowCasterTraversal::traverse((glitch::scene::SSetAsShadowCasterTraversal::Self *)v12, v3);
-    sub_993B70(a1);
-    v4 = (glitch::scene::ISceneNode::Self *)G4_VCALL<int>(a1, 168);
-    if ( v4 != nullptr )
+    char shadowTraversal[29];
+    shadowTraversal[0] = 1;
+    auto *rootNode = G4_VCALL<glitch::scene::ISceneNode::Self *>(const_cast<void *>(a1_ptr), 168);
+    glitch::scene::SSetAsShadowCasterTraversal::traverse(
+        reinterpret_cast<glitch::scene::SSetAsShadowCasterTraversal::Self *>(shadowTraversal),
+        rootNode);
+    sub_993B70(selfAddr);
+
+    auto *sceneNode = G4_VCALL<glitch::scene::ISceneNode::Self *>(const_cast<void *>(a1_ptr), 168);
+    if (sceneNode != nullptr)
     {
-      Children = (uint32_t **)glitch::scene::ISceneNode::getChildren(v4);
-      v6 = *Children;
-      for ( i = (uint32_t *)(Children); v6 != i; v6 = (uint32_t *)*v6 )
+      auto **childrenHead = reinterpret_cast<uint32_t **>(glitch::scene::ISceneNode::getChildren(sceneNode));
+      auto *sentinel = reinterpret_cast<uint32_t *>(childrenHead);
+      for (uint32_t *it = *childrenHead; it != sentinel; it = reinterpret_cast<uint32_t *>(*it))
       {
-        v8 = v6 - 1;
-        if ( v6 == nullptr )
-          v8 = nullptr;
-        haystack = (const char *)G4_VCALL<int>(v8, 96);
-        if ( strstr(haystack, "_lod") != nullptr )
-          G4_VCALL<void>(v8, 76, 0);
+        uint32_t *childNode = (it != nullptr) ? (it - 1) : nullptr;
+        const char *childName = G4_VCALL<const char *>(childNode, 96);
+        if (std::strstr(childName, "_lod") != nullptr)
+          G4_VCALL<void>(childNode, 76, 0);
       }
     }
   }
-  return v11;
+  return loaded;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9954F0  (binary VA: 0x9954f0)
-// Original: sub_9954F0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x9954f0
+// Looks up a scene node by UID in primary (+92) or fallback (+60) hierarchy (SysV sret 4-byte intrusive_ptr).
 uint32_t * sub_9954F0(uint32_t *a1, int a2, int a3)
 {
-  uint32_t *v3;
-  const char *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  uint32_t *v9;
-  uint32_t *v10;
-  bool v11;
-  int v12;
-  uint32_t *v13;
-  uint32_t *v14[4];
-  uint32_t *v15[4];
-  uint32_t *v16;
-  uint32_t *v17[7];
+  if (a3 == 0)
+  {
+    *a1 = 0u;
+    return a1;
+  }
 
-  v17[6] = (uint32_t *)(&a1);
-  v3 = a1;
-  v12 = a2;
-  if ( a3 == 0 )
-  {
-    *a1 = 0;
-    return v3;
-  }
-  v4 = *(const char **)(a2 + 92);
-  v13 = nullptr;
-  if ( v4 != nullptr )
-  {
-    glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)v14, v4, a3); // (sret, node, uid)
-    v16 = v14[0];
-    if ( v14[0] != nullptr )
-    {
-      __sync_add_and_fetch((uint32_t *)((char *)v14[0] + *(uint32_t *)(*v14[0] - 16) + 4), 1u);
-      v5 = v16;
-      v6 = v13;
-    }
-    else
-    {
-      v6 = v13;
-      v5 = nullptr;
-    }
-  }
-  else
-  {
-    v14[0] = nullptr;
-    v6 = nullptr;
-    v5 = nullptr;
-  }
-  v16 = v6;
-  v13 = v5;
-  sub_5EDFE0(&v16);
-  sub_5EDFE0(v14);
-  v7 = v13;
-  if ( v13 != nullptr )
-  {
-    *v3 = (uint32_t)(uintptr_t)(v13);
-  }
-  else
-  {
-    v9 = *(uint32_t **)(v12 + 60);
-    if ( v9 != nullptr )
-    {
-      glitch::scene::ISceneNode::getSceneNodeFromUID((glitch::scene::ISceneNode::Self *)v15, *(const char **)(v12 + 60), a3); // (sret, node, uid)
-      v9 = v15[0];
-      v17[0] = v15[0];
-      if ( v15[0] != nullptr )
-      {
-        __sync_add_and_fetch((uint32_t *)((char *)v15[0] + *(uint32_t *)(*v15[0] - 16) + 4), 1u);
-        v9 = v17[0];
-      }
-      v10 = v13;
-    }
-    else
-    {
-      v15[0] = nullptr;
-      v10 = nullptr;
-    }
-    v17[0] = v10;
-    v13 = v9;
-    sub_5EDFE0(v17);
-    sub_5EDFE0(v15);
-    v7 = v13;
-    v11 = v13 == nullptr;
-    *v3 = (uint32_t)(uintptr_t)(v13);
-    if ( v11 )
-      goto LABEL_8;
-  }
-  __sync_add_and_fetch((uint32_t *)((char *)v7 + *(uint32_t *)(*v7 - 16) + 4), 1u);
-LABEL_8:
-  sub_5EDFE0(&v13);
-  return v3;
+  auto lookupFrom = [a3](const char *rootNodePtr) -> uint32_t * {
+    uint32_t *tmp = nullptr;
+    if (rootNodePtr != nullptr)
+      glitch::scene::ISceneNode::getSceneNodeFromUID(reinterpret_cast<glitch::scene::ISceneNode::Self *>(&tmp), rootNodePtr, a3);
+    return tmp;
+  };
+
+  const auto *baseBytes = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(a2));
+  uint32_t *found = lookupFrom(*reinterpret_cast<const char *const *>(baseBytes + 92));
+  if (found == nullptr)
+    found = lookupFrom(*reinterpret_cast<const char *const *>(baseBytes + 60));
+
+  *a1 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(found));
+  if (found != nullptr)
+    CharPhysAddRefAtVtableOffset(found, -16);
+  sub_5EDFE0(&found);
+  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -12044,6 +12371,142 @@ LABEL_8:
 // ----------------------------------------------------------------------------
 uint32_t * sub_995690(uint32_t *a1)
 {
-  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_995690)((uint32_t)(uintptr_t)a1);
+  return ActivateCharacterRagdoll(a1);
 }
+
+// ============================================================================
+// Stage 1 Wave 3D-2 Mandatory ABI Bridge Exports (20 symbols)
+// ============================================================================
+extern "C" {
+
+// Binary VA: 0x968930
+uint32_t g4w3d2_968930(int32_t g4p_a1, int32_t g4p_a2, void ***g4p_a3, void **g4p_a4)
+{
+  return CollectBehaviorGraphPaths(static_cast<uintptr_t>(static_cast<uint32_t>(g4p_a1)),
+                                   static_cast<uintptr_t>(static_cast<uint32_t>(g4p_a2)),
+                                   reinterpret_cast<CharPhysPtrVecList *>(g4p_a3),
+                                   reinterpret_cast<CharPhysPtrVec *>(g4p_a4));
+}
+
+// Binary VA: 0x96d3d0
+int32_t g4w3d2_96d3d0(int32_t g4p_a1, int32_t g4p_edx, int32_t g4p_a2)
+{
+  return RandomizeCharacterAnimOverrides(reinterpret_cast<Character *>(static_cast<uintptr_t>(g4p_a1)),
+                                         static_cast<uint8_t>(g4p_edx) != 0,
+                                         static_cast<uint8_t>(g4p_a2) != 0);
+}
+
+// Binary VA: 0x979160
+void g4w3d2_979160(int32_t g4p_a1, int32_t g4p_a2)
+{
+  HandleEnterCarHudInteraction(reinterpret_cast<void *>(static_cast<uintptr_t>(g4p_a1)),
+                               reinterpret_cast<const void *>(static_cast<uintptr_t>(g4p_a2)));
+}
+
+// Binary VA: 0x979ba0
+int32_t g4w3d2_979ba0(int32_t g4p_a1)
+{
+  return InitQuadBatchRendererBuffers(reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(g4p_a1)));
+}
+
+// Binary VA: 0x97c540
+int32_t g4w3d2_97c540(uint32_t *g4p_a1, int32_t g4p_dl, uint32_t *g4p_a2, uint8_t g4p_a3)
+{
+  return TriggerAnimBlenderSnapshotBlend(g4p_a1, static_cast<uint8_t>(g4p_dl), g4p_a2, g4p_a3);
+}
+
+// Binary VA: 0x97c840
+int32_t g4w3d2_97c840(uint32_t *g4p_eax0, int32_t g4p_dl, uint32_t *g4p_a1, uint8_t g4p_a2)
+{
+  return TriggerAnimBlenderSnapshotBlend(g4p_eax0, static_cast<uint8_t>(g4p_dl), g4p_a1, g4p_a2);
+}
+
+// Binary VA: 0x97c9f0
+double g4w3d2_97c9f0(int32_t g4p_a1, int32_t g4p_a2)
+{
+  return GetAnimBlenderSlotProgress(reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(g4p_a1)), g4p_a2);
+}
+
+// Binary VA: 0x97d5f0
+int32_t g4w3d2_97d5f0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3)
+{
+  return SyncAnimBlenderSlotElapsedTime(reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(g4p_a1)), g4p_a2, g4p_a3);
+}
+
+// Binary VA: 0x97d8b0
+int32_t g4w3d2_97d8b0(uint32_t *g4p_a1, int32_t g4p_a2)
+{
+  return UpdateAnimBlenderWeights(g4p_a1, g4p_a2);
+}
+
+// Binary VA: 0x97fec0
+int32_t g4w3d2_97fec0(int32_t g4p_a1, float *g4p_a2)
+{
+  return AddRagdollLinearVelocity(reinterpret_cast<Character *>(static_cast<uintptr_t>(g4p_a1)), g4p_a2);
+}
+
+// Binary VA: 0x97ff70
+float *g4w3d2_97ff70(int32_t g4p_a1, float *g4p_a2)
+{
+  return AddRagdollAngularVelocity(reinterpret_cast<Character *>(static_cast<uintptr_t>(g4p_a1)), g4p_a2);
+}
+
+// Binary VA: 0x981ac0
+void g4w3d2_981ac0(int32_t g4p_a1, int32_t g4p_a2)
+{
+  SetCharacterLeanParamIfEligible(reinterpret_cast<Character *>(static_cast<uintptr_t>(g4p_a1)), g4p_a2);
+}
+
+// Binary VA: 0x983a50
+uint8_t g4w3d2_983a50(int32_t g4p_a1, int32_t g4p_a2)
+{
+  return IsTargetWithinWeaponRange(reinterpret_cast<Character *>(static_cast<uintptr_t>(g4p_a1)),
+                                   reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(g4p_a2)));
+}
+
+// Binary VA: 0x9879b0
+int32_t g4w3d2_9879b0(int64_t g4p_a1)
+{
+  const uint32_t selfAddr = static_cast<uint32_t>(static_cast<uint64_t>(g4p_a1));
+  const uint8_t flag = static_cast<uint8_t>(static_cast<uint64_t>(g4p_a1) >> 32);
+  return SetCharacterStateFlagB30WithTimestamp(reinterpret_cast<Character *>(static_cast<uintptr_t>(selfAddr)), flag);
+}
+
+// Binary VA: 0x989da0
+int32_t g4w3d2_989da0(int32_t g4p_a1, int32_t g4p_a2)
+{
+  return AdvanceLookAtAlongViewDir(reinterpret_cast<void *>(static_cast<uintptr_t>(g4p_a1)), g4p_a2);
+}
+
+// Binary VA: 0x98c400
+void g4w3d2_98c400(int32_t g4p_a1)
+{
+  UpdateCharacterUpperBodyAimAndHeadLook(reinterpret_cast<Character *>(static_cast<uintptr_t>(g4p_a1)));
+}
+
+// Binary VA: 0x98cba0
+uint16_t *g4w3d2_98cba0(float *g4p_arg0)
+{
+  return DebugDrawCharacterDetectionCone(g4p_arg0);
+}
+
+// Binary VA: 0x992a00
+uint32_t *g4w3d2_992a00(uint32_t *g4p_arg0, int32_t g4p_a2)
+{
+  return DetachCharacterSceneNodeToWorld(g4p_arg0, static_cast<char>(g4p_a2) != 0);
+}
+
+// Binary VA: 0x993170
+uint32_t *g4w3d2_993170(uint32_t *g4p_a1, uint32_t *g4p_a2, char g4p_a3, char g4p_a4)
+{
+  return AttachCharacterSceneNodeToParent(g4p_a1, g4p_a2, g4p_a3 != 0, g4p_a4 != 0);
+}
+
+// Binary VA: 0x995690
+uint32_t *g4w3d2_995690(uint32_t *g4p_arg0)
+{
+  return ActivateCharacterRagdoll(g4p_arg0);
+}
+
+} // extern "C"
 

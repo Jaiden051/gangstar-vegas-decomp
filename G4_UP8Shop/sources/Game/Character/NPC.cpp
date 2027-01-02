@@ -8,7 +8,7 @@
 #include <cstring>
 
 extern "C" {
-uint32_t *g4r_9e54b0(void *g4p_a1);
+uint32_t *g4w3d2_9e54b0(void *g4p_a1);
 }
 
 namespace {
@@ -106,7 +106,7 @@ void NPC::PostLoadProperties()
 // [2..3] Binary VA: 0x8df810 (D1) / 0x8e1130 (D0), -12 thunks (0x8df800 / 0x8e1120)
 NPC::~NPC()
 {
-    g4r_9e54b0(this);
+    g4w3d2_9e54b0(this);
     m_npcFlags = 0;
     vox::EmitterHandle::Destroy(reinterpret_cast<vox::EmitterHandle::Self *>(&m_npcVoiceEmitter));
     g4_std::string::Destroy(&m_initialBehavior);
