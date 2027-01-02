@@ -17,6 +17,8 @@ The current phase is **Phase 4 (Clean C++)**: Phases 1–3 are complete (the ARM
 2. **Type recovery** *(done)*: `3,103 / 3,103` user polymorphic C++ classes recovered with real fields and native `_ZTV*` vtables.
 3. **Remove the x86 data images** *(done)*: `.incbin` `.rodata`/RW blobs, `GlobalSymbols.cpp`, `VtableRegistry.cpp`, `RelocatedDataInit.cpp`, `recovered_thunks.c`, and all startup VA relocations are retired (`0` runtime relocations).
 4. **Clean C++** *(current)*: zero-filling argument shims are cleared (`0 / 1,411`); actively cleaning remaining `_g4_sf[]` frames, `G4_PTR32` narrowing markers, legacy headers / same-arity `g4_arg_cast` wrappers, and raw offsets / `v1`-style names in gameplay code.
+5. **Stage 1: Make it readable** *(planned, on `main`, v1.8.2f)*: define `docs/STYLE.md` and `docs/names.csv`, replace `sub_`/`v1`/`a1`/`dword_` with evidence-backed names, turn `Self*` helpers into real member functions, replace raw offsets/magic numbers/gotos and safe inlined STL, split giant `TUxx` files by system and move `sources/Recovered/` into proper C++, verify with a 20-function blind-reader check and full gameplay phone pass, and tag `v1.8.2f-readable`.
+6. **Stage 2: Upgrade to 2.8.0j** *(planned, on branch `2.8.0j` from `v1.8.2f-readable` — never merged into `main`)*: map all v2.8.0j x86 functions (`same`/`changed`/`new`/`removed`, using v2.1.0q as a stepping stone when needed), document layout/system diffs in `docs/UPGRADE_2.8.0j.md`, and upgrade engine, data layouts, gameplay, UI, JNI, and v2.8.0j shaders until the game boots, plays, and saves cleanly with real 2.8.0j data.
 
 Phase 4 happens on ARM32, one subsystem at a time, with the device build (testing the changed gameplay/audio/menu/save paths) as the regression test. Don't start the 64-bit port itself yet; do leave code cleaner and free of 32-bit layout assumptions (see Portability below).
 
@@ -25,14 +27,23 @@ Phase 4 happens on ARM32, one subsystem at a time, with the device build (testin
 - **No proprietary assets in git.** No APKs, OBBs, `.so`/`.dex` from the game, extracted
   `.bin` data blobs, textures, audio or SWFs. `.gitignore` already blocks most of them,
   so check `git status` before committing.
-  The one exception is the v1.8.2f shaders in `G4_UP8Shop/sources/Shaders/1.8.2f/`, which are
-  committed on purpose. Don't remove them, and don't add other versions.
+  The one exception on `main` is the v1.8.2f shaders in `G4_UP8Shop/sources/Shaders/1.8.2f/`,
+  which are committed on purpose. Don't remove them, and don't add other versions on `main`.
+  (The `2.8.0j` branch will update `.gitignore` and this section on that branch to also allow
+  v2.8.0j shaders in `G4_UP8Shop/sources/Shaders/2.8.0j/`.)
 - **No debug probes in commits.** Temporary `__android_log_print(... "G4_...")` lines are
   fine while debugging on device, but stage only your real fixes (`git add <file>` or
   `git add -p`), never `git add -A`.
 - **The x86 build is ground truth.** Before changing a function's behaviour, compare it
-  with the x86 `libGangstar4.so` in IDA (`build_work/lib/x86/libGangstar4.so.i64`), using its
-  disassembly and not only Hex-Rays. Every function header names its x86 address:
+  with the branch's ground-truth x86 `libGangstar4.so` using its disassembly and not only
+  Hex-Rays:
+  - On `main` (v1.8.2f): v1.8.2f x86 `libGangstar4.so` (`build_work/lib/x86/libGangstar4.so` /
+    IDA database `build_work/lib/x86/libGangstar4.so.i64`).
+  - On branch `2.8.0j` (v2.8.0j): v2.8.0j x86 `libGangstar4.so`
+    (`build_work/lib/x86_2.8.0j/libGangstar4.so` / its own IDA database in `build_work/`),
+    keeping the v1.8.2f database alongside it for comparison and always stating which version
+    an address belongs to.
+  Every function header names its x86 address:
   `// Function: name  (binary VA: 0x...)`.
 - Do not hand-edit generated tables (`VtableRegistry.cpp`, `GlobalSymbols.cpp`,
   `RelocatedDataInit.cpp`, `DecompForwardDecls.h`) in bulk. Make targeted edits only, such as
