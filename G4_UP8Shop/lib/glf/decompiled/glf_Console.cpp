@@ -141,19 +141,11 @@ void glf::Console::PrintRaw(glf::Console::Self *self, ...)
 // ----------------------------------------------------------------------------
 int glf::Console::PrintTimestamp()
 {
-  typedef int _g4_t_v1[9];
-  typedef char _g4_t_s[268];
-  enum : size_t {
-    _g4_s0 = 384u,
-    _g4_s1 = (12u + sizeof(_g4_t_v1)) > _g4_s0 ? (12u + sizeof(_g4_t_v1)) : _g4_s0,
-    _g4_s2 = (48u + sizeof(_g4_t_s)) > _g4_s1 ? (48u + sizeof(_g4_t_s)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 12u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 48u);
+  int cal[9];
+  char s[260];
 
-  glf::GetCalendar(v1);
-  sprintf(s, "[%02d/%02d/%02d@%02d:%02d:%02d] ", v1[0] % 10, v1[6], v1[7], v1[2], v1[3], v1[4]);
+  glf::GetCalendar(cal);
+  sprintf(s, "[%02d/%02d/%02d@%02d:%02d:%02d] ", cal[0] % 10, cal[6], cal[7], cal[2], cal[3], cal[4]);
   return glf::MyPrint((glf::Self *)s);
 }
 
@@ -170,22 +162,8 @@ int glf::Console::EvalPrint(glf::Console::Self *self)
   char *v7;
   char *v8;
   char *v9;
-  typedef char *_g4_t_v10;
-  typedef char *_g4_t_v11;
-  typedef char _g4_t_haystack[32];
-  typedef uint8_t _g4_t_v13[284];
-  enum : size_t {
-    _g4_s0 = 400u,
-    _g4_s1 = (12u + sizeof(_g4_t_v10)) > _g4_s0 ? (12u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v11)) > _g4_s1 ? (12u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_haystack)) > _g4_s2 ? (16u + sizeof(_g4_t_haystack)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v13)) > _g4_s3 ? (48u + sizeof(_g4_t_v13)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_haystack &haystack = *reinterpret_cast<_g4_t_haystack *>(_g4_sf + 16u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 48u);
+  char haystack[33] = {};
+  uint8_t outBuf[256];
 
   v1 = 0;
   v2 = 0;
@@ -207,14 +185,14 @@ LABEL_2:
         }
         else if ( v3 > 0xFE )
         {
-          v13[v3] = 0;
+          outBuf[v3] = 0;
           v3 = 0;
-          glf::MyPrint((glf::Self *)v13);
+          glf::MyPrint((glf::Self *)outBuf);
           v1 = 0;
         }
         else
         {
-          v13[v3++] = v5;
+          outBuf[v3++] = v5;
         }
         goto LABEL_2;
       }
@@ -231,10 +209,9 @@ LABEL_2:
     v7 = strstr(haystack, glf::gInstructions);
     if ( v7 == haystack )
     {
-      v13[v3] = 0;
-      v10 = v7;
-      glf::MyPrint((glf::Self *)v13);
-      if ( glf::GetColor((glf::Self *)&v10[(*(const int *)&unk_20C1CA4)], v2 - (*(const int *)&unk_20C1CA4)) == 16 )
+      outBuf[v3] = 0;
+      glf::MyPrint((glf::Self *)outBuf);
+      if ( glf::GetColor((glf::Self *)&v7[(*(const int *)&unk_20C1CA4)], v2 - (*(const int *)&unk_20C1CA4)) == 16 )
         glf::GetConsoleColor();
       v2 = 0;
       glf::Console::PushColor();
@@ -246,11 +223,10 @@ LABEL_2:
       v8 = strstr(haystack, off_20C1CA8);
       if ( v8 == haystack )
       {
-        v13[v3] = 0;
-        v11 = v8;
-        glf::MyPrint((glf::Self *)v13);
+        outBuf[v3] = 0;
+        glf::MyPrint((glf::Self *)outBuf);
         v3 = 0;
-        glf::GetColor((glf::Self *)&v11[(*(const int *)&unk_20C1CAC)], v2 - (*(const int *)&unk_20C1CAC));
+        glf::GetColor((glf::Self *)&v8[(*(const int *)&unk_20C1CAC)], v2 - (*(const int *)&unk_20C1CAC));
         v2 = 0;
         glf::Console::SetColor();
         v1 = 0;
@@ -258,10 +234,10 @@ LABEL_2:
       else
       {
         v9 = strstr(haystack, (const char *)off_20C1CB0);
-        v13[v3] = 0;
+        outBuf[v3] = 0;
         if ( v9 == haystack )
         {
-          glf::MyPrint((glf::Self *)v13);
+          glf::MyPrint((glf::Self *)outBuf);
           v2 = 0;
           v3 = 0;
           glf::Console::PopColor();
@@ -269,7 +245,7 @@ LABEL_2:
         }
         else
         {
-          glf::MyPrint((glf::Self *)v13);
+          glf::MyPrint((glf::Self *)outBuf);
           v2 = 0;
           v1 = 0;
           v3 = 0;
@@ -278,8 +254,8 @@ LABEL_2:
     }
   }
 LABEL_7:
-  v13[v3] = 0;
-  return glf::MyPrint((glf::Self *)v13);
+  outBuf[v3] = 0;
+  return glf::MyPrint((glf::Self *)outBuf);
 }
 
 // ----------------------------------------------------------------------------

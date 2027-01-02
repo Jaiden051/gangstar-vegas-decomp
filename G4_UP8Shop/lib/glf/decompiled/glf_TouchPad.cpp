@@ -162,82 +162,46 @@ char * glf::TouchPad::GetTouchByUniqueID(glf::TouchPad::Self *self, unsigned int
 // ----------------------------------------------------------------------------
 int glf::TouchPad::RaiseTouchEvent(int a1, int a2, int a3, uint16_t a4, unsigned int a5, float a6, float a7, char a8)
 {
-  int v8;
-  int v9;
   int EventMgr;
   glf::App::Self *Instance;
-  typedef float _g4_t_v13;
-  typedef float _g4_t_v14;
-  typedef unsigned int _g4_t_v15;
-  typedef char _g4_t_v16;
-  typedef uint32_t _g4_t_v17[3];
-  typedef float _g4_t_v18[2];
-  typedef uint16_t _g4_t_v19[2];
-  typedef int _g4_t_v20;
-  typedef int64_t _g4_t_Milliseconds;
-  typedef int _g4_t_v22;
-  typedef uint64_t _g4_t_v23 __attribute__((aligned(1)));
-  typedef int _g4_t_v24;
-  typedef int *_g4_t_v25;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (12u + sizeof(_g4_t_v13)) > _g4_s0 ? (12u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v14)) > _g4_s1 ? (16u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v15)) > _g4_s2 ? (20u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v16)) > _g4_s3 ? (24u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v17)) > _g4_s4 ? (28u + sizeof(_g4_t_v17)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v18)) > _g4_s5 ? (40u + sizeof(_g4_t_v18)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v19)) > _g4_s6 ? (48u + sizeof(_g4_t_v19)) : _g4_s6,
-    _g4_s8 = (52u + sizeof(_g4_t_v20)) > _g4_s7 ? (52u + sizeof(_g4_t_v20)) : _g4_s7,
-    _g4_s9 = (56u + sizeof(_g4_t_Milliseconds)) > _g4_s8 ? (56u + sizeof(_g4_t_Milliseconds)) : _g4_s8,
-    _g4_s10 = (64u + sizeof(_g4_t_v22)) > _g4_s9 ? (64u + sizeof(_g4_t_v22)) : _g4_s9,
-    _g4_s11 = (68u + sizeof(_g4_t_v23)) > _g4_s10 ? (68u + sizeof(_g4_t_v23)) : _g4_s10,
-    _g4_s12 = (76u + sizeof(_g4_t_v24)) > _g4_s11 ? (76u + sizeof(_g4_t_v24)) : _g4_s11,
-    _g4_s13 = (88u + sizeof(_g4_t_v25)) > _g4_s12 ? (88u + sizeof(_g4_t_v25)) : _g4_s12
+  struct TouchEvent {
+    uint16_t type;
+    uint16_t flags;
+    int device;
+    int64_t timestamp;
+    int padIndex;
+    uint32_t touchIdLo;
+    uint32_t touchIdHi;
+    int16_t posX;
+    int16_t posY;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s13];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 16u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 20u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 24u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 28u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 40u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 48u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 52u);
-  _g4_t_Milliseconds &Milliseconds = *reinterpret_cast<_g4_t_Milliseconds *>(_g4_sf + 56u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 64u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 68u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 76u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 88u);
+  static_assert(sizeof(TouchEvent) == 32, "TouchEvent layout mismatch");
+  TouchEvent evt;
 
-  v25 = &a1;
-  v8 = a2;
-  v9 = a3;
-  v19[0] = a4;
-  v14 = a6;
-  v15 = a5;
-  v13 = a7;
-  v16 = a8;
-  v19[1] = 0;
-  Milliseconds = glf::GetMilliseconds();
-  v20 = v8;
-  v22 = v9;
-  v23 =g4_m128_lane<uint64_t>(_mm_cvtsi32_si128(v15), 0);
-  if ( (v16 & 1) != 0 )
+  (void)a1;
+  evt.type = a4;
+  evt.flags = 0;
+  evt.timestamp = glf::GetMilliseconds();
+  evt.device = a2;
+  evt.padIndex = a3;
+  evt.touchIdLo = a5;
+  evt.touchIdHi = 0;
+  if ( (a8 & 1) != 0 )
   {
-    v18[0] = v14;
-    v18[1] = v13;
+    float devPos[2] = { a6, a7 };
+    uint16_t screenPos[2];
     Instance = (glf::App::Self *)glf::App::GetInstance();
-    glf::App::ConvertPosDeviceToScreen(v17, Instance, v18, (v16 & 2) == 0);
-    v24 = v17[0];
+    glf::App::ConvertPosDeviceToScreen(screenPos, Instance, devPos, (a8 & 2) == 0);
+    evt.posX = (int16_t)screenPos[0];
+    evt.posY = (int16_t)screenPos[1];
   }
   else
   {
-    LOWORD(v24) = (int)v14;
-    HIWORD(v24) = (int)v13;
+    evt.posX = (int16_t)(int)a6;
+    evt.posY = (int16_t)(int)a7;
   }
   EventMgr = glf::GetEventMgr();
-  return glf::EventManager::PostEvent(EventMgr, v19);
+  return glf::EventManager::PostEvent(EventMgr, &evt.type);
 }
 
 // ----------------------------------------------------------------------------

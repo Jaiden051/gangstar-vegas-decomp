@@ -352,19 +352,12 @@ int glf::ThreadMgr::DeInit(glf::ThreadMgr::Self *self)
 glf::Thread::Self * glf::ThreadMgr::AddMirrorThreads(glf::ThreadMgr::Self *self, glf::Thread::Self *a2)
 {
   pthread_t v2;
-  void *v3;
+  uint32_t *nameRep;
   int v4;
   int v5;
-  typedef uint16_t _g4_t_v8[3];
-  typedef char _g4_t_s[76];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (10u + sizeof(_g4_t_v8)) > _g4_s0 ? (10u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_s)) > _g4_s1 ? (16u + sizeof(_g4_t_s)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 10u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 16u);
+  uint8_t allocTmp = 0;
+  uint32_t *nameStr = nullptr;
+  char s[76];
 
   v2 = pthread_self();
   if ( v2 == *((uint32_t *)self + 1) )
@@ -378,13 +371,13 @@ glf::Thread::Self * glf::ThreadMgr::AddMirrorThreads(glf::ThreadMgr::Self *self,
     *((uint32_t *)self + 2) = 1;
   }
   sprintf(s, "[glf] mirror thread %d", *((uint32_t *)self + 78));
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v8[1]), s, (int)(uintptr_t)(v8));
-  glf::Thread::SetName((int)(uintptr_t)(a2), &v8[1]);
-  v3 = (void *)(*(uint32_t *)&v8[1] - 12);
-  if ( (uint32_t *)(*(uint32_t *)&v8[1] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(*(uint32_t *)&v8[1] - 4), 0xFFFFFFFF) <= 0 )
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&nameStr), s, (int)(uintptr_t)(&allocTmp));
+  glf::Thread::SetName((int)(uintptr_t)(a2), &nameStr);
+  nameRep = nameStr - 3;
+  if ( nameRep != dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(nameStr - 1), 0xFFFFFFFF) <= 0 )
   {
-    g4_std::string::Rep::M_destroy(v3);
+    g4_std::string::Rep::M_destroy(nameRep);
   }
   v4 = *((uint32_t *)self + 45);
   *((uint32_t *)self + v4 + 13) = (uint32_t)(uintptr_t)(a2);

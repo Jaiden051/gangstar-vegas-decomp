@@ -61,74 +61,42 @@ unsigned int glf::Mouse::ResetFrame(glf::Mouse::Self *self)
 // ----------------------------------------------------------------------------
 int glf::Mouse::RaiseMoveEvent(glf::Mouse::Self *self, float a2, float a3, char a4)
 {
-  char v4; // di
-  glf::Mouse::Self *v5;
   int EventMgr;
   glf::App::Self *Instance;
-  typedef float _g4_t_v9;
-  typedef float _g4_t_v10;
-  typedef uint32_t _g4_t_v11[3];
-  typedef float _g4_t_v12[2];
-  typedef uint16_t _g4_t_v13[2];
-  typedef glf::Mouse::Self *_g4_t_v14;
-  typedef int64_t _g4_t_Milliseconds;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef glf::Mouse::Self **_g4_t_v19;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v9)) > _g4_s0 ? (4u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v10)) > _g4_s1 ? (8u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v11)) > _g4_s2 ? (12u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v12)) > _g4_s3 ? (24u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v13)) > _g4_s4 ? (32u + sizeof(_g4_t_v13)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v14)) > _g4_s5 ? (36u + sizeof(_g4_t_v14)) : _g4_s5,
-    _g4_s7 = (40u + sizeof(_g4_t_Milliseconds)) > _g4_s6 ? (40u + sizeof(_g4_t_Milliseconds)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_v16)) > _g4_s7 ? (48u + sizeof(_g4_t_v16)) : _g4_s7,
-    _g4_s9 = (52u + sizeof(_g4_t_v17)) > _g4_s8 ? (52u + sizeof(_g4_t_v17)) : _g4_s8,
-    _g4_s10 = (56u + sizeof(_g4_t_v18)) > _g4_s9 ? (56u + sizeof(_g4_t_v18)) : _g4_s9,
-    _g4_s11 = (72u + sizeof(_g4_t_v19)) > _g4_s10 ? (72u + sizeof(_g4_t_v19)) : _g4_s10
+  struct MouseMoveEvent {
+    uint16_t type;
+    uint16_t flags;
+    glf::Mouse::Self *device;
+    int64_t timestamp;
+    int button;
+    int16_t posX;
+    int16_t posY;
+    int wheel;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 4u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 24u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 32u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 36u);
-  _g4_t_Milliseconds &Milliseconds = *reinterpret_cast<_g4_t_Milliseconds *>(_g4_sf + 40u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 48u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 52u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 56u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 72u);
+  MouseMoveEvent evt;
 
-  v19 = &self;
-  v4 = a4;
-  v10 = a2;
-  v5 = self;
-  v13[0] = 202;
-  v9 = a3;
-  v13[1] = 0;
-  Milliseconds = glf::GetMilliseconds();
-  v16 = -1;
-  v18 = 0;
-  v14 = v5;
-  if ( (v4 & 1) != 0 )
+  evt.type = 202;
+  evt.flags = 0;
+  evt.timestamp = glf::GetMilliseconds();
+  evt.button = -1;
+  evt.wheel = 0;
+  evt.device = self;
+  if ( (a4 & 1) != 0 )
   {
-    v12[0] = v10;
-    v12[1] = v9;
+    float devPos[2] = { a2, a3 };
+    uint16_t screenPos[2];
     Instance = (glf::App::Self *)glf::App::GetInstance();
-    glf::App::ConvertPosDeviceToScreen(v11, Instance, v12, (v4 & 2) == 0);
-    v17 = v11[0];
+    glf::App::ConvertPosDeviceToScreen(screenPos, Instance, devPos, (a4 & 2) == 0);
+    evt.posX = (int16_t)screenPos[0];
+    evt.posY = (int16_t)screenPos[1];
   }
   else
   {
-    LOWORD(v17) = (int)v10;
-    HIWORD(v17) = (int)v9;
+    evt.posX = (int16_t)(int)a2;
+    evt.posY = (int16_t)(int)a3;
   }
   EventMgr = glf::GetEventMgr();
-  return glf::EventManager::PostEvent(EventMgr, v13);
+  return glf::EventManager::PostEvent(EventMgr, &evt.type);
 }
 
 // ----------------------------------------------------------------------------

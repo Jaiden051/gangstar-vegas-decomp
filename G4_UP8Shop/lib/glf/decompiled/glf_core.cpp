@@ -463,25 +463,14 @@ void glf::AndroidSetPaths(glf::Self *self, char *a2, char *a3)
   glf::Fs::Self *v4;
   glf::Fs::Self *v5;
   glf::Fs::Self *v6;
-  typedef const glf::fs2::Path::Self *_g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef uint32_t _g4_t_v9[2];
-  typedef int _g4_t_v10[2];
-  typedef int _g4_t_v11[9];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (21u + sizeof(_g4_t_v8)) > _g4_s1 ? (21u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v9)) > _g4_s2 ? (24u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v10)) > _g4_s3 ? (32u + sizeof(_g4_t_v10)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v11)) > _g4_s4 ? (40u + sizeof(_g4_t_v11)) : _g4_s4
+  struct Fs2Path {
+    uint32_t str;
+    int flags;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 21u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 24u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 32u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 40u);
+  uint8_t allocTmp = 0;
+  Fs2Path dataPath;
+  Fs2Path homePath;
+  Fs2Path tempPath;
 
   Fs = (glf::Fs::Self *)glf::App::GetFs(glf::gApp);
   glf::Fs::SetDataDir(Fs, (const char *)self);
@@ -491,19 +480,19 @@ void glf::AndroidSetPaths(glf::Self *self, char *a2, char *a3)
   glf::Fs::SetTempDir(v5, a3);
   v6 = (glf::Fs::Self *)glf::App::GetFs(glf::gApp);
   glf::Fs::SetCachesDir(v6, a3);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v11), a3, (int)(uintptr_t)(&v8));
-  v11[1] = 0;
-  glf::fs2::Path::Init((glf::fs2::Path::Self *)v11);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v10), a2, (int)(uintptr_t)(&v8) + 1);
-  v10[1] = 0;
-  glf::fs2::Path::Init((glf::fs2::Path::Self *)v10);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v9), (char *)self, (int)(uintptr_t)(&v8) + 2);
-  v9[1] = 0;
-  glf::fs2::Path::Init((glf::fs2::Path::Self *)v9);
-  glf::fs2::android::SetPaths((glf::fs2::android::Self *)v9, (const glf::fs2::Path::Self *)v10, (const glf::fs2::Path::Self *)v11, v7);
-  glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v9);
-  glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v10);
-  glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v11);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&tempPath.str), a3, (int)(uintptr_t)(&allocTmp));
+  tempPath.flags = 0;
+  glf::fs2::Path::Init((glf::fs2::Path::Self *)&tempPath);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&homePath.str), a2, (int)(uintptr_t)(&allocTmp));
+  homePath.flags = 0;
+  glf::fs2::Path::Init((glf::fs2::Path::Self *)&homePath);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&dataPath.str), (char *)self, (int)(uintptr_t)(&allocTmp));
+  dataPath.flags = 0;
+  glf::fs2::Path::Init((glf::fs2::Path::Self *)&dataPath);
+  glf::fs2::android::SetPaths((glf::fs2::android::Self *)&dataPath, (const glf::fs2::Path::Self *)&homePath, (const glf::fs2::Path::Self *)&tempPath);
+  glf::fs2::Path::Destroy((glf::fs2::Path::Self *)&dataPath);
+  glf::fs2::Path::Destroy((glf::fs2::Path::Self *)&homePath);
+  glf::fs2::Path::Destroy((glf::fs2::Path::Self *)&tempPath);
 }
 
 // ----------------------------------------------------------------------------
@@ -987,97 +976,71 @@ int glf::WriteFully(char *a1, int a2, const void **a3)
   uint32_t *v16;
   int v17;
   int v18;
-  typedef glf::fs2::Self *_g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef uint8_t _g4_t_v27[8];
-  typedef uint32_t _g4_t_v28[2];
-  typedef uint32_t _g4_t_v29[2];
-  typedef uint8_t _g4_t_v30[8];
-  typedef uint32_t _g4_t_v31[2];
-  typedef uint32_t _g4_t_v32[8];
-  typedef uint32_t _g4_t_v33[67];
-  typedef uint32_t _g4_t_v34[38];
-  enum : size_t {
-    _g4_s0 = 608u,
-    _g4_s1 = (0u + sizeof(_g4_t_v19)) > _g4_s0 ? (0u + sizeof(_g4_t_v19)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v20)) > _g4_s1 ? (28u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v21)) > _g4_s2 ? (28u + sizeof(_g4_t_v21)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v22)) > _g4_s3 ? (28u + sizeof(_g4_t_v22)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v23)) > _g4_s4 ? (28u + sizeof(_g4_t_v23)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v24)) > _g4_s5 ? (28u + sizeof(_g4_t_v24)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v25)) > _g4_s6 ? (28u + sizeof(_g4_t_v25)) : _g4_s6,
-    _g4_s8 = (46u + sizeof(_g4_t_v26)) > _g4_s7 ? (46u + sizeof(_g4_t_v26)) : _g4_s7,
-    _g4_s9 = (48u + sizeof(_g4_t_v27)) > _g4_s8 ? (48u + sizeof(_g4_t_v27)) : _g4_s8,
-    _g4_s10 = (56u + sizeof(_g4_t_v28)) > _g4_s9 ? (56u + sizeof(_g4_t_v28)) : _g4_s9,
-    _g4_s11 = (64u + sizeof(_g4_t_v29)) > _g4_s10 ? (64u + sizeof(_g4_t_v29)) : _g4_s10,
-    _g4_s12 = (72u + sizeof(_g4_t_v30)) > _g4_s11 ? (72u + sizeof(_g4_t_v30)) : _g4_s11,
-    _g4_s13 = (80u + sizeof(_g4_t_v31)) > _g4_s12 ? (80u + sizeof(_g4_t_v31)) : _g4_s12,
-    _g4_s14 = (88u + sizeof(_g4_t_v32)) > _g4_s13 ? (88u + sizeof(_g4_t_v32)) : _g4_s13,
-    _g4_s15 = (120u + sizeof(_g4_t_v33)) > _g4_s14 ? (120u + sizeof(_g4_t_v33)) : _g4_s14,
-    _g4_s16 = (388u + sizeof(_g4_t_v34)) > _g4_s15 ? (388u + sizeof(_g4_t_v34)) : _g4_s15
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s16];
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 0u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 28u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 28u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 28u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 28u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 28u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 28u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 46u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 48u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 56u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 64u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 72u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 80u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 88u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 120u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 388u);
 
-  if ( (uint8_t)glf::fs2::IsInit(v19) == 0 )
+  if ( (uint8_t)glf::fs2::IsInit() == 0 )
   {
-    glf::FileStreamImpl::Construct((glf::IOStream::Self *)v31, (int)(uintptr_t)(a1), a2 | 0x1A);
-    v31[0] = ((uint32_t)(uintptr_t)&off_2048D28);
-    if ( (uint8_t)glf::Stream::IsOpened((glf::Stream::Self *)v31) != 0 )
+    uint32_t fsStream[13];
+    glf::FileStreamImpl::Construct((glf::IOStream::Self *)fsStream, (int)(uintptr_t)(a1), a2 | 0x1A);
+    fsStream[0] = ((uint32_t)(uintptr_t)&off_2048D28);
+    if ( (uint8_t)glf::Stream::IsOpened((glf::Stream::Self *)fsStream) != 0 )
     {
-      glf::FileStreamImpl::Write((glf::FileStreamImpl::Self *)v31, *a3, *((uint32_t *)*a3 - 3));
+      glf::FileStreamImpl::Write((glf::FileStreamImpl::Self *)fsStream, *a3, *((uint32_t *)*a3 - 3));
       v18 = *((uint32_t *)*a3 - 3);
-      v31[0] = ((uint32_t)(uintptr_t)&off_2048D28);
-      v21 = v18;
-      glf::FileStreamImpl::Destroy((glf::FileStreamImpl::Self *)v31);
-      return v21;
+      fsStream[0] = ((uint32_t)(uintptr_t)&off_2048D28);
+      glf::FileStreamImpl::Destroy((glf::FileStreamImpl::Self *)fsStream);
+      return v18;
     }
     else
     {
-      v31[0] = ((uint32_t)(uintptr_t)&off_2048D28);
-      glf::FileStreamImpl::Destroy((glf::FileStreamImpl::Self *)v31);
+      fsStream[0] = ((uint32_t)(uintptr_t)&off_2048D28);
+      glf::FileStreamImpl::Destroy((glf::FileStreamImpl::Self *)fsStream);
       return -1;
     }
   }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v29), a1, (int)(uintptr_t)(&v26));
-  v29[1] = 0;
-  glf::fs2::Path::Init((glf::fs2::Path::Self *)v29);
+
+  struct Fs2Path {
+    uint32_t str;
+    int flags;
+  };
+  struct GlfBasicFstream {
+    uint32_t istream_vptr;
+    uint32_t gcount;
+    uint32_t ostream_vptr;
+    uint32_t filebuf_vptr;
+    uint32_t streambuf_ptrs[6];
+    uint32_t sb_locale;
+    uint8_t fb_buf[256];
+    uint32_t fs_ptr;
+    uint32_t file_ptr;
+    uint32_t basic_ios_data[34];
+  };
+  static_assert(sizeof(GlfBasicFstream) == 444, "GlfBasicFstream size");
+
+  uint8_t allocTmp = 0;
+  Fs2Path relPath;
+  Fs2Path dirPath;
+  Fs2Path tmpPath;
+  Fs2Path fullPath;
+  GlfBasicFstream fstream;
+
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&relPath.str), a1, (int)(uintptr_t)(&allocTmp));
+  relPath.flags = 0;
+  glf::fs2::Path::Init((glf::fs2::Path::Self *)&relPath);
   Dir = (char *)glf::Fs::GetDir(glf::Fs::sFs, a2);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v28), Dir, (int)(uintptr_t)(&v26) + 1);
-  v28[1] = 0;
-  glf::fs2::Path::Init((glf::fs2::Path::Self *)v28);
-  glf::fs2::Path::Construct((glf::fs2::Path::Self *)v30, (const glf::fs2::Path::Self *)v28);
-  v4 = (const glf::fs2::Path::Self *)glf::fs2::Path::opDivAssign((glf::fs2::Path::Self *)v30, (const glf::fs2::Path::Self *)v29);
-  glf::fs2::Path::Construct((glf::fs2::Path::Self *)v27, v4);
-  glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v30);
-  glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v28);
-  glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v29);
-  v5 = (char *)glf::fs2::Path::c_str((glf::fs2::Path::Self *)v27);
-  sub_C73010((int)(uintptr_t)(v31), v5, 48);
-  if ( v33[66] != 0 )
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&dirPath.str), Dir, (int)(uintptr_t)(&allocTmp));
+  dirPath.flags = 0;
+  glf::fs2::Path::Init((glf::fs2::Path::Self *)&dirPath);
+  glf::fs2::Path::Construct((glf::fs2::Path::Self *)&tmpPath, (const glf::fs2::Path::Self *)&dirPath);
+  v4 = (const glf::fs2::Path::Self *)glf::fs2::Path::opDivAssign((glf::fs2::Path::Self *)&tmpPath, (const glf::fs2::Path::Self *)&relPath);
+  glf::fs2::Path::Construct((glf::fs2::Path::Self *)&fullPath, v4);
+  glf::fs2::Path::Destroy((glf::fs2::Path::Self *)&tmpPath);
+  glf::fs2::Path::Destroy((glf::fs2::Path::Self *)&dirPath);
+  glf::fs2::Path::Destroy((glf::fs2::Path::Self *)&relPath);
+  v5 = (char *)glf::fs2::Path::c_str((glf::fs2::Path::Self *)&fullPath);
+  sub_C73010((int)(uintptr_t)(&fstream), v5, 48);
+  if ( fstream.file_ptr != 0 )
   {
-    if ( G4_VCALL<uint8_t>(v33[66], 84) != 0 )
+    if ( G4_VCALL<uint8_t>(fstream.file_ptr, 84) != 0 )
     {
       v6 = *a3;
       v7 = *((uint32_t *)*a3 - 3);
@@ -1086,75 +1049,62 @@ int glf::WriteFully(char *a1, int a2, const void **a3)
         sub_19397C0(a3);
         v6 = *a3;
       }
-      sub_192C9E0(v32, v6, v7);
-      v8 = (uint32_t *)v33[66];
+      sub_192C9E0(&fstream.ostream_vptr, v6, v7);
+      v8 = (uint32_t *)fstream.file_ptr;
       v9 = *((uint32_t *)*a3 - 3);
-      v31[0] = ((uint32_t)(uintptr_t)&off_206D6EC);
-      v34[0] = ((uint32_t)(uintptr_t)&off_206D714);
-      v32[0] = ((uint32_t)(uintptr_t)&off_206D700);
-      v32[1] = ((uint32_t)(uintptr_t)&off_206D728);
-      if ( v33[66] != 0 )
+      fstream.istream_vptr = ((uint32_t)(uintptr_t)&off_206D6EC);
+      fstream.basic_ios_data[0] = ((uint32_t)(uintptr_t)&off_206D714);
+      fstream.ostream_vptr = ((uint32_t)(uintptr_t)&off_206D700);
+      fstream.filebuf_vptr = ((uint32_t)(uintptr_t)&off_206D728);
+      if ( fstream.file_ptr != 0 )
       {
-        if ( __sync_fetch_and_add((volatile int32_t *)(v33[66] + 4), 0xFFFFFFFF) == 1 )
+        if ( __sync_fetch_and_add((volatile int32_t *)(fstream.file_ptr + 4), 0xFFFFFFFF) == 1 )
         {
-          v22 = v9;
           G4_VCALL<void>(v8, 8);
           G4_VCALL<void>(v8, 16);
-          v9 = v22;
         }
         else
         {
           v10 = v8[1];
           _mm_mfence();
           if ( v10 == 1 )
-          {
-            v24 = v9;
             G4_VCALL<void>(v8, 12);
-            v9 = v24;
-          }
         }
       }
-      v11 = (uint32_t *)v33[65];
-      if ( v33[65] != 0 )
+      v11 = (uint32_t *)fstream.fs_ptr;
+      if ( fstream.fs_ptr != 0 )
       {
-        if ( __sync_fetch_and_add((volatile int32_t *)(v33[65] + 4), 0xFFFFFFFF) == 1 )
+        if ( __sync_fetch_and_add((volatile int32_t *)(fstream.fs_ptr + 4), 0xFFFFFFFF) == 1 )
         {
-          v23 = v9;
           G4_VCALL<void>(v11, 8);
           G4_VCALL<void>(v11, 16);
-          v9 = v23;
         }
         else
         {
           v12 = v11[1];
           _mm_mfence();
           if ( v12 == 1 )
-          {
-            v25 = v9;
             G4_VCALL<void>(v11, 12);
-            v9 = v25;
-          }
         }
       }
-      v20 = v9;
-      v32[1] = (uint32_t)(uintptr_t)(&off_20AB2C8);
-      sub_1902180(v33);
-      v31[1] = 0;
-      v32[0] = (uint32_t)(uintptr_t)(&off_206D80C);
-      v31[0] = (uint32_t)(uintptr_t)(&off_206D7CC);
-      v34[0] = (uint32_t)(uintptr_t)(&off_20AA2C0);
-      sub_1900B90(v34);
-      glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v27);
-      return v20;
+      fstream.filebuf_vptr = (uint32_t)(uintptr_t)(&off_20AB2C8);
+      sub_1902180(&fstream.sb_locale);
+      fstream.gcount = 0;
+      fstream.ostream_vptr = (uint32_t)(uintptr_t)(&off_206D80C);
+      fstream.istream_vptr = (uint32_t)(uintptr_t)(&off_206D7CC);
+      fstream.basic_ios_data[0] = (uint32_t)(uintptr_t)(&off_20AA2C0);
+      sub_1900B90(fstream.basic_ios_data);
+      glf::fs2::Path::Destroy((glf::fs2::Path::Self *)&fullPath);
+      return v9;
     }
-    v14 = (uint32_t *)v33[66];
-    v31[0] = ((uint32_t)(uintptr_t)&off_206D6EC);
-    v32[0] = ((uint32_t)(uintptr_t)&off_206D700);
-    v34[0] = ((uint32_t)(uintptr_t)&off_206D714);
-    v32[1] = ((uint32_t)(uintptr_t)&off_206D728);
-    if ( v33[66] != 0 )
+    v14 = (uint32_t *)fstream.file_ptr;
+    fstream.istream_vptr = ((uint32_t)(uintptr_t)&off_206D6EC);
+    fstream.ostream_vptr = ((uint32_t)(uintptr_t)&off_206D700);
+    fstream.basic_ios_data[0] = ((uint32_t)(uintptr_t)&off_206D714);
+    fstream.filebuf_vptr = ((uint32_t)(uintptr_t)&off_206D728);
+    if ( fstream.file_ptr != 0 )
     {
-      if ( __sync_fetch_and_add((volatile int32_t *)(v33[66] + 4), 0xFFFFFFFF) == 1 )
+      if ( __sync_fetch_and_add((volatile int32_t *)(fstream.file_ptr + 4), 0xFFFFFFFF) == 1 )
       {
         G4_VCALL<void>(v14, 8);
         G4_VCALL<void>(v14, 16);
@@ -1170,15 +1120,15 @@ int glf::WriteFully(char *a1, int a2, const void **a3)
   }
   else
   {
-    v31[0] = ((uint32_t)(uintptr_t)&off_206D6EC);
-    v32[0] = ((uint32_t)(uintptr_t)&off_206D700);
-    v34[0] = ((uint32_t)(uintptr_t)&off_206D714);
-    v32[1] = ((uint32_t)(uintptr_t)&off_206D728);
+    fstream.istream_vptr = ((uint32_t)(uintptr_t)&off_206D6EC);
+    fstream.ostream_vptr = ((uint32_t)(uintptr_t)&off_206D700);
+    fstream.basic_ios_data[0] = ((uint32_t)(uintptr_t)&off_206D714);
+    fstream.filebuf_vptr = ((uint32_t)(uintptr_t)&off_206D728);
   }
-  v16 = (uint32_t *)v33[65];
-  if ( v33[65] != 0 )
+  v16 = (uint32_t *)fstream.fs_ptr;
+  if ( fstream.fs_ptr != 0 )
   {
-    if ( __sync_fetch_and_add((volatile int32_t *)(v33[65] + 4), 0xFFFFFFFF) == 1 )
+    if ( __sync_fetch_and_add((volatile int32_t *)(fstream.fs_ptr + 4), 0xFFFFFFFF) == 1 )
     {
       G4_VCALL<void>(v16, 8);
       G4_VCALL<void>(v16, 16);
@@ -1191,14 +1141,14 @@ int glf::WriteFully(char *a1, int a2, const void **a3)
         G4_VCALL<void>(v16, 12);
     }
   }
-  v32[1] = (uint32_t)(uintptr_t)(&off_20AB2C8);
-  sub_1902180(v33);
-  v31[1] = 0;
-  v32[0] = (uint32_t)(uintptr_t)(&off_206D80C);
-  v31[0] = (uint32_t)(uintptr_t)(&off_206D7CC);
-  v34[0] = (uint32_t)(uintptr_t)(&off_20AA2C0);
-  sub_1900B90(v34);
-  glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v27);
+  fstream.filebuf_vptr = (uint32_t)(uintptr_t)(&off_20AB2C8);
+  sub_1902180(&fstream.sb_locale);
+  fstream.gcount = 0;
+  fstream.ostream_vptr = (uint32_t)(uintptr_t)(&off_206D80C);
+  fstream.istream_vptr = (uint32_t)(uintptr_t)(&off_206D7CC);
+  fstream.basic_ios_data[0] = (uint32_t)(uintptr_t)(&off_20AA2C0);
+  sub_1900B90(fstream.basic_ios_data);
+  glf::fs2::Path::Destroy((glf::fs2::Path::Self *)&fullPath);
   return -1;
 }
 
@@ -3845,8 +3795,6 @@ int glf::NormalizePath(glf::Self *self, char *a2, char *s)
   unsigned int v7;
   unsigned int v8;
   bool v9;
-  uint32_t *v10;
-  int v11;
   char *v12;
   glf::Self *v13;
   unsigned int v14;
@@ -3857,65 +3805,18 @@ int glf::NormalizePath(glf::Self *self, char *a2, char *s)
   char *v19;
   int v20;
   unsigned int v21;
-  const char **v22;
-  const void **v23;
   unsigned int v24;
-  int v25;
   int j;
   int v27;
-  glf::Self **v28;
-  typedef char _g4_t_v29;
-  typedef unsigned int _g4_t_v30;
-  typedef size_t _g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef char _g4_t_v33;
-  typedef unsigned int _g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef int _g4_t_v36;
-  typedef uint32_t *_g4_t_v37;
-  typedef unsigned int _g4_t_v38;
-  typedef int _g4_t_i;
-  typedef int _g4_t_v40;
-  typedef int _g4_t_v41;
-  typedef uint32_t _g4_t_v42[67];
-  typedef int _g4_t_v43;
-  typedef uint32_t _g4_t_v44[70];
-  enum : size_t {
-    _g4_s0 = 672u,
-    _g4_s1 = (15u + sizeof(_g4_t_v29)) > _g4_s0 ? (15u + sizeof(_g4_t_v29)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v30)) > _g4_s1 ? (16u + sizeof(_g4_t_v30)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v31)) > _g4_s2 ? (20u + sizeof(_g4_t_v31)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v32)) > _g4_s3 ? (24u + sizeof(_g4_t_v32)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v33)) > _g4_s4 ? (24u + sizeof(_g4_t_v33)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v34)) > _g4_s5 ? (28u + sizeof(_g4_t_v34)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v35)) > _g4_s6 ? (32u + sizeof(_g4_t_v35)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_v36)) > _g4_s7 ? (36u + sizeof(_g4_t_v36)) : _g4_s7,
-    _g4_s9 = (40u + sizeof(_g4_t_v37)) > _g4_s8 ? (40u + sizeof(_g4_t_v37)) : _g4_s8,
-    _g4_s10 = (40u + sizeof(_g4_t_v38)) > _g4_s9 ? (40u + sizeof(_g4_t_v38)) : _g4_s9,
-    _g4_s11 = (44u + sizeof(_g4_t_i)) > _g4_s10 ? (44u + sizeof(_g4_t_i)) : _g4_s10,
-    _g4_s12 = (44u + sizeof(_g4_t_v40)) > _g4_s11 ? (44u + sizeof(_g4_t_v40)) : _g4_s11,
-    _g4_s13 = (48u + sizeof(_g4_t_v41)) > _g4_s12 ? (48u + sizeof(_g4_t_v41)) : _g4_s12,
-    _g4_s14 = (52u + sizeof(_g4_t_v42)) > _g4_s13 ? (52u + sizeof(_g4_t_v42)) : _g4_s13,
-    _g4_s15 = (320u + sizeof(_g4_t_v43)) > _g4_s14 ? (320u + sizeof(_g4_t_v43)) : _g4_s14,
-    _g4_s16 = (324u + sizeof(_g4_t_v44)) > _g4_s15 ? (324u + sizeof(_g4_t_v44)) : _g4_s15
+  struct PathToken {
+    const char *ptr;
+    int len;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s16];
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 15u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 16u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 20u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 24u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 24u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 28u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 32u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 36u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 40u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 40u);
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 44u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 44u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 48u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 52u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 320u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 324u);
+  PathToken inTokens[32];
+  PathToken outTokens[32];
+  unsigned int leadingSlashes;
+  int inCount;
+  int outCount;
 
   v3 = (glf::Self *)s;
   if ( *s == 0 )
@@ -3925,112 +3826,97 @@ int glf::NormalizePath(glf::Self *self, char *a2, char *s)
       glf::Strcpy_s(self, a2, ".");
     return v4;
   }
-  v34 = 0;
+  leadingSlashes = 0;
   if ( glf::StartsWith((glf::Self *)s, "/") )
   {
-    v34 = 1;
+    leadingSlashes = 1;
     if ( glf::StartsWith((glf::Self *)s, "//") )
-      v34 = 2 - glf::StartsWith((glf::Self *)s, "///");
+      leadingSlashes = 2 - glf::StartsWith((glf::Self *)s, "///");
   }
-  v41 = 0;
-  v42[64] = (uint32_t)(uintptr_t)(v42);
+  inCount = 0;
   do
   {
     if ( v3 == glf::FindFirstDifferentOf(v3, (const char *)&word_2E + 1) )
     {
       v27 = glf::StrLenUntil(v3, (const char *)&word_2E + 1);
-      v28 = (glf::Self **)&v42[2 * v41];
-      if ( v28 != nullptr )
-      {
-        *v28 = v3;
-        v28[1] = (glf::Self *)v27;
-      }
-      ++v41;
+      inTokens[inCount].ptr = (const char *)v3;
+      inTokens[inCount].len = v27;
+      ++inCount;
     }
     v6 = (char *)(strchr((const char *)v3, 47));
     if ( v6 == nullptr )
-    {
-      v35 = v41;
-      goto LABEL_11;
-    }
+      break;
     v3 = (glf::Self *)(v6 + 1);
   }
   while ( v6 != (char *)-1 );
-  v35 = v41;
-LABEL_11:
-  v43 = 0;
-  v44[64] = (uint32_t)(uintptr_t)(v44);
-  v36 = 0;
-  if ( v35 != 0 )
+
+  outCount = 0;
+  for ( int i = 0; i != inCount; ++i )
   {
-    for ( i = 0; i != v35; ++i )
+    const PathToken &tok = inTokens[i];
+    if ( *(const uint8_t *)tok.ptr == 0 )
+      continue;
+    v7 = 2;
+    if ( tok.len <= 2 )
+      v7 = tok.len;
+    if ( memcmp(tok.ptr, ".", v7) == 0 )
+      continue;
+    v8 = 3;
+    if ( tok.len <= 3 )
+      v8 = tok.len;
+    v9 = memcmp(tok.ptr, "..", v8) != 0;
+    char keepRelDotDot;
+    char prevIsDotDot;
+    if ( leadingSlashes != 0 )
     {
-      v37 = &v42[2 * i];
-      v32 = v37[1];
-      if ( *(uint8_t *)*v37 == 0 )
-        continue;
-      v7 = 2;
-      if ( v32 <= 2 )
-        v7 = v37[1];
-      if ( memcmp((const void *)*v37, ".", v7) == 0 )
-        continue;
-      v8 = 3;
-      if ( v32 <= 3 )
-        v8 = v37[1];
-      v9 = memcmp((const void *)*v37, "..", v8) != 0;
-      if ( v34 != 0 )
+      if ( outCount != 0 )
       {
-        if ( v36 != 0 )
-        {
-LABEL_49:
-          v23 = (const void **)&v42[2 * v36 + 66];
-          v24 = 3;
-          if ( (int)(uintptr_t)(v23[1]) <= 3 )
-            v24 = (unsigned int)(uintptr_t)(v23[1]);
-          v29 = 0;
-          v33 = 1;
-          if ( memcmp(*v23, "..", v24) == 0 )
-            goto LABEL_22;
-          goto LABEL_21;
-        }
-        v29 = 0;
+        const PathToken &prev = outTokens[outCount - 1];
+        v24 = 3;
+        if ( prev.len <= 3 )
+          v24 = prev.len;
+        keepRelDotDot = 0;
+        prevIsDotDot = (memcmp(prev.ptr, "..", v24) == 0) ? 1 : 0;
       }
       else
       {
-        v29 = 1;
-        if ( v36 != 0 )
-          goto LABEL_49;
+        keepRelDotDot = 0;
+        prevIsDotDot = 0;
       }
-LABEL_21:
-      v33 = 0;
-LABEL_22:
-      if ( v9 || v29 != 0 || v33 != 0 )
-      {
-        v10 = &v44[2 * v36];
-        if ( v10 != nullptr )
-        {
-          v11 = v37[1];
-          *v10 = *v37;
-          v10[1] = v11;
-        }
-        v36 = ++v43;
-      }
-      else if ( v36 != 0 )
-      {
-        v43 = --v36;
-      }
+    }
+    else if ( outCount != 0 )
+    {
+      const PathToken &prev = outTokens[outCount - 1];
+      v24 = 3;
+      if ( prev.len <= 3 )
+        v24 = prev.len;
+      keepRelDotDot = 0;
+      prevIsDotDot = (memcmp(prev.ptr, "..", v24) == 0) ? 1 : 0;
+    }
+    else
+    {
+      keepRelDotDot = 1;
+      prevIsDotDot = 0;
+    }
+    if ( v9 || keepRelDotDot != 0 || prevIsDotDot != 0 )
+    {
+      outTokens[outCount++] = tok;
+    }
+    else if ( outCount != 0 )
+    {
+      --outCount;
     }
   }
   v12 = nullptr;
   if ( self != nullptr )
   {
     v12 = (char *)self;
-    if ( v34 != 0 )
+    if ( leadingSlashes != 0 )
     {
       v13 = self;
       v14 = -(int)(uintptr_t)(self) & 0xF;
-      if ( v34 <= v14 )
-        v14 = v34;
+      if ( leadingSlashes <= v14 )
+        v14 = leadingSlashes;
       v15 = 0;
       if ( v14 == 0 )
         goto LABEL_71;
@@ -4041,13 +3927,13 @@ LABEL_22:
         v13 = (glf::Self *)((char *)v13 + 1);
       }
       while ( v14 > v15 );
-      if ( v34 != v14 )
+      if ( leadingSlashes != v14 )
       {
 LABEL_71:
-        v38 = v34 - v14;
-        v16 = (v34 - v14) >> 4;
-        v40 = 16 * v16;
-        if ( 16 * v16 == 0 )
+        unsigned int rem = leadingSlashes - v14;
+        v16 = rem >> 4;
+        int vecBytes = 16 * v16;
+        if ( vecBytes == 0 )
           goto LABEL_39;
         v17 = (g4_int128_t *)((char *)self + v14);
         v18 = 0;
@@ -4057,39 +3943,38 @@ LABEL_71:
           *v17++ = xmmword_1C7C460;
         }
         while ( v18 < v16 );
-        v13 = (glf::Self *)((char *)v13 + v40);
-        v15 += v40;
-        if ( v38 != v40 )
+        v13 = (glf::Self *)((char *)v13 + vecBytes);
+        v15 += vecBytes;
+        if ( rem != (unsigned int)vecBytes )
         {
 LABEL_39:
           v19 = (char *)v13 - v15;
           do
             v19[v15++] = 47;
-          while ( v34 > v15 );
+          while ( leadingSlashes > v15 );
         }
       }
-      v12 = (char *)self + v34;
+      v12 = (char *)self + leadingSlashes;
     }
     *v12 = 0;
   }
-  if ( v36 == 0 )
+  if ( outCount == 0 )
   {
     *v12 = 0;
-    return v34 + 1;
+    return leadingSlashes + 1;
   }
   v20 = 0;
-  v21 = v34;
+  v21 = leadingSlashes;
   if ( self != nullptr )
   {
     while ( 1 )
     {
-      v22 = (const char **)&v44[2 * v20++];
-      v31 = (size_t)v22[1];
-      v30 = v21;
-      strncpy(v12, *v22, v31);
-      v12 += v31;
-      v21 = v31 + v30;
-      if ( v20 == v36 )
+      const PathToken &tok = outTokens[v20++];
+      size_t tokLen = (size_t)tok.len;
+      strncpy(v12, tok.ptr, tokLen);
+      v12 += tokLen;
+      v21 += tokLen;
+      if ( v20 == outCount )
         break;
       if ( v20 != 0 )
         *v12++ = 47;
@@ -4097,13 +3982,11 @@ LABEL_39:
   }
   else
   {
-    v25 = 0;
-    for ( j = 0; j != v36; ++j )
+    for ( j = 0; j != outCount; ++j )
     {
       if ( j != 0 )
         ++v21;
-      v21 += v44[v25 + 1];
-      v25 += 2;
+      v21 += outTokens[j].len;
     }
   }
   *v12 = 0;

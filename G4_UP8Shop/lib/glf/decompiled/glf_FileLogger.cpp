@@ -209,21 +209,13 @@ void glf::FileLogger::Print(glf::FileLogger::Self *self, ...)
 void glf::FileLogger::PrintTimestamp()
 {
   pthread_mutex_t **Instance;
-  typedef int _g4_t_v1[9];
-  typedef char _g4_t_s[268];
-  enum : size_t {
-    _g4_s0 = 384u,
-    _g4_s1 = (12u + sizeof(_g4_t_v1)) > _g4_s0 ? (12u + sizeof(_g4_t_v1)) : _g4_s0,
-    _g4_s2 = (48u + sizeof(_g4_t_s)) > _g4_s1 ? (48u + sizeof(_g4_t_s)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 12u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 48u);
+  int cal[9];
+  char s[260];
 
   if ( glf::FileLogger::GetInstance() != 0 )
   {
-    glf::GetCalendar(v1);
-    sprintf(s, "[%02d/%02d/%02d@%02d:%02d:%02d] ", v1[0] % 10, v1[6], v1[7], v1[2], v1[3], v1[4]);
+    glf::GetCalendar(cal);
+    sprintf(s, "[%02d/%02d/%02d@%02d:%02d:%02d] ", cal[0] % 10, cal[6], cal[7], cal[2], cal[3], cal[4]);
     Instance = (pthread_mutex_t **)glf::FileLogger::GetInstance();
     glf::FileLogger::Write(Instance, s);
   }

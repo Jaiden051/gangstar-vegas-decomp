@@ -907,22 +907,10 @@ int glf::io2::FilePosix::Close(glf::io2::FilePosix::Self *self)
 {
   int result;
   bool v2;
-  typedef int _g4_t_v3;
-  typedef void (*_g4_t_v4)(int, uint8_t *, uint32_t);
-  typedef uint8_t _g4_t_v5[4];
-  typedef int _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v3)) > _g4_s0 ? (8u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v4)) > _g4_s1 ? (12u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v5)) > _g4_s2 ? (24u + sizeof(_g4_t_v5)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v6)) > _g4_s3 ? (28u + sizeof(_g4_t_v6)) : _g4_s3
+  struct Fs2Path {
+    uint32_t *str;
+    int flags;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 24u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
 
   result = G4_VCALL<int>(self, 84);
   if ( (uint8_t)result != 0 )
@@ -936,13 +924,14 @@ int glf::io2::FilePosix::Close(glf::io2::FilePosix::Self *self)
     *((uint32_t *)self + 2) = 0;
     if ( !v2 )
     {
-      v3 = *((uint32_t *)self + 12);
-      v4 = *(void (**)(int, uint8_t *, uint32_t))(*(uint32_t *)v3 + 32);
-      g4_std::string::construct_copy(v5, (char *)self + 24);
-      v6 = 0;
-      glf::fs2::Path::Init((glf::fs2::Path::Self *)v5);
-      v4(v3, v5, 0);
-      glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v5);
+      int fs = *((uint32_t *)self + 12);
+      auto deleteFn = *(void (**)(int, Fs2Path *, uint32_t))(*(uint32_t *)fs + 32);
+      Fs2Path path;
+      g4_std::string::construct_copy(&path.str, (char *)self + 24);
+      path.flags = 0;
+      glf::fs2::Path::Init((glf::fs2::Path::Self *)&path);
+      deleteFn(fs, &path, 0);
+      glf::fs2::Path::Destroy((glf::fs2::Path::Self *)&path);
     }
     return (int)(uintptr_t)(g4_std::string::clear((char *)self + 24, 0, *(uint32_t *)(*((uint32_t *)self + 6) - 12), 0));
   }

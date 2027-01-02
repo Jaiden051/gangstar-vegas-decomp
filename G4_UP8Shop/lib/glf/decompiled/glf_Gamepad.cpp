@@ -284,33 +284,25 @@ int glf::Gamepad::RaiseButtonEvent(glf::Gamepad::Self *self, int a2, bool a3)
 {
   int result;
   int EventMgr;
-  typedef uint16_t _g4_t_v5[2];
-  typedef glf::Gamepad::Self *_g4_t_v6;
-  typedef int64_t _g4_t_Milliseconds __attribute__((aligned(1)));
-  typedef int _g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v6)) > _g4_s1 ? (16u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_Milliseconds)) > _g4_s2 ? (20u + sizeof(_g4_t_Milliseconds)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v8)) > _g4_s3 ? (28u + sizeof(_g4_t_v8)) : _g4_s3
+  struct GamepadButtonEvent {
+    uint16_t type;
+    uint16_t flags;
+    glf::Gamepad::Self *device;
+    int64_t timestamp;
+    int button;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
-  _g4_t_Milliseconds &Milliseconds = *reinterpret_cast<_g4_t_Milliseconds *>(_g4_sf + 20u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
+  GamepadButtonEvent evt;
 
   result = a3;
   if ( a2 >= 0 && a2 < (int32_t)(*((uint32_t *)self + 1)) )
   {
-    v5[1] = 0;
-    v5[0] = 209 - a3;
-    Milliseconds = glf::GetMilliseconds();
-    v6 = self;
-    v8 = a2;
+    evt.flags = 0;
+    evt.type = 209 - a3;
+    evt.timestamp = glf::GetMilliseconds();
+    evt.device = self;
+    evt.button = a2;
     EventMgr = glf::GetEventMgr();
-    return glf::EventManager::PostEvent(EventMgr, v5);
+    return glf::EventManager::PostEvent(EventMgr, &evt.type);
   }
   return result;
 }

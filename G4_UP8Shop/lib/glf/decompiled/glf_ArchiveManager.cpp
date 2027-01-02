@@ -239,28 +239,11 @@ int glf::ArchiveManager::GetArchiveForFile(glf::ArchiveManager::Self *self, char
   void *v16;
   void *v17;
   void *v18;
-  typedef uint8_t _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21[4];
-  typedef int _g4_t_v22[3];
-  typedef int _g4_t_v23;
-  typedef char _g4_t_dest[1036];
-  enum : size_t {
-    _g4_s0 = 1168u,
-    _g4_s1 = (4u + sizeof(_g4_t_v19)) > _g4_s0 ? (4u + sizeof(_g4_t_v19)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v20)) > _g4_s1 ? (16u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v21)) > _g4_s2 ? (24u + sizeof(_g4_t_v21)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v22)) > _g4_s3 ? (40u + sizeof(_g4_t_v22)) : _g4_s3,
-    _g4_s5 = (52u + sizeof(_g4_t_v23)) > _g4_s4 ? (52u + sizeof(_g4_t_v23)) : _g4_s4,
-    _g4_s6 = (56u + sizeof(_g4_t_dest)) > _g4_s5 ? (56u + sizeof(_g4_t_dest)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 4u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 16u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 24u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 40u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 52u);
-  _g4_t_dest &dest = *reinterpret_cast<_g4_t_dest *>(_g4_sf + 56u);
+  uint8_t allocTmp = 0;
+  uint32_t pathStr = 0;
+  uint32_t sdPrefix = 0;
+  uint32_t emptyStr = 0;
+  char dest[1024];
 
   result = 0;
   if ( *((uint32_t *)self + 2) == *((uint32_t *)self + 1) )
@@ -280,15 +263,15 @@ int glf::ArchiveManager::GetArchiveForFile(glf::ArchiveManager::Self *self, char
       i = *((int **)self + 2);
     }
   }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v21), a2, (int)(uintptr_t)(&v20));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&pathStr), a2, (int)(uintptr_t)(&allocTmp));
   SDFolderPathPointer = GetSDFolderPathPointer();
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v22), SDFolderPathPointer, (int)(uintptr_t)(&v20) + 1);
-  g4_std::string::append((int)(uintptr_t)(v22), "/", 1u);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), (char *)&unk_1B15112, (int)(uintptr_t)(&v20) + 2);
-  sub_8719D0((int)(uintptr_t)(v21), v22, (void **)&v23);
-  v12 = (void *)(v23 - 12);
-  if ( (uint32_t *)(v23 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v23 - 4), 0xFFFFFFFF) <= 0 )
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&sdPrefix), SDFolderPathPointer, (int)(uintptr_t)(&allocTmp));
+  g4_std::string::append((int)(uintptr_t)(&sdPrefix), "/", 1u);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&emptyStr), (char *)&unk_1B15112, (int)(uintptr_t)(&allocTmp));
+  sub_8719D0((int)(uintptr_t)(&pathStr), &sdPrefix, (void **)&emptyStr);
+  v12 = (void *)(emptyStr - 12);
+  if ( (uint32_t *)(emptyStr - 12) != dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(emptyStr - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std::string::Rep::M_destroy(v12);
   }
@@ -298,17 +281,17 @@ int glf::ArchiveManager::GetArchiveForFile(glf::ArchiveManager::Self *self, char
   if ( v14 == v13 )
   {
 LABEL_13:
-    v16 = (void *)(v22[0] - 12);
-    if ( (uint32_t *)(v22[0] - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v22[0] - 4), 0xFFFFFFFF) <= 0 )
+    v16 = (void *)(sdPrefix - 12);
+    if ( (uint32_t *)(sdPrefix - 12) != dword_213B808
+      && __sync_fetch_and_add((volatile int32_t *)(sdPrefix - 4), 0xFFFFFFFF) <= 0 )
     {
       g4_std::string::Rep::M_destroy(v16);
     }
-    v17 = (void *)(v21[0] - 12);
-    if ( (uint32_t *)(v21[0] - 12) == dword_213B808 )
+    v17 = (void *)(pathStr - 12);
+    if ( (uint32_t *)(pathStr - 12) == dword_213B808 )
       return 0;
     result = 0;
-    if ( __sync_fetch_and_add((volatile int32_t *)(v21[0] - 4), 0xFFFFFFFF) <= 0 )
+    if ( __sync_fetch_and_add((volatile int32_t *)(pathStr - 4), 0xFFFFFFFF) <= 0 )
       goto LABEL_22;
     return result;
   }
@@ -322,28 +305,26 @@ LABEL_12:
     if ( v13 == v14 )
       goto LABEL_13;
   }
-  if ( G4_VCALL<uint8_t>(v15, 8, v21[0], a3, a4, a5, a6) == 0 )
+  if ( G4_VCALL<uint8_t>(v15, 8, pathStr, a3, a4, a5, a6) == 0 )
   {
     v14 = *((int **)self + 2);
     goto LABEL_12;
   }
   *a7 = (const char *)G4_VCALL<int>(v15, 12);
-  v18 = (void *)(v22[0] - 12);
-  if ( (uint32_t *)(v22[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v22[0] - 4), 0xFFFFFFFF) <= 0 )
+  v18 = (void *)(sdPrefix - 12);
+  if ( (uint32_t *)(sdPrefix - 12) != dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(sdPrefix - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std::string::Rep::M_destroy(v18);
   }
-  v17 = (void *)(v21[0] - 12);
-  if ( (uint32_t *)(v21[0] - 12) == dword_213B808 )
+  v17 = (void *)(pathStr - 12);
+  if ( (uint32_t *)(pathStr - 12) == dword_213B808 )
     return 1;
   result = 1;
-  if ( __sync_fetch_and_add((volatile int32_t *)(v21[0] - 4), 0xFFFFFFFF) <= 0 )
+  if ( __sync_fetch_and_add((volatile int32_t *)(pathStr - 4), 0xFFFFFFFF) <= 0 )
   {
 LABEL_22:
-    v19 = result;
     g4_std::string::Rep::M_destroy(v17);
-    return v19;
   }
   return result;
 }
@@ -416,135 +397,76 @@ int glf::ArchiveManager::GetFilesInDirectory(glf::ArchiveManager::Self *self, ch
   const void *v23;
   int v24;
   int v25;
-  typedef const void *_g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef const void *_g4_t_v31;
-  typedef const void *_g4_t_v32;
-  typedef char *_g4_t_v33;
-  typedef char *_g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef uint32_t *_g4_t_v36;
-  typedef const void **_g4_t_v37;
-  typedef char *_g4_t_v38;
-  typedef const void **_g4_t_v39;
-  typedef uint32_t *_g4_t_v40;
-  typedef const void *_g4_t_v41;
-  typedef char *_g4_t_v42;
-  typedef int _g4_t_v43;
-  typedef const void **_g4_t_v44;
-  typedef const void **_g4_t_v45;
-  typedef int _g4_t_v46;
-  typedef char _g4_t_dest[1036];
-  enum : size_t {
-    _g4_s0 = 1184u,
-    _g4_s1 = (0u + sizeof(_g4_t_v26)) > _g4_s0 ? (0u + sizeof(_g4_t_v26)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v27)) > _g4_s1 ? (4u + sizeof(_g4_t_v27)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v28)) > _g4_s2 ? (4u + sizeof(_g4_t_v28)) : _g4_s2,
-    _g4_s4 = (4u + sizeof(_g4_t_v29)) > _g4_s3 ? (4u + sizeof(_g4_t_v29)) : _g4_s3,
-    _g4_s5 = (4u + sizeof(_g4_t_v30)) > _g4_s4 ? (4u + sizeof(_g4_t_v30)) : _g4_s4,
-    _g4_s6 = (4u + sizeof(_g4_t_v31)) > _g4_s5 ? (4u + sizeof(_g4_t_v31)) : _g4_s5,
-    _g4_s7 = (4u + sizeof(_g4_t_v32)) > _g4_s6 ? (4u + sizeof(_g4_t_v32)) : _g4_s6,
-    _g4_s8 = (8u + sizeof(_g4_t_v33)) > _g4_s7 ? (8u + sizeof(_g4_t_v33)) : _g4_s7,
-    _g4_s9 = (8u + sizeof(_g4_t_v34)) > _g4_s8 ? (8u + sizeof(_g4_t_v34)) : _g4_s8,
-    _g4_s10 = (12u + sizeof(_g4_t_v35)) > _g4_s9 ? (12u + sizeof(_g4_t_v35)) : _g4_s9,
-    _g4_s11 = (16u + sizeof(_g4_t_v36)) > _g4_s10 ? (16u + sizeof(_g4_t_v36)) : _g4_s10,
-    _g4_s12 = (20u + sizeof(_g4_t_v37)) > _g4_s11 ? (20u + sizeof(_g4_t_v37)) : _g4_s11,
-    _g4_s13 = (24u + sizeof(_g4_t_v38)) > _g4_s12 ? (24u + sizeof(_g4_t_v38)) : _g4_s12,
-    _g4_s14 = (28u + sizeof(_g4_t_v39)) > _g4_s13 ? (28u + sizeof(_g4_t_v39)) : _g4_s13,
-    _g4_s15 = (32u + sizeof(_g4_t_v40)) > _g4_s14 ? (32u + sizeof(_g4_t_v40)) : _g4_s14,
-    _g4_s16 = (36u + sizeof(_g4_t_v41)) > _g4_s15 ? (36u + sizeof(_g4_t_v41)) : _g4_s15,
-    _g4_s17 = (40u + sizeof(_g4_t_v42)) > _g4_s16 ? (40u + sizeof(_g4_t_v42)) : _g4_s16,
-    _g4_s18 = (44u + sizeof(_g4_t_v43)) > _g4_s17 ? (44u + sizeof(_g4_t_v43)) : _g4_s17,
-    _g4_s19 = (64u + sizeof(_g4_t_v44)) > _g4_s18 ? (64u + sizeof(_g4_t_v44)) : _g4_s18,
-    _g4_s20 = (68u + sizeof(_g4_t_v45)) > _g4_s19 ? (68u + sizeof(_g4_t_v45)) : _g4_s19,
-    _g4_s21 = (72u + sizeof(_g4_t_v46)) > _g4_s20 ? (72u + sizeof(_g4_t_v46)) : _g4_s20,
-    _g4_s22 = (80u + sizeof(_g4_t_dest)) > _g4_s21 ? (80u + sizeof(_g4_t_dest)) : _g4_s21
+  int addedCount = 0;
+  uint32_t *archIt;
+  const void **archEnd;
+  char *outEnd;
+  const void **fileIt;
+  uint32_t *v40;
+  const void *needle;
+  char *v42;
+  int chunks;
+  struct RawStringVector {
+    const void **begin;
+    const void **end;
+    const void **cap;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s22];
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 0u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 4u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 4u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 4u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 4u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 4u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 4u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 8u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 8u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 12u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 16u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 20u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 24u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 28u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 32u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 36u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 40u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 44u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 64u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 68u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 72u);
-  _g4_t_dest &dest = *reinterpret_cast<_g4_t_dest *>(_g4_sf + 80u);
+  static_assert(sizeof(RawStringVector) == 12, "RawStringVector size");
+  RawStringVector archiveFiles;
+  char dest[1024];
 
-  v35 = 0;
   if ( *((uint32_t *)self + 2) == *((uint32_t *)self + 1) )
-    return v35;
+    return addedCount;
   glf::ArchiveManager::CleanPaths(self, a2, dest, 1024);
   v3 = *((uint32_t **)self + 2);
-  v36 = *((uint32_t **)self + 1);
-  if ( v36 == v3 )
-    return v35;
+  archIt = *((uint32_t **)self + 1);
+  if ( archIt == v3 )
+    return addedCount;
   do
   {
-    if ( *v36 == 0 )
+    if ( *archIt == 0 )
       goto LABEL_23;
-    v44 = nullptr;
-    v45 = nullptr;
-    v46 = 0;
-    G4_VCALL<void>(*v36, 28, dest, &v44);
-    v39 = v44;
-    v37 = v45;
-    if ( v44 == v45 )
+    archiveFiles.begin = nullptr;
+    archiveFiles.end = nullptr;
+    archiveFiles.cap = nullptr;
+    G4_VCALL<void>(*archIt, 28, dest, &archiveFiles);
+    fileIt = archiveFiles.begin;
+    archEnd = archiveFiles.end;
+    if ( archiveFiles.begin == archiveFiles.end )
       goto LABEL_20;
     do
     {
-      v38 = *((char **)a3 + 1);
+      outEnd = *((char **)a3 + 1);
       v4 = *(uint32_t *)a3;
-      v5 = (int)(uintptr_t)(&v38[-*(uint32_t *)a3]);
+      v5 = (int)(uintptr_t)(&outEnd[-*(uint32_t *)a3]);
       v6 = v5 >> 4;
       v7 = v5 >> 2;
-      v43 = v6;
+      chunks = v6;
       if ( v6 > 0 )
       {
         v8 = *(char **)a3;
-        v41 = *v39;
-        v9 = *((uint32_t *)*v39 - 3);
+        needle = *fileIt;
+        v9 = *((uint32_t *)*fileIt - 3);
+        const void *cand1;
         while ( 1 )
         {
           while ( 1 )
           {
             if ( *(uint32_t *)(*(uint32_t *)v8 - 12) == v9 )
             {
-              v27 = v4;
-              v12 = memcmp(*(const void **)v8, v41, v9);
-              v4 = v27;
+              v12 = memcmp(*(const void **)v8, needle, v9);
               if ( v12 == 0 )
                 goto LABEL_13;
             }
             v10 = &v8[-v4];
             v42 = v8;
-            v26 = *((const void **)v8 + 1);
-            if ( *((uint32_t *)v26 - 3) == v9 )
+            cand1 = *((const void **)v8 + 1);
+            if ( *((uint32_t *)cand1 - 3) == v9 )
             {
-              v28 = v4;
-              v33 = &v8[-v4];
-              v16 = memcmp(v26, v41, v9);
-              v4 = v28;
-              v10 = v33;
+              v16 = memcmp(cand1, needle, v9);
               if ( v16 == 0 )
               {
-                if ( v38 != v8 + 4 )
+                if ( outEnd != v8 + 4 )
                   goto LABEL_14;
                 goto LABEL_27;
               }
@@ -553,27 +475,22 @@ int glf::ArchiveManager::GetFilesInDirectory(glf::ArchiveManager::Self *self, ch
             v40 = *(uint32_t **)&v10[v4 + 8];
             if ( *(v40 - 3) != v9 )
               break;
-            v29 = v4;
-            v34 = v10;
-            v19 = memcmp(v40, v41, v9);
-            v4 = v29;
+            v19 = memcmp(v40, needle, v9);
             if ( v19 == 0 )
               goto LABEL_13;
-            v11 = *(uint32_t **)&v34[v29 + 12];
+            v11 = *(uint32_t **)&v10[v4 + 12];
             v8 = v42 + 12;
             if ( *(v11 - 3) != v9 )
               goto LABEL_10;
 LABEL_34:
-            v30 = v4;
-            v20 = memcmp(v11, v41, v9);
-            v4 = v30;
+            v20 = memcmp(v11, needle, v9);
             if ( v20 == 0 )
               goto LABEL_13;
             v8 = v42 + 16;
-            if ( --v43 == 0 )
+            if ( --chunks == 0 )
             {
 LABEL_36:
-              v7 = (v38 - v8) >> 2;
+              v7 = (outEnd - v8) >> 2;
               goto LABEL_37;
             }
           }
@@ -583,7 +500,7 @@ LABEL_36:
             goto LABEL_34;
 LABEL_10:
           v8 = v42 + 16;
-          if ( --v43 == 0 )
+          if ( --chunks == 0 )
             goto LABEL_36;
         }
       }
@@ -592,21 +509,19 @@ LABEL_37:
       if ( v7 == 2 )
       {
         v23 = *(const void **)v8;
-        v21 = *v39;
-        v22 = *((uint32_t *)*v39 - 3);
+        v21 = *fileIt;
+        v22 = *((uint32_t *)*fileIt - 3);
         if ( *(uint32_t *)(*(uint32_t *)v8 - 12) == v22 )
           goto LABEL_50;
         goto LABEL_48;
       }
       if ( v7 == 3 )
       {
-        v21 = *v39;
-        v22 = *((uint32_t *)*v39 - 3);
+        v21 = *fileIt;
+        v22 = *((uint32_t *)*fileIt - 3);
         if ( *(uint32_t *)(*(uint32_t *)v8 - 12) == v22 )
         {
-          v32 = *v39;
-          v25 = memcmp(*(const void **)v8, *v39, v22);
-          v21 = v32;
+          v25 = memcmp(*(const void **)v8, *fileIt, v22);
           if ( v25 == 0 )
             goto LABEL_13;
         }
@@ -615,9 +530,7 @@ LABEL_37:
         if ( *(uint32_t *)(*(uint32_t *)v8 - 12) == v22 )
         {
 LABEL_50:
-          v31 = v21;
           v24 = memcmp(v23, v21, v22);
-          v21 = v31;
           if ( v24 == 0 )
             goto LABEL_13;
         }
@@ -627,50 +540,50 @@ LABEL_48:
       }
       if ( v7 != 1 )
       {
-        v8 = v38;
+        v8 = outEnd;
 LABEL_13:
-        if ( v38 != v8 )
+        if ( outEnd != v8 )
           goto LABEL_14;
 LABEL_27:
-        v17 = v38;
-        if ( v38 != *((char **)a3 + 2) )
+        v17 = outEnd;
+        if ( outEnd != *((char **)a3 + 2) )
           goto LABEL_28;
         goto LABEL_45;
       }
-      v21 = *v39;
-      v22 = *((uint32_t *)*v39 - 3);
+      v21 = *fileIt;
+      v22 = *((uint32_t *)*fileIt - 3);
 LABEL_42:
       if ( *(uint32_t *)(*(uint32_t *)v8 - 12) != v22 )
         goto LABEL_27;
       if ( memcmp(*(const void **)v8, v21, v22) == 0 )
         goto LABEL_13;
-      v17 = v38;
-      if ( v38 != *((char **)a3 + 2) )
+      v17 = outEnd;
+      if ( outEnd != *((char **)a3 + 2) )
       {
 LABEL_28:
         v18 = 0;
         if ( v17 != nullptr )
         {
-          g4_std::string::construct_copy(v17, v39);
-          v37 = v45;
+          g4_std::string::construct_copy(v17, fileIt);
+          archEnd = archiveFiles.end;
           v18 = *((uint32_t *)a3 + 1);
         }
         *((uint32_t *)a3 + 1) = v18 + 4;
         goto LABEL_31;
       }
 LABEL_45:
-      g4_std::vector_string_86c307::M_insert_aux((int *)a3, v17, (int)(uintptr_t)(v39));
-      v37 = v45;
+      g4_std::vector_string_86c307::M_insert_aux((int *)a3, v17, (int)(uintptr_t)(fileIt));
+      archEnd = archiveFiles.end;
 LABEL_31:
-      ++v35;
+      ++addedCount;
 LABEL_14:
-      ++v39;
+      ++fileIt;
     }
-    while ( v39 != v37 );
-    v39 = v44;
-    if ( v44 != v37 )
+    while ( fileIt != archEnd );
+    fileIt = archiveFiles.begin;
+    if ( archiveFiles.begin != archEnd )
     {
-      v13 = v44;
+      v13 = archiveFiles.begin;
       do
       {
         v14 = (uint32_t *)((char *)*v13 - 12);
@@ -678,18 +591,18 @@ LABEL_14:
           g4_std::string::Rep::M_destroy(v14);
         ++v13;
       }
-      while ( v13 != v37 );
-      v39 = v44;
+      while ( v13 != archEnd );
+      fileIt = archiveFiles.begin;
     }
 LABEL_20:
-    if ( v39 != nullptr )
-      opDelete(v39);
+    if ( fileIt != nullptr )
+      opDelete(fileIt);
     v3 = *((uint32_t **)self + 2);
 LABEL_23:
-    v36 += 2;
+    archIt += 2;
   }
-  while ( v36 != v3 );
-  return v35;
+  while ( archIt != v3 );
+  return addedCount;
 }
 
 

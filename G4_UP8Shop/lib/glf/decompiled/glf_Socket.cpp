@@ -582,16 +582,8 @@ int glf::Socket::Accept(int a1, int a2)
   int v3;
   int fd;
   int v5;
-  typedef socklen_t _g4_t_addr_len;
-  typedef struct sockaddr _g4_t_addr;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_addr_len)) > _g4_s0 ? (12u + sizeof(_g4_t_addr_len)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_addr)) > _g4_s1 ? (16u + sizeof(_g4_t_addr)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_addr_len &addr_len = *reinterpret_cast<_g4_t_addr_len *>(_g4_sf + 12u);
-  _g4_t_addr &addr = *reinterpret_cast<_g4_t_addr *>(_g4_sf + 16u);
+  socklen_t addr_len;
+  struct sockaddr addr;
 
   v2 = 0;
   v3 = *(uint32_t *)(a1 + 28);
@@ -786,25 +778,13 @@ ssize_t glf::Socket::ReceiveFrom(int a1, int a2, void *buf, size_t n)
   ssize_t v6;
   int LastError;
   unsigned int v8;
-  typedef int _g4_t_v9;
-  typedef socklen_t _g4_t_addr_len;
-  typedef struct sockaddr _g4_t_addr;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v9)) > _g4_s0 ? (0u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_addr_len)) > _g4_s1 ? (16u + sizeof(_g4_t_addr_len)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_addr)) > _g4_s2 ? (20u + sizeof(_g4_t_addr)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 0u);
-  _g4_t_addr_len &addr_len = *reinterpret_cast<_g4_t_addr_len *>(_g4_sf + 16u);
-  _g4_t_addr &addr = *reinterpret_cast<_g4_t_addr *>(_g4_sf + 20u);
+  socklen_t addr_len;
+  struct sockaddr addr;
 
   if ( *(uint8_t *)(a1 + 20) != 0 )
   {
     v5 = *(uint32_t *)(a1 + 28);
     addr_len = 16;
-    v9 = v5;
     v6 = recvfrom(*(uint32_t *)(v5 + 4), buf, n, 0, &addr, &addr_len);
     LastError = glf::SocketGetLastError();
     v8 = *(uint32_t *)&addr.sa_data[2];
@@ -813,7 +793,7 @@ ssize_t glf::Socket::ReceiveFrom(int a1, int a2, void *buf, size_t n)
       if ( LastError == 11 )
         v6 = 0;
       else
-        *(uint32_t *)(*(uint32_t *)v9 + 24) = 7;
+        *(uint32_t *)(*(uint32_t *)v5 + 24) = 7;
       v8 = *(uint32_t *)&addr.sa_data[2];
     }
     *(uint32_t *)a2 = __builtin_bswap32(v8);
@@ -834,16 +814,8 @@ ssize_t glf::Socket::ReceiveFrom(int a1, int a2, void *buf, size_t n)
 int glf::Socket::GetAddress(int a1, int a2)
 {
   int *v2;
-  typedef socklen_t _g4_t_len;
-  typedef struct sockaddr _g4_t_addr;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_len)) > _g4_s0 ? (0u + sizeof(_g4_t_len)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_addr)) > _g4_s1 ? (4u + sizeof(_g4_t_addr)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_len &len = *reinterpret_cast<_g4_t_len *>(_g4_sf + 0u);
-  _g4_t_addr &addr = *reinterpret_cast<_g4_t_addr *>(_g4_sf + 4u);
+  socklen_t len;
+  struct sockaddr addr;
 
   v2 = *(int **)(a1 + 28);
   len = 16;

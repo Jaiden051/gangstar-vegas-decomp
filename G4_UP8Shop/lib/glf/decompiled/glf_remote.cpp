@@ -171,37 +171,14 @@ const char * glf::remote::Controller::ReceiveIdentification(glf::remote::Control
   char *v16;
   const char *result;
   char *v18;
-  typedef const char *_g4_t_v19;
-  typedef char _g4_t_v20;
-  typedef char _g4_t_v21;
-  typedef uint8_t _g4_t_v22[3];
-  typedef const char *_g4_t_v23;
-  typedef const char *_g4_t_v24;
-  typedef uint32_t _g4_t_v25[4];
-  typedef uint32_t _g4_t_v26[7];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (4u + sizeof(_g4_t_v19)) > _g4_s0 ? (4u + sizeof(_g4_t_v19)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v20)) > _g4_s1 ? (28u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v21)) > _g4_s2 ? (28u + sizeof(_g4_t_v21)) : _g4_s2,
-    _g4_s4 = (45u + sizeof(_g4_t_v22)) > _g4_s3 ? (45u + sizeof(_g4_t_v22)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v23)) > _g4_s4 ? (48u + sizeof(_g4_t_v23)) : _g4_s4,
-    _g4_s6 = (64u + sizeof(_g4_t_v24)) > _g4_s5 ? (64u + sizeof(_g4_t_v24)) : _g4_s5,
-    _g4_s7 = (80u + sizeof(_g4_t_v25)) > _g4_s6 ? (80u + sizeof(_g4_t_v25)) : _g4_s6,
-    _g4_s8 = (96u + sizeof(_g4_t_v26)) > _g4_s7 ? (96u + sizeof(_g4_t_v26)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 4u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 28u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 28u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 45u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 48u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 64u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 80u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 96u);
+  const char *hostname;
+  const char *platform;
+  uint32_t tmpHost;
+  uint32_t tmpPlat;
 
-  v23 = (const char *)&dword_213B814;
-  v25[0] = (uint32_t)(uintptr_t)(&dword_213B814);
+  (void)self;
+  hostname = (const char *)&dword_213B814;
+  tmpHost = (uint32_t)(uintptr_t)(&dword_213B814);
   while ( 1 )
   {
     v7 = *((char **)a2 + 2);
@@ -211,35 +188,33 @@ const char * glf::remote::Controller::ReceiveIdentification(glf::remote::Control
     *((uint32_t *)a2 + 2) = (uint32_t)(uintptr_t)(v7 + 1);
     if ( v2 == 0 )
       break;
-    v3 = v25[0];
-    v4 = *(uint32_t *)(v25[0] - 12);
+    v3 = tmpHost;
+    v4 = *(uint32_t *)(tmpHost - 12);
     v5 = v4 + 1;
-    if ( (unsigned int)(v4 + 1) > *(uint32_t *)(v25[0] - 8) || *(int *)(v25[0] - 4) > 0 )
+    if ( (unsigned int)(v4 + 1) > *(uint32_t *)(tmpHost - 8) || *(int *)(tmpHost - 4) > 0 )
     {
-      v20 = v2;
-      sub_1939B80(v25, v4 + 1);
-      v3 = v25[0];
-      v2 = v20;
-      v4 = *(uint32_t *)(v25[0] - 12);
+      sub_1939B80(&tmpHost, v4 + 1);
+      v3 = tmpHost;
+      v4 = *(uint32_t *)(tmpHost - 12);
     }
     *(uint8_t *)(v3 + v4) = v2;
-    v6 = v25[0];
-    if ( (uint32_t *)(v25[0] - 12) != dword_213B808 )
+    v6 = tmpHost;
+    if ( (uint32_t *)(tmpHost - 12) != dword_213B808 )
     {
-      *(uint32_t *)(v25[0] - 4) = 0;
+      *(uint32_t *)(tmpHost - 4) = 0;
       *(uint32_t *)(v6 - 12) = v5;
       *(uint8_t *)(v6 + v5) = 0;
     }
   }
-  g4_std::string::assign_str(&v23, v25);
-  v8 = (void *)(v25[0] - 12);
-  if ( (uint32_t *)(v25[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v25[0] - 4), 0xFFFFFFFF) <= 0 )
+  g4_std::string::assign_str(&hostname, &tmpHost);
+  v8 = (void *)(tmpHost - 12);
+  if ( (uint32_t *)(tmpHost - 12) != dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(tmpHost - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std::string::Rep::M_destroy(v8);
   }
-  v24 = (const char *)&dword_213B814;
-  v26[0] = (uint32_t)(uintptr_t)(&dword_213B814);
+  platform = (const char *)&dword_213B814;
+  tmpPlat = (uint32_t)(uintptr_t)(&dword_213B814);
   while ( 1 )
   {
     v14 = *((char **)a2 + 2);
@@ -249,47 +224,44 @@ const char * glf::remote::Controller::ReceiveIdentification(glf::remote::Control
     *((uint32_t *)a2 + 2) = (uint32_t)(uintptr_t)(v14 + 1);
     if ( v9 == 0 )
       break;
-    v10 = v26[0];
-    v11 = *(uint32_t *)(v26[0] - 12);
+    v10 = tmpPlat;
+    v11 = *(uint32_t *)(tmpPlat - 12);
     v12 = v11 + 1;
-    if ( (unsigned int)(v11 + 1) > *(uint32_t *)(v26[0] - 8) || *(int *)(v26[0] - 4) > 0 )
+    if ( (unsigned int)(v11 + 1) > *(uint32_t *)(tmpPlat - 8) || *(int *)(tmpPlat - 4) > 0 )
     {
-      v21 = v9;
-      sub_1939B80(v26, v11 + 1);
-      v10 = v26[0];
-      v9 = v21;
-      v11 = *(uint32_t *)(v26[0] - 12);
+      sub_1939B80(&tmpPlat, v11 + 1);
+      v10 = tmpPlat;
+      v11 = *(uint32_t *)(tmpPlat - 12);
     }
     *(uint8_t *)(v10 + v11) = v9;
-    v13 = v26[0];
-    if ( (uint32_t *)(v26[0] - 12) != dword_213B808 )
+    v13 = tmpPlat;
+    if ( (uint32_t *)(tmpPlat - 12) != dword_213B808 )
     {
-      *(uint32_t *)(v26[0] - 4) = 0;
+      *(uint32_t *)(tmpPlat - 4) = 0;
       *(uint32_t *)(v13 - 12) = v12;
       *(uint8_t *)(v13 + v12) = 0;
     }
   }
-  g4_std::string::assign_str(&v24, v26);
-  v15 = (void *)(v26[0] - 12);
-  if ( (uint32_t *)(v26[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v26[0] - 4), 0xFFFFFFFF) <= 0 )
+  g4_std::string::assign_str(&platform, &tmpPlat);
+  v15 = (void *)(tmpPlat - 12);
+  if ( (uint32_t *)(tmpPlat - 12) != dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(tmpPlat - 4), 0xFFFFFFFF) <= 0 )
   {
-    v19 = (const char *)(v22);
     g4_std::string::Rep::M_destroy(v15);
   }
-  glf::Console::Print((glf::Console::Self *)"Receive identification from:\n", v19);
-  glf::Console::Print((glf::Console::Self *)" - Hostname: %s\n", v23);
-  glf::Console::Print((glf::Console::Self *)" - Platform: %s\n", v24);
-  v16 = (char *)(v24 - 12);
-  if ( v24 - 12 != (const char *)dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)v24 - 1, 0xFFFFFFFF) <= 0 )
+  glf::Console::Print((glf::Console::Self *)"Receive identification from:\n");
+  glf::Console::Print((glf::Console::Self *)" - Hostname: %s\n", hostname);
+  glf::Console::Print((glf::Console::Self *)" - Platform: %s\n", platform);
+  v16 = (char *)(platform - 12);
+  if ( platform - 12 != (const char *)dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)platform - 1, 0xFFFFFFFF) <= 0 )
   {
     g4_std::string::Rep::M_destroy(v16);
   }
-  result = v23;
-  v18 = (char *)(v23 - 12);
-  if ( v23 - 12 != (const char *)dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)v23 - 1, 0xFFFFFFFF) <= 0 )
+  result = hostname;
+  v18 = (char *)(hostname - 12);
+  if ( hostname - 12 != (const char *)dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)hostname - 1, 0xFFFFFFFF) <= 0 )
   {
     return (g4_std::string::Rep::M_destroy(v18), (const char *)0);
   }
@@ -306,119 +278,65 @@ int glf::remote::Controller::ReceiveMessages(glf::remote::Controller::Self *self
   int result;
   uint8_t *v3;
   bool v4;
-  uint8_t *v5;
-  int v6;
-  typedef const char *_g4_t_v7;
-  typedef uint8_t *_g4_t_v8;
-  typedef uint8_t *_g4_t_v9;
-  typedef uint8_t *_g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef uint8_t _g4_t_v14;
-  typedef char _g4_t_v15;
-  typedef char _g4_t_v16;
-  typedef uint32_t _g4_t_v17[4];
-  typedef uint8_t _g4_t_v18[4108];
-  enum : size_t {
-    _g4_s0 = 4224u,
-    _g4_s1 = (4u + sizeof(_g4_t_v7)) > _g4_s0 ? (4u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v8)) > _g4_s1 ? (16u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v9)) > _g4_s2 ? (16u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v10)) > _g4_s3 ? (16u + sizeof(_g4_t_v10)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v11)) > _g4_s4 ? (20u + sizeof(_g4_t_v11)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v12)) > _g4_s5 ? (20u + sizeof(_g4_t_v12)) : _g4_s5,
-    _g4_s7 = (20u + sizeof(_g4_t_v13)) > _g4_s6 ? (20u + sizeof(_g4_t_v13)) : _g4_s6,
-    _g4_s8 = (25u + sizeof(_g4_t_v14)) > _g4_s7 ? (25u + sizeof(_g4_t_v14)) : _g4_s7,
-    _g4_s9 = (26u + sizeof(_g4_t_v15)) > _g4_s8 ? (26u + sizeof(_g4_t_v15)) : _g4_s8,
-    _g4_s10 = (27u + sizeof(_g4_t_v16)) > _g4_s9 ? (27u + sizeof(_g4_t_v16)) : _g4_s9,
-    _g4_s11 = (32u + sizeof(_g4_t_v17)) > _g4_s10 ? (32u + sizeof(_g4_t_v17)) : _g4_s10,
-    _g4_s12 = (48u + sizeof(_g4_t_v18)) > _g4_s11 ? (48u + sizeof(_g4_t_v18)) : _g4_s11
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s12];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 16u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 20u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 20u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 20u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 25u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 26u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 27u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 32u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 48u);
+  uint8_t msgLen;
+  char magic1;
+  char msgType;
+  uint32_t reader[4];
+  uint8_t recvBuf[4096];
 
   v1 = (glf::Socket::Self *)((glf::remote::Controller::Self *)((char *)self + 28));
 LABEL_2:
   while ( 1 )
   {
-    result = glf::Socket::Receive(v1, v18, 0x1000u, 0);
+    result = glf::Socket::Receive(v1, recvBuf, 0x1000u, 0);
     if ( result <= 0 )
       return result;
-    v3 = v18;
+    v3 = recvBuf;
     while ( (unsigned int)result > 3 )
     {
-      v17[1] = (uint32_t)(uintptr_t)(v3);
+      reader[1] = (uint32_t)(uintptr_t)(v3);
       v4 = *v3 == 82;
-      v17[0] = ((uint32_t)(uintptr_t)&off_206E638);
-      v17[3] = (uint32_t)(uintptr_t)(&v3[result]);
-      v15 = v3[1];
-      v16 = v3[2];
-      v14 = v3[3];
-      v17[2] = (uint32_t)(uintptr_t)(v3 + 4);
-      if ( !v4 || v15 != 77 )
+      reader[0] = ((uint32_t)(uintptr_t)&off_206E638);
+      reader[3] = (uint32_t)(uintptr_t)(&v3[result]);
+      magic1 = v3[1];
+      msgType = v3[2];
+      msgLen = v3[3];
+      reader[2] = (uint32_t)(uintptr_t)(v3 + 4);
+      if ( !v4 || magic1 != 77 )
       {
-        glf::Console::Print((glf::Console::Self *)"Not a remote message\n", v7);
+        glf::Console::Print((glf::Console::Self *)"Not a remote message\n");
 LABEL_7:
-        v17[0] = ((uint32_t)(uintptr_t)&off_206D878);
+        reader[0] = ((uint32_t)(uintptr_t)&off_206D878);
         goto LABEL_2;
       }
-      if ( result < (unsigned int)v14 )
+      if ( result < (unsigned int)msgLen )
       {
-        glf::Console::Print((glf::Console::Self *)"Bad message size\n", v7);
+        glf::Console::Print((glf::Console::Self *)"Bad message size\n");
         goto LABEL_7;
       }
-      if ( v16 == 73 )
+      if ( msgType == 73 )
       {
-        v12 = result;
-        v9 = v3;
-        glf::remote::Controller::ReceiveIdentification(self, (glf::ByteArrayReader<std::allocator<char>> *)v17);
-        v6 = v12;
-        v5 = v9;
+        glf::remote::Controller::ReceiveIdentification(self, (glf::ByteArrayReader<std::allocator<char>> *)reader);
       }
-      else if ( v16 == 81 )
+      else if ( msgType == 81 )
       {
-        v13 = result;
-        v10 = v3;
         glf::Socket::Close(v1);
-        v6 = v13;
-        v5 = v10;
+      }
+      else if ( msgType == 69 )
+      {
+        glf::remote::Controller::ReceiveEvent(self, (glf::ByteArrayReader<std::allocator<char>> *)reader);
       }
       else
       {
-        v11 = result;
-        v8 = v3;
-        if ( v16 == 69 )
-        {
-          glf::remote::Controller::ReceiveEvent(self, (glf::ByteArrayReader<std::allocator<char>> *)v17);
-          v6 = v11;
-          v5 = v8;
-        }
-        else
-        {
-          glf::Console::Print((glf::Console::Self *)"Unknown message type\n", v7);
-          v5 = v8;
-          v6 = v11;
-        }
+        glf::Console::Print((glf::Console::Self *)"Unknown message type\n");
       }
-      result = v6 - v14;
-      v3 = &v5[v14];
-      v17[0] = ((uint32_t)(uintptr_t)&off_206D878);
+      result -= msgLen;
+      v3 += msgLen;
+      reader[0] = ((uint32_t)(uintptr_t)&off_206D878);
       if ( result <= 0 )
         goto LABEL_2;
     }
-    glf::Console::Print((glf::Console::Self *)"Too small message size\n", v7);
+    glf::Console::Print((glf::Console::Self *)"Too small message size\n");
   }
 }
 
