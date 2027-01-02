@@ -929,49 +929,18 @@ void ** glotv3::EventList::addRootPairWithSerDesType(int a1, uint8_t **a2, uint3
   uint8_t *v27;
   uint32_t *v28;
   const void **v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *_g4_t_v33;
-  typedef unsigned int _g4_t_v34;
-  typedef const void **_g4_t_v35;
-  typedef unsigned int *_g4_t_v36;
-  typedef uint8_t *_g4_t_v37;
-  typedef uint8_t *_g4_t_v38;
-  typedef uint8_t *_g4_t_v39;
-  typedef int _g4_t_v40[3];
-  typedef int _g4_t_v41;
-  typedef int _g4_t_v42[7];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v30)) > _g4_s0 ? (12u + sizeof(_g4_t_v30)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v31)) > _g4_s1 ? (12u + sizeof(_g4_t_v31)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v32)) > _g4_s2 ? (12u + sizeof(_g4_t_v32)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v33)) > _g4_s3 ? (12u + sizeof(_g4_t_v33)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v34)) > _g4_s4 ? (16u + sizeof(_g4_t_v34)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v35)) > _g4_s5 ? (20u + sizeof(_g4_t_v35)) : _g4_s5,
-    _g4_s7 = (24u + sizeof(_g4_t_v36)) > _g4_s6 ? (24u + sizeof(_g4_t_v36)) : _g4_s6,
-    _g4_s8 = (28u + sizeof(_g4_t_v37)) > _g4_s7 ? (28u + sizeof(_g4_t_v37)) : _g4_s7,
-    _g4_s9 = (28u + sizeof(_g4_t_v38)) > _g4_s8 ? (28u + sizeof(_g4_t_v38)) : _g4_s8,
-    _g4_s10 = (28u + sizeof(_g4_t_v39)) > _g4_s9 ? (28u + sizeof(_g4_t_v39)) : _g4_s9,
-    _g4_s11 = (32u + sizeof(_g4_t_v40)) > _g4_s10 ? (32u + sizeof(_g4_t_v40)) : _g4_s10,
-    _g4_s12 = (44u + sizeof(_g4_t_v41)) > _g4_s11 ? (44u + sizeof(_g4_t_v41)) : _g4_s11,
-    _g4_s13 = (48u + sizeof(_g4_t_v42)) > _g4_s12 ? (48u + sizeof(_g4_t_v42)) : _g4_s12
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s13];
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 12u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 12u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 12u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 12u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 16u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 20u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 24u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 28u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 28u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 28u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 32u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 44u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 48u);
+  int v30;
+  int v31;
+  int v32;
+  rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *v33;
+  unsigned int v34;
+  const void **v35;
+  unsigned int *v36;
+  uint8_t *v37;
+  uint8_t *v38;
+  uint8_t *v39;
+  int v40[4];
+  int v42[4];
 
   v3 = (unsigned int *)rapidjson::GenericValue<rapidjson::UTF8<char>,rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>>::opIndex(
                          (rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *)(a1 + 40),
@@ -1195,7 +1164,7 @@ LABEL_51:
     v22 = a3[3];
     if ( (uint8_t)v22 == 5 )
     {
-      v41 = 0;
+      v40[3] = 0;
       v23 = *(rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> **)(a1 + 56);
       if ( (v22 & 0x100000) == 0 )
       {
@@ -1220,7 +1189,7 @@ LABEL_51:
         v24 = v27 - v26;
         v25 = v24 + 1;
       }
-      v41 = 3145733;
+      v40[3] = 3145733;
       v40[0] = (int)(uintptr_t)((void *)(uintptr_t)rapidjson_decompiled::MemoryPoolAllocator_Malloc(v23, v25));
       v40[1] = v24;
       memcpy((void *)v40[0], v26, v24);
@@ -1491,7 +1460,7 @@ int glotv3::EventList::setDefaultKeysValues(glotv3::EventList::Self *self)
 {
   uint32_t *v1;
   uint32_t *v2;
-  int v3;
+  glotv3::TrackingManager::Self *v3;
   volatile int32_t *v4;
   int v5;
   int v6;
@@ -1531,247 +1500,108 @@ int glotv3::EventList::setDefaultKeysValues(glotv3::EventList::Self *self)
   glotv3::TrackingManager::Self *v40;
   void *GGID;
   volatile int32_t *v42;
-  int v43;
+  glotv3::TrackingManager::Self *v43;
   volatile int32_t *v44;
-  typedef glotv3::EventValue::Self *_g4_t_v46;
-  typedef glotv3::EventValue::Self *_g4_t_UTCAsSeconds;
-  typedef glotv3::EventValue::Self *_g4_t_v48;
-  typedef glotv3::EventValue::Self *_g4_t_v49;
-  typedef glotv3::EventValue::Self *_g4_t_v50;
-  typedef glotv3::EventValue::Self *_g4_t_v51;
-  typedef glotv3::EventValue::Self *_g4_t_v52;
-  typedef glotv3::EventValue::Self *_g4_t_v53;
-  typedef glotv3::EventValue::Self *_g4_t_v54;
-  typedef glotv3::EventList::Self *_g4_t_v55;
-  typedef void *_g4_t_v56[4];
-  typedef void *_g4_t_v57[4];
-  typedef void *_g4_t_v58[4];
-  typedef void *_g4_t_v59[4];
-  typedef void *_g4_t_v60[4];
-  typedef void *_g4_t_v61[4];
-  typedef void *_g4_t_v62[4];
-  typedef void *_g4_t_v63[4];
-  typedef void *_g4_t_v64[4];
-  typedef void *_g4_t_v65[3];
-  typedef char _g4_t_v66[4];
-  typedef void *_g4_t_s1;
-  typedef uint8_t *_g4_t_v68;
-  typedef char _g4_t_v69[4];
-  typedef uint8_t *_g4_t_v70;
-  typedef uint8_t *_g4_t_v71;
-  typedef uint8_t *_g4_t_v72;
-  typedef uint8_t *_g4_t_v73;
-  typedef uint8_t *_g4_t_v74;
-  typedef uint8_t *_g4_t_v75;
-  typedef uint8_t *_g4_t_v76;
-  typedef uint8_t *_g4_t_v77;
-  typedef uint8_t *_g4_t_v78;
-  typedef uint8_t *_g4_t_v79;
-  typedef uint8_t *_g4_t_v80;
-  typedef uint8_t *_g4_t_v81;
-  typedef uint8_t *_g4_t_v82;
-  typedef uint8_t *_g4_t_v83;
-  typedef uint8_t *_g4_t_v84;
-  typedef int _g4_t_v85;
-  typedef volatile int32_t *_g4_t_v86;
-  typedef glotv3::TrackingManager::Self *_g4_t_v87;
-  typedef volatile int32_t *_g4_t_v88;
-  typedef int _g4_t_v89;
-  typedef volatile int32_t *_g4_t_v90;
-  typedef void *_g4_t_v91[7];
-  typedef uint32_t *_g4_t_v92;
-  typedef int _g4_t_v93;
-  typedef int _g4_t_v94;
-  typedef int _g4_t_v95;
-  typedef int _g4_t_v96;
-  typedef void *_g4_t_v97[7];
-  typedef uint32_t *_g4_t_v98;
-  typedef int _g4_t_v99;
-  typedef int _g4_t_v100;
-  typedef int _g4_t_v101;
-  typedef int _g4_t_v102;
-  typedef void *_g4_t_v103[7];
-  typedef uint32_t *_g4_t_v104;
-  typedef int _g4_t_v105;
-  typedef int _g4_t_v106;
-  typedef int _g4_t_v107;
-  typedef int _g4_t_v108;
-  typedef glotv3::EventList::Self **_g4_t_v109;
-  enum : size_t {
-    _g4_s0 = 496u,
-    _g4_s1 = (0u + sizeof(_g4_t_v46)) > _g4_s0 ? (0u + sizeof(_g4_t_v46)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_UTCAsSeconds)) > _g4_s1 ? (0u + sizeof(_g4_t_UTCAsSeconds)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_v48)) > _g4_s2 ? (0u + sizeof(_g4_t_v48)) : _g4_s2,
-    _g4_s4 = (0u + sizeof(_g4_t_v49)) > _g4_s3 ? (0u + sizeof(_g4_t_v49)) : _g4_s3,
-    _g4_s5 = (0u + sizeof(_g4_t_v50)) > _g4_s4 ? (0u + sizeof(_g4_t_v50)) : _g4_s4,
-    _g4_s6 = (0u + sizeof(_g4_t_v51)) > _g4_s5 ? (0u + sizeof(_g4_t_v51)) : _g4_s5,
-    _g4_s7 = (0u + sizeof(_g4_t_v52)) > _g4_s6 ? (0u + sizeof(_g4_t_v52)) : _g4_s6,
-    _g4_s8 = (0u + sizeof(_g4_t_v53)) > _g4_s7 ? (0u + sizeof(_g4_t_v53)) : _g4_s7,
-    _g4_s9 = (0u + sizeof(_g4_t_v54)) > _g4_s8 ? (0u + sizeof(_g4_t_v54)) : _g4_s8,
-    _g4_s10 = (4u + sizeof(_g4_t_v55)) > _g4_s9 ? (4u + sizeof(_g4_t_v55)) : _g4_s9,
-    _g4_s11 = (8u + sizeof(_g4_t_v56)) > _g4_s10 ? (8u + sizeof(_g4_t_v56)) : _g4_s10,
-    _g4_s12 = (24u + sizeof(_g4_t_v57)) > _g4_s11 ? (24u + sizeof(_g4_t_v57)) : _g4_s11,
-    _g4_s13 = (40u + sizeof(_g4_t_v58)) > _g4_s12 ? (40u + sizeof(_g4_t_v58)) : _g4_s12,
-    _g4_s14 = (56u + sizeof(_g4_t_v59)) > _g4_s13 ? (56u + sizeof(_g4_t_v59)) : _g4_s13,
-    _g4_s15 = (72u + sizeof(_g4_t_v60)) > _g4_s14 ? (72u + sizeof(_g4_t_v60)) : _g4_s14,
-    _g4_s16 = (88u + sizeof(_g4_t_v61)) > _g4_s15 ? (88u + sizeof(_g4_t_v61)) : _g4_s15,
-    _g4_s17 = (104u + sizeof(_g4_t_v62)) > _g4_s16 ? (104u + sizeof(_g4_t_v62)) : _g4_s16,
-    _g4_s18 = (120u + sizeof(_g4_t_v63)) > _g4_s17 ? (120u + sizeof(_g4_t_v63)) : _g4_s17,
-    _g4_s19 = (136u + sizeof(_g4_t_v64)) > _g4_s18 ? (136u + sizeof(_g4_t_v64)) : _g4_s18,
-    _g4_s20 = (152u + sizeof(_g4_t_v65)) > _g4_s19 ? (152u + sizeof(_g4_t_v65)) : _g4_s19,
-    _g4_s21 = (164u + sizeof(_g4_t_v66)) > _g4_s20 ? (164u + sizeof(_g4_t_v66)) : _g4_s20,
-    _g4_s22 = (168u + sizeof(_g4_t_s1)) > _g4_s21 ? (168u + sizeof(_g4_t_s1)) : _g4_s21,
-    _g4_s23 = (172u + sizeof(_g4_t_v68)) > _g4_s22 ? (172u + sizeof(_g4_t_v68)) : _g4_s22,
-    _g4_s24 = (176u + sizeof(_g4_t_v69)) > _g4_s23 ? (176u + sizeof(_g4_t_v69)) : _g4_s23,
-    _g4_s25 = (180u + sizeof(_g4_t_v70)) > _g4_s24 ? (180u + sizeof(_g4_t_v70)) : _g4_s24,
-    _g4_s26 = (184u + sizeof(_g4_t_v71)) > _g4_s25 ? (184u + sizeof(_g4_t_v71)) : _g4_s25,
-    _g4_s27 = (188u + sizeof(_g4_t_v72)) > _g4_s26 ? (188u + sizeof(_g4_t_v72)) : _g4_s26,
-    _g4_s28 = (192u + sizeof(_g4_t_v73)) > _g4_s27 ? (192u + sizeof(_g4_t_v73)) : _g4_s27,
-    _g4_s29 = (196u + sizeof(_g4_t_v74)) > _g4_s28 ? (196u + sizeof(_g4_t_v74)) : _g4_s28,
-    _g4_s30 = (200u + sizeof(_g4_t_v75)) > _g4_s29 ? (200u + sizeof(_g4_t_v75)) : _g4_s29,
-    _g4_s31 = (204u + sizeof(_g4_t_v76)) > _g4_s30 ? (204u + sizeof(_g4_t_v76)) : _g4_s30,
-    _g4_s32 = (208u + sizeof(_g4_t_v77)) > _g4_s31 ? (208u + sizeof(_g4_t_v77)) : _g4_s31,
-    _g4_s33 = (212u + sizeof(_g4_t_v78)) > _g4_s32 ? (212u + sizeof(_g4_t_v78)) : _g4_s32,
-    _g4_s34 = (216u + sizeof(_g4_t_v79)) > _g4_s33 ? (216u + sizeof(_g4_t_v79)) : _g4_s33,
-    _g4_s35 = (220u + sizeof(_g4_t_v80)) > _g4_s34 ? (220u + sizeof(_g4_t_v80)) : _g4_s34,
-    _g4_s36 = (224u + sizeof(_g4_t_v81)) > _g4_s35 ? (224u + sizeof(_g4_t_v81)) : _g4_s35,
-    _g4_s37 = (228u + sizeof(_g4_t_v82)) > _g4_s36 ? (228u + sizeof(_g4_t_v82)) : _g4_s36,
-    _g4_s38 = (232u + sizeof(_g4_t_v83)) > _g4_s37 ? (232u + sizeof(_g4_t_v83)) : _g4_s37,
-    _g4_s39 = (236u + sizeof(_g4_t_v84)) > _g4_s38 ? (236u + sizeof(_g4_t_v84)) : _g4_s38,
-    _g4_s40 = (240u + sizeof(_g4_t_v85)) > _g4_s39 ? (240u + sizeof(_g4_t_v85)) : _g4_s39,
-    _g4_s41 = (244u + sizeof(_g4_t_v86)) > _g4_s40 ? (244u + sizeof(_g4_t_v86)) : _g4_s40,
-    _g4_s42 = (248u + sizeof(_g4_t_v87)) > _g4_s41 ? (248u + sizeof(_g4_t_v87)) : _g4_s41,
-    _g4_s43 = (252u + sizeof(_g4_t_v88)) > _g4_s42 ? (252u + sizeof(_g4_t_v88)) : _g4_s42,
-    _g4_s44 = (256u + sizeof(_g4_t_v89)) > _g4_s43 ? (256u + sizeof(_g4_t_v89)) : _g4_s43,
-    _g4_s45 = (260u + sizeof(_g4_t_v90)) > _g4_s44 ? (260u + sizeof(_g4_t_v90)) : _g4_s44,
-    _g4_s46 = (264u + sizeof(_g4_t_v91)) > _g4_s45 ? (264u + sizeof(_g4_t_v91)) : _g4_s45,
-    _g4_s47 = (292u + sizeof(_g4_t_v92)) > _g4_s46 ? (292u + sizeof(_g4_t_v92)) : _g4_s46,
-    _g4_s48 = (296u + sizeof(_g4_t_v93)) > _g4_s47 ? (296u + sizeof(_g4_t_v93)) : _g4_s47,
-    _g4_s49 = (300u + sizeof(_g4_t_v94)) > _g4_s48 ? (300u + sizeof(_g4_t_v94)) : _g4_s48,
-    _g4_s50 = (304u + sizeof(_g4_t_v95)) > _g4_s49 ? (304u + sizeof(_g4_t_v95)) : _g4_s49,
-    _g4_s51 = (308u + sizeof(_g4_t_v96)) > _g4_s50 ? (308u + sizeof(_g4_t_v96)) : _g4_s50,
-    _g4_s52 = (312u + sizeof(_g4_t_v97)) > _g4_s51 ? (312u + sizeof(_g4_t_v97)) : _g4_s51,
-    _g4_s53 = (340u + sizeof(_g4_t_v98)) > _g4_s52 ? (340u + sizeof(_g4_t_v98)) : _g4_s52,
-    _g4_s54 = (344u + sizeof(_g4_t_v99)) > _g4_s53 ? (344u + sizeof(_g4_t_v99)) : _g4_s53,
-    _g4_s55 = (348u + sizeof(_g4_t_v100)) > _g4_s54 ? (348u + sizeof(_g4_t_v100)) : _g4_s54,
-    _g4_s56 = (352u + sizeof(_g4_t_v101)) > _g4_s55 ? (352u + sizeof(_g4_t_v101)) : _g4_s55,
-    _g4_s57 = (356u + sizeof(_g4_t_v102)) > _g4_s56 ? (356u + sizeof(_g4_t_v102)) : _g4_s56,
-    _g4_s58 = (360u + sizeof(_g4_t_v103)) > _g4_s57 ? (360u + sizeof(_g4_t_v103)) : _g4_s57,
-    _g4_s59 = (388u + sizeof(_g4_t_v104)) > _g4_s58 ? (388u + sizeof(_g4_t_v104)) : _g4_s58,
-    _g4_s60 = (392u + sizeof(_g4_t_v105)) > _g4_s59 ? (392u + sizeof(_g4_t_v105)) : _g4_s59,
-    _g4_s61 = (396u + sizeof(_g4_t_v106)) > _g4_s60 ? (396u + sizeof(_g4_t_v106)) : _g4_s60,
-    _g4_s62 = (400u + sizeof(_g4_t_v107)) > _g4_s61 ? (400u + sizeof(_g4_t_v107)) : _g4_s61,
-    _g4_s63 = (404u + sizeof(_g4_t_v108)) > _g4_s62 ? (404u + sizeof(_g4_t_v108)) : _g4_s62,
-    _g4_s64 = (416u + sizeof(_g4_t_v109)) > _g4_s63 ? (416u + sizeof(_g4_t_v109)) : _g4_s63
+  glotv3::EventValue::Self *v46;
+  glotv3::EventValue::Self *UTCAsSeconds;
+  glotv3::EventValue::Self *v48;
+  glotv3::EventValue::Self *v49;
+  glotv3::EventValue::Self *v50;
+  glotv3::EventValue::Self *v51;
+  glotv3::EventValue::Self *v52;
+  glotv3::EventValue::Self *v53;
+  glotv3::EventValue::Self *v54;
+  glotv3::EventList::Self *v55;
+  void *v56;
+  void *v57;
+  void *v58;
+  void *v59;
+  void *v60;
+  void *v61;
+  void *v62;
+  void *v63;
+  void *v64;
+  void *v65;
+  uint8_t *v66;
+  void *s1;
+  uint8_t *v68;
+  uint8_t *v69;
+  uint8_t *v70;
+  uint8_t *v71;
+  uint8_t *v72;
+  uint8_t *v73;
+  uint8_t *v74;
+  uint8_t *v75;
+  uint8_t *v76;
+  uint8_t *v77;
+  uint8_t *v78;
+  uint8_t *v79;
+  uint8_t *v80;
+  uint8_t *v81;
+  uint8_t *v82;
+  uint8_t *v83;
+  uint8_t *v84;
+  struct TrackingManagerSharedPtr {
+    glotv3::TrackingManager::Self *px;
+    volatile int32_t *pn;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s64];
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 0u);
-  _g4_t_UTCAsSeconds &UTCAsSeconds = *reinterpret_cast<_g4_t_UTCAsSeconds *>(_g4_sf + 0u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 0u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 0u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 0u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 0u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 0u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 0u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 0u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 4u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 8u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 24u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 40u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 56u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 72u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 88u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 104u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 120u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 136u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 152u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 164u);
-  _g4_t_s1 &s1 = *reinterpret_cast<_g4_t_s1 *>(_g4_sf + 168u);
-  _g4_t_v68 &v68 = *reinterpret_cast<_g4_t_v68 *>(_g4_sf + 172u);
-  _g4_t_v69 &v69 = *reinterpret_cast<_g4_t_v69 *>(_g4_sf + 176u);
-  _g4_t_v70 &v70 = *reinterpret_cast<_g4_t_v70 *>(_g4_sf + 180u);
-  _g4_t_v71 &v71 = *reinterpret_cast<_g4_t_v71 *>(_g4_sf + 184u);
-  _g4_t_v72 &v72 = *reinterpret_cast<_g4_t_v72 *>(_g4_sf + 188u);
-  _g4_t_v73 &v73 = *reinterpret_cast<_g4_t_v73 *>(_g4_sf + 192u);
-  _g4_t_v74 &v74 = *reinterpret_cast<_g4_t_v74 *>(_g4_sf + 196u);
-  _g4_t_v75 &v75 = *reinterpret_cast<_g4_t_v75 *>(_g4_sf + 200u);
-  _g4_t_v76 &v76 = *reinterpret_cast<_g4_t_v76 *>(_g4_sf + 204u);
-  _g4_t_v77 &v77 = *reinterpret_cast<_g4_t_v77 *>(_g4_sf + 208u);
-  _g4_t_v78 &v78 = *reinterpret_cast<_g4_t_v78 *>(_g4_sf + 212u);
-  _g4_t_v79 &v79 = *reinterpret_cast<_g4_t_v79 *>(_g4_sf + 216u);
-  _g4_t_v80 &v80 = *reinterpret_cast<_g4_t_v80 *>(_g4_sf + 220u);
-  _g4_t_v81 &v81 = *reinterpret_cast<_g4_t_v81 *>(_g4_sf + 224u);
-  _g4_t_v82 &v82 = *reinterpret_cast<_g4_t_v82 *>(_g4_sf + 228u);
-  _g4_t_v83 &v83 = *reinterpret_cast<_g4_t_v83 *>(_g4_sf + 232u);
-  _g4_t_v84 &v84 = *reinterpret_cast<_g4_t_v84 *>(_g4_sf + 236u);
-  _g4_t_v85 &v85 = *reinterpret_cast<_g4_t_v85 *>(_g4_sf + 240u);
-  _g4_t_v86 &v86 = *reinterpret_cast<_g4_t_v86 *>(_g4_sf + 244u);
-  _g4_t_v87 &v87 = *reinterpret_cast<_g4_t_v87 *>(_g4_sf + 248u);
-  _g4_t_v88 &v88 = *reinterpret_cast<_g4_t_v88 *>(_g4_sf + 252u);
-  _g4_t_v89 &v89 = *reinterpret_cast<_g4_t_v89 *>(_g4_sf + 256u);
-  _g4_t_v90 &v90 = *reinterpret_cast<_g4_t_v90 *>(_g4_sf + 260u);
-  _g4_t_v91 &v91 = *reinterpret_cast<_g4_t_v91 *>(_g4_sf + 264u);
-  _g4_t_v92 &v92 = *reinterpret_cast<_g4_t_v92 *>(_g4_sf + 292u);
-  _g4_t_v93 &v93 = *reinterpret_cast<_g4_t_v93 *>(_g4_sf + 296u);
-  _g4_t_v94 &v94 = *reinterpret_cast<_g4_t_v94 *>(_g4_sf + 300u);
-  _g4_t_v95 &v95 = *reinterpret_cast<_g4_t_v95 *>(_g4_sf + 304u);
-  _g4_t_v96 &v96 = *reinterpret_cast<_g4_t_v96 *>(_g4_sf + 308u);
-  _g4_t_v97 &v97 = *reinterpret_cast<_g4_t_v97 *>(_g4_sf + 312u);
-  _g4_t_v98 &v98 = *reinterpret_cast<_g4_t_v98 *>(_g4_sf + 340u);
-  _g4_t_v99 &v99 = *reinterpret_cast<_g4_t_v99 *>(_g4_sf + 344u);
-  _g4_t_v100 &v100 = *reinterpret_cast<_g4_t_v100 *>(_g4_sf + 348u);
-  _g4_t_v101 &v101 = *reinterpret_cast<_g4_t_v101 *>(_g4_sf + 352u);
-  _g4_t_v102 &v102 = *reinterpret_cast<_g4_t_v102 *>(_g4_sf + 356u);
-  _g4_t_v103 &v103 = *reinterpret_cast<_g4_t_v103 *>(_g4_sf + 360u);
-  _g4_t_v104 &v104 = *reinterpret_cast<_g4_t_v104 *>(_g4_sf + 388u);
-  _g4_t_v105 &v105 = *reinterpret_cast<_g4_t_v105 *>(_g4_sf + 392u);
-  _g4_t_v106 &v106 = *reinterpret_cast<_g4_t_v106 *>(_g4_sf + 396u);
-  _g4_t_v107 &v107 = *reinterpret_cast<_g4_t_v107 *>(_g4_sf + 400u);
-  _g4_t_v108 &v108 = *reinterpret_cast<_g4_t_v108 *>(_g4_sf + 404u);
-  _g4_t_v109 &v109 = *reinterpret_cast<_g4_t_v109 *>(_g4_sf + 416u);
+  TrackingManagerSharedPtr tm1;
+  TrackingManagerSharedPtr tm2;
+  TrackingManagerSharedPtr tm3;
+  struct GlotEventValue {
+    void *fields[7];
+    uint32_t *chunkHead;
+    int chunkCapacity;
+    int userBuffer;
+    int baseAllocator;
+    int ownBaseAllocator;
+  };
+  static_assert(sizeof(GlotEventValue) == 48, "glotv3::EventValue size");
+  GlotEventValue ev1;
+  GlotEventValue ev2;
+  GlotEventValue ev3;
 
-  v109 = &self;
   v55 = self;
-  glotv3::Porting::GetDeviceHDIDFV((glotv3::Porting::Self *)v56);
-  glotv3::Porting::GetDeviceAnonymousId((glotv3::Porting::Self *)v66);
+  glotv3::Porting::GetDeviceHDIDFV((glotv3::Porting::Self *)&v56);
+  glotv3::Porting::GetDeviceAnonymousId((glotv3::Porting::Self *)&v66);
   glotv3::Porting::GetDeviceIdentifier((glotv3::Porting::Self *)&s1);
-  glotv3::Porting::GetDeviceIdentifierForVendor((glotv3::Porting::Self *)v57);
-  glotv3::Porting::GetDeviceMACAddress((glotv3::Porting::Self *)v58);
-  glotv3::Porting::GetPublisherHostId((glotv3::Porting::Self *)v59);
-  glotv3::Porting::GetGameloftDeviceIdentifier((glotv3::Porting::Self *)v60);
-  glotv3::Porting::GetWindowsAdvertisingID((glotv3::Porting::Self *)v61);
-  glotv3::Porting::GetIMEI((glotv3::Porting::Self *)v62);
-  glotv3::Porting::GetAndroidID((glotv3::Porting::Self *)v63);
-  glotv3::Porting::GetSerialNumber((glotv3::Porting::Self *)v64);
-  glotv3::Porting::GetGoogleAdvertisingID((glotv3::Porting::Self *)v65);
-  v91[2] = (void *)(uintptr_t)3;
-  v91[6] = nullptr;
-  v92 = nullptr;
-  v94 = 0;
-  v95 = 0;
-  v93 = 2048;
-  v96 = 0;
-  v95 = opNew(1u);
-  v96 = v95;
-  v46 = (glotv3::EventValue::Self *)v93;
-  v1 = (uint32_t *)(malloc(v93 + 12));
-  v2 = v92;
+  glotv3::Porting::GetDeviceIdentifierForVendor((glotv3::Porting::Self *)&v57);
+  glotv3::Porting::GetDeviceMACAddress((glotv3::Porting::Self *)&v58);
+  glotv3::Porting::GetPublisherHostId((glotv3::Porting::Self *)&v59);
+  glotv3::Porting::GetGameloftDeviceIdentifier((glotv3::Porting::Self *)&v60);
+  glotv3::Porting::GetWindowsAdvertisingID((glotv3::Porting::Self *)&v61);
+  glotv3::Porting::GetIMEI((glotv3::Porting::Self *)&v62);
+  glotv3::Porting::GetAndroidID((glotv3::Porting::Self *)&v63);
+  glotv3::Porting::GetSerialNumber((glotv3::Porting::Self *)&v64);
+  glotv3::Porting::GetGoogleAdvertisingID((glotv3::Porting::Self *)&v65);
+  ev1.fields[2] = (void *)(uintptr_t)3;
+  ev1.fields[6] = nullptr;
+  ev1.chunkHead = nullptr;
+  ev1.userBuffer = 0;
+  ev1.baseAllocator = 0;
+  ev1.chunkCapacity = 2048;
+  ev1.ownBaseAllocator = 0;
+  ev1.baseAllocator = opNew(1u);
+  ev1.ownBaseAllocator = ev1.baseAllocator;
+  v46 = (glotv3::EventValue::Self *)ev1.chunkCapacity;
+  v1 = (uint32_t *)(malloc(ev1.chunkCapacity + 12));
+  v2 = ev1.chunkHead;
   *v1 = (uint32_t)(uintptr_t)(v46);
   v1[2] = (uint32_t)(uintptr_t)(v2);
   v1[1] = 0;
-  v92 = v1;
-  v91[0] = (void *)(uintptr_t)5;
+  ev1.chunkHead = v1;
+  ev1.fields[0] = (void *)(uintptr_t)5;
   glotv3::EventList::addRootPair(
     (int)(uintptr_t)(v55),
     &glotv3::EventList::keyProtoVersion,
-    (glotv3::EventValue::Self *)v91);
-  glotv3::EventValue::Destroy(v91);
-  glotv3::Porting::Encrypt((int)(uintptr_t)(&v68), (int)(uintptr_t)(v66));
+    (glotv3::EventValue::Self *)&ev1);
+  glotv3::EventValue::Destroy(ev1.fields);
+  glotv3::Porting::Encrypt((int)(uintptr_t)(&v68), (int)(uintptr_t)(&v66));
   glotv3::EventList::addRootPair((int)(uintptr_t)(v55), &glotv3::EventList::keyAnonymousId, &v68);
   g4_std::string::Destroy(&v68);
-  glotv3::TrackingManager::getInstance((glotv3::TrackingManager::Self *)&v85);
-  v3 = v85;
-  if ( v85 == 0 )
+  glotv3::TrackingManager::getInstance((glotv3::TrackingManager::Self *)&tm1);
+  v3 = tm1.px;
+  if ( tm1.px == nullptr )
   {
     __assert2(
       "../../../../../lib/glitch/include/boost/smart_ptr/shared_ptr.hpp",
@@ -1779,65 +1609,65 @@ int glotv3::EventList::setDefaultKeysValues(glotv3::EventList::Self *self)
       "typename boost::detail::sp_member_access<T>::type boost::shared_ptr<T>::operator->() const [with T = glotv3::Track"
       "ingManager, typename boost::detail::sp_member_access<T>::type = glotv3::TrackingManager::Self*]",
       "px != 0");
-    v3 = v85;
+    v3 = tm1.px;
   }
-  glotv3::TrackingManager::GetFedAccessToken((glotv3::TrackingManager::Self *)v69, v3);
-  glotv3::Porting::Encrypt((int)(uintptr_t)(&v70), (int)(uintptr_t)(v69));
+  glotv3::TrackingManager::GetFedAccessToken((glotv3::TrackingManager::Self *)&v69, (int)(uintptr_t)v3);
+  glotv3::Porting::Encrypt((int)(uintptr_t)(&v70), (int)(uintptr_t)(&v69));
   glotv3::EventList::addRootPair((int)(uintptr_t)(v55), &glotv3::EventList::keyFedAccessToken, &v70);
   g4_std::string::Destroy(&v70);
-  g4_std::string::Destroy(v69);
-  v4 = v86;
-  if ( v86 != nullptr && __sync_fetch_and_add(v86 + 1, 0xFFFFFFFF) == 1 )
+  g4_std::string::Destroy(&v69);
+  v4 = tm1.pn;
+  if ( tm1.pn != nullptr && __sync_fetch_and_add(tm1.pn + 1, 0xFFFFFFFF) == 1 )
   {
     G4_VCALL<void>(v4, 8);
     if ( __sync_fetch_and_add(v4 + 2, 0xFFFFFFFF) == 1 )
       G4_VCALL<void>(v4, 12);
   }
   UTCAsSeconds = (glotv3::EventValue::Self *)glotv3::Utils::GetUTCAsSeconds();
-  v99 = 2048;
-  v97[2] = (void *)(uintptr_t)3;
-  v97[6] = nullptr;
-  v98 = nullptr;
-  v100 = 0;
-  v101 = 0;
-  v102 = 0;
+  ev2.chunkCapacity = 2048;
+  ev2.fields[2] = (void *)(uintptr_t)3;
+  ev2.fields[6] = nullptr;
+  ev2.chunkHead = nullptr;
+  ev2.userBuffer = 0;
+  ev2.baseAllocator = 0;
+  ev2.ownBaseAllocator = 0;
   v5 = opNew(1u);
-  v6 = v99;
-  v101 = v5;
-  v102 = v5;
-  v7 = (uint32_t *)(malloc(v99 + 12));
-  v8 = v98;
+  v6 = ev2.chunkCapacity;
+  ev2.baseAllocator = v5;
+  ev2.ownBaseAllocator = v5;
+  v7 = (uint32_t *)(malloc(ev2.chunkCapacity + 12));
+  v8 = ev2.chunkHead;
   *v7 = v6;
   v7[2] = (uint32_t)(uintptr_t)(v8);
   v7[1] = 0;
-  v98 = v7;
-  v97[0] = UTCAsSeconds;
-  glotv3::EventList::addRootPair((int)(uintptr_t)(v55), &glotv3::EventList::keyTs, (glotv3::EventValue::Self *)v97);
-  glotv3::EventValue::Destroy(v97);
+  ev2.chunkHead = v7;
+  ev2.fields[0] = UTCAsSeconds;
+  glotv3::EventList::addRootPair((int)(uintptr_t)(v55), &glotv3::EventList::keyTs, (glotv3::EventValue::Self *)&ev2);
+  glotv3::EventValue::Destroy(ev2.fields);
   TZTAsSeconds = (void *)glotv3::Utils::GetTZTAsSeconds();
-  v105 = 2048;
-  v103[2] = (void *)(uintptr_t)3;
-  v103[6] = nullptr;
-  v104 = nullptr;
-  v106 = 0;
-  v107 = 0;
-  v108 = 0;
+  ev3.chunkCapacity = 2048;
+  ev3.fields[2] = (void *)(uintptr_t)3;
+  ev3.fields[6] = nullptr;
+  ev3.chunkHead = nullptr;
+  ev3.userBuffer = 0;
+  ev3.baseAllocator = 0;
+  ev3.ownBaseAllocator = 0;
   v10 = opNew(1u);
-  v11 = v105;
-  v107 = v10;
-  v108 = v10;
-  v12 = (uint32_t *)(malloc(v105 + 12));
-  v13 = v104;
+  v11 = ev3.chunkCapacity;
+  ev3.baseAllocator = v10;
+  ev3.ownBaseAllocator = v10;
+  v12 = (uint32_t *)(malloc(ev3.chunkCapacity + 12));
+  v13 = ev3.chunkHead;
   *v12 = v11;
   v12[2] = (uint32_t)(uintptr_t)(v13);
   v12[1] = 0;
-  v104 = v12;
-  v103[0] = TZTAsSeconds;
+  ev3.chunkHead = v12;
+  ev3.fields[0] = TZTAsSeconds;
   glotv3::EventList::addRootPair(
     (int)(uintptr_t)(v55),
     &glotv3::EventList::keyTsLocal,
-    (glotv3::EventValue::Self *)v103);
-  glotv3::EventValue::Destroy(v103);
+    (glotv3::EventValue::Self *)&ev3);
+  glotv3::EventValue::Destroy(ev3.fields);
   glotv3::Utils::GetUUID((glotv3::Utils::Self *)&v71);
   glotv3::EventList::addRootPair((int)(uintptr_t)(v55), &glotv3::EventList::keyUuid, &v71);
   g4_std::string::Destroy(&v71);
@@ -1855,138 +1685,138 @@ int glotv3::EventList::setDefaultKeysValues(glotv3::EventList::Self *self)
     v14 = (const void *)(uintptr_t)(glotv3::configuration::DEFAULT_UDID);
     v16 = *((glotv3::EventValue::Self **)glotv3::configuration::DEFAULT_UDID - 3);
   }
-  v17 = *((uint32_t *)v57[0] - 3);
+  v17 = *((uint32_t *)v57 - 3);
   v49 = (glotv3::EventValue::Self *)v17;
   if ( (unsigned int)(uintptr_t)(v16) <= v17 )
     v17 = (size_t)v16;
-  if ( memcmp(v57[0], v14, v17) != 0 || v49 != v16 )
+  if ( memcmp(v57, v14, v17) != 0 || v49 != v16 )
   {
-    glotv3::Porting::Encrypt((int)(uintptr_t)(&v73), (int)(uintptr_t)(v57));
+    glotv3::Porting::Encrypt((int)(uintptr_t)(&v73), (int)(uintptr_t)(&v57));
     glotv3::EventList::addRootPair((int)(uintptr_t)(v55), &glotv3::EventList::keyIDFV, &v73);
     g4_std::string::Destroy(&v73);
   }
-  v18 = *((uint32_t *)v56[0] - 3);
+  v18 = *((uint32_t *)v56 - 3);
   v19 = v18;
   v20 = *((uint32_t *)glotv3::configuration::DEFAULT_HDIDFV - 3);
   if ( v20 <= v18 )
     v19 = *((uint32_t *)glotv3::configuration::DEFAULT_HDIDFV - 3);
-  if ( memcmp(v56[0], glotv3::configuration::DEFAULT_HDIDFV, v19) != 0 || v18 != v20 )
+  if ( memcmp(v56, glotv3::configuration::DEFAULT_HDIDFV, v19) != 0 || v18 != v20 )
   {
-    glotv3::Porting::Encrypt((int)(uintptr_t)(&v74), (int)(uintptr_t)(v56));
+    glotv3::Porting::Encrypt((int)(uintptr_t)(&v74), (int)(uintptr_t)(&v56));
     glotv3::EventList::addRootPair((int)(uintptr_t)(v55), &glotv3::EventList::keyHDIDFV, &v74);
     g4_std::string::Destroy(&v74);
   }
-  v21 = *((uint32_t *)v59[0] - 3);
+  v21 = *((uint32_t *)v59 - 3);
   v22 = v21;
   v23 = *((uint32_t *)glotv3::configuration::DEFAULT_PHID - 3);
   if ( v23 <= v21 )
     v22 = *((uint32_t *)glotv3::configuration::DEFAULT_PHID - 3);
-  if ( memcmp(v59[0], glotv3::configuration::DEFAULT_PHID, v22) != 0 || v21 != v23 )
+  if ( memcmp(v59, glotv3::configuration::DEFAULT_PHID, v22) != 0 || v21 != v23 )
   {
-    glotv3::Porting::Encrypt((int)(uintptr_t)(&v75), (int)(uintptr_t)(v59));
+    glotv3::Porting::Encrypt((int)(uintptr_t)(&v75), (int)(uintptr_t)(&v59));
     glotv3::EventList::addRootPair((int)(uintptr_t)(v55), (uint8_t **)&glotv3::EventList::keyPHID, &v75);
     g4_std::string::Destroy(&v75);
   }
-  v24 = *((uint32_t *)v58[0] - 3);
+  v24 = *((uint32_t *)v58 - 3);
   v25 = v24;
   v26 = *((uint32_t *)glotv3::configuration::DEFAULT_MAC - 3);
   if ( v26 <= v24 )
     v25 = *((uint32_t *)glotv3::configuration::DEFAULT_MAC - 3);
-  if ( memcmp(v58[0], glotv3::configuration::DEFAULT_MAC, v25) != 0 || v24 != v26 )
+  if ( memcmp(v58, glotv3::configuration::DEFAULT_MAC, v25) != 0 || v24 != v26 )
   {
-    glotv3::Porting::Encrypt((int)(uintptr_t)(&v76), (int)(uintptr_t)(v58));
+    glotv3::Porting::Encrypt((int)(uintptr_t)(&v76), (int)(uintptr_t)(&v58));
     glotv3::EventList::addRootPair((int)(uintptr_t)(v55), &glotv3::EventList::keyMAC, &v76);
     g4_std::string::Destroy(&v76);
   }
   v27 = (const void *)(uintptr_t)(glotv3::configuration::DEFAULT_IDENTIFIER);
-  v28 = *((uint32_t *)v62[0] - 3);
+  v28 = *((uint32_t *)v62 - 3);
   v29 = *((glotv3::EventValue::Self **)glotv3::configuration::DEFAULT_IDENTIFIER - 3);
   v50 = (glotv3::EventValue::Self *)v28;
   if ( (unsigned int)(uintptr_t)(v29) <= v28 )
     v28 = *((uint32_t *)glotv3::configuration::DEFAULT_IDENTIFIER - 3);
-  if ( memcmp(v62[0], glotv3::configuration::DEFAULT_IDENTIFIER, v28) != 0 || v50 != v29 )
+  if ( memcmp(v62, glotv3::configuration::DEFAULT_IDENTIFIER, v28) != 0 || v50 != v29 )
   {
-    glotv3::Porting::Encrypt((int)(uintptr_t)(&v77), (int)(uintptr_t)(v62));
+    glotv3::Porting::Encrypt((int)(uintptr_t)(&v77), (int)(uintptr_t)(&v62));
     glotv3::EventList::addRootPair((int)(uintptr_t)(v55), &glotv3::EventList::keyIMEI, &v77);
     g4_std::string::Destroy(&v77);
     v27 = (const void *)(uintptr_t)(glotv3::configuration::DEFAULT_IDENTIFIER);
     v29 = *((glotv3::EventValue::Self **)glotv3::configuration::DEFAULT_IDENTIFIER - 3);
   }
-  v30 = *((uint32_t *)v63[0] - 3);
+  v30 = *((uint32_t *)v63 - 3);
   v51 = (glotv3::EventValue::Self *)v30;
   if ( (unsigned int)(uintptr_t)(v29) <= v30 )
     v30 = (size_t)v29;
-  if ( memcmp(v63[0], v27, v30) != 0 || v51 != v29 )
+  if ( memcmp(v63, v27, v30) != 0 || v51 != v29 )
   {
-    glotv3::Porting::Encrypt((int)(uintptr_t)(&v78), (int)(uintptr_t)(v63));
+    glotv3::Porting::Encrypt((int)(uintptr_t)(&v78), (int)(uintptr_t)(&v63));
     glotv3::EventList::addRootPair((int)(uintptr_t)(v55), &glotv3::EventList::keyAndroidId, &v78);
     g4_std::string::Destroy(&v78);
     v27 = (const void *)(uintptr_t)(glotv3::configuration::DEFAULT_IDENTIFIER);
     v29 = *((glotv3::EventValue::Self **)glotv3::configuration::DEFAULT_IDENTIFIER - 3);
   }
-  v31 = *((uint32_t *)v64[0] - 3);
+  v31 = *((uint32_t *)v64 - 3);
   v52 = (glotv3::EventValue::Self *)v31;
   if ( (unsigned int)(uintptr_t)(v29) <= v31 )
     v31 = (size_t)v29;
-  if ( memcmp(v64[0], v27, v31) != 0 || v52 != v29 )
+  if ( memcmp(v64, v27, v31) != 0 || v52 != v29 )
   {
-    glotv3::Porting::Encrypt((int)(uintptr_t)(&v79), (int)(uintptr_t)(v64));
+    glotv3::Porting::Encrypt((int)(uintptr_t)(&v79), (int)(uintptr_t)(&v64));
     glotv3::EventList::addRootPair((int)(uintptr_t)(v55), &glotv3::EventList::keySerialNumber, &v79);
     g4_std::string::Destroy(&v79);
     v27 = (const void *)(uintptr_t)(glotv3::configuration::DEFAULT_IDENTIFIER);
     v29 = *((glotv3::EventValue::Self **)glotv3::configuration::DEFAULT_IDENTIFIER - 3);
   }
-  v32 = *((uint32_t *)v65[0] - 3);
+  v32 = *((uint32_t *)v65 - 3);
   v53 = (glotv3::EventValue::Self *)v32;
   if ( (unsigned int)(uintptr_t)(v29) <= v32 )
     v32 = (size_t)v29;
-  if ( memcmp(v65[0], v27, v32) != 0 || v53 != v29 )
+  if ( memcmp(v65, v27, v32) != 0 || v53 != v29 )
   {
-    glotv3::Porting::Encrypt((int)(uintptr_t)(&v80), (int)(uintptr_t)(v65));
+    glotv3::Porting::Encrypt((int)(uintptr_t)(&v80), (int)(uintptr_t)(&v65));
     glotv3::EventList::addRootPair((int)(uintptr_t)(v55), &glotv3::EventList::keyGAID, &v80);
     g4_std::string::Destroy(&v80);
     v27 = (const void *)(uintptr_t)(glotv3::configuration::DEFAULT_IDENTIFIER);
     v29 = *((glotv3::EventValue::Self **)glotv3::configuration::DEFAULT_IDENTIFIER - 3);
   }
-  v33 = *((uint32_t *)v61[0] - 3);
+  v33 = *((uint32_t *)v61 - 3);
   v54 = (glotv3::EventValue::Self *)v33;
   if ( (unsigned int)(uintptr_t)(v29) <= v33 )
     v33 = (size_t)v29;
-  if ( memcmp(v61[0], v27, v33) != 0 || v54 != v29 )
+  if ( memcmp(v61, v27, v33) != 0 || v54 != v29 )
   {
-    glotv3::Porting::Encrypt((int)(uintptr_t)(&v81), (int)(uintptr_t)(v61));
+    glotv3::Porting::Encrypt((int)(uintptr_t)(&v81), (int)(uintptr_t)(&v61));
     glotv3::EventList::addRootPair((int)(uintptr_t)(v55), &glotv3::EventList::keyWAID, &v81);
     g4_std::string::Destroy(&v81);
   }
   if ( glotv3::Porting::GetPlatform() == 0 )
   {
-    v34 = *((uint32_t *)v58[0] - 3);
+    v34 = *((uint32_t *)v58 - 3);
     v35 = v34;
     v36 = *((uint32_t *)glotv3::configuration::DEFAULT_MAC - 3);
     if ( v36 <= v34 )
       v35 = *((uint32_t *)glotv3::configuration::DEFAULT_MAC - 3);
-    if ( memcmp(v58[0], glotv3::configuration::DEFAULT_MAC, v35) != 0 || v34 != v36 )
+    if ( memcmp(v58, glotv3::configuration::DEFAULT_MAC, v35) != 0 || v34 != v36 )
     {
-      glotv3::Porting::Encrypt((int)(uintptr_t)(&v82), (int)(uintptr_t)(v58));
+      glotv3::Porting::Encrypt((int)(uintptr_t)(&v82), (int)(uintptr_t)(&v58));
       glotv3::EventList::addRootPair((int)(uintptr_t)(v55), &glotv3::EventList::keyMACW32, &v82);
       g4_std::string::Destroy(&v82);
     }
   }
-  v37 = *((uint32_t *)v60[0] - 3);
+  v37 = *((uint32_t *)v60 - 3);
   v38 = v37;
   v39 = *((uint32_t *)glotv3::configuration::DEFAULT_GDID - 3);
   if ( v39 <= v37 )
     v38 = *((uint32_t *)glotv3::configuration::DEFAULT_GDID - 3);
-  if ( (memcmp(v60[0], glotv3::configuration::DEFAULT_GDID, v38) != 0 || v37 != v39)
-    && (uint8_t)glotv3::EventList::isValidRootPair((int)(uintptr_t)(v55), (const void **)(&glotv3::EventList::keyGDID), (uint32_t *)(v60)) != 0 )
+  if ( (memcmp(v60, glotv3::configuration::DEFAULT_GDID, v38) != 0 || v37 != v39)
+    && (uint8_t)glotv3::EventList::isValidRootPair((int)(uintptr_t)(v55), (const void **)(&glotv3::EventList::keyGDID), (uint32_t *)(&v60)) != 0 )
   {
-    glotv3::Porting::Encrypt((int)(uintptr_t)(&v83), (int)(uintptr_t)(v60));
+    glotv3::Porting::Encrypt((int)(uintptr_t)(&v83), (int)(uintptr_t)(&v60));
     glotv3::EventList::addRootPair((int)(uintptr_t)(v55), (uint8_t **)&glotv3::EventList::keyGDID, &v83);
     g4_std::string::Destroy(&v83);
   }
-  glotv3::TrackingManager::getInstance((glotv3::TrackingManager::Self *)&v87);
-  v40 = v87;
-  if ( v87 == nullptr )
+  glotv3::TrackingManager::getInstance((glotv3::TrackingManager::Self *)&tm2);
+  v40 = tm2.px;
+  if ( tm2.px == nullptr )
   {
     __assert2(
       "../../../../../lib/glitch/include/boost/smart_ptr/shared_ptr.hpp",
@@ -1994,20 +1824,20 @@ int glotv3::EventList::setDefaultKeysValues(glotv3::EventList::Self *self)
       "typename boost::detail::sp_member_access<T>::type boost::shared_ptr<T>::operator->() const [with T = glotv3::Track"
       "ingManager, typename boost::detail::sp_member_access<T>::type = glotv3::TrackingManager::Self*]",
       "px != 0");
-    v40 = v87;
+    v40 = tm2.px;
   }
   GGID = (void *)glotv3::TrackingManager::GetGGID(v40);
   glotv3::EventList::setGGID(v55, GGID);
-  v42 = v88;
-  if ( v88 != nullptr && __sync_fetch_and_add(v88 + 1, 0xFFFFFFFF) == 1 )
+  v42 = tm2.pn;
+  if ( tm2.pn != nullptr && __sync_fetch_and_add(tm2.pn + 1, 0xFFFFFFFF) == 1 )
   {
     G4_VCALL<void>(v42, 8);
     if ( __sync_fetch_and_add(v42 + 2, 0xFFFFFFFF) == 1 )
       G4_VCALL<void>(v42, 12);
   }
-  glotv3::TrackingManager::getInstance((glotv3::TrackingManager::Self *)&v89);
-  v43 = v89;
-  if ( v89 == 0 )
+  glotv3::TrackingManager::getInstance((glotv3::TrackingManager::Self *)&tm3);
+  v43 = tm3.px;
+  if ( tm3.px == nullptr )
   {
     __assert2(
       "../../../../../lib/glitch/include/boost/smart_ptr/shared_ptr.hpp",
@@ -2015,30 +1845,30 @@ int glotv3::EventList::setDefaultKeysValues(glotv3::EventList::Self *self)
       "typename boost::detail::sp_member_access<T>::type boost::shared_ptr<T>::operator->() const [with T = glotv3::Track"
       "ingManager, typename boost::detail::sp_member_access<T>::type = glotv3::TrackingManager::Self*]",
       "px != 0");
-    v43 = v89;
+    v43 = tm3.px;
   }
-  glotv3::TrackingManager::GetGameVersionString((glotv3::TrackingManager::Self *)&v84, v43);
+  glotv3::TrackingManager::GetGameVersionString((glotv3::TrackingManager::Self *)&v84, (int)(uintptr_t)v43);
   glotv3::EventList::setGameVersionString((int)(uintptr_t)(v55), &v84);
   g4_std::string::Destroy(&v84);
-  v44 = v90;
-  if ( v90 != nullptr && __sync_fetch_and_add(v90 + 1, 0xFFFFFFFF) == 1 )
+  v44 = tm3.pn;
+  if ( tm3.pn != nullptr && __sync_fetch_and_add(tm3.pn + 1, 0xFFFFFFFF) == 1 )
   {
     G4_VCALL<void>(v44, 8);
     if ( __sync_fetch_and_add(v44 + 2, 0xFFFFFFFF) == 1 )
       G4_VCALL<void>(v44, 12);
   }
-  g4_std::string::Destroy(v65);
-  g4_std::string::Destroy(v64);
-  g4_std::string::Destroy(v63);
-  g4_std::string::Destroy(v62);
-  g4_std::string::Destroy(v61);
-  g4_std::string::Destroy(v60);
-  g4_std::string::Destroy(v59);
-  g4_std::string::Destroy(v58);
-  g4_std::string::Destroy(v57);
+  g4_std::string::Destroy(&v65);
+  g4_std::string::Destroy(&v64);
+  g4_std::string::Destroy(&v63);
+  g4_std::string::Destroy(&v62);
+  g4_std::string::Destroy(&v61);
+  g4_std::string::Destroy(&v60);
+  g4_std::string::Destroy(&v59);
+  g4_std::string::Destroy(&v58);
+  g4_std::string::Destroy(&v57);
   g4_std::string::Destroy(&s1);
-  g4_std::string::Destroy(v66);
-  return ((g4_std::string::Destroy(v56)), (int)0);
+  g4_std::string::Destroy(&v66);
+  return ((g4_std::string::Destroy(&v56)), (int)0);
 }
 
 // ----------------------------------------------------------------------------
@@ -2559,117 +2389,60 @@ void glotv3::EventList::serializeToJson(glotv3::EventList::Self *a1, char **a2)
   size_t v29;
   const char *v30;
   int v31;
-  typedef int _g4_t_v32;
-  typedef unsigned int _g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef char *_g4_t_v36;
-  typedef char *_g4_t_v37;
-  typedef char *_g4_t_v38;
-  typedef char *_g4_t_v39;
-  typedef unsigned int _g4_t_v40;
-  typedef unsigned int _g4_t_v41;
-  typedef size_t _g4_t_v42;
-  typedef size_t _g4_t_v43;
-  typedef unsigned int _g4_t_v44;
-  typedef const char *_g4_t_v45;
-  typedef char *_g4_t_v46;
-  typedef size_t _g4_t_v47;
-  typedef const char *_g4_t_v48;
-  typedef unsigned int _g4_t_v49;
-  typedef char *_g4_t_v50;
-  typedef void *_g4_t_v51;
-  typedef void *_g4_t_v52;
-  typedef char *_g4_t_v53;
-  typedef char *_g4_t_v54;
-  typedef char *_g4_t_v55;
-  typedef int _g4_t_v56;
-  typedef uint32_t _g4_t_v57[2];
-  typedef uint32_t **_g4_t_v58;
-  typedef int _g4_t_v59;
-  typedef int _g4_t_v60;
-  typedef int _g4_t_v61;
-  typedef int _g4_t_v62;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (12u + sizeof(_g4_t_v32)) > _g4_s0 ? (12u + sizeof(_g4_t_v32)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v33)) > _g4_s1 ? (12u + sizeof(_g4_t_v33)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v34)) > _g4_s2 ? (12u + sizeof(_g4_t_v34)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v35)) > _g4_s3 ? (12u + sizeof(_g4_t_v35)) : _g4_s3,
-    _g4_s5 = (12u + sizeof(_g4_t_v36)) > _g4_s4 ? (12u + sizeof(_g4_t_v36)) : _g4_s4,
-    _g4_s6 = (12u + sizeof(_g4_t_v37)) > _g4_s5 ? (12u + sizeof(_g4_t_v37)) : _g4_s5,
-    _g4_s7 = (12u + sizeof(_g4_t_v38)) > _g4_s6 ? (12u + sizeof(_g4_t_v38)) : _g4_s6,
-    _g4_s8 = (12u + sizeof(_g4_t_v39)) > _g4_s7 ? (12u + sizeof(_g4_t_v39)) : _g4_s7,
-    _g4_s9 = (16u + sizeof(_g4_t_v40)) > _g4_s8 ? (16u + sizeof(_g4_t_v40)) : _g4_s8,
-    _g4_s10 = (16u + sizeof(_g4_t_v41)) > _g4_s9 ? (16u + sizeof(_g4_t_v41)) : _g4_s9,
-    _g4_s11 = (16u + sizeof(_g4_t_v42)) > _g4_s10 ? (16u + sizeof(_g4_t_v42)) : _g4_s10,
-    _g4_s12 = (16u + sizeof(_g4_t_v43)) > _g4_s11 ? (16u + sizeof(_g4_t_v43)) : _g4_s11,
-    _g4_s13 = (16u + sizeof(_g4_t_v44)) > _g4_s12 ? (16u + sizeof(_g4_t_v44)) : _g4_s12,
-    _g4_s14 = (16u + sizeof(_g4_t_v45)) > _g4_s13 ? (16u + sizeof(_g4_t_v45)) : _g4_s13,
-    _g4_s15 = (20u + sizeof(_g4_t_v46)) > _g4_s14 ? (20u + sizeof(_g4_t_v46)) : _g4_s14,
-    _g4_s16 = (24u + sizeof(_g4_t_v47)) > _g4_s15 ? (24u + sizeof(_g4_t_v47)) : _g4_s15,
-    _g4_s17 = (24u + sizeof(_g4_t_v48)) > _g4_s16 ? (24u + sizeof(_g4_t_v48)) : _g4_s16,
-    _g4_s18 = (28u + sizeof(_g4_t_v49)) > _g4_s17 ? (28u + sizeof(_g4_t_v49)) : _g4_s17,
-    _g4_s19 = (28u + sizeof(_g4_t_v50)) > _g4_s18 ? (28u + sizeof(_g4_t_v50)) : _g4_s18,
-    _g4_s20 = (32u + sizeof(_g4_t_v51)) > _g4_s19 ? (32u + sizeof(_g4_t_v51)) : _g4_s19,
-    _g4_s21 = (36u + sizeof(_g4_t_v52)) > _g4_s20 ? (36u + sizeof(_g4_t_v52)) : _g4_s20,
-    _g4_s22 = (40u + sizeof(_g4_t_v53)) > _g4_s21 ? (40u + sizeof(_g4_t_v53)) : _g4_s21,
-    _g4_s23 = (44u + sizeof(_g4_t_v54)) > _g4_s22 ? (44u + sizeof(_g4_t_v54)) : _g4_s22,
-    _g4_s24 = (48u + sizeof(_g4_t_v55)) > _g4_s23 ? (48u + sizeof(_g4_t_v55)) : _g4_s23,
-    _g4_s25 = (52u + sizeof(_g4_t_v56)) > _g4_s24 ? (52u + sizeof(_g4_t_v56)) : _g4_s24,
-    _g4_s26 = (64u + sizeof(_g4_t_v57)) > _g4_s25 ? (64u + sizeof(_g4_t_v57)) : _g4_s25,
-    _g4_s27 = (72u + sizeof(_g4_t_v58)) > _g4_s26 ? (72u + sizeof(_g4_t_v58)) : _g4_s26,
-    _g4_s28 = (76u + sizeof(_g4_t_v59)) > _g4_s27 ? (76u + sizeof(_g4_t_v59)) : _g4_s27,
-    _g4_s29 = (80u + sizeof(_g4_t_v60)) > _g4_s28 ? (80u + sizeof(_g4_t_v60)) : _g4_s28,
-    _g4_s30 = (84u + sizeof(_g4_t_v61)) > _g4_s29 ? (84u + sizeof(_g4_t_v61)) : _g4_s29,
-    _g4_s31 = (88u + sizeof(_g4_t_v62)) > _g4_s30 ? (88u + sizeof(_g4_t_v62)) : _g4_s30
+  int v32;
+  unsigned int v33;
+  int v34;
+  int v35;
+  char *v36;
+  char *v37;
+  char *v38;
+  char *v39;
+  unsigned int v40;
+  unsigned int v41;
+  size_t v42;
+  size_t v43;
+  unsigned int v44;
+  const char *v45;
+  char *v46;
+  size_t v47;
+  const char *v48;
+  unsigned int v49;
+  char *v50;
+  struct RapidJsonStringBuffer {
+    void *allocator;
+    void *ownAllocator;
+    char *stack;
+    char *stackTop;
+    char *stackEnd;
+    int initialCapacity;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s31];
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 12u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 12u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 12u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 12u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 12u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 12u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 12u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 12u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 16u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 16u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 16u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 16u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 16u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 16u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 20u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 24u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 24u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 28u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 28u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 32u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 36u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 40u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 44u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 48u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 52u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 64u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 72u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 76u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 80u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 84u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 88u);
+  static_assert(sizeof(RapidJsonStringBuffer) == 24, "RapidJsonStringBuffer size");
+  struct RapidJsonWriter {
+    uint32_t stream;
+    uint32_t allocator;
+    uint32_t **ownAllocator;
+    int stack;
+    int stackTop;
+    int stackEnd;
+    int initialCapacity;
+  };
+  static_assert(sizeof(RapidJsonWriter) == 28, "RapidJsonWriter size");
+  RapidJsonStringBuffer strBuf;
+  RapidJsonWriter writer;
 
-  v56 = 256;
-  v51 = (void *)opNew(1u);
-  v52 = v51;
-  v53 = (char *)malloc(0x100u);
-  v54 = v53;
-  v55 = v53 + 256;
-  v57[1] = 0;
-  v57[0] = (uint32_t)(uintptr_t)(&v51);
-  v58 = nullptr;
-  v59 = 0;
-  v60 = 0;
-  v61 = 0;
-  v62 = 256;
+  strBuf.initialCapacity = 256;
+  strBuf.allocator = (void *)opNew(1u);
+  strBuf.ownAllocator = strBuf.allocator;
+  strBuf.stack = (char *)malloc(0x100u);
+  strBuf.stackTop = strBuf.stack;
+  strBuf.stackEnd = strBuf.stack + 256;
+  writer.allocator = 0;
+  writer.stream = (uint32_t)(uintptr_t)(&strBuf);
+  writer.ownAllocator = nullptr;
+  writer.stack = 0;
+  writer.stackTop = 0;
+  writer.stackEnd = 0;
+  writer.initialCapacity = 256;
   v2 = (uint32_t *)opNew(0x14u);
   *v2 = 0;
   v2[1] = 2048;
@@ -2686,16 +2459,16 @@ void glotv3::EventList::serializeToJson(glotv3::EventList::Self *a1, char **a2)
   *v5 = v32;
   v5[2] = *v2;
   *v2 = (uint32_t)(uintptr_t)(v5);
-  v57[1] = (uint32_t)(uintptr_t)(v2);
-  v58 = (uint32_t **)v2;
+  writer.allocator = (uint32_t)(uintptr_t)(v2);
+  writer.ownAllocator = (uint32_t **)v2;
   v6 = (uint32_t *)*v2;
-  v49 = (v62 + 3) & 0xFFFFFFFC;
+  v49 = (writer.initialCapacity + 3) & 0xFFFFFFFC;
   v7 = *(uint32_t *)(*v2 + 4);
   if ( v7 + v49 > *(uint32_t *)*v2 )
   {
     v8 = v2[1];
     if ( v49 >= v8 )
-      v8 = (v62 + 3) & 0xFFFFFFFC;
+      v8 = (writer.initialCapacity + 3) & 0xFFFFFFFC;
     v33 = v8;
     v6 = (uint32_t *)(malloc(v8 + 12));
     v6[1] = 0;
@@ -2719,43 +2492,43 @@ void glotv3::EventList::serializeToJson(glotv3::EventList::Self *a1, char **a2)
     v7 = *(uint32_t *)(*v2 + 4);
   }
   v6[1] = v49 + v7;
-  v59 = v9;
-  v60 = v9;
-  v61 = v62 + v9;
+  writer.stack = v9;
+  writer.stackTop = v9;
+  writer.stackEnd = writer.initialCapacity + v9;
   Root = (rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *)glotv3::EventList::getRoot(a1);
   rapidjson::GenericValue<rapidjson::UTF8<char>,rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>>::Accept<rapidjson::Writer<rapidjson::GenericStringBuffer<rapidjson::UTF8<char>,rapidjson::CrtAllocator>,rapidjson::UTF8<char>,rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>>>(
     Root,
-    (rapidjson::Writer<rapidjson::GenericStringBuffer<rapidjson::UTF8<char>, rapidjson::CrtAllocator>, rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *)v57);
-  v11 = v54;
-  v12 = (int)(uintptr_t)(v54 + 1);
-  if ( v54 + 1 >= v55 )
+    (rapidjson::Writer<rapidjson::GenericStringBuffer<rapidjson::UTF8<char>, rapidjson::CrtAllocator>, rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *)&writer);
+  v11 = strBuf.stackTop;
+  v12 = (int)(uintptr_t)(strBuf.stackTop + 1);
+  if ( strBuf.stackTop + 1 >= strBuf.stackEnd )
   {
-    v13 = 2 * v56;
-    v35 = v54 - v53;
-    if ( v54 - v53 + 1 >= (unsigned int)(2 * v56) )
-      v13 = v54 - v53 + 1;
-    v14 = (char *)realloc(v53, v13);
-    v56 = v13;
+    v13 = 2 * strBuf.initialCapacity;
+    v35 = strBuf.stackTop - strBuf.stack;
+    if ( strBuf.stackTop - strBuf.stack + 1 >= (unsigned int)(2 * strBuf.initialCapacity) )
+      v13 = strBuf.stackTop - strBuf.stack + 1;
+    v14 = (char *)realloc(strBuf.stack, v13);
+    strBuf.initialCapacity = v13;
     v11 = &v14[v35];
-    v53 = v14;
-    v55 = &v14[v13];
+    strBuf.stack = v14;
+    strBuf.stackEnd = &v14[v13];
     v12 = (int)(uintptr_t)(&v14[v35 + 1]);
   }
-  v54 = (char *)v12;
+  strBuf.stackTop = (char *)v12;
   *v11 = 0;
-  v15 = v53;
-  v16 = v54;
-  if ( v53 == v54 )
+  v15 = strBuf.stack;
+  v16 = strBuf.stackTop;
+  if ( strBuf.stack == strBuf.stackTop )
   {
     __assert2(
       "../../../../../lib/rapidjson/internal/stack.h",
       83,
       "T* rapidjson::internal::Stack<Allocator>::Pop(size_t) [with T = char, Allocator = rapidjson::CrtAllocator, size_t = unsigned int]",
       "GetSize () >= count * sizeof (T)");
-    v16 = v54;
-    v15 = v53;
+    v16 = strBuf.stackTop;
+    v15 = strBuf.stack;
   }
-  v54 = v16 - 1;
+  strBuf.stackTop = v16 - 1;
   v17 = strlen(v15);
   v18 = *a2;
   v50 = *a2;
@@ -2865,11 +2638,11 @@ LABEL_22:
     a2[1] = &v18[v17];
   }
 LABEL_23:
-  v26 = v58;
-  if ( v58 != nullptr )
+  v26 = writer.ownAllocator;
+  if ( writer.ownAllocator != nullptr )
   {
-    v27 = *v58;
-    if ( *v58 != nullptr && v27 != v58[2] )
+    v27 = *writer.ownAllocator;
+    if ( *writer.ownAllocator != nullptr && v27 != writer.ownAllocator[2] )
     {
       while ( 1 )
       {
@@ -2884,8 +2657,8 @@ LABEL_23:
     opDelete(*((void **)v26 + 4));
     opDelete(v26);
   }
-  free(v53);
-  opDelete(v52);
+  free(strBuf.stack);
+  opDelete(strBuf.ownAllocator);
 }
 
 // ----------------------------------------------------------------------------
@@ -2921,79 +2694,34 @@ int glotv3::EventList::deserializeFromJson(glotv3::EventList::Self *self, std::v
   size_t v26;
   char *v27;
   std::vector<char> *v28;
-  typedef const void *_g4_t_v29;
-  typedef void *_g4_t_v30;
-  typedef unsigned int _g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef void **_g4_t_v33;
-  typedef uint8_t *_g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef char *_g4_t_v36;
-  typedef char *_g4_t_v37;
-  typedef char *_g4_t_v38;
-  typedef rapidjson::GenericDocument<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *_g4_t_v39;
-  typedef char *_g4_t_v40;
-  typedef unsigned int _g4_t_v41;
-  typedef size_t _g4_t_v42;
-  typedef char *_g4_t_v43[4];
-  typedef int _g4_t_v44;
-  typedef void **_g4_t_v45;
-  typedef int _g4_t_v46;
-  typedef int _g4_t_v47;
-  typedef int _g4_t_v48;
-  typedef int _g4_t_v49;
-  typedef int _g4_t_v50;
-  typedef int _g4_t_v51;
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (12u + sizeof(_g4_t_v29)) > _g4_s0 ? (12u + sizeof(_g4_t_v29)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v30)) > _g4_s1 ? (16u + sizeof(_g4_t_v30)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v31)) > _g4_s2 ? (16u + sizeof(_g4_t_v31)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v32)) > _g4_s3 ? (16u + sizeof(_g4_t_v32)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v33)) > _g4_s4 ? (16u + sizeof(_g4_t_v33)) : _g4_s4,
-    _g4_s6 = (16u + sizeof(_g4_t_v34)) > _g4_s5 ? (16u + sizeof(_g4_t_v34)) : _g4_s5,
-    _g4_s7 = (16u + sizeof(_g4_t_v35)) > _g4_s6 ? (16u + sizeof(_g4_t_v35)) : _g4_s6,
-    _g4_s8 = (20u + sizeof(_g4_t_v36)) > _g4_s7 ? (20u + sizeof(_g4_t_v36)) : _g4_s7,
-    _g4_s9 = (20u + sizeof(_g4_t_v37)) > _g4_s8 ? (20u + sizeof(_g4_t_v37)) : _g4_s8,
-    _g4_s10 = (20u + sizeof(_g4_t_v38)) > _g4_s9 ? (20u + sizeof(_g4_t_v38)) : _g4_s9,
-    _g4_s11 = (24u + sizeof(_g4_t_v39)) > _g4_s10 ? (24u + sizeof(_g4_t_v39)) : _g4_s10,
-    _g4_s12 = (24u + sizeof(_g4_t_v40)) > _g4_s11 ? (24u + sizeof(_g4_t_v40)) : _g4_s11,
-    _g4_s13 = (28u + sizeof(_g4_t_v41)) > _g4_s12 ? (28u + sizeof(_g4_t_v41)) : _g4_s12,
-    _g4_s14 = (28u + sizeof(_g4_t_v42)) > _g4_s13 ? (28u + sizeof(_g4_t_v42)) : _g4_s13,
-    _g4_s15 = (32u + sizeof(_g4_t_v43)) > _g4_s14 ? (32u + sizeof(_g4_t_v43)) : _g4_s14,
-    _g4_s16 = (48u + sizeof(_g4_t_v44)) > _g4_s15 ? (48u + sizeof(_g4_t_v44)) : _g4_s15,
-    _g4_s17 = (52u + sizeof(_g4_t_v45)) > _g4_s16 ? (52u + sizeof(_g4_t_v45)) : _g4_s16,
-    _g4_s18 = (56u + sizeof(_g4_t_v46)) > _g4_s17 ? (56u + sizeof(_g4_t_v46)) : _g4_s17,
-    _g4_s19 = (60u + sizeof(_g4_t_v47)) > _g4_s18 ? (60u + sizeof(_g4_t_v47)) : _g4_s18,
-    _g4_s20 = (64u + sizeof(_g4_t_v48)) > _g4_s19 ? (64u + sizeof(_g4_t_v48)) : _g4_s19,
-    _g4_s21 = (68u + sizeof(_g4_t_v49)) > _g4_s20 ? (68u + sizeof(_g4_t_v49)) : _g4_s20,
-    _g4_s22 = (112u + sizeof(_g4_t_v50)) > _g4_s21 ? (112u + sizeof(_g4_t_v50)) : _g4_s21,
-    _g4_s23 = (116u + sizeof(_g4_t_v51)) > _g4_s22 ? (116u + sizeof(_g4_t_v51)) : _g4_s22
+  const void *v29;
+  void *v30;
+  unsigned int v31;
+  int v32;
+  void **v33;
+  uint8_t *v34;
+  int v35;
+  char *v36;
+  char *v37;
+  char *v38;
+  rapidjson::GenericDocument<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *v39;
+  char *v40;
+  unsigned int v41;
+  size_t v42;
+  char *v43[2];
+  struct RapidJsonGenericReader {
+    int allocator;
+    void **ownAllocator;
+    int stack;
+    int stackTop;
+    int stackEnd;
+    int initialCapacity;
+    uint32_t jmpbufSlot[10];
+    int parseError;
+    int errorOffset;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s23];
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 12u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 16u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 16u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 16u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 16u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 16u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 16u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 20u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 20u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 20u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 24u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 24u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 28u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 28u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 32u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 48u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 52u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 56u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 60u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 64u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 68u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 112u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 116u);
+  static_assert(sizeof(RapidJsonGenericReader) == 72, "RapidJsonGenericReader size");
+  RapidJsonGenericReader reader;
 
   v2 = self;
   v3 = *((uint8_t **)a2 + 1);
@@ -3066,12 +2794,12 @@ int glotv3::EventList::deserializeFromJson(glotv3::EventList::Self *self, std::v
   v39 = (rapidjson::GenericDocument<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *)((glotv3::EventList::Self *)((char *)self + 88));
   if ( self != (glotv3::EventList::Self *)-88 )
     *((uint32_t *)self + 25) = 0;
-  v44 = 0;
-  v45 = nullptr;
-  v46 = 0;
-  v47 = 0;
-  v48 = 0;
-  v49 = 256;
+  reader.allocator = 0;
+  reader.ownAllocator = nullptr;
+  reader.stack = 0;
+  reader.stackTop = 0;
+  reader.stackEnd = 0;
+  reader.initialCapacity = 256;
   v5 = (void **)opNew(0x14u);
   *v5 = nullptr;
   v5[1] = (void *)(uintptr_t)2048;
@@ -3088,16 +2816,16 @@ int glotv3::EventList::deserializeFromJson(glotv3::EventList::Self *self, std::v
   *v8 = (uint32_t)(uintptr_t)(v30);
   v8[2] = (uint32_t)(uintptr_t)(*v5);
   *v5 = v8;
-  v45 = v5;
-  v44 = (int)(uintptr_t)(v5);
+  reader.ownAllocator = v5;
+  reader.allocator = (int)(uintptr_t)(v5);
   v9 = (uint32_t *)(*v5);
-  v41 = (v49 + 3) & 0xFFFFFFFC;
+  v41 = (reader.initialCapacity + 3) & 0xFFFFFFFC;
   v10 = *((uint32_t *)*v5 + 1);
   if ( v10 + v41 > *(uint32_t *)*v5 )
   {
     v11 = (unsigned int)(uintptr_t)(v5[1]);
     if ( v41 >= v11 )
-      v11 = (v49 + 3) & 0xFFFFFFFC;
+      v11 = (reader.initialCapacity + 3) & 0xFFFFFFFC;
     v31 = v11;
     v9 = (uint32_t *)(malloc(v11 + 12));
     v9[1] = 0;
@@ -3121,13 +2849,13 @@ int glotv3::EventList::deserializeFromJson(glotv3::EventList::Self *self, std::v
     v10 = *((uint32_t *)*v5 + 1);
   }
   v9[1] = v41 + v10;
-  v46 = v12;
-  v47 = v12;
-  v48 = v49 + v12;
-  v50 = 0;
-  v51 = 0;
+  reader.stack = v12;
+  reader.stackTop = v12;
+  reader.stackEnd = reader.initialCapacity + v12;
+  reader.parseError = 0;
+  reader.errorOffset = 0;
   if ( (uint8_t)rapidjson::GenericReader<rapidjson::UTF8<char>,rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>>::Parse<0u,rapidjson::GenericStringStream<rapidjson::UTF8<char>>,rapidjson::GenericDocument<rapidjson::UTF8<char>,rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>>>(
-                          (int)(uintptr_t)(&v44),
+                          (int)(uintptr_t)(&reader),
                           v43,
                           v39) != 0 )
   {
@@ -3166,19 +2894,19 @@ int glotv3::EventList::deserializeFromJson(glotv3::EventList::Self *self, std::v
   }
   else
   {
-    v14 = v50;
-    *((uint32_t *)self + 33) = v51;
+    v14 = reader.parseError;
+    *((uint32_t *)self + 33) = reader.errorOffset;
     v20 = *((uint32_t *)self + 28);
     *((uint32_t *)self + 32) = v14;
     *((uint32_t *)self + 29) = v20;
   }
-  v15 = v45;
-  if ( v45 != nullptr )
+  v15 = reader.ownAllocator;
+  if ( reader.ownAllocator != nullptr )
   {
-    v16 = (uint32_t *)(*v45);
-    if ( *v45 != nullptr && v16 != v45[2] )
+    v16 = (uint32_t *)(*reader.ownAllocator);
+    if ( *reader.ownAllocator != nullptr && v16 != reader.ownAllocator[2] )
     {
-      v17 = v45;
+      v17 = reader.ownAllocator;
       while ( 1 )
       {
         v18 = (uint32_t *)v16[2];

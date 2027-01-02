@@ -270,46 +270,32 @@ int glotv3::Fs::RenamePath(const char **a1, const char **a2)
 // ----------------------------------------------------------------------------
 int glotv3::Fs::TruncatePath(char **a1)
 {
-  typedef uint8_t _g4_t_v2;
-  typedef int (**_g4_t_v3)(int);
-  typedef int _g4_t_v4[7];
-  typedef uint8_t _g4_t_v5[8];
-  typedef uint8_t _g4_t_v6[68];
-  typedef uint32_t _g4_t_v7[29];
-  typedef char _g4_t_v8;
-  typedef char _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  enum : size_t {
-    _g4_s0 = 368u,
-    _g4_s1 = (11u + sizeof(_g4_t_v2)) > _g4_s0 ? (11u + sizeof(_g4_t_v2)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v3)) > _g4_s1 ? (28u + sizeof(_g4_t_v3)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v4)) > _g4_s2 ? (32u + sizeof(_g4_t_v4)) : _g4_s2,
-    _g4_s4 = (60u + sizeof(_g4_t_v5)) > _g4_s3 ? (60u + sizeof(_g4_t_v5)) : _g4_s3,
-    _g4_s5 = (68u + sizeof(_g4_t_v6)) > _g4_s4 ? (68u + sizeof(_g4_t_v6)) : _g4_s4,
-    _g4_s6 = (136u + sizeof(_g4_t_v7)) > _g4_s5 ? (136u + sizeof(_g4_t_v7)) : _g4_s5,
-    _g4_s7 = (252u + sizeof(_g4_t_v8)) > _g4_s6 ? (252u + sizeof(_g4_t_v8)) : _g4_s6,
-    _g4_s8 = (253u + sizeof(_g4_t_v9)) > _g4_s7 ? (253u + sizeof(_g4_t_v9)) : _g4_s7,
-    _g4_s9 = (256u + sizeof(_g4_t_v10)) > _g4_s8 ? (256u + sizeof(_g4_t_v10)) : _g4_s8,
-    _g4_s10 = (260u + sizeof(_g4_t_v11)) > _g4_s9 ? (260u + sizeof(_g4_t_v11)) : _g4_s9,
-    _g4_s11 = (264u + sizeof(_g4_t_v12)) > _g4_s10 ? (264u + sizeof(_g4_t_v12)) : _g4_s10,
-    _g4_s12 = (268u + sizeof(_g4_t_v13)) > _g4_s11 ? (268u + sizeof(_g4_t_v13)) : _g4_s11
+  struct StdOfStream {
+    int (**v3)(int);
+    int v4[7];
+    uint8_t v5[8];
+    uint8_t v6[68];
+    uint32_t v7[29];
+    char v8;
+    char v9;
+    int v10;
+    int v11;
+    int v12;
+    int v13;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s12];
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 11u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 28u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 32u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 60u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 68u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 136u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 252u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 253u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 256u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 260u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 264u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 268u);
+  uint8_t v2;
+  StdOfStream ofs;
+  int (**&v3)(int) = ofs.v3;
+  int (&v4)[7] = ofs.v4;
+  uint8_t (&v5)[8] = ofs.v5;
+  uint8_t (&v6)[68] = ofs.v6;
+  uint32_t (&v7)[29] = ofs.v7;
+  char &v8 = ofs.v8;
+  char &v9 = ofs.v9;
+  int &v10 = ofs.v10;
+  int &v11 = ofs.v11;
+  int &v12 = ofs.v12;
+  int &v13 = ofs.v13;
 
   sub_1900810(v7);
   v7[28] = 0;
@@ -377,43 +363,18 @@ uint64_t glotv3::Fs::getFreeSpace(const char **a1)
   void *v12;
   void *v13;
   struct statfs buf;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19[3];
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef uint32_t _g4_t_v23[5];
-  typedef uint32_t _g4_t_v24[10];
-  typedef uint8_t _g4_t_v25[11];
-  enum : size_t {
-    _g4_s0 = 304u,
-    _g4_s1 = (4u + sizeof(_g4_t_v15)) > _g4_s0 ? (4u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v16)) > _g4_s1 ? (4u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v17)) > _g4_s2 ? (8u + sizeof(_g4_t_v17)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v18)) > _g4_s3 ? (32u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (36u + sizeof(_g4_t_v19)) > _g4_s4 ? (36u + sizeof(_g4_t_v19)) : _g4_s4,
-    _g4_s6 = (48u + sizeof(_g4_t_v20)) > _g4_s5 ? (48u + sizeof(_g4_t_v20)) : _g4_s5,
-    _g4_s7 = (52u + sizeof(_g4_t_v21)) > _g4_s6 ? (52u + sizeof(_g4_t_v21)) : _g4_s6,
-    _g4_s8 = (56u + sizeof(_g4_t_v22)) > _g4_s7 ? (56u + sizeof(_g4_t_v22)) : _g4_s7,
-    _g4_s9 = (60u + sizeof(_g4_t_v23)) > _g4_s8 ? (60u + sizeof(_g4_t_v23)) : _g4_s8,
-    _g4_s10 = (80u + sizeof(_g4_t_v24)) > _g4_s9 ? (80u + sizeof(_g4_t_v24)) : _g4_s9,
-    _g4_s11 = (121u + sizeof(_g4_t_v25)) > _g4_s10 ? (121u + sizeof(_g4_t_v25)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 4u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 4u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 8u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 32u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 36u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 48u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 52u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 56u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 60u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 80u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 121u);
+  int v15;
+  int v16;
+  int v17;
+  char alloc_tag[2];
+  int v19;
+  int v20;
+  int v21;
+  int v22;
+  uint32_t v23[5];
+  uint32_t v24[5];
+  uint8_t numBuf[16];
+  uint8_t *const numEnd = numBuf + sizeof(numBuf);
 
   if ( statfs(*a1, &buf) == 0 )
     return (buf.f_bavail * (uint64_t)(unsigned int)buf.f_bsize) >> 20;
@@ -433,7 +394,7 @@ uint64_t glotv3::Fs::getFreeSpace(const char **a1)
   if ( v1 != 0 )
   {
     v16 = (int)(uintptr_t)(sub_18F81E0(v3, v2));
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v21), "boost: mutex lock failed in pthread_mutex_lock", (int)(uintptr_t)(&v18));
+    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v21), "boost: mutex lock failed in pthread_mutex_lock", (int)(uintptr_t)(&alloc_tag[0]));
     sub_19042E0(v23, &v21);
     g4_std::string::Destroy(&v21);
     v23[2] = v4;
@@ -442,9 +403,9 @@ uint64_t glotv3::Fs::getFreeSpace(const char **a1)
     v23[0] = ((uint32_t)(uintptr_t)&off_20495E0);
     std::terminate();
   }
-  v19[0] = (int)(uintptr_t)(&dword_213B814);
+  v19 = (int)(uintptr_t)(&dword_213B814);
   v5 = __builtin_abs(v17);
-  for ( i = v25; ; --i )
+  for ( i = numEnd; ; --i )
   {
     *(i - 1) = v5 % 0xA + 48;
     v5 /= 0xAu;
@@ -460,7 +421,7 @@ uint64_t glotv3::Fs::getFreeSpace(const char **a1)
   {
     v7 = i - 1;
   }
-  sub_193A9B0((int)(uintptr_t)(v19), 0, dword_213B808[0], v7, v25 - v7);
+  sub_193A9B0((int)(uintptr_t)(&v19), 0, dword_213B808[0], v7, numEnd - v7);
   do
     v8 = pthread_mutex_unlock((pthread_mutex_t *)&glotv3::Utils::s_ToStringMutex);
   while ( v8 == 4 );
@@ -468,7 +429,7 @@ uint64_t glotv3::Fs::getFreeSpace(const char **a1)
   if ( v8 != 0 )
   {
     v15 = (int)(uintptr_t)(sub_18F81E0(v10, v9));
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), "boost: mutex unlock failed in pthread_mutex_unlock", (int)(uintptr_t)(&v18) + 1);
+    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), "boost: mutex unlock failed in pthread_mutex_unlock", (int)(uintptr_t)(&alloc_tag[1]));
     sub_19042E0(v24, &v22);
     g4_std::string::Destroy(&v22);
     v24[3] = v15;
@@ -478,7 +439,7 @@ uint64_t glotv3::Fs::getFreeSpace(const char **a1)
     std::terminate();
   }
   g4_std::string::construct_copy(&v20, &glotv3::errors::FREE_SPACE_DETECTION_FAILED);
-  g4_std::string::append_str(&v20, v19);
+  g4_std::string::append_str(&v20, &v19);
   glotv3::Glotv3Logger::WriteLog(&v20);
   v12 = (void *)(v20 - 12);
   if ( (uint32_t *)(v20 - 12) != dword_213B808
@@ -486,9 +447,9 @@ uint64_t glotv3::Fs::getFreeSpace(const char **a1)
   {
     g4_std::string::Rep::M_destroy(v12);
   }
-  v13 = (void *)(v19[0] - 12);
-  if ( (uint32_t *)(v19[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v19[0] - 4), 0xFFFFFFFF) <= 0 )
+  v13 = (void *)(v19 - 12);
+  if ( (uint32_t *)(v19 - 12) != dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(v19 - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std::string::Rep::M_destroy(v13);
   }

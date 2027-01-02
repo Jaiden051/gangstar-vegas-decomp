@@ -232,179 +232,96 @@ void glotv3::AsyncHTTPClient::HandlePushbackOnQueue(glotv3::AsyncHTTPClient::Sel
   int v24;
   int v25;
   int v26;
-  typedef int _g4_t_v27;
-  typedef uint32_t *_g4_t_v28;
-  typedef void *_g4_t_v29;
-  typedef glotv3::Event::Self *_g4_t_v30;
-  typedef void *_g4_t_v31;
-  typedef void *_g4_t_v32;
-  typedef void *_g4_t_v33;
-  typedef uint8_t *_g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef char _g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef uint32_t *_g4_t_v38;
-  typedef unsigned int _g4_t_i;
-  typedef volatile int32_t *_g4_t_v40;
-  typedef glotv3::AsyncHTTPClient::Self *_g4_t_v41;
-  typedef uint8_t _g4_t_v42[7];
-  typedef uint8_t _g4_t_v43[4];
-  typedef int _g4_t_v44;
-  typedef int _g4_t_v45;
-  typedef int _g4_t_v46;
-  typedef glotv3::Event::Self *_g4_t_v47;
-  typedef volatile int32_t *_g4_t_v48;
-  typedef glotv3::Event::Self *_g4_t_v49;
-  typedef volatile int32_t *_g4_t_v50;
-  typedef int _g4_t_v51;
-  typedef volatile int32_t *_g4_t_v52[2];
-  typedef volatile int32_t *_g4_t_v53;
-  typedef void *_g4_t_ptr[2];
-  typedef void *_g4_t_v55;
-  typedef void *_g4_t_v56;
-  typedef void *_g4_t_v57;
-  typedef uint32_t _g4_t_v58[5];
-  typedef uint32_t _g4_t_v59[5];
-  typedef uint32_t _g4_t_v60[5];
-  typedef int _g4_t_v61[3];
-  typedef int _g4_t_v62;
-  typedef void **_g4_t_v63;
-  typedef uint32_t **_g4_t_v64;
-  typedef int _g4_t_v65;
-  typedef int _g4_t_v66;
-  typedef unsigned int _g4_t_v67;
-  typedef unsigned int _g4_t_v68;
-  typedef int _g4_t_v69;
-  typedef int _g4_t_v70;
-  typedef glotv3::AsyncHTTPClient::Self **_g4_t_v71;
-  enum : size_t {
-    _g4_s0 = 336u,
-    _g4_s1 = (4u + sizeof(_g4_t_v27)) > _g4_s0 ? (4u + sizeof(_g4_t_v27)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v28)) > _g4_s1 ? (16u + sizeof(_g4_t_v28)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v29)) > _g4_s2 ? (16u + sizeof(_g4_t_v29)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v30)) > _g4_s3 ? (16u + sizeof(_g4_t_v30)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v31)) > _g4_s4 ? (16u + sizeof(_g4_t_v31)) : _g4_s4,
-    _g4_s6 = (16u + sizeof(_g4_t_v32)) > _g4_s5 ? (16u + sizeof(_g4_t_v32)) : _g4_s5,
-    _g4_s7 = (16u + sizeof(_g4_t_v33)) > _g4_s6 ? (16u + sizeof(_g4_t_v33)) : _g4_s6,
-    _g4_s8 = (20u + sizeof(_g4_t_v34)) > _g4_s7 ? (20u + sizeof(_g4_t_v34)) : _g4_s7,
-    _g4_s9 = (20u + sizeof(_g4_t_v35)) > _g4_s8 ? (20u + sizeof(_g4_t_v35)) : _g4_s8,
-    _g4_s10 = (27u + sizeof(_g4_t_v36)) > _g4_s9 ? (27u + sizeof(_g4_t_v36)) : _g4_s9,
-    _g4_s11 = (28u + sizeof(_g4_t_v37)) > _g4_s10 ? (28u + sizeof(_g4_t_v37)) : _g4_s10,
-    _g4_s12 = (32u + sizeof(_g4_t_v38)) > _g4_s11 ? (32u + sizeof(_g4_t_v38)) : _g4_s11,
-    _g4_s13 = (36u + sizeof(_g4_t_i)) > _g4_s12 ? (36u + sizeof(_g4_t_i)) : _g4_s12,
-    _g4_s14 = (40u + sizeof(_g4_t_v40)) > _g4_s13 ? (40u + sizeof(_g4_t_v40)) : _g4_s13,
-    _g4_s15 = (44u + sizeof(_g4_t_v41)) > _g4_s14 ? (44u + sizeof(_g4_t_v41)) : _g4_s14,
-    _g4_s16 = (57u + sizeof(_g4_t_v42)) > _g4_s15 ? (57u + sizeof(_g4_t_v42)) : _g4_s15,
-    _g4_s17 = (64u + sizeof(_g4_t_v43)) > _g4_s16 ? (64u + sizeof(_g4_t_v43)) : _g4_s16,
-    _g4_s18 = (68u + sizeof(_g4_t_v44)) > _g4_s17 ? (68u + sizeof(_g4_t_v44)) : _g4_s17,
-    _g4_s19 = (72u + sizeof(_g4_t_v45)) > _g4_s18 ? (72u + sizeof(_g4_t_v45)) : _g4_s18,
-    _g4_s20 = (76u + sizeof(_g4_t_v46)) > _g4_s19 ? (76u + sizeof(_g4_t_v46)) : _g4_s19,
-    _g4_s21 = (80u + sizeof(_g4_t_v47)) > _g4_s20 ? (80u + sizeof(_g4_t_v47)) : _g4_s20,
-    _g4_s22 = (84u + sizeof(_g4_t_v48)) > _g4_s21 ? (84u + sizeof(_g4_t_v48)) : _g4_s21,
-    _g4_s23 = (88u + sizeof(_g4_t_v49)) > _g4_s22 ? (88u + sizeof(_g4_t_v49)) : _g4_s22,
-    _g4_s24 = (92u + sizeof(_g4_t_v50)) > _g4_s23 ? (92u + sizeof(_g4_t_v50)) : _g4_s23,
-    _g4_s25 = (96u + sizeof(_g4_t_v51)) > _g4_s24 ? (96u + sizeof(_g4_t_v51)) : _g4_s24,
-    _g4_s26 = (100u + sizeof(_g4_t_v52)) > _g4_s25 ? (100u + sizeof(_g4_t_v52)) : _g4_s25,
-    _g4_s27 = (108u + sizeof(_g4_t_v53)) > _g4_s26 ? (108u + sizeof(_g4_t_v53)) : _g4_s26,
-    _g4_s28 = (112u + sizeof(_g4_t_ptr)) > _g4_s27 ? (112u + sizeof(_g4_t_ptr)) : _g4_s27,
-    _g4_s29 = (120u + sizeof(_g4_t_v55)) > _g4_s28 ? (120u + sizeof(_g4_t_v55)) : _g4_s28,
-    _g4_s30 = (124u + sizeof(_g4_t_v56)) > _g4_s29 ? (124u + sizeof(_g4_t_v56)) : _g4_s29,
-    _g4_s31 = (128u + sizeof(_g4_t_v57)) > _g4_s30 ? (128u + sizeof(_g4_t_v57)) : _g4_s30,
-    _g4_s32 = (132u + sizeof(_g4_t_v58)) > _g4_s31 ? (132u + sizeof(_g4_t_v58)) : _g4_s31,
-    _g4_s33 = (152u + sizeof(_g4_t_v59)) > _g4_s32 ? (152u + sizeof(_g4_t_v59)) : _g4_s32,
-    _g4_s34 = (172u + sizeof(_g4_t_v60)) > _g4_s33 ? (172u + sizeof(_g4_t_v60)) : _g4_s33,
-    _g4_s35 = (192u + sizeof(_g4_t_v61)) > _g4_s34 ? (192u + sizeof(_g4_t_v61)) : _g4_s34,
-    _g4_s36 = (204u + sizeof(_g4_t_v62)) > _g4_s35 ? (204u + sizeof(_g4_t_v62)) : _g4_s35,
-    _g4_s37 = (208u + sizeof(_g4_t_v63)) > _g4_s36 ? (208u + sizeof(_g4_t_v63)) : _g4_s36,
-    _g4_s38 = (212u + sizeof(_g4_t_v64)) > _g4_s37 ? (212u + sizeof(_g4_t_v64)) : _g4_s37,
-    _g4_s39 = (216u + sizeof(_g4_t_v65)) > _g4_s38 ? (216u + sizeof(_g4_t_v65)) : _g4_s38,
-    _g4_s40 = (220u + sizeof(_g4_t_v66)) > _g4_s39 ? (220u + sizeof(_g4_t_v66)) : _g4_s39,
-    _g4_s41 = (224u + sizeof(_g4_t_v67)) > _g4_s40 ? (224u + sizeof(_g4_t_v67)) : _g4_s40,
-    _g4_s42 = (228u + sizeof(_g4_t_v68)) > _g4_s41 ? (228u + sizeof(_g4_t_v68)) : _g4_s41,
-    _g4_s43 = (232u + sizeof(_g4_t_v69)) > _g4_s42 ? (232u + sizeof(_g4_t_v69)) : _g4_s42,
-    _g4_s44 = (236u + sizeof(_g4_t_v70)) > _g4_s43 ? (236u + sizeof(_g4_t_v70)) : _g4_s43,
-    _g4_s45 = (248u + sizeof(_g4_t_v71)) > _g4_s44 ? (248u + sizeof(_g4_t_v71)) : _g4_s44
+  struct RapidJsonPoolAlloc {
+    void *chunkHead;
+    void *chunkCapacity;
+    void *userBuffer;
+    void *baseAllocator;
+    void *ownBaseAllocator;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s45];
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 4u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 16u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 16u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 16u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 16u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 16u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 16u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 20u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 20u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 27u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 28u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 32u);
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 36u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 40u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 44u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 57u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 64u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 68u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 72u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 76u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 80u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 84u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 88u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 92u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 96u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 100u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 108u);
-  _g4_t_ptr &ptr = *reinterpret_cast<_g4_t_ptr *>(_g4_sf + 112u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 120u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 124u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 128u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 132u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 152u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 172u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 192u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 204u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 208u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 212u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 216u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 220u);
-  _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 224u);
-  _g4_t_v68 &v68 = *reinterpret_cast<_g4_t_v68 *>(_g4_sf + 228u);
-  _g4_t_v69 &v69 = *reinterpret_cast<_g4_t_v69 *>(_g4_sf + 232u);
-  _g4_t_v70 &v70 = *reinterpret_cast<_g4_t_v70 *>(_g4_sf + 236u);
-  _g4_t_v71 &v71 = *reinterpret_cast<_g4_t_v71 *>(_g4_sf + 248u);
+  struct RapidJsonDoc {
+    int valData[3];
+    int flags;
+    void *allocator;
+    uint32_t **ownAllocator;
+    int stack;
+    int stackTop;
+    unsigned int stackEnd;
+    unsigned int initialCapacity;
+    int parseError;
+    int errorOffset;
+  };
+  struct EventSharedPtr {
+    glotv3::Event::Self *px;
+    volatile int32_t *pn;
+  };
+  struct TrackingManagerSharedPtr {
+    int px;
+    volatile int32_t *pn;
+  };
+  uint32_t *v28;
+  void *v29;
+  glotv3::Event::Self *v30;
+  void *v31;
+  void *v32;
+  void *v33;
+  uint8_t *v34;
+  int v35;
+  char v36;
+  int v37;
+  uint32_t *v38;
+  unsigned int i;
+  volatile int32_t *v40;
+  glotv3::AsyncHTTPClient::Self *v41;
+  char alloc_tag[3];
+  uint32_t logMsg;
+  uint32_t uuidStr;
+  int v44;
+  int v45;
+  int v46;
+  EventSharedPtr ev;
+  EventSharedPtr evCopy;
+  TrackingManagerSharedPtr tm;
+  volatile int32_t *evTmpPx;
+  volatile int32_t *v53;
+  RapidJsonPoolAlloc poolAlloc;
+  uint32_t v58[5];
+  uint32_t v59[5];
+  uint32_t v60[5];
+  RapidJsonDoc doc;
 
-  v71 = &self;
   v41 = self;
   if ( *(uint32_t *)(*((uint32_t *)self + 2) - 12) == 0 )
     return;
-  v55 = nullptr;
-  ptr[1] = (void *)(uintptr_t)2048;
-  v56 = (void *)opNew(1u);
-  v57 = v56;
+  poolAlloc.userBuffer = nullptr;
+  poolAlloc.chunkCapacity = (void *)(uintptr_t)2048;
+  poolAlloc.baseAllocator = (void *)opNew(1u);
+  poolAlloc.ownBaseAllocator = poolAlloc.baseAllocator;
   v1 = (uint32_t *)(malloc(0x80Cu));
   *v1 = 2048;
   v1[2] = 0;
   v1[1] = 0;
-  ptr[0] = v1;
-  v62 = 0;
-  v63 = ptr;
-  v64 = nullptr;
-  v65 = 0;
-  v66 = 0;
-  v67 = 0;
-  v68 = 2048;
-  v65 = (int)(uintptr_t)((void *)(uintptr_t)rapidjson_decompiled::MemoryPoolAllocator_Malloc(
-          (rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *)ptr,
+  poolAlloc.chunkHead = v1;
+  doc.flags = 0;
+  doc.allocator = &poolAlloc;
+  doc.ownAllocator = nullptr;
+  doc.stack = 0;
+  doc.stackTop = 0;
+  doc.stackEnd = 0;
+  doc.initialCapacity = 2048;
+  doc.stack = (int)(uintptr_t)((void *)(uintptr_t)rapidjson_decompiled::MemoryPoolAllocator_Malloc(
+          (rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *)&poolAlloc,
           0x800u));
-  v66 = v65;
-  v69 = 0;
-  v67 = v68 + v65;
-  v70 = 0;
+  doc.stackTop = doc.stack;
+  doc.parseError = 0;
+  doc.stackEnd = doc.initialCapacity + doc.stack;
+  doc.errorOffset = 0;
   sub_136C9B0(
-    (rapidjson::GenericDocument<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *)v61,
+    (rapidjson::GenericDocument<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *)&doc,
     *((char **)v41 + 2));
-  if ( v62 != 0 && sub_1367830(v61) != 0 )
+  if ( doc.flags != 0 && sub_1367830(doc.valData) != 0 )
   {
-    v7 = sub_1367830(v61);
+    v7 = sub_1367830(doc.valData);
     v38 = (uint32_t *)(v7 + 16);
     if ( v7 == 0 )
     {
@@ -423,7 +340,7 @@ void glotv3::AsyncHTTPClient::HandlePushbackOnQueue(glotv3::AsyncHTTPClient::Sel
         v36 = 0;
         for ( i = 0; i != v37; ++i )
         {
-          v52[1] = nullptr;
+          evTmpPx = nullptr;
           v53 = nullptr;
           sub_1367F30();
           if ( g4_fnstatic_ec81e02332 == 0 )
@@ -438,7 +355,7 @@ void glotv3::AsyncHTTPClient::HandlePushbackOnQueue(glotv3::AsyncHTTPClient::Sel
               {
                 v31 = (void *)v8;
                 v24 = (int)(uintptr_t)(sub_18F81E0(v10, v9));
-                g4_std::string::construct_from_cstr((int)(uintptr_t)(&v44), "boost:: mutex constructor failed in pthread_mutex_init", (int)(uintptr_t)(v42));
+                g4_std::string::construct_from_cstr((int)(uintptr_t)(&v44), "boost:: mutex constructor failed in pthread_mutex_init", (int)(uintptr_t)(&alloc_tag[0]));
                 sub_19042E0(v58, &v44);
                 g4_std::string::Destroy(&v44);
                 v58[2] = (uint32_t)(uintptr_t)(v31);
@@ -463,7 +380,7 @@ void glotv3::AsyncHTTPClient::HandlePushbackOnQueue(glotv3::AsyncHTTPClient::Sel
           {
             v32 = (void *)v11;
             v25 = (int)(uintptr_t)(sub_18F81E0(v13, v12));
-            g4_std::string::construct_from_cstr((int)(uintptr_t)(&v45), "boost: mutex lock failed in pthread_mutex_lock", (int)(uintptr_t)(&v42[1]));
+            g4_std::string::construct_from_cstr((int)(uintptr_t)(&v45), "boost: mutex lock failed in pthread_mutex_lock", (int)(uintptr_t)(&alloc_tag[1]));
             sub_19042E0(v59, &v45);
             g4_std::string::Destroy(&v45);
             v59[2] = (uint32_t)(uintptr_t)(v32);
@@ -480,7 +397,7 @@ void glotv3::AsyncHTTPClient::HandlePushbackOnQueue(glotv3::AsyncHTTPClient::Sel
           {
             v33 = (void *)v14;
             v26 = (int)(uintptr_t)(sub_18F81E0(v16, v15));
-            g4_std::string::construct_from_cstr((int)(uintptr_t)(&v46), "boost: mutex unlock failed in pthread_mutex_unlock", (int)(uintptr_t)(&v42[2]));
+            g4_std::string::construct_from_cstr((int)(uintptr_t)(&v46), "boost: mutex unlock failed in pthread_mutex_unlock", (int)(uintptr_t)(&alloc_tag[2]));
             sub_19042E0(v60, &v46);
             g4_std::string::Destroy(&v46);
             v60[2] = (uint32_t)(uintptr_t)(v33);
@@ -499,7 +416,7 @@ void glotv3::AsyncHTTPClient::HandlePushbackOnQueue(glotv3::AsyncHTTPClient::Sel
           *v40 = (volatile int32_t)((uint32_t)(uintptr_t)&off_20936E8);
           v17 = nullptr;
           if ( v53 != nullptr )
-            v17 = (uint8_t *)G4_VCALL<int>(v53, 20, v27);
+            v17 = (uint8_t *)G4_VCALL<int>(v53, 20);
           v18 = (glotv3::Event::Self *)(v17 + 4);
           if ( v17 != (uint8_t *)-4 )
           {
@@ -510,12 +427,12 @@ void glotv3::AsyncHTTPClient::HandlePushbackOnQueue(glotv3::AsyncHTTPClient::Sel
             v17 = v34;
           }
           *v17 = 1;
-          v47 = v18;
-          v48 = v53;
+          ev.px = v18;
+          ev.pn = v53;
           if ( v53 != nullptr )
             __sync_add_and_fetch(v53 + 1, 1);
           boost::detail::shared_count::Destroy(&v53);
-          if ( v47 != nullptr )
+          if ( ev.px != nullptr )
           {
             v19 = v38;
             if ( v38[3] != 4 )
@@ -540,8 +457,8 @@ void glotv3::AsyncHTTPClient::HandlePushbackOnQueue(glotv3::AsyncHTTPClient::Sel
                 "eType = unsigned int]",
                 "index < data_.a.size");
             v20 = (const rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *)(*v38 + 16 * i);
-            v21 = v47;
-            if ( v47 == nullptr )
+            v21 = ev.px;
+            if ( ev.px == nullptr )
             {
               v35 = *v38 + 16 * i;
               __assert2(
@@ -550,17 +467,17 @@ void glotv3::AsyncHTTPClient::HandlePushbackOnQueue(glotv3::AsyncHTTPClient::Sel
                 "typename boost::detail::sp_member_access<T>::type boost::shared_ptr<T>::operator->() const [with T = glo"
                 "tv3::Event, typename boost::detail::sp_member_access<T>::type = glotv3::Event::Self*]",
                 "px != 0");
-              v21 = v47;
+              v21 = ev.px;
               v20 = (const rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *)v35;
             }
             glotv3::Event::setRoot(v21, v20);
-            v49 = v47;
-            v50 = v48;
-            if ( v48 != nullptr )
-              __sync_add_and_fetch(v48 + 1, 1);
-            glotv3::TrackingManager::getInstance((glotv3::TrackingManager::Self *)&v51);
-            v22 = v51;
-            if ( v51 == 0 )
+            evCopy.px = ev.px;
+            evCopy.pn = ev.pn;
+            if ( ev.pn != nullptr )
+              __sync_add_and_fetch(ev.pn + 1, 1);
+            glotv3::TrackingManager::getInstance((glotv3::TrackingManager::Self *)&tm);
+            v22 = tm.px;
+            if ( tm.px == 0 )
             {
               __assert2(
                 "../../../../../lib/glitch/include/boost/smart_ptr/shared_ptr.hpp",
@@ -568,13 +485,13 @@ void glotv3::AsyncHTTPClient::HandlePushbackOnQueue(glotv3::AsyncHTTPClient::Sel
                 "typename boost::detail::sp_member_access<T>::type boost::shared_ptr<T>::operator->() const [with T = glo"
                 "tv3::TrackingManager, typename boost::detail::sp_member_access<T>::type = glotv3::TrackingManager::Self*]",
                 "px != 0");
-              v22 = v51;
+              v22 = tm.px;
             }
-            glotv3::TrackingManager::AddEvent(v22, &v49, 1);
-            boost::detail::shared_count::Destroy(v52);
-            boost::detail::shared_count::Destroy(&v50);
-            v23 = v47;
-            if ( v47 == nullptr )
+            glotv3::TrackingManager::AddEvent(v22, &evCopy.px, 1);
+            boost::detail::shared_count::Destroy(&tm.pn);
+            boost::detail::shared_count::Destroy(&evCopy.pn);
+            v23 = ev.px;
+            if ( ev.px == nullptr )
             {
               __assert2(
                 "../../../../../lib/glitch/include/boost/smart_ptr/shared_ptr.hpp",
@@ -582,19 +499,18 @@ void glotv3::AsyncHTTPClient::HandlePushbackOnQueue(glotv3::AsyncHTTPClient::Sel
                 "typename boost::detail::sp_member_access<T>::type boost::shared_ptr<T>::operator->() const [with T = glo"
                 "tv3::Event, typename boost::detail::sp_member_access<T>::type = glotv3::Event::Self*]",
                 "px != 0");
-              v23 = v47;
+              v23 = ev.px;
             }
-            glotv3::Event::getUUID((glotv3::Event::Self *)v43, v23);
-            sub_134F3A0((int)(uintptr_t)(&v42[3]), (int)(uintptr_t)(&glotv3::errors::PUSHING_BACK_FROM_CLIENT), (int)(uintptr_t)(v43));
-            v27 = 0;
-            glotv3::Glotv3Logger::WriteLog(&v42[3]);
-            g4_std::string::Destroy(&v42[3]);
-            g4_std::string::Destroy(v43);
-            boost::detail::shared_count::Destroy(&v48);
+            glotv3::Event::getUUID((glotv3::Event::Self *)&uuidStr, v23);
+            sub_134F3A0((int)(uintptr_t)(&logMsg), (int)(uintptr_t)(&glotv3::errors::PUSHING_BACK_FROM_CLIENT), (int)(uintptr_t)(&uuidStr));
+            glotv3::Glotv3Logger::WriteLog(&logMsg);
+            g4_std::string::Destroy(&logMsg);
+            g4_std::string::Destroy(&uuidStr);
+            boost::detail::shared_count::Destroy(&ev.pn);
           }
           else
           {
-            boost::detail::shared_count::Destroy(&v48);
+            boost::detail::shared_count::Destroy(&ev.pn);
             v36 = 1;
           }
         }
@@ -610,11 +526,11 @@ void glotv3::AsyncHTTPClient::HandlePushbackOnQueue(glotv3::AsyncHTTPClient::Sel
   }
   glotv3::Fs::RemovePath((const char **)v41 + 4);
 LABEL_4:
-  v2 = (uint32_t *)(v64);
-  if ( v64 != nullptr )
+  v2 = (uint32_t *)(doc.ownAllocator);
+  if ( doc.ownAllocator != nullptr )
   {
-    v3 = *v64;
-    if ( *v64 != nullptr && v3 != v64[2] )
+    v3 = *doc.ownAllocator;
+    if ( *doc.ownAllocator != nullptr && v3 != doc.ownAllocator[2] )
     {
       while ( 1 )
       {
@@ -632,20 +548,20 @@ LABEL_4:
     opDelete((void *)v2[4]);
     opDelete(v29);
   }
-  v5 = (uint32_t *)(ptr[0]);
-  if ( ptr[0] != nullptr && ptr[0] != v55 )
+  v5 = (uint32_t *)(poolAlloc.chunkHead);
+  if ( poolAlloc.chunkHead != nullptr && poolAlloc.chunkHead != poolAlloc.userBuffer )
   {
     while ( 1 )
     {
       v6 = (void *)v5[2];
       free(v5);
-      ptr[0] = v6;
-      if ( v6 == nullptr || v6 == v55 )
+      poolAlloc.chunkHead = v6;
+      if ( v6 == nullptr || v6 == poolAlloc.userBuffer )
         break;
       v5 = (uint32_t *)(v6);
     }
   }
-  opDelete(v57);
+  opDelete(poolAlloc.ownBaseAllocator);
 }
 
 // ----------------------------------------------------------------------------

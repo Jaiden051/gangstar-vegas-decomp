@@ -77,82 +77,60 @@ int glotv3::Reader::ReadNext(glotv3::Reader::Self *a1, glotv3::Event::Self **a2)
   char *v40;
   glotv3::Event::Self *v41;
   uint32_t *v42;
-  typedef char *_g4_t_v43;
-  typedef size_t _g4_t_v44;
-  typedef int _g4_t_v45;
-  typedef glotv3::Event::Self **_g4_t_v46;
-  typedef int _g4_t_i;
-  typedef uint8_t _g4_t_v48;
-  typedef size_t _g4_t_v49[4];
-  typedef uint32_t _g4_t_v50[4];
-  typedef void *_g4_t_v51;
-  typedef char *_g4_t_v52;
-  typedef char *_g4_t_v53;
-  typedef void *_g4_t_v54;
-  typedef void *_g4_t_v55;
-  typedef char *_g4_t_v56;
-  typedef int64_t _g4_t_v57;
-  typedef uint32_t _g4_t_v58[9];
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (0u + sizeof(_g4_t_v43)) > _g4_s0 ? (0u + sizeof(_g4_t_v43)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v44)) > _g4_s1 ? (0u + sizeof(_g4_t_v44)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v45)) > _g4_s2 ? (8u + sizeof(_g4_t_v45)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v46)) > _g4_s3 ? (12u + sizeof(_g4_t_v46)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_i)) > _g4_s4 ? (16u + sizeof(_g4_t_i)) : _g4_s4,
-    _g4_s6 = (23u + sizeof(_g4_t_v48)) > _g4_s5 ? (23u + sizeof(_g4_t_v48)) : _g4_s5,
-    _g4_s7 = (24u + sizeof(_g4_t_v49)) > _g4_s6 ? (24u + sizeof(_g4_t_v49)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v50)) > _g4_s7 ? (40u + sizeof(_g4_t_v50)) : _g4_s7,
-    _g4_s9 = (56u + sizeof(_g4_t_v51)) > _g4_s8 ? (56u + sizeof(_g4_t_v51)) : _g4_s8,
-    _g4_s10 = (60u + sizeof(_g4_t_v52)) > _g4_s9 ? (60u + sizeof(_g4_t_v52)) : _g4_s9,
-    _g4_s11 = (64u + sizeof(_g4_t_v53)) > _g4_s10 ? (64u + sizeof(_g4_t_v53)) : _g4_s10,
-    _g4_s12 = (72u + sizeof(_g4_t_v54)) > _g4_s11 ? (72u + sizeof(_g4_t_v54)) : _g4_s11,
-    _g4_s13 = (76u + sizeof(_g4_t_v55)) > _g4_s12 ? (76u + sizeof(_g4_t_v55)) : _g4_s12,
-    _g4_s14 = (80u + sizeof(_g4_t_v56)) > _g4_s13 ? (80u + sizeof(_g4_t_v56)) : _g4_s13,
-    _g4_s15 = (96u + sizeof(_g4_t_v57)) > _g4_s14 ? (96u + sizeof(_g4_t_v57)) : _g4_s14,
-    _g4_s16 = (108u + sizeof(_g4_t_v58)) > _g4_s15 ? (108u + sizeof(_g4_t_v58)) : _g4_s15
+  struct CharVec {
+    void *begin;
+    char *end;
+    char *cap;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s16];
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 0u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 0u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 8u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 12u);
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 16u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 23u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 24u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 40u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 56u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 60u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 64u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 72u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 76u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 80u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 96u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 108u);
+  struct CharVecUnzip {
+    void *begin;
+    void *end;
+    char *cap;
+  };
+  struct StdStreamPos {
+    uint32_t words[3];
+  };
+  char *v43;
+  size_t v44;
+  int v45;
+  glotv3::Event::Self **v46;
+  int i;
+  uint8_t v48;
+  size_t v49;
+  uint32_t v50;
+  CharVec rawVec;
+  CharVecUnzip unzipVec;
+  StdStreamPos pos0;
+  StdStreamPos pos1;
+  void *&v51 = rawVec.begin;
+  char *&v52 = rawVec.end;
+  char *&v53 = rawVec.cap;
+  void *&v54 = unzipVec.begin;
+  void *&v55 = unzipVec.end;
+  char *&v56 = unzipVec.cap;
 
-  v58[5] = (uint32_t)(uintptr_t)(&a1);
   v2 = a1;
   v46 = a2;
   v48 = glotv3::Reader::CheckSanity(a1);
   if ( v48 == 0 )
     goto LABEL_2;
-  sub_19135E0((uint32_t *)&v57, (uint32_t *)v2);
+  sub_19135E0(pos0.words, (uint32_t *)v2);
   if ( *((uint32_t *)v2 + 33) != 0 )
   {
     glotv3::Glotv3Logger::WriteLog(&glotv3::errors::READER_FAILED_ON_POSITION);
     goto LABEL_2;
   }
-  if ( v57 != 0 )
+  if ( (pos0.words[0] | pos0.words[1]) != 0 )
     goto LABEL_8;
-  v49[0] = 0;
-  v50[0] = 0;
-  v5 = (uint32_t *)sub_1913BC0(v2, v49, 4);
+  v49 = 0;
+  v50 = 0;
+  v5 = (uint32_t *)sub_1913BC0(v2, &v49, 4);
   if ( *(uint32_t *)((char *)v5 + *(uint32_t *)(*v5 - 12) + 20) != 0 )
   {
     glotv3::Glotv3Logger::WriteLog(&glotv3::errors::READER_FAILED_ON_MAGIC_NUMBER);
     goto LABEL_2;
   }
-  if ( v49[0] != 2164360 )
+  if ( v49 != 2164360 )
   {
     glotv3::Glotv3Logger::WriteLog(&glotv3::errors::READER_FAILED_ON_UNMATCHED_MAGIC_NUMBER);
 LABEL_2:
@@ -160,20 +138,20 @@ LABEL_2:
       glotv3::Glotv3Logger::WriteLog(&glotv3::errors::READER_FAILED_ON_BEFORE_READ);
     return 0;
   }
-  v42 = (uint32_t *)sub_1913BC0(v2, v50, 4);
+  v42 = (uint32_t *)sub_1913BC0(v2, &v50, 4);
   if ( *(uint32_t *)((char *)v42 + *(uint32_t *)(*v42 - 12) + 20) != 0 )
   {
     glotv3::Glotv3Logger::WriteLog(&glotv3::errors::READER_FAILED_ON_VERSION);
     goto LABEL_2;
   }
-  if ( v50[0] != 1 )
+  if ( v50 != 1 )
   {
     glotv3::Glotv3Logger::WriteLog(&glotv3::errors::READER_FAILED_ON_UNMATCHED_BINARY_VERSION);
     goto LABEL_2;
   }
 LABEL_8:
-  v49[0] = 0;
-  v4 = (uint32_t *)sub_1913BC0(v2, v49, 4);
+  v49 = 0;
+  v4 = (uint32_t *)sub_1913BC0(v2, &v49, 4);
   if ( *(uint32_t *)((char *)v4 + *(uint32_t *)(*v4 - 12) + 20) != 0 )
   {
     v48 = 0;
@@ -182,7 +160,7 @@ LABEL_8:
   }
   else
   {
-    v6 = (uint32_t *)sub_1913BC0(v2, v50, 4);
+    v6 = (uint32_t *)sub_1913BC0(v2, &v50, 4);
     if ( *(uint32_t *)((char *)v6 + *(uint32_t *)(*v6 - 12) + 20) != 0 )
     {
       v48 = 0;
@@ -191,16 +169,16 @@ LABEL_8:
     }
     else
     {
-      v7 = v49[0];
+      v7 = v49;
       v8 = 0;
       v9 = nullptr;
       v51 = nullptr;
       v52 = nullptr;
       v53 = nullptr;
-      if ( v49[0] != 0 )
+      if ( v49 != 0 )
       {
-        v44 = v49[0];
-        v8 = opNew(v49[0]);
+        v44 = v49;
+        v8 = opNew(v49);
         v9 = (char *)v8;
         v7 = v44;
       }
@@ -209,7 +187,7 @@ LABEL_8:
       v43 = &v9[v7];
       memset(v9, 0, (size_t)&v9[v7 - v8]);
       v52 = v43;
-      v10 = (uint32_t *)sub_1913BC0(v2, v9, v49[0]);
+      v10 = (uint32_t *)sub_1913BC0(v2, v9, v49);
       if ( *(uint32_t *)((char *)v10 + *(uint32_t *)(*v10 - 12) + 20) != 0 )
       {
         v48 = 0;
@@ -218,10 +196,10 @@ LABEL_8:
       }
       else
       {
-        sub_19135E0(v58, (uint32_t *)v2);
-        *((uint32_t *)v2 + 62) = v58[0];
+        sub_19135E0(pos1.words, (uint32_t *)v2);
+        *((uint32_t *)v2 + 62) = pos1.words[0];
         v11 = *((uint32_t *)v2 + 33);
-        *((uint32_t *)v2 + 63) = v58[1];
+        *((uint32_t *)v2 + 63) = pos1.words[1];
         if ( v11 != 0 )
         {
           v48 = 0;
@@ -323,8 +301,8 @@ LABEL_8:
           }
           while ( v32 != -1 );
           v35 = (uint8_t *)(v51);
-          v36 = v49[0];
-          if ( v51 < (char *)v51 + v49[0] )
+          v36 = v49;
+          if ( v51 < (char *)v51 + v49 )
           {
             do
             {
@@ -332,10 +310,10 @@ LABEL_8:
               v38 = (uint8_t)(*v35++ ^ v33);
               v33 = (v37 >> 8) ^ boost::detail::crc_table_t<32u,79764919u,true>::table_[v38];
             }
-            while ( v35 != (uint8_t *)(uintptr_t)((char *)v51 + v49[0]) );
-            v36 = v49[0];
+            while ( v35 != (uint8_t *)(uintptr_t)((char *)v51 + v49) );
+            v36 = v49;
           }
-          if ( v50[0] == ~v33 )
+          if ( v50 == ~v33 )
           {
             v39 = 5 * v36;
             v54 = nullptr;
@@ -350,7 +328,7 @@ LABEL_8:
               v55 = v40;
               v56 = &v40[v39];
             }
-            if ( (uint8_t)glotv3::Utils::UnZipIt((glotv3::Utils::Self *)&v51, (const std::vector<char> *)&v54) != 0 )
+            if ( (uint8_t)glotv3::Utils::UnZipIt((glotv3::Utils::Self *)&rawVec, (const std::vector<char> *)&unzipVec) != 0 )
             {
               if ( v55 == v54 )
               {
@@ -369,7 +347,7 @@ LABEL_8:
                     "px != 0");
                   v41 = *v46;
                 }
-                glotv3::Event::deserializeToImplementation(v41, (std::vector<char> *)&v54);
+                glotv3::Event::deserializeToImplementation(v41, (std::vector<char> *)&unzipVec);
               }
             }
             else
@@ -400,29 +378,17 @@ LABEL_8:
 int64_t glotv3::Reader::size(glotv3::Reader::Self *self)
 {
   int64_t v1;
-  typedef int _g4_t_v3;
-  typedef int _g4_t_v4;
-  typedef uint32_t _g4_t_v5[3];
-  typedef int _g4_t_v6;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_v3)) > _g4_s0 ? (8u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v4)) > _g4_s1 ? (12u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v5)) > _g4_s2 ? (24u + sizeof(_g4_t_v5)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v6)) > _g4_s3 ? (36u + sizeof(_g4_t_v6)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 8u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 12u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 24u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 36u);
+  int v3;
+  int v4;
+  uint32_t v5[3];
+  uint32_t v6[3];
 
   sub_19135E0(v5, (uint32_t *)self);
   v4 = v5[1];
   v3 = v5[0];
   g4_sub_1914A20((uint32_t *)self, 0, 0, 2);
-  sub_19135E0((uint32_t *)&v6, (uint32_t *)self);
-  v1 = *reinterpret_cast<int64_t *>(_g4_sf + 36u);
+  sub_19135E0(v6, (uint32_t *)self);
+  v1 = static_cast<int64_t>((static_cast<uint64_t>(v6[1]) << 32) | v6[0]);
   g4_sub_1914A20((uint32_t *)self, v3, v4, 0);
   return v1;
 }

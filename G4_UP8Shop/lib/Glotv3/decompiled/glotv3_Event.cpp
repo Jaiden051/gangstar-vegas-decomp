@@ -1782,34 +1782,14 @@ char ** glotv3::Event::addKeyPairWithSerDesType(int a1, uint8_t **a2, uint32_t *
   unsigned int v18;
   uint8_t *v19;
   rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *v20;
-  typedef rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *_g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef char **_g4_t_v24;
-  typedef uint8_t *_g4_t_v25;
-  typedef uint8_t *_g4_t_v26;
-  typedef uint32_t _g4_t_v27[4];
-  typedef void *_g4_t_v28[7];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v21)) > _g4_s0 ? (0u + sizeof(_g4_t_v21)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v22)) > _g4_s1 ? (20u + sizeof(_g4_t_v22)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v23)) > _g4_s2 ? (20u + sizeof(_g4_t_v23)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v24)) > _g4_s3 ? (24u + sizeof(_g4_t_v24)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v25)) > _g4_s4 ? (28u + sizeof(_g4_t_v25)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v26)) > _g4_s5 ? (28u + sizeof(_g4_t_v26)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v27)) > _g4_s6 ? (32u + sizeof(_g4_t_v27)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_v28)) > _g4_s7 ? (48u + sizeof(_g4_t_v28)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 0u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 20u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 20u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 24u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 28u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 28u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 32u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 48u);
+  rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *v21;
+  int v22;
+  int v23;
+  char **v24;
+  uint8_t *v25;
+  uint8_t *v26;
+  uint32_t v27[4];
+  void *v28[4];
 
   v3 = (const char *)(uintptr_t)(glotv3::Event::keyData);
   v4 = (rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *)rapidjson::GenericValue<rapidjson::UTF8<char>,rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>>::opIndex((rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *)(a1 + 52), glotv3::Event::keyEventRoot);
@@ -2160,34 +2140,14 @@ char ** glotv3::Event::addRootPairWithSerDesType(int a1, uint8_t **a2, uint32_t 
   unsigned int v16;
   uint8_t *v17;
   rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *v18;
-  typedef rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *_g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef char **_g4_t_v22;
-  typedef uint8_t *_g4_t_v23;
-  typedef uint8_t *_g4_t_v24;
-  typedef uint32_t _g4_t_v25[4];
-  typedef void *_g4_t_v26[7];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v19)) > _g4_s0 ? (0u + sizeof(_g4_t_v19)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v20)) > _g4_s1 ? (20u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v21)) > _g4_s2 ? (20u + sizeof(_g4_t_v21)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v22)) > _g4_s3 ? (24u + sizeof(_g4_t_v22)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v23)) > _g4_s4 ? (28u + sizeof(_g4_t_v23)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v24)) > _g4_s5 ? (28u + sizeof(_g4_t_v24)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v25)) > _g4_s6 ? (32u + sizeof(_g4_t_v25)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_v26)) > _g4_s7 ? (48u + sizeof(_g4_t_v26)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 0u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 20u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 20u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 24u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 28u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 28u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 32u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 48u);
+  rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *v19;
+  int v20;
+  int v21;
+  char **v22;
+  uint8_t *v23;
+  uint8_t *v24;
+  uint32_t v25[4];
+  void *v26[4];
 
   v22 = (char **)rapidjson::GenericValue<rapidjson::UTF8<char>,rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>>::opIndex(
                    (rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *)(a1 + 52),
@@ -2994,94 +2954,52 @@ void glotv3::Event::serializeToImplementation(glotv3::Event::Self *a1, char **a2
   size_t v25;
   const char *v26;
   int v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef char *_g4_t_v30;
-  typedef char *_g4_t_v31;
-  typedef char *_g4_t_v32;
-  typedef char *_g4_t_v33;
-  typedef unsigned int _g4_t_v34;
-  typedef unsigned int _g4_t_v35;
-  typedef size_t _g4_t_v36;
-  typedef size_t _g4_t_v37;
-  typedef unsigned int _g4_t_v38;
-  typedef const char *_g4_t_v39;
-  typedef char *_g4_t_v40;
-  typedef size_t _g4_t_v41;
-  typedef const char *_g4_t_v42;
-  typedef char *_g4_t_v43;
-  typedef void *_g4_t_v44;
-  typedef void *_g4_t_v45;
-  typedef char *_g4_t_v46;
-  typedef char *_g4_t_v47;
-  typedef char *_g4_t_v48;
-  typedef int _g4_t_v49;
-  typedef uint32_t _g4_t_v50[2];
-  typedef rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *_g4_t_v51;
-  typedef int _g4_t_v52;
-  typedef int _g4_t_v53;
-  typedef int _g4_t_v54;
-  typedef unsigned int _g4_t_v55;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (12u + sizeof(_g4_t_v28)) > _g4_s0 ? (12u + sizeof(_g4_t_v28)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v29)) > _g4_s1 ? (12u + sizeof(_g4_t_v29)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v30)) > _g4_s2 ? (12u + sizeof(_g4_t_v30)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v31)) > _g4_s3 ? (12u + sizeof(_g4_t_v31)) : _g4_s3,
-    _g4_s5 = (12u + sizeof(_g4_t_v32)) > _g4_s4 ? (12u + sizeof(_g4_t_v32)) : _g4_s4,
-    _g4_s6 = (12u + sizeof(_g4_t_v33)) > _g4_s5 ? (12u + sizeof(_g4_t_v33)) : _g4_s5,
-    _g4_s7 = (16u + sizeof(_g4_t_v34)) > _g4_s6 ? (16u + sizeof(_g4_t_v34)) : _g4_s6,
-    _g4_s8 = (16u + sizeof(_g4_t_v35)) > _g4_s7 ? (16u + sizeof(_g4_t_v35)) : _g4_s7,
-    _g4_s9 = (16u + sizeof(_g4_t_v36)) > _g4_s8 ? (16u + sizeof(_g4_t_v36)) : _g4_s8,
-    _g4_s10 = (16u + sizeof(_g4_t_v37)) > _g4_s9 ? (16u + sizeof(_g4_t_v37)) : _g4_s9,
-    _g4_s11 = (16u + sizeof(_g4_t_v38)) > _g4_s10 ? (16u + sizeof(_g4_t_v38)) : _g4_s10,
-    _g4_s12 = (16u + sizeof(_g4_t_v39)) > _g4_s11 ? (16u + sizeof(_g4_t_v39)) : _g4_s11,
-    _g4_s13 = (20u + sizeof(_g4_t_v40)) > _g4_s12 ? (20u + sizeof(_g4_t_v40)) : _g4_s12,
-    _g4_s14 = (24u + sizeof(_g4_t_v41)) > _g4_s13 ? (24u + sizeof(_g4_t_v41)) : _g4_s13,
-    _g4_s15 = (24u + sizeof(_g4_t_v42)) > _g4_s14 ? (24u + sizeof(_g4_t_v42)) : _g4_s14,
-    _g4_s16 = (28u + sizeof(_g4_t_v43)) > _g4_s15 ? (28u + sizeof(_g4_t_v43)) : _g4_s15,
-    _g4_s17 = (32u + sizeof(_g4_t_v44)) > _g4_s16 ? (32u + sizeof(_g4_t_v44)) : _g4_s16,
-    _g4_s18 = (36u + sizeof(_g4_t_v45)) > _g4_s17 ? (36u + sizeof(_g4_t_v45)) : _g4_s17,
-    _g4_s19 = (40u + sizeof(_g4_t_v46)) > _g4_s18 ? (40u + sizeof(_g4_t_v46)) : _g4_s18,
-    _g4_s20 = (44u + sizeof(_g4_t_v47)) > _g4_s19 ? (44u + sizeof(_g4_t_v47)) : _g4_s19,
-    _g4_s21 = (48u + sizeof(_g4_t_v48)) > _g4_s20 ? (48u + sizeof(_g4_t_v48)) : _g4_s20,
-    _g4_s22 = (52u + sizeof(_g4_t_v49)) > _g4_s21 ? (52u + sizeof(_g4_t_v49)) : _g4_s21,
-    _g4_s23 = (64u + sizeof(_g4_t_v50)) > _g4_s22 ? (64u + sizeof(_g4_t_v50)) : _g4_s22,
-    _g4_s24 = (72u + sizeof(_g4_t_v51)) > _g4_s23 ? (72u + sizeof(_g4_t_v51)) : _g4_s23,
-    _g4_s25 = (76u + sizeof(_g4_t_v52)) > _g4_s24 ? (76u + sizeof(_g4_t_v52)) : _g4_s24,
-    _g4_s26 = (80u + sizeof(_g4_t_v53)) > _g4_s25 ? (80u + sizeof(_g4_t_v53)) : _g4_s25,
-    _g4_s27 = (84u + sizeof(_g4_t_v54)) > _g4_s26 ? (84u + sizeof(_g4_t_v54)) : _g4_s26,
-    _g4_s28 = (88u + sizeof(_g4_t_v55)) > _g4_s27 ? (88u + sizeof(_g4_t_v55)) : _g4_s27
+  struct RapidJsonStringBuffer {
+    void *allocator;
+    void *ownAllocator;
+    char *stack;
+    char *stackTop;
+    char *stackEnd;
+    int initialCapacity;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s28];
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 12u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 12u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 12u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 12u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 12u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 12u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 16u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 16u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 16u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 16u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 16u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 16u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 20u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 24u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 24u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 28u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 32u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 36u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 40u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 44u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 48u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 52u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 64u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 72u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 76u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 80u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 84u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 88u);
+  struct RapidJsonWriter {
+    uint32_t streamAndAlloc[2];
+    rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *ownAllocator;
+    int stack;
+    int stackTop;
+    int stackEnd;
+    unsigned int initialCapacity;
+  };
+  int v28;
+  int v29;
+  char *v30;
+  char *v31;
+  char *v32;
+  char *v33;
+  unsigned int v34;
+  unsigned int v35;
+  size_t v36;
+  size_t v37;
+  unsigned int v38;
+  const char *v39;
+  char *v40;
+  size_t v41;
+  const char *v42;
+  char *v43;
+  RapidJsonStringBuffer strBuf;
+  RapidJsonWriter writer;
+  void *&v44 = strBuf.allocator;
+  void *&v45 = strBuf.ownAllocator;
+  char *&v46 = strBuf.stack;
+  char *&v47 = strBuf.stackTop;
+  char *&v48 = strBuf.stackEnd;
+  int &v49 = strBuf.initialCapacity;
+  uint32_t (&v50)[2] = writer.streamAndAlloc;
+  rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *&v51 = writer.ownAllocator;
+  int &v52 = writer.stack;
+  int &v53 = writer.stackTop;
+  int &v54 = writer.stackEnd;
+  unsigned int &v55 = writer.initialCapacity;
 
   v49 = 256;
   v44 = (void *)opNew(1u);
@@ -3311,70 +3229,38 @@ const rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAlloca
   int v22;
   size_t v23;
   char *v24;
-  typedef const void *_g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef void **_g4_t_v27;
-  typedef uint8_t *_g4_t_v28;
-  typedef char *_g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef const void *_g4_t_v31;
-  typedef char *_g4_t_v32;
-  typedef size_t _g4_t_v33;
-  typedef rapidjson::GenericDocument<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *_g4_t_v34;
-  typedef char *_g4_t_v35;
-  typedef char *_g4_t_v36[4];
-  typedef int _g4_t_v37;
-  typedef rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *_g4_t_v38;
-  typedef int _g4_t_v39;
-  typedef int _g4_t_v40;
-  typedef int _g4_t_v41;
-  typedef unsigned int _g4_t_v42;
-  typedef int _g4_t_v43;
-  typedef int _g4_t_v44;
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (8u + sizeof(_g4_t_v25)) > _g4_s0 ? (8u + sizeof(_g4_t_v25)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v26)) > _g4_s1 ? (12u + sizeof(_g4_t_v26)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v27)) > _g4_s2 ? (12u + sizeof(_g4_t_v27)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v28)) > _g4_s3 ? (12u + sizeof(_g4_t_v28)) : _g4_s3,
-    _g4_s5 = (12u + sizeof(_g4_t_v29)) > _g4_s4 ? (12u + sizeof(_g4_t_v29)) : _g4_s4,
-    _g4_s6 = (12u + sizeof(_g4_t_v30)) > _g4_s5 ? (12u + sizeof(_g4_t_v30)) : _g4_s5,
-    _g4_s7 = (16u + sizeof(_g4_t_v31)) > _g4_s6 ? (16u + sizeof(_g4_t_v31)) : _g4_s6,
-    _g4_s8 = (20u + sizeof(_g4_t_v32)) > _g4_s7 ? (20u + sizeof(_g4_t_v32)) : _g4_s7,
-    _g4_s9 = (24u + sizeof(_g4_t_v33)) > _g4_s8 ? (24u + sizeof(_g4_t_v33)) : _g4_s8,
-    _g4_s10 = (28u + sizeof(_g4_t_v34)) > _g4_s9 ? (28u + sizeof(_g4_t_v34)) : _g4_s9,
-    _g4_s11 = (28u + sizeof(_g4_t_v35)) > _g4_s10 ? (28u + sizeof(_g4_t_v35)) : _g4_s10,
-    _g4_s12 = (32u + sizeof(_g4_t_v36)) > _g4_s11 ? (32u + sizeof(_g4_t_v36)) : _g4_s11,
-    _g4_s13 = (48u + sizeof(_g4_t_v37)) > _g4_s12 ? (48u + sizeof(_g4_t_v37)) : _g4_s12,
-    _g4_s14 = (52u + sizeof(_g4_t_v38)) > _g4_s13 ? (52u + sizeof(_g4_t_v38)) : _g4_s13,
-    _g4_s15 = (56u + sizeof(_g4_t_v39)) > _g4_s14 ? (56u + sizeof(_g4_t_v39)) : _g4_s14,
-    _g4_s16 = (60u + sizeof(_g4_t_v40)) > _g4_s15 ? (60u + sizeof(_g4_t_v40)) : _g4_s15,
-    _g4_s17 = (64u + sizeof(_g4_t_v41)) > _g4_s16 ? (64u + sizeof(_g4_t_v41)) : _g4_s16,
-    _g4_s18 = (68u + sizeof(_g4_t_v42)) > _g4_s17 ? (68u + sizeof(_g4_t_v42)) : _g4_s17,
-    _g4_s19 = (112u + sizeof(_g4_t_v43)) > _g4_s18 ? (112u + sizeof(_g4_t_v43)) : _g4_s18,
-    _g4_s20 = (116u + sizeof(_g4_t_v44)) > _g4_s19 ? (116u + sizeof(_g4_t_v44)) : _g4_s19
+  struct RapidJsonGenericReader {
+    int allocator;
+    rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *ownAllocator;
+    int stack;
+    int stackTop;
+    int stackEnd;
+    unsigned int initialCapacity;
+    uint32_t jmpbufSlot[10];
+    int parseError;
+    int errorOffset;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s20];
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 8u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 12u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 12u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 12u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 12u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 12u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 16u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 20u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 24u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 28u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 28u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 32u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 48u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 52u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 56u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 60u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 64u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 68u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 112u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 116u);
+  const void *v25;
+  int v26;
+  void **v27;
+  uint8_t *v28;
+  char *v29;
+  int v30;
+  const void *v31;
+  char *v32;
+  size_t v33;
+  rapidjson::GenericDocument<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *v34;
+  char *v35;
+  char *v36[2];
+  RapidJsonGenericReader reader;
+  int &v37 = reader.allocator;
+  rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *&v38 = reader.ownAllocator;
+  int &v39 = reader.stack;
+  int &v40 = reader.stackTop;
+  int &v41 = reader.stackEnd;
+  unsigned int &v42 = reader.initialCapacity;
+  int &v43 = reader.parseError;
+  int &v44 = reader.errorOffset;
 
   v2 = self;
   v3 = *((uint8_t **)a2 + 1);
