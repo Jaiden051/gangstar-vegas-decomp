@@ -3149,11 +3149,10 @@ int glwebtools::internal::SHA256_Data(glwebtools::internal::Self *self, size_t a
 // ----------------------------------------------------------------------------
 int sub_13EAE30(uint16_t *a1)
 {
-  alignas(4) char nptr[2];
-  char v3;
+  alignas(4) char nptr[3];
 
-  v3 = 0;
-  *(uint16_t *)nptr = *a1;
+  nptr[2] = 0;
+  memcpy(nptr, a1, sizeof(uint16_t));
   return atoi(nptr);
 }
 

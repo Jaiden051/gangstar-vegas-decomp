@@ -13184,22 +13184,28 @@ int ASN1_TYPE_get_int_octetstring(uint32_t *a1, int *a2, void *dest, int a4)
   bool v9;
   int v10;
   size_t n;
-  char *v13;
   char *v14;
   alignas(16) int v15;
-  union {
-    alignas(4) uint8_t _g4_raw[28];
-    char *_m0[3];
-    struct { uint8_t _p[12]; char _m; } _s1;
-    struct { uint8_t _p[24]; int _m; } _s2;
-  } _g4_u0;
-  char *(&v16)[3] = _g4_u0._m0;
-  char &v17 = _g4_u0._s1._m;
-  int &v18 = _g4_u0._s2._m;
-  char *v19;
-  char *v20;
-  char **v21;
-  int v22;
+  struct alignas(4) Asn1ConstCtx {
+    char *p;
+    int eos;
+    int error;
+    int inf;
+    int tag;
+    int xclass;
+    int slen;
+    char *max;
+    char *q;
+    char **pp;
+    int line;
+  };
+  static_assert(sizeof(Asn1ConstCtx) == 44, "ASN1_const_CTX must be 44 bytes");
+  static_assert(alignof(Asn1ConstCtx) == 4, "ASN1_const_CTX must be 4-byte aligned");
+  static_assert(offsetof(Asn1ConstCtx, max) == 0x1c, "Asn1ConstCtx::max must be at +0x1c");
+  static_assert(offsetof(Asn1ConstCtx, q) == 0x20, "Asn1ConstCtx::q must be at +0x20");
+  static_assert(offsetof(Asn1ConstCtx, pp) == 0x24, "Asn1ConstCtx::pp must be at +0x24");
+  static_assert(offsetof(Asn1ConstCtx, line) == 0x28, "Asn1ConstCtx::line must be at +0x28");
+  Asn1ConstCtx ctx;
 
   if ( *a1 != 16 || (v4 = (int *)a1[1]) == nullptr )
   {
@@ -13208,36 +13214,35 @@ int ASN1_TYPE_get_int_octetstring(uint32_t *a1, int *a2, void *dest, int a4)
   }
   v14 = (char *)v4[2];
   v5 = *v4;
-  v16[0] = v14;
+  ctx.p = v14;
   v15 = v5;
-  v21 = &v14;
-  v19 = &v14[v5];
-  v16[2] = (char *)((uint8_t *)(dword_6C + 1));
-  if ( asn1_GetSequence((int)(uintptr_t)(v16), &v15) == 0 )
+  ctx.pp = &v14;
+  ctx.max = &v14[v5];
+  ctx.error = 109;
+  if ( asn1_GetSequence((int)(uintptr_t)(&ctx), &v15) == 0 )
   {
-    v22 = 160;
+    ctx.line = 160;
     v6 = nullptr;
 LABEL_21:
     v10 = -1;
     ERR_put_error(13, 134, 109, (int)(uintptr_t)(&unk_1B15112), 0);
     goto LABEL_16;
   }
-  v20 = v16[0];
-  v6 = (int *)d2i_ASN1_INTEGER(nullptr, v16, v18);
+  ctx.q = ctx.p;
+  v6 = (int *)d2i_ASN1_INTEGER(nullptr, &ctx.p, ctx.slen);
   if ( v6 == nullptr )
     goto LABEL_21;
-  v18 += v20 - v16[0];
-  v20 = v16[0];
-  v7 = d2i_ASN1_OCTET_STRING(nullptr, v16, v18);
+  ctx.slen += (int)(ctx.q - ctx.p);
+  ctx.q = ctx.p;
+  v7 = d2i_ASN1_OCTET_STRING(nullptr, &ctx.p, ctx.slen);
   if ( v7 == 0 )
     goto LABEL_21;
-  v8 = v18 + v20 - v16[0];
-  v18 = v8;
-  if ( (v17 & 1) != 0 )
+  v8 = ctx.slen + (int)(ctx.q - ctx.p);
+  ctx.slen = v8;
+  if ( (ctx.inf & 1) != 0 )
   {
-    v13 = (__typeof__(v13))(uintptr_t)(ASN1_const_check_infinite_end(v16, v8));
-    v16[1] = v13;
-    v9 = v13 == nullptr;
+    ctx.eos = (int)(unsigned char)ASN1_const_check_infinite_end((uint32_t *)&ctx.p, v8);
+    v9 = ctx.eos == 0;
   }
   else
   {

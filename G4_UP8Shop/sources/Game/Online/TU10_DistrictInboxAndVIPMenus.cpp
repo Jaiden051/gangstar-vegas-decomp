@@ -6936,8 +6936,14 @@ int sub_784840(uint32_t *a1, int a2)
   uint32_t *v13;
   char v14;
   int v15[3];
-  alignas(8) uint8_t v16[20];
-  int v17;
+  struct alignas(4) MapEntryPair {
+    uint8_t key[20];
+    int value;
+  };
+  static_assert(sizeof(MapEntryPair) == 24, "std::pair<gameswf::String, MenuModel*> must be 24 bytes");
+  static_assert(alignof(MapEntryPair) == 4, "MapEntryPair must be 4-byte aligned");
+  static_assert(offsetof(MapEntryPair, value) == 20, "MapEntryPair::value must be at +0x14");
+  MapEntryPair v16;
 
   v13 = a1 + 1;
   v2 = a1[2];
@@ -6945,11 +6951,11 @@ int sub_784840(uint32_t *a1, int a2)
   {
     v3 = (int)(uintptr_t)(a1 + 1);
 LABEL_15:
-    sub_7763C0((gameswf::String::Self *)v16, (char *)a2);
-    v17 = 0;
-    sub_784540(v15, a1, v3, (int)(uintptr_t)(v16));
+    sub_7763C0((gameswf::String::Self *)&v16, (char *)a2);
+    v16.value = 0;
+    sub_784540(v15, a1, v3, (int)(uintptr_t)(&v16));
     v3 = v15[0];
-    sub_59CE50((int)(uintptr_t)(v16));
+    sub_59CE50((int)(uintptr_t)(&v16));
     return v3 + 36;
   }
   v3 = (int)(uintptr_t)(a1 + 1);
@@ -55371,19 +55377,25 @@ char * g4_std::map_gameswf_String_MenuModel_05b907::opIndex(std::map<gameswf::St
   const char *v9;
   char v10;
   char *v11;
-  alignas(8) uint8_t v12[20];
-  int v13;
+  struct alignas(4) MapEntryPair {
+    uint8_t key[20];
+    int value;
+  };
+  static_assert(sizeof(MapEntryPair) == 24, "std::pair<gameswf::String, MenuModel*> must be 24 bytes");
+  static_assert(alignof(MapEntryPair) == 4, "MapEntryPair must be 4-byte aligned");
+  static_assert(offsetof(MapEntryPair, value) == 20, "MapEntryPair::value must be at +0x14");
+  MapEntryPair v12;
 
   v2 = *((char **)self + 2);
   if ( v2 == nullptr )
   {
     v3 = (char *)self + 4;
 LABEL_15:
-    sub_7763C0((gameswf::String::Self *)v12, (char *)a2);
-    v13 = 0;
-    sub_784540((int *)&v11, self, (int)(uintptr_t)(v3), (int)(uintptr_t)(v12));
+    sub_7763C0((gameswf::String::Self *)&v12, (char *)a2);
+    v12.value = 0;
+    sub_784540((int *)&v11, self, (int)(uintptr_t)(v3), (int)(uintptr_t)(&v12));
     v3 = v11;
-    sub_59CE50((int)(uintptr_t)(v12));
+    sub_59CE50((int)(uintptr_t)(&v12));
     return v3 + 36;
   }
   v3 = (char *)self + 4;

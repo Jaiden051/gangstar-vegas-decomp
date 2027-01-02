@@ -1644,9 +1644,14 @@ glwebtools::Self * iap::Store::Buy(iap::Store::Self *self, char *a2, char *a3)
   union { char *v11; char *v12; };
   union { iap::Store::Self *v13; iap::Store::Self *v14; };
   alignas(16) char *v15;
-  iap::Store::Self *v16;
-  char *v17;
-  int v18;
+  struct alignas(4) JsonObjectStorage {
+    char *begin;
+    char *end;
+    char *cap;
+  };
+  static_assert(sizeof(JsonObjectStorage) == 12, "glwebtools::JSONObject must be 12 bytes");
+  static_assert(alignof(JsonObjectStorage) == 4, "glwebtools::JSONObject must be 4-byte aligned");
+  JsonObjectStorage jsonObj;
   alignas(16) char v19[16];
   alignas(16) uint8_t v20[16];
   alignas(16) uint8_t v21[16];
@@ -1657,21 +1662,21 @@ glwebtools::Self * iap::Store::Buy(iap::Store::Self *self, char *a2, char *a3)
   v13 = self;
   v11 = a3;
   glwebtools::JsonReader::Construct((glwebtools::JsonReader::Self *)v19);
-  v16 = nullptr;
-  v17 = nullptr;
-  v18 = 0;
+  jsonObj.begin = nullptr;
+  jsonObj.end = nullptr;
+  jsonObj.cap = nullptr;
   v9 = (glwebtools::Self *)glwebtools::JsonReader::parse((glwebtools::JsonReader::Self *)v19, v3);
   if ( v9 == nullptr )
   {
     glwebtools::JsonReader::opIndex((glwebtools::JsonReader::Self *)v20, (glwebtools::Json::Value::Self *)v19, "billing_methods");
     glwebtools::JsonReader::opIndex((glwebtools::JsonReader::Self *)v21, (glwebtools::Json::Value::Self *)v20, 0);
-    v9 = (glwebtools::Self *)glwebtools::JsonReader::read((glwebtools::JsonReader::Self *)v21, (glwebtools::JSONObject::Self *)&v16);
+    v9 = (glwebtools::Self *)glwebtools::JsonReader::read((glwebtools::JsonReader::Self *)v21, (glwebtools::JSONObject::Self *)&jsonObj);
     glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v21);
     glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v20);
     if ( v9 == nullptr )
     {
       glwebtools::JsonWriter::Construct((glwebtools::JsonWriter::Self *)v22);
-      v9 = glwebtools::JsonWriter::write((glwebtools::JsonWriter::Self *)v22, (const glwebtools::JSONObject::Self *)&v16);
+      v9 = glwebtools::JsonWriter::write((glwebtools::JsonWriter::Self *)v22, (const glwebtools::JSONObject::Self *)&jsonObj);
       if ( v9 == nullptr )
       {
         glwebtools::JsonWriter::ToString((glwebtools::JsonWriter::Self *)&v15, (glwebtools::JsonWriter::Self *)v22);
@@ -1686,12 +1691,12 @@ glwebtools::Self * iap::Store::Buy(iap::Store::Self *self, char *a2, char *a3)
       glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v22);
     }
   }
-  v12 = v17;
-  v14 = v16;
-  if ( v17 != (char *)v16 )
+  v12 = jsonObj.end;
+  v14 = (iap::Store::Self *)jsonObj.begin;
+  if ( v12 != jsonObj.begin )
   {
-    v4 = (char *)v16;
-    v10 = (char *)v16 + 4;
+    v4 = jsonObj.begin;
+    v10 = jsonObj.begin + 4;
     do
     {
       v5 = *(uint32_t *)&v10[v4 - (char *)v14];
@@ -1706,7 +1711,7 @@ glwebtools::Self * iap::Store::Buy(iap::Store::Self *self, char *a2, char *a3)
       v4 += 8;
     }
     while ( v12 != v4 );
-    v14 = v16;
+    v14 = (iap::Store::Self *)jsonObj.begin;
   }
   if ( v14 != nullptr )
     opDelete(v14);
