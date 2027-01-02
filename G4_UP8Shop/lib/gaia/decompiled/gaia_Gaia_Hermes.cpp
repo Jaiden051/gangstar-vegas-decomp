@@ -60,19 +60,10 @@ int gaia::Gaia_Hermes::GetHermesStatus(gaia::Gaia_Hermes::Self *self)
   int ServiceUrl;
   glwebtools::Mutex::Self *v2;
   int Instance;
-  typedef gaia::BaseServiceManager::Self *_g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v6)) > _g4_s1 ? (12u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (27u + sizeof(_g4_t_v7)) > _g4_s2 ? (27u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 27u);
+  gaia::BaseServiceManager::Self *v5;
+  int v6;
+  uint8_t v7_alloc;
+  alignas(4) uint32_t v7_str;
 
   ServiceUrl = -21;
   gaia::Gaia::GetInstance();
@@ -83,25 +74,25 @@ int gaia::Gaia_Hermes::GetHermesStatus(gaia::Gaia_Hermes::Self *self)
     ServiceUrl = 0;
     if ( *(uint32_t *)(gaia::Gaia::GetInstance() + 12) == 0 )
     {
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(v7) + 1, (char *)&unk_1B15112, (int)(uintptr_t)(v7));
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v7_str), (char *)&unk_1B15112, (int)(uintptr_t)(&v7_alloc));
       Instance = gaia::Gaia::GetInstance();
-      ServiceUrl = gaia::Gaia::GetServiceUrl(Instance, "message", (int)(uintptr_t)(v7) + 1, 0, 0, 0);
+      ServiceUrl = gaia::Gaia::GetServiceUrl(Instance, "message", (int)(uintptr_t)(&v7_str), 0, 0, 0);
       glwebtools::Mutex::Lock(self);
       if ( ServiceUrl != 0
         || (v6 = gaia::Gaia::GetInstance(),
             v5 = (gaia::BaseServiceManager::Self *)opNew(0x9Cu),
-            gaia::Hermes::Construct(v5, (int)(uintptr_t)(v7) + 1, v6 + 240),
+            gaia::Hermes::Construct(v5, (int)(uintptr_t)(&v7_str), v6 + 240),
             *(uint32_t *)(gaia::Gaia::GetInstance() + 12) = (uint32_t)(uintptr_t)(v5),
             *(uint32_t *)(gaia::Gaia::GetInstance() + 12) == 0) )
       {
         ServiceUrl = -1;
         glwebtools::Mutex::Unlock(self);
-        g4_std::string::Destroy((char *)v7 + 1);
+        g4_std::string::Destroy(&v7_str);
       }
       else
       {
         glwebtools::Mutex::Unlock(self);
-        g4_std::string::Destroy((char *)v7 + 1);
+        g4_std::string::Destroy(&v7_str);
       }
     }
     glwebtools::Mutex::Unlock(v2);

@@ -50,19 +50,10 @@ int gaia::Gaia_Olympus::GetOlympusStatus(gaia::Gaia_Olympus::Self *self)
   int ServiceUrl;
   glwebtools::Mutex::Self *v2;
   int Instance;
-  typedef gaia::BaseServiceManager::Self *_g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v6)) > _g4_s1 ? (12u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (27u + sizeof(_g4_t_v7)) > _g4_s2 ? (27u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 27u);
+  gaia::BaseServiceManager::Self *v5;
+  int v6;
+  uint8_t v7_alloc;
+  alignas(4) uint32_t v7_str;
 
   ServiceUrl = -21;
   gaia::Gaia::GetInstance();
@@ -73,25 +64,25 @@ int gaia::Gaia_Olympus::GetOlympusStatus(gaia::Gaia_Olympus::Self *self)
     ServiceUrl = 0;
     if ( *(uint32_t *)(gaia::Gaia::GetInstance() + 20) == 0 )
     {
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(v7) + 1, (char *)&unk_1B15112, (int)(uintptr_t)(v7));
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v7_str), (char *)&unk_1B15112, (int)(uintptr_t)(&v7_alloc));
       Instance = gaia::Gaia::GetInstance();
-      ServiceUrl = gaia::Gaia::GetServiceUrl(Instance, "leaderboard", (int)(uintptr_t)(v7) + 1, 0, 0, 0);
+      ServiceUrl = gaia::Gaia::GetServiceUrl(Instance, "leaderboard", (int)(uintptr_t)(&v7_str), 0, 0, 0);
       glwebtools::Mutex::Lock(self);
       if ( ServiceUrl != 0
         || (v6 = gaia::Gaia::GetInstance(),
             v5 = (gaia::BaseServiceManager::Self *)opNew(0x9Cu),
-            gaia::Olympus::Construct(v5, (int)(uintptr_t)(v7) + 1, v6 + 240),
+            gaia::Olympus::Construct(v5, (int)(uintptr_t)(&v7_str), v6 + 240),
             *(uint32_t *)(gaia::Gaia::GetInstance() + 20) = (uint32_t)(uintptr_t)(v5),
             *(uint32_t *)(gaia::Gaia::GetInstance() + 20) == 0) )
       {
         ServiceUrl = -1;
         glwebtools::Mutex::Unlock(self);
-        g4_std::string::Destroy((char *)v7 + 1);
+        g4_std::string::Destroy(&v7_str);
       }
       else
       {
         glwebtools::Mutex::Unlock(self);
-        g4_std::string::Destroy((char *)v7 + 1);
+        g4_std::string::Destroy(&v7_str);
       }
     }
     glwebtools::Mutex::Unlock(v2);
@@ -222,69 +213,29 @@ int gaia::Gaia_Olympus::DeleteEntry(gaia::Gaia_Olympus::Self *self, gaia::GaiaRe
   void *v12;
   void *v13;
   void *v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_started;
-  typedef char _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef void *_g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef uint8_t _g4_t_v32[96];
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (4u + sizeof(_g4_t_v15)) > _g4_s0 ? (4u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v16)) > _g4_s1 ? (4u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_started)) > _g4_s2 ? (4u + sizeof(_g4_t_started)) : _g4_s2,
-    _g4_s4 = (4u + sizeof(_g4_t_v18)) > _g4_s3 ? (4u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (4u + sizeof(_g4_t_v19)) > _g4_s4 ? (4u + sizeof(_g4_t_v19)) : _g4_s4,
-    _g4_s6 = (4u + sizeof(_g4_t_v20)) > _g4_s5 ? (4u + sizeof(_g4_t_v20)) : _g4_s5,
-    _g4_s7 = (12u + sizeof(_g4_t_v21)) > _g4_s6 ? (12u + sizeof(_g4_t_v21)) : _g4_s6,
-    _g4_s8 = (31u + sizeof(_g4_t_v22)) > _g4_s7 ? (31u + sizeof(_g4_t_v22)) : _g4_s7,
-    _g4_s9 = (32u + sizeof(_g4_t_v23)) > _g4_s8 ? (32u + sizeof(_g4_t_v23)) : _g4_s8,
-    _g4_s10 = (44u + sizeof(_g4_t_v24)) > _g4_s9 ? (44u + sizeof(_g4_t_v24)) : _g4_s9,
-    _g4_s11 = (48u + sizeof(_g4_t_v25)) > _g4_s10 ? (48u + sizeof(_g4_t_v25)) : _g4_s10,
-    _g4_s12 = (52u + sizeof(_g4_t_v26)) > _g4_s11 ? (52u + sizeof(_g4_t_v26)) : _g4_s11,
-    _g4_s13 = (56u + sizeof(_g4_t_v27)) > _g4_s12 ? (56u + sizeof(_g4_t_v27)) : _g4_s12,
-    _g4_s14 = (60u + sizeof(_g4_t_v28)) > _g4_s13 ? (60u + sizeof(_g4_t_v28)) : _g4_s13,
-    _g4_s15 = (64u + sizeof(_g4_t_v29)) > _g4_s14 ? (64u + sizeof(_g4_t_v29)) : _g4_s14,
-    _g4_s16 = (68u + sizeof(_g4_t_v30)) > _g4_s15 ? (68u + sizeof(_g4_t_v30)) : _g4_s15,
-    _g4_s17 = (72u + sizeof(_g4_t_v31)) > _g4_s16 ? (72u + sizeof(_g4_t_v31)) : _g4_s16,
-    _g4_s18 = (76u + sizeof(_g4_t_v32)) > _g4_s17 ? (76u + sizeof(_g4_t_v32)) : _g4_s17
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s18];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 4u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 4u);
-  _g4_t_started &started = *reinterpret_cast<_g4_t_started *>(_g4_sf + 4u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 4u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 4u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 4u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 12u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 31u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 32u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 44u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 48u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 52u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 56u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 60u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 64u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 68u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 72u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 76u);
+  int v15;
+  int v16;
+  int started;
+  char v18;
+  int v19;
+  int v20;
+  void *v21;
+  uint8_t v22_alloc;
+  uint8_t v23_alloc[4];
+  alignas(4) int v24;
+  alignas(4) int v25;
+  alignas(4) int v26;
+  alignas(4) int v27;
+  alignas(4) int v28;
+  alignas(4) int v29;
+  alignas(4) int v30;
+  alignas(4) int v31;
+  alignas(4) uint8_t v32[68];
 
   gaia::Gaia::GetInstance();
   if ( (uint8_t)gaia::Gaia::IsInitialized() != 0 )
   {
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), "name", (int)(uintptr_t)(&v22));
+    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), "name", (int)(uintptr_t)(&v22_alloc));
     gaia::GaiaRequest::ValidateMandatoryParam(a2, (int)(uintptr_t)(&v24), 4);
     v2 = (void *)(v24 - 12);
     if ( (uint32_t *)(v24 - 12) != dword_213B808
@@ -292,7 +243,7 @@ int gaia::Gaia_Olympus::DeleteEntry(gaia::Gaia_Olympus::Self *self, gaia::GaiaRe
     {
       g4_std::string::Rep::M_destroy(v2);
     }
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), "sort", (int)(uintptr_t)(&v23));
+    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), "sort", (int)(uintptr_t)(&v23_alloc[0]));
     gaia::GaiaRequest::ValidateMandatoryParam(a2, (int)(uintptr_t)(&v25), 5);
     v3 = (void *)(v25 - 12);
     if ( (uint32_t *)(v25 - 12) != dword_213B808
@@ -313,7 +264,7 @@ int gaia::Gaia_Olympus::DeleteEntry(gaia::Gaia_Olympus::Self *self, gaia::GaiaRe
       }
       else
       {
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), "name", (int)(uintptr_t)(&v23) + 1);
+        g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), "name", (int)(uintptr_t)(&v23_alloc[1]));
         v4 = gaia::GaiaRequest::opIndex(a2, &v27);
         Json::Value::asString((Json::Value::Self *)&v26, v4);
         v5 = (void *)(v27 - 12);
@@ -322,7 +273,7 @@ int gaia::Gaia_Olympus::DeleteEntry(gaia::Gaia_Olympus::Self *self, gaia::GaiaRe
         {
           g4_std::string::Rep::M_destroy(v5);
         }
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(&v28), "sort", (int)(uintptr_t)(&v23) + 2);
+        g4_std::string::construct_from_cstr((int)(uintptr_t)(&v28), "sort", (int)(uintptr_t)(&v23_alloc[2]));
         v6 = (Json::Value::Self *)gaia::GaiaRequest::opIndex(a2, &v28);
         v7 = Json::Value::asBool(v6);
         v8 = (void *)(v28 - 12);
@@ -339,7 +290,7 @@ int gaia::Gaia_Olympus::DeleteEntry(gaia::Gaia_Olympus::Self *self, gaia::GaiaRe
         else
           g4_std_compat::string_assign((int)(uintptr_t)(&v29), "desc", 4u);
         v30 = (int)(uintptr_t)(&dword_213B814);
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(&v31), "leaderboard", (int)(uintptr_t)(&v23) + 3);
+        g4_std::string::construct_from_cstr((int)(uintptr_t)(&v31), "leaderboard", (int)(uintptr_t)(&v23_alloc[3]));
         AccessToken = gaia::Gaia_Olympus::GetAccessToken(self, a2, &v31, (int)(uintptr_t)(&v30));
         v21 = (void *)(v31 - 12);
         if ( (uint32_t *)(v31 - 12) != dword_213B808

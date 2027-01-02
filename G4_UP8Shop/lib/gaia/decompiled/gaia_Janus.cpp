@@ -189,56 +189,39 @@ int gaia::Janus::SetApprovalStatus_Reject(gaia::BaseServiceManager::Self *a1, ch
 {
   gaia::ServiceRequest::Self *v4;
   int v5;
-  typedef int _g4_t_v7;
-  typedef int64_t _g4_t_v8 __attribute__((aligned(1)));
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (3u + sizeof(_g4_t_v7)) > _g4_s0 ? (3u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v8)) > _g4_s1 ? (4u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v9)) > _g4_s2 ? (12u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v10)) > _g4_s3 ? (16u + sizeof(_g4_t_v10)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v11)) > _g4_s4 ? (20u + sizeof(_g4_t_v11)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v12)) > _g4_s5 ? (24u + sizeof(_g4_t_v12)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v13)) > _g4_s6 ? (28u + sizeof(_g4_t_v13)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 3u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 16u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 20u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 24u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 28u);
+  uint8_t v7_alloc;
+  uint8_t v8_alloc[4];
+  alignas(4) uint32_t v8_str;
+  alignas(4) int v9;
+  alignas(4) int v10;
+  alignas(4) int v11;
+  alignas(4) int v12;
+  alignas(4) int v13[8];
 
   v4 = (gaia::ServiceRequest::Self *)opNew(0x98u);
   gaia::ServiceRequest::Construct(v4, a4);
   *((uint32_t *)v4 + 8) = 2522;
   *((uint32_t *)v4 + 4) = 0;
   g4_std_compat::string_assign((int)(uintptr_t)(v4) + 40, "https://", 8u);
-  HIDWORD(v8) = (uint32_t)(uintptr_t)(&dword_213B814);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v9), "/users/me/approvals/", (int)(uintptr_t)(&v7));
-  gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v8) + 4, &v9, a3);
+  v8_str = (uint32_t)(uintptr_t)(&dword_213B814);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v9), "/users/me/approvals/", (int)(uintptr_t)(&v7_alloc));
+  gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v8_str), &v9, a3);
   g4_std::string::Destroy(&v9);
-  g4_std::string::append((int)(uintptr_t)(&v8) + 4, "/set", 4u);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10), (char *)&unk_1B15112, (int)(uintptr_t)(&v8));
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v11), "access_token=", (int)(uintptr_t)(&v8) + 1);
+  g4_std::string::append((int)(uintptr_t)(&v8_str), "/set", 4u);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10), (char *)&unk_1B15112, (int)(uintptr_t)(&v8_alloc[0]));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v11), "access_token=", (int)(uintptr_t)(&v8_alloc[1]));
   gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v10), &v11, a2);
   g4_std::string::Destroy(&v11);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v13), "False", (int)(uintptr_t)(&v8) + 3);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), "&granted=", (int)(uintptr_t)(&v8) + 2);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(v13), "False", (int)(uintptr_t)(&v8_alloc[3]));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), "&granted=", (int)(uintptr_t)(&v8_alloc[2]));
   gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v10), &v12, (char **)v13);
   g4_std::string::Destroy(&v12);
   g4_std::string::Destroy(v13);
-  g4_std::string::assign_str((char *)v4 + 44, (char *)&v8 + 4);
+  g4_std::string::assign_str((char *)v4 + 44, &v8_str);
   g4_std::string::assign_str((char *)v4 + 48, &v10);
   v5 = gaia::BaseServiceManager::SendCompleteRequest(a1, v4);
   g4_std::string::Destroy(&v10);
-  g4_std::string::Destroy((char *)&v8 + 4);
+  g4_std::string::Destroy(&v8_str);
   return v5;
 }
 
@@ -345,77 +328,52 @@ int gaia::Janus::AddCredential(gaia::BaseServiceManager::Self *a1, int a2, char 
 {
   gaia::ServiceRequest::Self *v7;
   int v8;
-  typedef int _g4_t_v10;
-  typedef int64_t _g4_t_v11 __attribute__((aligned(1)));
-  typedef int _g4_t_v12;
-  typedef char *_g4_t_v13;
-  typedef uint8_t _g4_t_v14[4];
-  typedef int _g4_t_v15;
-  typedef uint8_t _g4_t_v16[4];
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20[8];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (2u + sizeof(_g4_t_v10)) > _g4_s0 ? (2u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v11)) > _g4_s1 ? (4u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v12)) > _g4_s2 ? (12u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v13)) > _g4_s3 ? (16u + sizeof(_g4_t_v13)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v14)) > _g4_s4 ? (20u + sizeof(_g4_t_v14)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v15)) > _g4_s5 ? (24u + sizeof(_g4_t_v15)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v16)) > _g4_s6 ? (28u + sizeof(_g4_t_v16)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v17)) > _g4_s7 ? (32u + sizeof(_g4_t_v17)) : _g4_s7,
-    _g4_s9 = (36u + sizeof(_g4_t_v18)) > _g4_s8 ? (36u + sizeof(_g4_t_v18)) : _g4_s8,
-    _g4_s10 = (40u + sizeof(_g4_t_v19)) > _g4_s9 ? (40u + sizeof(_g4_t_v19)) : _g4_s9,
-    _g4_s11 = (44u + sizeof(_g4_t_v20)) > _g4_s10 ? (44u + sizeof(_g4_t_v20)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 2u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 4u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 20u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 24u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 28u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 32u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 36u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 40u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 44u);
+  uint8_t v10_alloc[2];
+  uint8_t v11_alloc[4];
+  alignas(4) uint32_t v11_str;
+  alignas(4) int v12;
+  alignas(4) char *v13;
+  alignas(4) uint8_t v14[4];
+  alignas(4) int v15;
+  alignas(4) uint8_t v16[4];
+  alignas(4) int v17;
+  alignas(4) int v18;
+  alignas(4) int v19;
+  alignas(4) int v20[8];
 
   v7 = (gaia::ServiceRequest::Self *)opNew(0x98u);
   gaia::ServiceRequest::Construct(v7, a7);
   *((uint32_t *)v7 + 8) = 2513;
   *((uint32_t *)v7 + 4) = 1;
   g4_std_compat::string_assign((int)(uintptr_t)(v7) + 40, "https://", 8u);
-  HIDWORD(v11) = (uint32_t)(uintptr_t)(&dword_213B814);
-  g4_std::string::append((int)(uintptr_t)(&v11) + 4, "/users/me/credentials", 0x15u);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), (char *)&unk_1B15112, (int)(uintptr_t)(&v10));
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), ":", (int)(uintptr_t)(&v10) + 1);
+  v11_str = (uint32_t)(uintptr_t)(&dword_213B814);
+  g4_std::string::append((int)(uintptr_t)(&v11_str), "/users/me/credentials", 0x15u);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), (char *)&unk_1B15112, (int)(uintptr_t)(&v10_alloc[0]));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), ":", (int)(uintptr_t)(&v10_alloc[1]));
   gaia::BaseServiceManager::GetCredentialString((int)(uintptr_t)(v14), &a4);
   sub_134F3A0((int)(uintptr_t)(v16), (int)(uintptr_t)(v14), (int)(uintptr_t)(&v15));
   sub_134F3A0((int)(uintptr_t)(&v13), (int)(uintptr_t)(v16), a2);
   g4_std::string::Destroy(v16);
   g4_std::string::Destroy(v14);
   g4_std::string::Destroy(&v15);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), "credential=", (int)(uintptr_t)(&v11));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), "credential=", (int)(uintptr_t)(&v11_alloc[0]));
   gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v12), &v17, &v13);
   g4_std::string::Destroy(&v17);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v18), "&password=", (int)(uintptr_t)(&v11) + 1);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v18), "&password=", (int)(uintptr_t)(&v11_alloc[1]));
   gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v12), &v18, a3);
   g4_std::string::Destroy(&v18);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v19), "&access_token=", (int)(uintptr_t)(&v11) + 2);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v19), "&access_token=", (int)(uintptr_t)(&v11_alloc[2]));
   gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v12), &v19, a5);
   g4_std::string::Destroy(&v19);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v20), "&if_exists=", (int)(uintptr_t)(&v11) + 3);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(v20), "&if_exists=", (int)(uintptr_t)(&v11_alloc[3]));
   gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v12), v20, a6);
   g4_std::string::Destroy(v20);
-  g4_std::string::assign_str((char *)v7 + 44, (char *)&v11 + 4);
+  g4_std::string::assign_str((char *)v7 + 44, &v11_str);
   g4_std::string::assign_str((char *)v7 + 48, &v12);
   v8 = gaia::BaseServiceManager::SendCompleteRequest(a1, v7);
   g4_std::string::Destroy(&v13);
   g4_std::string::Destroy(&v12);
-  g4_std::string::Destroy((char *)&v11 + 4);
+  g4_std::string::Destroy(&v11_str);
   return v8;
 }
 
@@ -465,37 +423,16 @@ int gaia::Janus::CreateAccount(gaia::BaseServiceManager::Self *a1, char **a2, in
 {
   int v7;
   int v8;
-  typedef int _g4_t_v10;
-  typedef int64_t _g4_t_v11 __attribute__((aligned(1)));
-  typedef char *_g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18[8];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (10u + sizeof(_g4_t_v10)) > _g4_s0 ? (10u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v11)) > _g4_s1 ? (12u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v12)) > _g4_s2 ? (20u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v13)) > _g4_s3 ? (24u + sizeof(_g4_t_v13)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v14)) > _g4_s4 ? (28u + sizeof(_g4_t_v14)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v15)) > _g4_s5 ? (32u + sizeof(_g4_t_v15)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v16)) > _g4_s6 ? (36u + sizeof(_g4_t_v16)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v17)) > _g4_s7 ? (40u + sizeof(_g4_t_v17)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v18)) > _g4_s8 ? (44u + sizeof(_g4_t_v18)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 10u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 20u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 24u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 28u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 32u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 36u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 40u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 44u);
+  uint8_t v10_alloc[2];
+  uint8_t v11_alloc[4];
+  alignas(4) uint32_t v11_str;
+  alignas(4) char *v12;
+  alignas(4) int v13;
+  alignas(4) int v14;
+  alignas(4) int v15;
+  alignas(4) int v16;
+  alignas(4) int v17;
+  alignas(4) int v18[8];
 
   v7 = opNew(0x98u);
   gaia::ServiceRequest::Construct((gaia::ServiceRequest::Self *)v7, a7);
@@ -503,30 +440,30 @@ int gaia::Janus::CreateAccount(gaia::BaseServiceManager::Self *a1, char **a2, in
   *(uint32_t *)(v7 + 16) = 1;
   *(uint8_t *)(v7 + 12) = 0;
   g4_std_compat::string_assign(v7 + 40, "https://", 8u);
-  HIDWORD(v11) = (uint32_t)(uintptr_t)(&dword_213B814);
+  v11_str = (uint32_t)(uintptr_t)(&dword_213B814);
   gaia::BaseServiceManager::GetCredentialString((int)(uintptr_t)(&v12), &a3);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), "/", (int)(uintptr_t)(&v10));
-  gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v11) + 4, &v13, &v12);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), "/", (int)(uintptr_t)(&v10_alloc[0]));
+  gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v11_str), &v13, &v12);
   g4_std::string::Destroy(&v13);
   g4_std::string::Destroy(&v12);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), ":", (int)(uintptr_t)(&v10) + 1);
-  gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v11) + 4, &v14, a2);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), ":", (int)(uintptr_t)(&v10_alloc[1]));
+  gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v11_str), &v14, a2);
   g4_std::string::Destroy(&v14);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), (char *)&unk_1B15112, (int)(uintptr_t)(&v11));
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), "password=", (int)(uintptr_t)(&v11) + 1);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), (char *)&unk_1B15112, (int)(uintptr_t)(&v11_alloc[0]));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), "password=", (int)(uintptr_t)(&v11_alloc[1]));
   gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v15), &v16, a4);
   g4_std::string::Destroy(&v16);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), "&contact_address=", (int)(uintptr_t)(&v11) + 2);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), "&contact_address=", (int)(uintptr_t)(&v11_alloc[2]));
   gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v15), &v17, a5);
   g4_std::string::Destroy(&v17);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v18), "&language=", (int)(uintptr_t)(&v11) + 3);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(v18), "&language=", (int)(uintptr_t)(&v11_alloc[3]));
   gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v15), v18, a6);
   g4_std::string::Destroy(v18);
-  g4_std::string::assign_str(v7 + 44, (char *)&v11 + 4);
+  g4_std::string::assign_str(v7 + 44, &v11_str);
   g4_std::string::assign_str(v7 + 48, &v15);
   v8 = gaia::BaseServiceManager::SendCompleteRequest(a1, (gaia::ServiceRequest::Self *)v7);
   g4_std::string::Destroy(&v15);
-  g4_std::string::Destroy((char *)&v11 + 4);
+  g4_std::string::Destroy(&v11_str);
   return v8;
 }
 
@@ -632,70 +569,45 @@ int gaia::Janus::ChangePassword(gaia::BaseServiceManager::Self *a1, char **a2, i
 {
   gaia::ServiceRequest::Self *v7;
   int v8;
-  typedef int _g4_t_v10;
-  typedef int64_t _g4_t_v11 __attribute__((aligned(1)));
-  typedef uint8_t _g4_t_v12[4];
-  typedef int _g4_t_v13;
-  typedef uint8_t _g4_t_v14[4];
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20[8];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (2u + sizeof(_g4_t_v10)) > _g4_s0 ? (2u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v11)) > _g4_s1 ? (4u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v12)) > _g4_s2 ? (12u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v13)) > _g4_s3 ? (16u + sizeof(_g4_t_v13)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v14)) > _g4_s4 ? (20u + sizeof(_g4_t_v14)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v15)) > _g4_s5 ? (24u + sizeof(_g4_t_v15)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v16)) > _g4_s6 ? (28u + sizeof(_g4_t_v16)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v17)) > _g4_s7 ? (32u + sizeof(_g4_t_v17)) : _g4_s7,
-    _g4_s9 = (36u + sizeof(_g4_t_v18)) > _g4_s8 ? (36u + sizeof(_g4_t_v18)) : _g4_s8,
-    _g4_s10 = (40u + sizeof(_g4_t_v19)) > _g4_s9 ? (40u + sizeof(_g4_t_v19)) : _g4_s9,
-    _g4_s11 = (44u + sizeof(_g4_t_v20)) > _g4_s10 ? (44u + sizeof(_g4_t_v20)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 2u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 4u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 20u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 24u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 28u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 32u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 36u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 40u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 44u);
+  uint8_t v10_alloc[2];
+  uint8_t v11_alloc[4];
+  alignas(4) uint32_t v11_str;
+  alignas(4) uint8_t v12[4];
+  alignas(4) int v13;
+  alignas(4) uint8_t v14[4];
+  alignas(4) int v15;
+  alignas(4) int v16;
+  alignas(4) int v17;
+  alignas(4) int v18;
+  alignas(4) int v19;
+  alignas(4) int v20[8];
 
   v7 = (gaia::ServiceRequest::Self *)opNew(0x98u);
   gaia::ServiceRequest::Construct(v7, a7);
   *((uint32_t *)v7 + 8) = 2524;
   *((uint32_t *)v7 + 4) = 1;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), ":", (int)(uintptr_t)(&v10));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), ":", (int)(uintptr_t)(&v10_alloc[0]));
   gaia::BaseServiceManager::GetCredentialString((int)(uintptr_t)(v12), &a3);
   sub_134F3A0((int)(uintptr_t)(v14), (int)(uintptr_t)(v12), (int)(uintptr_t)(&v13));
-  sub_134F3A0((int)(uintptr_t)(&v11) + 4, (int)(uintptr_t)(v14), a4);
+  sub_134F3A0((int)(uintptr_t)(&v11_str), (int)(uintptr_t)(v14), a4);
   g4_std::string::Destroy(v14);
   g4_std::string::Destroy(v12);
   g4_std::string::Destroy(&v13);
   g4_std_compat::string_assign((int)(uintptr_t)(v7) + 40, "https://", 8u);
   v15 = (int)(uintptr_t)(&dword_213B814);
   g4_std::string::append((int)(uintptr_t)(&v15), "/users/me", 9u);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), "/", (int)(uintptr_t)(&v10) + 1);
-  gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v15), &v16, (char **)&v11 + 1);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), "/", (int)(uintptr_t)(&v10_alloc[1]));
+  gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v15), &v16, (char **)&v11_str);
   g4_std::string::Destroy(&v16);
   g4_std::string::append((int)(uintptr_t)(&v15), "/change_password", 0x10u);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), (char *)&unk_1B15112, (int)(uintptr_t)(&v11));
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v18), "access_token=", (int)(uintptr_t)(&v11) + 1);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), (char *)&unk_1B15112, (int)(uintptr_t)(&v11_alloc[0]));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v18), "access_token=", (int)(uintptr_t)(&v11_alloc[1]));
   gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v17), &v18, a2);
   g4_std::string::Destroy(&v18);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v19), "&password=", (int)(uintptr_t)(&v11) + 2);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v19), "&password=", (int)(uintptr_t)(&v11_alloc[2]));
   gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v17), &v19, a5);
   g4_std::string::Destroy(&v19);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v20), "&gamespace=", (int)(uintptr_t)(&v11) + 3);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(v20), "&gamespace=", (int)(uintptr_t)(&v11_alloc[3]));
   gaia::BaseServiceManager::appendEncodedParams((int)(uintptr_t)(a1), (int)(uintptr_t)(&v17), v20, a6);
   g4_std::string::Destroy(v20);
   g4_std::string::assign_str((char *)v7 + 44, &v15);
@@ -703,7 +615,7 @@ int gaia::Janus::ChangePassword(gaia::BaseServiceManager::Self *a1, char **a2, i
   v8 = gaia::BaseServiceManager::SendCompleteRequest(a1, v7);
   g4_std::string::Destroy(&v17);
   g4_std::string::Destroy(&v15);
-  g4_std::string::Destroy((char *)&v11 + 4);
+  g4_std::string::Destroy(&v11_str);
   return v8;
 }
 
@@ -900,61 +812,24 @@ int gaia::Janus::AuthorizeExclusive(int a1, int a2, int a3, char **a4, int a5, c
 {
   gaia::ServiceRequest::Self *v11;
   int v12;
-  typedef char _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int64_t _g4_t_v17 __attribute__((aligned(1)));
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef uint8_t _g4_t_v21[4];
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef char *_g4_t_v29;
-  typedef int _g4_t_v30[8];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (15u + sizeof(_g4_t_v14)) > _g4_s0 ? (15u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (29u + sizeof(_g4_t_v15)) > _g4_s1 ? (29u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v16)) > _g4_s2 ? (32u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v17)) > _g4_s3 ? (36u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v18)) > _g4_s4 ? (44u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (48u + sizeof(_g4_t_v19)) > _g4_s5 ? (48u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (52u + sizeof(_g4_t_v20)) > _g4_s6 ? (52u + sizeof(_g4_t_v20)) : _g4_s6,
-    _g4_s8 = (56u + sizeof(_g4_t_v21)) > _g4_s7 ? (56u + sizeof(_g4_t_v21)) : _g4_s7,
-    _g4_s9 = (60u + sizeof(_g4_t_v22)) > _g4_s8 ? (60u + sizeof(_g4_t_v22)) : _g4_s8,
-    _g4_s10 = (64u + sizeof(_g4_t_v23)) > _g4_s9 ? (64u + sizeof(_g4_t_v23)) : _g4_s9,
-    _g4_s11 = (68u + sizeof(_g4_t_v24)) > _g4_s10 ? (68u + sizeof(_g4_t_v24)) : _g4_s10,
-    _g4_s12 = (72u + sizeof(_g4_t_v25)) > _g4_s11 ? (72u + sizeof(_g4_t_v25)) : _g4_s11,
-    _g4_s13 = (76u + sizeof(_g4_t_v26)) > _g4_s12 ? (76u + sizeof(_g4_t_v26)) : _g4_s12,
-    _g4_s14 = (80u + sizeof(_g4_t_v27)) > _g4_s13 ? (80u + sizeof(_g4_t_v27)) : _g4_s13,
-    _g4_s15 = (84u + sizeof(_g4_t_v28)) > _g4_s14 ? (84u + sizeof(_g4_t_v28)) : _g4_s14,
-    _g4_s16 = (88u + sizeof(_g4_t_v29)) > _g4_s15 ? (88u + sizeof(_g4_t_v29)) : _g4_s15,
-    _g4_s17 = (92u + sizeof(_g4_t_v30)) > _g4_s16 ? (92u + sizeof(_g4_t_v30)) : _g4_s16
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s17];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 15u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 29u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 32u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 36u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 44u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 48u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 52u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 56u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 60u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 64u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 68u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 72u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 76u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 80u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 84u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 88u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 92u);
+  uint8_t v14;
+  uint8_t v15_alloc[3];
+  uint8_t v16_alloc[4];
+  uint8_t v17_alloc[4];
+  alignas(4) uint32_t v17_str;
+  alignas(4) int v18;
+  alignas(4) int v19;
+  alignas(4) int v20;
+  alignas(4) uint8_t v21[4];
+  alignas(4) int v22;
+  alignas(4) int v23;
+  alignas(4) int v24;
+  alignas(4) int v25;
+  alignas(4) int v26;
+  alignas(4) int v27;
+  alignas(4) int v28;
+  alignas(4) char *v29;
+  alignas(4) int v30[8];
 
   v14 = a8;
   v11 = (gaia::ServiceRequest::Self *)opNew(0x98u);
@@ -962,54 +837,54 @@ int gaia::Janus::AuthorizeExclusive(int a1, int a2, int a3, char **a4, int a5, c
   *((uint32_t *)v11 + 8) = 2503;
   *((uint32_t *)v11 + 4) = 1;
   g4_std_compat::string_assign((int)(uintptr_t)(v11) + 40, "https://", 8u);
-  HIDWORD(v17) = (uint32_t)(uintptr_t)(&dword_213B814);
-  g4_std::string::append((int)(uintptr_t)(&v17) + 4, "/authorize", 0xAu);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v18), (char *)&unk_1B15112, (int)(uintptr_t)(&v15));
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v19), "client_id=", (int)(uintptr_t)(&v15) + 1);
+  v17_str = (uint32_t)(uintptr_t)(&dword_213B814);
+  g4_std::string::append((int)(uintptr_t)(&v17_str), "/authorize", 0xAu);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v18), (char *)&unk_1B15112, (int)(uintptr_t)(&v15_alloc[0]));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v19), "client_id=", (int)(uintptr_t)(&v15_alloc[1]));
   gaia::BaseServiceManager::appendEncodedParams(a1, (int)(uintptr_t)(&v18), &v19, (char **)(a1 + 132));
   g4_std::string::Destroy(&v19);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v20), (char *)&unk_1B15112, (int)(uintptr_t)(&v15) + 2);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v20), (char *)&unk_1B15112, (int)(uintptr_t)(&v15_alloc[2]));
   gaia::BaseServiceManager::GetCredentialString((int)(uintptr_t)(v21), &a5);
   g4_std::string::assign_str(&v20, v21);
   g4_std::string::Destroy(v21);
   g4_std::string::append((int)(uintptr_t)(&v20), ":", 1u);
   g4_std::string::append_str(&v20, a3);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), "&username=", (int)(uintptr_t)(&v16));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), "&username=", (int)(uintptr_t)(&v16_alloc[0]));
   gaia::BaseServiceManager::appendEncodedParams(a1, (int)(uintptr_t)(&v18), &v22, (char **)&v20);
   g4_std::string::Destroy(&v22);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), "&password=", (int)(uintptr_t)(&v16) + 1);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), "&password=", (int)(uintptr_t)(&v16_alloc[1]));
   gaia::BaseServiceManager::appendEncodedParams(a1, (int)(uintptr_t)(&v18), &v23, a4);
   g4_std::string::Destroy(&v23);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), "password", (int)(uintptr_t)(&v16) + 3);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), "&grant_type=", (int)(uintptr_t)(&v16) + 2);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), "password", (int)(uintptr_t)(&v16_alloc[3]));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), "&grant_type=", (int)(uintptr_t)(&v16_alloc[2]));
   gaia::BaseServiceManager::appendEncodedParams(a1, (int)(uintptr_t)(&v18), &v24, (char **)&v25);
   g4_std::string::Destroy(&v24);
   g4_std::string::Destroy(&v25);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), "&scope=", (int)(uintptr_t)(&v17));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), "&scope=", (int)(uintptr_t)(&v17_alloc[0]));
   gaia::BaseServiceManager::appendEncodedParams(a1, (int)(uintptr_t)(&v18), &v26, a6);
   g4_std::string::Destroy(&v26);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), "&device_id=", (int)(uintptr_t)(&v17) + 1);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), "&device_id=", (int)(uintptr_t)(&v17_alloc[1]));
   gaia::BaseServiceManager::appendEncodedParams(a1, (int)(uintptr_t)(&v18), &v27, a7);
   g4_std::string::Destroy(&v27);
   if ( *((uint32_t *)*a9 - 3) != 0 )
   {
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v28), "&for_username=", (int)(uintptr_t)(&v17) + 2);
+    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v28), "&for_username=", (int)(uintptr_t)(&v17_alloc[2]));
     gaia::BaseServiceManager::appendEncodedParams(a1, (int)(uintptr_t)(&v18), &v28, a9);
     g4_std::string::Destroy(&v28);
     gaia::BaseServiceManager::GetCredentialString((int)(uintptr_t)(&v29), &a10);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(v30), "&for_credential_type=", (int)(uintptr_t)(&v17) + 3);
+    g4_std::string::construct_from_cstr((int)(uintptr_t)(v30), "&for_credential_type=", (int)(uintptr_t)(&v17_alloc[3]));
     gaia::BaseServiceManager::appendEncodedParams(a1, (int)(uintptr_t)(&v18), v30, &v29);
     g4_std::string::Destroy(v30);
     g4_std::string::Destroy(&v29);
   }
   if ( v14 != 0 )
     g4_std::string::append((int)(uintptr_t)(&v18), "&access_token_only=1", 0x14u);
-  g4_std::string::assign_str((char *)v11 + 44, (char *)&v17 + 4);
+  g4_std::string::assign_str((char *)v11 + 44, &v17_str);
   g4_std::string::assign_str((char *)v11 + 48, &v18);
   v12 = gaia::BaseServiceManager::SendCompleteRequest(a1, v11, a2);
   g4_std::string::Destroy(&v20);
   g4_std::string::Destroy(&v18);
-  g4_std::string::Destroy((char *)&v17 + 4);
+  g4_std::string::Destroy(&v17_str);
   return v12;
 }
 
@@ -1427,139 +1302,57 @@ void gaia::Janus::JanusToken::UpdateScopeList(gaia::Janus::JanusToken::Self *sel
   size_t v77;
   int v78;
   int v79;
-  typedef char *_g4_t_s1;
-  typedef char *_g4_t_s1a;
-  typedef char *_g4_t_s1b;
-  typedef char *_g4_t_s1c;
-  typedef size_t _g4_t_v84;
-  typedef size_t _g4_t_v85;
-  typedef size_t _g4_t_v86;
-  typedef size_t _g4_t_v87;
-  typedef const void *_g4_t_s2;
-  typedef char *_g4_t_v89;
-  typedef size_t _g4_t_v90;
-  typedef const void *_g4_t_v91;
-  typedef char *_g4_t_v92;
-  typedef size_t _g4_t_v93;
-  typedef char *_g4_t_v94;
-  typedef void *_g4_t_v95;
-  typedef char *_g4_t_v96;
-  typedef void *_g4_t_v97;
-  typedef char *_g4_t_v98;
-  typedef char *_g4_t_v99;
-  typedef char *_g4_t_v100;
-  typedef char *_g4_t_v101;
-  typedef char *_g4_t_v102;
-  typedef char *_g4_t_v103;
-  typedef char *_g4_t_v104;
-  typedef char *_g4_t_v105;
-  typedef void **_g4_t_v106;
-  typedef void **_g4_t_v107;
-  typedef char *_g4_t_v108;
-  typedef char *_g4_t_v109;
-  typedef char *_g4_t_v110;
-  typedef char *_g4_t_v111;
-  typedef char *_g4_t_v112;
-  typedef const void *_g4_t_v113;
-  typedef const void *_g4_t_v114;
-  typedef const void *_g4_t_v115[2];
-  typedef const void *_g4_t_v116[2];
-  typedef void *_g4_t_v117;
-  typedef char *_g4_t_v118;
-  typedef char *_g4_t_v119;
-  typedef void *_g4_t_v120;
-  typedef char *_g4_t_v121;
-  typedef char *_g4_t_v122;
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (0u + sizeof(_g4_t_s1)) > _g4_s0 ? (0u + sizeof(_g4_t_s1)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_s1a)) > _g4_s1 ? (0u + sizeof(_g4_t_s1a)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_s1b)) > _g4_s2 ? (0u + sizeof(_g4_t_s1b)) : _g4_s2,
-    _g4_s4 = (0u + sizeof(_g4_t_s1c)) > _g4_s3 ? (0u + sizeof(_g4_t_s1c)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v84)) > _g4_s4 ? (28u + sizeof(_g4_t_v84)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v85)) > _g4_s5 ? (28u + sizeof(_g4_t_v85)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v86)) > _g4_s6 ? (28u + sizeof(_g4_t_v86)) : _g4_s6,
-    _g4_s8 = (28u + sizeof(_g4_t_v87)) > _g4_s7 ? (28u + sizeof(_g4_t_v87)) : _g4_s7,
-    _g4_s9 = (32u + sizeof(_g4_t_s2)) > _g4_s8 ? (32u + sizeof(_g4_t_s2)) : _g4_s8,
-    _g4_s10 = (32u + sizeof(_g4_t_v89)) > _g4_s9 ? (32u + sizeof(_g4_t_v89)) : _g4_s9,
-    _g4_s11 = (32u + sizeof(_g4_t_v90)) > _g4_s10 ? (32u + sizeof(_g4_t_v90)) : _g4_s10,
-    _g4_s12 = (32u + sizeof(_g4_t_v91)) > _g4_s11 ? (32u + sizeof(_g4_t_v91)) : _g4_s11,
-    _g4_s13 = (32u + sizeof(_g4_t_v92)) > _g4_s12 ? (32u + sizeof(_g4_t_v92)) : _g4_s12,
-    _g4_s14 = (32u + sizeof(_g4_t_v93)) > _g4_s13 ? (32u + sizeof(_g4_t_v93)) : _g4_s13,
-    _g4_s15 = (36u + sizeof(_g4_t_v94)) > _g4_s14 ? (36u + sizeof(_g4_t_v94)) : _g4_s14,
-    _g4_s16 = (36u + sizeof(_g4_t_v95)) > _g4_s15 ? (36u + sizeof(_g4_t_v95)) : _g4_s15,
-    _g4_s17 = (36u + sizeof(_g4_t_v96)) > _g4_s16 ? (36u + sizeof(_g4_t_v96)) : _g4_s16,
-    _g4_s18 = (36u + sizeof(_g4_t_v97)) > _g4_s17 ? (36u + sizeof(_g4_t_v97)) : _g4_s17,
-    _g4_s19 = (40u + sizeof(_g4_t_v98)) > _g4_s18 ? (40u + sizeof(_g4_t_v98)) : _g4_s18,
-    _g4_s20 = (40u + sizeof(_g4_t_v99)) > _g4_s19 ? (40u + sizeof(_g4_t_v99)) : _g4_s19,
-    _g4_s21 = (40u + sizeof(_g4_t_v100)) > _g4_s20 ? (40u + sizeof(_g4_t_v100)) : _g4_s20,
-    _g4_s22 = (40u + sizeof(_g4_t_v101)) > _g4_s21 ? (40u + sizeof(_g4_t_v101)) : _g4_s21,
-    _g4_s23 = (44u + sizeof(_g4_t_v102)) > _g4_s22 ? (44u + sizeof(_g4_t_v102)) : _g4_s22,
-    _g4_s24 = (44u + sizeof(_g4_t_v103)) > _g4_s23 ? (44u + sizeof(_g4_t_v103)) : _g4_s23,
-    _g4_s25 = (48u + sizeof(_g4_t_v104)) > _g4_s24 ? (48u + sizeof(_g4_t_v104)) : _g4_s24,
-    _g4_s26 = (48u + sizeof(_g4_t_v105)) > _g4_s25 ? (48u + sizeof(_g4_t_v105)) : _g4_s25,
-    _g4_s27 = (52u + sizeof(_g4_t_v106)) > _g4_s26 ? (52u + sizeof(_g4_t_v106)) : _g4_s26,
-    _g4_s28 = (52u + sizeof(_g4_t_v107)) > _g4_s27 ? (52u + sizeof(_g4_t_v107)) : _g4_s27,
-    _g4_s29 = (64u + sizeof(_g4_t_v108)) > _g4_s28 ? (64u + sizeof(_g4_t_v108)) : _g4_s28,
-    _g4_s30 = (64u + sizeof(_g4_t_v109)) > _g4_s29 ? (64u + sizeof(_g4_t_v109)) : _g4_s29,
-    _g4_s31 = (68u + sizeof(_g4_t_v110)) > _g4_s30 ? (68u + sizeof(_g4_t_v110)) : _g4_s30,
-    _g4_s32 = (72u + sizeof(_g4_t_v111)) > _g4_s31 ? (72u + sizeof(_g4_t_v111)) : _g4_s31,
-    _g4_s33 = (76u + sizeof(_g4_t_v112)) > _g4_s32 ? (76u + sizeof(_g4_t_v112)) : _g4_s32,
-    _g4_s34 = (80u + sizeof(_g4_t_v113)) > _g4_s33 ? (80u + sizeof(_g4_t_v113)) : _g4_s33,
-    _g4_s35 = (84u + sizeof(_g4_t_v114)) > _g4_s34 ? (84u + sizeof(_g4_t_v114)) : _g4_s34,
-    _g4_s36 = (88u + sizeof(_g4_t_v115)) > _g4_s35 ? (88u + sizeof(_g4_t_v115)) : _g4_s35,
-    _g4_s37 = (96u + sizeof(_g4_t_v116)) > _g4_s36 ? (96u + sizeof(_g4_t_v116)) : _g4_s36,
-    _g4_s38 = (104u + sizeof(_g4_t_v117)) > _g4_s37 ? (104u + sizeof(_g4_t_v117)) : _g4_s37,
-    _g4_s39 = (108u + sizeof(_g4_t_v118)) > _g4_s38 ? (108u + sizeof(_g4_t_v118)) : _g4_s38,
-    _g4_s40 = (112u + sizeof(_g4_t_v119)) > _g4_s39 ? (112u + sizeof(_g4_t_v119)) : _g4_s39,
-    _g4_s41 = (116u + sizeof(_g4_t_v120)) > _g4_s40 ? (116u + sizeof(_g4_t_v120)) : _g4_s40,
-    _g4_s42 = (120u + sizeof(_g4_t_v121)) > _g4_s41 ? (120u + sizeof(_g4_t_v121)) : _g4_s41,
-    _g4_s43 = (124u + sizeof(_g4_t_v122)) > _g4_s42 ? (124u + sizeof(_g4_t_v122)) : _g4_s42
+  char *s1;
+  char *s1a;
+  char *s1b;
+  char *s1c;
+  size_t v84;
+  size_t v85;
+  size_t v86;
+  size_t v87;
+  const void *s2;
+  char *v89;
+  size_t v90;
+  const void *v91;
+  char *v92;
+  size_t v93;
+  char *v94;
+  void *v95;
+  char *v96;
+  void *v97;
+  char *v98;
+  char *v99;
+  char *v100;
+  char *v101;
+  char *v102;
+  char *v103;
+  char *v104;
+  char *v105;
+  void **v106;
+  void **v107;
+  char *v108;
+  char *v109;
+  alignas(4) char *v110;
+  alignas(4) char *v111;
+  alignas(4) char *v112;
+  alignas(4) const void *v113;
+  alignas(4) const void *v114;
+  alignas(4) const void *v115[2];
+  alignas(4) const void *v116[2];
+  struct alignas(4) StdVectorBuf {
+    void *v117;
+    char *v118;
+    char *v119;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s43];
-  _g4_t_s1 &s1 = *reinterpret_cast<_g4_t_s1 *>(_g4_sf + 0u);
-  _g4_t_s1a &s1a = *reinterpret_cast<_g4_t_s1a *>(_g4_sf + 0u);
-  _g4_t_s1b &s1b = *reinterpret_cast<_g4_t_s1b *>(_g4_sf + 0u);
-  _g4_t_s1c &s1c = *reinterpret_cast<_g4_t_s1c *>(_g4_sf + 0u);
-  _g4_t_v84 &v84 = *reinterpret_cast<_g4_t_v84 *>(_g4_sf + 28u);
-  _g4_t_v85 &v85 = *reinterpret_cast<_g4_t_v85 *>(_g4_sf + 28u);
-  _g4_t_v86 &v86 = *reinterpret_cast<_g4_t_v86 *>(_g4_sf + 28u);
-  _g4_t_v87 &v87 = *reinterpret_cast<_g4_t_v87 *>(_g4_sf + 28u);
-  _g4_t_s2 &s2 = *reinterpret_cast<_g4_t_s2 *>(_g4_sf + 32u);
-  _g4_t_v89 &v89 = *reinterpret_cast<_g4_t_v89 *>(_g4_sf + 32u);
-  _g4_t_v90 &v90 = *reinterpret_cast<_g4_t_v90 *>(_g4_sf + 32u);
-  _g4_t_v91 &v91 = *reinterpret_cast<_g4_t_v91 *>(_g4_sf + 32u);
-  _g4_t_v92 &v92 = *reinterpret_cast<_g4_t_v92 *>(_g4_sf + 32u);
-  _g4_t_v93 &v93 = *reinterpret_cast<_g4_t_v93 *>(_g4_sf + 32u);
-  _g4_t_v94 &v94 = *reinterpret_cast<_g4_t_v94 *>(_g4_sf + 36u);
-  _g4_t_v95 &v95 = *reinterpret_cast<_g4_t_v95 *>(_g4_sf + 36u);
-  _g4_t_v96 &v96 = *reinterpret_cast<_g4_t_v96 *>(_g4_sf + 36u);
-  _g4_t_v97 &v97 = *reinterpret_cast<_g4_t_v97 *>(_g4_sf + 36u);
-  _g4_t_v98 &v98 = *reinterpret_cast<_g4_t_v98 *>(_g4_sf + 40u);
-  _g4_t_v99 &v99 = *reinterpret_cast<_g4_t_v99 *>(_g4_sf + 40u);
-  _g4_t_v100 &v100 = *reinterpret_cast<_g4_t_v100 *>(_g4_sf + 40u);
-  _g4_t_v101 &v101 = *reinterpret_cast<_g4_t_v101 *>(_g4_sf + 40u);
-  _g4_t_v102 &v102 = *reinterpret_cast<_g4_t_v102 *>(_g4_sf + 44u);
-  _g4_t_v103 &v103 = *reinterpret_cast<_g4_t_v103 *>(_g4_sf + 44u);
-  _g4_t_v104 &v104 = *reinterpret_cast<_g4_t_v104 *>(_g4_sf + 48u);
-  _g4_t_v105 &v105 = *reinterpret_cast<_g4_t_v105 *>(_g4_sf + 48u);
-  _g4_t_v106 &v106 = *reinterpret_cast<_g4_t_v106 *>(_g4_sf + 52u);
-  _g4_t_v107 &v107 = *reinterpret_cast<_g4_t_v107 *>(_g4_sf + 52u);
-  _g4_t_v108 &v108 = *reinterpret_cast<_g4_t_v108 *>(_g4_sf + 64u);
-  _g4_t_v109 &v109 = *reinterpret_cast<_g4_t_v109 *>(_g4_sf + 64u);
-  _g4_t_v110 &v110 = *reinterpret_cast<_g4_t_v110 *>(_g4_sf + 68u);
-  _g4_t_v111 &v111 = *reinterpret_cast<_g4_t_v111 *>(_g4_sf + 72u);
-  _g4_t_v112 &v112 = *reinterpret_cast<_g4_t_v112 *>(_g4_sf + 76u);
-  _g4_t_v113 &v113 = *reinterpret_cast<_g4_t_v113 *>(_g4_sf + 80u);
-  _g4_t_v114 &v114 = *reinterpret_cast<_g4_t_v114 *>(_g4_sf + 84u);
-  _g4_t_v115 &v115 = *reinterpret_cast<_g4_t_v115 *>(_g4_sf + 88u);
-  _g4_t_v116 &v116 = *reinterpret_cast<_g4_t_v116 *>(_g4_sf + 96u);
-  _g4_t_v117 &v117 = *reinterpret_cast<_g4_t_v117 *>(_g4_sf + 104u);
-  _g4_t_v118 &v118 = *reinterpret_cast<_g4_t_v118 *>(_g4_sf + 108u);
-  _g4_t_v119 &v119 = *reinterpret_cast<_g4_t_v119 *>(_g4_sf + 112u);
-  _g4_t_v120 &v120 = *reinterpret_cast<_g4_t_v120 *>(_g4_sf + 116u);
-  _g4_t_v121 &v121 = *reinterpret_cast<_g4_t_v121 *>(_g4_sf + 120u);
-  _g4_t_v122 &v122 = *reinterpret_cast<_g4_t_v122 *>(_g4_sf + 124u);
+  static_assert(sizeof(StdVectorBuf) == 12, "StdVectorBuf layout");
+  StdVectorBuf vec1;
+  StdVectorBuf vec2;
+  void *&v117 = vec1.v117;
+  char *&v118 = vec1.v118;
+  char *&v119 = vec1.v119;
+  void *&v120 = vec2.v117;
+  char *&v121 = vec2.v118;
+  char *&v122 = vec2.v119;
 
   v2 = nullptr;
   v117 = nullptr;

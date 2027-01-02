@@ -53,19 +53,10 @@ int gaia::Gaia_Iris::GetIrisStatus(gaia::Gaia_Iris::Self *self)
   int ServiceUrl;
   glwebtools::Mutex::Self *v2;
   int Instance;
-  typedef gaia::BaseServiceManager::Self *_g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v6)) > _g4_s1 ? (12u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (27u + sizeof(_g4_t_v7)) > _g4_s2 ? (27u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 27u);
+  gaia::BaseServiceManager::Self *v5;
+  int v6;
+  uint8_t v7_alloc;
+  alignas(4) uint32_t v7_str;
 
   ServiceUrl = -21;
   gaia::Gaia::GetInstance();
@@ -76,25 +67,25 @@ int gaia::Gaia_Iris::GetIrisStatus(gaia::Gaia_Iris::Self *self)
     ServiceUrl = 0;
     if ( *(uint32_t *)(gaia::Gaia::GetInstance() + 28) == 0 )
     {
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(v7) + 1, (char *)&unk_1B15112, (int)(uintptr_t)(v7));
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v7_str), (char *)&unk_1B15112, (int)(uintptr_t)(&v7_alloc));
       Instance = gaia::Gaia::GetInstance();
-      ServiceUrl = gaia::Gaia::GetServiceUrl(Instance, "asset", (int)(uintptr_t)(v7) + 1, 0, 0, 0);
+      ServiceUrl = gaia::Gaia::GetServiceUrl(Instance, "asset", (int)(uintptr_t)(&v7_str), 0, 0, 0);
       glwebtools::Mutex::Lock(self);
       if ( ServiceUrl != 0
         || (v6 = gaia::Gaia::GetInstance(),
             v5 = (gaia::BaseServiceManager::Self *)opNew(0x9Cu),
-            gaia::Iris::Construct(v5, (int)(uintptr_t)(v7) + 1, v6 + 240),
+            gaia::Iris::Construct(v5, (int)(uintptr_t)(&v7_str), v6 + 240),
             *(uint32_t *)(gaia::Gaia::GetInstance() + 28) = (uint32_t)(uintptr_t)(v5),
             *(uint32_t *)(gaia::Gaia::GetInstance() + 28) == 0) )
       {
         ServiceUrl = -1;
         glwebtools::Mutex::Unlock(self);
-        g4_std::string::Destroy((char *)v7 + 1);
+        g4_std::string::Destroy(&v7_str);
       }
       else
       {
         glwebtools::Mutex::Unlock(self);
-        g4_std::string::Destroy((char *)v7 + 1);
+        g4_std::string::Destroy(&v7_str);
       }
     }
     glwebtools::Mutex::Unlock(v2);
@@ -191,111 +182,43 @@ int gaia::Gaia_Iris::GetAssetCheckEtag(gaia::Gaia_Iris::Self *self, gaia::GaiaRe
   void *v19;
   Json::Value::Self *v20;
   Json::Value::Self *v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_started;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef char *_g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef char *_g4_t_v31;
-  typedef char *_g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef int _g4_t_v36;
-  typedef uint8_t _g4_t_v37[7];
-  typedef int _g4_t_v38;
-  typedef int _g4_t_v39;
-  typedef int _g4_t_v40;
-  typedef int _g4_t_v41;
-  typedef int _g4_t_v42;
-  typedef int _g4_t_v43;
-  typedef void *_g4_t_ptr;
-  typedef int _g4_t_v45;
-  typedef int _g4_t_v46;
-  typedef int _g4_t_v47;
-  typedef int _g4_t_v48;
-  typedef int _g4_t_v49;
-  typedef int _g4_t_v50;
-  typedef int _g4_t_v51;
-  typedef int _g4_t_v52;
-  typedef uint8_t _g4_t_v53[96];
-  enum : size_t {
-    _g4_s0 = 272u,
-    _g4_s1 = (0u + sizeof(_g4_t_v22)) > _g4_s0 ? (0u + sizeof(_g4_t_v22)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v23)) > _g4_s1 ? (0u + sizeof(_g4_t_v23)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_started)) > _g4_s2 ? (0u + sizeof(_g4_t_started)) : _g4_s2,
-    _g4_s4 = (0u + sizeof(_g4_t_v25)) > _g4_s3 ? (0u + sizeof(_g4_t_v25)) : _g4_s3,
-    _g4_s5 = (0u + sizeof(_g4_t_v26)) > _g4_s4 ? (0u + sizeof(_g4_t_v26)) : _g4_s4,
-    _g4_s6 = (0u + sizeof(_g4_t_v27)) > _g4_s5 ? (0u + sizeof(_g4_t_v27)) : _g4_s5,
-    _g4_s7 = (0u + sizeof(_g4_t_v28)) > _g4_s6 ? (0u + sizeof(_g4_t_v28)) : _g4_s6,
-    _g4_s8 = (4u + sizeof(_g4_t_v29)) > _g4_s7 ? (4u + sizeof(_g4_t_v29)) : _g4_s7,
-    _g4_s9 = (4u + sizeof(_g4_t_v30)) > _g4_s8 ? (4u + sizeof(_g4_t_v30)) : _g4_s8,
-    _g4_s10 = (4u + sizeof(_g4_t_v31)) > _g4_s9 ? (4u + sizeof(_g4_t_v31)) : _g4_s9,
-    _g4_s11 = (8u + sizeof(_g4_t_v32)) > _g4_s10 ? (8u + sizeof(_g4_t_v32)) : _g4_s10,
-    _g4_s12 = (8u + sizeof(_g4_t_v33)) > _g4_s11 ? (8u + sizeof(_g4_t_v33)) : _g4_s11,
-    _g4_s13 = (27u + sizeof(_g4_t_v34)) > _g4_s12 ? (27u + sizeof(_g4_t_v34)) : _g4_s12,
-    _g4_s14 = (28u + sizeof(_g4_t_v35)) > _g4_s13 ? (28u + sizeof(_g4_t_v35)) : _g4_s13,
-    _g4_s15 = (35u + sizeof(_g4_t_v36)) > _g4_s14 ? (35u + sizeof(_g4_t_v36)) : _g4_s14,
-    _g4_s16 = (36u + sizeof(_g4_t_v37)) > _g4_s15 ? (36u + sizeof(_g4_t_v37)) : _g4_s15,
-    _g4_s17 = (48u + sizeof(_g4_t_v38)) > _g4_s16 ? (48u + sizeof(_g4_t_v38)) : _g4_s16,
-    _g4_s18 = (52u + sizeof(_g4_t_v39)) > _g4_s17 ? (52u + sizeof(_g4_t_v39)) : _g4_s17,
-    _g4_s19 = (56u + sizeof(_g4_t_v40)) > _g4_s18 ? (56u + sizeof(_g4_t_v40)) : _g4_s18,
-    _g4_s20 = (60u + sizeof(_g4_t_v41)) > _g4_s19 ? (60u + sizeof(_g4_t_v41)) : _g4_s19,
-    _g4_s21 = (64u + sizeof(_g4_t_v42)) > _g4_s20 ? (64u + sizeof(_g4_t_v42)) : _g4_s20,
-    _g4_s22 = (68u + sizeof(_g4_t_v43)) > _g4_s21 ? (68u + sizeof(_g4_t_v43)) : _g4_s21,
-    _g4_s23 = (72u + sizeof(_g4_t_ptr)) > _g4_s22 ? (72u + sizeof(_g4_t_ptr)) : _g4_s22,
-    _g4_s24 = (76u + sizeof(_g4_t_v45)) > _g4_s23 ? (76u + sizeof(_g4_t_v45)) : _g4_s23,
-    _g4_s25 = (80u + sizeof(_g4_t_v46)) > _g4_s24 ? (80u + sizeof(_g4_t_v46)) : _g4_s24,
-    _g4_s26 = (84u + sizeof(_g4_t_v47)) > _g4_s25 ? (84u + sizeof(_g4_t_v47)) : _g4_s25,
-    _g4_s27 = (88u + sizeof(_g4_t_v48)) > _g4_s26 ? (88u + sizeof(_g4_t_v48)) : _g4_s26,
-    _g4_s28 = (92u + sizeof(_g4_t_v49)) > _g4_s27 ? (92u + sizeof(_g4_t_v49)) : _g4_s27,
-    _g4_s29 = (96u + sizeof(_g4_t_v50)) > _g4_s28 ? (96u + sizeof(_g4_t_v50)) : _g4_s28,
-    _g4_s30 = (100u + sizeof(_g4_t_v51)) > _g4_s29 ? (100u + sizeof(_g4_t_v51)) : _g4_s29,
-    _g4_s31 = (104u + sizeof(_g4_t_v52)) > _g4_s30 ? (104u + sizeof(_g4_t_v52)) : _g4_s30,
-    _g4_s32 = (108u + sizeof(_g4_t_v53)) > _g4_s31 ? (108u + sizeof(_g4_t_v53)) : _g4_s31
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s32];
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 0u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 0u);
-  _g4_t_started &started = *reinterpret_cast<_g4_t_started *>(_g4_sf + 0u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 0u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 0u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 0u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 0u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 4u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 4u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 4u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 8u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 8u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 27u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 28u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 35u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 36u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 48u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 52u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 56u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 60u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 64u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 68u);
-  _g4_t_ptr &ptr = *reinterpret_cast<_g4_t_ptr *>(_g4_sf + 72u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 76u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 80u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 84u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 88u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 92u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 96u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 100u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 104u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 108u);
+  int v22;
+  int v23;
+  int started;
+  int v25;
+  int v26;
+  int v27;
+  int v28;
+  char *v29;
+  int v30;
+  char *v31;
+  char *v32;
+  int v33;
+  uint8_t v34_alloc;
+  uint8_t v35_alloc[4];
+  uint8_t v36_alloc;
+  uint8_t v37[7];
+  alignas(4) int v38;
+  alignas(4) int v39;
+  alignas(4) int v40;
+  alignas(4) int v41;
+  alignas(4) int v42;
+  alignas(4) int v43;
+  alignas(4) void *ptr;
+  alignas(4) int v45;
+  alignas(4) int v46;
+  alignas(4) int v47;
+  alignas(4) int v48;
+  alignas(4) int v49;
+  alignas(4) int v50;
+  alignas(4) int v51;
+  alignas(4) int v52;
+  alignas(4) uint8_t v53[68];
 
   gaia::Gaia::GetInstance();
   if ( (uint8_t)gaia::Gaia::IsInitialized() != 0 )
   {
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v38), "asset_name", (int)(uintptr_t)(&v34));
+    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v38), "asset_name", (int)(uintptr_t)(&v34_alloc));
     gaia::GaiaRequest::ValidateMandatoryParam(a2, (int)(uintptr_t)(&v38), 4);
     v2 = (void *)(v38 - 12);
     if ( (uint32_t *)(v38 - 12) != dword_213B808
@@ -303,7 +226,7 @@ int gaia::Gaia_Iris::GetAssetCheckEtag(gaia::Gaia_Iris::Self *self, gaia::GaiaRe
     {
       g4_std::string::Rep::M_destroy(v2);
     }
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v39), "Etag", (int)(uintptr_t)(&v35));
+    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v39), "Etag", (int)(uintptr_t)(&v35_alloc[0]));
     gaia::GaiaRequest::ValidateMandatoryParam(a2, (int)(uintptr_t)(&v39), 4);
     v3 = (void *)(v39 - 12);
     if ( (uint32_t *)(v39 - 12) != dword_213B808
@@ -311,7 +234,7 @@ int gaia::Gaia_Iris::GetAssetCheckEtag(gaia::Gaia_Iris::Self *self, gaia::GaiaRe
     {
       g4_std::string::Rep::M_destroy(v3);
     }
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v40), "fromOffset", (int)(uintptr_t)(&v35) + 1);
+    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v40), "fromOffset", (int)(uintptr_t)(&v35_alloc[1]));
     gaia::GaiaRequest::ValidateOptionalParam(a2, (int)(uintptr_t)(&v40), 1);
     v4 = (void *)(v40 - 12);
     if ( (uint32_t *)(v40 - 12) != dword_213B808
@@ -319,7 +242,7 @@ int gaia::Gaia_Iris::GetAssetCheckEtag(gaia::Gaia_Iris::Self *self, gaia::GaiaRe
     {
       g4_std::string::Rep::M_destroy(v4);
     }
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v41), "toOffset", (int)(uintptr_t)(&v35) + 2);
+    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v41), "toOffset", (int)(uintptr_t)(&v35_alloc[2]));
     gaia::GaiaRequest::ValidateOptionalParam(a2, (int)(uintptr_t)(&v41), 1);
     v5 = (void *)(v41 - 12);
     if ( (uint32_t *)(v41 - 12) != dword_213B808
@@ -349,7 +272,7 @@ int gaia::Gaia_Iris::GetAssetCheckEtag(gaia::Gaia_Iris::Self *self, gaia::GaiaRe
         }
         else
         {
-          g4_std::string::construct_from_cstr((int)(uintptr_t)(&v46), "asset_name", (int)(uintptr_t)(&v36));
+          g4_std::string::construct_from_cstr((int)(uintptr_t)(&v46), "asset_name", (int)(uintptr_t)(&v36_alloc));
           v7 = gaia::GaiaRequest::opIndex(a2, &v46);
           Json::Value::asString((Json::Value::Self *)&v42, v7);
           v8 = (void *)(v46 - 12);

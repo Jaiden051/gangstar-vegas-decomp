@@ -42,58 +42,31 @@ void gaia::GaiaSimpleEventDispatcher_string_4c037c::Dispatch(uint32_t *a1, int a
   int *v14;
   int i;
   void *v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef void (*_g4_t_v20)(int, uint32_t, int *);
-  typedef int _g4_t_v21;
-  typedef int *_g4_t_v22;
-  typedef int _g4_t_v23[3];
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef void *_g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef void *_g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef int _g4_t_v32;
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (8u + sizeof(_g4_t_v17)) > _g4_s0 ? (8u + sizeof(_g4_t_v17)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v18)) > _g4_s1 ? (12u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v19)) > _g4_s2 ? (12u + sizeof(_g4_t_v19)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v20)) > _g4_s3 ? (16u + sizeof(_g4_t_v20)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v21)) > _g4_s4 ? (24u + sizeof(_g4_t_v21)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v22)) > _g4_s5 ? (28u + sizeof(_g4_t_v22)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_v23)) > _g4_s6 ? (44u + sizeof(_g4_t_v23)) : _g4_s6,
-    _g4_s8 = (60u + sizeof(_g4_t_v24)) > _g4_s7 ? (60u + sizeof(_g4_t_v24)) : _g4_s7,
-    _g4_s9 = (64u + sizeof(_g4_t_v25)) > _g4_s8 ? (64u + sizeof(_g4_t_v25)) : _g4_s8,
-    _g4_s10 = (68u + sizeof(_g4_t_v26)) > _g4_s9 ? (68u + sizeof(_g4_t_v26)) : _g4_s9,
-    _g4_s11 = (72u + sizeof(_g4_t_v27)) > _g4_s10 ? (72u + sizeof(_g4_t_v27)) : _g4_s10,
-    _g4_s12 = (76u + sizeof(_g4_t_v28)) > _g4_s11 ? (76u + sizeof(_g4_t_v28)) : _g4_s11,
-    _g4_s13 = (80u + sizeof(_g4_t_v29)) > _g4_s12 ? (80u + sizeof(_g4_t_v29)) : _g4_s12,
-    _g4_s14 = (84u + sizeof(_g4_t_v30)) > _g4_s13 ? (84u + sizeof(_g4_t_v30)) : _g4_s13,
-    _g4_s15 = (88u + sizeof(_g4_t_v31)) > _g4_s14 ? (88u + sizeof(_g4_t_v31)) : _g4_s14,
-    _g4_s16 = (92u + sizeof(_g4_t_v32)) > _g4_s15 ? (92u + sizeof(_g4_t_v32)) : _g4_s15
+  struct alignas(4) StdPairIntVecBuf {
+    int key;
+    void *vec_begin;
+    int vec_end;
+    int vec_cap;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s16];
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 8u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 12u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 16u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 24u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 28u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 44u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 60u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 64u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 68u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 72u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 76u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 80u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 84u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 88u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 92u);
+  static_assert(sizeof(StdPairIntVecBuf) == 16, "StdPairIntVecBuf layout");
+  int v17;
+  int v18;
+  int v19;
+  void (*v20)(int, uint32_t, int *);
+  int v21;
+  int *v22;
+  alignas(4) int v23[3];
+  alignas(4) int v24;
+  StdPairIntVecBuf pair1;
+  StdPairIntVecBuf pair2;
+  int &v25 = pair1.key;
+  void *&v26 = pair1.vec_begin;
+  int &v27 = pair1.vec_end;
+  int &v28 = pair1.vec_cap;
+  int &v29 = pair2.key;
+  void *&v30 = pair2.vec_begin;
+  int &v31 = pair2.vec_end;
+  int &v32 = pair2.vec_cap;
 
   v4 = (uint32_t *)a1[3];
   if ( v4 == nullptr )

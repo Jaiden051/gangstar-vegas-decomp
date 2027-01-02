@@ -809,85 +809,54 @@ int gaia::GaiaRequest::TriggerCallback(gaia::GaiaRequest::Self *self)
 gaia::GaiaRequest::Self * gaia::GaiaRequest::GetLogRequestID(gaia::GaiaRequest::Self *self, int a2)
 {
   char *v2;
-  typedef uint8_t *_g4_t_v4;
-  typedef uint8_t *_g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef char *_g4_t_v7;
-  typedef uint32_t *_g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef char _g4_t_v10;
-  typedef int (**_g4_t_v11)(int);
-  typedef int _g4_t_v12;
-  typedef int (**_g4_t_v13)(int);
-  typedef uint32_t _g4_t_v14[3];
-  typedef int _g4_t_v15;
-  typedef void *_g4_t_v16;
-  typedef unsigned int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef uint8_t _g4_t_v19[4];
-  typedef int _g4_t_v20;
-  typedef uint32_t *_g4_t_v21;
-  typedef uint32_t _g4_t_v22[29];
-  typedef char _g4_t_v23;
-  typedef char _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  enum : size_t {
-    _g4_s0 = 368u,
-    _g4_s1 = (4u + sizeof(_g4_t_v4)) > _g4_s0 ? (4u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v5)) > _g4_s1 ? (8u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v6)) > _g4_s2 ? (28u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v7)) > _g4_s3 ? (28u + sizeof(_g4_t_v7)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v8)) > _g4_s4 ? (44u + sizeof(_g4_t_v8)) : _g4_s4,
-    _g4_s6 = (74u + sizeof(_g4_t_v9)) > _g4_s5 ? (74u + sizeof(_g4_t_v9)) : _g4_s5,
-    _g4_s7 = (80u + sizeof(_g4_t_v10)) > _g4_s6 ? (80u + sizeof(_g4_t_v10)) : _g4_s6,
-    _g4_s8 = (84u + sizeof(_g4_t_v11)) > _g4_s7 ? (84u + sizeof(_g4_t_v11)) : _g4_s7,
-    _g4_s9 = (88u + sizeof(_g4_t_v12)) > _g4_s8 ? (88u + sizeof(_g4_t_v12)) : _g4_s8,
-    _g4_s10 = (92u + sizeof(_g4_t_v13)) > _g4_s9 ? (92u + sizeof(_g4_t_v13)) : _g4_s9,
-    _g4_s11 = (96u + sizeof(_g4_t_v14)) > _g4_s10 ? (96u + sizeof(_g4_t_v14)) : _g4_s10,
-    _g4_s12 = (108u + sizeof(_g4_t_v15)) > _g4_s11 ? (108u + sizeof(_g4_t_v15)) : _g4_s11,
-    _g4_s13 = (112u + sizeof(_g4_t_v16)) > _g4_s12 ? (112u + sizeof(_g4_t_v16)) : _g4_s12,
-    _g4_s14 = (116u + sizeof(_g4_t_v17)) > _g4_s13 ? (116u + sizeof(_g4_t_v17)) : _g4_s13,
-    _g4_s15 = (120u + sizeof(_g4_t_v18)) > _g4_s14 ? (120u + sizeof(_g4_t_v18)) : _g4_s14,
-    _g4_s16 = (124u + sizeof(_g4_t_v19)) > _g4_s15 ? (124u + sizeof(_g4_t_v19)) : _g4_s15,
-    _g4_s17 = (128u + sizeof(_g4_t_v20)) > _g4_s16 ? (128u + sizeof(_g4_t_v20)) : _g4_s16,
-    _g4_s18 = (132u + sizeof(_g4_t_v21)) > _g4_s17 ? (132u + sizeof(_g4_t_v21)) : _g4_s17,
-    _g4_s19 = (136u + sizeof(_g4_t_v22)) > _g4_s18 ? (136u + sizeof(_g4_t_v22)) : _g4_s18,
-    _g4_s20 = (252u + sizeof(_g4_t_v23)) > _g4_s19 ? (252u + sizeof(_g4_t_v23)) : _g4_s19,
-    _g4_s21 = (253u + sizeof(_g4_t_v24)) > _g4_s20 ? (253u + sizeof(_g4_t_v24)) : _g4_s20,
-    _g4_s22 = (256u + sizeof(_g4_t_v25)) > _g4_s21 ? (256u + sizeof(_g4_t_v25)) : _g4_s21,
-    _g4_s23 = (260u + sizeof(_g4_t_v26)) > _g4_s22 ? (260u + sizeof(_g4_t_v26)) : _g4_s22,
-    _g4_s24 = (264u + sizeof(_g4_t_v27)) > _g4_s23 ? (264u + sizeof(_g4_t_v27)) : _g4_s23,
-    _g4_s25 = (268u + sizeof(_g4_t_v28)) > _g4_s24 ? (268u + sizeof(_g4_t_v28)) : _g4_s24
+  struct alignas(4) StdStringStream {
+    int (**v11)(int);
+    int v12;
+    int (**v13)(int);
+    uint32_t v14[3];
+    int v15;
+    void *v16;
+    unsigned int v17;
+    int v18;
+    uint8_t v19[4];
+    int v20;
+    uint32_t *v21;
+    uint32_t v22[29];
+    char v23;
+    char v24;
+    uint8_t pad_170[2];
+    int v25;
+    int v26;
+    int v27;
+    int v28;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s25];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 28u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 44u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 74u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 80u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 84u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 88u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 92u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 96u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 108u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 112u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 116u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 120u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 124u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 128u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 132u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 136u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 252u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 253u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 256u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 260u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 264u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 268u);
+  static_assert(sizeof(StdStringStream) == 188, "StdStringStream layout");
+  uint8_t *v4;
+  uint8_t *v5;
+  int v6;
+  char *v7;
+  alignas(4) uint32_t *v8;
+  alignas(4) int v9_str;
+  alignas(4) int v10;
+  alignas(8) StdStringStream ss;
+  int (**&v11)(int) = ss.v11;
+  int &v12 = ss.v12;
+  int (**&v13)(int) = ss.v13;
+  uint32_t (&v14)[3] = ss.v14;
+  int &v15 = ss.v15;
+  void *&v16 = ss.v16;
+  unsigned int &v17 = ss.v17;
+  int &v18 = ss.v18;
+  uint8_t (&v19)[4] = ss.v19;
+  int &v20 = ss.v20;
+  uint32_t *&v21 = ss.v21;
+  uint32_t (&v22)[29] = ss.v22;
+  char &v23 = ss.v23;
+  char &v24 = ss.v24;
+  int &v25 = ss.v25;
+  int &v26 = ss.v26;
+  int &v27 = ss.v27;
+  int &v28 = ss.v28;
 
   sub_1900810(v22);
   v22[28] = 0;
@@ -903,8 +872,8 @@ gaia::GaiaRequest::Self * gaia::GaiaRequest::GetLogRequestID(gaia::GaiaRequest::
   v12 = 0;
   sub_19119D0((char *)&v11 + (uint32_t)(uintptr_t)(*(v11 - 3)), 0);
   v13 = (int (**)(int))(uintptr_t)(&off_20AAEEC);
-  *(uint32_t *)((char *)&v14[-1] + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
-  sub_19119D0((char *)&v14[-1] + (uint32_t)(uintptr_t)(*(v13 - 3)), 0);
+  *(uint32_t *)((char *)&v13 + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
+  sub_19119D0((char *)&v13 + (uint32_t)(uintptr_t)(*(v13 - 3)), 0);
   v11 = (int (**)(int))(uintptr_t)(&off_20AAF6C);
   *(int (***)(int))((char *)&v11 + (uint32_t)*(&off_20AAF6C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF94);
   v14[1] = 0;
@@ -933,13 +902,13 @@ gaia::GaiaRequest::Self * gaia::GaiaRequest::GetLogRequestID(gaia::GaiaRequest::
     {
       v5 = (uint8_t *)v17;
       v4 = (uint8_t *)(v16);
-      v2 = &v10;
+      v2 = (char *)&v10;
     }
     else
     {
       v5 = (uint8_t *)v15;
       v4 = (uint8_t *)(v16);
-      v2 = (char *)&v9 + 2;
+      v2 = (char *)&v9_str;
     }
     v7 = v2;
     sub_11A9950(v2, v4, v5);
@@ -960,7 +929,7 @@ gaia::GaiaRequest::Self * gaia::GaiaRequest::GetLogRequestID(gaia::GaiaRequest::
   v11 = (int (**)(int))(uintptr_t)(&off_20AAF6C);
   *(int (***)(int))((char *)&v11 + (uint32_t)*(&off_20AAF6C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF94);
   v13 = (int (**)(int))(uintptr_t)(&off_20AAEEC);
-  *(uint32_t *)((char *)&v14[-1] + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
+  *(uint32_t *)((char *)&v13 + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
   v11 = (int (**)(int))(uintptr_t)(&off_20AAF2C);
   *(int (***)(int))((char *)&v11 + (uint32_t)*(&off_20AAF2C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF40);
   v22[0] = (uint32_t)(uintptr_t)(&off_20AA2C0);

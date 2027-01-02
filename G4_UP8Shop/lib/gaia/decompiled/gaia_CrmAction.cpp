@@ -354,22 +354,10 @@ bool gaia::CrmAction::Evaluate(int a1, const char **a2, int a3, const char **a4,
   int v28;
   int v29;
   int v30;
-  typedef int _g4_t_v31;
-  typedef bool _g4_t_v32;
-  typedef void *_g4_t_s1;
-  typedef void *_g4_t_s2[6];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v31)) > _g4_s0 ? (8u + sizeof(_g4_t_v31)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v32)) > _g4_s1 ? (15u + sizeof(_g4_t_v32)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_s1)) > _g4_s2 ? (16u + sizeof(_g4_t_s1)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_s2)) > _g4_s3 ? (20u + sizeof(_g4_t_s2)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 8u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 15u);
-  _g4_t_s1 &s1 = *reinterpret_cast<_g4_t_s1 *>(_g4_sf + 16u);
-  _g4_t_s2 &s2 = *reinterpret_cast<_g4_t_s2 *>(_g4_sf + 20u);
+  int v31;
+  bool v32;
+  alignas(4) void *s1;
+  alignas(4) void *s2[6];
 
   v5 = 0;
   v6 = (Json::Value::Self *)Json::Value::opIndex(a5, a2);

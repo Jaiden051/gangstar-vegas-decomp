@@ -388,19 +388,10 @@ int gaia::Gaia_Janus::GetJanusStatus(gaia::Gaia_Janus::Self *self)
   int ServiceUrl;
   glwebtools::Mutex::Self *v2;
   int Instance;
-  typedef gaia::BaseServiceManager::Self *_g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v5)) > _g4_s0 ? (8u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v6)) > _g4_s1 ? (12u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (27u + sizeof(_g4_t_v7)) > _g4_s2 ? (27u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 8u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 27u);
+  gaia::BaseServiceManager::Self *v5;
+  int v6;
+  uint8_t v7_alloc;
+  alignas(4) uint32_t v7_str;
 
   ServiceUrl = -21;
   gaia::Gaia::GetInstance();
@@ -411,25 +402,25 @@ int gaia::Gaia_Janus::GetJanusStatus(gaia::Gaia_Janus::Self *self)
     ServiceUrl = 0;
     if ( *(uint32_t *)(gaia::Gaia::GetInstance() + 44) == 0 )
     {
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(v7) + 1, (char *)&unk_1B15112, (int)(uintptr_t)(v7));
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v7_str), (char *)&unk_1B15112, (int)(uintptr_t)(&v7_alloc));
       Instance = gaia::Gaia::GetInstance();
-      ServiceUrl = gaia::Gaia::GetServiceUrl(Instance, "auth", (int)(uintptr_t)(v7) + 1, 0, 0, 0);
+      ServiceUrl = gaia::Gaia::GetServiceUrl(Instance, "auth", (int)(uintptr_t)(&v7_str), 0, 0, 0);
       glwebtools::Mutex::Lock(self);
       if ( ServiceUrl != 0
         || (v6 = gaia::Gaia::GetInstance(),
             v5 = (gaia::BaseServiceManager::Self *)opNew(0xC4u),
-            gaia::Janus::Construct(v5, (int)(uintptr_t)(v7) + 1, v6 + 240),
+            gaia::Janus::Construct(v5, (int)(uintptr_t)(&v7_str), v6 + 240),
             *(uint32_t *)(gaia::Gaia::GetInstance() + 44) = (uint32_t)(uintptr_t)(v5),
             *(uint32_t *)(gaia::Gaia::GetInstance() + 44) == 0) )
       {
         ServiceUrl = -1;
         glwebtools::Mutex::Unlock(self);
-        g4_std::string::Destroy((char *)v7 + 1);
+        g4_std::string::Destroy(&v7_str);
       }
       else
       {
         glwebtools::Mutex::Unlock(self);
-        g4_std::string::Destroy((char *)v7 + 1);
+        g4_std::string::Destroy(&v7_str);
       }
     }
     glwebtools::Mutex::Unlock(v2);
@@ -828,37 +819,22 @@ int gaia::Gaia_Janus::GetJanusApprovals(gaia::Gaia_Janus::Self *self, gaia::Gaia
   void *v5;
   Json::Value::Self *v6;
   Json::Value::Self *v7;
-  typedef Json::Value::Self *_g4_t_v9;
-  typedef int _g4_t_JanusApprovals;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef void *_g4_t_v14;
-  typedef Json::Value::Self *_g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17[12];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v9)) > _g4_s0 ? (0u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_JanusApprovals)) > _g4_s1 ? (28u + sizeof(_g4_t_JanusApprovals)) : _g4_s1,
-    _g4_s3 = (36u + sizeof(_g4_t_v11)) > _g4_s2 ? (36u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v12)) > _g4_s3 ? (40u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v13)) > _g4_s4 ? (44u + sizeof(_g4_t_v13)) : _g4_s4,
-    _g4_s6 = (48u + sizeof(_g4_t_v14)) > _g4_s5 ? (48u + sizeof(_g4_t_v14)) : _g4_s5,
-    _g4_s7 = (52u + sizeof(_g4_t_v15)) > _g4_s6 ? (52u + sizeof(_g4_t_v15)) : _g4_s6,
-    _g4_s8 = (56u + sizeof(_g4_t_v16)) > _g4_s7 ? (56u + sizeof(_g4_t_v16)) : _g4_s7,
-    _g4_s9 = (60u + sizeof(_g4_t_v17)) > _g4_s8 ? (60u + sizeof(_g4_t_v17)) : _g4_s8
+  struct alignas(4) StdVectorBuf {
+    void *v14;
+    Json::Value::Self *v15;
+    int v16;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 0u);
-  _g4_t_JanusApprovals &JanusApprovals = *reinterpret_cast<_g4_t_JanusApprovals *>(_g4_sf + 28u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 36u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 40u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 44u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 48u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 52u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 56u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 60u);
+  static_assert(sizeof(StdVectorBuf) == 12, "StdVectorBuf layout");
+  Json::Value::Self *v9;
+  int JanusApprovals;
+  alignas(4) int v11;
+  alignas(4) int v12;
+  alignas(4) int v13;
+  StdVectorBuf vec;
+  void *&v14 = vec.v14;
+  Json::Value::Self *&v15 = vec.v15;
+  int &v16 = vec.v16;
+  alignas(8) int v17[12];
 
   gaia::Gaia::GetInstance();
   if ( (uint8_t)gaia::Gaia::IsInitialized() != 0 )
