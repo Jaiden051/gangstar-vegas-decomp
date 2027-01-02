@@ -2,14 +2,29 @@
 #include "Core/Utils/DecompTypes.h"
 #include "grapher_ActorVariable.h"
 
-extern "C" void g4r_13cd3d0(void);
-
-// recovered bodies (sources/Recovered)
-extern "C" void g4r_13cd540(void);
-extern "C" void g4r_13cd810(void);
-extern "C" void g4r_13cdc40(void);
-
 namespace {
+
+constexpr uint32_t kStringBackedVarTypeMask =
+    (1u << grapher::ActorVariable::VAR_STRING) |
+    (1u << grapher::ActorVariable::VAR_STRINGLIST) |
+    (1u << grapher::ActorVariable::VAR_UNDEFINE) |
+    (1u << grapher::ActorVariable::VAR_CONSTANT) |
+    (1u << grapher::ActorVariable::VAR_IRANDOM); // 0x1C30
+
+grapher::ActorVariable::DebugInfos *AllocateEmptyVarDebugInfos(int sourceLine)
+{
+  auto *debugInfos = reinterpret_cast<grapher::ActorVariable::DebugInfos *>(
+      gll_operator_new(sizeof(grapher::ActorVariable::DebugInfos),
+                       "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorVariable.cpp",
+                       sourceLine));
+  char *emptyRep = reinterpret_cast<char *>(&dword_213B814);
+  debugInfos->m_name.data = emptyRep;
+  debugInfos->m_aliasName.data = emptyRep;
+  debugInfos->m_typeName.data = emptyRep;
+  debugInfos->m_graphName.data = emptyRep;
+  debugInfos->m_actorName.data = emptyRep;
+  return debugInfos;
+}
 
 void DestroyDebugConstants(void *p)
 {
@@ -27,16 +42,67 @@ grapher::DebugConstants *GetDebugConstantsInstance()
   return reinterpret_cast<grapher::DebugConstants *>(&unk_20D6760);
 }
 
+void ReadStreamString(int stream, G4CowStringSlot &outStr)
+{
+  outStr.data = reinterpret_cast<char *>(&dword_213B814);
+  size_t length = 0;
+  G4_VCALL<void>(stream, 12, &length, 4);
+  sub_1939D80(static_cast<int>(reinterpret_cast<uintptr_t>(&outStr)), length, 0);
+
+  uint32_t currentLen = *(reinterpret_cast<uint32_t *>(outStr.data) - 3);
+  if ( currentLen != 0 )
+  {
+    if ( *(reinterpret_cast<int32_t *>(outStr.data) - 1) >= 0 )
+    {
+      sub_19397C0(&outStr);
+      currentLen = *(reinterpret_cast<uint32_t *>(outStr.data) - 3);
+    }
+    G4_VCALL<void>(stream, 12, outStr.data, static_cast<int>(currentLen));
+  }
+}
+
+void WriteStreamString(int stream, grapher::Holder *holder)
+{
+  G4CowStringSlot text;
+  text.data = reinterpret_cast<char *>(&dword_213B814);
+  if ( holder != nullptr )
+    G4_VCALL<void>(holder, 32, &text);
+
+  uint32_t length = *(reinterpret_cast<uint32_t *>(text.data) - 3);
+  sub_192C9E0(stream, &length, 4);
+  sub_192C9E0(stream, text.data, length);
+  g4_std::string::Destroy(&text);
+}
+
+void FormatHolderOrDefault(G4StdStringSret &out, grapher::Holder *holder, const char *defaultText)
+{
+  G4CowStringSlot fallback;
+  g4_std::string::construct_from_cstr(&fallback, defaultText);
+  if ( holder != nullptr )
+  {
+    G4CowStringSlot converted;
+    converted.data = reinterpret_cast<char *>(&dword_213B814);
+    G4_VCALL<void>(holder, 32, &converted);
+    g4_std::string::construct_copy(&out, &converted);
+    g4_std::string::Destroy(&converted);
+  }
+  else
+  {
+    g4_std::string::construct_copy(&out, &fallback);
+  }
+  g4_std::string::Destroy(&fallback);
+}
+
 } // namespace
 
 // ----------------------------------------------------------------------------
 // Function: grapher::ActorVariable::SetNewFileId
 // Binary VA: 0x13cd1b0
 // ----------------------------------------------------------------------------
-int grapher::ActorVariable::SetNewFileId()
+int grapher::ActorVariable::SetNewFileId(int fileId)
 {
-  grapher::g_variableUniqueId = (uint32_t)(uintptr_t)(this) << 20;
-  return (uint32_t)(uintptr_t)(this) << 20;
+  grapher::g_variableUniqueId = static_cast<uint32_t>(fileId) << 20;
+  return static_cast<int>(grapher::g_variableUniqueId);
 }
 
 // ----------------------------------------------------------------------------
@@ -45,34 +111,30 @@ int grapher::ActorVariable::SetNewFileId()
 // ----------------------------------------------------------------------------
 grapher::ActorVariable & grapher::ActorVariable::operator=(const ActorVariable &other)
 {
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-
   if ( this != &other )
   {
     m_uniqueId = other.m_uniqueId;
-    v2 = (int)(uintptr_t)(other.m_value.m_holder);
-    v3 = 0;
-    if ( v2 != 0 )
-      v3 = G4_VCALL<int>(v2, 48);
-    v4 = (int)(uintptr_t)(m_value.m_holder);
-    m_value.m_holder = reinterpret_cast<Holder *>(static_cast<uintptr_t>(v3));
-    if ( v4 != 0 )
-      G4_VCALL<void>(v4, 44);
-    v5 = (int)(uintptr_t)(m_debugInfos);
+
+    Holder *clonedHolder = nullptr;
+    if ( other.m_value.m_holder != nullptr )
+      clonedHolder = reinterpret_cast<Holder *>(
+          static_cast<uintptr_t>(G4_VCALL<int>(other.m_value.m_holder, 48)));
+
+    Holder *oldHolder = m_value.m_holder;
+    m_value.m_holder = clonedHolder;
+    if ( oldHolder != nullptr )
+      G4_VCALL<void>(oldHolder, 44);
+
     m_type = other.m_type;
-    if ( v5 != 0 )
+    if ( m_debugInfos != nullptr )
     {
-      v6 = (int)(uintptr_t)(other.m_debugInfos);
-      g4_std::string::assign_str(v5, v6);
-      g4_std::string::assign_str(v5 + 4, v6 + 4);
-      g4_std::string::assign_str(v5 + 8, v6 + 8);
-      g4_std::string::assign_str(v5 + 12, v6 + 12);
-      g4_std::string::assign_str(v5 + 16, v6 + 16);
-      *(uint8_t *)(v5 + 20) = *(uint8_t *)(v6 + 20);
+      const DebugInfos *src = other.m_debugInfos;
+      g4_std::string::assign_str(&m_debugInfos->m_name, &src->m_name);
+      g4_std::string::assign_str(&m_debugInfos->m_aliasName, &src->m_aliasName);
+      g4_std::string::assign_str(&m_debugInfos->m_typeName, &src->m_typeName);
+      g4_std::string::assign_str(&m_debugInfos->m_graphName, &src->m_graphName);
+      g4_std::string::assign_str(&m_debugInfos->m_actorName, &src->m_actorName);
+      m_debugInfos->m_dirty = src->m_dirty;
     }
   }
   return *this;
@@ -88,19 +150,9 @@ grapher::ActorVariable::ActorVariable(const ActorVariable &other)
   , m_type(VAR_INVALID)
   , m_debugInfos(nullptr)
 {
-  uint32_t *v4;
-
   ActorManager *mgr = ActorManager::GetInstance();
   if ( (mgr->m_grapherMode & 0x20u) != 0 )
-  {
-    v4 = (uint32_t *)gll_operator_new(0x18u, "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorVariable.cpp", 81);
-    *v4 = (uint32_t)(uintptr_t)(&dword_213B814);
-    v4[1] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v4[2] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v4[3] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v4[4] = (uint32_t)(uintptr_t)(&dword_213B814);
-    m_debugInfos = reinterpret_cast<DebugInfos *>(v4);
-  }
+    m_debugInfos = AllocateEmptyVarDebugInfos(81);
   *this = other;
 }
 
@@ -109,8 +161,21 @@ grapher::ActorVariable::ActorVariable(const ActorVariable &other)
 // Binary VA: 0x13cd3d0
 // ----------------------------------------------------------------------------
 grapher::ActorVariable::ActorVariable()
+  : m_uniqueId(0)
+  , m_value()
+  , m_type(VAR_INVALID)
+  , m_debugInfos(nullptr)
 {
-  reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_13cd3d0)((uint32_t)(uintptr_t)this);
+  ActorManager *mgr = ActorManager::GetInstance();
+  if ( (mgr->m_grapherMode & 0x20u) != 0 )
+    m_debugInfos = AllocateEmptyVarDebugInfos(181);
+  if ( (mgr->m_grapherMode & 5u) != 5u )
+  {
+    m_type = VAR_INVALID;
+    m_uniqueId = static_cast<uint32_t>(grapher::NewVariableUniqueId());
+  }
+  if ( m_debugInfos != nullptr )
+    m_debugInfos->m_dirty = true;
 }
 
 // ----------------------------------------------------------------------------
@@ -119,9 +184,17 @@ grapher::ActorVariable::ActorVariable()
 // ----------------------------------------------------------------------------
 grapher::ActorVariable::~ActorVariable()
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_13cd540)((uint32_t)(uintptr_t)this);
-  // Prevent double-free when automatic ~Any() runs at the end of ~ActorVariable().
-  m_value.m_holder = nullptr;
+  ActorContext::UnRegisterAVar(this);
+  if ( m_debugInfos != nullptr )
+  {
+    g4_std::string::Destroy(&m_debugInfos->m_actorName);
+    g4_std::string::Destroy(&m_debugInfos->m_graphName);
+    g4_std::string::Destroy(&m_debugInfos->m_typeName);
+    g4_std::string::Destroy(&m_debugInfos->m_aliasName);
+    g4_std::string::Destroy(&m_debugInfos->m_name);
+    opDelete(m_debugInfos);
+  }
+  // m_value.~Any() automatically destroys m_value.m_holder (vtable +44).
 }
 
 // ----------------------------------------------------------------------------
@@ -130,12 +203,9 @@ grapher::ActorVariable::~ActorVariable()
 // ----------------------------------------------------------------------------
 int grapher::ActorVariable::UpdateDisplay()
 {
-  int result;
-
-  result = (int)(uintptr_t)(m_debugInfos);
-  if ( result != 0 && *(uint8_t *)(result + 20) == 0 )
-    *(uint8_t *)(result + 20) = 1;
-  return result;
+  if ( m_debugInfos != nullptr && !m_debugInfos->m_dirty )
+    m_debugInfos->m_dirty = true;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(m_debugInfos));
 }
 
 // ----------------------------------------------------------------------------
@@ -144,22 +214,12 @@ int grapher::ActorVariable::UpdateDisplay()
 // ----------------------------------------------------------------------------
 int * grapher::ActorVariable::ConvertType(VARIABLE_TYPE type)
 {
-  int v2;
-
-  if ( (int)grapher::variableTypeTable[0] == static_cast<int>(type) )
+  for ( int idx = 0; idx < 14; ++idx )
   {
-    v2 = 0;
+    if ( static_cast<int>(grapher::variableTypeTable[2 * idx]) == static_cast<int>(type) )
+      return reinterpret_cast<int *>(&grapher::variableTypeTable[2 * idx + 1]);
   }
-  else
-  {
-    v2 = 1;
-    while ( (int)grapher::variableTypeTable[2 * v2] != static_cast<int>(type) )
-    {
-      if ( ++v2 == 14 )
-        return (int *)(&dword_2119730);
-    }
-  }
-  return (int *)(&grapher::variableTypeTable[2 * v2 + 1]);
+  return reinterpret_cast<int *>(&dword_2119730);
 }
 
 // ----------------------------------------------------------------------------
@@ -168,34 +228,33 @@ int * grapher::ActorVariable::ConvertType(VARIABLE_TYPE type)
 // ----------------------------------------------------------------------------
 int grapher::ActorVariable::Init(const void *name, VARIABLE_TYPE type, uint32_t *anyHolder)
 {
-  int *v4;
-  int v5;
-  int v6;
-  int result;
-
   ActorManager *mgr = ActorManager::GetInstance();
   if ( (mgr->m_grapherMode & 5u) != 5u )
   {
     if ( m_debugInfos != nullptr )
     {
-      v4 = ConvertType(type);
-      g4_std::string::assign_str((int)(uintptr_t)(m_debugInfos) + 8, v4);
-      g4_std::string::assign_str((int)(uintptr_t)(m_debugInfos), name);
+      int *typeNameSlot = ConvertType(type);
+      g4_std::string::assign_str(&m_debugInfos->m_typeName, typeNameSlot);
+      g4_std::string::assign_str(&m_debugInfos->m_name, name);
     }
     m_type = type;
-    v5 = 0;
+
+    Holder *clonedHolder = nullptr;
     if ( *anyHolder != 0 )
-      v5 = G4_VCALL<int>(*anyHolder, 48);
-    v6 = (int)(uintptr_t)(m_value.m_holder);
-    m_value.m_holder = reinterpret_cast<Holder *>(static_cast<uintptr_t>(v5));
-    if ( v6 != 0 )
-      G4_VCALL<void>(v6, 44);
+      clonedHolder = reinterpret_cast<Holder *>(
+          static_cast<uintptr_t>(G4_VCALL<int>(*anyHolder, 48)));
+
+    Holder *oldHolder = m_value.m_holder;
+    m_value.m_holder = clonedHolder;
+    if ( oldHolder != nullptr )
+      G4_VCALL<void>(oldHolder, 44);
+
     m_uniqueId = static_cast<uint32_t>(grapher::NewVariableUniqueId());
   }
-  result = (int)(uintptr_t)(m_debugInfos);
-  if ( result != 0 )
-    *(uint8_t *)(result + 20) = 1;
-  return result;
+
+  if ( m_debugInfos != nullptr )
+    m_debugInfos->m_dirty = true;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(m_debugInfos));
 }
 
 // ----------------------------------------------------------------------------
@@ -203,8 +262,23 @@ int grapher::ActorVariable::Init(const void *name, VARIABLE_TYPE type, uint32_t 
 // Binary VA: 0x13cd810
 // ----------------------------------------------------------------------------
 grapher::ActorVariable::ActorVariable(const void *name, VARIABLE_TYPE type, const void *anyVal)
+  : m_uniqueId(0)
+  , m_value()
+  , m_type(VAR_INVALID)
+  , m_debugInfos(nullptr)
 {
-  g4_recovered_call<int, 4>(&g4r_13cd810, this, name, static_cast<int>(type), anyVal);
+  ActorManager *mgr = ActorManager::GetInstance();
+  if ( (mgr->m_grapherMode & 0x20u) != 0 )
+    m_debugInfos = AllocateEmptyVarDebugInfos(148);
+
+  const uint32_t srcHolder = *reinterpret_cast<const uint32_t *>(anyVal);
+  uint32_t clonedHolder = 0;
+  if ( srcHolder != 0 )
+    clonedHolder = static_cast<uint32_t>(G4_VCALL<int>(srcHolder, 48));
+
+  Init(name, type, &clonedHolder);
+  if ( clonedHolder != 0 )
+    G4_VCALL<void>(clonedHolder, 44);
 }
 
 // ----------------------------------------------------------------------------
@@ -217,30 +291,20 @@ grapher::ActorVariable::ActorVariable(const void *name, VARIABLE_TYPE type, doub
   , m_type(VAR_INVALID)
   , m_debugInfos(nullptr)
 {
-  grapher::HolderT<double> *v5;
-  uint32_t *v7;
-  double v8[2];
-  grapher::HolderT<double> *v9;
-
-  v8[0] = val;
+  double valCopy = val;
   ActorManager *mgr = ActorManager::GetInstance();
   if ( (mgr->m_grapherMode & 0x20u) != 0 )
-  {
-    v7 = (uint32_t *)gll_operator_new(0x18u, "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorVariable.cpp", 140);
-    *v7 = (uint32_t)(uintptr_t)(&dword_213B814);
-    v7[1] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v7[2] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v7[3] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v7[4] = (uint32_t)(uintptr_t)(&dword_213B814);
-    m_debugInfos = reinterpret_cast<DebugInfos *>(v7);
-  }
-  v5 = (grapher::HolderT<double> *)gll_operator_new(0xCu, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
-  *(uint32_t *)v5 = (uint32_t)(uintptr_t)(&off_205C488);
-  grapher::HolderT_double_id_90764b::From(v5, v8);
-  v9 = v5;
-  Init(name, type, reinterpret_cast<uint32_t *>(&v9));
-  if ( v9 != nullptr )
-    G4_VCALL<void>(v9, 44);
+    m_debugInfos = AllocateEmptyVarDebugInfos(140);
+
+  auto *holder = reinterpret_cast<grapher::HolderT<double> *>(
+      gll_operator_new(0xCu, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102));
+  *reinterpret_cast<uint32_t *>(holder) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205C488));
+  grapher::HolderT_double_id_90764b::From(holder, &valCopy);
+
+  uint32_t tempHolder = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(holder));
+  Init(name, type, &tempHolder);
+  if ( tempHolder != 0 )
+    G4_VCALL<void>(tempHolder, 44);
 }
 
 // ----------------------------------------------------------------------------
@@ -253,28 +317,19 @@ grapher::ActorVariable::ActorVariable(const void *name, VARIABLE_TYPE type, floa
   , m_type(VAR_INVALID)
   , m_debugInfos(nullptr)
 {
-  grapher::HolderT<float> *v5;
-  uint32_t *v7;
-  uint32_t v8[4];
-
   ActorManager *mgr = ActorManager::GetInstance();
   if ( (mgr->m_grapherMode & 0x20u) != 0 )
-  {
-    v7 = (uint32_t *)gll_operator_new(0x18u, "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorVariable.cpp", 132);
-    *v7 = (uint32_t)(uintptr_t)(&dword_213B814);
-    v7[1] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v7[2] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v7[3] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v7[4] = (uint32_t)(uintptr_t)(&dword_213B814);
-    m_debugInfos = reinterpret_cast<DebugInfos *>(v7);
-  }
-  v5 = (grapher::HolderT<float> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
-  *(uint32_t *)v5 = (uint32_t)(uintptr_t)(&off_205C4C8);
-  grapher::HolderT_float_id_458ea9::From(v5, &val);
-  v8[0] = (uint32_t)(uintptr_t)(v5);
-  Init(name, type, v8);
-  if ( v8[0] != 0 )
-    G4_VCALL<void>(v8[0], 44);
+    m_debugInfos = AllocateEmptyVarDebugInfos(132);
+
+  auto *holder = reinterpret_cast<grapher::HolderT<float> *>(
+      gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102));
+  *reinterpret_cast<uint32_t *>(holder) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205C4C8));
+  grapher::HolderT_float_id_458ea9::From(holder, &val);
+
+  uint32_t tempHolder = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(holder));
+  Init(name, type, &tempHolder);
+  if ( tempHolder != 0 )
+    G4_VCALL<void>(tempHolder, 44);
 }
 
 // ----------------------------------------------------------------------------
@@ -282,8 +337,49 @@ grapher::ActorVariable::ActorVariable(const void *name, VARIABLE_TYPE type, floa
 // Binary VA: 0x13cdc40
 // ----------------------------------------------------------------------------
 grapher::ActorVariable::ActorVariable(const void *name, VARIABLE_TYPE type, int val)
+  : m_uniqueId(0)
+  , m_value()
+  , m_type(VAR_INVALID)
+  , m_debugInfos(nullptr)
 {
-  g4_recovered_call<int, 4>(&g4r_13cdc40, this, name, static_cast<int>(type), val);
+  ActorManager *mgr = ActorManager::GetInstance();
+  if ( (mgr->m_grapherMode & 0x20u) != 0 )
+    m_debugInfos = AllocateEmptyVarDebugInfos(104);
+
+  if ( (mgr->m_grapherMode & 5u) != 5u )
+  {
+    const uint32_t typeIdx = static_cast<uint32_t>(type);
+    if ( typeIdx <= static_cast<uint32_t>(VAR_IRANDOM)
+      && ((1u << typeIdx) & kStringBackedVarTypeMask) != 0 )
+    {
+      G4CowStringSlot emptyStr;
+      g4_std::string::construct_from_cstr(&emptyStr, "");
+
+      auto *holder = reinterpret_cast<uint32_t *>(
+          gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104));
+      holder[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205C408));
+      holder[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&dword_213B814));
+      grapher::HolderT_string_e830be::From(holder, &emptyStr);
+
+      uint32_t tempHolder = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(holder));
+      Init(name, type, &tempHolder);
+      if ( tempHolder != 0 )
+        G4_VCALL<void>(tempHolder, 44);
+      g4_std::string::Destroy(&emptyStr);
+    }
+    else
+    {
+      auto *holder = reinterpret_cast<grapher::HolderT<int> *>(
+          gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102));
+      *reinterpret_cast<uint32_t *>(holder) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205C508));
+      grapher::HolderT_int_id_fe4c74::From(holder, &val);
+
+      uint32_t tempHolder = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(holder));
+      Init(name, type, &tempHolder);
+      if ( tempHolder != 0 )
+        G4_VCALL<void>(tempHolder, 44);
+    }
+  }
 }
 
 // ----------------------------------------------------------------------------
@@ -292,46 +388,26 @@ grapher::ActorVariable::ActorVariable(const void *name, VARIABLE_TYPE type, int 
 // ----------------------------------------------------------------------------
 int grapher::ActorVariable::ConvertType(const void *typeName)
 {
-  int v2;
-  char *s2;
-  size_t n;
-  const void *s1;
-  int v6;
-  int result;
-  union { char *v8; int v9; };
-  void *v10[8];
+  G4CowStringSlot lowerName;
+  g4_std::string::construct_copy(&lowerName, typeName);
+  GLFUtils::ToLowerCase(&lowerName, 0, -1);
 
-  g4_std::string::construct_copy(v10, typeName);
-  v2 = 0;
-  GLFUtils::ToLowerCase(v10, 0, -1);
-  s2 = (char *)v10[0];
-  n = *((uint32_t *)v10[0] - 3);
-  do
+  const char *queryData = lowerName.data;
+  const size_t queryLen = *(reinterpret_cast<const uint32_t *>(queryData) - 3);
+  int matchedType = VAR_INVALID;
+  for ( int idx = 0; idx < 14; ++idx )
   {
-    s1 = (const void *)grapher::variableTypeTable[2 * v2 + 1];
-    if ( n == *((uint32_t *)s1 - 3) )
+    const void *entryData = reinterpret_cast<const void *>(grapher::variableTypeTable[2 * idx + 1]);
+    const size_t entryLen = *(reinterpret_cast<const uint32_t *>(entryData) - 3);
+    if ( queryLen == entryLen && std::memcmp(entryData, queryData, queryLen) == 0 )
     {
-      v8 = s2;
-      v6 = memcmp(s1, s2, n);
-      s2 = v8;
-      if ( v6 == 0 )
-      {
-        result = grapher::variableTypeTable[2 * v2];
-        goto LABEL_6;
-      }
+      matchedType = static_cast<int>(grapher::variableTypeTable[2 * idx]);
+      break;
     }
-    ++v2;
   }
-  while ( v2 != 14 );
-  result = -1;
-LABEL_6:
-  if ( s2 - 12 != (char *)dword_213B808 && __sync_fetch_and_add((volatile int32_t *)s2 - 1, 0xFFFFFFFF) <= 0 )
-  {
-    v9 = result;
-    g4_std::string::Rep::M_destroy(s2 - 12);
-    return v9;
-  }
-  return result;
+
+  g4_std::string::Destroy(&lowerName);
+  return matchedType;
 }
 
 // ----------------------------------------------------------------------------
@@ -341,99 +417,79 @@ LABEL_6:
 char * grapher::ActorVariable::FromString(const char **str)
 {
   char *result = nullptr;
-  uint32_t *v5;
-  grapher::HolderT<double> *v6;
-  grapher::HolderT<bool> *v7;
-  bool *v8;
-  int v9;
-  grapher::HolderT<int> *v10;
-  float v11; // xmm0_4
-  grapher::HolderT<float> *v12;
-  bool v13;
-  bool v14;
-  int v15;
-  float v16;
-  double v17;
+  Holder *newHolder = nullptr;
 
   switch ( m_type )
   {
     case VAR_BOOL:
+    {
       GLFUtils::ToLowerCase(str, 0, -1);
-      if ( g4_std::string::compare((int)(uintptr_t)(str), "true") != 0 && g4_std::string::compare((int)(uintptr_t)(str), "1") != 0 )
-      {
-        v13 = false;
-        v7 = (grapher::HolderT<bool> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
-        *(uint32_t *)v7 = (uint32_t)(uintptr_t)(&off_205C448);
-        v8 = &v13;
-      }
-      else
-      {
-        v14 = true;
-        v7 = (grapher::HolderT<bool> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
-        *(uint32_t *)v7 = (uint32_t)(uintptr_t)(&off_205C448);
-        v8 = &v14;
-      }
-      result = (char *)grapher::HolderT_bool_id_87484c::From(v7, v8);
-      v9 = (int)(uintptr_t)(m_value.m_holder);
-      m_value.m_holder = reinterpret_cast<Holder *>(v7);
-      if ( v9 != 0 )
-        result = (char *)G4_VCALL<int>(v9, 44);
+      bool parsedBool =
+          g4_std::string::compare(static_cast<int>(reinterpret_cast<uintptr_t>(str)), "true") == 0
+          || g4_std::string::compare(static_cast<int>(reinterpret_cast<uintptr_t>(str)), "1") == 0;
+      auto *holder = reinterpret_cast<grapher::HolderT<bool> *>(
+          gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102));
+      *reinterpret_cast<uint32_t *>(holder) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205C448));
+      result = reinterpret_cast<char *>(grapher::HolderT_bool_id_87484c::From(holder, &parsedBool));
+      newHolder = reinterpret_cast<Holder *>(holder);
       break;
+    }
     case VAR_INT:
-      v15 = atoi(*str);
-      v10 = (grapher::HolderT<int> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
-      *(uint32_t *)v10 = (uint32_t)(uintptr_t)(&off_205C508);
-      grapher::HolderT_int_id_fe4c74::From(v10, &v15);
-      result = reinterpret_cast<char *>(m_value.m_holder);
-      m_value.m_holder = reinterpret_cast<Holder *>(v10);
-      if ( result != nullptr )
-        goto LABEL_4;
+    {
+      int parsedInt = std::atoi(*str);
+      auto *holder = reinterpret_cast<grapher::HolderT<int> *>(
+          gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102));
+      *reinterpret_cast<uint32_t *>(holder) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205C508));
+      grapher::HolderT_int_id_fe4c74::From(holder, &parsedInt);
+      newHolder = reinterpret_cast<Holder *>(holder);
       break;
+    }
     case VAR_FLOAT:
-      v11 = strtod(*str, nullptr);
-      v16 = v11;
-      v12 = (grapher::HolderT<float> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
-      *(uint32_t *)v12 = (uint32_t)(uintptr_t)(&off_205C4C8);
-      grapher::HolderT_float_id_458ea9::From(v12, &v16);
-      result = reinterpret_cast<char *>(m_value.m_holder);
-      m_value.m_holder = reinterpret_cast<Holder *>(v12);
-      if ( result != nullptr )
-        goto LABEL_4;
+    {
+      float parsedFloat = static_cast<float>(std::strtod(*str, nullptr));
+      auto *holder = reinterpret_cast<grapher::HolderT<float> *>(
+          gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102));
+      *reinterpret_cast<uint32_t *>(holder) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205C4C8));
+      grapher::HolderT_float_id_458ea9::From(holder, &parsedFloat);
+      newHolder = reinterpret_cast<Holder *>(holder);
       break;
+    }
     case VAR_DOUBLE:
-      v17 = strtod(*str, nullptr);
-      v6 = (grapher::HolderT<double> *)gll_operator_new(0xCu, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
-      *(uint32_t *)v6 = (uint32_t)(uintptr_t)(&off_205C488);
-      grapher::HolderT_double_id_90764b::From(v6, &v17);
-      result = reinterpret_cast<char *>(m_value.m_holder);
-      m_value.m_holder = reinterpret_cast<Holder *>(v6);
-      if ( result != nullptr )
-        goto LABEL_4;
+    {
+      double parsedDouble = std::strtod(*str, nullptr);
+      auto *holder = reinterpret_cast<grapher::HolderT<double> *>(
+          gll_operator_new(0xCu, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102));
+      *reinterpret_cast<uint32_t *>(holder) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205C488));
+      grapher::HolderT_double_id_90764b::From(holder, &parsedDouble);
+      newHolder = reinterpret_cast<Holder *>(holder);
       break;
+    }
     case VAR_STRING:
     case VAR_GAMEOBJECT:
     case VAR_UNDEFINE:
     case VAR_CONSTANT:
     case VAR_IRANDOM:
-      v5 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
-      *v5 = (uint32_t)(uintptr_t)(&off_205C408);
-      v5[1] = (uint32_t)(uintptr_t)(&dword_213B814);
-      grapher::HolderT_string_e830be::From(v5, str);
-      result = reinterpret_cast<char *>(m_value.m_holder);
-      m_value.m_holder = reinterpret_cast<Holder *>(v5);
-      if ( result != nullptr )
-LABEL_4:
-        result = (char *)G4_VCALL<int>(result, 44);
+    {
+      auto *holder = reinterpret_cast<uint32_t *>(
+          gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104));
+      holder[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205C408));
+      holder[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&dword_213B814));
+      grapher::HolderT_string_e830be::From(holder, str);
+      newHolder = reinterpret_cast<Holder *>(holder);
       break;
+    }
     case VAR_STRINGLIST:
     case VAR_VECTOR2D:
     case VAR_VECTOR3D:
     case VAR_COLOR:
-      return result;
     default:
-      result = nullptr;
-      break;
+      return nullptr;
   }
+
+  Holder *oldHolder = m_value.m_holder;
+  m_value.m_holder = newHolder;
+  if ( oldHolder != nullptr )
+    return reinterpret_cast<char *>(static_cast<uintptr_t>(G4_VCALL<int>(oldHolder, 44)));
   return result;
 }
 
@@ -443,84 +499,65 @@ LABEL_4:
 // ----------------------------------------------------------------------------
 int grapher::ActorVariable::ParseAttributes(int xmlNode)
 {
-  int result;
-  size_t v2;
-  char *v3;
-  int v4;
-  int v5;
-  int *v6;
-  size_t v7;
-  char *v8;
-  void *v10;
-  char *s;
-  char *v12;
-  uint32_t v13[1];
-  char alloc_type;
-  char alloc_val;
-  int v15;
-  int v16;
-  int v17;
-  int v18[1];
-
   ActorManager *mgr = ActorManager::GetInstance();
-  result = static_cast<int>(mgr->m_grapherMode & 5u);
-  if ( result != 5 )
+  int result = static_cast<int>(mgr->m_grapherMode & 5u);
+  if ( result == 5 )
+    return result;
+
+  int attr = 0;
+  uint32_t tmpAttr[1];
+  sub_B7C550(&attr);
+
+  if ( m_debugInfos != nullptr )
   {
-    sub_B7C550(&v15);
-    if ( m_debugInfos != nullptr )
+    pugi::xml_node::attribute(tmpAttr, static_cast<int>(reinterpret_cast<uintptr_t>(&xmlNode)), (glf::Self *)"name");
+    attr = static_cast<int>(tmpAttr[0]);
+    if ( pugi::xml_attribute::as_int(&attr) != -1 )
     {
-      pugi::xml_node::attribute(v13, (int)(uintptr_t)&xmlNode, (glf::Self *)"name");
-      v15 = v13[0];
-      if ( pugi::xml_attribute::as_int(&v15) != -1 )
-      {
-        s = (char *)pugi::xml_attribute::value((int)(uintptr_t)(&v15));
-        v2 = strlen(s);
-        g4_std_compat::string_assign((int)(uintptr_t)(m_debugInfos), s, v2);
-      }
-      pugi::xml_node::attribute(v13, (int)(uintptr_t)&xmlNode, (glf::Self *)"type");
-      v15 = v13[0];
-      if ( pugi::xml_attribute::as_int(&v15) != -1 )
-      {
-        v3 = (char *)pugi::xml_attribute::value((int)(uintptr_t)(&v15));
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), v3, (int)(uintptr_t)(&alloc_type));
-        v4 = ConvertType(static_cast<const void *>(&v16));
-        v5 = v16;
-        m_type = static_cast<VARIABLE_TYPE>(v4);
-        if ( (uint32_t *)(v5 - 12) != dword_213B808 )
-        {
-          if ( __sync_fetch_and_add((volatile int32_t *)(v5 - 4), 0xFFFFFFFF) <= 0 )
-            g4_std::string::Rep::M_destroy((void *)(v5 - 12));
-          v4 = static_cast<int>(m_type);
-        }
-        v6 = ConvertType(static_cast<VARIABLE_TYPE>(v4));
-        g4_std::string::assign_str((int)(uintptr_t)(m_debugInfos) + 8, v6);
-      }
-      pugi::xml_node::attribute(v13, (int)(uintptr_t)&xmlNode, (glf::Self *)"aliasof");
-      v15 = v13[0];
-      if ( pugi::xml_attribute::as_int(&v15) != -1 )
-      {
-        v12 = (char *)pugi::xml_attribute::value((int)(uintptr_t)(&v15));
-        v7 = strlen(v12);
-        g4_std_compat::string_assign((int)(uintptr_t)(m_debugInfos) + 4, v12, v7);
-      }
+      const char *nameStr = reinterpret_cast<const char *>(
+          pugi::xml_attribute::value(static_cast<int>(reinterpret_cast<uintptr_t>(&attr))));
+      g4_std_compat::string_assign(&m_debugInfos->m_name, nameStr, std::strlen(nameStr));
     }
-    pugi::xml_node::attribute(v13, (int)(uintptr_t)&xmlNode, (glf::Self *)"value");
-    v15 = v13[0];
-    result = pugi::xml_attribute::as_int(&v15);
-    if ( result != -1 )
+
+    pugi::xml_node::attribute(tmpAttr, static_cast<int>(reinterpret_cast<uintptr_t>(&xmlNode)), (glf::Self *)"type");
+    attr = static_cast<int>(tmpAttr[0]);
+    if ( pugi::xml_attribute::as_int(&attr) != -1 )
     {
-      pugi::xml_node::attribute(&v17, (int)(uintptr_t)&xmlNode, (glf::Self *)"value");
-      v8 = (char *)pugi::xml_attribute::value((int)(uintptr_t)(&v17));
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(v18), v8, (int)(uintptr_t)(&alloc_val));
-      FromString(reinterpret_cast<const char **>(v18));
-      result = v18[0];
-      v10 = (void *)(v18[0] - 12);
-      if ( (uint32_t *)(v18[0] - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v18[0] - 4), 0xFFFFFFFF) <= 0 )
-      {
-        return ((g4_std::string::Rep::M_destroy(v10)), (int)0);
-      }
+      const char *typeStr = reinterpret_cast<const char *>(
+          pugi::xml_attribute::value(static_cast<int>(reinterpret_cast<uintptr_t>(&attr))));
+      G4CowStringSlot typeNameSlot;
+      g4_std::string::construct_from_cstr(&typeNameSlot, typeStr);
+      m_type = static_cast<VARIABLE_TYPE>(ConvertType(&typeNameSlot));
+      g4_std::string::Destroy(&typeNameSlot);
+
+      int *canonicalTypeName = ConvertType(m_type);
+      g4_std::string::assign_str(&m_debugInfos->m_typeName, canonicalTypeName);
     }
+
+    pugi::xml_node::attribute(tmpAttr, static_cast<int>(reinterpret_cast<uintptr_t>(&xmlNode)), (glf::Self *)"aliasof");
+    attr = static_cast<int>(tmpAttr[0]);
+    if ( pugi::xml_attribute::as_int(&attr) != -1 )
+    {
+      const char *aliasStr = reinterpret_cast<const char *>(
+          pugi::xml_attribute::value(static_cast<int>(reinterpret_cast<uintptr_t>(&attr))));
+      g4_std_compat::string_assign(&m_debugInfos->m_aliasName, aliasStr, std::strlen(aliasStr));
+    }
+  }
+
+  pugi::xml_node::attribute(tmpAttr, static_cast<int>(reinterpret_cast<uintptr_t>(&xmlNode)), (glf::Self *)"value");
+  attr = static_cast<int>(tmpAttr[0]);
+  result = pugi::xml_attribute::as_int(&attr);
+  if ( result != -1 )
+  {
+    int valAttr = 0;
+    pugi::xml_node::attribute(&valAttr, static_cast<int>(reinterpret_cast<uintptr_t>(&xmlNode)), (glf::Self *)"value");
+    const char *valStr = reinterpret_cast<const char *>(
+        pugi::xml_attribute::value(static_cast<int>(reinterpret_cast<uintptr_t>(&valAttr))));
+    G4CowStringSlot valSlot;
+    g4_std::string::construct_from_cstr(&valSlot, valStr);
+    FromString(reinterpret_cast<const char **>(&valSlot));
+    result = static_cast<int>(reinterpret_cast<uintptr_t>(valSlot.data));
+    g4_std::string::Destroy(&valSlot);
   }
   return result;
 }
@@ -535,19 +572,9 @@ grapher::ActorVariable::ActorVariable(int xmlNode)
   , m_type(VAR_INVALID)
   , m_debugInfos(nullptr)
 {
-  uint32_t *v4;
-
   ActorManager *mgr = ActorManager::GetInstance();
   if ( (mgr->m_grapherMode & 0x20u) != 0 )
-  {
-    v4 = (uint32_t *)gll_operator_new(0x18u, "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorVariable.cpp", 197);
-    *v4 = (uint32_t)(uintptr_t)(&dword_213B814);
-    v4[1] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v4[2] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v4[3] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v4[4] = (uint32_t)(uintptr_t)(&dword_213B814);
-    m_debugInfos = reinterpret_cast<DebugInfos *>(v4);
-  }
+    m_debugInfos = AllocateEmptyVarDebugInfos(197);
   if ( (mgr->m_grapherMode & 5u) != 5u )
   {
     m_type = VAR_INVALID;
@@ -568,39 +595,24 @@ grapher::ActorVariable::ActorVariable(const void *name, const void *alias, VARIA
   , m_type(VAR_INVALID)
   , m_debugInfos(nullptr)
 {
-  int *v5;
-  char *v7;
-  uint32_t *v9;
-  const char *v10[4];
-
   ActorManager *mgr = ActorManager::GetInstance();
   if ( (mgr->m_grapherMode & 0x20u) != 0 )
-  {
-    v9 = (uint32_t *)gll_operator_new(0x18u, "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorVariable.cpp", 157);
-    *v9 = (uint32_t)(uintptr_t)(&dword_213B814);
-    v9[1] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v9[2] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v9[3] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v9[4] = (uint32_t)(uintptr_t)(&dword_213B814);
-    m_debugInfos = reinterpret_cast<DebugInfos *>(v9);
-  }
+    m_debugInfos = AllocateEmptyVarDebugInfos(157);
   if ( (mgr->m_grapherMode & 5u) != 5u )
   {
     if ( m_debugInfos != nullptr )
     {
-      v5 = ConvertType(type);
-      g4_std::string::assign_str((int)(uintptr_t)(m_debugInfos) + 8, v5);
-      g4_std::string::assign_str((int)(uintptr_t)(m_debugInfos), name);
+      int *typeNameSlot = ConvertType(type);
+      g4_std::string::assign_str(&m_debugInfos->m_typeName, typeNameSlot);
+      g4_std::string::assign_str(&m_debugInfos->m_name, name);
     }
     m_type = type;
-    g4_std::string::construct_copy(v10, alias);
-    FromString(v10);
-    v7 = (char *)(v10[0] - 12);
-    if ( (uint32_t *)v10[0] - 3 != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)v10[0] - 1, 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v7);
-    }
+
+    G4CowStringSlot valueCopy;
+    g4_std::string::construct_copy(&valueCopy, alias);
+    FromString(reinterpret_cast<const char **>(&valueCopy));
+    g4_std::string::Destroy(&valueCopy);
+
     m_uniqueId = static_cast<uint32_t>(grapher::NewVariableUniqueId());
   }
   if ( m_debugInfos != nullptr )
@@ -614,116 +626,27 @@ grapher::ActorVariable::ActorVariable(const void *name, const void *alias, VARIA
 G4StdStringSret grapher::ActorVariable::ToString()
 {
   G4StdStringSret out;
-  int v3;
-  int v4;
-  char *v5;
-  int v6;
-  void *v7;
-  void *v8;
-  int v9;
-  void *v10;
-  void *v11;
-  int v12;
-  void *v13;
-  void *v14;
-  char *v15;
-  char alloc_dummy;
-  uint8_t bool_val;
-  int v19[1];
-  int v20[1];
-  int v21[1];
-  uint32_t v22[1];
-
   switch ( m_type )
   {
     case VAR_BOOL:
-      v4 = (int)(uintptr_t)(m_value.m_holder);
-      if ( v4 == 0
-        || (G4_VCALL<void>(v4, 24, &bool_val),
-            v5 = (char *)"true",
-            bool_val == 0) )
+    {
+      uint8_t boolVal = 0;
+      const char *text = "false";
+      if ( m_value.m_holder != nullptr )
       {
-        v5 = (char *)"false";
+        G4_VCALL<void>(m_value.m_holder, 24, &boolVal);
+        if ( boolVal != 0 )
+          text = "true";
       }
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&out), v5, (int)(uintptr_t)(&alloc_dummy));
+      g4_std::string::construct_from_cstr(&out, text);
       return out;
+    }
     case VAR_INT:
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(v19), (char *)&a0[2], (int)(uintptr_t)(&alloc_dummy));
-      v6 = (int)(uintptr_t)(m_value.m_holder);
-      if ( v6 != 0 )
-      {
-        v22[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-        G4_VCALL<void>(v6, 32, v22);
-        g4_std::string::construct_copy(&out, v22);
-        v7 = (void *)(v22[0] - 12);
-        if ( (uint32_t *)(v22[0] - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v22[0] - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v7);
-        }
-      }
-      else
-      {
-        g4_std::string::construct_copy(&out, v19);
-      }
-      v8 = (void *)(v19[0] - 12);
-      if ( (uint32_t *)(v19[0] - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v19[0] - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v8);
-      }
+      FormatHolderOrDefault(out, m_value.m_holder, reinterpret_cast<const char *>(&a0[2]));
       return out;
     case VAR_FLOAT:
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(v20), "0.0", (int)(uintptr_t)(&alloc_dummy));
-      v9 = (int)(uintptr_t)(m_value.m_holder);
-      if ( v9 != 0 )
-      {
-        v22[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-        G4_VCALL<void>(v9, 32, v22);
-        g4_std::string::construct_copy(&out, v22);
-        v10 = (void *)(v22[0] - 12);
-        if ( (uint32_t *)(v22[0] - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v22[0] - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v10);
-        }
-      }
-      else
-      {
-        g4_std::string::construct_copy(&out, v20);
-      }
-      v11 = (void *)(v20[0] - 12);
-      if ( (uint32_t *)(v20[0] - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v20[0] - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v11);
-      }
-      return out;
     case VAR_DOUBLE:
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(v21), "0.0", (int)(uintptr_t)(&alloc_dummy));
-      v12 = (int)(uintptr_t)(m_value.m_holder);
-      if ( v12 != 0 )
-      {
-        v22[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-        G4_VCALL<void>(v12, 32, v22);
-        g4_std::string::construct_copy(&out, v22);
-        v13 = (void *)(v22[0] - 12);
-        if ( (uint32_t *)(v22[0] - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v22[0] - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v13);
-        }
-      }
-      else
-      {
-        g4_std::string::construct_copy(&out, v21);
-      }
-      v14 = (void *)(v21[0] - 12);
-      if ( (uint32_t *)(v21[0] - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v21[0] - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v14);
-      }
+      FormatHolderOrDefault(out, m_value.m_holder, "0.0");
       return out;
     case VAR_STRING:
     case VAR_STRINGLIST:
@@ -732,16 +655,14 @@ G4StdStringSret grapher::ActorVariable::ToString()
     case VAR_CONSTANT:
     case VAR_IRANDOM:
       out.m_data = reinterpret_cast<char *>(&dword_213B814);
-      v3 = (int)(uintptr_t)(m_value.m_holder);
-      if ( v3 != 0 )
-        G4_VCALL<void>(v3, 32, &out);
+      if ( m_value.m_holder != nullptr )
+        G4_VCALL<void>(m_value.m_holder, 32, &out);
       return out;
     case VAR_VECTOR2D:
     case VAR_VECTOR3D:
     case VAR_COLOR:
     default:
-      v15 = &alloc_dummy;
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&out), (char *)&unk_1B15112, (int)(uintptr_t)(v15));
+      g4_std::string::construct_from_cstr(&out, "");
       return out;
   }
 }
@@ -752,202 +673,131 @@ G4StdStringSret grapher::ActorVariable::ToString()
 // ----------------------------------------------------------------------------
 int grapher::ActorVariable::Serialize(int stream)
 {
-  int v2;
-  int64_t v3; // xmm0_8
-  int result;
-  void *v5;
-  void (***v6)(uint32_t, uint64_t *);
-  int v7;
-  int v8;
-  uint32_t *v9;
-  void *v10;
-  int v11;
-  char v12;
-  int v13;
-  int v14;
-  uint32_t *v15;
-  int v16;
-  int v17;
-  int v18;
-  uint32_t *v19;
-  void *v20;
-  void *v21;
-  void (***v22)(uint32_t, uint64_t *);
-  int v23;
-  int v24;
-  int Constant;
-  char v26;
-  int v27[1];
-  int v28[1];
-  uint32_t v29[1];
-  uint32_t *v30;
-  uint32_t v31[1];
-  uint64_t v32[1];
+  uint64_t ioBuf = 0;
+  LODWORD(ioBuf) = m_uniqueId;
+  sub_192C9E0(stream, &ioBuf, 4);
+  LODWORD(ioBuf) = static_cast<uint32_t>(m_type);
+  sub_192C9E0(stream, &ioBuf, 4);
 
-  LODWORD(v32[0]) = m_uniqueId;
-  sub_192C9E0(stream, v32, 4);
-  LODWORD(v32[0]) = static_cast<uint32_t>(m_type);
-  sub_192C9E0(stream, v32, 4);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v27), (char *)&unk_1B15112, (int)(uintptr_t)(&v26));
+  G4CowStringSlot scratchStr;
+  g4_std::string::construct_from_cstr(&scratchStr, "");
+
   switch ( m_type )
   {
     case VAR_BOOL:
-      v11 = (int)(uintptr_t)(m_value.m_holder);
-      v12 = 0;
-      if ( v11 != 0 )
+    {
+      uint8_t boolVal = 0;
+      if ( m_value.m_holder != nullptr )
       {
-        G4_VCALL<void>(v11, 24, v32);
-        v12 = v32[0];
+        G4_VCALL<void>(m_value.m_holder, 24, &ioBuf);
+        boolVal = LOBYTE(ioBuf);
       }
-      LOBYTE(v32[0]) = v12;
-      sub_192C9E0(stream, v32, 1);
+      LOBYTE(ioBuf) = boolVal;
+      sub_192C9E0(stream, &ioBuf, 1);
       break;
+    }
     case VAR_INT:
-      v6 = (void (***)(uint32_t, uint64_t *))m_value.m_holder;
-      v7 = 0;
-      if ( v6 != nullptr )
+    {
+      uint32_t intVal = 0;
+      if ( m_value.m_holder != nullptr )
       {
-        (**v6)((uint32_t)(uintptr_t)(v6), v32);
-        v7 = v32[0];
+        G4_VCALL<void>(m_value.m_holder, 0, &ioBuf);
+        intVal = LODWORD(ioBuf);
       }
-      LODWORD(v32[0]) = v7;
-      goto LABEL_10;
+      LODWORD(ioBuf) = intVal;
+      sub_192C9E0(stream, &ioBuf, 4);
+      break;
+    }
     case VAR_FLOAT:
-      v13 = (int)(uintptr_t)(m_value.m_holder);
-      v14 = 0;
-      if ( v13 != 0 )
+    {
+      uint32_t floatBits = 0;
+      if ( m_value.m_holder != nullptr )
       {
-        G4_VCALL<void>(v13, 8, v32);
-        v14 = v32[0];
+        G4_VCALL<void>(m_value.m_holder, 8, &ioBuf);
+        floatBits = LODWORD(ioBuf);
       }
-      LODWORD(v32[0]) = v14;
-LABEL_10:
-      sub_192C9E0(stream, v32, 4);
+      LODWORD(ioBuf) = floatBits;
+      sub_192C9E0(stream, &ioBuf, 4);
       break;
+    }
     case VAR_DOUBLE:
-      v2 = (int)(uintptr_t)(m_value.m_holder);
-      v3 = 0;
-      if ( v2 != 0 )
+    {
+      uint64_t doubleBits = 0;
+      if ( m_value.m_holder != nullptr )
       {
-        G4_VCALL<void>(v2, 16, v32);
-        v3 = v32[0];
+        G4_VCALL<void>(m_value.m_holder, 16, &ioBuf);
+        doubleBits = ioBuf;
       }
-      v32[0] = v3;
-      sub_192C9E0(stream, v32, 8);
+      ioBuf = doubleBits;
+      sub_192C9E0(stream, &ioBuf, 8);
       break;
+    }
     case VAR_STRING:
+    case VAR_GAMEOBJECT:
     case VAR_UNDEFINE:
     case VAR_IRANDOM:
-      v15 = &dword_213B814;
-      v16 = (int)(uintptr_t)(m_value.m_holder);
-      v31[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-      if ( v16 != 0 )
-      {
-        G4_VCALL<void>(v16, 32, v31);
-        v15 = (uint32_t *)v31[0];
-      }
-      LODWORD(v32[0]) = *(v15 - 3);
-      sub_192C9E0(stream, v32, 4);
-      sub_192C9E0(stream, v31[0], *(uint32_t *)(v31[0] - 12));
-      v10 = (void *)(v31[0] - 12);
-      if ( (uint32_t *)(v31[0] - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v31[0] - 4), 0xFFFFFFFF) <= 0 )
-      {
-        goto LABEL_40;
-      }
-      break;
-    case VAR_GAMEOBJECT:
-      v8 = (int)(uintptr_t)(m_value.m_holder);
-      v9 = &dword_213B814;
-      v31[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-      if ( v8 != 0 )
-      {
-        G4_VCALL<void>(v8, 32, v31);
-        v9 = (uint32_t *)v31[0];
-      }
-      LODWORD(v32[0]) = *(v9 - 3);
-      sub_192C9E0(stream, v32, 4);
-      sub_192C9E0(stream, v31[0], *(uint32_t *)(v31[0] - 12));
-      v10 = (void *)(v31[0] - 12);
-      if ( (uint32_t *)(v31[0] - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v31[0] - 4), 0xFFFFFFFF) <= 0 )
-      {
-        goto LABEL_40;
-      }
+      WriteStreamString(stream, m_value.m_holder);
       break;
     case VAR_CONSTANT:
-      v28[0] = (int)(uintptr_t)(&dword_213B814);
-      v17 = (int)(uintptr_t)(m_value.m_holder);
-      if ( v17 != 0 )
-        G4_VCALL<void>(v17, 32, v28);
-      v24 = sub_1938090((int)(uintptr_t)(v28), ".", 0, 1u);
-      v30 = &dword_213B814;
-      v18 = (int)(uintptr_t)(m_value.m_holder);
-      if ( v18 != 0 )
-        G4_VCALL<void>(v18, 32, &v30);
-      g4_std::string::assign_str(v27, &v30);
-      v19 = v30 - 3;
-      if ( v30 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v30 - 1, 0xFFFFFFFF) <= 0 )
-        g4_std::string::Rep::M_destroy(v19);
-      sub_1938090((int)(uintptr_t)(v27), ".", 0, 1u);
-      if ( v24 == -1 )
+    {
+      G4CowStringSlot fullConstName;
+      fullConstName.data = reinterpret_cast<char *>(&dword_213B814);
+      if ( m_value.m_holder != nullptr )
+        G4_VCALL<void>(m_value.m_holder, 32, &fullConstName);
+
+      const int dotPos = sub_1938090(static_cast<int>(reinterpret_cast<uintptr_t>(&fullConstName)), ".", 0, 1u);
+
+      G4CowStringSlot copyForScratch;
+      copyForScratch.data = reinterpret_cast<char *>(&dword_213B814);
+      if ( m_value.m_holder != nullptr )
+        G4_VCALL<void>(m_value.m_holder, 32, &copyForScratch);
+      g4_std::string::assign_str(&scratchStr, &copyForScratch);
+      g4_std::string::Destroy(&copyForScratch);
+      sub_1938090(static_cast<int>(reinterpret_cast<uintptr_t>(&scratchStr)), ".", 0, 1u);
+
+      if ( dotPos == -1 )
       {
-        v22 = (void (***)(uint32_t, uint64_t *))m_value.m_holder;
-        v23 = 0;
-        if ( v22 != nullptr )
+        uint32_t intVal = 0;
+        if ( m_value.m_holder != nullptr )
         {
-          (**v22)((uint32_t)(uintptr_t)(v22), v32);
-          v23 = v32[0];
+          G4_VCALL<void>(m_value.m_holder, 0, &ioBuf);
+          intVal = LODWORD(ioBuf);
         }
-        LODWORD(v32[0]) = v23;
-        sub_192C9E0(stream, v32, 4);
+        LODWORD(ioBuf) = intVal;
+        sub_192C9E0(stream, &ioBuf, 4);
       }
       else
       {
-        sub_193A6F0(v29, v28, 0, v24);
-        if ( (unsigned int)(v24 + 1) > *(uint32_t *)(v28[0] - 12) )
+        G4CowStringSlot section;
+        G4CowStringSlot constName;
+        sub_193A6F0(&section, &fullConstName, 0, dotPos);
+        const uint32_t totalLen = *(reinterpret_cast<uint32_t *>(fullConstName.data) - 3);
+        if ( static_cast<uint32_t>(dotPos + 1) > totalLen )
           sub_1900210("basic_string::substr");
-        sub_193A6F0(v31, v28, v24 + 1, *(uint32_t *)(v28[0] - 12));
+        sub_193A6F0(&constName, &fullConstName, dotPos + 1, totalLen);
+
         DebugConstants *dbgConsts = GetDebugConstantsInstance();
-        Constant = dbgConsts->GetConstant(
-            reinterpret_cast<const char **>(v29),
-            reinterpret_cast<const char **>(v31));
+        const int constantValue = dbgConsts->GetConstant(
+            reinterpret_cast<const char **>(&section),
+            reinterpret_cast<const char **>(&constName));
         dbgConsts->HasConstant(
-            reinterpret_cast<const char **>(v29),
-            reinterpret_cast<const char **>(v31));
-        LODWORD(v32[0]) = Constant;
-        sub_192C9E0(stream, v32, 4);
-        v20 = (void *)(v31[0] - 12);
-        if ( (uint32_t *)(v31[0] - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v31[0] - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v20);
-        }
-        v21 = (void *)(v29[0] - 12);
-        if ( (uint32_t *)(v29[0] - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v29[0] - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v21);
-        }
+            reinterpret_cast<const char **>(&section),
+            reinterpret_cast<const char **>(&constName));
+
+        LODWORD(ioBuf) = static_cast<uint32_t>(constantValue);
+        sub_192C9E0(stream, &ioBuf, 4);
+        g4_std::string::Destroy(&constName);
+        g4_std::string::Destroy(&section);
       }
-      v10 = (void *)(v28[0] - 12);
-      if ( (uint32_t *)(v28[0] - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v28[0] - 4), 0xFFFFFFFF) <= 0 )
-      {
-LABEL_40:
-        g4_std::string::Rep::M_destroy(v10);
-      }
+      g4_std::string::Destroy(&fullConstName);
       break;
+    }
     default:
       break;
   }
-  result = v27[0];
-  v5 = (void *)(v27[0] - 12);
-  if ( (uint32_t *)(v27[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v27[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    return ((g4_std::string::Rep::M_destroy(v5)), (int)0);
-  }
+
+  const int result = static_cast<int>(reinterpret_cast<uintptr_t>(scratchStr.data));
+  g4_std::string::Destroy(&scratchStr);
   return result;
 }
 
@@ -957,159 +807,95 @@ LABEL_40:
 // ----------------------------------------------------------------------------
 int grapher::ActorVariable::UnSerialize(int stream)
 {
-  int v2;
-  grapher::HolderT<bool> *v4;
-  int v5;
-  int result;
-  void *v7;
-  int v8;
-  int v9;
-  uint32_t *v10;
-  int v11;
-  void *v12;
-  int v13;
-  int v14;
-  uint32_t *v15;
-  int v16;
-  void (*v17)(int, int, int);
-  void (*v18)(int, int, int);
-  void (*v19)(int, int, int);
-  void (*v20)(int, int, int);
-  int v21;
-  int v22;
-  bool v23;
-  int v24;
-  int v25;
-  float v26;
-  double v28;
-  alignas(8) size_t v29[2];
-
-  v2 = stream;
   G4_VCALL<void>(stream, 12, &m_uniqueId, 4);
-  G4_VCALL<void>(v2, 12, &m_type, 4);
+  G4_VCALL<void>(stream, 12, &m_type, 4);
+
+  Holder *newHolder = nullptr;
+  alignas(8) uint8_t rawBuf[8] = {};
+
   switch ( m_type )
   {
     case VAR_BOOL:
-      G4_VCALL<void>(v2, 12, v29, 1);
-      v23 = (*(uint8_t *)v29) != 0;
-      v4 = (grapher::HolderT<bool> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
-      *(uint32_t *)v4 = (uint32_t)(uintptr_t)(&off_205C448);
-      grapher::HolderT_bool_id_87484c::From(v4, &v23);
-      goto LABEL_4;
-    case VAR_INT:
-      goto LABEL_3;
-    case VAR_FLOAT:
-      G4_VCALL<void>(v2, 12, v29, 4);
-      v26 = *(float *)v29;
-      v4 = (grapher::HolderT<bool> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
-      *(uint32_t *)v4 = (uint32_t)(uintptr_t)(&off_205C4C8);
-      grapher::HolderT_float_id_458ea9::From(v4, &v26);
-      goto LABEL_4;
-    case VAR_DOUBLE:
-      G4_VCALL<void>(v2, 12, v29, 8);
-      v28 = *(double *)v29;
-      v4 = (grapher::HolderT<bool> *)gll_operator_new(0xCu, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
-      *(uint32_t *)v4 = (uint32_t)(uintptr_t)(&off_205C488);
-      grapher::HolderT_double_id_90764b::From(v4, &v28);
-      goto LABEL_4;
-    case VAR_STRING:
-    case VAR_UNDEFINE:
-    case VAR_IRANDOM:
-      v24 = (int)(uintptr_t)(&dword_213B814);
-      G4_VCALL<void>(v2, 12, v29, 4);
-      sub_1939D80((int)(uintptr_t)(&v24), v29[0], 0);
-      v8 = v24;
-      v9 = *(uint32_t *)(v24 - 12);
-      if ( v9 != 0 )
-      {
-        v18 = *(void (**)(int, int, int))(*(uint32_t *)v2 + 12);
-        if ( *(int *)(v24 - 4) >= 0 )
-        {
-          v20 = *(void (**)(int, int, int))(*(uint32_t *)v2 + 12);
-          v22 = *(uint32_t *)(v24 - 12);
-          sub_19397C0(&v24);
-          v8 = v24;
-          v9 = v22;
-          v18 = v20;
-        }
-        v18(v2, v8, v9);
-      }
-      v10 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
-      *v10 = (uint32_t)(uintptr_t)(&off_205C408);
-      v10[1] = (uint32_t)(uintptr_t)(&dword_213B814);
-      grapher::HolderT_string_e830be::From(v10, &v24);
-      v11 = (int)(uintptr_t)(m_value.m_holder);
-      m_value.m_holder = reinterpret_cast<Holder *>(v10);
-      if ( v11 != 0 )
-        G4_VCALL<void>(v11, 44);
-      v12 = (void *)(v24 - 12);
-      if ( (uint32_t *)(v24 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v24 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        goto LABEL_16;
-      }
+    {
+      G4_VCALL<void>(stream, 12, rawBuf, 1);
+      bool boolVal = (rawBuf[0] != 0);
+      auto *holder = reinterpret_cast<grapher::HolderT<bool> *>(
+          gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102));
+      *reinterpret_cast<uint32_t *>(holder) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205C448));
+      grapher::HolderT_bool_id_87484c::From(holder, &boolVal);
+      newHolder = reinterpret_cast<Holder *>(holder);
       break;
-    case VAR_GAMEOBJECT:
-      v24 = (int)(uintptr_t)(&dword_213B814);
-      G4_VCALL<void>(v2, 12, v29, 4);
-      sub_1939D80((int)(uintptr_t)(&v24), v29[0], 0);
-      v13 = v24;
-      v14 = *(uint32_t *)(v24 - 12);
-      if ( v14 != 0 )
-      {
-        v17 = *(void (**)(int, int, int))(*(uint32_t *)v2 + 12);
-        if ( *(int *)(v24 - 4) >= 0 )
-        {
-          v19 = *(void (**)(int, int, int))(*(uint32_t *)v2 + 12);
-          v21 = *(uint32_t *)(v24 - 12);
-          sub_19397C0(&v24);
-          v13 = v24;
-          v14 = v21;
-          v17 = v19;
-        }
-        v17(v2, v13, v14);
-      }
-      v15 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
-      *v15 = (uint32_t)(uintptr_t)(&off_205C408);
-      v15[1] = (uint32_t)(uintptr_t)(&dword_213B814);
-      grapher::HolderT_string_e830be::From(v15, &v24);
-      v16 = (int)(uintptr_t)(m_value.m_holder);
-      m_value.m_holder = reinterpret_cast<Holder *>(v15);
-      if ( v16 != 0 )
-        G4_VCALL<void>(v16, 44);
-      v12 = (void *)(v24 - 12);
-      if ( (uint32_t *)(v24 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v24 - 4), 0xFFFFFFFF) <= 0 )
-      {
-LABEL_16:
-        g4_std::string::Rep::M_destroy(v12);
-      }
-      break;
+    }
     case VAR_CONSTANT:
       m_type = VAR_INT;
-LABEL_3:
-      G4_VCALL<void>(v2, 12, v29, 4);
-      v25 = v29[0];
-      v4 = (grapher::HolderT<bool> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
-      *(uint32_t *)v4 = (uint32_t)(uintptr_t)(&off_205C508);
-      grapher::HolderT_int_id_fe4c74::From(v4, &v25);
-LABEL_4:
-      v5 = (int)(uintptr_t)(m_value.m_holder);
-      m_value.m_holder = reinterpret_cast<Holder *>(v4);
-      if ( v5 != 0 )
-        G4_VCALL<void>(v5, 44);
+      // fallthrough
+    case VAR_INT:
+    {
+      G4_VCALL<void>(stream, 12, rawBuf, 4);
+      int intVal = 0;
+      std::memcpy(&intVal, rawBuf, sizeof(intVal));
+      auto *holder = reinterpret_cast<grapher::HolderT<int> *>(
+          gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102));
+      *reinterpret_cast<uint32_t *>(holder) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205C508));
+      grapher::HolderT_int_id_fe4c74::From(holder, &intVal);
+      newHolder = reinterpret_cast<Holder *>(holder);
       break;
+    }
+    case VAR_FLOAT:
+    {
+      G4_VCALL<void>(stream, 12, rawBuf, 4);
+      float floatVal = 0.0f;
+      std::memcpy(&floatVal, rawBuf, sizeof(floatVal));
+      auto *holder = reinterpret_cast<grapher::HolderT<float> *>(
+          gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102));
+      *reinterpret_cast<uint32_t *>(holder) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205C4C8));
+      grapher::HolderT_float_id_458ea9::From(holder, &floatVal);
+      newHolder = reinterpret_cast<Holder *>(holder);
+      break;
+    }
+    case VAR_DOUBLE:
+    {
+      G4_VCALL<void>(stream, 12, rawBuf, 8);
+      double doubleVal = 0.0;
+      std::memcpy(&doubleVal, rawBuf, sizeof(doubleVal));
+      auto *holder = reinterpret_cast<grapher::HolderT<double> *>(
+          gll_operator_new(0xCu, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102));
+      *reinterpret_cast<uint32_t *>(holder) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205C488));
+      grapher::HolderT_double_id_90764b::From(holder, &doubleVal);
+      newHolder = reinterpret_cast<Holder *>(holder);
+      break;
+    }
+    case VAR_STRING:
+    case VAR_GAMEOBJECT:
+    case VAR_UNDEFINE:
+    case VAR_IRANDOM:
+    {
+      G4CowStringSlot text;
+      ReadStreamString(stream, text);
+      auto *holder = reinterpret_cast<uint32_t *>(
+          gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104));
+      holder[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205C408));
+      holder[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&dword_213B814));
+      grapher::HolderT_string_e830be::From(holder, &text);
+      newHolder = reinterpret_cast<Holder *>(holder);
+      g4_std::string::Destroy(&text);
+      break;
+    }
     default:
       break;
   }
-  G4StdStringSret str = ToString();
-  result = (int)(uintptr_t)(str.m_data);
-  v7 = (void *)(str.m_data - 12);
-  if ( (uint32_t *)(str.m_data - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(str.m_data - 4), 0xFFFFFFFF) <= 0 )
+
+  if ( newHolder != nullptr )
   {
-    return ((g4_std::string::Rep::M_destroy(v7)), (int)0);
+    Holder *oldHolder = m_value.m_holder;
+    m_value.m_holder = newHolder;
+    if ( oldHolder != nullptr )
+      G4_VCALL<void>(oldHolder, 44);
   }
+
+  G4StdStringSret str = ToString();
+  const int result = static_cast<int>(reinterpret_cast<uintptr_t>(str.m_data));
+  g4_std::string::Destroy(&str);
   return result;
 }
 
@@ -1119,17 +905,13 @@ LABEL_4:
 // ----------------------------------------------------------------------------
 int * grapher::ActorVariable::GetName()
 {
-  int *result;
-
-  result = (int *)(&dword_2119730);
   if ( m_debugInfos != nullptr )
   {
     ActorManager *mgr = ActorManager::GetInstance();
-    result = (int *)(&dword_2119730);
     if ( (mgr->m_grapherMode & 5u) != 5u )
-      return reinterpret_cast<int *>(m_debugInfos);
+      return reinterpret_cast<int *>(&m_debugInfos->m_name);
   }
-  return result;
+  return reinterpret_cast<int *>(&dword_2119730);
 }
 
 // ----------------------------------------------------------------------------
@@ -1138,14 +920,9 @@ int * grapher::ActorVariable::GetName()
 // ----------------------------------------------------------------------------
 int * grapher::ActorVariable::GetAliasName()
 {
-  int v1;
-  int *result;
-
-  v1 = (int)(uintptr_t)(m_debugInfos);
-  result = (int *)(v1 + 4);
-  if ( v1 == 0 )
-    return (int *)(&dword_2119730);
-  return result;
+  if ( m_debugInfos != nullptr )
+    return reinterpret_cast<int *>(&m_debugInfos->m_aliasName);
+  return reinterpret_cast<int *>(&dword_2119730);
 }
 
 // ----------------------------------------------------------------------------
@@ -1154,17 +931,13 @@ int * grapher::ActorVariable::GetAliasName()
 // ----------------------------------------------------------------------------
 int * grapher::ActorVariable::GetTypeName()
 {
-  int *result;
-
-  result = (int *)(&dword_2119730);
   if ( m_debugInfos != nullptr )
   {
     ActorManager *mgr = ActorManager::GetInstance();
-    result = (int *)(&dword_2119730);
     if ( (mgr->m_grapherMode & 5u) != 5u )
-      return reinterpret_cast<int *>(reinterpret_cast<char *>(m_debugInfos) + 8);
+      return reinterpret_cast<int *>(&m_debugInfos->m_typeName);
   }
-  return result;
+  return reinterpret_cast<int *>(&dword_2119730);
 }
 
 // ----------------------------------------------------------------------------
@@ -1173,12 +946,9 @@ int * grapher::ActorVariable::GetTypeName()
 // ----------------------------------------------------------------------------
 int grapher::ActorVariable::SetGraphName(const void *name)
 {
-  int result;
-
-  result = (int)(uintptr_t)(m_debugInfos);
-  if ( result != 0 )
-    return (int)(uintptr_t)(g4_std::string::assign_str(result + 12, name));
-  return result;
+  if ( m_debugInfos != nullptr )
+    return static_cast<int>(reinterpret_cast<uintptr_t>(g4_std::string::assign_str(&m_debugInfos->m_graphName, name)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1187,10 +957,7 @@ int grapher::ActorVariable::SetGraphName(const void *name)
 // ----------------------------------------------------------------------------
 int grapher::ActorVariable::SetActorName(const void *name)
 {
-  int result;
-
-  result = (int)(uintptr_t)(m_debugInfos);
-  if ( result != 0 )
-    return (int)(uintptr_t)(g4_std::string::assign_str(result + 16, name));
-  return result;
+  if ( m_debugInfos != nullptr )
+    return static_cast<int>(reinterpret_cast<uintptr_t>(g4_std::string::assign_str(&m_debugInfos->m_actorName, name)));
+  return 0;
 }

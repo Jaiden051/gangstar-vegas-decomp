@@ -15,42 +15,6 @@ uint32_t *construct_from_cstr(uint32_t *a1, char *s);
 } // namespace string
 } // namespace g4_std
 
-extern "C" {
-void g4r_139fd80(void);
-void g4r_13a15f0(void);
-void g4r_13a1720(void);
-void g4r_13a1880(void);
-void g4r_13a32e0(void);
-void g4r_13a3650(void);
-void g4r_13a3840(void);
-void g4r_13a3a40(void);
-void g4r_13a5160(void);
-void g4r_13a6000(void);
-void g4r_13a6ca0(void);
-void g4r_13a70b0(void);
-void g4r_13ac420(void);
-void g4r_13ac6e0(void);
-void g4r_13aca90(void);
-void g4r_13ace40(void);
-void g4r_13ad390(void);
-void g4r_13ad740(void);
-void g4r_13adb00(void);
-void g4r_13adec0(void);
-void g4r_13ae280(void);
-void g4r_13ae8b0(void);
-void g4r_13ae990(void);
-void g4r_13af4f0(void);
-void g4r_13af720(void);
-void g4r_13afeb0(void);
-void g4r_13b16a0(void);
-void g4r_13b1890(void);
-void g4r_13b1a80(void);
-void g4r_13b1cf0(void);
-void g4r_13b1da0(void);
-void g4r_13b3c60(void);
-void g4r_13b3ce0(void);
-}
-
 namespace {
 template <typename T> struct TailProbe : T { uint8_t tail; };
 
@@ -85,7 +49,6 @@ ActorMultiply::~ActorMultiply() = default;
 
 ActorSequence::ActorSequence(uint32_t uniqueId) : ActorBase(uniqueId) { SetActorCategory(this, "Sequences"); }
 ActorSequence::~ActorSequence() = default;
-void ActorSequence::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13af720)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorSetter::ActorSetter(uint32_t uniqueId) : ActorBase(uniqueId) { SetActorCategory(this, "Set Variable"); }
 ActorSetter::~ActorSetter() = default;
@@ -98,91 +61,67 @@ ActorSwitch::~ActorSwitch() = default;
 
 ActorCancel::ActorCancel(uint32_t uniqueId) : ActorBase(uniqueId) {}
 ActorCancel::~ActorCancel() = default;
-void ActorCancel::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_139fd80)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorCompareInt::ActorCompareInt(uint32_t uniqueId) : ActorCompare(uniqueId) {}
 ActorCompareInt::~ActorCompareInt() = default;
-void ActorCompareInt::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13a15f0)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorCompareFloat::ActorCompareFloat(uint32_t uniqueId) : ActorCompare(uniqueId) {}
 ActorCompareFloat::~ActorCompareFloat() = default;
-void ActorCompareFloat::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13a1720)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorCompareBool::ActorCompareBool(uint32_t uniqueId) : ActorCompare(uniqueId) {}
 ActorCompareBool::~ActorCompareBool() = default;
-void ActorCompareBool::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13a1880)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorConvertorIntFloat::ActorConvertorIntFloat(uint32_t uniqueId) : ActorConvertor(uniqueId) {}
 ActorConvertorIntFloat::~ActorConvertorIntFloat() = default;
-void ActorConvertorIntFloat::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13a32e0)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorConvertorFloatDouble::ActorConvertorFloatDouble(uint32_t uniqueId) : ActorConvertor(uniqueId) {}
 ActorConvertorFloatDouble::~ActorConvertorFloatDouble() = default;
-void ActorConvertorFloatDouble::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13a3840)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorConvertorFloatInt::ActorConvertorFloatInt(uint32_t uniqueId) : ActorConvertor(uniqueId) {}
 ActorConvertorFloatInt::~ActorConvertorFloatInt() = default;
-void ActorConvertorFloatInt::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13a3650)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorConvertorDoubleInt::ActorConvertorDoubleInt(uint32_t uniqueId) : ActorConvertor(uniqueId) {}
 ActorConvertorDoubleInt::~ActorConvertorDoubleInt() = default;
-void ActorConvertorDoubleInt::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13a3a40)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 // ActorDelay::ActorDelay(uint32_t) (0x13a5a90) registers 3 default-context CVars and lives in
 // G4_UP8Shop/lib/grapher/decompiled/grapher_ActorDelay.cpp.
 ActorDelay::~ActorDelay() = default;
-int ActorDelay::Update(int dt, ActorContext *ctx) { return reinterpret_cast<int (*)(uint32_t, int, uint32_t)>(&g4r_13a5160)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), dt, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
-void ActorDelay::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13a6000)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorEnd::ActorEnd(uint32_t uniqueId) : ActorBase(uniqueId) {}
 ActorEnd::~ActorEnd() = default;
-void ActorEnd::Init() { reinterpret_cast<void (*)(uint32_t)>(&g4r_13a6ca0)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this))); }
-void ActorEnd::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13a70b0)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorMultiplyInt::ActorMultiplyInt(uint32_t uniqueId) : ActorMultiply(uniqueId) {}
 ActorMultiplyInt::~ActorMultiplyInt() = default;
-void ActorMultiplyInt::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13ad390)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorMultiplyFloat::ActorMultiplyFloat(uint32_t uniqueId) : ActorMultiply(uniqueId) {}
 ActorMultiplyFloat::~ActorMultiplyFloat() = default;
-void ActorMultiplyFloat::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13ad740)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorDivideInt::ActorDivideInt(uint32_t uniqueId) : ActorDivide(uniqueId) {}
 ActorDivideInt::~ActorDivideInt() = default;
-void ActorDivideInt::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13ace40)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorDivideFloat::ActorDivideFloat(uint32_t uniqueId) : ActorDivide(uniqueId) {}
 ActorDivideFloat::~ActorDivideFloat() = default;
-void ActorDivideFloat::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13ae280)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorSubstractInt::ActorSubstractInt(uint32_t uniqueId) : ActorSubstract(uniqueId) {}
 ActorSubstractInt::~ActorSubstractInt() = default;
-void ActorSubstractInt::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13aca90)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorSubstractFloat::ActorSubstractFloat(uint32_t uniqueId) : ActorSubstract(uniqueId) {}
 ActorSubstractFloat::~ActorSubstractFloat() = default;
-void ActorSubstractFloat::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13adec0)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorAddInt::ActorAddInt(uint32_t uniqueId) : ActorAdd(uniqueId) {}
 ActorAddInt::~ActorAddInt() = default;
-void ActorAddInt::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13ac6e0)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorAddFloat::ActorAddFloat(uint32_t uniqueId) : ActorAdd(uniqueId) {}
 ActorAddFloat::~ActorAddFloat() = default;
-void ActorAddFloat::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13adb00)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorIncrement::ActorIncrement(uint32_t uniqueId) : ActorBase(uniqueId) {}
 ActorIncrement::~ActorIncrement() = default;
-void ActorIncrement::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13ac420)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorPrint::ActorPrint(uint32_t uniqueId) : ActorBase(uniqueId) {}
 ActorPrint::~ActorPrint() = default;
-void ActorPrint::Init() { reinterpret_cast<void (*)(uint32_t)>(&g4r_13ae990)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this))); }
-void ActorPrint::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13ae8b0)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorRandomNumber::ActorRandomNumber(uint32_t uniqueId) : ActorBase(uniqueId) {}
 ActorRandomNumber::~ActorRandomNumber() = default;
-void ActorRandomNumber::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13af4f0)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorSequenceIn::ActorSequenceIn(uint32_t uniqueId) : ActorSequence(uniqueId) {}
 ActorSequenceIn::~ActorSequenceIn() = default;
@@ -192,34 +131,26 @@ ActorSequenceOut::~ActorSequenceOut() = default;
 
 ActorSetterInt::ActorSetterInt(uint32_t uniqueId) : ActorSetter(uniqueId) {}
 ActorSetterInt::~ActorSetterInt() = default;
-void ActorSetterInt::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13b16a0)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorSetterCst::ActorSetterCst(uint32_t uniqueId) : ActorSetter(uniqueId) {}
 ActorSetterCst::~ActorSetterCst() = default;
-void ActorSetterCst::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13afeb0)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorSetterFloat::ActorSetterFloat(uint32_t uniqueId) : ActorSetter(uniqueId) {}
 ActorSetterFloat::~ActorSetterFloat() = default;
-void ActorSetterFloat::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13b1890)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorSetterBool::ActorSetterBool(uint32_t uniqueId) : ActorSetter(uniqueId) {}
 ActorSetterBool::~ActorSetterBool() = default;
-void ActorSetterBool::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13b1a80)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorStart::ActorStart(uint32_t uniqueId) : ActorBase(uniqueId) {}
 ActorStart::~ActorStart() = default;
-void ActorStart::Init() { reinterpret_cast<void (*)(uint32_t)>(&g4r_13b1da0)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this))); }
 // Binary VA: 0x13b2730
 bool ActorStart::IsStart() const { return true; }
-void ActorStart::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13b1cf0)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorSwitchSwitch::ActorSwitchSwitch(uint32_t uniqueId) : ActorSwitch(uniqueId) {}
 ActorSwitchSwitch::~ActorSwitchSwitch() = default;
-void ActorSwitchSwitch::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13b3c60)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorSwitchRandom::ActorSwitchRandom(uint32_t uniqueId) : ActorSwitch(uniqueId) {}
 ActorSwitchRandom::~ActorSwitchRandom() = default;
-void ActorSwitchRandom::Event(int pinIndex, ActorContext *ctx) { reinterpret_cast<void (*)(uint32_t, int, uint32_t)>(&g4r_13b3ce0)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), pinIndex, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ctx))); }
 
 ActorTrigger::ActorTrigger(uint32_t uniqueId) : ActorBase(uniqueId) {}
 ActorTrigger::~ActorTrigger() = default;

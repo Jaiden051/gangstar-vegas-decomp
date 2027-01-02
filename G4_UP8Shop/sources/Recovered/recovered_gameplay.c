@@ -2556,9 +2556,9 @@ extern char g4rx_122aa90[] __asm__("g4r_122aa90");
 #define G4C_13b95b0 ((int32_t * * (*)(int32_t *, int32_t * *, int32_t *))((void *)g4sym_13b95b0))
 #define G4C_13c0950 ((int32_t (*)(int32_t *))((void *)g4sym_13c0950))
 #define G4C_13c6010 ((int32_t * (*)(int32_t *))((void *)g4sym_13c6010))
-extern char g4rx_13c77c0[] __asm__("g4r_13c77c0");
+extern char g4rx_13c77c0[] __asm__("_ZN7grapher12ActorManager15FireManualEventEPKcPNS_12ActorContextE");
 #define G4C_13c77c0 ((int32_t * (*)(int32_t *, char *, int32_t *))((void *)g4rx_13c77c0))
-extern char g4rx_13ca650[] __asm__("g4r_13ca650");
+extern char g4rx_13ca650[] __asm__("_ZN7grapher12ActorManager4InitEv");
 #define G4C_13ca650 ((int32_t (*)(int32_t *))((void *)g4rx_13ca650))
 #define G4C_13d3790 ((int32_t (*)(int32_t *, int32_t, int32_t))((void *)g4sym_13d3790))
 #define G4C_13d3d60 ((int32_t (*)(uint32_t *, int32_t *, uint8_t, bool))((void *)g4sym_13d3d60))

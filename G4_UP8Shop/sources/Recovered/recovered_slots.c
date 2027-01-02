@@ -3940,7 +3940,7 @@ extern char g4rx_139f4d0[] __asm__("g4r_139f4d0");
 #define G4C_13bfe30 ((int32_t * (*)(int32_t *, char *))((void *)g4sym_13bfe30))
 #define G4C_13c0950 ((int32_t (*)(int32_t *))((void *)g4sym_13c0950))
 #define G4C_13c6010 ((int32_t * (*)(int32_t *))((void *)g4sym_13c6010))
-extern char g4rx_13c77c0[] __asm__("g4r_13c77c0");
+extern char g4rx_13c77c0[] __asm__("_ZN7grapher12ActorManager15FireManualEventEPKcPNS_12ActorContextE");
 #define G4C_13c77c0 ((int32_t * (*)(int32_t *, char *, int32_t *))((void *)g4rx_13c77c0))
 #define G4C_13cad60 ((int32_t (*)(int32_t *, uint32_t))((void *)g4sym_13cad60))
 #define G4C_13d3790 ((int32_t (*)(int32_t *, int32_t, int32_t))((void *)g4sym_13d3790))

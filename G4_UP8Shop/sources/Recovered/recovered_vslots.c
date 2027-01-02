@@ -3165,7 +3165,7 @@ extern char g4rx_137c5a0[] __asm__("g4r_137c5a0");
 #define G4C_13c0950 ((uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))((void *)g4sym_13c0950))
 #define G4C_13c6010 ((int32_t (*)())((void *)g4sym_13c6010))
 #define G4C_13c61a0 ((uint32_t (*)(void *, uint32_t *, uint32_t *))((void *)g4sym_13c61a0))
-extern char g4rx_13c77c0[] __asm__("g4r_13c77c0");
+extern char g4rx_13c77c0[] __asm__("_ZN7grapher12ActorManager15FireManualEventEPKcPNS_12ActorContextE");
 #define G4C_13c77c0 ((uint32_t (*)(int32_t *, char *, int32_t *))((void *)g4rx_13c77c0))
 #define G4C_13cad60 ((uint32_t (*)(void *, int32_t, uint32_t, int32_t, int32_t, uint32_t, uint32_t, int32_t *, int32_t * *, int32_t, uint32_t, uint32_t, int32_t *, int32_t *))((void *)g4sym_13cad60))
 #define G4C_13cfc80 ((uint32_t (*)(int32_t *, int32_t *))((void *)g4sym_13cfc80))
@@ -14906,7 +14906,6 @@ int32_t g4r_137c200(int32_t g4p_a1, void * g4p_a2);
 void g4r_137c4c0(uint32_t * g4p_this);
 uint32_t * g4r_137c520(uint32_t * g4p_this);
 uint32_t * g4r_137cbc0(uint32_t * g4p_a1, uint32_t * g4p_a2);
-int32_t * g4r_13b3c60(uint32_t * g4p_this, int32_t * g4p_a2, uint32_t * g4p_a3);
 void g4r_1413260(uint32_t * g4p_this);
 int32_t g4r_14132c0(int32_t g4p_a1, void * g4p_a2);
 int32_t g4r_1413370(__typeof__(int32_t (*)(int32_t)) * * g4p_this);
@@ -24688,34 +24687,6 @@ uint32_t * g4r_137cbc0(uint32_t * g4p_a1, uint32_t * g4p_a2)
 #undef v17
 #undef v18
 #undef v19
-
-// x86 VA 0x13b3c60  _ZN7grapher17ActorSwitchSwitch5EventEiPNS_12ActorContextE  (sp fixes: )
-int32_t * g4r_13b3c60(uint32_t * g4p_this, int32_t * g4p_a2, uint32_t * g4p_a3)
-{
-  unsigned char _g4sf[16] __attribute__((aligned(16)));
-  __builtin_memset(_g4sf, 0, sizeof(_g4sf));
-  G4R_ENTER(0x13b3c60u);
-#define this (*(uint32_t * *)(_g4sf + 0))
-#define a2 (*(int32_t * *)(_g4sf + 4))
-#define a3 (*(uint32_t * *)(_g4sf + 8))
-  int32_t * result;
-  int32_t * VariableEi;
-  this = g4p_this;
-  a2 = g4p_a2;
-  a3 = g4p_a3;
-  result = a2;
-  if ( a2 == ((uint8_t *)0x0ul) )
-  {
-    VariableEi = (void *)G4C_13b5dc0((void *)this, 0);
-    result = G4C_837200((int)this, G4R_WORD(VariableEi), (int32_t *)a3);
-    if ( (unsigned int)result - 1 <= 9 )
-      return (int32_t *)G4C_13b95b0((void *)this, G4R_WORD(result), (void *)a3);
-  }
-  return result;
-}
-#undef this
-#undef a2
-#undef a3
 
 // x86 VA 0x1413260  _ZN5boost6detail18sp_counted_impl_pdIP20FacebookInstallEventNS0_13sp_ms_deleterIS2_EEED2Ev  (sp fixes: )
 void g4r_1413260(uint32_t * g4p_this)

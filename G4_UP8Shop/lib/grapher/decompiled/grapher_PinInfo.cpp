@@ -1,7 +1,24 @@
 #include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
 #include "grapher_PinInfo.h"
-extern "C" void g4r_13b51a0(void);
+
+namespace {
+
+grapher::PinInfo::DebugInfos *AllocateDefaultPinDebugInfos(int sourceLine)
+{
+  auto *debugInfos = reinterpret_cast<grapher::PinInfo::DebugInfos *>(
+      gll_operator_new(sizeof(grapher::PinInfo::DebugInfos),
+                       "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorBase.cpp",
+                       sourceLine));
+  g4_std::string::construct_from_cstr(&debugInfos->m_name, "invalid");
+  debugInfos->m_isInput = false;
+  debugInfos->m_minConnections = -1;
+  debugInfos->m_connectionCount = 0;
+  debugInfos->m_flag10 = false;
+  return debugInfos;
+}
+
+} // namespace
 
 // ----------------------------------------------------------------------------
 // Function: grapher::PinInfo::GetName
@@ -9,12 +26,9 @@ extern "C" void g4r_13b51a0(void);
 // ----------------------------------------------------------------------------
 int * grapher::PinInfo::GetName()
 {
-  int *result;
-
-  result = (int *)(&dword_2119210);
   if ( m_debugInfos != nullptr )
-    return reinterpret_cast<int *>(m_debugInfos);
-  return result;
+    return reinterpret_cast<int *>(&m_debugInfos->m_name);
+  return reinterpret_cast<int *>(&dword_2119210);
 }
 
 // ----------------------------------------------------------------------------
@@ -25,19 +39,8 @@ grapher::PinInfo::PinInfo()
   : m_id(-1)
   , m_debugInfos(nullptr)
 {
-  int v2;
-  int v4;
-
   if ( grapher::IsGrapherModeOn(0x20u) )
-  {
-    v2 = gll_operator_new(0x14u, "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorBase.cpp", 45);
-    g4_std::string::construct_from_cstr(v2, "invalid", (int)(uintptr_t)(&v4));
-    *(uint8_t *)(v2 + 4) = 0;
-    *(uint32_t *)(v2 + 8) = -1;
-    *(uint32_t *)(v2 + 12) = 0;
-    *(uint8_t *)(v2 + 16) = 0;
-    m_debugInfos = reinterpret_cast<DebugInfos *>(static_cast<uintptr_t>(v2));
-  }
+    m_debugInfos = AllocateDefaultPinDebugInfos(45);
 }
 
 // ----------------------------------------------------------------------------
@@ -45,13 +48,22 @@ grapher::PinInfo::PinInfo()
 // Binary VA: 0x13b51a0
 // ----------------------------------------------------------------------------
 grapher::PinInfo::PinInfo(const void *name, int32_t id, bool isInput, int32_t minConns)
+  : m_id(id)
+  , m_debugInfos(nullptr)
 {
-  reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_13b51a0)(
-      (uint32_t)(uintptr_t)this,
-      (uint32_t)(uintptr_t)name,
-      (uint32_t)id,
-      (uint32_t)(uint8_t)isInput,
-      (uint32_t)minConns);
+  if ( grapher::IsGrapherModeOn(0x20u) )
+  {
+    auto *debugInfos = reinterpret_cast<DebugInfos *>(
+        gll_operator_new(sizeof(DebugInfos),
+                         "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorBase.cpp",
+                         55));
+    g4_std::string::construct_copy(&debugInfos->m_name, name);
+    debugInfos->m_isInput = isInput;
+    debugInfos->m_minConnections = minConns;
+    debugInfos->m_connectionCount = 0;
+    debugInfos->m_flag10 = false;
+    m_debugInfos = debugInfos;
+  }
 }
 
 // ----------------------------------------------------------------------------
@@ -60,21 +72,17 @@ grapher::PinInfo::PinInfo(const void *name, int32_t id, bool isInput, int32_t mi
 // ----------------------------------------------------------------------------
 grapher::PinInfo & grapher::PinInfo::operator=(const PinInfo &other)
 {
-  int v2;
-  int v3;
-
   if ( this != &other )
   {
-    v2 = (int)(uintptr_t)(m_debugInfos);
     m_id = other.m_id;
-    if ( v2 != 0 )
+    if ( m_debugInfos != nullptr )
     {
-      v3 = (int)(uintptr_t)(other.m_debugInfos);
-      g4_std::string::assign_str(v2, v3);
-      *(uint8_t *)(v2 + 4) = *(uint8_t *)(v3 + 4);
-      *(uint32_t *)(v2 + 8) = *(uint32_t *)(v3 + 8);
-      *(uint32_t *)(v2 + 12) = *(uint32_t *)(v3 + 12);
-      *(uint8_t *)(v2 + 16) = *(uint8_t *)(v3 + 16);
+      const DebugInfos *src = other.m_debugInfos;
+      g4_std::string::assign_str(&m_debugInfos->m_name, &src->m_name);
+      m_debugInfos->m_isInput = src->m_isInput;
+      m_debugInfos->m_minConnections = src->m_minConnections;
+      m_debugInfos->m_connectionCount = src->m_connectionCount;
+      m_debugInfos->m_flag10 = src->m_flag10;
     }
   }
   return *this;
@@ -88,18 +96,7 @@ grapher::PinInfo::PinInfo(const PinInfo &other)
   : m_id(-1)
   , m_debugInfos(nullptr)
 {
-  int v2;
-  int v5;
-
   if ( grapher::IsGrapherModeOn(0x20u) )
-  {
-    v2 = gll_operator_new(0x14u, "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorBase.cpp", 61);
-    g4_std::string::construct_from_cstr(v2, "invalid", (int)(uintptr_t)(&v5));
-    *(uint8_t *)(v2 + 4) = 0;
-    *(uint32_t *)(v2 + 8) = -1;
-    *(uint32_t *)(v2 + 12) = 0;
-    *(uint8_t *)(v2 + 16) = 0;
-    m_debugInfos = reinterpret_cast<DebugInfos *>(static_cast<uintptr_t>(v2));
-  }
+    m_debugInfos = AllocateDefaultPinDebugInfos(61);
   *this = other;
 }

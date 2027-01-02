@@ -1,6 +1,70 @@
 #include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Grapher/GrapherHelpers.h"
 #include "grapher_ActorSubstractFloat.h"
+
+namespace {
+
+constexpr const char *kActorMathSourcePath = "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorMath.cpp";
+constexpr const char *kAnyHeaderPath = "../../../../../lib/grapher/inc/grapher/Core/Any.h";
+
+struct ScopedCowString {
+    G4CowStringSlot slot;
+    explicit ScopedCowString(const char *str) {
+        g4_std::string::construct_from_cstr(&slot, const_cast<char *>(str));
+    }
+    ~ScopedCowString() {
+        g4_std::string::Destroy(&slot);
+    }
+    const void *ptr() const { return &slot; }
+};
+
+grapher::ActorContext *GetDefaultActorContext() {
+    if (byte_20D6700 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D6700)) != 0) {
+        new (&unk_20D6720) grapher::ActorContext("default");
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D6700));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(grapher::ActorContext::Destroy), &unk_20D6720, &unk_20D1280);
+    }
+    return reinterpret_cast<grapher::ActorContext *>(&unk_20D6720);
+}
+
+float GetFloatInput(grapher::ActorBase *actor, int propIndex, grapher::ActorContext *ctx) {
+    grapher::ActorVariable *var = actor->GetVariable(propIndex);
+    return static_cast<float>(sub_838060(
+        static_cast<int>(reinterpret_cast<uintptr_t>(actor)),
+        reinterpret_cast<grapher::ActorVariable::Self *>(var),
+        reinterpret_cast<grapher::ActorContext::Self *>(ctx),
+        0, 0, 0, 0, 0, 0, 0, 0, nullptr));
+}
+
+template <typename T>
+void WriteProperty(grapher::ActorBase *actor, int propIndex, T value, grapher::ActorContext *ctx) {
+    grapher::ActorContext *targetContext = ctx ? ctx : GetDefaultActorContext();
+    G4VectorRaw vars = { nullptr, nullptr, nullptr };
+    actor->GetVariables(propIndex, &vars);
+    auto **begin = static_cast<grapher::ActorVariable **>(vars.m_start);
+    auto **end = static_cast<grapher::ActorVariable **>(vars.m_finish);
+    for (auto **it = begin; it != end; ++it) {
+        grapher::ActorVariable *var = *it;
+        if (var == nullptr)
+            continue;
+        {
+            grapher::Any temp;
+            auto *holder = new (reinterpret_cast<void *>(static_cast<uintptr_t>(gll_operator_new(sizeof(grapher::HolderT<T>), kAnyHeaderPath, 102))))
+                grapher::HolderT<T>();
+            holder->From(value);
+            temp.m_holder = holder;
+            if (var->m_debugInfos != nullptr)
+                var->m_debugInfos->m_dirty = false;
+            var->m_value = temp;
+        }
+        targetContext->SaveAVar(var);
+    }
+    if (vars.m_start != nullptr)
+        opDelete(vars.m_start);
+}
+
+} // namespace
 
 // ----------------------------------------------------------------------------
 // Function: grapher::ActorSubstractFloat::Init
@@ -8,162 +72,54 @@
 // ----------------------------------------------------------------------------
 void grapher::ActorSubstractFloat::Init()
 {
-  void *v1;
-  void *v2;
-  void *v3;
-  void *v4;
-  void *v5;
-  void *v6;
-  void *v7;
-  void *v8;
-  void *v9;
-  void *v10;
-  void *v11;
-  void *v12;
-  void *v13;
-  void *v14;
-  void *v16;
-  union { void *v17; void *v18; void *v19; void *v20; };
-  int v21;
-  alignas(16) int v22;
-  int v23;
-  alignas(8) int v24;
-  int v25;
-  int v26[4];
-  int v27[4];
-  int v28[4];
-  int v29[4];
-  int v30[4];
-  int v31[4];
-  int v32[4];
-  int v33;
-  alignas(16) int v34;
-  int v35;
-  alignas(8) int v36;
-  int v37;
-  alignas(16) int v38;
-  int v39;
-  alignas(8) int v40[4];
+    this->SetArraySize(2, 4);
+    this->SetDisplayName(ScopedCowString("Substract Float").ptr());
+    this->AddPin(0, ScopedCowString("In").ptr(), true, -1);
+    this->AddPin(1, ScopedCowString("Out").ptr(), false, -1);
 
-  this->SetArraySize(2, 4);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v34), "Substract Float", (int)(uintptr_t)(&v21));
-  this->SetDisplayName(&v34);
-  v1 = (void *)(v34 - 12);
-  if ( (uint32_t *)(v34 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v34 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v1);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v35), "In", (int)(uintptr_t)(&v21) + 1);
-  this->AddPin(0, &v35, true, -1);
-  v2 = (void *)(v35 - 12);
-  if ( (uint32_t *)(v35 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v35 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v2);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v36), "Out", (int)(uintptr_t)(&v22));
-  this->AddPin(1, &v36, false, -1);
-  v3 = (void *)(v36 - 12);
-  if ( (uint32_t *)(v36 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v36 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v3);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v27), (char *)&unk_1B15112, (int)(uintptr_t)(&v22) + 3);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v26), "A", (int)(uintptr_t)(&v22) + 1);
-  v17 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorMath.cpp", 226);
-  new (v17) grapher::ActorVariable(v26, grapher::ActorVariable::VAR_FLOAT, 0.0f);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v37), "A", (int)(uintptr_t)(&v22) + 2);
-  this->AddProperty(0, &v37, reinterpret_cast<grapher::ActorVariable *>(v17), true, true, v27, 1);
-  v4 = (void *)(v37 - 12);
-  if ( (uint32_t *)(v37 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v37 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v4);
-  }
-  v5 = (void *)(v26[0] - 12);
-  if ( (uint32_t *)(v26[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v26[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v5);
-  }
-  v6 = (void *)(v27[0] - 12);
-  if ( (uint32_t *)(v27[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v27[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v6);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v29), (char *)&unk_1B15112, (int)(uintptr_t)(&v23) + 2);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v28), "B", (int)(uintptr_t)(&v23));
-  v18 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorMath.cpp", 227);
-  new (v18) grapher::ActorVariable(v28, grapher::ActorVariable::VAR_FLOAT, 0.0f);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v38), "B", (int)(uintptr_t)(&v23) + 1);
-  this->AddProperty(1, &v38, reinterpret_cast<grapher::ActorVariable *>(v18), true, true, v29, 1);
-  v7 = (void *)(v38 - 12);
-  if ( (uint32_t *)(v38 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v38 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v7);
-  }
-  v8 = (void *)(v28[0] - 12);
-  if ( (uint32_t *)(v28[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v28[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v8);
-  }
-  v9 = (void *)(v29[0] - 12);
-  if ( (uint32_t *)(v29[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v29[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v9);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v31), "Result in FLOAT", (int)(uintptr_t)(&v24) + 1);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v30), "Float Result", (int)(uintptr_t)(&v23) + 3);
-  v19 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorMath.cpp", 228);
-  new (v19) grapher::ActorVariable(v30, grapher::ActorVariable::VAR_FLOAT, 0.0f);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v39), "Float Result", (int)(uintptr_t)(&v24));
-  this->AddProperty(2, &v39, reinterpret_cast<grapher::ActorVariable *>(v19), true, true, v31, 2);
-  v10 = (void *)(v39 - 12);
-  if ( (uint32_t *)(v39 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v39 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v10);
-  }
-  v11 = (void *)(v30[0] - 12);
-  if ( (uint32_t *)(v30[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v30[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v11);
-  }
-  v12 = (void *)(v31[0] - 12);
-  if ( (uint32_t *)(v31[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v31[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v12);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v33), "Result in INT", (int)(uintptr_t)(&v25));
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v32), "Int Result", (int)(uintptr_t)(&v24) + 2);
-  v20 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorMath.cpp", 229);
-  new (v20) grapher::ActorVariable(v32, grapher::ActorVariable::VAR_INT, 0);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v40), "Int Result", (int)(uintptr_t)(&v24) + 3);
-  this->AddProperty(3, v40, reinterpret_cast<grapher::ActorVariable *>(v20), true, false, &v33, 2);
-  v13 = (void *)(v40[0] - 12);
-  if ( (uint32_t *)(v40[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v40[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v13);
-  }
-  v14 = (void *)(v32[0] - 12);
-  if ( (uint32_t *)(v32[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v32[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v14);
-  }
-  v16 = (void *)(v33 - 12);
-  if ( (uint32_t *)(v33 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v33 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v16);
-  }
+    {
+        ScopedCowString comment("");
+        ScopedCowString varName("A");
+        auto *defaultVar = new (reinterpret_cast<void *>(static_cast<uintptr_t>(gll_operator_new(sizeof(grapher::ActorVariable), kActorMathSourcePath, 226))))
+            grapher::ActorVariable(varName.ptr(), grapher::ActorVariable::VAR_FLOAT, 0.0f);
+        this->AddProperty(0, ScopedCowString("A").ptr(), defaultVar, true, true, comment.ptr(), PropertyHint_Read);
+    }
+    {
+        ScopedCowString comment("");
+        ScopedCowString varName("B");
+        auto *defaultVar = new (reinterpret_cast<void *>(static_cast<uintptr_t>(gll_operator_new(sizeof(grapher::ActorVariable), kActorMathSourcePath, 227))))
+            grapher::ActorVariable(varName.ptr(), grapher::ActorVariable::VAR_FLOAT, 0.0f);
+        this->AddProperty(1, ScopedCowString("B").ptr(), defaultVar, true, true, comment.ptr(), PropertyHint_Read);
+    }
+    {
+        ScopedCowString comment("Result in FLOAT");
+        ScopedCowString varName("Float Result");
+        auto *defaultVar = new (reinterpret_cast<void *>(static_cast<uintptr_t>(gll_operator_new(sizeof(grapher::ActorVariable), kActorMathSourcePath, 228))))
+            grapher::ActorVariable(varName.ptr(), grapher::ActorVariable::VAR_FLOAT, 0.0f);
+        this->AddProperty(2, ScopedCowString("Float Result").ptr(), defaultVar, true, true, comment.ptr(), PropertyHint_Write);
+    }
+    {
+        ScopedCowString comment("Result in INT");
+        ScopedCowString varName("Int Result");
+        auto *defaultVar = new (reinterpret_cast<void *>(static_cast<uintptr_t>(gll_operator_new(sizeof(grapher::ActorVariable), kActorMathSourcePath, 229))))
+            grapher::ActorVariable(varName.ptr(), grapher::ActorVariable::VAR_INT, 0);
+        this->AddProperty(3, ScopedCowString("Int Result").ptr(), defaultVar, true, false, comment.ptr(), PropertyHint_Write);
+    }
+}
+
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorSubstractFloat::Event
+// Binary VA: 0x13adec0
+// ----------------------------------------------------------------------------
+void grapher::ActorSubstractFloat::Event(int pinIndex, grapher::ActorContext *ctx)
+{
+    if (pinIndex != 0)
+        return;
+
+    const float valueA = GetFloatInput(this, 0, ctx);
+    const float valueB = GetFloatInput(this, 1, ctx);
+    const float diff = valueA - valueB;
+    WriteProperty<float>(this, 2, diff, ctx);
+    WriteProperty<int>(this, 3, static_cast<int>(diff), ctx);
+    this->FireEvent(1, ctx);
 }

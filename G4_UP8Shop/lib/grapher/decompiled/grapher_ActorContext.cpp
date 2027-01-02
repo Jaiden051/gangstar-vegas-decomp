@@ -4,6 +4,112 @@
 
 namespace {
 
+// GNU libstdc++ 32-bit _Rb_tree_node<std::pair<void * const, void *>> layout (24 bytes).
+struct PtrMapNode {
+  uint32_t    color;  // +0x00
+  PtrMapNode *parent; // +0x04
+  PtrMapNode *left;   // +0x08
+  PtrMapNode *right;  // +0x0c
+  uintptr_t   key;    // +0x10
+  void       *value;  // +0x14
+};
+
+void InitEmptyRbTree(G4RbTreeRaw &tree)
+{
+  tree.m_headerColor = 0;
+  tree.m_parent = nullptr;
+  tree.m_left = &tree.m_headerColor;
+  tree.m_right = &tree.m_headerColor;
+  tree.m_nodeCount = 0;
+}
+
+PtrMapNode *GetSentinel(G4RbTreeRaw &tree)
+{
+  return reinterpret_cast<PtrMapNode *>(&tree.m_headerColor);
+}
+
+PtrMapNode *FindPtrMapNode(G4RbTreeRaw &tree, uintptr_t key)
+{
+  PtrMapNode *sentinel = GetSentinel(tree);
+  PtrMapNode *cur = reinterpret_cast<PtrMapNode *>(tree.m_parent);
+  PtrMapNode *candidate = sentinel;
+  while ( cur != nullptr )
+  {
+    if ( cur->key >= key )
+    {
+      candidate = cur;
+      cur = cur->left;
+    }
+    else
+    {
+      cur = cur->right;
+    }
+  }
+  if ( candidate != sentinel && candidate->key <= key )
+    return candidate;
+  return nullptr;
+}
+
+PtrMapNode *FindOrInsertPtrMapNode(G4RbTreeRaw &tree, uintptr_t key)
+{
+  PtrMapNode *sentinel = GetSentinel(tree);
+  PtrMapNode *parent = sentinel;
+  PtrMapNode *cur = reinterpret_cast<PtrMapNode *>(tree.m_parent);
+  bool insertLeft = true;
+
+  while ( cur != nullptr )
+  {
+    parent = cur;
+    if ( key < cur->key )
+    {
+      insertLeft = true;
+      cur = cur->left;
+    }
+    else
+    {
+      insertLeft = false;
+      cur = cur->right;
+    }
+  }
+
+  PtrMapNode *existing = parent;
+  if ( insertLeft )
+  {
+    if ( parent != reinterpret_cast<PtrMapNode *>(tree.m_left) )
+      existing = reinterpret_cast<PtrMapNode *>(sub_19048F0(parent));
+    else
+      existing = nullptr;
+  }
+
+  if ( existing != nullptr && existing->key >= key )
+    return existing;
+
+  auto *node = reinterpret_cast<PtrMapNode *>(opNew(sizeof(PtrMapNode)));
+  node->key = key;
+  node->value = nullptr;
+
+  const bool leftChild = (parent == sentinel) || (key < parent->key);
+  sub_1904970(leftChild ? 1 : 0, node, parent, sentinel);
+  ++tree.m_nodeCount;
+  return node;
+}
+
+void CloneHolderInto(grapher::ActorVariable *dst, const grapher::ActorVariable *src)
+{
+  if ( dst->m_debugInfos != nullptr )
+    dst->m_debugInfos->m_dirty = false;
+
+  grapher::Holder *cloned = nullptr;
+  if ( src->m_value.m_holder != nullptr )
+    cloned = reinterpret_cast<grapher::Holder *>(
+        static_cast<uintptr_t>(G4_VCALL<int>(src->m_value.m_holder, 48)));
+
+  grapher::Holder *oldHolder = dst->m_value.m_holder;
+  dst->m_value.m_holder = cloned;
+  if ( oldHolder != nullptr )
+    G4_VCALL<void>(oldHolder, 44);
+}
+
 void DestroyDefaultActorContext(void *p)
 {
   reinterpret_cast<grapher::ActorContext *>(p)->ActorContext::~ActorContext();
@@ -27,46 +133,27 @@ grapher::ActorContext *GetDefaultActorContext()
 // Binary VA: 0x13bfe30
 // ----------------------------------------------------------------------------
 grapher::ActorContext::ActorContext(const char *name)
+  : m_name(nullptr)
 {
-  const char *v2;
-  uint32_t *v5;
-  size_t v6;
+  InitEmptyRbTree(m_customVars);
+  InitEmptyRbTree(m_actorVars);
 
-  v2 = name;
-  *((uint32_t *)this + 2) = 0;
-  *((uint32_t *)this + 3) = 0;
-  *((uint32_t *)this + 4) = (uint32_t)(uintptr_t)((char *)this + 8);
-  *((uint32_t *)this + 5) = (uint32_t)(uintptr_t)((char *)this + 8);
-  *((uint32_t *)this + 6) = 0;
-  *((uint32_t *)this + 8) = 0;
-  *((uint32_t *)this + 9) = 0;
-  *((uint32_t *)this + 12) = 0;
-  *((uint32_t *)this + 10) = (uint32_t)(uintptr_t)((char *)this + 32);
-  *((uint32_t *)this + 11) = (uint32_t)(uintptr_t)((char *)this + 32);
-  m_name = nullptr;
   ActorManager *mgr = ActorManager::GetInstance();
   if ( (mgr->m_grapherMode & 0x20u) != 0 )
   {
-    v5 = (uint32_t *)gll_operator_new(4u, "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorContext.cpp", 26);
-    *v5 = (uint32_t)(uintptr_t)(&dword_213B814);
-    m_name = reinterpret_cast<G4CowStringSlot *>(v5);
+    auto *nameSlot = reinterpret_cast<G4CowStringSlot *>(
+        gll_operator_new(sizeof(G4CowStringSlot),
+                         "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorContext.cpp",
+                         26));
+    nameSlot->data = reinterpret_cast<char *>(&dword_213B814);
+    m_name = nameSlot;
   }
-  else
+
+  if ( m_name != nullptr )
   {
-    v5 = reinterpret_cast<uint32_t *>(m_name);
-  }
-  if ( v5 != nullptr )
-  {
-    if ( name != nullptr )
-    {
-      v6 = strlen(name);
-    }
-    else
-    {
-      v6 = 7;
-      v2 = "unknown";
-    }
-    g4_std_compat::string_assign((int)(uintptr_t)(v5), v2, v6);
+    const char *srcName = (name != nullptr) ? name : "unknown";
+    const size_t srcLen = (name != nullptr) ? std::strlen(name) : 7u;
+    g4_std_compat::string_assign(m_name, srcName, srcLen);
   }
 }
 
@@ -76,33 +163,10 @@ grapher::ActorContext::ActorContext(const char *name)
 // ----------------------------------------------------------------------------
 int grapher::ActorContext::_GetAValue(ActorVariable *var)
 {
-  int result;
-  uint32_t *v3;
-  uint32_t *v4;
-
-  result = 0;
-  v3 = *((uint32_t **)this + 9);
-  if ( v3 != nullptr )
-  {
-    v4 = (uint32_t *)((char *)this + 32);
-    do
-    {
-      while ( v3[4] >= (unsigned int)(uintptr_t)(var) )
-      {
-        v4 = v3;
-        v3 = (uint32_t *)v3[2];
-        if ( v3 == nullptr )
-          goto LABEL_6;
-      }
-      v3 = (uint32_t *)v3[3];
-    }
-    while ( v3 != nullptr );
-LABEL_6:
-    result = 0;
-    if ( v4 != (uint32_t *)((char *)this + 32) && v4[4] <= (unsigned int)(uintptr_t)(var) )
-      return v4[5];
-  }
-  return result;
+  PtrMapNode *node = FindPtrMapNode(m_actorVars, reinterpret_cast<uintptr_t>(var));
+  if ( node != nullptr )
+    return static_cast<int>(reinterpret_cast<uintptr_t>(node->value));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -111,33 +175,12 @@ LABEL_6:
 // ----------------------------------------------------------------------------
 void grapher::ActorContext::_ResetAValue(ActorVariable *var)
 {
-  uint32_t *v2;
-  uint32_t *v3;
-  void *v4;
-
-  v2 = *((uint32_t **)this + 9);
-  if ( v2 != nullptr )
+  PtrMapNode *node = FindPtrMapNode(m_actorVars, reinterpret_cast<uintptr_t>(var));
+  if ( node != nullptr )
   {
-    v3 = (uint32_t *)((char *)this + 32);
-    do
-    {
-      while ( v2[4] >= (unsigned int)(uintptr_t)(var) )
-      {
-        v3 = v2;
-        v2 = (uint32_t *)v2[2];
-        if ( v2 == nullptr )
-          goto LABEL_6;
-      }
-      v2 = (uint32_t *)v2[3];
-    }
-    while ( v2 != nullptr );
-LABEL_6:
-    if ( (uint32_t *)((char *)this + 32) != v3 && v3[4] <= (unsigned int)(uintptr_t)(var) )
-    {
-      v4 = (void *)sub_1904AE0(v3, (char *)this + 32);
-      opDelete(v4);
-      --*((uint32_t *)this + 12);
-    }
+    void *unlinked = reinterpret_cast<void *>(sub_1904AE0(node, GetSentinel(m_actorVars)));
+    opDelete(unlinked);
+    --m_actorVars.m_nodeCount;
   }
 }
 
@@ -147,315 +190,38 @@ LABEL_6:
 // ----------------------------------------------------------------------------
 grapher::ActorVariable * grapher::ActorContext::_SetAValue(ActorVariable *var, ActorVariable *val)
 {
-  char *v3;
-  ActorVariable *v4;
-  char *v5;
-  char *v6;
-  ActorVariable *v7;
-  char *v8;
-  ActorVariable *result;
-  int v10;
-  ActorVariable *v11;
-  int v12;
-  ActorVariable *v13;
-  char v14; // di
-  int v15;
-  char v16; // bp
-  int v17;
-  char *v18;
-  char *v19;
-  int v20;
-  unsigned int v21;
-  char v22;
-  bool v23;
-  int v24;
-  int v25;
-  char v26; // bp
-  int v27;
-  int v28;
-  char v29; // bp
-  int v30;
-  char *v31;
-  char *v32;
-  char *v33;
-  ActorVariable *v34;
-  char *v35;
-  char *v36;
-  char *v37;
-  char *v38;
-  char *v39;
-  char *v40;
-  char v41;
-  ActorVariable *v42;
-  int v43;
-  char *v44;
-  char *v45;
+  const uintptr_t key = reinterpret_cast<uintptr_t>(var);
+  PtrMapNode *existing = FindPtrMapNode(m_actorVars, key);
+  if ( existing != nullptr )
+  {
+    auto *oldVal = reinterpret_cast<ActorVariable *>(existing->value);
+    if ( oldVal != val && oldVal != nullptr )
+    {
+      oldVal->~ActorVariable();
+      opDelete(oldVal);
+    }
+    existing->value = val;
+    return reinterpret_cast<ActorVariable *>(existing);
+  }
 
-  v3 = (char *)this + 32;
-  v4 = *((ActorVariable **)this + 9);
-  if ( v4 != nullptr )
-  {
-    v5 = (char *)this + 32;
-    v6 = *((char **)this + 9);
-    do
-    {
-      while ( *((uint32_t *)v6 + 4) >= (unsigned int)(uintptr_t)(var) )
-      {
-        v5 = v6;
-        v6 = *((char **)v6 + 2);
-        if ( v6 == nullptr )
-          goto LABEL_6;
-      }
-      v6 = *((char **)v6 + 3);
-    }
-    while ( v6 != nullptr );
-LABEL_6:
-    if ( v3 == v5
-      || *((uint32_t *)v5 + 4) > (unsigned int)(uintptr_t)(var)
-      || (v7 = *((ActorVariable **)v5 + 5)) == val
-      || v7 == nullptr
-      || (v7->~ActorVariable(),
-          opDelete(v7),
-          v3 = (char *)this + 32,
-          (v4 = *((ActorVariable **)this + 9)) != nullptr) )
-    {
-      v8 = v3;
-      for ( result = v4; result != nullptr; result = *((ActorVariable **)result + 3) )
-      {
-        while ( *((uint32_t *)result + 4) >= (unsigned int)(uintptr_t)(var) )
-        {
-          v8 = (char *)result;
-          result = *((ActorVariable **)result + 2);
-          if ( result == nullptr )
-            goto LABEL_15;
-        }
-      }
-LABEL_15:
-      if ( v3 != v8 )
-      {
-        if ( *((uint32_t *)v8 + 4) <= (unsigned int)(uintptr_t)(var) )
-          goto LABEL_24;
-        v45 = *((char **)this + 10);
-        if ( v45 == v8 )
-        {
-          v37 = v3;
-          v28 = opNew(0x18u);
-          v8 = (char *)v28;
-          if ( v28 != -16 )
-          {
-            *(uint32_t *)(v28 + 16) = (uint32_t)(uintptr_t)(var);
-            *(uint32_t *)(v28 + 20) = 0;
-          }
-          result = (ActorVariable *)sub_1904970(1, v28, v45, v37);
-          goto LABEL_23;
-        }
-        v32 = v3;
-        v39 = v8;
-        v10 = sub_1904940(v8);
-        v43 = v10;
-        v11 = (ActorVariable *)v32;
-        if ( *(uint32_t *)(v10 + 16) < (unsigned int)(uintptr_t)(var) )
-        {
-          if ( *(uint32_t *)(v10 + 12) != 0 )
-          {
-            v12 = opNew(0x18u);
-            v8 = (char *)v12;
-            if ( v12 != -16 )
-            {
-              *(uint32_t *)(v12 + 16) = (uint32_t)(uintptr_t)(var);
-              *(uint32_t *)(v12 + 20) = 0;
-            }
-            result = (ActorVariable *)sub_1904970(1, v12, v39, v32);
-LABEL_23:
-            ++*((uint32_t *)this + 12);
-            goto LABEL_24;
-          }
-          v26 = v32 == (char *)v10;
-          v27 = opNew(0x18u);
-          v8 = (char *)v27;
-          if ( v27 != -16 )
-          {
-            *(uint32_t *)(v27 + 16) = (uint32_t)(uintptr_t)(var);
-            *(uint32_t *)(v27 + 20) = 0;
-          }
-          result = (ActorVariable *)sub_1904970(v26, v27, v43, v32);
-LABEL_36:
-          ++*((uint32_t *)this + 12);
-          goto LABEL_24;
-        }
-        while ( 1 )
-        {
-          result = *((ActorVariable **)v4 + 4);
-          if ( result > var )
-          {
-            v13 = *((ActorVariable **)v4 + 2);
-            v14 = 1;
-          }
-          else
-          {
-            v13 = *((ActorVariable **)v4 + 3);
-            v14 = 0;
-          }
-          if ( v13 == nullptr )
-            break;
-          v4 = v13;
-        }
-        v22 = v14;
-        v8 = (char *)v4;
-        if ( v22 != 0 )
-        {
-          if ( v45 == (char *)v4 )
-          {
-LABEL_46:
-            v23 = true;
-            if ( v11 != v4 )
-              v23 = *((uint32_t *)v4 + 4) > (unsigned int)(uintptr_t)(var);
-            v41 = v23;
-            v34 = v11;
-            v24 = opNew(0x18u);
-            v8 = (char *)v24;
-            if ( v24 != -16 )
-            {
-              *(uint32_t *)(v24 + 16) = (uint32_t)(uintptr_t)(var);
-              *(uint32_t *)(v24 + 20) = 0;
-            }
-            result = (ActorVariable *)sub_1904970(v41, v24, v4, v34);
-            ++*((uint32_t *)this + 12);
-            goto LABEL_24;
-          }
-          v8 = (char *)sub_19048F0(v4);
-          v11 = (ActorVariable *)v32;
-          result = *((ActorVariable **)v8 + 4);
-        }
-        if ( result >= var )
-          goto LABEL_24;
-        goto LABEL_46;
-      }
-    }
-  }
-  if ( *((uint32_t *)this + 12) != 0 )
-  {
-    v15 = *((uint32_t *)this + 11);
-    if ( *(uint32_t *)(v15 + 16) < (unsigned int)(uintptr_t)(var) )
-    {
-      v40 = *((char **)this + 11);
-      v33 = v3;
-      v16 = v3 == (char *)v15;
-      v17 = opNew(0x18u);
-      v8 = (char *)v17;
-      v18 = v40;
-      if ( v17 != -16 )
-      {
-        *(uint32_t *)(v17 + 16) = (uint32_t)(uintptr_t)(var);
-        *(uint32_t *)(v17 + 20) = 0;
-      }
-      v31 = v33;
-LABEL_35:
-      result = (ActorVariable *)sub_1904970(v16, v8, v18, v31);
-      goto LABEL_36;
-    }
-  }
-  v8 = (char *)v4;
-  if ( v4 != nullptr )
-  {
-    while ( 1 )
-    {
-      v21 = *((uint32_t *)v8 + 4);
-      if ( v21 > (unsigned int)(uintptr_t)(var) )
-      {
-        v19 = *((char **)v8 + 2);
-        v20 = 1;
-      }
-      else
-      {
-        v19 = *((char **)v8 + 3);
-        v20 = 0;
-      }
-      if ( v19 == nullptr )
-        break;
-      v8 = v19;
-    }
-    result = (ActorVariable *)v20;
-    v44 = v8;
-    if ( (uint8_t)v20 == 0 )
-      goto LABEL_52;
-  }
-  else
-  {
-    v8 = v3;
-  }
-  if ( *((char **)this + 10) != v8 )
-  {
-    v36 = v3;
-    result = (ActorVariable *)sub_19048F0(v8);
-    v21 = *((uint32_t *)result + 4);
-    v44 = v8;
-    v3 = v36;
-    v8 = (char *)result;
-LABEL_52:
-    if ( v21 >= (unsigned int)(uintptr_t)(var) )
-      goto LABEL_24;
-    v16 = 1;
-    if ( v3 != v44 )
-      v16 = *((uint32_t *)v44 + 4) > (unsigned int)(uintptr_t)(var);
-    v35 = v3;
-    v25 = opNew(0x18u);
-    v8 = (char *)v25;
-    if ( v25 != -16 )
-    {
-      *(uint32_t *)(v25 + 16) = (uint32_t)(uintptr_t)(var);
-      *(uint32_t *)(v25 + 20) = 0;
-    }
-    v31 = v35;
-    v18 = v44;
-    goto LABEL_35;
-  }
-  v29 = 1;
-  if ( v3 != v8 )
-    v29 = *((uint32_t *)v8 + 4) > (unsigned int)(uintptr_t)(var);
-  v38 = v3;
-  v30 = opNew(0x18u);
-  if ( v30 != -16 )
-  {
-    *(uint32_t *)(v30 + 16) = (uint32_t)(uintptr_t)(var);
-    *(uint32_t *)(v30 + 20) = 0;
-  }
-  v42 = (ActorVariable *)v30;
-  sub_1904970(v29, v30, v8, v38);
-  ++*((uint32_t *)this + 12);
-  result = v42;
-  v8 = (char *)v42;
-LABEL_24:
-  *((uint32_t *)v8 + 5) = (uint32_t)(uintptr_t)(val);
-  return result;
+  PtrMapNode *inserted = FindOrInsertPtrMapNode(m_actorVars, key);
+  inserted->value = val;
+  return reinterpret_cast<ActorVariable *>(inserted);
 }
 
 // ----------------------------------------------------------------------------
 // Function: grapher::ActorContext::RegisterAVar
 // Binary VA: 0x13c0460
 // ----------------------------------------------------------------------------
-int grapher::ActorContext::RegisterAVar()
+int grapher::ActorContext::RegisterAVar(ActorVariable *var)
 {
-  ActorVariable *v1;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-
-  v1 = (ActorVariable *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorContext.cpp", 118);
-  new (v1) ActorVariable();
-  v2 = *((uint32_t *)v1 + 3);
-  if ( v2 != 0 )
-    *(uint8_t *)(v2 + 20) = 0;
-  v3 = *((uint32_t *)this + 1);
-  v4 = 0;
-  if ( v3 != 0 )
-    v4 = (*(int (**)(uint32_t))(*(uint32_t *)v3 + 48))(*((uint32_t *)this + 1));
-  v5 = *((uint32_t *)v1 + 1);
-  *((uint32_t *)v1 + 1) = v4;
-  if ( v5 != 0 )
-    G4_VCALL<void>(v5, 44);
-  return (int)(uintptr_t)(GetDefaultActorContext()->_SetAValue(reinterpret_cast<ActorVariable *>(this), v1));
+  auto *copy = reinterpret_cast<ActorVariable *>(
+      gll_operator_new(sizeof(ActorVariable),
+                       "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorContext.cpp",
+                       118));
+  new (copy) ActorVariable();
+  CloneHolderInto(copy, var);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(GetDefaultActorContext()->_SetAValue(var, copy)));
 }
 
 // ----------------------------------------------------------------------------
@@ -464,54 +230,33 @@ int grapher::ActorContext::RegisterAVar()
 // ----------------------------------------------------------------------------
 int grapher::ActorContext::LoadAVar(ActorVariable *var)
 {
-  ActorVariable *AValue;
-  int v3;
-  int v4;
-  int result;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-
-  AValue = reinterpret_cast<ActorVariable *>(static_cast<uintptr_t>(_GetAValue(var)));
-  if ( AValue == nullptr )
+  auto *saved = reinterpret_cast<ActorVariable *>(static_cast<uintptr_t>(_GetAValue(var)));
+  if ( saved == nullptr )
   {
-    v11 = GetDefaultActorContext()->_GetAValue(var);
-    AValue = (ActorVariable *)gll_operator_new(
-                                 0x10u,
-                                 "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorContext.cpp",
-                                 142);
-    new (AValue) ActorVariable();
-    if ( v11 != 0 )
-    {
-      v7 = *((uint32_t *)AValue + 3);
-      if ( v7 != 0 )
-        *(uint8_t *)(v7 + 20) = 0;
-      v8 = *(uint32_t *)(v11 + 4);
-      v9 = 0;
-      if ( v8 != 0 )
-        v9 = G4_VCALL<int>(v8, 48);
-      v10 = *((uint32_t *)AValue + 1);
-      *((uint32_t *)AValue + 1) = v9;
-      if ( v10 != 0 )
-        G4_VCALL<void>(v10, 44);
-    }
-    _SetAValue(var, AValue);
+    auto *defaultVal = reinterpret_cast<ActorVariable *>(
+        static_cast<uintptr_t>(GetDefaultActorContext()->_GetAValue(var)));
+    saved = reinterpret_cast<ActorVariable *>(
+        gll_operator_new(sizeof(ActorVariable),
+                         "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorContext.cpp",
+                         142));
+    new (saved) ActorVariable();
+    if ( defaultVal != nullptr )
+      CloneHolderInto(saved, defaultVal);
+    _SetAValue(var, saved);
   }
-  v3 = *((uint32_t *)var + 3);
-  if ( v3 != 0 )
-    *(uint8_t *)(v3 + 20) = 0;
-  v4 = *((uint32_t *)AValue + 1);
-  result = 0;
-  if ( v4 != 0 )
-    result = (*(int (**)(uint32_t))(*(uint32_t *)v4 + 48))(*((uint32_t *)AValue + 1));
-  v6 = *((uint32_t *)var + 1);
-  *((uint32_t *)var + 1) = result;
-  if ( v6 != 0 )
-    return G4_VCALL<int>(v6, 44);
-  return result;
+
+  if ( var->m_debugInfos != nullptr )
+    var->m_debugInfos->m_dirty = false;
+
+  int clonedHolder = 0;
+  if ( saved->m_value.m_holder != nullptr )
+    clonedHolder = G4_VCALL<int>(saved->m_value.m_holder, 48);
+
+  Holder *oldHolder = var->m_value.m_holder;
+  var->m_value.m_holder = reinterpret_cast<Holder *>(static_cast<uintptr_t>(clonedHolder));
+  if ( oldHolder != nullptr )
+    return G4_VCALL<int>(oldHolder, 44);
+  return clonedHolder;
 }
 
 // ----------------------------------------------------------------------------
@@ -520,34 +265,29 @@ int grapher::ActorContext::LoadAVar(ActorVariable *var)
 // ----------------------------------------------------------------------------
 int grapher::ActorContext::SaveAVar(ActorVariable *var)
 {
-  ActorVariable *AValue;
-  int v3;
-  int v4;
-  int result;
-  int v6;
-
-  AValue = reinterpret_cast<ActorVariable *>(static_cast<uintptr_t>(_GetAValue(var)));
-  if ( AValue == nullptr )
+  auto *saved = reinterpret_cast<ActorVariable *>(static_cast<uintptr_t>(_GetAValue(var)));
+  if ( saved == nullptr )
   {
-    AValue = (ActorVariable *)gll_operator_new(
-                                 0x10u,
-                                 "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorContext.cpp",
-                                 161);
-    new (AValue) ActorVariable();
-    _SetAValue(var, AValue);
+    saved = reinterpret_cast<ActorVariable *>(
+        gll_operator_new(sizeof(ActorVariable),
+                         "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorContext.cpp",
+                         161));
+    new (saved) ActorVariable();
+    _SetAValue(var, saved);
   }
-  v3 = *((uint32_t *)AValue + 3);
-  if ( v3 != 0 )
-    *(uint8_t *)(v3 + 20) = 0;
-  v4 = *((uint32_t *)var + 1);
-  result = 0;
-  if ( v4 != 0 )
-    result = (*(int (**)(uint32_t))(*(uint32_t *)v4 + 48))(*((uint32_t *)var + 1));
-  v6 = *((uint32_t *)AValue + 1);
-  *((uint32_t *)AValue + 1) = result;
-  if ( v6 != 0 )
-    return G4_VCALL<int>(v6, 44);
-  return result;
+
+  if ( saved->m_debugInfos != nullptr )
+    saved->m_debugInfos->m_dirty = false;
+
+  int clonedHolder = 0;
+  if ( var->m_value.m_holder != nullptr )
+    clonedHolder = G4_VCALL<int>(var->m_value.m_holder, 48);
+
+  Holder *oldHolder = saved->m_value.m_holder;
+  saved->m_value.m_holder = reinterpret_cast<Holder *>(static_cast<uintptr_t>(clonedHolder));
+  if ( oldHolder != nullptr )
+    return G4_VCALL<int>(oldHolder, 44);
+  return clonedHolder;
 }
 
 // ----------------------------------------------------------------------------
@@ -556,40 +296,18 @@ int grapher::ActorContext::SaveAVar(ActorVariable *var)
 // ----------------------------------------------------------------------------
 void grapher::ActorContext::DelAValue(ActorVariable *var)
 {
-  uint32_t *v2;
-  uint32_t *v3;
-  void *v4;
-  ActorVariable *v5;
-
-  v2 = *((uint32_t **)this + 9);
-  if ( v2 != nullptr )
+  PtrMapNode *node = FindPtrMapNode(m_actorVars, reinterpret_cast<uintptr_t>(var));
+  if ( node != nullptr )
   {
-    v3 = (uint32_t *)((char *)this + 32);
-    do
+    auto *saved = reinterpret_cast<ActorVariable *>(node->value);
+    if ( saved != nullptr )
     {
-      while ( v2[4] >= (unsigned int)(uintptr_t)(var) )
-      {
-        v3 = v2;
-        v2 = (uint32_t *)v2[2];
-        if ( v2 == nullptr )
-          goto LABEL_6;
-      }
-      v2 = (uint32_t *)v2[3];
+      saved->~ActorVariable();
+      opDelete(saved);
     }
-    while ( v2 != nullptr );
-LABEL_6:
-    if ( (uint32_t *)((char *)this + 32) != v3 && v3[4] <= (unsigned int)(uintptr_t)(var) )
-    {
-      if ( v3[5] != 0 )
-      {
-        v5 = (ActorVariable *)v3[5];
-        v5->~ActorVariable();
-        opDelete(v5);
-      }
-      v4 = (void *)sub_1904AE0(v3, (char *)this + 32);
-      opDelete(v4);
-      --*((uint32_t *)this + 12);
-    }
+    void *unlinked = reinterpret_cast<void *>(sub_1904AE0(node, GetSentinel(m_actorVars)));
+    opDelete(unlinked);
+    --m_actorVars.m_nodeCount;
   }
 }
 
@@ -597,9 +315,9 @@ LABEL_6:
 // Function: grapher::ActorContext::UnRegisterAVar
 // Binary VA: 0x13c0830
 // ----------------------------------------------------------------------------
-void grapher::ActorContext::UnRegisterAVar()
+void grapher::ActorContext::UnRegisterAVar(ActorVariable *var)
 {
-  GetDefaultActorContext()->DelAValue(reinterpret_cast<ActorVariable *>(this));
+  GetDefaultActorContext()->DelAValue(var);
 }
 
 // ----------------------------------------------------------------------------
@@ -608,37 +326,14 @@ void grapher::ActorContext::UnRegisterAVar()
 // ----------------------------------------------------------------------------
 void grapher::ActorContext::_DelCValue(void *key)
 {
-  uint32_t *v2;
-  uint32_t *v3;
-  int v4;
-  void *v5;
-
-  v2 = *((uint32_t **)this + 3);
-  if ( v2 != nullptr )
+  PtrMapNode *node = FindPtrMapNode(m_customVars, reinterpret_cast<uintptr_t>(key));
+  if ( node != nullptr )
   {
-    v3 = (uint32_t *)((char *)this + 8);
-    do
-    {
-      while ( v2[4] >= (unsigned int)(uintptr_t)(key) )
-      {
-        v3 = v2;
-        v2 = (uint32_t *)v2[2];
-        if ( v2 == nullptr )
-          goto LABEL_6;
-      }
-      v2 = (uint32_t *)v2[3];
-    }
-    while ( v2 != nullptr );
-LABEL_6:
-    if ( (uint32_t *)((char *)this + 8) != v3 && v3[4] <= (unsigned int)(uintptr_t)(key) )
-    {
-      v4 = v3[5];
-      if ( v4 != 0 )
-        (*(void (**)(uint32_t))(*(uint32_t *)v4 + 4))(v3[5]);
-      v5 = (void *)sub_1904AE0(v3, (char *)this + 8);
-      opDelete(v5);
-      --*((uint32_t *)this + 6);
-    }
+    if ( node->value != nullptr )
+      G4_VCALL<void>(node->value, 4);
+    void *unlinked = reinterpret_cast<void *>(sub_1904AE0(node, GetSentinel(m_customVars)));
+    opDelete(unlinked);
+    --m_customVars.m_nodeCount;
   }
 }
 
@@ -648,306 +343,41 @@ LABEL_6:
 // ----------------------------------------------------------------------------
 void grapher::ActorContext::Reset()
 {
-  ActorContext *v1;
-  char *v2;
-  int v3;
-  uint32_t *j;
-  int v5;
-  int v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  uint32_t *v9;
-  uint32_t *v10;
-  uint32_t *v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  uint32_t *v14;
-  ActorVariable **v15;
-  ActorVariable *v16;
-  int v17;
-  uint32_t *m;
-  int v19;
-  int v20;
-  uint32_t *v21;
-  uint32_t *v22;
-  uint32_t *v23;
-  uint32_t *v24;
-  uint32_t *v25;
-  uint32_t *v26;
-  uint32_t *v27;
-  uint32_t *v28;
-  uint32_t *v29;
-  uint32_t *v30;
-  uint32_t *v31;
-  uint32_t *v32;
-  uint32_t *v33;
-  uint32_t *v34;
-  uint32_t *v35;
-  uint32_t *v36;
-  uint32_t *v37;
-  uint32_t *v38;
-  uint32_t *v39;
-  uint32_t *v40;
-  uint32_t *v41;
-  uint32_t *v42;
-  uint32_t *v43;
-  uint32_t *v44;
-  char *i;
-  ActorVariable **k;
-  ActorContext *v47;
+  PtrMapNode *customSentinel = GetSentinel(m_customVars);
+  for ( auto *it = reinterpret_cast<PtrMapNode *>(m_customVars.m_left);
+        it != customSentinel;
+        it = reinterpret_cast<PtrMapNode *>(sub_1904890(it)) )
+  {
+    if ( it->value != nullptr )
+      G4_VCALL<void>(it->value, 4);
+  }
+  if ( m_customVars.m_parent != nullptr )
+  {
+    g4_std::Rb_tree_void_pair_void_const_gra_635ee2::M_erase(
+        static_cast<int>(reinterpret_cast<uintptr_t>(&m_customVars)),
+        reinterpret_cast<uint32_t *>(m_customVars.m_parent));
+  }
+  InitEmptyRbTree(m_customVars);
 
-  v1 = this;
-  v2 = *((char **)this + 4);
-  for ( i = (char *)this + 8; i != v2; v2 = (char *)sub_1904890(v2) )
+  PtrMapNode *actorSentinel = GetSentinel(m_actorVars);
+  for ( auto *it = reinterpret_cast<PtrMapNode *>(m_actorVars.m_left);
+        it != actorSentinel;
+        it = reinterpret_cast<PtrMapNode *>(sub_1904890(it)) )
   {
-    v3 = *((uint32_t *)v2 + 5);
-    if ( v3 != 0 )
-      (*(void (**)(uint32_t))(*(uint32_t *)v3 + 4))(*((uint32_t *)v2 + 5));
-  }
-  v33 = *((uint32_t **)this + 3);
-  if ( v33 != nullptr )
-  {
-    for ( j = *((uint32_t **)this + 3); ; j = v14 )
+    auto *saved = reinterpret_cast<ActorVariable *>(it->value);
+    if ( saved != nullptr )
     {
-      v35 = (uint32_t *)j[3];
-      if ( v35 != nullptr )
-      {
-        while ( 1 )
-        {
-          v37 = (uint32_t *)v35[3];
-          if ( v37 != nullptr )
-          {
-            while ( 1 )
-            {
-              v39 = (uint32_t *)v37[3];
-              if ( v39 != nullptr )
-              {
-                while ( 1 )
-                {
-                  v41 = (uint32_t *)v39[3];
-                  if ( v41 != nullptr )
-                  {
-                    while ( 1 )
-                    {
-                      v43 = (uint32_t *)v41[3];
-                      if ( v43 != nullptr )
-                      {
-                        while ( 1 )
-                        {
-                          v31 = (uint32_t *)v43[3];
-                          if ( v31 != nullptr )
-                          {
-                            while ( 1 )
-                            {
-                              v29 = (uint32_t *)v31[3];
-                              if ( v29 != nullptr )
-                              {
-                                while ( 1 )
-                                {
-                                  v5 = v29[3];
-                                  if ( v5 != 0 )
-                                  {
-                                    while ( 1 )
-                                    {
-                                      g4_std::Rb_tree_void_pair_void_const_gra_635ee2::M_erase(
-                                        (int)(uintptr_t)(this) + 4,
-                                        *(void **)(v5 + 12));
-                                      v6 = *(uint32_t *)(v5 + 8);
-                                      opDelete((void *)v5);
-                                      if ( v6 == 0 )
-                                        break;
-                                      v5 = v6;
-                                    }
-                                  }
-                                  v7 = (uint32_t *)v29[2];
-                                  opDelete(v29);
-                                  if ( v7 == nullptr )
-                                    break;
-                                  v29 = v7;
-                                }
-                              }
-                              v8 = (uint32_t *)v31[2];
-                              opDelete(v31);
-                              if ( v8 == nullptr )
-                                break;
-                              v31 = v8;
-                            }
-                          }
-                          v9 = (uint32_t *)v43[2];
-                          opDelete(v43);
-                          if ( v9 == nullptr )
-                            break;
-                          v43 = v9;
-                        }
-                      }
-                      v10 = (uint32_t *)v41[2];
-                      opDelete(v41);
-                      if ( v10 == nullptr )
-                        break;
-                      v41 = v10;
-                    }
-                  }
-                  v11 = (uint32_t *)v39[2];
-                  opDelete(v39);
-                  if ( v11 == nullptr )
-                    break;
-                  v39 = v11;
-                }
-              }
-              v12 = (uint32_t *)v37[2];
-              opDelete(v37);
-              if ( v12 == nullptr )
-                break;
-              v37 = v12;
-            }
-          }
-          v13 = (uint32_t *)v35[2];
-          opDelete(v35);
-          if ( v13 == nullptr )
-            break;
-          v35 = v13;
-        }
-      }
-      v14 = (uint32_t *)v33[2];
-      opDelete(v33);
-      if ( v14 == nullptr )
-        break;
-      v33 = v14;
-    }
-    v1 = this;
-  }
-  v15 = *((ActorVariable ***)v1 + 10);
-  *((uint32_t *)v1 + 4) = (uint32_t)(uintptr_t)(i);
-  *((uint32_t *)v1 + 5) = (uint32_t)(uintptr_t)(i);
-  *((uint32_t *)v1 + 3) = 0;
-  *((uint32_t *)v1 + 6) = 0;
-  for ( k = (ActorVariable **)((char *)v1 + 32); k != v15; v15 = (ActorVariable **)sub_1904890(v15) )
-  {
-    v16 = v15[5];
-    if ( v16 != nullptr )
-    {
-      v16->~ActorVariable();
-      opDelete(v16);
+      saved->~ActorVariable();
+      opDelete(saved);
     }
   }
-  v36 = *((uint32_t **)v1 + 9);
-  if ( v36 != nullptr )
+  if ( m_actorVars.m_parent != nullptr )
   {
-    v17 = (int)(uintptr_t)(v1) + 28;
-    v47 = v1;
-    for ( m = *((uint32_t **)v1 + 9); ; m = v28 )
-    {
-      v32 = (uint32_t *)m[3];
-      if ( v32 != nullptr )
-      {
-        while ( 1 )
-        {
-          v38 = (uint32_t *)v32[3];
-          if ( v38 != nullptr )
-          {
-            while ( 1 )
-            {
-              v40 = (uint32_t *)v38[3];
-              if ( v40 != nullptr )
-              {
-                while ( 1 )
-                {
-                  v34 = (uint32_t *)v40[3];
-                  if ( v34 != nullptr )
-                  {
-                    while ( 1 )
-                    {
-                      v42 = (uint32_t *)v34[3];
-                      if ( v42 != nullptr )
-                      {
-                        while ( 1 )
-                        {
-                          v44 = (uint32_t *)v42[3];
-                          if ( v44 != nullptr )
-                          {
-                            while ( 1 )
-                            {
-                              v30 = (uint32_t *)v44[3];
-                              if ( v30 != nullptr )
-                              {
-                                while ( 1 )
-                                {
-                                  v19 = v30[3];
-                                  if ( v19 != 0 )
-                                  {
-                                    while ( 1 )
-                                    {
-                                      g4_std::Rb_tree_grapher_ActorVariable_pa_d58c83::M_erase(
-                                        v17,
-                                        *(void **)(v19 + 12));
-                                      v20 = *(uint32_t *)(v19 + 8);
-                                      opDelete((void *)v19);
-                                      if ( v20 == 0 )
-                                        break;
-                                      v19 = v20;
-                                    }
-                                  }
-                                  v21 = (uint32_t *)v30[2];
-                                  opDelete(v30);
-                                  if ( v21 == nullptr )
-                                    break;
-                                  v30 = v21;
-                                }
-                              }
-                              v22 = (uint32_t *)v44[2];
-                              opDelete(v44);
-                              if ( v22 == nullptr )
-                                break;
-                              v44 = v22;
-                            }
-                          }
-                          v23 = (uint32_t *)v42[2];
-                          opDelete(v42);
-                          if ( v23 == nullptr )
-                            break;
-                          v42 = v23;
-                        }
-                      }
-                      v24 = (uint32_t *)v34[2];
-                      opDelete(v34);
-                      if ( v24 == nullptr )
-                        break;
-                      v34 = v24;
-                    }
-                  }
-                  v25 = (uint32_t *)v40[2];
-                  opDelete(v40);
-                  if ( v25 == nullptr )
-                    break;
-                  v40 = v25;
-                }
-              }
-              v26 = (uint32_t *)v38[2];
-              opDelete(v38);
-              if ( v26 == nullptr )
-                break;
-              v38 = v26;
-            }
-          }
-          v27 = (uint32_t *)v32[2];
-          opDelete(v32);
-          if ( v27 == nullptr )
-            break;
-          v32 = v27;
-        }
-      }
-      v28 = (uint32_t *)v36[2];
-      opDelete(v36);
-      if ( v28 == nullptr )
-        break;
-      v36 = v28;
-    }
-    v1 = v47;
+    g4_std::Rb_tree_grapher_ActorVariable_pa_d58c83::M_erase(
+        static_cast<int>(reinterpret_cast<uintptr_t>(&m_actorVars)),
+        reinterpret_cast<uint32_t *>(m_actorVars.m_parent));
   }
-  *((uint32_t *)v1 + 9) = 0;
-  *((uint32_t *)v1 + 10) = (uint32_t)(uintptr_t)(k);
-  *((uint32_t *)v1 + 11) = (uint32_t)(uintptr_t)(k);
-  *((uint32_t *)v1 + 12) = 0;
+  InitEmptyRbTree(m_actorVars);
 }
 
 // ----------------------------------------------------------------------------
@@ -966,275 +396,23 @@ void grapher::ActorContext::_Release()
 // ----------------------------------------------------------------------------
 grapher::ActorContext::~ActorContext()
 {
-  uint32_t *v2;
-  uint32_t *v3;
-  int v4;
-  int v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  uint32_t *v9;
-  uint32_t *v10;
-  uint32_t *v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  int v14;
-  int v15;
-  uint32_t *v16;
-  uint32_t *v17;
-  uint32_t *v18;
-  uint32_t *v19;
-  uint32_t *v20;
-  uint32_t *v21;
-  uint32_t *v22;
-  uint32_t *v23;
-  uint32_t *v24;
-  uint32_t *v25;
-  uint32_t *v26;
-  uint32_t *v27;
-  uint32_t *v28;
-  uint32_t *v29;
-  uint32_t *v30;
-  uint32_t *v31;
-  uint32_t *v32;
-  uint32_t *v33;
-  uint32_t *v34;
-  uint32_t *v35;
-  uint32_t *v36;
-  uint32_t *v37;
-  uint32_t *v38;
-  uint32_t *v39;
-
-  v2 = reinterpret_cast<uint32_t *>(m_name);
-  if ( v2 != nullptr )
+  if ( m_name != nullptr )
   {
-    v3 = (uint32_t *)(*v2 - 12);
-    if ( v3 != dword_213B808 && __sync_fetch_and_add((volatile int32_t *)(*v2 - 4), 0xFFFFFFFF) <= 0 )
-      g4_std::string::Rep::M_destroy(v3);
-    opDelete(v2);
+    g4_std::string::Destroy(m_name);
+    opDelete(m_name);
     m_name = nullptr;
   }
   _Release();
-  v29 = *((uint32_t **)this + 9);
-  if ( v29 != nullptr )
+  if ( m_actorVars.m_parent != nullptr )
   {
-    while ( 1 )
-    {
-      v31 = (uint32_t *)v29[3];
-      if ( v31 != nullptr )
-      {
-        while ( 1 )
-        {
-          v33 = (uint32_t *)v31[3];
-          if ( v33 != nullptr )
-          {
-            while ( 1 )
-            {
-              v35 = (uint32_t *)v33[3];
-              if ( v35 != nullptr )
-              {
-                while ( 1 )
-                {
-                  v37 = (uint32_t *)v35[3];
-                  if ( v37 != nullptr )
-                  {
-                    while ( 1 )
-                    {
-                      v39 = (uint32_t *)v37[3];
-                      if ( v39 != nullptr )
-                      {
-                        while ( 1 )
-                        {
-                          v26 = (uint32_t *)v39[3];
-                          if ( v26 != nullptr )
-                          {
-                            while ( 1 )
-                            {
-                              v24 = (uint32_t *)v26[3];
-                              if ( v24 != nullptr )
-                              {
-                                while ( 1 )
-                                {
-                                  v4 = v24[3];
-                                  if ( v4 != 0 )
-                                  {
-                                    while ( 1 )
-                                    {
-                                      g4_std::Rb_tree_grapher_ActorVariable_pa_d58c83::M_erase(
-                                        (int)(uintptr_t)(this) + 28,
-                                        *(void **)(v4 + 12));
-                                      v5 = *(uint32_t *)(v4 + 8);
-                                      opDelete((void *)v4);
-                                      if ( v5 == 0 )
-                                        break;
-                                      v4 = v5;
-                                    }
-                                  }
-                                  v6 = (uint32_t *)v24[2];
-                                  opDelete(v24);
-                                  if ( v6 == nullptr )
-                                    break;
-                                  v24 = v6;
-                                }
-                              }
-                              v7 = (uint32_t *)v26[2];
-                              opDelete(v26);
-                              if ( v7 == nullptr )
-                                break;
-                              v26 = v7;
-                            }
-                          }
-                          v8 = (uint32_t *)v39[2];
-                          opDelete(v39);
-                          if ( v8 == nullptr )
-                            break;
-                          v39 = v8;
-                        }
-                      }
-                      v9 = (uint32_t *)v37[2];
-                      opDelete(v37);
-                      if ( v9 == nullptr )
-                        break;
-                      v37 = v9;
-                    }
-                  }
-                  v10 = (uint32_t *)v35[2];
-                  opDelete(v35);
-                  if ( v10 == nullptr )
-                    break;
-                  v35 = v10;
-                }
-              }
-              v11 = (uint32_t *)v33[2];
-              opDelete(v33);
-              if ( v11 == nullptr )
-                break;
-              v33 = v11;
-            }
-          }
-          v12 = (uint32_t *)v31[2];
-          opDelete(v31);
-          if ( v12 == nullptr )
-            break;
-          v31 = v12;
-        }
-      }
-      v13 = (uint32_t *)v29[2];
-      opDelete(v29);
-      if ( v13 == nullptr )
-        break;
-      v29 = v13;
-    }
+    g4_std::Rb_tree_grapher_ActorVariable_pa_d58c83::M_erase(
+        static_cast<int>(reinterpret_cast<uintptr_t>(&m_actorVars)),
+        reinterpret_cast<uint32_t *>(m_actorVars.m_parent));
   }
-  v27 = *((uint32_t **)this + 3);
-  if ( v27 != nullptr )
+  if ( m_customVars.m_parent != nullptr )
   {
-    while ( 1 )
-    {
-      v30 = (uint32_t *)v27[3];
-      if ( v30 != nullptr )
-      {
-        while ( 1 )
-        {
-          v32 = (uint32_t *)v30[3];
-          if ( v32 != nullptr )
-          {
-            while ( 1 )
-            {
-              v34 = (uint32_t *)v32[3];
-              if ( v34 != nullptr )
-              {
-                while ( 1 )
-                {
-                  v28 = (uint32_t *)v34[3];
-                  if ( v28 != nullptr )
-                  {
-                    while ( 1 )
-                    {
-                      v36 = (uint32_t *)v28[3];
-                      if ( v36 != nullptr )
-                      {
-                        while ( 1 )
-                        {
-                          v38 = (uint32_t *)v36[3];
-                          if ( v38 != nullptr )
-                          {
-                            while ( 1 )
-                            {
-                              v25 = (uint32_t *)v38[3];
-                              if ( v25 != nullptr )
-                              {
-                                while ( 1 )
-                                {
-                                  v14 = v25[3];
-                                  if ( v14 != 0 )
-                                  {
-                                    while ( 1 )
-                                    {
-                                      g4_std::Rb_tree_void_pair_void_const_gra_635ee2::M_erase(
-                                        (int)(uintptr_t)(this) + 4,
-                                        *(void **)(v14 + 12));
-                                      v15 = *(uint32_t *)(v14 + 8);
-                                      opDelete((void *)v14);
-                                      if ( v15 == 0 )
-                                        break;
-                                      v14 = v15;
-                                    }
-                                  }
-                                  v16 = (uint32_t *)v25[2];
-                                  opDelete(v25);
-                                  if ( v16 == nullptr )
-                                    break;
-                                  v25 = v16;
-                                }
-                              }
-                              v17 = (uint32_t *)v38[2];
-                              opDelete(v38);
-                              if ( v17 == nullptr )
-                                break;
-                              v38 = v17;
-                            }
-                          }
-                          v18 = (uint32_t *)v36[2];
-                          opDelete(v36);
-                          if ( v18 == nullptr )
-                            break;
-                          v36 = v18;
-                        }
-                      }
-                      v19 = (uint32_t *)v28[2];
-                      opDelete(v28);
-                      if ( v19 == nullptr )
-                        break;
-                      v28 = v19;
-                    }
-                  }
-                  v20 = (uint32_t *)v34[2];
-                  opDelete(v34);
-                  if ( v20 == nullptr )
-                    break;
-                  v34 = v20;
-                }
-              }
-              v21 = (uint32_t *)v32[2];
-              opDelete(v32);
-              if ( v21 == nullptr )
-                break;
-              v32 = v21;
-            }
-          }
-          v22 = (uint32_t *)v30[2];
-          opDelete(v30);
-          if ( v22 == nullptr )
-            break;
-          v30 = v22;
-        }
-      }
-      v23 = (uint32_t *)v27[2];
-      opDelete(v27);
-      if ( v23 == nullptr )
-        break;
-      v27 = v23;
-    }
+    g4_std::Rb_tree_void_pair_void_const_gra_635ee2::M_erase(
+        static_cast<int>(reinterpret_cast<uintptr_t>(&m_customVars)),
+        reinterpret_cast<uint32_t *>(m_customVars.m_parent));
   }
 }

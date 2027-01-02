@@ -1,6 +1,71 @@
 #include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Grapher/GrapherHelpers.h"
 #include "grapher_ActorRandomNumber.h"
+
+#include <cstdlib>
+
+namespace {
+
+constexpr const char *kActorRandomNumberSourcePath = "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorRandomNumber.cpp";
+constexpr const char *kAnyHeaderPath = "../../../../../lib/grapher/inc/grapher/Core/Any.h";
+
+struct ScopedCowString {
+    G4CowStringSlot slot;
+    explicit ScopedCowString(const char *str) {
+        g4_std::string::construct_from_cstr(&slot, const_cast<char *>(str));
+    }
+    ~ScopedCowString() {
+        g4_std::string::Destroy(&slot);
+    }
+    const void *ptr() const { return &slot; }
+};
+
+grapher::ActorContext *GetDefaultActorContext() {
+    if (byte_20D6700 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D6700)) != 0) {
+        new (&unk_20D6720) grapher::ActorContext("default");
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D6700));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(grapher::ActorContext::Destroy), &unk_20D6720, &unk_20D1280);
+    }
+    return reinterpret_cast<grapher::ActorContext *>(&unk_20D6720);
+}
+
+int GetIntInput(grapher::ActorBase *actor, int propIndex, grapher::ActorContext *ctx) {
+    grapher::ActorVariable *var = actor->GetVariable(propIndex);
+    return static_cast<int>(reinterpret_cast<intptr_t>(sub_837200(
+        static_cast<int>(reinterpret_cast<uintptr_t>(actor)),
+        reinterpret_cast<grapher::ActorVariable::Self *>(var),
+        reinterpret_cast<grapher::ActorContext::Self *>(ctx),
+        0, 0, 0, 0, 0, 0, 0, 0, nullptr)));
+}
+
+void WriteIntProperty(grapher::ActorBase *actor, int propIndex, int value, grapher::ActorContext *ctx) {
+    grapher::ActorContext *targetContext = ctx ? ctx : GetDefaultActorContext();
+    G4VectorRaw vars = { nullptr, nullptr, nullptr };
+    actor->GetVariables(propIndex, &vars);
+    auto **begin = static_cast<grapher::ActorVariable **>(vars.m_start);
+    auto **end = static_cast<grapher::ActorVariable **>(vars.m_finish);
+    for (auto **it = begin; it != end; ++it) {
+        grapher::ActorVariable *var = *it;
+        if (var == nullptr)
+            continue;
+        {
+            grapher::Any temp;
+            auto *holder = new (reinterpret_cast<void *>(static_cast<uintptr_t>(gll_operator_new(sizeof(grapher::HolderT<int>), kAnyHeaderPath, 102))))
+                grapher::HolderT<int>();
+            holder->From(value);
+            temp.m_holder = holder;
+            if (var->m_debugInfos != nullptr)
+                var->m_debugInfos->m_dirty = false;
+            var->m_value = temp;
+        }
+        targetContext->SaveAVar(var);
+    }
+    if (vars.m_start != nullptr)
+        opDelete(vars.m_start);
+}
+
+} // namespace
 
 // ----------------------------------------------------------------------------
 // Function: grapher::ActorRandomNumber::Init
@@ -8,141 +73,47 @@
 // ----------------------------------------------------------------------------
 void grapher::ActorRandomNumber::Init()
 {
-  void *v1;
-  void *v2;
-  void *v3;
-  void *v4;
-  void *v5;
-  void *v6;
-  void *v7;
-  void *v8;
-  void *v9;
-  void *v10;
-  void *v11;
-  void *v12;
-  void *v14;
-  union { void *v15; void *v16; void *v17; };
-  int v18;
-  alignas(16) int v19;
-  int v20;
-  alignas(8) int v21;
-  alignas(8) int v22[4];
-  alignas(8) int v23[4];
-  alignas(8) int v24[4];
-  alignas(8) int v25[4];
-  alignas(8) int v26[4];
-  alignas(8) int v27;
-  int v28;
-  alignas(16) int v29;
-  int v30;
-  alignas(8) int v31;
-  int v32;
-  alignas(16) int v33;
-  int v34[4];
+    this->SetArraySize(2, 3);
+    this->SetDisplayName(ScopedCowString("Random Number").ptr());
+    this->SetCategoryName(ScopedCowString("Math").ptr());
+    this->AddPin(0, ScopedCowString("In").ptr(), true, -1);
+    this->AddPin(1, ScopedCowString("Out").ptr(), false, -1);
 
-  this->SetArraySize(2, 3);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v28), "Random Number", (int)(uintptr_t)(&v18));
-  this->SetDisplayName(&v28);
-  v1 = (void *)(v28 - 12);
-  if ( (uint32_t *)(v28 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v28 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v1);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v29), "Math", (int)(uintptr_t)(&v18) + 1);
-  this->SetCategoryName(&v29);
-  v2 = (void *)(v29 - 12);
-  if ( (uint32_t *)(v29 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v29 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v2);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v30), "In", (int)(uintptr_t)(&v19));
-  this->AddPin(0, &v30, true, -1);
-  v3 = (void *)(v30 - 12);
-  if ( (uint32_t *)(v30 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v30 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v3);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v31), "Out", (int)(uintptr_t)(&v19) + 1);
-  this->AddPin(1, &v31, false, -1);
-  v4 = (void *)(v31 - 12);
-  if ( (uint32_t *)(v31 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v31 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v4);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v23), (char *)&unk_1B15112, (int)(uintptr_t)(&v20));
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v22), "Min", (int)(uintptr_t)(&v19) + 2);
-  v15 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorRandomNumber.cpp", 31);
-  new (v15) grapher::ActorVariable(v22, grapher::ActorVariable::VAR_INT, 0);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v32), "Min", (int)(uintptr_t)(&v19) + 3);
-  this->AddProperty(0, &v32, reinterpret_cast<grapher::ActorVariable *>(v15), true, true, v23, 1);
-  v5 = (void *)(v32 - 12);
-  if ( (uint32_t *)(v32 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v32 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v5);
-  }
-  v6 = (void *)(v22[0] - 12);
-  if ( (uint32_t *)(v22[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v22[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v6);
-  }
-  v7 = (void *)(v23[0] - 12);
-  if ( (uint32_t *)(v23[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v23[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v7);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v25), (char *)&unk_1B15112, (int)(uintptr_t)(&v20) + 3);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v24), "Max", (int)(uintptr_t)(&v20) + 1);
-  v16 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorRandomNumber.cpp", 32);
-  new (v16) grapher::ActorVariable(v24, grapher::ActorVariable::VAR_INT, 0);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v33), "Max", (int)(uintptr_t)(&v20) + 2);
-  this->AddProperty(1, &v33, reinterpret_cast<grapher::ActorVariable *>(v16), true, true, v25, 1);
-  v8 = (void *)(v33 - 12);
-  if ( (uint32_t *)(v33 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v33 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v8);
-  }
-  v9 = (void *)(v24[0] - 12);
-  if ( (uint32_t *)(v24[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v24[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v9);
-  }
-  v10 = (void *)(v25[0] - 12);
-  if ( (uint32_t *)(v25[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v25[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v10);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), "Random number", (int)(uintptr_t)(&v21) + 2);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v26), "Result", (int)(uintptr_t)(&v21));
-  v17 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorRandomNumber.cpp", 33);
-  new (v17) grapher::ActorVariable(v26, grapher::ActorVariable::VAR_INT, 0);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v34), "Result", (int)(uintptr_t)(&v21) + 1);
-  this->AddProperty(2, v34, reinterpret_cast<grapher::ActorVariable *>(v17), true, true, &v27, 2);
-  v11 = (void *)(v34[0] - 12);
-  if ( (uint32_t *)(v34[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v34[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v11);
-  }
-  v12 = (void *)(v26[0] - 12);
-  if ( (uint32_t *)(v26[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v26[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v12);
-  }
-  v14 = (void *)(v27 - 12);
-  if ( (uint32_t *)(v27 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v27 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v14);
-  }
+    {
+        ScopedCowString comment("");
+        ScopedCowString varName("Min");
+        auto *defaultVar = new (reinterpret_cast<void *>(static_cast<uintptr_t>(gll_operator_new(sizeof(grapher::ActorVariable), kActorRandomNumberSourcePath, 31))))
+            grapher::ActorVariable(varName.ptr(), grapher::ActorVariable::VAR_INT, 0);
+        this->AddProperty(0, ScopedCowString("Min").ptr(), defaultVar, true, true, comment.ptr(), PropertyHint_Read);
+    }
+    {
+        ScopedCowString comment("");
+        ScopedCowString varName("Max");
+        auto *defaultVar = new (reinterpret_cast<void *>(static_cast<uintptr_t>(gll_operator_new(sizeof(grapher::ActorVariable), kActorRandomNumberSourcePath, 32))))
+            grapher::ActorVariable(varName.ptr(), grapher::ActorVariable::VAR_INT, 0);
+        this->AddProperty(1, ScopedCowString("Max").ptr(), defaultVar, true, true, comment.ptr(), PropertyHint_Read);
+    }
+    {
+        ScopedCowString comment("Random number");
+        ScopedCowString varName("Result");
+        auto *defaultVar = new (reinterpret_cast<void *>(static_cast<uintptr_t>(gll_operator_new(sizeof(grapher::ActorVariable), kActorRandomNumberSourcePath, 33))))
+            grapher::ActorVariable(varName.ptr(), grapher::ActorVariable::VAR_INT, 0);
+        this->AddProperty(2, ScopedCowString("Result").ptr(), defaultVar, true, true, comment.ptr(), PropertyHint_Write);
+    }
+}
+
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorRandomNumber::Event
+// Binary VA: 0x13af4f0
+// ----------------------------------------------------------------------------
+void grapher::ActorRandomNumber::Event(int pinIndex, grapher::ActorContext *ctx)
+{
+    if (pinIndex != 0)
+        return;
+
+    const int minVal = GetIntInput(this, 0, ctx);
+    const int maxVal = GetIntInput(this, 1, ctx);
+    const int randomValue = static_cast<int>(lrand48() % (maxVal - minVal) + minVal);
+    WriteIntProperty(this, 2, randomValue, ctx);
+    this->FireEvent(1, ctx);
 }

@@ -2,24 +2,29 @@
 #include "Core/Utils/DecompTypes.h"
 #include "grapher_ActorSequenceIn.h"
 
+namespace {
+
+struct ScopedCowString {
+    G4CowStringSlot slot;
+    explicit ScopedCowString(const char *str) {
+        g4_std::string::construct_from_cstr(&slot, const_cast<char *>(str));
+    }
+    ~ScopedCowString() {
+        g4_std::string::Destroy(&slot);
+    }
+    const void *ptr() const { return &slot; }
+};
+
+} // namespace
+
 // ----------------------------------------------------------------------------
 // Function: grapher::ActorSequenceIn::Init
 // Binary VA: 0x13afa00
 // ----------------------------------------------------------------------------
 void grapher::ActorSequenceIn::Init()
 {
-  void *v2;
-  uint16_t v3[3];
-
-  this->ActorSequence::Init();
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v3[1]), "Sequence In", (int)(uintptr_t)(v3));
-  this->SetDisplayName(&v3[1]);
-  v2 = (void *)(*(uint32_t *)&v3[1] - 12);
-  if ( (uint32_t *)(*(uint32_t *)&v3[1] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(*(uint32_t *)&v3[1] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v2);
-  }
+    this->ActorSequence::Init();
+    this->SetDisplayName(ScopedCowString("Sequence In").ptr());
 }
 
 // ----------------------------------------------------------------------------
@@ -28,5 +33,5 @@ void grapher::ActorSequenceIn::Init()
 // ----------------------------------------------------------------------------
 void grapher::ActorSequenceIn::Event(int pinIndex, grapher::ActorContext *ctx)
 {
-  this->ActorSequence::Event(pinIndex, ctx);
+    this->ActorSequence::Event(pinIndex, ctx);
 }

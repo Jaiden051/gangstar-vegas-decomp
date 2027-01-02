@@ -2,149 +2,98 @@
 #include "Core/Utils/DecompTypes.h"
 #include "grapher_core.h"
 
-// ----------------------------------------------------------------------------
-// Function: grapher::NewActorUniqueId  (binary VA: 0x13b50c0)
-// Original: grapher::NewActorUniqueId
-// ----------------------------------------------------------------------------
+// Binary VA: 0x13b50c0
 int grapher::NewActorUniqueId()
 {
   return grapher::g_actorUniqueId++;
 }
 
-// ----------------------------------------------------------------------------
-// Function: grapher::isFile  (binary VA: 0x13c1fc0)
-// Original: grapher::isFile
-// ----------------------------------------------------------------------------
-int grapher::isFile(const char **a1)
+// Binary VA: 0x13c1fc0
+int grapher::isFile(const char **filePath)
 {
-  FILE *v1;
-  int v2;
-
-  v1 = fopen(*a1, "r");
-  v2 = 0;
-  if ( v1 != nullptr )
+  FILE *fp = fopen(*filePath, "r");
+  if (fp != nullptr)
   {
-    fclose(v1);
+    fclose(fp);
     return 1;
   }
-  return v2;
+  return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: grapher::isDir  (binary VA: 0x13c2010)
-// Original: grapher::isDir
-// ----------------------------------------------------------------------------
+// Binary VA: 0x13c2010
 int grapher::isDir()
 {
   return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: grapher::GetAttr  (binary VA: 0x13c9ab0)
-// Original: grapher::GetAttr
-// ----------------------------------------------------------------------------
-int grapher::GetAttr(int a1, int a2, glf::Self *a3)
+// Binary VA: 0x13c9ab0
+int grapher::GetAttr(int outString, int xmlNode, glf::Self *attrName)
 {
-  int v3;
-  int v4;
-  char *s;
-  size_t v6;
-  uint32_t v8[4];
-  uint32_t v9[4];
+  uint32_t attrTmp[4];
+  uint32_t attr[4];
 
-  sub_B7C550(v9);
-  pugi::xml_node::attribute(v8, (int)(uintptr_t)(&a2), a3);
-  v9[0] = v8[0];
-  v3 = pugi::xml_attribute::as_int(v9);
-  v4 = 0;
-  if ( v3 != -1 )
+  sub_B7C550(attr);
+  pugi::xml_node::attribute(attrTmp, (int)(uintptr_t)&xmlNode, attrName);
+  attr[0] = attrTmp[0];
+  if (pugi::xml_attribute::as_int(attr) != -1)
   {
-    s = (char *)pugi::xml_attribute::value((int)(uintptr_t)(v9));
-    v6 = strlen(s);
-    g4_std_compat::string_assign(a1, s, v6);
+    char *value = static_cast<char *>(pugi::xml_attribute::value((int)(uintptr_t)attr));
+    g4_std_compat::string_assign(outString, value, strlen(value));
     return 1;
   }
-  return v4;
+  return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: grapher::Stricmp  (binary VA: 0x13cd120)
-// Original: grapher::Stricmp
-// ----------------------------------------------------------------------------
+// Binary VA: 0x13cd120
 int grapher::Stricmp(const char *s1, const char *s2)
 {
-  char v2;
-  char v3; // si
-  int v4;
-  int v5;
-  int result;
-  int i;
-
-  for ( i = 0; ; ++i )
+  for (int idx = 0; ; ++idx)
   {
-    v2 = s1[i];
-    v3 = s2[i];
-    v4 = v2;
-    if ( (unsigned int)v2 <= 0xFF )
-      v4 = *(int16_t *)(tolower_tab_ + 2 * v2 + 2);
-    v5 = v3;
-    if ( (unsigned int)v3 <= 0xFF )
-      v5 = *(int16_t *)(tolower_tab_ + 2 * v3 + 2);
-    result = v4 - v5;
-    if ( result != 0 || s1[i] == 0 )
-      break;
-    if ( v3 == 0 )
+    char ch1 = s1[idx];
+    char ch2 = s2[idx];
+    int lower1 = ch1;
+    if (static_cast<unsigned int>(ch1) <= 0xFFu)
+      lower1 = *reinterpret_cast<const int16_t *>(tolower_tab_ + 2 * ch1 + 2);
+    int lower2 = ch2;
+    if (static_cast<unsigned int>(ch2) <= 0xFFu)
+      lower2 = *reinterpret_cast<const int16_t *>(tolower_tab_ + 2 * ch2 + 2);
+    int diff = lower1 - lower2;
+    if (diff != 0 || s1[idx] == 0)
+      return diff;
+    if (ch2 == 0)
       return 0;
   }
-  return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: grapher::NewVariableUniqueId  (binary VA: 0x13cd1d0)
-// Original: grapher::NewVariableUniqueId
-// ----------------------------------------------------------------------------
+// Binary VA: 0x13cd1d0
 int grapher::NewVariableUniqueId()
 {
   return grapher::g_variableUniqueId++;
 }
 
-// ----------------------------------------------------------------------------
-// Function: grapher::SetGrapherMode  (binary VA: 0x13d46b0)
-// Original: grapher::SetGrapherMode
-// ----------------------------------------------------------------------------
+// Binary VA: 0x13d46b0
 uint32_t grapher::SetGrapherMode(uint32_t mode)
 {
   grapher::ActorManager::GetInstance()->m_grapherMode = mode;
   return mode;
 }
 
-// ----------------------------------------------------------------------------
-// Function: grapher::IsGrapherModeOn  (binary VA: 0x13d4740)
-// Original: grapher::IsGrapherModeOn
-// ----------------------------------------------------------------------------
+// Binary VA: 0x13d4740
 bool grapher::IsGrapherModeOn(uint32_t mode)
 {
   return mode == (mode & grapher::ActorManager::GetInstance()->m_grapherMode);
 }
 
-// ----------------------------------------------------------------------------
-// Function: grapher::AddGrapherMode  (binary VA: 0x13d47e0)
-// Original: grapher::AddGrapherMode
-// ----------------------------------------------------------------------------
+// Binary VA: 0x13d47e0
 uint32_t grapher::AddGrapherMode(uint32_t mode)
 {
   grapher::ActorManager::GetInstance()->m_grapherMode |= mode;
   return mode;
 }
 
-// ----------------------------------------------------------------------------
-// Function: grapher::RemoveGrapherMode  (binary VA: 0x13d4870)
-// Original: grapher::RemoveGrapherMode
-// ----------------------------------------------------------------------------
+// Binary VA: 0x13d4870
 uint32_t grapher::RemoveGrapherMode(uint32_t mode)
 {
   grapher::ActorManager::GetInstance()->m_grapherMode &= ~mode;
   return ~mode;
 }
-
-

@@ -2,17 +2,139 @@
 #include "Core/Utils/DecompTypes.h"
 #include "grapher_DebugConstants.h"
 
-// ============================================================================
-// G4_UP8Shop/lib/grapher/decompiled/grapher_DebugConstants.cpp
-// Library: grapher | Module: grapher_DebugConstants
-// Binary Address Span: 0x13d0990 .. 0x13d1b70 (7 functions)
-// Decompiled via IDA Pro 9.5 MCP (Hex-Rays)
-// ============================================================================
+namespace {
 
-// ----------------------------------------------------------------------------
-// Function: grapher::DebugConstants::DebugConstants  (binary VA: 0x13d0990)
-// Original: grapher::DebugConstants::DebugConstants(void)
-// ----------------------------------------------------------------------------
+constexpr uint32_t kGrapherModeDebugConstants = 0x20u;
+
+struct DebugConstInnerMap {
+  int   keyCompare;
+  int   headerColor;
+  void *headerParent;
+  int  *headerLeft;
+  int  *headerRight;
+  int   nodeCount;
+};
+
+struct DebugConstOuterPair {
+  char              *key;
+  DebugConstInnerMap value;
+};
+
+struct DebugConstRbNode {
+  uint32_t          color;
+  DebugConstRbNode *parent;
+  DebugConstRbNode *left;
+  DebugConstRbNode *right;
+  const char       *key; // COW string data pointer
+};
+
+struct DebugConstOuterNode {
+  uint32_t          color;
+  DebugConstRbNode *parent;
+  DebugConstRbNode *left;
+  DebugConstRbNode *right;
+  const char       *key;
+  DebugConstInnerMap innerMap;
+};
+
+struct DebugConstInnerNode {
+  uint32_t          color;
+  DebugConstRbNode *parent;
+  DebugConstRbNode *left;
+  DebugConstRbNode *right;
+  const char       *key;
+  int32_t           value;
+};
+
+void DestroyCowStringData(char *strData)
+{
+  uint32_t *rep = reinterpret_cast<uint32_t *>(strData - 12);
+  if (rep != dword_213B808 && __sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(strData - 4), -1) <= 0)
+    g4_std::string::Rep::M_destroy(rep);
+}
+
+// Lower-bound lookup in a strcmp-keyed RB-tree; returns headerSentinel if no key >= target.
+void *LowerBoundByStrcmp(void *rootNode, void *headerSentinel, const char *targetKey)
+{
+  void *best = headerSentinel;
+  DebugConstRbNode *cur = static_cast<DebugConstRbNode *>(rootNode);
+  while (cur != nullptr)
+  {
+    if (strcmp(cur->key, targetKey) >= 0)
+    {
+      best = cur;
+      cur = cur->left;
+    }
+    else
+    {
+      cur = cur->right;
+    }
+  }
+  return best;
+}
+
+DebugConstOuterNode *FindOrInsertSection(G4RbTreeRaw &constantsTree, const char **section)
+{
+  void *outerEnd = &constantsTree.m_headerColor;
+  void *lower = LowerBoundByStrcmp(constantsTree.m_parent, outerEnd, *section);
+  if (lower != outerEnd && strcmp(*section, static_cast<DebugConstRbNode *>(lower)->key) >= 0)
+    return static_cast<DebugConstOuterNode *>(lower);
+
+  DebugConstInnerMap emptyMap{};
+  emptyMap.headerLeft = &emptyMap.headerColor;
+  emptyMap.headerRight = &emptyMap.headerColor;
+
+  DebugConstOuterPair outerPair{};
+  g4_std::string::construct_copy(&outerPair.key, section);
+  outerPair.value.headerLeft = &outerPair.value.headerColor;
+  outerPair.value.headerRight = &outerPair.value.headerColor;
+
+  uint32_t insertedNode[1];
+  grapher::DebugConstants_InsertOuterMapHinted(
+    insertedNode,
+    reinterpret_cast<uint32_t *>(&constantsTree),
+    static_cast<int>(reinterpret_cast<uintptr_t>(lower)),
+    static_cast<int>(reinterpret_cast<uintptr_t>(&outerPair)));
+
+  g4_std::Rb_tree_string_pair_string_const_3d231e::M_erase(
+    static_cast<int>(reinterpret_cast<uintptr_t>(&outerPair.value)),
+    outerPair.value.headerParent);
+  DestroyCowStringData(outerPair.key);
+  g4_std::Rb_tree_string_pair_string_const_3d231e::M_erase(
+    static_cast<int>(reinterpret_cast<uintptr_t>(&emptyMap)),
+    emptyMap.headerParent);
+
+  return reinterpret_cast<DebugConstOuterNode *>(static_cast<uintptr_t>(insertedNode[0]));
+}
+
+DebugConstInnerNode *FindOrInsertEntry(DebugConstOuterNode *outerNode, const char **name)
+{
+  void *innerEnd = &outerNode->innerMap.headerColor;
+  void *lower = LowerBoundByStrcmp(outerNode->innerMap.headerParent, innerEnd, *name);
+  if (lower != innerEnd && strcmp(*name, static_cast<DebugConstRbNode *>(lower)->key) >= 0)
+    return static_cast<DebugConstInnerNode *>(lower);
+
+  struct InnerPair {
+    char    *key;
+    uint32_t value;
+  } innerPair;
+  g4_std::string::construct_copy(&innerPair.key, name);
+  innerPair.value = 0;
+
+  uint32_t insertedNode[1];
+  grapher::DebugConstants_InsertInnerMapHinted(
+    reinterpret_cast<char *>(insertedNode),
+    static_cast<int>(reinterpret_cast<uintptr_t>(&outerNode->innerMap)),
+    static_cast<int>(reinterpret_cast<uintptr_t>(lower)),
+    static_cast<int>(reinterpret_cast<uintptr_t>(&innerPair)));
+
+  DestroyCowStringData(innerPair.key);
+  return reinterpret_cast<DebugConstInnerNode *>(static_cast<uintptr_t>(insertedNode[0]));
+}
+
+} // namespace
+
+// Binary VA: 0x13d0990
 grapher::DebugConstants::DebugConstants()
 {
   m_constants.m_headerColor = 0;
@@ -21,459 +143,102 @@ grapher::DebugConstants::DebugConstants()
   m_constants.m_left = &m_constants.m_headerColor;
   m_constants.m_right = &m_constants.m_headerColor;
 }
-// ----------------------------------------------------------------------------
-// Function: grapher::DebugConstants::HasConstant  (binary VA: 0x13d09d0)
-// Original: grapher::DebugConstants::HasConstant
-// ----------------------------------------------------------------------------
-bool grapher::DebugConstants::HasConstant(const char **a2, const char **a3)
-{
-  int a1 = (int)(uintptr_t)this;
-  int v3;
-  int v4;
-  int v5;
-  const char *s2;
-  int v7;
-  int v8;
-  int v9;
-  const char *s1;
-  int v12;
 
-  v3 = 0;
-  v4 = *(uint32_t *)(a1 + 12);
-  if ( v4 != 0 )
-  {
-    v5 = a1 + 8;
-    s2 = *a2;
-    do
-    {
-      while ( strcmp(*(const char **)(v4 + 16), s2) >= 0 )
-      {
-        v5 = v4;
-        v4 = *(uint32_t *)(v4 + 8);
-        if ( v4 == 0 )
-          goto LABEL_6;
-      }
-      v4 = *(uint32_t *)(v4 + 12);
-    }
-    while ( v4 != 0 );
-LABEL_6:
-    v3 = 0;
-    if ( a1 + 8 != v5 )
-    {
-      v7 = strcmp(s2, *(const char **)(v5 + 16));
-      v3 = 0;
-      if ( v7 >= 0 )
-      {
-        v8 = *(uint32_t *)(v5 + 28);
-        v12 = v5 + 24;
-        if ( v8 != 0 )
-        {
-          v9 = v5 + 24;
-          s1 = *a3;
-          do
-          {
-            while ( strcmp(*(const char **)(v8 + 16), s1) >= 0 )
-            {
-              v9 = v8;
-              v8 = *(uint32_t *)(v8 + 8);
-              if ( v8 == 0 )
-                goto LABEL_13;
-            }
-            v8 = *(uint32_t *)(v8 + 12);
-          }
-          while ( v8 != 0 );
-LABEL_13:
-          v3 = 0;
-          if ( v12 != v9 )
-            return strcmp(s1, *(const char **)(v9 + 16)) >= 0;
-        }
-      }
-    }
-  }
-  return v3;
+// Binary VA: 0x13d09d0
+bool grapher::DebugConstants::HasConstant(const char **section, const char **name)
+{
+  void *outerEnd = &m_constants.m_headerColor;
+  void *outerMatch = LowerBoundByStrcmp(m_constants.m_parent, outerEnd, *section);
+  if (outerMatch == outerEnd || strcmp(*section, static_cast<DebugConstRbNode *>(outerMatch)->key) < 0)
+    return false;
+
+  DebugConstOuterNode *outerNode = static_cast<DebugConstOuterNode *>(outerMatch);
+  void *innerEnd = &outerNode->innerMap.headerColor;
+  void *innerMatch = LowerBoundByStrcmp(outerNode->innerMap.headerParent, innerEnd, *name);
+  if (innerMatch == innerEnd)
+    return false;
+
+  return strcmp(*name, static_cast<DebugConstRbNode *>(innerMatch)->key) >= 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: grapher::DebugConstants::Export  (binary VA: 0x13d0ac0)
-// Original: grapher::DebugConstants::Export
-// ----------------------------------------------------------------------------
-void grapher::DebugConstants::Export(const char **a2)
+// Binary VA: 0x13d0ac0
+void grapher::DebugConstants::Export(const char **filePath)
 {
-  int a1 = (int)(uintptr_t)this;
-  int v2;
-  int i;
-  void *v4;
-  void *v5;
-  char *v6;
-  void *v7;
-  void *v8;
-  int v9;
-  FILE *v10;
-  int v11[4];
-  uint32_t v12[4];
-  char *v13;
-  uint32_t v14[3];
-  int v15[4];
-
-  if ( (grapher::ActorManager::GetInstance()->m_grapherMode & 0x20) == 0 )
+  if ((grapher::ActorManager::GetInstance()->m_grapherMode & kGrapherModeDebugConstants) == 0)
     return;
-  v10 = fopen(*a2, "w");
-  v11[0] = (int)(uintptr_t)(&dword_213B814);
-  v12[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-  v13 = (char *)&dword_213B814;
-  v9 = *(uint32_t *)(a1 + 16);
-  if ( v9 != a1 + 8 )
+
+  FILE *outFile = fopen(*filePath, "w");
+  char *sectionPrefix = reinterpret_cast<char *>(&dword_213B814);
+  char *entryName = reinterpret_cast<char *>(&dword_213B814);
+  char *lineText = reinterpret_cast<char *>(&dword_213B814);
+
+  void *outerEnd = &m_constants.m_headerColor;
+  for (void *outerIter = m_constants.m_left;
+       outerIter != outerEnd;
+       outerIter = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_1904890(static_cast<int>(reinterpret_cast<uintptr_t>(outerIter))))))
   {
-    v2 = *(uint32_t *)(a1 + 16);
-    do
+    DebugConstOuterNode *outerNode = static_cast<DebugConstOuterNode *>(outerIter);
+    g4_std::string::assign_str(&sectionPrefix, &outerNode->key);
+    g4_std::string::append(static_cast<int>(reinterpret_cast<uintptr_t>(&sectionPrefix)), ".", 1u);
+
+    void *innerEnd = &outerNode->innerMap.headerColor;
+    for (void *innerIter = outerNode->innerMap.headerLeft;
+         innerIter != innerEnd;
+         innerIter = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_1904890(static_cast<int>(reinterpret_cast<uintptr_t>(innerIter))))))
     {
-      g4_std::string::assign_str(v11, v2 + 16);
-      g4_std::string::append((int)(uintptr_t)(v11), ".", 1u);
-      for ( i = *(uint32_t *)(v9 + 32); v9 + 24 != i; i = sub_1904890(i) )
-      {
-        g4_std::string::assign_str(v12, i + 16);
-        g4_std::string::construct_copy(v14, v11);
-        g4_std::string::append_str(v14, v12);
-        g4_std::string::construct_copy(v15, v14);
-        g4_std::string::append((int)(uintptr_t)(v15), &a0[1], 1u);
-        g4_std::string::assign_str(&v13, v15);
-        v4 = (void *)(v15[0] - 12);
-        if ( (uint32_t *)(v15[0] - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v15[0] - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v4);
-        }
-        v5 = (void *)(v14[0] - 12);
-        if ( (uint32_t *)(v14[0] - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v14[0] - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v5);
-        }
-        fwrite(v13, 1u, *((uint32_t *)v13 - 3), v10);
-      }
-      v2 = sub_1904890(v9);
-      v9 = v2;
+      DebugConstInnerNode *innerNode = static_cast<DebugConstInnerNode *>(innerIter);
+      g4_std::string::assign_str(&entryName, &innerNode->key);
+
+      char *fullName = nullptr;
+      g4_std::string::construct_copy(&fullName, &sectionPrefix);
+      g4_std::string::append_str(&fullName, &entryName);
+
+      char *lineWithNewline = nullptr;
+      g4_std::string::construct_copy(&lineWithNewline, &fullName);
+      g4_std::string::append(static_cast<int>(reinterpret_cast<uintptr_t>(&lineWithNewline)), "\n", 1u);
+
+      g4_std::string::assign_str(&lineText, &lineWithNewline);
+      DestroyCowStringData(lineWithNewline);
+      DestroyCowStringData(fullName);
+
+      fwrite(lineText, 1u, *(reinterpret_cast<uint32_t *>(lineText) - 3), outFile);
     }
-    while ( a1 + 8 != v2 );
   }
-  fclose(v10);
-  v6 = v13 - 12;
-  if ( v13 - 12 != (char *)dword_213B808 && __sync_fetch_and_add((volatile int32_t *)v13 - 1, 0xFFFFFFFF) <= 0 )
-    g4_std::string::Rep::M_destroy(v6);
-  v7 = (void *)(v12[0] - 12);
-  if ( (uint32_t *)(v12[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v12[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v7);
-  }
-  v8 = (void *)(v11[0] - 12);
-  if ( (uint32_t *)(v11[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v11[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v8);
-  }
+
+  fclose(outFile);
+  DestroyCowStringData(lineText);
+  DestroyCowStringData(entryName);
+  DestroyCowStringData(sectionPrefix);
 }
 
-// ----------------------------------------------------------------------------
-// Function: grapher::DebugConstants::~DebugConstants  (binary VA: 0x13d0e00)
-// Original: grapher::DebugConstants::~DebugConstants
-// ----------------------------------------------------------------------------
+// Binary VA: 0x13d0e00 (D1) / 0x13d0e40 (D0)
 grapher::DebugConstants::~DebugConstants()
 {
   g4_std::Rb_tree_string_pair_string_const_c4aac7::M_erase(
-    (int)(uintptr_t)&m_constants,
+    static_cast<int>(reinterpret_cast<uintptr_t>(&m_constants)),
     m_constants.m_parent);
 }
 
-// ----------------------------------------------------------------------------
-// Function: grapher::DebugConstants::AddConstant  (binary VA: 0x13d1850)
-// Original: grapher::DebugConstants::AddConstant
-// ----------------------------------------------------------------------------
-void grapher::DebugConstants::AddConstant(const char **a2, const char **a3, int a4)
+// Binary VA: 0x13d1850
+void grapher::DebugConstants::AddConstant(const char **section, const char **name, int val)
 {
-  int a1 = (int)(uintptr_t)this;
-  int v4;
-  const char *v5;
-  uint32_t *v6;
-  int *i;
-  void *v8;
-  int v9;
-  const char *v10;
-  void *v11;
-  struct RbTreeMap {
-    int key_compare;
-    int header_color;
-    void *header_parent;
-    int *header_left;
-    int *header_right;
-    int node_count;
-  };
-  struct OuterPair {
-    int key;
-    RbTreeMap value;
-  };
-  int v12;
-  int v13;
-  uint32_t v14[1];
-  uint32_t v15[2];
-  RbTreeMap empty_map;
-  OuterPair outer_pair;
+  if ((grapher::ActorManager::GetInstance()->m_grapherMode & kGrapherModeDebugConstants) == 0)
+    return;
 
-  if ( (grapher::ActorManager::GetInstance()->m_grapherMode & 0x20) != 0 )
-  {
-      v4 = *(uint32_t *)(a1 + 12);
-      if ( v4 != 0 )
-      {
-        v5 = *a2;
-        v12 = a1 + 8;
-        do
-        {
-          while ( strcmp(*(const char **)(v4 + 16), v5) >= 0 )
-          {
-            v12 = v4;
-            v4 = *(uint32_t *)(v4 + 8);
-            if ( v4 == 0 )
-              goto LABEL_11;
-          }
-          v4 = *(uint32_t *)(v4 + 12);
-        }
-        while ( v4 != 0 );
-LABEL_11:
-        if ( a1 + 8 != v12 && strcmp(v5, *(const char **)(v12 + 16)) >= 0 )
-        {
-LABEL_23:
-          v9 = *(uint32_t *)(v12 + 28);
-          if ( v9 != 0 )
-          {
-            v13 = v12 + 24;
-            v10 = *a3;
-            do
-            {
-              while ( strcmp(*(const char **)(v9 + 16), v10) >= 0 )
-              {
-                v13 = v9;
-                v9 = *(uint32_t *)(v9 + 8);
-                if ( v9 == 0 )
-                  goto LABEL_28;
-              }
-              v9 = *(uint32_t *)(v9 + 12);
-            }
-            while ( v9 != 0 );
-LABEL_28:
-            if ( v13 != v12 + 24 && strcmp(v10, *(const char **)(v13 + 16)) >= 0 )
-              goto LABEL_31;
-          }
-          else
-          {
-            v13 = v12 + 24;
-          }
-          g4_std::string::construct_copy(v15, a3);
-          v15[1] = 0;
-          grapher::DebugConstants_InsertInnerMapHinted((char *)v14, v12 + 20, v13, (int)(uintptr_t)(v15));
-          v13 = v14[0];
-          v11 = (void *)(v15[0] - 12);
-          if ( (uint32_t *)(v15[0] - 12) != dword_213B808
-            && __sync_fetch_and_add((volatile int32_t *)(v15[0] - 4), 0xFFFFFFFF) <= 0 )
-          {
-            g4_std::string::Rep::M_destroy(v11);
-          }
-LABEL_31:
-          *(uint32_t *)(v13 + 20) = a4;
-          return;
-        }
-      }
-      else
-      {
-        v12 = a1 + 8;
-      }
-      empty_map.header_left = &empty_map.header_color;
-      empty_map.header_right = &empty_map.header_color;
-      empty_map.header_color = 0;
-      empty_map.header_parent = nullptr;
-      empty_map.node_count = 0;
-      g4_std::string::construct_copy(&outer_pair.key, a2);
-      outer_pair.value.header_color = 0;
-      outer_pair.value.header_parent = nullptr;
-      outer_pair.value.node_count = 0;
-      outer_pair.value.header_left = &outer_pair.value.header_color;
-      outer_pair.value.header_right = &outer_pair.value.header_color;
-      if ( empty_map.header_parent != nullptr )
-      {
-        v6 = (uint32_t *)g4_std::Rb_tree_string_pair_string_const_3d231e::M_copy(
-                         &outer_pair.value,
-                         empty_map.header_parent,
-                         &outer_pair.value.header_color);
-        outer_pair.value.header_parent = v6;
-        for ( i = (int *)(v6); i[2] != 0; i = (int *)i[2] )
-          ;
-        outer_pair.value.header_left = i;
-        while ( v6[3] != 0 )
-          v6 = (uint32_t *)v6[3];
-        outer_pair.value.header_right = (int *)(v6);
-        outer_pair.value.node_count = empty_map.node_count;
-      }
-      grapher::DebugConstants_InsertOuterMapHinted(v14, (uint32_t *)(a1 + 4), v12, (int)(uintptr_t)(&outer_pair));
-      v12 = v14[0];
-      g4_std::Rb_tree_string_pair_string_const_3d231e::M_erase(
-        (int)(uintptr_t)(&outer_pair.value),
-        outer_pair.value.header_parent);
-      v8 = (void *)(outer_pair.key - 12);
-      if ( (uint32_t *)(outer_pair.key - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(outer_pair.key - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v8);
-      }
-      g4_std::Rb_tree_string_pair_string_const_3d231e::M_erase(
-        (int)(uintptr_t)(&empty_map),
-        empty_map.header_parent);
-      goto LABEL_23;
-  }
+  DebugConstOuterNode *outerNode = FindOrInsertSection(m_constants, section);
+  DebugConstInnerNode *innerNode = FindOrInsertEntry(outerNode, name);
+  innerNode->value = val;
 }
 
-// ----------------------------------------------------------------------------
-// Function: grapher::DebugConstants::GetConstant  (binary VA: 0x13d1b70)
-// Original: grapher::DebugConstants::GetConstant
-// ----------------------------------------------------------------------------
-int grapher::DebugConstants::GetConstant(const char **a2, const char **a3)
+// Binary VA: 0x13d1b70
+int grapher::DebugConstants::GetConstant(const char **section, const char **name)
 {
-  int a1 = (int)(uintptr_t)this;
-  int v3;
-  int v4;
-  const char *v5;
-  int v6;
-  const char *v7;
-  void *v8;
-  uint32_t *v10;
-  int *i;
-  void *v12;
-  struct RbTreeMap {
-    int key_compare;
-    int header_color;
-    void *header_parent;
-    int *header_left;
-    int *header_right;
-    int node_count;
-  };
-  struct OuterPair {
-    int key;
-    RbTreeMap value;
-  };
-  int v13;
-  int v14;
-  uint32_t v15[1];
-  uint32_t v16[2];
-  RbTreeMap empty_map;
-  OuterPair outer_pair;
+  if ((grapher::ActorManager::GetInstance()->m_grapherMode & kGrapherModeDebugConstants) == 0)
+    return -1;
+  if (!HasConstant(section, name))
+    return -1;
 
-  v3 = -1;
-  if ( (grapher::ActorManager::GetInstance()->m_grapherMode & 0x20) != 0 && this->HasConstant(a2, a3) )
-  {
-    v4 = *(uint32_t *)(a1 + 12);
-    if ( v4 != 0 )
-    {
-      v5 = *a2;
-      v13 = a1 + 8;
-      do
-      {
-        while ( strcmp(*(const char **)(v4 + 16), v5) >= 0 )
-        {
-          v13 = v4;
-          v4 = *(uint32_t *)(v4 + 8);
-          if ( v4 == 0 )
-            goto LABEL_9;
-        }
-        v4 = *(uint32_t *)(v4 + 12);
-      }
-      while ( v4 != 0 );
-LABEL_9:
-      if ( a1 + 8 != v13 && strcmp(v5, *(const char **)(v13 + 16)) >= 0 )
-      {
-LABEL_11:
-        v6 = *(uint32_t *)(v13 + 28);
-        if ( v6 != 0 )
-        {
-          v14 = v13 + 24;
-          v7 = *a3;
-          do
-          {
-            while ( strcmp(*(const char **)(v6 + 16), v7) >= 0 )
-            {
-              v14 = v6;
-              v6 = *(uint32_t *)(v6 + 8);
-              if ( v6 == 0 )
-                goto LABEL_16;
-            }
-            v6 = *(uint32_t *)(v6 + 12);
-          }
-          while ( v6 != 0 );
-LABEL_16:
-          if ( v14 != v13 + 24 && strcmp(v7, *(const char **)(v14 + 16)) >= 0 )
-            return *(uint32_t *)(v14 + 20);
-        }
-        else
-        {
-          v14 = v13 + 24;
-        }
-        g4_std::string::construct_copy(v16, a3);
-        v16[1] = 0;
-        grapher::DebugConstants_InsertInnerMapHinted((char *)v15, v13 + 20, v14, (int)(uintptr_t)(v16));
-        v14 = v15[0];
-        v8 = (void *)(v16[0] - 12);
-        if ( (uint32_t *)(v16[0] - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v16[0] - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v8);
-        }
-        return *(uint32_t *)(v14 + 20);
-      }
-    }
-    else
-    {
-      v13 = a1 + 8;
-    }
-    empty_map.header_left = &empty_map.header_color;
-    empty_map.header_right = &empty_map.header_color;
-    empty_map.header_color = 0;
-    empty_map.header_parent = nullptr;
-    empty_map.node_count = 0;
-    g4_std::string::construct_copy(&outer_pair.key, a2);
-    outer_pair.value.header_color = 0;
-    outer_pair.value.header_parent = nullptr;
-    outer_pair.value.node_count = 0;
-    outer_pair.value.header_left = &outer_pair.value.header_color;
-    outer_pair.value.header_right = &outer_pair.value.header_color;
-    if ( empty_map.header_parent != nullptr )
-    {
-      v10 = (uint32_t *)g4_std::Rb_tree_string_pair_string_const_3d231e::M_copy(
-                        &outer_pair.value,
-                        empty_map.header_parent,
-                        &outer_pair.value.header_color);
-      outer_pair.value.header_parent = v10;
-      for ( i = (int *)(v10); i[2] != 0; i = (int *)i[2] )
-        ;
-      outer_pair.value.header_left = i;
-      while ( v10[3] != 0 )
-        v10 = (uint32_t *)v10[3];
-      outer_pair.value.header_right = (int *)(v10);
-      outer_pair.value.node_count = empty_map.node_count;
-    }
-    grapher::DebugConstants_InsertOuterMapHinted(v15, (uint32_t *)(a1 + 4), v13, (int)(uintptr_t)(&outer_pair));
-    v13 = v15[0];
-    g4_std::Rb_tree_string_pair_string_const_3d231e::M_erase(
-      (int)(uintptr_t)(&outer_pair.value),
-      outer_pair.value.header_parent);
-    v12 = (void *)(outer_pair.key - 12);
-    if ( (uint32_t *)(outer_pair.key - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(outer_pair.key - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v12);
-    }
-    g4_std::Rb_tree_string_pair_string_const_3d231e::M_erase(
-      (int)(uintptr_t)(&empty_map),
-      empty_map.header_parent);
-    goto LABEL_11;
-  }
-  return v3;
+  DebugConstOuterNode *outerNode = FindOrInsertSection(m_constants, section);
+  DebugConstInnerNode *innerNode = FindOrInsertEntry(outerNode, name);
+  return innerNode->value;
 }
-
-

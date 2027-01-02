@@ -172,24 +172,80 @@ x86_va,old_name,new_name,evidence,confidence
 0x1385af0,g4r_1385af0,savemanager::SaveGameManager::PerformAsyncAction,"ELF symbol _ZN11savemanager15SaveGameManager18PerformAsyncActionEPvS1_ (static 2-arg thread callback); migrated from recovered_bulk.c",high
 0x1386100,g4r_1386100,savemanager::SaveGameManager::GenerateCustomerCareLink,"ELF symbol _ZN11savemanager15SaveGameManager24GenerateCustomerCareLinkERKSsS2_S2_bNS0_9E_BanTypeERSs; migrated from recovered_bulk.c",high
 0x1387e40,g4r_1387e40,savemanager::IStorageWrapper::char2pathString_t,"ELF symbol _ZN11savemanager15IStorageWrapper17char2pathString_tERKSsRSbIwSt11char_traitsIwESaIwEE; migrated from recovered_havok.c",high
+0x139fd80,g4r_139fd80,grapher::ActorCancel::Event,"ELF symbol _ZN7grapher11ActorCancel5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x13a15f0,g4r_13a15f0,grapher::ActorCompareInt::Event,"ELF symbol _ZN7grapher15ActorCompareInt5EventEiPNS_12ActorContextE (vtable slot [9], fixes phantom arg1 in legacy decl); migrated from recovered_bulk.c",high
+0x13a1720,g4r_13a1720,grapher::ActorCompareFloat::Event,"ELF symbol _ZN7grapher17ActorCompareFloat5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x13a1880,g4r_13a1880,grapher::ActorCompareBool::Event,"ELF symbol _ZN7grapher16ActorCompareBool5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x13a32e0,g4r_13a32e0,grapher::ActorConvertorIntFloat::Event,"ELF symbol _ZN7grapher22ActorConvertorIntFloat5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x13a3650,g4r_13a3650,grapher::ActorConvertorFloatInt::Event,"ELF symbol _ZN7grapher22ActorConvertorFloatInt5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x13a3840,g4r_13a3840,grapher::ActorConvertorFloatDouble::Event,"ELF symbol _ZN7grapher25ActorConvertorFloatDouble5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x13a3a40,g4r_13a3a40,grapher::ActorConvertorDoubleInt::Event,"ELF symbol _ZN7grapher23ActorConvertorDoubleInt5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
 0x13a4c00,sub_13A4C00,grapher::ActorDelay_InsertCustomVarNode,"Hinted std::_Rb_tree<void*, pair<void* const, ICVar*>>::_M_insert_unique_ (0x18 B node, sub_1904970); called 9x only by ActorDelay::{Update,Event}",high
+0x13a5160,g4r_13a5160,grapher::ActorDelay::Update,"ELF symbol _ZN7grapher10ActorDelay6UpdateEiPNS_12ActorContextE (vtable slot [6]); migrated from recovered_bulk.c",high
+0x13a6000,g4r_13a6000,grapher::ActorDelay::Event,"ELF symbol _ZN7grapher10ActorDelay5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x13a6ca0,g4r_13a6ca0,grapher::ActorEnd::Init,"ELF symbol _ZN7grapher8ActorEnd4InitEv (vtable slot [2]); migrated from recovered_flagged.c",high
+0x13a70b0,g4r_13a70b0,grapher::ActorEnd::Event,"ELF symbol _ZN7grapher8ActorEnd5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x13ac420,g4r_13ac420,grapher::ActorIncrement::Event,"ELF symbol _ZN7grapher14ActorIncrement5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x13ac6e0,g4r_13ac6e0,grapher::ActorAddInt::Event,"ELF symbol _ZN7grapher11ActorAddInt5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x13aca90,g4r_13aca90,grapher::ActorSubstractInt::Event,"ELF symbol _ZN7grapher17ActorSubstractInt5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x13ace40,g4r_13ace40,grapher::ActorDivideInt::Event,"ELF symbol _ZN7grapher14ActorDivideInt5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x13ad390,g4r_13ad390,grapher::ActorMultiplyInt::Event,"ELF symbol _ZN7grapher16ActorMultiplyInt5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x13ad740,g4r_13ad740,grapher::ActorMultiplyFloat::Event,"ELF symbol _ZN7grapher18ActorMultiplyFloat5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x13adb00,g4r_13adb00,grapher::ActorAddFloat::Event,"ELF symbol _ZN7grapher13ActorAddFloat5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x13adec0,g4r_13adec0,grapher::ActorSubstractFloat::Event,"ELF symbol _ZN7grapher19ActorSubstractFloat5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x13ae280,g4r_13ae280,grapher::ActorDivideFloat::Event,"ELF symbol _ZN7grapher16ActorDivideFloat5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x13ae8b0,g4r_13ae8b0,grapher::ActorPrint::Event,"ELF symbol _ZN7grapher10ActorPrint5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x13ae990,g4r_13ae990,grapher::ActorPrint::Init,"ELF symbol _ZN7grapher10ActorPrint4InitEv (vtable slot [2]); migrated from recovered_flagged.c",high
+0x13af4f0,g4r_13af4f0,grapher::ActorRandomNumber::Event,"ELF symbol _ZN7grapher17ActorRandomNumber5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x13af720,g4r_13af720,grapher::ActorSequence::Event,"ELF symbol _ZN7grapher13ActorSequence5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x13afeb0,g4r_13afeb0,grapher::ActorSetterCst::Event,"ELF symbol _ZN7grapher14ActorSetterCst5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x13b16a0,g4r_13b16a0,grapher::ActorSetterInt::Event,"ELF symbol _ZN7grapher14ActorSetterInt5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x13b1890,g4r_13b1890,grapher::ActorSetterFloat::Event,"ELF symbol _ZN7grapher16ActorSetterFloat5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x13b1a80,g4r_13b1a80,grapher::ActorSetterBool::Event,"ELF symbol _ZN7grapher15ActorSetterBool5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x13b1cf0,g4r_13b1cf0,grapher::ActorStart::Event,"ELF symbol _ZN7grapher10ActorStart5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x13b1da0,g4r_13b1da0,grapher::ActorStart::Init,"ELF symbol _ZN7grapher10ActorStart4InitEv (vtable slot [2]); migrated from recovered_flagged.c",high
+0x13b3c60,g4r_13b3c60,grapher::ActorSwitchSwitch::Event,"ELF symbol _ZN7grapher17ActorSwitchSwitch5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_vslots.c",high
+0x13b3ce0,g4r_13b3ce0,grapher::ActorSwitchRandom::Event,"ELF symbol _ZN7grapher17ActorSwitchRandom5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
 0x13b44d0,sub_13B44D0,grapher::ActorBase_InsertConnectionNode,"std::_Rb_tree<int, pair<int const, vector<ActorInputEvent>>>::_M_insert_ (0x20 B node via config.h:146); called by ActorBase::{AddOutputPinConnection,SerializeConnections}",high
 0x13b4670,sub_13B4670,grapher::ActorBase_InsertBreakpointUnique,"std::_Rb_tree<int, pair<int const, bool>>::_M_insert_unique; called only by sub_13B4C20 (ActorBase breakpoints map)",high
 0x13b4810,sub_13B4810,grapher::ActorBase_InsertInputPinNameUnique,"std::_Rb_tree<int, pair<int const, std::string>>::_M_insert_unique; called 2x only by map<int, string>::operator[] (0x13ba7b0)",high
 0x13b49d0,sub_13B49D0,grapher::ActorBase_InsertConnectionUnique,"std::_Rb_tree<int, pair<int const, vector<ActorInputEvent>>>::_M_insert_unique; calls sub_13B44D0, called by ActorBase::AddOutputPinConnection",high
 0x13b4c20,sub_13B4C20,grapher::ActorBase_InsertBreakpointHinted,"std::_Rb_tree<int, pair<int const, bool>>::_M_insert_unique_ for ActorBase::DebugInfos::m_breakpoints (+0x6c); called 5x in grapher_ActorBase.cpp",high
+0x13b51a0,g4r_13b51a0,grapher::PinInfo::PinInfo,"ELF symbol _ZN7grapher7PinInfoC1ERKSsibi; migrated from recovered_havok.c",high
+0x13b5380,g4r_13b5380,grapher::ActorBase::ActorBase,"ELF symbol _ZN7grapher9ActorBaseC1ERKS0_ (copy ctor); migrated from recovered_havok.c",high
+0x13b5590,g4r_13b5590,grapher::ActorBase::GetName,"ELF symbol _ZNK7grapher9ActorBase7GetNameEv; migrated from recovered_havok.c",high
+0x13b5640,g4r_13b5640,grapher::ActorBase::GetTemplateName,"ELF symbol _ZNK7grapher9ActorBase15GetTemplateNameEv; migrated from recovered_havok.c",high
+0x13b56f0,g4r_13b56f0,grapher::ActorBase::SetTemplateName,"ELF symbol _ZN7grapher9ActorBase15SetTemplateNameESs; migrated from recovered_havok.c",high
+0x13b5760,g4r_13b5760,grapher::ActorBase::SetDisplayName,"ELF symbol _ZN7grapher9ActorBase14SetDisplayNameESs; migrated from recovered_havok.c",high
+0x13b57d0,g4r_13b57d0,grapher::ActorBase::SetCategoryName,"ELF symbol _ZN7grapher9ActorBase15SetCategoryNameESs; migrated from recovered_havok.c",high
+0x13b6170,g4r_13b6170,grapher::ActorBase::GetVariables,"ELF symbol _ZN7grapher9ActorBase12GetVariablesEi (sret ret 0x4); migrated from recovered_havok.c",high
+0x13b6420,g4r_13b6420,grapher::ActorBase::GenerateXMLTemplate,"ELF symbol _ZN7grapher9ActorBase19GenerateXMLTemplateEv (sret ret 0x4); migrated from recovered_bulk.c",high
+0x13b8340,g4r_13b8340,grapher::ActorBase::InitProperties,"ELF symbol _ZN7grapher9ActorBase14InitPropertiesEv; migrated from recovered_havok.c",high
+0x13b9720,g4r_13b9720,grapher::ActorBase::FlushStringTables,"ELF symbol _ZN7grapher9ActorBase17FlushStringTablesEv; migrated from recovered_havok.c",high
 0x13bfde0,sub_13BFDE0,grapher::InitActorContextStatics,"Static module ctor initializing dword_2119210 COW string and registering __cxa_atexit; invoked by G4_InitStaticSubsystems.cpp:161",high
 0x13c1580,sub_13C1580,grapher::ActorFile_GetVariableValueString,"Static helper loading ActorVariable in default ActorContext (unk_20D6720), handling VAR_IRANDOM and extracting std::string; called only by ActorFile::{Save,LoadingFinish}",high
+0x13c2020,g4r_13c2020,grapher::ActorFile::Save,"ELF symbol _ZN7grapher9ActorFile4SaveERKSs; migrated from recovered_havok.c",high
+0x13c2d40,g4r_13c2d40,grapher::ActorFile::LoadingFinish,"ELF symbol _ZN7grapher9ActorFile13LoadingFinishEv; migrated from recovered_flagged.c",high
+0x13c33e0,g4r_13c33e0,grapher::ActorFile::Load,"ELF symbol _ZN7grapher9ActorFile4LoadEb; migrated from recovered_bulk.c",high
 0x13c55f0,sub_13C55F0,grapher::InitActorFileIosBase,"Static module ctor constructing std::ios_base::Init at unk_2119274 and registering __cxa_atexit",high
 0x13c5640,sub_13C5640,grapher::ActorManager_EraseCancelTree,"Recursive std::_Rb_tree::_M_erase helper called only by ActorManager::Cancel (L1593)",high
 0x13c57f0,sub_13C57F0,grapher::ActorManager_EraseDirEntryTree,"Recursive std::_Rb_tree<string, FileListEntry>::_M_erase called by ActorManager::LoadActorFiles (L3557)",high
 0x13c5d90,sub_13C5D90,grapher::ActorManager_StringVectorInsertAux,"std::vector<std::string>::_M_insert_aux called by ActorManager::{ValidateWithTemplate,LoadActorFiles}",high
+0x13c77c0,g4r_13c77c0,grapher::ActorManager::FireManualEvent,"ELF symbol _ZN7grapher12ActorManager15FireManualEventEPKcPNS_12ActorContextE; migrated from recovered_flagged.c",high
+0x13c90e0,g4r_13c90e0,grapher::ActorManager::GenerateXMLTemplate,"ELF symbol _ZN7grapher12ActorManager19GenerateXMLTemplateEv; migrated from recovered_flagged.c",high
 0x13cc580,sub_13CC580,grapher::InitActorManagerIosBase,"Static module ctor constructing std::ios_base::Init at unk_2119680 and registering __cxa_atexit",high
+0x13cc6f0,g4r_13cc6f0,grapher::ActorProperty::ActorProperty,"ELF symbol _ZN7grapher13ActorPropertyC1EbbRKSsNS_12PropertyHintE; migrated from recovered_havok.c",high
+0x13cca80,g4r_13cca80,grapher::ActorProperty::ActorProperty,"ELF symbol _ZN7grapher13ActorPropertyC1ERKS0_ (copy ctor); migrated from recovered_havok.c",high
 0x13cd0b0,sub_13CD0B0,grapher::DestroyVariableTypeTable,"__cxa_atexit destructor registered by sub_13CFA10; destroys 14 std::string entries in grapher::variableTypeTable",high
+0x13cd3d0,g4r_13cd3d0,grapher::ActorVariable::ActorVariable,"ELF symbol _ZN7grapher13ActorVariableC1Ev (default ctor); migrated from recovered_havok.c",high
+0x13cd540,g4r_13cd540,grapher::ActorVariable::~ActorVariable,"ELF symbol _ZN7grapher13ActorVariableD1Ev; migrated from recovered_flagged.c",high
+0x13cd810,g4r_13cd810,grapher::ActorVariable::ActorVariable,"ELF symbol _ZN7grapher13ActorVariableC1ERKSsNS0_13VARIABLE_TYPEENS_3AnyE; migrated from recovered_flagged.c",high
+0x13cdc40,g4r_13cdc40,grapher::ActorVariable::ActorVariable,"ELF symbol _ZN7grapher13ActorVariableC1ERKSsNS0_13VARIABLE_TYPEEi; migrated from recovered_flagged.c",high
 0x13cfa10,sub_13CFA10,grapher::InitVariableTypeTable,"Static module ctor initializing dword_2119730 and 14 grapher::variableTypeTable entries (bool..irandom) + __cxa_atexit; invoked by G4_InitStaticSubsystems.cpp:162",high
 0x13d0190,sub_13D0190,grapher::DebugConstants_InsertInnerMapHinted,"std::_Rb_tree<string, pair<const string, int>, compareMap>::_M_insert_unique_; called 2x in grapher_DebugConstants.cpp",high
 0x13d0e80,sub_13D0E80,grapher::DebugConstants_InsertOuterMapUnique,"std::_Rb_tree<string, pair<const string, InnerMap>, compareMap>::_M_insert_unique; called only by sub_13D1150",high
 0x13d1150,sub_13D1150,grapher::DebugConstants_InsertOuterMapHinted,"std::_Rb_tree<string, pair<const string, InnerMap>, compareMap>::_M_insert_unique_; calls sub_13D0E80, called 2x in grapher_DebugConstants.cpp",high
+0x13d3380,g4r_13d3380,grapher::GraphDebugController::Continue,"ELF symbol _ZN7grapher20GraphDebugController8ContinueEv; migrated from recovered_havok.c",high
 0x13d3440,sub_13D3440,grapher::InitGraphDebugControllerIosBase,"Static module ctor constructing std::ios_base::Init at unk_2119734 and registering __cxa_atexit",high
 0x13d3520,sub_13D3520,GLFUtils::ListDir_InsertFileEntryUnique,"std::_Rb_tree<string, pair<const string, FileListEntry>>::_M_insert_unique; called only by GLFUtils::ListDir(std::map&) at grapher_internal.cpp:10321",high
 0x13d4900,sub_13D4900,grapher::InitGrapherUtilsIosBase,"Static module ctor constructing std::ios_base::Init at unk_211973C and registering __cxa_atexit",high

@@ -2,4652 +2,1600 @@
 #include "Core/Utils/DecompTypes.h"
 #include "grapher_ActorManager.h"
 
+namespace {
 
+constexpr const char *kGrapherConfigPath = "../../../../../lib/grapher/inc/grapher/../config.h";
+constexpr const char *kActorManagerSourcePath = "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorManager.cpp";
 
-// recovered bodies (sources/Recovered)
-extern "C" void g4r_13c77c0(void);
-extern "C" void g4r_13c90e0(void);
+using ActorFactoryFn = grapher::ActorBase *(*)(uint32_t uniqueId, char **typeName, int xmlNode);
 
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::ActorManager  (binary VA: 0x13c6010)
-// Original: grapher::ActorManager::ActorManager
-// ----------------------------------------------------------------------------
+struct ManualEventNode {
+  uint32_t                  color;
+  ManualEventNode          *parent;
+  ManualEventNode          *left;
+  ManualEventNode          *right;
+  uint32_t                  eventHash;
+  grapher::ManualEventActor entry;
+};
+
+struct UpdateListNode {
+  uint32_t                 color;
+  UpdateListNode          *parent;
+  UpdateListNode          *left;
+  UpdateListNode          *right;
+  grapher::ContextualActor key;
+  grapher::ActorBase      *actor;
+};
+
+struct QueuedEventNode {
+  QueuedEventNode       *next;
+  QueuedEventNode       *prev;
+  grapher::ActorBase    *actor;
+  grapher::ActorContext *context;
+  int32_t                pinIndex;
+};
+
+struct ActorFactoryNode {
+  uint32_t          color;
+  ActorFactoryNode *parent;
+  ActorFactoryNode *left;
+  ActorFactoryNode *right;
+  char             *typeName;
+  ActorFactoryFn    factory;
+};
+
+struct CancelVisitedNode {
+  uint32_t           color;
+  CancelVisitedNode *parent;
+  CancelVisitedNode *left;
+  CancelVisitedNode *right;
+  uintptr_t          actorPtr;
+};
+
+struct CancelQueueNode {
+  CancelQueueNode    *next;
+  CancelQueueNode    *prev;
+  grapher::ActorBase *actor;
+};
+
+void DestroyCowStringData(char *strData)
+{
+  uint32_t *rep = reinterpret_cast<uint32_t *>(strData - 12);
+  if (rep != dword_213B808 && __sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(strData - 4), -1) <= 0)
+    g4_std_compat::string_rep_destroy(rep);
+}
+
+grapher::ActorContext *GetDefaultActorContext(bool useNoopDtor)
+{
+  if (byte_20D6700 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D6700)) != 0)
+  {
+    new (&unk_20D6720) grapher::ActorContext("default");
+    _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D6700));
+    void (*dtor)(void *) = useNoopDtor
+      ? reinterpret_cast<void (*)(void *)>(g4_noop_dtor)
+      : +[](void *p) { reinterpret_cast<grapher::ActorContext *>(p)->~ActorContext(); };
+    __cxa_atexit(dtor, &unk_20D6720, &unk_20D1280);
+  }
+  return reinterpret_cast<grapher::ActorContext *>(&unk_20D6720);
+}
+
+void EnsureEventNameCrcTable()
+{
+  if (LOBYTE(g4_guard_5c4b7d5421[0]) != 0)
+    return;
+  if (_cxa_guard_acquire(g4_guard_5c4b7d5421) == 0)
+    return;
+
+  memset(g4_fnstatic_9e962ebe99, 0, sizeof(g4_fnstatic_9e962ebe99));
+  for (uint32_t entry = 0; entry < 256u; ++entry)
+  {
+    uint32_t reflected = 0;
+    for (int bit = 0; bit < 8; ++bit)
+    {
+      if ((entry & (1u << bit)) != 0)
+        reflected |= 1u << (7 - bit);
+    }
+
+    int32_t crc = static_cast<int32_t>(reflected << 24);
+    for (int bit = 0; bit < 8; ++bit)
+      crc = (crc << 1) ^ ((crc >> 31) & 0x04C11DB7);
+
+    uint32_t out = 0;
+    uint32_t u = static_cast<uint32_t>(crc);
+    for (int bit = 31; bit >= 0; --bit)
+    {
+      if ((u & 1u) != 0)
+        out |= 1u << bit;
+      u >>= 1;
+    }
+    g4_fnstatic_9e962ebe99[entry] = out;
+  }
+  _cxa_guard_release(g4_guard_5c4b7d5421);
+}
+
+uint32_t ComputeEventNameHash(const char *eventName)
+{
+  uint32_t lowerStr[4];
+  int dummyTag = 0;
+  g4_std_compat::string_construct_from_cstr(
+    static_cast<int>(reinterpret_cast<uintptr_t>(lowerStr)),
+    eventName,
+    static_cast<int>(reinterpret_cast<uintptr_t>(&dummyTag)));
+  GLFUtils::ToLowerCase(reinterpret_cast<int *>(lowerStr), 0, -1);
+
+  EnsureEventNameCrcTable();
+
+  const char *text = reinterpret_cast<const char *>(static_cast<uintptr_t>(lowerStr[0]));
+  size_t len = strlen(text);
+  uint32_t hash = 0;
+  if (len != 0)
+  {
+    uint32_t crc = 0xFFFFFFFFu;
+    for (size_t idx = 0; idx < len; ++idx)
+    {
+      uint8_t ch = static_cast<uint8_t>(text[idx]);
+      crc = (crc >> 8) ^ g4_fnstatic_9e962ebe99[static_cast<uint8_t>(crc) ^ ch];
+    }
+    hash = ~crc;
+  }
+
+  DestroyCowStringData(const_cast<char *>(text));
+  return hash;
+}
+
+template <typename T>
+void AppendGrapherVector(G4VectorRaw &vec, const T &value)
+{
+  T *finish = static_cast<T *>(vec.m_finish);
+  T *endCap = static_cast<T *>(vec.m_endOfStorage);
+  if (finish != endCap)
+  {
+    if (finish != nullptr)
+      *finish = value;
+    vec.m_finish = finish + 1;
+    return;
+  }
+
+  T *start = static_cast<T *>(vec.m_start);
+  uint32_t oldCount = static_cast<uint32_t>(finish - start);
+  uint32_t maxElements = 0xFFFFFFFFu / static_cast<uint32_t>(sizeof(T));
+  uint32_t newCap = 1u;
+  if (oldCount != 0)
+  {
+    uint32_t doubled = oldCount * 2u;
+    newCap = (oldCount <= doubled && doubled <= maxElements) ? doubled : maxElements;
+  }
+
+  T *newBuf = reinterpret_cast<T *>(
+    static_cast<uintptr_t>(gll_operator_new(newCap * sizeof(T), kGrapherConfigPath, 146)));
+  if (oldCount != 0)
+    memcpy(newBuf, start, oldCount * sizeof(T));
+  newBuf[oldCount] = value;
+
+  if (start != nullptr)
+    sub_4EB800(static_cast<int>(reinterpret_cast<uintptr_t>(start)));
+
+  vec.m_start = newBuf;
+  vec.m_finish = newBuf + oldCount + 1;
+  vec.m_endOfStorage = newBuf + newCap;
+}
+
+void InitEmptyRbTree(G4RbTreeRaw &tree)
+{
+  tree.m_headerColor = 0;
+  tree.m_parent = nullptr;
+  tree.m_left = &tree.m_headerColor;
+  tree.m_right = &tree.m_headerColor;
+  tree.m_nodeCount = 0;
+}
+
+int CompareCowString(const char *lhs, size_t lhsLen, const char *rhs, size_t rhsLen)
+{
+  size_t minLen = lhsLen < rhsLen ? lhsLen : rhsLen;
+  int cmp = memcmp(lhs, rhs, minLen);
+  if (cmp != 0)
+    return cmp;
+  return static_cast<int>(lhsLen) - static_cast<int>(rhsLen);
+}
+
+ActorFactoryNode *FindActorFactory(const G4RbTreeRaw &factories, const char *typeName, size_t typeNameLen)
+{
+  const void *headerEnd = &factories.m_headerColor;
+  ActorFactoryNode *cur = static_cast<ActorFactoryNode *>(factories.m_parent);
+  ActorFactoryNode *best = nullptr;
+  while (cur != nullptr)
+  {
+    size_t nodeLen = *reinterpret_cast<uint32_t *>(cur->typeName - 12);
+    if (CompareCowString(cur->typeName, nodeLen, typeName, typeNameLen) >= 0)
+    {
+      best = cur;
+      cur = cur->left;
+    }
+    else
+    {
+      cur = cur->right;
+    }
+  }
+  if (best == nullptr || best == headerEnd)
+    return nullptr;
+  size_t bestLen = *reinterpret_cast<uint32_t *>(best->typeName - 12);
+  if (CompareCowString(typeName, typeNameLen, best->typeName, bestLen) < 0)
+    return nullptr;
+  return best;
+}
+
+ManualEventNode *FindManualEventNode(const G4RbTreeRaw &manualEvents, uint32_t eventHash)
+{
+  ManualEventNode *cur = static_cast<ManualEventNode *>(manualEvents.m_parent);
+  ManualEventNode *best = nullptr;
+  while (cur != nullptr)
+  {
+    if (cur->eventHash >= eventHash)
+    {
+      best = cur;
+      cur = cur->left;
+    }
+    else
+    {
+      cur = cur->right;
+    }
+  }
+  if (best != nullptr && best->eventHash == eventHash)
+    return best;
+  return nullptr;
+}
+
+bool ContextualActorLess(uint32_t lhsId, uintptr_t lhsCtx, uint32_t rhsId, uintptr_t rhsCtx)
+{
+  if (lhsId != rhsId)
+    return lhsId < rhsId;
+  return lhsCtx < rhsCtx;
+}
+
+UpdateListNode *FindOrInsertUpdateListNode(G4RbTreeRaw &updateList, uint32_t actorId, grapher::ActorContext *ctx)
+{
+  void *headerEnd = &updateList.m_headerColor;
+  uintptr_t ctxAddr = reinterpret_cast<uintptr_t>(ctx);
+
+  UpdateListNode *cur = static_cast<UpdateListNode *>(updateList.m_parent);
+  UpdateListNode *parent = reinterpret_cast<UpdateListNode *>(headerEnd);
+  bool insertLeft = true;
+  while (cur != nullptr)
+  {
+    parent = cur;
+    insertLeft = ContextualActorLess(actorId, ctxAddr, cur->key.m_actorId, reinterpret_cast<uintptr_t>(cur->key.m_context));
+    cur = insertLeft ? cur->left : cur->right;
+  }
+
+  // Check for existing duplicate key using standard std::_Rb_tree::_M_insert_unique semantics.
+  UpdateListNode *prev = parent;
+  if (insertLeft)
+  {
+    if (parent != updateList.m_left)
+      prev = reinterpret_cast<UpdateListNode *>(static_cast<uintptr_t>(sub_19048F0(static_cast<int>(reinterpret_cast<uintptr_t>(parent)))));
+    else
+      prev = nullptr;
+  }
+  if (prev != nullptr && !ContextualActorLess(prev->key.m_actorId, reinterpret_cast<uintptr_t>(prev->key.m_context), actorId, ctxAddr))
+    return prev;
+
+  bool goLeft = (parent == headerEnd) || insertLeft;
+  UpdateListNode *node = reinterpret_cast<UpdateListNode *>(
+    static_cast<uintptr_t>(gll_operator_new(0x1Cu, kGrapherConfigPath, 146)));
+  node->key.m_actorId = actorId;
+  node->key.m_context = ctx;
+  node->actor = nullptr;
+  sub_1904970(goLeft ? 1 : 0, node, parent, headerEnd);
+  ++updateList.m_nodeCount;
+  return node;
+}
+
+} // namespace
+
+// Binary VA: 0x13c6010
 grapher::ActorManager::ActorManager()
 {
-  grapher::ActorManager *self = this;
-  int v2[3];
-
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)((char *)self + 8);
-  *((uint32_t *)self + 5) = (uint32_t)(uintptr_t)((char *)self + 8);
-  *((uint32_t *)self + 6) = 0;
-  *((uint32_t *)self + 7) = 0;
-  *((uint32_t *)self + 13) = (uint32_t)(uintptr_t)((char *)self + 44);
-  *((uint32_t *)self + 14) = (uint32_t)(uintptr_t)((char *)self + 44);
-  *((uint32_t *)self + 8) = 0;
-  *((uint32_t *)self + 9) = 0;
-  *((uint32_t *)self + 22) = (uint32_t)(uintptr_t)((char *)self + 80);
-  *((uint32_t *)self + 23) = (uint32_t)(uintptr_t)((char *)self + 80);
-  *((uint32_t *)self + 11) = 0;
-  *((uint32_t *)self + 12) = 0;
-  *((uint32_t *)self + 25) = (uint32_t)(uintptr_t)((char *)self + 100);
-  *((uint32_t *)self + 26) = (uint32_t)(uintptr_t)((char *)self + 100);
-  *((uint32_t *)self + 15) = 0;
-  *((uint32_t *)self + 16) = 0;
-  *((uint32_t *)self + 17) = 0;
-  *((uint32_t *)self + 18) = 0;
-  *((uint32_t *)self + 20) = 0;
-  *((uint32_t *)self + 21) = 0;
-  *((uint32_t *)self + 24) = 0;
-  *((uint32_t *)self + 27) = 0;
-  *((uint32_t *)self + 28) = 0;
-  *((uint32_t *)self + 29) = 0;
-  *((uint32_t *)self + 30) = 0;
-  *((uint32_t *)self + 31) = 0;
-  *((uint8_t *)self + 133) = 1;
-  *((uint32_t *)self + 34) = 0;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(self) + 140, "templates.xml", (int)(uintptr_t)(v2));
-  *((uint32_t *)self + 32) = 49;
-  *((uint8_t *)self + 132) = 1;
+  InitEmptyRbTree(m_actorFactories);
+  m_files = {nullptr, nullptr, nullptr};
+  InitEmptyRbTree(m_updateList);
+  m_pendingOps = {nullptr, nullptr, nullptr};
+  InitEmptyRbTree(m_manualEvents);
+  m_queuedEvents.m_next = &m_queuedEvents;
+  m_queuedEvents.m_prev = &m_queuedEvents;
+  m_immediateFireDepth = 0;
+  m_vec70 = {nullptr, nullptr, nullptr};
+  m_debugController = nullptr;
+  m_verifyOnLoad = true;
+  m_fileMonitor = nullptr;
+  int dummyTag = 0;
+  g4_std::string::construct_from_cstr(
+    static_cast<int>(reinterpret_cast<uintptr_t>(&m_templatePath)),
+    "templates.xml",
+    static_cast<int>(reinterpret_cast<uintptr_t>(&dummyTag)));
+  m_grapherMode = 49u;
+  m_queueEvents = true;
 }
 
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::FlushStringTables  (binary VA: 0x13c6130)
-// Original: grapher::ActorManager::FlushStringTables
-// ----------------------------------------------------------------------------
+// Binary VA: 0x13c6130
 int *grapher::ActorManager::FlushStringTables()
 {
-  grapher::ActorManager *self = this;
-  int *v1;
-  int *result;
-  int v3;
-  grapher::ActorBase **v4;
-  grapher::ActorBase *v5;
-
-  v1 = *((int **)self + 7);
-  for ( result = *((int **)self + 8); v1 != result; ++v1 )
+  grapher::ActorFile **curFile = static_cast<grapher::ActorFile **>(m_files.m_start);
+  grapher::ActorFile **endFile = static_cast<grapher::ActorFile **>(m_files.m_finish);
+  for (; curFile != endFile; ++curFile)
   {
-    v3 = *v1;
-    v4 = *(grapher::ActorBase ***)(*v1 + 24);
-    if ( v4 != *(grapher::ActorBase ***)(*v1 + 28) )
-    {
-      do
-      {
-        v5 = *v4++;
-        v5->FlushStringTables();
-      }
-      while ( *(grapher::ActorBase ***)(v3 + 28) != v4 );
-      result = *((int **)self + 8);
-    }
+    grapher::ActorFile *file = *curFile;
+    grapher::ActorBase **curActor = static_cast<grapher::ActorBase **>(file->m_actors.m_start);
+    grapher::ActorBase **endActor = static_cast<grapher::ActorBase **>(file->m_actors.m_finish);
+    for (; curActor != endActor; ++curActor)
+      (*curActor)->FlushStringTables();
+    endFile = static_cast<grapher::ActorFile **>(m_files.m_finish);
   }
-  return result;
+  return reinterpret_cast<int *>(endFile);
 }
 
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::AddIntoUpdateList  (binary VA: 0x13c61a0)
-// Original: grapher::ActorManager::AddIntoUpdateList
-// ----------------------------------------------------------------------------
-void grapher::ActorManager::AddIntoUpdateList(grapher::ActorBase *a2, grapher::ActorContext *a3)
+// Binary VA: 0x13c61a0
+void grapher::ActorManager::AddIntoUpdateList(grapher::ActorBase *actor, grapher::ActorContext *ctx)
 {
-  grapher::ActorManager *self = this;
-  char *v3;
-  int v4;
-  unsigned int v5;
-  uint32_t *v6;
-  char *v7;
-  uint32_t *v8;
-  char *v9;
-  char *v10;
-  uint32_t *v11;
-  char *v12;
-  int v13;
-  int v14;
-  size_t v15;
-  int v16;
-  uint32_t *v17;
-
-  if ( a3 != nullptr && a2 != nullptr )
-  {
-    v3 = *((char **)self + 17);
-    if ( v3 == *((char **)self + 18) )
-    {
-      v15 = 12;
-      v5 = -1431655765 * ((int)(uintptr_t)(&v3[-*((uint32_t *)self + 16)]) >> 2);
-      if ( v5 != 0 )
-      {
-        v15 = 0xFFFFFFFC;
-        if ( v5 <= 2 * v5 )
-        {
-          v13 = 8 * ((int)(uintptr_t)(&v3[-*((uint32_t *)self + 16)]) >> 2);
-          if ( (unsigned int)(1431655766 * ((int)(uintptr_t)(&v3[-*((uint32_t *)self + 16)]) >> 2)) > 0x15555555 )
-            v13 = -4;
-          v15 = v13;
-        }
-      }
-      v14 = -1431655765 * ((int)(uintptr_t)(&v3[-*((uint32_t *)self + 16)]) >> 2);
-      v16 = gll_operator_new(v15, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
-      v6 = (uint32_t *)(v16 + 12 * v14);
-      if ( v6 != nullptr )
-      {
-        *v6 = (uint32_t)(uintptr_t)(a2);
-        v6[1] = (uint32_t)(uintptr_t)(a3);
-        v6[2] = 0;
-      }
-      v7 = *((char **)self + 16);
-      v8 = (uint32_t *)v16;
-      if ( v3 != v7 )
-      {
-        v9 = *((char **)self + 16);
-        do
-        {
-          if ( v8 != nullptr )
-          {
-            *v8 = *(uint32_t *)v9;
-            v8[1] = *((uint32_t *)v9 + 1);
-            v8[2] = *((uint32_t *)v9 + 2);
-          }
-          v9 += 12;
-          v8 += 3;
-        }
-        while ( v3 != v9 );
-        v8 = (uint32_t *)(v16 + 4 * ((unsigned int)(v3 - (v7 + 12)) >> 2) + 12);
-      }
-      v10 = *((char **)self + 17);
-      v11 = v8 + 3;
-      v17 = v11;
-      if ( v3 != v10 )
-      {
-        v12 = v3;
-        do
-        {
-          if ( v11 != nullptr )
-          {
-            *v11 = *(uint32_t *)v12;
-            v11[1] = *((uint32_t *)v12 + 1);
-            v11[2] = *((uint32_t *)v12 + 2);
-          }
-          v12 += 12;
-          v11 += 3;
-        }
-        while ( v10 != v12 );
-        v17 += ((unsigned int)(v10 - (v3 + 12)) >> 2) + 3;
-      }
-      if ( *((uint32_t *)self + 16) != 0 )
-        sub_4EB800(*((uint32_t *)self + 16));
-      *((uint32_t *)self + 16) = v16;
-      *((uint32_t *)self + 17) = (uint32_t)(uintptr_t)(v17);
-      *((uint32_t *)self + 18) = v15 + v16;
-    }
-    else
-    {
-      v4 = 0;
-      if ( v3 != nullptr )
-      {
-        *(uint32_t *)v3 = (uint32_t)(uintptr_t)(a2);
-        *((uint32_t *)v3 + 1) = (uint32_t)(uintptr_t)(a3);
-        *((uint32_t *)v3 + 2) = 0;
-        v4 = *((uint32_t *)self + 17);
-      }
-      *((uint32_t *)self + 17) = v4 + 12;
-    }
-  }
+  if (ctx == nullptr || actor == nullptr)
+    return;
+  PendingUpdateOp op{actor, ctx, 0};
+  AppendGrapherVector<PendingUpdateOp>(m_pendingOps, op);
 }
 
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::RemoveFromUpdateList  (binary VA: 0x13c6380)
-// Original: grapher::ActorManager::RemoveFromUpdateList
-// ----------------------------------------------------------------------------
-void grapher::ActorManager::RemoveFromUpdateList(grapher::ActorBase *a2, grapher::ActorContext *a3)
+// Binary VA: 0x13c6380
+void grapher::ActorManager::RemoveFromUpdateList(grapher::ActorBase *actor, grapher::ActorContext *ctx)
 {
-  grapher::ActorManager *self = this;
-  char *v3;
-  int v4;
-  unsigned int v5;
-  uint32_t *v6;
-  char *v7;
-  uint32_t *v8;
-  char *v9;
-  char *v10;
-  uint32_t *v11;
-  char *v12;
-  int v13;
-  int v14;
-  size_t v15;
-  int v16;
-  uint32_t *v17;
+  if (ctx == nullptr || actor == nullptr)
+    return;
+  PendingUpdateOp op{actor, ctx, 1};
+  AppendGrapherVector<PendingUpdateOp>(m_pendingOps, op);
+}
 
-  if ( a3 != nullptr && a2 != nullptr )
+// Binary VA: 0x13c6560
+void grapher::ActorManager::RemoveFromUpdateList(grapher::ActorContext *ctx)
+{
+  if (ctx == nullptr)
+    return;
+  PendingUpdateOp op{nullptr, ctx, 2};
+  AppendGrapherVector<PendingUpdateOp>(m_pendingOps, op);
+}
+
+// Binary VA: 0x13c6720
+grapher::ActorFile *grapher::ActorManager::GetActorFile(const void *fileName)
+{
+  char *lowerName = nullptr;
+  g4_std::string::construct_copy(&lowerName, fileName);
+  if (*reinterpret_cast<int32_t *>(lowerName - 4) >= 0)
+    sub_19397C0(reinterpret_cast<const void **>(reinterpret_cast<uintptr_t>(&lowerName)));
+
+  uint32_t nameLen = *reinterpret_cast<uint32_t *>(lowerName - 12);
+  for (uint32_t idx = 0; idx < nameLen; ++idx)
   {
-    v3 = *((char **)self + 17);
-    if ( v3 == *((char **)self + 18) )
+    unsigned int ch = static_cast<unsigned int>(lowerName[idx]);
+    if (ch <= 0xFFu)
+      ch = *reinterpret_cast<const uint16_t *>(tolower_tab_ + 2 * ch + 2);
+    lowerName[idx] = static_cast<char>(ch);
+  }
+
+  grapher::ActorFile *found = nullptr;
+  grapher::ActorFile **cur = static_cast<grapher::ActorFile **>(m_files.m_start);
+  grapher::ActorFile **end = static_cast<grapher::ActorFile **>(m_files.m_finish);
+  for (; cur != end; ++cur)
+  {
+    const char *candidate = (*cur)->m_fileName.data;
+    if (*reinterpret_cast<const uint32_t *>(candidate - 12) == nameLen && memcmp(candidate, lowerName, nameLen) == 0)
     {
-      v15 = 12;
-      v5 = -1431655765 * ((int)(uintptr_t)(&v3[-*((uint32_t *)self + 16)]) >> 2);
-      if ( v5 != 0 )
-      {
-        v15 = 0xFFFFFFFC;
-        if ( v5 <= 2 * v5 )
-        {
-          v13 = 8 * ((int)(uintptr_t)(&v3[-*((uint32_t *)self + 16)]) >> 2);
-          if ( (unsigned int)(1431655766 * ((int)(uintptr_t)(&v3[-*((uint32_t *)self + 16)]) >> 2)) > 0x15555555 )
-            v13 = -4;
-          v15 = v13;
-        }
-      }
-      v14 = -1431655765 * ((int)(uintptr_t)(&v3[-*((uint32_t *)self + 16)]) >> 2);
-      v16 = gll_operator_new(v15, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
-      v6 = (uint32_t *)(v16 + 12 * v14);
-      if ( v6 != nullptr )
-      {
-        *v6 = (uint32_t)(uintptr_t)(a2);
-        v6[1] = (uint32_t)(uintptr_t)(a3);
-        v6[2] = 1;
-      }
-      v7 = *((char **)self + 16);
-      v8 = (uint32_t *)v16;
-      if ( v3 != v7 )
-      {
-        v9 = *((char **)self + 16);
-        do
-        {
-          if ( v8 != nullptr )
-          {
-            *v8 = *(uint32_t *)v9;
-            v8[1] = *((uint32_t *)v9 + 1);
-            v8[2] = *((uint32_t *)v9 + 2);
-          }
-          v9 += 12;
-          v8 += 3;
-        }
-        while ( v3 != v9 );
-        v8 = (uint32_t *)(v16 + 4 * ((unsigned int)(v3 - (v7 + 12)) >> 2) + 12);
-      }
-      v10 = *((char **)self + 17);
-      v11 = v8 + 3;
-      v17 = v11;
-      if ( v3 != v10 )
-      {
-        v12 = v3;
-        do
-        {
-          if ( v11 != nullptr )
-          {
-            *v11 = *(uint32_t *)v12;
-            v11[1] = *((uint32_t *)v12 + 1);
-            v11[2] = *((uint32_t *)v12 + 2);
-          }
-          v12 += 12;
-          v11 += 3;
-        }
-        while ( v10 != v12 );
-        v17 += ((unsigned int)(v10 - (v3 + 12)) >> 2) + 3;
-      }
-      if ( *((uint32_t *)self + 16) != 0 )
-        sub_4EB800(*((uint32_t *)self + 16));
-      *((uint32_t *)self + 16) = v16;
-      *((uint32_t *)self + 17) = (uint32_t)(uintptr_t)(v17);
-      *((uint32_t *)self + 18) = v15 + v16;
+      found = *cur;
+      break;
     }
-    else
-    {
-      v4 = 0;
-      if ( v3 != nullptr )
-      {
-        *(uint32_t *)v3 = (uint32_t)(uintptr_t)(a2);
-        *((uint32_t *)v3 + 1) = (uint32_t)(uintptr_t)(a3);
-        *((uint32_t *)v3 + 2) = 1;
-        v4 = *((uint32_t *)self + 17);
-      }
-      *((uint32_t *)self + 17) = v4 + 12;
-    }
+  }
+
+  DestroyCowStringData(lowerName);
+  return found;
+}
+
+// Binary VA: 0x13c68a0
+grapher::ActorFile *grapher::ActorManager::GetActorFileFromUniqueId(int uniqueId)
+{
+  int fileIndex = uniqueId >> 20;
+  if (fileIndex >= 0)
+  {
+    grapher::ActorFile **start = static_cast<grapher::ActorFile **>(m_files.m_start);
+    grapher::ActorFile **finish = static_cast<grapher::ActorFile **>(m_files.m_finish);
+    if (fileIndex < static_cast<int>(finish - start))
+      return start[fileIndex];
+  }
+  return nullptr;
+}
+
+// Binary VA: 0x13c68e0
+int grapher::ActorManager::AddActorVariable(grapher::ActorVariable *var)
+{
+  grapher::ActorFile **start = static_cast<grapher::ActorFile **>(m_files.m_start);
+  grapher::ActorFile **finish = static_cast<grapher::ActorFile **>(m_files.m_finish);
+  int fileCount = static_cast<int>(finish - start);
+  int fileIndex = static_cast<int>(var->m_uniqueId >> 20);
+  if (fileIndex < fileCount)
+  {
+    grapher::ActorFile *file = start[fileIndex];
+    AppendGrapherVector<grapher::ActorVariable *>(file->m_variables, var);
+    return grapher::ActorContext::RegisterAVar(var);
+  }
+  return fileCount;
+}
+
+// Binary VA: 0x13c6a90
+grapher::ActorVariable *grapher::ActorManager::GetVariable(uint32_t uniqueId)
+{
+  grapher::ActorFile *file = GetActorFileFromUniqueId(static_cast<int>(uniqueId));
+  if (file != nullptr)
+    return file->FindVariable(static_cast<int32_t>(uniqueId));
+  return nullptr;
+}
+
+// Binary VA: 0x13c6ae0
+void grapher::ActorManager::DeleteActorVariable(uint32_t uniqueId)
+{
+  grapher::ActorFile **start = static_cast<grapher::ActorFile **>(m_files.m_start);
+  grapher::ActorFile **finish = static_cast<grapher::ActorFile **>(m_files.m_finish);
+  int fileIndex = static_cast<int>(uniqueId >> 20);
+  if (fileIndex < static_cast<int>(finish - start))
+    start[fileIndex]->RemoveActorVariable(uniqueId);
+}
+
+// Binary VA: 0x13c6b30
+char *grapher::ActorManager::RegisterActorForManualEvent(char **eventName, grapher::ActorBase *actor, int pinIndex)
+{
+  if (actor == nullptr)
+    return nullptr;
+  if (*reinterpret_cast<uint32_t *>(*eventName - 12) == 0)
+    return *eventName;
+
+  uint32_t hash = ComputeEventNameHash(*eventName);
+  if (FindManualEventNode(m_manualEvents, hash) != nullptr)
+    return nullptr;
+
+  void *headerEnd = &m_manualEvents.m_headerColor;
+  ManualEventNode *cur = static_cast<ManualEventNode *>(m_manualEvents.m_parent);
+  ManualEventNode *parent = reinterpret_cast<ManualEventNode *>(headerEnd);
+  bool insertLeft = true;
+  while (cur != nullptr)
+  {
+    parent = cur;
+    insertLeft = (hash < cur->eventHash);
+    cur = insertLeft ? cur->left : cur->right;
+  }
+
+  ManualEventNode *node = static_cast<ManualEventNode *>(operator new(sizeof(ManualEventNode)));
+  node->eventHash = hash;
+  node->entry.m_actor = actor;
+  node->entry.m_field04 = 0;
+  node->entry.m_pinIndex = pinIndex;
+  sub_1904970((parent == headerEnd || insertLeft) ? 1 : 0, node, parent, headerEnd);
+  ++m_manualEvents.m_nodeCount;
+  return reinterpret_cast<char *>(static_cast<uintptr_t>(pinIndex));
+}
+
+// Binary VA: 0x13c71c0
+void grapher::ActorManager::DeregisterActorForManualEvent(char **eventName)
+{
+  if (*reinterpret_cast<uint32_t *>(*eventName - 12) == 0)
+    return;
+
+  uint32_t hash = ComputeEventNameHash(*eventName);
+  ManualEventNode *node = FindManualEventNode(m_manualEvents, hash);
+  if (node != nullptr)
+  {
+    void *unlinked = reinterpret_cast<void *>(
+      static_cast<uintptr_t>(sub_1904AE0(node, &m_manualEvents.m_headerColor)));
+    opDelete(unlinked);
+    --m_manualEvents.m_nodeCount;
   }
 }
 
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::RemoveFromUpdateList  (binary VA: 0x13c6560)
-// Original: grapher::ActorManager::RemoveFromUpdateList
-// ----------------------------------------------------------------------------
-void grapher::ActorManager::RemoveFromUpdateList(grapher::ActorContext *a2)
+// Binary VA: 0x13c7490
+bool grapher::ActorManager::IsActorRegisteredForManualEvent(char **eventName, grapher::ActorBase *actor, int pinIndex)
 {
-  grapher::ActorManager *self = this;
-  char *v2;
-  int v3;
-  unsigned int v4;
-  uint32_t *v5;
-  char *v6;
-  uint32_t *v7;
-  char *v8;
-  char *v9;
-  uint32_t *v10;
-  char *v11;
-  int v12;
-  int v13;
-  size_t v14;
-  int v15;
-  uint32_t *v16;
+  if (actor == nullptr || *reinterpret_cast<uint32_t *>(*eventName - 12) == 0)
+    return false;
 
-  if ( a2 != nullptr )
-  {
-    v2 = *((char **)self + 17);
-    if ( v2 == *((char **)self + 18) )
-    {
-      v14 = 12;
-      v4 = -1431655765 * ((int)(uintptr_t)(&v2[-*((uint32_t *)self + 16)]) >> 2);
-      if ( v4 != 0 )
-      {
-        v14 = 0xFFFFFFFC;
-        if ( v4 <= 2 * v4 )
-        {
-          v12 = 8 * ((int)(uintptr_t)(&v2[-*((uint32_t *)self + 16)]) >> 2);
-          if ( (unsigned int)(1431655766 * ((int)(uintptr_t)(&v2[-*((uint32_t *)self + 16)]) >> 2)) > 0x15555555 )
-            v12 = -4;
-          v14 = v12;
-        }
-      }
-      v13 = -1431655765 * ((int)(uintptr_t)(&v2[-*((uint32_t *)self + 16)]) >> 2);
-      v15 = gll_operator_new(v14, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
-      v5 = (uint32_t *)(v15 + 12 * v13);
-      if ( v5 != nullptr )
-      {
-        *v5 = 0;
-        v5[1] = (uint32_t)(uintptr_t)(a2);
-        v5[2] = 2;
-      }
-      v6 = *((char **)self + 16);
-      v7 = (uint32_t *)v15;
-      if ( v2 != v6 )
-      {
-        v8 = *((char **)self + 16);
-        do
-        {
-          if ( v7 != nullptr )
-          {
-            *v7 = *(uint32_t *)v8;
-            v7[1] = *((uint32_t *)v8 + 1);
-            v7[2] = *((uint32_t *)v8 + 2);
-          }
-          v8 += 12;
-          v7 += 3;
-        }
-        while ( v2 != v8 );
-        v7 = (uint32_t *)(v15 + 4 * ((unsigned int)(v2 - (v6 + 12)) >> 2) + 12);
-      }
-      v9 = *((char **)self + 17);
-      v10 = v7 + 3;
-      v16 = v10;
-      if ( v2 != v9 )
-      {
-        v11 = v2;
-        do
-        {
-          if ( v10 != nullptr )
-          {
-            *v10 = *(uint32_t *)v11;
-            v10[1] = *((uint32_t *)v11 + 1);
-            v10[2] = *((uint32_t *)v11 + 2);
-          }
-          v11 += 12;
-          v10 += 3;
-        }
-        while ( v9 != v11 );
-        v16 += ((unsigned int)(v9 - (v2 + 12)) >> 2) + 3;
-      }
-      if ( *((uint32_t *)self + 16) != 0 )
-        sub_4EB800(*((uint32_t *)self + 16));
-      *((uint32_t *)self + 16) = v15;
-      *((uint32_t *)self + 17) = (uint32_t)(uintptr_t)(v16);
-      *((uint32_t *)self + 18) = v14 + v15;
-    }
-    else
-    {
-      v3 = 0;
-      if ( v2 != nullptr )
-      {
-        *(uint32_t *)v2 = 0;
-        *((uint32_t *)v2 + 1) = (uint32_t)(uintptr_t)(a2);
-        *((uint32_t *)v2 + 2) = 2;
-        v3 = *((uint32_t *)self + 17);
-      }
-      *((uint32_t *)self + 17) = v3 + 12;
-    }
-  }
+  uint32_t hash = ComputeEventNameHash(*eventName);
+  ManualEventNode *node = FindManualEventNode(m_manualEvents, hash);
+  return node != nullptr && node->entry.m_actor == actor && node->entry.m_pinIndex == pinIndex;
 }
 
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::GetActorFile  (binary VA: 0x13c6720)
-// Original: grapher::ActorManager::GetActorFile
-// ----------------------------------------------------------------------------
-grapher::ActorFile *grapher::ActorManager::GetActorFile(const void *a2)
+// Binary VA: 0x13c7760
+grapher::ActorFile *grapher::ActorManager::GetActorFileFromEventNameHash(uint32_t hash)
 {
-  int a1 = (int)(uintptr_t)this;
-  uint32_t *v2;
-  char *v3;
-  char *v4;
-  uint8_t *v5;
-  unsigned int v6;
-  int v7;
-  int *v8;
-  size_t v9;
-  const void *v10;
-  int v11;
-  size_t v13;
-  uint32_t *v14;
-  union { char *v15; int *v16; };
-  alignas(16) uint32_t v17[7];
-
-  g4_std::string::construct_copy(v17, a2);
-  v2 = (uint32_t *)v17[0];
-  if ( *(int *)(v17[0] - 4) < 0 || (sub_19397C0(v17), v2 = (uint32_t *)v17[0], *(int *)(v17[0] - 4) < 0) )
+  grapher::ActorFile **cur = static_cast<grapher::ActorFile **>(m_files.m_start);
+  grapher::ActorFile **end = static_cast<grapher::ActorFile **>(m_files.m_finish);
+  for (; cur != end; ++cur)
   {
-    v14 = v2;
-    v3 = (char *)v2;
-    v15 = (char *)v2 + *(v2 - 3);
+    if (static_cast<uint8_t>((*cur)->HasStartScript(hash)) != 0)
+      return *cur;
   }
-  else
-  {
-    sub_19397C0(v17);
-    v14 = (uint32_t *)v17[0];
-    v15 = (char *)v14 + *(v14 - 3);
-    v3 = (char *)v17[0];
-    if ( *(int *)(v17[0] - 4) >= 0 )
-    {
-      sub_19397C0(v17);
-      v3 = (char *)v17[0];
-      v14 = (uint32_t *)v17[0];
-    }
-  }
-  if ( v15 != v3 )
-  {
-    v4 = v3;
-    v5 = (uint8_t *)(v2);
-    do
-    {
-      v6 = *v4;
-      if ( v6 <= 0xFF )
-        LOWORD(v6) = *(uint16_t *)(tolower_tab_ + 2 * v6 + 2);
-      *v5 = v6;
-      ++v4;
-      ++v5;
-    }
-    while ( v4 != v15 );
-    v14 = (uint32_t *)v17[0];
-  }
-  v7 = 0;
-  v8 = *(int **)(a1 + 28);
-  if ( v8 != *(int **)(a1 + 32) )
-  {
-    v16 = *(int **)(a1 + 32);
-    v9 = *(v14 - 3);
-    while ( 1 )
-    {
-      v7 = *v8;
-      v10 = *(const void **)(*v8 + 8);
-      if ( *((uint32_t *)v10 - 3) == v9 )
-      {
-        v13 = v9;
-        v11 = memcmp(v10, v14, v9);
-        v9 = v13;
-        if ( v11 == 0 )
-          break;
-      }
-      if ( v16 == ++v8 )
-      {
-        v7 = 0;
-        break;
-      }
-    }
-  }
-  if ( v14 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v14 - 1, 0xFFFFFFFF) <= 0 )
-    g4_std::string::Rep::M_destroy(v14 - 3);
-  return reinterpret_cast<grapher::ActorFile *>(static_cast<uintptr_t>(v7));
+  return nullptr;
 }
 
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::GetActorFileFromUniqueId  (binary VA: 0x13c68a0)
-// Original: grapher::ActorManager::GetActorFileFromUniqueId
-// ----------------------------------------------------------------------------
-grapher::ActorFile *grapher::ActorManager::GetActorFileFromUniqueId(int a2)
+// Binary VA: 0x13c77c0
+grapher::ActorFile *grapher::ActorManager::FireManualEvent(const char *eventName, grapher::ActorContext *ctx)
 {
-  grapher::ActorManager *self = this;
-  grapher::ActorFile *result;
-  int v3;
-  int v4;
+  if (eventName == nullptr || *eventName == '\0')
+    return reinterpret_cast<grapher::ActorFile *>(const_cast<char *>(eventName));
 
-  result = nullptr;
-  v3 = a2 >> 20;
-  if ( a2 >> 20 >= 0 )
+  uint32_t hash = ComputeEventNameHash(eventName);
+  ManualEventNode *node = FindManualEventNode(m_manualEvents, hash);
+
+  if (ctx == nullptr)
+    ctx = GetDefaultActorContext(false);
+
+  if (node != nullptr)
   {
-    v4 = *((uint32_t *)self + 7);
-    if ( v3 < (int32_t)((*((uint32_t *)self + 8) - v4) >> 2) )
-      return *(grapher::ActorFile **)(v4 + 4 * v3);
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::AddActorVariable  (binary VA: 0x13c68e0)
-// Original: grapher::ActorManager::AddActorVariable
-// ----------------------------------------------------------------------------
-int grapher::ActorManager::AddActorVariable(grapher::ActorVariable *a2)
-{
-  grapher::ActorManager *self = this;
-  int v2;
-  int v3;
-  int result;
-  int *v5;
-  char *v6;
-  int v7;
-  unsigned int v8;
-  uint32_t *v9;
-  char *v10;
-  uint32_t *v11;
-  char *v12;
-  uint32_t *v13;
-  int v14;
-  int v15;
-  size_t v16;
-  char *v17;
-  char *v18;
-  unsigned int v19;
-  int v20;
-
-  v2 = *((uint32_t *)self + 7);
-  v3 = *(uint32_t *)a2 >> 20;
-  result = ((int32_t)(*((uint32_t *)self + 8) - v2)) >> 2;
-  if ( v3 < result )
-  {
-    v5 = *(int **)(v2 + 4 * v3);
-    v6 = (char *)v5[4];
-    if ( v6 == (char *)v5[5] )
-    {
-      v8 = (int)(uintptr_t)(&v6[-v5[3]]) >> 2;
-      v16 = 4;
-      if ( v8 != 0 )
-      {
-        v16 = 0xFFFFFFFC;
-        if ( v8 <= 2 * v8 )
-        {
-          v14 = 8 * v8;
-          if ( 2 * v8 > 0x3FFFFFFF )
-            v14 = -4;
-          v16 = v14;
-        }
-      }
-      v15 = (int)(uintptr_t)(&v6[-v5[3]]) >> 2;
-      v20 = gll_operator_new(v16, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
-      v19 = v20 + 4;
-      v9 = (uint32_t *)(v20 + 4 * v15);
-      if ( v9 != nullptr )
-        *v9 = (uint32_t)(uintptr_t)(a2);
-      v17 = (char *)v5[3];
-      if ( v6 != v17 )
-      {
-        v10 = (char *)v5[3];
-        v11 = (uint32_t *)v20;
-        do
-        {
-          if ( v11 != nullptr )
-            *v11 = *(uint32_t *)v10;
-          v10 += 4;
-          ++v11;
-        }
-        while ( v6 != v10 );
-        v19 = v20 + 4 * ((unsigned int)(v6 - (v17 + 4)) >> 2) + 8;
-      }
-      v18 = (char *)v5[4];
-      if ( v6 != v18 )
-      {
-        v12 = v6;
-        v13 = (uint32_t *)v19;
-        do
-        {
-          if ( v13 != nullptr )
-            *v13 = *(uint32_t *)v12;
-          v12 += 4;
-          ++v13;
-        }
-        while ( v18 != v12 );
-        v19 += 4 * ((unsigned int)(v18 - (v6 + 4)) >> 2) + 4;
-      }
-      if ( v5[3] != 0 )
-        sub_4EB800(v5[3]);
-      v5[3] = v20;
-      v5[4] = v19;
-      v5[5] = v16 + v20;
-    }
-    else
-    {
-      v7 = 0;
-      if ( v6 != nullptr )
-      {
-        *(uint32_t *)v6 = (uint32_t)(uintptr_t)(a2);
-        v7 = v5[4];
-      }
-      v5[4] = v7 + 4;
-    }
-    return reinterpret_cast<grapher::ActorContext *>(a2)->RegisterAVar();
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::GetVariable  (binary VA: 0x13c6a90)
-// Original: grapher::ActorManager::GetVariable
-// ----------------------------------------------------------------------------
-grapher::ActorVariable *grapher::ActorManager::GetVariable(uint32_t a2)
-{
-  grapher::ActorFile *ActorFileFromUniqueId;
-  grapher::ActorVariable *result;
-
-  ActorFileFromUniqueId = this->GetActorFileFromUniqueId(a2);
-  result = nullptr;
-  if ( ActorFileFromUniqueId != nullptr )
-    return ActorFileFromUniqueId->FindVariable(a2);
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::DeleteActorVariable  (binary VA: 0x13c6ae0)
-// Original: grapher::ActorManager::DeleteActorVariable
-// ----------------------------------------------------------------------------
-void grapher::ActorManager::DeleteActorVariable(uint32_t a2)
-{
-  grapher::ActorManager *self = this;
-  int v2;
-
-  v2 = *((uint32_t *)self + 7);
-  if ( a2 >> 20 < ((int32_t)(*((uint32_t *)self + 8) - v2)) >> 2 )
-    (*(grapher::ActorFile **)(v2 + 4 * (a2 >> 20)))->RemoveActorVariable(a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::RegisterActorForManualEvent  (binary VA: 0x13c6b30)
-// Original: grapher::ActorManager::RegisterActorForManualEvent
-// ----------------------------------------------------------------------------
-char *grapher::ActorManager::RegisterActorForManualEvent(char **a2, grapher::ActorBase *a3, int a4)
-{
-  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
-  char *result;
-  int v5;
-  size_t v6;
-  unsigned int v7;
-  const char *v8;
-  unsigned int v9;
-  int v10;
-  int v11;
-  char *v12;
-  char *v13;
-  char *v14;
-  char *v15;
-  char *v16;
-  char *v17;
-  char *v18;
-  int v19;
-  unsigned int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  unsigned int v25;
-  int v26;
-  unsigned int v27;
-  char *v28;
-  char *v29;
-  char *v30;
-  char *v31;
-  unsigned int v32;
-  char v33; // di
-  char *v34;
-  char v35; // di
-  char *v36;
-  char *v37;
-  char v38; // di
-  char *v39;
-  char *v40;
-  union {
-    unsigned int v41;
-    unsigned int v42;
-    unsigned int v43;
-    unsigned int v44;
-    unsigned int v45;
-    unsigned int v46;
-    unsigned int v47;
-  };
-  union { char *v48; char *v49; char *v50; char *v51; };
-  union {
-    const char *v52;
-    size_t i;
-    char *v54;
-    char v55;
-    char v56;
-  };
-  union { char *v57; unsigned int v58; unsigned int v59; };
-  union { char *v60; unsigned int v61; };
-  int v62;
-  alignas(16) uint32_t v63[7];
-
-  result = reinterpret_cast<char *>(a3);
-  if ( a3 == nullptr )
-    return result;
-  result = *a2;
-  if ( *((uint32_t *)*a2 - 3) == 0 )
-    return result;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v63), *a2, (int)(uintptr_t)(&v62));
-  GLFUtils::ToLowerCase(v63, 0, -1);
-  v52 = (const char *)v63[0];
-  v5 = v63[0];
-  if ( LOBYTE(g4_guard_5c4b7d5421[0]) == 0 )
-  {
-    if ( _cxa_guard_acquire(g4_guard_5c4b7d5421) != 0 )
-    {
-      v19 = 0;
-      v61 = 0;
-      memset(g4_fnstatic_9e962ebe99, 0, sizeof(g4_fnstatic_9e962ebe99));
-      v20 = 0;
-      while ( 1 )
-      {
-        if ( (v20 & 2) != 0 )
-          v19 |= 0x40u;
-        if ( (v20 & 4) != 0 )
-          v19 |= 0x20u;
-        if ( (v20 & 8) != 0 )
-          v19 |= 0x10u;
-        if ( (v20 & 0x10) != 0 )
-          v19 |= 8u;
-        if ( (v20 & 0x20) != 0 )
-          v19 |= 4u;
-        if ( (v20 & 0x40) != 0 )
-          v19 |= 2u;
-        if ( v20 >> 7 != 0 )
-          v19 |= 1u;
-        v21 = (2 * ((v19 << 25) ^ ((char)v19 >> 7) & 0x4C11DB7))
-            ^ (((v19 << 25) ^ ((char)v19 >> 7) & 0x4C11DB7) >> 31)
-            & 0x4C11DB7;
-        v22 = 31;
-        v23 = (2 * ((2 * v21) ^ (v21 >> 31) & 0x4C11DB7)) ^ (((2 * v21) ^ (v21 >> 31) & 0x4C11DB7) >> 31) & 0x4C11DB7;
-        v24 = (2 * ((2 * v23) ^ (v23 >> 31) & 0x4C11DB7)) ^ (((2 * v23) ^ (v23 >> 31) & 0x4C11DB7) >> 31) & 0x4C11DB7;
-        v25 = (2 * ((2 * v24) ^ (v24 >> 31) & 0x4C11DB7)) ^ (((2 * v24) ^ (v24 >> 31) & 0x4C11DB7) >> 31) & 0x4C11DB7;
-        v26 = 0;
-        do
-        {
-          if ( (v25 & 1) != 0 )
-            v26 |= 1 << ((v22) & 31);
-          --v22;
-          v25 >>= 1;
-        }
-        while ( v22 != -1 );
-        g4_fnstatic_9e962ebe99[v61] = v26;
-        v27 = v61 + 1;
-        v61 = v27;
-        if ( v27 == 256 )
-          break;
-        v20 = v27;
-        v19 = -(v27 & 1) & 0x80;
-      }
-      _cxa_guard_release(g4_guard_5c4b7d5421);
-    }
-    v5 = v63[0];
-  }
-  v6 = strlen(v52);
-  v7 = 0;
-  if ( v6 != 0 )
-  {
-    v8 = v52;
-    v9 = 0xFFFFFFFF;
-    for ( i = v6; i != 0; --i )
-    {
-      v10 = *v8++;
-      v9 = (v9 >> 8) ^ g4_fnstatic_9e962ebe99[(uint8_t)v9 ^ v10];
-    }
-    v7 = ~v9;
-  }
-  if ( (uint32_t *)(v5 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v5 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    v46 = v7;
-    g4_std_compat::string_rep_destroy((void *)(v5 - 12));
-    v7 = v46;
-  }
-  v60 = (char *)(a1 + 20);
-  v11 = a1[21];
-  if ( v11 == 0 )
-    goto LABEL_61;
-  v12 = (char *)(a1 + 20);
-  result = (char *)a1[21];
-  do
-  {
-    while ( *((uint32_t *)result + 4) >= v7 )
-    {
-      v12 = result;
-      result = *((char **)result + 2);
-      if ( result == nullptr )
-        goto LABEL_15;
-    }
-    result = *((char **)result + 3);
-  }
-  while ( result != nullptr );
-LABEL_15:
-  if ( v60 == v12 || *((uint32_t *)v12 + 4) > v7 )
-  {
-    v13 = (char *)(a1 + 20);
-    v14 = (char *)a1[21];
-    do
-    {
-      if ( *((uint32_t *)v14 + 4) >= v7 )
-      {
-        v13 = v14;
-        v14 = *((char **)v14 + 2);
-      }
-      else
-      {
-        v14 = *((char **)v14 + 3);
-      }
-    }
-    while ( v14 != nullptr );
-    v54 = v13;
-    if ( v60 != v13 )
-    {
-      if ( *((uint32_t *)v13 + 4) <= v7 )
-      {
-LABEL_33:
-        *((uint32_t *)v13 + 5) = (uint32_t)(uintptr_t)(a3);
-        *((uint32_t *)v13 + 7) = a4;
-        return (char *)a4;
-      }
-      v15 = (char *)a1[22];
-      if ( v15 == v13 )
-      {
-        v47 = v7;
-        v40 = (char *)operator new(0x20u);
-        v13 = v40;
-        if ( v40 != (char *)-16 )
-        {
-          *((uint32_t *)v40 + 4) = v47;
-          *((uint32_t *)v40 + 5) = 0;
-          *((uint32_t *)v40 + 6) = 0;
-          *((uint32_t *)v40 + 7) = -1;
-        }
-        sub_1904970(1, v40, v15, v60);
-        goto LABEL_32;
-      }
-      v48 = (char *)a1[21];
-      v41 = v7;
-      v16 = (char *)sub_1904940(v13);
-      v7 = v41;
-      v57 = v16;
-      v17 = v48;
-      if ( *((uint32_t *)v16 + 4) < v41 )
-      {
-        if ( *((uint32_t *)v16 + 3) != 0 )
-        {
-          v18 = (char *)operator new(0x20u);
-          v13 = v18;
-          if ( v18 != (char *)-16 )
-          {
-            *((uint32_t *)v18 + 4) = v41;
-            *((uint32_t *)v18 + 5) = 0;
-            *((uint32_t *)v18 + 6) = 0;
-            *((uint32_t *)v18 + 7) = -1;
-          }
-          sub_1904970(1, v18, v54, v60);
-LABEL_32:
-          ++a1[24];
-          goto LABEL_33;
-        }
-        v38 = v60 == v16;
-        v39 = (char *)operator new(0x20u);
-        v13 = v39;
-        if ( v39 != (char *)-16 )
-        {
-          *((uint32_t *)v39 + 4) = v41;
-          *((uint32_t *)v39 + 5) = 0;
-          *((uint32_t *)v39 + 6) = 0;
-          *((uint32_t *)v39 + 7) = -1;
-        }
-        sub_1904970(v38, v39, v57, v60);
-LABEL_78:
-        ++a1[24];
-        goto LABEL_33;
-      }
-      while ( 1 )
-      {
-        v58 = *((uint32_t *)v17 + 4);
-        if ( v58 > v41 )
-        {
-          v28 = *((char **)v17 + 2);
-          v55 = 1;
-        }
-        else
-        {
-          v28 = *((char **)v17 + 3);
-          v55 = 0;
-        }
-        if ( v28 == nullptr )
-          break;
-        v17 = v28;
-      }
-      v13 = v17;
-      if ( v55 != 0 )
-      {
-        if ( v15 == v17 )
-        {
-LABEL_93:
-          v33 = 1;
-          if ( v60 != v17 )
-            v33 = *((uint32_t *)v17 + 4) > v7;
-LABEL_75:
-          v49 = v17;
-          v43 = v7;
-          v34 = (char *)operator new(0x20u);
-          v13 = v34;
-          if ( v34 != (char *)-16 )
-          {
-            *((uint32_t *)v34 + 4) = v43;
-            *((uint32_t *)v34 + 5) = 0;
-            *((uint32_t *)v34 + 6) = 0;
-            *((uint32_t *)v34 + 7) = -1;
-          }
-          sub_1904970(v33, v34, v49, v60);
-          goto LABEL_78;
-        }
-        v51 = v17;
-        v13 = (char *)sub_19048F0(v17);
-        v58 = *((uint32_t *)v13 + 4);
-        v7 = v41;
-        v17 = v51;
-      }
-      if ( v7 <= v58 )
-        goto LABEL_33;
-      goto LABEL_93;
-    }
-LABEL_61:
-    v59 = a1[24];
-    if ( v59 != 0 )
-    {
-      v29 = (char *)a1[23];
-      if ( *((uint32_t *)v29 + 4) < v7 )
-      {
-        v45 = v7;
-        v37 = (char *)operator new(0x20u);
-        v13 = v37;
-        if ( v37 != (char *)-16 )
-        {
-          *((uint32_t *)v37 + 4) = v45;
-          *((uint32_t *)v37 + 5) = 0;
-          *((uint32_t *)v37 + 6) = 0;
-          *((uint32_t *)v37 + 7) = -1;
-        }
-        sub_1904970(v60 == v29, v37, v29, v60);
-        ++a1[24];
-        goto LABEL_33;
-      }
-    }
-    v13 = (char *)a1[21];
-    if ( v11 != 0 )
-    {
-      while ( 1 )
-      {
-        v59 = *((uint32_t *)v13 + 4);
-        if ( v59 > v7 )
-        {
-          v30 = *((char **)v13 + 2);
-          v56 = 1;
-        }
-        else
-        {
-          v30 = *((char **)v13 + 3);
-          v56 = 0;
-        }
-        if ( v30 == nullptr )
-          break;
-        v13 = v30;
-      }
-      v32 = *((uint32_t *)v13 + 4);
-      v17 = v13;
-      if ( v56 == 0 )
-      {
-LABEL_72:
-        if ( v7 <= v32 )
-          goto LABEL_33;
-        v33 = 1;
-        if ( v60 != v17 )
-          v33 = v7 < v59;
-        goto LABEL_75;
-      }
-    }
-    else
-    {
-      v13 = (char *)(a1 + 20);
-    }
-    if ( (char *)a1[22] == v13 )
-    {
-      v35 = 1;
-      if ( v60 != v13 )
-        v35 = *((uint32_t *)v13 + 4) > v7;
-      v44 = v7;
-      v36 = (char *)operator new(0x20u);
-      if ( v36 != (char *)-16 )
-      {
-        *((uint32_t *)v36 + 4) = v44;
-        *((uint32_t *)v36 + 5) = 0;
-        *((uint32_t *)v36 + 6) = 0;
-        *((uint32_t *)v36 + 7) = -1;
-      }
-      v50 = v36;
-      sub_1904970(v35, v36, v13, v60);
-      ++a1[24];
-      v13 = v50;
-      goto LABEL_33;
-    }
-    v42 = v7;
-    v31 = (char *)sub_19048F0(v13);
-    v32 = *((uint32_t *)v31 + 4);
-    v17 = v13;
-    v7 = v42;
-    v13 = v31;
-    goto LABEL_72;
-  }
-  return result;
-}
-
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::DeregisterActorForManualEvent  (binary VA: 0x13c71c0)
-// Original: grapher::ActorManager::DeregisterActorForManualEvent(std::string const&)
-// ----------------------------------------------------------------------------
-void grapher::ActorManager::DeregisterActorForManualEvent(char **a2)
-{
-  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
-  int v2;
-  unsigned int v3;
-  size_t v4;
-  const char *v5;
-  unsigned int v6;
-  int v7;
-  uint32_t *v8;
-  uint32_t *v9;
-  void *v10;
-  int v11;
-  unsigned int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  unsigned int v17;
-  int v18;
-  unsigned int v19;
-  union { const char *v20; size_t i; };
-  unsigned int v22;
-  int v23;
-  alignas(16) uint32_t v24[7];
-
-  if ( *((uint32_t *)*a2 - 3) != 0 )
-  {
-    g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(v24), *a2, (int)(uintptr_t)(&v23));
-    GLFUtils::ToLowerCase(v24, 0, -1);
-    v20 = (const char *)v24[0];
-    v2 = v24[0];
-    if ( LOBYTE(g4_guard_5c4b7d5421[0]) == 0 )
-    {
-      if ( _cxa_guard_acquire(g4_guard_5c4b7d5421) != 0 )
-      {
-        v11 = 0;
-        v22 = 0;
-        memset(g4_fnstatic_9e962ebe99, 0, sizeof(g4_fnstatic_9e962ebe99));
-        v12 = 0;
-        while ( 1 )
-        {
-          if ( (v12 & 2) != 0 )
-            v11 |= 0x40u;
-          if ( (v12 & 4) != 0 )
-            v11 |= 0x20u;
-          if ( (v12 & 8) != 0 )
-            v11 |= 0x10u;
-          if ( (v12 & 0x10) != 0 )
-            v11 |= 8u;
-          if ( (v12 & 0x20) != 0 )
-            v11 |= 4u;
-          if ( (v12 & 0x40) != 0 )
-            v11 |= 2u;
-          if ( v12 >> 7 != 0 )
-            v11 |= 1u;
-          v13 = (2 * ((v11 << 25) ^ ((char)v11 >> 7) & 0x4C11DB7))
-              ^ (((v11 << 25) ^ ((char)v11 >> 7) & 0x4C11DB7) >> 31)
-              & 0x4C11DB7;
-          v14 = 31;
-          v15 = (2 * ((2 * v13) ^ (v13 >> 31) & 0x4C11DB7)) ^ (((2 * v13) ^ (v13 >> 31) & 0x4C11DB7) >> 31) & 0x4C11DB7;
-          v16 = (2 * ((2 * v15) ^ (v15 >> 31) & 0x4C11DB7)) ^ (((2 * v15) ^ (v15 >> 31) & 0x4C11DB7) >> 31) & 0x4C11DB7;
-          v17 = (2 * ((2 * v16) ^ (v16 >> 31) & 0x4C11DB7)) ^ (((2 * v16) ^ (v16 >> 31) & 0x4C11DB7) >> 31) & 0x4C11DB7;
-          v18 = 0;
-          do
-          {
-            if ( (v17 & 1) != 0 )
-              v18 |= 1 << ((v14) & 31);
-            --v14;
-            v17 >>= 1;
-          }
-          while ( v14 != -1 );
-          g4_fnstatic_9e962ebe99[v22] = v18;
-          v19 = v22 + 1;
-          v22 = v19;
-          if ( v19 == 256 )
-            break;
-          v12 = v19;
-          v11 = -(v19 & 1) & 0x80;
-        }
-        _cxa_guard_release(g4_guard_5c4b7d5421);
-      }
-      v2 = v24[0];
-    }
-    v3 = 0;
-    v4 = strlen(v20);
-    if ( v4 != 0 )
-    {
-      v5 = v20;
-      v6 = 0xFFFFFFFF;
-      for ( i = v4; i != 0; --i )
-      {
-        v7 = *v5++;
-        v6 = (v6 >> 8) ^ g4_fnstatic_9e962ebe99[(uint8_t)v6 ^ v7];
-      }
-      v3 = ~v6;
-    }
-    if ( (uint32_t *)(v2 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v2 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy((void *)(v2 - 12));
-    }
-    v8 = (uint32_t *)a1[21];
-    if ( v8 != nullptr )
-    {
-      v9 = a1 + 20;
-      do
-      {
-        while ( v8[4] >= v3 )
-        {
-          v9 = v8;
-          v8 = (uint32_t *)v8[2];
-          if ( v8 == nullptr )
-            goto LABEL_14;
-        }
-        v8 = (uint32_t *)v8[3];
-      }
-      while ( v8 != nullptr );
-LABEL_14:
-      if ( a1 + 20 != v9 && v9[4] <= v3 )
-      {
-        v10 = (void *)sub_1904AE0(v9, a1 + 20);
-        opDelete(v10);
-        --a1[24];
-      }
-    }
-  }
-
-}
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::IsActorRegisteredForManualEvent  (binary VA: 0x13c7490)
-// Original: grapher::ActorManager::IsActorRegisteredForManualEvent
-// ----------------------------------------------------------------------------
-bool grapher::ActorManager::IsActorRegisteredForManualEvent(char **a2, grapher::ActorBase *a3, int a4)
-{
-  int a1 = (int)(uintptr_t)this;
-  bool result;
-  int v5;
-  unsigned int v6;
-  size_t v7;
-  const char *v8;
-  unsigned int v9;
-  int v10;
-  uint32_t *v11;
-  uint32_t *v12;
-  int v13;
-  unsigned int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  unsigned int v19;
-  int v20;
-  unsigned int v21;
-  union { const char *v22; size_t i; };
-  unsigned int v24;
-  int v25;
-  alignas(16) uint32_t v26[7];
-
-  result = false;
-  if ( a3 != nullptr && *((uint32_t *)*a2 - 3) != 0 )
-  {
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(v26), *a2, (int)(uintptr_t)(&v25));
-    GLFUtils::ToLowerCase(v26, 0, -1);
-    v22 = (const char *)v26[0];
-    v5 = v26[0];
-    if ( LOBYTE(g4_guard_5c4b7d5421[0]) == 0 )
-    {
-      if ( _cxa_guard_acquire(g4_guard_5c4b7d5421) != 0 )
-      {
-        v13 = 0;
-        v24 = 0;
-        memset(g4_fnstatic_9e962ebe99, 0, sizeof(g4_fnstatic_9e962ebe99));
-        v14 = 0;
-        while ( 1 )
-        {
-          if ( (v14 & 2) != 0 )
-            v13 |= 0x40u;
-          if ( (v14 & 4) != 0 )
-            v13 |= 0x20u;
-          if ( (v14 & 8) != 0 )
-            v13 |= 0x10u;
-          if ( (v14 & 0x10) != 0 )
-            v13 |= 8u;
-          if ( (v14 & 0x20) != 0 )
-            v13 |= 4u;
-          if ( (v14 & 0x40) != 0 )
-            v13 |= 2u;
-          if ( v14 >> 7 != 0 )
-            v13 |= 1u;
-          v15 = (2 * ((v13 << 25) ^ ((char)v13 >> 7) & 0x4C11DB7))
-              ^ (((v13 << 25) ^ ((char)v13 >> 7) & 0x4C11DB7) >> 31)
-              & 0x4C11DB7;
-          v16 = 31;
-          v17 = (2 * ((2 * v15) ^ (v15 >> 31) & 0x4C11DB7)) ^ (((2 * v15) ^ (v15 >> 31) & 0x4C11DB7) >> 31) & 0x4C11DB7;
-          v18 = (2 * ((2 * v17) ^ (v17 >> 31) & 0x4C11DB7)) ^ (((2 * v17) ^ (v17 >> 31) & 0x4C11DB7) >> 31) & 0x4C11DB7;
-          v19 = (2 * ((2 * v18) ^ (v18 >> 31) & 0x4C11DB7)) ^ (((2 * v18) ^ (v18 >> 31) & 0x4C11DB7) >> 31) & 0x4C11DB7;
-          v20 = 0;
-          do
-          {
-            if ( (v19 & 1) != 0 )
-              v20 |= 1 << ((v16) & 31);
-            --v16;
-            v19 >>= 1;
-          }
-          while ( v16 != -1 );
-          g4_fnstatic_9e962ebe99[v24] = v20;
-          v21 = v24 + 1;
-          v24 = v21;
-          if ( v21 == 256 )
-            break;
-          v14 = v21;
-          v13 = -(v21 & 1) & 0x80;
-        }
-        _cxa_guard_release(g4_guard_5c4b7d5421);
-      }
-      v5 = v26[0];
-    }
-    v6 = 0;
-    v7 = strlen(v22);
-    if ( v7 != 0 )
-    {
-      v8 = v22;
-      v9 = 0xFFFFFFFF;
-      for ( i = v7; i != 0; --i )
-      {
-        v10 = *v8++;
-        v9 = (v9 >> 8) ^ g4_fnstatic_9e962ebe99[(uint8_t)v9 ^ v10];
-      }
-      v6 = ~v9;
-    }
-    if ( (uint32_t *)(v5 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v5 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std_compat::string_rep_destroy((void *)(v5 - 12));
-    }
-    result = false;
-    v11 = *(uint32_t **)(a1 + 84);
-    if ( v11 != nullptr )
-    {
-      v12 = (uint32_t *)(a1 + 80);
-      do
-      {
-        while ( v11[4] >= v6 )
-        {
-          v12 = v11;
-          v11 = (uint32_t *)v11[2];
-          if ( v11 == nullptr )
-            goto LABEL_15;
-        }
-        v11 = (uint32_t *)v11[3];
-      }
-      while ( v11 != nullptr );
-LABEL_15:
-      result = false;
-      if ( (uint32_t *)(a1 + 80) != v12 && v12[4] <= v6 && v12[5] == (uint32_t)(uintptr_t)a3 )
-        return v12[7] == a4;
-    }
-  }
-  return result;
-}
-
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::GetActorFileFromEventNameHash  (binary VA: 0x13c7760)
-// Original: grapher::ActorManager::GetActorFileFromEventNameHash(unsigned int)
-// ----------------------------------------------------------------------------
-grapher::ActorFile *grapher::ActorManager::GetActorFileFromEventNameHash(uint32_t a2)
-{
-  grapher::ActorManager *self = this;
-  grapher::ActorFile *result;
-  grapher::ActorFile **v3;
-
-  result = nullptr;
-  v3 = *((grapher::ActorFile ***)self + 7);
-  if ( v3 != *((grapher::ActorFile ***)self + 8) )
-  {
-    do
-    {
-      if ( (uint8_t)(*v3)->HasStartScript(a2) != 0 )
-        return *v3;
-      ++v3;
-    }
-    while ( v3 != *((grapher::ActorFile ***)self + 8) );
+    node->entry.m_actor->Event(node->entry.m_pinIndex, ctx);
     return nullptr;
   }
-  return result;
-}
 
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::FireManualEvent  (binary VA: 0x13c77c0)
-// Original: grapher::ActorManager::FireManualEvent(char const*,grapher::ActorContext *)
-// ----------------------------------------------------------------------------
-grapher::ActorFile *grapher::ActorManager::FireManualEvent(const char *a2, grapher::ActorContext *obj)
-{
-  return reinterpret_cast<grapher::ActorFile *>(
-    (uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_13c77c0)(
-      (uint32_t)(uintptr_t)this, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)obj));
-}
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::Cancel  (binary VA: 0x13c7b90)
-// Original: grapher::ActorManager::Cancel
-// ----------------------------------------------------------------------------
-void grapher::ActorManager::Cancel(grapher::ActorBase *a2, grapher::ActorContext *a3, bool a4, int a5)
-{
-  int v5;
-  void *v6;
-  grapher::ActorBase *v7;
-  int *v8;
-  int *v9;
-  int *v10;
-  unsigned int v11;
-  int *v12;
-  char v13;
-  int *v14;
-  uint32_t *v15;
-  uint32_t *v16;
-  uint32_t *v17;
-  uint32_t *v18;
-  uint32_t *v19;
-  int v20;
-  uint32_t *v21;
-  int v22;
-  uint32_t *v23;
-  uint32_t *v24;
-  uint32_t *v25;
-  uint32_t *v26;
-  uint32_t *v27;
-  uint32_t *v28;
-  uint32_t *v29;
-  int *v30;
-  uint32_t *v31;
-  uint32_t *v32;
-  uint32_t *v33;
-  bool v34;
-  int v35;
-  int v36;
-  int v37;
-  int v38;
-  struct RbTreeSet {
-    int header_color;
-    int *header_parent;
-    int *header_left;
-    int *header_right;
-    int node_count;
-  };
-  int v39;
-  char v40;
-  uint32_t *v41;
-  uint32_t *v42;
-  uint32_t *v43;
-  uint32_t *v44;
-  uint32_t *v45;
-  uint32_t *v46;
-  int *v47;
-  int v48;
-  uint32_t *v49;
-  uint32_t *v50;
-  bool v51;
-  uint32_t v52[2];
-  RbTreeSet visited;
-
-  v52[0] = (uint32_t)(uintptr_t)(v52);
-  v52[1] = (uint32_t)(uintptr_t)(v52);
-  visited.header_color = 0;
-  visited.header_parent = nullptr;
-  visited.node_count = 0;
-  visited.header_left = &visited.header_color;
-  visited.header_right = &visited.header_color;
-  v5 = opNew(0xCu);
-  if ( v5 != -8 )
-    *(uint32_t *)(v5 + 8) = (uint32_t)(uintptr_t)(a2);
-  sub_1901920(v5, v52);
-  while ( 1 )
+  // Lazy-load the ActorFile whose start-script hash header matches, then retry dispatch.
+  grapher::ActorFile *file = GetActorFileFromEventNameHash(hash);
+  if (file != nullptr && static_cast<uint8_t>(file->Load(true)) != 0)
   {
-    v6 = (void *)v52[0];
-    if ( (uint32_t *)v52[0] == v52 )
-      break;
-    v7 = *(grapher::ActorBase **)(v52[0] + 8);
-    sub_1901940(v52[0]);
-    opDelete(v6);
-    if ( v7 != nullptr )
+    ManualEventNode *loadedNode = FindManualEventNode(m_manualEvents, hash);
+    if (loadedNode != nullptr)
+      loadedNode->entry.m_actor->Event(loadedNode->entry.m_pinIndex, ctx);
+  }
+  return file;
+}
+
+// Binary VA: 0x13c7b90
+void grapher::ActorManager::Cancel(grapher::ActorBase *rootActor, grapher::ActorContext *ctx, bool recursive, int pinFilter)
+{
+  CancelQueueNode queueHead;
+  queueHead.next = &queueHead;
+  queueHead.prev = &queueHead;
+  queueHead.actor = nullptr;
+
+  G4RbTreeRaw visited{};
+  InitEmptyRbTree(visited);
+
+  CancelQueueNode *first = reinterpret_cast<CancelQueueNode *>(static_cast<uintptr_t>(opNew(sizeof(CancelQueueNode))));
+  first->actor = rootActor;
+  sub_1901920(first, &queueHead);
+
+  while (queueHead.next != &queueHead)
+  {
+    CancelQueueNode *front = queueHead.next;
+    grapher::ActorBase *actor = front->actor;
+    sub_1901940(front);
+    opDelete(front);
+
+    if (actor == nullptr)
+      continue;
+
+    // Check if actor has already been visited; if not, insert into visited set.
+    uintptr_t actorKey = reinterpret_cast<uintptr_t>(actor);
+    void *visitedEnd = &visited.m_headerColor;
+    CancelVisitedNode *cur = static_cast<CancelVisitedNode *>(visited.m_parent);
+    CancelVisitedNode *parent = reinterpret_cast<CancelVisitedNode *>(visitedEnd);
+    bool insertLeft = true;
+    while (cur != nullptr)
     {
-      v8 = visited.header_parent;
-      if ( visited.header_parent == nullptr )
+      parent = cur;
+      if (actorKey == cur->actorPtr)
+        break;
+      insertLeft = (actorKey < cur->actorPtr);
+      cur = insertLeft ? cur->left : cur->right;
+    }
+    if (cur != nullptr)
+      continue;
+
+    CancelVisitedNode *visitedNode = reinterpret_cast<CancelVisitedNode *>(static_cast<uintptr_t>(opNew(sizeof(CancelVisitedNode))));
+    visitedNode->actorPtr = actorKey;
+    sub_1904970((parent == visitedEnd || insertLeft) ? 1 : 0, visitedNode, parent, visitedEnd);
+    ++visited.m_nodeCount;
+
+    if (!actor->IsCancellable())
+      continue;
+
+    actor->Cancel(ctx);
+    if (!recursive && rootActor != actor)
+      continue;
+
+    uint32_t *connIter = static_cast<uint32_t *>(actor->m_connections.m_left);
+    uint32_t *connEnd = &actor->m_connections.m_headerColor;
+    bool allPins = (pinFilter == -666 || rootActor != actor);
+    while (connIter != connEnd)
+    {
+      if (allPins || static_cast<int>(connIter[4]) == pinFilter)
       {
-        v8 = &visited.header_color;
-        goto LABEL_48;
-      }
-      v9 = visited.header_parent;
-      v10 = &visited.header_color;
-      do
-      {
-        if ( (unsigned int)(uintptr_t)(v7) > v9[4] )
+        grapher::ActorInputEvent *evtCur = reinterpret_cast<grapher::ActorInputEvent *>(static_cast<uintptr_t>(connIter[5]));
+        grapher::ActorInputEvent *evtEnd = reinterpret_cast<grapher::ActorInputEvent *>(static_cast<uintptr_t>(connIter[6]));
+        for (; evtCur != evtEnd; ++evtCur)
         {
-          v9 = (int *)v9[3];
+          CancelQueueNode *nextNode = reinterpret_cast<CancelQueueNode *>(static_cast<uintptr_t>(opNew(sizeof(CancelQueueNode))));
+          nextNode->actor = evtCur->m_actor;
+          sub_1901920(nextNode, &queueHead);
+        }
+      }
+      connIter = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_19048E0(connIter)));
+    }
+  }
+
+  if (visited.m_parent != nullptr)
+    grapher::ActorManager_EraseCancelTree(
+      static_cast<int>(reinterpret_cast<uintptr_t>(&visited)),
+      static_cast<uint32_t *>(visited.m_parent));
+
+  CancelQueueNode *leftover = queueHead.next;
+  while (leftover != &queueHead)
+  {
+    CancelQueueNode *next = leftover->next;
+    opDelete(leftover);
+    leftover = next;
+  }
+}
+
+// Binary VA: 0x13c7fa0
+void grapher::ActorManager::ManualCancel(const char *eventName, grapher::ActorContext *ctx, bool recursive, int pinFilter)
+{
+  if (eventName == nullptr || *eventName == '\0')
+    return;
+
+  if (ctx == nullptr)
+    ctx = GetDefaultActorContext(false);
+
+  uint32_t hash = ComputeEventNameHash(eventName);
+  ManualEventNode *node = FindManualEventNode(m_manualEvents, hash);
+  if (node != nullptr)
+    Cancel(node->entry.m_actor, ctx, recursive, pinFilter);
+}
+
+// Binary VA: 0x13c82f0
+grapher::ActorBase **grapher::ActorManager::QueueEvent(grapher::ActorBase *actor, int pinIndex, grapher::ActorContext *ctx)
+{
+  if (!grapher::ActorManager::GetInstance()->m_queueEvents)
+    return actor->_FireEvent(pinIndex, ctx);
+
+  QueuedEventNode *node = reinterpret_cast<QueuedEventNode *>(
+    static_cast<uintptr_t>(gll_operator_new(sizeof(QueuedEventNode), kGrapherConfigPath, 146)));
+  node->actor = actor;
+  node->context = ctx;
+  node->pinIndex = pinIndex;
+  return reinterpret_cast<grapher::ActorBase **>(sub_1901920(node, &m_queuedEvents));
+}
+
+// Binary VA: 0x13c8400
+unsigned int grapher::ActorManager::Update(int dt)
+{
+  GetDefaultActorContext(true);
+
+  void *updateEnd = &m_updateList.m_headerColor;
+  PendingUpdateOp *opStart = static_cast<PendingUpdateOp *>(m_pendingOps.m_start);
+  PendingUpdateOp *opEnd = static_cast<PendingUpdateOp *>(m_pendingOps.m_finish);
+  uint32_t opCount = static_cast<uint32_t>(opEnd - opStart);
+
+  for (uint32_t opIdx = 0; opIdx < opCount; ++opIdx)
+  {
+    PendingUpdateOp *op = static_cast<PendingUpdateOp *>(m_pendingOps.m_start) + opIdx;
+    grapher::ActorBase *actor = op->m_actor;
+    grapher::ActorContext *ctx = op->m_context;
+    uint32_t actorId = (actor != nullptr) ? actor->m_uniqueId : 0xFFFFFFFFu;
+    uintptr_t ctxAddr = reinterpret_cast<uintptr_t>(ctx);
+
+    if (op->m_op == 0)
+    {
+      // Add (actor, ctx) into m_updateList if not already present.
+      UpdateListNode *cur = static_cast<UpdateListNode *>(m_updateList.m_parent);
+      UpdateListNode *best = nullptr;
+      while (cur != nullptr)
+      {
+        if (!ContextualActorLess(cur->key.m_actorId, reinterpret_cast<uintptr_t>(cur->key.m_context), actorId, ctxAddr))
+        {
+          best = cur;
+          cur = cur->left;
         }
         else
         {
-          v10 = v9;
-          v9 = (int *)v9[2];
+          cur = cur->right;
         }
       }
-      while ( v9 != nullptr );
-      if ( v10 == &visited.header_color || (unsigned int)(uintptr_t)(v7) < v10[4] )
+      if (best != nullptr &&
+          !ContextualActorLess(actorId, ctxAddr, best->key.m_actorId, reinterpret_cast<uintptr_t>(best->key.m_context)))
+        continue;
+
+      UpdateListNode *node = FindOrInsertUpdateListNode(m_updateList, actorId, ctx);
+      node->actor = op->m_actor;
+    }
+    else if (op->m_op == 1)
+    {
+      // Remove specific (actor, ctx) from m_updateList.
+      UpdateListNode *cur = static_cast<UpdateListNode *>(m_updateList.m_parent);
+      UpdateListNode *best = nullptr;
+      while (cur != nullptr)
       {
-        while ( 1 )
+        if (!ContextualActorLess(cur->key.m_actorId, reinterpret_cast<uintptr_t>(cur->key.m_context), actorId, ctxAddr))
         {
-          v11 = v8[4];
-          if ( v11 <= (unsigned int)(uintptr_t)(v7) )
-          {
-            v12 = (int *)v8[3];
-            v13 = 0;
-          }
-          else
-          {
-            v12 = (int *)v8[2];
-            v13 = 1;
-          }
-          if ( v12 == nullptr )
-            break;
-          v8 = v12;
+          best = cur;
+          cur = cur->left;
         }
-        if ( v13 == 0 )
-          goto LABEL_50;
-LABEL_48:
-        if ( visited.header_left != v8 )
+        else
         {
-          v11 = *(uint32_t *)(sub_19048F0(v8) + 16);
-LABEL_50:
-          if ( v11 >= (unsigned int)(uintptr_t)(v7) )
-            goto LABEL_51;
+          cur = cur->right;
         }
-        v34 = true;
-        if ( v8 != &visited.header_color )
-          v34 = v8[4] > (unsigned int)(uintptr_t)(v7);
-        v40 = v34;
-        v35 = opNew(0x14u);
-        if ( v35 != -16 )
-          *(uint32_t *)(v35 + 16) = (uint32_t)(uintptr_t)(v7);
-        sub_1904970(v40, v35, v8, &visited.header_color);
-        ++visited.node_count;
-LABEL_51:
-        if ( G4_VCALL<uint8_t>(v7, 32) != 0 )
+      }
+      if (best != nullptr &&
+          !ContextualActorLess(actorId, ctxAddr, best->key.m_actorId, reinterpret_cast<uintptr_t>(best->key.m_context)) &&
+          best->actor == actor)
+      {
+        int unlinked = sub_1904AE0(best, updateEnd);
+        sub_4EB800(unlinked);
+        --m_updateList.m_nodeCount;
+      }
+    }
+    else if (op->m_op == 2)
+    {
+      // Remove all queued events and update-list entries matching ctx.
+      if (grapher::ActorManager::GetInstance()->m_queueEvents)
+      {
+        QueuedEventNode *evt = static_cast<QueuedEventNode *>(m_queuedEvents.m_next);
+        while (evt != reinterpret_cast<QueuedEventNode *>(&m_queuedEvents))
         {
-          G4_VCALL<void>(v7, 28, a3);
-          if ( a4 || a2 == v7 )
+          QueuedEventNode *nextEvt = evt->next;
+          if (evt->context == ctx)
           {
-            v31 = *((uint32_t **)v7 + 5);
-            v46 = (uint32_t *)((char *)v7 + 12);
-            if ( v31 != (uint32_t *)((char *)v7 + 12) )
-            {
-              v51 = a5 == -666 || a2 != v7;
-              do
-              {
-                if ( v51 || v31[4] == a5 )
-                {
-                  v36 = v31[5];
-                  v48 = v31[6];
-                  if ( v36 != v48 )
-                  {
-                    v41 = v31;
-                    do
-                    {
-                      v37 = *(uint32_t *)(v36 + 4);
-                      v38 = opNew(0xCu);
-                      if ( v38 != -8 )
-                        *(uint32_t *)(v38 + 8) = v37;
-                      v36 += 12;
-                      sub_1901920(v38, v52);
-                    }
-                    while ( v48 != v36 );
-                    v31 = v41;
-                  }
-                }
-                v31 = (uint32_t *)sub_19048E0(v31);
-              }
-              while ( v46 != v31 );
-            }
+            sub_1901940(evt);
+            sub_4EB800(static_cast<int>(reinterpret_cast<uintptr_t>(evt)));
           }
+          evt = nextEvt;
         }
+      }
+
+      UpdateListNode *node = static_cast<UpdateListNode *>(m_updateList.m_left);
+      while (node != updateEnd)
+      {
+        UpdateListNode *nextNode = reinterpret_cast<UpdateListNode *>(
+          static_cast<uintptr_t>(sub_1904890(static_cast<int>(reinterpret_cast<uintptr_t>(node)))));
+        if (node->key.m_context == ctx)
+        {
+          int unlinked = sub_1904AE0(node, updateEnd);
+          sub_4EB800(unlinked);
+          --m_updateList.m_nodeCount;
+        }
+        node = nextNode;
       }
     }
   }
-  v14 = visited.header_parent;
-  v47 = visited.header_parent;
-  if ( visited.header_parent != nullptr )
+  m_pendingOps.m_finish = m_pendingOps.m_start;
+
+  // Dispatch queued events.
+  if (grapher::ActorManager::GetInstance()->m_queueEvents)
   {
-    while ( 1 )
+    while (m_queuedEvents.m_next != &m_queuedEvents)
     {
-      v15 = (uint32_t *)v14[3];
-      v45 = v15;
-      if ( v15 != nullptr )
-      {
-        while ( 1 )
-        {
-          v16 = (uint32_t *)v15[3];
-          v44 = v16;
-          if ( v16 != nullptr )
-          {
-            while ( 1 )
-            {
-              v17 = (uint32_t *)v16[3];
-              v49 = v17;
-              if ( v17 != nullptr )
-              {
-                while ( 1 )
-                {
-                  v18 = (uint32_t *)v17[3];
-                  v43 = v18;
-                  if ( v18 != nullptr )
-                  {
-                    while ( 1 )
-                    {
-                      v19 = (uint32_t *)v18[3];
-                      v42 = v19;
-                      if ( v19 != nullptr )
-                      {
-                        while ( 1 )
-                        {
-                          v20 = v19[3];
-                          v50 = (uint32_t *)v20;
-                          if ( v20 != 0 )
-                          {
-                            while ( 1 )
-                            {
-                              v21 = *(uint32_t **)(v20 + 12);
-                              if ( v21 != nullptr )
-                              {
-                                while ( 1 )
-                                {
-                                  v22 = v21[3];
-                                  if ( v22 != 0 )
-                                  {
-                                    while ( 1 )
-                                    {
-                                      grapher::ActorManager_EraseCancelTree(v20, *(uint32_t **)(v22 + 12));
-                                      v39 = *(uint32_t *)(v22 + 8);
-                                      opDelete((void *)v22);
-                                      if ( v39 == 0 )
-                                        break;
-                                      v22 = v39;
-                                    }
-                                  }
-                                  v23 = (uint32_t *)v21[2];
-                                  opDelete(v21);
-                                  if ( v23 == nullptr )
-                                    break;
-                                  v21 = v23;
-                                }
-                              }
-                              v24 = (uint32_t *)v50[2];
-                              opDelete(v50);
-                              if ( v24 == nullptr )
-                                break;
-                              v50 = v24;
-                              v20 = (int)(uintptr_t)(v24);
-                            }
-                          }
-                          v25 = (uint32_t *)v42[2];
-                          opDelete(v42);
-                          if ( v25 == nullptr )
-                            break;
-                          v42 = v25;
-                          v19 = v25;
-                        }
-                      }
-                      v26 = (uint32_t *)v43[2];
-                      opDelete(v43);
-                      if ( v26 == nullptr )
-                        break;
-                      v43 = v26;
-                      v18 = v26;
-                    }
-                  }
-                  v27 = (uint32_t *)v49[2];
-                  opDelete(v49);
-                  if ( v27 == nullptr )
-                    break;
-                  v49 = v27;
-                  v17 = v27;
-                }
-              }
-              v28 = (uint32_t *)v44[2];
-              opDelete(v44);
-              if ( v28 == nullptr )
-                break;
-              v44 = v28;
-              v16 = v28;
-            }
-          }
-          v29 = (uint32_t *)v45[2];
-          opDelete(v45);
-          if ( v29 == nullptr )
-            break;
-          v45 = v29;
-          v15 = v29;
-        }
-      }
-      v30 = (int *)v47[2];
-      opDelete(v47);
-      if ( v30 == nullptr )
-        break;
-      v47 = v30;
-      v14 = v30;
-    }
-    v32 = (uint32_t *)v52[0];
-    if ( (uint32_t *)v52[0] != v52 )
-    {
-      while ( 1 )
-      {
-        v33 = (uint32_t *)*v32;
-        opDelete(v32);
-        if ( v33 == v52 )
-          break;
-        v32 = v33;
-      }
+      QueuedEventNode *front = static_cast<QueuedEventNode *>(m_queuedEvents.m_next);
+      front->actor->_FireEvent(front->pinIndex, front->context);
+      QueuedEventNode *toRemove = static_cast<QueuedEventNode *>(m_queuedEvents.m_next);
+      sub_1901940(toRemove);
+      sub_4EB800(static_cast<int>(reinterpret_cast<uintptr_t>(toRemove)));
     }
   }
+
+  // Tick all active updatable actors.
+  unsigned int lastIter = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(m_updateList.m_left));
+  UpdateListNode *iter = static_cast<UpdateListNode *>(m_updateList.m_left);
+  while (iter != updateEnd)
+  {
+    iter->actor->Update(dt, iter->key.m_context);
+    lastIter = static_cast<unsigned int>(sub_1904890(static_cast<int>(reinterpret_cast<uintptr_t>(iter))));
+    iter = reinterpret_cast<UpdateListNode *>(static_cast<uintptr_t>(lastIter));
+  }
+  return lastIter;
 }
 
-
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::ManualCancel  (binary VA: 0x13c7fa0)
-// Original: grapher::ActorManager::ManualCancel(char const*,grapher::ActorContext *,bool,int)
-// ----------------------------------------------------------------------------
-void grapher::ActorManager::ManualCancel(
-        const char *a2,
-        grapher::ActorContext *obj,
-        bool a4,
-        int a5)
-{
-  grapher::ActorManager *self = this;
-  int v5;
-  unsigned int v6;
-  size_t v7;
-  const char *v8;
-  unsigned int v9;
-  int v10;
-  grapher::ActorBase **v11;
-  grapher::ActorBase **v12;
-  int v13;
-  unsigned int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  unsigned int v19;
-  int v20;
-  unsigned int v21;
-  union { const char *v22; size_t i; };
-  unsigned int v24;
-  int v25;
-  alignas(16) uint32_t v26[7];
-
-  if ( a2 != nullptr && *a2 != 0 )
-  {
-    if ( obj == nullptr )
-    {
-      obj = reinterpret_cast<grapher::ActorContext *>(&unk_20D6720);
-      if ( byte_20D6700 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6700) != 0 )
-      {
-        new (&unk_20D6720) grapher::ActorContext("default");
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D6700);
-        __cxa_atexit(
-          +[](void *p) { reinterpret_cast<grapher::ActorContext *>(p)->~ActorContext(); },
-          &unk_20D6720,
-          &unk_20D1280);
-      }
-    }
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(v26), a2, (int)(uintptr_t)(&v25));
-    GLFUtils::ToLowerCase(v26, 0, -1);
-    v22 = (const char *)v26[0];
-    v5 = v26[0];
-    if ( LOBYTE(g4_guard_5c4b7d5421[0]) == 0 )
-    {
-      if ( _cxa_guard_acquire(g4_guard_5c4b7d5421) != 0 )
-      {
-        v13 = 0;
-        v24 = 0;
-        memset(g4_fnstatic_9e962ebe99, 0, sizeof(g4_fnstatic_9e962ebe99));
-        v14 = 0;
-        while ( 1 )
-        {
-          if ( (v14 & 2) != 0 )
-            v13 |= 0x40u;
-          if ( (v14 & 4) != 0 )
-            v13 |= 0x20u;
-          if ( (v14 & 8) != 0 )
-            v13 |= 0x10u;
-          if ( (v14 & 0x10) != 0 )
-            v13 |= 8u;
-          if ( (v14 & 0x20) != 0 )
-            v13 |= 4u;
-          if ( (v14 & 0x40) != 0 )
-            v13 |= 2u;
-          if ( v14 >> 7 != 0 )
-            v13 |= 1u;
-          v15 = (2 * ((v13 << 25) ^ ((char)v13 >> 7) & 0x4C11DB7))
-              ^ (((v13 << 25) ^ ((char)v13 >> 7) & 0x4C11DB7) >> 31)
-              & 0x4C11DB7;
-          v16 = 31;
-          v17 = (2 * ((2 * v15) ^ (v15 >> 31) & 0x4C11DB7)) ^ (((2 * v15) ^ (v15 >> 31) & 0x4C11DB7) >> 31) & 0x4C11DB7;
-          v18 = (2 * ((2 * v17) ^ (v17 >> 31) & 0x4C11DB7)) ^ (((2 * v17) ^ (v17 >> 31) & 0x4C11DB7) >> 31) & 0x4C11DB7;
-          v19 = (2 * ((2 * v18) ^ (v18 >> 31) & 0x4C11DB7)) ^ (((2 * v18) ^ (v18 >> 31) & 0x4C11DB7) >> 31) & 0x4C11DB7;
-          v20 = 0;
-          do
-          {
-            if ( (v19 & 1) != 0 )
-              v20 |= 1 << ((v16) & 31);
-            --v16;
-            v19 >>= 1;
-          }
-          while ( v16 != -1 );
-          g4_fnstatic_9e962ebe99[v24] = v20;
-          v21 = v24 + 1;
-          v24 = v21;
-          if ( v21 == 256 )
-            break;
-          v14 = v21;
-          v13 = -(v21 & 1) & 0x80;
-        }
-        _cxa_guard_release(g4_guard_5c4b7d5421);
-        v5 = v26[0];
-      }
-      else
-      {
-        v5 = v26[0];
-      }
-    }
-    v6 = 0;
-    v7 = strlen(v22);
-    if ( v7 != 0 )
-    {
-      v8 = v22;
-      v9 = 0xFFFFFFFF;
-      for ( i = v7; i != 0; --i )
-      {
-        v10 = *v8++;
-        v9 = (v9 >> 8) ^ g4_fnstatic_9e962ebe99[(uint8_t)v9 ^ v10];
-      }
-      v6 = ~v9;
-    }
-    if ( (uint32_t *)(v5 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v5 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std_compat::string_rep_destroy((void *)(v5 - 12));
-    }
-    v11 = *((grapher::ActorBase ***)self + 21);
-    if ( v11 != nullptr )
-    {
-      v12 = (grapher::ActorBase **)((char *)self + 80);
-      do
-      {
-        while ( (unsigned int)(uintptr_t)(v11[4]) >= v6 )
-        {
-          v12 = v11;
-          v11 = (grapher::ActorBase **)v11[2];
-          if ( v11 == nullptr )
-            goto LABEL_15;
-        }
-        v11 = (grapher::ActorBase **)v11[3];
-      }
-      while ( v11 != nullptr );
-LABEL_15:
-      if ( (grapher::ActorBase **)((char *)self + 80) != v12 && (unsigned int)(uintptr_t)(v12[4]) <= v6 )
-        this->Cancel(v12[5], obj, a4, a5);
-    }
-  }
-}
-
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::QueueEvent  (binary VA: 0x13c82f0)
-// Original: grapher::ActorManager::QueueEvent(grapher::ActorBase *,int,grapher::ActorContext *)
-// ----------------------------------------------------------------------------
-grapher::ActorBase **grapher::ActorManager::QueueEvent(
-        grapher::ActorBase *a2,
-        int a3,
-        grapher::ActorContext *a4)
-{
-  grapher::ActorManager *self = this;
-  uint32_t *v4;
-
-  if ( !grapher::ActorManager::GetInstance()->m_queueEvents )
-    return a2->_FireEvent(a3, a4);
-  v4 = (uint32_t *)gll_operator_new(0x14u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
-  if ( v4 != (uint32_t *)-8 )
-  {
-    v4[4] = (uint32_t)a3;
-    v4[2] = (uint32_t)(uintptr_t)(a2);
-    v4[3] = (uint32_t)(uintptr_t)(a4);
-  }
-  return reinterpret_cast<grapher::ActorBase **>(sub_1901920(v4, (char *)self + 100));
-}
-
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::Update  (binary VA: 0x13c8400)
-// Original: grapher::ActorManager::Update(int)
-// ----------------------------------------------------------------------------
-unsigned int grapher::ActorManager::Update(int a2)
-{
-  grapher::ActorManager *self = this;
-  unsigned int result;
-  char *v3;
-  uint32_t *v4;
-  unsigned int v5;
-  int v6;
-  char *v7;
-  unsigned int v8;
-  bool v9;
-  bool v10;
-  int v11;
-  unsigned int v12;
-  char **v13;
-  char *v14;
-  char *v15;
-  char *v16;
-  char *v17;
-  char *v18;
-  unsigned int v19;
-  bool v20;
-  bool v21;
-  int v22;
-  char *v23;
-  unsigned int v24;
-  bool v25;
-  unsigned int v26;
-  bool v27;
-  bool v28;
-  bool v29;
-  char *v30;
-  unsigned int v31;
-  bool v32;
-  char *v33;
-  int v34;
-  char *v35;
-  unsigned int v36;
-  bool v37;
-  char *v38;
-  bool v39;
-  char *k;
-  char *v41;
-  unsigned int v42;
-  bool v43;
-  bool v44;
-  char *v45;
-  char *j;
-  char *v47;
-  unsigned int v48;
-  bool v49;
-  bool v50;
-  bool v51;
-  unsigned int v52;
-  char *v53;
-  char *v54;
-  bool v55;
-  char *i;
-  char *v57;
-  bool v58;
-  bool v59;
-  char *v60;
-  unsigned int v61;
-  bool v62;
-  unsigned int v63;
-  char *v64;
-  bool v65;
-  unsigned int v66;
-  char *v67;
-  bool v68;
-  char *v69;
-  char *v70;
-  unsigned int v71;
-  char *v72;
-  char *v73;
-  char v74;
-  char *v75;
-  char v76;
-  unsigned int v77;
-  char v78;
-  char v79;
-  char v80;
-  char *v81;
-  char v82;
-  int v83;
-  uint32_t *v84;
-  int v85;
-  int v86;
-  unsigned int v87;
-  char *v88;
-  uint32_t *v89;
-  unsigned int v90;
-  char *v91;
-  char *v92;
-  unsigned int v93;
-  char *v94;
-  char *v95;
-
-  if ( byte_20D6700 == 0 && _cxa_guard_acquire((__guard *)&byte_20D6700) != 0 )
-  {
-    new (&unk_20D6720) grapher::ActorContext("default");
-    _cxa_guard_release((__guard *)&byte_20D6700);
-    __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D6720, &unk_20D1280);
-  }
-  result = *((uint32_t *)self + 17);
-  v90 = *((uint32_t *)self + 16);
-  if ( result == v90 )
-  {
-    v3 = (char *)self + 44;
-  }
-  else
-  {
-    result = -1431655765 * ((int)(result - v90) >> 2);
-    v93 = result;
-    if ( result != 0 )
-    {
-      v86 = 0;
-      v85 = 0;
-      v3 = (char *)self + 44;
-      while ( 1 )
-      {
-        v4 = (uint32_t *)(v86 + v90);
-        v5 = 0xFFFFFFFF;
-        v6 = *(uint32_t *)(v86 + v90);
-        v87 = *(uint32_t *)(v86 + v90 + 4);
-        v83 = v6;
-        if ( v6 != 0 )
-          v5 = *(uint32_t *)(v6 + 4);
-        result = v4[2];
-        if ( result == 1 )
-        {
-          result = *((uint32_t *)self + 12);
-          if ( result != 0 )
-          {
-            v18 = v3;
-            do
-            {
-              while ( 1 )
-              {
-                v19 = *(uint32_t *)(result + 16);
-                v20 = v5 > v19;
-                if ( v5 == v19 )
-                  v20 = v87 > *(uint32_t *)(result + 20);
-                if ( v20 )
-                  break;
-                v18 = (char *)result;
-                result = *(uint32_t *)(result + 8);
-                if ( result == 0 )
-                  goto LABEL_53;
-              }
-              result = *(uint32_t *)(result + 12);
-            }
-            while ( result != 0 );
-LABEL_53:
-            if ( v3 != v18 )
-            {
-              result = *((uint32_t *)v18 + 4);
-              v21 = v5 < result;
-              if ( v5 == result )
-                v21 = v87 < *((uint32_t *)v18 + 5);
-              if ( !v21 && v83 == *((uint32_t *)v18 + 6) )
-              {
-                v22 = sub_1904AE0(v18, v3);
-                sub_4EB800(v22);
-                result = *((uint32_t *)self + 16);
-                --*((uint32_t *)self + 15);
-                v90 = result;
-              }
-            }
-          }
-          goto LABEL_21;
-        }
-        if ( result == 2 )
-        {
-          if ( grapher::ActorManager::GetInstance()->m_queueEvents )
-          {
-            v13 = *((char ***)self + 25);
-            v14 = (char *)self + 100;
-            if ( v13 != (char **)((char *)self + 100) )
-            {
-              result = (unsigned int)(uintptr_t)(v3);
-              while ( 1 )
-              {
-                v15 = *v13;
-                if ( v13[3] == *(char **)(v86 + v90 + 4) )
-                {
-                  v77 = result;
-                  v72 = v14;
-                  sub_1901940(v13);
-                  sub_4EB800((int)(uintptr_t)(v13));
-                  v14 = v72;
-                  result = v77;
-                }
-                if ( v14 == v15 )
-                  break;
-                v13 = (char **)v15;
-              }
-              v4 = (uint32_t *)(v86 + v90);
-              v3 = (char *)result;
-            }
-          }
-          v16 = *((char **)self + 13);
-          if ( v16 == v3 )
-          {
-            v90 = *((uint32_t *)self + 16);
-          }
-          else
-          {
-            v84 = v4;
-            while ( 1 )
-            {
-              result = sub_1904890(v16);
-              v17 = (char *)result;
-              if ( *((uint32_t *)v16 + 5) == v84[1] )
-              {
-                v34 = sub_1904AE0(v16, v3);
-                result = sub_4EB800(v34);
-                --*((uint32_t *)self + 15);
-              }
-              if ( v3 == v17 )
-                break;
-              v16 = v17;
-            }
-            v90 = *((uint32_t *)self + 16);
-          }
-          goto LABEL_21;
-        }
-        if ( result == 0 )
-          break;
-LABEL_21:
-        ++v85;
-        v86 += 12;
-        if ( v85 == v93 )
-          goto LABEL_22;
-      }
-      v88 = v3;
-      v94 = *((char **)self + 12);
-      if ( v94 != nullptr )
-      {
-        v7 = *((char **)self + 12);
-        do
-        {
-          while ( 1 )
-          {
-            v8 = *((uint32_t *)v7 + 4);
-            v9 = v5 > v8;
-            if ( v5 == v8 )
-              v9 = v87 > *((uint32_t *)v7 + 5);
-            if ( v9 )
-              break;
-            v88 = v7;
-            v7 = *((char **)v7 + 2);
-            if ( v7 == nullptr )
-              goto LABEL_17;
-          }
-          v7 = *((char **)v7 + 3);
-        }
-        while ( v7 != nullptr );
-LABEL_17:
-        if ( v88 != v3 )
-        {
-          result = *((uint32_t *)v88 + 4);
-          v10 = v5 < result;
-          if ( v5 == result )
-          {
-            result = (unsigned int)(uintptr_t)(v88);
-            v10 = v87 < *((uint32_t *)v88 + 5);
-          }
-          if ( v10 )
-          {
-            v88 = v3;
-            v23 = *((char **)self + 12);
-            goto LABEL_61;
-          }
-          goto LABEL_21;
-        }
-        v23 = *((char **)self + 12);
-        do
-        {
-          while ( 1 )
-          {
-LABEL_61:
-            v24 = *((uint32_t *)v23 + 4);
-            v25 = v5 > v24;
-            if ( v5 == v24 )
-              v25 = v87 > *((uint32_t *)v23 + 5);
-            if ( v25 )
-              break;
-            v88 = v23;
-            v23 = *((char **)v23 + 2);
-            if ( v23 == nullptr )
-              goto LABEL_65;
-          }
-          v23 = *((char **)v23 + 3);
-        }
-        while ( v23 != nullptr );
-LABEL_65:
-        v70 = v88;
-        if ( v3 != v88 )
-        {
-          v26 = *((uint32_t *)v88 + 4);
-          v27 = v5 < v26;
-          if ( v5 == v26 )
-            v27 = v87 < *((uint32_t *)v88 + 5);
-          if ( !v27 )
-            goto LABEL_84;
-          if ( v5 == v26 )
-            v28 = v87 < *((uint32_t *)v88 + 5);
-          else
-            v28 = v5 < v26;
-          if ( !v28 )
-          {
-            v29 = v5 > v26;
-            if ( v5 == v26 )
-              v29 = v87 > *((uint32_t *)v88 + 5);
-            if ( !v29 )
-              goto LABEL_84;
-            v91 = *((char **)self + 14);
-            if ( v91 == v88 )
-            {
-              v68 = v5 < v26;
-              if ( v5 == v26 )
-                v68 = v87 < *((uint32_t *)v88 + 5);
-              v82 = v68;
-              v69 = (char *)gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
-              v88 = v69;
-              if ( v69 != (char *)-16 )
-              {
-                *((uint32_t *)v69 + 4) = v5;
-                *((uint32_t *)v69 + 5) = v87;
-                *((uint32_t *)v69 + 6) = 0;
-              }
-              sub_1904970(v82, v69, v91, v3);
-              goto LABEL_83;
-            }
-            v71 = *((uint32_t *)v88 + 4);
-            v30 = (char *)sub_19048E0(v88);
-            v31 = *((uint32_t *)v30 + 4);
-            v92 = v30;
-            v32 = v5 < v31;
-            if ( v5 == v31 )
-              v32 = v87 < *((uint32_t *)v92 + 5);
-            if ( v32 )
-            {
-              if ( *((uint32_t *)v88 + 3) == 0 )
-              {
-                v59 = v5 < v71;
-                if ( v5 == v71 )
-                  v59 = v87 < *((uint32_t *)v88 + 5);
-                v79 = v59;
-                v60 = (char *)gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
-                v88 = v60;
-                if ( v60 != (char *)-16 )
-                {
-                  *((uint32_t *)v60 + 4) = v5;
-                  *((uint32_t *)v60 + 5) = v87;
-                  *((uint32_t *)v60 + 6) = 0;
-                }
-                sub_1904970(v79, v60, v70, v3);
-                goto LABEL_83;
-              }
-              v33 = (char *)gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
-              v88 = v33;
-              if ( v33 != (char *)-16 )
-              {
-                *((uint32_t *)v33 + 4) = v5;
-                *((uint32_t *)v33 + 5) = v87;
-                *((uint32_t *)v33 + 6) = 0;
-              }
-LABEL_82:
-              sub_1904970(1, v33, v92, v3);
-LABEL_83:
-              ++*((uint32_t *)self + 15);
-              v83 = *v4;
-LABEL_84:
-              result = (unsigned int)(uintptr_t)(v88);
-              *((uint32_t *)v88 + 6) = v83;
-              v90 = *((uint32_t *)self + 16);
-              goto LABEL_21;
-            }
-            for ( i = v94; ; i = v57 )
-            {
-              v48 = *((uint32_t *)i + 4);
-              v58 = v5 < v48;
-              if ( v5 == v48 )
-                v58 = v87 < *((uint32_t *)v94 + 5);
-              v57 = v58 ? *((char **)v94 + 2) : *((char **)v94 + 3);
-              if ( v57 == nullptr )
-                break;
-              v94 = v57;
-            }
-            v88 = v94;
-            if ( !v58 )
-              goto LABEL_135;
-            if ( *((char **)self + 13) == v94 )
-              goto LABEL_166;
-            goto LABEL_134;
-          }
-          v92 = *((char **)self + 13);
-          if ( v92 == v88 )
-          {
-            v33 = (char *)gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
-            v88 = v33;
-            if ( v33 != (char *)-16 )
-            {
-              *((uint32_t *)v33 + 4) = v5;
-              *((uint32_t *)v33 + 5) = v87;
-              *((uint32_t *)v33 + 6) = 0;
-            }
-            goto LABEL_82;
-          }
-          v35 = (char *)sub_1904940(v88);
-          v36 = *((uint32_t *)v35 + 4);
-          v37 = v5 > v36;
-          if ( v5 == v36 )
-            v37 = v87 > *((uint32_t *)v35 + 5);
-          if ( !v37 )
-          {
-            v89 = v4;
-            for ( j = v94; ; j = v47 )
-            {
-              v48 = *((uint32_t *)j + 4);
-              v49 = v5 < v48;
-              if ( v5 == v48 )
-                v49 = v87 < *((uint32_t *)j + 5);
-              v47 = v49 ? *((char **)j + 2) : *((char **)j + 3);
-              if ( v47 == nullptr )
-                break;
-            }
-            v4 = v89;
-            v94 = j;
-            v88 = j;
-            if ( !v49 )
-              goto LABEL_135;
-            if ( v92 == j )
-            {
-LABEL_166:
-              v51 = true;
-              if ( v3 != v94 )
-              {
-                v61 = *((uint32_t *)v94 + 4);
-                v51 = v5 < v61;
-                if ( v5 == v61 )
-                  v51 = v87 < *((uint32_t *)v94 + 5);
-              }
-LABEL_141:
-              v74 = v51;
-              v53 = (char *)gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
-              v88 = v53;
-              if ( v53 != (char *)-16 )
-              {
-                *((uint32_t *)v53 + 4) = v5;
-                *((uint32_t *)v53 + 5) = v87;
-                *((uint32_t *)v53 + 6) = 0;
-              }
-              sub_1904970(v74, v53, v94, v3);
-              goto LABEL_83;
-            }
-LABEL_134:
-            v88 = (char *)sub_19048F0(v94);
-            v48 = *((uint32_t *)v88 + 4);
-LABEL_135:
-            v50 = v5 > v48;
-            if ( v5 == v48 )
-              v50 = v87 > *((uint32_t *)v88 + 5);
-            if ( !v50 )
-              goto LABEL_84;
-            v51 = true;
-            if ( v3 != v94 )
-            {
-              v52 = *((uint32_t *)v94 + 4);
-              v51 = v5 < v52;
-              if ( v5 == v52 )
-                v51 = v87 < *((uint32_t *)v94 + 5);
-            }
-            goto LABEL_141;
-          }
-          if ( *((uint32_t *)v35 + 3) != 0 )
-          {
-            v38 = (char *)gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
-            v88 = v38;
-            if ( v38 != (char *)-16 )
-            {
-              *((uint32_t *)v38 + 4) = v5;
-              *((uint32_t *)v38 + 5) = v87;
-              *((uint32_t *)v38 + 6) = 0;
-            }
-            sub_1904970(1, v38, v70, v3);
-            goto LABEL_83;
-          }
-LABEL_118:
-          v44 = true;
-          if ( v3 != v35 )
-          {
-            v44 = v5 < v36;
-            if ( v5 == v36 )
-              v44 = v87 < *((uint32_t *)v35 + 5);
-          }
-          v73 = v35;
-          v78 = v44;
-          v45 = (char *)gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
-          v88 = v45;
-          if ( v45 != (char *)-16 )
-          {
-            *((uint32_t *)v45 + 4) = v5;
-            *((uint32_t *)v45 + 5) = v87;
-            *((uint32_t *)v45 + 6) = 0;
-          }
-          sub_1904970(v78, v45, v73, v3);
-          goto LABEL_83;
-        }
-      }
-      if ( *((uint32_t *)self + 15) != 0 )
-      {
-        v35 = *((char **)self + 14);
-        v36 = *((uint32_t *)v35 + 4);
-        v39 = v5 > v36;
-        if ( v5 == v36 )
-          v39 = v87 > *((uint32_t *)v35 + 5);
-        if ( v39 )
-          goto LABEL_118;
-        v88 = v3;
-      }
-      if ( v94 != nullptr )
-      {
-        for ( k = *((char **)self + 12); ; k = v41 )
-        {
-          v42 = *((uint32_t *)k + 4);
-          v43 = v5 < v42;
-          if ( v5 == v42 )
-            v43 = v87 < *((uint32_t *)k + 5);
-          v41 = v43 ? *((char **)k + 2) : *((char **)k + 3);
-          if ( v41 == nullptr )
-            break;
-        }
-        v4 = (uint32_t *)(v86 + v90);
-        v95 = k;
-        if ( !v43 )
-          goto LABEL_147;
-      }
-      else
-      {
-        v95 = v88;
-      }
-      if ( *((char **)self + 13) == v95 )
-      {
-        v65 = true;
-        if ( v3 != v95 )
-        {
-          v66 = *((uint32_t *)v95 + 4);
-          v65 = v5 < v66;
-          if ( v5 == v66 )
-            v65 = v87 < *((uint32_t *)v95 + 5);
-        }
-        v76 = v65;
-        v67 = (char *)gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
-        if ( v67 != (char *)-16 )
-        {
-          *((uint32_t *)v67 + 4) = v5;
-          *((uint32_t *)v67 + 5) = v87;
-          *((uint32_t *)v67 + 6) = 0;
-        }
-        v81 = v67;
-        sub_1904970(v76, v67, v95, v3);
-        ++*((uint32_t *)self + 15);
-        v83 = *v4;
-        v95 = v81;
-        goto LABEL_150;
-      }
-      v54 = (char *)sub_19048F0(v95);
-      k = v95;
-      v42 = *((uint32_t *)v54 + 4);
-      v95 = v54;
-LABEL_147:
-      v55 = v5 > v42;
-      if ( v5 == v42 )
-        v55 = v87 > *((uint32_t *)v95 + 5);
-      if ( v55 )
-      {
-        v62 = true;
-        if ( v3 != k )
-        {
-          v63 = *((uint32_t *)k + 4);
-          v62 = v5 < v63;
-          if ( v5 == v63 )
-            v62 = v87 < *((uint32_t *)k + 5);
-        }
-        v75 = k;
-        v80 = v62;
-        v64 = (char *)gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
-        v95 = v64;
-        if ( v64 != (char *)-16 )
-        {
-          *((uint32_t *)v64 + 4) = v5;
-          *((uint32_t *)v64 + 5) = v87;
-          *((uint32_t *)v64 + 6) = 0;
-        }
-        sub_1904970(v80, v64, v75, v3);
-        ++*((uint32_t *)self + 15);
-        v83 = *v4;
-      }
-LABEL_150:
-      v88 = v95;
-      goto LABEL_84;
-    }
-    v3 = (char *)self + 44;
-LABEL_22:
-    *((uint32_t *)self + 17) = v90;
-  }
-  if ( grapher::ActorManager::GetInstance()->m_queueEvents )
-  {
-    for ( result = *((uint32_t *)self + 25);
-          reinterpret_cast<void *>(result) != reinterpret_cast<void *>((char *)self + 100);
-          result = *((uint32_t *)self + 25) )
-    {
-      (*(grapher::ActorBase **)(result + 8))->_FireEvent(
-        *(int *)(result + 16),
-        *(grapher::ActorContext **)(result + 12));
-      v11 = *((uint32_t *)self + 25);
-      sub_1901940(v11);
-      sub_4EB800(v11);
-    }
-  }
-  v12 = *((uint32_t *)self + 13);
-  if ( (char *)v12 != v3 )
-  {
-    do
-    {
-      (*(void (**)(uint32_t, int, uint32_t))(**(uint32_t **)(v12 + 24) + 24))(
-        *(uint32_t *)(v12 + 24),
-        a2,
-        *(uint32_t *)(v12 + 20));
-      result = sub_1904890(v12);
-      v12 = result;
-    }
-    while ( v3 != (char *)result );
-  }
-  return result;
-}
-
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::GenerateXMLTemplate  (binary VA: 0x13c90e0)
-// Original: grapher::ActorManager::GenerateXMLTemplate(void)
-// ----------------------------------------------------------------------------
+// Binary VA: 0x13c90e0
 void grapher::ActorManager::GenerateXMLTemplate()
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_13c90e0)((uint32_t)(uintptr_t)this);
+  if ((grapher::ActorManager::GetInstance()->m_grapherMode & 4u) != 0)
+    return;
+
+  char *xmlText = reinterpret_cast<char *>(&dword_213B814);
+  grapher::ActorBase::SetNewFileId(-2);
+  grapher::ActorVariable::SetNewFileId(-2);
+  GetDefaultActorContext(false);
+
+  g4_std::string::assign(&xmlText, "<actors>\n", 9u);
+
+  void *factoryEnd = &m_actorFactories.m_headerColor;
+  for (void *iter = m_actorFactories.m_left;
+       iter != factoryEnd;
+       iter = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_1904890(static_cast<int>(reinterpret_cast<uintptr_t>(iter))))))
+  {
+    ActorFactoryNode *node = static_cast<ActorFactoryNode *>(iter);
+    uint32_t emptyXmlNode = 0;
+    sub_B7CCD0(&emptyXmlNode);
+    char *typeNameCopy = nullptr;
+    g4_std::string::construct_copy(&typeNameCopy, &node->typeName);
+    grapher::ActorBase *actor = node->factory(0xFFFFFFFFu, &typeNameCopy, static_cast<int>(emptyXmlNode));
+    DestroyCowStringData(typeNameCopy);
+
+    if (actor != nullptr)
+    {
+      G4StdStringSret actorXml = actor->GenerateXMLTemplate();
+      g4_std::string::append_str(&xmlText, &actorXml.m_data);
+      DestroyCowStringData(actorXml.m_data);
+      G4_VCALL<void>(actor, 4); // deleting dtor D0
+    }
+  }
+
+  g4_std::string::append(&xmlText, "</actors>\n", 10u);
+
+  alignas(16) uint32_t doc[56];
+  uint32_t parseResult[3];
+  sub_B7F7C0(static_cast<int>(reinterpret_cast<uintptr_t>(doc)));
+  sub_B7F870(parseResult, static_cast<int>(reinterpret_cast<uintptr_t>(doc)), xmlText, 0x74u);
+  sub_B80BD0(
+    static_cast<int>(reinterpret_cast<uintptr_t>(doc)),
+    static_cast<int>(reinterpret_cast<uintptr_t>(m_templatePath.data)),
+    const_cast<char *>("\t"),
+    1,
+    0);
+  sub_B7F610(static_cast<int>(reinterpret_cast<uintptr_t>(doc)));
+
+  DestroyCowStringData(xmlText);
 }
 
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::GenerateBinaryFiles  (binary VA: 0x13c9430)
-// Original: grapher::ActorManager::GenerateBinaryFiles(std::string const&)
-// ----------------------------------------------------------------------------
-int grapher::ActorManager::GenerateBinaryFiles(const char **a2)
+// Binary VA: 0x13c9430
+int grapher::ActorManager::GenerateBinaryFiles(const char **outDir)
 {
-  int a1 = (int)(uintptr_t)this;
-  int result;
-  grapher::ActorFile **i;
-  grapher::ActorFile *v4;
+  int modeBits = static_cast<int>(grapher::ActorManager::GetInstance()->m_grapherMode & 5u);
+  if (modeBits == 5)
+    return modeBits;
 
-  result = grapher::ActorManager::GetInstance()->m_grapherMode & 5;
-  if ( result != 5 )
-  {
-    for ( i = *(grapher::ActorFile ***)(a1 + 28); i != *(grapher::ActorFile ***)(a1 + 32); result = v4->Save(a2) )
-      v4 = *i++;
-  }
-  return result;
+  int lastResult = modeBits;
+  grapher::ActorFile **cur = static_cast<grapher::ActorFile **>(m_files.m_start);
+  grapher::ActorFile **end = static_cast<grapher::ActorFile **>(m_files.m_finish);
+  for (; cur != end; ++cur)
+    lastResult = (*cur)->Save(outDir);
+  return lastResult;
 }
 
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::AddFile  (binary VA: 0x13c94f0)
-// Original: grapher::ActorManager::AddFile(char const*)
-// ----------------------------------------------------------------------------
-grapher::ActorFile *grapher::ActorManager::AddFile(const char *a2)
+// Binary VA: 0x13c94f0
+grapher::ActorFile *grapher::ActorManager::AddFile(const char *filePath)
 {
-  grapher::ActorFile ***self = reinterpret_cast<grapher::ActorFile ***>(this);
-  grapher::ActorFile *v_actorFile;
-  void *v3;
-  void *v5;
-  grapher::ActorFile **v6;
-  int v7;
-  unsigned int v8;
-  size_t v9;
-  unsigned int v10;
-  grapher::ActorFile **v11;
-  grapher::ActorFile **v12;
-  grapher::ActorFile **v13;
-  grapher::ActorFile **v14;
-  grapher::ActorFile **v15;
-  union { int v16; int v17; };
-  union { grapher::ActorFile **v18; grapher::ActorFile **v19; };
-  int v20;
-  char *v21;
-  int v22;
-  int v23;
-  alignas(8) int v24;
-  int v25[4];
+  char *pathStr = nullptr;
+  int dummyTag = 0;
+  g4_std_compat::string_construct_from_cstr(
+    static_cast<int>(reinterpret_cast<uintptr_t>(&pathStr)),
+    filePath,
+    static_cast<int>(reinterpret_cast<uintptr_t>(&dummyTag)));
+  grapher::ActorFile *existing = GetActorFile(&pathStr);
+  DestroyCowStringData(pathStr);
+  if (existing != nullptr)
+    return existing;
 
-  g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(&v24), a2, (int)(uintptr_t)(&v23));
-  v_actorFile = this->GetActorFile(&v24);
-  v3 = (void *)(v24 - 12);
-  if ( (uint32_t *)(v24 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v24 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std_compat::string_rep_destroy(v3);
-  }
-  if ( v_actorFile == nullptr )
-  {
-    v16 = *(self + 8) - *(self + 7);
-    g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(v25), a2, (int)(uintptr_t)(&v23) + 2);
-    v_actorFile = (grapher::ActorFile *)gll_operator_new(
-                                        0x3Cu,
-                                        "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorManager.cpp",
-                                        520);
-    new (v_actorFile) grapher::ActorFile(this, v16, v25);
-    v5 = (void *)(v25[0] - 12);
-    if ( (uint32_t *)(v25[0] - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v25[0] - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std_compat::string_rep_destroy(v5);
-    }
-    v6 = *(self + 8);
-    if ( v6 != *(self + 9) )
-    {
-      v7 = 0;
-      if ( v6 != nullptr )
-      {
-        *v6 = v_actorFile;
-        v7 = (int)(uintptr_t)(*(self + 8));
-      }
-      *(self + 8) = (grapher::ActorFile **)(v7 + 4);
-LABEL_9:
-      v_actorFile->Load(false);
-      return v_actorFile;
-    }
-    v8 = v6 - *(self + 7);
-    v9 = 4;
-    v10 = 1;
-    if ( v8 != 0 )
-    {
-      v10 = 2 * v8;
-      if ( v8 > 2 * v8 || v10 > 0x3FFFFFFF )
-      {
-        v9 = 0xFFFFFFFC;
-        v22 = 0x3FFFFFFF;
-        goto LABEL_12;
-      }
-      v9 = 8 * v8;
-    }
-    v22 = v10;
-LABEL_12:
-    v17 = v6 - *(self + 7);
-    v20 = gll_operator_new(v9, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
-    v11 = (grapher::ActorFile **)(v20 + 4 * v17);
-    if ( v11 != nullptr )
-      *v11 = v_actorFile;
-    v18 = *(self + 7);
-    v12 = (grapher::ActorFile **)v20;
-    if ( v6 != v18 )
-    {
-      v13 = *(self + 7);
-      do
-      {
-        if ( v12 != nullptr )
-          *v12 = *v13;
-        ++v13;
-        ++v12;
-      }
-      while ( v6 != v13 );
-      v12 = (grapher::ActorFile **)(v20 + 4 * ((unsigned int)((char *)v6 - (char *)(v18 + 1)) >> 2) + 4);
-    }
-    v19 = v12 + 1;
-    v21 = (char *)*(self + 8);
-    if ( v6 != (grapher::ActorFile **)v21 )
-    {
-      v14 = v6;
-      v15 = v12 + 1;
-      do
-      {
-        if ( v15 != nullptr )
-          *v15 = *v14;
-        ++v14;
-        ++v15;
-      }
-      while ( v21 != (char *)v14 );
-      v19 += ((unsigned int)(v21 - (char *)(v6 + 1)) >> 2) + 1;
-    }
-    if ( *(self + 7) != nullptr )
-      sub_4EB800((int)(uintptr_t)(*(self + 7)));
-    *(self + 7) = (grapher::ActorFile **)v20;
-    *(self + 8) = v19;
-    *(self + 9) = (grapher::ActorFile **)(v20 + 4 * v22);
-    goto LABEL_9;
-  }
-  return v_actorFile;
+  int32_t nextFileId = static_cast<int32_t>(
+    static_cast<grapher::ActorFile **>(m_files.m_finish) -
+    static_cast<grapher::ActorFile **>(m_files.m_start));
+  uint32_t fileNameStr[4];
+  g4_std_compat::string_construct_from_cstr(
+    static_cast<int>(reinterpret_cast<uintptr_t>(fileNameStr)),
+    filePath,
+    static_cast<int>(reinterpret_cast<uintptr_t>(&dummyTag)) + 2);
+
+  grapher::ActorFile *actorFile = reinterpret_cast<grapher::ActorFile *>(
+    static_cast<uintptr_t>(gll_operator_new(sizeof(grapher::ActorFile), kActorManagerSourcePath, 520)));
+  new (actorFile) grapher::ActorFile(this, nextFileId, fileNameStr);
+  DestroyCowStringData(reinterpret_cast<char *>(static_cast<uintptr_t>(fileNameStr[0])));
+
+  AppendGrapherVector<grapher::ActorFile *>(m_files, actorFile);
+  actorFile->Load(false);
+  return actorFile;
 }
 
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::LoadFile  (binary VA: 0x13c97a0)
-// Original: grapher::ActorManager::LoadFile(char const*,bool)
-// ----------------------------------------------------------------------------
-int grapher::ActorManager::LoadFile(const char *a2, bool a3)
+// Binary VA: 0x13c97a0
+int grapher::ActorManager::LoadFile(const char *filePath, bool binaryMode)
 {
-  grapher::ActorFile *v_actorFile;
-  void *v4;
-  grapher::ActorFile *v6;
-  int v7;
-  uint32_t v8[4];
+  uint32_t pathStr[4];
+  int dummyTag = 0;
+  g4_std_compat::string_construct_from_cstr(
+    static_cast<int>(reinterpret_cast<uintptr_t>(pathStr)),
+    filePath,
+    static_cast<int>(reinterpret_cast<uintptr_t>(&dummyTag)));
+  grapher::ActorFile *actorFile = GetActorFile(pathStr);
+  DestroyCowStringData(reinterpret_cast<char *>(static_cast<uintptr_t>(pathStr[0])));
 
-  g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(v8), a2, (int)(uintptr_t)(&v7));
-  v_actorFile = this->GetActorFile(v8);
-  v4 = (void *)(v8[0] - 12);
-  if ( (uint32_t *)(v8[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v8[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    v6 = v_actorFile;
-    g4_std_compat::string_rep_destroy(v4);
-    v_actorFile = v6;
-  }
-  if ( v_actorFile == nullptr )
-    v_actorFile = this->AddFile(a2);
-  return v_actorFile->Load(a3);
+  if (actorFile == nullptr)
+    actorFile = AddFile(filePath);
+  return actorFile->Load(binaryMode);
 }
 
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::UnloadAll  (binary VA: 0x13c9870)
-// Original: grapher::ActorManager::UnloadAll(void)
-// ----------------------------------------------------------------------------
+// Binary VA: 0x13c9870
 void grapher::ActorManager::UnloadAll()
 {
-  grapher::ActorManager *self = this;
-  grapher::ActorFile **i;
-  grapher::ActorFile *v2;
+  GetDefaultActorContext(true);
+  grapher::ActorFile **cur = static_cast<grapher::ActorFile **>(m_files.m_start);
+  grapher::ActorFile **end = static_cast<grapher::ActorFile **>(m_files.m_finish);
+  for (; cur != end; ++cur)
+    (*cur)->Unload(nullptr);
+}
 
-  if ( byte_20D6700 == 0 && _cxa_guard_acquire((__guard *)&byte_20D6700) != 0 )
+// Binary VA: 0x13c9920
+void grapher::ActorManager::UnloadActor(grapher::ActorBase *actor)
+{
+  // 1. Remove from m_updateList.
+  void *updateEnd = &m_updateList.m_headerColor;
+  UpdateListNode *updateIter = static_cast<UpdateListNode *>(m_updateList.m_left);
+  while (updateIter != updateEnd)
   {
-    new (&unk_20D6720) grapher::ActorContext("default");
-    _cxa_guard_release((__guard *)&byte_20D6700);
-    __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D6720, &unk_20D1280);
+    UpdateListNode *next = reinterpret_cast<UpdateListNode *>(
+      static_cast<uintptr_t>(sub_1904890(static_cast<int>(reinterpret_cast<uintptr_t>(updateIter)))));
+    if (updateIter->actor == actor)
+    {
+      int unlinked = sub_1904AE0(updateIter, updateEnd);
+      sub_4EB800(unlinked);
+      --m_updateList.m_nodeCount;
+    }
+    updateIter = next;
   }
-  for ( i = *((grapher::ActorFile ***)self + 7); i != *((grapher::ActorFile ***)self + 8); ++i )
+
+  // 2. Swap-remove matching entries from m_pendingOps.
+  PendingUpdateOp *opStart = static_cast<PendingUpdateOp *>(m_pendingOps.m_start);
+  PendingUpdateOp *opEnd = static_cast<PendingUpdateOp *>(m_pendingOps.m_finish);
+  for (int idx = 0; idx < static_cast<int>(opEnd - opStart); ++idx)
   {
-    v2 = *i;
-    v2->Unload(nullptr);
+    if (opStart[idx].m_actor == actor)
+    {
+      opStart[idx] = *(opEnd - 1);
+      --opEnd;
+      m_pendingOps.m_finish = opEnd;
+      --idx;
+    }
+  }
+
+  // 3. Remove from m_manualEvents.
+  void *manualEnd = &m_manualEvents.m_headerColor;
+  ManualEventNode *manualIter = static_cast<ManualEventNode *>(m_manualEvents.m_left);
+  while (manualIter != manualEnd)
+  {
+    ManualEventNode *next = reinterpret_cast<ManualEventNode *>(
+      static_cast<uintptr_t>(sub_1904890(static_cast<int>(reinterpret_cast<uintptr_t>(manualIter)))));
+    if (manualIter->entry.m_actor == actor)
+    {
+      void *unlinked = reinterpret_cast<void *>(
+        static_cast<uintptr_t>(sub_1904AE0(manualIter, manualEnd)));
+      operator delete(unlinked);
+      --m_manualEvents.m_nodeCount;
+    }
+    manualIter = next;
+  }
+
+  // 4. Remove from m_queuedEvents.
+  QueuedEventNode *evt = static_cast<QueuedEventNode *>(m_queuedEvents.m_next);
+  while (evt != reinterpret_cast<QueuedEventNode *>(&m_queuedEvents))
+  {
+    QueuedEventNode *nextEvt = evt->next;
+    if (evt->actor == actor)
+    {
+      sub_1901940(evt);
+      sub_4EB800(static_cast<int>(reinterpret_cast<uintptr_t>(evt)));
+    }
+    evt = nextEvt;
   }
 }
 
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::UnloadActor  (binary VA: 0x13c9920)
-// Original: grapher::ActorManager::UnloadActor(grapher::ActorBase *)
-// ----------------------------------------------------------------------------
-void grapher::ActorManager::UnloadActor(grapher::ActorBase *a2)
+// Binary VA: 0x13c9b40
+int grapher::ActorManager::ValidateWithTemplate(int *templatePath)
 {
-  grapher::ActorManager *self = this;
-  int v2;
-  char *v3;
-  int v4;
-  int v5;
-  grapher::ActorManager *v6;
-  grapher::ActorBase *v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int i;
-  grapher::ActorBase **v13;
-  int v14;
-  int v15;
-  char *v16;
-  int v17;
-  int v18;
-  uint32_t *v19;
-  void *v20;
-  grapher::ActorBase *v21;
-  uint32_t *v22;
+  if ((m_grapherMode & 0x11u) != 0x11u)
+    return 0;
 
-  v2 = *((uint32_t *)self + 13);
-  v3 = (char *)self + 44;
-  if ( reinterpret_cast<void *>((char *)self + 44) != reinterpret_cast<void *>(v2) )
+  alignas(16) uint32_t *doc[52];
+  int parseResult[3];
+  sub_B7F7C0(static_cast<int>(reinterpret_cast<uintptr_t>(doc)));
+  sub_B80300(parseResult, doc, *templatePath, 0x74u, 0);
+  if (parseResult[0] != 0)
   {
-    do
-    {
-      v4 = sub_1904890(v2);
-      v5 = v4;
-      if ( *(grapher::ActorBase **)(v2 + 24) == a2 )
-      {
-        v14 = sub_1904AE0(v2, v3);
-        sub_4EB800(v14);
-        --*((uint32_t *)self + 15);
-        v2 = v5;
-      }
-      else
-      {
-        v2 = v4;
-      }
-    }
-    while ( v3 != (char *)v2 );
+    sub_B7F610(static_cast<int>(reinterpret_cast<uintptr_t>(doc)));
+    return 0;
   }
-  v6 = self;
-  v7 = a2;
-  v8 = *((uint32_t *)self + 17);
-  v9 = *((uint32_t *)self + 16);
-  if ( -1431655765 * ((v8 - v9) >> 2) != 0 )
-  {
-    v10 = *((uint32_t *)self + 17);
-    v11 = 0;
-    for ( i = *((uint32_t *)self + 16); ; v9 = i )
-    {
-      v13 = (grapher::ActorBase **)(v9 + 12 * v11);
-      if ( a2 == *v13 )
-      {
-        --v11;
-        *v13 = *(grapher::ActorBase **)(v8 - 12);
-        v13[1] = *(grapher::ActorBase **)(v8 - 8);
-        v13[2] = *(grapher::ActorBase **)(v8 - 4);
-        i = *((uint32_t *)self + 16);
-        v10 = *((uint32_t *)self + 17) - 12;
-        *((uint32_t *)self + 17) = v10;
-      }
-      if ( ++v11 >= (unsigned int)(-1431655765 * ((v10 - i) >> 2)) )
-        break;
-      v8 = v10;
-    }
-    v7 = a2;
-    v6 = self;
-  }
-  v15 = *((uint32_t *)v6 + 22);
-  v21 = v7;
-  v16 = (char *)v6 + 80;
-  if ( reinterpret_cast<void *>((char *)v6 + 80) != reinterpret_cast<void *>(v15) )
-  {
-    do
-    {
-      v17 = sub_1904890(v15);
-      v18 = v17;
-      if ( v21 == *(grapher::ActorBase **)(v15 + 20) )
-      {
-        v20 = (void *)sub_1904AE0(v15, v16);
-        operator delete(v20);
-        --*((uint32_t *)self + 24);
-        v15 = v18;
-      }
-      else
-      {
-        v15 = v17;
-      }
-    }
-    while ( v16 != (char *)v15 );
-  }
-  v19 = *((uint32_t **)self + 25);
-  while ( (uint32_t *)((char *)self + 100) != v19 )
-  {
-    if ( v21 == (grapher::ActorBase *)v19[2] )
-    {
-      v22 = (uint32_t *)*v19;
-      sub_1901940(v19);
-      sub_4EB800((int)(uintptr_t)(v19));
-      v19 = v22;
-    }
-    else
-    {
-      v19 = (uint32_t *)*v19;
-    }
-  }
-}
 
+  uint32_t actorsNode = 0;
+  uint32_t tplNode = 0;
+  sub_B7CE80(&actorsNode, static_cast<int>(reinterpret_cast<uintptr_t>(doc)), reinterpret_cast<glf::Self *>(const_cast<char *>("actors")));
+  sub_B7CE80(&tplNode, static_cast<int>(reinterpret_cast<uintptr_t>(&actorsNode)), reinterpret_cast<glf::Self *>(const_cast<char *>("template")));
 
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::ValidateWithTemplate  (binary VA: 0x13c9b40)
-// Original: grapher::ActorManager::ValidateWithTemplate(std::string const&)
-// ----------------------------------------------------------------------------
-int grapher::ActorManager::ValidateWithTemplate(int *a2)
-{
-  int a1 = (int)(uintptr_t)this;
-  int result;
-  uint8_t v3;
-  int v4;
-  size_t v5;
-  size_t v6;
-  size_t v7;
-  int v8;
-  int v9;
-  size_t v10;
-  size_t v11;
-  int v12;
-  void *v13;
-  char *v14;
-  int (*v15)(int, int *, int);
-  void *v16;
-  int NumProperties;
-  int v18;
-  uint8_t *v19;
-  int v20;
-  size_t v21;
-  const void **v22;
-  int v23;
-  const void *v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  char *v29;
-  char *v30;
-  int j;
-  volatile int32_t *v32;
-  uint32_t *v33;
-  void *v34;
-  uint32_t *v35;
-  void *v36;
-  size_t v37;
-  void *v38;
-  struct StringVector {
-    void *begin;
-    char *end;
-    char *cap;
-  };
-  void *s1;
-  size_t v40;
-  uint8_t *v41;
-  uint8_t *v42;
-  uint8_t *v43;
-  uint8_t *v44;
-  uint8_t v45;
-  int v46;
-  int v47;
-  char v48;
-  int *v49;
-  int v50;
-  char *v51;
-  int i;
-  void *v53;
-  char *format;
-  grapher::ActorBase *v55;
-  int v56;
-  const void **v57;
-  void *s2;
-  int s2a;
-  int s2b;
-  uint32_t v61[1];
-  uint32_t v62[1];
-  uint32_t v63[1];
-  int v64;
-  int v65;
-  int v66;
-  int v67;
-  void *v68[1];
-  StringVector prop_names;
-  int v72[3];
-  alignas(16) uint32_t *v73[52];
-
-  result = 0;
-  v50 = a1;
-  v49 = a2;
-  if ( (*(uint32_t *)(a1 + 128) & 0x11) == 0x11 )
+  bool hasErrors = false;
+  while (pugi::xml_node::child(&tplNode) != -1)
   {
-    sub_B7F7C0((int)(uintptr_t)(v73));
-    sub_B80300(v72, v73, *v49, 0x74u, 0);
-    v3 = 0;
-    if ( v72[0] != 0 )
-      goto LABEL_3;
-    sub_B7CE80(&v65, (int)(uintptr_t)(v73), (glf::Self *)"actors");
-    sub_B7CE80(&v64, (int)(uintptr_t)(&v65), (glf::Self *)"template");
-    v48 = 0;
-LABEL_5:
-    if ( pugi::xml_node::child(&v64) != -1 )
+    uint32_t tplNameSlot[1] = {static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&dword_213B814))};
+    if (static_cast<uint8_t>(grapher::GetAttr(
+          static_cast<int>(reinterpret_cast<uintptr_t>(tplNameSlot)),
+          static_cast<int>(tplNode),
+          reinterpret_cast<glf::Self *>(const_cast<char *>("name")))) == 0)
     {
-      v62[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-      if ( (uint8_t)grapher::GetAttr((int)(uintptr_t)(v62), v64, (glf::Self *)"name") == 0 )
+      printf(
+        "[grapher][warning] actor template %s not found in code\n",
+        reinterpret_cast<const char *>(static_cast<uintptr_t>(tplNameSlot[0])));
+      DestroyCowStringData(reinterpret_cast<char *>(static_cast<uintptr_t>(tplNameSlot[0])));
+      uint32_t nextTpl = 0;
+      pugi::xml_node::next_sibling(&nextTpl, static_cast<int>(reinterpret_cast<uintptr_t>(&tplNode)));
+      tplNode = nextTpl;
+      continue;
+    }
+
+    char *tplNameStr = reinterpret_cast<char *>(static_cast<uintptr_t>(tplNameSlot[0]));
+    size_t tplNameLen = *reinterpret_cast<uint32_t *>(tplNameStr - 12);
+    ActorFactoryNode *factoryNode = FindActorFactory(m_actorFactories, tplNameStr, tplNameLen);
+    if (factoryNode == nullptr)
+    {
+      printf("[grapher][warning] template %s not found in code\n", tplNameStr);
+      DestroyCowStringData(tplNameStr);
+      uint32_t nextTpl = 0;
+      pugi::xml_node::next_sibling(&nextTpl, static_cast<int>(reinterpret_cast<uintptr_t>(&tplNode)));
+      tplNode = nextTpl;
+      continue;
+    }
+
+    struct StringVector {
+      char **begin;
+      char **end;
+      char **cap;
+    } propNames{nullptr, nullptr, nullptr};
+
+    uint32_t propNode = 0;
+    sub_B7CE80(&propNode, static_cast<int>(reinterpret_cast<uintptr_t>(&tplNode)), reinterpret_cast<glf::Self *>(const_cast<char *>("property")));
+    while (pugi::xml_node::child(&propNode) != -1)
+    {
+      uint32_t propAttrSlot[1] = {static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&dword_213B814))};
+      if (static_cast<uint8_t>(grapher::GetAttr(
+            static_cast<int>(reinterpret_cast<uintptr_t>(propAttrSlot)),
+            static_cast<int>(propNode),
+            reinterpret_cast<glf::Self *>(const_cast<char *>("Name")))) != 0)
       {
-        printf("[grapher][warning] actor template %s not found in code\n", v62[0]);
-        goto LABEL_87;
+        if (propNames.end == propNames.cap)
+        {
+          grapher::ActorManager_StringVectorInsertAux(
+            reinterpret_cast<int *>(&propNames),
+            reinterpret_cast<uint32_t *>(propNames.end),
+            static_cast<int>(reinterpret_cast<uintptr_t>(propAttrSlot)));
+        }
+        else
+        {
+          if (propNames.end != nullptr)
+            g4_std_compat::string_construct_copy(propNames.end, propAttrSlot);
+          ++propNames.end;
+        }
       }
-      v4 = *(uint32_t *)(v50 + 12);
-      if ( v4 == 0 )
+      DestroyCowStringData(reinterpret_cast<char *>(static_cast<uintptr_t>(propAttrSlot[0])));
+      uint32_t nextProp = 0;
+      pugi::xml_node::next_sibling(&nextProp, static_cast<int>(reinterpret_cast<uintptr_t>(&propNode)));
+      propNode = nextProp;
+    }
+
+    uint32_t emptyNode = 0;
+    sub_B7CCD0(&emptyNode);
+    char *typeNameCopy = nullptr;
+    g4_std_compat::string_construct_copy(&typeNameCopy, tplNameSlot);
+    grapher::ActorBase *actor = factoryNode->factory(0xFFFFFFFFu, &typeNameCopy, static_cast<int>(emptyNode));
+    DestroyCowStringData(typeNameCopy);
+
+    int xmlPropCount = static_cast<int>(propNames.end - propNames.begin);
+    int exePropCount = actor->GetNumProperties();
+    if (exePropCount != xmlPropCount)
+    {
+      printf(
+        "[grapher][error] actor=%s has wrong number of properties xml=%d exe=%d\n",
+        tplNameStr,
+        xmlPropCount,
+        exePropCount);
+      hasErrors = true;
+    }
+
+    // Verify every exe property exists in the XML template.
+    for (int exeIdx = 0; exeIdx < actor->GetNumProperties(); ++exeIdx)
+    {
+      G4StdStringSret exeProp = actor->GetPropertyName(exeIdx);
+      uint32_t exePropLen = *reinterpret_cast<uint32_t *>(exeProp.m_data - 12);
+      bool foundInXml = false;
+      for (char **it = propNames.begin; it != propNames.end; ++it)
       {
-        s2 = (void *)v62[0];
-LABEL_90:
-        printf("[grapher][warning] template %s not found in code\n", s2);
-LABEL_87:
-        v38 = (void *)(v62[0] - 12);
-        if ( (uint32_t *)(v62[0] - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v62[0] - 4), 0xFFFFFFFF) <= 0 )
+        if (*reinterpret_cast<uint32_t *>(*it - 12) == exePropLen && memcmp(*it, exeProp.m_data, exePropLen) == 0)
         {
-          g4_std_compat::string_rep_destroy(v38);
-        }
-        goto LABEL_76;
-      }
-      s2 = (void *)v62[0];
-      v56 = v50 + 8;
-      v5 = *(uint32_t *)(v62[0] - 12);
-      do
-      {
-        while ( 1 )
-        {
-          v6 = v5;
-          v7 = *(uint32_t *)(*(uint32_t *)(v4 + 16) - 12);
-          v40 = v5;
-          if ( v7 <= v5 )
-            v6 = *(uint32_t *)(*(uint32_t *)(v4 + 16) - 12);
-          v8 = memcmp(*(const void **)(v4 + 16), s2, v6);
-          v5 = v40;
-          v9 = v7 - v40;
-          if ( v8 == 0 )
-            v8 = v9;
-          if ( v8 < 0 )
-            break;
-          v56 = v4;
-          v4 = *(uint32_t *)(v4 + 8);
-          if ( v4 == 0 )
-            goto LABEL_16;
-        }
-        v4 = *(uint32_t *)(v4 + 12);
-      }
-      while ( v4 != 0 );
-LABEL_16:
-      if ( v50 + 8 == v56 )
-        goto LABEL_90;
-      v10 = v40;
-      v11 = *(uint32_t *)(*(uint32_t *)(v56 + 16) - 12);
-      if ( v11 <= v40 )
-        v10 = *(uint32_t *)(*(uint32_t *)(v56 + 16) - 12);
-      v12 = memcmp(s2, *(const void **)(v56 + 16), v10);
-      if ( v12 == 0 )
-        v12 = v40 - v11;
-      if ( v12 < 0 )
-        goto LABEL_90;
-      prop_names.begin = nullptr;
-      prop_names.end = nullptr;
-      prop_names.cap = nullptr;
-      sub_B7CE80(v68, (int)(uintptr_t)(&v64), (glf::Self *)"property");
-      while ( pugi::xml_node::child(v68) != -1 )
-      {
-        v63[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-        if ( (uint8_t)grapher::GetAttr((int)(uintptr_t)(v63), (int)(v68)[0], (glf::Self *)"Name") != 0 )
-        {
-          if ( prop_names.end == prop_names.cap )
-          {
-            grapher::ActorManager_StringVectorInsertAux((int *)&prop_names, reinterpret_cast<uint32_t *>(prop_names.end), (int)(uintptr_t)(v63));
-          }
-          else
-          {
-            v14 = nullptr;
-            if ( prop_names.end != nullptr )
-            {
-              g4_std_compat::string_construct_copy(prop_names.end, v63);
-              v14 = prop_names.end;
-            }
-            prop_names.end = v14 + 4;
-          }
-        }
-        v13 = (void *)(v63[0] - 12);
-        if ( (uint32_t *)(v63[0] - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v63[0] - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std_compat::string_rep_destroy(v13);
-        }
-        pugi::xml_node::next_sibling(v61, (int)(uintptr_t)(v68));
-        v68[0] = (void *)v61[0];
-      }
-      v15 = *(int (**)(int, int *, int))(v56 + 20);
-      sub_B7CCD0(&v66);
-      g4_std_compat::string_construct_copy(&v67, v62);
-      v55 = (grapher::ActorBase *)v15(-1, &v67, v66);
-      v16 = (void *)(v67 - 12);
-      if ( (uint32_t *)(v67 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v67 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std_compat::string_rep_destroy(v16);
-      }
-      NumProperties = v55->GetNumProperties();
-      if ( NumProperties != (prop_names.end - (char *)((uint8_t *)prop_names.begin)) >> 2 )
-      {
-        v18 = v55->GetNumProperties();
-        printf(
-          "[grapher][error] actor=%s has wrong number of properties xml=%d exe=%d\n",
-          v62[0],
-          (prop_names.end - (char *)((uint8_t *)prop_names.begin)) >> 2,
-          v18);
-        v48 = 1;
-      }
-      for ( i = 0; ; ++i )
-      {
-        if ( i >= v55->GetNumProperties() )
-        {
-          v29 = prop_names.end;
-          v30 = (char *)prop_names.begin;
-          s2b = 0;
-          if ( prop_names.end - (char *)((uint8_t *)prop_names.begin) > 3 )
-          {
-            do
-            {
-              for ( j = 0; j < v55->GetNumProperties(); ++j )
-              {
-                G4StdStringSret propName = v55->GetPropertyName(s2b);
-                v68[0] = propName.m_data;
-                v32 = (volatile int32_t *)v68[0];
-                v33 = *((uint32_t **)prop_names.begin + s2b);
-                if ( *((uint32_t *)v68[0] - 3) == *(v33 - 3) && memcmp(v68[0], v33, *((uint32_t *)v68[0] - 3)) == 0 )
-                {
-                  if ( v32 - 3 != (volatile int32_t *)(uintptr_t)(dword_213B808) && __sync_fetch_and_add(v32 - 1, 0xFFFFFFFF) <= 0 )
-                    g4_std_compat::string_rep_destroy((void *)(v32 - 3));
-                  break;
-                }
-                if ( v32 - 3 != (volatile int32_t *)(uintptr_t)(dword_213B808) && __sync_fetch_and_add(v32 - 1, 0xFFFFFFFF) <= 0 )
-                  g4_std_compat::string_rep_destroy((void *)(v32 - 3));
-              }
-              if ( j == v55->GetNumProperties() )
-              {
-                printf(
-                  "[grapher][error] actor %s property %s located in %s was not found inside exe\n",
-                  v62[0],
-                  *((uint32_t *)prop_names.begin + s2b),
-                  *v49);
-                v48 = 1;
-              }
-              v29 = prop_names.end;
-              v30 = (char *)prop_names.begin;
-              ++s2b;
-            }
-            while ( s2b < (prop_names.end - (char *)((uint8_t *)prop_names.begin)) >> 2 );
-          }
-          v34 = v30;
-          if ( v30 != v29 )
-          {
-            do
-            {
-              v35 = (uint32_t *)(*(uint32_t *)v30 - 12);
-              if ( v35 != dword_213B808
-                && __sync_fetch_and_add((volatile int32_t *)(*(uint32_t *)v30 - 4), 0xFFFFFFFF) <= 0 )
-              {
-                g4_std_compat::string_rep_destroy(v35);
-              }
-              v30 += 4;
-            }
-            while ( v29 != v30 );
-            v34 = prop_names.begin;
-          }
-          if ( v34 != nullptr )
-            operator delete(v34);
-          v36 = (void *)(v62[0] - 12);
-          if ( (uint32_t *)(v62[0] - 12) != dword_213B808
-            && __sync_fetch_and_add((volatile int32_t *)(v62[0] - 4), 0xFFFFFFFF) <= 0 )
-          {
-            g4_std_compat::string_rep_destroy(v36);
-          }
-LABEL_76:
-          pugi::xml_node::next_sibling(v61, (int)(uintptr_t)(&v64));
-          v64 = v61[0];
-          goto LABEL_5;
-        }
-        {
-          G4StdStringSret propName = v55->GetPropertyName(i);
-          v68[0] = propName.m_data;
-        }
-        v19 = (uint8_t *)(prop_names.begin);
-        v51 = prop_names.end;
-        v20 = (prop_names.end - (char *)((uint8_t *)prop_names.begin)) >> 2;
-        s2a = (prop_names.end - (char *)((uint8_t *)prop_names.begin)) >> 4;
-        format = (char *)v68[0];
-        if ( s2a > 0 )
-        {
-          v21 = *((uint32_t *)v68[0] - 3);
-          v22 = (const void **)prop_names.begin;
-          while ( 1 )
-          {
-            if ( *((uint32_t *)*v22 - 3) == v21 )
-            {
-              v41 = v19;
-              v25 = memcmp(*v22, format, v21);
-              v19 = v41;
-              if ( v25 == 0 )
-                goto LABEL_44;
-            }
-            v23 = (char *)v22 - (char *)(v19);
-            v57 = v22;
-            s1 = (void *)v22[1];
-            if ( *((uint32_t *)s1 - 3) == v21 )
-            {
-              v42 = v19;
-              v46 = (char *)v22 - (char *)(v19);
-              v26 = memcmp(s1, format, v21);
-              v19 = v42;
-              v23 = v46;
-              if ( v26 == 0 )
-              {
-                ++v22;
-                goto LABEL_44;
-              }
-            }
-            v22 += 2;
-            v53 = *(void **)&v19[v23 + 8];
-            if ( *((uint32_t *)v53 - 3) == v21 )
-            {
-              v43 = v19;
-              v47 = v23;
-              v27 = memcmp(v53, format, v21);
-              v19 = v43;
-              v23 = v47;
-              if ( v27 == 0 )
-                goto LABEL_44;
-            }
-            v24 = *(const void **)&v19[v23 + 12];
-            v22 = v57 + 3;
-            if ( *((uint32_t *)v24 - 3) == v21 )
-            {
-              v44 = v19;
-              v28 = memcmp(v24, format, v21);
-              v19 = v44;
-              if ( v28 == 0 )
-                goto LABEL_44;
-            }
-            v22 = v57 + 4;
-            if ( --s2a == 0 )
-            {
-              v20 = (v51 - (char *)v22) >> 2;
-              goto LABEL_54;
-            }
-          }
-        }
-        v22 = (const void **)prop_names.begin;
-LABEL_54:
-        if ( v20 == 2 )
+          foundInXml = true;
           break;
-        if ( v20 == 3 )
-        {
-          v37 = *((uint32_t *)format - 3);
-          if ( *((uint32_t *)*v22 - 3) == v37 && memcmp(*v22, format, *((uint32_t *)format - 3)) == 0 )
-            goto LABEL_44;
-          ++v22;
-          goto LABEL_83;
-        }
-        if ( v20 != 1 )
-        {
-          v22 = (const void **)v51;
-          goto LABEL_44;
-        }
-        v37 = *((uint32_t *)format - 3);
-LABEL_78:
-        if ( *((uint32_t *)*v22 - 3) != v37 || memcmp(*v22, format, v37) != 0 )
-        {
-LABEL_80:
-          printf("[grapher][error] actor %s property %s located in exe was not found in %s\n", v62[0], format, *v49);
-          v48 = 1;
-          format = (char *)v68[0];
-          goto LABEL_45;
-        }
-LABEL_44:
-        if ( v51 == (char *)v22 )
-          goto LABEL_80;
-LABEL_45:
-        if ( format - 12 != (char *)dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)format - 1, 0xFFFFFFFF) <= 0 )
-        {
-          g4_std_compat::string_rep_destroy(format - 12);
         }
       }
-      v37 = *((uint32_t *)format - 3);
-LABEL_83:
-      if ( *((uint32_t *)*v22 - 3) == v37 && memcmp(*v22, format, v37) == 0 )
-        goto LABEL_44;
-      ++v22;
-      goto LABEL_78;
+      if (!foundInXml)
+      {
+        printf(
+          "[grapher][error] actor %s property %s located in exe was not found in %s\n",
+          tplNameStr,
+          exeProp.m_data,
+          reinterpret_cast<const char *>(static_cast<uintptr_t>(*templatePath)));
+        hasErrors = true;
+      }
+      DestroyCowStringData(exeProp.m_data);
     }
-    v3 = v48 ^ 1;
-LABEL_3:
-    v45 = v3;
-    sub_B7F610((int)(uintptr_t)(v73));
-    return v45;
+
+    // Verify every XML property exists in the exe actor.
+    for (int xmlIdx = 0; xmlIdx < static_cast<int>(propNames.end - propNames.begin); ++xmlIdx)
+    {
+      int exeIdx = 0;
+      char *xmlPropStr = propNames.begin[xmlIdx];
+      uint32_t xmlPropLen = *reinterpret_cast<uint32_t *>(xmlPropStr - 12);
+      for (; exeIdx < actor->GetNumProperties(); ++exeIdx)
+      {
+        // Original v1.8.2f behavior: queries GetPropertyName(xmlIdx) instead of exeIdx.
+        G4StdStringSret exeProp = actor->GetPropertyName(xmlIdx);
+        bool matches = (*reinterpret_cast<uint32_t *>(exeProp.m_data - 12) == xmlPropLen &&
+                        memcmp(exeProp.m_data, xmlPropStr, xmlPropLen) == 0);
+        DestroyCowStringData(exeProp.m_data);
+        if (matches)
+          break;
+      }
+      if (exeIdx == actor->GetNumProperties())
+      {
+        printf(
+          "[grapher][error] actor %s property %s located in %s was not found inside exe\n",
+          tplNameStr,
+          xmlPropStr,
+          reinterpret_cast<const char *>(static_cast<uintptr_t>(*templatePath)));
+        hasErrors = true;
+      }
+    }
+
+    for (char **it = propNames.begin; it != propNames.end; ++it)
+      DestroyCowStringData(*it);
+    if (propNames.begin != nullptr)
+      operator delete(propNames.begin);
+    DestroyCowStringData(tplNameStr);
+
+    uint32_t nextTpl = 0;
+    pugi::xml_node::next_sibling(&nextTpl, static_cast<int>(reinterpret_cast<uintptr_t>(&tplNode)));
+    tplNode = nextTpl;
   }
-  return result;
+
+  sub_B7F610(static_cast<int>(reinterpret_cast<uintptr_t>(doc)));
+  return hasErrors ? 0 : 1;
 }
 
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::Init  (binary VA: 0x13ca650)
-// Original: grapher::ActorManager::Init(void)
-// ----------------------------------------------------------------------------
+// Binary VA: 0x13ca650
 int grapher::ActorManager::Init()
 {
-  reinterpret_cast<grapher::ActorBase *>(static_cast<uintptr_t>(0xFFFFFFFFu))->SetNewFileId();
-  reinterpret_cast<grapher::ActorVariable *>(static_cast<uintptr_t>(0xFFFFFFFFu))->SetNewFileId();
-  if ( byte_20D6700 == 0 && _cxa_guard_acquire((__guard *)&byte_20D6700) != 0 )
-  {
-    new (&unk_20D6720) grapher::ActorContext("default");
-    _cxa_guard_release((__guard *)&byte_20D6700);
-    __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D6720, &unk_20D1280);
-  }
-  Game::Grapher::RegisterAllGameActors_eabb8480((int)(uintptr_t)(this), 1);
-  return this->ValidateWithTemplate(reinterpret_cast<int *>(this) + 35);
+  grapher::ActorBase::SetNewFileId(-1);
+  grapher::ActorVariable::SetNewFileId(-1);
+  GetDefaultActorContext(true);
+  Game::Grapher::RegisterAllGameActors_eabb8480(static_cast<int>(reinterpret_cast<uintptr_t>(this)), 1);
+  return ValidateWithTemplate(reinterpret_cast<int *>(&m_templatePath));
 }
 
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::NewActor  (binary VA: 0x13ca720)
-// Original: grapher::ActorManager::NewActor(std::string const&,pugi::xml_node,unsigned int)const
-// ----------------------------------------------------------------------------
-grapher::ActorBase *grapher::ActorManager::NewActor(void **a2, uint32_t a3, int a4)
+// Binary VA: 0x13ca720
+grapher::ActorBase *grapher::ActorManager::NewActor(void **typeName, int xmlNode, uint32_t uniqueId)
 {
-  int a1 = (int)(uintptr_t)this;
-  int v4;
-  int v5;
-  size_t v6;
-  size_t n;
-  size_t v8;
-  int v9;
-  int v10;
-  size_t v11;
-  size_t v12;
-  int v13;
-  int v14;
-  int (*v15)(int, uint32_t *, int);
-  void *v16;
-  void *s2;
-  int v19;
-  uint32_t v20[1];
+  const char *nameStr = static_cast<const char *>(*typeName);
+  size_t nameLen = *reinterpret_cast<const uint32_t *>(nameStr - 12);
+  ActorFactoryNode *node = FindActorFactory(m_actorFactories, nameStr, nameLen);
+  if (node == nullptr)
+    return nullptr;
 
-  v4 = 0;
-  v5 = *(uint32_t *)(a1 + 12);
-  if ( v5 != 0 )
-  {
-    v19 = a1 + 8;
-    s2 = *a2;
-    v6 = *((uint32_t *)*a2 - 3);
-    do
-    {
-      while ( 1 )
-      {
-        n = v6;
-        v8 = *(uint32_t *)(*(uint32_t *)(v5 + 16) - 12);
-        if ( v8 <= v6 )
-          n = *(uint32_t *)(*(uint32_t *)(v5 + 16) - 12);
-        v9 = v8 - v6;
-        v10 = memcmp(*(const void **)(v5 + 16), s2, n);
-        if ( v10 != 0 )
-          v9 = v10;
-        if ( v9 < 0 )
-          break;
-        v19 = v5;
-        v5 = *(uint32_t *)(v5 + 8);
-        if ( v5 == 0 )
-          goto LABEL_10;
-      }
-      v5 = *(uint32_t *)(v5 + 12);
-    }
-    while ( v5 != 0 );
-LABEL_10:
-    v4 = 0;
-    if ( a1 + 8 != v19 )
-    {
-      v11 = v6;
-      v12 = *(uint32_t *)(*(uint32_t *)(v19 + 16) - 12);
-      if ( v12 <= v6 )
-        v11 = *(uint32_t *)(*(uint32_t *)(v19 + 16) - 12);
-      v13 = v6 - v12;
-      v14 = memcmp(s2, *(const void **)(v19 + 16), v11);
-      if ( v14 == 0 )
-        v14 = v13;
-      if ( v14 >= 0 )
-      {
-        v15 = *(int (**)(int, uint32_t *, int))(v19 + 20);
-        g4_std_compat::string_construct_copy(v20, a2);
-        v4 = v15(a4, v20, (int)a3);
-        v16 = (void *)(v20[0] - 12);
-        if ( (uint32_t *)(v20[0] - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v20[0] - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std_compat::string_rep_destroy(v16);
-        }
-      }
-    }
-  }
-  return reinterpret_cast<grapher::ActorBase *>(static_cast<uintptr_t>(v4));
+  char *typeNameCopy = nullptr;
+  g4_std_compat::string_construct_copy(&typeNameCopy, typeName);
+  grapher::ActorBase *actor = node->factory(uniqueId, &typeNameCopy, xmlNode);
+  DestroyCowStringData(typeNameCopy);
+  return actor;
 }
 
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::Unload  (binary VA: 0x13ca850)
-// Original: grapher::ActorManager::Unload(char const*,grapher::ActorContext *)
-// ----------------------------------------------------------------------------
-grapher::ActorFile *grapher::ActorManager::Unload(const char *a2, grapher::ActorContext *a3)
+// Binary VA: 0x13ca850
+grapher::ActorFile *grapher::ActorManager::Unload(const char *filePath, grapher::ActorContext *ctx)
 {
-  grapher::ActorFile *result;
-  void *v4;
-  grapher::ActorFile *v5;
-  int v6;
-  uint32_t v7[4];
+  uint32_t pathStr[4];
+  int dummyTag = 0;
+  g4_std_compat::string_construct_from_cstr(
+    static_cast<int>(reinterpret_cast<uintptr_t>(pathStr)),
+    filePath,
+    static_cast<int>(reinterpret_cast<uintptr_t>(&dummyTag)));
+  grapher::ActorFile *file = GetActorFile(pathStr);
+  DestroyCowStringData(reinterpret_cast<char *>(static_cast<uintptr_t>(pathStr[0])));
 
-  g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(v7), a2, (int)(uintptr_t)(&v6));
-  result = this->GetActorFile(v7);
-  v4 = (void *)(v7[0] - 12);
-  if ( (uint32_t *)(v7[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v7[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    v5 = result;
-    g4_std_compat::string_rep_destroy(v4);
-    result = v5;
-  }
-  if ( result != nullptr )
-    return reinterpret_cast<grapher::ActorFile *>(static_cast<uintptr_t>(result->Unload(a3)));
-  return result;
+  if (file != nullptr)
+    return reinterpret_cast<grapher::ActorFile *>(static_cast<uintptr_t>(file->Unload(ctx)));
+  return nullptr;
 }
 
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::LoadActorsFromFilesList  (binary VA: 0x13ca8e0)
-// Original: grapher::ActorManager::LoadActorsFromFilesList(std::vector<std::string,std::allocator<std::string>> const&,bool,char const*)
-// ----------------------------------------------------------------------------
-int grapher::ActorManager::LoadActorsFromFilesList(char ***a2, bool a3, const char *s)
+// Binary VA: 0x13ca8e0
+int grapher::ActorManager::LoadActorsFromFilesList(char ***filesList, bool binaryMode, const char *rootDir)
 {
-  grapher::ActorFile ***self = reinterpret_cast<grapher::ActorFile ***>(this);
-  char **i;
-  char *v6;
-  size_t v7;
-  void *v8;
-  grapher::ActorFile *v9;
-  size_t v10;
-  uint8_t v11;
-  int v12;
-  char *v13[4];
-  int v14[7];
-
-  v11 = 1;
-  if ( (*(uint8_t *)(self + 32) & 1) != 0 )
+  uint8_t allOk = 1;
+  if ((m_grapherMode & 1u) != 0)
   {
-    for ( i = *a2; a2[1] != i; ++i )
+    for (char **it = filesList[0]; it != filesList[1]; ++it)
     {
-      g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(v13), *i, (int)(uintptr_t)(&v12));
-      if ( s != nullptr )
+      char *fullPath = nullptr;
+      int dummyTag = 0;
+      g4_std_compat::string_construct_from_cstr(
+        static_cast<int>(reinterpret_cast<uintptr_t>(&fullPath)),
+        *it,
+        static_cast<int>(reinterpret_cast<uintptr_t>(&dummyTag)));
+      if (rootDir != nullptr)
       {
-        v7 = strlen(s);
-        v14[0] = (int)(uintptr_t)(&dword_213B814);
-        v10 = v7;
-        sub_1939B80(v14, v7 + *((uint32_t *)v13[0] - 3));
-        g4_std_compat::string_append((int)(uintptr_t)(v14), s, v10);
-        g4_std::string::append_str(v14, v13);
-        g4_std::string::assign_str(v13, v14);
-        v8 = (void *)(v14[0] - 12);
-        if ( (uint32_t *)(v14[0] - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v14[0] - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std_compat::string_rep_destroy(v8);
-        }
+        size_t rootLen = strlen(rootDir);
+        char *prefixed = reinterpret_cast<char *>(&dword_213B814);
+        sub_1939B80(reinterpret_cast<int *>(&prefixed), rootLen + *reinterpret_cast<uint32_t *>(fullPath - 12));
+        g4_std_compat::string_append(static_cast<int>(reinterpret_cast<uintptr_t>(&prefixed)), rootDir, rootLen);
+        g4_std::string::append_str(&prefixed, &fullPath);
+        g4_std::string::assign_str(&fullPath, &prefixed);
+        DestroyCowStringData(prefixed);
       }
-      v9 = this->AddFile(v13[0]);
-      if ( v9 != nullptr )
+
+      grapher::ActorFile *file = AddFile(fullPath);
+      if (file != nullptr)
       {
-        if ( a3 )
-          v11 |= v9->Load(true);
+        if (binaryMode)
+          allOk |= static_cast<uint8_t>(file->Load(true));
       }
       else
       {
-        v11 = 0;
+        allOk = 0;
       }
-      v6 = v13[0] - 12;
-      if ( (uint32_t *)v13[0] - 3 != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)v13[0] - 1, 0xFFFFFFFF) <= 0 )
-      {
-        g4_std_compat::string_rep_destroy(v6);
-      }
+      DestroyCowStringData(fullPath);
     }
   }
-  this->FlushStringTables();
-  return v11;
+  FlushStringTables();
+  return allOk;
 }
 
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::LoadActorFiles  (binary VA: 0x13caaa0)
-// Original: grapher::ActorManager::LoadActorFiles(char const*,bool,bool,bool)
-// ----------------------------------------------------------------------------
+// Binary VA: 0x13caaa0
 int grapher::ActorManager::LoadActorFiles(
-        std::vector<GLFUtils::FileListEntry> *a2,
-        bool a3,
-        bool a4,
-        bool a5)
+  std::vector<GLFUtils::FileListEntry> *files,
+  bool binaryMode,
+  bool recursive,
+  bool autoReload)
 {
-  grapher::ActorManager *self = this;
-  char v5;
-  uint8_t v6;
-  char **v7;
-  char **v8;
-  char *v9;
-  int v11;
-  int v12;
-  int *i;
-  char **v14;
-  void *v15;
   struct StringVector {
     char **begin;
     char **end;
     char **cap;
-  };
-  struct FileMap {
-    int key_compare;
-    int header_color;
-    uint32_t *header_parent;
-    int *header_left;
-    int *header_right;
-    int node_count;
-  };
-  uint8_t v16;
-  char v17;
-  uint32_t v18[1];
-  StringVector file_list;
-  FileMap dir_map;
+  } fileList{nullptr, nullptr, nullptr};
 
-  file_list.begin = nullptr;
-  file_list.end = nullptr;
-  v5 = a4;
-  file_list.cap = nullptr;
-  if ( byte_20D6700 != 0 || (v11 = _cxa_guard_acquire((__guard *)&byte_20D6700), v5 = a4, v11 == 0) )
+  GetDefaultActorContext(true);
+
+  if ((m_grapherMode & 1u) != 0)
   {
-    if ( (*((uint8_t *)self + 128) & 1) == 0 )
-      goto LABEL_3;
-  }
-  else
-  {
-    new (&unk_20D6720) grapher::ActorContext("default");
-    _cxa_guard_release((__guard *)&byte_20D6700);
-    __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D6720, &unk_20D1280);
-    v5 = a4;
-    if ( (*((uint8_t *)self + 128) & 1) == 0 )
-      goto LABEL_3;
-  }
-  dir_map.header_left = &dir_map.header_color;
-  dir_map.header_right = &dir_map.header_color;
-  dir_map.header_color = 0;
-  dir_map.header_parent = nullptr;
-  dir_map.node_count = 0;
-  GLFUtils::ListDir((int)(uintptr_t)(&dir_map), a2, v5, a5);
-  for ( i = dir_map.header_left; i != &dir_map.header_color; i = (int *)sub_1904890(i) )
-  {
-    g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(v18), (char *)i[5], (int)(uintptr_t)(&v17));
-    if ( file_list.end == file_list.cap )
+    struct FileMap {
+      int       keyCompare;
+      int       headerColor;
+      uint32_t *headerParent;
+      int      *headerLeft;
+      int      *headerRight;
+      int       nodeCount;
+    } dirMap{};
+    dirMap.headerLeft = &dirMap.headerColor;
+    dirMap.headerRight = &dirMap.headerColor;
+
+    GLFUtils::ListDir(
+      reinterpret_cast<uint32_t *>(&dirMap),
+      files,
+      static_cast<uint8_t>(recursive ? 1 : 0),
+      static_cast<char>(autoReload ? 1 : 0));
+    for (int *node = dirMap.headerLeft;
+         node != &dirMap.headerColor;
+         node = reinterpret_cast<int *>(static_cast<uintptr_t>(sub_1904890(static_cast<int>(reinterpret_cast<uintptr_t>(node))))))
     {
-      grapher::ActorManager_StringVectorInsertAux((int *)&file_list, reinterpret_cast<uint32_t *>(file_list.end), (int)(uintptr_t)(v18));
-    }
-    else
-    {
-      v14 = nullptr;
-      if ( file_list.end != nullptr )
+      uint32_t entryPath[1];
+      char dummyTag = 0;
+      g4_std_compat::string_construct_from_cstr(
+        static_cast<int>(reinterpret_cast<uintptr_t>(entryPath)),
+        reinterpret_cast<char *>(static_cast<uintptr_t>(node[5])),
+        static_cast<int>(reinterpret_cast<uintptr_t>(&dummyTag)));
+      if (fileList.end == fileList.cap)
       {
-        g4_std_compat::string_construct_copy(file_list.end, v18);
-        v14 = file_list.end;
+        grapher::ActorManager_StringVectorInsertAux(
+          reinterpret_cast<int *>(&fileList),
+          reinterpret_cast<uint32_t *>(fileList.end),
+          static_cast<int>(reinterpret_cast<uintptr_t>(entryPath)));
       }
-      file_list.end = v14 + 1;
-    }
-    v15 = (void *)(v18[0] - 12);
-    if ( (uint32_t *)(v18[0] - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v18[0] - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std_compat::string_rep_destroy(v15);
-    }
-  }
-  grapher::ActorManager_EraseDirEntryTree((int)(uintptr_t)(&dir_map), dir_map.header_parent);
-LABEL_3:
-  v6 = this->LoadActorsFromFilesList((char ***)&file_list, a3, nullptr);
-  v7 = file_list.end;
-  v8 = file_list.begin;
-  v16 = v6;
-  if ( file_list.end != file_list.begin )
-  {
-    do
-    {
-      v9 = *v8 - 12;
-      if ( v9 != (char *)dword_213B808 && __sync_fetch_and_add((volatile int32_t *)*v8 - 1, 0xFFFFFFFF) <= 0 )
-        g4_std_compat::string_rep_destroy(v9);
-      ++v8;
-    }
-    while ( v7 != v8 );
-    v8 = file_list.begin;
-  }
-  if ( v8 != nullptr )
-    operator delete(v8);
-  return v16;
-}
-
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::FindActor  (binary VA: 0x13cad20)
-// Original: grapher::ActorManager::FindActor(int)const
-// ----------------------------------------------------------------------------
-grapher::ActorBase *grapher::ActorManager::FindActor(uint32_t a2)
-{
-  grapher::ActorManager *self = this;
-  return (*(grapher::ActorFile **)(*((uint32_t *)self + 7) + 4 * (a2 >> 20)))->GetActor(a2);
-}
-
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::GetActor  (binary VA: 0x13cad60)
-// Original: grapher::ActorManager::GetActor(unsigned int)const
-// ----------------------------------------------------------------------------
-grapher::ActorBase *grapher::ActorManager::GetActor(uint32_t a2)
-{
-  return this->FindActor(a2);
-}
-
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::FindVariable  (binary VA: 0x13cad90)
-// Original: grapher::ActorManager::FindVariable(int)const
-// ----------------------------------------------------------------------------
-grapher::ActorVariable *grapher::ActorManager::FindVariable(uint32_t a2)
-{
-  grapher::ActorManager *self = this;
-  return (*(grapher::ActorFile **)(*((uint32_t *)self + 7) + 4 * (a2 >> 20)))->FindVariable(a2);
-}
-
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::GetActor  (binary VA: 0x13cadd0)
-// Original: grapher::ActorManager::GetActor(std::string const&,std::string const&)const
-// ----------------------------------------------------------------------------
-grapher::ActorBase *grapher::ActorManager::GetActor(const void **a2, const void **a3)
-{
-  int a1 = (int)(uintptr_t)this;
-  grapher::ActorBase *v3;
-  int *v4;
-  int *v5;
-  grapher::ActorBase **v6;
-  uint32_t *s1;
-  uint32_t *v8;
-  int *v10;
-  int v11;
-
-  v3 = nullptr;
-  v4 = *(int **)(a1 + 28);
-  v5 = *(int **)(a1 + 32);
-  if ( v4 != v5 )
-  {
-    while ( 1 )
-    {
-      v11 = *v4;
-      v6 = *(grapher::ActorBase ***)(*v4 + 24);
-      if ( v6 != *(grapher::ActorBase ***)(*v4 + 28) )
-        break;
-LABEL_11:
-      if ( ++v4 == v5 )
-        return nullptr;
-    }
-    v10 = v4;
-    while ( 1 )
-    {
-      v3 = *v6;
-      s1 = (uint32_t *)*v3->GetGraphName();
-      if ( *(s1 - 3) == *((uint32_t *)*a2 - 3) && memcmp(s1, *a2, *(s1 - 3)) == 0 )
+      else
       {
-        v8 = *reinterpret_cast<uint32_t **>(v3->GetName());
-        if ( *(v8 - 3) == *((uint32_t *)*a3 - 3) && memcmp(v8, *a3, *(v8 - 3)) == 0 )
-          break;
+        if (fileList.end != nullptr)
+          g4_std_compat::string_construct_copy(fileList.end, entryPath);
+        ++fileList.end;
       }
-      ++v10;
-      if ( v6 == *(grapher::ActorBase ***)(v11 + 28) )
-      {
-        v4 = v10;
-        v5 = *(int **)(a1 + 32);
-        goto LABEL_11;
-      }
+      DestroyCowStringData(reinterpret_cast<char *>(static_cast<uintptr_t>(entryPath[0])));
     }
+    grapher::ActorManager_EraseDirEntryTree(
+      static_cast<int>(reinterpret_cast<uintptr_t>(&dirMap)),
+      dirMap.headerParent);
   }
-  return v3;
+
+  uint8_t loaded = static_cast<uint8_t>(LoadActorsFromFilesList(reinterpret_cast<char ***>(&fileList), binaryMode, nullptr));
+  for (char **it = fileList.begin; it != fileList.end; ++it)
+    DestroyCowStringData(*it);
+  if (fileList.begin != nullptr)
+    operator delete(fileList.begin);
+  return loaded;
 }
 
+// Binary VA: 0x13cad20
+grapher::ActorBase *grapher::ActorManager::FindActor(uint32_t uniqueId)
+{
+  grapher::ActorFile *file = static_cast<grapher::ActorFile **>(m_files.m_start)[uniqueId >> 20];
+  return file->GetActor(static_cast<int32_t>(uniqueId));
+}
 
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::ClearBreakpoints  (binary VA: 0x13caeb0)
-// Original: grapher::ActorManager::ClearBreakpoints(void)
-// ----------------------------------------------------------------------------
+// Binary VA: 0x13cad60
+grapher::ActorBase *grapher::ActorManager::GetActor(uint32_t uniqueId)
+{
+  return FindActor(uniqueId);
+}
+
+// Binary VA: 0x13cad90
+grapher::ActorVariable *grapher::ActorManager::FindVariable(uint32_t uniqueId)
+{
+  grapher::ActorFile *file = static_cast<grapher::ActorFile **>(m_files.m_start)[uniqueId >> 20];
+  return file->FindVariable(static_cast<int32_t>(uniqueId));
+}
+
+// Binary VA: 0x13cadd0
+grapher::ActorBase *grapher::ActorManager::GetActor(const void **graphName, const void **actorName)
+{
+  grapher::ActorFile **fileIter = static_cast<grapher::ActorFile **>(m_files.m_start);
+  grapher::ActorFile **fileEnd = static_cast<grapher::ActorFile **>(m_files.m_finish);
+  uint32_t targetGraphLen = *(static_cast<const uint32_t *>(*graphName) - 3);
+  uint32_t targetActorLen = *(static_cast<const uint32_t *>(*actorName) - 3);
+
+  for (; fileIter != fileEnd; ++fileIter)
+  {
+    grapher::ActorFile *file = *fileIter;
+    grapher::ActorBase **actorIter = static_cast<grapher::ActorBase **>(file->m_actors.m_start);
+    if (actorIter == static_cast<grapher::ActorBase **>(file->m_actors.m_finish))
+      continue;
+
+    // Original v1.8.2f behavior: inner loop increments outer fileIter instead of actorIter (x86 0x13cae14).
+    while (actorIter != static_cast<grapher::ActorBase **>(file->m_actors.m_finish))
+    {
+      grapher::ActorBase *actor = *actorIter;
+      uint32_t *gName = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(*actor->GetGraphName()));
+      if (*(gName - 3) == targetGraphLen && memcmp(gName, *graphName, targetGraphLen) == 0)
+      {
+        uint32_t *aName = *reinterpret_cast<uint32_t **>(static_cast<uintptr_t>(actor->GetName()));
+        if (*(aName - 3) == targetActorLen && memcmp(aName, *actorName, targetActorLen) == 0)
+          return actor;
+      }
+      ++fileIter;
+    }
+    fileEnd = static_cast<grapher::ActorFile **>(m_files.m_finish);
+  }
+  return nullptr;
+}
+
+// Binary VA: 0x13caeb0
 int *grapher::ActorManager::ClearBreakpoints()
 {
-  grapher::ActorManager *self = this;
-  int *v1;
-  int *result;
-  int v3;
-  grapher::ActorBase **v4;
-
-  v1 = *((int **)self + 7);
-  for ( result = *((int **)self + 8); v1 != result; ++v1 )
+  grapher::ActorFile **fileIter = static_cast<grapher::ActorFile **>(m_files.m_start);
+  grapher::ActorFile **fileEnd = static_cast<grapher::ActorFile **>(m_files.m_finish);
+  for (; fileIter != fileEnd; ++fileIter)
   {
-    v3 = *v1;
-    v4 = *(grapher::ActorBase ***)(*v1 + 24);
-    if ( v4 != *(grapher::ActorBase ***)(*v1 + 28) )
+    grapher::ActorFile *file = *fileIter;
+    grapher::ActorBase **actorIter = static_cast<grapher::ActorBase **>(file->m_actors.m_start);
+    if (actorIter != static_cast<grapher::ActorBase **>(file->m_actors.m_finish))
     {
+      // Original v1.8.2f behavior: inner loop increments outer fileIter instead of actorIter (x86 0x13caeea).
       do
       {
-        ++v1;
-        (*v4)->ClearBreakpoints();
+        ++fileIter;
+        (*actorIter)->ClearBreakpoints();
       }
-      while ( v4 != *(grapher::ActorBase ***)(v3 + 28) );
-      result = *((int **)self + 8);
+      while (actorIter != static_cast<grapher::ActorBase **>(file->m_actors.m_finish));
+      fileEnd = static_cast<grapher::ActorFile **>(m_files.m_finish);
     }
   }
-  return result;
+  return reinterpret_cast<int *>(fileEnd);
 }
 
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::UpdateVariableDisplay  (binary VA: 0x13caf20)
-// Original: grapher::ActorManager::UpdateVariableDisplay(void)
-// ----------------------------------------------------------------------------
+// Binary VA: 0x13caf20
 int *grapher::ActorManager::UpdateVariableDisplay()
 {
-  grapher::ActorManager *self = this;
-  int *v1;
-  int *result;
-  int v3;
-  int v4;
-
-  v1 = *((int **)self + 7);
-  for ( result = *((int **)self + 8); v1 != result; ++v1 )
+  grapher::ActorFile **fileIter = static_cast<grapher::ActorFile **>(m_files.m_start);
+  grapher::ActorFile **fileEnd = static_cast<grapher::ActorFile **>(m_files.m_finish);
+  for (; fileIter != fileEnd; ++fileIter)
   {
-    v3 = *v1;
-    v4 = *(uint32_t *)(*v1 + 24);
-    if ( v4 != *(uint32_t *)(*v1 + 28) )
+    grapher::ActorFile *file = *fileIter;
+    grapher::ActorBase **actorIter = static_cast<grapher::ActorBase **>(file->m_actors.m_start);
+    if (actorIter != static_cast<grapher::ActorBase **>(file->m_actors.m_finish))
     {
+      // Original v1.8.2f behavior: inner loop increments outer fileIter instead of actorIter (x86 0x13caf5a).
       do
       {
-        ++v1;
+        ++fileIter;
         grapher::ActorBase::UpdateDisplay();
       }
-      while ( v4 != *(uint32_t *)(v3 + 28) );
-      result = *((int **)self + 8);
+      while (actorIter != static_cast<grapher::ActorBase **>(file->m_actors.m_finish));
+      fileEnd = static_cast<grapher::ActorFile **>(m_files.m_finish);
     }
   }
-  return result;
+  return reinterpret_cast<int *>(fileEnd);
 }
 
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::Serialize  (binary VA: 0x13caf90)
-// Original: grapher::ActorManager::Serialize(char const*,char const*)
-// ----------------------------------------------------------------------------
-grapher::ActorFile *grapher::ActorManager::Serialize(const char *a2, const char *a3)
+// Binary VA: 0x13caf90
+grapher::ActorFile *grapher::ActorManager::Serialize(const char *filePath, const char *outPath)
 {
-  grapher::ActorManager *self = this;
-  int v3;
-  grapher::ActorFile *result;
-  grapher::ActorFile *v5;
-  char *v6;
-  int v7;
-  const char *v8[4];
-
-  v3 = *((uint32_t *)self + 32);
-  result = this->AddFile(a2);
-  v5 = result;
-  if ( result != nullptr )
+  uint32_t savedMode = m_grapherMode;
+  grapher::ActorFile *file = AddFile(filePath);
+  grapher::ActorFile *result = file;
+  if (file != nullptr)
   {
-    result->Load(false);
-    *((uint32_t *)self + 32) = 38;
-    g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(v8), a3, (int)(uintptr_t)(&v7));
-    v5->Save(v8);
-    v6 = (char *)(v8[0] - 12);
-    if ( (uint32_t *)v8[0] - 3 != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)v8[0] - 1, 0xFFFFFFFF) <= 0 )
-    {
-      g4_std_compat::string_rep_destroy(v6);
-    }
-    result = reinterpret_cast<grapher::ActorFile *>(static_cast<uintptr_t>(v5->Unload(nullptr)));
+    file->Load(false);
+    m_grapherMode = 38u;
+    const char *outPathStr[4];
+    int dummyTag = 0;
+    g4_std_compat::string_construct_from_cstr(
+      static_cast<int>(reinterpret_cast<uintptr_t>(outPathStr)),
+      outPath,
+      static_cast<int>(reinterpret_cast<uintptr_t>(&dummyTag)));
+    file->Save(outPathStr);
+    DestroyCowStringData(const_cast<char *>(outPathStr[0]));
+    result = reinterpret_cast<grapher::ActorFile *>(static_cast<uintptr_t>(file->Unload(nullptr)));
   }
-  *((uint32_t *)self + 32) = v3;
+  m_grapherMode = savedMode;
   return result;
 }
 
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::DBG_Print  (binary VA: 0x13cb080)
-// Original: grapher::ActorManager::DBG_Print(std::ostream &)const
-// ----------------------------------------------------------------------------
-unsigned int grapher::ActorManager::DBG_Print(uint32_t *a2)
+// Binary VA: 0x13cb080
+unsigned int grapher::ActorManager::DBG_Print(uint32_t *stream)
 {
-  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
-  int v2;
-  int v3;
-  unsigned int result;
-  int v5;
-  int v6;
-  char *v7;
-  int v8;
-  char *v9;
-  uint32_t *v10;
-  int j;
-  grapher::ActorBase *v12;
-  char *v13;
-  int v14;
-  unsigned int i;
-  int v16;
+  g4_std_compat::ostream_write(stream, "\n===============================================================================\n", 81);
+  g4_std_compat::ostream_write(stream, "MANUAL EVENTS:\n", 15);
+  void *manualEnd = &m_manualEvents.m_headerColor;
+  for (ManualEventNode *node = static_cast<ManualEventNode *>(m_manualEvents.m_left);
+       node != manualEnd;
+       node = reinterpret_cast<ManualEventNode *>(static_cast<uintptr_t>(sub_19048E0(node))))
+  {
+    node->entry.m_actor->DBG_Print(stream);
+  }
 
-  g4_std_compat::ostream_write(a2, "\n===============================================================================\n", 81);
-  g4_std_compat::ostream_write(a2, "MANUAL EVENTS:\n", 15);
-  v2 = a1[22];
-  if ( (uint32_t *)v2 != a1 + 20 )
+  g4_std_compat::ostream_write(stream, "ACTORS:\n", 8);
+  grapher::ActorFile **filesStart = static_cast<grapher::ActorFile **>(m_files.m_start);
+  unsigned int fileCount = static_cast<unsigned int>(
+    static_cast<grapher::ActorFile **>(m_files.m_finish) - filesStart);
+  for (unsigned int fileIdx = 0; fileIdx < fileCount; ++fileIdx)
   {
-    do
+    grapher::ActorFile *file = filesStart[fileIdx];
+    grapher::ActorBase **srcStart = static_cast<grapher::ActorBase **>(file->m_actors.m_start);
+    grapher::ActorBase **srcEnd = static_cast<grapher::ActorBase **>(file->m_actors.m_finish);
+    size_t actorCount = static_cast<size_t>(srcEnd - srcStart);
+
+    grapher::ActorBase **snapshot = nullptr;
+    if (actorCount != 0)
     {
-      (*(grapher::ActorBase **)(v2 + 20))->DBG_Print(a2);
-      v2 = sub_19048E0(v2);
+      snapshot = reinterpret_cast<grapher::ActorBase **>(
+        static_cast<uintptr_t>(gll_operator_new(actorCount * sizeof(grapher::ActorBase *), kGrapherConfigPath, 146)));
+      memcpy(snapshot, srcStart, actorCount * sizeof(grapher::ActorBase *));
+      for (size_t actorIdx = 0; actorIdx < actorCount; ++actorIdx)
+        snapshot[actorIdx]->DBG_Print(stream);
+      sub_4EB800(static_cast<int>(reinterpret_cast<uintptr_t>(snapshot)));
     }
-    while ( a1 + 20 != (uint32_t *)v2 );
+
+    filesStart = static_cast<grapher::ActorFile **>(m_files.m_start);
+    fileCount = static_cast<unsigned int>(
+      static_cast<grapher::ActorFile **>(m_files.m_finish) - filesStart);
   }
-  g4_std_compat::ostream_write(a2, "ACTORS:\n", 8);
-  v3 = a1[7];
-  result = (unsigned int)(a1[8] - v3) >> 2;
-  if ( result != 0 )
-  {
-    for ( i = 0; i < result; ++i )
-    {
-      v5 = 0;
-      v16 = 0;
-      v6 = *(uint32_t *)(v3 + 4 * i);
-      v13 = *(char **)(v6 + 24);
-      v7 = *(char **)(v6 + 28);
-      v8 = (v7 - v13) >> 2;
-      if ( v8 != 0 )
-      {
-        v5 = gll_operator_new(4 * v8, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
-        v7 = *(char **)(v6 + 28);
-        v16 = v5;
-        v13 = *(char **)(v6 + 24);
-      }
-      if ( v7 != v13 )
-      {
-        v9 = v13;
-        v10 = (uint32_t *)v5;
-        do
-        {
-          if ( v10 != nullptr )
-            *v10 = *(uint32_t *)v9;
-          v9 += 4;
-          ++v10;
-        }
-        while ( v9 != v7 );
-        v14 = (int)(v5 + 4 * ((unsigned int)(v9 - (v13 + 4)) >> 2) + 4 - v16) >> 2;
-        if ( v14 != 0 )
-        {
-          for ( j = 0; j != v14; ++j )
-          {
-            v12 = *(grapher::ActorBase **)(v5 + 4 * j);
-            v12->DBG_Print(a2);
-          }
-        }
-      }
-      if ( v5 != 0 )
-        sub_4EB800(v5);
-      v3 = a1[7];
-      result = (a1[8] - v3) >> 2;
-    }
-  }
-  return result;
+  return fileCount;
 }
 
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::CancelAll  (binary VA: 0x13cb230)
-// Original: grapher::ActorManager::CancelAll(void)
-// ----------------------------------------------------------------------------
+// Binary VA: 0x13cb230
 grapher::ActorManager *grapher::ActorManager::CancelAll()
 {
-  grapher::ActorManager *self = this;
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  char *v11;
-  grapher::ActorManager *v12;
-  char *v13;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
+  m_pendingOps.m_finish = m_pendingOps.m_start;
+  if (m_updateList.m_parent != nullptr)
+    g4_std::Rb_tree_grapher_ContextualActor_8c72b1::M_erase(&m_updateList, m_updateList.m_parent);
+  InitEmptyRbTree(m_updateList);
 
-  *((uint32_t *)self + 17) = *((uint32_t *)self + 16);
-  v17 = *((uint32_t *)self + 12);
-  if ( v17 != 0 )
+  QueuedEventNode *evt = static_cast<QueuedEventNode *>(m_queuedEvents.m_next);
+  while (evt != reinterpret_cast<QueuedEventNode *>(&m_queuedEvents))
   {
-    while ( 1 )
-    {
-      v18 = *(uint32_t *)(v17 + 12);
-      if ( v18 != 0 )
-      {
-        while ( 1 )
-        {
-          v19 = *(uint32_t *)(v18 + 12);
-          if ( v19 != 0 )
-          {
-            while ( 1 )
-            {
-              v20 = *(uint32_t *)(v19 + 12);
-              if ( v20 != 0 )
-              {
-                while ( 1 )
-                {
-                  v21 = *(uint32_t *)(v20 + 12);
-                  if ( v21 != 0 )
-                  {
-                    while ( 1 )
-                    {
-                      v22 = *(uint32_t *)(v21 + 12);
-                      if ( v22 != 0 )
-                      {
-                        while ( 1 )
-                        {
-                          v16 = *(uint32_t *)(v22 + 12);
-                          if ( v16 != 0 )
-                          {
-                            while ( 1 )
-                            {
-                              v15 = *(uint32_t *)(v16 + 12);
-                              if ( v15 != 0 )
-                              {
-                                while ( 1 )
-                                {
-                                  v1 = *(uint32_t *)(v15 + 12);
-                                  if ( v1 != 0 )
-                                  {
-                                    while ( 1 )
-                                    {
-                                      g4_std::Rb_tree_grapher_ContextualActor_8c72b1::M_erase(
-                                        (char *)self + 40,
-                                        *(uint32_t *)(v1 + 12));
-                                      v2 = *(uint32_t *)(v1 + 8);
-                                      sub_4EB800(v1);
-                                      if ( v2 == 0 )
-                                        break;
-                                      v1 = v2;
-                                    }
-                                  }
-                                  v3 = *(uint32_t *)(v15 + 8);
-                                  sub_4EB800(v15);
-                                  if ( v3 == 0 )
-                                    break;
-                                  v15 = v3;
-                                }
-                              }
-                              v4 = *(uint32_t *)(v16 + 8);
-                              sub_4EB800(v16);
-                              if ( v4 == 0 )
-                                break;
-                              v16 = v4;
-                            }
-                          }
-                          v5 = *(uint32_t *)(v22 + 8);
-                          sub_4EB800(v22);
-                          if ( v5 == 0 )
-                            break;
-                          v22 = v5;
-                        }
-                      }
-                      v6 = *(uint32_t *)(v21 + 8);
-                      sub_4EB800(v21);
-                      if ( v6 == 0 )
-                        break;
-                      v21 = v6;
-                    }
-                  }
-                  v7 = *(uint32_t *)(v20 + 8);
-                  sub_4EB800(v20);
-                  if ( v7 == 0 )
-                    break;
-                  v20 = v7;
-                }
-              }
-              v8 = *(uint32_t *)(v19 + 8);
-              sub_4EB800(v19);
-              if ( v8 == 0 )
-                break;
-              v19 = v8;
-            }
-          }
-          v9 = *(uint32_t *)(v18 + 8);
-          sub_4EB800(v18);
-          if ( v9 == 0 )
-            break;
-          v18 = v9;
-        }
-      }
-      v10 = *(uint32_t *)(v17 + 8);
-      sub_4EB800(v17);
-      if ( v10 == 0 )
-        break;
-      v17 = v10;
-    }
+    QueuedEventNode *next = evt->next;
+    sub_4EB800(static_cast<int>(reinterpret_cast<uintptr_t>(evt)));
+    evt = next;
   }
-  v11 = (char *)self + 100;
-  *((uint32_t *)self + 13) = (uint32_t)(uintptr_t)((char *)self + 44);
-  *((uint32_t *)self + 14) = (uint32_t)(uintptr_t)((char *)self + 44);
-  v12 = *((grapher::ActorManager **)self + 25);
-  *((uint32_t *)self + 12) = 0;
-  *((uint32_t *)self + 15) = 0;
-  if ( v12 != (grapher::ActorManager *)((char *)self + 100) )
-  {
-    while ( 1 )
-    {
-      v13 = *(char **)v12;
-      sub_4EB800((int)(uintptr_t)(v12));
-      if ( v13 == v11 )
-        break;
-      v12 = (grapher::ActorManager *)v13;
-    }
-  }
-  *((uint32_t *)self + 25) = (uint32_t)(uintptr_t)(v11);
-  *((uint32_t *)self + 26) = (uint32_t)(uintptr_t)(v11);
-  return self;
+  m_queuedEvents.m_next = &m_queuedEvents;
+  m_queuedEvents.m_prev = &m_queuedEvents;
+  return this;
 }
 
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::FlushDataTables  (binary VA: 0x13cb440)
-// Original: grapher::ActorManager::FlushDataTables(void)
-// ----------------------------------------------------------------------------
+// Binary VA: 0x13cb440
 int grapher::ActorManager::FlushDataTables()
 {
-  grapher::ActorManager *self = this;
-  int v1;
-  int v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  uint32_t *v9;
-  uint32_t *v10;
-  uint32_t *v11;
-  int v12;
-  int v13;
-  uint32_t *v14;
-  uint32_t *v15;
-  uint32_t *v16;
-  uint32_t *v17;
-  uint32_t *v18;
-  uint32_t *v19;
-  uint32_t *v20;
-  uint32_t *v21;
-  int result;
-  uint32_t *v23;
-  uint32_t *v24;
-  uint32_t *v25;
-  uint32_t *v26;
-  uint32_t *v27;
-  uint32_t *v28;
-  uint32_t *v29;
-  uint32_t *v30;
-  uint32_t *v31;
-  uint32_t *v32;
-  uint32_t *v33;
-  uint32_t *v34;
-  uint32_t *v35;
-  uint32_t *v36;
-  uint32_t *v37;
-  uint32_t *v38;
+  UnloadAll();
 
-  this->UnloadAll();
-  v27 = *((uint32_t **)self + 21);
-  if ( v27 != nullptr )
-  {
-    while ( 1 )
-    {
-      v29 = (uint32_t *)v27[3];
-      if ( v29 != nullptr )
-      {
-        while ( 1 )
-        {
-          v31 = (uint32_t *)v29[3];
-          if ( v31 != nullptr )
-          {
-            while ( 1 )
-            {
-              v35 = (uint32_t *)v31[3];
-              if ( v35 != nullptr )
-              {
-                while ( 1 )
-                {
-                  v37 = (uint32_t *)v35[3];
-                  if ( v37 != nullptr )
-                  {
-                    while ( 1 )
-                    {
-                      v33 = (uint32_t *)v37[3];
-                      if ( v33 != nullptr )
-                      {
-                        while ( 1 )
-                        {
-                          v25 = (uint32_t *)v33[3];
-                          if ( v25 != nullptr )
-                          {
-                            while ( 1 )
-                            {
-                              v23 = (uint32_t *)v25[3];
-                              if ( v23 != nullptr )
-                              {
-                                while ( 1 )
-                                {
-                                  v1 = v23[3];
-                                  if ( v1 != 0 )
-                                  {
-                                    while ( 1 )
-                                    {
-                                      std::_Rb_tree<unsigned int,std::pair<unsigned int const,grapher::ManualEventActor>,std::_Select1st<std::pair<unsigned int const,grapher::ManualEventActor>>,std::less<unsigned int>,std::allocator<std::pair<unsigned int const,grapher::ManualEventActor>>>::_M_erase(
-                                        (int)(uintptr_t)(self) + 76,
-                                        *(void **)(v1 + 12));
-                                      v2 = *(uint32_t *)(v1 + 8);
-                                      operator delete((void *)v1);
-                                      if ( v2 == 0 )
-                                        break;
-                                      v1 = v2;
-                                    }
-                                  }
-                                  v3 = (uint32_t *)v23[2];
-                                  operator delete(v23);
-                                  if ( v3 == nullptr )
-                                    break;
-                                  v23 = v3;
-                                }
-                              }
-                              v4 = (uint32_t *)v25[2];
-                              operator delete(v25);
-                              if ( v4 == nullptr )
-                                break;
-                              v25 = v4;
-                            }
-                          }
-                          v5 = (uint32_t *)v33[2];
-                          operator delete(v33);
-                          if ( v5 == nullptr )
-                            break;
-                          v33 = v5;
-                        }
-                      }
-                      v6 = (uint32_t *)v37[2];
-                      operator delete(v37);
-                      if ( v6 == nullptr )
-                        break;
-                      v37 = v6;
-                    }
-                  }
-                  v7 = (uint32_t *)v35[2];
-                  operator delete(v35);
-                  if ( v7 == nullptr )
-                    break;
-                  v35 = v7;
-                }
-              }
-              v8 = (uint32_t *)v31[2];
-              operator delete(v31);
-              if ( v8 == nullptr )
-                break;
-              v31 = v8;
-            }
-          }
-          v9 = (uint32_t *)v29[2];
-          operator delete(v29);
-          if ( v9 == nullptr )
-            break;
-          v29 = v9;
-        }
-      }
-      v10 = (uint32_t *)v27[2];
-      operator delete(v27);
-      if ( v10 == nullptr )
-        break;
-      v27 = v10;
-    }
-  }
-  *((uint32_t *)self + 22) = (uint32_t)(uintptr_t)((char *)self + 80);
-  *((uint32_t *)self + 23) = (uint32_t)(uintptr_t)((char *)self + 80);
-  v11 = *((uint32_t **)self + 12);
-  *((uint32_t *)self + 21) = 0;
-  *((uint32_t *)self + 24) = 0;
-  v26 = v11;
-  if ( v11 != nullptr )
-  {
-    while ( 1 )
-    {
-      v28 = (uint32_t *)v26[3];
-      if ( v28 != nullptr )
-      {
-        while ( 1 )
-        {
-          v30 = (uint32_t *)v28[3];
-          if ( v30 != nullptr )
-          {
-            while ( 1 )
-            {
-              v32 = (uint32_t *)v30[3];
-              if ( v32 != nullptr )
-              {
-                while ( 1 )
-                {
-                  v34 = (uint32_t *)v32[3];
-                  if ( v34 != nullptr )
-                  {
-                    while ( 1 )
-                    {
-                      v36 = (uint32_t *)v34[3];
-                      if ( v36 != nullptr )
-                      {
-                        while ( 1 )
-                        {
-                          v38 = (uint32_t *)v36[3];
-                          if ( v38 != nullptr )
-                          {
-                            while ( 1 )
-                            {
-                              v24 = (uint32_t *)v38[3];
-                              if ( v24 != nullptr )
-                              {
-                                while ( 1 )
-                                {
-                                  v12 = v24[3];
-                                  if ( v12 != 0 )
-                                  {
-                                    while ( 1 )
-                                    {
-                                      g4_std::Rb_tree_grapher_ContextualActor_8c72b1::M_erase(
-                                        (char *)self + 40,
-                                        *(uint32_t *)(v12 + 12));
-                                      v13 = *(uint32_t *)(v12 + 8);
-                                      sub_4EB800(v12);
-                                      if ( v13 == 0 )
-                                        break;
-                                      v12 = v13;
-                                    }
-                                  }
-                                  v14 = (uint32_t *)v24[2];
-                                  sub_4EB800((int)(uintptr_t)(v24));
-                                  if ( v14 == nullptr )
-                                    break;
-                                  v24 = v14;
-                                }
-                              }
-                              v15 = (uint32_t *)v38[2];
-                              sub_4EB800((int)(uintptr_t)(v38));
-                              if ( v15 == nullptr )
-                                break;
-                              v38 = v15;
-                            }
-                          }
-                          v16 = (uint32_t *)v36[2];
-                          sub_4EB800((int)(uintptr_t)(v36));
-                          if ( v16 == nullptr )
-                            break;
-                          v36 = v16;
-                        }
-                      }
-                      v17 = (uint32_t *)v34[2];
-                      sub_4EB800((int)(uintptr_t)(v34));
-                      if ( v17 == nullptr )
-                        break;
-                      v34 = v17;
-                    }
-                  }
-                  v18 = (uint32_t *)v32[2];
-                  sub_4EB800((int)(uintptr_t)(v32));
-                  if ( v18 == nullptr )
-                    break;
-                  v32 = v18;
-                }
-              }
-              v19 = (uint32_t *)v30[2];
-              sub_4EB800((int)(uintptr_t)(v30));
-              if ( v19 == nullptr )
-                break;
-              v30 = v19;
-            }
-          }
-          v20 = (uint32_t *)v28[2];
-          sub_4EB800((int)(uintptr_t)(v28));
-          if ( v20 == nullptr )
-            break;
-          v28 = v20;
-        }
-      }
-      v21 = (uint32_t *)v26[2];
-      sub_4EB800((int)(uintptr_t)(v26));
-      if ( v21 == nullptr )
-        break;
-      v26 = v21;
-    }
-  }
-  *((uint32_t *)self + 13) = (uint32_t)(uintptr_t)((char *)self + 44);
-  *((uint32_t *)self + 14) = (uint32_t)(uintptr_t)((char *)self + 44);
-  result = *((uint32_t *)self + 16);
-  *((uint32_t *)self + 12) = 0;
-  *((uint32_t *)self + 15) = 0;
-  *((uint32_t *)self + 17) = result;
-  return result;
+  if (m_manualEvents.m_parent != nullptr)
+    g4_std::Rb_tree_unsigned_int_pair_unsign_a40f74::M_erase(
+      static_cast<int>(reinterpret_cast<uintptr_t>(&m_manualEvents)),
+      m_manualEvents.m_parent);
+  InitEmptyRbTree(m_manualEvents);
+
+  if (m_updateList.m_parent != nullptr)
+    g4_std::Rb_tree_grapher_ContextualActor_8c72b1::M_erase(&m_updateList, m_updateList.m_parent);
+  InitEmptyRbTree(m_updateList);
+
+  m_pendingOps.m_finish = m_pendingOps.m_start;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(m_pendingOps.m_start));
 }
 
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::ClearAll  (binary VA: 0x13cb7f0)
-// Original: grapher::ActorManager::ClearAll(void)
-// ----------------------------------------------------------------------------
+// Binary VA: 0x13cb7f0
 int grapher::ActorManager::ClearAll()
 {
-  grapher::ActorManager *self = this;
-  int result;
-
-  this->FlushDataTables();
-  result = *((uint32_t *)self + 31);
-  if ( result != 0 )
-    return (*(int (**)(uint32_t))(*(uint32_t *)result + 4))(*((uint32_t *)self + 31));
-  return result;
+  FlushDataTables();
+  if (m_debugController != nullptr)
+    return G4_VCALL<int>(m_debugController, 4); // deleting dtor D0
+  return 0;
 }
 
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::Terminate  (binary VA: 0x13cb830)
-// Original: grapher::ActorManager::Terminate(void)
-// ----------------------------------------------------------------------------
+// Binary VA: 0x13cb830
 void grapher::ActorManager::Terminate()
 {
-  this->CancelAll();
+  CancelAll();
   grapher::ActorManager::GetInstance()->ClearAll();
-  if ( byte_20D6700 == 0 && _cxa_guard_acquire((__guard *)&byte_20D6700) != 0 )
-  {
-    new (&unk_20D6720) grapher::ActorContext("default");
-    _cxa_guard_release((__guard *)&byte_20D6700);
-    __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D6720, &unk_20D1280);
-  }
-  reinterpret_cast<grapher::ActorContext *>(&unk_20D6720)->Reset();
+  GetDefaultActorContext(true)->Reset();
 }
 
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::Reload  (binary VA: 0x13cb930)
-// Original: grapher::ActorManager::Reload(void)
-// ----------------------------------------------------------------------------
+// Binary VA: 0x13cb930
 int grapher::ActorManager::Reload()
 {
-  grapher::ActorFile ***self = reinterpret_cast<grapher::ActorFile ***>(this);
-  int result;
-  grapher::ActorFile **i;
-  grapher::ActorFile *v3;
-
-  this->Terminate();
-  this->UnloadAll();
-  result = this->Init();
-  for ( i = *(self + 7); i != *(self + 8); result = v3->Load(true) )
-    v3 = *i++;
-  return result;
+  Terminate();
+  UnloadAll();
+  int lastResult = Init();
+  grapher::ActorFile **cur = static_cast<grapher::ActorFile **>(m_files.m_start);
+  grapher::ActorFile **end = static_cast<grapher::ActorFile **>(m_files.m_finish);
+  for (; cur != end; ++cur)
+    lastResult = (*cur)->Load(true);
+  return lastResult;
 }
 
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::~ActorManager  (binary VA: 0x13cb990)
-// Original: grapher::ActorManager::~ActorManager()
-// ----------------------------------------------------------------------------
+// Binary VA: 0x13cb990 (D1) / 0x13cbe00 (D0)
 grapher::ActorManager::~ActorManager()
 {
-  grapher::ActorManager *self = this;
-  int v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  grapher::ActorManager *v5;
-  grapher::ActorManager *v6;
-  int v7;
-  int v8;
-  uint32_t *v9;
-  uint32_t *v10;
-  uint32_t *v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  uint32_t *v14;
-  uint32_t *v15;
-  uint32_t *v16;
-  int v17;
-  int v18;
-  uint32_t *v19;
-  uint32_t *v20;
-  uint32_t *v21;
-  uint32_t *v22;
-  uint32_t *v23;
-  uint32_t *v24;
-  uint32_t *v25;
-  uint32_t *v26;
-  uint32_t *v27;
-  uint32_t *v28;
-  uint32_t *v29;
-  uint32_t *v30;
-  uint32_t *v31;
-  uint32_t *v32;
-  uint32_t *v33;
-  uint32_t *v34;
-  uint32_t *v35;
-  uint32_t *v36;
-  uint32_t *v37;
-  uint32_t *v38;
-  uint32_t *v39;
-  uint32_t *v40;
-  uint32_t *v41;
-  uint32_t *v42;
+  ClearAll();
 
-  this->ClearAll();
-  v1 = *((uint32_t *)self + 35);
-  if ( (uint32_t *)(v1 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v1 - 4), 0xFFFFFFFF) <= 0 )
+  DestroyCowStringData(m_templatePath.data);
+
+  char **strStart = static_cast<char **>(m_vec70.m_start);
+  char **strEnd = static_cast<char **>(m_vec70.m_finish);
+  for (char **it = strStart; it != strEnd; ++it)
+    DestroyCowStringData(*it);
+  if (strStart != nullptr)
+    opDelete(strStart);
+
+  QueuedEventNode *evt = static_cast<QueuedEventNode *>(m_queuedEvents.m_next);
+  while (evt != reinterpret_cast<QueuedEventNode *>(&m_queuedEvents))
   {
-    g4_std::string::Rep::M_destroy((void *)(v1 - 12));
+    QueuedEventNode *next = evt->next;
+    sub_4EB800(static_cast<int>(reinterpret_cast<uintptr_t>(evt)));
+    evt = next;
   }
-  v2 = *((uint32_t **)self + 29);
-  v3 = *((uint32_t **)self + 28);
-  if ( v2 != v3 )
-  {
-    do
-    {
-      v4 = (uint32_t *)(*v3 - 12);
-      if ( v4 != dword_213B808 && __sync_fetch_and_add((volatile int32_t *)(*v3 - 4), 0xFFFFFFFF) <= 0 )
-        g4_std::string::Rep::M_destroy(v4);
-      ++v3;
-    }
-    while ( v2 != v3 );
-    v3 = *((uint32_t **)self + 28);
-  }
-  if ( v3 != nullptr )
-    opDelete(v3);
-  v5 = *((grapher::ActorManager **)self + 25);
-  if ( v5 != (grapher::ActorManager *)((char *)self + 100) )
-  {
-    while ( 1 )
-    {
-      v6 = *(grapher::ActorManager **)v5;
-      sub_4EB800((int)(uintptr_t)(v5));
-      if ( v6 == (grapher::ActorManager *)((char *)self + 100) )
-        break;
-      v5 = v6;
-    }
-  }
-  v31 = *((uint32_t **)self + 21);
-  if ( v31 != nullptr )
-  {
-    while ( 1 )
-    {
-      v33 = (uint32_t *)v31[3];
-      if ( v33 != nullptr )
-      {
-        while ( 1 )
-        {
-          v35 = (uint32_t *)v33[3];
-          if ( v35 != nullptr )
-          {
-            while ( 1 )
-            {
-              v37 = (uint32_t *)v35[3];
-              if ( v37 != nullptr )
-              {
-                while ( 1 )
-                {
-                  v39 = (uint32_t *)v37[3];
-                  if ( v39 != nullptr )
-                  {
-                    while ( 1 )
-                    {
-                      v41 = (uint32_t *)v39[3];
-                      if ( v41 != nullptr )
-                      {
-                        while ( 1 )
-                        {
-                          v29 = (uint32_t *)v41[3];
-                          if ( v29 != nullptr )
-                          {
-                            while ( 1 )
-                            {
-                              v27 = (uint32_t *)v29[3];
-                              if ( v27 != nullptr )
-                              {
-                                while ( 1 )
-                                {
-                                  v7 = v27[3];
-                                  if ( v7 != 0 )
-                                  {
-                                    while ( 1 )
-                                    {
-                                      g4_std::Rb_tree_unsigned_int_pair_unsign_a40f74::M_erase(
-                                        (int)(uintptr_t)(self) + 76,
-                                        *(void **)(v7 + 12));
-                                      v8 = *(uint32_t *)(v7 + 8);
-                                      opDelete((void *)v7);
-                                      if ( v8 == 0 )
-                                        break;
-                                      v7 = v8;
-                                    }
-                                  }
-                                  v9 = (uint32_t *)v27[2];
-                                  opDelete(v27);
-                                  if ( v9 == nullptr )
-                                    break;
-                                  v27 = v9;
-                                }
-                              }
-                              v10 = (uint32_t *)v29[2];
-                              opDelete(v29);
-                              if ( v10 == nullptr )
-                                break;
-                              v29 = v10;
-                            }
-                          }
-                          v11 = (uint32_t *)v41[2];
-                          opDelete(v41);
-                          if ( v11 == nullptr )
-                            break;
-                          v41 = v11;
-                        }
-                      }
-                      v12 = (uint32_t *)v39[2];
-                      opDelete(v39);
-                      if ( v12 == nullptr )
-                        break;
-                      v39 = v12;
-                    }
-                  }
-                  v13 = (uint32_t *)v37[2];
-                  opDelete(v37);
-                  if ( v13 == nullptr )
-                    break;
-                  v37 = v13;
-                }
-              }
-              v14 = (uint32_t *)v35[2];
-              opDelete(v35);
-              if ( v14 == nullptr )
-                break;
-              v35 = v14;
-            }
-          }
-          v15 = (uint32_t *)v33[2];
-          opDelete(v33);
-          if ( v15 == nullptr )
-            break;
-          v33 = v15;
-        }
-      }
-      v16 = (uint32_t *)v31[2];
-      opDelete(v31);
-      if ( v16 == nullptr )
-        break;
-      v31 = v16;
-    }
-  }
-  if ( *((uint32_t *)self + 16) != 0 )
-    sub_4EB800(*((uint32_t *)self + 16));
-  v30 = *((uint32_t **)self + 12);
-  if ( v30 != nullptr )
-  {
-    while ( 1 )
-    {
-      v34 = (uint32_t *)v30[3];
-      if ( v34 != nullptr )
-      {
-        while ( 1 )
-        {
-          v38 = (uint32_t *)v34[3];
-          if ( v38 != nullptr )
-          {
-            while ( 1 )
-            {
-              v32 = (uint32_t *)v38[3];
-              if ( v32 != nullptr )
-              {
-                while ( 1 )
-                {
-                  v40 = (uint32_t *)v32[3];
-                  if ( v40 != nullptr )
-                  {
-                    while ( 1 )
-                    {
-                      v36 = (uint32_t *)v40[3];
-                      if ( v36 != nullptr )
-                      {
-                        while ( 1 )
-                        {
-                          v42 = (uint32_t *)v36[3];
-                          if ( v42 != nullptr )
-                          {
-                            while ( 1 )
-                            {
-                              v28 = (uint32_t *)v42[3];
-                              if ( v28 != nullptr )
-                              {
-                                while ( 1 )
-                                {
-                                  v17 = v28[3];
-                                  if ( v17 != 0 )
-                                  {
-                                    while ( 1 )
-                                    {
-                                      g4_std::Rb_tree_grapher_ContextualActor_8c72b1::M_erase(
-                                        (char *)self + 40,
-                                        *(uint32_t *)(v17 + 12));
-                                      v18 = *(uint32_t *)(v17 + 8);
-                                      sub_4EB800(v17);
-                                      if ( v18 == 0 )
-                                        break;
-                                      v17 = v18;
-                                    }
-                                  }
-                                  v19 = (uint32_t *)v28[2];
-                                  sub_4EB800((int)(uintptr_t)(v28));
-                                  if ( v19 == nullptr )
-                                    break;
-                                  v28 = v19;
-                                }
-                              }
-                              v20 = (uint32_t *)v42[2];
-                              sub_4EB800((int)(uintptr_t)(v42));
-                              if ( v20 == nullptr )
-                                break;
-                              v42 = v20;
-                            }
-                          }
-                          v21 = (uint32_t *)v36[2];
-                          sub_4EB800((int)(uintptr_t)(v36));
-                          if ( v21 == nullptr )
-                            break;
-                          v36 = v21;
-                        }
-                      }
-                      v22 = (uint32_t *)v40[2];
-                      sub_4EB800((int)(uintptr_t)(v40));
-                      if ( v22 == nullptr )
-                        break;
-                      v40 = v22;
-                    }
-                  }
-                  v23 = (uint32_t *)v32[2];
-                  sub_4EB800((int)(uintptr_t)(v32));
-                  if ( v23 == nullptr )
-                    break;
-                  v32 = v23;
-                }
-              }
-              v24 = (uint32_t *)v38[2];
-              sub_4EB800((int)(uintptr_t)(v38));
-              if ( v24 == nullptr )
-                break;
-              v38 = v24;
-            }
-          }
-          v25 = (uint32_t *)v34[2];
-          sub_4EB800((int)(uintptr_t)(v34));
-          if ( v25 == nullptr )
-            break;
-          v34 = v25;
-        }
-      }
-      v26 = (uint32_t *)v30[2];
-      sub_4EB800((int)(uintptr_t)(v30));
-      if ( v26 == nullptr )
-        break;
-      v30 = v26;
-    }
-  }
-  if ( *((uint32_t *)self + 7) != 0 )
-    sub_4EB800(*((uint32_t *)self + 7));
-  g4_std::Rb_tree_string_pair_string_const_ec3052::M_erase(
-    (char *)self + 4,
-    *((uint32_t *)self + 3));
+
+  if (m_manualEvents.m_parent != nullptr)
+    g4_std::Rb_tree_unsigned_int_pair_unsign_a40f74::M_erase(
+      static_cast<int>(reinterpret_cast<uintptr_t>(&m_manualEvents)),
+      m_manualEvents.m_parent);
+
+  if (m_pendingOps.m_start != nullptr)
+    sub_4EB800(static_cast<int>(reinterpret_cast<uintptr_t>(m_pendingOps.m_start)));
+
+  if (m_updateList.m_parent != nullptr)
+    g4_std::Rb_tree_grapher_ContextualActor_8c72b1::M_erase(&m_updateList, m_updateList.m_parent);
+
+  if (m_files.m_start != nullptr)
+    sub_4EB800(static_cast<int>(reinterpret_cast<uintptr_t>(m_files.m_start)));
+
+  g4_std::Rb_tree_string_pair_string_const_ec3052::M_erase(&m_actorFactories, m_actorFactories.m_parent);
 }
 
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::GetInstance  (binary VA: 0x13cc540)
-// Original: grapher::ActorManager::GetInstance()
-// ----------------------------------------------------------------------------
+// Binary VA: 0x13cc540
 grapher::ActorManager *grapher::ActorManager::GetInstance()
 {
-  if ( byte_20D5B50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
+  if (byte_20D5B50 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5B50)) != 0)
   {
     new (&unk_20D5B60) grapher::ActorManager();
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
+    _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5B50));
     __cxa_atexit(
       +[](void *p) { reinterpret_cast<grapher::ActorManager *>(p)->~ActorManager(); },
       &unk_20D5B60,
@@ -4655,4 +1603,3 @@ grapher::ActorManager *grapher::ActorManager::GetInstance()
   }
   return reinterpret_cast<grapher::ActorManager *>(&unk_20D5B60);
 }
-

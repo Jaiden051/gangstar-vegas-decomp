@@ -170,7 +170,7 @@ public:
     ~ActorVariable();                                                         // 0x13cd540
     ActorVariable &operator=(const ActorVariable &other);                     // 0x13cd1f0
 
-    int SetNewFileId();                                                       // 0x13cd1b0
+    static int SetNewFileId(int fileId);                                      // 0x13cd1b0
     int UpdateDisplay();                                                      // 0x13cd690
     int *ConvertType(VARIABLE_TYPE type);                                     // 0x13cd6b0
     int ConvertType(const void *typeName);                                    // 0x13cdf10
@@ -233,11 +233,11 @@ public:
     int _GetAValue(ActorVariable *var);                           // 0x13bff10
     void _ResetAValue(ActorVariable *var);                        // 0x13bffa0
     ActorVariable *_SetAValue(ActorVariable *var, ActorVariable *val); // 0x13c0050
-    int RegisterAVar();                                           // 0x13c01e0
-    int LoadAVar(ActorVariable *var);                             // 0x13c0530
-    int SaveAVar(ActorVariable *var);                             // 0x13c0580
-    void DelAValue(ActorVariable *var);                           // 0x13c06c0
-    void UnRegisterAVar();                                        // 0x13c07d0
+    static int RegisterAVar(ActorVariable *var);                  // 0x13c0460
+    int LoadAVar(ActorVariable *var);                             // 0x13c0560
+    int SaveAVar(ActorVariable *var);                             // 0x13c06e0
+    void DelAValue(ActorVariable *var);                           // 0x13c07d0
+    static void UnRegisterAVar(ActorVariable *var);               // 0x13c0830
     void _DelCValue(void *key);                                   // 0x13c09d0
     void Reset();                                                 // 0x13c0ae0
     void _Release();                                              // 0x13c0c60
@@ -318,7 +318,7 @@ public:
     ~ActorProperty();                                                                     // 0x13ccc80
     ActorProperty &operator=(const ActorProperty &other);                                 // 0x13cc850
 
-    uint8_t *Set(bool showPin, bool canShowPin, const void *comment, PropertyHint hint);  // 0x13ccb20
+    uint8_t *Set(bool canShowPin, bool showPin, const void *comment, PropertyHint hint);  // 0x13ccb20
     void DeleteDefaultVariable();                                                         // 0x13ccc10
     char *AddVariable(ActorVariable *var);                                                // 0x13ccd50
     int Serialize(int stream);                                                            // 0x13cce60
@@ -374,8 +374,8 @@ public:
     bool        m_isLoaded;   // +0x2c
     DebugInfos *m_debugInfos; // +0x30
 
-    ActorBase &operator=(const ActorBase &other);                                // 0x13b9d70
-    int SetNewFileId();                                                          // 0x13b50a0
+    ActorBase &operator=(const ActorBase &other);                                // 0x13b9eb0
+    static int SetNewFileId(int fileId);                                         // 0x13b50a0
     ActorProperty **Release();                                                   // 0x13b54f0
     int SetPinInLogType(int logType);                                            // 0x13b5550
     int SetPinOutLogType(int logType);                                           // 0x13b5570
@@ -402,7 +402,7 @@ public:
     int HasBreakpoint();                                                         // 0x13b8250
     int HasBreakpoint(int pinId);                                                // 0x13b82c0
     int HasBreakpoint(const void *pinName);                                      // 0x13ba1f0
-    int SwapBreakpoint(int pinId);                                               // 0x13ba240
+    int SwapBreakpoint(const void *pinName);                                     // 0x13ba240
     void InitProperties();                                                       // 0x13b8340
     static void UpdateDisplay();                                                 // 0x13b8480
     int SetGraphName(const void *graphName);                                     // 0x13b8490
@@ -627,7 +627,7 @@ public:
     void UnloadActor(ActorBase *actor);                                                        // 0x13c9a40
     int ValidateWithTemplate(int *templatePath);                                               // 0x13c9b70
     int Init();                                                                                // 0x13ca650
-    ActorBase *NewActor(void **typeName, uint32_t uniqueId, int xmlNode);                      // 0x13ca6e0
+    ActorBase *NewActor(void **typeName, int xmlNode, uint32_t uniqueId);                      // 0x13ca720
     ActorFile *Unload(const char *filePath, ActorContext *ctx);                                // 0x13ca840
     int LoadActorsFromFilesList(char ***filesList, bool binaryMode, const char *rootDir);      // 0x13ca900
     int LoadActorFiles(std::vector<GLFUtils::FileListEntry> *files, bool binaryMode, bool recursive, bool autoReload); // 0x13cac00

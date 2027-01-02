@@ -1,6 +1,69 @@
 #include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Grapher/GrapherHelpers.h"
 #include "grapher_ActorSetterInt.h"
+
+namespace {
+
+constexpr const char *kActorSetterSourcePath = "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorSetter.cpp";
+constexpr const char *kAnyHeaderPath = "../../../../../lib/grapher/inc/grapher/Core/Any.h";
+
+struct ScopedCowString {
+    G4CowStringSlot slot;
+    explicit ScopedCowString(const char *str) {
+        g4_std::string::construct_from_cstr(&slot, const_cast<char *>(str));
+    }
+    ~ScopedCowString() {
+        g4_std::string::Destroy(&slot);
+    }
+    const void *ptr() const { return &slot; }
+};
+
+grapher::ActorContext *GetDefaultActorContext() {
+    if (byte_20D6700 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D6700)) != 0) {
+        new (&unk_20D6720) grapher::ActorContext("default");
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D6700));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(grapher::ActorContext::Destroy), &unk_20D6720, &unk_20D1280);
+    }
+    return reinterpret_cast<grapher::ActorContext *>(&unk_20D6720);
+}
+
+int GetIntInput(grapher::ActorBase *actor, int propIndex, grapher::ActorContext *ctx) {
+    grapher::ActorVariable *var = actor->GetVariable(propIndex);
+    return static_cast<int>(reinterpret_cast<intptr_t>(sub_837200(
+        static_cast<int>(reinterpret_cast<uintptr_t>(actor)),
+        reinterpret_cast<grapher::ActorVariable::Self *>(var),
+        reinterpret_cast<grapher::ActorContext::Self *>(ctx),
+        0, 0, 0, 0, 0, 0, 0, 0, nullptr)));
+}
+
+void WriteIntProperty(grapher::ActorBase *actor, int propIndex, int value, grapher::ActorContext *ctx) {
+    grapher::ActorContext *targetContext = ctx ? ctx : GetDefaultActorContext();
+    G4VectorRaw vars = { nullptr, nullptr, nullptr };
+    actor->GetVariables(propIndex, &vars);
+    auto **begin = static_cast<grapher::ActorVariable **>(vars.m_start);
+    auto **end = static_cast<grapher::ActorVariable **>(vars.m_finish);
+    for (auto **it = begin; it != end; ++it) {
+        grapher::ActorVariable *var = *it;
+        if (var == nullptr)
+            continue;
+        {
+            grapher::Any temp;
+            auto *holder = new (reinterpret_cast<void *>(static_cast<uintptr_t>(gll_operator_new(sizeof(grapher::HolderT<int>), kAnyHeaderPath, 102))))
+                grapher::HolderT<int>();
+            holder->From(value);
+            temp.m_holder = holder;
+            if (var->m_debugInfos != nullptr)
+                var->m_debugInfos->m_dirty = false;
+            var->m_value = temp;
+        }
+        targetContext->SaveAVar(var);
+    }
+    if (vars.m_start != nullptr)
+        opDelete(vars.m_start);
+}
+
+} // namespace
 
 // ----------------------------------------------------------------------------
 // Function: grapher::ActorSetterInt::Init
@@ -8,100 +71,37 @@
 // ----------------------------------------------------------------------------
 void grapher::ActorSetterInt::Init()
 {
-  void *v1;
-  void *v2;
-  void *v3;
-  void *v4;
-  void *v5;
-  void *v6;
-  void *v7;
-  void *v8;
-  void *v10;
-  union { void *v11; void *v12; };
-  int v13;
-  alignas(16) int v14;
-  int v15;
-  alignas(16) int v16[4];
-  alignas(16) int v17[4];
-  alignas(16) int v18[4];
-  alignas(16) int v19[3];
-  int v20;
-  alignas(16) int v21;
-  int v22;
-  alignas(8) int v23;
-  int v24[4];
+    this->SetArraySize(2, 2);
+    this->SetDisplayName(ScopedCowString("Set Int").ptr());
+    this->AddPin(0, ScopedCowString("In").ptr(), true, -1);
+    this->AddPin(1, ScopedCowString("Out").ptr(), false, -1);
 
-  this->SetArraySize(2, 2);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v20), "Set Int", (int)(uintptr_t)(&v13));
-  this->SetDisplayName(&v20);
-  v1 = (void *)(v20 - 12);
-  if ( (uint32_t *)(v20 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v20 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v1);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v21), "In", (int)(uintptr_t)(&v13) + 1);
-  this->AddPin(0, &v21, true, -1);
-  v2 = (void *)(v21 - 12);
-  if ( (uint32_t *)(v21 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v21 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v2);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), "Out", (int)(uintptr_t)(&v14));
-  this->AddPin(1, &v22, false, -1);
-  v3 = (void *)(v22 - 12);
-  if ( (uint32_t *)(v22 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v22 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v3);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v17), (char *)&unk_1B15112, (int)(uintptr_t)(&v14) + 3);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v16), "Value", (int)(uintptr_t)(&v14) + 1);
-  v11 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorSetter.cpp", 34);
-  new (v11) grapher::ActorVariable(v16, grapher::ActorVariable::VAR_INT, 0);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), "Value", (int)(uintptr_t)(&v14) + 2);
-  this->AddProperty(0, &v23, reinterpret_cast<grapher::ActorVariable *>(v11), true, true, v17, 1);
-  v4 = (void *)(v23 - 12);
-  if ( (uint32_t *)(v23 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v23 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v4);
-  }
-  v5 = (void *)(v16[0] - 12);
-  if ( (uint32_t *)(v16[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v16[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v5);
-  }
-  v6 = (void *)(v17[0] - 12);
-  if ( (uint32_t *)(v17[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v17[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v6);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v19), "Variable to set", (int)(uintptr_t)(&v15) + 2);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v18), "Target", (int)(uintptr_t)(&v15));
-  v12 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorSetter.cpp", 35);
-  new (v12) grapher::ActorVariable(v18, grapher::ActorVariable::VAR_INT, 0);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v24), "Target", (int)(uintptr_t)(&v15) + 1);
-  this->AddProperty(1, v24, reinterpret_cast<grapher::ActorVariable *>(v12), true, true, v19, 2);
-  v7 = (void *)(v24[0] - 12);
-  if ( (uint32_t *)(v24[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v24[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v7);
-  }
-  v8 = (void *)(v18[0] - 12);
-  if ( (uint32_t *)(v18[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v18[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v8);
-  }
-  v10 = (void *)(v19[0] - 12);
-  if ( (uint32_t *)(v19[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v19[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v10);
-  }
+    {
+        ScopedCowString comment("");
+        ScopedCowString varName("Value");
+        auto *defaultVar = new (reinterpret_cast<void *>(static_cast<uintptr_t>(gll_operator_new(sizeof(grapher::ActorVariable), kActorSetterSourcePath, 34))))
+            grapher::ActorVariable(varName.ptr(), grapher::ActorVariable::VAR_INT, 0);
+        this->AddProperty(0, ScopedCowString("Value").ptr(), defaultVar, true, true, comment.ptr(), PropertyHint_Read);
+    }
+    {
+        ScopedCowString comment("Variable to set");
+        ScopedCowString varName("Target");
+        auto *defaultVar = new (reinterpret_cast<void *>(static_cast<uintptr_t>(gll_operator_new(sizeof(grapher::ActorVariable), kActorSetterSourcePath, 35))))
+            grapher::ActorVariable(varName.ptr(), grapher::ActorVariable::VAR_INT, 0);
+        this->AddProperty(1, ScopedCowString("Target").ptr(), defaultVar, true, true, comment.ptr(), PropertyHint_Write);
+    }
+}
+
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorSetterInt::Event
+// Binary VA: 0x13b16a0
+// ----------------------------------------------------------------------------
+void grapher::ActorSetterInt::Event(int pinIndex, grapher::ActorContext *ctx)
+{
+    if (pinIndex != 0)
+        return;
+
+    const int value = GetIntInput(this, 0, ctx);
+    WriteIntProperty(this, 1, value, ctx);
+    this->FireEvent(1, ctx);
 }

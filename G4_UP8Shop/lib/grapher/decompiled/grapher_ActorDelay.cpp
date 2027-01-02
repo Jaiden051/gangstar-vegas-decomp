@@ -1,6 +1,180 @@
 #include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Grapher/GrapherHelpers.h"
 #include "grapher_ActorDelay.h"
+
+namespace {
+
+constexpr const char *kActorDelaySourcePath = "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorDelay.cpp";
+constexpr const char *kActorContextHeaderPath = "../../../../../lib/grapher/inc/grapher/Core/ActorContext.h";
+constexpr const char *kAnyHeaderPath = "../../../../../lib/grapher/inc/grapher/Core/Any.h";
+
+struct ScopedCowString {
+    G4CowStringSlot slot;
+    explicit ScopedCowString(const char *str) {
+        g4_std::string::construct_from_cstr(&slot, const_cast<char *>(str));
+    }
+    ~ScopedCowString() {
+        g4_std::string::Destroy(&slot);
+    }
+    const void *ptr() const { return &slot; }
+};
+
+struct CustomVarNode {
+    uint32_t m_color;
+    CustomVarNode *m_parent;
+    CustomVarNode *m_left;
+    CustomVarNode *m_right;
+    uintptr_t m_key;
+    grapher::ActorContext::ICVar *m_value;
+};
+
+void DestroyDefaultActorContext(void *ctx) {
+    reinterpret_cast<grapher::ActorContext *>(ctx)->~ActorContext();
+}
+
+grapher::ActorContext *GetDefaultActorContext() {
+    if (byte_20D6700 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D6700)) != 0) {
+        new (&unk_20D6720) grapher::ActorContext("default");
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D6700));
+        __cxa_atexit(&DestroyDefaultActorContext, &unk_20D6720, &unk_20D1280);
+    }
+    return reinterpret_cast<grapher::ActorContext *>(&unk_20D6720);
+}
+
+CustomVarNode *LowerBoundCustomVar(grapher::ActorContext *ctx, uintptr_t key, CustomVarNode **outHeader) {
+    auto *header = reinterpret_cast<CustomVarNode *>(&ctx->m_customVars.m_headerColor);
+    *outHeader = header;
+    auto *node = static_cast<CustomVarNode *>(ctx->m_customVars.m_parent);
+    CustomVarNode *best = header;
+    while (node != nullptr) {
+        if (key <= node->m_key) {
+            best = node;
+            node = node->m_left;
+        } else {
+            node = node->m_right;
+        }
+    }
+    return best;
+}
+
+CustomVarNode *FindOrInsertCustomVarNode(grapher::ActorContext *ctx, uintptr_t key) {
+    CustomVarNode *header = nullptr;
+    CustomVarNode *node = LowerBoundCustomVar(ctx, key, &header);
+    if (node == header || key < node->m_key) {
+        int iterOut[3];
+        unsigned int keyValuePair[2] = { static_cast<unsigned int>(key), 0u };
+        grapher::ActorDelay_InsertCustomVarNode(
+            iterOut,
+            reinterpret_cast<uint32_t *>(&ctx->m_customVars),
+            reinterpret_cast<uint32_t *>(node),
+            keyValuePair);
+        node = reinterpret_cast<CustomVarNode *>(static_cast<uintptr_t>(iterOut[0]));
+    }
+    return node;
+}
+
+template <typename T>
+void RegisterDefaultCustomVar(T *fieldPtr, T initialValue) {
+    grapher::ActorContext *defaultCtx = GetDefaultActorContext();
+    const uintptr_t key = reinterpret_cast<uintptr_t>(fieldPtr);
+
+    CustomVarNode *header = nullptr;
+    CustomVarNode *existing = LowerBoundCustomVar(defaultCtx, key, &header);
+    auto *entry = new (reinterpret_cast<void *>(static_cast<uintptr_t>(gll_operator_new(sizeof(grapher::ActorContext::TCVar<T>), kActorContextHeaderPath, 141))))
+        grapher::ActorContext::TCVar<T>(initialValue);
+    if (existing != header && key >= existing->m_key && existing->m_value != nullptr) {
+        G4_VCALL<void>(existing->m_value, 4);
+    }
+
+    CustomVarNode *target = FindOrInsertCustomVarNode(defaultCtx, key);
+    target->m_value = entry;
+    *fieldPtr = initialValue;
+}
+
+template <typename T>
+void LoadCustomVar(grapher::ActorContext *ctx, T *fieldPtr) {
+    const uintptr_t key = reinterpret_cast<uintptr_t>(fieldPtr);
+    CustomVarNode *header = nullptr;
+    CustomVarNode *node = LowerBoundCustomVar(ctx, key, &header);
+    if (node != header && key >= node->m_key) {
+        *fieldPtr = static_cast<grapher::ActorContext::TCVar<T> *>(node->m_value)->m_value;
+        return;
+    }
+
+    grapher::ActorContext *defaultCtx = GetDefaultActorContext();
+    CustomVarNode *defHeader = nullptr;
+    CustomVarNode *defNode = LowerBoundCustomVar(defaultCtx, key, &defHeader);
+    if (defNode != defHeader && key < defNode->m_key) {
+        defNode = defHeader;
+    }
+    *fieldPtr = static_cast<grapher::ActorContext::TCVar<T> *>(defNode->m_value)->m_value;
+
+    auto *entry = new (reinterpret_cast<void *>(static_cast<uintptr_t>(gll_operator_new(sizeof(grapher::ActorContext::TCVar<T>), kActorContextHeaderPath, 177))))
+        grapher::ActorContext::TCVar<T>(*fieldPtr);
+    CustomVarNode *target = FindOrInsertCustomVarNode(ctx, key);
+    target->m_value = entry;
+}
+
+template <typename T>
+void SaveCustomVar(grapher::ActorContext *ctx, T *fieldPtr) {
+    const uintptr_t key = reinterpret_cast<uintptr_t>(fieldPtr);
+    CustomVarNode *header = nullptr;
+    CustomVarNode *node = LowerBoundCustomVar(ctx, key, &header);
+    if (node != header && key >= node->m_key) {
+        static_cast<grapher::ActorContext::TCVar<T> *>(node->m_value)->m_value = *fieldPtr;
+        return;
+    }
+
+    auto *entry = new (reinterpret_cast<void *>(static_cast<uintptr_t>(gll_operator_new(sizeof(grapher::ActorContext::TCVar<T>), kActorContextHeaderPath, 193))))
+        grapher::ActorContext::TCVar<T>(*fieldPtr);
+    CustomVarNode *target = FindOrInsertCustomVarNode(ctx, key);
+    target->m_value = entry;
+}
+
+int GetIntInput(grapher::ActorBase *actor, int propIndex, grapher::ActorContext *ctx) {
+    grapher::ActorVariable *var = actor->GetVariable(propIndex);
+    return static_cast<int>(reinterpret_cast<intptr_t>(sub_837200(
+        static_cast<int>(reinterpret_cast<uintptr_t>(actor)),
+        reinterpret_cast<grapher::ActorVariable::Self *>(var),
+        reinterpret_cast<grapher::ActorContext::Self *>(ctx),
+        0, 0, 0, 0, 0, 0, 0, 0, nullptr)));
+}
+
+bool GetBoolInput(grapher::ActorBase *actor, int propIndex, grapher::ActorContext *ctx) {
+    grapher::ActorVariable *var = actor->GetVariable(propIndex);
+    return static_cast<uint8_t>(sub_837730(
+        actor,
+        reinterpret_cast<grapher::ActorVariable::Self *>(var),
+        reinterpret_cast<grapher::ActorContext::Self *>(ctx))) != 0;
+}
+
+void WriteIntProperty(grapher::ActorBase *actor, int propIndex, int value, grapher::ActorContext *ctx) {
+    G4VectorRaw vars = { nullptr, nullptr, nullptr };
+    actor->GetVariables(propIndex, &vars);
+    auto **begin = static_cast<grapher::ActorVariable **>(vars.m_start);
+    auto **end = static_cast<grapher::ActorVariable **>(vars.m_finish);
+    for (auto **it = begin; it != end; ++it) {
+        grapher::ActorVariable *var = *it;
+        if (var == nullptr)
+            continue;
+        {
+            grapher::Any temp;
+            auto *holder = new (reinterpret_cast<void *>(static_cast<uintptr_t>(gll_operator_new(sizeof(grapher::HolderT<int>), kAnyHeaderPath, 102))))
+                grapher::HolderT<int>();
+            holder->From(value);
+            temp.m_holder = holder;
+            if (var->m_debugInfos != nullptr)
+                var->m_debugInfos->m_dirty = false;
+            var->m_value = temp;
+        }
+        ctx->SaveAVar(var);
+    }
+    if (vars.m_start != nullptr)
+        opDelete(vars.m_start);
+}
+
+} // namespace
 
 // ----------------------------------------------------------------------------
 // Function: grapher::ActorDelay::Init
@@ -8,173 +182,64 @@
 // ----------------------------------------------------------------------------
 void grapher::ActorDelay::Init()
 {
-  void *v1;
-  void *v2;
-  void *v3;
-  void *v4;
-  void *v5;
-  void *v6;
-  void *v7;
-  void *v8;
-  void *v9;
-  void *v10;
-  void *v11;
-  void *v12;
-  void *v13;
-  void *v14;
-  void *v15;
-  void *v17;
-  union { grapher::ActorVariable *v18; grapher::ActorVariable *v19; grapher::ActorVariable *v20; };
-  alignas(16) int v21;
-  int v22;
-  alignas(8) int v23;
-  int v24;
-  alignas(16) int v25[4];
-  alignas(16) int v26[4];
-  alignas(16) int v27[4];
-  alignas(16) int v28[4];
-  alignas(16) int v29[4];
-  alignas(16) int v30[2];
-  alignas(8) int v31;
-  int v32;
-  alignas(16) int v33;
-  int v34;
-  alignas(8) int v35;
-  int v36;
-  alignas(16) int v37;
-  int v38;
-  alignas(8) int v39;
-  int v40[4];
+    this->SetArraySize(5, 3);
+    this->SetDisplayName(ScopedCowString("Delay (%Delay) [C]").ptr());
+    this->SetCategoryName(ScopedCowString("Timing").ptr());
+    this->AddPin(0, ScopedCowString("Start").ptr(), true, -1);
+    this->AddPin(1, ScopedCowString("Pause").ptr(), true, -1);
+    this->AddPin(2, ScopedCowString("Stop").ptr(), true, -1);
+    this->AddPin(3, ScopedCowString("Out").ptr(), false, -1);
+    this->AddPin(4, ScopedCowString("Delay").ptr(), false, -1);
 
-  this->SetArraySize(5, 3);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v31), "Delay (%Delay) [C]", (int)(uintptr_t)(&v21));
-  this->SetDisplayName(&v31);
-  v1 = (void *)(v31 - 12);
-  if ( (uint32_t *)(v31 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v31 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v1);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v32), "Timing", (int)(uintptr_t)(&v21) + 1);
-  this->SetCategoryName(&v32);
-  v2 = (void *)(v32 - 12);
-  if ( (uint32_t *)(v32 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v32 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v2);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v33), "Start", (int)(uintptr_t)(&v21) + 2);
-  this->AddPin(0, &v33, true, -1);
-  v3 = (void *)(v33 - 12);
-  if ( (uint32_t *)(v33 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v33 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v3);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v34), "Pause", (int)(uintptr_t)(&v21) + 3);
-  this->AddPin(1, &v34, true, -1);
-  v4 = (void *)(v34 - 12);
-  if ( (uint32_t *)(v34 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v34 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v4);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v35), "Stop", (int)(uintptr_t)(&v22));
-  this->AddPin(2, &v35, true, -1);
-  v5 = (void *)(v35 - 12);
-  if ( (uint32_t *)(v35 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v35 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v5);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v36), "Out", (int)(uintptr_t)(&v22) + 1);
-  this->AddPin(3, &v36, false, -1);
-  v6 = (void *)(v36 - 12);
-  if ( (uint32_t *)(v36 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v36 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v6);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v37), "Delay", (int)(uintptr_t)(&v22) + 2);
-  this->AddPin(4, &v37, false, -1);
-  v7 = (void *)(v37 - 12);
-  if ( (uint32_t *)(v37 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v37 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v7);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v26), (char *)&unk_1B15112, (int)(uintptr_t)(&v23) + 1);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v25), "Delay (ms)", (int)(uintptr_t)(&v22) + 3);
-  v18 = new ((void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorDelay.cpp", 40))
-    grapher::ActorVariable(v25, grapher::ActorVariable::VAR_INT, 0);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v38), "Delay", (int)(uintptr_t)(&v23));
-  this->AddProperty(0, &v38, v18, true, true, v26, 1);
-  v8 = (void *)(v38 - 12);
-  if ( (uint32_t *)(v38 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v38 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v8);
-  }
-  v9 = (void *)(v25[0] - 12);
-  if ( (uint32_t *)(v25[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v25[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v9);
-  }
-  v10 = (void *)(v26[0] - 12);
-  if ( (uint32_t *)(v26[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v26[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v10);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v28), "Elapsed time", (int)(uintptr_t)(&v24));
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v27), "Elapsed (ms)", (int)(uintptr_t)(&v23) + 2);
-  v19 = new ((void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorDelay.cpp", 41))
-    grapher::ActorVariable(v27, grapher::ActorVariable::VAR_INT, 0);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v39), "Elapsed", (int)(uintptr_t)(&v23) + 3);
-  this->AddProperty(1, &v39, v19, true, false, v28, 2);
-  v11 = (void *)(v39 - 12);
-  if ( (uint32_t *)(v39 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v39 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v11);
-  }
-  v12 = (void *)(v27[0] - 12);
-  if ( (uint32_t *)(v27[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v27[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v12);
-  }
-  v13 = (void *)(v28[0] - 12);
-  if ( (uint32_t *)(v28[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v28[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v13);
-  }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v30), (char *)&unk_1B15112, (int)(uintptr_t)(&v24) + 3);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v29), "Start will Restart", (int)(uintptr_t)(&v24) + 1);
-  v20 = new ((void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorDelay.cpp", 42))
-    grapher::ActorVariable(v29, grapher::ActorVariable::VAR_BOOL, 0);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v40), "Start will restart", (int)(uintptr_t)(&v24) + 2);
-  this->AddProperty(2, v40, v20, false, false, v30, 1);
-  v14 = (void *)(v40[0] - 12);
-  if ( (uint32_t *)(v40[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v40[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v14);
-  }
-  v15 = (void *)(v29[0] - 12);
-  if ( (uint32_t *)(v29[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v29[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v15);
-  }
-  v17 = (void *)(v30[0] - 12);
-  if ( (uint32_t *)(v30[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v30[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v17);
-  }
+    {
+        ScopedCowString comment("");
+        ScopedCowString varName("Delay (ms)");
+        auto *defaultVar = new (reinterpret_cast<void *>(static_cast<uintptr_t>(gll_operator_new(sizeof(grapher::ActorVariable), kActorDelaySourcePath, 40))))
+            grapher::ActorVariable(varName.ptr(), grapher::ActorVariable::VAR_INT, 0);
+        this->AddProperty(0, ScopedCowString("Delay").ptr(), defaultVar, true, true, comment.ptr(), PropertyHint_Read);
+    }
+    {
+        ScopedCowString comment("Elapsed time");
+        ScopedCowString varName("Elapsed (ms)");
+        auto *defaultVar = new (reinterpret_cast<void *>(static_cast<uintptr_t>(gll_operator_new(sizeof(grapher::ActorVariable), kActorDelaySourcePath, 41))))
+            grapher::ActorVariable(varName.ptr(), grapher::ActorVariable::VAR_INT, 0);
+        this->AddProperty(1, ScopedCowString("Elapsed").ptr(), defaultVar, true, false, comment.ptr(), PropertyHint_Write);
+    }
+    {
+        ScopedCowString comment("");
+        ScopedCowString varName("Start will Restart");
+        auto *defaultVar = new (reinterpret_cast<void *>(static_cast<uintptr_t>(gll_operator_new(sizeof(grapher::ActorVariable), kActorDelaySourcePath, 42))))
+            grapher::ActorVariable(varName.ptr(), grapher::ActorVariable::VAR_BOOL, 0);
+        this->AddProperty(2, ScopedCowString("Start will restart").ptr(), defaultVar, false, false, comment.ptr(), PropertyHint_Read);
+    }
+}
+
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorDelay::Update
+// Binary VA: 0x13a5160
+// ----------------------------------------------------------------------------
+int grapher::ActorDelay::Update(int dt, grapher::ActorContext *ctx)
+{
+    LoadCustomVar(ctx, &this->m_field38);
+    LoadCustomVar(ctx, &this->m_field34);
+    LoadCustomVar(ctx, &this->m_field3C);
+
+    if (!this->m_field3C)
+        return 0;
+
+    this->m_field34 -= dt;
+    if (this->m_field34 <= 0) {
+        this->m_field38 = 0;
+        this->m_field34 = 0;
+        this->Event(2, ctx);
+        this->FireEvent(4, ctx);
+        SaveCustomVar(ctx, &this->m_field38);
+    }
+
+    const int elapsedMs = this->m_field38 - this->m_field34;
+    WriteIntProperty(this, 1, elapsedMs, ctx);
+    SaveCustomVar(ctx, &this->m_field34);
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -182,269 +247,43 @@ void grapher::ActorDelay::Init()
 // Binary VA: 0x13a5a90
 // ----------------------------------------------------------------------------
 grapher::ActorDelay::ActorDelay(uint32_t uniqueId)
-  : ActorBase(uniqueId), m_field34(0), m_field38(0), m_field3C(false)
+    : ActorBase(uniqueId), m_field34(0), m_field38(0), m_field3C(false)
 {
-  void *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  int v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  int v9;
-  void *v10;
-  uint32_t *v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  int v14;
-  uint32_t *v15;
-  uint32_t *v16;
-  uint32_t *v17;
-  void *v18;
-  uint32_t *v19;
-  int v20;
-  int v21;
-  uint32_t *v22;
-  uint32_t *v23;
-  uint32_t *v25;
-  uint32_t *v26;
-  uint32_t *v27;
-  uint32_t *v28;
-  uint32_t *v29;
-  int v30;
-  int v31;
-  uint32_t *v32;
-  uint32_t *v33;
-  int v34;
-  uint8_t v35;
-  int v36[3];
-  unsigned int v37[2];
-  unsigned int v38[2];
-  unsigned int v39[2];
+    RegisterDefaultCustomVar(&this->m_field38, 0);
+    RegisterDefaultCustomVar(&this->m_field34, this->m_field34);
+    RegisterDefaultCustomVar(&this->m_field3C, this->m_field3C);
+}
 
-  v2 = &this->m_field38;
-  if ( byte_20D6700 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6700) != 0 )
-  {
-    new (&unk_20D6720) grapher::ActorContext("default");
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D6700);
-    __cxa_atexit((void (*)(void *))grapher::ActorContext::Destroy, &unk_20D6720, &unk_20D1280);
-  }
-  v3 = (uint32_t *)dword_20D672C;
-  if ( dword_20D672C == 0 )
-    goto LABEL_56;
-  v4 = (uint32_t *)(&unk_20D6728);
-  do
-  {
-    while ( (unsigned int)(uintptr_t)(v2) <= v3[4] )
-    {
-      v4 = v3;
-      v3 = (uint32_t *)v3[2];
-      if ( v3 == nullptr )
-        goto LABEL_7;
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorDelay::Event
+// Binary VA: 0x13a6000
+// ----------------------------------------------------------------------------
+void grapher::ActorDelay::Event(int pinIndex, grapher::ActorContext *ctx)
+{
+    LoadCustomVar(ctx, &this->m_field38);
+    LoadCustomVar(ctx, &this->m_field34);
+    LoadCustomVar(ctx, &this->m_field3C);
+
+    if (pinIndex == 0) {
+        const bool startWillRestart = GetBoolInput(this, 2, ctx);
+        if (startWillRestart || !this->m_field3C) {
+            const int delayMs = GetIntInput(this, 0, ctx);
+            this->m_field34 = delayMs;
+            this->m_field38 = delayMs;
+            this->m_field3C = true;
+            SaveCustomVar(ctx, &this->m_field38);
+            SaveCustomVar(ctx, &this->m_field34);
+            SaveCustomVar(ctx, &this->m_field3C);
+        }
+        grapher::ActorManager::GetInstance()->AddIntoUpdateList(this, ctx);
+    } else if (pinIndex == 1) {
+        grapher::ActorManager::GetInstance()->RemoveFromUpdateList(this, ctx);
+    } else if (pinIndex == 2) {
+        grapher::ActorManager::GetInstance()->RemoveFromUpdateList(this, ctx);
+        this->m_field3C = false;
+        SaveCustomVar(ctx, &this->m_field3C);
     }
-    v3 = (uint32_t *)v3[3];
-  }
-  while ( v3 != nullptr );
-LABEL_7:
-  if ( v4 == (uint32_t *)&unk_20D6728 || (unsigned int)(uintptr_t)(v2) < v4[4] )
-  {
-LABEL_56:
-    v5 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/ActorContext.h", 141);
-    v5[1] = 0;
-    *v5 = (uint32_t)(uintptr_t)(&off_205CD10);
-  }
-  else
-  {
-    v25 = v4;
-    v5 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/ActorContext.h", 141);
-    *v5 = (uint32_t)(uintptr_t)(&off_205CD10);
-    v5[1] = 0;
-    v6 = v25[5];
-    if ( v6 != 0 )
-    {
-      v26 = v5;
-      G4_VCALL<void>(v6, 4);
-      v5 = v26;
-    }
-  }
-  v7 = (uint32_t *)dword_20D672C;
-  v8 = (uint32_t *)(&unk_20D6728);
-  if ( dword_20D672C == 0 )
-    goto LABEL_63;
-  do
-  {
-    while ( (unsigned int)(uintptr_t)(v2) <= v7[4] )
-    {
-      v8 = v7;
-      v7 = (uint32_t *)v7[2];
-      if ( v7 == nullptr )
-        goto LABEL_16;
-    }
-    v7 = (uint32_t *)v7[3];
-  }
-  while ( v7 != nullptr );
-LABEL_16:
-  if ( v8 == (uint32_t *)&unk_20D6728 || (unsigned int)(uintptr_t)(v2) < v8[4] )
-  {
-LABEL_63:
-    v32 = v5;
-    v37[0] = (unsigned int)(uintptr_t)(&this->m_field38);
-    v37[1] = 0;
-    grapher::ActorDelay_InsertCustomVarNode(v36, &dword_20D6724, v8, v37);
-    v8 = (uint32_t *)v36[0];
-    v5 = v32;
-  }
-  v8[5] = (uint32_t)(uintptr_t)(v5);
-  v9 = this->m_field34;
-  this->m_field38 = 0;
-  v34 = v9;
-  v10 = &this->m_field34;
-  if ( byte_20D6700 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6700) != 0 )
-  {
-    new (&unk_20D6720) grapher::ActorContext("default");
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D6700);
-    __cxa_atexit((void (*)(void *))grapher::ActorContext::Destroy, &unk_20D6720, &unk_20D1280);
-  }
-  v11 = (uint32_t *)dword_20D672C;
-  if ( dword_20D672C == 0 )
-    goto LABEL_55;
-  v12 = (uint32_t *)(&unk_20D6728);
-  do
-  {
-    while ( (unsigned int)(uintptr_t)(v10) <= v11[4] )
-    {
-      v12 = v11;
-      v11 = (uint32_t *)v11[2];
-      if ( v11 == nullptr )
-        goto LABEL_24;
-    }
-    v11 = (uint32_t *)v11[3];
-  }
-  while ( v11 != nullptr );
-LABEL_24:
-  if ( v12 == (uint32_t *)&unk_20D6728 || (unsigned int)(uintptr_t)(v10) < v12[4] )
-  {
-LABEL_55:
-    v13 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/ActorContext.h", 141);
-    *v13 = (uint32_t)(uintptr_t)(&off_205CD10);
-    v13[1] = v34;
-  }
-  else
-  {
-    v27 = v12;
-    v13 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/ActorContext.h", 141);
-    *v13 = (uint32_t)(uintptr_t)(&off_205CD10);
-    v13[1] = v34;
-    v14 = v27[5];
-    if ( v14 != 0 )
-    {
-      v28 = v13;
-      G4_VCALL<void>(v14, 4);
-      v13 = v28;
-    }
-  }
-  v15 = (uint32_t *)dword_20D672C;
-  v16 = (uint32_t *)(&unk_20D6728);
-  if ( dword_20D672C == 0 )
-    goto LABEL_64;
-  do
-  {
-    while ( (unsigned int)(uintptr_t)(v10) <= v15[4] )
-    {
-      v16 = v15;
-      v15 = (uint32_t *)v15[2];
-      if ( v15 == nullptr )
-        goto LABEL_33;
-    }
-    v15 = (uint32_t *)v15[3];
-  }
-  while ( v15 != nullptr );
-LABEL_33:
-  if ( v16 == (uint32_t *)&unk_20D6728 || (unsigned int)(uintptr_t)(v10) < v16[4] )
-  {
-LABEL_64:
-    v33 = v13;
-    v38[0] = (unsigned int)(uintptr_t)(&this->m_field34);
-    v38[1] = 0;
-    grapher::ActorDelay_InsertCustomVarNode(v36, &dword_20D6724, v16, v38);
-    v16 = (uint32_t *)v36[0];
-    v13 = v33;
-  }
-  v16[5] = (uint32_t)(uintptr_t)(v13);
-  this->m_field34 = v34;
-  v35 = this->m_field3C ? 1u : 0u;
-  if ( byte_20D6700 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6700) != 0 )
-  {
-    new (&unk_20D6720) grapher::ActorContext("default");
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D6700);
-    __cxa_atexit((void (*)(void *))grapher::ActorContext::Destroy, &unk_20D6720, &unk_20D1280);
-  }
-  v17 = (uint32_t *)dword_20D672C;
-  v18 = &this->m_field3C;
-  if ( dword_20D672C == 0 )
-    goto LABEL_54;
-  v19 = (uint32_t *)(&unk_20D6728);
-  do
-  {
-    while ( v17[4] >= (unsigned int)(uintptr_t)(v18) )
-    {
-      v19 = v17;
-      v17 = (uint32_t *)v17[2];
-      if ( v17 == nullptr )
-        goto LABEL_41;
-    }
-    v17 = (uint32_t *)v17[3];
-  }
-  while ( v17 != nullptr );
-LABEL_41:
-  if ( v19 == (uint32_t *)&unk_20D6728 || v19[4] > (unsigned int)(uintptr_t)(v18) )
-  {
-LABEL_54:
-    v20 = gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/ActorContext.h", 141);
-    *(uint32_t *)v20 = (uint32_t)(uintptr_t)(&off_206CC10);
-    *(uint8_t *)(v20 + 4) = v35;
-  }
-  else
-  {
-    v29 = v19;
-    v20 = gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/ActorContext.h", 141);
-    *(uint32_t *)v20 = (uint32_t)(uintptr_t)(&off_206CC10);
-    *(uint8_t *)(v20 + 4) = v35;
-    v21 = v29[5];
-    if ( v21 != 0 )
-    {
-      v30 = v20;
-      G4_VCALL<void>(v21, 4);
-      v20 = v30;
-    }
-  }
-  v22 = (uint32_t *)dword_20D672C;
-  v23 = (uint32_t *)(&unk_20D6728);
-  if ( dword_20D672C == 0 )
-    goto LABEL_52;
-  do
-  {
-    while ( v22[4] >= (unsigned int)(uintptr_t)(v18) )
-    {
-      v23 = v22;
-      v22 = (uint32_t *)v22[2];
-      if ( v22 == nullptr )
-        goto LABEL_50;
-    }
-    v22 = (uint32_t *)v22[3];
-  }
-  while ( v22 != nullptr );
-LABEL_50:
-  if ( v23 == (uint32_t *)&unk_20D6728 || v23[4] > (unsigned int)(uintptr_t)(v18) )
-  {
-LABEL_52:
-    v31 = v20;
-    v39[0] = (unsigned int)(uintptr_t)(&this->m_field3C);
-    v39[1] = 0;
-    grapher::ActorDelay_InsertCustomVarNode(v36, &dword_20D6724, v23, v39);
-    v23 = (uint32_t *)v36[0];
-    v20 = v31;
-  }
-  v23[5] = v20;
-  this->m_field3C = (v35 != 0);
+
+    if (this->m_field3C)
+        this->FireEvent(3, ctx);
 }
