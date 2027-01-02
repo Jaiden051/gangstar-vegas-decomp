@@ -21,53 +21,22 @@ bool vox::ReverbHQPresetBank::loadBank(void **self, const char *a2)
   unsigned int v7;
   int v8;
   void *v9;
-  int v10;
-  uint16_t *v11;
-  char *v12;
-  uint8_t *v13;
-  uint16_t *v14;
-  char *v15;
-  unsigned int v16;
   int v18;
   int v19;
   char ReverbSettings;
-  typedef vox::FileSystemInterface::Self *_g4_t_v21;
-  typedef bool _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef vox::FileInterface::Self *_g4_t_v26;
-  typedef uint8_t _g4_t_v27[28];
-  typedef char _g4_t_v28;
-  typedef char _g4_t_v29;
-  enum : size_t {
-    _g4_s0 = 288u,
-    _g4_s1 = (0u + sizeof(_g4_t_v21)) > _g4_s0 ? (0u + sizeof(_g4_t_v21)) : _g4_s0,
-    _g4_s2 = (32u + sizeof(_g4_t_v22)) > _g4_s1 ? (32u + sizeof(_g4_t_v22)) : _g4_s1,
-    _g4_s3 = (48u + sizeof(_g4_t_v23)) > _g4_s2 ? (48u + sizeof(_g4_t_v23)) : _g4_s2,
-    _g4_s4 = (52u + sizeof(_g4_t_v24)) > _g4_s3 ? (52u + sizeof(_g4_t_v24)) : _g4_s3,
-    _g4_s5 = (56u + sizeof(_g4_t_v25)) > _g4_s4 ? (56u + sizeof(_g4_t_v25)) : _g4_s4,
-    _g4_s6 = (60u + sizeof(_g4_t_v26)) > _g4_s5 ? (60u + sizeof(_g4_t_v26)) : _g4_s5,
-    _g4_s7 = (72u + sizeof(_g4_t_v27)) > _g4_s6 ? (72u + sizeof(_g4_t_v27)) : _g4_s6,
-    _g4_s8 = (100u + sizeof(_g4_t_v28)) > _g4_s7 ? (100u + sizeof(_g4_t_v28)) : _g4_s7,
-    _g4_s9 = (101u + sizeof(_g4_t_v29)) > _g4_s8 ? (101u + sizeof(_g4_t_v29)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 0u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 32u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 48u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 52u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 56u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 60u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 72u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 100u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 101u);
+  bool v22;
+  int v23;
+  int v24;
+  int v25;
+  vox::FileInterface::Self *v26;
+  alignas(4) uint8_t v27[28];
+  alignas(4) uint8_t reverbBuf[92];
 
   if ( *(self + 1) != nullptr )
     VoxFreeInternal(*(self + 1));
   *(self + 1) = nullptr;
   *self = nullptr;
-  Instance = (int)(uintptr_t)(vox::FileSystemInterface::GetInstance(v21));
+  Instance = (int)(uintptr_t)(vox::FileSystemInterface::GetInstance());
   v25 = Instance;
   v22 = false;
   if ( Instance != 0 )
@@ -119,42 +88,9 @@ bool vox::ReverbHQPresetBank::loadBank(void **self, const char *a2)
           v23 = 0;
           while ( 1 )
           {
-            vox::ReverbHQParameters::ReverbHQParameters((vox::ReverbHQParameters::Self *)&v28);
-            v13 = (uint8_t *)((char *)*(self + 1) + v24);
-            v14 = (uint16_t *)(v13);
-            v15 = &v28;
-            v16 = 89;
-            if ( ((uint8_t)(uintptr_t)v13 & 1) != 0 )
-            {
-              v14 = (uint16_t *)(v13 + 1);
-              v15 = &v29;
-              *v13 = v28;
-              v16 = 88;
-              if ( ((unsigned int)(uintptr_t)(v13 + 1) & 2) != 0 )
-              {
-LABEL_33:
-                v16 -= 2;
-                *v14 = *(uint16_t *)v15;
-                v15 += 2;
-                ++v14;
-              }
-            }
-            else if ( ((uint8_t)(uintptr_t)v13 & 2) != 0 )
-            {
-              goto LABEL_33;
-            }
-            v10 = 0;
-            std::memcpy(v14, v15, 4 * (v16 >> 2));
-            v12 = &v15[4 * (v16 >> 2)];
-            v11 = &v14[2 * (v16 >> 2)];
-            if ( (v16 & 2) != 0 )
-            {
-              *v11 = *(uint16_t *)v12;
-              v10 = 1;
-            }
-            if ( (v16 & 1) != 0 )
-              LOBYTE(v11[v10]) = v12[v10 * 2];
-            vox::ReverbHQParameters::Destroy((vox::ReverbHQParameters::Self *)&v28);
+            vox::ReverbHQParameters::ReverbHQParameters((vox::ReverbHQParameters::Self *)reverbBuf);
+            std::memcpy((char *)*(self + 1) + v24, reverbBuf, 89);
+            vox::ReverbHQParameters::Destroy((vox::ReverbHQParameters::Self *)reverbBuf);
             ++v23;
             v9 = *self;
             v24 += 92;
