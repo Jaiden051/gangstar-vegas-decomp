@@ -4118,7 +4118,7 @@ int sub_85A790(int a1)
     if ( v3 != 0 && ((*(int (**)(uint32_t))(*(uint32_t *)v3 + 32))(*(uint32_t *)(a1 + 404)) & 2) != 0 )
     {
       sub_AB7AC0(&v6, (glf::Self *)"Player");
-      v4 = glf::Stricmp(*(glf::Self **)(a1 + 408), v7, v5);
+      v4 = glf::Stricmp(*(glf::Self **)(a1 + 408), v7);
       LOBYTE(v4) = v4 != 0;
       v1 = v4;
       g4_std::string::Destroy(&v7);

@@ -2357,7 +2357,7 @@ int glwebtools::Json::StyledWriter::indent(glwebtools::Json::StyledWriter::Self 
   void *v2;
   uint16_t v3[3];
 
-  sub_1938A90((int)(uintptr_t)(&v3[1]), *((uint32_t *)self + 6), 32, (int)(uintptr_t)(v3));
+  sub_1938A90((uint32_t *)&v3[1], *((uint32_t *)self + 6), 32);
   g4_std::string::append_str((char *)self + 16, &v3[1]);
   result = *(uint32_t *)&v3[1];
   v2 = (void *)(*(uint32_t *)&v3[1] - 12);

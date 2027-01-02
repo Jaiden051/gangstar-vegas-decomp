@@ -131,8 +131,7 @@ int PhysicsHavokBuoyancyAction::clone()
          (int)(uintptr_t)(v3),
          "F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\\\Game\\Physics\\Havok\\/Physic"
          "sHavokBuoyancyAction.h",
-         (const char *)&word_2C + 1,
-         0) != 0 )
+         (const char *)&word_2C + 1) != 0 )
     __builtin_debugtrap();
   hkErrStream::Destroy((hkErrStream::Self *)v2);
   return 0;

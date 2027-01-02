@@ -1544,7 +1544,7 @@ int gaia::Gaia_Seshat::PutData(gaia::Gaia::Self *a1, uint32_t *a2, void *a3, int
   result = -21;
   if ( IsInitialized != 0 )
   {
-    sub_193A970((int)(uintptr_t)(&v15[1]), a3, a4, (int)(uintptr_t)(v15));
+    sub_193A970((int)(uintptr_t)(&v15[1]), a3, a4);
     result = gaia::Gaia_Seshat::PutData(a1, a2, &v15[1], a5, a6, a7, a8, a9, a10, a11);
     v13 = (void *)(*(uint32_t *)&v15[1] - 12);
     if ( (uint32_t *)(*(uint32_t *)&v15[1] - 12) != dword_213B808
@@ -1585,7 +1585,7 @@ int gaia::Gaia_Seshat::PutDataCheckEtag(gaia::Gaia::Self *a1, uint32_t *a2, uint
   result = -21;
   if ( IsInitialized != 0 )
   {
-    sub_193A970((int)(uintptr_t)(v17), a4, a5, (int)(uintptr_t)(&v16));
+    sub_193A970((int)(uintptr_t)(v17), a4, a5);
     result = gaia::Gaia_Seshat::PutDataCheckEtag(a1, a2, a3, v17, a6, a7, a8, a9, a10, a11, a12);
     v14 = (void *)(v17[0] - 12);
     if ( (uint32_t *)(v17[0] - 12) != dword_213B808

@@ -57,7 +57,7 @@ LABEL_10:
     *((uint32_t *)self + 5) += a3;
     return a3;
   }
-  sub_193A970((int)(uintptr_t)(v11), a2, a3, (int)(uintptr_t)(&v10));
+  sub_193A970((int)(uintptr_t)(v11), a2, a3);
   v7 = (glwebtools::Self *)glwebtools::ServerSideEventStreamParser::PushStream(
                        (glwebtools::ServerSideEventListener_CurlCB::Self *)((char *)self + 68),
                        (int)(uintptr_t)(v11));
@@ -179,7 +179,7 @@ unsigned int glwebtools::ServerSideEventListener_CurlCB::HeaderWrite(glwebtools:
   }
   while ( v4 != 0 );
 LABEL_9:
-  sub_193A970((int)(uintptr_t)(&v60), v3, v4, (int)(uintptr_t)(&v59));
+  sub_193A970((int)(uintptr_t)(&v60), v3, v4);
   if ( memcmp((const void *)v60, "HTTP", 4u) == 0 )
   {
     v39 = *((char ***)self + 2);

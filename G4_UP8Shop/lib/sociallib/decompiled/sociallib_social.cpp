@@ -563,7 +563,7 @@ int sociallib::AddRequestData(uint32_t *a1, sociallib::SNSRequestState::Self *a2
     sub_1903A70(ss.buf_locale);
     ss.mode = 0;
     ss.buf_vptr = (int (**)(int))(uintptr_t)(&off_20AADA8);
-    sub_193A970((int)(uintptr_t)(&ss.str), v76, *((uint32_t *)v76 - 3), (int)(uintptr_t)(&alloc_lb_sbuf));
+    sub_193A970((int)(uintptr_t)(&ss.str), v76, *((uint32_t *)v76 - 3));
     ss.mode = 24;
     sub_1931CD0(&ss.buf_vptr, ss.str, 0, 0);
     sub_19119D0(ss.ios_base, &ss.buf_vptr);
@@ -815,7 +815,7 @@ LABEL_39:
             sub_1903A70(ss.buf_locale);
             ss.mode = 0;
             ss.buf_vptr = (int (**)(int))(uintptr_t)(&off_20AADA8);
-            sub_193A970((int)(uintptr_t)(&ss.str), v83, *((uint32_t *)v83 - 3), (int)(uintptr_t)(&alloc_c3_sbuf));
+            sub_193A970((int)(uintptr_t)(&ss.str), v83, *((uint32_t *)v83 - 3));
             ss.mode = 24;
             sub_1931CD0(&ss.buf_vptr, ss.str, 0, 0);
             sub_19119D0(ss.ios_base, &ss.buf_vptr);
@@ -931,7 +931,7 @@ LABEL_114:
             sub_1903A70(ss.buf_locale);
             ss.mode = 0;
             ss.buf_vptr = (int (**)(int))(uintptr_t)(&off_20AADA8);
-            sub_193A970((int)(uintptr_t)(&ss.str), v88, *((uint32_t *)v88 - 3), (int)(uintptr_t)(&alloc_c4_sbuf));
+            sub_193A970((int)(uintptr_t)(&ss.str), v88, *((uint32_t *)v88 - 3));
             ss.mode = 24;
             sub_1931CD0(&ss.buf_vptr, ss.str, 0, 0);
             sub_19119D0(ss.ios_base, &ss.buf_vptr);

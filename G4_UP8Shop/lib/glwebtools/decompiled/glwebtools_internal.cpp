@@ -115,7 +115,7 @@ unsigned int sub_13D76D0(int a1, void **a2)
   v16 = 0;
   v2 = *a2;
   v14[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
-  sub_193A970((int)(uintptr_t)(&v17), v2, *((uint32_t *)v2 - 3), (int)(uintptr_t)(&v10));
+  sub_193A970((int)(uintptr_t)(&v17), v2, *((uint32_t *)v2 - 3));
   v16 = 24;
   sub_1931CD0(v14, v17, 0, 0);
   sub_19119D0(v18, v14);
@@ -229,7 +229,7 @@ unsigned int sub_13D79F0(int a1, void **a2)
   v16 = 0;
   v2 = *a2;
   v14[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
-  sub_193A970((int)(uintptr_t)(&v17), v2, *((uint32_t *)v2 - 3), (int)(uintptr_t)(&v10));
+  sub_193A970((int)(uintptr_t)(&v17), v2, *((uint32_t *)v2 - 3));
   v16 = 24;
   sub_1931CD0(v14, v17, 0, 0);
   sub_19119D0(v18, v14);
@@ -343,7 +343,7 @@ unsigned int sub_13D7D10(int a1, void **a2)
   v16 = 0;
   v2 = *a2;
   v14[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
-  sub_193A970((int)(uintptr_t)(&v17), v2, *((uint32_t *)v2 - 3), (int)(uintptr_t)(&v10));
+  sub_193A970((int)(uintptr_t)(&v17), v2, *((uint32_t *)v2 - 3));
   v16 = 24;
   sub_1931CD0(v14, v17, 0, 0);
   sub_19119D0(v18, v14);
@@ -457,7 +457,7 @@ unsigned int sub_13D8030(int a1, void **a2)
   v16 = 0;
   v2 = *a2;
   v14[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
-  sub_193A970((int)(uintptr_t)(&v17), v2, *((uint32_t *)v2 - 3), (int)(uintptr_t)(&v10));
+  sub_193A970((int)(uintptr_t)(&v17), v2, *((uint32_t *)v2 - 3));
   v16 = 24;
   sub_1931CD0(v14, v17, 0, 0);
   sub_19119D0(v18, v14);
@@ -571,7 +571,7 @@ unsigned int sub_13D8350(int a1, void **a2)
   v16 = 0;
   v2 = *a2;
   v14[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
-  sub_193A970((int)(uintptr_t)(&v17), v2, *((uint32_t *)v2 - 3), (int)(uintptr_t)(&v10));
+  sub_193A970((int)(uintptr_t)(&v17), v2, *((uint32_t *)v2 - 3));
   v16 = 24;
   sub_1931CD0(v14, v17, 0, 0);
   sub_19119D0(v18, v14);

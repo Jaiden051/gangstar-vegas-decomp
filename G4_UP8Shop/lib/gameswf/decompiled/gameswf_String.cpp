@@ -169,7 +169,7 @@ int gameswf::String::encodeUTF8FromWchar(gameswf::Self **self, int **a2)
     v10 = v2;
     ++v3;
     *(uint32_t *)v12 = 0;
-    gameswf::encodeUnicodeCharacter((gameswf::Self *)v13, v12, v4, v9);
+    gameswf::encodeUnicodeCharacter((gameswf::Self *)v13, v12, (unsigned int)(uintptr_t)v4);
     v2 = *(uint32_t *)v12 + v10;
   }
   while ( v4 != nullptr );
@@ -184,7 +184,7 @@ int gameswf::String::encodeUTF8FromWchar(gameswf::Self **self, int **a2)
   do
   {
     v7 = *v5;
-    result = gameswf::encodeUnicodeCharacter(v11, v12, *v5++, v9);
+    result = gameswf::encodeUnicodeCharacter(v11, v12, (unsigned int)(uintptr_t)*v5++);
   }
   while ( v7 != nullptr );
   return result;
@@ -217,7 +217,7 @@ int gameswf::String::encodeUTF8FromWchar(gameswf::Self **self, gameswf::String::
     v10 = v2;
     v3 = (gameswf::String::Self *)((char *)v3 + 2);
     *(uint32_t *)v12 = 0;
-    gameswf::encodeUnicodeCharacter((gameswf::Self *)v13, v12, v4, v9);
+    gameswf::encodeUnicodeCharacter((gameswf::Self *)v13, v12, (unsigned int)(uintptr_t)v4);
     v2 = *(uint32_t *)v12 + v10;
   }
   while ( v4 != nullptr );
@@ -232,7 +232,7 @@ int gameswf::String::encodeUTF8FromWchar(gameswf::Self **self, gameswf::String::
   do
   {
     v7 = (int *)*(uint16_t *)v5;
-    result = gameswf::encodeUnicodeCharacter(v11, v12, v7, v9);
+    result = gameswf::encodeUnicodeCharacter(v11, v12, (unsigned int)(uintptr_t)v7);
     v5 = (gameswf::String::Self *)((char *)v5 + 2);
   }
   while ( v7 != nullptr );
@@ -290,7 +290,7 @@ char gameswf::String::decodeUTF8ToWchar(gameswf::String::Self *self, const games
     v19 = v7;
     while ( 1 )
     {
-      UnicodeCharacter = gameswf::decodeNextUnicodeCharacter((gameswf::Self *)&v19, v15);
+      UnicodeCharacter = gameswf::decodeNextUnicodeCharacter((char **)&v19);
       v8 = UnicodeCharacter;
       if ( UnicodeCharacter == 0 )
         break;
@@ -371,7 +371,7 @@ int gameswf::String::charAtUTF8(gameswf::String::Self *self, int a2)
   v6 = v3;
   do
   {
-    result = gameswf::decodeNextUnicodeCharacter((gameswf::Self *)&v6, v5);
+    result = gameswf::decodeNextUnicodeCharacter((char **)&v6);
     if ( result == 0 )
       break;
     --a2;
@@ -405,7 +405,7 @@ gameswf::String::Self * gameswf::String::toUpperUTF8(gameswf::String::Self *self
   *((uint8_t *)self + 19) = HIBYTE(v3) | 1;
   while ( 1 )
   {
-    UnicodeCharacter = (int *)gameswf::decodeNextUnicodeCharacter((gameswf::Self *)v7, (const char **)v6);
+    UnicodeCharacter = (int *)gameswf::decodeNextUnicodeCharacter((char **)v7);
     if ( UnicodeCharacter == nullptr )
       break;
     if ( (unsigned int)(uintptr_t)(UnicodeCharacter) <= 0xFF )
@@ -440,7 +440,7 @@ gameswf::String::Self * gameswf::String::toLowerUTF8(gameswf::String::Self *self
   *((uint8_t *)self + 19) = HIBYTE(v3) | 1;
   while ( 1 )
   {
-    UnicodeCharacter = (int *)gameswf::decodeNextUnicodeCharacter((gameswf::Self *)v7, (const char **)v6);
+    UnicodeCharacter = (int *)gameswf::decodeNextUnicodeCharacter((char **)v7);
     if ( UnicodeCharacter == nullptr )
       break;
     if ( (unsigned int)(uintptr_t)(UnicodeCharacter) <= 0xFF )
@@ -466,7 +466,7 @@ int gameswf::String::charCountUTF8(gameswf::String::Self *self, const char *a2)
   {
     do
     {
-      if ( gameswf::decodeNextUnicodeCharacter((gameswf::Self *)&v5, v4) == 0 )
+      if ( gameswf::decodeNextUnicodeCharacter((char **)&v5) == 0 )
         break;
       ++v2;
     }
@@ -517,7 +517,7 @@ gameswf::String::Self * gameswf::String::substringUTF8(gameswf::String::Self *se
       if ( v6 == a3 )
         v17 = v18;
       ++v6;
-      UnicodeCharacter = gameswf::decodeNextUnicodeCharacter((gameswf::Self *)&v18, v15);
+      UnicodeCharacter = gameswf::decodeNextUnicodeCharacter((char **)&v18);
       if ( v6 == a4 )
       {
         v4 = self;
@@ -588,7 +588,7 @@ LABEL_3:
         a2 = (gameswf::Self *)((char *)a2 + 1);
         continue;
       }
-      result = gameswf::encodeUnicodeCharacter(a2, v10, (int *)&dword_A0, v9);
+      result = gameswf::encodeUnicodeCharacter(a2, v10, (unsigned int)(uintptr_t)(int *)&dword_A0);
       a2 = (gameswf::Self *)((char *)a2 + *(uint32_t *)v10);
     }
     else

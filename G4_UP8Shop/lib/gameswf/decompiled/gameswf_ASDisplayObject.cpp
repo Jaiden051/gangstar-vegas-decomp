@@ -410,7 +410,7 @@ LABEL_31:
   }
 LABEL_40:
   gameswf::Rect::twipsToPixels();
-  Rectangle = (float *)gameswf::createRectangle(((gameswf::Self **)self_char)[4], v41);
+  Rectangle = (float *)gameswf::createRectangle(((gameswf::Self **)self_char)[4]);
   Rectangle[10] = *(float *)&v71_rect[0];
   Rectangle[11] = *(float *)&v71_rect[1];
   Rectangle[12] = *(float *)&v71_rect[2];

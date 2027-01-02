@@ -1818,7 +1818,6 @@ namespace hkpSaveContactPointsEndianUtil {
 namespace hkpConstraintCallbackUtil {
 }
 namespace hkpCompressedMeshShapeBuilder {
-  template <typename A1, typename A2, typename A3, typename A4> inline int convexPieceToGeometry(A1 a1, A2 a2, A3 a3, A4) { return hkpCompressedMeshShapeBuilder::convexPieceToGeometry(g4_arg_cast<hkpCompressedMeshShapeBuilder::Self *>(a1), g4_arg_cast<const hkpCompressedMeshShape::Self *>(a2), g4_arg_cast<int *>(a3)); }
 }
 namespace hkpWorldOperationUtil {
 }
@@ -1906,7 +1905,6 @@ namespace hkpWorldOperationUtil {
 namespace hkpConstraintDataUtils {
 }
 namespace hkpWorldCallbackUtil {
-  template <typename A1, typename A2, typename A3> inline int fireEntityShapeSet(A1 a1, A2 a2, A3) { return hkpWorldCallbackUtil::fireEntityShapeSet(g4_arg_cast<hkpWorldCallbackUtil::Self *>(a1), g4_arg_cast<hkpWorld::Self *>(a2)); }
 }
 namespace hkpWorldLinearCastJob {
   template <typename A1> inline void setRunsOnSpuOrPpu(A1) { hkpWorldLinearCastJob::setRunsOnSpuOrPpu(); }
@@ -1920,7 +1918,6 @@ namespace hkpCollectionAgent3 {
   int (*initAgentFunc(int a1))(int **a1, int a2, int a3, int a4, char *a5);
 }
 namespace hkpEntityCallbackUtil {
-  template <typename A1, typename A2> inline int fireEntityShapeSet(A1 a1, A2) { return hkpEntityCallbackUtil::fireEntityShapeSet(g4_arg_cast<hkpEntityCallbackUtil::Self *>(a1)); }
 }
 namespace hkpSerializedTrack1nInfo {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpSerializedTrack1nInfo::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { hkpSerializedTrack1nInfo::Destroy(g4_arg_cast<hkpSerializedTrack1nInfo::Self *>(a1)); }

@@ -5996,7 +5996,7 @@ int sub_8630B0(const void *a1_ptr, char a2, float a3)
       if ( (*(int (**)(uint32_t))(*(uint32_t *)v9 + 28))(*(uint32_t *)(a1 + 404)) == 5 )
         goto LABEL_11;
       sub_AB7AC0(&v13, (glf::Self *)"ATV");
-      v10 = glf::Stricmp(*(glf::Self **)(a1 + 408), v14, v11) == 0;
+      v10 = glf::Stricmp(*(glf::Self **)(a1 + 408), v14) == 0;
       g4_std::string::Destroy(&v14);
       v3 = a2;
       if ( v10 )
@@ -6817,7 +6817,7 @@ LABEL_6:
         v13 = *(uint32_t *)(v12 + 136);
         if ( v13 > 0x1F )
         {
-          v16 = (uint32_t *)glitch::core::allocProcessBuffer(0x8Cu, v18);
+          v16 = (uint32_t *)glitch::core::allocProcessBuffer(0x8Cu);
           if ( v16 != nullptr )
           {
             *v16 = 0;
@@ -6845,7 +6845,7 @@ LABEL_6:
       v11 = *(uint32_t *)(v10 + 136);
       if ( v11 > 0x1F )
       {
-        v14 = (uint32_t *)glitch::core::allocProcessBuffer(0x8Cu, v18);
+        v14 = (uint32_t *)glitch::core::allocProcessBuffer(0x8Cu);
         if ( v14 != nullptr )
         {
           *v14 = 0;
@@ -7380,7 +7380,7 @@ LABEL_25:
       v26 = *(glitch::core::Self **)v25;
       *((uint32_t *)v25 + 1) = 0;
       *(uint32_t *)v25 = 0;
-      glitch::core::releaseProcessBuffer(v25, nullptr);
+      glitch::core::releaseProcessBuffer(v25);
       if ( v26 == (glitch::core::Self *)&lb.v47 )
         break;
       v25 = v26;
@@ -7406,7 +7406,7 @@ LABEL_25:
       v31 = *(glitch::core::Self **)result;
       *((uint32_t *)result + 1) = 0;
       *(uint32_t *)result = 0;
-      result = (glitch::core::releaseProcessBuffer(result, nullptr), (glitch::core::Self *)0);
+      result = (glitch::core::releaseProcessBuffer(result), (glitch::core::Self *)0);
       if ( v31 == (glitch::core::Self *)la.v42 )
         break;
       result = v31;
@@ -8648,7 +8648,7 @@ int sub_86A880(int a1, char *a2)
     while ( 1 )
     {
       v8 = v4;
-      v5 = glf::Stricmp(*(glf::Self **)(*v4 + v3 + 36), a2, v7);
+      v5 = glf::Stricmp(*(glf::Self **)(*v4 + v3 + 36), a2);
       v4 = v8;
       if ( v5 == 0 )
         break;
@@ -9213,7 +9213,7 @@ int sub_86B640(int a1, uint8_t a2)
         if ( v11 != 0 && ((*(int (**)(uint32_t))(*(uint32_t *)v11 + 32))(*(uint32_t *)(v10 + 404)) & 2) != 0 )
         {
           sub_AB7AC0(&ab.v21, (glf::Self *)"Player");
-          v13 = (void *)glf::Stricmp(*(glf::Self **)(v10 + 408), ab.v22, nullptr);
+          v13 = (void *)glf::Stricmp(*(glf::Self **)(v10 + 408), ab.v22);
           g4_std::string::Destroy(&ab.v22);
           if ( v13 != nullptr )
           {
@@ -9337,7 +9337,7 @@ uint32_t * sub_86BA40(char **a1)
         if ( v9 != 0 && ((*(int (**)(uint32_t))(*(uint32_t *)v9 + 32))(*(uint32_t *)(v8 + 404)) & 2) != 0 )
         {
           sub_AB7AC0(&ab.v21, (glf::Self *)"Player");
-          v12 = (void *)glf::Stricmp(*(glf::Self **)(v8 + 408), ab.v22, nullptr);
+          v12 = (void *)glf::Stricmp(*(glf::Self **)(v8 + 408), ab.v22);
           g4_std::string::Destroy(&ab.v22);
           if ( v12 != nullptr )
             break;
@@ -10647,7 +10647,7 @@ char sub_86D6F0(int a1, int a2)
       if ( (*(int (**)(uint32_t))(*(uint32_t *)v3 + 28))(*(uint32_t *)(a1 + 404)) == 5 )
         return -1;
       sub_AB7AC0(&v6, (glf::Self *)"ATV");
-      v4 = glf::Stricmp(*(glf::Self **)(a1 + 408), v7, v5) == 0;
+      v4 = glf::Stricmp(*(glf::Self **)(a1 + 408), v7) == 0;
       g4_std::string::Destroy(&v7);
       if ( v4 )
         return -1;
@@ -10706,7 +10706,7 @@ int sub_86D8B0(int a1, int a2)
       if ( (*(int (**)(uint32_t))(*(uint32_t *)v3 + 28))(*(uint32_t *)(a1 + 404)) == 5 )
         return -1;
       sub_AB7AC0(&v6, (glf::Self *)"ATV");
-      v4 = glf::Stricmp(*(glf::Self **)(a1 + 408), v7, v5) == 0;
+      v4 = glf::Stricmp(*(glf::Self **)(a1 + 408), v7) == 0;
       g4_std::string::Destroy(&v7);
       if ( v4 )
         return -1;
@@ -11121,7 +11121,7 @@ int sub_86F0F0(int a1, int a2)
         if ( (*(int (**)(uint32_t))(*(uint32_t *)v4 + 28))(*(uint32_t *)(a1 + 404)) == 5 )
           goto LABEL_11;
         sub_AB7AC0(&v8, (glf::Self *)"ATV");
-        v5 = glf::Stricmp(*(glf::Self **)(a1 + 408), v9, v7) == 0;
+        v5 = glf::Stricmp(*(glf::Self **)(a1 + 408), v9) == 0;
         g4_std::string::Destroy(&v9);
         if ( v5 )
           goto LABEL_11;
@@ -13843,7 +13843,7 @@ void sub_873CA0(int a1, char *s)
   {
     v2 = strlen(s);
     g4_std_compat::string_assign(a1 + 28, s, v2);
-    if ( glf::Stristr(*(glf::Self **)(a1 + 28), ".tga", v3) == 0 )
+    if ( glf::Stristr(*(glf::Self **)(a1 + 28), ".tga") == 0 )
       g4_std::string::append(a1 + 28, ".tga", 4u);
   }
 }
@@ -15028,7 +15028,7 @@ void sub_8756B0(uint32_t *a1, std::vector<GLFUtils::FileListEntry> *a2, uint8_t 
   dir_vec.v77 = nullptr;
   dir_vec.v78 = nullptr;
   dir_vec.v79 = 0;
-  GLFUtils::ListDir((GLFUtils::Self *)&dir_vec.v77, a2, (const char *)a3, true, false);
+  GLFUtils::ListDir((GLFUtils::Self *)&dir_vec.v77, a2, (const char *)a3, true);
   v3 = (char *)dir_vec.v77;
   v57 = dir_vec.v78;
   if ( dir_vec.v77 == dir_vec.v78 )
@@ -16179,20 +16179,19 @@ int sub_8784B0(uint32_t *a1)
       v3 = *((glf::Self ***)v40 + 1);
       if ( v3 != nullptr )
         sub_8B1B00(*((uint32_t *)v40 + 1));
-      if ( glf::Strnicmp(v3[2], "CharacterShader-fx", (const char *)&word_12, v24) != 0 )
+      if ( glf::Strnicmp(v3[2], "CharacterShader-fx", (const char *)&word_12) != 0 )
         goto LABEL_3;
       v39 = *((uint8_t *)v40 + 8);
       v25 = *((glitch::video::CMaterialRenderer::Self **)v40 + 1);
       v41 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                      (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"Irradiance",
-                                                                     nullptr,
-                                                                     v19);
+                                                                     nullptr);
       TechniqueID = glitch::video::CMaterialRenderer::getTechniqueID(v25, (const glitch::core::SSharedString::Self *)&v41);
       v5 = v41;
       if ( v41 != nullptr && __sync_fetch_and_add((volatile int32_t *)v41, 0xFFFFFFFF) == 1 )
       {
         v26 = TechniqueID;
-        glitch::core::detail::SSharedStringHeapEntry::SData::release(v5, v14);
+        glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v5);
         TechniqueID = v26;
       }
       if ( v39 == TechniqueID )
@@ -16200,8 +16199,7 @@ int sub_8784B0(uint32_t *a1)
         v34 = *((glitch::video::CMaterialRenderer::Self **)v40 + 1);
         v42 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                        (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"Basic",
-                                                                       nullptr,
-                                                                       v20);
+                                                                       nullptr);
         v12 = glitch::video::CMaterialRenderer::getTechniqueID(v34, (const glitch::core::SSharedString::Self *)&v42);
         v13 = v42;
         if ( v42 != nullptr )
@@ -16212,14 +16210,13 @@ int sub_8784B0(uint32_t *a1)
         v27 = *((glitch::video::CMaterialRenderer::Self **)v40 + 1);
         v43 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                        (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"IrradianceAlpha",
-                                                                       nullptr,
-                                                                       v20);
+                                                                       nullptr);
         v6 = glitch::video::CMaterialRenderer::getTechniqueID(v27, (const glitch::core::SSharedString::Self *)&v43);
         v7 = v43;
         if ( v43 != nullptr && __sync_fetch_and_add((volatile int32_t *)v43, 0xFFFFFFFF) == 1 )
         {
           v28 = v6;
-          glitch::core::detail::SSharedStringHeapEntry::SData::release(v7, v15);
+          glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v7);
           v6 = v28;
         }
         if ( v39 == v6 )
@@ -16227,8 +16224,7 @@ int sub_8784B0(uint32_t *a1)
           v36 = *((glitch::video::CMaterialRenderer::Self **)v40 + 1);
           v44 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                          (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"BasicAlpha",
-                                                                         nullptr,
-                                                                         v21);
+                                                                         nullptr);
           v12 = glitch::video::CMaterialRenderer::getTechniqueID(v36, (const glitch::core::SSharedString::Self *)&v44);
           v13 = v44;
           if ( v44 != nullptr )
@@ -16239,14 +16235,13 @@ int sub_8784B0(uint32_t *a1)
           v29 = *((glitch::video::CMaterialRenderer::Self **)v40 + 1);
           v45 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                          (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"IrradianceNormalMap",
-                                                                         nullptr,
-                                                                         v21);
+                                                                         nullptr);
           v8 = glitch::video::CMaterialRenderer::getTechniqueID(v29, (const glitch::core::SSharedString::Self *)&v45);
           v9 = v45;
           if ( v45 != nullptr && __sync_fetch_and_add((volatile int32_t *)v45, 0xFFFFFFFF) == 1 )
           {
             v30 = v8;
-            glitch::core::detail::SSharedStringHeapEntry::SData::release(v9, v16);
+            glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v9);
             v8 = v30;
           }
           if ( v39 == v8 )
@@ -16254,8 +16249,7 @@ int sub_8784B0(uint32_t *a1)
             v37 = *((glitch::video::CMaterialRenderer::Self **)v40 + 1);
             v46 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                            (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"NormalMap",
-                                                                           nullptr,
-                                                                           v22);
+                                                                           nullptr);
             v12 = glitch::video::CMaterialRenderer::getTechniqueID(v37, (const glitch::core::SSharedString::Self *)&v46);
             v13 = v46;
             if ( v46 != nullptr )
@@ -16266,14 +16260,13 @@ int sub_8784B0(uint32_t *a1)
             v31 = *((glitch::video::CMaterialRenderer::Self **)v40 + 1);
             v47 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                            (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"IrradianceNormalMapAlpha",
-                                                                           nullptr,
-                                                                           v22);
+                                                                           nullptr);
             v10 = glitch::video::CMaterialRenderer::getTechniqueID(v31, (const glitch::core::SSharedString::Self *)&v47);
             v11 = v47;
             if ( v47 != nullptr && __sync_fetch_and_add((volatile int32_t *)v47, 0xFFFFFFFF) == 1 )
             {
               v32 = v10;
-              glitch::core::detail::SSharedStringHeapEntry::SData::release(v11, v17);
+              glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v11);
               v10 = v32;
             }
             if ( v39 != v10 )
@@ -16281,8 +16274,7 @@ int sub_8784B0(uint32_t *a1)
             v33 = *((glitch::video::CMaterialRenderer::Self **)v40 + 1);
             v48 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                            (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"NormalMapAlpha",
-                                                                           nullptr,
-                                                                           v23);
+                                                                           nullptr);
             v12 = glitch::video::CMaterialRenderer::getTechniqueID(v33, (const glitch::core::SSharedString::Self *)&v48);
             v13 = v48;
             if ( v48 != nullptr )
@@ -16291,7 +16283,7 @@ LABEL_29:
               if ( __sync_fetch_and_add((volatile int32_t *)v13, 0xFFFFFFFF) == 1 )
               {
                 v35 = v12;
-                glitch::core::detail::SSharedStringHeapEntry::SData::release(v13, v18);
+                glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v13);
                 v12 = v35;
               }
             }
@@ -16547,20 +16539,19 @@ int sub_879B80(uint32_t *a1)
       v3 = *((glf::Self ***)v41 + 1);
       if ( v3 != nullptr )
         sub_8B1B00(*((uint32_t *)v41 + 1));
-      if ( glf::Strnicmp(v3[2], "CharacterShader-fx", (const char *)&word_12, v24) != 0 )
+      if ( glf::Strnicmp(v3[2], "CharacterShader-fx", (const char *)&word_12) != 0 )
         goto LABEL_3;
       v40 = *((uint8_t *)v41 + 8);
       v25 = *((glitch::video::CMaterialRenderer::Self **)v41 + 1);
       v42 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                      (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"Irradiance",
-                                                                     nullptr,
-                                                                     v19);
+                                                                     nullptr);
       TechniqueID = glitch::video::CMaterialRenderer::getTechniqueID(v25, (const glitch::core::SSharedString::Self *)&v42);
       v5 = v42;
       if ( v42 != nullptr && __sync_fetch_and_add((volatile int32_t *)v42, 0xFFFFFFFF) == 1 )
       {
         v26 = TechniqueID;
-        glitch::core::detail::SSharedStringHeapEntry::SData::release(v5, v14);
+        glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v5);
         TechniqueID = v26;
       }
       if ( v40 == TechniqueID )
@@ -16568,8 +16559,7 @@ int sub_879B80(uint32_t *a1)
         v34 = *((glitch::video::CMaterialRenderer::Self **)v41 + 1);
         v43 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                        (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"Basic",
-                                                                       nullptr,
-                                                                       v20);
+                                                                       nullptr);
         v12 = glitch::video::CMaterialRenderer::getTechniqueID(v34, (const glitch::core::SSharedString::Self *)&v43);
         v13 = v43;
         if ( v43 != nullptr )
@@ -16580,14 +16570,13 @@ int sub_879B80(uint32_t *a1)
         v27 = *((glitch::video::CMaterialRenderer::Self **)v41 + 1);
         v44 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                        (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"IrradianceAlpha",
-                                                                       nullptr,
-                                                                       v20);
+                                                                       nullptr);
         v6 = glitch::video::CMaterialRenderer::getTechniqueID(v27, (const glitch::core::SSharedString::Self *)&v44);
         v7 = v44;
         if ( v44 != nullptr && __sync_fetch_and_add((volatile int32_t *)v44, 0xFFFFFFFF) == 1 )
         {
           v28 = v6;
-          glitch::core::detail::SSharedStringHeapEntry::SData::release(v7, v15);
+          glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v7);
           v6 = v28;
         }
         if ( v40 == v6 )
@@ -16595,8 +16584,7 @@ int sub_879B80(uint32_t *a1)
           v36 = *((glitch::video::CMaterialRenderer::Self **)v41 + 1);
           v45 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                          (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"BasicAlpha",
-                                                                         nullptr,
-                                                                         v21);
+                                                                         nullptr);
           v12 = glitch::video::CMaterialRenderer::getTechniqueID(v36, (const glitch::core::SSharedString::Self *)&v45);
           v13 = v45;
           if ( v45 != nullptr )
@@ -16607,14 +16595,13 @@ int sub_879B80(uint32_t *a1)
           v29 = *((glitch::video::CMaterialRenderer::Self **)v41 + 1);
           v46 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                          (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"IrradianceNormalMap",
-                                                                         nullptr,
-                                                                         v21);
+                                                                         nullptr);
           v8 = glitch::video::CMaterialRenderer::getTechniqueID(v29, (const glitch::core::SSharedString::Self *)&v46);
           v9 = v46;
           if ( v46 != nullptr && __sync_fetch_and_add((volatile int32_t *)v46, 0xFFFFFFFF) == 1 )
           {
             v30 = v8;
-            glitch::core::detail::SSharedStringHeapEntry::SData::release(v9, v16);
+            glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v9);
             v8 = v30;
           }
           if ( v40 == v8 )
@@ -16622,8 +16609,7 @@ int sub_879B80(uint32_t *a1)
             v37 = *((glitch::video::CMaterialRenderer::Self **)v41 + 1);
             v47 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                            (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"NormalMap",
-                                                                           nullptr,
-                                                                           v22);
+                                                                           nullptr);
             v12 = glitch::video::CMaterialRenderer::getTechniqueID(v37, (const glitch::core::SSharedString::Self *)&v47);
             v13 = v47;
             if ( v47 != nullptr )
@@ -16634,14 +16620,13 @@ int sub_879B80(uint32_t *a1)
             v31 = *((glitch::video::CMaterialRenderer::Self **)v41 + 1);
             v48 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                            (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"IrradianceNormalMapAlpha",
-                                                                           nullptr,
-                                                                           v22);
+                                                                           nullptr);
             v10 = glitch::video::CMaterialRenderer::getTechniqueID(v31, (const glitch::core::SSharedString::Self *)&v48);
             v11 = v48;
             if ( v48 != nullptr && __sync_fetch_and_add((volatile int32_t *)v48, 0xFFFFFFFF) == 1 )
             {
               v32 = v10;
-              glitch::core::detail::SSharedStringHeapEntry::SData::release(v11, v17);
+              glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v11);
               v10 = v32;
             }
             if ( v40 != v10 )
@@ -16649,8 +16634,7 @@ int sub_879B80(uint32_t *a1)
             v33 = *((glitch::video::CMaterialRenderer::Self **)v41 + 1);
             v49 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                            (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"NormalMapAlpha",
-                                                                           nullptr,
-                                                                           v23);
+                                                                           nullptr);
             v12 = glitch::video::CMaterialRenderer::getTechniqueID(v33, (const glitch::core::SSharedString::Self *)&v49);
             v13 = v49;
             if ( v49 != nullptr )
@@ -16659,7 +16643,7 @@ LABEL_29:
               if ( __sync_fetch_and_add((volatile int32_t *)v13, 0xFFFFFFFF) == 1 )
               {
                 v35 = v12;
-                glitch::core::detail::SSharedStringHeapEntry::SData::release(v13, v18);
+                glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v13);
                 v12 = v35;
               }
             }
@@ -28364,8 +28348,8 @@ int sub_8A2310(int a1, int *a2, float *a3)
   if ( v6 != -4 )
   {
     v13 = 8 * (v6 + 4);
-    v4 = (float *)glitch::core::allocProcessBuffer(v13, (int)(uintptr_t)(v25));
-    v27 = (float *)glitch::core::allocProcessBuffer(v13, v26);
+    v4 = (float *)glitch::core::allocProcessBuffer(v13);
+    v27 = (float *)glitch::core::allocProcessBuffer(v13);
     v5 = *a2;
     v6 = (a2[1] - *a2) >> 4;
     v7 = v6;
@@ -28440,9 +28424,9 @@ int sub_8A2310(int a1, int *a2, float *a3)
     }
   }
   if ( v27 != nullptr )
-    glitch::core::releaseProcessBuffer((glitch::core::Self *)v27, v25);
+    glitch::core::releaseProcessBuffer((glitch::core::Self *)v27);
   if ( v4 != nullptr )
-    glitch::core::releaseProcessBuffer((glitch::core::Self *)v4, v25);
+    glitch::core::releaseProcessBuffer((glitch::core::Self *)v4);
   return v11;
 }
 
@@ -29332,7 +29316,7 @@ void sub_8A80B0(const void *a1_raw, std::vector<GLFUtils::FileListEntry> *a2, ui
   dir_vec.v28 = nullptr;
   dir_vec.v29 = nullptr;
   dir_vec.v30 = 0;
-  GLFUtils::ListDir((GLFUtils::Self *)&dir_vec.v28, a2, (const char *)a3, true, false);
+  GLFUtils::ListDir((GLFUtils::Self *)&dir_vec.v28, a2, (const char *)a3, true);
   v3 = (char *)dir_vec.v28;
   v21 = dir_vec.v29;
   if ( dir_vec.v28 != dir_vec.v29 )
@@ -36968,14 +36952,13 @@ int sub_8B3570(glitch::video::CMaterialRenderer::Self *a1, glitch::core::detail:
 
   v7 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                 a2,
-                                                                nullptr,
-                                                                v5);
+                                                                nullptr);
   result = glitch::video::CMaterialRenderer::getTechniqueID(a1, (const glitch::core::SSharedString::Self *)&v7);
   v3 = v7;
   if ( v7 != nullptr && __sync_fetch_and_add((volatile int32_t *)v7, 0xFFFFFFFF) == 1 )
   {
     v6 = result;
-    glitch::core::detail::SSharedStringHeapEntry::SData::release(v3, v4);
+    glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v3);
     return v6;
   }
   return result;
@@ -38171,7 +38154,7 @@ int (**sub_8B5180(int a1))(int)
       if ( v10 != nullptr && __sync_fetch_and_add((volatile int32_t *)v10, 0xFFFFFFFF) == 1 )
       {
         v13 = i;
-        glitch::core::detail::SSharedStringHeapEntry::SData::release(v10, v12);
+        glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v10);
         i = v13;
       }
     }
@@ -46459,8 +46442,7 @@ int sub_8C57E0(__m128d a1, void *a2_ptr, int a3, int a4, uint32_t *a5)
   glitch::streaming::CLodPreloadStreamingModule::Construct(v14, v5 + 9, 1);
   v15 = (volatile int32_t *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                      (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"A_prelod",
-                                     (const char *)&dword_0 + 1,
-                                     false);
+                                     (const char *)&dword_0 + 1);
   v36 = (int *)(v5 + 10);
   v16 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self **)v5[11];
   v10 = v16 == (glitch::core::detail::SSharedStringHeapEntry::SData::Self **)v5[12];
@@ -46485,8 +46467,7 @@ int sub_8C57E0(__m128d a1, void *a2_ptr, int a3, int a4, uint32_t *a5)
   }
   if ( v15 != nullptr && __sync_fetch_and_add(v15, 0xFFFFFFFF) == 1 )
     glitch::core::detail::SSharedStringHeapEntry::SData::release(
-      (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)v15,
-      nullptr);
+      (const char **)(glitch::core::detail::SSharedStringHeapEntry::SData::Self *)v15);
   v18 = *(uint32_t *)(v5[11] - 4);
   v19 = 0;
   v44[1] = v14;
@@ -46497,8 +46478,7 @@ int sub_8C57E0(__m128d a1, void *a2_ptr, int a3, int a4, uint32_t *a5)
   sub_8C5650(a1, (int)(uintptr_t)(v38), v5 + 2, (unsigned int **)v42);
   v21 = (volatile int32_t *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                      (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"B_lod",
-                                     (const char *)&dword_0 + 1,
-                                     false);
+                                     (const char *)&dword_0 + 1);
   v22 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self **)v5[11];
   v10 = v22 == (glitch::core::detail::SSharedStringHeapEntry::SData::Self **)v5[12];
   v41 = v21;
@@ -46526,8 +46506,7 @@ int sub_8C57E0(__m128d a1, void *a2_ptr, int a3, int a4, uint32_t *a5)
   {
     v34 = v23;
     glitch::core::detail::SSharedStringHeapEntry::SData::release(
-      (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)v21,
-      nullptr);
+      (const char **)(glitch::core::detail::SSharedStringHeapEntry::SData::Self *)v21);
     v23 = v34;
   }
   v24 = *(uint32_t *)(v5[11] - 4);

@@ -50,7 +50,7 @@ LABEL_8:
   }
   v6 = *((double **)v5 + 3);
 LABEL_9:
-  if ( (uint8_t)gameswf::ASString::toNumber((gameswf::ASString::Self *)v9, v6, lpdso_handle_4) != 0 )
+  if ( (uint8_t)gameswf::ASString::toNumber((gameswf::ASString::Self *)v9, v6) != 0 )
     return gameswf::ASValue::setDouble(*(gameswf::ASValue::Self **)a1, v9[0]);
 LABEL_2:
   v1 = *(gameswf::ASValue::Self **)a1;

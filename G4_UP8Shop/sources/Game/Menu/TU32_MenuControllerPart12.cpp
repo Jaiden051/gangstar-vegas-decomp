@@ -2500,14 +2500,13 @@ LABEL_36:
       obj = *((glitch::video::CMaterialRenderer::Self **)v159 + 1);
       v172 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                       (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"Irradiance",
-                                                                      nullptr,
-                                                                      v98);
+                                                                      nullptr);
       TechniqueID = glitch::video::CMaterialRenderer::getTechniqueID(obj, (const glitch::core::SSharedString::Self *)&v172);
       v7 = v172;
       if ( v172 != nullptr && __sync_fetch_and_add((volatile int32_t *)v172, 0xFFFFFFFF) == 1 )
       {
         obja = TechniqueID;
-        glitch::core::detail::SSharedStringHeapEntry::SData::release(v7, v68);
+        glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v7);
         TechniqueID = obja;
       }
       v8 = v159;
@@ -2516,14 +2515,13 @@ LABEL_36:
         objbn = *((glitch::video::CMaterialRenderer::Self **)v159 + 1);
         v173 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                         (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"Basic",
-                                                                        nullptr,
-                                                                        v92);
+                                                                        nullptr);
         v56 = glitch::video::CMaterialRenderer::getTechniqueID(objbn, (const glitch::core::SSharedString::Self *)&v173);
         v57 = v173;
         if ( v173 != nullptr && __sync_fetch_and_add((volatile int32_t *)v173, 0xFFFFFFFF) == 1 )
         {
           objbo = v56;
-          glitch::core::detail::SSharedStringHeapEntry::SData::release(v57, v87);
+          glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v57);
           v56 = objbo;
         }
         v8 = v159;
@@ -2532,14 +2530,13 @@ LABEL_36:
       objb = *((glitch::video::CMaterialRenderer::Self **)v8 + 1);
       v174 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                       (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"IrradianceGold",
-                                                                      nullptr,
-                                                                      v92);
+                                                                      nullptr);
       v9 = glitch::video::CMaterialRenderer::getTechniqueID(objb, (const glitch::core::SSharedString::Self *)&v174);
       v10 = v174;
       if ( v174 != nullptr && __sync_fetch_and_add((volatile int32_t *)v174, 0xFFFFFFFF) == 1 )
       {
         objc = v9;
-        glitch::core::detail::SSharedStringHeapEntry::SData::release(v10, v69);
+        glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v10);
         v9 = objc;
       }
       v11 = v159;
@@ -2548,14 +2545,13 @@ LABEL_36:
         objbl = *((glitch::video::CMaterialRenderer::Self **)v159 + 1);
         v175 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                         (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"BasicGold",
-                                                                        nullptr,
-                                                                        v93);
+                                                                        nullptr);
         v54 = glitch::video::CMaterialRenderer::getTechniqueID(objbl, (const glitch::core::SSharedString::Self *)&v175);
         v55 = v175;
         if ( v175 != nullptr && __sync_fetch_and_add((volatile int32_t *)v175, 0xFFFFFFFF) == 1 )
         {
           objbm = v54;
-          glitch::core::detail::SSharedStringHeapEntry::SData::release(v55, v86);
+          glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v55);
           v54 = objbm;
         }
         v11 = v159;
@@ -2564,14 +2560,13 @@ LABEL_36:
       objd = *((glitch::video::CMaterialRenderer::Self **)v11 + 1);
       v176 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                       (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"IrradianceAlpha",
-                                                                      nullptr,
-                                                                      v93);
+                                                                      nullptr);
       v12 = glitch::video::CMaterialRenderer::getTechniqueID(objd, (const glitch::core::SSharedString::Self *)&v176);
       v13 = v176;
       if ( v176 != nullptr && __sync_fetch_and_add((volatile int32_t *)v176, 0xFFFFFFFF) == 1 )
       {
         obje = v12;
-        glitch::core::detail::SSharedStringHeapEntry::SData::release(v13, v70);
+        glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v13);
         v12 = obje;
       }
       v14 = v159;
@@ -2580,14 +2575,13 @@ LABEL_36:
         objbv = *((glitch::video::CMaterialRenderer::Self **)v159 + 1);
         v177 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                         (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"BasicAlpha",
-                                                                        nullptr,
-                                                                        v94);
+                                                                        nullptr);
         v64 = glitch::video::CMaterialRenderer::getTechniqueID(objbv, (const glitch::core::SSharedString::Self *)&v177);
         v65 = v177;
         if ( v177 != nullptr && __sync_fetch_and_add((volatile int32_t *)v177, 0xFFFFFFFF) == 1 )
         {
           objbw = v64;
-          glitch::core::detail::SSharedStringHeapEntry::SData::release(v65, v91);
+          glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v65);
           v64 = objbw;
         }
         v14 = v159;
@@ -2596,14 +2590,13 @@ LABEL_36:
       objf = *((glitch::video::CMaterialRenderer::Self **)v14 + 1);
       v178 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                       (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"IrradianceNormalMap",
-                                                                      nullptr,
-                                                                      v94);
+                                                                      nullptr);
       v15 = glitch::video::CMaterialRenderer::getTechniqueID(objf, (const glitch::core::SSharedString::Self *)&v178);
       v16 = v178;
       if ( v178 != nullptr && __sync_fetch_and_add((volatile int32_t *)v178, 0xFFFFFFFF) == 1 )
       {
         objg = v15;
-        glitch::core::detail::SSharedStringHeapEntry::SData::release(v16, v71);
+        glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v16);
         v15 = objg;
       }
       v17 = v159;
@@ -2612,14 +2605,13 @@ LABEL_36:
         objbt = *((glitch::video::CMaterialRenderer::Self **)v159 + 1);
         v179 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                         (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"NormalMap",
-                                                                        nullptr,
-                                                                        v95);
+                                                                        nullptr);
         v62 = glitch::video::CMaterialRenderer::getTechniqueID(objbt, (const glitch::core::SSharedString::Self *)&v179);
         v63 = v179;
         if ( v179 != nullptr && __sync_fetch_and_add((volatile int32_t *)v179, 0xFFFFFFFF) == 1 )
         {
           objbu = v62;
-          glitch::core::detail::SSharedStringHeapEntry::SData::release(v63, v90);
+          glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v63);
           v62 = objbu;
         }
         v17 = v159;
@@ -2628,14 +2620,13 @@ LABEL_36:
       objh = *((glitch::video::CMaterialRenderer::Self **)v17 + 1);
       v180 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                       (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"IrradianceNormalMapGold",
-                                                                      nullptr,
-                                                                      v95);
+                                                                      nullptr);
       v18 = glitch::video::CMaterialRenderer::getTechniqueID(objh, (const glitch::core::SSharedString::Self *)&v180);
       v19 = v180;
       if ( v180 != nullptr && __sync_fetch_and_add((volatile int32_t *)v180, 0xFFFFFFFF) == 1 )
       {
         obji = v18;
-        glitch::core::detail::SSharedStringHeapEntry::SData::release(v19, v72);
+        glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v19);
         v18 = obji;
       }
       v20 = v159;
@@ -2644,14 +2635,13 @@ LABEL_36:
         objbr = *((glitch::video::CMaterialRenderer::Self **)v159 + 1);
         v181 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                         (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"NormalMapGold",
-                                                                        nullptr,
-                                                                        v96);
+                                                                        nullptr);
         v60 = glitch::video::CMaterialRenderer::getTechniqueID(objbr, (const glitch::core::SSharedString::Self *)&v181);
         v61 = v181;
         if ( v181 != nullptr && __sync_fetch_and_add((volatile int32_t *)v181, 0xFFFFFFFF) == 1 )
         {
           objbs = v60;
-          glitch::core::detail::SSharedStringHeapEntry::SData::release(v61, v89);
+          glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v61);
           v60 = objbs;
         }
         v20 = v159;
@@ -2660,14 +2650,13 @@ LABEL_36:
       objj = *((glitch::video::CMaterialRenderer::Self **)v20 + 1);
       v182 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                       (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"IrradianceNormalMapAlpha",
-                                                                      nullptr,
-                                                                      v96);
+                                                                      nullptr);
       v21 = glitch::video::CMaterialRenderer::getTechniqueID(objj, (const glitch::core::SSharedString::Self *)&v182);
       v22 = v182;
       if ( v182 != nullptr && __sync_fetch_and_add((volatile int32_t *)v182, 0xFFFFFFFF) == 1 )
       {
         objk = v21;
-        glitch::core::detail::SSharedStringHeapEntry::SData::release(v22, v73);
+        glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v22);
         v21 = objk;
       }
       if ( v158 == v21 )
@@ -2675,14 +2664,13 @@ LABEL_36:
         objbp = *((glitch::video::CMaterialRenderer::Self **)v159 + 1);
         v183[0] = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                            (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"NormalMapAlpha",
-                                                                           nullptr,
-                                                                           v97);
+                                                                           nullptr);
         v58 = glitch::video::CMaterialRenderer::getTechniqueID(objbp, (const glitch::core::SSharedString::Self *)v183);
         v59 = v183[0];
         if ( v183[0] != nullptr && __sync_fetch_and_add((volatile int32_t *)v183[0], 0xFFFFFFFF) == 1 )
         {
           objbq = v58;
-          glitch::core::detail::SSharedStringHeapEntry::SData::release(v59, v88);
+          glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v59);
           v58 = objbq;
         }
         v23 = v159;
@@ -2714,14 +2702,13 @@ LABEL_31:
     objn = *((glitch::video::CMaterialRenderer::Self **)v159 + 1);
     v160 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                     (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"Basic",
-                                                                    nullptr,
-                                                                    v98);
+                                                                    nullptr);
     v25 = glitch::video::CMaterialRenderer::getTechniqueID(objn, (const glitch::core::SSharedString::Self *)&v160);
     v26 = v160;
     if ( v160 != nullptr && __sync_fetch_and_add((volatile int32_t *)v160, 0xFFFFFFFF) == 1 )
     {
       objbi = v25;
-      glitch::core::detail::SSharedStringHeapEntry::SData::release(v26, v74);
+      glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v26);
       v27 = v159;
       if ( v158 != objbi )
         goto LABEL_46;
@@ -2736,14 +2723,13 @@ LABEL_31:
     objbj = *((glitch::video::CMaterialRenderer::Self **)v27 + 1);
     v161 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                     (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"Irradiance",
-                                                                    nullptr,
-                                                                    v99);
+                                                                    nullptr);
     v52 = glitch::video::CMaterialRenderer::getTechniqueID(objbj, (const glitch::core::SSharedString::Self *)&v161);
     v53 = v161;
     if ( v161 != nullptr && __sync_fetch_and_add((volatile int32_t *)v161, 0xFFFFFFFF) == 1 )
     {
       objbk = v52;
-      glitch::core::detail::SSharedStringHeapEntry::SData::release(v53, v85);
+      glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v53);
       v52 = objbk;
     }
     v27 = v159;
@@ -2752,14 +2738,13 @@ LABEL_46:
     objo = *((glitch::video::CMaterialRenderer::Self **)v27 + 1);
     v162 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                     (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"BasicGold",
-                                                                    nullptr,
-                                                                    v99);
+                                                                    nullptr);
     v28 = glitch::video::CMaterialRenderer::getTechniqueID(objo, (const glitch::core::SSharedString::Self *)&v162);
     v29 = v162;
     if ( v162 != nullptr && __sync_fetch_and_add((volatile int32_t *)v162, 0xFFFFFFFF) == 1 )
     {
       objbf = v28;
-      glitch::core::detail::SSharedStringHeapEntry::SData::release(v29, v75);
+      glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v29);
       v30 = v159;
       if ( v158 != objbf )
         goto LABEL_49;
@@ -2774,14 +2759,13 @@ LABEL_46:
     objbg = *((glitch::video::CMaterialRenderer::Self **)v30 + 1);
     v163 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                     (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"IrradianceGold",
-                                                                    nullptr,
-                                                                    v100);
+                                                                    nullptr);
     v50 = glitch::video::CMaterialRenderer::getTechniqueID(objbg, (const glitch::core::SSharedString::Self *)&v163);
     v51 = v163;
     if ( v163 != nullptr && __sync_fetch_and_add((volatile int32_t *)v163, 0xFFFFFFFF) == 1 )
     {
       objbh = v50;
-      glitch::core::detail::SSharedStringHeapEntry::SData::release(v51, v84);
+      glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v51);
       v50 = objbh;
     }
     v30 = v159;
@@ -2790,14 +2774,13 @@ LABEL_49:
     objp = *((glitch::video::CMaterialRenderer::Self **)v30 + 1);
     v164 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                     (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"BasicAlpha",
-                                                                    nullptr,
-                                                                    v100);
+                                                                    nullptr);
     v31 = glitch::video::CMaterialRenderer::getTechniqueID(objp, (const glitch::core::SSharedString::Self *)&v164);
     v32 = v164;
     if ( v164 != nullptr && __sync_fetch_and_add((volatile int32_t *)v164, 0xFFFFFFFF) == 1 )
     {
       objbc = v31;
-      glitch::core::detail::SSharedStringHeapEntry::SData::release(v32, v76);
+      glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v32);
       v33 = v159;
       if ( v158 != objbc )
         goto LABEL_52;
@@ -2812,14 +2795,13 @@ LABEL_49:
     objbd = *((glitch::video::CMaterialRenderer::Self **)v33 + 1);
     v165 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                     (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"IrradianceAlpha",
-                                                                    nullptr,
-                                                                    v101);
+                                                                    nullptr);
     v48 = glitch::video::CMaterialRenderer::getTechniqueID(objbd, (const glitch::core::SSharedString::Self *)&v165);
     v49 = v165;
     if ( v165 != nullptr && __sync_fetch_and_add((volatile int32_t *)v165, 0xFFFFFFFF) == 1 )
     {
       objbe = v48;
-      glitch::core::detail::SSharedStringHeapEntry::SData::release(v49, v83);
+      glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v49);
       v48 = objbe;
     }
     v33 = v159;
@@ -2828,14 +2810,13 @@ LABEL_52:
     objq = *((glitch::video::CMaterialRenderer::Self **)v33 + 1);
     v166 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                     (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"NormalMap",
-                                                                    nullptr,
-                                                                    v101);
+                                                                    nullptr);
     v34 = glitch::video::CMaterialRenderer::getTechniqueID(objq, (const glitch::core::SSharedString::Self *)&v166);
     v35 = v166;
     if ( v166 != nullptr && __sync_fetch_and_add((volatile int32_t *)v166, 0xFFFFFFFF) == 1 )
     {
       objz = v34;
-      glitch::core::detail::SSharedStringHeapEntry::SData::release(v35, v77);
+      glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v35);
       v36 = v159;
       if ( v158 != objz )
         goto LABEL_55;
@@ -2850,14 +2831,13 @@ LABEL_52:
     objba = *((glitch::video::CMaterialRenderer::Self **)v36 + 1);
     v167 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                     (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"IrradianceNormalMap",
-                                                                    nullptr,
-                                                                    v102);
+                                                                    nullptr);
     v46 = glitch::video::CMaterialRenderer::getTechniqueID(objba, (const glitch::core::SSharedString::Self *)&v167);
     v47 = v167;
     if ( v167 != nullptr && __sync_fetch_and_add((volatile int32_t *)v167, 0xFFFFFFFF) == 1 )
     {
       objbb = v46;
-      glitch::core::detail::SSharedStringHeapEntry::SData::release(v47, v82);
+      glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v47);
       v46 = objbb;
     }
     v36 = v159;
@@ -2866,14 +2846,13 @@ LABEL_55:
     objr = *((glitch::video::CMaterialRenderer::Self **)v36 + 1);
     v168 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                     (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"NormalMapGold",
-                                                                    nullptr,
-                                                                    v102);
+                                                                    nullptr);
     v37 = glitch::video::CMaterialRenderer::getTechniqueID(objr, (const glitch::core::SSharedString::Self *)&v168);
     v38 = v168;
     if ( v168 != nullptr && __sync_fetch_and_add((volatile int32_t *)v168, 0xFFFFFFFF) == 1 )
     {
       objw = v37;
-      glitch::core::detail::SSharedStringHeapEntry::SData::release(v38, v78);
+      glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v38);
       v39 = v159;
       if ( v158 != objw )
         goto LABEL_58;
@@ -2888,14 +2867,13 @@ LABEL_55:
     objx = *((glitch::video::CMaterialRenderer::Self **)v39 + 1);
     v169 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                     (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"IrradianceNormalMapGold",
-                                                                    nullptr,
-                                                                    v103);
+                                                                    nullptr);
     v44 = glitch::video::CMaterialRenderer::getTechniqueID(objx, (const glitch::core::SSharedString::Self *)&v169);
     v45 = v169;
     if ( v169 != nullptr && __sync_fetch_and_add((volatile int32_t *)v169, 0xFFFFFFFF) == 1 )
     {
       objy = v44;
-      glitch::core::detail::SSharedStringHeapEntry::SData::release(v45, v81);
+      glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v45);
       v44 = objy;
     }
     v39 = v159;
@@ -2904,14 +2882,13 @@ LABEL_58:
     objs = *((glitch::video::CMaterialRenderer::Self **)v39 + 1);
     v170 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                     (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"NormalMapAlpha",
-                                                                    nullptr,
-                                                                    v103);
+                                                                    nullptr);
     v40 = glitch::video::CMaterialRenderer::getTechniqueID(objs, (const glitch::core::SSharedString::Self *)&v170);
     v41 = v170;
     if ( v170 != nullptr && __sync_fetch_and_add((volatile int32_t *)v170, 0xFFFFFFFF) == 1 )
     {
       objv = v40;
-      glitch::core::detail::SSharedStringHeapEntry::SData::release(v41, v79);
+      glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v41);
       if ( v158 != objv )
         goto LABEL_30;
     }
@@ -2922,14 +2899,13 @@ LABEL_58:
     objt = *((glitch::video::CMaterialRenderer::Self **)v159 + 1);
     v171 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                     (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"IrradianceNormalMapAlpha",
-                                                                    nullptr,
-                                                                    v104);
+                                                                    nullptr);
     v42 = glitch::video::CMaterialRenderer::getTechniqueID(objt, (const glitch::core::SSharedString::Self *)&v171);
     v43 = v171;
     if ( v171 != nullptr && __sync_fetch_and_add((volatile int32_t *)v171, 0xFFFFFFFF) == 1 )
     {
       obju = v42;
-      glitch::core::detail::SSharedStringHeapEntry::SData::release(v43, v80);
+      glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v43);
       v42 = obju;
     }
     v23 = v159;

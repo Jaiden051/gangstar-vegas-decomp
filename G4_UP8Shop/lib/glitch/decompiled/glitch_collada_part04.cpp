@@ -3136,7 +3136,7 @@ static void g4_CAnimationFilter_dtor_d81b20(
 
   *self = (glitch::core::Self *)((uint32_t)(uintptr_t)&off_2079838);
   if ( *(self + 2) != nullptr )
-    glitch::core::releaseProcessBuffer(*(self + 2), v1);
+    glitch::core::releaseProcessBuffer(*(self + 2));
   glitch::collada::CAnimationFilterBase::Destroy((volatile int32_t **)self);
 }
 
@@ -3153,7 +3153,7 @@ static void g4_CAnimationFilter_dtor_d81b70(
 
   *self = (glitch::core::Self *)((uint32_t)(uintptr_t)&off_2079838);
   if ( *(self + 2) != nullptr )
-    glitch::core::releaseProcessBuffer(*(self + 2), v1);
+    glitch::core::releaseProcessBuffer(*(self + 2));
   glitch::collada::CAnimationFilterBase::Destroy((volatile int32_t **)self);
   operator delete(self);
 }
@@ -3220,7 +3220,7 @@ static void g4_CBlendingBuffer_dtor_d81f30(
 
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20795A0);
   if ( *((uint32_t *)self + 2) != 0 )
-    glitch::core::releaseProcessBuffer(*((glitch::core::Self **)self + 2), v1);
+    glitch::core::releaseProcessBuffer(*((glitch::core::Self **)self + 2));
   *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_2047EB8);
   if ( *((uint32_t *)self + 1) != 0 )
     sub_5459C0(*((volatile int32_t **)self + 1));
@@ -3275,7 +3275,7 @@ static void g4_CBlendingBuffer_dtor_d82060(
 
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20795A0);
   if ( *((uint32_t *)self + 2) != 0 )
-    glitch::core::releaseProcessBuffer(*((glitch::core::Self **)self + 2), v1);
+    glitch::core::releaseProcessBuffer(*((glitch::core::Self **)self + 2));
   *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_2047EB8);
   if ( *((uint32_t *)self + 1) != 0 )
     sub_5459C0(*((volatile int32_t **)self + 1));

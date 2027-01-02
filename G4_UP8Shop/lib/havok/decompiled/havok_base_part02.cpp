@@ -661,7 +661,7 @@ int hkStringPtr::printf(hkStringPtr::Self *self, char *a2, ...)
   while ( 1 )
   {
     v4 = v2 & 0x3FFFFFFF;
-    v5 = hkString::vsnprintf(buf.v11, v2 & 0x3FFFFFFF, v3, va, nullptr);
+    v5 = hkString::vsnprintf(buf.v11, v2 & 0x3FFFFFFF, v3, va);
     if ( v5 < v4 && v5 >= 0 )
       break;
     if ( v5 < 0 )
@@ -855,7 +855,7 @@ void hkMemorySnapshot::Construct(hkMemorySnapshot::Self *self, const hkMemorySna
     v20 = *((uint32_t *)i + 5);
     *((uint32_t *)i + 5) = v20 + 1;
     v40 = (int *)(*((uint32_t *)i + 4) + 44 * v20);
-    hkString::strNcpy((hkString::Self *)v40, (char *)(44 * v35 + *((uint32_t *)v36 + 4)), 0x20u, v30);
+    hkString::strNcpy((hkString::Self *)v40, (char *)(44 * v35 + *((uint32_t *)v36 + 4)), (char *)0x20u);
     v21 = *((uint32_t *)v36 + 4) + 44 * v35;
     v22 = v40[9];
     v23 = v40[10] & 0x3FFFFFFF;
@@ -2545,7 +2545,7 @@ LABEL_7:
     if ( *(uint32_t *)v11 == -1 )
       return v8 + 1;
   }
-  if ( hkString::strCmp(a2, *(const char **)(v11 + 4), v14) != 0 )
+  if ( hkString::strCmp(a2, *(const char **)(v11 + 4)) != 0 )
   {
     v9 = *(uint32_t *)self;
     v8 = *((uint32_t *)self + 2);
@@ -2740,7 +2740,7 @@ hkCachedHashMap<hkStringMapOperations, extContainerAllocator> * hkCachedHashMap_
         v9 = v5 + 12 * v8;
         if ( v7 == *(uint32_t *)v9 )
         {
-          if ( hkString::strCmp(v11, *(const char **)(v9 + 4), (const char *)v11) == 0 )
+          if ( hkString::strCmp(v11, *(const char **)(v9 + 4)) == 0 )
             break;
           v5 = *a2;
           v3 = a2[2];
@@ -2891,7 +2891,7 @@ int hkCachedHashMap_hkStringMapOperations_ex_c7ef5f::insert(hkCachedHashMap<hkSt
 LABEL_8:
     v9 = v8 & (v9 + 1);
   }
-  if ( hkString::strCmp(a2, *(const char **)(v13 + 4), (const char *)v16) != 0 )
+  if ( hkString::strCmp(a2, *(const char **)(v13 + 4)) != 0 )
   {
     v10 = *(uint32_t *)self;
     v8 = *((uint32_t *)self + 2);
@@ -3010,7 +3010,7 @@ int hkCachedHashMap_hkStringMapOperations_ex_c7ef5f::findOrInsertKey(hkCachedHas
 LABEL_9:
     v9 = *((uint32_t *)self + 2) & (v9 + 1);
   }
-  if ( hkString::strCmp(a2, *(const char **)(v12 + 4), v14) == 0 )
+  if ( hkString::strCmp(a2, *(const char **)(v12 + 4)) == 0 )
     return v9;
   v10 = *(uint32_t *)self;
   v12 = *(uint32_t *)self + v11;
@@ -3304,7 +3304,7 @@ int hkStringBuf::printf(hkStringBuf::Self *self, char *a2, ...)
   while ( 1 )
   {
     v2 = *((uint32_t *)self + 2) & 0x3FFFFFFF;
-    v3 = hkString::vsnprintf(*(hkString::Self **)self, v2, a2, va, v18);
+    v3 = hkString::vsnprintf(*(hkString::Self **)self, v2, a2, va);
     if ( v3 < v2 && v3 >= 0 )
       break;
     if ( v3 < 0 )
@@ -3496,7 +3496,7 @@ int hkStringBuf::appendPrintf(hkStringBuf::Self *self, char *a2, ...)
   while ( 1 )
   {
     v2 = buf.v19 & 0x3FFFFFFF;
-    v3 = hkString::vsnprintf(buf.v17, buf.v19 & 0x3FFFFFFF, v15, va, nullptr);
+    v3 = hkString::vsnprintf(buf.v17, buf.v19 & 0x3FFFFFFF, v15, va);
     if ( v3 < v2 && v3 >= 0 )
       break;
     if ( v3 < 0 )

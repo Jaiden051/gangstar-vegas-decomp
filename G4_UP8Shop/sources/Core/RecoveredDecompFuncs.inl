@@ -2766,7 +2766,7 @@ LABEL_11:
     if ( ++v8 >= v7 )
       goto LABEL_12;
   }
-  if ( hkString::strCmp(v9, v6, v13) != 0 )
+  if ( hkString::strCmp(v9, v6) != 0 )
   {
     v7 = a2[25];
     goto LABEL_11;
@@ -9277,12 +9277,12 @@ static int g4_glf_fs_GetDir_impl(int a1, int16_t a2)
       case 12288:
         return *(uint32_t *)(a1 + 20);
       case 24576:
-        s = (char *)glf::allocateEphemeralAllocation((glf::Self *)&reinterpret_cast<G4Elf32Sym *>(stru_7F4)->st_info, (unsigned int)(uintptr_t)v6);
+        s = (char *)glf::allocateEphemeralAllocation((glf::Self *)&reinterpret_cast<G4Elf32Sym *>(stru_7F4)->st_info);
         (*(void ( **)(uint32_t, int, char *))(**(uint32_t **)(a1 + 316) + 28))(*(uint32_t *)(a1 + 316), 2048, s);
         v5 = strlen(s);
         g4_std::string::assign(a1 + 28, s, v5);
         v8 = *(uint32_t *)(a1 + 28);
-        glf::freeEphemeralAllocation((glf::Self *)s, v7);
+        glf::freeEphemeralAllocation((glf::Self *)s);
         return v8;
       case 28672:
         return *(uint32_t *)(a1 + 32);
@@ -9524,11 +9524,11 @@ static int g4_glf_fs_RmDir_impl(int a1, char *a2, char *a3)
   char *s;
   uint8_t v6; // [esp+2Ch] [ebp-10h]
 
-  EphemeralAllocation = (glf::Self *)glf::allocateEphemeralAllocation((glf::Self *)&reinterpret_cast<G4Elf32Sym *>(stru_7F4)->st_info, (unsigned int)(uintptr_t)s);
+  EphemeralAllocation = (glf::Self *)glf::allocateEphemeralAllocation((glf::Self *)&reinterpret_cast<G4Elf32Sym *>(stru_7F4)->st_info);
   glf::Fs::ResolvePath(a1, a2, (unsigned int)(uintptr_t)a3, EphemeralAllocation, (char *)&reinterpret_cast<G4Elf32Sym *>(stru_7F4)->st_info);
   // Impl::MkDir/RmDir(impl, resolvedPath): the path argument was dropped by the lift.
   v6 = (*(int ( **)(uint32_t, char *))(**(uint32_t **)(a1 + 316) + 16))(*(uint32_t *)(a1 + 316), (char *)EphemeralAllocation);
-  glf::freeEphemeralAllocation(EphemeralAllocation, EphemeralAllocation);
+  glf::freeEphemeralAllocation(EphemeralAllocation);
   return v6;
 }
 
@@ -9539,11 +9539,11 @@ static int g4_glf_fs_MkDir_impl(int a1, char *a2, char *a3)
   char *s;
   uint8_t v6; // [esp+2Ch] [ebp-10h]
 
-  EphemeralAllocation = (glf::Self *)glf::allocateEphemeralAllocation((glf::Self *)&reinterpret_cast<G4Elf32Sym *>(stru_7F4)->st_info, (unsigned int)(uintptr_t)s);
+  EphemeralAllocation = (glf::Self *)glf::allocateEphemeralAllocation((glf::Self *)&reinterpret_cast<G4Elf32Sym *>(stru_7F4)->st_info);
   glf::Fs::ResolvePath(a1, a2, (unsigned int)(uintptr_t)a3, EphemeralAllocation, (char *)&reinterpret_cast<G4Elf32Sym *>(stru_7F4)->st_info);
   // Impl::MkDir/RmDir(impl, resolvedPath): the path argument was dropped by the lift.
   v6 = (*(int ( **)(uint32_t, char *))(**(uint32_t **)(a1 + 316) + 12))(*(uint32_t *)(a1 + 316), (char *)EphemeralAllocation);
-  glf::freeEphemeralAllocation(EphemeralAllocation, EphemeralAllocation);
+  glf::freeEphemeralAllocation(EphemeralAllocation);
   return v6;
 }
 
@@ -9680,7 +9680,7 @@ void glitch::collada::CRootSceneNode::Destroy(void *self)
         sub_5459C0((volatile int32_t *)((char *)v5 + *(uint32_t *)(*(uint32_t *)v5 - 16)));
       v7 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)v4[2];
       if ( v7 != nullptr && __sync_fetch_and_add((volatile int32_t *)v7, 0xFFFFFFFF) == 1 )
-        glitch::core::detail::SSharedStringHeapEntry::SData::release(v7, v34);
+        glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v7);
       sub_4EBE40((int)(uintptr_t)v4);
       if ( v6 == (glitch::collada::CRootSceneNode::Self *)(self_u32 + 107) )
         break;

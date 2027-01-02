@@ -795,7 +795,7 @@ char * glf::debugger::Tweakable::Vector4d::Construct(uint32_t *a1, char **a2)
       if ( v7 == nullptr )
         v7 = v5;
       v10 = v7;
-      sub_193A970((int)(uintptr_t)(&nptr), s, v7 - s, (int)(uintptr_t)(v11));
+      sub_193A970((int)(uintptr_t)(&nptr), s, v7 - s);
       v8 = strtod(nptr, (char **)&v11[1]);
       *(float *)&a1[v6] = v8;
       s = v10 + 1;

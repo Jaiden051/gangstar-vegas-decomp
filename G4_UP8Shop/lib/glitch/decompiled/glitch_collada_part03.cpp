@@ -1680,8 +1680,7 @@ int glitch::collada::CRootSceneNode::addSceneNodeAlias(
 
   v3 = (volatile int32_t *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                     a2,
-                                    (const char *)&dword_0 + 1,
-                                    v8);
+                                    (const char *)&dword_0 + 1);
   if ( a3 != nullptr )
     sub_8B1B00((volatile int32_t *)((char *)a3 + *(uint32_t *)(*(uint32_t *)a3 - 16) + 4));
   v4 = (char *)self + 428;
@@ -1715,8 +1714,7 @@ LABEL_9:
     result = __sync_fetch_and_add(v3, 0xFFFFFFFF);
     if ( result == 1 )
       return glitch::core::detail::SSharedStringHeapEntry::SData::release(
-               (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)v3,
-               v7);
+               (const char **)(glitch::core::detail::SSharedStringHeapEntry::SData::Self *)v3);
   }
   return result;
 }
@@ -1760,7 +1758,7 @@ glitch::collada::CRootSceneNode::Self *glitch::collada::CRootSceneNode::clearSce
         sub_5459C0((volatile int32_t *)&v3[*(uint32_t *)(*(uint32_t *)v3 - 16)]);
       v5 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)v2[2];
       if ( v5 != nullptr && __sync_fetch_and_add((volatile int32_t *)v5, 0xFFFFFFFF) == 1 )
-        glitch::core::detail::SSharedStringHeapEntry::SData::release(v5, v7);
+        glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v5);
       gll_operator_delete_arr((int)(uintptr_t)(v2));
       if ( v4 == v1 )
         break;
@@ -8866,7 +8864,7 @@ int glitch::collada::CSceneNodeAnimatorBlender::computeAnimationValues(float **a
     blendBuf.stride = v4;
     v6 = *((uint32_t *)blendBuf.cookie + 12) * (uint32_t)(uintptr_t)(v4);
     if ( v6 > 0 )
-      blendBuf.buf = (glitch::core::Self *)glitch::core::allocProcessBuffer(v6, 0);
+      blendBuf.buf = (glitch::core::Self *)glitch::core::allocProcessBuffer(v6);
   }
   v7 = (uint8_t)glitch::collada::CSceneNodeAnimatorBlender::prepareAnimationValues((uint32_t *)(a1), a2, (int)(uintptr_t)(&blendBuf)) == 0;
   result = 1;
@@ -8879,7 +8877,7 @@ int glitch::collada::CSceneNodeAnimatorBlender::computeAnimationValues(float **a
   if ( blendBuf.buf != nullptr )
   {
     v11 = result;
-    glitch::core::releaseProcessBuffer(blendBuf.buf, nullptr);
+    glitch::core::releaseProcessBuffer(blendBuf.buf);
     result = v11;
   }
   blendBuf.vptr = (void (**)(glitch::collada::detail::CBlendingBuffer<glitch::core::SProcessBufferAllocator<unsigned char, false>> *))&off_2047EB8;
@@ -8989,13 +8987,13 @@ volatile int32_t * glitch::collada::CSceneNodeAnimatorBlender::applyAnimationVal
       blendBuf.stride = v3;
       v5 = *((uint32_t *)blendBuf.cookie + 12) * (uint32_t)(uintptr_t)(v3);
       if ( v5 > 0 )
-        blendBuf.buf = (glitch::core::Self *)glitch::core::allocProcessBuffer(v5, 0);
+        blendBuf.buf = (glitch::core::Self *)glitch::core::allocProcessBuffer(v5);
     }
     if ( (uint8_t)glitch::collada::CSceneNodeAnimatorBlender::prepareAnimationValues((uint32_t *)(a1), a2, (int)(uintptr_t)(&blendBuf)) == 0 )
       glitch::collada::CSceneNodeAnimatorBlenderBase::applyBlendedValue((int)(uintptr_t)(v9), (uint32_t *)(&blendBuf), (int)(uintptr_t)(a1[13]), (int *)HIDWORD(a2));
     blendBuf.vptr = (void (**)(glitch::collada::detail::CBlendingBuffer<glitch::core::SProcessBufferAllocator<unsigned char, false>> *))(uintptr_t)(((uint32_t)(uintptr_t)&off_20795A0));
     if ( blendBuf.buf != nullptr )
-      glitch::core::releaseProcessBuffer(blendBuf.buf, nullptr);
+      glitch::core::releaseProcessBuffer(blendBuf.buf);
     blendBuf.vptr = (void (**)(glitch::collada::detail::CBlendingBuffer<glitch::core::SProcessBufferAllocator<unsigned char, false>> *))&off_2047EB8;
     result = blendBuf.cookie;
     if ( blendBuf.cookie != nullptr )
@@ -9690,7 +9688,7 @@ int glitch::collada::CSceneNodeAnimatorTrackBlender::computeAnimationValues(int 
     blendBuf.stride = 2;
     blendBuf.vptr = (void (**)(glitch::collada::detail::CBlendingBuffer<glitch::core::SProcessBufferAllocator<unsigned char, false>> *))(uintptr_t)(((uint32_t)(uintptr_t)&off_20795A0));
     if ( (int32_t)(2 * *((uint32_t *)v8 + 12)) > 0 )
-      blendBuf.buf = (glitch::core::Self *)glitch::core::allocProcessBuffer(2 * *((uint32_t *)v8 + 12), 0);
+      blendBuf.buf = (glitch::core::Self *)glitch::core::allocProcessBuffer(2 * *((uint32_t *)v8 + 12));
     v55 = *(uint32_t *)HIDWORD(a2);
     v9 = *(volatile int32_t **)(*(uint32_t *)HIDWORD(a2) + 12);
     v57 = v9;
@@ -9926,7 +9924,7 @@ LABEL_69:
       sub_5459C0(v57);
     blendBuf.vptr = (void (**)(glitch::collada::detail::CBlendingBuffer<glitch::core::SProcessBufferAllocator<unsigned char, false>> *))(uintptr_t)(((uint32_t)(uintptr_t)&off_20795A0));
     if ( blendBuf.buf != nullptr )
-      glitch::core::releaseProcessBuffer(blendBuf.buf, nullptr);
+      glitch::core::releaseProcessBuffer(blendBuf.buf);
     blendBuf.vptr = (void (**)(glitch::collada::detail::CBlendingBuffer<glitch::core::SProcessBufferAllocator<unsigned char, false>> *))&off_2047EB8;
     if ( blendBuf.cookie != nullptr )
     {
@@ -10081,7 +10079,7 @@ volatile int32_t * glitch::collada::CSceneNodeAnimatorTrackBlender::applyAnimati
   blendBuf.stride = 2;
   blendBuf.vptr = (void (**)(glitch::collada::detail::CBlendingBuffer<glitch::core::SProcessBufferAllocator<unsigned char, false>> *))(uintptr_t)(((uint32_t)(uintptr_t)&off_20795A0));
   if ( (int32_t)(2 * *((uint32_t *)v14 + 12)) > 0 )
-    blendBuf.buf = (glitch::core::Self *)glitch::core::allocProcessBuffer(2 * *((uint32_t *)v14 + 12), 0);
+    blendBuf.buf = (glitch::core::Self *)glitch::core::allocProcessBuffer(2 * *((uint32_t *)v14 + 12));
   v57 = 0.0;
   while ( 1 )
   {
@@ -10229,7 +10227,7 @@ volatile int32_t * glitch::collada::CSceneNodeAnimatorTrackBlender::applyAnimati
       }
       blendBuf.vptr = (void (**)(glitch::collada::detail::CBlendingBuffer<glitch::core::SProcessBufferAllocator<unsigned char, false>> *))(uintptr_t)(((uint32_t)(uintptr_t)&off_20795A0));
       if ( blendBuf.buf != nullptr )
-        glitch::core::releaseProcessBuffer(blendBuf.buf, nullptr);
+        glitch::core::releaseProcessBuffer(blendBuf.buf);
       blendBuf.vptr = (void (**)(glitch::collada::detail::CBlendingBuffer<glitch::core::SProcessBufferAllocator<unsigned char, false>> *))&off_2047EB8;
       if ( blendBuf.cookie != nullptr )
         sub_5459C0(blendBuf.cookie);
@@ -10259,7 +10257,7 @@ LABEL_77:
   }
   blendBuf.vptr = (void (**)(glitch::collada::detail::CBlendingBuffer<glitch::core::SProcessBufferAllocator<unsigned char, false>> *))(uintptr_t)(((uint32_t)(uintptr_t)&off_20795A0));
   if ( blendBuf.buf != nullptr )
-    glitch::core::releaseProcessBuffer(blendBuf.buf, nullptr);
+    glitch::core::releaseProcessBuffer(blendBuf.buf);
   blendBuf.vptr = (void (**)(glitch::collada::detail::CBlendingBuffer<glitch::core::SProcessBufferAllocator<unsigned char, false>> *))&off_2047EB8;
   if ( blendBuf.cookie != nullptr )
     sub_5459C0(blendBuf.cookie);
@@ -10683,7 +10681,7 @@ LABEL_29:
     sub_5459C0(v38);
   blendBuf.vptr = (int)((uint32_t)(uintptr_t)&off_20795A0);
   if ( blendBuf.buf != nullptr )
-    glitch::core::releaseProcessBuffer(blendBuf.buf, nullptr);
+    glitch::core::releaseProcessBuffer(blendBuf.buf);
   blendBuf.vptr = (int)(uintptr_t)(&off_2047EB8);
   if ( blendBuf.cookie != nullptr )
     sub_5459C0(blendBuf.cookie);
@@ -10742,7 +10740,7 @@ int glitch::collada::CSceneNodeAnimatorSynchronizedBlender::computeAnimationValu
       blendBuf.stride = v4;
       v6 = *((uint32_t *)blendBuf.cookie + 12) * v4;
       if ( v6 > 0 )
-        blendBuf.buf = (glitch::core::Self *)glitch::core::allocProcessBuffer(v6, 0);
+        blendBuf.buf = (glitch::core::Self *)glitch::core::allocProcessBuffer(v6);
     }
     glitch::collada::CSceneNodeAnimatorSynchronizedBlender::prepareAnimationValues(
       (glitch::collada::CAnimationFilterBase::Self **)a1,
@@ -10757,7 +10755,7 @@ int glitch::collada::CSceneNodeAnimatorSynchronizedBlender::computeAnimationValu
       (int)(uintptr_t)(a3));
     blendBuf.vptr = (int)((uint32_t)(uintptr_t)&off_20795A0);
     if ( blendBuf.buf != nullptr )
-      glitch::core::releaseProcessBuffer(blendBuf.buf, nullptr);
+      glitch::core::releaseProcessBuffer(blendBuf.buf);
     blendBuf.vptr = (int)(uintptr_t)(&off_2047EB8);
     result = 0;
     if ( blendBuf.cookie != nullptr )
@@ -10813,7 +10811,7 @@ volatile int32_t * glitch::collada::CSceneNodeAnimatorSynchronizedBlender::apply
     blendBuf.stride = v3;
     v5 = *((uint32_t *)blendBuf.cookie + 12) * v3;
     if ( v5 > 0 )
-      blendBuf.buf = (glitch::core::Self *)glitch::core::allocProcessBuffer(v5, 0);
+      blendBuf.buf = (glitch::core::Self *)glitch::core::allocProcessBuffer(v5);
   }
   glitch::collada::CSceneNodeAnimatorSynchronizedBlender::prepareAnimationValues(
     (glitch::collada::CAnimationFilterBase::Self **)a1,
@@ -10823,7 +10821,7 @@ volatile int32_t * glitch::collada::CSceneNodeAnimatorSynchronizedBlender::apply
   glitch::collada::CSceneNodeAnimatorBlenderBase::applyBlendedValue((int)(uintptr_t)(a1) + 40, (uint32_t *)(&blendBuf), *((uint32_t *)a1 + 13), a3);
   blendBuf.vptr = (int)((uint32_t)(uintptr_t)&off_20795A0);
   if ( blendBuf.buf != nullptr )
-    glitch::core::releaseProcessBuffer(blendBuf.buf, nullptr);
+    glitch::core::releaseProcessBuffer(blendBuf.buf);
   blendBuf.vptr = (int)(uintptr_t)(&off_2047EB8);
   result = blendBuf.cookie;
   if ( blendBuf.cookie != nullptr )

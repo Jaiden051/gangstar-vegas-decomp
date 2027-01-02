@@ -271,7 +271,7 @@ LABEL_4:
   sub_1903A70(v15);
   v16 = 0;
   v14[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
-  sub_193A970((int)(uintptr_t)(&v17), v2[1], *((uint32_t *)v2[1] - 3), (int)(uintptr_t)(&v10_alloc));
+  sub_193A970((int)(uintptr_t)(&v17), v2[1], *((uint32_t *)v2[1] - 3));
   v16 = 24;
   sub_1931CD0(v14, v17, 0, 0);
   sub_19119D0(v18, v14);

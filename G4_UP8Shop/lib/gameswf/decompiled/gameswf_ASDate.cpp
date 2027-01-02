@@ -29,7 +29,7 @@ int gameswf::ASDate::getYear(gameswf::ASValue::Self **a1)
     v1 = nullptr;
   Time = gameswf::ASDate::getTime(v1);
   LODWORD(v5) = HIDWORD(Time);
-  Year = (double)(int)gameswf::timer::getYear((gameswf::timer::Self *)Time, v5);
+  Year = (double)(int)gameswf::timer::getYear((gameswf::timer::Self *)Time);
   return gameswf::ASValue::setDouble(*a1, Year);
 }
 
@@ -58,7 +58,7 @@ int gameswf::ASDate::getSeconds(gameswf::ASValue::Self **a1)
     v1 = nullptr;
   Time = gameswf::ASDate::getTime(v1);
   LODWORD(v5) = HIDWORD(Time);
-  Seconds = (double)(int)gameswf::timer::getSeconds((gameswf::timer::Self *)Time, v5);
+  Seconds = (double)(int)gameswf::timer::getSeconds((gameswf::timer::Self *)Time);
   return gameswf::ASValue::setDouble(*a1, Seconds);
 }
 
@@ -78,7 +78,7 @@ int gameswf::ASDate::getMonth(gameswf::ASValue::Self **a1)
     v1 = nullptr;
   Time = gameswf::ASDate::getTime(v1);
   LODWORD(v5) = HIDWORD(Time);
-  Month = (double)(int)gameswf::timer::getMonth((gameswf::timer::Self *)Time, v5);
+  Month = (double)(int)gameswf::timer::getMonth((gameswf::timer::Self *)Time);
   return gameswf::ASValue::setDouble(*a1, Month);
 }
 
@@ -98,7 +98,7 @@ int gameswf::ASDate::getMinutes(gameswf::ASValue::Self **a1)
     v1 = nullptr;
   Time = gameswf::ASDate::getTime(v1);
   LODWORD(v5) = HIDWORD(Time);
-  Minutes = (double)(int)gameswf::timer::getMinutes((gameswf::timer::Self *)Time, v5);
+  Minutes = (double)(int)gameswf::timer::getMinutes((gameswf::timer::Self *)Time);
   return gameswf::ASValue::setDouble(*a1, Minutes);
 }
 
@@ -138,7 +138,7 @@ int gameswf::ASDate::getHours(gameswf::ASValue::Self **a1)
     v1 = nullptr;
   Time = gameswf::ASDate::getTime(v1);
   LODWORD(v5) = HIDWORD(Time);
-  Hours = (double)(int)gameswf::timer::getHours((gameswf::timer::Self *)Time, v5);
+  Hours = (double)(int)gameswf::timer::getHours((gameswf::timer::Self *)Time);
   return gameswf::ASValue::setDouble(*a1, Hours);
 }
 
@@ -158,7 +158,7 @@ int gameswf::ASDate::getFullYear(gameswf::ASValue::Self **a1)
     v1 = nullptr;
   Time = gameswf::ASDate::getTime(v1);
   LODWORD(v5) = HIDWORD(Time);
-  FullYear = (double)(int)gameswf::timer::getFullYear((gameswf::timer::Self *)Time, v5);
+  FullYear = (double)(int)gameswf::timer::getFullYear((gameswf::timer::Self *)Time);
   return gameswf::ASValue::setDouble(*a1, FullYear);
 }
 
@@ -178,7 +178,7 @@ int gameswf::ASDate::getDay(gameswf::ASValue::Self **a1)
     v1 = nullptr;
   Time = gameswf::ASDate::getTime(v1);
   LODWORD(v5) = HIDWORD(Time);
-  Day = (double)(int)gameswf::timer::getDay((gameswf::timer::Self *)Time, v5);
+  Day = (double)(int)gameswf::timer::getDay((gameswf::timer::Self *)Time);
   return gameswf::ASValue::setDouble(*a1, Day);
 }
 
@@ -198,7 +198,7 @@ int gameswf::ASDate::getDate(gameswf::ASValue::Self **a1)
     v1 = nullptr;
   Time = gameswf::ASDate::getTime(v1);
   LODWORD(v5) = HIDWORD(Time);
-  Date = (double)(int)gameswf::timer::getDate((gameswf::timer::Self *)Time, v5);
+  Date = (double)(int)gameswf::timer::getDate((gameswf::timer::Self *)Time);
   return gameswf::ASValue::setDouble(*a1, Date);
 }
 

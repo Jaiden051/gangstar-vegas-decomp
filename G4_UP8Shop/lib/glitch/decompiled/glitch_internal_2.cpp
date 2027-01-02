@@ -4235,13 +4235,13 @@ uint32_t * sub_E00F60(int a1, char *a2, ...)
   v5 = v2 + strlen(a2) + 3;
   if ( v5 != 0 )
   {
-    v8 = (char *)glitch::core::allocProcessBuffer(v5, (int)(uintptr_t)(src));
+    v8 = (char *)glitch::core::allocProcessBuffer(v5);
     v9 = strcpy(v8, s);
     strcpy(&v9[strlen(v9)], ": ");
     strcat(v9, a2);
     result = glitch::os::Printer::vlogf(3, (int)(uintptr_t)(v8), ((int)(uintptr_t)g4_va_cast<void *>(va)));
     if ( v8 != nullptr )
-      return (glitch::core::releaseProcessBuffer((glitch::core::Self *)v8, srca), (uint32_t *)0);
+      return (glitch::core::releaseProcessBuffer((glitch::core::Self *)v8), (uint32_t *)0);
   }
   else
   {
@@ -4685,7 +4685,7 @@ LABEL_30:
         v12 = nullptr;
         if ( !v10 )
           v12 = v11;
-        if ( (uint8_t)glitch::core::matchesPattern(v6, v12, v40) != 0 )
+        if ( (uint8_t)glitch::core::matchesPattern(v6, v12) != 0 )
         {
           ++v7;
           ++v8[4];
@@ -4856,7 +4856,7 @@ LABEL_8:
     LOBYTE(v16) = 1;
     if ( (uint32_t *)v14 != v15 )
       v16 = (unsigned int)memcmp(s1, (const void *)(v14 + 16), 4u) >> 31;
-    v9 = glitch::core::allocProcessBuffer(0x18u, (int)(uintptr_t)(s2));
+    v9 = glitch::core::allocProcessBuffer(0x18u);
     v10 = v9;
     if ( v9 != -16 )
     {
@@ -20082,8 +20082,8 @@ int sub_E30D90(int a1, int *a2, int a3)
     jpeg_start_compress(st_cinfo.v25, 1);
     v21 = 3 * *(uint32_t *)(v5 + 16);
     isProcessBufferHeapExcessEnabled = glitch::core::isProcessBufferHeapExcessEnabled(nullptr);
-    glitch::core::setProcessBufferHeapExcessEnabled((glitch::core::Self *)((char *)&dword_0 + 1), false);
-    if ( v21 != 0 && (v10 = (char *)glitch::core::allocProcessBuffer(v21, 0), v20 = v10, v10 != nullptr) )
+    glitch::core::setProcessBufferHeapExcessEnabled((glitch::core::Self *)((char *)&dword_0 + 1));
+    if ( v21 != 0 && (v10 = (char *)glitch::core::allocProcessBuffer(v21), v20 = v10, v10 != nullptr) )
     {
       v23 = v10;
       v11 = *a2;
@@ -20098,7 +20098,7 @@ int sub_E30D90(int a1, int *a2, int a3)
       }
       jpeg_finish_compress(st_cinfo.v25);
       jpeg_destroy_compress(st_cinfo.v25);
-      glitch::core::releaseProcessBuffer((glitch::core::Self *)v20, nullptr);
+      glitch::core::releaseProcessBuffer((glitch::core::Self *)v20);
       v9 = 1;
     }
     else
@@ -20107,7 +20107,7 @@ int sub_E30D90(int a1, int *a2, int a3)
       v9 = 0;
     }
     v18 = v9;
-    glitch::core::setProcessBufferHeapExcessEnabled((glitch::core::Self *)isProcessBufferHeapExcessEnabled, false);
+    glitch::core::setProcessBufferHeapExcessEnabled((glitch::core::Self *)isProcessBufferHeapExcessEnabled);
     return v18;
   }
   return result;
@@ -21872,7 +21872,7 @@ LABEL_50:
     {
 LABEL_52:
       v51 = (uint32_t **)*a1;
-      v41 = (uint32_t *)glitch::core::allocProcessBuffer(0x2Cu, v48);
+      v41 = (uint32_t *)glitch::core::allocProcessBuffer(0x2Cu);
       if ( v41 != nullptr )
       {
         v64 = v51[5];
@@ -21939,7 +21939,7 @@ LABEL_16:
         v63 = v17[3] + 4 - (v17[3] & 3);
       }
       v56 = v17[4] * v63 + 8;
-      v31 = (int *)glitch::core::allocProcessBuffer(v56, v48);
+      v31 = (int *)glitch::core::allocProcessBuffer(v56);
       v18 = 0;
       if ( v31 != nullptr )
         goto LABEL_30;
@@ -21959,7 +21959,7 @@ LABEL_16:
           v63 = v44 + 4 - (v44 & 3);
         }
         v56 = v63 * v45 + 8;
-        v31 = (int *)glitch::core::allocProcessBuffer(v56, v48);
+        v31 = (int *)glitch::core::allocProcessBuffer(v56);
         v18 = 0;
         if ( v31 != nullptr )
         {

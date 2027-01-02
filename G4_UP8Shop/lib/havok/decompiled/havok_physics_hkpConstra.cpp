@@ -2532,8 +2532,7 @@ int hkpConstraintUtils::convertToPowered(int a1, hkpConstraintMotor::Self *a2, c
         (hkError::Self *)0xABBA1B34,
         (int)(uintptr_t)(v33),
         "Constraint/Bilateral/hkpConstraintUtils.cpp",
-        (const char *)&dword_54 + 1,
-        v24);
+        (const char *)&dword_54 + 1);
       hkErrStream::Destroy((hkErrStream::Self *)v32);
       hkErrStream::Construct((hkErrStream::Self *)v32, (hkString::Self *)v33, 512);
       hkOstream::opShl((int)(uintptr_t)(v32), (hkString::Self *)"Only limited hinges and ragdoll constraints can be powered.");
@@ -2541,8 +2540,7 @@ int hkpConstraintUtils::convertToPowered(int a1, hkpConstraintMotor::Self *a2, c
         (hkError::Self *)0xABBA1B34,
         (int)(uintptr_t)(v33),
         "Constraint/Bilateral/hkpConstraintUtils.cpp",
-        (const char *)&dword_54 + 2,
-        v25);
+        (const char *)&dword_54 + 2);
       hkErrStream::Destroy((hkErrStream::Self *)v32);
       return 0;
     }
@@ -2873,8 +2871,7 @@ LABEL_13:
             (hkError::Self *)0xABBAD88D,
             (int)(uintptr_t)(v48),
             "Constraint/Chain/hkpConstraintChainUtil.cpp",
-            (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_114)->st_value,
-            savedregs);
+            (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_114)->st_value);
           hkErrStream::Destroy((hkErrStream::Self *)v39);
           if ( *((uint16_t *)v31 + 3) != 0 )
           {
@@ -2922,8 +2919,7 @@ LABEL_13:
       (hkError::Self *)0xABBAD88D,
       (int)(uintptr_t)(v48),
       "Constraint/Chain/hkpConstraintChainUtil.cpp",
-      &dword_10C[1],
-      savedregs);
+      &dword_10C[1]);
     hkErrStream::Destroy((hkErrStream::Self *)v39);
     if ( *((uint16_t *)v31 + 3) != 0 )
     {

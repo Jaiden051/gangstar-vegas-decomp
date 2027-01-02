@@ -171,7 +171,7 @@ long double gameswf::ASObject::toNumber(gameswf::ASObject::Self *self)
 
   v1 = (double *)G4_VCALL<int>(self, 12);
   v4[0] = 0.0;
-  if ( (uint8_t)gameswf::ASString::toNumber((gameswf::ASString::Self *)v4, v1, v3) != 0 )
+  if ( (uint8_t)gameswf::ASString::toNumber((gameswf::ASString::Self *)v4, v1) != 0 )
     return v4[0];
   else
     return gameswf::getNAN();

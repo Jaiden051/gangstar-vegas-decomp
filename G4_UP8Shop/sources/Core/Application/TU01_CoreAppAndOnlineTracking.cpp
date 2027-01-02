@@ -3689,7 +3689,7 @@ volatile int32_t * sub_4F4AD0(volatile int32_t *result, const char *a2)
         v21 = (volatile int32_t *)(v4 - 1);
       v30 = v21;
       v22 = (glf::Self *)G4_VCALL<int>(v21, 96);
-      v23 = (int)(uintptr_t)(glf::Stristr(v22, a2, v27));
+      v23 = (int)(uintptr_t)(glf::Stristr(v22, a2));
       v19 = v30;
       if ( v23 != 0 )
       {
@@ -5223,9 +5223,9 @@ uint32_t * sub_4F8100(uint32_t *a1, glwebtools::Codec::Self **a2)
   ss.sb_ptrs[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
   ss.str_ptr = &unk_213B814;
   sub_19119D0(ss.ios_rest, ss.sb_ptrs);
-  if ( (uint8_t)glwebtools::Codec::GenerateMD5(*a2, *((uint32_t *)*a2 - 3), (unsigned int)(uintptr_t)(md5_buf), v14) != 0 )
+  if ( (uint8_t)glwebtools::Codec::GenerateMD5(*a2, *((uint32_t *)*a2 - 3), (unsigned int)(uintptr_t)(md5_buf)) != 0 )
   {
-    sub_193A970((int)(uintptr_t)(&v26), md5_buf, 4, (int)(uintptr_t)(&v24_alloc[0]));
+    sub_193A970((int)(uintptr_t)(&v26), md5_buf, 4);
     v5 = strtol((const char *)v26, nullptr, 16);
     sub_192D620(&ss.sb_vptr, v5);
     g4_std::string::Destroy(&v26);
@@ -7418,9 +7418,9 @@ uint32_t * sub_4FDBE0(uint32_t *a1, int a2, glwebtools::Codec::Self **a3)
   ss.sb_ptrs[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
   ss.str_ptr = &unk_213B814;
   sub_19119D0(ss.ios_rest, ss.sb_ptrs);
-  if ( (uint8_t)glwebtools::Codec::GenerateMD5(*a3, *((uint32_t *)*a3 - 3), (unsigned int)(uintptr_t)(md5_buf), v15) != 0 )
+  if ( (uint8_t)glwebtools::Codec::GenerateMD5(*a3, *((uint32_t *)*a3 - 3), (unsigned int)(uintptr_t)(md5_buf)) != 0 )
   {
-    sub_193A970((int)(uintptr_t)(&v25), md5_buf, 4, (int)(uintptr_t)(&v23_alloc[0]));
+    sub_193A970((int)(uintptr_t)(&v25), md5_buf, 4);
     v6 = strtol((const char *)v25, nullptr, 16);
     sub_192D620(&ss.sb_vptr, v6);
     g4_std::string::Destroy(&v25);
@@ -20885,7 +20885,7 @@ int sub_51F8E0(int a1, int a2, char a3)
   g4_std::string::append((int)(uintptr_t)(v10), v4, v3);
   g4_std::string::append((int)(uintptr_t)(v10), "</font>", 7u);
   v5 = *(void (**)(int, glf::Self *, int))(*(uint32_t *)a2 + 20);
-  v6 = glf::Strlen(v10[0], v8);
+  v6 = glf::Strlen(v10[0]);
   v5(a2, v10[0], v6);
   return ((g4_std::string::Destroy(v10)), (int)0);
 }
@@ -21249,7 +21249,7 @@ void sub_5203F0(int *a1, char *a2, char *a3, int a4)
             v5 = nullptr;
           v29 = v5;
           v6 = (glf::Self *)G4_VCALL<int>(v5, 96);
-          if ( glf::Stristr(v6, a2, v23) != 0 )
+          if ( glf::Stristr(v6, a2) != 0 )
           {
             v32 = v29;
             __sync_add_and_fetch((uint32_t *)((char *)v29 + *(uint32_t *)(*v29 - 16) + 4), 1u);
@@ -21275,7 +21275,7 @@ void sub_5203F0(int *a1, char *a2, char *a3, int a4)
                 v8 = nullptr;
               v27 = v8;
               v9 = (glf::Self *)G4_VCALL<int>(v8, 96);
-              if ( glf::Stristr(v9, a2, v23) != 0 )
+              if ( glf::Stristr(v9, a2) != 0 )
               {
                 v33 = v27;
                 __sync_add_and_fetch((uint32_t *)((char *)v27 + *(uint32_t *)(*v27 - 16) + 4), 1u);
@@ -21301,7 +21301,7 @@ void sub_5203F0(int *a1, char *a2, char *a3, int a4)
                     v11 = nullptr;
                   v25 = v11;
                   v12 = (glf::Self *)G4_VCALL<int>(v11, 96);
-                  if ( glf::Stristr(v12, a2, v23) != 0 )
+                  if ( glf::Stristr(v12, a2) != 0 )
                   {
                     v34 = v25;
                     __sync_add_and_fetch((uint32_t *)((char *)v25 + *(uint32_t *)(*v25 - 16) + 4), 1u);
@@ -21323,7 +21323,7 @@ void sub_5203F0(int *a1, char *a2, char *a3, int a4)
                     if ( i != nullptr )
                       v15 = (int)(uintptr_t)(i - 1);
                     v16 = (glf::Self *)G4_VCALL<int>(v15, 96);
-                    if ( glf::Stristr(v16, a2, v23) != 0 )
+                    if ( glf::Stristr(v16, a2) != 0 )
                     {
                       v35 = (uint32_t *)v15;
                       __sync_add_and_fetch((volatile int32_t *)(v15 + *(uint32_t *)(*(uint32_t *)v15 - 16) + 4), 1u);
@@ -21579,7 +21579,7 @@ glitch::video::CMaterial::Self ** sub_520CC0(glitch::video::CMaterial::Self **a1
       v6 = (glf::Self *)(v5 + 4);
       if ( v5 == 0 )
         v6 = nullptr;
-      v7 = glf::Stricmp(v6, v15, v4) == 0;
+      v7 = glf::Stricmp(v6, v15) == 0;
       v8 = v16[0];
       if ( v7 )
         break;

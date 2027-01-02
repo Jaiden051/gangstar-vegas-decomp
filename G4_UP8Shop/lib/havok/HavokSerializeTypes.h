@@ -850,7 +850,6 @@ public:
     static hkPackfileData::Self * setContentsWithName(hkPackfileData::Self *self, void *a2);
     static int setPackfileClassNameRegistry(hkPackfileData::Self *self, const hkClassNameRegistry::Self *a2);
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkPackfileData::Self *>::value && g4_can_pass<A2, const hkClassNameRegistry::Self *>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2) { hkPackfileData::Construct(g4_arg_cast<hkPackfileData::Self *>(a1), g4_arg_cast<const hkClassNameRegistry::Self *>(a2)); }
-    template <typename A1, typename A2, typename A3> static inline hkPackfileData::Self * setContentsWithName(A1 a1, A2 a2, A3) { return hkPackfileData::setContentsWithName(g4_arg_cast<hkPackfileData::Self *>(a1), g4_arg_cast<void *>(a2)); }
 };
 
 // hkTypeManager (29A-5: sizeof=136, dsize=136, align=4; _ZTV 0x20a67d0 (28B, 5 slots))

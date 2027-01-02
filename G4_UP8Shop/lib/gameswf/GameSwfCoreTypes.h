@@ -784,7 +784,6 @@ public:
     static bool is(gameswf::Font::Self *self, int a2);
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::Self **>::value && g4_can_pass<A2, gameswf::Player::Self *>::value)), int>::type = 0> static inline gameswf::Font::Self * Construct(A1 a1, A2 a2) { return gameswf::Font::Construct(g4_arg_cast<gameswf::Self **>(a1), g4_arg_cast<gameswf::Player::Self *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::Self **>::value && g4_can_pass<A2, gameswf::Font::Self *>::value)), int>::type = 0> static inline int copyFrom(A1 a1, A2 a2) { return gameswf::Font::copyFrom(g4_arg_cast<gameswf::Self **>(a1), g4_arg_cast<gameswf::Font::Self *>(a2)); }
-    template <typename A1, typename A2, typename A3> static inline int readFontAlignzones(A1 a1, A2 a2, A3) { return gameswf::Font::readFontAlignzones(g4_arg_cast<gameswf::Font::Self *>(a1), g4_arg_cast<gameswf::Stream::Self *>(a2)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, gameswf::Self **>::value && g4_can_pass<A2, gameswf::Self **>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int readFontInfo(A1 a1, A2 a2, A3 a3) { return gameswf::Font::readFontInfo(g4_arg_cast<gameswf::Self **>(a1), g4_arg_cast<gameswf::Self **>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, gameswf::Font::Self *>::value && g4_can_pass<A2, gameswf::Stream::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, gameswf::MovieDefinitionSub::Self *>::value)), int>::type = 0> static inline int read(A1 a1, A2 a2, A3 a3, A4 a4) { return gameswf::Font::read(g4_arg_cast<gameswf::Font::Self *>(a1), g4_arg_cast<gameswf::Stream::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<gameswf::MovieDefinitionSub::Self *>(a4)); }
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, gameswf::Font::Self *>::value && g4_can_pass<A2, Glyph *>::value && g4_can_pass<A3, uint16_t>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value)), int>::type = 0> static inline bool getGlyph(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return gameswf::Font::getGlyph(g4_arg_cast<gameswf::Font::Self *>(a1), g4_arg_cast<Glyph *>(a2), g4_arg_cast<uint16_t>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5)); }
@@ -848,7 +847,6 @@ public:
     static bool is(gameswf::VideoStreamDefinition::Self *self, int a2);
     static void Destroy(gameswf::VideoStreamDefinition::Self *self);
     static void Destroy_ea1112160(gameswf::VideoStreamDefinition::Self *self);
-    template <typename A1, typename A2, typename A3, typename A4> static inline int read(A1 a1, A2 a2, A3 a3, A4) { return gameswf::VideoStreamDefinition::read(g4_arg_cast<gameswf::VideoStreamDefinition::Self *>(a1), g4_arg_cast<gameswf::Stream::Self *>(a2), g4_arg_cast<int>(a3)); }
 
     uint8_t m_rawData[24]; // +28..+51
 };

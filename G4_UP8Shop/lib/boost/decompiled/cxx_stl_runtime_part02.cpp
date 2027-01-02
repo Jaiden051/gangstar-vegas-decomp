@@ -9378,7 +9378,7 @@ uint32_t * sub_1920420(uint32_t *a1, int a2, int a3, bool a4, char a5, int a6, c
   v8 = (uint8_t *)(sub_191CFA0((int)(uintptr_t)(&loc)));
   v19 = sub_1901FF0();
   v16 = sub_191A680((int)(uintptr_t)(&v19), v13, 0, "%.*Lf", 0, val);
-  sub_1938A90((int)(uintptr_t)(v20), v16, 0, (int)(uintptr_t)(&alloc_tmp));
+  sub_1938A90((uint32_t *)(v20), v16, 0);
   dest0 = (void *)v20[0];
   if ( *(int *)(v20[0] - 4) >= 0 )
   {

@@ -1240,13 +1240,12 @@ int glitch::video::CGenericBaker::bake(int a1, int a2, int *a3, int a4)
   if ( v4 == nullptr
     || (v5 = a3[1]) == 0
     || (v6 = glitch::core::overridePrimitiveStream(
-               v4,
+               (volatile int32_t **)v4,
                *(const glitch::video::CPrimitiveStream::Self **)(a2 + 28),
                *(uint32_t *)(a2 + 32),
                v5,
                (glitch::video::CPrimitiveStream::Self *)a3[6],
-               a3[4] - *(uint32_t *)(a2 + 20),
-               v10),
+               a3[4] - *(uint32_t *)(a2 + 20)),
         result = 0,
         v6 != 0) )
   {
@@ -2129,14 +2128,14 @@ int glitch::video::processParameterProperties(glitch::video::Self *self, glitch:
     {
       if ( a5 != nullptr )
       {
-        v28 = glitch::video::guessShaderParameterType(a5, nullptr, n);
+        v28 = glitch::video::guessShaderParameterType(a5, nullptr);
         if ( v28 != 255 )
           goto LABEL_92;
       }
       v36 = nullptr;
       if ( *(uint32_t *)self != 0 )
         v36 = (glitch::video::Self *)(*(uint32_t *)self + 4);
-      v28 = glitch::video::guessShaderParameterType(v36, nullptr, n);
+      v28 = glitch::video::guessShaderParameterType(v36, nullptr);
       if ( v28 == 255 )
       {
         v35 = self;
@@ -2202,7 +2201,7 @@ LABEL_12:
             *v13 = 0;
             v41 = v23;
             v40 = v10;
-            v24 = glitch::video::guessShaderParameterType((glitch::video::Self *)v10, nullptr, na);
+            v24 = glitch::video::guessShaderParameterType((glitch::video::Self *)v10, nullptr);
             v12 = v41;
             if ( v24 == 255 )
             {
@@ -2282,14 +2281,14 @@ LABEL_8:
   }
   if ( a5 != nullptr )
   {
-    v9 = glitch::video::guessShaderParameterType(a5, nullptr, na);
+    v9 = glitch::video::guessShaderParameterType(a5, nullptr);
     if ( v9 != 255 )
       goto LABEL_25;
   }
   v27 = nullptr;
   if ( *(uint32_t *)self != 0 )
     v27 = (glitch::video::Self *)(*(uint32_t *)self + 4);
-  v9 = glitch::video::guessShaderParameterType(v27, nullptr, na);
+  v9 = glitch::video::guessShaderParameterType(v27, nullptr);
   if ( v9 == 255 )
   {
     v17 = self;
@@ -2410,7 +2409,7 @@ int glitch::video::preprocessShaderSource(glitch::video::Self *a1, void (**a2)(v
     {
       *((uint32_t *)v2 + 4) = 0;
       *((uint8_t *)v2 + 20) = 0;
-      glitch::core::releaseProcessBuffer((glitch::core::Self *)v2, v6);
+      glitch::core::releaseProcessBuffer((glitch::core::Self *)v2);
       if ( (char *)v4 == (char *)a2 )
         break;
       v2 = v4;
@@ -2418,7 +2417,7 @@ int glitch::video::preprocessShaderSource(glitch::video::Self *a1, void (**a2)(v
       v4 = *(void (**)(void *, const char *, const char *, char *, bool))v4;
       if ( v3 != nullptr && *((uint8_t *)v2 + 20) != 0 )
 LABEL_7:
-        glitch::core::releaseProcessBuffer(v3, v6);
+        glitch::core::releaseProcessBuffer(v3);
     }
   }
   *a2 = (void (*)(void *, const char *, const char *, char *, bool))a2;
@@ -6018,7 +6017,7 @@ int glitch::video::IVideoDriver::loadMaterialTechniqueMaps(glitch::video::CMater
   int v3;
   const boost::intrusive_ptr<glitch::io::IReadFile> *v5;
 
-  v2 = glitch::video::CMaterialRendererManager::SMaterialTechniqueMapsAccess::load(*(self + 113), a2, v5);
+  v2 = glitch::video::CMaterialRendererManager::SMaterialTechniqueMapsAccess::load(*(self + 113), (glitch::video::CMaterialRendererManager::Self *)a2);
   v3 = 0;
   if ( v2 != 0 )
   {
@@ -6877,7 +6876,7 @@ void glitch::video::CCommonGLDriverBase::initExtensions(glitch::video::CCommonGL
     v5 = v3 + 1;
     v20 = nullptr;
     if ( !v4 )
-      v20 = (glitch::core::Self *)glitch::core::allocProcessBuffer(v5, 0);
+      v20 = (glitch::core::Self *)glitch::core::allocProcessBuffer(v5);
     glitch::os::Printer::log((int)(uintptr_t)("Available OpenGL extensions:"), 1);
     v6 = *s;
     if ( *s != 0 )
@@ -6954,7 +6953,7 @@ LABEL_15:
         *v14 |= 0x40u;
 LABEL_23:
         if ( v20 != nullptr )
-          glitch::core::releaseProcessBuffer(v20, nullptr);
+          glitch::core::releaseProcessBuffer(v20);
         return;
       }
       v15 = *((uint32_t *)self + 717);
@@ -7577,8 +7576,7 @@ void glitch::video::C2DDriver::init(glitch::video::C2DDriver::Self *self)
       v13 = *(glitch::video::CMaterialRenderer::Self **)(*((uint32_t *)v1 + 4) + 4);
       v18 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                      (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"split",
-                                                                     nullptr,
-                                                                     v11);
+                                                                     nullptr);
       glitch::video::CMaterialRenderer::getTechniqueID(v13, (const glitch::core::SSharedString::Self *)&v18);
       boost::intrusive_ptr_SSharedStringHeapEntry_S_d44db5::Destroy(&v18);
     }
@@ -7604,8 +7602,7 @@ void glitch::video::C2DDriver::init(glitch::video::C2DDriver::Self *self)
       v14 = *(glitch::video::CMaterialRenderer::Self **)(*((uint32_t *)v1 + 6) + 4);
       v19[0] = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                         (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"split",
-                                                                        nullptr,
-                                                                        v12);
+                                                                        nullptr);
       glitch::video::CMaterialRenderer::getTechniqueID(v14, (const glitch::core::SSharedString::Self *)v19);
       boost::intrusive_ptr_SSharedStringHeapEntry_S_d44db5::Destroy(v19);
     }
@@ -8000,7 +7997,7 @@ int glitch::video::sortParameters(glitch::video::Self *self, glitch::video::SSha
   if ( (uint16_t)(uintptr_t)(a2) != 0 )
   {
     v2 = 16 * (uint16_t)(uintptr_t)(a2);
-    v3 = glitch::core::allocProcessBuffer(v2, v38);
+    v3 = glitch::core::allocProcessBuffer(v2);
     v45 = (glitch::core::Self *)v3;
     if ( self != (glitch::video::Self *)((char *)self + v2) )
     {
@@ -8234,7 +8231,7 @@ LABEL_18:
     }
     if ( v45 != nullptr )
 LABEL_42:
-      glitch::core::releaseProcessBuffer(v45, v39);
+      glitch::core::releaseProcessBuffer(v45);
   }
   return v44;
 }
@@ -14389,7 +14386,7 @@ LABEL_5:
   v11 = *((void **)self + 6);
   glBufferSubData(v2, (GLintptr)*((uint32_t *)self + 6), (GLsizeiptr)*((uint32_t *)self + 7), (const void *)v9);
   if ( (*((uint8_t *)self + 62) & 4) != 0 )
-    glitch::core::releaseProcessBuffer(v9, v11);
+    glitch::core::releaseProcessBuffer(v9);
   else
     gll_operator_delete_arr((int)(uintptr_t)(v9));
   *((uint16_t *)self + 31) &= 0xFFF9u;
@@ -14429,7 +14426,7 @@ void glitch::video::CCommonGLDriver<glitch::video::CProgrammableGLDriver<glitch:
     {
       v3 = *((glitch::core::Self **)self + 4);
       if ( (v2 & 4) != 0 )
-        glitch::core::releaseProcessBuffer(v3, v4);
+        glitch::core::releaseProcessBuffer(v3);
       else
         gll_operator_delete_arr((int)(uintptr_t)(v3));
       v1 = *((uint8_t *)self + 34);
@@ -14467,7 +14464,7 @@ void g4_dtor_deleting::dd_CBuffer_a58b77(void *self)
     {
       v3 = *((glitch::core::Self **)self + 4);
       if ( (v2 & 4) != 0 )
-        glitch::core::releaseProcessBuffer(v3, v4);
+        glitch::core::releaseProcessBuffer(v3);
       else
         gll_operator_delete_arr((int)(uintptr_t)(v3));
       v1 = *((uint8_t *)self + 34);
@@ -14967,7 +14964,7 @@ int glitch::video::CCommonGLDriver<glitch::video::CProgrammableGLDriver<glitch::
           else
           {
             v17 |= 4u;
-            v6 = glitch::core::allocProcessBuffer(a4, v20);
+            v6 = glitch::core::allocProcessBuffer(a4);
           }
           *((uint16_t *)self + 31) = v17 | 2;
         }
@@ -18740,7 +18737,7 @@ LABEL_42:
     }
     else
     {
-      v15 = glitch::core::allocProcessBuffer(v33, 0);
+      v15 = glitch::core::allocProcessBuffer(v33);
       v47 = (glitch::core::Self *)v15;
       v45 = (char *)v15;
       v16 = nullptr;
@@ -18770,7 +18767,7 @@ LABEL_42:
     operator delete[](v18);
   if ( v47 == nullptr )
     return v8;
-  glitch::core::releaseProcessBuffer(v47, nullptr);
+  glitch::core::releaseProcessBuffer(v47);
   return v8;
 }
 
@@ -18916,7 +18913,7 @@ LABEL_7:
   v4 = (glitch::core::Self *)v29[0];
 LABEL_8:
   if ( v4 != nullptr )
-    return ((glitch::core::releaseProcessBuffer(v4, v15)), (int)0);
+    return ((glitch::core::releaseProcessBuffer(v4)), (int)0);
   return result;
 }
 
@@ -19895,7 +19892,7 @@ LABEL_51:
     v25 = v24 * 2 * dword_20C15D4[1];
     if ( v25 != 0 )
     {
-      v48 = (uint16_t *)glitch::core::allocProcessBuffer(2 * v25, count);
+      v48 = (uint16_t *)glitch::core::allocProcessBuffer(2 * v25);
       v21 = *((uint16_t *)a2 + 11);
     }
     if ( v21 == 8 )
@@ -19936,7 +19933,7 @@ LABEL_51:
     PrimitiveCount = glitch::video::getPrimitiveCount(v21, *((uint32_t *)v3 + 2));
     glDrawElements(4u, 6 * PrimitiveCount, 0x1403u, v48);
     if ( v48 != nullptr )
-      glitch::core::releaseProcessBuffer((glitch::core::Self *)v48, counta);
+      glitch::core::releaseProcessBuffer((glitch::core::Self *)v48);
   }
   else
   {

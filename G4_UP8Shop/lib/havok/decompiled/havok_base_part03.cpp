@@ -467,7 +467,7 @@ hkClassEnum::Self * hkClassEnum::getValueOfName(hkClassEnum::Self *self, const c
   v4 = 0;
   if ( *((int *)a2 + 2) > 0 )
   {
-    while ( hkString::strCasecmp(a3, *(const char **)(*((uint32_t *)a2 + 1) + 8 * v4 + 4), v6) != 0 )
+    while ( hkString::strCasecmp(a3, *(const char **)(*((uint32_t *)a2 + 1) + 8 * v4 + 4)) != 0 )
     {
       if ( (int32_t)(*((uint32_t *)a2 + 2)) <= ++v4 )
         goto LABEL_6;
@@ -500,7 +500,7 @@ int hkClassEnum::getAttribute(hkClassEnum::Self *self, char *a2)
   v3 = 0;
   if ( (int)v2[1] <= 0 )
     return 0;
-  while ( hkString::strCmp(*(hkString::Self **)(*v2 + 12 * v3), a2, v5) != 0 )
+  while ( hkString::strCmp(*(hkString::Self **)(*v2 + 12 * v3), a2) != 0 )
   {
     if ( ++v3 >= (int32_t)v2[1] )
       return 0;
@@ -4953,8 +4953,7 @@ hkBsdSocket::Self * hkBsdSocket::pollForNewClient(hkBsdSocket::Self *self)
     (hkError::Self *)0xFFFFFFFF,
     (int)(uintptr_t)(v21),
     "System/Io/Platform/Bsd/hkBsdSocket.cpp",
-    (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_1D4)->st_name + 2,
-    v10);
+    (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_1D4)->st_name + 2);
   hkErrStream::Destroy((hkErrStream::Self *)v13);
   if ( v1 == -1 )
   {

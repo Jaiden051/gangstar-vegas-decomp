@@ -1857,7 +1857,7 @@ LABEL_13:
   if ( (uint8_t)(*v8 - 48) > 9u )
   {
 LABEL_28:
-    sub_119F570((int)(uintptr_t)(&v26), v24, v2, (int)(uintptr_t)(&v25));
+    sub_119F570((int)(uintptr_t)(&v26), v24, v2);
     sub_59E340(&v27, (char *)a0, &v26);
     g4_std::string::construct_copy(&v28, &v27);
     g4_std::string::append((int)(uintptr_t)(&v28), "' is not a number.", 0x12u);
@@ -5988,7 +5988,7 @@ int Json::StyledWriter::indent(Json::StyledWriter::Self *self)
   void *v2;
   uint16_t v3[3];
 
-  sub_1938A90((int)(uintptr_t)(&v3[1]), *((uint32_t *)self + 7), 32, (int)(uintptr_t)(v3));
+  sub_1938A90((uint32_t *)&v3[1], *((uint32_t *)self + 7), 32);
   g4_std::string::append_str((char *)self + 20, &v3[1]);
   result = *(uint32_t *)&v3[1];
   v2 = (void *)(*(uint32_t *)&v3[1] - 12);

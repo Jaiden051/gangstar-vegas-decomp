@@ -5960,7 +5960,7 @@ vox::EmitterHandle::Self * sub_AC3450(vox::EmitterHandle::Self *a1, int a2, int 
     goto LABEL_2;
   v23 = a5;
   v25 = (char *)a4;
-  if ( glf::Strlen(a4, v22) == 0 )
+  if ( glf::Strlen(a4) == 0 )
     goto LABEL_2;
   v8 = *(uint8_t *)(v5 + 72) == 0;
   v39_uid[0] = -1;
@@ -7313,7 +7313,7 @@ LABEL_54:
     v29 = a1 + 32;
     do
     {
-      while ( (int)glf::Stricmp(*(glf::Self **)(v28 + 16), *(const char **)&v58[1], v42) >= 0 )
+      while ( (int)glf::Stricmp(*(glf::Self **)(v28 + 16), *(const char **)&v58[1]) >= 0 )
       {
         v29 = v28;
         v28 = *(uint32_t *)(v28 + 8);
@@ -7327,7 +7327,7 @@ LABEL_49:
     v30 = v29;
     v31 = v54 == v29;
     v22 = v51;
-    if ( !v31 && (int)glf::Stricmp(*(glf::Self **)&v58[1], *(const char **)(v30 + 16), v42) >= 0 )
+    if ( !v31 && (int)glf::Stricmp(*(glf::Self **)&v58[1], *(const char **)(v30 + 16)) >= 0 )
     {
       if ( (*(uint32_t *)unk_20DA2A8) == 0 )
         goto LABEL_52;
@@ -7349,7 +7349,7 @@ LABEL_49:
       v35 = a1 + 32;
       do
       {
-        while ( (int)glf::Stricmp(*(glf::Self **)(v34 + 16), *(const char **)&v58[1], v42) >= 0 )
+        while ( (int)glf::Stricmp(*(glf::Self **)(v34 + 16), *(const char **)&v58[1]) >= 0 )
         {
           v35 = v34;
           v34 = *(uint32_t *)(v34 + 8);
@@ -7366,7 +7366,7 @@ LABEL_64:
       if ( !v31 )
       {
         v43 = v36;
-        v37 = glf::Stricmp(*(glf::Self **)&v58[1], *(const char **)(v36 + 16), v42);
+        v37 = glf::Stricmp(*(glf::Self **)&v58[1], *(const char **)(v36 + 16));
         v36 = v43;
         if ( v37 >= 0 )
           goto LABEL_67;

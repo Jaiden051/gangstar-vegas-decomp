@@ -1731,7 +1731,6 @@ namespace glitch { namespace core { namespace detail { namespace SIDedCollection
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::CMaterialRenderer::Self>, unsigned short, false, glitch::video::detail::materialrenderermanager::SProperties::Self, glitch::core::detail::sidedcollection::SValueTraits, 1> *>::value)), int>::type = 0> inline void Destroy(A1 a1) { glitch::core::detail::SIDedCollection_intrusive_ptr_video_CMat_699848::Destroy(g4_arg_cast<glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::CMaterialRenderer::Self>, unsigned short, false, glitch::video::detail::materialrenderermanager::SProperties::Self, glitch::core::detail::sidedcollection::SValueTraits, 1> *>(a1)); }
 } } } }
 namespace glitch { namespace video {
-  template <typename A1, typename A2, typename A3> inline int guessShaderParameterType(A1 a1, A2 a2, A3) { return glitch::video::guessShaderParameterType(g4_arg_cast<glitch::video::Self *>(a1), g4_arg_cast<const char *>(a2)); }
 } }
 namespace glitch { namespace video { namespace CMaterialRenderer {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::core::detail::SSharedStringHeapEntry::SData::Self ***>::value)), int>::type = 0> inline void Destroy(A1 a1) { glitch::video::CMaterialRenderer::Destroy(g4_arg_cast<glitch::core::detail::SSharedStringHeapEntry::SData::Self ***>(a1)); }
@@ -1835,7 +1834,6 @@ namespace glitch { namespace video { namespace CMaterialRendererManager { namesp
   int createPinkWireFrameRenderPass(glitch::video::CMaterialRendererManager::SCreationState::Self *self);
 } } } }
 namespace glitch { namespace video { namespace CMaterialRendererManager { namespace SMaterialTechniqueMapsAccess {
-  template <typename A1, typename A2, typename A3> inline int load(A1 a1, A2 a2, A3) { return glitch::video::CMaterialRendererManager::SMaterialTechniqueMapsAccess::load(g4_arg_cast<glitch::video::CMaterialRendererManager::SMaterialTechniqueMapsAccess::Self *>(a1), g4_arg_cast<glitch::video::CMaterialRendererManager::Self *>(a2)); }
 } } } }
 namespace glitch { namespace video { namespace CMaterialVertexAttributeMap {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, glitch::video::CMaterialVertexAttributeMap::Self **>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return glitch::video::CMaterialVertexAttributeMap::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<glitch::video::CMaterialVertexAttributeMap::Self **>(a2)); }

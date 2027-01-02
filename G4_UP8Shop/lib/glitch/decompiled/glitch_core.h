@@ -675,7 +675,7 @@
 // unsigned int glitch::core::vertex_data_allocator::SInPlaceMetaDataPolicy::deallocBlock( glitch::core::vertex_data_allocator::SInPlaceMetaDataPolicy *this, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5);
 // [0xf324b0] (54 bytes) glitch::core::detail::registerSharedStringHeapInit(void)
 // int glitch::core::detail::registerSharedStringHeapInit();
-// [0xf324f0] (751 bytes) glitch::core::detail::SSharedStringHeapEntry::SData::release(glitch::core::detail::SSharedStringHeapEntry::SData*)
+// [0xf324f0] (751 bytes) glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)glitch::core::detail::SSharedStringHeapEntry::SData*)
 // int glitch::core::detail::SSharedStringHeapEntry::SData::release(const char **this);
 // [0xf327e0] (124 bytes) glitch::core::detail::SSharedStringHeapEntry::commit(void)const
 // char *glitch::core::detail::SSharedStringHeapEntry::commit(const char ***this);

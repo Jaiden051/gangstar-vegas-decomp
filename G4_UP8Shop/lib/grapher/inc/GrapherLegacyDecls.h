@@ -1182,7 +1182,6 @@ template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::Actor
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void sub_C41250(A1 a1) { ::sub_C41250(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline void sub_C41360(A1 a1) { ::sub_C41360(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 namespace grapher {
-  template <typename A1, typename A2> inline bool IsGrapherModeOn(A1 a1, A2) { return grapher::IsGrapherModeOn(g4_arg_cast<grapher::Self *>(a1)); }
 }
 
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> inline int sub_81E9A0(A1 a1) { return ::sub_81E9A0(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }

@@ -91,7 +91,7 @@ int glitch::CTimer::setTime(glitch::CTimer::Self *self, glitch::os::Timer::Self 
 {
   unsigned int v3;
 
-  return glitch::os::Timer::setTime(a2, v3);
+  return glitch::os::Timer::setTime(a2);
 }
 
 // ----------------------------------------------------------------------------

@@ -314,7 +314,7 @@ int glf::AndroidOnKeyUp(glf::Self *self)
   glf::Keyboard::Self *Keyboard;
 
   InputMgr = (glf::InputManager::Self *)glf::GetInputMgr();
-  Keyboard = (glf::Keyboard::Self *)glf::InputManager::GetKeyboard(InputMgr, 0);
+  Keyboard = (glf::Keyboard::Self *)glf::InputManager::GetKeyboard(InputMgr);
   return glf::Keyboard::RaiseButtonEvent(Keyboard, (int)(uintptr_t)(self), false, (int)(uintptr_t)(self));
 }
 
@@ -328,7 +328,7 @@ int glf::AndroidOnKeyDown(glf::Self *self)
   glf::Keyboard::Self *Keyboard;
 
   InputMgr = (glf::InputManager::Self *)glf::GetInputMgr();
-  Keyboard = (glf::Keyboard::Self *)glf::InputManager::GetKeyboard(InputMgr, 0);
+  Keyboard = (glf::Keyboard::Self *)glf::InputManager::GetKeyboard(InputMgr);
   return glf::Keyboard::RaiseButtonEvent(Keyboard, (int)(uintptr_t)(self), true, (int)(uintptr_t)(self));
 }
 
@@ -399,19 +399,19 @@ int glf::AndroidAddTouchEvent(glf::Self *self, int a2, int a3, int a4)
     if ( self == (glf::Self *)((char *)&dword_0 + 1) )
     {
       InputMgr = (glf::InputManager::Self *)glf::GetInputMgr();
-      Gamepad = glf::InputManager::GetGamepad(InputMgr, 0);
+      Gamepad = glf::InputManager::GetGamepad(InputMgr);
       return glf::Gamepad::RaiseTouchEvent(Gamepad, 0, 216, a4, (float)a2, (float)a3, 1);
     }
     else if ( self == (glf::Self *)((char *)&dword_0 + 2) )
     {
       v7 = (glf::InputManager::Self *)glf::GetInputMgr();
-      v8 = glf::InputManager::GetGamepad(v7, 0);
+      v8 = glf::InputManager::GetGamepad(v7);
       return glf::Gamepad::RaiseTouchEvent(v8, 0, 217, a4, (float)a2, (float)a3, 1);
     }
     else if ( self == nullptr )
     {
       v5 = (glf::InputManager::Self *)glf::GetInputMgr();
-      v6 = glf::InputManager::GetGamepad(v5, 0);
+      v6 = glf::InputManager::GetGamepad(v5);
       return glf::Gamepad::RaiseTouchEvent(v6, 0, 218, a4, (float)a2, (float)a3, 1);
     }
   }
@@ -442,7 +442,7 @@ uint8_t * glf::UpdateKeyboard(glf::Self *self)
     {
       Instance = (glf::App::Self *)glf::App::GetInstance();
       InputMgr = (glf::InputManager::Self *)glf::App::GetInputMgr(Instance);
-      Keyboard = glf::InputManager::GetKeyboard(InputMgr, 0);
+      Keyboard = glf::InputManager::GetKeyboard(InputMgr);
       *(uint8_t *)(Keyboard + 904) = 0;
       sub_194E130(Keyboard + 908, 0, *(uint32_t *)(*(uint32_t *)(Keyboard + 908) - 12), 0);
       AndroidOS_showKeyboard(0, (int)(uintptr_t)(&unk_1B15112), 0, 0, 0, 0, 0);

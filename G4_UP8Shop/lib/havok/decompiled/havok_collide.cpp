@@ -3299,13 +3299,11 @@ LABEL_9:
               if ( hkcdPlanarGeometryPredicates::edgeOnPlane(
                      (hkcdPlanarGeometryPredicates::Self *)&p156,
                      (const hkcdPlanarGeometryPrimitives::Plane::Self *)&p165,
-                     (const hkcdPlanarGeometryPrimitives::Plane::Self *)&p175,
-                     nullptr) != 0
+                     (const hkcdPlanarGeometryPrimitives::Plane::Self *)&p175) != 0
                 && hkcdPlanarGeometryPredicates::edgeOnPlane(
                      (hkcdPlanarGeometryPredicates::Self *)&p156,
                      (const hkcdPlanarGeometryPrimitives::Plane::Self *)&p165,
-                     (const hkcdPlanarGeometryPrimitives::Plane::Self *)&p184,
-                     nullptr) != 0 )
+                     (const hkcdPlanarGeometryPrimitives::Plane::Self *)&p184) != 0 )
               {
                 *(uint32_t *)(v149_arr.data + 4 * v98) = v117;
                 v17 = v152_arr[1];
@@ -19842,12 +19840,11 @@ double * hkcdPlanarGeometryPredicates::approximateIntersectionFast(hkcdPlanarGeo
   else
   {
     hkcdPlanarGeometryPredicates::computeIntersectionDeterminants(
-      a1,
-      (const hkcdPlanarGeometryPrimitives::Plane::Self (*)[3])v16,
-      (hkSimdInt<256> *)v17,
-      (hkSimdInt<256> *)v18,
-      (hkSimdInt<256> *)v19,
-      nullptr);
+      (hkcdPlanarGeometryPredicates::Self *)a1,
+      (__m128 *)v16,
+      (__m128 *)v17,
+      (__m128 *)v18,
+      (hkSimdInt<256> *)v19);
     v7 = hkSimdInt_256_cd9042::computeDiv32((hkSimdInt<256> *)v16, (const hkSimdInt<256> *)v19);
     v15 = hkSimdInt_256_cd9042::computeDiv32((hkSimdInt<256> *)v17, (const hkSimdInt<256> *)v19);
     v8 = (double)hkSimdInt_256_cd9042::computeDiv32((hkSimdInt<256> *)v18, (const hkSimdInt<256> *)v19);
@@ -20714,11 +20711,10 @@ uint32_t * hkcdPlanarGeometry::extractPolygonGeometry(int a1, hkSimdInt<256> *a2
       hkcdPlanarGeometryPlanesCollection::getPlane((int)(uintptr_t)(v4), *(uint32_t *)(v5 + 12 + 8 * v10 + 4) & 0x1FFFFFFF, (int)(uintptr_t)(&planes[128]));
       hkcdPlanarGeometryPredicates::computeIntersectionDeterminants(
         (hkcdPlanarGeometryPredicates::Self *)planes,
-        (const hkcdPlanarGeometryPrimitives::Plane::Self (*)[3])v33,
-        (hkSimdInt<256> *)v34,
-        (hkSimdInt<256> *)v35,
-        (hkSimdInt<256> *)v36,
-        nullptr);
+        (__m128 *)v33,
+        (__m128 *)v34,
+        (__m128 *)v35,
+        (hkSimdInt<256> *)v36);
       v26 = hkSimdInt_256_cd9042::computeDiv32((hkSimdInt<256> *)v33, (const hkSimdInt<256> *)v36);
       v25 = hkSimdInt_256_cd9042::computeDiv32((hkSimdInt<256> *)v34, (const hkSimdInt<256> *)v36);
       v11 = hkSimdInt_256_cd9042::computeDiv32((hkSimdInt<256> *)v35, (const hkSimdInt<256> *)v36);
@@ -20874,11 +20870,10 @@ uint32_t * hkcdPlanarGeometry::extractPolygonsGeometry(int a1, uint32_t *a2, uin
           hkcdPlanarGeometryPlanesCollection::getPlane((int)(uintptr_t)(v28), *(uint32_t *)(v31 + 8 * v13 + 4) & 0x1FFFFFFF, (int)(uintptr_t)(&planes[128]));
           hkcdPlanarGeometryPredicates::computeIntersectionDeterminants(
             (hkcdPlanarGeometryPredicates::Self *)planes,
-            (const hkcdPlanarGeometryPrimitives::Plane::Self (*)[3])v42,
-            (hkSimdInt<256> *)v43,
-            (hkSimdInt<256> *)v44,
-            (hkSimdInt<256> *)v45,
-            nullptr);
+            (__m128 *)v42,
+            (__m128 *)v43,
+            (__m128 *)v44,
+            (hkSimdInt<256> *)v45);
           v35 = hkSimdInt_256_cd9042::computeDiv32((hkSimdInt<256> *)v42, (const hkSimdInt<256> *)v45);
           v36 = hkSimdInt_256_cd9042::computeDiv32((hkSimdInt<256> *)v43, (const hkSimdInt<256> *)v45);
           v14 = hkSimdInt_256_cd9042::computeDiv32((hkSimdInt<256> *)v44, (const hkSimdInt<256> *)v45);
@@ -21058,11 +21053,10 @@ int hkcdPlanarGeometry::extractGeometry(hkcdPlanarGeometryPrimitives::Collection
             (int)(uintptr_t)(&planes[128]));
           hkcdPlanarGeometryPredicates::computeIntersectionDeterminants(
             (hkcdPlanarGeometryPredicates::Self *)planes,
-            (const hkcdPlanarGeometryPrimitives::Plane::Self (*)[3])v43,
-            (hkSimdInt<256> *)v44,
-            (hkSimdInt<256> *)v45,
-            (hkSimdInt<256> *)v46,
-            nullptr);
+            (__m128 *)v43,
+            (__m128 *)v44,
+            (__m128 *)v45,
+            (hkSimdInt<256> *)v46);
           v34 = hkSimdInt_256_cd9042::computeDiv32((hkSimdInt<256> *)v43, (const hkSimdInt<256> *)v46);
           v11 = hkSimdInt_256_cd9042::computeDiv32((hkSimdInt<256> *)v44, (const hkSimdInt<256> *)v46);
           v12 = hkSimdInt_256_cd9042::computeDiv32((hkSimdInt<256> *)v45, (const hkSimdInt<256> *)v46);
@@ -22299,8 +22293,7 @@ g4_m128_raw(v12) = *(uint64_t *)&v24[2];
             (hkError::Self *)0xFFFFFFFF,
             (int)(uintptr_t)(v28),
             "DataStructures/Planar/Geometry/hkcdPlanarGeometry.cpp",
-            (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_484)->st_other,
-            0);
+            (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_484)->st_other);
           hkErrStream::Destroy((hkErrStream::Self *)v23);
           __builtin_debugtrap();
         }

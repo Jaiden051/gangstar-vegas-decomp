@@ -178,7 +178,7 @@ int gaia::GLUID::Deserialize(int *a1, int a2)
               g4_std::string::Destroy(&v47);
               goto LABEL_2;
             }
-            sub_193A970((int)(uintptr_t)(&v49), v48, DecodedBase64DataSize, (int)(uintptr_t)(&v46_alloc));
+            sub_193A970((int)(uintptr_t)(&v49), v48, DecodedBase64DataSize);
             g4_std::string::assign_str(a1 + 6, &v49);
             g4_std::string::Destroy(&v49);
             gaia::MemoryScope_Free::Destroy(v52);
@@ -434,7 +434,7 @@ int gaia::GLUID::SetTime(gaia::GLUID::Self *self, int a2)
   sub_1903A70(v16);
   v17 = 0;
   v11[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
-  sub_193A970((int)(uintptr_t)(&v18), v4, *((uint32_t *)v4 - 3), (int)(uintptr_t)(&v3) + 1);
+  sub_193A970((int)(uintptr_t)(&v18), v4, *((uint32_t *)v4 - 3));
   v17 = 24;
   sub_1931CD0(v11, v18, 0, 0);
   sub_19119D0(v19, v11);

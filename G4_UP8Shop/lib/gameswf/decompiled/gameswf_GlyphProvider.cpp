@@ -230,7 +230,7 @@ LABEL_5:
       v12 = *(uint32_t *)(FaceById + 84);
       v66 = (int32_t)*(uint32_t *)(v12 + 24) / 64 + 2;
       v67 = (int32_t)*(uint32_t *)(v12 + 28) / 64 + 2;
-      gameswf::TextureCache::getRegionSizeRequirement((gameswf::TextureCache::Self *)&v66, &v67, v50);
+      gameswf::TextureCache::getRegionSizeRequirement((gameswf::TextureCache::Self *)&v66, &v67);
       v13 = FaceById;
       v14 = *(uint32_t *)(*(uint32_t *)(FaceById + 84) + 24);
       v15 = v14 + 191;
@@ -260,9 +260,7 @@ LABEL_5:
       BitmapInfoAlpha = (gameswf::RefCounted::Self *)gameswf::render::createBitmapInfoAlpha(
                                                  *(gameswf::render::Self **)(v45 + 12),
                                                  *(uint32_t *)(v45 + 16),
-                                                 *(uint32_t *)(v45 + 8),
-                                                 "Alpha",
-                                                 v51);
+                                                 *(uint32_t *)(v45 + 8));
       v47 = *(gameswf::RefCounted::Self **)v11;
       v48 = FaceById;
       if ( BitmapInfoAlpha != *(gameswf::RefCounted::Self **)v11 )

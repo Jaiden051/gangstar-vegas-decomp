@@ -38662,7 +38662,6 @@ namespace g4_std {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, int>::value), int>::type = 0> inline int introsort_loop_SEvent_int_48ffad(A1 a1, A2 a2, A3 a3) { return g4_std::introsort_loop_SEvent_int_48ffad(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<int>(a3)); }
 }
 namespace glwebtools {
-  template <typename A1, typename A2> inline bool IsOperationSuccess(A1 a1, A2) { return glwebtools::IsOperationSuccess(g4_arg_cast<glwebtools::Self *>(a1)); }
 }
 namespace g4_std { namespace deque_gaia_ServiceRequest_b3f9d1 {
   template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, std::deque<gaia::ServiceRequest::Self *> *>::value && g4_can_pass<A2, gaia::ServiceRequest::Self **>::value), int>::type = 0> inline gaia::ServiceRequest::Self ** push_back(A1 a1, A2 a2) { return g4_std::deque_gaia_ServiceRequest_b3f9d1::push_back(g4_arg_cast<std::deque<gaia::ServiceRequest::Self *> *>(a1), g4_arg_cast<gaia::ServiceRequest::Self **>(a2)); }
@@ -38681,8 +38680,6 @@ namespace glf { namespace fs {
 } }
 namespace glf {
   template <typename A1, typename A2, typename A3> inline char * Strcpy(A1 a1, A2 a2, A3) { return glf::Strcpy(g4_arg_cast<glf::Self *>(a1), g4_arg_cast<const char *>(a2)); }
-  template <typename A1, typename A2> inline int32_t freeEphemeralAllocation(A1 a1, A2) { return glf::freeEphemeralAllocation(g4_arg_cast<glf::Self *>(a1)); }
-  template <typename A1, typename A2> inline int intrusive_ptr_release(A1 a1, A2) { return glf::intrusive_ptr_release(g4_arg_cast<glf::Self *>(a1)); }
 }
 namespace g4_std { namespace deque_online_socialNetwork_Soc_e93ba4 {
   template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, void **>::value && g4_can_pass<A2, uint32_t *>::value), int>::type = 0> inline char * push_back(A1 a1, A2 a2) { return g4_std::deque_online_socialNetwork_Soc_e93ba4::push_back(g4_arg_cast<void **>(a1), g4_arg_cast<uint32_t *>(a2)); }
@@ -38694,7 +38691,6 @@ namespace g4_std { namespace vector_int_GameAllocator_int_96185c {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(g4_can_pass<A1, int *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, unsigned int>::value && g4_can_pass<A4, unsigned int *>::value), int>::type = 0> inline void M_fill_insert(A1 a1, A2 a2, A3 a3, A4 a4) { g4_std::vector_int_GameAllocator_int_96185c::M_fill_insert(g4_arg_cast<int *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<unsigned int *>(a4)); }
 } }
 namespace glwebtools { namespace Time {
-  template <typename A1, typename A2, typename A3> inline int ConvertISOTimeUTCToTimestamp(A1 a1, A2 a2, A3) { return glwebtools::Time::ConvertISOTimeUTCToTimestamp(g4_arg_cast<glwebtools::Time::Self *>(a1), g4_arg_cast<char *>(a2)); }
 } }
 namespace glotv3 { namespace Fs {
   template <typename A1, typename std::enable_if<!(g4_can_pass<A1, const char **>::value), int>::type = 0> inline bool MakeDirectory(A1 a1) { return glotv3::Fs::MakeDirectory(g4_arg_cast<const char **>(a1)); }
@@ -39072,7 +39068,6 @@ template <typename A1, typename A2, typename A3, typename A4, typename std::enab
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint8_t *>::value && g4_can_pass<A4, uint8_t>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, uint32_t *>::value)), int>::type = 0> inline int sub_104B770(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return ::sub_104B770(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint8_t *>(a3), g4_arg_cast<uint8_t>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<uint32_t *>(a8)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> inline int sub_104EB90(A1 a1, A2 a2, A3 a3) { return ::sub_104EB90(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<uint32_t *>(a3)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline int sub_11754C0(A1 a1) { return ::sub_11754C0(g4_arg_cast<uint32_t *>(a1)); }
-template <typename A1, typename A2, typename A3, typename A4> inline uint32_t * sub_119F570(A1 a1, A2 a2, A3 a3, A4) { return ::sub_119F570(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint8_t *>(a2), g4_arg_cast<uint8_t *>(a3)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint8_t *>::value && g4_can_pass<A3, uint8_t *>::value)), int>::type = 0> inline uint32_t * sub_11A9950(A1 a1, A2 a2, A3 a3) { return ::sub_11A9950(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint8_t *>(a2), g4_arg_cast<uint8_t *>(a3)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, unsigned int *>::value)), int>::type = 0> inline int sub_11AEC70(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_11AEC70(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<unsigned int *>(a5)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, unsigned int *>::value)), int>::type = 0> inline int sub_11AEDE0(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_11AEDE0(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<unsigned int *>(a5)); }
@@ -39116,7 +39111,6 @@ template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_c
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, unsigned int>::value && g4_can_pass<A3, unsigned int>::value && g4_can_pass<A4, void *>::value && g4_can_pass<A5, size_t>::value)), int>::type = 0> inline int sub_1938800(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_1938800(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<void *>(a4), g4_arg_cast<size_t>(a5)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, const void **>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> inline const void ** sub_1938F10(A1 a1, A2 a2) { return ::sub_1938F10(g4_arg_cast<const void **>(a1), g4_arg_cast<char *>(a2)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, const void **>::value && g4_can_pass<A2, size_t>::value && g4_can_pass<A3, int *>::value && g4_can_pass<A4, size_t>::value)), int>::type = 0> inline const void ** sub_19394C0(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_19394C0(g4_arg_cast<const void **>(a1), g4_arg_cast<size_t>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<size_t>(a4)); }
-template <typename A1, typename A2, typename A3, typename A4> inline uint32_t * sub_193A970(A1 a1, A2 a2, A3 a3, A4) { return ::sub_193A970(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint8_t *>(a2), g4_arg_cast<int>(a3)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, const void **>::value && g4_can_pass<A2, size_t>::value && g4_can_pass<A3, unsigned int>::value && g4_can_pass<A4, int *>::value && g4_can_pass<A5, size_t>::value)), int>::type = 0> inline const void ** sub_193A9B0(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_193A9B0(g4_arg_cast<const void **>(a1), g4_arg_cast<size_t>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<int *>(a4), g4_arg_cast<size_t>(a5)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, wchar_t **>::value && g4_can_pass<A2, wchar_t *>::value && g4_can_pass<A3, size_t>::value)), int>::type = 0> inline wchar_t ** sub_194E3B0(A1 a1, A2 a2, A3 a3) { return ::sub_194E3B0(g4_arg_cast<wchar_t **>(a1), g4_arg_cast<wchar_t *>(a2), g4_arg_cast<size_t>(a3)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, wchar_t **>::value && g4_can_pass<A2, size_t>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, size_t>::value && g4_can_pass<A5, wchar_t>::value)), int>::type = 0> inline wchar_t ** sub_194E610(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_194E610(g4_arg_cast<wchar_t **>(a1), g4_arg_cast<size_t>(a2), g4_arg_cast<int>(a3), g4_arg_cast<size_t>(a4), g4_arg_cast<wchar_t>(a5)); }
@@ -39289,7 +39283,6 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, u
 template <typename A1> inline int sub_C0BDD0(A1) { return ::sub_C0BDD0(); }
 template <typename A1, typename A2> inline int sub_C10EA0(A1, A2) { return ::sub_C10EA0(); }
 template <typename A1> inline void sub_C10F50(A1) { ::sub_C10F50(); }
-template <typename A1, typename A2> inline int sub_C15FD0(A1 a1, A2) { return ::sub_C15FD0(g4_arg_cast<int>(a1)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int sub_C162E0(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_C162E0(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, void *>::value)), int>::type = 0> inline int sub_C166A0(A1 a1) { return ::sub_C166A0(g4_arg_cast<void *>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_C16830(A1 a1) { return ::sub_C16830(g4_arg_cast<int>(a1)); }
@@ -39512,10 +39505,7 @@ namespace glf {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline uint32_t * JoinPath(A1 a1, A2 a2) { return glf::JoinPath(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> inline uint32_t * JoinPath(A1 a1, A2 a2, A3 a3) { return glf::JoinPath(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glf::Self *>::value && g4_can_pass<A2, void *>::value && g4_can_pass<A3, size_t>::value)), int>::type = 0> inline void * Memset(A1 a1, A2 a2, A3 a3) { return glf::Memset(g4_arg_cast<glf::Self *>(a1), g4_arg_cast<void *>(a2), g4_arg_cast<size_t>(a3)); }
-  template <typename A1, typename A2, typename A3> inline int Stricmp(A1 a1, A2 a2, A3) { return glf::Stricmp(g4_arg_cast<glf::Self *>(a1), g4_arg_cast<const char *>(a2)); }
-  template <typename A1, typename A2> inline int Strlen(A1 a1, A2) { return glf::Strlen(g4_arg_cast<glf::Self *>(a1)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glf::Self *>::value)), int>::type = 0> inline int * allocateEphemeralAllocation(A1 a1) { return glf::allocateEphemeralAllocation(g4_arg_cast<glf::Self *>(a1)); }
-  template <typename A1, typename A2> inline int * allocateEphemeralAllocation(A1 a1, A2) { return glf::allocateEphemeralAllocation(g4_arg_cast<glf::Self *>(a1)); }
 }
 namespace glf { namespace Condition {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glf::Condition::Self *>::value && g4_can_pass<A2, glf::Mutex::Self *>::value)), int>::type = 0> inline glf::Condition::Self * Construct(A1 a1, A2 a2) { return glf::Condition::Construct(g4_arg_cast<glf::Condition::Self *>(a1), g4_arg_cast<glf::Mutex::Self *>(a2)); }
@@ -39609,7 +39599,6 @@ namespace glwebtools { namespace Codec {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int DecodeUrl(A1 a1, A2 a2) { return glwebtools::Codec::DecodeUrl(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, char **>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int EncodeUrlRFC3986(A1 a1, A2 a2) { return glwebtools::Codec::EncodeUrlRFC3986(g4_arg_cast<char **>(a1), g4_arg_cast<int>(a2)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, char>::value)), int>::type = 0> inline int GetDecodedBase64DataSize(A1 a1, A2 a2) { return glwebtools::Codec::GetDecodedBase64DataSize(g4_arg_cast<int *>(a1), g4_arg_cast<char>(a2)); }
-  template <typename A1, typename A2> inline glwebtools::Codec::Self * GetEncryptedXXTEADataSize(A1 a1, A2) { return glwebtools::Codec::GetEncryptedXXTEADataSize(g4_arg_cast<glwebtools::Codec::Self *>(a1)); }
 } }
 namespace glwebtools { namespace Curl {
   template <typename A1> inline glwebtools::Curl::Self * Construct(A1) { return glwebtools::Curl::Construct(); }
@@ -40163,7 +40152,6 @@ template <typename A1, typename A2, typename A3, typename A4, typename A5, typen
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline int sub_1912660(A1 a1) { return ::sub_1912660(g4_arg_cast<uint32_t *>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline int sub_19126D0(A1 a1) { return ::sub_19126D0(g4_arg_cast<uint32_t *>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline void sub_1912740(A1 a1) { ::sub_1912740(g4_arg_cast<uint32_t *>(a1)); }
-template <typename A1, typename A2, typename A3, typename A4> inline uint32_t * sub_1938A90(A1 a1, A2 a2, A3 a3, A4) { return ::sub_1938A90(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<size_t>(a2), g4_arg_cast<char>(a3)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char *>::value && g4_can_pass<A4, size_t>::value)), int>::type = 0> inline int sub_19BA000(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_19BA000(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<size_t>(a4)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char>::value)), int>::type = 0> inline void sub_658750(A1 a1, A2 a2, A3 a3) { ::sub_658750(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char>(a3)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, float *>::value && g4_can_pass<A2, float>::value)), int>::type = 0> inline int sub_662870(A1 a1, A2 a2) { return ::sub_662870(g4_arg_cast<float *>(a1), g4_arg_cast<float>(a2)); }
@@ -40231,7 +40219,6 @@ namespace glf { namespace ArchiveManager {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, glf::ArchiveManager::Self *>::value && g4_can_pass<A2, const char *>::value && g4_can_pass<A3, const char *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int LoadArchive(A1 a1, A2 a2, A3 a3, A4 a4) { return glf::ArchiveManager::LoadArchive(g4_arg_cast<glf::ArchiveManager::Self *>(a1), g4_arg_cast<const char *>(a2), g4_arg_cast<const char *>(a3), g4_arg_cast<int>(a4)); }
 } }
 namespace glf { namespace PropertyMap {
-  template <typename A1, typename A2> inline int GetTypeFromName(A1 a1, A2) { return glf::PropertyMap::GetTypeFromName(g4_arg_cast<glf::PropertyMap::Self *>(a1)); }
 } }
 namespace glf { namespace TaskGroupScope {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glf::TaskGroupScope::Self *>::value && g4_can_pass<A2, glf::task_detail::Group::Self *>::value)), int>::type = 0> inline bool HasPendingTask(A1 a1, A2 a2) { return glf::TaskGroupScope::HasPendingTask(g4_arg_cast<glf::TaskGroupScope::Self *>(a1), g4_arg_cast<glf::task_detail::Group::Self *>(a2)); }
@@ -40442,7 +40429,6 @@ namespace Json { namespace PathArgument {
   Json::PathArgument::Self *Construct(Json::PathArgument::Self *self);
 } }
 namespace boost { namespace assertion { namespace detail {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline void assertion_failed_msg_char_id_2f5b3e(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6) { boost::assertion::detail::assertion_failed_msg_char_id_2f5b3e(g4_arg_cast<boost::assertion::detail::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<char *>(a4), g4_arg_cast<const char *>(a5)); }
 } } }
 namespace gaia { namespace utils {
   template <typename A1> inline int GetMaxParalelRequests(A1) { return gaia::utils::GetMaxParalelRequests(); }
@@ -40454,7 +40440,6 @@ namespace glf {
   template <typename A1> inline int64_t GetMilliseconds(A1) { return glf::GetMilliseconds(); }
   template <typename A1> inline int * GetSystemCategory(A1) { return glf::GetSystemCategory(); }
   template <typename A1> inline void Init(A1) { glf::Init(); }
-  template <typename A1, typename A2, typename A3> inline glf::Self * Stristr(A1 a1, A2 a2, A3) { return glf::Stristr(g4_arg_cast<glf::Self *>(a1), g4_arg_cast<char *>(a2)); }
 }
 namespace glf { namespace FpsTracker {
   template <typename A1> inline void * GetInstance(A1) { return glf::FpsTracker::GetInstance(); }
@@ -40482,10 +40467,8 @@ namespace glotv3 { namespace Utils {
 } }
 namespace glwebtools {
   template <typename A1> inline void MemBar(A1) { glwebtools::MemBar(); }
-  template <typename A1, typename A2, typename A3> inline int SHA256_Final(A1 a1, A2 a2, A3) { return glwebtools::SHA256_Final(g4_arg_cast<glwebtools::Self *>(a1), g4_arg_cast<uint8_t *>(a2)); }
 }
 namespace glwebtools { namespace Codec {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline int EncryptXXTEA(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6) { return glwebtools::Codec::EncryptXXTEA(g4_arg_cast<glwebtools::Codec::Self *>(a1), g4_arg_cast<size_t>(a2), g4_arg_cast<glwebtools::Codec::Self *>(a3), g4_arg_cast<void *>(a4), g4_arg_cast<unsigned int>(a5)); }
 } }
 namespace glwebtools { namespace SystemClock {
   template <typename A1> inline uint64_t GetMilliseconds(A1) { return glwebtools::SystemClock::GetMilliseconds(); }
@@ -40497,7 +40480,6 @@ namespace iap { namespace TransactionManager {
   template <typename A1> inline int RestoreTransactions(A1) { return iap::TransactionManager::RestoreTransactions(); }
 } }
 namespace vox {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline uint32_t * json_parse(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6) { return vox::json_parse(g4_arg_cast<vox::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<char **>(a3), g4_arg_cast<char **>(a4), g4_arg_cast<vox::Self *>(a5)); }
   template <typename A1> inline int neonInstructionsPresent(A1) { return vox::neonInstructionsPresent(); }
 }
 namespace vox { namespace PriorityBankManager {
@@ -40573,7 +40555,6 @@ template <typename A1, typename A2, typename A3, typename A4, typename std::enab
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int64_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int whirlpool_block(A1 a1, A2 a2, A3 a3) { return ::whirlpool_block(g4_arg_cast<int64_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 namespace SecureStorageManager {
   template <typename A1> inline SecureStorageManager::Self * GetInstance(A1) { return SecureStorageManager::GetInstance(); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int SaveValueToKeychain(A1 a1, A2 a2, A3 a3, A4, A5) { return SecureStorageManager::SaveValueToKeychain(g4_arg_cast<SecureStorageManager::Self *>(a1), g4_arg_cast<DataSharingGangstar::Self *>(a2), g4_arg_cast<DataSharingGangstar::Self *>(a3)); }
 }
 namespace g4_std { namespace Rb_tree_int_pair_int_const_int_S_bf339a {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, const void *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline void M_erase(A1 a1, A2 a2) { g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase(g4_arg_cast<const void *>(a1), g4_arg_cast<uint32_t *>(a2)); }
@@ -40838,7 +40819,6 @@ namespace g4_std { namespace deque_shared_ptr_thread_c8d33b {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, void **>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline char * push_back(A1 a1, A2 a2) { return g4_std::deque_shared_ptr_thread_c8d33b::push_back(g4_arg_cast<void **>(a1), g4_arg_cast<uint32_t *>(a2)); }
 } }
 namespace glwebtools { namespace Codec {
-  template <typename A1, typename A2, typename A3, typename A4> inline int GenerateMD5(A1 a1, A2 a2, A3 a3, A4) { return glwebtools::Codec::GenerateMD5(g4_arg_cast<glwebtools::Codec::Self *>(a1), g4_arg_cast<size_t>(a2), g4_arg_cast<unsigned int>(a3)); }
 } }
 namespace iap { namespace Store {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, iap::Controller::Self **>::value && g4_can_pass<A2, const glwebtools::CustomAttribute::Self *>::value)), int>::type = 0> inline int UpdateSettings(A1 a1, A2 a2) { return iap::Store::UpdateSettings(g4_arg_cast<iap::Controller::Self **>(a1), g4_arg_cast<const glwebtools::CustomAttribute::Self *>(a2)); }
@@ -41473,10 +41453,6 @@ template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)),
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int *>::value)), int>::type = 0> inline int sub_194D1C0(A1 a1, A2 a2) { return ::sub_194D1C0(g4_arg_cast<int *>(a1), g4_arg_cast<int *>(a2)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline void sub_194F140(A1 a1, A2 a2) { ::sub_194F140(g4_arg_cast<int *>(a1), g4_arg_cast<unsigned int>(a2)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int *>::value)), int>::type = 0> inline int sub_194F880(A1 a1, A2 a2) { return ::sub_194F880(g4_arg_cast<int *>(a1), g4_arg_cast<int *>(a2)); }
-template <typename A1, typename A2, typename A3, typename A4> inline wchar_t * sub_194FD10(A1 a1, A2 a2, A3 a3, A4) { return ::sub_194FD10(g4_arg_cast<wchar_t **>(a1), g4_arg_cast<wchar_t *>(a2), g4_arg_cast<wchar_t *>(a3)); }
-template <typename A1, typename A2, typename A3, typename A4> inline wchar_t * sub_194FFA0(A1 a1, A2 a2, A3 a3, A4) { return ::sub_194FFA0(g4_arg_cast<wchar_t **>(a1), g4_arg_cast<wchar_t *>(a2), g4_arg_cast<wchar_t *>(a3)); }
-template <typename A1, typename A2, typename A3> inline wchar_t * sub_1950010(A1 a1, A2 a2, A3) { return ::sub_1950010(g4_arg_cast<wchar_t **>(a1), g4_arg_cast<wchar_t *>(a2)); }
-template <typename A1, typename A2, typename A3, typename A4> inline wchar_t * sub_1950070(A1 a1, A2 a2, A3 a3, A4) { return ::sub_1950070(g4_arg_cast<wchar_t **>(a1), g4_arg_cast<wchar_t *>(a2), g4_arg_cast<int>(a3)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, void ***>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int sub_199D590(A1 a1, A2 a2, A3 a3) { return ::sub_199D590(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<void ***>(a2), g4_arg_cast<int>(a3)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline void sub_19A4640(A1 a1) { ::sub_19A4640(g4_arg_cast<uint32_t *>(a1)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int *>::value)), int>::type = 0> inline int sub_19AF1F0(A1 a1, A2 a2) { return ::sub_19AF1F0(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2)); }
@@ -41618,7 +41594,6 @@ template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::v
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int *>::value)), int>::type = 0> inline void * sub_5BBCD0(A1 a1) { return ::sub_5BBCD0(g4_arg_cast<int *>(a1)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline uint32_t * sub_5BCCC0(A1 a1, A2 a2) { return ::sub_5BCCC0(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline uint32_t * sub_5BCD80(A1 a1, A2 a2) { return ::sub_5BCD80(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2)); }
-template <typename A1, typename A2> inline int sub_5BCEA0(A1 a1, A2) { return ::sub_5BCEA0(g4_arg_cast<int>(a1)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline int sub_5BD490(A1 a1, A2 a2) { return ::sub_5BD490(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline void sub_5BD570(A1 a1, A2 a2) { ::sub_5BD570(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_5BD9C0(A1 a1) { return ::sub_5BD9C0(g4_arg_cast<int>(a1)); }
@@ -41811,13 +41786,11 @@ template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)),
 template <typename A1> inline int sub_6D2660(A1) { return ::sub_6D2660(); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, const void *>::value && g4_can_pass<A2, char>::value)), int>::type = 0> inline int sub_6D2F50(A1 a1, A2 a2) { return ::sub_6D2F50(g4_arg_cast<const void *>(a1), g4_arg_cast<char>(a2)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, const void *>::value)), int>::type = 0> inline int sub_6D3060(A1 a1) { return ::sub_6D3060(g4_arg_cast<const void *>(a1)); }
-template <typename A1, typename A2, typename A3> inline int sub_6D30C0(A1 a1, A2 a2, A3) { return ::sub_6D30C0(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2)); }
 template <typename A1> inline int sub_6D4D70(A1) { return ::sub_6D4D70(); }
 template <typename A1> inline int sub_6D4DA0(A1) { return ::sub_6D4DA0(); }
 template <typename A1> inline int sub_6D4DD0(A1) { return ::sub_6D4DD0(); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, float *>::value)), int>::type = 0> inline int sub_6DFE30(A1 a1, A2 a2, A3 a3) { return ::sub_6DFE30(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<float *>(a3)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, void **>::value)), int>::type = 0> inline void sub_6E2420(A1 a1) { ::sub_6E2420(g4_arg_cast<void **>(a1)); }
-template <typename A1, typename A2, typename A3> inline int sub_6E29F0(A1 a1, A2 a2, A3) { return ::sub_6E29F0(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1, typename A2> inline const char * sub_6E54F0(A1, A2) { return ::sub_6E54F0(); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline int sub_6E74F0(A1 a1) { return ::sub_6E74F0(g4_arg_cast<int>(a1)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> inline bool sub_6EC990(A1 a1, A2 a2, A3 a3) { return ::sub_6EC990(g4_arg_cast<int>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<uint32_t *>(a3)); }
@@ -42178,7 +42151,6 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, c
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline int sub_995C20(A1 a1) { return ::sub_995C20(g4_arg_cast<uint32_t *>(a1)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, float *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, float>::value)), int>::type = 0> inline int sub_997260(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::sub_997260(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<float *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<float>(a5)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, void *>::value && g4_can_pass<A2, const void *>::value)), int>::type = 0> inline unsigned int sub_99E420(A1 a1, A2 a2) { return ::sub_99E420(g4_arg_cast<void *>(a1), g4_arg_cast<const void *>(a2)); }
-template <typename A1, typename A2> inline void sub_9A1C30(A1 a1, A2) { ::sub_9A1C30(g4_arg_cast<int>(a1)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, const void *>::value)), int>::type = 0> inline uint32_t * sub_9A5F80(A1 a1, A2 a2) { return ::sub_9A5F80(g4_arg_cast<int *>(a1), g4_arg_cast<const void *>(a2)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline uint32_t * sub_9A6F30(A1 a1, A2 a2) { return ::sub_9A6F30(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> inline uint32_t * sub_9A95C0(A1 a1) { return ::sub_9A95C0(g4_arg_cast<uint32_t *>(a1)); }
@@ -42344,8 +42316,6 @@ template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::v
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int sub_B06190(A1 a1, A2 a2) { return ::sub_B06190(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint8_t *>::value && g4_can_pass<A4, uint32_t *>::value)), int>::type = 0> inline uint32_t * sub_B0B940(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_B0B940(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint8_t *>(a3), g4_arg_cast<uint32_t *>(a4)); }
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, char **>::value && g4_can_pass<A2, char **>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, char>::value)), int>::type = 0> inline int sub_B0BA00(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return ::sub_B0BA00(g4_arg_cast<char **>(a1), g4_arg_cast<char **>(a2), g4_arg_cast<int>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<int>(a5), g4_arg_cast<char>(a6)); }
-template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int sub_B0C4C0(A1 a1, A2 a2, A3 a3, A4 a4, A5) { return ::sub_B0C4C0(g4_arg_cast<const char **>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<uint32_t *>(a4)); }
-template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int sub_B0D570(A1 a1, A2 a2, A3 a3, A4 a4, A5) { return ::sub_B0D570(g4_arg_cast<char *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<uint32_t *>(a4)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline size_t sub_B68390(A1 a1, A2 a2) { return ::sub_B68390(g4_arg_cast<int *>(a1), g4_arg_cast<uint32_t *>(a2)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline uint32_t * sub_B689C0(A1 a1, A2 a2) { return ::sub_B689C0(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint8_t *>::value && g4_can_pass<A3, size_t>::value)), int>::type = 0> inline void * sub_B68BC0(A1 a1, A2 a2, A3 a3) { return ::sub_B68BC0(g4_arg_cast<int>(a1), g4_arg_cast<uint8_t *>(a2), g4_arg_cast<size_t>(a3)); }
@@ -42460,7 +42430,6 @@ template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, u
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, const void *>::value)), int>::type = 0> inline void sub_C1A860(A1 a1) { ::sub_C1A860(g4_arg_cast<const void *>(a1)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, char>::value)), int>::type = 0> inline void sub_C1AB20(A1 a1, A2 a2) { ::sub_C1AB20(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<char>(a2)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline void sub_C1B2D0(A1 a1, A2 a2) { ::sub_C1B2D0(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2)); }
-template <typename A1, typename A2> inline void sub_C1FA10(A1 a1, A2) { ::sub_C1FA10(g4_arg_cast<int>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, const void *>::value)), int>::type = 0> inline const void *sub_C207F0(A1 a1) { return ::sub_C207F0(g4_arg_cast<const void *>(a1)); }
 template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> inline void sub_C20870(A1 a1) { ::sub_C20870(g4_arg_cast<int>(a1)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, void *>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> inline int sub_C21E40(A1 a1, A2 a2, A3 a3) { return ::sub_C21E40(g4_arg_cast<int>(a1), g4_arg_cast<void *>(a2), g4_arg_cast<unsigned int>(a3)); }
@@ -42497,7 +42466,6 @@ template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_c
 template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value)), int>::type = 0> inline uint32_t * v2i_GENERAL_NAME_ex(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::v2i_GENERAL_NAME_ex(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5)); }
 namespace GLFUtils {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, std::vector<GLFUtils::FileListEntry> *>::value && g4_can_pass<A3, uint8_t>::value && g4_can_pass<A4, char>::value) || (g4_can_pass<A1, GLFUtils::Self *>::value && g4_can_pass<A2, std::vector<GLFUtils::FileListEntry> *>::value && g4_can_pass<A3, const char *>::value && g4_can_pass<A4, bool>::value)), int>::type = 0> inline void ListDir(A1 a1, A2 a2, A3 a3, A4 a4) { GLFUtils::ListDir(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<std::vector<GLFUtils::FileListEntry> *>(a2), g4_arg_cast<uint8_t>(a3), g4_arg_cast<char>(a4)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5> inline void ListDir(A1 a1, A2 a2, A3 a3, A4 a4, A5) { GLFUtils::ListDir(g4_arg_cast<GLFUtils::Self *>(a1), g4_arg_cast<std::vector<GLFUtils::FileListEntry> *>(a2), g4_arg_cast<const char *>(a3), g4_arg_cast<bool>(a4)); }
 }
 namespace Json {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Json::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> inline Json::Self * valueToQuotedString(A1 a1, A2 a2) { return Json::valueToQuotedString(g4_arg_cast<Json::Self *>(a1), g4_arg_cast<char *>(a2)); }
@@ -43083,9 +43051,6 @@ namespace glf {
   template <typename A1> inline int64_t GetMicroseconds(A1) { return glf::GetMicroseconds(); }
   template <typename A1, typename A2> inline uint32_t * SetIsAssertEnabled(A1, A2) { return glf::SetIsAssertEnabled(); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glf::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> inline glf::Self * Stristr(A1 a1, A2 a2) { return glf::Stristr(g4_arg_cast<glf::Self *>(a1), g4_arg_cast<char *>(a2)); }
-  template <typename A1, typename A2, typename A3, typename A4> inline int Strnicmp(A1 a1, A2 a2, A3 a3, A4) { return glf::Strnicmp(g4_arg_cast<glf::Self *>(a1), g4_arg_cast<const char *>(a2), g4_arg_cast<const char *>(a3)); }
-  template <typename A1, typename A2, typename A3> inline char * Strrchr(A1 a1, A2 a2, A3) { return glf::Strrchr(g4_arg_cast<glf::Self *>(a1), g4_arg_cast<const char *>(a2)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int Vsprintf_s(A1 a1, A2 a2, A3 a3, A4 a4, A5) { return glf::Vsprintf_s(g4_arg_cast<glf::Self *>(a1), g4_arg_cast<size_t>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<__gnuc_va_list>(a4)); }
 }
 namespace glf { namespace ArchiveManager {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int LoadCityArchive(A1 a1, A2 a2, A3 a3, A4 a4) { return glf::ArchiveManager::LoadCityArchive(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
@@ -43221,7 +43186,6 @@ namespace vox { namespace vs { namespace VSVersions {
   template <typename A1> inline char * GetVersion001Label(A1) { return vox::vs::VSVersions::GetVersion001Label(); }
   template <typename A1> inline char * GetVersion003Label(A1) { return vox::vs::VSVersions::GetVersion003Label(); }
   template <typename A1> inline char * GetVersion004Label(A1) { return vox::vs::VSVersions::GetVersion004Label(); }
-  template <typename A1, typename A2, typename A3> inline int IsAtLeastVersion(A1 a1, A2 a2, A3) { return vox::vs::VSVersions::IsAtLeastVersion(g4_arg_cast<vox::vs::VSVersions::Self *>(a1), g4_arg_cast<char *>(a2)); }
 } } }
 namespace xmldata { namespace DataManager {
 #ifndef G4_XMLDATA_DATAMANAGER_LOAD_DECLARED

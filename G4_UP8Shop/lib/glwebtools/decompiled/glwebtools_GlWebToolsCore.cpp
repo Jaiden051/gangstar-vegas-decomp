@@ -1072,16 +1072,14 @@ int glwebtools::GlWebToolsCore::Initialize(glwebtools::GlWebToolsCore::Self *sel
   {
     LOWORD(v2) = 16;
     if ( (uint8_t)glwebtools::HandleManager::RegisterType(
-                            (glwebtools::HandleManager::Self *)&glwebtools::GlWebToolsCore::s_urlConnectionHandleTypeId,
-                            v6) == 0 )
+                            (glwebtools::HandleManager::Self *)&glwebtools::GlWebToolsCore::s_urlConnectionHandleTypeId) == 0 )
       return v2;
   }
   if ( glwebtools::GlWebToolsCore::s_urlRequestHandleTypeId == 0 )
   {
     v2 = -2147483643;
     if ( (uint8_t)glwebtools::HandleManager::RegisterType(
-                            (glwebtools::HandleManager::Self *)&glwebtools::GlWebToolsCore::s_urlRequestHandleTypeId,
-                            v6) == 0 )
+                            (glwebtools::HandleManager::Self *)&glwebtools::GlWebToolsCore::s_urlRequestHandleTypeId) == 0 )
       return v2;
   }
   g4_std::string::clear((char *)self + 208, 0, *(uint32_t *)(*((uint32_t *)self + 52) - 12), 0);

@@ -371,7 +371,7 @@ gaia::GameloftID::Self * gaia::GameloftID::GetLocalDeviceGLUID(gaia::GameloftID:
   sub_1903A70(v18);
   v19 = 0;
   v17[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
-  sub_193A970((int)(uintptr_t)(&v20), (void *)(uintptr_t)v13_str, *(uint32_t *)(v13_str - 12), (int)(uintptr_t)(&v13_alloc[1]));
+  sub_193A970((int)(uintptr_t)(&v20), (void *)(uintptr_t)v13_str, *(uint32_t *)(v13_str - 12));
   v19 = 8;
   sub_1931CD0(v17, v20, 0, 0);
   sub_19119D0(v21, v17);
@@ -603,7 +603,7 @@ uint32_t * gaia::GameloftID::GetGluidFromNewLocations()
   sub_1903A70(v14);
   v15 = 0;
   v13[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
-  sub_193A970((int)(uintptr_t)(&v16), v9, *((uint32_t *)v9 - 3), (int)(uintptr_t)(&v7) + 1);
+  sub_193A970((int)(uintptr_t)(&v16), v9, *((uint32_t *)v9 - 3));
   v15 = 8;
   sub_1931CD0(v13, v16, 0, 0);
   sub_19119D0(v17, v13);
@@ -938,7 +938,7 @@ gaia::GameloftID::Self * gaia::GameloftID::Android_Generate_GLUID_HDIDFV(gaia::G
   sub_1903A70(&v26[9]);
   v26[10] = 0;
   v26[2] = (uint32_t)(uintptr_t)(&off_20AADA8);
-  sub_193A970((int)(uintptr_t)(&v26[11]), (void *)(uintptr_t)v20_str, *(uint32_t *)(v20_str - 12), (int)(uintptr_t)(&v20_alloc[2]));
+  sub_193A970((int)(uintptr_t)(&v26[11]), (void *)(uintptr_t)v20_str, *(uint32_t *)(v20_str - 12));
   v26[10] = 8;
   sub_1931CD0(&v26[2], v26[11], 0, 0);
   sub_19119D0(&v26[12], &v26[2]);
@@ -1560,7 +1560,7 @@ gaia::GameloftID::Self * gaia::GameloftID::RetrieveDeviceInfo(gaia::GameloftID::
   sub_1903A70(v26);
   v27 = 0;
   v21[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
-  sub_193A970((int)(uintptr_t)(&v28), v13, *((uint32_t *)v13 - 3), (int)(uintptr_t)(&v4) + 1);
+  sub_193A970((int)(uintptr_t)(&v28), v13, *((uint32_t *)v13 - 3));
   v27 = 24;
   sub_1931CD0(v21, v28, 0, 0);
   sub_19119D0(v29, v21);

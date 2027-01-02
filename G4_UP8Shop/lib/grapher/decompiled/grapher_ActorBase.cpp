@@ -197,7 +197,7 @@ grapher::ActorBase::Self * grapher::ActorBase::Construct(grapher::ActorBase::Sel
   *((uint32_t *)self + 10) = 0;
   *((uint8_t *)self + 44) = 0;
   *((uint32_t *)self + 12) = 0;
-  if ( (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)&dword_20, (int)(uintptr_t)(v5)) != 0 )
+  if ( (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)&dword_20) != 0 )
   {
     v4 = (uint32_t *)gll_operator_new(0x9Cu, "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorBase.cpp", 118);
     v4[1] = 0;
@@ -566,7 +566,7 @@ void grapher::ActorBase::ParseAttributes(void *a1_raw, int a2)
   uint32_t v22[1];
 
   v16 = a1;
-  if ( *((uint32_t *)a1 + 12) != 0 && (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)((char *)&loc_4 + 1), v12) == 0 )
+  if ( *((uint32_t *)a1 + 12) != 0 && (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)((char *)&loc_4 + 1)) == 0 )
   {
     sub_B7C550(&v20);
     pugi::xml_node::attribute(v17, (int)(uintptr_t)(&a2), (glf::Self *)"name");
@@ -1866,7 +1866,7 @@ LABEL_10:
               g4_std::string::Rep::M_destroy(v27);
             }
           }
-          else if ( (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)((char *)&loc_4 + 1), v46) == 0
+          else if ( (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)((char *)&loc_4 + 1)) == 0
                  && *((uint32_t *)Variable + 2) == 11 )
           {
             v42 = *((uint32_t *)Variable + 1);
@@ -2003,7 +2003,7 @@ int * grapher::ActorBase::OnEvent(grapher::ActorBase::Self *self, int a2)
   result = *((int **)self + 12);
   if ( result != nullptr )
   {
-    result = (int *)grapher::IsGrapherModeOn((grapher::Self *)((char *)&loc_4 + 1), v9);
+    result = (int *)grapher::IsGrapherModeOn((grapher::Self *)((char *)&loc_4 + 1));
     if ( (uint8_t)(uintptr_t)(result) == 0 )
     {
       v3 = *((uint32_t *)self + 12);
@@ -2538,7 +2538,7 @@ unsigned int grapher::ActorBase::UnSerializeConnections(void **a1, int a2, graph
   int v19;
   int v20[1];
 
-  result = grapher::IsGrapherModeOn((grapher::Self *)((char *)&loc_4 + 1), (int)(uintptr_t)(src));
+  result = grapher::IsGrapherModeOn((grapher::Self *)((char *)&loc_4 + 1));
   if ( (uint8_t)result != 0 )
   {
     G4_VCALL<void>(a2, 12, v20, 4);
@@ -2755,7 +2755,7 @@ int grapher::ActorBase::AddPin(void *a1_raw, int a2, const void *a3_raw, char a4
 
   v5 = 0;
   v16 = a4;
-  if ( *(uint32_t *)(a1 + 48) == 0 || (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)((char *)&loc_4 + 1), v15) != 0 )
+  if ( *(uint32_t *)(a1 + 48) == 0 || (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)((char *)&loc_4 + 1)) != 0 )
     return v5;
   grapher::PinInfo::Construct(v18, (int)(uintptr_t)a3, a2, v16, a5);
   if ( v16 != 0 )
@@ -2844,7 +2844,7 @@ void grapher::ActorBase::AddProperty(void *a1_raw, int a2, const void *a3_raw, v
   int v25;
   alignas(8) uint32_t v26[9];
 
-  if ( (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)((char *)&loc_4 + 1), (int)(uintptr_t)(s2)) != 0 )
+  if ( (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)((char *)&loc_4 + 1)) != 0 )
   {
     if ( a4 != nullptr )
     {

@@ -515,7 +515,7 @@ int glwebtools::UrlRequestCore::SetData(glwebtools::UrlRequestCore::Self *self, 
   }
   else if ( a3 != 0 && a2 != nullptr )
   {
-    sub_193A970((int)(uintptr_t)(v7), a2, a3, (int)(uintptr_t)(&v6));
+    sub_193A970((int)(uintptr_t)(v7), a2, a3);
     g4_std::string::assign_str((char *)self + 16, v7);
     v3 = (void *)(v7[0] - 12);
     if ( (uint32_t *)(v7[0] - 12) == dword_213B808 )

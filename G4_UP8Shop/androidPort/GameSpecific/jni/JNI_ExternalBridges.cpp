@@ -710,14 +710,14 @@ int Java_com_gameloft_android_GAND_GloftGGSS_GL2JNILib_keyboardKeyPressed(int a1
   ev.v24 = 0;
   Instance = (glf::App::Self *)glf::App::GetInstance(v15);
   InputMgr = (glf::InputManager::Self *)glf::App::GetInputMgr(Instance);
-  result = glf::InputManager::GetKeyboard(InputMgr, 0);
+  result = glf::InputManager::GetKeyboard(InputMgr);
   ev.v18 = result;
   if ( a4 > 0 )
   {
     ev.v21 = a3;
     v9 = (glf::App::Self *)glf::App::GetInstance(v16);
     v10 = (glf::InputManager::Self *)glf::App::GetInputMgr(v9);
-    Keyboard = glf::InputManager::GetKeyboard(v10, 0);
+    Keyboard = glf::InputManager::GetKeyboard(v10);
     v12 = 0;
     while ( a3 != *(uint32_t *)(Keyboard + 4 * v12 + 492) )
     {

@@ -58,7 +58,6 @@ public:
     virtual ~hkpRayHitCollector(); // [1..2] D1=0x6b0f70 D0=0x6b1b00
     uint32_t m_earlyOutHitFractionBits;
     static int shapeKeysFromCdBody(hkpRayHitCollector::Self *self, unsigned int *a2, int a3);
-    template <typename A1, typename A2, typename A3, typename A4> static inline int shapeKeysFromCdBody(A1 a1, A2 a2, A3 a3, A4) { return hkpRayHitCollector::shapeKeysFromCdBody(g4_arg_cast<hkpRayHitCollector::Self *>(a1), g4_arg_cast<unsigned int *>(a2), g4_arg_cast<int>(a3)); }
 };
 
 class hkpCollidableCollidableFilter {

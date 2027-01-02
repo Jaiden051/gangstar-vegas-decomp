@@ -2688,7 +2688,7 @@ int sub_65BB90(const void *a1_ptr, int *a2)
       while ( 1 )
       {
         v18 = v7;
-        result = glf::Stricmp(*(glf::Self **)(v6 + 408), *(const char **)(v7 + 8), lpdso_handle);
+        result = glf::Stricmp(*(glf::Self **)(v6 + 408), *(const char **)(v7 + 8));
         v7 = v18;
         if ( result == 0 )
           break;
@@ -10398,7 +10398,7 @@ int sub_66CDB0(int a1, int *a2)
   {
     while ( 1 )
     {
-      result = glf::Stricmp(*(glf::Self **)(i + 408), *(const char **)(a1 + 8), lpdso_handle);
+      result = glf::Stricmp(*(glf::Self **)(i + 408), *(const char **)(a1 + 8));
       if ( result == 0 )
         break;
 LABEL_9:
@@ -10992,17 +10992,17 @@ int sub_66E470(int a1)
   if ( result != 0 )
   {
     sub_AB7AC0(&v10, (glf::Self *)"Ambulance");
-    v4 = glf::Stricmp(*(glf::Self **)(v3 + 408), v11, v7);
+    v4 = glf::Stricmp(*(glf::Self **)(v3 + 408), v11);
     g4_std::string::Destroy(&v11);
     if ( v4 != 0 )
     {
       sub_AB7AC0(&v12, (glf::Self *)"Scooter");
-      v5 = glf::Stricmp(*(glf::Self **)(v3 + 408), v13, v8);
+      v5 = glf::Stricmp(*(glf::Self **)(v3 + 408), v13);
       g4_std::string::Destroy(&v13);
       if ( v5 != 0 )
       {
         sub_AB7AC0(&v14, (glf::Self *)"Taxi");
-        v6 = glf::Stricmp(*(glf::Self **)(v3 + 408), v15, v9);
+        v6 = glf::Stricmp(*(glf::Self **)(v3 + 408), v15);
         g4_std::string::Destroy(&v15);
         if ( v6 == 0 )
         {

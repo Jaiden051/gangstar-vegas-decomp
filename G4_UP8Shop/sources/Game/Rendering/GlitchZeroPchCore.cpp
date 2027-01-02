@@ -136,7 +136,7 @@ CBlendingBuffer<core::SProcessBufferAllocator<uint8_t, 0>>::~CBlendingBuffer()
 {
     if (m_buffer != nullptr)
     {
-        glitch::core::releaseProcessBuffer(reinterpret_cast<glitch::core::Self *>(m_buffer), nullptr);
+        glitch::core::releaseProcessBuffer(reinterpret_cast<glitch::core::Self *>(m_buffer));
     }
 }
 
@@ -471,7 +471,7 @@ SCompareName::~SCompareName()
         static_cast<glitch::core::detail::SSharedStringHeapEntry::SData::Self *>(m_nameData);
     if (data != nullptr && __sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(data), -1) == 1)
     {
-        glitch::core::detail::SSharedStringHeapEntry::SData::release(data, nullptr);
+        glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)data);
     }
 }
 

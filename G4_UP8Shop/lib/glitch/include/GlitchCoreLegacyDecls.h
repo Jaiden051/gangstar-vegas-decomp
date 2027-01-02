@@ -660,9 +660,6 @@ namespace glitch { namespace core {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::core::Self *>::value && g4_can_pass<A2, size_t>::value)), int>::type = 0> inline void * sysRealloc(A1 a1, A2 a2) { return glitch::core::sysRealloc(g4_arg_cast<glitch::core::Self *>(a1), g4_arg_cast<size_t>(a2)); }
 } }
 namespace glitch { namespace core {
-  template <typename A1, typename A2> inline int allocProcessBuffer(A1 a1, A2) { return glitch::core::allocProcessBuffer(g4_arg_cast<size_t>(a1)); }
-  template <typename A1, typename A2> inline void releaseProcessBuffer(A1 a1, A2) { glitch::core::releaseProcessBuffer(g4_arg_cast<glitch::core::Self *>(a1)); }
-  template <typename A1, typename A2> inline int setProcessBufferHeapExcessEnabled(A1 a1, A2) { return glitch::core::setProcessBufferHeapExcessEnabled(g4_arg_cast<glitch::core::Self *>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::core::Self *>::value && g4_can_pass<A2, const char *>::value)), int>::type = 0> inline glitch::core::Self * stringc2stringw(A1 a1, A2 a2) { return glitch::core::stringc2stringw(g4_arg_cast<glitch::core::Self *>(a1), g4_arg_cast<const char *>(a2)); }
 } }
 namespace glitch { namespace core { namespace CIntMapHelper_SIntMapItem_unsigned_int_7e00f5 {
@@ -672,24 +669,20 @@ namespace glitch { namespace core { namespace detail { namespace CMatrix4Base_fl
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::core::detail::CMatrix4Base<float> *>::value && g4_can_pass<A2, const glitch::core::detail::CMatrix4Base<float> *>::value && g4_can_pass<A3, glitch::core::detail::CMatrix4Base<float> *>::value)), int>::type = 0> inline glitch::core::detail::CMatrix4Base<float> * mult34(A1 a1, A2 a2, A3 a3) { return glitch::core::detail::CMatrix4Base_float_id_159183::mult34(g4_arg_cast<glitch::core::detail::CMatrix4Base<float> *>(a1), g4_arg_cast<const glitch::core::detail::CMatrix4Base<float> *>(a2), g4_arg_cast<glitch::core::detail::CMatrix4Base<float> *>(a3)); }
 } } } }
 namespace glitch { namespace core { namespace detail { namespace SSharedStringHeapEntry { namespace SData {
-  template <typename A1, typename A2, typename A3> inline int * get(A1 a1, A2 a2, A3) { return glitch::core::detail::SSharedStringHeapEntry::SData::get(g4_arg_cast<glitch::core::detail::SSharedStringHeapEntry::SData::Self *>(a1), g4_arg_cast<const char *>(a2)); }
 } } } } }
 namespace glitch { namespace core {
   template <typename A1> inline int isProcessBufferHeapExcessEnabled(A1) { return glitch::core::isProcessBufferHeapExcessEnabled(); }
 } }
 namespace glitch { namespace core {
-  template <typename A1, typename A2> inline int makeLower(A1 a1, A2) { return glitch::core::makeLower(g4_arg_cast<glitch::core::Self *>(a1)); }
 } }
 
 namespace glitch { namespace core {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::core::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline glitch::core::Self * int2stringw(A1 a1, A2 a2) { return glitch::core::int2stringw(g4_arg_cast<glitch::core::Self *>(a1), g4_arg_cast<int>(a2)); }
 } }
 namespace glitch { namespace core { namespace detail { namespace SSharedStringHeapEntry { namespace SData {
-  template <typename A1, typename A2> inline int release(A1 a1, A2) { return glitch::core::detail::SSharedStringHeapEntry::SData::release(g4_arg_cast<const char **>(a1)); }
 } } } } }
 namespace glitch { namespace os { namespace Timer {
   template <typename A1> inline int getTime(A1) { return glitch::os::Timer::getTime(); }
-  template <typename A1, typename A2> inline uint64_t setTime(A1 a1, A2) { return glitch::os::Timer::setTime(g4_arg_cast<glitch::os::Timer::Self *>(a1)); }
 } } }
 
 namespace glitch { namespace os { namespace Timer {
@@ -698,8 +691,6 @@ namespace glitch { namespace os { namespace Timer {
 
 namespace glitch { namespace core {
   template <typename A1> inline int getProcessBufferHeapAvailableMemory(A1) { return glitch::core::getProcessBufferHeapAvailableMemory(); }
-  template <typename A1, typename A2, typename A3> inline bool matchesPattern(A1 a1, A2 a2, A3) { return glitch::core::matchesPattern(g4_arg_cast<glitch::core::Self *>(a1), g4_arg_cast<const char *>(a2)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7> inline int overridePrimitiveStream(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7) { return glitch::core::overridePrimitiveStream(g4_arg_cast<volatile int32_t **>(a1), g4_arg_cast<const glitch::video::CPrimitiveStream::Self *>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<unsigned int>(a4), g4_arg_cast<glitch::video::CPrimitiveStream::Self *>(a5), g4_arg_cast<unsigned int>(a6)); }
 } }
 namespace glitch { namespace os { namespace Timer {
   template <typename A1> inline int64_t getMicroSeconds(A1) { return glitch::os::Timer::getMicroSeconds(); }
@@ -721,7 +712,6 @@ namespace boost { namespace object_pool_CContinuousAllocator_SNo_d1ad97 {
 namespace glitch { namespace core {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, unsigned int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, float *>::value)), int>::type = 0> inline unsigned int computeBoundingBox(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return glitch::core::computeBoundingBox(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<float *>(a6)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, float *>::value && g4_can_pass<A2, float *>::value)), int>::type = 0> inline float * normalize_float_id_c8d10b(A1 a1, A2 a2) { return glitch::core::normalize_float_id_c8d10b(g4_arg_cast<float *>(a1), g4_arg_cast<float *>(a2)); }
-  template <typename A1, typename A2> inline int setProcessBufferHeapSize(A1 a1, A2) { return glitch::core::setProcessBufferHeapSize(g4_arg_cast<glitch::core::Self *>(a1)); }
 } }
 namespace glitch { namespace core { namespace CContiguousBlockAllocator {
   Self *Construct( Self *self, unsigned int a2, uint8_t a3);

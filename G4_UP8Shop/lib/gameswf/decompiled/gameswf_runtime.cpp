@@ -3635,7 +3635,7 @@ int (***gameswf::sound_stream_head_loader(
   if ( result != nullptr )
   {
     v12 = **result;
-    sample_rate = gameswf::get_sample_rate(v10, v9);
+    sample_rate = gameswf::get_sample_rate(v10);
     result = (int (***)(uint32_t, uint32_t, uint32_t, uint32_t, int, int, bool))v12(
                                                                                   (uint32_t)(uintptr_t)(v6),
                                                                                   0,
@@ -3666,7 +3666,7 @@ int gameswf::video_loader(gameswf::Self *self, gameswf::Stream::Self *a2, gamesw
   v6 = (gameswf::VideoStreamDefinition::Self *)v5;
   if ( v5 != 0 && G4_VCALL<uint8_t>(v5, 8, 16) != 0 )
     v3 = v6;
-  return gameswf::VideoStreamDefinition::read(v3, self, (int)(uintptr_t)(a2), a3);
+  return gameswf::VideoStreamDefinition::read(v3, (gameswf::Stream::Self *)self, (int)(uintptr_t)(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -3712,7 +3712,7 @@ int gameswf::define_font_alignzones(gameswf::Self *self, gameswf::Stream::Self *
   U16 = (const char *)(uint16_t)gameswf::Stream::readU16(self);
   v4 = (gameswf::Font::Self *)G4_VCALL<int>(a3, 124, U16);
   if ( v4 != nullptr )
-    return gameswf::Font::readFontAlignzones(v4, self, (int)(uintptr_t)(a2));
+    return gameswf::Font::readFontAlignzones(v4, (gameswf::Stream::Self *)self);
   else
     return gameswf::logError((gameswf::Self *)"define_font_alignzones: can't find font w/ id %d\n", U16);
 }
@@ -4225,7 +4225,7 @@ LABEL_9:
   *(uint32_t *)v5 = ((uint32_t)(uintptr_t)&off_208F8C8);
   *(uint32_t *)(v5 + 44) = 0;
   *(uint32_t *)(v5 + 48) = 0;
-  gameswf::VideoStreamDefinition::read((gameswf::VideoStreamDefinition::Self *)v5, self, (int)(uintptr_t)(a2), a3);
+  gameswf::VideoStreamDefinition::read((gameswf::VideoStreamDefinition::Self *)v5, (gameswf::Stream::Self *)self, (int)(uintptr_t)(a2));
   return G4_VCALL<int>(a3, 116, v10, v5);
 }
 
@@ -12500,7 +12500,7 @@ gameswf::RefCounted::Self * gameswf::NativeGetViewportBounds(int a1)
   gameswf::Root::screenToLogical(v9, (gameswf::Point::Self *)&v15);
   v10 = (gameswf::Root::Self *)gameswf::RenderFX::getRoot((gameswf::RenderFX::Self *)v4);
   gameswf::Root::screenToLogical(v10, (gameswf::Point::Self *)&v17);
-  Rectangle = (float *)gameswf::createRectangle(v4[9], v14);
+  Rectangle = (float *)gameswf::createRectangle(v4[9]);
   Rectangle[10] = v15;
   Rectangle[11] = v17;
   Rectangle[12] = v16;
@@ -13043,7 +13043,7 @@ gameswf::ASObject::Self * gameswf::flash_init(gameswf::Self *self)
 
   v1 = (gameswf::ASObject::Self *)opNew(0x28u);
   gameswf::ASObject::ConstructLegacy(v1, self);
-  v2 = (gameswf::RefCounted::Self *)gameswf::geomInit(self, v5);
+  v2 = (gameswf::RefCounted::Self *)gameswf::geomInit(self);
   LOWORD(v6[0]) = 5;
   v6[1] = (uint32_t)(uintptr_t)(v2);
   if ( v2 != nullptr )

@@ -22,7 +22,6 @@ namespace glf { namespace Fs {
   void Destroy(void *self);
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, const void *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int MkDir(A1 a1, A2 a2, A3 a3) { return glf::Fs::MkDir(g4_arg_cast<int>(a1), g4_arg_cast<const void *>(a2), g4_arg_cast<int>(a3)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, void *>::value)), int>::type = 0> inline int GetDir(A1 a1, A2 a2) { return glf::Fs::GetDir(g4_arg_cast<int>(a1), g4_arg_cast<void *>(a2)); }
-  template <typename A1, typename A2, typename A3> inline int RmDir(A1 a1, A2 a2, A3) { return glf::Fs::RmDir(g4_arg_cast<int>(a1), g4_arg_cast<const void *>(a2)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, const void *>::value)), int>::type = 0> inline int SetDataDir(A1 a1, A2 a2) { return glf::Fs::SetDataDir(g4_arg_cast<int>(a1), g4_arg_cast<const void *>(a2)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, const void *>::value)), int>::type = 0> inline int SetHomeDir(A1 a1, A2 a2) { return glf::Fs::SetHomeDir(g4_arg_cast<int>(a1), g4_arg_cast<const void *>(a2)); }
   Self *Construct(Self *self);

@@ -26643,7 +26643,7 @@ int sub_A48060(int a1, int a2)
     v6 = (DataSharingGangstar::Self *)v14[0];
     v12 = (DataSharingGangstar::Self *)off_20C1774[0];
     Instance = (SecureStorageManager::Self *)SecureStorageManager::GetInstance(nullptr);
-    SecureStorageManager::SaveValueToKeychain(Instance, v12, v6, false, false);
+    SecureStorageManager::SaveValueToKeychain(Instance, v12, v6);
     *(uint8_t *)(a1 + 52) = 0;
     g4_std::string::Destroy(v14);
     result = *(uint32_t *)(a1 + 8);
@@ -26866,7 +26866,7 @@ int sub_A48A90(int a1)
   v4 = (DataSharingGangstar::Self *)off_20C1774[0];
   v8 = (DataSharingGangstar::Self *)v10[0];
   Instance = (SecureStorageManager::Self *)SecureStorageManager::GetInstance(nullptr);
-  SecureStorageManager::SaveValueToKeychain(Instance, v4, v8, false, false);
+  SecureStorageManager::SaveValueToKeychain(Instance, v4, v8);
   *(uint8_t *)(a1 + 52) = 0;
   return ((g4_std::string::Destroy(v10)), (int)0);
 }
@@ -44642,7 +44642,7 @@ uint32_t * sub_A72E10(int a1)
             v2[5] = v7 + 4;
           }
           v8 = (void *)G4_VCALL<int>(v2, 44);
-          sub_193A970((int)(uintptr_t)(&v10), v8, 7, (int)(uintptr_t)(v9));
+          sub_193A970((int)(uintptr_t)(&v10), v8, 7);
           if ( g4_std::string::compare((int)(uintptr_t)(&v10), "jetArmy") == 0 )
           {
             *(uint8_t *)(a1 + 77) = 0;

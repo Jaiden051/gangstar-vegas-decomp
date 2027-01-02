@@ -400,8 +400,8 @@ int vox::DriverAndroid::InitOSL(vox::DriverAndroid::Self *self)
   uint32_t v16[3];
   uint32_t v17[7];
 
-  vox::DriverCallbackSourceInterface::SetDriverSampleRate((vox::DriverCallbackSourceInterface::Self *)&stru_AC44, c);
-  vox::DriverCallbackSourceInterface::SetDriverCallbackPeriod((vox::DriverCallbackSourceInterface::Self *)0x3CBE37DF, ca);
+  vox::DriverCallbackSourceInterface::SetDriverSampleRate((vox::DriverCallbackSourceInterface::Self *)&stru_AC44);
+  vox::DriverCallbackSourceInterface::SetDriverCallbackPeriod((vox::DriverCallbackSourceInterface::Self *)0x3CBE37DF);
   *((uint32_t *)self + 56) = 0;
   g4_osl_buf_slot = 0;
   *((uint32_t *)self + 57) = 4096;

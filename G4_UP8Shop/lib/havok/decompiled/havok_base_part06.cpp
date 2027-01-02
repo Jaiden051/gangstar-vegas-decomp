@@ -707,7 +707,7 @@ LABEL_48:
         }
       }
       v11 = (const char *)hkClass::getName(v54);
-      hkPackfileData::setContentsWithName(copyInfo.v86, v55, v11);
+      hkPackfileData::setContentsWithName(copyInfo.v86, v55);
       v12 = copyInfo.v86;
       if ( *((uint16_t *)copyInfo.v86 + 3) != 0 )
       {
@@ -5760,7 +5760,7 @@ int hkVisualDebugger::Construct(hkVisualDebugger::Self *a1, uint32_t *a2, int a3
     "Visual Debugger");
   hkErrStream::Construct((hkErrStream::Self *)v11, (hkString::Self *)v12, 512);
   hkOstream::opShl((int)(uintptr_t)(v11), (hkString::Self *)"VDB Server instance has been created");
-  hkError::messageReport((hkError::Self *)0xFFFFFFFF, (int)(uintptr_t)(v12), "hkVisualDebugger.cpp", (const char *)&dword_24 + 1, 0);
+  hkError::messageReport((hkError::Self *)0xFFFFFFFF, (int)(uintptr_t)(v12), "hkVisualDebugger.cpp", (const char *)&dword_24 + 1);
   hkErrStream::Destroy((hkErrStream::Self *)v11);
   hkProcessRegisterUtil::registerAllCommonProcesses(nullptr);
   hkVisualDebugger::addDefaultProcess(a1, (hkString::Self *)"Debug Display");
@@ -5806,7 +5806,7 @@ int hkVisualDebugger::shutdown(hkVisualDebugger::Self *self)
       hkErrStream::Construct((hkErrStream::Self *)v5, (hkString::Self *)v6, 512);
       --v1;
       hkOstream::opShl((int)(uintptr_t)(v5), (hkString::Self *)"Client deleted.");
-      hkError::messageReport((hkError::Self *)0xFFFFFFFF, (int)(uintptr_t)(v6), "hkVisualDebugger.cpp", (const char *)&dword_54 + 2, 0);
+      hkError::messageReport((hkError::Self *)0xFFFFFFFF, (int)(uintptr_t)(v6), "hkVisualDebugger.cpp", (const char *)&dword_54 + 2);
       hkErrStream::Destroy((hkErrStream::Self *)v5);
     }
     while ( v1 != -1 );
@@ -5818,7 +5818,7 @@ int hkVisualDebugger::shutdown(hkVisualDebugger::Self *self)
     *((uint32_t *)self + 2) = 0;
     hkErrStream::Construct((hkErrStream::Self *)v5, (hkString::Self *)v6, 512);
     hkOstream::opShl((int)(uintptr_t)(v5), (hkString::Self *)"Server deleted.");
-    hkError::messageReport((hkError::Self *)0xFFFFFFFF, (int)(uintptr_t)(v6), "hkVisualDebugger.cpp", (const char *)&dword_5C + 1, 0);
+    hkError::messageReport((hkError::Self *)0xFFFFFFFF, (int)(uintptr_t)(v6), "hkVisualDebugger.cpp", (const char *)&dword_5C + 1);
     hkErrStream::Destroy((hkErrStream::Self *)v5);
   }
   return (*(int (**)(uint32_t))(*hkSingleton<hkError::Self>::s_instance + 48))((uint32_t)(uintptr_t)(hkSingleton<hkError::Self>::s_instance));

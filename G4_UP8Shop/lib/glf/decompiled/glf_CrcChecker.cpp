@@ -733,7 +733,7 @@ void glf::CrcChecker::AddCrcMap(glf::CrcChecker::Self *self, const char *a2)
     sub_1903A70(&ss.sb_locale);
     ss.sb_mode = 0;
     ss.sb_vptr = (uint32_t)(uintptr_t)(&off_20AADA8);
-    sub_193A970((int)(uintptr_t)(&ss.sb_str), (void *)tmpStr, *(uint32_t *)(tmpStr - 12), (int)(uintptr_t)(&allocTmp));
+    sub_193A970((int)(uintptr_t)(&ss.sb_str), (void *)tmpStr, *(uint32_t *)(tmpStr - 12));
     ss.sb_mode = 24;
     sub_1931CD0(&ss.sb_vptr, ss.sb_str, 0, 0);
     sub_19119D0(ss.ios_base_data, &ss.sb_vptr);

@@ -140,7 +140,7 @@ int glwebtools::Time::ConvertRFC1036ToTimestamp(glwebtools::Time::Self *self, ch
   if ( v3 - 30 <= 3 )
   {
     memset(&tp, 0, sizeof(tp));
-    sub_193A970((int)(uintptr_t)(&v13), self, v3, (int)(uintptr_t)(&v12));
+    sub_193A970((int)(uintptr_t)(&v13), self, v3);
     n = (size_t)(uintptr_t)(sub_1937EB0(&v13, 44, 0));
     v5 = (void *)(v13 - 12);
     if ( (uint32_t *)(v13 - 12) != dword_213B808

@@ -605,7 +605,7 @@ uint32_t * gameswf::ASListener::broadcast(int a1, int a2)
     v160[6] = (uint32_t)(uintptr_t)(v23);
     v160[0] = 0;
     v160[1] = 0;
-    gameswf::Listener::notify(a1 + 40, &str1, v160, v109);
+    gameswf::Listener::notify((uint32_t *)(uintptr_t)(a1 + 40), (char *)&str1, (int)(uintptr_t)v160);
     v25 = *(void ***)(a2 + 12);
     v26 = (int)(uintptr_t)(v25[1]);
     v27 = v26 - *(uint32_t *)(a2 + 16) + 1;
@@ -838,7 +838,7 @@ uint32_t * gameswf::ASListener::broadcast(int a1, int a2)
         v161[5] = v52 - 1;
         v161[6] = (uint32_t)(uintptr_t)(v49);
         v161[1] = 0;
-        gameswf::Listener::notify(a1 + 40, &str2, v161, v110);
+        gameswf::Listener::notify((uint32_t *)(uintptr_t)(a1 + 40), (char *)&str2, (int)(uintptr_t)v161);
         v53 = *(void ***)(a2 + 12);
         v54 = (int)(uintptr_t)(v53[1]);
         v55 = v54 - *(uint32_t *)(a2 + 16) + 1;

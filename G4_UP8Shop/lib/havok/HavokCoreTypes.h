@@ -737,11 +737,8 @@ public:
     static void sectionEnd();
     static void Destroy(hkError::Self *self);
     static void Destroy_ea1554790(hkError::Self *self);
-    template <typename A1, typename A2, typename A3, typename A4, typename A5> static inline int messageWarning(A1 a1, A2 a2, A3 a3, A4 a4, A5) { return hkError::messageWarning(g4_arg_cast<hkError::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<const char *>(a3), g4_arg_cast<const char *>(a4)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5> static inline int messageReport(A1 a1, A2 a2, A3 a3, A4 a4, A5) { return hkError::messageReport(g4_arg_cast<hkError::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<const char *>(a3), g4_arg_cast<const char *>(a4)); }
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkError::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, const char *>::value && g4_can_pass<A4, const char *>::value)), int>::type = 0> static inline int messageReport(A1 a1, A2 a2, A3 a3, A4 a4) { return hkError::messageReport(g4_arg_cast<hkError::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<const char *>(a3), g4_arg_cast<const char *>(a4)); }
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkError::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, const char *>::value && g4_can_pass<A4, const char *>::value)), int>::type = 0> static inline int messageWarning(A1 a1, A2 a2, A3 a3, A4 a4) { return hkError::messageWarning(g4_arg_cast<hkError::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<const char *>(a3), g4_arg_cast<const char *>(a4)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5> static inline int messageError(A1 a1, A2 a2, A3 a3, A4 a4, A5) { return hkError::messageError(g4_arg_cast<hkError::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<const char *>(a3), g4_arg_cast<const char *>(a4)); }
 };
 
 // hkDefaultError (29A-1: sizeof=44, dsize=44, align=4; _ZTV 0x20971c0 (64B, 14 slots))

@@ -125,7 +125,7 @@ long double grapher::ActorBase::GetFromVar_double_id_76447b(grapher::ActorBase::
     }
     return result;
   }
-  if ( (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)((char *)&loc_4 + 1), v25) != 0 || *((uint32_t *)a2 + 2) != 11 )
+  if ( (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)((char *)&loc_4 + 1)) != 0 || *((uint32_t *)a2 + 2) != 11 )
   {
     v4 = *((uint32_t *)a2 + 1);
     if ( v4 == 0 )
@@ -6304,7 +6304,7 @@ uint32_t * sub_13C1580(uint32_t *a1, grapher::ActorVariable::Self *a2)
       g4_std::string::Rep::M_destroy(v18);
     }
   }
-  else if ( (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)((char *)&loc_4 + 1), v21) != 0
+  else if ( (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)((char *)&loc_4 + 1)) != 0
          || *((uint32_t *)v22 + 2) != 11 )
   {
     v3 = *((uint32_t *)v22 + 1);
@@ -9958,7 +9958,7 @@ void grapher_getFiles(std::vector<GLFUtils::FileListEntry> *a1, char *name, bool
           }
         }
         if ( a3 && v32 )
-          GLFUtils::ListDir(a1, (std::vector<GLFUtils::FileListEntry> *)v31, (const char *)&dword_0 + 1, a4, v18);
+          GLFUtils::ListDir(a1, (std::vector<GLFUtils::FileListEntry> *)v31, (const char *)&dword_0 + 1, a4);
         v10 = (void *)(v31 - 12);
         if ( (uint32_t *)(v31 - 12) != dword_213B808
           && __sync_fetch_and_add((volatile int32_t *)(v31 - 4), 0xFFFFFFFF) <= 0 )

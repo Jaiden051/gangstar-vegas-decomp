@@ -2370,7 +2370,7 @@ identifiers::Self * identifiers::GetCurrentHDIDFV(identifiers::Self *self)
       if ( v3_len <= 128 )
         v1 = (uint32_t)v3_len;
       v3_len = v1;
-      sub_193A970((int)(uintptr_t)(self), v4, v1, (int)(uintptr_t)(&v3_alloc[2]));
+      sub_193A970((int)(uintptr_t)(self), v4, v1);
     }
   }
   else
@@ -2549,7 +2549,7 @@ static uint32_t * Convert_HDIDFV_to4IntsSeparatedBySpace_impl(uint32_t *a1, char
     sub_1903A70(v31);
     v32 = 0;
     v30[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
-    sub_193A970((int)(uintptr_t)(&v33), v16 + 12, *(uint32_t *)v16, (int)(uintptr_t)(&v18) + 1);
+    sub_193A970((int)(uintptr_t)(&v33), v16 + 12, *(uint32_t *)v16);
     v32 = 8;
     sub_1931CD0(v30, v33, 0, 0);
     sub_19119D0(v34, v30);
@@ -2612,7 +2612,7 @@ static uint32_t * Convert_HDIDFV_to4IntsSeparatedBySpace_impl(uint32_t *a1, char
   sub_1903A70(v49);
   v50 = 0;
   v44[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
-  sub_193A970((int)(uintptr_t)(&v51), v21, *((uint32_t *)v21 - 3), (int)(uintptr_t)(&v19));
+  sub_193A970((int)(uintptr_t)(&v51), v21, *((uint32_t *)v21 - 3));
   v50 = 24;
   sub_1931CD0(v44, v51, 0, 0);
   sub_19119D0(v52, v44);

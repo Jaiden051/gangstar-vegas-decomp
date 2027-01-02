@@ -1287,8 +1287,7 @@ int glotv3::TrackingManager::OnLaunch(glotv3::TrackingManager::Self *a1, int a2,
       glotv3::errors::AUT_PREVIOUSLY_LAUNCHED,
       "void glotv3::TrackingManager::OnLaunch(unsigned int, const string&, const string&)",
       "F:/G4/G4_UP8Shop/lib/Glotv3/src/TrackingManager.cpp",
-      (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_314)->st_value + 3,
-      v7);
+      (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_314)->st_value + 3);
   *((uint32_t *)a1 + 11) = a2;
   g4_std::string::assign_str((char *)a1 + 48, a3);
   v4 = *((uint32_t *)a1 + 33);

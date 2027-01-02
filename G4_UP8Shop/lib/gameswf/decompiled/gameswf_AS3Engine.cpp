@@ -810,11 +810,11 @@ gameswf::RefCounted::Self * gameswf::AS3Engine::init(gameswf::RefCounted::Self *
   gameswf::ASClassManager::registerPackage((gameswf::ASClassManager::Self *)self, inited);
   v3 = (gameswf::ASPackage::Self *)gameswf::displayInitPackage(a2);
   gameswf::ASClassManager::registerPackage((gameswf::ASClassManager::Self *)self, v3);
-  v4 = (gameswf::ASPackage::Self *)gameswf::textInitPackage(a2, v48);
+  v4 = (gameswf::ASPackage::Self *)gameswf::textInitPackage((gameswf::Self *)a2);
   gameswf::ASClassManager::registerPackage((gameswf::ASClassManager::Self *)self, v4);
   v5 = (gameswf::ASPackage::Self *)gameswf::utilsInitPackage(a2);
   gameswf::ASClassManager::registerPackage((gameswf::ASClassManager::Self *)self, v5);
-  v6 = (gameswf::ASPackage::Self *)gameswf::netInitPackage(a2, v49);
+  v6 = (gameswf::ASPackage::Self *)gameswf::netInitPackage((gameswf::Self *)a2);
   gameswf::ASClassManager::registerPackage((gameswf::ASClassManager::Self *)self, v6);
   v7 = (gameswf::ASPackage::Self *)gameswf::geomInitPackage(a2);
   gameswf::ASClassManager::registerPackage((gameswf::ASClassManager::Self *)self, v7);
@@ -822,7 +822,7 @@ gameswf::RefCounted::Self * gameswf::AS3Engine::init(gameswf::RefCounted::Self *
   gameswf::ASClassManager::registerPackage((gameswf::ASClassManager::Self *)self, v8);
   v9 = (gameswf::ASPackage::Self *)gameswf::mediaInitPackage(a2);
   gameswf::ASClassManager::registerPackage((gameswf::ASClassManager::Self *)self, v9);
-  v10 = (gameswf::ASPackage::Self *)gameswf::xmlInitPackage(a2, v50);
+  v10 = (gameswf::ASPackage::Self *)gameswf::xmlInitPackage((gameswf::Self *)a2);
   gameswf::ASClassManager::registerPackage((gameswf::ASClassManager::Self *)self, v10);
   v11 = (gameswf::ASPackage::Self *)gameswf::extensionsInitPackage(a2);
   gameswf::ASClassManager::registerPackage((gameswf::ASClassManager::Self *)self, v11);

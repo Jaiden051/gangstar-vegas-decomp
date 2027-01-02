@@ -1510,13 +1510,13 @@ unsigned int gameswf::MovieDefImpl::read(gameswf::MovieDefImpl::Self *self, game
   v5 = (uint8_t)v2 == 67;
   if ( v4 )
   {
-    BufferedFile = (gameswf::File::Self *)gameswf::getBufferedFile(a2, (gameswf::File::Self *)&loc_4);
+    BufferedFile = (gameswf::File::Self *)gameswf::getBufferedFile((gameswf::Self *)a2);
     *((uint32_t *)self + 50) = (uint32_t)(uintptr_t)(BufferedFile);
   }
   else
   {
     v28 = v3;
-    inflater = (gameswf::File::Self *)gameswf::zlib_adapter::make_inflater(a2, (gameswf::File::Self *)&loc_4);
+    inflater = (gameswf::File::Self *)gameswf::zlib_adapter::make_inflater((gameswf::zlib_adapter::Self *)a2);
     *((uint32_t *)self + 50) = (uint32_t)(uintptr_t)(inflater);
     BufferedFile = inflater;
     *((uint32_t *)self + 49) = (uint32_t)(uintptr_t)((char *)v28 - 8);

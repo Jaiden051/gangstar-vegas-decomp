@@ -904,7 +904,7 @@ int glf::Fs::DoesFileExist(int a1, char *a2, char *a3)
       v7 = (*(int (**)(uint32_t, char *))(*(uint32_t *)(uintptr_t)impl + 24))(impl, (char *)ephem);
     }
   }
-  glf::freeEphemeralAllocation(ephem, (char *)ephem);
+  glf::freeEphemeralAllocation(ephem);
   return v7;
 }
 

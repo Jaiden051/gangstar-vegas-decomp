@@ -923,7 +923,7 @@ int glwebtools::Codec::GenerateSHA256(glwebtools::Codec::Self *self, size_t a2, 
     glwebtools::SHA256_CTX::SHA256_CTX((glwebtools::SHA256_CTX::Self *)&v7);
     glwebtools::SHA256_Init((glwebtools::Self *)&v7);
     glwebtools::SHA256_Update((int)(uintptr_t)(&v7), self, a2);
-    glwebtools::SHA256_Final((glwebtools::Self *)v8, (uint8_t *)&v7, v5);
+    glwebtools::SHA256_Final((glwebtools::Self *)v8, (uint8_t *)&v7);
     v4 = nullptr;
     do
     {

@@ -261,7 +261,7 @@ gameswf::render::DummyBitmapInfo::Self * gameswf::FillStyle::createGradientBitma
   v2 = *((uint32_t *)self + 1);
   if ( v2 == 16 )
   {
-    RGBA = (gameswf::ImageRGBA::Self *)gameswf::createRGBA((gameswf::Self *)&dword_100, 8, v16);
+    RGBA = (gameswf::ImageRGBA::Self *)gameswf::createRGBA((gameswf::Self *)&dword_100, 8);
     v5 = "GradientLinear";
     if ( *((int *)RGBA + 3) > 0 )
     {
@@ -291,7 +291,7 @@ gameswf::render::DummyBitmapInfo::Self * gameswf::FillStyle::createGradientBitma
   {
     if ( v2 != 18 )
       return gameswf::render::createBitmapInfoRGBA(nullptr, (gameswf::ImageRGBA::Self *)&unk_1B15112);
-    RGBA = (gameswf::ImageRGBA::Self *)gameswf::createRGBA((gameswf::Self *)&dword_40, 64, v16);
+    RGBA = (gameswf::ImageRGBA::Self *)gameswf::createRGBA((gameswf::Self *)&dword_40, 64);
     v7 = *((uint32_t *)RGBA + 4);
     v5 = "GradientRadial";
     if ( v7 > 0 )

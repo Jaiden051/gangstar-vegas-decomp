@@ -15703,14 +15703,14 @@ int sub_980C00(int a1)
   const char *v6;
   const char *v7;
 
-  v1 = glf::Stricmp((glf::Self *)off_20C1744[0], *(const char **)(a1 + 3408), v5);
+  v1 = glf::Stricmp((glf::Self *)off_20C1744[0], *(const char **)(a1 + 3408));
   v2 = 0;
   if ( v1 != 0 )
   {
-    v3 = glf::Stricmp((glf::Self *)off_20C1748[0], *(const char **)(a1 + 3408), v6);
+    v3 = glf::Stricmp((glf::Self *)off_20C1748[0], *(const char **)(a1 + 3408));
     v2 = 1;
     if ( v3 != 0 )
-      return glf::Stricmp((glf::Self *)off_20C174C[0], *(const char **)(a1 + 3408), v7) == 0 ? 2 : 0;
+      return glf::Stricmp((glf::Self *)off_20C174C[0], *(const char **)(a1 + 3408)) == 0 ? 2 : 0;
   }
   return v2;
 }
@@ -18905,10 +18905,10 @@ bool sub_9863F0(int a1)
     {
       sub_AB7AC0(&v12, (glf::Self *)"TriggerZone");
       v2 = true;
-      if ( glf::Stricmp(*(glf::Self **)(v1 + 408), v13, v4) != 0 )
+      if ( glf::Stricmp(*(glf::Self **)(v1 + 408), v13) != 0 )
       {
         sub_AB7AC0(&v14, (glf::Self *)"TriggerZone_Rect");
-        v2 = glf::Stricmp(*(glf::Self **)(v1 + 408), v15, v5) == 0;
+        v2 = glf::Stricmp(*(glf::Self **)(v1 + 408), v15) == 0;
         g4_std::string::Destroy(&v15);
       }
       g4_std::string::Destroy(&v13);
@@ -18969,12 +18969,12 @@ bool sub_986600(int a1, float *a2)
     if ( *(uint32_t *)(*(uint32_t *)(v2 + 408) - 12) != 0 && *(uint32_t *)(v2 + 404) != 0 )
     {
       sub_AB7AC0(&s_v14.v14, (glf::Self *)"TriggerZone");
-      v4 = glf::Stricmp(*(glf::Self **)(v2 + 408), s_v14.v15, v6);
+      v4 = glf::Stricmp(*(glf::Self **)(v2 + 408), s_v14.v15);
       v5 = 1;
       if ( v4 != 0 )
       {
         sub_AB7AC0(&s_v16.v16, (glf::Self *)"TriggerZone_Rect");
-        v9 = glf::Stricmp(*(glf::Self **)(v2 + 408), s_v16.v17, v7) == 0;
+        v9 = glf::Stricmp(*(glf::Self **)(v2 + 408), s_v16.v17) == 0;
         g4_std::string::Destroy(&s_v16.v17);
         v5 = v9;
       }
@@ -19075,10 +19075,10 @@ int sub_9868E0(int *a1)
     {
       sub_AB7AC0(&v15, (glf::Self *)"TriggerZone");
       v6 = true;
-      if ( glf::Stricmp(*(glf::Self **)(v1 + 408), v16, v7) != 0 )
+      if ( glf::Stricmp(*(glf::Self **)(v1 + 408), v16) != 0 )
       {
         sub_AB7AC0(&v17, (glf::Self *)"TriggerZone_Rect");
-        v6 = glf::Stricmp(*(glf::Self **)(v1 + 408), v18, v8) == 0;
+        v6 = glf::Stricmp(*(glf::Self **)(v1 + 408), v18) == 0;
         g4_std::string::Destroy(&v18);
       }
       g4_std::string::Destroy(&v16);
@@ -22552,14 +22552,14 @@ uint32_t * sub_993B70(int a1)
   if ( v1 == nullptr )
     return sub_5EDFE0((uint32_t **)&v19);
   __sync_add_and_fetch((uint32_t *)((char *)v1 + *(uint32_t *)(*v1 - 16) + 4), 1u);
-  v2 = glf::Stricmp((glf::Self *)off_20C1744[0], *(const char **)(a1 + 3408), v15);
+  v2 = glf::Stricmp((glf::Self *)off_20C1744[0], *(const char **)(a1 + 3408));
   v3 = 0;
   if ( v2 != 0 )
   {
-    v4 = glf::Stricmp((glf::Self *)off_20C1748[0], *(const char **)(a1 + 3408), v16);
+    v4 = glf::Stricmp((glf::Self *)off_20C1748[0], *(const char **)(a1 + 3408));
     v3 = 1;
     if ( v4 != 0 )
-      v3 = glf::Stricmp((glf::Self *)off_20C174C[0], *(const char **)(a1 + 3408), v17) == 0 ? 2 : 0;
+      v3 = glf::Stricmp((glf::Self *)off_20C174C[0], *(const char **)(a1 + 3408)) == 0 ? 2 : 0;
   }
   *(uint32_t *)(a1 + 604) = v3;
   sub_8F7060(a1 + 2944, v3);
@@ -22696,7 +22696,7 @@ int sub_994260(const void *a1_ptr, uint8_t a2)
   int v11;
   char v12[29];
 
-  v11 = sub_C15FD0(a1, a2);
+  v11 = sub_C15FD0(a1);
   if ( v11 != 0 )
   {
     v2 = *(uint32_t *)a1;
@@ -24921,7 +24921,7 @@ int sub_99C220(int a1)
   }
   v10 = 0;
   InputMgr = (glf::InputManager::Self *)glf::App::GetInputMgr((glf::App::Self *)dword_20DDDC0);
-  Keyboard = glf::InputManager::GetKeyboard(InputMgr, 0);
+  Keyboard = glf::InputManager::GetKeyboard(InputMgr);
   IsDown = glf::SimpleButton::IsDown((glf::SimpleButton::Self *)(Keyboard + 476));
   v14 = *(uint32_t *)(a1 + 128);
   if ( v14 != 0 )
@@ -56948,7 +56948,7 @@ int sub_A09E20(glf::Self *a1, char *a2, ...)
   va_list __varargs;
 
   va_start(__varargs, a2);
-  return glf::Vsprintf_s(a1, 0x20u, a2, __varargs, v3);
+  return glf::Vsprintf_s(a1, 0x20u, a2, __varargs);
 }
 
 // ----------------------------------------------------------------------------

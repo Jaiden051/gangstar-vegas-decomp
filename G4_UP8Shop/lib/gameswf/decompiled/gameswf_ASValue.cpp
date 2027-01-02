@@ -1502,7 +1502,7 @@ long double gameswf::ASValue::toNumber(const gameswf::ASValue::Self *self)
         v3 = *(double **)(v2 + 12);
       else
         v3 = (double *)(v2 + 1);
-      if ( (uint8_t)gameswf::ASString::toNumber((gameswf::ASString::Self *)&v6, v3, v5) == 0 )
+      if ( (uint8_t)gameswf::ASString::toNumber((gameswf::ASString::Self *)&v6, v3) == 0 )
         goto LABEL_7;
       result = v6;
       break;

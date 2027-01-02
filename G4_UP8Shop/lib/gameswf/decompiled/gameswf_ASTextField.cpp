@@ -349,7 +349,7 @@ gameswf::RefCounted::Self * gameswf::ASTextField::getCharBoundaries(int a1)
     if ( (*((uint8_t (**)(uint32_t))*v1 + 2))(*(uint32_t *)(a1 + 4)) == 0 )
       v1 = nullptr;
   }
-  Rectangle = (int)(uintptr_t)(gameswf::createRectangle(v1[4], v5));
+  Rectangle = (int)(uintptr_t)(gameswf::createRectangle(v1[4]));
   v3 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)(**(uint32_t **)(a1 + 12) + 12 * *(uint32_t *)(a1 + 20)));
   gameswf::EditTextCharacter::getCharBoundaries((gameswf::EditTextCharacter::Self *)v1, v3, (gameswf::Rect::Self *)(Rectangle + 40));
   return gameswf::ASValue::setObject(*(gameswf::ASValue::Self **)a1, (gameswf::ASObject::Self *)Rectangle);

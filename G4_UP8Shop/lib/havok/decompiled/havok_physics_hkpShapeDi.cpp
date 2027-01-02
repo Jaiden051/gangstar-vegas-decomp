@@ -1865,7 +1865,7 @@ int hkpShapeDisplayBuilder::buildShapeDisplay_CompressedMeshShape(int a1, hkpCom
       v120[5] = 0;
       v120[6] = 0;
       v120[7] = 0x80000000;
-      hkpCompressedMeshShapeBuilder::convexPieceToGeometry(v77, v90, (int)(uintptr_t)(v120), nullptr);
+      hkpCompressedMeshShapeBuilder::convexPieceToGeometry(v77, (const hkpCompressedMeshShape::Self *)v90, (int *)(v120));
       v105 = v120[3];
       v54 = v75[3];
       v55 = v75[4] & 0x3FFFFFFF;

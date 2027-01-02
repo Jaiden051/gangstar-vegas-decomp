@@ -1164,7 +1164,7 @@ hkFreeListAllocator::Self * hkFreeListAllocator::walkMemory(hkFreeListAllocator:
     __builtin_debugtrap();
   }
 LABEL_7:
-  hkString::memCpy((hkString::Self *)v39, (char *)v4 + 256, 4 * *((uint32_t *)v4 + 105), 0);
+  hkString::memCpy((hkString::Self *)v39, (char *)v4 + 256, 4 * *((uint32_t *)v4 + 105));
   v26 = *((uint32_t *)v4 + 105);
   v24 = (hkFreeList::Self *)((char *)v4 + 36);
   walkCtx.blocks = 0;
@@ -1528,7 +1528,7 @@ bool hkClass::equals(hkClass::Self *self, const hkClass::Self *a2)
   {
     Name = (const char *)hkClass::getName((hkClass::Self *)(a2));
     v4 = (hkString::Self *)hkClass::getName(self);
-    return hkString::strCmp(v4, Name, v5) == 0;
+    return hkString::strCmp(v4, Name) == 0;
   }
   return result;
 }
@@ -1584,7 +1584,7 @@ hkClass::Self * hkClass::isSuperClass(hkClass::Self *self, const hkClass::Self *
     {
       Name = (const char *)hkClass::getName((hkClass::Self *)(a2));
       v5 = (hkString::Self *)hkClass::getName(Parent);
-      if ( hkString::strCmp(v5, Name, v7) == 0 )
+      if ( hkString::strCmp(v5, Name) == 0 )
         break;
       Parent = (hkClass::Self *)hkClass::getParent(Parent);
       if ( Parent == nullptr )
@@ -1705,7 +1705,7 @@ hkString::Self ** hkClass::getEnumByName(hkClass::Self *self, char *a2)
     if ( i >= hkClass::getNumEnums(self) )
       return nullptr;
     Enum = (hkString::Self **)hkClass::getEnum(self, i);
-    if ( hkString::strCmp(*Enum, a2, v5) == 0 )
+    if ( hkString::strCmp(*Enum, a2) == 0 )
       break;
   }
   return Enum;
@@ -1744,7 +1744,7 @@ hkString::Self ** hkClass::getDeclaredEnumByName(hkClass::Self *self, char *a2)
     if ( i >= hkClass::getNumDeclaredEnums(self) )
       return nullptr;
     DeclaredEnum = (hkString::Self **)hkClass::getDeclaredEnum(self, i);
-    if ( hkString::strCmp(*DeclaredEnum, a2, v5) == 0 )
+    if ( hkString::strCmp(*DeclaredEnum, a2) == 0 )
       break;
   }
   return DeclaredEnum;
@@ -1839,7 +1839,7 @@ hkString::Self ** hkClass::getDeclaredMemberByName(hkClass::Self *self, char *a2
     if ( i >= hkClass::getNumDeclaredMembers(self) )
       return nullptr;
     DeclaredMember = (hkString::Self **)hkClass::getDeclaredMember(self, i);
-    if ( hkString::strCmp(*DeclaredMember, a2, v5) == 0 )
+    if ( hkString::strCmp(*DeclaredMember, a2) == 0 )
       break;
   }
   return DeclaredMember;
@@ -1860,7 +1860,7 @@ hkString::Self ** hkClass::getMemberByName(const hkClass::Self *self, const char
     if ( i >= hkClass::getNumMembers(self) )
       return nullptr;
     Member = (hkString::Self **)hkClass::getMember(self, i);
-    if ( hkString::strCmp(*Member, a2, v5) == 0 )
+    if ( hkString::strCmp(*Member, a2) == 0 )
       break;
   }
   return Member;
@@ -1881,7 +1881,7 @@ int hkClass::getMemberIndexByName(hkClass::Self *self, char *a2)
     if ( i >= hkClass::getNumMembers(self) )
       return -1;
     Member = (hkString::Self **)hkClass::getMember(self, i);
-    if ( hkString::strCmp(*Member, a2, v5) == 0 )
+    if ( hkString::strCmp(*Member, a2) == 0 )
       break;
   }
   return i;
@@ -1902,7 +1902,7 @@ int hkClass::getMemberIndexByNameCaseInsensitive(hkClass::Self *self, char *a2)
     if ( i >= hkClass::getNumMembers(self) )
       return -1;
     Member = (hkString::Self **)hkClass::getMember(self, i);
-    if ( hkString::strCasecmp(*Member, a2, v5) == 0 )
+    if ( hkString::strCasecmp(*Member, a2) == 0 )
       break;
   }
   return i;
@@ -1923,7 +1923,7 @@ int hkClass::getDeclaredMemberIndexByName(hkClass::Self *self, char *a2)
     if ( i >= hkClass::getNumDeclaredMembers(self) )
       return -1;
     DeclaredMember = (hkString::Self **)hkClass::getDeclaredMember(self, i);
-    if ( hkString::strCmp(*DeclaredMember, a2, v5) == 0 )
+    if ( hkString::strCmp(*DeclaredMember, a2) == 0 )
       break;
   }
   return i;
@@ -2172,7 +2172,7 @@ hkClass::Self * hkClass::getDefault(hkClass::Self *a1, hkClass::Self *a2, const 
     if ( (unsigned int)*(int16_t *)(ClassMemberTypeProperties + 8) <= 0x40 )
     {
       *v5 = v13;
-      hkString::memCpy((hkString::Self *)(v5 + 4), v12, *(int16_t *)(ClassMemberTypeProperties + 8), v11);
+      hkString::memCpy((hkString::Self *)(v5 + 4), v12, *(int16_t *)(ClassMemberTypeProperties + 8));
       *(uint32_t *)v4 = 0;
     }
     else
@@ -2240,7 +2240,7 @@ int hkClass::getAttribute(hkClass::Self *self, char *a2)
   v3 = 0;
   if ( (int)v2[1] <= 0 )
     return 0;
-  while ( hkString::strCmp(*(hkString::Self **)(*v2 + 12 * v3), a2, v5) != 0 )
+  while ( hkString::strCmp(*(hkString::Self **)(*v2 + 12 * v3), a2) != 0 )
   {
     if ( ++v3 >= (int32_t)v2[1] )
       return 0;
@@ -2365,7 +2365,7 @@ void hkClass::writeSignature(hkClass::Self *self, hkStreamWriter::Self *a2)
         EnumClass = (hkClassEnum::Self *)hkClassMember::getEnumClass((hkClassMember::Self *)v7);
         hkClassEnum::writeSignature(EnumClass, a2);
       }
-      v13 = hkString::strLen(v19, nullptr);
+      v13 = hkString::strLen(v19);
       hkOArchive::writeRaw(v5, v19, v13);
       hkOArchive::write16(v5, v17);
       hkOArchive::write16(v5, v23);
@@ -3121,7 +3121,7 @@ LABEL_7:
     if ( *(uint32_t *)v11 == -1 )
       return v8 + 1;
   }
-  if ( hkString::strCmp(a2, *(const char **)(v11 + 4), v14) != 0 )
+  if ( hkString::strCmp(a2, *(const char **)(v11 + 4)) != 0 )
   {
     v9 = *(uint32_t *)self;
     v8 = *((uint32_t *)self + 2);
@@ -3316,7 +3316,7 @@ hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> * hkCache
         v9 = v5 + 12 * v8;
         if ( v7 == *(uint32_t *)v9 )
         {
-          if ( hkString::strCmp(v11, *(const char **)(v9 + 4), (const char *)v11) == 0 )
+          if ( hkString::strCmp(v11, *(const char **)(v9 + 4)) == 0 )
             break;
           v5 = *a2;
           v3 = a2[2];
@@ -3413,7 +3413,7 @@ int hkCachedHashMap_hkStringMapOperations_hk_b9db0c::resizeTable(hkCachedHashMap
                      (uint32_t *)(&hkContainerHeapAllocator::s_alloc),
                      12 * a2);
   *(uint32_t *)self = (uint32_t)(uintptr_t)(v3);
-  hkString::memSet(v3, (char *)off_FC + 3, 12 * a2, v7);
+  hkString::memSet(v3, (char *)off_FC + 3, 12 * a2);
   v4 = 0;
   v5 = v7;
   *((uint32_t *)self + 1) = 0;
@@ -3502,7 +3502,7 @@ int hkCachedHashMap_hkStringMapOperations_hk_b9db0c::insert(hkCachedHashMap<hkSt
 LABEL_8:
     v9 = v8 & (v9 + 1);
   }
-  if ( hkString::strCmp(a2, *(const char **)(v13 + 4), (const char *)v16) != 0 )
+  if ( hkString::strCmp(a2, *(const char **)(v13 + 4)) != 0 )
   {
     v10 = *(uint32_t *)self;
     v8 = *((uint32_t *)self + 2);
@@ -3621,7 +3621,7 @@ int hkCachedHashMap_hkStringMapOperations_hk_b9db0c::findOrInsertKey(hkCachedHas
 LABEL_9:
     v9 = *((uint32_t *)self + 2) & (v9 + 1);
   }
-  if ( hkString::strCmp(a2, *(const char **)(v12 + 4), v14) == 0 )
+  if ( hkString::strCmp(a2, *(const char **)(v12 + 4)) == 0 )
     return v9;
   v10 = *(uint32_t *)self;
   v12 = *(uint32_t *)self + v11;
@@ -4067,7 +4067,7 @@ LABEL_33:
   hkStringBuf::opAssign((hkStringBuf::Self *)&strBuf, (hkString::Self *)v11);
   v6 = strBuf.data;
 LABEL_15:
-  hkString::strNcpy(a2, v6, a3, 0);
+  hkString::strNcpy(a2, v6, (char *)(uintptr_t)a3);
   result = strBuf.size - 1;
   strBuf.size = 0;
   if ( strBuf.cap >= 0 )
@@ -4254,7 +4254,7 @@ int hkClassMember::getAttribute(hkClassMember::Self *self, char *a2)
   v3 = 0;
   if ( (int)v2[1] <= 0 )
     return 0;
-  while ( hkString::strCmp(*(hkString::Self **)(*v2 + 12 * v3), a2, v5) != 0 )
+  while ( hkString::strCmp(*(hkString::Self **)(*v2 + 12 * v3), a2) != 0 )
   {
     if ( ++v3 >= (int32_t)v2[1] )
       return 0;
@@ -4300,11 +4300,11 @@ int hkClassMember::getTypeOf(hkClassMember::Self *self)
               LOWORD(v1) = 33;
               if ( hkString::strNcmp(self, "hkStringPtr", 0xBu, 0) != 0 )
               {
-                v3 = (int)(uintptr_t)(hkString::strRchr(self, word_2A, 0));
+                v3 = (int)(uintptr_t)(hkString::strRchr((hkString::Self *)self, word_2A));
                 if ( v3 == 0 || (LOWORD(v1) = 20, *(uint8_t *)(v3 + 1) != 0) )
                 {
                   hkStringBuf::Construct((hkStringBuf::Self *)&v15, self);
-                  v4 = (int)(uintptr_t)(hkString::strChr(self, (const char *)&dword_58 + 3, 0));
+                  v4 = (int)(uintptr_t)(hkString::strChr((hkString::Self *)self, (const char *)&dword_58 + 3));
                   if ( v4 != 0 )
                     hkStringBuf::slice((hkStringBuf::Self *)&v15, 0, v4 - (uint32_t)(uintptr_t)(self));
                   v5 = 0;
@@ -4366,7 +4366,7 @@ int hkClassMember::getSubtypeOf(hkClassMember::Self *self)
   {
     v4 = (hkString::Self *)((hkClassMember::Self *)((char *)self + 11));
 LABEL_7:
-    v5 = hkString::strLen(v4, v7);
+    v5 = hkString::strLen(v4);
     hkStringBuf::Construct((hkStringBuf::Self *)v15, (const char *)v4, v5 - 1);
     TypeOf = hkClassMember::getTypeOf(v15[0]);
     goto LABEL_8;
@@ -4377,12 +4377,12 @@ LABEL_7:
     goto LABEL_7;
   }
   v1 = 0;
-  v14 = (int)(uintptr_t)(hkString::strChr(self, (const char *)&dword_58 + 3, v8));
+  v14 = (int)(uintptr_t)(hkString::strChr((hkString::Self *)self, (const char *)&dword_58 + 3));
   if ( v14 == 0 )
     return v1;
-  v2 = (int)(uintptr_t)(hkString::strChr(self, (const char *)&dword_5C + 1, v9));
+  v2 = (int)(uintptr_t)(hkString::strChr((hkString::Self *)self, (const char *)&dword_5C + 1));
   hkStringBuf::Construct((hkStringBuf::Self *)v15, (const char *)(v14 + 1), v2 - v14 - 1);
-  TypeOf = hkString::atoi(v15[0], nullptr, v10);
+  TypeOf = hkString::atoi((hkString::Self *)v15[0], nullptr);
 LABEL_8:
   v1 = TypeOf;
   v15[1] = nullptr;
@@ -4588,7 +4588,7 @@ int hkOstream::opShl_ea1550050(int a1, int64_t a2)
   hkString::snprintf((hkString::Self *)v7, 0x2728u, "%lli", a2);
   v2 = *(uint32_t *)(a1 + 8);
   v3 = *(void (**)(int, uint8_t *, int))(*(uint32_t *)v2 + 24);
-  v4 = hkString::strLen((hkString::Self *)v7, nullptr);
+  v4 = hkString::strLen((hkString::Self *)v7);
   v3(v2, v7, v4);
   return a1;
 }
@@ -4607,7 +4607,7 @@ int hkOstream::opShl_ea15500e0(int a1, uint64_t a2)
   hkString::snprintf((hkString::Self *)v7, 0x2728u, "%llu", a2);
   v2 = *(uint32_t *)(a1 + 8);
   v3 = *(void (**)(int, uint8_t *, int))(*(uint32_t *)v2 + 24);
-  v4 = hkString::strLen((hkString::Self *)v7, nullptr);
+  v4 = hkString::strLen((hkString::Self *)v7);
   v3(v2, v7, v4);
   return a1;
 }
@@ -4625,10 +4625,10 @@ int hkOstream::printf(hkOstream::Self *self, const char *a2, ...)
   alignas(4) uint8_t v8[10052];
 
   va_start(va, a2);
-  hkString::vsnprintf((hkString::Self *)v8, 0x2728u, a2, va, nullptr);
+  hkString::vsnprintf((hkString::Self *)v8, 0x2728u, const_cast<char *>(a2), va);
   v2 = *((uint32_t *)self + 2);
   v3 = *(int (**)(int, uint8_t *, int))(*(uint32_t *)v2 + 24);
-  v4 = hkString::strLen((hkString::Self *)v8, nullptr);
+  v4 = hkString::strLen((hkString::Self *)v8);
   return v3(v2, v8, v4);
 }
 
@@ -5580,7 +5580,7 @@ uint8_t * hkOArchive::writeArrayGeneric(hkOArchive::Self *self, char *a2, int a3
         v5 = a4 * a3 % 512;
         v4 = v5 / a3;
       }
-      hkString::memCpy((hkString::Self *)v217, a2, v5, 0);
+      hkString::memCpy((hkString::Self *)v217, a2, v5);
       if ( a3 == 4 )
       {
         if ( v4 > 0 )
@@ -7636,7 +7636,7 @@ const hkMonitorStreamFrameInfo::Self * hkMonitorStreamAnalyzer::Node::createSelf
   v4 = 0;
   if ( *((uint32_t *)self + 25) != 0 )
   {
-    if ( hkString::strCmp(*(hkString::Self **)(**((uint32_t **)self + 24) + 120), "self", v17) == 0 )
+    if ( hkString::strCmp(*(hkString::Self **)(**((uint32_t **)self + 24) + 120), "self") == 0 )
     {
       v4 = *((uint32_t *)self + 25);
       v21 = **((uint32_t **)self + 24);
@@ -7855,7 +7855,7 @@ int hkMonitorStreamAnalyzer::findMaxTimerNameIndent(hkString::Self **self, hkMon
   hkMonitorStreamAnalyzer::Node::Self *v8;
   bool v9;
 
-  v4 = (uint32_t)(uintptr_t)(a2) * a3 + hkString::strLen(*(self + 30), (const char *)v8) + 8;
+  v4 = (uint32_t)(uintptr_t)(a2) * a3 + hkString::strLen(*(self + 30)) + 8;
   if ( a4 == 0 || (*(uint8_t *)(self + 31) & 1) != 0 )
   {
     for ( i = 0; (int)(uintptr_t)(*(self + 25)) > i; ++i )
@@ -7977,7 +7977,7 @@ int hkMonitorStreamColorTable::findColor(hkMonitorStreamColorTable::Self *self, 
   v2 = 0;
   if ( *((int *)self + 3) <= 0 )
     return *((uint32_t *)self + 5);
-  while ( hkString::strCasecmp((hkString::Self *)(*(uint32_t *)(*((uint32_t *)self + 2) + 8 * v2) & 0xFFFFFFFE), a2, v4) != 0 )
+  while ( hkString::strCasecmp((hkString::Self *)(*(uint32_t *)(*((uint32_t *)self + 2) + 8 * v2) & 0xFFFFFFFE), a2) != 0 )
   {
     if ( (int32_t)(*((uint32_t *)self + 3)) <= ++v2 )
       return *((uint32_t *)self + 5);

@@ -2644,7 +2644,7 @@ LABEL_11:
     v4 = *(const char **)(v3 + 8);
     if ( v4 != nullptr )
     {
-      v5 = glf::Stricmp((glf::Self *)"property", v4, v8);
+      v5 = glf::Stricmp((glf::Self *)"property", v4);
       v3 = v9;
       if ( v5 != 0 )
         goto LABEL_10;
@@ -2660,8 +2660,8 @@ LABEL_10:
     if ( v3 == 0 )
       goto LABEL_11;
   }
-  while ( glf::Stricmp((glf::Self *)"name", *(const char **)(v6 + 4), v8) != 0
-       || glf::Stricmp((glf::Self *)"name", *(const char **)(v6 + 8), v8) != 0 )
+  while ( glf::Stricmp((glf::Self *)"name", *(const char **)(v6 + 4)) != 0
+       || glf::Stricmp((glf::Self *)"name", *(const char **)(v6 + 8)) != 0 )
   {
     v6 = *(uint32_t *)(v6 + 16);
     if ( v6 == 0 )
@@ -4700,7 +4700,7 @@ LABEL_12:
             if ( v14 == 0 )
               goto LABEL_13;
           }
-          while ( *(uint32_t *)(v9 + 4) == 0 || glf::Stricmp(v8, *(const char **)(v9 + 4), v11) != 0 )
+          while ( *(uint32_t *)(v9 + 4) == 0 || glf::Stricmp(v8, *(const char **)(v9 + 4)) != 0 )
           {
             v9 = *(uint32_t *)(v9 + 16);
             if ( v9 == 0 )
@@ -4991,7 +4991,7 @@ LABEL_18:
       if ( v16 == 0 )
         goto LABEL_19;
     }
-    while ( *(uint32_t *)(v11 + 4) == 0 || glf::Stricmp(v10, *(const char **)(v11 + 4), v14) != 0 )
+    while ( *(uint32_t *)(v11 + 4) == 0 || glf::Stricmp(v10, *(const char **)(v11 + 4)) != 0 )
     {
       v11 = *(uint32_t *)(v11 + 16);
       if ( v11 == 0 )
@@ -11580,7 +11580,7 @@ bool sub_B7A950(glf::Self *a1, char *a2)
 {
   const char *v3;
 
-  return glf::Stricmp(a1, a2, v3) == 0;
+  return glf::Stricmp(a1, a2) == 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -13561,7 +13561,7 @@ uint32_t * sub_B7CE80(uint32_t *a1, int a2, glf::Self *a3)
 
   if ( *(uint32_t *)a2 != 0 && (v3 = *(uint32_t *)(*(uint32_t *)a2 + 16)) != 0 )
   {
-    while ( *(uint32_t *)(v3 + 8) == 0 || glf::Stricmp(a3, *(const char **)(v3 + 8), v5) != 0 )
+    while ( *(uint32_t *)(v3 + 8) == 0 || glf::Stricmp(a3, *(const char **)(v3 + 8)) != 0 )
     {
       v3 = *(uint32_t *)(v3 + 24);
       if ( v3 == 0 )
@@ -13616,7 +13616,7 @@ uint32_t * pugi::xml_node::attribute(uint32_t *a1, int a2, glf::Self *a3)
 
   if ( *(uint32_t *)a2 != 0 && (v3 = *(uint32_t *)(*(uint32_t *)a2 + 28)) != 0 )
   {
-    while ( *(uint32_t *)(v3 + 4) == 0 || glf::Stricmp(a3, *(const char **)(v3 + 4), v5) != 0 )
+    while ( *(uint32_t *)(v3 + 4) == 0 || glf::Stricmp(a3, *(const char **)(v3 + 4)) != 0 )
     {
       v3 = *(uint32_t *)(v3 + 16);
       if ( v3 == 0 )
@@ -13671,7 +13671,7 @@ uint32_t * sub_B7D060(uint32_t *a1, int a2, glf::Self *a3)
 
   if ( *(uint32_t *)a2 != 0 && (v3 = *(uint32_t *)(*(uint32_t *)a2 + 24)) != 0 )
   {
-    while ( *(uint32_t *)(v3 + 8) == 0 || glf::Stricmp(a3, *(const char **)(v3 + 8), v5) != 0 )
+    while ( *(uint32_t *)(v3 + 8) == 0 || glf::Stricmp(a3, *(const char **)(v3 + 8)) != 0 )
     {
       v3 = *(uint32_t *)(v3 + 24);
       if ( v3 == 0 )
@@ -13742,7 +13742,7 @@ uint32_t * sub_B7D180(uint32_t *a1, int a2, glf::Self *a3)
 
   if ( *(uint32_t *)a2 != 0 && *(uint32_t *)((v3 = *(uint32_t *)(*(uint32_t *)a2 + 20)) + 24) != 0 )
   {
-    while ( *(uint32_t *)(v3 + 8) == 0 || glf::Stricmp(a3, *(const char **)(v3 + 8), v5) != 0 )
+    while ( *(uint32_t *)(v3 + 8) == 0 || glf::Stricmp(a3, *(const char **)(v3 + 8)) != 0 )
     {
       v3 = *(uint32_t *)(v3 + 20);
       if ( *(uint32_t *)(v3 + 24) == 0 )
@@ -13860,7 +13860,7 @@ void * sub_B7D360(int a1, glf::Self *a2)
     v3 = *(uint32_t *)(*(uint32_t *)a1 + 16);
     if ( v3 != 0 )
     {
-      while ( *(uint32_t *)(v3 + 8) == 0 || glf::Stricmp(a2, *(const char **)(v3 + 8), v5) != 0 )
+      while ( *(uint32_t *)(v3 + 8) == 0 || glf::Stricmp(a2, *(const char **)(v3 + 8)) != 0 )
       {
         v3 = *(uint32_t *)(v3 + 24);
         if ( v3 == 0 )
@@ -14731,7 +14731,7 @@ int sub_B7E540(int *a1, glf::Self *a2)
     v4 = *(uint32_t *)(v3 + 28);
     if ( v4 != 0 )
     {
-      while ( *(uint32_t *)(v4 + 4) == 0 || glf::Stricmp(a2, *(const char **)(v4 + 4), v8) != 0 )
+      while ( *(uint32_t *)(v4 + 4) == 0 || glf::Stricmp(a2, *(const char **)(v4 + 4)) != 0 )
       {
         v4 = *(uint32_t *)(v4 + 16);
         if ( v4 == 0 )
@@ -14842,7 +14842,7 @@ int sub_B7E6B0(int *a1, glf::Self *a2)
     v4 = *(uint32_t *)(v3 + 16);
     if ( v4 != 0 )
     {
-      while ( *(uint32_t *)(v4 + 8) == 0 || glf::Stricmp(a2, *(const char **)(v4 + 8), v8) != 0 )
+      while ( *(uint32_t *)(v4 + 8) == 0 || glf::Stricmp(a2, *(const char **)(v4 + 8)) != 0 )
       {
         v4 = *(uint32_t *)(v4 + 24);
         if ( v4 == 0 )
@@ -14932,7 +14932,7 @@ uint32_t * sub_B7E810(uint32_t *a1, int a2, glf::Self *a3, glf::Self *a4, glf::S
   {
     while ( 1 )
     {
-      if ( *(uint32_t *)(v5 + 8) != 0 && glf::Stricmp(a3, *(const char **)(v5 + 8), v8) == 0 )
+      if ( *(uint32_t *)(v5 + 8) != 0 && glf::Stricmp(a3, *(const char **)(v5 + 8)) == 0 )
       {
         v6 = *(uint32_t *)(v5 + 28);
         if ( v6 != 0 )
@@ -14943,7 +14943,7 @@ LABEL_11:
       if ( v5 == 0 )
         goto LABEL_12;
     }
-    while ( glf::Stricmp(a4, *(const char **)(v6 + 4), v8) != 0 || glf::Stricmp(a5, *(const char **)(v6 + 8), v8) != 0 )
+    while ( glf::Stricmp(a4, *(const char **)(v6 + 4)) != 0 || glf::Stricmp(a5, *(const char **)(v6 + 8)) != 0 )
     {
       v6 = *(uint32_t *)(v6 + 16);
       if ( v6 == 0 )
@@ -15023,7 +15023,7 @@ LABEL_9:
       if ( v4 == 0 )
         goto LABEL_10;
     }
-    while ( glf::Stricmp(a3, *(const char **)(v5 + 4), v7) != 0 || glf::Stricmp(a4, *(const char **)(v5 + 8), v7) != 0 )
+    while ( glf::Stricmp(a3, *(const char **)(v5 + 4)) != 0 || glf::Stricmp(a4, *(const char **)(v5 + 8)) != 0 )
     {
       v5 = *(uint32_t *)(v5 + 16);
       if ( v5 == 0 )
@@ -17202,7 +17202,7 @@ LABEL_5:
         {
           if ( (uint8_t)(uintptr_t)(result) != 1 )
             return result;
-          result = (char *)glf::Stricmp(v6, *a2, nullptr);
+          result = (char *)glf::Stricmp(v6, *a2);
           if ( result != nullptr )
             return result;
           p21.a = *a5;
@@ -25528,7 +25528,7 @@ int sub_B97B40(int a1, int a2)
   glf::Self *v6[4];
 
   g4_std::string::construct_copy(v6, a2 + 908);
-  if ( *((uint32_t *)v6[0] - 3) != 0 && (v3 = (int)(uintptr_t)(glf::Strrchr(v6[0], (const char *)&dword_5C, v4))) != 0 )
+  if ( *((uint32_t *)v6[0] - 3) != 0 && (v3 = (int)(uintptr_t)(glf::Strrchr(v6[0], (const char *)&dword_5C))) != 0 )
     g4_std::string::construct_from_cstr(a1, (char *)(v3 + 1), (int)(uintptr_t)(&v5));
   else
     g4_std::string::construct_copy(a1, a2 + 908);
@@ -25548,7 +25548,7 @@ int sub_B97BF0(int a1, int a2)
 
   g4_std::string::construct_copy(&v5[1], a2 + 908);
   if ( *(uint32_t *)(*(uint32_t *)&v5[1] - 12) != 0
-    && (v3 = (int)(uintptr_t)(glf::Strrchr(*(glf::Self **)&v5[1], (const char *)&dword_5C, v4))) != 0 )
+    && (v3 = (int)(uintptr_t)(glf::Strrchr(*(glf::Self **)&v5[1], (const char *)&dword_5C))) != 0 )
   {
     sub_193A6F0(a1, &v5[1], 0, v3 - *(uint32_t *)&v5[1]);
   }
@@ -27809,7 +27809,7 @@ int sub_B9E330(char *a1)
             break;
         }
       }
-      if ( glf::Stricmp((glf::Self *)s, a1, v6) == 0 )
+      if ( glf::Stricmp((glf::Self *)s, a1) == 0 )
         break;
       if ( v7 == ++v2 )
         return 0;
@@ -30678,7 +30678,7 @@ bool sub_BA3710(int a1, glf::Self *a2)
 
   result = false;
   if ( a2 != nullptr )
-    return glf::Stricmp(a2, *(const char **)(a1 + 16), v3) == 0;
+    return glf::Stricmp(a2, *(const char **)(a1 + 16)) == 0;
   return result;
 }
 
@@ -30699,7 +30699,7 @@ int sub_BA3750(int a1, char a2, uint8_t a3)
   *(uint8_t *)(a1 + 20) = a2;
   if ( v4 != 0 )
   {
-    if ( glf::Stricmp(*(glf::Self **)(a1 + 16), "Rate Limit Tests\n", lpdso_handle) == 0 )
+    if ( glf::Stricmp(*(glf::Self **)(a1 + 16), "Rate Limit Tests\n") == 0 )
     {
       if ( a2 != 0 )
       {
@@ -31053,7 +31053,7 @@ LABEL_3:
       *(uint8_t *)(v6 + 22) = a5;
       return result;
     }
-    if ( glf::Stricmp(*(glf::Self **)(v6 + 16), "Rate Limit Tests\n", lpdso_handle) == 0 )
+    if ( glf::Stricmp(*(glf::Self **)(v6 + 16), "Rate Limit Tests\n") == 0 )
     {
       if ( a3 == 0 )
       {
@@ -31169,7 +31169,7 @@ int sub_BA4360(const void *a1_raw, int a2)
     *(uint8_t *)(v7 + 20) = v5;
     if ( v8 != 0 )
     {
-      if ( glf::Stricmp(*(glf::Self **)(v7 + 16), "Rate Limit Tests\n", lpdso_handle) == 0 )
+      if ( glf::Stricmp(*(glf::Self **)(v7 + 16), "Rate Limit Tests\n") == 0 )
       {
         if ( v5 != 0 )
         {
@@ -31247,7 +31247,7 @@ char * sub_BA4670(int a1)
       if ( v4 != nullptr )
       {
         v8 = v3;
-        v5 = glf::Stricmp(v3, v4, lpdso_handle);
+        v5 = glf::Stricmp(v3, v4);
         v3 = v8;
         if ( v5 == 0 )
           break;
@@ -31319,7 +31319,7 @@ char * sub_BA4860(uint32_t *a1, int a2)
 
   if ( *(uint32_t *)a2 != 0 && (v2 = *(uint32_t *)(*(uint32_t *)a2 + 28)) != 0 )
   {
-    while ( *(uint32_t *)(v2 + 4) == 0 || glf::Stricmp((glf::Self *)"name", *(const char **)(v2 + 4), v4) != 0 )
+    while ( *(uint32_t *)(v2 + 4) == 0 || glf::Stricmp((glf::Self *)"name", *(const char **)(v2 + 4)) != 0 )
     {
       v2 = *(uint32_t *)(v2 + 16);
       if ( v2 == 0 )
@@ -33877,7 +33877,7 @@ LABEL_13:
           vox::vs::VSStream::ReadInt(*(vox::vs::VSStream::Self **)(v4 + 1056), &sb.v204);
           Version004Label = (const char *)vox::vs::VSVersions::GetVersion004Label(nullptr);
           Version = (vox::vs::VSVersions::Self *)vox::vs::VSStream::GetVersion(*(vox::vs::VSStream::Self **)(v4 + 1056));
-          if ( (uint8_t)vox::vs::VSVersions::IsAtLeastVersion(Version, Version004Label, nullptr) != 0 )
+          if ( (uint8_t)vox::vs::VSVersions::IsAtLeastVersion(Version, const_cast<char *>(Version004Label)) != 0 )
           {
             vox::vs::VSStream::ReadFloat(*(vox::vs::VSStream::Self **)(v4 + 1056), &sb.v205);
             v15 = *(uint32_t *)(v4 + 1120);
@@ -34716,12 +34716,12 @@ g4_m128_lane<int32_t>(v85, 0) = *(uint32_t *)(v83 + 8);
             }
             v67 = (const char *)vox::vs::VSVersions::GetVersion004Label(nullptr);
             v68 = (vox::vs::VSVersions::Self *)vox::vs::VSStream::GetVersion(*(vox::vs::VSStream::Self **)(v4 + 1056));
-            if ( (uint8_t)vox::vs::VSVersions::IsAtLeastVersion(v68, v67, nullptr) != 0 )
+            if ( (uint8_t)vox::vs::VSVersions::IsAtLeastVersion(v68, const_cast<char *>(v67)) != 0 )
               vox::vs::VSStream::ReadFloat(*(vox::vs::VSStream::Self **)(v4 + 1056), &sb.v224);
             vox::vs::VSStream::ReadInt(*(vox::vs::VSStream::Self **)(v4 + 1056), &sb.v206);
             Version003Label = (const char *)vox::vs::VSVersions::GetVersion003Label(nullptr);
             v70 = (vox::vs::VSVersions::Self *)vox::vs::VSStream::GetVersion(*(vox::vs::VSStream::Self **)(v4 + 1056));
-            if ( (uint8_t)vox::vs::VSVersions::IsAtLeastVersion(v70, Version003Label, nullptr) != 0 )
+            if ( (uint8_t)vox::vs::VSVersions::IsAtLeastVersion(v70, const_cast<char *>(Version003Label)) != 0 )
               vox::vs::VSStream::ReadInt(*(vox::vs::VSStream::Self **)(v4 + 1056), &sb.v225);
             vox::vs::VSStream::ReadInt(*(vox::vs::VSStream::Self **)(v4 + 1056), &sb.v226);
             v71 = v188;
@@ -44993,7 +44993,7 @@ void sub_BCFF40(int a1, char a2)
   *(uint8_t *)(a1 + 20) = a2;
   if ( v2 == 0 )
     return;
-  if ( glf::Stricmp(*(glf::Self **)(a1 + 16), "Rate Limit Tests\n", lpdso_handle) != 0 )
+  if ( glf::Stricmp(*(glf::Self **)(a1 + 16), "Rate Limit Tests\n") != 0 )
     goto LABEL_9;
   if ( a2 != 0 )
   {
@@ -45425,7 +45425,7 @@ void sub_BD1A70(glitch::core::Self **a1)
   {
     v22 = 0;
   }
-  glitch::core::setProcessBufferHeapSize(a1[9], 0);
+  glitch::core::setProcessBufferHeapSize(a1[9]);
   glf::TaskCondition::Construct((glf::TaskCondition::Self *)v23);
   glf::TaskThreadImpl::SetTaskCondition((glf::TaskThreadImpl::Self *)a1, (glf::TaskCondition::Self *)v23);
   v2 = (glf::TaskManager::Self *)dword_20D5420;
@@ -46038,7 +46038,7 @@ char * sub_BD2920(int a1, uint32_t *a2, char **a3)
           v6 = *((glf::Self **)result + 2);
           if ( v6 == nullptr )
             v6 = (glf::Self *)&unk_1B15112;
-          result = (char *)glf::Stricmp(v6, *(const char **)(a1 + 16), nullptr);
+          result = (char *)glf::Stricmp(v6, *(const char **)(a1 + 16));
           if ( result == nullptr )
           {
             v7 = *a3;
@@ -46145,7 +46145,7 @@ char * sub_BD2920(int a1, uint32_t *a2, char **a3)
           v15 = *((glf::Self **)result + 2);
           if ( v15 == nullptr )
             v15 = (glf::Self *)&unk_1B15112;
-          result = (char *)glf::Stricmp(v15, *(const char **)(a1 + 16), nullptr);
+          result = (char *)glf::Stricmp(v15, *(const char **)(a1 + 16));
           if ( result == nullptr )
           {
             v16 = *a3;
@@ -50357,7 +50357,7 @@ void * sub_BD6D00(int a1, glf::Self *a2)
     v3 = *(uint32_t *)(*(uint32_t *)a1 + 28);
     if ( v3 != 0 )
     {
-      while ( *(uint32_t *)(v3 + 4) == 0 || glf::Stricmp(a2, *(const char **)(v3 + 4), v4) != 0 )
+      while ( *(uint32_t *)(v3 + 4) == 0 || glf::Stricmp(a2, *(const char **)(v3 + 4)) != 0 )
       {
         v3 = *(uint32_t *)(v3 + 16);
         if ( v3 == 0 )

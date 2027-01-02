@@ -147,7 +147,7 @@ bool * hkpHavokSnapshot::saveUnderRootLevel(bool *a1, void *a2, hkClass::Self *a
   v32_arr[1] = v8 + 1;
   v9 = v32_arr[0] + 12 * v8;
   hkStringPtr::opAssign((hkStringPtr::Self *)v9, Name);
-  hkRefVariant::set((hkRefVariant::Self *)(v9 + 8), v29, v27);
+  hkRefVariant::set((hkRefVariant::Self *)(v9 + 8), (int32_t *)v29);
   Class = hkRefVariant::getClass((hkRefVariant::Self *)(v9 + 8));
   v11 = nullptr;
   if ( Class != 0 )

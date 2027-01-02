@@ -30,7 +30,7 @@ grapher::PinInfo::Self * grapher::PinInfo::Construct(grapher::PinInfo::Self *sel
 
   *(uint32_t *)self = -1;
   *((uint32_t *)self + 1) = 0;
-  result = (grapher::PinInfo::Self *)grapher::IsGrapherModeOn((grapher::Self *)&dword_20, (int)(uintptr_t)(v3));
+  result = (grapher::PinInfo::Self *)grapher::IsGrapherModeOn((grapher::Self *)&dword_20);
   if ( (uint8_t)(uintptr_t)result != 0 )
   {
     v2 = gll_operator_new(0x14u, "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorBase.cpp", 45);
@@ -89,7 +89,7 @@ grapher::PinInfo::Self * grapher::PinInfo::Construct(grapher::PinInfo::Self *sel
   grapher::PinInfo::Self *v4;
   int v5;
 
-  if ( (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)&dword_20, (int)(uintptr_t)(v4)) != 0 )
+  if ( (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)&dword_20) != 0 )
   {
     v2 = gll_operator_new(0x14u, "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorBase.cpp", 61);
     g4_std::string::construct_from_cstr(v2, "invalid", (int)(uintptr_t)(&v5));

@@ -357,7 +357,7 @@ sociallib::SNSUserData::Self * sociallib::SNSUserData::GetFirstName(sociallib::S
   sub_1903A70(ss.buf_locale);
   ss.mode = 0;
   ss.stringbuf[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
-  sub_193A970((int)(uintptr_t)(&ss.str), v13, *((uint32_t *)v13 - 3), (int)(uintptr_t)(&alloc_str));
+  sub_193A970((int)(uintptr_t)(&ss.str), v13, *((uint32_t *)v13 - 3));
   ss.mode = 8;
   sub_1931CD0(ss.stringbuf, ss.str, 0, 0);
   sub_19119D0(ss.ios_base, ss.stringbuf);

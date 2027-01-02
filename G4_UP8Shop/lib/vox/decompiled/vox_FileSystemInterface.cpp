@@ -329,7 +329,7 @@ int vox::FileSystemInterface::AddArchive(void *a1_ptr, vox::FileInterface::Self 
   v11 = (vox::FileInterface::Self *)(v10);
   if ( v10 == nullptr )
     return -1;
-  isVoxArchiveFormat = vox::VoxArchive::isVoxArchiveFormat(v10, a2);
+  isVoxArchiveFormat = vox::VoxArchive::isVoxArchiveFormat(v10);
   G4_VCALL<void>(v11, 12, 0, 0);
   if ( isVoxArchiveFormat != 0 )
   {

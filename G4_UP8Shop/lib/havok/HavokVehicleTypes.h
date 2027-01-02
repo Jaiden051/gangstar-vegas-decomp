@@ -583,7 +583,6 @@ public:
     static long double calculatePrimaryTransmissionRatio(hkpVehicleDefaultTransmission::Self *self, float a2, float a3, float a4);
     static long double calculatePrimaryTransmissionRatioKPH(float a1, float a2, float a3, float a4);
     static void * staticClass();
-    template <typename A1, typename A2, typename A3, typename A4, typename A5> static inline long double calculatePrimaryTransmissionRatio(A1 a1, A2 a2, A3 a3, A4 a4, A5) { return hkpVehicleDefaultTransmission::calculatePrimaryTransmissionRatio(g4_arg_cast<hkpVehicleDefaultTransmission::Self *>(a1), g4_arg_cast<float>(a2), g4_arg_cast<float>(a3), g4_arg_cast<float>(a4)); }
 };
 
 // hkpVehicleVelocityDamper (32C-1: sizeof=8, dsize=8, align=4; _ZTV 0x20a4580 (32B, 6 slots))

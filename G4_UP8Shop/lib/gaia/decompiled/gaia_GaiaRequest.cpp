@@ -199,7 +199,7 @@ int gaia::GaiaRequest::GetResponse(int a1, int a2)
   v2 = **(uint32_t **)(a1 + 64);
   if ( v2 == 2 )
   {
-    sub_193A970((int)(uintptr_t)(&v4) + 1, *(void **)(*(uint32_t *)(a1 + 4) + 72), *(uint32_t *)(*(uint32_t *)(a1 + 4) + 76), (int)(uintptr_t)(&v4));
+    sub_193A970((int)(uintptr_t)(&v4) + 1, *(void **)(*(uint32_t *)(a1 + 4) + 72), *(uint32_t *)(*(uint32_t *)(a1 + 4) + 76));
     g4_std::string::assign_str(a2, (char *)&v4 + 1);
     g4_std::string::Destroy((char *)&v4 + 1);
     return 0;

@@ -178,7 +178,7 @@ unsigned int glwebtools::UrlConnection_CurlCB::HeaderWrite(glwebtools::UrlConnec
     }
     while ( v5 != 0 );
 LABEL_9:
-    sub_193A970((int)(uintptr_t)(v14), v3, v5, (int)(uintptr_t)(&v13));
+    sub_193A970((int)(uintptr_t)(v14), v3, v5);
     if ( memcmp(v14[0], "HTTP", 4u) == 0 )
     {
       v7 = (char *)self + 8;

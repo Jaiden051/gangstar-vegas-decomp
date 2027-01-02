@@ -1511,7 +1511,7 @@ LABEL_82:
           v52 = v51 * 2 * dword_20C15D4[1];
           if ( v52 != 0 )
           {
-            v82 = (uint16_t *)glitch::core::allocProcessBuffer(2 * v52, count);
+            v82 = (uint16_t *)glitch::core::allocProcessBuffer(2 * v52);
             v40 = *((uint16_t *)a3 + 11);
           }
           if ( v40 == 8 )
@@ -1555,7 +1555,7 @@ LABEL_82:
           v60 = glitch::video::getPrimitiveCount(v40, *((uint32_t *)a3 + 2));
           glDrawElements(4u, 6 * v60, 0x1403u, v82);
           if ( v82 != nullptr )
-            glitch::core::releaseProcessBuffer((glitch::core::Self *)v82, counta);
+            glitch::core::releaseProcessBuffer((glitch::core::Self *)v82);
         }
         else
         {
@@ -4008,7 +4008,7 @@ int glitch::video::CImageLoaderJPG::loadTextureHeader(int a1, int a2, int a3)
   result = v8;
   if ( v9[159] != nullptr )
   {
-    glitch::core::releaseProcessBuffer(v9[159], nullptr);
+    glitch::core::releaseProcessBuffer(v9[159]);
     return v8;
   }
   return result;
@@ -6590,8 +6590,7 @@ int glitch::video::CMaterialRenderer::getParameterID(int a1, uint8_t a2, uint8_t
 
   v6 = (volatile int32_t *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                     a6,
-                                    (const char *)&dword_0 + 1,
-                                    false);
+                                    (const char *)&dword_0 + 1);
   st_pred.v23 = v6;
   st_pred.v22 = (int (**)(int))(uintptr_t)(&off_2032038);
   if ( v6 != nullptr )
@@ -6599,8 +6598,7 @@ int glitch::video::CMaterialRenderer::getParameterID(int a1, uint8_t a2, uint8_t
     __sync_add_and_fetch(v6, 1u);
     if ( __sync_fetch_and_add(v6, 0xFFFFFFFF) == 1 )
       glitch::core::detail::SSharedStringHeapEntry::SData::release(
-        (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)v6,
-        nullptr);
+        (const char **)(glitch::core::detail::SSharedStringHeapEntry::SData::Self *)v6);
     v20 = st_pred.v23;
     if ( st_pred.v23 != nullptr )
     {
@@ -6665,8 +6663,7 @@ LABEL_22:
       if ( v20 == nullptr || __sync_fetch_and_add(v20, 0xFFFFFFFF) != 1 )
         return v12;
       glitch::core::detail::SSharedStringHeapEntry::SData::release(
-        (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)v20,
-        nullptr);
+        (const char **)(glitch::core::detail::SSharedStringHeapEntry::SData::Self *)v20);
       return v12;
     }
   }
@@ -6804,7 +6801,7 @@ LABEL_19:
           v18 = 1;
           if ( v7 != (glitch::core::Self *)&st_rb.v22 )
             v18 = v5 < *((uint16_t *)v7 + 8);
-          v11 = glitch::core::allocProcessBuffer(0x14u, 0);
+          v11 = glitch::core::allocProcessBuffer(0x14u);
           if ( v11 != -16 )
             *(uint16_t *)(v11 + 16) = *(uint16_t *)(v19 + 2 * v20);
           sub_1904970(v18, v11, v7, &st_rb.v22);
@@ -7074,7 +7071,7 @@ int glitch::video::CMaterialRendererManager::createDefaultTechniqueMaps(volatile
     v26 = v3;
     if ( v3 != 0 )
     {
-      v27 = glitch::core::allocProcessBuffer(v3, 0);
+      v27 = glitch::core::allocProcessBuffer(v3);
       v8 = -v27 & 0xF;
       if ( v3 <= v8 )
         v8 = v3;
@@ -7178,7 +7175,7 @@ LABEL_2:
   if ( v6 != nullptr )
     opDeleteArray(v6);
   if ( v27 != 0 )
-    glitch::core::releaseProcessBuffer((glitch::core::Self *)v27, v20);
+    glitch::core::releaseProcessBuffer((glitch::core::Self *)v27);
   return v29;
 }
 
@@ -7285,11 +7282,11 @@ void glitch::video::CMaterialRendererManager::setupTechniqueMaps(glitch::video::
   v48 = *((const char **)a2 + 2);
   v3 = (uint16_t)v3;
   isProcessBufferHeapExcessEnabled = glitch::core::isProcessBufferHeapExcessEnabled(v41);
-  glitch::core::setProcessBufferHeapExcessEnabled((glitch::core::Self *)((char *)&dword_0 + 1), v43);
+  glitch::core::setProcessBufferHeapExcessEnabled((glitch::core::Self *)((char *)&dword_0 + 1));
   v53 = nullptr;
   if ( (uint16_t)v3 != 0 )
   {
-    v53 = (glitch::core::Self *)glitch::core::allocProcessBuffer(2 * (uint16_t)v3, (int)(uintptr_t)(v44));
+    v53 = (glitch::core::Self *)glitch::core::allocProcessBuffer(2 * (uint16_t)v3);
     v81 = (uint16_t)v3;
     v20 = (uint16_t *)(v53);
     v21 = -((uint8_t)((uint8_t)(uintptr_t)(v53) & 0xF) >> 1) & 7;
@@ -7371,7 +7368,7 @@ LABEL_5:
   v47 = (char *)v53 + 2 * v68;
   if ( v65 != 0 )
   {
-    v54 = glitch::core::allocProcessBuffer(v65, (int)(uintptr_t)(v44));
+    v54 = glitch::core::allocProcessBuffer(v65);
     v31 = -v54 & 0xF;
     if ( v31 > v60 )
       v31 = v60;
@@ -7394,7 +7391,7 @@ LABEL_5:
       if ( v60 == v75 )
       {
 LABEL_82:
-        v63 = (void *)glitch::core::allocProcessBuffer(v65, v45);
+        v63 = (void *)glitch::core::allocProcessBuffer(v65);
         goto LABEL_6;
       }
     }
@@ -7469,7 +7466,7 @@ LABEL_6:
     v8 = nullptr;
     if ( *(uint32_t *)v7 != 0 )
       v8 = (glitch::core::Self *)(*(uint32_t *)v7 + 4);
-    if ( (uint8_t)glitch::core::matchesPattern(v8, v48, v46) == 0 )
+    if ( (uint8_t)glitch::core::matchesPattern(v8, v48) == 0 )
       goto LABEL_45;
     v49 = *(uint32_t *)(v7 + 4);
     if ( v49 == 0 )
@@ -7542,7 +7539,7 @@ LABEL_28:
               v16 = (const char *)(v15 + 4);
               if ( v15 == 0 )
                 v16 = nullptr;
-              if ( (uint8_t)glitch::core::matchesPattern(v79, v16, v46) != 0 )
+              if ( (uint8_t)glitch::core::matchesPattern(v79, v16) != 0 )
               {
                 v64 = 1;
                 *((uint8_t *)v63 + v14) = TechniqueID;
@@ -7614,12 +7611,12 @@ LABEL_45:
   }
 LABEL_46:
   if ( v63 != nullptr )
-    glitch::core::releaseProcessBuffer((glitch::core::Self *)v63, v44);
+    glitch::core::releaseProcessBuffer((glitch::core::Self *)v63);
   if ( v54 != 0 )
-    glitch::core::releaseProcessBuffer((glitch::core::Self *)v54, v44);
+    glitch::core::releaseProcessBuffer((glitch::core::Self *)v54);
   if ( v53 != nullptr )
-    glitch::core::releaseProcessBuffer(v53, v44);
-  glitch::core::setProcessBufferHeapExcessEnabled((glitch::core::Self *)isProcessBufferHeapExcessEnabled, (bool)v44);
+    glitch::core::releaseProcessBuffer(v53);
+  glitch::core::setProcessBufferHeapExcessEnabled((glitch::core::Self *)isProcessBufferHeapExcessEnabled);
 }
 
 // ----------------------------------------------------------------------------
@@ -7733,8 +7730,7 @@ int glitch::video::CMaterialRendererManager::getMaterialTechniqueMapID(glitch::v
 
   v7 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                 a2,
-                                                                nullptr,
-                                                                v5);
+                                                                nullptr);
   result = -1;
   if ( v7 != nullptr )
   {
@@ -7743,7 +7739,7 @@ int glitch::video::CMaterialRendererManager::getMaterialTechniqueMapID(glitch::v
     if ( v7 != nullptr && __sync_fetch_and_add((volatile int32_t *)v7, 0xFFFFFFFF) == 1 )
     {
       v6 = result;
-      glitch::core::detail::SSharedStringHeapEntry::SData::release(v3, v4);
+      glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v3);
       return v6;
     }
   }
@@ -7769,8 +7765,7 @@ int glitch::video::CMaterialRendererManager::getMaterialGroupID(glitch::video::C
 
   v2 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                 a2,
-                                                                nullptr,
-                                                                v9);
+                                                                nullptr);
   v3 = *((int **)self + 21);
   result = -1;
   if ( v3 != nullptr )
@@ -7786,8 +7781,7 @@ int glitch::video::CMaterialRendererManager::getMaterialGroupID(glitch::video::C
     {
       v13 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                      a2,
-                                                                     (const char *)&dword_0 + 1,
-                                                                     v10);
+                                                                     (const char *)&dword_0 + 1);
       result = glitch::video::CMaterialRendererManager::getMapGroupID(
                  self,
                  (const glitch::core::SSharedString::Self *)&v13,
@@ -7796,7 +7790,7 @@ int glitch::video::CMaterialRendererManager::getMaterialGroupID(glitch::video::C
       if ( v13 != nullptr && __sync_fetch_and_add((volatile int32_t *)v13, 0xFFFFFFFF) == 1 )
       {
         v11 = result;
-        glitch::core::detail::SSharedStringHeapEntry::SData::release(v7, v8);
+        glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v7);
         result = v11;
       }
     }
@@ -7808,7 +7802,7 @@ int glitch::video::CMaterialRendererManager::getMaterialGroupID(glitch::video::C
   if ( __sync_fetch_and_add((volatile int32_t *)v2, 0xFFFFFFFF) == 1 )
   {
     v12 = result;
-    glitch::core::detail::SSharedStringHeapEntry::SData::release(v2, v8);
+    glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v2);
     return v12;
   }
   return result;
@@ -12520,7 +12514,7 @@ int glitch::video::IImageWriter::writeTexture(glitch::video::IImageWriter::Self 
     v17 = 5 * v8 + 1;
     if ( v9 != 0 )
     {
-      v18 = (glitch::core::Self *)glitch::core::allocProcessBuffer(4 * v9, (int)(uintptr_t)(v13));
+      v18 = (glitch::core::Self *)glitch::core::allocProcessBuffer(4 * v9);
       v5 = a3;
     }
     v10 = v18;
@@ -12548,7 +12542,7 @@ int glitch::video::IImageWriter::writeTexture(glitch::video::IImageWriter::Self 
     while ( v16 < v17 );
     v3 = G4_VCALL<int>(self, 24);
     if ( v18 != nullptr )
-      glitch::core::releaseProcessBuffer(v18, a2);
+      glitch::core::releaseProcessBuffer(v18);
   }
   return v3;
 }
@@ -14635,10 +14629,10 @@ int glitch::video::guessShaderParameterType(glitch::video::Self *self, const cha
   v2 = self;
   v22 = strlen((const char *)self);
   isProcessBufferHeapExcessEnabled = glitch::core::isProcessBufferHeapExcessEnabled(s);
-  glitch::core::setProcessBufferHeapExcessEnabled((glitch::core::Self *)((char *)&dword_0 + 1), c);
+  glitch::core::setProcessBufferHeapExcessEnabled((glitch::core::Self *)((char *)&dword_0 + 1));
   v25 = nullptr;
   if ( v22 != -1 )
-    v25 = (glitch::core::Self *)glitch::core::allocProcessBuffer(v22 + 1, ca);
+    v25 = (glitch::core::Self *)glitch::core::allocProcessBuffer(v22 + 1);
   if ( memcmp(self, "glitch_", 7u) == 0 )
     v2 = (glitch::video::Self *)((char *)self + 7);
   v3 = (uint8_t *)v2 + v22;
@@ -14754,8 +14748,8 @@ LABEL_32:
     v14 = (int)(uintptr_t)(v24[1]);
 LABEL_37:
   if ( v25 != nullptr )
-    glitch::core::releaseProcessBuffer(v25, cb);
-  glitch::core::setProcessBufferHeapExcessEnabled((glitch::core::Self *)isProcessBufferHeapExcessEnabled, (bool)cb);
+    glitch::core::releaseProcessBuffer(v25);
+  glitch::core::setProcessBufferHeapExcessEnabled((glitch::core::Self *)isProcessBufferHeapExcessEnabled);
   return v14;
 }
 
@@ -15065,7 +15059,7 @@ LABEL_21:
               if ( !v27 )
               {
                 if ( __sync_fetch_and_add((volatile int32_t *)v26, 0xFFFFFFFF) == 1 )
-                  glitch::core::detail::SSharedStringHeapEntry::SData::release(v26, nullptr);
+                  glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v26);
                 v52 = v54[0];
               }
               if ( v52 != nullptr )
@@ -15116,7 +15110,7 @@ LABEL_50:
                 if ( __sync_fetch_and_add((volatile int32_t *)v52, 0xFFFFFFFF) == 1 )
                 {
                   v33 = ParameterDef;
-                  glitch::core::detail::SSharedStringHeapEntry::SData::release(v52, nullptr);
+                  glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v52);
                   ParameterDef = v33;
                   v14 = -1;
                 }
@@ -16111,7 +16105,7 @@ int glitch::video::CMaterialRendererManager::SCreationContext::addRenderPass(gli
         {
           v31 = v10;
           v27 = 8 * v10;
-          v12 = (void *)glitch::core::allocProcessBuffer(v27, v20);
+          v12 = (void *)glitch::core::allocProcessBuffer(v27);
           v11 = v27;
         }
         else
@@ -16124,7 +16118,7 @@ int glitch::video::CMaterialRendererManager::SCreationContext::addRenderPass(gli
         memset(v12, 0, v11);
         *((uint32_t *)v4 + 30) += v31;
         isProcessBufferHeapExcessEnabled = glitch::core::isProcessBufferHeapExcessEnabled(v18);
-        glitch::core::setProcessBufferHeapExcessEnabled((glitch::core::Self *)((char *)&dword_0 + 1), v21);
+        glitch::core::setProcessBufferHeapExcessEnabled((glitch::core::Self *)((char *)&dword_0 + 1));
         v13 = *((uint32_t **)v4 + 5);
         v14 = v25;
         if ( v13 != nullptr )
@@ -16149,7 +16143,7 @@ int glitch::video::CMaterialRendererManager::SCreationContext::addRenderPass(gli
         *v15 = (uint32_t)(uintptr_t)(v13);
         ++*((uint32_t *)v4 + 12);
         v16 = 1;
-        glitch::core::setProcessBufferHeapExcessEnabled((glitch::core::Self *)isProcessBufferHeapExcessEnabled, v22);
+        glitch::core::setProcessBufferHeapExcessEnabled((glitch::core::Self *)isProcessBufferHeapExcessEnabled);
       }
       else
       {
@@ -17991,7 +17985,7 @@ int glitch::video::CGlobalMaterialParameterManager::addParameter(int a1, glitch:
         v15 = v22[0] == nullptr;
         *(uint8_t *)(a1 + 2) = 1;
         if ( !v15 && __sync_fetch_and_add((volatile int32_t *)v14, 0xFFFFFFFF) == 1 )
-          glitch::core::detail::SSharedStringHeapEntry::SData::release(v14, src);
+          glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v14);
       }
       else
       {

@@ -2482,8 +2482,7 @@ LABEL_10:
     self,
     a2,
     v5,
-    (int)(uintptr_t)(a4),
-    v13);
+    a4);
   i = (hkcdVertexGeometryImpl::VertexLinePair::Self *)v14;
   if ( a3 > v14 )
     goto LABEL_10;
@@ -2644,8 +2643,7 @@ LABEL_10:
     self,
     a2,
     v25,
-    (int)(uintptr_t)(a4),
-    v21);
+    a4);
   i = (Vertex *)v26;
   if ( a3 > v26 )
     goto LABEL_10;
@@ -4145,8 +4143,7 @@ LABEL_10:
     self,
     a2,
     v5,
-    (int)(uintptr_t)(a4),
-    v13);
+    a4);
   i = (hkcdBspImpl::MatPoly::Self *)v14;
   if ( a3 > v14 )
     goto LABEL_10;

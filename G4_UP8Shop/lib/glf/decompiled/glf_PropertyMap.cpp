@@ -608,7 +608,7 @@ glf::PropertyMap::Value::Self * glf::PropertyMap::Value::FromString(glf::Propert
   int &v8 = _g4_u0._m0;
   int &v9 = _g4_u0._s1._m;
 
-  switch ( glf::PropertyMap::GetTypeFromName(a2, format) )
+  switch ( glf::PropertyMap::GetTypeFromName(a2) )
   {
     case 1:
       sscanf(s, "%d", &v8);

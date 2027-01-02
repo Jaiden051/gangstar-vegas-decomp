@@ -1971,9 +1971,6 @@ public:
     static int UpdateFrame(glf::InputManager::Self *self);
     template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, pthread_mutex_t **>::value && g4_can_pass<A2, glf::InputDevice::Self *>::value), int>::type = 0> static inline int AddUpdatedDevice(A1 a1, A2 a2) { return glf::InputManager::AddUpdatedDevice(g4_arg_cast<pthread_mutex_t **>(a1), g4_arg_cast<glf::InputDevice::Self *>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glf::InputManager::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { glf::InputManager::Destroy(g4_arg_cast<glf::InputManager::Self *>(a1)); }
-    template <typename A1, typename A2> static inline int GetGamepad(A1 a1, A2) { return glf::InputManager::GetGamepad(g4_arg_cast<glf::InputManager::Self *>(a1)); }
-    template <typename A1, typename A2> static inline int GetKeyboard(A1 a1, A2) { return glf::InputManager::GetKeyboard(g4_arg_cast<glf::InputManager::Self *>(a1)); }
-    template <typename A1, typename A2> static inline int GetMouse(A1 a1, A2) { return glf::InputManager::GetMouse(g4_arg_cast<glf::InputManager::Self *>(a1)); }
     template <typename A1, typename A2> static inline void EmulateGamepadWin32(A1, A2) { glf::InputManager::EmulateGamepadWin32(); }
     template <typename A1, typename A2, typename A3, typename A4, typename A5> static inline void EmulateGamepadWin32(A1, A2, A3, A4, A5) { glf::InputManager::EmulateGamepadWin32(); }
     template <typename A1> static inline int GetGamepadCount(A1) { return glf::InputManager::GetGamepadCount(); }

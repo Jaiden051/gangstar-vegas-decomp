@@ -804,7 +804,6 @@ public:
     static void Construct(hkpUnaryAction::Self *self, hkpEntity::Self *a2, unsigned int a3);
     static hkpWorld::Self * setEntity(hkpWorld::Self **self, hkpEntity::Self *a2);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpUnaryAction::Self *>::value)), int>::type = 0> static inline hkpWorld::Self * entityRemovedCallback(A1 a1) { return hkpUnaryAction::entityRemovedCallback(g4_arg_cast<hkpUnaryAction::Self *>(a1)); }
-    template <typename A1, typename A2> static inline hkpWorld::Self * entityRemovedCallback(A1 a1, A2) { return hkpUnaryAction::entityRemovedCallback(g4_arg_cast<hkpUnaryAction::Self *>(a1)); }
 };
 
 // hkpMotorAction (32B-2: sizeof=64, dsize=57, x86_align=16 (Phase2 align=4); _ZTV14hkpMotorAction @ 0x20a1900, 48B, 10 slots)

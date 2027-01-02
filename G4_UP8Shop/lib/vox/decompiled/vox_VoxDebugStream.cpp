@@ -69,7 +69,7 @@ vox::VoxDebugStream::Self * vox::VoxDebugStream::ProcessCommand(vox::VoxDebugStr
         sub_19397C0(v18);
         v5 = (vox::Self *)v18[0];
       }
-      v6 = (vox::JsonObject::Self *)vox::json_parse(v5, (char *)&v19, &v20, &v21, (vox::Self *)v22, v16);
+      v6 = (vox::JsonObject::Self *)vox::json_parse(v5, (char *)&v19, &v20, &v21, (vox::Self *)v22);
       if ( v6 != nullptr && *((uint32_t *)v6 + 6) == 1 )
       {
         v17 = v6;

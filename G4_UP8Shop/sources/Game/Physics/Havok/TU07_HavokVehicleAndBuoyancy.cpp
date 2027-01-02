@@ -96,7 +96,7 @@ int sub_6B9E80()
   dword_20D5FD4 = (int)((uint32_t)(uintptr_t)&off_2054E28);
   dword_20D5FD0 = (int)(uintptr_t)(sub_682D20);
   dword_20D5FD8 = 180;
-  dword_20D6040 = hkColor::rgbFromChars((hkColor::Self *)((char *)off_FC + 3), 255, 255, 112, v1);
+  dword_20D6040 = hkColor::rgbFromChars((hkColor::Self *)((char *)off_FC + 3), 255, 255, 112);
   hkMemorySystem::FrameInfo::Construct((hkMemorySystem::FrameInfo::Self *)&unk_20D6020, 0x80000);
   dword_20D6014 = 16;
   dword_20D6010 = (int)((uint32_t)(uintptr_t)&off_2096CE8);
@@ -839,7 +839,7 @@ int sub_6BAAC0(int a1, hkpEntity::Self *a2)
 // ----------------------------------------------------------------------------
 int sub_6BAAD0(hkpUnaryAction::Self *a1, hkpEntity::Self *a2)
 {
-  return (int)(uintptr_t)(hkpUnaryAction::entityRemovedCallback(a1, a2));
+  return (int)(uintptr_t)(hkpUnaryAction::entityRemovedCallback(a1));
 }
 
 // ----------------------------------------------------------------------------
@@ -5060,7 +5060,7 @@ LABEL_16:
       v6 = v21;
     }
     v16 = 12 * v6;
-    hkMemUtil::memMove((hkMemUtil::Self *)(*a1 + 12 * v14), (void *)(*a1 + 12 * v6), 0, v19);
+    hkMemUtil::memMove((hkMemUtil::Self *)(*a1 + 12 * v14), (void *)(*a1 + 12 * v6), 0);
     v17 = (uint32_t *)(*a1 + v16);
     *v17 = v4;
     v17[1] = v22;
@@ -5097,7 +5097,7 @@ LABEL_16:
       v7 = *a1;
       v20 = (void *)(*a1 + v8);
     }
-    hkMemUtil::memMove((hkMemUtil::Self *)(v7 + 4 * (3 * v9 + 3)), v20, 12 * v25, v19);
+    hkMemUtil::memMove((hkMemUtil::Self *)(v7 + 4 * (3 * v9 + 3)), v20, 12 * v25);
     v13 = (uint32_t *)(*a1 + v8);
     v13[1] = v22;
     *v13 = v4;
@@ -9011,7 +9011,7 @@ int sub_6D3060(const void *a1_raw)
 // ----------------------------------------------------------------------------
 int sub_6D3090(uint32_t *a1, int a2, char a3)
 {
-  return sub_6D30C0((char *)a1 + *(uint32_t *)(*a1 - 152), a2, a3);
+  return sub_6D30C0((int)(uintptr_t)((char *)a1 + *(uint32_t *)(*a1 - 152)), (float *)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -9020,7 +9020,7 @@ int sub_6D3090(uint32_t *a1, int a2, char a3)
 // ----------------------------------------------------------------------------
 int sub_6D30B0(int a1, int a2, char a3)
 {
-  return sub_6D30C0(a1 - 4, a2, a3);
+  return sub_6D30C0(a1 - 4, (float *)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------

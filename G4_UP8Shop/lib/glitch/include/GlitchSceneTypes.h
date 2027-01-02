@@ -796,7 +796,6 @@ public:
     // Preserved legacy template shims
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0>
     static inline void serializeAttributes(A1 a1, A2 a2, A3 a3) { serializeAttributes(g4_arg_cast<Self *>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<uint32_t *>(a3)); }
-    template <typename A1, typename A2, typename A3> static inline int getSceneNodeFromName(A1 a1, A2 a2, A3) { return getSceneNodeFromName(g4_arg_cast<void *>(a1), g4_arg_cast<const char *>(a2)); }
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, glitch::IObject::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, float *>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, float *>::value)), int>::type = 0>
     static inline Self *Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return Construct(g4_arg_cast<glitch::IObject::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<float *>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<float *>(a5)); }
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, glitch::IObject::Self *>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, float *>::value && g4_can_pass<A5, uint32_t *>::value && g4_can_pass<A6, float *>::value)), int>::type = 0>

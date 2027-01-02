@@ -880,7 +880,7 @@ int sub_61F770(void *a1_raw, uint8_t a2)
   uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   int result;
 
-  result = sub_C15FD0(a1 + 4 - *(uint32_t *)(a1 + 4), a2);
+  result = sub_C15FD0((int)(uintptr_t)(a1 + 4 - *(uint32_t *)(a1 + 4)));
   *(uint32_t *)(a1 + 12) = result;
   return result;
 }
@@ -4474,14 +4474,13 @@ uint32_t * sub_625C20(const void *a1_ptr)
         v10 = *((glitch::video::CMaterialRenderer::Self **)v5 + 1);
         v21[0] = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                           (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"default",
-                                                                          nullptr,
-                                                                          false);
+                                                                          nullptr);
         TechniqueID = glitch::video::CMaterialRenderer::getTechniqueID(v10, (const glitch::core::SSharedString::Self *)v21);
         v8 = v21[0];
         if ( v21[0] != nullptr && __sync_fetch_and_add((volatile int32_t *)v21[0], 0xFFFFFFFF) == 1 )
         {
           v11 = TechniqueID;
-          glitch::core::detail::SSharedStringHeapEntry::SData::release(v8, v9);
+          glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v8);
           TechniqueID = v11;
         }
         if ( TechniqueID != -1 )

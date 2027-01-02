@@ -2745,7 +2745,7 @@ int gameswf::SpriteInstance::gotoFrame(gameswf::SpriteInstance::Self *self, cons
   v2 = (double *)((char *)a2 + 1);
   if ( *(uint8_t *)a2 == 0xFF )
     v2 = *((double **)a2 + 3);
-  v3 = (uint8_t)gameswf::ASString::toNumber((gameswf::ASString::Self *)&v7, v2, v6) == 0;
+  v3 = (uint8_t)gameswf::ASString::toNumber((gameswf::ASString::Self *)&v7, v2) == 0;
   v4 = *(uint32_t *)self;
   if ( v3 )
     return (*(int (**)(gameswf::SpriteInstance::Self *, const gameswf::String::Self *))(v4 + 164))(self, a2);

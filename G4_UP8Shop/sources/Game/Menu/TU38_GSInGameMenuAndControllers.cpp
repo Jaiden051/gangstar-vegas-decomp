@@ -875,7 +875,7 @@ int sub_C285A0(const void *a1_ptr)
   InputMgr = glf::App::GetInputMgr(Instance);
   glf::InputManager::EmulateGamepadWin32(InputMgr, 9);
   v2 = (glf::InputManager::Self *)glf::App::GetInputMgr((glf::App::Self *)dword_20DDDC0);
-  Gamepad = glf::InputManager::GetGamepad(v2, 1u);
+  Gamepad = glf::InputManager::GetGamepad(v2);
   v4 = (uint32_t *)Gamepad;
   v28 = 0;
   if ( Gamepad != 0 )

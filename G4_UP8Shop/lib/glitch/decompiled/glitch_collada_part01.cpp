@@ -5849,14 +5849,13 @@ LABEL_9:
       {
         v69[0] = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                           *(glitch::core::detail::SSharedStringHeapEntry::SData::Self **)((char *)&v13[v57 + 1] + v13[1]),
-                                                                          nullptr,
-                                                                          v35);
+                                                                          nullptr);
         TechniqueID = glitch::video::CMaterialRenderer::getTechniqueID(v62, (const glitch::core::SSharedString::Self *)v69);
         v18 = v69[0];
         if ( v69[0] != nullptr && __sync_fetch_and_add((volatile int32_t *)v69[0], 0xFFFFFFFF) == 1 )
         {
           v40 = TechniqueID;
-          glitch::core::detail::SSharedStringHeapEntry::SData::release(v18, nullptr);
+          glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v18);
           TechniqueID = v40;
         }
         if ( TechniqueID != -1 )

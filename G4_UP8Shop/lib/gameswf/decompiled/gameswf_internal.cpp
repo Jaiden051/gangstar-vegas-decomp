@@ -5270,7 +5270,7 @@ void sub_10C4960(int a1, volatile int32_t **a2, __m128d a3, int a4, glitch::core
   if ( v15 != nullptr && __sync_fetch_and_add((volatile int32_t *)v15, 0xFFFFFFFF) == 1 )
   {
     v13 = TechniqueID;
-    glitch::core::detail::SSharedStringHeapEntry::SData::release(v8);
+    glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v8);
     TechniqueID = v13;
     if ( v13 != -1 )
     {

@@ -8897,7 +8897,7 @@ int appControllerDisconnected(int a1)
   result = (int)(uintptr_t)sub_5BC940();
   if ( result != 0 )
   {
-    sub_C1FA10(result, a1);
+    sub_C1FA10(result);
     return result;
   }
   return result;

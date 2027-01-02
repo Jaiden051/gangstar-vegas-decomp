@@ -1883,7 +1883,7 @@ int glitch::io::CZipReader::findFile(glitch::io::CZipReader::Self *self, char *s
   v3 = *((uint32_t *)self + 3);
   if ( (v3 & 2) != 0 )
   {
-    glitch::core::makeLower((glitch::core::Self *)&v33, nullptr);
+    glitch::core::makeLower((glitch::core::Self *)&v33);
     v3 = *((uint32_t *)self + 3);
   }
   if ( (v3 & 4) != 0 )
@@ -2183,7 +2183,7 @@ LABEL_10:
     }
     goto LABEL_9;
   }
-  glitch::core::makeLower(a2, v8);
+  glitch::core::makeLower((glitch::core::Self *)a2);
   v3 = *(const char **)a2;
   s = (const char *)(*(uint32_t *)a2 + v2);
   if ( *s == 47 )

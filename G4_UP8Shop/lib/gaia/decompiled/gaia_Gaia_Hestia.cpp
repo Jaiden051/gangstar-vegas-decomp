@@ -85,12 +85,12 @@ char * gaia::Gaia_Hestia::DecryptConfig(int a1, int *a2, int a3)
     v9 = *s;
     if ( *s <= n - 4 )
     {
-      sub_193A970((int)(uintptr_t)(&v18[3]), (char *)s + v9 + 4, 32, (int)(uintptr_t)(&v17));
+      sub_193A970((int)(uintptr_t)(&v18[3]), (char *)s + v9 + 4, 32);
       glwebtools::Codec::GenerateMD5((glwebtools::Codec::Self *)s, v9 + 4, (unsigned int)(uintptr_t)(v20));
       v10 = *(uint32_t *)&v18[3];
       if ( strncmp(*(const char **)&v18[3], v20, 0x20u) == 0 )
       {
-        sub_193A970((int)(uintptr_t)(&v19), s + 1, v9, (int)(uintptr_t)(v18));
+        sub_193A970((int)(uintptr_t)(&v19), s + 1, v9);
         g4_std::string::assign_str(a3, &v19);
         v12 = (void *)(v19 - 12);
         if ( (uint32_t *)(v19 - 12) != dword_213B808

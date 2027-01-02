@@ -8591,11 +8591,10 @@ int sub_691860(long double a1, int a2, int a3, int a4, int a5)
           if ( v16 > 0.0 && *(float *)(a3 + 4 * result + 960) > 0.0 )
           {
             *(float *)(a5 + 16) = hkpVehicleDefaultTransmission::calculatePrimaryTransmissionRatio(
-                       COERCE_UNSIGNED_INT(v14 * 0.62150407f),
+                       (hkpVehicleDefaultTransmission::Self *)(uintptr_t)COERCE_UNSIGNED_INT(v14 * 0.62150407f),
                        v15,
                        v16,
-                       *(float *)(a3 + 4 * result + 960),
-                       v17);
+                       *(float *)(a3 + 4 * result + 960));
           }
         }
       }
@@ -20729,7 +20728,7 @@ int sub_6B2140(float *a1, int a2, float *a3)
       v6 = *((uint32_t *)a3 + 7);
       a1[10] = a3[6];
       *((uint32_t *)a1 + 11) = v6;
-      hkpRayHitCollector::shapeKeysFromCdBody((hkpRayHitCollector::Self *)(a1 + 12), (unsigned int *)&byte_8, a2, v7);
+      hkpRayHitCollector::shapeKeysFromCdBody((hkpRayHitCollector::Self *)(a1 + 12), (unsigned int *)&byte_8, a2);
       while ( *(uint32_t *)(v3 + 12) != 0 )
         v3 = *(uint32_t *)(v3 + 12);
       *((uint32_t *)a1 + 21) = v3;
@@ -20785,8 +20784,7 @@ int sub_6B21F0(uint32_t *a1, int a2, uint32_t *a3)
       hkpRayHitCollector::shapeKeysFromCdBody(
         (hkpRayHitCollector::Self *)(a1[3] + 80 * a1[6] + 32),
         (unsigned int *)&byte_8,
-        a2,
-        v9);
+        a2);
       while ( 1 )
       {
         result = *(uint32_t *)(v3 + 12);

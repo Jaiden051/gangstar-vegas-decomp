@@ -156,7 +156,7 @@ int grapher::ActorStart::Loaded(grapher::ActorStart::Self *self)
     }
     goto LABEL_8;
   }
-  if ( (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)((char *)&loc_4 + 1), v21) == 0
+  if ( (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)((char *)&loc_4 + 1)) == 0
     && *((uint32_t *)Variable + 2) == 11 )
   {
     v8 = *((uint32_t *)Variable + 1);

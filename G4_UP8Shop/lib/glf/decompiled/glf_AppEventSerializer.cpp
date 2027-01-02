@@ -74,7 +74,7 @@ unsigned int glf::AppEventSerializer::StaticTextUnserialize(uint16_t *a1, uint16
       {
         sub_1914710(a3, &devIdx);
         InputMgr = (glf::InputManager::Self *)glf::GetInputMgr();
-        *((uint32_t *)a1 + 1) = glf::InputManager::GetGamepad(InputMgr, devIdx);
+        *((uint32_t *)a1 + 1) = glf::InputManager::GetGamepad(InputMgr);
         v14 = (int)(uintptr_t)(sub_1914710(a3, a1 + 8));
         v15 = (int)(uintptr_t)(sub_1915980(v14, a1 + 10));
         v16 = (int)(uintptr_t)(sub_1915AF0(v15, &normPos[0]));
@@ -90,7 +90,7 @@ unsigned int glf::AppEventSerializer::StaticTextUnserialize(uint16_t *a1, uint16
     }
     sub_1914710(a3, &devIdx);
     v19 = (glf::InputManager::Self *)glf::GetInputMgr();
-    *((uint32_t *)a1 + 1) = glf::InputManager::GetGamepad(v19, devIdx);
+    *((uint32_t *)a1 + 1) = glf::InputManager::GetGamepad(v19);
     v20 = (int)(uintptr_t)(sub_1914710(a3, a1 + 8));
     v21 = (int)(uintptr_t)(sub_1915AF0(v20, a1 + 10));
     v22 = (int)(uintptr_t)(sub_1915AF0(v21, a1 + 12));
@@ -103,7 +103,7 @@ unsigned int glf::AppEventSerializer::StaticTextUnserialize(uint16_t *a1, uint16
     {
       sub_1914710(a3, &devIdx);
       v9 = (glf::InputManager::Self *)glf::GetInputMgr();
-      *((uint32_t *)a1 + 1) = glf::InputManager::GetKeyboard(v9, devIdx);
+      *((uint32_t *)a1 + 1) = glf::InputManager::GetKeyboard(v9);
       v10 = (int)(uintptr_t)(sub_19150E0(a3, a1 + 8));
       v11 = (int)(uintptr_t)(sub_1914710(v10, a1 + 10));
       sub_1914710(v11, a1 + 12);
@@ -129,7 +129,7 @@ LABEL_5:
       goto LABEL_5;
     sub_1914710(a3, &devIdx);
     v23 = (glf::InputManager::Self *)glf::GetInputMgr();
-    *((uint32_t *)a1 + 1) = glf::InputManager::GetMouse(v23, devIdx);
+    *((uint32_t *)a1 + 1) = glf::InputManager::GetMouse(v23);
     v24 = (int)(uintptr_t)(sub_1914710(a3, a1 + 8));
     v25 = (int)(uintptr_t)(sub_1915AF0(v24, &normPos[0]));
     v26 = (int)(uintptr_t)(sub_1915AF0(v25, &normPos[1]));

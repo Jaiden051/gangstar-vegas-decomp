@@ -229,8 +229,7 @@ LABEL_7:
 LABEL_9:
     v10 = v8;
     v5 = (glitch::memory::SPoolMap<glitch::core::SProcessBufferPoolUserAllocator> **)glitch::core::allocProcessBuffer(
-                                                                                       0x2Cu,
-                                                                                       v9);
+                                                                                       0x2Cu);
     if ( v5 != nullptr )
     {
       v12 = *(self + 5);

@@ -27476,7 +27476,7 @@ int sub_7B0D30(int a1, int a2, int a3, uint32_t *a4, int a5, const char **a6, ch
   if ( v57 == sub_8F0680(&dword_20D94B0) && v49 == 0 && s != nullptr )
   {
     v7 = 0;
-    if ( glf::Stricmp((glf::Self *)s, "none", v47) == 0 )
+    if ( glf::Stricmp((glf::Self *)s, "none") == 0 )
       return v7;
     goto LABEL_7;
   }
@@ -31341,7 +31341,7 @@ int (**sub_7B99F0(int a1, int a2))(int)
   sub_6E54B0(v10);
   v3 = (char *)sub_6E54F0();
   sub_6F5DF0((int)(uintptr_t)(v10), v3);
-  gameswf::clearFonts(nullptr, obj);
+  gameswf::clearFonts(nullptr);
   if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
   {
     sub_82DAB0(&dword_20D49A0);

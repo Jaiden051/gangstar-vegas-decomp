@@ -286,7 +286,7 @@ int glf::fs::RmDir(glf::fs::Self *self)
   int Globals;
 
   Globals = glf::GetGlobals();
-  return glf::Fs::RmDir(Globals + 64, (char *)self, (char *)&reinterpret_cast<G4Elf32Sym *>(stru_FF4)->st_info);
+  return glf::Fs::RmDir(Globals + 64, (char *)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -359,7 +359,7 @@ int glf::fs::DirHandle::FindFirst(int a1, char *a2, char *a3)
   v3 = a1;
   sa = a2;
   v18 = a3;
-  EphemeralAllocation = (glf::Self *)glf::allocateEphemeralAllocation((glf::Self *)&reinterpret_cast<G4Elf32Sym *>(stru_7F4)->st_info, v16);
+  EphemeralAllocation = (glf::Self *)glf::allocateEphemeralAllocation((glf::Self *)&reinterpret_cast<G4Elf32Sym *>(stru_7F4)->st_info);
   *(uint32_t *)(v3 + 56) = glf::fs::ResolvePath(sa, v18, EphemeralAllocation, (char *)&reinterpret_cast<G4Elf32Sym *>(stru_7F4)->st_info);
   v5 = strlen(sa);
   g4_std_compat::string_assign(v3 + 52, sa, v5);
@@ -423,7 +423,7 @@ int glf::fs::DirHandle::FindFirst(int a1, char *a2, char *a3)
     v9 = 0;
   }
   v20 = v9;
-  glf::freeEphemeralAllocation(EphemeralAllocation, v17);
+  glf::freeEphemeralAllocation(EphemeralAllocation);
   return v20;
 }
 

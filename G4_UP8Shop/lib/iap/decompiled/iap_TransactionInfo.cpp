@@ -162,7 +162,7 @@ int iap::TransactionInfo::GetSecondSinceTimeStamp(void **self)
   sub_1903A70(v12);
   v13 = 0;
   v11[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
-  sub_193A970((int)(uintptr_t)(&v14), *(self + 6), *((uint32_t *)*(self + 6) - 3), (int)(uintptr_t)(&allocDummy));
+  sub_193A970((int)(uintptr_t)(&v14), *(self + 6), *((uint32_t *)*(self + 6) - 3));
   v13 = 24;
   sub_1931CD0(v11, v14, 0, 0);
   sub_19119D0(v15, v11);

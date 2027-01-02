@@ -117,7 +117,7 @@ static void InitCustomNonTexturedMaterial(uint32_t &matSlot)
         reinterpret_cast<glitch::video::CMaterialRenderer::Self *>(v34),
         reinterpret_cast<const glitch::core::SSharedString::Self *>(&v40));
     if (v40 != nullptr && __sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(v40), -1) == 1)
-        glitch::core::detail::SSharedStringHeapEntry::SData::release(reinterpret_cast<const char **>(v40));
+        glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)reinterpret_cast<const char **>(v40));
 
     reinterpret_cast<uint8_t *>(*reinterpret_cast<uint32_t **>(&matSlot))[8] = static_cast<uint8_t>(techId);
 

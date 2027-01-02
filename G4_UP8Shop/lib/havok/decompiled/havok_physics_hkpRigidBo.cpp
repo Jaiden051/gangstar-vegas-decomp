@@ -184,9 +184,9 @@ LABEL_4:
       if ( !v5 )
       {
 LABEL_9:
-        hkpWorldCallbackUtil::fireEntityShapeSet(*((hkpWorldCallbackUtil::Self **)a1 + 2), a1, (hkpEntity::Self *)nullptr);
+        hkpWorldCallbackUtil::fireEntityShapeSet(*((hkpWorldCallbackUtil::Self **)a1 + 2), (hkpWorld::Self *)a1);
 LABEL_10:
-        hkpEntityCallbackUtil::fireEntityShapeSet(a1, (hkpEntity::Self *)nullptr);
+        hkpEntityCallbackUtil::fireEntityShapeSet((hkpEntityCallbackUtil::Self *)a1);
         return 1;
       }
     }

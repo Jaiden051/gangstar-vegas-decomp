@@ -133,7 +133,6 @@ public:
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glwebtools::HandleManager::Self *>::value && g4_can_pass<A2, unsigned int>::value && g4_can_pass<A3, void **>::value)), int>::type = 0> static inline int GetObjectPointer(A1 a1, A2 a2, A3 a3) { return glwebtools::HandleManager::GetObjectPointer(g4_arg_cast<glwebtools::HandleManager::Self *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<void **>(a3)); }
     template <typename A1> static inline glwebtools::HandleManager::Self * GetInstance(A1) { return glwebtools::HandleManager::GetInstance(); }
     template <typename A1> static inline int GetNextCounterValue(A1) { return glwebtools::HandleManager::GetNextCounterValue(); }
-    template <typename A1, typename A2> static inline int RegisterType(A1 a1, A2) { return glwebtools::HandleManager::RegisterType(g4_arg_cast<glwebtools::HandleManager::Self *>(a1)); }
 };
 
 // [27C-06] glwebtools::IOStream (_ZTVN10glwebtools8IOStreamE @ 0x2094ea0, 52 B, 11 slots, sizeof=8)

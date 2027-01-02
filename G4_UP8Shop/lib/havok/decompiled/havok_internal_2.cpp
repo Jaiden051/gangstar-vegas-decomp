@@ -2043,8 +2043,7 @@ uint32_t *sub_1671CB0(uint32_t *a1)
          (hkError::Self *)0xB8C66B5F,
          (int)(uintptr_t)(v6),
          "../../Common/Internal/GeometryProcessing/Triangulator/hkgpTriangulator.inl",
-         (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_3A4)->st_value + 2,
-         0) != 0 )
+         (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_3A4)->st_value + 2) != 0 )
     __builtin_debugtrap();
   hkErrStream::Destroy((hkErrStream::Self *)v5);
   if ( LOBYTE(g4_guard_25b7a50124[0]) == 0

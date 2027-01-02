@@ -1308,7 +1308,6 @@ namespace hkGeometryUtils {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, hkGeometryUtils::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value && g4_can_pass<A3, const hkVector4f::Self *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, float *>::value && g4_can_pass<A7, const hkTransformf::Self *>::value)), int>::type = 0> inline int createCapsuleGeometry(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return hkGeometryUtils::createCapsuleGeometry(g4_arg_cast<hkGeometryUtils::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkVector4f::Self *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<float *>(a6), g4_arg_cast<const hkTransformf::Self *>(a7)); }
 }
 namespace hkcdPlanarGeometryPredicates {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> inline __m128 * computeIntersectionDeterminants(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6) { return hkcdPlanarGeometryPredicates::computeIntersectionDeterminants(g4_arg_cast<hkcdPlanarGeometryPredicates::Self *>(a1), g4_arg_cast<__m128 *>(a2), g4_arg_cast<__m128 *>(a3), g4_arg_cast<__m128 *>(a4), g4_arg_cast<hkSimdInt<256> *>(a5)); }
 }
 namespace hkArrayBase_hkcdPlanarGeometryPrimit_dfeb7c {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkArrayBase<hkcdPlanarGeometryPrimitives::Plane::Self> *>::value && g4_can_pass<A2, hkMemoryAllocator::Self *>::value && g4_can_pass<A3, const hkcdPlanarGeometryPrimitives::Plane::Self *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int append(A1 a1, A2 a2, A3 a3, A4 a4) { return hkArrayBase_hkcdPlanarGeometryPrimit_dfeb7c::append(g4_arg_cast<hkArrayBase<hkcdPlanarGeometryPrimitives::Plane::Self> *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2), g4_arg_cast<const hkcdPlanarGeometryPrimitives::Plane::Self *>(a3), g4_arg_cast<int>(a4)); }
@@ -1333,7 +1332,6 @@ namespace hkcdFourAabb {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkcdFourAabb::Self *>::value && g4_can_pass<A2, __m128 *>::value)), int>::type = 0> inline float * getCompoundAabb(A1 a1, A2 a2) { return hkcdFourAabb::getCompoundAabb(g4_arg_cast<hkcdFourAabb::Self *>(a1), g4_arg_cast<__m128 *>(a2)); }
 }
 namespace hkcdPlanarGeometryPredicates {
-  template <typename A1, typename A2, typename A3, typename A4> inline int edgeOnPlane(A1 a1, A2 a2, A3 a3, A4) { return hkcdPlanarGeometryPredicates::edgeOnPlane(g4_arg_cast<hkcdPlanarGeometryPredicates::Self *>(a1), g4_arg_cast<const hkcdPlanarGeometryPrimitives::Plane::Self *>(a2), g4_arg_cast<const hkcdPlanarGeometryPrimitives::Plane::Self *>(a3)); }
 }
 namespace hkcdStaticMeshTreeBase {
   template <typename A1, typename A2> inline void Construct(A1, A2) { hkcdStaticMeshTreeBase::Construct(); }
@@ -1393,7 +1391,6 @@ namespace hkAlgorithm {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int (*)(int *, uint32_t *)>::value)), int>::type = 0> inline int quickSortRecursive_d98839(A1 a1, A2 a2, A3 a3, A4 a4) { return hkAlgorithm::quickSortRecursive_d98839(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int (*)(int *, uint32_t *)>(a4)); }
 }
 namespace hkAlgorithm {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5> inline void quickSortRecursive_97b4cb(A1 a1, A2 a2, A3 a3, A4 a4, A5) { hkAlgorithm::quickSortRecursive_97b4cb(g4_arg_cast<hkAlgorithm::Self *>(a1), g4_arg_cast<hkcdBspImpl::MatPoly::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int (*)(int *, char *)>(a4)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int quickSortRecursive_f41303(A1 a1, A2 a2, A3 a3) { return hkAlgorithm::quickSortRecursive_f41303(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 }
 namespace hkAlgorithm {
@@ -1402,17 +1399,14 @@ namespace hkAlgorithm {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, void (*)(uint8_t *)>::value)), int>::type = 0> inline int quickSortRecursive_eb5d10(A1 a1, A2 a2, A3 a3, A4 a4) { return hkAlgorithm::quickSortRecursive_eb5d10(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<void (*)(uint8_t *)>(a4)); }
 } // namespace hkAlgorithm
 namespace hkAlgorithm {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5> inline void quickSortRecursive_b1f75a(A1 a1, A2 a2, A3 a3, A4 a4, A5) { hkAlgorithm::quickSortRecursive_b1f75a(g4_arg_cast<hkAlgorithm::Self *>(a1), g4_arg_cast<hkcdVertexGeometryImpl::VertexLinePair::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int (*)(int *, char *)>(a4)); }
 }
 namespace hkAlgorithm {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, void (*)(char *)>::value)), int>::type = 0> inline int quickSortRecursive_778b5a(A1 a1, A2 a2, A3 a3, A4 a4) { return hkAlgorithm::quickSortRecursive_778b5a(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<void (*)(char *)>(a4)); }
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkAlgorithm::Self *>::value && g4_can_pass<A2, hkVertexFormat::Element::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int (*)(int *, char *)>::value)), int>::type = 0> inline hkVertexFormat::Element::Self * quickSortRecursive_b39128(A1 a1, A2 a2, A3 a3, A4 a4) { return hkAlgorithm::quickSortRecursive_b39128(g4_arg_cast<hkAlgorithm::Self *>(a1), g4_arg_cast<hkVertexFormat::Element::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int (*)(int *, char *)>(a4)); }
 }
 namespace hkAlgorithm {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5> inline hkVertexFormat::Element::Self * quickSortRecursive_b39128(A1 a1, A2 a2, A3 a3, A4 a4, A5) { return hkAlgorithm::quickSortRecursive_b39128(g4_arg_cast<hkAlgorithm::Self *>(a1), g4_arg_cast<hkVertexFormat::Element::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int (*)(int *, char *)>(a4)); }
 }
 namespace hkAlgorithm {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5> inline void quickSortRecursive_f0b3c0(A1 a1, A2 a2, A3 a3, A4 a4, A5) { hkAlgorithm::quickSortRecursive_f0b3c0(g4_arg_cast<hkAlgorithm::Self *>(a1), g4_arg_cast<Vertex *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int (*)(uint32_t *, char *)>(a4)); }
 }
   int addVertex(hkGeometry::Self * a1, const hkVector4f::Self * a2);
   int hasDifferentMaterials(const hkGeometry::Self * a1);

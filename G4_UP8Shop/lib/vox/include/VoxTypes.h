@@ -636,7 +636,6 @@ public:
     static int collisionCheck(vox::VoxArchive::Self *self, vox::VoxArchive::Self *a2);
     static int isValid(vox::VoxArchive::Self *self);
     static int getFileCount(vox::VoxArchive::Self *self);
-    template <typename A1, typename A2> static inline int isVoxArchiveFormat(A1 a1, A2) { return vox::VoxArchive::isVoxArchiveFormat(g4_arg_cast<vox::VoxArchive::Self *>(a1)); }
     static vox::VoxArchive::Self * Construct( vox::VoxArchive::Self *self, vox::FileInterface::Self *a2, const vox::FileArchive::FileRange::Self *a3, bool a4, bool a5, bool a6, const char *a7);
         template <typename... A> static inline vox::VoxArchive::Self * Construct(A&&... a) { return g4_adapt_call(static_cast<vox::VoxArchive::Self * (*)(vox::VoxArchive::Self *, vox::FileInterface::Self *, const vox::FileArchive::FileRange::Self *, bool, bool, bool, const char *)>(&Construct), a...); } // was a catch-all stub returning 0; real definition exists
 };
@@ -2061,8 +2060,6 @@ public:
     static void FillBufferMono16Biquad(vox::DriverCallbackSourceInterface::Self *self, int *a2, int a3);
     static void FillBuffer(vox::DriverCallbackSourceInterface::Self *self, int *a2, int a3);
     static int GetBufferCount(vox::DriverCallbackSourceInterface::Self *self);
-    template <typename A1, typename A2> static inline int SetDriverCallbackPeriod(A1 a1, A2) { return vox::DriverCallbackSourceInterface::SetDriverCallbackPeriod(g4_arg_cast<vox::DriverCallbackSourceInterface::Self *>(a1)); }
-    template <typename A1, typename A2> static inline void SetDriverSampleRate(A1 a1, A2) { vox::DriverCallbackSourceInterface::SetDriverSampleRate(g4_arg_cast<vox::DriverCallbackSourceInterface::Self *>(a1)); }
 };
 
 // [VOX-4] vox::SourceDataGenerator (0x208d430, 3 slots, 0 pure, sizeof=8, dsize=8, align=4)

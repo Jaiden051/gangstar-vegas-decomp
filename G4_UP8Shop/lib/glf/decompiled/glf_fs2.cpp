@@ -796,7 +796,7 @@ glf::fs2::FileSystem::Self * glf::fs2::FileSystem::GetName(glf::fs2::FileSystem:
     g4_std::string::construct_copy(v3, v4);
   }
   if ( v8[0] != nullptr )
-    glf::intrusive_ptr_release(v8[0], v6);
+    glf::intrusive_ptr_release(v8[0]);
   return v3;
 }
 
@@ -818,7 +818,7 @@ glf::fs2::FileSystem::Self * glf::fs2::Deinit()
     result = (glf::fs2::FileSystem::Self *)*NativeFs;
     *NativeFs = 0;
     if ( result != nullptr )
-      return (glf::fs2::FileSystem::Self *)glf::intrusive_ptr_release(result, v2);
+      return (glf::fs2::FileSystem::Self *)glf::intrusive_ptr_release((glf::Self *)result);
   }
   else
   {
@@ -1049,7 +1049,7 @@ glf::fs2::Self * glf::fs2::RandomString(glf::fs2::Self *self, size_t a2)
   uint8_t *v4;
   int v6[7];
 
-  sub_1938A90((int)(uintptr_t)(self), a2, 95, (int)(uintptr_t)(v6));
+  sub_1938A90((uint32_t *)self, a2, 95);
   v2 = *(uint32_t *)self;
   if ( *(uint32_t *)(*(uint32_t *)self - 12) != 0 )
   {
@@ -1410,7 +1410,7 @@ LABEL_18:
     if ( v11 != nullptr )
     {
       v13 = a2;
-      glf::intrusive_ptr_release(v11, v12);
+      glf::intrusive_ptr_release(v11);
       a2 = v13;
       v4 = *(volatile int32_t ***)(a1 + 164);
     }
@@ -1581,7 +1581,7 @@ LABEL_19:
 LABEL_20:
   *(uint32_t *)(a1 + 164) = (uint32_t)(uintptr_t)(v3 - 1);
   if ( *(v3 - 1) != nullptr )
-    glf::intrusive_ptr_release((glf::Self *)*(v3 - 1), v10);
+    glf::intrusive_ptr_release((glf::Self *)*(v3 - 1));
   return glf::Mutex::Unlock((pthread_mutex_t **)(a1 + 172));
 }
 
@@ -1754,7 +1754,7 @@ void glf::fs2::LockedSearchPaths::pop_back(glf::fs2::LockedSearchPaths::Self *se
   sub_1901940(v1);
   glf::fs2::Path::Destroy((glf::fs2::Path::Self *)(v1 + 5));
   if ( v1[4] != nullptr )
-    glf::intrusive_ptr_release(v1[4], v2);
+    glf::intrusive_ptr_release(v1[4]);
   glf::fs2::Path::Destroy((glf::fs2::Path::Self *)(v1 + 2));
   glf::Free((glf::Self *)v1);
 }
@@ -1772,7 +1772,7 @@ void glf::fs2::LockedSearchPaths::pop_front(glf::fs2::LockedSearchPaths::Self *s
   sub_1901940(v1);
   glf::fs2::Path::Destroy((glf::fs2::Path::Self *)(v1 + 5));
   if ( v1[4] != nullptr )
-    glf::intrusive_ptr_release(v1[4], v2);
+    glf::intrusive_ptr_release(v1[4]);
   glf::fs2::Path::Destroy((glf::fs2::Path::Self *)(v1 + 2));
   glf::Free((glf::Self *)v1);
 }
@@ -1863,7 +1863,7 @@ int glf::fs2::LockedSearchPaths::remove(glf::fs2::LockedSearchPaths::Self *self,
     sub_1901940(v5);
     glf::fs2::Path::Destroy((glf::fs2::Path::Self *)(v5 + 5));
     if ( v5[4] != 0 )
-      glf::intrusive_ptr_release((glf::Self *)v5[4], v8);
+      glf::intrusive_ptr_release((glf::Self *)v5[4]);
     glf::fs2::Path::Destroy((glf::fs2::Path::Self *)(v5 + 2));
     glf::Free((glf::Self *)v5);
     return 1;
@@ -1878,7 +1878,7 @@ int glf::fs2::LockedSearchPaths::remove(glf::fs2::LockedSearchPaths::Self *self,
         sub_1901940(v5);
         glf::fs2::Path::Destroy((glf::fs2::Path::Self *)(v5 + 5));
         if ( v5[4] != 0 )
-          glf::intrusive_ptr_release((glf::Self *)v5[4], v8);
+          glf::intrusive_ptr_release((glf::Self *)v5[4]);
         glf::fs2::Path::Destroy((glf::fs2::Path::Self *)(v5 + 2));
         v7 = (glf::Self *)v5;
         v5 = v6;
@@ -2266,7 +2266,7 @@ unsigned int glf::fs2::FileSystem::Walk(pthread_mutex_t **self, const glf::fs2::
     }
   }
   if ( v10 != nullptr )
-    glf::intrusive_ptr_release(v10, v24);
+    glf::intrusive_ptr_release(v10);
 LABEL_5:
   v12 = (uint16_t *)(*((uint32_t *)v33 + 70) + 12 * *(uint32_t *)v31);
   v13 = v12[1];
@@ -2336,7 +2336,7 @@ LABEL_9:
     v9 = (volatile int32_t *)glf::MemObject::opNew(0x190u);
     glf::fs2::IndexData::Construct((glf::fs2::FileSystem::Self *)v9, (int)(uintptr_t)(a3), a4, (int)(uintptr_t)(&v19[1]));
     if ( *(uint32_t *)&v19[1] != 0 )
-      glf::intrusive_ptr_release(*(glf::Self **)&v19[1], v15);
+      glf::intrusive_ptr_release(*(glf::Self **)&v19[1]);
     v10 = 0;
     if ( a4 >= 0 )
     {
@@ -2523,7 +2523,7 @@ glf::fs2::FileSystem::Self * glf::fs2::FileSystem::GetStatusNoSearchPaths(glf::f
   glf::fs2::Path::Construct((glf::fs2::FileSystem::Self *)((char *)self + 52));
   glf::fs2::FileSystem::GetStatusNoSearchPaths(&v5, a2, a3, self);
   if ( v5 != nullptr )
-    glf::intrusive_ptr_release(v5, v4);
+    glf::intrusive_ptr_release(v5);
   return self;
 }
 
@@ -2561,7 +2561,7 @@ glf::fs2::FileSystem::Self * glf::fs2::FileSystem::GetStatus(glf::fs2::FileSyste
   glf::fs2::Path::Construct((glf::fs2::FileSystem::Self *)((char *)self + 52));
   glf::fs2::FileSystem::GetStatus(&v5, a2, a3, self);
   if ( v5 != nullptr )
-    glf::intrusive_ptr_release(v5, v4);
+    glf::intrusive_ptr_release(v5);
   return self;
 }
 
@@ -2589,7 +2589,7 @@ glf::fs2::FileSystem::Self * glf::fs2::FileSystem::Exists(glf::fs2::FileSystem::
   v3 = Status;
   glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v8);
   if ( v7 != nullptr )
-    glf::intrusive_ptr_release(v7, v5);
+    glf::intrusive_ptr_release(v7);
   return v3;
 }
 
@@ -2635,7 +2635,7 @@ glf::fs2::FileSystem::Self * glf::fs2::FileSystem::IsDirectory(glf::fs2::FileSys
   v3 = Status;
   glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v8);
   if ( v7 != nullptr )
-    glf::intrusive_ptr_release(v7, v5);
+    glf::intrusive_ptr_release(v7);
   return v3;
 }
 
@@ -2663,7 +2663,7 @@ glf::fs2::FileSystem::Self * glf::fs2::FileSystem::IsFile(glf::fs2::FileSystem::
   v3 = Status;
   glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v8);
   if ( v7 != nullptr )
-    glf::intrusive_ptr_release(v7, v5);
+    glf::intrusive_ptr_release(v7);
   return v3;
 }
 
@@ -2706,7 +2706,7 @@ int glf::fs2::FileSystem::GetFileType(glf::fs2::FileSystem::Self *self, const gl
   v2 = v5[0];
   glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v7);
   if ( v6 != nullptr )
-    glf::intrusive_ptr_release(v6, v4);
+    glf::intrusive_ptr_release(v6);
   return v2;
 }
 
@@ -2734,7 +2734,7 @@ int glf::fs2::FileSystem::GetPermissions(glf::fs2::FileSystem::Self *self, const
   v2 = v6;
   glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v8);
   if ( v7 != nullptr )
-    glf::intrusive_ptr_release(v7, v4);
+    glf::intrusive_ptr_release(v7);
   return v2;
 }
 
@@ -2822,7 +2822,7 @@ LABEL_17:
   {
     glf::fs2::Path::Destroy((glf::fs2::Path::Self *)&status.path);
     if ( status.fs != nullptr )
-      glf::intrusive_ptr_release(status.fs, nullptr);
+      glf::intrusive_ptr_release(status.fs);
     glf::fs2::Path::Destroy((glf::fs2::Path::Self *)&candidatePath);
     goto LABEL_17;
   }
@@ -3004,7 +3004,7 @@ glf::fs2::FileSystem::Self * glf::fs2::FileSystem::GetNormalized(glf::fs2::FileS
     (const std::vector<glf::LimitString, glf::EphemeralAllocator<glf::LimitString>> *)v5,
     0xFFFFFFFF);
   if ( v5[0] != nullptr )
-    glf::freeEphemeralAllocation(v5[0], v4);
+    glf::freeEphemeralAllocation(v5[0]);
   return self;
 }
 
@@ -3027,7 +3027,7 @@ glf::fs2::FileSystem::Self * glf::fs2::FileSystem::MakeCanonical(glf::fs2::FileS
     0xFFFFFFFF);
   glf::fs2::Path::Destroy((glf::fs2::Path::Self *)v5);
   if ( v6[0] != nullptr )
-    glf::freeEphemeralAllocation(v6[0], v4);
+    glf::freeEphemeralAllocation(v6[0]);
   return self;
 }
 
@@ -3094,7 +3094,7 @@ glf::fs2::FileSystem::Self * glf::fs2::FileSystem::Normalized(glf::fs2::FileSyst
     (const std::vector<glf::LimitString, glf::EphemeralAllocator<glf::LimitString>> *)v5,
     0xFFFFFFFF);
   if ( v5[0] != nullptr )
-    glf::freeEphemeralAllocation(v5[0], v4);
+    glf::freeEphemeralAllocation(v5[0]);
   return self;
 }
 
@@ -9222,7 +9222,7 @@ glf::fs2::Path::Self * glf::fs2::Path::Construct(glf::fs2::Path::Self *a1, int a
 {
   int v3;
 
-  sub_193A970((int)(uintptr_t)(a1), *(void **)a2, *(uint32_t *)(a2 + 4), (int)(uintptr_t)(&v3));
+  sub_193A970((int)(uintptr_t)(a1), *(void **)a2, *(uint32_t *)(a2 + 4));
   *((uint32_t *)a1 + 1) = 0;
   return glf::fs2::Path::Init(a1);
 }

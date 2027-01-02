@@ -1094,7 +1094,7 @@ glwebtools::Self * sub_54FF30(glwebtools::JsonWriter::Self *a1, int a2)
   }
   glwebtools::JsonWriter::Construct((glwebtools::JsonWriter::Self *)v14);
   v5 = (glwebtools::Self *)glwebtools::opShl((glwebtools::JsonWriter::Self *)v14, *v4);
-  if ( (uint8_t)glwebtools::IsOperationSuccess(v5, (int)(uintptr_t)(v11)) != 0 )
+  if ( (uint8_t)glwebtools::IsOperationSuccess(v5) != 0 )
   {
     v8 = (const glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)v14);
     v9 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a1);
@@ -1214,7 +1214,7 @@ glwebtools::Self * sub_5502D0(glwebtools::JsonWriter::Self *a1, int a2)
   }
   glwebtools::JsonWriter::Construct((glwebtools::JsonWriter::Self *)v14);
   v5 = (glwebtools::Self *)glwebtools::JsonWriter::write_ea13e3020((glwebtools::JsonWriter::Self *)v14, v4);
-  if ( (uint8_t)glwebtools::IsOperationSuccess(v5, (int)(uintptr_t)(v11)) != 0 )
+  if ( (uint8_t)glwebtools::IsOperationSuccess(v5) != 0 )
   {
     v8 = (const glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)v14);
     v9 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a1);
@@ -3746,7 +3746,7 @@ LABEL_7:
     v14 = (DataSharingGangstar::Self *)v20[0];
     v16 = (DataSharingGangstar::Self *)off_20BACEC[v1++];
     Instance = (SecureStorageManager::Self *)SecureStorageManager::GetInstance();
-    SecureStorageManager::SaveValueToKeychain(Instance, v16, v14, false, false);
+    SecureStorageManager::SaveValueToKeychain(Instance, v16, v14);
     g4_std::string::Destroy(v20);
   }
   while ( v1 != 6 );
@@ -3770,7 +3770,7 @@ LABEL_7:
   v9 = (DataSharingGangstar::Self *)off_20BACE8[0];
   v15 = (DataSharingGangstar::Self *)v19;
   v10 = (SecureStorageManager::Self *)SecureStorageManager::GetInstance();
-  SecureStorageManager::SaveValueToKeychain(v10, v9, v15, false, false);
+  SecureStorageManager::SaveValueToKeychain(v10, v9, v15);
   return ((g4_std::string::Destroy(&v19)), (int)0);
 }
 
@@ -10652,7 +10652,7 @@ int sub_560270(uint32_t *a1)
     glf::FileStreamImpl::Read((glf::FileStreamImpl::Self *)v21, v18, Size);
     if ( (uint8_t)sub_A43F50(&v18, &Size) != 0 )
     {
-      sub_193A970((int)(uintptr_t)(&v19), v18, Size, (int)(uintptr_t)(&v15));
+      sub_193A970((int)(uintptr_t)(&v19), v18, Size);
       g4_std::string::assign_str(v16, &v19);
       g4_std::string::Destroy(&v19);
       opDelete(v18);
@@ -15197,7 +15197,7 @@ LABEL_12:
   }
 LABEL_3:
   v3 = sub_548620();
-  return sub_5BCEA0(v3, format);
+  return sub_5BCEA0((int)(uintptr_t)(v3));
 }
 
 // ----------------------------------------------------------------------------
@@ -26076,7 +26076,7 @@ glwebtools::Self * sub_59DA40(glwebtools::JsonWriter::Self *a1, int a2)
   }
   glwebtools::JsonWriter::Construct((glwebtools::JsonWriter::Self *)v12);
   v3 = (glwebtools::Self *)glwebtools::opShl((glwebtools::JsonWriter::Self *)v12, v2);
-  if ( (uint8_t)glwebtools::IsOperationSuccess(v3, (int)(uintptr_t)(v9)) != 0 )
+  if ( (uint8_t)glwebtools::IsOperationSuccess(v3) != 0 )
   {
     v6 = (const glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot((glwebtools::JsonWriter::Self *)v12);
     v7 = (glwebtools::Json::Value::Self *)glwebtools::JsonWriter::GetRoot(a1);

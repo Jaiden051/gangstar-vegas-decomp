@@ -13518,8 +13518,7 @@ float *hkgpMesh::locate(int a1, hkVector4f::Self *a2, hkVector4f::Self *a3, char
            (hkError::Self *)0x672B48D7,
            (int)(uintptr_t)errBuf,
            "GeometryProcessing/Mesh/hkgpMesh.cpp",
-           (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_3C4)->st_value + 1,
-           0) != 0 )
+           (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_3C4)->st_value + 1) != 0 )
       __builtin_debugtrap();
     hkErrStream::Destroy((hkErrStream::Self *)errStream);
     v6 = v59;
@@ -19314,8 +19313,7 @@ static int g4_hkgpJobQueue_push(void *self, void *a2)
            (hkError::Self *)0x999573C2,
            (int)(uintptr_t)v13,
            "GeometryProcessing/JobQueue/hkgpJobQueue.cpp",
-           (const char *)&dword_44 + 2,
-           0) != 0 )
+           (const char *)&dword_44 + 2) != 0 )
       __builtin_debugtrap();
     hkErrStream::Destroy((hkErrStream::Self *)v12);
   }
@@ -24912,8 +24910,7 @@ int g4_hkgpCgoInternal::checkIntegrity(g4_hkgpCgoInternal *self)
              (hkError::Self *)0x1FD03A80,
              (int)(uintptr_t)v28,
              "GeometryProcessing/CollisionGeometryOptimizer/hkgpCgoInternals.cpp",
-             (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_4D4)->st_value + 3,
-             0) != 0 )
+             (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_4D4)->st_value + 3) != 0 )
         __builtin_debugtrap();
       hkErrStream::Destroy((hkErrStream::Self *)v27);
       v25 = 0;
@@ -24941,8 +24938,7 @@ LABEL_8:
                  (hkError::Self *)0x166BBC3C,
                  (int)(uintptr_t)v28,
                  "GeometryProcessing/CollisionGeometryOptimizer/hkgpCgoInternals.cpp",
-                 (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_4E4)->st_value + 2,
-                 0) != 0 )
+                 (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_4E4)->st_value + 2) != 0 )
             __builtin_debugtrap();
           hkErrStream::Destroy((hkErrStream::Self *)v27);
           v5 = v26;
@@ -24958,8 +24954,7 @@ LABEL_8:
                   (hkError::Self *)0x6029180D,
                   (int)(uintptr_t)v28,
                   "GeometryProcessing/CollisionGeometryOptimizer/hkgpCgoInternals.cpp",
-                  (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_4E4)->st_size + 3,
-                  0);
+                  (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_4E4)->st_size + 3);
           v11 = v21;
           if ( v10 != 0 )
             goto LABEL_15;
@@ -24979,8 +24974,7 @@ LABEL_8:
                 (hkError::Self *)0x6C583399,
                 (int)(uintptr_t)v28,
                 "GeometryProcessing/CollisionGeometryOptimizer/hkgpCgoInternals.cpp",
-                (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_4F4)->st_name + 3,
-                0);
+                (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_4F4)->st_name + 3);
         v11 = v24;
         if ( v17 != 0 )
 LABEL_15:
@@ -25017,8 +25011,7 @@ LABEL_17:
              (hkError::Self *)0x109EE5BE,
              (int)(uintptr_t)v28,
              "GeometryProcessing/CollisionGeometryOptimizer/hkgpCgoInternals.cpp",
-             (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_4F4)->st_size + 2,
-             0) != 0 )
+             (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_4F4)->st_size + 2) != 0 )
         __builtin_debugtrap();
       hkErrStream::Destroy((hkErrStream::Self *)v27);
       v25 = 0;

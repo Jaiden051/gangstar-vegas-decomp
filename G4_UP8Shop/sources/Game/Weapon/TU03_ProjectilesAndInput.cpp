@@ -13567,7 +13567,7 @@ int sub_5BD7E0(int a1)
   sub_193A9B0((int)(uintptr_t)(&v16), 0, dword_213B808[0], v3, (uint8_t *)(numbuf + sizeof(numbuf)) - v3);
   v4 = (DataSharingGangstar::Self *)v16;
   Instance = (SecureStorageManager::Self *)SecureStorageManager::GetInstance();
-  SecureStorageManager::SaveValueToKeychain(Instance, (DataSharingGangstar::Self *)"G4V_PAU", v4, false, false);
+  SecureStorageManager::SaveValueToKeychain(Instance, (DataSharingGangstar::Self *)"G4V_PAU", v4);
   v6 = (uint8_t *)(numbuf + sizeof(numbuf));
   v15 = sub_BDED20(a1 + 100);
   v17_str = (int)(uintptr_t)(&dword_213B814);
@@ -13589,7 +13589,7 @@ int sub_5BD7E0(int a1)
   sub_193A9B0((int)(uintptr_t)(&v17_str), 0, dword_213B808[0], v8, (uint8_t *)(numbuf + sizeof(numbuf)) - v8);
   v9 = (DataSharingGangstar::Self *)v17_str;
   v10 = (SecureStorageManager::Self *)SecureStorageManager::GetInstance();
-  SecureStorageManager::SaveValueToKeychain(v10, (DataSharingGangstar::Self *)"G4V_OLD_USER", v9, false, false);
+  SecureStorageManager::SaveValueToKeychain(v10, (DataSharingGangstar::Self *)"G4V_OLD_USER", v9);
   g4_std::string::Destroy(&v17_str);
   return ((g4_std::string::Destroy(&v16)), (int)0);
 }
@@ -14134,14 +14134,13 @@ uint32_t * sub_5BEAF0(int *a1, uint8_t a2)
         v19 = *((glitch::video::CMaterialRenderer::Self **)v6 + 1);
         v27 = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                        (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)"default",
-                                                                       nullptr,
-                                                                       false);
+                                                                       nullptr);
         TechniqueID = glitch::video::CMaterialRenderer::getTechniqueID(v19, (const glitch::core::SSharedString::Self *)&v27);
         v9 = v27;
         if ( v27 != nullptr && __sync_fetch_and_add((volatile int32_t *)v27, 0xFFFFFFFF) == 1 )
         {
           v20 = TechniqueID;
-          glitch::core::detail::SSharedStringHeapEntry::SData::release(v9, obj);
+          glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v9);
           TechniqueID = v20;
         }
         if ( TechniqueID != -1 )
@@ -30623,7 +30622,7 @@ uint32_t * sub_5EE420(int a1)
     while ( result != nullptr );
 LABEL_11:
     if ( v9 != v10 && v5 >= v10[4] )
-      return (uint32_t *)sub_6E29F0(v10[5], a1, "id");
+      return (uint32_t *)sub_6E29F0(v10[5], a1);
   }
   return result;
 }
@@ -34505,7 +34504,7 @@ int sub_5F5650(glf::Self *a1, char *a2, ...)
   va_list __varargs;
 
   va_start(__varargs, a2);
-  return glf::Vsprintf_s(a1, 0x100u, a2, __varargs, v3);
+  return glf::Vsprintf_s(a1, 0x100u, a2, __varargs);
 }
 
 // ----------------------------------------------------------------------------

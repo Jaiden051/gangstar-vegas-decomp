@@ -6966,7 +6966,7 @@ int sub_C53A80_eac53940(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
       return (int)(uintptr_t)(grapher::ActorBase::FireEvent(a1, 1, a3));
     }
     sub_AB7AC0(&v45, (glf::Self *)"Player");
-    v31 = (int *)glf::Stricmp(*(glf::Self **)(v27 + 408), v46, v24);
+    v31 = (int *)glf::Stricmp(*(glf::Self **)(v27 + 408), v46);
     g4_std::string::Destroy(&v46);
     v4 = v27;
     if ( v31 != nullptr )

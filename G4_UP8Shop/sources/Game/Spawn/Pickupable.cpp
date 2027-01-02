@@ -394,7 +394,7 @@ const char *Collectible::GetNormalVisualFilename() const
     const char *lowRes = *reinterpret_cast<const char *const *>(entry + 12u);
     if (*reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(dword_20D90F0) + 540u * dword_20BAD70 + 162u) == 0 ||
         lowRes == nullptr ||
-        glf::Strlen(reinterpret_cast<glf::Self *>(const_cast<char *>(lowRes)), nullptr) == 0)
+        glf::Strlen(reinterpret_cast<glf::Self *>(const_cast<char *>(lowRes))) == 0)
     {
         return *reinterpret_cast<const char *const *>(entry + 8u);
     }

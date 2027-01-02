@@ -2489,14 +2489,13 @@ LABEL_16:
       v25 = *v6;
       v39[0] = (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                                         *(glitch::core::detail::SSharedStringHeapEntry::SData::Self **)(v16 + 4),
-                                                                        nullptr,
-                                                                        v22);
+                                                                        nullptr);
       TechniqueID = glitch::video::CMaterialRenderer::getTechniqueID(v25, (const glitch::core::SSharedString::Self *)v39);
       v19 = v39[0];
       if ( v39[0] != nullptr && __sync_fetch_and_add((volatile int32_t *)v39[0], 0xFFFFFFFF) == 1 )
       {
         v26 = TechniqueID;
-        glitch::core::detail::SSharedStringHeapEntry::SData::release(v19, v21);
+        glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v19);
         TechniqueID = v26;
       }
       if ( TechniqueID == -1 )
@@ -11998,7 +11997,7 @@ void glitch::collada::IAnimationSetTemplate::Destroy(
   }
   *((uint32_t *)self + 2) = (uint32_t)(uintptr_t)(v3);
   if ( v3 != nullptr )
-    glitch::core::releaseProcessBuffer(v3, v6);
+    glitch::core::releaseProcessBuffer(v3);
 }
 
 
@@ -16637,11 +16636,11 @@ void glitch::collada::CModularSkinnedMeshSceneNode::renderCompile(
           desc1.f5 = 1;
           reinterpret_cast<void (*)(glitch::video::IBuffer::Self **, glitch::video::IVideoDriver::Self *, void *)>(v4)(v49, v1, &desc1);
           nb = (uint32_t)(uintptr_t)v2[3] * (uint16_t)glitch::video::CVertexStreams::setupStreams(v48, (int)(uintptr_t)v49, na, 0, 0);
-          v38 = (glitch::core::Self *)glitch::core::allocProcessBuffer(nb, 0);
+          v38 = (glitch::core::Self *)glitch::core::allocProcessBuffer(nb);
           memset(v38, 0, nb);
           glitch::video::IBuffer::reset(v49[0], nb, v38, false);
           v44 = 2 * (uint32_t)(uintptr_t)v2[4];
-          v37 = (glitch::core::Self *)glitch::core::allocProcessBuffer(v44, 0);
+          v37 = (glitch::core::Self *)glitch::core::allocProcessBuffer(v44);
           memset(v37, 0, v44);
           v5 = *(uint32_t *)v1;
           desc2.f2 = v44;
@@ -16736,14 +16735,14 @@ void glitch::collada::CModularSkinnedMeshSceneNode::renderCompile(
           v50 = nullptr;
           if ( v16 != nullptr )
             sub_5459C0(v16);
-          glitch::core::releaseProcessBuffer(v37, nullptr);
+          glitch::core::releaseProcessBuffer(v37);
           *((uint32_t *)v48 + 2) = 0;
           v17 = (volatile int32_t *)v49[0];
           v10 = v49[0] == nullptr;
           v49[0] = nullptr;
           if ( !v10 )
             sub_5459C0(v17);
-          glitch::core::releaseProcessBuffer(v38, nullptr);
+          glitch::core::releaseProcessBuffer(v38);
           glitch::collada::CModularSkinnedMesh::setCategoryMaterialBinding(
             (int)(uintptr_t)v35,
             v36,
@@ -17243,7 +17242,7 @@ int glitch::collada::SEffectList::add(glitch::collada::SEffectList *self, char *
       {
         v50 = v4;
         v57 = v6;
-        v5 = (char *)glitch::core::allocProcessBuffer(v7, 0);
+        v5 = (char *)glitch::core::allocProcessBuffer(v7);
         v6 = v57;
         v4 = v50;
       }
@@ -17331,7 +17330,7 @@ int glitch::collada::SEffectList::add(glitch::collada::SEffectList *self, char *
       db1.f3 = 0;
       db1.f4 = 0;
       v86 = Effect;
-      v10 = (uint32_t *)glitch::core::allocProcessBuffer(0x20u, 0);
+      v10 = (uint32_t *)glitch::core::allocProcessBuffer(0x20u);
       if ( v10 != (uint32_t *)-8 )
       {
         v11 = db1.f0;
@@ -17531,7 +17530,7 @@ LABEL_42:
       db2.f3 = 0;
       db2.f4 = 0;
       v92 = v17;
-      v18 = (uint32_t *)glitch::core::allocProcessBuffer(0x20u, 0);
+      v18 = (uint32_t *)glitch::core::allocProcessBuffer(0x20u);
       if ( v18 != (uint32_t *)-8 )
       {
         v19 = db2.f0;
@@ -17560,7 +17559,7 @@ LABEL_42:
 LABEL_19:
   glitch::collada::CColladaDatabase::Destroy((glitch::collada::CColladaDatabase::Self *)&db0);
   if ( v5 != nullptr )
-    glitch::core::releaseProcessBuffer((glitch::core::Self *)v5, nullptr);
+    glitch::core::releaseProcessBuffer((glitch::core::Self *)v5);
   return v68;
 }
 

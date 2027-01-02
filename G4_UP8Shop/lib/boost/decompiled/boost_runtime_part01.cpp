@@ -6265,7 +6265,7 @@ LABEL_5:
         if ( v5 != nullptr && __sync_fetch_and_add((volatile int32_t *)v5, 0xFFFFFFFF) == 1 )
         {
           v8 = result;
-          glitch::core::detail::SSharedStringHeapEntry::SData::release(v5, v7);
+          glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v5);
           result = v8;
         }
         v6 = *(uint32_t **)(a2 + 4);
@@ -7095,7 +7095,7 @@ LABEL_5:
         if ( v8 != nullptr && __sync_fetch_and_add((volatile int32_t *)v8, 0xFFFFFFFF) == 1 )
         {
           v32 = v4;
-          glitch::core::detail::SSharedStringHeapEntry::SData::release(v8, v30);
+          glitch::core::detail::SSharedStringHeapEntry::SData::release((const char **)v8);
           v4 = v32;
         }
         v9 = *(uint32_t **)(a4 + 4);

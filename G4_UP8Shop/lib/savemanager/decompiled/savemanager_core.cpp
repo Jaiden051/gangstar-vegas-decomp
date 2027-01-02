@@ -1075,7 +1075,7 @@ int savemanager::SaveGameManager::SaveBufferWithGLUID(savemanager::SaveGameManag
   alignas(8) void *v31[9];
 
   v23 = compressBound(ptr);
-  size = (size_t)(uintptr_t)(glwebtools::Codec::GetEncryptedXXTEADataSize((glwebtools::Codec::Self *)(v23 + 4), v18));
+  size = (size_t)(uintptr_t)(glwebtools::Codec::GetEncryptedXXTEADataSize((glwebtools::Codec::Self *)(v23 + 4)));
   v5 = (char *)malloc(size);
   if ( compress((int)(uintptr_t)(v5), &v23, (int)(uintptr_t)(a2), ptr) != 0 )
   {
@@ -1105,16 +1105,15 @@ int savemanager::SaveGameManager::SaveBufferWithGLUID(savemanager::SaveGameManag
     v7 = v23;
     *(uint32_t *)&v5[v23] = v6;
     v25 = v7 + 4;
-    EncryptedXXTEADataSize = (void *)glwebtools::Codec::GetEncryptedXXTEADataSize((glwebtools::Codec::Self *)(v7 + 4), v19);
+    EncryptedXXTEADataSize = (void *)glwebtools::Codec::GetEncryptedXXTEADataSize((glwebtools::Codec::Self *)(v7 + 4));
     if ( (uint8_t)glwebtools::Codec::EncryptXXTEA(
                             (glwebtools::Codec::Self *)v5,
                             v25,
-                            v5,
+                            (glwebtools::Codec::Self *)v5,
                             EncryptedXXTEADataSize,
-                            (unsigned int)(uintptr_t)(a4) + 4,
-                            v21) != 0 )
+                            (unsigned int)(uintptr_t)(a4) + 4) != 0 )
     {
-      v27 = (size_t)(uintptr_t)(glwebtools::Codec::GetEncryptedXXTEADataSize((glwebtools::Codec::Self *)v25, v20));
+      v27 = (size_t)(uintptr_t)(glwebtools::Codec::GetEncryptedXXTEADataSize((glwebtools::Codec::Self *)v25));
       fwrite(&ptr, 4u, 1u, *((FILE **)self + 5));
       v28[1] = &loc_4;
       v28[0] = malloc(4u);

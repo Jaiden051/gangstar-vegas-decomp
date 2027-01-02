@@ -899,7 +899,7 @@ LABEL_17:
       ++v23;
       v26 = (gameswf::except_info::Self *)(v25 + *((uint32_t *)v24 + 23));
       v25 += 20;
-      gameswf::except_info::read(v26, v36, *((gameswf::abc_def::Self **)v24 + 10));
+      gameswf::except_info::read(v26, v36);
     }
     while ( v23 < (int)(uintptr_t)(v33) );
     v3 = v24;
@@ -919,7 +919,7 @@ LABEL_17:
     do
     {
       ++v28;
-      result = gameswf::traits_info::read((gameswf::traits_info::Self *)v37, v34, *((gameswf::abc_def::Self **)v29 + 10));
+      result = gameswf::traits_info::read((gameswf::traits_info::Self *)v37, v34);
     }
     while ( v28 != v30 );
   }

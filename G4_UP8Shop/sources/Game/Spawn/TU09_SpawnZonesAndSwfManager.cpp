@@ -13380,7 +13380,7 @@ int sub_732AD0(int a1)
     }
   }
   InputMgr = (glf::InputManager::Self *)glf::App::GetInputMgr((glf::App::Self *)dword_20DDDC0);
-  result = glf::InputManager::GetKeyboard(InputMgr, 0);
+  result = glf::InputManager::GetKeyboard(InputMgr);
   *(uint32_t *)(result + 920) = v1;
   ++*(uint32_t *)(result + 912);
   return result;

@@ -152,7 +152,7 @@ int glitch::res::File::Init(glitch::res::File::Self *self)
               if ( v16 != -1 )
               {
                 v34 = *(uint32_t *)&v49[v36 - 4];
-                v53 = (void *)glitch::core::allocProcessBuffer(v34 + 1, (int)(uintptr_t)(v28));
+                v53 = (void *)glitch::core::allocProcessBuffer(v34 + 1);
                 v16 = v34;
               }
               v32 = v16;
@@ -160,8 +160,7 @@ int glitch::res::File::Init(glitch::res::File::Self *self)
               *((uint8_t *)v53 + v32) = 0;
               v17 = (volatile int32_t *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                  (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)v53,
-                                                 (const char *)&dword_0 + 1,
-                                                 v29);
+                                                 (const char *)&dword_0 + 1);
               v56[0] = v17;
               v18 = *((glitch::core::detail::SSharedStringHeapEntry::SData::Self ***)self + 6);
               if ( v18 == *((glitch::core::detail::SSharedStringHeapEntry::SData::Self ***)self + 7) )
@@ -188,7 +187,7 @@ int glitch::res::File::Init(glitch::res::File::Self *self)
               *v31 = (unsigned int *)v20;
               boost::intrusive_ptr_SSharedStringHeapEntry_S_d44db5::Destroy((boost::intrusive_ptr<glitch::core::detail::SSharedStringHeapEntry::SData::Self> *)v56);
               if ( v53 != nullptr )
-                glitch::core::releaseProcessBuffer((glitch::core::Self *)v53, v28);
+                glitch::core::releaseProcessBuffer((glitch::core::Self *)v53);
             }
             else
             {
@@ -232,7 +231,7 @@ LABEL_60:
                 if ( v23 != -1 )
                 {
                   v35 = v23;
-                  v55 = (void *)glitch::core::allocProcessBuffer(v23 + 1, (int)(uintptr_t)(v28));
+                  v55 = (void *)glitch::core::allocProcessBuffer(v23 + 1);
                   v23 = v35;
                 }
                 v33 = v23;
@@ -240,8 +239,7 @@ LABEL_60:
                 *((uint8_t *)v55 + v33) = 0;
                 v24 = (volatile int32_t *)glitch::core::detail::SSharedStringHeapEntry::SData::get(
                                                    (glitch::core::detail::SSharedStringHeapEntry::SData::Self *)v55,
-                                                   (const char *)&dword_0 + 1,
-                                                   v30);
+                                                   (const char *)&dword_0 + 1);
                 v56[0] = v24;
                 v25 = *((volatile int32_t ***)self + 6);
                 if ( v25 == *((volatile int32_t ***)self + 7) )
@@ -271,7 +269,7 @@ LABEL_60:
                 **v31 = (unsigned int)(uintptr_t)(v27);
                 boost::intrusive_ptr_SSharedStringHeapEntry_S_d44db5::Destroy((boost::intrusive_ptr<glitch::core::detail::SSharedStringHeapEntry::SData::Self> *)v56);
                 if ( v55 != nullptr )
-                  glitch::core::releaseProcessBuffer((glitch::core::Self *)v55, v28);
+                  glitch::core::releaseProcessBuffer((glitch::core::Self *)v55);
               }
             }
 LABEL_40:

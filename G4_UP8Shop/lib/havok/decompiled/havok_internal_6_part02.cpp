@@ -2186,8 +2186,7 @@ LABEL_49:
                 (hkError::Self *)0x2AB6036F,
                 (int)(uintptr_t)(errBuf),
                 "Tagfile/Binary/hkBinaryTagfileReader.cpp",
-                (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_364)->st_value,
-                0);
+                (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_364)->st_value);
               goto LABEL_11;
             }
             v77 = *(uint32_t *)(a2 + 60);
@@ -2226,8 +2225,7 @@ LABEL_49:
                 address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
                 v130 = (void *)hkMemoryRouter::easyAlloc(
                                  *(hkMemoryRouter::Self **)(*(uint32_t *)address + 44),
-                                 (hkMemoryAllocator::Self *)(v78 + 1),
-                                 0);
+                                 (hkMemoryAllocator::Self *)(v78 + 1));
                 hkIArchive::readRaw(v131, v130, v78);
                 v89 = (int *)a2;
                 v90 = v130;
@@ -2301,8 +2299,7 @@ LABEL_49:
             v31 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
             v119 = (void *)hkMemoryRouter::easyAlloc(
                              *(hkMemoryRouter::Self **)(*(uint32_t *)v31 + 44),
-                             (hkMemoryAllocator::Self *)(v18 + 1),
-                             0);
+                             (hkMemoryAllocator::Self *)(v18 + 1));
             hkIArchive::readRaw(v131, v119, v18);
             v32 = v119;
             *((uint8_t *)v119 + v18) = 0;
@@ -2436,8 +2433,7 @@ LABEL_49:
               v68 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
               v113 = (void *)hkMemoryRouter::easyAlloc(
                                *(hkMemoryRouter::Self **)(*(uint32_t *)v68 + 44),
-                               (hkMemoryAllocator::Self *)(v57 + 1),
-                               0);
+                               (hkMemoryAllocator::Self *)(v57 + 1));
               hkIArchive::readRaw(v131, v113, v57);
               v60 = v113;
               *((uint8_t *)v113 + v57) = 0;
@@ -2527,8 +2523,7 @@ LABEL_49:
                 v83 = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
                 v64 = (void *)hkMemoryRouter::easyAlloc(
                                 *(hkMemoryRouter::Self **)(*(uint32_t *)v83 + 44),
-                                (hkMemoryAllocator::Self *)(v107 + 1),
-                                0);
+                                (hkMemoryAllocator::Self *)(v107 + 1));
                 hkIArchive::readRaw(v131, v64, v107);
                 *((uint8_t *)v64 + v107) = 0;
                 v84 = *(uint32_t *)(a2 + 44);
@@ -2656,8 +2651,7 @@ LABEL_20:
     (hkError::Self *)0x2AB6036F,
     (int)(uintptr_t)(errBuf),
     "Tagfile/Binary/hkBinaryTagfileReader.cpp",
-    (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_324)->st_name + 2,
-    0);
+    (const char *)&reinterpret_cast<G4Elf32Sym *>(stru_324)->st_name + 2);
 LABEL_11:
   hkErrStream::Destroy((hkErrStream::Self *)v133);
 LABEL_12:
