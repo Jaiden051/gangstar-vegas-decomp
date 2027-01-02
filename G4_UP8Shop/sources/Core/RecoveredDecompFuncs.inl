@@ -42,7 +42,6 @@ extern "C" void g4r_1558070(void);
 extern "C" void g4r_1556b80(void);
 extern "C" void g4r_155e270(void);
 extern "C" void g4r_c97480(void);
-extern "C" void g4r_656550(void);
 extern "C" void g4r_15582a0(void);
 extern "C" void g4r_1881130(void);
 // Forward declaration for Group C callee sub_18883F0 (defined in RecoveredGroupCFuncs.inl)
@@ -7429,12 +7428,6 @@ void sub_656B20(uint32_t *a1, int a2)
   {
     *a1 = 0;
   }
-}
-
-// Binary VA: 0x656550 (source: game_core_batch_1.json)
-int sub_656550(unsigned int *a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_656550)((uint32_t)(uintptr_t)a1);
 }
 
 // Binary VA: 0x6553e0 (source: game_core_batch_1.json)

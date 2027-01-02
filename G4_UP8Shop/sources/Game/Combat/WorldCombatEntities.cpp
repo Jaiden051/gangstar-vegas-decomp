@@ -1,14 +1,22 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Core/Utils/G4SecureInt32.h"
+#include "GlfLegacyDecls.h"
+#include "GlitchSceneLegacyDecls.h"
 #include "VoxLegacyDecls.h"
+#include "havok/HavokPhysicsLegacyDecls.h"
 #include "Game/Combat/WorldCombatEntities.h"
+#include "Game/CoreStates/Wave30MiscAndFunctors.h"
+#include "Game/Physics/PhysicsBodyCharacter.h"
 
 #include <cfloat>
+#include <cmath>
+#include <cstddef>
 #include <cstring>
+#include <new>
 
 extern "C" {
 float *g4r_8e48e0(float *g4p_a1, const void *g4p_a2);
 float *g4r_8e47e0(float *g4p_a1, const void *g4p_a2);
-int32_t g4r_643bb0(void *g4p_g4x0, int32_t g4p_a2);
 }
 
 namespace {
@@ -303,6 +311,948 @@ const G4Quatf &Exoskeleton::GetRotation() const
 }
 
 // ============================================================================
+// Arrow & Cannonball Internal Helpers
+// ============================================================================
+
+// 16-entry Bip01 ragdoll/scene-node bone mapping table (0x020308c0 in NativeRwData_3C3b.cpp).
+extern "C" const uint32_t unk_20308C0[];
+
+namespace {
+
+struct ArrowBoneTableEntry {
+    int32_t     boneId;
+    const char *ragdollName;
+    const char *sceneNodeName;
+};
+static_assert(sizeof(ArrowBoneTableEntry) == 12, "ArrowBoneTableEntry size mismatch");
+
+inline const char *GetArrowBoneSceneNodeName(int32_t boneIdx)
+{
+    const auto *const table = reinterpret_cast<const ArrowBoneTableEntry *>(unk_20308C0);
+    return table[boneIdx].sceneNodeName;
+}
+
+struct ArrowImpactVfxRow {
+    uint32_t unknown00[3];
+    int32_t  characterVfx;
+    int32_t  vehicleVfx;
+    int32_t  groundVfx;
+};
+static_assert(sizeof(ArrowImpactVfxRow) == 24, "ArrowImpactVfxRow size mismatch");
+
+// 16-byte polymorphic state object stored in Arrow::m_state (+0x494).
+// Vtable off_204B828 = ArrowFlightState (0x649b70), off_204B818 = ArrowStuckState (0x61ed30).
+struct ArrowStateLayout {
+    const void *vptr;
+    uint8_t     isStuck;
+    uint8_t     pad05[3];
+    int32_t     elapsedMs;
+    Arrow      *ownerArrow;
+};
+static_assert(sizeof(ArrowStateLayout) == 16, "ArrowStateLayout size mismatch");
+
+struct ArrowRaycastInput {
+    const void *vptr;
+    uint32_t    unknown04;
+    uint32_t    filterFlags;
+    uint8_t     flag0C;
+    uint8_t     pad0D[3];
+    uint32_t    unknown10;
+    G4Vec3f     startPos;
+    G4Vec3f     endPos;
+};
+static_assert(sizeof(ArrowRaycastInput) == 44, "ArrowRaycastInput size mismatch");
+
+struct ArrowRaycastResult {
+    int32_t      hitFractionRaw;
+    PhysicsBody *hitBody;
+    uint32_t     reserved08[9];
+    int32_t      shapeKeyA;
+    int32_t      shapeKeyB;
+    uint32_t     reserved34[3];
+    G4Vec3f      hitPos;
+    int32_t      reserved4C;
+    int32_t      reserved50;
+};
+static_assert(sizeof(ArrowRaycastResult) == 84, "ArrowRaycastResult size mismatch");
+static_assert(offsetof(ArrowRaycastResult, hitPos) == 64, "ArrowRaycastResult::hitPos offset mismatch");
+
+struct TemplateLoadRecord {
+    int32_t         field00;
+    int32_t         templateData;
+    G4CowStringSlot templateName;
+};
+static_assert(sizeof(TemplateLoadRecord) == 12, "TemplateLoadRecord size mismatch");
+
+// Non-trivial 4-byte intrusive_ptr return wrapper forcing hidden sret in r0 (matches ISceneNode::clone +0xe0).
+struct G4IntrusivePtrSret {
+    uint32_t *ptr;
+    G4IntrusivePtrSret() = default;
+    G4IntrusivePtrSret(const G4IntrusivePtrSret &other) : ptr(other.ptr) {}
+};
+static_assert(sizeof(G4IntrusivePtrSret) == 4, "G4IntrusivePtrSret size mismatch");
+
+constexpr float kUnsetPhysicsPosSentinel = 12345679.0f; // 0x4B3C614F ("Oa<K")
+constexpr float kCannonballHitCharMinSpeed = 50.0f;
+constexpr float kCannonballAfterHitSpeedEps = 0.1f;
+constexpr float kCannonballShapeScale = 5.0f;
+constexpr int32_t kCannonballCollisionVfxId = 52;
+constexpr int32_t kCannonballCollisionSoundAttenuationBits = 0x3D4CCCCD; // 0.05f
+constexpr int32_t kCannonballDamageType = 13;
+constexpr int32_t kCannonballDamageFlags = 0x80000;
+constexpr uint32_t kArrowRaycastFilterFlags = 0x8000u;
+constexpr uint8_t kHavokQualityBullet = 6;
+
+inline float ReadFloatBits(uint32_t bits)
+{
+    float value = 0.0f;
+    std::memcpy(&value, &bits, sizeof(value));
+    return value;
+}
+
+inline uint32_t WriteFloatBits(float value)
+{
+    uint32_t bits = 0;
+    std::memcpy(&bits, &value, sizeof(bits));
+    return bits;
+}
+
+inline G4Vec3f ReadVec3FromWords(const uint32_t *words)
+{
+    G4Vec3f vec{};
+    std::memcpy(&vec, words, sizeof(vec));
+    return vec;
+}
+
+inline void WriteVec3ToWords(uint32_t *words, const G4Vec3f &vec)
+{
+    std::memcpy(words, &vec, sizeof(vec));
+}
+
+inline float ClampFloat(float value, float minVal, float maxVal)
+{
+    return (value <= maxVal) ? std::fmax(minVal, value) : maxVal;
+}
+
+// Preserves original x86 reciprocal-sqrt + single Newton-Raphson refinement.
+inline G4Vec3f NormalizeFast(const G4Vec3f &vec)
+{
+    const float lenSq = vec.y * vec.y + vec.x * vec.x + vec.z * vec.z;
+    if (lenSq == 0.0f)
+        return vec;
+    const float invLen = 1.0f / std::sqrt(lenSq);
+    const float refined = (lenSq * invLen * invLen - 3.0f) * (invLen * -0.5f);
+    return G4Vec3f{ vec.x * refined, vec.y * refined, vec.z * refined };
+}
+
+inline G4Vec3f RotateVec3ByQuat(const G4Quatf &quat, const G4Vec3f &vec)
+{
+    G4Vec3f input = vec;
+    G4Vec3f result{};
+    sub_654730(&result.x, const_cast<float *>(&quat.x), &input.x);
+    return result;
+}
+
+inline G4Vec3f GetArrowDownVector(const Arrow *arrow)
+{
+    return RotateVec3ByQuat(arrow->m_quat20C, G4Vec3f{ 0.0f, -1.0f, 0.0f });
+}
+
+inline void SetArrowNeedsTransformUpdate(Arrow *arrow, bool needsUpdate)
+{
+    *reinterpret_cast<uint8_t *>(&arrow->m_field2DC[3]) = needsUpdate ? 1u : 0u;
+}
+
+inline bool GetArrowNeedsTransformUpdate(const Arrow *arrow)
+{
+    return *reinterpret_cast<const uint8_t *>(&arrow->m_field2DC[3]) != 0;
+}
+
+inline ArrowStateLayout *GetArrowState(Arrow *arrow)
+{
+    return static_cast<ArrowStateLayout *>(arrow->m_state);
+}
+
+inline bool RttiInheritsFrom(const void *obj, const void *targetRtti)
+{
+    if (obj == nullptr)
+        return false;
+    const void *rtti = G4_VCALL<const void *>(obj, 16);
+    while (rtti != nullptr)
+    {
+        if (rtti == targetRtti)
+            return true;
+        rtti = reinterpret_cast<const void *const *>(rtti)[1];
+    }
+    return false;
+}
+
+void *GetVfxManagerSingleton()
+{
+    if (byte_20D4B60 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4B60)) != 0)
+    {
+        sub_7B3590(&dword_20D4B80, nullptr);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4B60));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_7B7D00), &dword_20D4B80, &unk_20D1280);
+    }
+    return (byte_20D4B84 == 0) ? static_cast<void *>(&dword_20D4B80) : nullptr;
+}
+
+void *GetWorldSceneManagerSingleton()
+{
+    if (byte_20D4D70 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4D70)) != 0)
+    {
+        sub_5BEF40(&unk_20D4D80);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4D70));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_5BEE10), &unk_20D4D80, &unk_20D1280);
+    }
+    return (byte_20D4D84 == 0) ? static_cast<void *>(&unk_20D4D80) : nullptr;
+}
+
+void SpawnOneShotWorldVfx(int32_t vfxId, const G4Vec3f &worldPos)
+{
+    uint32_t *nullNode = nullptr;
+    sub_621930(reinterpret_cast<uint32_t *>(&nullNode), nullptr);
+
+    void *vfxMgr = GetVfxManagerSingleton();
+    G4Vec3f posCopy = worldPos;
+    uint32_t vfxHandle = 0;
+    sub_7B30D0(
+        &vfxHandle,
+        static_cast<int>(reinterpret_cast<uintptr_t>(vfxMgr)),
+        vfxId,
+        reinterpret_cast<uint32_t *>(&posCopy),
+        0,
+        &nullNode,
+        0);
+    sub_5F7820(&vfxHandle, 0);
+    sub_5EDFE0(&nullNode);
+}
+
+bool HasVfxEffect(int32_t vfxId)
+{
+    void *vfxMgr = GetVfxManagerSingleton();
+    return sub_78CBA0(static_cast<int>(reinterpret_cast<uintptr_t>(vfxMgr)), vfxId);
+}
+
+void TriggerCharacterReaction(void *character, int32_t eventId, bool flag, float param)
+{
+    // Legacy TU16 sub_913030 expects float bit-pattern in its 4th parameter slot.
+    sub_913030(
+        static_cast<int>(reinterpret_cast<uintptr_t>(character)),
+        eventId,
+        flag ? 1 : 0,
+        reinterpret_cast<int *>(static_cast<uintptr_t>(WriteFloatBits(param))));
+}
+
+void AddSceneNodeChild(void *parentNode, void *childNode)
+{
+    uint32_t *childRef = nullptr;
+    sub_621930(reinterpret_cast<uint32_t *>(&childRef), static_cast<uint32_t *>(childNode));
+    G4_VCALL<void>(parentNode, 104, &childRef);
+    sub_5EDFE0(&childRef);
+}
+
+void *FindChildSceneNodeByName(void *rootNode, const char *nodeName)
+{
+    uint32_t *rootRef = nullptr;
+    sub_621930(reinterpret_cast<uint32_t *>(&rootRef), static_cast<uint32_t *>(rootNode));
+
+    uint32_t *foundRef = nullptr;
+    sub_520B60(
+        reinterpret_cast<uint32_t *>(&foundRef),
+        reinterpret_cast<const char **>(static_cast<void *>(&rootRef)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(nodeName)));
+
+    uint32_t *resultRef = nullptr;
+    sub_621930(reinterpret_cast<uint32_t *>(&resultRef), foundRef);
+    sub_5EDFE0(&foundRef);
+    sub_5EDFE0(&rootRef);
+    return resultRef;
+}
+
+void *HkRouterAlloc(int32_t sizeBytes)
+{
+    const uintptr_t routerSlot = reinterpret_cast<uintptr_t>(
+        _emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
+    uint32_t *const heap = *reinterpret_cast<uint32_t **>(*reinterpret_cast<uint32_t *>(routerSlot) + 44);
+    return G4_VCALL<void *>(heap, 8, sizeBytes);
+}
+
+// Resolves a relative physics file path through the engine VFS (vslot +56, sret)
+// into a standard GNU COW string slot.
+void ResolveVfsPathToStdString(const char *relPath, G4CowStringSlot *outStdStr)
+{
+    auto *const app = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(dword_20DDDC0));
+    auto *const engineCtx = *reinterpret_cast<uint8_t **>(app + 832);
+    void *const vfs = *reinterpret_cast<void **>(engineCtx + 32);
+
+    if (relPath == nullptr)
+        sub_18FFFD0("basic_string::_S_construct null not valid");
+
+    const size_t len = std::strlen(relPath);
+    char *glitchStrData = reinterpret_cast<char *>(&unk_20D3E78);
+
+    if (len != 0)
+    {
+        if (len > 0x3FFFFFFCu)
+            sub_1900180(const_cast<char *>("basic_string::_S_create"));
+
+        size_t allocCap = len;
+        const size_t totalNeeded = len + 29u;
+        if (totalNeeded > 0x1000u)
+        {
+            allocCap = len + 4096u - (totalNeeded & 0xFFFu);
+            if (allocCap > 0x3FFFFFFCu)
+                allocCap = 0x3FFFFFFCu;
+        }
+
+        auto *const rep = reinterpret_cast<uint32_t *>(
+            static_cast<uintptr_t>(sub_4EBDC0(allocCap + 13u)));
+        rep[1] = static_cast<uint32_t>(allocCap);
+        rep[2] = 0u;
+        glitchStrData = reinterpret_cast<char *>(rep + 3);
+
+        if (len == 1u && totalNeeded <= 0x1000u)
+            glitchStrData[0] = relPath[0];
+        else
+            std::memcpy(glitchStrData, relPath, len);
+
+        if (static_cast<void *>(rep) != static_cast<void *>(&unk_20D3E6C))
+        {
+            rep[2] = 0u;
+            rep[0] = static_cast<uint32_t>(len);
+            glitchStrData[len] = '\0';
+        }
+    }
+
+    char *inPath = glitchStrData;
+    const G4StdStringSret resolved = G4_VCALL<G4StdStringSret>(vfs, 56, &inPath);
+
+    G4CowStringSlot tmpStd{};
+    uint8_t allocDummy = 0;
+    g4_std::string::construct_from_cstr(&tmpStd, resolved.m_data, &allocDummy);
+    g4_std::string::assign_str(outStdStr, &tmpStd);
+    g4_std::string::Destroy(&tmpStd);
+
+    auto releaseGlitchCowString = [](char *strData) {
+        char *const repBase = strData - 12;
+        if (static_cast<void *>(repBase) != static_cast<void *>(&unk_20D3E6C) &&
+            __sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(strData) - 1, -1) <= 0)
+        {
+            gll_operator_delete_arr(static_cast<int>(reinterpret_cast<uintptr_t>(repBase)));
+        }
+    };
+
+    releaseGlitchCowString(resolved.m_data);
+    releaseGlitchCowString(inPath);
+}
+
+void PullArrowTowardAxis(Arrow *arrow, const G4Vec3f &axisDir, const G4Vec3f &targetPoint, float amount, bool isRelative)
+{
+    const G4Vec3f curPos = arrow->m_currentPos;
+    const G4Vec3f delta{
+        curPos.x - targetPoint.x,
+        curPos.y - targetPoint.y,
+        curPos.z - targetPoint.z
+    };
+
+    // Double cross product: axisDir x (axisDir x delta) points from curPos toward the target axis.
+    const G4Vec3f cross1{
+        delta.z * axisDir.y - delta.y * axisDir.z,
+        delta.x * axisDir.z - delta.z * axisDir.x,
+        delta.y * axisDir.x - delta.x * axisDir.y
+    };
+    G4Vec3f perp{
+        axisDir.y * cross1.z - axisDir.z * cross1.y,
+        cross1.x * axisDir.z - axisDir.x * cross1.z,
+        cross1.y * axisDir.x - cross1.x * axisDir.y
+    };
+
+    if (!isRelative)
+        perp = NormalizeFast(perp);
+
+    arrow->m_currentPos.x = perp.x * amount + curPos.x;
+    arrow->m_currentPos.y = perp.y * amount + curPos.y;
+    arrow->m_currentPos.z = perp.z * amount + curPos.z;
+}
+
+void EnforceArrowMinPenetration(Arrow *arrow, const G4Vec3f &axisDir, const G4Vec3f &centerPoint, float minPenetration)
+{
+    const G4Vec3f curPos = arrow->m_currentPos;
+    const float proj =
+        (centerPoint.y - curPos.y) * axisDir.y +
+        (centerPoint.x - curPos.x) * axisDir.x +
+        (centerPoint.z - curPos.z) * axisDir.z;
+    if (minPenetration > -proj)
+    {
+        const float shift = proj + minPenetration;
+        arrow->m_currentPos.x = axisDir.x * shift + curPos.x;
+        arrow->m_currentPos.y = axisDir.y * shift + curPos.y;
+        arrow->m_currentPos.z = axisDir.z * shift + curPos.z;
+    }
+}
+
+int UpdateArrowSceneNodeTransform(Arrow *arrow)
+{
+    const G4Vec3f pivotOffset = ReadVec3FromWords(&arrow->m_field1CC[6]);
+
+    G4Mat4f negPivotMat{};
+    negPivotMat.m[0] = 1.0f;
+    negPivotMat.m[5] = 1.0f;
+    negPivotMat.m[10] = 1.0f;
+    negPivotMat.m[15] = 1.0f;
+    negPivotMat.m[12] = -pivotOffset.x;
+    negPivotMat.m[13] = -pivotOffset.y;
+    negPivotMat.m[14] = -pivotOffset.z;
+
+    const float qx = arrow->m_quat20C.x;
+    const float qy = arrow->m_quat20C.y;
+    const float qz = arrow->m_quat20C.z;
+    const float qw = arrow->m_quat20C.w;
+
+    const float xx2 = (qx * qx) + (qx * qx);
+    const float negYy2 = -((qy * qy) + (qy * qy));
+    const float zz2 = (qz * qz) + (qz * qz);
+    const float xy2 = (qy * qx) + (qy * qx);
+    const float xz2 = (qx * qz) + (qx * qz);
+    const float yz2 = (qy * qz) + (qy * qz);
+    const float wx2 = (qx * qw) + (qx * qw);
+    const float wy2 = (qw * qy) + (qw * qy);
+    const float wz2 = (qz * qw) + (qz * qw);
+
+    G4Mat4f rotMat{};
+    rotMat.m[0] = (negYy2 - zz2) + 1.0f;
+    rotMat.m[1] = wz2 + xy2;
+    rotMat.m[2] = xz2 - wy2;
+    rotMat.m[4] = xy2 - wz2;
+    rotMat.m[5] = 1.0f - (zz2 + xx2);
+    rotMat.m[6] = wx2 + yz2;
+    rotMat.m[8] = xz2 + wy2;
+    rotMat.m[9] = yz2 - wx2;
+    rotMat.m[10] = (negYy2 - xx2) + 1.0f;
+    rotMat.m[15] = 1.0f;
+
+    G4Mat4f rotPivotMat{};
+    sub_5F87C0(rotPivotMat.m, rotMat.m, negPivotMat.m);
+    arrow->m_mat21C = rotPivotMat;
+
+    G4Mat4f posMat{};
+    posMat.m[0] = 1.0f;
+    posMat.m[5] = 1.0f;
+    posMat.m[10] = 1.0f;
+    posMat.m[15] = 1.0f;
+    posMat.m[12] = arrow->m_currentPos.x;
+    posMat.m[13] = arrow->m_currentPos.y;
+    posMat.m[14] = arrow->m_currentPos.z;
+
+    G4Mat4f worldMat{};
+    sub_5F87C0(worldMat.m, posMat.m, arrow->m_mat21C.m);
+    arrow->m_mat21C = worldMat;
+
+    auto *sceneNode = static_cast<glitch::scene::ISceneNode::Self *>(arrow->GetGlitchSceneNode());
+    glitch::scene::ISceneNode::setAbsoluteTransformation(
+        sceneNode,
+        reinterpret_cast<const glitch::core::CMatrix4<float> *>(&arrow->m_mat21C));
+    sceneNode = static_cast<glitch::scene::ISceneNode::Self *>(arrow->GetGlitchSceneNode());
+    return static_cast<int>(reinterpret_cast<uintptr_t>(
+        glitch::scene::ISceneNode::updateAbsolutePosition(sceneNode, true)));
+}
+
+int AttachArrowToSceneNode(Arrow *arrow, void *parentNode)
+{
+    UpdateArrowSceneNodeTransform(arrow);
+
+    void *arrowNode = arrow->GetGlitchSceneNode();
+    auto *const absMatPtr = G4_VCALL<uint32_t *>(arrowNode, 72);
+    G4Mat4f savedWorldMat{};
+    sub_622320(reinterpret_cast<uint32_t *>(savedWorldMat.m), absMatPtr);
+
+    AddSceneNodeChild(parentNode, arrow->GetGlitchSceneNode());
+
+    auto *sceneNode = static_cast<glitch::scene::ISceneNode::Self *>(arrow->GetGlitchSceneNode());
+    glitch::scene::ISceneNode::setAbsoluteTransformation(
+        sceneNode,
+        reinterpret_cast<const glitch::core::CMatrix4<float> *>(&savedWorldMat));
+    sceneNode = static_cast<glitch::scene::ISceneNode::Self *>(arrow->GetGlitchSceneNode());
+    const int result = static_cast<int>(reinterpret_cast<uintptr_t>(
+        glitch::scene::ISceneNode::updateAbsolutePosition(sceneNode, true)));
+    SetArrowNeedsTransformUpdate(arrow, false);
+    return result;
+}
+
+bool IsVehicleExcludedFromArrowImpulse(const uint32_t *vehicleWords)
+{
+    if (vehicleWords == nullptr)
+        return false;
+    const uint32_t *const nameChars = reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(vehicleWords[102]));
+    if (nameChars[-3] == 0)
+        return false;
+    void *const vehicleTemplate = reinterpret_cast<void *>(static_cast<uintptr_t>(vehicleWords[101]));
+    if (vehicleTemplate == nullptr)
+        return false;
+    const int32_t vehicleClass = G4_VCALL<int32_t>(vehicleTemplate, 28);
+    return vehicleClass == 11 || vehicleClass == 8 || vehicleClass == 12 ||
+           vehicleClass == 9 || vehicleClass == 10;
+}
+
+// 1D slab clip used by StickArrowToCharacter to test the arrow shaft segment against a bone AABB.
+bool ClipAxisSlab(float segStart, float segEnd, float boxMin, float boxMax, float &tMin, float &tMax)
+{
+    const float delta = segEnd - segStart;
+    float axisMin = 0.0f;
+    float axisMax = 1.0f;
+
+    if (segEnd <= segStart)
+    {
+        if (segEnd > boxMax || boxMin > segStart)
+            return false;
+        if (segStart > boxMax)
+            axisMin = (boxMax - segStart) / delta;
+        if (boxMin > segEnd)
+            axisMax = (boxMin - segStart) / delta;
+    }
+    else
+    {
+        if (segStart > boxMax || boxMin > segEnd)
+            return false;
+        if (boxMin > segStart)
+            axisMin = (boxMin - segStart) / delta;
+        if (segEnd > boxMax)
+            axisMax = (boxMax - segStart) / delta;
+    }
+
+    tMin = std::fmax(tMin, axisMin);
+    tMax = std::fmin(tMax, axisMax);
+    return tMin <= tMax;
+}
+
+bool IsSkippableArrowBone(int32_t boneIdx)
+{
+    switch (boneIdx)
+    {
+        case 6:
+        case 8:
+        case 10:
+        case 11:
+        case 13:
+        case 14:
+            return true;
+        default:
+            return false;
+    }
+}
+
+uint32_t *HandleArrowVehicleImpact(Arrow *arrow, const float *raycastResult, uint32_t *vehicleWords)
+{
+    const G4Vec3f down = GetArrowDownVector(arrow);
+    const G4Vec3f hitPos{ raycastResult[16], raycastResult[17], raycastResult[18] };
+
+    if (!IsVehicleExcludedFromArrowImpulse(vehicleWords))
+    {
+        auto *const vehicleBody = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(vehicleWords[195]));
+        const float impulseMag = ReadFloatBits(arrow->m_field2DC[0]);
+        G4Vec3f impulse{ down.x * impulseMag, down.y * impulseMag, down.z * impulseMag };
+
+        const ptrdiff_t vbaseOffset = *reinterpret_cast<const int32_t *>(
+            static_cast<uintptr_t>(*vehicleBody - 12));
+        auto *const physBodyBase = reinterpret_cast<uint8_t *>(vehicleBody) + vbaseOffset;
+        G4_VCALL<void>(physBodyBase, 84, &impulse, &raycastResult[16]);
+    }
+
+    const auto *const vfxTable = reinterpret_cast<const ArrowImpactVfxRow *>(
+        static_cast<uintptr_t>(dword_20D9E90));
+    const int32_t vehicleVfxId = vfxTable[arrow->m_field2D4].vehicleVfx;
+    if (HasVfxEffect(vehicleVfxId))
+    {
+        const float offset = arrow->m_hitVehicleOffset;
+        const G4Vec3f vfxPos{
+            hitPos.x - down.x * offset,
+            hitPos.y - down.y * offset,
+            hitPos.z - down.z * offset
+        };
+        SpawnOneShotWorldVfx(vehicleVfxId, vfxPos);
+    }
+
+    ArrowStateLayout *const state = GetArrowState(arrow);
+    if (state->isStuck != 0)
+    {
+        const float pen = arrow->m_arrowVehiclePenetrating;
+        arrow->m_currentPos = G4Vec3f{
+            down.x * pen + hitPos.x,
+            down.y * pen + hitPos.y,
+            down.z * pen + hitPos.z
+        };
+
+        void *const vehicleNode = G4_VCALL<void *>(vehicleWords, 168);
+        const G4AABBox3Df *const bbox = G4_VCALL<const G4AABBox3Df *>(vehicleNode, 64);
+        const G4Vec3f bboxCenter{
+            (bbox->maxEdge.x + bbox->minEdge.x) * 0.5f,
+            (bbox->maxEdge.y + bbox->minEdge.y) * 0.5f,
+            (bbox->maxEdge.z + bbox->minEdge.z) * 0.5f
+        };
+
+        PullArrowTowardAxis(arrow, down, bboxCenter, arrow->m_vehicleAbsoluteCorrection, false);
+
+        uint32_t *attachNodeRef = nullptr;
+        sub_621930(reinterpret_cast<uint32_t *>(&attachNodeRef), static_cast<uint32_t *>(G4_VCALL<void *>(vehicleWords, 168)));
+        sub_647010(
+            static_cast<int>(reinterpret_cast<uintptr_t>(arrow)),
+            reinterpret_cast<int *>(&attachNodeRef));
+        return sub_5EDFE0(&attachNodeRef);
+    }
+    return reinterpret_cast<uint32_t *>(state);
+}
+
+// Shared implementation for Arrow::StickToTarget (0x6476c0) and its regparm clone (0x648b10).
+uint32_t *StickArrowToCharacter(Arrow *arrow, const float *raycastResult, LevelObject *hitCharacter)
+{
+    GetArrowState(arrow)->isStuck = 1;
+    const G4Vec3f down = GetArrowDownVector(arrow);
+    const G4Vec3f hitPos{ raycastResult[16], raycastResult[17], raycastResult[18] };
+
+    const int32_t vfxIdx = static_cast<int32_t>(arrow->m_field2D4);
+    if (vfxIdx >= 0 && static_cast<uint32_t>(vfxIdx) < dword_20D9EA0)
+    {
+        const auto *const vfxTable = reinterpret_cast<const ArrowImpactVfxRow *>(
+            static_cast<uintptr_t>(dword_20D9E90));
+        const int32_t charVfxId = vfxTable[vfxIdx].characterVfx;
+        if (HasVfxEffect(charVfxId))
+            SpawnOneShotWorldVfx(charVfxId, hitPos);
+    }
+
+    TriggerCharacterReaction(hitCharacter, 23, false, -1.0f);
+
+    const float capsulePen = arrow->m_arrowCapsulePenetrating;
+    arrow->m_currentPos = G4Vec3f{
+        down.x * capsulePen + hitPos.x,
+        down.y * capsulePen + hitPos.y,
+        down.z * capsulePen + hitPos.z
+    };
+
+    uint32_t *curBoneNode = nullptr;
+    int32_t bestIntersectBone = -1;
+    int32_t closestBone = 0;
+    float bestIntersectDist = 1000000.0f;
+    float minPointDist = 1000000.0f;
+
+    for (int32_t boneIdx = 1; boneIdx != 16; ++boneIdx)
+    {
+        if (IsSkippableArrowBone(boneIdx))
+            continue;
+
+        void *const foundNode = FindChildSceneNodeByName(
+            hitCharacter->GetGlitchSceneNode(),
+            GetArrowBoneSceneNodeName(boneIdx));
+        uint32_t *prevNode = curBoneNode;
+        curBoneNode = static_cast<uint32_t *>(foundNode);
+        sub_5EDFE0(&prevNode);
+
+        if (curBoneNode == nullptr)
+            continue;
+
+        G4Mat4f boneMat{};
+        sub_622320(reinterpret_cast<uint32_t *>(boneMat.m), G4_VCALL<uint32_t *>(curBoneNode, 72));
+
+        const float comCoeff = arrow->m_centerOfMassPosCoeff;
+        const float arrowLen = ReadFloatBits(arrow->m_field1CC[9]);
+        const float oneMinusCom = 1.0f - comCoeff;
+
+        const G4Vec3f relPos{
+            arrow->m_currentPos.x - boneMat.m[12],
+            arrow->m_currentPos.y - boneMat.m[13],
+            arrow->m_currentPos.z - boneMat.m[14]
+        };
+        const G4AABBox3Df &box = arrow->m_boundingBoxes[boneIdx];
+
+        const float clampedX = ClampFloat(relPos.x, box.minEdge.x, box.maxEdge.x);
+        const float clampedY = ClampFloat(relPos.y, box.minEdge.y, box.maxEdge.y);
+        const float clampedZ = ClampFloat(relPos.z, box.minEdge.z, box.maxEdge.z);
+        const float dx = clampedX - relPos.x;
+        const float dy = clampedY - relPos.y;
+        const float dz = clampedZ - relPos.z;
+        const float pointDist = std::sqrt(dy * dy + dz * dz + dx * dx);
+        if (minPointDist > pointDist)
+        {
+            minPointDist = pointDist;
+            closestBone = boneIdx;
+        }
+
+        const float axisLenX = (down.y * boneMat.m[1] + down.x * boneMat.m[0] + down.z * boneMat.m[2]) * arrowLen;
+        const float axisLenY = (down.y * boneMat.m[5] + down.x * boneMat.m[4] + down.z * boneMat.m[6]) * arrowLen;
+        const float axisLenZ = (down.y * boneMat.m[9] + down.x * boneMat.m[8] + down.z * boneMat.m[10]) * arrowLen;
+
+        float tMin = 0.0f;
+        float tMax = 1.0f;
+        if (!ClipAxisSlab(relPos.x - comCoeff * axisLenX, relPos.x + oneMinusCom * axisLenX, box.minEdge.x, box.maxEdge.x, tMin, tMax))
+            continue;
+        if (!ClipAxisSlab(relPos.y - comCoeff * axisLenY, relPos.y + oneMinusCom * axisLenY, box.minEdge.y, box.maxEdge.y, tMin, tMax))
+            continue;
+        if (!ClipAxisSlab(relPos.z - comCoeff * axisLenZ, relPos.z + oneMinusCom * axisLenZ, box.minEdge.z, box.maxEdge.z, tMin, tMax))
+            continue;
+
+        const float cx = (box.minEdge.x + box.maxEdge.x) * 0.5f - relPos.x;
+        const float cy = (box.minEdge.y + box.maxEdge.y) * 0.5f - relPos.y;
+        const float cz = (box.minEdge.z + box.maxEdge.z) * 0.5f - relPos.z;
+        const float centerDist = std::sqrt(cy * cy + cx * cx + cz * cz);
+        if (bestIntersectDist > centerDist)
+        {
+            bestIntersectDist = centerDist;
+            bestIntersectBone = boneIdx;
+        }
+    }
+
+    const int32_t selectedBone = (bestIntersectBone != -1) ? bestIntersectBone : closestBone;
+    {
+        void *const selectedNode = FindChildSceneNodeByName(
+            hitCharacter->GetGlitchSceneNode(),
+            GetArrowBoneSceneNodeName(selectedBone));
+        uint32_t *prevNode = curBoneNode;
+        curBoneNode = static_cast<uint32_t *>(selectedNode);
+        sub_5EDFE0(&prevNode);
+    }
+
+    const G4AABBox3Df &selectedBox = arrow->m_boundingBoxes[selectedBone];
+    const float localCx = (selectedBox.maxEdge.x + selectedBox.minEdge.x) * 0.5f;
+    const float localCy = (selectedBox.maxEdge.y + selectedBox.minEdge.y) * 0.5f;
+    const float localCz = (selectedBox.maxEdge.z + selectedBox.minEdge.z) * 0.5f;
+
+    const float *const boneWorldMat = G4_VCALL<const float *>(curBoneNode, 72);
+    const G4Vec3f boneCenterWorld{
+        boneWorldMat[0] * localCx + boneWorldMat[4] * localCy + boneWorldMat[12] + boneWorldMat[8] * localCz,
+        boneWorldMat[1] * localCx + boneWorldMat[5] * localCy + boneWorldMat[13] + boneWorldMat[9] * localCz,
+        boneWorldMat[2] * localCx + boneWorldMat[6] * localCy + boneWorldMat[14] + boneWorldMat[10] * localCz
+    };
+
+    // Neck (3), L_UpperArm (5), and R_UpperArm (7) snap fully onto the bone center axis.
+    const float relativeCorrection =
+        (selectedBone == 5 || selectedBone == 3 || selectedBone == 7) ? 1.0f : arrow->m_bodyRelativeCorrection;
+    PullArrowTowardAxis(arrow, down, boneCenterWorld, relativeCorrection, true);
+    EnforceArrowMinPenetration(arrow, down, boneCenterWorld, arrow->m_arrowMinBodyPenetrating);
+
+    uint32_t *attachNodeRef = curBoneNode;
+    if (curBoneNode != nullptr)
+    {
+        __sync_add_and_fetch(
+            reinterpret_cast<volatile int32_t *>(
+                reinterpret_cast<char *>(curBoneNode) +
+                *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(*curBoneNode - 16)) + 4),
+            1u);
+    }
+
+    AttachArrowToSceneNode(arrow, attachNodeRef);
+    sub_5EDFE0(&attachNodeRef);
+    return sub_5EDFE0(&curBoneNode);
+}
+
+void HandleArrowGroundImpact(Arrow *arrow, const G4Vec3f &hitPos)
+{
+    arrow->m_currentPos = hitPos;
+
+    const auto *const vfxTable = reinterpret_cast<const ArrowImpactVfxRow *>(
+        static_cast<uintptr_t>(dword_20D9E90));
+    const int32_t groundVfxId = vfxTable[arrow->m_field2D4].groundVfx;
+    if (HasVfxEffect(groundVfxId))
+    {
+        const G4Vec3f down = GetArrowDownVector(arrow);
+        const float offset = arrow->m_hitGroundOffset;
+        const G4Vec3f vfxPos{
+            hitPos.x - down.x * offset,
+            hitPos.y - down.y * offset,
+            hitPos.z - down.z * offset
+        };
+        SpawnOneShotWorldVfx(groundVfxId, vfxPos);
+    }
+}
+
+void InitCannonballPhysicsBody(Cannonball *self)
+{
+    PhysicsBodyCInfo bodyInfo;
+    bodyInfo.m_userData = nullptr;
+
+    // Initialize m_waterCInfo defaults matching original x86 PhysicsBodyCInfo inline ctor.
+    auto *const waterWords = reinterpret_cast<uint32_t *>(bodyInfo.m_waterCInfo);
+    waterWords[0] = WriteFloatBits(1.0f);
+    waterWords[1] = WriteFloatBits(1000.0f);
+    waterWords[2] = WriteFloatBits(1000.0f);
+    waterWords[3] = WriteFloatBits(1.0f);
+    waterWords[4] = 0u;
+    waterWords[5] = 0u;
+
+    bodyInfo.m_bodyFlag34 = false;
+    bodyInfo.m_collisionEnabled = true;
+    bodyInfo.m_collisionFilterInfo = 0u;
+    bodyInfo.m_absorptionFactor = 1.0f;
+    bodyInfo.m_restitutionFactor = 0.0f;
+    bodyInfo.m_initialPosition = G4Vec3f{ kUnsetPhysicsPosSentinel, kUnsetPhysicsPosSentinel, kUnsetPhysicsPosSentinel };
+    bodyInfo.m_initialRotation = G4Quatf{ 0.0f, 0.0f, 0.0f, 1.0f };
+    bodyInfo.m_mass = -1.0f;
+    bodyInfo.m_restitution = -1.0f;
+    bodyInfo.m_friction = -1.0f;
+    bodyInfo.m_pad6C[0] = 0u;
+    bodyInfo.m_pad6C[1] = 0u;
+    bodyInfo.m_pad6C[2] = 0u;
+    bodyInfo.m_pad6C[3] = WriteFloatBits(1.0f);
+    bodyInfo.m_pad6C[4] = WriteFloatBits(1.0f);
+    bodyInfo.m_pad6C[5] = WriteFloatBits(1.0f);
+    bodyInfo.m_pad6C[6] = WriteFloatBits(1.0f);
+    bodyInfo.m_defaultPosition = G4Vec3f{ kUnsetPhysicsPosSentinel, kUnsetPhysicsPosSentinel, kUnsetPhysicsPosSentinel };
+
+    ResolveVfsPathToStdString(self->m_physicsFile.data, &bodyInfo.m_name0C);
+
+    bodyInfo.m_userData = self;
+    bodyInfo.m_collisionFilterInfo = 12u;
+    bodyInfo.m_absorptionFactor = 0.5f;
+    bodyInfo.m_restitution = self->m_restitution;
+    bodyInfo.m_restitutionFactor = self->m_restitution;
+    bodyInfo.m_friction = self->m_friction;
+
+    if (self->GetGlitchSceneNode() != nullptr)
+    {
+        const G4AABBox3Df *const localBox = G4_VCALL<const G4AABBox3Df *>(self->GetGlitchSceneNode(), 60);
+        PhysicsBox shapeBox;
+        shapeBox.m_flags04 = 0u;
+        shapeBox.m_aabb.minEdge = G4Vec3f{
+            localBox->minEdge.x * kCannonballShapeScale,
+            localBox->minEdge.y * kCannonballShapeScale,
+            localBox->minEdge.z * kCannonballShapeScale
+        };
+        shapeBox.m_aabb.maxEdge = G4Vec3f{
+            localBox->maxEdge.x * kCannonballShapeScale,
+            localBox->maxEdge.y * kCannonballShapeScale,
+            localBox->maxEdge.z * kCannonballShapeScale
+        };
+        std::memset(shapeBox.m_data20, 0, sizeof(shapeBox.m_data20));
+        shapeBox.m_entries30 = G4VectorRaw{ nullptr, nullptr, nullptr };
+        std::memset(shapeBox.m_data3C, 0, sizeof(shapeBox.m_data3C));
+
+        auto *const boxStorage = reinterpret_cast<PhysicsBox *>(
+            static_cast<uintptr_t>(static_cast<uint32_t>(opNew(sizeof(PhysicsBox)))));
+        sub_5F78B0(
+            reinterpret_cast<uint32_t *>(boxStorage),
+            static_cast<int>(reinterpret_cast<uintptr_t>(&shapeBox)));
+        bodyInfo.m_boxes.m_start = boxStorage;
+        bodyInfo.m_boxes.m_finish = boxStorage + 1;
+        bodyInfo.m_boxes.m_endOfStorage = boxStorage + 1;
+    }
+
+    void *const physicsWorld = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_6645E0()));
+    void *const bodyMem = HkRouterAlloc(static_cast<int32_t>(sizeof(PhysicsHavokBody)));
+    auto *const havokBody = new (bodyMem) PhysicsHavokBody(physicsWorld);
+    havokBody->Create(bodyInfo);
+    self->m_physicsBody = havokBody;
+
+    auto *const hkpBody = static_cast<hkpRigidBody::Self *>(havokBody->getRigidbody());
+    reinterpret_cast<uint8_t *>(hkpBody)[42] = kHavokQualityBullet;
+    hkpRigidBody::setRestitution(hkpBody, self->m_restitution);
+    havokBody->Activate(false);
+}
+
+int RegisterCannonballProperties(Cannonball *self)
+{
+    sub_C12D00(self);
+
+    auto registerStringProp = [self](const char *name, size_t fieldOffset) {
+        G4CowStringSlot emptyStr = { reinterpret_cast<char *>(&dword_213B814) };
+        G4CowStringSlot defaultCopy{};
+        g4_std::string::construct_copy(&defaultCopy, &emptyStr);
+        auto *prop = reinterpret_cast<uint32_t *>(
+            static_cast<uintptr_t>(static_cast<uint32_t>(opNew(0x14u))));
+        G4CowStringSlot valueCopy{};
+        g4_std::string::construct_copy(&valueCopy, &defaultCopy);
+        const char *symbolName = self->m_alwaysNeedSymbols ? name : "NonEmptyString";
+        uint8_t allocDummy = 0;
+        prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
+        g4_std::string::construct_from_cstr(&prop[2], const_cast<char *>(symbolName), &allocDummy);
+        prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A488));
+        prop[1] = static_cast<uint32_t>(fieldOffset);
+        g4_std::string::construct_copy(&prop[3], &valueCopy);
+        g4_std::string::Destroy(&valueCopy);
+        prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A4C8));
+        g4_std::string::construct_copy(&prop[4], &defaultCopy);
+        sub_A7A910(self, name, prop);
+        g4_std::string::Destroy(&defaultCopy);
+        g4_std::string::Destroy(&emptyStr);
+    };
+
+    auto registerFloatProp = [self](const char *name, size_t fieldOffset, float defaultVal) {
+        auto *prop = reinterpret_cast<uint32_t *>(
+            static_cast<uintptr_t>(static_cast<uint32_t>(opNew(0x10u))));
+        const char *symbolName = self->m_alwaysNeedSymbols ? name : "NonEmptyString";
+        uint8_t allocDummy = 0;
+        prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
+        g4_std::string::construct_from_cstr(&prop[2], const_cast<char *>(symbolName), &allocDummy);
+        prop[1] = static_cast<uint32_t>(fieldOffset);
+        std::memcpy(&prop[3], &defaultVal, sizeof(float));
+        prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A308));
+        sub_A7A910(self, name, prop);
+    };
+
+    auto registerScalarProp = [self](const char *name, size_t fieldOffset, uint32_t defaultVal, const void *vtablePtr) {
+        auto *prop = reinterpret_cast<uint32_t *>(
+            static_cast<uintptr_t>(static_cast<uint32_t>(opNew(0x10u))));
+        const char *symbolName = self->m_alwaysNeedSymbols ? name : "NonEmptyString";
+        uint8_t allocDummy = 0;
+        prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
+        g4_std::string::construct_from_cstr(&prop[2], const_cast<char *>(symbolName), &allocDummy);
+        prop[1] = static_cast<uint32_t>(fieldOffset);
+        prop[3] = defaultVal;
+        prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vtablePtr));
+        sub_A7A910(self, name, prop);
+    };
+
+    registerStringProp("physicsFile", offsetof(Cannonball, m_physicsFile));
+    registerFloatProp("restitution", offsetof(Cannonball, m_restitution), 0.5f);
+    registerFloatProp("friction", offsetof(Cannonball, m_friction), 0.5f);
+    registerFloatProp("collision_energy_soft", offsetof(Cannonball, m_collisionEnergySoft), 0.0f);
+    registerFloatProp("collision_energy_hard", offsetof(Cannonball, m_collisionEnergyHard), 0.0f);
+    registerScalarProp("soundSet", offsetof(Cannonball, m_soundSet), 0u, &off_204A188);
+    registerFloatProp("mass", offsetof(Cannonball, m_mass), 0.0f);
+    registerFloatProp("npc_mass", offsetof(Cannonball, m_npcMass), 0.0f);
+    registerFloatProp("elasticity", offsetof(Cannonball, m_elasticity), 0.0f);
+    registerFloatProp("energyAbsorbtion", offsetof(Cannonball, m_energyAbsorbtion), 0.0f);
+    registerFloatProp("vfxMinEnergy", offsetof(Cannonball, m_vfxMinEnergy), 0.0f);
+    registerStringProp("collisionSoftSound", offsetof(Cannonball, m_collisionSoftSound));
+    registerStringProp("collisionHardsound", offsetof(Cannonball, m_collisionHardSound));
+    registerFloatProp("maxAfterHitVelocity", offsetof(Cannonball, m_maxAfterHitVelocity), 2000.0f);
+    registerFloatProp("speedReductionStep", offsetof(Cannonball, m_speedReductionStep), 2.0f);
+    registerFloatProp("afterHitVelocitySameness", offsetof(Cannonball, m_afterHitVelocitySameness), 0.5f);
+    registerScalarProp("timer", offsetof(Cannonball, m_timer), 0u, &off_204A3C8);
+    registerFloatProp("force", offsetof(Cannonball, m_force), 0.0f);
+    registerFloatProp("physicsInnerRadius", offsetof(Cannonball, m_physicsInnerRadius), 0.0f);
+    registerFloatProp("physicsOuterRadius", offsetof(Cannonball, m_physicsOuterRadius), 0.0f);
+    registerScalarProp("projectileOID", offsetof(Cannonball, m_projectileOID), 0u, &off_204A188);
+    registerFloatProp("damage", offsetof(Cannonball, m_damage), 0.0f);
+    registerFloatProp("AOEInnerRadius", offsetof(Cannonball, m_aoeInnerRadius), 0.0f);
+    registerFloatProp("AOEOuterRadius", offsetof(Cannonball, m_aoeOuterRadius), 0.0f);
+
+    auto *useAbilityProp = reinterpret_cast<uint32_t *>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(opNew(0x10u))));
+    const char *useAbilitySymbol = self->m_alwaysNeedSymbols ? "useAbility" : "NonEmptyString";
+    uint8_t allocDummy = 0;
+    useAbilityProp[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
+    g4_std::string::construct_from_cstr(&useAbilityProp[2], const_cast<char *>(useAbilitySymbol), &allocDummy);
+    useAbilityProp[1] = static_cast<uint32_t>(offsetof(Cannonball, m_useAbility));
+    *reinterpret_cast<uint8_t *>(&useAbilityProp[3]) = 0;
+    useAbilityProp[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A448));
+    return sub_A7A910(self, "useAbility", useAbilityProp);
+}
+
+int LoadLevelObjectFromTemplate(int objPtr, glf::Self **templateIdPtr)
+{
+    TemplateLoadRecord rec{};
+    sub_AB7AC0(&rec, *templateIdPtr);
+    sub_C16270(objPtr, static_cast<int>(reinterpret_cast<uintptr_t>(&rec)));
+    sub_A6AA10(objPtr);
+    sub_A7BB00(objPtr);
+    sub_A7C410(objPtr, rec.templateData);
+    g4_std::string::Destroy(&rec.templateName);
+    return 0;
+}
+
+} // namespace
+
+// ============================================================================
 // Arrow
 // ============================================================================
 
@@ -364,10 +1314,53 @@ Arrow::Arrow(const char *className)
     }
 }
 
-// Binary VA: 0x6235d0 (non-circular forwarder to TU04)
+// Binary VA: 0x6235d0
 void Arrow::DeclareProperties()
 {
-    sub_6235D0(this);
+    sub_C12D00(this);
+
+    auto registerFloatProp = [this](const char *name, size_t fieldOffset, float defaultVal) {
+        auto *prop = reinterpret_cast<uint32_t *>(
+            static_cast<uintptr_t>(static_cast<uint32_t>(opNew(0x10u))));
+        const char *symbolName = m_alwaysNeedSymbols ? name : "NonEmptyString";
+        uint8_t allocDummy = 0;
+        prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
+        g4_std::string::construct_from_cstr(&prop[2], const_cast<char *>(symbolName), &allocDummy);
+        prop[1] = static_cast<uint32_t>(fieldOffset);
+        std::memcpy(&prop[3], &defaultVal, sizeof(float));
+        prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A308));
+        sub_A7A910(this, name, prop);
+    };
+
+    registerFloatProp("CenterOfMassPositionCoefficient", offsetof(Arrow, m_centerOfMassPosCoeff), 0.16f);
+    registerFloatProp("HitGroundOffset", offsetof(Arrow, m_hitGroundOffset), 10.0f);
+    registerFloatProp("HitVehicleOffset", offsetof(Arrow, m_hitVehicleOffset), 10.0f);
+    registerFloatProp("ArrowVehiclePenetrating", offsetof(Arrow, m_arrowVehiclePenetrating), 20.0f);
+    registerFloatProp("BodyRelativeCorrection", offsetof(Arrow, m_bodyRelativeCorrection), 0.7f);
+    registerFloatProp("VehicleAbsoluteCorrection", offsetof(Arrow, m_vehicleAbsoluteCorrection), 10.0f);
+    registerFloatProp("ArrowCapsulePenetrating", offsetof(Arrow, m_arrowCapsulePenetrating), 35.0f);
+    registerFloatProp("ArrowMinBodyPenetrating", offsetof(Arrow, m_arrowMinBodyPenetrating), 5.0f);
+
+    G4CowStringSlot emptyStr = { reinterpret_cast<char *>(&dword_213B814) };
+    G4CowStringSlot defaultCopy{};
+    g4_std::string::construct_copy(&defaultCopy, &emptyStr);
+    auto *pathProp = reinterpret_cast<uint32_t *>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(opNew(0x14u))));
+    G4CowStringSlot valueCopy{};
+    g4_std::string::construct_copy(&valueCopy, &defaultCopy);
+    const char *pathSymbol = m_alwaysNeedSymbols ? "BoundingBoxesBdaePath" : "NonEmptyString";
+    uint8_t allocDummy = 0;
+    pathProp[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
+    g4_std::string::construct_from_cstr(&pathProp[2], const_cast<char *>(pathSymbol), &allocDummy);
+    pathProp[1] = static_cast<uint32_t>(offsetof(Arrow, m_boundingBoxesBdaePath));
+    pathProp[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A488));
+    g4_std::string::construct_copy(&pathProp[3], &valueCopy);
+    g4_std::string::Destroy(&valueCopy);
+    pathProp[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A4C8));
+    g4_std::string::construct_copy(&pathProp[4], &defaultCopy);
+    sub_A7A910(this, "BoundingBoxesBdaePath", pathProp);
+    g4_std::string::Destroy(&defaultCopy);
+    g4_std::string::Destroy(&emptyStr);
 }
 
 // Binary VA: 0x6531b0
@@ -409,7 +1402,7 @@ void Arrow::Update(int32_t dt)
                 if (m_state != nullptr)
                     opDelete(m_state);
                 m_state = nextState;
-                *reinterpret_cast<Arrow **>(reinterpret_cast<char *>(nextState) + 12) = this;
+                static_cast<ArrowStateLayout *>(nextState)->ownerArrow = this;
             }
         }
     }
@@ -435,14 +1428,11 @@ void Arrow::OnReturnToPool()
 // Binary VA: 0x61f290
 void Arrow::CopyFromTemplate(const Arrow *src)
 {
-    uint32_t *dstWords = reinterpret_cast<uint32_t *>(this);
-    const uint32_t *srcWords = reinterpret_cast<const uint32_t *>(src);
-
-    dstWords[16] = srcWords[16];
-    dstWords[17] = srcWords[17];
-    dstWords[42] = srcWords[42];
-    g4_std::string::assign_str(dstWords + 43, srcWords + 43);
-    dstWords[44] = srcWords[44];
+    m_objManager = src->m_objManager;
+    m_occlusionInertia = src->m_occlusionInertia;
+    m_type = src->m_type;
+    g4_std::string::assign_str(&m_id, const_cast<G4CowStringSlot *>(&src->m_id));
+    m_flags = src->m_flags;
 
     for (int i = 0; i < 10; ++i)
         m_field1CC[i] = src->m_field1CC[i];
@@ -523,10 +1513,10 @@ Cannonball::Cannonball(const char *className)
 {
 }
 
-// Binary VA: 0x623b20 (non-circular forwarder to TU04)
+// Binary VA: 0x623b20
 void Cannonball::DeclareProperties()
 {
-    sub_623B20(this);
+    RegisterCannonballProperties(this);
 }
 
 // Binary VA: 0x653220
@@ -554,16 +1544,173 @@ const void *Cannonball::GetRttiStatic()
     return &dword_20D5660;
 }
 
-// Binary VA: 0x643bb0 (g4r in recovered_vslots.c)
+// Function: Cannonball::Update  (binary VA: 0x643bb0)
 void Cannonball::Update(int32_t dt)
 {
-    g4r_643bb0(this, dt);
+    if (GetGlitchSceneNode() == nullptr)
+        return;
+
+    LevelObject::Update(dt);
+
+    const G4Mat4f bodyTransform = m_physicsBody->getTransform();
+    auto *const sceneNode = static_cast<glitch::scene::ISceneNode::Self *>(GetGlitchSceneNode());
+    glitch::scene::ISceneNode::setAbsoluteTransformation(
+        sceneNode,
+        reinterpret_cast<const glitch::core::CMatrix4<float> *>(&bodyTransform));
+
+    PhysicsCollision *const collision = m_physicsBody->GetCollision();
+    if (collision == nullptr)
+        return;
+
+    const auto *const contactList = *reinterpret_cast<const uint8_t *const *>(
+        reinterpret_cast<const uint8_t *>(collision) + 16);
+    const auto *const *contactIt = *reinterpret_cast<const uint8_t *const *const *>(contactList + 48);
+
+    for (; contactIt != *reinterpret_cast<const uint8_t *const *const *>(contactList + 52); ++contactIt)
+    {
+        const uint8_t *const contact = *contactIt;
+
+        // Damp linear and angular velocity whenever post-collision speed exceeds m_maxAfterHitVelocity.
+        const G4Vec3f linVel = m_physicsBody->getLinearVelocity();
+        const float speedPlusEps =
+            std::sqrt(linVel.y * linVel.y + linVel.x * linVel.x + linVel.z * linVel.z) + kCannonballAfterHitSpeedEps;
+        if (speedPlusEps > m_maxAfterHitVelocity)
+        {
+            const float linScale =
+                (m_maxAfterHitVelocity * m_afterHitVelocitySameness) / speedPlusEps +
+                (1.0f - m_afterHitVelocitySameness) / m_speedReductionStep;
+            const G4Vec3f dampedLinVel{ linVel.x * linScale, linVel.y * linScale, linVel.z * linScale };
+            m_physicsBody->setLinearVelocity(dampedLinVel);
+
+            const G4Vec3f angVel = m_physicsBody->getAngularVelocity();
+            const float invStep = 1.0f / m_speedReductionStep;
+            const G4Vec3f dampedAngVel{ angVel.x * invStep, angVel.y * invStep, angVel.z * invStep };
+            m_physicsBody->setAngularVelocity(dampedAngVel);
+        }
+
+        PhysicsBody *const otherBody = *reinterpret_cast<PhysicsBody *const *>(contact + 60);
+        if (otherBody == nullptr)
+            continue;
+
+        if ((otherBody->GetType() & 4u) != 0)
+        {
+            // Character collision: knock down, apply lethal damage, and resolve 1D elastic impulse.
+            const G4Vec3f curVel = m_physicsBody->getLinearVelocity();
+            const float curSpeed = std::sqrt(curVel.y * curVel.y + curVel.x * curVel.x + curVel.z * curVel.z);
+            if (curSpeed < kCannonballHitCharMinSpeed)
+                continue;
+
+            void *const rawUserObj = otherBody->getUserData();
+            void *const hitCharacter = RttiInheritsFrom(rawUserObj, &dword_20D75F0) ? rawUserObj : nullptr;
+
+            TriggerCharacterReaction(hitCharacter, 24, false, -1.0f);
+            TriggerCharacterReaction(hitCharacter, 57, false, -1.0f);
+
+            const int32_t lethalDamage = reinterpret_cast<const G4SecureInt32 *>(
+                reinterpret_cast<const uint8_t *>(hitCharacter) + 280)->GetRawValue();
+            G4_VCALL<void>(
+                hitCharacter,
+                140,
+                lethalDamage,
+                kCannonballDamageType,
+                kCannonballDamageFlags,
+                m_field1E0);
+            sub_995690(static_cast<uint32_t *>(hitCharacter));
+
+            const G4Vec3f velBefore = m_physicsBody->getLinearVelocity();
+            const G4Vec3f charPos = G4_VCALL<G4Vec3f>(hitCharacter, 52);
+            const G4Vec3f ballPos = m_physicsBody->getPosition();
+
+            const G4Vec3f normal = NormalizeFast(G4Vec3f{
+                ballPos.x - charPos.x,
+                ballPos.y - charPos.y,
+                ballPos.z - charPos.z
+            });
+            const float vNormal =
+                normal.y * velBefore.y + normal.x * velBefore.x + normal.z * velBefore.z;
+            const G4Vec3f vTangential{
+                velBefore.x - vNormal * normal.x,
+                velBefore.y - vNormal * normal.y,
+                velBefore.z - vNormal * normal.z
+            };
+
+            const float totalMass = m_npcMass + m_mass;
+            const float npcSpeed =
+                (((m_elasticity + 1.0f) * m_mass * vNormal) / totalMass) * (1.0f - m_energyAbsorbtion);
+            const float ballNormalSpeed =
+                ((m_mass - m_elasticity * m_npcMass) * vNormal) / totalMass;
+
+            // TODO(va:0x97fec0): TU17 sub_97FEC0 currently drops its 2nd arg (npcVel = normal * npcSpeed)
+            // in DecompForwardDecls.h; pass npcVel once TU17 sub_97FEC0 is repaired.
+            (void)npcSpeed;
+            sub_97FEC0(static_cast<int>(reinterpret_cast<uintptr_t>(hitCharacter)));
+
+            const G4Vec3f ballNewVel{
+                normal.x * ballNormalSpeed + vTangential.x,
+                normal.y * ballNormalSpeed + vTangential.y,
+                normal.z * ballNormalSpeed + vTangential.z
+            };
+            m_physicsBody->setLinearVelocity(ballNewVel);
+        }
+        else
+        {
+            // Original v1.8.2f behavior: lazily initializes static identity matrix at dword_20D4940
+            // and refreshes scene-node absolute transform before checking collision energy.
+            if (byte_20D4920 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4920)) != 0)
+            {
+                std::memset(&dword_20D4940, 0, 0x40u);
+                dword_20D4940 = WriteFloatBits(1.0f);
+                dword_20D4954 = WriteFloatBits(1.0f);
+                dword_20D4968 = WriteFloatBits(1.0f);
+                dword_20D497C = WriteFloatBits(1.0f);
+                _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4920));
+            }
+            if (GetGlitchSceneNode() != nullptr)
+                G4_VCALL<const void *>(GetGlitchSceneNode(), 72);
+
+            float impactEnergy = *reinterpret_cast<const float *>(contact + 44);
+            if (impactEnergy > m_vfxMinEnergy)
+            {
+                const auto *const contactPos = reinterpret_cast<const G4Vec3f *>(contact + 12);
+                SpawnOneShotWorldVfx(kCannonballCollisionVfxId, *contactPos);
+                impactEnergy = *reinterpret_cast<const float *>(contact + 44);
+            }
+
+            char *soundName = nullptr;
+            if (impactEnergy > m_collisionEnergyHard)
+                soundName = m_collisionHardSound.data;
+            else if (impactEnergy > m_collisionEnergySoft)
+                soundName = m_collisionSoftSound.data;
+
+            if (soundName != nullptr)
+            {
+                int *const soundMgr = sub_5F28E0();
+                if (!sub_AB0E80(
+                        static_cast<int>(reinterpret_cast<uintptr_t>(soundMgr)),
+                        reinterpret_cast<vox::EmitterHandle::Self *>(&m_emitter)))
+                {
+                    G4Vec3f ballPos = GetPosition();
+                    G4VoxEmitterHandleFull newEmitter{};
+                    sub_AC50D0(
+                        reinterpret_cast<vox::EmitterHandle::Self *>(&newEmitter),
+                        static_cast<int>(reinterpret_cast<uintptr_t>(sub_5F28E0())),
+                        reinterpret_cast<glf::Self *>(soundName),
+                        reinterpret_cast<int *>(&ballPos),
+                        kCannonballCollisionSoundAttenuationBits);
+                    vox::EmitterHandle::opAssign(
+                        reinterpret_cast<vox::EmitterHandle::Self *>(&m_emitter),
+                        reinterpret_cast<const vox::EmitterHandle::Self *>(&newEmitter));
+                    vox::EmitterHandle::Destroy(reinterpret_cast<vox::EmitterHandle::Self *>(&newEmitter));
+                }
+            }
+        }
+    }
 }
 
 // Binary VA: 0x64bf30
 void Cannonball::grabSceneNode(bool /*load*/)
 {
-    sub_64B050(this);
+    InitCannonballPhysicsBody(this);
 }
 
 // Binary VA: 0x653210
@@ -586,26 +1733,20 @@ void Cannonball::OnReturnToPool()
 // Binary VA: 0x61f220
 void Cannonball::CopyFromTemplate(const Cannonball *src)
 {
-    uint32_t *dstWords = reinterpret_cast<uint32_t *>(this);
-    const uint32_t *srcWords = reinterpret_cast<const uint32_t *>(src);
-
-    dstWords[16] = srcWords[16];
-    dstWords[42] = srcWords[42];
-    g4_std::string::assign_str(dstWords + 43, srcWords + 43);
-    dstWords[44] = srcWords[44];
+    m_objManager = src->m_objManager;
+    m_type = src->m_type;
+    g4_std::string::assign_str(&m_id, const_cast<G4CowStringSlot *>(&src->m_id));
+    m_flags = src->m_flags;
 }
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
 #include "Core/Utils/G4VtableBind.h"
 #include "Game/CoreStates/PropertyAndPhysicsQuery.h"
-#include "Core/Utils/G4SecureInt32.h"
 #include "GrapherLegacyDecls.h"
 #include "Game/Character/WantedLevelManager.h"
-#include "GlfLegacyDecls.h"
 #include "GlitchColladaLegacyDecls.h"
 #include "Game/Rendering/GameColladaFactories.h"
 #include "GlitchCoreLegacyDecls.h"
-#include "GlitchSceneLegacyDecls.h"
 #include "GlitchVideoLegacyDecls.h"
 #include "gameswf/GameSwfLegacyDecls.h"
 #include "Game/Vehicle/TU04_VehicleCollisionEffects.h"
@@ -618,13 +1759,6 @@ void Cannonball::CopyFromTemplate(const Cannonball *src)
 #include "Game/Weapon/Projectile.h"
 #include "Game/Weapon/Weapon.h"
 #include "Game/Weapon/WeaponBehaviors.h"
-#include <cstddef>
-#include <new>
-extern "C" void g4r_647100(void);
-extern "C" void g4r_6476c0(void);
-extern "C" void g4r_648720(void);
-extern "C" void g4r_648b10(void);
-extern "C" void g4r_64b050(void);
 G4_BIND_VTABLE(off_204B688, _ZTV5Arrow, 8); // [ZTV] 0x204b688
 G4_BIND_VTABLE(off_204B804, _ZTV5Arrow, 388); // [ZTV] 0x204b804
 G4_BIND_VTABLE(off_204BA48, _ZTV10Cannonball, 8); // [ZTV] 0x204ba48
@@ -637,935 +1771,713 @@ G4_BIND_VTABLE(off_20641AC, _ZTV11Exoskeleton, 76); // [ZTV] 0x20641ac
 // === P3A_VTABLE_BIND_END ===
 
 // ============================================================================
-// Extracted from TU04 (Stage 1 Wave 3A Commit 3A-1 Pure Move)
+// Arrow & Cannonball Non-Virtual Methods & Legacy ABI Bridges (from TU04)
 // ============================================================================
 
 // ----------------------------------------------------------------------------
-// Function: sub_61ED30  (binary VA: 0x61ed30)
-// Original: sub_61ED30
+// Function: ArrowStuckState::Apply  (binary VA: 0x61ed30)
+// Original: sub_61ED30 (vtable off_204B818 slot [0])
 // ----------------------------------------------------------------------------
 void *sub_61ED30(void *a1_raw, int a2)
 {
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  *(uint32_t *)(a1 + 8) += a2;
-  return a1;
+    auto *const state = static_cast<ArrowStateLayout *>(a1_raw);
+    state->elapsedMs += a2;
+    return state;
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_61F220  (binary VA: 0x61f220)
+// Function: Cannonball::CopyFromTemplate bridge  (binary VA: 0x61f220)
 // Original: sub_61F220
 // ----------------------------------------------------------------------------
 int sub_61F220(uint32_t *a1, uint32_t *a2)
 {
-  reinterpret_cast<Cannonball *>(a1)->Cannonball::CopyFromTemplate(reinterpret_cast<const Cannonball *>(a2));
-  return static_cast<int>(a2[44]);
+    auto *const src = reinterpret_cast<const Cannonball *>(a2);
+    reinterpret_cast<Cannonball *>(a1)->Cannonball::CopyFromTemplate(src);
+    return static_cast<int>(src->m_flags);
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_61F290  (binary VA: 0x61f290)
+// Function: Arrow::CopyFromTemplate bridge  (binary VA: 0x61f290)
 // Original: sub_61F290
 // ----------------------------------------------------------------------------
-uint32_t * sub_61F290(int a1, uint32_t *a2)
+uint32_t *sub_61F290(int a1, uint32_t *a2)
 {
-  auto *self = reinterpret_cast<Arrow *>(static_cast<uintptr_t>(a1));
-  self->Arrow::CopyFromTemplate(reinterpret_cast<const Arrow *>(a2));
-  return reinterpret_cast<uint32_t *>(&self->m_boundingBoxes[15].minEdge);
+    auto *const self = reinterpret_cast<Arrow *>(static_cast<uintptr_t>(a1));
+    self->Arrow::CopyFromTemplate(reinterpret_cast<const Arrow *>(a2));
+    return reinterpret_cast<uint32_t *>(&self->m_boundingBoxes[15].minEdge);
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_61F620  (binary VA: 0x61f620)
+// Function: Cannonball::~Cannonball (-12 thunk bridge)  (binary VA: 0x61f620)
 // Original: sub_61F620
 // ----------------------------------------------------------------------------
 int sub_61F620(int a1)
 {
-  return sub_61F630(a1 - 12);
+    return sub_61F630(reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a1 - 12)));
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_61F630  (binary VA: 0x61f630)
+// Function: Cannonball::~Cannonball (D1 bridge)  (binary VA: 0x61f630)
 // Original: sub_61F630
 // ----------------------------------------------------------------------------
 int sub_61F630(uint32_t *a1)
 {
-  reinterpret_cast<Cannonball *>(a1)->Cannonball::~Cannonball();
-  return static_cast<int>(reinterpret_cast<uintptr_t>(&off_204A768));
+    reinterpret_cast<Cannonball *>(a1)->Cannonball::~Cannonball();
+    return static_cast<int>(reinterpret_cast<uintptr_t>(&off_204A768));
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_61F6B0  (binary VA: 0x61f6b0)
+// Function: Arrow::~Arrow (-12 thunk bridge)  (binary VA: 0x61f6b0)
 // Original: sub_61F6B0
 // ----------------------------------------------------------------------------
 int sub_61F6B0(int a1)
 {
-  return sub_61F6C0(a1 - 12);
+    return sub_61F6C0(a1 - 12);
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_61F6C0  (binary VA: 0x61f6c0)
+// Function: Arrow::~Arrow (D1 bridge)  (binary VA: 0x61f6c0)
 // Original: sub_61F6C0
 // ----------------------------------------------------------------------------
 int sub_61F6C0(int a1)
 {
-  reinterpret_cast<Arrow *>(static_cast<uintptr_t>(a1))->Arrow::~Arrow();
-  return static_cast<int>(reinterpret_cast<uintptr_t>(&off_204A768));
+    reinterpret_cast<Arrow *>(static_cast<uintptr_t>(a1))->Arrow::~Arrow();
+    return static_cast<int>(reinterpret_cast<uintptr_t>(&off_204A768));
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_61FBA0  (binary VA: 0x61fba0)
+// Function: Arrow::Update bridge  (binary VA: 0x61fba0)
 // Original: sub_61FBA0
 // ----------------------------------------------------------------------------
 void sub_61FBA0(int a1, int a2)
 {
-  reinterpret_cast<Arrow *>(static_cast<uintptr_t>(a1))->Arrow::Update(a2);
+    reinterpret_cast<Arrow *>(static_cast<uintptr_t>(a1))->Arrow::Update(a2);
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_621540  (binary VA: 0x621540)
+// Function: Arrow::~Arrow (D0 -12 thunk bridge)  (binary VA: 0x621540)
 // Original: sub_621540
 // ----------------------------------------------------------------------------
 int sub_621540(int a1)
 {
-  return ((sub_621550((void *)(a1 - 12))), (int)0);
+    sub_621550(reinterpret_cast<char *>(static_cast<uintptr_t>(a1 - 12)));
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_621550  (binary VA: 0x621550)
+// Function: Arrow::~Arrow (D0 bridge)  (binary VA: 0x621550)
 // Original: sub_621550
 // ----------------------------------------------------------------------------
 void sub_621550(char *a1)
 {
-  auto *self = reinterpret_cast<Arrow *>(a1);
-  self->Arrow::~Arrow();
-  opDelete(self);
+    auto *const self = reinterpret_cast<Arrow *>(a1);
+    self->Arrow::~Arrow();
+    opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_6215C0  (binary VA: 0x6215c0)
+// Function: Cannonball::~Cannonball (D0 -12 thunk bridge)  (binary VA: 0x6215c0)
 // Original: sub_6215C0
 // ----------------------------------------------------------------------------
 int sub_6215C0(int a1)
 {
-  return ((sub_6215D0((void *)(a1 - 12))), (int)0);
+    sub_6215D0(reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a1 - 12)));
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_6215D0  (binary VA: 0x6215d0)
+// Function: Cannonball::~Cannonball (D0 bridge)  (binary VA: 0x6215d0)
 // Original: sub_6215D0
 // ----------------------------------------------------------------------------
 void sub_6215D0(uint32_t *a1)
 {
-  auto *self = reinterpret_cast<Cannonball *>(a1);
-  self->Cannonball::~Cannonball();
-  opDelete(self);
+    auto *const self = reinterpret_cast<Cannonball *>(a1);
+    self->Cannonball::~Cannonball();
+    opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_6235D0  (binary VA: 0x6235d0)
-// Original: Arrow::DeclareProperties
+// Function: Arrow::DeclareProperties bridge  (binary VA: 0x6235d0)
+// Original: sub_6235D0
 // ----------------------------------------------------------------------------
 int sub_6235D0(const void *a1_ptr)
 {
-  auto *self = reinterpret_cast<Arrow *>(const_cast<void *>(a1_ptr));
-  sub_C12D00(self);
-
-  auto registerFloatProp = [self](const char *name, size_t fieldOffset, float defaultVal) {
-    auto *prop = reinterpret_cast<uint32_t *>(
-      static_cast<uintptr_t>(static_cast<uint32_t>(opNew(0x10u))));
-    const char *symbolName = self->m_alwaysNeedSymbols ? name : "NonEmptyString";
-    uint8_t allocDummy = 0;
-    prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
-    g4_std::string::construct_from_cstr(&prop[2], const_cast<char *>(symbolName), &allocDummy);
-    prop[1] = static_cast<uint32_t>(fieldOffset);
-    std::memcpy(&prop[3], &defaultVal, sizeof(float));
-    prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A308));
-    sub_A7A910(self, name, prop);
-  };
-
-  registerFloatProp("CenterOfMassPositionCoefficient", offsetof(Arrow, m_centerOfMassPosCoeff), 0.16f);
-  registerFloatProp("HitGroundOffset", offsetof(Arrow, m_hitGroundOffset), 10.0f);
-  registerFloatProp("HitVehicleOffset", offsetof(Arrow, m_hitVehicleOffset), 10.0f);
-  registerFloatProp("ArrowVehiclePenetrating", offsetof(Arrow, m_arrowVehiclePenetrating), 20.0f);
-  registerFloatProp("BodyRelativeCorrection", offsetof(Arrow, m_bodyRelativeCorrection), 0.7f);
-  registerFloatProp("VehicleAbsoluteCorrection", offsetof(Arrow, m_vehicleAbsoluteCorrection), 10.0f);
-  registerFloatProp("ArrowCapsulePenetrating", offsetof(Arrow, m_arrowCapsulePenetrating), 35.0f);
-  registerFloatProp("ArrowMinBodyPenetrating", offsetof(Arrow, m_arrowMinBodyPenetrating), 5.0f);
-
-  G4CowStringSlot emptyStr = { reinterpret_cast<char *>(&dword_213B814) };
-  G4CowStringSlot defaultCopy;
-  g4_std::string::construct_copy(&defaultCopy, &emptyStr);
-  auto *pathProp = reinterpret_cast<uint32_t *>(
-    static_cast<uintptr_t>(static_cast<uint32_t>(opNew(0x14u))));
-  G4CowStringSlot valueCopy;
-  g4_std::string::construct_copy(&valueCopy, &defaultCopy);
-  const char *pathSymbol = self->m_alwaysNeedSymbols ? "BoundingBoxesBdaePath" : "NonEmptyString";
-  uint8_t allocDummy = 0;
-  pathProp[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
-  g4_std::string::construct_from_cstr(&pathProp[2], const_cast<char *>(pathSymbol), &allocDummy);
-  pathProp[1] = static_cast<uint32_t>(offsetof(Arrow, m_boundingBoxesBdaePath));
-  pathProp[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A488));
-  g4_std::string::construct_copy(&pathProp[3], &valueCopy);
-  g4_std::string::Destroy(&valueCopy);
-  pathProp[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A4C8));
-  g4_std::string::construct_copy(&pathProp[4], &defaultCopy);
-  sub_A7A910(self, "BoundingBoxesBdaePath", pathProp);
-  g4_std::string::Destroy(&defaultCopy);
-  g4_std::string::Destroy(&emptyStr);
-  return 0;
+    reinterpret_cast<Arrow *>(const_cast<void *>(a1_ptr))->Arrow::DeclareProperties();
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_623B20  (binary VA: 0x623b20)
-// Original: Cannonball::DeclareProperties
+// Function: Cannonball::DeclareProperties bridge  (binary VA: 0x623b20)
+// Original: sub_623B20
 // ----------------------------------------------------------------------------
 int sub_623B20(const void *a1_ptr)
 {
-  auto *self = reinterpret_cast<Cannonball *>(const_cast<void *>(a1_ptr));
-  sub_C12D00(self);
-
-  auto registerStringProp = [self](const char *name, size_t fieldOffset) {
-    G4CowStringSlot emptyStr = { reinterpret_cast<char *>(&dword_213B814) };
-    G4CowStringSlot defaultCopy;
-    g4_std::string::construct_copy(&defaultCopy, &emptyStr);
-    auto *prop = reinterpret_cast<uint32_t *>(
-      static_cast<uintptr_t>(static_cast<uint32_t>(opNew(0x14u))));
-    G4CowStringSlot valueCopy;
-    g4_std::string::construct_copy(&valueCopy, &defaultCopy);
-    const char *symbolName = self->m_alwaysNeedSymbols ? name : "NonEmptyString";
-    uint8_t allocDummy = 0;
-    prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
-    g4_std::string::construct_from_cstr(&prop[2], const_cast<char *>(symbolName), &allocDummy);
-    prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A488));
-    prop[1] = static_cast<uint32_t>(fieldOffset);
-    g4_std::string::construct_copy(&prop[3], &valueCopy);
-    g4_std::string::Destroy(&valueCopy);
-    prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A4C8));
-    g4_std::string::construct_copy(&prop[4], &defaultCopy);
-    sub_A7A910(self, name, prop);
-    g4_std::string::Destroy(&defaultCopy);
-    g4_std::string::Destroy(&emptyStr);
-  };
-
-  auto registerFloatProp = [self](const char *name, size_t fieldOffset, float defaultVal) {
-    auto *prop = reinterpret_cast<uint32_t *>(
-      static_cast<uintptr_t>(static_cast<uint32_t>(opNew(0x10u))));
-    const char *symbolName = self->m_alwaysNeedSymbols ? name : "NonEmptyString";
-    uint8_t allocDummy = 0;
-    prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
-    g4_std::string::construct_from_cstr(&prop[2], const_cast<char *>(symbolName), &allocDummy);
-    prop[1] = static_cast<uint32_t>(fieldOffset);
-    std::memcpy(&prop[3], &defaultVal, sizeof(float));
-    prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A308));
-    sub_A7A910(self, name, prop);
-  };
-
-  auto registerScalarProp = [self](const char *name, size_t fieldOffset, uint32_t defaultVal, const void *vtablePtr) {
-    auto *prop = reinterpret_cast<uint32_t *>(
-      static_cast<uintptr_t>(static_cast<uint32_t>(opNew(0x10u))));
-    const char *symbolName = self->m_alwaysNeedSymbols ? name : "NonEmptyString";
-    uint8_t allocDummy = 0;
-    prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
-    g4_std::string::construct_from_cstr(&prop[2], const_cast<char *>(symbolName), &allocDummy);
-    prop[1] = static_cast<uint32_t>(fieldOffset);
-    prop[3] = defaultVal;
-    prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(vtablePtr));
-    sub_A7A910(self, name, prop);
-  };
-
-  registerStringProp("physicsFile", offsetof(Cannonball, m_physicsFile));
-  registerFloatProp("restitution", offsetof(Cannonball, m_restitution), 0.5f);
-  registerFloatProp("friction", offsetof(Cannonball, m_friction), 0.5f);
-  registerFloatProp("collision_energy_soft", offsetof(Cannonball, m_collisionEnergySoft), 0.0f);
-  registerFloatProp("collision_energy_hard", offsetof(Cannonball, m_collisionEnergyHard), 0.0f);
-  registerScalarProp("soundSet", offsetof(Cannonball, m_soundSet), 0u, &off_204A188);
-  registerFloatProp("mass", offsetof(Cannonball, m_mass), 0.0f);
-  registerFloatProp("npc_mass", offsetof(Cannonball, m_npcMass), 0.0f);
-  registerFloatProp("elasticity", offsetof(Cannonball, m_elasticity), 0.0f);
-  registerFloatProp("energyAbsorbtion", offsetof(Cannonball, m_energyAbsorbtion), 0.0f);
-  registerFloatProp("vfxMinEnergy", offsetof(Cannonball, m_vfxMinEnergy), 0.0f);
-  registerStringProp("collisionSoftSound", offsetof(Cannonball, m_collisionSoftSound));
-  registerStringProp("collisionHardsound", offsetof(Cannonball, m_collisionHardSound));
-  registerFloatProp("maxAfterHitVelocity", offsetof(Cannonball, m_maxAfterHitVelocity), 2000.0f);
-  registerFloatProp("speedReductionStep", offsetof(Cannonball, m_speedReductionStep), 2.0f);
-  registerFloatProp("afterHitVelocitySameness", offsetof(Cannonball, m_afterHitVelocitySameness), 0.5f);
-  registerScalarProp("timer", offsetof(Cannonball, m_timer), 0u, &off_204A3C8);
-  registerFloatProp("force", offsetof(Cannonball, m_force), 0.0f);
-  registerFloatProp("physicsInnerRadius", offsetof(Cannonball, m_physicsInnerRadius), 0.0f);
-  registerFloatProp("physicsOuterRadius", offsetof(Cannonball, m_physicsOuterRadius), 0.0f);
-  registerScalarProp("projectileOID", offsetof(Cannonball, m_projectileOID), 0u, &off_204A188);
-  registerFloatProp("damage", offsetof(Cannonball, m_damage), 0.0f);
-  registerFloatProp("AOEInnerRadius", offsetof(Cannonball, m_aoeInnerRadius), 0.0f);
-  registerFloatProp("AOEOuterRadius", offsetof(Cannonball, m_aoeOuterRadius), 0.0f);
-
-  auto *useAbilityProp = reinterpret_cast<uint32_t *>(
-    static_cast<uintptr_t>(static_cast<uint32_t>(opNew(0x10u))));
-  const char *useAbilitySymbol = self->m_alwaysNeedSymbols ? "useAbility" : "NonEmptyString";
-  uint8_t allocDummy = 0;
-  useAbilityProp[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
-  g4_std::string::construct_from_cstr(&useAbilityProp[2], const_cast<char *>(useAbilitySymbol), &allocDummy);
-  useAbilityProp[1] = static_cast<uint32_t>(offsetof(Cannonball, m_useAbility));
-  *reinterpret_cast<uint8_t *>(&useAbilityProp[3]) = 0;
-  useAbilityProp[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A448));
-  return sub_A7A910(self, "useAbility", useAbilityProp);
+    return RegisterCannonballProperties(reinterpret_cast<Cannonball *>(const_cast<void *>(a1_ptr)));
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_635F70  (binary VA: 0x635f70)
+// Function: Arrow::Arrow placement bridge  (binary VA: 0x635f70)
 // Original: sub_635F70
 // ----------------------------------------------------------------------------
-uint32_t * sub_635F70(int a1, int a2)
+uint32_t *sub_635F70(int a1, int a2)
 {
-  new (reinterpret_cast<Arrow *>(static_cast<uintptr_t>(a1))) Arrow(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
-  return &dword_213B814;
+    new (reinterpret_cast<Arrow *>(static_cast<uintptr_t>(a1)))
+        Arrow(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
+    return &dword_213B814;
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_6363A0  (binary VA: 0x6363a0)
+// Function: Arrow::InitFromTemplate  (binary VA: 0x6363a0)
 // Original: sub_6363A0
 // ----------------------------------------------------------------------------
 int sub_6363A0(int a1, glf::Self **a2)
 {
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    int _m0[2];
-    struct { uint8_t _p[8]; uint8_t _m[4]; } _s1;
-  } _g4_u0;
-  int (&v3)[2] = _g4_u0._m0;
-  uint8_t (&v4)[4] = _g4_u0._s1._m;
-
-  sub_AB7AC0(v3, *a2);
-  sub_C16270(a1, v3);
-  sub_A6AA10(a1);
-  sub_A7BB00(a1);
-  sub_A7C410(a1, v3[1]);
-  return ((g4_std::string::Destroy(v4)), (int)0);
+    return LoadLevelObjectFromTemplate(a1, a2);
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_6366B0  (binary VA: 0x6366b0)
+// Function: Arrow::GetDownDirection  (binary VA: 0x6366b0, SysV sret G4Vec3f)
 // Original: sub_6366B0
 // ----------------------------------------------------------------------------
 int sub_6366B0(int a1, int a2)
 {
-  float down[3] = {0.0f, -1.0f, 0.0f};
-
-  sub_654730(a1, a2 + 524, down);
-  return a1;
+    auto *const outDir = reinterpret_cast<G4Vec3f *>(static_cast<uintptr_t>(a1));
+    auto *const arrow = reinterpret_cast<const Arrow *>(static_cast<uintptr_t>(a2));
+    *outDir = GetArrowDownVector(arrow);
+    return a1;
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_636710  (binary VA: 0x636710)
+// Function: Arrow::GetCenterOfMassPos  (binary VA: 0x636710, SysV sret G4Vec3f)
 // Original: sub_636710
 // ----------------------------------------------------------------------------
-float * sub_636710(float *a1, float *a2)
+float *sub_636710(float *a1, float *a2)
 {
-  float v2; // xmm0_4
-  float v4; // xmm4_4
-  float v5; // xmm2_4
-  float v6; // xmm1_4
-  float v7; // xmm0_4
-  float v8; // xmm3_4
-  float v9; // xmm0_4
-  float v10;
-  alignas(8) float v11[6];
-
-  v2 = a2[187] * a2[124];
-  v11[3] = 0.0;
-  v11[5] = 0.0;
-  v10 = v2;
-  v11[4] = -1.0;
-  sub_654730(v11, a2 + 131, &v11[3]);
-  v4 = a2[125];
-  v5 = v11[0];
-  v6 = v11[1];
-  *a1 = v4;
-  v7 = v2 * v11[2];
-  v8 = a2[126];
-  a1[1] = v8;
-  v9 = v7 + a2[127];
-  *a1 = (float)(v5 * v10) + v4;
-  a1[1] = (float)(v6 * v10) + v8;
-  a1[2] = v9;
-  return a1;
+    auto *const arrow = reinterpret_cast<const Arrow *>(a2);
+    const float comDist = arrow->m_centerOfMassPosCoeff * ReadFloatBits(arrow->m_field1CC[9]);
+    const G4Vec3f down = GetArrowDownVector(arrow);
+    a1[0] = down.x * comDist + arrow->m_currentPos.x;
+    a1[1] = down.y * comDist + arrow->m_currentPos.y;
+    a1[2] = down.z * comDist + arrow->m_currentPos.z;
+    return a1;
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_6368E0  (binary VA: 0x6368e0)
+// Function: Arrow::SetOrientationFromDirection  (binary VA: 0x6368e0)
 // Original: sub_6368E0
 // ----------------------------------------------------------------------------
 int sub_6368E0(int a1, float *a2)
 {
-  float v3[6];
-
-  v3[0] = 0.0;
-  v3[2] = 0.0;
-  v3[1] = -1.0;
-  return sub_5EB5D0(a1 + 524, v3, a2);
+    auto *const arrow = reinterpret_cast<Arrow *>(static_cast<uintptr_t>(a1));
+    G4Vec3f localDown{ 0.0f, -1.0f, 0.0f };
+    return sub_5EB5D0(
+        static_cast<int>(reinterpret_cast<uintptr_t>(&arrow->m_quat20C)),
+        &localDown.x,
+        a2);
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_636920  (binary VA: 0x636920)
+// Function: Arrow::PullTowardAxis  (binary VA: 0x636920)
 // Original: sub_636920
 // ----------------------------------------------------------------------------
-float * sub_636920(float *a1, float *a2, float *a3, float a4, char a5)
+float *sub_636920(float *a1, float *a2, float *a3, float a4, char a5)
 {
-  float *result;
-  float v6; // xmm0_4
-  float v7; // xmm3_4
-  float v8; // xmm4_4
-  float v9; // xmm1_4
-  float v10; // xmm2_4
-  float v11; // xmm6_4
-  float v12; // xmm0_4
-  float v13; // xmm6_4
-  float v14; // xmm3_4
-  float v15; // xmm1_4
-  float v16; // xmm2_4
-  float v17; // xmm1_4
-  float v18;
-  float v19;
-  float v20;
-
-  result = a1;
-  v18 = a1[125];
-  v19 = a1[126];
-  v20 = a1[127];
-  v6 = v19 - a3[1];
-  v7 = a2[1];
-  v8 = (float)(v6 * *a2) - (float)((float)(v18 - *a3) * v7);
-  v9 = a2[2];
-  v10 = (float)((float)(v18 - *a3) * v9) - (float)((float)(v20 - a3[2]) * *a2);
-  v11 = (float)((float)(v20 - a3[2]) * v7) - (float)(v6 * v9);
-  v12 = (float)(v10 * *a2) - (float)(v11 * v7);
-  v13 = (float)(v11 * v9) - (float)(*a2 * v8);
-  v14 = (float)(v7 * v8) - (float)(v9 * v10);
-  if ( a5 == 0 )
-  {
-    v15 = (float)((float)(v13 * v13) + (float)(v14 * v14)) + (float)(v12 * v12);
-    if ( v15 != 0.0 )
-    {
-      v16 = 1.0 / fsqrt(v15);
-      v17 = (float)((float)((float)(v15 * v16) * v16) + -3.0) * (float)(v16 * -0.5);
-      v14 = v14 * v17;
-      v13 = v13 * v17;
-      v12 = v12 * v17;
-    }
-  }
-  a1[125] = (float)(v14 * a4) + v18;
-  a1[126] = (float)(v13 * a4) + v19;
-  a1[127] = (float)(v12 * a4) + v20;
-  return result;
+    auto *const arrow = reinterpret_cast<Arrow *>(a1);
+    const G4Vec3f axisDir{ a2[0], a2[1], a2[2] };
+    const G4Vec3f targetPoint{ a3[0], a3[1], a3[2] };
+    PullArrowTowardAxis(arrow, axisDir, targetPoint, a4, a5 != 0);
+    return a1;
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_636A90  (binary VA: 0x636a90)
+// Function: Arrow::EnforceMinPenetration  (binary VA: 0x636a90)
 // Original: sub_636A90
 // ----------------------------------------------------------------------------
-float * sub_636A90(float *a1, float *a2, float *a3, float a4)
+float *sub_636A90(float *a1, float *a2, float *a3, float a4)
 {
-  float *result;
-  float v5; // xmm6_4
-  float v6; // xmm4_4
-  float v7; // xmm5_4
-  float v8; // xmm2_4
-  float v9; // xmm3_4
-  float v10; // xmm0_4
-  float v11; // xmm0_4
-
-  result = a1;
-  v5 = a1[125];
-  v6 = a1[126];
-  v7 = a2[1];
-  v8 = a1[127];
-  v9 = a2[2];
-  v10 = (float)((float)((float)(a3[1] - v6) * v7) + (float)((float)(*a3 - v5) * *a2))
-      + (float)((float)(a3[2] - v8) * v9);
-  if ( a4 > (float)-v10 )
-  {
-    v11 = v10 + a4;
-    a1[125] = (float)(*a2 * v11) + v5;
-    a1[126] = (float)(v7 * v11) + v6;
-    a1[127] = (float)(v9 * v11) + v8;
-  }
-  return result;
+    auto *const arrow = reinterpret_cast<Arrow *>(a1);
+    const G4Vec3f axisDir{ a2[0], a2[1], a2[2] };
+    const G4Vec3f centerPoint{ a3[0], a3[1], a3[2] };
+    EnforceArrowMinPenetration(arrow, axisDir, centerPoint, a4);
+    return a1;
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_637360  (binary VA: 0x637360)
+// Function: Cannonball::Cannonball placement bridge  (binary VA: 0x637360)
 // Original: sub_637360
 // ----------------------------------------------------------------------------
-uint32_t * sub_637360(uint32_t *a1, int a2)
+uint32_t *sub_637360(uint32_t *a1, int a2)
 {
-  new (reinterpret_cast<Cannonball *>(a1)) Cannonball(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
-  return &dword_213B814;
+    new (reinterpret_cast<Cannonball *>(a1))
+        Cannonball(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
+    return &dword_213B814;
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_637420  (binary VA: 0x637420)
+// Function: Cannonball::InitFromTemplate  (binary VA: 0x637420)
 // Original: sub_637420
 // ----------------------------------------------------------------------------
 int sub_637420(int a1, glf::Self **a2)
 {
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    int _m0[2];
-    struct { uint8_t _p[8]; uint8_t _m[4]; } _s1;
-  } _g4_u0;
-  int (&v3)[2] = _g4_u0._m0;
-  uint8_t (&v4)[4] = _g4_u0._s1._m;
-
-  sub_AB7AC0(v3, *a2);
-  sub_C16270(a1, v3);
-  sub_A6AA10(a1);
-  sub_A7BB00(a1);
-  sub_A7C410(a1, v3[1]);
-  return ((g4_std::string::Destroy(v4)), (int)0);
+    return LoadLevelObjectFromTemplate(a1, a2);
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_638E50  (binary VA: 0x638e50)
+// Function: Arrow::AttachFlightState  (binary VA: 0x638e50)
 // Original: sub_638E50
 // ----------------------------------------------------------------------------
-uint32_t * sub_638E50(void **a1)
+uint32_t *sub_638E50(void **a1)
 {
-  int v1;
-  uint32_t *result;
-  int v3;
-  int v4;
-  void (*v5)(int, uint32_t **);
-  uint32_t *v6;
-  uint32_t *v7[4];
+    auto *const arrow = reinterpret_cast<Arrow *>(a1);
+    if (arrow->m_state != nullptr)
+        opDelete(arrow->m_state);
 
-  if ( a1[293] != nullptr )
-    opDelete(a1[293]);
-  v1 = opNew(0x10u);
-  *(uint8_t *)(v1 + 4) = 0;
-  *(uint32_t *)(v1 + 8) = 0;
-  *(uint32_t *)v1 = (uint32_t)(uintptr_t)(&off_204B828);
-  a1[293] = (void *)v1;
-  *(uint32_t *)(v1 + 12) = (uint32_t)(uintptr_t)(a1);
-  result = (uint32_t *)(*((int (**)(void **))*a1 + 42))(a1);
-  if ( result != nullptr )
-  {
-    v3 = sub_655B90();
-    v4 = sub_5B9810(v3);
-    v5 = *(void (**)(int, uint32_t **))(*(uint32_t *)v4 + 104);
-    v6 = (uint32_t *)(*((int (**)(void **))*a1 + 42))(a1);
-    sub_621930(v7, v6);
-    v5(v4, v7);
-    return sub_5EDFE0(v7);
-  }
-  return result;
+    auto *const flightState = reinterpret_cast<ArrowStateLayout *>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(opNew(sizeof(ArrowStateLayout)))));
+    flightState->vptr = &off_204B828;
+    flightState->isStuck = 0;
+    flightState->elapsedMs = 0;
+    flightState->ownerArrow = arrow;
+    arrow->m_state = flightState;
+
+    auto *const sceneNode = static_cast<uint32_t *>(arrow->GetGlitchSceneNode());
+    if (sceneNode == nullptr)
+        return nullptr;
+
+    void *const worldRoot = reinterpret_cast<void *>(
+        static_cast<uintptr_t>(sub_5B9810(reinterpret_cast<const void *>(static_cast<uintptr_t>(sub_655B90())))));
+    uint32_t *nodeRef = nullptr;
+    sub_621930(reinterpret_cast<uint32_t *>(&nodeRef), static_cast<uint32_t *>(arrow->GetGlitchSceneNode()));
+    G4_VCALL<void>(worldRoot, 104, &nodeRef);
+    return sub_5EDFE0(&nodeRef);
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_6469C0  (binary VA: 0x6469c0)
-// Original: Arrow::updateSceneNodeTransform
+// Function: Arrow::UpdateSceneNodeTransform  (binary VA: 0x6469c0)
+// Original: sub_6469C0
 // ----------------------------------------------------------------------------
 int sub_6469C0(float *a1)
 {
-  auto *self = reinterpret_cast<Arrow *>(a1);
-
-  G4Vec3f pivotOffset;
-  std::memcpy(&pivotOffset, &self->m_field1CC[6], sizeof(pivotOffset));
-
-  G4Mat4f negPivotMat;
-  std::memset(&negPivotMat, 0, sizeof(negPivotMat));
-  negPivotMat.m[0] = 1.0f;
-  negPivotMat.m[5] = 1.0f;
-  negPivotMat.m[10] = 1.0f;
-  negPivotMat.m[15] = 1.0f;
-  negPivotMat.m[12] = -pivotOffset.x;
-  negPivotMat.m[13] = -pivotOffset.y;
-  negPivotMat.m[14] = -pivotOffset.z;
-
-  float qx = self->m_quat20C.x;
-  float qy = self->m_quat20C.y;
-  float qz = self->m_quat20C.z;
-  float qw = self->m_quat20C.w;
-
-  float xx2 = (qx * qx) + (qx * qx);
-  float negYy2 = -((qy * qy) + (qy * qy));
-  float zz2 = (qz * qz) + (qz * qz);
-  float xy2 = (qy * qx) + (qy * qx);
-  float xz2 = (qx * qz) + (qx * qz);
-  float yz2 = (qy * qz) + (qy * qz);
-  float wx2 = (qx * qw) + (qx * qw);
-  float wy2 = (qw * qy) + (qw * qy);
-  float wz2 = (qz * qw) + (qz * qw);
-
-  G4Mat4f rotMat;
-  rotMat.m[0] = (negYy2 - zz2) + 1.0f;
-  rotMat.m[1] = wz2 + xy2;
-  rotMat.m[2] = xz2 - wy2;
-  rotMat.m[3] = 0.0f;
-  rotMat.m[4] = xy2 - wz2;
-  rotMat.m[5] = 1.0f - (zz2 + xx2);
-  rotMat.m[6] = wx2 + yz2;
-  rotMat.m[7] = 0.0f;
-  rotMat.m[8] = xz2 + wy2;
-  rotMat.m[9] = yz2 - wx2;
-  rotMat.m[10] = (negYy2 - xx2) + 1.0f;
-  rotMat.m[11] = 0.0f;
-  rotMat.m[12] = 0.0f;
-  rotMat.m[13] = 0.0f;
-  rotMat.m[14] = 0.0f;
-  rotMat.m[15] = 1.0f;
-
-  G4Mat4f rotPivotMat;
-  sub_5F87C0(rotPivotMat.m, rotMat.m, negPivotMat.m);
-  self->m_mat21C = rotPivotMat;
-
-  G4Mat4f posMat;
-  std::memset(&posMat, 0, sizeof(posMat));
-  posMat.m[0] = 1.0f;
-  posMat.m[5] = 1.0f;
-  posMat.m[10] = 1.0f;
-  posMat.m[15] = 1.0f;
-  posMat.m[12] = self->m_currentPos.x;
-  posMat.m[13] = self->m_currentPos.y;
-  posMat.m[14] = self->m_currentPos.z;
-
-  G4Mat4f worldMat;
-  sub_5F87C0(worldMat.m, posMat.m, self->m_mat21C.m);
-  self->m_mat21C = worldMat;
-
-  auto *sceneNode = static_cast<glitch::scene::ISceneNode::Self *>(self->GetGlitchSceneNode());
-  glitch::scene::ISceneNode::setAbsoluteTransformation(
-    sceneNode,
-    reinterpret_cast<const glitch::core::CMatrix4<float> *>(&self->m_mat21C));
-  sceneNode = static_cast<glitch::scene::ISceneNode::Self *>(self->GetGlitchSceneNode());
-  return static_cast<int>(reinterpret_cast<uintptr_t>(
-    glitch::scene::ISceneNode::updateAbsolutePosition(sceneNode, true)));
+    return UpdateArrowSceneNodeTransform(reinterpret_cast<Arrow *>(a1));
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_646F10  (binary VA: 0x646f10)
+// Function: Arrow::AttachToHitNode  (binary VA: 0x646f10)
 // Original: sub_646F10
 // ----------------------------------------------------------------------------
 int sub_646F10(int a1, int *a2)
 {
-  int v3;
-  uint32_t *v4;
-  int v5;
-  uint32_t *v6;
-  glitch::scene::ISceneNode::Self *v7;
-  glitch::scene::ISceneNode::Self *v8;
-  int result;
-  void (*v10)(int, uint32_t **);
-  union {
-    alignas(4) uint8_t _g4_raw[80];
-    uint32_t *_m0;
-    struct { uint8_t _p[4]; uint32_t _m[19]; } _s1;
-  } _g4_u0;
-  uint32_t *&v11 = _g4_u0._m0;
-  uint32_t (&v12)[19] = _g4_u0._s1._m;
-
-  sub_6469C0((float *)a1);
-  v3 = G4_VCALL<int>(a1, 168);
-  v4 = (uint32_t *)G4_VCALL<int>(v3, 72);
-  sub_622320(v12, v4);
-  v5 = *a2;
-  v10 = *(void (**)(int, uint32_t **))(*(uint32_t *)*a2 + 104);
-  v6 = (uint32_t *)G4_VCALL<int>(a1, 168);
-  sub_621930(&v11, v6);
-  v10(v5, &v11);
-  sub_5EDFE0(&v11);
-  v7 = (glitch::scene::ISceneNode::Self *)G4_VCALL<int>(a1, 168);
-  glitch::scene::ISceneNode::setAbsoluteTransformation(v7, (const glitch::core::CMatrix4<float> *)v12);
-  v8 = (glitch::scene::ISceneNode::Self *)G4_VCALL<int>(a1, 168);
-  result = (int)(uintptr_t)(glitch::scene::ISceneNode::updateAbsolutePosition(v8, true));
-  *(uint8_t *)(a1 + 744) = 0;
-  return result;
+    return AttachArrowToSceneNode(
+        reinterpret_cast<Arrow *>(static_cast<uintptr_t>(a1)),
+        reinterpret_cast<void *>(static_cast<uintptr_t>(*a2)));
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_647010  (binary VA: 0x647010)
+// Function: Arrow::AttachToHitNodeRegparm  (binary VA: 0x647010, regparm(eax,edx))
 // Original: sub_647010
 // ----------------------------------------------------------------------------
 int sub_647010(int a1, int *a2)
 {
-  int v4;
-  uint32_t *v5;
-  int v6;
-  uint32_t *v7;
-  glitch::scene::ISceneNode::Self *v8;
-  glitch::scene::ISceneNode::Self *v9;
-  int result;
-  void (*v11)(int, uint32_t **);
-  union {
-    alignas(4) uint8_t _g4_raw[80];
-    uint32_t *_m0;
-    struct { uint8_t _p[4]; uint32_t _m[19]; } _s1;
-  } _g4_u0;
-  uint32_t *&v12 = _g4_u0._m0;
-  uint32_t (&v13)[19] = _g4_u0._s1._m;
-
-  sub_6469C0((float *)a1);
-  v4 = G4_VCALL<int>(a1, 168);
-  v5 = (uint32_t *)G4_VCALL<int>(v4, 72);
-  sub_622320(v13, v5);
-  v6 = *a2;
-  v11 = *(void (**)(int, uint32_t **))(*(uint32_t *)v6 + 104);
-  v7 = (uint32_t *)G4_VCALL<int>(a1, 168);
-  sub_621930(&v12, v7);
-  v11(v6, &v12);
-  sub_5EDFE0(&v12);
-  v8 = (glitch::scene::ISceneNode::Self *)G4_VCALL<int>(a1, 168);
-  glitch::scene::ISceneNode::setAbsoluteTransformation(v8, (const glitch::core::CMatrix4<float> *)v13);
-  v9 = (glitch::scene::ISceneNode::Self *)G4_VCALL<int>(a1, 168);
-  result = (int)(uintptr_t)(glitch::scene::ISceneNode::updateAbsolutePosition(v9, true));
-  *(uint8_t *)(a1 + 744) = 0;
-  return result;
+    return AttachArrowToSceneNode(
+        reinterpret_cast<Arrow *>(static_cast<uintptr_t>(a1)),
+        reinterpret_cast<void *>(static_cast<uintptr_t>(*a2)));
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_647100  (binary VA: 0x647100)
+// Function: Arrow::HandleHitAttach  (binary VA: 0x647100)
 // Original: sub_647100
 // ----------------------------------------------------------------------------
-uint32_t * sub_647100(int a1, float *a2, uint32_t *a3)
+uint32_t *sub_647100(int a1, float *a2, uint32_t *a3)
 {
-  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_647100)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
+    return HandleArrowVehicleImpact(
+        reinterpret_cast<Arrow *>(static_cast<uintptr_t>(a1)),
+        a2,
+        a3);
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_6476C0  (binary VA: 0x6476c0)
+// Function: Arrow::StickToTarget  (binary VA: 0x6476c0)
 // Original: sub_6476C0
 // ----------------------------------------------------------------------------
 int sub_6476C0(int a1, float *a2, int a3)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_6476c0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
+    uint32_t *const ret = StickArrowToCharacter(
+        reinterpret_cast<Arrow *>(static_cast<uintptr_t>(a1)),
+        a2,
+        reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a3)));
+    return static_cast<int>(reinterpret_cast<uintptr_t>(ret));
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_648720  (binary VA: 0x648720)
+// Function: Arrow::OnImpact  (binary VA: 0x648720)
 // Original: sub_648720
 // ----------------------------------------------------------------------------
-int * sub_648720(int a1, int a2)
+int *sub_648720(int a1, int a2)
 {
-  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_648720)((uint32_t)a1, (uint32_t)a2);
+    auto *const arrow = reinterpret_cast<Arrow *>(static_cast<uintptr_t>(a1));
+    auto *const raycast = reinterpret_cast<const ArrowRaycastResult *>(static_cast<uintptr_t>(a2));
+
+    SetArrowNeedsTransformUpdate(arrow, true);
+    GetArrowState(arrow)->isStuck = 1;
+
+    PhysicsBody *const hitBody = raycast->hitBody;
+    if (hitBody != nullptr && hitBody->getUserData() != nullptr)
+    {
+        void *const hitObj = hitBody->getUserData();
+        if (hitObj == reinterpret_cast<void *>(static_cast<uintptr_t>(arrow->m_field310)))
+            return static_cast<int *>(hitObj);
+
+        arrow->m_field310 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(hitObj));
+        auto *const callbackOwner = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(arrow->m_field2DC[1]));
+        const int32_t callbackParam = static_cast<int32_t>(arrow->m_field2DC[2]);
+        if (callbackOwner != nullptr && callbackParam != 0)
+            sub_5E3BB0(callbackOwner, callbackParam, static_cast<int *>(hitObj), a2, 1.0f);
+
+        if (RttiInheritsFrom(hitObj, &dword_20D75F0))
+        {
+            sub_6476C0(
+                a1,
+                reinterpret_cast<float *>(static_cast<uintptr_t>(a2)),
+                static_cast<int>(reinterpret_cast<uintptr_t>(hitObj)));
+        }
+        else if (RttiInheritsFrom(hitObj, &dword_20D68D0))
+        {
+            auto *const vehicleWords = static_cast<uint32_t *>(hitObj);
+            if (vehicleWords[195] != 0)
+            {
+                if (reinterpret_cast<const uint8_t *>(vehicleWords)[396] == 0)
+                    GetArrowState(arrow)->isStuck = 0;
+                sub_647100(a1, reinterpret_cast<float *>(static_cast<uintptr_t>(a2)), vehicleWords);
+            }
+        }
+        return nullptr;
+    }
+
+    HandleArrowGroundImpact(arrow, raycast->hitPos);
+    return nullptr;
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_648B10  (binary VA: 0x648b10)
-// Original: sub_648B10
+// Function: Arrow::StepFlightCollision  (binary VA: 0x648b10)
+// Original: sub_648B10 (x86 regparm(eax,edx) clone of Arrow::StickToTarget)
 // ----------------------------------------------------------------------------
+extern "C" uint32_t *Arrow_StepFlightCollision(int32_t arrowPtr, float *raycastResult, int32_t hitCharacterPtr)
+{
+    return StickArrowToCharacter(
+        reinterpret_cast<Arrow *>(static_cast<uintptr_t>(arrowPtr)),
+        raycastResult,
+        reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(hitCharacterPtr)));
+}
+
 int sub_648B10(int a1, float *a2, int a3)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_648b10)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
+    return static_cast<int>(reinterpret_cast<uintptr_t>(
+        Arrow_StepFlightCollision(static_cast<int32_t>(a1), a2, static_cast<int32_t>(a3))));
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_64A950  (binary VA: 0x64a950)
+// Function: ArrowFlightState::Apply  (binary VA: 0x649b70)
+// Original: off_204B828 slot [0] (currently dispatched via Wave30MiscAndFunctors.cpp)
+// ----------------------------------------------------------------------------
+extern "C" int32_t ArrowFlightState_Apply(void *statePtr, int32_t dt)
+{
+    auto *state = static_cast<ArrowStateLayout *>(statePtr);
+    Arrow *const arrow = state->ownerArrow;
+    if (arrow == nullptr)
+        return static_cast<int32_t>(reinterpret_cast<uintptr_t>(state));
+
+    // Integrate linear velocity and position over dt (acceleration cleared each step).
+    WriteVec3ToWords(&arrow->m_field28C[1], G4Vec3f{ 0.0f, 0.0f, 0.0f });
+    const G4Vec3f accel = ReadVec3FromWords(&arrow->m_field28C[1]);
+    G4Vec3f vel = ReadVec3FromWords(&arrow->m_field28C[7]);
+    const float dtFloat = static_cast<float>(dt);
+    vel.x += accel.x * dtFloat;
+    vel.y += accel.y * dtFloat;
+    vel.z += accel.z * dtFloat;
+    WriteVec3ToWords(&arrow->m_field28C[7], vel);
+
+    arrow->m_currentPos.x += vel.x * dtFloat;
+    arrow->m_currentPos.y += vel.y * dtFloat;
+    arrow->m_currentPos.z += vel.z * dtFloat;
+
+    const G4Vec3f down = GetArrowDownVector(arrow);
+    const float comDist = arrow->m_centerOfMassPosCoeff * ReadFloatBits(arrow->m_field1CC[9]);
+
+    ArrowRaycastInput rayInput{};
+    rayInput.vptr = &off_204B138;
+    rayInput.unknown04 = 0u;
+    rayInput.filterFlags = kArrowRaycastFilterFlags;
+    rayInput.flag0C = 1u;
+    rayInput.unknown10 = 0u;
+    rayInput.startPos = arrow->m_prevPos;
+    rayInput.endPos = G4Vec3f{
+        down.x * comDist + arrow->m_currentPos.x,
+        down.y * comDist + arrow->m_currentPos.y,
+        down.z * comDist + arrow->m_currentPos.z
+    };
+
+    ArrowRaycastResult rayResult{};
+    rayResult.hitFractionRaw = -1;
+    rayResult.shapeKeyA = -1;
+    rayResult.shapeKeyB = -1;
+
+    void *const physicsWorld = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_6645E0()));
+    void *nextState = state;
+
+    if (G4_VCALL<uint8_t>(physicsWorld, 48, &rayInput, &rayResult) == 0)
+    {
+        UpdateArrowSceneNodeTransform(arrow);
+    }
+    else
+    {
+        SetArrowNeedsTransformUpdate(arrow, true);
+        GetArrowState(arrow)->isStuck = 1;
+
+        PhysicsBody *const hitBody = rayResult.hitBody;
+        if (hitBody != nullptr && hitBody->getUserData() != nullptr)
+        {
+            void *const hitObj = hitBody->getUserData();
+            if (hitObj != reinterpret_cast<void *>(static_cast<uintptr_t>(arrow->m_field310)))
+            {
+                arrow->m_field310 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(hitObj));
+                auto *const callbackOwner = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(arrow->m_field2DC[1]));
+                const int32_t callbackParam = static_cast<int32_t>(arrow->m_field2DC[2]);
+                if (callbackOwner != nullptr && callbackParam != 0)
+                {
+                    sub_5E3BB0(
+                        callbackOwner,
+                        callbackParam,
+                        static_cast<int *>(hitObj),
+                        static_cast<int>(reinterpret_cast<uintptr_t>(&rayResult)),
+                        1.0f);
+                }
+
+                if (RttiInheritsFrom(hitObj, &dword_20D75F0))
+                {
+                    Arrow_StepFlightCollision(
+                        static_cast<int32_t>(reinterpret_cast<uintptr_t>(arrow)),
+                        reinterpret_cast<float *>(&rayResult),
+                        static_cast<int32_t>(reinterpret_cast<uintptr_t>(hitObj)));
+                }
+                else if (RttiInheritsFrom(hitObj, &dword_20D68D0))
+                {
+                    auto *const vehicleWords = static_cast<uint32_t *>(hitObj);
+                    if (vehicleWords[195] != 0)
+                    {
+                        if (reinterpret_cast<const uint8_t *>(vehicleWords)[396] == 0)
+                            GetArrowState(arrow)->isStuck = 0;
+                        HandleArrowVehicleImpact(arrow, reinterpret_cast<const float *>(&rayResult), vehicleWords);
+                    }
+                }
+            }
+        }
+        else
+        {
+            HandleArrowGroundImpact(arrow, rayResult.hitPos);
+        }
+
+        if (GetArrowNeedsTransformUpdate(arrow))
+            UpdateArrowSceneNodeTransform(arrow);
+
+        if (state->isStuck != 0)
+        {
+            // Transition to ArrowStuckState (off_204B818 / VehicleCollisionDamageFunctor);
+            // Arrow::Update deletes the previous state and binds ownerArrow = this.
+            void *const stuckMem = reinterpret_cast<void *>(
+                static_cast<uintptr_t>(static_cast<uint32_t>(opNew(sizeof(VehicleCollisionDamageFunctor)))));
+            auto *const stuckState = new (stuckMem) VehicleCollisionDamageFunctor();
+            nextState = stuckState;
+        }
+    }
+
+    if (rayResult.hitBody != nullptr)
+        sub_5459F0(&rayResult.hitBody, reinterpret_cast<uint8_t *>(rayResult.hitBody) + 4);
+
+    return static_cast<int32_t>(reinterpret_cast<uintptr_t>(nextState));
+}
+
+// ----------------------------------------------------------------------------
+// Function: Arrow::LaunchFromMatrix  (binary VA: 0x64a950)
 // Original: sub_64A950
 // ----------------------------------------------------------------------------
 int sub_64A950(int a1, uint32_t *a2)
 {
-  alignas(16) uint32_t v3[16];
-  alignas(16) float v4[32];
-  alignas(16) float v5[19];
+    auto *const arrow = reinterpret_cast<Arrow *>(static_cast<uintptr_t>(a1));
+    arrow->m_isPooled = false;
+    std::memcpy(&arrow->m_mat21C, a2, sizeof(G4Mat4f));
 
-  *(uint8_t *)(a1 + 728) = 0;
-  *(uint32_t *)(a1 + 540) = *a2;
-  *(uint32_t *)(a1 + 544) = a2[1];
-  *(uint32_t *)(a1 + 548) = a2[2];
-  *(uint32_t *)(a1 + 552) = a2[3];
-  *(uint32_t *)(a1 + 556) = a2[4];
-  *(uint32_t *)(a1 + 560) = a2[5];
-  *(uint32_t *)(a1 + 564) = a2[6];
-  *(uint32_t *)(a1 + 568) = a2[7];
-  *(uint32_t *)(a1 + 572) = a2[8];
-  *(uint32_t *)(a1 + 576) = a2[9];
-  *(uint32_t *)(a1 + 580) = a2[10];
-  *(uint32_t *)(a1 + 584) = a2[11];
-  *(uint32_t *)(a1 + 588) = a2[12];
-  *(uint32_t *)(a1 + 592) = a2[13];
-  *(uint32_t *)(a1 + 596) = a2[14];
-  *(uint32_t *)(a1 + 600) = a2[15];
-  memset(v3, 0, sizeof(v3));
-  memset(v4, 0, 0x40u);
-  v4[0] = 1.0;
-  v4[5] = 1.0;
-  v4[10] = 1.0;
-  v4[15] = 1.0;
-  v4[12] = *(float *)(a1 + 484);
-  v4[13] = *(float *)(a1 + 488);
-  v4[14] = *(float *)(a1 + 492);
-  sub_5F87C0(v5, (float *)(a1 + 540), v4);
-  std::memcpy(v3, v5, sizeof(v3));
-  *(float *)(a1 + 500) = v5[12];
-  *(uint32_t *)(a1 + 504) = v3[13];
-  *(uint32_t *)(a1 + 508) = v3[14];
-  sub_6544F0(a1 + 524, a1 + 540);
-  return sub_6469C0((float *)a1);
+    const G4Vec3f pivotOffset = ReadVec3FromWords(&arrow->m_field1CC[6]);
+    G4Mat4f pivotMat{};
+    pivotMat.m[0] = 1.0f;
+    pivotMat.m[5] = 1.0f;
+    pivotMat.m[10] = 1.0f;
+    pivotMat.m[15] = 1.0f;
+    pivotMat.m[12] = pivotOffset.x;
+    pivotMat.m[13] = pivotOffset.y;
+    pivotMat.m[14] = pivotOffset.z;
+
+    G4Mat4f combinedMat{};
+    sub_5F87C0(combinedMat.m, arrow->m_mat21C.m, pivotMat.m);
+    arrow->m_currentPos = G4Vec3f{ combinedMat.m[12], combinedMat.m[13], combinedMat.m[14] };
+
+    sub_6544F0(&arrow->m_quat20C.x, arrow->m_mat21C.m);
+    return UpdateArrowSceneNodeTransform(arrow);
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_64B050  (binary VA: 0x64b050)
+// Function: Cannonball::InitPhysicsBody  (binary VA: 0x64b050)
 // Original: sub_64B050
 // ----------------------------------------------------------------------------
 int sub_64B050(const void *a1_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_64b050)((uint32_t)a1);
+    InitCannonballPhysicsBody(reinterpret_cast<Cannonball *>(const_cast<void *>(a1_ptr)));
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_64BF30  (binary VA: 0x64bf30)
+// Function: Cannonball::grabSceneNode bridge  (binary VA: 0x64bf30)
 // Original: sub_64BF30
 // ----------------------------------------------------------------------------
 int sub_64BF30(int a1)
 {
-  reinterpret_cast<Cannonball *>(static_cast<uintptr_t>(a1))->Cannonball::grabSceneNode(false);
-  return 0;
+    reinterpret_cast<Cannonball *>(static_cast<uintptr_t>(a1))->Cannonball::grabSceneNode(false);
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_64BF50  (binary VA: 0x64bf50)
-// Original: Cannonball::Cannonball(const Cannonball&)
+// Function: Cannonball::Cannonball(const Cannonball&)  (binary VA: 0x64bf50)
+// Original: sub_64BF50
 // ----------------------------------------------------------------------------
 int sub_64BF50(int a1, int a2)
 {
-  auto *self = reinterpret_cast<Cannonball *>(static_cast<uintptr_t>(a1));
-  auto *src = reinterpret_cast<const Cannonball *>(static_cast<uintptr_t>(a2));
+    auto *const self = reinterpret_cast<Cannonball *>(static_cast<uintptr_t>(a1));
+    auto *const src = reinterpret_cast<const Cannonball *>(static_cast<uintptr_t>(a2));
 
-  sub_C1A3E0(a1, static_cast<int>(reinterpret_cast<uintptr_t>("LevelObject")));
-  *reinterpret_cast<uint32_t *>(self) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204BA48));
-  *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(self) + 12) =
-    static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204BBC4));
+    sub_C1A3E0(a1, static_cast<int>(reinterpret_cast<uintptr_t>("LevelObject")));
+    *reinterpret_cast<uint32_t *>(self) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204BA48));
+    *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(self) + 12) =
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204BBC4));
 
-  self->m_physicsBody = nullptr;
-  g4_std::string::construct_copy(&self->m_physicsFile, const_cast<G4CowStringSlot *>(&src->m_physicsFile));
-  self->m_restitution = src->m_restitution;
-  self->m_friction = src->m_friction;
-  self->m_field1DC = src->m_field1DC;
+    self->m_physicsBody = nullptr;
+    g4_std::string::construct_copy(&self->m_physicsFile, const_cast<G4CowStringSlot *>(&src->m_physicsFile));
+    self->m_restitution = src->m_restitution;
+    self->m_friction = src->m_friction;
+    self->m_field1DC = src->m_field1DC;
 
-  self->m_emitter.m_emitterId = -1;
-  self->m_emitter.m_groupId = -1;
-  for ( int i = 0; i < 5; ++i )
-    self->m_emitter.m_data[i] = 0;
-  self->m_emitter.m_vptr = const_cast<void *>(reinterpret_cast<const void *>(&off_208D8A8));
+    self->m_emitter.m_emitterId = -1;
+    self->m_emitter.m_groupId = -1;
+    for (int i = 0; i < 5; ++i)
+        self->m_emitter.m_data[i] = 0;
+    self->m_emitter.m_vptr = const_cast<void *>(reinterpret_cast<const void *>(&off_208D8A8));
 
-  self->m_collisionEnergySoft = src->m_collisionEnergySoft;
-  self->m_collisionEnergyHard = src->m_collisionEnergyHard;
-  self->m_soundSet = src->m_soundSet;
-  self->m_mass = src->m_mass;
-  self->m_npcMass = src->m_npcMass;
-  self->m_elasticity = src->m_elasticity;
-  self->m_collisionSoftSound.data = reinterpret_cast<char *>(&dword_213B814);
-  self->m_collisionHardSound.data = reinterpret_cast<char *>(&dword_213B814);
-  self->m_maxAfterHitVelocity = src->m_maxAfterHitVelocity;
-  self->m_speedReductionStep = src->m_speedReductionStep;
-  self->m_afterHitVelocitySameness = src->m_afterHitVelocitySameness;
-  self->m_timer = src->m_timer;
-  self->m_useAbility = src->m_useAbility;
-  self->m_force = src->m_force;
-  self->m_physicsInnerRadius = src->m_physicsInnerRadius;
-  self->m_physicsOuterRadius = src->m_physicsOuterRadius;
-  self->m_projectileOID = src->m_projectileOID;
-  self->m_damage = src->m_damage;
-  self->m_aoeInnerRadius = src->m_aoeInnerRadius;
-  self->m_aoeOuterRadius = src->m_aoeOuterRadius;
+    self->m_collisionEnergySoft = src->m_collisionEnergySoft;
+    self->m_collisionEnergyHard = src->m_collisionEnergyHard;
+    self->m_soundSet = src->m_soundSet;
+    self->m_mass = src->m_mass;
+    self->m_npcMass = src->m_npcMass;
+    self->m_elasticity = src->m_elasticity;
+    self->m_collisionSoftSound.data = reinterpret_cast<char *>(&dword_213B814);
+    self->m_collisionHardSound.data = reinterpret_cast<char *>(&dword_213B814);
+    self->m_maxAfterHitVelocity = src->m_maxAfterHitVelocity;
+    self->m_speedReductionStep = src->m_speedReductionStep;
+    self->m_afterHitVelocitySameness = src->m_afterHitVelocitySameness;
+    self->m_timer = src->m_timer;
+    self->m_useAbility = src->m_useAbility;
+    self->m_force = src->m_force;
+    self->m_physicsInnerRadius = src->m_physicsInnerRadius;
+    self->m_physicsOuterRadius = src->m_physicsOuterRadius;
+    self->m_projectileOID = src->m_projectileOID;
+    self->m_damage = src->m_damage;
+    self->m_aoeInnerRadius = src->m_aoeInnerRadius;
+    self->m_aoeOuterRadius = src->m_aoeOuterRadius;
 
-  self->m_objManager = src->m_objManager;
-  self->m_type = src->m_type;
-  g4_std::string::assign_str(&self->m_id, const_cast<G4CowStringSlot *>(&src->m_id));
-  self->m_flags = src->m_flags;
+    self->m_objManager = src->m_objManager;
+    self->m_type = src->m_type;
+    g4_std::string::assign_str(&self->m_id, const_cast<G4CowStringSlot *>(&src->m_id));
+    self->m_flags = src->m_flags;
 
-  uint32_t *clonedNodeRef = nullptr;
-  auto *srcNode = static_cast<uint32_t *>(src->m_sceneNode);
-  (*(void (**)(uint32_t **, int))(*srcNode + 224))(
-    &clonedNodeRef,
-    static_cast<int>(reinterpret_cast<uintptr_t>(srcNode)));
+    auto *const srcNode = static_cast<uint32_t *>(src->m_sceneNode);
+    uint32_t *clonedNodeRef = G4_VCALL<G4IntrusivePtrSret>(srcNode, 224).ptr;
 
-  uint32_t *newNode = nullptr;
-  uint32_t *swapNode = clonedNodeRef;
-  if ( clonedNodeRef != nullptr )
-  {
-    __sync_add_and_fetch(
-      reinterpret_cast<volatile int32_t *>(
-        reinterpret_cast<char *>(clonedNodeRef) + *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(*clonedNodeRef - 16)) + 4),
-      1u);
-    newNode = swapNode;
-  }
-  auto *prevNode = static_cast<uint32_t *>(self->m_sceneNode);
-  self->m_sceneNode = newNode;
-  swapNode = prevNode;
-  sub_5EDFE0(&swapNode);
-  sub_5EDFE0(&clonedNodeRef);
+    uint32_t *newNode = nullptr;
+    uint32_t *swapNode = clonedNodeRef;
+    if (clonedNodeRef != nullptr)
+    {
+        __sync_add_and_fetch(
+            reinterpret_cast<volatile int32_t *>(
+                reinterpret_cast<char *>(clonedNodeRef) +
+                *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(*clonedNodeRef - 16)) + 4),
+            1u);
+        newNode = swapNode;
+    }
+    auto *const prevNode = static_cast<uint32_t *>(self->m_sceneNode);
+    self->m_sceneNode = newNode;
+    swapNode = prevNode;
+    sub_5EDFE0(&swapNode);
+    sub_5EDFE0(&clonedNodeRef);
 
-  sub_64B050(self);
-  if ( byte_20D4D70 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4D70)) != 0 )
-  {
-    sub_5BEF40(&unk_20D4D80);
-    _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4D70));
-    __cxa_atexit((void (*)(void *))sub_5BEE10, &unk_20D4D80, &unk_20D1280);
-  }
-  void *worldSceneMgr = (byte_20D4D84 == 0) ? &unk_20D4D80 : nullptr;
-  int rootSceneNode = sub_5B9810(worldSceneMgr);
-  auto addChildFn = *reinterpret_cast<void (**)(int, uint32_t **)>(
-    static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(rootSceneNode)) + 104));
-  auto *ownSceneNode = reinterpret_cast<uint32_t *>(const_cast<void *>(sub_C11040(self)));
-  uint32_t *childRef = nullptr;
-  sub_621930(reinterpret_cast<uint32_t *>(&childRef), ownSceneNode);
-  addChildFn(rootSceneNode, &childRef);
-  sub_5EDFE0(&childRef);
-  return sub_C10F90(a1, 3, 1);
+    InitCannonballPhysicsBody(self);
+
+    void *const worldSceneMgr = GetWorldSceneManagerSingleton();
+    void *const rootSceneNode = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_5B9810(worldSceneMgr)));
+    AddSceneNodeChild(rootSceneNode, const_cast<void *>(sub_C11040(self)));
+    return sub_C10F90(a1, 3, 1);
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_653170  (binary VA: 0x653170)
+// Function: Arrow::GetRtti bridge  (binary VA: 0x653170)
 // Original: sub_653170
 // ----------------------------------------------------------------------------
-int * sub_653170()
+int *sub_653170()
 {
-  return const_cast<int *>(static_cast<const int *>(Arrow::GetRttiStatic()));
+    return const_cast<int *>(static_cast<const int *>(Arrow::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_653190  (binary VA: 0x653190)
+// Function: Arrow::grabSceneNode bridge  (binary VA: 0x653190)
 // Original: sub_653190
 // ----------------------------------------------------------------------------
 int sub_653190()
 {
-  return 0;
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_6531C0  (binary VA: 0x6531c0)
+// Function: Arrow::OnReturnToPool bridge  (binary VA: 0x6531c0)
 // Original: sub_6531C0
 // ----------------------------------------------------------------------------
 int sub_6531C0(uint8_t *a1)
 {
-  reinterpret_cast<Arrow *>(a1)->Arrow::OnReturnToPool();
-  return 0;
+    reinterpret_cast<Arrow *>(a1)->Arrow::OnReturnToPool();
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_6531F0  (binary VA: 0x6531f0)
+// Function: Cannonball::GetRtti bridge  (binary VA: 0x6531f0)
 // Original: sub_6531F0
 // ----------------------------------------------------------------------------
-int * sub_6531F0()
+int *sub_6531F0()
 {
-  return const_cast<int *>(static_cast<const int *>(Cannonball::GetRttiStatic()));
+    return const_cast<int *>(static_cast<const int *>(Cannonball::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_653230  (binary VA: 0x653230)
+// Function: Cannonball::OnReturnToPool bridge  (binary VA: 0x653230)
 // Original: sub_653230
 // ----------------------------------------------------------------------------
 int sub_653230(int a1)
 {
-  reinterpret_cast<Cannonball *>(static_cast<uintptr_t>(a1))->Cannonball::OnReturnToPool();
-  return 0;
+    reinterpret_cast<Cannonball *>(static_cast<uintptr_t>(a1))->Cannonball::OnReturnToPool();
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_653250  (binary VA: 0x653250)
+// Function: Cannonball::GetPhysicsBody bridge  (binary VA: 0x653250)
 // Original: sub_653250
 // ----------------------------------------------------------------------------
 int sub_653250(int a1)
 {
-  return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<const Cannonball *>(static_cast<uintptr_t>(a1))->Cannonball::GetPhysicsBody()));
+    return static_cast<int>(reinterpret_cast<uintptr_t>(
+        reinterpret_cast<const Cannonball *>(static_cast<uintptr_t>(a1))->Cannonball::GetPhysicsBody()));
 }
 

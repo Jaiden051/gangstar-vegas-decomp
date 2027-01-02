@@ -1230,3 +1230,319 @@ x86_va,old_name,new_name,evidence,confidence
 0x13d3440,sub_13D3440,grapher::InitGraphDebugControllerIosBase,Static module ctor constructing std::ios_base::Init at unk_2119734 and registering __cxa_atexit,high
 0x13d3520,sub_13D3520,GLFUtils::ListDir_InsertFileEntryUnique,"std::_Rb_tree<string, pair<const string, FileListEntry>>::_M_insert_unique; called only by GLFUtils::ListDir(std::map&) at grapher_internal.cpp:10321",high
 0x13d4900,sub_13D4900,grapher::InitGrapherUtilsIosBase,Static module ctor constructing std::ios_base::Init at unk_211973C and registering __cxa_atexit,high
+0x5a7c20,sub_5A7C20,Weapon::DBG_Draw,LevelObject::DBG_Draw override at off_20498E8 [7] (nop),high
+0x5a7c30,sub_5A7C30,Weapon::getWeaponShootStart,Vtable slot [96] at off_20498E8 (SysV sret G4Vec3f delegating to m_shootBehavior->vslot7_getMuzzlePos),high
+0x5a7c60,sub_5A7C60,Weapon::GetSecondaryNodePointer,LevelObject override at off_20498E8 [83]; returns WeaponShootBehaviorProjectile::m_projectileRootNode when m_mountedType >= 0,high
+0x5a8b80,sub_5A8B80,Weapon::dropSceneNode,LevelObject::dropSceneNode override at off_20498E8 [21],high
+0x5ac530,g4r_5ac530,Weapon::update,"Vtable slot [92] at off_20498E8; migrated from g4r_5ac530 (updates LevelObject, aim behavior, and in-vehicle pitch interpolator quaternion)",high
+0x5b17f0,sub_5B17F0,Weapon::HasValidWeaponInfo,Checks 0 <= m_weaponInfoID (+0x1f0) < g_weaponInfoCount (dword_20D7DA0),high
+0x5b1820,sub_5B1820,Weapon::GetWeaponInfoID,Returns m_weaponInfoID (+0x1f0),high
+0x5b1840,sub_5B1840,Weapon::GetGripType,"Returns m_field208 (+0x208), loaded from WeaponInfoStruct +0x18 and mapped to weapon anim IDs by 0x5b1850/0x5b1880",medium
+0x5b1850,sub_5B1850,Weapon::GetPrimaryAnimIdForGripType,"Maps m_field208 (+0x208) 4->34, 5->35, else 32 (verified x86)",medium
+0x5b1880,sub_5B1880,Weapon::GetAnimIdFromWeaponInfo,"Migrated from g4r_5b1880; maps m_field208 (+0x208) 4->37, 5->38, 6->39, else 36 (verified x86)",high
+0x5b18b0,sub_5B18B0,Weapon::GetAmmoType,Returns m_ammoType (+0x250),high
+0x5b18c0,sub_5B18C0,Weapon::GetAngle,Returns m_angle (+0x218),high
+0x5b18d0,sub_5B18D0,Weapon::VerifyClip,Calls m_clip.VerifyAndRepair() at +0x21c,high
+0x5b1900,sub_5B1900,Weapon::GetClip,Calls m_clip.GetRawValue() at +0x21c,high
+0x5b1940,sub_5B1940,Weapon::GetInvConeZoomTime,Returns m_invConeZoomTime (+0x22c); 2 G4C softfp callers,high
+0x5b1960,sub_5B1960,Weapon::SetClip,Sets m_clip (+0x21c) and notifies m_shootBehavior->vslot14_onToggle,high
+0x5b19d0,sub_5B19D0,Weapon::IsMounted,Returns m_mountedType (+0x2ac) >= 0,high
+0x5b1a00,sub_5B1A00,Weapon::UsesAmmo,"Reads WeaponInfoStruct[m_weaponInfoID]+0x1c byte (used by HudButtons usesAmmo, ReloadFromInventory, GetAbilityModifier)",high
+0x5b1a50,sub_5B1A50,Weapon::IsMeleeOrFists,Returns m_weaponCategory == 1 || m_weaponSlotIndex == 126,high
+0x5b1a70,sub_5B1A70,Weapon::IsFists,Returns m_weaponSlotIndex (+0x1ec) == 126,high
+0x5b1ab0,sub_5B1AB0,Weapon::UsesPreset37Aim,Reads WeaponInfoStruct[m_weaponInfoID]+0x25 byte selecting WeaponAimBehaviorPreset37,high
+0x5b1ae0,sub_5B1AE0,Weapon::UsesPreset36Aim,Reads WeaponInfoStruct[m_weaponInfoID]+0x24 byte selecting WeaponAimBehaviorPreset36,high
+0x5b1b10,sub_5B1B10,Weapon::IsVehicleMountedWeapon,Returns (m_weaponFlags (+0x258) & 0x4) != 0,high
+0x5b1b30,sub_5B1B30,Weapon::HasWeaponFlag08,Returns (m_weaponFlags (+0x258) & 0x8) != 0 (multi-muzzle Flag8 behavior),medium
+0x5b1b70,sub_5B1B70,Weapon::HasWeaponFlag400,Returns (m_weaponFlags (+0x258) & 0x400) != 0,medium
+0x5b1b90,sub_5B1B90,Weapon::HasWeaponFlag2000,Returns (m_weaponFlags (+0x258) & 0x2000) != 0,medium
+0x5b1bb0,sub_5B1BB0,Weapon::IsWeaponType10,Returns WeaponInfoStruct[m_weaponInfoID].weaponCategory (+0x10) == 10,medium
+0x5b1be0,sub_5B1BE0,Weapon::IsBowWeapon,Returns WeaponInfoStruct[m_weaponInfoID].weaponCategory (+0x10) == 5 (Bow/Arrow),high
+0x5b1c10,sub_5B1C10,Weapon::IsBfgWeapon,Returns WeaponInfoStruct[m_weaponInfoID].weaponCategory (+0x10) == 9 (BFG/Charge),high
+0x5b1c40,sub_5B1C40,Weapon::IsShootSoundVXN,Returns m_shootSoundIsVXN (+0x29c),high
+0x5b1c50,sub_5B1C50,Weapon::HasWeaponFlag800,Returns (m_weaponFlags (+0x258) & 0x800) != 0,medium
+0x5b1c70,sub_5B1C70,Weapon::MarkShotFired,Stores g_gameTimeMs (dword_20DDD80) into m_lastShootTimeMs (+0x28c),high
+0x5b1c90,sub_5B1C90,Weapon::GetAbilityModifier,Queries Fists_/Melee_/Handgun_/SMG_/Shotgun_/Rifle_/Heavy_/Sniper_ ability modifiers; 4 G4C softfp callers,high
+0x5b2060,sub_5B2060,Weapon::GetEffectiveShootFrequency,Returns round(m_shootFrequency * GetAbilityModifier(6)),high
+0x5b20c0,sub_5B20C0,Weapon::GetEffectiveMeleeDamage,Computes round((baseMeleeDamage + m_field27C) * GetAbilityModifier(isFierce ? 1 : 0)) for player or NPC (verified x86),high
+0x5b21a0,sub_5B21A0,Weapon::GetEffectiveDamage,Returns round((m_damage + m_field264) * GetAbilityModifier(2)),high
+0x5b2200,sub_5B2200,Weapon::GetEffectiveDamagePerPellet,Returns round((m_damagePerPellet + m_field264) * GetAbilityModifier(2)),high
+0x5b2260,sub_5B2260,Weapon::GetEffectiveRadius,Returns round(m_radius * GetAbilityModifier(7)),high
+0x5b22c0,sub_5B22C0,Weapon::GetEffectiveMaxAmmo,Returns round(m_maxAmmo.GetRawValue() * GetAbilityModifier(5)),high
+0x5b2340,sub_5B2340,Weapon::GetEffectiveClipSize,Returns m_clipSize scaled by ability modifier 4 (unscaled when m_weaponInfoID == 0),high
+0x5b23d0,sub_5B23D0,Weapon::CanFireNow,Checks optional mesh visibility and fire-rate cooldown elapsed since m_lastShootTimeMs (verified x86),high
+0x5b2500,sub_5B2500,Weapon::PostLoadProperties,LevelObject::PostLoadProperties override at off_20498E8 [1],high
+0x5b2b10,sub_5B2B10,Weapon::ReloadFromInventory,Refills m_clip from inventory reserve ammo (sub_8ED5B0/sub_8EDC30/sub_8ED440) and triggers shootBehavior anim state 2 (verified x86),high
+0x5b2d10,sub_5B2D10,Weapon::SetFlag304,"Sets m_flag304 (+0x304) when !(m_weaponFlags & 4); x86 takes (Weapon*, bool), fused as int64_t",high
+0x5b2d30,sub_5B2D30,Weapon::SetInVehicleAimPitch,"Clamps pitch to [m_inVehicleAimingMinPitch, m_inVehicleAimingMaxPitch] and configures Euler pitch interpolator m_field2C4 (verified x86)",high
+0x5b2e40,sub_5B2E40,Weapon::AttachBowArrowToShooterHand,"When IsBowWeapon (category 5), delegates to sub_636C50(m_shootBehavior, shooter) (verified x86)",high
+0x5b2ea0,sub_5B2EA0,Weapon::DetachBowArrowFromShooterHand,"When IsBowWeapon (category 5), delegates to sub_6371A0(m_shootBehavior) (verified x86)",high
+0x5b2f00,sub_5B2F00,Weapon::ConsumeClipAmmo,Decrements m_clip (+0x21c) and notifies m_shootBehavior->vslot14_onToggle,high
+0x5b2f70,sub_5B2F70,Weapon::ResetVFX,Calls m_vfxBehavior->vslot6_reset() (+0x18),high
+0x5b2f90,sub_5B2F90,Weapon::TriggerVFXUpdate4,Calls m_vfxBehavior->vslot2_update(4) (+0x08),high
+0x5b2fc0,sub_5B2FC0,Weapon::TriggerVFXUpdate0,Calls m_vfxBehavior->vslot2_update(0) (+0x08),high
+0x5b2ff0,sub_5B2FF0,Weapon::GetShootSubStateOrSceneNode,"Calls m_shootBehavior->vslot10_getSubState(), falling back to GetGlitchSceneNode()",medium
+0x5b3030,sub_5B3030,Weapon::GetMountedSecondaryNode,"Returns GetSecondaryNodePointer() (m_projectileRootNode when m_mountedType >= 0, else nullptr)",high
+0x5b3050,sub_5B3050,Weapon::StopShootBehaviorIfApplicable,"Calls m_shootBehavior->vslot5_stop() when scene node exists and weapon usesAmmo, usesPreset36Aim, or is melee (verified x86)",high
+0x5b30d0,sub_5B30D0,Weapon::CanShootBehaviorIfApplicable,"Calls m_shootBehavior->vslot6_canShoot() when scene node exists and weapon usesAmmo, usesPreset36Aim, or is melee (verified x86)",high
+0x5b3150,sub_5B3150,Weapon::GetBulletForceFloat,Converts uint32_t m_aimData.m_bulletForce (+0x37c) to float; 2 G4C softfp callers,high
+0x5b3190,sub_5B3190,Weapon::IsAimReady,Calls m_aimBehavior->vslot5_isReady() (+0x14),high
+0x5b31b0,sub_5B31B0,Weapon::SetIrradianceEnabled,Calls LevelObject_SetIrradianceEnabled (sub_C18150) and updates secondary node irradiance via sub_C182B0 (verified x86),high
+0x5be440,sub_5BE440,Weapon::ApplyMaterialSkinToSceneNode,"Vtable slot [95] at off_20498E8 (named Weapon::shoot in Weapon.h); migrated from g4r_5be440, binds diffuse-sampler and selects Basic/NormalMap/Gold shader techniques",high
+0x5be8f0,sub_5BE8F0,Weapon::AttachObjectToMuzzleNode,Attaches LevelObject scene node to m_shootBehavior->vslot9_getState() node,high
+0x5beaf0,sub_5BEAF0,Weapon::grabSceneNode,LevelObject::grabSceneNode override at off_20498E8 [20],high
+0x5c23f0,sub_5C23F0,Weapon::DeclareProperties,Registers Weapon XML properties at off_20498E8 [0],high
+0x5ce4b0,sub_5CE4B0,Weapon::~Weapon,Non-virtual thunk -12 to D1 destructor at off_2049A74 [0],high
+0x5ce4c0,sub_5CE4C0,Weapon::~Weapon,D1 destructor at off_20498E8 [2],high
+0x5ce620,sub_5CE620,Weapon::~Weapon,Non-virtual thunk -12 to D0 destructor at off_2049A74 [1],high
+0x5ce630,sub_5CE630,Weapon::~Weapon,D0 deleting destructor at off_20498E8 [3],high
+0x5ce670,sub_5CE670,Weapon::Weapon,C1 constructor initializing 0x3d8-byte Weapon and sfx_weapon_dry,high
+0x5cf420,sub_5CF420,Weapon::TryShoot,Vtable slot [91] at off_20498E8 (vslot91_updateAim),high
+0x5e6740,sub_5E6740,Weapon::GetRtti,Returns &dword_20D4404 at off_20498E8 [4],high
+0x5e6760,sub_5E6760,Weapon::hasMesh,Vtable slot [93] at off_20498E8,high
+0x5e6780,sub_5E6780,Weapon::release,Vtable slot [94] at off_20498E8 (nop),high
+0x5e79c0,sub_5E79C0,WeaponryManager::~WeaponryManager,D1 destructor at off_204A6C0 [0]; LinkerSymbolBridge.inl:1151,high
+0x5ea610,sub_5EA610,WeaponryManager::~WeaponryManager,D0 destructor at off_204A6C0 [1],high
+0x5f1cc0,sub_5F1CC0,WeaponAimData::DeclareProperties,Registers BfgChargeTime/AnimationSwitchDelayMax/cannonBallSpeed/substepCount XML properties,high
+0x5f6bc0,sub_5F6BC0,Weapon::CreateFactory,Allocates and loads Weapon instance from XML (string 'Weapon'),high
+0x61ffb0,sub_61FFB0,InvertMatrix4x4,"4x4 matrix cofactor inversion with 1e-8 determinant threshold (GCC regparm(eax), 2 G4C callers)",high
+0x636c50,sub_636C50,WeaponShootBehaviorType5::AttachArrowToLeftHand,Migrated from g4r_636c50; attaches m_type5Ref24 to Bip01_L_Hand-node aligned by inverse hold_mark-node transform,high
+0x6371a0,sub_6371A0,WeaponShootBehaviorType5::RestoreArrowToBow,"Reattaches m_type5Ref24 to weapon scene node, restores rest transform, and sets anim state 1",high
+0x5a8cd0,sub_5A8CD0,Projectile::PostLoadProperties,LevelObject::PostLoadProperties override at off_2049668 [1]; loads ProjectileInfo +0x2c and +0x80,high
+0x5ac0d0,sub_5AC0D0,Projectile::hide,LevelObject::hide override at off_2049668 [27]; sets scene node visibility false,high
+0x5ac110,sub_5AC110,Projectile::show,LevelObject::show override at off_2049668 [28]; sets scene node visibility true,high
+0x5b0310,sub_5B0310,Projectile::HasValidOID,Checks 0 <= m_projectileOID (+0x234) < dword_20D9400,high
+0x5b0340,sub_5B0340,Projectile::SyncSceneNodeFromPhysicsBody,Copies PhysicsBody::getTransform (+0x1d4) into ISceneNode::setAbsoluteTransformation,high
+0x5b03d0,sub_5B03D0,Projectile::UpdatePhysics,Migrated from g4r_5b03d0; updates homing angular velocity and sets linear velocity along direction * m_fuseTime (+0x258),high
+0x5b0b40,sub_5B0B40,Projectile::CheckCollisionContact,"Inspects first PhysicsCollision contact, filters owner/weapon/owner-vehicle, returns water flag, contact pos, hit object",high
+0x5b0e20,sub_5B0E20,Projectile::GetInfoField24,Reads ProjectileInfo[m_projectileOID]+0x18 from dword_20D93F0 (stride 132),medium
+0x5b0e50,sub_5B0E50,Projectile::IsWithin100mOf,Checks squared 3D distance from GetPosition() to point < 1e8 cm^2 (100 m),high
+0x5b0ed0,sub_5B0ED0,Projectile::HasFuseTime,"Checks m_fuseTime (+0x258, linear propulsion speed) >= 1e-6f",high
+0x5b0f00,sub_5B0F00,Projectile::IsNonFuseNonImpactDetonator,Returns fabs(m_fuseTime) < 1e-6f && !m_explodeOnImpact (+0x25c); identifies thrown grenades,high
+0x5b0f50,sub_5B0F50,Projectile::SetDirectionNormalized,Normalizes 3D direction vector and stores into Projectile +0x240..+0x248,high
+0x5b1030,sub_5B1030,Projectile::GetKillStatCounterId,Reads ProjectileInfo[m_projectileOID]+0x7c (kill stat ID) from dword_20D93F0 (stride 132),high
+0x5b1070,sub_5B1070,ProjectileManager::DestroyAllProjectiles,Deletes all active (+0x14) and pending (+0x08) projectiles while setting m_isClearing (+0x20),high
+0x5b10e0,sub_5B10E0,ProjectileManager::FlushPendingProjectiles,Drains pending m_vec08 (+0x08) into m_activeProjectiles (+0x14),high
+0x5b1270,sub_5B1270,ProjectileManager::UpdateActiveProjectiles,Updates active projectiles or deletes and erases those with m_flags bit 0x400 set,high
+0x5b1320,sub_5B1320,GetCurrentAimTargetPos,0-arg sret G4Vec3f querying targeting singleton unk_20D4E60 (sub_974E20) for target AABB center or transform translation,medium
+0x5b14c0,sub_5B14C0,ProjectileManager::RemoveProjectile,Erases Projectile* from m_activeProjectiles (+0x14) when !m_isClearing,high
+0x5bfe60,sub_5BFE60,ProjectileManager::ProjectileManager,C1 constructor creating ProjectileManagerRoot scene node,high
+0x5c0010,sub_5C0010,ProjectileManager::Clear,Destroys active/pending projectiles and detaches m_rootSceneNode,high
+0x5c00b0,sub_5C00B0,ProjectileManager::~ProjectileManager,D0 deleting destructor at off_2049818 [1],high
+0x5c01a0,sub_5C01A0,ProjectileManager::~ProjectileManager,D1 destructor at off_2049818 [0]; LinkerSymbolBridge.inl:1440,high
+0x5c2070,sub_5C2070,Projectile::DeclareProperties,Registers projectileOID and damageFilterFlags XML properties at off_2049668 [0],high
+0x5cd2f0,sub_5CD2F0,Projectile::Explode,"Detonates projectile: VFX, noise event, SFX, Thrown_Damage/Thrown_Range blast, player kill stats, disable()",high
+0x5cdba0,sub_5CDBA0,Projectile::TickFuseAndDetonate,"Migrated from g4r_5cdba0; handles impact contacts, NPC alerts, bounce SFX, timers, arming distance dud vs Explode()",high
+0x5ce3e0,sub_5CE3E0,Projectile::Update,GameObject::Update override at off_2049668 [6]; syncs body transform and runs physics/fuse when state is 1 or 2,high
+0x5cec00,sub_5CEC00,Projectile::InitSpawnedInstance,"Migrated from g4r_5cec00; assigns m_owner/m_handle27C handles, disables collision, attaches scene node to weapon or owner hand",high
+0x5cef10,sub_5CEF10,ProjectileManager::SpawnProjectile,"Clones Projectile from G4TemplateID, enables/inits it, calls sub_5CEC00, copies owner equipped grenade slot",high
+0x5cf0a0,sub_5CF0A0,Projectile::~Projectile,Non-virtual thunk -12 to D1 destructor at off_2049808 [0],high
+0x5cf0b0,sub_5CF0B0,Projectile::~Projectile,D1 destructor at off_2049668 [2],high
+0x5cf2d0,sub_5CF2D0,Projectile::~Projectile,Non-virtual thunk -12 to D0 destructor at off_2049808 [1],high
+0x5cf2e0,sub_5CF2E0,Projectile::~Projectile,D0 deleting destructor at off_2049668 [3],high
+0x5cf320,sub_5CF320,Projectile::Projectile,C1 constructor initializing 0x288-byte Projectile,high
+0x5d1f50,g4r_5d1f50,Projectile::CreateBody,GameObject::CreateBody override at off_2049668 [91]; migrated from g4r_5d1f50/0x5d1660,high
+0x5d1f80,sub_5D1F80,ProjectileManager::AddPendingProjectile,Migrated from g4r_5d1f80; appends Projectile* to m_vec08 if absent from active and pending vectors,high
+0x5d2060,sub_5D2060,ProjectileManager::Update,Flushes pending projectiles and updates/reaps active projectiles,high
+0x5d2170,sub_5D2170,Projectile::disable,GameObject::disable override at off_2049668 [26]; migrated from g4r_5d2170,high
+0x5d2610,sub_5D2610,Projectile::enable,GameObject::enable override at off_2049668 [25]; migrated from g4r_5d2610,high
+0x5e6700,sub_5E6700,Projectile::GetRtti,Returns &dword_20D4410 at off_2049668 [4],high
+0x5f72a0,sub_5F72A0,Projectile::CreateFactory,Allocates and loads Projectile instance from XML (string 'Projectile'),high
+0x93f690,g4r_93f690,Inventory::Init,Inventory::Init vtable slot [2] at off_20643C8; migrated from g4r_93f690 (also exports Inventory_Init_93f690),high
+0x93fde0,g4r_93fde0,VehicleInventory::Init,VehicleInventory::Init vtable slot [2] at off_2064448; migrated from g4r_93fde0,high
+0x5a7be0,sub_5A7BE0,WeaponAimBehaviorFlag4000::~WeaponAimBehaviorFlag4000,D1 destructor at off_20498C8 [0],high
+0x5a7c00,sub_5A7C00,WeaponAimBehaviorFlag4000::vslot2_init,Vtable slot [2] at off_20498C8; binds shootBehavior and Cannonball/TrajectoryPoint pools,high
+0x5a8850,sub_5A8850,WeaponAimBehaviorFlag4000::~WeaponAimBehaviorFlag4000,D0 deleting destructor at off_20498C8 [1],high
+0x5a88e0,sub_5A88E0,WeaponAimBehaviorFlag4::~WeaponAimBehaviorFlag4,D1 destructor at off_2049648 [0],high
+0x5a8bc0,sub_5A8BC0,WeaponAimBehaviorFlag4::vslot2_init,Vtable slot [2] at off_2049648; creates inner Default/Preset36 aim behavior,high
+0x5a8d60,sub_5A8D60,WeaponAimBehaviorFlag4::vslot4_aim,Vtable slot [4] at off_2049648; delegates aim and advances auxiliary turret index,high
+0x5ac060,sub_5AC060,WeaponAimBehaviorFlag4::~WeaponAimBehaviorFlag4,D0 deleting destructor at off_2049648 [1],high
+0x5b02a0,sub_5B02A0,WeaponAimBehaviorFlag4::WeaponAimBehaviorFlag4,C1 constructor allocating 20-byte TurretRecenterTimer into m_subObj10,high
+0x5b15c0,sub_5B15C0,WeaponShootBehaviorBeam::WeaponShootBehaviorBeam,C1 constructor setting off_2049868 and initializing Cannonball/TrajectoryPoint pool fields,high
+0x5b1700,sub_5B1700,WeaponAimBehaviorFlag4000::WeaponAimBehaviorFlag4000,C1 constructor setting off_20498C8,high
+0x5b1730,sub_5B1730,WeaponAimBehaviorFlag4000::StepTrajectory,Integrates ballistic substep using WeaponAimData::m_trajectoryAcceleration (+0x5c) and m_substepCount (+0x60),high
+0x5c0290,sub_5C0290,WeaponAimBehaviorFlag4::vslot3_update,"Vtable slot [3] at off_2049648; migrated from g4r_5c0290, slews vehicle auxiliary turret pitch/yaw quaternions",high
+0x5c84f0,sub_5C84F0,WeaponAimBehaviorFlag4000::vslot4_aim,"Vtable slot [4] at off_20498C8; migrated from 2-arg g4r_5c84f0 (TU03 bloated 36 args), launches pooled Cannonball",high
+0x5d10b0,sub_5D10B0,WeaponAimBehaviorPreset36::vslot6_applyAim,"Vtable slot [6] at off_2049828; migrated from g4r_5d10b0, spawns and launches Projectile from template",high
+0x5d2930,sub_5D2930,WeaponAimBehaviorFlag4000::UpdateTrajectoryPreview,Migrated from g4r_5d2930 (Option A G4C); integrates ballistic arc across 30 TrajectoryPoint scene nodes,high
+0x5d2d90,sub_5D2D90,WeaponAimBehaviorFlag4000::vslot3_update,"Vtable slot [3] at off_20498C8; migrated from 2-arg g4r_5d2d90 (TU03 bloated 49 args), rotates tower-node/body-node and ticks Cannonball pool",high
+0x5dae10,sub_5DAE10,WeaponShootBehaviorBeam::vslot3_fire,"Vtable slot [3] at off_2049868; migrated from g4r_5dae10, builds Cannonball + 30 TrajectoryPoint pools and resolves cannonball/tower/body nodes",high
+0x5e6790,sub_5E6790,IWeaponShootBehavior::~IWeaponShootBehavior,D1 destructor at off_204A068 [0],high
+0x5e67b0,sub_5E67B0,IWeaponAimBehavior::~IWeaponAimBehavior,D1 destructor at off_2049FE8 [0],high
+0x5e67d0,sub_5E67D0,WeaponShootBehaviorDefault::vslot13_onReload,Vtable slot [13] at off_204B928 (nop),high
+0x5e67e0,sub_5E67E0,WeaponShootBehaviorDefault::vslot14_onToggle,Vtable slot [14] at off_204B928 (nop),high
+0x5e67f0,sub_5E67F0,WeaponShootBehaviorDefault::vslot15_getChargeRatio,Vtable slot [15] at off_204B928 returning 0.0 (keep virtual double),high
+0x5e6800,sub_5E6800,WeaponShootBehaviorDefault::vslot16_getExtraCount,Vtable slot [16] at off_204B928 returning 0,high
+0x5e6810,sub_5E6810,WeaponShootBehaviorDefault::vslot17_updateExtra,Vtable slot [17] at off_204B928 (nop),high
+0x5e6820,sub_5E6820,WeaponAimBehaviorDefault::vslot5_isReady,Vtable slot [5] at off_204B988 returning 1,high
+0x5e6830,sub_5E6830,WeaponAimBehaviorFlag4::vslot5_isReady,Vtable slot [5] at off_2049648 returning 1,high
+0x5e6880,sub_5E6880,WeaponAimBehaviorFlag4000::vslot5_isReady,Vtable slot [5] at off_20498C8 returning 1,high
+0x5e6e10,sub_5E6E10,WeaponAimBehaviorPreset36::~WeaponAimBehaviorPreset36,D1 destructor at off_2049828 [0],high
+0x5e75a0,sub_5E75A0,IWeaponAimBehavior::~IWeaponAimBehavior,D0 deleting destructor at off_2049FE8 [1],high
+0x5e75d0,sub_5E75D0,IWeaponShootBehavior::~IWeaponShootBehavior,D0 deleting destructor at off_204A068 [1],high
+0x5e7990,sub_5E7990,WeaponAimBehaviorPreset36::~WeaponAimBehaviorPreset36,D0 deleting destructor at off_2049828 [1],high
+0x5ee570,sub_5EE570,WeaponShootBehaviorBeam::~WeaponShootBehaviorBeam,D1 destructor at off_2049868 [0],high
+0x5ee6b0,sub_5EE6B0,WeaponShootBehaviorBeam::~WeaponShootBehaviorBeam,D0 deleting destructor at off_2049868 [1],high
+0x61ed40,sub_61ED40,WeaponShootBehaviorDefault::vslot10_getSubState,Vtable slot [10] at off_204B928; returns m_weaponSceneNode (+0x18),high
+0x61ed50,sub_61ED50,WeaponShootBehaviorDefault::vslot12_isAnimState,Vtable slot [12] at off_204B928; compares m_animState (+0x14) == state,high
+0x61ed60,sub_61ED60,WeaponAimBehaviorDefault::vslot2_init,Vtable slot [2] at off_204B988; initializes aim cone range and step per shot,high
+0x61ede0,sub_61EDE0,WeaponVFXBehaviorType9::vslot6_reset,Vtable slot [6] at off_204B9C8 (nop),high
+0x61edf0,sub_61EDF0,WeaponAimBehaviorType9::vslot6_applyAim,Vtable slot [6] at off_204BA08; arms BFG charge timer and stores target/start/end vectors,high
+0x61ee40,sub_61EE40,WeaponShootBehaviorProjectile::vslot10_getSubState,Vtable slot [10] at off_204BC28; returns m_weaponSceneNode (+0x18),high
+0x61ee50,sub_61EE50,WeaponShootBehaviorFlag8::vslot3_fire,Vtable slot [3] at off_204BCC8; validates m_mountedWeaponID against dword_20D9440,high
+0x61ee90,sub_61EE90,WeaponShootBehaviorFlag8::vslot9_getState,Vtable slot [9] at off_204BCC8; returns active muzzle node,high
+0x61eea0,sub_61EEA0,WeaponShootBehaviorFlag8::vslot7_getMuzzlePos,Vtable slot [7] at off_204BCC8 (SysV sret G4Vec3f); returns negated Y-axis of active muzzle world matrix,high
+0x61ef10,sub_61EF10,WeaponAimBehaviorFlag8::vslot3_update,Vtable slot [3] at off_204BD28; forwards update to m_subAim,high
+0x61ef30,sub_61EF30,WeaponAimBehaviorFlag8::vslot4_aim,Vtable slot [4] at off_204BD28; forwards aim and cycles m_currentMuzzleIndex,high
+0x61ef80,sub_61EF80,WeaponAimBehaviorFlag8::~WeaponAimBehaviorFlag8,D1 destructor at off_204BD28 [0],high
+0x61efd0,sub_61EFD0,WeaponShootBehaviorFlag4::vslot9_getState,Vtable slot [9] at off_204BD48; returns active turret barrel or yaw node,high
+0x61f010,sub_61F010,WeaponShootBehaviorFlag4::vslot7_getMuzzlePos,Vtable slot [7] at off_204BD48 (SysV sret G4Vec3f); returns negated Y-axis of active turret muzzle matrix,high
+0x61f080,sub_61F080,WeaponShootBehaviorFlag4::vslot3_fire,Vtable slot [3] at off_204BD48; validates m_mountedWeaponID against dword_20D9440,high
+0x61f1c0,sub_61F1C0,WeaponAimBehaviorFlag8::~WeaponAimBehaviorFlag8,D0 deleting destructor at off_204BD28 [1],high
+0x61f450,sub_61F450,WeaponShootBehaviorDefault::vslot7_getMuzzlePos,Vtable slot [7] at off_204B928 (SysV sret G4Vec3f); returns muzzle forward direction or Weapon::GetFront,high
+0x61f530,sub_61F530,WeaponAimBehaviorFlag8::vslot2_init,Vtable slot [2] at off_204BD28; creates inner Default/Preset36 aim behavior,high
+0x61f720,sub_61F720,WeaponShootBehaviorDefault::vslot6_canShoot,Vtable slot [6] at off_204B928; stops weapon VFX and hides root scene node,high
+0x61f770,sub_61F770,WeaponShootBehaviorDefault::vslot2_init,Vtable slot [2] at off_204B928; calls LevelObject::grabSceneNode(flag) and caches m_field0C,high
+0x61f7c0,sub_61F7C0,WeaponAimBehaviorPreset37::vslot6_applyAim,Vtable slot [6] at off_204B648; triggers area explosion via ExplosionManager (sub_808430),high
+0x61f9c0,sub_61F9C0,WeaponShootBehaviorDefault::vslot11_setAnimState,Vtable slot [11] at off_204B928; plays weapon animation from off_2030898[state],high
+0x61fb00,sub_61FB00,WeaponShootBehaviorType5::vslot14_onToggle,Vtable slot [14] at off_204B848; hides gun_arrow-node and resets anim state to 0 when arg == 0,high
+0x61fb50,sub_61FB50,WeaponShootBehaviorProjectile::vslot9_getState,Vtable slot [9] at off_204BC28; returns primary or dual-wield secondary muzzle node,high
+0x61fb80,sub_61FB80,WeaponShootBehaviorDefault::vslot9_getState,"Vtable slot [9] at off_204B928; returns m_muzzleFlashNode, m_secondarySceneNode, or m_weaponSceneNode",high
+0x61fc50,sub_61FC50,WeaponAimBehaviorType9::vslot5_isReady,Vtable slot [5] at off_204BA08; checks !m_isAimActive && m_elapsedTimeMs < m_bfgChargeMin,high
+0x61fc70,sub_61FC70,WeaponAimBehaviorDefault::vslot3_update,Vtable slot [3] at off_204B988; updates aim cone spread/decay and post-fire anim switch,high
+0x61fde0,sub_61FDE0,ObjectPool_Arrow_Iterator::AdvanceToNextActive,x86 regparm(eax) helper (6 G4C callers); advances ObjectPool<Arrow> iterator index to next slot with isActive != 0,high
+0x6212e0,sub_6212E0,WeaponShootBehaviorProjectile::vslot6_canShoot,Vtable slot [6] at off_204BC28; stops VFX and hides primary and secondary dual-wield scene nodes,high
+0x621880,sub_621880,WeaponAimBehaviorType5::vslot2_init,Vtable slot [2] at off_204B8A8; initializes aim cone and caches Arrow pool pointer from WeaponShootBehaviorType5,high
+0x621960,sub_621960,WeaponShootBehaviorType5::vslot6_canShoot,"Vtable slot [6] at off_204B848; migrated from 1-arg g4r_621960 (TU04 bloated 5 args), hides weapon and active pooled Arrows",high
+0x621f90,sub_621F90,WeaponAimBehaviorType5::vslot3_update,"Vtable slot [3] at off_204B8A8; updates aim cone, ticks active Arrows, and expires Arrows past m_projectileMaxLifeTime",high
+0x622ab0,sub_622AB0,WeaponAimBehaviorDefault::vslot4_aim,"Vtable slot [4] at off_204B988; migrated from g4r_622ab0, computes per-pellet aim/spread rays and dispatches vslot6_applyAim",high
+0x623540,sub_623540,WeaponAimBehaviorVariant::vslot4_aim,Vtable slot [4] at off_204BC88; fires dual-wield weapon (alternating or simultaneous based on sub_5B1C50),high
+0x6235c0,sub_6235C0,WeaponAimBehaviorType5::vslot4_aim,Vtable slot [4] at off_204B8A8; 5-byte jmp thunk to WeaponAimBehaviorDefault::vslot4_aim (0x622ab0),high
+0x625130,sub_625130,WeaponShootBehaviorDefault::vslot5_stop,Vtable slot [5] at off_204B928; shows root scene node and hides child 'pos' node,high
+0x625220,sub_625220,WeaponShootBehaviorProjectile::vslot2_init,"Vtable slot [2] at off_204BC28; migrated from g4r_625220, loads dual-wield BDAE into m_projectileRootNode and grabs primary scene node",high
+0x625330,sub_625330,WeaponShootBehaviorDefault::vslot4_update,Vtable slot [4] at off_204B928; drops owner scene node and releases dummy node refs,high
+0x6253e0,sub_6253E0,WeaponShootBehaviorProjectile::vslot4_update,Vtable slot [4] at off_204BC28; drops scene nodes and detaches/releases m_projectileRootNode,high
+0x6254c0,sub_6254C0,WeaponShootBehaviorProjectile::vslot5_stop,Vtable slot [5] at off_204BC28; shows primary and secondary dual-wield scene nodes and hides 'pos',high
+0x625580,sub_625580,WeaponShootBehaviorType5::vslot5_stop,"Vtable slot [5] at off_204B848; migrated from g4r_625580, shows weapon and active pooled Arrows",high
+0x6256e0,sub_6256E0,WeaponShootBehaviorFlag4::~WeaponShootBehaviorFlag4,D1 destructor at off_204BD48 [0],high
+0x625820,sub_625820,WeaponShootBehaviorFlag4::~WeaponShootBehaviorFlag4,D0 deleting destructor at off_204BD48 [1],high
+0x625970,sub_625970,WeaponShootBehaviorDefault::vslot3_fire,Vtable slot [3] at off_204B928; resolves hand_dummy/rocket_dummy_gun/flash_dummy_gun nodes and weapon animator,high
+0x625c20,sub_625C20,WeaponShootBehaviorProjectile::vslot3_fire,Vtable slot [3] at off_204BC28; configures muzzle_flash-mesh default technique and resolves dual-wield dummy nodes,high
+0x6260c0,sub_6260C0,WeaponShootBehaviorProjectile::vslot8_getMuzzleDir,Vtable slot [8] at off_204BC28 (SysV sret G4Vec3f); returns active muzzle world position or Weapon::GetPosition,high
+0x626120,sub_626120,WeaponShootBehaviorDefault::vslot8_getMuzzleDir,Vtable slot [8] at off_204B928 (SysV sret G4Vec3f); returns active muzzle world position or Weapon::GetPosition,high
+0x636bc0,sub_636BC0,WeaponShootBehaviorType5::WeaponShootBehaviorType5,C1 constructor setting off_204B848,high
+0x637230,sub_637230,WeaponAimBehaviorType5::WeaponAimBehaviorType5,C1 constructor setting off_204B8A8,high
+0x637270,sub_637270,WeaponShootBehaviorDefault::WeaponShootBehaviorDefault,C1 constructor setting off_204B928,high
+0x6372c0,sub_6372C0,WeaponAimBehaviorDefault::WeaponAimBehaviorDefault,C1 constructor setting off_204B988,high
+0x637300,sub_637300,WeaponAimBehaviorType9::WeaponAimBehaviorType9,C1 constructor setting off_204BA08,high
+0x6374a0,sub_6374A0,Cannonball::SetLinearVelocity,Calls Cannonball::m_physicsBody (+0x1cc) vslot +96 with launch velocity vector,high
+0x6374d0,sub_6374D0,Cannonball::ActivateAndShow,Activates Cannonball::m_physicsBody (+0x1cc) vslot +36 and shows GetGlitchSceneNode(),high
+0x637510,sub_637510,Cannonball::GetAgeSeconds,Stub returning 0; called by WeaponAimBehaviorFlag4000::vslot3_update to check Cannonball lifetime,medium
+0x637560,sub_637560,WeaponShootBehaviorProjectile::WeaponShootBehaviorProjectile,C1 constructor setting off_204BC28,high
+0x6375b0,sub_6375B0,WeaponAimBehaviorVariant::WeaponAimBehaviorVariant,C1 constructor setting off_204BC88,high
+0x637600,sub_637600,WeaponAimBehaviorFlag8::WeaponAimBehaviorFlag8,C1 constructor setting off_204BD28,high
+0x637630,sub_637630,WeaponShootBehaviorFlag4::WeaponShootBehaviorFlag4,C1 constructor setting off_204BD48,high
+0x6376b0,sub_6376B0,WeaponShootBehaviorFlag4::SetTargetDirection,Copies G4Vec3f aim direction into m_flag4Fields30 and sets m_flag4Byte3C = 1,high
+0x6376d0,sub_6376D0,WeaponShootBehaviorFlag4::ClearAuxiliaryTurrets,Detaches and releases all MountedWeaponScene::auxiliaryTurret entries in m_flag4Vec,high
+0x637910,sub_637910,WeaponShootBehaviorFlag4::IsTurretReady,Stub returning 1; queried by WeaponAimBehaviorFlag4::vslot3_update and vslot4_aim,medium
+0x637920,sub_637920,MountedWeaponScene::AuxiliaryTurret::AuxiliaryTurret,Initializes 20-byte auxiliaryTurret (3 scene node intrusive_ptrs + yaw/pitch speeds),high
+0x637960,sub_637960,MountedWeaponScene::AuxiliaryTurret::~AuxiliaryTurret,Detaches and releases 3 scene node intrusive_ptrs on auxiliaryTurret,high
+0x638d80,sub_638D80,Cannonball::AttachAndSetTransform,Attaches Cannonball scene node to world root and sets physics/visual 4x4 transform,high
+0x638fa0,sub_638FA0,Arrow::Arrow_CopyCtor,Migrated from g4r_638fa0 (Option A G4C); copy-constructs pooled Arrow from template Arrow and clones scene node,high
+0x639620,sub_639620,WeaponShootBehaviorType5::vslot3_fire,"Vtable slot [3] at off_204B848; migrated from g4r_639620, builds ObjectPool<Arrow> and loads bone hitbox AABBs",high
+0x641c20,sub_641C20,WeaponAimBehaviorType9::ApplyBfgImpulse,"Migrated from g4r_641c20 (x86 regparm(eax,edx)); applies directional BFG damage and vehicle/ragdoll impulse",high
+0x642350,sub_642350,WeaponAimBehaviorType9::TryApplyBfgImpulse,Checks non-self target with (flags & 4) != 0 and dispatches ApplyBfgImpulse (0x641c20),high
+0x6423b0,sub_6423B0,WeaponAimBehaviorType9::ApplyBfgAreaBlast,"Iterates GameObjectManager active list and player character, dispatching ApplyBfgImpulse (0x641c20)",high
+0x6425e0,sub_6425E0,WeaponAimBehaviorType9::vslot3_update,"Vtable slot [3] at off_204BA08; migrated from g4r_6425e0, drives ShockWavePosition/ShockWaveMagnitude BFG charge/decay shader and AoE blast",high
+0x643620,sub_643620,WeaponShootBehaviorFlag8::ClearMuzzleNodes,"Releases m_muzzleNodes refs, clears m_ownerObject handle, resets m_currentMuzzleIndex",high
+0x643680,sub_643680,WeaponShootBehaviorFlag8::WeaponShootBehaviorFlag8,C1 constructor setting off_204BCC8,high
+0x643720,sub_643720,WeaponShootBehaviorFlag8::vslot17_updateExtra,Vtable slot [17] at off_204BCC8; binds owner vehicle and resolves mounted muzzle nodes,high
+0x643a40,sub_643A40,WeaponShootBehaviorFlag8::~WeaponShootBehaviorFlag8,D1 destructor at off_204BCC8 [0],high
+0x643b20,sub_643B20,WeaponShootBehaviorFlag8::~WeaponShootBehaviorFlag8,D0 deleting destructor at off_204BCC8 [1],high
+0x643b60,sub_643B60,WeaponVFXBehaviorDefault::WeaponVFXBehaviorDefault,C1 constructor setting off_204B8E8,high
+0x644460,sub_644460,WeaponVFXBehaviorType9::WeaponVFXBehaviorType9,C1 constructor setting off_204B9C8; LinkerSymbolBridge.inl:7799,high
+0x6444d0,sub_6444D0,WeaponVFXBehaviorProjectile::WeaponVFXBehaviorProjectile,C1 constructor setting off_204BBE8; LinkerSymbolBridge.inl:7787,high
+0x644540,sub_644540,WeaponVFXBehaviorType9::vslot4_triggerAlt,"Vtable slot [4] at off_204B9C8; migrated from g4r_644540, spawns m_muzzleFlashVFX on BFG discharge",high
+0x6446b0,sub_6446B0,WeaponVFXBehaviorDefault::vslot5_spawnImpact,"Vtable slot [5] at off_204B8E8; migrated from g4r_6446b0, spawns m_trailVFX scaled to hit distance",high
+0x6448a0,sub_6448A0,WeaponVFXBehaviorDefault::vslot3_trigger,"Vtable slot [3] at off_204B8E8; migrated from g4r_6448a0, spawns m_muzzleFlashVFX on weapon scene node",high
+0x644a10,sub_644A10,WeaponVFXBehaviorDefault::~WeaponVFXBehaviorDefault,D1 destructor at off_204B8E8 [0],high
+0x644a60,sub_644A60,WeaponVFXBehaviorDefault::~WeaponVFXBehaviorDefault,D0 deleting destructor at off_204B8E8 [1],high
+0x644ac0,sub_644AC0,WeaponVFXBehaviorProjectile::vslot3_trigger,"Vtable slot [3] at off_204BBE8; migrated from g4r_644ac0, spawns dual-wield alternating or simultaneous muzzle VFX",high
+0x644ed0,sub_644ED0,WeaponVFXBehaviorDefault::vslot2_update,"Vtable slot [2] at off_204B8E8; migrated from g4r_644ed0, updates continuous m_fireVFX state (idle/start/fire/end/stop)",high
+0x645150,sub_645150,WeaponAimBehaviorDefault::vslot6_applyAim,"Vtable slot [6] at off_204B988; migrated from g4r_645150, performs weapon raycast, damage, vehicle impulse, impact VFX (via sub_655B00), and bullet trace",high
+0x64ab70,sub_64AB70,WeaponAimBehaviorType5::vslot6_applyAim,"Vtable slot [6] at off_204B8A8; acquires pooled Arrow via sub_656550, attaches ArrowFlightState (off_204B828), and launches Arrow",high
+0x64c270,sub_64C270,WeaponShootBehaviorFlag4::vslot17_updateExtra,"Vtable slot [17] at off_204BD48; migrated from g4r_64c270, instantiates and attaches MountedWeaponScene::auxiliaryTurret entries",high
+0x653320,sub_653320,WeaponAimBehaviorDefault::~WeaponAimBehaviorDefault,D1 destructor at off_204B988 [0],high
+0x653340,sub_653340,IWeaponVFXBehavior::~IWeaponVFXBehavior,D1 destructor at off_204BF08 [0],high
+0x653360,sub_653360,WeaponVFXBehaviorDefault::vslot4_triggerAlt,Vtable slot [4] at off_204B8E8 (nop),high
+0x653370,sub_653370,WeaponVFXBehaviorDefault::vslot6_reset,Vtable slot [6] at off_204B8E8 (nop),high
+0x653380,sub_653380,WeaponVFXBehaviorType9::vslot3_trigger,Vtable slot [3] at off_204B9C8 (nop),high
+0x653390,sub_653390,WeaponShootBehaviorProjectile::vslot13_onReload,Vtable slot [13] at off_204BC28; toggles dual-wield active hand flag (+0x24),high
+0x6533a0,sub_6533A0,WeaponShootBehaviorFlag8::vslot16_getExtraCount,Vtable slot [16] at off_204BCC8; returns m_ownerObject handle,high
+0x6533b0,sub_6533B0,WeaponAimBehaviorFlag8::vslot5_isReady,Vtable slot [5] at off_204BD28 returning 1,high
+0x6533c0,sub_6533C0,WeaponShootBehaviorFlag4::vslot18_getExtraTime,Vtable slot [18] at off_204BD48 returning first turret pitchSpeed + yawSpeed (keep virtual double),high
+0x6533f0,sub_6533F0,WeaponShootBehaviorFlag4::vslot16_getExtraCount,Vtable slot [16] at off_204BD48; returns mounted vehicle/owner object pointer (+0x40),high
+0x653400,sub_653400,WeaponAimBehaviorVariant::~WeaponAimBehaviorVariant,D1 destructor at off_204BC88 [0],high
+0x653420,sub_653420,WeaponAimBehaviorType9::~WeaponAimBehaviorType9,D1 destructor at off_204BA08 [0],high
+0x653440,sub_653440,WeaponAimBehaviorType5::~WeaponAimBehaviorType5,D1 destructor at off_204B8A8 [0],high
+0x653460,sub_653460,WeaponAimBehaviorPreset37::~WeaponAimBehaviorPreset37,D1 destructor at off_204B648 [0],high
+0x653480,sub_653480,WeaponAimBehaviorPreset37::~WeaponAimBehaviorPreset37,D0 deleting destructor at off_204B648 [1],high
+0x6534b0,sub_6534B0,WeaponAimBehaviorType5::~WeaponAimBehaviorType5,D0 deleting destructor at off_204B8A8 [1],high
+0x6534e0,sub_6534E0,WeaponAimBehaviorType9::~WeaponAimBehaviorType9,D0 deleting destructor at off_204BA08 [1],high
+0x653510,sub_653510,WeaponAimBehaviorVariant::~WeaponAimBehaviorVariant,D0 deleting destructor at off_204BC88 [1],high
+0x653540,sub_653540,IWeaponVFXBehavior::~IWeaponVFXBehavior,D0 deleting destructor at off_204BF08 [1],high
+0x653570,sub_653570,WeaponAimBehaviorDefault::~WeaponAimBehaviorDefault,D0 deleting destructor at off_204B988 [1],high
+0x654850,sub_654850,WeaponShootBehaviorDefault::~WeaponShootBehaviorDefault,D1 destructor at off_204B928 [0],high
+0x6548b0,sub_6548B0,WeaponShootBehaviorProjectile::~WeaponShootBehaviorProjectile,D0 deleting destructor at off_204BC28 [1],high
+0x654920,sub_654920,WeaponShootBehaviorProjectile::~WeaponShootBehaviorProjectile,D1 destructor at off_204BC28 [0],high
+0x654990,sub_654990,WeaponShootBehaviorDefault::~WeaponShootBehaviorDefault,D0 deleting destructor at off_204B928 [1],high
+0x654a00,sub_654A00,WeaponShootBehaviorType5::~WeaponShootBehaviorType5,D1 destructor at off_204B848 [0],high
+0x654ab0,sub_654AB0,WeaponShootBehaviorType5::~WeaponShootBehaviorType5,D0 deleting destructor at off_204B848 [1],high
+0x656550,sub_656550,ObjectPool_Arrow::Acquire,Migrated from g4r_656550 (LinkerSymbolBridge.inl:9236 _Z10sub_656550Pj); ages active Arrows and returns free or oldest recycled Arrow,high
+0x6568b0,sub_6568B0,WeaponVFXBehaviorType9::~WeaponVFXBehaviorType9,D1 destructor at off_204B9C8 [0],high
+0x656900,sub_656900,WeaponVFXBehaviorProjectile::~WeaponVFXBehaviorProjectile,D0 deleting destructor at off_204BBE8 [1],high
+0x656960,sub_656960,WeaponVFXBehaviorProjectile::~WeaponVFXBehaviorProjectile,D1 destructor at off_204BBE8 [0],high
+0x6569b0,sub_6569B0,WeaponVFXBehaviorType9::~WeaponVFXBehaviorType9,D0 deleting destructor at off_204B9C8 [1],high
+0x61ed30,sub_61ED30,ArrowStuckState::Apply,Vtable slot [0] at off_204B818; increments elapsedMs (+0x08) and returns this (previously misnamed VehicleCollisionDamageFunctor),high
+0x61f220,sub_61F220,Cannonball::CopyFromTemplate,Vtable slot [92] at off_204BA48; copies m_objManager/m_type/m_id/m_flags from template,high
+0x61f290,sub_61F290,Arrow::CopyFromTemplate,"Vtable slot [92] at off_204B688; copies LevelObject fields, penetration/correction params, and 16 bone AABBs from template",high
+0x61f620,sub_61F620,Cannonball::~Cannonball,Non-virtual thunk -12 to D1 at off_204BBC4 [0],high
+0x61f630,sub_61F630,Cannonball::~Cannonball,D1 destructor at off_204BA48 [2],high
+0x61f6b0,sub_61F6B0,Arrow::~Arrow,Non-virtual thunk -12 to D1 at off_204B804 [0],high
+0x61f6c0,sub_61F6C0,Arrow::~Arrow,D1 destructor at off_204B688 [2],high
+0x61fba0,sub_61FBA0,Arrow::Update,LevelObject::Update override at off_204B688 [6]; ticks m_state (+0x494) and swaps state on transition,high
+0x621540,sub_621540,Arrow::~Arrow,Non-virtual thunk -12 to D0 at off_204B804 [1],high
+0x621550,sub_621550,Arrow::~Arrow,D0 deleting destructor at off_204B688 [3],high
+0x6215c0,sub_6215C0,Cannonball::~Cannonball,Non-virtual thunk -12 to D0 at off_204BBC4 [1],high
+0x6215d0,sub_6215D0,Cannonball::~Cannonball,D0 deleting destructor at off_204BA48 [3],high
+0x6235d0,sub_6235D0,Arrow::DeclareProperties,Registers CenterOfMassPositionCoefficient/HitGroundOffset/HitVehicleOffset/Arrow*Penetrating/BoundingBoxesBdaePath at off_204B688 [0],high
+0x623b20,sub_623B20,Cannonball::DeclareProperties,Registers physicsFile/restitution/friction/collision_energy_*/mass/elasticity/AOE*Radius/useAbility at off_204BA48 [0],high
+0x635f70,sub_635F70,Arrow::Arrow,C1 constructor setting off_204B688/off_204B804 and initializing 16 bone AABBs (sizeof 0x498),high
+0x6363a0,sub_6363A0,Arrow::InitFromTemplate,Loads Arrow properties via TemplateLoadRecord immediately following Arrow::Arrow,high
+0x6366b0,sub_6366B0,Arrow::GetDownDirection,"SysV sret G4Vec3f rotating local (0,-1,0) by Arrow::m_quat20C (+0x20c)",high
+0x636710,sub_636710,Arrow::GetCenterOfMassPos,SysV sret G4Vec3f computing m_currentPos + (m_centerOfMassPosCoeff * arrowLength) * down,high
+0x6368e0,sub_6368E0,Arrow::SetOrientationFromDirection,"Sets Arrow::m_quat20C (+0x20c) to quaternion rotating local (0,-1,0) to target direction via sub_5EB5D0",high
+0x636920,sub_636920,Arrow::PullTowardAxis,Projects (m_currentPos - targetPoint) perpendicular to axisDir via double cross product and shifts m_currentPos (relative or normalized absolute),high
+0x636a90,sub_636A90,Arrow::EnforceMinPenetration,"Advances m_currentPos along axisDir when dot(centerPoint - m_currentPos, axisDir) > -minPenetration",high
+0x637360,sub_637360,Cannonball::Cannonball,C1 constructor setting off_204BA48/off_204BBC4 and vox::EmitterHandle (sizeof 0x260),high
+0x637420,sub_637420,Cannonball::InitFromTemplate,Loads Cannonball properties via TemplateLoadRecord; called by WeaponShootBehaviorBeam::Fire (0x5dae10),high
+0x638e50,sub_638E50,Arrow::AttachFlightState,Allocates 16-byte ArrowFlightState (off_204B828) into Arrow::m_state (+0x494) and attaches scene node to world root,high
+0x643bb0,g4r_643bb0,Cannonball::Update,"LevelObject::Update override at off_204BA48 [6]; syncs physics transform, damps velocity, kills hit characters with 1D elastic impulse, spawns impact VFX 52 and collision sounds",high
+0x6469c0,sub_6469C0,Arrow::UpdateSceneNodeTransform,Composes translate(m_currentPos)*rot(m_quat20C)*translate(-pivotOffset) into m_mat21C and updates glitch scene node,high
+0x646f10,sub_646F10,Arrow::AttachToHitNode,"Updates scene node transform, attaches Arrow node as child of target node while preserving world matrix, clears needsTransformUpdate (+0x2e8)",high
+0x647010,sub_647010,Arrow::AttachToHitNodeRegparm,"GCC regparm(eax,edx) clone of Arrow::AttachToHitNode called by 0x647100 and ArrowFlightState::Apply (0x649b70)",high
+0x647100,sub_647100,Arrow::HandleHitAttach,"Applies arrow impact impulse to non-excluded vehicles, spawns vehicle-hit VFX (+16), shifts by m_arrowVehiclePenetrating and m_vehicleAbsoluteCorrection, attaches to vehicle node",high
+0x6476c0,sub_6476C0,Arrow::StickToTarget,"Sticks arrow into hit character: spawns char-hit VFX (+12), tests 16 Bip01 bone AABBs via slab clip against unk_20308C0, adjusts penetration/axis offset, attaches to winning bone node",high
+0x648720,sub_648720,Arrow::OnImpact,"Dispatches raycast impact: invokes hit callback (sub_5E3BB0), routes Character (dword_20D75F0) to StickToTarget, Vehicle (dword_20D68D0) to HandleHitAttach, or ground to ground-hit VFX (+20)",high
+0x648b10,sub_648B10,Arrow::StepFlightCollision,"GCC regparm(eax,edx) clone of Arrow::StickToTarget (exported extern C Arrow_StepFlightCollision + sub_648B10 bridge); called by ArrowFlightState::Apply (0x649b70)",high
+0x649b70,g4r_649b70,ArrowFlightState::Apply,"Vtable slot [0] at off_204B828 (exported extern C ArrowFlightState_Apply); integrates arrow velocity/position, performs 0x8000 raycast, handles char/vehicle/ground impact, transitions to ArrowStuckState (off_204B818)",high
+0x64a950,sub_64A950,Arrow::LaunchFromMatrix,"Clears Arrow::m_isPooled (+0x2d8), copies launch matrix to m_mat21C, computes m_currentPos and m_quat20C, updates scene node",high
+0x64b050,sub_64B050,Cannonball::InitPhysicsBody,"Resolves m_physicsFile via VFS (sret +56), builds PhysicsBodyCInfo with 5x scaled PhysicsBox, creates PhysicsHavokBody via hkMemoryRouter, sets HK_COLLIDABLE_QUALITY_BULLET (6) and restitution",high
+0x64bf30,sub_64BF30,Cannonball::grabSceneNode,LevelObject::grabSceneNode override at off_204BA48 [20]; delegates to Cannonball::InitPhysicsBody (0x64b050),high
+0x64bf50,sub_64BF50,Cannonball::Cannonball,"Copy constructor setting off_204BA48/off_204BBC4, cloning scene node (sret +0xe0), initializing PhysicsHavokBody, and adding to world root",high
+0x653170,sub_653170,Arrow::GetRtti,Returns &dword_20D566C at off_204B688 [4],high
+0x653190,sub_653190,Arrow::grabSceneNode,LevelObject::grabSceneNode override at off_204B688 [20] (nop),high
+0x6531c0,sub_6531C0,Arrow::OnReturnToPool,Vtable slot [91] at off_204B688; hides arrow and sets m_isPooled = true,high
+0x6531f0,sub_6531F0,Cannonball::GetRtti,Returns &dword_20D5660 at off_204BA48 [4],high
+0x653230,sub_653230,Cannonball::OnReturnToPool,Vtable slot [91] at off_204BA48; hides cannonball,high
+0x653250,sub_653250,Cannonball::GetPhysicsBody,LevelObject::GetPhysicsBody override at off_204BA48 [82]; returns m_physicsBody (+0x1cc),high

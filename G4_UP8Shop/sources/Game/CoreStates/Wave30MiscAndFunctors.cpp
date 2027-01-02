@@ -4,7 +4,7 @@
 #include "glwebtools/GlWebToolsLegacyDecls.h"
 
 extern "C" {
-int32_t  g4r_649b70(void *g4p_arg0, int32_t g4p_arg4);
+int32_t  ArrowFlightState_Apply(void *g4p_arg0, int32_t g4p_arg4);
 int32_t  g4r_818800();
 int32_t  g4r_a03740();
 uint32_t g4r_bc2c10(void *g4p_a1, void *g4p_dest, uint32_t g4p_n);
@@ -152,7 +152,7 @@ void VehicleCollisionDamageFunctor::Apply(int d) {
 }
 
 void VehicleCollisionImpulseFunctor::Apply(int d) {
-    g4r_649b70(this, d);
+    ArrowFlightState_Apply(this, d);
 }
 
 IMenuActionCallback::IMenuActionCallback() = default;

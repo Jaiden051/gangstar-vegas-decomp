@@ -260,8 +260,6 @@ void g4r_604420(void);
 
 // recovered from x86 (sources/Recovered)
 extern "C" {
-void g4r_5c84f0(void);
-void g4r_5d2d90(void);
 void g4r_5d8560(void);
 void g4r_5d8ba0(void);
 void g4r_5f30f0(void);

@@ -243,8 +243,6 @@ extern "C" void g4r_930a40(void);
 extern "C" void g4r_931b30(void);
 extern "C" void g4r_935a80(void);
 extern "C" void g4r_93a000(void);
-extern "C" void g4r_93f690(void);
-extern "C" void g4r_93fde0(void);
 extern "C" void g4r_940570(void);
 extern "C" void g4r_95e5f0(void);
 extern "C" void g4r_95f580(void);
@@ -38899,7 +38897,7 @@ int sub_93F620(int a1)
 // ----------------------------------------------------------------------------
 int sub_93F690(uint32_t *a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_93f690)((uint32_t)(uintptr_t)a1);
+  return reinterpret_cast<Inventory *>(a1)->Inventory::Init() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -38908,7 +38906,7 @@ int sub_93F690(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_93FDE0(uint32_t *a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_93fde0)((uint32_t)(uintptr_t)a1);
+  return reinterpret_cast<VehicleInventory *>(a1)->VehicleInventory::Init() ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
