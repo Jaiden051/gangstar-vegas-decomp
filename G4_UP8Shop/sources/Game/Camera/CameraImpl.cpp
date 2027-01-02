@@ -63,16 +63,6 @@ uint32_t * sub_964D60(uint32_t *a1, uint32_t *a2)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_964D80  (binary VA: 0x964d80)
-// Original: Camera::getPosition() const
-// ----------------------------------------------------------------------------
-int sub_964D80(void *a1)
-{
-  return static_cast<int>(reinterpret_cast<uintptr_t>(
-      &reinterpret_cast<const Camera *>(a1)->Camera::getPosition()));
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_964D90  (binary VA: 0x964d90)
 // Original: Camera::getLookAt() const
 // ----------------------------------------------------------------------------
@@ -349,16 +339,6 @@ int sub_96BF20(uint32_t *a1, int a2, float a3, float a4, float a5, ...)
 {
   // the lift lost track of this frame (locals read as arguments): use the recovered body
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_96bf20)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_96CBC0  (binary VA: 0x96cbc0)
-// Original: sub_96CBC0
-// ----------------------------------------------------------------------------
-int sub_96CBC0(void *a1)
-{
-  return static_cast<int>(reinterpret_cast<uintptr_t>(
-      &reinterpret_cast<const CinematicCamera *>(a1)->CinematicCamera::getPosition()));
 }
 
 // ----------------------------------------------------------------------------
@@ -2379,18 +2359,6 @@ void sub_9A58F0(int a1, int a2)
 {
   reinterpret_cast<Camera *>(static_cast<uintptr_t>(a1))->setTarget(
       reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2)));
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_9A59E0  (binary VA: 0x9a59e0)
-// Original: Camera::Camera(Camera::LookAt *) [C2]
-// ----------------------------------------------------------------------------
-uint32_t * sub_9A59E0(int a1, int a2)
-{
-  Camera::ConstructBase(
-      reinterpret_cast<Camera *>(static_cast<uintptr_t>(a1)),
-      reinterpret_cast<Camera::LookAt *>(static_cast<uintptr_t>(a2)));
-  return &dword_213B814;
 }
 
 // ----------------------------------------------------------------------------
@@ -6106,16 +6074,6 @@ int sub_A03B80()
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_A03B90  (binary VA: 0xa03b90)
-// Original: Camera::getCameraPreset() const
-// ----------------------------------------------------------------------------
-int sub_A03B90(void *a1)
-{
-  return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<const Camera *>(a1)->Camera::getCameraPreset()));
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_A03BA0  (binary VA: 0xa03ba0)
 // Original: Camera::setLookAtHeightOffset(float)
 // ----------------------------------------------------------------------------
@@ -6141,16 +6099,6 @@ long double sub_A03BB0(int a1)
 long double sub_A03BC0(int a1)
 {
   return reinterpret_cast<const Camera *>(static_cast<uintptr_t>(a1))->Camera::getLookAtHeight();
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_A03BE0  (binary VA: 0xa03be0)
-// Original: sub_A03BE0
-// ----------------------------------------------------------------------------
-const void *sub_A03BE0(void *a1)
-{
-  return 
-      reinterpret_cast<const SceneCamera *>(static_cast<const uint8_t *>(a1) - 100u)->SceneCamera::GetRtti();
 }
 
 // ----------------------------------------------------------------------------
