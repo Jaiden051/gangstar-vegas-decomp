@@ -2040,94 +2040,59 @@ int sub_851450_ea851450(grapher::ActorBase::Self *a1)
 int sub_851760_ea851760(grapher::ActorBase::Self *a1)
 {
   uint32_t *v1;
-  typedef uint32_t *_g4_t_v3;
-  typedef void *_g4_t_v4;
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef long double _g4_t_v7 __attribute__((aligned(1)));
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17[4];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v4)) > _g4_s1 ? (0u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (14u + sizeof(_g4_t_v5)) > _g4_s2 ? (14u + sizeof(_g4_t_v5)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v6)) > _g4_s3 ? (16u + sizeof(_g4_t_v6)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v7)) > _g4_s4 ? (20u + sizeof(_g4_t_v7)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v8)) > _g4_s5 ? (32u + sizeof(_g4_t_v8)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v9)) > _g4_s6 ? (36u + sizeof(_g4_t_v9)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v10)) > _g4_s7 ? (40u + sizeof(_g4_t_v10)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v11)) > _g4_s8 ? (44u + sizeof(_g4_t_v11)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v12)) > _g4_s9 ? (48u + sizeof(_g4_t_v12)) : _g4_s9,
-    _g4_s11 = (52u + sizeof(_g4_t_v13)) > _g4_s10 ? (52u + sizeof(_g4_t_v13)) : _g4_s10,
-    _g4_s12 = (56u + sizeof(_g4_t_v14)) > _g4_s11 ? (56u + sizeof(_g4_t_v14)) : _g4_s11,
-    _g4_s13 = (60u + sizeof(_g4_t_v15)) > _g4_s12 ? (60u + sizeof(_g4_t_v15)) : _g4_s12,
-    _g4_s14 = (64u + sizeof(_g4_t_v16)) > _g4_s13 ? (64u + sizeof(_g4_t_v16)) : _g4_s13,
-    _g4_s15 = (68u + sizeof(_g4_t_v17)) > _g4_s14 ? (68u + sizeof(_g4_t_v17)) : _g4_s14
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s15];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 14u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 20u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 36u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 40u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 44u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 48u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 52u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 56u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 60u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 64u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 68u);
+  uint32_t *v3;
+  void *v4;
+  char alloc_tmp;
+  void *any_ptr;
+  int v8;
+  int v9;
+  int v10;
+  int v11;
+  int v12;
+  int v13;
+  int v14;
+  int v15;
+  int v16;
+  int v17[4];
 
   grapher::ActorBase::SetArraySize(a1, 0, 0);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), "{Base}", (int)(uintptr_t)(&v6) + 3);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), "{Base}", (int)(uintptr_t)(&alloc_tmp));
   grapher::ActorBase::SetDisplayName(a1, &v13);
   g4_std::string::Destroy(&v13);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), (char *)&unk_1B15112, (int)(uintptr_t)(&v7));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), (char *)&unk_1B15112, (int)(uintptr_t)(&alloc_tmp));
   grapher::ActorBase::SetCategoryName(a1, &v14);
   g4_std::string::Destroy(&v14);
   grapher::ActorBase::SetArraySize(a1, 3, 1);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v8), "Climb", (int)(uintptr_t)(&v5));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v8), "Climb", (int)(uintptr_t)(&alloc_tmp));
   grapher::ActorBase::SetDisplayName(a1, &v8);
   g4_std::string::Destroy(&v8);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v9), "AI", (int)(uintptr_t)(&v5) + 1);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v9), "AI", (int)(uintptr_t)(&alloc_tmp));
   grapher::ActorBase::SetCategoryName(a1, &v9);
   g4_std::string::Destroy(&v9);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), "Start", (int)(uintptr_t)(&v7) + 1);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), "Start", (int)(uintptr_t)(&alloc_tmp));
   grapher::ActorBase::AddPin(a1, 0, &v15, 1, -1);
   g4_std::string::Destroy(&v15);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), "Stop", (int)(uintptr_t)(&v7) + 2);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), "Stop", (int)(uintptr_t)(&alloc_tmp));
   grapher::ActorBase::AddPin(a1, 1, &v16, 1, -1);
   g4_std::string::Destroy(&v16);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v17), "Out", (int)(uintptr_t)(&v7) + 3);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(v17), "Out", (int)(uintptr_t)(&alloc_tmp));
   grapher::ActorBase::AddPin(a1, 2, v17, 0, -1);
   g4_std::string::Destroy(v17);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), "The climbing character.", (int)(uintptr_t)(&v6) + 2);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10), "Subject", (int)(uintptr_t)(&v6));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), "The climbing character.", (int)(uintptr_t)(&alloc_tmp));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10), "Subject", (int)(uintptr_t)(&alloc_tmp));
   v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v3 = v1;
   grapher::HolderT_string_e830be::From(v1, &unk_20D67EC);
-  DWORD1(v7) = (uint32_t)(uintptr_t)(v3);
+  any_ptr = v3;
   v4 = (void *)sub_4EBBF0(0x10u, 1);
-  grapher::ActorVariable::Construct(v4, &v10, 9, (char *)&v7 + 4);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v11), "Subject", (int)(uintptr_t)(&v6) + 1);
+  grapher::ActorVariable::Construct(v4, &v10, 9, (char *)&any_ptr);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v11), "Subject", (int)(uintptr_t)(&alloc_tmp));
   grapher::ActorBase::AddProperty(a1, 0, &v11, v4, 1, 1, &v12, 3);
   g4_std::string::Destroy(&v11);
-  if ( DWORD1(v7) != 0 )
-    G4_VCALL<void>(DWORD1(v7), 44);
+  if ( any_ptr != nullptr )
+    G4_VCALL<void>(any_ptr, 44);
   g4_std::string::Destroy(&v10);
   return ((g4_std::string::Destroy(&v12)), (int)0);
 }
@@ -2139,94 +2104,59 @@ int sub_851760_ea851760(grapher::ActorBase::Self *a1)
 int sub_851AB0_ea851ab0(grapher::ActorBase::Self *a1)
 {
   uint32_t *v1;
-  typedef uint32_t *_g4_t_v3;
-  typedef void *_g4_t_v4;
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef long double _g4_t_v7 __attribute__((aligned(1)));
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17[4];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v4)) > _g4_s1 ? (0u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (14u + sizeof(_g4_t_v5)) > _g4_s2 ? (14u + sizeof(_g4_t_v5)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v6)) > _g4_s3 ? (16u + sizeof(_g4_t_v6)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v7)) > _g4_s4 ? (20u + sizeof(_g4_t_v7)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v8)) > _g4_s5 ? (32u + sizeof(_g4_t_v8)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v9)) > _g4_s6 ? (36u + sizeof(_g4_t_v9)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v10)) > _g4_s7 ? (40u + sizeof(_g4_t_v10)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v11)) > _g4_s8 ? (44u + sizeof(_g4_t_v11)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v12)) > _g4_s9 ? (48u + sizeof(_g4_t_v12)) : _g4_s9,
-    _g4_s11 = (52u + sizeof(_g4_t_v13)) > _g4_s10 ? (52u + sizeof(_g4_t_v13)) : _g4_s10,
-    _g4_s12 = (56u + sizeof(_g4_t_v14)) > _g4_s11 ? (56u + sizeof(_g4_t_v14)) : _g4_s11,
-    _g4_s13 = (60u + sizeof(_g4_t_v15)) > _g4_s12 ? (60u + sizeof(_g4_t_v15)) : _g4_s12,
-    _g4_s14 = (64u + sizeof(_g4_t_v16)) > _g4_s13 ? (64u + sizeof(_g4_t_v16)) : _g4_s13,
-    _g4_s15 = (68u + sizeof(_g4_t_v17)) > _g4_s14 ? (68u + sizeof(_g4_t_v17)) : _g4_s14
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s15];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 14u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 20u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 36u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 40u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 44u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 48u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 52u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 56u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 60u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 64u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 68u);
+  uint32_t *v3;
+  void *v4;
+  char alloc_tmp;
+  void *any_ptr;
+  int v8;
+  int v9;
+  int v10;
+  int v11;
+  int v12;
+  int v13;
+  int v14;
+  int v15;
+  int v16;
+  int v17[4];
 
   grapher::ActorBase::SetArraySize(a1, 0, 0);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), "{Base}", (int)(uintptr_t)(&v6) + 3);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), "{Base}", (int)(uintptr_t)(&alloc_tmp));
   grapher::ActorBase::SetDisplayName(a1, &v13);
   g4_std::string::Destroy(&v13);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), (char *)&unk_1B15112, (int)(uintptr_t)(&v7));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), (char *)&unk_1B15112, (int)(uintptr_t)(&alloc_tmp));
   grapher::ActorBase::SetCategoryName(a1, &v14);
   g4_std::string::Destroy(&v14);
   grapher::ActorBase::SetArraySize(a1, 3, 1);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v8), "Check Collision", (int)(uintptr_t)(&v5));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v8), "Check Collision", (int)(uintptr_t)(&alloc_tmp));
   grapher::ActorBase::SetDisplayName(a1, &v8);
   g4_std::string::Destroy(&v8);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v9), "AI", (int)(uintptr_t)(&v5) + 1);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v9), "AI", (int)(uintptr_t)(&alloc_tmp));
   grapher::ActorBase::SetCategoryName(a1, &v9);
   g4_std::string::Destroy(&v9);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), "In", (int)(uintptr_t)(&v7) + 1);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), "In", (int)(uintptr_t)(&alloc_tmp));
   grapher::ActorBase::AddPin(a1, 0, &v15, 1, -1);
   g4_std::string::Destroy(&v15);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), "Out", (int)(uintptr_t)(&v7) + 2);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), "Out", (int)(uintptr_t)(&alloc_tmp));
   grapher::ActorBase::AddPin(a1, 1, &v16, 0, -1);
   g4_std::string::Destroy(&v16);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v17), "Collision", (int)(uintptr_t)(&v7) + 3);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(v17), "Collision", (int)(uintptr_t)(&alloc_tmp));
   grapher::ActorBase::AddPin(a1, 1, v17, 0, -1);
   g4_std::string::Destroy(v17);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), "The moving character.", (int)(uintptr_t)(&v6) + 2);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10), "Target", (int)(uintptr_t)(&v6));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), "The moving character.", (int)(uintptr_t)(&alloc_tmp));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10), "Target", (int)(uintptr_t)(&alloc_tmp));
   v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v3 = v1;
   grapher::HolderT_string_e830be::From(v1, &unk_20D67EC);
-  DWORD1(v7) = (uint32_t)(uintptr_t)(v3);
+  any_ptr = v3;
   v4 = (void *)sub_4EBBF0(0x10u, 1);
-  grapher::ActorVariable::Construct(v4, &v10, 9, (char *)&v7 + 4);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v11), "Target", (int)(uintptr_t)(&v6) + 1);
+  grapher::ActorVariable::Construct(v4, &v10, 9, (char *)&any_ptr);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v11), "Target", (int)(uintptr_t)(&alloc_tmp));
   grapher::ActorBase::AddProperty(a1, 0, &v11, v4, 1, 1, &v12, 3);
   g4_std::string::Destroy(&v11);
-  if ( DWORD1(v7) != 0 )
-    G4_VCALL<void>(DWORD1(v7), 44);
+  if ( any_ptr != nullptr )
+    G4_VCALL<void>(any_ptr, 44);
   g4_std::string::Destroy(&v10);
   return ((g4_std::string::Destroy(&v12)), (int)0);
 }
@@ -2708,94 +2638,59 @@ int sub_853300_ea853300(grapher::ActorBase::Self *a1)
 int sub_8537D0_ea8537d0(grapher::ActorBase::Self *a1)
 {
   uint32_t *v1;
-  typedef uint32_t *_g4_t_v3;
-  typedef void *_g4_t_v4;
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef long double _g4_t_v7 __attribute__((aligned(1)));
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17[4];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v3)) > _g4_s0 ? (0u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v4)) > _g4_s1 ? (0u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (14u + sizeof(_g4_t_v5)) > _g4_s2 ? (14u + sizeof(_g4_t_v5)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v6)) > _g4_s3 ? (16u + sizeof(_g4_t_v6)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v7)) > _g4_s4 ? (20u + sizeof(_g4_t_v7)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v8)) > _g4_s5 ? (32u + sizeof(_g4_t_v8)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v9)) > _g4_s6 ? (36u + sizeof(_g4_t_v9)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v10)) > _g4_s7 ? (40u + sizeof(_g4_t_v10)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v11)) > _g4_s8 ? (44u + sizeof(_g4_t_v11)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v12)) > _g4_s9 ? (48u + sizeof(_g4_t_v12)) : _g4_s9,
-    _g4_s11 = (52u + sizeof(_g4_t_v13)) > _g4_s10 ? (52u + sizeof(_g4_t_v13)) : _g4_s10,
-    _g4_s12 = (56u + sizeof(_g4_t_v14)) > _g4_s11 ? (56u + sizeof(_g4_t_v14)) : _g4_s11,
-    _g4_s13 = (60u + sizeof(_g4_t_v15)) > _g4_s12 ? (60u + sizeof(_g4_t_v15)) : _g4_s12,
-    _g4_s14 = (64u + sizeof(_g4_t_v16)) > _g4_s13 ? (64u + sizeof(_g4_t_v16)) : _g4_s13,
-    _g4_s15 = (68u + sizeof(_g4_t_v17)) > _g4_s14 ? (68u + sizeof(_g4_t_v17)) : _g4_s14
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s15];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 0u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 14u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 20u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 36u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 40u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 44u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 48u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 52u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 56u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 60u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 64u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 68u);
+  uint32_t *v3;
+  void *v4;
+  char alloc_tmp;
+  void *any_ptr;
+  int v8;
+  int v9;
+  int v10;
+  int v11;
+  int v12;
+  int v13;
+  int v14;
+  int v15;
+  int v16;
+  int v17[4];
 
   grapher::ActorBase::SetArraySize(a1, 0, 0);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), "{Base}", (int)(uintptr_t)(&v6) + 3);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), "{Base}", (int)(uintptr_t)(&alloc_tmp));
   grapher::ActorBase::SetDisplayName(a1, &v13);
   g4_std::string::Destroy(&v13);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), (char *)&unk_1B15112, (int)(uintptr_t)(&v7));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), (char *)&unk_1B15112, (int)(uintptr_t)(&alloc_tmp));
   grapher::ActorBase::SetCategoryName(a1, &v14);
   g4_std::string::Destroy(&v14);
   grapher::ActorBase::SetArraySize(a1, 3, 1);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v8), "Parachute", (int)(uintptr_t)(&v5));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v8), "Parachute", (int)(uintptr_t)(&alloc_tmp));
   grapher::ActorBase::SetDisplayName(a1, &v8);
   g4_std::string::Destroy(&v8);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v9), "Characters", (int)(uintptr_t)(&v5) + 1);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v9), "Characters", (int)(uintptr_t)(&alloc_tmp));
   grapher::ActorBase::SetCategoryName(a1, &v9);
   g4_std::string::Destroy(&v9);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), "Open", (int)(uintptr_t)(&v7) + 1);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), "Open", (int)(uintptr_t)(&alloc_tmp));
   grapher::ActorBase::AddPin(a1, 0, &v15, 1, -1);
   g4_std::string::Destroy(&v15);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), "Close", (int)(uintptr_t)(&v7) + 2);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), "Close", (int)(uintptr_t)(&alloc_tmp));
   grapher::ActorBase::AddPin(a1, 1, &v16, 1, -1);
   g4_std::string::Destroy(&v16);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v17), "Out", (int)(uintptr_t)(&v7) + 3);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(v17), "Out", (int)(uintptr_t)(&alloc_tmp));
   grapher::ActorBase::AddPin(a1, 2, v17, 0, -1);
   g4_std::string::Destroy(v17);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), "Object which open parachute", (int)(uintptr_t)(&v6) + 2);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10), "Object", (int)(uintptr_t)(&v6));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), "Object which open parachute", (int)(uintptr_t)(&alloc_tmp));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10), "Object", (int)(uintptr_t)(&alloc_tmp));
   v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v3 = v1;
   grapher::HolderT_string_e830be::From(v1, &unk_20D67EC);
-  DWORD1(v7) = (uint32_t)(uintptr_t)(v3);
+  any_ptr = v3;
   v4 = (void *)sub_4EBBF0(0x10u, 1);
-  grapher::ActorVariable::Construct(v4, &v10, 9, (char *)&v7 + 4);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v11), "Object", (int)(uintptr_t)(&v6) + 1);
+  grapher::ActorVariable::Construct(v4, &v10, 9, (char *)&any_ptr);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v11), "Object", (int)(uintptr_t)(&alloc_tmp));
   grapher::ActorBase::AddProperty(a1, 0, &v11, v4, 1, 1, &v12, 3);
   g4_std::string::Destroy(&v11);
-  if ( DWORD1(v7) != 0 )
-    G4_VCALL<void>(DWORD1(v7), 44);
+  if ( any_ptr != nullptr )
+    G4_VCALL<void>(any_ptr, 44);
   g4_std::string::Destroy(&v10);
   return ((g4_std::string::Destroy(&v12)), (int)0);
 }
@@ -3667,16 +3562,8 @@ void sub_856EF0(grapher::ActorBase::Self *a1, int a2, int a3)
   int v6;
   uint32_t *v7;
   uint32_t *v8;
-  typedef int _g4_t_v9;
-  typedef uint32_t _g4_t_v11[7];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (4u + sizeof(_g4_t_v9)) > _g4_s0 ? (4u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v11)) > _g4_s1 ? (16u + sizeof(_g4_t_v11)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 4u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 16u);
+  int v9;
+  uint32_t v11[7];
 
   v11[0] = (uint32_t)(uintptr_t)(v11);
   v11[1] = (uint32_t)(uintptr_t)(v11);

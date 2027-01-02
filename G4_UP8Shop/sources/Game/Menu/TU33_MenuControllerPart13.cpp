@@ -1365,77 +1365,45 @@ void sub_C1E8C0(int a1)
   int v5;
   uint8_t *j;
   char *v7;
-  typedef char *_g4_t_v8;
-  typedef uint8_t *_g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef uint32_t _g4_t_v15[4];
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef uint8_t _g4_t_v19[16];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (8u + sizeof(_g4_t_v8)) > _g4_s0 ? (8u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v9)) > _g4_s1 ? (24u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (46u + sizeof(_g4_t_v10)) > _g4_s2 ? (46u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v11)) > _g4_s3 ? (48u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (52u + sizeof(_g4_t_v12)) > _g4_s4 ? (52u + sizeof(_g4_t_v12)) : _g4_s4,
-    _g4_s6 = (56u + sizeof(_g4_t_v13)) > _g4_s5 ? (56u + sizeof(_g4_t_v13)) : _g4_s5,
-    _g4_s7 = (60u + sizeof(_g4_t_v14)) > _g4_s6 ? (60u + sizeof(_g4_t_v14)) : _g4_s6,
-    _g4_s8 = (64u + sizeof(_g4_t_v15)) > _g4_s7 ? (64u + sizeof(_g4_t_v15)) : _g4_s7,
-    _g4_s9 = (80u + sizeof(_g4_t_v16)) > _g4_s8 ? (80u + sizeof(_g4_t_v16)) : _g4_s8,
-    _g4_s10 = (84u + sizeof(_g4_t_v17)) > _g4_s9 ? (84u + sizeof(_g4_t_v17)) : _g4_s9,
-    _g4_s11 = (88u + sizeof(_g4_t_v18)) > _g4_s10 ? (88u + sizeof(_g4_t_v18)) : _g4_s10,
-    _g4_s12 = (92u + sizeof(_g4_t_v19)) > _g4_s11 ? (92u + sizeof(_g4_t_v19)) : _g4_s11
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s12];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 24u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 46u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 48u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 52u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 56u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 60u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 64u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 80u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 84u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 88u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 92u);
+  char *v8;
+  uint8_t *v9;
+  char alloc_tmp;
+  uint32_t v15[4];
+  int v16;
+  int v17;
+  int v18;
+  alignas(4) uint8_t v19[16];
 
   if ( *(uint32_t *)(a1 + 12) != 0 )
   {
     switch ( *(uint32_t *)(a1 + 28) )
     {
       case 0:
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Moga pocket", (int)(uintptr_t)(&v10));
+        g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Moga pocket", (int)(uintptr_t)(&alloc_tmp));
         break;
       case 1:
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Moga mode A", (int)(uintptr_t)(&v10) + 1);
+        g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Moga mode A", (int)(uintptr_t)(&alloc_tmp));
         break;
       case 2:
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Moga hid", (int)(uintptr_t)(&v11));
+        g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Moga hid", (int)(uintptr_t)(&alloc_tmp));
         break;
       case 3:
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Xperia", (int)(uintptr_t)(&v11) + 1);
+        g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Xperia", (int)(uintptr_t)(&alloc_tmp));
         break;
       case 4:
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Shield", (int)(uintptr_t)(&v11) + 2);
+        g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Shield", (int)(uintptr_t)(&alloc_tmp));
         break;
       case 6:
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Nyko", (int)(uintptr_t)(&v11) + 3);
+        g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Nyko", (int)(uintptr_t)(&alloc_tmp));
         break;
       case 7:
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Samsung game pad", (int)(uintptr_t)(&v12));
+        g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Samsung game pad", (int)(uintptr_t)(&alloc_tmp));
         break;
       case 8:
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Generic", (int)(uintptr_t)(&v12) + 1);
+        g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Generic", (int)(uintptr_t)(&alloc_tmp));
         break;
       case 9:
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Keyboard", (int)(uintptr_t)(&v12) + 2);
+        g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Keyboard", (int)(uintptr_t)(&alloc_tmp));
         break;
       default:
         break;
@@ -1476,39 +1444,39 @@ void sub_C1E8C0(int a1)
     switch ( *(uint32_t *)(a1 + 28) )
     {
       case 0:
-        v8 = (char *)&v12 + 3;
+        v8 = &alloc_tmp;
         v7 = "Moga pocket";
         goto LABEL_36;
       case 1:
-        v8 = (char *)&v13;
+        v8 = &alloc_tmp;
         v7 = "Moga mode A";
         goto LABEL_36;
       case 2:
-        v8 = (char *)&v13 + 1;
+        v8 = &alloc_tmp;
         v7 = "Moga hid";
         goto LABEL_36;
       case 3:
-        v8 = (char *)&v13 + 2;
+        v8 = &alloc_tmp;
         v7 = "Xperia";
         goto LABEL_36;
       case 4:
-        v8 = (char *)&v13 + 3;
+        v8 = &alloc_tmp;
         v7 = "Shield";
         goto LABEL_36;
       case 6:
-        v8 = (char *)&v14;
+        v8 = &alloc_tmp;
         v7 = "Nyko";
         goto LABEL_36;
       case 7:
-        v8 = (char *)&v14 + 1;
+        v8 = &alloc_tmp;
         v7 = "Samsung game pad";
         goto LABEL_36;
       case 8:
-        v8 = (char *)&v14 + 2;
+        v8 = &alloc_tmp;
         v7 = "Generic";
         goto LABEL_36;
       case 9:
-        v8 = (char *)&v14 + 3;
+        v8 = &alloc_tmp;
         v7 = "Keyboard";
 LABEL_36:
         g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), v7, (int)(uintptr_t)(v8));

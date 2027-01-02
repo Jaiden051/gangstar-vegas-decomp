@@ -1028,376 +1028,73 @@ int sub_BFEDE0(float a1, int a2, int a3, float a4)
   float v232;
   float v233;
   float retaddr;
-  typedef int *_g4_t_v234;
-  typedef int *_g4_t_x;
-  typedef int *_g4_t_xa;
-  typedef int _g4_t_xb;
-  typedef int *_g4_t_xc;
-  typedef int _g4_t_x_4;
-  typedef void *_g4_t_lpdso_handle;
-  typedef int _g4_t_v241;
-  typedef float *_g4_t_v242;
-  typedef int _g4_t_v243;
-  typedef float *_g4_t_v244;
-  typedef int _g4_t_v245;
-  typedef float *_g4_t_v246;
-  typedef float *_g4_t_v247;
-  typedef float *_g4_t_v248;
-  typedef int _g4_t_v249;
-  typedef int _g4_t_v250;
-  typedef int _g4_t_v251;
-  typedef float _g4_t_v252;
-  typedef int _g4_t_v253;
-  typedef int _g4_t_v254;
-  typedef int _g4_t_v255;
-  typedef double _g4_t_v256;
-  typedef int _g4_t_v257;
-  typedef int _g4_t_v258;
-  typedef int _g4_t_v259;
-  typedef int _g4_t_v260;
-  typedef int _g4_t_v261;
-  typedef int _g4_t_v262;
-  typedef int _g4_t_v263;
-  typedef float _g4_t_v264;
-  typedef float _g4_t_v265;
-  typedef float _g4_t_v266;
-  typedef int _g4_t_v267;
-  typedef float _g4_t_v268;
-  typedef float _g4_t_v269;
-  typedef float _g4_t_v270;
-  typedef int _g4_t_v271;
-  typedef float _g4_t_v272;
-  typedef float _g4_t_v273;
-  typedef int _g4_t_v274;
-  typedef void (*_g4_t_v275)(uint32_t, uint32_t, uint32_t);
-  typedef int _g4_t_v276;
-  typedef float _g4_t_v277;
-  typedef unsigned int _g4_t_v278;
-  typedef float _g4_t_v279;
-  typedef float _g4_t_v280;
-  typedef double _g4_t_v281;
-  typedef char _g4_t_v282;
-  typedef int _g4_t_v283;
-  typedef int _g4_t_v284;
-  typedef char _g4_t_v285;
-  typedef float _g4_t_v286;
-  typedef unsigned int _g4_t_v287;
-  typedef float _g4_t_v288;
-  typedef float _g4_t_v289;
-  typedef float _g4_t_v290;
-  typedef int _g4_t_v291;
-  typedef float _g4_t_v292;
-  typedef float _g4_t_v293;
-  typedef float _g4_t_v294;
-  typedef float _g4_t_v295;
-  typedef float _g4_t_v296;
-  typedef float _g4_t_v297;
-  typedef float _g4_t_v298;
-  typedef int _g4_t_v299;
-  typedef float _g4_t_v300;
-  typedef float _g4_t_v301;
-  typedef float _g4_t_v302;
-  typedef float _g4_t_v303;
-  typedef float _g4_t_v304;
-  typedef float _g4_t_v305;
-  typedef float *_g4_t_v306;
-  typedef float _g4_t_v307;
-  typedef float _g4_t_v308;
-  typedef float _g4_t_v309;
-  typedef unsigned int _g4_t_v310;
-  typedef uint8_t *_g4_t_v311;
-  typedef float _g4_t_v312;
-  typedef float _g4_t_v313;
-  typedef int _g4_t_v314;
-  typedef float _g4_t_v315;
-  typedef float _g4_t_v316;
-  typedef float _g4_t_v317;
-  typedef float _g4_t_v318;
-  typedef unsigned int _g4_t_v319;
-  typedef float _g4_t_v320;
-  typedef float _g4_t_v321;
-  typedef float _g4_t_v322;
-  typedef float _g4_t_v323;
-  typedef float _g4_t_v324;
-  typedef float _g4_t_v325[4];
-  typedef float _g4_t_v326;
-  typedef float _g4_t_v327;
-  typedef float _g4_t_v328;
-  typedef float _g4_t_v329;
-  typedef float _g4_t_v330;
-  typedef float _g4_t_v331;
-  typedef float _g4_t_v332;
-  typedef float _g4_t_v333[3];
-  typedef uint32_t _g4_t_v334[3];
-  typedef uint32_t _g4_t_v335[3];
-  typedef float _g4_t_v336[3];
-  typedef uint32_t _g4_t_v337[3];
-  typedef float _g4_t_v338[3];
-  typedef uint32_t _g4_t_v339[3];
-  typedef float _g4_t_v340[3];
-  typedef uint32_t _g4_t_v341[3];
-  typedef float _g4_t_v342[3];
-  typedef uint32_t _g4_t_v343[3];
-  typedef uint8_t _g4_t_v344[12];
-  typedef float _g4_t_v345[3];
-  typedef float _g4_t_v346[3];
-  typedef float _g4_t_v347;
-  typedef float _g4_t_v348;
-  typedef float _g4_t_v349;
-  typedef float _g4_t_v350;
-  typedef float _g4_t_v351[20];
-  typedef float _g4_t_v352;
-  typedef int _g4_t_v353;
-  typedef float _g4_t_v354;
-  typedef float _g4_t_v355;
-  enum : size_t {
-    _g4_s0 = 640u,
-    _g4_s1 = (4u + sizeof(_g4_t_v234)) > _g4_s0 ? (4u + sizeof(_g4_t_v234)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_x)) > _g4_s1 ? (8u + sizeof(_g4_t_x)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_xa)) > _g4_s2 ? (8u + sizeof(_g4_t_xa)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_xb)) > _g4_s3 ? (8u + sizeof(_g4_t_xb)) : _g4_s3,
-    _g4_s5 = (8u + sizeof(_g4_t_xc)) > _g4_s4 ? (8u + sizeof(_g4_t_xc)) : _g4_s4,
-    _g4_s6 = (12u + sizeof(_g4_t_x_4)) > _g4_s5 ? (12u + sizeof(_g4_t_x_4)) : _g4_s5,
-    _g4_s7 = (16u + sizeof(_g4_t_lpdso_handle)) > _g4_s6 ? (16u + sizeof(_g4_t_lpdso_handle)) : _g4_s6,
-    _g4_s8 = (20u + sizeof(_g4_t_v241)) > _g4_s7 ? (20u + sizeof(_g4_t_v241)) : _g4_s7,
-    _g4_s9 = (20u + sizeof(_g4_t_v242)) > _g4_s8 ? (20u + sizeof(_g4_t_v242)) : _g4_s8,
-    _g4_s10 = (24u + sizeof(_g4_t_v243)) > _g4_s9 ? (24u + sizeof(_g4_t_v243)) : _g4_s9,
-    _g4_s11 = (24u + sizeof(_g4_t_v244)) > _g4_s10 ? (24u + sizeof(_g4_t_v244)) : _g4_s10,
-    _g4_s12 = (28u + sizeof(_g4_t_v245)) > _g4_s11 ? (28u + sizeof(_g4_t_v245)) : _g4_s11,
-    _g4_s13 = (28u + sizeof(_g4_t_v246)) > _g4_s12 ? (28u + sizeof(_g4_t_v246)) : _g4_s12,
-    _g4_s14 = (32u + sizeof(_g4_t_v247)) > _g4_s13 ? (32u + sizeof(_g4_t_v247)) : _g4_s13,
-    _g4_s15 = (36u + sizeof(_g4_t_v248)) > _g4_s14 ? (36u + sizeof(_g4_t_v248)) : _g4_s14,
-    _g4_s16 = (40u + sizeof(_g4_t_v249)) > _g4_s15 ? (40u + sizeof(_g4_t_v249)) : _g4_s15,
-    _g4_s17 = (44u + sizeof(_g4_t_v250)) > _g4_s16 ? (44u + sizeof(_g4_t_v250)) : _g4_s16,
-    _g4_s18 = (48u + sizeof(_g4_t_v251)) > _g4_s17 ? (48u + sizeof(_g4_t_v251)) : _g4_s17,
-    _g4_s19 = (52u + sizeof(_g4_t_v252)) > _g4_s18 ? (52u + sizeof(_g4_t_v252)) : _g4_s18,
-    _g4_s20 = (52u + sizeof(_g4_t_v253)) > _g4_s19 ? (52u + sizeof(_g4_t_v253)) : _g4_s19,
-    _g4_s21 = (56u + sizeof(_g4_t_v254)) > _g4_s20 ? (56u + sizeof(_g4_t_v254)) : _g4_s20,
-    _g4_s22 = (60u + sizeof(_g4_t_v255)) > _g4_s21 ? (60u + sizeof(_g4_t_v255)) : _g4_s21,
-    _g4_s23 = (64u + sizeof(_g4_t_v256)) > _g4_s22 ? (64u + sizeof(_g4_t_v256)) : _g4_s22,
-    _g4_s24 = (64u + sizeof(_g4_t_v257)) > _g4_s23 ? (64u + sizeof(_g4_t_v257)) : _g4_s23,
-    _g4_s25 = (68u + sizeof(_g4_t_v258)) > _g4_s24 ? (68u + sizeof(_g4_t_v258)) : _g4_s24,
-    _g4_s26 = (72u + sizeof(_g4_t_v259)) > _g4_s25 ? (72u + sizeof(_g4_t_v259)) : _g4_s25,
-    _g4_s27 = (76u + sizeof(_g4_t_v260)) > _g4_s26 ? (76u + sizeof(_g4_t_v260)) : _g4_s26,
-    _g4_s28 = (80u + sizeof(_g4_t_v261)) > _g4_s27 ? (80u + sizeof(_g4_t_v261)) : _g4_s27,
-    _g4_s29 = (84u + sizeof(_g4_t_v262)) > _g4_s28 ? (84u + sizeof(_g4_t_v262)) : _g4_s28,
-    _g4_s30 = (88u + sizeof(_g4_t_v263)) > _g4_s29 ? (88u + sizeof(_g4_t_v263)) : _g4_s29,
-    _g4_s31 = (92u + sizeof(_g4_t_v264)) > _g4_s30 ? (92u + sizeof(_g4_t_v264)) : _g4_s30,
-    _g4_s32 = (96u + sizeof(_g4_t_v265)) > _g4_s31 ? (96u + sizeof(_g4_t_v265)) : _g4_s31,
-    _g4_s33 = (96u + sizeof(_g4_t_v266)) > _g4_s32 ? (96u + sizeof(_g4_t_v266)) : _g4_s32,
-    _g4_s34 = (100u + sizeof(_g4_t_v267)) > _g4_s33 ? (100u + sizeof(_g4_t_v267)) : _g4_s33,
-    _g4_s35 = (104u + sizeof(_g4_t_v268)) > _g4_s34 ? (104u + sizeof(_g4_t_v268)) : _g4_s34,
-    _g4_s36 = (108u + sizeof(_g4_t_v269)) > _g4_s35 ? (108u + sizeof(_g4_t_v269)) : _g4_s35,
-    _g4_s37 = (112u + sizeof(_g4_t_v270)) > _g4_s36 ? (112u + sizeof(_g4_t_v270)) : _g4_s36,
-    _g4_s38 = (116u + sizeof(_g4_t_v271)) > _g4_s37 ? (116u + sizeof(_g4_t_v271)) : _g4_s37,
-    _g4_s39 = (120u + sizeof(_g4_t_v272)) > _g4_s38 ? (120u + sizeof(_g4_t_v272)) : _g4_s38,
-    _g4_s40 = (124u + sizeof(_g4_t_v273)) > _g4_s39 ? (124u + sizeof(_g4_t_v273)) : _g4_s39,
-    _g4_s41 = (128u + sizeof(_g4_t_v274)) > _g4_s40 ? (128u + sizeof(_g4_t_v274)) : _g4_s40,
-    _g4_s42 = (128u + sizeof(_g4_t_v275)) > _g4_s41 ? (128u + sizeof(_g4_t_v275)) : _g4_s41,
-    _g4_s43 = (128u + sizeof(_g4_t_v276)) > _g4_s42 ? (128u + sizeof(_g4_t_v276)) : _g4_s42,
-    _g4_s44 = (128u + sizeof(_g4_t_v277)) > _g4_s43 ? (128u + sizeof(_g4_t_v277)) : _g4_s43,
-    _g4_s45 = (132u + sizeof(_g4_t_v278)) > _g4_s44 ? (132u + sizeof(_g4_t_v278)) : _g4_s44,
-    _g4_s46 = (136u + sizeof(_g4_t_v279)) > _g4_s45 ? (136u + sizeof(_g4_t_v279)) : _g4_s45,
-    _g4_s47 = (140u + sizeof(_g4_t_v280)) > _g4_s46 ? (140u + sizeof(_g4_t_v280)) : _g4_s46,
-    _g4_s48 = (144u + sizeof(_g4_t_v281)) > _g4_s47 ? (144u + sizeof(_g4_t_v281)) : _g4_s47,
-    _g4_s49 = (144u + sizeof(_g4_t_v282)) > _g4_s48 ? (144u + sizeof(_g4_t_v282)) : _g4_s48,
-    _g4_s50 = (144u + sizeof(_g4_t_v283)) > _g4_s49 ? (144u + sizeof(_g4_t_v283)) : _g4_s49,
-    _g4_s51 = (144u + sizeof(_g4_t_v284)) > _g4_s50 ? (144u + sizeof(_g4_t_v284)) : _g4_s50,
-    _g4_s52 = (144u + sizeof(_g4_t_v285)) > _g4_s51 ? (144u + sizeof(_g4_t_v285)) : _g4_s51,
-    _g4_s53 = (144u + sizeof(_g4_t_v286)) > _g4_s52 ? (144u + sizeof(_g4_t_v286)) : _g4_s52,
-    _g4_s54 = (148u + sizeof(_g4_t_v287)) > _g4_s53 ? (148u + sizeof(_g4_t_v287)) : _g4_s53,
-    _g4_s55 = (152u + sizeof(_g4_t_v288)) > _g4_s54 ? (152u + sizeof(_g4_t_v288)) : _g4_s54,
-    _g4_s56 = (156u + sizeof(_g4_t_v289)) > _g4_s55 ? (156u + sizeof(_g4_t_v289)) : _g4_s55,
-    _g4_s57 = (160u + sizeof(_g4_t_v290)) > _g4_s56 ? (160u + sizeof(_g4_t_v290)) : _g4_s56,
-    _g4_s58 = (164u + sizeof(_g4_t_v291)) > _g4_s57 ? (164u + sizeof(_g4_t_v291)) : _g4_s57,
-    _g4_s59 = (168u + sizeof(_g4_t_v292)) > _g4_s58 ? (168u + sizeof(_g4_t_v292)) : _g4_s58,
-    _g4_s60 = (168u + sizeof(_g4_t_v293)) > _g4_s59 ? (168u + sizeof(_g4_t_v293)) : _g4_s59,
-    _g4_s61 = (172u + sizeof(_g4_t_v294)) > _g4_s60 ? (172u + sizeof(_g4_t_v294)) : _g4_s60,
-    _g4_s62 = (176u + sizeof(_g4_t_v295)) > _g4_s61 ? (176u + sizeof(_g4_t_v295)) : _g4_s61,
-    _g4_s63 = (176u + sizeof(_g4_t_v296)) > _g4_s62 ? (176u + sizeof(_g4_t_v296)) : _g4_s62,
-    _g4_s64 = (176u + sizeof(_g4_t_v297)) > _g4_s63 ? (176u + sizeof(_g4_t_v297)) : _g4_s63,
-    _g4_s65 = (180u + sizeof(_g4_t_v298)) > _g4_s64 ? (180u + sizeof(_g4_t_v298)) : _g4_s64,
-    _g4_s66 = (180u + sizeof(_g4_t_v299)) > _g4_s65 ? (180u + sizeof(_g4_t_v299)) : _g4_s65,
-    _g4_s67 = (180u + sizeof(_g4_t_v300)) > _g4_s66 ? (180u + sizeof(_g4_t_v300)) : _g4_s66,
-    _g4_s68 = (180u + sizeof(_g4_t_v301)) > _g4_s67 ? (180u + sizeof(_g4_t_v301)) : _g4_s67,
-    _g4_s69 = (184u + sizeof(_g4_t_v302)) > _g4_s68 ? (184u + sizeof(_g4_t_v302)) : _g4_s68,
-    _g4_s70 = (184u + sizeof(_g4_t_v303)) > _g4_s69 ? (184u + sizeof(_g4_t_v303)) : _g4_s69,
-    _g4_s71 = (184u + sizeof(_g4_t_v304)) > _g4_s70 ? (184u + sizeof(_g4_t_v304)) : _g4_s70,
-    _g4_s72 = (184u + sizeof(_g4_t_v305)) > _g4_s71 ? (184u + sizeof(_g4_t_v305)) : _g4_s71,
-    _g4_s73 = (188u + sizeof(_g4_t_v306)) > _g4_s72 ? (188u + sizeof(_g4_t_v306)) : _g4_s72,
-    _g4_s74 = (192u + sizeof(_g4_t_v307)) > _g4_s73 ? (192u + sizeof(_g4_t_v307)) : _g4_s73,
-    _g4_s75 = (192u + sizeof(_g4_t_v308)) > _g4_s74 ? (192u + sizeof(_g4_t_v308)) : _g4_s74,
-    _g4_s76 = (192u + sizeof(_g4_t_v309)) > _g4_s75 ? (192u + sizeof(_g4_t_v309)) : _g4_s75,
-    _g4_s77 = (196u + sizeof(_g4_t_v310)) > _g4_s76 ? (196u + sizeof(_g4_t_v310)) : _g4_s76,
-    _g4_s78 = (200u + sizeof(_g4_t_v311)) > _g4_s77 ? (200u + sizeof(_g4_t_v311)) : _g4_s77,
-    _g4_s79 = (200u + sizeof(_g4_t_v312)) > _g4_s78 ? (200u + sizeof(_g4_t_v312)) : _g4_s78,
-    _g4_s80 = (204u + sizeof(_g4_t_v313)) > _g4_s79 ? (204u + sizeof(_g4_t_v313)) : _g4_s79,
-    _g4_s81 = (208u + sizeof(_g4_t_v314)) > _g4_s80 ? (208u + sizeof(_g4_t_v314)) : _g4_s80,
-    _g4_s82 = (208u + sizeof(_g4_t_v315)) > _g4_s81 ? (208u + sizeof(_g4_t_v315)) : _g4_s81,
-    _g4_s83 = (208u + sizeof(_g4_t_v316)) > _g4_s82 ? (208u + sizeof(_g4_t_v316)) : _g4_s82,
-    _g4_s84 = (208u + sizeof(_g4_t_v317)) > _g4_s83 ? (208u + sizeof(_g4_t_v317)) : _g4_s83,
-    _g4_s85 = (208u + sizeof(_g4_t_v318)) > _g4_s84 ? (208u + sizeof(_g4_t_v318)) : _g4_s84,
-    _g4_s86 = (212u + sizeof(_g4_t_v319)) > _g4_s85 ? (212u + sizeof(_g4_t_v319)) : _g4_s85,
-    _g4_s87 = (216u + sizeof(_g4_t_v320)) > _g4_s86 ? (216u + sizeof(_g4_t_v320)) : _g4_s86,
-    _g4_s88 = (216u + sizeof(_g4_t_v321)) > _g4_s87 ? (216u + sizeof(_g4_t_v321)) : _g4_s87,
-    _g4_s89 = (216u + sizeof(_g4_t_v322)) > _g4_s88 ? (216u + sizeof(_g4_t_v322)) : _g4_s88,
-    _g4_s90 = (216u + sizeof(_g4_t_v323)) > _g4_s89 ? (216u + sizeof(_g4_t_v323)) : _g4_s89,
-    _g4_s91 = (216u + sizeof(_g4_t_v324)) > _g4_s90 ? (216u + sizeof(_g4_t_v324)) : _g4_s90,
-    _g4_s92 = (224u + sizeof(_g4_t_v325)) > _g4_s91 ? (224u + sizeof(_g4_t_v325)) : _g4_s91,
-    _g4_s93 = (240u + sizeof(_g4_t_v326)) > _g4_s92 ? (240u + sizeof(_g4_t_v326)) : _g4_s92,
-    _g4_s94 = (244u + sizeof(_g4_t_v327)) > _g4_s93 ? (244u + sizeof(_g4_t_v327)) : _g4_s93,
-    _g4_s95 = (248u + sizeof(_g4_t_v328)) > _g4_s94 ? (248u + sizeof(_g4_t_v328)) : _g4_s94,
-    _g4_s96 = (252u + sizeof(_g4_t_v329)) > _g4_s95 ? (252u + sizeof(_g4_t_v329)) : _g4_s95,
-    _g4_s97 = (256u + sizeof(_g4_t_v330)) > _g4_s96 ? (256u + sizeof(_g4_t_v330)) : _g4_s96,
-    _g4_s98 = (260u + sizeof(_g4_t_v331)) > _g4_s97 ? (260u + sizeof(_g4_t_v331)) : _g4_s97,
-    _g4_s99 = (264u + sizeof(_g4_t_v332)) > _g4_s98 ? (264u + sizeof(_g4_t_v332)) : _g4_s98,
-    _g4_s100 = (280u + sizeof(_g4_t_v333)) > _g4_s99 ? (280u + sizeof(_g4_t_v333)) : _g4_s99,
-    _g4_s101 = (292u + sizeof(_g4_t_v334)) > _g4_s100 ? (292u + sizeof(_g4_t_v334)) : _g4_s100,
-    _g4_s102 = (304u + sizeof(_g4_t_v335)) > _g4_s101 ? (304u + sizeof(_g4_t_v335)) : _g4_s101,
-    _g4_s103 = (316u + sizeof(_g4_t_v336)) > _g4_s102 ? (316u + sizeof(_g4_t_v336)) : _g4_s102,
-    _g4_s104 = (328u + sizeof(_g4_t_v337)) > _g4_s103 ? (328u + sizeof(_g4_t_v337)) : _g4_s103,
-    _g4_s105 = (340u + sizeof(_g4_t_v338)) > _g4_s104 ? (340u + sizeof(_g4_t_v338)) : _g4_s104,
-    _g4_s106 = (352u + sizeof(_g4_t_v339)) > _g4_s105 ? (352u + sizeof(_g4_t_v339)) : _g4_s105,
-    _g4_s107 = (364u + sizeof(_g4_t_v340)) > _g4_s106 ? (364u + sizeof(_g4_t_v340)) : _g4_s106,
-    _g4_s108 = (376u + sizeof(_g4_t_v341)) > _g4_s107 ? (376u + sizeof(_g4_t_v341)) : _g4_s107,
-    _g4_s109 = (388u + sizeof(_g4_t_v342)) > _g4_s108 ? (388u + sizeof(_g4_t_v342)) : _g4_s108,
-    _g4_s110 = (400u + sizeof(_g4_t_v343)) > _g4_s109 ? (400u + sizeof(_g4_t_v343)) : _g4_s109,
-    _g4_s111 = (412u + sizeof(_g4_t_v344)) > _g4_s110 ? (412u + sizeof(_g4_t_v344)) : _g4_s110,
-    _g4_s112 = (424u + sizeof(_g4_t_v345)) > _g4_s111 ? (424u + sizeof(_g4_t_v345)) : _g4_s111,
-    _g4_s113 = (436u + sizeof(_g4_t_v346)) > _g4_s112 ? (436u + sizeof(_g4_t_v346)) : _g4_s112,
-    _g4_s114 = (448u + sizeof(_g4_t_v347)) > _g4_s113 ? (448u + sizeof(_g4_t_v347)) : _g4_s113,
-    _g4_s115 = (452u + sizeof(_g4_t_v348)) > _g4_s114 ? (452u + sizeof(_g4_t_v348)) : _g4_s114,
-    _g4_s116 = (456u + sizeof(_g4_t_v349)) > _g4_s115 ? (456u + sizeof(_g4_t_v349)) : _g4_s115,
-    _g4_s117 = (460u + sizeof(_g4_t_v350)) > _g4_s116 ? (460u + sizeof(_g4_t_v350)) : _g4_s116,
-    _g4_s118 = (464u + sizeof(_g4_t_v351)) > _g4_s117 ? (464u + sizeof(_g4_t_v351)) : _g4_s117,
-    _g4_s119 = (544u + sizeof(_g4_t_v352)) > _g4_s118 ? (544u + sizeof(_g4_t_v352)) : _g4_s118,
-    _g4_s120 = (548u + sizeof(_g4_t_v353)) > _g4_s119 ? (548u + sizeof(_g4_t_v353)) : _g4_s119,
-    _g4_s121 = (552u + sizeof(_g4_t_v354)) > _g4_s120 ? (552u + sizeof(_g4_t_v354)) : _g4_s120,
-    _g4_s122 = (556u + sizeof(_g4_t_v355)) > _g4_s121 ? (556u + sizeof(_g4_t_v355)) : _g4_s121
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s122];
-  _g4_t_v234 &v234 = *reinterpret_cast<_g4_t_v234 *>(_g4_sf + 4u);
-  _g4_t_x &x = *reinterpret_cast<_g4_t_x *>(_g4_sf + 8u);
-  _g4_t_xa &xa = *reinterpret_cast<_g4_t_xa *>(_g4_sf + 8u);
-  _g4_t_xb &xb = *reinterpret_cast<_g4_t_xb *>(_g4_sf + 8u);
-  _g4_t_xc &xc = *reinterpret_cast<_g4_t_xc *>(_g4_sf + 8u);
-  _g4_t_x_4 &x_4 = *reinterpret_cast<_g4_t_x_4 *>(_g4_sf + 12u);
-  _g4_t_lpdso_handle &lpdso_handle = *reinterpret_cast<_g4_t_lpdso_handle *>(_g4_sf + 16u);
-  _g4_t_v241 &v241 = *reinterpret_cast<_g4_t_v241 *>(_g4_sf + 20u);
-  _g4_t_v242 &v242 = *reinterpret_cast<_g4_t_v242 *>(_g4_sf + 20u);
-  _g4_t_v243 &v243 = *reinterpret_cast<_g4_t_v243 *>(_g4_sf + 24u);
-  _g4_t_v244 &v244 = *reinterpret_cast<_g4_t_v244 *>(_g4_sf + 24u);
-  _g4_t_v245 &v245 = *reinterpret_cast<_g4_t_v245 *>(_g4_sf + 28u);
-  _g4_t_v246 &v246 = *reinterpret_cast<_g4_t_v246 *>(_g4_sf + 28u);
-  _g4_t_v247 &v247 = *reinterpret_cast<_g4_t_v247 *>(_g4_sf + 32u);
-  _g4_t_v248 &v248 = *reinterpret_cast<_g4_t_v248 *>(_g4_sf + 36u);
-  _g4_t_v249 &v249 = *reinterpret_cast<_g4_t_v249 *>(_g4_sf + 40u);
-  _g4_t_v250 &v250 = *reinterpret_cast<_g4_t_v250 *>(_g4_sf + 44u);
-  _g4_t_v251 &v251 = *reinterpret_cast<_g4_t_v251 *>(_g4_sf + 48u);
-  _g4_t_v252 &v252 = *reinterpret_cast<_g4_t_v252 *>(_g4_sf + 52u);
-  _g4_t_v253 &v253 = *reinterpret_cast<_g4_t_v253 *>(_g4_sf + 52u);
-  _g4_t_v254 &v254 = *reinterpret_cast<_g4_t_v254 *>(_g4_sf + 56u);
-  _g4_t_v255 &v255 = *reinterpret_cast<_g4_t_v255 *>(_g4_sf + 60u);
-  _g4_t_v256 &v256 = *reinterpret_cast<_g4_t_v256 *>(_g4_sf + 64u);
-  _g4_t_v257 &v257 = *reinterpret_cast<_g4_t_v257 *>(_g4_sf + 64u);
-  _g4_t_v258 &v258 = *reinterpret_cast<_g4_t_v258 *>(_g4_sf + 68u);
-  _g4_t_v259 &v259 = *reinterpret_cast<_g4_t_v259 *>(_g4_sf + 72u);
-  _g4_t_v260 &v260 = *reinterpret_cast<_g4_t_v260 *>(_g4_sf + 76u);
-  _g4_t_v261 &v261 = *reinterpret_cast<_g4_t_v261 *>(_g4_sf + 80u);
-  _g4_t_v262 &v262 = *reinterpret_cast<_g4_t_v262 *>(_g4_sf + 84u);
-  _g4_t_v263 &v263 = *reinterpret_cast<_g4_t_v263 *>(_g4_sf + 88u);
-  _g4_t_v264 &v264 = *reinterpret_cast<_g4_t_v264 *>(_g4_sf + 92u);
-  _g4_t_v265 &v265 = *reinterpret_cast<_g4_t_v265 *>(_g4_sf + 96u);
-  _g4_t_v266 &v266 = *reinterpret_cast<_g4_t_v266 *>(_g4_sf + 96u);
-  _g4_t_v267 &v267 = *reinterpret_cast<_g4_t_v267 *>(_g4_sf + 100u);
-  _g4_t_v268 &v268 = *reinterpret_cast<_g4_t_v268 *>(_g4_sf + 104u);
-  _g4_t_v269 &v269 = *reinterpret_cast<_g4_t_v269 *>(_g4_sf + 108u);
-  _g4_t_v270 &v270 = *reinterpret_cast<_g4_t_v270 *>(_g4_sf + 112u);
-  _g4_t_v271 &v271 = *reinterpret_cast<_g4_t_v271 *>(_g4_sf + 116u);
-  _g4_t_v272 &v272 = *reinterpret_cast<_g4_t_v272 *>(_g4_sf + 120u);
-  _g4_t_v273 &v273 = *reinterpret_cast<_g4_t_v273 *>(_g4_sf + 124u);
-  _g4_t_v274 &v274 = *reinterpret_cast<_g4_t_v274 *>(_g4_sf + 128u);
-  _g4_t_v275 &v275 = *reinterpret_cast<_g4_t_v275 *>(_g4_sf + 128u);
-  _g4_t_v276 &v276 = *reinterpret_cast<_g4_t_v276 *>(_g4_sf + 128u);
-  _g4_t_v277 &v277 = *reinterpret_cast<_g4_t_v277 *>(_g4_sf + 128u);
-  _g4_t_v278 &v278 = *reinterpret_cast<_g4_t_v278 *>(_g4_sf + 132u);
-  _g4_t_v279 &v279 = *reinterpret_cast<_g4_t_v279 *>(_g4_sf + 136u);
-  _g4_t_v280 &v280 = *reinterpret_cast<_g4_t_v280 *>(_g4_sf + 140u);
-  _g4_t_v281 &v281 = *reinterpret_cast<_g4_t_v281 *>(_g4_sf + 144u);
-  _g4_t_v282 &v282 = *reinterpret_cast<_g4_t_v282 *>(_g4_sf + 144u);
-  _g4_t_v283 &v283 = *reinterpret_cast<_g4_t_v283 *>(_g4_sf + 144u);
-  _g4_t_v284 &v284 = *reinterpret_cast<_g4_t_v284 *>(_g4_sf + 144u);
-  _g4_t_v285 &v285 = *reinterpret_cast<_g4_t_v285 *>(_g4_sf + 144u);
-  _g4_t_v286 &v286 = *reinterpret_cast<_g4_t_v286 *>(_g4_sf + 144u);
-  _g4_t_v287 &v287 = *reinterpret_cast<_g4_t_v287 *>(_g4_sf + 148u);
-  _g4_t_v288 &v288 = *reinterpret_cast<_g4_t_v288 *>(_g4_sf + 152u);
-  _g4_t_v289 &v289 = *reinterpret_cast<_g4_t_v289 *>(_g4_sf + 156u);
-  _g4_t_v290 &v290 = *reinterpret_cast<_g4_t_v290 *>(_g4_sf + 160u);
-  _g4_t_v291 &v291 = *reinterpret_cast<_g4_t_v291 *>(_g4_sf + 164u);
-  _g4_t_v292 &v292 = *reinterpret_cast<_g4_t_v292 *>(_g4_sf + 168u);
-  _g4_t_v293 &v293 = *reinterpret_cast<_g4_t_v293 *>(_g4_sf + 168u);
-  _g4_t_v294 &v294 = *reinterpret_cast<_g4_t_v294 *>(_g4_sf + 172u);
-  _g4_t_v295 &v295 = *reinterpret_cast<_g4_t_v295 *>(_g4_sf + 176u);
-  _g4_t_v296 &v296 = *reinterpret_cast<_g4_t_v296 *>(_g4_sf + 176u);
-  _g4_t_v297 &v297 = *reinterpret_cast<_g4_t_v297 *>(_g4_sf + 176u);
-  _g4_t_v298 &v298 = *reinterpret_cast<_g4_t_v298 *>(_g4_sf + 180u);
-  _g4_t_v299 &v299 = *reinterpret_cast<_g4_t_v299 *>(_g4_sf + 180u);
-  _g4_t_v300 &v300 = *reinterpret_cast<_g4_t_v300 *>(_g4_sf + 180u);
-  _g4_t_v301 &v301 = *reinterpret_cast<_g4_t_v301 *>(_g4_sf + 180u);
-  _g4_t_v302 &v302 = *reinterpret_cast<_g4_t_v302 *>(_g4_sf + 184u);
-  _g4_t_v303 &v303 = *reinterpret_cast<_g4_t_v303 *>(_g4_sf + 184u);
-  _g4_t_v304 &v304 = *reinterpret_cast<_g4_t_v304 *>(_g4_sf + 184u);
-  _g4_t_v305 &v305 = *reinterpret_cast<_g4_t_v305 *>(_g4_sf + 184u);
-  _g4_t_v306 &v306 = *reinterpret_cast<_g4_t_v306 *>(_g4_sf + 188u);
-  _g4_t_v307 &v307 = *reinterpret_cast<_g4_t_v307 *>(_g4_sf + 192u);
-  _g4_t_v308 &v308 = *reinterpret_cast<_g4_t_v308 *>(_g4_sf + 192u);
-  _g4_t_v309 &v309 = *reinterpret_cast<_g4_t_v309 *>(_g4_sf + 192u);
-  _g4_t_v310 &v310 = *reinterpret_cast<_g4_t_v310 *>(_g4_sf + 196u);
-  _g4_t_v311 &v311 = *reinterpret_cast<_g4_t_v311 *>(_g4_sf + 200u);
-  _g4_t_v312 &v312 = *reinterpret_cast<_g4_t_v312 *>(_g4_sf + 200u);
-  _g4_t_v313 &v313 = *reinterpret_cast<_g4_t_v313 *>(_g4_sf + 204u);
-  _g4_t_v314 &v314 = *reinterpret_cast<_g4_t_v314 *>(_g4_sf + 208u);
-  _g4_t_v315 &v315 = *reinterpret_cast<_g4_t_v315 *>(_g4_sf + 208u);
-  _g4_t_v316 &v316 = *reinterpret_cast<_g4_t_v316 *>(_g4_sf + 208u);
-  _g4_t_v317 &v317 = *reinterpret_cast<_g4_t_v317 *>(_g4_sf + 208u);
-  _g4_t_v318 &v318 = *reinterpret_cast<_g4_t_v318 *>(_g4_sf + 208u);
-  _g4_t_v319 &v319 = *reinterpret_cast<_g4_t_v319 *>(_g4_sf + 212u);
-  _g4_t_v320 &v320 = *reinterpret_cast<_g4_t_v320 *>(_g4_sf + 216u);
-  _g4_t_v321 &v321 = *reinterpret_cast<_g4_t_v321 *>(_g4_sf + 216u);
-  _g4_t_v322 &v322 = *reinterpret_cast<_g4_t_v322 *>(_g4_sf + 216u);
-  _g4_t_v323 &v323 = *reinterpret_cast<_g4_t_v323 *>(_g4_sf + 216u);
-  _g4_t_v324 &v324 = *reinterpret_cast<_g4_t_v324 *>(_g4_sf + 216u);
-  _g4_t_v325 &v325 = *reinterpret_cast<_g4_t_v325 *>(_g4_sf + 224u);
-  _g4_t_v326 &v326 = *reinterpret_cast<_g4_t_v326 *>(_g4_sf + 240u);
-  _g4_t_v327 &v327 = *reinterpret_cast<_g4_t_v327 *>(_g4_sf + 244u);
-  _g4_t_v328 &v328 = *reinterpret_cast<_g4_t_v328 *>(_g4_sf + 248u);
-  _g4_t_v329 &v329 = *reinterpret_cast<_g4_t_v329 *>(_g4_sf + 252u);
-  _g4_t_v330 &v330 = *reinterpret_cast<_g4_t_v330 *>(_g4_sf + 256u);
-  _g4_t_v331 &v331 = *reinterpret_cast<_g4_t_v331 *>(_g4_sf + 260u);
-  _g4_t_v332 &v332 = *reinterpret_cast<_g4_t_v332 *>(_g4_sf + 264u);
-  _g4_t_v333 &v333 = *reinterpret_cast<_g4_t_v333 *>(_g4_sf + 280u);
-  _g4_t_v334 &v334 = *reinterpret_cast<_g4_t_v334 *>(_g4_sf + 292u);
-  _g4_t_v335 &v335 = *reinterpret_cast<_g4_t_v335 *>(_g4_sf + 304u);
-  _g4_t_v336 &v336 = *reinterpret_cast<_g4_t_v336 *>(_g4_sf + 316u);
-  _g4_t_v337 &v337 = *reinterpret_cast<_g4_t_v337 *>(_g4_sf + 328u);
-  _g4_t_v338 &v338 = *reinterpret_cast<_g4_t_v338 *>(_g4_sf + 340u);
-  _g4_t_v339 &v339 = *reinterpret_cast<_g4_t_v339 *>(_g4_sf + 352u);
-  _g4_t_v340 &v340 = *reinterpret_cast<_g4_t_v340 *>(_g4_sf + 364u);
-  _g4_t_v341 &v341 = *reinterpret_cast<_g4_t_v341 *>(_g4_sf + 376u);
-  _g4_t_v342 &v342 = *reinterpret_cast<_g4_t_v342 *>(_g4_sf + 388u);
-  _g4_t_v343 &v343 = *reinterpret_cast<_g4_t_v343 *>(_g4_sf + 400u);
-  _g4_t_v344 &v344 = *reinterpret_cast<_g4_t_v344 *>(_g4_sf + 412u);
-  _g4_t_v345 &v345 = *reinterpret_cast<_g4_t_v345 *>(_g4_sf + 424u);
-  _g4_t_v346 &v346 = *reinterpret_cast<_g4_t_v346 *>(_g4_sf + 436u);
-  _g4_t_v347 &v347 = *reinterpret_cast<_g4_t_v347 *>(_g4_sf + 448u);
-  _g4_t_v348 &v348 = *reinterpret_cast<_g4_t_v348 *>(_g4_sf + 452u);
-  _g4_t_v349 &v349 = *reinterpret_cast<_g4_t_v349 *>(_g4_sf + 456u);
-  _g4_t_v350 &v350 = *reinterpret_cast<_g4_t_v350 *>(_g4_sf + 460u);
-  _g4_t_v351 &v351 = *reinterpret_cast<_g4_t_v351 *>(_g4_sf + 464u);
-  _g4_t_v352 &v352 = *reinterpret_cast<_g4_t_v352 *>(_g4_sf + 544u);
-  _g4_t_v353 &v353 = *reinterpret_cast<_g4_t_v353 *>(_g4_sf + 548u);
-  _g4_t_v354 &v354 = *reinterpret_cast<_g4_t_v354 *>(_g4_sf + 552u);
-  _g4_t_v355 &v355 = *reinterpret_cast<_g4_t_v355 *>(_g4_sf + 556u);
+  int *v234;
+  int *x;
+  int *xa;
+  int xb;
+  int *xc;
+  float *v242;
+  float *v244;
+  float *v246;
+  float v252;
+  double v256;
+  float v261;
+  float v266;
+  float v270;
+  int v274;
+  void (*v275)(uint32_t, uint32_t, uint32_t);
+  int v276;
+  float v277;
+  double v281;
+  char v282;
+  int v283;
+  int v284;
+  char v285;
+  float v286;
+  float v292;
+  float v294;
+  float v295;
+  float v297;
+  float v298;
+  float v299;
+  float v301;
+  float v302;
+  float v303;
+  float v305;
+  float *v306;
+  float v307;
+  float v308;
+  float v309;
+  uint8_t *v311;
+  float v312;
+  int v314;
+  float v315;
+  float v316;
+  float v317;
+  float v320;
+  float v321;
+  float v322;
+  float v324;
+  float v325[4];
+  float v326[3];
+  float v330[3];
+  float v333[3];
+  uint32_t v334[3];
+  uint32_t v335[3];
+  float v336[3];
+  uint32_t v337[3];
+  float v338[3];
+  uint32_t v339[3];
+  float v340[3];
+  uint32_t v341[3];
+  float v342[3];
+  uint32_t v343[3];
+  alignas(4) uint8_t v344[12];
+  float v345[3];
+  float v346[3];
+  float v347[4];
+  float v351[20];
+  float v352;
 
   (void)a3; (void)a4;
   int real_this;
@@ -1493,18 +1190,14 @@ int sub_BFEDE0(float a1, int a2, int a3, float a4)
           v24 = *(void **)(v17 + 404);
           if ( v24 != nullptr )
           {
-            lpdso_handle = v24;
             if ( ((*(int (**)(uint32_t))(*(uint32_t *)v24 + 32))((uint32_t)(uintptr_t)(v24)) & 2) != 0 )
             {
               v25 = *(void **)(sub_973DD0(v4) + 4880);
               if ( v25 != nullptr )
               {
-                lpdso_handle = v25;
                 if ( (*(uint8_t (**)(uint32_t))(*(uint32_t *)v25 + 24))((uint32_t)(uintptr_t)(v25)) != 0 )
                 {
-                  v241 = -1027080192;
-                  lpdso_handle = (void *)v4;
-                  (*(void (**)(uint32_t))(*(uint32_t *)v4 + 80))((uint32_t)(uintptr_t)(v4));
+                  (*(void (**)(uint32_t, float))(*(uint32_t *)v4 + 80))((uint32_t)(uintptr_t)(v4), -100.0f);
                 }
               }
             }
@@ -1512,26 +1205,25 @@ int sub_BFEDE0(float a1, int a2, int a3, float a4)
         }
         if ( *(float *)(v4 + 148) != 0.0 )
         {
-          v332 = 1.0;
-          v330 = 0.0;
-          v331 = 0.0;
+          v330[2] = 1.0;
+          v330[0] = 0.0;
+          v330[1] = 0.0;
           if ( v311 == nullptr || (uint8_t)sub_9878E0((int)(uintptr_t)(v311)) != 0 )
           {
             sub_8E9360((int)(uintptr_t)(v342), (int)(uintptr_t)(v311), 0);
             v341[0] = *(uint32_t *)(v4 + 156);
             v341[1] = *(uint32_t *)(v4 + 160);
             v341[2] = *(uint32_t *)(v4 + 164);
-            v347 = -v342[0];
-            v348 = -v342[1];
-            v248 = v351;
-            v349 = -v342[2];
-            v246 = &v330;
-            v249 = 0;
-            v247 = &v347;
+            v347[0] = -v342[0];
+            v347[1] = -v342[1];
+            v347[2] = -v342[2];
+            v242 = v330;
+            v244 = v347;
+            v246 = v351;
             v20 = (float *)v341;
-            v351[0] = (float)((float)-v342[2] * v331) - (float)((float)-v342[1] * v332);
-            v351[1] = (float)(v332 * (float)-v342[0]) - (float)((float)-v342[2] * v330);
-            v351[2] = (float)((float)-v342[1] * v330) - (float)((float)-v342[0] * v331);
+            v351[0] = (float)((float)-v342[2] * v330[1]) - (float)((float)-v342[1] * v330[2]);
+            v351[1] = (float)(v330[2] * (float)-v342[0]) - (float)((float)-v342[2] * v330[0]);
+            v351[2] = (float)((float)-v342[1] * v330[0]) - (float)((float)-v342[0] * v330[1]);
           }
           else
           {
@@ -1545,10 +1237,9 @@ int sub_BFEDE0(float a1, int a2, int a3, float a4)
             v343[0] = *(uint32_t *)(v4 + 156);
             v343[1] = *(uint32_t *)(v4 + 160);
             v343[2] = *(uint32_t *)(v4 + 164);
-            v247 = nullptr;
             v246 = v346;
             v244 = (float *)v344;
-            v242 = &v330;
+            v242 = v330;
             v20 = (float *)v343;
           }
           sub_522460(v4 + 100, 1000.0 * v307, v20, v242, v244, v246);
@@ -1674,32 +1365,31 @@ int sub_BFEDE0(float a1, int a2, int a3, float a4)
                 v94 = *((int *)v93 + 5);
                 v95 = v93[6];
                 v96 = v93[4];
-                v327 = *(float *)&v94;
-                v326 = v96;
-                v328 = v95;
+                v326[1] = *(float *)&v94;
+                v326[0] = v96;
+                v326[2] = v95;
                 if ( v311 != nullptr )
                 {
                   if ( (uint8_t)sub_9878E0((int)(uintptr_t)(v311)) != 0 )
                   {
                     sub_8E9360((int)(uintptr_t)(v339), (int)(uintptr_t)(v311), 0);
-                    v326 = *(float *)v339;
-                    v327 = *(float *)&v339[1];
-                    v328 = *(float *)&v339[2];
+                    v326[0] = *(float *)v339;
+                    v326[1] = *(float *)&v339[1];
+                    v326[2] = *(float *)&v339[2];
                   }
                   if ( *((uint32_t *)v311 + 574) != 0 && v311[2408] != 0 && !sub_988110(v311) )
                   {
-                    v330 = 0.0;
-                    v331 = 0.0;
-                    v332 = 0.0;
+                    v330[0] = 0.0;
+                    v330[1] = 0.0;
+                    v330[2] = 0.0;
                     v199 = *((uint32_t *)v311 + 574);
                     if ( v199 != 0 )
                     {
-                      x_4 = *((uint32_t *)v311 + 574);
                       (*(void (**)(float *, uint32_t))(*(uint32_t *)v199 + 52))(v338, (uint32_t)(uintptr_t)(v199));
                       v200 = *(float **)(v4 + 92);
-                      v330 = v338[0];
-                      v331 = v338[1];
-                      v332 = v338[2] + 120.0;
+                      v330[0] = v338[0];
+                      v330[1] = v338[1];
+                      v330[2] = v338[2] + 120.0;
                       v201 = *(int **)v200;
                       if ( *(uint32_t *)v200 != 0 )
                       {
@@ -1733,116 +1423,61 @@ int sub_BFEDE0(float a1, int a2, int a3, float a4)
                         v337,
                         *((uint32_t *)v311 + 574));
                       v303 = *(float *)v337;
-                      v299 = v337[1];
+                      v299 = *(float *)&v337[1];
                       v207 = *(float *)&v337[2];
                     }
                     else
                     {
                       v223 = G4_VCALL<int>(v311, 168);
                       v224 = (float *)G4_VCALL<int>(v223, 72);
-                      sub_BFA920(&v347, v224);
-                      v305 = v348;
+                      sub_BFA920(v347, v224);
+                      v305 = v347[1];
                       v301 = *((float *)v311 + 900);
                       v225 = *((float *)v311 + 901);
                       v297 = *((float *)v311 + 902);
-                      x_4 = (int)(uintptr_t)(v311);
-                      v324 = v349;
-                      v257 = LODWORD(v225);
-                      v270 = v347;
-                      v266 = (float)(v301 * v349) - (float)(v297 * v347);
-                      v286 = (float)(v347 * v225) - (float)(v348 * v301);
-                      *(float *)&v261 = v350 + v350;
-                      v277 = (float)(v348 * v297) - (float)(v349 * v225);
+                      v324 = v347[2];
+                      v270 = v347[0];
+                      v266 = (float)(v301 * v347[2]) - (float)(v297 * v347[0]);
+                      v286 = (float)(v347[0] * v225) - (float)(v347[1] * v301);
+                      v261 = v347[3] + v347[3];
+                      v277 = (float)(v347[1] * v297) - (float)(v347[2] * v225);
                       (*(void (**)(float *, uint32_t))(*(uint32_t *)v311 + 52))(v336, (uint32_t)(uintptr_t)(v311));
-                      v331 = (float)((float)((float)((float)((float)(v324 * v277) - (float)(v286 * v270))
+                      v330[1] = (float)((float)((float)((float)((float)(v324 * v277) - (float)(v286 * v270))
                                                    + (float)((float)(v324 * v277) - (float)(v286 * v270)))
-                                           + (float)((float)(v266 * *(float *)&v261) + v225))
+                                           + (float)((float)(v266 * v261) + v225))
                                    * 100.0)
                            + v336[1];
-                      v332 = (float)((float)((float)((float)(v286 * *(float *)&v261) + v297)
+                      v330[2] = (float)((float)((float)((float)(v286 * v261) + v297)
                                            + (float)((float)((float)(v270 * v266) - (float)(v305 * v277))
                                                    + (float)((float)(v270 * v266) - (float)(v305 * v277))))
                                    * 100.0)
                            + v336[2];
-                      v330 = (float)((float)((float)((float)((float)(v286 * v305) - (float)(v266 * v324))
+                      v330[0] = (float)((float)((float)((float)((float)(v286 * v305) - (float)(v266 * v324))
                                                    + (float)((float)(v286 * v305) - (float)(v266 * v324)))
-                                           + (float)((float)(*(float *)&v261 * v277) + v301))
+                                           + (float)((float)(v261 * v277) + v301))
                                    * 100.0)
                            + v336[0];
-                      sub_BFEE60((float *)(uintptr_t)(v335), (float *)(uintptr_t)(xb));
-                      v303 = v330;
+                      sub_BFEE60((float *)(uintptr_t)(v335), *(float **)(v4 + 92));
+                      v303 = v330[0];
                       v295 = *(float *)v335;
                       v292 = *(float *)&v335[1];
                       v322 = *(float *)&v335[2];
-                      v299 = LODWORD(v331);
-                      v207 = v332;
+                      v299 = v330[1];
+                      v207 = v330[2];
                     }
-                    LOBYTE(v286) = v294 <= 0.0;
+                    v306 = v347;
+                    v285 = (v294 <= 0.0);
                     sub_808700(
                       v325,
-                      &v330,
+                      v330,
                       1,
-                      x_4,
-                      (int)(uintptr_t)(lpdso_handle),
-                      v241,
-                      v243,
-                      v245,
-                      (int)(uintptr_t)(v247),
-                      (int)(uintptr_t)(v248),
-                      v249,
-                      v250,
-                      v251,
-                      v253,
-                      v254,
-                      v255,
-                      v257,
-                      v258,
-                      v259,
-                      v260,
-                      v261,
-                      v262,
-                      v263,
-                      v264,
-                      v207,
-                      v267,
-                      v268,
-                      v269,
-                      v270,
-                      v271,
-                      v272,
-                      v273,
-                      LODWORD(v277),
-                      v278,
-                      v279,
-                      v280,
-                      LODWORD(v286),
-                      v287,
-                      v288,
-                      v289,
-                      v290,
-                      v291,
-                      v292,
-                      v294,
-                      v295,
-                      v299,
-                      v303,
-                      COERCE_FLOAT(&v347),
-                      LODWORD(v307),
-                      v310,
-                      *(float *)&v311,
-                      v313,
-                      0x42C80000u,
-                      v319,
-                      v322,
-                      0.0f,
-                      v325[0],
-                      SLODWORD(v325[1]),
-                      v325[2],
-                      v325[3],
-                      v326,
-                      SLODWORD(v327),
-                      v328,
-                      v329);
+                      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                      0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                      0);
                     v97 = v285;
                     if ( v311[3904] != 0 || v311[1064] != 0 )
                     {
@@ -1876,14 +1511,14 @@ int sub_BFEDE0(float a1, int a2, int a3, float a4)
 LABEL_163:
                     v208 = 0.0;
                     v209 = 0.0;
-                    if ( fabs(v265 - v323) >= 200.0 )
+                    if ( fabs(v207 - v322) >= 200.0 )
                     {
-                      v209 = v323 - v265;
+                      v209 = v322 - v207;
                       v208 = v209 * v209;
                     }
-                    if ( (float)((float)((float)((float)(v293 - v300) * (float)(v293 - v300))
-                                       + (float)((float)(v296 - v304) * (float)(v296 - v304)))
-                               + v208) <= v318 )
+                    if ( (float)((float)((float)((float)(v292 - v299) * (float)(v292 - v299))
+                                       + (float)((float)(v295 - v303) * (float)(v295 - v303)))
+                               + v208) <= 100.0f )
                     {
                       *(uint32_t *)(v4 + 356) = 0;
                       *(uint32_t *)(v4 + 352) = 0;
@@ -1894,9 +1529,9 @@ LABEL_163:
                     }
                     else
                     {
-                      v326 = v296 - v304;
-                      v327 = v293 - v300;
-                      v328 = v209;
+                      v326[0] = v295 - v303;
+                      v326[1] = v292 - v299;
+                      v326[2] = v209;
                     }
 LABEL_86:
                     v99 = *(float **)(v4 + 92);
@@ -1967,18 +1602,18 @@ LABEL_86:
                         v182 = (float *)G4_VCALL<int>(v4, 12);
                         v183 = *v182;
                         v184 = v182[1];
-                        v328 = 0.0;
+                        v326[2] = 0.0;
                         v185 = v183 - v317;
                         v186 = v184 - v321;
-                        v326 = v185;
-                        v327 = v186;
+                        v326[0] = v185;
+                        v326[1] = v186;
                         v187 = (float)(v186 * v186) + (float)(v185 * v185);
                         if ( v187 != 0.0 )
                         {
                           v188 = 1.0 / fsqrt(v187);
                           v189 = (float)((float)((float)(v187 * v188) * v188) + -3.0) * (float)(v188 * -0.5);
-                          v326 = v185 * v189;
-                          v327 = v189 * v186;
+                          v326[0] = v185 * v189;
+                          v326[1] = v189 * v186;
                         }
                         (*(void (**)(float *, uint8_t *))(*(uint32_t *)v311 + 296))(v333, v311);
                         v190 = -v333[1];
@@ -1994,20 +1629,20 @@ LABEL_86:
                         v252 = ((long double (*)(uint8_t *))*(uint32_t *)(*(uint32_t *)v311 + 216))(v311);
                         if ( v252 <= 15.0 || sub_9873F0((int)(uintptr_t)(v311), 13) || sub_9873F0((int)(uintptr_t)(v311), 12) )
                         {
-                          v163 = v326;
-                          v164 = v327;
-                          v165 = v328;
+                          v163 = v326[0];
+                          v164 = v326[1];
+                          v165 = v326[2];
                         }
                         else
                         {
                           v227 = fminf(fmaxf(v307 * 0.099999994f, 0.0), 1.0);
-                          v326 = (float)((float)(v191 - v326) * v227) + v326;
-                          v327 = (float)((float)(v190 - v327) * v227) + v327;
-                          v328 = v328 - (float)(v227 * v328);
-                          sub_5ED3D0(&v326);
-                          v163 = v326;
-                          v164 = v327;
-                          v165 = v328;
+                          v326[0] = (float)((float)(v191 - v326[0]) * v227) + v326[0];
+                          v326[1] = (float)((float)(v190 - v326[1]) * v227) + v326[1];
+                          v326[2] = v326[2] - (float)(v227 * v326[2]);
+                          sub_5ED3D0(v326);
+                          v163 = v326[0];
+                          v164 = v326[1];
+                          v165 = v326[2];
                         }
                       }
                       else
@@ -2016,9 +1651,9 @@ LABEL_86:
                         v163 = *(float *)v334;
                         v164 = *(float *)&v334[1];
                         v165 = *(float *)&v334[2];
-                        v326 = *(float *)v334;
-                        v327 = *(float *)&v334[1];
-                        v328 = *(float *)&v334[2];
+                        v326[0] = *(float *)v334;
+                        v326[1] = *(float *)&v334[1];
+                        v326[2] = *(float *)&v334[2];
                       }
                       v166 = *(float *)(v4 + 68);
                       v167 = *(uint32_t *)v4;
@@ -2026,9 +1661,9 @@ LABEL_86:
                       v169 = sqrt((double)*(float *)(v4 + 64) * *(float *)(v4 + 64) - (double)v166 * v166);
                       v170 = (float)(v164 * v169) + *(float *)(v4 + 160);
                       v171 = (float)(*(float *)(v4 + 164) + v166) + (float)(v169 * v165);
-                      v347 = (float)(v163 * v169) + *(float *)(v4 + 156);
-                      v348 = v170;
-                      v349 = v171;
+                      v347[0] = (float)(v163 * v169) + *(float *)(v4 + 156);
+                      v347[1] = v170;
+                      v347[2] = v171;
                       v172 = 1000.0 * *(float *)(v4 + 328);
                       if ( (int)v172 >= v168 )
                         v168 = (int)v172;
@@ -2054,13 +1689,13 @@ LABEL_86:
                       *(uint8_t *)(v4 + 324) = 0;
                       v284 = dword_20DA1B0;
                       v180 = (const char *)(*(int (**)(int))(v179 + 72))(v4);
-                      v309 = v307 * *(float *)(v284 + 264 * sub_BFB870(v180, v181) + 56);
+                      v309 = v307 * *(float *)(v284 + 264 * sub_BFB870(v180, nullptr) + 56);
                     }
                     else
                     {
-                      v113 = v326;
-                      *(float *)&v114 = v327;
-                      v115 = v328;
+                      v113 = v326[0];
+                      *(float *)&v114 = v326[1];
+                      v115 = v326[2];
                       v116 = (float)(*(float *)&v114 * *(float *)&v114) + (float)(v113 * v113);
                       v117 = v116 + (float)(v115 * v115);
                       if ( v117 != 0.0 )
@@ -2068,15 +1703,15 @@ LABEL_86:
                         v118 = fsqrt(v117);
                         v119 = (float)((float)((float)(v117 * (float)(1.0 / v118)) * (float)(1.0 / v118)) + -3.0)
                              * (float)((float)(1.0 / v118) * -0.5);
-                        v113 = v326 * v119;
-                        *(float *)&v114 = v327 * v119;
-                        v115 = v328 * v119;
-                        v326 = v113;
-                        v327 = *(float *)&v114;
+                        v113 = v326[0] * v119;
+                        *(float *)&v114 = v326[1] * v119;
+                        v115 = v326[2] * v119;
+                        v326[0] = v113;
+                        v326[1] = *(float *)&v114;
                         v116 = (float)(v113 * v113) + (float)(*(float *)&v114 * *(float *)&v114);
                       }
                       v120 = *(float *)(v4 + 64);
-                      v328 = 0.0;
+                      v326[2] = 0.0;
                       v121 = (float)((float)(v115 * v120) + v112) - v112;
                       *(float *)(v4 + 68) = v121;
                       v122 = sqrt((double)v120 * v120 - (double)v121 * v121);
@@ -2086,8 +1721,8 @@ LABEL_86:
                         v124 = (float)((float)((float)(v116 * v123) * v123) + -3.0) * (float)(v123 * -0.5);
                         v113 = v113 * v124;
                         *(float *)&v114 = *(float *)&v114 * v124;
-                        v326 = v113;
-                        v327 = *(float *)&v114;
+                        v326[0] = v113;
+                        v326[1] = *(float *)&v114;
                       }
                       v125 = v113 * v122;
                       v126 = 0;
@@ -2096,10 +1731,10 @@ LABEL_86:
                       v129 = v125 + v110;
                       v302 = v121 + v112;
                       v130 = v127 + v316;
-                      v349 = v121 + v112;
+                      v347[2] = v121 + v112;
                       v298 = v128;
-                      v347 = v129;
-                      v348 = v130;
+                      v347[0] = v129;
+                      v347[1] = v130;
                       if ( v128 > 0.0 )
                       {
                         v131 = *(float *)(v4 + 100) - v110;
@@ -2163,7 +1798,7 @@ LABEL_86:
                       *(uint8_t *)(v4 + 324) = 0;
                       v283 = dword_20DA1B0;
                       v152 = (const char *)(*(int (**)(int))(v151 + 72))(v4);
-                      v309 = v307 * *(float *)(v283 + 264 * sub_BFB870(v152, v153) + 56);
+                      v309 = v307 * *(float *)(v283 + 264 * sub_BFB870(v152, nullptr) + 56);
                       if ( v311 == nullptr )
                         goto LABEL_110;
                     }
@@ -2171,7 +1806,7 @@ LABEL_86:
                     {
                       v215 = dword_20DA1B0;
                       v216 = (const char *)G4_VCALL<int>(v4, 72);
-                      v218 = sub_BFB870(v216, v217);
+                      v218 = sub_BFB870(v216, nullptr);
                       v158 = *(float *)(v4 + 64);
                       result = 264 * v218;
                       v159 = *(float *)(v215 + result + 52);
@@ -2183,7 +1818,7 @@ LABEL_86:
                     {
                       v195 = dword_20DA1B0;
                       v196 = (const char *)G4_VCALL<int>(v4, 72);
-                      v198 = sub_BFB870(v196, v197);
+                      v198 = sub_BFB870(v196, nullptr);
                       v158 = *(float *)(v4 + 64);
                       result = 264 * v198;
                       v159 = *(float *)(v195 + result + 48);
@@ -2202,7 +1837,7 @@ LABEL_177:
 LABEL_110:
                     v154 = dword_20DA1B0;
                     v155 = (const char *)G4_VCALL<int>(v4, 72);
-                    v157 = sub_BFB870(v155, v156);
+                    v157 = sub_BFB870(v155, nullptr);
                     v158 = *(float *)(v4 + 64);
                     result = 264 * v157;
                     v159 = *(float *)(v154 + result + 44);
@@ -2217,7 +1852,7 @@ LABEL_110:
                 *(uint32_t *)(v4 + 360) = 0;
                 *(uint32_t *)(v4 + 364) = 0;
                 v97 = 1;
-                v306 = &v347;
+                v306 = v347;
                 v98 = *(float *)(v4 + 328);
                 goto LABEL_86;
               }
@@ -2266,22 +1901,22 @@ LABEL_110:
           v315 = v53 - *(float *)(v4 + 8);
           v274 = dword_20DA1B0;
           v54 = (const char *)G4_VCALL<int>(v4, 72);
-          if ( v315 <= *(float *)(v274 + 264 * sub_BFB870(v54, v55) + 36) )
+          if ( v315 <= *(float *)(v274 + 264 * sub_BFB870(v54, nullptr) + 36) )
           {
             v276 = dword_20DA1B0;
             v210 = (const char *)G4_VCALL<int>(v4, 72);
-            if ( v315 < *(float *)(v276 + 264 * sub_BFB870(v210, v211) + 32) )
+            if ( v315 < *(float *)(v276 + 264 * sub_BFB870(v210, nullptr) + 32) )
             {
               v212 = dword_20DA1B0;
               v213 = (const char *)G4_VCALL<int>(v4, 72);
-              v315 = *(float *)(v212 + 264 * sub_BFB870(v213, v214) + 32);
+              v315 = *(float *)(v212 + 264 * sub_BFB870(v213, nullptr) + 32);
             }
           }
           else
           {
             v56 = dword_20DA1B0;
             v57 = (const char *)G4_VCALL<int>(v4, 72);
-            v315 = *(float *)(v56 + 264 * sub_BFB870(v57, v58) + 36);
+            v315 = *(float *)(v56 + 264 * sub_BFB870(v57, nullptr) + 36);
           }
           v59 = acos(fminf(fmaxf(-1.0, v312), 1.0)) * 57.2957763671875;
           if ( v308 > 0.0 )

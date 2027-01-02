@@ -383,82 +383,33 @@ unsigned int * sub_C0D530()
   size_t v44;
   int v45;
   int *v46;
-  typedef size_t _g4_t_v47;
-  typedef int _g4_t_v48;
-  typedef int _g4_t_v49;
-  typedef int _g4_t_v50;
-  typedef int _g4_t_v51;
-  typedef size_t _g4_t_v52;
-  typedef size_t _g4_t_v53;
-  typedef uint32_t *_g4_t_v54;
-  typedef unsigned int *_g4_t_v55;
-  typedef char *_g4_t_v56;
-  typedef int *_g4_t_v57;
-  typedef size_t _g4_t_v58;
-  typedef const void *_g4_t_v59;
-  typedef size_t _g4_t_v60;
-  typedef int _g4_t_v61;
-  typedef unsigned int *_g4_t_v62;
-  typedef unsigned int *_g4_t_v63;
-  typedef int *_g4_t_v64;
-  typedef int *_g4_t_v65;
-  typedef uint8_t _g4_t_v66[17];
-  typedef void *_g4_t_v67;
-  typedef int _g4_t_v68;
-  typedef uint32_t *_g4_t_v69;
-  typedef uint8_t _g4_t_v70[16];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (8u + sizeof(_g4_t_v47)) > _g4_s0 ? (8u + sizeof(_g4_t_v47)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v48)) > _g4_s1 ? (8u + sizeof(_g4_t_v48)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v49)) > _g4_s2 ? (8u + sizeof(_g4_t_v49)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_v50)) > _g4_s3 ? (8u + sizeof(_g4_t_v50)) : _g4_s3,
-    _g4_s5 = (12u + sizeof(_g4_t_v51)) > _g4_s4 ? (12u + sizeof(_g4_t_v51)) : _g4_s4,
-    _g4_s6 = (12u + sizeof(_g4_t_v52)) > _g4_s5 ? (12u + sizeof(_g4_t_v52)) : _g4_s5,
-    _g4_s7 = (20u + sizeof(_g4_t_v53)) > _g4_s6 ? (20u + sizeof(_g4_t_v53)) : _g4_s6,
-    _g4_s8 = (20u + sizeof(_g4_t_v54)) > _g4_s7 ? (20u + sizeof(_g4_t_v54)) : _g4_s7,
-    _g4_s9 = (24u + sizeof(_g4_t_v55)) > _g4_s8 ? (24u + sizeof(_g4_t_v55)) : _g4_s8,
-    _g4_s10 = (28u + sizeof(_g4_t_v56)) > _g4_s9 ? (28u + sizeof(_g4_t_v56)) : _g4_s9,
-    _g4_s11 = (32u + sizeof(_g4_t_v57)) > _g4_s10 ? (32u + sizeof(_g4_t_v57)) : _g4_s10,
-    _g4_s12 = (32u + sizeof(_g4_t_v58)) > _g4_s11 ? (32u + sizeof(_g4_t_v58)) : _g4_s11,
-    _g4_s13 = (36u + sizeof(_g4_t_v59)) > _g4_s12 ? (36u + sizeof(_g4_t_v59)) : _g4_s12,
-    _g4_s14 = (36u + sizeof(_g4_t_v60)) > _g4_s13 ? (36u + sizeof(_g4_t_v60)) : _g4_s13,
-    _g4_s15 = (36u + sizeof(_g4_t_v61)) > _g4_s14 ? (36u + sizeof(_g4_t_v61)) : _g4_s14,
-    _g4_s16 = (40u + sizeof(_g4_t_v62)) > _g4_s15 ? (40u + sizeof(_g4_t_v62)) : _g4_s15,
-    _g4_s17 = (44u + sizeof(_g4_t_v63)) > _g4_s16 ? (44u + sizeof(_g4_t_v63)) : _g4_s16,
-    _g4_s18 = (48u + sizeof(_g4_t_v64)) > _g4_s17 ? (48u + sizeof(_g4_t_v64)) : _g4_s17,
-    _g4_s19 = (60u + sizeof(_g4_t_v65)) > _g4_s18 ? (60u + sizeof(_g4_t_v65)) : _g4_s18,
-    _g4_s20 = (79u + sizeof(_g4_t_v66)) > _g4_s19 ? (79u + sizeof(_g4_t_v66)) : _g4_s19,
-    _g4_s21 = (96u + sizeof(_g4_t_v67)) > _g4_s20 ? (96u + sizeof(_g4_t_v67)) : _g4_s20,
-    _g4_s22 = (100u + sizeof(_g4_t_v68)) > _g4_s21 ? (100u + sizeof(_g4_t_v68)) : _g4_s21,
-    _g4_s23 = (104u + sizeof(_g4_t_v69)) > _g4_s22 ? (104u + sizeof(_g4_t_v69)) : _g4_s22,
-    _g4_s24 = (108u + sizeof(_g4_t_v70)) > _g4_s23 ? (108u + sizeof(_g4_t_v70)) : _g4_s23
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s24];
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 8u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 8u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 8u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 8u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 12u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 12u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 20u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 20u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 24u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 28u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 32u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 32u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 36u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 36u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 36u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 40u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 44u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 48u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 60u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 79u);
-  _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 96u);
-  _g4_t_v68 &v68 = *reinterpret_cast<_g4_t_v68 *>(_g4_sf + 100u);
-  _g4_t_v69 &v69 = *reinterpret_cast<_g4_t_v69 *>(_g4_sf + 104u);
-  _g4_t_v70 &v70 = *reinterpret_cast<_g4_t_v70 *>(_g4_sf + 108u);
+  size_t v47;
+  int v48;
+  int v49;
+  int v50;
+  int v51;
+  size_t v52;
+  size_t v53;
+  uint32_t *v54;
+  unsigned int *v55;
+  char *v56;
+  int *v57;
+  size_t v58;
+  const void *v59;
+  size_t v60;
+  int v61;
+  unsigned int *v62;
+  unsigned int *v63;
+  int *v64[2];
+  int *v65;
+  char alloc_tmp;
+  uint32_t tex_ptr;
+  void *v67;
+  int v68;
+  struct alignas(4) StrPairBuf {
+    uint32_t *first;
+    uint8_t second[16];
+  } pair_str;
 
   result = *(unsigned int **)(*(uint32_t *)(*(uint32_t *)(dword_20DDDC0 + 832) + 8) + 456);
   v62 = result;
@@ -548,7 +499,7 @@ LABEL_28:
       && *v56 != 0
       && strstr(v10, "tga-alpha") == nullptr )
     {
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v68), v10, (int)(uintptr_t)(v66));
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v68), v10, (int)(uintptr_t)(&alloc_tmp));
       v17 = dword_20DE788;
       if ( dword_20DE788 != 0 )
       {
@@ -599,11 +550,11 @@ LABEL_45:
             v27 = strlen(v56);
             g4_std_compat::string_assign((int)(uintptr_t)(v57 + 5), v56, v27);
             g4_std::string::Destroy(&v68);
-            *(uint32_t *)&v66[1] = v9;
+            tex_ptr = v9;
             __sync_add_and_fetch((volatile int32_t *)(v9 + 4), 1u);
-            glitch::video::CTextureManager::reloadTexture(v62, &v66[1], "empty_texture.tga");
-            v28 = *(uint32_t *)&v66[1];
-            if ( *(uint32_t *)&v66[1] == 0 )
+            glitch::video::CTextureManager::reloadTexture(v62, &tex_ptr, "empty_texture.tga");
+            v28 = tex_ptr;
+            if ( tex_ptr == 0 )
               goto LABEL_16;
             while ( 1 )
             {
@@ -638,19 +589,19 @@ LABEL_47:
         v57 = (int *)(&dword_20DE784);
       }
       v67 = &dword_213B814;
-      g4_std::string::construct_copy(&v69, &v68);
-      g4_std::string::construct_copy(v70, &v67);
+      g4_std::string::construct_copy(&pair_str.first, &v68);
+      g4_std::string::construct_copy(pair_str.second, &v67);
       if ( v57 == (int *)(uintptr_t)(&dword_20DE784) )
       {
         if ( dword_20DE794 != 0 )
         {
           v61 = dword_20DE790;
-          v38 = *(v69 - 3);
+          v38 = *(pair_str.first - 3);
           v58 = v38;
           v39 = *(uint32_t *)(*(uint32_t *)(dword_20DE790 + 16) - 12);
           if ( v38 > v39 )
             v38 = *(uint32_t *)(*(uint32_t *)(dword_20DE790 + 16) - 12);
-          v40 = memcmp(*(const void **)(dword_20DE790 + 16), v69, v38);
+          v40 = memcmp(*(const void **)(dword_20DE790 + 16), pair_str.first, v38);
           v41 = v39 - v58;
           if ( v40 == 0 )
             v40 = v41;
@@ -658,7 +609,7 @@ LABEL_47:
           {
             v46 = (int *)v61;
 LABEL_104:
-            sub_C0D1C0((int *)&v65, 0, (int)(uintptr_t)v46, (const void **)&v69);
+            sub_C0D1C0((int *)&v65, 0, (int)(uintptr_t)v46, (const void **)&pair_str.first);
 LABEL_105:
             v57 = v65;
             goto LABEL_79;
@@ -666,15 +617,15 @@ LABEL_105:
         }
         goto LABEL_94;
       }
-      v54 = v69;
-      v60 = *(v69 - 3);
+      v54 = pair_str.first;
+      v60 = *(pair_str.first - 3);
       v30 = (uint32_t *)v57[4];
       v31 = v60;
       if ( *(v30 - 3) <= v60 )
         v31 = *(v30 - 3);
       v52 = v31;
       v48 = *(v30 - 3);
-      v32 = memcmp(v69, (const void *)v57[4], v31);
+      v32 = memcmp(pair_str.first, (const void *)v57[4], v31);
       if ( v32 == 0 )
         v32 = v60 - v48;
       if ( v32 >= 0 )
@@ -686,7 +637,7 @@ LABEL_105:
           goto LABEL_79;
         if ( (int *)dword_20DE790 == v57 )
         {
-          sub_C0D1C0((int *)&v65, 0, (int)(uintptr_t)v57, (const void **)&v69);
+          sub_C0D1C0((int *)&v65, 0, (int)(uintptr_t)v57, (const void **)&pair_str.first);
           goto LABEL_105;
         }
         v42 = sub_19048E0(v57);
@@ -703,7 +654,7 @@ LABEL_105:
           v46 = v57;
           if ( v57[3] != 0 )
           {
-            sub_C0D1C0((int *)&v65, v42, v42, (const void **)&v69);
+            sub_C0D1C0((int *)&v65, v42, v42, (const void **)&pair_str.first);
             v57 = v65;
             goto LABEL_79;
           }
@@ -725,21 +676,21 @@ LABEL_105:
         if ( v37 >= 0 )
         {
 LABEL_94:
-          sub_C0D2D0((int)(uintptr_t)&v64, (const void **)&v69);
-          v57 = v64;
+          sub_C0D2D0((int)(uintptr_t)v64, (const void **)&pair_str.first);
+          v57 = v64[0];
           goto LABEL_79;
         }
         if ( *(uint32_t *)(v34 + 12) == 0 )
         {
-          sub_C0D1C0((int *)&v65, 0, v34, (const void **)&v69);
+          sub_C0D1C0((int *)&v65, 0, v34, (const void **)&pair_str.first);
           goto LABEL_105;
         }
       }
-      sub_C0D1C0((int *)&v65, (int)(uintptr_t)v57, (int)(uintptr_t)v57, (const void **)&v69);
+      sub_C0D1C0((int *)&v65, (int)(uintptr_t)v57, (int)(uintptr_t)v57, (const void **)&pair_str.first);
       v57 = v65;
 LABEL_79:
-      g4_std::string::Destroy(v70);
-      g4_std::string::Destroy(&v69);
+      g4_std::string::Destroy(pair_str.second);
+      g4_std::string::Destroy(&pair_str.first);
       g4_std::string::Destroy(&v67);
       goto LABEL_45;
     }
@@ -827,82 +778,33 @@ int sub_C0DE10()
   void *v39;
   int v40;
   int result;
-  typedef size_t _g4_t_v42;
-  typedef int _g4_t_v43;
-  typedef int _g4_t_v44;
-  typedef void *_g4_t_v45;
-  typedef int _g4_t_v46;
-  typedef char _g4_t_v47;
-  typedef uint32_t *_g4_t_v48;
-  typedef int _g4_t_v49;
-  typedef unsigned int **_g4_t_v50;
-  typedef size_t _g4_t_v51;
-  typedef char *_g4_t_v52;
-  typedef uint32_t *_g4_t_v53;
-  typedef const void *_g4_t_v54;
-  typedef int *_g4_t_v55;
-  typedef unsigned int *_g4_t_v56;
-  typedef uint8_t _g4_t_v57[5];
-  typedef int _g4_t_v58;
-  typedef volatile int32_t *_g4_t_v59;
-  typedef int _g4_t_v60;
-  typedef int _g4_t_v61;
-  typedef int _g4_t_v62;
-  typedef int *_g4_t_v63;
-  typedef int *_g4_t_v64;
-  typedef int _g4_t_v65;
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (4u + sizeof(_g4_t_v42)) > _g4_s0 ? (4u + sizeof(_g4_t_v42)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v43)) > _g4_s1 ? (4u + sizeof(_g4_t_v43)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v44)) > _g4_s2 ? (8u + sizeof(_g4_t_v44)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_v45)) > _g4_s3 ? (8u + sizeof(_g4_t_v45)) : _g4_s3,
-    _g4_s5 = (12u + sizeof(_g4_t_v46)) > _g4_s4 ? (12u + sizeof(_g4_t_v46)) : _g4_s4,
-    _g4_s6 = (19u + sizeof(_g4_t_v47)) > _g4_s5 ? (19u + sizeof(_g4_t_v47)) : _g4_s5,
-    _g4_s7 = (20u + sizeof(_g4_t_v48)) > _g4_s6 ? (20u + sizeof(_g4_t_v48)) : _g4_s6,
-    _g4_s8 = (24u + sizeof(_g4_t_v49)) > _g4_s7 ? (24u + sizeof(_g4_t_v49)) : _g4_s7,
-    _g4_s9 = (28u + sizeof(_g4_t_v50)) > _g4_s8 ? (28u + sizeof(_g4_t_v50)) : _g4_s8,
-    _g4_s10 = (32u + sizeof(_g4_t_v51)) > _g4_s9 ? (32u + sizeof(_g4_t_v51)) : _g4_s9,
-    _g4_s11 = (40u + sizeof(_g4_t_v52)) > _g4_s10 ? (40u + sizeof(_g4_t_v52)) : _g4_s10,
-    _g4_s12 = (44u + sizeof(_g4_t_v53)) > _g4_s11 ? (44u + sizeof(_g4_t_v53)) : _g4_s11,
-    _g4_s13 = (48u + sizeof(_g4_t_v54)) > _g4_s12 ? (48u + sizeof(_g4_t_v54)) : _g4_s12,
-    _g4_s14 = (52u + sizeof(_g4_t_v55)) > _g4_s13 ? (52u + sizeof(_g4_t_v55)) : _g4_s13,
-    _g4_s15 = (56u + sizeof(_g4_t_v56)) > _g4_s14 ? (56u + sizeof(_g4_t_v56)) : _g4_s14,
-    _g4_s16 = (63u + sizeof(_g4_t_v57)) > _g4_s15 ? (63u + sizeof(_g4_t_v57)) : _g4_s15,
-    _g4_s17 = (68u + sizeof(_g4_t_v58)) > _g4_s16 ? (68u + sizeof(_g4_t_v58)) : _g4_s16,
-    _g4_s18 = (72u + sizeof(_g4_t_v59)) > _g4_s17 ? (72u + sizeof(_g4_t_v59)) : _g4_s17,
-    _g4_s19 = (76u + sizeof(_g4_t_v60)) > _g4_s18 ? (76u + sizeof(_g4_t_v60)) : _g4_s18,
-    _g4_s20 = (80u + sizeof(_g4_t_v61)) > _g4_s19 ? (80u + sizeof(_g4_t_v61)) : _g4_s19,
-    _g4_s21 = (84u + sizeof(_g4_t_v62)) > _g4_s20 ? (84u + sizeof(_g4_t_v62)) : _g4_s20,
-    _g4_s22 = (88u + sizeof(_g4_t_v63)) > _g4_s21 ? (88u + sizeof(_g4_t_v63)) : _g4_s21,
-    _g4_s23 = (92u + sizeof(_g4_t_v64)) > _g4_s22 ? (92u + sizeof(_g4_t_v64)) : _g4_s22,
-    _g4_s24 = (96u + sizeof(_g4_t_v65)) > _g4_s23 ? (96u + sizeof(_g4_t_v65)) : _g4_s23
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s24];
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 4u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 4u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 8u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 8u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 12u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 19u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 20u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 24u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 28u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 32u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 40u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 44u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 48u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 52u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 56u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 63u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 68u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 72u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 76u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 80u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 84u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 88u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 92u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 96u);
+  size_t v42;
+  int v43;
+  int v44;
+  void *v45;
+  int v46;
+  char v47;
+  uint32_t *v48;
+  int v49;
+  unsigned int **v50;
+  size_t v51;
+  char *v52;
+  uint32_t *v53;
+  const void *v54;
+  int *v55;
+  unsigned int *v56;
+  char alloc_tmp;
+  char *str_tmp;
+  int v58;
+  volatile int32_t *v59;
+  struct alignas(4) RbTreeBuf {
+    int v60;
+    int v61;
+    int v62;
+    int *v63;
+    int *v64;
+    int v65;
+  } rb;
 
   v0 = (uint8_t *)sub_B97E20();
   v48 = (uint32_t *)(v0);
@@ -987,14 +889,14 @@ LABEL_55:
           goto LABEL_62;
       }
       v52 = *(char **)(v10 + 12);
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v57[1]), v52, (int)(uintptr_t)(v57));
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(&str_tmp), v52, (int)(uintptr_t)(&alloc_tmp));
       v11 = dword_20DE788;
       v55 = (int *)(&dword_20DE784);
       if ( dword_20DE788 != 0 )
       {
         v49 = v10;
-        v54 = *(const void **)&v57[1];
-        v12 = *(uint32_t *)(*(uint32_t *)&v57[1] - 12);
+        v54 = (const void *)str_tmp;
+        v12 = *(uint32_t *)((uintptr_t)str_tmp - 12);
         v51 = v12;
         do
         {
@@ -1038,7 +940,7 @@ LABEL_26:
           v55 = v21;
         }
       }
-      g4_std::string::Destroy(&v57[1]);
+      g4_std::string::Destroy(&str_tmp);
       if ( v55 == (int *)(uintptr_t)(&dword_20DE784) )
         goto LABEL_52;
       v58 = v10;
@@ -1156,27 +1058,27 @@ LABEL_38:
 LABEL_62:
     v39 = nullptr;
     v40 = 0;
-    v61 = 0;
-    v62 = 0;
-    v65 = 0;
-    v63 = &v61;
-    v64 = &v61;
+    rb.v61 = 0;
+    rb.v62 = 0;
+    rb.v65 = 0;
+    rb.v63 = &rb.v61;
+    rb.v64 = &rb.v61;
     if ( dword_20DE788 != 0 )
     {
-      v62 = dword_20DE788;
-      v63 = (int *)dword_20DE78C;
-      v64 = (int *)dword_20DE790;
-      *(uint32_t *)(dword_20DE788 + 4) = (uint32_t)(uintptr_t)(&v61);
+      rb.v62 = dword_20DE788;
+      rb.v63 = (int *)dword_20DE78C;
+      rb.v64 = (int *)dword_20DE790;
+      *(uint32_t *)(dword_20DE788 + 4) = (uint32_t)(uintptr_t)(&rb.v61);
       dword_20DE788 = 0;
       dword_20DE78C = (int)(uintptr_t)(&dword_20DE784);
       dword_20DE790 = (int)(uintptr_t)(&dword_20DE784);
-      v40 = v65;
-      v39 = (void *)v62;
+      v40 = rb.v65;
+      v39 = (void *)rb.v62;
     }
-    v65 = dword_20DE794;
+    rb.v65 = dword_20DE794;
     dword_20DE794 = v40;
     std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_erase(
-      (int)(uintptr_t)(&v60),
+      (int)(uintptr_t)(&rb),
       v39);
   }
   result = (int)(uintptr_t)(v48);

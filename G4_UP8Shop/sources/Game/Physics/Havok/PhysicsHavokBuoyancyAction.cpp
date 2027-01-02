@@ -121,19 +121,8 @@ int PhysicsHavokBuoyancyAction::applyAction(long double a1, int a2, int a3, cons
 // ----------------------------------------------------------------------------
 int PhysicsHavokBuoyancyAction::clone()
 {
-  typedef int _g4_t_v1;
-  typedef int _g4_t_v2[3];
-  typedef int _g4_t_v3[128];
-  enum : size_t {
-    _g4_s0 = 608u,
-    _g4_s1 = (0u + sizeof(_g4_t_v1)) > _g4_s0 ? (0u + sizeof(_g4_t_v1)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v2)) > _g4_s1 ? (4u + sizeof(_g4_t_v2)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v3)) > _g4_s2 ? (16u + sizeof(_g4_t_v3)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
-  _g4_t_v2 &v2 = *reinterpret_cast<_g4_t_v2 *>(_g4_sf + 4u);
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 16u);
+  int v2[3];
+  int v3[128];
 
   hkErrStream::Construct((hkErrStream::Self *)v2, (hkString::Self *)v3, 512);
   hkOstream::opShl((int)(uintptr_t)(v2), (hkString::Self *)"Clonning not implemented");
@@ -143,7 +132,7 @@ int PhysicsHavokBuoyancyAction::clone()
          "F:\\G4\\G4_UP8Shop\\androidPort\\GameSpecific\\..\\..\\project_vs\\..\\sources\\\\Game\\Physics\\Havok\\/Physic"
          "sHavokBuoyancyAction.h",
          (const char *)&word_2C + 1,
-         v1) != 0 )
+         0) != 0 )
     __builtin_debugtrap();
   hkErrStream::Destroy((hkErrStream::Self *)v2);
   return 0;
