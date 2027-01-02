@@ -684,7 +684,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
   int v467;
   uint32_t v468[84];
 
-  v2 = grapher::ActorManager::GetInstance();
+  v2 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v451), "Cancel", (int)(uintptr_t)(&v257) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v2 + 4),
@@ -695,7 +695,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorCancel::Construct((grapher::ActorCancel::Self *)v468, 0xFFFFFFFF);
     grapher::ActorCancel::Destroy((grapher::ActorCancel::Self *)v468);
   }
-  v3 = grapher::ActorManager::GetInstance();
+  v3 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v452), "CompareInt", (int)(uintptr_t)(&v258));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v3 + 4),
@@ -706,7 +706,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorCompareInt::Construct((grapher::ActorCompareInt::Self *)v468, 0xFFFFFFFF);
     grapher::ActorCompareInt::Destroy((grapher::ActorCompareInt::Self *)v468);
   }
-  v4 = grapher::ActorManager::GetInstance();
+  v4 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v453), "CompareFloat", (int)(uintptr_t)(&v258) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v4 + 4),
@@ -717,7 +717,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorCompareFloat::Construct((grapher::ActorCompareFloat::Self *)v468, 0xFFFFFFFF);
     grapher::ActorCompareFloat::Destroy((grapher::ActorCompareFloat::Self *)v468);
   }
-  v5 = grapher::ActorManager::GetInstance();
+  v5 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v454), "CompareBool", (int)(uintptr_t)(&v258) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v5 + 4),
@@ -728,7 +728,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorCompareBool::Construct((grapher::ActorCompareBool::Self *)v468, 0xFFFFFFFF);
     grapher::ActorCompareBool::Destroy((grapher::ActorCompareBool::Self *)v468);
   }
-  v6 = grapher::ActorManager::GetInstance();
+  v6 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v455), "ConvertorIntFloat", (int)(uintptr_t)(&v258) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v6 + 4),
@@ -739,7 +739,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorConvertorIntFloat::Construct((grapher::ActorConvertorIntFloat::Self *)v468, 0xFFFFFFFF);
     grapher::ActorConvertorIntFloat::Destroy((grapher::ActorConvertorIntFloat::Self *)v468);
   }
-  v7 = grapher::ActorManager::GetInstance();
+  v7 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v456), "ConvertorFloatDouble", (int)(uintptr_t)(&v259));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v7 + 4),
@@ -752,7 +752,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
       0xFFFFFFFF);
     grapher::ActorConvertorFloatDouble::Destroy((grapher::ActorConvertorFloatDouble::Self *)v468);
   }
-  v8 = grapher::ActorManager::GetInstance();
+  v8 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v457), "ConvertorFloatInt", (int)(uintptr_t)(&v259) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v8 + 4),
@@ -763,7 +763,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorConvertorFloatInt::Construct((grapher::ActorConvertorFloatInt::Self *)v468, 0xFFFFFFFF);
     grapher::ActorConvertorFloatInt::Destroy((grapher::ActorConvertorFloatInt::Self *)v468);
   }
-  v9 = grapher::ActorManager::GetInstance();
+  v9 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v458), "ConvertorDoubleInt", (int)(uintptr_t)(&v259) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v9 + 4),
@@ -774,7 +774,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorConvertorDoubleInt::Construct((grapher::ActorConvertorDoubleInt::Self *)v468, 0xFFFFFFFF);
     grapher::ActorConvertorDoubleInt::Destroy((grapher::ActorConvertorDoubleInt::Self *)v468);
   }
-  v10 = grapher::ActorManager::GetInstance();
+  v10 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v459), "Delay", (int)(uintptr_t)(&v259) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v10 + 4),
@@ -785,7 +785,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorDelay::Construct((grapher::ActorDelay::Self *)v468, 0xFFFFFFFF);
     grapher::ActorDelay::Destroy((grapher::ActorDelay::Self *)v468);
   }
-  v11 = grapher::ActorManager::GetInstance();
+  v11 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v460), "End", (int)(uintptr_t)(&v260));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v11 + 4),
@@ -796,7 +796,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorEnd::Construct((grapher::ActorEnd::Self *)v468, 0xFFFFFFFF);
     grapher::ActorEnd::Destroy((grapher::ActorEnd::Self *)v468);
   }
-  v12 = grapher::ActorManager::GetInstance();
+  v12 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v461), "MultiplyInt", (int)(uintptr_t)(&v260) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v12 + 4),
@@ -807,7 +807,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorMultiplyInt::Construct((grapher::ActorMultiplyInt::Self *)v468, 0xFFFFFFFF);
     grapher::ActorMultiplyInt::Destroy((grapher::ActorMultiplyInt::Self *)v468);
   }
-  v13 = grapher::ActorManager::GetInstance();
+  v13 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v462), "MultiplyFloat", (int)(uintptr_t)(&v260) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v13 + 4),
@@ -818,7 +818,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorMultiplyFloat::Construct((grapher::ActorMultiplyFloat::Self *)v468, 0xFFFFFFFF);
     grapher::ActorMultiplyFloat::Destroy((grapher::ActorMultiplyFloat::Self *)v468);
   }
-  v14 = grapher::ActorManager::GetInstance();
+  v14 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v463), "DivideInt", (int)(uintptr_t)(&v260) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v14 + 4),
@@ -829,7 +829,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorDivideInt::Construct((grapher::ActorDivideInt::Self *)v468, 0xFFFFFFFF);
     grapher::ActorDivideInt::Destroy((grapher::ActorDivideInt::Self *)v468);
   }
-  v15 = grapher::ActorManager::GetInstance();
+  v15 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v464), "DivideFloat", (int)(uintptr_t)(&v261));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v15 + 4),
@@ -840,7 +840,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorDivideFloat::Construct((grapher::ActorDivideFloat::Self *)v468, 0xFFFFFFFF);
     grapher::ActorDivideFloat::Destroy((grapher::ActorDivideFloat::Self *)v468);
   }
-  v16 = grapher::ActorManager::GetInstance();
+  v16 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v465), "SubstractInt", (int)(uintptr_t)(&v261) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v16 + 4),
@@ -851,7 +851,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorSubstractInt::Construct((grapher::ActorSubstractInt::Self *)v468, 0xFFFFFFFF);
     grapher::ActorSubstractInt::Destroy((grapher::ActorSubstractInt::Self *)v468);
   }
-  v17 = grapher::ActorManager::GetInstance();
+  v17 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v466), "SubstractFloat", (int)(uintptr_t)(&v261) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v17 + 4),
@@ -862,7 +862,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorSubstractFloat::Construct((grapher::ActorSubstractFloat::Self *)v468, 0xFFFFFFFF);
     grapher::ActorSubstractFloat::Destroy((grapher::ActorSubstractFloat::Self *)v468);
   }
-  v18 = grapher::ActorManager::GetInstance();
+  v18 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v467), "AddInt", (int)(uintptr_t)(&v261) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v18 + 4),
@@ -873,7 +873,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorAddInt::Construct((grapher::ActorAddInt::Self *)v468, 0xFFFFFFFF);
     grapher::ActorAddInt::Destroy((grapher::ActorAddInt::Self *)v468);
   }
-  v19 = grapher::ActorManager::GetInstance();
+  v19 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v261) + 4, "AddFloat", (int)(uintptr_t)(&v210));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v19 + 4),
@@ -884,7 +884,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorAddFloat::Construct((grapher::ActorAddFloat::Self *)v468, 0xFFFFFFFF);
     grapher::ActorAddFloat::Destroy((grapher::ActorAddFloat::Self *)v468);
   }
-  v20 = grapher::ActorManager::GetInstance();
+  v20 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v262), "Increment", (int)(uintptr_t)(&v210) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v20 + 4),
@@ -895,7 +895,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorIncrement::Construct((grapher::ActorIncrement::Self *)v468, 0xFFFFFFFF);
     grapher::ActorIncrement::Destroy((grapher::ActorIncrement::Self *)v468);
   }
-  v21 = grapher::ActorManager::GetInstance();
+  v21 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v263), "Print", (int)(uintptr_t)(&v210) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v21 + 4),
@@ -906,7 +906,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorPrint::Construct((grapher::ActorPrint::Self *)v468, 0xFFFFFFFF);
     grapher::ActorPrint::Destroy((grapher::ActorPrint::Self *)v468);
   }
-  v22 = grapher::ActorManager::GetInstance();
+  v22 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v264), "RandomNumber", (int)(uintptr_t)(&v211));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v22 + 4),
@@ -917,7 +917,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorRandomNumber::Construct((grapher::ActorRandomNumber::Self *)v468, 0xFFFFFFFF);
     grapher::ActorRandomNumber::Destroy((grapher::ActorRandomNumber::Self *)v468);
   }
-  v23 = grapher::ActorManager::GetInstance();
+  v23 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v265), "SequenceIn", (int)(uintptr_t)(&v211) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v23 + 4),
@@ -928,7 +928,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorSequenceIn::Construct((grapher::ActorSequenceIn::Self *)v468, 0xFFFFFFFF);
     grapher::ActorSequenceIn::Destroy((grapher::ActorSequenceIn::Self *)v468);
   }
-  v24 = grapher::ActorManager::GetInstance();
+  v24 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v266), "SequenceOut", (int)(uintptr_t)(&v211) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v24 + 4),
@@ -939,7 +939,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorSequenceOut::Construct((grapher::ActorSequenceOut::Self *)v468, 0xFFFFFFFF);
     grapher::ActorSequenceOut::Destroy((grapher::ActorSequenceOut::Self *)v468);
   }
-  v25 = grapher::ActorManager::GetInstance();
+  v25 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v267), "SetterInt", (int)(uintptr_t)(&v211) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v25 + 4),
@@ -950,7 +950,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorSetterInt::Construct((grapher::ActorSetterInt::Self *)v468, 0xFFFFFFFF);
     grapher::ActorSetterInt::Destroy((grapher::ActorSetterInt::Self *)v468);
   }
-  v26 = grapher::ActorManager::GetInstance();
+  v26 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v268), "SetterCst", (int)(uintptr_t)(&v212));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v26 + 4),
@@ -961,7 +961,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorSetterCst::Construct((grapher::ActorSetterCst::Self *)v468, 0xFFFFFFFF);
     grapher::ActorSetterCst::Destroy((grapher::ActorSetterCst::Self *)v468);
   }
-  v27 = grapher::ActorManager::GetInstance();
+  v27 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v269), "SetterFloat", (int)(uintptr_t)(&v212) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v27 + 4),
@@ -972,7 +972,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorSetterFloat::Construct((grapher::ActorSetterFloat::Self *)v468, 0xFFFFFFFF);
     grapher::ActorSetterFloat::Destroy((grapher::ActorSetterFloat::Self *)v468);
   }
-  v28 = grapher::ActorManager::GetInstance();
+  v28 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v270), "SetterBool", (int)(uintptr_t)(&v212) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v28 + 4),
@@ -983,7 +983,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorSetterBool::Construct((grapher::ActorSetterBool::Self *)v468, 0xFFFFFFFF);
     grapher::ActorSetterBool::Destroy((grapher::ActorSetterBool::Self *)v468);
   }
-  v29 = grapher::ActorManager::GetInstance();
+  v29 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v271), "Start", (int)(uintptr_t)(&v212) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v29 + 4),
@@ -994,7 +994,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorStart::Construct((grapher::ActorStart::Self *)v468, 0xFFFFFFFF);
     grapher::ActorStart::Destroy((grapher::ActorStart::Self *)v468);
   }
-  v30 = grapher::ActorManager::GetInstance();
+  v30 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v272), "SwitchSwitch", (int)(uintptr_t)(&v213));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v30 + 4),
@@ -1005,7 +1005,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorSwitchSwitch::Construct((grapher::ActorSwitchSwitch::Self *)v468, 0xFFFFFFFF);
     grapher::ActorSwitchSwitch::Destroy((grapher::ActorSwitchSwitch::Self *)v468);
   }
-  v31 = grapher::ActorManager::GetInstance();
+  v31 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v273), "SwitchRandom", (int)(uintptr_t)(&v213) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v31 + 4),
@@ -1016,7 +1016,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorSwitchRandom::Construct((grapher::ActorSwitchRandom::Self *)v468, 0xFFFFFFFF);
     grapher::ActorSwitchRandom::Destroy((grapher::ActorSwitchRandom::Self *)v468);
   }
-  v32 = grapher::ActorManager::GetInstance();
+  v32 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v274), "Trigger", (int)(uintptr_t)(&v213) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v32 + 4),
@@ -1027,7 +1027,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     grapher::ActorTrigger::Construct((grapher::ActorTrigger::Self *)v468, 0xFFFFFFFF);
     grapher::ActorTrigger::Destroy((grapher::ActorTrigger::Self *)v468);
   }
-  v33 = grapher::ActorManager::GetInstance();
+  v33 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v275), "GameBase", (int)(uintptr_t)(&v213) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v33 + 4),
@@ -1038,7 +1038,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameBase::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameBase::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v34 = grapher::ActorManager::GetInstance();
+  v34 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v276), "Animation", (int)(uintptr_t)(&v214));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v34 + 4),
@@ -1049,7 +1049,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorAnimation::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorAnimation::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v35 = grapher::ActorManager::GetInstance();
+  v35 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v277), "Behavior", (int)(uintptr_t)(&v214) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v35 + 4),
@@ -1060,7 +1060,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorBehavior::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorBehavior::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v36 = grapher::ActorManager::GetInstance();
+  v36 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v278), "BehaviorChild", (int)(uintptr_t)(&v214) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v36 + 4),
@@ -1071,7 +1071,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorBehaviorChild::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorBehaviorChild::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v37 = grapher::ActorManager::GetInstance();
+  v37 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v279), "Timer", (int)(uintptr_t)(&v214) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v37 + 4),
@@ -1082,7 +1082,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorTimer::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorTimer::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v38 = grapher::ActorManager::GetInstance();
+  v38 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v280), "GameCameraPreset", (int)(uintptr_t)(&v215));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v38 + 4),
@@ -1093,7 +1093,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCameraPreset::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCameraPreset::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v39 = grapher::ActorManager::GetInstance();
+  v39 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v281), "GameCharacterAim", (int)(uintptr_t)(&v215) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v39 + 4),
@@ -1104,7 +1104,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterAim::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterAim::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v40 = grapher::ActorManager::GetInstance();
+  v40 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v282), "GameCharacterAssignObject", (int)(uintptr_t)(&v215) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v40 + 4),
@@ -1115,7 +1115,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterAssignObject::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterAssignObject::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v41 = grapher::ActorManager::GetInstance();
+  v41 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v283), "GameCharacterAttack", (int)(uintptr_t)(&v215) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v41 + 4),
@@ -1126,7 +1126,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterAttack::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterAttack::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v42 = grapher::ActorManager::GetInstance();
+  v42 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v284), "GameCharacterBurst", (int)(uintptr_t)(&v216));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v42 + 4),
@@ -1137,7 +1137,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterBurst::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterBurst::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v43 = grapher::ActorManager::GetInstance();
+  v43 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v285), "GameCharacterCheckCollision", (int)(uintptr_t)(&v216) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v43 + 4),
@@ -1148,7 +1148,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterCheckCollision::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterCheckCollision::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v44 = grapher::ActorManager::GetInstance();
+  v44 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v286), "GameCharacterClimb", (int)(uintptr_t)(&v216) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v44 + 4),
@@ -1159,7 +1159,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterClimb::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterClimb::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v45 = grapher::ActorManager::GetInstance();
+  v45 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v287), "GameCharacterCorrectCrash", (int)(uintptr_t)(&v216) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v45 + 4),
@@ -1170,7 +1170,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterCorrectCrash::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterCorrectCrash::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v46 = grapher::ActorManager::GetInstance();
+  v46 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v288), "GameCharacterCover", (int)(uintptr_t)(&v217));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v46 + 4),
@@ -1181,7 +1181,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterCover::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterCover::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v47 = grapher::ActorManager::GetInstance();
+  v47 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v289), "GameCharacterCoverObject", (int)(uintptr_t)(&v217) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v47 + 4),
@@ -1192,7 +1192,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterCoverObject::Construct(v468, -1);
     ActorGameCharacterCoverObject::Destroy(v468);
   }
-  v48 = grapher::ActorManager::GetInstance();
+  v48 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v290), "GameCharacterDrive", (int)(uintptr_t)(&v217) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v48 + 4),
@@ -1203,7 +1203,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterDrive::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterDrive::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v49 = grapher::ActorManager::GetInstance();
+  v49 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v291), "GameCharacterDrivingManeuver", (int)(uintptr_t)(&v217) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v49 + 4),
@@ -1214,7 +1214,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterDrivingManeuver::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterDrivingManeuver::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v50 = grapher::ActorManager::GetInstance();
+  v50 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v292), "GameCharacterEjectVehicle", (int)(uintptr_t)(&v218));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v50 + 4),
@@ -1225,7 +1225,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterEjectVehicle::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterEjectVehicle::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v51 = grapher::ActorManager::GetInstance();
+  v51 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v293), "GameCharacterEnterVehicle", (int)(uintptr_t)(&v218) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v51 + 4),
@@ -1236,7 +1236,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterEnterVehicle::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterEnterVehicle::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v52 = grapher::ActorManager::GetInstance();
+  v52 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v294), "GameCharacterEquipWeapon", (int)(uintptr_t)(&v218) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v52 + 4),
@@ -1247,7 +1247,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterEquipWeapon::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterEquipWeapon::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v53 = grapher::ActorManager::GetInstance();
+  v53 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v295), "GameCharacterExitVehicle", (int)(uintptr_t)(&v218) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v53 + 4),
@@ -1258,7 +1258,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterExitVehicle::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterExitVehicle::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v54 = grapher::ActorManager::GetInstance();
+  v54 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v296), "GameCharacterFlinch", (int)(uintptr_t)(&v219));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v54 + 4),
@@ -1269,7 +1269,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterFlinch::Construct(v468, -1);
     ActorGameCharacterFlinch::Destroy(v468);
   }
-  v55 = grapher::ActorManager::GetInstance();
+  v55 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v297), "GameCharacterFollow", (int)(uintptr_t)(&v219) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v55 + 4),
@@ -1280,7 +1280,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterFollow::Construct(v468, -1);
     ActorGameCharacterFollow::Destroy(v468);
   }
-  v56 = grapher::ActorManager::GetInstance();
+  v56 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v298), "GameCharacterGetIn", (int)(uintptr_t)(&v219) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v56 + 4),
@@ -1291,7 +1291,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterGetIn::Construct(v468, -1);
     ActorGameCharacterGetIn::Destroy(v468);
   }
-  v57 = grapher::ActorManager::GetInstance();
+  v57 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v299), "GameCharacterGetOut", (int)(uintptr_t)(&v219) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v57 + 4),
@@ -1302,7 +1302,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterGetOut::Construct(v468, -1);
     ActorGameCharacterGetOut::Destroy(v468);
   }
-  v58 = grapher::ActorManager::GetInstance();
+  v58 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v300), "GameCharacterGetWeaponDamage", (int)(uintptr_t)(&v220));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v58 + 4),
@@ -1313,7 +1313,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterGetWeaponDamage::Construct(v468, -1);
     ActorGameCharacterGetWeaponDamage::Destroy(v468);
   }
-  v59 = grapher::ActorManager::GetInstance();
+  v59 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v301), "GameCharacterGoTo", (int)(uintptr_t)(&v220) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v59 + 4),
@@ -1324,7 +1324,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterGoTo::Construct(v468, -1);
     ActorGameCharacterGoTo::Destroy(v468);
   }
-  v60 = grapher::ActorManager::GetInstance();
+  v60 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v302), "GameCharacterKill", (int)(uintptr_t)(&v220) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v60 + 4),
@@ -1335,7 +1335,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterKill::Construct(v468, -1);
     ActorGameCharacterKill::Destroy(v468);
   }
-  v61 = grapher::ActorManager::GetInstance();
+  v61 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v303), "GameCharacterLaunchCharacter", (int)(uintptr_t)(&v220) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v61 + 4),
@@ -1346,7 +1346,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterLaunchCharacter::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterLaunchCharacter::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v62 = grapher::ActorManager::GetInstance();
+  v62 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v304), "GameCharacterLockWantedLevel", (int)(uintptr_t)(&v221));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v62 + 4),
@@ -1357,7 +1357,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterLockWantedLevel::Construct(v468, -1);
     ActorGameCharacterLockWantedLevel::Destroy(v468);
   }
-  v63 = grapher::ActorManager::GetInstance();
+  v63 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v305), "GameCharacterMelee", (int)(uintptr_t)(&v221) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v63 + 4),
@@ -1368,7 +1368,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterMelee::Construct(v468, -1);
     ActorGameCharacterMelee::Destroy(v468);
   }
-  v64 = grapher::ActorManager::GetInstance();
+  v64 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v306), "GameCharacterMeleeAttack", (int)(uintptr_t)(&v221) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v64 + 4),
@@ -1379,7 +1379,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterMeleeAttack::Construct(v468, -1);
     ActorGameCharacterMeleeAttack::Destroy(v468);
   }
-  v65 = grapher::ActorManager::GetInstance();
+  v65 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v307), "GameCharacterMove", (int)(uintptr_t)(&v221) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v65 + 4),
@@ -1390,7 +1390,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterMove::Construct(v468, -1);
     ActorGameCharacterMove::Destroy(v468);
   }
-  v66 = grapher::ActorManager::GetInstance();
+  v66 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v308), "GameCharacterParachute", (int)(uintptr_t)(&v222));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v66 + 4),
@@ -1401,7 +1401,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterParachute::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterParachute::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v67 = grapher::ActorManager::GetInstance();
+  v67 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v309), "GameCharacterPickUpVehicle", (int)(uintptr_t)(&v222) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v67 + 4),
@@ -1412,7 +1412,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterPickUpVehicle::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterPickUpVehicle::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v68 = grapher::ActorManager::GetInstance();
+  v68 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v310), "GameCharacterPlayAnim", (int)(uintptr_t)(&v222) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v68 + 4),
@@ -1423,7 +1423,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterPlayAnim::Construct(v468, -1);
     ActorGameCharacterPlayAnim::Destroy(v468);
   }
-  v69 = grapher::ActorManager::GetInstance();
+  v69 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v311), "GameCharacterProstrate", (int)(uintptr_t)(&v222) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v69 + 4),
@@ -1434,7 +1434,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterProstrate::Construct(v468, -1);
     ActorGameCharacterProstrate::Destroy(v468);
   }
-  v70 = grapher::ActorManager::GetInstance();
+  v70 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v312), "GameCharacterPushOutOfVehicle", (int)(uintptr_t)(&v223));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v70 + 4),
@@ -1445,7 +1445,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterPushOutOfVehicle::Construct(v468, -1);
     ActorGameCharacterPushOutOfVehicle::Destroy(v468);
   }
-  v71 = grapher::ActorManager::GetInstance();
+  v71 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v313), "GameCharacterRaiseWeapon", (int)(uintptr_t)(&v223) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v71 + 4),
@@ -1456,7 +1456,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterRaiseWeapon::Construct(v468, -1);
     ActorGameCharacterRaiseWeapon::Destroy(v468);
   }
-  v72 = grapher::ActorManager::GetInstance();
+  v72 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v314), "GameCharacterReloadWeapon", (int)(uintptr_t)(&v223) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v72 + 4),
@@ -1467,7 +1467,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterReloadWeapon::Construct(v468, -1);
     ActorGameCharacterReloadWeapon::Destroy(v468);
   }
-  v73 = grapher::ActorManager::GetInstance();
+  v73 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v315), "GameCharacterRequestToken", (int)(uintptr_t)(&v223) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v73 + 4),
@@ -1478,7 +1478,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterRequestToken::Construct(v468, -1);
     ActorGameCharacterRequestToken::Destroy(v468);
   }
-  v74 = grapher::ActorManager::GetInstance();
+  v74 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v316), "GameCharacterSetDriveBehaviour", (int)(uintptr_t)(&v224));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v74 + 4),
@@ -1489,7 +1489,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterSetDriveBehaviour::Construct(v468, -1);
     ActorGameCharacterSetDriveBehaviour::Destroy(v468);
   }
-  v75 = grapher::ActorManager::GetInstance();
+  v75 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v317), "GameCharacterSetInteractionPreset", (int)(uintptr_t)(&v224) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v75 + 4),
@@ -1500,7 +1500,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterSetInteractionPreset::Construct(v468, -1);
     ActorGameCharacterSetInteractionPreset::Destroy(v468);
   }
-  v76 = grapher::ActorManager::GetInstance();
+  v76 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v318), "GameCharacterSetInVehicle", (int)(uintptr_t)(&v224) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v76 + 4),
@@ -1511,7 +1511,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterSetInVehicle::Construct(v468, -1);
     ActorGameCharacterSetInVehicle::Destroy(v468);
   }
-  v77 = grapher::ActorManager::GetInstance();
+  v77 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v319), "GameCharacterSetMonitoredAnim", (int)(uintptr_t)(&v224) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v77 + 4),
@@ -1522,7 +1522,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterSetMonitoredAnim::Construct(v468, -1);
     ActorGameCharacterSetMonitoredAnim::Destroy(v468);
   }
-  v78 = grapher::ActorManager::GetInstance();
+  v78 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v320), "GameCharacterSetMood", (int)(uintptr_t)(&v225));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v78 + 4),
@@ -1533,7 +1533,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterSetMood::Construct(v468, -1);
     ActorGameCharacterSetMood::Destroy(v468);
   }
-  v79 = grapher::ActorManager::GetInstance();
+  v79 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v321), "GameCharacterSetMoveAnimation", (int)(uintptr_t)(&v225) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v79 + 4),
@@ -1544,7 +1544,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterSetMoveAnimation::Construct(v468, -1);
     ActorGameCharacterSetMoveAnimation::Destroy(v468);
   }
-  v80 = grapher::ActorManager::GetInstance();
+  v80 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v322), "GameCharacterSetPath", (int)(uintptr_t)(&v225) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v80 + 4),
@@ -1555,7 +1555,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterSetPath::Construct(v468, -1);
     ActorGameCharacterSetPath::Destroy(v468);
   }
-  v81 = grapher::ActorManager::GetInstance();
+  v81 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v323), "GameCharacterSetPathDestination", (int)(uintptr_t)(&v225) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v81 + 4),
@@ -1566,7 +1566,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterSetPathDestination::Construct(v468, -1);
     ActorGameCharacterSetPathDestination::Destroy(v468);
   }
-  v82 = grapher::ActorManager::GetInstance();
+  v82 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v324), "GameCharacterSetRandomDestination", (int)(uintptr_t)(&v226));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v82 + 4),
@@ -1577,7 +1577,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterSetRandomDestination::Construct(v468, -1);
     ActorGameCharacterSetRandomDestination::Destroy(v468);
   }
-  v83 = grapher::ActorManager::GetInstance();
+  v83 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v325), "GameCharacterSetWeapon", (int)(uintptr_t)(&v226) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v83 + 4),
@@ -1588,7 +1588,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterSetWeapon::Construct(v468, -1);
     ActorGameCharacterSetWeapon::Destroy(v468);
   }
-  v84 = grapher::ActorManager::GetInstance();
+  v84 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v326), "GameCharacterShoot", (int)(uintptr_t)(&v226) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v84 + 4),
@@ -1599,7 +1599,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterShoot::Construct(v468, -1);
     ActorGameCharacterShoot::Destroy(v468);
   }
-  v85 = grapher::ActorManager::GetInstance();
+  v85 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v327), "GameCharacterSnapToTarget", (int)(uintptr_t)(&v226) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v85 + 4),
@@ -1610,7 +1610,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterSnapToTarget::Construct(v468, -1);
     ActorGameCharacterSnapToTarget::Destroy(v468);
   }
-  v86 = grapher::ActorManager::GetInstance();
+  v86 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v328), "GameCharacterSpawnAI", (int)(uintptr_t)(&v227));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v86 + 4),
@@ -1621,7 +1621,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterSpawnAI::Construct(v468, -1);
     ActorGameCharacterSpawnAI::Destroy(v468);
   }
-  v87 = grapher::ActorManager::GetInstance();
+  v87 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v329), "GameCharacterState", (int)(uintptr_t)(&v227) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v87 + 4),
@@ -1632,7 +1632,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterState::Construct(v468, -1);
     ActorGameCharacterState::Destroy(v468);
   }
-  v88 = grapher::ActorManager::GetInstance();
+  v88 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v330), "GameCharacterSteerTowardDeepWater", (int)(uintptr_t)(&v227) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v88 + 4),
@@ -1643,7 +1643,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterSteerTowardDeepWater::Construct(v468, -1);
     ActorGameCharacterSteerTowardDeepWater::Destroy(v468);
   }
-  v89 = grapher::ActorManager::GetInstance();
+  v89 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v331), "GameCharacterStopForObject", (int)(uintptr_t)(&v227) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v89 + 4),
@@ -1654,7 +1654,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterStopForObject::Construct(v468, -1);
     ActorGameCharacterStopForObject::Destroy(v468);
   }
-  v90 = grapher::ActorManager::GetInstance();
+  v90 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v332), "GameCharacterSwitchJetpackMode", (int)(uintptr_t)(&v228));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v90 + 4),
@@ -1665,7 +1665,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterSwitchJetpackMode::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorGameCharacterSwitchJetpackMode::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v91 = grapher::ActorManager::GetInstance();
+  v91 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v333), "GameCharacterThrownOutVehicle", (int)(uintptr_t)(&v228) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v91 + 4),
@@ -1676,7 +1676,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterThrownOutVehicle::Construct(v468, -1);
     ActorGameCharacterThrownOutVehicle::Destroy(v468);
   }
-  v92 = grapher::ActorManager::GetInstance();
+  v92 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v334), "GameCharacterThrowOutOfVehicle", (int)(uintptr_t)(&v228) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v92 + 4),
@@ -1687,7 +1687,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterThrowOutOfVehicle::Construct(v468, -1);
     ActorGameCharacterThrowOutOfVehicle::Destroy(v468);
   }
-  v93 = grapher::ActorManager::GetInstance();
+  v93 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v335), "GameCharacterToggleAggro", (int)(uintptr_t)(&v228) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v93 + 4),
@@ -1698,7 +1698,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterToggleAggro::Construct(v468, -1);
     ActorGameCharacterToggleAggro::Destroy(v468);
   }
-  v94 = grapher::ActorManager::GetInstance();
+  v94 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v336), "GameCharacterToggleFight", (int)(uintptr_t)(&v229));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v94 + 4),
@@ -1709,7 +1709,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterToggleFight::Construct(v468, -1);
     ActorGameCharacterToggleFight::Destroy(v468);
   }
-  v95 = grapher::ActorManager::GetInstance();
+  v95 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v337), "GameCharacterToggleFlee", (int)(uintptr_t)(&v229) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v95 + 4),
@@ -1720,7 +1720,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterToggleFlee::Construct(v468, -1);
     ActorGameCharacterToggleFlee::Destroy(v468);
   }
-  v96 = grapher::ActorManager::GetInstance();
+  v96 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v338), "GameCharacterToggleRubberBanding", (int)(uintptr_t)(&v229) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v96 + 4),
@@ -1731,7 +1731,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterToggleRubberBanding::Construct(v468, -1);
     ActorGameCharacterToggleRubberBanding::Destroy(v468);
   }
-  v97 = grapher::ActorManager::GetInstance();
+  v97 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v339), "GameCharacterToggleScripted", (int)(uintptr_t)(&v229) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v97 + 4),
@@ -1742,7 +1742,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterToggleScripted::Construct(v468, -1);
     ActorGameCharacterToggleScripted::Destroy(v468);
   }
-  v98 = grapher::ActorManager::GetInstance();
+  v98 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v340), "GameCharacterToggleUseCover", (int)(uintptr_t)(&v230));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v98 + 4),
@@ -1753,7 +1753,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterToggleUseCover::Construct(v468, -1);
     ActorGameCharacterToggleUseCover::Destroy(v468);
   }
-  v99 = grapher::ActorManager::GetInstance();
+  v99 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v341), "GameCharacterTurnToward", (int)(uintptr_t)(&v230) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v99 + 4),
@@ -1764,7 +1764,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterTurnToward::Construct(v468, -1);
     ActorGameCharacterTurnToward::Destroy(v468);
   }
-  v100 = grapher::ActorManager::GetInstance();
+  v100 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v342), "GameCharacterUseCover", (int)(uintptr_t)(&v230) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v100 + 4),
@@ -1775,7 +1775,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterUseCover::Construct(v468, -1);
     ActorGameCharacterUseCover::Destroy(v468);
   }
-  v101 = grapher::ActorManager::GetInstance();
+  v101 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v343), "GameCharacterVehicleDoor", (int)(uintptr_t)(&v230) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v101 + 4),
@@ -1786,7 +1786,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterVehicleDoor::Construct(v468, -1);
     ActorGameCharacterVehicleDoor::Destroy(v468);
   }
-  v102 = grapher::ActorManager::GetInstance();
+  v102 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v344), "GameCharacterWantedLevel", (int)(uintptr_t)(&v231));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v102 + 4),
@@ -1797,7 +1797,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCharacterWantedLevel::Construct(v468, -1);
     ActorGameCharacterWantedLevel::Destroy(v468);
   }
-  v103 = grapher::ActorManager::GetInstance();
+  v103 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v345), "GameSetActionZone", (int)(uintptr_t)(&v231) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v103 + 4),
@@ -1808,7 +1808,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameSetActionZone::Construct(v468, -1);
     ActorGameSetActionZone::Destroy(v468);
   }
-  v104 = grapher::ActorManager::GetInstance();
+  v104 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v346), "SoundAction", (int)(uintptr_t)(&v231) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v104 + 4),
@@ -1819,7 +1819,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorSoundAction::Construct((grapher::ActorBase::Self *)v468, 0xFFFFFFFF);
     ActorSoundAction::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v105 = grapher::ActorManager::GetInstance();
+  v105 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v347), "GameCinematicDialog", (int)(uintptr_t)(&v231) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v105 + 4),
@@ -1830,7 +1830,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCinematicDialog::Construct(v468, -1);
     ActorGameCinematicDialog::Destroy(v468);
   }
-  v106 = grapher::ActorManager::GetInstance();
+  v106 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v348), "GameCinematicFadeIn", (int)(uintptr_t)(&v232));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v106 + 4),
@@ -1841,7 +1841,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCinematicFadeIn::Construct(v468, -1);
     ActorGameCinematicFadeIn::Destroy(v468);
   }
-  v107 = grapher::ActorManager::GetInstance();
+  v107 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v349), "GameCinematicFadeOut", (int)(uintptr_t)(&v232) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v107 + 4),
@@ -1852,7 +1852,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCinematicFadeOut::Construct(v468, -1);
     ActorGameCinematicFadeOut::Destroy(v468);
   }
-  v108 = grapher::ActorManager::GetInstance();
+  v108 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v350), "GameCinematicPlay", (int)(uintptr_t)(&v232) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v108 + 4),
@@ -1863,7 +1863,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCinematicPlay::Construct((int)(uintptr_t)(v468), -1);
     ActorGameCinematicPlay::Destroy(v468);
   }
-  v109 = grapher::ActorManager::GetInstance();
+  v109 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v351), "GameCinematicPlayFX", (int)(uintptr_t)(&v232) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v109 + 4),
@@ -1874,7 +1874,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCinematicPlayFX::Construct(v468, -1);
     ActorGameCinematicPlayFX::Destroy(v468);
   }
-  v110 = grapher::ActorManager::GetInstance();
+  v110 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v352), "GameCinematicSetCam", (int)(uintptr_t)(&v233));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v110 + 4),
@@ -1885,7 +1885,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCinematicSetCam::Construct(v468, -1);
     ActorGameCinematicSetCam::Destroy(v468);
   }
-  v111 = grapher::ActorManager::GetInstance();
+  v111 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v353), "GameCinematicSetPreanimatedCam", (int)(uintptr_t)(&v233) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v111 + 4),
@@ -1896,7 +1896,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCinematicSetPreanimatedCam::Construct(v468, -1);
     ActorGameCinematicSetPreanimatedCam::Destroy(v468);
   }
-  v112 = grapher::ActorManager::GetInstance();
+  v112 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v354), "GameCinematicShakeCam", (int)(uintptr_t)(&v233) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v112 + 4),
@@ -1907,7 +1907,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCinematicShakeCam::Construct(v468, -1);
     ActorGameCinematicShakeCam::Destroy(v468);
   }
-  v113 = grapher::ActorManager::GetInstance();
+  v113 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v355), "GameCinematicStart", (int)(uintptr_t)(&v233) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v113 + 4),
@@ -1918,7 +1918,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCinematicStart::Construct(v468, -1);
     ActorGameCinematicStart::Destroy(v468);
   }
-  v114 = grapher::ActorManager::GetInstance();
+  v114 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v356), "GameCinematicStop", (int)(uintptr_t)(&v234));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v114 + 4),
@@ -1929,7 +1929,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameCinematicStop::Construct(v468, -1);
     ActorGameCinematicStop::Destroy(v468);
   }
-  v115 = grapher::ActorManager::GetInstance();
+  v115 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v357), "GameConditionAnimEnded", (int)(uintptr_t)(&v234) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v115 + 4),
@@ -1940,7 +1940,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameConditionAnimEnded::Construct(v468, -1);
     ActorGameConditionAnimEnded::Destroy(v468);
   }
-  v116 = grapher::ActorManager::GetInstance();
+  v116 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v358), "GameConditionHasVehicle", (int)(uintptr_t)(&v234) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v116 + 4),
@@ -1951,7 +1951,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameConditionHasVehicle::Construct(v468, -1);
     ActorGameConditionHasVehicle::Destroy(v468);
   }
-  v117 = grapher::ActorManager::GetInstance();
+  v117 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v359), "GameConditionInRange", (int)(uintptr_t)(&v234) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v117 + 4),
@@ -1962,7 +1962,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameConditionInRange::Construct((int)(uintptr_t)(v468), -1);
     ActorGameConditionInRange::Destroy(v468);
   }
-  v118 = grapher::ActorManager::GetInstance();
+  v118 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v360), "GameConditionIsAlive", (int)(uintptr_t)(&v235));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v118 + 4),
@@ -1973,7 +1973,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameConditionIsAlive::Construct(v468, -1);
     ActorGameConditionIsAlive::Destroy(v468);
   }
-  v119 = grapher::ActorManager::GetInstance();
+  v119 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v361), "GameConditionIsAttacked", (int)(uintptr_t)(&v235) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v119 + 4),
@@ -1984,7 +1984,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameConditionIsAttacked::Construct(v468, -1);
     ActorGameConditionIsAttacked::Destroy(v468);
   }
-  v120 = grapher::ActorManager::GetInstance();
+  v120 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v362), "GameConditionIsIdle", (int)(uintptr_t)(&v235) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v120 + 4),
@@ -1995,7 +1995,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameConditionIsIdle::Construct(v468, -1);
     ActorGameConditionIsIdle::Destroy(v468);
   }
-  v121 = grapher::ActorManager::GetInstance();
+  v121 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v363), "GameConditionLanded", (int)(uintptr_t)(&v235) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v121 + 4),
@@ -2006,7 +2006,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameConditionLanded::Construct(v468, -1);
     ActorGameConditionLanded::Destroy(v468);
   }
-  v122 = grapher::ActorManager::GetInstance();
+  v122 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v364), "GameConditionStolen", (int)(uintptr_t)(&v236));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v122 + 4),
@@ -2017,7 +2017,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameConditionStolen::Construct((int)(uintptr_t)(v468), -1);
     ActorGameConditionStolen::Destroy(v468);
   }
-  v123 = grapher::ActorManager::GetInstance();
+  v123 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v365), "GameConditionWantedLevel", (int)(uintptr_t)(&v236) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v123 + 4),
@@ -2028,7 +2028,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameConditionWantedLevel::Construct((int)(uintptr_t)(v468), -1);
     ActorGameConditionWantedLevel::Destroy(v468);
   }
-  v124 = grapher::ActorManager::GetInstance();
+  v124 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v366), "GameConditionWithin", (int)(uintptr_t)(&v236) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v124 + 4),
@@ -2039,7 +2039,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameConditionWithin::Construct(v468, -1);
     ActorGameConditionWithin::Destroy(v468);
   }
-  v125 = grapher::ActorManager::GetInstance();
+  v125 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v367), "GameEventLockLootDrop", (int)(uintptr_t)(&v236) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v125 + 4),
@@ -2050,7 +2050,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameEventLockLootDrop::Construct(v468, -1);
     ActorGameEventLockLootDrop::Destroy(v468);
   }
-  v126 = grapher::ActorManager::GetInstance();
+  v126 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v368), "GameEventOnKill", (int)(uintptr_t)(&v237));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v126 + 4),
@@ -2061,7 +2061,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameEventOnKill::Construct(v468, -1);
     ActorGameEventOnKill::Destroy(v468);
   }
-  v127 = grapher::ActorManager::GetInstance();
+  v127 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v369), "GameEventOnPickUp", (int)(uintptr_t)(&v237) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v127 + 4),
@@ -2072,7 +2072,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameEventOnPickUp::Construct(v468, -1);
     ActorGameEventOnPickUp::Destroy(v468);
   }
-  v128 = grapher::ActorManager::GetInstance();
+  v128 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v370), "GameEventsHudOnTouch", (int)(uintptr_t)(&v237) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v128 + 4),
@@ -2083,7 +2083,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameEventsHudOnTouch::Construct(v468, -1);
     ActorGameEventsHudOnTouch::Destroy(v468);
   }
-  v129 = grapher::ActorManager::GetInstance();
+  v129 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v371), "GameScriptLODFilter", (int)(uintptr_t)(&v237) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v129 + 4),
@@ -2094,7 +2094,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameScriptLODFilter::Construct(v468, -1);
     ActorGameScriptLODFilter::Destroy(v468);
   }
-  v130 = grapher::ActorManager::GetInstance();
+  v130 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v372), "GameGangBattlesApplyProfile", (int)(uintptr_t)(&v238));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v130 + 4),
@@ -2105,7 +2105,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameGangBattlesApplyProfile::Construct(v468, -1);
     ActorGameGangBattlesApplyProfile::Destroy(v468);
   }
-  v131 = grapher::ActorManager::GetInstance();
+  v131 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v373), "GameGangBattlesResetMemberList", (int)(uintptr_t)(&v238) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v131 + 4),
@@ -2116,7 +2116,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameGangBattlesResetMemberList::Construct(v468, -1);
     ActorGameGangBattlesResetMemberList::Destroy(v468);
   }
-  v132 = grapher::ActorManager::GetInstance();
+  v132 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v374), "GameGangBattlesRetrieveMember", (int)(uintptr_t)(&v238) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v132 + 4),
@@ -2127,7 +2127,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameGangBattlesRetrieveMember::Construct(v468, -1);
     ActorGameGangBattlesRetrieveMember::Destroy(v468);
   }
-  v133 = grapher::ActorManager::GetInstance();
+  v133 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v375), "GameHUD", (int)(uintptr_t)(&v238) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v133 + 4),
@@ -2138,7 +2138,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameHUD::Construct(v468, -1);
     ActorGameHUD::Destroy(v468);
   }
-  v134 = grapher::ActorManager::GetInstance();
+  v134 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v376), "GameHUDFollowerStatus", (int)(uintptr_t)(&v239));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v134 + 4),
@@ -2149,7 +2149,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameHUDFollowerStatus::Construct(v468, -1);
     ActorGameHUDFollowerStatus::Destroy(v468);
   }
-  v135 = grapher::ActorManager::GetInstance();
+  v135 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v377), "GameHUDRaceLockControls", (int)(uintptr_t)(&v239) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v135 + 4),
@@ -2160,7 +2160,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameHUDRaceLockControls::Construct(v468, -1);
     ActorGameHUDRaceLockControls::Destroy(v468);
   }
-  v136 = grapher::ActorManager::GetInstance();
+  v136 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v378), "GameHUDControls", (int)(uintptr_t)(&v239) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v136 + 4),
@@ -2171,7 +2171,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameHUDControls::Construct(v468, -1);
     ActorGameHUDControls::Destroy(v468);
   }
-  v137 = grapher::ActorManager::GetInstance();
+  v137 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v379), "GameHUDGenericText", (int)(uintptr_t)(&v239) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v137 + 4),
@@ -2182,7 +2182,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameHUDGenericText::Construct(v468, -1);
     ActorGameHUDGenericText::Destroy(v468);
   }
-  v138 = grapher::ActorManager::GetInstance();
+  v138 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v380), "GameHUDHighlight", (int)(uintptr_t)(&v240));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v138 + 4),
@@ -2193,7 +2193,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameHUDHighlight::Construct(v468, -1);
     ActorGameHUDHighlight::Destroy(v468);
   }
-  v139 = grapher::ActorManager::GetInstance();
+  v139 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v381), "GameHUDSetInteractionButton", (int)(uintptr_t)(&v240) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v139 + 4),
@@ -2204,7 +2204,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameHUDSetInteractionButton::Construct(v468, -1);
     ActorGameHUDSetInteractionButton::Destroy(v468);
   }
-  v140 = grapher::ActorManager::GetInstance();
+  v140 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v382), "GameHUDSetText", (int)(uintptr_t)(&v240) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v140 + 4),
@@ -2215,7 +2215,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameHUDSetText::Construct(v468, -1);
     ActorGameHUDSetText::Destroy(v468);
   }
-  v141 = grapher::ActorManager::GetInstance();
+  v141 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v383), "GameHudSetObjective", (int)(uintptr_t)(&v240) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v141 + 4),
@@ -2226,7 +2226,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameHudSetObjective::Construct(v468, -1);
     ActorGameHudSetObjective::Destroy(v468);
   }
-  v142 = grapher::ActorManager::GetInstance();
+  v142 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v384), "GameHudSetWarning", (int)(uintptr_t)(&v241));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v142 + 4),
@@ -2237,7 +2237,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameHudSetWarning::Construct((int)(uintptr_t)(v468), -1);
     ActorGameHudSetWarning::Destroy(v468);
   }
-  v143 = grapher::ActorManager::GetInstance();
+  v143 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v385), "GameHUDSetVarText", (int)(uintptr_t)(&v241) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v143 + 4),
@@ -2248,7 +2248,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameHUDSetVarText::Construct(v468, -1);
     ActorGameHUDSetVarText::Destroy(v468);
   }
-  v144 = grapher::ActorManager::GetInstance();
+  v144 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v386), "GameHUDTutorial", (int)(uintptr_t)(&v241) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v144 + 4),
@@ -2259,7 +2259,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameHUDTutorial::Construct(v468, -1);
     ActorGameHUDTutorial::Destroy(v468);
   }
-  v145 = grapher::ActorManager::GetInstance();
+  v145 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v387), "GameTimer", (int)(uintptr_t)(&v241) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v145 + 4),
@@ -2270,7 +2270,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameTimer::Construct(v468, -1);
     ActorGameTimer::Destroy(v468);
   }
-  v146 = grapher::ActorManager::GetInstance();
+  v146 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v388), "GameItemShop", (int)(uintptr_t)(&v242));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v146 + 4),
@@ -2281,7 +2281,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameItemShop::Construct(v468, -1);
     ActorGameItemShop::Destroy(v468);
   }
-  v147 = grapher::ActorManager::GetInstance();
+  v147 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v389), "GameSkillsMenu", (int)(uintptr_t)(&v242) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v147 + 4),
@@ -2293,7 +2293,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     v468[0] = (uint32_t)(uintptr_t)(&off_206CBC8);
     ActorGameBase::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v148 = grapher::ActorManager::GetInstance();
+  v148 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v390), "GameMenu", (int)(uintptr_t)(&v242) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v148 + 4),
@@ -2305,7 +2305,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     v468[0] = (uint32_t)(uintptr_t)(&off_206BA88);
     ActorGameBase::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v149 = grapher::ActorManager::GetInstance();
+  v149 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v391), "GameMenuVideo", (int)(uintptr_t)(&v242) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v149 + 4),
@@ -2316,7 +2316,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameMenuVideo::Construct(v468, -1);
     ActorGameMenuVideo::Destroy(v468);
   }
-  v150 = grapher::ActorManager::GetInstance();
+  v150 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v392), "GameMissionStart", (int)(uintptr_t)(&v243));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v150 + 4),
@@ -2327,7 +2327,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameMissionStart::Construct(v468, -1);
     ActorGameMissionStart::Destroy(v468);
   }
-  v151 = grapher::ActorManager::GetInstance();
+  v151 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v393), "GameMissionStop", (int)(uintptr_t)(&v243) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v151 + 4),
@@ -2338,7 +2338,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameMissionStop::Construct(v468, -1);
     ActorGameMissionStop::Destroy(v468);
   }
-  v152 = grapher::ActorManager::GetInstance();
+  v152 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v394), "GameMissionUnload", (int)(uintptr_t)(&v243) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v152 + 4),
@@ -2349,7 +2349,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameMissionUnload::Construct(v468, -1);
     ActorGameMissionUnload::Destroy(v468);
   }
-  v153 = grapher::ActorManager::GetInstance();
+  v153 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v395), "GameMissionIsCompleted", (int)(uintptr_t)(&v243) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v153 + 4),
@@ -2360,7 +2360,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameMissionIsCompleted::Construct(v468, -1);
     ActorGameMissionIsCompleted::Destroy(v468);
   }
-  v154 = grapher::ActorManager::GetInstance();
+  v154 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v396), "GameStartModule", (int)(uintptr_t)(&v244));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v154 + 4),
@@ -2371,7 +2371,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameStartModule::Construct(v468, -1);
     ActorGameStartModule::Destroy(v468);
   }
-  v155 = grapher::ActorManager::GetInstance();
+  v155 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v397), "GameObjectApplyDamage", (int)(uintptr_t)(&v244) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v155 + 4),
@@ -2382,7 +2382,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameObjectApplyDamage::Construct(v468, -1);
     ActorGameObjectApplyDamage::Destroy(v468);
   }
-  v156 = grapher::ActorManager::GetInstance();
+  v156 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v398), "GameObjectAttach", (int)(uintptr_t)(&v244) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v156 + 4),
@@ -2393,7 +2393,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameObjectAttach::Construct(v468, -1);
     ActorGameObjectAttach::Destroy(v468);
   }
-  v157 = grapher::ActorManager::GetInstance();
+  v157 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v399), "GameObjectConvertToAsset", (int)(uintptr_t)(&v244) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v157 + 4),
@@ -2404,7 +2404,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameObjectConvertToAsset::Construct(v468, -1);
     ActorGameObjectConvertToAsset::Destroy(v468);
   }
-  v158 = grapher::ActorManager::GetInstance();
+  v158 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v400), "GameObjectCount", (int)(uintptr_t)(&v245));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v158 + 4),
@@ -2415,7 +2415,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameObjectCount::Construct(v468, -1);
     ActorGameObjectCount::Destroy(v468);
   }
-  v159 = grapher::ActorManager::GetInstance();
+  v159 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v401), "GameObjectEnable", (int)(uintptr_t)(&v245) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v159 + 4),
@@ -2426,7 +2426,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameObjectEnable::Construct(v468, -1);
     ActorGameObjectEnable::Destroy(v468);
   }
-  v160 = grapher::ActorManager::GetInstance();
+  v160 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v402), "GameObjectHide", (int)(uintptr_t)(&v245) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v160 + 4),
@@ -2437,7 +2437,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameObjectHide::Construct(v468, -1);
     ActorGameObjectHide::Destroy(v468);
   }
-  v161 = grapher::ActorManager::GetInstance();
+  v161 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v403), "GameObjectExists", (int)(uintptr_t)(&v245) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v161 + 4),
@@ -2448,7 +2448,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameObjectExists::Construct(v468, -1);
     ActorGameObjectExists::Destroy(v468);
   }
-  v162 = grapher::ActorManager::GetInstance();
+  v162 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v404), "GameObjectFindRandom", (int)(uintptr_t)(&v246));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v162 + 4),
@@ -2459,7 +2459,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameObjectFindRandom::Construct(v468, -1);
     ActorGameObjectFindRandom::Destroy(v468);
   }
-  v163 = grapher::ActorManager::GetInstance();
+  v163 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v405), "GameObjectGetProperty", (int)(uintptr_t)(&v246) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v163 + 4),
@@ -2470,7 +2470,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameObjectGetProperty::Construct(v468, -1);
     ActorGameObjectGetProperty::Destroy(v468);
   }
-  v164 = grapher::ActorManager::GetInstance();
+  v164 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v406), "GameObjectGiveHealth", (int)(uintptr_t)(&v246) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v164 + 4),
@@ -2482,7 +2482,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     v468[0] = (uint32_t)(uintptr_t)(&off_206BE88);
     ActorGameBase::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v165 = grapher::ActorManager::GetInstance();
+  v165 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v407), "GameObjectGetHealth", (int)(uintptr_t)(&v246) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v165 + 4),
@@ -2494,7 +2494,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     v468[0] = (uint32_t)(uintptr_t)(&off_206BEC8);
     ActorGameBase::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v166 = grapher::ActorManager::GetInstance();
+  v166 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v408), "GameObjectHighlight", (int)(uintptr_t)(&v247));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v166 + 4),
@@ -2505,7 +2505,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameObjectHighlight::Construct(v468, -1);
     ActorGameObjectHighlight::Destroy(v468);
   }
-  v167 = grapher::ActorManager::GetInstance();
+  v167 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v409), "GameObjectList", (int)(uintptr_t)(&v247) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v167 + 4),
@@ -2516,7 +2516,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameObjectList::Construct(v468, -1);
     ActorGameObjectList::Destroy(v468);
   }
-  v168 = grapher::ActorManager::GetInstance();
+  v168 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v410), "GameObjectMoveTo", (int)(uintptr_t)(&v247) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v168 + 4),
@@ -2527,7 +2527,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameObjectMoveTo::Construct(v468, -1);
     ActorGameObjectMoveTo::Destroy(v468);
   }
-  v169 = grapher::ActorManager::GetInstance();
+  v169 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v411), "GameObjectReplacement", (int)(uintptr_t)(&v247) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v169 + 4),
@@ -2538,7 +2538,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameObjectReplacement::Construct(v468, -1);
     ActorGameObjectReplacement::Destroy(v468);
   }
-  v170 = grapher::ActorManager::GetInstance();
+  v170 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v412), "GameObjectSetAnim", (int)(uintptr_t)(&v248));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v170 + 4),
@@ -2549,7 +2549,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameObjectSetAnim::Construct(v468, -1);
     ActorGameObjectSetAnim::Destroy(v468);
   }
-  v171 = grapher::ActorManager::GetInstance();
+  v171 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v413), "GameObjectSetProperty", (int)(uintptr_t)(&v248) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v171 + 4),
@@ -2560,7 +2560,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameObjectSetProperty::Construct(v468, -1);
     ActorGameObjectSetProperty::Destroy(v468);
   }
-  v172 = grapher::ActorManager::GetInstance();
+  v172 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v414), "GameObjectStop", (int)(uintptr_t)(&v248) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v172 + 4),
@@ -2571,7 +2571,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameObjectStop::Construct(v468, -1);
     ActorGameObjectStop::Destroy(v468);
   }
-  v173 = grapher::ActorManager::GetInstance();
+  v173 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v415), "GameObjectTeleport", (int)(uintptr_t)(&v248) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v173 + 4),
@@ -2583,7 +2583,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     v468[0] = (uint32_t)(uintptr_t)(&off_206C0C8);
     ActorGameBase::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v174 = grapher::ActorManager::GetInstance();
+  v174 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v416), "GamePlayerTeleportToEstate", (int)(uintptr_t)(&v249));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v174 + 4),
@@ -2595,7 +2595,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     v468[0] = (uint32_t)(uintptr_t)(&off_206C108);
     ActorGameBase::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v175 = grapher::ActorManager::GetInstance();
+  v175 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v417), "GameObjectTestProperty", (int)(uintptr_t)(&v249) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v175 + 4),
@@ -2606,7 +2606,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameObjectTestProperty::Construct(v468, -1);
     ActorGameObjectTestProperty::Destroy(v468);
   }
-  v176 = grapher::ActorManager::GetInstance();
+  v176 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v418), "GameObjectToggleCollisions", (int)(uintptr_t)(&v249) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v176 + 4),
@@ -2617,7 +2617,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameObjectToggleCollisions::Construct(v468, -1);
     ActorGameObjectToggleCollisions::Destroy(v468);
   }
-  v177 = grapher::ActorManager::GetInstance();
+  v177 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v419), "GameObjectSetMovability", (int)(uintptr_t)(&v249) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v177 + 4),
@@ -2628,7 +2628,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameObjectSetMovability::Construct(v468, -1);
     ActorGameObjectSetMovability::Destroy(v468);
   }
-  v178 = grapher::ActorManager::GetInstance();
+  v178 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v420), "GameObjectToggleImmobilized", (int)(uintptr_t)(&v250));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v178 + 4),
@@ -2639,7 +2639,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameObjectToggleImmobilized::Construct(v468, -1);
     ActorGameObjectToggleImmobilized::Destroy(v468);
   }
-  v179 = grapher::ActorManager::GetInstance();
+  v179 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v421), "GameObjectToggleIndestructible", (int)(uintptr_t)(&v250) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v179 + 4),
@@ -2650,7 +2650,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameObjectToggleIndestructible::Construct(v468, -1);
     ActorGameObjectToggleIndestructible::Destroy(v468);
   }
-  v180 = grapher::ActorManager::GetInstance();
+  v180 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v422), "GameObjectToggleSpawn", (int)(uintptr_t)(&v250) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v180 + 4),
@@ -2661,7 +2661,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameObjectToggleSpawn::Construct(v468, -1);
     ActorGameObjectToggleSpawn::Destroy(v468);
   }
-  v181 = grapher::ActorManager::GetInstance();
+  v181 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v423), "GameObjectToggleTargetable", (int)(uintptr_t)(&v250) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v181 + 4),
@@ -2672,7 +2672,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameObjectToggleTargetable::Construct(v468, -1);
     ActorGameObjectToggleTargetable::Destroy(v468);
   }
-  v182 = grapher::ActorManager::GetInstance();
+  v182 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v424), "GameObjectValue", (int)(uintptr_t)(&v251));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v182 + 4),
@@ -2683,7 +2683,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameObjectValue::Construct(v468, -1);
     ActorGameObjectValue::Destroy(v468);
   }
-  v183 = grapher::ActorManager::GetInstance();
+  v183 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v425), "GamePhysicsExplosion", (int)(uintptr_t)(&v251) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v183 + 4),
@@ -2694,7 +2694,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGamePhysicsExplosion::Construct(v468, -1);
     ActorGamePhysicsExplosion::Destroy(v468);
   }
-  v184 = grapher::ActorManager::GetInstance();
+  v184 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v426), "GamePlayerEquipGear", (int)(uintptr_t)(&v251) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v184 + 4),
@@ -2705,7 +2705,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGamePlayerEquipGear::Construct(v468, -1);
     ActorGamePlayerEquipGear::Destroy(v468);
   }
-  v185 = grapher::ActorManager::GetInstance();
+  v185 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v427), "GamePlayerGiveCurrency", (int)(uintptr_t)(&v251) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v185 + 4),
@@ -2716,7 +2716,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGamePlayerGiveCurrency::Construct(v468, -1);
     ActorGamePlayerGiveCurrency::Destroy(v468);
   }
-  v186 = grapher::ActorManager::GetInstance();
+  v186 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v428), "GamePlayerGiveItem", (int)(uintptr_t)(&v252));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v186 + 4),
@@ -2727,7 +2727,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGamePlayerGiveItem::Construct(v468, -1);
     ActorGamePlayerGiveItem::Destroy(v468);
   }
-  v187 = grapher::ActorManager::GetInstance();
+  v187 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v429), "GamePlayerRemoveItem", (int)(uintptr_t)(&v252) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v187 + 4),
@@ -2739,7 +2739,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     v468[0] = (uint32_t)(uintptr_t)(&off_205B968);
     ActorGameBase::Destroy((grapher::ActorBase::Self *)v468);
   }
-  v188 = grapher::ActorManager::GetInstance();
+  v188 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v430), "GamePlayerGiveRespect", (int)(uintptr_t)(&v252) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v188 + 4),
@@ -2750,7 +2750,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGamePlayerGiveRespect::Construct(v468, -1);
     ActorGamePlayerGiveRespect::Destroy(v468);
   }
-  v189 = grapher::ActorManager::GetInstance();
+  v189 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v431), "GamePlayerSetThrowable", (int)(uintptr_t)(&v252) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v189 + 4),
@@ -2761,7 +2761,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGamePlayerSetThrowable::Construct(v468, -1);
     ActorGamePlayerSetThrowable::Destroy(v468);
   }
-  v190 = grapher::ActorManager::GetInstance();
+  v190 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v432), "GameScriptExec", (int)(uintptr_t)(&v253));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v190 + 4),
@@ -2772,7 +2772,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameScriptExec::Construct(v468, -1);
     ActorGameScriptExec::Destroy(v468);
   }
-  v191 = grapher::ActorManager::GetInstance();
+  v191 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v433), "GameSoundFX", (int)(uintptr_t)(&v253) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v191 + 4),
@@ -2783,7 +2783,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameSoundFX::Construct(v468, -1);
     ActorGameSoundFX::Destroy(v468);
   }
-  v192 = grapher::ActorManager::GetInstance();
+  v192 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v434), "GameSoundAmbience", (int)(uintptr_t)(&v253) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v192 + 4),
@@ -2794,7 +2794,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameSoundAmbience::Construct(v468, -1);
     ActorGameSoundAmbience::Destroy(v468);
   }
-  v193 = grapher::ActorManager::GetInstance();
+  v193 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v435), "GameSoundOneLiners", (int)(uintptr_t)(&v253) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v193 + 4),
@@ -2805,7 +2805,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameSoundOneLiners::Construct(v468, -1);
     ActorGameSoundOneLiners::Destroy(v468);
   }
-  v194 = grapher::ActorManager::GetInstance();
+  v194 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v436), "GameSoundMusic", (int)(uintptr_t)(&v254));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v194 + 4),
@@ -2816,7 +2816,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameSoundMusic::Construct(v468, -1);
     ActorGameSoundMusic::Destroy(v468);
   }
-  v195 = grapher::ActorManager::GetInstance();
+  v195 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v437), "GameStatCounters", (int)(uintptr_t)(&v254) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v195 + 4),
@@ -2827,7 +2827,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameStatCounters::Construct(v468, -1);
     ActorGameStatCounters::Destroy(v468);
   }
-  v196 = grapher::ActorManager::GetInstance();
+  v196 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v438), "GameTrackVehicleSold", (int)(uintptr_t)(&v254) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v196 + 4),
@@ -2838,7 +2838,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameTrackVehicleSold::Construct(v468, -1);
     ActorGameTrackVehicleSold::Destroy(v468);
   }
-  v197 = grapher::ActorManager::GetInstance();
+  v197 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v439), "GameVehicleDestroy", (int)(uintptr_t)(&v254) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v197 + 4),
@@ -2849,7 +2849,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameVehicleDestroy::Construct(v468, -1);
     ActorGameVehicleDestroy::Destroy(v468);
   }
-  v198 = grapher::ActorManager::GetInstance();
+  v198 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v440), "GameVehicleLockDoors", (int)(uintptr_t)(&v255));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v198 + 4),
@@ -2860,7 +2860,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameVehicleLockDoors::Construct(v468, -1);
     ActorGameVehicleLockDoors::Destroy(v468);
   }
-  v199 = grapher::ActorManager::GetInstance();
+  v199 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v441), "GameVehicleSetSpeed", (int)(uintptr_t)(&v255) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v199 + 4),
@@ -2871,7 +2871,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameVehicleSetSpeed::Construct(v468, -1);
     ActorGameVehicleSetSpeed::Destroy(v468);
   }
-  v200 = grapher::ActorManager::GetInstance();
+  v200 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v442), "GameVehicleToggleRadio", (int)(uintptr_t)(&v255) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v200 + 4),
@@ -2882,7 +2882,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameVehicleToggleRadio::Construct(v468, -1);
     ActorGameVehicleToggleRadio::Destroy(v468);
   }
-  v201 = grapher::ActorManager::GetInstance();
+  v201 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v443), "GameWorldCoverEligible", (int)(uintptr_t)(&v255) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v201 + 4),
@@ -2893,7 +2893,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameWorldCoverEligible::Construct(v468, -1);
     ActorGameWorldCoverEligible::Destroy(v468);
   }
-  v202 = grapher::ActorManager::GetInstance();
+  v202 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v444), "GameWorldItem", (int)(uintptr_t)(&v256));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v202 + 4),
@@ -2904,7 +2904,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameWorldItem::Construct(v468, -1);
     ActorGameWorldItem::Destroy(v468);
   }
-  v203 = grapher::ActorManager::GetInstance();
+  v203 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v445), "GameWorldChangeLocation", (int)(uintptr_t)(&v256) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v203 + 4),
@@ -2915,7 +2915,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameWorldChangeLocation::Construct(v468, -1);
     ActorGameWorldChangeLocation::Destroy(v468);
   }
-  v204 = grapher::ActorManager::GetInstance();
+  v204 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v446), "GameWorldRace", (int)(uintptr_t)(&v256) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v204 + 4),
@@ -2926,7 +2926,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameWorldRace::Construct(v468, -1);
     ActorGameWorldRace::Destroy(v468);
   }
-  v205 = grapher::ActorManager::GetInstance();
+  v205 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v447), "GameWorldSetLock", (int)(uintptr_t)(&v256) + 3);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v205 + 4),
@@ -2937,7 +2937,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameWorldSetLock::Construct(v468, -1);
     ActorGameWorldSetLock::Destroy(v468);
   }
-  v206 = grapher::ActorManager::GetInstance();
+  v206 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v448), "GameWorldTime", (int)(uintptr_t)(&v257));
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v206 + 4),
@@ -2948,7 +2948,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameWorldTime::Construct(v468, -1);
     ActorGameWorldTime::Destroy(v468);
   }
-  v207 = grapher::ActorManager::GetInstance();
+  v207 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v449), "GameWorldTimeFormat", (int)(uintptr_t)(&v257) + 1);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v207 + 4),
@@ -2959,7 +2959,7 @@ int Game::Grapher::RegisterAllGameActors(int a1, int a2)
     ActorGameWorldTimeFormat::Construct(v468, -1);
     ActorGameWorldTimeFormat::Destroy(v468);
   }
-  v208 = grapher::ActorManager::GetInstance();
+  v208 = reinterpret_cast<uintptr_t>(grapher::ActorManager::GetInstance());
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v450), "GameWorldTimeScale", (int)(uintptr_t)(&v257) + 2);
   *(uint32_t *)g4_std::map_string_grapher_ActorBase_b50f0f::opIndex(
                (uint32_t *)(v208 + 4),

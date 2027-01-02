@@ -1,27 +1,20 @@
 #pragma once
 
-// Phase 2 Slice 60 (Wave 24B): Core `namespace grapher` engine classes (7 polymorphic + 11 supporting).
+// Stage 1 Wave 1B: Core `namespace grapher` engine classes (7 polymorphic + 11 supporting).
 // Zero-PCH header included via `G4_UP8Shop/lib/grapher/inc/GrapherLegacyDecls.h`.
 // Ground truth: build_work/lib/x86/libGangstar4.so (v1.8.2f x86), verified via ARM32 Clang
 // `-fdump-vtable-layouts` and `static_assert` layout/dsize proofs.
 //
 // ARM32 ABI & mangling invariants preserved:
-//   1. Distinct nested `struct Self { uint8_t opaque[256]; };` + `static` legacy decls keep 100%
-//      of `RelocatedDataInit.cpp`, `LinkerSymbolBridge.inl:341`, and `Recovered/*.c` symbols intact
-//      (only same-name ctors `ActorInputEvent::Construct` & `DebugConstants::Construct` renamed).
-//   2. `grapher::Any` defines non-trivial copy ctor & dtor so ARM32 Itanium ABI uses `r0` hidden
+//   1. `grapher::Any` defines non-trivial copy ctor & dtor so ARM32 Itanium ABI uses `r0` hidden
 //      `sret` matching x86 `retl $0x4`.
-//   3. `PinInfo::DebugInfos` and `ActorVariable::DebugInfos` provide user-defined `DebugInfos() {}`
+//   2. `PinInfo::DebugInfos` and `ActorVariable::DebugInfos` provide user-defined `DebugInfos() {}`
 //      so ARM32 Itanium non-POD tail padding matches x86 (`dsize == 17` and `dsize == 21`).
-//   4. `ActorContext` inherits `private glf::NonCopyable` (EBO @ +0x00) and forward-declares nested
+//   3. `ActorContext` inherits `private glf::NonCopyable` (EBO @ +0x00) and forward-declares nested
 //      `struct ICVar;` and `template <typename T> struct TCVar;` defined out-of-line in
 //      `Game/Grapher/GrapherHelpers.{h,cpp}`.
-//   5. `GraphDebugController` declares `virtual void OnBreak();` (matching `grapher_GraphDebugController.cpp`
-//      and `RelocatedDataInit.cpp` `_ZN7grapher20GraphDebugController7OnBreakEv`) with NO conflicting `static`.
-//   6. `ActorManager` keeps BOTH `static void Destroy(Self *)` and `static void Destroy(void *)` for
-//      `LinkerSymbolBridge.inl:341` and `__cxa_atexit`.
-//   7. `ActorFile::FindActor` and `ActorFile::ConnectActorToActor` return `ActorBase *` (zero mangling
-//      impact on Itanium ABI) to break the `ActorFile <-> ActorBase::Self` topological cycle.
+//   4. Temporary 1-line `static inline` caller bridges tagged per Decision D-02 emit ZERO extra
+//      ELF symbols while serving uncleaned Wave 4B `Game/Grapher/Actors/` callers.
 
 #include "Game/Camera/Camera.h"
 #include "Game/CoreStates/GlfTaskRunnables.h"
@@ -32,9 +25,19 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include <new>
 #include <string>
 #include <type_traits>
 #include <vector>
+
+#ifndef G4_STD_STRING_SRET_DEFINED
+#define G4_STD_STRING_SRET_DEFINED
+struct G4StdStringSret {
+    char *m_data;
+    G4StdStringSret() = default;
+    G4StdStringSret(const G4StdStringSret &other) : m_data(other.m_data) {}
+};
+#endif
 
 namespace GLFUtils {
 struct FileListEntry;
@@ -109,14 +112,11 @@ public:
     int32_t     m_id;         // +0x00
     DebugInfos *m_debugInfos; // +0x04
 
-    static int *GetName(PinInfo::Self *self);
-    static PinInfo::Self *Construct(PinInfo::Self *self);
-    static int Construct(uint32_t *a1, int a2, int a3, char a4, int a5);
-    static PinInfo::Self *opAssign(PinInfo::Self *self, const PinInfo::Self *a2);
-    static PinInfo::Self *Construct(PinInfo::Self *self, const PinInfo::Self *a2);
-
-    template <typename A1, typename std::enable_if<!(g4_can_pass<A1, PinInfo::Self *>::value), int>::type = 0>
-    static inline int *GetName(A1 a1) { return GetName(g4_arg_cast<PinInfo::Self *>(a1)); }
+    PinInfo();                                                                // 0x13b5100
+    PinInfo(const PinInfo &other);                                            // 0x13b52d0
+    PinInfo(const void *name, int32_t id, bool isInput, int32_t minConns);    // 0x13b51a0
+    PinInfo &operator=(const PinInfo &other);                                 // 0x13b5250
+    int *GetName();                                                           // 0x13b50e0
 };
 
 // ============================================================================
@@ -159,38 +159,57 @@ public:
     VARIABLE_TYPE m_type;       // +0x08
     DebugInfos   *m_debugInfos; // +0x0c
 
-    static int SetNewFileId(ActorVariable::Self *self);
-    static ActorVariable::Self *opAssign(ActorVariable::Self *self, const ActorVariable::Self *a2);
-    static ActorVariable::Self *Construct(ActorVariable::Self *self, const ActorVariable::Self *a2);
-    static ActorVariable::Self *Construct(ActorVariable::Self *self);
-    static void Destroy(ActorVariable::Self *self);
-    static int UpdateDisplay(ActorVariable::Self *self);
-    static int *ConvertType(int a1, int a2);
-    static int Init(int *a1, int a2, int a3, uint32_t *a4);
-    static int Construct(void *a1, const void *a2, int a3, const void *a4);
-    static int Construct(void *a1, const void *a2, int a3, double a4);
-    static int Construct(void *a1, const void *a2, int a3, float a4);
-    static int Construct(void *a1, const void *a2, int a3, int a4);
-    static int ConvertType_ea13cdf10(int a1, int a2);
-    static char *FromString(int a2, const char **a3);
-    static int ParseAttributes(int a1, int a2);
-    static int Construct(grapher::Self *a1, int a2);
-    static int Construct(void *a1, const void *a2, const void *a3, int a4);
-    static ActorVariable::Self *ToString(ActorVariable::Self *self, int a2);
-    static int Serialize(uint32_t *a1, int a2);
-    static int UnSerialize(int a1, int a2);
-    static int *GetName(ActorVariable::Self *self);
-    static int *GetAliasName(ActorVariable::Self *self);
-    static int *GetTypeName(ActorVariable::Self *self);
-    static int SetGraphName(int a1, int a2);
-    static int SetActorName(int a1, int a2);
+    ActorVariable();                                                          // 0x13cd3d0
+    ActorVariable(const ActorVariable &other);                                // 0x13cd2d0
+    ActorVariable(const void *name, VARIABLE_TYPE type, const void *anyVal);  // 0x13cd810
+    ActorVariable(const void *name, VARIABLE_TYPE type, double val);          // 0x13cd950
+    ActorVariable(const void *name, VARIABLE_TYPE type, float val);           // 0x13cdad0
+    ActorVariable(const void *name, VARIABLE_TYPE type, int val);             // 0x13cdc40
+    explicit ActorVariable(int xmlNode);                                      // 0x13ce590
+    ActorVariable(const void *name, const void *alias, VARIABLE_TYPE type);   // 0x13ce710
+    ~ActorVariable();                                                         // 0x13cd540
+    ActorVariable &operator=(const ActorVariable &other);                     // 0x13cd1f0
 
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0>
-    static inline int SetActorName(A1 a1, A2 a2) { return SetActorName(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename std::enable_if<!(g4_can_pass<A1, ActorVariable::Self *>::value), int>::type = 0>
-    static inline int *GetName(A1 a1) { return GetName(g4_arg_cast<ActorVariable::Self *>(a1)); }
-    template <typename A1, typename A2>
-    static inline int SetNewFileId(A1 a1, A2) { return SetNewFileId(g4_arg_cast<ActorVariable::Self *>(a1)); }
+    int SetNewFileId();                                                       // 0x13cd1b0
+    int UpdateDisplay();                                                      // 0x13cd690
+    int *ConvertType(VARIABLE_TYPE type);                                     // 0x13cd6b0
+    int ConvertType(const void *typeName);                                    // 0x13cdf10
+    int Init(const void *name, VARIABLE_TYPE type, uint32_t *anyHolder);      // 0x13cd6f0
+    char *FromString(const char **str);                                       // 0x13cdfe0
+    int ParseAttributes(int xmlNode);                                         // 0x13ce2b0
+    G4StdStringSret ToString();                                               // 0x13ce920 (sret)
+    int Serialize(int stream);                                                // 0x13cef60
+    int UnSerialize(int stream);                                              // 0x13cf320
+    int *GetName();                                                           // 0x13cf760
+    int *GetAliasName();                                                      // 0x13cf780
+    int *GetTypeName();                                                       // 0x13cf7a0
+    int SetGraphName(const void *name);                                       // 0x13cf7c0
+    int SetActorName(const void *name);                                       // 0x13cf800
+
+    // Stage 1 temporary caller bridges (remove in Wave 4B)
+    static inline int Construct(void *self, const void *name, int type, const void *anyVal) {
+        new (self) ActorVariable(name, static_cast<VARIABLE_TYPE>(type), anyVal);
+        return static_cast<int>(reinterpret_cast<uintptr_t>(self));
+    }
+    static inline int Construct(void *self, const void *name, int type, double val) {
+        new (self) ActorVariable(name, static_cast<VARIABLE_TYPE>(type), val);
+        return static_cast<int>(reinterpret_cast<uintptr_t>(self));
+    }
+    static inline int Construct(void *self, const void *name, int type, float val) {
+        new (self) ActorVariable(name, static_cast<VARIABLE_TYPE>(type), val);
+        return static_cast<int>(reinterpret_cast<uintptr_t>(self));
+    }
+    static inline int Construct(void *self, const void *name, int type, int val) {
+        new (self) ActorVariable(name, static_cast<VARIABLE_TYPE>(type), val);
+        return static_cast<int>(reinterpret_cast<uintptr_t>(self));
+    }
+    static inline int Construct(void *self, const void *name, const void *alias, int type) {
+        new (self) ActorVariable(name, alias, static_cast<VARIABLE_TYPE>(type));
+        return static_cast<int>(reinterpret_cast<uintptr_t>(self));
+    }
+    static inline int *GetName(void *self) {
+        return reinterpret_cast<ActorVariable *>(self)->GetName();
+    }
 };
 
 // ============================================================================
@@ -211,23 +230,34 @@ public:
     G4RbTreeRaw      m_actorVars;  // +0x1c..+0x33 (std::map<ActorVariable *, ActorVariable *>)
     G4CowStringSlot *m_name;       // +0x34
 
-    static ActorContext::Self *Construct(ActorContext::Self *self, char *s);
-    static int GetAValue(ActorContext::Self *self, ActorVariable::Self *a2);
-    static void ResetAValue(ActorContext::Self *self, ActorVariable::Self *a2);
-    static ActorVariable::Self *SetAValue(ActorContext::Self *self, ActorVariable::Self *a2, ActorVariable::Self *a3);
-    static int RegisterAVar(ActorContext::Self *self);
-    static int LoadAVar(ActorContext::Self *self, ActorVariable::Self *a2);
-    static int SaveAVar(ActorContext::Self *self, ActorVariable::Self *a2);
-    static void DelAValue(ActorContext::Self *self, ActorVariable::Self *a2);
-    static void UnRegisterAVar(ActorContext::Self *self);
-    static void DelCValue(ActorContext::Self *self, void *a2);
-    static void Reset(ActorContext::Self *self);
-    static void Release(ActorContext::Self *self);
-    static void Destroy(ActorContext::Self *self);
-    static void Destroy_ea13c11e0(ActorContext::Self *self);
+    int _GetAValue(ActorVariable *var);                           // 0x13bff10
+    void _ResetAValue(ActorVariable *var);                        // 0x13bffa0
+    ActorVariable *_SetAValue(ActorVariable *var, ActorVariable *val); // 0x13c0050
+    int RegisterAVar();                                           // 0x13c01e0
+    int LoadAVar(ActorVariable *var);                             // 0x13c0530
+    int SaveAVar(ActorVariable *var);                             // 0x13c0580
+    void DelAValue(ActorVariable *var);                           // 0x13c06c0
+    void UnRegisterAVar();                                        // 0x13c07d0
+    void _DelCValue(void *key);                                   // 0x13c09d0
+    void Reset();                                                 // 0x13c0ae0
+    void _Release();                                              // 0x13c0c60
 
-    template <typename A1, typename std::enable_if<!(g4_can_pass<A1, ActorContext::Self *>::value), int>::type = 0>
-    static inline int RegisterAVar(A1 a1) { return RegisterAVar(g4_arg_cast<ActorContext::Self *>(a1)); }
+    // Stage 1 temporary caller bridges (remove in Wave 4B)
+    static inline ActorContext::Self *Construct(void *self, const char *name) {
+        return reinterpret_cast<ActorContext::Self *>(new (self) ActorContext(name));
+    }
+    static inline void Destroy(void *self) {
+        reinterpret_cast<ActorContext *>(self)->~ActorContext();
+    }
+    static inline int LoadAVar(void *self, void *var) {
+        return reinterpret_cast<ActorContext *>(self)->LoadAVar(reinterpret_cast<ActorVariable *>(var));
+    }
+    static inline int SaveAVar(void *self, void *var) {
+        return reinterpret_cast<ActorContext *>(self)->SaveAVar(reinterpret_cast<ActorVariable *>(var));
+    }
+    static inline void Reset(void *self) {
+        reinterpret_cast<ActorContext *>(self)->Reset();
+    }
 };
 
 // ============================================================================
@@ -245,37 +275,21 @@ public:
     G4VectorRaw     m_startActors;       // +0x24..+0x2f (std::vector<ActorBase *>)
     G4VectorRaw     m_startScriptHashes; // +0x30..+0x3b (std::vector<uint32_t>)
 
-    static int Construct(uint32_t *a1, int a2, int a3, int a4);
-    // Return-type-only break of `ActorFile <-> ActorBase::Self` cycle (zero mangling drift)
-    static ActorBase *FindActor(int a1, const void **a2);
-    static uint32_t *FindVariable(ActorFile::Self *self, int a2);
-    static ActorVariable::Self *FindVariable(int a1, const void **a2, uint8_t *a3);
-    static ActorBase *ConnectActorToActor(int a1, const void **a2, void **a3, const void **a4, void **a5);
-    static ActorVariable::Self *ConnectActorToVariable(int a1, const void **a2, void **a3, const void **a4);
-    static int HasStartScript(ActorFile::Self *self, unsigned int a2);
-    static int Unload(ActorFile::Self *self, ActorContext::Self *a2);
-    static int GetActor(ActorFile::Self *self, int a2);
-    static void RemoveActorVariable(ActorFile::Self *self, unsigned int a2);
-    static int Save(uint32_t *a1, const char **a2);
-    static int Load(ActorFile::Self *self, bool a2);
-    static int Reload(ActorFile::Self *self);
-    static void SetAutoReload();
-    static void LoadingFinish(ActorFile::Self *self);
-
-    template <typename A1, typename A2, typename A3, typename A4,
-              typename std::enable_if<!(std::is_same<A1, uint32_t *>::value && std::is_same<A2, int>::value &&
-                                        std::is_same<A3, int>::value && std::is_same<A4, int>::value), int>::type = 0>
-    static inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4) {
-        return Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4));
-    }
-    template <typename A1, typename A2, typename A3,
-              typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, const void **>::value && g4_can_pass<A3, uint8_t *>::value), int>::type = 0>
-    static inline ActorVariable::Self *FindVariable(A1 a1, A2 a2, A3 a3) {
-        return FindVariable(g4_arg_cast<int>(a1), g4_arg_cast<const void **>(a2), g4_arg_cast<uint8_t *>(a3));
-    }
-    template <typename A1, typename A2,
-              typename std::enable_if<!(g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, const char **>::value), int>::type = 0>
-    static inline int Save(A1 a1, A2 a2) { return Save(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<const char **>(a2)); }
+    ActorFile(ActorManager *manager, int32_t fileId, const void *fileName); // 0x13c1810
+    ActorBase *FindActor(const void **actorName);                           // 0x13c1860
+    ActorVariable *FindVariable(int32_t uniqueId);                          // 0x13c1920
+    ActorVariable *FindVariable(const void **varName, uint8_t *outFound);   // 0x13c1980
+    ActorBase *ConnectActorToActor(const void **srcActor, void **srcPin, const void **dstActor, void **dstPin); // 0x13c1aa0
+    ActorVariable *ConnectActorToVariable(const void **actorName, void **propName, const void **varName); // 0x13c1bc0
+    int HasStartScript(uint32_t hash);                                      // 0x13c1cb0
+    int Unload(ActorContext *ctx);                                          // 0x13c1cf0
+    ActorBase *GetActor(int32_t uniqueId);                                  // 0x13c1e70
+    void RemoveActorVariable(uint32_t uniqueId);                            // 0x13c1ec0
+    int Save(const char **filePath);                                        // 0x13c2020
+    void LoadingFinish();                                                   // 0x13c2d40
+    int Load(bool binaryMode);                                              // 0x13c33e0
+    int Reload();                                                           // 0x13c5420
+    static void SetAutoReload();                                            // 0x13c55e0
 };
 
 // ============================================================================
@@ -298,26 +312,18 @@ public:
     bool        m_hasDefaultVariable; // +0x10
     DebugInfos *m_debugInfos;         // +0x14
 
-    static ActorProperty::Self *Construct(ActorProperty::Self *self);
-    static uint8_t *Construct(int a1, char a2, char a3, int a4, int a5);
-    static ActorProperty::Self *opAssign(ActorProperty::Self *self, const ActorProperty::Self *a2);
-    static ActorProperty::Self *Construct(ActorProperty::Self *self, const ActorProperty::Self *a2);
-    static uint8_t *Set(int a1, char a2, char a3, int a4, int a5);
-    static void DeleteDefaultVariable(ActorProperty::Self *self);
-    static void Destroy(void **self);
-    static char *AddVariable(const void **self, ActorVariable::Self *a2);
-    static int Serialize(int a1, int a2);
-    static ActorVariable::Self *UnSerialize(const void **a1, int a2, ActorFile::Self *a3);
-    static int SetActorName(int a1, int a2);
+    ActorProperty();                                                                      // 0x13cc5d0
+    ActorProperty(bool showPin, bool canShowPin, const void *comment, PropertyHint hint); // 0x13cc6f0
+    ActorProperty(const ActorProperty &other);                                            // 0x13cca80
+    ~ActorProperty();                                                                     // 0x13ccc80
+    ActorProperty &operator=(const ActorProperty &other);                                 // 0x13cc850
 
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, const void **>::value && g4_can_pass<A2, ActorVariable::Self *>::value), int>::type = 0>
-    static inline char *AddVariable(A1 a1, A2 a2) { return AddVariable(g4_arg_cast<const void **>(a1), g4_arg_cast<ActorVariable::Self *>(a2)); }
-    template <typename A1, typename std::enable_if<!(g4_can_pass<A1, void **>::value), int>::type = 0>
-    static inline void Destroy(A1 a1) { Destroy(g4_arg_cast<void **>(a1)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, const void **>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, ActorFile::Self *>::value), int>::type = 0>
-    static inline ActorVariable::Self *UnSerialize(A1 a1, A2 a2, A3 a3) {
-        return UnSerialize(g4_arg_cast<const void **>(a1), g4_arg_cast<int>(a2), g4_arg_cast<ActorFile::Self *>(a3));
-    }
+    uint8_t *Set(bool showPin, bool canShowPin, const void *comment, PropertyHint hint);  // 0x13ccb20
+    void DeleteDefaultVariable();                                                         // 0x13ccc10
+    char *AddVariable(ActorVariable *var);                                                // 0x13ccd50
+    int Serialize(int stream);                                                            // 0x13cce60
+    ActorVariable *UnSerialize(int stream, ActorFile *file);                              // 0x13ccef0
+    int SetActorName(const void *actorName);                                              // 0x13ccfc0
 };
 
 // ============================================================================
@@ -345,7 +351,7 @@ public:
         G4RbTreeRaw     m_breakpoints;   // +0x6c..+0x83
         G4RbTreeRaw     m_inputPinNames; // +0x84..+0x9b
 
-        static DebugInfos::Self *opAssign(DebugInfos::Self *self, const DebugInfos::Self *a2);
+        DebugInfos &operator=(const DebugInfos &other); // 0x13b9be0
     };
 
     ActorBase();                                         // 0x13b5380
@@ -368,85 +374,126 @@ public:
     bool        m_isLoaded;   // +0x2c
     DebugInfos *m_debugInfos; // +0x30
 
-    static int Cancel(ActorBase::Self *self, ActorContext::Self *a2);
-    static int Update(ActorBase::Self *self, int a2, ActorContext::Self *a3);
-    static int SetNewFileId(ActorBase::Self *self);
-    static ActorBase::Self *Construct(ActorBase::Self *self);
-    static ActorProperty::Self **Release(ActorBase::Self *self);
-    static int SetPinInLogType(ActorBase::Self *self, int a2);
-    static int SetPinOutLogType(ActorBase::Self *self, int a2);
-    static int GetName(ActorBase::Self *self);
-    static int GetTemplateName(ActorBase::Self *self);
-    static int SetTemplateName(void *a1, const void *a2);
-    static int SetDisplayName(void *a1, const void *a2);
-    static void SetCategoryName(void *a1, const void *a2);
-    static ActorBase::Self *Construct(ActorBase::Self *self, unsigned int a2);
-    static uint32_t *GetActorInputEventList(ActorBase::Self *self, int a2);
-    static int GetPinIndex(int a1, void **a2, char a3);
-    static int FindPinInfo(ActorBase::Self *self, int a2, bool a3);
-    static int GetPropertyIndex(int a1, void **a2);
-    static int GetNumProperties(ActorBase::Self *self);
-    static int GetProperty(ActorBase::Self *self, int a2);
-    static ActorProperty::Self *AddVariable(ActorBase::Self *self, int a2, ActorVariable::Self *a3);
-    static int GetVariable(ActorBase::Self *self, int a2);
-    static void ParseAttributes(void *a1, int a2);
-    static ActorBase::Self *GetVariables(ActorBase::Self *self, ActorBase::Self *a2, int a3);
-    static void GetVariables(ActorBase::Self *a1, int a2, int a3);
-    static ActorBase::Self *GetPropertyName(ActorBase::Self *self, int a2, int a3);
-    static ActorBase::Self *GenerateXMLTemplate(ActorBase::Self *self, uint32_t *a2);
-    static int SerializeConnections(uint32_t *a1, int a2);
-    static void ClearBreakpoints(ActorBase::Self *self);
-    static int HasBreakpoint(ActorBase::Self *self);
-    static int HasBreakpoint(ActorBase::Self *self, int a2);
-    static void InitProperties(ActorBase::Self *self);
-    static void UpdateDisplay();
-    static int SetGraphName(int a1, int a2);
-    static int *GetGraphName(ActorBase::Self *self);
-    static int GetDebugName(ActorBase::Self *self);
-    static int VerifyPin(ActorBase::Self *self, const PinInfo::Self *a2);
-    static int VerifyPins(ActorBase::Self *a1, int a2);
-    static int *Verify(ActorBase::Self *self);
-    static ActorBase::Self *DBG_IncrementPinConnectionCount(ActorBase::Self *self, int a2, bool a3);
-    static ActorBase::Self *GetRawValue(ActorBase::Self *self, ActorBase::Self *a2, ActorContext::Self *a3, ActorContext::Self *a4);
-    static unsigned int DBG_Print(ActorBase::Self *a1, uint32_t *a2);
-    static int *OnEvent(ActorBase::Self *self, int a2);
-    static ActorBase::Self **FireEvent(ActorBase::Self *self, ActorBase::Self **a2, ActorContext::Self *a3);
-    static ActorBase::Self **FireEvent_ea13b95b0(ActorBase::Self *self, ActorBase::Self **a2, ActorContext::Self *a3);
-    static uint32_t *FlushStringTables(ActorBase::Self *self);
-    static void Destroy(void *self);
-    static void Destroy_ea13b9a80(ActorBase::Self *self);
-    static ActorBase::Self *AddOutputPinConnection(ActorBase::Self *self, int a2, ActorBase::Self *a3, int a4);
-    static ActorBase::Self *opAssign(ActorBase::Self *self, const ActorBase::Self *a2);
-    static unsigned int SetArraySize(void *self, int a2, int a3);
-    static unsigned int UnSerializeConnections(void **a1, int a2, ActorFile::Self *a3);
-    static int HasBreakpoint_ea13ba1f0(ActorBase::Self *a1, int a2);
-    static int SwapBreakpoint(int a1, int a2);
-    static int AddPin(void *a1, int a2, const void *a3, char a4, int a5);
-    static void AddProperty(void *a1, int a2, const void *a3, void *a4, char a5, char a6, const void *a7, int a8);
-    static long double GetFromVar_double_id_76447b(ActorBase::Self *self, ActorVariable::Self *a2, const ActorContext::Self *a3);
+    ActorBase &operator=(const ActorBase &other);                                // 0x13b9d70
+    int SetNewFileId();                                                          // 0x13b50a0
+    ActorProperty **Release();                                                   // 0x13b54f0
+    int SetPinInLogType(int logType);                                            // 0x13b5550
+    int SetPinOutLogType(int logType);                                           // 0x13b5570
+    int GetName();                                                               // 0x13b5590
+    int GetTemplateName();                                                       // 0x13b5640
+    int SetTemplateName(const void *name);                                       // 0x13b56f0
+    int SetDisplayName(const void *name);                                        // 0x13b5760
+    void SetCategoryName(const void *name);                                      // 0x13b57d0
+    uint32_t *GetActorInputEventList(int pinIndex);                              // 0x13b5a70
+    int GetPinIndex(void **pinName, bool isInput);                               // 0x13b5ad0
+    PinInfo *FindPinInfo(int pinIndex, bool isInput);                            // 0x13b5b50
+    int GetPropertyIndex(void **propName);                                       // 0x13b5c40
+    int GetNumProperties();                                                      // 0x13b5ca0
+    ActorProperty *GetProperty(int propIndex);                                   // 0x13b5cb0
+    ActorProperty *AddVariable(int propIndex, ActorVariable *var);               // 0x13b5ce0
+    ActorVariable *GetVariable(int propIndex);                                   // 0x13b5d20
+    void ParseAttributes(int xmlNode);                                           // 0x13b5d60
+    G4VectorRaw GetVariables(int propIndex);                                     // 0x13b6170 (sret)
+    void GetVariables(int propIndex, void *outVars);                             // 0x13b6330
+    G4StdStringSret GetPropertyName(int propIndex);                              // 0x13b6390 (sret)
+    G4StdStringSret GenerateXMLTemplate();                                       // 0x13b6420 (sret)
+    int SerializeConnections(int stream);                                        // 0x13b7f90
+    void ClearBreakpoints();                                                     // 0x13b8210
+    int HasBreakpoint();                                                         // 0x13b8250
+    int HasBreakpoint(int pinId);                                                // 0x13b82c0
+    int HasBreakpoint(const void *pinName);                                      // 0x13ba1f0
+    int SwapBreakpoint(int pinId);                                               // 0x13ba240
+    void InitProperties();                                                       // 0x13b8340
+    static void UpdateDisplay();                                                 // 0x13b8480
+    int SetGraphName(const void *graphName);                                     // 0x13b8490
+    int *GetGraphName();                                                         // 0x13b8590
+    int GetDebugName();                                                          // 0x13b85b0
+    int VerifyPin(const PinInfo *pin);                                           // 0x13b85f0
+    int VerifyPins(int pinMap);                                                  // 0x13b8700
+    ActorBase *DBG_IncrementPinConnectionCount(int pinId, bool isInput);         // 0x13b8900
+    Any GetRawValue(int propIndex, ActorContext *ctx);                           // 0x13b89c0 (sret)
+    unsigned int DBG_Print(uint32_t *stream);                                    // 0x13b8ae0
+    int *OnEvent(int pinIndex);                                                  // 0x13b9360
+    ActorBase **_FireEvent(int pinIndex, ActorContext *ctx);                     // 0x13b9540
+    ActorBase **FireEvent(int pinIndex, ActorContext *ctx);                      // 0x13b95b0
+    uint32_t *FlushStringTables();                                               // 0x13b9720
+    ActorBase *AddOutputPinConnection(int outPin, ActorBase *dstActor, int dstPin); // 0x13b9ad0
+    unsigned int SetArraySize(int propIndex, int size);                          // 0x13b9e80
+    unsigned int UnSerializeConnections(int stream, ActorFile *file);            // 0x13b9f90
+    int AddPin(int pinId, const void *name, bool isInput, int minConns);         // 0x13ba350
+    void AddProperty(int propId, const void *name, ActorVariable *defaultVar, bool showPin, bool canShowPin, const void *comment, int hint); // 0x13ba510
+    double _GetFromVar_double(ActorVariable *var, const ActorContext *ctx);      // 0x13a3cb0
 
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, void *>::value && g4_can_pass<A2, const void *>::value), int>::type = 0>
-    static inline int SetTemplateName(A1 a1, A2 a2) { return SetTemplateName(g4_arg_cast<void *>(a1), g4_arg_cast<const void *>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, void *>::value && g4_can_pass<A2, int>::value), int>::type = 0>
-    static inline void ParseAttributes(A1 a1, A2 a2) { ParseAttributes(g4_arg_cast<void *>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename A3,
-              typename std::enable_if<!(std::is_same<A1, ActorBase::Self *>::value && std::is_same<A2, ActorBase::Self **>::value && std::is_same<A3, ActorContext::Self *>::value), int>::type = 0>
-    static inline ActorBase::Self **FireEvent(A1 a1, A2 a2, A3 a3) {
-        return FireEvent(g4_arg_cast<ActorBase::Self *>(a1), g4_arg_cast<ActorBase::Self **>(a2), g4_arg_cast<ActorContext::Self *>(a3));
+    // Stage 1 temporary caller bridges (remove in Wave 4B)
+    template <typename A1>
+    static inline ActorBase::Self *Construct(A1 self) {
+        extern void g4_bridge_ActorBase_C2(void *) __asm__("_ZN7grapher9ActorBaseC2Ev");
+        void *p = g4_arg_cast<void *>(self);
+        g4_bridge_ActorBase_C2(p);
+        return reinterpret_cast<ActorBase::Self *>(p);
     }
-    template <typename A1, typename A3,
-              typename std::enable_if<!(std::is_same<A1, ActorBase::Self *>::value && std::is_same<A3, int>::value), int>::type = 0>
-    static inline void GetVariables(A1 a1, int a2, A3 a3) { GetVariables(g4_arg_cast<ActorBase::Self *>(a1), a2, g4_arg_cast<int>(a3)); }
-    template <typename A1, typename std::enable_if<!std::is_convertible<A1, ActorBase::Self *>::value, int>::type = 0>
-    static inline ActorBase::Self *Construct(A1 a1, unsigned int a2) { return Construct(g4_arg_cast<ActorBase::Self *>(a1), a2); }
-    template <typename A1, typename std::enable_if<!std::is_convertible<A1, ActorBase::Self *>::value, int>::type = 0>
-    static inline ActorBase::Self *Construct(A1 a1) { return Construct(g4_arg_cast<ActorBase::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, ActorBase::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, bool>::value), int>::type = 0>
-    static inline ActorBase::Self *DBG_IncrementPinConnectionCount(A1 a1, A2 a2, A3 a3) {
-        return DBG_IncrementPinConnectionCount(g4_arg_cast<ActorBase::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<bool>(a3));
+    template <typename A1>
+    static inline ActorBase::Self *Construct(A1 self, unsigned int uniqueId) {
+        extern void g4_bridge_ActorBase_C2j(void *, uint32_t) __asm__("_ZN7grapher9ActorBaseC2Ej");
+        void *p = g4_arg_cast<void *>(self);
+        g4_bridge_ActorBase_C2j(p, uniqueId);
+        return reinterpret_cast<ActorBase::Self *>(p);
     }
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, ActorBase::Self *>::value && g4_can_pass<A2, int>::value), int>::type = 0>
-    static inline int GetVariable(A1 a1, A2 a2) { return GetVariable(g4_arg_cast<ActorBase::Self *>(a1), g4_arg_cast<int>(a2)); }
+    static inline void Destroy(void *self) {
+        reinterpret_cast<ActorBase *>(self)->~ActorBase();
+    }
+    template <typename A1, typename A2>
+    static inline int SetTemplateName(A1 self, A2 name) {
+        return g4_arg_cast<ActorBase *>(self)->SetTemplateName(g4_arg_cast<const void *>(name));
+    }
+    template <typename A1, typename A2>
+    static inline int SetDisplayName(A1 self, A2 name) {
+        return g4_arg_cast<ActorBase *>(self)->SetDisplayName(g4_arg_cast<const void *>(name));
+    }
+    template <typename A1, typename A2>
+    static inline void SetCategoryName(A1 self, A2 name) {
+        g4_arg_cast<ActorBase *>(self)->SetCategoryName(g4_arg_cast<const void *>(name));
+    }
+    template <typename A1, typename A2>
+    static inline void ParseAttributes(A1 self, A2 xmlNode) {
+        g4_arg_cast<ActorBase *>(self)->ParseAttributes(g4_arg_cast<int>(xmlNode));
+    }
+    template <typename A1, typename A2, typename A3>
+    static inline unsigned int SetArraySize(A1 self, A2 propIndex, A3 size) {
+        return g4_arg_cast<ActorBase *>(self)->SetArraySize(g4_arg_cast<int>(propIndex), g4_arg_cast<int>(size));
+    }
+    template <typename A1, typename A2, typename A3, typename A4, typename A5>
+    static inline int AddPin(A1 self, A2 pinId, A3 name, A4 isInput, A5 minConns) {
+        return g4_arg_cast<ActorBase *>(self)->AddPin(
+            g4_arg_cast<int>(pinId), g4_arg_cast<const void *>(name),
+            g4_arg_cast<bool>(isInput), g4_arg_cast<int>(minConns));
+    }
+    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8>
+    static inline void AddProperty(A1 self, A2 propId, A3 name, A4 defaultVar, A5 showPin, A6 canShowPin, A7 comment, A8 hint) {
+        g4_arg_cast<ActorBase *>(self)->AddProperty(
+            g4_arg_cast<int>(propId), g4_arg_cast<const void *>(name),
+            g4_arg_cast<ActorVariable *>(defaultVar), g4_arg_cast<bool>(showPin),
+            g4_arg_cast<bool>(canShowPin), g4_arg_cast<const void *>(comment), g4_arg_cast<int>(hint));
+    }
+    template <typename A1, typename A2>
+    static inline int Cancel(A1 self, A2 ctx) {
+        return g4_arg_cast<ActorBase *>(self)->ActorBase::Cancel(g4_arg_cast<ActorContext *>(ctx));
+    }
+    template <typename A1, typename A2>
+    static inline int GetVariable(A1 self, A2 propIndex) {
+        return static_cast<int>(reinterpret_cast<uintptr_t>(
+            g4_arg_cast<ActorBase *>(self)->GetVariable(g4_arg_cast<int>(propIndex))));
+    }
+    template <typename A1, typename A2, typename A3>
+    static inline void GetVariables(A1 self, A2 propIndex, A3 outVars) {
+        g4_arg_cast<ActorBase *>(self)->GetVariables(g4_arg_cast<int>(propIndex), g4_arg_cast<void *>(outVars));
+    }
+    template <typename A1, typename A2, typename A3>
+    static inline ActorBase::Self **FireEvent(A1 self, A2 pinIndex, A3 ctx) {
+        // Legacy static ActorBase::FireEvent(self, pin, ctx) bound VA 0x13b9540 (_FireEvent).
+        return reinterpret_cast<ActorBase::Self **>(
+            g4_arg_cast<ActorBase *>(self)->_FireEvent(g4_arg_cast<int>(pinIndex), g4_arg_cast<ActorContext *>(ctx)));
+    }
 };
 
 // ============================================================================
@@ -459,16 +506,10 @@ public:
     ActorInputEvent(ActorBase *actor, int32_t pinIndex); // 0x13b8960
     virtual ~ActorInputEvent();                          // [0] D1 0xa03720, [1] D0 0xa03e20
 
-    void Event(ActorContext *ctx);                       // 0x13b94e0
+    int Event(ActorContext *ctx);                        // 0x13b94e0
 
     ActorBase *m_actor;    // +0x04
     int32_t    m_pinIndex; // +0x08
-
-    static ActorInputEvent::Self *Construct(ActorInputEvent::Self *self, ActorBase::Self *a2, int a3);
-    static int Event(ActorInputEvent::Self *self, ActorContext::Self *a2);
-
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, ActorInputEvent::Self *>::value && g4_can_pass<A2, ActorContext::Self *>::value), int>::type = 0>
-    static inline int Event(A1 a1, A2 a2) { return Event(g4_arg_cast<ActorInputEvent::Self *>(a1), g4_arg_cast<ActorContext::Self *>(a2)); }
 };
 
 // ============================================================================
@@ -482,11 +523,7 @@ public:
     virtual ~FileMonitor();                         // [0] D1 0xaf4780, [1] D0 0xaf6960
     virtual void MonitorFile(const char *path) = 0; // [2] pure (0x1952680)
 
-    static void FileChanged(const char *path);      // 0x13d3490
-    static int FileChanged();
-
-    template <typename A1, typename A2>
-    static inline int FileChanged(A1, A2) { return FileChanged(); }
+    static int FileChanged(const char *path = nullptr); // 0x13d3490
 };
 
 // ============================================================================
@@ -507,18 +544,10 @@ public:
 
     G4RbTreeRaw m_constants;     // +0x04..+0x1b
 
-    static DebugConstants::Self *Construct(DebugConstants::Self *self);
-    static bool HasConstant(int a1, const char **a2, const char **a3);
-    static void Export(int a1, const char **a2);
-    static void Destroy(void **self);
-    static void Destroy_ea13d0e40(void **self);
-    static void AddConstant(int a1, const char **a2, const char **a3, int a4);
-    static int GetConstant(int a1, const char **a2, const char **a3);
-
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, const char **>::value && g4_can_pass<A3, const char **>::value), int>::type = 0>
-    static inline int GetConstant(A1 a1, A2 a2, A3 a3) { return GetConstant(g4_arg_cast<int>(a1), g4_arg_cast<const char **>(a2), g4_arg_cast<const char **>(a3)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, const char **>::value && g4_can_pass<A3, const char **>::value), int>::type = 0>
-    static inline bool HasConstant(A1 a1, A2 a2, A3 a3) { return HasConstant(g4_arg_cast<int>(a1), g4_arg_cast<const char **>(a2), g4_arg_cast<const char **>(a3)); }
+    bool HasConstant(const char **section, const char **name);           // 0x13d0a00
+    void Export(const char **filePath);                                  // 0x13d0b80
+    void AddConstant(const char **section, const char **name, int val);  // 0x13d1410
+    int GetConstant(const char **section, const char **name);            // 0x13d1660
 };
 
 // ============================================================================
@@ -530,18 +559,12 @@ public:
 
     GraphDebugController();           // 0x13d3350
     virtual ~GraphDebugController();  // [0] D1 0x13d32f0, [1] D0 0x13d3310
-    virtual void OnBreak();           // [2] 0x13d3430 (defined in grapher_GraphDebugController.cpp)
+    virtual void OnBreak();           // [2] 0x13d3430
 
     bool m_isBreak;                   // +0x04 (dsize == 5, 3 B tail pad)
 
-    static void Destroy(GraphDebugController::Self *self);
-    static void Destroy_ea13d3310(GraphDebugController::Self *self);
-    static GraphDebugController::Self *Construct(GraphDebugController::Self *self);
-    static void Break();
-    static GraphDebugController::Self *Continue(GraphDebugController::Self *self);
-
-    template <typename A1> static inline void Break(A1) { Break(); }
-    template <typename A1, typename A2, typename A3, typename A4> static inline void Break(A1, A2, A3, A4) { Break(); }
+    void Break(ActorBase *actor = nullptr, int pinId = 0, ActorContext *ctx = nullptr); // 0x13d3370
+    GraphDebugController *Continue();                                                   // 0x13d3380
 };
 
 // ============================================================================
@@ -561,6 +584,7 @@ public:
     virtual ~ActorManager();      // [0] D1 0x13cb990, [1] D0 0x13cbe00
 
     static void VerifyLayout();
+    static ActorManager *GetInstance(); // 0x13cc540
 
     G4RbTreeRaw           m_actorFactories;     // +0x04..+0x1b
     G4VectorRaw           m_files;              // +0x1c..+0x27 (std::vector<ActorFile *>)
@@ -577,87 +601,89 @@ public:
     FileMonitor          *m_fileMonitor;        // +0x88
     G4CowStringSlot       m_templatePath;       // +0x8c
 
-    static ActorManager::Self *Construct(ActorManager::Self *self);
-    static int *FlushStringTables(ActorManager::Self *self);
-    static void AddIntoUpdateList(ActorManager::Self *self, ActorBase::Self *a2, ActorContext::Self *a3);
-    static void RemoveFromUpdateList(ActorManager::Self *self, ActorBase::Self *a2, ActorContext::Self *a3);
-    static void RemoveFromUpdateList(ActorManager::Self *self, ActorContext::Self *a2);
-    static int GetActorFile(int a1, int a2);
-    static int GetActorFileFromUniqueId(ActorManager::Self *self, int a2);
-    static int AddActorVariable(ActorManager::Self *self, ActorVariable::Self *a2);
-    static uint32_t *GetVariable(ActorManager::Self *self, unsigned int a2);
-    static void DeleteActorVariable(ActorManager::Self *self, unsigned int a2);
-    static char *RegisterActorForManualEvent(uint32_t *a1, char **a2, char *a3, int a4);
-    static void DeregisterActorForManualEvent(uint32_t *a1, char **a2);
-    static bool IsActorRegisteredForManualEvent(int a1, char **a2, int a3, int a4);
-    static ActorFile::Self *GetActorFileFromEventNameHash(ActorManager::Self *self, unsigned int a2);
-    static ActorFile::Self *FireManualEvent(ActorManager::Self *self, const char *a2, ActorContext::Self *obj);
-    static void Cancel(ActorManager::Self *self, ActorBase::Self *a2, ActorContext::Self *a3, bool a4, int a5);
-    static void ManualCancel(ActorManager::Self *self, char *a2, ActorContext::Self *obj, bool a4, int a5);
-    static ActorBase::Self **QueueEvent(ActorManager::Self *self, ActorBase::Self *a2, ActorBase::Self **a3, ActorContext::Self *a4);
-    static unsigned int Update(ActorManager::Self *self, int a2);
-    static void GenerateXMLTemplate(ActorManager::Self *self);
-    static int GenerateBinaryFiles(int a1, const char **a2);
-    static ActorFile::Self *AddFile(ActorFile::Self ***self, char *a2);
-    static int LoadFile(ActorFile::Self ***self, char *a2, bool a3);
-    static void UnloadAll(ActorManager::Self *self);
-    static void UnloadActor(ActorManager::Self *self, ActorBase::Self *a2);
-    static int ValidateWithTemplate(int a1, int *a2);
-    static int Init(ActorManager::Self *self);
-    static int NewActor(int a1, void **a2, int a3, int a4);
-    static ActorFile::Self *Unload(ActorManager::Self *self, char *a2, ActorContext::Self *a3);
-    static int LoadActorsFromFilesList(ActorFile::Self ***self, char ***a2, bool a3, char *s);
-    static int LoadActorFiles(ActorManager::Self *self, std::vector<GLFUtils::FileListEntry> *a2, bool a3, char a4, char a5);
-    static int FindActor(ActorManager::Self *self, unsigned int a2);
-    static int GetActor(ActorManager::Self *self, unsigned int a2);
-    static uint32_t *FindVariable(ActorManager::Self *self, unsigned int a2);
-    static ActorBase::Self *GetActor(int a1, const void **a2, const void **a3);
-    static int *ClearBreakpoints(ActorManager::Self *self);
-    static int *UpdateVariableDisplay(ActorManager::Self *self);
-    static ActorFile::Self *Serialize(ActorManager::Self *self, char *a2, char *a3);
-    static unsigned int DBG_Print(uint32_t *a1, uint32_t *a2);
-    static ActorManager::Self *CancelAll(ActorManager::Self *self);
-    static int FlushDataTables(ActorManager::Self *self);
-    static int ClearAll(ActorManager::Self *self);
-    static void Terminate(ActorManager::Self *self);
-    static int Reload(ActorFile::Self ***self);
-    static void Destroy(ActorManager::Self *self);
-    static void Destroy(void *self);
-    static void DestroyDeleting(ActorManager::Self *self);
-    static uintptr_t GetInstance();
+    int *FlushStringTables();                                                                  // 0x13c60d0
+    void AddIntoUpdateList(ActorBase *actor, ActorContext *ctx);                               // 0x13c6200
+    void RemoveFromUpdateList(ActorBase *actor, ActorContext *ctx);                            // 0x13c6380
+    void RemoveFromUpdateList(ActorContext *ctx);                                              // 0x13c6560
+    ActorFile *GetActorFile(const void *fileName);                                             // 0x13c6720
+    ActorFile *GetActorFileFromUniqueId(int uniqueId);                                         // 0x13c68a0
+    int AddActorVariable(ActorVariable *var);                                                  // 0x13c68e0
+    ActorVariable *GetVariable(uint32_t uniqueId);                                             // 0x13c6a90
+    void DeleteActorVariable(uint32_t uniqueId);                                               // 0x13c6ae0
+    char *RegisterActorForManualEvent(char **eventName, ActorBase *actor, int pinIndex);       // 0x13c6b30
+    void DeregisterActorForManualEvent(char **eventName);                                      // 0x13c71b0
+    bool IsActorRegisteredForManualEvent(char **eventName, ActorBase *actor, int pinIndex);    // 0x13c7490
+    ActorFile *GetActorFileFromEventNameHash(uint32_t hash);                                   // 0x13c7770
+    ActorFile *FireManualEvent(const char *eventName, ActorContext *ctx);                      // 0x13c77c0
+    void Cancel(ActorBase *actor, ActorContext *ctx, bool recursive, int depth);               // 0x13c7b90
+    void ManualCancel(const char *eventName, ActorContext *ctx, bool recursive, int depth);    // 0x13c8610
+    ActorBase **QueueEvent(ActorBase *actor, int pinIndex, ActorContext *ctx);                 // 0x13c8720
+    unsigned int Update(int dt);                                                               // 0x13c8ac0
+    void GenerateXMLTemplate();                                                                // 0x13c90e0
+    int GenerateBinaryFiles(const char **outDir);                                              // 0x13c93f0
+    ActorFile *AddFile(const char *filePath);                                                  // 0x13c94f0
+    int LoadFile(const char *filePath, bool binaryMode);                                       // 0x13c9950
+    void UnloadAll();                                                                          // 0x13c99a0
+    void UnloadActor(ActorBase *actor);                                                        // 0x13c9a40
+    int ValidateWithTemplate(int *templatePath);                                               // 0x13c9b70
+    int Init();                                                                                // 0x13ca650
+    ActorBase *NewActor(void **typeName, uint32_t uniqueId, int xmlNode);                      // 0x13ca6e0
+    ActorFile *Unload(const char *filePath, ActorContext *ctx);                                // 0x13ca840
+    int LoadActorsFromFilesList(char ***filesList, bool binaryMode, const char *rootDir);      // 0x13ca900
+    int LoadActorFiles(std::vector<GLFUtils::FileListEntry> *files, bool binaryMode, bool recursive, bool autoReload); // 0x13cac00
+    ActorBase *FindActor(uint32_t uniqueId);                                                   // 0x13cb4c0
+    ActorBase *GetActor(uint32_t uniqueId);                                                    // 0x13cb520
+    ActorVariable *FindVariable(uint32_t uniqueId);                                            // 0x13cb560
+    ActorBase *GetActor(const void **fileName, const void **actorName);                        // 0x13cb5c0
+    int *ClearBreakpoints();                                                                   // 0x13cb660
+    int *UpdateVariableDisplay();                                                              // 0x13cb6b0
+    ActorFile *Serialize(const char *filePath, const char *outPath);                           // 0x13cb700
+    unsigned int DBG_Print(uint32_t *stream);                                                  // 0x13cb760
+    ActorManager *CancelAll();                                                                 // 0x13cb7c0
+    int FlushDataTables();                                                                     // 0x13cb800
+    int ClearAll();                                                                            // 0x13cb850
+    void Terminate();                                                                          // 0x13cb910
+    int Reload();                                                                              // 0x13cb940
 
-    template <typename A1, typename std::enable_if<!(g4_can_pass<A1, ActorManager::Self *>::value), int>::type = 0>
-    static inline ActorManager::Self *Construct(A1 a1) { return Construct(g4_arg_cast<ActorManager::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!(g4_can_pass<A1, void *>::value), int>::type = 0>
-    static inline void Destroy(A1 a1) { Destroy(g4_arg_cast<void *>(a1)); }
-    template <typename A1, typename std::enable_if<!(g4_can_pass<A1, ActorManager::Self *>::value), int>::type = 0>
-    static inline int *FlushStringTables(A1 a1) { return FlushStringTables(g4_arg_cast<ActorManager::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, ActorManager::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, ActorContext::Self *>::value), int>::type = 0>
-    static inline ActorFile::Self *FireManualEvent(A1 a1, A2 a2, A3 a3) { return FireManualEvent(g4_arg_cast<ActorManager::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<ActorContext::Self *>(a3)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!(g4_can_pass<A1, ActorManager::Self *>::value && g4_can_pass<A2, ActorBase::Self *>::value && g4_can_pass<A3, ActorContext::Self *>::value && g4_can_pass<A4, bool>::value && g4_can_pass<A5, int>::value), int>::type = 0>
-    static inline void Cancel(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { Cancel(g4_arg_cast<ActorManager::Self *>(a1), g4_arg_cast<ActorBase::Self *>(a2), g4_arg_cast<ActorContext::Self *>(a3), g4_arg_cast<bool>(a4), g4_arg_cast<int>(a5)); }
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, char **>::value), int>::type = 0>
-    static inline void DeregisterActorForManualEvent(A1 a1, A2 a2) { DeregisterActorForManualEvent(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<char **>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0>
-    static inline int GetActorFile(A1 a1, A2 a2) { return GetActorFile(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, char **>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value), int>::type = 0>
-    static inline bool IsActorRegisteredForManualEvent(A1 a1, A2 a2, A3 a3, A4 a4) { return IsActorRegisteredForManualEvent(g4_arg_cast<int>(a1), g4_arg_cast<char **>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, char **>::value && g4_can_pass<A3, char *>::value && g4_can_pass<A4, int>::value), int>::type = 0>
-    static inline char *RegisterActorForManualEvent(A1 a1, A2 a2, A3 a3, A4 a4) { return RegisterActorForManualEvent(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<char **>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<int>(a4)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, ActorManager::Self *>::value && g4_can_pass<A2, ActorBase::Self *>::value && g4_can_pass<A3, ActorContext::Self *>::value), int>::type = 0>
-    static inline void RemoveFromUpdateList(A1 a1, A2 a2, A3 a3) { RemoveFromUpdateList(g4_arg_cast<ActorManager::Self *>(a1), g4_arg_cast<ActorBase::Self *>(a2), g4_arg_cast<ActorContext::Self *>(a3)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!(g4_can_pass<A1, ActorManager::Self *>::value && g4_can_pass<A2, std::vector<GLFUtils::FileListEntry> *>::value && g4_can_pass<A3, bool>::value && g4_can_pass<A4, char>::value && g4_can_pass<A5, char>::value), int>::type = 0>
-    static inline int LoadActorFiles(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return LoadActorFiles(g4_arg_cast<ActorManager::Self *>(a1), g4_arg_cast<std::vector<GLFUtils::FileListEntry> *>(a2), g4_arg_cast<bool>(a3), g4_arg_cast<char>(a4), g4_arg_cast<char>(a5)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(g4_can_pass<A1, ActorFile::Self ***>::value && g4_can_pass<A2, char ***>::value && g4_can_pass<A3, bool>::value && g4_can_pass<A4, char *>::value), int>::type = 0>
-    static inline int LoadActorsFromFilesList(A1 a1, A2 a2, A3 a3, A4 a4) { return LoadActorsFromFilesList(g4_arg_cast<ActorFile::Self ***>(a1), g4_arg_cast<char ***>(a2), g4_arg_cast<bool>(a3), g4_arg_cast<char *>(a4)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, ActorFile::Self ***>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, bool>::value), int>::type = 0>
-    static inline int LoadFile(A1 a1, A2 a2, A3 a3) { return LoadFile(g4_arg_cast<ActorFile::Self ***>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<bool>(a3)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(g4_can_pass<A1, ActorManager::Self *>::value && g4_can_pass<A2, ActorBase::Self *>::value && g4_can_pass<A3, ActorBase::Self **>::value && g4_can_pass<A4, ActorContext::Self *>::value), int>::type = 0>
-    static inline ActorBase::Self **QueueEvent(A1 a1, A2 a2, A3 a3, A4 a4) { return QueueEvent(g4_arg_cast<ActorManager::Self *>(a1), g4_arg_cast<ActorBase::Self *>(a2), g4_arg_cast<ActorBase::Self **>(a3), g4_arg_cast<ActorContext::Self *>(a4)); }
-    template <typename A1, typename std::enable_if<!(g4_can_pass<A1, ActorFile::Self ***>::value), int>::type = 0>
-    static inline int Reload(A1 a1) { return Reload(g4_arg_cast<ActorFile::Self ***>(a1)); }
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, ActorManager::Self *>::value && g4_can_pass<A2, ActorBase::Self *>::value), int>::type = 0>
-    static inline int UnloadActor(A1 a1, A2 a2) { UnloadActor(g4_arg_cast<ActorManager::Self *>(a1), g4_arg_cast<ActorBase::Self *>(a2)); return 0; }
+    // Stage 1 temporary caller bridges (remove in Wave 4B)
+    static inline ActorManager::Self *Construct(void *self) {
+        return reinterpret_cast<ActorManager::Self *>(new (self) ActorManager());
+    }
+    static inline void Destroy(void *self) {
+        reinterpret_cast<ActorManager *>(self)->~ActorManager();
+    }
+    template <typename A1, typename A2, typename A3>
+    static inline void AddIntoUpdateList(A1 self, A2 actor, A3 ctx) {
+        g4_arg_cast<ActorManager *>(self)->AddIntoUpdateList(g4_arg_cast<ActorBase *>(actor), g4_arg_cast<ActorContext *>(ctx));
+    }
+    template <typename A1, typename A2, typename A3>
+    static inline void RemoveFromUpdateList(A1 self, A2 actor, A3 ctx) {
+        g4_arg_cast<ActorManager *>(self)->RemoveFromUpdateList(g4_arg_cast<ActorBase *>(actor), g4_arg_cast<ActorContext *>(ctx));
+    }
+    template <typename A1, typename A2, typename A3>
+    static inline ActorFile::Self *FireManualEvent(A1 self, A2 eventName, A3 ctx) {
+        return reinterpret_cast<ActorFile::Self *>(
+            g4_arg_cast<ActorManager *>(self)->FireManualEvent(g4_arg_cast<const char *>(eventName), g4_arg_cast<ActorContext *>(ctx)));
+    }
+    template <typename A1, typename A2>
+    static inline void DeregisterActorForManualEvent(A1 self, A2 eventName) {
+        g4_arg_cast<ActorManager *>(self)->DeregisterActorForManualEvent(g4_arg_cast<char **>(eventName));
+    }
+    template <typename A1, typename A2, typename A3, typename A4>
+    static inline bool IsActorRegisteredForManualEvent(A1 self, A2 eventName, A3 actor, A4 pinIndex) {
+        return g4_arg_cast<ActorManager *>(self)->IsActorRegisteredForManualEvent(
+            g4_arg_cast<char **>(eventName), g4_arg_cast<ActorBase *>(actor), g4_arg_cast<int>(pinIndex));
+    }
+    template <typename A1, typename A2, typename A3>
+    static inline int LoadFile(A1 self, A2 filePath, A3 binaryMode) {
+        return g4_arg_cast<ActorManager *>(self)->LoadFile(g4_arg_cast<const char *>(filePath), g4_arg_cast<bool>(binaryMode));
+    }
+    template <typename A1, typename A2, typename A3, typename A4, typename A5>
+    static inline int LoadActorFiles(A1 self, A2 files, A3 binaryMode, A4 recursive, A5 autoReload) {
+        return g4_arg_cast<ActorManager *>(self)->LoadActorFiles(
+            g4_arg_cast<std::vector<GLFUtils::FileListEntry> *>(files),
+            g4_arg_cast<bool>(binaryMode), g4_arg_cast<bool>(recursive), g4_arg_cast<bool>(autoReload));
+    }
 };
 
 } // namespace grapher

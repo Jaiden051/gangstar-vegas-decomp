@@ -48,24 +48,9 @@ Any &Any::operator=(const Any &other)
 }
 
 // ============================================================================
-// ActorBase (_ZTVN7grapher9ActorBaseE: 11 slots, 52 B)
+// Trivial base virtual overrides (real non-trivial methods live in
+// `G4_UP8Shop/lib/grapher/decompiled/grapher_*.cpp`)
 // ============================================================================
-
-ActorBase::ActorBase()
-{
-    ActorBase::Construct(reinterpret_cast<ActorBase::Self *>(this));
-}
-
-ActorBase::ActorBase(uint32_t uniqueId)
-{
-    ActorBase::Construct(reinterpret_cast<ActorBase::Self *>(this), uniqueId);
-}
-
-// [0] D1: 0x13b97e0, [1] D0: 0x13b9a80 (one-way delegation to legacy static Destroy)
-ActorBase::~ActorBase()
-{
-    ActorBase::Destroy(reinterpret_cast<ActorBase::Self *>(this));
-}
 
 // [3] 0x835db0
 void ActorBase::Loaded()
@@ -84,23 +69,6 @@ bool ActorBase::IsStart() const
     return false;
 }
 
-// [6] 0x13b4430
-int ActorBase::Update(int dt, ActorContext *ctx)
-{
-    return ActorBase::Update(
-        reinterpret_cast<ActorBase::Self *>(this),
-        dt,
-        reinterpret_cast<ActorContext::Self *>(ctx));
-}
-
-// [7] 0x13b4390
-int ActorBase::Cancel(ActorContext *ctx)
-{
-    return ActorBase::Cancel(
-        reinterpret_cast<ActorBase::Self *>(this),
-        reinterpret_cast<ActorContext::Self *>(ctx));
-}
-
 // [8] 0x835de0
 bool ActorBase::IsCancellable() const
 {
@@ -114,110 +82,11 @@ void ActorBase::Event(int pinIndex, ActorContext *ctx)
     (void)ctx;
 }
 
-// [10] 0x13b8870
-int *ActorBase::Verify()
-{
-    return ActorBase::Verify(reinterpret_cast<ActorBase::Self *>(this));
-}
-
-// ============================================================================
-// ActorContext (_ZTVN7grapher12ActorContextE: 2 slots, 16 B)
-// ============================================================================
-
-ActorContext::ActorContext(const char *name)
-{
-    ActorContext::Construct(
-        reinterpret_cast<ActorContext::Self *>(this),
-        const_cast<char *>(name));
-}
-
-// [0] D1: 0x13c0e00, [1] D0: 0x13c11e0
-ActorContext::~ActorContext()
-{
-    ActorContext::Destroy(reinterpret_cast<ActorContext::Self *>(this));
-}
-
-// ============================================================================
-// ActorInputEvent (_ZTVN7grapher15ActorInputEventE: 2 slots, 16 B)
-// ============================================================================
-
-ActorInputEvent::ActorInputEvent(ActorBase *actor, int32_t pinIndex)
-{
-    ActorInputEvent::Construct(
-        reinterpret_cast<ActorInputEvent::Self *>(this),
-        reinterpret_cast<ActorBase::Self *>(actor),
-        pinIndex);
-}
-
 // [0] D1: 0xa03720, [1] D0: 0xa03e20 (trivial in x86)
 ActorInputEvent::~ActorInputEvent() = default;
 
-void ActorInputEvent::Event(ActorContext *ctx)
-{
-    ActorInputEvent::Event(
-        reinterpret_cast<ActorInputEvent::Self *>(this),
-        reinterpret_cast<ActorContext::Self *>(ctx));
-}
-
-// ============================================================================
-// FileMonitor (_ZTVN7grapher11FileMonitorE: 3 slots, 20 B)
-// ============================================================================
-
 // [0] D1: 0xaf4780, [1] D0: 0xaf6960 (trivial in x86)
 FileMonitor::~FileMonitor() = default;
-
-void FileMonitor::FileChanged(const char *path)
-{
-    (void)path;
-    FileMonitor::FileChanged();
-}
-
-// ============================================================================
-// DebugConstants (_ZTVN7grapher14DebugConstantsE: 2 slots, 16 B)
-// ============================================================================
-
-DebugConstants::DebugConstants()
-{
-    DebugConstants::Construct(reinterpret_cast<DebugConstants::Self *>(this));
-}
-
-// [0] D1: 0x13d0e00, [1] D0: 0x13d0e40
-DebugConstants::~DebugConstants()
-{
-    DebugConstants::Destroy(reinterpret_cast<void **>(this));
-}
-
-// ============================================================================
-// GraphDebugController (_ZTVN7grapher20GraphDebugControllerE: 3 slots, 20 B)
-// Note: virtual void GraphDebugController::OnBreak() is already defined in
-// `G4_UP8Shop/lib/grapher/decompiled/grapher_GraphDebugController.cpp` (0x13d3430).
-// ============================================================================
-
-GraphDebugController::GraphDebugController()
-{
-    GraphDebugController::Construct(reinterpret_cast<GraphDebugController::Self *>(this));
-}
-
-// [0] D1: 0x13d32f0, [1] D0: 0x13d3310
-GraphDebugController::~GraphDebugController()
-{
-    GraphDebugController::Destroy(reinterpret_cast<GraphDebugController::Self *>(this));
-}
-
-// ============================================================================
-// ActorManager (_ZTVN7grapher12ActorManagerE: 2 slots, 16 B)
-// ============================================================================
-
-ActorManager::ActorManager()
-{
-    ActorManager::Construct(reinterpret_cast<ActorManager::Self *>(this));
-}
-
-// [0] D1: 0x13cb990, [1] D0: 0x13cbe00
-ActorManager::~ActorManager()
-{
-    ActorManager::Destroy(reinterpret_cast<ActorManager::Self *>(this));
-}
 
 // ============================================================================
 // Compile-time layout, offset, alignment & Itanium dsize proofs

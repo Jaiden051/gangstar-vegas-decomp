@@ -2,71 +2,23 @@
 #include "Core/Utils/DecompTypes.h"
 #include "grapher_ActorStart.h"
 
-
-
-// recovered bodies (sources/Recovered)
-extern "C" void g4r_13b1da0(void);
-
-
-// recovered bodies (sources/Recovered)
-extern "C" void g4r_13b1cf0(void);
-
 // ----------------------------------------------------------------------------
-// Function: grapher::ActorStart::Event  (binary VA: 0x13b1cf0)
-// Original: grapher::ActorStart::Event
+// Function: grapher::ActorStart::Loaded
+// Binary VA: 0x13b2160
 // ----------------------------------------------------------------------------
-int grapher::ActorStart::Event(grapher::ActorStart::Self *self, int a2, grapher::ActorContext::Self *a3)
+void grapher::ActorStart::Loaded()
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_13b1cf0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
-}
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorStart::Destroy  (binary VA: 0x13b1d30)
-// Original: grapher::ActorStart::~ActorStart
-// ----------------------------------------------------------------------------
-void grapher::ActorStart::Destroy(grapher::ActorStart::Self *self)
-{
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2094A68);
-  grapher::ActorBase::Destroy(self);
-}
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorStart::Destroy_ea13b1d60  (binary VA: 0x13b1d60)
-// Original: grapher::ActorStart::~ActorStart
-// ----------------------------------------------------------------------------
-void grapher::ActorStart::Destroy_ea13b1d60(grapher::ActorStart::Self *self)
-{
-  grapher::ActorStart::Destroy(self);
-  opDelete(self);
-}
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorStart::Init  (binary VA: 0x13b1da0)
-// Original: grapher::ActorStart::Init
-// ----------------------------------------------------------------------------
-int grapher::ActorStart::Init(grapher::ActorStart::Self *self)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_13b1da0)((uint32_t)(uintptr_t)self);
-}
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorStart::Loaded  (binary VA: 0x13b2160)
-// Original: grapher::ActorStart::Loaded
-// ----------------------------------------------------------------------------
-int grapher::ActorStart::Loaded(grapher::ActorStart::Self *self)
-{
-  grapher::ActorVariable::Self *Variable;
-  int v2;
+  grapher::ActorVariable *variable;
+  void *v2;
   int v3;
   char *v4;
   void *v5;
-  int result;
   void *v7;
-  int v8;
+  void *v8;
   int v9;
   uint32_t *v10;
   char *v11;
-  int v12;
+  void *v12;
   int v13;
   int v14;
   int v15;
@@ -75,7 +27,6 @@ int grapher::ActorStart::Loaded(grapher::ActorStart::Self *self)
   char *v18;
   char *v19;
   grapher::HolderT<int> *v20;
-  int v21;
   int v22;
   uint32_t *v23;
   int v24;
@@ -88,19 +39,19 @@ int grapher::ActorStart::Loaded(grapher::ActorStart::Self *self)
   int v31;
   int v32[1];
 
-  Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(self, 0);
+  variable = this->GetVariable(0);
   if ( byte_20D6700 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6700) != 0 )
   {
-    grapher::ActorContext::Construct((grapher::ActorContext::Self *)&unk_20D6720, "default");
+    new (&unk_20D6720) grapher::ActorContext("default");
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D6700);
     __cxa_atexit((void (*)(void *))grapher::ActorContext::Destroy, &unk_20D6720, &unk_20D1280);
   }
-  grapher::ActorContext::LoadAVar((grapher::ActorContext::Self *)&unk_20D6720, Variable);
-  if ( *((uint32_t *)Variable + 2) == 12 )
+  reinterpret_cast<grapher::ActorContext *>(&unk_20D6720)->LoadAVar(variable);
+  if ( variable->m_type == grapher::ActorVariable::VAR_IRANDOM )
   {
     v27[0] = (int)(uintptr_t)(&dword_213B814);
-    v12 = *((uint32_t *)Variable + 1);
-    if ( v12 != 0 )
+    v12 = variable->m_value.m_holder;
+    if ( v12 != nullptr )
       G4_VCALL<void>(v12, 32, v27);
     v13 = sub_1938090((int)(uintptr_t)(v27), "..", 0, 2u);
     if ( v13 == -1 )
@@ -156,13 +107,13 @@ int grapher::ActorStart::Loaded(grapher::ActorStart::Self *self)
     }
     goto LABEL_8;
   }
-  if ( (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)((char *)&loc_4 + 1)) == 0
-    && *((uint32_t *)Variable + 2) == 11 )
+  if ( !grapher::IsGrapherModeOn(5u)
+    && variable->m_type == grapher::ActorVariable::VAR_CONSTANT )
   {
-    v8 = *((uint32_t *)Variable + 1);
+    v8 = variable->m_value.m_holder;
     v9 = 0;
-    if ( v8 != 0 )
-      v9 = (*(int (**)(uint32_t))(*(uint32_t *)v8 + 48))(*((uint32_t *)Variable + 1));
+    if ( v8 != nullptr )
+      v9 = G4_VCALL<int>(v8, 48);
     v29 = (const char *)&dword_213B814;
     if ( v9 != 0 )
     {
@@ -189,9 +140,9 @@ LABEL_20:
     }
     goto LABEL_8;
   }
-  v2 = *((uint32_t *)Variable + 1);
+  v2 = variable->m_value.m_holder;
   v3 = 0;
-  if ( v2 != 0 )
+  if ( v2 != nullptr )
     v3 = G4_VCALL<int>(v2, 48);
   v4 = (char *)&dword_213B814;
   v26[0] = (uint32_t)(uintptr_t)(&dword_213B814);
@@ -204,53 +155,18 @@ LABEL_8:
   }
 LABEL_9:
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v30), v4, (int)(uintptr_t)(&v25));
-  if ( byte_20D5B50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
-  {
-    grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-    __cxa_atexit((void (*)(void *))grapher::ActorManager::Destroy, &unk_20D5B60, &unk_20D1280);
-  }
-  grapher::ActorManager::RegisterActorForManualEvent(&unk_20D5B60, &v30, self, 0);
+  grapher::ActorManager::GetInstance()->RegisterActorForManualEvent(
+    reinterpret_cast<char **>(&v30), this, 0);
   v5 = (void *)(v30 - 12);
   if ( (uint32_t *)(v30 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v30 - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std::string::Rep::M_destroy(v5);
   }
-  result = v26[0];
   v7 = (void *)(v26[0] - 12);
   if ( (uint32_t *)(v26[0] - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v26[0] - 4), 0xFFFFFFFF) <= 0 )
   {
-    return ((g4_std::string::Rep::M_destroy(v7)), (int)0);
+    g4_std::string::Rep::M_destroy(v7);
   }
-  return result;
 }
-
-
-
-// ============================================================================
-// Address:   0x13b26e0 (size: 67 bytes)
-// Symbol:    _ZN7grapher10ActorStartC1Ej
-// Demangled: grapher::ActorStart::ActorStart(unsigned int)
-// ============================================================================
-// Alternative name is '_ZN7grapher10ActorStartC2Ej'
-void (**grapher::ActorStart::Construct(
-        grapher::ActorStart::Self *self,
-        unsigned int a2))(grapher::ActorStart::Self * self)
-{
-  grapher::ActorBase::Construct(self, a2);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2094A68);
-  return (void (**)(grapher::ActorStart::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2094A68));
-}
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorStart::IsStart  (binary VA: 0x13b2730)
-// Original: grapher::ActorStart::IsStart
-// ----------------------------------------------------------------------------
-extern "C" int g4_legacy_ActorStart_IsStart(void) __asm__("_ZN7grapher10ActorStart7IsStartEv");
-int g4_legacy_ActorStart_IsStart(void)
-{
-  return 1;
-}
-
-

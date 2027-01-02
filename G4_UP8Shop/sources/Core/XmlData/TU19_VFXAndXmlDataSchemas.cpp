@@ -3508,7 +3508,7 @@ int sub_A998F0(const void *a1_raw)
   v2 = nullptr;
   if ( byte_20DCB88 == 0 )
     v2 = (int *)(&dword_20DCB80);
-  grapher::FileMonitor::FileChanged((grapher::FileMonitor::Self *)(v2 + 3), v1);
+  grapher::FileMonitor::FileChanged(reinterpret_cast<const char *>(v1));
   return 1;
 }
 

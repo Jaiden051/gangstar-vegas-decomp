@@ -172,3 +172,24 @@ x86_va,old_name,new_name,evidence,confidence
 0x1385af0,g4r_1385af0,savemanager::SaveGameManager::PerformAsyncAction,"ELF symbol _ZN11savemanager15SaveGameManager18PerformAsyncActionEPvS1_ (static 2-arg thread callback); migrated from recovered_bulk.c",high
 0x1386100,g4r_1386100,savemanager::SaveGameManager::GenerateCustomerCareLink,"ELF symbol _ZN11savemanager15SaveGameManager24GenerateCustomerCareLinkERKSsS2_S2_bNS0_9E_BanTypeERSs; migrated from recovered_bulk.c",high
 0x1387e40,g4r_1387e40,savemanager::IStorageWrapper::char2pathString_t,"ELF symbol _ZN11savemanager15IStorageWrapper17char2pathString_tERKSsRSbIwSt11char_traitsIwESaIwEE; migrated from recovered_havok.c",high
+0x13a4c00,sub_13A4C00,grapher::ActorDelay_InsertCustomVarNode,"Hinted std::_Rb_tree<void*, pair<void* const, ICVar*>>::_M_insert_unique_ (0x18 B node, sub_1904970); called 9x only by ActorDelay::{Update,Event}",high
+0x13b44d0,sub_13B44D0,grapher::ActorBase_InsertConnectionNode,"std::_Rb_tree<int, pair<int const, vector<ActorInputEvent>>>::_M_insert_ (0x20 B node via config.h:146); called by ActorBase::{AddOutputPinConnection,SerializeConnections}",high
+0x13b4670,sub_13B4670,grapher::ActorBase_InsertBreakpointUnique,"std::_Rb_tree<int, pair<int const, bool>>::_M_insert_unique; called only by sub_13B4C20 (ActorBase breakpoints map)",high
+0x13b4810,sub_13B4810,grapher::ActorBase_InsertInputPinNameUnique,"std::_Rb_tree<int, pair<int const, std::string>>::_M_insert_unique; called 2x only by map<int, string>::operator[] (0x13ba7b0)",high
+0x13b49d0,sub_13B49D0,grapher::ActorBase_InsertConnectionUnique,"std::_Rb_tree<int, pair<int const, vector<ActorInputEvent>>>::_M_insert_unique; calls sub_13B44D0, called by ActorBase::AddOutputPinConnection",high
+0x13b4c20,sub_13B4C20,grapher::ActorBase_InsertBreakpointHinted,"std::_Rb_tree<int, pair<int const, bool>>::_M_insert_unique_ for ActorBase::DebugInfos::m_breakpoints (+0x6c); called 5x in grapher_ActorBase.cpp",high
+0x13bfde0,sub_13BFDE0,grapher::InitActorContextStatics,"Static module ctor initializing dword_2119210 COW string and registering __cxa_atexit; invoked by G4_InitStaticSubsystems.cpp:161",high
+0x13c1580,sub_13C1580,grapher::ActorFile_GetVariableValueString,"Static helper loading ActorVariable in default ActorContext (unk_20D6720), handling VAR_IRANDOM and extracting std::string; called only by ActorFile::{Save,LoadingFinish}",high
+0x13c55f0,sub_13C55F0,grapher::InitActorFileIosBase,"Static module ctor constructing std::ios_base::Init at unk_2119274 and registering __cxa_atexit",high
+0x13c5640,sub_13C5640,grapher::ActorManager_EraseCancelTree,"Recursive std::_Rb_tree::_M_erase helper called only by ActorManager::Cancel (L1593)",high
+0x13c57f0,sub_13C57F0,grapher::ActorManager_EraseDirEntryTree,"Recursive std::_Rb_tree<string, FileListEntry>::_M_erase called by ActorManager::LoadActorFiles (L3557)",high
+0x13c5d90,sub_13C5D90,grapher::ActorManager_StringVectorInsertAux,"std::vector<std::string>::_M_insert_aux called by ActorManager::{ValidateWithTemplate,LoadActorFiles}",high
+0x13cc580,sub_13CC580,grapher::InitActorManagerIosBase,"Static module ctor constructing std::ios_base::Init at unk_2119680 and registering __cxa_atexit",high
+0x13cd0b0,sub_13CD0B0,grapher::DestroyVariableTypeTable,"__cxa_atexit destructor registered by sub_13CFA10; destroys 14 std::string entries in grapher::variableTypeTable",high
+0x13cfa10,sub_13CFA10,grapher::InitVariableTypeTable,"Static module ctor initializing dword_2119730 and 14 grapher::variableTypeTable entries (bool..irandom) + __cxa_atexit; invoked by G4_InitStaticSubsystems.cpp:162",high
+0x13d0190,sub_13D0190,grapher::DebugConstants_InsertInnerMapHinted,"std::_Rb_tree<string, pair<const string, int>, compareMap>::_M_insert_unique_; called 2x in grapher_DebugConstants.cpp",high
+0x13d0e80,sub_13D0E80,grapher::DebugConstants_InsertOuterMapUnique,"std::_Rb_tree<string, pair<const string, InnerMap>, compareMap>::_M_insert_unique; called only by sub_13D1150",high
+0x13d1150,sub_13D1150,grapher::DebugConstants_InsertOuterMapHinted,"std::_Rb_tree<string, pair<const string, InnerMap>, compareMap>::_M_insert_unique_; calls sub_13D0E80, called 2x in grapher_DebugConstants.cpp",high
+0x13d3440,sub_13D3440,grapher::InitGraphDebugControllerIosBase,"Static module ctor constructing std::ios_base::Init at unk_2119734 and registering __cxa_atexit",high
+0x13d3520,sub_13D3520,GLFUtils::ListDir_InsertFileEntryUnique,"std::_Rb_tree<string, pair<const string, FileListEntry>>::_M_insert_unique; called only by GLFUtils::ListDir(std::map&) at grapher_internal.cpp:10321",high
+0x13d4900,sub_13D4900,grapher::InitGrapherUtilsIosBase,"Static module ctor constructing std::ios_base::Init at unk_211973C and registering __cxa_atexit",high

@@ -157,8 +157,8 @@ extern "C" {
   void g4_ctor_137e670(void) __asm__("_Z11sub_137E670v"); // [157] G4_UP8Shop/lib/Glotv3/decompiled/glotv3_internal.cpp:13731
   void g4_ctor_1387350(void) __asm__("_Z11sub_1387350v"); // [158] G4_UP8Shop/lib/Glotv3/decompiled/glotv3_internal.cpp:13848
   void g4_ctor_1387570(void) __asm__("_Z11sub_1387570v"); // [159] G4_UP8Shop/lib/Glotv3/decompiled/glotv3_internal.cpp:13894
-  void g4_ctor_13bfde0(void) __asm__("_Z11sub_13BFDE0v"); // [160] G4_UP8Shop/lib/grapher/decompiled/grapher_internal.cpp:6215
-  void g4_ctor_13cfa10(void) __asm__("_Z11sub_13CFA10v"); // [163] G4_UP8Shop/lib/grapher/decompiled/grapher_internal.cpp:7924
+  void g4_ctor_13bfde0(void) __asm__("_ZN7grapher23InitActorContextStaticsEv"); // [160] G4_UP8Shop/lib/grapher/decompiled/grapher_internal.cpp:6215
+  void g4_ctor_13cfa10(void) __asm__("_ZN7grapher21InitVariableTypeTableEv"); // [163] G4_UP8Shop/lib/grapher/decompiled/grapher_internal.cpp:7924
   void g4_ctor_13d9af0(void) __asm__("_Z11sub_13D9AF0v"); // [166] G4_UP8Shop/lib/glwebtools/decompiled/glwebtools_internal.cpp:916
   void g4_ctor_13df8d0(void) __asm__("_Z11sub_13DF8D0v"); // [167] G4_UP8Shop/lib/glwebtools/decompiled/glwebtools_internal.cpp:2408
   void g4_ctor_13e62b0(void) __asm__("_Z11sub_13E62B0v"); // [170] G4_UP8Shop/lib/glwebtools/decompiled/glwebtools_internal.cpp:2752

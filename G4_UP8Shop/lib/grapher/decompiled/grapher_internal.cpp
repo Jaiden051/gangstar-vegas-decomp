@@ -3,216 +3,10 @@
 #include "grapher_internal.h"
 
 // ----------------------------------------------------------------------------
-// Function: grapher::ActorBase::GetFromVar_double_id_76447b  (binary VA: 0x13a3cb0)
-// Original: grapher::ActorBase::_GetFromVar<double>
-// ----------------------------------------------------------------------------
-long double grapher::ActorBase::GetFromVar_double_id_76447b(grapher::ActorBase::Self *self, grapher::ActorVariable::Self *a2, const grapher::ActorContext::Self *a3)
-{
-  grapher::ActorContext::Self *v3;
-  int v4;
-  int v5;
-  int v6;
-  long double result; // fst7
-  int v8;
-  int v9;
-  int v10;
-  grapher::HolderT<int> *v11;
-  void *v12;
-  void *v13;
-  void *v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  grapher::HolderT<int> *v20;
-  void *v21;
-  char *v22;
-  grapher::HolderT<int> *v23;
-  grapher::HolderT<int> *v24;
-  int v25;
-  double v26;
-  double v27;
-  double v28;
-  double v29;
-  double v30;
-  int v31;
-  int v32;
-  int v33[1];
-  const char *v34;
-  int v35[1];
-  uint32_t v36[1];
-  uint32_t v37[1];
-  int v38;
-  int v39;
-  int v40;
-  int Constant;
-  double v42[1];
-
-  v3 = (grapher::ActorContext::Self *)(a3);
-  if ( a3 == nullptr )
-  {
-    v3 = (grapher::ActorContext::Self *)&unk_20D6720;
-    if ( byte_20D6700 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6700) != 0 )
-    {
-      grapher::ActorContext::Construct((grapher::ActorContext::Self *)&unk_20D6720, "default");
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D6700);
-      __cxa_atexit((void (*)(void *))grapher::ActorContext::Destroy, &unk_20D6720, &unk_20D1280);
-    }
-  }
-  grapher::ActorContext::LoadAVar(v3, a2);
-  if ( *((uint32_t *)a2 + 2) == 12 )
-  {
-    v33[0] = (int)(uintptr_t)(&dword_213B814);
-    v15 = *((uint32_t *)a2 + 1);
-    if ( v15 != 0 )
-      G4_VCALL<void>(v15, 32, v33);
-    v16 = sub_1938090((int)(uintptr_t)(v33), "..", 0, 2u);
-    if ( v16 == -1 )
-    {
-      v38 = 0;
-      v23 = (grapher::HolderT<int> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
-      *(uint32_t *)v23 = (uint32_t)(uintptr_t)(&off_205C508);
-      grapher::HolderT_int_id_fe4c74::From(v23, &v38);
-      G4_VCALL<void>(v23, 16, v42);
-      v29 = v42[0];
-      G4_VCALL<void>(v23, 44);
-      result = v29;
-    }
-    else
-    {
-      v32 = v16;
-      sub_193A6F0(&v34, v33, 0, v16);
-      if ( (unsigned int)(v32 + 2) > *(uint32_t *)(v33[0] - 12) )
-        goto LABEL_43;
-      sub_193A6F0(v35, v33, v32 + 2, -1);
-      v17 = atoi(v34);
-      v18 = atoi((const char *)v35[0]);
-      v19 = v18;
-      if ( v17 > v18 )
-      {
-        v19 = v17;
-        v17 = v18;
-      }
-      v39 = lrand48() % (v19 - v17 + 1) + v17;
-      v20 = (grapher::HolderT<int> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
-      *(uint32_t *)v20 = (uint32_t)(uintptr_t)(&off_205C508);
-      grapher::HolderT_int_id_fe4c74::From(v20, &v39);
-      G4_VCALL<void>(v20, 16, v42);
-      v28 = v42[0];
-      G4_VCALL<void>(v20, 44);
-      result = v28;
-      v21 = (void *)(v35[0] - 12);
-      if ( (uint32_t *)(v35[0] - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v35[0] - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v21);
-        result = v28;
-      }
-      v22 = (char *)(v34 - 12);
-      if ( v34 - 12 != (const char *)dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)v34 - 1, 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v22);
-        result = (double)result;
-      }
-    }
-    v14 = (void *)(v33[0] - 12);
-    if ( (uint32_t *)(v33[0] - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v33[0] - 4), 0xFFFFFFFF) <= 0 )
-    {
-      goto LABEL_31;
-    }
-    return result;
-  }
-  if ( (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)((char *)&loc_4 + 1)) != 0 || *((uint32_t *)a2 + 2) != 11 )
-  {
-    v4 = *((uint32_t *)a2 + 1);
-    if ( v4 == 0 )
-      return v42[0];
-    v5 = (*(int (**)(uint32_t))(*(uint32_t *)v4 + 48))(*((uint32_t *)a2 + 1));
-    v6 = v5;
-    if ( v5 == 0 )
-      return v42[0];
-    G4_VCALL<void>(v5, 16, v42);
-    v26 = v42[0];
-    G4_VCALL<void>(v6, 44);
-    return v26;
-  }
-  v8 = *((uint32_t *)a2 + 1);
-  v9 = 0;
-  if ( v8 != 0 )
-    v9 = G4_VCALL<int>(v8, 48);
-  v35[0] = (int)(uintptr_t)(&dword_213B814);
-  if ( v9 != 0 )
-  {
-    G4_VCALL<void>(v9, 32, v35);
-    G4_VCALL<void>(v9, 44);
-  }
-  v10 = sub_1938090((int)(uintptr_t)(v35), ".", 0, 1u);
-  if ( v10 == -1 )
-  {
-    v40 = -1;
-    v24 = (grapher::HolderT<int> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
-    *(uint32_t *)v24 = (uint32_t)(uintptr_t)(&off_205C508);
-    grapher::HolderT_int_id_fe4c74::From(v24, &v40);
-    G4_VCALL<void>(v24, 16, v42);
-    v30 = v42[0];
-    G4_VCALL<void>(v24, 44);
-    result = v30;
-    goto LABEL_18;
-  }
-  if ( *(uint32_t *)(v35[0] - 12) < (unsigned int)(v10 + 1) )
-LABEL_43:
-    sub_1900210("basic_string::substr");
-  v31 = v10;
-  sub_193A6F0(v36, v35, v10 + 1, *(uint32_t *)(v35[0] - 12));
-  sub_193A6F0(v37, v35, 0, v31);
-  if ( byte_20D6758 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6758) != 0 )
-  {
-    grapher::DebugConstants::Construct((grapher::DebugConstants::Self *)&unk_20D6760);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D6758);
-    __cxa_atexit((void (*)(void *))grapher::DebugConstants::Destroy, &unk_20D6760, &unk_20D1280);
-  }
-  Constant = grapher::DebugConstants::GetConstant(&unk_20D6760, v37, v36);
-  v11 = (grapher::HolderT<int> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
-  *(uint32_t *)v11 = (uint32_t)(uintptr_t)(&off_205C508);
-  grapher::HolderT_int_id_fe4c74::From(v11, &Constant);
-  G4_VCALL<void>(v11, 16, v42);
-  v27 = v42[0];
-  G4_VCALL<void>(v11, 44);
-  result = v27;
-  v12 = (void *)(v37[0] - 12);
-  if ( (uint32_t *)(v37[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v37[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v12);
-    result = v27;
-  }
-  v13 = (void *)(v36[0] - 12);
-  if ( (uint32_t *)(v36[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v36[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v13);
-    result = (double)result;
-  }
-LABEL_18:
-  v14 = (void *)(v35[0] - 12);
-  if ( (uint32_t *)(v35[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v35[0] - 4), 0xFFFFFFFF) <= 0 )
-  {
-LABEL_31:
-    g4_std::string::Rep::M_destroy(v14);
-    return (double)result;
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_13A4C00  (binary VA: 0x13a4c00)
+// Function: grapher::ActorDelay_InsertCustomVarNode  (binary VA: 0x13a4c00)
 // Original: sub_13A4C00
 // ----------------------------------------------------------------------------
-int * sub_13A4C00(int *a1, uint32_t *a2, uint32_t *a3, unsigned int *a4)
+int *grapher::ActorDelay_InsertCustomVarNode(int *a1, uint32_t *a2, uint32_t *a3, unsigned int *a4)
 {
   uint32_t *v4;
   unsigned int v5;
@@ -556,10 +350,10 @@ LABEL_83:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_13B44D0  (binary VA: 0x13b44d0)
+// Function: grapher::ActorBase_InsertConnectionNode  (binary VA: 0x13b44d0)
 // Original: sub_13B44D0
 // ----------------------------------------------------------------------------
-uint32_t * sub_13B44D0(uint32_t *a1, int a2, int a3, int a4, uint32_t *a5)
+uint32_t *grapher::ActorBase_InsertConnectionNode(uint32_t *a1, int a2, int a3, int a4, uint32_t *a5)
 {
   int v5;
   int v6;
@@ -629,10 +423,10 @@ uint32_t * sub_13B44D0(uint32_t *a1, int a2, int a3, int a4, uint32_t *a5)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_13B4670  (binary VA: 0x13b4670)
+// Function: grapher::ActorBase_InsertBreakpointUnique  (binary VA: 0x13b4670)
 // Original: sub_13B4670
 // ----------------------------------------------------------------------------
-int sub_13B4670(int a1, uint32_t *a2, int *a3)
+int grapher::ActorBase_InsertBreakpointUnique(int a1, uint32_t *a2, int *a3)
 {
   uint32_t *v4;
   uint32_t *v5;
@@ -732,10 +526,10 @@ LABEL_9:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_13B4810  (binary VA: 0x13b4810)
+// Function: grapher::ActorBase_InsertInputPinNameUnique  (binary VA: 0x13b4810)
 // Original: sub_13B4810
 // ----------------------------------------------------------------------------
-int sub_13B4810(int a1, uint32_t *a2, int *a3)
+int grapher::ActorBase_InsertInputPinNameUnique(int a1, uint32_t *a2, int *a3)
 {
   uint32_t *v4;
   uint32_t *v5;
@@ -833,10 +627,10 @@ LABEL_9:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_13B49D0  (binary VA: 0x13b49d0)
+// Function: grapher::ActorBase_InsertConnectionUnique  (binary VA: 0x13b49d0)
 // Original: sub_13B49D0
 // ----------------------------------------------------------------------------
-int sub_13B49D0(int a1, uint32_t *a2, int *a3)
+int grapher::ActorBase_InsertConnectionUnique(int a1, uint32_t *a2, int *a3)
 {
   uint32_t *v4;
   uint32_t *v5;
@@ -948,7 +742,7 @@ LABEL_14:
 LABEL_12:
   if ( (uint32_t *)a2[3] == v4 )
   {
-    sub_13B44D0(v27, (int)(uintptr_t)(a2), 0, (int)(uintptr_t)(v4), a3);
+    grapher::ActorBase_InsertConnectionNode(reinterpret_cast<uint32_t *>(v27), (int)(uintptr_t)(a2), 0, (int)(uintptr_t)(v4), reinterpret_cast<uint32_t *>(a3));
     v18 = v27[0];
     *(uint8_t *)(a1 + 4) = 1;
     *(uint32_t *)a1 = v18;
@@ -968,10 +762,10 @@ LABEL_9:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_13B4C20  (binary VA: 0x13b4c20)
+// Function: grapher::ActorBase_InsertBreakpointHinted  (binary VA: 0x13b4c20)
 // Original: sub_13B4C20
 // ----------------------------------------------------------------------------
-int * sub_13B4C20(int *a1, uint32_t *a2, uint32_t *a3, int *a4)
+int *grapher::ActorBase_InsertBreakpointHinted(int *a1, uint32_t *a2, uint32_t *a3, int *a4)
 {
   uint32_t *v4;
   int v5;
@@ -1106,7 +900,7 @@ LABEL_42:
       goto LABEL_9;
     }
 LABEL_21:
-    sub_13B4670((int)(uintptr_t)(v64), v4, a4);
+    grapher::ActorBase_InsertBreakpointUnique((int)(uintptr_t)(v64), v4, a4);
     *a1 = v64[0];
     return a1;
   }
@@ -1341,7 +1135,7 @@ LABEL_8:
       if ( *((uint32_t *)self + 5) == 0 || (v15 = *((uint32_t **)self + 4), v44 = v15, (int32_t)v15[4] >= entry.key) )
       {
 LABEL_28:
-        sub_13B4810((int)(uintptr_t)(&insert_res), self, &entry.key);
+        grapher::ActorBase_InsertInputPinNameUnique((int)(uintptr_t)(&insert_res), reinterpret_cast<uint32_t *>(self), &entry.key);
 LABEL_29:
         result = insert_res.node + 20;
         goto LABEL_17;
@@ -1439,7 +1233,7 @@ LABEL_24:
         v6 = (char *)self + 4;
         if ( v37 >= (int32_t)v46[4] )
         {
-          sub_13B4810((int)(uintptr_t)(&insert_res), self, &entry.key);
+          grapher::ActorBase_InsertInputPinNameUnique((int)(uintptr_t)(&insert_res), reinterpret_cast<uint32_t *>(self), &entry.key);
           goto LABEL_29;
         }
         if ( v4[3] == 0 )
@@ -2976,7 +2770,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_72637e::M_copy(int a1, uint3
   if ( v52 != (uint32_t *)-16 )
   {
     g4_std::string::construct_copy(v52 + 4, a2 + 4);
-    grapher::PinInfo::Construct((grapher::PinInfo::Self *)(v52 + 5), (const grapher::PinInfo::Self *)(a2 + 5));
+    new (v52 + 5) grapher::PinInfo(*reinterpret_cast<const grapher::PinInfo *>(a2 + 5));
   }
   *v52 = *a2;
   v52[3] = 0;
@@ -2990,7 +2784,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_72637e::M_copy(int a1, uint3
     if ( v48 != (uint32_t *)-16 )
     {
       g4_std::string::construct_copy(v48 + 4, v4 + 4);
-      grapher::PinInfo::Construct((grapher::PinInfo::Self *)(v48 + 5), (const grapher::PinInfo::Self *)(v4 + 5));
+      new (v48 + 5) grapher::PinInfo(*reinterpret_cast<const grapher::PinInfo *>(v4 + 5));
     }
     *v48 = *v4;
     v48[2] = 0;
@@ -3012,7 +2806,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_72637e::M_copy(int a1, uint3
         if ( v7 != -16 )
         {
           g4_std::string::construct_copy(v7 + 16, v46 + 4);
-          grapher::PinInfo::Construct((grapher::PinInfo::Self *)(v40 + 5), (const grapher::PinInfo::Self *)(v46 + 5));
+          new (v40 + 5) grapher::PinInfo(*reinterpret_cast<const grapher::PinInfo *>(v46 + 5));
         }
         v8 = *v46;
         v40[3] = 0;
@@ -3028,7 +2822,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_72637e::M_copy(int a1, uint3
           if ( v43 != (uint32_t *)-16 )
           {
             g4_std::string::construct_copy(v43 + 4, v10 + 4);
-            grapher::PinInfo::Construct((grapher::PinInfo::Self *)(v43 + 5), (const grapher::PinInfo::Self *)(v10 + 5));
+            new (v43 + 5) grapher::PinInfo(*reinterpret_cast<const grapher::PinInfo *>(v10 + 5));
           }
           *v43 = *v10;
           v43[2] = 0;
@@ -3050,7 +2844,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_72637e::M_copy(int a1, uint3
               if ( v14 != (uint32_t *)-16 )
               {
                 g4_std::string::construct_copy(v14 + 4, v12 + 4);
-                grapher::PinInfo::Construct((grapher::PinInfo::Self *)(v14 + 5), (const grapher::PinInfo::Self *)(v12 + 5));
+                new (v14 + 5) grapher::PinInfo(*reinterpret_cast<const grapher::PinInfo *>(v12 + 5));
               }
               v15 = *v12;
               v14[2] = 0;
@@ -3091,7 +2885,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_72637e::M_copy(int a1, uint3
       if ( v49 != (uint32_t *)-16 )
       {
         g4_std::string::construct_copy(v49 + 4, v51 + 4);
-        grapher::PinInfo::Construct((grapher::PinInfo::Self *)(v49 + 5), (const grapher::PinInfo::Self *)(v51 + 5));
+        new (v49 + 5) grapher::PinInfo(*reinterpret_cast<const grapher::PinInfo *>(v51 + 5));
       }
       v18 = *v51;
       v49[3] = 0;
@@ -3107,7 +2901,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_72637e::M_copy(int a1, uint3
         if ( v19 != -16 )
         {
           g4_std::string::construct_copy(v19 + 16, v41 + 4);
-          grapher::PinInfo::Construct((grapher::PinInfo::Self *)(v50 + 5), (const grapher::PinInfo::Self *)(v41 + 5));
+          new (v50 + 5) grapher::PinInfo(*reinterpret_cast<const grapher::PinInfo *>(v41 + 5));
         }
         *v50 = *v41;
         v50[3] = 0;
@@ -3121,7 +2915,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_72637e::M_copy(int a1, uint3
           if ( v44 != (uint32_t *)-16 )
           {
             g4_std::string::construct_copy(v44 + 4, v21 + 4);
-            grapher::PinInfo::Construct((grapher::PinInfo::Self *)(v44 + 5), (const grapher::PinInfo::Self *)(v21 + 5));
+            new (v44 + 5) grapher::PinInfo(*reinterpret_cast<const grapher::PinInfo *>(v21 + 5));
           }
           *v44 = *v21;
           v44[2] = 0;
@@ -3143,7 +2937,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_72637e::M_copy(int a1, uint3
               if ( v25 != (uint32_t *)-16 )
               {
                 g4_std::string::construct_copy(v25 + 4, v23 + 4);
-                grapher::PinInfo::Construct((grapher::PinInfo::Self *)(v25 + 5), (const grapher::PinInfo::Self *)(v23 + 5));
+                new (v25 + 5) grapher::PinInfo(*reinterpret_cast<const grapher::PinInfo *>(v23 + 5));
               }
               v26 = *v23;
               v25[2] = 0;
@@ -3177,7 +2971,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_72637e::M_copy(int a1, uint3
             if ( v29 != -16 )
             {
               g4_std::string::construct_copy(v29 + 16, v47 + 4);
-              grapher::PinInfo::Construct((grapher::PinInfo::Self *)(v42 + 5), (const grapher::PinInfo::Self *)(v47 + 5));
+              new (v42 + 5) grapher::PinInfo(*reinterpret_cast<const grapher::PinInfo *>(v47 + 5));
             }
             v30 = *v47;
             v42[3] = 0;
@@ -3193,7 +2987,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_72637e::M_copy(int a1, uint3
               if ( v45 != (uint32_t *)-16 )
               {
                 g4_std::string::construct_copy(v45 + 4, v32 + 4);
-                grapher::PinInfo::Construct((grapher::PinInfo::Self *)(v45 + 5), (const grapher::PinInfo::Self *)(v32 + 5));
+                new (v45 + 5) grapher::PinInfo(*reinterpret_cast<const grapher::PinInfo *>(v32 + 5));
               }
               *v45 = *v32;
               v45[2] = 0;
@@ -3215,7 +3009,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_72637e::M_copy(int a1, uint3
                   if ( v36 != (uint32_t *)-16 )
                   {
                     g4_std::string::construct_copy(v36 + 4, v34 + 4);
-                    grapher::PinInfo::Construct((grapher::PinInfo::Self *)(v36 + 5), (const grapher::PinInfo::Self *)(v34 + 5));
+                    new (v36 + 5) grapher::PinInfo(*reinterpret_cast<const grapher::PinInfo *>(v34 + 5));
                   }
                   v37 = *v34;
                   v36[2] = 0;
@@ -4982,7 +4776,7 @@ int * g4_std::Rb_tree_string_pair_string_const_72637e::M_insert(int *a1, int a2,
   {
     v12 = v6;
     g4_std::string::construct_copy(v6 + 16, a5);
-    grapher::PinInfo::Construct((grapher::PinInfo::Self *)(v12 + 20), (const grapher::PinInfo::Self *)(a5 + 1));
+    new (reinterpret_cast<void *>(static_cast<uintptr_t>(v12 + 20))) grapher::PinInfo(*reinterpret_cast<const grapher::PinInfo *>(a5 + 1));
     v6 = v12;
   }
   v13 = v6;
@@ -5116,7 +4910,7 @@ LABEL_12:
       if ( v23 != -16 )
       {
         g4_std::string::construct_copy(v23 + 16, a3);
-        grapher::PinInfo::Construct((grapher::PinInfo::Self *)(v23 + 20), (const grapher::PinInfo::Self *)(a3 + 1));
+        new (reinterpret_cast<void *>(static_cast<uintptr_t>(v23 + 20))) grapher::PinInfo(*reinterpret_cast<const grapher::PinInfo *>(a3 + 1));
       }
       sub_1904970(v28, v23, v11, v30);
       ++a2[5];
@@ -5204,7 +4998,7 @@ int * g4_std::Rb_tree_string_pair_string_const_72637e::M_insert_unique(int *a1, 
         if ( v24 != -16 )
         {
           g4_std::string::construct_copy(v24 + 16, a4);
-          grapher::PinInfo::Construct((grapher::PinInfo::Self *)(v24 + 20), (const grapher::PinInfo::Self *)(a4 + 1));
+          new (reinterpret_cast<void *>(static_cast<uintptr_t>(v24 + 20))) grapher::PinInfo(*reinterpret_cast<const grapher::PinInfo *>(a4 + 1));
         }
 LABEL_45:
         sub_1904970(v21, v24, v34, v40);
@@ -5270,7 +5064,7 @@ LABEL_37:
         if ( v11 != -16 )
         {
           g4_std::string::construct_copy(v11 + 16, a4);
-          grapher::PinInfo::Construct((grapher::PinInfo::Self *)(v11 + 20), (const grapher::PinInfo::Self *)(a4 + 1));
+          new (reinterpret_cast<void *>(static_cast<uintptr_t>(v11 + 20))) grapher::PinInfo(*reinterpret_cast<const grapher::PinInfo *>(a4 + 1));
         }
         sub_1904970(1, v11, v35, v40);
         goto LABEL_17;
@@ -5307,7 +5101,7 @@ LABEL_37:
           if ( v11 != -16 )
           {
             g4_std::string::construct_copy(v11 + 16, a4);
-            grapher::PinInfo::Construct((grapher::PinInfo::Self *)(v11 + 20), (const grapher::PinInfo::Self *)(a4 + 1));
+            new (reinterpret_cast<void *>(static_cast<uintptr_t>(v11 + 20))) grapher::PinInfo(*reinterpret_cast<const grapher::PinInfo *>(a4 + 1));
           }
           sub_1904970(1, v11, a3, v40);
 LABEL_17:
@@ -5328,7 +5122,7 @@ LABEL_17:
         if ( v24 != -16 )
         {
           g4_std::string::construct_copy(v24 + 16, a4);
-          grapher::PinInfo::Construct((grapher::PinInfo::Self *)(v24 + 20), (const grapher::PinInfo::Self *)(a4 + 1));
+          new (reinterpret_cast<void *>(static_cast<uintptr_t>(v24 + 20))) grapher::PinInfo(*reinterpret_cast<const grapher::PinInfo *>(a4 + 1));
         }
         goto LABEL_45;
       }
@@ -5390,9 +5184,9 @@ int g4_std::map_string_grapher_PinInfo_l_f79ad6::opIndex(uint32_t *a1, void **a2
   {
     v21 = (int)(uintptr_t)(a1 + 1);
 LABEL_16:
-    grapher::PinInfo::Construct((grapher::PinInfo::Self *)&temp_pin);
+    new (&temp_pin) grapher::PinInfo();
     g4_std::string::construct_copy(&pair_entry.key, v18);
-    grapher::PinInfo::Construct((grapher::PinInfo::Self *)&pair_entry.value, (const grapher::PinInfo::Self *)&temp_pin);
+    new (&pair_entry.value) grapher::PinInfo(*reinterpret_cast<const grapher::PinInfo *>(&temp_pin));
     g4_std::Rb_tree_string_pair_string_const_72637e::M_insert_unique(
       v23,
       v20,
@@ -5866,10 +5660,10 @@ LABEL_17:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_13BFDE0  (binary VA: 0x13bfde0)
+// Function: grapher::InitActorContextStatics  (binary VA: 0x13bfde0)
 // Original: sub_13BFDE0
 // ----------------------------------------------------------------------------
-int sub_13BFDE0()
+int grapher::InitActorContextStatics()
 {
   dword_2119210 = (int)(uintptr_t)(&dword_213B814);
   return __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &dword_2119210, &unk_20D1280);
@@ -6190,11 +5984,13 @@ void g4_std::Rb_tree_grapher_ActorVariable_pa_d58c83::M_erase(int a1, uint32_t *
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_13C1580  (binary VA: 0x13c1580)
+// Function: grapher::ActorFile_GetVariableValueString  (binary VA: 0x13c1580)
 // Original: sub_13C1580
 // ----------------------------------------------------------------------------
-uint32_t * sub_13C1580(uint32_t *a1, grapher::ActorVariable::Self *a2)
+uint32_t *grapher::ActorFile_GetVariableValueString(uint32_t *outStringSlot, grapher::ActorVariable *var)
 {
+  uint32_t *a1 = outStringSlot;
+  grapher::ActorVariable *a2 = var;
   int v3;
   int v4;
   int v6;
@@ -6213,8 +6009,8 @@ uint32_t * sub_13C1580(uint32_t *a1, grapher::ActorVariable::Self *a2)
   int v19;
   grapher::HolderT<int> *v20;
   int v21;
-  grapher::ActorVariable::Self *v22;
-  grapher::ActorVariable::Self *v23;
+  grapher::ActorVariable *v22;
+  grapher::ActorVariable *v23;
   int v24;
   uint32_t *v25;
   int v26;
@@ -6234,14 +6030,17 @@ uint32_t * sub_13C1580(uint32_t *a1, grapher::ActorVariable::Self *a2)
     a2 = v23;
     if ( v19 != 0 )
     {
-      grapher::ActorContext::Construct((grapher::ActorContext::Self *)&unk_20D6720, "default");
+      new (&unk_20D6720) grapher::ActorContext("default");
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D6700);
-      __cxa_atexit((void (*)(void *))grapher::ActorContext::Destroy, &unk_20D6720, &unk_20D1280);
+      __cxa_atexit(
+        +[](void *p) { reinterpret_cast<grapher::ActorContext *>(p)->~ActorContext(); },
+        &unk_20D6720,
+        &unk_20D1280);
       a2 = v23;
     }
   }
   v22 = a2;
-  grapher::ActorContext::LoadAVar((grapher::ActorContext::Self *)&unk_20D6720, a2);
+  reinterpret_cast<grapher::ActorContext *>(&unk_20D6720)->LoadAVar(a2);
   if ( *((uint32_t *)v22 + 2) == 12 )
   {
     v30[0] = (int)(uintptr_t)(&dword_213B814);
@@ -6304,7 +6103,7 @@ uint32_t * sub_13C1580(uint32_t *a1, grapher::ActorVariable::Self *a2)
       g4_std::string::Rep::M_destroy(v18);
     }
   }
-  else if ( (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)((char *)&loc_4 + 1)) != 0
+  else if ( (uint8_t)grapher::IsGrapherModeOn(5u) != 0
          || *((uint32_t *)v22 + 2) != 11 )
   {
     v3 = *((uint32_t *)v22 + 1);
@@ -6350,20 +6149,20 @@ uint32_t * sub_13C1580(uint32_t *a1, grapher::ActorVariable::Self *a2)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_13C55F0  (binary VA: 0x13c55f0)
+// Function: grapher::InitActorFileIosBase  (binary VA: 0x13c55f0)
 // Original: sub_13C55F0
 // ----------------------------------------------------------------------------
-int sub_13C55F0()
+int grapher::InitActorFileIosBase()
 {
   sub_1900D70(&unk_2119274);
   return __cxa_atexit((void (*)(void *))sub_19014D0, &unk_2119274, &unk_20D1280);
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_13C5640  (binary VA: 0x13c5640)
+// Function: grapher::ActorManager_EraseCancelTree  (binary VA: 0x13c5640)
 // Original: sub_13C5640
 // ----------------------------------------------------------------------------
-void sub_13C5640(int a1, uint32_t *a2)
+void grapher::ActorManager_EraseCancelTree(int a1, uint32_t *a2)
 {
   uint32_t *v2;
   uint32_t *v3;
@@ -6441,7 +6240,7 @@ void sub_13C5640(int a1, uint32_t *a2)
                                   {
                                     while ( 1 )
                                     {
-                                      sub_13C5640(a1, v9[3]);
+                                      grapher::ActorManager_EraseCancelTree(a1, reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(v9[3])));
                                       v18 = (uint32_t *)v9[2];
                                       opDelete(v9);
                                       if ( v18 == nullptr )
@@ -6514,10 +6313,10 @@ void sub_13C5640(int a1, uint32_t *a2)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_13C57F0  (binary VA: 0x13c57f0)
+// Function: grapher::ActorManager_EraseDirEntryTree  (binary VA: 0x13c57f0)
 // Original: sub_13C57F0
 // ----------------------------------------------------------------------------
-void sub_13C57F0(int a1, uint32_t *a2)
+void grapher::ActorManager_EraseDirEntryTree(int a1, uint32_t *a2)
 {
   uint32_t *v2;
   int v3;
@@ -6601,7 +6400,7 @@ void sub_13C57F0(int a1, uint32_t *a2)
                                   {
                                     while ( 1 )
                                     {
-                                      sub_13C57F0(a1, v2[3]);
+                                      grapher::ActorManager_EraseDirEntryTree(a1, reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(v2[3])));
                                       v3 = v2[5];
                                       v4 = (uint32_t *)v2[2];
                                       if ( (uint32_t *)(v3 - 12) != dword_213B808
@@ -6777,10 +6576,10 @@ void sub_13C57F0(int a1, uint32_t *a2)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_13C5D90  (binary VA: 0x13c5d90)
+// Function: grapher::ActorManager_StringVectorInsertAux  (binary VA: 0x13c5d90)
 // Original: sub_13C5D90
 // ----------------------------------------------------------------------------
-int sub_13C5D90(int *a1, uint32_t *a2, int a3)
+int grapher::ActorManager_StringVectorInsertAux(int *a1, uint32_t *a2, int a3)
 {
   uint32_t *v3;
   uint32_t *v4;
@@ -7479,20 +7278,20 @@ void g4_std::Rb_tree_unsigned_int_pair_unsign_a40f74::M_erase(int a1, uint32_t *
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_13CC580  (binary VA: 0x13cc580)
+// Function: grapher::InitActorManagerIosBase  (binary VA: 0x13cc580)
 // Original: sub_13CC580
 // ----------------------------------------------------------------------------
-int sub_13CC580()
+int grapher::InitActorManagerIosBase()
 {
   sub_1900D70(&unk_2119680);
   return __cxa_atexit((void (*)(void *))sub_19014D0, &unk_2119680, &unk_20D1280);
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_13CD0B0  (binary VA: 0x13cd0b0)
+// Function: grapher::DestroyVariableTypeTable  (binary VA: 0x13cd0b0)
 // Original: sub_13CD0B0
 // ----------------------------------------------------------------------------
-int sub_13CD0B0()
+int grapher::DestroyVariableTypeTable()
 {
   int *v0;
   int result;
@@ -7512,10 +7311,10 @@ int sub_13CD0B0()
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_13CFA10  (binary VA: 0x13cfa10)
+// Function: grapher::InitVariableTypeTable  (binary VA: 0x13cfa10)
 // Original: sub_13CFA10
 // ----------------------------------------------------------------------------
-int sub_13CFA10()
+int grapher::InitVariableTypeTable()
 {
   int v1;
   int v2;
@@ -7552,14 +7351,14 @@ int sub_13CFA10()
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&grapher::variableTypeTable[25]), "constant", (int)(uintptr_t)(&v1) + 1);
   grapher::variableTypeTable[26] = 12;
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&unk_211972C), "irandom", (int)(uintptr_t)(&v1));
-  return __cxa_atexit((void (*)(void *))sub_13CD0B0, nullptr, &unk_20D1280);
+  return __cxa_atexit((void (*)(void *))grapher::DestroyVariableTypeTable, nullptr, &unk_20D1280);
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_13D0190  (binary VA: 0x13d0190)
+// Function: grapher::DebugConstants_InsertInnerMapHinted  (binary VA: 0x13d0190)
 // Original: sub_13D0190
 // ----------------------------------------------------------------------------
-char * sub_13D0190(char *a1, int a2, int a3, int a4)
+char *grapher::DebugConstants_InsertInnerMapHinted(char *a1, int a2, int a3, int a4)
 {
   uint32_t *v4;
   int v6;
@@ -7967,10 +7766,10 @@ LABEL_18:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_13D0E80  (binary VA: 0x13d0e80)
+// Function: grapher::DebugConstants_InsertOuterMapUnique  (binary VA: 0x13d0e80)
 // Original: sub_13D0E80
 // ----------------------------------------------------------------------------
-int sub_13D0E80(int a1, uint32_t *a2, int a3)
+int grapher::DebugConstants_InsertOuterMapUnique(int a1, uint32_t *a2, int a3)
 {
   int v3;
   uint32_t *v4;
@@ -8118,10 +7917,10 @@ LABEL_9:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_13D1150  (binary VA: 0x13d1150)
+// Function: grapher::DebugConstants_InsertOuterMapHinted  (binary VA: 0x13d1150)
 // Original: sub_13D1150
 // ----------------------------------------------------------------------------
-uint32_t * sub_13D1150(uint32_t *a1, uint32_t *a2, int a3, int a4)
+uint32_t *grapher::DebugConstants_InsertOuterMapHinted(uint32_t *a1, uint32_t *a2, int a3, int a4)
 {
   const char *v5;
   int v6;
@@ -8333,7 +8132,7 @@ LABEL_69:
       return a1;
     }
 LABEL_33:
-    sub_13D0E80((int)(uintptr_t)(v54), a2, a4);
+    grapher::DebugConstants_InsertOuterMapUnique((int)(uintptr_t)(v54), a2, a4);
     *a1 = v54[0];
     return a1;
   }
@@ -9553,20 +9352,20 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_3d231e::M_copy(int a1, uint3
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_13D3440  (binary VA: 0x13d3440)
+// Function: grapher::InitGraphDebugControllerIosBase  (binary VA: 0x13d3440)
 // Original: sub_13D3440
 // ----------------------------------------------------------------------------
-int sub_13D3440()
+int grapher::InitGraphDebugControllerIosBase()
 {
   sub_1900D70(&unk_2119734);
   return __cxa_atexit((void (*)(void *))sub_19014D0, &unk_2119734, &unk_20D1280);
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_13D3520  (binary VA: 0x13d3520)
+// Function: GLFUtils::ListDir_InsertFileEntryUnique  (binary VA: 0x13d3520)
 // Original: sub_13D3520
 // ----------------------------------------------------------------------------
-int sub_13D3520(int a1, uint32_t *a2, int a3)
+int GLFUtils::ListDir_InsertFileEntryUnique(int a1, uint32_t *a2, int a3)
 {
   size_t v3;
   uint32_t *v4;
@@ -10318,7 +10117,7 @@ LABEL_59:
           }
         }
       }
-      sub_13D3520((int)(uintptr_t)(&insert_res), a1, (int)(uintptr_t)(&pair_entry));
+      GLFUtils::ListDir_InsertFileEntryUnique((int)(uintptr_t)(&insert_res), a1, (int)(uintptr_t)(&pair_entry));
       v71 = insert_res.node;
       v17 = insert_res.node + 20;
 LABEL_44:
@@ -10426,10 +10225,10 @@ int GLFUtils::CheckExtension(GLFUtils::Self *self, char *a2)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_13D4900  (binary VA: 0x13d4900)
+// Function: grapher::InitGrapherUtilsIosBase  (binary VA: 0x13d4900)
 // Original: sub_13D4900
 // ----------------------------------------------------------------------------
-int sub_13D4900()
+int grapher::InitGrapherUtilsIosBase()
 {
   sub_1900D70(&unk_211973C);
   return __cxa_atexit((void (*)(void *))sub_19014D0, &unk_211973C, &unk_20D1280);

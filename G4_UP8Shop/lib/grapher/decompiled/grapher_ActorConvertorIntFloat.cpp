@@ -2,35 +2,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "grapher_ActorConvertorIntFloat.h"
 
-
-// recovered bodies (sources/Recovered)
-extern "C" void g4r_13a32e0(void);
-
 // ----------------------------------------------------------------------------
-// Function: grapher::ActorConvertorIntFloat::Destroy  (binary VA: 0x13a1b10)
-// Original: grapher::ActorConvertorIntFloat::~ActorConvertorIntFloat
+// Function: grapher::ActorConvertorIntFloat::Init
+// Binary VA: 0x13a29c0
 // ----------------------------------------------------------------------------
-void grapher::ActorConvertorIntFloat::Destroy(grapher::ActorConvertorIntFloat::Self *self)
-{
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2094268);
-  grapher::ActorBase::Destroy(self);
-}
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorConvertorIntFloat::Destroy_ea13a1b40  (binary VA: 0x13a1b40)
-// Original: grapher::ActorConvertorIntFloat::~ActorConvertorIntFloat
-// ----------------------------------------------------------------------------
-void grapher::ActorConvertorIntFloat::Destroy_ea13a1b40(grapher::ActorConvertorIntFloat::Self *self)
-{
-  grapher::ActorConvertorIntFloat::Destroy(self);
-  opDelete(self);
-}
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorConvertorIntFloat::Init  (binary VA: 0x13a29c0)
-// Original: grapher::ActorConvertorIntFloat::Init
-// ----------------------------------------------------------------------------
-int grapher::ActorConvertorIntFloat::Init(grapher::ActorConvertorIntFloat::Self *self)
+void grapher::ActorConvertorIntFloat::Init()
 {
   void *v1;
   void *v2;
@@ -43,7 +19,6 @@ int grapher::ActorConvertorIntFloat::Init(grapher::ActorConvertorIntFloat::Self 
   void *v9;
   void *v10;
   void *v11;
-  int result;
   void *v13;
   union { void *v14; void *v15; void *v16; };
   alignas(16) int v17;
@@ -62,9 +37,9 @@ int grapher::ActorConvertorIntFloat::Init(grapher::ActorConvertorIntFloat::Self 
   alignas(16) int v30;
   int v31[4];
 
-  grapher::ActorBase::SetArraySize(self, 2, 3);
+  this->SetArraySize(2, 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), "Convert Int to Float", (int)(uintptr_t)(&v17));
-  grapher::ActorBase::SetDisplayName(self, &v26);
+  this->SetDisplayName(&v26);
   v1 = (void *)(v26 - 12);
   if ( (uint32_t *)(v26 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v26 - 4), 0xFFFFFFFF) <= 0 )
@@ -72,7 +47,7 @@ int grapher::ActorConvertorIntFloat::Init(grapher::ActorConvertorIntFloat::Self 
     g4_std::string::Rep::M_destroy(v1);
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), "In", (int)(uintptr_t)(&v17) + 1);
-  grapher::ActorBase::AddPin(self, 0, &v27, 1, -1);
+  this->AddPin(0, &v27, true, -1);
   v2 = (void *)(v27 - 12);
   if ( (uint32_t *)(v27 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v27 - 4), 0xFFFFFFFF) <= 0 )
@@ -80,7 +55,7 @@ int grapher::ActorConvertorIntFloat::Init(grapher::ActorConvertorIntFloat::Self 
     g4_std::string::Rep::M_destroy(v2);
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v28), "Out", (int)(uintptr_t)(&v17) + 2);
-  grapher::ActorBase::AddPin(self, 1, &v28, 0, -1);
+  this->AddPin(1, &v28, false, -1);
   v3 = (void *)(v28 - 12);
   if ( (uint32_t *)(v28 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v28 - 4), 0xFFFFFFFF) <= 0 )
@@ -90,9 +65,9 @@ int grapher::ActorConvertorIntFloat::Init(grapher::ActorConvertorIntFloat::Self 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v21), (char *)&unk_1B15112, (int)(uintptr_t)(&v18) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v20), "In", (int)(uintptr_t)(&v17) + 3);
   v14 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorConvertor.cpp", 32);
-  grapher::ActorVariable::Construct(v14, v20, 1, 0);
+  new (v14) grapher::ActorVariable(v20, grapher::ActorVariable::VAR_INT, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v29), "In", (int)(uintptr_t)(&v18));
-  grapher::ActorBase::AddProperty(self, 0, &v29, v14, 1, 1, v21, 1);
+  this->AddProperty(0, &v29, reinterpret_cast<grapher::ActorVariable *>(v14), true, true, v21, 1);
   v4 = (void *)(v29 - 12);
   if ( (uint32_t *)(v29 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v29 - 4), 0xFFFFFFFF) <= 0 )
@@ -114,9 +89,9 @@ int grapher::ActorConvertorIntFloat::Init(grapher::ActorConvertorIntFloat::Self 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v23), "Converted variable", (int)(uintptr_t)(&v19));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v22), "Float Result", (int)(uintptr_t)(&v18) + 2);
   v15 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorConvertor.cpp", 33);
-  grapher::ActorVariable::Construct(v15, v22, 2, 0.0f);
+  new (v15) grapher::ActorVariable(v22, grapher::ActorVariable::VAR_FLOAT, 0.0f);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v30), "Float Result", (int)(uintptr_t)(&v18) + 3);
-  grapher::ActorBase::AddProperty(self, 1, &v30, v15, 1, 1, v23, 2);
+  this->AddProperty(1, &v30, reinterpret_cast<grapher::ActorVariable *>(v15), true, true, v23, 2);
   v7 = (void *)(v30 - 12);
   if ( (uint32_t *)(v30 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v30 - 4), 0xFFFFFFFF) <= 0 )
@@ -138,9 +113,9 @@ int grapher::ActorConvertorIntFloat::Init(grapher::ActorConvertorIntFloat::Self 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v25), "Converted variable", (int)(uintptr_t)(&v19) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v24), "Double Result", (int)(uintptr_t)(&v19) + 1);
   v16 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorConvertor.cpp", 34);
-  grapher::ActorVariable::Construct(v16, v24, 3, 0.0);  // double overload (x86 passes the double as two dwords)
+  new (v16) grapher::ActorVariable(v24, grapher::ActorVariable::VAR_DOUBLE, 0.0);  // double overload (x86 passes the double as two dwords)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v31), "Double Result", (int)(uintptr_t)(&v19) + 2);
-  grapher::ActorBase::AddProperty(self, 2, v31, v16, 1, 0, v25, 2);
+  this->AddProperty(2, v31, reinterpret_cast<grapher::ActorVariable *>(v16), true, false, v25, 2);
   v10 = (void *)(v31[0] - 12);
   if ( (uint32_t *)(v31[0] - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v31[0] - 4), 0xFFFFFFFF) <= 0 )
@@ -153,51 +128,10 @@ int grapher::ActorConvertorIntFloat::Init(grapher::ActorConvertorIntFloat::Self 
   {
     g4_std::string::Rep::M_destroy(v11);
   }
-  result = v25[0];
   v13 = (void *)(v25[0] - 12);
   if ( (uint32_t *)(v25[0] - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v25[0] - 4), 0xFFFFFFFF) <= 0 )
   {
-    { g4_std::string::Rep::M_destroy(v13); return 0; }
+    g4_std::string::Rep::M_destroy(v13);
   }
-  return result;
 }
-
-
-
-// ============================================================================
-// Address:   0x13a3020 (size: 173 bytes)
-// Symbol:    _ZN7grapher22ActorConvertorIntFloatC1Ej
-// Demangled: grapher::ActorConvertorIntFloat::ActorConvertorIntFloat(unsigned int)
-// ============================================================================
-// Alternative name is '_ZN7grapher22ActorConvertorIntFloatC2Ej'
-void (**grapher::ActorConvertorIntFloat::Construct(
-        grapher::ActorConvertorIntFloat::Self *self,
-        unsigned int a2))(grapher::ActorConvertorIntFloat::Self * self)
-{
-  void *v2;
-  uint16_t v4[3];
-
-  grapher::ActorBase::Construct(self, a2);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2094268);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v4[1]), "Convertors", (int)(uintptr_t)(v4));
-  grapher::ActorBase::SetCategoryName(self, &v4[1]);
-  v2 = (void *)(*(uint32_t *)&v4[1] - 12);
-  if ( (uint32_t *)(*(uint32_t *)&v4[1] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(*(uint32_t *)&v4[1] - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v2);
-  }
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2094168);
-  return (void (**)(grapher::ActorConvertorIntFloat::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2094168));
-}
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorConvertorIntFloat::Event  (binary VA: 0x13a32e0)
-// Original: grapher::ActorConvertorIntFloat::Event
-// ----------------------------------------------------------------------------
-int grapher::ActorConvertorIntFloat::Event(grapher::ActorConvertorIntFloat::Self *self, int a2, grapher::ActorContext::Self *a3)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_13a32e0)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
-}
-
-

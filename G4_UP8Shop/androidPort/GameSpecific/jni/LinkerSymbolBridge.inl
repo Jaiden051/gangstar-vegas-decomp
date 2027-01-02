@@ -331,18 +331,7 @@ __asm__(
   "  b _Z11sub_1904890i\n"
   ".thumb\n"
 );
-// grapher::ActorManager::Destroy(void*) -> grapher::ActorManager::Destroy(grapher::ActorManager::Self*)
-__asm__(
-  ".section .text.g4_bridge_17,\"ax\",%progbits\n"
-  ".syntax unified\n"
-  ".arm\n"
-  ".balign 4\n"
-  ".globl _ZN7grapher12ActorManager7DestroyEPv\n"
-  ".type _ZN7grapher12ActorManager7DestroyEPv, %function\n"
-  "_ZN7grapher12ActorManager7DestroyEPv:\n"
-  "  b _ZN7grapher12ActorManager7DestroyEPNS0_4SelfE\n"
-  ".thumb\n"
-);
+// Stage 1 Wave 1B: g4_bridge_17 (ActorManager::Destroy(void*)) retired; GrapherCore.h provides inline bridge and Recovered/*.c binds _ZN7grapher12ActorManagerD1Ev directly.
 // sub_785B80(...) -> sub_785B80(int)
 __asm__(
   ".section .text.g4_bridge_18,\"ax\",%progbits\n"

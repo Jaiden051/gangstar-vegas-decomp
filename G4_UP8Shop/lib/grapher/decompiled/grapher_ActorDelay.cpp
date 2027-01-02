@@ -2,36 +2,11 @@
 #include "Core/Utils/DecompTypes.h"
 #include "grapher_ActorDelay.h"
 
-
-// recovered bodies (sources/Recovered)
-extern "C" void g4r_13a5160(void);
-extern "C" void g4r_13a6000(void);
-
 // ----------------------------------------------------------------------------
-// Function: grapher::ActorDelay::Destroy  (binary VA: 0x13a4340)
-// Original: grapher::ActorDelay::~ActorDelay
+// Function: grapher::ActorDelay::Init
+// Binary VA: 0x13a43b0
 // ----------------------------------------------------------------------------
-void grapher::ActorDelay::Destroy(grapher::ActorDelay::Self *self)
-{
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20942A8);
-  grapher::ActorBase::Destroy(self);
-}
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorDelay::Destroy_ea13a4370  (binary VA: 0x13a4370)
-// Original: grapher::ActorDelay::~ActorDelay
-// ----------------------------------------------------------------------------
-void grapher::ActorDelay::Destroy_ea13a4370(grapher::ActorDelay::Self *self)
-{
-  grapher::ActorDelay::Destroy(self);
-  opDelete(self);
-}
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorDelay::Init  (binary VA: 0x13a43b0)
-// Original: grapher::ActorDelay::Init
-// ----------------------------------------------------------------------------
-int grapher::ActorDelay::Init(grapher::ActorDelay::Self *self)
+void grapher::ActorDelay::Init()
 {
   void *v1;
   void *v2;
@@ -48,9 +23,8 @@ int grapher::ActorDelay::Init(grapher::ActorDelay::Self *self)
   void *v13;
   void *v14;
   void *v15;
-  int result;
   void *v17;
-  union { void *v18; void *v19; void *v20; };
+  union { grapher::ActorVariable *v18; grapher::ActorVariable *v19; grapher::ActorVariable *v20; };
   alignas(16) int v21;
   int v22;
   alignas(8) int v23;
@@ -72,9 +46,9 @@ int grapher::ActorDelay::Init(grapher::ActorDelay::Self *self)
   alignas(8) int v39;
   int v40[4];
 
-  grapher::ActorBase::SetArraySize(self, 5, 3);
+  this->SetArraySize(5, 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v31), "Delay (%Delay) [C]", (int)(uintptr_t)(&v21));
-  grapher::ActorBase::SetDisplayName(self, &v31);
+  this->SetDisplayName(&v31);
   v1 = (void *)(v31 - 12);
   if ( (uint32_t *)(v31 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v31 - 4), 0xFFFFFFFF) <= 0 )
@@ -82,7 +56,7 @@ int grapher::ActorDelay::Init(grapher::ActorDelay::Self *self)
     g4_std::string::Rep::M_destroy(v1);
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v32), "Timing", (int)(uintptr_t)(&v21) + 1);
-  grapher::ActorBase::SetCategoryName(self, &v32);
+  this->SetCategoryName(&v32);
   v2 = (void *)(v32 - 12);
   if ( (uint32_t *)(v32 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v32 - 4), 0xFFFFFFFF) <= 0 )
@@ -90,7 +64,7 @@ int grapher::ActorDelay::Init(grapher::ActorDelay::Self *self)
     g4_std::string::Rep::M_destroy(v2);
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v33), "Start", (int)(uintptr_t)(&v21) + 2);
-  grapher::ActorBase::AddPin(self, 0, &v33, 1, -1);
+  this->AddPin(0, &v33, true, -1);
   v3 = (void *)(v33 - 12);
   if ( (uint32_t *)(v33 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v33 - 4), 0xFFFFFFFF) <= 0 )
@@ -98,7 +72,7 @@ int grapher::ActorDelay::Init(grapher::ActorDelay::Self *self)
     g4_std::string::Rep::M_destroy(v3);
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v34), "Pause", (int)(uintptr_t)(&v21) + 3);
-  grapher::ActorBase::AddPin(self, 1, &v34, 1, -1);
+  this->AddPin(1, &v34, true, -1);
   v4 = (void *)(v34 - 12);
   if ( (uint32_t *)(v34 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v34 - 4), 0xFFFFFFFF) <= 0 )
@@ -106,7 +80,7 @@ int grapher::ActorDelay::Init(grapher::ActorDelay::Self *self)
     g4_std::string::Rep::M_destroy(v4);
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v35), "Stop", (int)(uintptr_t)(&v22));
-  grapher::ActorBase::AddPin(self, 2, &v35, 1, -1);
+  this->AddPin(2, &v35, true, -1);
   v5 = (void *)(v35 - 12);
   if ( (uint32_t *)(v35 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v35 - 4), 0xFFFFFFFF) <= 0 )
@@ -114,7 +88,7 @@ int grapher::ActorDelay::Init(grapher::ActorDelay::Self *self)
     g4_std::string::Rep::M_destroy(v5);
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v36), "Out", (int)(uintptr_t)(&v22) + 1);
-  grapher::ActorBase::AddPin(self, 3, &v36, 0, -1);
+  this->AddPin(3, &v36, false, -1);
   v6 = (void *)(v36 - 12);
   if ( (uint32_t *)(v36 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v36 - 4), 0xFFFFFFFF) <= 0 )
@@ -122,7 +96,7 @@ int grapher::ActorDelay::Init(grapher::ActorDelay::Self *self)
     g4_std::string::Rep::M_destroy(v6);
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v37), "Delay", (int)(uintptr_t)(&v22) + 2);
-  grapher::ActorBase::AddPin(self, 4, &v37, 0, -1);
+  this->AddPin(4, &v37, false, -1);
   v7 = (void *)(v37 - 12);
   if ( (uint32_t *)(v37 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v37 - 4), 0xFFFFFFFF) <= 0 )
@@ -131,10 +105,10 @@ int grapher::ActorDelay::Init(grapher::ActorDelay::Self *self)
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v26), (char *)&unk_1B15112, (int)(uintptr_t)(&v23) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v25), "Delay (ms)", (int)(uintptr_t)(&v22) + 3);
-  v18 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorDelay.cpp", 40);
-  grapher::ActorVariable::Construct(v18, v25, 1, 0);
+  v18 = new ((void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorDelay.cpp", 40))
+    grapher::ActorVariable(v25, grapher::ActorVariable::VAR_INT, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v38), "Delay", (int)(uintptr_t)(&v23));
-  grapher::ActorBase::AddProperty(self, 0, &v38, v18, 1, 1, v26, 1);
+  this->AddProperty(0, &v38, v18, true, true, v26, 1);
   v8 = (void *)(v38 - 12);
   if ( (uint32_t *)(v38 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v38 - 4), 0xFFFFFFFF) <= 0 )
@@ -155,10 +129,10 @@ int grapher::ActorDelay::Init(grapher::ActorDelay::Self *self)
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v28), "Elapsed time", (int)(uintptr_t)(&v24));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v27), "Elapsed (ms)", (int)(uintptr_t)(&v23) + 2);
-  v19 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorDelay.cpp", 41);
-  grapher::ActorVariable::Construct(v19, v27, 1, 0);
+  v19 = new ((void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorDelay.cpp", 41))
+    grapher::ActorVariable(v27, grapher::ActorVariable::VAR_INT, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v39), "Elapsed", (int)(uintptr_t)(&v23) + 3);
-  grapher::ActorBase::AddProperty(self, 1, &v39, v19, 1, 0, v28, 2);
+  this->AddProperty(1, &v39, v19, true, false, v28, 2);
   v11 = (void *)(v39 - 12);
   if ( (uint32_t *)(v39 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v39 - 4), 0xFFFFFFFF) <= 0 )
@@ -179,10 +153,10 @@ int grapher::ActorDelay::Init(grapher::ActorDelay::Self *self)
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v30), (char *)&unk_1B15112, (int)(uintptr_t)(&v24) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v29), "Start will Restart", (int)(uintptr_t)(&v24) + 1);
-  v20 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorDelay.cpp", 42);
-  grapher::ActorVariable::Construct(v20, v29, 0, 0);
+  v20 = new ((void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorDelay.cpp", 42))
+    grapher::ActorVariable(v29, grapher::ActorVariable::VAR_BOOL, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v40), "Start will restart", (int)(uintptr_t)(&v24) + 2);
-  grapher::ActorBase::AddProperty(self, 2, v40, v20, 0, 0, v30, 1);
+  this->AddProperty(2, v40, v20, false, false, v30, 1);
   v14 = (void *)(v40[0] - 12);
   if ( (uint32_t *)(v40[0] - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v40[0] - 4), 0xFFFFFFFF) <= 0 )
@@ -195,32 +169,22 @@ int grapher::ActorDelay::Init(grapher::ActorDelay::Self *self)
   {
     g4_std::string::Rep::M_destroy(v15);
   }
-  result = v30[0];
   v17 = (void *)(v30[0] - 12);
   if ( (uint32_t *)(v30[0] - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v30[0] - 4), 0xFFFFFFFF) <= 0 )
   {
-    { g4_std::string::Rep::M_destroy(v17); return 0; }
+    g4_std::string::Rep::M_destroy(v17);
   }
-  return result;
 }
 
 // ----------------------------------------------------------------------------
-// Function: grapher::ActorDelay::Update  (binary VA: 0x13a5160)
-// Original: grapher::ActorDelay::Update
+// Function: grapher::ActorDelay::ActorDelay
+// Binary VA: 0x13a5a90
 // ----------------------------------------------------------------------------
-int * grapher::ActorDelay::Update(grapher::ActorDelay::Self *self, int a2, grapher::ActorContext::Self *a3)
+grapher::ActorDelay::ActorDelay(uint32_t uniqueId)
+  : ActorBase(uniqueId), m_field34(0), m_field38(0), m_field3C(false)
 {
-  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_13a5160)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
-}
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorDelay::Construct  (binary VA: 0x13a5a90)
-// Original: grapher::ActorDelay::ActorDelay
-// ----------------------------------------------------------------------------
-grapher::ActorDelay::Self * grapher::ActorDelay::Construct(grapher::ActorDelay::Self *self, unsigned int a2)
-{
-  char *v2;
+  void *v2;
   uint32_t *v3;
   uint32_t *v4;
   uint32_t *v5;
@@ -228,7 +192,7 @@ grapher::ActorDelay::Self * grapher::ActorDelay::Construct(grapher::ActorDelay::
   uint32_t *v7;
   uint32_t *v8;
   int v9;
-  char *v10;
+  void *v10;
   uint32_t *v11;
   uint32_t *v12;
   uint32_t *v13;
@@ -236,13 +200,12 @@ grapher::ActorDelay::Self * grapher::ActorDelay::Construct(grapher::ActorDelay::
   uint32_t *v15;
   uint32_t *v16;
   uint32_t *v17;
-  char *v18;
+  void *v18;
   uint32_t *v19;
   int v20;
   int v21;
   uint32_t *v22;
   uint32_t *v23;
-  grapher::ActorDelay::Self *result;
   uint32_t *v25;
   uint32_t *v26;
   uint32_t *v27;
@@ -253,21 +216,16 @@ grapher::ActorDelay::Self * grapher::ActorDelay::Construct(grapher::ActorDelay::
   uint32_t *v32;
   uint32_t *v33;
   int v34;
-  char v35;
+  uint8_t v35;
   int v36[3];
   unsigned int v37[2];
   unsigned int v38[2];
   unsigned int v39[2];
 
-  grapher::ActorBase::Construct(self, a2);
-  *((uint32_t *)self + 13) = 0;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_20942A8);
-  *((uint32_t *)self + 14) = 0;
-  *((uint8_t *)self + 60) = 0;
-  v2 = (char *)self + 56;
+  v2 = &this->m_field38;
   if ( byte_20D6700 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6700) != 0 )
   {
-    grapher::ActorContext::Construct((grapher::ActorContext::Self *)&unk_20D6720, "default");
+    new (&unk_20D6720) grapher::ActorContext("default");
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D6700);
     __cxa_atexit((void (*)(void *))grapher::ActorContext::Destroy, &unk_20D6720, &unk_20D1280);
   }
@@ -330,20 +288,20 @@ LABEL_16:
   {
 LABEL_63:
     v32 = v5;
-    v37[0] = (unsigned int)(uintptr_t)(self) + 56;
+    v37[0] = (unsigned int)(uintptr_t)(&this->m_field38);
     v37[1] = 0;
-    sub_13A4C00(v36, &dword_20D6724, v8, v37);
+    grapher::ActorDelay_InsertCustomVarNode(v36, &dword_20D6724, v8, v37);
     v8 = (uint32_t *)v36[0];
     v5 = v32;
   }
   v8[5] = (uint32_t)(uintptr_t)(v5);
-  v9 = *((uint32_t *)self + 13);
-  *((uint32_t *)self + 14) = 0;
+  v9 = this->m_field34;
+  this->m_field38 = 0;
   v34 = v9;
-  v10 = (char *)self + 52;
+  v10 = &this->m_field34;
   if ( byte_20D6700 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6700) != 0 )
   {
-    grapher::ActorContext::Construct((grapher::ActorContext::Self *)&unk_20D6720, "default");
+    new (&unk_20D6720) grapher::ActorContext("default");
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D6700);
     __cxa_atexit((void (*)(void *))grapher::ActorContext::Destroy, &unk_20D6720, &unk_20D1280);
   }
@@ -406,23 +364,23 @@ LABEL_33:
   {
 LABEL_64:
     v33 = v13;
-    v38[0] = (unsigned int)(uintptr_t)(self) + 52;
+    v38[0] = (unsigned int)(uintptr_t)(&this->m_field34);
     v38[1] = 0;
-    sub_13A4C00(v36, &dword_20D6724, v16, v38);
+    grapher::ActorDelay_InsertCustomVarNode(v36, &dword_20D6724, v16, v38);
     v16 = (uint32_t *)v36[0];
     v13 = v33;
   }
   v16[5] = (uint32_t)(uintptr_t)(v13);
-  *((uint32_t *)self + 13) = v34;
-  v35 = *((uint8_t *)self + 60);
+  this->m_field34 = v34;
+  v35 = this->m_field3C ? 1u : 0u;
   if ( byte_20D6700 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6700) != 0 )
   {
-    grapher::ActorContext::Construct((grapher::ActorContext::Self *)&unk_20D6720, "default");
+    new (&unk_20D6720) grapher::ActorContext("default");
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D6700);
     __cxa_atexit((void (*)(void *))grapher::ActorContext::Destroy, &unk_20D6720, &unk_20D1280);
   }
   v17 = (uint32_t *)dword_20D672C;
-  v18 = (char *)self + 60;
+  v18 = &this->m_field3C;
   if ( dword_20D672C == 0 )
     goto LABEL_54;
   v19 = (uint32_t *)(&unk_20D6728);
@@ -477,29 +435,16 @@ LABEL_54:
   }
   while ( v22 != nullptr );
 LABEL_50:
-  result = (grapher::ActorDelay::Self *)&unk_20D6728;
   if ( v23 == (uint32_t *)&unk_20D6728 || v23[4] > (unsigned int)(uintptr_t)(v18) )
   {
 LABEL_52:
     v31 = v20;
-    v39[0] = (unsigned int)(uintptr_t)(self) + 60;
+    v39[0] = (unsigned int)(uintptr_t)(&this->m_field3C);
     v39[1] = 0;
-    result = (grapher::ActorDelay::Self *)sub_13A4C00(v36, &dword_20D6724, v23, v39);
+    grapher::ActorDelay_InsertCustomVarNode(v36, &dword_20D6724, v23, v39);
     v23 = (uint32_t *)v36[0];
     v20 = v31;
   }
   v23[5] = v20;
-  *((uint8_t *)self + 60) = v35;
-  return result;
+  this->m_field3C = (v35 != 0);
 }
-
-// ----------------------------------------------------------------------------
-// Function: grapher::ActorDelay::Event  (binary VA: 0x13a6000)
-// Original: grapher::ActorDelay::Event
-// ----------------------------------------------------------------------------
-int * grapher::ActorDelay::Event(grapher::ActorDelay::Self *self, int *a2, grapher::ActorContext::Self *a3)
-{
-  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_13a6000)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
-}
-
-

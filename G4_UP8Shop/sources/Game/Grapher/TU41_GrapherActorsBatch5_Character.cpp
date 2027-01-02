@@ -873,11 +873,16 @@ g4_cxa_guard_t * sub_C5BDB0(uint32_t *a1)
     sub_193A6F0(v8, a1, 0, v2);
     if ( byte_20D6758 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6758) != 0 )
     {
-      grapher::DebugConstants::Construct((grapher::DebugConstants::Self *)&unk_20D6760);
+      new (&unk_20D6760) grapher::DebugConstants();
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D6758);
-      __cxa_atexit((void (*)(void *))grapher::DebugConstants::Destroy, &unk_20D6760, &unk_20D1280);
+      __cxa_atexit(
+        +[](void *p) { reinterpret_cast<grapher::DebugConstants *>(p)->~DebugConstants(); },
+        &unk_20D6760,
+        &unk_20D1280);
     }
-    Constant = grapher::DebugConstants::GetConstant(&unk_20D6760, v8, v9);
+    Constant = reinterpret_cast<grapher::DebugConstants *>(&unk_20D6760)->GetConstant(
+      reinterpret_cast<const char **>(v8),
+      reinterpret_cast<const char **>(v9));
     v3 = (grapher::HolderT<int> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
     *(uint32_t *)v3 = (uint32_t)(uintptr_t)(&off_205C508);
     grapher::HolderT_int_id_fe4c74::From(v3, &Constant);

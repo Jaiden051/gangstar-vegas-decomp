@@ -4,71 +4,72 @@
 extern "C" void g4r_13b51a0(void);
 
 // ----------------------------------------------------------------------------
-// Function: grapher::PinInfo::GetName  (binary VA: 0x13b50e0)
-// Original: grapher::PinInfo::GetName
+// Function: grapher::PinInfo::GetName
+// Binary VA: 0x13b50e0
 // ----------------------------------------------------------------------------
-int * grapher::PinInfo::GetName(grapher::PinInfo::Self *self)
+int * grapher::PinInfo::GetName()
 {
   int *result;
 
   result = (int *)(&dword_2119210);
-  if ( *((uint32_t *)self + 1) != 0 )
-    return *((int **)self + 1);
+  if ( m_debugInfos != nullptr )
+    return reinterpret_cast<int *>(m_debugInfos);
   return result;
 }
 
 // ----------------------------------------------------------------------------
-// Function: grapher::PinInfo::Construct  (binary VA: 0x13b5100)
-// Original: grapher::PinInfo::PinInfo
+// Function: grapher::PinInfo::PinInfo
+// Binary VA: 0x13b5100
 // ----------------------------------------------------------------------------
-grapher::PinInfo::Self * grapher::PinInfo::Construct(grapher::PinInfo::Self *self)
+grapher::PinInfo::PinInfo()
+  : m_id(-1)
+  , m_debugInfos(nullptr)
 {
-  grapher::PinInfo::Self *result;
   int v2;
-  char *v3;
   int v4;
 
-  *(uint32_t *)self = -1;
-  *((uint32_t *)self + 1) = 0;
-  result = (grapher::PinInfo::Self *)grapher::IsGrapherModeOn((grapher::Self *)&dword_20);
-  if ( (uint8_t)(uintptr_t)result != 0 )
+  if ( grapher::IsGrapherModeOn(0x20u) )
   {
     v2 = gll_operator_new(0x14u, "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorBase.cpp", 45);
-    result = (grapher::PinInfo::Self *)g4_std::string::construct_from_cstr(v2, "invalid", (int)(uintptr_t)(&v4));
+    g4_std::string::construct_from_cstr(v2, "invalid", (int)(uintptr_t)(&v4));
     *(uint8_t *)(v2 + 4) = 0;
     *(uint32_t *)(v2 + 8) = -1;
     *(uint32_t *)(v2 + 12) = 0;
     *(uint8_t *)(v2 + 16) = 0;
-    *((uint32_t *)self + 1) = v2;
+    m_debugInfos = reinterpret_cast<DebugInfos *>(static_cast<uintptr_t>(v2));
   }
-  return result;
 }
 
 // ----------------------------------------------------------------------------
-// Function: grapher::PinInfo::Construct  (binary VA: 0x13b51a0)
-// Original: grapher::PinInfo::PinInfo
+// Function: grapher::PinInfo::PinInfo
+// Binary VA: 0x13b51a0
 // ----------------------------------------------------------------------------
-int grapher::PinInfo::Construct(uint32_t *a1, int a2, int a3, char a4, int a5)
+grapher::PinInfo::PinInfo(const void *name, int32_t id, bool isInput, int32_t minConns)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_13b51a0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
+  reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_13b51a0)(
+      (uint32_t)(uintptr_t)this,
+      (uint32_t)(uintptr_t)name,
+      (uint32_t)id,
+      (uint32_t)(uint8_t)isInput,
+      (uint32_t)minConns);
 }
 
 // ----------------------------------------------------------------------------
-// Function: grapher::PinInfo::opAssign  (binary VA: 0x13b5250)
-// Original: grapher::PinInfo::operator=
+// Function: grapher::PinInfo::operator=
+// Binary VA: 0x13b5250
 // ----------------------------------------------------------------------------
-grapher::PinInfo::Self * grapher::PinInfo::opAssign(grapher::PinInfo::Self *self, const grapher::PinInfo::Self *a2)
+grapher::PinInfo & grapher::PinInfo::operator=(const PinInfo &other)
 {
   int v2;
   int v3;
 
-  if ( self != a2 )
+  if ( this != &other )
   {
-    v2 = *((uint32_t *)self + 1);
-    *(uint32_t *)self = *(uint32_t *)a2;
+    v2 = (int)(uintptr_t)(m_debugInfos);
+    m_id = other.m_id;
     if ( v2 != 0 )
     {
-      v3 = *((uint32_t *)a2 + 1);
+      v3 = (int)(uintptr_t)(other.m_debugInfos);
       g4_std::string::assign_str(v2, v3);
       *(uint8_t *)(v2 + 4) = *(uint8_t *)(v3 + 4);
       *(uint32_t *)(v2 + 8) = *(uint32_t *)(v3 + 8);
@@ -76,20 +77,21 @@ grapher::PinInfo::Self * grapher::PinInfo::opAssign(grapher::PinInfo::Self *self
       *(uint8_t *)(v2 + 16) = *(uint8_t *)(v3 + 16);
     }
   }
-  return self;
+  return *this;
 }
 
 // ----------------------------------------------------------------------------
-// Function: grapher::PinInfo::Construct  (binary VA: 0x13b52d0)
-// Original: grapher::PinInfo::PinInfo
+// Function: grapher::PinInfo::PinInfo
+// Binary VA: 0x13b52d0
 // ----------------------------------------------------------------------------
-grapher::PinInfo::Self * grapher::PinInfo::Construct(grapher::PinInfo::Self *self, const grapher::PinInfo::Self *a2)
+grapher::PinInfo::PinInfo(const PinInfo &other)
+  : m_id(-1)
+  , m_debugInfos(nullptr)
 {
   int v2;
-  grapher::PinInfo::Self *v4;
   int v5;
 
-  if ( (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)&dword_20) != 0 )
+  if ( grapher::IsGrapherModeOn(0x20u) )
   {
     v2 = gll_operator_new(0x14u, "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorBase.cpp", 61);
     g4_std::string::construct_from_cstr(v2, "invalid", (int)(uintptr_t)(&v5));
@@ -97,9 +99,7 @@ grapher::PinInfo::Self * grapher::PinInfo::Construct(grapher::PinInfo::Self *sel
     *(uint32_t *)(v2 + 8) = -1;
     *(uint32_t *)(v2 + 12) = 0;
     *(uint8_t *)(v2 + 16) = 0;
-    *((uint32_t *)self + 1) = v2;
+    m_debugInfos = reinterpret_cast<DebugInfos *>(static_cast<uintptr_t>(v2));
   }
-  return grapher::PinInfo::opAssign(self, a2);
+  *this = other;
 }
-
-

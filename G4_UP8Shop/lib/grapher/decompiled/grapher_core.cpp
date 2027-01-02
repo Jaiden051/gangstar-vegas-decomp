@@ -71,7 +71,7 @@ int grapher::GetAttr(int a1, int a2, glf::Self *a3)
 // Function: grapher::Stricmp  (binary VA: 0x13cd120)
 // Original: grapher::Stricmp
 // ----------------------------------------------------------------------------
-int grapher::Stricmp(grapher::Self *self, const char *a2)
+int grapher::Stricmp(const char *s1, const char *s2)
 {
   char v2;
   char v3; // si
@@ -82,8 +82,8 @@ int grapher::Stricmp(grapher::Self *self, const char *a2)
 
   for ( i = 0; ; ++i )
   {
-    v2 = *((uint8_t *)self + i);
-    v3 = a2[i];
+    v2 = s1[i];
+    v3 = s2[i];
     v4 = v2;
     if ( (unsigned int)v2 <= 0xFF )
       v4 = *(int16_t *)(tolower_tab_ + 2 * v2 + 2);
@@ -91,7 +91,7 @@ int grapher::Stricmp(grapher::Self *self, const char *a2)
     if ( (unsigned int)v3 <= 0xFF )
       v5 = *(int16_t *)(tolower_tab_ + 2 * v3 + 2);
     result = v4 - v5;
-    if ( result != 0 || *((uint8_t *)self + i) == 0 )
+    if ( result != 0 || s1[i] == 0 )
       break;
     if ( v3 == 0 )
       return 0;
@@ -112,63 +112,39 @@ int grapher::NewVariableUniqueId()
 // Function: grapher::SetGrapherMode  (binary VA: 0x13d46b0)
 // Original: grapher::SetGrapherMode
 // ----------------------------------------------------------------------------
-grapher::Self * grapher::SetGrapherMode(grapher::Self *self)
+uint32_t grapher::SetGrapherMode(uint32_t mode)
 {
-  if ( byte_20D5B50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
-  {
-    grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-    __cxa_atexit((void (*)(void *))grapher::ActorManager::Destroy, &unk_20D5B60, &unk_20D1280);
-  }
-  dword_20D5BE0 = (int)(uintptr_t)(self);
-  return self;
+  grapher::ActorManager::GetInstance()->m_grapherMode = mode;
+  return mode;
 }
 
 // ----------------------------------------------------------------------------
 // Function: grapher::IsGrapherModeOn  (binary VA: 0x13d4740)
 // Original: grapher::IsGrapherModeOn
 // ----------------------------------------------------------------------------
-bool grapher::IsGrapherModeOn(grapher::Self *self)
+bool grapher::IsGrapherModeOn(uint32_t mode)
 {
-  if ( byte_20D5B50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
-  {
-    grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-    __cxa_atexit((void (*)(void *))grapher::ActorManager::Destroy, &unk_20D5B60, &unk_20D1280);
-  }
-  return self == (grapher::Self *)((unsigned int)(uintptr_t)(self) & dword_20D5BE0);
+  return mode == (mode & grapher::ActorManager::GetInstance()->m_grapherMode);
 }
 
 // ----------------------------------------------------------------------------
 // Function: grapher::AddGrapherMode  (binary VA: 0x13d47e0)
 // Original: grapher::AddGrapherMode
 // ----------------------------------------------------------------------------
-grapher::Self * grapher::AddGrapherMode(grapher::Self *self)
+uint32_t grapher::AddGrapherMode(uint32_t mode)
 {
-  if ( byte_20D5B50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
-  {
-    grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-    __cxa_atexit((void (*)(void *))grapher::ActorManager::Destroy, &unk_20D5B60, &unk_20D1280);
-  }
-  dword_20D5BE0 |= (unsigned int)(uintptr_t)(self);
-  return self;
+  grapher::ActorManager::GetInstance()->m_grapherMode |= mode;
+  return mode;
 }
 
 // ----------------------------------------------------------------------------
 // Function: grapher::RemoveGrapherMode  (binary VA: 0x13d4870)
 // Original: grapher::RemoveGrapherMode
 // ----------------------------------------------------------------------------
-unsigned int grapher::RemoveGrapherMode(grapher::Self *self)
+uint32_t grapher::RemoveGrapherMode(uint32_t mode)
 {
-  if ( byte_20D5B50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
-  {
-    grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-    __cxa_atexit((void (*)(void *))grapher::ActorManager::Destroy, &unk_20D5B60, &unk_20D1280);
-  }
-  dword_20D5BE0 &= ~(unsigned int)(uintptr_t)(self);
-  return ~(unsigned int)(uintptr_t)(self);
+  grapher::ActorManager::GetInstance()->m_grapherMode &= ~mode;
+  return ~mode;
 }
 
 

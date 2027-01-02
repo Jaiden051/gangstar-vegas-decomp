@@ -1173,7 +1173,9 @@ int sub_C6A620_eac6a620(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
 void sub_C6A920_eac6a920(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 int sub_C6B8B0_eac6b8b0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
 int sub_C6BAA0_eac6baa0(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Self *a3);
-uint32_t * sub_13C1580(uint32_t *a1, grapher::ActorVariable::Self *a2);
+namespace grapher {
+uint32_t *ActorFile_GetVariableValueString(uint32_t *outStringSlot, ActorVariable *var);
+} // namespace grapher
 namespace g4_std { namespace map_void_grapher_ActorContex_7fce1e {
   template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, std::map<void *,grapher::ActorContext::ICVar *> *>::value && g4_can_pass<A2, void *const *>::value), int>::type = 0> inline uint32_t * opIndex(A1 a1, A2 a2) { return g4_std::map_void_grapher_ActorContex_7fce1e::opIndex(g4_arg_cast<std::map<void *,grapher::ActorContext::ICVar *> *>(a1), g4_arg_cast<void *const *>(a2)); }
 } }

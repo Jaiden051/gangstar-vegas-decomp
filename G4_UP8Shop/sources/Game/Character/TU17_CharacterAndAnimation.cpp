@@ -6100,9 +6100,8 @@ unsigned int sub_96DCF0(int a1, int a2)
         do
         {
           ++v6;
-          grapher::ActorInputEvent::Event(
-            (grapher::ActorInputEvent::Self *)(v4 + 12 * v5),
-            *(grapher::ActorContext::Self **)(a2 + 4));
+          reinterpret_cast<grapher::ActorInputEvent *>(v4 + 12 * v5)->Event(
+            reinterpret_cast<grapher::ActorContext *>(*(void **)(a2 + 4)));
           v7 = *(int **)(a1 + 4);
           v5 = v6;
           v4 = *v7;
@@ -6533,9 +6532,8 @@ unsigned int sub_96ED70(int a1, int a2, int a3)
         do
         {
           ++v7;
-          grapher::ActorInputEvent::Event(
-            (grapher::ActorInputEvent::Self *)(v5 + 12 * v6),
-            *(grapher::ActorContext::Self **)(a2 + 4));
+          reinterpret_cast<grapher::ActorInputEvent *>(v5 + 12 * v6)->Event(
+            reinterpret_cast<grapher::ActorContext *>(*(void **)(a2 + 4)));
           v8 = *(int **)(a1 + 4 * (a3 + 4));
           v6 = v7;
           v5 = *v8;
@@ -6594,9 +6592,8 @@ void sub_96EEC0(int a1, int a2)
         do
         {
           ++v7;
-          grapher::ActorInputEvent::Event(
-            (grapher::ActorInputEvent::Self *)(v5 + 12 * v6),
-            *(grapher::ActorContext::Self **)(a2 + 4));
+          reinterpret_cast<grapher::ActorInputEvent *>(v5 + 12 * v6)->Event(
+            reinterpret_cast<grapher::ActorContext *>(*(void **)(a2 + 4)));
           v8 = *(int **)(a1 + 16);
           v6 = v7;
           v5 = *v8;
@@ -6652,9 +6649,8 @@ void sub_96F030(int a1, int a2)
         do
         {
           ++v7;
-          grapher::ActorInputEvent::Event(
-            (grapher::ActorInputEvent::Self *)(v5 + 12 * v6),
-            *(grapher::ActorContext::Self **)(a2 + 4));
+          reinterpret_cast<grapher::ActorInputEvent *>(v5 + 12 * v6)->Event(
+            reinterpret_cast<grapher::ActorContext *>(*(void **)(a2 + 4)));
           v8 = *(int **)(a1 + 24);
           v6 = v7;
           v5 = *v8;
@@ -6710,9 +6706,8 @@ void sub_96F1A0(int a1, int a2)
         do
         {
           ++v7;
-          grapher::ActorInputEvent::Event(
-            (grapher::ActorInputEvent::Self *)(v5 + 12 * v6),
-            *(grapher::ActorContext::Self **)(a2 + 4));
+          reinterpret_cast<grapher::ActorInputEvent *>(v5 + 12 * v6)->Event(
+            reinterpret_cast<grapher::ActorContext *>(*(void **)(a2 + 4)));
           v8 = *(int **)(a1 + 20);
           v6 = v7;
           v5 = *v8;

@@ -9,28 +9,25 @@
 // Decompiled via IDA Pro 9.5 MCP (Hex-Rays)
 // ============================================================================
 
-// ============================================================================
-// Address:   0x13d0990 (size: 57 bytes)
-// Symbol:    _ZN7grapher14DebugConstantsC1Ev
-// Demangled: grapher::DebugConstants::DebugConstants(void)
-// ============================================================================
-// Alternative name is '_ZN7grapher14DebugConstantsC2Ev'
-struct grapher::DebugConstants::Self *grapher::DebugConstants::Construct(grapher::DebugConstants::Self *self)
+// ----------------------------------------------------------------------------
+// Function: grapher::DebugConstants::DebugConstants  (binary VA: 0x13d0990)
+// Original: grapher::DebugConstants::DebugConstants(void)
+// ----------------------------------------------------------------------------
+grapher::DebugConstants::DebugConstants()
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2094C50);
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 6) = 0;
-  *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)((char *)self + 8);
-  *((uint32_t *)self + 5) = (uint32_t)(uintptr_t)((char *)self + 8);
-  return self;
+  m_constants.m_headerColor = 0;
+  m_constants.m_parent = nullptr;
+  m_constants.m_nodeCount = 0;
+  m_constants.m_left = &m_constants.m_headerColor;
+  m_constants.m_right = &m_constants.m_headerColor;
 }
 // ----------------------------------------------------------------------------
 // Function: grapher::DebugConstants::HasConstant  (binary VA: 0x13d09d0)
 // Original: grapher::DebugConstants::HasConstant
 // ----------------------------------------------------------------------------
-bool grapher::DebugConstants::HasConstant(int a1, const char **a2, const char **a3)
+bool grapher::DebugConstants::HasConstant(const char **a2, const char **a3)
 {
+  int a1 = (int)(uintptr_t)this;
   int v3;
   int v4;
   int v5;
@@ -100,8 +97,9 @@ LABEL_13:
 // Function: grapher::DebugConstants::Export  (binary VA: 0x13d0ac0)
 // Original: grapher::DebugConstants::Export
 // ----------------------------------------------------------------------------
-void grapher::DebugConstants::Export(int a1, const char **a2)
+void grapher::DebugConstants::Export(const char **a2)
 {
+  int a1 = (int)(uintptr_t)this;
   int v2;
   int i;
   void *v4;
@@ -117,19 +115,8 @@ void grapher::DebugConstants::Export(int a1, const char **a2)
   uint32_t v14[3];
   int v15[4];
 
-  if ( byte_20D5B50 != 0 || _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) == 0 )
-  {
-    if ( (dword_20D5BE0 & 0x20) == 0 )
-      return;
-  }
-  else
-  {
-    grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-    __cxa_atexit((void (*)(void *))grapher::ActorManager::Destroy, &unk_20D5B60, &unk_20D1280);
-    if ( (dword_20D5BE0 & 0x20) == 0 )
-      return;
-  }
+  if ( (grapher::ActorManager::GetInstance()->m_grapherMode & 0x20) == 0 )
+    return;
   v10 = fopen(*a2, "w");
   v11[0] = (int)(uintptr_t)(&dword_213B814);
   v12[0] = (uint32_t)(uintptr_t)(&dword_213B814);
@@ -188,33 +175,23 @@ void grapher::DebugConstants::Export(int a1, const char **a2)
 }
 
 // ----------------------------------------------------------------------------
-// Function: grapher::DebugConstants::Destroy  (binary VA: 0x13d0e00)
+// Function: grapher::DebugConstants::~DebugConstants  (binary VA: 0x13d0e00)
 // Original: grapher::DebugConstants::~DebugConstants
 // ----------------------------------------------------------------------------
-void grapher::DebugConstants::Destroy(void **self)
+grapher::DebugConstants::~DebugConstants()
 {
-  *self = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_2094C50));
   g4_std::Rb_tree_string_pair_string_const_c4aac7::M_erase(
-    (int)(uintptr_t)(self + 1),
-    *(self + 3));
-}
-
-// ----------------------------------------------------------------------------
-// Function: grapher::DebugConstants::Destroy_ea13d0e40  (binary VA: 0x13d0e40)
-// Original: grapher::DebugConstants::~DebugConstants
-// ----------------------------------------------------------------------------
-void grapher::DebugConstants::Destroy_ea13d0e40(void **self)
-{
-  grapher::DebugConstants::Destroy(self);
-  opDelete(self);
+    (int)(uintptr_t)&m_constants,
+    m_constants.m_parent);
 }
 
 // ----------------------------------------------------------------------------
 // Function: grapher::DebugConstants::AddConstant  (binary VA: 0x13d1850)
 // Original: grapher::DebugConstants::AddConstant
 // ----------------------------------------------------------------------------
-void grapher::DebugConstants::AddConstant(int a1, const char **a2, const char **a3, int a4)
+void grapher::DebugConstants::AddConstant(const char **a2, const char **a3, int a4)
 {
+  int a1 = (int)(uintptr_t)this;
   int v4;
   const char *v5;
   uint32_t *v6;
@@ -242,19 +219,8 @@ void grapher::DebugConstants::AddConstant(int a1, const char **a2, const char **
   RbTreeMap empty_map;
   OuterPair outer_pair;
 
-  if ( byte_20D5B50 != 0 || _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) == 0 )
+  if ( (grapher::ActorManager::GetInstance()->m_grapherMode & 0x20) != 0 )
   {
-    if ( (dword_20D5BE0 & 0x20) != 0 )
-      goto LABEL_6;
-  }
-  else
-  {
-    grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-    __cxa_atexit((void (*)(void *))grapher::ActorManager::Destroy, &unk_20D5B60, &unk_20D1280);
-    if ( (dword_20D5BE0 & 0x20) != 0 )
-    {
-LABEL_6:
       v4 = *(uint32_t *)(a1 + 12);
       if ( v4 != 0 )
       {
@@ -303,7 +269,7 @@ LABEL_28:
           }
           g4_std::string::construct_copy(v15, a3);
           v15[1] = 0;
-          sub_13D0190((char *)v14, v12 + 20, v13, (int)(uintptr_t)(v15));
+          grapher::DebugConstants_InsertInnerMapHinted((char *)v14, v12 + 20, v13, (int)(uintptr_t)(v15));
           v13 = v14[0];
           v11 = (void *)(v15[0] - 12);
           if ( (uint32_t *)(v15[0] - 12) != dword_213B808
@@ -346,7 +312,7 @@ LABEL_31:
         outer_pair.value.header_right = (int *)(v6);
         outer_pair.value.node_count = empty_map.node_count;
       }
-      sub_13D1150(v14, (uint32_t *)(a1 + 4), v12, (int)(uintptr_t)(&outer_pair));
+      grapher::DebugConstants_InsertOuterMapHinted(v14, (uint32_t *)(a1 + 4), v12, (int)(uintptr_t)(&outer_pair));
       v12 = v14[0];
       g4_std::Rb_tree_string_pair_string_const_3d231e::M_erase(
         (int)(uintptr_t)(&outer_pair.value),
@@ -361,7 +327,6 @@ LABEL_31:
         (int)(uintptr_t)(&empty_map),
         empty_map.header_parent);
       goto LABEL_23;
-    }
   }
 }
 
@@ -369,8 +334,9 @@ LABEL_31:
 // Function: grapher::DebugConstants::GetConstant  (binary VA: 0x13d1b70)
 // Original: grapher::DebugConstants::GetConstant
 // ----------------------------------------------------------------------------
-int grapher::DebugConstants::GetConstant(int a1, const char **a2, const char **a3)
+int grapher::DebugConstants::GetConstant(const char **a2, const char **a3)
 {
+  int a1 = (int)(uintptr_t)this;
   int v3;
   int v4;
   const char *v5;
@@ -399,14 +365,8 @@ int grapher::DebugConstants::GetConstant(int a1, const char **a2, const char **a
   RbTreeMap empty_map;
   OuterPair outer_pair;
 
-  if ( byte_20D5B50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
-  {
-    grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-    __cxa_atexit((void (*)(void *))grapher::ActorManager::Destroy, &unk_20D5B60, &unk_20D1280);
-  }
   v3 = -1;
-  if ( (dword_20D5BE0 & 0x20) != 0 && grapher::DebugConstants::HasConstant(a1, a2, a3) )
+  if ( (grapher::ActorManager::GetInstance()->m_grapherMode & 0x20) != 0 && this->HasConstant(a2, a3) )
   {
     v4 = *(uint32_t *)(a1 + 12);
     if ( v4 != 0 )
@@ -456,7 +416,7 @@ LABEL_16:
         }
         g4_std::string::construct_copy(v16, a3);
         v16[1] = 0;
-        sub_13D0190((char *)v15, v13 + 20, v14, (int)(uintptr_t)(v16));
+        grapher::DebugConstants_InsertInnerMapHinted((char *)v15, v13 + 20, v14, (int)(uintptr_t)(v16));
         v14 = v15[0];
         v8 = (void *)(v16[0] - 12);
         if ( (uint32_t *)(v16[0] - 12) != dword_213B808
@@ -497,7 +457,7 @@ LABEL_16:
       outer_pair.value.header_right = (int *)(v10);
       outer_pair.value.node_count = empty_map.node_count;
     }
-    sub_13D1150(v15, (uint32_t *)(a1 + 4), v13, (int)(uintptr_t)(&outer_pair));
+    grapher::DebugConstants_InsertOuterMapHinted(v15, (uint32_t *)(a1 + 4), v13, (int)(uintptr_t)(&outer_pair));
     v13 = v15[0];
     g4_std::Rb_tree_string_pair_string_const_3d231e::M_erase(
       (int)(uintptr_t)(&outer_pair.value),

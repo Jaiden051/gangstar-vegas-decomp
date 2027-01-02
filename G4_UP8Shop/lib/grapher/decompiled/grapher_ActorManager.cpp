@@ -9,15 +9,14 @@ extern "C" void g4r_13c77c0(void);
 extern "C" void g4r_13c90e0(void);
 
 // ----------------------------------------------------------------------------
-// Function: grapher::ActorManager::Construct  (binary VA: 0x13c6010)
+// Function: grapher::ActorManager::ActorManager  (binary VA: 0x13c6010)
 // Original: grapher::ActorManager::ActorManager
 // ----------------------------------------------------------------------------
-grapher::ActorManager::Self * grapher::ActorManager::Construct(grapher::ActorManager::Self *self)
+grapher::ActorManager::ActorManager()
 {
-  grapher::ActorManager::Self *result;
+  grapher::ActorManager *self = this;
   int v2[3];
 
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2094C38);
   *((uint32_t *)self + 2) = 0;
   *((uint32_t *)self + 3) = 0;
   *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)((char *)self + 8);
@@ -48,37 +47,37 @@ grapher::ActorManager::Self * grapher::ActorManager::Construct(grapher::ActorMan
   *((uint32_t *)self + 31) = 0;
   *((uint8_t *)self + 133) = 1;
   *((uint32_t *)self + 34) = 0;
-  result = (grapher::ActorManager::Self *)g4_std::string::construct_from_cstr((int)(uintptr_t)(self) + 140, "templates.xml", (int)(uintptr_t)(v2));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(self) + 140, "templates.xml", (int)(uintptr_t)(v2));
   *((uint32_t *)self + 32) = 49;
   *((uint8_t *)self + 132) = 1;
-  return result;
 }
 
 // ----------------------------------------------------------------------------
 // Function: grapher::ActorManager::FlushStringTables  (binary VA: 0x13c6130)
 // Original: grapher::ActorManager::FlushStringTables
 // ----------------------------------------------------------------------------
-int * grapher::ActorManager::FlushStringTables(grapher::ActorManager::Self *self)
+int *grapher::ActorManager::FlushStringTables()
 {
+  grapher::ActorManager *self = this;
   int *v1;
   int *result;
   int v3;
-  grapher::ActorBase::Self **v4;
-  grapher::ActorBase::Self *v5;
+  grapher::ActorBase **v4;
+  grapher::ActorBase *v5;
 
   v1 = *((int **)self + 7);
   for ( result = *((int **)self + 8); v1 != result; ++v1 )
   {
     v3 = *v1;
-    v4 = *(grapher::ActorBase::Self ***)(*v1 + 24);
-    if ( v4 != *(grapher::ActorBase::Self ***)(*v1 + 28) )
+    v4 = *(grapher::ActorBase ***)(*v1 + 24);
+    if ( v4 != *(grapher::ActorBase ***)(*v1 + 28) )
     {
       do
       {
         v5 = *v4++;
-        grapher::ActorBase::FlushStringTables(v5);
+        v5->FlushStringTables();
       }
-      while ( *(grapher::ActorBase::Self ***)(v3 + 28) != v4 );
+      while ( *(grapher::ActorBase ***)(v3 + 28) != v4 );
       result = *((int **)self + 8);
     }
   }
@@ -89,8 +88,9 @@ int * grapher::ActorManager::FlushStringTables(grapher::ActorManager::Self *self
 // Function: grapher::ActorManager::AddIntoUpdateList  (binary VA: 0x13c61a0)
 // Original: grapher::ActorManager::AddIntoUpdateList
 // ----------------------------------------------------------------------------
-void grapher::ActorManager::AddIntoUpdateList(grapher::ActorManager::Self *self, grapher::ActorBase::Self *a2, grapher::ActorContext::Self *a3)
+void grapher::ActorManager::AddIntoUpdateList(grapher::ActorBase *a2, grapher::ActorContext *a3)
 {
+  grapher::ActorManager *self = this;
   char *v3;
   int v4;
   unsigned int v5;
@@ -198,8 +198,9 @@ void grapher::ActorManager::AddIntoUpdateList(grapher::ActorManager::Self *self,
 // Function: grapher::ActorManager::RemoveFromUpdateList  (binary VA: 0x13c6380)
 // Original: grapher::ActorManager::RemoveFromUpdateList
 // ----------------------------------------------------------------------------
-void grapher::ActorManager::RemoveFromUpdateList(grapher::ActorManager::Self *self, grapher::ActorBase::Self *a2, grapher::ActorContext::Self *a3)
+void grapher::ActorManager::RemoveFromUpdateList(grapher::ActorBase *a2, grapher::ActorContext *a3)
 {
+  grapher::ActorManager *self = this;
   char *v3;
   int v4;
   unsigned int v5;
@@ -307,8 +308,9 @@ void grapher::ActorManager::RemoveFromUpdateList(grapher::ActorManager::Self *se
 // Function: grapher::ActorManager::RemoveFromUpdateList  (binary VA: 0x13c6560)
 // Original: grapher::ActorManager::RemoveFromUpdateList
 // ----------------------------------------------------------------------------
-void grapher::ActorManager::RemoveFromUpdateList(grapher::ActorManager::Self *self, grapher::ActorContext::Self *a2)
+void grapher::ActorManager::RemoveFromUpdateList(grapher::ActorContext *a2)
 {
+  grapher::ActorManager *self = this;
   char *v2;
   int v3;
   unsigned int v4;
@@ -416,8 +418,9 @@ void grapher::ActorManager::RemoveFromUpdateList(grapher::ActorManager::Self *se
 // Function: grapher::ActorManager::GetActorFile  (binary VA: 0x13c6720)
 // Original: grapher::ActorManager::GetActorFile
 // ----------------------------------------------------------------------------
-int grapher::ActorManager::GetActorFile(int a1, int a2)
+grapher::ActorFile *grapher::ActorManager::GetActorFile(const void *a2)
 {
+  int a1 = (int)(uintptr_t)this;
   uint32_t *v2;
   char *v3;
   char *v4;
@@ -497,26 +500,27 @@ int grapher::ActorManager::GetActorFile(int a1, int a2)
   }
   if ( v14 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v14 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v14 - 3);
-  return v7;
+  return reinterpret_cast<grapher::ActorFile *>(static_cast<uintptr_t>(v7));
 }
 
 // ----------------------------------------------------------------------------
 // Function: grapher::ActorManager::GetActorFileFromUniqueId  (binary VA: 0x13c68a0)
 // Original: grapher::ActorManager::GetActorFileFromUniqueId
 // ----------------------------------------------------------------------------
-int grapher::ActorManager::GetActorFileFromUniqueId(grapher::ActorManager::Self *self, int a2)
+grapher::ActorFile *grapher::ActorManager::GetActorFileFromUniqueId(int a2)
 {
-  int result;
+  grapher::ActorManager *self = this;
+  grapher::ActorFile *result;
   int v3;
   int v4;
 
-  result = 0;
+  result = nullptr;
   v3 = a2 >> 20;
   if ( a2 >> 20 >= 0 )
   {
     v4 = *((uint32_t *)self + 7);
     if ( v3 < (int32_t)((*((uint32_t *)self + 8) - v4) >> 2) )
-      return *(uint32_t *)(v4 + 4 * v3);
+      return *(grapher::ActorFile **)(v4 + 4 * v3);
   }
   return result;
 }
@@ -525,8 +529,9 @@ int grapher::ActorManager::GetActorFileFromUniqueId(grapher::ActorManager::Self 
 // Function: grapher::ActorManager::AddActorVariable  (binary VA: 0x13c68e0)
 // Original: grapher::ActorManager::AddActorVariable
 // ----------------------------------------------------------------------------
-int grapher::ActorManager::AddActorVariable(grapher::ActorManager::Self *self, grapher::ActorVariable::Self *a2)
+int grapher::ActorManager::AddActorVariable(grapher::ActorVariable *a2)
 {
+  grapher::ActorManager *self = this;
   int v2;
   int v3;
   int result;
@@ -621,7 +626,7 @@ int grapher::ActorManager::AddActorVariable(grapher::ActorManager::Self *self, g
       }
       v5[4] = v7 + 4;
     }
-    return grapher::ActorContext::RegisterAVar(a2);
+    return reinterpret_cast<grapher::ActorContext *>(a2)->RegisterAVar();
   }
   return result;
 }
@@ -630,15 +635,15 @@ int grapher::ActorManager::AddActorVariable(grapher::ActorManager::Self *self, g
 // Function: grapher::ActorManager::GetVariable  (binary VA: 0x13c6a90)
 // Original: grapher::ActorManager::GetVariable
 // ----------------------------------------------------------------------------
-uint32_t * grapher::ActorManager::GetVariable(grapher::ActorManager::Self *self, unsigned int a2)
+grapher::ActorVariable *grapher::ActorManager::GetVariable(uint32_t a2)
 {
-  grapher::ActorFile::Self *ActorFileFromUniqueId;
-  uint32_t *result;
+  grapher::ActorFile *ActorFileFromUniqueId;
+  grapher::ActorVariable *result;
 
-  ActorFileFromUniqueId = (grapher::ActorFile::Self *)grapher::ActorManager::GetActorFileFromUniqueId(self, a2);
+  ActorFileFromUniqueId = this->GetActorFileFromUniqueId(a2);
   result = nullptr;
   if ( ActorFileFromUniqueId != nullptr )
-    return grapher::ActorFile::FindVariable(ActorFileFromUniqueId, a2);
+    return ActorFileFromUniqueId->FindVariable(a2);
   return result;
 }
 
@@ -646,21 +651,23 @@ uint32_t * grapher::ActorManager::GetVariable(grapher::ActorManager::Self *self,
 // Function: grapher::ActorManager::DeleteActorVariable  (binary VA: 0x13c6ae0)
 // Original: grapher::ActorManager::DeleteActorVariable
 // ----------------------------------------------------------------------------
-void grapher::ActorManager::DeleteActorVariable(grapher::ActorManager::Self *self, unsigned int a2)
+void grapher::ActorManager::DeleteActorVariable(uint32_t a2)
 {
+  grapher::ActorManager *self = this;
   int v2;
 
   v2 = *((uint32_t *)self + 7);
   if ( a2 >> 20 < ((int32_t)(*((uint32_t *)self + 8) - v2)) >> 2 )
-    grapher::ActorFile::RemoveActorVariable(*(grapher::ActorFile::Self **)(v2 + 4 * (a2 >> 20)), a2);
+    (*(grapher::ActorFile **)(v2 + 4 * (a2 >> 20)))->RemoveActorVariable(a2);
 }
 
 // ----------------------------------------------------------------------------
 // Function: grapher::ActorManager::RegisterActorForManualEvent  (binary VA: 0x13c6b30)
 // Original: grapher::ActorManager::RegisterActorForManualEvent
 // ----------------------------------------------------------------------------
-char * grapher::ActorManager::RegisterActorForManualEvent(uint32_t *a1, char **a2, char *a3, int a4)
+char *grapher::ActorManager::RegisterActorForManualEvent(char **a2, grapher::ActorBase *a3, int a4)
 {
+  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
   char *result;
   int v5;
   size_t v6;
@@ -720,7 +727,7 @@ char * grapher::ActorManager::RegisterActorForManualEvent(uint32_t *a1, char **a
   int v62;
   alignas(16) uint32_t v63[7];
 
-  result = a3;
+  result = reinterpret_cast<char *>(a3);
   if ( a3 == nullptr )
     return result;
   result = *a2;
@@ -1045,13 +1052,13 @@ LABEL_72:
 }
 
 
-// ============================================================================
-// Address:   0x13c71c0 (size: 705 bytes)
-// Symbol:    _ZN7grapher12ActorManager29DeregisterActorForManualEventERKSs
-// Demangled: grapher::ActorManager::DeregisterActorForManualEvent(std::string const&)
-// ============================================================================
-void grapher::ActorManager::DeregisterActorForManualEvent(uint32_t *a1, char **a2)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::DeregisterActorForManualEvent  (binary VA: 0x13c71c0)
+// Original: grapher::ActorManager::DeregisterActorForManualEvent(std::string const&)
+// ----------------------------------------------------------------------------
+void grapher::ActorManager::DeregisterActorForManualEvent(char **a2)
 {
+  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
   int v2;
   unsigned int v3;
   size_t v4;
@@ -1182,8 +1189,9 @@ LABEL_14:
 // Function: grapher::ActorManager::IsActorRegisteredForManualEvent  (binary VA: 0x13c7490)
 // Original: grapher::ActorManager::IsActorRegisteredForManualEvent
 // ----------------------------------------------------------------------------
-bool grapher::ActorManager::IsActorRegisteredForManualEvent(int a1, char **a2, int a3, int a4)
+bool grapher::ActorManager::IsActorRegisteredForManualEvent(char **a2, grapher::ActorBase *a3, int a4)
 {
+  int a1 = (int)(uintptr_t)this;
   bool result;
   int v5;
   unsigned int v6;
@@ -1208,7 +1216,7 @@ bool grapher::ActorManager::IsActorRegisteredForManualEvent(int a1, char **a2, i
   alignas(16) uint32_t v26[7];
 
   result = false;
-  if ( a3 != 0 && *((uint32_t *)*a2 - 3) != 0 )
+  if ( a3 != nullptr && *((uint32_t *)*a2 - 3) != 0 )
   {
     g4_std::string::construct_from_cstr((int)(uintptr_t)(v26), *a2, (int)(uintptr_t)(&v25));
     GLFUtils::ToLowerCase(v26, 0, -1);
@@ -1303,7 +1311,7 @@ bool grapher::ActorManager::IsActorRegisteredForManualEvent(int a1, char **a2, i
       while ( v11 != nullptr );
 LABEL_15:
       result = false;
-      if ( (uint32_t *)(a1 + 80) != v12 && v12[4] <= v6 && v12[5] == a3 )
+      if ( (uint32_t *)(a1 + 80) != v12 && v12[4] <= v6 && v12[5] == (uint32_t)(uintptr_t)a3 )
         return v12[7] == a4;
     }
   }
@@ -1311,57 +1319,53 @@ LABEL_15:
 }
 
 
-// ============================================================================
-// Address:   0x13c7760 (size: 91 bytes)
-// Symbol:    _ZN7grapher12ActorManager29GetActorFileFromEventNameHashEj
-// Demangled: grapher::ActorManager::GetActorFileFromEventNameHash(unsigned int)
-// ============================================================================
-grapher::ActorFile::Self *grapher::ActorManager::GetActorFileFromEventNameHash(
-        grapher::ActorManager::Self *self,
-        unsigned int a2)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::GetActorFileFromEventNameHash  (binary VA: 0x13c7760)
+// Original: grapher::ActorManager::GetActorFileFromEventNameHash(unsigned int)
+// ----------------------------------------------------------------------------
+grapher::ActorFile *grapher::ActorManager::GetActorFileFromEventNameHash(uint32_t a2)
 {
-  grapher::ActorFile::Self *result;
-  grapher::ActorFile::Self **v3;
+  grapher::ActorManager *self = this;
+  grapher::ActorFile *result;
+  grapher::ActorFile **v3;
 
   result = nullptr;
-  v3 = *((grapher::ActorFile::Self ***)self + 7);
-  if ( v3 != *((grapher::ActorFile::Self ***)self + 8) )
+  v3 = *((grapher::ActorFile ***)self + 7);
+  if ( v3 != *((grapher::ActorFile ***)self + 8) )
   {
     do
     {
-      if ( (uint8_t)grapher::ActorFile::HasStartScript(*v3, a2) != 0 )
-        return (grapher::ActorFile::Self *)((int *)(*v3));
+      if ( (uint8_t)(*v3)->HasStartScript(a2) != 0 )
+        return *v3;
       ++v3;
     }
-    while ( v3 != *((grapher::ActorFile::Self ***)self + 8) );
+    while ( v3 != *((grapher::ActorFile ***)self + 8) );
     return nullptr;
   }
-  return (grapher::ActorFile::Self *)((int *)(result));
+  return result;
 }
 
 
-// ============================================================================
-// Address:   0x13c77c0 (size: 974 bytes)
-// Symbol:    _ZN7grapher12ActorManager15FireManualEventEPKcPNS_12ActorContextE
-// Demangled: grapher::ActorManager::FireManualEvent(char const*,grapher::ActorContext *)
-// ============================================================================
-grapher::ActorFile::Self *grapher::ActorManager::FireManualEvent(
-        grapher::ActorManager::Self *self,
-        const char *a2,
-        grapher::ActorContext::Self *obj)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::FireManualEvent  (binary VA: 0x13c77c0)
+// Original: grapher::ActorManager::FireManualEvent(char const*,grapher::ActorContext *)
+// ----------------------------------------------------------------------------
+grapher::ActorFile *grapher::ActorManager::FireManualEvent(const char *a2, grapher::ActorContext *obj)
 {
-  return (grapher::ActorFile::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_13c77c0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)obj);
+  return reinterpret_cast<grapher::ActorFile *>(
+    (uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_13c77c0)(
+      (uint32_t)(uintptr_t)this, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)obj));
 }
 
 // ----------------------------------------------------------------------------
 // Function: grapher::ActorManager::Cancel  (binary VA: 0x13c7b90)
 // Original: grapher::ActorManager::Cancel
 // ----------------------------------------------------------------------------
-void grapher::ActorManager::Cancel(grapher::ActorManager::Self *self, grapher::ActorBase::Self *a2, grapher::ActorContext::Self *a3, bool a4, int a5)
+void grapher::ActorManager::Cancel(grapher::ActorBase *a2, grapher::ActorContext *a3, bool a4, int a5)
 {
   int v5;
   void *v6;
-  grapher::ActorBase::Self *v7;
+  grapher::ActorBase *v7;
   int *v8;
   int *v9;
   int *v10;
@@ -1432,7 +1436,7 @@ void grapher::ActorManager::Cancel(grapher::ActorManager::Self *self, grapher::A
     v6 = (void *)v52[0];
     if ( (uint32_t *)v52[0] == v52 )
       break;
-    v7 = *(grapher::ActorBase::Self **)(v52[0] + 8);
+    v7 = *(grapher::ActorBase **)(v52[0] + 8);
     sub_1901940(v52[0]);
     opDelete(v6);
     if ( v7 != nullptr )
@@ -1590,7 +1594,7 @@ LABEL_51:
                                   {
                                     while ( 1 )
                                     {
-                                      sub_13C5640(v20, *(uint32_t **)(v22 + 12));
+                                      grapher::ActorManager_EraseCancelTree(v20, *(uint32_t **)(v22 + 12));
                                       v39 = *(uint32_t *)(v22 + 8);
                                       opDelete((void *)v22);
                                       if ( v39 == 0 )
@@ -1677,26 +1681,25 @@ LABEL_51:
 
 
 
-// ============================================================================
-// Address:   0x13c7fa0 (size: 838 bytes)
-// Symbol:    _ZN7grapher12ActorManager12ManualCancelEPKcPNS_12ActorContextEbi
-// Demangled: grapher::ActorManager::ManualCancel(char const*,grapher::ActorContext *,bool,int)
-// ============================================================================
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::ManualCancel  (binary VA: 0x13c7fa0)
+// Original: grapher::ActorManager::ManualCancel(char const*,grapher::ActorContext *,bool,int)
+// ----------------------------------------------------------------------------
 void grapher::ActorManager::ManualCancel(
-        grapher::ActorManager::Self *self,
-        char *a2,
-        grapher::ActorContext::Self *obj,
+        const char *a2,
+        grapher::ActorContext *obj,
         bool a4,
         int a5)
 {
+  grapher::ActorManager *self = this;
   int v5;
   unsigned int v6;
   size_t v7;
   const char *v8;
   unsigned int v9;
   int v10;
-  grapher::ActorBase::Self **v11;
-  grapher::ActorBase::Self **v12;
+  grapher::ActorBase **v11;
+  grapher::ActorBase **v12;
   int v13;
   unsigned int v14;
   int v15;
@@ -1715,12 +1718,15 @@ void grapher::ActorManager::ManualCancel(
   {
     if ( obj == nullptr )
     {
-      obj = (grapher::ActorContext::Self *)&unk_20D6720;
+      obj = reinterpret_cast<grapher::ActorContext *>(&unk_20D6720);
       if ( byte_20D6700 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6700) != 0 )
       {
-        grapher::ActorContext::Construct((grapher::ActorContext::Self *)&unk_20D6720, "default");
+        new (&unk_20D6720) grapher::ActorContext("default");
         _cxa_guard_release((g4_cxa_guard_t *)&byte_20D6700);
-        __cxa_atexit((void (*)(void *))grapher::ActorContext::Destroy, &unk_20D6720, &unk_20D1280);
+        __cxa_atexit(
+          +[](void *p) { reinterpret_cast<grapher::ActorContext *>(p)->~ActorContext(); },
+          &unk_20D6720,
+          &unk_20D1280);
       }
     }
     g4_std::string::construct_from_cstr((int)(uintptr_t)(v26), a2, (int)(uintptr_t)(&v25));
@@ -1801,69 +1807,62 @@ void grapher::ActorManager::ManualCancel(
     {
       g4_std_compat::string_rep_destroy((void *)(v5 - 12));
     }
-    v11 = *((grapher::ActorBase::Self ***)self + 21);
+    v11 = *((grapher::ActorBase ***)self + 21);
     if ( v11 != nullptr )
     {
-      v12 = (grapher::ActorBase::Self **)((char *)self + 80);
+      v12 = (grapher::ActorBase **)((char *)self + 80);
       do
       {
         while ( (unsigned int)(uintptr_t)(v11[4]) >= v6 )
         {
           v12 = v11;
-          v11 = (grapher::ActorBase::Self **)v11[2];
+          v11 = (grapher::ActorBase **)v11[2];
           if ( v11 == nullptr )
             goto LABEL_15;
         }
-        v11 = (grapher::ActorBase::Self **)v11[3];
+        v11 = (grapher::ActorBase **)v11[3];
       }
       while ( v11 != nullptr );
 LABEL_15:
-      if ( (grapher::ActorBase::Self **)((char *)self + 80) != v12 && (unsigned int)(uintptr_t)(v12[4]) <= v6 )
-        grapher::ActorManager::Cancel(self, v12[5], obj, a4, a5);
+      if ( (grapher::ActorBase **)((char *)self + 80) != v12 && (unsigned int)(uintptr_t)(v12[4]) <= v6 )
+        this->Cancel(v12[5], obj, a4, a5);
     }
   }
 }
 
 
-// ============================================================================
-// Address:   0x13c82f0 (size: 257 bytes)
-// Symbol:    _ZN7grapher12ActorManager10QueueEventEPNS_9ActorBaseEiPNS_12ActorContextE
-// Demangled: grapher::ActorManager::QueueEvent(grapher::ActorBase *,int,grapher::ActorContext *)
-// ============================================================================
-grapher::ActorBase::Self **grapher::ActorManager::QueueEvent(
-        grapher::ActorManager::Self *self,
-        grapher::ActorBase::Self *a2,
-        grapher::ActorBase::Self **a3,
-        grapher::ActorContext::Self *a4)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::QueueEvent  (binary VA: 0x13c82f0)
+// Original: grapher::ActorManager::QueueEvent(grapher::ActorBase *,int,grapher::ActorContext *)
+// ----------------------------------------------------------------------------
+grapher::ActorBase **grapher::ActorManager::QueueEvent(
+        grapher::ActorBase *a2,
+        int a3,
+        grapher::ActorContext *a4)
 {
+  grapher::ActorManager *self = this;
   uint32_t *v4;
 
-  if ( byte_20D5B50 == 0 && _cxa_guard_acquire((__guard *)&byte_20D5B50) != 0 )
-  {
-    grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-    _cxa_guard_release((__guard *)&byte_20D5B50);
-    __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D5B60, &unk_20D1280);
-  }
-  if ( (*(uint8_t *)unk_20D5BE4) == 0 )
-    return grapher::ActorBase::FireEvent(a2, a3, a4);
+  if ( !grapher::ActorManager::GetInstance()->m_queueEvents )
+    return a2->_FireEvent(a3, a4);
   v4 = (uint32_t *)gll_operator_new(0x14u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
   if ( v4 != (uint32_t *)-8 )
   {
-    v4[4] = (uint32_t)(uintptr_t)(a3);
+    v4[4] = (uint32_t)a3;
     v4[2] = (uint32_t)(uintptr_t)(a2);
     v4[3] = (uint32_t)(uintptr_t)(a4);
   }
-  return (grapher::ActorBase::Self **)((int **)((grapher::ActorBase::Self **)sub_1901920(v4, (char *)self + 100)));
+  return reinterpret_cast<grapher::ActorBase **>(sub_1901920(v4, (char *)self + 100));
 }
 
 
-// ============================================================================
-// Address:   0x13c8400 (size: 3287 bytes)
-// Symbol:    _ZN7grapher12ActorManager6UpdateEi
-// Demangled: grapher::ActorManager::Update(int)
-// ============================================================================
-unsigned int grapher::ActorManager::Update(grapher::ActorManager::Self *self, int a2)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::Update  (binary VA: 0x13c8400)
+// Original: grapher::ActorManager::Update(int)
+// ----------------------------------------------------------------------------
+unsigned int grapher::ActorManager::Update(int a2)
 {
+  grapher::ActorManager *self = this;
   unsigned int result;
   char *v3;
   uint32_t *v4;
@@ -1961,7 +1960,7 @@ unsigned int grapher::ActorManager::Update(grapher::ActorManager::Self *self, in
 
   if ( byte_20D6700 == 0 && _cxa_guard_acquire((__guard *)&byte_20D6700) != 0 )
   {
-    grapher::ActorContext::Construct((grapher::ActorContext::Self *)&unk_20D6720, "default");
+    new (&unk_20D6720) grapher::ActorContext("default");
     _cxa_guard_release((__guard *)&byte_20D6700);
     __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D6720, &unk_20D1280);
   }
@@ -2035,17 +2034,7 @@ LABEL_53:
         }
         if ( result == 2 )
         {
-          if ( byte_20D5B50 == 0 )
-          {
-            result = _cxa_guard_acquire((__guard *)&byte_20D5B50);
-            if ( result != 0 )
-            {
-              grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-              _cxa_guard_release((__guard *)&byte_20D5B50);
-              result = __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D5B60, &unk_20D1280);
-            }
-          }
-          if ( (*(uint8_t *)unk_20D5BE4) != 0 )
+          if ( grapher::ActorManager::GetInstance()->m_queueEvents )
           {
             v13 = *((char ***)self + 25);
             v14 = (char *)self + 100;
@@ -2480,26 +2469,15 @@ LABEL_150:
 LABEL_22:
     *((uint32_t *)self + 17) = v90;
   }
-  if ( byte_20D5B50 == 0 )
-  {
-    result = _cxa_guard_acquire((__guard *)&byte_20D5B50);
-    if ( result != 0 )
-    {
-      grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-      _cxa_guard_release((__guard *)&byte_20D5B50);
-      result = __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D5B60, &unk_20D1280);
-    }
-  }
-  if ( (*(uint8_t *)unk_20D5BE4) != 0 )
+  if ( grapher::ActorManager::GetInstance()->m_queueEvents )
   {
     for ( result = *((uint32_t *)self + 25);
-          (grapher::ActorManager::Self *)result != (grapher::ActorManager::Self *)((char *)self + 100);
+          reinterpret_cast<void *>(result) != reinterpret_cast<void *>((char *)self + 100);
           result = *((uint32_t *)self + 25) )
     {
-      grapher::ActorBase::FireEvent(
-        *(grapher::ActorBase::Self **)(result + 8),
-        *(grapher::ActorBase::Self ***)(result + 16),
-        *(grapher::ActorContext::Self **)(result + 12));
+      (*(grapher::ActorBase **)(result + 8))->_FireEvent(
+        *(int *)(result + 16),
+        *(grapher::ActorContext **)(result + 12));
       v11 = *((uint32_t *)self + 25);
       sub_1901940(v11);
       sub_4EB800(v11);
@@ -2523,66 +2501,59 @@ LABEL_22:
 }
 
 
-// ============================================================================
-// Address:   0x13c90e0 (size: 842 bytes)
-// Symbol:    _ZN7grapher12ActorManager19GenerateXMLTemplateEv
-// Demangled: grapher::ActorManager::GenerateXMLTemplate(void)
-// ============================================================================
-void grapher::ActorManager::GenerateXMLTemplate(grapher::ActorManager::Self *self)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::GenerateXMLTemplate  (binary VA: 0x13c90e0)
+// Original: grapher::ActorManager::GenerateXMLTemplate(void)
+// ----------------------------------------------------------------------------
+void grapher::ActorManager::GenerateXMLTemplate()
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_13c90e0)((uint32_t)(uintptr_t)self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_13c90e0)((uint32_t)(uintptr_t)this);
 }
 
 
-// ============================================================================
-// Address:   0x13c9430 (size: 177 bytes)
-// Symbol:    _ZN7grapher12ActorManager19GenerateBinaryFilesERKSs
-// Demangled: grapher::ActorManager::GenerateBinaryFiles(std::string const&)
-// ============================================================================
-int grapher::ActorManager::GenerateBinaryFiles(int a1, const char **a2)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::GenerateBinaryFiles  (binary VA: 0x13c9430)
+// Original: grapher::ActorManager::GenerateBinaryFiles(std::string const&)
+// ----------------------------------------------------------------------------
+int grapher::ActorManager::GenerateBinaryFiles(const char **a2)
 {
+  int a1 = (int)(uintptr_t)this;
   int result;
-  __guard **i;
-  __guard *v4;
+  grapher::ActorFile **i;
+  grapher::ActorFile *v4;
 
-  if ( byte_20D5B50 == 0 && _cxa_guard_acquire((__guard *)&byte_20D5B50) != 0 )
-  {
-    grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-    _cxa_guard_release((__guard *)&byte_20D5B50);
-    __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D5B60, &unk_20D1280);
-  }
-  result = dword_20D5BE0 & 5;
+  result = grapher::ActorManager::GetInstance()->m_grapherMode & 5;
   if ( result != 5 )
   {
-    for ( i = *(__guard ***)(a1 + 28); i != *(__guard ***)(a1 + 32); result = grapher::ActorFile::Save(v4, a2) )
+    for ( i = *(grapher::ActorFile ***)(a1 + 28); i != *(grapher::ActorFile ***)(a1 + 32); result = v4->Save(a2) )
       v4 = *i++;
   }
   return result;
 }
 
 
-// ============================================================================
-// Address:   0x13c94f0 (size: 673 bytes)
-// Symbol:    _ZN7grapher12ActorManager7AddFileEPKc
-// Demangled: grapher::ActorManager::AddFile(char const*)
-// ============================================================================
-grapher::ActorFile::Self *grapher::ActorManager::AddFile(grapher::ActorFile::Self ***self, char *a2)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::AddFile  (binary VA: 0x13c94f0)
+// Original: grapher::ActorManager::AddFile(char const*)
+// ----------------------------------------------------------------------------
+grapher::ActorFile *grapher::ActorManager::AddFile(const char *a2)
 {
-  grapher::ActorFile::Self *v_actorFile;
+  grapher::ActorFile ***self = reinterpret_cast<grapher::ActorFile ***>(this);
+  grapher::ActorFile *v_actorFile;
   void *v3;
   void *v5;
-  grapher::ActorFile::Self **v6;
+  grapher::ActorFile **v6;
   int v7;
   unsigned int v8;
   size_t v9;
   unsigned int v10;
-  grapher::ActorFile::Self **v11;
-  grapher::ActorFile::Self **v12;
-  grapher::ActorFile::Self **v13;
-  grapher::ActorFile::Self **v14;
-  grapher::ActorFile::Self **v15;
+  grapher::ActorFile **v11;
+  grapher::ActorFile **v12;
+  grapher::ActorFile **v13;
+  grapher::ActorFile **v14;
+  grapher::ActorFile **v15;
   union { int v16; int v17; };
-  union { grapher::ActorFile::Self **v18; grapher::ActorFile::Self **v19; };
+  union { grapher::ActorFile **v18; grapher::ActorFile **v19; };
   int v20;
   char *v21;
   int v22;
@@ -2591,7 +2562,7 @@ grapher::ActorFile::Self *grapher::ActorManager::AddFile(grapher::ActorFile::Sel
   int v25[4];
 
   g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(&v24), a2, (int)(uintptr_t)(&v23));
-  v_actorFile = (grapher::ActorFile::Self *)grapher::ActorManager::GetActorFile(self, &v24);
+  v_actorFile = this->GetActorFile(&v24);
   v3 = (void *)(v24 - 12);
   if ( (uint32_t *)(v24 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v24 - 4), 0xFFFFFFFF) <= 0 )
@@ -2602,11 +2573,11 @@ grapher::ActorFile::Self *grapher::ActorManager::AddFile(grapher::ActorFile::Sel
   {
     v16 = *(self + 8) - *(self + 7);
     g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(v25), a2, (int)(uintptr_t)(&v23) + 2);
-    v_actorFile = (grapher::ActorFile::Self *)gll_operator_new(
+    v_actorFile = (grapher::ActorFile *)gll_operator_new(
                                         0x3Cu,
                                         "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorManager.cpp",
                                         520);
-    grapher::ActorFile::Construct(v_actorFile, self, v16, v25);
+    new (v_actorFile) grapher::ActorFile(this, v16, v25);
     v5 = (void *)(v25[0] - 12);
     if ( (uint32_t *)(v25[0] - 12) != dword_213B808
       && __sync_fetch_and_add((volatile int32_t *)(v25[0] - 4), 0xFFFFFFFF) <= 0 )
@@ -2622,9 +2593,9 @@ grapher::ActorFile::Self *grapher::ActorManager::AddFile(grapher::ActorFile::Sel
         *v6 = v_actorFile;
         v7 = (int)(uintptr_t)(*(self + 8));
       }
-      *(self + 8) = (grapher::ActorFile::Self **)(v7 + 4);
+      *(self + 8) = (grapher::ActorFile **)(v7 + 4);
 LABEL_9:
-      grapher::ActorFile::Load(v_actorFile, false);
+      v_actorFile->Load(false);
       return v_actorFile;
     }
     v8 = v6 - *(self + 7);
@@ -2645,11 +2616,11 @@ LABEL_9:
 LABEL_12:
     v17 = v6 - *(self + 7);
     v20 = gll_operator_new(v9, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
-    v11 = (grapher::ActorFile::Self **)(v20 + 4 * v17);
+    v11 = (grapher::ActorFile **)(v20 + 4 * v17);
     if ( v11 != nullptr )
       *v11 = v_actorFile;
     v18 = *(self + 7);
-    v12 = (grapher::ActorFile::Self **)v20;
+    v12 = (grapher::ActorFile **)v20;
     if ( v6 != v18 )
     {
       v13 = *(self + 7);
@@ -2661,11 +2632,11 @@ LABEL_12:
         ++v12;
       }
       while ( v6 != v13 );
-      v12 = (grapher::ActorFile::Self **)(v20 + 4 * ((unsigned int)((char *)v6 - (char *)(v18 + 1)) >> 2) + 4);
+      v12 = (grapher::ActorFile **)(v20 + 4 * ((unsigned int)((char *)v6 - (char *)(v18 + 1)) >> 2) + 4);
     }
     v19 = v12 + 1;
     v21 = (char *)*(self + 8);
-    if ( v6 != (grapher::ActorFile::Self **)v21 )
+    if ( v6 != (grapher::ActorFile **)v21 )
     {
       v14 = v6;
       v15 = v12 + 1;
@@ -2681,30 +2652,29 @@ LABEL_12:
     }
     if ( *(self + 7) != nullptr )
       sub_4EB800((int)(uintptr_t)(*(self + 7)));
-    *(self + 7) = (grapher::ActorFile::Self **)v20;
+    *(self + 7) = (grapher::ActorFile **)v20;
     *(self + 8) = v19;
-    *(self + 9) = (grapher::ActorFile::Self **)(v20 + 4 * v22);
+    *(self + 9) = (grapher::ActorFile **)(v20 + 4 * v22);
     goto LABEL_9;
   }
   return v_actorFile;
 }
 
 
-// ============================================================================
-// Address:   0x13c97a0 (size: 196 bytes)
-// Symbol:    _ZN7grapher12ActorManager8LoadFileEPKcb
-// Demangled: grapher::ActorManager::LoadFile(char const*,bool)
-// ============================================================================
-int grapher::ActorManager::LoadFile(grapher::ActorFile::Self ***self, char *a2, bool a3)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::LoadFile  (binary VA: 0x13c97a0)
+// Original: grapher::ActorManager::LoadFile(char const*,bool)
+// ----------------------------------------------------------------------------
+int grapher::ActorManager::LoadFile(const char *a2, bool a3)
 {
-  grapher::ActorFile::Self *v_actorFile;
+  grapher::ActorFile *v_actorFile;
   void *v4;
-  grapher::ActorFile::Self *v6;
+  grapher::ActorFile *v6;
   int v7;
   uint32_t v8[4];
 
   g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(v8), a2, (int)(uintptr_t)(&v7));
-  v_actorFile = (grapher::ActorFile::Self *)grapher::ActorManager::GetActorFile((int)(uintptr_t)(self), (int)(uintptr_t)(v8));
+  v_actorFile = this->GetActorFile(v8);
   v4 = (void *)(v8[0] - 12);
   if ( (uint32_t *)(v8[0] - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v8[0] - 4), 0xFFFFFFFF) <= 0 )
@@ -2714,54 +2684,54 @@ int grapher::ActorManager::LoadFile(grapher::ActorFile::Self ***self, char *a2, 
     v_actorFile = v6;
   }
   if ( v_actorFile == nullptr )
-    v_actorFile = grapher::ActorManager::AddFile(self, a2);
-  return grapher::ActorFile::Load(v_actorFile, a3);
+    v_actorFile = this->AddFile(a2);
+  return v_actorFile->Load(a3);
 }
 
 
-// ============================================================================
-// Address:   0x13c9870 (size: 162 bytes)
-// Symbol:    _ZN7grapher12ActorManager9UnloadAllEv
-// Demangled: grapher::ActorManager::UnloadAll(void)
-// ============================================================================
-void grapher::ActorManager::UnloadAll(grapher::ActorManager::Self *self)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::UnloadAll  (binary VA: 0x13c9870)
+// Original: grapher::ActorManager::UnloadAll(void)
+// ----------------------------------------------------------------------------
+void grapher::ActorManager::UnloadAll()
 {
-  __guard **i;
-  __guard *v2;
+  grapher::ActorManager *self = this;
+  grapher::ActorFile **i;
+  grapher::ActorFile *v2;
 
   if ( byte_20D6700 == 0 && _cxa_guard_acquire((__guard *)&byte_20D6700) != 0 )
   {
-    grapher::ActorContext::Construct((grapher::ActorContext::Self *)&unk_20D6720, "default");
+    new (&unk_20D6720) grapher::ActorContext("default");
     _cxa_guard_release((__guard *)&byte_20D6700);
     __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D6720, &unk_20D1280);
   }
-  for ( i = *((__guard ***)self + 7); i != *((__guard ***)self + 8); ++i )
+  for ( i = *((grapher::ActorFile ***)self + 7); i != *((grapher::ActorFile ***)self + 8); ++i )
   {
     v2 = *i;
-    grapher::ActorFile::Unload((grapher::ActorFile::Self *)v2, nullptr);
+    v2->Unload(nullptr);
   }
 }
 
 
-// ============================================================================
-// Address:   0x13c9920 (size: 396 bytes)
-// Symbol:    _ZN7grapher12ActorManager11UnloadActorEPNS_9ActorBaseE
-// Demangled: grapher::ActorManager::UnloadActor(grapher::ActorBase *)
-// ============================================================================
-void grapher::ActorManager::UnloadActor(grapher::ActorManager::Self *self, grapher::ActorBase::Self *a2)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::UnloadActor  (binary VA: 0x13c9920)
+// Original: grapher::ActorManager::UnloadActor(grapher::ActorBase *)
+// ----------------------------------------------------------------------------
+void grapher::ActorManager::UnloadActor(grapher::ActorBase *a2)
 {
+  grapher::ActorManager *self = this;
   int v2;
   char *v3;
   int v4;
   int v5;
-  grapher::ActorManager::Self *v6;
-  grapher::ActorBase::Self *v7;
+  grapher::ActorManager *v6;
+  grapher::ActorBase *v7;
   int v8;
   int v9;
   int v10;
   int v11;
   int i;
-  grapher::ActorBase::Self **v13;
+  grapher::ActorBase **v13;
   int v14;
   int v15;
   char *v16;
@@ -2769,18 +2739,18 @@ void grapher::ActorManager::UnloadActor(grapher::ActorManager::Self *self, graph
   int v18;
   uint32_t *v19;
   void *v20;
-  grapher::ActorBase::Self *v21;
+  grapher::ActorBase *v21;
   uint32_t *v22;
 
   v2 = *((uint32_t *)self + 13);
   v3 = (char *)self + 44;
-  if ( (grapher::ActorManager::Self *)((char *)self + 44) != (grapher::ActorManager::Self *)v2 )
+  if ( reinterpret_cast<void *>((char *)self + 44) != reinterpret_cast<void *>(v2) )
   {
     do
     {
       v4 = sub_1904890(v2);
       v5 = v4;
-      if ( *(grapher::ActorBase::Self **)(v2 + 24) == a2 )
+      if ( *(grapher::ActorBase **)(v2 + 24) == a2 )
       {
         v14 = sub_1904AE0(v2, v3);
         sub_4EB800(v14);
@@ -2804,13 +2774,13 @@ void grapher::ActorManager::UnloadActor(grapher::ActorManager::Self *self, graph
     v11 = 0;
     for ( i = *((uint32_t *)self + 16); ; v9 = i )
     {
-      v13 = (grapher::ActorBase::Self **)(v9 + 12 * v11);
+      v13 = (grapher::ActorBase **)(v9 + 12 * v11);
       if ( a2 == *v13 )
       {
         --v11;
-        *v13 = *(grapher::ActorBase::Self **)(v8 - 12);
-        v13[1] = *(grapher::ActorBase::Self **)(v8 - 8);
-        v13[2] = *(grapher::ActorBase::Self **)(v8 - 4);
+        *v13 = *(grapher::ActorBase **)(v8 - 12);
+        v13[1] = *(grapher::ActorBase **)(v8 - 8);
+        v13[2] = *(grapher::ActorBase **)(v8 - 4);
         i = *((uint32_t *)self + 16);
         v10 = *((uint32_t *)self + 17) - 12;
         *((uint32_t *)self + 17) = v10;
@@ -2825,13 +2795,13 @@ void grapher::ActorManager::UnloadActor(grapher::ActorManager::Self *self, graph
   v15 = *((uint32_t *)v6 + 22);
   v21 = v7;
   v16 = (char *)v6 + 80;
-  if ( (grapher::ActorManager::Self *)((char *)v6 + 80) != (grapher::ActorManager::Self *)v15 )
+  if ( reinterpret_cast<void *>((char *)v6 + 80) != reinterpret_cast<void *>(v15) )
   {
     do
     {
       v17 = sub_1904890(v15);
       v18 = v17;
-      if ( v21 == *(grapher::ActorBase::Self **)(v15 + 20) )
+      if ( v21 == *(grapher::ActorBase **)(v15 + 20) )
       {
         v20 = (void *)sub_1904AE0(v15, v16);
         operator delete(v20);
@@ -2848,7 +2818,7 @@ void grapher::ActorManager::UnloadActor(grapher::ActorManager::Self *self, graph
   v19 = *((uint32_t **)self + 25);
   while ( (uint32_t *)((char *)self + 100) != v19 )
   {
-    if ( v21 == (grapher::ActorBase::Self *)v19[2] )
+    if ( v21 == (grapher::ActorBase *)v19[2] )
     {
       v22 = (uint32_t *)*v19;
       sub_1901940(v19);
@@ -2863,13 +2833,13 @@ void grapher::ActorManager::UnloadActor(grapher::ActorManager::Self *self, graph
 }
 
 
-// ============================================================================
-// Address:   0x13c9b40 (size: 2831 bytes)
-// Symbol:    _ZN7grapher12ActorManager20ValidateWithTemplateERKSs
-// Demangled: grapher::ActorManager::ValidateWithTemplate(std::string const&)
-// ============================================================================
-int grapher::ActorManager::ValidateWithTemplate(int a1, int *a2)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::ValidateWithTemplate  (binary VA: 0x13c9b40)
+// Original: grapher::ActorManager::ValidateWithTemplate(std::string const&)
+// ----------------------------------------------------------------------------
+int grapher::ActorManager::ValidateWithTemplate(int *a2)
 {
+  int a1 = (int)(uintptr_t)this;
   int result;
   uint8_t v3;
   int v4;
@@ -2928,7 +2898,7 @@ int grapher::ActorManager::ValidateWithTemplate(int a1, int *a2)
   int i;
   void *v53;
   char *format;
-  grapher::ActorBase::Self *v55;
+  grapher::ActorBase *v55;
   int v56;
   const void **v57;
   void *s2;
@@ -3033,7 +3003,7 @@ LABEL_16:
         {
           if ( prop_names.end == prop_names.cap )
           {
-            sub_13C5D90((int *)&prop_names, prop_names.end, (int)(uintptr_t)(v63));
+            grapher::ActorManager_StringVectorInsertAux((int *)&prop_names, reinterpret_cast<uint32_t *>(prop_names.end), (int)(uintptr_t)(v63));
           }
           else
           {
@@ -3058,17 +3028,17 @@ LABEL_16:
       v15 = *(int (**)(int, int *, int))(v56 + 20);
       sub_B7CCD0(&v66);
       g4_std_compat::string_construct_copy(&v67, v62);
-      v55 = (grapher::ActorBase::Self *)v15(-1, &v67, v66);
+      v55 = (grapher::ActorBase *)v15(-1, &v67, v66);
       v16 = (void *)(v67 - 12);
       if ( (uint32_t *)(v67 - 12) != dword_213B808
         && __sync_fetch_and_add((volatile int32_t *)(v67 - 4), 0xFFFFFFFF) <= 0 )
       {
         g4_std_compat::string_rep_destroy(v16);
       }
-      NumProperties = grapher::ActorBase::GetNumProperties(v55);
+      NumProperties = v55->GetNumProperties();
       if ( NumProperties != (prop_names.end - (char *)((uint8_t *)prop_names.begin)) >> 2 )
       {
-        v18 = grapher::ActorBase::GetNumProperties(v55);
+        v18 = v55->GetNumProperties();
         printf(
           "[grapher][error] actor=%s has wrong number of properties xml=%d exe=%d\n",
           v62[0],
@@ -3078,7 +3048,7 @@ LABEL_16:
       }
       for ( i = 0; ; ++i )
       {
-        if ( i >= grapher::ActorBase::GetNumProperties(v55) )
+        if ( i >= v55->GetNumProperties() )
         {
           v29 = prop_names.end;
           v30 = (char *)prop_names.begin;
@@ -3087,9 +3057,10 @@ LABEL_16:
           {
             do
             {
-              for ( j = 0; j < grapher::ActorBase::GetNumProperties(v55); ++j )
+              for ( j = 0; j < v55->GetNumProperties(); ++j )
               {
-                grapher::ActorBase::GetPropertyName((grapher::ActorBase::Self *)v68, (int)(uintptr_t)(v55), s2b);
+                G4StdStringSret propName = v55->GetPropertyName(s2b);
+                v68[0] = propName.m_data;
                 v32 = (volatile int32_t *)v68[0];
                 v33 = *((uint32_t **)prop_names.begin + s2b);
                 if ( *((uint32_t *)v68[0] - 3) == *(v33 - 3) && memcmp(v68[0], v33, *((uint32_t *)v68[0] - 3)) == 0 )
@@ -3101,7 +3072,7 @@ LABEL_16:
                 if ( v32 - 3 != (volatile int32_t *)(uintptr_t)(dword_213B808) && __sync_fetch_and_add(v32 - 1, 0xFFFFFFFF) <= 0 )
                   g4_std_compat::string_rep_destroy((void *)(v32 - 3));
               }
-              if ( j == grapher::ActorBase::GetNumProperties(v55) )
+              if ( j == v55->GetNumProperties() )
               {
                 printf(
                   "[grapher][error] actor %s property %s located in %s was not found inside exe\n",
@@ -3145,7 +3116,10 @@ LABEL_76:
           v64 = v61[0];
           goto LABEL_5;
         }
-        grapher::ActorBase::GetPropertyName((grapher::ActorBase::Self *)v68, (int)(uintptr_t)(v55), i);
+        {
+          G4StdStringSret propName = v55->GetPropertyName(i);
+          v68[0] = propName.m_data;
+        }
         v19 = (uint8_t *)(prop_names.begin);
         v51 = prop_names.end;
         v20 = (prop_names.end - (char *)((uint8_t *)prop_names.begin)) >> 2;
@@ -3265,35 +3239,32 @@ LABEL_3:
 }
 
 
-// ============================================================================
-// Address:   0x13ca650 (size: 205 bytes)
-// Symbol:    _ZN7grapher12ActorManager4InitEv
-// Demangled: grapher::ActorManager::Init(void)
-// ============================================================================
-int grapher::ActorManager::Init(grapher::ActorManager::Self *self)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::Init  (binary VA: 0x13ca650)
+// Original: grapher::ActorManager::Init(void)
+// ----------------------------------------------------------------------------
+int grapher::ActorManager::Init()
 {
-  void *obj;
-
-  grapher::ActorBase::SetNewFileId((grapher::ActorBase::Self *)0xFFFFFFFF);
-  grapher::ActorVariable::SetNewFileId((grapher::ActorVariable::Self *)0xFFFFFFFF, (int)(uintptr_t)(obj));
+  reinterpret_cast<grapher::ActorBase *>(static_cast<uintptr_t>(0xFFFFFFFFu))->SetNewFileId();
+  reinterpret_cast<grapher::ActorVariable *>(static_cast<uintptr_t>(0xFFFFFFFFu))->SetNewFileId();
   if ( byte_20D6700 == 0 && _cxa_guard_acquire((__guard *)&byte_20D6700) != 0 )
   {
-    grapher::ActorContext::Construct((grapher::ActorContext::Self *)&unk_20D6720, "default");
+    new (&unk_20D6720) grapher::ActorContext("default");
     _cxa_guard_release((__guard *)&byte_20D6700);
     __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D6720, &unk_20D1280);
   }
-  Game::Grapher::RegisterAllGameActors_eabb8480((int)(uintptr_t)(self), 1);
-  return grapher::ActorManager::ValidateWithTemplate((int)(uintptr_t)(self), (int *)self + 35);
+  Game::Grapher::RegisterAllGameActors_eabb8480((int)(uintptr_t)(this), 1);
+  return this->ValidateWithTemplate(reinterpret_cast<int *>(this) + 35);
 }
 
 
-// ============================================================================
-// Address:   0x13ca720 (size: 290 bytes)
-// Symbol:    _ZNK7grapher12ActorManager8NewActorERKSsN4pugi8xml_nodeEj
-// Demangled: grapher::ActorManager::NewActor(std::string const&,pugi::xml_node,unsigned int)const
-// ============================================================================
-int grapher::ActorManager::NewActor(int a1, void **a2, int a3, int a4)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::NewActor  (binary VA: 0x13ca720)
+// Original: grapher::ActorManager::NewActor(std::string const&,pugi::xml_node,unsigned int)const
+// ----------------------------------------------------------------------------
+grapher::ActorBase *grapher::ActorManager::NewActor(void **a2, uint32_t a3, int a4)
 {
+  int a1 = (int)(uintptr_t)this;
   int v4;
   int v5;
   size_t v6;
@@ -3356,7 +3327,7 @@ LABEL_10:
       {
         v15 = *(int (**)(int, uint32_t *, int))(v19 + 20);
         g4_std_compat::string_construct_copy(v20, a2);
-        v4 = v15(a4, v20, a3);
+        v4 = v15(a4, v20, (int)a3);
         v16 = (void *)(v20[0] - 12);
         if ( (uint32_t *)(v20[0] - 12) != dword_213B808
           && __sync_fetch_and_add((volatile int32_t *)(v20[0] - 4), 0xFFFFFFFF) <= 0 )
@@ -3366,28 +3337,24 @@ LABEL_10:
       }
     }
   }
-  return v4;
+  return reinterpret_cast<grapher::ActorBase *>(static_cast<uintptr_t>(v4));
 }
 
 
-// ============================================================================
-// Address:   0x13ca850 (size: 141 bytes)
-// Symbol:    _ZN7grapher12ActorManager6UnloadEPKcPNS_12ActorContextE
-// Demangled: grapher::ActorManager::Unload(char const*,grapher::ActorContext *)
-// ============================================================================
-grapher::ActorFile::Self *grapher::ActorManager::Unload(
-        grapher::ActorManager::Self *self,
-        char *a2,
-        grapher::ActorContext::Self *a3)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::Unload  (binary VA: 0x13ca850)
+// Original: grapher::ActorManager::Unload(char const*,grapher::ActorContext *)
+// ----------------------------------------------------------------------------
+grapher::ActorFile *grapher::ActorManager::Unload(const char *a2, grapher::ActorContext *a3)
 {
-  grapher::ActorFile::Self *result;
+  grapher::ActorFile *result;
   void *v4;
-  grapher::ActorFile::Self *v5;
+  grapher::ActorFile *v5;
   int v6;
   uint32_t v7[4];
 
   g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(v7), a2, (int)(uintptr_t)(&v6));
-  result = (grapher::ActorFile::Self *)grapher::ActorManager::GetActorFile((int)(uintptr_t)(self), (int)(uintptr_t)(v7));
+  result = this->GetActorFile(v7);
   v4 = (void *)(v7[0] - 12);
   if ( (uint32_t *)(v7[0] - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v7[0] - 4), 0xFFFFFFFF) <= 0 )
@@ -3397,23 +3364,23 @@ grapher::ActorFile::Self *grapher::ActorManager::Unload(
     result = v5;
   }
   if ( result != nullptr )
-    return (grapher::ActorFile::Self *)grapher::ActorFile::Unload(result, a3);
+    return reinterpret_cast<grapher::ActorFile *>(static_cast<uintptr_t>(result->Unload(a3)));
   return result;
 }
 
 
-// ============================================================================
-// Address:   0x13ca8e0 (size: 436 bytes)
-// Symbol:    _ZN7grapher12ActorManager23LoadActorsFromFilesListERKSt6vectorISsSaISsEEbPKc
-// Demangled: grapher::ActorManager::LoadActorsFromFilesList(std::vector<std::string,std::allocator<std::string>> const&,bool,char const*)
-// ============================================================================
-int grapher::ActorManager::LoadActorsFromFilesList(grapher::ActorFile::Self ***self, char ***a2, bool a3, char *s)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::LoadActorsFromFilesList  (binary VA: 0x13ca8e0)
+// Original: grapher::ActorManager::LoadActorsFromFilesList(std::vector<std::string,std::allocator<std::string>> const&,bool,char const*)
+// ----------------------------------------------------------------------------
+int grapher::ActorManager::LoadActorsFromFilesList(char ***a2, bool a3, const char *s)
 {
+  grapher::ActorFile ***self = reinterpret_cast<grapher::ActorFile ***>(this);
   char **i;
   char *v6;
   size_t v7;
   void *v8;
-  grapher::ActorFile::Self *v9;
+  grapher::ActorFile *v9;
   size_t v10;
   uint8_t v11;
   int v12;
@@ -3442,11 +3409,11 @@ int grapher::ActorManager::LoadActorsFromFilesList(grapher::ActorFile::Self ***s
           g4_std_compat::string_rep_destroy(v8);
         }
       }
-      v9 = grapher::ActorManager::AddFile(self, v13[0]);
+      v9 = this->AddFile(v13[0]);
       if ( v9 != nullptr )
       {
         if ( a3 )
-          v11 |= grapher::ActorFile::Load(v9, true);
+          v11 |= v9->Load(true);
       }
       else
       {
@@ -3460,23 +3427,22 @@ int grapher::ActorManager::LoadActorsFromFilesList(grapher::ActorFile::Self ***s
       }
     }
   }
-  grapher::ActorManager::FlushStringTables((grapher::ActorManager::Self *)self);
+  this->FlushStringTables();
   return v11;
 }
 
 
-// ============================================================================
-// Address:   0x13caaa0 (size: 637 bytes)
-// Symbol:    _ZN7grapher12ActorManager14LoadActorFilesEPKcbbb
-// Demangled: grapher::ActorManager::LoadActorFiles(char const*,bool,bool,bool)
-// ============================================================================
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::LoadActorFiles  (binary VA: 0x13caaa0)
+// Original: grapher::ActorManager::LoadActorFiles(char const*,bool,bool,bool)
+// ----------------------------------------------------------------------------
 int grapher::ActorManager::LoadActorFiles(
-        grapher::ActorManager::Self *self,
         std::vector<GLFUtils::FileListEntry> *a2,
         bool a3,
-        char a4,
-        char a5)
+        bool a4,
+        bool a5)
 {
+  grapher::ActorManager *self = this;
   char v5;
   uint8_t v6;
   char **v7;
@@ -3517,7 +3483,7 @@ int grapher::ActorManager::LoadActorFiles(
   }
   else
   {
-    grapher::ActorContext::Construct((grapher::ActorContext::Self *)&unk_20D6720, "default");
+    new (&unk_20D6720) grapher::ActorContext("default");
     _cxa_guard_release((__guard *)&byte_20D6700);
     __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D6720, &unk_20D1280);
     v5 = a4;
@@ -3535,7 +3501,7 @@ int grapher::ActorManager::LoadActorFiles(
     g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(v18), (char *)i[5], (int)(uintptr_t)(&v17));
     if ( file_list.end == file_list.cap )
     {
-      sub_13C5D90((int *)&file_list, file_list.end, (int)(uintptr_t)(v18));
+      grapher::ActorManager_StringVectorInsertAux((int *)&file_list, reinterpret_cast<uint32_t *>(file_list.end), (int)(uintptr_t)(v18));
     }
     else
     {
@@ -3554,9 +3520,9 @@ int grapher::ActorManager::LoadActorFiles(
       g4_std_compat::string_rep_destroy(v15);
     }
   }
-  sub_13C57F0((int)(uintptr_t)(&dir_map), dir_map.header_parent);
+  grapher::ActorManager_EraseDirEntryTree((int)(uintptr_t)(&dir_map), dir_map.header_parent);
 LABEL_3:
-  v6 = grapher::ActorManager::LoadActorsFromFilesList((grapher::ActorFile::Self ***)self, (char ***)&file_list, a3, nullptr);
+  v6 = this->LoadActorsFromFilesList((char ***)&file_list, a3, nullptr);
   v7 = file_list.end;
   v8 = file_list.begin;
   v16 = v6;
@@ -3578,50 +3544,49 @@ LABEL_3:
 }
 
 
-// ============================================================================
-// Address:   0x13cad20 (size: 51 bytes)
-// Symbol:    _ZNK7grapher12ActorManager9FindActorEi
-// Demangled: grapher::ActorManager::FindActor(int)const
-// ============================================================================
-int grapher::ActorManager::FindActor(grapher::ActorManager::Self *self, unsigned int a2)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::FindActor  (binary VA: 0x13cad20)
+// Original: grapher::ActorManager::FindActor(int)const
+// ----------------------------------------------------------------------------
+grapher::ActorBase *grapher::ActorManager::FindActor(uint32_t a2)
 {
-  return grapher::ActorFile::GetActor(*(grapher::ActorFile::Self **)(*((uint32_t *)self + 7) + 4 * (a2 >> 20)), a2);
+  grapher::ActorManager *self = this;
+  return (*(grapher::ActorFile **)(*((uint32_t *)self + 7) + 4 * (a2 >> 20)))->GetActor(a2);
 }
 
 
-// ============================================================================
-// Address:   0x13cad60 (size: 42 bytes)
-// Symbol:    _ZNK7grapher12ActorManager8GetActorEj
-// Demangled: grapher::ActorManager::GetActor(unsigned int)const
-// ============================================================================
-int grapher::ActorManager::GetActor(grapher::ActorManager::Self *self, unsigned int a2)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::GetActor  (binary VA: 0x13cad60)
+// Original: grapher::ActorManager::GetActor(unsigned int)const
+// ----------------------------------------------------------------------------
+grapher::ActorBase *grapher::ActorManager::GetActor(uint32_t a2)
 {
-  return grapher::ActorManager::FindActor(self, a2);
+  return this->FindActor(a2);
 }
 
 
-// ============================================================================
-// Address:   0x13cad90 (size: 51 bytes)
-// Symbol:    _ZNK7grapher12ActorManager12FindVariableEi
-// Demangled: grapher::ActorManager::FindVariable(int)const
-// ============================================================================
-uint32_t *grapher::ActorManager::FindVariable(grapher::ActorManager::Self *self, unsigned int a2)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::FindVariable  (binary VA: 0x13cad90)
+// Original: grapher::ActorManager::FindVariable(int)const
+// ----------------------------------------------------------------------------
+grapher::ActorVariable *grapher::ActorManager::FindVariable(uint32_t a2)
 {
-  return grapher::ActorFile::FindVariable(*(grapher::ActorFile::Self **)(*((uint32_t *)self + 7) + 4 * (a2 >> 20)), a2);
+  grapher::ActorManager *self = this;
+  return (*(grapher::ActorFile **)(*((uint32_t *)self + 7) + 4 * (a2 >> 20)))->FindVariable(a2);
 }
 
 
-// ============================================================================
-// Address:   0x13cadd0 (size: 210 bytes)
-// Symbol:    _ZNK7grapher12ActorManager8GetActorERKSsS2_
-// Demangled: grapher::ActorManager::GetActor(std::string const&,std::string const&)const
-// ============================================================================
-grapher::ActorBase::Self *grapher::ActorManager::GetActor(int a1, const void **a2, const void **a3)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::GetActor  (binary VA: 0x13cadd0)
+// Original: grapher::ActorManager::GetActor(std::string const&,std::string const&)const
+// ----------------------------------------------------------------------------
+grapher::ActorBase *grapher::ActorManager::GetActor(const void **a2, const void **a3)
 {
-  grapher::ActorBase::Self *v3;
+  int a1 = (int)(uintptr_t)this;
+  grapher::ActorBase *v3;
   int *v4;
   int *v5;
-  grapher::ActorBase::Self **v6;
+  grapher::ActorBase **v6;
   uint32_t *s1;
   uint32_t *v8;
   int *v10;
@@ -3635,8 +3600,8 @@ grapher::ActorBase::Self *grapher::ActorManager::GetActor(int a1, const void **a
     while ( 1 )
     {
       v11 = *v4;
-      v6 = *(grapher::ActorBase::Self ***)(*v4 + 24);
-      if ( v6 != *(grapher::ActorBase::Self ***)(*v4 + 28) )
+      v6 = *(grapher::ActorBase ***)(*v4 + 24);
+      if ( v6 != *(grapher::ActorBase ***)(*v4 + 28) )
         break;
 LABEL_11:
       if ( ++v4 == v5 )
@@ -3646,15 +3611,15 @@ LABEL_11:
     while ( 1 )
     {
       v3 = *v6;
-      s1 = (uint32_t *)*grapher::ActorBase::GetGraphName(*v6);
+      s1 = (uint32_t *)*v3->GetGraphName();
       if ( *(s1 - 3) == *((uint32_t *)*a2 - 3) && memcmp(s1, *a2, *(s1 - 3)) == 0 )
       {
-        v8 = *(uint32_t **)grapher::ActorBase::GetName(v3);
+        v8 = *reinterpret_cast<uint32_t **>(v3->GetName());
         if ( *(v8 - 3) == *((uint32_t *)*a3 - 3) && memcmp(v8, *a3, *(v8 - 3)) == 0 )
           break;
       }
       ++v10;
-      if ( v6 == *(grapher::ActorBase::Self ***)(v11 + 28) )
+      if ( v6 == *(grapher::ActorBase ***)(v11 + 28) )
       {
         v4 = v10;
         v5 = *(int **)(a1 + 32);
@@ -3666,31 +3631,31 @@ LABEL_11:
 }
 
 
-// ============================================================================
-// Address:   0x13caeb0 (size: 97 bytes)
-// Symbol:    _ZN7grapher12ActorManager16ClearBreakpointsEv
-// Demangled: grapher::ActorManager::ClearBreakpoints(void)
-// ============================================================================
-int *grapher::ActorManager::ClearBreakpoints(grapher::ActorManager::Self *self)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::ClearBreakpoints  (binary VA: 0x13caeb0)
+// Original: grapher::ActorManager::ClearBreakpoints(void)
+// ----------------------------------------------------------------------------
+int *grapher::ActorManager::ClearBreakpoints()
 {
+  grapher::ActorManager *self = this;
   int *v1;
   int *result;
   int v3;
-  grapher::ActorBase::Self **v4;
+  grapher::ActorBase **v4;
 
   v1 = *((int **)self + 7);
   for ( result = *((int **)self + 8); v1 != result; ++v1 )
   {
     v3 = *v1;
-    v4 = *(grapher::ActorBase::Self ***)(*v1 + 24);
-    if ( v4 != *(grapher::ActorBase::Self ***)(*v1 + 28) )
+    v4 = *(grapher::ActorBase ***)(*v1 + 24);
+    if ( v4 != *(grapher::ActorBase ***)(*v1 + 28) )
     {
       do
       {
         ++v1;
-        grapher::ActorBase::ClearBreakpoints(*v4);
+        (*v4)->ClearBreakpoints();
       }
-      while ( v4 != *(grapher::ActorBase::Self ***)(v3 + 28) );
+      while ( v4 != *(grapher::ActorBase ***)(v3 + 28) );
       result = *((int **)self + 8);
     }
   }
@@ -3698,13 +3663,13 @@ int *grapher::ActorManager::ClearBreakpoints(grapher::ActorManager::Self *self)
 }
 
 
-// ============================================================================
-// Address:   0x13caf20 (size: 97 bytes)
-// Symbol:    _ZN7grapher12ActorManager21UpdateVariableDisplayEv
-// Demangled: grapher::ActorManager::UpdateVariableDisplay(void)
-// ============================================================================
-int *grapher::ActorManager::UpdateVariableDisplay(grapher::ActorManager::Self *self)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::UpdateVariableDisplay  (binary VA: 0x13caf20)
+// Original: grapher::ActorManager::UpdateVariableDisplay(void)
+// ----------------------------------------------------------------------------
+int *grapher::ActorManager::UpdateVariableDisplay()
 {
+  grapher::ActorManager *self = this;
   int *v1;
   int *result;
   int v3;
@@ -3730,49 +3695,49 @@ int *grapher::ActorManager::UpdateVariableDisplay(grapher::ActorManager::Self *s
 }
 
 
-// ============================================================================
-// Address:   0x13caf90 (size: 225 bytes)
-// Symbol:    _ZN7grapher12ActorManager9SerializeEPKcS2_
-// Demangled: grapher::ActorManager::Serialize(char const*,char const*)
-// ============================================================================
-grapher::ActorFile::Self *grapher::ActorManager::Serialize(grapher::ActorManager::Self *self, char *a2, char *a3)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::Serialize  (binary VA: 0x13caf90)
+// Original: grapher::ActorManager::Serialize(char const*,char const*)
+// ----------------------------------------------------------------------------
+grapher::ActorFile *grapher::ActorManager::Serialize(const char *a2, const char *a3)
 {
+  grapher::ActorManager *self = this;
   int v3;
-  grapher::ActorFile::Self *result;
-  grapher::ActorFile::Self *v5;
+  grapher::ActorFile *result;
+  grapher::ActorFile *v5;
   char *v6;
   int v7;
   const char *v8[4];
 
   v3 = *((uint32_t *)self + 32);
-  result = grapher::ActorManager::AddFile((grapher::ActorFile::Self ***)self, a2);
+  result = this->AddFile(a2);
   v5 = result;
   if ( result != nullptr )
   {
-    grapher::ActorFile::Load(result, false);
+    result->Load(false);
     *((uint32_t *)self + 32) = 38;
     g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(v8), a3, (int)(uintptr_t)(&v7));
-    grapher::ActorFile::Save(v5, v8);
+    v5->Save(v8);
     v6 = (char *)(v8[0] - 12);
     if ( (uint32_t *)v8[0] - 3 != dword_213B808
       && __sync_fetch_and_add((volatile int32_t *)v8[0] - 1, 0xFFFFFFFF) <= 0 )
     {
       g4_std_compat::string_rep_destroy(v6);
     }
-    result = (grapher::ActorFile::Self *)grapher::ActorFile::Unload(v5, nullptr);
+    result = reinterpret_cast<grapher::ActorFile *>(static_cast<uintptr_t>(v5->Unload(nullptr)));
   }
   *((uint32_t *)self + 32) = v3;
   return result;
 }
 
 
-// ============================================================================
-// Address:   0x13cb080 (size: 432 bytes)
-// Symbol:    _ZNK7grapher12ActorManager9DBG_PrintERSo
-// Demangled: grapher::ActorManager::DBG_Print(std::ostream &)const
-// ============================================================================
-unsigned int grapher::ActorManager::DBG_Print(uint32_t *a1, uint32_t *a2)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::DBG_Print  (binary VA: 0x13cb080)
+// Original: grapher::ActorManager::DBG_Print(std::ostream &)const
+// ----------------------------------------------------------------------------
+unsigned int grapher::ActorManager::DBG_Print(uint32_t *a2)
 {
+  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
   int v2;
   int v3;
   unsigned int result;
@@ -3783,7 +3748,7 @@ unsigned int grapher::ActorManager::DBG_Print(uint32_t *a1, uint32_t *a2)
   char *v9;
   uint32_t *v10;
   int j;
-  grapher::ActorBase::Self *v12;
+  grapher::ActorBase *v12;
   char *v13;
   int v14;
   unsigned int i;
@@ -3796,7 +3761,7 @@ unsigned int grapher::ActorManager::DBG_Print(uint32_t *a1, uint32_t *a2)
   {
     do
     {
-      grapher::ActorBase::DBG_Print(*(grapher::ActorBase::Self **)(v2 + 20), a2);
+      (*(grapher::ActorBase **)(v2 + 20))->DBG_Print(a2);
       v2 = sub_19048E0(v2);
     }
     while ( a1 + 20 != (uint32_t *)v2 );
@@ -3838,8 +3803,8 @@ unsigned int grapher::ActorManager::DBG_Print(uint32_t *a1, uint32_t *a2)
         {
           for ( j = 0; j != v14; ++j )
           {
-            v12 = *(grapher::ActorBase::Self **)(v5 + 4 * j);
-            grapher::ActorBase::DBG_Print(v12, a2);
+            v12 = *(grapher::ActorBase **)(v5 + 4 * j);
+            v12->DBG_Print(a2);
           }
         }
       }
@@ -3853,13 +3818,13 @@ unsigned int grapher::ActorManager::DBG_Print(uint32_t *a1, uint32_t *a2)
 }
 
 
-// ============================================================================
-// Address:   0x13cb230 (size: 522 bytes)
-// Symbol:    _ZN7grapher12ActorManager9CancelAllEv
-// Demangled: grapher::ActorManager::CancelAll(void)
-// ============================================================================
-grapher::ActorManager::Self *grapher::ActorManager::CancelAll(grapher::ActorManager::Self *self)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::CancelAll  (binary VA: 0x13cb230)
+// Original: grapher::ActorManager::CancelAll(void)
+// ----------------------------------------------------------------------------
+grapher::ActorManager *grapher::ActorManager::CancelAll()
 {
+  grapher::ActorManager *self = this;
   int v1;
   int v2;
   int v3;
@@ -3871,7 +3836,7 @@ grapher::ActorManager::Self *grapher::ActorManager::CancelAll(grapher::ActorMana
   int v9;
   int v10;
   char *v11;
-  grapher::ActorManager::Self *v12;
+  grapher::ActorManager *v12;
   char *v13;
   int v15;
   int v16;
@@ -3997,10 +3962,10 @@ grapher::ActorManager::Self *grapher::ActorManager::CancelAll(grapher::ActorMana
   v11 = (char *)self + 100;
   *((uint32_t *)self + 13) = (uint32_t)(uintptr_t)((char *)self + 44);
   *((uint32_t *)self + 14) = (uint32_t)(uintptr_t)((char *)self + 44);
-  v12 = *((grapher::ActorManager::Self **)self + 25);
+  v12 = *((grapher::ActorManager **)self + 25);
   *((uint32_t *)self + 12) = 0;
   *((uint32_t *)self + 15) = 0;
-  if ( v12 != (grapher::ActorManager::Self *)((char *)self + 100) )
+  if ( v12 != (grapher::ActorManager *)((char *)self + 100) )
   {
     while ( 1 )
     {
@@ -4008,7 +3973,7 @@ grapher::ActorManager::Self *grapher::ActorManager::CancelAll(grapher::ActorMana
       sub_4EB800((int)(uintptr_t)(v12));
       if ( v13 == v11 )
         break;
-      v12 = (grapher::ActorManager::Self *)v13;
+      v12 = (grapher::ActorManager *)v13;
     }
   }
   *((uint32_t *)self + 25) = (uint32_t)(uintptr_t)(v11);
@@ -4017,13 +3982,13 @@ grapher::ActorManager::Self *grapher::ActorManager::CancelAll(grapher::ActorMana
 }
 
 
-// ============================================================================
-// Address:   0x13cb440 (size: 944 bytes)
-// Symbol:    _ZN7grapher12ActorManager15FlushDataTablesEv
-// Demangled: grapher::ActorManager::FlushDataTables(void)
-// ============================================================================
-int grapher::ActorManager::FlushDataTables(grapher::ActorManager::Self *self)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::FlushDataTables  (binary VA: 0x13cb440)
+// Original: grapher::ActorManager::FlushDataTables(void)
+// ----------------------------------------------------------------------------
+int grapher::ActorManager::FlushDataTables()
 {
+  grapher::ActorManager *self = this;
   int v1;
   int v2;
   uint32_t *v3;
@@ -4063,7 +4028,7 @@ int grapher::ActorManager::FlushDataTables(grapher::ActorManager::Self *self)
   uint32_t *v37;
   uint32_t *v38;
 
-  grapher::ActorManager::UnloadAll(self);
+  this->UnloadAll();
   v27 = *((uint32_t **)self + 21);
   if ( v27 != nullptr )
   {
@@ -4301,16 +4266,16 @@ int grapher::ActorManager::FlushDataTables(grapher::ActorManager::Self *self)
 }
 
 
-// ============================================================================
-// Address:   0x13cb7f0 (size: 63 bytes)
-// Symbol:    _ZN7grapher12ActorManager8ClearAllEv
-// Demangled: grapher::ActorManager::ClearAll(void)
-// ============================================================================
-int grapher::ActorManager::ClearAll(grapher::ActorManager::Self *self)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::ClearAll  (binary VA: 0x13cb7f0)
+// Original: grapher::ActorManager::ClearAll(void)
+// ----------------------------------------------------------------------------
+int grapher::ActorManager::ClearAll()
 {
+  grapher::ActorManager *self = this;
   int result;
 
-  grapher::ActorManager::FlushDataTables(self);
+  this->FlushDataTables();
   result = *((uint32_t *)self + 31);
   if ( result != 0 )
     return (*(int (**)(uint32_t))(*(uint32_t *)result + 4))(*((uint32_t *)self + 31));
@@ -4318,65 +4283,57 @@ int grapher::ActorManager::ClearAll(grapher::ActorManager::Self *self)
 }
 
 
-// ============================================================================
-// Address:   0x13cb830 (size: 247 bytes)
-// Symbol:    _ZN7grapher12ActorManager9TerminateEv
-// Demangled: grapher::ActorManager::Terminate(void)
-// ============================================================================
-void grapher::ActorManager::Terminate(grapher::ActorManager::Self *self)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::Terminate  (binary VA: 0x13cb830)
+// Original: grapher::ActorManager::Terminate(void)
+// ----------------------------------------------------------------------------
+void grapher::ActorManager::Terminate()
 {
-  grapher::ActorManager::CancelAll(self);
-  if ( byte_20D5B50 == 0 && _cxa_guard_acquire((__guard *)&byte_20D5B50) != 0 )
-  {
-    grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
-    _cxa_guard_release((__guard *)&byte_20D5B50);
-    __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D5B60, &unk_20D1280);
-  }
-  grapher::ActorManager::ClearAll((grapher::ActorManager::Self *)&unk_20D5B60);
+  this->CancelAll();
+  grapher::ActorManager::GetInstance()->ClearAll();
   if ( byte_20D6700 == 0 && _cxa_guard_acquire((__guard *)&byte_20D6700) != 0 )
   {
-    grapher::ActorContext::Construct((grapher::ActorContext::Self *)&unk_20D6720, "default");
+    new (&unk_20D6720) grapher::ActorContext("default");
     _cxa_guard_release((__guard *)&byte_20D6700);
     __cxa_atexit((void (*)(void *))g4_noop_dtor, &unk_20D6720, &unk_20D1280);
   }
-  grapher::ActorContext::Reset((grapher::ActorContext::Self *)&unk_20D6720);
+  reinterpret_cast<grapher::ActorContext *>(&unk_20D6720)->Reset();
 }
 
 
-// ============================================================================
-// Address:   0x13cb930 (size: 90 bytes)
-// Symbol:    _ZN7grapher12ActorManager6ReloadEv
-// Demangled: grapher::ActorManager::Reload(void)
-// ============================================================================
-int grapher::ActorManager::Reload(grapher::ActorFile::Self ***self)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::Reload  (binary VA: 0x13cb930)
+// Original: grapher::ActorManager::Reload(void)
+// ----------------------------------------------------------------------------
+int grapher::ActorManager::Reload()
 {
+  grapher::ActorFile ***self = reinterpret_cast<grapher::ActorFile ***>(this);
   int result;
-  grapher::ActorFile::Self **i;
-  grapher::ActorFile::Self *v3;
+  grapher::ActorFile **i;
+  grapher::ActorFile *v3;
 
-  grapher::ActorManager::Terminate((grapher::ActorManager::Self *)self);
-  grapher::ActorManager::UnloadAll((grapher::ActorManager::Self *)self);
-  result = grapher::ActorManager::Init((grapher::ActorManager::Self *)self);
-  for ( i = *(self + 7); i != *(self + 8); result = grapher::ActorFile::Load(v3, true) )
+  this->Terminate();
+  this->UnloadAll();
+  result = this->Init();
+  for ( i = *(self + 7); i != *(self + 8); result = v3->Load(true) )
     v3 = *i++;
   return result;
 }
 
 
-// ============================================================================
-// Address:   0x13cb990 (size: 1126 bytes)
-// Symbol:    _ZN7grapher12ActorManagerD1Ev
-// Demangled: grapher::ActorManager::Destroy()
-// ============================================================================
-// Alternative name is '_ZN7grapher12ActorManagerD2Ev'
-void grapher::ActorManager::Destroy(grapher::ActorManager::Self *self)
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::~ActorManager  (binary VA: 0x13cb990)
+// Original: grapher::ActorManager::~ActorManager()
+// ----------------------------------------------------------------------------
+grapher::ActorManager::~ActorManager()
 {
+  grapher::ActorManager *self = this;
   int v1;
   uint32_t *v2;
   uint32_t *v3;
   uint32_t *v4;
-  grapher::ActorManager::Self *v5;
-  grapher::ActorManager::Self *v6;
+  grapher::ActorManager *v5;
+  grapher::ActorManager *v6;
   int v7;
   int v8;
   uint32_t *v9;
@@ -4414,8 +4371,7 @@ void grapher::ActorManager::Destroy(grapher::ActorManager::Self *self)
   uint32_t *v41;
   uint32_t *v42;
 
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_2094C38);
-  grapher::ActorManager::ClearAll(self);
+  this->ClearAll();
   v1 = *((uint32_t *)self + 35);
   if ( (uint32_t *)(v1 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v1 - 4), 0xFFFFFFFF) <= 0 )
@@ -4438,14 +4394,14 @@ void grapher::ActorManager::Destroy(grapher::ActorManager::Self *self)
   }
   if ( v3 != nullptr )
     opDelete(v3);
-  v5 = *((grapher::ActorManager::Self **)self + 25);
-  if ( v5 != (grapher::ActorManager::Self *)((char *)self + 100) )
+  v5 = *((grapher::ActorManager **)self + 25);
+  if ( v5 != (grapher::ActorManager *)((char *)self + 100) )
   {
     while ( 1 )
     {
-      v6 = *(grapher::ActorManager::Self **)v5;
+      v6 = *(grapher::ActorManager **)v5;
       sub_4EB800((int)(uintptr_t)(v5));
-      if ( v6 == (grapher::ActorManager::Self *)((char *)self + 100) )
+      if ( v6 == (grapher::ActorManager *)((char *)self + 100) )
         break;
       v5 = v6;
     }
@@ -4682,30 +4638,21 @@ void grapher::ActorManager::Destroy(grapher::ActorManager::Self *self)
 }
 
 
-// ============================================================================
-// Address:   0x13cbe00 (size: 56 bytes)
-// Symbol:    _ZN7grapher12ActorManagerD0Ev
-// Demangled: grapher::ActorManager::Destroy()
-// ============================================================================
-void grapher::ActorManager::DestroyDeleting(grapher::ActorManager::Self *self)
-{
-  grapher::ActorManager::Destroy(self);
-  opDelete(self);
-}
-
-// ============================================================================
-// Address:   0x654b60
-// Symbol:    _ZN7grapher12ActorManager11GetInstanceEv
-// Demangled: grapher::ActorManager::GetInstance()
-// ============================================================================
-uintptr_t grapher::ActorManager::GetInstance()
+// ----------------------------------------------------------------------------
+// Function: grapher::ActorManager::GetInstance  (binary VA: 0x13cc540)
+// Original: grapher::ActorManager::GetInstance()
+// ----------------------------------------------------------------------------
+grapher::ActorManager *grapher::ActorManager::GetInstance()
 {
   if ( byte_20D5B50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
   {
-    grapher::ActorManager::Construct((grapher::ActorManager::Self *)&unk_20D5B60);
+    new (&unk_20D5B60) grapher::ActorManager();
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5B50);
-    __cxa_atexit((void (*)(void *))grapher::ActorManager::Destroy, &unk_20D5B60, &unk_20D1280);
+    __cxa_atexit(
+      +[](void *p) { reinterpret_cast<grapher::ActorManager *>(p)->~ActorManager(); },
+      &unk_20D5B60,
+      &unk_20D1280);
   }
-  return (uintptr_t)&unk_20D5B60;
+  return reinterpret_cast<grapher::ActorManager *>(&unk_20D5B60);
 }
 
