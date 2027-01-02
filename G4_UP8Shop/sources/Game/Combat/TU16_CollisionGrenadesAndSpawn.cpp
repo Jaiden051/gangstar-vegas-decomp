@@ -23894,9 +23894,7 @@ int sub_909C90(uint32_t *a1, const void *a2_raw)
       v5 = nullptr;
       if ( byte_20D5144 == 0 )
         v5 = (int *)(&dword_20D5140);
-      HIDWORD(v15) = (uint32_t)(uintptr_t)(v5);
-      LODWORD(v15) = (uint32_t)(uintptr_t)(v17);
-      sub_78D010(v15, v4);
+      sub_78D010(v17, v5, v4);
       v6 = a1[59];
       if ( v17[0] != 0 )
         v6 = sub_78D830(v17);
@@ -33308,9 +33306,7 @@ int sub_9205E0(uint32_t *a1, void *a2_raw)
       v7 = nullptr;
       if ( byte_20D5144 == 0 )
         v7 = (int *)(&dword_20D5140);
-      HIDWORD(v35) = (uint32_t)(uintptr_t)(v7);
-      LODWORD(v35) = (uint32_t)(uintptr_t)(&v55);
-      sub_78D010(v35, v6);
+      sub_78D010(&v55, v7, v6);
       v8 = a1[59];
       if ( v55 != 0 )
         v8 = sub_78D830(&v55);
@@ -42811,7 +42807,7 @@ int sub_959350(float a1, int a2, char a3)
     v50 = dword_20DA1B0;
     v31 = (char *)G4_VCALL<int>(v54, 72);
     v47 = (float)(int)*(float *)(v50 + 264 * sub_5A5890(v31, 0xEE949914) + 64);
-    v48 = sub_973DD0(v54);
+    v48 = (int)(uintptr_t)sub_973DD0(v54);
     v51 = *((uint32_t *)sub_5F2A60() + 4);
     v32 = sub_5F2A60();
     sub_9CB030(v32, v51, v48, v47, 0, 1, 0, 1065353216);
@@ -43021,7 +43017,7 @@ int sub_9593C0(float a1, int a2, char a3)
         v36 = dword_20DA1B0;
         v23 = (char *)G4_VCALL<int>(v38, 72);
         v34 = (float)(int)*(float *)(v36 + 264 * sub_5A5890(v23, 0xEE949914) + 64);
-        v35 = sub_973DD0(v38);
+        v35 = (int)(uintptr_t)sub_973DD0(v38);
         v37 = *((uint32_t *)sub_5F2A60() + 4);
         v24 = sub_5F2A60();
         sub_9CB030(v24, v37, v35, v34, 0, 1, 0, 1065353216);
@@ -43081,7 +43077,7 @@ uint32_t * sub_959430()
         v5 = dword_20DA1B0;
         s = (char *)G4_VCALL<int>(v3, 72);
         v11 = (float)(int)*(float *)(v5 + 264 * sub_5A5890(s, 0xEE949914) + 64);
-        v7 = sub_973DD0(v3);
+        v7 = (int)(uintptr_t)sub_973DD0(v3);
         v8 = *((uint32_t *)sub_5F2A60() + 4);
         v9 = sub_5F2A60();
         sub_9CB030(v9, v8, v7, v11, 1, 0, 0, 1065353216);

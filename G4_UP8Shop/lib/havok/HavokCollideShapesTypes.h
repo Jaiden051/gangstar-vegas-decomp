@@ -910,7 +910,7 @@ class hkpExtendedMeshShapeBreakableMaterial : public hkpBreakableMultiMaterial {
 public:
     struct Self { uint8_t opaque[256]; };
     ~hkpExtendedMeshShapeBreakableMaterial() override; // [0] D1=0x1775950
-    int32_t vslot_03_getClassType() const override; // [3] 0x17753f0
+    const void *vslot_03_getClassType() const override; // [3] 0x17753f0
     int32_t vslot_05_createInverseMapping(const void *a0) override; // [5] 0x17755d0
     int32_t vslot_06_duplicate() override; // [6] 0x1775b60
     int32_t vslot_07_setDefaultMapping() override; // [7] 0x1775410
@@ -1005,7 +1005,7 @@ class hkpListShapeBreakableMaterial : public hkpBreakableMultiMaterial {
 public:
     struct Self { uint8_t opaque[256]; };
     ~hkpListShapeBreakableMaterial() override; // [0] D1=0x17844d0
-    int32_t vslot_03_getClassType() const override; // [3] 0x1784120
+    const void *vslot_03_getClassType() const override; // [3] 0x1784120
     int32_t vslot_06_duplicate() override; // [6] 0x17846c0
     int32_t vslot_07_setDefaultMapping() override; // [7] 0x1784140
     int32_t vslot_08_getSubShapeMaterialIndex(const void *a0, uint32_t a1) const override; // [8] 0x1784150
@@ -1344,7 +1344,7 @@ class hkpStaticCompoundShapeBreakableMaterial : public hkpBreakableMultiMaterial
 public:
     struct Self { uint8_t opaque[256]; };
     ~hkpStaticCompoundShapeBreakableMaterial() override; // [0] D1=0x172d410
-    int32_t vslot_03_getClassType() const override; // [3] 0x172cfb0
+    const void *vslot_03_getClassType() const override; // [3] 0x172cfb0
     int32_t vslot_06_duplicate() override; // [6] 0x172d600
     int32_t vslot_07_setDefaultMapping() override; // [7] 0x172cfd0
     int32_t vslot_08_getSubShapeMaterialIndex(const void *a0, uint32_t a1) const override; // [8] 0x172cfe0

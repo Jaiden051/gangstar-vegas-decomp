@@ -34,7 +34,7 @@ void MiniMap::VerifyLayout()
 // Binary VA: 0x812e70
 MiniMap::MiniMap(GraphicHUD *hud, const char *name, const char *imgContainer)
     : VirtualButton(hud, name, static_cast<EvVButton::ButtonType::Type>(7), false, true)
-    , m_gpsPathType(0)
+    , m_gpsPathType(nullptr)
     , m_currentZone(nullptr)
     , m_mapTargetHandle(0)
     , m_radius(0.0f)
@@ -76,7 +76,7 @@ MiniMap::MiniMap(GraphicHUD *hud, const char *name, const char *imgContainer)
     sub_812060(swfMinimap, static_cast<int>(igHud));
     m_swfMinimapHud = reinterpret_cast<SwfMinimapHud *>(swfMinimap);
 
-    const float *tweaksF = reinterpret_cast<const float *>(static_cast<uintptr_t>(dword_20D9230)); // G4_PTR32
+    const float *tweaksF = reinterpret_cast<const float *>(dword_20D9230);
     const int32_t *tweaksI = reinterpret_cast<const int32_t *>(tweaksF);
     m_zoomDurationMs = static_cast<int32_t>(static_cast<float>(tweaksI[23]));
     m_zoomLevels[0] = tweaksF[21];
@@ -106,8 +106,8 @@ MiniMap::MiniMap(GraphicHUD *hud, const char *name, const char *imgContainer)
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_77E4C0), &unk_20D2D60, &unk_20D1280);
     }
     byte_20D6621 = 1;
-    uint32_t *menuCtrl = (byte_20D2D64 == 0) ? reinterpret_cast<uint32_t *>(&unk_20D2D60) : nullptr;
-    m_gpsPathType = static_cast<int32_t>(menuCtrl[27]);
+    void **menuCtrl = (byte_20D2D64 == 0) ? reinterpret_cast<void **>(&unk_20D2D60) : nullptr;
+    m_gpsPathType = menuCtrl[27];
 }
 
 // Binary VA: 0x80e080 (D1) / 0x80e3e0 (D0)
@@ -200,15 +200,19 @@ void MiniMap::OnDetachObject(int index)
     if (m_swfMinimapHud == nullptr)
         return;
 
-    const uint32_t *entries = reinterpret_cast<const uint32_t *>(m_attachedObjects.m_start);
-    uint32_t obj = entries[2 * index];
-    uint32_t passObj = 0;
-    if (obj != 0)
+    struct AttachedEntry {
+        uint8_t *obj;
+        uint32_t tag;
+    };
+    const AttachedEntry *entries = reinterpret_cast<const AttachedEntry *>(m_attachedObjects.m_start);
+    uint8_t *obj = entries[index].obj;
+    uint8_t *passObj = nullptr;
+    if (obj != nullptr)
     {
-        char flags = sub_C163D0(static_cast<int>(obj));
+        char flags = static_cast<char>(sub_C163D0(obj));
         auto *hudBytes = reinterpret_cast<uint8_t *>(m_swfMinimapHud);
         uint8_t **iconVec = reinterpret_cast<uint8_t **>(hudBytes + ((flags & 0x10) != 0 ? 4 : 56));
-        int32_t iconIdx = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(obj) + 148u); // G4_PTR32
+        int32_t iconIdx = *reinterpret_cast<const int32_t *>(obj + 148u);
         uint32_t vecCount = static_cast<uint32_t>(-991146299 * (static_cast<int32_t>(iconVec[1] - iconVec[0]) >> 2));
         if (iconIdx >= 0 && static_cast<uint32_t>(iconIdx) < vecCount)
         {
@@ -216,11 +220,11 @@ void MiniMap::OnDetachObject(int index)
             gameswf::CharacterHandle::setVisible(reinterpret_cast<gameswf::CharacterHandle::Self *>(iconAddr), false);
             iconAddr[36] = 1;
             sub_5F76C0(reinterpret_cast<uint32_t *>(iconAddr + 40), 0);
-            sub_C167D0(static_cast<int>(obj), -1);
+            sub_C167D0(obj, -1);
         }
-        passObj = entries[2 * index];
+        passObj = entries[index].obj;
     }
-    sub_7ACB50(m_gpsPathType, static_cast<int>(passObj));
+    sub_7ACB50(m_gpsPathType, passObj);
 }
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===

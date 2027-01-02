@@ -111,7 +111,7 @@ class hkxAnimatedFloat : public hkReferencedObject {
 public:
     struct Self { uint8_t opaque[256]; };
     ~hkxAnimatedFloat() override; // [0..1] D1=0x1877db0 D0=0x1877d00
-    int32_t vslot_03_getClassType() const override; // [3] 0x1877ca0
+    const void *vslot_03_getClassType() const override; // [3] 0x1877ca0
     G4HkArrayRaw m_floats; // +0x08
     uint8_t m_hint;        // +0x14
     // Legacy decompiled static members & shims (zero-mangling-churn)
@@ -558,7 +558,7 @@ class hkxTextureFile : public hkReferencedObject {
 public:
     struct Self { uint8_t opaque[256]; };
     ~hkxTextureFile() override; // [0..1] D1=0x1871ef0 D0=0x1871fb0
-    int32_t vslot_03_getClassType() const override; // [3] 0x1871eb0
+    const void *vslot_03_getClassType() const override; // [3] 0x1871eb0
     void *m_filename;         // +0x08
     void *m_name;             // +0x0c
     void *m_originalFilename; // +0x10

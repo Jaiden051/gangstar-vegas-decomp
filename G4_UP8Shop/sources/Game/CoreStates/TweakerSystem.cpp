@@ -531,7 +531,7 @@ void Tweakable::VerifyLayout() {
 // 15. CCustomSceneManagerTweaker
 CCustomSceneManagerTweaker::CCustomSceneManagerTweaker()
     : Tweakable("CCustomSceneManagerTweaker") {
-    m_sceneMgr = *reinterpret_cast<void **>(static_cast<uintptr_t>(sub_B97E00() + 16));
+    m_sceneMgr = *reinterpret_cast<void **>(sub_B97E00() + 16);
     for (int i = 0; i < 5; ++i) {
         zeroVector(m_vecs[i]);
     }

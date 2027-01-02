@@ -27,8 +27,8 @@ hkxBlobMeshShape::~hkxBlobMeshShape() {
     g4r_186ff80(reinterpret_cast<uint32_t *>(this));
 }
 
-int32_t hkxBlobMeshShape::vslot_03_getClassType() const {
-    return static_cast<int32_t>(reinterpret_cast<uintptr_t>(hkxBlobMeshShape::getClassType())); // G4_PTR32
+const void *hkxBlobMeshShape::vslot_03_getClassType() const {
+    return hkxBlobMeshShape::getClassType();
 }
 
 int32_t hkxBlobMeshShape::vslot_05_getNumSections() const {

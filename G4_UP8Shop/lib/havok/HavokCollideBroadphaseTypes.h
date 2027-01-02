@@ -382,7 +382,7 @@ public:
     struct Self { uint8_t opaque[256]; };
     using hkReferencedObject::operator delete;
     ~hkpConstrainedSystemFilter() override; // [0] D1=0x1834340
-    int32_t vslot_03_getClassType() const override; // [3] 0x1833f60
+    const void *vslot_03_getClassType() const override; // [3] 0x1833f60
     G4HkBoolSret vslot_ccf_isCollisionEnabled(const void *a0, const void *a1) const override; // [6] 0x1834190
     G4HkBoolSret vslot_scf_isCollisionEnabled1(const void *a0, const void *a1, const void *a2, const void *a3, uint32_t a4) const override; // [7] 0x1833f80
     G4HkBoolSret vslot_scf_isCollisionEnabled2(const void *a0, const void *a1, const void *a2, const void *a3, const void *a4, uint32_t a5, uint32_t a6) const override; // [8] 0x1834000
@@ -842,7 +842,7 @@ public:
     struct Self { uint8_t opaque[256]; };
     class Factory;
     ~hkpSimpleConstraintContactMgr() override; // [0] D1=0x1777ac0
-    int32_t vslot_03_getClassType() const override; // [3] 0x1776170
+    const void *vslot_03_getClassType() const override; // [3] 0x1776170
     int32_t vslot_05_addContactPointImpl(const void *a0, const void *a1, const void *a2, void *a3, const void *a4, void *a5) override; // [5] 0x17768d0
     G4HkResultSret vslot_06_reserveContactPointsImpl(int32_t a0) override; // [6] 0x17761b0
     int32_t vslot_07_removeContactPointImpl(uint32_t a0, void *a1) override; // [7] 0x17778e0

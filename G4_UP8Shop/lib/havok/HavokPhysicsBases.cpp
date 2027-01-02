@@ -34,7 +34,7 @@ int32_t g4_kfn_172f710(void) __asm__("_ZN20hkpBreakableMaterial29convertShapeKey
 int32_t g4_kfn_172f720(void) __asm__("_ZN20hkpBreakableMaterial16disableSubShapesEv");
 int32_t g4_kfn_172f730(void) __asm__("_ZN20hkpBreakableMaterial24getShapeKeysForSubShapesEv");
 int32_t g4_kfn_172f740(void) __asm__("_ZN20hkpBreakableMaterial26getSubShapeMaterialIndicesEv");
-int32_t g4_kfn_172f750(void) __asm__("_ZN25hkpBreakableMultiMaterial12getClassTypeEv");
+const void * g4_kfn_172f750(void) __asm__("_ZN25hkpBreakableMultiMaterial12getClassTypeEv");
 int32_t g4_kfn_172f770(const void *) __asm__("_ZN25hkpBreakableMultiMaterial18getNumSubMaterialsEPNS_4SelfE");
 int32_t g4_kfn_1730b50(void) __asm__("_ZN21hkpConstraintListener23constraintAddedCallbackEv");
 int32_t g4_kfn_1730b60(void) __asm__("_ZN21hkpConstraintListener25constraintRemovedCallbackEv");
@@ -144,7 +144,7 @@ hkpBreakableMultiMaterial::~hkpBreakableMultiMaterial() { // MUST_SPLIT derived-
     }
     hkHeapArrayDestroy(&m_subMaterials, 4);
 }
-int32_t hkpBreakableMultiMaterial::vslot_03_getClassType() const { return g4_kfn_172f750(); } // [3] 0x172f750
+const void *hkpBreakableMultiMaterial::vslot_03_getClassType() const { return g4_kfn_172f750(); } // [3] 0x172f750
 int32_t hkpBreakableMultiMaterial::vslot_05_createInverseMapping(const void *a0) { return g4_rec_1730170(this, a0); } // [5] 0x1730170
 int32_t hkpBreakableMultiMaterial::vslot_13_getNumSubMaterials() const { return g4_kfn_172f770(this); } // [13] 0x172f770
 

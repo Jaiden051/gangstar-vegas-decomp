@@ -1256,7 +1256,7 @@ extern char g4sym_789a10[] __asm__("_Z10sub_789A10ii");
 extern char g4sym_789df0[] __asm__("_Z10sub_789DF0i");
 extern char g4sym_78a400[] __asm__("_Z10sub_78A400ii");
 extern char g4sym_78cba0[] __asm__("_Z10sub_78CBA0ii");
-extern char g4sym_78d010[] __asm__("_Z10sub_78D010xi");
+extern char g4sym_78d010[] __asm__("_Z10sub_78D010PvS_i");
 extern char g4sym_78d210[] __asm__("_Z10sub_78D210i");
 extern char g4sym_78d700[] __asm__("_Z10sub_78D700iiPi");
 extern char g4sym_78d7a0[] __asm__("_Z10sub_78D7A0Pi");
@@ -1268,7 +1268,7 @@ extern char g4sym_78d8d0[] __asm__("_Z10sub_78D8D0Pi");
 extern char g4sym_78d900[] __asm__("_Z10sub_78D900i");
 extern char g4sym_793360[] __asm__("_Z10sub_793360Pv");
 extern char g4sym_7933d0[] __asm__("_Z10sub_7933D0iPN7gameswf4SelfEPFvPKNS_18ASNativeEventState4SelfEEiii");
-extern char g4sym_793820[] __asm__("_Z10sub_793820ii");
+extern char g4sym_793820[] __asm__("_Z10sub_793820PvS_");
 extern char g4sym_793880[] __asm__("_Z10sub_793880ii");
 extern char g4sym_794d20[] __asm__("_Z10sub_794D20iPc");
 extern char g4sym_7951a0[] __asm__("_Z10sub_7951A0Pjc");
@@ -1655,7 +1655,7 @@ extern char g4sym_971f30[] __asm__("_Z10sub_971F30i");
 extern char g4sym_971f80[] __asm__("_Z10sub_971F80Pji");
 extern char g4sym_972630[] __asm__("_Z10sub_972630Pji");
 extern char g4sym_9727c0[] __asm__("_Z10sub_9727C0i");
-extern char g4sym_973dd0[] __asm__("_Z10sub_973DD0i");
+extern char g4sym_973dd0[] __asm__("_Z10sub_973DD0PKv");
 extern char g4sym_974130[] __asm__("_Z10sub_974130ii");
 extern char g4sym_9741d0[] __asm__("_Z10sub_9741D0ii");
 extern char g4sym_974210[] __asm__("_Z10sub_974210Pji");
@@ -3766,7 +3766,7 @@ extern char g4rx_768e40[] __asm__("g4r_768e40");
 #define G4C_789a10 ((uint32_t * * (*)(uint32_t * *, int32_t))((void *)g4sym_789a10))
 #define G4C_78a400 ((int32_t (*)(int32_t, uint32_t))((void *)g4sym_78a400))
 #define G4C_78cba0 ((uint8_t (*)())((void *)g4sym_78cba0))
-#define G4C_78d010 ((int32_t (*)(int64_t, int32_t))((void *)g4sym_78d010))
+#define G4C_78d010 ((int32_t (*)(int32_t, int32_t, int32_t))((void *)g4sym_78d010))
 #define G4C_78d700 ((uint8_t (*)(int32_t, int32_t, int32_t *))((void *)g4sym_78d700))
 #define G4C_78d7a0 ((int32_t (*)(int32_t *))((void *)g4sym_78d7a0))
 #define G4C_78d800 ((int32_t (*)(int32_t *))((void *)g4sym_78d800))
@@ -15591,9 +15591,7 @@ int32_t g4r_5b6630(uint32_t * g4p_a1, uint32_t * g4p_a2, int32_t g4p_a3, int32_t
       v15 = ((uint8_t *)0x0ul);
       if ( G4D_20d5144 == 0 )
         v15 = &G4D_20d5140;
-      HIDWORD(v21) = v15;
-      LODWORD(v21) = v24;
-      G4C_78d010(v21, v14);
+      G4C_78d010((int32_t)(uintptr_t)v24, (int32_t)(uintptr_t)v15, v14);
       if ( v24[0] == 0 )
         goto LABEL_16;
       v16 = G4C_8f0680();
@@ -25331,9 +25329,7 @@ LABEL_184:
               if ( v238 == nullptr && *(_DWORD *)(G4D_20d7e90 + 276 * v198 + 120) != 8 )
               {
                 sd = (char *)v199[1];
-                HIDWORD(v149) = G4C_655dd0();
-                LODWORD(v149) = &a1;
-                G4C_78d010(v149, (int)sd);
+                G4C_78d010((int32_t)(uintptr_t)&a1, (int32_t)G4C_655dd0(), (int)sd);
                 if ( (_DWORD)a1 != 0 && !G4C_78d8d0((int *)&a1) && BYTE2(v240[0]) != 0 )
                 {
                   v30 = G4C_8f0680();
@@ -80821,9 +80817,7 @@ LABEL_117:
       goto LABEL_126;
     }
     v78 = v5[856];
-    HIDWORD(v105) = G4C_655dd0();
-    LODWORD(v105) = v173;
-    G4C_78d010(v105, v78);
+    G4C_78d010((int32_t)(uintptr_t)v173, (int32_t)G4C_655dd0(), v78);
     obje = (void *)G4C_78d860((int)v173);
     v18 = G4C_78d900((int)v173);
     v20 = G4C_78d870((int *)v173);
@@ -104386,9 +104380,7 @@ void g4r_748000(int32_t g4p_a1, int32_t g4p_arg4, int32_t g4p_a3, int32_t g4p_a4
         v30 = v23;
         if ( G4D_20d5144 == 0 )
           v24 = &G4D_20d5140;
-        HIDWORD(v28) = v24;
-        LODWORD(v28) = &v103;
-        G4C_78d010(v28, v21);
+        G4C_78d010((int32_t)(uintptr_t)&v103, (int32_t)(uintptr_t)v24, v21);
         if ( v103 != ((uint8_t *)0x0ul) )
           G4C_7478f0(v37, (void *)v43, (int *)&v103, v6, v30 <= 1);
       }
@@ -120842,9 +120834,7 @@ LABEL_111:
     if ( G4C_70b330((int)v239, G4D_1b38fb6) )
     {
       objd = *(void **)(v2 + 212);
-      HIDWORD(v200) = G4C_655dd0();
-      LODWORD(v200) = &s;
-      G4C_78d010(v200, (int)objd);
+      G4C_78d010((int32_t)(uintptr_t)&s, (int32_t)G4C_655dd0(), (int)objd);
       if ( (_DWORD)s != 0 )
       {
         obje = (void *)G4C_78d830((int *)&s);

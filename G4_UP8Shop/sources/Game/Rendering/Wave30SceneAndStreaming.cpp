@@ -36,7 +36,7 @@ int32_t  g4r_8ba900(const void *g4p_a1);
 uint32_t *g4r_8be200(uint32_t *g4p_a1, uint32_t *g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
 uint32_t *g4r_8c2d30(uint32_t *g4p_a1, void *g4p_arg4, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
 int32_t  g4r_8c4360(void *g4p_a1, int32_t g4p_a2, uint32_t *g4p_a3, uint32_t *g4p_a4);
-void    *g4r_8c44c0(const void *g4p_a1, int32_t g4p_arg4, uint32_t *g4p_a3, int32_t g4p_a4);
+void    *g4r_8c44c0(const void *g4p_a1, int32_t g4p_arg4, uint32_t *g4p_a3, uint32_t *g4p_a4);
 int32_t  g4r_8c5b00(char *g4p_arg0, char *g4p_arg4, uint32_t *g4p_a3, char *g4p_a4, char *g4p_a5);
 int32_t  g4r_8cae60(void *g4p_a1, int32_t g4p_a2);
 int32_t  g4r_8cbc70(void *g4p_a1, int32_t g4p_a2);
@@ -382,8 +382,8 @@ void CDefaultStreamingFactory<CustomNoStreamingFactoryConfig>::v_slot06(char *a2
     g4r_8c5b00(reinterpret_cast<char *>(this), a2, a3, a4, a5);
 }
 template <>
-int32_t CDefaultStreamingFactory<CustomNoStreamingFactoryConfig>::v_slot07(int32_t a2, uint32_t *a3, int32_t a4) {
-    return static_cast<int32_t>(reinterpret_cast<uintptr_t>(g4r_8c44c0(this, a2, a3, a4))); // G4_PTR32
+void CDefaultStreamingFactory<CustomNoStreamingFactoryConfig>::v_slot07(int32_t a2, uint32_t *a3, uint32_t *a4) {
+    g4r_8c44c0(this, a2, a3, a4);
 }
 template <>
 int32_t CDefaultStreamingFactory<CustomNoStreamingFactoryConfig>::v_slot08(int32_t a2, int32_t a3, uint32_t *a4) {
@@ -593,8 +593,8 @@ CGameStreamingFactoryBase::~CGameStreamingFactoryBase() = default;
 void CGameStreamingFactoryBase::v_slot06(char *a2, uint32_t *a3, char *a4, char *a5) {
     g4r_8cc950(this, a2, a3, a4, a5);
 }
-int32_t CGameStreamingFactoryBase::v_slot07(int32_t a2, uint32_t *a3, int32_t a4) {
-    return g4r_8c4360(this, a2, a3, reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a4))); // G4_PTR32
+void CGameStreamingFactoryBase::v_slot07(int32_t a2, uint32_t *a3, uint32_t *a4) {
+    g4r_8c4360(this, a2, a3, a4);
 }
 int32_t CGameStreamingFactoryBase::v_slot15() { return sub_8ADFB0(); }
 G4StreamingSret8 CGameStreamingFactoryBase::v_createSlot16() {

@@ -9247,10 +9247,9 @@ void nullsub_393()
 // Function: sub_973DD0  (binary VA: 0x973dd0)
 // Original: Camera::getTarget() const
 // ----------------------------------------------------------------------------
-int sub_973DD0(int a1)
+uint8_t * sub_973DD0(const void *a1)
 {
-  return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<const Camera *>(static_cast<uintptr_t>(a1))->getTarget())); // G4_PTR32
+  return reinterpret_cast<uint8_t *>(static_cast<const Camera *>(a1)->getTarget());
 }
 
 // ----------------------------------------------------------------------------
@@ -13719,7 +13718,7 @@ uint32_t * sub_97BF40(int a1, int a2)
 // Function: sub_97BFB0  (binary VA: 0x97bfb0)
 // Original: sub_97BFB0
 // ----------------------------------------------------------------------------
-int sub_97BFB0(uint32_t *a1, int a2, int a3)
+int sub_97BFB0(uint32_t *a1, void *a2, void *a3)
 {
   // Hand port of x86 0x97bfb0. Hex-Rays dropped the node id from every getAnimatorNode call
   // (it loads a1[14..24] just before each one), which made the lift dereference a null node.
@@ -13734,13 +13733,13 @@ int sub_97BFB0(uint32_t *a1, int a2, int a3)
     if ( node == nullptr )
       continue;
     uint32_t *ctrl = *(uint32_t **)(*(uint32_t *(**)(uint32_t *))(*node + 0x44))(node);
-    (*(void (**)(uint32_t *, int, int))(*ctrl + 0x60))(ctrl, a2, a3);
-    node[8] = (uint32_t)a2;
-    node[9] = (uint32_t)a3;
+    (*(void (**)(uint32_t *, void *, void *))(*ctrl + 0x60))(ctrl, a2, a3);
+    reinterpret_cast<void **>(node)[8] = a2;
+    reinterpret_cast<void **>(node)[9] = a3;
     if ( node[7] != 0 )
     {
-      *(uint32_t *)(uintptr_t)(node[7] + 8) = (uint32_t)a2;
-      *(uint32_t *)(uintptr_t)(node[7] + 12) = (uint32_t)a3;
+      *(void **)(uintptr_t)(node[7] + 8) = a2;
+      *(void **)(uintptr_t)(node[7] + 12) = a3;
     }
     sub_5459C0((volatile int32_t *)((char *)node + *(int32_t *)(*node - 12)));
   }
@@ -13750,7 +13749,7 @@ int sub_97BFB0(uint32_t *a1, int a2, int a3)
     glitch::collada::CAnimationGraph::getAnimatorNode(&node, a1[25], (int)a1[kSyncIds[i]]);
     if ( node != nullptr )
       sub_5459C0((volatile int32_t *)((char *)node + *(int32_t *)(*node - 12)));
-    result = sub_8735D0((int)(uintptr_t)node, a2, a3);
+    result = sub_8735D0((int)(uintptr_t)node, (int)(uintptr_t)a2, (int)(uintptr_t)a3);
   }
   return result;
 }
@@ -23258,7 +23257,7 @@ uint32_t * sub_993B70(int a1)
     G4_VCALL<void>(v35, 12);
   *(uint32_t *)(a1 + 600) = a1 + 3016;
   *(uint32_t *)(a1 + 596) = a1 + 2944;
-  sub_97BFB0((uint32_t *)(a1 + 3016), (int)(uintptr_t)(&g4r_9fe180), a1); // G4_PTR32
+  sub_97BFB0((uint32_t *)(a1 + 3016), reinterpret_cast<void *>(&g4r_9fe180), reinterpret_cast<void *>(static_cast<uintptr_t>(a1)));
   return sub_5EDFE0((uint32_t **)&v19);
 }
 
@@ -32442,7 +32441,7 @@ void g4_Character_DestroyOwnFields(Character *self)
   v1 = a1;
   v2 = *(uint32_t **)(a1 + 600);
   if ( v2 != nullptr )
-    sub_97BFB0(v2, 0, 0);
+    sub_97BFB0(v2, nullptr, nullptr);
   v3 = *(uint32_t *)(a1 + 1132);
   if ( v3 != 0 )
   {

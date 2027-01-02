@@ -293,7 +293,7 @@ void DirectionIndicator::VerifyLayout()
 // Binary VA: 0x82d640
 DirectionIndicator::TargetInfo::TargetInfo(const char *mcName)
     : m_mcName{nullptr}
-    , m_targetHandle(0)
+    , m_targetHandle(nullptr)
     , m_maxHealth(0.0f)
     , m_field10(0.0f)
     , m_inRange(false)
@@ -346,7 +346,9 @@ DirectionIndicator::DirectionIndicator(GraphicHUD *hud, const char *name)
                 dst[0] = *reinterpret_cast<const uint32_t *>(&temp);
                 g4_std::string::construct_copy(dst + 1, &temp.m_mcName);
                 dst[2] = 0;
-                int handleNode = (temp.m_targetHandle != 0) ? static_cast<int>(temp.m_targetHandle + 12u) : 0;
+                uint8_t *handleNode = (temp.m_targetHandle != nullptr)
+                    ? (reinterpret_cast<uint8_t *>(temp.m_targetHandle) + 12u)
+                    : nullptr;
                 sub_5F76C0(dst + 2, handleNode);
                 finish->m_maxHealth = temp.m_maxHealth;
                 finish->m_field10 = temp.m_field10;
@@ -394,7 +396,8 @@ void DirectionIndicator::update(int dt)
 
     for (TargetInfo *it = begin; it != end; ++it)
     {
-        if (it->m_targetHandle != 0 && static_cast<int>(sub_BDEDA0(static_cast<int>(it->m_targetHandle) + 288)) > 0)
+        if (it->m_targetHandle != nullptr
+            && static_cast<int>(sub_BDEDA0(reinterpret_cast<uint8_t *>(it->m_targetHandle) + 288u)) > 0)
         {
             UpdateValues(dt, *it);
         }
@@ -420,7 +423,7 @@ void DirectionIndicator::OnAttachObject(int index)
     TargetInfo *end = reinterpret_cast<TargetInfo *>(m_targets.m_finish);
     for (TargetInfo *it = begin; it != end; ++it)
     {
-        if (it->m_targetHandle == 0)
+        if (it->m_targetHandle == nullptr)
         {
             LevelObject *obj = reinterpret_cast<LevelObject **>(m_attachedObjects.m_start)[2 * index];
             InitTargetInfo(*it, obj);
@@ -465,12 +468,11 @@ void DirectionIndicator::ResetTargetData(TargetInfo &info)
 // Binary VA: 0x82f810
 void DirectionIndicator::FreeTarget(LevelObject *obj)
 {
-    const uint32_t objAddr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)); // G4_PTR32
     TargetInfo *begin = reinterpret_cast<TargetInfo *>(m_targets.m_start);
     TargetInfo *end = reinterpret_cast<TargetInfo *>(m_targets.m_finish);
     for (TargetInfo *it = begin; it != end; ++it)
     {
-        if (it->m_targetHandle == objAddr)
+        if (it->m_targetHandle == obj)
         {
             if (!it->m_isFree)
             {

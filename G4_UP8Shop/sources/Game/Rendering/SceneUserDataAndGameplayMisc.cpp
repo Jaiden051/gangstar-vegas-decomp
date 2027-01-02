@@ -178,13 +178,12 @@ DistrictManager::District::District(int32_t id)
         const int idx = *reinterpret_cast<int *>(rowPtr + 16);
         if (idx >= 0 && static_cast<uint32_t>(idx) < static_cast<uint32_t>(dword_20D96C0))
         {
-            uint32_t *entry = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(dword_20D96B0 + 44 * idx)); // G4_PTR32
+            uint32_t *entry = reinterpret_cast<uint32_t *>(dword_20D96B0 + 44 * idx);
             const int subIdx = static_cast<int>(entry[10]);
             if (subIdx >= 0 && static_cast<uint32_t>(subIdx) < static_cast<uint32_t>(dword_20D96E0))
             {
-                const uintptr_t arr = *reinterpret_cast<uint32_t *>(
-                    static_cast<uintptr_t>(dword_20D96D0 + 16 * subIdx + 8)); // G4_PTR32
-                m_field30 = *reinterpret_cast<uint32_t *>(arr + 4 * tier);
+                uint32_t *arr = *reinterpret_cast<uint32_t **>(dword_20D96D0 + 16 * subIdx + 8);
+                m_field30 = arr[tier];
                 uint32_t val = 0;
                 if (tier < entry[9])
                 {
@@ -196,8 +195,7 @@ DistrictManager::District::District(int32_t id)
         }
     }
     const int nameIdx = *reinterpret_cast<int *>(rowPtr + 32);
-    m_field14 = *reinterpret_cast<uint32_t *>(
-        static_cast<uintptr_t>(dword_20D9630 + 16 * nameIdx + 8)); // G4_PTR32
+    m_field14 = *reinterpret_cast<uint32_t *>(dword_20D9630 + 16 * nameIdx + 8);
 }
 
 // Binary VA: 0x7a58e0 (D1) / 0x7a5940 (D0)
@@ -232,13 +230,11 @@ DistrictManager::Property::Property(int32_t id)
       m_encrypted{ 0, 0 }
 {
     sub_BDECE0(reinterpret_cast<uint32_t *>(m_encrypted), 0);
-    const uintptr_t rowPtr = static_cast<uintptr_t>(dword_20D9710 + 44 * m_id); // G4_PTR32
-    const int costIdx = *reinterpret_cast<int *>(rowPtr + 32);
-    const int rewardIdx = *reinterpret_cast<int *>(rowPtr + 24);
-    m_cost = *reinterpret_cast<int32_t *>(
-        static_cast<uintptr_t>(dword_20D9630 + 16 * costIdx + 8)); // G4_PTR32
-    const int32_t rewardVal = *reinterpret_cast<int32_t *>(
-        static_cast<uintptr_t>(dword_20D9690 + 16 * rewardIdx + 8)); // G4_PTR32
+    const uint8_t *rowPtr = dword_20D9710 + 44 * m_id;
+    const int costIdx = *reinterpret_cast<const int *>(rowPtr + 32);
+    const int rewardIdx = *reinterpret_cast<const int *>(rowPtr + 24);
+    m_cost = *reinterpret_cast<int32_t *>(dword_20D9630 + 16 * costIdx + 8);
+    const int32_t rewardVal = *reinterpret_cast<int32_t *>(dword_20D9690 + 16 * rewardIdx + 8);
     sub_BDEE30(reinterpret_cast<uint32_t *>(m_encrypted), rewardVal);
 }
 
@@ -550,8 +546,7 @@ TimedRewardListener::TimedRewardListener(int32_t index)
     int *mgr = (byte_20D1304 == 0) ? reinterpret_cast<int *>(&dword_20D1300) : nullptr;
     sub_A772C0(mgr, this, 1);
 
-    const int seconds = 60 * *reinterpret_cast<int *>(
-        static_cast<uintptr_t>(dword_20D97F0 + 28 * m_index + 8)); // G4_PTR32
+    const int seconds = 60 * *reinterpret_cast<int *>(dword_20D97F0 + 28 * m_index + 8);
     if (byte_20D12E0 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D12E0)) != 0)
     {
         sub_A3F880(&dword_20D1300);

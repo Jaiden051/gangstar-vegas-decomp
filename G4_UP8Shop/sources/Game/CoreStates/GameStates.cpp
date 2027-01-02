@@ -389,10 +389,8 @@ GSFailure::~GSFailure()
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2B90));
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(&sub_77D630), unk_20D2B98, &unk_20D1280);
     }
-    int v4 = byte_20D2B9C == 0
-        ? static_cast<int>(reinterpret_cast<uintptr_t>(unk_20D2B98)) // G4_PTR32
-        : 0;
-    sub_793820(v4, 0);
+    void *v4 = (byte_20D2B9C == 0) ? static_cast<void *>(unk_20D2B98) : nullptr;
+    sub_793820(v4, nullptr);
     int *soundMgr = sub_5F28E0();
     sub_AB0860(soundMgr, 8, "sfx", 0.0);
     byte_20D1866 = 0;

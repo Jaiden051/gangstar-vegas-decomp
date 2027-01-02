@@ -159,7 +159,7 @@ OfflineStoreManager::OfflineStoreManager()
         slot[0] = 0;
         slot[1] = 0;
     }
-    const int32_t val = *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(dword_20D97F0 + 24)); // G4_PTR32
+    const int32_t val = *reinterpret_cast<int32_t *>(dword_20D97F0 + 24);
     *reinterpret_cast<int32_t *>(base + 340) = 0;
     *reinterpret_cast<int32_t *>(base + 336) = val;
 }

@@ -21,7 +21,7 @@ public:
     static void VerifyLayout();
 
 protected:
-    int32_t        m_gpsPathType;         // +0x74
+    void          *m_gpsPathType;         // +0x74
     void          *m_currentZone;         // +0x78
     uint32_t       m_mapTargetHandle;     // +0x7c (Gangstar::Handle<LevelObject>)
     float          m_radius;              // +0x80

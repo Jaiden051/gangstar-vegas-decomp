@@ -8545,16 +8545,16 @@ int sub_7868E0(uint32_t *a1, int a2)
   result = *(uint32_t *)(dword_20D9750 + 40 * v2 + 16);
   if ( result >= 0 && result < (unsigned int)dword_20D96C0 )
   {
-    result = dword_20D96B0 + 44 * result;
-    v5 = *(uint32_t *)(result + 40);
+    uint8_t *row6B0 = dword_20D96B0 + 44 * result;
+    v5 = *(uint32_t *)(row6B0 + 40);
     if ( v5 >= 0 )
     {
       result = (int)(uintptr_t)(&dword_20D96E0);
       if ( v5 < (unsigned int)dword_20D96E0 )
       {
-        v6 = dword_20D96D0 + 16 * v5;
+        uint8_t *row6D0 = dword_20D96D0 + 16 * v5;
         v7 = 0;
-        v8 = *(uint32_t *)(v6 + 8);
+        v8 = *(uint32_t *)(row6D0 + 8);
         if ( a2 <= 0 )
         {
 LABEL_13:
@@ -8660,7 +8660,7 @@ int sub_786B50(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_786BF0(int a1)
 {
-  int v1;
+  uint8_t *v1;
 
   v1 = dword_20D9710 + 44 * *(uint32_t *)(a1 + 4);
   *(uint32_t *)(a1 + 12) = *(uint32_t *)(dword_20D9630 + 16 * *(uint32_t *)(v1 + 32) + 8);
@@ -12325,20 +12325,18 @@ int sub_78CE70(const void *a1, int a2)
 // Function: sub_78D010  (binary VA: 0x78d010)
 // Original: sub_78D010
 // ----------------------------------------------------------------------------
-int sub_78D010(int64_t a1, int a2)
+void * sub_78D010(void *outBuf, void *mgr_raw, int itemIdx)
 {
-  int result;
-  int v3;
-  uint32_t mgr = (uint32_t)HIDWORD(a1);
+  uint8_t *mgr = static_cast<uint8_t *>(mgr_raw);
+  uint32_t v3;
 
-  if ( mgr == 0 && byte_20D5144 == 0 )
-    mgr = (uint32_t)(uintptr_t)&dword_20D5140;
-  result = a1;
-  if ( mgr != 0 && a2 >= 0 && (v3 = *(uint32_t *)(mgr + 20), a2 < (unsigned int)((*(uint32_t *)(mgr + 24) - v3) >> 2)) )
-    *(uint32_t *)a1 = *(uint32_t *)(v3 + 4 * a2);
+  if ( mgr == nullptr && byte_20D5144 == 0 )
+    mgr = reinterpret_cast<uint8_t *>(&dword_20D5140);
+  if ( mgr != nullptr && itemIdx >= 0 && (v3 = *(uint32_t *)(mgr + 20), itemIdx < (unsigned int)((*(uint32_t *)(mgr + 24) - v3) >> 2)) )
+    *(uint32_t *)outBuf = *(uint32_t *)(v3 + 4 * itemIdx);
   else
-    *(uint32_t *)a1 = 0;
-  return result;
+    *(uint32_t *)outBuf = 0;
+  return outBuf;
 }
 
 // ----------------------------------------------------------------------------
@@ -14518,9 +14516,9 @@ int sub_7937A0(int a1, gameswf::Self *a2, void (*a3)(const gameswf::ASNativeEven
 // Function: sub_793820  (binary VA: 0x793820)
 // Original: sub_793820
 // ----------------------------------------------------------------------------
-int sub_793820(int a1, int a2)
+void * sub_793820(void *a1, void *a2)
 {
-  *(uint32_t *)(a1 + 8) = a2;
+  *reinterpret_cast<void **>(static_cast<uint8_t *>(a1) + 8) = a2;
   return a1;
 }
 
@@ -21812,7 +21810,7 @@ int sub_7A3F30(int a1)
   int v22;
   const char *v23[8];
 
-  v1 = sub_BF6360();
+  v1 = (int)(uintptr_t)sub_BF6360();
   sub_BE1510(v1, 1);
   *(uint8_t *)(sub_BF6360() + 16) = 1;
   v2 = (gameswf::Self *)off_20BB87C[0];
@@ -26069,8 +26067,10 @@ LABEL_19:
 // Function: sub_7ACB50  (binary VA: 0x7acb50)
 // Original: sub_7ACB50
 // ----------------------------------------------------------------------------
-void sub_7ACB50(int a1, int a2)
+void sub_7ACB50(void *a1_raw, void *a2_raw)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
+  uint32_t a2 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(a2_raw));
   unsigned int v2;
   int v3;
   uint32_t *v4;
@@ -48979,7 +48979,7 @@ int sub_7DAA50(int a1)
   uint16_t (&v43)[3] = _g4_u0._s0._m;
   int v44[8];
 
-  v1 = sub_BF6360();
+  v1 = (int)(uintptr_t)sub_BF6360();
   sub_BE1510(v1, 1);
   v2 = *(uint32_t *)(a1 + 40);
   v3 = (gameswf::Self *)off_20BB808[0];
@@ -49126,7 +49126,7 @@ int sub_7DAEB0(int a1)
   gameswf::Self *v28;
   int v29[8];
 
-  v1 = sub_BF6360();
+  v1 = (int)(uintptr_t)sub_BF6360();
   sub_BE1510(v1, 0);
   *(uint8_t *)(sub_BF6360() + 16) = 1;
   v2 = (gameswf::Self *)off_20BB9A4[0];

@@ -718,7 +718,7 @@ extern char g4sym_1172f10[] __asm__("_ZN7gameswf4File9ConstructEPNS0_4SelfEPKcS4
 extern char g4sym_11731e0[] __asm__("_ZN7gameswf4File7DestroyEPNS0_4SelfE");
 extern char g4sym_1173340[] __asm__("_ZN7gameswf4File9readFullyEPNS0_4SelfEPNS_6MemBuf4SelfEi");
 extern char g4sym_1173a40[] __asm__("_ZN7gameswf9ImageRGBA9ConstructEPNS0_4SelfEii");
-extern char g4sym_1174820[] __asm__("_ZN7gameswf6MemBuf8capacityEPNS0_4SelfE");
+extern char g4sym_1174820[] __asm__("_ZN7gameswf6MemBuf8capacityEi");
 extern char g4sym_1174840[] __asm__("_ZN7gameswf6MemBuf9ConstructEPNS0_4SelfE");
 extern char g4sym_1174880[] __asm__("_ZN7gameswf6MemBuf7DestroyEPPNS_4SelfE");
 extern char g4sym_11748e0[] __asm__("_ZN7gameswf6MemBuf7reserveEPNS0_4SelfEi");
@@ -1599,7 +1599,7 @@ extern char g4sym_78d910[] __asm__("_Z10sub_78D910Pj");
 extern char g4sym_78d920[] __asm__("_Z10sub_78D920Pi");
 extern char g4sym_78d950[] __asm__("_Z10sub_78D950Pi");
 extern char g4sym_793360[] __asm__("_Z10sub_793360Pv");
-extern char g4sym_793820[] __asm__("_Z10sub_793820ii");
+extern char g4sym_793820[] __asm__("_Z10sub_793820PvS_");
 extern char g4sym_795d70[] __asm__("_Z10sub_795D70i");
 extern char g4sym_795db0[] __asm__("_Z10sub_795DB0ij");
 extern char g4sym_799550[] __asm__("_Z10sub_799550i");
@@ -2574,7 +2574,7 @@ extern char g4rx_1147050[] __asm__("g4r_1147050");
 #define G4C_11731e0 ((int32_t (*)(int32_t *))((void *)g4sym_11731e0))
 #define G4C_1173340 ((uint32_t (*)(int32_t *, uint32_t *, int32_t))((void *)g4sym_1173340))
 #define G4C_1173a40 ((int32_t * (*)(int32_t *, int32_t, int32_t))((void *)g4sym_1173a40))
-#define G4C_1174820 ((uint32_t (*)(int32_t *, int32_t))((void *)g4sym_1174820))
+#define G4C_1174820 ((uint32_t (*)(int32_t))((void *)g4sym_1174820))
 #define G4C_1174840 ((int32_t * (*)(int32_t *))((void *)g4sym_1174840))
 #define G4C_1174880 ((int32_t (*)(int32_t *))((void *)g4sym_1174880))
 #define G4C_11748e0 ((uint32_t (*)(int32_t *, uint32_t))((void *)g4sym_11748e0))
@@ -132629,7 +132629,7 @@ LABEL_3:
   {
     if ( (int)v21 > v24[1] )
     {
-      v15 = G4C_1174820((void *)v21, v16);
+      v15 = G4C_1174820((int32_t)v21);
       G4C_11748e0((void *)v24, v15);
       v7 = v21;
       v8 = v19;

@@ -684,7 +684,7 @@ public:
     struct Self { uint8_t opaque[256]; };
     static void operator delete(void *p, size_t nbytes); // HK_REFERENCED_OBJECT_ROUTER_DELETE (+6)
     ~hkReferencedObject() override; // [0..1] D1=0x154be50 D0=0x154bec0
-    virtual int32_t vslot_03_getClassType() const; // [3] 0x154be90
+    virtual const void *vslot_03_getClassType() const; // [3] 0x154be90
     virtual int32_t deleteThisReferencedObject() const; // [4] 0x154bea0
     int16_t m_referenceCount;
     uint16_t m_memSizeAndFlags;
@@ -1129,7 +1129,7 @@ class hkArrayStreamWriter : public hkStreamWriter {
 public:
     struct Self { uint8_t opaque[256]; };
     ~hkArrayStreamWriter() override; // [0..1] D1=0x15898a0 D0=0x1589b00
-    int32_t vslot_03_getClassType() const override; // [3] 0x1589790
+    const void *vslot_03_getClassType() const override; // [3] 0x1589790
     G4HkSret4 isOk() const override; // [5] 0x1589760
     int32_t write(const void *a0, int32_t a1) override; // [6] 0x15897c0
     G4HkSret4 seekTellSupported() const override; // [8] 0x1589770
@@ -1157,7 +1157,7 @@ class hkBufferedStreamWriter : public hkStreamWriter {
 public:
     struct Self { uint8_t opaque[256]; };
     ~hkBufferedStreamWriter() override; // [0..1] D1=0x1550fc0 D0=0x1551070
-    int32_t vslot_03_getClassType() const override; // [3] 0x1550c30
+    const void *vslot_03_getClassType() const override; // [3] 0x1550c30
     G4HkSret4 isOk() const override; // [5] 0x1550ce0
     int32_t write(const void *a0, int32_t a1) override; // [6] 0x1550ed0
     int32_t vslot_07_flush() override; // [7] 0x1550f80
@@ -1392,7 +1392,7 @@ class hkOstream : public hkReferencedObject {
 public:
     struct Self { uint8_t opaque[256]; };
     ~hkOstream() override; // [0..1] D1=0x154f5d0 D0=0x154f650
-    int32_t vslot_03_getClassType() const override; // [3] 0x154f5b0
+    const void *vslot_03_getClassType() const override; // [3] 0x154f5b0
     void *m_writer;
     // Legacy decompiled static members & shims (zero-mangling-churn)
     static void * getClassType();

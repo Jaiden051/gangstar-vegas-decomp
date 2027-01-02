@@ -186,9 +186,9 @@ GPSManager::GPSManager()
         m_targets[i].m_isActive = false;
     }
 
-    const int32_t *cfg = reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(dword_20D9230));
+    const int32_t *cfg = reinterpret_cast<const int32_t *>(dword_20D9230);
     InitGpsTargetFromScreenPair(m_targets[0], cfg[24], cfg[25]);
-    cfg = reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(dword_20D9230));
+    cfg = reinterpret_cast<const int32_t *>(dword_20D9230);
     InitGpsTargetFromScreenPair(m_targets[1], cfg[26], cfg[27]);
 }
 

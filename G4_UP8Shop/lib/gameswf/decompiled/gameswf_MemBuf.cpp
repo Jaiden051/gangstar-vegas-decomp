@@ -6,10 +6,10 @@
 // Function: gameswf::MemBuf::capacity  (binary VA: 0x1174820)
 // Original: gameswf::MemBuf::capacity
 // ----------------------------------------------------------------------------
-int gameswf::MemBuf::capacity(gameswf::MemBuf::Self *self)
+int gameswf::MemBuf::capacity(int size)
 {
-  uint32_t sz = (uint32_t)(uintptr_t)self; // G4_PTR32
-  return sz != 0 ? (int)((sz + 255u) & ~255u) : 256;
+  uint32_t sz = static_cast<uint32_t>(size);
+  return sz != 0 ? static_cast<int>((sz + 255u) & ~255u) : 256;
 }
 
 // ----------------------------------------------------------------------------
@@ -85,21 +85,21 @@ void * gameswf::MemBuf::append(gameswf::MemBuf::Self *self, void *src, size_t a3
 {
   size_t n;
   int v4;
-  gameswf::MemBuf::Self *v5;
+  uint32_t v5;
   signed int v7;
 
   n = a3;
   v4 = *(uint32_t *)self;
-  v5 = (gameswf::MemBuf::Self *)(*(uint32_t *)self + a3);
-  if ( *(gameswf::MemBuf::Self **)self != v5 )
+  v5 = *(uint32_t *)self + static_cast<uint32_t>(a3);
+  if ( *(uint32_t *)self != v5 )
   {
-    if ( (int)(uintptr_t)(v5) > (int32_t)(*((uint32_t *)self + 1)) )
+    if ( static_cast<int32_t>(v5) > static_cast<int32_t>(*((uint32_t *)self + 1)) )
     {
-      v7 = gameswf::MemBuf::capacity(v5);
+      v7 = gameswf::MemBuf::capacity(static_cast<int>(v5));
       gameswf::MemBuf::reserve(self, v7);
       n = a3;
     }
-    *(uint32_t *)self = (uint32_t)(uintptr_t)(v5);
+    *(uint32_t *)self = v5;
   }
   return memcpy((void *)(*((uint32_t *)self + 2) + v4), src, n);
 }
@@ -214,7 +214,7 @@ int gameswf::MemBuf::opAssign(void **self, const gameswf::MemBuf::Self *a2)
   {
     if ( (int)(uintptr_t)(n) > (int)(uintptr_t)(*(self + 1)) )
     {
-      v4 = gameswf::MemBuf::capacity(*(gameswf::MemBuf::Self **)a2);
+      v4 = gameswf::MemBuf::capacity(*(const int *)a2);
       gameswf::MemBuf::reserve((gameswf::MemBuf::Self *)self, v4);
     }
     *self = n;

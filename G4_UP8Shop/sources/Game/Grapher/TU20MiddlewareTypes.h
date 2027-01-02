@@ -201,7 +201,7 @@ public:
     virtual ~VSEvent();                                           // [0..1] D1: 0xbc2730, D0: 0xbcfdb0
     virtual void   *BindSound(const char *name) = 0;              // [2]    pure
     virtual int32_t GetState();                                   // [3]    0xb67640
-    virtual int32_t Process(void *a, int32_t *b) = 0;             // [4]    pure
+    virtual void    Process(void *a, int32_t *b) = 0;             // [4]    pure
     uint32_t m_eventFields[16];                                   // +0x04..+0x43 (+0x38 == m_eventFields[13])
 };
 
@@ -211,7 +211,7 @@ public:
     ~VSClutchEvent() override;                                    // [0..1] D1: 0xb8ec50, D0: 0xb8ee00
     void   *BindSound(const char *name) override;                 // [2]    0xb90af0
     int32_t GetState() override;                                  // [3]    0xb6c740
-    int32_t Process(void *a, int32_t *b) override;                // [4]    0xb86db0
+    void    Process(void *a, int32_t *b) override;                // [4]    0xb86db0
     uint32_t m_clutchFields[17];                                  // +0x44..+0x87 -> sizeof == 136 (0x88)
 };
 
@@ -221,7 +221,7 @@ public:
     ~VSTurboDumpEvent() override;                                 // [0..1] D1: 0xb8e9f0 (g4r_b8e9f0), D0: 0xb8ec10
     void   *BindSound(const char *name) override;                 // [2]    0xb90980
     int32_t GetState() override;                                  // [3]    0xb6c6e0
-    int32_t Process(void *a, int32_t *b) override;                // [4]    0xb85da0
+    void    Process(void *a, int32_t *b) override;                // [4]    0xb85da0
     uint32_t m_turboFields[15];                                   // +0x44..+0x7f -> sizeof == 128 (0x80)
 };
 
@@ -231,7 +231,7 @@ public:
     ~VSSimpleEvent() override;                                    // [0..1] D1: 0xb8f5d0 (g4r_b8f5d0), D0: 0xb8fd30
     void   *BindSound(const char *name) override;                 // [2]    0xb90890
     // [3] inherits VSEvent::GetState (0xb67640)
-    int32_t Process(void *a, int32_t *b) override;                // [4]    0xb68140
+    void    Process(void *a, int32_t *b) override;                // [4]    0xb68140
     uint32_t m_simpleFields[2];                                   // +0x44..+0x4b -> sizeof == 76 (0x4C)
 };
 

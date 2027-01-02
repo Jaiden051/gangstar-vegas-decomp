@@ -114,7 +114,7 @@ VehicleItem::VehicleItem(int32_t itemIdx)
     m_vehicleFieldE0 = *reinterpret_cast<const int32_t *>(row + 112u);
     const uint32_t groupIdx = *reinterpret_cast<const uint32_t *>(row + 196u);
     m_vehicleFieldE4 = *reinterpret_cast<const int32_t *>(
-        static_cast<uintptr_t>(dword_20D9630) + 16u * groupIdx + 8u);
+        dword_20D9630 + 16u * groupIdx + 8u);
 }
 
 VehicleItem::~VehicleItem() = default;
@@ -250,10 +250,7 @@ WeaponItem::WeaponItem(int32_t itemIdx)
 
     int *mgr = (byte_20D5144 == 0) ? reinterpret_cast<int *>(&dword_20D5140) : nullptr;
     int infoBuf[4] = {};
-    const uint64_t packed =
-        (static_cast<uint64_t>(reinterpret_cast<uintptr_t>(mgr)) << 32) |
-        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(infoBuf)); // G4_PTR32
-    sub_78D010(static_cast<int64_t>(packed), itemIdx);
+    sub_78D010(infoBuf, mgr, itemIdx);
     if (infoBuf[0] != 0)
     {
         sub_78D7D0(reinterpret_cast<uint32_t *>(infoBuf));

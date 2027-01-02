@@ -12991,8 +12991,8 @@ void sub_AB5090(long double a1, int a2)
         vox::DataHandle::Destroy((vox::DataHandle::Self *)v10);
       }
       v8 = vox::VoxEngine::GetPlayCursor(*(vox::VoxEngine::Self **)(a2 + 8), (vox::EmitterHandle::Self *)v9);
-      v4 = sub_B97E00();
-      v5 = ((int64_t (*)(uint32_t))*(uint32_t *)(**(uint32_t **)(v4 + 20) + 12))(*(uint32_t *)(v4 + 20));
+      uint8_t *eng = sub_B97E00();
+      v5 = ((int64_t (*)(uint32_t))*(uint32_t *)(**(uint32_t **)(eng + 20) + 12))(*(uint32_t *)(eng + 20));
       v6 = (long double)g4_m128_lane<int64_t>(_mm_unpacklo_epi32(_mm_cvtsi32_si128(v5), _mm_cvtsi32_si128(HIDWORD(v5))), 0);
       if ( v5 < 0 )
         v6 = v6 + 1.8446744e19f;
@@ -13049,8 +13049,8 @@ void sub_AB5220(long double a1, int a2)
       vox::DataHandle::Destroy((vox::DataHandle::Self *)v10);
     }
     v8 = vox::VoxEngine::GetPlayCursor(*(vox::VoxEngine::Self **)(a2 + 8), (vox::EmitterHandle::Self *)v9);
-    v4 = sub_B97E00();
-    v5 = ((int64_t (*)(uint32_t))*(uint32_t *)(**(uint32_t **)(v4 + 20) + 12))(*(uint32_t *)(v4 + 20));
+    uint8_t *eng = sub_B97E00();
+    v5 = ((int64_t (*)(uint32_t))*(uint32_t *)(**(uint32_t **)(eng + 20) + 12))(*(uint32_t *)(eng + 20));
     v6 = (long double)g4_m128_lane<int64_t>(_mm_unpacklo_epi32(_mm_cvtsi32_si128(v5), _mm_cvtsi32_si128(HIDWORD(v5))), 0);
     if ( v5 < 0 )
       v6 = v6 + 1.8446744e19f;
@@ -19282,8 +19282,8 @@ char * sub_AC41A0(long double a1, int a2, int a3)
     }
     v14 = v10;
     v15 = vox::VoxEngine::GetPlayCursor(*(vox::VoxEngine::Self **)(v4 + 8), (vox::EmitterHandle::Self *)v19);
-    v11 = sub_B97E00();
-    v12 = ((int64_t (*)(uint32_t))*(uint32_t *)(**(uint32_t **)(v11 + 20) + 12))(*(uint32_t *)(v11 + 20));
+    uint8_t *eng = sub_B97E00();
+    v12 = ((int64_t (*)(uint32_t))*(uint32_t *)(**(uint32_t **)(eng + 20) + 12))(*(uint32_t *)(eng + 20));
     a1 = (long double)g4_m128_lane<int64_t>(_mm_unpacklo_epi32(_mm_cvtsi32_si128(v12), _mm_cvtsi32_si128(HIDWORD(v12))), 0);
     if ( v12 < 0 )
       a1 = a1 + 1.8446744e19f;
@@ -19415,8 +19415,8 @@ char * sub_AC4560(int a1, int a2, long double a3, int a4)
     }
     v15 = v11;
     v16 = vox::VoxEngine::GetPlayCursor(*(vox::VoxEngine::Self **)(a1 + 8), (vox::EmitterHandle::Self *)v20);
-    v12 = sub_B97E00();
-    v13 = ((int64_t (*)(uint32_t))*(uint32_t *)(**(uint32_t **)(v12 + 20) + 12))(*(uint32_t *)(v12 + 20));
+    uint8_t *eng = sub_B97E00();
+    v13 = ((int64_t (*)(uint32_t))*(uint32_t *)(**(uint32_t **)(eng + 20) + 12))(*(uint32_t *)(eng + 20));
     a3 = (long double)g4_m128_lane<int64_t>(_mm_unpacklo_epi32(_mm_cvtsi32_si128(v13), _mm_cvtsi32_si128(HIDWORD(v13))), 0);
     if ( v13 < 0 )
       a3 = a3 + 1.8446744e19f;

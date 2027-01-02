@@ -13,7 +13,7 @@ class hkxBlobMeshShape : public hkMeshShape {
 public:
     struct Self { uint8_t opaque[256]; };
     ~hkxBlobMeshShape() override;                                               // [0..1] D1=0x186ff80, D0=0x186fe50
-    int32_t vslot_03_getClassType() const override;                             // [3]    0x186fd30
+    const void *vslot_03_getClassType() const override;                             // [3]    0x186fd30
     int32_t vslot_05_getNumSections() const override;                           // [5]    0x186fcf0
     void vslot_06_lockSection(int32_t a0, uint8_t a1, void *a2) const override; // [6]    0x186fd00
     void vslot_07_unlockSection(const void *a0) const override;                 // [7]    0x186fd10

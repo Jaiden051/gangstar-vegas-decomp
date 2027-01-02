@@ -14,9 +14,9 @@ int32_t g4r_625220(uint32_t *g4p_arg0, int32_t g4p_a2);
 int32_t g4r_64c270(void *g4p_arg0, uint32_t *g4p_arg4);
 int32_t g4r_5c0290(void *g4p_a1, int32_t g4p_a2);
 uint32_t g4r_5d2d90(void *g4p_a1, int32_t g4p_a2);
-int32_t g4r_5c84f0(void *g4p_a1, int32_t g4p_a2);
-char g4r_622ab0(float *g4p_a1, int32_t g4p_a2);
-int32_t g4r_645150(void *g4p_arg0, int32_t g4p_arg4, float *g4p_a3, float *g4p_argC);
+int32_t g4r_5c84f0(void *g4p_a1, int *g4p_a2);
+char g4r_622ab0(float *g4p_a1, int *g4p_a2);
+int32_t g4r_645150(void *g4p_arg0, int32_t *g4p_arg4, float *g4p_a3, float *g4p_argC);
 void g4r_5d10b0(void *g4p_a1, int32_t *g4p_a2, float *g4p_a3, float *g4p_a4);
 float *g4r_6425e0(void *g4p_arg0, int32_t g4p_a2);
 void g4r_644ed0(uint32_t *g4p_a1, int32_t g4p_a2);
@@ -160,7 +160,7 @@ int32_t WeaponShootBehaviorDefault::vslot16_getExtraCount()
 }
 
 // Binary VA: 0x5e6810 (nop)
-int32_t WeaponShootBehaviorDefault::vslot17_updateExtra(int32_t /*arg*/)
+int32_t WeaponShootBehaviorDefault::vslot17_updateExtra(uint32_t * /*arg*/)
 {
     return 0;
 }
@@ -464,7 +464,7 @@ int32_t WeaponShootBehaviorFlag8::vslot16_getExtraCount()
     return sub_6533A0(this);
 }
 
-int32_t WeaponShootBehaviorFlag8::vslot17_updateExtra(int32_t arg)
+int32_t WeaponShootBehaviorFlag8::vslot17_updateExtra(uint32_t *arg)
 {
     return sub_643720(reinterpret_cast<uint32_t *>(this), arg);
 }
@@ -564,11 +564,9 @@ int32_t WeaponShootBehaviorFlag4::vslot16_getExtraCount()
     return sub_6533F0(this);
 }
 
-int32_t WeaponShootBehaviorFlag4::vslot17_updateExtra(int32_t arg)
+int32_t WeaponShootBehaviorFlag4::vslot17_updateExtra(uint32_t *arg)
 {
-    return g4r_64c270(
-        this,
-        reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(arg))); // G4_PTR32
+    return g4r_64c270(this, arg);
 }
 
 // Binary VA: 0x6533c0
@@ -644,7 +642,7 @@ int32_t WeaponAimBehaviorFlag4::vslot3_update(int32_t arg)
     return g4r_5c0290(this, arg);
 }
 
-uint32_t WeaponAimBehaviorFlag4::vslot4_aim(int32_t arg)
+uint32_t WeaponAimBehaviorFlag4::vslot4_aim(int *arg)
 {
     return sub_5A8D60(this, arg);
 }
@@ -681,7 +679,7 @@ int32_t WeaponAimBehaviorFlag4000::vslot3_update(int32_t arg)
         g4r_5d2d90(this, arg));
 }
 
-uint32_t WeaponAimBehaviorFlag4000::vslot4_aim(int32_t arg)
+uint32_t WeaponAimBehaviorFlag4000::vslot4_aim(int *arg)
 {
     return static_cast<uint32_t>(
         g4r_5c84f0(this, arg));
@@ -724,7 +722,7 @@ int32_t WeaponAimBehaviorFlag8::vslot3_update(int32_t arg)
     return sub_61EF10(this, arg);
 }
 
-uint32_t WeaponAimBehaviorFlag8::vslot4_aim(int32_t arg)
+uint32_t WeaponAimBehaviorFlag8::vslot4_aim(int *arg)
 {
     return sub_61EF30(this, arg);
 }
@@ -767,7 +765,7 @@ int32_t WeaponAimBehaviorDefault::vslot3_update(int32_t arg)
     return sub_61FC70(this, arg);
 }
 
-uint32_t WeaponAimBehaviorDefault::vslot4_aim(int32_t arg)
+uint32_t WeaponAimBehaviorDefault::vslot4_aim(int *arg)
 {
     return static_cast<uint32_t>(static_cast<uint8_t>(
         g4r_622ab0(reinterpret_cast<float *>(this), arg)));
@@ -778,7 +776,7 @@ int32_t WeaponAimBehaviorDefault::vslot5_isReady()
     return 1;
 }
 
-int32_t WeaponAimBehaviorDefault::vslot6_applyAim(int32_t a2, void *a3, void *a4, void * /*a5*/)
+int32_t WeaponAimBehaviorDefault::vslot6_applyAim(int32_t *a2, void *a3, void *a4, void * /*a5*/)
 {
     return g4r_645150(
         this,
@@ -801,11 +799,11 @@ WeaponAimBehaviorPreset36::WeaponAimBehaviorPreset36(void *weapon)
 // Binary VA: 0x5e6e10 (D1) / 0x5e7990 (D0)
 WeaponAimBehaviorPreset36::~WeaponAimBehaviorPreset36() = default;
 
-int32_t WeaponAimBehaviorPreset36::vslot6_applyAim(int32_t a2, void *a3, void *a4, void * /*a5*/)
+int32_t WeaponAimBehaviorPreset36::vslot6_applyAim(int32_t *a2, void *a3, void *a4, void * /*a5*/)
 {
     g4r_5d10b0(
         this,
-        reinterpret_cast<int32_t *>(static_cast<uintptr_t>(a2)), // G4_PTR32
+        a2,
         static_cast<float *>(a3),
         static_cast<float *>(a4));
     return 0;
@@ -825,7 +823,7 @@ WeaponAimBehaviorPreset37::WeaponAimBehaviorPreset37(void *weapon)
 // Binary VA: 0x653460 (D1) / 0x653480 (D0)
 WeaponAimBehaviorPreset37::~WeaponAimBehaviorPreset37() = default;
 
-int32_t WeaponAimBehaviorPreset37::vslot6_applyAim(int32_t a2, void * /*a3*/, void * /*a4*/, void * /*a5*/)
+int32_t WeaponAimBehaviorPreset37::vslot6_applyAim(int32_t *a2, void * /*a3*/, void * /*a4*/, void * /*a5*/)
 {
     return sub_61F7C0(this, a2);
 }
@@ -858,13 +856,13 @@ int32_t WeaponAimBehaviorType5::vslot3_update(int32_t arg)
 }
 
 // Binary VA: 0x6235c0 (5-byte jmp thunk -> 0x622ab0)
-uint32_t WeaponAimBehaviorType5::vslot4_aim(int32_t arg)
+uint32_t WeaponAimBehaviorType5::vslot4_aim(int *arg)
 {
     return static_cast<uint32_t>(static_cast<uint8_t>(
         g4r_622ab0(reinterpret_cast<float *>(this), arg)));
 }
 
-int32_t WeaponAimBehaviorType5::vslot6_applyAim(int32_t a2, void *a3, void *a4, void * /*a5*/)
+int32_t WeaponAimBehaviorType5::vslot6_applyAim(int32_t *a2, void *a3, void *a4, void * /*a5*/)
 {
     return sub_64AB70(
         this,
@@ -911,7 +909,7 @@ int32_t WeaponAimBehaviorType9::vslot5_isReady()
     return sub_61FC50(this) ? 1 : 0;
 }
 
-int32_t WeaponAimBehaviorType9::vslot6_applyAim(int32_t a2, void *a3, void *a4, void *a5)
+int32_t WeaponAimBehaviorType9::vslot6_applyAim(int32_t *a2, void *a3, void *a4, void *a5)
 {
     return sub_61EDF0(
         this,
@@ -936,12 +934,10 @@ WeaponAimBehaviorVariant::WeaponAimBehaviorVariant(void *weapon)
 // Binary VA: 0x653400 (D1) / 0x653510 (D0)
 WeaponAimBehaviorVariant::~WeaponAimBehaviorVariant() = default;
 
-uint32_t WeaponAimBehaviorVariant::vslot4_aim(int32_t arg)
+uint32_t WeaponAimBehaviorVariant::vslot4_aim(int *arg)
 {
     return static_cast<uint32_t>(static_cast<uint8_t>(
-        sub_623540(
-            this,
-            reinterpret_cast<int *>(static_cast<uintptr_t>(arg))))); // G4_PTR32
+        sub_623540(this, arg)));
 }
 
 // ============================================================================

@@ -184,7 +184,7 @@ public:
         static void * staticClass();
     };
     ~hkpBreakableMultiMaterial() override; // [0] D1=0x172f910
-    int32_t vslot_03_getClassType() const override; // [3] 0x172f750
+    const void *vslot_03_getClassType() const override; // [3] 0x172f750
     int32_t vslot_05_createInverseMapping(const void *a0) override; // [5] 0x1730170
     int32_t vslot_13_getNumSubMaterials() const override; // [13] 0x172f770
     G4HkArrayRaw m_subMaterials; // +0x14

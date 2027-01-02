@@ -1406,7 +1406,7 @@ int sub_BFEDE0(float a1, int a2, int a3, float a4)
   memcpy(&real_dt, &a2, sizeof(real_dt));
   v228 = real_this;
   v352 = real_dt;
-  result = sub_973DD0(real_this);
+  result = (int)(uintptr_t)sub_973DD0(real_this);
   if ( result != 0 && *(uint32_t *)(*(uint32_t *)(result + 408) - 12) != 0 )
   {
     result = *(uint32_t *)(result + 404);
@@ -1417,7 +1417,7 @@ int sub_BFEDE0(float a1, int a2, int a3, float a4)
       {
         v4 = v228;
         v307 = v352;
-        v5 = sub_973DD0(v228);
+        v5 = (int)(uintptr_t)sub_973DD0(v228);
         v6 = *(float *)(v4 + 328);
         v311 = (uint8_t *)v5;
         *(float *)(v4 + 332) = v6;
@@ -1480,14 +1480,14 @@ int sub_BFEDE0(float a1, int a2, int a3, float a4)
         if ( sub_973DD0(v4) != 0 )
         {
           v16 = sub_8F0680();
-          if ( v16 == sub_973DD0(v4) && *(uint8_t *)(sub_8F0680() + 3202) == 0 )
+          if ( v16 == (int)(uintptr_t)sub_973DD0(v4) && *(uint8_t *)(sub_8F0680() + 3202) == 0 )
           {
             v219 = *(uint32_t *)(v4 + 276);
             *(uint32_t *)(v4 + 84) = 0;
             *(uint32_t *)(v4 + 80) = v219;
           }
         }
-        v17 = sub_973DD0(v4);
+        v17 = (int)(uintptr_t)sub_973DD0(v4);
         if ( v17 != 0 && *(uint32_t *)(*(uint32_t *)(v17 + 408) - 12) != 0 )
         {
           v24 = *(void **)(v17 + 404);
@@ -1535,12 +1535,12 @@ int sub_BFEDE0(float a1, int a2, int a3, float a4)
           }
           else
           {
-            v18 = sub_973DD0(v4);
+            v18 = (int)(uintptr_t)sub_973DD0(v4);
             (*(void (**)(float *, int))(*(uint32_t *)v18 + 292))(v345, v18);
             v346[0] = -v345[0];
             v346[1] = -v345[1];
             v346[2] = -v345[2];
-            v19 = sub_973DD0(v4);
+            v19 = (int)(uintptr_t)sub_973DD0(v4);
             (*(void (**)(uint8_t *, int))(*(uint32_t *)v19 + 296))(v344, v19);
             v343[0] = *(uint32_t *)(v4 + 156);
             v343[1] = *(uint32_t *)(v4 + 160);
@@ -1560,7 +1560,7 @@ int sub_BFEDE0(float a1, int a2, int a3, float a4)
         *(uint32_t *)(v4 + 24) = v21;
         if ( sub_973DD0(v4) != 0 )
         {
-          v23 = sub_973DD0(v4);
+          v23 = (int)(uintptr_t)sub_973DD0(v4);
           result = G4_VCALL<int>(v23, 168);
           if ( result == 0
             || (result = *(uint32_t *)(G4_VCALL<int>(v23, 168) + 244) & 0x18) != 24 )
@@ -1571,16 +1571,16 @@ int sub_BFEDE0(float a1, int a2, int a3, float a4)
         }
         if ( *(uint8_t *)(v4 + 372) != 0 )
         {
-          v26 = sub_973DD0(v4);
+          v26 = (int)(uintptr_t)sub_973DD0(v4);
           sub_BFBEB0(v4, v26, 0, 1);
           *(uint8_t *)(v4 + 372) = 0;
         }
-        result = sub_973DD0(v4);
+        result = (int)(uintptr_t)sub_973DD0(v4);
         if ( result != 0 )
         {
           if ( *(uint8_t *)(v4 + 52) == 0 )
           {
-            v160 = sub_973DD0(v4);
+            v160 = (int)(uintptr_t)sub_973DD0(v4);
             if ( G4_VCALL<int>(v160, 168) == 0
               || (*(uint32_t *)((*(int (**)(int))(*(uint32_t *)v160 + 168))(v160) + 244) & 0x18) != 0x18 )
             {
@@ -1596,7 +1596,7 @@ int sub_BFEDE0(float a1, int a2, int a3, float a4)
                 v161 = (float *)&unk_20D4E60;
               if ( v161[35] >= 0.25 )
               {
-                v162 = sub_973DD0(v4);
+                v162 = (int)(uintptr_t)sub_973DD0(v4);
                 G4_VCALL<void>(v162, 112, 0);
               }
             }
@@ -1612,7 +1612,7 @@ int sub_BFEDE0(float a1, int a2, int a3, float a4)
           v351[10] = 1.0;
           v351[15] = 1.0;
           v351[14] = ((long double (*)(int))*(uint32_t *)(v29 + 88))(v4);
-          v314 = sub_973DD0(v4);
+          v314 = (int)(uintptr_t)sub_973DD0(v4);
           if ( byte_20D4920 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4920) != 0 )
           {
             memset(&dword_20D4940, 0, 0x40u);
@@ -1634,7 +1634,7 @@ int sub_BFEDE0(float a1, int a2, int a3, float a4)
           glitch::scene::ISceneNode::setRelativeTransformation(
             **(glitch::scene::ISceneNode::Self ***)(v4 + 92),
             (const glitch::core::CMatrix4<float> *)v351);
-          v33 = sub_973DD0(v4);
+          v33 = (int)(uintptr_t)sub_973DD0(v4);
           v34 = (glitch::scene::ISceneNode::Self *)G4_VCALL<int>(v33, 168);
           glitch::scene::ISceneNode::updateAbsolutePosition(v34, true);
           if ( v311 == nullptr

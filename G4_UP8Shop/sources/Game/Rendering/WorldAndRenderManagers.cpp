@@ -91,7 +91,7 @@ LightsManager::LightsManager()
     m_field18 = -1;
 
     uint32_t v1 = *reinterpret_cast<uint32_t *>(
-        static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_B97E00() + 8)) + 464u));
+        static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(sub_B97E00() + 8) + 464u));
     uint32_t *lz = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x64u)));
     for (int i = 0; i < 18; ++i)
         lz[i] = 0;
@@ -302,11 +302,11 @@ World::World()
     // Create scene root nodes via explicit hidden-sret vcall (+96) so &tmp sits in r0 and sceneMgr in r1.
     using CreateNodeFn = void (*)(uint32_t **outNode, uint32_t sceneMgr, const char *typeName, uint32_t rootParent);
     auto createRootNode = [](void *&slot, const char *nodeName) {
-        uint32_t sceneMgr = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_B97E00() + 16));
+        uint32_t sceneMgr = *reinterpret_cast<uint32_t *>(sub_B97E00() + 16);
         auto fn = *reinterpret_cast<CreateNodeFn *>(
             static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sceneMgr)) + 96u));
         uint32_t *tmp = nullptr;
-        uint32_t sceneMgr2 = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_B97E00() + 16));
+        uint32_t sceneMgr2 = *reinterpret_cast<uint32_t *>(sub_B97E00() + 16);
         uint32_t rootParent = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sceneMgr2 + 4u));
         fn(&tmp, sceneMgr, "empty", rootParent);
 

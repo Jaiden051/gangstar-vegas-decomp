@@ -1307,7 +1307,7 @@ int sub_5A8CD0(const void *a1_ptr)
 // Function: sub_5A8D60  (binary VA: 0x5a8d60)
 // Original: sub_5A8D60
 // ----------------------------------------------------------------------------
-unsigned int sub_5A8D60(const void *a1_raw, int a2)
+unsigned int sub_5A8D60(const void *a1_raw, int *a2)
 {
   const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   unsigned int result;
@@ -1316,7 +1316,7 @@ unsigned int sub_5A8D60(const void *a1_raw, int a2)
   result = sub_637910(*(uint32_t *)(a1 + 20));
   if ( (uint8_t)result != 0 )
   {
-    (*(void (**)(uint32_t, int))(**(uint32_t **)(a1 + 12) + 16))(*(uint32_t *)(a1 + 12), a2);
+    (*(void (**)(uint32_t, int *))(**(uint32_t **)(a1 + 12) + 16))(*(uint32_t *)(a1 + 12), a2);
     ++*(uint32_t *)(*(uint32_t *)(a1 + 20) + 68);
     v3 = *(uint32_t **)(a1 + 20);
     result = ((int32_t)(v3[10] - v3[9])) >> 2;
@@ -47155,10 +47155,10 @@ void sub_607C80(int a1, float *a2, float a3, float a4, float a5)
 LABEL_18:
     if ( *(uint32_t *)(v113 + 48) != 0 )
     {
-      v17 = sub_B97E00();
+      uint8_t *eng = sub_B97E00();
       v18 = *(uint32_t *)(v113 + 52);
       v108 = *(void (**)(int, float *))(*(uint32_t *)v18 + 184);
-      sub_5EBF20(v114, *(int **)(*(uint32_t *)(v17 + 16) + 228));
+      sub_5EBF20(v114, *(int **)(*(uint32_t *)(eng + 16) + 228));
       v108(v18, v114);
       glitch::scene::ISceneNode::updateAbsolutePosition(*(glitch::scene::ISceneNode::Self **)(v113 + 52), false);
       v19 = *(uint32_t **)(v113 + 52);

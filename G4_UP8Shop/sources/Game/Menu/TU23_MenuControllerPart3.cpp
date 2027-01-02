@@ -1512,20 +1512,20 @@ int sub_BF62B0(int a1)
 // Function: sub_BF6360  (binary VA: 0xbf6360)
 // Original: sub_BF6360
 // ----------------------------------------------------------------------------
-int sub_BF6360()
+uint8_t * sub_BF6360()
 {
-  int result;
-  int v1;
+  uint32_t result;
+  uint32_t v1;
 
   result = dword_20DE680;
   if ( dword_20DE680 == 0 )
   {
-    v1 = opNew(0x60u);
-    sub_BF62B0(v1);
+    v1 = static_cast<uint32_t>(opNew(0x60u));
+    sub_BF62B0(static_cast<int>(v1));
     dword_20DE680 = v1;
-    return v1;
+    return reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(v1));
   }
-  return result;
+  return reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(result));
 }
 
 // ----------------------------------------------------------------------------

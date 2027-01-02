@@ -11439,7 +11439,7 @@ unsigned int sub_80E880(unsigned int a1, int a2)
         gameswf::CharacterHandle::setVisible((gameswf::CharacterHandle::Self *)v7, false);
         *(uint8_t *)(v7 + 36) = 1;
         sub_5F76C0((uint32_t *)(v7 + 40), 0);
-        return sub_C167D0(a2, -1);
+        return (int)(uintptr_t)sub_C167D0(a2, -1);
       }
     }
   }
@@ -12188,7 +12188,7 @@ int sub_8106F0(long double a1, int a2, uint32_t *a3, float *a4)
           gameswf::CharacterHandle::setVisible((gameswf::CharacterHandle::Self *)v9, false);
           *(uint8_t *)(v9 + 36) = 1;
           sub_5F76C0((uint32_t *)(v9 + 40), 0);
-          return sub_C167D0(a3, -1);
+          return (int)(uintptr_t)sub_C167D0(a3, -1);
         }
       }
     }
@@ -12412,7 +12412,7 @@ LABEL_24:
                 gameswf::CharacterHandle::setVisible((gameswf::CharacterHandle::Self *)v21, false);
                 *(uint8_t *)(v21 + 36) = 1;
                 sub_5F76C0((uint32_t *)(v21 + 40), 0);
-                result = sub_C167D0(v11, -1);
+                result = (int)(uintptr_t)sub_C167D0(v11, -1);
               }
             }
             goto LABEL_24;
@@ -12602,7 +12602,7 @@ LABEL_26:
                 gameswf::CharacterHandle::setVisible((gameswf::CharacterHandle::Self *)v28, false);
                 *(uint8_t *)(v28 + 36) = 1;
                 sub_5F76C0((uint32_t *)(v28 + 40), 0);
-                result = sub_C167D0(v14, -1);
+                result = (int)(uintptr_t)sub_C167D0(v14, -1);
               }
             }
             goto LABEL_32;

@@ -936,7 +936,7 @@ namespace gameswf {
     gameswf::Matrix::Self * concatenate(gameswf::Matrix::Self *self, const gameswf::Matrix::Self *a2);
   } // namespace Matrix
   namespace MemBuf {
-    int capacity(gameswf::MemBuf::Self *self);
+    int capacity(int size);
     gameswf::MemBuf::Self * Construct(gameswf::MemBuf::Self *self);
     int Construct(int a1, int a2, int a3, int a4);
     void Destroy(gameswf::Self **self);
@@ -2488,7 +2488,6 @@ namespace gameswf { namespace Matrix {
 } }
 namespace gameswf { namespace MemBuf {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::Self **>::value)), int>::type = 0> inline void Destroy(A1 a1) { gameswf::MemBuf::Destroy(g4_arg_cast<gameswf::Self **>(a1)); }
-  template <typename A1, typename A2> inline int capacity(A1 a1, A2) { return gameswf::MemBuf::capacity(g4_arg_cast<gameswf::MemBuf::Self *>(a1)); }
 } }
 namespace gameswf { namespace MeshSet {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, gameswf::MeshSet::Self *>::value && g4_can_pass<A2, const gameswf::ShapeCharacterDef::Self *>::value && g4_can_pass<A3, const gameswf::ShapeCharacterDef::Self *>::value)), int>::type = 0> inline gameswf::MeshSet::Self * Construct(A1 a1, A2 a2, A3 a3) { return gameswf::MeshSet::Construct(g4_arg_cast<gameswf::MeshSet::Self *>(a1), g4_arg_cast<const gameswf::ShapeCharacterDef::Self *>(a2), g4_arg_cast<const gameswf::ShapeCharacterDef::Self *>(a3)); }

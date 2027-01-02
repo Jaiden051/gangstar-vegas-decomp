@@ -171,19 +171,19 @@ void FileSystemBase::VerifyLayout()
 // Binary VA: 0x5bc8c0
 FileSystemBase::FileSystemBase()
 {
-    dword_20D42D4 = static_cast<int>(reinterpret_cast<uintptr_t>(this)); // G4_PTR32
+    dword_20D42D4 = this;
 }
 
 void FileSystemBase::ConstructBase(FileSystemBase *self)
 {
     *reinterpret_cast<void **>(self) = &off_2049EE8;
-    dword_20D42D4 = static_cast<int>(reinterpret_cast<uintptr_t>(self));  // G4_PTR32
+    dword_20D42D4 = self;
 }
 
 // Binary VA: 0x5a7f60 (D1) / 0x5a8810 (D0)
 FileSystemBase::~FileSystemBase()
 {
-    dword_20D42D4 = 0;
+    dword_20D42D4 = nullptr;
 }
 
 void FileSystemGlf::VerifyLayout()

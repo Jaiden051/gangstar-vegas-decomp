@@ -435,7 +435,7 @@ const char *HudElement::GetFeatureKey(bool alt) const
     if (m_featureId < 0 || static_cast<uint32_t>(m_featureId) >= static_cast<uint32_t>(dword_20D9320))
         return empty;
 
-    uintptr_t entry = static_cast<uintptr_t>(dword_20D9310) + 20u * static_cast<uint32_t>(m_featureId); // G4_PTR32
+    const uint8_t *entry = dword_20D9310 + 20u * static_cast<uint32_t>(m_featureId);
     const char *key = *reinterpret_cast<const char *const *>(entry + (alt ? 12u : 8u));
     if (key == nullptr || std::strlen(key) != 1)
         return empty;
@@ -455,8 +455,7 @@ bool HudElement::IsFeatureEnabled() const
     if (m_featureId < 0 || static_cast<uint32_t>(m_featureId) >= static_cast<uint32_t>(dword_20D9320))
         return false;
 
-    return *reinterpret_cast<const uint8_t *>(
-        static_cast<uintptr_t>(dword_20D9310) + 20u * static_cast<uint32_t>(m_featureId) + 16u) != 0; // G4_PTR32
+    return *(dword_20D9310 + 20u * static_cast<uint32_t>(m_featureId) + 16u) != 0;
 }
 
 // Binary VA: 0x7fd8e0

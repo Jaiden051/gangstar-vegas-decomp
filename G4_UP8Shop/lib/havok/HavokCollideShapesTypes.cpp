@@ -306,15 +306,15 @@ int32_t g4_kfn_16eee20(void) __asm__("_ZN18hkpShapeCollection15initWeldingInfoEv
 int32_t g4_kfn_16f47e0(const void *) __asm__("_ZN10hkpBvShape12getContainerEPNS_4SelfE");
 int32_t g4_kfn_16ffa10(const void *) __asm__("_ZN22hkpCompressedMeshShape11getFirstKeyEPNS_4SelfE");
 int32_t g4_kfn_16ffa40(void) __asm__("_ZN22hkpCompressedMeshShape14calcSizeForSpuEv");
-int32_t g4_kfn_172cfb0(void) __asm__("_ZN39hkpStaticCompoundShapeBreakableMaterial12getClassTypeEv");
+const void * g4_kfn_172cfb0(void) __asm__("_ZN39hkpStaticCompoundShapeBreakableMaterial12getClassTypeEv");
 int32_t g4_kfn_172cfd0(const void *) __asm__("_ZN39hkpStaticCompoundShapeBreakableMaterial17setDefaultMappingEPNS_4SelfE");
 int32_t g4_kfn_172cfe0(const void *, const void *, uint32_t) __asm__("_ZN39hkpStaticCompoundShapeBreakableMaterial24getSubShapeMaterialIndexEPNS_4SelfEPKN9hkcdShape4SelfEj");
 int32_t g4_kfn_172cff0(const void *, const void *, uint32_t) __asm__("_ZN39hkpStaticCompoundShapeBreakableMaterial19getShapeKeyMaterialEPNS_4SelfEPKN9hkcdShape4SelfEj");
 int32_t g4_kfn_172d010(const void *, uint32_t) __asm__("_ZN39hkpStaticCompoundShapeBreakableMaterial27convertShapeKeyToSubShapeIdEPNS_4SelfEj");
-int32_t g4_kfn_17753f0(void) __asm__("_ZN37hkpExtendedMeshShapeBreakableMaterial12getClassTypeEv");
+const void * g4_kfn_17753f0(void) __asm__("_ZN37hkpExtendedMeshShapeBreakableMaterial12getClassTypeEv");
 int32_t g4_kfn_1775410(const void *) __asm__("_ZN37hkpExtendedMeshShapeBreakableMaterial17setDefaultMappingEPNS_4SelfE");
 int32_t g4_kfn_17754e0(const void *, uint32_t) __asm__("_ZN37hkpExtendedMeshShapeBreakableMaterial27convertShapeKeyToSubShapeIdEPNS_4SelfEj");
-int32_t g4_kfn_1784120(void) __asm__("_ZN29hkpListShapeBreakableMaterial12getClassTypeEv");
+const void * g4_kfn_1784120(void) __asm__("_ZN29hkpListShapeBreakableMaterial12getClassTypeEv");
 int32_t g4_kfn_1784140(const void *) __asm__("_ZN29hkpListShapeBreakableMaterial17setDefaultMappingEPNS_4SelfE");
 int32_t g4_kfn_1784150(const void *, const void *, uint32_t) __asm__("_ZN29hkpListShapeBreakableMaterial24getSubShapeMaterialIndexEPNS_4SelfEPPKN9hkcdShape4SelfEj");
 int32_t g4_kfn_1784170(const void *, const void *, uint32_t) __asm__("_ZN29hkpListShapeBreakableMaterial19getShapeKeyMaterialEPNS_4SelfEPPKN9hkcdShape4SelfEj");
@@ -656,7 +656,7 @@ int32_t hkpExtendedMeshShape::vslot_sc_getCollisionFilterInfo(uint32_t a0) const
 
 // --- hkpExtendedMeshShapeBreakableMaterial (_ZTV37hkpExtendedMeshShapeBreakableMaterial @ 0x20a0640) ---
 hkpExtendedMeshShapeBreakableMaterial::~hkpExtendedMeshShapeBreakableMaterial() = default; // inlined/chained base -> zero double-free
-int32_t hkpExtendedMeshShapeBreakableMaterial::vslot_03_getClassType() const { return g4_kfn_17753f0(); } // [3] 0x17753f0
+const void *hkpExtendedMeshShapeBreakableMaterial::vslot_03_getClassType() const { return g4_kfn_17753f0(); } // [3] 0x17753f0
 int32_t hkpExtendedMeshShapeBreakableMaterial::vslot_05_createInverseMapping(const void *a0) { return g4_rec_17755d0(this, a0); } // [5] 0x17755d0
 int32_t hkpExtendedMeshShapeBreakableMaterial::vslot_06_duplicate() { return g4_rec_1775b60(this); } // [6] 0x1775b60
 int32_t hkpExtendedMeshShapeBreakableMaterial::vslot_07_setDefaultMapping() { return g4_kfn_1775410(this); } // [7] 0x1775410
@@ -684,7 +684,7 @@ int32_t hkpListShape::vslot_sc_getNextKey(uint32_t a0) const { return g4_rec_16a
 
 // --- hkpListShapeBreakableMaterial (_ZTV29hkpListShapeBreakableMaterial @ 0x20a0ae0) ---
 hkpListShapeBreakableMaterial::~hkpListShapeBreakableMaterial() = default; // inlined/chained base -> zero double-free
-int32_t hkpListShapeBreakableMaterial::vslot_03_getClassType() const { return g4_kfn_1784120(); } // [3] 0x1784120
+const void *hkpListShapeBreakableMaterial::vslot_03_getClassType() const { return g4_kfn_1784120(); } // [3] 0x1784120
 int32_t hkpListShapeBreakableMaterial::vslot_06_duplicate() { return g4_rec_17846c0(this); } // [6] 0x17846c0
 int32_t hkpListShapeBreakableMaterial::vslot_07_setDefaultMapping() { return g4_kfn_1784140(this); } // [7] 0x1784140
 int32_t hkpListShapeBreakableMaterial::vslot_08_getSubShapeMaterialIndex(const void *a0, uint32_t a1) const { return g4_kfn_1784150(this, a0, static_cast<uint32_t>(a1)); } // [8] 0x1784150
@@ -790,7 +790,7 @@ int32_t hkpStaticCompoundShape::vslot_sc_getCollisionFilterInfo(uint32_t a0) con
 
 // --- hkpStaticCompoundShapeBreakableMaterial (_ZTV39hkpStaticCompoundShapeBreakableMaterial @ 0x209e9a0) ---
 hkpStaticCompoundShapeBreakableMaterial::~hkpStaticCompoundShapeBreakableMaterial() = default; // inlined/chained base -> zero double-free
-int32_t hkpStaticCompoundShapeBreakableMaterial::vslot_03_getClassType() const { return g4_kfn_172cfb0(); } // [3] 0x172cfb0
+const void *hkpStaticCompoundShapeBreakableMaterial::vslot_03_getClassType() const { return g4_kfn_172cfb0(); } // [3] 0x172cfb0
 int32_t hkpStaticCompoundShapeBreakableMaterial::vslot_06_duplicate() { return g4_rec_172d600(this); } // [6] 0x172d600
 int32_t hkpStaticCompoundShapeBreakableMaterial::vslot_07_setDefaultMapping() { return g4_kfn_172cfd0(this); } // [7] 0x172cfd0
 int32_t hkpStaticCompoundShapeBreakableMaterial::vslot_08_getSubShapeMaterialIndex(const void *a0, uint32_t a1) const { return g4_kfn_172cfe0(this, a0, static_cast<uint32_t>(a1)); } // [8] 0x172cfe0

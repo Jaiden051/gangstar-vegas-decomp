@@ -115,7 +115,7 @@ public:
     virtual int32_t  v_slot04(int32_t *a2) = 0;
     virtual void     v_slot05() = 0;
     virtual void     v_slot06(char *a2, uint32_t *a3, char *a4, char *a5) = 0;
-    virtual int32_t  v_slot07(int32_t a2, uint32_t *a3, int32_t a4) = 0;
+    virtual void     v_slot07(int32_t a2, uint32_t *a3, uint32_t *a4) = 0;
     virtual int32_t  v_slot08(int32_t a2, int32_t a3, uint32_t *a4) = 0;
     virtual int32_t *v_slot09(int32_t a2, uint32_t *a3, int32_t a4, int32_t a5) = 0;
     virtual int32_t  v_slot10(int32_t a2, uint32_t *a3, int32_t a4) = 0;
@@ -137,7 +137,7 @@ public:
     int32_t  v_slot04(int32_t *a2) override;
     void     v_slot05() override;
     void     v_slot06(char *a2, uint32_t *a3, char *a4, char *a5) override;
-    int32_t  v_slot07(int32_t a2, uint32_t *a3, int32_t a4) override;
+    void     v_slot07(int32_t a2, uint32_t *a3, uint32_t *a4) override;
     int32_t  v_slot08(int32_t a2, int32_t a3, uint32_t *a4) override;
     int32_t *v_slot09(int32_t a2, uint32_t *a3, int32_t a4, int32_t a5) override;
     int32_t  v_slot10(int32_t a2, uint32_t *a3, int32_t a4) override;
@@ -157,7 +157,7 @@ template <> void     CDefaultStreamingFactory<CustomNoStreamingFactoryConfig>::v
 template <> int32_t  CDefaultStreamingFactory<CustomNoStreamingFactoryConfig>::v_slot04(int32_t *a2);
 template <> void     CDefaultStreamingFactory<CustomNoStreamingFactoryConfig>::v_slot05();
 template <> void     CDefaultStreamingFactory<CustomNoStreamingFactoryConfig>::v_slot06(char *a2, uint32_t *a3, char *a4, char *a5);
-template <> int32_t  CDefaultStreamingFactory<CustomNoStreamingFactoryConfig>::v_slot07(int32_t a2, uint32_t *a3, int32_t a4);
+template <> void     CDefaultStreamingFactory<CustomNoStreamingFactoryConfig>::v_slot07(int32_t a2, uint32_t *a3, uint32_t *a4);
 template <> int32_t  CDefaultStreamingFactory<CustomNoStreamingFactoryConfig>::v_slot08(int32_t a2, int32_t a3, uint32_t *a4);
 template <> int32_t *CDefaultStreamingFactory<CustomNoStreamingFactoryConfig>::v_slot09(int32_t a2, uint32_t *a3, int32_t a4, int32_t a5);
 template <> int32_t  CDefaultStreamingFactory<CustomNoStreamingFactoryConfig>::v_slot10(int32_t a2, uint32_t *a3, int32_t a4);
@@ -331,7 +331,7 @@ public:
     CGameStreamingFactoryBase() = default;
     ~CGameStreamingFactoryBase() override;
     void    v_slot06(char *a2, uint32_t *a3, char *a4, char *a5) override;
-    int32_t v_slot07(int32_t a2, uint32_t *a3, int32_t a4) override;
+    void    v_slot07(int32_t a2, uint32_t *a3, uint32_t *a4) override;
     int32_t v_slot15() override;
     virtual G4StreamingSret8 v_createSlot16();
     virtual int32_t v_slot17(int32_t a2);

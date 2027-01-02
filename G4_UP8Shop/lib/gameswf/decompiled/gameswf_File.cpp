@@ -237,7 +237,7 @@ int gameswf::File::copyTo(gameswf::File::Self *self, gameswf::MemBuf::Self *a2)
     v3 = *(uint32_t *)a2 + 4096;
     if ( v3 > (int32_t)(*((uint32_t *)a2 + 1)) )
     {
-      v4 = gameswf::MemBuf::capacity((gameswf::MemBuf::Self *)(*(uint32_t *)a2 + 4096), v7);
+      v4 = gameswf::MemBuf::capacity(static_cast<int>(*(uint32_t *)a2 + 4096));
       gameswf::MemBuf::reserve(a2, v4);
     }
     *(uint32_t *)a2 = v3;
@@ -252,7 +252,7 @@ int gameswf::File::copyTo(gameswf::File::Self *self, gameswf::MemBuf::Self *a2)
     {
       if ( v5 > (int32_t)(*((uint32_t *)a2 + 1)) )
       {
-        v6 = gameswf::MemBuf::capacity((gameswf::MemBuf::Self *)(*(uint32_t *)a2 + result - 4096), 4096);
+        v6 = gameswf::MemBuf::capacity(static_cast<int>(*(uint32_t *)a2 + result - 4096));
         result = (int)(uintptr_t)(gameswf::MemBuf::reserve(a2, v6));
       }
       *(uint32_t *)a2 = v5;

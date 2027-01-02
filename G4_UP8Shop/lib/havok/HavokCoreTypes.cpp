@@ -189,7 +189,7 @@ int32_t g4_kfn_154ba70(void) __asm__("_ZN17hkMemoryAllocator20getExtendedInterfa
 void * g4_kfn_154ba80(int32_t, void *) __asm__("_ZN17hkMallocAllocator19getMemoryStatisticsEiPj");
 void * g4_kfn_154baa0(void *) __asm__("_ZN17hkMallocAllocator25resetPeakMemoryStatisticsEPNS_4SelfE");
 int32_t g4_kfn_154bab0(void *, void *, int32_t) __asm__("_ZN17hkMallocAllocator16getAllocatedSizeEPNS_4SelfEPKvi");
-int32_t g4_kfn_154be90(void) __asm__("_ZN18hkReferencedObject12getClassTypeEv");
+const void * g4_kfn_154be90(void) __asm__("_ZN18hkReferencedObject12getClassTypeEv");
 void * g4_kfn_154bea0(void *) __asm__("_ZN18hkReferencedObject26deleteThisReferencedObjectEPNS_4SelfE");
 void g4_kfn_154e1b0(void) __asm__("_ZN14hkMemorySystem12advanceFrameEv");
 int32_t g4_kfn_154e1c0(void) __asm__("_ZN14hkMemorySystem17getDebugInterfaceEv");
@@ -572,7 +572,7 @@ int32_t hkRecallAllocator::vslot_11_resetPeakMemoryStatistics() { return static_
 
 // --- hkReferencedObject ---
 hkReferencedObject::~hkReferencedObject() = default; // trivial D1 (0x154be50)
-int32_t hkReferencedObject::vslot_03_getClassType() const { return static_cast<int32_t>(g4_kfn_154be90()); } // RDI_KFNMAP 0x154be90
+const void *hkReferencedObject::vslot_03_getClassType() const { return g4_kfn_154be90(); } // RDI_KFNMAP 0x154be90
 int32_t hkReferencedObject::deleteThisReferencedObject() const { return static_cast<int32_t>(reinterpret_cast<uintptr_t>(g4_kfn_154bea0(const_cast<void *>(static_cast<const void *>(this))))); } // RDI_KFNMAP 0x154bea0
 
 // --- hkDummySingleton ---
@@ -687,7 +687,7 @@ G4HkSret4 hkStreamWriter::isBuffered() const { G4HkSret4 ret; g4_kfn_158a580(&re
 
 // --- hkArrayStreamWriter ---
 hkArrayStreamWriter::~hkArrayStreamWriter() { g4r_15898a0(reinterpret_cast<void *>(this)); } // D1 0x15898a0
-int32_t hkArrayStreamWriter::vslot_03_getClassType() const { return static_cast<int32_t>(reinterpret_cast<uintptr_t>(g4_kfn_1589790())); } // RDI_KFNMAP 0x1589790
+const void *hkArrayStreamWriter::vslot_03_getClassType() const { return g4_kfn_1589790(); } // RDI_KFNMAP 0x1589790
 G4HkSret4 hkArrayStreamWriter::isOk() const { G4HkSret4 ret; g4_kfn_1589760(&ret); return ret; } // RDI_KFNMAP 0x1589760
 int32_t hkArrayStreamWriter::write(const void *a0, int32_t a1) { return static_cast<int32_t>(g4r_15897c0(const_cast<void *>(static_cast<const void *>(this)), const_cast<void *>(static_cast<const void *>(a0)), static_cast<int32_t>(a1))); } // G4R_RECOVERED 0x15897c0
 G4HkSret4 hkArrayStreamWriter::seekTellSupported() const { G4HkSret4 ret; g4_kfn_1589770(&ret); return ret; } // RDI_KFNMAP 0x1589770
@@ -697,7 +697,7 @@ int32_t hkArrayStreamWriter::clear() { return static_cast<int32_t>(g4r_1589910(c
 
 // --- hkBufferedStreamWriter ---
 hkBufferedStreamWriter::~hkBufferedStreamWriter() { g4r_1550fc0(reinterpret_cast<void *>(this)); } // D1 0x1550fc0
-int32_t hkBufferedStreamWriter::vslot_03_getClassType() const { return static_cast<int32_t>(reinterpret_cast<uintptr_t>(g4_kfn_1550c30())); } // RDI_KFNMAP 0x1550c30
+const void *hkBufferedStreamWriter::vslot_03_getClassType() const { return g4_kfn_1550c30(); } // RDI_KFNMAP 0x1550c30
 G4HkSret4 hkBufferedStreamWriter::isOk() const { G4HkSret4 ret; g4r_1550ce0(&ret, const_cast<void *>(static_cast<const void *>(this))); return ret; } // G4R_RECOVERED 0x1550ce0
 int32_t hkBufferedStreamWriter::write(const void *a0, int32_t a1) { return static_cast<int32_t>(g4r_1550ed0(const_cast<void *>(static_cast<const void *>(this)), const_cast<void *>(static_cast<const void *>(a0)), static_cast<int32_t>(a1))); } // G4R_RECOVERED 0x1550ed0
 int32_t hkBufferedStreamWriter::vslot_07_flush() { return static_cast<int32_t>(g4_kfn_1550f80(const_cast<void *>(static_cast<const void *>(this)))); } // RDI_KFNMAP 0x1550f80
@@ -754,7 +754,7 @@ int32_t hkOffsetOnlyStreamWriter::vslot_10_tell() const { return static_cast<int
 
 // --- hkOstream ---
 hkOstream::~hkOstream() { g4r_154f5d0(reinterpret_cast<void *>(this)); } // D1 0x154f5d0
-int32_t hkOstream::vslot_03_getClassType() const { return static_cast<int32_t>(reinterpret_cast<uintptr_t>(g4_kfn_154f5b0())); } // RDI_KFNMAP 0x154f5b0
+const void *hkOstream::vslot_03_getClassType() const { return g4_kfn_154f5b0(); } // RDI_KFNMAP 0x154f5b0
 
 // --- hkErrStream ---
 hkErrStream::~hkErrStream() { // x86 0x1546b80: zeroes non-owned m_writer before ~hkOstream()

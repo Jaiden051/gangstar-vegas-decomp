@@ -3343,9 +3343,9 @@ int sub_C163C0(int a1)
 // Function: sub_C163D0  (binary VA: 0xc163d0)
 // Original: sub_C163D0
 // ----------------------------------------------------------------------------
-int sub_C163D0(int a1)
+int sub_C163D0(const void *a1)
 {
-  return *(uint32_t *)(a1 + 200);
+  return *reinterpret_cast<const uint32_t *>(static_cast<const uint8_t *>(a1) + 200);
 }
 
 // ----------------------------------------------------------------------------
@@ -3502,9 +3502,9 @@ int sub_C16790(uint32_t *a1)
 // Function: sub_C167D0  (binary VA: 0xc167d0)
 // Original: sub_C167D0
 // ----------------------------------------------------------------------------
-int sub_C167D0(int a1, int a2)
+void * sub_C167D0(void *a1, int a2)
 {
-  *(uint32_t *)(a1 + 148) = a2;
+  *reinterpret_cast<uint32_t *>(static_cast<uint8_t *>(a1) + 148) = static_cast<uint32_t>(a2);
   return a1;
 }
 

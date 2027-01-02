@@ -19815,7 +19815,7 @@ int sub_B86D00(uint32_t *a1)
 // Function: sub_B86DB0  (binary VA: 0xb86db0)
 // Original: sub_B86DB0
 // ----------------------------------------------------------------------------
-uint8_t * sub_B86DB0(void *a1_ptr, uint32_t *a2, int *a3)
+void sub_B86DB0(void *a1_ptr, uint32_t *a2, int *a3)
 {
   int a1 = (int)(uintptr_t)a1_ptr;
   int v3;
@@ -20128,7 +20128,6 @@ LABEL_13:
   *(uint32_t *)(v3 + 48) = v29;
 LABEL_9:
   *(uint32_t *)(v3 + 76) = v34;
-  return result;
 }
 
 // ----------------------------------------------------------------------------
@@ -26126,9 +26125,9 @@ void nullsub_503()
 // Function: sub_B97E00  (binary VA: 0xb97e00)
 // Original: sub_B97E00
 // ----------------------------------------------------------------------------
-int sub_B97E00()
+uint8_t * sub_B97E00()
 {
-  return *(uint32_t *)(dword_20DDDC0 + 832);
+  return *(uint8_t **)(dword_20DDDC0 + 832);
 }
 
 // ----------------------------------------------------------------------------
@@ -29488,8 +29487,8 @@ void nullsub_509()
 // ----------------------------------------------------------------------------
 int sub_BA02E0()
 {
-  int v0;
-  int v1;
+  uint8_t *v0;
+  uint8_t *v1;
   typedef char _g4_t_v3;
   typedef int _g4_t_v4;
   typedef int _g4_t_v5;

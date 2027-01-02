@@ -19,7 +19,7 @@ ProjectileManager::ProjectileManager()
     , m_isClearing(false)
     , m_rootSceneNode(nullptr)
 {
-    void *sceneMgr = *reinterpret_cast<void **>(static_cast<uintptr_t>(sub_B97E00() + 16)); // G4_PTR32
+    void *sceneMgr = *reinterpret_cast<void **>(sub_B97E00() + 16);
     using AddSceneNodeFn = void *(*)(uint32_t **, void *, const char *, void *);
     AddSceneNodeFn addFn = *reinterpret_cast<AddSceneNodeFn *>(
         *reinterpret_cast<uint8_t **>(sceneMgr) + 96);

@@ -180,9 +180,8 @@ int32_t VSClutchEvent::GetState() {
     return sub_B6C740(reinterpret_cast<uint32_t *>(this));
 }
 
-int32_t VSClutchEvent::Process(void *a, int32_t *b) {
-    return static_cast<int32_t>(reinterpret_cast<uintptr_t>(
-        sub_B86DB0(this, reinterpret_cast<uint32_t *>(a), b))); // G4_PTR32
+void VSClutchEvent::Process(void *a, int32_t *b) {
+    sub_B86DB0(this, reinterpret_cast<uint32_t *>(a), b);
 }
 
 // D1: 0xb8e9f0 (g4r_b8e9f0) already frees +0x38 (m_eventFields[13]) — clear before ~VSEvent() chains!
@@ -199,8 +198,8 @@ int32_t VSTurboDumpEvent::GetState() {
     return sub_B6C6E0(reinterpret_cast<uint32_t *>(this));
 }
 
-int32_t VSTurboDumpEvent::Process(void *a, int32_t *b) {
-    return sub_B85DA0(this, reinterpret_cast<int *>(a), b);
+void VSTurboDumpEvent::Process(void *a, int32_t *b) {
+    sub_B85DA0(this, reinterpret_cast<int *>(a), b);
 }
 
 // D1: 0xb8f5d0 (g4r_b8f5d0) already frees +0x38 (m_eventFields[13]) — clear before ~VSEvent() chains!
@@ -213,8 +212,8 @@ void *VSSimpleEvent::BindSound(const char *name) {
     return reinterpret_cast<void *>(sub_B90890(reinterpret_cast<int *>(this), const_cast<char *>(name)));
 }
 
-int32_t VSSimpleEvent::Process(void *a, int32_t *b) {
-    return sub_B68140(this, reinterpret_cast<int *>(a), b);
+void VSSimpleEvent::Process(void *a, int32_t *b) {
+    sub_B68140(this, reinterpret_cast<int *>(a), b);
 }
 
 // ============================================================================

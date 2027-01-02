@@ -9238,14 +9238,14 @@ int appNativeJoyPadMove(int a1, int a2, int a3, int a4)
     result = sub_B9EDF0(dword_20DDDC0);
     if ( (uint8_t)result == 0 )
     {
-      v6 = sub_BF6360();
-      result = sub_BE4CB0(v6);
+      uint8_t *v6p = sub_BF6360();
+      result = sub_BE4CB0((int)(uintptr_t)v6p);
       if ( (uint8_t)result != 0 )
       {
-        v7 = sub_BF6360();
+        uint8_t *v7p = sub_BF6360();
       {
         sub_BE1500();
-        return v7;
+        return (int)(uintptr_t)v7p;
       }
       }
     }

@@ -141,7 +141,7 @@ class hkpBinaryAction : public hkpAction {
 public:
     struct Self { uint8_t opaque[256]; };
     ~hkpBinaryAction() override; // [0] D1=0x1b03040
-    int32_t vslot_03_getClassType() const override; // [3] 0x182ada0
+    const void *vslot_03_getClassType() const override; // [3] 0x182ada0
     int32_t vslot_05_applyAction(const void *a0) override = 0; // [5] pure
     int32_t vslot_06_getEntities(void *a0) override; // [6] 0x1b02fa0
     int32_t vslot_08_entityRemovedCallback(void *a0) override; // [8] 0x1b02f70
@@ -554,7 +554,7 @@ class hkpDefaultToiResourceMgr : public hkpToiResourceMgr {
 public:
     struct Self { uint8_t opaque[256]; };
     ~hkpDefaultToiResourceMgr() override; // [0] D1=0x17fab10
-    int32_t vslot_03_getClassType() const override; // [3] 0x17faae0
+    const void *vslot_03_getClassType() const override; // [3] 0x17faae0
     G4HkResultSret vslot_05_beginToiAndSetupResources(const void *a0, const void *a1, void *a2) override; // [5] 0x17faca0
     int32_t vslot_06_cannotSolve(void *a0) override; // [6] 0x17fab40
     int32_t vslot_07_resourcesDepleted() override; // [7] 0x17fab30
@@ -614,7 +614,7 @@ class hkpSimulationIsland : public hkpConstraintOwner {
 public:
     struct Self { uint8_t opaque[256]; };
     ~hkpSimulationIsland() override; // [0] D1=0x17837d0
-    int32_t vslot_03_getClassType() const override; // [3] 0x1783740
+    const void *vslot_03_getClassType() const override; // [3] 0x1783740
     int32_t vslot_05_addConstraintToCriticalLockedIsland(void *a0) override; // [5] 0x1783770
     int32_t vslot_06_removeConstraintFromCriticalLockedIsland(void *a0) override; // [6] 0x17837a0
     int32_t vslot_07_addCallbackRequest(void *a0, int32_t a1) override; // [7] 0x1783760
@@ -806,7 +806,7 @@ class hkpUnaryAction : public hkpAction {
 public:
     struct Self { uint8_t opaque[256]; };
     ~hkpUnaryAction() override; // [0] D1=0x1747d50
-    int32_t vslot_03_getClassType() const override; // [3] 0x6b0dc0
+    const void *vslot_03_getClassType() const override; // [3] 0x6b0dc0
     int32_t vslot_05_applyAction(const void *a0) override = 0; // [5] pure
     int32_t vslot_06_getEntities(void *a0) override; // [6] 0x1747cf0
     int32_t vslot_08_entityRemovedCallback(void *a0) override; // [8] 0x1747cc0
@@ -1026,7 +1026,7 @@ class hkpSimpleBreakableMaterial : public hkpBreakableMaterial {
 public:
     struct Self { uint8_t opaque[256]; };
     ~hkpSimpleBreakableMaterial() override; // [0] D1=0x173fa50
-    int32_t vslot_03_getClassType() const override; // [3] 0x173fa10
+    const void *vslot_03_getClassType() const override; // [3] 0x173fa10
     int32_t vslot_06_duplicate() override; // [6] 0x173fbb0
     int32_t vslot_07_setDefaultMapping() override; // [7] 0x173fa30
     int32_t vslot_09_getShapeKeyMaterial(const void *a0, uint32_t a1) const override; // [9] 0x173fa40

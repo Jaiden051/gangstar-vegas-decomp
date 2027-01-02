@@ -216,7 +216,7 @@ int32_t g4_kfn_171ce20(const void *, uint32_t, const void *) __asm__("_ZN18hkpHi
 int32_t g4_kfn_171ce40(void) __asm__("_ZN18hkpHingeLimitsData7getTypeEv");
 int32_t g4_kfn_1731670(void) __asm__("_ZN9hkpEntity14getMotionStateEv");
 int32_t g4_kfn_173f480(const void *, const void *) __asm__("_ZN29hkpDefaultWorldMaintenanceMgr4initEPNS_4SelfEPN8hkpWorld4SelfE");
-int32_t g4_kfn_173fa10(void) __asm__("_ZN26hkpSimpleBreakableMaterial12getClassTypeEv");
+const void * g4_kfn_173fa10(void) __asm__("_ZN26hkpSimpleBreakableMaterial12getClassTypeEv");
 int32_t g4_kfn_173fa30(const void *) __asm__("_ZN26hkpSimpleBreakableMaterial17setDefaultMappingEPNS_4SelfE");
 int32_t g4_kfn_173fa40(const void *) __asm__("_ZN26hkpSimpleBreakableMaterial19getShapeKeyMaterialEPNS_4SelfE");
 int32_t g4_kfn_173fc80(const void *, uint32_t) __asm__("_ZN9hkpMotion10setMassInvEPNS_4SelfEf");
@@ -261,16 +261,16 @@ int32_t g4_kfn_1771890(const void *, const void *) __asm__("_ZN15hkpSphereMotion
 int32_t g4_kfn_1775bb0(void) __asm__("_ZN19hkpFixedRigidMotion15setStepPositionEv");
 int32_t g4_kfn_1775db0(void) __asm__("_ZN19hkpFixedRigidMotion17setLinearVelocityEv");
 int32_t g4_kfn_1775dc0(void) __asm__("_ZN19hkpFixedRigidMotion18setAngularVelocityEv");
-int32_t g4_kfn_1783740(void) __asm__("_ZN19hkpSimulationIsland12getClassTypeEv");
+const void * g4_kfn_1783740(void) __asm__("_ZN19hkpSimulationIsland12getClassTypeEv");
 int32_t g4_kfn_1783760(const void *, const void *, uint32_t) __asm__("_ZN19hkpSimulationIsland18addCallbackRequestEPNS_4SelfEPN21hkpConstraintInstance4SelfEc");
 int32_t g4_kfn_17faac0(void) __asm__("_ZN17hkpToiResourceMgr11cannotSolveEv");
 int32_t g4_kfn_17faad0(void) __asm__("_ZN17hkpToiResourceMgr17resourcesDepletedEv");
-int32_t g4_kfn_17faae0(void) __asm__("_ZN24hkpDefaultToiResourceMgr12getClassTypeEv");
+const void * g4_kfn_17faae0(void) __asm__("_ZN24hkpDefaultToiResourceMgr12getClassTypeEv");
 int32_t g4_kfn_17fab00(const void *) __asm__("_ZN24hkpDefaultToiResourceMgr21getScratchpadCapacityEPNS_4SelfE");
 int32_t g4_kfn_17fab30(void) __asm__("_ZN24hkpDefaultToiResourceMgr17resourcesDepletedEv");
 int32_t g4_kfn_17fab40(void) __asm__("_ZN24hkpDefaultToiResourceMgr11cannotSolveEv");
 int32_t g4_kfn_1823d50(void) __asm__("_ZN16hkpTriggerVolume20triggerEventCallbackEv");
-int32_t g4_kfn_182ada0(void) __asm__("_ZN15hkpBinaryAction12getClassTypeEv");
+const void * g4_kfn_182ada0(void) __asm__("_ZN15hkpBinaryAction12getClassTypeEv");
 int32_t g4_kfn_182c870(void) __asm__("_ZN17hkpActionListener19actionAddedCallbackEv");
 int32_t g4_kfn_182c880(void) __asm__("_ZN17hkpActionListener21actionRemovedCallbackEv");
 int32_t g4_kfn_182c920(void) __asm__("_ZN17hkpPhysicsContext7getTypeEv");
@@ -295,7 +295,7 @@ int32_t g4_kfn_185d2e0(const void *, const void *) __asm__("_ZN18hkpVehicleInsta
 double g4_kfn_185d3f0(const void *) __asm__("_ZN18hkpVehicleInstance7calcRPMEPNS_4SelfE");
 int32_t g4_kfn_18689c0(const void *, const void *) __asm__("_ZN24hkpRejectChassisListener23collidableAddedCallbackEii");
 int32_t g4_kfn_18689f0(void) __asm__("_ZN24hkpRejectChassisListener25collidableRemovedCallbackEv");
-int32_t g4_kfn_6b0dc0(void) __asm__("_Z10sub_6B0DC0v");
+const void * g4_kfn_6b0dc0(void) __asm__("_Z10sub_6B0DC0v");
 int32_t g4_kfn_6b1920(void) __asm__("_Z10sub_6B1920v");
 }
 
@@ -435,7 +435,7 @@ hkpBinaryAction::~hkpBinaryAction() { // MUST_SPLIT derived-only cleanup
     hkRefPtrRelease(&m_entityA);
     hkRefPtrRelease(&m_entityB);
 }
-int32_t hkpBinaryAction::vslot_03_getClassType() const { return g4_kfn_182ada0(); } // [3] 0x182ada0
+const void *hkpBinaryAction::vslot_03_getClassType() const { return g4_kfn_182ada0(); } // [3] 0x182ada0
 int32_t hkpBinaryAction::vslot_06_getEntities(void *a0) { return g4_rec_1b02fa0(this, a0); } // [6] 0x1b02fa0
 int32_t hkpBinaryAction::vslot_08_entityRemovedCallback(void *) { return g4_rec_1b02f70(this); } // [8] 0x1b02f70
 
@@ -541,7 +541,7 @@ int32_t hkpDashpotAction::vslot_09_clone(const void *a0, const void *a1) const {
 
 // --- hkpDefaultToiResourceMgr (_ZTV24hkpDefaultToiResourceMgr @ 0x20a0fe0) ---
 hkpDefaultToiResourceMgr::~hkpDefaultToiResourceMgr() = default;
-int32_t hkpDefaultToiResourceMgr::vslot_03_getClassType() const { return g4_kfn_17faae0(); } // [3] 0x17faae0
+const void *hkpDefaultToiResourceMgr::vslot_03_getClassType() const { return g4_kfn_17faae0(); } // [3] 0x17faae0
 G4HkResultSret hkpDefaultToiResourceMgr::vslot_05_beginToiAndSetupResources(const void *a0, const void *a1, void *a2) { G4HkResultSret ret; g4_rec_17faca0(&ret, this, a0, a1, a2); return ret; } // [5] 0x17faca0
 int32_t hkpDefaultToiResourceMgr::vslot_06_cannotSolve(void *) { return g4_kfn_17fab40(); } // [6] 0x17fab40
 int32_t hkpDefaultToiResourceMgr::vslot_07_resourcesDepleted() { return g4_kfn_17fab30(); } // [7] 0x17fab30
@@ -776,7 +776,7 @@ int32_t hkpRigidBody::vslot_09_clone() const { return g4_rec_175caf0(this); } //
 
 // --- hkpSimpleBreakableMaterial (_ZTV26hkpSimpleBreakableMaterial @ 0x209f200) ---
 hkpSimpleBreakableMaterial::~hkpSimpleBreakableMaterial() = default; // inlined/chained base -> zero double-free
-int32_t hkpSimpleBreakableMaterial::vslot_03_getClassType() const { return g4_kfn_173fa10(); } // [3] 0x173fa10
+const void *hkpSimpleBreakableMaterial::vslot_03_getClassType() const { return g4_kfn_173fa10(); } // [3] 0x173fa10
 int32_t hkpSimpleBreakableMaterial::vslot_06_duplicate() { return g4_rec_173fbb0(this); } // [6] 0x173fbb0
 int32_t hkpSimpleBreakableMaterial::vslot_07_setDefaultMapping() { return g4_kfn_173fa30(this); } // [7] 0x173fa30
 int32_t hkpSimpleBreakableMaterial::vslot_09_getShapeKeyMaterial(const void *, uint32_t) const { return g4_kfn_173fa40(this); } // [9] 0x173fa40
@@ -802,7 +802,7 @@ int32_t hkpSimulation::vslot_20_warpTime(float) { return g4_kfn_176c570(); } // 
 
 // --- hkpSimulationIsland (_ZTV19hkpSimulationIsland @ 0x20a0aa0) ---
 hkpSimulationIsland::~hkpSimulationIsland() { g4_rec_17837d0(this); }
-int32_t hkpSimulationIsland::vslot_03_getClassType() const { return g4_kfn_1783740(); } // [3] 0x1783740
+const void *hkpSimulationIsland::vslot_03_getClassType() const { return g4_kfn_1783740(); } // [3] 0x1783740
 int32_t hkpSimulationIsland::vslot_05_addConstraintToCriticalLockedIsland(void *a0) { return g4_rec_1783770(this, a0); } // [5] 0x1783770
 int32_t hkpSimulationIsland::vslot_06_removeConstraintFromCriticalLockedIsland(void *a0) { return g4_rec_17837a0(this, a0); } // [6] 0x17837a0
 int32_t hkpSimulationIsland::vslot_07_addCallbackRequest(void *a0, int32_t a1) { return g4_kfn_1783760(this, a0, static_cast<uint32_t>(a1)); } // [7] 0x1783760
@@ -861,7 +861,7 @@ hkpTyremarksWheel::~hkpTyremarksWheel() { g4_rec_1869320(this); }
 hkpUnaryAction::~hkpUnaryAction() { // MUST_SPLIT derived-only cleanup
     hkRefPtrRelease(&m_entity);
 }
-int32_t hkpUnaryAction::vslot_03_getClassType() const { return g4_kfn_6b0dc0(); } // [3] 0x6b0dc0
+const void *hkpUnaryAction::vslot_03_getClassType() const { return g4_kfn_6b0dc0(); } // [3] 0x6b0dc0
 int32_t hkpUnaryAction::vslot_06_getEntities(void *a0) { return g4_rec_1747cf0(this, a0); } // [6] 0x1747cf0
 int32_t hkpUnaryAction::vslot_08_entityRemovedCallback(void *) { return g4_rec_1747cc0(this); } // [8] 0x1747cc0
 

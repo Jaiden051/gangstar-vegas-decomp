@@ -3613,7 +3613,7 @@ int sub_71B100(uint32_t *a1)
     v8 = nullptr;
     if ( byte_20D2B9C == 0 )
       v8 = &unk_20D2B98;
-    result = sub_793820(v8, a1 + 115);
+    result = (int)(uintptr_t)sub_793820(v8, a1 + 115);
     v9 = v21;
     v10 = v20;
     if ( v21 != v20 )
@@ -5173,7 +5173,7 @@ int sub_720BF0(int a1)
   if ( v1 != 0 )
   {
     v3 = 0;
-    v4 = dword_20D9A10;
+    uint8_t *tabA10 = dword_20D9A10;
     v5 = 0;
     do
     {
@@ -5181,7 +5181,7 @@ int sub_720BF0(int a1)
       {
         if ( v3 != 22 )
         {
-          v6 = v20 + 8 * *(uint32_t *)(v4 + 32 * v5 + 20);
+          v6 = v20 + 8 * *(uint32_t *)(tabA10 + 32 * v5 + 20);
           if ( *(uint32_t *)(v6 + 4) == -1 )
             break;
         }

@@ -215,7 +215,7 @@ void g4_kfn_1776100(const void *) __asm__("_ZN21hkpDynamicsContactMgr27fireCallb
 int32_t g4_kfn_1776110(void) __asm__("_ZN21hkpDynamicsContactMgr10confirmToiEv");
 int32_t g4_kfn_1776140(const void *) __asm__("_ZN29hkpSimpleConstraintContactMgr7cleanupEPNS_4SelfE");
 int32_t g4_kfn_1776160(void) __asm__("_ZN29hkpSimpleConstraintContactMgr7getTypeEv");
-int32_t g4_kfn_1776170(void) __asm__("_ZN29hkpSimpleConstraintContactMgr12getClassTypeEv");
+const void * g4_kfn_1776170(void) __asm__("_ZN29hkpSimpleConstraintContactMgr12getClassTypeEv");
 int32_t g4_kfn_1776190(const void *) __asm__("_ZN29hkpSimpleConstraintContactMgr21getConstraintInstanceEPNS_4SelfE");
 int32_t g4_kfn_17761a0(const void *) __asm__("_ZN29hkpSimpleConstraintContactMgr31getConstraintInstance_ea17761a0EPNS_4SelfE");
 int32_t g4_kfn_1776200(const void *, uint32_t) __asm__("_ZN29hkpSimpleConstraintContactMgr15getContactPointEPNS_4SelfEi");
@@ -240,7 +240,7 @@ int32_t g4_kfn_182c8b0(void) __asm__("_ZN18hkpPhantomListener20phantomAddedCallb
 int32_t g4_kfn_182c8c0(void) __asm__("_ZN18hkpPhantomListener22phantomRemovedCallbackEv");
 int32_t g4_kfn_182c910(void) __asm__("_ZN18hkpPhantomListener22phantomDeletedCallbackEv");
 void g4_kfn_18306e0(const void *, const void *, const void *, const void *, const void *, const void *, const void *, uint32_t, uint32_t) __asm__("_ZN23hkpGroupCollisionFilter18isCollisionEnabledEPNS_4SelfEjiiiiiii");
-int32_t g4_kfn_1833f60(void) __asm__("_ZN26hkpConstrainedSystemFilter12getClassTypeEv");
+const void * g4_kfn_1833f60(void) __asm__("_ZN26hkpConstrainedSystemFilter12getClassTypeEv");
 int32_t g4_kfn_1834170(void) __asm__("_ZN26hkpConstrainedSystemFilter25constraintRemovedCallbackEv");
 int32_t g4_kfn_1aed1e0(void) __asm__("_ZN25hkpNullBroadPhaseListener16addCollisionPairEv");
 int32_t g4_kfn_1aed200(void) __asm__("_ZN25hkpNullBroadPhaseListener19removeCollisionPairEv");
@@ -402,7 +402,7 @@ G4HkBoolSret hkpCollisionFilterList::vslot_rcf_isCollisionEnabled(const void *a0
 
 // --- hkpConstrainedSystemFilter (_ZTV26hkpConstrainedSystemFilter @ 0x20a22e0) ---
 hkpConstrainedSystemFilter::~hkpConstrainedSystemFilter() { g4_rec_1834340(this); }
-int32_t hkpConstrainedSystemFilter::vslot_03_getClassType() const { return g4_kfn_1833f60(); } // [3] 0x1833f60
+const void *hkpConstrainedSystemFilter::vslot_03_getClassType() const { return g4_kfn_1833f60(); } // [3] 0x1833f60
 G4HkBoolSret hkpConstrainedSystemFilter::vslot_ccf_isCollisionEnabled(const void *a0, const void *a1) const { G4HkBoolSret ret; g4_rec_1834190(&ret, this, a0, a1); return ret; } // [6] 0x1834190
 G4HkBoolSret hkpConstrainedSystemFilter::vslot_scf_isCollisionEnabled1(const void *a0, const void *a1, const void *a2, const void *a3, uint32_t a4) const { G4HkBoolSret ret; g4_rec_1833f80(&ret, this, a0, a1, a2, a3, static_cast<uint32_t>(a4)); return ret; } // [7] 0x1833f80
 G4HkBoolSret hkpConstrainedSystemFilter::vslot_scf_isCollisionEnabled2(const void *a0, const void *a1, const void *a2, const void *a3, const void *a4, uint32_t a5, uint32_t a6) const { G4HkBoolSret ret; g4_rec_1834000(&ret, this, a0, a1, a2, a3, a4, static_cast<uint32_t>(a5), static_cast<uint32_t>(a6)); return ret; } // [8] 0x1834000
@@ -562,7 +562,7 @@ int32_t hkpReportContactMgr::Factory::vslot_05_createContactMgr(const void *a0, 
 
 // --- hkpSimpleConstraintContactMgr (_ZTV29hkpSimpleConstraintContactMgr @ 0x20a0820) ---
 hkpSimpleConstraintContactMgr::~hkpSimpleConstraintContactMgr() { g4_rec_1777ac0(this); }
-int32_t hkpSimpleConstraintContactMgr::vslot_03_getClassType() const { return g4_kfn_1776170(); } // [3] 0x1776170
+const void *hkpSimpleConstraintContactMgr::vslot_03_getClassType() const { return g4_kfn_1776170(); } // [3] 0x1776170
 int32_t hkpSimpleConstraintContactMgr::vslot_05_addContactPointImpl(const void *a0, const void *a1, const void *a2, void *a3, const void *a4, void *a5) { return g4_rec_17768d0(this, a0, a1, a2, a3, a4, a5); } // [5] 0x17768d0
 G4HkResultSret hkpSimpleConstraintContactMgr::vslot_06_reserveContactPointsImpl(int32_t a0) { G4HkResultSret ret; g4_rec_17761b0(&ret, this, static_cast<uint32_t>(a0)); return ret; } // [6] 0x17761b0
 int32_t hkpSimpleConstraintContactMgr::vslot_07_removeContactPointImpl(uint32_t a0, void *a1) { return g4_rec_17778e0(this, static_cast<uint32_t>(a0), a1); } // [7] 0x17778e0

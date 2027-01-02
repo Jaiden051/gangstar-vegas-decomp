@@ -100,8 +100,8 @@ GSMain::LoadingMenu::LoadingMenu()
     unk_20D186D[0] = 1; // StateMachine::s_isInLoadingMenu
     sub_82AAB0(getHudManagerSingleton());
     sub_82D060(getHudManagerSingleton(), 0);
-    int mgr = sub_B97E00();
-    dword_20DE7C0 = G4_VCALL<int>(*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(mgr) + 20u), 12); // G4_PTR32
+    uint8_t *mgr = sub_B97E00();
+    dword_20DE7C0 = G4_VCALL<int>(*reinterpret_cast<void **>(mgr + 20u), 12);
 }
 
 // Binary VA: 0xc0f480 (D1) / 0xc0f560 (D0)
@@ -145,8 +145,8 @@ GSMain::MainMenu::MainMenu()
     sub_82AAB0(getHudManagerSingleton());
 
     byte_20D186E = 1; // StateMachine::s_isInMainMenu
-    int mgr = sub_BF6360();
-    *reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(mgr) + 16u) = 1; // G4_PTR32
+    uint8_t *mgr = sub_BF6360();
+    mgr[16] = 1;
 
     uint8_t *audioMgr = getAudioManagerSingleton();
     audioMgr[75] = 0;

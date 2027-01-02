@@ -104,7 +104,7 @@ hkxNode::~hkxNode() {
 
 // --- hkxAnimatedFloat ---
 hkxAnimatedFloat::~hkxAnimatedFloat() { g4r_1877db0(reinterpret_cast<uint32_t *>(this)); } // G4R_ACTIVE D1 0x1877db0
-int32_t hkxAnimatedFloat::vslot_03_getClassType() const { return static_cast<int32_t>(reinterpret_cast<uintptr_t>(hkxAnimatedFloat::getClassType())); }
+const void *hkxAnimatedFloat::vslot_03_getClassType() const { return hkxAnimatedFloat::getClassType(); }
 
 // --- hkxAnimatedMatrix ---
 hkxAnimatedMatrix::~hkxAnimatedMatrix() { g4r_1873730(reinterpret_cast<uint32_t *>(this)); } // G4R_ACTIVE D1 0x1873730
@@ -205,7 +205,7 @@ hkxSpline::~hkxSpline() { g4r_18702e0(reinterpret_cast<uint32_t *>(this)); } // 
 
 // --- hkxTextureFile ---
 hkxTextureFile::~hkxTextureFile() { g4r_1871ef0(reinterpret_cast<uint32_t *>(this)); } // G4R_ACTIVE D1 0x1871ef0
-int32_t hkxTextureFile::vslot_03_getClassType() const { return static_cast<int32_t>(reinterpret_cast<uintptr_t>(hkxTextureFile::getClassType())); }
+const void *hkxTextureFile::vslot_03_getClassType() const { return hkxTextureFile::getClassType(); }
 
 // --- hkxTextureInplace ---
 hkxTextureInplace::~hkxTextureInplace() { g4r_1876b90(reinterpret_cast<uint32_t *>(this)); } // G4R_ACTIVE D1 0x1876b90

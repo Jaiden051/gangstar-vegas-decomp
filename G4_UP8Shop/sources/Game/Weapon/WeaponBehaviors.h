@@ -46,7 +46,7 @@ public:
     virtual int32_t   vslot14_onToggle(int32_t arg) = 0;                    // [14] +0x38 (pure)
     virtual double    vslot15_getChargeRatio() = 0;                         // [15] +0x3c (pure, softfp double)
     virtual int32_t   vslot16_getExtraCount() = 0;                          // [16] +0x40 (pure)
-    virtual int32_t   vslot17_updateExtra(int32_t arg) = 0;                 // [17] +0x44 (pure)
+    virtual int32_t   vslot17_updateExtra(uint32_t *arg) = 0;               // [17] +0x44 (pure)
 
     static void VerifyLayout();
 
@@ -78,7 +78,7 @@ public:
     int32_t   vslot14_onToggle(int32_t arg) override;                       // [14] 0x5e67e0 (nop)
     double    vslot15_getChargeRatio() override;                            // [15] 0x5e67f0 (0.0)
     int32_t   vslot16_getExtraCount() override;                             // [16] 0x5e6800 (0)
-    int32_t   vslot17_updateExtra(int32_t arg) override;                    // [17] 0x5e6810 (nop)
+    int32_t   vslot17_updateExtra(uint32_t *arg) override;                  // [17] 0x5e6810 (nop)
 
     static void VerifyLayout();
 
@@ -168,7 +168,7 @@ public:
     G4Vec3f   vslot7_getMuzzlePos() override;                               // [7]  0x61eea0 (sret)
     int32_t   vslot9_getState() override;                                   // [9]  0x61ee90
     int32_t   vslot16_getExtraCount() override;                             // [16] 0x6533a0
-    int32_t   vslot17_updateExtra(int32_t arg) override;                    // [17] 0x643720
+    int32_t   vslot17_updateExtra(uint32_t *arg) override;                  // [17] 0x643720
 
     static void VerifyLayout();
 
@@ -188,7 +188,7 @@ public:
     G4Vec3f   vslot7_getMuzzlePos() override;                               // [7]  0x61f010 (sret)
     int32_t   vslot9_getState() override;                                   // [9]  0x61efd0
     int32_t   vslot16_getExtraCount() override;                             // [16] 0x6533f0
-    int32_t   vslot17_updateExtra(int32_t arg) override;                    // [17] 0x64c270 [g4r]
+    int32_t   vslot17_updateExtra(uint32_t *arg) override;                  // [17] 0x64c270 [g4r]
     virtual double vslot18_getExtraTime();                                  // [18] 0x6533c0 (19 slots!)
 
     static void VerifyLayout();
@@ -212,7 +212,7 @@ public:
     virtual ~IWeaponAimBehavior();                                          // [0..1] D1: 0x5e67b0, D0: 0x5e75a0
     virtual int32_t  vslot2_init() = 0;                                     // [2]  +0x08 (pure)
     virtual int32_t  vslot3_update(int32_t arg) = 0;                        // [3]  +0x0c (pure)
-    virtual uint32_t vslot4_aim(int32_t arg) = 0;                           // [4]  +0x10 (pure)
+    virtual uint32_t vslot4_aim(int *arg) = 0;                              // [4]  +0x10 (pure)
     virtual int32_t  vslot5_isReady() = 0;                                  // [5]  +0x14 (pure)
 
     static void VerifyLayout();
@@ -232,7 +232,7 @@ public:
     ~WeaponAimBehaviorFlag4() override;                                     // [0..1] D1: 0x5a88e0, D0: 0x5ac060
     int32_t  vslot2_init() override;                                        // [2]  0x5a8bc0
     int32_t  vslot3_update(int32_t arg) override;                           // [3]  0x5c0290 [g4r]
-    uint32_t vslot4_aim(int32_t arg) override;                              // [4]  0x5a8d60
+    uint32_t vslot4_aim(int *arg) override;                                 // [4]  0x5a8d60
     int32_t  vslot5_isReady() override;                                     // [5]  0x5e6830 (1)
 
     static void VerifyLayout();
@@ -249,7 +249,7 @@ public:
     ~WeaponAimBehaviorFlag4000() override;                                  // [0..1] D1: 0x5a7be0, D0: 0x5a8850
     int32_t  vslot2_init() override;                                        // [2]  0x5a7c00
     int32_t  vslot3_update(int32_t arg) override;                           // [3]  0x5d2d90 [g4r]
-    uint32_t vslot4_aim(int32_t arg) override;                              // [4]  0x5c84f0 [g4r]
+    uint32_t vslot4_aim(int *arg) override;                                 // [4]  0x5c84f0 [g4r]
     int32_t  vslot5_isReady() override;                                     // [5]  0x5e6880 (1)
 
     static void VerifyLayout();
@@ -264,7 +264,7 @@ public:
     ~WeaponAimBehaviorFlag8() override;                                     // [0..1] D1: 0x61ef80, D0: 0x61f1c0
     int32_t  vslot2_init() override;                                        // [2]  0x61f530
     int32_t  vslot3_update(int32_t arg) override;                           // [3]  0x61ef10
-    uint32_t vslot4_aim(int32_t arg) override;                              // [4]  0x61ef30
+    uint32_t vslot4_aim(int *arg) override;                                 // [4]  0x61ef30
     int32_t  vslot5_isReady() override;                                     // [5]  0x6533b0 (1)
 
     static void VerifyLayout();
@@ -280,9 +280,9 @@ public:
     ~WeaponAimBehaviorDefault() override;                                   // [0..1] D1: 0x653320, D0: 0x653570
     int32_t  vslot2_init() override;                                        // [2]  0x61ed60
     int32_t  vslot3_update(int32_t arg) override;                           // [3]  0x61fc70
-    uint32_t vslot4_aim(int32_t arg) override;                              // [4]  0x622ab0 [g4r]
+    uint32_t vslot4_aim(int *arg) override;                                 // [4]  0x622ab0 [g4r]
     int32_t  vslot5_isReady() override;                                     // [5]  0x5e6820 (1)
-    virtual int32_t vslot6_applyAim(int32_t a2, void *a3, void *a4, void *a5); // [6] 0x645150 [g4r] (7 slots!)
+    virtual int32_t vslot6_applyAim(int32_t *a2, void *a3, void *a4, void *a5); // [6] 0x645150 [g4r] (7 slots!)
 
     static void VerifyLayout();
 
@@ -299,7 +299,7 @@ class WeaponAimBehaviorPreset36 : public WeaponAimBehaviorDefault {
 public:
     explicit WeaponAimBehaviorPreset36(void *weapon);
     ~WeaponAimBehaviorPreset36() override;                                  // [0..1] D1: 0x5e6e10, D0: 0x5e7990
-    int32_t vslot6_applyAim(int32_t a2, void *a3, void *a4, void *a5) override; // [6] 0x5d10b0 [g4r]
+    int32_t vslot6_applyAim(int32_t *a2, void *a3, void *a4, void *a5) override; // [6] 0x5d10b0 [g4r]
 
     static void VerifyLayout();
 };
@@ -309,7 +309,7 @@ class WeaponAimBehaviorPreset37 : public WeaponAimBehaviorDefault {
 public:
     explicit WeaponAimBehaviorPreset37(void *weapon);
     ~WeaponAimBehaviorPreset37() override;                                  // [0..1] D1: 0x653460, D0: 0x653480
-    int32_t vslot6_applyAim(int32_t a2, void *a3, void *a4, void *a5) override; // [6] 0x61f7c0
+    int32_t vslot6_applyAim(int32_t *a2, void *a3, void *a4, void *a5) override; // [6] 0x61f7c0
 
     static void VerifyLayout();
 };
@@ -321,8 +321,8 @@ public:
     ~WeaponAimBehaviorType5() override;                                     // [0..1] D1: 0x653440, D0: 0x6534b0
     int32_t  vslot2_init() override;                                        // [2]  0x621880
     int32_t  vslot3_update(int32_t arg) override;                           // [3]  0x621f90
-    uint32_t vslot4_aim(int32_t arg) override;                              // [4]  0x6235c0 -> g4r_622ab0
-    int32_t  vslot6_applyAim(int32_t a2, void *a3, void *a4, void *a5) override; // [6] 0x64ab70
+    uint32_t vslot4_aim(int *arg) override;                                 // [4]  0x6235c0 -> g4r_622ab0
+    int32_t  vslot6_applyAim(int32_t *a2, void *a3, void *a4, void *a5) override; // [6] 0x64ab70
 
     static void VerifyLayout();
 
@@ -336,7 +336,7 @@ public:
     ~WeaponAimBehaviorType9() override;                                     // [0..1] D1: 0x653420, D0: 0x6534e0
     int32_t vslot3_update(int32_t arg) override;                            // [3]  0x6425e0 [g4r]
     int32_t vslot5_isReady() override;                                      // [5]  0x61fc50
-    int32_t vslot6_applyAim(int32_t a2, void *a3, void *a4, void *a5) override; // [6] 0x61edf0
+    int32_t vslot6_applyAim(int32_t *a2, void *a3, void *a4, void *a5) override; // [6] 0x61edf0
 
     static void VerifyLayout();
 
@@ -353,7 +353,7 @@ class WeaponAimBehaviorVariant : public WeaponAimBehaviorDefault {
 public:
     explicit WeaponAimBehaviorVariant(void *weapon);                        // C1: 0x6375b0
     ~WeaponAimBehaviorVariant() override;                                   // [0..1] D1: 0x653400, D0: 0x653510
-    uint32_t vslot4_aim(int32_t arg) override;                              // [4]  0x623540
+    uint32_t vslot4_aim(int *arg) override;                                 // [4]  0x623540
 
     static void VerifyLayout();
 };

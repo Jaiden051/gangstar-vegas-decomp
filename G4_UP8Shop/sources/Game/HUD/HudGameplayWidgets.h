@@ -101,7 +101,7 @@ public:
         virtual ~TargetInfo();                   // +0x00 D1 (0x82d5f0), +0x04 D0 (0x82f020)
 
         G4CowStringRaw m_mcName;       // +0x04
-        uint32_t       m_targetHandle; // +0x08 (Gangstar::Handle<LevelObject>)
+        LevelObject   *m_targetHandle; // +0x08 (Gangstar::Handle<LevelObject>)
         float          m_maxHealth;    // +0x0c
         float          m_field10;      // +0x10
         bool           m_inRange;      // +0x14
