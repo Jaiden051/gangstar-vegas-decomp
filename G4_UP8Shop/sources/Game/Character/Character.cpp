@@ -1,6 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
 #include "GlitchCoreLegacyDecls.h"
 #include "Game/Character/Character.h"
+#include "GlitchColladaLegacyDecls.h"
+#include "Game/Character/TU17_CharacterAndAnimation.h"
 
 #include <cstring>
 
@@ -1208,3 +1210,209 @@ void CharacterAnimEventUserData::drop()
 #include "Core/Utils/G4VtableBind.h"
 G4_BIND_VTABLE(off_2067AB0, _ZTV26CharacterAnimEventUserData, 8); // [ZTV_PRIMARY] 0x2067ab0
 // === P3A14_TAIL_END ===
+
+// ============================================================================
+// Extracted TU17 Character P2 Wrappers (22 functions)
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Function: sub_9652B0  (binary VA: 0x9652b0)
+// Original: sub_9652B0
+// ----------------------------------------------------------------------------
+void sub_9652B0(uint32_t *a1)
+{
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_9652b0)((uint32_t)(uintptr_t)a1);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_9659F0  (binary VA: 0x9659f0)
+// Original: sub_9659F0
+// ----------------------------------------------------------------------------
+long double sub_9659F0(int a1, int a2, int a3, float a4)
+{
+  return reinterpret_cast<double (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_9659f0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, COERCE_UNSIGNED_INT(a4));
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_98D1D0  (binary VA: 0x98d1d0)
+// Original: sub_98D1D0
+// ----------------------------------------------------------------------------
+uint16_t * sub_98D1D0(int a1)
+{
+  return (uint16_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_98d1d0)((uint32_t)a1);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_997090  (binary VA: 0x997090)
+// Original: sub_997090
+// ----------------------------------------------------------------------------
+int sub_997090(uint32_t *a1, uint32_t *a2)
+{
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_997090)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_997260  (binary VA: 0x997260)
+// Original: sub_997260
+// ----------------------------------------------------------------------------
+int sub_997260(int a1, int a2, float *a3, int a4, float a5)
+{
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_997260)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, COERCE_UNSIGNED_INT(a5));
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_997F30  (binary VA: 0x997f30)
+// Original: sub_997F30
+// ----------------------------------------------------------------------------
+int sub_997F30(int a1, char *a2, int a3, int a4, int a5, int a6, uint32_t *a7, glitch::collada::CModularSkinnedMeshSceneNode::Self **a8, glitch::collada::CModularSkinnedMeshSceneNode::Self **a9, int a10)
+{
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_997f30)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_998030  (binary VA: 0x998030)
+// Original: sub_998030
+// ----------------------------------------------------------------------------
+int sub_998030(char *a1, char *a2, char *a3, int a4, int a5, int a6, uint32_t *a7, int a8, int a9, int a10)
+{
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_998030)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_99E870  (binary VA: 0x99e870)
+// Original: sub_99E870
+// ----------------------------------------------------------------------------
+int sub_99E870(int a1, int a2)
+{
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_99e870)((uint32_t)a1, (uint32_t)a2);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_9A8B80  (binary VA: 0x9a8b80)
+// Original: sub_9A8B80
+// ----------------------------------------------------------------------------
+void sub_9A8B80(int a1, int a2)
+{
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_9a8b80)((uint32_t)a1, (uint32_t)a2);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_9ACE60  (binary VA: 0x9ace60)
+// Original: sub_9ACE60
+// ----------------------------------------------------------------------------
+int sub_9ACE60(int a1, char a2, char a3)
+{
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_9ace60)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_9AFFD0  (binary VA: 0x9affd0)
+// Original: sub_9AFFD0
+// ----------------------------------------------------------------------------
+void sub_9AFFD0(uint32_t *a1, int a2, int a3, uint32_t *a4)
+{
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_9affd0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_9B1BB0  (binary VA: 0x9b1bb0)
+// Original: sub_9B1BB0
+// ----------------------------------------------------------------------------
+void sub_9B1BB0(int *a1)
+{
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_9b1bb0)((uint32_t)(uintptr_t)a1);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_9B7D50  (binary VA: 0x9b7d50)
+// Original: sub_9B7D50
+// ----------------------------------------------------------------------------
+void sub_9B7D50(int a1, int a2, int a3)
+{
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_9b7d50)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_9D5700  (binary VA: 0x9d5700)
+// Original: sub_9D5700
+// ----------------------------------------------------------------------------
+void sub_9D5700(uint8_t *a1, uint32_t *a2, uint8_t a3)
+{
+  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_9d5700)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_9DCD00  (binary VA: 0x9dcd00)
+// Original: sub_9DCD00
+// ----------------------------------------------------------------------------
+void sub_9DCD00(int a1, int a2_lo, uint32_t a2_hi)
+{
+  reinterpret_cast<void (*)(int32_t, int32_t, uint32_t)>(&g4r_9dcd00)(a1, a2_lo, a2_hi);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_9E28D0  (binary VA: 0x9e28d0)
+// Original: sub_9E28D0
+// ----------------------------------------------------------------------------
+int sub_9E28D0(g4_cxa_guard_t *a1, int a2, int a3, g4_cxa_guard_t a4, g4_cxa_guard_t *a5)
+{
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_9e28d0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_9E7C40  (binary VA: 0x9e7c40)
+// Original: sub_9E7C40
+// ----------------------------------------------------------------------------
+int sub_9E7C40(int a1, int a2)
+{
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_9e7c40)((uint32_t)a1, (uint32_t)a2);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_9E99D0  (binary VA: 0x9e99d0)
+// Original: sub_9E99D0
+// ----------------------------------------------------------------------------
+void sub_9E99D0(int a1)
+{
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_9e99d0)((uint32_t)a1);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_9EA830  (binary VA: 0x9ea830)
+// Original: sub_9EA830
+// ----------------------------------------------------------------------------
+int sub_9EA830(int a1)
+{
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_9ea830)((uint32_t)a1);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_9FC930  (binary VA: 0x9fc930)
+// Original: sub_9FC930
+// ----------------------------------------------------------------------------
+void sub_9FC930(int a1, int a2, int a3, int a4)
+{
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_9fc930)((uint32_t)a1, (uint32_t)a2);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_A01190  (binary VA: 0xa01190)
+// Original: sub_A01190
+// ----------------------------------------------------------------------------
+int sub_A01190(int *a1)
+{
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_a01190)((uint32_t)(uintptr_t)a1);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_A02540  (binary VA: 0xa02540)
+// Original: sub_A02540
+// ----------------------------------------------------------------------------
+uint32_t * sub_A02540(glitch::os::Timer::Self *a1)
+{
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_a02540)((uint32_t)(uintptr_t)a1);
+}
+
