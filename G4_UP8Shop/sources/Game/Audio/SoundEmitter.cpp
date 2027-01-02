@@ -5,8 +5,47 @@
 
 #include <cfloat>
 #include <cmath>
+#include <cstddef>
 
-extern "C" int32_t g4r_5d7060(void *);
+namespace {
+
+struct IntVec3 {
+    int32_t x;
+    int32_t y;
+    int32_t z;
+};
+static_assert(sizeof(IntVec3) == 12, "IntVec3 size mismatch");
+
+void DestroyEmitterHandle(G4VoxEmitterHandleFull &handle)
+{
+    vox::EmitterHandle::Destroy(reinterpret_cast<vox::EmitterHandle::Self *>(&handle));
+}
+
+void CopyEmitterHandle(G4VoxEmitterHandleFull &dst, const G4VoxEmitterHandleFull &src)
+{
+    vox::EmitterHandle::Construct(
+        reinterpret_cast<vox::EmitterHandle::Self *>(&dst),
+        reinterpret_cast<const vox::EmitterHandle::Self *>(&src));
+}
+
+void AppendSegmentPoint(SplineSoundEmitter::RawVector &vec, const G4Vec3f &pt)
+{
+    if (vec.m_finish == vec.m_endOfStorage)
+    {
+        g4_std::vector_vector3d_float_GameAlloc_035aac::M_insert_aux(
+            reinterpret_cast<int *>(&vec),
+            static_cast<char *>(vec.m_finish),
+            reinterpret_cast<int *>(const_cast<G4Vec3f *>(&pt)));
+        return;
+    }
+
+    auto *slot = static_cast<G4Vec3f *>(vec.m_finish);
+    if (slot != nullptr)
+        *slot = pt;
+    vec.m_finish = slot + 1;
+}
+
+} // namespace
 
 // ============================================================================
 // SoundEmitter
@@ -89,7 +128,7 @@ void SoundEmitter::PostLoadProperties()
 // Binary VA: 0x5a8a30 (D1) / 0x5acfc0 (D0), -12: 0x5a8a20 / 0x5acfb0
 SoundEmitter::~SoundEmitter()
 {
-    vox::EmitterHandle::Destroy(reinterpret_cast<vox::EmitterHandle::Self *>(&m_emitter));
+    DestroyEmitterHandle(m_emitter);
     g4_std::string::Destroy(&m_ambienceSwitchSuffix);
     g4_std::string::Destroy(&m_cubemapVFX);
     g4_std::string::Destroy(&m_label);
@@ -187,9 +226,7 @@ void SoundEmitter::Reset()
 G4VoxEmitterHandleFull SoundEmitter::GetEmitter() const
 {
     G4VoxEmitterHandleFull out;
-    vox::EmitterHandle::Construct(
-        reinterpret_cast<vox::EmitterHandle::Self *>(&out),
-        reinterpret_cast<const vox::EmitterHandle::Self *>(&m_emitter));
+    CopyEmitterHandle(out, m_emitter);
     return out;
 }
 
@@ -291,10 +328,40 @@ void SplineSoundEmitter::DeclareProperties()
     sub_5C21B0(reinterpret_cast<uint32_t *>(this));
 }
 
-// Binary VA: 0x5d7060 (non-circular forwarder to Recovered g4r_5d7060)
+// Binary VA: 0x5d7060
 void SplineSoundEmitter::PostLoadProperties()
 {
-    g4r_5d7060(this);
+    const auto startAddr = reinterpret_cast<uintptr_t>(m_waypoints.m_start);
+    const auto endAddr = reinterpret_cast<uintptr_t>(m_waypoints.m_finish);
+    if (static_cast<uint32_t>(endAddr - startAddr) >= sizeof(IntVec3))
+    {
+        for (size_t i = 0; ; ++i)
+        {
+            const auto *waypoints = static_cast<const IntVec3 *>(m_waypoints.m_start);
+            const IntVec3 &wp = waypoints[i];
+            const G4Vec3f segmentPoint{
+                static_cast<float>(wp.x),
+                static_cast<float>(wp.y),
+                static_cast<float>(wp.z)};
+            AppendSegmentPoint(m_segmentPoints, segmentPoint);
+
+            const auto curStart = reinterpret_cast<uintptr_t>(m_waypoints.m_start);
+            const auto curEnd = reinterpret_cast<uintptr_t>(m_waypoints.m_finish);
+            const size_t waypointCount = static_cast<size_t>(
+                (static_cast<int32_t>(curEnd - curStart) >> 2) / 3u);
+            if (i + 1 >= waypointCount)
+                break;
+        }
+    }
+
+    G4CowStringSlot nightLabel{};
+    g4_std::string::construct_copy(&nightLabel, &m_vxaLabel);
+    g4_std::string::append_str(&nightLabel, &m_ambienceSwitchSuffix);
+    g4_std::string::assign_str(&m_vxaNightLabel, &nightLabel);
+    g4_std::string::Destroy(&nightLabel);
+
+    SetMinMaxDistance();
+    RegisterEmitter();
 }
 
 // Binary VA: 0x5c4d10 (non-circular forwarder to TU03)

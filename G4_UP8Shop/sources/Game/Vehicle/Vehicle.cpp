@@ -2,6 +2,7 @@
 #include "GlitchCoreLegacyDecls.h"
 #include "GlitchVideoLegacyDecls.h"
 #include "VoxLegacyDecls.h"
+#include "Game/Audio/VehicleAudio.h"
 #include "Game/Vehicle/Vehicle.h"
 
 #include <cstring>
@@ -15,7 +16,6 @@ void g4_Moto_DestroyOwnFields(uint32_t *self);
 extern "C" {
 void      *sub_8A6700(char *a1, uint8_t a2);
 uint32_t  *g4r_8a0290(void *g4p_a1);
-void       g4r_885670(void *g4p_a1);
 uint32_t  *g4r_8a4a80(uint32_t **g4p_arg0, int32_t g4p_arg4);
 uint32_t  *g4r_893580(uint32_t *g4p_a1);
 void       g4r_89d5b0(uint32_t *g4p_a1);
@@ -23,20 +23,14 @@ int32_t    g4r_85da70(const void *g4p_a1, int32_t g4p_a2);
 uint8_t    g4r_8af200(const void *g4p_a1);
 int32_t    g4r_8af910(void *g4p_a1);
 int32_t    g4r_888f90(void *g4p_a1);
-void       g4r_886200(void *g4p_arg0);
 int32_t    g4r_85b740(float *g4p_a1, float *g4p_a2, int32_t g4p_a3);
-char       g4r_886fe0(void *g4p_a1, char *g4p_a2);
-int32_t    g4r_8858f0(void *g4p_a1);
-void       g4r_885c50(void *g4p_a1);
 int32_t    g4r_86dd40(void *g4p_arg0);
 int32_t    g4r_863b50(int32_t *g4p_a1);
 int32_t    g4r_862670(void *g4p_a1, int32_t g4p_a2);
 int32_t   *g4r_89dad0(void *g4p_a1);
-int32_t    g4r_887e80(uint32_t *g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
 int32_t    g4r_892c80(void *g4p_a1, int32_t g4p_a2);
 void       g4r_85b400(void *g4p_a1, int32_t g4p_a2);
 void      *g4r_85cfd0(float *g4p_a1, int32_t g4p_a2);
-void       g4r_8884e0(void *g4p_a1);
 double     g4r_861e00(void *g4p_a1, float *g4p_a2);
 double     g4r_889b10(float *g4p_a1, uint32_t *g4p_a2, int32_t g4p_a3);
 double     g4r_8610e0(const void *g4p_a1);
@@ -471,7 +465,7 @@ void Vehicle::init() { g4r_8a0290(this); }
 // [17] Binary VA: 0x8a06b0
 void Vehicle::clean() { sub_8A06B0(this); }
 // [18] Binary VA: 0x885670 [g4r]
-void Vehicle::UpdateAmbient3dSound() { g4r_885670(this); }
+void Vehicle::UpdateAmbient3dSound() { VehicleAudio::UpdateAmbient3dSound(this); }
 // [19] Binary VA: 0x862fc0
 void Vehicle::Stop() { sub_862FC0(reinterpret_cast<uint32_t *>(this)); }
 // [20] Binary VA: 0x8a4a80 [g4r]
@@ -568,13 +562,13 @@ void Vehicle::removeFromDebugger() {}
 // [91] Binary VA: 0x8852d0
 void Vehicle::_cleanupSounds(bool /*flag*/) { sub_8852D0(this); }
 // [92] Binary VA: 0x886650 -> jmp 0x886200 [g4r]
-void Vehicle::InitSounds() { g4r_886200(this); }
+void Vehicle::InitSounds() { VehicleAudio::InitSounds(this); }
 // [93] Binary VA: 0x8acea0 (nop)
 void Vehicle::SmoothRPMCurveForSound(PhysicsVehicleStatus &/*st*/, int32_t /*dt*/) {}
 // [94] Binary VA: 0x85b740 [g4r]
 int32_t Vehicle::vslot94_v182_added(float *a2, int32_t a3) { return g4r_85b740(reinterpret_cast<float *>(this), a2, a3); }
 // [95] Binary VA: 0x886fe0 [g4r]
-void Vehicle::UpdateCarSounds(int32_t dt) { g4r_886fe0(this, reinterpret_cast<char *>(static_cast<uintptr_t>(dt))); }
+void Vehicle::UpdateCarSounds(int32_t dt) { VehicleAudio::UpdateCarSounds(this, dt); }
 // [96] Binary VA: 0x8aceb0 (nop)
 void Vehicle::SpecialUpdateStatus(PhysicsVehicleStatus &/*st*/) {}
 // [97] Binary VA: 0x8acec0 (nop)
@@ -592,9 +586,9 @@ void Vehicle::SetWasAttackedThisFrame(bool value) { sub_8ACF80(this, value ? 1 :
 // [103] Binary VA: 0x85d220, -460 thunk 0x85d210 (softfp double)
 double Vehicle::WheelFrictionCallback(int32_t wheelIndex, int32_t materialType, float friction) { return static_cast<double>(sub_85D220(this, wheelIndex, materialType, friction)); }
 // [104] Binary VA: 0x8858f0 [g4r]
-void Vehicle::startDriving() { g4r_8858f0(this); }
+void Vehicle::startDriving() { VehicleAudio::StartDriving(this); }
 // [105] Binary VA: 0x885c50 [g4r]
-void Vehicle::stopDriving() { g4r_885c50(this); }
+void Vehicle::stopDriving() { VehicleAudio::StopDriving(this); }
 // [106] Binary VA: 0x8acfd0
 bool Vehicle::isOnGround() const { return (static_cast<uint32_t>(sub_8ACFD0(this)) & 0xFFu) != 0; }
 // [107] Binary VA: 0x85b9b0
@@ -638,7 +632,7 @@ void Vehicle::UpdateMesh(int32_t /*dt*/) { g4r_89dad0(this); }
 // [126] Binary VA: 0x85b610 (nop)
 void Vehicle::UpdateDebugInfo(int32_t /*dt*/) const {}
 // [127] Binary VA: 0x887e80 [g4r]
-void Vehicle::UpdateSounds(int32_t dt, bool flag) { g4r_887e80(reinterpret_cast<uint32_t *>(this), dt, flag ? 1 : 0); }
+void Vehicle::UpdateSounds(int32_t dt, bool flag) { VehicleAudio::UpdateSounds(this, dt, flag); }
 // [128] Binary VA: 0x892c80 [g4r]
 void Vehicle::UpdatePassengers(int32_t dt) { g4r_892c80(this, dt); }
 // [129] Binary VA: 0x85b400 [g4r]
@@ -648,7 +642,7 @@ void Vehicle::UpdateMountedWeapons(int32_t dt) { sub_8603A0(this, dt); }
 // [131] Binary VA: 0x85cfd0 [g4r]
 void Vehicle::UpdateAccelerationApproxSmoothed(int32_t dt) { g4r_85cfd0(reinterpret_cast<float *>(this), dt); }
 // [132] Binary VA: 0x8884e0 [g4r]
-void Vehicle::PostUpdate(int32_t /*dt*/) { g4r_8884e0(this); }
+void Vehicle::PostUpdate(int32_t /*dt*/) { VehicleAudio::PostUpdate(this); }
 // [133] Binary VA: 0x8ad060 (nop)
 void Vehicle::ChangeHandling(int32_t /*handling*/) {}
 // [134] Binary VA: 0x860970
@@ -909,7 +903,7 @@ void Moto::SmoothRPMCurveForSound(PhysicsVehicleStatus &st, int32_t dt) { sub_85
 // [97] Binary VA: 0x85b270 (nop)
 void Moto::playDriveSfx(uint32_t /*dt*/) {}
 // [104] Binary VA: 0x885c40 -> jmp 0x8858f0 [g4r]
-void Moto::startDriving() { g4r_8858f0(this); }
+void Moto::startDriving() { VehicleAudio::StartDriving(this); }
 // [109] Binary VA: 0x85b230 (softfp double)
 double Moto::GetWheelWidth() const { return static_cast<double>(sub_85B230(this)); }
 // [115] Binary VA: 0x894dc0 [g4r]

@@ -207,7 +207,6 @@ extern "C" void g4r_5c8a20(void);
 extern "C" void g4r_5c9aa0(void);
 extern "C" void g4r_5cc960(void);
 extern "C" void g4r_5d2930(void);
-extern "C" void g4r_5d7060(void);
 extern "C" void g4r_5dae10(void);
 extern "C" void g4r_5e2470(void);
 extern "C" void g4r_5e3bb0(void);
@@ -19823,7 +19822,8 @@ int sub_5D7050(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_5D7060(uint32_t *a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_5d7060)((uint32_t)(uintptr_t)a1);
+  reinterpret_cast<SplineSoundEmitter *>(a1)->PostLoadProperties();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------

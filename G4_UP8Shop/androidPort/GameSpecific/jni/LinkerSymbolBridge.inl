@@ -2061,7 +2061,7 @@ __asm__(
   "  b _Z10sub_7AE4A0i\n"
   ".thumb\n"
 );
-// sub_B84B70(...) -> sub_B84B70(int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, 
+// sub_B84B70(...) -> VSSound_Init(int, int)
 __asm__(
   ".section .text.g4_bridge_162,\"ax\",%progbits\n"
   ".syntax unified\n"
@@ -2070,7 +2070,7 @@ __asm__(
   ".globl _Z10sub_B84B70z\n"
   ".type _Z10sub_B84B70z, %function\n"
   "_Z10sub_B84B70z:\n"
-  "  b g4r_b84b70\n"
+  "  b _Z12VSSound_Initii\n"
   ".thumb\n"
 );
 // sub_1955580(...) -> sub_1955580(int, unsigned int*)

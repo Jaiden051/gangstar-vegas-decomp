@@ -34,6 +34,7 @@ x86_va,old_name,new_name,evidence,confidence
 0x525aa0,sub_525AA0,online::socialNetwork::SocialNetworkManager::OnSnsLoggedIn,"Marks SNLink active/primary/secondary, calls RequestUid, queries Facebook permissions 1 and 2",high
 0x525d70,sub_525D70,online::socialNetwork::SocialNetworkManager::LoginGaiaWithPrimarySns,"Copies primary SNLink credentials, sets state 5, calls Gaia Login wrapper sub_581F20",high
 0x525fd0,sub_525FD0,online::socialNetwork::SocialNetworkManager::OnUidRetrievedForPrimaryLogin,Sets state 3/4 via Gaia::IsInitialized() and dispatches off_20BB820[0] event; unused 2nd param from 0x539d8e,medium
+0x5d7060,g4r_5d7060,SplineSoundEmitter::PostLoadProperties,Migrated from g4r_5d7060 into SoundEmitter.cpp; vtable slot +0x10 (off_2049C4C); converts m_waypoints to m_segmentPoints and appends m_ambienceSwitchSuffix to m_vxaNightLabel,high
 0x71ba70,sub_71BA70,SwfManager::UnloadPendingMenus,GCC regparm(1) helper iterating m_menuStack (+0x28..+0x2c) to unload MenuInfo entries with m_pendingUnload (+0x08); called by 0x733680 and 0x733660,high
 0x732ce0,sub_732CE0,SwfManager::GetInstance,Reads SwfManager* at *(CApp + 0x390); bridged to CoreSubManagers.cpp:42,high
 0x732d00,sub_732D00,SwfManager::SwfManager,"C1 constructor zeroing m_menus[5], m_menuStack, m_needUnload, m_isVideoPlayerLoaded; CoreSubManagers.cpp:49",high
@@ -379,6 +380,44 @@ x86_va,old_name,new_name,evidence,confidence
 0x82c060,g4r_82c060,DirectionIndicator::UpdateValues,Updates DirectionIndicator::TargetInfo screen angle/range; HudGameplayWidgets.cpp,high
 0x82e9f0,g4r_82e9f0,CHudManager::update,IUpdatable::update vtable slot +0x08 (off_205BEE8); CHudManager.cpp,high
 0x82f080,g4r_82f080,DirectionIndicator::ResetTargetData,Resets DirectionIndicator::TargetInfo handle/state; HudGameplayWidgets.cpp,high
+0x884390,sub_884390,VehicleAudio::PlayHornSound,"Plays Vehicle::m_sndHornLabel (+0x854, XML snd_hornLabel) 3D one-shot at vehicle position and sets flag +0x31c",high
+0x884420,sub_884420,VehicleAudio::SyncSkidSoundVolume,Reads SoundManager master/g_sfx/paused gains and updates skid vox::vs::VehicleSounds (+0x63c) cached volume (+0x6a4),high
+0x884500,sub_884500,VehicleAudio::SyncEngineSoundVolume,Reads SoundManager master/g_sfx/paused gains and updates engine vox::vs::VehicleSounds (+0x5d0) cached volume (+0x638),high
+0x8845e0,sub_8845E0,VehicleAudio::StopTankTurretSound,Stops and releases m_soundEmitters[6] (+0x768 tank_turret_move) with 0.5s fade and clears flag 0x8000,high
+0x884670,sub_884670,VehicleAudio::StopPoliceSiren,Stops m_soundEmitters[5] (+0x748 police siren) with 1.0s fade and resets siren state (+0x9ac),high
+0x8846f0,sub_8846F0,VehicleAudio::StopHornLoop,Stops m_soundEmitters[3] (+0x708 horn) with 1.0s fade,high
+0x884760,sub_884760,VehicleAudio::PlayDoorCloseSound,Looks up Vehicle::DoorsAndSeats (+16) sound for m_seatType and plays 3D one-shot at vehicle position,high
+0x884890,sub_884890,VehicleAudio::CloseDoor,"Transitions door entry state to closing (3), triggers close animation (sub_85D9E0), and calls PlayDoorCloseSound",high
+0x884a00,sub_884A00,VehicleAudio::DestroyVehicleSounds,Calls Vehicle::_cleanupSounds(true) then unregisters and deletes engine (+0x5d0) and skid (+0x63c) VehicleSounds,high
+0x884ac0,sub_884AC0,VehicleAudio::OpenDoor,"Enables skinning if all doors closed, transitions door state to opening (1) with callback sub_85D2A0, and plays DoorsAndSeats (+28) sound",high
+0x884e20,sub_884E20,VehicleAudio::StartTankTurretSound,Starts looping tank_turret_move emitter on m_soundEmitters[6] (+0x768),high
+0x884f40,sub_884F40,VehicleAudio::StartPoliceSiren,Starts random sfx_npc_police_siren_{1..4} emitter on m_soundEmitters[5] (+0x748) and sets siren state to 1,high
+0x885100,sub_885100,VehicleAudio::StartHornLoop,Starts looping horn emitter on m_soundEmitters[3] (+0x708) from m_sndVehicleSoundSet table (dword_20D7D30 + 48),high
+0x885230,sub_885230,VehicleAudio::MenuCleanup,"Vehicle::menuCleanup vtable slot [99] (+0x18c); stops m_soundEmitters[4], clears flags 0x3, calls UpdateCarSounds(0)",high
+0x8852d0,sub_8852D0,VehicleAudio::CleanupSounds,"Vehicle::_cleanupSounds vtable slot [91] (+0x16c); saves player radio station, stops engine/skid/emitters, calls UpdateSounds(0, true)",high
+0x885670,g4r_885670,VehicleAudio::UpdateAmbient3dSound,Migrated from g4r_885670; Vehicle::UpdateAmbient3dSound vtable slot [18] (+0x48),high
+0x885830,g4r_885830,VehicleAudio::SetVehicleActionAndIdleEngine,"Migrated from g4r_885830; stores action param (+0x578), updates flags (+0x3f8), sets NPC engine emitter (+0x6a8) to idle when player absent",medium
+0x8858f0,g4r_8858f0,VehicleAudio::StartDriving,Migrated from g4r_8858f0; Vehicle::startDriving vtable slot [104] (+0x1a0),high
+0x885bc0,sub_885BC0,VehicleAudio::StartTurretPlatformDriving,TurretPlatform::startDriving vtable slot [104] (+0x1a0); enables turret audio flag then calls StartDriving,high
+0x885c50,g4r_885c50,VehicleAudio::StopDriving,Migrated from g4r_885c50 with phantom long double stripped; Vehicle::stopDriving vtable slot [105] (+0x1a4),high
+0x885e00,sub_885E00,VehicleAudio::StopTurretPlatformDriving,TurretPlatform::stopDriving vtable slot [105] (+0x1a4) with phantom long double stripped; enables turret flag then calls StopDriving,high
+0x885e80,sub_885E80,VehicleAudio::UpdateSurfaceDriveSound,Queries rear wheel material surface config (dword_20D9BD0) and plays/updates m_soundEmitters[9] (+0x7c8),high
+0x886200,g4r_886200,VehicleAudio::InitSounds,Migrated from g4r_886200 preserving -fsigned-char tolower semantics; Vehicle::InitSounds vtable slot [92] (+0x170),high
+0x886660,sub_886660,VehicleAudio::SyncPlayerRadioHud,Phantom long double stripped; syncs SoundManager radio station (sub_AC41A0) and CHudManager widget 38 visibility,high
+0x886940,sub_886940,VehicleAudio::UpdateHornSound,Starts/stops horn loop m_soundEmitters[3] (+0x708) based on forceStop/horn flag (+0x2bc) and updates 3D position,high
+0x886a00,g4r_886a00,VehicleAudio::OnVehicleDestroyed,"Migrated from g4r_886a00; kills occupants, stops driving/siren, sets destroyed flags/tint, dispatches event 21 (off_2061AE0)",high
+0x886ce0,g4r_886ce0,VehicleAudio::UpdatePoliceSiren,"Migrated from g4r_886ce0; manages police siren good/damaged states and 20m horn fallback, updates flag 71",high
+0x886fe0,g4r_886fe0,VehicleAudio::UpdateCarSounds,Migrated from g4r_886fe0; Vehicle::UpdateCarSounds vtable slot [95] (+0x17c),high
+0x887750,sub_887750,VehicleAudio::PlayHornSoundOnce,Plays Vehicle::m_sndHornLabel (+0x854) once when flag +0x31c is clear,high
+0x8877f0,g4r_8877f0,VehicleAudio::LoadSkidSoundBank,Migrated from g4r_8877f0; loads skid vox::vs::VehicleSounds bank (+0x63c) into SoundManager and syncs volume,high
+0x887e80,g4r_887e80,VehicleAudio::UpdateSounds,Migrated from g4r_887e80; Vehicle::UpdateSounds vtable slot [127] (+0x1fc),high
+0x888240,sub_888240,VehicleAudio::CloseAllOpenDoors,Iterates DoorEntries and closes all doors in open state (2) with close animation and DoorsAndSeats close sound,high
+0x8884e0,g4r_8884e0,VehicleAudio::PostUpdate,Migrated from g4r_8884e0; Vehicle::PostUpdate vtable slot [132] (+0x210),high
+0x888850,g4r_888850,VehicleAudio::SetupLodNodes,Migrated from g4r_888850 (GCC regparm(1) helper for Vehicle::setLodNodes 0x888f90); resolves car_body/interior/windows/wheel LOD nodes,high
+0x8961a0,sub_8961A0,VehicleAudio::ReleaseDriverVfxHandle,Releases VFX handle m_handle2D0 (+0x2d0) via sub_7B02E0 and clears handle via sub_5F7820,medium
+0x89a770,sub_89A770,VehicleAudio::UpdateVehicleCore,Core Vehicle::Update helper updating physics/audio/landing sound/VFX/post-update pipeline,high
+0x89bcf0,sub_89BCF0,VehicleAudio::PostLoadProperties,"Vehicle::PostLoadProperties vtable slot [1] (+0x04); clamps presets, allocates WheelEntry array, loads explosion/turret controllers",high
+0x8a06b0,sub_8A06B0,VehicleAudio::Clean,"Vehicle::clean vtable slot [17] (+0x44); tears down physics, seats, doors, sound emitters, VehicleSounds, and pooled objects",high
 0x964d20,sub_964D20,WantedLevelManager::~WantedLevelManager,Non-virtual thunk -8 to D1 destructor at off_206693C +0x00 (IUpdatable subobject),high
 0x964d30,sub_964D30,WantedLevelManager::~WantedLevelManager,Complete destructor D1 at off_2066928 +0x00; registered with __cxa_atexit for singleton dword_20D3BC0,high
 0x9657a0,sub_9657A0,WantedLevelManager::~WantedLevelManager,Non-virtual thunk -8 to D0 deleting destructor at off_206693C +0x04,high
@@ -435,6 +474,161 @@ x86_va,old_name,new_name,evidence,confidence
 0xa34760,sub_A34760,xmldata::structures::WantedLevel::Unload,WantedLevel vtable slot [2] (off_2068708); clears m_isLoaded and calls Init(),high
 0xa54de0,sub_A54DE0,xmldata::WantedLevelTable::Load,Loads giv_wanted_level.xml.bin array into dword_20D9490/dword_20D94A0; called by DataManager.cpp:9601,high
 0xa54f30,sub_A54F30,xmldata::WantedLevelTable::Unload,Unloads and frees WantedLevel array via opDeleteArray,high
+0xa9e890,sub_A9E890,SoundManager::FillInsertSingletonRadioSlots,GCC regparm(1) std::vector<RadioStationSlot>::_M_fill_insert for singleton m_emitters (0x20d4b40); called by SoundManager::SoundManager,high
+0xa9ed00,sub_A9ED00,SoundManager::SoundManager,C1 constructor for singleton SoundManager (vtable off_206A000),high
+0xab06c0,sub_AB06C0,SoundManager::ReconfigurePriorityBanks,Applies device profile priority bank voice caps via vox::VoxSoundPackXML::GetBankInfo and vox::VoxEngine::ReconfigurePriorityBank,high
+0xab10a0,sub_AB10A0,SoundManager::UpdateDuckingVolume,Migrated from g4r_ab10a0; updates 'paused' group ducking volume (m_flag96/m_masterVolume) with 0.05s fade,high
+0xab11c0,sub_AB11C0,SoundManager::StopGroupWithOptionalFade,"Migrated from g4r_ab11c0; calls vox::VoxEngine::StopGroup(name) if fade < 0 else StopGroup(name, fade)",high
+0xab1730,sub_AB1730,SoundManager::CreateSoundEmitter,Migrated from g4r_ab1730; SysV sret creating EmitterHandle via VoxSoundPackXML::GetEmitterInfo + VoxEngine::CreateEmitterAsync,high
+0xab1ac0,sub_AB1AC0,SoundManager::TransformWorldToListenerSpace,SysV sret G4Vec3f projecting world position into orthonormalized 3D listener basis,high
+0xab1ed0,sub_AB1ED0,SoundManager::SetEmitterPosition,Queries 3D coordinate mode param 0; sets world or listener-local position via vox::VoxEngine::Set3DEmitterPosition,high
+0xab1ff0,sub_AB1FF0,SoundManager::ApplyEmitterAction,Dispatches SoundActionFlag bitmask (0x1..0x200) to vox::VoxEngine emitter control APIs,high
+0xab2320,sub_AB2320,SoundManager::ResetAllRadioStations,Stops all radio station slots (m_emitters) and resets handles/timestamps,high
+0xab25d0,sub_AB25D0,SoundManager::StopAndDestroyAmbienceGroup,Stops and frees all emitters in AmbienceGroup list and destroys vox::Ambience,high
+0xab29a0,sub_AB29A0,SoundManager::RemoveAmbienceGroupByName,"Hashes group name (-fsigned-char), destroys AmbienceGroup, erases from WorldSoundState::m_ambienceGroups",high
+0xab2ac0,sub_AB2AC0,SoundManager::CreateAndOptionallyPlaySound,SysV sret creating emitter via CreateSoundEmitter and applying play/position action if autoPlay != 0,high
+0xab3030,sub_AB3030,SoundManager_UpdateAmbienceEmitters,Migrated from g4r_ab3030 (replaces KEEP_SF); sorts SoundEmitters by m_priority desc and crossfades active + up to 4 secondary ambience emitters,high
+0xab46b0,sub_AB46B0,SoundManager::PlayOrResumeEmitter,Migrated from g4r_ab46b0; resumes paused emitter or starts stopped emitter with optional random start cursor (sub_A98250),high
+0xab4a50,sub_AB4A50,SoundManager::IsSoundDataReady,Migrated from g4r_ab4a50; looks up soundUid in m_soundPacks and queries vox::VoxEngine::IsReady,high
+0xab5090,sub_AB5090,SoundManager::StopRadio,"Saves current radio progress (SaveCurrentRadioProgress), resets all radio slots, sets m_field50 = 1",high
+0xab5220,sub_AB5220,SoundManager::SaveCurrentRadioProgress,Stores remaining track ms and engine timestamp on current RadioStationSlot,high
+0xac2db0,sub_AC2DB0,SoundManager::ExecuteEventEmittersAction,"Resolves ev_ sound UID, queries active handles via GetEmitterHandles, and applies SoundActionFlag bitmask to each",high
+0xac3c50,sub_AC3C50,SoundManager_StartOrResumeRadio,"Migrated from g4r_ac3c50; resumes paused radio track at elapsed offset or starts next track with random start, tracks stats 109/110",high
+0xac4560,sub_AC4560,SoundManager_SwitchRadioStation,"Migrated from g4r_ac4560 (GCC regparm(2) clone of 0xac41a0); stops old radio station, switches to target, starts radio, notifies HUD event 38",high
+0xac4910,sub_AC4910,SoundManager_ControlPausedGroup,"Migrated from g4r_ac4910; controls 'paused' group (Play/Stop/Pause/Resume), syncs radio and player vehicle audio (sub_86EEF0/86EF40)",high
+0xada1e0,sub_ADA1E0,SoundManager::~SoundManager,Complete destructor D1 at off_206A000 [0]; bridged by LinkerSymbolBridge.inl:467,high
+0xada580,sub_ADA580,SoundManager::ShutdownSoundManager,"Migrated from g4r_ada580; deletes world SoundEmitters, frees WorldSoundState, clears m_soundPacks, calls vox::VoxEngine::DestroyVoxEngine",high
+0xada6c0,sub_ADA6C0,SoundManager::LoadSoundPackXml,"Migrated from g4r_ada6c0; stops paused/radio, clears m_soundPacks, loads XML + banks/groups + gangstar_4.vxa",high
+0xada7f0,sub_ADA7F0,SoundManager::InitializeSoundManager,"Migrated from g4r_ada7f0; creates/initializes VoxEngine, loads sdd_gangstar_vegas.xml, allocates WorldSoundState, loads gangstar_reverb_presets.fxb",high
+0xb65e20,sub_B65E20,vox::vs::VehicleSounds3DBase_Get3DEmitterParameters,Vtable slot [3] at off_206A868 (TU20MiddlewareTypes.h); copies 28 B emitterParams (+0x04),high
+0xb65e60,sub_B65E60,vox::vs::VehicleSounds3DBase_Set3DEmitterParameters,Vtable slot [6] at off_206A868 (TU20MiddlewareTypes.h); writes 28 B emitterParams (+0x04),high
+0xb65ea0,sub_B65EA0,vox::vs::VehicleSounds3DBase_Get3DPositionState,Vtable slot [4] at off_206A868 (TU20MiddlewareTypes.h); copies 48 B positionState (+0x20),high
+0xb65ef0,sub_B65EF0,vox::vs::VehicleSounds3DBase_Set3DPositionState,Vtable slot [7] at off_206A868 (TU20MiddlewareTypes.h); writes 48 B positionState (+0x20),high
+0xb65f40,sub_B65F40,vox::vs::VehicleSounds3DBase_Get3DVelocityState,Vtable slot [5] at off_206A868 (TU20MiddlewareTypes.h); copies 36 B velocityState (+0x50),high
+0xb65f80,sub_B65F80,vox::vs::VehicleSounds3DBase_Set3DVelocityState,Vtable slot [8] at off_206A868 (TU20MiddlewareTypes.h); writes 36 B velocityState (+0x50),high
+0xb65fc0,sub_B65FC0,vox::vs::VSLayerSound_Mix,VSLayerSound::Mix vtable slot [4] at off_206A8B8; computes layer buffer sample count,high
+0xb660b0,sub_B660B0,vox::vs::VSEventSound_Mix,VSEventSound::Mix vtable slot [4] at off_206A8D8; computes event buffer sample count,high
+0xb66160,sub_B66160,vox::vs::VehicleSounds_GetData,Vtable slot [2] at off_206A9C8; forwards to m_impl slot [2],high
+0xb661a0,sub_B661A0,vox::vs::VehicleSounds_Get3DEmitterParameters,Vtable slot [3] at off_206A9C8; forwards to m_impl slot [3],high
+0xb661d0,sub_B661D0,vox::vs::VehicleSounds_Get3DPositionState,Vtable slot [4] at off_206A9C8; forwards to m_impl slot [4],high
+0xb66200,sub_B66200,vox::vs::VehicleSounds_Get3DVelocityState,Vtable slot [5] at off_206A9C8; forwards to m_impl slot [5],high
+0xb66230,sub_B66230,vox::vs::VehicleSounds_Set3DEmitterParameters,Vtable slot [6] at off_206A9C8; forwards to m_impl slot [6],high
+0xb66260,sub_B66260,vox::vs::VehicleSounds_Set3DPositionState,Vtable slot [7] at off_206A9C8; forwards to m_impl slot [7],high
+0xb66290,sub_B66290,vox::vs::VehicleSounds_Set3DVelocityState,Vtable slot [8] at off_206A9C8; forwards to m_impl slot [8],high
+0xb66ab0,sub_B66AB0,vox::vs::VehicleSounds_DestroyImpl,D1 destructor at off_206A9C8 [0]; destroys and VoxFreeInternals m_impl,high
+0xb67450,g4r_b67450,vox::vs::VSSound_Reset,"VSSound::Reset vtable slot [2] at off_206A898; resets ring buffer slots, cursor, and ramps",high
+0xb67640,g4r_b67640,vox::vs::VSEvent_Reset,VSEvent vtable slot [3] at off_206A8F8 (TU20MiddlewareTypes::VSEvent::GetState); calls Reset on each bound VSSound,high
+0xb67690,g4r_b67690,VehicleSoundsInternal_Set3DVelocityStateImpl,Migrated from g4r_b67690; vtable slot [8] at off_206A988; locks stateMutex (+0x5d8) and writes 36 B velocityState,high
+0xb67720,g4r_b67720,VehicleSoundsInternal_Set3DPositionStateImpl,Migrated from g4r_b67720; vtable slot [7] at off_206A988; locks stateMutex (+0x5d8) and writes 48 B positionState,high
+0xb677c0,g4r_b677c0,VehicleSoundsInternal_Set3DEmitterParametersImpl,Migrated from g4r_b677c0; vtable slot [6] at off_206A988; locks stateMutex (+0x5d8) and writes 28 B emitterParams,high
+0xb67840,g4r_b67840,VehicleSoundsInternal_Get3DVelocityStateImpl,Migrated from g4r_b67840; vtable slot [5] at off_206A988; locks stateMutex (+0x5d8) and reads 36 B velocityState,high
+0xb678d0,g4r_b678d0,VehicleSoundsInternal_Get3DPositionStateImpl,Migrated from g4r_b678d0; vtable slot [4] at off_206A988; locks stateMutex (+0x5d8) and reads 48 B positionState,high
+0xb67970,g4r_b67970,VehicleSoundsInternal_Get3DEmitterParametersImpl,Migrated from g4r_b67970; vtable slot [3] at off_206A988; locks stateMutex (+0x5d8) and reads 28 B emitterParams,high
+0xb679f0,g4r_b679f0,vox::vs::VSSound_Destroy,"VSSound::~VSSound D1 at off_206A898 [0]; destroys decoder, cursor, stream handle, ring buffer, and mutexes",high
+0xb68140,sub_B68140,vox::vs::VSSimpleEvent_Process,VSSimpleEvent::Process vtable slot [4] at off_206A958,high
+0xb6c6e0,g4r_b6c6e0,vox::vs::VSTurboDumpEvent_Reset,VSTurboDumpEvent vtable slot [3] at off_206A938; resets bound sounds and turbo state fields,high
+0xb6c740,g4r_b6c740,vox::vs::VSClutchEvent_Reset,VSClutchEvent vtable slot [3] at off_206A918; resets bound sounds and returns used indices to available pool,high
+0xb6f9d0,g4r_b6f9d0,vox::vs::VSEventSound_Reset,"VSEventSound::Reset vtable slot [2] at off_206A8D8; locks sound mutex, clears loop flag, resets buffers/ramps",high
+0xb6fbe0,g4r_b6fbe0,vox::vs::VSLayerSound_Reset,VSLayerSound::Reset vtable slot [2] at off_206A8B8; locks sound mutex and resets buffers/ramps,high
+0xb720c0,g4r_b720c0,vox::vs::VSLayerSound_DeleteDestroy,VSLayerSound::~VSLayerSound D0 at off_206A8B8 [1]; destroys VSSound base and calls opDelete,high
+0xb72320,g4r_b72320,vox::vs::VSEventSound_DeleteDestroy,VSEventSound::~VSEventSound D0 at off_206A8D8 [1]; destroys VSSound base and calls opDelete,high
+0xb72410,g4r_b72410,vox::vs::VSEventSound_Destroy,VSEventSound::~VSEventSound D1 at off_206A8D8 [0]; destroys VSSound base,high
+0xb72500,g4r_b72500,vox::vs::VSLayerSound_Destroy,VSLayerSound::~VSLayerSound D1 at off_206A8B8 [0]; destroys VSSound base,high
+0xb725f0,g4r_b725f0,vox::vs::VSSound_DeleteDestroy,VSSound::~VSSound D0 at off_206A898 [1]; destroys VSSound and calls opDelete,high
+0xb82140,sub_B82140,vox::vs::VSDataGeneratorBase_Construct,Installs vtable off_206A838 (vox::vs::VSDataGeneratorBase),high
+0xb82180,sub_B82180,vox::vs::VehicleSounds3DBase_Construct,"Installs vtable off_206A868, constructs Vox3DEmitterParameters and 4x VoxFilter",high
+0xb829e0,sub_B829E0,vox::vs::VehicleSounds3DBase_ComputeLocalDirection3D,"Migrated from g4r_b829e0; normalizes emitter direction into listener orthonormal basis (right, up, forward)",high
+0xb82d50,sub_B82D50,vox::vs::VSGlobalConfig_Get,Reads global vox::vs config words dword_20DDE80..20DDE8C and dword_20C1AA0..20C1AE4,medium
+0xb82e30,sub_B82E30,vox::vs::VSGlobalConfig_Set,Writes global vox::vs config words dword_20DDE80..20DDE8C and dword_20C1AA0..20C1AE4,medium
+0xb82f10,sub_B82F10,vox::vs::VSGlobalConfig_SetDebugFlag,Writes byte flag into dword_20DDE8C,medium
+0xb82f30,sub_B82F30,vox::vs::VSInterp_CosineInt,"Cosine interpolation on integer domain [x0, x1] -> [y0, y1]",high
+0xb82fe0,sub_B82FE0,vox::vs::VSInterp_CosineFloat,"Cosine interpolation on float domain [x0, x1] -> [y0, y1]",high
+0xb83090,sub_B83090,vox::vs::VSInterp_LinearInt,"Linear interpolation on integer domain [x0, x1] -> [y0, y1]",high
+0xb830e0,sub_B830E0,vox::vs::VSInterp_LinearFloat,"Linear interpolation on float domain [x0, x1] -> [y0, y1]",high
+0xb83130,sub_B83130,vox::vs::VSInterp_QuarterSineInt,Quarter-sine clamped interpolation on integer domain; sub_B83130 softfp double bridge kept for Recovered callers,high
+0xb83270,sub_B83270,vox::vs::VSInterp_QuarterSineFloat,Quarter-sine clamped interpolation on float domain,high
+0xb833c0,sub_B833C0,vox::vs::VSStringCaseLess,"Case-insensitive string comparator returning strcasecmp(lhs, rhs) < 0",high
+0xb83680,g4r_b83680,vox::vs::VSSound_DecodeSegment,Migrated from g4r_b83680; VoxAllocInternal __FUNCTION__ string 'DecodeSegment' (vehicle_sounds.cpp:330),high
+0xb837d0,sub_B837D0,vox::vs::VSSound_MixResampledSegment,Q14 linear-interpolated PCM resampling & fade-ramp mixer called by VSSound_MixSound (signed >> 14 preserved),high
+0xb83b50,sub_B83B50,vox::vs::VSSound_CreateDecoder,VoxAllocInternal __FUNCTION__ string 'GetDecoder' (vehicle_sounds.cpp:920..940); constructs codec 0..6 decoder,high
+0xb83dc0,sub_B83DC0,vox::vs::VSSound_ReadRingBuffer,Migrated from g4r_b83dc0; reads PCM bytes from VSSound segment ring buffer under bufferMutex (+0x100),high
+0xb842a0,sub_B842A0,vox::vs::VSSound_MixSound,"Allocates shared work buffer ('GetWorkBuffer' line 958), reads ring buffer, mixes fade-in/sustain/fade-out/end-fade (signed >> 14 preserved)",high
+0xb84b70,g4r_b84b70,VSSound_Init,Migrated from g4r_b84b70; VoxAllocInternal __FUNCTION__ string 'Init' (vehicle_sounds.cpp:1242); replaces mislabeled sub_B85330 VA & LinkerSymbolBridge _Z10sub_B84B70z,high
+0xb85330,sub_B85330,vox::vs::VSSound_FreeWorkBuffer,Frees shared work buffer dword_20DDE74 and resets dword_20DDE70 (was mislabeled binary VA 0xb84b70),high
+0xb853e0,sub_B853E0,VSLayerSound_Construct,"Migrated from g4r_b853e0; installs VSLayerSound vtable off_206A8B8, initializes layer params, calls VSSound_Init",high
+0xb856f0,sub_B856F0,vox::vs::VSEventSound_Construct,"Installs VSEventSound vtable off_206A8D8, initializes VSSound fields, calls VSSound_Init",high
+0xb85940,sub_B85940,vox::vs::VSSound_RebindSource,"Migrated from g4r_b85940; locks rebindMutex (+0x104), copies source metadata/cursor, recreates decoder, resets ring buffer & fades",high
+0xb85da0,sub_B85DA0,vox::vs::VSTurboDumpEvent_Process,Vtable slot [4] at off_206A938 (VSTurboDumpEvent::Process); evaluates turbo pressure drop envelopes and triggers dump sound,high
+0xb86b50,sub_B86B50,vox::vs::VSClutchEvent_Construct,VoxAllocInternal __FUNCTION__ string 'VSClutchEvent' (vehicle_sounds.cpp:1917); phantom long double stripped,high
+0xb86d00,sub_B86D00,vox::vs::VSClutchEvent_PickNextVariation,LCG non-repeating random variation selector with ring history buffer called by VSClutchEvent_Process,high
+0xb86db0,sub_B86DB0,vox::vs::VSClutchEvent_Process,Vtable slot [4] at off_206A918 (VSClutchEvent::Process); detects gear shift and triggers clutch sound variation,high
+0xb87230,sub_B87230,vox::vs::VSTurboDumpEvent_Construct,Migrated from g4r_b87230; VoxAllocInternal __FUNCTION__ string 'VSTurboDumpEvent' (vehicle_sounds.cpp:2281..2284),high
+0xb87890,sub_B87890,vox::vs::VSEnvelope_EvaluateWithRangeMin,"Evaluates piecewise linear/cosine VSEnvelope curve and tracks minimum value across [prevVal, currVal]",high
+0xb87b50,sub_B87B50,vox::vs::VSEnvelope_Evaluate,"Migrated from g4r_b87b50; evaluates piecewise linear/cosine VSEnvelope curve, returns float (0 G4C callers)",high
+0xb87ca0,sub_B87CA0,vox::vs::VSEnvelope_GetMaxValue,Scans VSEnvelope points for maximum Y (preserving v1.8.2f points[0].y comparison quirk),high
+0xb87fd0,sub_B87FD0,vox::vs::VSLayer_Update,Evaluates layer RPM/load pitch & gain envelopes and dispatches VSSound::Update on layer sounds list,high
+0xb88540,sub_B88540,vox::vs::VehicleSoundsInternal_Construct,"Installs vtable off_206A988, constructs VehicleSounds3DBase, initializes 1500 B internal state and stateMutex",high
+0xb88a70,sub_B88A70,vox::vs::VehicleSoundsInternal_StepLfoModulation,Steps sinusoidal LFO phase (+0x4cc/+0x4d0) when lfoEnabled (+0x4c0) is set,high
+0xb88e00,sub_B88E00,vox::vs::VehicleSoundsInternal_GetTurboDumpEnvelopes,Migrated from g4r_b88e00; VoxAllocInternal __FUNCTION__ string 'GetTurboDumpEnvelopes' (vehicle_sounds.cpp:3563..3568),high
+0xb89b30,sub_B89B30,vox::vs::VehicleSoundsInternal_UpdateState,"Migrated from g4r_b89b30; locks stateMutex, updates 3D/RPM snapshots & trend, returns playback status; phantom long double stripped",high
+0xb89f80,sub_B89F80,vox::vs::VehicleSoundsInternal_UpdateRpmTrend,Computes RPM slope (300 RPM/s threshold) and updates rpmTrend (+0x4fc) / isRpmTransitionActive (+0x5b4),high
+0xb8a050,g4r_b8a050,vox::vs::VehicleSoundsInternal::PushVehicleState,"Clamps RPM to [minRpm, maxRpm] and shifts prev/curr vehicle 3D snapshots with GetTime timestamp",medium
+0xb8a210,g4r_b8a210,vox::vs::VehicleSoundsInternal::ResetAll,"Resets all events, layers/sounds, playback state, load, pitch, and snapshots when stopped",medium
+0xb8a380,sub_B8A380,vox::vs::VehicleSoundsInternal::CleanupFinishedThread,Checks VoxThread::IsTerminated on loadThread (+0x5d0) and destroys/frees it when done,medium
+0xb8a3f0,g4r_b8a3f0,vox::vs::VehicleSoundsInternal::InterpolateVehicleState,Extrapolates RPM and 3D emitter/listener pose between snapshots and computes smoothed engine load,medium
+0xb8a870,g4r_b8a870,vox::vs::VehicleSoundsInternal::MixEventsAndLayers,"Computes Doppler pitch, processes clutch/turbo/simple events, evaluates RPM/load curves, and mixes layer sounds",medium
+0xb8b430,g4r_b8b430,vox::vs::VehicleSoundsInternal::SpatializeStereoSimple,Computes 3D distance/cone attenuation and stereo pan with gain ramping into interleaved output buffer,medium
+0xb8bf00,sub_B8BF00,vox::vs::VehicleSoundsInternal::SpatializeStereoHRTF,"Computes 3D attenuation, ITD delay line, dual VoxFilter notch + distance bandpass biquads, and gain ramping",medium
+0xb8dab0,g4r_b8dab0,vox::vs::VehicleSoundsInternal_GetData,VehicleSoundsInternal::GetData vtable slot [2] at off_206A988; string 'GetData' at vehicle_sounds.cpp:4982,high
+0xb8dc70,sub_B8DC70,vox::vs::VehicleSounds::VehicleSounds,Allocates and initializes VehicleSoundsInternal (0x5DC B); string 'VehicleSounds' at vehicle_sounds.cpp:5843,high
+0xb8e070,sub_B8E070,vox::vs::VehicleSounds::Get3DSettings,Copies global 3D/HRTF tuning parameters (dword_20DDE80..dword_20C1AE4) into caller struct,medium
+0xb8e150,sub_B8E150,vox::vs::VehicleSounds::Set3DSettings,Writes global 3D/HRTF tuning parameters (dword_20DDE80..dword_20C1AE4) from caller struct,medium
+0xb8e230,sub_B8E230,vox::vs::VehicleSounds::SetHRTFEnabled,Sets global HRTF enable flag dword_20DDE8C checked by VehicleSoundsInternal::GetData,medium
+0xb8e270,sub_B8E270,vox::vs::VehicleSounds::GetLoadStatus,Reads m_impl->isLoaded (+0x424) and isReady (+0x425) flags,medium
+0xb8e2a0,sub_B8E2A0,vox::vs::VehicleSounds::Unknown_B8E2A0,Reads m_impl->unknown4E0 (+0x4e0) under mutex when loaded and ready; exact semantic unverified,low
+0xb8e320,sub_B8E320,vox::vs::VehicleSounds::GetMinRpm,Reads m_impl->minRpm (+0x4d8) under mutex; used as RPM lower clamp by g4r_886fe0 and TU16,high
+0xb8e3a0,sub_B8E3A0,vox::vs::VehicleSounds::GetMaxRpm,Reads m_impl->maxRpm (+0x4dc) under mutex; used as RPM upper clamp by g4r_886fe0 and TU16,high
+0xb8e420,g4r_b8e420,vox::vs::VehicleSounds::GetPlaybackState,"Computes playback state enum (0..6) from targetPlayState, currentPlayState, isReady, and isStarting",medium
+0xb8e510,g4r_b8e510,vox::vs::VehicleSounds::Play,Transitions targetPlayState to playing (1) and optionally triggers start event under mutex,high
+0xb8e5e0,g4r_b8e5e0,vox::vs::VehicleSounds::Stop,Transitions targetPlayState to stopping (2) under mutex; called by VehicleAudio,high
+0xb8e660,g4r_b8e660,vox::vs::VehicleSounds::Pause,Transitions targetPlayState to paused (3) under mutex; called by TU15,high
+0xb8e6e0,g4r_b8e6e0,vox::vs::VehicleSounds::Resume,Transitions paused vehicle sound back to playing (1) under mutex; called by TU15,high
+0xb8e760,g4r_b8e760,vox::vs::VehicleSounds::SetVolume,"Clamps and sets m_impl->volume (+0x470) in [0, 1] under mutex; called by VehicleAudio and TU15",high
+0xb8e800,g4r_b8e800,vox::vs::VehicleSounds::SetPitchScale,"Clamps and sets m_impl->basePitchScaleQ14 (+0x59c) in [0, 0x4000] under mutex",medium
+0xb8e8b0,sub_B8E8B0,vox::vs::VehicleSounds::UpdateVehicleParameters,Forwards vehicle parameter update to sub_B89B30 on m_impl (or returns 6 if null),medium
+0xb8e8d0,sub_B8E8D0,vox::vs::VSStreamingManager::VSStreamingManager,"Initializes 0x64-byte VSStreamingManager singleton fields, 6 lists, and 2 mutexes",high
+0xb8e980,g4r_b8e980,vox::vs::VSStreamingManager::GetInstance,Returns or allocates dword_20DDE50 singleton; string 'GetInstance' at vehicle_sounds.cpp:6042,high
+0xb8e9f0,g4r_b8e9f0,vox::vs::VSTurboDumpEvent_Destroy,VSTurboDumpEvent::~VSTurboDumpEvent D1 at off_206A938 [0],high
+0xb8ec10,sub_B8EC10,vox::vs::VSTurboDumpEvent::~VSTurboDumpEvent,VSTurboDumpEvent::~VSTurboDumpEvent D0 at off_206A938 [1],high
+0xb8ec50,sub_B8EC50,vox::vs::VSClutchEvent_Destroy,VSClutchEvent::~VSClutchEvent D1 at off_206A918 [0],high
+0xb8ee00,sub_B8EE00,vox::vs::VSClutchEvent::~VSClutchEvent,VSClutchEvent::~VSClutchEvent D0 at off_206A918 [1],high
+0xb8ee40,g4r_b8ee40,vox::vs::VSLayer::~VSLayer,Queues layer sounds onto VSStreamingManager deleteSoundQueue and frees layer curves,medium
+0xb8f050,g4r_b8f050,vox::vs::VehicleSoundsInternal_Destroy,VehicleSoundsInternal::~VehicleSoundsInternal D1 at off_206A988 [0],high
+0xb8f5d0,g4r_b8f5d0,vox::vs::VSSimpleEvent_Destroy,VSSimpleEvent::~VSSimpleEvent D1 at off_206A958 [0],high
+0xb8f730,g4r_b8f730,vox::vs::VSLayerSound_Update,VSLayerSound::Update vtable slot [3] at off_206A8B8,high
+0xb8fd30,g4r_b8fd30,vox::vs::VSSimpleEvent_DeleteDestroy,VSSimpleEvent::~VSSimpleEvent D0 at off_206A958 [1],high
+0xb8fe90,g4r_b8fe90,vox::vs::VSStreamingManager::FlushPendingSounds,Moves queued registered/woken sounds into activeSounds under listsMutex,medium
+0xb90080,sub_B90080,vox::vs::VSStreamingManager::CreateVSStream,Allocates and constructs VSStream; string 'CreateVSStream' at vehicle_sounds.cpp:6181,high
+0xb90230,g4r_b90230,vox::vs::VSStreamingManager::HasPendingWork,"Checks if idleSounds, activeSounds, registerQueue, or wakeQueue is non-empty under listsMutex",medium
+0xb902c0,g4r_b902c0,vox::vs::VSStreamingManager::GarbageCollectStreams,Destroys unreferenced streams from deleteStreamQueue respecting maxCachedStreams unless forceAll,medium
+0xb90460,g4r_b90460,vox::vs::VSStreamingManager::RegisterSound,"Reaps terminated thread, queues sound in registerQueue, and starts decoding thread",high
+0xb90600,g4r_b90600,vox::vs::VSStreamingManager_CreateEventSound,Allocates/initializes VSEventSound and registers it; string 'CreateEventSound' at vehicle_sounds.cpp:6157,high
+0xb90890,sub_B90890,vox::vs::VSSimpleEvent_BindSound,VSSimpleEvent::BindSound vtable slot [2] at off_206A958,high
+0xb90980,sub_B90980,vox::vs::VSTurboDumpEvent_BindSound,VSTurboDumpEvent::BindSound vtable slot [2] at off_206A938,high
+0xb90af0,sub_B90AF0,vox::vs::VSClutchEvent_BindSound,VSClutchEvent::BindSound vtable slot [2] at off_206A918; string 'AddSound' at vehicle_sounds.cpp:2001,high
+0xb90cf0,g4r_b90cf0,vox::vs::VSStreamingManager_CreateLayerSound,Allocates/initializes VSLayerSound and registers it; string 'CreateLayerSound' at vehicle_sounds.cpp:6169,high
+0xb91010,g4r_b91010,vox::vs::VSLayer::AddLayerSound,"Allocates/initializes VSLayerSound via sub_B853E0, registers with manager, appends to layer soundsList",high
+0xb91140,g4r_b91140,vox::vs::VSStreamingManager::WakeSound,Pushes sound onto wakeQueue under listsMutex,medium
+0xb911e0,g4r_b911e0,vox::vs::VSEventSound_Update,VSEventSound::Update vtable slot [3] at off_206A8D8,high
+0xb91550,g4r_b91550,vox::vs::VSStreamingManager::FlushPendingDeletes,Destroys and removes sounds listed in deleteSoundQueue from idleSounds/activeSounds,medium
+0xb91680,g4r_b91680,vox::vs::VSStreamingManager::~VSStreamingManager,"Stops threads, flushes deletes/streams, destroys mutexes, and frees all 6 list chains",high
+0xb91810,g4r_b91810,vox::vs::VSStreamingManager::DestroyInstance,Destroys and frees dword_20DDE50 singleton and nulls global pointer,high
+0xb91860,g4r_b91860,vox::vs::ShutdownVehicleSoundsAudioSystem,"Frees global mono/scratch buffers, destroys VSStreamingManager and VSBufferPool singletons",medium
+0xb91970,g4r_b91970,vox::vs::ShutdownVehicleSoundsAudioSystemAlt,"Duplicate shutdown helper freeing global buffers, VSStreamingManager, and VSBufferPool",medium
+0xb91a80,g4r_b91a80,vox::vs::VSStreamingManager::StartDecodingThread,Spawns VoxThread 'VehicleSoundsDecoding'; string 'StartDecodingThread' at vehicle_sounds.cpp:6436,high
+0xb91b50,g4r_b91b50,vox::vs::VSStreamingManager::StopDecodingThread,Stops activeThread asynchronously and moves it to stoppingThread under threadMutex,high
+0xb91bc0,g4r_b91bc0,vox::vs::VSStreamingManager::RunStreamingThreadLoop,"Background thread loop decoding active sound buffers, GCing streams, and auto-stopping after idle timeout",high
+0xb924a0,g4r_b924a0,vox::vs::VSStreamingManager::StreamingThreadEntry,VoxThread entry point tail-calling RunStreamingThreadLoop,high
 0xbde430,sub_BDE430,G4SecureInt32_TuStaticInit,".init_array[26] static initializer for TU21/TU20/TU10 globals, glf::TlsNode, and glf::Mutex",high
 0xbdec80,sub_BDEC80,G4SecureInt32::InitKey,Seeds srand48(time(0)) and initializes g_secureIntKey (dword_20DE620) and dword_20DE624,high
 0xbdecc0,sub_BDECC0,G4SecureInt32::G4SecureInt32,Default ctor setting m_value=0 and m_salted=g_secureIntKey,high

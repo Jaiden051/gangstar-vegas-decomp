@@ -2,19 +2,22 @@
 
 #include "Core/Utils/DecompTypes.h"
 
-extern "C" {
-int32_t g4r_b679f0(void *g4p_a1);
-int32_t g4r_b8e9f0(void *g4p_a1);
-void   *g4r_b8f5d0(uint32_t *g4p_a1);
-void   *g4r_b8f050(void *g4p_a1);
-int32_t   g4r_b8dab0(uint32_t *g4p_a1, uint32_t *g4p_a2, int32_t g4p_a3, int32_t g4p_v7);
-uint32_t *g4r_b67970(uint32_t *g4p_a1, uint32_t *g4p_a2);
-uint32_t *g4r_b678d0(uint32_t *g4p_a1, uint32_t *g4p_a2);
-uint32_t *g4r_b67840(uint32_t *g4p_a1, uint32_t *g4p_a2);
-uint32_t *g4r_b677c0(uint32_t *g4p_a1, uint32_t *g4p_a2);
-uint32_t *g4r_b67720(uint32_t *g4p_a1, uint32_t *g4p_a2);
-uint32_t *g4r_b67690(uint32_t *g4p_a1, uint32_t *g4p_a2);
-}
+uint32_t *VehicleSoundsInternal_Set3DVelocityStateImpl(uint32_t *self, uint32_t *in);      // 0xb67690
+uint32_t *VehicleSoundsInternal_Set3DPositionStateImpl(uint32_t *self, uint32_t *in);      // 0xb67720
+uint32_t *VehicleSoundsInternal_Set3DEmitterParametersImpl(uint32_t *self, uint32_t *in);  // 0xb677c0
+uint32_t *VehicleSoundsInternal_Get3DVelocityStateImpl(uint32_t *self, uint32_t *out);     // 0xb67840
+uint32_t *VehicleSoundsInternal_Get3DPositionStateImpl(uint32_t *self, uint32_t *out);     // 0xb678d0
+uint32_t *VehicleSoundsInternal_Get3DEmitterParametersImpl(uint32_t *self, uint32_t *out); // 0xb67970
+
+namespace vox {
+namespace vs {
+int32_t VSSound_Destroy(VSSound *self);                                                        // 0xb679f0
+int32_t VSTurboDumpEvent_Destroy(VSTurboDumpEvent *self);                                      // 0xb8e9f0
+void   *VSSimpleEvent_Destroy(VSSimpleEvent *self);                                            // 0xb8f5d0
+void   *VehicleSoundsInternal_Destroy(VehicleSoundsInternal *self);                            // 0xb8f050
+int32_t VehicleSoundsInternal_GetData(VehicleSoundsInternal *self, int *buf, int nbSamples, int flags); // 0xb8dab0
+} // namespace vs
+} // namespace vox
 
 int (**sub_B8EC50(void *a1))(int);
 int (**sub_B66AB0(void *a1))(int);
@@ -113,9 +116,9 @@ const char *xpath_exception::what() const noexcept {
 namespace vox {
 namespace vs {
 
-// D1: 0xb679f0 -> direct non-circular g4r_b679f0
+// D1: 0xb679f0 -> direct non-circular VSSound_Destroy
 VSSound::~VSSound() {
-    g4r_b679f0(this);
+    VSSound_Destroy(this);
 }
 
 int32_t VSSound::Reset() {
@@ -184,9 +187,9 @@ void VSClutchEvent::Process(void *a, int32_t *b) {
     sub_B86DB0(this, reinterpret_cast<uint32_t *>(a), b);
 }
 
-// D1: 0xb8e9f0 (g4r_b8e9f0) already frees +0x38 (m_eventFields[13]) — clear before ~VSEvent() chains!
+// D1: 0xb8e9f0 already frees +0x38 (m_eventFields[13]) — clear before ~VSEvent() chains!
 VSTurboDumpEvent::~VSTurboDumpEvent() {
-    g4r_b8e9f0(this);
+    VSTurboDumpEvent_Destroy(this);
     m_eventFields[13] = 0;
 }
 
@@ -202,9 +205,9 @@ void VSTurboDumpEvent::Process(void *a, int32_t *b) {
     sub_B85DA0(this, reinterpret_cast<int *>(a), b);
 }
 
-// D1: 0xb8f5d0 (g4r_b8f5d0) already frees +0x38 (m_eventFields[13]) — clear before ~VSEvent() chains!
+// D1: 0xb8f5d0 already frees +0x38 (m_eventFields[13]) — clear before ~VSEvent() chains!
 VSSimpleEvent::~VSSimpleEvent() {
-    g4r_b8f5d0(reinterpret_cast<uint32_t *>(this));
+    VSSimpleEvent_Destroy(this);
     m_eventFields[13] = 0;
 }
 
@@ -248,37 +251,37 @@ uint32_t *VehicleSounds3DBase::Set3DVelocityState(uint32_t *in) {
     return sub_B65F80(reinterpret_cast<uint32_t *>(this), in);
 }
 
-// D1: 0xb8f050 -> direct non-circular g4r_b8f050 (base VehicleSounds3DBase dtor is trivial)
+// D1: 0xb8f050 -> direct non-circular VehicleSoundsInternal_Destroy (base VehicleSounds3DBase dtor is trivial)
 VehicleSoundsInternal::~VehicleSoundsInternal() {
-    g4r_b8f050(this);
+    VehicleSoundsInternal_Destroy(this);
 }
 
 int VehicleSoundsInternal::GetData(int *buf, int nbSamples, int flags) {
-    return g4r_b8dab0(reinterpret_cast<uint32_t *>(this), reinterpret_cast<uint32_t *>(buf), nbSamples, flags);
+    return VehicleSoundsInternal_GetData(this, buf, nbSamples, flags);
 }
 
 uint32_t *VehicleSoundsInternal::Get3DEmitterParameters(uint32_t *out) {
-    return g4r_b67970(reinterpret_cast<uint32_t *>(this), out);
+    return VehicleSoundsInternal_Get3DEmitterParametersImpl(reinterpret_cast<uint32_t *>(this), out);
 }
 
 uint32_t *VehicleSoundsInternal::Get3DPositionState(uint32_t *out) {
-    return g4r_b678d0(reinterpret_cast<uint32_t *>(this), out);
+    return VehicleSoundsInternal_Get3DPositionStateImpl(reinterpret_cast<uint32_t *>(this), out);
 }
 
 uint32_t *VehicleSoundsInternal::Get3DVelocityState(uint32_t *out) {
-    return g4r_b67840(reinterpret_cast<uint32_t *>(this), out);
+    return VehicleSoundsInternal_Get3DVelocityStateImpl(reinterpret_cast<uint32_t *>(this), out);
 }
 
 uint32_t *VehicleSoundsInternal::Set3DEmitterParameters(uint32_t *in) {
-    return g4r_b677c0(reinterpret_cast<uint32_t *>(this), in);
+    return VehicleSoundsInternal_Set3DEmitterParametersImpl(reinterpret_cast<uint32_t *>(this), in);
 }
 
 uint32_t *VehicleSoundsInternal::Set3DPositionState(uint32_t *in) {
-    return g4r_b67720(reinterpret_cast<uint32_t *>(this), in);
+    return VehicleSoundsInternal_Set3DPositionStateImpl(reinterpret_cast<uint32_t *>(this), in);
 }
 
 uint32_t *VehicleSoundsInternal::Set3DVelocityState(uint32_t *in) {
-    return g4r_b67690(reinterpret_cast<uint32_t *>(this), in);
+    return VehicleSoundsInternal_Set3DVelocityStateImpl(reinterpret_cast<uint32_t *>(this), in);
 }
 
 // D1: 0xb66ab0 -> one-way call to sub_B66AB0 (base MinibusDataGeneratorInterface dtor is trivial)

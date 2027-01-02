@@ -219,8 +219,8 @@ int * sub_902580(int *a1,
   return a1;
 }
 
-extern "C" int32_t g4r_b84b70(int32_t, int32_t);
-// Group C [sub_B84B70] (VA 0xb84b70) -> forwarded to clean recovered g4r_b84b70
+int VSSound_Init(int soundAddr, int descAddr);
+// Group C [sub_B84B70] (VA 0xb84b70) -> forwarded to migrated VSSound_Init
 int sub_B84B70(int a1,
  int a2,
  int a3,
@@ -243,7 +243,7 @@ int sub_B84B70(int a1,
 {
   (void)a3; (void)a4; (void)a5; (void)a6; (void)a7; (void)a8; (void)a9; (void)a10;
   (void)a11; (void)a12; (void)a13; (void)a14; (void)a15; (void)a16; (void)a17; (void)a18; (void)a19;
-  return g4r_b84b70(a1, a2);
+  return VSSound_Init(a1, a2);
 }
 
 // Group C [sub_5CF850] (VA 0x5cf850) | bad sp value at call has been detected, the output may be wrong!
