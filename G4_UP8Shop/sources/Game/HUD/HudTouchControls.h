@@ -40,6 +40,17 @@ public:
     void endDrag();                                                        // 0x808f10 [g4r]
     void singleTap(int x, int y);                                          // 0x80c1a0
 
+    // Non-virtual HudScreen methods extracted from TU11 (Stage 1 Wave 2A)
+    static bool  IsObjectInScreenRect(LevelObject *obj, const int32_t rect[4]); // 0x7fa290 [g4r]
+    void         ReleaseAllTouches();                                           // 0x7ffe70
+    bool         IsObjectInRect(LevelObject *obj, const int32_t rect[4]) const; // 0x7fff10
+    bool         IsObjectInTouchZone(LevelObject *obj) const;                   // 0x800000
+    bool         IsObjectInDefaultZone(LevelObject *obj) const;                 // 0x8000d0
+    void         ResetTouchZones();                                             // 0x800320
+    void         ResetCameraDragState();                                        // 0x8006a0
+    void        *RaycastScreenTarget(const int32_t *rayData);                   // 0x80ba60 [g4r]
+    LevelObject *PickTargetAtScreenPos(const int32_t *screenPos);               // 0x80bdb0 [g4r]
+
     static void VerifyLayout();
 
 protected:

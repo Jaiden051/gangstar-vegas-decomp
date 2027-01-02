@@ -475,16 +475,6 @@ extern "C" void g4r_7fa290(void);
 extern "C" void g4r_80ba60(void);
 
 // ----------------------------------------------------------------------------
-// Function: sub_7F3D40  (binary VA: 0x7f3d40)
-// Original: sub_7F3D40
-// ----------------------------------------------------------------------------
-int sub_7F3D50(const void *a1, unsigned int a2);
-int sub_7F3D40(const void *a1, int a2)
-{
-  return sub_7F3D50(static_cast<const uint8_t *>(a1) - 4, static_cast<unsigned int>(a2));
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_7F3D50  (binary VA: 0x7f3d50)
 // Original: sub_7F3D50
 // ----------------------------------------------------------------------------
@@ -493,63 +483,6 @@ int sub_7F3D50(const void *a1, unsigned int a2)
   return static_cast<const HudScreen *>(a1)->HudScreen::isUsed(static_cast<int>(a2)) ? 1 : 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_7F3D70  (binary VA: 0x7f3d70)
-// Original: sub_7F3D70
-// ----------------------------------------------------------------------------
-int sub_7F3D70(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
-{
-  // the lift lost track of this frame (locals read as arguments): use the recovered body
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_7f3d70)((uint32_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7F3E70  (binary VA: 0x7f3e70)
-// Original: sub_7F3E70
-// ----------------------------------------------------------------------------
-uint32_t * sub_7F3E70(uint32_t *a1)
-{
-  reinterpret_cast<SlideControl *>(a1)->SlideControl::ResetPosition();
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7F4B40  (binary VA: 0x7f4b40)
-// Original: sub_7F4B40
-// ----------------------------------------------------------------------------
-void sub_7F4B40(void *a1)
-{
-  reinterpret_cast<SlideControl *>(a1)->SlideControl::Press();
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7F4C00  (binary VA: 0x7f4c00)
-// Original: sub_7F4C00
-// ----------------------------------------------------------------------------
-int sub_7F4C00(int a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7f4c00)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7F5DD0  (binary VA: 0x7f5dd0)
-// Original: sub_7F5DD0
-// ----------------------------------------------------------------------------
-uint8_t * sub_7F5DD0(uint32_t *a1, char a2)
-{
-  reinterpret_cast<HudScreen *>(a1)->HudScreen::lock(a2 != 0);
-  return nullptr;
-}
-
-// Address:   0x7f8030 (size: 345 bytes)
-// Symbol:    sub_7F8030
-// Demangled: sub_7F8030
-// ============================================================================
-int (**sub_7F8030(void *a1))(int)
-{
-  reinterpret_cast<SlideControl *>(a1)->SlideControl::OnProcessTouchRelease(0);
-  return nullptr;
-}
 // ----------------------------------------------------------------------------
 // Function: sub_7F8AE0  (binary VA: 0x7f8ae0)
 // Original: sub_7F8AE0
@@ -1066,16 +999,6 @@ int sub_800AD0(int a1, int a2, char *a3, int a4)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_800BE0  (binary VA: 0x800be0)
-// Original: sub_800BE0
-// ----------------------------------------------------------------------------
-int sub_800BE0(uint32_t *a1, int a2, int a3)
-{
-  reinterpret_cast<SlideControl *>(a1)->SlideControl::SetSlideControl(a2, a3);
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_800CB0  (binary VA: 0x800cb0)
 // Original: sub_800CB0
 // ----------------------------------------------------------------------------
@@ -1264,16 +1187,6 @@ int sub_808F10()
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_8092B0  (binary VA: 0x8092b0)
-// Original: sub_8092B0
-// ----------------------------------------------------------------------------
-int sub_8092B0(void *a1, unsigned int a2)
-{
-  reinterpret_cast<HudScreen *>(a1)->HudScreen::OnProcessTouchRelease(static_cast<int>(a2));
-  return static_cast<int>(a2);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_80BA60  (binary VA: 0x80ba60)
 // Original: sub_80BA60
 // ----------------------------------------------------------------------------
@@ -1391,35 +1304,6 @@ uint32_t * sub_80C1A0(const void *a1_ptr, int a2, int a3)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_80C490  (binary VA: 0x80c490)
-// Original: sub_80C490
-// ----------------------------------------------------------------------------
-unsigned int sub_80C490(int a1)
-{
-  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_80c490)((uint32_t)a1);
-}
-
-// Address:   0x80d9a0 (size: 90 bytes)
-// Symbol:    sub_80D9A0
-// Demangled: sub_80D9A0
-// ============================================================================
-int (**sub_80D9A0(void *a1))(int)
-{
-  static_cast<HudScreen *>(a1)->HudScreen::~HudScreen();
-  return nullptr;
-}
-// ----------------------------------------------------------------------------
-// Function: sub_80E520  (binary VA: 0x80e520)
-// Original: sub_80E520
-// ----------------------------------------------------------------------------
-void sub_80E520(void *a1)
-{
-  auto *self = reinterpret_cast<HudScreen *>(a1);
-  self->HudScreen::~HudScreen();
-  opDelete(self);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_818830  (binary VA: 0x818830)
 // Original: sub_818830
 // ----------------------------------------------------------------------------
@@ -1478,30 +1362,6 @@ void sub_818AD0(uint32_t *a1)
   *a1 = (uint32_t)(uintptr_t)(&off_204B178);
   opDelete(a1);
 }
-
-// Address:   0x81a880 (size: 34 bytes)
-// Symbol:    sub_81A880
-// Demangled: sub_81A880
-// ============================================================================
-int (**sub_81A880(uint32_t *a1))(int)
-{
-  reinterpret_cast<SlideControl *>(a1)->SlideControl::~SlideControl();
-  return nullptr;
-}
-
-
-// ============================================================================
-// ----------------------------------------------------------------------------
-// Function: sub_81A950  (binary VA: 0x81a950)
-// Original: sub_81A950
-// ----------------------------------------------------------------------------
-void sub_81A950(uint32_t *a1)
-{
-  auto *self = reinterpret_cast<SlideControl *>(a1);
-  self->SlideControl::~SlideControl();
-  opDelete(self);
-}
-
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
 #include "Core/Utils/G4VtableBind.h"

@@ -48,26 +48,6 @@ GraphicHUD::~GraphicHUD()
 // Moved verbatim from TU11_SwfHudAndMinimap.cpp (Stage 1 Wave 2A Move)
 // ============================================================================
 // ----------------------------------------------------------------------------
-// Function: sub_7F3FE0  (binary VA: 0x7f3fe0)
-// Original: sub_7F3FE0
-// ----------------------------------------------------------------------------
-uint32_t * sub_7F3FE0(uint32_t *a1)
-{
-  reinterpret_cast<GraphicHUD *>(a1)->GraphicHUD::~GraphicHUD();
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7F4190  (binary VA: 0x7f4190)
-// Original: sub_7F4190
-// ----------------------------------------------------------------------------
-void sub_7F4190(uint32_t *a1)
-{
-  reinterpret_cast<GraphicHUD *>(a1)->GraphicHUD::~GraphicHUD();
-  opDelete(a1);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_801BA0  (binary VA: 0x801ba0)
 // Original: sub_801BA0
 // ----------------------------------------------------------------------------
@@ -324,27 +304,6 @@ int sub_801FD0(int a1, int a2)
     return G4_VCALL<int>(result, 64, a2);
   return result;
 }
-
-// ----------------------------------------------------------------------------
-// Function: sub_818810  (binary VA: 0x818810)
-// Original: sub_818810
-// ----------------------------------------------------------------------------
-uint32_t * sub_818810(uint32_t *a1)
-{
-  reinterpret_cast<IGraphicHUD *>(a1)->IGraphicHUD::~IGraphicHUD();
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_818B00  (binary VA: 0x818b00)
-// Original: sub_818B00
-// ----------------------------------------------------------------------------
-void sub_818B00(uint32_t *a1)
-{
-  reinterpret_cast<IGraphicHUD *>(a1)->IGraphicHUD::~IGraphicHUD();
-  opDelete(a1);
-}
-
 
 // === P3A_VTABLE_BIND_BEGIN (Moved from CoreAppBridges.cpp) ===
 #include "Core/Utils/G4VtableBind.h"

@@ -211,25 +211,6 @@ bool Lock::isLevelObjectSelectable(LevelObject *obj) const
 // ============================================================================
 
 // ----------------------------------------------------------------------------
-// Function: sub_7F3BF0  (binary VA: 0x7f3bf0)
-// Original: sub_7F3BF0
-// ----------------------------------------------------------------------------
-int sub_7F3BF0(void *a1)
-{
-  reinterpret_cast<Lock *>(a1)->Lock::Poke();
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7F4240  (binary VA: 0x7f4240)
-// Original: sub_7F4240
-// ----------------------------------------------------------------------------
-int16_t sub_7F4240(int a1, int a2)
-{
-  return (int16_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_7f4240)((uint32_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_7F8DA0  (binary VA: 0x7f8da0)
 // Original: sub_7F8DA0
 // ----------------------------------------------------------------------------
@@ -327,73 +308,6 @@ void sub_7FDAD0(int a1, int a2, int a3)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_7FDD30  (binary VA: 0x7fdd30)
-// Original: sub_7FDD30
-// ----------------------------------------------------------------------------
-uint8_t * sub_7FDD30(uint32_t *a1)
-{
-  return (uint8_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7fdd30)((uint32_t)(uintptr_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FDF00  (binary VA: 0x7fdf00)
-// Original: sub_7FDF00
-// ----------------------------------------------------------------------------
-int sub_7FDF00(void *a1, char a2)
-{
-  reinterpret_cast<Lock *>(a1)->SetVisible(a2 != 0);
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FDFC0  (binary VA: 0x7fdfc0)
-// Original: sub_7FDFC0
-// ----------------------------------------------------------------------------
-const void *sub_7FDFC0(void *a1, int a2)
-{
-  reinterpret_cast<Lock *>(a1)->SetMode(a2);
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FE060  (binary VA: 0x7fe060)
-// Original: sub_7FE060
-// ----------------------------------------------------------------------------
-int sub_7FE060(void *a1, int a2)
-{
-  float f = 0.0f;
-  std::memcpy(&f, &a2, sizeof(f));
-  reinterpret_cast<Lock *>(a1)->SetHealthPercent(f);
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FE0B0  (binary VA: 0x7fe0b0)
-// Original: sub_7FE0B0
-// ----------------------------------------------------------------------------
-int sub_7FE0B0(void *a1, int a2)
-{
-  float f = 0.0f;
-  std::memcpy(&f, &a2, sizeof(f));
-  reinterpret_cast<Lock *>(a1)->SetPrecision(f);
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FE100  (binary VA: 0x7fe100)
-// Original: sub_7FE100
-// ----------------------------------------------------------------------------
-int sub_7FE100(void *a1, int a2, int a3)
-{
-  float fx = 0.0f;
-  float fy = 0.0f;
-  std::memcpy(&fx, &a2, sizeof(fx));
-  std::memcpy(&fy, &a3, sizeof(fy));
-  reinterpret_cast<Lock *>(a1)->SetScale(fx, fy);
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_7FE1A0  (binary VA: 0x7fe1a0)
 // Original: sub_7FE1A0
 // ----------------------------------------------------------------------------
@@ -410,54 +324,6 @@ int sub_7FE1B0(int a1, int16_t *a2)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_7fe1b0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FE690  (binary VA: 0x7fe690)
-// Original: sub_7FE690
-// ----------------------------------------------------------------------------
-int sub_7FE690(int a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7fe690)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FE750  (binary VA: 0x7fe750)
-// Original: sub_7FE750
-// ----------------------------------------------------------------------------
-int sub_7FE750(int a1, uint8_t *a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_7fe750)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_80D210  (binary VA: 0x80d210)
-// Original: sub_80D210
-// ----------------------------------------------------------------------------
-void sub_80D210(int a1)
-{
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_80d210)((uint32_t)a1);
-}
-
-// Address:   0x81a8e0 (size: 108 bytes)
-// Symbol:    sub_81A8E0
-// Demangled: sub_81A8E0
-// ============================================================================
-int (**sub_81A8E0(uint32_t *a1))(int)
-{
-  reinterpret_cast<Lock *>(a1)->Lock::~Lock();
-  return nullptr;
-}
-// ----------------------------------------------------------------------------
-// Function: sub_81A9F0  (binary VA: 0x81a9f0)
-// Original: sub_81A9F0
-// ----------------------------------------------------------------------------
-void sub_81A9F0(uint32_t *a1)
-{
-  auto *self = reinterpret_cast<Lock *>(a1);
-  self->Lock::~Lock();
-  opDelete(self);
-}
-
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
 #include "Core/Utils/G4VtableBind.h"

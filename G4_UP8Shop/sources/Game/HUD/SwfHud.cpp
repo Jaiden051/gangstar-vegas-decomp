@@ -259,7 +259,6 @@ int sub_7FA0A0(int a1, gameswf::CharacterHandle::Self *a2);
 int sub_7FB320(void *a1, gameswf::CharacterHandle::Self *a2, char a3);
 int sub_802540(int a1, gameswf::CharacterHandle::Self *a2);
 gameswf::CharacterHandle::Self * sub_8026F0(gameswf::CharacterHandle::Self *a1, int a2, char *a3, char *a4);
-void sub_8036C0(int a1, char *a2, gameswf::ASValue::Self *a3, int *a4, char *a5, int a6);
 int sub_8039B0(void *a1, gameswf::CharacterHandle::Self *a2, char a3, char a4);
 int sub_804120(void *a1, gameswf::CharacterHandle::Self *a2, gameswf::Self *a3, void (*a4)(const gameswf::ASNativeEventState::Self *), char a5, int a6);
 void sub_8093E0(char *a1, gameswf::CharacterHandle::Self *a2, int a3, int a4, int a5, char a6, int a7);
@@ -273,16 +272,6 @@ uint32_t * sub_774460(uint32_t *a1)
 {
   reinterpret_cast<SwfHostInterface *>(a1)->SwfHostInterface::~SwfHostInterface();
   return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_779AD0  (binary VA: 0x779ad0)
-// Original: SwfHostInterface::~SwfHostInterface() [deleting]
-// ----------------------------------------------------------------------------
-void sub_779AD0(uint32_t *a1)
-{
-  reinterpret_cast<SwfHostInterface *>(a1)->SwfHostInterface::~SwfHostInterface();
-  opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -2780,15 +2769,6 @@ void sub_803620(void *a1_ptr, char *s, char a3, char *a4, char *a5)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_8036C0  (binary VA: 0x8036c0)
-// Original: sub_8036C0
-// ----------------------------------------------------------------------------
-void sub_8036C0(int a1, char *a2, gameswf::ASValue::Self *a3, int *a4, char *a5, int a6)
-{
-  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_8036c0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)a6);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_8038B0  (binary VA: 0x8038b0)
 // Original: sub_8038B0
 // ----------------------------------------------------------------------------
@@ -3362,45 +3342,6 @@ LABEL_7:
   return a1;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_80B250  (binary VA: 0x80b250)
-// Original: sub_80B250
-// ----------------------------------------------------------------------------
-int sub_80B250(float *a1, int a2, int a3, char a4, int a5)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_80b250)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_813200  (binary VA: 0x813200)
-// Original: sub_813200
-// ----------------------------------------------------------------------------
-int sub_813200(int a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_813200)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_8132A0  (binary VA: 0x8132a0)
-// Original: sub_8132A0
-// ----------------------------------------------------------------------------
-int sub_8132A0(int a1)
-{
-  return sub_8132C0(a1 - 344);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_8132B0  (binary VA: 0x8132b0)
-// Original: sub_8132B0
-// ----------------------------------------------------------------------------
-int sub_8132B0(int a1)
-{
-  return sub_8132C0(a1 - 4);
-}
-
-
-
-// ============================================================================
 // Address:   0x8132c0 (size: 501 bytes)
 // Symbol:    sub_8132C0
 // Demangled: Game::SwfHud::~SwfHud() [base]
@@ -3410,24 +3351,6 @@ void ( **sub_8132C0(int a1))()
   reinterpret_cast<Game::SwfHud *>(static_cast<uintptr_t>(a1))->Game::SwfHud::~SwfHud();
   return (void (**)())(uintptr_t)(((uint32_t)(uintptr_t)&off_205B6A8));
 }
-// ----------------------------------------------------------------------------
-// Function: sub_8134C0  (binary VA: 0x8134c0)
-// Original: sub_8134C0
-// ----------------------------------------------------------------------------
-int sub_8134C0(int a1)
-{
-  return ((sub_8134E0((void *)(a1 - 344))), (int)0);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_8134D0  (binary VA: 0x8134d0)
-// Original: sub_8134D0
-// ----------------------------------------------------------------------------
-int sub_8134D0(int a1)
-{
-  return ((sub_8134E0((void *)(a1 - 4))), (int)0);
-}
-
 // ----------------------------------------------------------------------------
 // Function: sub_8134E0  (binary VA: 0x8134e0)
 // Original: Game::SwfHud::~SwfHud() [deleting]

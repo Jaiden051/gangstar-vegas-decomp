@@ -245,35 +245,6 @@ void sub_80F630(int a1, gameswf::CharacterHandle::Self *a2, int a3);
 void sub_812060(gameswf::Self *a1, int a2);
 
 // ----------------------------------------------------------------------------
-// Function: sub_7F3C40  (binary VA: 0x7f3c40)
-// Original: MiniMap::Poke()
-// ----------------------------------------------------------------------------
-int sub_7F3C40(int a1)
-{
-  reinterpret_cast<MiniMap *>(static_cast<uintptr_t>(a1))->MiniMap::Poke();
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7F4A50  (binary VA: 0x7f4a50)
-// Original: MiniMap::OnAttachObject(int)
-// ----------------------------------------------------------------------------
-void sub_7F4A50(uint32_t *a1, int a2)
-{
-  reinterpret_cast<MiniMap *>(a1)->MiniMap::OnAttachObject(a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7F58B0  (binary VA: 0x7f58b0)
-// Original: MiniMap::CurrentModeChanged(uint32_t)
-// ----------------------------------------------------------------------------
-char sub_7F58B0(int a1, char a2)
-{
-  reinterpret_cast<MiniMap *>(static_cast<uintptr_t>(a1))->MiniMap::CurrentModeChanged(static_cast<uint8_t>(a2));
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_7FE7F0  (binary VA: 0x7fe7f0)
 // Original: sub_7FE7F0
 // ----------------------------------------------------------------------------
@@ -724,34 +695,6 @@ int sub_80D6E0(int *a1)
     result = (*(int (**)(int))(*(uint32_t *)result + 4))(a1[46]);
   a1[46] = 0;
   return result;
-}
-
-// Address:   0x80e080 (size: 161 bytes)
-// Symbol:    sub_80E080
-// Demangled: MiniMap::~MiniMap() [D1]
-// ============================================================================
-int (**sub_80E080(int *a1))(int)
-{
-  reinterpret_cast<MiniMap *>(a1)->MiniMap::~MiniMap();
-  return nullptr;
-}
-// ----------------------------------------------------------------------------
-// Function: sub_80E3E0  (binary VA: 0x80e3e0)
-// Original: MiniMap::~MiniMap() [D0]
-// ----------------------------------------------------------------------------
-void sub_80E3E0(int *a1)
-{
-  reinterpret_cast<MiniMap *>(a1)->MiniMap::~MiniMap();
-  opDelete(a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_80E7A0  (binary VA: 0x80e7a0)
-// Original: MiniMap::OnDetachObject(int)
-// ----------------------------------------------------------------------------
-void sub_80E7A0(uint32_t *a1, int a2)
-{
-  reinterpret_cast<MiniMap *>(a1)->MiniMap::OnDetachObject(a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1313,16 +1256,6 @@ LABEL_32:
   }
   while ( v34 != 7 );
   return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_8113F0  (binary VA: 0x8113f0)
-// Original: MiniMap::update(int)
-// ----------------------------------------------------------------------------
-int sub_8113F0(int a1, int a2)
-{
-  reinterpret_cast<MiniMap *>(static_cast<uintptr_t>(a1))->MiniMap::update(a2);
-  return 0;
 }
 
 // ----------------------------------------------------------------------------

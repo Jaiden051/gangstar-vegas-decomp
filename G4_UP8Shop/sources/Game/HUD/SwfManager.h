@@ -32,6 +32,23 @@ public:
     static SwfManager *GetInstance(); // 0x732ce0
     static void VerifyLayout();
 
+    // Member methods extracted from TU09 (Stage 1 Wave 2A)
+    void      UnloadPendingMenus();                                                // 0x71ba70 (x86 regparm(1))
+    void      DrawMenus();                                                         // 0x733020 [g4r]
+    void      Update(int32_t dt);                                                  // 0x733680 (phantom long double removed)
+    void      UnloadAllMenusImmediate();                                           // 0x733860 [g4r]
+    void      UnloadMenu(uint32_t menuId);                                         // 0x733930
+    void      OnMenuLoaded(void *renderFx);                                        // 0x7339a0 [g4r]
+    bool      IsMenuLoaded(uint32_t menuId) const;                                 // 0x733a40
+    MenuInfo *GetMenuInfo(uint32_t menuId) const;                                  // 0x733a60
+    MenuInfo *GetTopMenuInfo() const;                                              // 0x733a80
+    int32_t   GetTopMenuId() const;                                                // 0x733aa0
+    int32_t   FindMenuIdByFlashFX(const void *flashFx) const;                      // 0x733ad0
+    void      SetControllersEnabled(void *renderFx, int32_t count, bool enabled);  // 0x733b30
+    void      NotifyHudOfMenuState(MenuInfo *menuInfo);                            // 0x733ba0
+    void      ResetAllMenuRoots();                                                 // 0x733c70
+    void     *LoadMenu(uint32_t menuId, bool unloadOthers, int32_t controllerCount); // 0x767e40
+
     G4SharedPtrRaw m_menus[5];            // +0x00..+0x27 (5x boost::shared_ptr<MenuInfo>, 40 B)
     G4VectorRaw    m_menuStack;           // +0x28..+0x33 (std::vector<boost::shared_ptr<MenuInfo>>)
     bool           m_needUnload;          // +0x34 (init false)

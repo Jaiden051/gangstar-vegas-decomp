@@ -82,36 +82,6 @@ void VirtualButton::OnProcessTouchRelease(int /*touchId*/)
 // ============================================================================
 
 // ----------------------------------------------------------------------------
-// Function: sub_7F6F00  (binary VA: 0x7f6f00)
-// Original: VirtualButton::OnProcessTouchRelease(int)
-// ----------------------------------------------------------------------------
-int sub_7F6F00(uint32_t *a1)
-{
-  reinterpret_cast<VirtualButton *>(a1)->VirtualButton::OnProcessTouchRelease(0);
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7F7140  (binary VA: 0x7f7140)
-// Original: VirtualButton::update(int)
-// ----------------------------------------------------------------------------
-int sub_7F7140(uint32_t *a1, int a2)
-{
-  reinterpret_cast<VirtualButton *>(a1)->VirtualButton::update(a2);
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7F7240  (binary VA: 0x7f7240)
-// Original: VirtualButton::OnProcessTouch(int)
-// ----------------------------------------------------------------------------
-uint32_t * sub_7F7240(uint32_t *a1)
-{
-  reinterpret_cast<VirtualButton *>(a1)->VirtualButton::OnProcessTouch(0);
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_8014A0  (binary VA: 0x8014a0)
 // Original: VirtualButton::VirtualButton(GraphicHUD*, const char*, EvVButton::ButtonType::Type, bool, bool)
 // ----------------------------------------------------------------------------
@@ -125,29 +95,6 @@ int sub_8014A0(uint32_t *a1, int a2, char *a3, int a4, char a5, uint8_t a6)
       a6 != 0);
   return a4;
 }
-
-// Address:   0x81a8b0 (size: 34 bytes)
-// Symbol:    sub_81A8B0
-// Demangled: VirtualButton::~VirtualButton() [D1]
-// ============================================================================
-int (**sub_81A8B0(uint32_t *a1))(int)
-{
-  reinterpret_cast<VirtualButton *>(a1)->VirtualButton::~VirtualButton();
-  return nullptr;
-}
-
-
-// ============================================================================
-// ----------------------------------------------------------------------------
-// Function: sub_81A9A0  (binary VA: 0x81a9a0)
-// Original: VirtualButton::~VirtualButton() [D0]
-// ----------------------------------------------------------------------------
-void sub_81A9A0(uint32_t *a1)
-{
-  reinterpret_cast<VirtualButton *>(a1)->VirtualButton::~VirtualButton();
-  opDelete(a1);
-}
-
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
 #include "Core/Utils/G4VtableBind.h"

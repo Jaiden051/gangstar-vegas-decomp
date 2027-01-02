@@ -78,6 +78,7 @@ public:
     const char *DBG_GetVisibilitySource() const;                         // 0x7fd8f0
     void DetachObject(LevelObject *obj);                                 // 0x80d500
     void AttachObject(LevelObject *obj);                                 // 0x80edd0
+    void PruneNullAttachedObjects();                                     // 0x80ed10
 
     static const char *GetTargetNameDefault();
     static void VerifyLayout();

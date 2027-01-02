@@ -44,6 +44,7 @@ public:
     int GetMode() const;                                           // 0x7fe1a0
     LevelObject *GetSwipedTarget(const G4Vector2s &delta) const;   // 0x7fe1b0 [g4r]
     bool isLevelObjectSelectable(LevelObject *obj) const;          // 0x7fe750 [g4r]
+    void SetTargetInternal(LevelObject *target);                   // 0x7f8da0 [g4r]
 
     static void VerifyLayout();
 

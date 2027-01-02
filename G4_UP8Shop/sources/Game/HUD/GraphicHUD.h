@@ -67,6 +67,29 @@ public:
     explicit GraphicHUD(IGraphicHUD *impl);                             // C1: 0x801ba0
     virtual ~GraphicHUD();                                              // [0..1] D1 (0x7f3fe0), D0 (0x7f4190)
 
+    // Forwarding wrappers to m_impl (extracted from TU11, Stage 1 Wave 2A)
+    void    Initialize();                                                                       // 0x801be0
+    void    Finalize();                                                                         // 0x801c00
+    void    ReleaseControllerId(int32_t id);                                                    // 0x801c20
+    void    SetVisible(const char *name, bool vis, const char *ctx = nullptr);                  // 0x801c50
+    bool    IsVisible(const char *name, const char *ctx = nullptr);                             // 0x801c90
+    void    CallMethod(const char *name, const char *method, const int32_t &argc,
+                       const char *ctx, const int32_t *args);                                   // 0x801cc0
+    void    Execute(const char *name, bool flag, const char *arg, const char *ctx = nullptr);   // 0x801d10
+    int32_t GetValue(const char *name, const char *prop, const char *ctx, bool flag);           // 0x801d60
+    void    GetBound(const char *name, bool flag, G4Rectf &outRect, const char *ctx = nullptr); // 0x801db0
+    void    SetTransparency(const char *name, float alpha, const char *ctx = nullptr);          // 0x801e00
+    void    InitElement(const char *name, const char *ctx = nullptr);                           // 0x801e40
+    void    SetPosition(float x, float y, const char *name, const char *ctx = nullptr);         // 0x801e70
+    void    GlobalToLocal(const char *name, int32_t x, int32_t y,
+                          int32_t &outX, int32_t &outY, bool flag);                             // 0x801eb0
+    void    LocalToGlobal(const char *name, int32_t x, int32_t y,
+                          int32_t &outX, int32_t &outY, bool flag);                             // 0x801f00
+    void    RegisterTouchEvent(const char *name, HudElement *elem, const char *ctx = nullptr);  // 0x801f50
+    bool    SetWorldToScreenPosition(const G4Vec3f &pos, const char *name,
+                                     bool clamp, void *smoothVal);                              // 0x801f90
+    void    GetViewport(G4Rectf &outRect);                                                      // 0x801fd0
+
     static void VerifyLayout();
 
     IGraphicHUD *m_impl;                                                // +0x04

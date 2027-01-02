@@ -491,61 +491,6 @@ void HudElement::AttachObject(LevelObject *obj)
 // ============================================================================
 
 // ----------------------------------------------------------------------------
-// Function: nullsub_266  (binary VA: 0x7f3b38)
-// Original: nullsub_266
-// ----------------------------------------------------------------------------
-void nullsub_266()
-{
-  ;
-}
-
-// ----------------------------------------------------------------------------
-// Function: nullsub_267  (binary VA: 0x7f3b48)
-// Original: nullsub_267
-// ----------------------------------------------------------------------------
-void nullsub_267()
-{
-  ;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7F3B50  (binary VA: 0x7f3b50)
-// Original: HudElement::lock(bool)
-// ----------------------------------------------------------------------------
-int sub_7F3B50(int a1, char a2)
-{
-  reinterpret_cast<HudElement *>(static_cast<uintptr_t>(a1))->HudElement::lock(a2 != 0);
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: nullsub_268  (binary VA: 0x7f4008)
-// Original: nullsub_268
-// ----------------------------------------------------------------------------
-void nullsub_268()
-{
-  ;
-}
-
-// ----------------------------------------------------------------------------
-// Function: nullsub_269  (binary VA: 0x7f4018)
-// Original: nullsub_269
-// ----------------------------------------------------------------------------
-void nullsub_269()
-{
-  ;
-}
-
-// ----------------------------------------------------------------------------
-// Function: nullsub_270  (binary VA: 0x7f4028)
-// Original: nullsub_270
-// ----------------------------------------------------------------------------
-void nullsub_270()
-{
-  ;
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_7F60A0  (binary VA: 0x7f60a0)
 // Original: HudElement::HudElement(GraphicHUD*, const char*, bool, nullptr, bool, bool) [constprop]
 // ----------------------------------------------------------------------------
@@ -564,26 +509,6 @@ char * sub_7F60A0(int a1, int a2, char *src, char a4, char a5, char *a6)
 
 
 // ============================================================================
-// ----------------------------------------------------------------------------
-// Function: sub_7F6410  (binary VA: 0x7f6410)
-// Original: non-virtual thunk to HudElement::processTouchRelease(int)
-// ----------------------------------------------------------------------------
-int sub_7F6410(int a1, int a2)
-{
-  reinterpret_cast<HudElement *>(static_cast<uintptr_t>(a1) - 4u)->HudElement::processTouchRelease(a2);
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7F6420  (binary VA: 0x7f6420)
-// Original: HudElement::processTouchRelease(int)
-// ----------------------------------------------------------------------------
-int sub_7F6420(int *a1, int a2)
-{
-  reinterpret_cast<HudElement *>(a1)->HudElement::processTouchRelease(a2);
-  return 0;
-}
-
 // ----------------------------------------------------------------------------
 // Function: sub_7F8910  (binary VA: 0x7f8910)
 // Original: sub_7F8910
@@ -636,16 +561,6 @@ void sub_7FCB30(int a1, int a2)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_7FCB80  (binary VA: 0x7fcb80)
-// Original: HudElement::blink(bool, bool)
-// ----------------------------------------------------------------------------
-int sub_7FCB80(uint32_t *a1, uint8_t a2, uint8_t a3)
-{
-  reinterpret_cast<HudElement *>(a1)->HudElement::blink(a2 != 0, a3 != 0);
-  return a2;
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_7FCBE0  (binary VA: 0x7fcbe0)
 // Original: HudElement::hide()
 // ----------------------------------------------------------------------------
@@ -666,17 +581,6 @@ unsigned int sub_7FCC60(uint32_t *a1)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_7FD3D0  (binary VA: 0x7fd3d0)
-// Original: HudElement::GetCurrentPosition(int, int) const
-// ----------------------------------------------------------------------------
-int sub_7FD3D0(int a1, int a2, int a3, int a4)
-{
-  G4Vector2i pos = reinterpret_cast<const HudElement *>(static_cast<uintptr_t>(a2))->HudElement::GetCurrentPosition(a3, a4);
-  std::memcpy(reinterpret_cast<void *>(static_cast<uintptr_t>(a1)), &pos, sizeof(pos));
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_7FD410  (binary VA: 0x7fd410)
 // Original: HudElement::SetCurrentPosition(int, int)
 // ----------------------------------------------------------------------------
@@ -687,42 +591,12 @@ int sub_7FD410(uint32_t *a1, int a2, int a3)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_7FD4D0  (binary VA: 0x7fd4d0)
-// Original: HudElement::ResetPositionToDefault()
-// ----------------------------------------------------------------------------
-int sub_7FD4D0(uint32_t *a1)
-{
-  reinterpret_cast<HudElement *>(a1)->HudElement::ResetPositionToDefault();
-  return static_cast<int>(reinterpret_cast<uintptr_t>(a1));
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_7FD530  (binary VA: 0x7fd530)
 // Original: HudElement::ShowHighlight()
 // ----------------------------------------------------------------------------
 int sub_7FD530(uint32_t *a1)
 {
   reinterpret_cast<HudElement *>(a1)->HudElement::ShowHighlight();
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FD590  (binary VA: 0x7fd590)
-// Original: non-virtual thunk to HudElement::processTouch(int)
-// ----------------------------------------------------------------------------
-int sub_7FD590(int a1, int a2)
-{
-  reinterpret_cast<HudElement *>(static_cast<uintptr_t>(a1) - 4u)->HudElement::processTouch(a2);
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FD5A0  (binary VA: 0x7fd5a0)
-// Original: HudElement::processTouch(int)
-// ----------------------------------------------------------------------------
-int sub_7FD5A0(uint32_t *a1, int a2)
-{
-  reinterpret_cast<HudElement *>(a1)->HudElement::processTouch(a2);
   return 0;
 }
 
@@ -757,24 +631,6 @@ int sub_7FD720(int a1, int a2)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_7FD760  (binary VA: 0x7fd760)
-// Original: HudElement::GetFeatureKey(bool) const
-// ----------------------------------------------------------------------------
-const char * sub_7FD760(int a1, char a2)
-{
-  return reinterpret_cast<const HudElement *>(static_cast<uintptr_t>(a1))->HudElement::GetFeatureKey(a2 != 0);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FD7F0  (binary VA: 0x7fd7f0)
-// Original: HudElement::IsFeatureEnabled() const
-// ----------------------------------------------------------------------------
-int sub_7FD7F0(int a1)
-{
-  return reinterpret_cast<const HudElement *>(static_cast<uintptr_t>(a1))->HudElement::IsFeatureEnabled() ? 1 : 0;
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_7FD8E0  (binary VA: 0x7fd8e0)
 // Original: HudElement::DBG_SetVisibilitySource(const std::string&)
 // ----------------------------------------------------------------------------
@@ -783,18 +639,6 @@ void sub_7FD8E0()
   ;
 }
 
-// ----------------------------------------------------------------------------
-// Function: nullsub_271  (binary VA: 0x7fd908)
-// Original: nullsub_271
-// ----------------------------------------------------------------------------
-void nullsub_271()
-{
-  ;
-}
-
-
-
-// ============================================================================
 // ----------------------------------------------------------------------------
 // Function: sub_80D500  (binary VA: 0x80d500)
 // Original: HudElement::DetachObject(LevelObject*)
@@ -814,19 +658,6 @@ int (**sub_80D840(uint32_t *a1))(int)
   reinterpret_cast<HudElement *>(a1)->HudElement::~HudElement();
   return nullptr;
 }
-
-
-// ============================================================================
-// ----------------------------------------------------------------------------
-// Function: sub_80DA00  (binary VA: 0x80da00)
-// Original: HudElement::~HudElement() [D0]
-// ----------------------------------------------------------------------------
-void sub_80DA00(uint32_t *a1)
-{
-  reinterpret_cast<HudElement *>(a1)->HudElement::~HudElement();
-  opDelete(a1);
-}
-
 
 
 // ============================================================================
@@ -892,180 +723,6 @@ int sub_80EDD0(uint32_t *a1, int a2)
   reinterpret_cast<HudElement *>(a1)->HudElement::AttachObject(
       reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2)));
   return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: nullsub_274  (binary VA: 0x8186b8)
-// Original: nullsub_274
-// ----------------------------------------------------------------------------
-void nullsub_274()
-{
-  ;
-}
-
-// ----------------------------------------------------------------------------
-// Function: nullsub_275  (binary VA: 0x8186c8)
-// Original: nullsub_275
-// ----------------------------------------------------------------------------
-void nullsub_275()
-{
-  ;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_8186D0  (binary VA: 0x8186d0)
-// Original: HudElement::isVisible() const
-// ----------------------------------------------------------------------------
-int sub_8186D0(int a1)
-{
-  return reinterpret_cast<const HudElement *>(static_cast<uintptr_t>(a1))->HudElement::isVisible() ? 1 : 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_8186E0  (binary VA: 0x8186e0)
-// Original: HudElement::isBlinking() const
-// ----------------------------------------------------------------------------
-bool sub_8186E0(int a1)
-{
-  return reinterpret_cast<const HudElement *>(static_cast<uintptr_t>(a1))->HudElement::isBlinking();
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_8186F0  (binary VA: 0x8186f0)
-// Original: HudElement::isLocked() const
-// ----------------------------------------------------------------------------
-bool sub_8186F0(int a1)
-{
-  return reinterpret_cast<const HudElement *>(static_cast<uintptr_t>(a1))->HudElement::isLocked();
-}
-
-// ----------------------------------------------------------------------------
-// Function: nullsub_276  (binary VA: 0x818708)
-// Original: nullsub_276
-// ----------------------------------------------------------------------------
-void nullsub_276()
-{
-  ;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_818710  (binary VA: 0x818710)
-// Original: non-virtual thunk to HudElement::isUsed(int) const
-// ----------------------------------------------------------------------------
-int sub_818710(int a1)
-{
-  return reinterpret_cast<const HudElement *>(static_cast<uintptr_t>(a1) - 4u)->HudElement::isUsed(0) ? 1 : 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_818720  (binary VA: 0x818720)
-// Original: HudElement::isUsed(int) const
-// ----------------------------------------------------------------------------
-bool sub_818720(int a1)
-{
-  return reinterpret_cast<const HudElement *>(static_cast<uintptr_t>(a1))->HudElement::isUsed(0);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_818730  (binary VA: 0x818730)
-// Original: HudElement::setUsed(bool)
-// ----------------------------------------------------------------------------
-int sub_818730(int a1, char a2)
-{
-  reinterpret_cast<HudElement *>(static_cast<uintptr_t>(a1))->HudElement::setUsed(a2 != 0);
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_818750  (binary VA: 0x818750)
-// Original: HudElement::GetTargetName() const
-// ----------------------------------------------------------------------------
-int sub_818750()
-{
-  return static_cast<int>(reinterpret_cast<uintptr_t>(HudElement::GetTargetNameDefault()));
-}
-
-// ----------------------------------------------------------------------------
-// Function: nullsub_277  (binary VA: 0x818768)
-// Original: nullsub_277
-// ----------------------------------------------------------------------------
-void nullsub_277()
-{
-  ;
-}
-
-// ----------------------------------------------------------------------------
-// Function: nullsub_278  (binary VA: 0x818778)
-// Original: nullsub_278
-// ----------------------------------------------------------------------------
-void nullsub_278()
-{
-  ;
-}
-
-// ----------------------------------------------------------------------------
-// Function: nullsub_279  (binary VA: 0x818788)
-// Original: nullsub_279
-// ----------------------------------------------------------------------------
-void nullsub_279()
-{
-  ;
-}
-
-// ----------------------------------------------------------------------------
-// Function: nullsub_280  (binary VA: 0x818798)
-// Original: nullsub_280
-// ----------------------------------------------------------------------------
-void nullsub_280()
-{
-  ;
-}
-
-// ----------------------------------------------------------------------------
-// Function: nullsub_281  (binary VA: 0x8187a8)
-// Original: nullsub_281
-// ----------------------------------------------------------------------------
-void nullsub_281()
-{
-  ;
-}
-
-// ----------------------------------------------------------------------------
-// Function: nullsub_282  (binary VA: 0x8187b8)
-// Original: nullsub_282
-// ----------------------------------------------------------------------------
-void nullsub_282()
-{
-  ;
-}
-
-// ----------------------------------------------------------------------------
-// Function: nullsub_283  (binary VA: 0x8187c8)
-// Original: nullsub_283
-// ----------------------------------------------------------------------------
-void nullsub_283()
-{
-  ;
-}
-
-// ----------------------------------------------------------------------------
-// Function: nullsub_284  (binary VA: 0x8187d8)
-// Original: nullsub_284
-// ----------------------------------------------------------------------------
-void nullsub_284()
-{
-  ;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_8187E0  (binary VA: 0x8187e0)
-// Original: HudElement::OnGetCurrentPosition(int, int) const
-// ----------------------------------------------------------------------------
-uint32_t * sub_8187E0(uint32_t *a1, int a2, int a3, int a4)
-{
-  G4Vector2i pos = reinterpret_cast<const HudElement *>(static_cast<uintptr_t>(a2))->HudElement::OnGetCurrentPosition(a3, a4);
-  std::memcpy(a1, &pos, sizeof(pos));
-  return a1;
 }
 
 // ----------------------------------------------------------------------------

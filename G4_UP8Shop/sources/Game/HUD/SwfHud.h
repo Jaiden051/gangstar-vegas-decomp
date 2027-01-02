@@ -95,6 +95,24 @@ public:
     uint32_t       m_word1DC;           // +0x1dc (476)
     void          *m_renderer;          // +0x1e0 (480)
     float          m_bounds[4];         // +0x1e4 (484..499)
+
+    // Internal SwfHud helpers extracted from TU11 (Stage 1 Wave 2A)
+    bool        OnOpenMenuCallback();                                              // 0x802000
+    void        FindOrCacheCharacter(void *outHandle, const char *name, const char *ctx); // 0x8026f0
+    void        UpdateElementTouchListeners(void *charHandle, bool enable);        // 0x8039b0
+    void        AddSingleEventListener(void *charHandle, const char *eventName, void *cb); // 0x804120
+    void        BindMouseDownListener(void *charHandle);                           // 0x8093e0
+    HudElement *FindHudElementByNameFallback(void *charHandle);                    // 0x809500
+    HudElement *FindHudElementByCharacter(void *charHandle);                       // 0x7fa0a0
+    void        BindTouchListeners(void *charHandle);                              // 0x7fb320
+    void        SetTouchedTarget(int32_t controllerId, void *charHandle);          // 0x7fb550
+    void        UpdateTouchedTargetState(int32_t controllerId, bool active);       // 0x7fb890
+    G4Vec3f    *ProjectPointToHud(G4Vec3f *outPos, const G4Vec3f *worldPos, bool clamp); // 0x80aad0
 };
 
 } // namespace Game
+
+// Shared world-to-screen / matrix helpers extracted from TU11 (Stage 1 Wave 2A)
+// Note: ProjectWorldToScreen returns `out` in r0 for 100% ARM32 AAPCS parity with G4C_808700.
+G4Vec3f *ProjectWorldToScreen(G4Vec3f *out, const G4Vec3f *worldPos, bool clamp); // 0x808700 [g4r]
+float   *Matrix4x4Multiply(float *out, const float *lhs, const float *rhs);       // 0x819af0

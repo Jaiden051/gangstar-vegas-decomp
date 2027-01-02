@@ -26,6 +26,17 @@ public:
     explicit SwfMinimapHud(IGraphicHUD *hud);                           // C1: 0x812060 [g4r]
     virtual ~SwfMinimapHud();                                           // [0..1] D1 (0x80e610), D0 (0x80e760)
 
+    // Pool & icon management methods extracted from TU11 (Stage 1 Wave 2A)
+    void    SetSearchRadius(bool visible, float x, float y, float radius);                         // 0x801020
+    void    ReleaseIconSlot(void *slotData);                                                       // 0x80d190
+    void    ReclaimStaleIcons();                                                                   // 0x80d590
+    void    ClearAllIcons();                                                                       // 0x80d620
+    void    ReleaseIconForObject(void *levelObj);                                                  // 0x80d790
+    int32_t CreatePoolIcon(G4SwfMinimapPool &pool, const char *iconName);                          // 0x80f300
+    int32_t AcquireIconSlot(G4SwfMinimapPool &pool, const char *iconName);                         // 0x80f5a0
+    int32_t CreatePoolIconAt(G4SwfMinimapPool &pool, int32_t index);                               // 0x80f630
+    void    UpdateIcon(const float *posAndRot, void *levelObj, bool usePool1, int32_t iconFrame);  // 0x80f8d0 [g4r]
+
     static void VerifyLayout();
 
     G4SwfMinimapPool   m_iconPool0;                                     // +0x04..+0x37 (52 B)

@@ -17,6 +17,8 @@ public:
     void Poke() override;                                          // +0x0c (0x7fd190)
     void CheckShowOnHUDChange() override;                          // +0x2c (0x7f3f50)
 
+    void SetFrozen(bool frozen);                                   // 0x8015a0
+
     static void VerifyLayout();
 
 protected:
@@ -83,6 +85,9 @@ public:
 
     void update(int dt) override;                                  // +0x08 (0x7f7520)
     void OnProcessTouchRelease(int touchId) override;              // +0x4c (0x7f6a40)
+
+    void    SetProgress(int32_t progress);                         // 0x7ff990
+    int32_t GetProgress() const;                                   // 0x7ffa00
 
     static void VerifyLayout();
 };

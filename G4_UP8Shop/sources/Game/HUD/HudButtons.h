@@ -20,6 +20,8 @@ public:
     void OnShow() override;                                                                   // +0x50 (0x7f7780)
     void OnHide() override;                                                                   // +0x54 (0x7f3b70)
 
+    void HideAndMarkNeedsShow();                                                              // 0x7fd990
+
     static void VerifyLayout();
 
 protected:
@@ -41,6 +43,7 @@ public:
     void OnProcessTouchRelease(int touchId) override;                                           // +0x4c (0x7f7aa0) [g4r]
 
     void UpdateQty();                                                                           // 0x7ff870 [g4r]
+    void *GetHudElementMovieClip();                                                             // 0x7fa420 [g4r]
 
     static void VerifyLayout();
 
@@ -156,6 +159,7 @@ public:
     void UpdateAmmoText();                                      // 0x7fa880 [g4r]
     void SetWeapon(Weapon *weapon);                             // 0x8016c0 [g4r]
     void OpenMenu(const char *menuName, int category);          // 0x801830
+    void RefreshAmmoIfUnlocked();                               // 0x8017d0
 
     static void VerifyLayout();
 
