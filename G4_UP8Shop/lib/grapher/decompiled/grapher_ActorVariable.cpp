@@ -364,25 +364,11 @@ char * grapher::ActorVariable::FromString(char *a1, int a2, const char **a3)
   grapher::HolderT<int> *v10;
   float v11; // xmm0_4
   grapher::HolderT<float> *v12;
-  typedef char _g4_t_v13;
-  typedef bool _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef float _g4_t_v16;
-  typedef double _g4_t_v17[2];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (14u + sizeof(_g4_t_v13)) > _g4_s0 ? (14u + sizeof(_g4_t_v13)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v14)) > _g4_s1 ? (15u + sizeof(_g4_t_v14)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v15)) > _g4_s2 ? (16u + sizeof(_g4_t_v15)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v16)) > _g4_s3 ? (20u + sizeof(_g4_t_v16)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v17)) > _g4_s4 ? (24u + sizeof(_g4_t_v17)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 14u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 15u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 16u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 20u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 24u);
+  bool v13;
+  bool v14;
+  int v15;
+  float v16;
+  double v17;
 
   switch ( *(uint32_t *)(a2 + 8) )
   {
@@ -390,10 +376,10 @@ char * grapher::ActorVariable::FromString(char *a1, int a2, const char **a3)
       GLFUtils::ToLowerCase(a3, 0, -1);
       if ( g4_std::string::compare((int)(uintptr_t)(a3), "true") != 0 && g4_std::string::compare((int)(uintptr_t)(a3), "1") != 0 )
       {
-        v13 = 0;
+        v13 = false;
         v7 = (grapher::HolderT<bool> *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 102);
         *(uint32_t *)v7 = (uint32_t)(uintptr_t)(&off_205C448);
-        v8 = (bool *)&v13;
+        v8 = &v13;
       }
       else
       {
@@ -430,10 +416,10 @@ char * grapher::ActorVariable::FromString(char *a1, int a2, const char **a3)
         goto LABEL_4;
       break;
     case 3:
-      v17[0] = strtod(*a3, nullptr);
+      v17 = strtod(*a3, nullptr);
       v6 = (grapher::HolderT<double> *)gll_operator_new(0xCu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 102);
       *(uint32_t *)v6 = (uint32_t)(uintptr_t)(&off_205C488);
-      grapher::HolderT_double_id_90764b::From(v6, v17);
+      grapher::HolderT_double_id_90764b::From(v6, &v17);
       result = *(char **)(a2 + 4);
       *(uint32_t *)(a2 + 4) = (uint32_t)(uintptr_t)(v6);
       if ( result != nullptr )
@@ -482,34 +468,15 @@ int grapher::ActorVariable::ParseAttributes(int a1, int a2)
   char *v8;
   char *v9;
   void *v10;
-  typedef char *_g4_t_s;
-  typedef char *_g4_t_v12;
-  typedef uint32_t _g4_t_v13[4];
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18[8];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (8u + sizeof(_g4_t_s)) > _g4_s0 ? (8u + sizeof(_g4_t_s)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v12)) > _g4_s1 ? (8u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v13)) > _g4_s2 ? (12u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v14)) > _g4_s3 ? (28u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v15)) > _g4_s4 ? (32u + sizeof(_g4_t_v15)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v16)) > _g4_s5 ? (36u + sizeof(_g4_t_v16)) : _g4_s5,
-    _g4_s7 = (40u + sizeof(_g4_t_v17)) > _g4_s6 ? (40u + sizeof(_g4_t_v17)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v18)) > _g4_s7 ? (44u + sizeof(_g4_t_v18)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 8u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 28u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 32u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 36u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 40u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 44u);
+  char *s;
+  char *v12;
+  uint32_t v13[1];
+  char alloc_type;
+  char alloc_val;
+  int v15;
+  int v16;
+  int v17;
+  int v18[1];
 
   if ( byte_20D5B50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )
   {
@@ -536,7 +503,7 @@ int grapher::ActorVariable::ParseAttributes(int a1, int a2)
       if ( pugi::xml_attribute::as_int(&v15) != -1 )
       {
         v3 = (char *)pugi::xml_attribute::value((int)(uintptr_t)(&v15));
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), v3, (int)(uintptr_t)(&v14));
+        g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), v3, (int)(uintptr_t)(&alloc_type));
         v4 = (int)(uintptr_t)(grapher::ActorVariable::ConvertType(a1, (int)(uintptr_t)(&v16)));
         v5 = v16;
         *(uint32_t *)(a1 + 8) = v4;
@@ -565,7 +532,7 @@ int grapher::ActorVariable::ParseAttributes(int a1, int a2)
     {
       pugi::xml_node::attribute(&v17, (int)(uintptr_t)&a2, (glf::Self *)"value");
       v8 = (char *)pugi::xml_attribute::value((int)(uintptr_t)(&v17));
-      v9 = (char *)g4_std::string::construct_from_cstr((int)(uintptr_t)(v18), v8, (int)(uintptr_t)(&v14) + 1);
+      v9 = (char *)g4_std::string::construct_from_cstr((int)(uintptr_t)(v18), v8, (int)(uintptr_t)(&alloc_val));
       grapher::ActorVariable::FromString(v9, a1, (const char **)v18);
       result = v18[0];
       v10 = (void *)(v18[0] - 12);
@@ -737,47 +704,28 @@ grapher::ActorVariable::Self * grapher::ActorVariable::ToString(grapher::ActorVa
   void *v13;
   void *v14;
   char *v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19[4];
-  typedef int _g4_t_v20[4];
-  typedef int _g4_t_v21[4];
-  typedef uint32_t _g4_t_v22[4];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (14u + sizeof(_g4_t_v16)) > _g4_s0 ? (14u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v17)) > _g4_s1 ? (16u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v18)) > _g4_s2 ? (20u + sizeof(_g4_t_v18)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v19)) > _g4_s3 ? (28u + sizeof(_g4_t_v19)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v20)) > _g4_s4 ? (44u + sizeof(_g4_t_v20)) : _g4_s4,
-    _g4_s6 = (60u + sizeof(_g4_t_v21)) > _g4_s5 ? (60u + sizeof(_g4_t_v21)) : _g4_s5,
-    _g4_s7 = (76u + sizeof(_g4_t_v22)) > _g4_s6 ? (76u + sizeof(_g4_t_v22)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 14u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 16u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 20u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 28u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 44u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 60u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 76u);
+  char alloc_dummy;
+  uint8_t bool_val;
+  int v19[1];
+  int v20[1];
+  int v21[1];
+  uint32_t v22[1];
 
   switch ( *(uint32_t *)(a2 + 8) )
   {
     case 0:
       v4 = *(uint32_t *)(a2 + 4);
       if ( v4 == 0
-        || ((*(void (**)(uint32_t, char *))(*(uint32_t *)v4 + 24))(*(uint32_t *)(a2 + 4), (char *)&v18 + 1),
+        || ((*(void (**)(uint32_t, uint8_t *))(*(uint32_t *)v4 + 24))(*(uint32_t *)(a2 + 4), &bool_val),
             v5 = "true",
-            BYTE1(v18) == 0) )
+            bool_val == 0) )
       {
         v5 = "false";
       }
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(self), v5, (int)(uintptr_t)(&v16));
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(self), v5, (int)(uintptr_t)(&alloc_dummy));
       return self;
     case 1:
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(v19), (char *)&a0[2], (int)(uintptr_t)(&v16) + 1);
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(v19), (char *)&a0[2], (int)(uintptr_t)(&alloc_dummy));
       v6 = *(uint32_t *)(a2 + 4);
       if ( v6 != 0 )
       {
@@ -803,7 +751,7 @@ grapher::ActorVariable::Self * grapher::ActorVariable::ToString(grapher::ActorVa
       }
       return self;
     case 2:
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(v20), "0.0", (int)(uintptr_t)(&v17));
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(v20), "0.0", (int)(uintptr_t)(&alloc_dummy));
       v9 = *(uint32_t *)(a2 + 4);
       if ( v9 != 0 )
       {
@@ -829,7 +777,7 @@ grapher::ActorVariable::Self * grapher::ActorVariable::ToString(grapher::ActorVa
       }
       return self;
     case 3:
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(v21), "0.0", (int)(uintptr_t)(&v17) + 1);
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(v21), "0.0", (int)(uintptr_t)(&alloc_dummy));
       v12 = *(uint32_t *)(a2 + 4);
       if ( v12 != 0 )
       {
@@ -867,14 +815,9 @@ grapher::ActorVariable::Self * grapher::ActorVariable::ToString(grapher::ActorVa
       return self;
     case 6:
     case 7:
-      v15 = (char *)&v17 + 2;
-      goto LABEL_2;
     case 8:
-      v15 = (char *)&v17 + 3;
-      goto LABEL_2;
     default:
-      v15 = (char *)&v18;
-LABEL_2:
+      v15 = &alloc_dummy;
       g4_std::string::construct_from_cstr((int)(uintptr_t)(self), (char *)&unk_1B15112, (int)(uintptr_t)(v15));
       return self;
   }
@@ -908,37 +851,15 @@ int grapher::ActorVariable::Serialize(uint32_t *a1, int a2)
   void *v21;
   void (***v22)(uint32_t, uint64_t *);
   int v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_Constant;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27[4];
-  typedef int _g4_t_v28[4];
-  typedef uint32_t _g4_t_v29[3];
-  typedef uint32_t *_g4_t_v30;
-  typedef uint32_t _g4_t_v31[2];
-  typedef uint64_t _g4_t_v32[2];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v24)) > _g4_s0 ? (0u + sizeof(_g4_t_v24)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_Constant)) > _g4_s1 ? (0u + sizeof(_g4_t_Constant)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v26)) > _g4_s2 ? (16u + sizeof(_g4_t_v26)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v27)) > _g4_s3 ? (24u + sizeof(_g4_t_v27)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v28)) > _g4_s4 ? (40u + sizeof(_g4_t_v28)) : _g4_s4,
-    _g4_s6 = (56u + sizeof(_g4_t_v29)) > _g4_s5 ? (56u + sizeof(_g4_t_v29)) : _g4_s5,
-    _g4_s7 = (68u + sizeof(_g4_t_v30)) > _g4_s6 ? (68u + sizeof(_g4_t_v30)) : _g4_s6,
-    _g4_s8 = (72u + sizeof(_g4_t_v31)) > _g4_s7 ? (72u + sizeof(_g4_t_v31)) : _g4_s7,
-    _g4_s9 = (80u + sizeof(_g4_t_v32)) > _g4_s8 ? (80u + sizeof(_g4_t_v32)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 0u);
-  _g4_t_Constant &Constant = *reinterpret_cast<_g4_t_Constant *>(_g4_sf + 0u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 16u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 24u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 40u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 56u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 68u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 72u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 80u);
+  int v24;
+  int Constant;
+  char v26;
+  int v27[1];
+  int v28[1];
+  uint32_t v29[1];
+  uint32_t *v30;
+  uint32_t v31[1];
+  uint64_t v32[1];
 
   LODWORD(v32[0]) = *a1;
   sub_192C9E0(a2, v32, 4);
@@ -1137,48 +1058,18 @@ int grapher::ActorVariable::UnSerialize(int a1, int a2)
   int v16;
   void (*v17)(int, int, int);
   void (*v18)(int, int, int);
-  typedef void (*_g4_t_v19)(int, int, int);
-  typedef void (*_g4_t_v20)(int, int, int);
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef bool _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef float _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef double _g4_t_v28;
-  typedef size_t _g4_t_v29[2];
-  typedef int *_g4_t_v30;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v19)) > _g4_s0 ? (0u + sizeof(_g4_t_v19)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v20)) > _g4_s1 ? (0u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v21)) > _g4_s2 ? (4u + sizeof(_g4_t_v21)) : _g4_s2,
-    _g4_s4 = (4u + sizeof(_g4_t_v22)) > _g4_s3 ? (4u + sizeof(_g4_t_v22)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v23)) > _g4_s4 ? (28u + sizeof(_g4_t_v23)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v24)) > _g4_s5 ? (32u + sizeof(_g4_t_v24)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v25)) > _g4_s6 ? (36u + sizeof(_g4_t_v25)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v26)) > _g4_s7 ? (40u + sizeof(_g4_t_v26)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v27)) > _g4_s8 ? (44u + sizeof(_g4_t_v27)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v28)) > _g4_s9 ? (48u + sizeof(_g4_t_v28)) : _g4_s9,
-    _g4_s11 = (56u + sizeof(_g4_t_v29)) > _g4_s10 ? (56u + sizeof(_g4_t_v29)) : _g4_s10,
-    _g4_s12 = (72u + sizeof(_g4_t_v30)) > _g4_s11 ? (72u + sizeof(_g4_t_v30)) : _g4_s11
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s12];
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 0u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 0u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 4u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 4u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 28u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 32u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 36u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 40u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 44u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 48u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 56u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 72u);
+  void (*v19)(int, int, int);
+  void (*v20)(int, int, int);
+  int v21;
+  int v22;
+  bool v23;
+  int v24;
+  int v25;
+  float v26;
+  int v27;
+  double v28;
+  alignas(8) size_t v29[2];
 
-  v30 = &a1;
   v2 = a2;
   v3 = a1;
   G4_VCALL<void>(a2, 12, a1, 4);

@@ -75,46 +75,18 @@ int grapher::ActorStart::Loaded(grapher::ActorStart::Self *self)
   char *v18;
   char *v19;
   grapher::HolderT<int> *v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef uint32_t *_g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef uint32_t _g4_t_v26[4];
-  typedef int _g4_t_v27[4];
-  typedef const char *_g4_t_v28;
-  typedef const char *_g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef int _g4_t_v32[4];
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (12u + sizeof(_g4_t_v21)) > _g4_s0 ? (12u + sizeof(_g4_t_v21)) : _g4_s0,
-    _g4_s2 = (36u + sizeof(_g4_t_v22)) > _g4_s1 ? (36u + sizeof(_g4_t_v22)) : _g4_s1,
-    _g4_s3 = (36u + sizeof(_g4_t_v23)) > _g4_s2 ? (36u + sizeof(_g4_t_v23)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v24)) > _g4_s3 ? (36u + sizeof(_g4_t_v24)) : _g4_s3,
-    _g4_s5 = (49u + sizeof(_g4_t_v25)) > _g4_s4 ? (49u + sizeof(_g4_t_v25)) : _g4_s4,
-    _g4_s6 = (56u + sizeof(_g4_t_v26)) > _g4_s5 ? (56u + sizeof(_g4_t_v26)) : _g4_s5,
-    _g4_s7 = (72u + sizeof(_g4_t_v27)) > _g4_s6 ? (72u + sizeof(_g4_t_v27)) : _g4_s6,
-    _g4_s8 = (88u + sizeof(_g4_t_v28)) > _g4_s7 ? (88u + sizeof(_g4_t_v28)) : _g4_s7,
-    _g4_s9 = (104u + sizeof(_g4_t_v29)) > _g4_s8 ? (104u + sizeof(_g4_t_v29)) : _g4_s8,
-    _g4_s10 = (108u + sizeof(_g4_t_v30)) > _g4_s9 ? (108u + sizeof(_g4_t_v30)) : _g4_s9,
-    _g4_s11 = (112u + sizeof(_g4_t_v31)) > _g4_s10 ? (112u + sizeof(_g4_t_v31)) : _g4_s10,
-    _g4_s12 = (116u + sizeof(_g4_t_v32)) > _g4_s11 ? (116u + sizeof(_g4_t_v32)) : _g4_s11
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s12];
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 12u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 36u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 36u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 36u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 49u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 56u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 72u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 88u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 104u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 108u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 112u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 116u);
+  int v21;
+  int v22;
+  uint32_t *v23;
+  int v24;
+  int v25;
+  uint32_t v26[1];
+  int v27[1];
+  const char *v28;
+  const char *v29;
+  int v30;
+  int v31;
+  int v32[1];
 
   Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(self, 0);
   if ( byte_20D6700 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D6700) != 0 )

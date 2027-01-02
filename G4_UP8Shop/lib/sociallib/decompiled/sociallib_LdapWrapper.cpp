@@ -798,43 +798,24 @@ void sociallib::LdapWrapper::getUserNames(sociallib::LdapWrapper::Self *self, vo
   void *v15;
   volatile int32_t *v16;
   uint32_t *v17;
-  typedef void *_g4_t_s2;
-  typedef const void **_g4_t_v19;
-  typedef void **_g4_t_v20;
-  typedef unsigned int _g4_t_i;
-  typedef const void **_g4_t_v22;
-  typedef uint32_t *_g4_t_v23;
-  typedef volatile int32_t *_g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef void *_g4_t_v26;
-  typedef uint32_t *_g4_t_v27;
-  typedef char _g4_t_s[156];
-  enum : size_t {
-    _g4_s0 = 288u,
-    _g4_s1 = (0u + sizeof(_g4_t_s2)) > _g4_s0 ? (0u + sizeof(_g4_t_s2)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v19)) > _g4_s1 ? (4u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v20)) > _g4_s2 ? (8u + sizeof(_g4_t_v20)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_i)) > _g4_s3 ? (12u + sizeof(_g4_t_i)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v22)) > _g4_s4 ? (28u + sizeof(_g4_t_v22)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v23)) > _g4_s5 ? (40u + sizeof(_g4_t_v23)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_v24)) > _g4_s6 ? (44u + sizeof(_g4_t_v24)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_v25)) > _g4_s7 ? (48u + sizeof(_g4_t_v25)) : _g4_s7,
-    _g4_s9 = (52u + sizeof(_g4_t_v26)) > _g4_s8 ? (52u + sizeof(_g4_t_v26)) : _g4_s8,
-    _g4_s10 = (56u + sizeof(_g4_t_v27)) > _g4_s9 ? (56u + sizeof(_g4_t_v27)) : _g4_s9,
-    _g4_s11 = (64u + sizeof(_g4_t_s)) > _g4_s10 ? (64u + sizeof(_g4_t_s)) : _g4_s10
+  struct StringPair {
+    volatile int32_t *first;
+    int second;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_s2 &s2 = *reinterpret_cast<_g4_t_s2 *>(_g4_sf + 0u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 4u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 8u);
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 12u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 28u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 40u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 44u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 48u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 52u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 56u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 64u);
+  struct StringVector {
+    void *begin;
+    uint32_t *end;
+    void *cap;
+  };
+  void *s2;
+  const void **v19;
+  void **v20;
+  unsigned int i;
+  const void **v22;
+  uint32_t *v23;
+  StringPair pair_tmp;
+  StringVector user_ids;
+  char s[156];
 
   std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_erase(
     (int)(uintptr_t)(a2 + 19),
@@ -845,15 +826,15 @@ void sociallib::LdapWrapper::getUserNames(sociallib::LdapWrapper::Self *self, vo
   a2[24] = nullptr;
   sociallib::SNSRequestState::getParamListSize((sociallib::SNSRequestState::Self *)a2);
   sociallib::SNSRequestState::getParamType((sociallib::SNSRequestState::Self *)a2);
-  sociallib::SNSRequestState::getStringArrayParam((sociallib::SNSRequestState::Self *)&v26, (int)(uintptr_t)(a2));
-  v2 = v27;
-  v3 = (uint32_t *)(v26);
-  if ( (unsigned int)((char *)v27 - (char *)((uint8_t *)v26)) >> 2 != 0 )
+  sociallib::SNSRequestState::getStringArrayParam((sociallib::SNSRequestState::Self *)&user_ids, (int)(uintptr_t)(a2));
+  v2 = user_ids.end;
+  v3 = (uint32_t *)(user_ids.begin);
+  if ( (unsigned int)((char *)user_ids.end - (char *)((uint8_t *)user_ids.begin)) >> 2 != 0 )
   {
-    for ( i = 0; i < ((char *)v27 - (char *)((uint8_t *)v26)) >> 2; ++i )
+    for ( i = 0; i < ((char *)user_ids.end - (char *)((uint8_t *)user_ids.begin)) >> 2; ++i )
     {
       sprintf(s, "name_%s", v3[i]);
-      v20 = (void **)((char *)v26 + 4 * i);
+      v20 = (void **)((char *)user_ids.begin + 4 * i);
       v4 = a2[21];
       if ( v4 != nullptr )
       {
@@ -902,30 +883,30 @@ LABEL_12:
         v19 = (const void **)(a2 + 20);
       }
       v23 = &dword_213B814;
-      g4_std::string::construct_copy(&v24, v20);
-      g4_std::string::construct_copy(&v25, &v23);
+      g4_std::string::construct_copy(&pair_tmp.first, v20);
+      g4_std::string::construct_copy(&pair_tmp.second, &v23);
       g4_std::Rb_tree_string_pair_string_const_cfd4c6::M_insert_unique(
         (int *)&v22,
         a2 + 19,
         (int)(uintptr_t)(v19),
-        (const void **)&v24);
+        (const void **)&pair_tmp);
       v19 = v22;
-      v15 = (void *)(v25 - 12);
-      if ( (uint32_t *)(v25 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v25 - 4), 0xFFFFFFFF) <= 0 )
+      v15 = (void *)(pair_tmp.second - 12);
+      if ( (uint32_t *)(pair_tmp.second - 12) != dword_213B808
+        && __sync_fetch_and_add((volatile int32_t *)(pair_tmp.second - 4), 0xFFFFFFFF) <= 0 )
       {
         g4_std::string::Rep::M_destroy(v15);
       }
-      v16 = v24 - 3;
-      if ( v24 - 3 != (volatile int32_t *)(dword_213B808) && __sync_fetch_and_add(v24 - 1, 0xFFFFFFFF) <= 0 )
+      v16 = pair_tmp.first - 3;
+      if ( pair_tmp.first - 3 != (volatile int32_t *)(dword_213B808) && __sync_fetch_and_add(pair_tmp.first - 1, 0xFFFFFFFF) <= 0 )
         g4_std::string::Rep::M_destroy((void *)v16);
       v17 = v23 - 3;
       if ( v23 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v23 - 1, 0xFFFFFFFF) <= 0 )
         g4_std::string::Rep::M_destroy(v17);
 LABEL_18:
       g4_std_compat::string_assign((int)(uintptr_t)(v19 + 5), s, strlen(s));
-      v2 = v27;
-      v3 = (uint32_t *)(v26);
+      v2 = user_ids.end;
+      v3 = (uint32_t *)(user_ids.begin);
     }
   }
   for ( a2[1] = &dword_0 + 2; v2 != v3; ++v3 )
@@ -934,8 +915,8 @@ LABEL_18:
     if ( v14 != dword_213B808 && __sync_fetch_and_add((volatile int32_t *)(*v3 - 4), 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy(v14);
   }
-  if ( v26 != nullptr )
-    opDelete(v26);
+  if ( user_ids.begin != nullptr )
+    opDelete(user_ids.begin);
 }
 
 // ----------------------------------------------------------------------------
@@ -1039,289 +1020,120 @@ void sociallib::LdapWrapper::getUserData(sociallib::LdapWrapper::Self *self, voi
   void *v94;
   volatile int32_t *v95;
   uint32_t *v96;
-  typedef void **_g4_t_v97;
-  typedef void *_g4_t_s2;
-  typedef void *_g4_t_s1;
-  typedef void *_g4_t_v100;
-  typedef void *_g4_t_v101;
-  typedef void *_g4_t_v102;
-  typedef char _g4_t_v103;
-  typedef int *_g4_t_v104;
-  typedef int *_g4_t_v105;
-  typedef int *_g4_t_v106;
-  typedef int *_g4_t_v107;
-  typedef int *_g4_t_v108;
-  typedef void *_g4_t_v109;
-  typedef size_t _g4_t_v110;
-  typedef size_t _g4_t_v111;
-  typedef unsigned int _g4_t_v112;
-  typedef uint32_t *_g4_t_v113;
-  typedef int _g4_t_v114[4];
-  typedef int _g4_t_v115;
-  typedef int _g4_t_v116;
-  typedef int _g4_t_v117;
-  typedef int _g4_t_v118;
-  typedef int _g4_t_v119;
-  typedef int _g4_t_v120;
-  typedef int _g4_t_v121;
-  typedef int _g4_t_v122;
-  typedef int _g4_t_v123;
-  typedef int _g4_t_v124;
-  typedef int _g4_t_v125;
-  typedef uint32_t *_g4_t_v126;
-  typedef uint32_t *_g4_t_v127;
-  typedef uint32_t *_g4_t_v128;
-  typedef uint32_t *_g4_t_v129;
-  typedef uint32_t *_g4_t_v130;
-  typedef volatile int32_t *_g4_t_v131;
-  typedef int _g4_t_v132;
-  typedef volatile int32_t *_g4_t_v133;
-  typedef int _g4_t_v134;
-  typedef volatile int32_t *_g4_t_v135;
-  typedef int _g4_t_v136;
-  typedef volatile int32_t *_g4_t_v137;
-  typedef int _g4_t_v138;
-  typedef volatile int32_t *_g4_t_v139;
-  typedef int _g4_t_v140;
-  typedef void *_g4_t_v141;
-  typedef uint32_t *_g4_t_v142;
-  typedef int _g4_t_v143;
-  typedef int _g4_t_v144;
-  typedef void *_g4_t_v145;
-  typedef int *_g4_t_v146;
-  typedef int *_g4_t_v147;
-  typedef int _g4_t_v148;
-  typedef int _g4_t_v149;
-  typedef int _g4_t_v150;
-  typedef void *_g4_t_v151;
-  typedef int *_g4_t_v152;
-  typedef int *_g4_t_v153;
-  typedef int _g4_t_v154;
-  typedef int _g4_t_v155[2];
-  typedef void *_g4_t_v156;
-  typedef int _g4_t_v157;
-  typedef char _g4_t_v158;
-  typedef uint8_t _g4_t_v159[20];
-  typedef int _g4_t_v160;
-  typedef int _g4_t_v161;
-  typedef int _g4_t_v162;
-  typedef void *_g4_t_v163;
-  typedef int *_g4_t_v164;
-  typedef int *_g4_t_v165;
-  typedef int _g4_t_v166;
-  typedef char _g4_t_v167;
-  typedef uint8_t _g4_t_v168[20];
-  typedef char *_g4_t_v169;
-  typedef int _g4_t_v170;
-  typedef int _g4_t_v171;
-  typedef void *_g4_t_v172;
-  typedef int *_g4_t_v173;
-  typedef int *_g4_t_v174;
-  typedef int _g4_t_v175;
-  typedef char _g4_t_v176;
-  typedef uint8_t _g4_t_v177[48];
-  enum : size_t {
-    _g4_s0 = 544u,
-    _g4_s1 = (12u + sizeof(_g4_t_v97)) > _g4_s0 ? (12u + sizeof(_g4_t_v97)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_s2)) > _g4_s1 ? (20u + sizeof(_g4_t_s2)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_s1)) > _g4_s2 ? (20u + sizeof(_g4_t_s1)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v100)) > _g4_s3 ? (20u + sizeof(_g4_t_v100)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v101)) > _g4_s4 ? (20u + sizeof(_g4_t_v101)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v102)) > _g4_s5 ? (20u + sizeof(_g4_t_v102)) : _g4_s5,
-    _g4_s7 = (20u + sizeof(_g4_t_v103)) > _g4_s6 ? (20u + sizeof(_g4_t_v103)) : _g4_s6,
-    _g4_s8 = (24u + sizeof(_g4_t_v104)) > _g4_s7 ? (24u + sizeof(_g4_t_v104)) : _g4_s7,
-    _g4_s9 = (24u + sizeof(_g4_t_v105)) > _g4_s8 ? (24u + sizeof(_g4_t_v105)) : _g4_s8,
-    _g4_s10 = (24u + sizeof(_g4_t_v106)) > _g4_s9 ? (24u + sizeof(_g4_t_v106)) : _g4_s9,
-    _g4_s11 = (24u + sizeof(_g4_t_v107)) > _g4_s10 ? (24u + sizeof(_g4_t_v107)) : _g4_s10,
-    _g4_s12 = (24u + sizeof(_g4_t_v108)) > _g4_s11 ? (24u + sizeof(_g4_t_v108)) : _g4_s11,
-    _g4_s13 = (24u + sizeof(_g4_t_v109)) > _g4_s12 ? (24u + sizeof(_g4_t_v109)) : _g4_s12,
-    _g4_s14 = (32u + sizeof(_g4_t_v110)) > _g4_s13 ? (32u + sizeof(_g4_t_v110)) : _g4_s13,
-    _g4_s15 = (32u + sizeof(_g4_t_v111)) > _g4_s14 ? (32u + sizeof(_g4_t_v111)) : _g4_s14,
-    _g4_s16 = (36u + sizeof(_g4_t_v112)) > _g4_s15 ? (36u + sizeof(_g4_t_v112)) : _g4_s15,
-    _g4_s17 = (40u + sizeof(_g4_t_v113)) > _g4_s16 ? (40u + sizeof(_g4_t_v113)) : _g4_s16,
-    _g4_s18 = (92u + sizeof(_g4_t_v114)) > _g4_s17 ? (92u + sizeof(_g4_t_v114)) : _g4_s17,
-    _g4_s19 = (108u + sizeof(_g4_t_v115)) > _g4_s18 ? (108u + sizeof(_g4_t_v115)) : _g4_s18,
-    _g4_s20 = (112u + sizeof(_g4_t_v116)) > _g4_s19 ? (112u + sizeof(_g4_t_v116)) : _g4_s19,
-    _g4_s21 = (140u + sizeof(_g4_t_v117)) > _g4_s20 ? (140u + sizeof(_g4_t_v117)) : _g4_s20,
-    _g4_s22 = (144u + sizeof(_g4_t_v118)) > _g4_s21 ? (144u + sizeof(_g4_t_v118)) : _g4_s21,
-    _g4_s23 = (148u + sizeof(_g4_t_v119)) > _g4_s22 ? (148u + sizeof(_g4_t_v119)) : _g4_s22,
-    _g4_s24 = (152u + sizeof(_g4_t_v120)) > _g4_s23 ? (152u + sizeof(_g4_t_v120)) : _g4_s23,
-    _g4_s25 = (156u + sizeof(_g4_t_v121)) > _g4_s24 ? (156u + sizeof(_g4_t_v121)) : _g4_s24,
-    _g4_s26 = (160u + sizeof(_g4_t_v122)) > _g4_s25 ? (160u + sizeof(_g4_t_v122)) : _g4_s25,
-    _g4_s27 = (164u + sizeof(_g4_t_v123)) > _g4_s26 ? (164u + sizeof(_g4_t_v123)) : _g4_s26,
-    _g4_s28 = (168u + sizeof(_g4_t_v124)) > _g4_s27 ? (168u + sizeof(_g4_t_v124)) : _g4_s27,
-    _g4_s29 = (172u + sizeof(_g4_t_v125)) > _g4_s28 ? (172u + sizeof(_g4_t_v125)) : _g4_s28,
-    _g4_s30 = (176u + sizeof(_g4_t_v126)) > _g4_s29 ? (176u + sizeof(_g4_t_v126)) : _g4_s29,
-    _g4_s31 = (180u + sizeof(_g4_t_v127)) > _g4_s30 ? (180u + sizeof(_g4_t_v127)) : _g4_s30,
-    _g4_s32 = (184u + sizeof(_g4_t_v128)) > _g4_s31 ? (184u + sizeof(_g4_t_v128)) : _g4_s31,
-    _g4_s33 = (188u + sizeof(_g4_t_v129)) > _g4_s32 ? (188u + sizeof(_g4_t_v129)) : _g4_s32,
-    _g4_s34 = (192u + sizeof(_g4_t_v130)) > _g4_s33 ? (192u + sizeof(_g4_t_v130)) : _g4_s33,
-    _g4_s35 = (196u + sizeof(_g4_t_v131)) > _g4_s34 ? (196u + sizeof(_g4_t_v131)) : _g4_s34,
-    _g4_s36 = (200u + sizeof(_g4_t_v132)) > _g4_s35 ? (200u + sizeof(_g4_t_v132)) : _g4_s35,
-    _g4_s37 = (204u + sizeof(_g4_t_v133)) > _g4_s36 ? (204u + sizeof(_g4_t_v133)) : _g4_s36,
-    _g4_s38 = (208u + sizeof(_g4_t_v134)) > _g4_s37 ? (208u + sizeof(_g4_t_v134)) : _g4_s37,
-    _g4_s39 = (212u + sizeof(_g4_t_v135)) > _g4_s38 ? (212u + sizeof(_g4_t_v135)) : _g4_s38,
-    _g4_s40 = (216u + sizeof(_g4_t_v136)) > _g4_s39 ? (216u + sizeof(_g4_t_v136)) : _g4_s39,
-    _g4_s41 = (220u + sizeof(_g4_t_v137)) > _g4_s40 ? (220u + sizeof(_g4_t_v137)) : _g4_s40,
-    _g4_s42 = (224u + sizeof(_g4_t_v138)) > _g4_s41 ? (224u + sizeof(_g4_t_v138)) : _g4_s41,
-    _g4_s43 = (228u + sizeof(_g4_t_v139)) > _g4_s42 ? (228u + sizeof(_g4_t_v139)) : _g4_s42,
-    _g4_s44 = (232u + sizeof(_g4_t_v140)) > _g4_s43 ? (232u + sizeof(_g4_t_v140)) : _g4_s43,
-    _g4_s45 = (236u + sizeof(_g4_t_v141)) > _g4_s44 ? (236u + sizeof(_g4_t_v141)) : _g4_s44,
-    _g4_s46 = (240u + sizeof(_g4_t_v142)) > _g4_s45 ? (240u + sizeof(_g4_t_v142)) : _g4_s45,
-    _g4_s47 = (248u + sizeof(_g4_t_v143)) > _g4_s46 ? (248u + sizeof(_g4_t_v143)) : _g4_s46,
-    _g4_s48 = (252u + sizeof(_g4_t_v144)) > _g4_s47 ? (252u + sizeof(_g4_t_v144)) : _g4_s47,
-    _g4_s49 = (256u + sizeof(_g4_t_v145)) > _g4_s48 ? (256u + sizeof(_g4_t_v145)) : _g4_s48,
-    _g4_s50 = (260u + sizeof(_g4_t_v146)) > _g4_s49 ? (260u + sizeof(_g4_t_v146)) : _g4_s49,
-    _g4_s51 = (264u + sizeof(_g4_t_v147)) > _g4_s50 ? (264u + sizeof(_g4_t_v147)) : _g4_s50,
-    _g4_s52 = (268u + sizeof(_g4_t_v148)) > _g4_s51 ? (268u + sizeof(_g4_t_v148)) : _g4_s51,
-    _g4_s53 = (272u + sizeof(_g4_t_v149)) > _g4_s52 ? (272u + sizeof(_g4_t_v149)) : _g4_s52,
-    _g4_s54 = (276u + sizeof(_g4_t_v150)) > _g4_s53 ? (276u + sizeof(_g4_t_v150)) : _g4_s53,
-    _g4_s55 = (280u + sizeof(_g4_t_v151)) > _g4_s54 ? (280u + sizeof(_g4_t_v151)) : _g4_s54,
-    _g4_s56 = (284u + sizeof(_g4_t_v152)) > _g4_s55 ? (284u + sizeof(_g4_t_v152)) : _g4_s55,
-    _g4_s57 = (288u + sizeof(_g4_t_v153)) > _g4_s56 ? (288u + sizeof(_g4_t_v153)) : _g4_s56,
-    _g4_s58 = (292u + sizeof(_g4_t_v154)) > _g4_s57 ? (292u + sizeof(_g4_t_v154)) : _g4_s57,
-    _g4_s59 = (296u + sizeof(_g4_t_v155)) > _g4_s58 ? (296u + sizeof(_g4_t_v155)) : _g4_s58,
-    _g4_s60 = (304u + sizeof(_g4_t_v156)) > _g4_s59 ? (304u + sizeof(_g4_t_v156)) : _g4_s59,
-    _g4_s61 = (316u + sizeof(_g4_t_v157)) > _g4_s60 ? (316u + sizeof(_g4_t_v157)) : _g4_s60,
-    _g4_s62 = (320u + sizeof(_g4_t_v158)) > _g4_s61 ? (320u + sizeof(_g4_t_v158)) : _g4_s61,
-    _g4_s63 = (324u + sizeof(_g4_t_v159)) > _g4_s62 ? (324u + sizeof(_g4_t_v159)) : _g4_s62,
-    _g4_s64 = (344u + sizeof(_g4_t_v160)) > _g4_s63 ? (344u + sizeof(_g4_t_v160)) : _g4_s63,
-    _g4_s65 = (348u + sizeof(_g4_t_v161)) > _g4_s64 ? (348u + sizeof(_g4_t_v161)) : _g4_s64,
-    _g4_s66 = (352u + sizeof(_g4_t_v162)) > _g4_s65 ? (352u + sizeof(_g4_t_v162)) : _g4_s65,
-    _g4_s67 = (356u + sizeof(_g4_t_v163)) > _g4_s66 ? (356u + sizeof(_g4_t_v163)) : _g4_s66,
-    _g4_s68 = (360u + sizeof(_g4_t_v164)) > _g4_s67 ? (360u + sizeof(_g4_t_v164)) : _g4_s67,
-    _g4_s69 = (364u + sizeof(_g4_t_v165)) > _g4_s68 ? (364u + sizeof(_g4_t_v165)) : _g4_s68,
-    _g4_s70 = (368u + sizeof(_g4_t_v166)) > _g4_s69 ? (368u + sizeof(_g4_t_v166)) : _g4_s69,
-    _g4_s71 = (372u + sizeof(_g4_t_v167)) > _g4_s70 ? (372u + sizeof(_g4_t_v167)) : _g4_s70,
-    _g4_s72 = (376u + sizeof(_g4_t_v168)) > _g4_s71 ? (376u + sizeof(_g4_t_v168)) : _g4_s71,
-    _g4_s73 = (396u + sizeof(_g4_t_v169)) > _g4_s72 ? (396u + sizeof(_g4_t_v169)) : _g4_s72,
-    _g4_s74 = (400u + sizeof(_g4_t_v170)) > _g4_s73 ? (400u + sizeof(_g4_t_v170)) : _g4_s73,
-    _g4_s75 = (404u + sizeof(_g4_t_v171)) > _g4_s74 ? (404u + sizeof(_g4_t_v171)) : _g4_s74,
-    _g4_s76 = (408u + sizeof(_g4_t_v172)) > _g4_s75 ? (408u + sizeof(_g4_t_v172)) : _g4_s75,
-    _g4_s77 = (412u + sizeof(_g4_t_v173)) > _g4_s76 ? (412u + sizeof(_g4_t_v173)) : _g4_s76,
-    _g4_s78 = (416u + sizeof(_g4_t_v174)) > _g4_s77 ? (416u + sizeof(_g4_t_v174)) : _g4_s77,
-    _g4_s79 = (420u + sizeof(_g4_t_v175)) > _g4_s78 ? (420u + sizeof(_g4_t_v175)) : _g4_s78,
-    _g4_s80 = (424u + sizeof(_g4_t_v176)) > _g4_s79 ? (424u + sizeof(_g4_t_v176)) : _g4_s79,
-    _g4_s81 = (428u + sizeof(_g4_t_v177)) > _g4_s80 ? (428u + sizeof(_g4_t_v177)) : _g4_s80
+  struct StringPair {
+    volatile int32_t *first;
+    int second;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s81];
-  _g4_t_v97 &v97 = *reinterpret_cast<_g4_t_v97 *>(_g4_sf + 12u);
-  _g4_t_s2 &s2 = *reinterpret_cast<_g4_t_s2 *>(_g4_sf + 20u);
-  _g4_t_s1 &s1 = *reinterpret_cast<_g4_t_s1 *>(_g4_sf + 20u);
-  _g4_t_v100 &v100 = *reinterpret_cast<_g4_t_v100 *>(_g4_sf + 20u);
-  _g4_t_v101 &v101 = *reinterpret_cast<_g4_t_v101 *>(_g4_sf + 20u);
-  _g4_t_v102 &v102 = *reinterpret_cast<_g4_t_v102 *>(_g4_sf + 20u);
-  _g4_t_v103 &v103 = *reinterpret_cast<_g4_t_v103 *>(_g4_sf + 20u);
-  _g4_t_v104 &v104 = *reinterpret_cast<_g4_t_v104 *>(_g4_sf + 24u);
-  _g4_t_v105 &v105 = *reinterpret_cast<_g4_t_v105 *>(_g4_sf + 24u);
-  _g4_t_v106 &v106 = *reinterpret_cast<_g4_t_v106 *>(_g4_sf + 24u);
-  _g4_t_v107 &v107 = *reinterpret_cast<_g4_t_v107 *>(_g4_sf + 24u);
-  _g4_t_v108 &v108 = *reinterpret_cast<_g4_t_v108 *>(_g4_sf + 24u);
-  _g4_t_v109 &v109 = *reinterpret_cast<_g4_t_v109 *>(_g4_sf + 24u);
-  _g4_t_v110 &v110 = *reinterpret_cast<_g4_t_v110 *>(_g4_sf + 32u);
-  _g4_t_v111 &v111 = *reinterpret_cast<_g4_t_v111 *>(_g4_sf + 32u);
-  _g4_t_v112 &v112 = *reinterpret_cast<_g4_t_v112 *>(_g4_sf + 36u);
-  _g4_t_v113 &v113 = *reinterpret_cast<_g4_t_v113 *>(_g4_sf + 40u);
-  _g4_t_v114 &v114 = *reinterpret_cast<_g4_t_v114 *>(_g4_sf + 92u);
-  _g4_t_v115 &v115 = *reinterpret_cast<_g4_t_v115 *>(_g4_sf + 108u);
-  _g4_t_v116 &v116 = *reinterpret_cast<_g4_t_v116 *>(_g4_sf + 112u);
-  _g4_t_v117 &v117 = *reinterpret_cast<_g4_t_v117 *>(_g4_sf + 140u);
-  _g4_t_v118 &v118 = *reinterpret_cast<_g4_t_v118 *>(_g4_sf + 144u);
-  _g4_t_v119 &v119 = *reinterpret_cast<_g4_t_v119 *>(_g4_sf + 148u);
-  _g4_t_v120 &v120 = *reinterpret_cast<_g4_t_v120 *>(_g4_sf + 152u);
-  _g4_t_v121 &v121 = *reinterpret_cast<_g4_t_v121 *>(_g4_sf + 156u);
-  _g4_t_v122 &v122 = *reinterpret_cast<_g4_t_v122 *>(_g4_sf + 160u);
-  _g4_t_v123 &v123 = *reinterpret_cast<_g4_t_v123 *>(_g4_sf + 164u);
-  _g4_t_v124 &v124 = *reinterpret_cast<_g4_t_v124 *>(_g4_sf + 168u);
-  _g4_t_v125 &v125 = *reinterpret_cast<_g4_t_v125 *>(_g4_sf + 172u);
-  _g4_t_v126 &v126 = *reinterpret_cast<_g4_t_v126 *>(_g4_sf + 176u);
-  _g4_t_v127 &v127 = *reinterpret_cast<_g4_t_v127 *>(_g4_sf + 180u);
-  _g4_t_v128 &v128 = *reinterpret_cast<_g4_t_v128 *>(_g4_sf + 184u);
-  _g4_t_v129 &v129 = *reinterpret_cast<_g4_t_v129 *>(_g4_sf + 188u);
-  _g4_t_v130 &v130 = *reinterpret_cast<_g4_t_v130 *>(_g4_sf + 192u);
-  _g4_t_v131 &v131 = *reinterpret_cast<_g4_t_v131 *>(_g4_sf + 196u);
-  _g4_t_v132 &v132 = *reinterpret_cast<_g4_t_v132 *>(_g4_sf + 200u);
-  _g4_t_v133 &v133 = *reinterpret_cast<_g4_t_v133 *>(_g4_sf + 204u);
-  _g4_t_v134 &v134 = *reinterpret_cast<_g4_t_v134 *>(_g4_sf + 208u);
-  _g4_t_v135 &v135 = *reinterpret_cast<_g4_t_v135 *>(_g4_sf + 212u);
-  _g4_t_v136 &v136 = *reinterpret_cast<_g4_t_v136 *>(_g4_sf + 216u);
-  _g4_t_v137 &v137 = *reinterpret_cast<_g4_t_v137 *>(_g4_sf + 220u);
-  _g4_t_v138 &v138 = *reinterpret_cast<_g4_t_v138 *>(_g4_sf + 224u);
-  _g4_t_v139 &v139 = *reinterpret_cast<_g4_t_v139 *>(_g4_sf + 228u);
-  _g4_t_v140 &v140 = *reinterpret_cast<_g4_t_v140 *>(_g4_sf + 232u);
-  _g4_t_v141 &v141 = *reinterpret_cast<_g4_t_v141 *>(_g4_sf + 236u);
-  _g4_t_v142 &v142 = *reinterpret_cast<_g4_t_v142 *>(_g4_sf + 240u);
-  _g4_t_v143 &v143 = *reinterpret_cast<_g4_t_v143 *>(_g4_sf + 248u);
-  _g4_t_v144 &v144 = *reinterpret_cast<_g4_t_v144 *>(_g4_sf + 252u);
-  _g4_t_v145 &v145 = *reinterpret_cast<_g4_t_v145 *>(_g4_sf + 256u);
-  _g4_t_v146 &v146 = *reinterpret_cast<_g4_t_v146 *>(_g4_sf + 260u);
-  _g4_t_v147 &v147 = *reinterpret_cast<_g4_t_v147 *>(_g4_sf + 264u);
-  _g4_t_v148 &v148 = *reinterpret_cast<_g4_t_v148 *>(_g4_sf + 268u);
-  _g4_t_v149 &v149 = *reinterpret_cast<_g4_t_v149 *>(_g4_sf + 272u);
-  _g4_t_v150 &v150 = *reinterpret_cast<_g4_t_v150 *>(_g4_sf + 276u);
-  _g4_t_v151 &v151 = *reinterpret_cast<_g4_t_v151 *>(_g4_sf + 280u);
-  _g4_t_v152 &v152 = *reinterpret_cast<_g4_t_v152 *>(_g4_sf + 284u);
-  _g4_t_v153 &v153 = *reinterpret_cast<_g4_t_v153 *>(_g4_sf + 288u);
-  _g4_t_v154 &v154 = *reinterpret_cast<_g4_t_v154 *>(_g4_sf + 292u);
-  _g4_t_v155 &v155 = *reinterpret_cast<_g4_t_v155 *>(_g4_sf + 296u);
-  _g4_t_v156 &v156 = *reinterpret_cast<_g4_t_v156 *>(_g4_sf + 304u);
-  _g4_t_v157 &v157 = *reinterpret_cast<_g4_t_v157 *>(_g4_sf + 316u);
-  _g4_t_v158 &v158 = *reinterpret_cast<_g4_t_v158 *>(_g4_sf + 320u);
-  _g4_t_v159 &v159 = *reinterpret_cast<_g4_t_v159 *>(_g4_sf + 324u);
-  _g4_t_v160 &v160 = *reinterpret_cast<_g4_t_v160 *>(_g4_sf + 344u);
-  _g4_t_v161 &v161 = *reinterpret_cast<_g4_t_v161 *>(_g4_sf + 348u);
-  _g4_t_v162 &v162 = *reinterpret_cast<_g4_t_v162 *>(_g4_sf + 352u);
-  _g4_t_v163 &v163 = *reinterpret_cast<_g4_t_v163 *>(_g4_sf + 356u);
-  _g4_t_v164 &v164 = *reinterpret_cast<_g4_t_v164 *>(_g4_sf + 360u);
-  _g4_t_v165 &v165 = *reinterpret_cast<_g4_t_v165 *>(_g4_sf + 364u);
-  _g4_t_v166 &v166 = *reinterpret_cast<_g4_t_v166 *>(_g4_sf + 368u);
-  _g4_t_v167 &v167 = *reinterpret_cast<_g4_t_v167 *>(_g4_sf + 372u);
-  _g4_t_v168 &v168 = *reinterpret_cast<_g4_t_v168 *>(_g4_sf + 376u);
-  _g4_t_v169 &v169 = *reinterpret_cast<_g4_t_v169 *>(_g4_sf + 396u);
-  _g4_t_v170 &v170 = *reinterpret_cast<_g4_t_v170 *>(_g4_sf + 400u);
-  _g4_t_v171 &v171 = *reinterpret_cast<_g4_t_v171 *>(_g4_sf + 404u);
-  _g4_t_v172 &v172 = *reinterpret_cast<_g4_t_v172 *>(_g4_sf + 408u);
-  _g4_t_v173 &v173 = *reinterpret_cast<_g4_t_v173 *>(_g4_sf + 412u);
-  _g4_t_v174 &v174 = *reinterpret_cast<_g4_t_v174 *>(_g4_sf + 416u);
-  _g4_t_v175 &v175 = *reinterpret_cast<_g4_t_v175 *>(_g4_sf + 420u);
-  _g4_t_v176 &v176 = *reinterpret_cast<_g4_t_v176 *>(_g4_sf + 424u);
-  _g4_t_v177 &v177 = *reinterpret_cast<_g4_t_v177 *>(_g4_sf + 428u);
+  struct StringVector {
+    void *begin;
+    uint32_t *end;
+    void *cap;
+  };
+  struct RbTreeMap {
+    int key_compare;
+    int header_color;
+    void *header_parent;
+    int *header_left;
+    int *header_right;
+    int node_count;
+  };
+  struct SNSUserDataStorage {
+    RbTreeMap fields;
+    char has_avatar;
+    alignas(4) uint8_t stream[20];
+  };
+  struct StringUserDataPairInt {
+    int key;
+    SNSUserDataStorage value;
+  };
+  struct StringUserDataPairPtr {
+    char *key;
+    SNSUserDataStorage value;
+  };
+  void **v97;
+  void *s2;
+  void *s1;
+  void *v100;
+  void *v101;
+  void *v102;
+  char v103;
+  int *v104;
+  int *v105;
+  int *v106;
+  int *v107;
+  int *v108;
+  void *v109;
+  size_t v110;
+  size_t v111;
+  unsigned int v112;
+  uint32_t *v113;
+  int v114[1];
+  char alloc_id;
+  char alloc_name;
+  char alloc_bday;
+  char alloc_home;
+  char alloc_pic;
+  int v117;
+  int v118;
+  int v119;
+  int v120;
+  int v121;
+  int v122;
+  int v123;
+  int v124;
+  int v125;
+  uint32_t *v126;
+  uint32_t *v127;
+  uint32_t *v128;
+  uint32_t *v129;
+  uint32_t *v130;
+  StringPair pair_id;
+  StringPair pair_name;
+  StringPair pair_bday;
+  StringPair pair_home;
+  StringPair pair_pic;
+  StringVector user_ids;
+  RbTreeMap unused_map;
+  RbTreeMap fields_map;
+  SNSUserDataStorage user_data;
+  StringUserDataPairInt pair1;
+  StringUserDataPairPtr pair2;
 
   g4_std::Rb_tree_string_pair_string_const_586eb0::M_erase(
     (int)(uintptr_t)(a2 + 25),
     a2[27]);
-  v144 = 0;
-  v145 = nullptr;
-  v148 = 0;
+  unused_map.header_color = 0;
+  unused_map.header_parent = nullptr;
+  unused_map.node_count = 0;
   a2[28] = (void **)(a2 + 26);
   a2[29] = (void **)(a2 + 26);
   a2[27] = nullptr;
   a2[30] = nullptr;
-  v152 = &v150;
-  v153 = &v150;
-  v146 = &v144;
-  v147 = &v144;
-  v150 = 0;
-  v151 = nullptr;
-  v154 = 0;
+  fields_map.header_left = &fields_map.header_color;
+  fields_map.header_right = &fields_map.header_color;
+  unused_map.header_left = &unused_map.header_color;
+  unused_map.header_right = &unused_map.header_color;
+  fields_map.header_color = 0;
+  fields_map.header_parent = nullptr;
+  fields_map.node_count = 0;
   sociallib::SNSRequestState::getParamListSize((sociallib::SNSRequestState::Self *)a2);
   sociallib::SNSRequestState::getParamType((sociallib::SNSRequestState::Self *)a2);
-  sociallib::SNSRequestState::getStringArrayParam((sociallib::SNSRequestState::Self *)&v141, (int)(uintptr_t)(a2));
-  v2 = v142;
-  v3 = (uint32_t *)(v141);
-  if ( (unsigned int)((char *)v142 - (char *)((uint8_t *)v141)) >> 2 != 0 )
+  sociallib::SNSRequestState::getStringArrayParam((sociallib::SNSRequestState::Self *)&user_ids, (int)(uintptr_t)(a2));
+  v2 = user_ids.end;
+  v3 = (uint32_t *)(user_ids.begin);
+  if ( (unsigned int)((char *)user_ids.end - (char *)((uint8_t *)user_ids.begin)) >> 2 != 0 )
   {
     v112 = 0;
     while ( 1 )
     {
       v110 = 4 * v112;
       v113 = &v3[v112];
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v117), "id", (int)(uintptr_t)(&v115));
-      v4 = v151;
-      if ( v151 == nullptr )
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v117), "id", (int)(uintptr_t)(&alloc_id));
+      v4 = fields_map.header_parent;
+      if ( fields_map.header_parent == nullptr )
         break;
       s2 = (void *)v117;
-      v104 = &v150;
+      v104 = &fields_map.header_color;
       v5 = *(uint32_t *)(v117 - 12);
       do
       {
@@ -1346,7 +1158,7 @@ void sociallib::LdapWrapper::getUserData(sociallib::LdapWrapper::Self *self, voi
       }
       while ( v4 != nullptr );
 LABEL_12:
-      if ( v104 == &v150 )
+      if ( v104 == &fields_map.header_color )
         goto LABEL_151;
       v10 = *(uint32_t *)(v104[4] - 12);
       v11 = v10;
@@ -1366,31 +1178,31 @@ LABEL_18:
       {
         g4_std::string::Rep::M_destroy(v14);
       }
-      g4_std::string::construct_copy(&v119, (char *)v141 + v110);
+      g4_std::string::construct_copy(&v119, (char *)user_ids.begin + v110);
       g4_std::string::append((int)(uintptr_t)(&v119), "_first_name", 0xBu);
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v118), "name", (int)(uintptr_t)(&v115) + 1);
-      v15 = v151;
-      if ( v151 == nullptr )
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v118), "name", (int)(uintptr_t)(&alloc_name));
+      v15 = fields_map.header_parent;
+      if ( fields_map.header_parent == nullptr )
       {
-        v105 = &v150;
+        v105 = &fields_map.header_color;
 LABEL_157:
         v127 = &dword_213B814;
-        g4_std::string::construct_copy(&v133, &v118);
-        g4_std::string::construct_copy(&v134, &v127);
+        g4_std::string::construct_copy(&pair_name.first, &v118);
+        g4_std::string::construct_copy(&pair_name.second, &v127);
         g4_std::Rb_tree_string_pair_string_const_cfd4c6::M_insert_unique(
           v114,
-          &v149,
+          &fields_map,
           (int)(uintptr_t)(v105),
-          (const void **)&v133);
+          (const void **)&pair_name);
         v105 = (int *)v114[0];
-        v94 = (void *)(v134 - 12);
-        if ( (uint32_t *)(v134 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v134 - 4), 0xFFFFFFFF) <= 0 )
+        v94 = (void *)(pair_name.second - 12);
+        if ( (uint32_t *)(pair_name.second - 12) != dword_213B808
+          && __sync_fetch_and_add((volatile int32_t *)(pair_name.second - 4), 0xFFFFFFFF) <= 0 )
         {
           g4_std::string::Rep::M_destroy(v94);
         }
-        v95 = v133 - 3;
-        if ( v133 - 3 != (volatile int32_t *)(dword_213B808) && __sync_fetch_and_add(v133 - 1, 0xFFFFFFFF) <= 0 )
+        v95 = pair_name.first - 3;
+        if ( pair_name.first - 3 != (volatile int32_t *)(dword_213B808) && __sync_fetch_and_add(pair_name.first - 1, 0xFFFFFFFF) <= 0 )
           g4_std::string::Rep::M_destroy((void *)v95);
         v96 = v127 - 3;
         if ( v127 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v127 - 1, 0xFFFFFFFF) <= 0 )
@@ -1398,7 +1210,7 @@ LABEL_157:
         goto LABEL_34;
       }
       s1 = (void *)v118;
-      v105 = &v150;
+      v105 = &fields_map.header_color;
       v16 = *(uint32_t *)(v118 - 12);
       do
       {
@@ -1423,7 +1235,7 @@ LABEL_157:
       }
       while ( v15 != nullptr );
 LABEL_28:
-      if ( v105 == &v150 )
+      if ( v105 == &fields_map.header_color )
         goto LABEL_157;
       v21 = *(uint32_t *)(v105[4] - 12);
       v22 = v21;
@@ -1449,31 +1261,31 @@ LABEL_34:
       {
         g4_std::string::Rep::M_destroy(v26);
       }
-      g4_std::string::construct_copy(&v121, (char *)v141 + v110);
+      g4_std::string::construct_copy(&v121, (char *)user_ids.begin + v110);
       g4_std::string::append((int)(uintptr_t)(&v121), "_birthday", 9u);
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v120), "birthday", (int)(uintptr_t)(&v115) + 2);
-      v27 = v151;
-      if ( v151 == nullptr )
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v120), "birthday", (int)(uintptr_t)(&alloc_bday));
+      v27 = fields_map.header_parent;
+      if ( fields_map.header_parent == nullptr )
       {
-        v106 = &v150;
+        v106 = &fields_map.header_color;
 LABEL_145:
         v128 = &dword_213B814;
-        g4_std::string::construct_copy(&v135, &v120);
-        g4_std::string::construct_copy(&v136, &v128);
+        g4_std::string::construct_copy(&pair_bday.first, &v120);
+        g4_std::string::construct_copy(&pair_bday.second, &v128);
         g4_std::Rb_tree_string_pair_string_const_cfd4c6::M_insert_unique(
           v114,
-          &v149,
+          &fields_map,
           (int)(uintptr_t)(v106),
-          (const void **)&v135);
+          (const void **)&pair_bday);
         v106 = (int *)v114[0];
-        v88 = (void *)(v136 - 12);
-        if ( (uint32_t *)(v136 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v136 - 4), 0xFFFFFFFF) <= 0 )
+        v88 = (void *)(pair_bday.second - 12);
+        if ( (uint32_t *)(pair_bday.second - 12) != dword_213B808
+          && __sync_fetch_and_add((volatile int32_t *)(pair_bday.second - 4), 0xFFFFFFFF) <= 0 )
         {
           g4_std::string::Rep::M_destroy(v88);
         }
-        v89 = v135 - 3;
-        if ( v135 - 3 != (volatile int32_t *)(dword_213B808) && __sync_fetch_and_add(v135 - 1, 0xFFFFFFFF) <= 0 )
+        v89 = pair_bday.first - 3;
+        if ( pair_bday.first - 3 != (volatile int32_t *)(dword_213B808) && __sync_fetch_and_add(pair_bday.first - 1, 0xFFFFFFFF) <= 0 )
           g4_std::string::Rep::M_destroy((void *)v89);
         v90 = v128 - 3;
         if ( v128 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v128 - 1, 0xFFFFFFFF) <= 0 )
@@ -1481,7 +1293,7 @@ LABEL_145:
         goto LABEL_51;
       }
       v100 = (void *)v120;
-      v106 = &v150;
+      v106 = &fields_map.header_color;
       v28 = *(uint32_t *)(v120 - 12);
       do
       {
@@ -1506,7 +1318,7 @@ LABEL_145:
       }
       while ( v27 != nullptr );
 LABEL_45:
-      if ( v106 == &v150 )
+      if ( v106 == &fields_map.header_color )
         goto LABEL_145;
       v33 = v28;
       v34 = *(uint32_t *)(v106[4] - 12);
@@ -1532,31 +1344,31 @@ LABEL_51:
       {
         g4_std::string::Rep::M_destroy(v38);
       }
-      g4_std::string::construct_copy(&v123, (char *)v141 + v110);
+      g4_std::string::construct_copy(&v123, (char *)user_ids.begin + v110);
       g4_std::string::append((int)(uintptr_t)(&v123), "_hometown", 9u);
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v122), "hometown", (int)(uintptr_t)(&v115) + 3);
-      v39 = v151;
-      if ( v151 == nullptr )
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v122), "hometown", (int)(uintptr_t)(&alloc_home));
+      v39 = fields_map.header_parent;
+      if ( fields_map.header_parent == nullptr )
       {
-        v107 = &v150;
+        v107 = &fields_map.header_color;
 LABEL_139:
         v129 = &dword_213B814;
-        g4_std::string::construct_copy(&v137, &v122);
-        g4_std::string::construct_copy(&v138, &v129);
+        g4_std::string::construct_copy(&pair_home.first, &v122);
+        g4_std::string::construct_copy(&pair_home.second, &v129);
         g4_std::Rb_tree_string_pair_string_const_cfd4c6::M_insert_unique(
           v114,
-          &v149,
+          &fields_map,
           (int)(uintptr_t)(v107),
-          (const void **)&v137);
+          (const void **)&pair_home);
         v107 = (int *)v114[0];
-        v85 = (void *)(v138 - 12);
-        if ( (uint32_t *)(v138 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v138 - 4), 0xFFFFFFFF) <= 0 )
+        v85 = (void *)(pair_home.second - 12);
+        if ( (uint32_t *)(pair_home.second - 12) != dword_213B808
+          && __sync_fetch_and_add((volatile int32_t *)(pair_home.second - 4), 0xFFFFFFFF) <= 0 )
         {
           g4_std::string::Rep::M_destroy(v85);
         }
-        v86 = v137 - 3;
-        if ( v137 - 3 != (volatile int32_t *)(dword_213B808) && __sync_fetch_and_add(v137 - 1, 0xFFFFFFFF) <= 0 )
+        v86 = pair_home.first - 3;
+        if ( pair_home.first - 3 != (volatile int32_t *)(dword_213B808) && __sync_fetch_and_add(pair_home.first - 1, 0xFFFFFFFF) <= 0 )
           g4_std::string::Rep::M_destroy((void *)v86);
         v87 = v129 - 3;
         if ( v129 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v129 - 1, 0xFFFFFFFF) <= 0 )
@@ -1564,7 +1376,7 @@ LABEL_139:
         goto LABEL_68;
       }
       v101 = (void *)v122;
-      v107 = &v150;
+      v107 = &fields_map.header_color;
       v40 = *(uint32_t *)(v122 - 12);
       do
       {
@@ -1589,7 +1401,7 @@ LABEL_139:
       }
       while ( v39 != nullptr );
 LABEL_62:
-      if ( v107 == &v150 )
+      if ( v107 == &fields_map.header_color )
         goto LABEL_139;
       v45 = v40;
       v46 = *(uint32_t *)(v107[4] - 12);
@@ -1615,14 +1427,14 @@ LABEL_68:
       {
         g4_std::string::Rep::M_destroy(v50);
       }
-      g4_std::string::construct_copy(&v125, (char *)v141 + v110);
+      g4_std::string::construct_copy(&v125, (char *)user_ids.begin + v110);
       g4_std::string::append((int)(uintptr_t)(&v125), "_picture", 8u);
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v124), "picture", (int)(uintptr_t)(&v116));
-      v51 = v151;
-      if ( v151 != nullptr )
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v124), "picture", (int)(uintptr_t)(&alloc_pic));
+      v51 = fields_map.header_parent;
+      if ( fields_map.header_parent != nullptr )
       {
         v102 = (void *)v124;
-        v108 = &v150;
+        v108 = &fields_map.header_color;
         v52 = *(uint32_t *)(v124 - 12);
         do
         {
@@ -1647,7 +1459,7 @@ LABEL_68:
         }
         while ( v51 != nullptr );
 LABEL_79:
-        if ( v108 != &v150 )
+        if ( v108 != &fields_map.header_color )
         {
           v57 = *(uint32_t *)(v108[4] - 12);
           v58 = v57;
@@ -1663,25 +1475,25 @@ LABEL_79:
       }
       else
       {
-        v108 = &v150;
+        v108 = &fields_map.header_color;
       }
       v130 = &dword_213B814;
-      g4_std::string::construct_copy(&v139, &v124);
-      g4_std::string::construct_copy(&v140, &v130);
+      g4_std::string::construct_copy(&pair_pic.first, &v124);
+      g4_std::string::construct_copy(&pair_pic.second, &v130);
       g4_std::Rb_tree_string_pair_string_const_cfd4c6::M_insert_unique(
         v114,
-        &v149,
+        &fields_map,
         (int)(uintptr_t)(v108),
-        (const void **)&v139);
+        (const void **)&pair_pic);
       v108 = (int *)v114[0];
-      v82 = (void *)(v140 - 12);
-      if ( (uint32_t *)(v140 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v140 - 4), 0xFFFFFFFF) <= 0 )
+      v82 = (void *)(pair_pic.second - 12);
+      if ( (uint32_t *)(pair_pic.second - 12) != dword_213B808
+        && __sync_fetch_and_add((volatile int32_t *)(pair_pic.second - 4), 0xFFFFFFFF) <= 0 )
       {
         g4_std::string::Rep::M_destroy(v82);
       }
-      v83 = v139 - 3;
-      if ( v139 - 3 != (volatile int32_t *)(dword_213B808) && __sync_fetch_and_add(v139 - 1, 0xFFFFFFFF) <= 0 )
+      v83 = pair_pic.first - 3;
+      if ( pair_pic.first - 3 != (volatile int32_t *)(dword_213B808) && __sync_fetch_and_add(pair_pic.first - 1, 0xFFFFFFFF) <= 0 )
         g4_std::string::Rep::M_destroy((void *)v83);
       v84 = v130 - 3;
       if ( v130 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v130 - 1, 0xFFFFFFFF) <= 0 )
@@ -1701,62 +1513,62 @@ LABEL_85:
         g4_std::string::Rep::M_destroy(v62);
       }
       sociallib::SNSUserData::Construct(
-        (sociallib::SNSUserData::Self *)v155,
-        (const std::map<std::string,std::string> *)&v149);
-      g4_std::string::construct_copy(&v160, (char *)v141 + v110);
-      v164 = &v162;
-      v165 = &v162;
-      v162 = 0;
-      v163 = nullptr;
-      v166 = 0;
-      if ( v156 != nullptr )
+        (sociallib::SNSUserData::Self *)&user_data,
+        (const std::map<std::string,std::string> *)&fields_map);
+      g4_std::string::construct_copy(&pair1.key, (char *)user_ids.begin + v110);
+      pair1.value.fields.header_left = &pair1.value.fields.header_color;
+      pair1.value.fields.header_right = &pair1.value.fields.header_color;
+      pair1.value.fields.header_color = 0;
+      pair1.value.fields.header_parent = nullptr;
+      pair1.value.fields.node_count = 0;
+      if ( user_data.fields.header_parent != nullptr )
       {
         v63 = g4_std::Rb_tree_string_pair_string_const_cfd4c6::M_copy(
-                (int)(uintptr_t)(&v161),
-                v156,
-                (int)(uintptr_t)(&v162));
-        v163 = v63;
+                (int)(uintptr_t)(&pair1.value.fields),
+                user_data.fields.header_parent,
+                (int)(uintptr_t)(&pair1.value.fields.header_color));
+        pair1.value.fields.header_parent = v63;
         for ( i = (int *)(v63); i[2] != 0; i = (int *)i[2] )
           ;
-        v164 = i;
+        pair1.value.fields.header_left = i;
         while ( v63[3] != 0 )
           v63 = (uint32_t *)v63[3];
-        v165 = (int *)(v63);
-        v166 = v157;
+        pair1.value.fields.header_right = (int *)(v63);
+        pair1.value.fields.node_count = user_data.fields.node_count;
       }
-      v167 = v158;
+      pair1.value.has_avatar = user_data.has_avatar;
       sociallib::CDynamicMemoryStream::Construct(
-        (sociallib::CDynamicMemoryStream::Self *)v168,
-        (const sociallib::CDynamicMemoryStream::Self *)v159);
-      g4_std::string::construct_copy(&v169, &v160);
-      v171 = 0;
-      v172 = nullptr;
-      v175 = 0;
-      v173 = &v171;
-      v174 = &v171;
-      if ( v163 != nullptr )
+        (sociallib::CDynamicMemoryStream::Self *)pair1.value.stream,
+        (const sociallib::CDynamicMemoryStream::Self *)user_data.stream);
+      g4_std::string::construct_copy(&pair2.key, &pair1.key);
+      pair2.value.fields.header_color = 0;
+      pair2.value.fields.header_parent = nullptr;
+      pair2.value.fields.node_count = 0;
+      pair2.value.fields.header_left = &pair2.value.fields.header_color;
+      pair2.value.fields.header_right = &pair2.value.fields.header_color;
+      if ( pair1.value.fields.header_parent != nullptr )
       {
         v65 = g4_std::Rb_tree_string_pair_string_const_cfd4c6::M_copy(
-                (int)(uintptr_t)(&v170),
-                v163,
-                (int)(uintptr_t)(&v171));
-        v172 = v65;
+                (int)(uintptr_t)(&pair2.value.fields),
+                pair1.value.fields.header_parent,
+                (int)(uintptr_t)(&pair2.value.fields.header_color));
+        pair2.value.fields.header_parent = v65;
         for ( j = (int *)(v65); j[2] != 0; j = (int *)j[2] )
           ;
-        v173 = j;
+        pair2.value.fields.header_left = j;
         while ( v65[3] != 0 )
           v65 = (uint32_t *)v65[3];
-        v174 = (int *)(v65);
-        v175 = v166;
+        pair2.value.fields.header_right = (int *)(v65);
+        pair2.value.fields.node_count = pair1.value.fields.node_count;
       }
-      v176 = v167;
+      pair2.value.has_avatar = pair1.value.has_avatar;
       sociallib::CDynamicMemoryStream::Construct(
-        (sociallib::CDynamicMemoryStream::Self *)v177,
-        (const sociallib::CDynamicMemoryStream::Self *)v168);
+        (sociallib::CDynamicMemoryStream::Self *)pair2.value.stream,
+        (const sociallib::CDynamicMemoryStream::Self *)pair1.value.stream);
       if ( a2[27] != nullptr )
       {
-        v109 = v169;
-        v67 = *((uint32_t *)v169 - 3);
+        v109 = pair2.key;
+        v67 = *((uint32_t *)pair2.key - 3);
         for ( k = a2[27]; ; k = v69 )
         {
           v70 = (uint32_t *)(k[4]);
@@ -1798,9 +1610,9 @@ LABEL_128:
       if ( a2[28] == v76 )
         goto LABEL_117;
       v74 = *(uint32_t **)(sub_19048F0(v76) + 16);
-      v109 = v169;
+      v109 = pair2.key;
       v72 = *(v74 - 3);
-      v67 = *((uint32_t *)v169 - 3);
+      v67 = *((uint32_t *)pair2.key - 3);
       v75 = v67;
       if ( v72 <= v67 )
         v75 = *(v74 - 3);
@@ -1816,63 +1628,63 @@ LABEL_117:
           (int)(uintptr_t)(a2 + 25),
           0,
           (int)(uintptr_t)(v76),
-          (int)(uintptr_t)(&v169));
-      sociallib::CDynamicMemoryStream::Destroy((sociallib::CDynamicMemoryStream::Self *)v177);
+          (int)(uintptr_t)(&pair2));
+      sociallib::CDynamicMemoryStream::Destroy((sociallib::CDynamicMemoryStream::Self *)pair2.value.stream);
       std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_erase(
-        (int)(uintptr_t)(&v170),
-        v172);
-      v79 = v169 - 12;
-      if ( v169 - 12 != (char *)dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)v169 - 1, 0xFFFFFFFF) <= 0 )
+        (int)(uintptr_t)(&pair2.value.fields),
+        pair2.value.fields.header_parent);
+      v79 = pair2.key - 12;
+      if ( pair2.key - 12 != (char *)dword_213B808
+        && __sync_fetch_and_add((volatile int32_t *)pair2.key - 1, 0xFFFFFFFF) <= 0 )
       {
         g4_std::string::Rep::M_destroy(v79);
       }
-      sociallib::CDynamicMemoryStream::Destroy((sociallib::CDynamicMemoryStream::Self *)v168);
+      sociallib::CDynamicMemoryStream::Destroy((sociallib::CDynamicMemoryStream::Self *)pair1.value.stream);
       std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_erase(
-        (int)(uintptr_t)(&v161),
-        v163);
-      v80 = (void *)(v160 - 12);
-      if ( (uint32_t *)(v160 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v160 - 4), 0xFFFFFFFF) <= 0 )
+        (int)(uintptr_t)(&pair1.value.fields),
+        pair1.value.fields.header_parent);
+      v80 = (void *)(pair1.key - 12);
+      if ( (uint32_t *)(pair1.key - 12) != dword_213B808
+        && __sync_fetch_and_add((volatile int32_t *)(pair1.key - 4), 0xFFFFFFFF) <= 0 )
       {
         g4_std::string::Rep::M_destroy(v80);
       }
-      sociallib::CDynamicMemoryStream::Destroy((sociallib::CDynamicMemoryStream::Self *)v159);
+      sociallib::CDynamicMemoryStream::Destroy((sociallib::CDynamicMemoryStream::Self *)user_data.stream);
       std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_erase(
-        (int)(uintptr_t)(v155),
-        v156);
+        (int)(uintptr_t)(&user_data.fields),
+        user_data.fields.header_parent);
       std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_erase(
-        (int)(uintptr_t)(&v149),
-        v151);
-      v2 = v142;
-      v3 = (uint32_t *)(v141);
+        (int)(uintptr_t)(&fields_map),
+        fields_map.header_parent);
+      v2 = user_ids.end;
+      v3 = (uint32_t *)(user_ids.begin);
       ++v112;
-      v152 = &v150;
-      v151 = nullptr;
-      v153 = &v150;
-      v154 = 0;
-      if ( v112 >= ((char *)v142 - (char *)((uint8_t *)v141)) >> 2 )
+      fields_map.header_left = &fields_map.header_color;
+      fields_map.header_parent = nullptr;
+      fields_map.header_right = &fields_map.header_color;
+      fields_map.node_count = 0;
+      if ( v112 >= ((char *)user_ids.end - (char *)((uint8_t *)user_ids.begin)) >> 2 )
         goto LABEL_121;
     }
-    v104 = &v150;
+    v104 = &fields_map.header_color;
 LABEL_151:
     v126 = &dword_213B814;
-    g4_std::string::construct_copy(&v131, &v117);
-    g4_std::string::construct_copy(&v132, &v126);
+    g4_std::string::construct_copy(&pair_id.first, &v117);
+    g4_std::string::construct_copy(&pair_id.second, &v126);
     g4_std::Rb_tree_string_pair_string_const_cfd4c6::M_insert_unique(
       v114,
-      &v149,
+      &fields_map,
       (int)(uintptr_t)(v104),
-      (const void **)&v131);
+      (const void **)&pair_id);
     v104 = (int *)v114[0];
-    v91 = (void *)(v132 - 12);
-    if ( (uint32_t *)(v132 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v132 - 4), 0xFFFFFFFF) <= 0 )
+    v91 = (void *)(pair_id.second - 12);
+    if ( (uint32_t *)(pair_id.second - 12) != dword_213B808
+      && __sync_fetch_and_add((volatile int32_t *)(pair_id.second - 4), 0xFFFFFFFF) <= 0 )
     {
       g4_std::string::Rep::M_destroy(v91);
     }
-    v92 = v131 - 3;
-    if ( v131 - 3 != (volatile int32_t *)(uintptr_t)(dword_213B808) && __sync_fetch_and_add(v131 - 1, 0xFFFFFFFF) <= 0 )
+    v92 = pair_id.first - 3;
+    if ( pair_id.first - 3 != (volatile int32_t *)(uintptr_t)(dword_213B808) && __sync_fetch_and_add(pair_id.first - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy((void *)v92);
     v93 = v126 - 3;
     if ( v126 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v126 - 1, 0xFFFFFFFF) <= 0 )
@@ -1886,14 +1698,14 @@ LABEL_121:
     if ( v81 != dword_213B808 && __sync_fetch_and_add((volatile int32_t *)(*v3 - 4), 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy(v81);
   }
-  if ( v141 != nullptr )
-    opDelete(v141);
+  if ( user_ids.begin != nullptr )
+    opDelete(user_ids.begin);
   std::_Rb_tree<std::string,std::pair<std::string const,std::string>,std::_Select1st<std::pair<std::string const,std::string>>,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>>::_M_erase(
-    (int)(uintptr_t)(&v149),
-    v151);
+    (int)(uintptr_t)(&fields_map),
+    fields_map.header_parent);
   g4_std::Rb_tree_string_pair_string_const_586eb0::M_erase(
-    (int)(uintptr_t)(&v143),
-    (void **)v145);
+    (int)(uintptr_t)(&unused_map),
+    (void **)unused_map.header_parent);
 }
 
 // ----------------------------------------------------------------------------

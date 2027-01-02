@@ -261,61 +261,27 @@ char * sociallib::FacebookSNSWrapper::postMessageToWall(char **self, sociallib::
   char *v14;
   char *result;
   char *v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef char *_g4_t_v20;
-  typedef char *_g4_t_v21;
-  typedef char *_g4_t_v22;
-  typedef char *_g4_t_v23;
-  typedef char *_g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef char *_g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef int _g4_t_v33[8];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (3u + sizeof(_g4_t_v17)) > _g4_s0 ? (3u + sizeof(_g4_t_v17)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v18)) > _g4_s1 ? (4u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v19)) > _g4_s2 ? (8u + sizeof(_g4_t_v19)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v20)) > _g4_s3 ? (24u + sizeof(_g4_t_v20)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v21)) > _g4_s4 ? (28u + sizeof(_g4_t_v21)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v22)) > _g4_s5 ? (32u + sizeof(_g4_t_v22)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v23)) > _g4_s6 ? (36u + sizeof(_g4_t_v23)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v24)) > _g4_s7 ? (40u + sizeof(_g4_t_v24)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v25)) > _g4_s8 ? (44u + sizeof(_g4_t_v25)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v26)) > _g4_s9 ? (48u + sizeof(_g4_t_v26)) : _g4_s9,
-    _g4_s11 = (52u + sizeof(_g4_t_v27)) > _g4_s10 ? (52u + sizeof(_g4_t_v27)) : _g4_s10,
-    _g4_s12 = (56u + sizeof(_g4_t_v28)) > _g4_s11 ? (56u + sizeof(_g4_t_v28)) : _g4_s11,
-    _g4_s13 = (60u + sizeof(_g4_t_v29)) > _g4_s12 ? (60u + sizeof(_g4_t_v29)) : _g4_s12,
-    _g4_s14 = (64u + sizeof(_g4_t_v30)) > _g4_s13 ? (64u + sizeof(_g4_t_v30)) : _g4_s13,
-    _g4_s15 = (68u + sizeof(_g4_t_v31)) > _g4_s14 ? (68u + sizeof(_g4_t_v31)) : _g4_s14,
-    _g4_s16 = (72u + sizeof(_g4_t_v32)) > _g4_s15 ? (72u + sizeof(_g4_t_v32)) : _g4_s15,
-    _g4_s17 = (76u + sizeof(_g4_t_v33)) > _g4_s16 ? (76u + sizeof(_g4_t_v33)) : _g4_s16
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s17];
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 3u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 4u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 8u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 24u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 28u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 32u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 36u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 40u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 44u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 48u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 52u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 56u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 60u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 64u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 68u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 72u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 76u);
+  char alloc0;
+  char alloc1;
+  char alloc2;
+  char alloc3;
+  char alloc4;
+  char alloc5;
+  char alloc6;
+  char *v20;
+  char *v21;
+  char *v22;
+  char *v23;
+  char *v24;
+  int v25;
+  char *v26;
+  int v27;
+  int v28;
+  int v29;
+  int v30;
+  int v31;
+  int v32;
+  int v33[1];
 
   if ( (*((uint8_t (**)(char **))*self + 53))(self) == 0 )
     return (char *)sociallib::SNSWrapperBase::notLoggedInError((sociallib::SNSWrapperBase::Self *)self, a2);
@@ -334,13 +300,13 @@ char * sociallib::FacebookSNSWrapper::postMessageToWall(char **self, sociallib::
   sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v25, (int)(uintptr_t)(a2));
   sociallib::SNSRequestState::getParamType(a2);
   sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v26, (int)(uintptr_t)(a2));
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), *(self + 2), (int)(uintptr_t)(&v17));
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v28), v26, (int)(uintptr_t)(&v18));
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v29), v24, (int)(uintptr_t)(&v18) + 1);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v30), v23, (int)(uintptr_t)(&v18) + 2);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v31), v22, (int)(uintptr_t)(&v18) + 3);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v32), v21, (int)(uintptr_t)(&v19));
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v33), v20, (int)(uintptr_t)(&v19) + 1);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), *(self + 2), (int)(uintptr_t)(&alloc0));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v28), v26, (int)(uintptr_t)(&alloc1));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v29), v24, (int)(uintptr_t)(&alloc2));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v30), v23, (int)(uintptr_t)(&alloc3));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v31), v22, (int)(uintptr_t)(&alloc4));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v32), v21, (int)(uintptr_t)(&alloc5));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(v33), v20, (int)(uintptr_t)(&alloc6));
   facebookAndroidGLSocialLib_postToWall(v33, &v32, &v31, &v30, &v29, &v28, &v27);
   v2 = (void *)(v33[0] - 12);
   if ( (uint32_t *)(v33[0] - 12) != dword_213B808
@@ -426,51 +392,35 @@ void sociallib::FacebookSNSWrapper::sendGameRequestToFriends(sociallib::Facebook
   uint32_t *v7;
   uint32_t *v8;
   uint32_t *v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef void *_g4_t_v16;
-  typedef uint8_t *_g4_t_v17;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v10)) > _g4_s0 ? (4u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v11)) > _g4_s1 ? (8u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (19u + sizeof(_g4_t_v12)) > _g4_s2 ? (19u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v13)) > _g4_s3 ? (24u + sizeof(_g4_t_v13)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v14)) > _g4_s4 ? (28u + sizeof(_g4_t_v14)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v15)) > _g4_s5 ? (32u + sizeof(_g4_t_v15)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v16)) > _g4_s6 ? (36u + sizeof(_g4_t_v16)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v17)) > _g4_s7 ? (40u + sizeof(_g4_t_v17)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 4u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 8u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 19u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 24u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 28u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 32u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 36u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 40u);
+  int v10;
+  int v11;
+  char alloc_dummy;
+  int v13;
+  int v14;
+  int v15;
+  struct StringVector
+  {
+    void *begin;
+    uint8_t *end;
+    void *cap;
+  } recipients;
 
   if ( G4_VCALL<uint8_t>(self, 212) != 0 )
   {
     sociallib::SNSRequestState::getParamListSize(a2);
     sociallib::SNSRequestState::getParamType(a2);
-    sociallib::SNSRequestState::getStringArrayParam((sociallib::SNSRequestState::Self *)&v16, (int)(uintptr_t)(a2));
+    sociallib::SNSRequestState::getStringArrayParam((sociallib::SNSRequestState::Self *)&recipients, (int)(uintptr_t)(a2));
     sociallib::SNSRequestState::getParamType(a2);
     sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v13, (int)(uintptr_t)(a2));
     sociallib::SNSRequestState::getParamType(a2);
     sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v14, (int)(uintptr_t)(a2));
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), (char *)&unk_1B15112, (int)(uintptr_t)(&v12));
-    v2 = (char *)v16;
-    v10 = (v17 - (uint8_t *)v16) >> 2;
+    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), (char *)&unk_1B15112, (int)(uintptr_t)(&alloc_dummy));
+    v2 = (char *)recipients.begin;
+    v10 = (recipients.end - (uint8_t *)recipients.begin) >> 2;
     if ( v10 != 0 )
     {
       v3 = 0;
-      v11 = ((v17 - (uint8_t *)v16) >> 2) - 1;
+      v11 = ((recipients.end - (uint8_t *)recipients.begin) >> 2) - 1;
       while ( 1 )
       {
         g4_std::string::append_str(&v15, &v2[4 * v3]);
@@ -478,7 +428,7 @@ void sociallib::FacebookSNSWrapper::sendGameRequestToFriends(sociallib::Facebook
           g4_std::string::append((int)(uintptr_t)(&v15), ",", 1u);
         if ( v10 == ++v3 )
           break;
-        v2 = (char *)v16;
+        v2 = (char *)recipients.begin;
       }
     }
     *((uint8_t *)a2 + 204) = 1;
@@ -501,9 +451,9 @@ void sociallib::FacebookSNSWrapper::sendGameRequestToFriends(sociallib::Facebook
     {
       g4_std::string::Rep::M_destroy(v6);
     }
-    v7 = (uint32_t *)(v17);
-    v8 = (uint32_t *)(v16);
-    if ( v17 != v16 )
+    v7 = (uint32_t *)(recipients.end);
+    v8 = (uint32_t *)(recipients.begin);
+    if ( recipients.end != recipients.begin )
     {
       do
       {
@@ -513,7 +463,7 @@ void sociallib::FacebookSNSWrapper::sendGameRequestToFriends(sociallib::Facebook
         ++v8;
       }
       while ( v7 != v8 );
-      v8 = (uint32_t *)(v16);
+      v8 = (uint32_t *)(recipients.begin);
     }
     if ( v8 != nullptr )
       opDelete(v8);
@@ -540,49 +490,39 @@ void sociallib::FacebookSNSWrapper::getUserNames(sociallib::FacebookSNSWrapper::
   char **i;
   char *s;
   size_t v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef void *_g4_t_v15;
-  typedef char **_g4_t_v16;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v12)) > _g4_s0 ? (8u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v13)) > _g4_s1 ? (12u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v14)) > _g4_s2 ? (16u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v15)) > _g4_s3 ? (20u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v16)) > _g4_s4 ? (24u + sizeof(_g4_t_v16)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 8u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 16u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 20u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 24u);
+  char alloc_dummy;
+  int v13;
+  int v14;
+  struct StringVector
+  {
+    void *begin;
+    char **end;
+    void *cap;
+  } user_ids;
 
   if ( G4_VCALL<uint8_t>(self, 212) != 0 )
   {
     sociallib::SNSRequestState::getParamListSize(a2);
     sociallib::SNSRequestState::getParamType(a2);
-    sociallib::SNSRequestState::getStringArrayParam((sociallib::SNSRequestState::Self *)&v15, (int)(uintptr_t)(a2));
+    sociallib::SNSRequestState::getStringArrayParam((sociallib::SNSRequestState::Self *)&user_ids, (int)(uintptr_t)(a2));
     v2 = (char *)&dword_213B814;
     v13 = (int)(uintptr_t)(&dword_213B814);
-    if ( ((char *)v16 - (char *)((uint8_t *)v15)) >> 2 != 0 )
+    if ( ((char *)user_ids.end - (char *)((uint8_t *)user_ids.begin)) >> 2 != 0 )
     {
-      sub_1939B80(&v13, (*(uint32_t *)(*(uint32_t *)v15 - 12) + 1) * (((char *)v16 - (char *)((uint8_t *)v15)) >> 2) + 1);
-      v8 = (char **)v15;
-      for ( i = v16; v8 != i; i = v16 )
+      sub_1939B80(&v13, (*(uint32_t *)(*(uint32_t *)user_ids.begin - 12) + 1) * (((char *)user_ids.end - (char *)((uint8_t *)user_ids.begin)) >> 2) + 1);
+      v8 = (char **)user_ids.begin;
+      for ( i = user_ids.end; v8 != i; i = user_ids.end )
       {
         s = *v8++;
         v11 = strlen(s);
         g4_std::string::append((int)(uintptr_t)(&v13), s, v11);
-        if ( v8 == v16 )
+        if ( v8 == user_ids.end )
           break;
         g4_std::string::append((int)(uintptr_t)(&v13), ",", 1u);
       }
       v2 = (char *)v13;
     }
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), v2, (int)(uintptr_t)(&v12));
+    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), v2, (int)(uintptr_t)(&alloc_dummy));
     facebookAndroidGLSocialLib_getUserNames(&v14);
     v3 = (void *)(v14 - 12);
     if ( (uint32_t *)(v14 - 12) != dword_213B808
@@ -596,9 +536,9 @@ void sociallib::FacebookSNSWrapper::getUserNames(sociallib::FacebookSNSWrapper::
     {
       g4_std::string::Rep::M_destroy(v4);
     }
-    v5 = v16;
-    v6 = (char **)v15;
-    if ( v16 != v15 )
+    v5 = user_ids.end;
+    v6 = (char **)user_ids.begin;
+    if ( user_ids.end != user_ids.begin )
     {
       do
       {
@@ -608,7 +548,7 @@ void sociallib::FacebookSNSWrapper::getUserNames(sociallib::FacebookSNSWrapper::
         ++v6;
       }
       while ( v5 != v6 );
-      v6 = (char **)v15;
+      v6 = (char **)user_ids.begin;
     }
     if ( v6 != nullptr )
       opDelete(v6);
@@ -635,49 +575,39 @@ void sociallib::FacebookSNSWrapper::getUserData(sociallib::FacebookSNSWrapper::S
   char **i;
   char *s;
   size_t v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef void *_g4_t_v15;
-  typedef char **_g4_t_v16;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v12)) > _g4_s0 ? (8u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v13)) > _g4_s1 ? (12u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v14)) > _g4_s2 ? (16u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v15)) > _g4_s3 ? (20u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v16)) > _g4_s4 ? (24u + sizeof(_g4_t_v16)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 8u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 16u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 20u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 24u);
+  char alloc_dummy;
+  int v13;
+  int v14;
+  struct StringVector
+  {
+    void *begin;
+    char **end;
+    void *cap;
+  } user_ids;
 
   if ( G4_VCALL<uint8_t>(self, 212) != 0 )
   {
     sociallib::SNSRequestState::getParamListSize(a2);
     sociallib::SNSRequestState::getParamType(a2);
-    sociallib::SNSRequestState::getStringArrayParam((sociallib::SNSRequestState::Self *)&v15, (int)(uintptr_t)(a2));
+    sociallib::SNSRequestState::getStringArrayParam((sociallib::SNSRequestState::Self *)&user_ids, (int)(uintptr_t)(a2));
     v2 = (char *)&dword_213B814;
     v13 = (int)(uintptr_t)(&dword_213B814);
-    if ( ((char *)v16 - (char *)((uint8_t *)v15)) >> 2 != 0 )
+    if ( ((char *)user_ids.end - (char *)((uint8_t *)user_ids.begin)) >> 2 != 0 )
     {
-      sub_1939B80(&v13, (*(uint32_t *)(*(uint32_t *)v15 - 12) + 1) * (((char *)v16 - (char *)((uint8_t *)v15)) >> 2) + 1);
-      v8 = (char **)v15;
-      for ( i = v16; v8 != i; i = v16 )
+      sub_1939B80(&v13, (*(uint32_t *)(*(uint32_t *)user_ids.begin - 12) + 1) * (((char *)user_ids.end - (char *)((uint8_t *)user_ids.begin)) >> 2) + 1);
+      v8 = (char **)user_ids.begin;
+      for ( i = user_ids.end; v8 != i; i = user_ids.end )
       {
         s = *v8++;
         v11 = strlen(s);
         g4_std::string::append((int)(uintptr_t)(&v13), s, v11);
-        if ( v8 == v16 )
+        if ( v8 == user_ids.end )
           break;
         g4_std::string::append((int)(uintptr_t)(&v13), ",", 1u);
       }
       v2 = (char *)v13;
     }
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), v2, (int)(uintptr_t)(&v12));
+    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), v2, (int)(uintptr_t)(&alloc_dummy));
     facebookAndroidGLSocialLib_getUserData(&v14);
     v3 = (void *)(v14 - 12);
     if ( (uint32_t *)(v14 - 12) != dword_213B808
@@ -691,9 +621,9 @@ void sociallib::FacebookSNSWrapper::getUserData(sociallib::FacebookSNSWrapper::S
     {
       g4_std::string::Rep::M_destroy(v4);
     }
-    v5 = v16;
-    v6 = (char **)v15;
-    if ( v16 != v15 )
+    v5 = user_ids.end;
+    v6 = (char **)user_ids.begin;
+    if ( user_ids.end != user_ids.begin )
     {
       do
       {
@@ -703,7 +633,7 @@ void sociallib::FacebookSNSWrapper::getUserData(sociallib::FacebookSNSWrapper::S
         ++v6;
       }
       while ( v5 != v6 );
-      v6 = (char **)v15;
+      v6 = (char **)user_ids.begin;
     }
     if ( v6 != nullptr )
       opDelete(v6);
@@ -1359,22 +1289,10 @@ int sociallib::FacebookSNSWrapper::postOpenGraphAction(sociallib::FacebookSNSWra
   void *v4;
   int result;
   void *v6;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef uint32_t _g4_t_v10[4];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v8)) > _g4_s1 ? (4u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v9)) > _g4_s2 ? (8u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v10)) > _g4_s3 ? (12u + sizeof(_g4_t_v10)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
+  int v7;
+  int v8;
+  int v9;
+  uint32_t v10[1];
 
   if ( G4_VCALL<uint8_t>(self, 212) == 0 )
     return sociallib::SNSWrapperBase::notLoggedInError(self, a2);
@@ -1464,55 +1382,25 @@ char * sociallib::FacebookSNSWrapper::postMessageToWallWithoutDialog(sociallib::
   void *v13;
   void *v14;
   void *v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef char *_g4_t_v18;
-  typedef char *_g4_t_v19;
-  typedef char *_g4_t_v20;
-  typedef char *_g4_t_v21;
-  typedef char *_g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef char *_g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30[8];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (9u + sizeof(_g4_t_v16)) > _g4_s0 ? (9u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v17)) > _g4_s1 ? (12u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v18)) > _g4_s2 ? (28u + sizeof(_g4_t_v18)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v19)) > _g4_s3 ? (32u + sizeof(_g4_t_v19)) : _g4_s3,
-    _g4_s5 = (36u + sizeof(_g4_t_v20)) > _g4_s4 ? (36u + sizeof(_g4_t_v20)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v21)) > _g4_s5 ? (40u + sizeof(_g4_t_v21)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_v22)) > _g4_s6 ? (44u + sizeof(_g4_t_v22)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_v23)) > _g4_s7 ? (48u + sizeof(_g4_t_v23)) : _g4_s7,
-    _g4_s9 = (52u + sizeof(_g4_t_v24)) > _g4_s8 ? (52u + sizeof(_g4_t_v24)) : _g4_s8,
-    _g4_s10 = (56u + sizeof(_g4_t_v25)) > _g4_s9 ? (56u + sizeof(_g4_t_v25)) : _g4_s9,
-    _g4_s11 = (60u + sizeof(_g4_t_v26)) > _g4_s10 ? (60u + sizeof(_g4_t_v26)) : _g4_s10,
-    _g4_s12 = (64u + sizeof(_g4_t_v27)) > _g4_s11 ? (64u + sizeof(_g4_t_v27)) : _g4_s11,
-    _g4_s13 = (68u + sizeof(_g4_t_v28)) > _g4_s12 ? (68u + sizeof(_g4_t_v28)) : _g4_s12,
-    _g4_s14 = (72u + sizeof(_g4_t_v29)) > _g4_s13 ? (72u + sizeof(_g4_t_v29)) : _g4_s13,
-    _g4_s15 = (76u + sizeof(_g4_t_v30)) > _g4_s14 ? (76u + sizeof(_g4_t_v30)) : _g4_s14
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s15];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 9u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 12u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 28u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 32u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 36u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 40u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 44u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 48u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 52u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 56u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 60u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 64u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 68u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 72u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 76u);
+  char alloc0;
+  char alloc1;
+  char alloc2;
+  char alloc3;
+  char alloc4;
+  char alloc5;
+  char *v18;
+  char *v19;
+  char *v20;
+  char *v21;
+  char *v22;
+  int v23;
+  char *v24;
+  int v25;
+  int v26;
+  int v27;
+  int v28;
+  int v29;
+  int v30[1];
 
   if ( G4_VCALL<uint8_t>(self, 212) == 0 )
     return (char *)sociallib::SNSWrapperBase::notLoggedInError(self, a2);
@@ -1533,12 +1421,12 @@ char * sociallib::FacebookSNSWrapper::postMessageToWallWithoutDialog(sociallib::
   sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v24, (int)(uintptr_t)(a2));
   if ( (uint8_t)sociallib::FacebookSNSWrapper::CheckIfRequestCanBeMade(self, a2) != 0 )
   {
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), v24, (int)(uintptr_t)(&v16));
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), v22, (int)(uintptr_t)(&v16) + 1);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), v21, (int)(uintptr_t)(&v16) + 2);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v28), v20, (int)(uintptr_t)(&v17));
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v29), v19, (int)(uintptr_t)(&v17) + 1);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(v30), v18, (int)(uintptr_t)(&v17) + 2);
+    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), v24, (int)(uintptr_t)(&alloc0));
+    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), v22, (int)(uintptr_t)(&alloc1));
+    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), v21, (int)(uintptr_t)(&alloc2));
+    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v28), v20, (int)(uintptr_t)(&alloc3));
+    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v29), v19, (int)(uintptr_t)(&alloc4));
+    g4_std::string::construct_from_cstr((int)(uintptr_t)(v30), v18, (int)(uintptr_t)(&alloc5));
     facebookAndroidGLSocialLib_postToWallWithoutDialog(v30, &v29, &v28, &v27, &v26, &v25);
     v10 = (void *)(v30[0] - 12);
     if ( (uint32_t *)(v30[0] - 12) != dword_213B808
@@ -1617,25 +1505,11 @@ int sociallib::FacebookSNSWrapper::UploadVideoFile(sociallib::FacebookSNSWrapper
   void *v5;
   int result;
   void *v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef uint32_t _g4_t_v12[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v9)) > _g4_s1 ? (16u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v10)) > _g4_s2 ? (20u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v11)) > _g4_s3 ? (24u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v12)) > _g4_s4 ? (28u + sizeof(_g4_t_v12)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 20u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 24u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
+  int v8;
+  int v9;
+  int v10;
+  int v11;
+  uint32_t v12[1];
 
   if ( G4_VCALL<uint8_t>(self, 212) == 0 )
     return sociallib::SNSWrapperBase::notLoggedInError(self, a2);

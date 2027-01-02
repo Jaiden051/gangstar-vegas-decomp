@@ -552,45 +552,18 @@ void grapher::ActorBase::ParseAttributes(grapher::ActorBase::Self *a1, int a2)
   void *v9;
   void *v10;
   void *v11;
-  typedef int _g4_t_v12;
-  typedef char *_g4_t_v13;
-  typedef char *_g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef grapher::ActorBase::Self *_g4_t_v16;
-  typedef uint32_t _g4_t_v17[4];
-  typedef int _g4_t_v18[4];
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef uint32_t _g4_t_v22[7];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_v12)) > _g4_s0 ? (12u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (32u + sizeof(_g4_t_v13)) > _g4_s1 ? (32u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v14)) > _g4_s2 ? (32u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v15)) > _g4_s3 ? (36u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v16)) > _g4_s4 ? (48u + sizeof(_g4_t_v16)) : _g4_s4,
-    _g4_s6 = (52u + sizeof(_g4_t_v17)) > _g4_s5 ? (52u + sizeof(_g4_t_v17)) : _g4_s5,
-    _g4_s7 = (72u + sizeof(_g4_t_v18)) > _g4_s6 ? (72u + sizeof(_g4_t_v18)) : _g4_s6,
-    _g4_s8 = (88u + sizeof(_g4_t_v19)) > _g4_s7 ? (88u + sizeof(_g4_t_v19)) : _g4_s7,
-    _g4_s9 = (92u + sizeof(_g4_t_v20)) > _g4_s8 ? (92u + sizeof(_g4_t_v20)) : _g4_s8,
-    _g4_s10 = (96u + sizeof(_g4_t_v21)) > _g4_s9 ? (96u + sizeof(_g4_t_v21)) : _g4_s9,
-    _g4_s11 = (100u + sizeof(_g4_t_v22)) > _g4_s10 ? (100u + sizeof(_g4_t_v22)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 32u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 32u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 36u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 48u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 52u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 72u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 88u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 92u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 96u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 100u);
+  int v12;
+  char *v13;
+  char *v14;
+  int v15;
+  grapher::ActorBase::Self *v16;
+  uint32_t v17[1];
+  int v18[1];
+  int v19;
+  int v20;
+  int v21;
+  uint32_t v22[1];
 
-  v22[3] = (uint32_t)(uintptr_t)(&a1);
   v16 = a1;
   if ( *((uint32_t *)a1 + 12) != 0 && (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)((char *)&loc_4 + 1), v12) == 0 )
   {
@@ -831,175 +804,64 @@ int grapher::ActorBase::SerializeConnections(uint32_t *a1, int a2)
   uint32_t *v41;
   uint32_t *v42;
   int v43;
-  typedef char _g4_t_v44;
-  typedef void (***_g4_t_v45)(uint32_t);
-  typedef int _g4_t_v46;
-  typedef uint32_t *_g4_t_v47;
-  typedef int _g4_t_v48;
-  typedef uint32_t *_g4_t_v49;
-  typedef uint32_t *_g4_t_v50;
-  typedef uint32_t *_g4_t_v51;
-  typedef uint32_t *_g4_t_v52;
-  typedef uint32_t *_g4_t_v53;
-  typedef uint32_t *_g4_t_v54;
-  typedef uint32_t *_g4_t_v55;
-  typedef uint32_t *_g4_t_v56;
-  typedef uint32_t *_g4_t_v57;
-  typedef uint32_t *_g4_t_v58;
-  typedef uint32_t *_g4_t_v59;
-  typedef uint32_t *_g4_t_v60;
-  typedef int _g4_t_v61;
-  typedef bool _g4_t_v62;
-  typedef int _g4_t_v63;
-  typedef int _g4_t_v64;
-  typedef int _g4_t_v65;
-  typedef int _g4_t_v66;
-  typedef void (***_g4_t_v67)(uint32_t);
-  typedef uint32_t *_g4_t_v68;
-  typedef void (***_g4_t_v69)(uint32_t);
-  typedef uint32_t *_g4_t_v70;
-  typedef uint32_t *_g4_t_v71;
-  typedef int _g4_t_v72;
-  typedef int _g4_t_v73;
-  typedef int _g4_t_v74;
-  typedef void (***_g4_t_v75)(uint32_t);
-  typedef uint32_t *_g4_t_v76;
-  typedef uint32_t *_g4_t_v77;
-  typedef uint32_t *_g4_t_v78;
-  typedef int _g4_t_v79;
-  typedef int _g4_t_v80;
-  typedef uint32_t *_g4_t_v81;
-  typedef int _g4_t_v82;
-  typedef int _g4_t_v83;
-  typedef int _g4_t_v84;
-  typedef uint32_t *_g4_t_v85;
-  typedef void (***_g4_t_v86)(uint32_t);
-  typedef uint32_t *_g4_t_v87;
-  typedef int _g4_t_v88;
-  typedef int _g4_t_v89;
-  typedef int _g4_t_v90;
-  typedef int _g4_t_v91;
-  typedef int _g4_t_v92;
-  typedef uint32_t _g4_t_v93[4];
-  typedef int _g4_t_v94;
-  typedef int _g4_t_v95;
-  typedef int _g4_t_v96;
-  typedef void (***_g4_t_v97)(uint32_t);
-  typedef int _g4_t_v98;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v44)) > _g4_s0 ? (0u + sizeof(_g4_t_v44)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v45)) > _g4_s1 ? (0u + sizeof(_g4_t_v45)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_v46)) > _g4_s2 ? (0u + sizeof(_g4_t_v46)) : _g4_s2,
-    _g4_s4 = (4u + sizeof(_g4_t_v47)) > _g4_s3 ? (4u + sizeof(_g4_t_v47)) : _g4_s3,
-    _g4_s5 = (4u + sizeof(_g4_t_v48)) > _g4_s4 ? (4u + sizeof(_g4_t_v48)) : _g4_s4,
-    _g4_s6 = (8u + sizeof(_g4_t_v49)) > _g4_s5 ? (8u + sizeof(_g4_t_v49)) : _g4_s5,
-    _g4_s7 = (12u + sizeof(_g4_t_v50)) > _g4_s6 ? (12u + sizeof(_g4_t_v50)) : _g4_s6,
-    _g4_s8 = (16u + sizeof(_g4_t_v51)) > _g4_s7 ? (16u + sizeof(_g4_t_v51)) : _g4_s7,
-    _g4_s9 = (16u + sizeof(_g4_t_v52)) > _g4_s8 ? (16u + sizeof(_g4_t_v52)) : _g4_s8,
-    _g4_s10 = (16u + sizeof(_g4_t_v53)) > _g4_s9 ? (16u + sizeof(_g4_t_v53)) : _g4_s9,
-    _g4_s11 = (16u + sizeof(_g4_t_v54)) > _g4_s10 ? (16u + sizeof(_g4_t_v54)) : _g4_s10,
-    _g4_s12 = (16u + sizeof(_g4_t_v55)) > _g4_s11 ? (16u + sizeof(_g4_t_v55)) : _g4_s11,
-    _g4_s13 = (16u + sizeof(_g4_t_v56)) > _g4_s12 ? (16u + sizeof(_g4_t_v56)) : _g4_s12,
-    _g4_s14 = (16u + sizeof(_g4_t_v57)) > _g4_s13 ? (16u + sizeof(_g4_t_v57)) : _g4_s13,
-    _g4_s15 = (16u + sizeof(_g4_t_v58)) > _g4_s14 ? (16u + sizeof(_g4_t_v58)) : _g4_s14,
-    _g4_s16 = (16u + sizeof(_g4_t_v59)) > _g4_s15 ? (16u + sizeof(_g4_t_v59)) : _g4_s15,
-    _g4_s17 = (20u + sizeof(_g4_t_v60)) > _g4_s16 ? (20u + sizeof(_g4_t_v60)) : _g4_s16,
-    _g4_s18 = (28u + sizeof(_g4_t_v61)) > _g4_s17 ? (28u + sizeof(_g4_t_v61)) : _g4_s17,
-    _g4_s19 = (28u + sizeof(_g4_t_v62)) > _g4_s18 ? (28u + sizeof(_g4_t_v62)) : _g4_s18,
-    _g4_s20 = (28u + sizeof(_g4_t_v63)) > _g4_s19 ? (28u + sizeof(_g4_t_v63)) : _g4_s19,
-    _g4_s21 = (32u + sizeof(_g4_t_v64)) > _g4_s20 ? (32u + sizeof(_g4_t_v64)) : _g4_s20,
-    _g4_s22 = (32u + sizeof(_g4_t_v65)) > _g4_s21 ? (32u + sizeof(_g4_t_v65)) : _g4_s21,
-    _g4_s23 = (36u + sizeof(_g4_t_v66)) > _g4_s22 ? (36u + sizeof(_g4_t_v66)) : _g4_s22,
-    _g4_s24 = (36u + sizeof(_g4_t_v67)) > _g4_s23 ? (36u + sizeof(_g4_t_v67)) : _g4_s23,
-    _g4_s25 = (36u + sizeof(_g4_t_v68)) > _g4_s24 ? (36u + sizeof(_g4_t_v68)) : _g4_s24,
-    _g4_s26 = (36u + sizeof(_g4_t_v69)) > _g4_s25 ? (36u + sizeof(_g4_t_v69)) : _g4_s25,
-    _g4_s27 = (36u + sizeof(_g4_t_v70)) > _g4_s26 ? (36u + sizeof(_g4_t_v70)) : _g4_s26,
-    _g4_s28 = (40u + sizeof(_g4_t_v71)) > _g4_s27 ? (40u + sizeof(_g4_t_v71)) : _g4_s27,
-    _g4_s29 = (40u + sizeof(_g4_t_v72)) > _g4_s28 ? (40u + sizeof(_g4_t_v72)) : _g4_s28,
-    _g4_s30 = (40u + sizeof(_g4_t_v73)) > _g4_s29 ? (40u + sizeof(_g4_t_v73)) : _g4_s29,
-    _g4_s31 = (40u + sizeof(_g4_t_v74)) > _g4_s30 ? (40u + sizeof(_g4_t_v74)) : _g4_s30,
-    _g4_s32 = (40u + sizeof(_g4_t_v75)) > _g4_s31 ? (40u + sizeof(_g4_t_v75)) : _g4_s31,
-    _g4_s33 = (44u + sizeof(_g4_t_v76)) > _g4_s32 ? (44u + sizeof(_g4_t_v76)) : _g4_s32,
-    _g4_s34 = (48u + sizeof(_g4_t_v77)) > _g4_s33 ? (48u + sizeof(_g4_t_v77)) : _g4_s33,
-    _g4_s35 = (52u + sizeof(_g4_t_v78)) > _g4_s34 ? (52u + sizeof(_g4_t_v78)) : _g4_s34,
-    _g4_s36 = (52u + sizeof(_g4_t_v79)) > _g4_s35 ? (52u + sizeof(_g4_t_v79)) : _g4_s35,
-    _g4_s37 = (52u + sizeof(_g4_t_v80)) > _g4_s36 ? (52u + sizeof(_g4_t_v80)) : _g4_s36,
-    _g4_s38 = (52u + sizeof(_g4_t_v81)) > _g4_s37 ? (52u + sizeof(_g4_t_v81)) : _g4_s37,
-    _g4_s39 = (52u + sizeof(_g4_t_v82)) > _g4_s38 ? (52u + sizeof(_g4_t_v82)) : _g4_s38,
-    _g4_s40 = (52u + sizeof(_g4_t_v83)) > _g4_s39 ? (52u + sizeof(_g4_t_v83)) : _g4_s39,
-    _g4_s41 = (52u + sizeof(_g4_t_v84)) > _g4_s40 ? (52u + sizeof(_g4_t_v84)) : _g4_s40,
-    _g4_s42 = (56u + sizeof(_g4_t_v85)) > _g4_s41 ? (56u + sizeof(_g4_t_v85)) : _g4_s41,
-    _g4_s43 = (56u + sizeof(_g4_t_v86)) > _g4_s42 ? (56u + sizeof(_g4_t_v86)) : _g4_s42,
-    _g4_s44 = (56u + sizeof(_g4_t_v87)) > _g4_s43 ? (56u + sizeof(_g4_t_v87)) : _g4_s43,
-    _g4_s45 = (56u + sizeof(_g4_t_v88)) > _g4_s44 ? (56u + sizeof(_g4_t_v88)) : _g4_s44,
-    _g4_s46 = (56u + sizeof(_g4_t_v89)) > _g4_s45 ? (56u + sizeof(_g4_t_v89)) : _g4_s45,
-    _g4_s47 = (56u + sizeof(_g4_t_v90)) > _g4_s46 ? (56u + sizeof(_g4_t_v90)) : _g4_s46,
-    _g4_s48 = (56u + sizeof(_g4_t_v91)) > _g4_s47 ? (56u + sizeof(_g4_t_v91)) : _g4_s47,
-    _g4_s49 = (56u + sizeof(_g4_t_v92)) > _g4_s48 ? (56u + sizeof(_g4_t_v92)) : _g4_s48,
-    _g4_s50 = (60u + sizeof(_g4_t_v93)) > _g4_s49 ? (60u + sizeof(_g4_t_v93)) : _g4_s49,
-    _g4_s51 = (76u + sizeof(_g4_t_v94)) > _g4_s50 ? (76u + sizeof(_g4_t_v94)) : _g4_s50,
-    _g4_s52 = (80u + sizeof(_g4_t_v95)) > _g4_s51 ? (80u + sizeof(_g4_t_v95)) : _g4_s51,
-    _g4_s53 = (84u + sizeof(_g4_t_v96)) > _g4_s52 ? (84u + sizeof(_g4_t_v96)) : _g4_s52,
-    _g4_s54 = (88u + sizeof(_g4_t_v97)) > _g4_s53 ? (88u + sizeof(_g4_t_v97)) : _g4_s53,
-    _g4_s55 = (92u + sizeof(_g4_t_v98)) > _g4_s54 ? (92u + sizeof(_g4_t_v98)) : _g4_s54
+  struct PinConnectionsPair {
+    int key;
+    int vec_begin;
+    void (***vec_end)(uint32_t);
+    int vec_cap;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s55];
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 0u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 0u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 0u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 4u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 4u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 8u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 12u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 16u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 16u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 16u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 16u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 16u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 16u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 16u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 16u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 16u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 20u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 28u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 28u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 28u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 32u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 32u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 36u);
-  _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 36u);
-  _g4_t_v68 &v68 = *reinterpret_cast<_g4_t_v68 *>(_g4_sf + 36u);
-  _g4_t_v69 &v69 = *reinterpret_cast<_g4_t_v69 *>(_g4_sf + 36u);
-  _g4_t_v70 &v70 = *reinterpret_cast<_g4_t_v70 *>(_g4_sf + 36u);
-  _g4_t_v71 &v71 = *reinterpret_cast<_g4_t_v71 *>(_g4_sf + 40u);
-  _g4_t_v72 &v72 = *reinterpret_cast<_g4_t_v72 *>(_g4_sf + 40u);
-  _g4_t_v73 &v73 = *reinterpret_cast<_g4_t_v73 *>(_g4_sf + 40u);
-  _g4_t_v74 &v74 = *reinterpret_cast<_g4_t_v74 *>(_g4_sf + 40u);
-  _g4_t_v75 &v75 = *reinterpret_cast<_g4_t_v75 *>(_g4_sf + 40u);
-  _g4_t_v76 &v76 = *reinterpret_cast<_g4_t_v76 *>(_g4_sf + 44u);
-  _g4_t_v77 &v77 = *reinterpret_cast<_g4_t_v77 *>(_g4_sf + 48u);
-  _g4_t_v78 &v78 = *reinterpret_cast<_g4_t_v78 *>(_g4_sf + 52u);
-  _g4_t_v79 &v79 = *reinterpret_cast<_g4_t_v79 *>(_g4_sf + 52u);
-  _g4_t_v80 &v80 = *reinterpret_cast<_g4_t_v80 *>(_g4_sf + 52u);
-  _g4_t_v81 &v81 = *reinterpret_cast<_g4_t_v81 *>(_g4_sf + 52u);
-  _g4_t_v82 &v82 = *reinterpret_cast<_g4_t_v82 *>(_g4_sf + 52u);
-  _g4_t_v83 &v83 = *reinterpret_cast<_g4_t_v83 *>(_g4_sf + 52u);
-  _g4_t_v84 &v84 = *reinterpret_cast<_g4_t_v84 *>(_g4_sf + 52u);
-  _g4_t_v85 &v85 = *reinterpret_cast<_g4_t_v85 *>(_g4_sf + 56u);
-  _g4_t_v86 &v86 = *reinterpret_cast<_g4_t_v86 *>(_g4_sf + 56u);
-  _g4_t_v87 &v87 = *reinterpret_cast<_g4_t_v87 *>(_g4_sf + 56u);
-  _g4_t_v88 &v88 = *reinterpret_cast<_g4_t_v88 *>(_g4_sf + 56u);
-  _g4_t_v89 &v89 = *reinterpret_cast<_g4_t_v89 *>(_g4_sf + 56u);
-  _g4_t_v90 &v90 = *reinterpret_cast<_g4_t_v90 *>(_g4_sf + 56u);
-  _g4_t_v91 &v91 = *reinterpret_cast<_g4_t_v91 *>(_g4_sf + 56u);
-  _g4_t_v92 &v92 = *reinterpret_cast<_g4_t_v92 *>(_g4_sf + 56u);
-  _g4_t_v93 &v93 = *reinterpret_cast<_g4_t_v93 *>(_g4_sf + 60u);
-  _g4_t_v94 &v94 = *reinterpret_cast<_g4_t_v94 *>(_g4_sf + 76u);
-  _g4_t_v95 &v95 = *reinterpret_cast<_g4_t_v95 *>(_g4_sf + 80u);
-  _g4_t_v96 &v96 = *reinterpret_cast<_g4_t_v96 *>(_g4_sf + 84u);
-  _g4_t_v97 &v97 = *reinterpret_cast<_g4_t_v97 *>(_g4_sf + 88u);
-  _g4_t_v98 &v98 = *reinterpret_cast<_g4_t_v98 *>(_g4_sf + 92u);
+  char v44;
+  void (***v45)(uint32_t);
+  int v46;
+  uint32_t *v47;
+  int v48;
+  uint32_t *v49;
+  uint32_t *v50;
+  uint32_t *v51;
+  uint32_t *v52;
+  uint32_t *v53;
+  uint32_t *v54;
+  uint32_t *v55;
+  uint32_t *v56;
+  uint32_t *v57;
+  uint32_t *v58;
+  uint32_t *v59;
+  uint32_t *v60;
+  int v61;
+  bool v62;
+  int v63;
+  int v64;
+  int v65;
+  int v66;
+  void (***v67)(uint32_t);
+  uint32_t *v68;
+  void (***v69)(uint32_t);
+  uint32_t *v70;
+  uint32_t *v71;
+  int v72;
+  int v73;
+  int v74;
+  void (***v75)(uint32_t);
+  uint32_t *v76;
+  uint32_t *v77;
+  uint32_t *v78;
+  int v79;
+  int v80;
+  uint32_t *v81;
+  int v82;
+  int v83;
+  int v84;
+  uint32_t *v85;
+  void (***v86)(uint32_t);
+  uint32_t *v87;
+  int v88;
+  int v89;
+  int v90;
+  int v91;
+  int v92;
+  uint32_t v93[1];
+  int v94;
+  PinConnectionsPair pin_pair;
 
   v2 = a2;
   v94 = a1[1];
@@ -1035,10 +897,10 @@ LABEL_7:
     if ( v5 == v76 )
     {
 LABEL_42:
-      v95 = v77[4];
-      v96 = 0;
-      v98 = 0;
-      v97 = nullptr;
+      pin_pair.key = v77[4];
+      pin_pair.vec_begin = 0;
+      pin_pair.vec_cap = 0;
+      pin_pair.vec_end = nullptr;
       if ( a1[7] == 0 || (v28 = (uint32_t *)a1[6], v68 = v28, v4 <= (int32_t)v28[4]) )
       {
         v82 = (int)(uintptr_t)(a1 + 2);
@@ -1090,18 +952,18 @@ LABEL_89:
                 if ( v4 <= v43 )
                   goto LABEL_24;
 LABEL_51:
-                sub_13B44D0(v93, v82, 0, v74, &v95);
+                sub_13B44D0(v93, v82, 0, v74, &pin_pair);
 LABEL_73:
                 v5 = (uint32_t *)v93[0];
-                v86 = v97;
-                v15 = v96;
+                v86 = pin_pair.vec_end;
+                v15 = pin_pair.vec_begin;
                 goto LABEL_24;
               }
-              sub_13B44D0(v93, v82, 0, (int)(uintptr_t)(v5), &v95);
+              sub_13B44D0(v93, v82, 0, (int)(uintptr_t)(v5), &pin_pair);
 LABEL_93:
               v5 = (uint32_t *)v93[0];
-              v86 = v97;
-              v15 = v96;
+              v86 = pin_pair.vec_end;
+              v15 = pin_pair.vec_begin;
               goto LABEL_24;
             }
           }
@@ -1113,11 +975,11 @@ LABEL_93:
       v10 = v29;
       if ( v29 != (uint32_t *)-16 )
       {
-        v30 = v97;
-        v29[4] = v95;
+        v30 = pin_pair.vec_end;
+        v29[4] = pin_pair.key;
         v75 = v30;
-        v31 = ((int)(uintptr_t)(v30) - v96) >> 2;
-        v83 = v96;
+        v31 = ((int)(uintptr_t)(v30) - pin_pair.vec_begin) >> 2;
+        v83 = pin_pair.vec_begin;
         v29[5] = 0;
         v29[6] = 0;
         v29[7] = 0;
@@ -1128,8 +990,8 @@ LABEL_93:
           v58 = v29;
           v64 = 4 * v31;
           v90 = gll_operator_new(4 * v31, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
-          v83 = v96;
-          v75 = v97;
+          v83 = pin_pair.vec_begin;
+          v75 = pin_pair.vec_end;
           v10 = v58;
         }
         v10[5] = v90;
@@ -1164,23 +1026,23 @@ LABEL_93:
 LABEL_23:
       v52 = v10;
       sub_1904970(v44, v47, v49, v50);
-      v86 = v97;
-      v15 = v96;
+      v86 = pin_pair.vec_end;
+      v15 = pin_pair.vec_begin;
       ++a1[7];
       v5 = v52;
       goto LABEL_24;
     }
     if ( v4 >= (int32_t)v5[4] )
       goto LABEL_30;
-    v95 = v77[4];
-    v96 = 0;
+    pin_pair.key = v77[4];
+    pin_pair.vec_begin = 0;
     v66 = (int)(uintptr_t)(a1 + 2);
-    v98 = 0;
-    v97 = nullptr;
+    pin_pair.vec_cap = 0;
+    pin_pair.vec_end = nullptr;
     v78 = (uint32_t *)a1[5];
     if ( v5 == v78 )
     {
-      sub_13B44D0(v93, v66, (int)(uintptr_t)(v5), (int)(uintptr_t)(v5), &v95);
+      sub_13B44D0(v93, v66, (int)(uintptr_t)(v5), (int)(uintptr_t)(v5), &pin_pair);
       goto LABEL_93;
     }
     v51 = v3;
@@ -1195,11 +1057,11 @@ LABEL_23:
         v10 = v9;
         if ( v9 != (uint32_t *)-16 )
         {
-          v11 = v96;
-          v9[4] = v95;
+          v11 = pin_pair.vec_begin;
+          v9[4] = pin_pair.key;
           v72 = v11;
-          v67 = v97;
-          v12 = ((int)(uintptr_t)(v97) - v11) >> 2;
+          v67 = pin_pair.vec_end;
+          v12 = ((int)(uintptr_t)(pin_pair.vec_end) - v11) >> 2;
           v9[5] = 0;
           v9[6] = 0;
           v9[7] = 0;
@@ -1210,8 +1072,8 @@ LABEL_23:
             v55 = v9;
             v61 = 4 * v12;
             v79 = gll_operator_new(4 * v12, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
-            v72 = v96;
-            v67 = v97;
+            v72 = pin_pair.vec_begin;
+            v67 = pin_pair.vec_end;
             v10 = v55;
           }
           v10[5] = v79;
@@ -1248,11 +1110,11 @@ LABEL_23:
         v10 = v36;
         if ( v36 != (uint32_t *)-16 )
         {
-          v37 = v96;
-          v36[4] = v95;
+          v37 = pin_pair.vec_begin;
+          v36[4] = pin_pair.key;
           v84 = v37;
-          v69 = v97;
-          v38 = ((int)(uintptr_t)(v97) - v37) >> 2;
+          v69 = pin_pair.vec_end;
+          v38 = ((int)(uintptr_t)(pin_pair.vec_end) - v37) >> 2;
           v36[5] = 0;
           v36[6] = 0;
           v36[7] = 0;
@@ -1263,8 +1125,8 @@ LABEL_23:
             v59 = v36;
             v65 = 4 * v38;
             v92 = gll_operator_new(4 * v38, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
-            v84 = v96;
-            v69 = v97;
+            v84 = pin_pair.vec_begin;
+            v69 = pin_pair.vec_end;
             v10 = v59;
           }
           v10[5] = v92;
@@ -1338,7 +1200,7 @@ LABEL_69:
 LABEL_71:
         v48 = (int)(uintptr_t)(v8);
       }
-      sub_13B44D0(v93, v66, 0, v48, &v95);
+      sub_13B44D0(v93, v66, 0, v48, &pin_pair);
       goto LABEL_73;
     }
     v15 = 0;
@@ -1364,7 +1226,7 @@ LABEL_24:
       v4 = v80;
       v5 = v87;
       v2 = v73;
-      v15 = v96;
+      v15 = pin_pair.vec_begin;
     }
     if ( v15 != 0 )
     {
@@ -1864,64 +1726,24 @@ unsigned int grapher::ActorBase::DBG_Print(grapher::ActorBase::Self *a1, uint32_
   int v43;
   uint32_t *v44;
   char *v45;
-  typedef int _g4_t_v46;
-  typedef uint32_t *_g4_t_v47;
-  typedef int _g4_t_v48;
-  typedef int _g4_t_v49;
-  typedef int _g4_t_v50;
-  typedef int _g4_t_v51;
-  typedef int _g4_t_v52;
-  typedef int _g4_t_v53;
-  typedef uint32_t *_g4_t_v54;
-  typedef int _g4_t_v55;
-  typedef unsigned int _g4_t_v56;
-  typedef uint8_t *_g4_t_v57;
-  typedef uint32_t _g4_t_v58[4];
-  typedef int _g4_t_v59[4];
-  typedef const char *_g4_t_v60;
-  typedef const char *_g4_t_v61[2];
-  typedef int _g4_t_v62;
-  typedef int _g4_t_v63[4];
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (4u + sizeof(_g4_t_v46)) > _g4_s0 ? (4u + sizeof(_g4_t_v46)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v47)) > _g4_s1 ? (28u + sizeof(_g4_t_v47)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v48)) > _g4_s2 ? (28u + sizeof(_g4_t_v48)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v49)) > _g4_s3 ? (28u + sizeof(_g4_t_v49)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v50)) > _g4_s4 ? (32u + sizeof(_g4_t_v50)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v51)) > _g4_s5 ? (32u + sizeof(_g4_t_v51)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v52)) > _g4_s6 ? (32u + sizeof(_g4_t_v52)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v53)) > _g4_s7 ? (32u + sizeof(_g4_t_v53)) : _g4_s7,
-    _g4_s9 = (32u + sizeof(_g4_t_v54)) > _g4_s8 ? (32u + sizeof(_g4_t_v54)) : _g4_s8,
-    _g4_s10 = (36u + sizeof(_g4_t_v55)) > _g4_s9 ? (36u + sizeof(_g4_t_v55)) : _g4_s9,
-    _g4_s11 = (40u + sizeof(_g4_t_v56)) > _g4_s10 ? (40u + sizeof(_g4_t_v56)) : _g4_s10,
-    _g4_s12 = (44u + sizeof(_g4_t_v57)) > _g4_s11 ? (44u + sizeof(_g4_t_v57)) : _g4_s11,
-    _g4_s13 = (64u + sizeof(_g4_t_v58)) > _g4_s12 ? (64u + sizeof(_g4_t_v58)) : _g4_s12,
-    _g4_s14 = (80u + sizeof(_g4_t_v59)) > _g4_s13 ? (80u + sizeof(_g4_t_v59)) : _g4_s13,
-    _g4_s15 = (96u + sizeof(_g4_t_v60)) > _g4_s14 ? (96u + sizeof(_g4_t_v60)) : _g4_s14,
-    _g4_s16 = (112u + sizeof(_g4_t_v61)) > _g4_s15 ? (112u + sizeof(_g4_t_v61)) : _g4_s15,
-    _g4_s17 = (120u + sizeof(_g4_t_v62)) > _g4_s16 ? (120u + sizeof(_g4_t_v62)) : _g4_s16,
-    _g4_s18 = (124u + sizeof(_g4_t_v63)) > _g4_s17 ? (124u + sizeof(_g4_t_v63)) : _g4_s17
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s18];
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 4u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 28u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 28u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 28u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 32u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 32u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 32u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 32u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 32u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 36u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 40u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 44u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 64u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 80u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 96u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 112u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 120u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 124u);
+  int v46;
+  uint32_t *v47;
+  int v48;
+  int v49;
+  int v50;
+  int v51;
+  int v52;
+  int v53;
+  uint32_t *v54;
+  int v55;
+  unsigned int v56;
+  uint8_t *v57;
+  uint32_t v58[1];
+  int v59[1];
+  const char *v60;
+  const char *v61[1];
+  int v62;
+  int v63[1];
 
   Name = (uint32_t *)grapher::ActorBase::GetName(a1);
   g4_std_compat::ostream_write(a2, "ACTOR :", 7);
@@ -2454,55 +2276,28 @@ grapher::ActorBase::Self * grapher::ActorBase::AddOutputPinConnection(grapher::A
   void (***v19)(uint32_t);
   void (***v20)(uint32_t);
   void (**v21)(uint32_t);
-  typedef void (***_g4_t_v22)(uint32_t);
-  typedef void (***_g4_t_v23)(uint32_t);
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef uint32_t *_g4_t_v27;
-  typedef uint32_t *_g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef uint32_t *_g4_t_v30;
-  typedef uint32_t *_g4_t_v31;
-  typedef uint32_t _g4_t_v32[4];
-  typedef int _g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef void (***_g4_t_v35)(uint32_t);
-  typedef int _g4_t_v36;
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (0u + sizeof(_g4_t_v22)) > _g4_s0 ? (0u + sizeof(_g4_t_v22)) : _g4_s0,
-    _g4_s2 = (40u + sizeof(_g4_t_v23)) > _g4_s1 ? (40u + sizeof(_g4_t_v23)) : _g4_s1,
-    _g4_s3 = (48u + sizeof(_g4_t_v24)) > _g4_s2 ? (48u + sizeof(_g4_t_v24)) : _g4_s2,
-    _g4_s4 = (52u + sizeof(_g4_t_v25)) > _g4_s3 ? (52u + sizeof(_g4_t_v25)) : _g4_s3,
-    _g4_s5 = (52u + sizeof(_g4_t_v26)) > _g4_s4 ? (52u + sizeof(_g4_t_v26)) : _g4_s4,
-    _g4_s6 = (56u + sizeof(_g4_t_v27)) > _g4_s5 ? (56u + sizeof(_g4_t_v27)) : _g4_s5,
-    _g4_s7 = (56u + sizeof(_g4_t_v28)) > _g4_s6 ? (56u + sizeof(_g4_t_v28)) : _g4_s6,
-    _g4_s8 = (60u + sizeof(_g4_t_v29)) > _g4_s7 ? (60u + sizeof(_g4_t_v29)) : _g4_s7,
-    _g4_s9 = (64u + sizeof(_g4_t_v30)) > _g4_s8 ? (64u + sizeof(_g4_t_v30)) : _g4_s8,
-    _g4_s10 = (76u + sizeof(_g4_t_v31)) > _g4_s9 ? (76u + sizeof(_g4_t_v31)) : _g4_s9,
-    _g4_s11 = (80u + sizeof(_g4_t_v32)) > _g4_s10 ? (80u + sizeof(_g4_t_v32)) : _g4_s10,
-    _g4_s12 = (96u + sizeof(_g4_t_v33)) > _g4_s11 ? (96u + sizeof(_g4_t_v33)) : _g4_s11,
-    _g4_s13 = (100u + sizeof(_g4_t_v34)) > _g4_s12 ? (100u + sizeof(_g4_t_v34)) : _g4_s12,
-    _g4_s14 = (104u + sizeof(_g4_t_v35)) > _g4_s13 ? (104u + sizeof(_g4_t_v35)) : _g4_s13,
-    _g4_s15 = (108u + sizeof(_g4_t_v36)) > _g4_s14 ? (108u + sizeof(_g4_t_v36)) : _g4_s14
+  struct PinConnectionsPair {
+    int key;
+    int vec_begin;
+    void (***vec_end)(uint32_t);
+    int vec_cap;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s15];
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 0u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 40u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 48u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 52u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 52u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 56u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 56u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 60u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 64u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 76u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 80u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 96u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 100u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 104u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 108u);
+  struct InsertUniqueResult {
+    uint32_t *node;
+    bool inserted;
+  };
+  void (***v22)(uint32_t);
+  void (***v23)(uint32_t);
+  int v24;
+  int v25;
+  int v26;
+  uint32_t *v27;
+  uint32_t *v28;
+  int v29;
+  InsertUniqueResult v30;
+  uint32_t *v31;
+  uint32_t v32[3];
+  PinConnectionsPair pin_pair;
 
   v4 = a2;
   grapher::ActorInputEvent::Construct((grapher::ActorInputEvent::Self *)v32, a3, a4);
@@ -2528,21 +2323,21 @@ LABEL_6:
   {
 LABEL_33:
     v11 = (uint32_t *)((char *)self + 8);
-    v33 = a2;
-    v34 = 0;
-    v36 = 0;
-    v35 = nullptr;
+    pin_pair.key = a2;
+    pin_pair.vec_begin = 0;
+    pin_pair.vec_cap = 0;
+    pin_pair.vec_end = nullptr;
     if ( *((uint32_t *)self + 7) != 0 )
     {
       v10 = *((uint32_t *)self + 6);
       if ( (int32_t)*(uint32_t *)(v10 + 16) < a2 )
       {
 LABEL_37:
-        sub_13B44D0(&v31, (int)(uintptr_t)(v11), 0, v10, &v33);
+        sub_13B44D0(&v31, (int)(uintptr_t)(v11), 0, v10, &pin_pair);
 LABEL_38:
         v6 = v31;
-        v17 = v35;
-        v18 = v34;
+        v17 = pin_pair.vec_end;
+        v18 = pin_pair.vec_begin;
         goto LABEL_27;
       }
     }
@@ -2551,13 +2346,13 @@ LABEL_38:
   {
     if ( (int32_t)v6[4] <= a2 )
       goto LABEL_8;
-    v33 = a2;
-    v34 = 0;
-    v36 = 0;
-    v35 = nullptr;
+    pin_pair.key = a2;
+    pin_pair.vec_begin = 0;
+    pin_pair.vec_cap = 0;
+    pin_pair.vec_end = nullptr;
     if ( *((uint32_t **)self + 5) == v6 )
     {
-      sub_13B44D0(&v31, (int)(uintptr_t)(self) + 8, (int)(uintptr_t)(v6), (int)(uintptr_t)(v6), &v33);
+      sub_13B44D0(&v31, (int)(uintptr_t)(self) + 8, (int)(uintptr_t)(v6), (int)(uintptr_t)(v6), &pin_pair);
       goto LABEL_38;
     }
     v10 = sub_1904940(v6);
@@ -2570,11 +2365,11 @@ LABEL_38:
         v12 = (char *)self + 12;
         if ( v6 != (uint32_t *)-16 )
         {
-          v13 = v34;
-          v6[4] = v33;
+          v13 = pin_pair.vec_begin;
+          v6[4] = pin_pair.key;
           v24 = v13;
-          v23 = v35;
-          v14 = ((int)(uintptr_t)(v35) - v13) >> 2;
+          v23 = pin_pair.vec_end;
+          v14 = ((int)(uintptr_t)(pin_pair.vec_end) - v13) >> 2;
           v6[5] = 0;
           v6[6] = 0;
           v6[7] = 0;
@@ -2584,8 +2379,8 @@ LABEL_38:
           {
             v29 = 4 * v14;
             v25 = gll_operator_new(4 * v14, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
-            v24 = v34;
-            v23 = v35;
+            v24 = pin_pair.vec_begin;
+            v23 = pin_pair.vec_end;
             v12 = (char *)self + 12;
           }
           v6[5] = v25;
@@ -2613,18 +2408,18 @@ LABEL_38:
           v6[6] = v25;
         }
         sub_1904970(1, v6, v27, v12);
-        v17 = v35;
-        v18 = v34;
+        v17 = pin_pair.vec_end;
+        v18 = pin_pair.vec_begin;
         ++*((uint32_t *)self + 7);
         goto LABEL_27;
       }
       goto LABEL_37;
     }
   }
-  sub_13B49D0((int)(uintptr_t)(&v30), v11, &v33);
-  v6 = v30;
-  v17 = v35;
-  v18 = v34;
+  sub_13B49D0((int)(uintptr_t)(&v30), v11, (int *)&pin_pair);
+  v6 = v30.node;
+  v17 = pin_pair.vec_end;
+  v18 = pin_pair.vec_begin;
 LABEL_27:
   if ( (void (***)(uint32_t))v18 != v17 )
   {
@@ -2642,7 +2437,7 @@ LABEL_27:
     while ( v20 != v19 );
     v6 = v28;
     v4 = v26;
-    v18 = v34;
+    v18 = pin_pair.vec_begin;
   }
   if ( v18 != 0 )
     sub_4EB800(v18);
@@ -2730,37 +2525,15 @@ unsigned int grapher::ActorBase::UnSerializeConnections(void **a1, int a2, graph
   unsigned int v9;
   int j;
   grapher::ActorProperty::Self *v11;
-  typedef void *_g4_t_src;
-  typedef int _g4_t_v13;
-  typedef grapher::ActorProperty::Self *_g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef unsigned int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_i;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20[8];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_src)) > _g4_s0 ? (4u + sizeof(_g4_t_src)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v13)) > _g4_s1 ? (28u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v14)) > _g4_s2 ? (28u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v15)) > _g4_s3 ? (32u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v16)) > _g4_s4 ? (32u + sizeof(_g4_t_v16)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v17)) > _g4_s5 ? (36u + sizeof(_g4_t_v17)) : _g4_s5,
-    _g4_s7 = (40u + sizeof(_g4_t_i)) > _g4_s6 ? (40u + sizeof(_g4_t_i)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v19)) > _g4_s7 ? (44u + sizeof(_g4_t_v19)) : _g4_s7,
-    _g4_s9 = (60u + sizeof(_g4_t_v20)) > _g4_s8 ? (60u + sizeof(_g4_t_v20)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_src &src = *reinterpret_cast<_g4_t_src *>(_g4_sf + 4u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 28u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 28u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 32u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 32u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 36u);
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 40u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 44u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 60u);
+  void *src;
+  int v13;
+  grapher::ActorProperty::Self *v14;
+  int v15;
+  unsigned int v16;
+  int v17;
+  int i;
+  int v19;
+  int v20[1];
 
   result = grapher::IsGrapherModeOn((grapher::Self *)((char *)&loc_4 + 1), (int)(uintptr_t)(src));
   if ( (uint8_t)result != 0 )

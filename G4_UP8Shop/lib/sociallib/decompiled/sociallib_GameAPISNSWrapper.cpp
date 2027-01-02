@@ -372,68 +372,41 @@ void sociallib::GameAPISNSWrapper::sendGameRequestToFriends(sociallib::GameAPISN
   uint32_t *v13;
   uint32_t *v14;
   uint32_t *v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef void *_g4_t_v25;
-  typedef uint8_t *_g4_t_v26;
-  typedef void *_g4_t_v27;
-  typedef uint8_t *_g4_t_v28;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v16)) > _g4_s0 ? (0u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v17)) > _g4_s1 ? (0u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v18)) > _g4_s2 ? (4u + sizeof(_g4_t_v18)) : _g4_s2,
-    _g4_s4 = (4u + sizeof(_g4_t_v19)) > _g4_s3 ? (4u + sizeof(_g4_t_v19)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v20)) > _g4_s4 ? (16u + sizeof(_g4_t_v20)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v21)) > _g4_s5 ? (24u + sizeof(_g4_t_v21)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v22)) > _g4_s6 ? (28u + sizeof(_g4_t_v22)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v23)) > _g4_s7 ? (32u + sizeof(_g4_t_v23)) : _g4_s7,
-    _g4_s9 = (36u + sizeof(_g4_t_v24)) > _g4_s8 ? (36u + sizeof(_g4_t_v24)) : _g4_s8,
-    _g4_s10 = (40u + sizeof(_g4_t_v25)) > _g4_s9 ? (40u + sizeof(_g4_t_v25)) : _g4_s9,
-    _g4_s11 = (44u + sizeof(_g4_t_v26)) > _g4_s10 ? (44u + sizeof(_g4_t_v26)) : _g4_s10,
-    _g4_s12 = (52u + sizeof(_g4_t_v27)) > _g4_s11 ? (52u + sizeof(_g4_t_v27)) : _g4_s11,
-    _g4_s13 = (56u + sizeof(_g4_t_v28)) > _g4_s12 ? (56u + sizeof(_g4_t_v28)) : _g4_s12
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s13];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 0u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 0u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 4u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 4u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 16u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 24u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 28u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 32u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 36u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 40u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 44u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 52u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 56u);
+  int v16;
+  int v17;
+  int v18;
+  int v19;
+  char alloc1;
+  char alloc2;
+  int v21;
+  int v22;
+  int v23;
+  int v24;
+  struct StringVector
+  {
+    void *begin;
+    uint8_t *end;
+    void *cap;
+  } recipients, extra_params;
 
   if ( G4_VCALL<uint8_t>(self, 212) != 0 )
   {
     sociallib::SNSRequestState::getParamListSize(a2);
     sociallib::SNSRequestState::getParamType(a2);
-    sociallib::SNSRequestState::getStringArrayParam((sociallib::SNSRequestState::Self *)&v25, (int)(uintptr_t)(a2));
+    sociallib::SNSRequestState::getStringArrayParam((sociallib::SNSRequestState::Self *)&recipients, (int)(uintptr_t)(a2));
     sociallib::SNSRequestState::getParamType(a2);
     sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v21, (int)(uintptr_t)(a2));
     sociallib::SNSRequestState::getParamType(a2);
     sociallib::SNSRequestState::getStringParam((sociallib::SNSRequestState::Self *)&v22, (int)(uintptr_t)(a2));
     sociallib::SNSRequestState::getParamType(a2);
-    sociallib::SNSRequestState::getStringArrayParam((sociallib::SNSRequestState::Self *)&v27, (int)(uintptr_t)(a2));
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), (char *)&unk_1B15112, (int)(uintptr_t)(&v20));
-    v2 = (char *)v25;
-    v16 = (v26 - (uint8_t *)v25) >> 2;
+    sociallib::SNSRequestState::getStringArrayParam((sociallib::SNSRequestState::Self *)&extra_params, (int)(uintptr_t)(a2));
+    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), (char *)&unk_1B15112, (int)(uintptr_t)(&alloc1));
+    v2 = (char *)recipients.begin;
+    v16 = (recipients.end - (uint8_t *)recipients.begin) >> 2;
     if ( v16 != 0 )
     {
       v3 = 0;
-      v18 = ((v26 - (uint8_t *)v25) >> 2) - 1;
+      v18 = ((recipients.end - (uint8_t *)recipients.begin) >> 2) - 1;
       while ( 1 )
       {
         g4_std::string::append_str(&v23, &v2[4 * v3]);
@@ -441,16 +414,16 @@ void sociallib::GameAPISNSWrapper::sendGameRequestToFriends(sociallib::GameAPISN
           g4_std::string::append((int)(uintptr_t)(&v23), ",", 1u);
         if ( v16 == ++v3 )
           break;
-        v2 = (char *)v25;
+        v2 = (char *)recipients.begin;
       }
     }
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), (char *)&unk_1B15112, (int)(uintptr_t)(&v20) + 1);
-    v4 = (char *)v27;
-    v17 = (v28 - (uint8_t *)v27) >> 2;
+    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), (char *)&unk_1B15112, (int)(uintptr_t)(&alloc2));
+    v4 = (char *)extra_params.begin;
+    v17 = (extra_params.end - (uint8_t *)extra_params.begin) >> 2;
     if ( v17 != 0 )
     {
       v5 = 0;
-      v19 = ((v28 - (uint8_t *)v27) >> 2) - 1;
+      v19 = ((extra_params.end - (uint8_t *)extra_params.begin) >> 2) - 1;
       while ( 1 )
       {
         g4_std::string::append_str(&v24, &v4[4 * v5]);
@@ -458,7 +431,7 @@ void sociallib::GameAPISNSWrapper::sendGameRequestToFriends(sociallib::GameAPISN
           g4_std::string::append((int)(uintptr_t)(&v24), ",", 1u);
         if ( v17 == ++v5 )
           break;
-        v4 = (char *)v27;
+        v4 = (char *)extra_params.begin;
       }
     }
     *((uint8_t *)a2 + 204) = 1;
@@ -475,9 +448,9 @@ void sociallib::GameAPISNSWrapper::sendGameRequestToFriends(sociallib::GameAPISN
     {
       g4_std::string::Rep::M_destroy(v7);
     }
-    v8 = (uint32_t *)(v28);
-    v9 = (uint32_t *)(v27);
-    if ( v28 != v27 )
+    v8 = (uint32_t *)(extra_params.end);
+    v9 = (uint32_t *)(extra_params.begin);
+    if ( extra_params.end != extra_params.begin )
     {
       do
       {
@@ -487,7 +460,7 @@ void sociallib::GameAPISNSWrapper::sendGameRequestToFriends(sociallib::GameAPISN
         ++v9;
       }
       while ( v8 != v9 );
-      v9 = (uint32_t *)(v27);
+      v9 = (uint32_t *)(extra_params.begin);
     }
     if ( v9 != nullptr )
       opDelete(v9);
@@ -503,9 +476,9 @@ void sociallib::GameAPISNSWrapper::sendGameRequestToFriends(sociallib::GameAPISN
     {
       g4_std::string::Rep::M_destroy(v12);
     }
-    v13 = (uint32_t *)(v26);
-    v14 = (uint32_t *)(v25);
-    if ( v26 != v25 )
+    v13 = (uint32_t *)(recipients.end);
+    v14 = (uint32_t *)(recipients.begin);
+    if ( recipients.end != recipients.begin )
     {
       do
       {
@@ -515,7 +488,7 @@ void sociallib::GameAPISNSWrapper::sendGameRequestToFriends(sociallib::GameAPISN
         ++v14;
       }
       while ( v13 != v14 );
-      v14 = (uint32_t *)(v25);
+      v14 = (uint32_t *)(recipients.begin);
     }
     if ( v14 != nullptr )
       opDelete(v14);

@@ -402,26 +402,18 @@ grapher::ActorVariable::Self * grapher::ActorProperty::UnSerialize(const void **
   grapher::ActorVariable::Self *result;
   int v4;
   grapher::ActorVariable::Self *v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v7)) > _g4_s1 ? (28u + sizeof(_g4_t_v7)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
+  int v6;
+  int v7;
 
-  result = (grapher::ActorVariable::Self *)G4_VCALL<int>(a2, 12, v7, 4);
-  v6 = v7[0];
-  if ( v7[0] != 0 )
+  result = (grapher::ActorVariable::Self *)G4_VCALL<int>(a2, 12, &v7, 4);
+  v6 = v7;
+  if ( v7 != 0 )
   {
     v4 = 0;
     do
     {
-      G4_VCALL<void>(a2, 12, v7, 4);
-      result = (grapher::ActorVariable::Self *)grapher::ActorFile::FindVariable(a3, v7[0]);
+      G4_VCALL<void>(a2, 12, &v7, 4);
+      result = (grapher::ActorVariable::Self *)grapher::ActorFile::FindVariable(a3, v7);
       v5 = result;
       if ( result != nullptr )
       {
