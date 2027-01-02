@@ -54,22 +54,13 @@ extern "C" {
   void g4_ctor_a94830(void) __asm__("_Z10sub_A94830v"); // [ 24] G4_UP8Shop/sources/Core/XmlData/TU19_VFXAndXmlDataSchemas.cpp:198
   void g4_ctor_b657c0(void) __asm__("_Z10sub_B657C0v"); // [ 25] G4_UP8Shop/sources/Game/Grapher/TU20_GLAdsPugixmlAndActorRegistry.cpp:272
   void g4_ctor_bde430(void) __asm__("_Z26G4SecureInt32_TuStaticInitv"); // [ 26] G4_UP8Shop/sources/Core/Utils/G4SecureInt32.cpp
-  void g4_ctor_bdf5f0(void) __asm__("_Z10sub_BDF5F0v"); // [ 27] G4_UP8Shop/sources/Game/Menu/TU22_VirtualButtonAndCasinoGames.cpp:20
-  void g4_ctor_be0250(void) __asm__("_Z10sub_BE0250v"); // [ 28] G4_UP8Shop/sources/Game/Menu/TU23_MenuControllerPart3.cpp:45
-  void g4_ctor_bf9ec0(void) __asm__("_Z10sub_BF9EC0v"); // [ 29] G4_UP8Shop/sources/Game/Menu/TU24_MenuControllerPart4.cpp:12
-  void g4_ctor_bfa560(void) __asm__("_Z10sub_BFA560v"); // [ 30] G4_UP8Shop/sources/Game/Menu/TU25_MenuControllerPart5.cpp:18
-  void g4_ctor_bfef90(void) __asm__("_Z10sub_BFEF90v"); // [ 31] G4_UP8Shop/sources/Game/Menu/TU26_MenuControllerPart6.cpp:17
-  void g4_ctor_c00e90(void) __asm__("_Z10sub_C00E90v"); // [ 32] G4_UP8Shop/sources/Game/Menu/TU27_MenuControllerPart7.cpp:8
-  void g4_ctor_c044e0(void) __asm__("_Z10sub_C044E0v"); // [ 33] G4_UP8Shop/sources/Game/Menu/TU28_MenuControllerPart8.cpp:12
-  void g4_ctor_c05710(void) __asm__("_Z10sub_C05710v"); // [ 34] G4_UP8Shop/sources/Game/Menu/TU29_MenuControllerPart9.cpp:40
-  void g4_ctor_c0c730(void) __asm__("_Z10sub_C0C730v"); // [ 35] G4_UP8Shop/sources/Game/Menu/TU30_MenuControllerPart10.cpp:14
-  void g4_ctor_c0f2b0(void) __asm__("_Z10sub_C0F2B0v"); // [ 36] G4_UP8Shop/sources/Game/Menu/TU31_MenuControllerPart11.cpp:13
-  void g4_ctor_c10c70(void) __asm__("_Z10sub_C10C70v"); // [ 37] G4_UP8Shop/sources/Game/Menu/TU32_MenuControllerPart12.cpp:57
-  void g4_ctor_c1c5f0(void) __asm__("_Z10sub_C1C5F0v"); // [ 38] G4_UP8Shop/sources/Game/Menu/TU33_MenuControllerPart13.cpp:39
-  void g4_ctor_c205f0(void) __asm__("_Z10sub_C205F0v"); // [ 39] G4_UP8Shop/sources/Game/Menu/TU34_MenuControllerPart14.cpp:11
-  void g4_ctor_c211b0(void) __asm__("_Z10sub_C211B0v"); // [ 40] G4_UP8Shop/sources/Game/Menu/TU35_MenuControllerPart15.cpp:12
-  // [ 41] 0xc21bc0 (TU36) & [ 42] 0xc22820 (TU37) retired (Decision D-01: 0 reads of their globals across binary)
-  void g4_ctor_c22af0(void) __asm__("_Z10sub_C22AF0v"); // [ 43] G4_UP8Shop/sources/Game/Menu/TU38_GSInGameMenuAndControllers.cpp:53
+  // [ 27..32] 0xbdf5f0..0xc00e90 (TU22..TU27) retired (Decision D-04: 0 non-boilerplate side effects)
+  void g4_ctor_c044e0(void) __asm__("_Z10sub_C044E0v"); // [ 33] G4_UP8Shop/sources/Game/Animation/AnimationSetManager.cpp (was TU28)
+  // [ 34..35] 0xc05710 (TU29) & 0xc0c730 (TU30, redundant sp_typeid_<void>) retired (Decision D-04)
+  void g4_ctor_c0f2b0(void) __asm__("_Z10sub_C0F2B0v"); // [ 36] G4_UP8Shop/sources/Game/CoreStates/GSInGameMenu.cpp (was TU31)
+  void g4_ctor_c10c70(void) __asm__("_Z10sub_C10C70v"); // [ 37] G4_UP8Shop/sources/Game/CoreStates/GSMain.cpp (was TU32)
+  void g4_ctor_c1c5f0(void) __asm__("_Z10sub_C1C5F0v"); // [ 38] G4_UP8Shop/sources/Game/Entity/LevelObject.cpp (was TU33)
+  // [ 39..43] 0xc205f0 (TU34), 0xc211b0 (TU35), 0xc21bc0 (TU36), 0xc22820 (TU37), 0xc22af0 (TU38) retired (Decisions D-01, D-04)
   void g4_ctor_c2aba0(void) __asm__("_Z10sub_C2ABA0v"); // [ 44] G4_UP8Shop/sources/Game/Grapher/TU39_GrapherActorsBatch3_MenuMission.cpp:57
   void g4_ctor_c3f080(void) __asm__("_Z10sub_C3F080v"); // [ 45] G4_UP8Shop/sources/Game/Grapher/TU40_GrapherActorsBatch4_VehicleZone.cpp:95
   void g4_ctor_c5aa50(void) __asm__("_Z10sub_C5AA50v"); // [ 46] G4_UP8Shop/sources/Game/Grapher/TU41_GrapherActorsBatch5_Character.cpp:55
@@ -243,22 +234,13 @@ extern "C" void G4_InitStaticSubsystems() {
   g4_ctor_a94830(); // [ 24] 0xa94830 G4_UP8Shop/sources/Core/XmlData/TU19_VFXAndXmlDataSchemas.cpp:198
   g4_ctor_b657c0(); // [ 25] 0xb657c0 G4_UP8Shop/sources/Game/Grapher/TU20_GLAdsPugixmlAndActorRegistry.cpp:272
   g4_ctor_bde430(); // [ 26] 0xbde430 G4_UP8Shop/sources/Core/Utils/G4SecureInt32.cpp
-  g4_ctor_bdf5f0(); // [ 27] 0xbdf5f0 G4_UP8Shop/sources/Game/Menu/TU22_VirtualButtonAndCasinoGames.cpp:20
-  g4_ctor_be0250(); // [ 28] 0xbe0250 G4_UP8Shop/sources/Game/Menu/TU23_MenuControllerPart3.cpp:45
-  g4_ctor_bf9ec0(); // [ 29] 0xbf9ec0 G4_UP8Shop/sources/Game/Menu/TU24_MenuControllerPart4.cpp:12
-  g4_ctor_bfa560(); // [ 30] 0xbfa560 G4_UP8Shop/sources/Game/Menu/TU25_MenuControllerPart5.cpp:18
-  g4_ctor_bfef90(); // [ 31] 0xbfef90 G4_UP8Shop/sources/Game/Menu/TU26_MenuControllerPart6.cpp:17
-  g4_ctor_c00e90(); // [ 32] 0xc00e90 G4_UP8Shop/sources/Game/Menu/TU27_MenuControllerPart7.cpp:8
-  g4_ctor_c044e0(); // [ 33] 0xc044e0 G4_UP8Shop/sources/Game/Menu/TU28_MenuControllerPart8.cpp:12
-  g4_ctor_c05710(); // [ 34] 0xc05710 G4_UP8Shop/sources/Game/Menu/TU29_MenuControllerPart9.cpp:40
-  g4_ctor_c0c730(); // [ 35] 0xc0c730 G4_UP8Shop/sources/Game/Menu/TU30_MenuControllerPart10.cpp:14
-  g4_ctor_c0f2b0(); // [ 36] 0xc0f2b0 G4_UP8Shop/sources/Game/Menu/TU31_MenuControllerPart11.cpp:13
-  g4_ctor_c10c70(); // [ 37] 0xc10c70 G4_UP8Shop/sources/Game/Menu/TU32_MenuControllerPart12.cpp:57
-  g4_ctor_c1c5f0(); // [ 38] 0xc1c5f0 G4_UP8Shop/sources/Game/Menu/TU33_MenuControllerPart13.cpp:39
-  g4_ctor_c205f0(); // [ 39] 0xc205f0 G4_UP8Shop/sources/Game/Menu/TU34_MenuControllerPart14.cpp:11
-  g4_ctor_c211b0(); // [ 40] 0xc211b0 G4_UP8Shop/sources/Game/Menu/TU35_MenuControllerPart15.cpp:12
-  // [ 41] 0xc21bc0 & [ 42] 0xc22820 retired (Decision D-01)
-  g4_ctor_c22af0(); // [ 43] 0xc22af0 G4_UP8Shop/sources/Game/Menu/TU38_GSInGameMenuAndControllers.cpp:53
+  // [ 27..32] retired (Decision D-04)
+  g4_ctor_c044e0(); // [ 33] 0xc044e0 G4_UP8Shop/sources/Game/Animation/AnimationSetManager.cpp
+  // [ 34..35] retired (Decision D-04)
+  g4_ctor_c0f2b0(); // [ 36] 0xc0f2b0 G4_UP8Shop/sources/Game/CoreStates/GSInGameMenu.cpp
+  g4_ctor_c10c70(); // [ 37] 0xc10c70 G4_UP8Shop/sources/Game/CoreStates/GSMain.cpp
+  g4_ctor_c1c5f0(); // [ 38] 0xc1c5f0 G4_UP8Shop/sources/Game/Entity/LevelObject.cpp
+  // [ 39..43] retired (Decisions D-01, D-04)
   g4_ctor_c2aba0(); // [ 44] 0xc2aba0 G4_UP8Shop/sources/Game/Grapher/TU39_GrapherActorsBatch3_MenuMission.cpp:57
   g4_ctor_c3f080(); // [ 45] 0xc3f080 G4_UP8Shop/sources/Game/Grapher/TU40_GrapherActorsBatch4_VehicleZone.cpp:95
   g4_ctor_c5aa50(); // [ 46] 0xc5aa50 G4_UP8Shop/sources/Game/Grapher/TU41_GrapherActorsBatch5_Character.cpp:55
@@ -381,5 +363,5 @@ extern "C" void G4_InitStaticSubsystems() {
   G4_InitHavokReflection_Part2();
 
   __android_log_print(ANDROID_LOG_INFO, "Gangstar4Native",
-    "G4_InitStaticSubsystems DONE (155 ctors + Havok Part1/Part2, 0 runtime relocs)");
+    "G4_InitStaticSubsystems DONE (144 ctors + Havok Part1/Part2, 0 runtime relocs)");
 }

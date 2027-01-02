@@ -1,28 +1,13 @@
+#include "Game/Animation/AnimationSetManager.h"
 #include "Core/Utils/DecompTypes.h"
-#include "TU27_MenuControllerPart7.h"
 
-// ----------------------------------------------------------------------------
-// Function: sub_C00E90  (binary VA: 0xc00e90)
-// Original: sub_C00E90
-// ----------------------------------------------------------------------------
-int sub_C00E90()
-{
-  int v1;
+#include <cstring>
+#include <new>
 
-  sub_1900D70(&unk_20DE6D8);
-  __cxa_atexit((void (*)(void *))sub_19014D0, &unk_20DE6D8, &unk_20D1280);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&unk_20DE6DC), "UNKNOWN", (int)(uintptr_t)(&v1) + 2);
-  __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &unk_20DE6DC, &unk_20D1280);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&unk_20DE6E0), "IMEI", (int)(uintptr_t)(&v1) + 1);
-  __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &unk_20DE6E0, &unk_20D1280);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&unk_20DE6E4), "HDIDFV", (int)(uintptr_t)(&v1));
-  __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &unk_20DE6E4, &unk_20D1280);
-  dword_20DE6E8 = 1056964608;
-  dword_20DE6EC = 1056964608;
-  dword_20DE6F0 = 1056964608;
-  return 1056964608;
-}
 
+// ============================================================================
+// Moved verbatim from Game/Menu/TU22..TU38 (Stage 1 Wave 2B Move)
+// ============================================================================
 // ----------------------------------------------------------------------------
 // Function: sub_C00F90  (binary VA: 0xc00f90)
 // Original: sub_C00F90
@@ -1881,4 +1866,39 @@ int sub_C02650(uint32_t *a1, int a2)
   return result;
 }
 
+
+// ----------------------------------------------------------------------------
+// Function: sub_C044E0  (binary VA: 0xc044e0)
+// Original: sub_C044E0
+// ----------------------------------------------------------------------------
+int sub_C044E0()
+{
+  int v1;
+
+  sub_1900D70(&unk_20DE724);
+  __cxa_atexit((void (*)(void *))sub_19014D0, &unk_20DE724, &unk_20D1280);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&unk_20DE728), "UNKNOWN", (int)(uintptr_t)(&v1) + 2);
+  __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &unk_20DE728, &unk_20D1280);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&unk_20DE72C), "IMEI", (int)(uintptr_t)(&v1) + 1);
+  __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &unk_20DE72C, &unk_20D1280);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&unk_20DE730), "HDIDFV", (int)(uintptr_t)(&v1));
+  __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &unk_20DE730, &unk_20D1280);
+  dword_20DE734 = 1056964608;
+  dword_20DE738 = 1056964608;
+  dword_20DE73C = 1056964608;
+  dword_20DE710 = 0;
+  dword_20DE714 = 0;
+  dword_20DE718 = 0;
+  __cxa_atexit(
+    (void (*)(void *))g4_std::vector_Data_AnimationDescriptor_f287e0::Destroy,
+    &dword_20DE710,
+    &unk_20D1280);
+  dword_20DE700 = 0;
+  dword_20DE704 = 0;
+  dword_20DE708 = 0;
+  return __cxa_atexit(
+           (void (*)(void *))g4_std::vector_vector_int_GameAllocator_9a14cd::Destroy,
+           &dword_20DE700,
+           &unk_20D1280);
+}
 

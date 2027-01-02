@@ -1,65 +1,26 @@
+#include "Game/Menu/MenuVirtualButtonController.h"
 #include "Core/Utils/DecompTypes.h"
 #include "gameswf/GameSwfLegacyDecls.h"
-#include "TU23_MenuControllerPart3.h"
+
+#include <cstring>
+#include <new>
+
+extern "C" void g4r_be0440(void);
 extern "C" void g4r_be18b0(void);
+extern "C" void g4r_be1b20(void);
+extern "C" void g4r_be2300(void);
 extern "C" void g4r_be29e0(void);
-extern "C" void g4r_be7a00(void);
-
-// recovered bodies (sources/Recovered)
 extern "C" void g4r_be2ed0(void);
-
-
-
-
-
-
-
-
-
-
-// recovered bodies (sources/Recovered)
+extern "C" void g4r_be4cb0(void);
+extern "C" void g4r_be5c70(void);
+extern "C" void g4r_be6540(void);
+extern "C" void g4r_be7650(void);
+extern "C" void g4r_be7a00(void);
 extern "C" void g4r_be7c70(void);
 
-// recovered bodies (sources/Recovered)
-extern "C" void g4r_be0440(void);
-extern "C" void g4r_be1b20(void);
-extern "C" void g4r_be2300(void);
-extern "C" void g4r_be4cb0(void);
-extern "C" void g4r_be5c70(void);
-extern "C" void g4r_be6540(void);
-extern "C" void g4r_be7650(void);
-
-// recovered bodies (sources/Recovered)
-extern "C" void g4r_be0440(void);
-extern "C" void g4r_be1b20(void);
-extern "C" void g4r_be2300(void);
-extern "C" void g4r_be4cb0(void);
-extern "C" void g4r_be5c70(void);
-extern "C" void g4r_be6540(void);
-extern "C" void g4r_be7650(void);
-
-// ----------------------------------------------------------------------------
-// Function: sub_BE0250  (binary VA: 0xbe0250)
-// Original: sub_BE0250
-// ----------------------------------------------------------------------------
-int sub_BE0250()
-{
-  int v1;
-
-  sub_1900D70(&unk_20DE658);
-  __cxa_atexit((void (*)(void *))sub_19014D0, &unk_20DE658, &unk_20D1280);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&unk_20DE65C), "UNKNOWN", (int)(uintptr_t)(&v1) + 2);
-  __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &unk_20DE65C, &unk_20D1280);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&unk_20DE660), "IMEI", (int)(uintptr_t)(&v1) + 1);
-  __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &unk_20DE660, &unk_20D1280);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&unk_20DE664), "HDIDFV", (int)(uintptr_t)(&v1));
-  __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &unk_20DE664, &unk_20D1280);
-  dword_20DE668 = 1056964608;
-  dword_20DE66C = 1056964608;
-  dword_20DE670 = 1056964608;
-  return 1056964608;
-}
-
+// ============================================================================
+// Moved verbatim from Game/Menu/TU22..TU38 (Stage 1 Wave 2B Move)
+// ============================================================================
 // ----------------------------------------------------------------------------
 // Function: sub_BE0350  (binary VA: 0xbe0350)
 // Original: sub_BE0350

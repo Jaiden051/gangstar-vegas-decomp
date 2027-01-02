@@ -1,45 +1,17 @@
+#include "Game/Online/VipPlayerStatus.h"
 #include "Core/Utils/DecompTypes.h"
-#include "TU28_MenuControllerPart8.h"
+
+#include <cstring>
+#include <new>
+
 extern "C" void g4r_c049b0(void);
 extern "C" void g4r_c04cd0(void);
 extern "C" void g4r_c05120(void);
 extern "C" void g4r_c05270(void);
 
-// ----------------------------------------------------------------------------
-// Function: sub_C044E0  (binary VA: 0xc044e0)
-// Original: sub_C044E0
-// ----------------------------------------------------------------------------
-int sub_C044E0()
-{
-  int v1;
-
-  sub_1900D70(&unk_20DE724);
-  __cxa_atexit((void (*)(void *))sub_19014D0, &unk_20DE724, &unk_20D1280);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&unk_20DE728), "UNKNOWN", (int)(uintptr_t)(&v1) + 2);
-  __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &unk_20DE728, &unk_20D1280);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&unk_20DE72C), "IMEI", (int)(uintptr_t)(&v1) + 1);
-  __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &unk_20DE72C, &unk_20D1280);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&unk_20DE730), "HDIDFV", (int)(uintptr_t)(&v1));
-  __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &unk_20DE730, &unk_20D1280);
-  dword_20DE734 = 1056964608;
-  dword_20DE738 = 1056964608;
-  dword_20DE73C = 1056964608;
-  dword_20DE710 = 0;
-  dword_20DE714 = 0;
-  dword_20DE718 = 0;
-  __cxa_atexit(
-    (void (*)(void *))g4_std::vector_Data_AnimationDescriptor_f287e0::Destroy,
-    &dword_20DE710,
-    &unk_20D1280);
-  dword_20DE700 = 0;
-  dword_20DE704 = 0;
-  dword_20DE708 = 0;
-  return __cxa_atexit(
-           (void (*)(void *))g4_std::vector_vector_int_GameAllocator_9a14cd::Destroy,
-           &dword_20DE700,
-           &unk_20D1280);
-}
-
+// ============================================================================
+// Moved verbatim from Game/Menu/TU22..TU38 (Stage 1 Wave 2B Move)
+// ============================================================================
 // ----------------------------------------------------------------------------
 // Function: sub_C04650  (binary VA: 0xc04650)
 // Original: sub_C04650

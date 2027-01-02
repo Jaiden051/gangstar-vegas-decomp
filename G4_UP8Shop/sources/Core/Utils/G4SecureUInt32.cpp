@@ -1,40 +1,14 @@
+#include "Core/Utils/G4SecureUInt32.h"
 #include "Core/Utils/DecompTypes.h"
-#include "TU22_VirtualButtonAndCasinoGames.h"
 
+#include <cstring>
+#include <new>
 
-
-
-
-
-
-
-
-
-// recovered bodies (sources/Recovered)
 extern "C" void g4r_bdf6f0(void);
 
-// ----------------------------------------------------------------------------
-// Function: sub_BDF5F0  (binary VA: 0xbdf5f0)
-// Original: sub_BDF5F0
-// ----------------------------------------------------------------------------
-int sub_BDF5F0()
-{
-  int v1;
-
-  sub_1900D70(&unk_20DE628);
-  __cxa_atexit((void (*)(void *))sub_19014D0, &unk_20DE628, &unk_20D1280);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&unk_20DE62C), "UNKNOWN", (int)(uintptr_t)(&v1) + 2);
-  __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &unk_20DE62C, &unk_20D1280);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&unk_20DE630), "IMEI", (int)(uintptr_t)(&v1) + 1);
-  __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &unk_20DE630, &unk_20D1280);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&unk_20DE634), "HDIDFV", (int)(uintptr_t)(&v1));
-  __cxa_atexit((void (*)(void *))g4_std::string::Destroy, &unk_20DE634, &unk_20D1280);
-  dword_20DE638 = 1056964608;
-  dword_20DE63C = 1056964608;
-  dword_20DE640 = 1056964608;
-  return 1056964608;
-}
-
+// ============================================================================
+// Moved verbatim from Game/Menu/TU22..TU38 (Stage 1 Wave 2B Move)
+// ============================================================================
 // ----------------------------------------------------------------------------
 // Function: sub_BDF6F0  (binary VA: 0xbdf6f0)
 // Original: sub_BDF6F0
