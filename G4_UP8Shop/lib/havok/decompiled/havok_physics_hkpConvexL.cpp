@@ -225,33 +225,14 @@ char * hkpConvexListShape::castRay(char *a1, int *a2, int a3, int a4)
   char v15;
   uint32_t *v16;
   uint64_t v17; // rax
-  typedef int _g4_t_v19;
-  typedef char *_g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef char _g4_t_v24;
-  typedef uint32_t _g4_t_v25[134];
-  enum : size_t {
-    _g4_s0 = 640u,
-    _g4_s1 = (0u + sizeof(_g4_t_v19)) > _g4_s0 ? (0u + sizeof(_g4_t_v19)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v20)) > _g4_s1 ? (4u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v21)) > _g4_s2 ? (16u + sizeof(_g4_t_v21)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v22)) > _g4_s3 ? (20u + sizeof(_g4_t_v22)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v23)) > _g4_s4 ? (24u + sizeof(_g4_t_v23)) : _g4_s4,
-    _g4_s6 = (31u + sizeof(_g4_t_v24)) > _g4_s5 ? (31u + sizeof(_g4_t_v24)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v25)) > _g4_s6 ? (32u + sizeof(_g4_t_v25)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 0u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 4u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 16u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 20u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 24u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 31u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 32u);
+  int v19;
+  char *v20;
+  int v21;
+  int v22;
+  int v23;
+  char v24;
+  alignas(16) uint32_t v25[134];
 
-  v25[130] = (uint32_t)(uintptr_t)(&a1);
   v20 = a1;
   v21 = a3;
   v22 = a4;
@@ -277,7 +258,7 @@ char * hkpConvexListShape::castRay(char *a1, int *a2, int a3, int a4)
   {
     v23 = -1;
     v9 = v4;
-    for ( i = v8; i != -1; i = (*(int (**)(int *))(v13 + 92))(v9) )
+    for ( i = v8; i != -1; i = (*(int (**)(int *, int))(v13 + 92))(v9, i) )
     {
       v11 = G4_VCALL<int>(v9, 100, i, v25);
       (*(void (**)(char *, int, int, int))(*(uint32_t *)v11 + 28))(&v24, v11, v21, v22);
@@ -286,7 +267,6 @@ char * hkpConvexListShape::castRay(char *a1, int *a2, int a3, int a4)
         v12 = i;
       v23 = v12;
       v13 = *v9;
-      v25[130] = i;
     }
     v14 = *(uint32_t *)(v22 + 64);
     *(uint32_t *)(v22 + 64) = v14 - 1;

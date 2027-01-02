@@ -1881,22 +1881,10 @@ long double hkpVehicleDefaultAnalogDriverInput::calcSteeringInput(float *a1, int
 int hkpVehicleDefaultAnalogDriverInput::calcDriverInput(int a1, int64_t a2, int a3, int a4)
 {
   int result;
-  typedef float _g4_t_v6;
-  typedef float _g4_t_v7;
-  typedef float _g4_t_v8;
-  typedef uint8_t _g4_t_v9[9];
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (8u + sizeof(_g4_t_v6)) > _g4_s0 ? (8u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v7)) > _g4_s1 ? (8u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v8)) > _g4_s2 ? (8u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (15u + sizeof(_g4_t_v9)) > _g4_s3 ? (15u + sizeof(_g4_t_v9)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 15u);
+  float v6;
+  float v7;
+  float v8;
+  uint8_t v9;
 
   v6 = ((long double (*)(int, uint32_t, uint32_t, int, int))*(uint32_t *)(*(uint32_t *)a1 + 24))(
          a1,
@@ -1920,15 +1908,14 @@ int hkpVehicleDefaultAnalogDriverInput::calcDriverInput(int a1, int64_t a2, int 
          a4);
   *(float *)(a4 + 8) = v8;
   *(uint8_t *)(a4 + 12) = *(uint8_t *)(a3 + 16);
-  result = (*(int (**)(uint8_t *, int, uint32_t, uint32_t, int, int, uint32_t))(*(uint32_t *)a1 + 32))(
-             v9,
+  result = (*(int (**)(uint8_t *, int, uint32_t, uint32_t, int, int))(*(uint32_t *)a1 + 32))(
+             &v9,
              a1,
              a2,
              HIDWORD(a2),
              a3,
-             a4,
-             LODWORD(v8));
-  *(uint8_t *)(a4 + 13) = v9[0];
+             a4);
+  *(uint8_t *)(a4 + 13) = v9;
   return result;
 }
 
@@ -2350,30 +2337,13 @@ int hkpVehicleLinearCastWheelCollide::collideWheels(int *a1, int a2, int a3, int
   int result;
   int v6;
   int v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef uint8_t _g4_t_v11;
-  typedef char _g4_t_v12;
-  typedef uint32_t _g4_t_v13[18];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (40u + sizeof(_g4_t_v9)) > _g4_s1 ? (40u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v10)) > _g4_s2 ? (44u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (50u + sizeof(_g4_t_v11)) > _g4_s3 ? (50u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (51u + sizeof(_g4_t_v12)) > _g4_s4 ? (51u + sizeof(_g4_t_v12)) : _g4_s4,
-    _g4_s6 = (52u + sizeof(_g4_t_v13)) > _g4_s5 ? (52u + sizeof(_g4_t_v13)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 40u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 44u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 50u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 51u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 52u);
+  int v8;
+  int v9;
+  int v10;
+  uint8_t v11;
+  char v12;
+  alignas(16) uint32_t v13[18];
 
-  v13[15] = (uint32_t)(uintptr_t)(&a1);
   v4 = a1;
   v10 = a3;
   result = a4;

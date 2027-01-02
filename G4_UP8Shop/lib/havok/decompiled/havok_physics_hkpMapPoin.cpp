@@ -69,25 +69,11 @@ int hkpMapPointsToSubShapeContactMgr::addToiImpl(int a1, uint32_t *a2, uint32_t 
   signed int v13;
   uint16_t v14;
   int v15;
-  typedef uint32_t *_g4_t_v16;
-  typedef signed int _g4_t_v17;
-  typedef uint32_t _g4_t_v18[4];
-  typedef uint32_t _g4_t_v19[4];
-  typedef uint8_t _g4_t_v20[520];
-  enum : size_t {
-    _g4_s0 = 640u,
-    _g4_s1 = (8u + sizeof(_g4_t_v16)) > _g4_s0 ? (8u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v17)) > _g4_s1 ? (12u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v18)) > _g4_s2 ? (16u + sizeof(_g4_t_v18)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v19)) > _g4_s3 ? (32u + sizeof(_g4_t_v19)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v20)) > _g4_s4 ? (48u + sizeof(_g4_t_v20)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 8u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 12u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 16u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 32u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 48u);
+  uint32_t *v16;
+  signed int v17;
+  alignas(4) uint32_t v18[4];
+  alignas(4) uint32_t v19[4];
+  alignas(16) uint8_t v20[520];
 
   v16 = a2;
   if ( *(uint8_t *)(*a2 + 8) == 26 )

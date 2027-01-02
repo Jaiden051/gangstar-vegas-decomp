@@ -141,52 +141,27 @@ int hkpMultiSphereShape::castRayWithCollector(int a1, float *a2, int a3, void (*
   float v34; // xmm5_4
   void (**v35)(uint32_t, int, float *);
   int v36; // xmm0_4
-  typedef float *_g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef int _g4_t_v39;
-  typedef uint32_t _g4_t_v40[8];
-  typedef uint32_t _g4_t_v41[8];
-  typedef float _g4_t_v42;
-  typedef float _g4_t_v43;
-  typedef float _g4_t_v44;
-  typedef float _g4_t_v45;
-  typedef int _g4_t_v46;
-  typedef int _g4_t_v47;
-  typedef int _g4_t_v48;
-  typedef int _g4_t_v49;
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (8u + sizeof(_g4_t_v37)) > _g4_s0 ? (8u + sizeof(_g4_t_v37)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v38)) > _g4_s1 ? (12u + sizeof(_g4_t_v38)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v39)) > _g4_s2 ? (12u + sizeof(_g4_t_v39)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v40)) > _g4_s3 ? (16u + sizeof(_g4_t_v40)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v41)) > _g4_s4 ? (48u + sizeof(_g4_t_v41)) : _g4_s4,
-    _g4_s6 = (80u + sizeof(_g4_t_v42)) > _g4_s5 ? (80u + sizeof(_g4_t_v42)) : _g4_s5,
-    _g4_s7 = (84u + sizeof(_g4_t_v43)) > _g4_s6 ? (84u + sizeof(_g4_t_v43)) : _g4_s6,
-    _g4_s8 = (88u + sizeof(_g4_t_v44)) > _g4_s7 ? (88u + sizeof(_g4_t_v44)) : _g4_s7,
-    _g4_s9 = (92u + sizeof(_g4_t_v45)) > _g4_s8 ? (92u + sizeof(_g4_t_v45)) : _g4_s8,
-    _g4_s10 = (96u + sizeof(_g4_t_v46)) > _g4_s9 ? (96u + sizeof(_g4_t_v46)) : _g4_s9,
-    _g4_s11 = (100u + sizeof(_g4_t_v47)) > _g4_s10 ? (100u + sizeof(_g4_t_v47)) : _g4_s10,
-    _g4_s12 = (112u + sizeof(_g4_t_v48)) > _g4_s11 ? (112u + sizeof(_g4_t_v48)) : _g4_s11,
-    _g4_s13 = (144u + sizeof(_g4_t_v49)) > _g4_s12 ? (144u + sizeof(_g4_t_v49)) : _g4_s12
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s13];
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 8u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 12u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 12u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 16u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 48u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 80u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 84u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 88u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 92u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 96u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 100u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 112u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 144u);
+  float *v37;
+  int v38;
+  int v39;
+  alignas(16) uint32_t v40[8];
+  alignas(16) uint32_t v41[8];
+  struct alignas(16) ShapeRayCastOutput {
+    float v42;
+    float v43;
+    float v44;
+    float v45;
+    int v46;
+    int v47;
+    uint8_t _pad24[8];
+    int v48;
+    uint8_t _pad36[28];
+    int v49;
+    uint8_t _pad68[4];
+  } hitOut;
 
   result = sub_16C22E0(a2, (float *)(a1 + 32), *(uint32_t *)(a1 + 16), (int)(uintptr_t)(v40), (int)(uintptr_t)(v41));
-  v46 = 1065353216;
+  hitOut.v46 = 1065353216;
   if ( result != 0 )
   {
     v5 = result;
@@ -194,10 +169,10 @@ int hkpMultiSphereShape::castRayWithCollector(int a1, float *a2, int a3, void (*
     do
     {
       v7 = 0;
-      v46 = 1065353216;
-      v47 = -1;
-      v49 = 0;
-      v48 = -1;
+      hitOut.v46 = 1065353216;
+      hitOut.v47 = -1;
+      hitOut.v49 = 0;
+      hitOut.v48 = -1;
       v8 = 1.0;
       v9 = -1;
       if ( v5 <= 0 )
@@ -216,15 +191,15 @@ int hkpMultiSphereShape::castRayWithCollector(int a1, float *a2, int a3, void (*
       if ( v9 == -1 )
       {
 LABEL_11:
-        v24 = v42;
-        v22 = v43;
-        v23 = v44;
+        v24 = hitOut.v42;
+        v22 = hitOut.v43;
+        v23 = hitOut.v44;
       }
       else
       {
         v13 = a1 + 32 + 16 * v41[v9];
         v14 = *(float *)v13;
-        v46 = LODWORD(v12);
+        hitOut.v46 = LODWORD(v12);
         v15 = *(float *)(v13 + 4);
         v16 = *(float *)(v13 + 8);
 g4_m128_raw(v17) = *(unsigned int *)(v13 + 12);
@@ -243,12 +218,12 @@ g4_m128_raw(v17) = *(unsigned int *)(v13 + 12);
             * *(float *)g4_m128_ptr<int32_t>(v17);
         v24 = (float)((float)(*v6 - v14) + (float)((float)((float)(v6[4] - v14) - (float)(*v6 - v14)) * v8))
             * *(float *)g4_m128_ptr<int32_t>(v17);
-        v42 = v24;
+        hitOut.v42 = v24;
         v25 = v41[v9];
-        v43 = v22;
-        v47 = v25;
-        v44 = v23;
-        v45 = v20 * *(float *)g4_m128_ptr<int32_t>(v17);
+        hitOut.v43 = v22;
+        hitOut.v47 = v25;
+        hitOut.v44 = v23;
+        hitOut.v45 = v20 * *(float *)g4_m128_ptr<int32_t>(v17);
       }
       v37 = v6;
       v39 = v5;
@@ -261,12 +236,12 @@ g4_m128_raw(v17) = *(unsigned int *)(v13 + 12);
       v32 = v27 + (float)(v26[9] * v23);
       v33 = v26[10] * v23;
       v34 = v23 * v26[11];
-      v42 = v31;
-      v43 = v32;
+      hitOut.v42 = v31;
+      hitOut.v43 = v32;
       v35 = *a4;
-      v44 = v29 + v33;
-      v45 = (float)(v30 + v28) + v34;
-      (*v35)((uint32_t)(uintptr_t)(a4), a3, &v42);
+      hitOut.v44 = v29 + v33;
+      hitOut.v45 = (float)(v30 + v28) + v34;
+      (*v35)((uint32_t)(uintptr_t)(a4), a3, (float *)&hitOut);
       v6 = v37;
       v5 = v39 - 1;
       v36 = v40[v39 - 1];

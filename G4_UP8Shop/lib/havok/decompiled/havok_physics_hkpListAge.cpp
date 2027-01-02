@@ -95,57 +95,45 @@ hkLifoAllocator::Self * hkpListAgent::processCollision(int a1, int a2, int *a3, 
   int v28;
   int v29;
   hkLifoAllocator::Self *result;
-  typedef hkLifoAllocator::Self **_g4_t_address;
-  typedef int _g4_t_v32;
-  typedef signed int _g4_t_v33;
-  typedef uint32_t _g4_t_v34[8];
-  typedef float _g4_t_v35[27];
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (0u + sizeof(_g4_t_address)) > _g4_s0 ? (0u + sizeof(_g4_t_address)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v32)) > _g4_s1 ? (4u + sizeof(_g4_t_v32)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v33)) > _g4_s2 ? (12u + sizeof(_g4_t_v33)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v34)) > _g4_s3 ? (16u + sizeof(_g4_t_v34)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v35)) > _g4_s4 ? (48u + sizeof(_g4_t_v35)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_address &address = *reinterpret_cast<_g4_t_address *>(_g4_sf + 0u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 4u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 12u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 16u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 48u);
+  hkLifoAllocator::Self **address;
+  int v32;
+  signed int v33;
+  struct alignas(16) Agent3ProcessInput {
+    uint32_t v34[8];
+    float v35[27];
+  } procIn;
 
-  v34[1] = (uint32_t)(uintptr_t)(a3);
-  v34[0] = a2;
+  procIn.v34[1] = (uint32_t)(uintptr_t)(a3);
+  procIn.v34[0] = a2;
   v4 = *(float *)(a4 + 88);
   v5 = *a3;
   v6 = (float *)a3[2];
   v7 = *(float **)(a2 + 8);
-  v34[3] = a4;
+  procIn.v34[3] = a4;
   v8 = v7[16];
   v32 = v5;
   v9 = v6[20];
   v10 = v7[23];
-  v34[4] = *(uint32_t *)(a1 + 8);
+  procIn.v34[4] = *(uint32_t *)(a1 + 8);
   v11 = v8 - v7[20];
   v12 = v9 - v6[16];
   v13 = v10 * v4;
-  v34[2] = 0;
+  procIn.v34[2] = 0;
   v14 = v4 * v6[23];
   v15 = v7[17] - v7[21];
   v16 = v6[21] - v6[17];
   v17 = (float)((float)(v7[18] - v7[22]) * v13) + (float)((float)(v6[22] - v6[18]) * v14);
-  v35[20] = (float)(v11 * v13) + (float)(v12 * v14);
+  procIn.v35[20] = (float)(v11 * v13) + (float)(v12 * v14);
   v18 = v15 * v13;
   v19 = v16 * v14;
   v20 = v13 * v7[39];
   v21 = v14 * v6[39];
-  v35[22] = v17;
+  procIn.v35[22] = v17;
   v22 = v6[40];
   v23 = v20 * v7[40];
-  v35[21] = v18 + v19;
-  v35[23] = (float)(v22 * v21) + v23;
-  hkTransformf::setMulInverseMul((hkTransformf::Self *)v35, (const hkTransformf::Self *)v7, (const hkTransformf::Self *)v6);
+  procIn.v35[21] = v18 + v19;
+  procIn.v35[23] = (float)(v22 * v21) + v23;
+  hkTransformf::setMulInverseMul((hkTransformf::Self *)procIn.v35, (const hkTransformf::Self *)v7, (const hkTransformf::Self *)v6);
   v24 = *(uint32_t *)(v5 + 28);
   address = (hkLifoAllocator::Self **)_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE);
   v25 = *address;
@@ -173,7 +161,7 @@ hkLifoAllocator::Self * hkpListAgent::processCollision(int a1, int a2, int *a3, 
     v29 = 4 * v28;
   }
   *(uint32_t *)&v26[v29] = -1;
-  hkAgent1nMachine_Process((int *)(uintptr_t)(a1 + 16), (__m128i *)v34, v32 + 16, (unsigned int *)v26, a5);
+  hkAgent1nMachine_Process((int *)(uintptr_t)(a1 + 16), (__m128i *)procIn.v34, v32 + 16, (unsigned int *)v26, a5);
   result = *address;
   if ( v33 > (int32_t)(*((uint32_t *)*address + 2)) || *((char **)result + 3) != &v26[v33] || v26 == *((char **)result + 5) )
     return hkLifoAllocator::slowBlockFree(result, v26, v33);

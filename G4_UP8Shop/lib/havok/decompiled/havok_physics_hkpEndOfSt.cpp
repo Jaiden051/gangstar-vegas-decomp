@@ -88,79 +88,32 @@ int hkpEndOfStepCallbackUtil::fireContactPointEventsForCollision(uint32_t *a1, i
   int v15;
   int v16;
   int (**v17)(uint32_t, int *);
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef uint8_t _g4_t_v21;
-  typedef int (***_g4_t_v22)(uint32_t, uint32_t *);
-  typedef int (***_g4_t_v23)(uint32_t, uint32_t *);
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef uint32_t *_g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef char _g4_t_v33;
-  typedef bool _g4_t_v34;
-  typedef bool _g4_t_v35;
-  typedef int _g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef int _g4_t_v39;
-  typedef int _g4_t_v40;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (8u + sizeof(_g4_t_v18)) > _g4_s0 ? (8u + sizeof(_g4_t_v18)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v19)) > _g4_s1 ? (8u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v20)) > _g4_s2 ? (12u + sizeof(_g4_t_v20)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v21)) > _g4_s3 ? (16u + sizeof(_g4_t_v21)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v22)) > _g4_s4 ? (16u + sizeof(_g4_t_v22)) : _g4_s4,
-    _g4_s6 = (16u + sizeof(_g4_t_v23)) > _g4_s5 ? (16u + sizeof(_g4_t_v23)) : _g4_s5,
-    _g4_s7 = (20u + sizeof(_g4_t_v24)) > _g4_s6 ? (20u + sizeof(_g4_t_v24)) : _g4_s6,
-    _g4_s8 = (24u + sizeof(_g4_t_v25)) > _g4_s7 ? (24u + sizeof(_g4_t_v25)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v26)) > _g4_s8 ? (44u + sizeof(_g4_t_v26)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v27)) > _g4_s9 ? (48u + sizeof(_g4_t_v27)) : _g4_s9,
-    _g4_s11 = (52u + sizeof(_g4_t_v28)) > _g4_s10 ? (52u + sizeof(_g4_t_v28)) : _g4_s10,
-    _g4_s12 = (56u + sizeof(_g4_t_v29)) > _g4_s11 ? (56u + sizeof(_g4_t_v29)) : _g4_s11,
-    _g4_s13 = (60u + sizeof(_g4_t_v30)) > _g4_s12 ? (60u + sizeof(_g4_t_v30)) : _g4_s12,
-    _g4_s14 = (64u + sizeof(_g4_t_v31)) > _g4_s13 ? (64u + sizeof(_g4_t_v31)) : _g4_s13,
-    _g4_s15 = (68u + sizeof(_g4_t_v32)) > _g4_s14 ? (68u + sizeof(_g4_t_v32)) : _g4_s14,
-    _g4_s16 = (72u + sizeof(_g4_t_v33)) > _g4_s15 ? (72u + sizeof(_g4_t_v33)) : _g4_s15,
-    _g4_s17 = (73u + sizeof(_g4_t_v34)) > _g4_s16 ? (73u + sizeof(_g4_t_v34)) : _g4_s16,
-    _g4_s18 = (74u + sizeof(_g4_t_v35)) > _g4_s17 ? (74u + sizeof(_g4_t_v35)) : _g4_s17,
-    _g4_s19 = (76u + sizeof(_g4_t_v36)) > _g4_s18 ? (76u + sizeof(_g4_t_v36)) : _g4_s18,
-    _g4_s20 = (80u + sizeof(_g4_t_v37)) > _g4_s19 ? (80u + sizeof(_g4_t_v37)) : _g4_s19,
-    _g4_s21 = (84u + sizeof(_g4_t_v38)) > _g4_s20 ? (84u + sizeof(_g4_t_v38)) : _g4_s20,
-    _g4_s22 = (88u + sizeof(_g4_t_v39)) > _g4_s21 ? (88u + sizeof(_g4_t_v39)) : _g4_s21,
-    _g4_s23 = (92u + sizeof(_g4_t_v40)) > _g4_s22 ? (92u + sizeof(_g4_t_v40)) : _g4_s22
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s23];
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 8u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 8u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 12u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 16u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 16u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 16u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 20u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 24u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 44u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 48u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 52u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 56u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 60u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 64u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 68u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 72u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 73u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 74u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 76u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 80u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 84u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 88u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 92u);
+  int v18;
+  int v19;
+  int v20;
+  uint8_t v21;
+  int (***v22)(uint32_t, uint32_t *);
+  int (***v23)(uint32_t, uint32_t *);
+  int v24;
+  int v25;
+  struct alignas(4) ContactPointEvent {
+    int v26;
+    int v27;
+    int v28;
+    uint32_t *v29;
+    int v30;
+    int v31;
+    int v32;
+    char v33;
+    bool v34;
+    bool v35;
+    uint8_t _pad31;
+    int v36;
+    int v37;
+    int v38;
+    int v39;
+    int v40;
+  } ev;
 
   v24 = *(uint32_t *)(G4_VCALL<int>(a1, 72) + 20);
   v25 = *(uint32_t *)(G4_VCALL<int>(a1, 72) + 24);
@@ -184,26 +137,26 @@ int hkpEndOfStepCallbackUtil::fireContactPointEventsForCollision(uint32_t *a1, i
       v16 = v20;
       do
       {
-        v26 = a3;
-        v29 = a1;
-        v27 = v24;
-        v34 = v16 == v20;
-        v35 = v16 == 0;
-        v28 = v25;
-        v38 = v15 + 20;
+        ev.v26 = a3;
+        ev.v29 = a1;
+        ev.v27 = v24;
+        ev.v34 = v16 == v20;
+        ev.v35 = v16 == 0;
+        ev.v28 = v25;
+        ev.v38 = v15 + 20;
         v17 = (int (**)(uint32_t, int *))(uintptr_t)(*v13);
         --v16;
-        v31 = v14;
-        v32 = v15;
+        ev.v31 = v14;
+        ev.v32 = v15;
         v23 = v13;
-        v30 = 3;
-        v33 = 1;
-        v36 = 0;
-        v37 = 0;
-        v39 = 0;
-        v40 = 0;
+        ev.v30 = 3;
+        ev.v33 = 1;
+        ev.v36 = 0;
+        ev.v37 = 0;
+        ev.v39 = 0;
+        ev.v40 = 0;
         v14 += 32;
-        result = (*v17)((uint32_t)(uintptr_t)(v13), &v26);
+        result = (*v17)((uint32_t)(uintptr_t)(v13), (int *)&ev);
         v15 += v19;
         v13 = v23;
       }
@@ -219,24 +172,24 @@ int hkpEndOfStepCallbackUtil::fireContactPointEventsForCollision(uint32_t *a1, i
       {
         if ( (*(uint8_t *)(v5 + 15) & 1) != 0 )
         {
-          v26 = a3;
-          v29 = a1;
-          v27 = v24;
-          v28 = v25;
-          v34 = v11 == v20;
-          v38 = v5 + 20;
+          ev.v26 = a3;
+          ev.v29 = a1;
+          ev.v27 = v24;
+          ev.v28 = v25;
+          ev.v34 = v11 == v20;
+          ev.v38 = v5 + 20;
           v12 = (int (**)(uint32_t, int *))(uintptr_t)(*v9);
           v22 = v9;
-          v30 = 3;
-          v31 = v10;
-          v32 = v5;
-          v33 = 0;
-          v35 = v11 == 0;
-          v36 = 0;
-          v37 = 0;
-          v39 = 0;
-          v40 = 0;
-          result = (*v12)((uint32_t)(uintptr_t)(v9), &v26);
+          ev.v30 = 3;
+          ev.v31 = v10;
+          ev.v32 = v5;
+          ev.v33 = 0;
+          ev.v35 = v11 == 0;
+          ev.v36 = 0;
+          ev.v37 = 0;
+          ev.v39 = 0;
+          ev.v40 = 0;
+          result = (*v12)((uint32_t)(uintptr_t)(v9), (int *)&ev);
           v9 = v22;
         }
         --v11;

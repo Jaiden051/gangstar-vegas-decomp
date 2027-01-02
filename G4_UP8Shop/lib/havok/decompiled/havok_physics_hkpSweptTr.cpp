@@ -55,113 +55,54 @@ int hkpSweptTransformDisplayViewer::inactiveEntityMovedCallback(hkpSweptTransfor
   float v22; // xmm3_4
   float v23; // xmm2_4
   float v24; // xmm1_4
-  typedef hkpSweptTransformDisplayViewer::Self *_g4_t_v26;
-  typedef uint8_t _g4_t_v27[4];
-  typedef float _g4_t_v28;
-  typedef float _g4_t_v29;
-  typedef float _g4_t_v30;
-  typedef float _g4_t_v31;
-  typedef float _g4_t_v32;
-  typedef float _g4_t_v33;
-  typedef float _g4_t_v34;
-  typedef float _g4_t_v35;
-  typedef float _g4_t_v36;
-  typedef float _g4_t_v37;
-  typedef float _g4_t_v38;
-  typedef float _g4_t_v39;
-  typedef float _g4_t_v40;
-  typedef float _g4_t_v41;
-  typedef float _g4_t_v42;
-  typedef float _g4_t_v43;
-  typedef hkpSweptTransformDisplayViewer::Self **_g4_t_v44;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (4u + sizeof(_g4_t_v26)) > _g4_s0 ? (4u + sizeof(_g4_t_v26)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v27)) > _g4_s1 ? (8u + sizeof(_g4_t_v27)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v28)) > _g4_s2 ? (12u + sizeof(_g4_t_v28)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v29)) > _g4_s3 ? (16u + sizeof(_g4_t_v29)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v30)) > _g4_s4 ? (20u + sizeof(_g4_t_v30)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v31)) > _g4_s5 ? (24u + sizeof(_g4_t_v31)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v32)) > _g4_s6 ? (28u + sizeof(_g4_t_v32)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v33)) > _g4_s7 ? (32u + sizeof(_g4_t_v33)) : _g4_s7,
-    _g4_s9 = (36u + sizeof(_g4_t_v34)) > _g4_s8 ? (36u + sizeof(_g4_t_v34)) : _g4_s8,
-    _g4_s10 = (40u + sizeof(_g4_t_v35)) > _g4_s9 ? (40u + sizeof(_g4_t_v35)) : _g4_s9,
-    _g4_s11 = (44u + sizeof(_g4_t_v36)) > _g4_s10 ? (44u + sizeof(_g4_t_v36)) : _g4_s10,
-    _g4_s12 = (48u + sizeof(_g4_t_v37)) > _g4_s11 ? (48u + sizeof(_g4_t_v37)) : _g4_s11,
-    _g4_s13 = (52u + sizeof(_g4_t_v38)) > _g4_s12 ? (52u + sizeof(_g4_t_v38)) : _g4_s12,
-    _g4_s14 = (56u + sizeof(_g4_t_v39)) > _g4_s13 ? (56u + sizeof(_g4_t_v39)) : _g4_s13,
-    _g4_s15 = (60u + sizeof(_g4_t_v40)) > _g4_s14 ? (60u + sizeof(_g4_t_v40)) : _g4_s14,
-    _g4_s16 = (64u + sizeof(_g4_t_v41)) > _g4_s15 ? (64u + sizeof(_g4_t_v41)) : _g4_s15,
-    _g4_s17 = (68u + sizeof(_g4_t_v42)) > _g4_s16 ? (68u + sizeof(_g4_t_v42)) : _g4_s16,
-    _g4_s18 = (72u + sizeof(_g4_t_v43)) > _g4_s17 ? (72u + sizeof(_g4_t_v43)) : _g4_s17,
-    _g4_s19 = (84u + sizeof(_g4_t_v44)) > _g4_s18 ? (84u + sizeof(_g4_t_v44)) : _g4_s18
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s19];
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 4u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 8u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 12u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 16u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 20u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 24u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 28u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 32u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 36u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 40u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 44u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 48u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 52u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 56u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 60u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 64u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 68u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 72u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 84u);
+  hkpSweptTransformDisplayViewer::Self *v26;
+  alignas(4) uint8_t v27[4];
+  alignas(16) float xform[16];
 
-  v44 = &self;
   v2 = (float *)a2;
   v26 = self;
-  hkRotationf::set((hkRotationf::Self *)&v28, (hkpEntity::Self *)((char *)a2 + 336));
+  hkRotationf::set((hkRotationf::Self *)xform, (hkpEntity::Self *)((char *)a2 + 336));
   v3 = v2[92];
   v4 = v2[93];
   v5 = *((uint32_t *)v26 + 6);
   v6 = v2[94];
-  v7 = (float)((float)(v29 * v3) + (float)(v33 * v4)) + (float)(v37 * v6);
-  v8 = (float)((float)(v30 * v3) + (float)(v34 * v4)) + (float)(v38 * v6);
-  v9 = (float)((float)(v31 * v3) + (float)(v35 * v4)) + (float)(v39 * v6);
-  v10 = v2[76] - (float)((float)((float)(v3 * v28) + (float)(v4 * v32)) + (float)(v6 * v36));
+  v7 = (float)((float)(xform[1] * v3) + (float)(xform[5] * v4)) + (float)(xform[9] * v6);
+  v8 = (float)((float)(xform[2] * v3) + (float)(xform[6] * v4)) + (float)(xform[10] * v6);
+  v9 = (float)((float)(xform[3] * v3) + (float)(xform[7] * v4)) + (float)(xform[11] * v6);
+  v10 = v2[76] - (float)((float)((float)(v3 * xform[0]) + (float)(v4 * xform[4])) + (float)(v6 * xform[8]));
   v11 = v2[77] - v7;
   v12 = v2[78] - v8;
   v13 = v2[79] - v9;
-  v40 = v10;
-  v41 = v11;
-  v42 = v12;
-  v43 = v13;
+  xform[12] = v10;
+  xform[13] = v11;
+  xform[14] = v12;
+  xform[15] = v13;
   (*(void (**)(uint8_t *, int, float *, int, uint32_t))(*(uint32_t *)v5 + 36))(
     v27,
     v5,
-    &v28,
+    xform,
     (int)(uintptr_t)(v2) + 17,
     hkpSweptTransformDisplayViewer::m_tag);
-  hkRotationf::set((hkRotationf::Self *)&v28, (const hkQuaternionf::Self *)(v2 + 88));
+  hkRotationf::set((hkRotationf::Self *)xform, (const hkQuaternionf::Self *)(v2 + 88));
   v14 = v2[92];
   v15 = v2[93];
   v16 = *((uint32_t *)v26 + 6);
   v17 = v2[94];
-  v18 = (float)((float)(v29 * v14) + (float)(v33 * v15)) + (float)(v37 * v17);
-  v19 = (float)((float)(v30 * v14) + (float)(v34 * v15)) + (float)(v38 * v17);
-  v20 = (float)((float)(v31 * v14) + (float)(v35 * v15)) + (float)(v39 * v17);
-  v21 = v2[80] - (float)((float)((float)(v14 * v28) + (float)(v15 * v32)) + (float)(v17 * v36));
+  v18 = (float)((float)(xform[1] * v14) + (float)(xform[5] * v15)) + (float)(xform[9] * v17);
+  v19 = (float)((float)(xform[2] * v14) + (float)(xform[6] * v15)) + (float)(xform[10] * v17);
+  v20 = (float)((float)(xform[3] * v14) + (float)(xform[7] * v15)) + (float)(xform[11] * v17);
+  v21 = v2[80] - (float)((float)((float)(v14 * xform[0]) + (float)(v15 * xform[4])) + (float)(v17 * xform[8]));
   v22 = v2[81] - v18;
   v23 = v2[82] - v19;
   v24 = v2[83] - v20;
-  v40 = v21;
-  v41 = v22;
-  v42 = v23;
-  v43 = v24;
+  xform[12] = v21;
+  xform[13] = v22;
+  xform[14] = v23;
+  xform[15] = v24;
   return (*(int (**)(uint8_t *, int, float *, int, uint32_t))(*(uint32_t *)v16 + 36))(
            v27,
            v16,
-           &v28,
+           xform,
            (int)(uintptr_t)(v2) + 18,
            hkpSweptTransformDisplayViewer::m_tag);
 }
