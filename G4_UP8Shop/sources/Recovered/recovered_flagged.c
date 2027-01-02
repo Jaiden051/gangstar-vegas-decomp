@@ -5877,7 +5877,7 @@ extern char g4rx_913030[] __asm__("g4r_913030");
 #define G4C_922740 ((int32_t (*)(uint32_t *, int32_t))((void *)g4sym_922740))
 #define G4C_9228f0 ((int32_t (*)(uint32_t *, int32_t))((void *)g4sym_9228f0))
 #define G4C_924080 ((int32_t (*)(int32_t, int32_t))((void *)g4sym_924080))
-extern char g4rx_924350[] __asm__("g4r_924350");
+extern char g4rx_924350[] __asm__("g4w3c_924350");
 #define G4C_924350 ((int32_t (*)(uint32_t *, int32_t))((void *)g4rx_924350))
 extern char g4rx_925860[] __asm__("g4r_925860");
 #define G4C_925860 ((int32_t (*)(int32_t))((void *)g4rx_925860))
@@ -14027,7 +14027,6 @@ void g4r_856780(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3, uint32_t * g4
 char g4r_8c80c0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
 void g4r_8d2a60(int32_t g4p_a1);
 int32_t g4r_8da3c0(uint32_t * g4p_a1, int32_t g4p_a2);
-float * g4r_8e47e0(float * g4p_a1, const void * g4p_a2);
 int32_t g4r_8f5550(int32_t * g4p_a1, int32_t g4p_a2);
 uint32_t * g4r_932fe0(uint32_t * g4p_eax0, int32_t g4p_a2);
 char g4r_934b90(uint32_t * g4p_a1, uint32_t g4p_a2);
@@ -14275,7 +14274,6 @@ uint32_t * g4r_897b60(uint32_t * g4p_a5);
 void g4r_89b930(uint32_t * g4p_a5, int32_t g4p_a2);
 char g4r_8d32c0(int32_t g4p_a1, uint32_t g4p_a2, int32_t g4p_a3);
 uint32_t * g4r_8dd290(void * g4p_a1, int32_t g4p_a2);
-float * g4r_8e48e0(float * g4p_a1, const void * g4p_a2);
 int32_t g4r_8ff870(uint32_t * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3);
 int32_t g4r_911c10(uint32_t * g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
 void g4r_935420(int32_t g4p_a1, int32_t g4p_a2);
@@ -126121,52 +126119,6 @@ LABEL_22:
 #undef v34
 #undef v35
 #undef v36
-
-// x86 VA 0x8e47e0  sub_8E47E0  (sp fixes: )
-float * g4r_8e47e0(float * g4p_a1, const void * g4p_a2)
-{
-  unsigned char _g4sf[16] __attribute__((aligned(16)));
-  __builtin_memset(_g4sf, 0, sizeof(_g4sf));
-  G4R_ENTER(0x8e47e0u);
-#define a1 (*(float * *)(_g4sf + 0))
-#define a2 (*(int32_t *)(_g4sf + 4))
-  int32_t v2;
-  float * v3;
-  float v4;
-  float v5;
-  float v6;
-  float v8;
-  float v9;
-  float v10;
-  float v11;
-  float v12;
-  a1 = g4p_a1;
-  a2 = (int32_t)(uintptr_t)g4p_a2;
-  v2 = *(_DWORD *)(a2 + 536);
-  if ( v2 != 0 )
-  {
-    v3 = (float *)(*(int (__cdecl **)(int))(*(_DWORD *)v2 + 72))(*(_DWORD *)(a2 + 536));
-    v4 = -v3[6];
-    v5 = -v3[5];
-    v6 = -v3[4];
-    *a1 = v6;
-    a1[1] = v5;
-    a1[2] = v4;
-    return a1;
-  }
-  else
-  {
-    v8 = *(float *)(a2 + 476);
-    v9 = *(float *)(a2 + 484) + *(float *)(a2 + 484);
-    v10 = *(float *)(a2 + 480);
-    v11 = -*(float *)(a2 + 472);
-    v12 = *(float *)(a2 + 472) * v11;
-    *a1 = (float)((float)(v8 + v8) * v11) + (float)(v9 * v10);
-    a1[2] = (float)((float)-(float)(v10 * v8) - (float)(v10 * v8)) + (float)(v9 * v11);
-    a1[1] = (float)((float)((float)(v10 * v10) - v12) + (float)((float)(v10 * v10) - v12)) - 1.0;
-    return a1;
-  }
-}
 #undef a1
 #undef a2
 
@@ -170938,52 +170890,6 @@ uint32_t * g4r_8dd290(void * g4p_a1, int32_t g4p_a2)
 #undef v7
 #undef v8
 #undef a1
-
-// x86 VA 0x8e48e0  sub_8E48E0  (sp fixes: )
-float * g4r_8e48e0(float * g4p_a1, const void * g4p_a2)
-{
-  unsigned char _g4sf[16] __attribute__((aligned(16)));
-  __builtin_memset(_g4sf, 0, sizeof(_g4sf));
-  G4R_ENTER(0x8e48e0u);
-#define a1 (*(float * *)(_g4sf + 0))
-#define a2 (*(int32_t *)(_g4sf + 4))
-  int32_t v2;
-  float * v3;
-  float v4;
-  float v5;
-  float v6;
-  float v8;
-  float v9;
-  float v10;
-  float v11;
-  a1 = g4p_a1;
-  a2 = (int32_t)(uintptr_t)g4p_a2;
-  v2 = *(_DWORD *)(a2 + 536);
-  if ( v2 != 0 )
-  {
-    v3 = (float *)(*(int (__cdecl **)(int))(*(_DWORD *)v2 + 72))(*(_DWORD *)(a2 + 536));
-    v4 = -v3[2];
-    v5 = -v3[1];
-    v6 = -*v3;
-    *a1 = v6;
-    a1[1] = v5;
-    a1[2] = v4;
-    return a1;
-  }
-  else
-  {
-    v8 = *(float *)(a2 + 476);
-    v9 = -*(float *)(a2 + 480);
-    v10 = *(float *)(a2 + 472);
-    v11 = *(float *)(a2 + 484) + *(float *)(a2 + 484);
-    *a1 = (float)((float)((float)(v8 * v8) - (float)(*(float *)(a2 + 480) * v9))
-                + (float)((float)(v8 * v8) - (float)(*(float *)(a2 + 480) * v9)))
-        - 1.0;
-    a1[1] = (float)((float)-(float)(v10 * v8) - (float)(v10 * v8)) + (float)(v11 * v9);
-    a1[2] = (float)((float)(v10 + v10) * v9) + (float)(v11 * v8);
-    return a1;
-  }
-}
 #undef a1
 #undef a2
 

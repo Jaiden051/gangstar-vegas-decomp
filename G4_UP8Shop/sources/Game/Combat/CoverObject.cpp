@@ -1,3 +1,5 @@
+// Combat cover objects (CoverObject) and cover selection queries (CoverQuery).
+
 #include "Core/Utils/G4VtableBind.h"
 #include "Game/CoreStates/PropertyAndPhysicsQuery.h"
 #include "Core/Utils/G4SecureInt32.h"
@@ -36,211 +38,70 @@
 #include <cstring>
 #include <new>
 
-extern "C" {
-float *g4r_8e48e0(float *g4p_a1, const void *g4p_a2);
-float *g4r_8e47e0(float *g4p_a1, const void *g4p_a2);
-}
-
 namespace {
 
-int g4_DeclareIntProp(XmlMap *self, const char *name, size_t offset, int32_t defaultVal)
+constexpr int32_t kLevelObjectTypeCover = 32;
+constexpr size_t kSceneNodeFlagsOffset = 0xf5u;
+constexpr uint8_t kSceneNodeUseBBoxCenterFlag = 0x08u;
+
+// Cover-to-threat horizontal distance bounds (3 m .. 100 m in world cm).
+constexpr float kMinCoverThreatDistSqCm = 90000.0f;
+constexpr float kMaxCoverThreatDistSqCm = 100000000.0f;
+constexpr float kMaxCoverYawDeg = 60.0f;
+constexpr float kMaxCoverElevationDeg = 40.0f;
+constexpr double kRadToDegDouble = 57.29577951308232;
+constexpr float kRadToDegFloat = 57.2957763671875f;
+
+constexpr size_t kMaxPointerVectorCapacity = 0x3fffffffu;
+
+// Un-named Character fields verified against v1.8.2f x86 (0x9239b0 / 0x92d9f0).
+constexpr size_t kCharacterCoverStateOffset = 0x884u;
+constexpr size_t kCharacterCoverHandleOffset = 0x888u;
+constexpr size_t kCharacterCoverSearchRangeOffset = 0x12ecu;
+
+struct CharacterListNode {
+    CharacterListNode *next;
+    CharacterListNode *prev;
+    const Character *value;
+};
+
+struct RttiNode {
+    const void *reserved;
+    const RttiNode *parent;
+};
+
+// ----------------------------------------------------------------------------
+// Boundary helpers for uncleaned engine / entity subsystems
+// ----------------------------------------------------------------------------
+
+int DeclareIntProperty(XmlMap *self, const char *name, size_t offset, int32_t defaultVal)
 {
-  char allocDummy;
-  auto *prop = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x10u)));
-  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
-  const char *symName = self->m_alwaysNeedSymbols ? name : "NonEmptyString";
-  g4_std::string::construct_from_cstr(
-      static_cast<int>(reinterpret_cast<uintptr_t>(prop + 2)),
-      symName,
-      static_cast<int>(reinterpret_cast<uintptr_t>(&allocDummy)));
-  prop[1] = static_cast<uint32_t>(offset);
-  prop[3] = static_cast<uint32_t>(defaultVal);
-  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A188));
-  return sub_A7A910(self, name, prop);
+    char allocDummy;
+    auto *prop = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x10u)));
+    prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
+    const char *symName = self->m_alwaysNeedSymbols ? name : "NonEmptyString";
+    g4_std::string::construct_from_cstr(
+        static_cast<int>(reinterpret_cast<uintptr_t>(prop + 2)),
+        symName,
+        static_cast<int>(reinterpret_cast<uintptr_t>(&allocDummy)));
+    prop[1] = static_cast<uint32_t>(offset);
+    prop[3] = static_cast<uint32_t>(defaultVal);
+    prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A188));
+    return sub_A7A910(self, name, prop);
 }
 
-int g4_DeclareUIntProp(XmlMap *self, const char *name, size_t offset, uint32_t defaultVal)
+void DeclareEmptyStringProperty(XmlMap *self, const char *name, G4CowStringSlot &field)
 {
-  char allocDummy;
-  auto *prop = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x10u)));
-  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
-  const char *symName = self->m_alwaysNeedSymbols ? name : "NonEmptyString";
-  g4_std::string::construct_from_cstr(
-      static_cast<int>(reinterpret_cast<uintptr_t>(prop + 2)),
-      symName,
-      static_cast<int>(reinterpret_cast<uintptr_t>(&allocDummy)));
-  prop[1] = static_cast<uint32_t>(offset);
-  prop[3] = defaultVal;
-  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A3C8));
-  return sub_A7A910(self, name, prop);
+    void *emptyStr = &dword_213B814;
+    sub_8DF240(
+        static_cast<int>(reinterpret_cast<uintptr_t>(self)),
+        const_cast<char *>(name),
+        static_cast<int>(reinterpret_cast<uintptr_t>(&field)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(&emptyStr)));
+    g4_std::string::Destroy(&emptyStr);
 }
 
-int g4_DeclareBoolProp(XmlMap *self, const char *name, size_t offset, bool defaultVal)
-{
-  char allocDummy;
-  auto *prop = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x10u)));
-  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
-  const char *symName = self->m_alwaysNeedSymbols ? name : "NonEmptyString";
-  g4_std::string::construct_from_cstr(
-      static_cast<int>(reinterpret_cast<uintptr_t>(prop + 2)),
-      symName,
-      static_cast<int>(reinterpret_cast<uintptr_t>(&allocDummy)));
-  prop[1] = static_cast<uint32_t>(offset);
-  reinterpret_cast<uint8_t *>(prop)[12] = defaultVal ? 1 : 0;
-  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A448));
-  return sub_A7A910(self, name, prop);
-}
-
-int g4_DeclareVec3DefaultProp(XmlMap *self, const char *name, size_t offset)
-{
-  char allocDummy;
-  uint32_t defaultX = dword_20D56A8;
-  uint32_t defaultY = dword_20D56AC;
-  uint32_t defaultZ = dword_20D56B0;
-  auto *prop = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x18u)));
-  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
-  const char *symName = self->m_alwaysNeedSymbols ? name : "NonEmptyString";
-  g4_std::string::construct_from_cstr(
-      static_cast<int>(reinterpret_cast<uintptr_t>(prop + 2)),
-      symName,
-      static_cast<int>(reinterpret_cast<uintptr_t>(&allocDummy)));
-  prop[1] = static_cast<uint32_t>(offset);
-  prop[3] = defaultX;
-  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205A0E8));
-  prop[4] = defaultY;
-  prop[5] = defaultZ;
-  return sub_A7A910(self, name, prop);
-}
-
-int g4_DeclareCstrProp(XmlMap *self, const char *name, size_t offset, const char *defaultVal)
-{
-  char allocDummyA;
-  char allocDummyB;
-  void *defaultStr = nullptr;
-  void *copyA = nullptr;
-  void *copyB = nullptr;
-  g4_std::string::construct_from_cstr(
-      static_cast<int>(reinterpret_cast<uintptr_t>(&defaultStr)),
-      defaultVal,
-      static_cast<int>(reinterpret_cast<uintptr_t>(&allocDummyA)));
-  g4_std::string::construct_copy(&copyA, &defaultStr);
-  auto *prop = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x14u)));
-  g4_std::string::construct_copy(&copyB, &copyA);
-  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
-  const char *symName = self->m_alwaysNeedSymbols ? name : "NonEmptyString";
-  g4_std::string::construct_from_cstr(
-      static_cast<int>(reinterpret_cast<uintptr_t>(prop + 2)),
-      symName,
-      static_cast<int>(reinterpret_cast<uintptr_t>(&allocDummyB)));
-  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A488));
-  prop[1] = static_cast<uint32_t>(offset);
-  g4_std::string::construct_copy(prop + 3, &copyB);
-  g4_std::string::Destroy(&copyB);
-  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A4C8));
-  g4_std::string::construct_copy(prop + 4, &copyA);
-  int res = sub_A7A910(self, name, prop);
-  g4_std::string::Destroy(&copyA);
-  g4_std::string::Destroy(&defaultStr);
-  return res;
-}
-
-int g4_DeclareEmptyStrProp(XmlMap *self, const char *name, size_t offset)
-{
-  char allocDummy;
-  void *emptyStr = &dword_213B814;
-  void *copyA = nullptr;
-  void *copyB = nullptr;
-  g4_std::string::construct_copy(&copyA, &emptyStr);
-  auto *prop = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x14u)));
-  g4_std::string::construct_copy(&copyB, &copyA);
-  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A1C8));
-  const char *symName = self->m_alwaysNeedSymbols ? name : "NonEmptyString";
-  g4_std::string::construct_from_cstr(
-      static_cast<int>(reinterpret_cast<uintptr_t>(prop + 2)),
-      symName,
-      static_cast<int>(reinterpret_cast<uintptr_t>(&allocDummy)));
-  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A488));
-  prop[1] = static_cast<uint32_t>(offset);
-  g4_std::string::construct_copy(prop + 3, &copyB);
-  g4_std::string::Destroy(&copyB);
-  prop[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A4C8));
-  g4_std::string::construct_copy(prop + 4, &copyA);
-  int res = sub_A7A910(self, name, prop);
-  g4_std::string::Destroy(&copyA);
-  g4_std::string::Destroy(&emptyStr);
-  return res;
-}
-
-int g4_DeclareFloatProp(XmlMap *self, const char *name, float &field, uint32_t defaultBits)
-{
-  return sub_8B7B60(
-      static_cast<int>(reinterpret_cast<uintptr_t>(self)),
-      const_cast<char *>(name),
-      static_cast<int>(reinterpret_cast<uintptr_t>(&field)),
-      static_cast<int>(defaultBits));
-}
-
-int g4_DeclareFloatPropRaw(XmlMap *self, const char *name, size_t offset, uint32_t defaultBits)
-{
-  return sub_8B7B60(
-      static_cast<int>(reinterpret_cast<uintptr_t>(self)),
-      const_cast<char *>(name),
-      static_cast<int>(reinterpret_cast<uintptr_t>(self) + offset),
-      static_cast<int>(defaultBits));
-}
-
-void g4_DeclareEmptyStrField(XmlMap *self, const char *name, G4CowStringSlot &field)
-{
-  void *emptyStr = &dword_213B814;
-  sub_8DF240(
-      static_cast<int>(reinterpret_cast<uintptr_t>(self)),
-      const_cast<char *>(name),
-      static_cast<int>(reinterpret_cast<uintptr_t>(&field)),
-      static_cast<int>(reinterpret_cast<uintptr_t>(&emptyStr)));
-  g4_std::string::Destroy(&emptyStr);
-}
-
-int g4_DeclareCollisionFilter(XmlMap *self, G4VehicleCollisionFilter &filter, int32_t direction, bool isBack)
-{
-  filter.m_direction = direction;
-  g4_DeclareFloatProp(self, isBack ? "CollisionBack_filterEnergyStep0" : "CollisionFront_filterEnergyStep0", filter.m_filterEnergyStep[0], 0u);
-  g4_DeclareFloatProp(self, isBack ? "CollisionBack_filterEnergyStep1" : "CollisionFront_filterEnergyStep1", filter.m_filterEnergyStep[1], 1167867904u);
-  g4_DeclareFloatProp(self, isBack ? "CollisionBack_filterEnergyStep2" : "CollisionFront_filterEnergyStep2", filter.m_filterEnergyStep[2], 1189765120u);
-  g4_DeclareFloatProp(self, isBack ? "CollisionBack_filterEnergyStep3" : "CollisionFront_filterEnergyStep3", filter.m_filterEnergyStep[3], 1200782336u);
-  g4_DeclareFloatProp(self, isBack ? "CollisionBack_filterEnergyStep4" : "CollisionFront_filterEnergyStep4", filter.m_filterEnergyStep[4], 1207182336u);
-  g4_DeclareFloatProp(self, isBack ? "CollisionBack_maxEnergy" : "CollisionFront_maxEnergy", filter.m_maxEnergy, 1217559552u);
-  g4_DeclareFloatProp(self, isBack ? "CollisionBack_filterDamageStep0" : "CollisionFront_filterDamageStep0", filter.m_filterDamageStep[0], 0u);
-  g4_DeclareFloatProp(self, isBack ? "CollisionBack_filterDamageStep1" : "CollisionFront_filterDamageStep1", filter.m_filterDamageStep[1], 1112014848u);
-  g4_DeclareFloatProp(self, isBack ? "CollisionBack_filterDamageStep2" : "CollisionFront_filterDamageStep2", filter.m_filterDamageStep[2], 1133903872u);
-  g4_DeclareFloatProp(self, isBack ? "CollisionBack_filterDamageStep3" : "CollisionFront_filterDamageStep3", filter.m_filterDamageStep[3], 1144750080u);
-  g4_DeclareFloatProp(self, isBack ? "CollisionBack_filterDamageStep4" : "CollisionFront_filterDamageStep4", filter.m_filterDamageStep[4], 1151090688u);
-  return g4_DeclareFloatProp(self, isBack ? "CollisionBack_filterDamageStepMax" : "CollisionFront_filterDamageStepMax", filter.m_filterDamageStepMax, 1161527296u);
-}
-
-void g4_DeclareRotorProps(
-    XmlMap *self,
-    G4VehicleRotorData64 &rotor,
-    const char *startupName,
-    const char *shutdownName,
-    const char *minVelName,
-    const char *maxVelName,
-    const char *accelName,
-    uint32_t accelDefaultBits,
-    const char *transpName)
-{
-  g4_DeclareFloatProp(self, startupName, rotor.m_startupTime, 0x40000000u);
-  g4_DeclareFloatProp(self, shutdownName, rotor.m_shutdownTime, 0x40000000u);
-  g4_DeclareFloatProp(self, minVelName, rotor.m_minVelocity, 0x40000000u);
-  g4_DeclareFloatProp(self, maxVelName, rotor.m_maxVelocity, 1101004800u);
-  g4_DeclareFloatProp(self, accelName, rotor.m_acceleration, accelDefaultBits);
-  g4_DeclareFloatProp(self, transpName, rotor.m_transparencyAtMaxSpeed, 1065353216u);
-}
-
-} // namespace
-
-namespace {
-
-static uint32_t *GetGameObjectManagerSingleton()
+uint32_t *GetGameObjectManagerSingleton()
 {
     if (byte_20D4A50 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4A50)) != 0)
     {
@@ -251,7 +112,92 @@ static uint32_t *GetGameObjectManagerSingleton()
     return (byte_20D4A64 == 0) ? reinterpret_cast<uint32_t *>(&dword_20D4A60) : nullptr;
 }
 
-static void DestroyRawListNodes(G4ListRaw &list)
+GameObjectInterface *FindGameObjectByName(uint32_t *gom, const char *name)
+{
+    return reinterpret_cast<GameObjectInterface *>(static_cast<uintptr_t>(sub_5C8D90(gom, name, 0)));
+}
+
+GameObjectInterface *CreateGameObjectFromTemplate(uint32_t *gom, int32_t templateIdRaw)
+{
+    return reinterpret_cast<GameObjectInterface *>(static_cast<uintptr_t>(
+        sub_5C89A0(static_cast<int>(reinterpret_cast<uintptr_t>(gom)), templateIdRaw)));
+}
+
+LevelObject *GetFirstLevelObject(const LevelObject *object)
+{
+    const auto *objManager = static_cast<const uint8_t *>(object->m_objManager);
+    const auto *levelObjectRegistry = *reinterpret_cast<const uint8_t *const *>(objManager + 0x20);
+    return *reinterpret_cast<LevelObject *const *>(levelObjectRegistry + 0x58);
+}
+
+void UnregisterStrongHandle(const void *handleSlot, LevelObject *target)
+{
+    // LevelObject +0x10 is Gangstar::Handleable::m_strongHandles (+0x0c base + 0x04).
+    sub_5459F0(handleSlot, reinterpret_cast<uint8_t *>(target) + 0x10);
+}
+
+void RegisterHandle(LevelObject *target, void *handleSlot)
+{
+    // LevelObject +0x0c is the Gangstar::Handleable subobject.
+    sub_923700(
+        static_cast<int>(reinterpret_cast<uintptr_t>(reinterpret_cast<uint8_t *>(target) + 0x0c)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(handleSlot)));
+}
+
+void AddSceneNodeRef(void *sceneNode)
+{
+    const auto *vptr = *reinterpret_cast<const uint8_t *const *>(sceneNode);
+    int32_t vbaseOffset = 0;
+    std::memcpy(&vbaseOffset, vptr - 16, sizeof(vbaseOffset));
+    auto *refCount = reinterpret_cast<uint32_t *>(static_cast<uint8_t *>(sceneNode) + vbaseOffset + 4);
+    __sync_add_and_fetch(refCount, 1u);
+}
+
+void ReleaseSceneNode(void **sceneNodeSlot)
+{
+    sub_5EDFE0(reinterpret_cast<uint32_t **>(sceneNodeSlot));
+}
+
+bool VehicleHasOccupants(const Vehicle *vehicle)
+{
+    return sub_86C0B0(static_cast<int>(reinterpret_cast<uintptr_t>(vehicle))) != 0;
+}
+
+uint32_t &CharacterCoverState(Character *character)
+{
+    return *reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(character) + kCharacterCoverStateOffset);
+}
+
+G4Handle<CoverObject> &CharacterCoverHandle(Character *character)
+{
+    return *reinterpret_cast<G4Handle<CoverObject> *>(
+        reinterpret_cast<uint8_t *>(character) + kCharacterCoverHandleOffset);
+}
+
+float GetCharacterCoverSearchRange(const Character *character)
+{
+    return *reinterpret_cast<const float *>(
+        reinterpret_cast<const uint8_t *>(character) + kCharacterCoverSearchRangeOffset);
+}
+
+bool IsCowStringEmpty(const G4CowStringSlot &slot)
+{
+    uint32_t length = 0;
+    std::memcpy(&length, slot.data - 12, sizeof(length));
+    return length == 0;
+}
+
+bool IsDerivedFromRtti(const void *rtti, const void *baseRtti)
+{
+    for (const auto *node = static_cast<const RttiNode *>(rtti); node != nullptr; node = node->parent)
+    {
+        if (node == baseRtti)
+            return true;
+    }
+    return false;
+}
+
+void DestroyRawListNodes(G4ListRaw &list)
 {
     void **node = static_cast<void **>(list.m_next);
     void **sentinel = reinterpret_cast<void **>(&list);
@@ -263,31 +209,326 @@ static void DestroyRawListNodes(G4ListRaw &list)
     }
 }
 
-static void ResolveStrafePoint(const G4CowStringSlot &nameSlot, G4VectorRaw &outVec)
+bool IsListEmpty(const G4ListRaw &list)
 {
-    char *str = nameSlot.data;
-    if (reinterpret_cast<const uint32_t *>(str)[-3] == 0)
+    return list.m_next == &list;
+}
+
+bool ListContainsCharacter(const G4ListRaw &list, const Character *character)
+{
+    const auto *sentinel = reinterpret_cast<const CharacterListNode *>(&list);
+    for (const auto *node = static_cast<const CharacterListNode *>(list.m_next);
+         node != sentinel;
+         node = node->next)
+    {
+        if (node->value == character)
+            return true;
+    }
+    return false;
+}
+
+float DistanceSq3D(const G4Vec3f &a, const G4Vec3f &b)
+{
+    const float dx = a.x - b.x;
+    const float dy = a.y - b.y;
+    const float dz = a.z - b.z;
+    return (dy * dy + dx * dx) + (dz * dz);
+}
+
+// GNU libstdc++ std::vector<T *>::_M_insert_aux preserving exact GameAllocator / opNew growth.
+template <typename T>
+void InsertPointerAux(G4VectorRaw &vec, T **pos, T *const *valuePtr)
+{
+    auto *start = static_cast<T **>(vec.m_start);
+    auto *finish = static_cast<T **>(vec.m_finish);
+    auto *endOfStorage = static_cast<T **>(vec.m_endOfStorage);
+
+    if (finish != endOfStorage)
+    {
+        T *const valueCopy = *valuePtr;
+        if (pos == finish)
+        {
+            if (finish != nullptr)
+                *finish = valueCopy;
+            vec.m_finish = finish + 1;
+            return;
+        }
+
+        if (finish != nullptr)
+            *finish = *(finish - 1);
+        vec.m_finish = finish + 1;
+
+        const size_t tailCount = static_cast<size_t>((finish - 1) - pos);
+        if (tailCount != 0)
+            std::memmove(pos + 1, pos, tailCount * sizeof(T *));
+        *pos = valueCopy;
+        return;
+    }
+
+    const size_t oldSize = static_cast<size_t>(finish - start);
+    size_t newCap = 1;
+    if (oldSize != 0)
+    {
+        newCap = oldSize * 2;
+        if (newCap < oldSize || newCap > kMaxPointerVectorCapacity)
+            newCap = kMaxPointerVectorCapacity;
+    }
+
+    const size_t elemsBefore = static_cast<size_t>(pos - start);
+    const size_t elemsAfter = static_cast<size_t>(finish - pos);
+
+    auto *newStart = (newCap != 0)
+        ? reinterpret_cast<T **>(static_cast<uintptr_t>(opNew(newCap * sizeof(T *))))
+        : nullptr;
+
+    if (newStart + elemsBefore != nullptr)
+        newStart[elemsBefore] = *valuePtr;
+    if (elemsBefore != 0)
+        std::memmove(newStart, start, elemsBefore * sizeof(T *));
+    if (elemsAfter != 0)
+        std::memmove(newStart + elemsBefore + 1, pos, elemsAfter * sizeof(T *));
+
+    if (start != nullptr)
+        opDelete(start);
+
+    vec.m_start = newStart;
+    vec.m_finish = newStart + elemsBefore + 1 + elemsAfter;
+    vec.m_endOfStorage = newStart + newCap;
+}
+
+template <typename T>
+void PushBackPointer(G4VectorRaw &vec, T *value)
+{
+    auto *finish = static_cast<T **>(vec.m_finish);
+    if (finish != static_cast<T **>(vec.m_endOfStorage))
+    {
+        if (finish != nullptr)
+            *finish = value;
+        vec.m_finish = finish + 1;
+        return;
+    }
+    InsertPointerAux<T>(vec, finish, &value);
+}
+
+// Binary VA: 0x8df400
+void PushStrafePoint(G4VectorRaw &strafePoints, GameObjectInterface *const *valuePtr)
+{
+    InsertPointerAux<GameObjectInterface>(
+        strafePoints,
+        static_cast<GameObjectInterface **>(strafePoints.m_finish),
+        valuePtr);
+}
+
+void ResolveStrafePoint(const G4CowStringSlot &nameSlot, G4VectorRaw &outVec)
+{
+    if (IsCowStringEmpty(nameSlot))
         return;
 
     uint32_t *gom = GetGameObjectManagerSingleton();
-    uint32_t found = static_cast<uint32_t>(sub_5C8D90(gom, str, 0));
-    if (found == 0)
+    GameObjectInterface *found = FindGameObjectByName(gom, nameSlot.data);
+    if (found == nullptr)
         return;
 
-    uint32_t *finish = static_cast<uint32_t *>(outVec.m_finish);
-    if (finish == static_cast<uint32_t *>(outVec.m_endOfStorage))
+    PushBackPointer(outVec, found);
+}
+
+bool IsCoverEligibleForCharacter(const CoverObject *cover, const Character *character)
+{
+    if (cover->m_type != kLevelObjectTypeCover)
+        return false;
+
+    // Non-empty m_eligibleList acts as a whitelist; otherwise m_ineligibleList acts as a blacklist.
+    if (!IsListEmpty(cover->m_eligibleList))
     {
-        sub_8DF400(&outVec, &found);
+        if (!ListContainsCharacter(cover->m_eligibleList, character))
+            return false;
+    }
+    else if (ListContainsCharacter(cover->m_ineligibleList, character))
+    {
+        return false;
+    }
+
+    if (cover->m_user != nullptr && cover->m_user != character)
+        return false;
+
+    Vehicle *vehicle = cover->m_coverVehicle.ptr;
+    if (vehicle != nullptr)
+    {
+        if (!vehicle->isAlive())
+            return false;
+        if (VehicleHasOccupants(cover->m_coverVehicle.ptr))
+            return false;
+    }
+
+    return true;
+}
+
+// Binary VA: 0x9239b0
+CoverObject *AssignCoverUser(Character *character, CoverObject *cover)
+{
+    Character *previousUser = cover->m_user;
+    if (previousUser != nullptr)
+    {
+        G4Handle<CoverObject> &prevHandle = CharacterCoverHandle(previousUser);
+        if (prevHandle.ptr != nullptr)
+        {
+            CharacterCoverState(previousUser) = 0;
+            prevHandle.ptr->m_user = nullptr;
+            if (prevHandle.ptr != nullptr)
+                UnregisterStrongHandle(&prevHandle, prevHandle.ptr);
+            prevHandle.ptr = nullptr;
+        }
+        previousUser->m_fieldB48 = -1;
+    }
+
+    G4Handle<CoverObject> &charHandle = CharacterCoverHandle(character);
+    if (charHandle.ptr != nullptr)
+        UnregisterStrongHandle(&charHandle, charHandle.ptr);
+
+    charHandle.ptr = cover;
+    RegisterHandle(cover, &charHandle);
+
+    CoverObject *assignedCover = charHandle.ptr;
+    assignedCover->m_user = character;
+    return assignedCover;
+}
+
+// Binary VA: 0x924140
+CoverObject *AttachCoverToVehicleById(Vehicle *vehicle, void **sceneNodeSlot, int32_t templateIdRaw)
+{
+    uint32_t *gom = GetGameObjectManagerSingleton();
+    GameObjectInterface *created = CreateGameObjectFromTemplate(gom, templateIdRaw);
+    if (created == nullptr)
+        return nullptr;
+
+    // Original v1.8.2f behavior: validates LevelObject RTTI (0x20de814) rather than CoverObject RTTI.
+    if (!IsDerivedFromRtti(created->GetRtti(), LevelObject::GetRttiStatic()))
+        return nullptr;
+
+    auto *cover = static_cast<CoverObject *>(created);
+    if (cover->m_coverVehicle.ptr != nullptr)
+        UnregisterStrongHandle(&cover->m_coverVehicle, cover->m_coverVehicle.ptr);
+
+    if (vehicle != nullptr)
+    {
+        cover->m_coverVehicle.ptr = vehicle;
+        RegisterHandle(vehicle, &cover->m_coverVehicle);
     }
     else
     {
-        if (finish != nullptr)
-            *finish = found;
-        outVec.m_finish = finish + 1;
+        cover->m_coverVehicle.ptr = nullptr;
     }
+
+    void *newNode = *sceneNodeSlot;
+    if (newNode != nullptr)
+        AddSceneNodeRef(newNode);
+
+    void *oldNode = cover->m_attachNode;
+    cover->m_attachNode = newNode;
+    ReleaseSceneNode(&oldNode);
+
+    return cover;
 }
 
 } // namespace
+
+// ============================================================================
+// CoverQuery
+// ============================================================================
+
+namespace CoverQuery {
+
+// Binary VA: 0x961c90
+void InsertCoverObjectAux(G4VectorRaw &vec, CoverObject **pos, CoverObject *const *valuePtr)
+{
+    InsertPointerAux<CoverObject>(vec, pos, valuePtr);
+}
+
+// Binary VA: 0x92d8c0
+void FindEligibleCovers(const Character *character, G4VectorRaw &outCovers)
+{
+    for (LevelObject *obj = GetFirstLevelObject(character); obj != nullptr; obj = obj->m_loNext)
+    {
+        auto *cover = static_cast<CoverObject *>(obj);
+        if (IsCoverEligibleForCharacter(cover, character))
+            PushBackPointer(outCovers, cover);
+    }
+}
+
+// Binary VA: 0x92d9f0
+void FindBestCover(const Character *character, const LevelObject *threat, G4VectorRaw &outCovers)
+{
+    LevelObject *firstObj = GetFirstLevelObject(character);
+    if (firstObj == nullptr)
+        return;
+
+    G4VectorRaw eligibleCovers{nullptr, nullptr, nullptr};
+    for (LevelObject *obj = firstObj; obj != nullptr; obj = obj->m_loNext)
+    {
+        auto *cover = static_cast<CoverObject *>(obj);
+        if (IsCoverEligibleForCharacter(cover, character))
+            PushBackPointer(eligibleCovers, cover);
+    }
+
+    auto *coversBegin = static_cast<CoverObject **>(eligibleCovers.m_start);
+    auto *coversEnd = static_cast<CoverObject **>(eligibleCovers.m_finish);
+    if (coversBegin != coversEnd)
+    {
+        const G4Vec3f threatPos = threat->GetPosition();
+        const size_t coverCount = static_cast<size_t>(coversEnd - coversBegin);
+        for (size_t idx = 0; idx < coverCount; ++idx)
+        {
+            CoverObject *cover = coversBegin[idx];
+            const G4Vec3f coverPos = cover->GetPosition();
+            const float coverToThreatDistSq = DistanceSq3D(coverPos, threatPos);
+            const G4Vec3f charPos = character->GetPosition();
+            const float maxRange = GetCharacterCoverSearchRange(character);
+            const float maxRangeSq = maxRange * maxRange;
+
+            if (coverToThreatDistSq > maxRangeSq || DistanceSq3D(coverPos, charPos) > maxRangeSq)
+                continue;
+
+            const G4Vec3f coverFront = cover->GetFront();
+            const float toThreatX = threatPos.x - coverPos.x;
+            const float toThreatY = threatPos.y - coverPos.y;
+            const float horizDistSq = (toThreatY * toThreatY) + (toThreatX * toThreatX);
+
+            if (horizDistSq < kMinCoverThreatDistSqCm || horizDistSq >= kMaxCoverThreatDistSqCm)
+                continue;
+
+            // Cover faces away from threat: check horizontal angle between -coverFront and (threat - cover).
+            const float backX = -coverFront.x;
+            const float backY = -coverFront.y;
+            const double dot2D = static_cast<double>((toThreatY * backY) + (toThreatX * backX));
+            // Original v1.8.2f behavior: skips exact 90-degree dot product (0.0) before acos.
+            if (dot2D == 0.0)
+                continue;
+
+            const double denom =
+                static_cast<double>(std::sqrt(horizDistSq))
+                * static_cast<double>(std::sqrt((backY * backY) + (backX * backX)));
+            const double clampedCosYaw = std::fmin(std::fmax(dot2D / denom, -1.0), 1.0);
+            const float yawAngleDeg = static_cast<float>(std::acos(clampedCosYaw) * kRadToDegDouble);
+            if (yawAngleDeg >= kMaxCoverYawDeg)
+                continue;
+
+            // Check vertical elevation angle between cover and threat (< 40 deg).
+            const float toThreatZ = threatPos.z - coverPos.z;
+            const float dist3DSq = (toThreatZ * toThreatZ) + horizDistSq;
+            const float cosElevation = std::sqrt(horizDistSq) / std::sqrt(dist3DSq);
+            const float elevationDeg = acosf(cosElevation) * kRadToDegFloat;
+            if (elevationDeg >= kMaxCoverElevationDeg)
+                continue;
+
+            PushBackPointer(outCovers, cover);
+        }
+    }
+
+    if (eligibleCovers.m_start != nullptr)
+        opDelete(eligibleCovers.m_start);
+}
+
+} // namespace CoverQuery
 
 // ============================================================================
 // CoverObject
@@ -324,10 +565,13 @@ CoverObject::CoverObject(const char *className)
     sub_8E1420(reinterpret_cast<uint32_t *>(&m_attachNode), nullptr);
 }
 
-// Binary VA: 0x8e58e0 (non-circular forwarder to TU16)
+// Binary VA: 0x8e58e0
 void CoverObject::DeclareProperties()
 {
-    sub_8E58E0(this);
+    LevelObject::DeclareProperties();
+    DeclareIntProperty(this, "CoverType", offsetof(CoverObject, m_coverType), 0);
+    DeclareEmptyStringProperty(this, "StrafePoint1", m_strafePoint1);
+    DeclareEmptyStringProperty(this, "StrafePoint2", m_strafePoint2);
 }
 
 // Binary VA: 0x8dd1c0
@@ -336,18 +580,14 @@ void CoverObject::PostLoadProperties()
     LevelObject::PostLoadProperties();
 }
 
-// Binary VA: 0x923e80 (D1) / 0x927ce0 (D0), -12: 0x923e70 / 0x927cd0
+// Binary VA: 0x923e80 (D1) / 0x927ce0 (D0), thunks -12: 0x923e70 / 0x927cd0
 CoverObject::~CoverObject()
 {
     m_strafePoints.m_finish = m_strafePoints.m_start;
-    sub_5EDFE0(reinterpret_cast<uint32_t **>(&m_attachNode));
+    ReleaseSceneNode(&m_attachNode);
 
     if (m_coverVehicle.ptr != nullptr)
-    {
-        sub_5459F0(
-            &m_coverVehicle,
-            reinterpret_cast<uint8_t *>(m_coverVehicle.ptr) + 16);
-    }
+        UnregisterStrongHandle(&m_coverVehicle, m_coverVehicle.ptr);
     m_coverVehicle.ptr = nullptr;
 
     DestroyRawListNodes(m_ineligibleList);
@@ -386,18 +626,18 @@ G4Vec3f CoverObject::GetPosition() const
 {
     if (m_attachNode != nullptr)
     {
-        const uint8_t flags = reinterpret_cast<const uint8_t *>(m_attachNode)[245];
-        if ((flags & 8) != 0)
+        const uint8_t flags = static_cast<const uint8_t *>(m_attachNode)[kSceneNodeFlagsOffset];
+        if ((flags & kSceneNodeUseBBoxCenterFlag) != 0)
         {
-            const float *bbox = G4_VCALL<const float *>(m_attachNode, 64);
+            const auto *bbox = G4_VCALL<const G4AABBox3Df *>(m_attachNode, 64);
             return G4Vec3f{
-                (bbox[3] + bbox[0]) * 0.5f,
-                (bbox[4] + bbox[1]) * 0.5f,
-                (bbox[5] + bbox[2]) * 0.5f,
+                (bbox->maxEdge.x + bbox->minEdge.x) * 0.5f,
+                (bbox->maxEdge.y + bbox->minEdge.y) * 0.5f,
+                (bbox->maxEdge.z + bbox->minEdge.z) * 0.5f,
             };
         }
-        const float *mat = G4_VCALL<const float *>(m_attachNode, 72);
-        return G4Vec3f{mat[12], mat[13], mat[14]};
+        const float *worldMatrix = G4_VCALL<const float *>(m_attachNode, 72);
+        return G4Vec3f{worldMatrix[12], worldMatrix[13], worldMatrix[14]};
     }
     return m_rioPosition;
 }
@@ -410,825 +650,226 @@ const G4Quatf &CoverObject::GetRotation() const
     return m_rioRotation;
 }
 
-// Binary VA: 0x8e48e0 (sret, g4r)
+// Binary VA: 0x8e48e0 (sret)
 G4Vec3f CoverObject::GetRight() const
 {
-    G4Vec3f out{0.0f, 0.0f, 0.0f};
-    g4r_8e48e0(&out.x, this);
-    return out;
+    if (m_attachNode != nullptr)
+    {
+        const float *worldMatrix = G4_VCALL<const float *>(m_attachNode, 72);
+        return G4Vec3f{-worldMatrix[0], -worldMatrix[1], -worldMatrix[2]};
+    }
+
+    // Transform local right axis (-1, 0, 0) by m_rioRotation.
+    const float qx = m_rioRotation.x;
+    const float qy = m_rioRotation.y;
+    const float qz = m_rioRotation.z;
+    const float qw = m_rioRotation.w;
+    const float negQz = -qz;
+    const float twoQw = qw + qw;
+    const float yyPlusZz = (qy * qy) - (qz * negQz);
+    const float negQxQy = -(qx * qy);
+    return G4Vec3f{
+        (yyPlusZz + yyPlusZz) - 1.0f,
+        (negQxQy + negQxQy) + (twoQw * negQz),
+        ((qx + qx) * negQz) + (twoQw * qy),
+    };
 }
 
-// Binary VA: 0x8e47e0 (sret, g4r)
+// Binary VA: 0x8e47e0 (sret)
 G4Vec3f CoverObject::GetFront() const
 {
-    G4Vec3f out{0.0f, 0.0f, 0.0f};
-    g4r_8e47e0(&out.x, this);
-    return out;
+    if (m_attachNode != nullptr)
+    {
+        const float *worldMatrix = G4_VCALL<const float *>(m_attachNode, 72);
+        return G4Vec3f{-worldMatrix[4], -worldMatrix[5], -worldMatrix[6]};
+    }
+
+    // Transform local front axis (0, -1, 0) by m_rioRotation.
+    const float qx = m_rioRotation.x;
+    const float qy = m_rioRotation.y;
+    const float qz = m_rioRotation.z;
+    const float qw = m_rioRotation.w;
+    const float negQx = -qx;
+    const float twoQw = qw + qw;
+    const float xxPlusZz = (qz * qz) - (qx * negQx);
+    const float negQzQy = -(qz * qy);
+    return G4Vec3f{
+        ((qy + qy) * negQx) + (twoQw * qz),
+        (xxPlusZz + xxPlusZz) - 1.0f,
+        (negQzQy + negQzQy) + (twoQw * negQx),
+    };
 }
 
-
-G4_BIND_VTABLE(off_2063FC8, _ZTV11CoverObject, 8); // [ZTV] 0x2063fc8
+G4_BIND_VTABLE(off_2063FC8, _ZTV11CoverObject, 8);   // [ZTV] 0x2063fc8
 G4_BIND_VTABLE(off_206413C, _ZTV11CoverObject, 380); // [ZTV] 0x206413c
 
 // ============================================================================
-// Extracted from TU16_CollisionGrenadesAndSpawn.cpp (Wave 3C Pure Move)
+// Stage 1 temporary ABI bridges for legacy TU & sources/Recovered/*.c callers
 // ============================================================================
 
-// ----------------------------------------------------------------------------
-// Function: sub_8DD1C0  (binary VA: 0x8dd1c0)
-// Original: sub_8DD1C0
-// ----------------------------------------------------------------------------
-int sub_8DD1C0(int a1)
+// Binary VA: 0x8dd1c0
+// Stage 1 temporary ABI bridge for legacy callers.
+int sub_8DD1C0(int selfRaw)
 {
-  reinterpret_cast<CoverObject *>(static_cast<uintptr_t>(a1))->CoverObject::PostLoadProperties();
-  return 0;
+    reinterpret_cast<CoverObject *>(static_cast<uintptr_t>(selfRaw))->CoverObject::PostLoadProperties();
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_8DDF30  (binary VA: 0x8ddf30)
-// Original: sub_8DDF30
-// ----------------------------------------------------------------------------
-int sub_8DDF30(int a1)
+// Binary VA: 0x8ddf30
+// Stage 1 temporary ABI bridge for legacy callers.
+int sub_8DDF30(int selfRaw)
 {
-  return static_cast<int>(reinterpret_cast<uintptr_t>(
-      &reinterpret_cast<const CoverObject *>(static_cast<uintptr_t>(a1))->CoverObject::GetRotation()));
+    return static_cast<int>(reinterpret_cast<uintptr_t>(
+        &reinterpret_cast<const CoverObject *>(static_cast<uintptr_t>(selfRaw))->CoverObject::GetRotation()));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_8DF400  (binary VA: 0x8df400)
-// Original: sub_8DF400
-// ----------------------------------------------------------------------------
-void sub_8DF400(void *a1_raw, uint32_t *a2)
+// Binary VA: 0x8df400
+// Stage 1 temporary ABI bridge for legacy callers.
+void sub_8DF400(void *vecRaw, uint32_t *valuePtr)
 {
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  uint32_t *src;
-  int v4;
-  int v5;
-  int v6;
-  unsigned int v7;
-  char *dest;
-  char *v9;
-  int v10;
-  int v11;
-  char *v12;
-  int v13;
-  int v14;
-  char *v15;
-  int v16;
-  int v18;
-  int v19;
-  int v20;
-  char *v21;
-  size_t v22;
-
-  src = *(uint32_t **)(a1 + 4);
-  if ( src == *(uint32_t **)(a1 + 8) )
-  {
-    v7 = ((int32_t)((int)(uintptr_t)(src) - *(uint32_t *)a1)) >> 2;
-    v22 = 4;
-    if ( v7 != 0 )
-    {
-      v22 = 0xFFFFFFFC;
-      if ( v7 <= 2 * v7 )
-      {
-        v16 = 8 * v7;
-        if ( 2 * v7 > 0x3FFFFFFF )
-          v16 = -4;
-        v22 = v16;
-      }
-    }
-    v20 = ((int32_t)((int)(uintptr_t)(src) - *(uint32_t *)a1)) >> 2;
-    dest = (char *)opNew(v22);
-    v9 = &dest[4 * v20];
-    if ( v9 != nullptr )
-      *(uint32_t *)v9 = *a2;
-    v10 = 0;
-    v11 = ((int32_t)((int)(uintptr_t)(src) - *(uint32_t *)a1)) >> 2;
-    if ( v11 != 0 )
-    {
-      v18 = 4 * v11;
-      memmove(dest, *(const void **)a1, 4 * v11);
-      v10 = v18;
-    }
-    v12 = &dest[v10 + 4];
-    v13 = 0;
-    v14 = ((int32_t)(*(uint32_t *)(a1 + 4) - (int)(uintptr_t)(src))) >> 2;
-    if ( v14 != 0 )
-    {
-      v19 = 4 * v14;
-      v21 = v12;
-      memmove(v12, src, 4 * v14);
-      v12 = v21;
-      v13 = v19;
-    }
-    v15 = &v12[v13];
-    if ( *(uint32_t *)a1 != 0 )
-      opDelete(*(void **)a1);
-    *(uint32_t *)a1 = (uint32_t)(uintptr_t)(dest);
-    *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(v15);
-    *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(&dest[v22]);
-  }
-  else
-  {
-    v4 = 0;
-    if ( src != nullptr )
-    {
-      *src = *(src - 1);
-      v4 = *(uint32_t *)(a1 + 4);
-    }
-    *(uint32_t *)(a1 + 4) = v4 + 4;
-    v5 = (v4 - 4 - (int)(uintptr_t)(src)) >> 2;
-    v6 = *a2;
-    if ( v5 != 0 )
-      memmove((void *)(v4 - 4 * v5), src, 4 * v5);
-    *src = v6;
-  }
+    PushStrafePoint(*static_cast<G4VectorRaw *>(vecRaw), reinterpret_cast<GameObjectInterface *const *>(valuePtr));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_8E2B00  (binary VA: 0x8e2b00)
-// Original: sub_8E2B00
-// ----------------------------------------------------------------------------
-void sub_8E2B00(uint32_t *a1)
+// Binary VA: 0x8e2b00
+// Stage 1 temporary ABI bridge for legacy callers.
+void sub_8E2B00(uint32_t *selfRaw)
 {
-  reinterpret_cast<CoverObject *>(a1)->CoverObject::PostLoad();
+    reinterpret_cast<CoverObject *>(selfRaw)->CoverObject::PostLoad();
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_8E47E0  (binary VA: 0x8e47e0)
-// Original: sub_8E47E0
-// ----------------------------------------------------------------------------
-float * sub_8E47E0(float *a1, int a2)
+// Binary VA: 0x8e47e0
+// Stage 1 temporary ABI bridge for legacy callers.
+float *sub_8E47E0(float *outVec, int selfRaw)
 {
-  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_8e47e0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
+    const G4Vec3f front = reinterpret_cast<const CoverObject *>(static_cast<uintptr_t>(selfRaw))->CoverObject::GetFront();
+    outVec[0] = front.x;
+    outVec[1] = front.y;
+    outVec[2] = front.z;
+    return outVec;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_8E48E0  (binary VA: 0x8e48e0)
-// Original: sub_8E48E0
-// ----------------------------------------------------------------------------
-float * sub_8E48E0(float *a1, int a2)
+// Binary VA: 0x8e48e0
+// Stage 1 temporary ABI bridge for legacy callers.
+float *sub_8E48E0(float *outVec, int selfRaw)
 {
-  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_8e48e0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
+    const G4Vec3f right = reinterpret_cast<const CoverObject *>(static_cast<uintptr_t>(selfRaw))->CoverObject::GetRight();
+    outVec[0] = right.x;
+    outVec[1] = right.y;
+    outVec[2] = right.z;
+    return outVec;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_8E58E0  (binary VA: 0x8e58e0)
-// Original: sub_8E58E0
-// ----------------------------------------------------------------------------
-int sub_8E58E0(const void *a1_ptr)
+// Binary VA: 0x8e58e0
+// Stage 1 temporary ABI bridge for legacy callers.
+int sub_8E58E0(const void *selfRaw)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  uint32_t *v1;
-  bool v2;
-  char *v3;
-  uint8_t v5[5];
-  uint32_t v6[4];
-
-  sub_C12D00((const void *)(uintptr_t)(a1));
-  v1 = (uint32_t *)opNew(0x10u);
-  v2 = *(uint8_t *)(a1 + 4) == 0;
-  *v1 = (uint32_t)(uintptr_t)(&off_204A1C8);
-  if ( v2 )
-    v3 = "NonEmptyString";
-  else
-    v3 = "CoverType";
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v1 + 2), v3, (int)(uintptr_t)(v5));
-  v1[1] = 488;
-  v1[3] = 0;
-  *v1 = (uint32_t)(uintptr_t)(&off_204A188);
-  sub_A7A910(a1, "CoverType", v1);
-  *(uint32_t *)&v5[1] = (uint32_t)(uintptr_t)(&dword_213B814);
-  sub_8DF240(a1, "StrafePoint1", a1 + 496, (int)(uintptr_t)(&v5[1]));
-  g4_std::string::Destroy(&v5[1]);
-  v6[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-  sub_8DF240(a1, "StrafePoint2", a1 + 500, (int)(uintptr_t)(v6));
-  return ((g4_std::string::Destroy(v6)), (int)0);
+    const_cast<CoverObject *>(static_cast<const CoverObject *>(selfRaw))->CoverObject::DeclareProperties();
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_8E5A00  (binary VA: 0x8e5a00)
-// Original: sub_8E5A00
-// ----------------------------------------------------------------------------
-float * sub_8E5A00(float *a1, float *a2)
+// Binary VA: 0x8e5a00
+// Stage 1 temporary ABI bridge for legacy callers.
+float *sub_8E5A00(float *outVec, float *selfRaw)
 {
-  G4Vec3f pos = reinterpret_cast<const CoverObject *>(a2)->CoverObject::GetPosition();
-  a1[0] = pos.x;
-  a1[1] = pos.y;
-  a1[2] = pos.z;
-  return a1;
+    const G4Vec3f pos = reinterpret_cast<const CoverObject *>(selfRaw)->CoverObject::GetPosition();
+    outVec[0] = pos.x;
+    outVec[1] = pos.y;
+    outVec[2] = pos.z;
+    return outVec;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9239B0  (binary VA: 0x9239b0)
-// Original: sub_9239B0
-// ----------------------------------------------------------------------------
-int sub_9239B0(int a1, int a2)
+// Binary VA: 0x9239b0
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+int sub_9239B0(int characterRaw, int coverRaw)
 {
-  uint32_t *v2;
-  int v3;
-  int v4;
-  int v5;
-  int result;
-
-  v2 = *(uint32_t **)(a2 + 492);
-  if ( v2 != nullptr )
-  {
-    v3 = v2[546];
-    if ( v3 != 0 )
-    {
-      v2[545] = 0;
-      *(uint32_t *)(v3 + 492) = 0;
-      v4 = v2[546];
-      if ( v4 != 0 )
-        sub_5459F0((int)(uintptr_t)(v2 + 546), v4 + 16);
-      v2[546] = 0;
-    }
-    v2[722] = -1;
-  }
-  v5 = *(uint32_t *)(a1 + 2184);
-  if ( v5 != 0 )
-    sub_5459F0(a1 + 2184, v5 + 16);
-  *(uint32_t *)(a1 + 2184) = a2;
-  sub_923700(a2 + 12, a1 + 2184);
-  result = *(uint32_t *)(a1 + 2184);
-  *(uint32_t *)(result + 492) = a1;
-  return result;
+    return static_cast<int>(reinterpret_cast<uintptr_t>(AssignCoverUser(
+        reinterpret_cast<Character *>(static_cast<uintptr_t>(characterRaw)),
+        reinterpret_cast<CoverObject *>(static_cast<uintptr_t>(coverRaw)))));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_923E70  (binary VA: 0x923e70)
-// Original: sub_923E70
-// ----------------------------------------------------------------------------
-int sub_923E70(int a1)
+// Binary VA: 0x923e70
+// Stage 1 temporary ABI bridge for legacy callers.
+int sub_923E70(int handleableRaw)
 {
-  return sub_923E80(a1 - 12);
+    return sub_923E80(handleableRaw - 12);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_923E80  (binary VA: 0x923e80)
-// Original: sub_923E80
-// ----------------------------------------------------------------------------
-int sub_923E80(int a1)
+// Binary VA: 0x923e80
+// Stage 1 temporary ABI bridge for legacy callers.
+int sub_923E80(int selfRaw)
 {
-  reinterpret_cast<CoverObject *>(static_cast<uintptr_t>(a1))->CoverObject::~CoverObject();
-  return static_cast<int>(reinterpret_cast<uintptr_t>(&off_204A768));
+    reinterpret_cast<CoverObject *>(static_cast<uintptr_t>(selfRaw))->CoverObject::~CoverObject();
+    return static_cast<int>(reinterpret_cast<uintptr_t>(&off_204A768));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_923F90  (binary VA: 0x923f90)
-// Original: sub_923F90
-// ----------------------------------------------------------------------------
-uint32_t * sub_923F90(uint32_t *a1, int a2)
+// Binary VA: 0x923f90
+// Stage 1 temporary ABI bridge for legacy callers.
+uint32_t *sub_923F90(uint32_t *selfRaw, int classNameRaw)
 {
-  auto *self = new (reinterpret_cast<CoverObject *>(a1)) CoverObject(reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
-  return reinterpret_cast<uint32_t *>(&self->m_attachNode);
+    auto *self = new (reinterpret_cast<CoverObject *>(selfRaw)) CoverObject(
+        reinterpret_cast<const char *>(static_cast<uintptr_t>(classNameRaw)));
+    return reinterpret_cast<uint32_t *>(&self->m_attachNode);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_924140  (binary VA: 0x924140)
-// Original: sub_924140
-// ----------------------------------------------------------------------------
-uint32_t * sub_924140(int a1, uint32_t **a2, int a3)
+// Binary VA: 0x924140
+// Stage 1 temporary ABI bridge for legacy callers.
+uint32_t *sub_924140(int vehicleRaw, uint32_t **sceneNodeSlot, int templateIdRaw)
 {
-  int *v3;
-  uint32_t *v4;
-  uint32_t *result;
-  int *v6;
-  int v7;
-  int v8;
-  int v9;
-  uint32_t *v10;
-  uint32_t *v11;
-  uint32_t *v12;
-  uint32_t *v13;
-
-  if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
-  {
-    sub_5B3AF0(&dword_20D4A60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
-    __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
-  }
-  v3 = (int *)(&dword_20D4A60);
-  if ( byte_20D4A64 != 0 )
-    v3 = nullptr;
-  v4 = (uint32_t *)sub_5C89A0((int)(uintptr_t)(v3), a3);
-  result = nullptr;
-  if ( v4 != nullptr )
-  {
-    v6 = (int *)G4_VCALL<int>(v4, 16);
-    result = nullptr;
-    if ( v6 != nullptr )
-    {
-      if ( v6 == (int *)(uintptr_t)(&dword_20DE814) )
-      {
-LABEL_12:
-        v7 = 0;
-        if ( a1 != 0 )
-          v7 = a1 + 12;
-        v8 = v4[133];
-        if ( v8 != 0 )
-          sub_5459F0((int)(uintptr_t)(v4 + 133), v8 + 16);
-        if ( v7 != 0 )
-        {
-          v9 = 0;
-          v4[133] = v7 - 12;
-          if ( v7 != 12 )
-            v9 = v7;
-          sub_923700(v9, (int)(uintptr_t)(v4 + 133));
-        }
-        else
-        {
-          v4[133] = 0;
-        }
-        v10 = nullptr;
-        v11 = *a2;
-        v13 = *a2;
-        if ( v13 != nullptr )
-        {
-          __sync_add_and_fetch((uint32_t *)((char *)v11 + *(uint32_t *)(*v11 - 16) + 4), 1u);
-          v10 = v13;
-        }
-        v12 = (uint32_t *)v4[134];
-        v4[134] = (uint32_t)(uintptr_t)(v10);
-        v13 = v12;
-        sub_5EDFE0(&v13);
-        return v4;
-      }
-      else
-      {
-        while ( 1 )
-        {
-          v6 = (int *)v6[1];
-          if ( v6 == nullptr )
-            return nullptr;
-          if ( v6 == (int *)(uintptr_t)(&dword_20DE814) )
-            goto LABEL_12;
-        }
-      }
-    }
-  }
-  return result;
+    return reinterpret_cast<uint32_t *>(AttachCoverToVehicleById(
+        reinterpret_cast<Vehicle *>(static_cast<uintptr_t>(vehicleRaw)),
+        reinterpret_cast<void **>(sceneNodeSlot),
+        templateIdRaw));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_927CD0  (binary VA: 0x927cd0)
-// Original: sub_927CD0
-// ----------------------------------------------------------------------------
-int sub_927CD0(int a1)
+// Binary VA: 0x927cd0
+// Stage 1 temporary ABI bridge for legacy callers.
+int sub_927CD0(int handleableRaw)
 {
-  return ((sub_927CE0((void *)(a1 - 12))), (int)0);
+    sub_927CE0(reinterpret_cast<char *>(static_cast<uintptr_t>(handleableRaw - 12)));
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_927CE0  (binary VA: 0x927ce0)
-// Original: sub_927CE0
-// ----------------------------------------------------------------------------
-void sub_927CE0(char *a1)
+// Binary VA: 0x927ce0
+// Stage 1 temporary ABI bridge for legacy callers.
+void sub_927CE0(char *selfRaw)
 {
-  auto *self = reinterpret_cast<CoverObject *>(a1);
-  self->CoverObject::~CoverObject();
-  opDelete(self);
+    auto *self = reinterpret_cast<CoverObject *>(selfRaw);
+    self->CoverObject::~CoverObject();
+    opDelete(self);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_92D8C0  (binary VA: 0x92d8c0)
-// Original: sub_92D8C0
-// ----------------------------------------------------------------------------
-uint32_t * sub_92D8C0(uint32_t *a1, int a2)
+// Binary VA: 0x92d8c0
+// Stage 1 temporary ABI bridge for legacy callers.
+uint32_t *sub_92D8C0(uint32_t *characterRaw, int outCoversRaw)
 {
-  uint32_t *result;
-  uint32_t *i;
-  int v4;
-  int *v5;
-  int v6;
-  int v7[8];
-
-  result = *(uint32_t **)(a1[16] + 32);
-  for ( i = (uint32_t *)result[22]; i != nullptr; i = (uint32_t *)i[111] )
-  {
-    while ( 1 )
-    {
-      if ( i[42] == 32 )
-      {
-        result = (uint32_t *)i[129];
-        v7[0] = (int)(uintptr_t)(i);
-        if ( result == i + 129 )
-        {
-          result = (uint32_t *)i[131];
-          if ( i + 131 != result )
-          {
-            while ( a1 != (uint32_t *)result[2] )
-            {
-              result = (uint32_t *)*result;
-              if ( i + 131 == result )
-                goto LABEL_9;
-            }
-            goto LABEL_3;
-          }
-        }
-        else
-        {
-          while ( a1 != (uint32_t *)result[2] )
-          {
-            result = (uint32_t *)*result;
-            if ( i + 129 == result )
-              goto LABEL_3;
-          }
-        }
-LABEL_9:
-        result = (uint32_t *)i[123];
-        if ( result == nullptr || a1 == result )
-        {
-          v4 = i[133];
-          if ( v4 == 0 )
-            break;
-          result = (uint32_t *)(*(int (**)(uint32_t))(*(uint32_t *)v4 + 212))(i[133]);
-          if ( (uint8_t)(uintptr_t)(result) != 0 )
-          {
-            result = (uint32_t *)sub_86C0B0(*(uint32_t *)(v7[0] + 532));
-            if ( (uint8_t)(uintptr_t)(result) == 0 )
-              break;
-          }
-        }
-      }
-LABEL_3:
-      i = (uint32_t *)i[111];
-      if ( i == nullptr )
-        return result;
-    }
-    v5 = *(int **)(a2 + 4);
-    if ( v5 == *(int **)(a2 + 8) )
-    {
-      result = (g4_std::vector_CoverObject_0ba46b::M_insert_aux(a2, *(void **)(a2 + 4), (int)(uintptr_t)(v7)), (uint32_t *)0);
-      goto LABEL_3;
-    }
-    v6 = 0;
-    if ( v5 != nullptr )
-    {
-      *v5 = v7[0];
-      v6 = *(uint32_t *)(a2 + 4);
-    }
-    result = (uint32_t *)(v6 + 4);
-    *(uint32_t *)(a2 + 4) = (uint32_t)(uintptr_t)(result);
-  }
-  return result;
+    auto *outCovers = reinterpret_cast<G4VectorRaw *>(static_cast<uintptr_t>(outCoversRaw));
+    CoverQuery::FindEligibleCovers(reinterpret_cast<const Character *>(characterRaw), *outCovers);
+    return static_cast<uint32_t *>(outCovers->m_finish);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_92D9F0  (binary VA: 0x92d9f0)
-// Original: sub_92D9F0
-// ----------------------------------------------------------------------------
-void sub_92D9F0(int a1, int a2, int a3)
+// Binary VA: 0x92d9f0
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+void sub_92D9F0(int characterRaw, int threatRaw, int outCoversRaw)
 {
-  float *v3;
-  int v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  float *v7;
-  int v8;
-  char v9;
-  char v10;
-  char *v11;
-  uint32_t *v12;
-  unsigned int v13;
-  float v14; // xmm1_4
-  float v15; // xmm2_4
-  float v16; // xmm1_4
-  float v17; // xmm2_4
-  float v18; // xmm0_4
-  double v19; // xmm2_8
-  float v20; // xmm0_4
-  float v21; // xmm0_4
-  float v22; // xmm1_4
-  int *v23;
-  int v24;
-  uint32_t *v25;
-  float v26;
-  float v27;
-  float v28;
-  uint32_t *v29;
-  uint32_t *v30;
-  int v31;
-  unsigned int v32;
-  float v33;
-  int64_t v34;
-  int v35;
-  struct alignas(4) {
-    void *v36;
-    void *v37;
-    void *v38;
-  } s_v36;
-  struct alignas(8) {
-    int64_t v39;
-    float v40;
-  } s_v39;
-  struct alignas(4) {
-    float v41;
-    float v42;
-    float v43;
-  } s_v41;
-  struct alignas(4) {
-    float v44;
-    float v45;
-    float v46;
-  } s_v44;
-  float v47[3];
-  struct alignas(4) {
-    uint8_t v48[4];
-    float v49;
-    uint8_t _tail[4];
-  } s_v48;
-
-  v3 = (float *)a1;
-  v4 = a2;
-  v31 = a3;
-  s_v36.v36 = nullptr;
-  s_v36.v37 = nullptr;
-  s_v36.v38 = nullptr;
-  v5 = *(uint32_t **)(*(uint32_t *)(*(uint32_t *)(a1 + 64) + 32) + 88);
-  if ( v5 == nullptr )
-    return;
-  do
-  {
-    while ( 1 )
-    {
-      if ( v5[42] == 32 )
-      {
-        v35 = (int)(uintptr_t)(v5);
-        v6 = (uint32_t *)v5[129];
-        if ( v6 == v5 + 129 )
-        {
-          v25 = (uint32_t *)v5[131];
-          if ( v5 + 131 != v25 )
-          {
-            while ( v3 != (float *)v25[2] )
-            {
-              v25 = (uint32_t *)*v25;
-              if ( v5 + 131 == v25 )
-                goto LABEL_9;
-            }
-            goto LABEL_3;
-          }
-        }
-        else
-        {
-          while ( v3 != (float *)v6[2] )
-          {
-            v6 = (uint32_t *)*v6;
-            if ( v5 + 129 == v6 )
-              goto LABEL_3;
-          }
-        }
-LABEL_9:
-        v7 = (float *)v5[123];
-        if ( v7 == nullptr || v3 == v7 )
-        {
-          v8 = v5[133];
-          if ( v8 == 0 )
-            break;
-          v29 = v5;
-          v9 = G4_VCALL<int>(v8, 212);
-          v5 = v29;
-          if ( v9 != 0 )
-          {
-            v10 = sub_86C0B0(*(uint32_t *)(v35 + 532));
-            v5 = v29;
-            if ( v10 == 0 )
-              break;
-          }
-        }
-      }
-LABEL_3:
-      v5 = (uint32_t *)v5[111];
-      if ( v5 == nullptr )
-        goto LABEL_18;
-    }
-    if ( s_v36.v37 == s_v36.v38 )
-    {
-      v30 = v5;
-      g4_std::vector_CoverObject_0ba46b::M_insert_aux((int)(uintptr_t)(&s_v36.v36), s_v36.v37, (int)(uintptr_t)(&v35));
-      v5 = v30;
-      goto LABEL_3;
-    }
-    v11 = nullptr;
-    if ( s_v36.v37 != nullptr )
-    {
-      *(uint32_t *)s_v36.v37 = v35;
-      v11 = (char *)s_v36.v37;
-    }
-    v5 = (uint32_t *)v5[111];
-    s_v36.v37 = v11 + 4;
-  }
-  while ( v5 != nullptr );
-LABEL_18:
-  v12 = (uint32_t *)(s_v36.v36);
-  if ( s_v36.v36 != s_v36.v37 )
-  {
-    (*(void (**)(int64_t *, uint32_t))(*(uint32_t *)v4 + 52))(&s_v39.v39, (uint32_t)(uintptr_t)(v4));
-    v12 = (uint32_t *)(s_v36.v36);
-    v34 = s_v39.v39;
-    if ( (unsigned int)((uint8_t *)s_v36.v37 - (uint8_t *)s_v36.v36) >> 2 != 0 )
-    {
-      v13 = 0;
-      v32 = 0;
-      do
-      {
-        v35 = v12[v32];
-        (*(void (**)(float *, uint32_t))(*(uint32_t *)v35 + 52))(&s_v41.v41, (uint32_t)(uintptr_t)(v35));
-        v27 = (float)((float)((float)(s_v41.v42 - *((float *)&s_v39.v39 + 1)) * (float)(s_v41.v42 - *((float *)&s_v39.v39 + 1)))
-                    + (float)((float)(s_v41.v41 - *(float *)&s_v39.v39) * (float)(s_v41.v41 - *(float *)&s_v39.v39)))
-            + (float)((float)(s_v41.v43 - s_v39.v40) * (float)(s_v41.v43 - s_v39.v40));
-        (*(void (**)(float *, uint32_t))(*(uint32_t *)v3 + 52))(&s_v44.v44, (uint32_t)(uintptr_t)(v3));
-        v14 = v3[1211] * v3[1211];
-        v15 = s_v41.v42;
-        if ( v14 >= v27
-          && v14 >= (float)((float)((float)((float)(s_v41.v42 - s_v44.v45) * (float)(s_v41.v42 - s_v44.v45))
-                                  + (float)((float)(s_v41.v41 - s_v44.v44) * (float)(s_v41.v41 - s_v44.v44)))
-                          + (float)((float)(s_v41.v43 - s_v44.v46) * (float)(s_v41.v43 - s_v44.v46))) )
-        {
-          v28 = s_v41.v41;
-          (*(void (**)(uint8_t *, int))(*(uint32_t *)v35 + 296))(s_v48.v48, (int)(uintptr_t)((uint32_t *)v35));
-          v33 = s_v48.v49;
-          (*(void (**)(float *, int))(*(uint32_t *)v35 + 296))(v47, (int)(uintptr_t)((uint32_t *)v35));
-          v16 = *(float *)&v34 - v28;
-          v17 = *((float *)&v34 + 1) - v15;
-          v18 = (float)(v17 * v17) + (float)(v16 * v16);
-          if ( v18 >= 90000.0 && v18 < 100000000.0 )
-          {
-            v19 = (float)((float)(v17 * (float)-v33) + (float)(v16 * (float)-v47[0]));
-            if ( v19 != 0.0 )
-            {
-              v20 = acos(
-                      fmin(
-                        fmax(
-                          v19
-                        / ((double)fsqrt(v18)
-                         * fsqrt((float)((float)-v33 * (float)-v33) + (float)((float)-v47[0] * (float)-v47[0]))),
-                          -1.0),
-                        1.0))
-                  * 57.29577951308232;
-              if ( v20 < 60.0 )
-              {
-                v21 = (float)((float)((float)(*((float *)&s_v39.v39 + 1) - s_v41.v42) * (float)(*((float *)&s_v39.v39 + 1) - s_v41.v42))
-                            + (float)((float)(*(float *)&s_v39.v39 - s_v41.v41) * (float)(*(float *)&s_v39.v39 - s_v41.v41)))
-                    + (float)((float)(s_v39.v40 - s_v41.v43) * (float)(s_v39.v40 - s_v41.v43));
-                v22 = 1.0 / fsqrt(v21);
-                v26 = acosf(
-                        (float)((float)((float)((float)(v21 * v22) * v22) + -3.0) * (float)(v22 * -0.5))
-                      * fsqrt(
-                          (float)((float)(*((float *)&s_v39.v39 + 1) - s_v41.v42) * (float)(*((float *)&s_v39.v39 + 1) - s_v41.v42))
-                        + (float)((float)(*(float *)&s_v39.v39 - s_v41.v41) * (float)(*(float *)&s_v39.v39 - s_v41.v41))));
-                if ( (float)(v26 * 57.295776f) < 40.0 )
-                {
-                  v23 = *(int **)(v31 + 4);
-                  if ( v23 == *(int **)(v31 + 8) )
-                  {
-                    g4_std::vector_CoverObject_0ba46b::M_insert_aux(v31, v23, (int)(uintptr_t)(&v35));
-                  }
-                  else
-                  {
-                    v24 = 0;
-                    if ( v23 != nullptr )
-                    {
-                      *v23 = v35;
-                      v24 = *(uint32_t *)(v31 + 4);
-                    }
-                    *(uint32_t *)(v31 + 4) = v24 + 4;
-                  }
-                }
-              }
-            }
-          }
-        }
-        v32 = ++v13;
-        v12 = (uint32_t *)(s_v36.v36);
-      }
-      while ( v13 < ((uint8_t *)s_v36.v37 - (uint8_t *)s_v36.v36) >> 2 );
-    }
-  }
-  if ( v12 != nullptr )
-    opDelete(v12);
+    CoverQuery::FindBestCover(
+        reinterpret_cast<const Character *>(static_cast<uintptr_t>(characterRaw)),
+        reinterpret_cast<const LevelObject *>(static_cast<uintptr_t>(threatRaw)),
+        *reinterpret_cast<G4VectorRaw *>(static_cast<uintptr_t>(outCoversRaw)));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_95ECC0  (binary VA: 0x95ecc0)
-// Original: sub_95ECC0
-// ----------------------------------------------------------------------------
-int * sub_95ECC0()
+// Binary VA: 0x95ecc0
+// Stage 1 temporary ABI bridge for legacy callers.
+int *sub_95ECC0()
 {
-  return const_cast<int *>(static_cast<const int *>(CoverObject::GetRttiStatic()));
+    return const_cast<int *>(static_cast<const int *>(CoverObject::GetRttiStatic()));
 }
 
-// ----------------------------------------------------------------------------
-// Function: g4_std::vector_CoverObject_0ba46b::M_insert_aux  (binary VA: 0x961c90)
-// Original: std::vector<CoverObject *>::_M_insert_aux
-// ----------------------------------------------------------------------------
-void g4_std::vector_CoverObject_0ba46b::M_insert_aux(int a1, char *src, int *a3)
+// Binary VA: 0x961c90
+// Stage 1 temporary ABI bridge for legacy callers.
+void g4_std::vector_CoverObject_0ba46b::M_insert_aux(int vecRaw, char *posRaw, int *valuePtr)
 {
-  uint32_t *v3;
-  int v4;
-  int v5;
-  int v6;
-  uint8_t *v7;
-  unsigned int v8;
-  unsigned int v9;
-  int v10;
-  char *dest;
-  char *v12;
-  int v13;
-  int v14;
-  char *v15;
-  int v16;
-  int v17;
-  char *v18;
-  int v19;
-  char *v20;
-  char *v21;
-  char *v22;
-  int v23;
-  char *v24;
-  int v25;
-
-  v3 = *(uint32_t **)(a1 + 4);
-  if ( v3 != *(uint32_t **)(a1 + 8) )
-  {
-    v4 = 0;
-    if ( v3 != nullptr )
-    {
-      *v3 = *(v3 - 1);
-      v4 = *(uint32_t *)(a1 + 4);
-    }
-    *(uint32_t *)(a1 + 4) = v4 + 4;
-    v5 = (v4 - 4 - (int)(uintptr_t)(src)) >> 2;
-    v6 = *a3;
-    if ( v5 != 0 )
-      memmove((void *)(v4 - 4 * v5), src, 4 * v5);
-    *(uint32_t *)src = v6;
-    return;
-  }
-  v7 = *(uint8_t **)a1;
-  v8 = ((int32_t)((int)(uintptr_t)(v3) - *(uint32_t *)a1)) >> 2;
-  if ( v8 != 0 )
-  {
-    v9 = 2 * v8;
-    if ( v8 > 2 * v8 || v9 > 0x3FFFFFFF )
-    {
-      v25 = -4;
-      v10 = (src - (char *)(v7)) >> 2;
-    }
-    else
-    {
-      v25 = 8 * v8;
-      v19 = src - (char *)(v7);
-      dest = nullptr;
-      v10 = v19 >> 2;
-      if ( v9 == 0 )
-        goto LABEL_11;
-    }
-  }
-  else
-  {
-    v25 = 4;
-    v10 = (src - (char *)(v7)) >> 2;
-  }
-  v23 = v10;
-  dest = (char *)opNew(v25);
-  v10 = v23;
-LABEL_11:
-  v12 = &dest[4 * v10];
-  if ( v12 != nullptr )
-    *(uint32_t *)v12 = *a3;
-  v13 = 0;
-  v14 = (int)(uintptr_t)(&src[-*(uint32_t *)a1]) >> 2;
-  if ( v14 != 0 )
-  {
-    v13 = 4 * v14;
-    v21 = dest;
-    memmove(dest, *(const void **)a1, 4 * v14);
-    dest = v21;
-  }
-  v15 = &dest[v13 + 4];
-  v16 = 0;
-  v17 = ((int32_t)(*(uint32_t *)(a1 + 4) - (int)(uintptr_t)(src))) >> 2;
-  if ( v17 != 0 )
-  {
-    v16 = 4 * v17;
-    v22 = dest;
-    v24 = v15;
-    memmove(v15, src, 4 * v17);
-    v15 = v24;
-    dest = v22;
-  }
-  v18 = &v15[v16];
-  if ( *(uint32_t *)a1 != 0 )
-  {
-    v20 = dest;
-    opDelete(*(void **)a1);
-    dest = v20;
-  }
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(dest);
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(v18);
-  *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(&dest[v25]);
+    CoverQuery::InsertCoverObjectAux(
+        *reinterpret_cast<G4VectorRaw *>(static_cast<uintptr_t>(vecRaw)),
+        reinterpret_cast<CoverObject **>(posRaw),
+        reinterpret_cast<CoverObject *const *>(valuePtr));
 }
-

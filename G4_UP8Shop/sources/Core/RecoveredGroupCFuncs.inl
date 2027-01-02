@@ -742,10 +742,12 @@ const char * sub_18883F0(uint32_t *a1, uint32_t *a2, hkMemoryAllocator::Self *a3
   return (const char *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_18883f0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
 }
 
-// Group C [sub_940D80] (VA 0x940d80)
+// Group C [sub_940D80] (VA 0x940d80) — forwards to migrated table-driven SpawnGroupManager_LoadSpawnGroups
+extern "C" void g4w3c_940d80(void *self);
 int sub_940D80(int a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_940d80)((uint32_t)a1);
+  g4w3c_940d80(reinterpret_cast<void *>(static_cast<uintptr_t>(a1)));
+  return 0;
 }
 
 // Group C [sub_188B280] (VA 0x188b280) | bad sp value at call has been detected, the output may be wrong!

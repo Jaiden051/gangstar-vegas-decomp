@@ -1,1343 +1,893 @@
-#include "Core/Utils/G4VtableBind.h"
-#include "Game/CoreStates/PropertyAndPhysicsQuery.h"
-#include "Core/Utils/G4SecureInt32.h"
-#include "GrapherLegacyDecls.h"
-#include "Core/Utils/DecompTypes.h"
-#include "Game/Character/WantedLevelManager.h"
-#include "GlfLegacyDecls.h"
-#include "GlitchColladaLegacyDecls.h"
-#include "Game/Rendering/GameColladaFactories.h"
-#include "GlitchCoreLegacyDecls.h"
-#include "GlitchSceneLegacyDecls.h"
-#include "GlitchVideoLegacyDecls.h"
-#include "VoxLegacyDecls.h"
-#include "gameswf/GameSwfLegacyDecls.h"
-#include "havok/HavokPhysicsLegacyDecls.h"
-#include "Game/Combat/TU16_CollisionGrenadesAndSpawn.h"
-#include "Game/Combat/WorldCombatEntities.h"
-#include "Game/Character/Character.h"
-#include "Game/Character/NPC.h"
-#include "Game/Character/Player.h"
-#include "Game/CoreStates/CoreSubManagers.h"
-#include "Game/CoreStates/Wave30MiscAndFunctors.h"
-#include "Game/Entity/GameObject.h"
-#include "Game/Entity/LevelObject.h"
-#include "Game/Online/StockItem.h"
-#include "Game/Physics/PhysicsBodyCharacter.h"
-#include "Game/Spawn/SpawnManagers.h"
-#include "Game/Vehicle/AirVehicles.h"
-#include "Game/Vehicle/GroundAndWaterVehicles.h"
-#include "Game/Vehicle/Vehicle.h"
-#include "Game/Weapon/Inventory.h"
+// Weighted spawn group registry and XML table loader for NPC/vehicle spawning
+// (original TU16 SpawnGroupManager / SpawnGroup / SpawnGroupEntry slice).
 
-#include <cfloat>
-#include <cmath>
+#include "Core/Utils/DecompTypes.h"
+#include "Game/Spawn/SpawnManagers.h"
+
 #include <cstddef>
+#include <cstdint>
+#include <cstdlib>
 #include <cstring>
 #include <new>
 
-extern "C" {
-void g4r_8de270(void);
-void g4r_93a000(void);
-void g4r_961310(void);
-void g4r_9626e0(void);
+namespace {
+
+constexpr uint32_t kSpawnTagHashSeed       = 0x50F5740u;
+constexpr size_t   kMaxIntVectorElements   = 0x3FFFFFFFu; // UINT32_MAX / 4
+constexpr size_t   kMaxEntryVectorElements = 0x06666666u; // UINT32_MAX / 40
+constexpr size_t   kMaxGroupVectorElements = 0x0CCCCCCCu; // UINT32_MAX / 20
+
+// ----------------------------------------------------------------------------
+// Binary-layout structs (verified against v1.8.2f x86 libGangstar4.so)
+// ----------------------------------------------------------------------------
+
+// 12-byte resolved object template descriptor produced by sub_AB7AC0 (0xab7ac0)
+// and embedded at SpawnGroupEntry + 0x04 (matching &unk_20D6F9C fallback).
+struct SpawnObjectRef {
+    uint32_t        m_pad00;        // +0x00 (unwritten by sub_AB7AC0)
+    int32_t         m_objectId;     // +0x04 (resolved registry ID / handle)
+    G4CowStringSlot m_templateName; // +0x08 (4-byte GNU COW std::string)
+};
+
+static_assert(sizeof(SpawnObjectRef) == 0x0c, "SpawnObjectRef size mismatch");
+static_assert(alignof(SpawnObjectRef) == 4, "SpawnObjectRef align mismatch");
+static_assert(offsetof(SpawnObjectRef, m_pad00) == 0x00, "SpawnObjectRef::m_pad00");
+static_assert(offsetof(SpawnObjectRef, m_objectId) == 0x04, "SpawnObjectRef::m_objectId");
+static_assert(offsetof(SpawnObjectRef, m_templateName) == 0x08, "SpawnObjectRef::m_templateName");
+
+// Single weighted spawn entry inside a SpawnGroup (sizeof == 0x28 = 40 B).
+struct SpawnGroupEntry {
+    int32_t         m_weight;       // +0x00
+    uint32_t        m_pad04;        // +0x04 (SelectWeightedEntry returns &m_pad04)
+    int32_t         m_objectId;     // +0x08 (SpawnObjectRef::m_objectId)
+    G4CowStringSlot m_templateName; // +0x0c (SpawnObjectRef::m_templateName)
+    G4VectorRaw     m_tagHashes;    // +0x10..+0x1b (vector<int32_t>)
+    G4VectorRaw     m_tagWeights;   // +0x1c..+0x27 (vector<int32_t>)
+};
+
+static_assert(sizeof(SpawnGroupEntry) == 0x28, "SpawnGroupEntry size mismatch");
+static_assert(alignof(SpawnGroupEntry) == 4, "SpawnGroupEntry align mismatch");
+static_assert(offsetof(SpawnGroupEntry, m_weight) == 0x00, "SpawnGroupEntry::m_weight");
+static_assert(offsetof(SpawnGroupEntry, m_pad04) == 0x04, "SpawnGroupEntry::m_pad04");
+static_assert(offsetof(SpawnGroupEntry, m_objectId) == 0x08, "SpawnGroupEntry::m_objectId");
+static_assert(offsetof(SpawnGroupEntry, m_templateName) == 0x0c, "SpawnGroupEntry::m_templateName");
+static_assert(offsetof(SpawnGroupEntry, m_tagHashes) == 0x10, "SpawnGroupEntry::m_tagHashes");
+static_assert(offsetof(SpawnGroupEntry, m_tagWeights) == 0x1c, "SpawnGroupEntry::m_tagWeights");
+
+// Named spawn group containing weighted entries (sizeof == 0x14 = 20 B).
+struct SpawnGroup {
+    int32_t         m_totalWeight;  // +0x00 (sum of all m_entries[i].m_weight)
+    G4CowStringSlot m_name;         // +0x04 (e.g. "SpawnGroup_FPP")
+    G4VectorRaw     m_entries;      // +0x08..+0x13 (vector<SpawnGroupEntry>, stride 40 B)
+};
+
+static_assert(sizeof(SpawnGroup) == 0x14, "SpawnGroup size mismatch");
+static_assert(alignof(SpawnGroup) == 4, "SpawnGroup align mismatch");
+static_assert(offsetof(SpawnGroup, m_totalWeight) == 0x00, "SpawnGroup::m_totalWeight");
+static_assert(offsetof(SpawnGroup, m_name) == 0x04, "SpawnGroup::m_name");
+static_assert(offsetof(SpawnGroup, m_entries) == 0x08, "SpawnGroup::m_entries");
+
+// DataManager XML row layout for xmldata::SpawnEntry (sizeof == 0x20 = 32 B;
+// verified against SpawnEntry::Init 0xa22d00, Load 0xa27ea0, and x86 0x940d80).
+struct SpawnGroupXmlRow {
+    void              *m_vtable;         // +0x00 (xmldata::base_struct vptr)
+    uint8_t            m_isLoaded;       // +0x04 (xmldata::base_struct loaded flag)
+    uint8_t            m_pad05[3];       // +0x05..+0x07
+    int32_t            m_weight;         // +0x08 (default 20)
+    const char        *m_objectName;     // +0x0c (null-terminated template name)
+    const char *const *m_tags;           // +0x10 (array of tag C-strings)
+    int32_t            m_tagCount;       // +0x14 (number of tag strings)
+    const int32_t     *m_tagWeights;     // +0x18 (array of per-tag weights)
+    int32_t            m_tagWeightCount; // +0x1c (number of tag weights)
+};
+
+static_assert(sizeof(SpawnGroupXmlRow) == 0x20, "SpawnGroupXmlRow size mismatch");
+static_assert(alignof(SpawnGroupXmlRow) == 4, "SpawnGroupXmlRow align mismatch");
+static_assert(offsetof(SpawnGroupXmlRow, m_weight) == 0x08, "SpawnGroupXmlRow::m_weight");
+static_assert(offsetof(SpawnGroupXmlRow, m_objectName) == 0x0c, "SpawnGroupXmlRow::m_objectName");
+static_assert(offsetof(SpawnGroupXmlRow, m_tags) == 0x10, "SpawnGroupXmlRow::m_tags");
+static_assert(offsetof(SpawnGroupXmlRow, m_tagCount) == 0x14, "SpawnGroupXmlRow::m_tagCount");
+static_assert(offsetof(SpawnGroupXmlRow, m_tagWeights) == 0x18, "SpawnGroupXmlRow::m_tagWeights");
+static_assert(offsetof(SpawnGroupXmlRow, m_tagWeightCount) == 0x1c, "SpawnGroupXmlRow::m_tagWeightCount");
+
+// Descriptor pairing a spawn group name with its DataManager XML (tablePtr, count) globals.
+struct SpawnGroupTableDesc {
+    const char     *name;
+    const uint32_t *tablePtrGlobal;
+    const uint32_t *countGlobal;
+};
+
+// All 129 SpawnGroup_* tables loaded in exact v1.8.2f x86 0x940d80 order.
+const SpawnGroupTableDesc kSpawnGroupTables[] = {
+    { "SpawnGroup_FPP",                        &dword_20D8D30, &dword_20D8D40 }, // 1
+    { "SpawnGroup_Bank_Public",                &dword_20D8D10, &dword_20D8D20 }, // 2
+    { "SpawnGroup_Bank_Office",                &dword_20D8CF0, &dword_20D8D00 }, // 3
+    { "SpawnGroup_Cop_Drivers_Beige",          &dword_20D8F50, &dword_20D8F60 }, // 4
+    { "SpawnGroup_Cop_Drivers",                &dword_20D8F30, &dword_20D8F40 }, // 5
+    { "SpawnGroup_Military_Drivers",           &dword_20D8F10, &dword_20D8F20 }, // 6
+    { "SpawnGroup_CopPilot",                   &dword_20D8EF0, &dword_20D8F00 }, // 7
+    { "SpawnGroup_MilitaryPilots",             &dword_20D8ED0, &dword_20D8EE0 }, // 8
+    { "SpawnGroup_Bike_NPC_Drivers",           &dword_20D8EB0, &dword_20D8EC0 }, // 9
+    { "SpawnGroup_Bike_Drivers",               &dword_20D8E90, &dword_20D8EA0 }, // 10
+    { "SpawnGroup_Goon_Drivers",               &dword_20D8E30, &dword_20D8E40 }, // 11
+    { "SpawnGroup_Thugs_Drivers",              &dword_20D8E70, &dword_20D8E80 }, // 12
+    { "SpawnGroup_Latino_Drivers",             &dword_20D8E10, &dword_20D8E20 }, // 13
+    { "SpawnGroup_Generic_Drivers",            &dword_20D8DF0, &dword_20D8E00 }, // 14
+    { "SpawnGroup_HighValue_Drivers",          &dword_20D8DD0, &dword_20D8DE0 }, // 15
+    { "SpawnGroup_HighValue_Drivers_Suitcase", &dword_20D8DB0, &dword_20D8DC0 }, // 16
+    { "SpawnGroup_HighValue_Drivers_Clothing", &dword_20D8D90, &dword_20D8DA0 }, // 17
+    { "SpawnGroup_HighValue_Drivers_Weapon",   &dword_20D8D70, &dword_20D8D80 }, // 18
+    { "SpawnGroup_HighValue_Drivers_Vehicle",  &dword_20D8D50, &dword_20D8D60 }, // 19
+    { "SpawnGroup_Casino",                     &dword_20D8CD0, &dword_20D8CE0 }, // 20
+    { "SpawnGroup_NightClub",                  &dword_20D8C70, &dword_20D8C80 }, // 21
+    { "SpawnGroup_NightClubDancer",            &dword_20D8C50, &dword_20D8C60 }, // 22
+    { "SpawnGroup_StripClub",                  &dword_20D8C30, &dword_20D8C40 }, // 23
+    { "SpawnGroup_StripClubBar",               &dword_20D8C10, &dword_20D8C20 }, // 24
+    { "SpawnGroup_StripClub_VIP",              &dword_20D8BF0, &dword_20D8C00 }, // 25
+    { "SpawnGroup_Diner",                      &dword_20D8C90, &dword_20D8CA0 }, // 26
+    { "SpawnGroup_Swimmers",                   &dword_20D8A10, &dword_20D8A20 }, // 27
+    { "SpawnGroup_Airport",                    &dword_20D8B50, &dword_20D8B60 }, // 28
+    { "SpawnGroup_ArmyBase",                   &dword_20D8A90, &dword_20D8AA0 }, // 29
+    { "SpawnGroup_Downtown",                   &dword_20D8B30, &dword_20D8B40 }, // 30
+    { "SpawnGroup_Downtown_Fremont",           &dword_20D8B10, &dword_20D8B20 }, // 31
+    { "SpawnGroup_Construction",               &dword_20D8AF0, &dword_20D8B00 }, // 32
+    { "SpawnGroup_Government",                 &dword_20D8B90, &dword_20D8BA0 }, // 33
+    { "SpawnGroup_Industrial",                 &dword_20D8AB0, &dword_20D8AC0 }, // 34
+    { "SpawnGroup_Mine",                       &dword_20D8A30, &dword_20D8A40 }, // 35
+    { "SpawnGroup_PoorResidential",            &dword_20D8AD0, &dword_20D8AE0 }, // 36
+    { "SpawnGroup_RichResidential",            &dword_20D8B70, &dword_20D8B80 }, // 37
+    { "SpawnGroup_Strip",                      &dword_20D8BD0, &dword_20D8BE0 }, // 38
+    { "SpawnGroup_Trailer",                    &dword_20D8A70, &dword_20D8A80 }, // 39
+    { "SpawnGroup_UberDam",                    &dword_20D8A50, &dword_20D8A60 }, // 40
+    { "SpawnGroup_VehicleFPP",                 &dword_20D86D0, &dword_20D86E0 }, // 41
+    { "SpawnGroup_VehicleAirport",             &dword_20D86B0, &dword_20D86C0 }, // 42
+    { "SpawnGroup_VehicleArmybase",            &dword_20D8690, &dword_20D86A0 }, // 43
+    { "SpawnGroup_VehicleConstruction",        &dword_20D8670, &dword_20D8680 }, // 44
+    { "SpawnGroup_VehicleDesert",              &dword_20D8650, &dword_20D8660 }, // 45
+    { "SpawnGroup_VehicleDowntown",            &dword_20D8630, &dword_20D8640 }, // 46
+    { "SpawnGroup_VehicleGovernment",          &dword_20D8610, &dword_20D8620 }, // 47
+    { "SpawnGroup_VehicleIndustrial",          &dword_20D85F0, &dword_20D8600 }, // 48
+    { "SpawnGroup_VehicleMine",                &dword_20D85D0, &dword_20D85E0 }, // 49
+    { "SpawnGroup_VehiclePoorResidential",     &dword_20D85B0, &dword_20D85C0 }, // 50
+    { "SpawnGroup_VehicleTrailer",             &dword_20D8530, &dword_20D8540 }, // 51
+    { "SpawnGroup_VehicleRichResidential",     &dword_20D8590, &dword_20D85A0 }, // 52
+    { "SpawnGroup_VehicleStrip",               &dword_20D8570, &dword_20D8580 }, // 53
+    { "SpawnGroup_VehicleBacklot",             &dword_20D8550, &dword_20D8560 }, // 54
+    { "SpawnGroup_VehicleUberDam",             &dword_20D8510, &dword_20D8520 }, // 55
+    { "SpawnGroup_VehicleWater",               &dword_20D84F0, &dword_20D8500 }, // 56
+    { "SpawnGroup_VehicleWaterPolice",         &dword_20D84D0, &dword_20D84E0 }, // 57
+    { "SpawnGroup_ParkedPlanesAirport",        &dword_20D82F0, &dword_20D8300 }, // 58
+    { "SpawnGroup_ParkedPlanesMilitary",       &dword_20D82D0, &dword_20D82E0 }, // 59
+    { "SpawnGroup_ParkedVehicleAirport",       &dword_20D84B0, &dword_20D84C0 }, // 60
+    { "SpawnGroup_ParkedVehicleArmybase",      &dword_20D8490, &dword_20D84A0 }, // 61
+    { "SpawnGroup_ParkedVehicleConstruction",  &dword_20D8470, &dword_20D8480 }, // 62
+    { "SpawnGroup_ParkedVehicleDesert",        &dword_20D8450, &dword_20D8460 }, // 63
+    { "SpawnGroup_ParkedVehicleDowntown",      &dword_20D8430, &dword_20D8440 }, // 64
+    { "SpawnGroup_ParkedVehicleGovernment",    &dword_20D8410, &dword_20D8420 }, // 65
+    { "SpawnGroup_ParkedVehicleIndustrial",    &dword_20D83F0, &dword_20D8400 }, // 66
+    { "SpawnGroup_ParkedVehicleMine",          &dword_20D83D0, &dword_20D83E0 }, // 67
+    { "SpawnGroup_ParkedVehiclePoorResidential", &dword_20D83B0, &dword_20D83C0 }, // 68
+    { "SpawnGroup_ParkedVehicleTrailer",       &dword_20D8350, &dword_20D8360 }, // 69
+    { "SpawnGroup_ParkedVehicleRichResidential", &dword_20D8390, &dword_20D83A0 }, // 70
+    { "SpawnGroup_ParkedVehicleStrip",         &dword_20D8370, &dword_20D8380 }, // 71
+    { "SpawnGroup_ParkedVehicleUberDam",       &dword_20D8330, &dword_20D8340 }, // 72
+    { "SpawnGroup_ParkedVehicleWater",         &dword_20D8310, &dword_20D8320 }, // 73
+    { "SpawnGroup_ParkedVehicleParis1",        &dword_20D82B0, &dword_20D82C0 }, // 74
+    { "SpawnGroup_ParkedVehicleParis2",        &dword_20D8290, &dword_20D82A0 }, // 75
+    { "SpawnGroup_ParkedVehicleParis3",        &dword_20D8270, &dword_20D8280 }, // 76
+    { "SpawnGroup_carng",                      &dword_20D87F0, &dword_20D8800 }, // 77
+    { "SpawnGroup_Wanted_1",                   &dword_20D8250, &dword_20D8260 }, // 78
+    { "SpawnGroup_Wanted_2",                   &dword_20D8230, &dword_20D8240 }, // 79
+    { "SpawnGroup_Wanted_3",                   &dword_20D8210, &dword_20D8220 }, // 80
+    { "SpawnGroup_Wanted_4",                   &dword_20D81F0, &dword_20D8200 }, // 81
+    { "SpawnGroup_Wanted_5",                   &dword_20D81D0, &dword_20D81E0 }, // 82
+    { "SpawnGroup_Vehicle_Wanted_1",           &dword_20D81B0, &dword_20D81C0 }, // 83
+    { "SpawnGroup_Vehicle_Wanted_2",           &dword_20D8190, &dword_20D81A0 }, // 84
+    { "SpawnGroup_Vehicle_Wanted_3",           &dword_20D8170, &dword_20D8180 }, // 85
+    { "SpawnGroup_Vehicle_Wanted_4",           &dword_20D8150, &dword_20D8160 }, // 86
+    { "SpawnGroup_Vehicle_Wanted_5",           &dword_20D8130, &dword_20D8140 }, // 87
+    { "SpawnGroup_Survi_Vehicle",              &dword_20D88B0, &dword_20D88C0 }, // 88
+    { "SpawnGroup_MafiaChapter1",              &dword_20D89F0, &dword_20D8A00 }, // 89
+    { "SpawnGroup_MafiaChapter1_NoLoot",       &dword_20D89D0, &dword_20D89E0 }, // 90
+    { "SpawnGroup_WorkerChapter1",             &dword_20D89B0, &dword_20D89C0 }, // 91
+    { "SpawnGroup_GenericBadGuys",             &dword_20D8990, &dword_20D89A0 }, // 92
+    { "SpawnGroup_ThugsWithGuns",              &dword_20D8970, &dword_20D8980 }, // 93
+    { "SpawnGroup_Latinos",                    &dword_20D8950, &dword_20D8960 }, // 94
+    { "SpawnGroup_SecurityGuards",             &dword_20D8E50, &dword_20D8E60 }, // 95
+    { "SpawnGroup_Cop",                        &dword_20D8910, &dword_20D8920 }, // 96
+    { "SpawnGroup_Military",                   &dword_20D88F0, &dword_20D8900 }, // 97
+    { "SpawnGroup_Carnage01",                  &dword_20D87D0, &dword_20D87E0 }, // 98
+    { "SpawnGroup_CarnageVehicles01",          &dword_20D87B0, &dword_20D87C0 }, // 99
+    { "SpawnGroup_Carnage02",                  &dword_20D8790, &dword_20D87A0 }, // 100
+    { "SpawnGroup_CarnageVehicles02",          &dword_20D8770, &dword_20D8780 }, // 101
+    { "SpawnGroup_Carnage03",                  &dword_20D8750, &dword_20D8760 }, // 102
+    { "SpawnGroup_CarnageVehicles03",          &dword_20D8730, &dword_20D8740 }, // 103
+    { "SpawnGroup_Carnage04",                  &dword_20D8710, &dword_20D8720 }, // 104
+    { "SpawnGroup_CarnageVehicles04",          &dword_20D86F0, &dword_20D8700 }, // 105
+    { "SpawnGroup_Biker_mission",              &dword_20D8110, &dword_20D8120 }, // 106
+    { "SpawnGroup_Goon_mission",               &dword_20D80F0, &dword_20D8100 }, // 107
+    { "SpawnGroup_Survi_Mafia_WaveOne",        &dword_20D8890, &dword_20D88A0 }, // 108
+    { "SpawnGroup_Survi_Mafia_WaveTwo",        &dword_20D8870, &dword_20D8880 }, // 109
+    { "SpawnGroup_Survi_Mafia_WaveThree",      &dword_20D8850, &dword_20D8860 }, // 110
+    { "SpawnGroup_Survi_Mafia_WaveFour",       &dword_20D8830, &dword_20D8840 }, // 111
+    { "SpawnGroup_Survi_Mafia_WaveFive",       &dword_20D8810, &dword_20D8820 }, // 112
+    { "SpawnGroup_C3M05_Goon",                 &dword_20D80D0, &dword_20D80E0 }, // 113
+    { "SpawnGroup_C3M05_Cop",                  &dword_20D8090, &dword_20D80A0 }, // 114
+    { "SpawnGroup_C4M03_Goon",                 &dword_20D80B0, &dword_20D80C0 }, // 115
+    { "SpawnGroup_U3M07_Alien",                &dword_20D8070, &dword_20D8080 }, // 116
+    { "SpawnGroup_Strip_Alien",                &dword_20D8050, &dword_20D8060 }, // 117
+    { "SpawnGroup_PoorResidential_Alien",      &dword_20D8030, &dword_20D8040 }, // 118
+    { "SpawnGroup_Airport_Alien",              &dword_20D8010, &dword_20D8020 }, // 119
+    { "SpawnGroup_Government_Alien",           &dword_20D7FF0, &dword_20D8000 }, // 120
+    { "SpawnGroup_Industrial_Alien",           &dword_20D7FD0, &dword_20D7FE0 }, // 121
+    { "SpawnGroup_RichResidential_Alien",      &dword_20D7FB0, &dword_20D7FC0 }, // 122
+    { "SpawnGroup_Construction_Alien",         &dword_20D7F90, &dword_20D7FA0 }, // 123
+    { "SpawnGroup_Downtown_Alien",             &dword_20D7F70, &dword_20D7F80 }, // 124
+    { "SpawnGroup_Trailer_Alien",              &dword_20D7F50, &dword_20D7F60 }, // 125
+    { "SpawnGroup_Downtown_Fremont_Alien",     &dword_20D7F30, &dword_20D7F40 }, // 126
+    { "SpawnGroup_Devil_Turret",               &dword_20D7F10, &dword_20D7F20 }, // 127
+    { "SpawnGroup_Devil_Heap",                 &dword_20D7EF0, &dword_20D7F00 }, // 128
+    { "SpawnGroup_GangWar",                    &dword_20D7ED0, &dword_20D7EE0 }, // 129
+};
+
+static_assert(sizeof(kSpawnGroupTables) / sizeof(kSpawnGroupTables[0]) == 129,
+              "kSpawnGroupTables must contain all 129 v1.8.2f spawn groups");
+
+// ----------------------------------------------------------------------------
+// Boundary helpers isolating external subsystems not yet cleaned in Stage 1
+// ----------------------------------------------------------------------------
+
+int CompareIgnoreCase(const char *lhs, const char *rhs)
+{
+    return glf::Stricmp(reinterpret_cast<glf::Self *>(const_cast<char *>(lhs)), rhs);
+}
+
+void ResolveObjectTemplate(SpawnObjectRef *outRef, const char *objectName)
+{
+    sub_AB7AC0(outRef, reinterpret_cast<glf::Self *>(const_cast<char *>(objectName)));
+}
+
+int32_t HashSpawnTag(const char *tagName)
+{
+    return sub_5A5890(tagName, kSpawnTagHashSeed);
+}
+
+void ThrowBadAlloc()
+{
+    sub_18FFEE0();
+}
+
+void *AllocBytes(size_t bytes)
+{
+    return reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(bytes)));
+}
+
+void InitEmptyString(G4CowStringSlot *slot)
+{
+    slot->data = reinterpret_cast<char *>(&dword_213B814);
+}
+
+void InitEmptyVector(G4VectorRaw *vec)
+{
+    vec->m_start = nullptr;
+    vec->m_finish = nullptr;
+    vec->m_endOfStorage = nullptr;
+}
+
+template <typename T>
+size_t RawVectorSize(const G4VectorRaw *vec)
+{
+    const auto *begin = static_cast<const T *>(vec->m_start);
+    const auto *end = static_cast<const T *>(vec->m_finish);
+    return static_cast<size_t>(end - begin);
+}
+
+template <typename T>
+size_t RawVectorCapacity(const G4VectorRaw *vec)
+{
+    const auto *begin = static_cast<const T *>(vec->m_start);
+    const auto *storageEnd = static_cast<const T *>(vec->m_endOfStorage);
+    return static_cast<size_t>(storageEnd - begin);
+}
+
+size_t GrowVectorCapacity(size_t currentCount, size_t maxElements)
+{
+    if (currentCount == 0)
+        return 1;
+    const size_t doubled = currentCount * 2;
+    if (doubled < currentCount || doubled > maxElements)
+        return maxElements;
+    return doubled;
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_8DE270  (binary VA: 0x8de270)
-// Original: sub_8DE270
+// ABI-exact GNU libstdc++ vector<int32_t> & vector<G4CowStringSlot> helpers
 // ----------------------------------------------------------------------------
-int sub_8DE270(int *a1, int *a2, int a3)
-{
-  int v3;
-  int v6;
-  int result;
-  unsigned int v8;
-  int v9;
-  int i;
-  int v11;
 
-  v3 = 0;
-  v6 = a2[1] - *a2;
-  *a1 = 0;
-  a1[1] = 0;
-  a1[2] = 0;
-  result = 0;
-  v8 = v6 >> 2;
-  if ( v8 != 0 )
-  {
-    if ( v8 > 0x3FFFFFFF )
-      sub_18FFEE0(a3, v8);
-    v3 = 4 * v8;
-    result = opNew(4 * v8);
-  }
-  *a1 = result;
-  a1[1] = result;
-  a1[2] = result + v3;
-  v9 = a2[1];
-  for ( i = *a2; v9 != i; result += 4 )
-  {
-    if ( result != 0 )
+char *IntVectorPushBack(G4VectorRaw *vec, int32_t value)
+{
+    auto *begin = static_cast<int32_t *>(vec->m_start);
+    auto *finish = static_cast<int32_t *>(vec->m_finish);
+    auto *storageEnd = static_cast<int32_t *>(vec->m_endOfStorage);
+
+    if (finish != storageEnd)
     {
-      v11 = result;
-      g4_std::string::construct_copy(result, i);
-      result = v11;
+        *finish = value;
+        ++finish;
+        vec->m_finish = finish;
+        return reinterpret_cast<char *>(finish);
     }
-    i += 4;
-  }
-  a1[1] = result;
-  return result;
+
+    const size_t oldCount = static_cast<size_t>(finish - begin);
+    const size_t newCap = GrowVectorCapacity(oldCount, kMaxIntVectorElements);
+    auto *newBuf = static_cast<int32_t *>(AllocBytes(newCap * sizeof(int32_t)));
+
+    newBuf[oldCount] = value;
+    if (oldCount != 0)
+        std::memmove(newBuf, begin, oldCount * sizeof(int32_t));
+    if (begin != nullptr)
+        opDelete(begin);
+
+    vec->m_start = newBuf;
+    vec->m_finish = newBuf + oldCount + 1;
+    vec->m_endOfStorage = newBuf + newCap;
+    return reinterpret_cast<char *>(newBuf);
 }
 
-// ============================================================================
-// Address:   0x8e88b0 (size: 100 bytes)
-// Symbol:    sub_8E88B0
-// Demangled: sub_8E88B0
-// ============================================================================
-int (**sub_8E88B0(int a1))(int)
+void *IntVectorCopyConstruct(G4VectorRaw *dst, const G4VectorRaw *src)
 {
-  reinterpret_cast<SpawnGroupManager *>(static_cast<uintptr_t>(a1))->SpawnGroupManager::~SpawnGroupManager();
-  return reinterpret_cast<int (**)(int)>(&off_2048CA0);
-}
-// ----------------------------------------------------------------------------
-// Function: sub_8E8920  (binary VA: 0x8e8920)
-// Original: sub_8E8920
-// ----------------------------------------------------------------------------
-void sub_8E8920(uint32_t *a1)
-{
-  auto *self = reinterpret_cast<SpawnGroupManager *>(a1);
-  self->SpawnGroupManager::~SpawnGroupManager();
-  opDelete(self);
-}
+    InitEmptyVector(dst);
+    const size_t count = RawVectorSize<int32_t>(src);
+    if (count == 0)
+        return nullptr;
 
-// ----------------------------------------------------------------------------
-// Function: sub_8EFC10  (binary VA: 0x8efc10)
-// Original: sub_8EFC10
-// ----------------------------------------------------------------------------
-int sub_8EFC10(int a1, int a2)
-{
-  dword_20D70C0 = a1;
-  dword_20D70B0 = a2;
-  return a2;
+    if (count > kMaxIntVectorElements)
+        ThrowBadAlloc();
+
+    const size_t byteCount = count * sizeof(int32_t);
+    auto *buf = static_cast<int32_t *>(AllocBytes(byteCount));
+    std::memmove(buf, src->m_start, byteCount);
+
+    dst->m_start = buf;
+    dst->m_finish = buf + count;
+    dst->m_endOfStorage = buf + count;
+    return buf;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_8F71A0  (binary VA: 0x8f71a0)
-// Original: sub_8F71A0
-// ----------------------------------------------------------------------------
-int sub_8F71A0(int a1)
+void IntVectorAssign(G4VectorRaw *dst, const G4VectorRaw *src)
 {
-  new (reinterpret_cast<SpawnGroupManager *>(static_cast<uintptr_t>(a1))) SpawnGroupManager();
-  return a1;
-}
+    if (dst == src)
+        return;
 
-// ----------------------------------------------------------------------------
-// Function: sub_8F71E0  (binary VA: 0x8f71e0)
-// Original: sub_8F71E0
-// ----------------------------------------------------------------------------
-int sub_8F71E0(int a1, const char **a2)
-{
-  int result;
-  unsigned int v4;
-  unsigned int v5;
-  int v6;
-  int v7;
-  const char *v8;
-  const char **v9;
+    const size_t srcCount = RawVectorSize<int32_t>(src);
+    const size_t dstCap = RawVectorCapacity<int32_t>(dst);
 
-  result = *(uint32_t *)(a1 + 8);
-  if ( -858993459 * (((int32_t)(*(uint32_t *)(a1 + 12) - result)) >> 2) != 0 )
-  {
-    v4 = 0;
-    v5 = 0;
-    while ( 1 )
+    if (srcCount > dstCap)
     {
-      v6 = 20 * v4;
-      v9 = a2;
-      v7 = glf::Stricmp(*(glf::Self **)(result + v6 + 4), *a2);
-      a2 = v9;
-      if ( v7 == 0 )
-        break;
-      result = *(uint32_t *)(a1 + 8);
-      v4 = ++v5;
-      if ( v5 >= -858993459 * (((int32_t)(*(uint32_t *)(a1 + 12) - result)) >> 2) )
-        return result;
-    }
-    return v6 + *(uint32_t *)(a1 + 8);
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_8F7270  (binary VA: 0x8f7270)
-// Original: sub_8F7270
-// ----------------------------------------------------------------------------
-void * sub_8F7270(int a1, const char **a2)
-{
-  uint32_t *v3;
-  unsigned int v4;
-  unsigned int v5;
-  int v6;
-  int v7;
-  int v8;
-  void *result;
-  int v10;
-  int v11;
-  int v12;
-  int i;
-  int v14;
-  int v15;
-  const char *v16;
-  const char **v17;
-  int v18;
-  uint32_t *v19;
-  int v20;
-
-  v3 = *(uint32_t **)(a1 + 8);
-  if ( -858993459 * (((int32_t)(*(uint32_t *)(a1 + 12) - (int)(uintptr_t)(v3))) >> 2) != 0 )
-  {
-    v4 = 0;
-    v5 = 0;
-    v6 = *(uint32_t *)(a1 + 8);
-    do
-    {
-      v7 = 20 * v5;
-      v17 = a2;
-      v8 = glf::Stricmp(*(glf::Self **)(v6 + v7 + 4), *a2);
-      a2 = v17;
-      if ( v8 == 0 )
-      {
-        v3 = (uint32_t *)(*(uint32_t *)(a1 + 8) + v7);
-        goto LABEL_6;
-      }
-      v6 = *(uint32_t *)(a1 + 8);
-      v5 = ++v4;
-    }
-    while ( v4 < -858993459 * (((int32_t)(*(uint32_t *)(a1 + 12) - v6)) >> 2) );
-    v3 = *(uint32_t **)(a1 + 8);
-  }
-LABEL_6:
-  v18 = -858993459 * (((int32_t)(v3[3] - v3[2])) >> 3);
-  result = &unk_20D6F9C;
-  if ( v18 > 0 )
-  {
-    v20 = 0;
-    v19 = v3;
-    while ( 2 )
-    {
-      v10 = 0;
-      v11 = lrand48() % (int32_t)(*v19);
-      v12 = v19[2];
-      for ( i = 0; i != v18; ++i )
-      {
-        v14 = v12 + v10;
-        v15 = *(uint32_t *)(v12 + v10);
-        if ( v15 > v11 )
+        int32_t *newBuf = nullptr;
+        if (srcCount != 0)
         {
-          if ( (unsigned int)(*(uint32_t *)(v14 + 20) - *(uint32_t *)(v14 + 16)) >> 2 != 0 )
-          {
-            dword_20D70C0 = v14 + 16;
-            dword_20D70B0 = v14 + 28;
-          }
-          return (void *)(v14 + 4);
+            if (srcCount > kMaxIntVectorElements)
+                ThrowBadAlloc();
+            const size_t byteCount = srcCount * sizeof(int32_t);
+            newBuf = static_cast<int32_t *>(AllocBytes(byteCount));
+            std::memmove(newBuf, src->m_start, byteCount);
         }
-        v11 -= v15;
-        v10 += 40;
-      }
-      if ( ++v20 != i )
-        continue;
-      break;
+        if (dst->m_start != nullptr)
+            opDelete(dst->m_start);
+        dst->m_start = newBuf;
+        dst->m_finish = newBuf + srcCount;
+        dst->m_endOfStorage = newBuf + srcCount;
+        return;
     }
-    return &unk_20D6F9C;
-  }
-  return result;
+
+    auto *dstBegin = static_cast<int32_t *>(dst->m_start);
+    if (srcCount != 0)
+        std::memmove(dstBegin, src->m_start, srcCount * sizeof(int32_t));
+    dst->m_finish = dstBegin + srcCount;
+}
+
+G4CowStringSlot *StringVectorCopyConstruct(G4VectorRaw *dst, const G4VectorRaw *src)
+{
+    InitEmptyVector(dst);
+    const size_t count = RawVectorSize<G4CowStringSlot>(src);
+    if (count == 0)
+        return nullptr;
+
+    if (count > kMaxIntVectorElements)
+        ThrowBadAlloc();
+
+    auto *buf = static_cast<G4CowStringSlot *>(AllocBytes(count * sizeof(G4CowStringSlot)));
+    dst->m_start = buf;
+    dst->m_finish = buf;
+    dst->m_endOfStorage = buf + count;
+
+    const auto *srcBegin = static_cast<const G4CowStringSlot *>(src->m_start);
+    for (size_t i = 0; i < count; ++i)
+        g4_std::string::construct_copy(&buf[i], &srcBegin[i]);
+
+    dst->m_finish = buf + count;
+    return buf + count;
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_91CE80  (binary VA: 0x91ce80)
-// Original: sub_91CE80
+// SpawnGroupEntry & SpawnGroup lifecycle helpers
 // ----------------------------------------------------------------------------
-int sub_91CE80(uint32_t *a1, uint32_t *a2)
-{
-  char *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  int v5;
-  int result;
-  unsigned int v7;
-  uint32_t *v8;
-  char *v9;
-  uint32_t *v10;
-  uint32_t *v11;
-  char *v12;
-  char *v13;
-  char *v14;
-  char *v15;
-  char *v16;
-  char *v17;
-  int v18;
-  size_t v19;
-  unsigned int v20;
-  int v21;
-  uint32_t *v22;
-  char *v23;
-  uint32_t *v24;
-  uint32_t *v25;
-  size_t v26;
-  int v27;
-  char *v28;
-  uint32_t *v29;
-  uint32_t *v30;
 
-  v2 = (char *)a1[3];
-  v3 = a1;
-  v4 = a2;
-  if ( v2 == (char *)a1[4] )
-  {
-    v26 = 40;
-    v7 = -858993459 * ((int)(uintptr_t)(&v2[-a1[2]]) >> 3);
-    if ( v7 != 0 )
+void SpawnGroupEntryDestroy(SpawnGroupEntry *entry)
+{
+    if (entry->m_tagWeights.m_start != nullptr)
+        opDelete(entry->m_tagWeights.m_start);
+    if (entry->m_tagHashes.m_start != nullptr)
+        opDelete(entry->m_tagHashes.m_start);
+    g4_std::string::Destroy(&entry->m_templateName);
+}
+
+void SpawnGroupEntryCopyConstruct(SpawnGroupEntry *dst, const SpawnGroupEntry *src)
+{
+    dst->m_weight = src->m_weight;
+    dst->m_pad04 = src->m_pad04;
+    dst->m_objectId = src->m_objectId;
+    g4_std::string::construct_copy(&dst->m_templateName, &src->m_templateName);
+    IntVectorCopyConstruct(&dst->m_tagHashes, &src->m_tagHashes);
+    IntVectorCopyConstruct(&dst->m_tagWeights, &src->m_tagWeights);
+}
+
+void SpawnGroupEntryAssign(SpawnGroupEntry *dst, const SpawnGroupEntry *src)
+{
+    dst->m_weight = src->m_weight;
+    dst->m_objectId = src->m_objectId;
+    g4_std::string::assign_str(&dst->m_templateName, &src->m_templateName);
+    if (dst != src)
     {
-      v26 = 0xFFFFFFF0;
-      if ( v7 <= 2 * v7 )
-      {
-        v18 = 16 * ((int)(uintptr_t)(&v2[-a1[2]]) >> 3);
-        if ( 2 * v7 > 0x6666666 )
-          v18 = -16;
-        v26 = v18;
-      }
+        IntVectorAssign(&dst->m_tagHashes, &src->m_tagHashes);
+        IntVectorAssign(&dst->m_tagWeights, &src->m_tagWeights);
     }
-    v20 = v7;
-    v27 = opNew(v26);
-    v8 = (uint32_t *)(v27 + 40 * v20);
-    if ( v8 != nullptr )
+}
+
+void SpawnGroupEntryInitHeader(SpawnGroupEntry *entry, const char *objectName, int32_t weight)
+{
+    entry->m_weight = 0;
+    entry->m_pad04 = 0;
+    entry->m_objectId = 0;
+    InitEmptyString(&entry->m_templateName);
+    InitEmptyVector(&entry->m_tagHashes);
+    InitEmptyVector(&entry->m_tagWeights);
+
+    SpawnObjectRef resolved{};
+    ResolveObjectTemplate(&resolved, objectName);
+    entry->m_objectId = resolved.m_objectId;
+    g4_std::string::assign_str(&entry->m_templateName, &resolved.m_templateName);
+    g4_std::string::Destroy(&resolved.m_templateName);
+
+    entry->m_weight = weight;
+}
+
+void SpawnGroupEntryConstructFromVectors(
+    SpawnGroupEntry *entry,
+    const char *objectName,
+    int32_t weight,
+    const G4VectorRaw *tagStrings,
+    const G4VectorRaw *tagWeights)
+{
+    SpawnGroupEntryInitHeader(entry, objectName, weight);
+
+    const auto *tagsBegin = static_cast<const G4CowStringSlot *>(tagStrings->m_start);
+    const auto *tagsEnd = static_cast<const G4CowStringSlot *>(tagStrings->m_finish);
+    const ptrdiff_t tagCount = tagsEnd - tagsBegin;
+    for (ptrdiff_t i = 0; i < tagCount; ++i)
+        IntVectorPushBack(&entry->m_tagHashes, HashSpawnTag(tagsBegin[i].data));
+
+    const auto *weightsBegin = static_cast<const int32_t *>(tagWeights->m_start);
+    const auto *weightsEnd = static_cast<const int32_t *>(tagWeights->m_finish);
+    for (const int32_t *it = weightsBegin; it != weightsEnd; ++it)
+        IntVectorPushBack(&entry->m_tagWeights, *it);
+}
+
+void SpawnGroupEntryConstructFromXmlRow(SpawnGroupEntry *entry, const SpawnGroupXmlRow &row)
+{
+    SpawnGroupEntryInitHeader(entry, row.m_objectName, row.m_weight);
+
+    for (int32_t tagIdx = 0; tagIdx < row.m_tagCount; ++tagIdx)
+        IntVectorPushBack(&entry->m_tagHashes, HashSpawnTag(row.m_tags[tagIdx]));
+
+    for (int32_t weightIdx = 0; weightIdx < row.m_tagWeightCount; ++weightIdx)
+        IntVectorPushBack(&entry->m_tagWeights, row.m_tagWeights[weightIdx]);
+}
+
+void SpawnGroupDestroy(SpawnGroup *group)
+{
+    auto *begin = static_cast<SpawnGroupEntry *>(group->m_entries.m_start);
+    auto *end = static_cast<SpawnGroupEntry *>(group->m_entries.m_finish);
+    for (SpawnGroupEntry *it = begin; it != end; ++it)
+        SpawnGroupEntryDestroy(it);
+    if (begin != nullptr)
+        opDelete(begin);
+    g4_std::string::Destroy(&group->m_name);
+}
+
+void SpawnGroupCopyConstruct(SpawnGroup *dst, const SpawnGroup *src)
+{
+    dst->m_totalWeight = src->m_totalWeight;
+    g4_std::string::construct_copy(&dst->m_name, &src->m_name);
+    InitEmptyVector(&dst->m_entries);
+
+    const size_t entryCount = RawVectorSize<SpawnGroupEntry>(&src->m_entries);
+    if (entryCount == 0)
+        return;
+
+    if (entryCount > kMaxEntryVectorElements)
+        ThrowBadAlloc();
+
+    auto *buf = static_cast<SpawnGroupEntry *>(AllocBytes(entryCount * sizeof(SpawnGroupEntry)));
+    dst->m_entries.m_start = buf;
+    dst->m_entries.m_finish = buf;
+    dst->m_entries.m_endOfStorage = buf + entryCount;
+
+    const auto *srcBegin = static_cast<const SpawnGroupEntry *>(src->m_entries.m_start);
+    for (size_t i = 0; i < entryCount; ++i)
+        SpawnGroupEntryCopyConstruct(&buf[i], &srcBegin[i]);
+
+    dst->m_entries.m_finish = buf + entryCount;
+}
+
+SpawnGroup *SpawnGroupAssign(SpawnGroup *dst, const SpawnGroup *src)
+{
+    dst->m_totalWeight = src->m_totalWeight;
+    g4_std::string::assign_str(&dst->m_name, &src->m_name);
+    if (dst == src)
+        return dst;
+
+    const size_t srcCount = RawVectorSize<SpawnGroupEntry>(&src->m_entries);
+    const size_t dstCap = RawVectorCapacity<SpawnGroupEntry>(&dst->m_entries);
+    const auto *srcBegin = static_cast<const SpawnGroupEntry *>(src->m_entries.m_start);
+    auto *dstBegin = static_cast<SpawnGroupEntry *>(dst->m_entries.m_start);
+    auto *dstEnd = static_cast<SpawnGroupEntry *>(dst->m_entries.m_finish);
+
+    if (srcCount > dstCap)
     {
-      *v8 = *v4;
-      v8[2] = v4[2];
-      v21 = v27 + 40 * v20;
-      g4_std::string::construct_copy(v8 + 3, v4 + 3);
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)(v21 + 16), (const std::vector<int> *)(v4 + 4));
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)(v21 + 28), (const std::vector<int> *)(v4 + 7));
-    }
-    v9 = (char *)v3[2];
-    v10 = (uint32_t *)v27;
-    if ( v2 != v9 )
-    {
-      v22 = v3;
-      v24 = v4;
-      v11 = (uint32_t *)v27;
-      v12 = v2;
-      v13 = v9;
-      do
-      {
-        if ( v11 != nullptr )
+        SpawnGroupEntry *newBuf = nullptr;
+        if (srcCount != 0)
         {
-          *v11 = *(uint32_t *)v13;
-          v11[2] = *((uint32_t *)v13 + 2);
-          g4_std::string::construct_copy(v11 + 3, v13 + 12);
-          g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)(v11 + 4), (const std::vector<int> *)(v13 + 16));
-          g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)(v11 + 7), (const std::vector<int> *)(v13 + 28));
+            if (srcCount > kMaxEntryVectorElements)
+                ThrowBadAlloc();
+            newBuf = static_cast<SpawnGroupEntry *>(AllocBytes(srcCount * sizeof(SpawnGroupEntry)));
+            for (size_t i = 0; i < srcCount; ++i)
+                SpawnGroupEntryCopyConstruct(&newBuf[i], &srcBegin[i]);
         }
-        v13 += 40;
-        v11 += 10;
-      }
-      while ( v12 != v13 );
-      v2 = v12;
-      v10 = v11;
-      v4 = v24;
-      v3 = v22;
-    }
-    v25 = v10 + 10;
-    v23 = (char *)v3[3];
-    v28 = (char *)(v10 + 10);
-    if ( v2 != v23 )
-    {
-      v29 = v3;
-      v30 = v4;
-      v14 = (char *)(v10 + 10);
-      v15 = (char *)v10;
-      do
-      {
-        if ( v14 != nullptr )
-        {
-          *(uint32_t *)v14 = *(uint32_t *)v2;
-          *(uint32_t *)((char *)v25  + ((uintptr_t)(v14) - (uintptr_t)(v15 ))- 32) = *((uint32_t *)v2 + 2);
-          g4_std::string::construct_copy(v14 + 12, v2 + 12);
-          g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)(v14 + 16), (const std::vector<int> *)(v2 + 16));
-          g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)(v14 + 28), (const std::vector<int> *)(v2 + 28));
-        }
-        v2 += 40;
-        v14 += 40;
-      }
-      while ( v23 != v2 );
-      v28 = v14;
-      v3 = v29;
-      v4 = v30;
-      v23 = (char *)v29[3];
-    }
-    v16 = (char *)v3[2];
-    v17 = v16;
-    if ( v23 != v16 )
-    {
-      do
-      {
-        v19 = (size_t)v17;
-        v17 += 40;
-        sub_9601A0(v19);
-      }
-      while ( v23 != v17 );
-      v16 = (char *)v3[2];
-    }
-    if ( v16 != nullptr )
-      opDelete(v16);
-    v3[2] = v27;
-    v3[3] = (uint32_t)(uintptr_t)(v28);
-    v3[4] = v26 + v27;
-  }
-  else
-  {
-    v5 = 0;
-    if ( v2 != nullptr )
-    {
-      *(uint32_t *)v2 = *a2;
-      *((uint32_t *)v2 + 2) = a2[2];
-      g4_std::string::construct_copy(v2 + 12, a2 + 3);
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)(v2 + 16), (const std::vector<int> *)(v4 + 4));
-      g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)(v2 + 28), (const std::vector<int> *)(v4 + 7));
-      v5 = v3[3];
-    }
-    v3[3] = v5 + 40;
-  }
-  result = *v4;
-  *v3 += *v4;
-  return result;
-}
 
-// ----------------------------------------------------------------------------
-// Function: sub_93A000  (binary VA: 0x93a000)
-// Original: sub_93A000
-// ----------------------------------------------------------------------------
-int sub_93A000(int *a1, int a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_93a000)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
-}
+        for (SpawnGroupEntry *it = dstBegin; it != dstEnd; ++it)
+            SpawnGroupEntryDestroy(it);
+        if (dstBegin != nullptr)
+            opDelete(dstBegin);
 
-// ----------------------------------------------------------------------------
-// Function: sub_940410  (binary VA: 0x940410)
-// Original: sub_940410
-// ----------------------------------------------------------------------------
-int sub_940410(uint32_t *a1, glf::Self **a2, int a3, int *a4, glf::Self **a5)
-{
-  uint32_t *v5;
-  glf::Self **v6;
-  int result;
-  int v8;
-  int v9;
-  std::vector<int> *v10;
-  glf::Self *v11;
-  std::vector<int> *v12;
-  glf::Self *v13;
-  int v14;
-  alignas(16) int v15;
-  union {
-    alignas(4) uint8_t _g4_raw[40];
-    int _m0[2];
-    struct { uint8_t _p[8]; uint8_t _m[32]; } _s1;
-  } _g4_u0;
-  int (&v16)[2] = _g4_u0._m0;
-  uint8_t (&v17)[32] = _g4_u0._s1._m;
-
-  v5 = a1;
-  v6 = a5;
-  a1[3] = (uint32_t)(uintptr_t)(&dword_213B814);
-  a1[2] = 0;
-  a1[4] = 0;
-  a1[5] = 0;
-  a1[6] = 0;
-  a1[7] = 0;
-  a1[8] = 0;
-  a1[9] = 0;
-  sub_AB7AC0(v16, *a2);
-  a1[2] = v16[1];
-  g4_std::string::assign_str(a1 + 3, v17);
-  g4_std::string::Destroy(v17);
-  *a1 = a3;
-  result = *a4;
-  if ( (a4[1] - *a4) >> 2 > 0 )
-  {
-    v8 = 0;
-    v9 = (a4[1] - *a4) >> 2;
-    v10 = (std::vector<int> *)(a1 + 4);
-    while ( 1 )
-    {
-      v14 = sub_5A5890(*(char **)(result + 4 * v8), 0x50F5740u);
-      if ( v14 == -1 )
-      {
-        ++v8;
-        v15 = -1;
-        result = (int)(uintptr_t)(g4_std::vector_int_id_9b8903::push_back(v10, &v15));
-        if ( v8 == v9 )
-        {
-LABEL_7:
-          v5 = a1;
-          v6 = a5;
-          break;
-        }
-      }
-      else
-      {
-        ++v8;
-        result = (int)(uintptr_t)(g4_std::vector_int_id_9b8903::push_back(v10, &v14));
-        if ( v8 == v9 )
-          goto LABEL_7;
-      }
-      result = *a4;
+        dst->m_entries.m_start = newBuf;
+        dst->m_entries.m_finish = newBuf + srcCount;
+        dst->m_entries.m_endOfStorage = newBuf + srcCount;
+        return dst;
     }
-  }
-  v11 = *v6;
-  if ( *v6 != v6[1] )
-  {
-    v12 = (std::vector<int> *)(v5 + 7);
-    do
-    {
-      v13 = v11;
-      v11 = (glf::Self *)((char *)v11 + 4);
-      result = (int)(uintptr_t)(g4_std::vector_int_id_9b8903::push_back(v12, (const int *)v13));
-    }
-    while ( v11 != v6[1] );
-  }
-  return result;
-}
 
-// ----------------------------------------------------------------------------
-// Function: sub_940C30  (binary VA: 0x940c30)
-// Original: sub_940C30
-// ----------------------------------------------------------------------------
-int sub_940C30(uint32_t *a1, glf::Self **a2, int a3, int *a4, glf::Self **a5)
-{
-  uint32_t *v5;
-  glf::Self **v6;
-  int result;
-  std::vector<int> *v8;
-  int v9;
-  int v10;
-  std::vector<int> *v11;
-  glf::Self *v12;
-  std::vector<int> *v13;
-  glf::Self *v14;
-  uint32_t *v15;
-  int v16;
-  alignas(16) int v17;
-  union {
-    alignas(4) uint8_t _g4_raw[40];
-    int _m0[2];
-    struct { uint8_t _p[8]; uint8_t _m[32]; } _s1;
-  } _g4_u0;
-  int (&v18)[2] = _g4_u0._m0;
-  uint8_t (&v19)[32] = _g4_u0._s1._m;
-
-  v5 = a1;
-  a1[2] = 0;
-  a1[4] = 0;
-  a1[5] = 0;
-  a1[3] = (uint32_t)(uintptr_t)(&dword_213B814);
-  a1[6] = 0;
-  a1[7] = 0;
-  a1[8] = 0;
-  a1[9] = 0;
-  v6 = a5;
-  sub_AB7AC0(v18, *a2);
-  v5[2] = v18[1];
-  g4_std::string::assign_str(v5 + 3, v19);
-  g4_std::string::Destroy(v19);
-  *v5 = a3;
-  result = *a4;
-  if ( (a4[1] - *a4) >> 2 > 0 )
-  {
-    v8 = (std::vector<int> *)(v5 + 4);
-    v15 = v5;
-    v9 = 0;
-    v10 = (a4[1] - *a4) >> 2;
-    v11 = v8;
-    while ( 1 )
+    const size_t dstCount = static_cast<size_t>(dstEnd - dstBegin);
+    if (srcCount > dstCount)
     {
-      v16 = sub_5A5890(*(char **)(result + 4 * v9), 0x50F5740u);
-      if ( v16 == -1 )
-      {
-        ++v9;
-        v17 = -1;
-        result = (int)(uintptr_t)(g4_std::vector_int_id_9b8903::push_back(v11, &v17));
-        if ( v9 == v10 )
-        {
-LABEL_7:
-          v5 = v15;
-          v6 = a5;
-          break;
-        }
-      }
-      else
-      {
-        ++v9;
-        result = (int)(uintptr_t)(g4_std::vector_int_id_9b8903::push_back(v11, &v16));
-        if ( v9 == v10 )
-          goto LABEL_7;
-      }
-      result = *a4;
-    }
-  }
-  v12 = *v6;
-  if ( *v6 != v6[1] )
-  {
-    v13 = (std::vector<int> *)(v5 + 7);
-    do
-    {
-      v14 = v12;
-      v12 = (glf::Self *)((char *)v12 + 4);
-      result = (int)(uintptr_t)(g4_std::vector_int_id_9b8903::push_back(v13, (const int *)v14));
-    }
-    while ( v12 != v6[1] );
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_9601A0  (binary VA: 0x9601a0)
-// Original: sub_9601A0
-// ----------------------------------------------------------------------------
-int sub_9601A0(int a1)
-{
-  if ( *(uint32_t *)(a1 + 28) != 0 )
-    opDelete(*(void **)(a1 + 28));
-  if ( *(uint32_t *)(a1 + 16) != 0 )
-    opDelete(*(void **)(a1 + 16));
-  return ((g4_std::string::Destroy(a1 + 12)), (int)0);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_960200  (binary VA: 0x960200)
-// Original: sub_960200
-// ----------------------------------------------------------------------------
-int sub_960200(void *a1_raw)
-{
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  char *v1;
-  char *v2;
-  void *v4;
-
-  v1 = *(char **)(a1 + 12);
-  v2 = *(char **)(a1 + 8);
-  if ( v1 != v2 )
-  {
-    do
-    {
-      v4 = v2;
-      v2 += 40;
-      sub_9601A0((int)(uintptr_t)(v4));
-    }
-    while ( v1 != v2 );
-    v2 = *(char **)(a1 + 8);
-  }
-  if ( v2 != nullptr )
-    opDelete(v2);
-  return ((g4_std::string::Destroy(a1 + 4)), (int)0);
-}
-
-// ----------------------------------------------------------------------------
-// Function: g4_std::vector_int_id_9b8903::push_back  (binary VA: 0x960e40)
-// Original: std::vector<int>::push_back
-// ----------------------------------------------------------------------------
-char * g4_std::vector_int_id_9b8903::push_back(std::vector<int> *self, const int *a2)
-{
-  uint32_t *src;
-  int v3;
-  char *result;
-  unsigned int v5;
-  size_t v6;
-  char *dest;
-  size_t v8;
-  int v9;
-  int v10;
-  char *v11;
-  int v12;
-  int v13;
-  char *v14;
-  size_t v15;
-  size_t v16;
-  size_t v17;
-  int v18;
-  char *v19;
-  char *v20;
-
-  src = *((uint32_t **)self + 1);
-  if ( src == *((uint32_t **)self + 2) )
-  {
-    v5 = ((int32_t)((int)(uintptr_t)(src) - *(uint32_t *)self)) >> 2;
-    v6 = 4;
-    if ( v5 != 0 )
-    {
-      v6 = 0xFFFFFFFC;
-      if ( v5 <= 2 * v5 && 2 * v5 <= 0x3FFFFFFF )
-        v6 = 8 * v5;
-    }
-    v15 = v6;
-    v18 = ((int32_t)((int)(uintptr_t)(src) - *(uint32_t *)self)) >> 2;
-    dest = (char *)opNew(v6);
-    v20 = dest;
-    v8 = v15;
-    if ( &dest[4 * v18] != nullptr )
-      *(uint32_t *)&dest[4 * v18] = *a2;
-    v9 = 0;
-    v10 = ((int32_t)((int)(uintptr_t)(src) - *(uint32_t *)self)) >> 2;
-    if ( v10 != 0 )
-    {
-      v9 = 4 * v10;
-      memmove(dest, *(const void **)self, 4 * v10);
-      v8 = v15;
-    }
-    v11 = &v20[v9 + 4];
-    v12 = 0;
-    v13 = ((int32_t)(*((uint32_t *)self + 1) - (int)(uintptr_t)(src))) >> 2;
-    if ( v13 != 0 )
-    {
-      v12 = 4 * v13;
-      v16 = v8;
-      v19 = v11;
-      memmove(v11, src, 4 * v13);
-      v11 = v19;
-      v8 = v16;
-    }
-    v14 = &v11[v12];
-    if ( *(uint32_t *)self != 0 )
-    {
-      v17 = v8;
-      opDelete(*(void **)self);
-      v8 = v17;
-    }
-    *((uint32_t *)self + 1) = (uint32_t)(uintptr_t)(v14);
-    *(uint32_t *)self = (uint32_t)(uintptr_t)(v20);
-    *((uint32_t *)self + 2) = (uint32_t)(uintptr_t)(&v20[v8]);
-    return v20;
-  }
-  else
-  {
-    v3 = 0;
-    if ( src != nullptr )
-    {
-      *src = *a2;
-      v3 = *((uint32_t *)self + 1);
-    }
-    result = (char *)(v3 + 4);
-    *((uint32_t *)self + 1) = (uint32_t)(uintptr_t)(result);
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: g4_std::vector_int_id_9b8903::Construct  (binary VA: 0x961310)
-// Original: std::vector<int>::vector
-// ----------------------------------------------------------------------------
-void * g4_std::vector_int_id_9b8903::Construct(std::vector<int> *self, const std::vector<int> *a2)
-{
-  return (void *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_961310)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_9626E0  (binary VA: 0x9626e0)
-// Original: sub_9626E0
-// ----------------------------------------------------------------------------
-uint32_t * sub_9626E0(uint32_t *a1, uint32_t *a2)
-{
-  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_9626e0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_9627E0  (binary VA: 0x9627e0)
-// Original: sub_9627E0
-// ----------------------------------------------------------------------------
-uint32_t * sub_9627E0(uint32_t *a1, uint32_t *a2)
-{
-  uint32_t *result;
-  char *v3;
-  unsigned int v4;
-  unsigned int v5;
-  int v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  int v9;
-  unsigned int v10;
-  unsigned int v11;
-  int v12;
-  unsigned int v13;
-  char *v14;
-  unsigned int v15;
-  unsigned int v16;
-  char *v17;
-  uint32_t *v18;
-  int v19;
-  uint32_t *v20;
-  uint32_t *v21;
-  int v22;
-  unsigned int v23;
-  unsigned int v24;
-  int v25;
-  unsigned int v26;
-  char *v27;
-  unsigned int v28;
-  char *v29;
-  void *v30;
-  char *v31;
-  void *v32;
-  char *v33;
-  void *v34;
-  char *v35;
-  void *v36;
-  char *v37;
-  uint32_t *v38;
-  char *v39;
-  char *v40;
-  void *dest;
-  void *desta;
-  unsigned int v43;
-  unsigned int v44;
-  unsigned int v45;
-  unsigned int v46;
-  void *v47;
-  void *v48;
-  char *v49;
-  char *v50;
-  char *v51;
-  char *v52;
-  int v53;
-  int v54;
-  int v55;
-  int v56;
-  char *v57;
-  char *v58;
-  char *v59;
-  char *v60;
-  char *v61;
-  char *v62;
-  char *v63;
-  char *v64;
-  unsigned int v65;
-  unsigned int v66;
-  unsigned int v67;
-  unsigned int v68;
-  int v69;
-  int v70;
-  int v71;
-  int v72;
-  int v73;
-  int v74;
-  int v75;
-  int v76;
-  int v77;
-  char *v78;
-  char *src;
-  char *v80;
-  char *v81;
-  unsigned int v82;
-  int v83;
-  char *v84;
-  uint8_t *v85;
-  uint8_t *v86;
-  char *v87;
-  int v88;
-  int n;
-  int v90;
-  int v91;
-  int v92;
-  uint8_t *v93;
-  uint8_t *v94;
-  void *v95;
-  void *v96;
-  int v97;
-  char *v98;
-  uint32_t *v99;
-  char *v100;
-  char *v101;
-  unsigned int v102;
-  int v103;
-
-  *a1 = *a2;
-  g4_std::string::assign_str(a1 + 1, a2 + 1);
-  result = a1;
-  if ( a2 != a1 )
-  {
-    v3 = (char *)a2[3];
-    v98 = (char *)a2[2];
-    v4 = (v3 - v98) >> 3;
-    v103 = -858993459 * v4;
-    v91 = -858993459 * v4;
-    v5 = a1[2];
-    v82 = v5;
-    if ( -858993459 * v4 > -858993459 * ((int)(a1[4] - v5) >> 3) )
-    {
-      if ( v103 != 0 )
-      {
-        if ( (unsigned int)v103 > 0x6666666 )
-LABEL_114:
-          sub_18FFEE0(v5, v4);
-        v77 = 8 * v4;
-        v83 = opNew(8 * v4);
-      }
-      else
-      {
-        v77 = 0;
-        v83 = 0;
-      }
-      if ( v98 != v3 )
-      {
-        v37 = v98;
-        v38 = (uint32_t *)v83;
-        do
-        {
-          if ( v38 != nullptr )
-          {
-            *v38 = *(uint32_t *)v37;
-            v38[2] = *((uint32_t *)v37 + 2);
-            g4_std::string::construct_copy(v38 + 3, v37 + 12);
-            g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)(v38 + 4), (const std::vector<int> *)(v37 + 16));
-            g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)(v38 + 7), (const std::vector<int> *)(v37 + 28));
-          }
-          v37 += 40;
-          v38 += 10;
-        }
-        while ( v3 != v37 );
-      }
-      v39 = (char *)a1[3];
-      v40 = (char *)a1[2];
-      if ( v39 != v40 )
-      {
-        do
-        {
-          desta = v40;
-          v40 += 40;
-          sub_9601A0((int)(uintptr_t)(desta));
-        }
-        while ( v39 != v40 );
-        v40 = (char *)a1[2];
-      }
-      if ( v40 != nullptr )
-        opDelete(v40);
-      result = a1;
-      a1[2] = v83;
-      v19 = v77 + v83;
-      a1[4] = v77 + v83;
-      goto LABEL_29;
-    }
-    v6 = (int)(a1[3] - v5) >> 3;
-    v99 = (uint32_t *)a1[3];
-    if ( v103 > (unsigned int)(-858993459 * v6) )
-    {
-      v16 = (unsigned int)(uintptr_t)(&v98[8 * v6]);
-      v92 = -858993459 * v6;
-      if ( -858993459 * v6 > 0 )
-      {
-        v20 = (uint32_t *)a1[2];
-        v21 = (uint32_t *)a2[2];
-        do
-        {
-          *v20 = *v21;
-          v27 = (char *)v20 - v82;
-          v20[2] = v21[2];
-          g4_std::string::assign_str(v20 + 3, v21 + 3);
-          if ( v20 != v21 )
-          {
-            v81 = (char *)v21[4];
-            v96 = (void *)v20[4];
-            v72 = v21[5];
-            v4 = (v72 - (int)(uintptr_t)(v81)) >> 2;
-            v5 = ((int32_t)(v20[6] - (int)(uintptr_t)(v96))) >> 2;
-            if ( v4 > v5 )
-            {
-              if ( v4 != 0 )
-              {
-                if ( v4 > 0x3FFFFFFF )
-                  goto LABEL_114;
-                v88 = 4 * v4;
-                v61 = (char *)opNew(4 * v4);
-                memmove(v61, v81, v88);
-                v33 = v61;
-              }
-              else
-              {
-                v88 = 0;
-                v33 = nullptr;
-              }
-              v51 = (char *)(v82 + 16);
-              v34 = (void *)v20[4];
-              if ( v34 != nullptr )
-              {
-                v62 = v33;
-                opDelete(v34);
-                v33 = v62;
-              }
-              v22 = (int)(uintptr_t)(&v33[v88]);
-              *(uint32_t *)&v51[(uint32_t)(uintptr_t)(v27)] = (uint32_t)(uintptr_t)(v33);
-              *(uint32_t *)&v51[(uint32_t)(uintptr_t)(v27) + 8] = (uint32_t)(uintptr_t)(&v33[v88]);
-              v23 = v82 + 16;
-            }
-            else
-            {
-              v28 = ((int32_t)(v20[5] - (int)(uintptr_t)(v96))) >> 2;
-              v86 = (uint8_t *)v20[5];
-              if ( v4 <= v28 )
-              {
-                if ( v4 != 0 )
-                {
-                  v74 = 4 * v4;
-                  memmove(v96, v81, 4 * v4);
-                  v22 = v20[4] + v74;
-                }
-                else
-                {
-                  v22 = v20[4];
-                }
-                v23 = v82 + 16;
-              }
-              else
-              {
-                v100 = &v81[4 * v28];
-                v49 = (char *)(v82 + 16);
-                if ( v28 != 0 )
-                {
-                  v54 = ((int32_t)(v21[5] - (int)(uintptr_t)(v81))) >> 2;
-                  memmove(v96, v81, 4 * v28);
-                  v96 = (void *)v20[4];
-                  v4 = v54;
-                  v86 = *(uint8_t **)&v49[(uint32_t)(uintptr_t)(v27) + 4];
-                  v100 = (char *)(v21[4] + ((v86 - (uint8_t *)v96) & 0xFFFFFFFC));
-                  v72 = v21[5];
-                }
-                if ( (v72 - (int)(uintptr_t)(v100)) >> 2 != 0 )
-                {
-                  v66 = v4;
-                  memmove(v86, v100, 4 * ((v72 - (int)(uintptr_t)(v100)) >> 2));
-                  v23 = v82 + 16;
-                  v22 = *(uint32_t *)&v49[(uint32_t)(uintptr_t)(v27)] + 4 * v66;
-                }
-                else
-                {
-                  v22 = (int)(uintptr_t)(v96) + 4 * v4;
-                  v23 = v82 + 16;
-                }
-              }
-            }
-            *(uint32_t *)&v27[v23 + 4] = v22;
-            v80 = (char *)v21[7];
-            v71 = v21[8];
-            v4 = (v71 - (int)(uintptr_t)(v80)) >> 2;
-            v95 = (void *)v20[7];
-            v5 = ((int32_t)(v20[9] - (int)(uintptr_t)(v95))) >> 2;
-            if ( v4 > v5 )
-            {
-              if ( v4 != 0 )
-              {
-                if ( v4 > 0x3FFFFFFF )
-                  goto LABEL_114;
-                v90 = 4 * v4;
-                v63 = (char *)opNew(4 * v4);
-                memmove(v63, v80, v90);
-                v35 = v63;
-              }
-              else
-              {
-                v90 = 0;
-                v35 = nullptr;
-              }
-              v52 = (char *)(v82 + 28);
-              v36 = (void *)v20[7];
-              if ( v36 != nullptr )
-              {
-                v64 = v35;
-                opDelete(v36);
-                v35 = v64;
-              }
-              v25 = (int)(uintptr_t)(&v35[v90]);
-              *(uint32_t *)&v52[(uint32_t)(uintptr_t)(v27)] = (uint32_t)(uintptr_t)(v35);
-              *(uint32_t *)&v52[(uint32_t)(uintptr_t)(v27) + 8] = (uint32_t)(uintptr_t)(&v35[v90]);
-              v26 = v82 + 28;
-            }
-            else
-            {
-              v24 = ((int32_t)(v20[8] - (int)(uintptr_t)(v95))) >> 2;
-              v85 = (uint8_t *)v20[8];
-              if ( v4 > v24 )
-              {
-                v101 = &v80[4 * v24];
-                v50 = (char *)(v82 + 28);
-                if ( v24 != 0 )
-                {
-                  v56 = ((int32_t)(v21[8] - (int)(uintptr_t)(v80))) >> 2;
-                  memmove(v95, v80, 4 * v24);
-                  v95 = (void *)v20[7];
-                  v4 = v56;
-                  v85 = *(uint8_t **)&v50[(uint32_t)(uintptr_t)(v27) + 4];
-                  v101 = (char *)(v21[7] + ((v85 - (uint8_t *)v95) & 0xFFFFFFFC));
-                  v71 = v21[8];
-                }
-                if ( (v71 - (int)(uintptr_t)(v101)) >> 2 != 0 )
-                {
-                  v68 = v4;
-                  memmove(v85, v101, 4 * ((v71 - (int)(uintptr_t)(v101)) >> 2));
-                  v26 = v82 + 28;
-                  v25 = *(uint32_t *)&v50[(uint32_t)(uintptr_t)(v27)] + 4 * v68;
-                }
-                else
-                {
-                  v25 = (int)(uintptr_t)(v95) + 4 * v4;
-                  v26 = v82 + 28;
-                }
-              }
-              else
-              {
-                if ( v4 != 0 )
-                {
-                  v76 = 4 * v4;
-                  memmove(v95, v80, 4 * v4);
-                  v25 = v20[7] + v76;
-                }
-                else
-                {
-                  v25 = v20[7];
-                }
-                v26 = v82 + 28;
-              }
-            }
-            *(uint32_t *)&v27[v26 + 4] = v25;
-          }
-          v21 += 10;
-          v20 += 10;
-          --v92;
-        }
-        while ( v92 != 0 );
-        v3 = (char *)a2[3];
-        v99 = (uint32_t *)a1[3];
-        v82 = a1[2];
-        v16 = a2[2] + (((unsigned int)(uintptr_t)(v99) - v82) & 0xFFFFFFF8);
-      }
-      v17 = (char *)v16;
-      v18 = v99;
-      if ( v3 == (char *)v16 )
-      {
-        v19 = v82 + 40 * v103;
-        result = a1;
-        goto LABEL_29;
-      }
-      do
-      {
-        if ( v18 != nullptr )
-        {
-          *v18 = *(uint32_t *)v17;
-          v18[2] = *((uint32_t *)v17 + 2);
-          g4_std::string::construct_copy(v18 + 3, v17 + 12);
-          g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)(v18 + 4), (const std::vector<int> *)(v17 + 16));
-          g4_std::vector_int_id_9b8903::Construct((std::vector<int> *)(v18 + 7), (const std::vector<int> *)(v17 + 28));
-        }
-        v17 += 40;
-        v18 += 10;
-      }
-      while ( v17 != v3 );
+        for (size_t i = 0; i < dstCount; ++i)
+            SpawnGroupEntryAssign(&dstBegin[i], &srcBegin[i]);
+        for (size_t i = dstCount; i < srcCount; ++i)
+            SpawnGroupEntryCopyConstruct(&dstBegin[i], &srcBegin[i]);
     }
     else
     {
-      if ( v103 > 0 )
-      {
-        v7 = (uint32_t *)a2[2];
-        v8 = (uint32_t *)a1[2];
-        v102 = v5 + 4;
-        while ( 1 )
-        {
-          *v8 = *v7;
-          v14 = (char *)v8 - v82;
-          *(uint32_t *)((char *)v8 + v102 - v82 + 4) = v7[2];
-          g4_std::string::assign_str(v8 + 3, v7 + 3);
-          if ( v8 != v7 )
-          {
-            src = (char *)v7[4];
-            v48 = (void *)v8[4];
-            v70 = v7[5];
-            v4 = (v70 - (int)(uintptr_t)(src)) >> 2;
-            v5 = ((int32_t)(v8[6] - (int)(uintptr_t)(v48))) >> 2;
-            if ( v4 > v5 )
-            {
-              if ( v4 != 0 )
-              {
-                if ( v4 > 0x3FFFFFFF )
-                  goto LABEL_114;
-                v97 = 4 * v4;
-                v59 = (char *)opNew(4 * v4);
-                memmove(v59, src, v97);
-                v31 = v59;
-              }
-              else
-              {
-                v97 = 0;
-                v31 = nullptr;
-              }
-              v46 = v82 + 16;
-              v32 = (void *)v8[4];
-              if ( v32 != nullptr )
-              {
-                v60 = v31;
-                opDelete(v32);
-                v31 = v60;
-              }
-              v9 = (int)(uintptr_t)(&v31[v97]);
-              *(uint32_t *)&v14[v46] = (uint32_t)(uintptr_t)(v31);
-              *(uint32_t *)&v14[v46 + 8] = (uint32_t)(uintptr_t)(&v31[v97]);
-              v10 = v82 + 16;
-            }
-            else
-            {
-              v15 = ((int32_t)(v8[5] - (int)(uintptr_t)(v48))) >> 2;
-              v94 = (uint8_t *)v8[5];
-              if ( v4 <= v15 )
-              {
-                if ( v4 != 0 )
-                {
-                  v73 = 4 * v4;
-                  memmove(v48, src, 4 * v4);
-                  v9 = v8[4] + v73;
-                }
-                else
-                {
-                  v9 = v8[4];
-                }
-                v10 = v82 + 16;
-              }
-              else
-              {
-                v84 = &src[4 * v15];
-                v43 = v82 + 16;
-                if ( v15 != 0 )
-                {
-                  v53 = ((int32_t)(v7[5] - (int)(uintptr_t)(src))) >> 2;
-                  memmove(v48, src, 4 * v15);
-                  v48 = (void *)v8[4];
-                  v4 = v53;
-                  v94 = *(uint8_t **)&v14[v43 + 4];
-                  v84 = (char *)(v7[4] + ((v94 - (uint8_t *)v48) & 0xFFFFFFFC));
-                  v70 = v7[5];
-                }
-                if ( (v70 - (int)(uintptr_t)(v84)) >> 2 != 0 )
-                {
-                  v65 = v4;
-                  memmove(v94, v84, 4 * ((v70 - (int)(uintptr_t)(v84)) >> 2));
-                  v10 = v82 + 16;
-                  v9 = *(uint32_t *)&v14[v43] + 4 * v65;
-                }
-                else
-                {
-                  v9 = (int)(uintptr_t)(v48) + 4 * v4;
-                  v10 = v82 + 16;
-                }
-              }
-            }
-            *(uint32_t *)&v14[v10 + 4] = v9;
-            v78 = (char *)v7[7];
-            v69 = v7[8];
-            v4 = (v69 - (int)(uintptr_t)(v78)) >> 2;
-            v47 = (void *)v8[7];
-            v5 = ((int32_t)(v8[9] - (int)(uintptr_t)(v47))) >> 2;
-            if ( v4 > v5 )
-            {
-              if ( v4 != 0 )
-              {
-                if ( v4 > 0x3FFFFFFF )
-                  goto LABEL_114;
-                n = 4 * v4;
-                v57 = (char *)opNew(4 * v4);
-                memmove(v57, v78, n);
-                v29 = v57;
-              }
-              else
-              {
-                n = 0;
-                v29 = nullptr;
-              }
-              v45 = v82 + 28;
-              v30 = (void *)v8[7];
-              if ( v30 != nullptr )
-              {
-                v58 = v29;
-                opDelete(v30);
-                v29 = v58;
-              }
-              v12 = (int)(uintptr_t)(&v29[n]);
-              *(uint32_t *)&v14[v45] = (uint32_t)(uintptr_t)(v29);
-              *(uint32_t *)&v14[v45 + 8] = (uint32_t)(uintptr_t)(&v29[n]);
-              v13 = v82 + 28;
-            }
-            else
-            {
-              v11 = ((int32_t)(v8[8] - (int)(uintptr_t)(v47))) >> 2;
-              v93 = (uint8_t *)v8[8];
-              if ( v4 > v11 )
-              {
-                v87 = &v78[4 * v11];
-                v44 = v82 + 28;
-                if ( v11 != 0 )
-                {
-                  v55 = ((int32_t)(v7[8] - (int)(uintptr_t)(v78))) >> 2;
-                  memmove(v47, v78, 4 * v11);
-                  v47 = (void *)v8[7];
-                  v4 = v55;
-                  v93 = *(uint8_t **)&v14[v44 + 4];
-                  v87 = (char *)(v7[7] + ((v93 - (uint8_t *)v47) & 0xFFFFFFFC));
-                  v69 = v7[8];
-                }
-                if ( (v69 - (int)(uintptr_t)(v87)) >> 2 != 0 )
-                {
-                  v67 = v4;
-                  memmove(v93, v87, 4 * ((v69 - (int)(uintptr_t)(v87)) >> 2));
-                  v13 = v82 + 28;
-                  v12 = *(uint32_t *)&v14[v44] + 4 * v67;
-                }
-                else
-                {
-                  v12 = (int)(uintptr_t)(v47) + 4 * v4;
-                  v13 = v82 + 28;
-                }
-              }
-              else
-              {
-                if ( v4 != 0 )
-                {
-                  v75 = 4 * v4;
-                  memmove(v47, v78, 4 * v4);
-                  v12 = v8[7] + v75;
-                }
-                else
-                {
-                  v12 = v8[7];
-                }
-                v13 = v82 + 28;
-              }
-            }
-            *(uint32_t *)&v14[v13 + 4] = v12;
-          }
-          v7 += 10;
-          v8 += 10;
-          if ( --v91 == 0 )
-            goto LABEL_91;
-        }
-      }
-      v8 = (uint32_t *)a1[2];
-LABEL_91:
-      while ( v99 != v8 )
-      {
-        dest = v8;
-        v8 += 10;
-        sub_9601A0((int)(uintptr_t)(dest));
-      }
+        for (size_t i = 0; i < srcCount; ++i)
+            SpawnGroupEntryAssign(&dstBegin[i], &srcBegin[i]);
+        for (size_t i = srcCount; i < dstCount; ++i)
+            SpawnGroupEntryDestroy(&dstBegin[i]);
     }
-    result = a1;
-    v19 = a1[2] + 40 * v103;
-LABEL_29:
-    result[3] = v19;
-  }
-  return result;
+
+    dst->m_entries.m_finish = dstBegin + srcCount;
+    return dst;
 }
 
+int32_t SpawnGroupAddEntry(SpawnGroup *group, const SpawnGroupEntry *entry)
+{
+    const int32_t addedWeight = entry->m_weight;
+    auto *begin = static_cast<SpawnGroupEntry *>(group->m_entries.m_start);
+    auto *finish = static_cast<SpawnGroupEntry *>(group->m_entries.m_finish);
+    auto *storageEnd = static_cast<SpawnGroupEntry *>(group->m_entries.m_endOfStorage);
+
+    if (finish != storageEnd)
+    {
+        SpawnGroupEntryCopyConstruct(finish, entry);
+        group->m_entries.m_finish = finish + 1;
+    }
+    else
+    {
+        const size_t oldCount = static_cast<size_t>(finish - begin);
+        const size_t newCap = GrowVectorCapacity(oldCount, kMaxEntryVectorElements);
+        auto *newBuf = static_cast<SpawnGroupEntry *>(AllocBytes(newCap * sizeof(SpawnGroupEntry)));
+
+        // Copy the incoming entry before destroying old storage (handles self-aliasing).
+        SpawnGroupEntryCopyConstruct(&newBuf[oldCount], entry);
+        for (size_t i = 0; i < oldCount; ++i)
+            SpawnGroupEntryCopyConstruct(&newBuf[i], &begin[i]);
+
+        for (SpawnGroupEntry *it = begin; it != finish; ++it)
+            SpawnGroupEntryDestroy(it);
+        if (begin != nullptr)
+            opDelete(begin);
+
+        group->m_entries.m_start = newBuf;
+        group->m_entries.m_finish = newBuf + oldCount + 1;
+        group->m_entries.m_endOfStorage = newBuf + newCap;
+    }
+
+    group->m_totalWeight += addedWeight;
+    return addedWeight;
+}
+
+void SpawnGroupVectorPushBack(G4VectorRaw *vec, const SpawnGroup *group)
+{
+    auto *begin = static_cast<SpawnGroup *>(vec->m_start);
+    auto *finish = static_cast<SpawnGroup *>(vec->m_finish);
+    auto *storageEnd = static_cast<SpawnGroup *>(vec->m_endOfStorage);
+
+    if (finish != storageEnd)
+    {
+        SpawnGroupCopyConstruct(finish, group);
+        vec->m_finish = finish + 1;
+        return;
+    }
+
+    const size_t oldCount = static_cast<size_t>(finish - begin);
+    const size_t newCap = GrowVectorCapacity(oldCount, kMaxGroupVectorElements);
+    auto *newBuf = static_cast<SpawnGroup *>(AllocBytes(newCap * sizeof(SpawnGroup)));
+
+    // Copy the incoming group before destroying old storage (handles self-aliasing).
+    SpawnGroupCopyConstruct(&newBuf[oldCount], group);
+    for (size_t i = 0; i < oldCount; ++i)
+        SpawnGroupCopyConstruct(&newBuf[i], &begin[i]);
+
+    for (SpawnGroup *it = begin; it != finish; ++it)
+        SpawnGroupDestroy(it);
+    if (begin != nullptr)
+        opDelete(begin);
+
+    vec->m_start = newBuf;
+    vec->m_finish = newBuf + oldCount + 1;
+    vec->m_endOfStorage = newBuf + newCap;
+}
+
+SpawnGroup *FindSpawnGroupByName(const SpawnGroupManager *manager, const char *groupName)
+{
+    auto *groupsBegin = static_cast<SpawnGroup *>(manager->m_groups.m_start);
+    const size_t groupCount = RawVectorSize<SpawnGroup>(&manager->m_groups);
+
+    for (size_t i = 0; i < groupCount; ++i)
+    {
+        if (CompareIgnoreCase(groupsBegin[i].m_name.data, groupName) == 0)
+            return &groupsBegin[i];
+    }
+
+    // Original v1.8.2f behavior: falls back to m_groups.m_start (index 0) when not found.
+    return groupsBegin;
+}
+
+void *SelectWeightedSpawnEntry(const SpawnGroupManager *manager, const char *groupName)
+{
+    SpawnGroup *group = FindSpawnGroupByName(manager, groupName);
+    const int32_t entryCount = static_cast<int32_t>(RawVectorSize<SpawnGroupEntry>(&group->m_entries));
+    if (entryCount <= 0)
+        return &unk_20D6F9C;
+
+    auto *entries = static_cast<SpawnGroupEntry *>(group->m_entries.m_start);
+
+    // Original v1.8.2f behavior: retries lrand48() % m_totalWeight up to entryCount times
+    // before falling back to &unk_20D6F9C.
+    for (int32_t attempt = 0; attempt != entryCount; ++attempt)
+    {
+        int32_t roll = static_cast<int32_t>(lrand48() % group->m_totalWeight);
+        for (int32_t i = 0; i != entryCount; ++i)
+        {
+            SpawnGroupEntry *entry = &entries[i];
+            if (entry->m_weight > roll)
+            {
+                if (RawVectorSize<int32_t>(&entry->m_tagHashes) != 0)
+                {
+                    dword_20D70C0 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&entry->m_tagHashes));
+                    dword_20D70B0 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&entry->m_tagWeights));
+                }
+                // Original v1.8.2f behavior: returns &entry->m_pad04 (entry + 0x04),
+                // pointing to the embedded SpawnObjectRef { m_pad00, m_objectId, m_templateName }.
+                return &entry->m_pad04;
+            }
+            roll -= entry->m_weight;
+        }
+    }
+
+    return &unk_20D6F9C;
+}
+
+} // namespace
+
+// ============================================================================
+// Table-driven SpawnGroupManager::LoadSpawnGroups (replaces 12,696-line g4r_940d80)
+// ============================================================================
+
+// Binary VA: 0x940d80
+void SpawnGroupManager_LoadSpawnGroups(void *self)
+{
+    auto *manager = static_cast<SpawnGroupManager *>(self);
+
+    for (const SpawnGroupTableDesc &desc : kSpawnGroupTables)
+    {
+        SpawnGroup group{};
+        group.m_totalWeight = 0;
+        g4_std::string::construct_from_cstr(&group.m_name, desc.name);
+        InitEmptyVector(&group.m_entries);
+
+        const int32_t rowCount = static_cast<int32_t>(*desc.countGlobal);
+        const auto *rows = reinterpret_cast<const SpawnGroupXmlRow *>(
+            static_cast<uintptr_t>(*desc.tablePtrGlobal));
+
+        for (int32_t rowIdx = 0; rowIdx < rowCount; ++rowIdx)
+        {
+            SpawnGroupEntry entry{};
+            SpawnGroupEntryConstructFromXmlRow(&entry, rows[rowIdx]);
+            SpawnGroupAddEntry(&group, &entry);
+            SpawnGroupEntryDestroy(&entry);
+        }
+
+        SpawnGroupVectorPushBack(&manager->m_groups, &group);
+        SpawnGroupDestroy(&group);
+    }
+}
+
+// Binary VA: 0x940d80 (C ABI entry point for Core/RecoveredGroupCFuncs.inl & recovered_gameplay.c)
+extern "C" void g4w3c_940d80(void *self)
+{
+    SpawnGroupManager_LoadSpawnGroups(self);
+}
+
+// ============================================================================
+// Exported legacy link-compatible SpawnGroups functions (17 TU16 VAs)
+// ============================================================================
+
+// Binary VA: 0x8de270 (std::vector<std::string>::vector(const&))
+int sub_8DE270(int *dstVecRaw, int *srcVecRaw, int /*unusedArg*/)
+{
+    G4CowStringSlot *finish = StringVectorCopyConstruct(
+        reinterpret_cast<G4VectorRaw *>(dstVecRaw),
+        reinterpret_cast<const G4VectorRaw *>(srcVecRaw));
+    return static_cast<int>(reinterpret_cast<uintptr_t>(finish));
+}
+
+// Binary VA: 0x8e88b0 (SpawnGroupManager::~SpawnGroupManager D1)
+int (**sub_8E88B0(int managerAddr))(int)
+{
+    reinterpret_cast<SpawnGroupManager *>(static_cast<uintptr_t>(managerAddr))->SpawnGroupManager::~SpawnGroupManager();
+    return reinterpret_cast<int (**)(int)>(&off_2048CA0);
+}
+
+// Binary VA: 0x8e8920 (SpawnGroupManager::~SpawnGroupManager D0)
+void sub_8E8920(uint32_t *managerPtr)
+{
+    auto *self = reinterpret_cast<SpawnGroupManager *>(managerPtr);
+    self->SpawnGroupManager::~SpawnGroupManager();
+    opDelete(self);
+}
+
+// Binary VA: 0x8efc10 (SpawnGroupManager::SetActiveTagFilters)
+int sub_8EFC10(int tagHashesVecAddr, int tagWeightsVecAddr)
+{
+    dword_20D70C0 = static_cast<uint32_t>(tagHashesVecAddr);
+    dword_20D70B0 = static_cast<uint32_t>(tagWeightsVecAddr);
+    return tagWeightsVecAddr;
+}
+
+// Binary VA: 0x8f71a0 (SpawnGroupManager::SpawnGroupManager C1)
+int sub_8F71A0(int managerAddr)
+{
+    new (reinterpret_cast<SpawnGroupManager *>(static_cast<uintptr_t>(managerAddr))) SpawnGroupManager();
+    return managerAddr;
+}
+
+// Binary VA: 0x8f71e0 (SpawnGroupManager::FindGroupByName)
+int sub_8F71E0(int managerAddr, const char **groupNameSlot)
+{
+    SpawnGroup *group = FindSpawnGroupByName(
+        reinterpret_cast<const SpawnGroupManager *>(static_cast<uintptr_t>(managerAddr)),
+        *groupNameSlot);
+    return static_cast<int>(reinterpret_cast<uintptr_t>(group));
+}
+
+// Binary VA: 0x8f7270 (SpawnGroupManager::SelectWeightedEntry)
+void *sub_8F7270(int managerAddr, const char **groupNameSlot)
+{
+    return SelectWeightedSpawnEntry(
+        reinterpret_cast<const SpawnGroupManager *>(static_cast<uintptr_t>(managerAddr)),
+        *groupNameSlot);
+}
+
+// Binary VA: 0x91ce80 (SpawnGroup::AddEntry)
+int sub_91CE80(uint32_t *groupRaw, uint32_t *entryRaw)
+{
+    return SpawnGroupAddEntry(
+        reinterpret_cast<SpawnGroup *>(groupRaw),
+        reinterpret_cast<const SpawnGroupEntry *>(entryRaw));
+}
+
+// Binary VA: 0x93a000 (SpawnGroupManager::PushGroup / std::vector<SpawnGroup>::push_back)
+int sub_93A000(int *groupsVecRaw, int groupAddr)
+{
+    auto *vec = reinterpret_cast<G4VectorRaw *>(groupsVecRaw);
+    SpawnGroupVectorPushBack(vec, reinterpret_cast<const SpawnGroup *>(static_cast<uintptr_t>(groupAddr)));
+    return static_cast<int>(reinterpret_cast<uintptr_t>(vec->m_finish));
+}
+
+// Binary VA: 0x940410 (SpawnGroupEntry::SpawnGroupEntry cdecl)
+int sub_940410(uint32_t *entryRaw, glf::Self **objectNameSlot, int weight, int *tagStringsVecRaw, glf::Self **tagWeightsVecRaw)
+{
+    SpawnGroupEntryConstructFromVectors(
+        reinterpret_cast<SpawnGroupEntry *>(entryRaw),
+        reinterpret_cast<const char *>(*objectNameSlot),
+        static_cast<int32_t>(weight),
+        reinterpret_cast<const G4VectorRaw *>(tagStringsVecRaw),
+        reinterpret_cast<const G4VectorRaw *>(tagWeightsVecRaw));
+    return 0;
+}
+
+// Binary VA: 0x940c30 (SpawnGroupEntry::SpawnGroupEntry IPA-CP regparm clone)
+int sub_940C30(uint32_t *entryRaw, glf::Self **objectNameSlot, int weight, int *tagStringsVecRaw, glf::Self **tagWeightsVecRaw)
+{
+    SpawnGroupEntryConstructFromVectors(
+        reinterpret_cast<SpawnGroupEntry *>(entryRaw),
+        reinterpret_cast<const char *>(*objectNameSlot),
+        static_cast<int32_t>(weight),
+        reinterpret_cast<const G4VectorRaw *>(tagStringsVecRaw),
+        reinterpret_cast<const G4VectorRaw *>(tagWeightsVecRaw));
+    return 0;
+}
+
+// Binary VA: 0x9601a0 (SpawnGroupEntry::~SpawnGroupEntry)
+int sub_9601A0(int entryAddr)
+{
+    SpawnGroupEntryDestroy(reinterpret_cast<SpawnGroupEntry *>(static_cast<uintptr_t>(entryAddr)));
+    return 0;
+}
+
+// Binary VA: 0x960200 (SpawnGroup::~SpawnGroup)
+int sub_960200(void *groupRaw)
+{
+    SpawnGroupDestroy(static_cast<SpawnGroup *>(groupRaw));
+    return 0;
+}
+
+// Binary VA: 0x960e40 (std::vector<int>::push_back)
+char *g4_std::vector_int_id_9b8903::push_back(std::vector<int> *self, const int *value)
+{
+    return IntVectorPushBack(reinterpret_cast<G4VectorRaw *>(self), static_cast<int32_t>(*value));
+}
+
+// Binary VA: 0x961310 (std::vector<int>::vector(const&))
+void *g4_std::vector_int_id_9b8903::Construct(std::vector<int> *self, const std::vector<int> *other)
+{
+    return IntVectorCopyConstruct(
+        reinterpret_cast<G4VectorRaw *>(self),
+        reinterpret_cast<const G4VectorRaw *>(other));
+}
+
+// Binary VA: 0x9626e0 (SpawnGroup::SpawnGroup copy constructor)
+uint32_t *sub_9626E0(uint32_t *dstGroupRaw, uint32_t *srcGroupRaw)
+{
+    SpawnGroupCopyConstruct(
+        reinterpret_cast<SpawnGroup *>(dstGroupRaw),
+        reinterpret_cast<const SpawnGroup *>(srcGroupRaw));
+    return dstGroupRaw;
+}
+
+// Binary VA: 0x9627e0 (SpawnGroup::operator= copy assignment)
+uint32_t *sub_9627E0(uint32_t *dstGroupRaw, uint32_t *srcGroupRaw)
+{
+    return reinterpret_cast<uint32_t *>(SpawnGroupAssign(
+        reinterpret_cast<SpawnGroup *>(dstGroupRaw),
+        reinterpret_cast<const SpawnGroup *>(srcGroupRaw)));
+}

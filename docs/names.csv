@@ -926,17 +926,35 @@ x86_va,old_name,new_name,evidence,confidence
 0x8af910,g4r_8af910,Vehicle::AwardRespect,Vtable slot [67] at off_205E488; migrated from g4r_8af910,high
 0x8c10c0,g4r_8c10c0,Vehicle::getDistanceUpperSpeedThreshold,Vtable slot [171] at off_205E488; migrated from g4r_8c10c0 (keep virtual double),high
 0x8c1150,g4r_8c1150,Vehicle::getDistanceLowerSpeedThreshold,Vtable slot [170] at off_205E488; migrated from g4r_8c1150 (keep virtual double),high
+0x8db660,sub_8DB660,CoverObject::DBG_Draw,CoverObject vtable slot [7] at off_2063FC8 (no-op),high
 0x8dc960,g4r_8dc960,Jetpack::ComputeLift,Vtable slot [146] at off_20662C8; migrated from g4r_8dc960 (keep virtual double),high
+0x8dd1c0,sub_8DD1C0,CoverObject::PostLoadProperties,CoverObject vtable slot [1] at off_2063FC8; delegates to LevelObject::PostLoadProperties,high
 0x8ddab0,g4r_8ddab0,Boat::PostLoad,Vtable slot [162] at off_20654A8; migrated from g4r_8ddab0,high
+0x8ddf30,sub_8DDF30,CoverObject::GetRotation,CoverObject vtable slot [14] at off_2063FC8; returns m_attachNode rotation or m_rioRotation,high
+0x8de270,sub_8DE270,SpawnGroups::CopyStringVector,"x86 regparm(eax,edx) std::vector<std::string> copy ctor; called 129x exclusively by SpawnGroupManager::LoadSpawnGroups (0x940d80)",high
+0x8df400,sub_8DF400,CoverObject::PushStrafePoint,std::vector<GameObjectInterface*>::push_back helper called exclusively by CoverObject::PostLoad,high
 0x8e04a0,g4r_8e04a0,Airplane::Update,Vtable slot [6] at off_2065108; migrated from g4r_8e04a0,high
 0x8e0700,g4r_8e0700,Airplane::ComputeTurn,Vtable slot [144] at off_2065108; migrated from g4r_8e0700 (keep virtual double),high
 0x8e0920,g4r_8e0920,Helicopter::ComputeTilt,Vtable slot [145] at off_2065BA8; migrated from g4r_8e0920 (keep virtual double),high
+0x8e2b00,sub_8E2B00,CoverObject::PostLoad,CoverObject vtable slot [8] at off_2063FC8; resolves StrafePoint1 & StrafePoint2 via GameObjectManager,high
 0x8e2d20,g4r_8e2d20,Hovercraft::PostLoadProperties,Vtable slot [1] at off_2065F48; migrated from g4r_8e2d20,high
 0x8e2f10,g4r_8e2f10,Airplane::PostLoadProperties,Vtable slot [1] at off_2065108; migrated from g4r_8e2f10,high
 0x8e32b0,g4r_8e32b0,Jetpack::ComputeTilt,Vtable slot [145] at off_20662C8; migrated from g4r_8e32b0 (keep virtual double),high
 0x8e45a0,g4r_8e45a0,Helicopter::UpdateRotors,Vtable slot [210] at off_2065BA8; migrated from g4r_8e45a0,high
+0x8e47e0,sub_8E47E0,CoverObject::GetFront,CoverObject vtable slot [74] at off_2063FC8 (sret G4Vec3f); migrated from g4r_8e47e0,high
+0x8e48e0,sub_8E48E0,CoverObject::GetRight,CoverObject vtable slot [73] at off_2063FC8 (sret G4Vec3f); migrated from g4r_8e48e0,high
 0x8e4fd0,g4r_8e4fd0,Helicopter::setTransparent,Vtable slot [135] at off_2065BA8; migrated from g4r_8e4fd0,high
 0x8e51f0,g4r_8e51f0,Airplane::setTransparent,Vtable slot [135] at off_2065108; migrated from g4r_8e51f0,high
+0x8e58e0,sub_8E58E0,CoverObject::DeclareProperties,CoverObject vtable slot [0] at off_2063FC8; registers CoverType/StrafePoint1/StrafePoint2 XML properties,high
+0x8e5a00,sub_8E5A00,CoverObject::GetPosition,CoverObject vtable slot [13] at off_2063FC8 (sret G4Vec3f); returns m_attachNode bbox center/matrix pos or m_rioPosition,high
+0x8e88b0,sub_8E88B0,SpawnGroupManager::~SpawnGroupManager,D1 destructor at off_2064E00 [0]; destroys m_groups (stride 20 B) via SpawnGroup::~SpawnGroup,high
+0x8e8920,sub_8E8920,SpawnGroupManager::~SpawnGroupManager,D0 deleting destructor at off_2064E00 [1],high
+0x8efc10,sub_8EFC10,SpawnGroupManager::SetActiveTagFilters,Stores active SpawnGroupEntry tag hash & weight vector pointers into dword_20D70C0/dword_20D70B0,high
+0x8f4e30,sub_8F4E30,Exoskeleton::HasEquippedExoskeleton,Returns Character::m_exoskeleton (+0x14f8 / 5368) != nullptr,high
+0x8f4e40,sub_8F4E40,Exoskeleton::GetEquippedExoskeleton,Returns Character::m_exoskeleton (+0x14f8 / 5368),high
+0x8f71a0,sub_8F71A0,SpawnGroupManager::SpawnGroupManager,"C1 constructor for glf::Singleton<SpawnGroupManager> (unk_20D5118, off_2064E00)",high
+0x8f71e0,sub_8F71E0,SpawnGroupManager::FindGroupByName,Case-insensitive lookup in SpawnGroupManager::m_groups via glf::Stricmp on SpawnGroup::m_name,high
+0x8f7270,sub_8F7270,SpawnGroupManager::SelectWeightedEntry,Weighted random entry selection (lrand48 % totalWeight) returning SpawnGroupEntry+4 descriptor or &unk_20D6F9C,high
 0x8ff680,g4r_8ff680,Jetpack::Update,Vtable slot [6] at off_20662C8; migrated from g4r_8ff680,high
 0x900040,g4r_900040,Car::grabSceneNode,Vtable slot [20] at off_2065828; migrated from g4r_900040,high
 0x900b60,g4r_900b60,Helicopter::grabSceneNode,Vtable slot [20] at off_2065BA8; migrated from g4r_900b60,high
@@ -944,12 +962,42 @@ x86_va,old_name,new_name,evidence,confidence
 0x901500,g4r_901500,Boat::grabSceneNode,Vtable slot [20] at off_20654A8; migrated from g4r_901500,high
 0x9020a0,g4r_9020a0,Hovercraft::grabSceneNode,Vtable slot [20] at off_2065F48; migrated from g4r_9020a0,high
 0x902970,g4r_902970,Jetpack::grabSceneNode,Vtable slot [20] at off_20662C8; migrated from g4r_902970,high
+0x90a3f0,sub_90A3F0,Exoskeleton::UnequipFromCharacter,"Clears inventory lock flags, restores weapon and defaultHead/defaultTorso/defaultLegs meshes (#%s_%s-mesh-skin)",high
+0x90a6b0,sub_90A6B0,Exoskeleton::UnequipAndDestroy,"Calls Exoskeleton::UnequipFromCharacter, deletes Character+0x14f8 via vslot +12, and nulls slot",high
 0x90dd60,Jetpack::Unknown_90DD60,Jetpack::vslot160_v182_added,"Vtable slot [160] at off_20662C8; x86 proves post-explosion driver ejection using m_afterExplosionPlayer{Vertical,Horizontal,Angular}Velocity (+0x1f20..+0x1f28) and m_explosionCameraPreset (+0x1f2c); header keeps vslot160_v182_added",medium
 0x90f7d0,g4r_90f7d0,Jetpack::UpdateCarSounds,Vtable slot [95] at off_20662C8; migrated from g4r_90f7d0,high
+0x91b470,sub_91B470,Exoskeleton::DeclareProperties,Exoskeleton vtable slot [0] at off_2064168; registers module/useDefaultHead/weapon/resistances XML properties,high
+0x91ce80,sub_91CE80,SpawnGroup::AddEntry,Appends SpawnGroupEntry (40 B) to SpawnGroup::m_entries and increments SpawnGroup::m_totalWeight,high
+0x922740,sub_922740,GrenadeInventory::IsUnlimited,Reads GrenadeDefinition::m_unlimited (+8) from Inventory::m_grenadeMap (+0x1c),high
+0x9227c0,sub_9227C0,GrenadeInventory::SetUnlimited,Writes GrenadeDefinition::m_unlimited (+8) in Inventory::m_grenadeMap (+0x1c),high
+0x922840,sub_922840,GrenadeInventory::HasGrenade,Returns true if GrenadeDefinition::m_unlimited != 0 or m_count (G4SecureInt32) > 0,high
+0x9228f0,sub_9228F0,GrenadeInventory::GetCount,Returns GrenadeDefinition::m_count.GetValue() from Inventory::m_grenadeMap (+0x1c),high
+0x922a70,sub_922A70,GrenadeInventory::AddCount,"Clamps GrenadeDefinition count delta to [0, maxCount] when not unlimited and calls Inventory::SetGrenadeByOid (vslot +40)",high
+0x922b40,sub_922B40,GrenadeInventory::GetPlayerItemCount,Looks up StockItem::m_itemId (+4) in Player::m_inventory (+1132) grenade map; called by StockItem.cpp,high
+0x923770,sub_923770,Exoskeleton::EquipOnCharacter,"Applies exoskeleton mesh skins (mc_exoskeleton), equips m_weapon, binds m_owner handle, and locks inventory slots",high
+0x9239b0,sub_9239B0,CoverObject::AssignUser,"Detaches previous cover user (+0x1ec), binds Character+2184 handle to CoverObject, and sets m_user",high
+0x923ad0,sub_923AD0,Exoskeleton::Exoskeleton,"C1 constructor (off_2064168/off_20641AC, sizeof 0x90)",high
+0x923b50,sub_923B50,Exoskeleton::~Exoskeleton,Non-virtual thunk -12 to D0 at off_20641AC [1],high
+0x923b60,sub_923B60,Exoskeleton::~Exoskeleton,D0 deleting destructor at off_2064168 [3],high
+0x923c00,sub_923C00,Exoskeleton::~Exoskeleton,Non-virtual thunk -12 to D1 at off_20641AC [0],high
+0x923c10,sub_923C10,Exoskeleton::~Exoskeleton,D1 destructor at off_2064168 [2],high
+0x923ca0,sub_923CA0,Exoskeleton::EquipTemplateOnCharacter,"Destroys existing exoskeleton, allocates Exoskeleton(0x90), loads XML template, and calls EquipOnCharacter",high
+0x923e40,sub_923E40,Exoskeleton::EquipFromStockItem,Forwards ExoskeletonItem (+228 template name) to Exoskeleton::EquipTemplateOnCharacter; called by StockItem.cpp,high
+0x923e70,sub_923E70,CoverObject::~CoverObject,Non-virtual thunk -12 to D1 at off_206413C [0],high
+0x923e80,sub_923E80,CoverObject::~CoverObject,D1 destructor at off_2063FC8 [2],high
+0x923f90,sub_923F90,CoverObject::CoverObject,"C1 constructor (off_2063FC8/off_206413C, sizeof 0x21c)",high
+0x924140,sub_924140,CoverObject::AttachToVehicleById,"Resolves LevelObject by ID, sets CoverObject::m_coverVehicle (+0x214) and m_attachNode (+0x218)",high
+0x9242c0,sub_9242C0,CombatCollision::DestroyContacts,Destroys vector of 84-byte collision contact entries releasing embedded handles via sub_5459F0; called by ProcessPlayerContacts and Player::~Player,high
+0x924350,sub_924350,CombatCollision::ProcessPlayerContacts,Migrated from g4r_924350 (360L); runs QueryShapeSphere/QueryLinearCast MCPushFront collision contact processing for Player::Update,medium
+0x927cd0,sub_927CD0,CoverObject::~CoverObject,Non-virtual thunk -12 to D0 at off_206413C [1],high
+0x927ce0,sub_927CE0,CoverObject::~CoverObject,D0 deleting destructor at off_2063FC8 [3],high
+0x92d8c0,sub_92D8C0,CoverQuery::FindEligibleCovers,"Scans level objects with type==32 (CoverObject), filters eligible/ineligible lists, m_user, and m_coverVehicle",high
+0x92d9f0,sub_92D9F0,CoverQuery::FindBestCover,Scans eligible CoverObjects (type==32) and scores candidate positions/directions for Character cover selection,high
 0x935a20,g4r_935a20,Boat::UpdateVFX,Vtable slot [195] at off_20654A8; migrated from g4r_935a20,high
 0x935a80,g4r_935a80,Helicopter::UpdateVFX,Vtable slot [195] at off_2065BA8; migrated from g4r_935a80,high
 0x936bf0,g4r_936bf0,Jetpack::UpdateVFX,Vtable slot [195] at off_20662C8; migrated from g4r_936bf0,high
 0x939820,g4r_939820,Airplane::UpdateVFX,Vtable slot [195] at off_2065108; migrated from g4r_939820 (delete RecoveredGroupCFuncs.inl:707),high
+0x93a000,sub_93A000,SpawnGroupManager::PushGroup,"std::vector<SpawnGroup>::push_back (x86 regparm eax,edx); migrated from g4r_93a000",high
 0x93a3f0,g4r_93a3f0,Helicopter::CreateBody,Vtable slot [115] at off_2065BA8; migrated from g4r_93a3f0,high
 0x93b1f0,g4r_93b1f0,Car::CreateBody,Vtable slot [115] at off_2065828; migrated from g4r_93b1f0,high
 0x93c8f0,g4r_93c8f0,Boat::CreateBody,Vtable slot [115] at off_20654A8; migrated from g4r_93c8f0,high
@@ -957,7 +1005,27 @@ x86_va,old_name,new_name,evidence,confidence
 0x93e3b0,g4r_93e3b0,Jetpack::CreateBody,Vtable slot [115] at off_20662C8; migrated from g4r_93e3b0,high
 0x93f690,g4r_93f690,Inventory::Init,Inventory::Init vtable slot [2] at off_20643C8; migrated from g4r_93f690 (also exports Inventory_Init_93f690),high
 0x93fde0,g4r_93fde0,VehicleInventory::Init,VehicleInventory::Init vtable slot [2] at off_2064448; migrated from g4r_93fde0,high
+0x940410,sub_940410,SpawnGroupEntry::SpawnGroupEntry,"Cdecl constructor resolving objectName (sub_AB7AC0) and hashing tag strings (sub_5A5890, 0x50F5740)",high
+0x940c30,sub_940C30,SpawnGroupEntry::SpawnGroupEntry,GCC regparm(eax) IPA-CP clone of 0x940410; called 129x by SpawnGroupManager::LoadSpawnGroups,high
+0x940d80,sub_940D80,SpawnGroupManager::LoadSpawnGroups,"Migrated from 12,696-line g4r_940d80; populates all 129 SpawnGroup_* tables from 258 DataManager XML globals",high
 0x958890,g4r_958890,Helicopter::getElevation,Vtable slot [173] at off_2065BA8; migrated from g4r_958890,high
+0x95b7e0,sub_95B7E0,Exoskeleton::CopyFromCharacter,Unequips destination Character exoskeleton and copies source Character exoskeleton template or falls back to sub_95B620,high
+0x95ecc0,sub_95ECC0,CoverObject::GetRtti,CoverObject vtable slot [4] at off_2063FC8 -> &dword_20D70F4,high
+0x95ef50,sub_95EF50,Exoskeleton::GetRtti,Exoskeleton vtable slot [4] at off_2064168 -> &dword_20D70E0,high
+0x95ef70,sub_95EF70,Exoskeleton::PostLoadProperties,Exoskeleton vtable slot [1] at off_2064168 (no-op),high
+0x95ef80,sub_95EF80,Exoskeleton::GetPosition,"Exoskeleton vtable slot [13] at off_2064168 (sret G4Vec3f -> {0,0,0})",high
+0x95efa0,sub_95EFA0,Exoskeleton::GetRotation,Exoskeleton vtable slot [14] at off_2064168 -> &m_rotation,high
+0x95efb0,sub_95EFB0,Exoskeleton::getFrameActions,Exoskeleton vtable slot [9] at off_2064168 -> -1,high
+0x9601a0,sub_9601A0,SpawnGroupEntry::~SpawnGroupEntry,"Destroys 40-byte SpawnGroupEntry (m_tagWeights +0x1c, m_tagHashes +0x10, m_templateName +0x0c)",high
+0x960200,sub_960200,SpawnGroup::~SpawnGroup,"Destroys 20-byte SpawnGroup (m_entries +0x08 stride 40 B via SpawnGroupEntry::~SpawnGroupEntry, m_name +0x04)",high
+0x960e40,g4_std::vector_int_id_9b8903::push_back,SpawnGroups::PushInt,dynsym std::vector<int>::push_back; called 129x by LoadSpawnGroups,high
+0x961140,g4_std::vector_PhysicsCollisionInput_0c5c6a::Construct,CombatCollision::CopyPhysicsCollisionInputs,dynsym std::vector<PhysicsCollisionInput*>::vector(const&); migrated from g4r_961140,high
+0x961310,g4_std::vector_int_id_9b8903::Construct,SpawnGroups::CopyIntVector,dynsym std::vector<int>::vector(const&); migrated from g4r_961310,high
+0x9614c0,g4_std::map_int_GrenadeDefinition_e33f47::opIndex,GrenadeInventory::MapOperatorIndex,"dynsym std::map<int, GrenadeDefinition>::operator[]",high
+0x961c90,g4_std::vector_CoverObject_0ba46b::M_insert_aux,CoverQuery::InsertCoverObjectAux,dynsym std::vector<CoverObject*>::_M_insert_aux,high
+0x961e50,g4_std::Rb_tree_int_pair_int_const_Grena_9fd8e2::M_erase,GrenadeInventory::EraseGrenadeTree,"dynsym std::_Rb_tree<int, pair<const int, GrenadeDefinition>>::_M_erase",high
+0x9626e0,sub_9626E0,SpawnGroup::SpawnGroup,Copy constructor for 20-byte SpawnGroup; migrated from g4r_9626e0,high
+0x9627e0,sub_9627E0,SpawnGroup::operator=,"Correction to spec.md §5 (InsertGroupAux): x86 0x9627e0 copy-assigns m_totalWeight (+0x00), m_name (+0x04 via assign_str), and m_entries (+0x08 vector<SpawnGroupEntry>::operator= with self-assign check and SpawnGroupEntryDestroy on shrink)",high
 0x964d20,sub_964D20,WantedLevelManager::~WantedLevelManager,Non-virtual thunk -8 to D1 destructor at off_206693C +0x00 (IUpdatable subobject),high
 0x964d30,sub_964D30,WantedLevelManager::~WantedLevelManager,Complete destructor D1 at off_2066928 +0x00; registered with __cxa_atexit for singleton dword_20D3BC0,high
 0x9657a0,sub_9657A0,WantedLevelManager::~WantedLevelManager,Non-virtual thunk -8 to D0 deleting destructor at off_206693C +0x04,high
