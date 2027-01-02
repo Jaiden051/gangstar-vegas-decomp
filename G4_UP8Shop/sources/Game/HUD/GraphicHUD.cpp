@@ -6,8 +6,8 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #include <new>
-
 
 // ============================================================================
 // IGraphicHUD / GraphicHUD
@@ -44,265 +44,255 @@ GraphicHUD::~GraphicHUD()
 {
 }
 
+// Binary VA: 0x801be0
+void GraphicHUD::Initialize()
+{
+    if (m_impl != nullptr)
+        m_impl->Initialize();
+}
+
+// Binary VA: 0x801c00
+void GraphicHUD::Finalize()
+{
+    if (m_impl != nullptr)
+        m_impl->Finalize();
+}
+
+// Binary VA: 0x801c20
+void GraphicHUD::ReleaseControllerId(int32_t controllerId)
+{
+    if (m_impl != nullptr)
+        m_impl->ReleaseControllerId(controllerId);
+}
+
+// Binary VA: 0x801c50
+void GraphicHUD::SetVisible(const char *elementName, bool visible, const char *subElementName)
+{
+    if (m_impl != nullptr)
+        m_impl->SetVisible(elementName, visible, subElementName);
+}
+
+// Binary VA: 0x801c90
+bool GraphicHUD::IsVisible(const char *elementName, const char *subElementName)
+{
+    return (m_impl != nullptr) ? m_impl->IsVisible(elementName, subElementName) : false;
+}
+
+// Binary VA: 0x801cc0
+void GraphicHUD::CallMethod(const char *elementName, const char *methodName, const int32_t &argc,
+                            const char *subElementName, const int32_t *args)
+{
+    if (m_impl != nullptr)
+        m_impl->CallMethod(elementName, methodName, argc, subElementName, args);
+}
+
+// Binary VA: 0x801d10
+void GraphicHUD::Execute(const char *frameLabel, bool shouldPlay, const char *elementName, const char *subElementName)
+{
+    if (m_impl != nullptr)
+        m_impl->Execute(frameLabel, shouldPlay, elementName, subElementName);
+}
+
+// Binary VA: 0x801d60
+int32_t GraphicHUD::GetValue(const char *propertyName, const char *elementName,
+                             const char *subElementName, bool readFromParent)
+{
+    return (m_impl != nullptr) ? m_impl->GetValue(propertyName, elementName, subElementName, readFromParent) : -1;
+}
+
+// Binary VA: 0x801db0
+void GraphicHUD::GetBound(const char *elementName, bool useWorldBound, G4Rectf &outRect, const char *subElementName)
+{
+    if (m_impl != nullptr)
+        m_impl->GetBound(elementName, useWorldBound, outRect, subElementName);
+}
+
+// Binary VA: 0x801e00
+void GraphicHUD::SetTransparency(const char *elementName, float alpha, const char *subElementName)
+{
+    if (m_impl != nullptr)
+        m_impl->SetTransparency(elementName, alpha, subElementName);
+}
+
+// Binary VA: 0x801e40
+void GraphicHUD::InitElement(const char *elementName, const char *subElementName)
+{
+    if (m_impl != nullptr)
+        m_impl->InitElement(elementName, subElementName);
+}
+
+// Binary VA: 0x801e70
+void GraphicHUD::SetPosition(float x, float y, const char *elementName, const char *subElementName)
+{
+    if (m_impl != nullptr)
+        m_impl->SetPosition(x, y, elementName, subElementName);
+}
+
+// Binary VA: 0x801eb0
+void GraphicHUD::GlobalToLocal(const char *elementName, int32_t x, int32_t y,
+                               int32_t &outX, int32_t &outY, bool useParent)
+{
+    if (m_impl != nullptr)
+        m_impl->GlobalToLocal(elementName, x, y, outX, outY, useParent);
+}
+
+// Binary VA: 0x801f00
+void GraphicHUD::LocalToGlobal(const char *elementName, int32_t x, int32_t y,
+                               int32_t &outX, int32_t &outY, bool useSingleParent)
+{
+    if (m_impl != nullptr)
+        m_impl->LocalToGlobal(elementName, x, y, outX, outY, useSingleParent);
+}
+
+// Binary VA: 0x801f50
+void GraphicHUD::RegisterTouchEvent(const char *elementName, HudElement *element, const char *subElementName)
+{
+    if (m_impl != nullptr)
+        m_impl->RegisterTouchEvent(elementName, element, subElementName);
+}
+
+// Binary VA: 0x801f90
+bool GraphicHUD::SetWorldToScreenPosition(const G4Vec3f &worldPos, const char *elementName,
+                                          bool clampToViewport, void *smoothHistory)
+{
+    // Original v1.8.2f behavior: does not null-check m_impl before dispatching.
+    return m_impl->SetWorldToScreenPosition(worldPos, elementName, clampToViewport, smoothHistory);
+}
+
+// Binary VA: 0x801fd0
+void GraphicHUD::GetViewport(G4Rectf &outRect)
+{
+    if (m_impl != nullptr)
+        m_impl->GetViewport(outRect);
+}
+
 // ============================================================================
-// Moved verbatim from TU11_SwfHudAndMinimap.cpp (Stage 1 Wave 2A Move)
+// Stage 1 temporary ABI bridges for unmigrated external & Recovered/*.c callers
 // ============================================================================
-// ----------------------------------------------------------------------------
-// Function: sub_801BA0  (binary VA: 0x801ba0)
-// Original: sub_801BA0
-// ----------------------------------------------------------------------------
-uint32_t * sub_801BA0(uint32_t *a1, int a2)
+
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+uint32_t *sub_801BA0(uint32_t *self, int impl)
 {
-  new (a1) GraphicHUD(reinterpret_cast<IGraphicHUD *>(static_cast<uintptr_t>(a2)));
-  return a1;
+    new (self) GraphicHUD(reinterpret_cast<IGraphicHUD *>(static_cast<uintptr_t>(impl)));
+    return self;
 }
 
-
-
-// ============================================================================
-// Address:   0x801be0 (size: 27 bytes)
-// Symbol:    sub_801BE0
-// Demangled: sub_801BE0
-// ============================================================================
-int (***sub_801BE0(int a1))(uint32_t)
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+int (***sub_801BE0(int self))(uint32_t)
 {
-  int (***result)(uint32_t);
-
-  result = *(int (****)(uint32_t))(a1 + 4);
-  if ( result != nullptr )
-    return (int (***)(uint32_t))(**result)(*(uint32_t *)(a1 + 4));
-  return result;
-}
-// ----------------------------------------------------------------------------
-// Function: sub_801C00  (binary VA: 0x801c00)
-// Original: sub_801C00
-// ----------------------------------------------------------------------------
-int sub_801C00(int a1)
-{
-  int result;
-
-  result = *(uint32_t *)(a1 + 4);
-  if ( result != 0 )
-    return (*(int (**)(uint32_t))(*(uint32_t *)result + 4))(*(uint32_t *)(a1 + 4));
-  return result;
+    reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(self))->Initialize();
+    return nullptr;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_801C20  (binary VA: 0x801c20)
-// Original: sub_801C20
-// ----------------------------------------------------------------------------
-int sub_801C20(int a1, int a2)
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+int sub_801C20(int self, int controllerId)
 {
-  int result;
-
-  result = *(uint32_t *)(a1 + 4);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 8, a2);
-  return result;
+    reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(self))->ReleaseControllerId(controllerId);
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_801C50  (binary VA: 0x801c50)
-// Original: sub_801C50
-// ----------------------------------------------------------------------------
-int sub_801C50(const void *a1_raw, const void *a2, uint8_t a3, int a4)
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+int sub_801C50(const void *self, const void *elementName, uint8_t visible, int subElementName)
 {
-  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
-  int result;
-
-  result = *(uint32_t *)(a1 + 4);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 12, a2, a3, a4);
-  return result;
+    reinterpret_cast<GraphicHUD *>(const_cast<void *>(self))->SetVisible(
+        static_cast<const char *>(elementName), visible != 0,
+        reinterpret_cast<const char *>(static_cast<uintptr_t>(subElementName)));
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_801C90  (binary VA: 0x801c90)
-// Original: sub_801C90
-// ----------------------------------------------------------------------------
-int sub_801C90(int a1, int a2, int a3)
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+int sub_801C90(int self, int elementName, int subElementName)
 {
-  int v3;
-  int result;
-
-  v3 = *(uint32_t *)(a1 + 4);
-  result = 0;
-  if ( v3 != 0 )
-    return G4_VCALL<int>(v3, 16, a2, a3);
-  return result;
+    return reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(self))->IsVisible(
+        reinterpret_cast<const char *>(static_cast<uintptr_t>(elementName)),
+        reinterpret_cast<const char *>(static_cast<uintptr_t>(subElementName))) ? 1 : 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_801CC0  (binary VA: 0x801cc0)
-// Original: sub_801CC0
-// ----------------------------------------------------------------------------
-int sub_801CC0(int a1, int a2, int a3, int a4, int a5, int a6)
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+int sub_801CC0(int self, int elementName, int methodName, int argcPtr, int subElementName, int argsPtr)
 {
-  int result;
-
-  result = *(uint32_t *)(a1 + 4);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 20, a2, a3, a4, a5, a6);
-  return result;
+    reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(self))->CallMethod(
+        reinterpret_cast<const char *>(static_cast<uintptr_t>(elementName)),
+        reinterpret_cast<const char *>(static_cast<uintptr_t>(methodName)),
+        *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(argcPtr)),
+        reinterpret_cast<const char *>(static_cast<uintptr_t>(subElementName)),
+        reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(argsPtr)));
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_801D10  (binary VA: 0x801d10)
-// Original: sub_801D10
-// ----------------------------------------------------------------------------
-int sub_801D10(const void *a1_raw, const void *a2, uint8_t a3, const void *a4, int a5)
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+int sub_801D10(const void *self, const void *frameLabel, uint8_t shouldPlay,
+               const void *elementName, int subElementName)
 {
-  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
-  int result;
-
-  result = *(uint32_t *)(a1 + 4);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 24, a2, a3, a4, a5);
-  return result;
+    reinterpret_cast<GraphicHUD *>(const_cast<void *>(self))->Execute(
+        static_cast<const char *>(frameLabel), shouldPlay != 0,
+        static_cast<const char *>(elementName),
+        reinterpret_cast<const char *>(static_cast<uintptr_t>(subElementName)));
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_801D60  (binary VA: 0x801d60)
-// Original: sub_801D60
-// ----------------------------------------------------------------------------
-int sub_801D60(int a1, int a2, int a3, int a4, uint8_t a5)
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+int sub_801D60(int self, int propertyName, int elementName, int subElementName, uint8_t readFromParent)
 {
-  int v5;
-
-  v5 = *(uint32_t *)(a1 + 4);
-  if ( v5 != 0 )
-    return G4_VCALL<int>(v5, 76, a2, a3, a4, a5);
-  else
-    return -1;
+    return reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(self))->GetValue(
+        reinterpret_cast<const char *>(static_cast<uintptr_t>(propertyName)),
+        reinterpret_cast<const char *>(static_cast<uintptr_t>(elementName)),
+        reinterpret_cast<const char *>(static_cast<uintptr_t>(subElementName)),
+        readFromParent != 0);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_801DB0  (binary VA: 0x801db0)
-// Original: sub_801DB0
-// ----------------------------------------------------------------------------
-int sub_801DB0(int a1, int a2, uint8_t a3, int a4, int a5)
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+int sub_801E70(const void *self, int xBits, int yBits, const void *elementName, const void *subElementName)
 {
-  int result;
-
-  result = *(uint32_t *)(a1 + 4);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 80, a2, a3, a4, a5);
-  return result;
+    float x = 0.0f;
+    float y = 0.0f;
+    std::memcpy(&x, &xBits, sizeof(x));
+    std::memcpy(&y, &yBits, sizeof(y));
+    reinterpret_cast<GraphicHUD *>(const_cast<void *>(self))->SetPosition(
+        x, y, static_cast<const char *>(elementName), static_cast<const char *>(subElementName));
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_801E00  (binary VA: 0x801e00)
-// Original: sub_801E00
-// ----------------------------------------------------------------------------
-int sub_801E00(int a1, int a2, int a3, int a4)
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+int sub_801EB0(int self, int elementName, int x, int y, int outXPtr, int outYPtr, uint8_t useParent)
 {
-  int result;
-
-  result = *(uint32_t *)(a1 + 4);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 48, a2, a3, a4);
-  return result;
+    reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(self))->GlobalToLocal(
+        reinterpret_cast<const char *>(static_cast<uintptr_t>(elementName)),
+        x, y,
+        *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(outXPtr)),
+        *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(outYPtr)),
+        useParent != 0);
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_801E40  (binary VA: 0x801e40)
-// Original: sub_801E40
-// ----------------------------------------------------------------------------
-int sub_801E40(int a1, int a2, int a3)
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+int sub_801F00(int self, int elementName, int x, int y, int outXPtr, int outYPtr, uint8_t useSingleParent)
 {
-  int result;
-
-  result = *(uint32_t *)(a1 + 4);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 28, a2, a3);
-  return result;
+    reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(self))->LocalToGlobal(
+        reinterpret_cast<const char *>(static_cast<uintptr_t>(elementName)),
+        x, y,
+        *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(outXPtr)),
+        *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(outYPtr)),
+        useSingleParent != 0);
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_801E70  (binary VA: 0x801e70)
-// Original: sub_801E70
-// ----------------------------------------------------------------------------
-int sub_801E70(const void *a1_ptr, int a2, int a3, const void *a4_ptr, const void *a5_ptr)
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+int sub_801F90(int self, int worldPosPtr, int elementName, uint8_t clampToViewport, int smoothHistoryPtr)
 {
-  int a5 = (int)(uintptr_t)a5_ptr;
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int a4 = (int)(uintptr_t)a4_ptr;
-  int result;
-
-  result = *(uint32_t *)(a1 + 4);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 52, a2, a3, a4, a5);
-  return result;
+    return reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(self))->SetWorldToScreenPosition(
+        *reinterpret_cast<const G4Vec3f *>(static_cast<uintptr_t>(worldPosPtr)),
+        reinterpret_cast<const char *>(static_cast<uintptr_t>(elementName)),
+        clampToViewport != 0,
+        reinterpret_cast<void *>(static_cast<uintptr_t>(smoothHistoryPtr))) ? 1 : 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_801EB0  (binary VA: 0x801eb0)
-// Original: sub_801EB0
-// ----------------------------------------------------------------------------
-int sub_801EB0(int a1, int a2, int a3, int a4, int a5, int a6, uint8_t a7)
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+int sub_801FD0(int self, int outRectPtr)
 {
-  int result;
-
-  result = *(uint32_t *)(a1 + 4);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 32, a2, a3, a4, a5, a6, a7);
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_801F00  (binary VA: 0x801f00)
-// Original: sub_801F00
-// ----------------------------------------------------------------------------
-int sub_801F00(int a1, int a2, int a3, int a4, int a5, int a6, uint8_t a7)
-{
-  int result;
-
-  result = *(uint32_t *)(a1 + 4);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 36, a2, a3, a4, a5, a6, a7);
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_801F50  (binary VA: 0x801f50)
-// Original: sub_801F50
-// ----------------------------------------------------------------------------
-int sub_801F50(int a1, int a2, int a3, int a4)
-{
-  int result;
-
-  result = *(uint32_t *)(a1 + 4);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 56, a2, a3, a4);
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_801F90  (binary VA: 0x801f90)
-// Original: sub_801F90
-// ----------------------------------------------------------------------------
-int sub_801F90(int a1, int a2, int a3, uint8_t a4, int a5)
-{
-  return (*(int (**)(uint32_t, int, int, uint32_t, int))(**(uint32_t **)(a1 + 4) + 60))(
-           *(uint32_t *)(a1 + 4),
-           a2,
-           a3,
-           a4,
-           a5);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_801FD0  (binary VA: 0x801fd0)
-// Original: sub_801FD0
-// ----------------------------------------------------------------------------
-int sub_801FD0(int a1, int a2)
-{
-  int result;
-
-  result = *(uint32_t *)(a1 + 4);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 64, a2);
-  return result;
+    reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(self))->GetViewport(
+        *reinterpret_cast<G4Rectf *>(static_cast<uintptr_t>(outRectPtr)));
+    return 0;
 }
 
 // === P3A_VTABLE_BIND_BEGIN (Moved from CoreAppBridges.cpp) ===

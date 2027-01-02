@@ -1,14 +1,51 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Core/Utils/G4SecureInt32.h"
 #include "GlfLegacyDecls.h"
 #include "Game/HUD/GraphicHUD.h"
-#include <new>
 #include "Game/HUD/HudGauges.h"
 
-// Recovered bodies (sources/Recovered)
-extern "C" int32_t g4r_7f7620(void *g4p_a1);
-extern "C" int32_t g4r_7fcf90(void *g4p_a1);
-extern "C" int32_t g4r_7f8810(void *g4p_a1);
-extern "C" int32_t g4r_7f6710(void *g4p_a1);
+#include <new>
+
+namespace {
+
+constexpr int32_t kLowHealthBlinkThreshold = 24;
+
+inline IGraphicHUD *AsGraphicHud(uint32_t rawHud)
+{
+    return reinterpret_cast<IGraphicHUD *>(static_cast<uintptr_t>(rawHud));
+}
+
+inline uint8_t *GetPlayerCharacter()
+{
+    return reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(sub_8F0680())); // G4_PTR32
+}
+
+inline int32_t ReadSecureInt(const uint8_t *fieldPtr)
+{
+    return reinterpret_cast<const G4SecureInt32 *>(fieldPtr)->GetRawValue();
+}
+
+inline int32_t GetArmorPercent(const uint8_t *player)
+{
+    const int32_t currentArmor = ReadSecureInt(player + 1852);
+    const int32_t maxArmor = ReadSecureInt(player + 1860);
+    return (100 * currentArmor) / maxArmor;
+}
+
+inline int GetLevelProgressionManager()
+{
+    if (byte_20D3C30 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D3C30)) != 0)
+    {
+        sub_630BF0(&dword_20D3C40);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D3C30));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_6467F0), &dword_20D3C40, &unk_20D1280);
+    }
+    return (byte_20D3C44 == 0)
+        ? static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D3C40)) // G4_PTR32
+        : 0;
+}
+
+} // namespace
 
 // ============================================================================
 // HealthBar
@@ -42,7 +79,35 @@ void HealthBar::update(int dt)
 // Binary VA: 0x7f7620
 void HealthBar::Poke()
 {
-    g4r_7f7620(this);
+    uint8_t *player = GetPlayerCharacter();
+    if (player == nullptr)
+        return;
+
+    const int32_t currentHealth = ReadSecureInt(player + 288);
+    const int32_t maxHealth = ReadSecureInt(player + 280);
+    int32_t healthPercent = (100 * currentHealth) / maxHealth;
+    if (healthPercent > 100)
+        healthPercent = 100;
+    if (healthPercent < 0)
+        healthPercent = 0;
+
+    if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+        ig->SetValue("value", static_cast<float>(healthPercent), m_name, "Bar_mc.Indicator_mc");
+
+    float blinkState = 1.0f;
+    if (healthPercent > kLowHealthBlinkThreshold)
+    {
+        Gauge::Poke();
+        m_isLowHealthBlinking = false;
+        blinkState = 0.0f;
+    }
+    else
+    {
+        m_isLowHealthBlinking = true;
+    }
+
+    if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+        ig->SetValue("blink", blinkState, m_name, "Bar_mc.Indicator_mc");
 }
 
 // ============================================================================
@@ -74,13 +139,51 @@ void ArmorBar::update(int dt)
 // Binary VA: 0x7fcf90
 void ArmorBar::Poke()
 {
-    g4r_7fcf90(this);
+    uint8_t *player = GetPlayerCharacter();
+    if (player == nullptr)
+        return;
+
+    const int32_t armorPercent = GetArmorPercent(player);
+    if (armorPercent <= 0)
+    {
+        if (isVisible())
+            hide();
+        return;
+    }
+
+    const float clampedPercent = (armorPercent > 100) ? 100.0f : static_cast<float>(armorPercent);
+    if (!isVisible())
+        show();
+
+    Gauge::Poke();
+
+    if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+    {
+        ig->SetValue("value", clampedPercent, m_name, "Bar_mc.Indicator_mc_glow");
+        if (IGraphicHUD *ig2 = AsGraphicHud(getIGraphicHud()))
+        {
+            ig2->SetValue("visible", 1.0f, m_name, "Bar_mc.Indicator_mc_glow");
+            if (IGraphicHUD *ig3 = AsGraphicHud(getIGraphicHud()))
+                ig3->SetValue("value", clampedPercent, m_name, "Bar_mc.Indicator_mc");
+        }
+    }
 }
 
 // Binary VA: 0x7f8810
 void ArmorBar::OnShow()
 {
-    g4r_7f8810(this);
+    uint8_t *player = GetPlayerCharacter();
+    if (player == nullptr)
+        return;
+
+    if (GetArmorPercent(player) <= 0 && isVisible())
+    {
+        hide();
+    }
+    else
+    {
+        Poke();
+    }
 }
 
 // ============================================================================
@@ -112,52 +215,55 @@ void RespectBar::update(int dt)
 // Binary VA: 0x7f6710
 void RespectBar::Poke()
 {
-    g4r_7f6710(this);
+    uint8_t *player = GetPlayerCharacter();
+    if (player == nullptr)
+        return;
+
+    const int32_t currentXp = ReadSecureInt(player + 5468);
+    const int levelMgr = GetLevelProgressionManager();
+    const int32_t currentLevel = sub_631600(levelMgr, currentXp);
+    const int32_t levelStartXp = sub_631660(GetLevelProgressionManager(), currentLevel);
+    const int32_t nextLevelXp = sub_631660(GetLevelProgressionManager(), currentLevel + 1);
+    if (nextLevelXp == levelStartXp)
+        return;
+
+    if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+    {
+        int32_t progressPercent = static_cast<int32_t>(
+            (static_cast<float>(currentXp - levelStartXp) / static_cast<float>(nextLevelXp - levelStartXp)) * 100.0f);
+        if (progressPercent > 100)
+            progressPercent = 100;
+        if (progressPercent < 0)
+            progressPercent = 0;
+
+        ig->SetValue("value", static_cast<float>(progressPercent), m_name, "Bar_mc.Indicator_mc");
+    }
+
+    Gauge::Poke();
 }
 
-
-// ============================================================================
-// Moved verbatim from TU11_SwfHudAndMinimap.cpp (Stage 1 Wave 2A Move)
-// ============================================================================
-
-// Address:   0x7fc7a0 (size: 118 bytes)
-// Symbol:    sub_7FC7A0
-// Demangled: HealthBar::HealthBar(GraphicHUD*, const char*)
-// ============================================================================
-int (**sub_7FC7A0(int a1, int a2, char *a3))(int)
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+int (**sub_7FC7A0(int self, int hud, char *name))(int)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) HealthBar(
-      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
-      a3);
-  return nullptr;
+    new (reinterpret_cast<void *>(static_cast<uintptr_t>(self))) HealthBar(
+        reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(hud)), name);
+    return nullptr;
 }
 
-
-// ============================================================================
-// Address:   0x7fc820 (size: 114 bytes)
-// Symbol:    sub_7FC820
-// Demangled: ArmorBar::ArmorBar(GraphicHUD*, const char*)
-// ============================================================================
-int (**sub_7FC820(int a1, int a2, char *a3))(int)
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+int (**sub_7FC820(int self, int hud, char *name))(int)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) ArmorBar(
-      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
-      a3);
-  return nullptr;
+    new (reinterpret_cast<void *>(static_cast<uintptr_t>(self))) ArmorBar(
+        reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(hud)), name);
+    return nullptr;
 }
 
-
-// ============================================================================
-// Address:   0x7fc8a0 (size: 114 bytes)
-// Symbol:    sub_7FC8A0
-// Demangled: RespectBar::RespectBar(GraphicHUD*, const char*)
-// ============================================================================
-int (**sub_7FC8A0(int a1, int a2, char *a3))(int)
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+int (**sub_7FC8A0(int self, int hud, char *name))(int)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) RespectBar(
-      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
-      a3);
-  return nullptr;
+    new (reinterpret_cast<void *>(static_cast<uintptr_t>(self))) RespectBar(
+        reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(hud)), name);
+    return nullptr;
 }
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===

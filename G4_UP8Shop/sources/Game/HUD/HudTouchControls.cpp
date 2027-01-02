@@ -3,21 +3,27 @@
 #include "GlitchVideoLegacyDecls.h"
 #include "gameswf/GameSwfLegacyDecls.h"
 #include "Game/HUD/GraphicHUD.h"
-#include <new>
 #include "Game/HUD/HudTouchControls.h"
 
 #include <cmath>
+#include <cstdlib>
 #include <cstring>
+#include <new>
 
-extern "C" {
-char g4r_80c490(void *g4p_a1);
-uint32_t *g4r_8003f0(uint8_t *g4p_a1, const void *g4p_a2);
-int32_t g4r_808f10(void);
-int16_t *g4r_7f3d70(void *g4p_a1, int32_t g4p_a2);
-int32_t g4r_7f4c00(void *g4p_a1);
-}
+// Defined in NativeRwData_3C1.cpp (g4_rw_020d65f0 + 48), not declared in GlobalSymbols.h.
+extern "C" uint8_t byte_20D6620;
 
 namespace {
+
+constexpr int kMaxTouchControllers = 4;
+constexpr int kObjectHitMarginPx = 10;
+
+inline uint32_t FloatToBits(float value)
+{
+    uint32_t bits = 0;
+    std::memcpy(&bits, &value, sizeof(bits));
+    return bits;
+}
 
 inline int *GetHudManagerSingleton()
 {
@@ -25,7 +31,7 @@ inline int *GetHudManagerSingleton()
     {
         sub_82DAB0(&dword_20D49A0);
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4980));
-        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_835490), &dword_20D49A0, &unk_20D1280);
+        __cxa_atexit(+[](void *p) { sub_835490(p); }, &dword_20D49A0, &unk_20D1280);
     }
     return (byte_20D49A8 == 0) ? reinterpret_cast<int *>(&dword_20D49A0) : nullptr;
 }
@@ -36,9 +42,185 @@ inline int *GetEventManagerSingleton()
     {
         sub_A6BF60(&dword_20D54A0);
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5480));
-        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_A732E0), &dword_20D54A0, &unk_20D1280);
+        __cxa_atexit(+[](void *p) { sub_A732E0(p); }, &dword_20D54A0, &unk_20D1280);
     }
     return (byte_20D54A8 == 0) ? reinterpret_cast<int *>(&dword_20D54A0) : nullptr;
+}
+
+inline uint32_t *GetCameraManagerSingleton()
+{
+    if (byte_20D4E40 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4E40)) != 0)
+    {
+        sub_9C9CC0(&unk_20D4E60);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4E40));
+        __cxa_atexit(+[](void *p) { sub_992750(p); }, &unk_20D4E60, &unk_20D1280);
+    }
+    return (byte_20D4E64 == 0) ? reinterpret_cast<uint32_t *>(&unk_20D4E60) : nullptr;
+}
+
+inline float *GetMenuManagerSingletonFloat()
+{
+    if (byte_20D2D50 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2D50)) != 0)
+    {
+        sub_7D7730(&unk_20D2D60);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2D50));
+        __cxa_atexit(+[](void *p) { sub_77E4C0(p); }, &unk_20D2D60, &unk_20D1280);
+    }
+    return (byte_20D2D64 == 0) ? reinterpret_cast<float *>(&unk_20D2D60) : nullptr;
+}
+
+inline void EnsureCombatStateSingleton()
+{
+    if (byte_20D32F8 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D32F8)) != 0)
+    {
+        sub_A728F0(unk_20D3300);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D32F8));
+        __cxa_atexit(
+            +[](void *p) { sub_545B10(static_cast<int>(reinterpret_cast<uintptr_t>(p))); },
+            unk_20D3300,
+            &unk_20D1280);
+    }
+}
+
+inline uint32_t GetSceneProjectionService()
+{
+    const uint32_t appObj = *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(dword_20DDDC0) + 832u);
+    const uint32_t renderCtx = *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(appObj) + 16u);
+    return *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(renderCtx) + 28u);
+}
+
+inline void RetainIntrusiveRef(uint32_t *obj)
+{
+    if (obj != nullptr)
+    {
+        const int32_t baseOffset = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(*obj) - 16u);
+        uint32_t *refCount = reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(obj) + baseOffset + 4);
+        __sync_add_and_fetch(refCount, 1u);
+    }
+}
+
+inline void ReleaseIntrusiveRef(uint32_t *obj)
+{
+    if (obj != nullptr)
+    {
+        const int32_t baseOffset = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(*obj) - 16u);
+        uint32_t *refBase = reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(obj) + baseOffset);
+        if (__sync_fetch_and_add(refBase + 1, 0xFFFFFFFFu) == 1u)
+        {
+            G4_VCALL<void>(refBase, 8);
+            G4_VCALL<void>(refBase, 4);
+        }
+    }
+}
+
+inline G4Vec3f GetObjectPosition(void *obj)
+{
+    G4Vec3f pos{0.0f, 0.0f, 0.0f};
+    using GetPosFn = void (*)(G4Vec3f *, void *);
+    const auto fn = *reinterpret_cast<GetPosFn *>(*reinterpret_cast<uintptr_t *>(obj) + 52u);
+    fn(&pos, obj);
+    return pos;
+}
+
+inline int32_t GetDeviceViewportWidth()
+{
+    const uintptr_t dev = static_cast<uintptr_t>(sub_B97E20());
+    const uintptr_t disp = *reinterpret_cast<const uint32_t *>(dev + 304u);
+    return *reinterpret_cast<const int32_t *>(disp + 48u) + *reinterpret_cast<const int32_t *>(disp + 12u);
+}
+
+inline int32_t GetDeviceViewportHeight()
+{
+    const uintptr_t dev = static_cast<uintptr_t>(sub_B97E20());
+    const uintptr_t disp = *reinterpret_cast<const uint32_t *>(dev + 304u);
+    return *reinterpret_cast<const int32_t *>(disp + 52u) + *reinterpret_cast<const int32_t *>(disp + 16u);
+}
+
+inline const char *GetHudElementName(const HudElement *elem)
+{
+    return reinterpret_cast<const char *>(elem) + 0x18;
+}
+
+struct RaycastDebugBox {
+    int32_t m_data[6];
+};
+static_assert(sizeof(RaycastDebugBox) == 24, "RaycastDebugBox size mismatch");
+
+struct PhysicsRaycastHit {
+    uint32_t m_field00;
+    uint32_t m_body;
+    uint32_t m_rest[19];
+};
+static_assert(sizeof(PhysicsRaycastHit) == 84, "PhysicsRaycastHit size mismatch");
+
+struct PhysicsRaycastHitVector {
+    PhysicsRaycastHit *m_start;
+    PhysicsRaycastHit *m_finish;
+    PhysicsRaycastHit *m_endOfStorage;
+};
+
+// Shared implementation for HudScreen::endDrag() and temporary bridge sub_808F10().
+void EndCameraDragImpl()
+{
+    uint32_t *camMgr = GetCameraManagerSingleton();
+    const uint32_t camMode = camMgr[4];
+
+    if (camMode == 1u || camMode == 2u)
+    {
+        sub_82B830(static_cast<int>(reinterpret_cast<uintptr_t>(GetHudManagerSingleton())), 0, -1);
+
+        auto *player = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_8F0680()));
+        auto *vehicle = G4_VCALL<uint32_t *>(player, 456);
+        if (vehicle == nullptr)
+            return;
+
+        const uint32_t stateLo = player[468];
+        const uint32_t stateHi = player[469];
+        const bool isDrivingValid =
+            (stateLo & 0x100u) != 0 &&
+            static_cast<int32_t>(stateLo) >= 0 &&
+            (stateHi & 1u) == 0 &&
+            (stateHi & 4u) == 0;
+
+        if (isDrivingValid && static_cast<uint8_t>(sub_C170A0(vehicle)) != 0 && vehicle[188] == 0u)
+        {
+            const float blendTime = *reinterpret_cast<const float *>(static_cast<uintptr_t>(dword_20DA1B0) + 64u);
+            auto *camCtrl = reinterpret_cast<float *>(sub_5F2A60());
+            camCtrl[2] = blendTime;
+
+            const uint32_t vehCamType = G4_VCALL<uint32_t>(vehicle, 568);
+            sub_9CB030(
+                static_cast<int>(reinterpret_cast<uintptr_t>(sub_5F2A60())),
+                vehCamType,
+                static_cast<int>(reinterpret_cast<uintptr_t>(vehicle)),
+                blendTime,
+                0,
+                1u,
+                0,
+                static_cast<int>(FloatToBits(1.0f)));
+        }
+    }
+    else if (sub_9742A0(camMgr, 0))
+    {
+        auto *player = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(sub_8F0680()));
+        if ((player[1872] & 1u) == 0)
+        {
+            const float blendTime = *reinterpret_cast<const float *>(static_cast<uintptr_t>(dword_20DA1B0) + 64u);
+            auto *camCtrl = reinterpret_cast<float *>(sub_5F2A60());
+            camCtrl[2] = blendTime;
+
+            const bool altFlag = G4_VCALL<uint8_t>(player, 724) != 0;
+            sub_9CB030(
+                static_cast<int>(reinterpret_cast<uintptr_t>(sub_5F2A60())),
+                0u,
+                static_cast<int>(reinterpret_cast<uintptr_t>(player)),
+                blendTime,
+                altFlag ? 4 : 0,
+                1u,
+                0,
+                static_cast<int>(FloatToBits(1.0f)));
+        }
+    }
 }
 
 } // namespace
@@ -96,8 +278,9 @@ HudScreen::HudScreen(GraphicHUD *hud, const char *name, HudElement *analogStick)
     , m_actionTouchIds{-1, -1}
     , m_field98(false)
 {
-    m_controllers = reinterpret_cast<ControllerIDInfo *>(sub_4EBC30(4u * sizeof(ControllerIDInfo), 1));
-    for (int i = 0; i < 4; ++i)
+    m_controllers = reinterpret_cast<ControllerIDInfo *>(
+        static_cast<uintptr_t>(sub_4EBC30(kMaxTouchControllers * sizeof(ControllerIDInfo), 1)));
+    for (int i = 0; i < kMaxTouchControllers; ++i)
     {
         m_controllers[i].m_isDown = false;
         m_controllers[i].m_isDragging = false;
@@ -113,29 +296,7 @@ HudScreen::HudScreen(GraphicHUD *hud, const char *name, HudElement *analogStick)
         m_controllers[i].m_field1C = false;
     }
 
-    int screenW = 0;
-    int screenH[4] = {0, 0, 0, 0};
-    sub_B9D330(dword_20DDDC0, &screenW, screenH);
-
-    const float halfH = static_cast<float>(screenH[0] >> 1);
-    const float spanH = static_cast<float>(100 * (screenH[0] >> 1)) * 0.01f;
-    const float halfW = static_cast<float>(screenW >> 1);
-    const float spanW = static_cast<float>(100 * (screenW >> 1)) * 0.01f;
-
-    const int32_t top = static_cast<int32_t>(halfH - spanH);
-    const int32_t bottom = static_cast<int32_t>(spanH + halfH);
-    const int32_t left = static_cast<int32_t>(halfW - spanW);
-    const int32_t right = static_cast<int32_t>(spanW + halfW);
-
-    m_zoneTop = top;
-    m_zoneBottom = bottom;
-    m_defaultZoneTop = top;
-    m_defaultZoneBottom = bottom;
-    m_zoneLeft = left;
-    m_defaultZoneLeft = left;
-    m_zoneRight = right;
-    m_defaultZoneRight = right;
-
+    ResetTouchZones();
     show();
     m_allowTouchWhenLocked = true;
 }
@@ -150,11 +311,53 @@ HudScreen::~HudScreen()
     }
 }
 
-// Binary VA: 0x80c490 (g4r_80c490)
+// Binary VA: 0x80c490
 void HudScreen::update(int dt)
 {
     (void)dt;
-    g4r_80c490(this);
+
+    const float tapTimeoutMs = *reinterpret_cast<const float *>(static_cast<uintptr_t>(dword_20DA1B0) + 14704u);
+
+    for (int i = 0; i < kMaxTouchControllers; ++i)
+    {
+        ControllerIDInfo &ctrl = m_controllers[i];
+        if (ctrl.m_field04 <= 0)
+            continue;
+
+        const uint32_t elapsedMs = dword_20DDD80 - ctrl.m_touchStartTimeMs;
+        if (static_cast<float>(elapsedMs) > tapTimeoutMs)
+        {
+            if (ctrl.m_field04 != 1)
+                endDrag();
+            ctrl.m_field04 = 0;
+            ctrl.m_field1C = true;
+            singleTap(ctrl.m_curX, ctrl.m_curY);
+        }
+        else if (!ctrl.m_field1C)
+        {
+            ctrl.m_field1C = true;
+            singleTap(ctrl.m_curX, ctrl.m_curY);
+        }
+    }
+
+    if (byte_20D6620 != 0)
+    {
+        sub_62AB50(reinterpret_cast<int *>(&dword_20D65F0), reinterpret_cast<int *>(&dword_20D65FC), -1);
+
+        auto *blueBegin = reinterpret_cast<RaycastDebugBox *>(static_cast<uintptr_t>(dword_20D6614));
+        auto *blueEnd = reinterpret_cast<RaycastDebugBox *>(static_cast<uintptr_t>(dword_20D6618));
+        uint32_t boxCount = static_cast<uint32_t>(blueEnd - blueBegin);
+        for (uint16_t idx = 0; idx < boxCount; ++idx)
+        {
+            auto *redBegin = reinterpret_cast<RaycastDebugBox *>(static_cast<uintptr_t>(dword_20D6608));
+            sub_62DAB0(blueBegin[idx].m_data, static_cast<int>(0xFF0000FFu));
+            sub_62DAB0(redBegin[idx].m_data, static_cast<int>(0xFFFF0000u));
+
+            blueBegin = reinterpret_cast<RaycastDebugBox *>(static_cast<uintptr_t>(dword_20D6614));
+            blueEnd = reinterpret_cast<RaycastDebugBox *>(static_cast<uintptr_t>(dword_20D6618));
+            boxCount = static_cast<uint32_t>(blueEnd - blueBegin);
+        }
+    }
 }
 
 // Binary VA: 0x7f5dd0
@@ -165,31 +368,106 @@ void HudScreen::lock(bool locked)
     else
         m_flags &= ~FLAG_LOCKED;
 
-    for (int i = 0; i < 4; ++i)
-    {
-        if (m_controllers[i].m_isDown)
-            processTouchRelease(i);
-    }
+    ReleaseAllTouches();
 }
 
 // Binary VA: 0x7f3d50 (sec thunk 0x7f3d40)
 bool HudScreen::isUsed(int touchId) const
 {
-    if (static_cast<uint32_t>(touchId) <= 3u)
+    if (static_cast<uint32_t>(touchId) < static_cast<uint32_t>(kMaxTouchControllers))
         return m_controllers[touchId].m_isDown;
     return false;
 }
 
-// Binary VA: 0x808bb0 (kept in TU11)
+// Binary VA: 0x808bb0
 void HudScreen::OnProcessTouch(int touchId)
 {
-    sub_808BB0(this, static_cast<unsigned int>(touchId));
+    if (static_cast<uint32_t>(touchId) >= static_cast<uint32_t>(kMaxTouchControllers))
+        return;
+
+    const auto *touchPt = reinterpret_cast<const int16_t *>(
+        static_cast<uintptr_t>(G4_VCALL<int>(dword_20D42C0, 56, touchId)));
+    if (touchPt == nullptr)
+        return;
+
+    ControllerIDInfo &ctrl = m_controllers[touchId];
+    ctrl.m_curX = touchPt[0];
+    ctrl.m_curY = touchPt[1];
+
+    alignas(16) int16_t touchDelta[8] = {};
+    using GetTouchDeltaFn = void (*)(int16_t *, void *, int);
+    const auto getTouchDelta = *reinterpret_cast<GetTouchDeltaFn *>(*reinterpret_cast<uintptr_t *>(dword_20D42C0) + 68u);
+    getTouchDelta(touchDelta, dword_20D42C0, touchId);
+
+    ctrl.m_deltaX = touchDelta[0];
+    ctrl.m_deltaY = touchDelta[1];
+
+    if ((touchDelta[0] != 0 || touchDelta[1] != 0) && !isLocked())
+    {
+        if (!ctrl.m_isDragging)
+            ctrl.m_isDragging = true;
+
+        if (touchId == m_actionTouchIds[1])
+            m_analogStick->processTouch(touchId);
+        else
+            draggingCamera(ctrl);
+
+        ctrl.m_prevX = ctrl.m_curX;
+        ctrl.m_prevY = ctrl.m_curY;
+        ctrl.m_isDown = true;
+        return;
+    }
+
+    if (ctrl.m_isDown)
+    {
+        ctrl.m_prevX = ctrl.m_curX;
+        ctrl.m_prevY = ctrl.m_curY;
+        ctrl.m_isDown = true;
+        return;
+    }
+
+    ctrl.m_touchStartTimeMs = dword_20DDD80;
+
+    bool canUseFloatingStick = false;
+    const uint8_t *options = sub_5BC940();
+    if (options[4] == 0)
+        canUseFloatingStick = m_analogStick->isVisible();
+    else if (m_analogStick->IsFeatureEnabled())
+        canUseFloatingStick = m_analogStick->isVisible();
+
+    const int action = canUseFloatingStick ? (GetTouchScreenAction(touchPt[0], touchPt[1]) ? 1 : 0) : 0;
+
+    if (m_actionTouchIds[action] < 0)
+    {
+        if (action == 1)
+        {
+            const uint8_t *inputCfg = reinterpret_cast<const uint8_t *>(sub_5EE750());
+            if (m_analogStick->isLocked() || inputCfg[69] == 0)
+            {
+                // Original v1.8.2f behavior: returns without marking controller down when stick activation is rejected.
+                return;
+            }
+
+            m_analogStick->SetCurrentPosition(touchPt[0], touchPt[1]);
+            m_analogStick->ShowHighlight();
+            if (*reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(dword_20D9B70) + 8u) == 0)
+                m_analogStick->show();
+            m_analogStick->processTouch(touchId);
+        }
+
+        m_actionTouchIds[action] = touchId;
+        ctrl.m_action = action;
+    }
+
+    ctrl.m_prevX = ctrl.m_curX;
+    ctrl.m_prevY = ctrl.m_curY;
+    ctrl.m_isDown = true;
 }
 
 // Binary VA: 0x8092b0
 void HudScreen::OnProcessTouchRelease(int touchId)
 {
-    if (static_cast<uint32_t>(touchId) > 3u)
+    if (static_cast<uint32_t>(touchId) >= static_cast<uint32_t>(kMaxTouchControllers))
         return;
 
     ControllerIDInfo &ctrl = m_controllers[touchId];
@@ -210,26 +488,16 @@ void HudScreen::OnProcessTouchRelease(int touchId)
             {
                 uint32_t ig = getIGraphicHud();
                 if (ig != 0)
-                {
-                    const char *stickName = reinterpret_cast<const char *>(m_analogStick) + 0x18;
-                    G4_VCALL<void>(ig, 24, "hide", 1, stickName, 0);
-                }
+                    G4_VCALL<void>(ig, 24, "hide", 1, GetHudElementName(m_analogStick), 0);
             }
         }
     }
 
     if (ctrl.m_isDragging)
     {
-        uint32_t **camMgr = reinterpret_cast<uint32_t **>(sub_5F2A60());
+        auto **camMgr = reinterpret_cast<uint32_t **>(sub_5F2A60());
         if (camMgr[5] != nullptr)
-        {
-            camMgr = reinterpret_cast<uint32_t **>(sub_5F2A60());
-            if (camMgr[5] != nullptr)
-            {
-                camMgr = reinterpret_cast<uint32_t **>(sub_5F2A60());
-                G4_VCALL<void>(camMgr[5], 44);
-            }
-        }
+            G4_VCALL<void>(camMgr[5], 44);
         ctrl.m_isDragging = false;
     }
     else if (action != 1u)
@@ -245,7 +513,8 @@ bool HudScreen::GetTouchScreenAction(int x, int y)
     int *hudMgr = GetHudManagerSingleton();
     if ((hudMgr[12] & 2) != 0)
     {
-        uint32_t stickModeMask = *reinterpret_cast<const uint32_t *>(reinterpret_cast<const uint8_t *>(m_analogStick) + 0x38);
+        const uint32_t stickModeMask =
+            *reinterpret_cast<const uint32_t *>(reinterpret_cast<const uint8_t *>(m_analogStick) + 0x38);
         if ((static_cast<uint32_t>(hudMgr[14]) & stickModeMask) == 0)
             return false;
     }
@@ -271,24 +540,303 @@ bool HudScreen::GetTouchScreenAction(int x, int y)
     return false;
 }
 
-// Binary VA: 0x8003f0 (g4r_8003f0)
+// Binary VA: 0x8003f0
 void HudScreen::draggingCamera(const ControllerIDInfo &info)
 {
-    g4r_8003f0(
-        reinterpret_cast<uint8_t *>(this),
-        &info);
+    auto **camMgr = reinterpret_cast<uint32_t **>(GetCameraManagerSingleton());
+    if (camMgr[5] == nullptr || isLocked())
+        return;
+
+    if (info.m_curX == info.m_prevX && info.m_curY == info.m_prevY)
+        return;
+
+    float sensitivity = GetMenuManagerSingletonFloat()[11];
+    const int player = sub_8F0680();
+    const int weapon = G4_VCALL<int>(player, 428);
+    if (sub_5B1BB0(weapon))
+    {
+        EnsureCombatStateSingleton();
+        if (dword_20D3350 == 3u)
+            sensitivity *= 0.25f;
+    }
+
+    camMgr = reinterpret_cast<uint32_t **>(GetCameraManagerSingleton());
+    G4_VCALL<void>(
+        camMgr[5],
+        40,
+        static_cast<float>(info.m_deltaX) * sensitivity,
+        static_cast<float>(info.m_deltaY) * sensitivity);
+    m_field98 = true;
 }
 
-// Binary VA: 0x808f10 (g4r_808f10)
+// Binary VA: 0x808f10
 void HudScreen::endDrag()
 {
-    g4r_808f10();
+    EndCameraDragImpl();
 }
 
-// Binary VA: 0x80c1a0 (kept in TU11)
+// Binary VA: 0x80c1a0
 void HudScreen::singleTap(int x, int y)
 {
-    sub_80C1A0(this, x, y);
+    auto **camMgr = reinterpret_cast<uint32_t **>(GetCameraManagerSingleton());
+    if (camMgr[5] == nullptr)
+        return;
+
+    auto *player = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(sub_8F0680()));
+    if (G4_VCALL<uint8_t>(player, 568) != 0)
+        return;
+
+    const int32_t screenPos[2] = {x, y};
+    LevelObject *target = PickTargetAtScreenPos(screenPos);
+    if (target != nullptr)
+    {
+        if (player[2408] != 0 && target == *reinterpret_cast<LevelObject * const *>(player + 2296))
+        {
+            G4_VCALL<void>(player, 464, 1);
+        }
+        else
+        {
+            sub_90DA60(
+                static_cast<int>(reinterpret_cast<uintptr_t>(player)),
+                static_cast<int>(reinterpret_cast<uintptr_t>(target)),
+                1);
+            auto *camCtrl = reinterpret_cast<uint32_t *>(sub_5F2A60());
+            if (sub_9742A0(camCtrl, 0))
+                camCtrl[2] = *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(dword_20DA1B0) + 60u);
+        }
+    }
+    else
+    {
+        const uint8_t wasAiming = player[2408];
+        if (*reinterpret_cast<void * const *>(player + 2296) != nullptr)
+            sub_8F1F90(static_cast<int>(reinterpret_cast<uintptr_t>(player)), 0, 1, 1);
+        G4_VCALL<void>(player, 464, static_cast<int>(wasAiming));
+    }
+}
+
+// Binary VA: 0x7fa290
+bool HudScreen::IsObjectInScreenRect(LevelObject *obj, const int32_t rect[4])
+{
+    const uint32_t projService = GetSceneProjectionService();
+    using ProjectFn = void (*)(int32_t *, uint32_t, const G4Vec3f *, uint32_t **);
+    const auto projectWorldToScreen =
+        *reinterpret_cast<ProjectFn *>(*reinterpret_cast<uintptr_t *>(static_cast<uintptr_t>(projService)) + 24u);
+
+    uint32_t *camera = reinterpret_cast<uint32_t *>(
+        static_cast<uintptr_t>(sub_974E20(GetCameraManagerSingleton())));
+    RetainIntrusiveRef(camera);
+
+    const G4Vec3f worldPos = GetObjectPosition(obj);
+    int32_t screenPt[2] = {0, 0};
+    projectWorldToScreen(screenPt, projService, &worldPos, &camera);
+
+    ReleaseIntrusiveRef(camera);
+
+    return screenPt[1] - kObjectHitMarginPx < rect[3] &&
+           screenPt[1] + kObjectHitMarginPx > rect[1] &&
+           screenPt[0] - kObjectHitMarginPx < rect[2] &&
+           screenPt[0] + kObjectHitMarginPx > rect[0];
+}
+
+// Binary VA: 0x7ffe70
+void HudScreen::ReleaseAllTouches()
+{
+    for (int i = 0; i < kMaxTouchControllers; ++i)
+    {
+        if (m_controllers[i].m_isDown)
+            processTouchRelease(i);
+    }
+}
+
+// Binary VA: 0x7fff10
+bool HudScreen::IsObjectInRect(LevelObject *obj, const int32_t rect[4]) const
+{
+    if (obj == nullptr)
+        return false;
+    return sub_974E20(GetCameraManagerSingleton()) != 0 && IsObjectInScreenRect(obj, rect);
+}
+
+// Binary VA: 0x800000
+bool HudScreen::IsObjectInTouchZone(LevelObject *obj) const
+{
+    const int32_t zoneRect[4] = {m_zoneLeft, m_zoneTop, m_zoneRight, m_zoneBottom};
+    return IsObjectInRect(obj, zoneRect);
+}
+
+// Binary VA: 0x8000d0
+bool HudScreen::IsObjectInDefaultZone(LevelObject *obj) const
+{
+    const int32_t defaultRect[4] = {m_defaultZoneLeft, m_defaultZoneTop, m_defaultZoneRight, m_defaultZoneBottom};
+    return IsObjectInRect(obj, defaultRect);
+}
+
+// Binary VA: 0x800320
+void HudScreen::ResetTouchZones()
+{
+    uint32_t screenW = 0;
+    uint32_t screenH = 0;
+    sub_B9D330(dword_20DDDC0, &screenW, &screenH);
+
+    const int32_t halfHInt = static_cast<int32_t>(screenH) >> 1;
+    const int32_t halfWInt = static_cast<int32_t>(screenW) >> 1;
+    const float halfH = static_cast<float>(halfHInt);
+    const float spanH = static_cast<float>(100 * halfHInt) * 0.01f;
+    const float halfW = static_cast<float>(halfWInt);
+    const float spanW = static_cast<float>(100 * halfWInt) * 0.01f;
+
+    const int32_t top = static_cast<int32_t>(halfH - spanH);
+    const int32_t bottom = static_cast<int32_t>(spanH + halfH);
+    const int32_t left = static_cast<int32_t>(halfW - spanW);
+    const int32_t right = static_cast<int32_t>(spanW + halfW);
+
+    m_zoneTop = top;
+    m_zoneBottom = bottom;
+    m_defaultZoneTop = top;
+    m_defaultZoneBottom = bottom;
+    m_zoneLeft = left;
+    m_defaultZoneLeft = left;
+    m_zoneRight = right;
+    m_defaultZoneRight = right;
+}
+
+// Binary VA: 0x8006a0
+void HudScreen::ResetCameraDragState()
+{
+    auto **camMgr = reinterpret_cast<uint32_t **>(GetCameraManagerSingleton());
+    if (camMgr[5] != nullptr)
+        G4_VCALL<void>(camMgr[5], 44);
+}
+
+// Binary VA: 0x80ba60
+void *HudScreen::RaycastScreenTarget(const int32_t *rayData)
+{
+    const int profileIdx = sub_B99A20();
+    const uint32_t rayFilterParam =
+        *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(dword_20D90F0) + static_cast<uintptr_t>(540 * profileIdx) + 476u);
+
+    uint32_t rayFilter[8] = {};
+    rayFilter[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205B658));
+    rayFilter[1] = rayFilterParam;
+    rayFilter[2] = static_cast<uint32_t>(rayData[0]);
+    rayFilter[3] = static_cast<uint32_t>(rayData[1]);
+    rayFilter[4] = static_cast<uint32_t>(rayData[2]);
+    rayFilter[5] = static_cast<uint32_t>(rayData[3]);
+    rayFilter[6] = static_cast<uint32_t>(rayData[4]);
+    rayFilter[7] = static_cast<uint32_t>(rayData[5]);
+
+    uint32_t rayQuery[8] = {};
+    rayQuery[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A240));
+    rayQuery[1] = 0u;
+    rayQuery[2] = 0x8000u;
+    rayQuery[3] = 1u;
+    rayQuery[7] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(rayFilter));
+
+    PhysicsRaycastHitVector hits{nullptr, nullptr, nullptr};
+    const int physicsWorld = sub_6645E0();
+    G4_VCALL<void>(physicsWorld, 60, rayQuery, &hits);
+
+    int rayStart[3] = {rayData[0], rayData[1], rayData[2]};
+    int rayEnd[3] = {rayData[3], rayData[4], rayData[5]};
+    sub_62AB00(rayStart, rayEnd);
+
+    void *pickedTarget = nullptr;
+    for (PhysicsRaycastHit *hit = hits.m_start; hit != hits.m_finish; ++hit)
+    {
+        if (hit->m_body == 0u)
+            continue;
+
+        void *candidate = G4_VCALL<void *>(hit->m_body, 256);
+        const uint32_t bodyType = G4_VCALL<uint32_t>(hit->m_body, 8);
+        if (candidate == nullptr)
+            continue;
+
+        if (bodyType == 4u)
+        {
+            if (sub_97FD30(static_cast<int>(reinterpret_cast<uintptr_t>(candidate))))
+                continue;
+            if (static_cast<uint8_t>(sub_C170A0(candidate)) == 0)
+                continue;
+        }
+        else if ((bodyType & 0x3FEu) == 0u)
+        {
+            continue;
+        }
+
+        const auto *candidateBytes = reinterpret_cast<const uint8_t *>(candidate);
+        if ((candidateBytes[176] & 4u) == 0u)
+            continue;
+
+        const uint32_t namePtr = *reinterpret_cast<const uint32_t *>(candidateBytes + 408u);
+        const uint32_t nameLen = *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(namePtr) - 12u);
+        const uint32_t comp404 = *reinterpret_cast<const uint32_t *>(candidateBytes + 404u);
+        if (nameLen != 0u && comp404 != 0u && G4_VCALL<uint8_t>(comp404, 36) != 0)
+        {
+            void *playerVehicle = G4_VCALL<void *>(sub_8F0680(), 456);
+            if (candidate == playerVehicle)
+                continue;
+        }
+
+        if (sub_983A50(sub_8F0680(), static_cast<int>(reinterpret_cast<uintptr_t>(candidate))))
+        {
+            pickedTarget = candidate;
+            break;
+        }
+    }
+
+    for (PhysicsRaycastHit *hit = hits.m_start; hit != hits.m_finish; ++hit)
+    {
+        if (hit->m_body != 0u)
+        {
+            sub_5459F0(&hit->m_body, reinterpret_cast<void *>(static_cast<uintptr_t>(hit->m_body) + 4u));
+            hit->m_body = 0u;
+        }
+    }
+    if (hits.m_start != nullptr)
+        opDelete(hits.m_start);
+
+    return pickedTarget;
+}
+
+// Binary VA: 0x80bdb0
+LevelObject *HudScreen::PickTargetAtScreenPos(const int32_t *screenPos)
+{
+    uint32_t screenW = 0;
+    uint32_t screenH = 0;
+    sub_B9D330(dword_20DDDC0, &screenW, &screenH);
+
+    auto *camMgr = GetCameraManagerSingleton();
+    const auto *camMgrFloat = reinterpret_cast<const float *>(camMgr);
+    const float offsetX = static_cast<float>(static_cast<int32_t>(screenW) >> 1) * camMgrFloat[83];
+    const float offsetY = static_cast<float>(static_cast<int32_t>(screenH) >> 1) * camMgrFloat[84];
+
+    int32_t adjustedPos[2];
+    adjustedPos[0] = static_cast<int32_t>(static_cast<float>(screenPos[0]) - offsetX);
+    adjustedPos[1] = static_cast<int32_t>(offsetY + static_cast<float>(screenPos[1]));
+
+    const uint32_t projService = GetSceneProjectionService();
+    using UnprojectFn = void (*)(int32_t *, uint32_t, const int32_t *, uint32_t **);
+    const auto unprojectScreenRay =
+        *reinterpret_cast<UnprojectFn *>(*reinterpret_cast<uintptr_t *>(static_cast<uintptr_t>(projService)) + 20u);
+
+    uint32_t *camera = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_974E20(camMgr)));
+    RetainIntrusiveRef(camera);
+
+    int32_t ray[6] = {};
+    unprojectScreenRay(ray, projService, adjustedPos, &camera);
+
+    ReleaseIntrusiveRef(camera);
+
+    if (byte_20D6620 != 0)
+    {
+        std::memcpy(&dword_20D65F0, ray, sizeof(ray));
+        dword_20D6618 = dword_20D6614;
+        dword_20D660C = dword_20D6608;
+    }
+
+    void *target = RaycastScreenTarget(ray);
+    if (target != nullptr && G4_VCALL<uint8_t>(target, 208) != 0)
+        return nullptr;
+    return reinterpret_cast<LevelObject *>(target);
 }
 
 // ============================================================================
@@ -351,11 +899,64 @@ SlideControl::SlideControl(GraphicHUD *hud, const char *name, SlideControlMode m
 // Binary VA: 0x81a880 (D1) / 0x81a950 (D0)
 SlideControl::~SlideControl() = default;
 
-// Binary VA: 0x7f8ae0 (kept in TU11)
+// Binary VA: 0x7f8ae0
 void SlideControl::update(int dt)
 {
     (void)dt;
-    sub_7F8AE0(this);
+
+    if ((m_flags & FLAG_VISIBLE) == 0)
+        return;
+
+    if ((m_flags & FLAG_USED) != 0)
+    {
+        if (m_mode == MODE_HORIZONTAL)
+        {
+            int32_t pos = m_touchX - m_halfThumbWidth;
+            if (pos > m_maxPos)
+                pos = m_maxPos;
+            if (pos < m_minPos)
+                pos = m_minPos;
+
+            uint32_t ig = getIGraphicHud();
+            if (ig != 0)
+                G4_VCALL<void>(ig, 40, "x", static_cast<float>(pos - m_originX), m_name, "SlideButton_mc");
+
+            m_currentPos = pos;
+            const int32_t delta = m_centerPos - pos;
+            m_value = (m_centerPos != 0)
+                ? (static_cast<float>(std::abs(delta)) / static_cast<float>(m_centerPos))
+                : 0.0f;
+            m_isLeft = (delta < 0);
+
+            uint32_t ev[4] = {};
+            ev[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205B680));
+            ev[1] = 9u;
+            ev[2] = m_isLeft ? 1u : 0u;
+            ev[3] = FloatToBits(m_value);
+            sub_A736A0(reinterpret_cast<uint32_t *>(GetEventManagerSingleton()), ev);
+            return;
+        }
+    }
+    else if (m_mode != MODE_VERTICAL)
+    {
+        return;
+    }
+
+    int32_t pos = m_touchY - m_halfThumbHeight;
+    if (pos > m_maxPos)
+        pos = m_maxPos;
+    if (pos < m_minPos)
+        pos = m_minPos;
+
+    uint32_t ig = getIGraphicHud();
+    if (ig != 0)
+        G4_VCALL<void>(ig, 40, "y", static_cast<float>(pos - m_originY), m_name, "SlideButton_mc");
+
+    m_currentPos = pos;
+    m_value = static_cast<float>(m_centerPos - pos) / static_cast<float>(m_bgLength);
+
+    if (reinterpret_cast<const uint8_t *>(GetHudManagerSingleton())[72] == 0)
+        G4_VCALL<void>(sub_8F0680(), 396, m_value);
 }
 
 // Binary VA: 0x7f4b40
@@ -365,11 +966,7 @@ void SlideControl::Press()
     {
         uint32_t ig = getIGraphicHud();
         if (ig != 0 && G4_VCALL<int>(ig, 76, "visible", m_name, "LiftArrows_mc", 0) != 0)
-        {
-            uint32_t ig2 = getIGraphicHud();
-            if (ig2 != 0)
-                G4_VCALL<void>(ig2, 40, "visible", 0, m_name, "LiftArrows_mc");
-        }
+            G4_VCALL<void>(ig, 40, "visible", 0.0f, m_name, "LiftArrows_mc");
     }
 }
 
@@ -380,10 +977,26 @@ void SlideControl::ResetPosition()
     m_touchY = m_centerPos + m_halfThumbHeight;
 }
 
-// Binary VA: 0x7f3d70 (g4r_7f3d70)
+// Binary VA: 0x7f3d70
 void SlideControl::OnProcessTouch(int touchId)
 {
-    g4r_7f3d70(this, touchId);
+    const auto *touchPt = reinterpret_cast<const int16_t *>(
+        static_cast<uintptr_t>(G4_VCALL<int>(dword_20D42C0, 56, touchId)));
+    if (touchPt == nullptr)
+        return;
+
+    int32_t localX = 0;
+    int32_t localY = 0;
+    uint32_t ig = getIGraphicHud();
+    if (ig != 0)
+    {
+        const int32_t stageX = static_cast<int32_t>((static_cast<float>(touchPt[0]) + m_stageOffsetX) / m_stageScaleX);
+        const int32_t stageY = static_cast<int32_t>((static_cast<float>(touchPt[1]) + m_stageOffsetY) / m_stageScaleY);
+        G4_VCALL<void>(ig, 32, m_name, stageX, stageY, &localX, &localY, 1);
+    }
+
+    m_touchX = localX;
+    m_touchY = localY;
 }
 
 // Binary VA: 0x7f8030
@@ -398,13 +1011,13 @@ void SlideControl::OnProcessTouchRelease(int touchId)
         if (m_mode != MODE_HORIZONTAL)
             return;
 
-        uint32_t ev[4];
-        *reinterpret_cast<void **>(ev) = &off_205B668;
+        uint32_t ev[4] = {};
+        ev[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205B668));
         ev[1] = 10u;
         ev[2] = m_isLeft ? 1u : 0u;
-        std::memcpy(&ev[3], &m_value, sizeof(ev[3]));
-        sub_A736A0(GetEventManagerSingleton(), ev);
-        *reinterpret_cast<void **>(ev) = &off_204B178;
+        ev[3] = FloatToBits(m_value);
+        sub_A736A0(reinterpret_cast<uint32_t *>(GetEventManagerSingleton()), ev);
+        ev[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204B178));
     }
 
     if (m_mode == MODE_HORIZONTAL)
@@ -416,30 +1029,101 @@ void SlideControl::OnProcessTouchRelease(int touchId)
     }
 }
 
-// Binary VA: 0x7f4c00 (g4r_7f4c00)
+// Binary VA: 0x7f4c00
 void SlideControl::OnShow()
 {
-    g4r_7f4c00(this);
+    if (m_mode == MODE_VERTICAL)
+    {
+        G4Rectf viewport{0.0f, 0.0f, 0.0f, 0.0f};
+        uint32_t ig = getIGraphicHud();
+        if (ig != 0)
+            G4_VCALL<void>(ig, 64, &viewport);
+
+        const float screenH = static_cast<float>(GetDeviceViewportHeight());
+        m_stageScaleY = screenH / (viewport.m_bottom - viewport.m_top);
+
+        ig = getIGraphicHud();
+        const float stageH = (ig != 0)
+            ? static_cast<float>(G4_VCALL<int>(ig, 76, "stageHeight", "stage", 0, 0))
+            : -1.0f;
+
+        const float screenH2 = static_cast<float>(GetDeviceViewportHeight());
+        m_stageOffsetY = (m_stageScaleY * stageH - screenH2) * 0.5f;
+
+        ig = getIGraphicHud();
+        if (ig != 0)
+            G4_VCALL<void>(ig, 40, "visible", 1.0f, m_name, "LiftArrows_mc");
+    }
+    else if (m_mode == MODE_HORIZONTAL)
+    {
+        G4Rectf viewport{0.0f, 0.0f, 0.0f, 0.0f};
+        uint32_t ig = getIGraphicHud();
+        if (ig != 0)
+            G4_VCALL<void>(ig, 64, &viewport);
+
+        const float screenW = static_cast<float>(GetDeviceViewportWidth());
+        m_stageScaleX = screenW / (viewport.m_right - viewport.m_left);
+
+        ig = getIGraphicHud();
+        const float stageW = (ig != 0)
+            ? static_cast<float>(G4_VCALL<int>(ig, 76, "stageWidth", "stage", 0, 0))
+            : -1.0f;
+
+        const float screenW2 = static_cast<float>(GetDeviceViewportWidth());
+        m_stageOffsetX = (m_stageScaleX * stageW - screenW2) * 0.5f;
+    }
 }
 
-// Binary VA: 0x800840 (kept in TU11)
+// Binary VA: 0x800840
 void SlideControl::SlideInitialization()
 {
-    sub_800840(reinterpret_cast<uint32_t *>(this));
+    if (m_graphicHud == nullptr)
+        return;
+
+    uint32_t ig = getIGraphicHud();
+    if (m_mode != MODE_HORIZONTAL)
+    {
+        m_bgLength = (ig != 0) ? G4_VCALL<int>(ig, 76, "height", m_name, "bg", 0) : -1;
+
+        ig = getIGraphicHud();
+        m_halfThumbHeight = (ig != 0) ? (G4_VCALL<int>(ig, 76, "height", m_name, "SlideButton_mc", 0) / 2) : 0;
+
+        ig = getIGraphicHud();
+        m_originY = (ig != 0) ? G4_VCALL<int>(ig, 76, "y", m_name, 0, 0) : -1;
+
+        m_minPos = m_originY - m_halfThumbHeight;
+        const int32_t bottomPos = (m_originY + m_bgLength) - m_halfThumbHeight;
+        m_centerPos = bottomPos;
+        m_maxPos = bottomPos;
+    }
+    else
+    {
+        m_bgLength = (ig != 0) ? G4_VCALL<int>(ig, 76, "width", m_name, "bg", 0) : -1;
+
+        ig = getIGraphicHud();
+        m_halfThumbWidth = (ig != 0) ? (G4_VCALL<int>(ig, 76, "width", m_name, "SlideButton_mc", 0) / 2) : 0;
+
+        ig = getIGraphicHud();
+        m_originX = (ig != 0) ? G4_VCALL<int>(ig, 76, "x", m_name, 0, 0) : -1;
+
+        m_maxPos = m_bgLength;
+        m_minPos = 0;
+        m_centerPos = m_bgLength / 2;
+        m_currentPos = m_centerPos;
+    }
+
+    SetSlideControl(static_cast<int>(m_mode), m_currentPos);
 }
 
 // Binary VA: 0x800be0
 void SlideControl::SetSlideControl(int mode, int pos)
 {
     uint32_t ig = getIGraphicHud();
-    if (mode != 0)
+    if (ig != 0)
     {
-        if (ig != 0)
+        if (mode != 0)
             G4_VCALL<void>(ig, 40, "y", static_cast<float>(pos - m_originY), m_name, "SlideButton_mc");
-    }
-    else
-    {
-        if (ig != 0)
+        else
             G4_VCALL<void>(ig, 40, "x", static_cast<float>(pos - m_originX), m_name, "SlideButton_mc");
     }
     m_currentPos = pos;
@@ -450,8 +1134,8 @@ void SlideControl::SetSlidePosition(float value)
 {
     int32_t tx = m_centerPos + m_halfThumbWidth;
     int32_t ty = m_centerPos + m_halfThumbHeight;
-    float clamped = std::fmin(std::fmax(value, 0.0f), 1.0f);
-    float span = static_cast<float>(m_maxPos - m_minPos) * clamped;
+    const float clamped = std::fmin(std::fmax(value, 0.0f), 1.0f);
+    const float span = static_cast<float>(m_maxPos - m_minPos) * clamped;
     if (m_mode != MODE_HORIZONTAL)
         ty = static_cast<int32_t>((static_cast<float>(ty) + 0.5f) - span);
     else
@@ -467,900 +1151,73 @@ float SlideControl::GetSlidePosition() const
     return m_value;
 }
 
-
 // ============================================================================
-// Moved verbatim from TU11_SwfHudAndMinimap.cpp (Stage 1 Wave 2A Move)
+// Stage 1 temporary ABI bridges (remove once unmigrated callers are updated)
 // ============================================================================
-extern "C" void g4r_7fa290(void);
-extern "C" void g4r_80ba60(void);
 
-// ----------------------------------------------------------------------------
-// Function: sub_7F3D50  (binary VA: 0x7f3d50)
-// Original: sub_7F3D50
-// ----------------------------------------------------------------------------
-int sub_7F3D50(const void *a1, unsigned int a2)
-{
-  return static_cast<const HudScreen *>(a1)->HudScreen::isUsed(static_cast<int>(a2)) ? 1 : 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7F8AE0  (binary VA: 0x7f8ae0)
-// Original: sub_7F8AE0
-// ----------------------------------------------------------------------------
-int * sub_7F8AE0(const void *a1_ptr)
-{
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int v1;
-  int *result;
-  int v3;
-  int v4;
-  int v5;
-  unsigned int v6;
-  float v7; // xmm0_4
-  unsigned int v8;
-  bool v9;
-  int *v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  uint32_t v15[4];
-
-  result = *(int **)(a1 + 8);
-  if ( ((uint8_t)(uintptr_t)(result) & 1) == 0 )
-    return result;
-  if ( ((uint8_t)(uintptr_t)(result) & 2) != 0 )
-  {
-    v1 = *(uint32_t *)(a1 + 156);
-    if ( v1 == 0 )
-    {
-      v3 = *(uint32_t *)(a1 + 108);
-      if ( (int32_t)(*(uint32_t *)(a1 + 164) - *(uint32_t *)(a1 + 128)) <= v3 )
-        v3 = *(uint32_t *)(a1 + 164) - *(uint32_t *)(a1 + 128);
-      if ( v3 < (int32_t)*(uint32_t *)(a1 + 104) )
-        v3 = *(uint32_t *)(a1 + 104);
-      v4 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
-      if ( v4 != 0 )
-        (*(void (**)(uint32_t, const char *, float, int, const char *))(*(uint32_t *)v4 + 40))(
-          *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4),
-          "x",
-          (float)(int32_t)((v3 - *(uint32_t *)(a1 + 120))),
-          a1 + 24,
-          "SlideButton_mc");
-      v5 = *(uint32_t *)(a1 + 112);
-      *(uint32_t *)(a1 + 116) = v3;
-      v6 = v5 - v3;
-      v7 = 0.0;
-      if ( v5 != 0 )
-        v7 = (float)(int)__builtin_abs(v6) / (float)v5;
-      v8 = v6 >> 31;
-      v9 = byte_20D5480 == 0;
-      *(uint8_t *)(a1 + 173) = v8;
-      *(float *)(a1 + 160) = v7;
-      v15[1] = 9;
-      v15[0] = (uint32_t)(uintptr_t)(&off_205B680);
-      LOBYTE(v15[2]) = v8;
-      *(float *)&v15[3] = v7;
-      if ( v9 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-      {
-        sub_A6BF60(&dword_20D54A0);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-        __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-      }
-      v10 = nullptr;
-      if ( byte_20D54A8 == 0 )
-        v10 = (int *)(&dword_20D54A0);
-      return (int *)sub_A736A0(v10, v15);
-    }
-  }
-  else if ( *(uint32_t *)(a1 + 156) != 1 )
-  {
-    return result;
-  }
-  v11 = *(uint32_t *)(a1 + 108);
-  if ( (int32_t)(*(uint32_t *)(a1 + 168) - *(uint32_t *)(a1 + 132)) <= v11 )
-    v11 = *(uint32_t *)(a1 + 168) - *(uint32_t *)(a1 + 132);
-  if ( v11 < (int32_t)*(uint32_t *)(a1 + 104) )
-    v11 = *(uint32_t *)(a1 + 104);
-  v12 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
-  if ( v12 != 0 )
-    (*(void (**)(uint32_t, const char *, float, int, const char *))(*(uint32_t *)v12 + 40))(
-      *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4),
-      "y",
-      (float)(int32_t)((v11 - *(uint32_t *)(a1 + 124))),
-      a1 + 24,
-      "SlideButton_mc");
-  v13 = *(uint32_t *)(a1 + 112);
-  *(uint32_t *)(a1 + 116) = v11;
-  v9 = byte_20D4980 == 0;
-  *(float *)(a1 + 160) = (float)(v13 - v11) / (float)*(int *)(a1 + 152);
-  if ( v9 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-  {
-    sub_82DAB0(&dword_20D49A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-    __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-  }
-  result = nullptr;
-  if ( byte_20D49A8 == 0 )
-    result = (int *)(&dword_20D49A0);
-  if ( *((uint8_t *)result + 72) == 0 )
-  {
-    v14 = sub_8F0680(v1);
-    return (int *)G4_VCALL<int>(v14, 396, *(uint32_t *)(a1 + 160));
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FA290  (binary VA: 0x7fa290)
-// Original: sub_7FA290
-// ----------------------------------------------------------------------------
-bool sub_7FA290(int a1, uint32_t *a2, int a3)
-{
-  return (bool)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_7fa290)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FFAE0  (binary VA: 0x7ffae0)
-// Original: sub_7FFAE0
-// ----------------------------------------------------------------------------
+// Stage 1 temporary ABI bridge for unmigrated callers (Binary VA: 0x7ffae0).
 unsigned int sub_7FFAE0(void *a1, void *a2, char *a3, void *a4)
 {
-  new (a1) HudScreen(
-      static_cast<GraphicHUD *>(a2),
-      a3,
-      static_cast<HudElement *>(a4));
-  return 0u;
+    new (a1) HudScreen(static_cast<GraphicHUD *>(a2), a3, static_cast<HudElement *>(a4));
+    return 0u;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_7FFD10  (binary VA: 0x7ffd10)
-// Original: sub_7FFD10
-// ----------------------------------------------------------------------------
-bool sub_7FFD10(uint32_t *a1, int a2, int a3)
-{
-  return reinterpret_cast<HudScreen *>(a1)->HudScreen::GetTouchScreenAction(a2, a3);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FFE70  (binary VA: 0x7ffe70)
-// Original: sub_7FFE70
-// ----------------------------------------------------------------------------
-uint8_t * sub_7FFE70(uint32_t *a1)
-{
-  uint8_t *result;
-
-  result = (uint8_t *)a1[35];
-  if ( *result != 0 )
-  {
-    G4_VCALL<void>(a1, 52, 0);
-    result = (uint8_t *)a1[35];
-    if ( result[32] == 0 )
-    {
-LABEL_3:
-      if ( result[64] == 0 )
-        goto LABEL_4;
-      goto LABEL_8;
-    }
-  }
-  else if ( result[32] == 0 )
-  {
-    goto LABEL_3;
-  }
-  G4_VCALL<void>(a1, 52, 1);
-  result = (uint8_t *)a1[35];
-  if ( result[64] == 0 )
-  {
-LABEL_4:
-    if ( result[96] == 0 )
-      return result;
-    return (uint8_t *)G4_VCALL<int>(a1, 52, 3);
-  }
-LABEL_8:
-  G4_VCALL<void>(a1, 52, 2);
-  result = (uint8_t *)a1[35];
-  if ( result[96] != 0 )
-    return (uint8_t *)G4_VCALL<int>(a1, 52, 3);
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FFF10  (binary VA: 0x7fff10)
-// Original: sub_7FFF10
-// ----------------------------------------------------------------------------
-bool sub_7FFF10(int a1, int a2, uint32_t *a3)
-{
-  void *v3;
-
-  if ( a2 == 0 )
-    return false;
-  if ( byte_20D4E40 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
-  {
-    sub_9C9CC0(&unk_20D4E60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
-    __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
-  }
-  v3 = nullptr;
-  if ( byte_20D4E64 == 0 )
-    v3 = &unk_20D4E60;
-  return sub_974E20(v3) != 0 && sub_7FA290(a2, a3, a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_800000  (binary VA: 0x800000)
-// Original: sub_800000
-// ----------------------------------------------------------------------------
+// Stage 1 temporary ABI bridge for unmigrated callers (Binary VA: 0x800000).
 char sub_800000(int a1, int a2)
 {
-  int v2;
-  void *v3;
-  int v5;
-  __m128i v6;
-
-  LOBYTE(v2) = 0;
-  v6 = *(__m128i *)(a1 + 108);
-  if ( a2 != 0 )
-  {
-    if ( byte_20D4E40 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
-    {
-      sub_9C9CC0(&unk_20D4E60);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
-      __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
-    }
-    v3 = nullptr;
-    if ( byte_20D4E64 == 0 )
-      v3 = &unk_20D4E60;
-    v2 = sub_974E20(v3);
-    if ( v2 != 0 )
-      v2 = sub_7FA290(a2, &v6, v5);
-  }
-  return v2;
+    return reinterpret_cast<const HudScreen *>(static_cast<uintptr_t>(a1))
+               ->IsObjectInTouchZone(reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2)))
+        ? 1
+        : 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_8000D0  (binary VA: 0x8000d0)
-// Original: sub_8000D0
-// ----------------------------------------------------------------------------
+// Stage 1 temporary ABI bridge for unmigrated callers (Binary VA: 0x8000d0).
 char sub_8000D0(int a1, int a2)
 {
-  int v2;
-  void *v3;
-  int v5;
-  __m128i v6;
-
-  LOBYTE(v2) = 0;
-  v6 = *(__m128i *)(a1 + 124);
-  if ( a2 != 0 )
-  {
-    if ( byte_20D4E40 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
-    {
-      sub_9C9CC0(&unk_20D4E60);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
-      __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
-    }
-    v3 = nullptr;
-    if ( byte_20D4E64 == 0 )
-      v3 = &unk_20D4E60;
-    v2 = sub_974E20(v3);
-    if ( v2 != 0 )
-      v2 = sub_7FA290(a2, &v6, v5);
-  }
-  return v2;
+    return reinterpret_cast<const HudScreen *>(static_cast<uintptr_t>(a1))
+               ->IsObjectInDefaultZone(reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2)))
+        ? 1
+        : 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_800320  (binary VA: 0x800320)
-// Original: sub_800320
-// ----------------------------------------------------------------------------
+// Stage 1 temporary ABI bridge for unmigrated callers (Binary VA: 0x800320).
 int sub_800320(uint32_t *a1)
 {
-  float v1; // xmm3_4
-  float v2; // xmm1_4
-  float v3; // xmm2_4
-  int v4;
-  float v5; // xmm0_4
-  int result;
-  int v7;
-  alignas(8) int v8;
-  int v9;
-
-  sub_B9D330(dword_20DDDC0, &v8, &v9);
-  v1 = (float)(v9 >> 1);
-  v2 = (float)(100 * (v9 >> 1)) * 0.01f;
-  v3 = (float)(v8 >> 1);
-  v4 = (int)(float)(v1 - v2);
-  v5 = (float)(100 * (v8 >> 1)) * 0.01f;
-  result = (int)(float)(v2 + v1);
-  a1[28] = v4;
-  a1[30] = result;
-  a1[32] = v4;
-  a1[34] = result;
-  v7 = (int)(float)(v5 + v3);
-  a1[27] = (int)(float)(v3 - v5);
-  a1[29] = v7;
-  a1[31] = (int)(float)(v3 - v5);
-  a1[33] = v7;
-  return result;
+    reinterpret_cast<HudScreen *>(a1)->ResetTouchZones();
+    return static_cast<int>(a1[30]);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_8003F0  (binary VA: 0x8003f0)
-// Original: sub_8003F0
-// ----------------------------------------------------------------------------
-uint32_t * sub_8003F0(uint8_t *a1, int a2)
-{
-  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_8003f0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
-}
+// Stage 1 temporary ABI bridge for unmigrated callers (Binary VA: 0x800830).
+void sub_800830() {}
 
-// ----------------------------------------------------------------------------
-// Function: sub_8006A0  (binary VA: 0x8006a0)
-// Original: sub_8006A0
-// ----------------------------------------------------------------------------
-uint32_t * sub_8006A0()
-{
-  char v0;
-  uint32_t *result;
-  uint32_t **v2;
-
-  if ( byte_20D4E40 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
-  {
-    sub_9C9CC0(&unk_20D4E60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
-    __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
-  }
-  v0 = byte_20D4E64;
-  result = nullptr;
-  if ( byte_20D4E64 == 0 )
-    result = (uint32_t *)(&unk_20D4E60);
-  if ( result[5] != 0 )
-  {
-    if ( byte_20D4E40 == 0 )
-    {
-      if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
-      {
-        sub_9C9CC0(&unk_20D4E60);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
-        __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
-      }
-      v0 = byte_20D4E64;
-    }
-    result = nullptr;
-    if ( v0 == 0 )
-      result = (uint32_t *)(&unk_20D4E60);
-    if ( result[5] != 0 )
-    {
-      if ( byte_20D4E40 == 0 )
-      {
-        if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
-        {
-          sub_9C9CC0(&unk_20D4E60);
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
-          __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
-        }
-        v0 = byte_20D4E64;
-      }
-      v2 = nullptr;
-      if ( v0 == 0 )
-        v2 = (uint32_t **)&unk_20D4E60;
-      return (uint32_t *)(*(int (**)(uint32_t *))(*v2[5] + 44))(v2[5]);
-    }
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_800830  (binary VA: 0x800830)
-// Original: sub_800830
-// ----------------------------------------------------------------------------
-void sub_800830()
-{
-  ;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_800840  (binary VA: 0x800840)
-// Original: sub_800840
-// ----------------------------------------------------------------------------
-void sub_800840(uint32_t *a1)
-{
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21; // kr04_4
-  int v22;
-  int v23;
-
-  v1 = a1[3];
-  if ( v1 != 0 )
-  {
-    v2 = *(uint32_t *)(v1 + 4);
-    v3 = -1;
-    if ( a1[39] != 0 )
-    {
-      if ( v2 != 0 )
-      {
-        v3 = G4_VCALL<int>(v2, 76, "height", a1 + 6, "bg", 0);
-        v1 = a1[3];
-      }
-      a1[38] = v3;
-      v4 = *(uint32_t *)(v1 + 4);
-      v5 = 0;
-      if ( v4 != 0 )
-      {
-        v6 = G4_VCALL<int>(v4, 76, "height", a1 + 6, "SlideButton_mc", 0);
-        v1 = a1[3];
-        v5 = v6 / 2;
-      }
-      a1[33] = v5;
-      v7 = *(uint32_t *)(v1 + 4);
-      v8 = -1;
-      if ( v7 != 0 )
-      {
-        v8 = G4_VCALL<int>(v7, 76, "y", a1 + 6, 0, 0);
-        v5 = a1[33];
-        v1 = a1[3];
-      }
-      v9 = a1[38];
-      a1[31] = v8;
-      v10 = v8 + v9;
-      a1[26] = v8 - v5;
-      v11 = a1[39];
-      v12 = v10 - v5;
-      a1[28] = v12;
-      a1[27] = v12;
-      v13 = a1[29];
-      if ( v11 == 0 )
-      {
-LABEL_10:
-        v14 = *(uint32_t *)(v1 + 4);
-        if ( v14 != 0 )
-          G4_VCALL<void>(v14, 40, "x", (float)(v13 - a1[30]), a1 + 6, "SlideButton_mc");
-LABEL_12:
-        a1[29] = v13;
-        return;
-      }
-    }
-    else
-    {
-      if ( v2 != 0 )
-      {
-        v3 = G4_VCALL<int>(v2, 76, "width", a1 + 6, "bg", 0);
-        v1 = a1[3];
-      }
-      a1[38] = v3;
-      v15 = *(uint32_t *)(v1 + 4);
-      v16 = 0;
-      if ( v15 != 0 )
-      {
-        v17 = (*(int (**)(uint32_t, const char *, uint32_t *, const char *, uint32_t))(*(uint32_t *)v15 + 76))(
-                *(uint32_t *)(v1 + 4),
-                "width",
-                a1 + 6,
-                "SlideButton_mc",
-                0);
-        v1 = a1[3];
-        v16 = v17 / 2;
-      }
-      a1[32] = v16;
-      v18 = *(uint32_t *)(v1 + 4);
-      v19 = -1;
-      if ( v18 != 0 )
-      {
-        v19 = G4_VCALL<int>(v18, 76, "x", a1 + 6, 0, 0);
-        v1 = a1[3];
-      }
-      a1[30] = v19;
-      v20 = a1[38];
-      a1[27] = v20;
-      a1[26] = 0;
-      v21 = v20;
-      v22 = a1[39];
-      v13 = v21 / 2;
-      a1[28] = v21 / 2;
-      a1[29] = v21 / 2;
-      if ( v22 == 0 )
-        goto LABEL_10;
-    }
-    v23 = *(uint32_t *)(v1 + 4);
-    if ( v23 != 0 )
-      G4_VCALL<void>(v23, 40, "y", (float)(v13 - a1[31]), a1 + 6, "SlideButton_mc");
-    goto LABEL_12;
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_800AD0  (binary VA: 0x800ad0)
-// Original: sub_800AD0
-// ----------------------------------------------------------------------------
+// Stage 1 temporary ABI bridge for unmigrated callers (Binary VA: 0x800ad0).
 int sub_800AD0(int a1, int a2, char *a3, int a4)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) SlideControl(
-      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
-      a3,
-      static_cast<SlideControl::SlideControlMode>(a4));
-  return 0;
+    new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) SlideControl(
+        reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+        a3,
+        static_cast<SlideControl::SlideControlMode>(a4));
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_800CB0  (binary VA: 0x800cb0)
-// Original: sub_800CB0
-// ----------------------------------------------------------------------------
+// Stage 1 temporary ABI bridge for unmigrated callers (Binary VA: 0x800cb0).
 void *sub_800CB0(void *a1, float a2)
 {
-  static_cast<SlideControl *>(a1)->SlideControl::SetSlidePosition(a2);
-  return a1;
+    static_cast<SlideControl *>(a1)->SetSlidePosition(a2);
+    return a1;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_800D50  (binary VA: 0x800d50)
-// Original: sub_800D50
-// ----------------------------------------------------------------------------
+// Stage 1 temporary ABI bridge — remove in Wave 2B when g4r_c25190 migrates (Binary VA: 0x800d50).
 long double sub_800D50(const void *a1)
 {
-  return static_cast<long double>(
-      static_cast<const SlideControl *>(a1)->SlideControl::GetSlidePosition());
+    return static_cast<long double>(reinterpret_cast<const SlideControl *>(a1)->GetSlidePosition());
 }
 
-
-
-// ============================================================================
-// ----------------------------------------------------------------------------
-// Function: sub_808BB0  (binary VA: 0x808bb0)
-// Original: sub_808BB0
-// ----------------------------------------------------------------------------
-void sub_808BB0(const void *a1_ptr, unsigned int a2)
-{
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int16_t *v2;
-  int v3;
-  int16_t v4;
-  bool v5;
-  int16_t *v6;
-  char v7;
-  int v8;
-  uint8_t *v9;
-  int16_t *v10;
-  uint32_t *v11;
-  int *v12;
-  int v13;
-  unsigned int v14;
-  char v15;
-  char v16;
-  int v17;
-  void *lpdso_handle;
-  union {
-    int16_t *v19;
-    int16_t *v20;
-    int16_t *v21;
-    int16_t *v22;
-    int16_t *v23;
-  };
-  union { int16_t v24; uint32_t *v25; unsigned int v26; };
-  g4_cxa_guard_t *v27;
-  alignas(16) uint16_t v28[8];
-
-  if ( a2 > 3 )
-    return;
-  v2 = (int16_t *)G4_VCALL<int>(dword_20D42C0, 56, a2);
-  if ( v2 == nullptr )
-    return;
-  v3 = *(uint32_t *)(a1 + 140) + 32 * a2;
-  v24 = v2[1];
-  *(uint16_t *)(v3 + 12) = *v2;
-  *(uint16_t *)(v3 + 14) = v24;
-  v19 = v2;
-  (*(void (**)(uint16_t *, int, int))(*(uint32_t *)dword_20D42C0 + 68))(v28, (int)(uintptr_t)(dword_20D42C0), (int)(uintptr_t)(a2));
-  v4 = v28[1];
-  v5 = v28[0] == 0;
-  *(uint16_t *)(v3 + 20) = v28[0];
-  *(uint16_t *)(v3 + 22) = v4;
-  v6 = v19;
-  if ( !v5 || v4 != 0 )
-  {
-    v7 = G4_VCALL<int>(a1, 40);
-    v6 = v19;
-    if ( v7 == 0 )
-    {
-      if ( *(uint8_t *)(v3 + 1) == 0 )
-        *(uint8_t *)(v3 + 1) = 1;
-      if ( a2 == *(uint32_t *)(a1 + 148) )
-        (*(void (**)(uint32_t, unsigned int))(**(uint32_t **)(a1 + 104) + 48))(*(uint32_t *)(a1 + 104), a2);
-      else
-        sub_8003F0((uint8_t *)a1, v3);
-      goto LABEL_12;
-    }
-  }
-  if ( *(uint8_t *)v3 != 0 )
-  {
-LABEL_12:
-    v8 = *(uint32_t *)(v3 + 12);
-    *(uint8_t *)v3 = 1;
-    *(uint32_t *)(v3 + 16) = v8;
-    return;
-  }
-  *(uint32_t *)(v3 + 8) = dword_20DDD80;
-  v20 = v6;
-  v9 = sub_5BC940();
-  v10 = v20;
-  if ( *(uint8_t *)(v9 + 4) == 0 )
-  {
-    v15 = (*(int (**)(uint32_t))(**(uint32_t **)(a1 + 104) + 32))(*(uint32_t *)(a1 + 104));
-    v10 = v20;
-    if ( v15 == 0 )
-      goto LABEL_22;
-LABEL_28:
-    v21 = v10;
-    v14 = sub_7FFD10((uint32_t *)a1, *v10, v10[1]);
-    v26 = v14;
-    v10 = v21;
-    if ( v14 > 1 )
-      goto LABEL_12;
-    goto LABEL_23;
-  }
-  v11 = *(uint32_t **)(a1 + 104);
-  v25 = v11;
-  if ( v11[24] != -1 )
-  {
-    if ( byte_20D4980 == 0 )
-    {
-      v17 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980);
-      v10 = v20;
-      if ( v17 != 0 )
-      {
-        sub_82DAB0(&dword_20D49A0);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-        __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-        v10 = v20;
-      }
-    }
-    v12 = nullptr;
-    if ( byte_20D49A8 == 0 )
-      v12 = (int *)(&dword_20D49A0);
-    if ( *((uint8_t *)v12 + 74) == 0 )
-    {
-      v13 = v25[24];
-      if ( v13 < 0 || v13 >= (unsigned int)dword_20D9320 || *(uint8_t *)(dword_20D9310 + 20 * v13 + 16) == 0 )
-        goto LABEL_22;
-    }
-    v11 = *(uint32_t **)(a1 + 104);
-  }
-  v22 = v10;
-  v16 = G4_VCALL<int>(v11, 32);
-  v10 = v22;
-  if ( v16 != 0 )
-    goto LABEL_28;
-LABEL_22:
-  v26 = 0;
-  v14 = 0;
-LABEL_23:
-  v27 = (g4_cxa_guard_t *)(v14 + 36);
-  if ( *(int *)(a1 + 4 * (v14 + 36)) >= 0 )
-    goto LABEL_12;
-  if ( v26 != 1 )
-  {
-LABEL_25:
-    *(uint32_t *)(a1 + 4 * (uint32_t)(uintptr_t)(v27)) = a2;
-    *(uint32_t *)(v3 + 24) = v26;
-    goto LABEL_12;
-  }
-  v23 = v10;
-  if ( (*(uint8_t (**)(uint32_t))(**(uint32_t **)(a1 + 104) + 40))(*(uint32_t *)(a1 + 104)) == 0
-    && *((uint8_t *)sub_5EE750() + 69) != 0 )
-  {
-    lpdso_handle = (void *)v23[1];
-    sub_7FD410(*(uint32_t **)(a1 + 104), *v23, v23[1]);
-    sub_7FD530(*(uint32_t **)(a1 + 104));
-    if ( *(uint8_t *)(dword_20D9B70 + 8) == 0 )
-      sub_7FCC60(*(uint32_t **)(a1 + 104));
-    (*(void (**)(uint32_t, unsigned int, void *))(**(uint32_t **)(a1 + 104) + 48))(
-      *(uint32_t *)(a1 + 104),
-      a2,
-      lpdso_handle);
-    goto LABEL_25;
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_808F10  (binary VA: 0x808f10)
-// Original: sub_808F10
-// ----------------------------------------------------------------------------
+// Stage 1 temporary ABI bridge for unmigrated callers (Binary VA: 0x808f10).
 int sub_808F10()
 {
-  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_808f10)();
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_80BA60  (binary VA: 0x80ba60)
-// Original: sub_80BA60
-// ----------------------------------------------------------------------------
-int sub_80BA60(int a1, int *a2, int a3, int a4, int a5, int a6, int a7, char *a8, char *a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19)
-{
-  // the lift lost track of this frame (locals read as arguments): use the recovered body
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_80ba60)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_80C1A0  (binary VA: 0x80c1a0)
-// Original: sub_80C1A0
-// ----------------------------------------------------------------------------
-uint32_t * sub_80C1A0(const void *a1_ptr, int a2, int a3)
-{
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int v3;
-  uint32_t *v4;
-  uint32_t *result;
-  int v6;
-  int v7;
-  char v8;
-  uint32_t *v9;
-  uint32_t **v10;
-  uint32_t *v11;
-  int v12;
-  void *v13;
-  uint8_t v14; // di
-  void *obj;
-  uint32_t v16[2];
-  uint32_t v17[6];
-
-  if ( byte_20D4E40 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
-  {
-    sub_9C9CC0(&unk_20D4E60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
-    __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
-  }
-  v4 = nullptr;
-  if ( byte_20D4E64 == 0 )
-    v4 = (uint32_t *)(&unk_20D4E60);
-  result = (uint32_t *)v4[5];
-  if ( result != nullptr )
-  {
-    v6 = sub_8F0680(v3);
-    result = (uint32_t *)G4_VCALL<int>(v6, 568);
-    if ( (uint8_t)(uintptr_t)(result) == 0 )
-    {
-      if ( byte_20D4E40 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
-      {
-        sub_9C9CC0(&unk_20D4E60);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
-        __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
-      }
-      v8 = byte_20D4E64;
-      v9 = nullptr;
-      if ( byte_20D4E64 == 0 )
-        v9 = (uint32_t *)(&unk_20D4E60);
-      if ( v9[5] != 0 )
-      {
-        if ( byte_20D4E40 == 0 )
-        {
-          if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
-          {
-            sub_9C9CC0(&unk_20D4E60);
-            _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
-            __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
-          }
-          v8 = byte_20D4E64;
-        }
-        v10 = nullptr;
-        if ( v8 == 0 )
-          v10 = (uint32_t **)&unk_20D4E60;
-        v11 = (uint32_t *)(*(int (**)(uint32_t *))(*v10[5] + 12))(v10[5]);
-        v17[0] = *v11;
-        v17[1] = v11[1];
-        v17[2] = v11[2];
-      }
-      else
-      {
-        obj = (void *)sub_8F0680(v7);
-        (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)obj + 52))(v17, (uint32_t)(uintptr_t)(obj));
-      }
-      v16[0] = a2;
-      v16[1] = a3;
-      v12 = sub_80BDB0(a1, v16, v17);
-      if ( v12 != 0 )
-      {
-        if ( *(uint8_t *)(v6 + 2408) != 0 && v12 == *(uint32_t *)(v6 + 2296) )
-        {
-          return (uint32_t *)G4_VCALL<int>(v6, 464, 1);
-        }
-        else
-        {
-          sub_90DA60(v6, v12, 1);
-          v13 = sub_5F2A60();
-          result = (uint32_t *)sub_9742A0(v13, 0);
-          if ( (uint8_t)(uintptr_t)(result) != 0 )
-          {
-            result = (uint32_t *)(sub_5F2A60());
-            result[2] = *(uint32_t *)(dword_20DA1B0 + 60);
-          }
-        }
-      }
-      else
-      {
-        v14 = *(uint8_t *)(v6 + 2408);
-        if ( *(uint32_t *)(v6 + 2296) != 0 )
-          sub_8F1F90(v6, 0, 1, 1);
-        return (uint32_t *)G4_VCALL<int>(v6, 464, v14);
-      }
-    }
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_818830  (binary VA: 0x818830)
-// Original: sub_818830
-// ----------------------------------------------------------------------------
-uint32_t * sub_818830(uint32_t *a1)
-{
-  *a1 = (uint32_t)(uintptr_t)(&off_204B178);
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_818850  (binary VA: 0x818850)
-// Original: sub_818850
-// ----------------------------------------------------------------------------
-uint32_t * sub_818850(uint32_t *a1)
-{
-  *a1 = (uint32_t)(uintptr_t)(&off_204B178);
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_818870  (binary VA: 0x818870)
-// Original: sub_818870
-// ----------------------------------------------------------------------------
-uint32_t * sub_818870(uint32_t *a1)
-{
-  *a1 = (uint32_t)(uintptr_t)(&off_204B178);
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_818A70  (binary VA: 0x818a70)
-// Original: sub_818A70
-// ----------------------------------------------------------------------------
-void sub_818A70(uint32_t *a1)
-{
-  *a1 = (uint32_t)(uintptr_t)(&off_204B178);
-  opDelete(a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_818AA0  (binary VA: 0x818aa0)
-// Original: sub_818AA0
-// ----------------------------------------------------------------------------
-void sub_818AA0(uint32_t *a1)
-{
-  *a1 = (uint32_t)(uintptr_t)(&off_204B178);
-  opDelete(a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_818AD0  (binary VA: 0x818ad0)
-// Original: sub_818AD0
-// ----------------------------------------------------------------------------
-void sub_818AD0(uint32_t *a1)
-{
-  *a1 = (uint32_t)(uintptr_t)(&off_204B178);
-  opDelete(a1);
+    EndCameraDragImpl();
+    return 0;
 }
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===

@@ -82,7 +82,6 @@ extern "C" void g4r_9e54b0(void);
 extern "C" void g4r_9b2010(void);
 extern "C" void g4r_b99a40(void);
 extern "C" void g4r_63b030(void);
-extern "C" void g4r_80bdb0(void);
 int sub_9E54B0(__m128d a1, int a2);
 int * sub_902580(int *a1,
  int a2,
@@ -154,7 +153,6 @@ int sub_6C13B0(uint32_t *a1, const void *a2);
 void sub_939820(g4_cxa_guard_t *a1, char a2);
 volatile int32_t * sub_63B030(__m128d a1, int a2);
 volatile int32_t * sub_8A2990(uint32_t *a1, uint32_t *a2);
-int sub_80BDB0(int a1, int *a2);
 void sub_7B76E0(int a1);
 const char * sub_18883F0(uint32_t *a1, uint32_t *a2, hkMemoryAllocator::Self *a3, int a4);
 int sub_940D80(int a1);
@@ -722,12 +720,6 @@ extern "C" int32_t * g4r_8a2990(uint32_t *, int32_t *);
 volatile int32_t * sub_8A2990(uint32_t *a1, uint32_t *a2)
 {
   return reinterpret_cast<volatile int32_t *>(g4r_8a2990(a1, reinterpret_cast<int32_t *>(a2)));
-}
-
-// Group C [sub_80BDB0] (VA 0x80bdb0) | bad sp value at call has been detected, the output may be wrong!
-int sub_80BDB0(int a1, int *a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_80bdb0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
 }
 
 // Group C [sub_7B76E0] (VA 0x7b76e0)

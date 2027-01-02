@@ -34,12 +34,351 @@ x86_va,old_name,new_name,evidence,confidence
 0x525aa0,sub_525AA0,online::socialNetwork::SocialNetworkManager::OnSnsLoggedIn,"Marks SNLink active/primary/secondary, calls RequestUid, queries Facebook permissions 1 and 2",high
 0x525d70,sub_525D70,online::socialNetwork::SocialNetworkManager::LoginGaiaWithPrimarySns,"Copies primary SNLink credentials, sets state 5, calls Gaia Login wrapper sub_581F20",high
 0x525fd0,sub_525FD0,online::socialNetwork::SocialNetworkManager::OnUidRetrievedForPrimaryLogin,Sets state 3/4 via Gaia::IsInitialized() and dispatches off_20BB820[0] event; unused 2nd param from 0x539d8e,medium
+0x71ba70,sub_71BA70,SwfManager::UnloadPendingMenus,GCC regparm(1) helper iterating m_menuStack (+0x28..+0x2c) to unload MenuInfo entries with m_pendingUnload (+0x08); called by 0x733680 and 0x733660,high
+0x732ce0,sub_732CE0,SwfManager::GetInstance,Reads SwfManager* at *(CApp + 0x390); bridged to CoreSubManagers.cpp:42,high
+0x732d00,sub_732D00,SwfManager::SwfManager,"C1 constructor zeroing m_menus[5], m_menuStack, m_needUnload, m_isVideoPlayerLoaded; CoreSubManagers.cpp:49",high
+0x732e40,g4r_732e40,SwfManager::~SwfManager,D1 non-virtual destructor tearing down m_menus[5] and m_menuStack; CoreSubManagers.cpp:59,high
+0x733020,g4r_733020,SwfManager::InitializeGameSwf,"Initializes gameswf runtime, SwfPostProcess RT, and filter flags; verified against x86 0x733020",high
+0x733680,sub_733680,SwfManager::Update,"Flushes pending unloads, updates top stacked menu FlashFX and Circle_mc scaleX; x86 proves 2 args (this, dt) with phantom Hex-Rays long double",high
+0x733860,g4r_733860,SwfManager::RenderTopMenu,"Sets viewport, renders top menu RenderFX, and calls gameswf::swapBuffers; verified against x86 0x733860",high
+0x733930,sub_733930,SwfManager::UnloadMenu,Bounds-checks menuId <= 4 and sets m_menus[menuId]->m_pendingUnload = true and m_needUnload = true,high
+0x7339a0,g4r_7339a0,SwfManager::SyncViewportToDriver,Syncs RenderFX viewport dimensions to video driver screen width/height; verified against x86 0x7339a0,high
+0x733a40,sub_733A40,SwfManager::IsMenuLoaded,Returns menuId <= 4 && m_menus[menuId] != nullptr && m_menus[menuId]->m_flashFx != nullptr,high
+0x733a60,sub_733A60,SwfManager::GetMenuInfo,Returns m_menus[menuId].m_ptr for menuId <= 4 else nullptr,high
+0x733a80,sub_733A80,SwfManager::GetTopMenuInfo,Returns top MenuInfo* from m_menuStack (+0x28..+0x2c) else nullptr,high
+0x733aa0,sub_733AA0,SwfManager::GetTopMenuId,Returns top stacked MenuInfo::m_menuId (+0x04) else -1,high
+0x733ad0,sub_733AD0,SwfManager::FindMenuIdByFlashFX,Scans m_menus[0..4] matching m_flashFx == target and returns m_menuId else -1,high
+0x733b30,sub_733B30,SwfManager::SetControllersEnabled,"Loops 1..count calling gameswf::RenderFX::setControllerEnabled(fx, i, enabled)",high
+0x733ba0,sub_733BA0,SwfManager::NotifyHudOfMenuState,"If MenuInfo::m_menuId == 1 (HUD), retrieves CHudManager singleton and updates HUD state",medium
+0x733c70,sub_733C70,SwfManager::ResetAllMenuRoots,Calls gameswf::RenderFX::getRoot() on m_menus[0..4] and resets root fields +0xec/+0xfc,high
+0x767e40,sub_767E40,SwfManager::LoadMenu,"Loads/creates FlashFX/SwfHud/MenuFlashBase for menuId, optionally unloads others, pushes onto m_menuStack; TU09:30530",high
+0x774460,sub_774460,SwfHostInterface::~SwfHostInterface,D1 destructor at _ZTV16SwfHostInterface slot [0]; Wave30SwfSubclasses.cpp:58,high
+0x779ad0,sub_779AD0,SwfHostInterface::~SwfHostInterface,D0 deleting destructor at _ZTV16SwfHostInterface slot [1]; Wave30SwfSubclasses.cpp:58,high
+0x79c460,g4r_79c460,SwfHostInterface::getTexture,Vtable slot [4] of SwfHostInterface (off_205A388); SysV sret returning G4GameSwfPtrSret,high
+0x79c7d0,g4r_79c7d0,SwfHostInterface::v_getTexture,Vtable slot [5] of SwfHostInterface (off_205A388); SysV sret returning G4GameSwfPtrSret,high
+0x7f3b10,sub_7F3B10,Gauge::OnShow,HudElement::OnShow vtable slot +0x50 (off_205A808); Gauge.cpp,high
+0x7f3b50,sub_7F3B50,HudElement::lock,HudElement::lock vtable slot +0x10 (off_205AA08); HudElement.cpp,high
+0x7f3b70,sub_7F3B70,LevelUpButton::OnHide,HudElement::OnHide vtable slot +0x54 (off_205AA88); HudButtons.cpp,high
+0x7f3bf0,sub_7F3BF0,Lock::Poke,HudElement::Poke vtable slot +0x0c (off_205AB08); triggers hitAnim; Lock.cpp,high
+0x7f3c40,sub_7F3C40,MiniMap::Poke,HudElement::Poke vtable slot +0x0c (off_205AB88); refreshes imgWidth/imgHeight/worldToMapScale; MiniMap.cpp,high
+0x7f3d40,sub_7F3D40,HudScreen::isUsed,ITouchable secondary thunk -4 to HudScreen::isUsed (off_205ADF4 +0x08); HudTouchControls.cpp,high
+0x7f3d50,sub_7F3D50,HudScreen::isUsed,HudElement::isUsed vtable slot +0x38 (off_205AD88); HudTouchControls.cpp,high
+0x7f3d70,g4r_7f3d70,SlideControl::OnProcessTouch,HudElement::OnProcessTouch vtable slot +0x48 (off_205AE08); HudTouchControls.cpp,high
+0x7f3e70,sub_7F3E70,SlideControl::ResetPosition,HudElement::ResetPosition vtable slot +0x18 (off_205AE08); HudTouchControls.cpp,high
+0x7f3ea0,sub_7F3EA0,StepSlider::OnProcessTouch,HudElement::OnProcessTouch vtable slot +0x48 (off_205B188); HudButtons.cpp,high
+0x7f3f10,sub_7F3F10,ThrowButton::updateFont,HudElement::updateFont vtable slot +0x44 (off_205B228); HudButtons.cpp,high
+0x7f3f30,sub_7F3F30,ThrowButton::OnShow,HudElement::OnShow vtable slot +0x50 (off_205B228); HudButtons.cpp,high
 0x7f3f50,sub_7F3F50,WantedMeter::CheckShowOnHUDChange,HudElement vtable slot +0x2c (off_205B328); delegates to Poke(),high
+0x7f3f70,sub_7F3F70,WeaponSelector::updateFont,HudElement::updateFont vtable slot +0x44 (off_205B3A8); HudButtons.cpp,high
+0x7f3fe0,sub_7F3FE0,GraphicHUD::~GraphicHUD,D1 destructor at _ZTV10GraphicHUD slot [0] (off_205B428); CoreAppBridges.cpp,high
+0x7f4190,sub_7F4190,GraphicHUD::~GraphicHUD,D0 deleting destructor at _ZTV10GraphicHUD slot [1] (off_205B428); CoreAppBridges.cpp,high
+0x7f4240,g4r_7f4240,Lock::OnProcessTouch,HudElement::OnProcessTouch vtable slot +0x48 (off_205AB08); Lock.cpp,high
+0x7f4890,sub_7F4890,Game::SwfHud::GetViewport,IGraphicHUD::GetViewport vtable slot [16] (off_205B448); Wave30SwfSubclasses.cpp,high
+0x7f4950,g4r_7f4950,SocialButton::Poke,HudElement::Poke vtable slot +0x0c (off_205B088); HudButtons.cpp,high
+0x7f4a50,sub_7F4A50,MiniMap::OnAttachObject,HudElement::OnAttachObject vtable slot +0x58 (off_205AB88); MiniMap.cpp,high
+0x7f4a90,sub_7F4A90,SprintButton::Press,HudElement::Press vtable slot +0x14 (off_205B108); HudButtons.cpp,high
+0x7f4b40,sub_7F4B40,SlideControl::Press,HudElement::Press vtable slot +0x14 (off_205AE08); HudTouchControls.cpp,high
+0x7f4c00,g4r_7f4c00,SlideControl::OnShow,HudElement::OnShow vtable slot +0x50 (off_205AE08); HudTouchControls.cpp,high
+0x7f4e50,sub_7F4E50,WeaponSelector::OnProcessTouch,HudElement::OnProcessTouch vtable slot +0x48 (off_205B3A8); HudButtons.cpp,high
+0x7f4ed0,sub_7F4ED0,Matrix4x4MultiplyTransposeRegparm,GCC regparm 4x4 float matrix multiply helper called by SwfHud::ProjectPointToHud (0x80aad0) and ProjectWorldToScreen (0x808700),medium
+0x7f58b0,sub_7F58B0,MiniMap::CurrentModeChanged,HudElement::CurrentModeChanged vtable slot +0x1c (off_205AB88); MiniMap.cpp,high
+0x7f5dd0,sub_7F5DD0,HudScreen::lock,HudElement::lock vtable slot +0x10 (off_205AD88); HudTouchControls.cpp,high
+0x7f5e90,sub_7F5E90,Gauge::Poke,HudElement::Poke vtable slot +0x0c (off_205A808); Gauge.cpp,high
+0x7f5f10,g4r_7f5f10,Radio::Poke,HudElement::Poke vtable slot +0x0c (off_205AD08); HudButtons.cpp,high
+0x7f60a0,sub_7F60A0,HudElement::HudElement,GCC regparm(2) IPA-CP ctor clone of HudElement (parentName=nullptr); called by g4r_800f00 SocialButton ctor,high
+0x7f6410,sub_7F6410,HudElement::processTouchRelease,ITouchable secondary thunk -4 to HudElement::processTouchRelease (off_205AA74 +0x04); HudElement.cpp,high
+0x7f6420,sub_7F6420,HudElement::processTouchRelease,HudElement::processTouchRelease vtable slot +0x34 (off_205AA08); HudElement.cpp,high
 0x7f6520,sub_7F6520,WantedMeter::update,HudElement::update vtable slot +0x08 (off_205B328); syncs SWF frozen property with WantedLevelManager::IsEscapeTimerActive(),high
+0x7f6710,g4r_7f6710,RespectBar::Poke,HudElement::Poke vtable slot +0x0c (off_205A988); HudGauges.cpp,high
+0x7f69c0,sub_7F69C0,Gauge::update,HudElement::update vtable slot +0x08 (off_205A808); Gauge.cpp,high
+0x7f6a40,sub_7F6A40,ProgressButton::OnProcessTouchRelease,HudElement::OnProcessTouchRelease vtable slot +0x4c (off_205AC88); HudWidgets.cpp,high
+0x7f6f00,sub_7F6F00,VirtualButton::OnProcessTouchRelease,HudElement::OnProcessTouchRelease vtable slot +0x4c (off_205B2A8); VirtualButton.cpp,high
+0x7f6fe0,g4r_7f6fe0,ThrowButton::OnProcessTouchRelease,HudElement::OnProcessTouchRelease vtable slot +0x4c (off_205B228); HudButtons.cpp,high
+0x7f7140,sub_7F7140,VirtualButton::update,HudElement::update vtable slot +0x08 (off_205B2A8); VirtualButton.cpp,high
+0x7f7240,sub_7F7240,VirtualButton::OnProcessTouch,HudElement::OnProcessTouch vtable slot +0x48 (off_205B2A8); VirtualButton.cpp,high
+0x7f7340,g4r_7f7340,SprintButton::update,HudElement::update vtable slot +0x08 (off_205B108); HudButtons.cpp,high
+0x7f7520,sub_7F7520,ProgressButton::update,HudElement::update vtable slot +0x08 (off_205AC88); HudWidgets.cpp,high
+0x7f7620,g4r_7f7620,HealthBar::Poke,HudElement::Poke vtable slot +0x0c (off_205A888); HudGauges.cpp,high
+0x7f7780,sub_7F7780,LevelUpButton::OnShow,HudElement::OnShow vtable slot +0x50 (off_205AA88); HudButtons.cpp,high
+0x7f7aa0,g4r_7f7aa0,ParachuteButton::OnProcessTouchRelease,HudElement::OnProcessTouchRelease vtable slot +0x4c (off_205AC08); HudButtons.cpp,high
+0x7f7d70,g4r_7f7d70,LevelUpButton::OnProcessTouchRelease,HudElement::OnProcessTouchRelease vtable slot +0x4c (off_205AA88); HudButtons.cpp,high
+0x7f8030,sub_7F8030,SlideControl::OnProcessTouchRelease,HudElement::OnProcessTouchRelease vtable slot +0x4c (off_205AE08); HudTouchControls.cpp,high
+0x7f8190,sub_7F8190,ArmorBar::update,HudElement::update vtable slot +0x08 (off_205A908); HudGauges.cpp,high
+0x7f8210,sub_7F8210,RespectBar::update,HudElement::update vtable slot +0x08 (off_205A988); HudGauges.cpp,high
+0x7f8520,g4r_7f8520,ThrowButton::update,HudElement::update vtable slot +0x08 (off_205B228); HudButtons.cpp,high
+0x7f8810,g4r_7f8810,ArmorBar::OnShow,HudElement::OnShow vtable slot +0x50 (off_205A908); HudGauges.cpp,high
+0x7f89c0,g4r_7f89c0,WeaponSelector::CheckShowOnHUDChange,HudElement::CheckShowOnHUDChange vtable slot +0x2c (off_205B3A8); HudButtons.cpp,high
+0x7f8ae0,sub_7F8AE0,SlideControl::update,HudElement::update vtable slot +0x08 (off_205AE08); HudTouchControls.cpp,high
+0x7f8da0,g4r_7f8da0,Lock::SetTargetInternal,"GCC regparm(2) (this, LevelObject*) helper updating m_targetInfo/m_mode/CHudManager slot 39; called by Lock::update and Lock::OnProcessTouchRelease",high
+0x7f96b0,sub_7F96B0,HealthBar::update,HudElement::update vtable slot +0x08 (off_205A888); HudGauges.cpp,high
+0x7fa0a0,sub_7FA0A0,Game::SwfHud::FindHudElementByCharacter,"GCC regparm(2) helper resolving gameswf::CharacterHandle::getName() in m_hudElements map (+0x178); called by 0x7fb630, 0x7fb980, 0x8096b0",high
+0x7fa290,g4r_7fa290,HudScreen::IsObjectInScreenRect,"GCC regparm(2) (LevelObject*, const int32_t rect[4]*) testing projected object against screen rect using CameraManager; called by 0x7fff10, 0x800000, 0x8000d0",high
+0x7fa420,g4r_7fa420,ParachuteButton::GetHudElementMovieClip,GCC regparm(1) helper fetching SwfManager menu 1 SWF movie clip; called exclusively by ParachuteButton 0x7fa610/7fa710/7fa7b0/7ff870,medium
+0x7fa610,g4r_7fa610,ParachuteButton::Poke,HudElement::Poke vtable slot +0x0c (off_205AC08); HudButtons.cpp,high
+0x7fa710,g4r_7fa710,ParachuteButton::updateFont,HudElement::updateFont vtable slot +0x44 (off_205AC08); HudButtons.cpp,high
+0x7fa7b0,g4r_7fa7b0,ParachuteButton::update,HudElement::update vtable slot +0x08 (off_205AC08); HudButtons.cpp,high
+0x7fa880,g4r_7fa880,WeaponSelector::UpdateAmmoText,GCC regparm(1) (this only; phantom a2 removed) updating ammo display text; HudButtons.cpp,high
+0x7faed0,sub_7FAED0,WeaponSelector::update,HudElement::update vtable slot +0x08 (off_205B3A8); HudButtons.cpp,high
+0x7faf40,g4r_7faf40,ThrowButton::Poke,HudElement::Poke vtable slot +0x0c (off_205B228); HudButtons.cpp,high
+0x7fb320,sub_7FB320,Game::SwfHud::BindTouchListeners,"GCC regparm(2) attaching mouseDown/mouseMove/mouseUp event listeners (0x7fb630, 0x7fbb10, 0x8096b0); called by 0x802a30, 0x8096b0",high
+0x7fb550,sub_7FB550,Game::SwfHud::SetTouchedTarget,"Updates m_touchedTargets (+0x190) entry for controllerId; called by 0x7fb630, 0x7fb980",medium
+0x7fb630,sub_7FB630,Game::SwfHud::OnMouseMoveEvent,"gameswf ASNativeEventState callback reading controllerID/currentTarget/stage; registered by 0x7fb320, 0x8039b0",high
+0x7fb890,sub_7FB890,Game::SwfHud::UpdateTouchedTargetState,"Updates m_touchedTargets (+0x190) state flag for controllerId; called by 0x7fb980, 0x8096b0",medium
+0x7fb980,sub_7FB980,Game::SwfHud::ReleaseControllerId,IGraphicHUD::ReleaseControllerId vtable slot [2] (off_205B448); Wave30SwfSubclasses.cpp,high
+0x7fbb10,g4r_7fbb10,Game::SwfHud::OnMouseUpEvent,gameswf ASNativeEventState mouseUp callback registered by 0x7fb320 and 0x8039b0,high
+0x7fc490,sub_7FC490,Game::SwfHud::InitElement,IGraphicHUD::InitElement vtable slot [7] (off_205B448); Wave30SwfSubclasses.cpp,high
+0x7fc6b0,sub_7FC6B0,Gauge::Gauge,C1 constructor; Gauge.cpp,high
+0x7fc730,sub_7FC730,Gauge::SetGaugeValue,Sets SWF gauge value property; Gauge.cpp,high
+0x7fc7a0,sub_7FC7A0,HealthBar::HealthBar,C1 constructor; HudGauges.cpp,high
+0x7fc820,sub_7FC820,ArmorBar::ArmorBar,C1 constructor; HudGauges.cpp,high
+0x7fc8a0,sub_7FC8A0,RespectBar::RespectBar,C1 constructor; HudGauges.cpp,high
+0x7fc920,sub_7FC920,HudElement::HudElement,C1 constructor; HudElement.cpp,high
+0x7fcb30,sub_7FCB30,HudElement::SetAlpha,Sets m_alpha and SWF transparency; HudElement.cpp,high
+0x7fcb80,sub_7FCB80,HudElement::blink,Toggles FLAG_BLINKING; HudElement.cpp,high
+0x7fcbe0,sub_7FCBE0,HudElement::hide,Hides element and calls OnHide(); HudElement.cpp,high
+0x7fcc60,sub_7FCC60,HudElement::show,Shows element and calls OnShow(); HudElement.cpp,high
+0x7fcdb0,g4r_7fcdb0,ThrowButton::CheckShowOnHUDChange,HudElement::CheckShowOnHUDChange vtable slot +0x2c (off_205B228); HudButtons.cpp,high
+0x7fce70,g4r_7fce70,Radio::CheckShowOnHUDChange,HudElement::CheckShowOnHUDChange vtable slot +0x2c (off_205AD08); HudButtons.cpp,high
+0x7fcee0,g4r_7fcee0,ParachuteButton::CheckShowOnHUDChange,HudElement::CheckShowOnHUDChange vtable slot +0x2c (off_205AC08); HudButtons.cpp,high
+0x7fcf70,sub_7FCF70,LevelUpButton::CheckShowOnHUDChange,HudElement::CheckShowOnHUDChange vtable slot +0x2c (off_205AA88); HudButtons.cpp,high
+0x7fcf90,g4r_7fcf90,ArmorBar::Poke,HudElement::Poke vtable slot +0x0c (off_205A908); HudGauges.cpp,high
 0x7fd190,sub_7FD190,WantedMeter::Poke,HudElement::Poke vtable slot +0x0c (off_205B328); updates star value and WarningBloodyInnerGlow_mc transparency,high
+0x7fd3d0,sub_7FD3D0,HudElement::GetCurrentPosition,SysV sret G4Vector2i wrapper calling virtual OnGetCurrentPosition (+0x60); HudElement.cpp,high
+0x7fd410,sub_7FD410,HudElement::SetCurrentPosition,Sets m_currentPosX/Y and updates SWF position; HudElement.cpp,high
+0x7fd4d0,sub_7FD4D0,HudElement::ResetPositionToDefault,Resets current position to m_defaultPosX/Y; HudElement.cpp,high
+0x7fd530,sub_7FD530,HudElement::ShowHighlight,Plays SWF highlight state; HudElement.cpp,high
+0x7fd590,sub_7FD590,HudElement::processTouch,ITouchable secondary thunk -4 to HudElement::processTouch (off_205AA74 +0x00); HudElement.cpp,high
+0x7fd5a0,sub_7FD5A0,HudElement::processTouch,HudElement::processTouch vtable slot +0x30 (off_205AA08); HudElement.cpp,high
+0x7fd660,sub_7FD660,HudElement::HideHighlight,Stops SWF highlight state; HudElement.cpp,high
+0x7fd6c0,sub_7FD6C0,HudElement::Blink,Triggers SWF blink animation; HudElement.cpp,high
+0x7fd720,sub_7FD720,HudElement::SetFeatureId,Sets m_featureId (+0x60); HudElement.cpp,high
+0x7fd760,sub_7FD760,HudElement::GetFeatureKey,Returns feature key string for m_featureId; HudElement.cpp,high
+0x7fd7f0,sub_7FD7F0,HudElement::IsFeatureEnabled,Queries feature unlock state for m_featureId; HudElement.cpp,high
+0x7fd8e0,sub_7FD8E0,HudElement::DBG_SetVisibilitySource,Compiled-out debug visibility setter; HudElement.cpp,high
+0x7fd910,sub_7FD910,LevelUpButton::LevelUpButton,C1 constructor; HudButtons.cpp,high
+0x7fd990,sub_7FD990,LevelUpButton::HideAndMarkNeedsShow,"Sets m_needsShow (+0x74) = true, hides SWF element, clears visible/used flags, calls OnHide(), constructs 'is visible : No by code'",high
+0x7fda10,sub_7FDA10,Lock::Lock,C1 constructor; Lock.cpp,high
+0x7fdad0,g4r_7fdad0,Lock::setTarget,Sets Lock target LevelObject and mode; Lock.cpp,high
+0x7fdd30,g4r_7fdd30,Lock::UpdateValues,"Updates Lock screen position, scale, health, and precision; Lock.cpp",high
+0x7fdf00,sub_7FDF00,Lock::SetVisible,Toggles CHudManager slot 39 visibility; Lock.cpp,high
+0x7fdfc0,sub_7FDFC0,Lock::SetMode,Sets m_mode (+0x84) and SWF 'mode' label; Lock.cpp,high
+0x7fe060,sub_7FE060,Lock::SetHealthPercent,Sets SWF 'health' float property; Lock.cpp,high
+0x7fe0b0,sub_7FE0B0,Lock::SetPrecision,Sets SWF 'precision' float property; Lock.cpp,high
+0x7fe100,sub_7FE100,Lock::SetScale,Sets SWF 'boxScaleX'/'boxScaleY' float properties; Lock.cpp,high
+0x7fe1a0,sub_7FE1A0,Lock::GetMode,Returns m_mode (+0x84); Lock.cpp,high
+0x7fe1b0,g4r_7fe1b0,Lock::GetSwipedTarget,Finds adjacent selectable target matching swipe delta; Lock.cpp,high
+0x7fe690,g4r_7fe690,Lock::OnProcessTouchRelease,HudElement::OnProcessTouchRelease vtable slot +0x4c (off_205AB08); Lock.cpp,high
+0x7fe750,g4r_7fe750,Lock::isLevelObjectSelectable,Checks whether LevelObject can be locked onto; Lock.cpp,high
+0x7fe7f0,sub_7FE7F0,MiniMap::SetZone,"Resolves zone via sub_79C340(m_gpsPathType, zoneId) into m_currentZone (+0x78), sets m_flagBD, notifies CurrentModeChanged",high
+0x7fed40,g4r_7fed40,MiniMap::FindClosestGpsSegmentDist,Computes float distance to closest GPS waypoint segment (x86 fld dword ptr); called only by 0x7feff0,medium
+0x7feff0,sub_7FEFF0,MiniMap::UpdateGpsRoute,Updates minimap GPS route overlay using 0x7fed40 and GPS manager (dword_20D63A0),medium
+0x7ff550,sub_7FF550,MiniMap::ShouldShowObjectIcon,"Checks object flags (sub_C163D0/C170A0), type != 22, and current zone match for minimap icon visibility",high
+0x7ff600,sub_7FF600,MiniMap::IsObjectInCurrentZone,Checks object zone index (+0x180) against m_gpsPathType zone (+0x1c),high
+0x7ff640,sub_7FF640,MiniMap::UpdateZoomTransition,Advances m_zoomElapsedMs (+0xc0) interpolating m_zoomLevels[m_currentZoomMode] and updates SWF scaleX/scaleY,high
+0x7ff790,sub_7FF790,MiniMap::UpdateZoomDirection,Computes target zoom mode from mode bit 0 & m_currentZone+0x18 and updates m_zoomDirection (+0xcc) to +/-1.0f,high
+0x7ff7e0,sub_7FF7E0,MiniMap::SetCurrentZoneFlag,Sets *(uint8_t *)(m_currentZone + 25) = flag,medium
+0x7ff7f0,sub_7FF7F0,ParachuteButton::ParachuteButton,C1 constructor; HudButtons.cpp,high
+0x7ff870,g4r_7ff870,ParachuteButton::UpdateQty,Refreshes parachute quantity text; HudButtons.cpp,high
+0x7ff910,sub_7FF910,ProgressButton::ProgressButton,C1 constructor; HudWidgets.cpp,high
+0x7ff990,sub_7FF990,ProgressButton::SetProgress,"Calls IGraphicHUD::SetValue('value', float(val), m_name, 'progress'); called by HudGameplayWidgets.cpp",high
+0x7ffa00,sub_7FFA00,ProgressButton::GetProgress,"Calls IGraphicHUD::GetValue('value', m_name, 'progress', false) or returns -1",high
+0x7ffa70,sub_7FFA70,Radio::Radio,C1 constructor; HudButtons.cpp,high
+0x7ffae0,sub_7FFAE0,HudScreen::HudScreen,C1 constructor; HudTouchControls.cpp,high
+0x7ffd10,sub_7FFD10,HudScreen::GetTouchScreenAction,"Classifies (x,y) touch into analog-stick vs camera-drag action; HudTouchControls.cpp",high
+0x7ffe70,sub_7FFE70,HudScreen::ReleaseAllTouches,"Checks m_controllers[0..3] (+0x8c, stride 32B) m_isDown and invokes processTouchRelease(0..3)",high
+0x7fff10,sub_7FFF10,HudScreen::IsObjectInRect,"Checks CameraManager active camera and delegates to IsObjectInScreenRect(obj, rect) (0x7fa290)",high
+0x800000,sub_800000,HudScreen::IsObjectInTouchZone,Tests LevelObject against m_zoneLeft..Bottom (+0x6c..+0x7b) via 0x7fa290 (drops uninit v5 bug),high
+0x8000d0,sub_8000D0,HudScreen::IsObjectInDefaultZone,Tests LevelObject against m_defaultZoneLeft..Bottom (+0x7c..+0x8b) via 0x7fa290 (drops uninit v5 bug),high
+0x800320,sub_800320,HudScreen::ResetTouchZones,Recomputes m_zone* and m_defaultZone* (+0x6c..+0x88) from screen dimensions (sub_B9D330),high
+0x8003f0,g4r_8003f0,HudScreen::draggingCamera,Updates camera yaw/pitch from ControllerIDInfo drag delta; HudTouchControls.cpp,high
+0x8006a0,sub_8006A0,HudScreen::ResetCameraDragState,Resets active camera controller state via CameraManager (unk_20D4E60),medium
+0x800840,sub_800840,SlideControl::SlideInitialization,Initializes SlideButton_mc bounds and stage transform; HudTouchControls.cpp,high
+0x800ad0,sub_800AD0,SlideControl::SlideControl,C1 constructor; HudTouchControls.cpp,high
+0x800be0,sub_800BE0,SlideControl::SetSlideControl,Sets slide mode and position; HudTouchControls.cpp,high
+0x800cb0,sub_800CB0,SlideControl::SetSlidePosition,Sets m_value (+0xa0) and moves SlideButton_mc; HudTouchControls.cpp,high
+0x800d50,sub_800D50,SlideControl::GetSlidePosition,Returns float m_value (+0xa0) (x86 fld dword ptr; watch G4C_800d50 double cast!); HudTouchControls.cpp,high
+0x800d60,sub_800D60,SlideSelector::SlideSelector,C1 constructor; HudWidgets.cpp,high
+0x800dc0,sub_800DC0,SniperHUD::SniperHUD,C1 constructor; HudWidgets.cpp,high
+0x800e30,sub_800E30,SniperZoom::SniperZoom,C1 constructor; HudWidgets.cpp,high
+0x800e90,sub_800E90,SniperCrosshair::SniperCrosshair,C1 constructor; HudWidgets.cpp,high
+0x800f00,g4r_800f00,SocialButton::SocialButton,C1 constructor; HudButtons.cpp,high
+0x800fa0,sub_800FA0,SprintButton::SprintButton,C1 constructor; HudButtons.cpp,high
+0x801020,sub_801020,SwfMinimapHud::SetSearchRadius,Sets m_rootHandle (+0x70) visibility and ASValue 'radius'/position on minimap search circle,high
+0x801230,sub_801230,MiniMap::GetMissionIconId,Returns mission icon ID from mission table (dword_20D9970) when object vtable+28 == 18,medium
+0x801330,sub_801330,ThrowButton::ThrowButton,C1 constructor; HudButtons.cpp,high
+0x8014a0,sub_8014A0,VirtualButton::VirtualButton,C1 constructor; VirtualButton.cpp,high
 0x801520,sub_801520,WantedMeter::WantedMeter,Ctor called at 0x830b97 in CHudManager setup (slot 37); initializes WarningBloodyInnerGlow_mc and m_maxWantedLevel,high
+0x8015a0,sub_8015A0,WantedMeter::SetFrozen,"Calls IGraphicHUD::SetValue('frozen', float(frozen), m_name, nullptr); missed by Pilot (0 callers)",high
+0x801620,sub_801620,WeaponSelector::WeaponSelector,C1 constructor; HudButtons.cpp,high
+0x8016c0,g4r_8016c0,WeaponSelector::SetWeapon,Sets m_weapon (+0x68) and updates weapon icon/ammo; HudButtons.cpp,high
+0x8017d0,sub_8017D0,WeaponSelector::RefreshAmmoIfUnlocked,"If !isLocked() and m_weapon != nullptr and sub_5B1A00(m_weapon), calls UpdateAmmoText() (0x7fa880)",high
+0x801830,sub_801830,WeaponSelector::OpenMenu,Opens shop/weapon wheel menu via MenuManager; HudButtons.cpp,high
+0x801a50,g4r_801a50,WeaponSelector::OnProcessTouchRelease,HudElement::OnProcessTouchRelease vtable slot +0x4c (off_205B3A8); HudButtons.cpp,high
+0x801ba0,sub_801BA0,GraphicHUD::GraphicHUD,C1 constructor storing IGraphicHUD* m_impl (+0x04); CoreAppBridges.cpp,high
+0x801be0,sub_801BE0,GraphicHUD::Initialize,Forwards to m_impl->Initialize() (IGraphicHUD vtable +0x00),high
+0x801c00,sub_801C00,GraphicHUD::Finalize,Forwards to m_impl->Finalize() (IGraphicHUD vtable +0x04),high
+0x801c20,sub_801C20,GraphicHUD::ReleaseControllerId,Forwards to m_impl->ReleaseControllerId(id) (IGraphicHUD vtable +0x08),high
+0x801c50,sub_801C50,GraphicHUD::SetVisible,"Forwards to m_impl->SetVisible(name, vis, ctx) (IGraphicHUD vtable +0x0c)",high
+0x801c90,sub_801C90,GraphicHUD::IsVisible,"Forwards to m_impl->IsVisible(name, ctx) (IGraphicHUD vtable +0x10)",high
+0x801cc0,sub_801CC0,GraphicHUD::CallMethod,Forwards to m_impl->CallMethod(...) (IGraphicHUD vtable +0x14),high
+0x801d10,sub_801D10,GraphicHUD::Execute,Forwards to m_impl->Execute(...) (IGraphicHUD vtable +0x18),high
+0x801d60,sub_801D60,GraphicHUD::GetValue,Forwards to m_impl->GetValue(...) (IGraphicHUD vtable +0x4c),high
+0x801db0,sub_801DB0,GraphicHUD::GetBound,Forwards to m_impl->GetBound(...) (IGraphicHUD vtable +0x50),high
+0x801e00,sub_801E00,GraphicHUD::SetTransparency,Forwards to m_impl->SetTransparency(...) (IGraphicHUD vtable +0x30),high
+0x801e40,sub_801E40,GraphicHUD::InitElement,Forwards to m_impl->InitElement(...) (IGraphicHUD vtable +0x1c),high
+0x801e70,sub_801E70,GraphicHUD::SetPosition,"Forwards to m_impl->SetPosition(x, y, name, ctx) (IGraphicHUD vtable +0x34)",high
+0x801eb0,sub_801EB0,GraphicHUD::GlobalToLocal,Forwards to m_impl->GlobalToLocal(...) (IGraphicHUD vtable +0x20),high
+0x801f00,sub_801F00,GraphicHUD::LocalToGlobal,Forwards to m_impl->LocalToGlobal(...) (IGraphicHUD vtable +0x24),high
+0x801f50,sub_801F50,GraphicHUD::RegisterTouchEvent,Forwards to m_impl->RegisterTouchEvent(...) (IGraphicHUD vtable +0x38),high
+0x801f90,sub_801F90,GraphicHUD::SetWorldToScreenPosition,Forwards to m_impl->SetWorldToScreenPosition(...) (IGraphicHUD vtable +0x3c),high
+0x801fd0,sub_801FD0,GraphicHUD::GetViewport,Forwards to m_impl->GetViewport(outRect) (IGraphicHUD vtable +0x40),high
+0x802000,sub_802000,Game::SwfHud::OnOpenMenuCallback,Opens menu named *(dword_20D92F0 + 152) via MenuManager::sub_7A08C0 and returns true; SwfHud callback signature,medium
+0x8020e0,g4r_8020e0,Game::SwfHud::SwfHud,C1 constructor allocating 500-byte Game::SwfHud (called by SwfManager::LoadMenu 0x767e40),high
+0x8026f0,sub_8026F0,Game::SwfHud::FindOrCacheCharacter,SysV sret returning gameswf::CharacterHandle cached in m_cachedCharacters (+0x1a8); called by all SwfHud getters/setters,high
+0x802a30,sub_802A30,Game::SwfHud::RegisterTouchEvent,IGraphicHUD::RegisterTouchEvent vtable slot [14] (off_205B448); Wave30SwfSubclasses.cpp,high
+0x802bd0,sub_802BD0,Game::SwfHud::LocalToGlobal,IGraphicHUD::LocalToGlobal vtable slot [9] (off_205B448); Wave30SwfSubclasses.cpp,high
+0x802d90,sub_802D90,Game::SwfHud::GlobalToLocal,IGraphicHUD::GlobalToLocal vtable slot [8] (off_205B448); Wave30SwfSubclasses.cpp,high
+0x802f20,sub_802F20,Game::SwfHud::SetPosition,IGraphicHUD::SetPosition vtable slot [13] (off_205B448); Wave30SwfSubclasses.cpp,high
+0x8030c0,sub_8030C0,Game::SwfHud::SetTransparency,IGraphicHUD::SetTransparency vtable slot [12] (off_205B448); Wave30SwfSubclasses.cpp,high
+0x803140,sub_803140,Game::SwfHud::GetBound,IGraphicHUD::GetBound vtable slot [20] (off_205B448); Wave30SwfSubclasses.cpp,high
+0x803200,sub_803200,Game::SwfHud::GetValue,IGraphicHUD::GetValue vtable slot [19] (off_205B448); x86 proves 5 args (phantom long double removed); Wave30SwfSubclasses.cpp,high
+0x803420,sub_803420,Game::SwfHud::SetValue,"IGraphicHUD::SetValue(const char*, const char*, ...) vtable slot [11] (off_205B448); Wave30SwfSubclasses.cpp",high
+0x803520,sub_803520,Game::SwfHud::SetValue,"IGraphicHUD::SetValue(const char*, float, ...) vtable slot [10] (off_205B448); Wave30SwfSubclasses.cpp",high
+0x803620,sub_803620,Game::SwfHud::Execute,IGraphicHUD::Execute vtable slot [6] (off_205B448); Wave30SwfSubclasses.cpp,high
+0x8036c0,g4r_8036c0,Game::SwfHud::CallMethod,IGraphicHUD::CallMethod vtable slot [5] (off_205B448); Wave30SwfSubclasses.cpp,high
+0x8038b0,sub_8038B0,Game::SwfHud::IsVisible,IGraphicHUD::IsVisible vtable slot [4] (off_205B448); Wave30SwfSubclasses.cpp,high
+0x803930,sub_803930,Game::SwfHud::SetVisible,IGraphicHUD::SetVisible vtable slot [3] (off_205B448); Wave30SwfSubclasses.cpp,high
+0x8039b0,sub_8039B0,Game::SwfHud::UpdateElementTouchListeners,Adds/removes mouseDown/mouseMove/mouseUp listeners on a CharacterHandle,high
+0x804120,sub_804120,Game::SwfHud::AddSingleEventListener,Helper calling gameswf::CharacterHandle::addEventListener on a CharacterHandle,high
+0x808700,g4r_808700,ProjectWorldToScreen,"SysV sret G4Vec3f world-to-screen projection using CameraManager (unk_20D4E60), 0x7f4ed0, 0x819af0; called by TU25, g4r_98b220, g4r_bfcb10",medium
+0x808bb0,sub_808BB0,HudScreen::OnProcessTouch,HudElement::OnProcessTouch vtable slot +0x48 (off_205AD88); HudTouchControls.cpp,high
+0x808f10,g4r_808f10,HudScreen::endDrag,0-arg static/helper terminating camera drag via CameraManager; HudTouchControls.cpp,high
+0x8092b0,sub_8092B0,HudScreen::OnProcessTouchRelease,HudElement::OnProcessTouchRelease vtable slot +0x4c (off_205AD88); HudTouchControls.cpp,high
+0x8093e0,sub_8093E0,Game::SwfHud::BindMouseDownListener,Attaches mouseDown listener (0x8096b0) to CharacterHandle,high
+0x809500,sub_809500,Game::SwfHud::FindHudElementByNameFallback,Searches m_hudElements (+0x178) by CharacterHandle::getName(); called by 0x8096b0,medium
+0x8096b0,sub_8096B0,Game::SwfHud::OnMouseDownEvent,gameswf ASNativeEventState mouseDown callback calling stopImmediatePropagation and dispatching to HudElement; registered by 0x7fb320/8039b0/8093e0,high
+0x809a10,g4r_809a10,Game::SwfHud::Initialize,IGraphicHUD::Initialize vtable slot [0] (off_205B448); Wave30SwfSubclasses.cpp,high
+0x80aad0,sub_80AAD0,Game::SwfHud::ProjectPointToHud,SysV sret G4Vec3f world-to-HUD projection helper called by SwfHud::SetWorldToScreenPosition (0x80b250),high
+0x80b250,g4r_80b250,Game::SwfHud::SetWorldToScreenPosition,IGraphicHUD::SetWorldToScreenPosition vtable slot [15] (off_205B448); Wave30SwfSubclasses.cpp,high
+0x80ba60,g4r_80ba60,HudScreen::RaycastScreenTarget,Performs physics raycast from screen touch ray (2 args proven by x86; 17 phantom args removed); called only by 0x80bdb0,high
+0x80bdb0,g4r_80bdb0,HudScreen::PickTargetAtScreenPos,Computes screen-space camera ray and invokes 0x80ba60; called by HudScreen::update (0x80c490) and singleTap (0x80c1a0); bridged in RecoveredGroupCFuncs.inl:728,high
+0x80c1a0,sub_80C1A0,HudScreen::singleTap,Handles single-tap target selection; HudTouchControls.cpp,high
+0x80c490,g4r_80c490,HudScreen::update,HudElement::update vtable slot +0x08 (off_205AD88); HudTouchControls.cpp,high
+0x80c950,g4r_80c950,SniperCrosshair::update,HudElement::update vtable slot +0x08 (off_205B008); HudWidgets.cpp,high
+0x80ce70,g4r_80ce70,StepSlider::Press,HudElement::Press vtable slot +0x14 (off_205B188); HudButtons.cpp,high
+0x80d0d0,sub_80D0D0,StepSlider::StepSlider,C1 constructor; HudButtons.cpp,high
+0x80d190,sub_80D190,SwfMinimapHud::ReleaseIconSlot,"Hides MinimapIconData CharacterHandle, marks slot free (+0x24 = 1), clears handle (+0x28)",high
+0x80d1e0,sub_80D1E0,MiniMap::SetMapTarget,Assigns m_mapTargetHandle (+0x7c) via Handle<LevelObject> setter (sub_5F76C0); called by TU12,high
+0x80d210,g4r_80d210,Lock::update,HudElement::update vtable slot +0x08 (off_205AB08); Lock.cpp,high
+0x80d500,g4r_80d500,HudElement::DetachObject,Detaches LevelObject from m_attachedObjects; HudElement.cpp,high
+0x80d590,sub_80D590,SwfMinimapHud::ReclaimStaleIcons,Scans m_iconPool0/1 freeing active slots whose LevelObject handle (+0x28) became null,high
+0x80d620,sub_80D620,SwfMinimapHud::ClearAllIcons,"Resets all slots in m_iconPool0/1, clears object icon indices via sub_C167D0(obj, -1); called by 0x80d6e0",high
+0x80d6e0,sub_80D6E0,MiniMap::ClearIcons,"Clears all 7 GPS categories, calls SwfMinimapHud::ClearAllIcons (0x80d620); called by MiniMap::~MiniMap()",high
+0x80d790,sub_80D790,SwfMinimapHud::ReleaseIconForObject,"Releases pool 0/1 slot indexed by obj+0x94, hides icon, resets obj icon index to -1",high
+0x80d840,sub_80D840,HudElement::~HudElement,D1 destructor (off_205AA08 +0x00); HudElement.cpp,high
 0x80d8f0,sub_80D8F0,WantedMeter::~WantedMeter,Complete destructor D1 at off_205B328 +0x00; destroys m_warningGlowName and calls HudElement::~HudElement(),high
+0x80d940,sub_80D940,SniperHUD::~SniperHUD,D1 destructor (off_205AF08 +0x00); HudWidgets.cpp,high
+0x80d970,sub_80D970,SlideSelector::~SlideSelector,D1 destructor (off_205AE88 +0x00); HudWidgets.cpp,high
+0x80d9a0,sub_80D9A0,HudScreen::~HudScreen,D1 destructor (off_205AD88 +0x00); HudTouchControls.cpp,high
+0x80da00,sub_80DA00,HudElement::~HudElement,D0 deleting destructor (off_205AA08 +0x04); HudElement.cpp,high
+0x80da40,sub_80DA40,Gauge::~Gauge,D1 destructor (off_205A808 +0x00); Gauge.cpp,high
+0x80da70,sub_80DA70,SniperCrosshair::~SniperCrosshair,D0 deleting destructor (off_205B008 +0x04); HudWidgets.cpp,high
+0x80dac0,sub_80DAC0,Radio::~Radio,D0 deleting destructor (off_205AD08 +0x04); HudButtons.cpp,high
+0x80db10,sub_80DB10,HealthBar::~HealthBar,D0 deleting destructor (off_205A888 +0x04); HudGauges.cpp,high
+0x80db60,sub_80DB60,SniperHUD::~SniperHUD,D0 deleting destructor (off_205AF08 +0x04); HudWidgets.cpp,high
+0x80dbb0,sub_80DBB0,SniperCrosshair::~SniperCrosshair,D1 destructor (off_205B008 +0x00); HudWidgets.cpp,high
+0x80dbe0,sub_80DBE0,SniperZoom::~SniperZoom,D1 destructor (off_205AF88 +0x00); HudWidgets.cpp,high
+0x80dc10,sub_80DC10,SniperZoom::~SniperZoom,D0 deleting destructor (off_205AF88 +0x04); HudWidgets.cpp,high
+0x80dc60,sub_80DC60,Radio::~Radio,D1 destructor (off_205AD08 +0x00); HudButtons.cpp,high
+0x80dc90,sub_80DC90,WeaponSelector::~WeaponSelector,D1 destructor (off_205B3A8 +0x00); HudButtons.cpp,high
+0x80dcc0,sub_80DCC0,SlideSelector::~SlideSelector,D0 deleting destructor (off_205AE88 +0x04); HudWidgets.cpp,high
+0x80dd10,sub_80DD10,WeaponSelector::~WeaponSelector,D0 deleting destructor (off_205B3A8 +0x04); HudButtons.cpp,high
+0x80dd60,sub_80DD60,Gauge::~Gauge,D0 deleting destructor (off_205A808 +0x04); Gauge.cpp,high
+0x80ddb0,sub_80DDB0,RespectBar::~RespectBar,D1 destructor (off_205A988 +0x00); HudGauges.cpp,high
+0x80dde0,sub_80DDE0,ArmorBar::~ArmorBar,D1 destructor (off_205A908 +0x00); HudGauges.cpp,high
+0x80de10,sub_80DE10,HealthBar::~HealthBar,D1 destructor (off_205A888 +0x00); HudGauges.cpp,high
+0x80de40,sub_80DE40,RespectBar::~RespectBar,D0 deleting destructor (off_205A988 +0x04); HudGauges.cpp,high
+0x80de90,sub_80DE90,ArmorBar::~ArmorBar,D0 deleting destructor (off_205A908 +0x04); HudGauges.cpp,high
+0x80dee0,sub_80DEE0,SprintButton::~SprintButton,D1 destructor (off_205B108 +0x00); HudButtons.cpp,high
 0x80df10,sub_80DF10,WantedMeter::~WantedMeter,Deleting destructor D0 at off_205B328 +0x04; destroys WantedMeter and calls opDelete,high
+0x80df70,sub_80DF70,ParachuteButton::~ParachuteButton,D0 deleting destructor (off_205AC08 +0x04); HudButtons.cpp,high
+0x80dfc0,sub_80DFC0,SocialButton::~SocialButton,D1 destructor (off_205B088 +0x00); HudButtons.cpp,high
+0x80dff0,sub_80DFF0,ProgressButton::~ProgressButton,D1 destructor (off_205AC88 +0x00); HudWidgets.cpp,high
+0x80e020,sub_80E020,ParachuteButton::~ParachuteButton,D1 destructor (off_205AC08 +0x00); HudButtons.cpp,high
+0x80e050,sub_80E050,LevelUpButton::~LevelUpButton,D1 destructor (off_205AA88 +0x00); HudButtons.cpp,high
+0x80e080,sub_80E080,MiniMap::~MiniMap,D1 destructor (off_205AB88 +0x00); MiniMap.cpp,high
+0x80e130,sub_80E130,LevelUpButton::~LevelUpButton,D0 deleting destructor (off_205AA88 +0x04); HudButtons.cpp,high
+0x80e180,sub_80E180,SocialButton::~SocialButton,D0 deleting destructor (off_205B088 +0x04); HudButtons.cpp,high
+0x80e1d0,sub_80E1D0,ProgressButton::~ProgressButton,D0 deleting destructor (off_205AC88 +0x04); HudWidgets.cpp,high
+0x80e220,sub_80E220,ThrowButton::~ThrowButton,D1 destructor (off_205B228 +0x00); HudButtons.cpp,high
+0x80e2a0,sub_80E2A0,StepSlider::~StepSlider,D1 destructor (off_205B188 +0x00); HudButtons.cpp,high
+0x80e310,sub_80E310,SprintButton::~SprintButton,D0 deleting destructor (off_205B108 +0x04); HudButtons.cpp,high
+0x80e360,sub_80E360,StepSlider::~StepSlider,D0 deleting destructor (off_205B188 +0x04); HudButtons.cpp,high
+0x80e3e0,sub_80E3E0,MiniMap::~MiniMap,D0 deleting destructor (off_205AB88 +0x04); MiniMap.cpp,high
+0x80e490,sub_80E490,ThrowButton::~ThrowButton,D0 deleting destructor (off_205B228 +0x04); HudButtons.cpp,high
+0x80e520,sub_80E520,HudScreen::~HudScreen,D0 deleting destructor (off_205AD88 +0x04); HudTouchControls.cpp,high
+0x80e610,sub_80E610,SwfMinimapHud::~SwfMinimapHud,D1 destructor (off_205B208 +0x00); CoreAppBridges.cpp,high
+0x80e760,sub_80E760,SwfMinimapHud::~SwfMinimapHud,D0 deleting destructor (off_205B208 +0x04); CoreAppBridges.cpp,high
+0x80e7a0,sub_80E7A0,MiniMap::OnDetachObject,HudElement::OnDetachObject vtable slot +0x5c (off_205AB88); MiniMap.cpp,high
+0x80e880,sub_80E880,MiniMap::DetachIconForObject,Releases icon slot from m_swfMinimapHud (+0xb8) for a LevelObject; called by TU12,high
+0x80e930,sub_80E930,SwfMinimapHud::CopyIconDataVector,Vector copy/assign helper for 52-byte MinimapIconData entries,medium
+0x80ed10,sub_80ED10,HudElement::PruneNullAttachedObjects,Compacts m_attachedObjects (+0x40..+0x44) removing expired null handles,high
+0x80edd0,g4r_80edd0,HudElement::AttachObject,Attaches LevelObject to m_attachedObjects; HudElement.cpp,high
+0x80f040,g4r_80f040,StepSlider::update,HudElement::update vtable slot +0x08 (off_205B188); HudButtons.cpp,high
+0x80f300,sub_80F300,SwfMinimapHud::CreatePoolIcon,Creates a 'MinimapIcon' SWF child via gameswf::RenderFX::createObject and appends to pool vector; called by 0x80f5a0,high
+0x80f5a0,sub_80F5A0,SwfMinimapHud::AcquireIconSlot,Finds free slot (+0x24 != 0) in pool vector or calls 0x80f300 to allocate a new 'MinimapIcon',high
+0x80f630,sub_80F630,SwfMinimapHud::CreatePoolIconAt,GCC regparm(2) variant of CreatePoolIcon inserting 'MinimapIcon' at pool index; called by 0x80f8d0,high
+0x80f8d0,g4r_80f8d0,SwfMinimapHud::UpdateIcon,Updates minimap icon clip transform/frame/visibility; x86 proves 5 args (phantom long double removed),high
+0x8106f0,sub_8106F0,MiniMap::UpdateSingleIcon,Updates one LevelObject icon on minimap against m_worldToMapScale (+0x84); x86 proves 3 args (phantom long double removed),high
+0x8109f0,sub_8109F0,MiniMap::UpdateCategoryIcons,Iterates GPS category 0..6 updating icons via 0x8106f0; x86 proves 3 args (phantom long double removed),high
+0x810c30,sub_810C30,MiniMap::UpdateActivePoolIcons,Reclaims stale pool slots and updates active icons via 0x8106f0; x86 proves 2 args (phantom long double removed),high
+0x810f00,g4r_810f00,MiniMap::UpdateAllIcons,"GCC regparm(2) (this, playerPos) full icon update pass called by MiniMap::update (0x8113f0); phantom trailing long double removed",high
+0x8113f0,g4r_8113f0,MiniMap::update,HudElement::update vtable slot +0x08 (off_205AB88); MiniMap.cpp,high
+0x812060,g4r_812060,SwfMinimapHud::SwfMinimapHud,C1 constructor initializing m_iconPool0/1 and m_rootHandle; CoreAppBridges.cpp,high
+0x813200,g4r_813200,Game::SwfHud::Finalize,IGraphicHUD::Finalize vtable slot [1] (off_205B448); Wave30SwfSubclasses.cpp,high
+0x8132a0,sub_8132A0,Game::SwfHud::~SwfHud,MI thunk -4 to Game::SwfHud D1 destructor (off_205B4A4 +0x00),high
+0x8132b0,sub_8132B0,Game::SwfHud::~SwfHud,MI thunk -344 to Game::SwfHud D1 destructor (off_205B4FC +0x00),high
+0x8132c0,sub_8132C0,Game::SwfHud::~SwfHud,D1 destructor (off_205B448 +0x44); Wave30SwfSubclasses.cpp,high
+0x8134c0,sub_8134C0,Game::SwfHud::~SwfHud,MI thunk -4 to Game::SwfHud D0 deleting destructor (off_205B4A4 +0x04),high
+0x8134d0,sub_8134D0,Game::SwfHud::~SwfHud,MI thunk -344 to Game::SwfHud D0 deleting destructor (off_205B4FC +0x04),high
+0x8134e0,sub_8134E0,Game::SwfHud::~SwfHud,D0 deleting destructor (off_205B448 +0x48); Wave30SwfSubclasses.cpp,high
+0x8186d0,sub_8186D0,HudElement::isVisible,HudElement::isVisible vtable slot +0x20 (off_205AA08); HudElement.cpp,high
+0x8186e0,sub_8186E0,HudElement::isBlinking,HudElement::isBlinking vtable slot +0x24 (off_205AA08); HudElement.cpp,high
+0x8186f0,sub_8186F0,HudElement::isLocked,HudElement::isLocked vtable slot +0x28 (off_205AA08); HudElement.cpp,high
+0x818710,sub_818710,HudElement::isUsed,ITouchable secondary thunk -4 to HudElement::isUsed (off_205AA74 +0x08); HudElement.cpp,high
+0x818720,sub_818720,HudElement::isUsed,HudElement::isUsed vtable slot +0x38 (off_205AA08); HudElement.cpp,high
+0x818730,sub_818730,HudElement::setUsed,HudElement::setUsed vtable slot +0x3c (off_205AA08); HudElement.cpp,high
+0x818750,sub_818750,HudElement::GetTargetName,HudElement::GetTargetName vtable slot +0x40 (off_205AA08); HudElement.cpp,high
+0x8187e0,sub_8187E0,HudElement::OnGetCurrentPosition,"HudElement::OnGetCurrentPosition vtable slot +0x60 (off_205AA08, SysV sret G4Vector2i); HudElement.cpp",high
+0x818810,sub_818810,IGraphicHUD::~IGraphicHUD,D1 destructor at _ZTV11IGraphicHUD slot [17] (off_205B6A8); CoreAppBridges.cpp,high
+0x818830,sub_818830,EvVirtualButton::~EvVirtualButton,D1 destructor at _ZTV15EvVirtualButton slot [0],high
+0x818850,sub_818850,EvLeftRightStickMove::~EvLeftRightStickMove,D1 destructor at _ZTV20EvLeftRightStickMove slot [0],high
+0x818870,sub_818870,EvLeftRightStickReleased::~EvLeftRightStickReleased,D1 destructor at _ZTV24EvLeftRightStickReleased slot [0],high
+0x818a70,sub_818A70,EvLeftRightStickReleased::~EvLeftRightStickReleased,D0 deleting destructor at _ZTV24EvLeftRightStickReleased slot [1],high
+0x818aa0,sub_818AA0,EvLeftRightStickMove::~EvLeftRightStickMove,D0 deleting destructor at _ZTV20EvLeftRightStickMove slot [1],high
+0x818ad0,sub_818AD0,EvVirtualButton::~EvVirtualButton,D0 deleting destructor at _ZTV15EvVirtualButton slot [1],high
+0x818b00,sub_818B00,IGraphicHUD::~IGraphicHUD,D0 deleting destructor at _ZTV11IGraphicHUD slot [18] (off_205B6A8); CoreAppBridges.cpp,high
+0x81a880,sub_81A880,SlideControl::~SlideControl,D1 destructor (off_205AE08 +0x00); HudTouchControls.cpp,high
+0x81a8b0,sub_81A8B0,VirtualButton::~VirtualButton,D1 destructor (off_205B2A8 +0x00); VirtualButton.cpp,high
+0x81a8e0,sub_81A8E0,Lock::~Lock,D1 destructor (off_205AB08 +0x00); Lock.cpp,high
+0x81a950,sub_81A950,SlideControl::~SlideControl,D0 deleting destructor (off_205AE08 +0x04); HudTouchControls.cpp,high
+0x81a9a0,sub_81A9A0,VirtualButton::~VirtualButton,D0 deleting destructor (off_205B2A8 +0x04); VirtualButton.cpp,high
+0x81a9f0,sub_81A9F0,Lock::~Lock,D0 deleting destructor (off_205AB08 +0x04); Lock.cpp,high
+0x81ef80,g4r_81ef80,RepairKit::updateFont,HudElement::updateFont vtable slot +0x44 (off_205C348); HudGameplayWidgets.cpp,high
+0x81eff0,g4r_81eff0,HealthPack::updateFont,HudElement::updateFont vtable slot +0x44 (off_205C2C8); HudGameplayWidgets.cpp,high
+0x81f080,g4r_81f080,HealthPack::update,HudElement::update vtable slot +0x08 (off_205C2C8); HudGameplayWidgets.cpp,high
+0x81f260,g4r_81f260,AttackButton::Poke,HudElement::Poke vtable slot +0x0c (off_205C028); HudGameplayWidgets.cpp,high
+0x81f3f0,g4r_81f3f0,AttackButton::update,HudElement::update vtable slot +0x08 (off_205C028); HudGameplayWidgets.cpp,high
+0x81f550,g4r_81f550,ArmorPack::updateFont,HudElement::updateFont vtable slot +0x44 (off_205BFA8); HudGameplayWidgets.cpp,high
+0x81f660,g4r_81f660,AnalogStick::OnGetCurrentPosition,"HudElement::OnGetCurrentPosition vtable slot +0x60 (off_205BF28, SysV sret G4Vector2i); AnalogStick.cpp",high
+0x81fb10,g4r_81fb10,RepairKit::update,HudElement::update vtable slot +0x08 (off_205C348); HudGameplayWidgets.cpp,high
+0x81fc80,g4r_81fc80,ArmorPack::update,HudElement::update vtable slot +0x08 (off_205BFA8); HudGameplayWidgets.cpp,high
+0x81fde0,g4r_81fde0,AnalogStick::OnProcessTouch,HudElement::OnProcessTouch vtable slot +0x48 (off_205BF28); AnalogStick.cpp,high
+0x821740,g4r_821740,AnalogStick::Poke,HudElement::Poke vtable slot +0x0c (off_205BF28); AnalogStick.cpp,high
+0x822df0,g4r_822df0,HealthPack::OnProcessTouchRelease,HudElement::OnProcessTouchRelease vtable slot +0x4c (off_205C2C8); HudGameplayWidgets.cpp,high
+0x82c060,g4r_82c060,DirectionIndicator::UpdateValues,Updates DirectionIndicator::TargetInfo screen angle/range; HudGameplayWidgets.cpp,high
+0x82e9f0,g4r_82e9f0,CHudManager::update,IUpdatable::update vtable slot +0x08 (off_205BEE8); CHudManager.cpp,high
+0x82f080,g4r_82f080,DirectionIndicator::ResetTargetData,Resets DirectionIndicator::TargetInfo handle/state; HudGameplayWidgets.cpp,high
 0x964d20,sub_964D20,WantedLevelManager::~WantedLevelManager,Non-virtual thunk -8 to D1 destructor at off_206693C +0x00 (IUpdatable subobject),high
 0x964d30,sub_964D30,WantedLevelManager::~WantedLevelManager,Complete destructor D1 at off_2066928 +0x00; registered with __cxa_atexit for singleton dword_20D3BC0,high
 0x9657a0,sub_9657A0,WantedLevelManager::~WantedLevelManager,Non-virtual thunk -8 to D0 deleting destructor at off_206693C +0x04,high
@@ -158,94 +497,94 @@ x86_va,old_name,new_name,evidence,confidence
 0xc22a90,sub_C22A90,Stream::~Stream,Stream D1 dtor at off_206B7E8 +0x00; already implemented in Game/IO/Stream.cpp,high
 0xc22ab0,sub_C22AB0,Stream::Size,Stream::Size vtable +0x24 (off_206B7E8); already implemented in Game/IO/Stream.cpp,high
 0xc22ac0,sub_C22AC0,Stream::~Stream,Stream D0 deleting dtor at off_206B7E8 +0x04; already implemented in Game/IO/Stream.cpp,high
-0x137d870,g4r_137d870,savemanager::CloudSave::CloudSave,"ELF symbol _ZN11savemanager9CloudSaveC1ERKS0_ (copy ctor); migrated from recovered_havok.c",high
+0x137d870,g4r_137d870,savemanager::CloudSave::CloudSave,ELF symbol _ZN11savemanager9CloudSaveC1ERKS0_ (copy ctor); migrated from recovered_havok.c,high
 0x137e850,g4r_137e850,savemanager::SaveGameManager::SaveGameManager,"ELF symbol _ZN11savemanager15SaveGameManagerC1Ev; initializes SavesStorageWrapper vptr, m_mutex, and Gaia::GetInstance()",high
-0x137e8e0,g4r_137e8e0,savemanager::SaveGameManager::Initialize,"ELF symbol _ZN11savemanager15SaveGameManager10InitializeESs; sets backupSaveFile.dat and m_isInitialized",high
-0x137e940,g4r_137e940,savemanager::SaveGameManager::Encrypt_MAC_DES,"ELF symbol _ZN11savemanager15SaveGameManager15Encrypt_MAC_DESEPcRKSs (sret ret 0x4); migrated from recovered_bulk.c",high
-0x1381330,g4r_1381330,savemanager::SaveGameManager::RestoreCloudSave,"ELF symbol _ZN11savemanager15SaveGameManager16RestoreCloudSaveERKSsPNS_9CloudSaveEbPFvNS_6OpCodeERSt6vectorIS4_SaIS4_EEiPvESA_; migrated from recovered_bulk.c",high
-0x1381800,g4r_1381800,savemanager::SaveGameManager::RestoreCustomerCareSave,"ELF symbol _ZN11savemanager15SaveGameManager23RestoreCustomerCareSaveERKN4Json5ValueERSsbPFvNS_6OpCodeERSt6vectorIPNS_9CloudSaveESaIS9_EEiPvESD_; migrated from recovered_havok.c",high
-0x1382810,g4r_1382810,savemanager::SaveGameManager::RestoreCloudSave,"ELF symbol _ZN11savemanager15SaveGameManager16RestoreCloudSaveERKSsN4gaia18BaseServiceManager11CredentialsES2_bPFvNS_6OpCodeERSt6vectorIPNS_9CloudSaveESaIS9_EEiPvESD_; migrated from recovered_bulk.c",high
+0x137e8e0,g4r_137e8e0,savemanager::SaveGameManager::Initialize,ELF symbol _ZN11savemanager15SaveGameManager10InitializeESs; sets backupSaveFile.dat and m_isInitialized,high
+0x137e940,g4r_137e940,savemanager::SaveGameManager::Encrypt_MAC_DES,ELF symbol _ZN11savemanager15SaveGameManager15Encrypt_MAC_DESEPcRKSs (sret ret 0x4); migrated from recovered_bulk.c,high
+0x1381330,g4r_1381330,savemanager::SaveGameManager::RestoreCloudSave,ELF symbol _ZN11savemanager15SaveGameManager16RestoreCloudSaveERKSsPNS_9CloudSaveEbPFvNS_6OpCodeERSt6vectorIS4_SaIS4_EEiPvESA_; migrated from recovered_bulk.c,high
+0x1381800,g4r_1381800,savemanager::SaveGameManager::RestoreCustomerCareSave,ELF symbol _ZN11savemanager15SaveGameManager23RestoreCustomerCareSaveERKN4Json5ValueERSsbPFvNS_6OpCodeERSt6vectorIPNS_9CloudSaveESaIS9_EEiPvESD_; migrated from recovered_havok.c,high
+0x1382810,g4r_1382810,savemanager::SaveGameManager::RestoreCloudSave,ELF symbol _ZN11savemanager15SaveGameManager16RestoreCloudSaveERKSsN4gaia18BaseServiceManager11CredentialsES2_bPFvNS_6OpCodeERSt6vectorIPNS_9CloudSaveESaIS9_EEiPvESD_; migrated from recovered_bulk.c,high
 0x1383860,g4r_1383860,savemanager::SaveGameManager::~SaveGameManager,"ELF symbol _ZN11savemanager15SaveGameManagerD1Ev; deletes CloudSave/async threads, decrements Gaia refcount, destroys m_mutex",high
-0x1383a20,g4r_1383a20,savemanager::SaveGameManager::ResetCloud,"ELF symbol _ZN11savemanager15SaveGameManager10ResetCloudEv; migrated from recovered_havok.c",high
-0x13840a0,g4r_13840a0,savemanager::SaveGameManager::UploadSaveToCloud,"ELF symbol _ZN11savemanager15SaveGameManager17UploadSaveToCloudEPNS_9CloudSaveE; migrated from recovered_bulk.c",high
-0x1385010,g4r_1385010,savemanager::SaveGameManager::GetCloudSaves,"ELF symbol _ZN11savemanager15SaveGameManager13GetCloudSavesERiRSt6vectorIPNS_9CloudSaveESaIS4_EEbPFvNS_6OpCodeES7_iPvESA_; migrated from recovered_havok.c",high
-0x1385af0,g4r_1385af0,savemanager::SaveGameManager::PerformAsyncAction,"ELF symbol _ZN11savemanager15SaveGameManager18PerformAsyncActionEPvS1_ (static 2-arg thread callback); migrated from recovered_bulk.c",high
-0x1386100,g4r_1386100,savemanager::SaveGameManager::GenerateCustomerCareLink,"ELF symbol _ZN11savemanager15SaveGameManager24GenerateCustomerCareLinkERKSsS2_S2_bNS0_9E_BanTypeERSs; migrated from recovered_bulk.c",high
-0x1387e40,g4r_1387e40,savemanager::IStorageWrapper::char2pathString_t,"ELF symbol _ZN11savemanager15IStorageWrapper17char2pathString_tERKSsRSbIwSt11char_traitsIwESaIwEE; migrated from recovered_havok.c",high
-0x139fd80,g4r_139fd80,grapher::ActorCancel::Event,"ELF symbol _ZN7grapher11ActorCancel5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x1383a20,g4r_1383a20,savemanager::SaveGameManager::ResetCloud,ELF symbol _ZN11savemanager15SaveGameManager10ResetCloudEv; migrated from recovered_havok.c,high
+0x13840a0,g4r_13840a0,savemanager::SaveGameManager::UploadSaveToCloud,ELF symbol _ZN11savemanager15SaveGameManager17UploadSaveToCloudEPNS_9CloudSaveE; migrated from recovered_bulk.c,high
+0x1385010,g4r_1385010,savemanager::SaveGameManager::GetCloudSaves,ELF symbol _ZN11savemanager15SaveGameManager13GetCloudSavesERiRSt6vectorIPNS_9CloudSaveESaIS4_EEbPFvNS_6OpCodeES7_iPvESA_; migrated from recovered_havok.c,high
+0x1385af0,g4r_1385af0,savemanager::SaveGameManager::PerformAsyncAction,ELF symbol _ZN11savemanager15SaveGameManager18PerformAsyncActionEPvS1_ (static 2-arg thread callback); migrated from recovered_bulk.c,high
+0x1386100,g4r_1386100,savemanager::SaveGameManager::GenerateCustomerCareLink,ELF symbol _ZN11savemanager15SaveGameManager24GenerateCustomerCareLinkERKSsS2_S2_bNS0_9E_BanTypeERSs; migrated from recovered_bulk.c,high
+0x1387e40,g4r_1387e40,savemanager::IStorageWrapper::char2pathString_t,ELF symbol _ZN11savemanager15IStorageWrapper17char2pathString_tERKSsRSbIwSt11char_traitsIwESaIwEE; migrated from recovered_havok.c,high
+0x139fd80,g4r_139fd80,grapher::ActorCancel::Event,ELF symbol _ZN7grapher11ActorCancel5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c,high
 0x13a15f0,g4r_13a15f0,grapher::ActorCompareInt::Event,"ELF symbol _ZN7grapher15ActorCompareInt5EventEiPNS_12ActorContextE (vtable slot [9], fixes phantom arg1 in legacy decl); migrated from recovered_bulk.c",high
-0x13a1720,g4r_13a1720,grapher::ActorCompareFloat::Event,"ELF symbol _ZN7grapher17ActorCompareFloat5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
-0x13a1880,g4r_13a1880,grapher::ActorCompareBool::Event,"ELF symbol _ZN7grapher16ActorCompareBool5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
-0x13a32e0,g4r_13a32e0,grapher::ActorConvertorIntFloat::Event,"ELF symbol _ZN7grapher22ActorConvertorIntFloat5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
-0x13a3650,g4r_13a3650,grapher::ActorConvertorFloatInt::Event,"ELF symbol _ZN7grapher22ActorConvertorFloatInt5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
-0x13a3840,g4r_13a3840,grapher::ActorConvertorFloatDouble::Event,"ELF symbol _ZN7grapher25ActorConvertorFloatDouble5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
-0x13a3a40,g4r_13a3a40,grapher::ActorConvertorDoubleInt::Event,"ELF symbol _ZN7grapher23ActorConvertorDoubleInt5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x13a1720,g4r_13a1720,grapher::ActorCompareFloat::Event,ELF symbol _ZN7grapher17ActorCompareFloat5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c,high
+0x13a1880,g4r_13a1880,grapher::ActorCompareBool::Event,ELF symbol _ZN7grapher16ActorCompareBool5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c,high
+0x13a32e0,g4r_13a32e0,grapher::ActorConvertorIntFloat::Event,ELF symbol _ZN7grapher22ActorConvertorIntFloat5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c,high
+0x13a3650,g4r_13a3650,grapher::ActorConvertorFloatInt::Event,ELF symbol _ZN7grapher22ActorConvertorFloatInt5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c,high
+0x13a3840,g4r_13a3840,grapher::ActorConvertorFloatDouble::Event,ELF symbol _ZN7grapher25ActorConvertorFloatDouble5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c,high
+0x13a3a40,g4r_13a3a40,grapher::ActorConvertorDoubleInt::Event,ELF symbol _ZN7grapher23ActorConvertorDoubleInt5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c,high
 0x13a4c00,sub_13A4C00,grapher::ActorDelay_InsertCustomVarNode,"Hinted std::_Rb_tree<void*, pair<void* const, ICVar*>>::_M_insert_unique_ (0x18 B node, sub_1904970); called 9x only by ActorDelay::{Update,Event}",high
-0x13a5160,g4r_13a5160,grapher::ActorDelay::Update,"ELF symbol _ZN7grapher10ActorDelay6UpdateEiPNS_12ActorContextE (vtable slot [6]); migrated from recovered_bulk.c",high
-0x13a6000,g4r_13a6000,grapher::ActorDelay::Event,"ELF symbol _ZN7grapher10ActorDelay5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
-0x13a6ca0,g4r_13a6ca0,grapher::ActorEnd::Init,"ELF symbol _ZN7grapher8ActorEnd4InitEv (vtable slot [2]); migrated from recovered_flagged.c",high
-0x13a70b0,g4r_13a70b0,grapher::ActorEnd::Event,"ELF symbol _ZN7grapher8ActorEnd5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
-0x13ac420,g4r_13ac420,grapher::ActorIncrement::Event,"ELF symbol _ZN7grapher14ActorIncrement5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
-0x13ac6e0,g4r_13ac6e0,grapher::ActorAddInt::Event,"ELF symbol _ZN7grapher11ActorAddInt5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
-0x13aca90,g4r_13aca90,grapher::ActorSubstractInt::Event,"ELF symbol _ZN7grapher17ActorSubstractInt5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
-0x13ace40,g4r_13ace40,grapher::ActorDivideInt::Event,"ELF symbol _ZN7grapher14ActorDivideInt5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
-0x13ad390,g4r_13ad390,grapher::ActorMultiplyInt::Event,"ELF symbol _ZN7grapher16ActorMultiplyInt5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
-0x13ad740,g4r_13ad740,grapher::ActorMultiplyFloat::Event,"ELF symbol _ZN7grapher18ActorMultiplyFloat5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
-0x13adb00,g4r_13adb00,grapher::ActorAddFloat::Event,"ELF symbol _ZN7grapher13ActorAddFloat5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
-0x13adec0,g4r_13adec0,grapher::ActorSubstractFloat::Event,"ELF symbol _ZN7grapher19ActorSubstractFloat5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
-0x13ae280,g4r_13ae280,grapher::ActorDivideFloat::Event,"ELF symbol _ZN7grapher16ActorDivideFloat5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
-0x13ae8b0,g4r_13ae8b0,grapher::ActorPrint::Event,"ELF symbol _ZN7grapher10ActorPrint5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
-0x13ae990,g4r_13ae990,grapher::ActorPrint::Init,"ELF symbol _ZN7grapher10ActorPrint4InitEv (vtable slot [2]); migrated from recovered_flagged.c",high
-0x13af4f0,g4r_13af4f0,grapher::ActorRandomNumber::Event,"ELF symbol _ZN7grapher17ActorRandomNumber5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
-0x13af720,g4r_13af720,grapher::ActorSequence::Event,"ELF symbol _ZN7grapher13ActorSequence5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
-0x13afeb0,g4r_13afeb0,grapher::ActorSetterCst::Event,"ELF symbol _ZN7grapher14ActorSetterCst5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
-0x13b16a0,g4r_13b16a0,grapher::ActorSetterInt::Event,"ELF symbol _ZN7grapher14ActorSetterInt5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
-0x13b1890,g4r_13b1890,grapher::ActorSetterFloat::Event,"ELF symbol _ZN7grapher16ActorSetterFloat5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
-0x13b1a80,g4r_13b1a80,grapher::ActorSetterBool::Event,"ELF symbol _ZN7grapher15ActorSetterBool5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
-0x13b1cf0,g4r_13b1cf0,grapher::ActorStart::Event,"ELF symbol _ZN7grapher10ActorStart5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
-0x13b1da0,g4r_13b1da0,grapher::ActorStart::Init,"ELF symbol _ZN7grapher10ActorStart4InitEv (vtable slot [2]); migrated from recovered_flagged.c",high
-0x13b3c60,g4r_13b3c60,grapher::ActorSwitchSwitch::Event,"ELF symbol _ZN7grapher17ActorSwitchSwitch5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_vslots.c",high
-0x13b3ce0,g4r_13b3ce0,grapher::ActorSwitchRandom::Event,"ELF symbol _ZN7grapher17ActorSwitchRandom5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c",high
+0x13a5160,g4r_13a5160,grapher::ActorDelay::Update,ELF symbol _ZN7grapher10ActorDelay6UpdateEiPNS_12ActorContextE (vtable slot [6]); migrated from recovered_bulk.c,high
+0x13a6000,g4r_13a6000,grapher::ActorDelay::Event,ELF symbol _ZN7grapher10ActorDelay5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c,high
+0x13a6ca0,g4r_13a6ca0,grapher::ActorEnd::Init,ELF symbol _ZN7grapher8ActorEnd4InitEv (vtable slot [2]); migrated from recovered_flagged.c,high
+0x13a70b0,g4r_13a70b0,grapher::ActorEnd::Event,ELF symbol _ZN7grapher8ActorEnd5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c,high
+0x13ac420,g4r_13ac420,grapher::ActorIncrement::Event,ELF symbol _ZN7grapher14ActorIncrement5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c,high
+0x13ac6e0,g4r_13ac6e0,grapher::ActorAddInt::Event,ELF symbol _ZN7grapher11ActorAddInt5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c,high
+0x13aca90,g4r_13aca90,grapher::ActorSubstractInt::Event,ELF symbol _ZN7grapher17ActorSubstractInt5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c,high
+0x13ace40,g4r_13ace40,grapher::ActorDivideInt::Event,ELF symbol _ZN7grapher14ActorDivideInt5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c,high
+0x13ad390,g4r_13ad390,grapher::ActorMultiplyInt::Event,ELF symbol _ZN7grapher16ActorMultiplyInt5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c,high
+0x13ad740,g4r_13ad740,grapher::ActorMultiplyFloat::Event,ELF symbol _ZN7grapher18ActorMultiplyFloat5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c,high
+0x13adb00,g4r_13adb00,grapher::ActorAddFloat::Event,ELF symbol _ZN7grapher13ActorAddFloat5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c,high
+0x13adec0,g4r_13adec0,grapher::ActorSubstractFloat::Event,ELF symbol _ZN7grapher19ActorSubstractFloat5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c,high
+0x13ae280,g4r_13ae280,grapher::ActorDivideFloat::Event,ELF symbol _ZN7grapher16ActorDivideFloat5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c,high
+0x13ae8b0,g4r_13ae8b0,grapher::ActorPrint::Event,ELF symbol _ZN7grapher10ActorPrint5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c,high
+0x13ae990,g4r_13ae990,grapher::ActorPrint::Init,ELF symbol _ZN7grapher10ActorPrint4InitEv (vtable slot [2]); migrated from recovered_flagged.c,high
+0x13af4f0,g4r_13af4f0,grapher::ActorRandomNumber::Event,ELF symbol _ZN7grapher17ActorRandomNumber5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c,high
+0x13af720,g4r_13af720,grapher::ActorSequence::Event,ELF symbol _ZN7grapher13ActorSequence5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c,high
+0x13afeb0,g4r_13afeb0,grapher::ActorSetterCst::Event,ELF symbol _ZN7grapher14ActorSetterCst5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c,high
+0x13b16a0,g4r_13b16a0,grapher::ActorSetterInt::Event,ELF symbol _ZN7grapher14ActorSetterInt5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c,high
+0x13b1890,g4r_13b1890,grapher::ActorSetterFloat::Event,ELF symbol _ZN7grapher16ActorSetterFloat5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c,high
+0x13b1a80,g4r_13b1a80,grapher::ActorSetterBool::Event,ELF symbol _ZN7grapher15ActorSetterBool5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c,high
+0x13b1cf0,g4r_13b1cf0,grapher::ActorStart::Event,ELF symbol _ZN7grapher10ActorStart5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c,high
+0x13b1da0,g4r_13b1da0,grapher::ActorStart::Init,ELF symbol _ZN7grapher10ActorStart4InitEv (vtable slot [2]); migrated from recovered_flagged.c,high
+0x13b3c60,g4r_13b3c60,grapher::ActorSwitchSwitch::Event,ELF symbol _ZN7grapher17ActorSwitchSwitch5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_vslots.c,high
+0x13b3ce0,g4r_13b3ce0,grapher::ActorSwitchRandom::Event,ELF symbol _ZN7grapher17ActorSwitchRandom5EventEiPNS_12ActorContextE (vtable slot [9]); migrated from recovered_bulk.c,high
 0x13b44d0,sub_13B44D0,grapher::ActorBase_InsertConnectionNode,"std::_Rb_tree<int, pair<int const, vector<ActorInputEvent>>>::_M_insert_ (0x20 B node via config.h:146); called by ActorBase::{AddOutputPinConnection,SerializeConnections}",high
 0x13b4670,sub_13B4670,grapher::ActorBase_InsertBreakpointUnique,"std::_Rb_tree<int, pair<int const, bool>>::_M_insert_unique; called only by sub_13B4C20 (ActorBase breakpoints map)",high
 0x13b4810,sub_13B4810,grapher::ActorBase_InsertInputPinNameUnique,"std::_Rb_tree<int, pair<int const, std::string>>::_M_insert_unique; called 2x only by map<int, string>::operator[] (0x13ba7b0)",high
 0x13b49d0,sub_13B49D0,grapher::ActorBase_InsertConnectionUnique,"std::_Rb_tree<int, pair<int const, vector<ActorInputEvent>>>::_M_insert_unique; calls sub_13B44D0, called by ActorBase::AddOutputPinConnection",high
 0x13b4c20,sub_13B4C20,grapher::ActorBase_InsertBreakpointHinted,"std::_Rb_tree<int, pair<int const, bool>>::_M_insert_unique_ for ActorBase::DebugInfos::m_breakpoints (+0x6c); called 5x in grapher_ActorBase.cpp",high
-0x13b51a0,g4r_13b51a0,grapher::PinInfo::PinInfo,"ELF symbol _ZN7grapher7PinInfoC1ERKSsibi; migrated from recovered_havok.c",high
-0x13b5380,g4r_13b5380,grapher::ActorBase::ActorBase,"ELF symbol _ZN7grapher9ActorBaseC1ERKS0_ (copy ctor); migrated from recovered_havok.c",high
-0x13b5590,g4r_13b5590,grapher::ActorBase::GetName,"ELF symbol _ZNK7grapher9ActorBase7GetNameEv; migrated from recovered_havok.c",high
-0x13b5640,g4r_13b5640,grapher::ActorBase::GetTemplateName,"ELF symbol _ZNK7grapher9ActorBase15GetTemplateNameEv; migrated from recovered_havok.c",high
-0x13b56f0,g4r_13b56f0,grapher::ActorBase::SetTemplateName,"ELF symbol _ZN7grapher9ActorBase15SetTemplateNameESs; migrated from recovered_havok.c",high
-0x13b5760,g4r_13b5760,grapher::ActorBase::SetDisplayName,"ELF symbol _ZN7grapher9ActorBase14SetDisplayNameESs; migrated from recovered_havok.c",high
-0x13b57d0,g4r_13b57d0,grapher::ActorBase::SetCategoryName,"ELF symbol _ZN7grapher9ActorBase15SetCategoryNameESs; migrated from recovered_havok.c",high
-0x13b6170,g4r_13b6170,grapher::ActorBase::GetVariables,"ELF symbol _ZN7grapher9ActorBase12GetVariablesEi (sret ret 0x4); migrated from recovered_havok.c",high
-0x13b6420,g4r_13b6420,grapher::ActorBase::GenerateXMLTemplate,"ELF symbol _ZN7grapher9ActorBase19GenerateXMLTemplateEv (sret ret 0x4); migrated from recovered_bulk.c",high
-0x13b8340,g4r_13b8340,grapher::ActorBase::InitProperties,"ELF symbol _ZN7grapher9ActorBase14InitPropertiesEv; migrated from recovered_havok.c",high
-0x13b9720,g4r_13b9720,grapher::ActorBase::FlushStringTables,"ELF symbol _ZN7grapher9ActorBase17FlushStringTablesEv; migrated from recovered_havok.c",high
-0x13bfde0,sub_13BFDE0,grapher::InitActorContextStatics,"Static module ctor initializing dword_2119210 COW string and registering __cxa_atexit; invoked by G4_InitStaticSubsystems.cpp:161",high
+0x13b51a0,g4r_13b51a0,grapher::PinInfo::PinInfo,ELF symbol _ZN7grapher7PinInfoC1ERKSsibi; migrated from recovered_havok.c,high
+0x13b5380,g4r_13b5380,grapher::ActorBase::ActorBase,ELF symbol _ZN7grapher9ActorBaseC1ERKS0_ (copy ctor); migrated from recovered_havok.c,high
+0x13b5590,g4r_13b5590,grapher::ActorBase::GetName,ELF symbol _ZNK7grapher9ActorBase7GetNameEv; migrated from recovered_havok.c,high
+0x13b5640,g4r_13b5640,grapher::ActorBase::GetTemplateName,ELF symbol _ZNK7grapher9ActorBase15GetTemplateNameEv; migrated from recovered_havok.c,high
+0x13b56f0,g4r_13b56f0,grapher::ActorBase::SetTemplateName,ELF symbol _ZN7grapher9ActorBase15SetTemplateNameESs; migrated from recovered_havok.c,high
+0x13b5760,g4r_13b5760,grapher::ActorBase::SetDisplayName,ELF symbol _ZN7grapher9ActorBase14SetDisplayNameESs; migrated from recovered_havok.c,high
+0x13b57d0,g4r_13b57d0,grapher::ActorBase::SetCategoryName,ELF symbol _ZN7grapher9ActorBase15SetCategoryNameESs; migrated from recovered_havok.c,high
+0x13b6170,g4r_13b6170,grapher::ActorBase::GetVariables,ELF symbol _ZN7grapher9ActorBase12GetVariablesEi (sret ret 0x4); migrated from recovered_havok.c,high
+0x13b6420,g4r_13b6420,grapher::ActorBase::GenerateXMLTemplate,ELF symbol _ZN7grapher9ActorBase19GenerateXMLTemplateEv (sret ret 0x4); migrated from recovered_bulk.c,high
+0x13b8340,g4r_13b8340,grapher::ActorBase::InitProperties,ELF symbol _ZN7grapher9ActorBase14InitPropertiesEv; migrated from recovered_havok.c,high
+0x13b9720,g4r_13b9720,grapher::ActorBase::FlushStringTables,ELF symbol _ZN7grapher9ActorBase17FlushStringTablesEv; migrated from recovered_havok.c,high
+0x13bfde0,sub_13BFDE0,grapher::InitActorContextStatics,Static module ctor initializing dword_2119210 COW string and registering __cxa_atexit; invoked by G4_InitStaticSubsystems.cpp:161,high
 0x13c1580,sub_13C1580,grapher::ActorFile_GetVariableValueString,"Static helper loading ActorVariable in default ActorContext (unk_20D6720), handling VAR_IRANDOM and extracting std::string; called only by ActorFile::{Save,LoadingFinish}",high
-0x13c2020,g4r_13c2020,grapher::ActorFile::Save,"ELF symbol _ZN7grapher9ActorFile4SaveERKSs; migrated from recovered_havok.c",high
-0x13c2d40,g4r_13c2d40,grapher::ActorFile::LoadingFinish,"ELF symbol _ZN7grapher9ActorFile13LoadingFinishEv; migrated from recovered_flagged.c",high
-0x13c33e0,g4r_13c33e0,grapher::ActorFile::Load,"ELF symbol _ZN7grapher9ActorFile4LoadEb; migrated from recovered_bulk.c",high
-0x13c55f0,sub_13C55F0,grapher::InitActorFileIosBase,"Static module ctor constructing std::ios_base::Init at unk_2119274 and registering __cxa_atexit",high
-0x13c5640,sub_13C5640,grapher::ActorManager_EraseCancelTree,"Recursive std::_Rb_tree::_M_erase helper called only by ActorManager::Cancel (L1593)",high
+0x13c2020,g4r_13c2020,grapher::ActorFile::Save,ELF symbol _ZN7grapher9ActorFile4SaveERKSs; migrated from recovered_havok.c,high
+0x13c2d40,g4r_13c2d40,grapher::ActorFile::LoadingFinish,ELF symbol _ZN7grapher9ActorFile13LoadingFinishEv; migrated from recovered_flagged.c,high
+0x13c33e0,g4r_13c33e0,grapher::ActorFile::Load,ELF symbol _ZN7grapher9ActorFile4LoadEb; migrated from recovered_bulk.c,high
+0x13c55f0,sub_13C55F0,grapher::InitActorFileIosBase,Static module ctor constructing std::ios_base::Init at unk_2119274 and registering __cxa_atexit,high
+0x13c5640,sub_13C5640,grapher::ActorManager_EraseCancelTree,Recursive std::_Rb_tree::_M_erase helper called only by ActorManager::Cancel (L1593),high
 0x13c57f0,sub_13C57F0,grapher::ActorManager_EraseDirEntryTree,"Recursive std::_Rb_tree<string, FileListEntry>::_M_erase called by ActorManager::LoadActorFiles (L3557)",high
 0x13c5d90,sub_13C5D90,grapher::ActorManager_StringVectorInsertAux,"std::vector<std::string>::_M_insert_aux called by ActorManager::{ValidateWithTemplate,LoadActorFiles}",high
-0x13c77c0,g4r_13c77c0,grapher::ActorManager::FireManualEvent,"ELF symbol _ZN7grapher12ActorManager15FireManualEventEPKcPNS_12ActorContextE; migrated from recovered_flagged.c",high
-0x13c90e0,g4r_13c90e0,grapher::ActorManager::GenerateXMLTemplate,"ELF symbol _ZN7grapher12ActorManager19GenerateXMLTemplateEv; migrated from recovered_flagged.c",high
-0x13cc580,sub_13CC580,grapher::InitActorManagerIosBase,"Static module ctor constructing std::ios_base::Init at unk_2119680 and registering __cxa_atexit",high
-0x13cc6f0,g4r_13cc6f0,grapher::ActorProperty::ActorProperty,"ELF symbol _ZN7grapher13ActorPropertyC1EbbRKSsNS_12PropertyHintE; migrated from recovered_havok.c",high
-0x13cca80,g4r_13cca80,grapher::ActorProperty::ActorProperty,"ELF symbol _ZN7grapher13ActorPropertyC1ERKS0_ (copy ctor); migrated from recovered_havok.c",high
-0x13cd0b0,sub_13CD0B0,grapher::DestroyVariableTypeTable,"__cxa_atexit destructor registered by sub_13CFA10; destroys 14 std::string entries in grapher::variableTypeTable",high
-0x13cd3d0,g4r_13cd3d0,grapher::ActorVariable::ActorVariable,"ELF symbol _ZN7grapher13ActorVariableC1Ev (default ctor); migrated from recovered_havok.c",high
-0x13cd540,g4r_13cd540,grapher::ActorVariable::~ActorVariable,"ELF symbol _ZN7grapher13ActorVariableD1Ev; migrated from recovered_flagged.c",high
-0x13cd810,g4r_13cd810,grapher::ActorVariable::ActorVariable,"ELF symbol _ZN7grapher13ActorVariableC1ERKSsNS0_13VARIABLE_TYPEENS_3AnyE; migrated from recovered_flagged.c",high
-0x13cdc40,g4r_13cdc40,grapher::ActorVariable::ActorVariable,"ELF symbol _ZN7grapher13ActorVariableC1ERKSsNS0_13VARIABLE_TYPEEi; migrated from recovered_flagged.c",high
-0x13cfa10,sub_13CFA10,grapher::InitVariableTypeTable,"Static module ctor initializing dword_2119730 and 14 grapher::variableTypeTable entries (bool..irandom) + __cxa_atexit; invoked by G4_InitStaticSubsystems.cpp:162",high
+0x13c77c0,g4r_13c77c0,grapher::ActorManager::FireManualEvent,ELF symbol _ZN7grapher12ActorManager15FireManualEventEPKcPNS_12ActorContextE; migrated from recovered_flagged.c,high
+0x13c90e0,g4r_13c90e0,grapher::ActorManager::GenerateXMLTemplate,ELF symbol _ZN7grapher12ActorManager19GenerateXMLTemplateEv; migrated from recovered_flagged.c,high
+0x13cc580,sub_13CC580,grapher::InitActorManagerIosBase,Static module ctor constructing std::ios_base::Init at unk_2119680 and registering __cxa_atexit,high
+0x13cc6f0,g4r_13cc6f0,grapher::ActorProperty::ActorProperty,ELF symbol _ZN7grapher13ActorPropertyC1EbbRKSsNS_12PropertyHintE; migrated from recovered_havok.c,high
+0x13cca80,g4r_13cca80,grapher::ActorProperty::ActorProperty,ELF symbol _ZN7grapher13ActorPropertyC1ERKS0_ (copy ctor); migrated from recovered_havok.c,high
+0x13cd0b0,sub_13CD0B0,grapher::DestroyVariableTypeTable,__cxa_atexit destructor registered by sub_13CFA10; destroys 14 std::string entries in grapher::variableTypeTable,high
+0x13cd3d0,g4r_13cd3d0,grapher::ActorVariable::ActorVariable,ELF symbol _ZN7grapher13ActorVariableC1Ev (default ctor); migrated from recovered_havok.c,high
+0x13cd540,g4r_13cd540,grapher::ActorVariable::~ActorVariable,ELF symbol _ZN7grapher13ActorVariableD1Ev; migrated from recovered_flagged.c,high
+0x13cd810,g4r_13cd810,grapher::ActorVariable::ActorVariable,ELF symbol _ZN7grapher13ActorVariableC1ERKSsNS0_13VARIABLE_TYPEENS_3AnyE; migrated from recovered_flagged.c,high
+0x13cdc40,g4r_13cdc40,grapher::ActorVariable::ActorVariable,ELF symbol _ZN7grapher13ActorVariableC1ERKSsNS0_13VARIABLE_TYPEEi; migrated from recovered_flagged.c,high
+0x13cfa10,sub_13CFA10,grapher::InitVariableTypeTable,Static module ctor initializing dword_2119730 and 14 grapher::variableTypeTable entries (bool..irandom) + __cxa_atexit; invoked by G4_InitStaticSubsystems.cpp:162,high
 0x13d0190,sub_13D0190,grapher::DebugConstants_InsertInnerMapHinted,"std::_Rb_tree<string, pair<const string, int>, compareMap>::_M_insert_unique_; called 2x in grapher_DebugConstants.cpp",high
 0x13d0e80,sub_13D0E80,grapher::DebugConstants_InsertOuterMapUnique,"std::_Rb_tree<string, pair<const string, InnerMap>, compareMap>::_M_insert_unique; called only by sub_13D1150",high
 0x13d1150,sub_13D1150,grapher::DebugConstants_InsertOuterMapHinted,"std::_Rb_tree<string, pair<const string, InnerMap>, compareMap>::_M_insert_unique_; calls sub_13D0E80, called 2x in grapher_DebugConstants.cpp",high
-0x13d3380,g4r_13d3380,grapher::GraphDebugController::Continue,"ELF symbol _ZN7grapher20GraphDebugController8ContinueEv; migrated from recovered_havok.c",high
-0x13d3440,sub_13D3440,grapher::InitGraphDebugControllerIosBase,"Static module ctor constructing std::ios_base::Init at unk_2119734 and registering __cxa_atexit",high
+0x13d3380,g4r_13d3380,grapher::GraphDebugController::Continue,ELF symbol _ZN7grapher20GraphDebugController8ContinueEv; migrated from recovered_havok.c,high
+0x13d3440,sub_13D3440,grapher::InitGraphDebugControllerIosBase,Static module ctor constructing std::ios_base::Init at unk_2119734 and registering __cxa_atexit,high
 0x13d3520,sub_13D3520,GLFUtils::ListDir_InsertFileEntryUnique,"std::_Rb_tree<string, pair<const string, FileListEntry>>::_M_insert_unique; called only by GLFUtils::ListDir(std::map&) at grapher_internal.cpp:10321",high
-0x13d4900,sub_13D4900,grapher::InitGrapherUtilsIosBase,"Static module ctor constructing std::ios_base::Init at unk_211973C and registering __cxa_atexit",high
+0x13d4900,sub_13D4900,grapher::InitGrapherUtilsIosBase,Static module ctor constructing std::ios_base::Init at unk_211973C and registering __cxa_atexit,high

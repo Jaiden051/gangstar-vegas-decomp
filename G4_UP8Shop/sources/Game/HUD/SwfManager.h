@@ -34,11 +34,11 @@ public:
 
     // Member methods extracted from TU09 (Stage 1 Wave 2A)
     void      UnloadPendingMenus();                                                // 0x71ba70 (x86 regparm(1))
-    void      DrawMenus();                                                         // 0x733020 [g4r]
+    void      InitializeGameSwf();                                                 // 0x733020 [g4r]
     void      Update(int32_t dt);                                                  // 0x733680 (phantom long double removed)
-    void      UnloadAllMenusImmediate();                                           // 0x733860 [g4r]
+    void      RenderTopMenu();                                                     // 0x733860 [g4r]
     void      UnloadMenu(uint32_t menuId);                                         // 0x733930
-    void      OnMenuLoaded(void *renderFx);                                        // 0x7339a0 [g4r]
+    void      SyncViewportToDriver(void *renderFx);                                // 0x7339a0 [g4r]
     bool      IsMenuLoaded(uint32_t menuId) const;                                 // 0x733a40
     MenuInfo *GetMenuInfo(uint32_t menuId) const;                                  // 0x733a60
     MenuInfo *GetTopMenuInfo() const;                                              // 0x733a80

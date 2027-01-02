@@ -1,38 +1,29 @@
 #include "Core/Utils/DecompTypes.h"
 #include "GlfLegacyDecls.h"
 #include "gameswf/GameSwfLegacyDecls.h"
+#include "gameswf/GameSwfCharacterTypes.h"
 #include "Game/HUD/GraphicHUD.h"
-#include <new>
 #include "VoxLegacyDecls.h"
 #include "Game/HUD/HudButtons.h"
 
+#include <cstdio>
 #include <cstring>
+#include <new>
 
+// Defined in NativeRwData_3C3b.cpp (g4_rw_020bb054 + 2996/3000), not declared in GlobalSymbols.h.
 extern "C" {
-void g4r_7f7d70(uint32_t *g4p_a1);
-uint32_t *g4r_7fa7b0(void *g4p_a1);
-uint32_t *g4r_7fa610(void *g4p_a1);
-uint32_t g4r_7fcee0(uint32_t *g4p_a1);
-uint32_t *g4r_7fa710(void *g4p_a1);
-void g4r_7f7aa0(uint32_t *g4p_a1);
-uint32_t *g4r_7ff870(void *g4p_a1);
-int32_t g4r_7f4950(void *g4p_a1);
-int32_t g4r_7f7340(void *g4p_a1, int32_t g4p_a2);
-int32_t g4r_80f040(uint32_t *g4p_a1, int32_t g4p_a2);
-int32_t g4r_80ce70(void *g4p_a1);
-void g4r_7f8520(uint32_t *g4p_a1, int32_t g4p_g4x0);
-int32_t g4r_7faf40(uint32_t *g4p_a1);
-uint32_t g4r_7fcdb0(uint32_t *g4p_a1);
-int32_t g4r_7f6fe0(uint32_t *g4p_a1);
-int32_t g4r_7f5f10(void *g4p_a1);
-uint8_t *g4r_7fce70(uint32_t *g4p_a1);
-int32_t g4r_7f89c0(void *g4p_a1);
-void g4r_801a50(void *g4p_a1);
-uint32_t *g4r_7fa880(void *g4p_a1, void *g4p_a2);
-int32_t g4r_8016c0(void *g4p_a1, void *g4p_a2);
+extern uint32_t off_20BBC04[1];
+extern uint32_t off_20BBC08[1];
 }
 
 namespace {
+
+constexpr int kSoundMenuPauseVolumeBits = 1028443341; // 0.05f
+constexpr int kVirtualButtonEventId = 13;
+constexpr int kVirtualButtonPressEvent = 1;
+constexpr int kVirtualButtonReleaseEvent = 2;
+constexpr uint32_t kHudEventWeaponSelectorVisible = 28u;
+constexpr int kParachuteShopCategory = 7;
 
 inline int *GetPlayerProfileSingleton()
 {
@@ -40,7 +31,7 @@ inline int *GetPlayerProfileSingleton()
     {
         sub_5B54D0(&dword_20D34C0);
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D34B0));
-        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_5D43D0), &dword_20D34C0, &unk_20D1280);
+        __cxa_atexit(+[](void *p) { sub_5D43D0(p); }, &dword_20D34C0, &unk_20D1280);
     }
     return (byte_20D34C4 == 0) ? reinterpret_cast<int *>(&dword_20D34C0) : nullptr;
 }
@@ -51,7 +42,7 @@ inline int *GetSoundManagerSingleton()
     {
         sub_ADB4E0(&dword_20D4AC0);
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4AB0));
-        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_ADA1E0), &dword_20D4AC0, &unk_20D1280);
+        __cxa_atexit(+[](void *p) { sub_ADA1E0(p); }, &dword_20D4AC0, &unk_20D1280);
     }
     return (byte_20D4AC4 == 0) ? reinterpret_cast<int *>(&dword_20D4AC0) : nullptr;
 }
@@ -62,9 +53,135 @@ inline uint32_t *GetMenuManagerSingleton()
     {
         sub_7D7730(&unk_20D2D60);
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2D50));
-        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_77E4C0), &unk_20D2D60, &unk_20D1280);
+        __cxa_atexit(+[](void *p) { sub_77E4C0(p); }, &unk_20D2D60, &unk_20D1280);
     }
     return (byte_20D2D64 == 0) ? reinterpret_cast<uint32_t *>(&unk_20D2D60) : nullptr;
+}
+
+inline int *GetHudManagerSingleton()
+{
+    if (byte_20D4980 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4980)) != 0)
+    {
+        sub_82DAB0(&dword_20D49A0);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4980));
+        __cxa_atexit(+[](void *p) { sub_835490(p); }, &dword_20D49A0, &unk_20D1280);
+    }
+    return (byte_20D49A8 == 0) ? reinterpret_cast<int *>(&dword_20D49A0) : nullptr;
+}
+
+inline uint32_t *GetEventManagerSingleton()
+{
+    if (byte_20D5480 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5480)) != 0)
+    {
+        sub_A6BF60(&dword_20D54A0);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5480));
+        __cxa_atexit(+[](void *p) { sub_A732E0(p); }, &dword_20D54A0, &unk_20D1280);
+    }
+    return (byte_20D54A8 == 0) ? reinterpret_cast<uint32_t *>(&dword_20D54A0) : nullptr;
+}
+
+inline int *GetSocialManagerSingleton()
+{
+    if (byte_20D2C40 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2C40)) != 0)
+    {
+        sub_7A0040(&dword_20D2C60);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2C40));
+        __cxa_atexit(+[](void *p) { sub_7AE4A0(p); }, &dword_20D2C60, &unk_20D1280);
+    }
+    return (byte_20D2C64 == 0) ? reinterpret_cast<int *>(&dword_20D2C60) : nullptr;
+}
+
+inline void SendVirtualButtonEvent(
+    int eventKind,
+    EvVButton::ButtonType::Type buttonType,
+    int durationMs,
+    int extraParam)
+{
+    uint32_t ev[6] = {};
+    ev[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205B640));
+    ev[1] = static_cast<uint32_t>(kVirtualButtonEventId);
+    ev[2] = static_cast<uint32_t>(eventKind);
+    ev[3] = static_cast<uint32_t>(buttonType);
+    ev[4] = static_cast<uint32_t>(durationMs);
+    ev[5] = static_cast<uint32_t>(extraParam);
+    sub_A736A0(GetEventManagerSingleton(), ev);
+}
+
+inline int32_t GetDeviceViewportHeight()
+{
+    const uintptr_t dev = static_cast<uintptr_t>(sub_B97E20());
+    const uintptr_t disp = *reinterpret_cast<const uint32_t *>(dev + 304u);
+    return *reinterpret_cast<const int32_t *>(disp + 52u) + *reinterpret_cast<const int32_t *>(disp + 16u);
+}
+
+// ABI-compatible stack buffer for gameswf::String (32 bytes, heap marker 0xFF at byte 0).
+struct SwfStringLocal {
+    alignas(4) uint8_t m_raw[32];
+
+    explicit SwfStringLocal(const char *cstr)
+    {
+        std::memset(m_raw, 0, sizeof(m_raw));
+        sub_776320(
+            reinterpret_cast<gameswf::String::Self *>(m_raw),
+            reinterpret_cast<gameswf::Self *>(const_cast<char *>(cstr)));
+    }
+
+    ~SwfStringLocal()
+    {
+        if (static_cast<uint8_t>(m_raw[0]) == 0xFFu && (m_raw[19] & 1u) != 0u)
+        {
+            auto *heapPtr = *reinterpret_cast<gameswf::Self * const *>(m_raw + 12);
+            gameswf::free_internal(heapPtr);
+        }
+    }
+
+    gameswf::String::Self *AsSelf()
+    {
+        return reinterpret_cast<gameswf::String::Self *>(m_raw);
+    }
+
+    const gameswf::String::Self *AsConstSelf() const
+    {
+        return reinterpret_cast<const gameswf::String::Self *>(m_raw);
+    }
+};
+
+// Resolves managers.Strings.INFINITY_SYMBOL from the HUD SWF movie (menu ID 1)
+// and invokes callback(symbolCStr) while the ASValue backing buffer is alive.
+template <typename Fn>
+bool WithHudInfinitySymbol(Fn &&callback)
+{
+    uint8_t *swfMgr = sub_732CE0();
+    auto *menuInfo = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_733A60(swfMgr, 1u)));
+    if (menuInfo == nullptr || *menuInfo == 0u)
+        return false;
+
+    SwfStringLocal memberName("INFINITY_SYMBOL");
+    SwfStringLocal className("Strings");
+    SwfStringLocal pkgName("managers");
+
+    alignas(4) uint8_t classHandle[20] = {};
+    gameswf::RenderFX::findClass(
+        reinterpret_cast<gameswf::RenderFX::Self *>(classHandle),
+        reinterpret_cast<const gameswf::String::Self *>(static_cast<uintptr_t>(*menuInfo)),
+        pkgName.AsConstSelf(),
+        className.AsSelf());
+
+    alignas(4) uint8_t asVal[12] = {};
+    gameswf::ASClassHandle::getMember(
+        reinterpret_cast<gameswf::ASClassHandle::Self *>(asVal),
+        reinterpret_cast<const gameswf::String::Self *>(classHandle),
+        memberName.AsSelf());
+
+    const char *symbol = gameswf::ASValue::toCStr(reinterpret_cast<gameswf::ASValue::Self *>(asVal));
+    callback(symbol);
+
+    gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(asVal));
+    auto *weakProxy = *reinterpret_cast<uint16_t * const *>(classHandle);
+    if (weakProxy != nullptr && (*weakProxy)-- == 1u)
+        gameswf::free_internal(reinterpret_cast<gameswf::Self *>(weakProxy));
+
+    return true;
 }
 
 } // namespace
@@ -99,11 +216,27 @@ void LevelUpButton::CheckShowOnHUDChange()
         show();
 }
 
-// Binary VA: 0x7f7d70 (g4r_7f7d70)
+// Binary VA: 0x7f7d70
 void LevelUpButton::OnProcessTouchRelease(int touchId)
 {
     (void)touchId;
-    g4r_7f7d70(reinterpret_cast<uint32_t *>(this));
+
+    SendVirtualButtonEvent(kVirtualButtonReleaseEvent, m_buttonType, m_touchDurationMs, m_extraParam);
+
+    uint8_t emitterHandle[44];
+    sub_AC4FE0(
+        reinterpret_cast<vox::EmitterHandle::Self *>(emitterHandle),
+        GetSoundManagerSingleton(),
+        reinterpret_cast<glf::Self *>(const_cast<char *>("menu_pause")),
+        kSoundMenuPauseVolumeBits);
+    vox::EmitterHandle::Destroy(reinterpret_cast<vox::EmitterHandle::Self *>(emitterHandle));
+
+    const uintptr_t menuTable = static_cast<uintptr_t>(dword_20D92F0);
+    const bool useAltMenu = (m_modeMask & 0x200000u) != 0u;
+    char *menuName = *reinterpret_cast<char **>(menuTable + (useAltMenu ? 464u : 152u));
+    sub_7A08C0(GetMenuManagerSingleton(), menuName, 1, -1, -1, -1);
+
+    HideAndMarkNeedsShow();
 }
 
 // Binary VA: 0x7f7780
@@ -118,53 +251,61 @@ void LevelUpButton::OnShow()
     }
     m_needsShow = false;
 
-    uint32_t qtyStr[7];
-    *reinterpret_cast<void **>(qtyStr) = &dword_213B814;
-
-    int skillPoints = sub_5B8020(GetPlayerProfileSingleton(), 1);
+    G4CowStringRaw qtyStr{reinterpret_cast<char *>(&dword_213B814)};
+    int *profile = GetPlayerProfileSingleton();
+    const int skillPoints = sub_5B8020(profile, 1);
     sub_5B82B0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(GetPlayerProfileSingleton())),
-        static_cast<int>(reinterpret_cast<uintptr_t>(qtyStr)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(profile)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(&qtyStr)),
         1,
         skillPoints);
 
-    int remaining = sub_5B8020(GetPlayerProfileSingleton(), 1);
+    const int remaining = sub_5B8020(profile, 1);
     uint32_t ig = getIGraphicHud();
-    if (remaining <= 0)
+    if (ig != 0)
     {
-        if (ig != 0)
+        if (remaining <= 0)
         {
             G4_VCALL<void>(ig, 44, "qty", &unk_1B15112, m_name, 0);
-            uint32_t ig2 = getIGraphicHud();
-            if (ig2 != 0)
-                G4_VCALL<void>(ig2, 44, "icon", "levelupman", m_name, 0);
+            G4_VCALL<void>(ig, 44, "icon", "levelupman", m_name, 0);
         }
-    }
-    else
-    {
-        if (ig != 0)
+        else
         {
-            G4_VCALL<void>(ig, 44, "qty", qtyStr[0], m_name, 0);
-            uint32_t ig2 = getIGraphicHud();
-            if (ig2 != 0)
-                G4_VCALL<void>(ig2, 44, "icon", "level_up", m_name, 0);
+            G4_VCALL<void>(ig, 44, "qty", qtyStr.m_data, m_name, 0);
+            G4_VCALL<void>(ig, 44, "icon", "level_up", m_name, 0);
         }
     }
-    g4_std::string::Destroy(qtyStr);
+    g4_std::string::Destroy(&qtyStr);
 }
 
 // Binary VA: 0x7f3b70
 void LevelUpButton::OnHide()
 {
-    bool wasVisible = false;
     uint32_t ig = getIGraphicHud();
+    m_showLevelUpMc = (ig != 0) && (static_cast<uint8_t>(G4_VCALL<int>(ig, 16, "LevelUp_mc", 0)) != 0);
     if (ig != 0)
-        wasVisible = (static_cast<uint8_t>(G4_VCALL<int>(ig, 16, "LevelUp_mc", 0)) != 0);
-    m_showLevelUpMc = wasVisible;
+        G4_VCALL<void>(ig, 12, "LevelUp_mc", 0, 0);
+}
 
-    uint32_t ig2 = getIGraphicHud();
-    if (ig2 != 0)
-        G4_VCALL<void>(ig2, 12, "LevelUp_mc", 0, 0);
+// Binary VA: 0x7fd990
+void LevelUpButton::HideAndMarkNeedsShow()
+{
+    m_needsShow = true;
+    if (m_graphicHud != nullptr)
+    {
+        uint32_t ig = getIGraphicHud();
+        if (ig != 0)
+            G4_VCALL<void>(ig, 12, m_name, 0, 0);
+    }
+
+    m_flags &= ~static_cast<uint32_t>(FLAG_VISIBLE | FLAG_USED);
+    OnHide();
+
+    G4CowStringRaw reason{};
+    g4_std::string::construct_from_cstr(
+        reinterpret_cast<uint32_t *>(&reason),
+        const_cast<char *>("is visible : No by code"));
+    g4_std::string::Destroy(&reason);
 }
 
 // ============================================================================
@@ -188,42 +329,98 @@ ParachuteButton::ParachuteButton(GraphicHUD *hud, const char *name, EvVButton::B
 // Binary VA: 0x80e020 (D1) / 0x80df70 (D0)
 ParachuteButton::~ParachuteButton() = default;
 
-// Binary VA: 0x7fa7b0 (g4r_7fa7b0)
+// Binary VA: 0x7fa7b0
 void ParachuteButton::update(int dt)
 {
     (void)dt;
-    g4r_7fa7b0(this);
+    const int qty = sub_983C00();
+    if (m_cachedQty != qty)
+    {
+        m_cachedQty = sub_983C00();
+        UpdateQty();
+    }
 }
 
-// Binary VA: 0x7fa610 (g4r_7fa610)
+// Binary VA: 0x7fa610
 void ParachuteButton::Poke()
 {
-    g4r_7fa610(this);
+    const bool isParachuting = sub_9873F0(sub_8F0680(), 13);
+    const char *iconName = *reinterpret_cast<const char * const *>(isParachuting ? off_20BBC04 : off_20BBC08);
+    uint32_t ig = getIGraphicHud();
+    if (ig != 0)
+        G4_VCALL<void>(ig, 44, "icon", iconName, m_name, 0);
+
+    UpdateQty();
 }
 
-// Binary VA: 0x7fcee0 (g4r_7fcee0)
+// Binary VA: 0x7fcee0
 void ParachuteButton::CheckShowOnHUDChange()
 {
-    g4r_7fcee0(reinterpret_cast<uint32_t *>(this));
+    const int player = sub_8F0680();
+    if (player != 0 && (sub_9873F0(player, 12) || sub_9873F0(player, 13)))
+    {
+        Poke();
+        show();
+    }
 }
 
-// Binary VA: 0x7fa710 (g4r_7fa710)
+// Binary VA: 0x7fa710
 void ParachuteButton::updateFont()
 {
-    g4r_7fa710(this);
+    UpdateQty();
 }
 
-// Binary VA: 0x7f7aa0 (g4r_7f7aa0)
+// Binary VA: 0x7f7aa0
 void ParachuteButton::OnProcessTouchRelease(int touchId)
 {
     (void)touchId;
-    g4r_7f7aa0(reinterpret_cast<uint32_t *>(this));
+
+    SendVirtualButtonEvent(kVirtualButtonReleaseEvent, m_buttonType, m_touchDurationMs, m_extraParam);
+
+    const bool hasParachuteOrActive =
+        m_cachedQty > 0 ||
+        sub_9873F0(sub_8F0680(), 13) ||
+        G4_VCALL<uint8_t>(sub_8F0680(), 740) != 0;
+
+    if (hasParachuteOrActive)
+    {
+        sub_5B5CF0(GetPlayerProfileSingleton(), kParachuteShopCategory);
+    }
+    else
+    {
+        const int itemCount = sub_5B5830(
+            reinterpret_cast<uint32_t *>(GetPlayerProfileSingleton()),
+            kParachuteShopCategory);
+        char *shopMenu = *reinterpret_cast<char **>(static_cast<uintptr_t>(dword_20D92F0) + 32u);
+        sub_7A08C0(GetMenuManagerSingleton(), shopMenu, 1, itemCount, kParachuteShopCategory, -1);
+    }
 }
 
-// Binary VA: 0x7ff870 (g4r_7ff870)
+// Binary VA: 0x7ff870
 void ParachuteButton::UpdateQty()
 {
-    g4r_7ff870(this);
+    if (G4_VCALL<uint8_t>(sub_8F0680(), 740) != 0)
+    {
+        GetHudElementMovieClip();
+        return;
+    }
+
+    const int qty = sub_983C00();
+    uint32_t ig = getIGraphicHud();
+    if (ig != 0)
+        G4_VCALL<void>(ig, 40, "qty", static_cast<float>(qty), m_name, 0);
+}
+
+// Binary VA: 0x7fa420
+// Sets the button's "qty" Flash field to managers.Strings.INFINITY_SYMBOL.
+void *ParachuteButton::GetHudElementMovieClip()
+{
+    WithHudInfinitySymbol([this](const char *infinitySym) {
+        uint32_t ig = getIGraphicHud();
+        if (ig != 0)
+            G4_VCALL<void>(ig, 44, "qty", infinitySym, m_name, 0);
+    });
+    return nullptr;
 }
 
 // ============================================================================
@@ -248,10 +445,14 @@ SocialButton::SocialButton(GraphicHUD *hud, const char *name, EvVButton::ButtonT
 // Binary VA: 0x80dfc0 (D1) / 0x80e180 (D0)
 SocialButton::~SocialButton() = default;
 
-// Binary VA: 0x7f4950 (g4r_7f4950)
+// Binary VA: 0x7f4950
 void SocialButton::Poke()
 {
-    g4r_7f4950(this);
+    int *socialMgr = GetSocialManagerSingleton();
+    const uint32_t notifCount = static_cast<uint32_t>(socialMgr[8] - socialMgr[7]) >> 2;
+    uint32_t ig = getIGraphicHud();
+    if (ig != 0)
+        G4_VCALL<void>(ig, 40, "qty", static_cast<float>(notifCount), m_name, 0);
 }
 
 // ============================================================================
@@ -275,10 +476,32 @@ SprintButton::SprintButton(GraphicHUD *hud, const char *name, EvVButton::ButtonT
 // Binary VA: 0x80dee0 (D1) / 0x80e310 (D0)
 SprintButton::~SprintButton() = default;
 
-// Binary VA: 0x7f7340 (g4r_7f7340)
+// Binary VA: 0x7f7340
 void SprintButton::update(int dt)
 {
-    g4r_7f7340(this, dt);
+    if ((m_flags & FLAG_VISIBLE) != 0 && m_isSprinting)
+    {
+        const float stamina = static_cast<float>(sub_9840C0(sub_8F0680()));
+        const float depletedPct = (1.0f - stamina) * 100.0f;
+
+        uint32_t ig = getIGraphicHud();
+        if (ig != 0)
+            G4_VCALL<void>(ig, 40, "value", static_cast<float>(static_cast<int>(depletedPct)), m_name, "progress");
+
+        if (depletedPct <= 0.0f && (m_flags & FLAG_USED) == 0)
+        {
+            m_isSprinting = false;
+            ig = getIGraphicHud();
+            if (ig != 0)
+                G4_VCALL<void>(ig, 24, "hide", 1, m_name, "progress");
+        }
+    }
+
+    if ((m_flags & (FLAG_VISIBLE | FLAG_USED)) == (FLAG_VISIBLE | FLAG_USED))
+    {
+        m_touchDurationMs += dt;
+        SendVirtualButtonEvent(kVirtualButtonPressEvent, m_buttonType, m_touchDurationMs, 0);
+    }
 }
 
 // Binary VA: 0x7f4a90
@@ -289,10 +512,8 @@ void SprintButton::Press()
         uint32_t ig = getIGraphicHud();
         if (ig != 0)
         {
-            G4_VCALL<void>(ig, 40, "visible", 1065353216, m_name, "progress");
-            uint32_t ig2 = getIGraphicHud();
-            if (ig2 != 0)
-                G4_VCALL<void>(ig2, 24, "show", 1, m_name, "progress");
+            G4_VCALL<void>(ig, 40, "visible", 1.0f, m_name, "progress");
+            G4_VCALL<void>(ig, 24, "show", 1, m_name, "progress");
         }
         m_isSprinting = true;
     }
@@ -346,16 +567,113 @@ StepSlider::~StepSlider()
     }
 }
 
-// Binary VA: 0x80f040 (g4r_80f040)
+// Binary VA: 0x80f040
 void StepSlider::update(int dt)
 {
-    g4r_80f040(reinterpret_cast<uint32_t *>(this), dt);
+    if ((m_flags & FLAG_VISIBLE) != 0 && m_vehicleHandle != nullptr)
+    {
+        // Vehicle::getSpeed (+216) and Vehicle::getMaxSpeed (+668) return softfp double on ARM32.
+        const float speed = static_cast<float>(G4_VCALL<double>(m_vehicleHandle, 216));
+        const float maxSpeed = static_cast<float>(G4_VCALL<double>(m_vehicleHandle, 668));
+        const float speedRatio = speed / maxSpeed;
+        const int32_t progressPct = static_cast<int32_t>(100.0f * speedRatio);
+
+        if ((m_flags & FLAG_USED) != 0)
+        {
+            if (reinterpret_cast<const uint8_t *>(GetHudManagerSingleton())[72] == 0)
+            {
+                const int32_t dy = m_boundsBottom - m_touchY;
+                if (dy >= 0 && dy < m_boundsHeight)
+                {
+                    const float targetRatio = static_cast<float>(dy) / static_cast<float>(m_boundsHeight);
+                    if (targetRatio > speedRatio)
+                        G4_VCALL<void>(sub_8F0680(), 396, targetRatio);
+                }
+            }
+        }
+        else if (progressPct <= 0)
+        {
+            sub_6567A0(&m_vehicleHandle, 0);
+        }
+
+        uint32_t ig = getIGraphicHud();
+        if (ig != 0)
+            G4_VCALL<void>(ig, 40, "value", static_cast<float>(progressPct), m_name, "progress");
+    }
+
+    if ((m_flags & (FLAG_VISIBLE | FLAG_USED)) == (FLAG_VISIBLE | FLAG_USED))
+    {
+        m_touchDurationMs += dt;
+        SendVirtualButtonEvent(kVirtualButtonPressEvent, m_buttonType, m_touchDurationMs, 0);
+    }
 }
 
-// Binary VA: 0x80ce70 (g4r_80ce70)
+// Binary VA: 0x80ce70
 void StepSlider::Press()
 {
-    g4r_80ce70(this);
+    auto *vehicle = G4_VCALL<uint8_t *>(sub_8F0680(), 456);
+    if (m_vehicleHandle != nullptr)
+        sub_5459F0(&m_vehicleHandle, reinterpret_cast<uint8_t *>(m_vehicleHandle) + 16);
+
+    if (vehicle != nullptr)
+    {
+        m_vehicleHandle = vehicle;
+        uint8_t *handleable = vehicle + 12;
+        auto **finish = *reinterpret_cast<void ***>(handleable + 8);
+        auto **endOfStorage = *reinterpret_cast<void ***>(handleable + 12);
+        if (finish == endOfStorage)
+        {
+            int handleAddr = static_cast<int>(reinterpret_cast<uintptr_t>(&m_vehicleHandle));
+            g4_std::vector_Gangstar_Handleable_a745f6::M_insert_aux(
+                handleable + 4,
+                reinterpret_cast<char *>(finish),
+                &handleAddr);
+        }
+        else
+        {
+            if (finish != nullptr)
+                *finish = &m_vehicleHandle;
+            *reinterpret_cast<void ***>(handleable + 8) = finish + 1;
+        }
+    }
+    else
+    {
+        m_vehicleHandle = nullptr;
+    }
+
+    G4Rectf bounds{0.0f, 0.0f, 0.0f, 0.0f};
+    uint32_t ig = getIGraphicHud();
+    if (ig != 0)
+    {
+        G4_VCALL<void>(ig, 80, m_name, 1, &bounds, m_boundsName.m_data);
+        m_boundsBottom = static_cast<int32_t>(bounds.m_bottom);
+    }
+    else
+    {
+        m_boundsBottom = 0;
+    }
+
+    G4Rectf viewport{0.0f, 0.0f, 0.0f, 0.0f};
+    m_boundsHeight = -1;
+    ig = getIGraphicHud();
+    if (ig != 0)
+    {
+        G4_VCALL<void>(ig, 64, &viewport);
+        ig = getIGraphicHud();
+        if (ig != 0)
+            m_boundsHeight = G4_VCALL<int>(ig, 76, "height", m_name, m_boundsName.m_data, 0);
+    }
+
+    const float screenH = static_cast<float>(GetDeviceViewportHeight());
+    m_stageScaleY = screenH / (viewport.m_bottom - viewport.m_top);
+
+    ig = getIGraphicHud();
+    const float stageH = (ig != 0)
+        ? static_cast<float>(G4_VCALL<int>(ig, 76, "stageHeight", "stage", 0, 0))
+        : -1.0f;
+
+    const float screenH2 = static_cast<float>(GetDeviceViewportHeight());
+    m_stageOffsetY = (m_stageScaleY * stageH - screenH2) * 0.5f;
 }
 
 // Binary VA: 0x7f3ea0
@@ -389,7 +707,7 @@ ThrowButton::ThrowButton(GraphicHUD *hud, const char *name, EvVButton::ButtonTyp
     , m_numThrowables(10)
     , m_throwableNames(nullptr)
 {
-    uint32_t *raw = reinterpret_cast<uint32_t *>(sub_4EBC30(0x2Cu, 1));
+    uint32_t *raw = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_4EBC30(0x2Cu, 1)));
     *raw = 10u;
     for (int i = 0; i < 10; ++i)
         reinterpret_cast<void **>(raw)[1 + i] = &dword_213B814;
@@ -397,32 +715,17 @@ ThrowButton::ThrowButton(GraphicHUD *hud, const char *name, EvVButton::ButtonTyp
 
     const char *grenadeName = *reinterpret_cast<const char * const *>(off_20BBC10);
     const size_t grenadeLen = std::strlen(grenadeName);
-    g4_std_compat::string_assign(
-        &m_throwableNames[0],
-        const_cast<char *>(grenadeName),
-        grenadeLen);
-    g4_std_compat::string_assign(
-        &m_throwableNames[1],
-        const_cast<char *>(grenadeName),
-        grenadeLen);
+    g4_std_compat::string_assign(&m_throwableNames[0], const_cast<char *>(grenadeName), grenadeLen);
+    g4_std_compat::string_assign(&m_throwableNames[1], const_cast<char *>(grenadeName), grenadeLen);
 
     const char *molotovName = *reinterpret_cast<const char * const *>(off_20BBC0C);
     const size_t molotovLen = std::strlen(molotovName);
-    g4_std_compat::string_assign(
-        &m_throwableNames[2],
-        const_cast<char *>(molotovName),
-        molotovLen);
-    g4_std_compat::string_assign(
-        &m_throwableNames[5],
-        const_cast<char *>(molotovName),
-        molotovLen);
+    g4_std_compat::string_assign(&m_throwableNames[2], const_cast<char *>(molotovName), molotovLen);
+    g4_std_compat::string_assign(&m_throwableNames[5], const_cast<char *>(molotovName), molotovLen);
 
     const char *dynamiteName = *reinterpret_cast<const char * const *>(off_20BBC00);
     const size_t dynamiteLen = std::strlen(dynamiteName);
-    g4_std_compat::string_assign(
-        &m_throwableNames[3],
-        const_cast<char *>(dynamiteName),
-        dynamiteLen);
+    g4_std_compat::string_assign(&m_throwableNames[3], const_cast<char *>(dynamiteName), dynamiteLen);
 }
 
 // Binary VA: 0x80e220 (D1) / 0x80e490 (D0)
@@ -438,22 +741,118 @@ ThrowButton::~ThrowButton()
     }
 }
 
-// Binary VA: 0x7f8520 (g4r_7f8520)
+// Binary VA: 0x7f8520
 void ThrowButton::update(int dt)
 {
-    g4r_7f8520(reinterpret_cast<uint32_t *>(this), dt);
+    if (!isVisible())
+        return;
+
+    const auto *player = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(sub_8F0680()));
+    uint32_t *inventory = *reinterpret_cast<uint32_t * const *>(player + 1132u);
+    const int32_t selectedSlot = static_cast<int32_t>(inventory[15]);
+
+    if (static_cast<uint8_t>(sub_922840(inventory, selectedSlot)) != 0)
+    {
+        if ((m_flags & (FLAG_VISIBLE | FLAG_USED)) == (FLAG_VISIBLE | FLAG_USED))
+        {
+            m_touchDurationMs += dt;
+            SendVirtualButtonEvent(kVirtualButtonPressEvent, m_buttonType, m_touchDurationMs, 0);
+        }
+    }
+    else
+    {
+        if (m_graphicHud != nullptr)
+        {
+            uint32_t ig = getIGraphicHud();
+            if (ig != 0)
+                G4_VCALL<void>(ig, 12, m_name, 0, 0);
+        }
+        m_flags &= ~static_cast<uint32_t>(FLAG_VISIBLE | FLAG_USED);
+        OnHide();
+
+        G4CowStringRaw reason{};
+        g4_std::string::construct_from_cstr(
+            reinterpret_cast<uint32_t *>(&reason),
+            const_cast<char *>("is visible : No by code"));
+        g4_std::string::Destroy(&reason);
+    }
 }
 
-// Binary VA: 0x7faf40 (g4r_7faf40)
+// Binary VA: 0x7faf40
 void ThrowButton::Poke()
 {
-    g4r_7faf40(reinterpret_cast<uint32_t *>(this));
+    if (isLocked() || !isVisible())
+        return;
+
+    const auto *player = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(sub_8F0680()));
+    uint32_t *inventory = *reinterpret_cast<uint32_t * const *>(player + 1132u);
+    const int32_t selectedSlot = static_cast<int32_t>(inventory[15]);
+    const uint32_t activeThrowable = *reinterpret_cast<const uint32_t *>(player + 1144u);
+
+    if (static_cast<uint8_t>(sub_922840(inventory, selectedSlot)) != 0 || activeThrowable != 0u)
+    {
+        if (static_cast<uint8_t>(sub_922740(inventory, selectedSlot)) != 0)
+        {
+            WithHudInfinitySymbol([this](const char *infinitySym) {
+                uint32_t ig = getIGraphicHud();
+                if (ig != 0)
+                    G4_VCALL<void>(ig, 44, "qty", infinitySym, m_name, 0);
+            });
+        }
+        else
+        {
+            const int qty = sub_9228F0(inventory, selectedSlot);
+            uint32_t ig = getIGraphicHud();
+            if (ig != 0)
+                G4_VCALL<void>(ig, 40, "qty", static_cast<float>(qty), m_name, 0);
+        }
+
+        const int iconIdx = sub_8ED670(static_cast<int>(reinterpret_cast<uintptr_t>(inventory)), selectedSlot);
+        if (iconIdx >= 0 && iconIdx < m_numThrowables)
+        {
+            uint32_t ig = getIGraphicHud();
+            if (ig != 0)
+                G4_VCALL<void>(ig, 44, "icon", m_throwableNames[iconIdx].m_data, m_name, 0);
+        }
+    }
+    else
+    {
+        if (m_graphicHud != nullptr)
+        {
+            uint32_t ig = getIGraphicHud();
+            if (ig != 0)
+                G4_VCALL<void>(ig, 12, m_name, 0, 0);
+        }
+        m_flags &= ~static_cast<uint32_t>(FLAG_VISIBLE | FLAG_USED);
+        OnHide();
+
+        G4CowStringRaw reason{};
+        g4_std::string::construct_from_cstr(
+            reinterpret_cast<uint32_t *>(&reason),
+            const_cast<char *>("is visible : No by code"));
+        g4_std::string::Destroy(&reason);
+    }
 }
 
-// Binary VA: 0x7fcdb0 (g4r_7fcdb0)
+// Binary VA: 0x7fcdb0
 void ThrowButton::CheckShowOnHUDChange()
 {
-    g4r_7fcdb0(reinterpret_cast<uint32_t *>(this));
+    if (isLocked())
+        return;
+
+    const auto *player = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(sub_8F0680()));
+    uint32_t *inventory = *reinterpret_cast<uint32_t * const *>(player + 1132u);
+    const int32_t selectedSlot = static_cast<int32_t>(inventory[15]);
+    const uint32_t activeThrowable = *reinterpret_cast<const uint32_t *>(player + 1144u);
+
+    if (static_cast<uint8_t>(sub_922840(inventory, selectedSlot)) != 0 || activeThrowable != 0u)
+    {
+        if (!isVisible())
+        {
+            m_cachedQty = sub_9228F0(inventory, selectedSlot);
+            show();
+        }
+    }
 }
 
 // Binary VA: 0x7f3f10
@@ -462,11 +861,24 @@ void ThrowButton::updateFont()
     Poke();
 }
 
-// Binary VA: 0x7f6fe0 (g4r_7f6fe0)
+// Binary VA: 0x7f6fe0
 void ThrowButton::OnProcessTouchRelease(int touchId)
 {
     (void)touchId;
-    g4r_7f6fe0(reinterpret_cast<uint32_t *>(this));
+
+    if ((m_flags & (FLAG_VISIBLE | FLAG_USED)) != (FLAG_VISIBLE | FLAG_USED))
+        return;
+
+    SendVirtualButtonEvent(kVirtualButtonReleaseEvent, m_buttonType, m_touchDurationMs, m_extraParam);
+    Poke();
+
+    const auto *player = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(sub_8F0680()));
+    uint32_t *inventory = *reinterpret_cast<uint32_t * const *>(player + 1132u);
+    const int32_t selectedSlot = static_cast<int32_t>(inventory[15]);
+
+    m_cachedQty = (static_cast<uint8_t>(sub_922740(inventory, selectedSlot)) != 0)
+        ? 1
+        : sub_9228F0(inventory, selectedSlot);
 }
 
 // Binary VA: 0x7f3f30
@@ -496,16 +908,36 @@ Radio::Radio(GraphicHUD *hud, const char *name)
 // Binary VA: 0x80dc60 (D1) / 0x80dac0 (D0)
 Radio::~Radio() = default;
 
-// Binary VA: 0x7f5f10 (g4r_7f5f10)
+// Binary VA: 0x7f5f10
 void Radio::Poke()
 {
-    g4r_7f5f10(this);
+    if (G4_VCALL<void *>(sub_8F0680(), 456) == nullptr)
+        return;
+
+    const int soundMgr = static_cast<int>(reinterpret_cast<uintptr_t>(GetSoundManagerSingleton()));
+    const int station = sub_AB5060(soundMgr);
+    if (station >= 0 && station < sub_AB5200(soundMgr))
+    {
+        uint32_t ig = getIGraphicHud();
+        if (ig != 0)
+            G4_VCALL<void>(ig, 40, "dataIndex", static_cast<float>(station), m_name, "Radio_mc");
+        m_currentStation = station;
+    }
 }
 
-// Binary VA: 0x7fce70 (g4r_7fce70)
+// Binary VA: 0x7fce70
 void Radio::CheckShowOnHUDChange()
 {
-    g4r_7fce70(reinterpret_cast<uint32_t *>(this));
+    const int player = sub_8F0680();
+    if (player == 0)
+        return;
+
+    auto *vehicle = G4_VCALL<uint8_t *>(player, 456);
+    if (vehicle != nullptr && vehicle[2073] != 0)
+    {
+        show();
+        Poke();
+    }
 }
 
 // ============================================================================
@@ -551,10 +983,32 @@ void WeaponSelector::update(int dt)
     }
 }
 
-// Binary VA: 0x7f89c0 (g4r_7f89c0)
+// Binary VA: 0x7f89c0
 void WeaponSelector::CheckShowOnHUDChange()
 {
-    g4r_7f89c0(this);
+    if (isLocked())
+        return;
+
+    bool shouldShow = true;
+    const int player = sub_8F0680();
+    if (player != 0)
+    {
+        const auto *vehicle = G4_VCALL<const uint8_t *>(player, 456);
+        if (vehicle != nullptr)
+        {
+            const uint32_t namePtr = *reinterpret_cast<const uint32_t *>(vehicle + 408u);
+            const uint32_t nameLen = *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(namePtr) - 12u);
+            const uint32_t comp404 = *reinterpret_cast<const uint32_t *>(vehicle + 404u);
+            if (nameLen != 0u && comp404 != 0u && G4_VCALL<int>(comp404, 28) == 12)
+                shouldShow = false;
+        }
+    }
+
+    sub_82A280(
+        static_cast<int>(reinterpret_cast<uintptr_t>(GetHudManagerSingleton())),
+        kHudEventWeaponSelectorVisible,
+        shouldShow ? 1 : 0,
+        0);
 }
 
 // Binary VA: 0x7f3f70
@@ -573,7 +1027,7 @@ void WeaponSelector::OnProcessTouch(int touchId)
     if (static_cast<uint32_t>(touchId) <= 3u)
     {
         uint16_t touchDelta[12] = {};
-        typedef int (*GetTouchDeltaFn)(uint16_t *, void *, int);
+        using GetTouchDeltaFn = int (*)(uint16_t *, void *, int);
         (*reinterpret_cast<GetTouchDeltaFn *>(*reinterpret_cast<uint32_t *>(dword_20D42C0) + 68))(
             touchDelta,
             dword_20D42C0,
@@ -583,25 +1037,150 @@ void WeaponSelector::OnProcessTouch(int touchId)
     }
 }
 
-// Binary VA: 0x801a50 (g4r_801a50)
+// Binary VA: 0x801a50
 void WeaponSelector::OnProcessTouchRelease(int touchId)
 {
     (void)touchId;
-    g4r_801a50(this);
+
+    int *hudMgr = GetHudManagerSingleton();
+    const auto *hudElem = *reinterpret_cast<const uint8_t * const *>(static_cast<uintptr_t>(hudMgr[3]) + 112u);
+    const char *menuName = nullptr;
+
+    if (hudElem != nullptr && (hudElem[58] & 0x20u) != 0u)
+    {
+        menuName = *reinterpret_cast<const char * const *>(static_cast<uintptr_t>(dword_20D92F0) + 368u);
+    }
+    else if (m_isTap)
+    {
+        const auto *player = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(sub_8F0680()));
+        const uint32_t inventory = *reinterpret_cast<const uint32_t *>(player + 1132u);
+        if (inventory != 0u && G4_VCALL<uint32_t>(inventory, 32) != 0u)
+            menuName = *reinterpret_cast<const char * const *>(static_cast<uintptr_t>(dword_20D92F0) + 32u);
+    }
+
+    if (menuName != nullptr && *menuName != '\0')
+    {
+        const auto *player = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(sub_8F0680()));
+        const uint32_t inventory = *reinterpret_cast<const uint32_t *>(player + 1132u);
+        if (inventory != 0u)
+        {
+            const auto *weaponData = G4_VCALL<const uint8_t *>(inventory, 32);
+            if (weaponData != nullptr)
+                OpenMenu(menuName, *reinterpret_cast<const int32_t *>(weaponData + 492u));
+        }
+    }
+
+    m_isTap = true;
 }
 
-// Binary VA: 0x7fa880 (g4r_7fa880)
+// Binary VA: 0x7fa880
 void WeaponSelector::UpdateAmmoText()
 {
-    g4r_7fa880(this, this);
+    const int weaponAddr = static_cast<int>(reinterpret_cast<uintptr_t>(m_weapon));
+    const int ammoType = sub_5B18B0(weaponAddr);
+    if (ammoType < 0)
+        return;
+
+    const int inventory = sub_987280(reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_8F0680())));
+    if (inventory == 0)
+        return;
+
+    if (sub_5B1B10(weaponAddr))
+    {
+        uint32_t ig = getIGraphicHud();
+        if (ig != 0)
+        {
+            G4_VCALL<void>(ig, 12, m_name, 0, "tf_slash");
+            G4_VCALL<void>(ig, 12, m_name, 0, "Ammo_mc.Bullet_mc.tf");
+        }
+    }
+    else
+    {
+        const int clipAmmo = sub_5B1900(weaponAddr);
+        if (clipAmmo != m_cachedClipAmmo)
+        {
+            const int displayClip = (clipAmmo >= 0) ? clipAmmo : 0;
+            uint32_t ig = getIGraphicHud();
+            if (ig != 0)
+                G4_VCALL<void>(ig, 40, "text", static_cast<float>(displayClip), m_name, "Ammo_mc.Bullet_mc.tf");
+            m_cachedClipAmmo = displayClip;
+        }
+    }
+
+    // Note: m_isAmmoVisible tracks whether the infinity symbol is currently displayed.
+    if (static_cast<uint8_t>(sub_8EDBB0(inventory)) != 0)
+    {
+        if (!m_isAmmoVisible)
+        {
+            const bool updated = WithHudInfinitySymbol([this](const char *infinitySym) {
+                uint32_t ig = getIGraphicHud();
+                if (ig != 0)
+                {
+                    G4_VCALL<void>(ig, 12, m_name, 1, "Ammo_mc.Clip_mc.tf");
+                    G4_VCALL<void>(ig, 44, "text", infinitySym, m_name, "Ammo_mc.Clip_mc.tf");
+                }
+            });
+            if (updated)
+                m_isAmmoVisible = true;
+        }
+        return;
+    }
+
+    const int totalAmmo = sub_8ED5B0(inventory, static_cast<unsigned int>(ammoType));
+    if (m_isAmmoVisible || totalAmmo != m_cachedTotalAmmo)
+    {
+        uint32_t ig = getIGraphicHud();
+        if (ig != 0)
+            G4_VCALL<void>(ig, 40, "text", static_cast<float>(totalAmmo), m_name, "Ammo_mc.Clip_mc.tf");
+        m_cachedTotalAmmo = totalAmmo;
+    }
+
+    uint32_t ig = getIGraphicHud();
+    if (m_cachedClipAmmo > 0 || totalAmmo > 0)
+    {
+        if (ig != 0 && static_cast<uint8_t>(G4_VCALL<int>(ig, 16, m_name, "tf_slash")) == 0)
+        {
+            G4_VCALL<void>(ig, 40, "isOutOfAmmo", 0.0f, m_name, "weapons_list");
+            G4_VCALL<void>(ig, 12, m_name, 1, "tf_slash");
+            G4_VCALL<void>(ig, 12, m_name, 1, "Ammo_mc.Clip_mc.tf");
+            G4_VCALL<void>(ig, 12, m_name, 1, "Ammo_mc.Bullet_mc.tf");
+        }
+    }
+    else
+    {
+        if (ig != 0 && static_cast<uint8_t>(G4_VCALL<int>(ig, 16, m_name, "tf_slash")) != 0)
+        {
+            G4_VCALL<void>(ig, 40, "isOutOfAmmo", 1.0f, m_name, "weapons_list");
+            G4_VCALL<void>(ig, 12, m_name, 0, "tf_slash");
+            G4_VCALL<void>(ig, 12, m_name, 0, "Ammo_mc.Clip_mc.tf");
+
+            char htmlBuf[72];
+            std::snprintf(htmlBuf, sizeof(htmlBuf), "<font color=\"#FF3300\">%i</font>", 0);
+            G4_VCALL<void>(ig, 44, "htmlText", htmlBuf, m_name, "Ammo_mc.Bullet_mc.tf");
+        }
+    }
+
+    m_isAmmoVisible = false;
 }
 
-// Binary VA: 0x8016c0 (g4r_8016c0)
+// Binary VA: 0x8016c0
 void WeaponSelector::SetWeapon(Weapon *weapon)
 {
-    g4r_8016c0(
-        this,
-        weapon);
+    m_weapon = weapon;
+    if (weapon == nullptr)
+        return;
+
+    RefreshAmmoIfUnlocked();
+
+    const bool usesAmmo = (static_cast<uint8_t>(sub_5B1A00(m_weapon)) != 0);
+    uint32_t ig = getIGraphicHud();
+    if (ig != 0)
+        G4_VCALL<void>(ig, 12, "Ammo_mc", usesAmmo ? 1 : 0, 0);
+
+    const bool isOutOfAmmo = usesAmmo && m_cachedClipAmmo <= 0 && m_cachedTotalAmmo <= 0 && !m_isAmmoVisible;
+    ig = getIGraphicHud();
+    if (ig != 0)
+        G4_VCALL<void>(ig, 40, "isOutOfAmmo", isOutOfAmmo ? 1.0f : 0.0f, m_name, "weapons_list");
 }
 
 // Binary VA: 0x801830
@@ -615,191 +1194,121 @@ void WeaponSelector::OpenMenu(const char *menuName, int category)
         reinterpret_cast<vox::EmitterHandle::Self *>(emitterHandle),
         GetSoundManagerSingleton(),
         reinterpret_cast<glf::Self *>(const_cast<char *>("menu_pause")),
-        1028443341);
+        kSoundMenuPauseVolumeBits);
     vox::EmitterHandle::Destroy(reinterpret_cast<vox::EmitterHandle::Self *>(emitterHandle));
 
-    int itemCount = sub_5B5830(GetPlayerProfileSingleton(), category);
+    const int itemCount = sub_5B5830(reinterpret_cast<uint32_t *>(GetPlayerProfileSingleton()), category);
     sub_7A08C0(GetMenuManagerSingleton(), const_cast<char *>(menuName), 1, itemCount, category, -1);
 }
 
-
-// ============================================================================
-// Moved verbatim from TU11_SwfHudAndMinimap.cpp (Stage 1 Wave 2A Move)
-// ============================================================================
-extern "C" void g4r_800f00(void);
-gameswf::Self * sub_7FA880(int a1, int a2);
-gameswf::Self * sub_8017D0(int *a1);
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FA880  (binary VA: 0x7fa880)
-// Original: sub_7FA880
-// ----------------------------------------------------------------------------
-gameswf::Self * sub_7FA880(int a1, int a2)
+// Binary VA: 0x8017d0
+void WeaponSelector::RefreshAmmoIfUnlocked()
 {
-  return (gameswf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_7fa880)((uint32_t)a1, (uint32_t)a2);
+    if (!isLocked() && m_weapon != nullptr && static_cast<uint8_t>(sub_5B1A00(m_weapon)) != 0)
+        UpdateAmmoText();
 }
 
-// Address:   0x7fd910 (size: 125 bytes)
-// Symbol:    sub_7FD910
-// Demangled: sub_7FD910
 // ============================================================================
+// Stage 1 temporary ABI bridges (remove once unmigrated callers are updated)
+// ============================================================================
+
+// Stage 1 temporary ABI bridge for unmigrated callers (Binary VA: 0x7fa880).
+gameswf::Self *sub_7FA880(int a1, int a2)
+{
+    (void)a2;
+    reinterpret_cast<WeaponSelector *>(static_cast<uintptr_t>(a1))->UpdateAmmoText();
+    return nullptr;
+}
+
+// Stage 1 temporary ABI bridge for unmigrated callers (Binary VA: 0x7fd910).
 int (**sub_7FD910(int a1, int a2, char *a3, int a4))(int)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) LevelUpButton(
-      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
-      a3,
-      static_cast<EvVButton::ButtonType::Type>(a4));
-  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205AAF4));
-}
-// ----------------------------------------------------------------------------
-// Function: sub_7FD990  (binary VA: 0x7fd990)
-// Original: sub_7FD990
-// ----------------------------------------------------------------------------
-int sub_7FD990(int *a1)
-{
-  int v1;
-  int v2;
-  int v3;
-  int v5[4];
-
-  v1 = a1[3];
-  *((uint8_t *)a1 + 116) = 1;
-  if ( v1 != 0 )
-  {
-    v2 = *(uint32_t *)(v1 + 4);
-    if ( v2 != 0 )
-      G4_VCALL<void>(v2, 12, a1 + 6, 0, 0);
-  }
-  v3 = *a1;
-  a1[2] &= 0xFFFFFFFC;
-  (*(void (**)(int *))(v3 + 84))(a1);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v5) + 1, "is visible : No by code", (int)(uintptr_t)(v5));
-  return ((g4_std::string::Destroy((char *)v5 + 1)), (int)0);
+    new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) LevelUpButton(
+        reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+        a3,
+        static_cast<EvVButton::ButtonType::Type>(a4));
+    return reinterpret_cast<int (**)(int)>(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(&off_205AAF4)));
 }
 
-// Address:   0x7ff7f0 (size: 124 bytes)
-// Symbol:    sub_7FF7F0
-// Demangled: sub_7FF7F0
-// ============================================================================
+// Stage 1 temporary ABI bridge for unmigrated callers (Binary VA: 0x7ff7f0).
 int (**sub_7FF7F0(uint32_t *a1, int a2, char *a3, int a4))(int)
 {
-  new (a1) ParachuteButton(
-      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
-      a3,
-      static_cast<EvVButton::ButtonType::Type>(a4));
-  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205AC74));
+    new (a1) ParachuteButton(
+        reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+        a3,
+        static_cast<EvVButton::ButtonType::Type>(a4));
+    return reinterpret_cast<int (**)(int)>(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(&off_205AC74)));
 }
-// Address:   0x7ffa70 (size: 103 bytes)
-// Symbol:    sub_7FFA70
-// Demangled: sub_7FFA70
-// ============================================================================
+
+// Stage 1 temporary ABI bridge for unmigrated callers (Binary VA: 0x7ffa70).
 int (**sub_7FFA70(uint32_t *a1, void *a2, char *a3))(int)
 {
-  new (a1) Radio(static_cast<GraphicHUD *>(a2), a3);
-  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205AD74));
+    new (a1) Radio(static_cast<GraphicHUD *>(a2), a3);
+    return reinterpret_cast<int (**)(int)>(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(&off_205AD74)));
 }
-// ----------------------------------------------------------------------------
-// Function: sub_800F00  (binary VA: 0x800f00)
-// Original: sub_800F00
-// ----------------------------------------------------------------------------
+
+// Stage 1 temporary ABI bridge for unmigrated callers (Binary VA: 0x800f00).
 int sub_800F00(uint32_t *a1, int a2, char *a3, int a4)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_800f00)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
+    new (a1) SocialButton(
+        reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+        a3,
+        static_cast<EvVButton::ButtonType::Type>(a4));
+    return 0;
 }
 
-
-
-// ============================================================================
-// Address:   0x800fa0 (size: 122 bytes)
-// Symbol:    sub_800FA0
-// Demangled: sub_800FA0
-// ============================================================================
+// Stage 1 temporary ABI bridge for unmigrated callers (Binary VA: 0x800fa0).
 int (**sub_800FA0(int a1, int a2, char *a3, int a4, char a5))(int)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) SprintButton(
-      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
-      a3,
-      static_cast<EvVButton::ButtonType::Type>(a4),
-      a5 != 0);
-  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205B174));
+    new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) SprintButton(
+        reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+        a3,
+        static_cast<EvVButton::ButtonType::Type>(a4),
+        a5 != 0);
+    return reinterpret_cast<int (**)(int)>(static_cast<uintptr_t>(reinterpret_cast<uintptr_t>(&off_205B174)));
 }
-// ----------------------------------------------------------------------------
-// Function: sub_801330  (binary VA: 0x801330)
-// Original: sub_801330
-// ----------------------------------------------------------------------------
+
+// Stage 1 temporary ABI bridge for unmigrated callers (Binary VA: 0x801330).
 int sub_801330(uint32_t *a1, int a2, char *a3, int a4, char a5)
 {
-  new (a1) ThrowButton(
-      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
-      a3,
-      static_cast<EvVButton::ButtonType::Type>(a4),
-      a5 != 0);
-  return 0;
+    new (a1) ThrowButton(
+        reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+        a3,
+        static_cast<EvVButton::ButtonType::Type>(a4),
+        a5 != 0);
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_801620  (binary VA: 0x801620)
-// Original: sub_801620
-// ----------------------------------------------------------------------------
+// Stage 1 temporary ABI bridge for unmigrated callers (Binary VA: 0x801620).
 int sub_801620(void *a1, void *a2, char *a3)
 {
-  new (a1) WeaponSelector(
-      static_cast<GraphicHUD *>(a2), a3);
-  return 0;
+    new (a1) WeaponSelector(static_cast<GraphicHUD *>(a2), a3);
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_8016C0  (binary VA: 0x8016c0)
-// Original: sub_8016C0
-// ----------------------------------------------------------------------------
+// Stage 1 temporary ABI bridge for unmigrated callers (Binary VA: 0x8016c0).
 int sub_8016C0(int a1, int a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_8016c0)((uint32_t)a1, (uint32_t)a2);
+    reinterpret_cast<WeaponSelector *>(static_cast<uintptr_t>(a1))
+        ->SetWeapon(reinterpret_cast<Weapon *>(static_cast<uintptr_t>(a2)));
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_8017D0  (binary VA: 0x8017d0)
-// Original: sub_8017D0
-// ----------------------------------------------------------------------------
-gameswf::Self * sub_8017D0(int *a1)
-{
-  gameswf::Self *result;
-
-  result = (gameswf::Self *)G4_VCALL<int>(a1, 40);
-  if ( (uint8_t)(uintptr_t)(result) == 0 )
-  {
-    result = (gameswf::Self *)a1[26];
-    if ( result != nullptr )
-    {
-      result = (gameswf::Self *)sub_5B1A00((const void *)(uintptr_t)(a1[26]));
-      if ( (uint8_t)(uintptr_t)(result) != 0 )
-        return sub_7FA880((int)(uintptr_t)(a1), (int)(uintptr_t)(a1));
-    }
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_801830  (binary VA: 0x801830)
-// Original: sub_801830
-// ----------------------------------------------------------------------------
+// Stage 1 temporary ABI bridge for unmigrated callers (Binary VA: 0x801830).
 void sub_801830(void *a1, char *a2, int a3)
 {
-  static_cast<WeaponSelector *>(a1)->WeaponSelector::OpenMenu(a2, a3);
+    static_cast<WeaponSelector *>(a1)->OpenMenu(a2, a3);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_80D0D0  (binary VA: 0x80d0d0)
-// Original: sub_80D0D0
-// ----------------------------------------------------------------------------
+// Stage 1 temporary ABI bridge for unmigrated callers (Binary VA: 0x80d0d0).
 int sub_80D0D0(int a1, int a2, char *a3, int a4, char a5)
 {
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) StepSlider(
-      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
-      a3,
-      static_cast<EvVButton::ButtonType::Type>(a4),
-      a5 != 0);
-  return 0;
+    new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) StepSlider(
+        reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+        a3,
+        static_cast<EvVButton::ButtonType::Type>(a4),
+        a5 != 0);
+    return 0;
 }
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===

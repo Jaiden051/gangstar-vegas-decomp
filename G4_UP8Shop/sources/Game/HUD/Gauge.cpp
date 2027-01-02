@@ -71,15 +71,9 @@ void Gauge::OnShow()
 // Binary VA: 0x7fc730
 void Gauge::SetGaugeValue(int value)
 {
-    uint32_t iface = getIGraphicHud();
-    if (iface != 0)
-        G4_VCALL<void>(iface, 40, "value", static_cast<float>(value), m_name, "Bar_mc.Indicator_mc");
+    if (IGraphicHUD *ig = reinterpret_cast<IGraphicHUD *>(static_cast<uintptr_t>(getIGraphicHud())))
+        ig->SetValue("value", static_cast<float>(value), m_name, "Bar_mc.Indicator_mc");
 }
-
-
-// ============================================================================
-// Moved verbatim from TU11_SwfHudAndMinimap.cpp (Stage 1 Wave 2A Move)
-// ============================================================================
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
 #include "Core/Utils/G4VtableBind.h"

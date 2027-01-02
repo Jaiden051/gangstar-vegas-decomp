@@ -1,31 +1,150 @@
 #include "Game/HUD/SwfManager.h"
 
 #include "Core/Utils/DecompTypes.h"
-#include "GlfLegacyDecls.h"
-#include "gameswf/GameSwfLegacyDecls.h"
 #include "Game/HUD/SwfHud.h"
+#include "GlfLegacyDecls.h"
+#include "GlitchVideoLegacyDecls.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 
+#include <cstdint>
 #include <cstring>
 #include <new>
 
-extern "C" int32_t g4r_732e40(void *g4p_a1);
-extern "C" void g4r_733020(void);
-extern "C" void g4r_733860(void);
-extern "C" void g4r_7339a0(void);
-
-int sub_7339A0(int a1, gameswf::RenderFX::Self *a2);
-int sub_733B30(int a1, gameswf::RenderFX::Self *a2, int a3, uint8_t a4);
-gameswf::RenderFX::Self * sub_733C70(void *a1_raw);
-gameswf::FlashFX::Self * sub_767E40(void *a1_raw, unsigned int a2, char a3, int a4);
+// Exported static guard and intrusive_ptr globals in NativeRwData_3C1/3C2.cpp.
+extern "C" {
+extern uint8_t  byte_20D62C0;  // guard for s_postProcessTexture
+extern uint32_t dword_20D62D0; // intrusive_ptr<glitch::video::ITexture> s_postProcessTexture
+extern uint8_t  byte_20D62D8;  // guard for s_postProcessRenderTarget
+extern uint32_t dword_20D62E0; // intrusive_ptr<glitch::video::IRenderTarget> s_postProcessRenderTarget
+}
 
 namespace {
+
+constexpr uint32_t kMaxSwfMenuId = 4;
+constexpr uint32_t kSwfMenuSlotCount = 5;
+constexpr uint32_t kHudMenuId = 1;
+constexpr uint32_t kVideoPlayerMenuId = 4;
+constexpr int32_t  kSmallScreenWidthThreshold = 999;
+constexpr int32_t  kHighResViewportWidthThreshold = 1280;
+constexpr float    kInverseAtlasSize = 1.0f / 1024.0f;
+constexpr float    kWideAspectRatioCircleFix = 1.8550725f;
+constexpr double   kWideAspectCircleScaleX = 0.78;
 
 template <typename Base>
 struct TailProbe : public Base {
     uint8_t m_probe;
 };
 
-inline int *GetHudManagerTU09()
+struct BoostSpCountedBaseRaw {
+    void    *vtable;     // +0x00 (slot +8 = dispose(), slot +12 = destroy())
+    int32_t  useCount;   // +0x04
+    int32_t  weakCount;  // +0x08
+    void    *managedPtr; // +0x0c (sp_counted_impl_p::px_)
+};
+
+struct alignas(4) SwfASValueRaw {
+    uint8_t type;       // +0x00 (0 = undefined, 1 = bool, 2 = number)
+    uint8_t flags;      // +0x01
+    uint8_t pad[2];     // +0x02
+    uint8_t payload[8]; // +0x04 (unaligned double payload)
+};
+
+struct GlitchTextureDescRaw {
+    uint32_t type;         // +0x00
+    uint32_t format;       // +0x04
+    uint32_t field08;      // +0x08
+    uint32_t field0C;      // +0x0c
+    int32_t  width;        // +0x10
+    int32_t  height;       // +0x14
+    int32_t  depth;        // +0x18
+    uint8_t  mipmaps;      // +0x1c
+    uint8_t  renderTarget; // +0x1d
+    uint8_t  field1E;      // +0x1e
+    uint8_t  pad;          // +0x1f
+};
+
+struct AddTextureResultRaw {
+    int     texturePtr; // +0x00 (glitch::video::ITexture *)
+    uint8_t created;    // +0x04
+    uint8_t pad[3];     // +0x05
+};
+
+struct SwfInitParamsRaw {
+    int      videoDriver;      // +0x00
+    int      renderTarget;     // +0x04
+    int      postProcessTex;   // +0x08 (intrusive_ptr<ITexture>)
+    int      field0C;          // +0x0c
+    int      field10;          // +0x10
+    int      field14;          // +0x14
+    int      auxTexture;       // +0x18 (intrusive_ptr<ITexture>)
+    int      field1C;          // +0x1c
+    int      field20;          // +0x20
+    uint32_t hostInterface;    // +0x24 (&dword_20D6250)
+    int32_t  atlasWidth;       // +0x28
+    int32_t  atlasHeight;      // +0x2c
+    int32_t  field30;          // +0x30
+    int32_t  field34;          // +0x34
+    float    widthScale;       // +0x38
+};
+
+inline void RetainBoostRefCount(void *refCount)
+{
+    if (refCount != nullptr)
+        ++static_cast<BoostSpCountedBaseRaw *>(refCount)->useCount;
+}
+
+inline void ReleaseBoostRefCount(void *refCount)
+{
+    auto *rc = static_cast<BoostSpCountedBaseRaw *>(refCount);
+    if (rc != nullptr && rc->useCount-- == 1)
+    {
+        G4_VCALL<void>(rc, 8);
+        if (rc->weakCount-- == 1)
+            G4_VCALL<void>(rc, 12);
+    }
+}
+
+inline void AssignSharedPtr(G4SharedPtrRaw &dst, const G4SharedPtrRaw &src)
+{
+    RetainBoostRefCount(src.m_refCount);
+    void *oldRefCount = dst.m_refCount;
+    dst.m_ptr = src.m_ptr;
+    dst.m_refCount = src.m_refCount;
+    ReleaseBoostRefCount(oldRefCount);
+}
+
+inline void ResetSharedPtr(G4SharedPtrRaw &sp)
+{
+    void *oldRefCount = sp.m_refCount;
+    sp.m_ptr = nullptr;
+    sp.m_refCount = nullptr;
+    ReleaseBoostRefCount(oldRefCount);
+}
+
+inline void AssignIntrusiveTexture(int &dst, int src)
+{
+    int temp = src;
+    if (src != 0)
+        __sync_add_and_fetch(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(src) + 4), 1);
+    int old = dst;
+    dst = temp;
+    temp = old;
+    sub_5ED480(&temp);
+}
+
+inline void ReleaseIntrusiveRenderTarget(uint32_t rtPtr)
+{
+    if (rtPtr == 0)
+        return;
+    auto *rt = reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(rtPtr));
+    if (__sync_fetch_and_add(rt + 1, -1) == 1)
+    {
+        G4_VCALL<void>(rtPtr, 8);
+        G4_VCALL<void>(rtPtr, 4);
+    }
+}
+
+inline int *GetHudManagerSingleton()
 {
     if (byte_20D4980 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4980)) != 0)
     {
@@ -34,6 +153,50 @@ inline int *GetHudManagerTU09()
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_835490), &dword_20D49A0, &unk_20D1280);
     }
     return (byte_20D49A8 == 0) ? reinterpret_cast<int *>(&dword_20D49A0) : nullptr;
+}
+
+inline uint32_t *GetSwfListenerManagerSingleton()
+{
+    if (byte_20D3530 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D3530)) != 0)
+    {
+        sub_ACCC60(&unk_20D3540);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D3530));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_ACDC20), &unk_20D3540, &unk_20D1280);
+    }
+    return (byte_20D3544 == 0) ? reinterpret_cast<uint32_t *>(&unk_20D3540) : nullptr;
+}
+
+inline int32_t GetDriverScreenWidth()
+{
+    uintptr_t driver = static_cast<uintptr_t>(sub_B97E20());
+    uintptr_t screenInfo = *reinterpret_cast<uint32_t *>(driver + 304);
+    return *reinterpret_cast<int32_t *>(screenInfo + 12) + *reinterpret_cast<int32_t *>(screenInfo + 48);
+}
+
+inline int32_t GetDriverScreenHeight()
+{
+    uintptr_t driver = static_cast<uintptr_t>(sub_B97E20());
+    uintptr_t screenInfo = *reinterpret_cast<uint32_t *>(driver + 304);
+    return *reinterpret_cast<int32_t *>(screenInfo + 16) + *reinterpret_cast<int32_t *>(screenInfo + 52);
+}
+
+inline int32_t GetDriverViewportWidth()
+{
+    uintptr_t driver = static_cast<uintptr_t>(sub_B97E20());
+    auto *vp = **reinterpret_cast<int32_t ***>(driver + 300);
+    return vp[7] - vp[5];
+}
+
+inline int32_t GetDriverViewportHeight()
+{
+    uintptr_t driver = static_cast<uintptr_t>(sub_B97E20());
+    auto *vp = **reinterpret_cast<int32_t ***>(driver + 300);
+    return vp[8] - vp[6];
+}
+
+inline uintptr_t GetActiveDeviceProfile()
+{
+    return static_cast<uintptr_t>(dword_20D90F0) + 540u * static_cast<uintptr_t>(dword_20BAD70);
 }
 
 } // namespace
@@ -71,947 +234,718 @@ SwfManager::SwfManager()
 {
 }
 
-// Binary VA: 0x732e40 -> g4r_732e40 (non-virtual, zero vptr clash)
+// Binary VA: 0x732e40 (migrated from g4r_732e40)
 SwfManager::~SwfManager()
 {
-    g4r_732e40(this);
+    sub_AA35A0(GetSwfListenerManagerSingleton());
+
+    auto *stackCur = static_cast<G4SharedPtrRaw *>(m_menuStack.m_start);
+    auto *stackEnd = static_cast<G4SharedPtrRaw *>(m_menuStack.m_finish);
+    for (; stackCur != stackEnd; ++stackCur)
+    {
+        auto *info = static_cast<MenuInfo *>(stackCur->m_ptr);
+        if (info->m_menuId <= kMaxSwfMenuId)
+        {
+            auto *slotInfo = static_cast<MenuInfo *>(m_menus[info->m_menuId].m_ptr);
+            if (slotInfo != nullptr && slotInfo->m_flashFx != nullptr)
+            {
+                slotInfo->m_pendingUnload = true;
+                m_needUnload = true;
+                stackEnd = static_cast<G4SharedPtrRaw *>(m_menuStack.m_finish);
+            }
+        }
+    }
+
+    if (m_needUnload)
+        UnloadPendingMenus();
+
+    gameswf::finalize();
+
+    // Tear down m_menuStack storage (std::vector<boost::shared_ptr<MenuInfo>>).
+    auto *begin = static_cast<G4SharedPtrRaw *>(m_menuStack.m_start);
+    auto *end = static_cast<G4SharedPtrRaw *>(m_menuStack.m_finish);
+    for (auto *it = begin; it != end; ++it)
+        ReleaseBoostRefCount(it->m_refCount);
+    if (begin != nullptr)
+        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(begin)));
+
+    // Tear down fixed m_menus[5] array in reverse construction order.
+    for (int32_t i = static_cast<int32_t>(kSwfMenuSlotCount) - 1; i >= 0; --i)
+        ReleaseBoostRefCount(m_menus[i].m_refCount);
 }
 
-// ============================================================================
-// Moved verbatim from TU09_SpawnZonesAndSwfManager.cpp (Stage 1 Wave 2A Move)
-// ============================================================================
-// ----------------------------------------------------------------------------
-// Function: sub_71BA70  (binary VA: 0x71ba70)
-// Original: sub_71BA70
-// ----------------------------------------------------------------------------
-int sub_71BA70(int a1)
+// Binary VA: 0x71ba70
+void SwfManager::UnloadPendingMenus()
 {
-  char *v1;
-  char *v2;
-  int *v3;
-  int v5;
-  char *v6;
-  uint32_t *v7;
-  char *v8;
-  int v9;
-  int v10;
-  uint32_t *v11;
-  bool v12;
-  uint32_t *v13;
-  int v14;
-  uint32_t *v15;
-  uint32_t *v16;
-  int *v17;
-  int v18;
-  uint32_t *v19;
-  int *v20;
-  char *v21;
-  uint32_t *v22;
+    auto *it = static_cast<G4SharedPtrRaw *>(m_menuStack.m_start);
+    auto *end = static_cast<G4SharedPtrRaw *>(m_menuStack.m_finish);
 
-  v1 = *(char **)(a1 + 40);
-  v2 = *(char **)(a1 + 44);
-  while ( v1 != v2 )
-  {
-    while ( 1 )
+    while (it != end)
     {
-      v3 = *(int **)v1;
-      v20 = *(int **)v1;
-      if ( *(uint32_t *)v1 != 0 && *((uint8_t *)v3 + 8) != 0 )
-        break;
-      v1 += 8;
-      if ( v1 == v2 )
-        goto LABEL_6;
-    }
-    v5 = *v3;
-    if ( *v3 != 0 )
-    {
-      if ( v3[1] == 1 )
-      {
-        if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
+        auto *info = static_cast<MenuInfo *>(it->m_ptr);
+        if (info == nullptr || !info->m_pendingUnload)
         {
-          sub_82DAB0(&dword_20D49A0);
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-          __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
+            ++it;
+            continue;
         }
-        v17 = nullptr;
-        if ( byte_20D49A8 == 0 )
-          v17 = (int *)(&dword_20D49A0);
-        sub_8355A0(v17);
-      }
-      G4_VCALL<void>(v5, 12);
-      G4_VCALL<void>(v5, 4);
-      v2 = *(char **)(a1 + 44);
-    }
-    if ( v1 + 8 != v2 && (v2 - (v1 + 8)) >> 3 > 0 )
-    {
-      v6 = v1;
-      v22 = (uint32_t *)(v1 + 12);
-      v7 = (uint32_t *)(v1 + 4);
-      v21 = v1;
-      v18 = (v2 - (v1 + 8)) >> 3;
-      do
-      {
-        while ( 1 )
+
+        if (info->m_flashFx != nullptr)
         {
-          v8 = (char *)(v6 - v21);
-          v9 = *((uint32_t *)v6 + 2);
-          v10 = *(uint32_t *)((char *)v22  + ((uintptr_t)(v6) - (uintptr_t)(v21)));
-          if ( v10 != 0 )
-            ++*(uint32_t *)(v10 + 4);
-          *(uint32_t *)v6 = v9;
-          v11 = *(uint32_t **)((char *)v7 + (uint32_t)(uintptr_t)(v8));
-          *(uint32_t *)((char *)v7 + (uint32_t)(uintptr_t)(v8)) = v10;
-          if ( v11 != nullptr )
-          {
-            v12 = v11[1]-- == 1;
-            if ( v12 )
+            if (info->m_menuId == kHudMenuId)
+                sub_8355A0(static_cast<int>(reinterpret_cast<uintptr_t>(GetHudManagerSingleton())));
+            G4_VCALL<void>(info->m_flashFx, 12);
+            G4_VCALL<void>(info->m_flashFx, 4);
+            end = static_cast<G4SharedPtrRaw *>(m_menuStack.m_finish);
+        }
+
+        const uint32_t menuId = info->m_menuId;
+
+        // Erase `it` from m_menuStack by shifting subsequent shared_ptrs left.
+        for (auto *dst = it; dst + 1 < end; ++dst)
+            AssignSharedPtr(*dst, *(dst + 1));
+
+        auto *newEnd = end - 1;
+        m_menuStack.m_finish = newEnd;
+        ReleaseBoostRefCount(newEnd->m_refCount);
+
+        ResetSharedPtr(m_menus[menuId]);
+        end = static_cast<G4SharedPtrRaw *>(m_menuStack.m_finish);
+    }
+
+    m_needUnload = false;
+}
+
+// Binary VA: 0x733020 (migrated from g4r_733020)
+// Note: Ground-truth x86 initializes gameswf and allocates the SwfPostProcess
+// render target; kept under SwfManager::DrawMenus per locked SwfManager.h.
+void SwfManager::InitializeGameSwf()
+{
+    SwfInitParamsRaw initParams{};
+    initParams.videoDriver = sub_B97E20();
+    initParams.renderTarget = 0;
+    initParams.postProcessTex = 0;
+    initParams.field0C = 1;
+    initParams.field10 = 1;
+    initParams.field14 = 0;
+    initParams.auxTexture = 0;
+    initParams.field1C = 1;
+    initParams.field20 = 1;
+    initParams.hostInterface = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&dword_20D6250));
+    initParams.atlasWidth = 1024;
+    initParams.atlasHeight = 1024;
+    initParams.field30 = 0;
+    initParams.field34 = 0;
+
+    const int32_t screenWidth = GetDriverScreenWidth();
+    if (screenWidth <= kSmallScreenWidthThreshold)
+        initParams.atlasWidth /= 2;
+    initParams.widthScale = static_cast<float>(screenWidth) * kInverseAtlasSize;
+
+    GlitchTextureDescRaw texDesc{};
+    texDesc.type = 1;
+    texDesc.format = 15;
+    texDesc.depth = 1;
+    texDesc.mipmaps = 0;
+    texDesc.renderTarget = 1;
+    texDesc.field1E = 0;
+
+    const uintptr_t profile = GetActiveDeviceProfile();
+    int32_t rtWidth = *reinterpret_cast<int32_t *>(profile + 304);
+    int32_t rtHeight = *reinterpret_cast<int32_t *>(profile + 308);
+    if (GetDriverViewportWidth() > kHighResViewportWidthThreshold ||
+        std::strstr(GetPhoneModelPointer(), "BNTV400") != nullptr)
+    {
+        rtWidth *= 2;
+        rtHeight *= 2;
+    }
+    texDesc.width = rtWidth;
+    texDesc.height = rtHeight;
+
+    uintptr_t app = static_cast<uintptr_t>(dword_20DDDC0);
+    uintptr_t renderSubsystem = *reinterpret_cast<uint32_t *>(app + 832);
+    uintptr_t videoDriver = *reinterpret_cast<uint32_t *>(renderSubsystem + 8);
+    const int32_t prevFlag = *reinterpret_cast<int32_t *>(videoDriver + 240) & 1;
+    G4_VCALL<void>(videoDriver, 156, 1, 0);
+
+    int localPostProcessTex = 0;
+    AddTextureResultRaw addResult{};
+    char *texManager = *reinterpret_cast<char **>(videoDriver + 456);
+    glitch::video::CTextureManager::addTexture(
+        reinterpret_cast<int *>(&addResult),
+        texManager,
+        const_cast<char *>("SwfPostProcess"),
+        static_cast<int>(reinterpret_cast<uintptr_t>(&texDesc)),
+        1);
+
+    AssignIntrusiveTexture(localPostProcessTex, addResult.texturePtr);
+    sub_5ED480(&addResult.texturePtr);
+    G4_VCALL<void>(videoDriver, 156, 1, prevFlag);
+
+    if (byte_20D62C0 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D62C0)) != 0)
+    {
+        dword_20D62D0 = 0;
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D62C0));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(static_cast<int (*)(int *)>(&sub_5ED480)), &dword_20D62D0, &unk_20D1280);
+    }
+
+    int &staticPostTex = *reinterpret_cast<int *>(&dword_20D62D0);
+    AssignIntrusiveTexture(staticPostTex, localPostProcessTex);
+
+    glitch::video::ITexture::setMinFilter(staticPostTex, 1);
+    glitch::video::ITexture::setMagFilter(staticPostTex, 1);
+    auto *texSelf = reinterpret_cast<glitch::video::ITexture::Self *>(static_cast<uintptr_t>(staticPostTex));
+    glitch::video::ITexture::setWrap(texSelf, 0, 2);
+    glitch::video::ITexture::setWrap(texSelf, 1, 2);
+    glitch::video::ITexture::setWrap(texSelf, 2, 2);
+
+    if (byte_20D62D8 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D62D8)) != 0)
+    {
+        dword_20D62E0 = 0;
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D62D8));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_775D10), &dword_20D62E0, &unk_20D1280);
+    }
+
+    uint32_t newRenderTarget[4] = {};
+    glitch::video::IVideoDriver::createRenderTarget(
+        static_cast<int>(reinterpret_cast<uintptr_t>(newRenderTarget)),
+        static_cast<int>(videoDriver),
+        static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D62D0)),
+        0,
+        6);
+
+    const uint32_t createdRt = newRenderTarget[0];
+    if (createdRt != 0)
+        __sync_add_and_fetch(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(createdRt) + 4), 1);
+    const uint32_t oldRt = dword_20D62E0;
+    dword_20D62E0 = createdRt;
+    ReleaseIntrusiveRenderTarget(oldRt);
+    ReleaseIntrusiveRenderTarget(createdRt);
+
+    AssignIntrusiveTexture(initParams.postProcessTex, staticPostTex);
+    initParams.renderTarget = static_cast<int32_t>(dword_20D62E0);
+    initParams.field0C = 2;
+    initParams.field10 = 1;
+
+    if (*reinterpret_cast<uint8_t *>(profile + 301) == 0)
+    {
+        gameswf::setFilterEnabled(1, 0);
+        gameswf::setFilterEnabled(6, 0);
+        gameswf::setFilterEnabled(8, 0);
+    }
+
+    sub_5ED480(&localPostProcessTex);
+
+    const float vpWidth = static_cast<float>(GetDriverViewportWidth());
+    const float vpHeight = static_cast<float>(GetDriverViewportHeight());
+    if ((vpWidth / vpHeight) == kWideAspectRatioCircleFix)
+        byte_20D6254 = 1;
+
+    gameswf::initialize(static_cast<int>(reinterpret_cast<uintptr_t>(&initParams)));
+
+    sub_5ED480(&initParams.auxTexture);
+    sub_5ED480(&initParams.postProcessTex);
+}
+
+// Binary VA: 0x733680 (phantom leading long double removed)
+void SwfManager::Update(int32_t deltaMs)
+{
+    if (m_needUnload)
+        UnloadPendingMenus();
+
+    MenuInfo *topMenu = GetTopMenuInfo();
+    if (topMenu == nullptr || topMenu->m_flashFx == nullptr)
+        return;
+
+    if (byte_20D6254 != 0 && topMenu->m_menuId == kHudMenuId)
+    {
+        alignas(4) uint8_t emptyHandle[36];
+        alignas(4) uint8_t circleHandle[36];
+        gameswf::CharacterHandle::Construct(reinterpret_cast<gameswf::CharacterHandle::Self *>(emptyHandle), nullptr);
+        gameswf::RenderFX::find(
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(circleHandle),
+            reinterpret_cast<gameswf::Root::Self **>(topMenu->m_flashFx),
+            const_cast<char *>("Circle_mc"),
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(emptyHandle));
+        gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(emptyHandle));
+
+        if (gameswf::CharacterHandle::isValid(reinterpret_cast<gameswf::CharacterHandle::Self *>(circleHandle)))
+        {
+            alignas(4) uint8_t propName[20];
+            SwfASValueRaw currentScale{};
+            sub_776320(reinterpret_cast<gameswf::String::Self *>(propName),
+                       reinterpret_cast<gameswf::Self *>(const_cast<char *>("scaleX")));
+            gameswf::CharacterHandle::getMember(
+                reinterpret_cast<gameswf::CharacterHandle::Self *>(&currentScale),
+                reinterpret_cast<const gameswf::String::Self *>(circleHandle),
+                reinterpret_cast<gameswf::String::Self *>(propName));
+            sub_59CE50(static_cast<int>(reinterpret_cast<uintptr_t>(propName)));
+
+            const float scaleFloat = static_cast<float>(
+                gameswf::ASValue::toNumber(reinterpret_cast<gameswf::ASValue::Self *>(&currentScale)));
+            if (static_cast<double>(scaleFloat) != kWideAspectCircleScaleX)
             {
-              v19 = v7;
-              G4_VCALL<void>(v11, 8);
-              v12 = v11[2]-- == 1;
-              v7 = v19;
-              if ( v12 )
-                break;
+                SwfASValueRaw newScale{};
+                newScale.type = 2;
+                newScale.flags = 0;
+                const double targetScale = kWideAspectCircleScaleX;
+                std::memcpy(newScale.payload, &targetScale, sizeof(targetScale));
+
+                alignas(4) uint8_t setPropName[20];
+                sub_776320(reinterpret_cast<gameswf::String::Self *>(setPropName),
+                           reinterpret_cast<gameswf::Self *>(const_cast<char *>("scaleX")));
+                gameswf::CharacterHandle::setMember(
+                    reinterpret_cast<gameswf::CharacterHandle::Self *>(circleHandle),
+                    reinterpret_cast<const gameswf::String::Self *>(setPropName),
+                    reinterpret_cast<const gameswf::ASValue::Self *>(&newScale));
+                sub_59CE50(static_cast<int>(reinterpret_cast<uintptr_t>(setPropName)));
+                gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&newScale));
             }
-          }
-          v6 += 8;
-          if ( --v18 == 0 )
-            goto LABEL_20;
+            gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&currentScale));
         }
-        v6 += 8;
-        (*(void (**)(uint32_t *, uint32_t *))(*v11 + 12))(v19, v11);
-        v12 = v18-- == 1;
-        v7 = v19;
-      }
-      while ( !v12 );
-LABEL_20:
-      v1 = v21;
-      v2 = *(char **)(a1 + 44);
+        gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(circleHandle));
     }
-    *(uint32_t *)(a1 + 44) = (uint32_t)(uintptr_t)(v2 - 8);
-    v13 = *((uint32_t **)v2 - 1);
-    if ( v13 != nullptr )
+
+    G4_VCALL<void>(topMenu->m_flashFx, 16, deltaMs, 0);
+}
+
+// Binary VA: 0x733860 (migrated from g4r_733860)
+// Note: Ground-truth x86 renders the top stacked menu and swaps buffers;
+// kept under SwfManager::UnloadAllMenusImmediate per locked SwfManager.h.
+void SwfManager::RenderTopMenu()
+{
+    auto *start = static_cast<G4SharedPtrRaw *>(m_menuStack.m_start);
+    auto *finish = static_cast<G4SharedPtrRaw *>(m_menuStack.m_finish);
+    if (start == finish)
+        return;
+
+    auto *topMenu = static_cast<MenuInfo *>((finish - 1)->m_ptr);
+    if (topMenu != nullptr && topMenu->m_flashFx != nullptr)
     {
-      v12 = v13[1]-- == 1;
-      if ( v12 )
-      {
-        G4_VCALL<void>(v13, 8);
-        v12 = v13[2]-- == 1;
-        if ( v12 )
-          G4_VCALL<void>(v13, 12);
-      }
-    }
-    v14 = a1;
-    v15 = (uint32_t *)(a1 + 8 * v20[1]);
-    v16 = (uint32_t *)v15[1];
-    *v15 = 0;
-    v15[1] = 0;
-    if ( v16 != nullptr )
-    {
-      v12 = v16[1]-- == 1;
-      if ( v12 )
-      {
-        G4_VCALL<void>(v16, 8);
-        v12 = v16[2]-- == 1;
-        if ( v12 )
+        auto *renderFx = reinterpret_cast<gameswf::RenderFX::Self *>(topMenu->m_flashFx);
+        const int32_t screenWidth = GetDriverScreenWidth();
+        const int32_t screenHeight = GetDriverScreenHeight();
+
+        if (gameswf::RenderFX::getViewportWidth(renderFx) != screenWidth ||
+            gameswf::RenderFX::getViewportHeight(renderFx) != screenHeight)
         {
-          G4_VCALL<void>(v16, 12);
-          v14 = a1;
-          goto LABEL_31;
+            gameswf::RenderFX::setViewport(
+                static_cast<int>(reinterpret_cast<uintptr_t>(renderFx)),
+                0,
+                0u,
+                reinterpret_cast<char *>(static_cast<uintptr_t>(screenWidth)),
+                screenHeight,
+                1);
         }
-        v2 = *(char **)(a1 + 44);
-      }
-      else
-      {
-        v2 = *(char **)(a1 + 44);
-      }
+
+        gameswf::RenderFX::render(static_cast<int>(reinterpret_cast<uintptr_t>(renderFx)), 0);
+    }
+
+    gameswf::swapBuffers();
+}
+
+// Binary VA: 0x733930
+void SwfManager::UnloadMenu(uint32_t menuId)
+{
+    if (menuId > kMaxSwfMenuId)
+        return;
+
+    auto *info = static_cast<MenuInfo *>(m_menus[menuId].m_ptr);
+    if (info != nullptr && info->m_flashFx != nullptr)
+    {
+        info->m_pendingUnload = true;
+        m_needUnload = true;
+    }
+}
+
+// Binary VA: 0x7339a0 (migrated from g4r_7339a0)
+// Syncs a RenderFX viewport to the current video driver screen dimensions.
+void SwfManager::SyncViewportToDriver(void *renderFxRaw)
+{
+    auto *renderFx = reinterpret_cast<gameswf::RenderFX::Self *>(renderFxRaw);
+    const int32_t screenWidth = GetDriverScreenWidth();
+    const int32_t screenHeight = GetDriverScreenHeight();
+
+    if (gameswf::RenderFX::getViewportWidth(renderFx) != screenWidth ||
+        gameswf::RenderFX::getViewportHeight(renderFx) != screenHeight)
+    {
+        gameswf::RenderFX::setViewport(
+            static_cast<int>(reinterpret_cast<uintptr_t>(renderFx)),
+            0,
+            0u,
+            reinterpret_cast<char *>(static_cast<uintptr_t>(screenWidth)),
+            screenHeight,
+            1);
+    }
+}
+
+// Binary VA: 0x733a40
+bool SwfManager::IsMenuLoaded(uint32_t menuId) const
+{
+    if (menuId > kMaxSwfMenuId)
+        return false;
+
+    const auto *info = static_cast<const MenuInfo *>(m_menus[menuId].m_ptr);
+    return (info != nullptr && info->m_flashFx != nullptr);
+}
+
+// Binary VA: 0x733a60
+SwfManager::MenuInfo *SwfManager::GetMenuInfo(uint32_t menuId) const
+{
+    if (menuId > kMaxSwfMenuId)
+        return nullptr;
+    return static_cast<MenuInfo *>(m_menus[menuId].m_ptr);
+}
+
+// Binary VA: 0x733a80
+SwfManager::MenuInfo *SwfManager::GetTopMenuInfo() const
+{
+    auto *start = static_cast<G4SharedPtrRaw *>(m_menuStack.m_start);
+    auto *finish = static_cast<G4SharedPtrRaw *>(m_menuStack.m_finish);
+    if (start == finish)
+        return nullptr;
+    return static_cast<MenuInfo *>((finish - 1)->m_ptr);
+}
+
+// Binary VA: 0x733aa0
+int32_t SwfManager::GetTopMenuId() const
+{
+    const MenuInfo *top = GetTopMenuInfo();
+    return (top != nullptr) ? static_cast<int32_t>(top->m_menuId) : -1;
+}
+
+// Binary VA: 0x733ad0
+int32_t SwfManager::FindMenuIdByFlashFX(const void *flashFx) const
+{
+    for (uint32_t i = 0; i < kSwfMenuSlotCount; ++i)
+    {
+        const auto *info = static_cast<const MenuInfo *>(m_menus[i].m_ptr);
+        if (info != nullptr && info->m_flashFx == flashFx)
+            return static_cast<int32_t>(info->m_menuId);
+    }
+    return -1;
+}
+
+// Binary VA: 0x733b30
+void SwfManager::SetControllersEnabled(void *renderFx, int32_t count, bool enabled)
+{
+    if (renderFx == nullptr || count <= 0)
+        return;
+
+    auto *fx = reinterpret_cast<gameswf::RenderFX::Self *>(renderFx);
+    for (int32_t controllerId = 1; controllerId <= count; ++controllerId)
+        gameswf::RenderFX::setControllerEnabled(fx, controllerId, enabled);
+}
+
+// Binary VA: 0x733ba0
+void SwfManager::NotifyHudOfMenuState(MenuInfo *menuInfo)
+{
+    if (menuInfo == nullptr || menuInfo->m_flashFx == nullptr)
+        return;
+
+    if (menuInfo->m_menuId == kHudMenuId)
+        sub_8355A0(static_cast<int>(reinterpret_cast<uintptr_t>(GetHudManagerSingleton())));
+
+    G4_VCALL<void>(menuInfo->m_flashFx, 12);
+    G4_VCALL<void>(menuInfo->m_flashFx, 4);
+}
+
+// Binary VA: 0x733c70
+void SwfManager::ResetAllMenuRoots()
+{
+    for (uint32_t i = 0; i < kSwfMenuSlotCount; ++i)
+    {
+        auto *info = static_cast<MenuInfo *>(m_menus[i].m_ptr);
+        if (info == nullptr || info->m_flashFx == nullptr)
+            continue;
+
+        auto *root = reinterpret_cast<uint32_t *>(
+            gameswf::RenderFX::getRoot(reinterpret_cast<gameswf::RenderFX::Self *>(info->m_flashFx)));
+        const uint32_t savedField = root[62];
+        root[59] = 0;
+        root[63] = savedField;
+    }
+}
+
+// Binary VA: 0x767e40
+void *SwfManager::LoadMenu(uint32_t menuId, bool unloadOthers, int32_t controllerCount)
+{
+    if (unloadOthers)
+    {
+        auto *stackCur = static_cast<G4SharedPtrRaw *>(m_menuStack.m_start);
+        auto *stackEnd = static_cast<G4SharedPtrRaw *>(m_menuStack.m_finish);
+        for (; stackCur != stackEnd; ++stackCur)
+        {
+            auto *stackEntry = static_cast<MenuInfo *>(stackCur->m_ptr);
+            UnloadMenu(stackEntry->m_menuId);
+            stackEnd = static_cast<G4SharedPtrRaw *>(m_menuStack.m_finish);
+        }
+    }
+
+    if (menuId > kMaxSwfMenuId)
+        return nullptr;
+
+    gameswf::FlashFX::Self *flashFx = nullptr;
+    if (menuId == kHudMenuId)
+    {
+        auto *swfHudMem = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(Game::SwfHud), 1)));
+        sub_8020E0(swfHudMem);
+        if (swfHudMem != nullptr)
+        {
+            flashFx = reinterpret_cast<gameswf::FlashFX::Self *>(
+                static_cast<Game::MenuFlashBase *>(reinterpret_cast<Game::SwfHud *>(swfHudMem)));
+        }
     }
     else
     {
-LABEL_31:
-      v2 = *(char **)(v14 + 44);
-    }
-  }
-LABEL_6:
-  *(uint8_t *)(a1 + 52) = 0;
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_732CE0  (binary VA: 0x732ce0)
-// Original: sub_732CE0
-// ----------------------------------------------------------------------------
-uint8_t * sub_732CE0()
-{
-  return reinterpret_cast<uint8_t *>(SwfManager::GetInstance());
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_732D00  (binary VA: 0x732d00)
-// Original: sub_732D00
-// ----------------------------------------------------------------------------
-int sub_732D00(int a1)
-{
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) SwfManager();
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_732E40  (binary VA: 0x732e40)
-// Original: sub_732E40
-// ----------------------------------------------------------------------------
-int sub_732E40(int a1)
-{
-  reinterpret_cast<SwfManager *>(static_cast<uintptr_t>(a1))->SwfManager::~SwfManager();
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_733020  (binary VA: 0x733020)
-// Original: sub_733020
-// ----------------------------------------------------------------------------
-int sub_733020(int a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_733020)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_733680  (binary VA: 0x733680)
-// Original: sub_733680
-// ----------------------------------------------------------------------------
-int * sub_733680(long double a1, int a2, int a3)
-{
-  int *result;
-  int v4;
-  float v5; // xmm1_4
-  uint8_t *v6;
-  alignas(4) uint8_t v7[12];
-  alignas(4) uint8_t v10[20];
-  alignas(4) uint8_t v11[20];
-  alignas(4) uint8_t v12[36];
-  alignas(4) uint8_t v13[48];
-  int64_t _g4_i64tmp;
-  struct alignas(4) { uint8_t tag[4]; uint8_t payload[8]; } av8;
-
-  if ( *(uint8_t *)(a2 + 52) != 0 )
-    sub_71BA70(a2);
-  result = *(int **)(a2 + 44);
-  if ( ((unsigned int)(uintptr_t)(result) - *(uint32_t *)(a2 + 40)) >> 3 != 0 )
-  {
-    result = (int *)*(result - 2);
-    if ( result != nullptr )
-    {
-      v4 = *result;
-      if ( *result != 0 )
-      {
-        if ( byte_20D6254 != 0 && result[1] == 1 )
-        {
-          gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v13, nullptr);
-          v6 = v13;
-          gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v12, (gameswf::Root::Self **)(uintptr_t)(*(uint32_t *)result), (char *)"Circle_mc", (gameswf::CharacterHandle::Self *)v13);
-          gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v13);
-          if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v12) != 0 )
-          {
-            sub_776320((gameswf::String::Self *)v10, (gameswf::Self *)"scaleX");
-            gameswf::CharacterHandle::getMember((gameswf::CharacterHandle::Self *)v7, (const gameswf::String::Self *)v12, (gameswf::String::Self *)v10);
-            sub_59CE50((int)(uintptr_t)(v10));
-            a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v7);
-            v5 = a1;
-            if ( v5 != 0.78 )
-            {
-              _g4_i64tmp = (0x3FE8F5C28F5C28F6LL); std::memcpy(av8.payload, &_g4_i64tmp, 8);
-              av8.tag[0] = 2;
-              av8.tag[1] = 0;
-              sub_776320((gameswf::String::Self *)v11, (gameswf::Self *)"scaleX");
-              gameswf::CharacterHandle::setMember(
-                (gameswf::CharacterHandle::Self *)v12,
-                (const gameswf::String::Self *)v11,
-                (const gameswf::ASValue::Self *)av8.tag);
-              sub_59CE50((int)(uintptr_t)(v11));
-              gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)av8.tag);
-            }
-            gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v7);
-          }
-          gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v12);
-        }
-        return (int *)G4_VCALL<int>(v4, 16, a3, 0, v6);
-      }
-    }
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_733860  (binary VA: 0x733860)
-// Original: sub_733860
-// ----------------------------------------------------------------------------
-unsigned int sub_733860(int a1)
-{
-  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_733860)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_733930  (binary VA: 0x733930)
-// Original: sub_733930
-// ----------------------------------------------------------------------------
-unsigned int sub_733930(void *a1_raw, unsigned int a2)
-{
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  unsigned int result;
-
-  result = a2;
-  if ( a2 <= 4 )
-  {
-    result = *(uint32_t *)(a1 + 8 * a2);
-    if ( result != 0 && *(uint32_t *)result != 0 )
-    {
-      *(uint8_t *)(result + 8) = 1;
-      *(uint8_t *)(a1 + 52) = 1;
-    }
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7339A0  (binary VA: 0x7339a0)
-// Original: sub_7339A0
-// ----------------------------------------------------------------------------
-int sub_7339A0(int a1, gameswf::RenderFX::Self *a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_7339a0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_733A40  (binary VA: 0x733a40)
-// Original: sub_733A40
-// ----------------------------------------------------------------------------
-bool sub_733A40(void *a1_raw, unsigned int a2)
-{
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  bool result;
-  uint32_t *v3;
-
-  result = false;
-  if ( a2 <= 4 )
-  {
-    v3 = *(uint32_t **)(a1 + 8 * a2);
-    if ( v3 != nullptr )
-      return *v3 != 0;
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_733A60  (binary VA: 0x733a60)
-// Original: sub_733A60
-// ----------------------------------------------------------------------------
-int sub_733A60(void *a1_raw, unsigned int a2)
-{
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  int result;
-
-  result = 0;
-  if ( a2 <= 4 )
-    return *(uint32_t *)(a1 + 8 * a2);
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_733A80  (binary VA: 0x733a80)
-// Original: sub_733A80
-// ----------------------------------------------------------------------------
-int sub_733A80(int a1)
-{
-  int result;
-
-  result = 0;
-  if ( (unsigned int)(*(uint32_t *)(a1 + 44) - *(uint32_t *)(a1 + 40)) >> 3 != 0 )
-    return *(uint32_t *)(*(uint32_t *)(a1 + 44) - 8);
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_733AA0  (binary VA: 0x733aa0)
-// Original: sub_733AA0
-// ----------------------------------------------------------------------------
-int sub_733AA0(int a1)
-{
-  int result;
-  int v2;
-
-  result = -1;
-  if ( (unsigned int)(*(uint32_t *)(a1 + 44) - *(uint32_t *)(a1 + 40)) >> 3 != 0 )
-  {
-    v2 = *(uint32_t *)(*(uint32_t *)(a1 + 44) - 8);
-    if ( v2 != 0 )
-      return *(uint32_t *)(v2 + 4);
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_733AD0  (binary VA: 0x733ad0)
-// Original: sub_733AD0
-// ----------------------------------------------------------------------------
-int sub_733AD0(int a1, int a2)
-{
-  uint32_t *v2;
-  int result;
-
-  v2 = *(uint32_t **)a1;
-  if ( *(uint32_t *)a1 != 0 && *v2 == a2 )
-    return v2[1];
-  v2 = *(uint32_t **)(a1 + 8);
-  if ( v2 != nullptr && *v2 == a2 )
-    return v2[1];
-  v2 = *(uint32_t **)(a1 + 16);
-  if ( v2 != nullptr && *v2 == a2 )
-    return v2[1];
-  v2 = *(uint32_t **)(a1 + 24);
-  if ( v2 != nullptr && *v2 == a2 )
-    return v2[1];
-  v2 = *(uint32_t **)(a1 + 32);
-  result = -1;
-  if ( v2 != nullptr && *v2 == a2 )
-    return v2[1];
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_733B30  (binary VA: 0x733b30)
-// Original: sub_733B30
-// ----------------------------------------------------------------------------
-int sub_733B30(int a1, gameswf::RenderFX::Self *a2, int a3, uint8_t a4)
-{
-  int result;
-  int i;
-  int v6;
-
-  result = a4;
-  if ( a2 != nullptr && a3 > 0 )
-  {
-    for ( i = 1; i <= a3; ++i )
-    {
-      v6 = i;
-      result = (int)(uintptr_t)(gameswf::RenderFX::setControllerEnabled(a2, v6, a4));
-    }
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_733BA0  (binary VA: 0x733ba0)
-// Original: sub_733BA0
-// ----------------------------------------------------------------------------
-int sub_733BA0(int a1, int *a2)
-{
-  int result;
-  int v3;
-  int *v4;
-
-  result = (int)(uintptr_t)(a2);
-  if ( a2 != nullptr )
-  {
-    v3 = *a2;
-    if ( *a2 != 0 )
-    {
-      if ( a2[1] == 1 )
-      {
-        if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-        {
-          sub_82DAB0(&dword_20D49A0);
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-          __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-        }
-        v4 = nullptr;
-        if ( byte_20D49A8 == 0 )
-          v4 = (int *)(&dword_20D49A0);
-        sub_8355A0(v4);
-      }
-      G4_VCALL<void>(v3, 12);
-      return G4_VCALL<int>(v3, 4);
-    }
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_733C70  (binary VA: 0x733c70)
-// Original: sub_733C70
-// ----------------------------------------------------------------------------
-gameswf::RenderFX::Self * sub_733C70(void *a1_raw)
-{
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  uint32_t *Root;
-  int v2;
-  gameswf::RenderFX::Self **v3;
-  gameswf::RenderFX::Self *v4;
-  uint32_t *v5;
-  int v6;
-  gameswf::RenderFX::Self **v7;
-  gameswf::RenderFX::Self *v8;
-  uint32_t *v9;
-  int v10;
-  gameswf::RenderFX::Self **v11;
-  gameswf::RenderFX::Self *v12;
-  uint32_t *v13;
-  int v14;
-  gameswf::RenderFX::Self *result;
-  int v16;
-
-  if ( *(uint32_t *)a1 != 0 && **(uint32_t **)a1 != 0 )
-  {
-    Root = (uint32_t *)gameswf::RenderFX::getRoot(**(gameswf::RenderFX::Self ***)a1);
-    v2 = Root[62];
-    Root[59] = 0;
-    Root[63] = v2;
-  }
-  v3 = *(gameswf::RenderFX::Self ***)(a1 + 8);
-  if ( v3 != nullptr )
-  {
-    v4 = *v3;
-    if ( v4 != nullptr )
-    {
-      v5 = (uint32_t *)gameswf::RenderFX::getRoot(v4);
-      v6 = v5[62];
-      v5[59] = 0;
-      v5[63] = v6;
-    }
-  }
-  v7 = *(gameswf::RenderFX::Self ***)(a1 + 16);
-  if ( v7 != nullptr )
-  {
-    v8 = *v7;
-    if ( v8 != nullptr )
-    {
-      v9 = (uint32_t *)gameswf::RenderFX::getRoot(v8);
-      v10 = v9[62];
-      v9[59] = 0;
-      v9[63] = v10;
-    }
-  }
-  v11 = *(gameswf::RenderFX::Self ***)(a1 + 24);
-  if ( v11 != nullptr )
-  {
-    v12 = *v11;
-    if ( v12 != nullptr )
-    {
-      v13 = (uint32_t *)gameswf::RenderFX::getRoot(v12);
-      v14 = v13[62];
-      v13[59] = 0;
-      v13[63] = v14;
-    }
-  }
-  result = *(gameswf::RenderFX::Self **)(a1 + 32);
-  if ( result != nullptr )
-  {
-    result = *(gameswf::RenderFX::Self **)result;
-    if ( result != nullptr )
-    {
-      result = (gameswf::RenderFX::Self *)gameswf::RenderFX::getRoot(result);
-      v16 = *((uint32_t *)result + 62);
-      *((uint32_t *)result + 59) = 0;
-      *((uint32_t *)result + 63) = v16;
-    }
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_767E40  (binary VA: 0x767e40)
-// Original: SwfManager::loadMenu(uint32_t, bool, int32_t)
-// ----------------------------------------------------------------------------
-gameswf::FlashFX::Self * sub_767E40(void *a1_raw, unsigned int a2, char a3, int a4)
-{
-  auto *self = reinterpret_cast<SwfManager *>(a1_raw);
-  uint32_t menuId = a2;
-  bool unloadOthers = (a3 != 0);
-  int32_t controllerCount = a4;
-
-  if ( unloadOthers )
-  {
-    auto *stackCur = static_cast<G4SharedPtrRaw *>(self->m_menuStack.m_start);
-    auto *stackEnd = static_cast<G4SharedPtrRaw *>(self->m_menuStack.m_finish);
-    for ( ; stackCur != stackEnd; ++stackCur )
-    {
-      auto *stackEntry = static_cast<SwfManager::MenuInfo *>(stackCur->m_ptr);
-      uint32_t entryMenuId = stackEntry->m_menuId;
-      if ( entryMenuId <= 4 )
-      {
-        auto *slotInfo = static_cast<SwfManager::MenuInfo *>(self->m_menus[entryMenuId].m_ptr);
-        if ( slotInfo != nullptr && slotInfo->m_flashFx != nullptr )
-        {
-          slotInfo->m_pendingUnload = true;
-          self->m_needUnload = true;
-          stackEnd = static_cast<G4SharedPtrRaw *>(self->m_menuStack.m_finish);
-        }
-      }
-    }
-  }
-
-  gameswf::FlashFX::Self *flashFx = nullptr;
-  if ( menuId <= 4 )
-  {
-    if ( menuId == 1 )
-    {
-      auto *swfHud = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(Game::SwfHud), 1)));
-      sub_8020E0(swfHud);
-      if ( swfHud != nullptr )
-      {
         flashFx = reinterpret_cast<gameswf::FlashFX::Self *>(
-          static_cast<Game::MenuFlashBase *>(reinterpret_cast<Game::SwfHud *>(swfHud)));
-      }
-    }
-    else
-    {
-      flashFx = reinterpret_cast<gameswf::FlashFX::Self *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(Game::MenuFlashBase), 1)));
-      gameswf::FlashFX::Construct(flashFx);
-      *reinterpret_cast<uint32_t *>(flashFx) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205A2E8));
-      *(reinterpret_cast<uint32_t *>(flashFx) + 85) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205A340));
+            static_cast<uintptr_t>(sub_4EBBF0(sizeof(Game::MenuFlashBase), 1)));
+        gameswf::FlashFX::Construct(flashFx);
+        *reinterpret_cast<uint32_t *>(flashFx) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205A2E8));
+        *(reinterpret_cast<uint32_t *>(flashFx) + 85) =
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205A340));
     }
 
     char *swfPath = reinterpret_cast<char *>(static_cast<uintptr_t>(off_20309B0[menuId]));
     G4_VCALL<void>(flashFx, 8, swfPath, 0u);
     G4_VCALL<void>(flashFx, 16, 0, 0);
     gameswf::RenderFX::setTextBufferingEnabled(flashFx, false);
-    if ( controllerCount > 0 )
-    {
-      for ( int32_t ctrlId = 1; ctrlId <= controllerCount; ++ctrlId )
-        gameswf::RenderFX::setControllerEnabled(flashFx, ctrlId, true);
-    }
+    SetControllersEnabled(flashFx, controllerCount, true);
 
-    auto *menuInfo = reinterpret_cast<SwfManager::MenuInfo *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(SwfManager::MenuInfo), 1)));
+    auto *menuInfo = reinterpret_cast<MenuInfo *>(static_cast<uintptr_t>(sub_4EBBF0(sizeof(MenuInfo), 1)));
     menuInfo->m_flashFx = flashFx;
     menuInfo->m_menuId = menuId;
     menuInfo->m_pendingUnload = false;
 
-    auto *refCount = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(opNew(0x10u)));
-    refCount[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2059EE8));
-    refCount[1] = 1;
-    refCount[2] = 1;
-    refCount[3] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(menuInfo));
+    auto *refCount = reinterpret_cast<BoostSpCountedBaseRaw *>(static_cast<uintptr_t>(opNew(0x10u)));
+    refCount->vtable = &off_2059EE8;
+    refCount->useCount = 1;
+    refCount->weakCount = 1;
+    refCount->managedPtr = menuInfo;
 
-    G4SharedPtrRaw &menuSlot = self->m_menus[menuId];
+    G4SharedPtrRaw &menuSlot = m_menus[menuId];
+    void *oldRefCount = menuSlot.m_refCount;
     menuSlot.m_ptr = menuInfo;
-    auto *oldRefCount = static_cast<uint32_t *>(menuSlot.m_refCount);
     menuSlot.m_refCount = refCount;
-    if ( oldRefCount != nullptr )
-    {
-      if ( oldRefCount[1]-- == 1 )
-      {
-        G4_VCALL<void>(oldRefCount, 8);
-        if ( oldRefCount[2]-- == 1 )
-          G4_VCALL<void>(oldRefCount, 12);
-      }
-    }
+    ReleaseBoostRefCount(oldRefCount);
 
-    auto *stackFinish = static_cast<G4SharedPtrRaw *>(self->m_menuStack.m_finish);
-    if ( stackFinish == static_cast<G4SharedPtrRaw *>(self->m_menuStack.m_endOfStorage) )
+    auto *stackFinish = static_cast<G4SharedPtrRaw *>(m_menuStack.m_finish);
+    if (stackFinish == static_cast<G4SharedPtrRaw *>(m_menuStack.m_endOfStorage))
     {
-      g4_std::vector_shared_ptr_SwfManager_Me_f22c20::M_insert_aux(
-        reinterpret_cast<size_t **>(&self->m_menuStack),
-        static_cast<size_t *>(self->m_menuStack.m_finish),
-        reinterpret_cast<size_t *>(&menuSlot));
+        g4_std::vector_shared_ptr_SwfManager_Me_f22c20::M_insert_aux(
+            reinterpret_cast<size_t **>(&m_menuStack),
+            static_cast<size_t *>(m_menuStack.m_finish),
+            reinterpret_cast<size_t *>(&menuSlot));
     }
     else
     {
-      if ( stackFinish != nullptr )
-      {
-        stackFinish->m_ptr = menuSlot.m_ptr;
-        stackFinish->m_refCount = menuSlot.m_refCount;
-        if ( menuSlot.m_refCount != nullptr )
-          ++static_cast<uint32_t *>(menuSlot.m_refCount)[1];
-        stackFinish = static_cast<G4SharedPtrRaw *>(self->m_menuStack.m_finish);
-      }
-      self->m_menuStack.m_finish = stackFinish + 1;
+        if (stackFinish != nullptr)
+        {
+            stackFinish->m_ptr = menuSlot.m_ptr;
+            stackFinish->m_refCount = menuSlot.m_refCount;
+            RetainBoostRefCount(menuSlot.m_refCount);
+            stackFinish = static_cast<G4SharedPtrRaw *>(m_menuStack.m_finish);
+        }
+        m_menuStack.m_finish = stackFinish + 1;
     }
 
-    if ( menuId == 1 )
+    if (menuId == kHudMenuId)
     {
-      int *hudMgr = GetHudManagerTU09();
-      sub_8313C0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(hudMgr)),
-        static_cast<int>(reinterpret_cast<uintptr_t>(reinterpret_cast<char *>(flashFx) - 4)));
+        int *hudMgr = GetHudManagerSingleton();
+        sub_8313C0(
+            static_cast<int>(reinterpret_cast<uintptr_t>(hudMgr)),
+            static_cast<int>(reinterpret_cast<uintptr_t>(reinterpret_cast<char *>(flashFx) - 4)));
     }
-    if ( menuId == 4 )
-      self->m_isVideoPlayerLoaded = true;
-  }
-  return flashFx;
+
+    if (menuId == kVideoPlayerMenuId)
+        m_isVideoPlayerLoaded = true;
+
+    return flashFx;
 }
 
-// ----------------------------------------------------------------------------
-// Function: g4_std::vector_shared_ptr_SwfManager_Me_f22c20::M_insert_aux  (binary VA: 0x7776f0)
-// Original: std::vector<boost::shared_ptr<SwfManager::MenuInfo>,GameAllocator<boost::shared_ptr<SwfManager::MenuInfo>>>::_M_insert_aux
-// ----------------------------------------------------------------------------
-int g4_std::vector_shared_ptr_SwfManager_Me_f22c20::M_insert_aux(size_t **a1, size_t *a2, size_t *a3)
+// Binary VA: 0x7776f0
+// std::vector<boost::shared_ptr<SwfManager::MenuInfo>, GameAllocator<...>>::_M_insert_aux
+int g4_std::vector_shared_ptr_SwfManager_Me_f22c20::M_insert_aux(size_t **vecRaw, size_t *posRaw, size_t *valRaw)
 {
-  size_t **v3;
-  size_t *v4;
-  size_t *v5;
-  size_t v6;
-  size_t *v7;
-  uint32_t *v8;
-  char *v9;
-  int v10;
-  char *v11;
-  int v12;
-  int v13;
-  uint32_t *v14;
-  bool v15;
-  uint32_t *v16;
-  int result;
-  size_t *v18;
-  unsigned int v19;
-  unsigned int v20;
-  int v21;
-  int v22;
-  size_t *v23;
-  size_t v24;
-  size_t *v25;
-  size_t *v26;
-  size_t *v27;
-  size_t v28;
-  char *v29;
-  size_t *v30;
-  uint32_t *v31;
-  size_t v32;
-  unsigned int v33;
-  int v34;
-  char *v35;
-  size_t *v36;
-  uint32_t *v37;
-  int v38;
-  size_t *v39;
-  int v40;
-  uint32_t *v41;
-  char *v42;
-  size_t *v43;
-  unsigned int v44;
-  int v45;
-  size_t v46;
-  int v47;
+    auto *vec = reinterpret_cast<G4VectorRaw *>(vecRaw);
+    auto *pos = reinterpret_cast<G4SharedPtrRaw *>(posRaw);
+    const auto *val = reinterpret_cast<const G4SharedPtrRaw *>(valRaw);
 
-  v3 = a1;
-  v4 = a1[1];
-  if ( v4 != a1[2] )
-  {
-    v5 = nullptr;
-    if ( v4 != nullptr )
+    auto *start = static_cast<G4SharedPtrRaw *>(vec->m_start);
+    auto *finish = static_cast<G4SharedPtrRaw *>(vec->m_finish);
+    auto *endOfStorage = static_cast<G4SharedPtrRaw *>(vec->m_endOfStorage);
+
+    if (finish != endOfStorage)
     {
-      *v4 = *(v4 - 2);
-      v6 = *(v4 - 1);
-      v4[1] = v6;
-      if ( v6 != 0 )
-        ++*(uint32_t *)(v6 + 4);
-      v5 = a1[1];
-    }
-    v7 = v5 + 2;
-    a1[1] = v7;
-    v8 = (uint32_t *)a3[1];
-    v39 = v7;
-    v46 = *a3;
-    v41 = v8;
-    if ( v8 != nullptr )
-    {
-      ++v8[1];
-      v39 = a1[1];
-    }
-    if ( ((char *)(v39 - 4) - (char *)a2) >> 3 > 0 )
-    {
-      v9 = (char *)(v39 - 2);
-      v45 = ((char *)(v39 - 4) - (char *)a2) >> 3;
-      v10 = (int)(uintptr_t)(v39 - 3);
-      do
-      {
-        while ( 1 )
+        if (finish != nullptr)
         {
-          v9 -= 8;
-          v11 = (char *)(v9 - (char *)v39);
-          v12 = *((uint32_t *)v9 - 2);
-          v13 = *((uint32_t *)v9 - 1);
-          if ( v13 != 0 )
-            ++*(uint32_t *)(v13 + 4);
-          *(uint32_t *)v9 = v12;
-          v14 = *(uint32_t **)&v11[v10 + 16];
-          *(uint32_t *)&v11[v10 + 16] = v13;
-          if ( v14 != nullptr )
-          {
-            v15 = v14[1]-- == 1;
-            if ( v15 )
-            {
-              v38 = v10;
-              G4_VCALL<void>(v14, 8);
-              v15 = v14[2]-- == 1;
-              v10 = v38;
-              if ( v15 )
-                break;
-            }
-          }
-          if ( --v45 == 0 )
-            goto LABEL_17;
+            *finish = *(finish - 1);
+            RetainBoostRefCount(finish->m_refCount);
+            finish = static_cast<G4SharedPtrRaw *>(vec->m_finish);
         }
-        (*(void (**)(int, uint32_t *))(*v14 + 12))(v38, v14);
-        v15 = v45-- == 1;
-        v10 = v38;
-      }
-      while ( !v15 );
+        vec->m_finish = finish + 1;
+
+        G4SharedPtrRaw valCopy = *val;
+        RetainBoostRefCount(valCopy.m_refCount);
+
+        auto *curEnd = static_cast<G4SharedPtrRaw *>(vec->m_finish);
+        for (auto *dst = curEnd - 2; dst > pos; --dst)
+            AssignSharedPtr(*dst, *(dst - 1));
+
+        AssignSharedPtr(*pos, valCopy);
+        ReleaseBoostRefCount(valCopy.m_refCount);
+        return static_cast<int>(reinterpret_cast<uintptr_t>(valCopy.m_refCount));
     }
-LABEL_17:
-    if ( v41 != nullptr )
-      ++v41[1];
-    v16 = (uint32_t *)a2[1];
-    *a2 = v46;
-    a2[1] = (size_t)v41;
-    if ( v16 != nullptr )
+
+    const size_t oldSize = static_cast<size_t>(finish - start);
+    const size_t insertIndex = static_cast<size_t>(pos - start);
+    size_t newCapacity = (oldSize != 0) ? (2u * oldSize) : 1u;
+    if (newCapacity < oldSize || newCapacity > 0x1FFFFFFFu)
+        newCapacity = 0x1FFFFFFFu;
+
+    auto *newStart = (newCapacity != 0)
+        ? reinterpret_cast<G4SharedPtrRaw *>(static_cast<uintptr_t>(sub_4EB830(newCapacity * sizeof(G4SharedPtrRaw))))
+        : nullptr;
+
+    G4SharedPtrRaw *newFinish = newStart;
+    if (newStart != nullptr)
     {
-      v15 = v16[1]-- == 1;
-      if ( v15 )
-      {
-        G4_VCALL<void>(v16, 8);
-        v15 = v16[2]-- == 1;
-        if ( v15 )
-          G4_VCALL<void>(v16, 12);
-      }
+        newStart[insertIndex] = *val;
+        RetainBoostRefCount(val->m_refCount);
     }
-    result = (int)(uintptr_t)(v41);
-    if ( v41 != nullptr )
+
+    for (auto *src = start; src != pos; ++src, ++newFinish)
     {
-      result = v41[1] - 1;
-      v15 = v41[1] == 1;
-      v41[1] = result;
-      if ( v15 )
-      {
-        G4_VCALL<void>(v41, 8);
-        result = v41[2] - 1;
-        v15 = v41[2] == 1;
-        v41[2] = result;
-        if ( v15 )
-          return G4_VCALL<int>(v41, 12);
-      }
-    }
-    return result;
-  }
-  v18 = *a1;
-  v19 = ((char *)v4 - (char *)*a1) >> 3;
-  if ( v19 == 0 )
-  {
-    v47 = 2;
-    v21 = ((char *)a2 - (char *)v18) >> 3;
-    v22 = sub_4EB830(8u);
-    goto LABEL_32;
-  }
-  v20 = 2 * v19;
-  if ( v19 > 2 * v19 || v20 > 0x1FFFFFFF )
-  {
-    v47 = -2;
-    v21 = ((char *)a2 - (char *)v18) >> 3;
-LABEL_31:
-    v22 = sub_4EB830(v47 * 4);
-LABEL_32:
-    v43 = (size_t *)v22;
-    v44 = v22 + 8;
-    goto LABEL_33;
-  }
-  v21 = ((char *)a2 - (char *)v18) >> 3;
-  v47 = 4 * v19;
-  if ( v20 != 0 )
-    goto LABEL_31;
-  v44 = 8;
-  v43 = nullptr;
-LABEL_33:
-  v23 = &v43[2 * v21];
-  if ( v23 != nullptr )
-  {
-    *v23 = *a3;
-    v24 = a3[1];
-    v23[1] = v24;
-    if ( v24 != 0 )
-      ++*(uint32_t *)(v24 + 4);
-  }
-  v25 = *a1;
-  if ( *a1 != a2 )
-  {
-    v26 = *a1;
-    v27 = v43;
-    do
-    {
-      if ( v27 != nullptr )
-      {
-        *v27 = *v26;
-        v28 = v26[1];
-        v27[1] = v28;
-        if ( v28 != 0 )
-          ++*(uint32_t *)(v28 + 4);
-      }
-      v26 += 2;
-      v27 += 2;
-    }
-    while ( v26 != a2 );
-    v44 = (unsigned int)(uintptr_t)(&v43[2 * ((unsigned int)((char *)a2 - (char *)(v25 + 2)) >> 3) + 4]);
-  }
-  v29 = (char *)a1[1];
-  if ( v29 != (char *)a2 )
-  {
-    v30 = a2;
-    v31 = (uint32_t *)v44;
-    do
-    {
-      if ( v31 != nullptr )
-      {
-        *v31 = *v30;
-        v32 = v30[1];
-        v31[1] = v32;
-        if ( v32 != 0 )
-          ++*(uint32_t *)(v32 + 4);
-      }
-      v30 += 2;
-      v31 += 2;
-    }
-    while ( v29 != (char *)v30 );
-    v33 = v44 + 8 * ((unsigned int)(v29 - (char *)(a2 + 2)) >> 3) + 8;
-    v29 = (char *)a1[1];
-    v44 = v33;
-  }
-  v34 = (int)(uintptr_t)(*a1);
-  if ( *a1 != (size_t *)v29 )
-  {
-    v35 = (char *)*a1;
-    v40 = v34 + 4;
-    v36 = *a1;
-    v42 = v29;
-    do
-    {
-      while ( 1 )
-      {
-        v37 = *(uint32_t **)(v40 + v35 - (char *)v36);
-        if ( v37 != nullptr )
+        if (newFinish != nullptr)
         {
-          v15 = v37[1]-- == 1;
-          if ( v15 )
-          {
-            G4_VCALL<void>(v37, 8);
-            v15 = v37[2]-- == 1;
-            if ( v15 )
-              break;
-          }
+            *newFinish = *src;
+            RetainBoostRefCount(src->m_refCount);
         }
-        v35 += 8;
-        if ( v42 == v35 )
-          goto LABEL_57;
-      }
-      v35 += 8;
-      G4_VCALL<void>(v37, 12);
     }
-    while ( v42 != v35 );
-LABEL_57:
-    v3 = a1;
-    v34 = (int)(uintptr_t)(*a1);
-  }
-  if ( v34 != 0 )
-    sub_4EB870(v34);
-  *v3 = v43;
-  v3[1] = (size_t *)v44;
-  v3[2] = &v43[v47];
-  return (int)(uintptr_t)(&v43[v47]);
+    ++newFinish;
+
+    for (auto *src = pos; src != finish; ++src, ++newFinish)
+    {
+        if (newFinish != nullptr)
+        {
+            *newFinish = *src;
+            RetainBoostRefCount(src->m_refCount);
+        }
+    }
+
+    for (auto *it = start; it != finish; ++it)
+        ReleaseBoostRefCount(it->m_refCount);
+
+    if (start != nullptr)
+        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(start)));
+
+    vec->m_start = newStart;
+    vec->m_finish = newFinish;
+    vec->m_endOfStorage = newStart + newCapacity;
+    return static_cast<int>(reinterpret_cast<uintptr_t>(vec->m_endOfStorage));
 }
 
+// ============================================================================
+// Stage 1 temporary ABI bridges for unmigrated external & Recovered/*.c callers
+// ============================================================================
+
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+int sub_71BA70(int self)
+{
+    reinterpret_cast<SwfManager *>(static_cast<uintptr_t>(self))->UnloadPendingMenus();
+    return self;
+}
+
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+uint8_t *sub_732CE0()
+{
+    return reinterpret_cast<uint8_t *>(SwfManager::GetInstance());
+}
+
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+int sub_732D00(int self)
+{
+    new (reinterpret_cast<void *>(static_cast<uintptr_t>(self))) SwfManager();
+    return self;
+}
+
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+int sub_732E40(int self)
+{
+    reinterpret_cast<SwfManager *>(static_cast<uintptr_t>(self))->~SwfManager();
+    return self;
+}
+
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+int sub_733020(int self)
+{
+    reinterpret_cast<SwfManager *>(static_cast<uintptr_t>(self))->InitializeGameSwf();
+    return 0;
+}
+
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once g4pad_733680 is retired).
+int *sub_733680(long double unusedPhantom, int self, int deltaMs)
+{
+    (void)unusedPhantom;
+    reinterpret_cast<SwfManager *>(static_cast<uintptr_t>(self))->Update(deltaMs);
+    return nullptr;
+}
+
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+unsigned int sub_733860(int self)
+{
+    reinterpret_cast<SwfManager *>(static_cast<uintptr_t>(self))->RenderTopMenu();
+    return 0u;
+}
+
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+unsigned int sub_733930(void *self, unsigned int menuId)
+{
+    static_cast<SwfManager *>(self)->UnloadMenu(menuId);
+    return menuId;
+}
+
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+bool sub_733A40(void *self, unsigned int menuId)
+{
+    return static_cast<SwfManager *>(self)->IsMenuLoaded(menuId);
+}
+
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+int sub_733A60(void *self, unsigned int menuId)
+{
+    return static_cast<int>(reinterpret_cast<uintptr_t>(static_cast<SwfManager *>(self)->GetMenuInfo(menuId)));
+}
+
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+int sub_733A80(int self)
+{
+    return static_cast<int>(
+        reinterpret_cast<uintptr_t>(reinterpret_cast<SwfManager *>(static_cast<uintptr_t>(self))->GetTopMenuInfo()));
+}
+
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+int sub_733AA0(int self)
+{
+    return reinterpret_cast<SwfManager *>(static_cast<uintptr_t>(self))->GetTopMenuId();
+}
+
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+int sub_733AD0(int self, int flashFx)
+{
+    return reinterpret_cast<SwfManager *>(static_cast<uintptr_t>(self))->FindMenuIdByFlashFX(
+        reinterpret_cast<const void *>(static_cast<uintptr_t>(flashFx)));
+}
+
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+gameswf::RenderFX::Self *sub_733C70(void *self)
+{
+    static_cast<SwfManager *>(self)->ResetAllMenuRoots();
+    return nullptr;
+}
+
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+gameswf::FlashFX::Self *sub_767E40(void *self, unsigned int menuId, char unloadOthers, int controllerCount)
+{
+    return reinterpret_cast<gameswf::FlashFX::Self *>(
+        static_cast<SwfManager *>(self)->LoadMenu(menuId, unloadOthers != 0, controllerCount));
+}

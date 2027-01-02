@@ -1,39 +1,1313 @@
 #include "Game/HUD/SwfHud.h"
+
+#include "Core/Utils/DecompTypes.h"
+#include "Game/HUD/SwfManager.h"
 #include "GlfLegacyDecls.h"
 #include "GlitchVideoLegacyDecls.h"
+#include "gameswf/GameSwfLegacyDecls.h"
+
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
 #include <cstring>
 #include <new>
 
-#include "Core/Utils/DecompTypes.h"
-
-#include <cstddef>
-#include <cstdint>
+// Defined in TU10_DistrictInboxAndVIPMenus.cpp.
+char sub_7C5B50(gameswf::FlashFX::Self *a1, gameswf::ASClass::Self *a2);
 
 extern "C" {
-uint32_t *g4r_79c460(uint32_t *g4p_a1, void *g4p_a2, char *g4p_haystack);
-uint32_t *g4r_79c7d0(uint32_t *g4p_a1, void *g4p_a2, char *g4p_a3);
-void      g4r_809a10(void *g4p_a1);
-int32_t   g4r_813200(void *g4p_a1);
-void      g4r_8036c0(void *g4p_a1, char *g4p_a2, uint32_t *g4p_a3, int32_t *g4p_a4, char *g4p_a5, const void *g4p_a6);
-int32_t   g4r_80b250(float *g4p_a1, float *g4p_a2, const void *g4p_a3, int32_t g4p_a4, void *g4p_a5);
-
 // DFD declares sub_1904890 variadically; bind exact TU-defined symbol _Z11sub_1904890i.
 uint8_t *g4_sub_1904890(void *node) __asm__("_Z11sub_1904890i");
 }
 
-// Missing from DFD; defined in TU10 / TU11.
-char sub_7C5B50(gameswf::FlashFX::Self *a1, gameswf::ASClass::Self *a2);
-void sub_803520(void *a1, gameswf::Self *a2, float a3, char *a4, char *a5);
-void sub_803420(void *a1, gameswf::Self *a2, char *a3, char *a4, char *a5);
-int  sub_803200(long double a1, void *a2, gameswf::Self *a3, char *a4, char *a5, char a6);
-
 namespace {
 
+constexpr float   kDefaultHudClampLeft = 60.0f;
+constexpr float   kDefaultHudClampRight = 60.0f;
+constexpr float   kDefaultHudClampTop = 100.0f;
+constexpr float   kDefaultHudClampBottom = 260.0f;
+constexpr int32_t kHudMenuId = 1;
+constexpr int32_t kArrowDirectionTop = 0;
+constexpr int32_t kArrowDirectionRight = 1;
+constexpr int32_t kArrowDirectionBottom = 2;
+constexpr int32_t kArrowDirectionLeft = 3;
+constexpr int32_t kArrowDirectionNone = 4;
+constexpr int32_t kOffscreenInvalidCoord = -1000;
+constexpr int32_t kBehindCameraCoord = -10000;
 
 template <typename T>
 struct TailProbe : T {
     uint8_t tail;
 };
+
+// 4-byte GNU libstdc++ COW std::string layout (matches binary ABI).
+struct CowStrRaw {
+    char *m_data;
+};
+
+// 20-byte gameswf::String layout.
+// Byte 0 == 0xFF indicates heap storage (ptr at +12, ownership bit 0 at +19);
+// otherwise inline storage starts at +1 with length == (byte0 - 1).
+struct alignas(4) SwfStringRaw {
+    uint8_t bytes[20];
+};
+
+// 12-byte gameswf::ASValue layout (4-byte aligned; double payload at +4 uses memcpy).
+struct alignas(4) SwfASValueRaw {
+    uint8_t type;       // +0x00 (0 = undefined, 1 = bool, 2 = number)
+    uint8_t flags;      // +0x01
+    uint8_t pad[2];     // +0x02
+    uint8_t payload[8]; // +0x04
+};
+
+// 36-byte gameswf::CharacterHandle layout.
+struct alignas(4) SwfCharacterHandleRaw {
+    uint8_t bytes[36];
+};
+
+// 40-byte SwfHud::TouchedTargetInfo layout (alloc via sub_4EBBF0(0x28, 1)).
+struct TouchedTargetInfo {
+    SwfCharacterHandleRaw m_target;   // +0x00 (36 B)
+    bool                  m_isActive; // +0x24 (+3 pad)
+};
+
+// Circular doubly-linked moving-average sample list passed to SetWorldToScreenPosition.
+struct SmoothPosListNode {
+    SmoothPosListNode *next; // +0x00
+    SmoothPosListNode *prev; // +0x04
+    float              x;    // +0x08
+    float              y;    // +0x0c
+};
+
+struct SmoothPosHistory {
+    SmoothPosListNode *next;       // +0x00 (std::list<Vec2f> sentinel)
+    SmoothPosListNode *prev;       // +0x04
+    float              avgX;       // +0x08
+    float              avgY;       // +0x0c
+    uint32_t           maxSamples; // +0x10
+};
+
+// GNU libstdc++ std::_Rb_tree header / node layout (32-bit).
+struct RbTreeNodeBase {
+    uint32_t        color;  // +0x00
+    RbTreeNodeBase *parent; // +0x04
+    RbTreeNodeBase *left;   // +0x08
+    RbTreeNodeBase *right;  // +0x0c
+};
+
+struct RbTreeHeaderRaw {
+    uint32_t        pad;    // +0x00 (KeyCompare empty base)
+    RbTreeNodeBase  header; // +0x04 (parent = root, left = leftmost, right = rightmost)
+    uint32_t        count;  // +0x14
+};
+
+struct IntPtrRbNode {
+    RbTreeNodeBase     base;  // +0x00..+0x0f
+    int32_t            key;   // +0x10
+    TouchedTargetInfo *value; // +0x14
+};
+
+struct StringHudElemRbNode {
+    RbTreeNodeBase base;  // +0x00..+0x0f
+    CowStrRaw      key;   // +0x10
+    HudElement    *value; // +0x14
+};
+
+struct StringCallbackRbNode {
+    RbTreeNodeBase base;   // +0x00..+0x0f
+    CowStrRaw      key;    // +0x10
+    uint32_t       mfnLo;  // +0x14 (Itanium PMF ptr/vtable offset)
+    uint32_t       mfnHi;  // +0x18 (Itanium PMF this adjustment)
+};
+
+struct StringPairKeyRaw {
+    CowStrRaw first;  // +0x00
+    CowStrRaw second; // +0x04
+};
+
+struct StringPairCharRbNode {
+    RbTreeNodeBase        base;   // +0x00..+0x0f
+    StringPairKeyRaw      key;    // +0x10..+0x17
+    SwfCharacterHandleRaw value;  // +0x18..+0x3b (size 0x3c)
+};
+
+// ----------------------------------------------------------------------------
+// String & gameswf helpers
+// ----------------------------------------------------------------------------
+
+inline const char *SwfStringCStr(const char *swfStr)
+{
+    if (static_cast<uint8_t>(swfStr[0]) == 0xFF)
+        return *reinterpret_cast<const char *const *>(swfStr + 12);
+    return swfStr + 1;
+}
+
+inline void AssignSwfString(SwfStringRaw &dst, const char *cstr)
+{
+    sub_776320(reinterpret_cast<gameswf::String::Self *>(&dst),
+               reinterpret_cast<gameswf::Self *>(const_cast<char *>(cstr)));
+}
+
+inline void FreeSwfString(SwfStringRaw &str)
+{
+    if (static_cast<uint8_t>(str.bytes[0]) == 0xFF && (str.bytes[19] & 1) != 0)
+    {
+        auto *heapPtr = *reinterpret_cast<gameswf::Self **>(&str.bytes[12]);
+        gameswf::free_internal(heapPtr);
+    }
+}
+
+inline void SetASValueDouble(SwfASValueRaw &val, double num)
+{
+    val.type = 2;
+    val.flags = 0;
+    std::memcpy(val.payload, &num, sizeof(num));
+}
+
+inline void SetASValueBool(SwfASValueRaw &val, bool b)
+{
+    val.type = 1;
+    val.flags = 0;
+    val.payload[0] = b ? 1u : 0u;
+}
+
+inline int32_t GetEventControllerId(const gameswf::ASNativeEventState::Self *eventState)
+{
+    SwfStringRaw key{};
+    AssignSwfString(key, "controllerID");
+    SwfASValueRaw val{};
+    val.type = 0;
+    val.flags = 0;
+    const auto *eventObj = reinterpret_cast<const uint8_t *>(eventState) + 28;
+    gameswf::ASValue::getMember(
+        reinterpret_cast<gameswf::ASValue::Self *>(const_cast<uint8_t *>(eventObj)),
+        reinterpret_cast<const gameswf::String::Self *>(&key),
+        reinterpret_cast<gameswf::ASValue::Self *>(&val));
+    const int32_t id = gameswf::ASValue::toInt(reinterpret_cast<gameswf::ASValue::Self *>(&val));
+    gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&val));
+    FreeSwfString(key);
+    return id;
+}
+
+inline void AssignIntrusiveTexture(int &dst, int src)
+{
+    int temp = src;
+    if (src != 0)
+        __sync_add_and_fetch(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(src) + 4), 1);
+    int old = dst;
+    dst = temp;
+    temp = old;
+    sub_5ED480(&temp);
+}
+
+inline bool ShouldUseLowResAtlas(const char *texName)
+{
+    const uintptr_t profile = static_cast<uintptr_t>(dword_20D90F0) + 540u * static_cast<uintptr_t>(dword_20BAD70);
+    return (*reinterpret_cast<uint8_t *>(profile + 205) != 0) &&
+           (std::strstr(texName, "atlas") != nullptr) &&
+           (std::strstr(texName, "debug") == nullptr);
+}
+
+inline uint32_t *GetCameraManagerSingleton()
+{
+    if (byte_20D4E40 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4E40)) != 0)
+    {
+        sub_9C9CC0(&unk_20D4E60);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4E40));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_992750), &unk_20D4E60, &unk_20D1280);
+    }
+    return (byte_20D4E64 == 0) ? reinterpret_cast<uint32_t *>(&unk_20D4E60) : nullptr;
+}
+
+inline void *GetProfileAssetManagerSingleton()
+{
+    if (byte_20D13A8 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D13A8)) != 0)
+    {
+        sub_52A480(&unk_20D13C0);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D13A8));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_529EE0), &unk_20D13C0, &unk_20D1280);
+    }
+    return (byte_20D13C4 == 0) ? static_cast<void *>(&unk_20D13C0) : nullptr;
+}
+
+inline void *GetEventAssetManagerSingleton()
+{
+    if (byte_20D33C0 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D33C0)) != 0)
+    {
+        sub_55B1B0(static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D33E0)));
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D33C0));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_5785F0), &dword_20D33E0, &unk_20D1280);
+    }
+    return (byte_20D33E4 == 0) ? static_cast<void *>(&dword_20D33E0) : nullptr;
+}
+
+inline uint32_t *GetMenuFlowSingleton()
+{
+    if (byte_20D2D50 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2D50)) != 0)
+    {
+        sub_7D7730(&unk_20D2D60);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2D50));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_77E4C0), &unk_20D2D60, &unk_20D1280);
+    }
+    return (byte_20D2D64 == 0) ? reinterpret_cast<uint32_t *>(&unk_20D2D60) : nullptr;
+}
+
+inline int LoadTextureFromMemoryBuffer(void *buf, uint32_t bufSize, const char *virtualFileName)
+{
+    uintptr_t fileSystem = *reinterpret_cast<uint32_t *>(sub_B97E00() + 32);
+    void *readFilePtr = nullptr;
+    // IFileSystem::createMemoryReadFile (vtable +0x10) uses hidden sret in arg0 (r0).
+    using CreateMemReadFileFn = void (*)(void **, void *, void *, uint32_t, const char *, int);
+    auto fn = *reinterpret_cast<CreateMemReadFileFn *>(*reinterpret_cast<uintptr_t *>(fileSystem) + 16);
+    fn(&readFilePtr, reinterpret_cast<void *>(fileSystem), buf, bufSize, virtualFileName, 0);
+
+    int loadedTex = 0;
+    auto *texMgr = reinterpret_cast<const boost::intrusive_ptr<glitch::io::IReadFile> *>(
+        static_cast<uintptr_t>(sub_B97E40()));
+    glitch::video::CTextureManager::getTexture(
+        reinterpret_cast<glitch::video::CTextureManager::Self *>(&loadedTex),
+        texMgr,
+        reinterpret_cast<const char *>(&readFilePtr),
+        nullptr,
+        false);
+
+    if (buf != nullptr)
+        opDeleteArray(buf);
+    if (readFilePtr != nullptr)
+        sub_5459C0(readFilePtr);
+    return loadedTex;
+}
+
+// ----------------------------------------------------------------------------
+// CharacterHandle copy constructor (0x819790)
+// ----------------------------------------------------------------------------
+
+// Binary VA: 0x819790
+void CopyCharacterHandle(void *dstRaw, const void *srcRaw)
+{
+    auto *dst = static_cast<uint8_t *>(dstRaw);
+    const auto *src = static_cast<const uint8_t *>(srcRaw);
+
+    *reinterpret_cast<uint32_t *>(dst + 0) = *reinterpret_cast<const uint32_t *>(src + 0);
+    auto *refCount = *reinterpret_cast<uint16_t *const *>(src + 4);
+    *reinterpret_cast<uint16_t **>(dst + 4) = refCount;
+    if (refCount != nullptr)
+        ++(*refCount);
+
+    *reinterpret_cast<uint32_t *>(dst + 8) = *reinterpret_cast<const uint32_t *>(src + 8);
+    dst[12] = 1;
+    dst[13] = 0;
+
+    int32_t srcLen = 0;
+    if (static_cast<uint8_t>(src[12]) == 0xFF)
+        srcLen = static_cast<int32_t>(*reinterpret_cast<const uint32_t *>(src + 16)) - 1;
+    else
+        srcLen = static_cast<int32_t>(static_cast<int8_t>(src[12])) - 1;
+
+    gameswf::String::resize(reinterpret_cast<gameswf::String::Self *>(dst + 12), srcLen);
+
+    const char *srcChars = (static_cast<uint8_t>(src[12]) == 0xFF)
+        ? *reinterpret_cast<const char *const *>(src + 24)
+        : reinterpret_cast<const char *>(src + 13);
+
+    char *dstCapOrSize = nullptr;
+    gameswf::Self *dstChars = nullptr;
+    if (static_cast<uint8_t>(dst[12]) == 0xFF)
+    {
+        dstCapOrSize = *reinterpret_cast<char **>(dst + 16);
+        dstChars = *reinterpret_cast<gameswf::Self **>(dst + 24);
+    }
+    else
+    {
+        dstCapOrSize = reinterpret_cast<char *>(static_cast<intptr_t>(static_cast<int8_t>(dst[12])));
+        dstChars = reinterpret_cast<gameswf::Self *>(dst + 13);
+    }
+
+    gameswf::Strcpy_s(dstChars, dstCapOrSize, reinterpret_cast<gameswf::Self *>(const_cast<char *>(srcChars)));
+
+    uint32_t srcHashWord = *reinterpret_cast<const uint32_t *>(src + 28);
+    int32_t hash = 0;
+    if ((srcHashWord & 0x7FFFFFu) == 0x7FFFFFu)
+    {
+        const uint8_t *hashChars = nullptr;
+        int32_t remaining = 0;
+        if (static_cast<uint8_t>(src[12]) == 0xFF)
+        {
+            hashChars = *reinterpret_cast<const uint8_t *const *>(src + 24);
+            remaining = static_cast<int32_t>(*reinterpret_cast<const uint32_t *>(src + 16)) - 1;
+        }
+        else
+        {
+            hashChars = src + 13;
+            remaining = static_cast<int32_t>(static_cast<int8_t>(src[12])) - 1;
+        }
+
+        hash = 5381;
+        if (remaining > 0)
+        {
+            do
+            {
+                --remaining;
+                uint8_t ch = hashChars[remaining];
+                int32_t lower = (static_cast<uint8_t>(ch - 'A') <= 25u) ? (ch + 32) : ch;
+                hash = (33 * hash) ^ lower;
+            } while (remaining != 0);
+            hash = (hash << 9) >> 9;
+        }
+
+        auto *mutableSrc = const_cast<uint8_t *>(src);
+        *reinterpret_cast<uint32_t *>(mutableSrc + 28) =
+            (static_cast<uint32_t>(hash) & 0x7FFFFFu) | (srcHashWord & 0xFF800000u);
+    }
+    else
+    {
+        hash = static_cast<int32_t>(srcHashWord << 9) >> 9;
+    }
+
+    const uint32_t dstHashWord =
+        (static_cast<uint32_t>(hash) & 0x7FFFFFu) | (*reinterpret_cast<uint32_t *>(dst + 28) & 0xFF800000u);
+    *reinterpret_cast<uint32_t *>(dst + 28) = dstHashWord;
+    dst[30] = static_cast<uint8_t>((dstHashWord >> 16) & 0x7Fu);
+    dst[31] = static_cast<uint8_t>(((dstHashWord >> 24) & 0xFFu) | 1u);
+    dst[32] = src[32];
+}
+
+// ----------------------------------------------------------------------------
+// RB-tree map helpers (exact GNU libstdc++ std::_Rb_tree binary layout)
+// ----------------------------------------------------------------------------
+
+inline void InitEmptyRbTree(G4SwfRbTreeRaw &tree)
+{
+    auto *hdr = reinterpret_cast<RbTreeHeaderRaw *>(&tree);
+    hdr->header.color = 0;
+    hdr->header.parent = nullptr;
+    hdr->header.left = &hdr->header;
+    hdr->header.right = &hdr->header;
+    hdr->count = 0;
+}
+
+inline int CompareStringPair(const StringPairKeyRaw &lhs, const StringPairKeyRaw &rhs)
+{
+    int cmp = g4_std::string::compare_str(&lhs.first, &rhs.first);
+    if (cmp != 0)
+        return cmp;
+    return g4_std::string::compare_str(&lhs.second, &rhs.second);
+}
+
+// Binary VA: 0x7f53c0 — _Rb_tree<int, pair<const int, TouchedTargetInfo*>>::_M_insert_
+IntPtrRbNode *RbTreeInsertIntNode(RbTreeHeaderRaw *tree, RbTreeNodeBase *hintLeft,
+                                  RbTreeNodeBase *parent, int32_t key, TouchedTargetInfo *val)
+{
+    bool insertLeft = true;
+    if (hintLeft == nullptr && parent != &tree->header)
+        insertLeft = (key < reinterpret_cast<IntPtrRbNode *>(parent)->key);
+
+    auto *node = reinterpret_cast<IntPtrRbNode *>(static_cast<uintptr_t>(opNew(sizeof(IntPtrRbNode))));
+    node->key = key;
+    node->value = val;
+    sub_1904970(insertLeft ? 1 : 0, node, parent, &tree->header);
+    ++tree->count;
+    return node;
+}
+
+// Binary VA: 0x7f92c0 — _Rb_tree<int, pair<const int, TouchedTargetInfo*>>::_M_insert_unique
+struct IntInsertResult {
+    IntPtrRbNode *node;
+    bool          inserted;
+};
+
+IntInsertResult RbTreeInsertUniqueInt(RbTreeHeaderRaw *tree, int32_t key, TouchedTargetInfo *val)
+{
+    RbTreeNodeBase *cur = tree->header.parent;
+    RbTreeNodeBase *parent = &tree->header;
+    bool comp = true;
+
+    while (cur != nullptr)
+    {
+        parent = cur;
+        comp = (key < reinterpret_cast<IntPtrRbNode *>(cur)->key);
+        cur = comp ? cur->left : cur->right;
+    }
+
+    RbTreeNodeBase *checkNode = parent;
+    if (comp)
+    {
+        if (parent == tree->header.left)
+            return { RbTreeInsertIntNode(tree, nullptr, parent, key, val), true };
+        checkNode = reinterpret_cast<RbTreeNodeBase *>(static_cast<uintptr_t>(sub_19048F0(parent)));
+    }
+
+    if (reinterpret_cast<IntPtrRbNode *>(checkNode)->key < key)
+        return { RbTreeInsertIntNode(tree, nullptr, parent, key, val), true };
+
+    return { reinterpret_cast<IntPtrRbNode *>(checkNode), false };
+}
+
+// Binary VA: 0x7f9e00 — _Rb_tree<int, pair<const int, TouchedTargetInfo*>>::_M_insert_unique_
+IntPtrRbNode *RbTreeInsertHintInt(RbTreeHeaderRaw *tree, RbTreeNodeBase *hint,
+                                  int32_t key, TouchedTargetInfo *val)
+{
+    if (hint == &tree->header)
+    {
+        if (tree->count != 0 && reinterpret_cast<IntPtrRbNode *>(tree->header.right)->key < key)
+            return RbTreeInsertIntNode(tree, nullptr, tree->header.right, key, val);
+        return RbTreeInsertUniqueInt(tree, key, val).node;
+    }
+
+    auto *hintNode = reinterpret_cast<IntPtrRbNode *>(hint);
+    if (key < hintNode->key)
+    {
+        if (hint == tree->header.left)
+            return RbTreeInsertIntNode(tree, hint, hint, key, val);
+        auto *before = reinterpret_cast<RbTreeNodeBase *>(static_cast<uintptr_t>(sub_1904940(hint)));
+        if (reinterpret_cast<IntPtrRbNode *>(before)->key < key)
+        {
+            if (before->right == nullptr)
+                return RbTreeInsertIntNode(tree, nullptr, before, key, val);
+            return RbTreeInsertIntNode(tree, hint, hint, key, val);
+        }
+        return RbTreeInsertUniqueInt(tree, key, val).node;
+    }
+
+    if (hintNode->key < key)
+    {
+        if (hint == tree->header.right)
+            return RbTreeInsertIntNode(tree, nullptr, hint, key, val);
+        auto *after = reinterpret_cast<RbTreeNodeBase *>(static_cast<uintptr_t>(sub_19048E0(hint)));
+        if (key < reinterpret_cast<IntPtrRbNode *>(after)->key)
+        {
+            if (hint->right == nullptr)
+                return RbTreeInsertIntNode(tree, nullptr, hint, key, val);
+            return RbTreeInsertIntNode(tree, after, after, key, val);
+        }
+        return RbTreeInsertUniqueInt(tree, key, val).node;
+    }
+
+    return hintNode;
+}
+
+IntPtrRbNode *RbTreeFindInt(RbTreeHeaderRaw *tree, int32_t key)
+{
+    RbTreeNodeBase *cur = tree->header.parent;
+    RbTreeNodeBase *candidate = &tree->header;
+    while (cur != nullptr)
+    {
+        if (reinterpret_cast<IntPtrRbNode *>(cur)->key >= key)
+        {
+            candidate = cur;
+            cur = cur->left;
+        }
+        else
+        {
+            cur = cur->right;
+        }
+    }
+    if (candidate == &tree->header || key < reinterpret_cast<IntPtrRbNode *>(candidate)->key)
+        return nullptr;
+    return reinterpret_cast<IntPtrRbNode *>(candidate);
+}
+
+TouchedTargetInfo *&RbTreeLookupOrInsertInt(RbTreeHeaderRaw *tree, int32_t key)
+{
+    RbTreeNodeBase *cur = tree->header.parent;
+    RbTreeNodeBase *lower = &tree->header;
+    while (cur != nullptr)
+    {
+        if (reinterpret_cast<IntPtrRbNode *>(cur)->key >= key)
+        {
+            lower = cur;
+            cur = cur->left;
+        }
+        else
+        {
+            cur = cur->right;
+        }
+    }
+
+    if (lower == &tree->header || key < reinterpret_cast<IntPtrRbNode *>(lower)->key)
+        lower = &RbTreeInsertHintInt(tree, lower, key, nullptr)->base;
+
+    return reinterpret_cast<IntPtrRbNode *>(lower)->value;
+}
+
+// Binary VA: 0x7f56f0 — _Rb_tree<string, pair<const string, HudElement*>>::_M_insert_
+StringHudElemRbNode *RbTreeInsertHudElemNode(RbTreeHeaderRaw *tree, RbTreeNodeBase *hintLeft,
+                                             RbTreeNodeBase *parent, const CowStrRaw *key, HudElement *val)
+{
+    bool insertLeft = true;
+    if (hintLeft == nullptr && parent != &tree->header)
+        insertLeft = (g4_std::string::compare_str(key, &reinterpret_cast<StringHudElemRbNode *>(parent)->key) < 0);
+
+    auto *node = reinterpret_cast<StringHudElemRbNode *>(static_cast<uintptr_t>(opNew(sizeof(StringHudElemRbNode))));
+    g4_std::string::construct_copy(&node->key, key);
+    node->value = val;
+    sub_1904970(insertLeft ? 1 : 0, node, parent, &tree->header);
+    ++tree->count;
+    return node;
+}
+
+// Binary VA: 0x7f9540 — _Rb_tree<string, pair<const string, HudElement*>>::_M_insert_unique
+StringHudElemRbNode *RbTreeInsertUniqueHudElem(RbTreeHeaderRaw *tree, const CowStrRaw *key, HudElement *val)
+{
+    RbTreeNodeBase *cur = tree->header.parent;
+    RbTreeNodeBase *parent = &tree->header;
+    bool comp = true;
+
+    while (cur != nullptr)
+    {
+        parent = cur;
+        comp = (g4_std::string::compare_str(key, &reinterpret_cast<StringHudElemRbNode *>(cur)->key) < 0);
+        cur = comp ? cur->left : cur->right;
+    }
+
+    RbTreeNodeBase *checkNode = parent;
+    if (comp)
+    {
+        if (parent == tree->header.left)
+            return RbTreeInsertHudElemNode(tree, nullptr, parent, key, val);
+        checkNode = reinterpret_cast<RbTreeNodeBase *>(static_cast<uintptr_t>(sub_19048F0(parent)));
+    }
+
+    if (g4_std::string::compare_str(&reinterpret_cast<StringHudElemRbNode *>(checkNode)->key, key) < 0)
+        return RbTreeInsertHudElemNode(tree, nullptr, parent, key, val);
+
+    return reinterpret_cast<StringHudElemRbNode *>(checkNode);
+}
+
+// Binary VA: 0x7f98b0 — _Rb_tree<string, pair<const string, HudElement*>>::_M_insert_unique_
+StringHudElemRbNode *RbTreeInsertHintHudElem(RbTreeHeaderRaw *tree, RbTreeNodeBase *hint,
+                                             const CowStrRaw *key, HudElement *val)
+{
+    if (hint == &tree->header)
+    {
+        if (tree->count != 0 &&
+            g4_std::string::compare_str(&reinterpret_cast<StringHudElemRbNode *>(tree->header.right)->key, key) < 0)
+        {
+            return RbTreeInsertHudElemNode(tree, nullptr, tree->header.right, key, val);
+        }
+        return RbTreeInsertUniqueHudElem(tree, key, val);
+    }
+
+    auto *hintNode = reinterpret_cast<StringHudElemRbNode *>(hint);
+    if (g4_std::string::compare_str(key, &hintNode->key) < 0)
+    {
+        if (hint == tree->header.left)
+            return RbTreeInsertHudElemNode(tree, hint, hint, key, val);
+        auto *before = reinterpret_cast<RbTreeNodeBase *>(static_cast<uintptr_t>(sub_1904940(hint)));
+        if (g4_std::string::compare_str(&reinterpret_cast<StringHudElemRbNode *>(before)->key, key) < 0)
+        {
+            if (before->right == nullptr)
+                return RbTreeInsertHudElemNode(tree, nullptr, before, key, val);
+            return RbTreeInsertHudElemNode(tree, hint, hint, key, val);
+        }
+        return RbTreeInsertUniqueHudElem(tree, key, val);
+    }
+
+    if (g4_std::string::compare_str(&hintNode->key, key) < 0)
+    {
+        if (hint == tree->header.right)
+            return RbTreeInsertHudElemNode(tree, nullptr, hint, key, val);
+        auto *after = reinterpret_cast<RbTreeNodeBase *>(static_cast<uintptr_t>(sub_19048E0(hint)));
+        if (g4_std::string::compare_str(key, &reinterpret_cast<StringHudElemRbNode *>(after)->key) < 0)
+        {
+            if (hint->right == nullptr)
+                return RbTreeInsertHudElemNode(tree, nullptr, hint, key, val);
+            return RbTreeInsertHudElemNode(tree, after, after, key, val);
+        }
+        return RbTreeInsertUniqueHudElem(tree, key, val);
+    }
+
+    return hintNode;
+}
+
+StringHudElemRbNode *RbTreeFindHudElem(RbTreeHeaderRaw *tree, const CowStrRaw *key)
+{
+    RbTreeNodeBase *cur = tree->header.parent;
+    RbTreeNodeBase *candidate = &tree->header;
+    while (cur != nullptr)
+    {
+        if (g4_std::string::compare_str(&reinterpret_cast<StringHudElemRbNode *>(cur)->key, key) >= 0)
+        {
+            candidate = cur;
+            cur = cur->left;
+        }
+        else
+        {
+            cur = cur->right;
+        }
+    }
+    if (candidate == &tree->header ||
+        g4_std::string::compare_str(key, &reinterpret_cast<StringHudElemRbNode *>(candidate)->key) < 0)
+    {
+        return nullptr;
+    }
+    return reinterpret_cast<StringHudElemRbNode *>(candidate);
+}
+
+// Binary VA: 0x7f9b40 — map<string, HudElement*>::operator[]
+HudElement *&RbTreeLookupOrInsertHudElem(RbTreeHeaderRaw *tree, const CowStrRaw *key)
+{
+    RbTreeNodeBase *cur = tree->header.parent;
+    RbTreeNodeBase *lower = &tree->header;
+    while (cur != nullptr)
+    {
+        if (g4_std::string::compare_str(&reinterpret_cast<StringHudElemRbNode *>(cur)->key, key) >= 0)
+        {
+            lower = cur;
+            cur = cur->left;
+        }
+        else
+        {
+            cur = cur->right;
+        }
+    }
+
+    if (lower == &tree->header ||
+        g4_std::string::compare_str(key, &reinterpret_cast<StringHudElemRbNode *>(lower)->key) < 0)
+    {
+        lower = &RbTreeInsertHintHudElem(tree, lower, key, nullptr)->base;
+    }
+
+    return reinterpret_cast<StringHudElemRbNode *>(lower)->value;
+}
+
+// Binary VA: 0x7f57d0 — _Rb_tree<string, pair<const string, bool (SwfHud::*)()>>::_M_insert_
+StringCallbackRbNode *RbTreeInsertCallbackNode(RbTreeHeaderRaw *tree, RbTreeNodeBase *hintLeft,
+                                               RbTreeNodeBase *parent, const CowStrRaw *key,
+                                               uint32_t mfnLo, uint32_t mfnHi)
+{
+    bool insertLeft = true;
+    if (hintLeft == nullptr && parent != &tree->header)
+        insertLeft = (g4_std::string::compare_str(key, &reinterpret_cast<StringCallbackRbNode *>(parent)->key) < 0);
+
+    auto *node = reinterpret_cast<StringCallbackRbNode *>(static_cast<uintptr_t>(opNew(sizeof(StringCallbackRbNode))));
+    g4_std::string::construct_copy(&node->key, key);
+    node->mfnLo = mfnLo;
+    node->mfnHi = mfnHi;
+    sub_1904970(insertLeft ? 1 : 0, node, parent, &tree->header);
+    ++tree->count;
+    return node;
+}
+
+// Binary VA: 0x7f9730 — _Rb_tree<string, pair<const string, bool (SwfHud::*)()>>::_M_insert_unique
+StringCallbackRbNode *RbTreeInsertUniqueCallback(RbTreeHeaderRaw *tree, const CowStrRaw *key,
+                                                 uint32_t mfnLo, uint32_t mfnHi)
+{
+    RbTreeNodeBase *cur = tree->header.parent;
+    RbTreeNodeBase *parent = &tree->header;
+    bool comp = true;
+
+    while (cur != nullptr)
+    {
+        parent = cur;
+        comp = (g4_std::string::compare_str(key, &reinterpret_cast<StringCallbackRbNode *>(cur)->key) < 0);
+        cur = comp ? cur->left : cur->right;
+    }
+
+    RbTreeNodeBase *checkNode = parent;
+    if (comp)
+    {
+        if (parent == tree->header.left)
+            return RbTreeInsertCallbackNode(tree, nullptr, parent, key, mfnLo, mfnHi);
+        checkNode = reinterpret_cast<RbTreeNodeBase *>(static_cast<uintptr_t>(sub_19048F0(parent)));
+    }
+
+    if (g4_std::string::compare_str(&reinterpret_cast<StringCallbackRbNode *>(checkNode)->key, key) < 0)
+        return RbTreeInsertCallbackNode(tree, nullptr, parent, key, mfnLo, mfnHi);
+
+    return reinterpret_cast<StringCallbackRbNode *>(checkNode);
+}
+
+StringCallbackRbNode *RbTreeFindCallback(RbTreeHeaderRaw *tree, const CowStrRaw *key)
+{
+    RbTreeNodeBase *cur = tree->header.parent;
+    RbTreeNodeBase *candidate = &tree->header;
+    while (cur != nullptr)
+    {
+        if (g4_std::string::compare_str(&reinterpret_cast<StringCallbackRbNode *>(cur)->key, key) >= 0)
+        {
+            candidate = cur;
+            cur = cur->left;
+        }
+        else
+        {
+            cur = cur->right;
+        }
+    }
+    if (candidate == &tree->header ||
+        g4_std::string::compare_str(key, &reinterpret_cast<StringCallbackRbNode *>(candidate)->key) < 0)
+    {
+        return nullptr;
+    }
+    return reinterpret_cast<StringCallbackRbNode *>(candidate);
+}
+
+// Binary VA: 0x7fbdd0 — _Rb_tree<pair<string,string>, ...>::_M_insert_
+StringPairCharRbNode *RbTreeInsertCachedCharNode(RbTreeHeaderRaw *tree, RbTreeNodeBase *hintLeft,
+                                                 RbTreeNodeBase *parent, const StringPairKeyRaw *key,
+                                                 const SwfCharacterHandleRaw *val)
+{
+    bool insertLeft = true;
+    if (hintLeft == nullptr && parent != &tree->header)
+        insertLeft = (CompareStringPair(*key, reinterpret_cast<StringPairCharRbNode *>(parent)->key) < 0);
+
+    auto *node = reinterpret_cast<StringPairCharRbNode *>(static_cast<uintptr_t>(opNew(sizeof(StringPairCharRbNode))));
+    g4_std::string::construct_copy(&node->key.first, &key->first);
+    g4_std::string::construct_copy(&node->key.second, &key->second);
+    CopyCharacterHandle(&node->value, val);
+    sub_1904970(insertLeft ? 1 : 0, node, parent, &tree->header);
+    ++tree->count;
+    return node;
+}
+
+// Binary VA: 0x7fbf20 — _Rb_tree<pair<string,string>, ...>::_M_insert_unique
+StringPairCharRbNode *RbTreeInsertUniqueCachedChar(RbTreeHeaderRaw *tree, const StringPairKeyRaw *key,
+                                                   const SwfCharacterHandleRaw *val)
+{
+    RbTreeNodeBase *cur = tree->header.parent;
+    RbTreeNodeBase *parent = &tree->header;
+    bool comp = true;
+
+    while (cur != nullptr)
+    {
+        parent = cur;
+        comp = (CompareStringPair(*key, reinterpret_cast<StringPairCharRbNode *>(cur)->key) < 0);
+        cur = comp ? cur->left : cur->right;
+    }
+
+    RbTreeNodeBase *checkNode = parent;
+    if (comp)
+    {
+        if (parent == tree->header.left)
+            return RbTreeInsertCachedCharNode(tree, nullptr, parent, key, val);
+        checkNode = reinterpret_cast<RbTreeNodeBase *>(static_cast<uintptr_t>(sub_19048F0(parent)));
+    }
+
+    if (CompareStringPair(reinterpret_cast<StringPairCharRbNode *>(checkNode)->key, *key) < 0)
+        return RbTreeInsertCachedCharNode(tree, nullptr, parent, key, val);
+
+    return reinterpret_cast<StringPairCharRbNode *>(checkNode);
+}
+
+// Binary VA: 0x7fc080 — map<pair<string,string>, CharacterHandle>::operator[]
+SwfCharacterHandleRaw *RbTreeLookupOrInsertCachedChar(RbTreeHeaderRaw *tree, const StringPairKeyRaw *key)
+{
+    RbTreeNodeBase *cur = tree->header.parent;
+    RbTreeNodeBase *lower = &tree->header;
+    while (cur != nullptr)
+    {
+        if (CompareStringPair(reinterpret_cast<StringPairCharRbNode *>(cur)->key, *key) >= 0)
+        {
+            lower = cur;
+            cur = cur->left;
+        }
+        else
+        {
+            cur = cur->right;
+        }
+    }
+
+    if (lower != &tree->header &&
+        CompareStringPair(*key, reinterpret_cast<StringPairCharRbNode *>(lower)->key) >= 0)
+    {
+        return &reinterpret_cast<StringPairCharRbNode *>(lower)->value;
+    }
+
+    SwfCharacterHandleRaw emptyHandle{};
+    gameswf::CharacterHandle::Construct(reinterpret_cast<gameswf::CharacterHandle::Self *>(&emptyHandle), nullptr);
+
+    StringPairCharRbNode *inserted = nullptr;
+    if (lower == &tree->header)
+    {
+        if (tree->count != 0 &&
+            CompareStringPair(reinterpret_cast<StringPairCharRbNode *>(tree->header.right)->key, *key) < 0)
+        {
+            inserted = RbTreeInsertCachedCharNode(tree, nullptr, tree->header.right, key, &emptyHandle);
+        }
+        else
+        {
+            inserted = RbTreeInsertUniqueCachedChar(tree, key, &emptyHandle);
+        }
+    }
+    else if (CompareStringPair(*key, reinterpret_cast<StringPairCharRbNode *>(lower)->key) < 0)
+    {
+        if (lower == tree->header.left)
+        {
+            inserted = RbTreeInsertCachedCharNode(tree, lower, lower, key, &emptyHandle);
+        }
+        else
+        {
+            auto *before = reinterpret_cast<RbTreeNodeBase *>(static_cast<uintptr_t>(sub_1904940(lower)));
+            if (CompareStringPair(reinterpret_cast<StringPairCharRbNode *>(before)->key, *key) < 0)
+            {
+                inserted = (before->right == nullptr)
+                    ? RbTreeInsertCachedCharNode(tree, nullptr, before, key, &emptyHandle)
+                    : RbTreeInsertCachedCharNode(tree, lower, lower, key, &emptyHandle);
+            }
+            else
+            {
+                inserted = RbTreeInsertUniqueCachedChar(tree, key, &emptyHandle);
+            }
+        }
+    }
+    else
+    {
+        inserted = RbTreeInsertUniqueCachedChar(tree, key, &emptyHandle);
+    }
+
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&emptyHandle));
+    return &inserted->value;
+}
+
+// ----------------------------------------------------------------------------
+// Matrix transform helper (0x81a520)
+// ----------------------------------------------------------------------------
+
+// Binary VA: 0x81a520
+void TransformMatrix4x4(float *outMat, const float *inMat, int32_t mode)
+{
+    switch (mode)
+    {
+    case 1:
+        std::memcpy(outMat, inMat, 16 * sizeof(float));
+        break;
+    case 2:
+        std::memset(outMat, 0, 16 * sizeof(float));
+        outMat[0] = 1.0f;
+        outMat[5] = 1.0f;
+        outMat[10] = 1.0f;
+        outMat[15] = 1.0f;
+        break;
+    case 3:
+        for (int row = 0; row < 4; ++row)
+            for (int col = 0; col < 4; ++col)
+                outMat[col * 4 + row] = inMat[row * 4 + col];
+        break;
+    case 4:
+        if (static_cast<uint8_t>(sub_5F6220(const_cast<float *>(inMat), outMat)) == 0)
+            std::memset(outMat, 0, 16 * sizeof(float));
+        break;
+    case 5:
+        if (static_cast<uint8_t>(sub_5F6220(const_cast<float *>(inMat), outMat)) == 0)
+        {
+            std::memset(outMat, 0, 16 * sizeof(float));
+        }
+        else
+        {
+            for (int row = 0; row < 4; ++row)
+                for (int col = row + 1; col < 4; ++col)
+                {
+                    float tmp = outMat[row * 4 + col];
+                    outMat[row * 4 + col] = outMat[col * 4 + row];
+                    outMat[col * 4 + row] = tmp;
+                }
+        }
+        break;
+    case 6:
+        std::memset(outMat, 0, 16 * sizeof(float));
+        break;
+    default:
+        break;
+    }
+}
+
+// ----------------------------------------------------------------------------
+// Internal SwfHud touch/projection helpers
+// ----------------------------------------------------------------------------
+
+void SetTouchedTargetImpl(Game::SwfHud *hud, int32_t controllerId,
+                          const void *charHandle, bool isActive)
+{
+    auto *tree = reinterpret_cast<RbTreeHeaderRaw *>(&hud->m_touchedTargets);
+    IntPtrRbNode *node = RbTreeFindInt(tree, controllerId);
+    if (node == nullptr || node->value == nullptr)
+        return;
+
+    SwfCharacterHandleRaw copy{};
+    CopyCharacterHandle(&copy, charHandle);
+    gameswf::CharacterHandle::opAssign(
+        reinterpret_cast<gameswf::CharacterHandle::Self *>(&node->value->m_target),
+        reinterpret_cast<gameswf::CharacterHandle::Self *>(&copy));
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&copy));
+    node->value->m_isActive = isActive;
+}
+
+bool InvokeRegisteredCallback(Game::SwfHud *hud, gameswf::CharacterHandle::Self *charHandle)
+{
+    const char *rawName = gameswf::CharacterHandle::getName(charHandle);
+    const char *elemName = SwfStringCStr(rawName);
+    if (elemName == nullptr || *elemName == '\0')
+        return false;
+
+    CowStrRaw key{};
+    g4_std::string::construct_from_cstr(&key, elemName);
+    auto *tree = reinterpret_cast<RbTreeHeaderRaw *>(&hud->m_callbacks);
+    StringCallbackRbNode *node = RbTreeFindCallback(tree, &key);
+    g4_std::string::Destroy(&key);
+
+    if (node == nullptr || node->mfnLo == 0)
+        return false;
+
+    using MemberFn = int (*)(uint32_t);
+    auto fnAddr = static_cast<uintptr_t>(node->mfnLo);
+    auto *adjustedThis = reinterpret_cast<uint32_t *>(reinterpret_cast<uint8_t *>(hud) + node->mfnHi);
+    MemberFn fn = reinterpret_cast<MemberFn>(fnAddr);
+    if (fnAddr < 0x10000u && (fnAddr & 1u) != 0)
+        fn = *reinterpret_cast<MemberFn *>(*adjustedThis + fnAddr - 1u);
+
+    return static_cast<uint8_t>(fn(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(adjustedThis)))) != 0;
+}
+
+void OnMouseMoveEvent(const gameswf::ASNativeEventState::Self *eventState);
+void OnMouseUpEvent(const gameswf::ASNativeEventState::Self *eventState);
+void OnMouseDownEvent(const gameswf::ASNativeEventState::Self *eventState);
+
+void BindTouchListenersImpl(Game::SwfHud *hud, gameswf::CharacterHandle::Self *charHandle, bool isStage)
+{
+    if (isStage)
+    {
+        SwfStringRaw evName{};
+        AssignSwfString(evName, "mouseUp");
+        gameswf::CharacterHandle::addEventListener(
+            charHandle, reinterpret_cast<const gameswf::String::Self *>(&evName),
+            OnMouseUpEvent, hud, true, 10);
+        FreeSwfString(evName);
+    }
+    else
+    {
+        SwfStringRaw upName{};
+        AssignSwfString(upName, "mouseUp");
+        gameswf::CharacterHandle::addEventListener(
+            charHandle, reinterpret_cast<const gameswf::String::Self *>(&upName),
+            OnMouseUpEvent, hud, false, 0);
+        FreeSwfString(upName);
+
+        SwfStringRaw downName{};
+        AssignSwfString(downName, "mouseDown");
+        gameswf::CharacterHandle::addEventListener(
+            charHandle, reinterpret_cast<const gameswf::String::Self *>(&downName),
+            OnMouseDownEvent, hud, false, 0);
+        FreeSwfString(downName);
+    }
+
+    SwfStringRaw moveName{};
+    AssignSwfString(moveName, "mouseMove");
+    gameswf::CharacterHandle::addEventListener(
+        charHandle, reinterpret_cast<const gameswf::String::Self *>(&moveName),
+        OnMouseMoveEvent, hud, false, 0);
+    FreeSwfString(moveName);
+}
+
+// Binary VA: 0x7fb630
+void OnMouseMoveEvent(const gameswf::ASNativeEventState::Self *eventState)
+{
+    auto *hud = *reinterpret_cast<Game::SwfHud *const *>(reinterpret_cast<const uint8_t *>(eventState) + 44);
+    if (hud == nullptr)
+        return;
+
+    const int32_t controllerId = GetEventControllerId(eventState);
+
+    SwfCharacterHandleRaw touchedHandle{};
+    gameswf::CharacterHandle::Construct(reinterpret_cast<gameswf::CharacterHandle::Self *>(&touchedHandle), nullptr);
+    hud->SetTouchedTarget(controllerId, &touchedHandle);
+
+    if (gameswf::CharacterHandle::isValid(reinterpret_cast<gameswf::CharacterHandle::Self *>(&touchedHandle)))
+    {
+        SwfStringRaw targetKey{};
+        AssignSwfString(targetKey, "currentTarget");
+        SwfASValueRaw targetVal{};
+        targetVal.type = 0;
+        targetVal.flags = 0;
+        const auto *eventObj = reinterpret_cast<const uint8_t *>(eventState) + 28;
+        gameswf::ASValue::getMember(
+            reinterpret_cast<gameswf::ASValue::Self *>(const_cast<uint8_t *>(eventObj)),
+            reinterpret_cast<const gameswf::String::Self *>(&targetKey),
+            reinterpret_cast<gameswf::ASValue::Self *>(&targetVal));
+
+        SwfCharacterHandleRaw currentTarget{};
+        gameswf::CharacterHandle::Construct(
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&currentTarget),
+            reinterpret_cast<const gameswf::ASValue::Self *>(&targetVal));
+        gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&targetVal));
+        FreeSwfString(targetKey);
+
+        bool dispatchMove = true;
+        if (gameswf::CharacterHandle::opNe(
+                reinterpret_cast<gameswf::CharacterHandle::Self *>(&currentTarget),
+                reinterpret_cast<const gameswf::CharacterHandle::Self *>(&touchedHandle)))
+        {
+            const char *targetName = SwfStringCStr(
+                gameswf::CharacterHandle::getName(reinterpret_cast<gameswf::CharacterHandle::Self *>(&currentTarget)));
+            if (std::strcmp(targetName, "stage") != 0)
+                dispatchMove = false;
+        }
+
+        if (dispatchMove)
+        {
+            SwfCharacterHandleRaw lookupCopy{};
+            CopyCharacterHandle(&lookupCopy, &touchedHandle);
+            HudElement *elem = hud->FindHudElementByCharacter(&lookupCopy);
+            gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&lookupCopy));
+
+            if (elem != nullptr && G4_VCALL<uint8_t>(elem, 32) != 0)
+                G4_VCALL<void>(elem, 48, controllerId);
+        }
+
+        gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&currentTarget));
+    }
+
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&touchedHandle));
+}
+
+// Binary VA: 0x7fbb10 (migrated from g4r_7fbb10)
+void OnMouseUpEvent(const gameswf::ASNativeEventState::Self *eventState)
+{
+    auto *hud = *reinterpret_cast<Game::SwfHud *const *>(reinterpret_cast<const uint8_t *>(eventState) + 44);
+    if (hud == nullptr)
+        return;
+
+    const int32_t controllerId = GetEventControllerId(eventState);
+
+    SwfCharacterHandleRaw touchedHandle{};
+    gameswf::CharacterHandle::Construct(reinterpret_cast<gameswf::CharacterHandle::Self *>(&touchedHandle), nullptr);
+    hud->SetTouchedTarget(controllerId, &touchedHandle);
+
+    SwfCharacterHandleRaw lookupCopy{};
+    CopyCharacterHandle(&lookupCopy, &touchedHandle);
+    HudElement *elem = hud->FindHudElementByCharacter(&lookupCopy);
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&lookupCopy));
+
+    if (elem != nullptr)
+        G4_VCALL<void>(elem, 52, controllerId);
+
+    SwfCharacterHandleRaw emptyHandle{};
+    gameswf::CharacterHandle::Construct(reinterpret_cast<gameswf::CharacterHandle::Self *>(&emptyHandle), nullptr);
+    SetTouchedTargetImpl(hud, controllerId, &emptyHandle, false);
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&emptyHandle));
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&touchedHandle));
+}
+
+// Binary VA: 0x8096b0
+void OnMouseDownEvent(const gameswf::ASNativeEventState::Self *eventState)
+{
+    auto *hud = *reinterpret_cast<Game::SwfHud *const *>(reinterpret_cast<const uint8_t *>(eventState) + 44);
+    SwfManager::MenuInfo *topMenu = SwfManager::GetInstance()->GetTopMenuInfo();
+    if (hud == nullptr || topMenu == nullptr || topMenu->m_menuId != static_cast<uint32_t>(kHudMenuId))
+        return;
+
+    const int32_t controllerId = GetEventControllerId(eventState);
+
+    SwfCharacterHandleRaw stageHandle{};
+    hud->FindOrCacheCharacter(&stageHandle, "stage", nullptr);
+    if (gameswf::CharacterHandle::isValid(reinterpret_cast<gameswf::CharacterHandle::Self *>(&stageHandle)))
+        BindTouchListenersImpl(hud, reinterpret_cast<gameswf::CharacterHandle::Self *>(&stageHandle), true);
+
+    SwfCharacterHandleRaw targetHandle{};
+    gameswf::CharacterHandle::Construct(reinterpret_cast<gameswf::CharacterHandle::Self *>(&targetHandle), nullptr);
+
+    SwfStringRaw targetKey{};
+    AssignSwfString(targetKey, "currentTarget");
+    SwfASValueRaw targetVal{};
+    targetVal.type = 0;
+    targetVal.flags = 0;
+    const auto *eventObj = reinterpret_cast<const uint8_t *>(eventState) + 28;
+    gameswf::ASValue::getMember(
+        reinterpret_cast<gameswf::ASValue::Self *>(const_cast<uint8_t *>(eventObj)),
+        reinterpret_cast<const gameswf::String::Self *>(&targetKey),
+        reinterpret_cast<gameswf::ASValue::Self *>(&targetVal));
+
+    SwfCharacterHandleRaw parsedTarget{};
+    gameswf::CharacterHandle::Construct(
+        reinterpret_cast<gameswf::CharacterHandle::Self *>(&parsedTarget),
+        reinterpret_cast<const gameswf::ASValue::Self *>(&targetVal));
+    gameswf::CharacterHandle::opAssign(
+        reinterpret_cast<gameswf::CharacterHandle::Self *>(&targetHandle),
+        reinterpret_cast<gameswf::CharacterHandle::Self *>(&parsedTarget));
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&parsedTarget));
+    gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&targetVal));
+    FreeSwfString(targetKey);
+
+    SetTouchedTargetImpl(hud, controllerId, &targetHandle, true);
+
+    SwfCharacterHandleRaw lookupCopy{};
+    CopyCharacterHandle(&lookupCopy, &targetHandle);
+    HudElement *elem = hud->FindHudElementByCharacter(&lookupCopy);
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&lookupCopy));
+
+    bool handled = false;
+    if (elem != nullptr)
+    {
+        if (G4_VCALL<uint8_t>(elem, 32) != 0)
+            G4_VCALL<void>(elem, 20);
+        handled = true;
+    }
+    else if (InvokeRegisteredCallback(hud, reinterpret_cast<gameswf::CharacterHandle::Self *>(&targetHandle)))
+    {
+        handled = true;
+    }
+
+    if (handled)
+    {
+        gameswf::ASNativeEventState::stopImmediatePropagation(
+            const_cast<gameswf::ASNativeEventState::Self *>(eventState));
+    }
+
+    OnMouseMoveEvent(eventState);
+
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&targetHandle));
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&stageHandle));
+}
+
+// Binary VA: 0x8020e0 (migrated from g4r_8020e0)
+void ConstructSwfHud(Game::SwfHud *hud)
+{
+    auto *words = reinterpret_cast<uint32_t *>(hud);
+    words[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205B6A8));
+    gameswf::FlashFX::Construct(reinterpret_cast<gameswf::FlashFX::Self *>(words + 1));
+
+    words[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205B448));
+    words[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205B4A4));
+    words[86] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_205B4FC));
+
+    InitEmptyRbTree(hud->m_hudElements);
+    InitEmptyRbTree(hud->m_touchedTargets);
+    InitEmptyRbTree(hud->m_cachedCharacters);
+    InitEmptyRbTree(hud->m_callbacks);
+
+    hud->m_word1D8 = 0;
+    hud->m_word1DC = 0;
+    hud->m_renderer = nullptr;
+    hud->m_bounds[0] = kDefaultHudClampLeft;
+    hud->m_bounds[1] = kDefaultHudClampRight;
+    hud->m_bounds[2] = kDefaultHudClampTop;
+    hud->m_bounds[3] = kDefaultHudClampBottom;
+    hud->m_renderer = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_B97E20()));
+}
+
+// Binary VA: 0x80aad0 — projects a 3D world point to 2D integer screen pixels for `camera`.
+int32_t *ProjectWorldPointToScreenPixels(Game::SwfHud *hud, int32_t outXY[2],
+                                         const G4Vec3f *worldPos, void *camera, bool clampBehindCamera)
+{
+    if (camera == nullptr || hud->m_renderer == nullptr)
+    {
+        outXY[0] = kOffscreenInvalidCoord;
+        outXY[1] = kOffscreenInvalidCoord;
+        return outXY;
+    }
+
+    auto *viewport = **reinterpret_cast<int32_t ***>(reinterpret_cast<uint8_t *>(hud->m_renderer) + 300);
+    const int32_t vpLeft = viewport[5];
+    const int32_t vpTop = viewport[6];
+    const int32_t vpRight = viewport[7];
+    const int32_t vpBottom = viewport[8];
+
+    float offsetMat[16] = {};
+    offsetMat[0] = 1.0f;
+    offsetMat[5] = 1.0f;
+    offsetMat[10] = 1.0f;
+    offsetMat[15] = 1.0f;
+
+    float pt[3] = { worldPos->x, worldPos->y, worldPos->z };
+    float extraOffsetX = 0.0f;
+
+    if (clampBehindCamera)
+    {
+        float camPos[3] = {};
+        const auto *camBytes = static_cast<const uint8_t *>(camera);
+        if ((camBytes[245] & 8) != 0)
+        {
+            const auto *bbox = reinterpret_cast<const float *>(static_cast<uintptr_t>(G4_VCALL<int>(camera, 64)));
+            camPos[0] = (bbox[3] + bbox[0]) * 0.5f;
+            camPos[1] = (bbox[4] + bbox[1]) * 0.5f;
+            camPos[2] = (bbox[5] + bbox[2]) * 0.5f;
+        }
+        else
+        {
+            const auto *absMat = reinterpret_cast<const float *>(static_cast<uintptr_t>(G4_VCALL<int>(camera, 72)));
+            camPos[0] = absMat[12];
+            camPos[1] = absMat[13];
+            camPos[2] = absMat[14];
+        }
+
+        const float dx = worldPos->x - camPos[0];
+        const float dy = worldPos->y - camPos[1];
+        const float dz = worldPos->z - camPos[2];
+
+        const auto *frustum = reinterpret_cast<const float *>(static_cast<uintptr_t>(G4_VCALL<int>(camera, 356)));
+        const float plane1Dot = dx * frustum[11] + dy * frustum[12] + dz * frustum[13];
+        bool reflected = false;
+        if (plane1Dot > 0.0f)
+        {
+            const auto *f2 = reinterpret_cast<const float *>(static_cast<uintptr_t>(G4_VCALL<int>(camera, 356)));
+            pt[0] = f2[12];
+            pt[1] = -f2[11];
+            pt[2] = 0.0f;
+            reflected = true;
+        }
+        else
+        {
+            const auto *f2 = reinterpret_cast<const float *>(static_cast<uintptr_t>(G4_VCALL<int>(camera, 356)));
+            const float plane2Dot = dx * f2[15] + dy * f2[16] + dz * f2[17];
+            if (plane2Dot > 0.0f)
+            {
+                const auto *f3 = reinterpret_cast<const float *>(static_cast<uintptr_t>(G4_VCALL<int>(camera, 356)));
+                pt[0] = -f3[16];
+                pt[1] = f3[15];
+                pt[2] = 0.0f;
+                reflected = true;
+            }
+        }
+
+        if (reflected)
+        {
+            sub_5ED3D0(pt);
+            const float horizDist = std::sqrt(dx * dx + dy * dy);
+            pt[0] = pt[0] * horizDist + camPos[0];
+            pt[1] = pt[1] * horizDist + camPos[1];
+            pt[2] = dz + camPos[2];
+            const auto *camConfig = static_cast<const float *>(sub_5F2A60());
+            extraOffsetX = -camConfig[83];
+        }
+    }
+
+    const auto *projMatSrc = reinterpret_cast<const float *>(static_cast<uintptr_t>(G4_VCALL<int>(camera, 292)));
+    float projMat[16];
+    TransformMatrix4x4(projMat, projMatSrc, 1);
+
+    offsetMat[12] = extraOffsetX;
+    offsetMat[13] = 0.0f;
+    offsetMat[14] = 0.0f;
+
+    const auto *viewMat = reinterpret_cast<const float *>(static_cast<uintptr_t>(G4_VCALL<int>(camera, 288)));
+    float offsetView[16];
+    Matrix4x4Multiply(offsetView, offsetMat, viewMat);
+
+    float viewProj[16];
+    Matrix4x4Multiply(viewProj, offsetView, projMat);
+
+    float clipW = pt[0] * viewProj[3] + pt[1] * viewProj[7] + viewProj[15] + pt[2] * viewProj[11];
+    if (clipW < 0.0f)
+    {
+        if (!clampBehindCamera)
+        {
+            outXY[0] = kBehindCameraCoord;
+            outXY[1] = kBehindCameraCoord;
+            return outXY;
+        }
+        clipW = -clipW;
+    }
+
+    const float invW = (clipW != 0.0f) ? (1.0f / clipW) : 1.0f;
+    const float clipX = pt[0] * viewProj[0] + pt[1] * viewProj[4] + viewProj[12] + pt[2] * viewProj[8];
+    const float clipY = pt[0] * viewProj[1] + pt[1] * viewProj[5] + viewProj[13] + pt[2] * viewProj[9];
+
+    const int32_t halfW = static_cast<int32_t>(static_cast<float>(vpRight - vpLeft) * 0.5f);
+    const int32_t halfH = static_cast<int32_t>(static_cast<float>(vpBottom - vpTop) * 0.5f);
+
+    outXY[0] = halfW + static_cast<int32_t>((static_cast<float>(halfW) * clipX) * invW + 0.5f);
+    outXY[1] = halfH - static_cast<int32_t>((static_cast<float>(halfH) * clipY) * invW + 0.5f);
+    return outXY;
+}
 
 } // namespace
 
@@ -59,41 +1333,236 @@ static_assert(offsetof(Game::SwfHud, m_bounds) == 484, "SwfHud::m_bounds @ +484"
 // ============================================================================
 // 1. SwfHostInterface
 // ============================================================================
-SwfHostInterface::~SwfHostInterface() = default; // D1 0x774460, D0 0x779ad0
 
-int SwfHostInterface::getPreferedFace() {
+// Binary VA: 0x774460 (D1) / 0x779ad0 (D0)
+SwfHostInterface::~SwfHostInterface() = default;
+
+// Binary VA: 0x77b260
+int SwfHostInterface::getPreferedFace()
+{
     return sub_77B260();
 }
 
-G4Sret12 SwfHostInterface::getListOfFaces() {
+// Binary VA: 0x7bd380
+G4Sret12 SwfHostInterface::getListOfFaces()
+{
     G4Sret12 ret{};
     sub_7BD380(ret.w);
     return ret;
 }
 
-G4GameSwfPtrSret SwfHostInterface::getTexture(const void *name, void *ctx) {
+// Binary VA: 0x79c460 (migrated from g4r_79c460)
+G4GameSwfPtrSret SwfHostInterface::getTexture(const void *name, void *ctx)
+{
     (void)ctx;
+    const char *texName = static_cast<const char *>(name);
     G4GameSwfPtrSret ret;
-    g4r_79c460(&ret.v, this,
-               const_cast<char *>(static_cast<const char *>(name)));
+    ret.v = 0u;
+
+    auto *driver = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(sub_B97E20()));
+    int32_t savedFlag = 0;
+    uint8_t hadFlag = 0;
+    if (driver != nullptr && (driver[240] & 1) != 0)
+    {
+        G4_VCALL<void>(driver, 156, 1, 0);
+        savedFlag = 1;
+        hadFlag = 1;
+    }
+
+    CowStrRaw lookupName{};
+    g4_std::string::construct_from_cstr(&lookupName, texName);
+    const bool useLowRes = ShouldUseLowResAtlas(texName);
+    if (useLowRes)
+    {
+        const uint32_t extPos = sub_1937F30(
+            reinterpret_cast<int *>(&lookupName), ".tga", 0xFFFFFFFFu, 4u);
+        if (extPos != 0xFFFFFFFFu)
+        {
+            sub_19394C0(
+                reinterpret_cast<const void **>(&lookupName),
+                extPos,
+                reinterpret_cast<int *>(const_cast<char *>("_low")),
+                4u);
+        }
+    }
+
+    int texPtr = 0;
+    {
+        int fetchedTex = 0;
+        auto *texMgr = reinterpret_cast<char *>(static_cast<uintptr_t>(sub_B97E40()));
+        glitch::video::CTextureManager::getTexture(
+            reinterpret_cast<glitch::video::CTextureManager::Self *>(&fetchedTex),
+            texMgr, lookupName.m_data, nullptr);
+        AssignIntrusiveTexture(texPtr, fetchedTex);
+        sub_5ED480(&fetchedTex);
+    }
+
+    if (texPtr == 0 && useLowRes)
+    {
+        int fallbackTex = 0;
+        auto *texMgr = reinterpret_cast<char *>(static_cast<uintptr_t>(sub_B97E40()));
+        glitch::video::CTextureManager::getTexture(
+            reinterpret_cast<glitch::video::CTextureManager::Self *>(&fallbackTex),
+            texMgr, texName, nullptr);
+        AssignIntrusiveTexture(texPtr, fallbackTex);
+        sub_5ED480(&fallbackTex);
+    }
+
+    if (texPtr != 0)
+    {
+        glitch::video::ITexture::setMinFilter(texPtr, 1);
+    }
+    else
+    {
+        uintptr_t app = static_cast<uintptr_t>(dword_20DDDC0);
+        uintptr_t renderSubsystem = *reinterpret_cast<uint32_t *>(app + 832);
+        uintptr_t videoDriver = *reinterpret_cast<uint32_t *>(renderSubsystem + 8);
+        int texMgr = *reinterpret_cast<int *>(videoDriver + 456);
+        int placeholder = glitch::video::CTextureManager::getPlaceHolder(texMgr, 0, 1);
+        AssignIntrusiveTexture(texPtr, placeholder);
+    }
+
+    ret.v = static_cast<uint32_t>(texPtr);
+    if (texPtr != 0)
+        __sync_add_and_fetch(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(texPtr) + 4), 1);
+
+    sub_5ED480(&texPtr);
+    g4_std::string::Destroy(&lookupName);
+
+    if (driver != nullptr && hadFlag != (driver[240] & 1))
+        G4_VCALL<void>(driver, 156, 1, savedFlag);
+
     return ret;
 }
 
-G4GameSwfPtrSret SwfHostInterface::v_getTexture(const void *name, void *ctx) {
+// Binary VA: 0x79c7d0 (migrated from g4r_79c7d0)
+G4GameSwfPtrSret SwfHostInterface::v_getTexture(const void *name, void *ctx)
+{
     (void)ctx;
+    const char *texName = static_cast<const char *>(name);
     G4GameSwfPtrSret ret;
-    g4r_79c7d0(&ret.v, this,
-               const_cast<char *>(static_cast<const char *>(name)));
+    ret.v = 0u;
+
+    if (texName == nullptr || *texName == '\0')
+        return ret;
+
+    auto *driver = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(sub_B97E20()));
+    int32_t savedFlag = 0;
+    uint8_t hadFlag = 0;
+    if (driver != nullptr && (driver[240] & 1) != 0)
+    {
+        G4_VCALL<void>(driver, 156, 1, 0);
+        savedFlag = 1;
+        hadFlag = 1;
+    }
+
+    CowStrRaw lookupName{};
+    g4_std::string::construct_from_cstr(&lookupName, texName);
+    const bool useLowRes = ShouldUseLowResAtlas(texName);
+    if (useLowRes)
+    {
+        const uint32_t extPos = sub_1937F30(
+            reinterpret_cast<int *>(&lookupName), ".tga", 0xFFFFFFFFu, 4u);
+        if (extPos != 0xFFFFFFFFu)
+        {
+            sub_1939670(
+                reinterpret_cast<const void **>(&lookupName),
+                extPos,
+                const_cast<char *>("_low"));
+        }
+    }
+
+    int texPtr = 0;
+    {
+        auto *texMgr = reinterpret_cast<char *>(static_cast<uintptr_t>(sub_B97E40()));
+        glitch::video::CTextureManager::getTexture(
+            reinterpret_cast<glitch::video::CTextureManager::Self *>(&texPtr),
+            texMgr, lookupName.m_data, nullptr);
+    }
+
+    if (texPtr == 0 && useLowRes)
+    {
+        int fallbackTex = 0;
+        auto *texMgr = reinterpret_cast<char *>(static_cast<uintptr_t>(sub_B97E40()));
+        glitch::video::CTextureManager::getTexture(
+            reinterpret_cast<glitch::video::CTextureManager::Self *>(&fallbackTex),
+            texMgr, texName, nullptr);
+        AssignIntrusiveTexture(texPtr, fallbackTex);
+        sub_5ED480(&fallbackTex);
+    }
+
+    CowStrRaw rawName{};
+    g4_std::string::construct_from_cstr(&rawName, texName);
+
+    if (texPtr == 0 && g4_std::string::find(reinterpret_cast<uint32_t *>(&rawName), "_profile", 0u, 8u) != -1)
+    {
+        uint32_t bufAddr = 0;
+        unsigned int bufSize = 0;
+        auto *profileMgr = static_cast<uint8_t *>(GetProfileAssetManagerSingleton());
+        sub_55D820(
+            static_cast<int>(reinterpret_cast<uintptr_t>(profileMgr + 412)),
+            static_cast<int>(reinterpret_cast<uintptr_t>(&rawName)),
+            &bufAddr,
+            &bufSize);
+        if (bufAddr != 0 && bufSize != 0)
+        {
+            int memTex = LoadTextureFromMemoryBuffer(
+                reinterpret_cast<void *>(static_cast<uintptr_t>(bufAddr)), bufSize, rawName.m_data);
+            AssignIntrusiveTexture(texPtr, memTex);
+            sub_5ED480(&memTex);
+        }
+    }
+
+    if (texPtr == 0 &&
+        (g4_std::string::find(reinterpret_cast<uint32_t *>(&rawName), "event_flag_", 0u, 11u) != -1 ||
+         sub_1937E60(reinterpret_cast<uint32_t *>(&rawName), "event_img_", 0u) != -1))
+    {
+        uint32_t bufAddr = 0;
+        unsigned int bufSize = 0;
+        auto *eventMgr = static_cast<uint8_t *>(GetEventAssetManagerSingleton());
+        sub_559FB0(
+            static_cast<int>(reinterpret_cast<uintptr_t>(eventMgr + 120)),
+            static_cast<int>(reinterpret_cast<uintptr_t>(&rawName)),
+            &bufAddr,
+            &bufSize);
+        if (bufAddr != 0 && bufSize != 0)
+        {
+            int memTex = LoadTextureFromMemoryBuffer(
+                reinterpret_cast<void *>(static_cast<uintptr_t>(bufAddr)), bufSize, rawName.m_data);
+            AssignIntrusiveTexture(texPtr, memTex);
+            sub_5ED480(&memTex);
+        }
+    }
+
+    if (texPtr != 0)
+    {
+        glitch::video::ITexture::setMinFilter(texPtr, 1);
+        ret.v = static_cast<uint32_t>(texPtr);
+        __sync_add_and_fetch(reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(texPtr) + 4), 1);
+    }
+
+    g4_std::string::Destroy(&rawName);
+    sub_5ED480(&texPtr);
+    g4_std::string::Destroy(&lookupName);
+
+    if (driver != nullptr && hadFlag != (driver[240] & 1))
+        G4_VCALL<void>(driver, 156, 1, savedFlag);
+
     return ret;
 }
 
-intptr_t SwfHostInterface::v_getFile(const void *path, const void *mode) {
-    return static_cast<intptr_t>(sub_7E5C70(this,
-                                            static_cast<const char *>(path),
-                                            static_cast<const char *>(mode)));
+// Binary VA: 0x7e5c70
+intptr_t SwfHostInterface::v_getFile(const void *path, const void *mode)
+{
+    return static_cast<intptr_t>(sub_7E5C70(
+        this,
+        static_cast<const char *>(path),
+        static_cast<const char *>(mode)));
 }
 
-void SwfHostInterface::logMessage(bool isErr, const void *msg) {
+// Binary VA: 0x7e48f0
+void SwfHostInterface::logMessage(bool isErr, const void *msg)
+{
     (void)isErr;
     (void)msg;
 }
@@ -103,9 +1572,13 @@ namespace Game {
 // ============================================================================
 // 2. Game::MenuFlashBase
 // ============================================================================
-MenuFlashBase::~MenuFlashBase() = default; // D1 0x7e6270 -> chains ~FlashFX() once
 
-void MenuFlashBase::v_onClassInitialized(void *cls) {
+// Binary VA: 0x7e6270 (D1) / 0x7e62b0 (D0)
+MenuFlashBase::~MenuFlashBase() = default;
+
+// Binary VA: 0x7c5b50
+void MenuFlashBase::v_onClassInitialized(void *cls)
+{
     sub_7C5B50(reinterpret_cast<gameswf::FlashFX::Self *>(this),
                reinterpret_cast<gameswf::ASClass::Self *>(cls));
 }
@@ -113,4545 +1586,1483 @@ void MenuFlashBase::v_onClassInitialized(void *cls) {
 // ============================================================================
 // 3. Game::SwfHud
 // ============================================================================
-void SwfHud::Initialize() {
-    g4r_809a10(this);
-}
 
-void SwfHud::Finalize() {
-    g4r_813200(this);
-}
+// Binary VA: 0x809a10 (migrated from g4r_809a10)
+void SwfHud::Initialize()
+{
+    auto *renderFx = reinterpret_cast<gameswf::RenderFX::Self *>(reinterpret_cast<uint8_t *>(this) + 4);
+    if (gameswf::RenderFX::getRoot(renderFx) == 0)
+        return;
 
-void SwfHud::ReleaseControllerId(int32_t id) {
-    sub_7FB980(reinterpret_cast<uint32_t *>(this), static_cast<int>(id));
-}
-
-void SwfHud::SetVisible(const char *name, bool vis, const char *ctx) {
-    sub_803930(this, const_cast<char *>(name), vis, const_cast<char *>(ctx));
-}
-
-bool SwfHud::IsVisible(const char *name, const char *ctx) {
-    return sub_8038B0(this, const_cast<char *>(name), const_cast<char *>(ctx)) != 0;
-}
-
-void SwfHud::CallMethod(const char *name, const char *method,
-                        const int32_t &argc, const char *ctx,
-                        const int32_t *args) {
-    g4r_8036c0(this,
-               const_cast<char *>(name),
-               reinterpret_cast<uint32_t *>(const_cast<char *>(method)),
-               const_cast<int32_t *>(&argc),
-               const_cast<char *>(ctx),
-               args);
-}
-
-void SwfHud::Execute(const char *name, bool flag, const char *arg, const char *ctx) {
-    sub_803620(this, const_cast<char *>(name), static_cast<char>(flag),
-               const_cast<char *>(arg), const_cast<char *>(ctx));
-}
-
-void SwfHud::InitElement(const char *name, const char *ctx) {
-    sub_7FC490(this, const_cast<char *>(name), const_cast<char *>(ctx));
-}
-
-void SwfHud::GlobalToLocal(const char *name, int32_t x, int32_t y,
-                           int32_t &outX, int32_t &outY, bool flag) {
-    sub_802D90(this, const_cast<char *>(name), static_cast<int>(x), static_cast<int>(y),
-               reinterpret_cast<uint32_t *>(&outX), reinterpret_cast<uint32_t *>(&outY),
-               static_cast<char>(flag));
-}
-
-void SwfHud::LocalToGlobal(const char *name, int32_t x, int32_t y,
-                           int32_t &outX, int32_t &outY, bool flag) {
-    sub_802BD0(this, const_cast<char *>(name), static_cast<int>(x), static_cast<int>(y),
-               reinterpret_cast<uint32_t *>(&outX), reinterpret_cast<uint32_t *>(&outY),
-               static_cast<char>(flag));
-}
-
-void SwfHud::SetValue(const char *name, float val, const char *prop, const char *ctx) {
-    sub_803520(this, reinterpret_cast<gameswf::Self *>(const_cast<char *>(name)),
-               val, const_cast<char *>(prop), const_cast<char *>(ctx));
-}
-
-void SwfHud::SetValue(const char *name, const char *val, const char *prop, const char *ctx) {
-    sub_803420(this, reinterpret_cast<gameswf::Self *>(const_cast<char *>(name)),
-               const_cast<char *>(val), const_cast<char *>(prop), const_cast<char *>(ctx));
-}
-
-void SwfHud::SetTransparency(const char *name, float alpha, const char *ctx) {
-    sub_8030C0(this, const_cast<char *>(name), alpha, const_cast<char *>(ctx));
-}
-
-void SwfHud::SetPosition(float x, float y, const char *name, const char *ctx) {
-    sub_802F20(this, x, y, const_cast<char *>(name), const_cast<char *>(ctx));
-}
-
-void SwfHud::RegisterTouchEvent(const char *name, HudElement *elem, const char *ctx) {
-    sub_802A30(reinterpret_cast<uint32_t *>(this), const_cast<char *>(name),
-               elem, const_cast<char *>(ctx));
-}
-
-bool SwfHud::SetWorldToScreenPosition(const G4Vec3f &pos, const char *name,
-                                      bool clamp, void *smoothVal) {
-    return g4r_80b250(reinterpret_cast<float *>(this),
-                      reinterpret_cast<float *>(const_cast<G4Vec3f *>(&pos)),
-                      name,
-                      static_cast<int32_t>(clamp),
-                      smoothVal) != 0;
-}
-
-void SwfHud::GetViewport(G4Rectf &outRect) {
-    sub_7F4890(this, reinterpret_cast<float *>(&outRect));
-}
-
-// Derived-only D1 (MUST_SPLIT from g4r_8132c0): tears down the 4 RB-tree maps;
-// C++ base chaining runs ~MenuFlashBase() -> ~FlashFX() -> ~RenderFX() + ~EventListener() + ~IGraphicHUD() ONCE.
-SwfHud::~SwfHud() {
-    auto *const self = reinterpret_cast<uint8_t *>(this);
-    uint8_t *const sentinel = self + 404;
-    for (uint8_t *node = *reinterpret_cast<uint8_t **>(self + 412); node != sentinel; node = g4_sub_1904890(node)) {
-        auto *const handle = *reinterpret_cast<gameswf::CharacterHandle::Self **>(node + 20u);
-        if (handle != nullptr) {
-            gameswf::CharacterHandle::Destroy(handle);
-            opDelete(handle);
+    // Allocate TouchedTargetInfo entries for enabled controller slots 0..3 and all slots 4..7.
+    auto *touchedTree = reinterpret_cast<RbTreeHeaderRaw *>(&m_touchedTargets);
+    for (int32_t slot = 0; slot < 8; ++slot)
+    {
+        const uint8_t slotEnabled = *(reinterpret_cast<uint8_t *>(this) + 140 + 36 * slot);
+        if (slot > 3 || slotEnabled != 0)
+        {
+            auto *info = reinterpret_cast<TouchedTargetInfo *>(
+                static_cast<uintptr_t>(sub_4EBBF0(sizeof(TouchedTargetInfo), 1)));
+            gameswf::CharacterHandle::Construct(
+                reinterpret_cast<gameswf::CharacterHandle::Self *>(&info->m_target), nullptr);
+            info->m_isActive = false;
+            RbTreeLookupOrInsertInt(touchedTree, slot) = info;
         }
-        *reinterpret_cast<void **>(node + 20u) = nullptr;
     }
+
+    // Disable mouse events on layout_guide_tl.
+    {
+        SwfASValueRaw falseVal{};
+        SetASValueBool(falseVal, false);
+        SwfStringRaw propName{};
+        AssignSwfString(propName, "mouseEnabled");
+
+        SwfCharacterHandleRaw emptyHandle{};
+        SwfCharacterHandleRaw guideHandle{};
+        gameswf::CharacterHandle::Construct(reinterpret_cast<gameswf::CharacterHandle::Self *>(&emptyHandle), nullptr);
+        gameswf::RenderFX::find(
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&guideHandle),
+            reinterpret_cast<gameswf::Root::Self **>(renderFx),
+            const_cast<char *>("layout_guide_tl"),
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&emptyHandle));
+        gameswf::CharacterHandle::setMember(
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&guideHandle),
+            reinterpret_cast<const gameswf::String::Self *>(&propName),
+            reinterpret_cast<const gameswf::ASValue::Self *>(&falseVal));
+        gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&guideHandle));
+        gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&emptyHandle));
+        FreeSwfString(propName);
+        gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&falseVal));
+    }
+
+    // Register weapon selector dec/inc button callbacks (sub_7F8910) with capture-phase mouseDown.
+    auto registerWeaponButton = [&](const char *callbackName, const char *swfPath) {
+        CowStrRaw cbKey{};
+        g4_std::string::construct_from_cstr(&cbKey, callbackName);
+
+        SwfCharacterHandleRaw emptyHandle{};
+        SwfCharacterHandleRaw btnHandle{};
+        gameswf::CharacterHandle::Construct(reinterpret_cast<gameswf::CharacterHandle::Self *>(&emptyHandle), nullptr);
+        gameswf::RenderFX::find(
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&btnHandle),
+            reinterpret_cast<gameswf::Root::Self **>(renderFx),
+            const_cast<char *>(swfPath),
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&emptyHandle));
+
+        if (gameswf::CharacterHandle::isValid(reinterpret_cast<gameswf::CharacterHandle::Self *>(&btnHandle)))
+        {
+            uint32_t *mfnSlot = g4_std::map_string_bool_SwfHud_void_08c4c9::opIndex(
+                reinterpret_cast<uint32_t *>(&m_callbacks),
+                static_cast<int>(reinterpret_cast<uintptr_t>(&cbKey)));
+            mfnSlot[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&sub_7F8910));
+            mfnSlot[1] = 0u;
+
+            SwfCharacterHandleRaw listenerHandle{};
+            CopyCharacterHandle(&listenerHandle, &btnHandle);
+            if (gameswf::CharacterHandle::isValid(reinterpret_cast<gameswf::CharacterHandle::Self *>(&listenerHandle)))
+            {
+                SwfStringRaw evName{};
+                AssignSwfString(evName, "mouseDown");
+                gameswf::CharacterHandle::addEventListener(
+                    reinterpret_cast<gameswf::CharacterHandle::Self *>(&listenerHandle),
+                    reinterpret_cast<const gameswf::String::Self *>(&evName),
+                    OnMouseDownEvent,
+                    this,
+                    true,
+                    10);
+                FreeSwfString(evName);
+            }
+            gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&listenerHandle));
+        }
+
+        gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&btnHandle));
+        gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&emptyHandle));
+        g4_std::string::Destroy(&cbKey);
+    };
+
+    registerWeaponButton("btn_dec", "WeaponSel_mc.weapons_list.btn_dec");
+    registerWeaponButton("btn_inc", "WeaponSel_mc.weapons_list.btn_inc");
+
+    // Nudge WeaponSel_mc down by 1 pixel and cache movie-to-viewport scale factors.
+    SwfCharacterHandleRaw emptyHandle{};
+    SwfCharacterHandleRaw weaponSelHandle{};
+    gameswf::CharacterHandle::Construct(reinterpret_cast<gameswf::CharacterHandle::Self *>(&emptyHandle), nullptr);
+    gameswf::RenderFX::find(
+        reinterpret_cast<gameswf::CharacterHandle::Self *>(&weaponSelHandle),
+        reinterpret_cast<gameswf::Root::Self **>(renderFx),
+        const_cast<char *>("WeaponSel_mc"),
+        reinterpret_cast<gameswf::CharacterHandle::Self *>(&emptyHandle));
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&emptyHandle));
+
+    SwfStringRaw getYKey{};
+    AssignSwfString(getYKey, "y");
+    SwfASValueRaw currentY{};
+    gameswf::CharacterHandle::getMember(
+        reinterpret_cast<gameswf::CharacterHandle::Self *>(&currentY),
+        reinterpret_cast<const gameswf::String::Self *>(&weaponSelHandle),
+        reinterpret_cast<gameswf::String::Self *>(&getYKey));
+    const int32_t currentYInt = gameswf::ASValue::toInt(reinterpret_cast<gameswf::ASValue::Self *>(&currentY));
+
+    SwfASValueRaw nudgedY{};
+    SetASValueDouble(nudgedY, static_cast<double>(currentYInt + 1));
+    SwfStringRaw setYKey{};
+    AssignSwfString(setYKey, "y");
+    gameswf::CharacterHandle::setMember(
+        reinterpret_cast<gameswf::CharacterHandle::Self *>(&weaponSelHandle),
+        reinterpret_cast<const gameswf::String::Self *>(&setYKey),
+        reinterpret_cast<const gameswf::ASValue::Self *>(&nudgedY));
+    FreeSwfString(setYKey);
+    gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&nudgedY));
+    gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&currentY));
+    FreeSwfString(getYKey);
+
+    uintptr_t driver = static_cast<uintptr_t>(sub_B97E20());
+    const auto *viewport = **reinterpret_cast<int32_t ***>(driver + 300);
+    const float scaleX = static_cast<float>(viewport[7] - viewport[5]) /
+        static_cast<float>(gameswf::RenderFX::getMovieWidth(reinterpret_cast<gameswf::Root::Self **>(renderFx)));
+    const float scaleY = static_cast<float>(viewport[8] - viewport[6]) /
+        static_cast<float>(gameswf::RenderFX::getMovieHeight(reinterpret_cast<gameswf::Root::Self **>(renderFx)));
+    std::memcpy(&m_word1D8, &scaleX, sizeof(scaleX));
+    std::memcpy(&m_word1DC, &scaleY, sizeof(scaleY));
+
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&weaponSelHandle));
+}
+
+// Binary VA: 0x813200 (migrated from g4r_813200)
+void SwfHud::Finalize()
+{
+    auto *tree = reinterpret_cast<RbTreeHeaderRaw *>(&m_touchedTargets);
+    auto *sentinel = reinterpret_cast<uint8_t *>(&tree->header);
+    for (uint8_t *node = reinterpret_cast<uint8_t *>(tree->header.left);
+         node != sentinel;
+         node = g4_sub_1904890(node))
+    {
+        auto *info = reinterpret_cast<IntPtrRbNode *>(node)->value;
+        if (info != nullptr)
+        {
+            gameswf::CharacterHandle::Destroy(
+                reinterpret_cast<gameswf::CharacterHandle::Self *>(&info->m_target));
+            opDelete(info);
+        }
+        reinterpret_cast<IntPtrRbNode *>(node)->value = nullptr;
+    }
+
     g4_std::Rb_tree_int_pair_int_const_SwfHu_7ff11f::M_erase(
-        self + 400, *reinterpret_cast<uint32_t **>(self + 408));
-    *reinterpret_cast<uint8_t **>(self + 412) = sentinel;
-    *reinterpret_cast<uint8_t **>(self + 416) = sentinel;
-    *reinterpret_cast<uint32_t *>(self + 408) = 0u;
-    *reinterpret_cast<uint32_t *>(self + 420) = 0u;
+        &m_touchedTargets,
+        reinterpret_cast<uint32_t *>(tree->header.parent));
+    tree->header.left = &tree->header;
+    tree->header.parent = nullptr;
+    tree->header.right = &tree->header;
+    tree->count = 0;
+}
+
+// Binary VA: 0x7fb980
+void SwfHud::ReleaseControllerId(int32_t controllerId)
+{
+    auto *tree = reinterpret_cast<RbTreeHeaderRaw *>(&m_touchedTargets);
+    IntPtrRbNode *node = RbTreeFindInt(tree, controllerId);
+    if (node == nullptr || node->value == nullptr || !node->value->m_isActive)
+        return;
+
+    SwfCharacterHandleRaw touchedHandle{};
+    gameswf::CharacterHandle::Construct(reinterpret_cast<gameswf::CharacterHandle::Self *>(&touchedHandle), nullptr);
+    SetTouchedTarget(controllerId, &touchedHandle);
+
+    SwfCharacterHandleRaw lookupCopy{};
+    CopyCharacterHandle(&lookupCopy, &touchedHandle);
+    HudElement *elem = FindHudElementByCharacter(&lookupCopy);
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&lookupCopy));
+
+    if (elem != nullptr)
+        G4_VCALL<void>(elem, 52, controllerId);
+
+    SwfCharacterHandleRaw emptyHandle{};
+    gameswf::CharacterHandle::Construct(reinterpret_cast<gameswf::CharacterHandle::Self *>(&emptyHandle), nullptr);
+    SetTouchedTargetImpl(this, controllerId, &emptyHandle, false);
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&emptyHandle));
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&touchedHandle));
+}
+
+// Binary VA: 0x803930
+void SwfHud::SetVisible(const char *elementName, bool visible, const char *subElementName)
+{
+    SwfCharacterHandleRaw handle{};
+    FindOrCacheCharacter(&handle, elementName, subElementName);
+    if (gameswf::CharacterHandle::isValid(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle)))
+        gameswf::CharacterHandle::setVisible(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle), visible);
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle));
+}
+
+// Binary VA: 0x8038b0
+bool SwfHud::IsVisible(const char *elementName, const char *subElementName)
+{
+    bool visible = false;
+    SwfCharacterHandleRaw handle{};
+    FindOrCacheCharacter(&handle, elementName, subElementName);
+    if (gameswf::CharacterHandle::isValid(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle)))
+        visible = gameswf::CharacterHandle::isVisible(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle)) != 0;
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle));
+    return visible;
+}
+
+// Binary VA: 0x8036c0 (migrated from g4r_8036c0)
+void SwfHud::CallMethod(const char *elementName, const char *methodName,
+                        const int32_t &argc, const char *subElementName,
+                        const int32_t *args)
+{
+    SwfCharacterHandleRaw handle{};
+    FindOrCacheCharacter(&handle, elementName, subElementName);
+    if (gameswf::CharacterHandle::isValid(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle)))
+    {
+        if (args != nullptr && argc > 0)
+        {
+            const uint32_t count = static_cast<uint32_t>(argc);
+            auto *allocRaw = reinterpret_cast<uint32_t *>(
+                static_cast<uintptr_t>(sub_4EBC30(12u * count + 4u, 1)));
+            *allocRaw = count;
+            auto *asArgs = reinterpret_cast<SwfASValueRaw *>(allocRaw + 1);
+            for (uint32_t i = 0; i < count; ++i)
+            {
+                asArgs[i].type = 0;
+                asArgs[i].flags = 0;
+            }
+            for (int32_t i = 0; i < argc; ++i)
+            {
+                SwfASValueRaw argVal{};
+                SetASValueDouble(argVal, static_cast<double>(args[i]));
+                gameswf::ASValue::opAssign(
+                    reinterpret_cast<gameswf::ASValue::Self *>(&asArgs[i]),
+                    reinterpret_cast<const gameswf::ASValue::Self *>(&argVal));
+                gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&argVal));
+            }
+
+            SwfASValueRaw callResult{};
+            gameswf::CharacterHandle::invokeMethod(
+                reinterpret_cast<gameswf::CharacterHandle::Self *>(&callResult),
+                reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle),
+                reinterpret_cast<const gameswf::ASValue::Self *>(methodName),
+                reinterpret_cast<gameswf::ASValue::Self *>(asArgs),
+                static_cast<unsigned int>(argc));
+            gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&callResult));
+
+            for (uint32_t i = *allocRaw; i > 0; --i)
+                gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&asArgs[i - 1]));
+            opDeleteArray(allocRaw);
+        }
+        else
+        {
+            SwfASValueRaw callResult{};
+            gameswf::CharacterHandle::invokeMethod(
+                reinterpret_cast<gameswf::CharacterHandle::Self *>(&callResult),
+                reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle),
+                reinterpret_cast<const gameswf::ASValue::Self *>(methodName),
+                nullptr,
+                0u);
+            gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&callResult));
+        }
+    }
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle));
+}
+
+// Binary VA: 0x803620
+void SwfHud::Execute(const char *frameLabel, bool shouldPlay, const char *elementName, const char *subElementName)
+{
+    SwfCharacterHandleRaw handle{};
+    FindOrCacheCharacter(&handle, elementName, subElementName);
+    if (gameswf::CharacterHandle::isValid(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle)))
+    {
+        if (shouldPlay)
+            gameswf::CharacterHandle::gotoAndPlay(
+                reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle), const_cast<char *>(frameLabel));
+        else
+            gameswf::CharacterHandle::gotoAndStop(
+                reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle), const_cast<char *>(frameLabel));
+    }
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle));
+}
+
+// Binary VA: 0x7fc490
+void SwfHud::InitElement(const char *elementName, const char *subElementName)
+{
+    auto *renderFx = reinterpret_cast<gameswf::Root::Self **>(reinterpret_cast<uint8_t *>(this) + 4);
+    SwfCharacterHandleRaw emptyHandle{};
+    SwfCharacterHandleRaw handle{};
+    gameswf::CharacterHandle::Construct(reinterpret_cast<gameswf::CharacterHandle::Self *>(&emptyHandle), nullptr);
+    gameswf::RenderFX::find(
+        reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle),
+        renderFx,
+        const_cast<char *>(elementName),
+        reinterpret_cast<gameswf::CharacterHandle::Self *>(&emptyHandle));
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&emptyHandle));
+
+    if (subElementName != nullptr && *subElementName != '\0')
+    {
+        SwfCharacterHandleRaw parentCopy{};
+        SwfCharacterHandleRaw childHandle{};
+        CopyCharacterHandle(&parentCopy, &handle);
+        gameswf::RenderFX::find(
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&childHandle),
+            renderFx,
+            const_cast<char *>(subElementName),
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&parentCopy));
+        gameswf::CharacterHandle::opAssign(
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle),
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&childHandle));
+        gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&childHandle));
+        gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&parentCopy));
+    }
+
+    if (gameswf::CharacterHandle::isValid(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle)))
+    {
+        SwfCharacterHandleRaw cachedCopy{};
+        CopyCharacterHandle(&cachedCopy, &handle);
+
+        StringPairKeyRaw cacheKey{};
+        g4_std::string::construct_from_cstr(&cacheKey.first, elementName);
+        g4_std::string::construct_from_cstr(&cacheKey.second, subElementName);
+        SwfCharacterHandleRaw *slot = RbTreeLookupOrInsertCachedChar(
+            reinterpret_cast<RbTreeHeaderRaw *>(&m_cachedCharacters), &cacheKey);
+        gameswf::CharacterHandle::opAssign(
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(slot),
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&cachedCopy));
+        g4_std::string::Destroy(&cacheKey.second);
+        g4_std::string::Destroy(&cacheKey.first);
+        gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&cachedCopy));
+
+        gameswf::CharacterHandle::setVisible(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle), false);
+    }
+
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle));
+}
+
+// Binary VA: 0x802d90
+void SwfHud::GlobalToLocal(const char *elementName, int32_t x, int32_t y,
+                           int32_t &outX, int32_t &outY, bool useParent)
+{
+    SwfCharacterHandleRaw handle{};
+    if (useParent)
+    {
+        SwfCharacterHandleRaw childHandle{};
+        FindOrCacheCharacter(&childHandle, elementName, nullptr);
+        gameswf::CharacterHandle::getParent(
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle),
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&childHandle));
+        gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&childHandle));
+    }
+    else
+    {
+        FindOrCacheCharacter(&handle, elementName, nullptr);
+    }
+
+    if (gameswf::CharacterHandle::isValid(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle)))
+    {
+        float invMat[6] = { 1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f };
+        float worldMat[6] = {};
+        gameswf::CharacterHandle::getWorldMatrix(
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(worldMat),
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle));
+        gameswf::Matrix::setInverse(
+            reinterpret_cast<gameswf::Matrix::Self *>(invMat),
+            reinterpret_cast<const gameswf::Matrix::Self *>(worldMat));
+
+        const float fx = static_cast<float>(x);
+        const float fy = static_cast<float>(y);
+        outX = static_cast<int32_t>((fx * invMat[0] + invMat[2]) + fy * invMat[1]);
+        outY = static_cast<int32_t>((invMat[3] * fx + invMat[5]) + invMat[4] * fy);
+    }
+
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle));
+}
+
+// Binary VA: 0x802bd0
+void SwfHud::LocalToGlobal(const char *elementName, int32_t x, int32_t y,
+                           int32_t &outX, int32_t &outY, bool useSingleParent)
+{
+    SwfCharacterHandleRaw handle{};
+    if (useSingleParent)
+    {
+        SwfCharacterHandleRaw childHandle{};
+        FindOrCacheCharacter(&childHandle, elementName, nullptr);
+        gameswf::CharacterHandle::getParent(
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle),
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&childHandle));
+        gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&childHandle));
+    }
+    else
+    {
+        SwfCharacterHandleRaw childHandle{};
+        SwfCharacterHandleRaw parentHandle{};
+        FindOrCacheCharacter(&childHandle, elementName, nullptr);
+        gameswf::CharacterHandle::getParent(
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&parentHandle),
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&childHandle));
+        gameswf::CharacterHandle::getParent(
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle),
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&parentHandle));
+        gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&parentHandle));
+        gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&childHandle));
+    }
+
+    if (gameswf::CharacterHandle::isValid(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle)))
+    {
+        float worldMat[6] = {};
+        gameswf::CharacterHandle::getWorldMatrix(
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(worldMat),
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle));
+
+        const float fx = static_cast<float>(x);
+        const float fy = static_cast<float>(y);
+        outX = static_cast<int32_t>((fx * worldMat[0] + worldMat[2]) + fy * worldMat[1]);
+        outY = static_cast<int32_t>((worldMat[3] * fx + worldMat[5]) + worldMat[4] * fy);
+    }
+
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle));
+}
+
+// Binary VA: 0x803520
+void SwfHud::SetValue(const char *propertyName, float value, const char *elementName, const char *subElementName)
+{
+    if (propertyName == nullptr)
+        return;
+
+    SwfCharacterHandleRaw handle{};
+    FindOrCacheCharacter(&handle, elementName, subElementName);
+    if (gameswf::CharacterHandle::isValid(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle)))
+    {
+        SwfASValueRaw numVal{};
+        SetASValueDouble(numVal, static_cast<double>(value));
+        SwfStringRaw propStr{};
+        AssignSwfString(propStr, propertyName);
+        gameswf::CharacterHandle::setMember(
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle),
+            reinterpret_cast<const gameswf::String::Self *>(&propStr),
+            reinterpret_cast<const gameswf::ASValue::Self *>(&numVal));
+        FreeSwfString(propStr);
+        gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&numVal));
+    }
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle));
+}
+
+// Binary VA: 0x803420
+void SwfHud::SetValue(const char *propertyName, const char *value, const char *elementName, const char *subElementName)
+{
+    if (propertyName == nullptr)
+        return;
+
+    SwfCharacterHandleRaw handle{};
+    FindOrCacheCharacter(&handle, elementName, subElementName);
+    if (gameswf::CharacterHandle::isValid(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle)))
+    {
+        SwfASValueRaw strVal{};
+        strVal.type = 0;
+        strVal.flags = 0;
+        gameswf::ASValue::setString(reinterpret_cast<gameswf::ASValue::Self *>(&strVal), value);
+        SwfStringRaw propStr{};
+        AssignSwfString(propStr, propertyName);
+        gameswf::CharacterHandle::setMember(
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle),
+            reinterpret_cast<const gameswf::String::Self *>(&propStr),
+            reinterpret_cast<const gameswf::ASValue::Self *>(&strVal));
+        FreeSwfString(propStr);
+        gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&strVal));
+    }
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle));
+}
+
+// Binary VA: 0x8030c0
+void SwfHud::SetTransparency(const char *elementName, float alpha, const char *subElementName)
+{
+    SwfCharacterHandleRaw handle{};
+    FindOrCacheCharacter(&handle, elementName, subElementName);
+    if (gameswf::CharacterHandle::isValid(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle)) && alpha >= 0.0f)
+    {
+        uint32_t alphaBits = 0;
+        std::memcpy(&alphaBits, &alpha, sizeof(alphaBits));
+        gameswf::CharacterHandle::setAlpha(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle), alphaBits);
+    }
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle));
+}
+
+// Binary VA: 0x802f20
+void SwfHud::SetPosition(float x, float y, const char *elementName, const char *subElementName)
+{
+    SwfCharacterHandleRaw handle{};
+    FindOrCacheCharacter(&handle, elementName, subElementName);
+    if (gameswf::CharacterHandle::isValid(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle)))
+    {
+        SwfASValueRaw xVal{};
+        SetASValueDouble(xVal, static_cast<double>(x));
+        SwfStringRaw xKey{};
+        AssignSwfString(xKey, "x");
+        gameswf::CharacterHandle::setMember(
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle),
+            reinterpret_cast<const gameswf::String::Self *>(&xKey),
+            reinterpret_cast<const gameswf::ASValue::Self *>(&xVal));
+        FreeSwfString(xKey);
+        gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&xVal));
+
+        SwfASValueRaw yVal{};
+        SetASValueDouble(yVal, static_cast<double>(y));
+        SwfStringRaw yKey{};
+        AssignSwfString(yKey, "y");
+        gameswf::CharacterHandle::setMember(
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle),
+            reinterpret_cast<const gameswf::String::Self *>(&yKey),
+            reinterpret_cast<const gameswf::ASValue::Self *>(&yVal));
+        FreeSwfString(yKey);
+        gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&yVal));
+    }
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle));
+}
+
+// Binary VA: 0x802a30
+void SwfHud::RegisterTouchEvent(const char *elementName, HudElement *elem, const char *subElementName)
+{
+    SwfCharacterHandleRaw handle{};
+    FindOrCacheCharacter(&handle, elementName, subElementName);
+    if (gameswf::CharacterHandle::isValid(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle)))
+    {
+        BindTouchListenersImpl(this, reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle), false);
+
+        const char *mapKeyName = subElementName;
+        if (mapKeyName == nullptr)
+        {
+            mapKeyName = SwfStringCStr(
+                gameswf::CharacterHandle::getName(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle)));
+        }
+
+        CowStrRaw lookupKey{};
+        g4_std::string::construct_from_cstr(&lookupKey, mapKeyName);
+        auto *tree = reinterpret_cast<RbTreeHeaderRaw *>(&m_hudElements);
+        const bool exists = (RbTreeFindHudElem(tree, &lookupKey) != nullptr);
+        g4_std::string::Destroy(&lookupKey);
+
+        if (!exists)
+        {
+            CowStrRaw insertKey{};
+            g4_std::string::construct_from_cstr(&insertKey, mapKeyName);
+            RbTreeLookupOrInsertHudElem(tree, &insertKey) = elem;
+            g4_std::string::Destroy(&insertKey);
+        }
+    }
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle));
+}
+
+// Binary VA: 0x80b250 (migrated from g4r_80b250)
+bool SwfHud::SetWorldToScreenPosition(const G4Vec3f &worldPos, const char *elementName,
+                                      bool clampToViewport, void *smoothHistoryRaw)
+{
+    auto *renderFx = reinterpret_cast<gameswf::RenderFX::Self *>(reinterpret_cast<uint8_t *>(this) + 4);
+
+    SwfCharacterHandleRaw rootHandle{};
+    gameswf::RenderFX::getRootHandle(
+        reinterpret_cast<gameswf::RenderFX::Self *>(&rootHandle),
+        static_cast<int>(reinterpret_cast<uintptr_t>(renderFx)));
+    const int player = gameswf::CharacterHandle::getPlayer(
+        reinterpret_cast<gameswf::CharacterHandle::Self *>(&rootHandle));
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&rootHandle));
+
+    auto *root = reinterpret_cast<int32_t *>(gameswf::RenderFX::getRoot(renderFx));
+    auto *camMgr = GetCameraManagerSingleton();
+    void *activeCamera = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_974E20(camMgr)));
+
+    int32_t screenXY[2] = {};
+    ProjectWorldPointToScreenPixels(this, screenXY, &worldPos, activeCamera, clampToViewport);
+
+    const float scaleX =
+        static_cast<float>(gameswf::RenderFX::getMovieWidth(
+            reinterpret_cast<gameswf::Root::Self **>(static_cast<uintptr_t>(player)))) /
+        static_cast<float>(gameswf::RenderFX::getBoundWidth(
+            reinterpret_cast<gameswf::RenderFX::Self *>(static_cast<uintptr_t>(player))));
+    const float scaleY =
+        static_cast<float>(gameswf::RenderFX::getMovieHeight(
+            reinterpret_cast<gameswf::Root::Self **>(static_cast<uintptr_t>(player)))) /
+        static_cast<float>(gameswf::RenderFX::getBoundHeight(
+            reinterpret_cast<gameswf::RenderFX::Self *>(static_cast<uintptr_t>(player))));
+
+    float vpTopLeft[2] = { static_cast<float>(root[5]), static_cast<float>(root[6]) };
+    float vpBottomRight[2] = {
+        static_cast<float>(root[7]) + vpTopLeft[0],
+        static_cast<float>(root[8]) + vpTopLeft[1]
+    };
+
+    const float vpW = vpBottomRight[0] - vpTopLeft[0];
+    const float vpH = vpBottomRight[1] - vpTopLeft[1];
+    const auto *camMgrFloats = reinterpret_cast<const float *>(GetCameraManagerSingleton());
+
+    float swfPos[2];
+    swfPos[0] = ((vpW * 0.5f) * camMgrFloats[83] + static_cast<float>(screenXY[0])) * scaleX;
+    swfPos[1] = static_cast<float>(screenXY[1]) * scaleY - ((0.5f * scaleY) * vpH) * camMgrFloats[84];
+
+    gameswf::Point::pixelsToTwips();
+    gameswf::Root::screenToLogical(
+        reinterpret_cast<gameswf::Root::Self *>(root),
+        reinterpret_cast<gameswf::Point::Self *>(vpTopLeft));
+    gameswf::Root::screenToLogical(
+        reinterpret_cast<gameswf::Root::Self *>(root),
+        reinterpret_cast<gameswf::Point::Self *>(vpBottomRight));
+
+    if (clampToViewport)
+    {
+        int32_t arrowDir = kArrowDirectionNone;
+        if (swfPos[1] < m_bounds[2])
+        {
+            swfPos[1] = m_bounds[2];
+            arrowDir = kArrowDirectionTop;
+        }
+        else if (swfPos[1] > vpBottomRight[1] - m_bounds[3])
+        {
+            swfPos[1] = vpBottomRight[1] - m_bounds[3];
+            arrowDir = kArrowDirectionBottom;
+        }
+
+        if (swfPos[0] < m_bounds[0])
+        {
+            swfPos[0] = m_bounds[0];
+            arrowDir = kArrowDirectionLeft;
+        }
+        else if (swfPos[0] > vpBottomRight[0] - m_bounds[1])
+        {
+            swfPos[0] = vpBottomRight[0] - m_bounds[1];
+            arrowDir = kArrowDirectionRight;
+        }
+
+        SetValue("arrowDirection", static_cast<float>(arrowDir), elementName, nullptr);
+    }
+    else
+    {
+        SetValue("arrowDirection", static_cast<float>(kArrowDirectionNone), elementName, nullptr);
+    }
+
+    float finalX = vpTopLeft[0] + swfPos[0];
+    float finalY = vpTopLeft[1] + swfPos[1];
+
+    if (smoothHistoryRaw != nullptr)
+    {
+        auto *hist = static_cast<SmoothPosHistory *>(smoothHistoryRaw);
+        uint32_t count = 0;
+        for (SmoothPosListNode *it = hist->next;
+             it != reinterpret_cast<SmoothPosListNode *>(hist);
+             it = it->next)
+        {
+            ++count;
+        }
+
+        const float countF = static_cast<float>(count);
+        hist->avgX = finalX + (count != 0 ? hist->avgX * countF : 0.0f);
+        hist->avgY = finalY + (count != 0 ? hist->avgY * countF : 0.0f);
+
+        auto *newNode = reinterpret_cast<SmoothPosListNode *>(static_cast<uintptr_t>(opNew(sizeof(SmoothPosListNode))));
+        newNode->x = finalX;
+        newNode->y = finalY;
+        sub_1901920(newNode, hist);
+
+        if (hist->maxSamples <= count)
+        {
+            SmoothPosListNode *oldest = hist->next;
+            hist->avgX = (hist->avgX - oldest->x) / countF;
+            hist->avgY = (hist->avgY - oldest->y) / countF;
+            sub_1901940(oldest);
+            opDelete(oldest);
+            finalX = hist->avgX;
+            finalY = hist->avgY;
+        }
+        else
+        {
+            const float newCountF = static_cast<float>(count + 1);
+            finalX = hist->avgX / newCountF;
+            finalY = hist->avgY / newCountF;
+            hist->avgX = finalX;
+            hist->avgY = finalY;
+        }
+    }
+
+    SetValue("x", finalX, elementName, nullptr);
+    SetValue("y", finalY, elementName, nullptr);
+    return true;
+}
+
+// Binary VA: 0x7f4890
+void SwfHud::GetViewport(G4Rectf &outRect)
+{
+    auto *renderFx = reinterpret_cast<gameswf::RenderFX::Self *>(reinterpret_cast<uint8_t *>(this) + 4);
+    auto *root = reinterpret_cast<int32_t *>(gameswf::RenderFX::getRoot(renderFx));
+
+    float topLeft[2] = { static_cast<float>(root[5]), static_cast<float>(root[6]) };
+    float bottomRight[2] = {
+        static_cast<float>(root[7]) + topLeft[0],
+        static_cast<float>(root[8]) + topLeft[1]
+    };
+
+    gameswf::Root::screenToLogical(
+        reinterpret_cast<gameswf::Root::Self *>(root),
+        reinterpret_cast<gameswf::Point::Self *>(topLeft));
+    gameswf::Root::screenToLogical(
+        reinterpret_cast<gameswf::Root::Self *>(root),
+        reinterpret_cast<gameswf::Point::Self *>(bottomRight));
+
+    outRect.m_left = topLeft[0];
+    outRect.m_top = topLeft[1];
+    outRect.m_right = bottomRight[0];
+    outRect.m_bottom = bottomRight[1];
+}
+
+// Binary VA: 0x8132c0 (D1) / 0x8134e0 (D0)
+// Derived-only D1 (MUST_SPLIT): tears down the 4 RB-tree maps; C++ base chaining runs
+// ~MenuFlashBase() -> ~FlashFX() -> ~RenderFX() + ~EventListener() + ~IGraphicHUD() ONCE.
+SwfHud::~SwfHud()
+{
+    Finalize();
     g4_std::Rb_tree_string_pair_string_const_be8f6b::M_erase(
-        self + 448, *reinterpret_cast<uint32_t **>(self + 456));
+        &m_callbacks,
+        reinterpret_cast<uint32_t *>(reinterpret_cast<RbTreeHeaderRaw *>(&m_callbacks)->header.parent));
     g4_std::Rb_tree_pair_string_string_pair_8c4a8a::M_erase(
-        self + 424, *reinterpret_cast<uint32_t **>(self + 432));
+        &m_cachedCharacters,
+        reinterpret_cast<uint32_t *>(reinterpret_cast<RbTreeHeaderRaw *>(&m_cachedCharacters)->header.parent));
     g4_std::Rb_tree_int_pair_int_const_SwfHu_7ff11f::M_erase(
-        self + 400, *reinterpret_cast<uint32_t **>(self + 408));
+        &m_touchedTargets,
+        reinterpret_cast<uint32_t *>(reinterpret_cast<RbTreeHeaderRaw *>(&m_touchedTargets)->header.parent));
     g4_std::Rb_tree_string_pair_string_const_297cc8::M_erase(
-        self + 376, *reinterpret_cast<uint32_t **>(self + 384));
+        &m_hudElements,
+        reinterpret_cast<uint32_t *>(reinterpret_cast<RbTreeHeaderRaw *>(&m_hudElements)->header.parent));
 }
 
-int32_t SwfHud::GetValue(const char *name, const char *prop, const char *ctx, bool flag) {
-    // TU11:7240 sub_803200 carries a phantom leading `long double` parameter; pass 0.0L explicitly.
-    return static_cast<int32_t>(
-        sub_803200(0.0L, this,
-                   reinterpret_cast<gameswf::Self *>(const_cast<char *>(name)),
-                   const_cast<char *>(prop), const_cast<char *>(ctx),
-                   static_cast<char>(flag)));
+// Binary VA: 0x803200 (phantom leading long double removed)
+int32_t SwfHud::GetValue(const char *propertyName, const char *elementName,
+                         const char *subElementName, bool readFromParent)
+{
+    if (propertyName == nullptr)
+        return -1;
+
+    SwfCharacterHandleRaw handle{};
+    FindOrCacheCharacter(&handle, elementName, subElementName);
+    if (!gameswf::CharacterHandle::isValid(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle)))
+    {
+        gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle));
+        return -1;
+    }
+
+    SwfStringRaw propStr{};
+    AssignSwfString(propStr, propertyName);
+    SwfASValueRaw memberVal{};
+
+    if (readFromParent)
+    {
+        SwfCharacterHandleRaw parentHandle{};
+        gameswf::CharacterHandle::getParent(
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&parentHandle),
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle));
+        gameswf::CharacterHandle::getMember(
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&memberVal),
+            reinterpret_cast<const gameswf::String::Self *>(&parentHandle),
+            reinterpret_cast<gameswf::String::Self *>(&propStr));
+        const int32_t value = static_cast<int32_t>(static_cast<double>(
+            gameswf::ASValue::toNumber(reinterpret_cast<gameswf::ASValue::Self *>(&memberVal))));
+        gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&memberVal));
+        gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&parentHandle));
+        FreeSwfString(propStr);
+        gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle));
+        return value;
+    }
+
+    gameswf::CharacterHandle::getMember(
+        reinterpret_cast<gameswf::CharacterHandle::Self *>(&memberVal),
+        reinterpret_cast<const gameswf::String::Self *>(&handle),
+        reinterpret_cast<gameswf::String::Self *>(&propStr));
+    const int32_t value = static_cast<int32_t>(static_cast<double>(
+        gameswf::ASValue::toNumber(reinterpret_cast<gameswf::ASValue::Self *>(&memberVal))));
+    gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&memberVal));
+    FreeSwfString(propStr);
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle));
+    return value;
 }
 
-void SwfHud::GetBound(const char *name, bool flag, G4Rectf &outRect, const char *ctx) {
-    sub_803140(this, const_cast<char *>(name), static_cast<char>(flag),
-               reinterpret_cast<uint32_t *>(&outRect), const_cast<char *>(ctx));
+// Binary VA: 0x803140
+void SwfHud::GetBound(const char *elementName, bool useWorldBound, G4Rectf &outRect, const char *subElementName)
+{
+    SwfCharacterHandleRaw handle{};
+    FindOrCacheCharacter(&handle, elementName, subElementName);
+    if (gameswf::CharacterHandle::isValid(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle)))
+    {
+        float swfRect[4] = {};
+        if (useWorldBound)
+            gameswf::CharacterHandle::getWorldBound(
+                reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle),
+                reinterpret_cast<gameswf::Rect::Self *>(swfRect));
+        else
+            gameswf::CharacterHandle::getBound(
+                reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle),
+                reinterpret_cast<gameswf::Rect::Self *>(swfRect));
+
+        // gameswf::Rect stores (xMin, xMax, yMin, yMax); G4Rectf stores (left, top, right, bottom).
+        outRect.m_left = swfRect[0];
+        outRect.m_top = swfRect[2];
+        outRect.m_right = swfRect[1];
+        outRect.m_bottom = swfRect[3];
+    }
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&handle));
+}
+
+// Binary VA: 0x802000
+bool SwfHud::OnOpenMenuCallback()
+{
+    char *menuScreenName = *reinterpret_cast<char **>(static_cast<uintptr_t>(dword_20D92F0) + 152);
+    sub_7A08C0(GetMenuFlowSingleton(), menuScreenName, 1, -1, -1, -1);
+    return true;
+}
+
+// Binary VA: 0x8026f0
+void SwfHud::FindOrCacheCharacter(void *outHandle, const char *elementName, const char *subElementName)
+{
+    auto *out = reinterpret_cast<gameswf::CharacterHandle::Self *>(outHandle);
+    if (elementName == nullptr || *elementName == '\0')
+    {
+        gameswf::CharacterHandle::Construct(out, nullptr);
+        return;
+    }
+
+    const char *effectiveSub = (subElementName != nullptr) ? subElementName : "";
+    StringPairKeyRaw cacheKey{};
+    g4_std::string::construct_from_cstr(&cacheKey.first, elementName);
+    g4_std::string::construct_from_cstr(&cacheKey.second, effectiveSub);
+
+    auto *tree = reinterpret_cast<RbTreeHeaderRaw *>(&m_cachedCharacters);
+    RbTreeNodeBase *cur = tree->header.parent;
+    RbTreeNodeBase *lower = &tree->header;
+    while (cur != nullptr)
+    {
+        if (CompareStringPair(reinterpret_cast<StringPairCharRbNode *>(cur)->key, cacheKey) >= 0)
+        {
+            lower = cur;
+            cur = cur->left;
+        }
+        else
+        {
+            cur = cur->right;
+        }
+    }
+
+    const bool found = (lower != &tree->header &&
+                        CompareStringPair(cacheKey, reinterpret_cast<StringPairCharRbNode *>(lower)->key) >= 0);
+
+    if (found)
+    {
+        CopyCharacterHandle(outHandle, &reinterpret_cast<StringPairCharRbNode *>(lower)->value);
+    }
+    else
+    {
+        auto *renderFx = reinterpret_cast<gameswf::Root::Self **>(reinterpret_cast<uint8_t *>(this) + 4);
+        SwfCharacterHandleRaw emptyHandle{};
+        SwfCharacterHandleRaw foundHandle{};
+        gameswf::CharacterHandle::Construct(reinterpret_cast<gameswf::CharacterHandle::Self *>(&emptyHandle), nullptr);
+        gameswf::RenderFX::find(
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&foundHandle),
+            renderFx,
+            const_cast<char *>(elementName),
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&emptyHandle));
+        gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&emptyHandle));
+
+        if (subElementName != nullptr && *subElementName != '\0')
+        {
+            SwfCharacterHandleRaw parentCopy{};
+            SwfCharacterHandleRaw childHandle{};
+            CopyCharacterHandle(&parentCopy, &foundHandle);
+            gameswf::RenderFX::find(
+                reinterpret_cast<gameswf::CharacterHandle::Self *>(&childHandle),
+                renderFx,
+                const_cast<char *>(subElementName),
+                reinterpret_cast<gameswf::CharacterHandle::Self *>(&parentCopy));
+            gameswf::CharacterHandle::opAssign(
+                reinterpret_cast<gameswf::CharacterHandle::Self *>(&foundHandle),
+                reinterpret_cast<gameswf::CharacterHandle::Self *>(&childHandle));
+            gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&childHandle));
+            gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&parentCopy));
+        }
+
+        if (gameswf::CharacterHandle::isValid(reinterpret_cast<gameswf::CharacterHandle::Self *>(&foundHandle)))
+        {
+            SwfCharacterHandleRaw cacheCopy{};
+            CopyCharacterHandle(&cacheCopy, &foundHandle);
+            SwfCharacterHandleRaw *slot = RbTreeLookupOrInsertCachedChar(tree, &cacheKey);
+            gameswf::CharacterHandle::opAssign(
+                reinterpret_cast<gameswf::CharacterHandle::Self *>(slot),
+                reinterpret_cast<gameswf::CharacterHandle::Self *>(&cacheCopy));
+            gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&cacheCopy));
+            CopyCharacterHandle(outHandle, &foundHandle);
+        }
+        else
+        {
+            gameswf::CharacterHandle::Construct(out, nullptr);
+        }
+
+        gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&foundHandle));
+    }
+
+    g4_std::string::Destroy(&cacheKey.second);
+    g4_std::string::Destroy(&cacheKey.first);
+}
+
+// Binary VA: 0x8039b0
+void SwfHud::UpdateElementTouchListeners(void *charHandleRaw, bool enable)
+{
+    auto *charHandle = reinterpret_cast<gameswf::CharacterHandle::Self *>(charHandleRaw);
+    if (!gameswf::CharacterHandle::isValid(charHandle))
+        return;
+
+    if (enable)
+    {
+        BindTouchListenersImpl(this, charHandle, false);
+        return;
+    }
+
+    SwfStringRaw downName{};
+    AssignSwfString(downName, "mouseDown");
+    gameswf::CharacterHandle::removeEventListener(
+        charHandle, reinterpret_cast<const gameswf::String::Self *>(&downName), OnMouseDownEvent, false);
+    FreeSwfString(downName);
+
+    SwfStringRaw upName{};
+    AssignSwfString(upName, "mouseUp");
+    gameswf::CharacterHandle::removeEventListener(
+        charHandle, reinterpret_cast<const gameswf::String::Self *>(&upName), OnMouseUpEvent, false);
+    FreeSwfString(upName);
+
+    SwfStringRaw moveName{};
+    AssignSwfString(moveName, "mouseMove");
+    gameswf::CharacterHandle::removeEventListener(
+        charHandle, reinterpret_cast<const gameswf::String::Self *>(&moveName), OnMouseMoveEvent, false);
+    FreeSwfString(moveName);
+}
+
+// Binary VA: 0x804120
+void SwfHud::AddSingleEventListener(void *charHandleRaw, const char *eventName, void *cb)
+{
+    auto *charHandle = reinterpret_cast<gameswf::CharacterHandle::Self *>(charHandleRaw);
+    if (!gameswf::CharacterHandle::isValid(charHandle))
+        return;
+
+    SwfStringRaw evStr{};
+    AssignSwfString(evStr, eventName);
+    gameswf::CharacterHandle::addEventListener(
+        charHandle,
+        reinterpret_cast<const gameswf::String::Self *>(&evStr),
+        reinterpret_cast<void (*)(const gameswf::ASNativeEventState::Self *)>(cb),
+        this,
+        false,
+        0);
+    FreeSwfString(evStr);
+}
+
+// Binary VA: 0x8093e0
+void SwfHud::BindMouseDownListener(void *charHandleRaw)
+{
+    auto *charHandle = reinterpret_cast<gameswf::CharacterHandle::Self *>(charHandleRaw);
+    if (!gameswf::CharacterHandle::isValid(charHandle))
+        return;
+
+    SwfCharacterHandleRaw copy{};
+    CopyCharacterHandle(&copy, charHandleRaw);
+    if (gameswf::CharacterHandle::isValid(reinterpret_cast<gameswf::CharacterHandle::Self *>(&copy)))
+    {
+        SwfStringRaw evStr{};
+        AssignSwfString(evStr, "mouseDown");
+        gameswf::CharacterHandle::addEventListener(
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(&copy),
+            reinterpret_cast<const gameswf::String::Self *>(&evStr),
+            OnMouseDownEvent,
+            this,
+            false,
+            0);
+        FreeSwfString(evStr);
+    }
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&copy));
+}
+
+// Binary VA: 0x809500
+// Note: Ground-truth x86 invokes a registered bool (SwfHud::*)() callback from m_callbacks;
+// kept under FindHudElementByNameFallback per locked SwfHud.h.
+HudElement *SwfHud::FindHudElementByNameFallback(void *charHandle)
+{
+    const bool handled = InvokeRegisteredCallback(
+        this, reinterpret_cast<gameswf::CharacterHandle::Self *>(charHandle));
+    return reinterpret_cast<HudElement *>(static_cast<uintptr_t>(handled ? 1u : 0u));
+}
+
+// Binary VA: 0x7fa0a0
+HudElement *SwfHud::FindHudElementByCharacter(void *charHandleRaw)
+{
+    auto *charHandle = reinterpret_cast<gameswf::CharacterHandle::Self *>(charHandleRaw);
+    if (!gameswf::CharacterHandle::isValid(charHandle))
+        return nullptr;
+
+    const char *elemName = SwfStringCStr(gameswf::CharacterHandle::getName(charHandle));
+    CowStrRaw key{};
+    g4_std::string::construct_from_cstr(&key, elemName);
+    auto *tree = reinterpret_cast<RbTreeHeaderRaw *>(&m_hudElements);
+    StringHudElemRbNode *node = RbTreeFindHudElem(tree, &key);
+    g4_std::string::Destroy(&key);
+    return (node != nullptr) ? node->value : nullptr;
+}
+
+// Binary VA: 0x7fb320
+void SwfHud::BindTouchListeners(void *charHandle)
+{
+    BindTouchListenersImpl(this, reinterpret_cast<gameswf::CharacterHandle::Self *>(charHandle), false);
+}
+
+// Binary VA: 0x7fb550
+// Note: Ground-truth x86 copies m_touchedTargets[controllerId] into `outCharHandle` (getter);
+// kept under SetTouchedTarget per locked SwfHud.h.
+void SwfHud::SetTouchedTarget(int32_t controllerId, void *outCharHandle)
+{
+    auto *tree = reinterpret_cast<RbTreeHeaderRaw *>(&m_touchedTargets);
+    IntPtrRbNode *node = RbTreeFindInt(tree, controllerId);
+    if (node == nullptr || node->value == nullptr)
+        return;
+
+    SwfCharacterHandleRaw copy{};
+    CopyCharacterHandle(&copy, &node->value->m_target);
+    gameswf::CharacterHandle::opAssign(
+        reinterpret_cast<gameswf::CharacterHandle::Self *>(outCharHandle),
+        reinterpret_cast<gameswf::CharacterHandle::Self *>(&copy));
+    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&copy));
+}
+
+// Binary VA: 0x7fb890
+void SwfHud::UpdateTouchedTargetState(int32_t controllerId, bool active)
+{
+    auto *tree = reinterpret_cast<RbTreeHeaderRaw *>(&m_touchedTargets);
+    IntPtrRbNode *node = RbTreeFindInt(tree, controllerId);
+    if (node != nullptr && node->value != nullptr)
+        node->value->m_isActive = active;
+}
+
+// Binary VA: 0x80aad0
+G4Vec3f *SwfHud::ProjectPointToHud(G4Vec3f *outPos, const G4Vec3f *worldPos, bool clamp)
+{
+    void *activeCamera = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_974E20(GetCameraManagerSingleton())));
+    ProjectWorldPointToScreenPixels(this, reinterpret_cast<int32_t *>(outPos), worldPos, activeCamera, clamp);
+    return outPos;
 }
 
 } // namespace Game
 
+// ============================================================================
+// Shared world-to-screen & 4x4 matrix helpers
+// ============================================================================
+
+// Binary VA: 0x808700 (migrated from g4r_808700)
+// Returns `out` in r0 for 100% ARM32 AAPCS parity with G4C_808700.
+G4Vec3f *ProjectWorldToScreen(G4Vec3f *out, const G4Vec3f *worldPos, bool applyCameraOffset)
+{
+    void *activeCamera = reinterpret_cast<void *>(static_cast<uintptr_t>(sub_974E20(GetCameraManagerSingleton())));
+
+    float offsetMat[16] = {};
+    offsetMat[0] = 1.0f;
+    offsetMat[5] = 1.0f;
+    offsetMat[10] = 1.0f;
+    offsetMat[15] = 1.0f;
+
+    if (applyCameraOffset)
+    {
+        const auto *camMgrFloats = reinterpret_cast<const float *>(GetCameraManagerSingleton());
+        offsetMat[12] = camMgrFloats[83];
+        offsetMat[13] = camMgrFloats[84];
+        offsetMat[14] = camMgrFloats[85];
+    }
+
+    const auto *viewMat = reinterpret_cast<const float *>(static_cast<uintptr_t>(G4_VCALL<int>(activeCamera, 288)));
+    float offsetView[16];
+    Matrix4x4Multiply(offsetView, offsetMat, viewMat);
+
+    const auto *projMat = reinterpret_cast<const float *>(static_cast<uintptr_t>(G4_VCALL<int>(activeCamera, 292)));
+    float viewProj[16];
+    Matrix4x4Multiply(viewProj, offsetView, projMat);
+
+    const float px = worldPos->x;
+    const float py = worldPos->y;
+    const float pz = worldPos->z;
+
+    const float clipW = viewProj[3] * px + viewProj[7] * py + viewProj[15] + viewProj[11] * pz;
+    if (clipW < 0.0f)
+    {
+        out->x = -1.0f;
+        out->y = -1.0f;
+        return out;
+    }
+
+    const float invW = (clipW != 0.0f) ? (1.0f / clipW) : 1.0f;
+    out->x = (viewProj[0] * px + viewProj[4] * py + viewProj[12] + viewProj[8] * pz) * invW;
+    out->y = (px * viewProj[1] + py * viewProj[5] + viewProj[13] + pz * viewProj[9]) * invW;
+    return out;
+}
+
+// Binary VA: 0x819af0 (also 0x7f4ed0)
+float *Matrix4x4Multiply(float *out, const float *lhs, const float *rhs)
+{
+    for (int col = 0; col < 4; ++col)
+    {
+        const float r0 = rhs[col * 4 + 0];
+        const float r1 = rhs[col * 4 + 1];
+        const float r2 = rhs[col * 4 + 2];
+        const float r3 = rhs[col * 4 + 3];
+        for (int row = 0; row < 4; ++row)
+        {
+            out[col * 4 + row] =
+                lhs[0 + row] * r0 +
+                lhs[4 + row] * r1 +
+                lhs[8 + row] * r2 +
+                lhs[12 + row] * r3;
+        }
+    }
+    return out;
+}
 
 // ============================================================================
-// Moved verbatim from TU09 & TU11 (Stage 1 Wave 2A Move)
+// Required libstdc++ STL instantiations for SwfHud containers
 // ============================================================================
-extern "C" void g4r_7fbb10(void);
-extern "C" void g4r_8020e0(void);
-extern "C" void g4r_808700(void);
-int sub_7FA0A0(int a1, gameswf::CharacterHandle::Self *a2);
-int sub_7FB320(void *a1, gameswf::CharacterHandle::Self *a2, char a3);
-int sub_802540(int a1, gameswf::CharacterHandle::Self *a2);
-gameswf::CharacterHandle::Self * sub_8026F0(gameswf::CharacterHandle::Self *a1, int a2, char *a3, char *a4);
-int sub_8039B0(void *a1, gameswf::CharacterHandle::Self *a2, char a3, char a4);
-int sub_804120(void *a1, gameswf::CharacterHandle::Self *a2, gameswf::Self *a3, void (*a4)(const gameswf::ASNativeEventState::Self *), char a5, int a6);
-void sub_8093E0(char *a1, gameswf::CharacterHandle::Self *a2, int a3, int a4, int a5, char a6, int a7);
-int sub_809500(int a1, gameswf::CharacterHandle::Self *a2);
 
-// ----------------------------------------------------------------------------
-// Function: sub_774460  (binary VA: 0x774460)
-// Original: SwfHostInterface::~SwfHostInterface() [base]
-// ----------------------------------------------------------------------------
-uint32_t * sub_774460(uint32_t *a1)
+// Binary VA: 0x819e90
+uint32_t *g4_std::map_string_bool_SwfHud_void_08c4c9::opIndex(uint32_t *treeRaw, int keyRaw)
 {
-  reinterpret_cast<SwfHostInterface *>(a1)->SwfHostInterface::~SwfHostInterface();
-  return a1;
-}
+    auto *tree = reinterpret_cast<RbTreeHeaderRaw *>(treeRaw);
+    const auto *key = reinterpret_cast<const CowStrRaw *>(static_cast<uintptr_t>(keyRaw));
 
-// ----------------------------------------------------------------------------
-// Function: sub_7F4890  (binary VA: 0x7f4890)
-// Original: sub_7F4890
-// ----------------------------------------------------------------------------
-int sub_7F4890(void *a1_raw, float *a2)
-{
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  int *Root;
-  float v3; // xmm2_4
-  float v4; // xmm1_4
-  float v5; // xmm0_4
-  gameswf::Root::Self *v6;
-  gameswf::Root::Self *v7;
-  int result;
-  union {
-    alignas(16) uint8_t _g4_raw[8];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-  } _g4_u0;
-  float &v9 = _g4_u0._m0;
-  float &v10 = _g4_u0._s1._m;
-  union {
-    alignas(8) uint8_t _g4_raw[8];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-  } _g4_u1;
-  float &v11 = _g4_u1._m0;
-  float &v12 = _g4_u1._s1._m;
-
-  Root = (int *)gameswf::RenderFX::getRoot((gameswf::RenderFX::Self *)(a1 + 4));
-  v3 = (float)Root[6];
-  v4 = (float)Root[7];
-  v5 = (float)Root[8] + v3;
-  v9 = (float)Root[5];
-  v10 = v3;
-  v12 = v5;
-  v11 = v4 + v9;
-  v6 = (gameswf::Root::Self *)gameswf::RenderFX::getRoot((gameswf::RenderFX::Self *)(a1 + 4));
-  gameswf::Root::screenToLogical(v6, (gameswf::Point::Self *)&v9);
-  v7 = (gameswf::Root::Self *)gameswf::RenderFX::getRoot((gameswf::RenderFX::Self *)(a1 + 4));
-  gameswf::Root::screenToLogical(v7, (gameswf::Point::Self *)&v11);
-  *a2 = v9;
-  a2[1] = v10;
-  a2[2] = v11;
-  result = LODWORD(v12);
-  a2[3] = v12;
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7F4ED0  (binary VA: 0x7f4ed0)
-// Original: sub_7F4ED0
-// ----------------------------------------------------------------------------
-float * sub_7F4ED0(float *result, float *a2, float *a3)
-{
-  float v3; // xmm5_4
-  float v4; // xmm0_4
-  float v5; // xmm1_4
-  float v6; // xmm2_4
-  float v7; // xmm4_4
-  float v8; // xmm3_4
-  float v9; // xmm0_4
-  float v10; // xmm5_4
-  float v11; // xmm6_4
-  float v12; // xmm0_4
-  float v13; // xmm4_4
-  float v14; // xmm0_4
-  float v15; // xmm3_4
-  float v16; // xmm6_4
-  float v17; // xmm5_4
-  float v18; // xmm6_4
-  float v19; // xmm4_4
-  float v20; // xmm6_4
-  float v21; // xmm3_4
-  float v22; // xmm6_4
-  float v23; // xmm0_4
-  float v24; // xmm6_4
-  float v25; // xmm5_4
-  float v26; // xmm0_4
-  float v27; // xmm6_4
-  float v28; // xmm4_4
-  float v29; // xmm7_4
-  float v30; // xmm6_4
-  float v31; // xmm3_4
-  float v32; // xmm0_4
-  float v33;
-  float v34;
-  float v35;
-  float v36;
-  float v37;
-  float v38;
-  float v39;
-  float v40;
-  float v41;
-  float v42;
-  float v43;
-  float v44;
-  float v45;
-  float v46;
-
-  v3 = *a3;
-  v4 = a3[1];
-  v5 = *a2;
-  v6 = a2[4];
-  v34 = a2[12];
-  v33 = a2[8];
-  v7 = a3[2];
-  v8 = a3[3];
-  *result = (float)((float)((float)(v4 * v6) + (float)(*a3 * *a2)) + (float)(v33 * v7)) + (float)(v34 * v8);
-  v35 = a2[1];
-  v36 = a2[5];
-  v37 = a2[9];
-  v38 = a2[13];
-  result[1] = (float)((float)((float)(v36 * v4) + (float)(v35 * v3)) + (float)(v37 * v7)) + (float)(v38 * v8);
-  v39 = a2[2];
-  v40 = a2[6];
-  v41 = a2[10];
-  v42 = a2[14];
-  result[2] = (float)((float)((float)(v40 * v4) + (float)(v39 * v3)) + (float)(v41 * v7)) + (float)(v42 * v8);
-  v43 = a2[3];
-  v44 = a2[7];
-  v45 = a2[11];
-  v9 = (float)(v4 * v44) + (float)(v3 * v43);
-  v10 = a3[4];
-  v46 = a2[15];
-  v11 = a3[5];
-  v12 = v9 + (float)(v7 * v45);
-  v13 = a3[6];
-  v14 = v12 + (float)(v8 * v46);
-  v15 = a3[7];
-  result[3] = v14;
-  result[4] = (float)((float)((float)(v11 * v6) + (float)(v10 * v5)) + (float)(v33 * v13)) + (float)(v34 * v15);
-  result[5] = (float)((float)((float)(v36 * v11) + (float)(v35 * v10)) + (float)(v37 * v13)) + (float)(v38 * v15);
-  result[6] = (float)((float)((float)(v40 * v11) + (float)(v39 * v10)) + (float)(v41 * v13)) + (float)(v42 * v15);
-  v16 = (float)(v11 * v44) + (float)(v10 * v43);
-  v17 = a3[8];
-  v18 = v16 + (float)(v13 * v45);
-  v19 = a3[10];
-  v20 = v18 + (float)(v15 * v46);
-  v21 = a3[11];
-  result[7] = v20;
-  v22 = a3[9];
-  result[8] = (float)((float)((float)(v22 * v6) + (float)(v17 * v5)) + (float)(v33 * v19)) + (float)(v34 * v21);
-  result[9] = (float)((float)((float)(v36 * v22) + (float)(v35 * v17)) + (float)(v37 * v19)) + (float)(v38 * v21);
-  v23 = (float)(v40 * v22) + (float)(v39 * v17);
-  v24 = (float)(v22 * v44) + (float)(v17 * v43);
-  v25 = a3[13];
-  v26 = v23 + (float)(v41 * v19);
-  v27 = v24 + (float)(v19 * v45);
-  v28 = a3[12];
-  v29 = v42 * v21;
-  v30 = v27 + (float)(v21 * v46);
-  v31 = a3[14];
-  result[10] = v26 + v29;
-  v32 = a3[15];
-  result[11] = v30;
-  result[12] = (float)((float)((float)(v6 * v25) + (float)(v5 * v28)) + (float)(v33 * v31)) + (float)(v34 * v32);
-  result[13] = (float)((float)((float)(v36 * v25) + (float)(v35 * v28)) + (float)(v37 * v31)) + (float)(v38 * v32);
-  result[14] = (float)((float)((float)(v40 * v25) + (float)(v39 * v28)) + (float)(v41 * v31)) + (float)(v42 * v32);
-  result[15] = (float)((float)((float)(v25 * v44) + (float)(v28 * v43)) + (float)(v31 * v45)) + (float)(v32 * v46);
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7F53C0  (binary VA: 0x7f53c0)
-// Original: sub_7F53C0
-// ----------------------------------------------------------------------------
-int * sub_7F53C0(int *a1, int a2, int a3, int a4, int *a5)
-{
-  int v7;
-  int v8;
-  int v9;
-  int v11;
-  char v12;
-  int v13;
-
-  v7 = a2 + 4;
-  v12 = 1;
-  v11 = v7;
-  if ( a3 == 0 && a4 != v7 )
-    v12 = *a5 < (int32_t)*(uint32_t *)(a4 + 16);
-  v8 = opNew(0x18u);
-  if ( v8 != -16 )
-  {
-    v9 = *a5;
-    *(uint32_t *)(v8 + 20) = a5[1];
-    *(uint32_t *)(v8 + 16) = v9;
-  }
-  v13 = v8;
-  sub_1904970(v12, v8, a4, v11);
-  ++*(uint32_t *)(a2 + 20);
-  *a1 = v13;
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7F56F0  (binary VA: 0x7f56f0)
-// Original: sub_7F56F0
-// ----------------------------------------------------------------------------
-int * sub_7F56F0(int *a1, int a2, int a3, int a4, int a5)
-{
-  int v7;
-  int v8;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-
-  v7 = a2 + 4;
-  LOBYTE(v12) = 1;
-  v13 = v7;
-  if ( a3 == 0 && a4 != v7 )
-    v12 = g4_std::string::compare_str(a5, a4 + 16) >> 31;
-  v8 = opNew(0x18u);
-  if ( v8 != -16 )
-  {
-    v10 = v8;
-    g4_std::string::construct_copy(v8 + 16, a5);
-    v8 = v10;
-    *(uint32_t *)(v10 + 20) = *(uint32_t *)(a5 + 4);
-  }
-  v11 = v8;
-  sub_1904970(v12, v8, a4, v13);
-  ++*(uint32_t *)(a2 + 20);
-  *a1 = v11;
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7F57D0  (binary VA: 0x7f57d0)
-// Original: sub_7F57D0
-// ----------------------------------------------------------------------------
-int * sub_7F57D0(int *a1, int a2, int a3, int a4, int a5)
-{
-  int v7;
-  int v8;
-  int v9;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-
-  v7 = a2 + 4;
-  LOBYTE(v13) = 1;
-  v14 = v7;
-  if ( a3 == 0 && a4 != v7 )
-    v13 = g4_std::string::compare_str(a5, a4 + 16) >> 31;
-  v8 = opNew(0x1Cu);
-  if ( v8 != -16 )
-  {
-    v11 = v8;
-    g4_std::string::construct_copy(v8 + 16, a5);
-    v8 = v11;
-    v9 = *(uint32_t *)(a5 + 4);
-    *(uint32_t *)(v11 + 24) = *(uint32_t *)(a5 + 8);
-    *(uint32_t *)(v11 + 20) = v9;
-  }
-  v12 = v8;
-  sub_1904970(v13, v8, a4, v14);
-  ++*(uint32_t *)(a2 + 20);
-  *a1 = v12;
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7F92C0  (binary VA: 0x7f92c0)
-// Original: sub_7F92C0
-// ----------------------------------------------------------------------------
-int sub_7F92C0(int a1, uint32_t *a2, int *a3)
-{
-  uint32_t *v4;
-  uint32_t *v5;
-  int v6;
-  uint32_t *v7;
-  char v8; // bp
-  int v9;
-  char v11; // bp
-  int v12;
-  int v13;
-  int v14;
-  uint32_t *v16;
-  uint32_t *v17;
-  int v18[8];
-
-  v4 = (uint32_t *)a2[2];
-  v5 = a2 + 1;
-  v17 = v5;
-  if ( v4 == nullptr )
-  {
-    v4 = v5;
-    goto LABEL_12;
-  }
-  v6 = *a3;
-  while ( 1 )
-  {
-    v9 = v4[4];
-    if ( v9 <= v6 )
-      break;
-    v7 = (uint32_t *)v4[2];
-    v8 = 1;
-    if ( v7 == nullptr )
-      goto LABEL_7;
-LABEL_4:
-    v4 = v7;
-  }
-  v7 = (uint32_t *)v4[3];
-  v8 = 0;
-  if ( v7 != nullptr )
-    goto LABEL_4;
-LABEL_7:
-  v16 = v4;
-  if ( v8 == 0 )
-  {
-    if ( v9 >= v6 )
-      goto LABEL_9;
-LABEL_14:
-    v11 = 1;
-    if ( v17 != v16 )
-      v11 = (int32_t)v16[4] > v6;
-    v12 = opNew(0x18u);
-    if ( v12 != -16 )
+    RbTreeNodeBase *cur = tree->header.parent;
+    RbTreeNodeBase *lower = &tree->header;
+    while (cur != nullptr)
     {
-      v13 = *a3;
-      *(uint32_t *)(v12 + 20) = a3[1];
-      *(uint32_t *)(v12 + 16) = v13;
-    }
-    sub_1904970(v11, v12, v16, v17);
-    *(uint32_t *)a1 = v12;
-    *(uint8_t *)(a1 + 4) = 1;
-    ++a2[5];
-    return a1;
-  }
-LABEL_12:
-  if ( (uint32_t *)a2[3] == v4 )
-  {
-    sub_7F53C0(v18, (int)(uintptr_t)(a2), 0, (int)(uintptr_t)(v4), a3);
-    v14 = v18[0];
-    *(uint8_t *)(a1 + 4) = 1;
-    *(uint32_t *)a1 = v14;
-  }
-  else
-  {
-    v16 = v4;
-    v4 = (uint32_t *)sub_19048F0(v4);
-    v6 = *a3;
-    if ( (int32_t)v4[4] < *a3 )
-      goto LABEL_14;
-LABEL_9:
-    *(uint32_t *)a1 = (uint32_t)(uintptr_t)(v4);
-    *(uint8_t *)(a1 + 4) = 0;
-  }
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7F9540  (binary VA: 0x7f9540)
-// Original: sub_7F9540
-// ----------------------------------------------------------------------------
-int sub_7F9540(int a1, uint32_t *a2, int a3)
-{
-  int v3;
-  int v4;
-  int v5;
-  char v6;
-  int v7;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v15;
-  uint32_t *v16;
-  int v17[8];
-
-  v3 = a1;
-  v4 = a2[2];
-  v16 = a2 + 1;
-  if ( v4 == 0 )
-  {
-    v4 = (int)(uintptr_t)(a2 + 1);
-    goto LABEL_12;
-  }
-  while ( 1 )
-  {
-    v7 = v4 + 16;
-    if ( (int)g4_std::string::compare_str(a3, v4 + 16) >= 0 )
-      break;
-    v5 = *(uint32_t *)(v4 + 8);
-    v6 = 1;
-    if ( v5 == 0 )
-      goto LABEL_7;
-LABEL_4:
-    v4 = v5;
-  }
-  v5 = *(uint32_t *)(v4 + 12);
-  v6 = 0;
-  if ( v5 != 0 )
-    goto LABEL_4;
-LABEL_7:
-  v3 = a1;
-  v15 = v4;
-  if ( v6 == 0 )
-    goto LABEL_8;
-LABEL_12:
-  if ( a2[3] == v4 )
-  {
-    sub_7F56F0(v17, (int)(uintptr_t)(a2), 0, v4, a3);
-    v10 = v17[0];
-    *(uint8_t *)(v3 + 4) = 1;
-    *(uint32_t *)v3 = v10;
-    return v3;
-  }
-  else
-  {
-    v9 = sub_19048F0(v4);
-    v7 = v9 + 16;
-    v15 = v4;
-    v4 = v9;
-LABEL_8:
-    if ( (int)g4_std::string::compare_str(v7, a3) >= 0 )
-    {
-      *(uint32_t *)v3 = v4;
-      *(uint8_t *)(v3 + 4) = 0;
-      return v3;
-    }
-    LOBYTE(v11) = 1;
-    if ( v16 != (uint32_t *)v15 )
-      v11 = g4_std::string::compare_str(a3, v15 + 16) >> 31;
-    v12 = opNew(0x18u);
-    if ( v12 != -16 )
-    {
-      g4_std::string::construct_copy(v12 + 16, a3);
-      *(uint32_t *)(v12 + 20) = *(uint32_t *)(a3 + 4);
-    }
-    sub_1904970(v11, v12, v15, v16);
-    *(uint32_t *)v3 = v12;
-    *(uint8_t *)(v3 + 4) = 1;
-    ++a2[5];
-    return v3;
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7F9730  (binary VA: 0x7f9730)
-// Original: sub_7F9730
-// ----------------------------------------------------------------------------
-int sub_7F9730(int a1, uint32_t *a2, int a3)
-{
-  int v3;
-  int v4;
-  int v5;
-  char v6;
-  int v7;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v16;
-  uint32_t *v17;
-  int v18[8];
-
-  v3 = a1;
-  v4 = a2[2];
-  v17 = a2 + 1;
-  if ( v4 == 0 )
-  {
-    v4 = (int)(uintptr_t)(a2 + 1);
-    goto LABEL_12;
-  }
-  while ( 1 )
-  {
-    v7 = v4 + 16;
-    if ( (int)g4_std::string::compare_str(a3, v4 + 16) >= 0 )
-      break;
-    v5 = *(uint32_t *)(v4 + 8);
-    v6 = 1;
-    if ( v5 == 0 )
-      goto LABEL_7;
-LABEL_4:
-    v4 = v5;
-  }
-  v5 = *(uint32_t *)(v4 + 12);
-  v6 = 0;
-  if ( v5 != 0 )
-    goto LABEL_4;
-LABEL_7:
-  v3 = a1;
-  v16 = v4;
-  if ( v6 == 0 )
-    goto LABEL_8;
-LABEL_12:
-  if ( a2[3] == v4 )
-  {
-    sub_7F57D0(v18, (int)(uintptr_t)(a2), 0, v4, a3);
-    v10 = v18[0];
-    *(uint8_t *)(v3 + 4) = 1;
-    *(uint32_t *)v3 = v10;
-    return v3;
-  }
-  else
-  {
-    v9 = sub_19048F0(v4);
-    v7 = v9 + 16;
-    v16 = v4;
-    v4 = v9;
-LABEL_8:
-    if ( (int)g4_std::string::compare_str(v7, a3) >= 0 )
-    {
-      *(uint32_t *)v3 = v4;
-      *(uint8_t *)(v3 + 4) = 0;
-      return v3;
-    }
-    LOBYTE(v11) = 1;
-    if ( v17 != (uint32_t *)v16 )
-      v11 = g4_std::string::compare_str(a3, v16 + 16) >> 31;
-    v12 = opNew(0x1Cu);
-    if ( v12 != -16 )
-    {
-      g4_std::string::construct_copy(v12 + 16, a3);
-      v13 = *(uint32_t *)(a3 + 4);
-      *(uint32_t *)(v12 + 24) = *(uint32_t *)(a3 + 8);
-      *(uint32_t *)(v12 + 20) = v13;
-    }
-    sub_1904970(v11, v12, v16, v17);
-    *(uint32_t *)v3 = v12;
-    *(uint8_t *)(v3 + 4) = 1;
-    ++a2[5];
-    return v3;
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7F98B0  (binary VA: 0x7f98b0)
-// Original: sub_7F98B0
-// ----------------------------------------------------------------------------
-int * sub_7F98B0(int *a1, uint32_t *a2, int a3, int a4)
-{
-  int v4;
-  int v7;
-  int v9;
-  union { int v10; int v11; int v12; };
-  uint32_t *v13;
-  int v14;
-  alignas(8) uint32_t v15[5];
-
-  v4 = a3;
-  v13 = a2 + 1;
-  if ( (uint32_t *)a3 == a2 + 1 )
-  {
-    if ( a2[5] == 0 || (v4 = a2[4], (int)g4_std::string::compare_str(v4 + 16, a4) >= 0) )
-    {
-LABEL_20:
-      sub_7F9540((int)(uintptr_t)(v15), a2, a4);
-LABEL_21:
-      *a1 = v15[0];
-      return a1;
-    }
-LABEL_22:
-    sub_7F56F0(a1, (int)(uintptr_t)(a2), 0, v4, a4);
-    return a1;
-  }
-  if ( (int)g4_std::string::compare_str(a4, a3 + 16) < 0 )
-  {
-    if ( a3 == a2[3] )
-    {
-      sub_7F56F0(a1, (int)(uintptr_t)(a2), a3, a3, a4);
-      return a1;
-    }
-    v10 = sub_1904940(a3);
-    if ( (int)g4_std::string::compare_str(v10 + 16, a4) < 0 )
-    {
-      if ( *(uint32_t *)(v10 + 12) != 0 )
-      {
-        v7 = opNew(0x18u);
-        if ( v7 != -16 )
+        if (g4_std::string::compare_str(&reinterpret_cast<StringCallbackRbNode *>(cur)->key, key) >= 0)
         {
-          v11 = v7;
-          g4_std::string::construct_copy(v7 + 16, a4);
-          v7 = v11;
-          *(uint32_t *)(v11 + 20) = *(uint32_t *)(a4 + 4);
-        }
-        v12 = v7;
-        sub_1904970(1, v7, a3, v13);
-        ++a2[5];
-        *a1 = v12;
-      }
-      else
-      {
-        sub_7F56F0(a1, (int)(uintptr_t)(a2), 0, v10, a4);
-      }
-      return a1;
-    }
-    goto LABEL_20;
-  }
-  if ( (int)g4_std::string::compare_str(a3 + 16, a4) >= 0 )
-  {
-    *a1 = a3;
-    return a1;
-  }
-  if ( a3 == a2[4] )
-    goto LABEL_22;
-  v14 = sub_19048E0(a3);
-  if ( (int)g4_std::string::compare_str(a4, v14 + 16) >= 0 )
-  {
-    sub_7F9540((int)(uintptr_t)(v15), a2, a4);
-    goto LABEL_21;
-  }
-  if ( *(uint32_t *)(a3 + 12) == 0 )
-    goto LABEL_22;
-  v9 = opNew(0x18u);
-  if ( v9 != -16 )
-  {
-    g4_std::string::construct_copy(v9 + 16, a4);
-    *(uint32_t *)(v9 + 20) = *(uint32_t *)(a4 + 4);
-  }
-  sub_1904970(1, v9, v14, v13);
-  ++a2[5];
-  *a1 = v9;
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7F9B40  (binary VA: 0x7f9b40)
-// Original: sub_7F9B40
-// ----------------------------------------------------------------------------
-int sub_7F9B40(uint32_t *a1, int a2)
-{
-  int v4;
-  int v6;
-  uint32_t *v7;
-  int v8[3];
-  union {
-    alignas(8) uint8_t _g4_raw[8];
-    uint8_t _m0[4];
-    struct { uint8_t _p[4]; int _m; } _s1;
-  } _g4_u0;
-  uint8_t (&v9)[4] = _g4_u0._m0;
-  int &v10 = _g4_u0._s1._m;
-
-  v4 = a1[2];
-  v7 = a1 + 1;
-  v6 = (int)(uintptr_t)(a1 + 1);
-  if ( v4 == 0 )
-    goto LABEL_8;
-  do
-  {
-    while ( (int)g4_std::string::compare_str(v4 + 16, a2) >= 0 )
-    {
-      v6 = v4;
-      v4 = *(uint32_t *)(v4 + 8);
-      if ( v4 == 0 )
-        goto LABEL_6;
-    }
-    v4 = *(uint32_t *)(v4 + 12);
-  }
-  while ( v4 != 0 );
-LABEL_6:
-  if ( v7 == (uint32_t *)v6 || (int)g4_std::string::compare_str(a2, v6 + 16) < 0 )
-  {
-LABEL_8:
-    g4_std::string::construct_copy(v9, a2);
-    v10 = 0;
-    sub_7F98B0(v8, a1, v6, (int)(uintptr_t)(v9));
-    v6 = v8[0];
-    g4_std::string::Destroy(v9);
-  }
-  return v6 + 20;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7F9E00  (binary VA: 0x7f9e00)
-// Original: sub_7F9E00
-// ----------------------------------------------------------------------------
-int * sub_7F9E00(int *result, uint32_t *a2, int a3, int *a4)
-{
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  char v13;
-  union { uint32_t *v14; uint32_t *v15; };
-  union { int v16; int v17; int v18; };
-  int *v19;
-  union { int v20; int v21; int v22; };
-  alignas(8) int v23[5];
-
-  v19 = result;
-  if ( (uint32_t *)a3 == a2 + 1 )
-  {
-    if ( a2[5] == 0 )
-      goto LABEL_19;
-    v10 = a2[4];
-    v22 = v10;
-    if ( (int32_t)*(uint32_t *)(v10 + 16) >= *a4 )
-      goto LABEL_19;
-    v13 = a3 == v10;
-    v11 = opNew(0x18u);
-    if ( v11 != -16 )
-    {
-      v12 = *a4;
-      *(uint32_t *)(v11 + 20) = a4[1];
-      *(uint32_t *)(v11 + 16) = v12;
-    }
-    v18 = v11;
-    sub_1904970(v13, v11, v22, a3);
-    ++a2[5];
-    *v19 = v18;
-    return v19;
-  }
-  else
-  {
-    if ( *a4 < (int32_t)*(uint32_t *)(a3 + 16) )
-    {
-      if ( a3 == a2[3] )
-      {
-        sub_7F53C0(result, (int)(uintptr_t)(a2), a3, a3, a4);
-        return v19;
-      }
-      v16 = *a4;
-      v14 = a2 + 1;
-      v5 = sub_1904940(a3);
-      if ( v16 > (int32_t)*(uint32_t *)(v5 + 16) )
-      {
-        if ( *(uint32_t *)(v5 + 12) != 0 )
-        {
-          v6 = opNew(0x18u);
-          v20 = v6;
-          if ( v6 != -16 )
-          {
-            v7 = a4[1];
-            *(uint32_t *)(v6 + 16) = *a4;
-            *(uint32_t *)(v6 + 20) = v7;
-          }
-          sub_1904970(1, v6, a3, v14);
-          ++a2[5];
-          *v19 = v20;
-          return v19;
-        }
-        sub_7F53C0(v19, (int)(uintptr_t)(a2), 0, v5, a4);
-        return v19;
-      }
-LABEL_19:
-      sub_7F92C0((int)(uintptr_t)(v23), a2, a4);
-      *v19 = v23[0];
-      return v19;
-    }
-    if ( *a4 <= (int32_t)*(uint32_t *)(a3 + 16) )
-    {
-      *result = a3;
-      return result;
-    }
-    if ( a3 == a2[4] )
-      goto LABEL_26;
-    v17 = *a4;
-    v15 = a2 + 1;
-    v21 = sub_19048E0(a3);
-    if ( v17 >= (int32_t)*(uint32_t *)(v21 + 16) )
-      goto LABEL_19;
-    if ( *(uint32_t *)(a3 + 12) == 0 )
-    {
-LABEL_26:
-      sub_7F53C0(v19, (int)(uintptr_t)(a2), 0, a3, a4);
-      return v19;
-    }
-    v8 = opNew(0x18u);
-    if ( v8 != -16 )
-    {
-      v9 = *a4;
-      *(uint32_t *)(v8 + 20) = a4[1];
-      *(uint32_t *)(v8 + 16) = v9;
-    }
-    sub_1904970(1, v8, v21, v15);
-    ++a2[5];
-    *v19 = v8;
-    return v19;
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FA0A0  (binary VA: 0x7fa0a0)
-// Original: sub_7FA0A0
-// ----------------------------------------------------------------------------
-int sub_7FA0A0(int a1, gameswf::CharacterHandle::Self *a2)
-{
-  int v2;
-  int Name;
-  char *v5;
-  char *v6;
-  char *v7;
-  int v8;
-  char *v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  union { char *v15; char *v16; int v17; int v18; };
-  union { char *v19; char *v20; };
-  int v22[4];
-  int v23;
-  alignas(16) int v24;
-  int v25;
-  union {
-    alignas(8) uint8_t _g4_raw[8];
-    char _m0[4];
-    struct { uint8_t _p[4]; int _m; } _s1;
-  } _g4_u0;
-  char (&v26)[4] = _g4_u0._m0;
-  int &v27 = _g4_u0._s1._m;
-
-  v2 = 0;
-  if ( (uint8_t)gameswf::CharacterHandle::isValid(a2) != 0 )
-  {
-    Name = (int)(uintptr_t)(gameswf::CharacterHandle::getName(a2));
-    if ( *(uint8_t *)Name == 0xFF )
-      v5 = *(char **)(Name + 12);
-    else
-      v5 = (char *)(Name + 1);
-    v19 = v5;
-    v6 = (char *)(a1 + 380);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), v5, (int)(uintptr_t)(&v23) + 1);
-    v7 = (char *)(a1 + 380);
-    v8 = *(uint32_t *)(a1 + 384);
-    if ( v8 != 0 )
-    {
-      do
-      {
-        while ( (int)g4_std::string::compare_str(v8 + 16, &v25) >= 0 )
-        {
-          v6 = (char *)v8;
-          v8 = *(uint32_t *)(v8 + 8);
-          if ( v8 == 0 )
-            goto LABEL_9;
-        }
-        v8 = *(uint32_t *)(v8 + 12);
-      }
-      while ( v8 != 0 );
-LABEL_9:
-      v9 = v6;
-      v6 = (char *)(a1 + 380);
-      if ( (char *)(a1 + 380) == v9 )
-      {
-        v7 = (char *)(a1 + 380);
-      }
-      else
-      {
-        v15 = v9;
-        v10 = g4_std::string::compare_str(&v25, v9 + 16);
-        v7 = v15;
-        if ( v10 < 0 )
-          v7 = (char *)(a1 + 380);
-      }
-    }
-    v16 = v7;
-    g4_std::string::Destroy(&v25);
-    v2 = 0;
-    if ( v6 != v16 )
-    {
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), v19, (int)(uintptr_t)(&v23));
-      v11 = (int)(uintptr_t)(v6);
-      v12 = *(uint32_t *)(a1 + 384);
-      if ( v12 == 0 )
-        goto LABEL_20;
-      v20 = v6;
-      do
-      {
-        while ( (int)g4_std::string::compare_str(v12 + 16, &v24) >= 0 )
-        {
-          v6 = (char *)v12;
-          v12 = *(uint32_t *)(v12 + 8);
-          if ( v12 == 0 )
-            goto LABEL_18;
-        }
-        v12 = *(uint32_t *)(v12 + 12);
-      }
-      while ( v12 != 0 );
-LABEL_18:
-      v11 = (int)(uintptr_t)(v6);
-      if ( v20 == v6 || (v13 = g4_std::string::compare_str(&v24, v6 + 16), v11 = (int)(uintptr_t)(v6), v13 < 0) )
-      {
-LABEL_20:
-        v17 = v11;
-        g4_std::string::construct_copy(v26, &v24);
-        v27 = 0;
-        sub_7F98B0(v22, (uint32_t *)(a1 + 376), v17, (int)(uintptr_t)(v26));
-        v18 = v22[0];
-        g4_std::string::Destroy(v26);
-        v11 = v18;
-      }
-      v2 = *(uint32_t *)(v11 + 20);
-      g4_std::string::Destroy(&v24);
-    }
-  }
-  return v2;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FB320  (binary VA: 0x7fb320)
-// Original: sub_7FB320
-// ----------------------------------------------------------------------------
-int sub_7FB320(void *a1, gameswf::CharacterHandle::Self *a2, char a3)
-{
-  int result;
-  union { unsigned int v6; unsigned int v7; unsigned int v8; unsigned int v9; };
-  alignas(16) void *v10[8];
-  alignas(16) void *v11[8];
-  alignas(16) void *v12[8];
-  alignas(16) void *v13[11];
-
-  if ( a3 != 0 )
-  {
-    sub_776320((gameswf::String::Self *)v10, (gameswf::Self *)"mouseUp");
-    gameswf::CharacterHandle::addEventListener(
-      a2,
-      (const gameswf::String::Self *)v10,
-      (void (*)(const gameswf::ASNativeEventState::Self *))sub_7FBB10,
-      a1,
-      true,
-      10);
-    if ( LOBYTE(v10[0]) == 0xFF && (HIBYTE(v10[4]) & 1) != 0 )
-      gameswf::free_internal((gameswf::Self *)v10[3], v10[2], v6);
-  }
-  else
-  {
-    sub_776320((gameswf::String::Self *)v11, (gameswf::Self *)"mouseUp");
-    gameswf::CharacterHandle::addEventListener(
-      a2,
-      (const gameswf::String::Self *)v11,
-      (void (*)(const gameswf::ASNativeEventState::Self *))sub_7FBB10,
-      a1,
-      false,
-      0);
-    if ( LOBYTE(v11[0]) == 0xFF && (HIBYTE(v11[4]) & 1) != 0 )
-      gameswf::free_internal((gameswf::Self *)v11[3], v11[2], v8);
-    sub_776320((gameswf::String::Self *)v12, (gameswf::Self *)"mouseDown");
-    gameswf::CharacterHandle::addEventListener(
-      a2,
-      (const gameswf::String::Self *)v12,
-      (void (*)(const gameswf::ASNativeEventState::Self *))sub_8096B0,
-      a1,
-      false,
-      0);
-    if ( LOBYTE(v12[0]) == 0xFF && (HIBYTE(v12[4]) & 1) != 0 )
-      gameswf::free_internal((gameswf::Self *)v12[3], v12[2], v9);
-  }
-  sub_776320((gameswf::String::Self *)v13, (gameswf::Self *)"mouseMove");
-  result = gameswf::CharacterHandle::addEventListener(
-             a2,
-             (const gameswf::String::Self *)v13,
-             (void (*)(const gameswf::ASNativeEventState::Self *))sub_7FB630,
-             a1,
-             false,
-             0);
-  if ( LOBYTE(v13[0]) == 0xFF && (HIBYTE(v13[4]) & 1) != 0 )
-    return gameswf::free_internal((gameswf::Self *)v13[3], v13[2], v7);
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FB550  (binary VA: 0x7fb550)
-// Original: sub_7FB550
-// ----------------------------------------------------------------------------
-void sub_7FB550(uint32_t *a1, int a2, int a3)
-{
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  int v7;
-  int v8;
-  int v9[2];
-  alignas(4) uint8_t v10[64];
-
-  v3 = (uint32_t *)a1[102];
-  if ( v3 != nullptr )
-  {
-    v4 = a1 + 101;
-    v5 = (uint32_t *)a1[102];
-    v6 = a1 + 101;
-    do
-    {
-      while ( (int32_t)v5[4] >= a2 )
-      {
-        v6 = v5;
-        v5 = (uint32_t *)v5[2];
-        if ( v5 == nullptr )
-          goto LABEL_6;
-      }
-      v5 = (uint32_t *)v5[3];
-    }
-    while ( v5 != nullptr );
-LABEL_6:
-    if ( v4 != v6 && (int32_t)v6[4] <= a2 )
-    {
-      v7 = (int)(uintptr_t)(a1 + 101);
-      do
-      {
-        while ( (int32_t)v3[4] >= a2 )
-        {
-          v7 = (int)(uintptr_t)(v3);
-          v3 = (uint32_t *)v3[2];
-          if ( v3 == nullptr )
-            goto LABEL_12;
-        }
-        v3 = (uint32_t *)v3[3];
-      }
-      while ( v3 != nullptr );
-LABEL_12:
-      if ( v4 == (uint32_t *)v7 || (int32_t)*(uint32_t *)(v7 + 16) > a2 )
-      {
-        v9[0] = a2;
-        v9[1] = 0;
-        sub_7F9E00(&v8, a1 + 100, v7, v9);
-        v7 = v8;
-      }
-      if ( *(uint32_t *)(v7 + 20) != 0 )
-      {
-        sub_819790(v10, *(uint32_t *)(v7 + 20));
-        gameswf::CharacterHandle::opAssign(a3, (gameswf::CharacterHandle::Self *)v10);
-        gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v10);
-      }
-    }
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FB630  (binary VA: 0x7fb630)
-// Original: sub_7FB630
-// ----------------------------------------------------------------------------
-void sub_7FB630(int a1)
-{
-  int v1;
-  int Name;
-  const char *v3;
-  int v6;
-  uint32_t *v7;
-  alignas(4) uint16_t v8[6];
-  alignas(4) uint16_t v9[6];
-  void *v10[8];
-  void *v11[5];
-  alignas(4) uint8_t v12[36];
-  alignas(4) uint8_t v13[36];
-  alignas(4) uint8_t v14[48];
-
-  v7 = *(uint32_t **)(a1 + 44);
-  if ( v7 != nullptr )
-  {
-    sub_776320((gameswf::String::Self *)v10, (gameswf::Self *)"controllerID");
-    v8[0] = 0;
-    gameswf::ASValue::getMember((gameswf::ASValue::Self *)(a1 + 28), (const gameswf::String::Self *)v10, (gameswf::ASValue::Self *)v8);
-    v6 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)v8);
-    gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v8);
-    if ( LOBYTE(v10[0]) == 0xFF && (HIBYTE(v10[4]) & 1) != 0 )
-      gameswf::free_internal((gameswf::Self *)v10[3], v10[2], 0);
-    gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v12, nullptr);
-    sub_7FB550(v7, v6, (int)(uintptr_t)(v12));
-    if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v12) != 0 )
-    {
-      sub_776320((gameswf::String::Self *)v11, (gameswf::Self *)"currentTarget");
-      v9[0] = 0;
-      gameswf::ASValue::getMember((gameswf::ASValue::Self *)(a1 + 28), (const gameswf::String::Self *)v11, (gameswf::ASValue::Self *)v9);
-      gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v13, (const gameswf::ASValue::Self *)v9);
-      gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v9);
-      if ( LOBYTE(v11[0]) == 0xFF && (HIBYTE(v11[4]) & 1) != 0 )
-        gameswf::free_internal((gameswf::Self *)v11[3], v11[2], 0);
-      if ( (uint8_t)gameswf::CharacterHandle::opNe(
-                              (gameswf::CharacterHandle::Self *)v13,
-                              (const gameswf::CharacterHandle::Self *)v12) != 0 )
-      {
-        Name = (int)(uintptr_t)(gameswf::CharacterHandle::getName((gameswf::CharacterHandle::Self *)v13));
-        v3 = (const char *)(Name + 1);
-        if ( *(uint8_t *)Name == 0xFF )
-          v3 = *(const char **)(Name + 12);
-        if ( strcmp(v3, "stage") != 0 )
-        {
-          gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v13);
-          gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v12);
-          return;
-        }
-      }
-      sub_819790(v14, v12);
-      v1 = sub_7FA0A0((int)(uintptr_t)(v7), (gameswf::CharacterHandle::Self *)v14);
-      gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v14);
-      if ( v1 != 0 && G4_VCALL<uint8_t>(v1, 32) != 0 )
-        G4_VCALL<void>(v1, 48, v6);
-      gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v13);
-    }
-    gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v12);
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FB890  (binary VA: 0x7fb890)
-// Original: sub_7FB890
-// ----------------------------------------------------------------------------
-void sub_7FB890(uint32_t *a1, int a2, int a3, char a4)
-{
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11[2];
-  alignas(4) uint8_t v12[64];
-
-  v4 = (uint32_t *)a1[102];
-  if ( v4 != nullptr )
-  {
-    v5 = a1 + 101;
-    v6 = (uint32_t *)a1[102];
-    v7 = a1 + 101;
-    do
-    {
-      while ( (int32_t)v6[4] >= a2 )
-      {
-        v7 = v6;
-        v6 = (uint32_t *)v6[2];
-        if ( v6 == nullptr )
-          goto LABEL_6;
-      }
-      v6 = (uint32_t *)v6[3];
-    }
-    while ( v6 != nullptr );
-LABEL_6:
-    if ( v5 != v7 && (int32_t)v7[4] <= a2 )
-    {
-      v8 = (int)(uintptr_t)(a1 + 101);
-      do
-      {
-        while ( (int32_t)v4[4] >= a2 )
-        {
-          v8 = (int)(uintptr_t)(v4);
-          v4 = (uint32_t *)v4[2];
-          if ( v4 == nullptr )
-            goto LABEL_12;
-        }
-        v4 = (uint32_t *)v4[3];
-      }
-      while ( v4 != nullptr );
-LABEL_12:
-      if ( v5 == (uint32_t *)v8 || (int32_t)*(uint32_t *)(v8 + 16) > a2 )
-      {
-        v11[0] = a2;
-        v11[1] = 0;
-        sub_7F9E00(&v10, a1 + 100, v8, v11);
-        v8 = v10;
-      }
-      v9 = *(uint32_t *)(v8 + 20);
-      if ( v9 != 0 )
-      {
-        sub_819790(v12, a3);
-        gameswf::CharacterHandle::opAssign(v9, (gameswf::CharacterHandle::Self *)v12);
-        gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v12);
-        *(uint8_t *)(v9 + 36) = a4;
-      }
-    }
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FB980  (binary VA: 0x7fb980)
-// Original: sub_7FB980
-// ----------------------------------------------------------------------------
-void sub_7FB980(uint32_t *a1, int a2)
-{
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  int v6;
-  int v7;
-  gameswf::CharacterHandle::Self *v8;
-  int v9[4];
-  int v10[2];
-  alignas(4) uint8_t v11[36];
-  alignas(4) uint8_t v12[36];
-  alignas(4) uint8_t v13[64];
-
-  v2 = (uint32_t *)a1[102];
-  if ( v2 != nullptr )
-  {
-    v3 = a1 + 101;
-    v4 = (uint32_t *)a1[102];
-    v5 = a1 + 101;
-    do
-    {
-      while ( (int32_t)v4[4] >= a2 )
-      {
-        v5 = v4;
-        v4 = (uint32_t *)v4[2];
-        if ( v4 == nullptr )
-          goto LABEL_6;
-      }
-      v4 = (uint32_t *)v4[3];
-    }
-    while ( v4 != nullptr );
-LABEL_6:
-    if ( v3 != v5 && (int32_t)v5[4] <= a2 )
-    {
-      v6 = (int)(uintptr_t)(a1 + 101);
-      do
-      {
-        while ( (int32_t)v2[4] >= a2 )
-        {
-          v6 = (int)(uintptr_t)(v2);
-          v2 = (uint32_t *)v2[2];
-          if ( v2 == nullptr )
-            goto LABEL_12;
-        }
-        v2 = (uint32_t *)v2[3];
-      }
-      while ( v2 != nullptr );
-LABEL_12:
-      if ( v3 == (uint32_t *)v6 || (int32_t)*(uint32_t *)(v6 + 16) > a2 )
-      {
-        v10[0] = a2;
-        v10[1] = 0;
-        sub_7F9E00(v9, a1 + 100, v6, v10);
-        v6 = v9[0];
-      }
-      v7 = *(uint32_t *)(v6 + 20);
-      if ( v7 != 0 && *(uint8_t *)(v7 + 36) != 0 )
-      {
-        gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v11, nullptr);
-        sub_7FB550(a1, a2, (int)(uintptr_t)(v11));
-        sub_819790(v12, v11);
-        v8 = (gameswf::CharacterHandle::Self *)sub_7FA0A0((int)(uintptr_t)(a1), (gameswf::CharacterHandle::Self *)v12);
-        gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v12);
-        if ( v8 != nullptr )
-          G4_VCALL<void>(v8, 52, a2);
-        gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v13, nullptr);
-        sub_7FB890(a1, a2, (int)(uintptr_t)(v13), 0);
-        gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v13);
-        gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v11);
-      }
-    }
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FBB10  (binary VA: 0x7fbb10)
-// Original: sub_7FBB10
-// ----------------------------------------------------------------------------
-void sub_7FBB10(int a1)
-{
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_7fbb10)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FBDD0  (binary VA: 0x7fbdd0)
-// Original: sub_7FBDD0
-// ----------------------------------------------------------------------------
-int * sub_7FBDD0(int *a1, int a2, int a3, int a4, int a5)
-{
-  int v8;
-  int v9;
-  int v10;
-
-  LOBYTE(v9) = 1;
-  v10 = a2 + 4;
-  if ( a3 == 0 && a4 != a2 + 4 && (int)g4_std::string::compare_str(a5, a4 + 16) >= 0 )
-  {
-    LOBYTE(v9) = 0;
-    if ( (int)g4_std::string::compare_str(a4 + 16, a5) >= 0 )
-      v9 = g4_std::string::compare_str(a5 + 4, a4 + 20) >> 31;
-  }
-  v8 = opNew(0x3Cu);
-  if ( v8 != -16 )
-  {
-    g4_std::string::construct_copy(v8 + 16, a5);
-    g4_std::string::construct_copy(v8 + 20, a5 + 4);
-    sub_819790(v8 + 24, a5 + 8);
-  }
-  sub_1904970(v9, v8, a4, v10);
-  ++*(uint32_t *)(a2 + 20);
-  *a1 = v8;
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FBF20  (binary VA: 0x7fbf20)
-// Original: sub_7FBF20
-// ----------------------------------------------------------------------------
-int sub_7FBF20(int a1, int a2, int a3)
-{
-  int v3;
-  int v4;
-  char v5;
-  int v6;
-  int v8;
-  int v9;
-  int v12[8];
-
-  v3 = *(uint32_t *)(a2 + 8);
-  if ( v3 == 0 )
-  {
-    v3 = a2 + 4;
-    goto LABEL_14;
-  }
-  while ( 1 )
-  {
-    v6 = v3 + 16;
-    if ( (int)g4_std::string::compare_str(a3, v3 + 16) < 0
-      || (int)g4_std::string::compare_str(v3 + 16, a3) >= 0 && (int)g4_std::string::compare_str(a3 + 4, v3 + 20) < 0 )
-    {
-      break;
-    }
-    v4 = *(uint32_t *)(v3 + 12);
-    v5 = 0;
-    if ( v4 == 0 )
-      goto LABEL_9;
-LABEL_6:
-    v3 = v4;
-  }
-  v4 = *(uint32_t *)(v3 + 8);
-  v5 = 1;
-  if ( v4 != 0 )
-    goto LABEL_6;
-LABEL_9:
-  v9 = v3;
-  if ( v5 == 0 )
-  {
-    if ( (int)g4_std::string::compare_str(v3 + 16, a3) >= 0 )
-    {
-LABEL_11:
-      if ( (int)g4_std::string::compare_str(a3, v6) < 0 || (int)g4_std::string::compare_str(v3 + 20, a3 + 4) >= 0 )
-      {
-        *(uint32_t *)a1 = v3;
-        *(uint8_t *)(a1 + 4) = 0;
-        return a1;
-      }
-    }
-LABEL_16:
-    sub_7FBDD0(v12, a2, 0, v9, a3);
-    goto LABEL_17;
-  }
-LABEL_14:
-  if ( *(uint32_t *)(a2 + 12) != v3 )
-  {
-    v8 = sub_19048F0(v3);
-    v6 = v8 + 16;
-    v9 = v3;
-    v3 = v8;
-    if ( (int)g4_std::string::compare_str(v8 + 16, a3) >= 0 )
-      goto LABEL_11;
-    goto LABEL_16;
-  }
-  sub_7FBDD0(v12, a2, 0, v3, a3);
-LABEL_17:
-  *(uint32_t *)a1 = v12[0];
-  *(uint8_t *)(a1 + 4) = 1;
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FC080  (binary VA: 0x7fc080)
-// Original: sub_7FC080
-// ----------------------------------------------------------------------------
-int sub_7FC080(uint32_t *a1, int a2)
-{
-  int v3;
-  int v4;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  union { gameswf::CharacterHandle::Self *v12; gameswf::CharacterHandle::Self *v13; };
-  gameswf::CharacterHandle::Self *v14;
-  int v16;
-  alignas(16) int v17[3];
-  int v18;
-  alignas(16) uint8_t v19[36];
-  union {
-    alignas(4) uint8_t _g4_raw[72];
-    char _m0[4];
-    struct { uint8_t _p[4]; char _m[4]; } _s1;
-    struct { uint8_t _p[8]; uint8_t _m[64]; } _s2;
-  } _g4_u0;
-  char (&v20)[4] = _g4_u0._m0;
-  char (&v21)[4] = _g4_u0._s1._m;
-  uint8_t (&v22)[64] = _g4_u0._s2._m;
-
-  v3 = a1[2];
-  if ( v3 != 0 )
-  {
-    v14 = (gameswf::CharacterHandle::Self *)(a1 + 1);
-    v11 = (int)(uintptr_t)(a1 + 1);
-    v12 = (gameswf::CharacterHandle::Self *)(a2 + 4);
-    do
-    {
-      while ( (int)g4_std::string::compare_str(v3 + 16, a2) >= 0
-           && ((int)g4_std::string::compare_str(a2, v3 + 16) < 0 || (int)g4_std::string::compare_str(v3 + 20, v12) >= 0) )
-      {
-        v11 = v3;
-        v3 = *(uint32_t *)(v3 + 8);
-        if ( v3 == 0 )
-          goto LABEL_8;
-      }
-      v3 = *(uint32_t *)(v3 + 12);
-    }
-    while ( v3 != 0 );
-LABEL_8:
-    if ( v14 != (gameswf::CharacterHandle::Self *)v11 )
-    {
-      v4 = v11 + 16;
-      if ( (int)g4_std::string::compare_str(a2, v11 + 16) < 0 )
-      {
-        v13 = (gameswf::CharacterHandle::Self *)(a2 + 4);
-      }
-      else
-      {
-        if ( (int)g4_std::string::compare_str(v4, a2) < 0 )
-          return v11 + 24;
-        v13 = (gameswf::CharacterHandle::Self *)(a2 + 4);
-        if ( (int)g4_std::string::compare_str(a2 + 4, v11 + 20) >= 0 )
-          return v11 + 24;
-      }
-      gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v19, nullptr);
-      g4_std::string::construct_copy(v20, a2);
-      g4_std::string::construct_copy(v21, v13);
-      sub_819790(v22, v19);
-      if ( (int)g4_std::string::compare_str(v20, v4) >= 0 )
-      {
-        if ( (int)g4_std::string::compare_str(v4, v20) < 0 )
-        {
-LABEL_29:
-          if ( v11 != a1[4] )
-          {
-            v8 = sub_19048E0(v11);
-            v10 = v8 + 16;
-            v9 = v8;
-            if ( (int)g4_std::string::compare_str(v20, v8 + 16) < 0
-              || (int)g4_std::string::compare_str(v10, v20) >= 0 && (int)g4_std::string::compare_str(v21, v9 + 20) < 0 )
-            {
-              if ( *(uint32_t *)(v11 + 12) != 0 )
-              {
-                sub_7FBDD0(&v18, (int)(uintptr_t)(a1), v9, v9, (int)(uintptr_t)(v20));
-                goto LABEL_35;
-              }
-LABEL_28:
-              sub_7FBDD0(&v18, (int)(uintptr_t)(a1), 0, v11, (int)(uintptr_t)(v20));
-LABEL_35:
-              v11 = v18;
-              goto LABEL_18;
-            }
-LABEL_23:
-            sub_7FBF20((int)(uintptr_t)(v17), (int)(uintptr_t)(a1), (int)(uintptr_t)(v20));
-            v11 = v17[0];
-            goto LABEL_18;
-          }
-          sub_7FBDD0(&v18, (int)(uintptr_t)(a1), 0, v11, (int)(uintptr_t)(v20));
-LABEL_41:
-          v11 = v18;
-          goto LABEL_18;
-        }
-        if ( (int)g4_std::string::compare_str(v21, v11 + 20) >= 0 )
-        {
-          if ( (int)g4_std::string::compare_str(v11 + 20, v21) >= 0 )
-          {
-LABEL_18:
-            gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v22);
-            g4_std::string::Destroy(v21);
-            g4_std::string::Destroy(v20);
-            gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v19);
-            return v11 + 24;
-          }
-          goto LABEL_29;
-        }
-      }
-      if ( v11 != a1[3] )
-      {
-        v6 = sub_1904940(v11);
-        v7 = v6 + 16;
-        v16 = v6;
-        if ( (int)g4_std::string::compare_str(v6 + 16, v20) < 0 || (int)g4_std::string::compare_str(v20, v7) >= 0 && (int)g4_std::string::compare_str(v16 + 20, v21) < 0 )
-        {
-          if ( *(uint32_t *)(v16 + 12) != 0 )
-            sub_7FBDD0(&v18, (int)(uintptr_t)(a1), v11, v11, (int)(uintptr_t)(v20));
-          else
-            sub_7FBDD0(&v18, (int)(uintptr_t)(a1), 0, v16, (int)(uintptr_t)(v20));
-          goto LABEL_35;
-        }
-        goto LABEL_23;
-      }
-      sub_7FBDD0(&v18, (int)(uintptr_t)(a1), v11, v11, (int)(uintptr_t)(v20));
-      goto LABEL_41;
-    }
-  }
-  gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v19, nullptr);
-  g4_std::string::construct_copy(v20, a2);
-  g4_std::string::construct_copy(v21, a2 + 4);
-  sub_819790(v22, v19);
-  if ( a1[5] != 0 )
-  {
-    v11 = a1[4];
-    if ( (int)g4_std::string::compare_str(v11 + 16, v20) < 0
-      || (int)g4_std::string::compare_str(v20, v11 + 16) >= 0 && (int)g4_std::string::compare_str(v11 + 20, v21) < 0 )
-    {
-      goto LABEL_28;
-    }
-  }
-  goto LABEL_23;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FC490  (binary VA: 0x7fc490)
-// Original: sub_7FC490
-// ----------------------------------------------------------------------------
-void sub_7FC490(void *a1_ptr, char *a2, char *a3)
-{
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int v3;
-  int v4;
-  int v5;
-  alignas(16) int v6;
-  union {
-    alignas(4) uint8_t _g4_raw[8];
-    uint8_t _m0[4];
-    struct { uint8_t _p[4]; uint8_t _m[4]; } _s1;
-  } _g4_u0;
-  uint8_t (&v7)[4] = _g4_u0._m0;
-  uint8_t (&v8)[4] = _g4_u0._s1._m;
-  int v9[9];
-  alignas(16) uint8_t v10[36];
-  alignas(4) uint8_t v11[36];
-  alignas(8) uint8_t v12[36];
-  alignas(4) uint8_t v13[48];
-
-  gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v10, nullptr);
-  gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v9, (gameswf::Root::Self **)(uintptr_t)((uintptr_t)a1 + 4), (char *)(uintptr_t)a2, (gameswf::CharacterHandle::Self *)v10);
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v10);
-  if ( a3 != nullptr && *a3 != 0 )
-  {
-    sub_819790(v11, v9);
-    gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v12, (gameswf::Root::Self **)(uintptr_t)((uintptr_t)a1 + 4), (char *)(uintptr_t)a3, (gameswf::CharacterHandle::Self *)v11);
-    gameswf::CharacterHandle::opAssign((int)(uintptr_t)(v9), (gameswf::CharacterHandle::Self *)v12);
-    gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v12);
-    gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v11);
-  }
-  if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v9) != 0 )
-  {
-    sub_819790(v13, v9);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v6), a3, (int)(uintptr_t)(&v4) + 1);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v5), a2, (int)(uintptr_t)(&v4));
-    g4_std::string::construct_copy(v7, &v5);
-    g4_std::string::construct_copy(v8, &v6);
-    v3 = sub_7FC080((uint32_t *)(a1 + 424), (int)(uintptr_t)(v7));
-    gameswf::CharacterHandle::opAssign(v3, (gameswf::CharacterHandle::Self *)v13);
-    g4_std::string::Destroy(v8);
-    g4_std::string::Destroy(v7);
-    g4_std::string::Destroy(&v5);
-    g4_std::string::Destroy(&v6);
-    gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v13);
-    gameswf::CharacterHandle::setVisible((gameswf::CharacterHandle::Self *)v9, false);
-  }
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v9);
-}
-
-
-
-// ============================================================================
-// ----------------------------------------------------------------------------
-// Function: sub_802000  (binary VA: 0x802000)
-// Original: sub_802000
-// ----------------------------------------------------------------------------
-int sub_802000()
-{
-  char *v0;
-  uint32_t *v1;
-
-  v0 = *(char **)(dword_20D92F0 + 152);
-  if ( byte_20D2D50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
-  {
-    sub_7D7730(&unk_20D2D60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
-    __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D2D64 == 0 )
-    v1 = (uint32_t *)(&unk_20D2D60);
-  sub_7A08C0(v1, v0, 1, -1, -1, -1);
-  return 1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_8020E0  (binary VA: 0x8020e0)
-// Original: sub_8020E0
-// ----------------------------------------------------------------------------
-int sub_8020E0(uint32_t *a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_8020e0)((uint32_t)(uintptr_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_802230  (binary VA: 0x802230)
-// Original: sub_802230
-// ----------------------------------------------------------------------------
-void sub_802230(uint32_t *a1, int a2, int a3)
-{
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10[2];
-  alignas(4) uint8_t v11[64];
-
-  v3 = (uint32_t *)a1[102];
-  if ( v3 != nullptr )
-  {
-    v4 = a1 + 101;
-    v5 = (uint32_t *)a1[102];
-    v6 = a1 + 101;
-    do
-    {
-      while ( (int32_t)v5[4] >= a2 )
-      {
-        v6 = v5;
-        v5 = (uint32_t *)v5[2];
-        if ( v5 == nullptr )
-          goto LABEL_6;
-      }
-      v5 = (uint32_t *)v5[3];
-    }
-    while ( v5 != nullptr );
-LABEL_6:
-    if ( v4 != v6 && (int32_t)v6[4] <= a2 )
-    {
-      v7 = (int)(uintptr_t)(a1 + 101);
-      do
-      {
-        while ( (int32_t)v3[4] >= a2 )
-        {
-          v7 = (int)(uintptr_t)(v3);
-          v3 = (uint32_t *)v3[2];
-          if ( v3 == nullptr )
-            goto LABEL_12;
-        }
-        v3 = (uint32_t *)v3[3];
-      }
-      while ( v3 != nullptr );
-LABEL_12:
-      if ( v4 == (uint32_t *)v7 || (int32_t)*(uint32_t *)(v7 + 16) > a2 )
-      {
-        v10[0] = a2;
-        v10[1] = 0;
-        sub_7F9E00(&v9, a1 + 100, v7, v10);
-        v7 = v9;
-      }
-      v8 = *(uint32_t *)(v7 + 20);
-      if ( v8 != 0 )
-      {
-        sub_819790(v11, v8);
-        gameswf::CharacterHandle::opAssign(a3, (gameswf::CharacterHandle::Self *)v11);
-        gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v11);
-      }
-    }
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_802320  (binary VA: 0x802320)
-// Original: sub_802320
-// ----------------------------------------------------------------------------
-int sub_802320(int a1, int a2, int a3, uint8_t a4)
-{
-  int result;
-  uint32_t *v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10[2];
-  alignas(4) uint8_t v11[64];
-
-  result = a4;
-  v5 = *(uint32_t **)(a1 + 408);
-  if ( v5 != nullptr )
-  {
-    v6 = a1 + 404;
-    result = *(uint32_t *)(a1 + 408);
-    v7 = a1 + 404;
-    do
-    {
-      while ( (int32_t)*(uint32_t *)(result + 16) >= a2 )
-      {
-        v7 = result;
-        result = *(uint32_t *)(result + 8);
-        if ( result == 0 )
-          goto LABEL_6;
-      }
-      result = *(uint32_t *)(result + 12);
-    }
-    while ( result != 0 );
-LABEL_6:
-    if ( v6 != v7 && (int32_t)*(uint32_t *)(v7 + 16) <= a2 )
-    {
-      result = a1 + 404;
-      do
-      {
-        while ( (int32_t)v5[4] >= a2 )
-        {
-          result = (int)(uintptr_t)(v5);
-          v5 = (uint32_t *)v5[2];
-          if ( v5 == nullptr )
-            goto LABEL_12;
-        }
-        v5 = (uint32_t *)v5[3];
-      }
-      while ( v5 != nullptr );
-LABEL_12:
-      if ( v6 == result || (int32_t)*(uint32_t *)(result + 16) > a2 )
-      {
-        v10[0] = a2;
-        v10[1] = 0;
-        sub_7F9E00(&v9, (uint32_t *)(a1 + 400), result, v10);
-        result = v9;
-      }
-      v8 = *(uint32_t *)(result + 20);
-      if ( v8 != 0 )
-      {
-        sub_819790(v11, a3);
-        gameswf::CharacterHandle::opAssign(v8, (gameswf::CharacterHandle::Self *)v11);
-        gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v11);
-        result = a4;
-        *(uint8_t *)(v8 + 36) = a4;
-      }
-    }
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_802420  (binary VA: 0x802420)
-// Original: sub_802420
-// ----------------------------------------------------------------------------
-uint32_t * sub_802420(uint32_t *a1, int a2)
-{
-  uint32_t *result;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  int v6;
-  int v7;
-  int v8[3];
-  alignas(8) int v9[5];
-
-  result = nullptr;
-  v3 = (uint32_t *)a1[102];
-  if ( v3 != nullptr )
-  {
-    v4 = a1 + 101;
-    result = (uint32_t *)a1[102];
-    v5 = a1 + 101;
-    do
-    {
-      while ( (int32_t)result[4] >= a2 )
-      {
-        v5 = result;
-        result = (uint32_t *)result[2];
-        if ( result == nullptr )
-          goto LABEL_6;
-      }
-      result = (uint32_t *)result[3];
-    }
-    while ( result != nullptr );
-LABEL_6:
-    if ( v4 == v5 )
-    {
-      return nullptr;
-    }
-    else if ( (int32_t)v5[4] <= a2 )
-    {
-      v6 = (int)(uintptr_t)(a1 + 101);
-      do
-      {
-        while ( (int32_t)v3[4] >= a2 )
-        {
-          v6 = (int)(uintptr_t)(v3);
-          v3 = (uint32_t *)v3[2];
-          if ( v3 == nullptr )
-            goto LABEL_12;
-        }
-        v3 = (uint32_t *)v3[3];
-      }
-      while ( v3 != nullptr );
-LABEL_12:
-      if ( v4 == (uint32_t *)v6 || (int32_t)*(uint32_t *)(v6 + 16) > a2 )
-      {
-        v9[0] = a2;
-        v9[1] = 0;
-        sub_7F9E00(v8, a1 + 100, v6, v9);
-        v6 = v8[0];
-      }
-      v7 = *(uint32_t *)(v6 + 20);
-      result = nullptr;
-      if ( v7 != 0 )
-        return (uint32_t *)*(uint8_t *)(v7 + 36);
-    }
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_8024E0  (binary VA: 0x8024e0)
-// Original: sub_8024E0
-// ----------------------------------------------------------------------------
-int sub_8024E0(int a1)
-{
-  int v1;
-  int v2;
-
-  v1 = *(uint32_t *)(a1 + 412);
-  if ( v1 == a1 + 404 )
-    return 0;
-  while ( 1 )
-  {
-    v2 = *(uint32_t *)(v1 + 20);
-    if ( v2 != 0 && *(uint8_t *)(v2 + 36) != 0 )
-      break;
-    v1 = sub_1904890(v1);
-    if ( v1 == a1 + 404 )
-      return 0;
-  }
-  return 1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_802540  (binary VA: 0x802540)
-// Original: sub_802540
-// ----------------------------------------------------------------------------
-int sub_802540(int a1, gameswf::CharacterHandle::Self *a2)
-{
-  int v2;
-  int Name;
-  char *v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v10;
-  char *v11;
-  int v12[4];
-  int v13;
-  alignas(16) int v14;
-  int v15;
-  union {
-    alignas(8) uint8_t _g4_raw[8];
-    uint8_t _m0[4];
-    struct { uint8_t _p[4]; int _m; } _s1;
-  } _g4_u0;
-  uint8_t (&v16)[4] = _g4_u0._m0;
-  int &v17 = _g4_u0._s1._m;
-
-  v2 = 0;
-  if ( (uint8_t)gameswf::CharacterHandle::isValid(a2) != 0 )
-  {
-    Name = (int)(uintptr_t)(gameswf::CharacterHandle::getName(a2));
-    if ( *(uint8_t *)Name == 0xFF )
-      v4 = *(char **)(Name + 12);
-    else
-      v4 = (char *)(Name + 1);
-    v11 = v4;
-    v10 = a1 + 380;
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), v4, (int)(uintptr_t)(&v13));
-    v5 = a1 + 380;
-    v6 = *(uint32_t *)(a1 + 384);
-    if ( v6 != 0 )
-    {
-      do
-      {
-        while ( (int)g4_std::string::compare_str(v6 + 16, &v14) >= 0 )
-        {
-          v5 = v6;
-          v6 = *(uint32_t *)(v6 + 8);
-          if ( v6 == 0 )
-            goto LABEL_9;
-        }
-        v6 = *(uint32_t *)(v6 + 12);
-      }
-      while ( v6 != 0 );
-LABEL_9:
-      if ( v10 == v5 )
-      {
-        v5 = a1 + 380;
-      }
-      else if ( (int)g4_std::string::compare_str(&v14, v5 + 16) < 0 )
-      {
-        v5 = a1 + 380;
-      }
-    }
-    v2 = 0;
-    g4_std::string::Destroy(&v14);
-    if ( v10 != v5 )
-    {
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), v11, (int)(uintptr_t)(&v13) + 1);
-      v7 = a1 + 380;
-      v8 = *(uint32_t *)(a1 + 384);
-      if ( v8 == 0 )
-        goto LABEL_20;
-      do
-      {
-        while ( (int)g4_std::string::compare_str(v8 + 16, &v15) >= 0 )
-        {
-          v7 = v8;
-          v8 = *(uint32_t *)(v8 + 8);
-          if ( v8 == 0 )
-            goto LABEL_18;
-        }
-        v8 = *(uint32_t *)(v8 + 12);
-      }
-      while ( v8 != 0 );
-LABEL_18:
-      if ( v10 == v7 || (int)g4_std::string::compare_str(&v15, v7 + 16) < 0 )
-      {
-LABEL_20:
-        g4_std::string::construct_copy(v16, &v15);
-        v17 = 0;
-        sub_7F98B0(v12, (uint32_t *)(a1 + 376), v7, (int)(uintptr_t)(v16));
-        v7 = v12[0];
-        g4_std::string::Destroy(v16);
-      }
-      v2 = *(uint32_t *)(v7 + 20);
-      g4_std::string::Destroy(&v15);
-    }
-  }
-  return v2;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_8026F0  (binary VA: 0x8026f0)
-// Original: sub_8026F0
-// ----------------------------------------------------------------------------
-gameswf::CharacterHandle::Self * sub_8026F0(gameswf::CharacterHandle::Self *a1, int a2, char *a3, char *a4)
-{
-  char *v4;
-  int v5;
-  int v6;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  alignas(16) int v12;
-  union {
-    alignas(4) uint8_t _g4_raw[8];
-    uint8_t _m0[4];
-    struct { uint8_t _p[4]; uint8_t _m[4]; } _s1;
-  } _g4_u0;
-  uint8_t (&v13)[4] = _g4_u0._m0;
-  uint8_t (&v14)[4] = _g4_u0._s1._m;
-  int v15[9];
-  alignas(16) uint8_t v16[36];
-  alignas(4) uint8_t v17[36];
-  alignas(8) uint8_t v18[36];
-  alignas(4) uint8_t v19[64];
-
-  if ( a3 != nullptr && *a3 != 0 )
-  {
-    v4 = (char *)&unk_1B15112;
-    if ( a4 != nullptr )
-      v4 = a4;
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), v4, (int)(uintptr_t)(&v10) + 1);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v11), a3, (int)(uintptr_t)(&v10));
-    g4_std::string::construct_copy(v13, &v11);
-    g4_std::string::construct_copy(v14, &v12);
-    g4_std::string::Destroy(&v11);
-    g4_std::string::Destroy(&v12);
-    v5 = *(uint32_t *)(a2 + 432);
-    if ( v5 == 0 )
-      goto LABEL_19;
-    v9 = a2 + 428;
-    do
-    {
-      while ( (int)g4_std::string::compare_str(v5 + 16, v13) >= 0
-           && ((int)g4_std::string::compare_str(v13, v5 + 16) < 0 || (int)g4_std::string::compare_str(v5 + 20, v14) >= 0) )
-      {
-        v9 = v5;
-        v5 = *(uint32_t *)(v5 + 8);
-        if ( v5 == 0 )
-          goto LABEL_12;
-      }
-      v5 = *(uint32_t *)(v5 + 12);
-    }
-    while ( v5 != 0 );
-LABEL_12:
-    if ( a2 + 428 == v9
-      || (int)g4_std::string::compare_str(v13, v9 + 16) < 0
-      || (int)g4_std::string::compare_str(v9 + 16, v13) >= 0 && (int)g4_std::string::compare_str(v14, v9 + 20) < 0 )
-    {
-LABEL_19:
-      gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v16, nullptr);
-      gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v15, (gameswf::Root::Self **)(uintptr_t)((uintptr_t)a2 + 4), (char *)(uintptr_t)a3, (gameswf::CharacterHandle::Self *)v16);
-      gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v16);
-      if ( a4 != nullptr && *a4 != 0 )
-      {
-        sub_819790(v17, v15);
-        gameswf::RenderFX::find((gameswf::CharacterHandle::Self *)v18, (gameswf::Root::Self **)(uintptr_t)((uintptr_t)a2 + 4), (char *)(uintptr_t)a4, (gameswf::CharacterHandle::Self *)v17);
-        gameswf::CharacterHandle::opAssign((int)(uintptr_t)(v15), (gameswf::CharacterHandle::Self *)v18);
-        gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v18);
-        gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v17);
-      }
-      if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v15) != 0 )
-      {
-        sub_819790(v19, v15);
-        v8 = sub_7FC080((uint32_t *)(a2 + 424), (int)(uintptr_t)(v13));
-        gameswf::CharacterHandle::opAssign(v8, (gameswf::CharacterHandle::Self *)v19);
-        gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v19);
-        sub_819790(a1, v15);
-      }
-      else
-      {
-        gameswf::CharacterHandle::Construct(a1, nullptr);
-      }
-      gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v15);
-    }
-    else
-    {
-      v6 = sub_7FC080((uint32_t *)(a2 + 424), (int)(uintptr_t)(v13));
-      sub_819790(a1, v6);
-    }
-    g4_std::string::Destroy(v14);
-    g4_std::string::Destroy(v13);
-  }
-  else
-  {
-    gameswf::CharacterHandle::Construct(a1, nullptr);
-  }
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_802A30  (binary VA: 0x802a30)
-// Original: sub_802A30
-// ----------------------------------------------------------------------------
-void sub_802A30(uint32_t *a1, char *a2, void *a3_ptr, char *a4)
-{
-  int a3 = (int)(uintptr_t)a3_ptr;
-  uint32_t *v4;
-  bool v5;
-  uint32_t *v6;
-  int Name;
-  char *v8;
-  uint32_t *v9;
-  uint32_t *v10;
-  char *v11;
-  char v12_alloc1;
-  char v12_alloc2;
-  int v13;
-  int v14;
-  alignas(4) uint8_t v15[64];
-
-  sub_8026F0((gameswf::CharacterHandle::Self *)v15, (int)(uintptr_t)(a1), a2, a4);
-  if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v15) != 0 )
-  {
-    if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v15) != 0 )
-      sub_7FB320(a1, (gameswf::CharacterHandle::Self *)v15, 0);
-    v11 = a4;
-    if ( a4 == nullptr )
-    {
-      Name = (int)(uintptr_t)(gameswf::CharacterHandle::getName((gameswf::CharacterHandle::Self *)v15));
-      if ( *(uint8_t *)Name == 0xFF )
-        v8 = *(char **)(Name + 12);
-      else
-        v8 = (char *)(Name + 1);
-      v11 = v8;
-    }
-    v10 = a1 + 95;
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), v11, (int)(uintptr_t)(&v12_alloc1));
-    v4 = (uint32_t *)a1[96];
-    v9 = a1 + 95;
-    if ( v4 != nullptr )
-    {
-      do
-      {
-        while ( (int)g4_std::string::compare_str(v4 + 4, &v13) >= 0 )
-        {
-          v9 = v4;
-          v4 = (uint32_t *)v4[2];
-          if ( v4 == nullptr )
-            goto LABEL_11;
-        }
-        v4 = (uint32_t *)v4[3];
-      }
-      while ( v4 != nullptr );
-LABEL_11:
-      if ( v10 == v9 )
-      {
-        v9 = a1 + 95;
-      }
-      else
-      {
-        v5 = (int)g4_std::string::compare_str(&v13, v9 + 4) < 0;
-        v6 = a1 + 95;
-        if ( !v5 )
-          v6 = v9;
-        v9 = v6;
-      }
-    }
-    g4_std::string::Destroy(&v13);
-    if ( v10 == v9 )
-    {
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), v11, (int)(uintptr_t)(&v12_alloc2));
-      *(uint32_t *)sub_7F9B40(a1 + 94, (int)(uintptr_t)(&v14)) = a3;
-      g4_std::string::Destroy(&v14);
-    }
-  }
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v15);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_802BD0  (binary VA: 0x802bd0)
-// Original: sub_802BD0
-// ----------------------------------------------------------------------------
-void sub_802BD0(void *a1_ptr, char *a2, int a3, int a4, uint32_t *a5, uint32_t *a6, char a7)
-{
-  int a1 = (int)(uintptr_t)a1_ptr;
-  float v7; // xmm0_4
-  alignas(8) float v8[6];
-  alignas(16) uint8_t v9[36];
-  alignas(4) uint8_t v10[36];
-  alignas(8) uint8_t v11[36];
-  alignas(4) uint8_t v12[48];
-
-  if ( a7 != 0 )
-  {
-    sub_8026F0((gameswf::CharacterHandle::Self *)v10, a1, a2, nullptr);
-    gameswf::CharacterHandle::getParent((gameswf::CharacterHandle::Self *)v9, (gameswf::CharacterHandle::Self *)v10);
-    gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v10);
-  }
-  else
-  {
-    sub_8026F0((gameswf::CharacterHandle::Self *)v11, a1, a2, nullptr);
-    gameswf::CharacterHandle::getParent((gameswf::CharacterHandle::Self *)v12, (gameswf::CharacterHandle::Self *)v11);
-    gameswf::CharacterHandle::getParent((gameswf::CharacterHandle::Self *)v9, (gameswf::CharacterHandle::Self *)v12);
-    gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v12);
-    gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v11);
-  }
-  if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v9) != 0 )
-  {
-    gameswf::CharacterHandle::getWorldMatrix((gameswf::CharacterHandle::Self *)v8, (gameswf::CharacterHandle::Self *)v9);
-    v7 = (float)((float)(v8[3] * (float)a3) + v8[5]) + (float)(v8[4] * (float)a4);
-    *a5 = (int)(float)((float)((float)((float)a3 * v8[0]) + v8[2]) + (float)((float)a4 * v8[1]));
-    *a6 = (int)v7;
-  }
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v9);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_802D90  (binary VA: 0x802d90)
-// Original: sub_802D90
-// ----------------------------------------------------------------------------
-void sub_802D90(void *a1_ptr, char *a2, int a3, int a4, uint32_t *a5, uint32_t *a6, char a7)
-{
-  int a1 = (int)(uintptr_t)a1_ptr;
-  float v7; // xmm0_4
-  alignas(8) float v8[6];
-  alignas(16) uint8_t v9[24];
-  alignas(8) uint8_t v10[36];
-  alignas(4) uint8_t v11[48];
-
-  if ( a7 != 0 )
-  {
-    sub_8026F0((gameswf::CharacterHandle::Self *)v11, a1, a2, nullptr);
-    gameswf::CharacterHandle::getParent((gameswf::CharacterHandle::Self *)v10, (gameswf::CharacterHandle::Self *)v11);
-    gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v11);
-  }
-  else
-  {
-    sub_8026F0((gameswf::CharacterHandle::Self *)v10, a1, a2, nullptr);
-  }
-  if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v10) != 0 )
-  {
-    memset(v8, 0, sizeof(v8));
-    v8[0] = 1.0;
-    v8[4] = 1.0;
-    gameswf::CharacterHandle::getWorldMatrix((gameswf::CharacterHandle::Self *)v9, (gameswf::CharacterHandle::Self *)v10);
-    gameswf::Matrix::setInverse((gameswf::Matrix::Self *)v8, (const gameswf::Matrix::Self *)v9);
-    v7 = (float)((float)(v8[3] * (float)a3) + v8[5]) + (float)(v8[4] * (float)a4);
-    *a5 = (int)(float)((float)((float)((float)a3 * v8[0]) + v8[2]) + (float)((float)a4 * v8[1]));
-    *a6 = (int)v7;
-  }
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v10);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_802F20  (binary VA: 0x802f20)
-// Original: sub_802F20
-// ----------------------------------------------------------------------------
-void sub_802F20(void *a1_ptr, float a2, float a3, char *a4, char *a5)
-{
-  int a1 = (int)(uintptr_t)a1_ptr;
-  union { unsigned int v5; unsigned int v6; };
-  float v7;
-  float v8;
-  union {
-    alignas(8) uint8_t _g4_raw[12];
-    unsigned int _m0;
-    struct { uint8_t _p[4]; uint8_t _m[8]; } _s1;
-  } _g4_u0;
-  unsigned int &v9 = _g4_u0._m0;
-  typedef double _g4_ua_v10 __attribute__((aligned(1))); _g4_ua_v10 &v10 = *reinterpret_cast<_g4_ua_v10 *>(_g4_u0._s1._m);
-  union {
-    alignas(16) uint8_t _g4_raw[16];
-    struct { uint8_t _p[4]; unsigned int _m; } _s0;
-    struct { uint8_t _p[8]; double _m; } _s1;
-  } _g4_u1;
-  unsigned int &v11 = _g4_u1._s0._m;
-  double &v12 = _g4_u1._s1._m;
-  union {
-    alignas(16) uint8_t _g4_raw[20];
-    uint8_t _m0[8];
-    struct { uint8_t _p[8]; void *_m; } _s1;
-    struct { uint8_t _p[12]; gameswf::Self *_m; } _s2;
-    struct { uint8_t _p[19]; char _m; } _s3;
-  } _g4_u2;
-  uint8_t (&v13)[8] = _g4_u2._m0;
-  void *&v14 = _g4_u2._s1._m;
-  gameswf::Self *&v15 = _g4_u2._s2._m;
-  char &v16 = _g4_u2._s3._m;
-  union {
-    alignas(16) uint8_t _g4_raw[20];
-    uint8_t _m0[8];
-    struct { uint8_t _p[8]; void *_m; } _s1;
-    struct { uint8_t _p[12]; gameswf::Self *_m; } _s2;
-    struct { uint8_t _p[19]; char _m; } _s3;
-  } _g4_u3;
-  uint8_t (&v17)[8] = _g4_u3._m0;
-  void *&v18 = _g4_u3._s1._m;
-  gameswf::Self *&v19 = _g4_u3._s2._m;
-  char &v20 = _g4_u3._s3._m;
-  alignas(4) uint8_t v21[44];
-  int *v22;
-
-  v22 = &a1;
-  v8 = a2;
-  v7 = a3;
-  sub_8026F0((gameswf::CharacterHandle::Self *)v21, a1, a4, a5);
-  if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v21) != 0 )
-  {
-    LOWORD(v9) = 2;
-    v10 = v8;
-    sub_776320((gameswf::String::Self *)v13, (gameswf::Self *)"x");
-    gameswf::CharacterHandle::setMember(
-      (gameswf::CharacterHandle::Self *)v21,
-      (const gameswf::String::Self *)v13,
-      (const gameswf::ASValue::Self *)&v9);
-    if ( v13[0] == 0xFF && (v16 & 1) != 0 )
-      gameswf::free_internal(v15, v14, v5);
-    gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v9);
-    LOWORD(v11) = 2;
-    v12 = v7;
-    sub_776320((gameswf::String::Self *)v17, (gameswf::Self *)"y");
-    gameswf::CharacterHandle::setMember(
-      (gameswf::CharacterHandle::Self *)v21,
-      (const gameswf::String::Self *)v17,
-      (const gameswf::ASValue::Self *)&v11);
-    if ( v17[0] == 0xFF && (v20 & 1) != 0 )
-      gameswf::free_internal(v19, v18, v6);
-    gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v11);
-  }
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v21);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_8030C0  (binary VA: 0x8030c0)
-// Original: sub_8030C0
-// ----------------------------------------------------------------------------
-void sub_8030C0(void *a1_ptr, char *a2, float a3, char *a4)
-{
-  int a1 = (int)(uintptr_t)a1_ptr;
-  uint8_t v4[48];
-
-  sub_8026F0((gameswf::CharacterHandle::Self *)v4, a1, a2, a4);
-  if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v4) != 0 && a3 >= 0.0 )
-    gameswf::CharacterHandle::setAlpha((gameswf::CharacterHandle::Self *)v4, COERCE_INT((float)(a3)));
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v4);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_803140  (binary VA: 0x803140)
-// Original: sub_803140
-// ----------------------------------------------------------------------------
-void sub_803140(void *a1_ptr, char *a2, char a3, uint32_t *a4, char *a5)
-{
-  int a1 = (int)(uintptr_t)a1_ptr;
-  uint32_t *v5;
-  char v6;
-  uint32_t v7[7];
-  alignas(4) uint8_t v8[44];
-
-  v5 = a4;
-  v6 = a3;
-  sub_8026F0((gameswf::CharacterHandle::Self *)v8, a1, a2, a5);
-  if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v8) != 0 )
-  {
-    if ( v6 != 0 )
-      gameswf::CharacterHandle::getWorldBound((gameswf::CharacterHandle::Self *)v8, (gameswf::Rect::Self *)v7);
-    else
-      gameswf::CharacterHandle::getBound((gameswf::CharacterHandle::Self *)v8, (gameswf::Rect::Self *)v7);
-    *v5 = v7[0];
-    v5[1] = v7[2];
-    v5[2] = v7[1];
-    v5[3] = v7[3];
-  }
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v8);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_803200  (binary VA: 0x803200)
-// Original: sub_803200
-// ----------------------------------------------------------------------------
-int sub_803200(long double a1, void *a2_ptr, gameswf::Self *a3, char *a4, char *a5, char a6)
-{
-  int a2 = (int)(uintptr_t)a2_ptr;
-  gameswf::Self *v6;
-  int v7;
-  char v9;
-  alignas(8) uint8_t v10[12];
-  alignas(8) uint8_t v11[12];
-  unsigned int v12[5];
-  unsigned int v14[5];
-  alignas(4) uint8_t v16[36];
-  alignas(4) uint8_t v17[44];
-
-  v6 = a3;
-  v9 = a6;
-  if ( a3 == nullptr )
-    return -1;
-  sub_8026F0((gameswf::CharacterHandle::Self *)v16, a2, a4, a5);
-  if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v16) != 0 )
-  {
-    if ( v9 != 0 )
-    {
-      sub_776320((gameswf::String::Self *)v12, v6);
-      gameswf::CharacterHandle::getParent((gameswf::CharacterHandle::Self *)v17, (gameswf::CharacterHandle::Self *)v16);
-      gameswf::CharacterHandle::getMember((gameswf::CharacterHandle::Self *)v10, (const gameswf::String::Self *)v17, (gameswf::String::Self *)v12);
-      a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v10);
-      v7 = (int)(double)a1;
-      gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v10);
-      gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v17);
-      if ( LOBYTE(v12[0]) == 0xFF && (HIBYTE(v12[4]) & 1) != 0 )
-        gameswf::free_internal((gameswf::Self *)v12[3], (void *)v12[2], 0);
-    }
-    else
-    {
-      sub_776320((gameswf::String::Self *)v14, v6);
-      gameswf::CharacterHandle::getMember((gameswf::CharacterHandle::Self *)v11, (const gameswf::String::Self *)v16, (gameswf::String::Self *)v14);
-      a1 = gameswf::ASValue::toNumber((gameswf::ASValue::Self *)v11);
-      v7 = (int)(double)a1;
-      gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v11);
-      if ( LOBYTE(v14[0]) == 0xFF && (HIBYTE(v14[4]) & 1) != 0 )
-        gameswf::free_internal((gameswf::Self *)v14[3], (void *)v14[2], 0);
-    }
-    gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v16);
-  }
-  else
-  {
-    v7 = -1;
-    gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v16);
-  }
-  return v7;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_803420  (binary VA: 0x803420)
-// Original: sub_803420
-// ----------------------------------------------------------------------------
-void sub_803420(void *a1_ptr, gameswf::Self *a2, char *a3, char *a4, char *a5)
-{
-  int a1 = (int)(uintptr_t)a1_ptr;
-  gameswf::Self *v5;
-  unsigned int v6;
-  char *s;
-  alignas(4) uint16_t v8[6];
-  union {
-    alignas(16) uint8_t _g4_raw[20];
-    uint8_t _m0[8];
-    struct { uint8_t _p[8]; void *_m; } _s1;
-    struct { uint8_t _p[12]; gameswf::Self *_m; } _s2;
-    struct { uint8_t _p[19]; char _m; } _s3;
-  } _g4_u0;
-  uint8_t (&v9)[8] = _g4_u0._m0;
-  void *&v10 = _g4_u0._s1._m;
-  gameswf::Self *&v11 = _g4_u0._s2._m;
-  char &v12 = _g4_u0._s3._m;
-  alignas(4) uint8_t v13[44];
-  int *v14;
-
-  v14 = &a1;
-  v5 = a2;
-  s = a3;
-  if ( a2 != nullptr )
-  {
-    sub_8026F0((gameswf::CharacterHandle::Self *)v13, a1, a4, a5);
-    if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v13) != 0 )
-    {
-      v8[0] = 0;
-      gameswf::ASValue::setString((gameswf::ASValue::Self *)v8, s);
-      sub_776320((gameswf::String::Self *)v9, v5);
-      gameswf::CharacterHandle::setMember(
-        (gameswf::CharacterHandle::Self *)v13,
-        (const gameswf::String::Self *)v9,
-        (const gameswf::ASValue::Self *)v8);
-      if ( v9[0] == 0xFF && (v12 & 1) != 0 )
-        gameswf::free_internal(v11, v10, v6);
-      gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v8);
-    }
-    gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v13);
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_803520  (binary VA: 0x803520)
-// Original: sub_803520
-// ----------------------------------------------------------------------------
-void sub_803520(void *a1_ptr, gameswf::Self *a2, float a3, char *a4, char *a5)
-{
-  int a1 = (int)(uintptr_t)a1_ptr;
-  gameswf::Self *v5;
-  unsigned int v6;
-  float v7;
-  union {
-    alignas(16) uint8_t _g4_raw[16];
-    struct { uint8_t _p[4]; unsigned int _m; } _s0;
-    struct { uint8_t _p[8]; double _m; } _s1;
-  } _g4_u0;
-  unsigned int &v8 = _g4_u0._s0._m;
-  double &v9 = _g4_u0._s1._m;
-  union {
-    alignas(16) uint8_t _g4_raw[20];
-    uint8_t _m0[8];
-    struct { uint8_t _p[8]; void *_m; } _s1;
-    struct { uint8_t _p[12]; gameswf::Self *_m; } _s2;
-    struct { uint8_t _p[19]; char _m; } _s3;
-  } _g4_u1;
-  uint8_t (&v10)[8] = _g4_u1._m0;
-  void *&v11 = _g4_u1._s1._m;
-  gameswf::Self *&v12 = _g4_u1._s2._m;
-  char &v13 = _g4_u1._s3._m;
-  alignas(4) uint8_t v14[44];
-  int *v15;
-
-  v15 = &a1;
-  v5 = a2;
-  v7 = a3;
-  if ( a2 != nullptr )
-  {
-    sub_8026F0((gameswf::CharacterHandle::Self *)v14, a1, a4, a5);
-    if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v14) != 0 )
-    {
-      v9 = v7;
-      LOWORD(v8) = 2;
-      sub_776320((gameswf::String::Self *)v10, v5);
-      gameswf::CharacterHandle::setMember(
-        (gameswf::CharacterHandle::Self *)v14,
-        (const gameswf::String::Self *)v10,
-        (const gameswf::ASValue::Self *)&v8);
-      if ( v10[0] == 0xFF && (v13 & 1) != 0 )
-        gameswf::free_internal(v12, v11, v6);
-      gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v8);
-    }
-    gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v14);
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_803620  (binary VA: 0x803620)
-// Original: sub_803620
-// ----------------------------------------------------------------------------
-void sub_803620(void *a1_ptr, char *s, char a3, char *a4, char *a5)
-{
-  int a1 = (int)(uintptr_t)a1_ptr;
-  uint8_t v5[48];
-
-  sub_8026F0((gameswf::CharacterHandle::Self *)v5, a1, a4, a5);
-  if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v5) != 0 )
-  {
-    if ( a3 != 0 )
-      gameswf::CharacterHandle::gotoAndPlay((gameswf::CharacterHandle::Self *)v5, s);
-    else
-      gameswf::CharacterHandle::gotoAndStop((gameswf::CharacterHandle::Self *)v5, s);
-  }
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v5);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_8038B0  (binary VA: 0x8038b0)
-// Original: sub_8038B0
-// ----------------------------------------------------------------------------
-int sub_8038B0(void *a1_ptr, char *a2, char *a3)
-{
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int isVisible;
-  uint8_t v5[36];
-
-  isVisible = 0;
-  sub_8026F0((gameswf::CharacterHandle::Self *)v5, a1, a2, a3);
-  if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v5) != 0 )
-    isVisible = gameswf::CharacterHandle::isVisible((gameswf::CharacterHandle::Self *)v5);
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v5);
-  return isVisible;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_803930  (binary VA: 0x803930)
-// Original: sub_803930
-// ----------------------------------------------------------------------------
-void sub_803930(void *a1_ptr, char *a2, bool a3, char *a4)
-{
-  int a1 = (int)(uintptr_t)a1_ptr;
-  uint8_t v4[36];
-
-  sub_8026F0((gameswf::CharacterHandle::Self *)v4, a1, a2, a4);
-  if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v4) != 0 )
-    gameswf::CharacterHandle::setVisible((gameswf::CharacterHandle::Self *)v4, a3);
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v4);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_8039B0  (binary VA: 0x8039b0)
-// Original: sub_8039B0
-// ----------------------------------------------------------------------------
-int sub_8039B0(void *a1, gameswf::CharacterHandle::Self *a2, char a3, char a4)
-{
-  int result;
-  union {
-    unsigned int v5;
-    unsigned int v6;
-    unsigned int v7;
-    unsigned int v8;
-    unsigned int v9;
-    unsigned int v10;
-    unsigned int v11;
-  };
-  alignas(16) void *v12[8];
-  alignas(16) void *v13[8];
-  alignas(16) void *v14[8];
-  alignas(16) void *v15[8];
-  alignas(16) void *v16[8];
-  alignas(16) void *v17[8];
-  alignas(16) void *v18[8];
-
-  result = gameswf::CharacterHandle::isValid(a2);
-  if ( (uint8_t)result != 0 )
-  {
-    if ( a3 != 0 )
-    {
-      if ( a4 != 0 )
-      {
-        sub_776320((gameswf::String::Self *)v15, (gameswf::Self *)"mouseUp");
-        gameswf::CharacterHandle::addEventListener(
-          a2,
-          (const gameswf::String::Self *)v15,
-          (void (*)(const gameswf::ASNativeEventState::Self *))sub_7FBB10,
-          a1,
-          true,
-          10);
-        if ( LOBYTE(v15[0]) == 0xFF && (HIBYTE(v15[4]) & 1) != 0 )
-          gameswf::free_internal((gameswf::Self *)v15[3], v15[2], v10);
-      }
-      else
-      {
-        sub_776320((gameswf::String::Self *)v16, (gameswf::Self *)"mouseUp");
-        gameswf::CharacterHandle::addEventListener(
-          a2,
-          (const gameswf::String::Self *)v16,
-          (void (*)(const gameswf::ASNativeEventState::Self *))sub_7FBB10,
-          a1,
-          false,
-          0);
-        if ( LOBYTE(v16[0]) == 0xFF && (HIBYTE(v16[4]) & 1) != 0 )
-          gameswf::free_internal((gameswf::Self *)v16[3], v16[2], v7);
-        sub_776320((gameswf::String::Self *)v17, (gameswf::Self *)"mouseDown");
-        gameswf::CharacterHandle::addEventListener(
-          a2,
-          (const gameswf::String::Self *)v17,
-          (void (*)(const gameswf::ASNativeEventState::Self *))sub_8096B0,
-          a1,
-          false,
-          0);
-        if ( LOBYTE(v17[0]) == 0xFF && (HIBYTE(v17[4]) & 1) != 0 )
-          gameswf::free_internal((gameswf::Self *)v17[3], v17[2], v8);
-      }
-      sub_776320((gameswf::String::Self *)v18, (gameswf::Self *)"mouseMove");
-      result = gameswf::CharacterHandle::addEventListener(
-                 a2,
-                 (const gameswf::String::Self *)v18,
-                 (void (*)(const gameswf::ASNativeEventState::Self *))sub_7FB630,
-                 a1,
-                 false,
-                 0);
-      if ( LOBYTE(v18[0]) == 0xFF && (HIBYTE(v18[4]) & 1) != 0 )
-        return gameswf::free_internal((gameswf::Self *)v18[3], v18[2], v9);
-    }
-    else
-    {
-      if ( a4 == 0 )
-      {
-        sub_776320((gameswf::String::Self *)v12, (gameswf::Self *)"mouseDown");
-        gameswf::CharacterHandle::removeEventListener(
-          a2,
-          (const gameswf::String::Self *)v12,
-          (void (*)(const gameswf::ASNativeEventState::Self *))sub_8096B0,
-          false);
-        if ( LOBYTE(v12[0]) == 0xFF && (HIBYTE(v12[4]) & 1) != 0 )
-          gameswf::free_internal((gameswf::Self *)v12[3], v12[2], v11);
-      }
-      sub_776320((gameswf::String::Self *)v13, (gameswf::Self *)"mouseUp");
-      gameswf::CharacterHandle::removeEventListener(
-        a2,
-        (const gameswf::String::Self *)v13,
-        (void (*)(const gameswf::ASNativeEventState::Self *))sub_7FBB10,
-        false);
-      if ( LOBYTE(v13[0]) == 0xFF && (HIBYTE(v13[4]) & 1) != 0 )
-        gameswf::free_internal((gameswf::Self *)v13[3], v13[2], v5);
-      sub_776320((gameswf::String::Self *)v14, (gameswf::Self *)"mouseMove");
-      result = gameswf::CharacterHandle::removeEventListener(
-                 a2,
-                 (const gameswf::String::Self *)v14,
-                 (void (*)(const gameswf::ASNativeEventState::Self *))sub_7FB630,
-                 false);
-      if ( LOBYTE(v14[0]) == 0xFF && (HIBYTE(v14[4]) & 1) != 0 )
-        return gameswf::free_internal((gameswf::Self *)v14[3], v14[2], v6);
-    }
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_804120  (binary VA: 0x804120)
-// Original: sub_804120
-// ----------------------------------------------------------------------------
-int sub_804120(void *a1, gameswf::CharacterHandle::Self *a2, gameswf::Self *a3, void (*a4)(const gameswf::ASNativeEventState::Self *), char a5, int a6)
-{
-  int result;
-  unsigned int v7;
-  alignas(16) void *v8[8];
-
-  result = gameswf::CharacterHandle::isValid(a2);
-  if ( (uint8_t)result != 0 )
-  {
-    sub_776320((gameswf::String::Self *)v8, a3);
-    result = gameswf::CharacterHandle::addEventListener(a2, (const gameswf::String::Self *)v8, a4, a1, a5, a6);
-    if ( LOBYTE(v8[0]) == 0xFF && (HIBYTE(v8[4]) & 1) != 0 )
-      return gameswf::free_internal((gameswf::Self *)v8[3], v8[2], v7);
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_808700  (binary VA: 0x808700)
-// Original: sub_808700
-// ----------------------------------------------------------------------------
-float * sub_808700(float *a1, float *a2, char a3)
-{
-  // the lift lost track of this frame (locals read as arguments): use the recovered body
-  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_808700)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_8093E0  (binary VA: 0x8093e0)
-// Original: sub_8093E0
-// ----------------------------------------------------------------------------
-void sub_8093E0(char *a1, gameswf::CharacterHandle::Self *a2, int a3, int a4, int a5, char a6, int a7)
-{
-  uint32_t *v7;
-  unsigned int v8;
-  alignas(16) void *v9[7];
-  alignas(4) uint8_t v10[36];
-
-  if ( (uint8_t)gameswf::CharacterHandle::isValid(a2) != 0 )
-  {
-    v7 = (uint32_t *)g4_std::map_string_bool_SwfHud_void_08c4c9::opIndex(
-                     a1 + 448,
-                     a3);
-    *v7 = a4;
-    v7[1] = a5;
-    sub_819790(v10, a2);
-    if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v10) != 0 )
-    {
-      sub_776320((gameswf::String::Self *)v9, (gameswf::Self *)"mouseDown");
-      gameswf::CharacterHandle::addEventListener(
-        (gameswf::CharacterHandle::Self *)v10,
-        (const gameswf::String::Self *)v9,
-        (void (*)(const gameswf::ASNativeEventState::Self *))sub_8096B0,
-        a1,
-        a6,
-        a7);
-      if ( LOBYTE(v9[0]) == 0xFF && (HIBYTE(v9[4]) & 1) != 0 )
-        gameswf::free_internal((gameswf::Self *)v9[3], v9[2], v8);
-    }
-    gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v10);
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_809500  (binary VA: 0x809500)
-// Original: sub_809500
-// ----------------------------------------------------------------------------
-int sub_809500(int a1, gameswf::CharacterHandle::Self *a2)
-{
-  int Name;
-  char *v3;
-  char v4;
-  bool v5;
-  int v7;
-  bool v8;
-  int v9;
-  int v10;
-  int (*v11)(uint32_t);
-  uint32_t *v12;
-  int v13;
-  int v14;
-  union { bool v15; bool v16; uint8_t v17; };
-  char *v18;
-  int v19;
-  int v20;
-  alignas(8) int v21;
-  int v22[8];
-
-  Name = (int)(uintptr_t)(gameswf::CharacterHandle::getName(a2));
-  v3 = (char *)(Name + 1);
-  if ( *(uint8_t *)Name == 0xFF )
-    v3 = *(char **)(Name + 12);
-  v4 = 0;
-  if ( v3 != nullptr && *v3 != 0 )
-  {
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v20), v3, (int)(uintptr_t)(&v19));
-    v13 = *(uint32_t *)(a1 + 456);
-    if ( v13 == 0 )
-      goto LABEL_20;
-    v18 = v3;
-    v14 = a1 + 452;
-    do
-    {
-      if ( (int)g4_std::string::compare_str(v13 + 16, &v20) >= 0 )
-      {
-        v14 = v13;
-        v13 = *(uint32_t *)(v13 + 8);
-      }
-      else
-      {
-        v13 = *(uint32_t *)(v13 + 12);
-      }
-    }
-    while ( v13 != 0 );
-    v7 = v14;
-    v8 = a1 + 452 == v14;
-    v3 = v18;
-    if ( v8 )
-    {
-LABEL_20:
-      v4 = 1;
-    }
-    else
-    {
-      v9 = g4_std::string::compare_str(&v20, v7 + 16);
-      v4 = 1;
-      if ( v9 >= 0 )
-      {
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(&v21), v18, (int)(uintptr_t)(&v19) + 1);
-        v15 = *(uint32_t *)g4_std::map_string_bool_SwfHud_void_08c4c9::opIndex(
-                           a1 + 448,
-                           &v21) != 0;
-        g4_std::string::Destroy(&v21);
-        v5 = v15;
-        goto LABEL_10;
-      }
-    }
-  }
-  v5 = false;
-  if ( v4 == 0 )
-    return 0;
-LABEL_10:
-  v16 = v5;
-  g4_std::string::Destroy(&v20);
-  if ( !v16 )
-    return 0;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v22), v3, (int)(uintptr_t)(&v19) + 2);
-  v10 = (int)(uintptr_t)(g4_std::map_string_bool_SwfHud_void_08c4c9::opIndex(
-          a1 + 448,
-          v22));
-  v11 = *(int (**)(uint32_t))v10;
-  v12 = (uint32_t *)(a1 + *(uint32_t *)(v10 + 4));
-  if ( (uintptr_t)(v11) < 0x10000u && ((uintptr_t)(v11) & 1) != 0 )
-    v11 = *(int (**)(uint32_t))((char *)v11 + *v12 - 1);
-  v17 = v11((uint32_t)(uintptr_t)(v12));
-  g4_std::string::Destroy(v22);
-  return v17;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_8096B0  (binary VA: 0x8096b0)
-// Original: sub_8096B0
-// ----------------------------------------------------------------------------
-void sub_8096B0(int a1)
-{
-  struct alignas(4) SwfStr {
-    uint8_t b[8];
-    void *p;
-    gameswf::Self *a;
-    uint8_t pad[3];
-    char flags;
-  };
-  int v1;
-  uint32_t *v2;
-  uint8_t *v3;
-  int v4;
-  gameswf::ASValue::Self *v7;
-  int v8;
-  alignas(4) uint16_t v9[6];
-  alignas(4) uint16_t v10[6];
-  SwfStr v11_str;
-  SwfStr v15_str;
-  alignas(4) uint8_t v19[36];
-  int v20[9];
-  alignas(4) uint8_t v21[36];
-  alignas(4) uint8_t v22[36];
-  alignas(4) uint8_t v23[44];
-
-  v1 = a1;
-  v2 = *(uint32_t **)(a1 + 44);
-  v3 = sub_732CE0();
-  v4 = sub_733A80((int)(uintptr_t)v3);
-  if ( v2 != nullptr && v4 != 0 && *(uint32_t *)(v4 + 4) == 1 )
-  {
-    sub_776320((gameswf::String::Self *)&v11_str, (gameswf::Self *)"controllerID");
-    v9[0] = 0;
-    gameswf::ASValue::getMember((gameswf::ASValue::Self *)(v1 + 28), (const gameswf::String::Self *)&v11_str, (gameswf::ASValue::Self *)v9);
-    v8 = gameswf::ASValue::toInt((gameswf::ASValue::Self *)v9);
-    gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v9);
-    if ( v11_str.b[0] == 0xFF && (v11_str.flags & 1) != 0 )
-      gameswf::free_internal(v11_str.a, v11_str.p, 0);
-    sub_8026F0((gameswf::CharacterHandle::Self *)v19, (int)(uintptr_t)(v2), "stage", nullptr);
-    if ( (uint8_t)gameswf::CharacterHandle::isValid((gameswf::CharacterHandle::Self *)v19) != 0 )
-      sub_7FB320(v2, (gameswf::CharacterHandle::Self *)v19, 1);
-    gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v20, nullptr);
-    sub_776320((gameswf::String::Self *)&v15_str, (gameswf::Self *)"currentTarget");
-    v10[0] = 0;
-    gameswf::ASValue::getMember((gameswf::ASValue::Self *)(v1 + 28), (const gameswf::String::Self *)&v15_str, (gameswf::ASValue::Self *)v10);
-    gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v21, (const gameswf::ASValue::Self *)v10);
-    gameswf::CharacterHandle::opAssign((int)(uintptr_t)(v20), (gameswf::CharacterHandle::Self *)v21);
-    gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v21);
-    gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v10);
-    if ( v15_str.b[0] == 0xFF && (v15_str.flags & 1) != 0 )
-      gameswf::free_internal(v15_str.a, v15_str.p, 0);
-    sub_819790(v22, v20);
-    sub_7FB890(v2, v8, (int)(uintptr_t)(v22), 1);
-    gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v22);
-    sub_819790(v23, v20);
-    v7 = (gameswf::ASValue::Self *)sub_7FA0A0((int)(uintptr_t)(v2), (gameswf::CharacterHandle::Self *)v23);
-    gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v23);
-    if ( v7 != nullptr )
-    {
-      if ( G4_VCALL<uint8_t>(v7, 32) != 0 )
-        G4_VCALL<void>(v7, 20);
-    }
-    else if ( (uint8_t)sub_809500((int)(uintptr_t)(v2), (gameswf::CharacterHandle::Self *)v20) == 0 )
-    {
-      goto LABEL_13;
-    }
-    gameswf::ASNativeEventState::stopImmediatePropagation((gameswf::ASNativeEventState::Self *)v1);
-LABEL_13:
-    sub_7FB630(v1);
-    gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v20);
-    gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v19);
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_80AAD0  (binary VA: 0x80aad0)
-// Original: sub_80AAD0
-// ----------------------------------------------------------------------------
-uint32_t * sub_80AAD0(uint32_t *a1, int a2, float *a3, int *a4, char a5)
-{
-  int *v5;
-  int v6;
-  float v8; // xmm0_4
-  uint32_t *v9;
-  int v10;
-  int v11;
-  float *v12;
-  float v13; // xmm4_4
-  float v14; // xmm0_4
-  float v15; // xmm3_4
-  int v16;
-  float *v17;
-  int *v18;
-  float *v19;
-  float v20; // xmm0_4
-  float v21; // xmm1_4
-  int v22;
-  int v23;
-  int *v24;
-  float v25; // xmm2_4
-  float v26; // xmm2_4
-  float *v27;
-  float *v28;
-  float *v29;
-  int v30;
-  int *v31;
-  int *v32;
-  int *v33;
-  int v34;
-  int v35;
-  int v36;
-  int v37;
-  float v38;
-  float v39;
-  float v40;
-  float v41;
-  float v42;
-  float v43;
-  float v44;
-  float v45;
-  float v46;
-  float v47;
-  float v48;
-  float v49;
-  float v50[3];
-  float v53[16];
-  alignas(4) uint8_t v54[64];
-  float v55[16];
-  float v56[16];
-  alignas(4) uint8_t v57[76];
-
-  v5 = a4;
-  v6 = *(uint32_t *)(a2 + 480);
-  if ( a4 == nullptr || v6 == 0 )
-  {
-    *a1 = -1000;
-    a1[1] = -1000;
-    return a1;
-  }
-  v8 = 0.0;
-  v9 = **(uint32_t ***)(v6 + 300);
-  v37 = v9[8];
-  v36 = v9[6];
-  v35 = v9[7];
-  v34 = v9[5];
-  memset(v53, 0, sizeof(v53));
-  v53[0] = 1.0;
-  v53[5] = 1.0;
-  v53[10] = 1.0;
-  v53[15] = 1.0;
-  v50[0] = *a3;
-  v50[1] = a3[1];
-  v50[2] = a3[2];
-  if ( a5 != 0 )
-  {
-    v16 = *a4;
-    if ( (*((uint8_t *)a4 + 245) & 8) != 0 )
-    {
-      v28 = (float *)(*(int (**)(int *))(v16 + 64))(a4);
-      v18 = a4;
-      v47 = (float)(v28[3] + *v28) * 0.5;
-      v43 = (float)(v28[4] + v28[1]) * 0.5;
-      v45 = 0.5 * (float)(v28[5] + v28[2]);
-    }
-    else
-    {
-      v17 = (float *)(*(int (**)(int *))(v16 + 72))(a4);
-      v18 = a4;
-      v45 = v17[14];
-      v43 = v17[13];
-      v47 = v17[12];
-    }
-    v41 = *a3 - v47;
-    v39 = a3[1] - v43;
-    v32 = v18;
-    v49 = a3[2] - v45;
-    v19 = (float *)G4_VCALL<int>(v18, 356);
-    v20 = (float)(v39 * v19[12]) + (float)(v41 * v19[11]);
-    v21 = v49 * v19[13];
-    v22 = *v32;
-    if ( (float)(v20 + v21) <= 0.0 )
-    {
-      v29 = (float *)(*(int (**)(int *))(v22 + 356))(v32);
-      v5 = v32;
-      if ( (float)((float)((float)(v39 * v29[16]) + (float)(v41 * v29[15])) + (float)(v49 * v29[17])) <= 0.0 )
-      {
-        v8 = 0.0;
-        goto LABEL_6;
-      }
-      v30 = G4_VCALL<int>(v32, 356);
-      v25 = -*(float *)(v30 + 64);
-      v50[1] = *(float *)(v30 + 60);
-      v24 = v32;
-    }
-    else
-    {
-      v23 = (*(int (**)(int *))(v22 + 356))(v32);
-      v24 = v32;
-      v25 = *(float *)(v23 + 48);
-      v50[1] = -*(float *)(v23 + 44);
-    }
-    v33 = v24;
-    v50[2] = 0.0;
-    v50[0] = v25;
-    sub_5ED3D0(v50);
-    v26 = fsqrt((float)(v39 * v39) + (float)(v41 * v41));
-    v50[1] = (float)(v50[1] * v26) + v43;
-    v50[0] = (float)(v26 * v50[0]) + v47;
-    v50[2] = v49 + v45;
-    v27 = (float *)sub_5F2A60();
-    v5 = v33;
-    v8 = -v27[83];
-  }
-LABEL_6:
-  v31 = v5;
-  v10 = G4_VCALL<int>(v5, 292);
-  sub_81A520(v54, v10, 1);
-  v53[13] = 0.0;
-  v53[14] = 0.0;
-  v48 = v50[0];
-  v11 = *v31;
-  v40 = v50[1];
-  v38 = v50[2];
-  v53[12] = v8;
-  v12 = (float *)(*(int (**)(int *))(v11 + 288))(v31);
-  sub_7F4ED0(v56, v53, v12);
-  std::memcpy(v55, v56, sizeof(v55));
-  std::memcpy(v57, v56, 64);
-  sub_819AF0(v55, v57, v54);
-  v46 = v55[5];
-  v44 = v55[9];
-  v42 = v55[13];
-  v13 = v55[1];
-  v14 = (float)((float)((float)(v48 * v55[3]) + (float)(v40 * v55[7])) + v55[15]) + (float)(v38 * v55[11]);
-  if ( v14 < 0.0 )
-  {
-    if ( a5 != 0 )
-    {
-      v14 = -v14;
-      goto LABEL_7;
-    }
-    *a1 = -10000;
-    a1[1] = -10000;
-    return a1;
-  }
-LABEL_7:
-  v15 = 1.0;
-  if ( v14 != 0.0 )
-    v15 = 1.0 / v14;
-  *a1 = (int)(float)((float)((float)((float)(int)(float)((float)(v35 - v34) * 0.5)
-                                   * (float)((float)((float)((float)(v55[0] * v48) + (float)(v55[4] * v40)) + v55[12])
-                                           + (float)(v55[8] * v38)))
-                           * v15)
-                   + 0.5)
-      + (int)(float)((float)(v35 - v34) * 0.5);
-  a1[1] = (int)(float)((float)(v37 - v36) * 0.5)
-        - (int)(float)((float)((float)((float)(int)(float)((float)(v37 - v36) * 0.5)
-                                     * (float)((float)((float)((float)(v13 * v48) + (float)(v46 * v40)) + v42)
-                                             + (float)(v44 * v38)))
-                             * v15)
-                     + 0.5);
-  return a1;
-}
-
-// Address:   0x8132c0 (size: 501 bytes)
-// Symbol:    sub_8132C0
-// Demangled: Game::SwfHud::~SwfHud() [base]
-// ============================================================================
-void ( **sub_8132C0(int a1))()
-{
-  reinterpret_cast<Game::SwfHud *>(static_cast<uintptr_t>(a1))->Game::SwfHud::~SwfHud();
-  return (void (**)())(uintptr_t)(((uint32_t)(uintptr_t)&off_205B6A8));
-}
-// ----------------------------------------------------------------------------
-// Function: sub_8134E0  (binary VA: 0x8134e0)
-// Original: Game::SwfHud::~SwfHud() [deleting]
-// ----------------------------------------------------------------------------
-void sub_8134E0(char *a1)
-{
-  reinterpret_cast<Game::SwfHud *>(a1)->Game::SwfHud::~SwfHud();
-  opDelete(a1);
-}
-
-
-
-// ============================================================================
-// ----------------------------------------------------------------------------
-// Function: sub_819790  (binary VA: 0x819790)
-// Original: sub_819790
-// ----------------------------------------------------------------------------
-int sub_819790(int a1, int a2)
-{
-  int v2;
-  uint16_t *v3;
-  int v4;
-  char v5;
-  int v6;
-  gameswf::Self *v7;
-  char *v8;
-  gameswf::Self *v9;
-  int v10;
-  unsigned int v11;
-  int result;
-  char v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  const char *v18;
-  int v19;
-
-  v2 = a2;
-  *(uint32_t *)a1 = *(uint32_t *)a2;
-  v3 = *(uint16_t **)(a2 + 4);
-  *(uint32_t *)(a1 + 4) = (uint32_t)(uintptr_t)(v3);
-  if ( v3 != nullptr )
-    ++*v3;
-  v4 = *(uint32_t *)(a2 + 8);
-  *(uint8_t *)(a1 + 12) = 1;
-  *(uint32_t *)(a1 + 8) = v4;
-  *(uint8_t *)(a1 + 13) = 0;
-  v5 = *(uint8_t *)(a2 + 12);
-  if ( v5 == -1 )
-    v6 = *(uint32_t *)(a2 + 16) - 1;
-  else
-    v6 = v5 - 1;
-  gameswf::String::resize((gameswf::String::Self *)(a1 + 12), v6);
-  v7 = (gameswf::Self *)(a2 + 13);
-  if ( *(uint8_t *)(a2 + 12) == 0xFF )
-    v7 = *(gameswf::Self **)(a2 + 24);
-  LOBYTE(v8) = *(uint8_t *)(a1 + 12);
-  if ( (uint8_t)(uintptr_t)(v8) == 0xFF )
-  {
-    v8 = *(char **)(a1 + 16);
-    v9 = *(gameswf::Self **)(a1 + 24);
-  }
-  else
-  {
-    v8 = (char *)(char)(uintptr_t)(v8);
-    v9 = (gameswf::Self *)(a1 + 13);
-  }
-  gameswf::Strcpy_s(v9, v8, v7, v18);
-  v19 = *(uint32_t *)(a2 + 28);
-  if ( (uint8_t *)(v19 & 0x7FFFFF) == ((uint8_t *)(uintptr_t)0x7FFFFF) )
-  {
-    v13 = *(uint8_t *)(a2 + 12);
-    if ( v13 == -1 )
-    {
-      v14 = *(uint32_t *)(a2 + 24);
-      v15 = *(uint32_t *)(a2 + 16) - 1;
-    }
-    else
-    {
-      v14 = a2 + 13;
-      v15 = v13 - 1;
-    }
-    v10 = 5381;
-    if ( v15 > 0 )
-    {
-      do
-      {
-        --v15;
-        v16 = 33 * v10;
-        v17 = *(uint8_t *)(v14 + v15) + 32;
-        if ( (uint8_t)(*(uint8_t *)(v14 + v15) - 65) > 0x19u )
-          v17 = *(uint8_t *)(v14 + v15);
-        v10 = v16 ^ v17;
-      }
-      while ( v15 != 0 );
-      v2 = a2;
-      v10 = v10 << 9 >> 9;
-    }
-    *(uint32_t *)(v2 + 28) = v10 & 0x7FFFFF | v19 & 0xFF800000;
-  }
-  else
-  {
-    v10 = v19 << 9 >> 9;
-  }
-  v11 = v10 & 0x7FFFFF | *(uint32_t *)(a1 + 28) & 0xFF800000;
-  *(uint32_t *)(a1 + 28) = v11;
-  *(uint8_t *)(a1 + 30) = BYTE2(v11) & 0x7F;
-  *(uint8_t *)(a1 + 31) = HIBYTE(v11) | 1;
-  result = *(uint8_t *)(v2 + 32);
-  *(uint8_t *)(a1 + 32) = result;
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_819AF0  (binary VA: 0x819af0)
-// Original: sub_819AF0
-// ----------------------------------------------------------------------------
-float * sub_819AF0(float *a1, float *a2, float *a3)
-{
-  *a1 = (float)((float)((float)(a3[1] * a2[4]) + (float)(*a3 * *a2)) + (float)(a3[2] * a2[8])) + (float)(a3[3] * a2[12]);
-  a1[1] = (float)((float)((float)(a3[1] * a2[5]) + (float)(*a3 * a2[1])) + (float)(a3[2] * a2[9]))
-        + (float)(a3[3] * a2[13]);
-  a1[2] = (float)((float)((float)(a3[1] * a2[6]) + (float)(*a3 * a2[2])) + (float)(a3[2] * a2[10]))
-        + (float)(a3[3] * a2[14]);
-  a1[3] = (float)((float)((float)(a3[1] * a2[7]) + (float)(*a3 * a2[3])) + (float)(a3[2] * a2[11]))
-        + (float)(a3[3] * a2[15]);
-  a1[4] = (float)((float)((float)(a3[5] * a2[4]) + (float)(a3[4] * *a2)) + (float)(a3[6] * a2[8]))
-        + (float)(a3[7] * a2[12]);
-  a1[5] = (float)((float)((float)(a3[5] * a2[5]) + (float)(a3[4] * a2[1])) + (float)(a3[6] * a2[9]))
-        + (float)(a3[7] * a2[13]);
-  a1[6] = (float)((float)((float)(a3[5] * a2[6]) + (float)(a3[4] * a2[2])) + (float)(a3[6] * a2[10]))
-        + (float)(a3[7] * a2[14]);
-  a1[7] = (float)((float)((float)(a3[5] * a2[7]) + (float)(a3[4] * a2[3])) + (float)(a3[6] * a2[11]))
-        + (float)(a3[7] * a2[15]);
-  a1[8] = (float)((float)((float)(a3[9] * a2[4]) + (float)(a3[8] * *a2)) + (float)(a3[10] * a2[8]))
-        + (float)(a3[11] * a2[12]);
-  a1[9] = (float)((float)((float)(a3[9] * a2[5]) + (float)(a3[8] * a2[1])) + (float)(a3[10] * a2[9]))
-        + (float)(a3[11] * a2[13]);
-  a1[10] = (float)((float)((float)(a3[9] * a2[6]) + (float)(a3[8] * a2[2])) + (float)(a3[10] * a2[10]))
-         + (float)(a3[11] * a2[14]);
-  a1[11] = (float)((float)((float)(a3[9] * a2[7]) + (float)(a3[8] * a2[3])) + (float)(a3[10] * a2[11]))
-         + (float)(a3[11] * a2[15]);
-  a1[12] = (float)((float)((float)(a3[13] * a2[4]) + (float)(a3[12] * *a2)) + (float)(a3[14] * a2[8]))
-         + (float)(a3[15] * a2[12]);
-  a1[13] = (float)((float)((float)(a3[13] * a2[5]) + (float)(a3[12] * a2[1])) + (float)(a3[14] * a2[9]))
-         + (float)(a3[15] * a2[13]);
-  a1[14] = (float)((float)((float)(a3[13] * a2[6]) + (float)(a3[12] * a2[2])) + (float)(a3[14] * a2[10]))
-         + (float)(a3[15] * a2[14]);
-  a1[15] = (float)((float)((float)(a3[13] * a2[7]) + (float)(a3[12] * a2[3])) + (float)(a3[14] * a2[11]))
-         + (float)(a3[15] * a2[15]);
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: g4_std::map_string_bool_SwfHud_void_08c4c9::opIndex  (binary VA: 0x819e90)
-// Original: std::map<std::string,bool (SwfHud::*)(void),std::less<std::string>,std::allocator<std::pair<std::string const,bool (SwfHud::*)(void)>>>::operator[]
-// ----------------------------------------------------------------------------
-uint32_t * g4_std::map_string_bool_SwfHud_void_08c4c9::opIndex(uint32_t *a1, int a2)
-{
-  struct alignas(4) PairStrMfn {
-    char str[4];
-    int mfn_lo;
-    int mfn_hi;
-  };
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  bool v6;
-  int v7;
-  int v9;
-  int v10;
-  uint32_t *v11;
-  int v12;
-  uint32_t *v13;
-  uint32_t *v14;
-  uint32_t *v15[2];
-  int v16[2];
-  PairStrMfn v17_pair;
-
-  v2 = a1;
-  if ( a1[2] != 0 )
-  {
-    v13 = a1 + 1;
-    v3 = a1 + 1;
-    v4 = (uint32_t *)a1[2];
-    do
-    {
-      while ( (int)g4_std::string::compare_str(v4 + 4, a2) >= 0 )
-      {
-        v3 = v4;
-        v4 = (uint32_t *)v4[2];
-        if ( v4 == nullptr )
-          goto LABEL_6;
-      }
-      v4 = (uint32_t *)v4[3];
-    }
-    while ( v4 != nullptr );
-LABEL_6:
-    v5 = v3;
-    v6 = v13 == v3;
-    v2 = a1;
-    v14 = v5;
-    if ( !v6 )
-    {
-      v11 = v5 + 4;
-      if ( (int)g4_std::string::compare_str(a2, v5 + 4) < 0 )
-      {
-        g4_std::string::construct_copy(v17_pair.str, a2);
-        v17_pair.mfn_lo = 0;
-        v17_pair.mfn_hi = 0;
-        if ( (int)g4_std::string::compare_str(v17_pair.str, v11) >= 0 )
-        {
-          if ( (int)g4_std::string::compare_str(v11, v17_pair.str) >= 0 )
-            goto LABEL_16;
-          if ( (uint32_t *)a1[4] == v5 )
-            goto LABEL_27;
-          v12 = sub_19048E0(v5);
-          if ( (int)g4_std::string::compare_str(v17_pair.str, v12 + 16) < 0 )
-          {
-            if ( v5[3] != 0 )
-            {
-              v5 = (uint32_t *)opNew(0x1Cu);
-              if ( v5 != (uint32_t *)-16 )
-              {
-                g4_std::string::construct_copy(v5 + 4, v17_pair.str);
-                v9 = v17_pair.mfn_hi;
-                v5[5] = v17_pair.mfn_lo;
-                v5[6] = v9;
-              }
-              sub_1904970(1, v5, v12, v13);
-              goto LABEL_15;
-            }
-LABEL_27:
-            sub_7F57D0(v16, (int)(uintptr_t)(v2), 0, (int)(uintptr_t)(v5), (int)(uintptr_t)(v17_pair.str));
-            v5 = (uint32_t *)v16[0];
-            goto LABEL_16;
-          }
+            lower = cur;
+            cur = cur->left;
         }
         else
         {
-          if ( (uint32_t *)a1[3] == v5 )
-          {
-            sub_7F57D0(v16, (int)(uintptr_t)(a1), (int)(uintptr_t)(v5), (int)(uintptr_t)(v5), (int)(uintptr_t)(v17_pair.str));
-            v5 = (uint32_t *)v16[0];
-            goto LABEL_16;
-          }
-          v5 = (uint32_t *)sub_1904940(v5);
-          if ( (int)g4_std::string::compare_str(v5 + 4, v17_pair.str) < 0 )
-          {
-            if ( v5[3] != 0 )
-            {
-              v5 = (uint32_t *)opNew(0x1Cu);
-              if ( v5 != (uint32_t *)-16 )
-              {
-                g4_std::string::construct_copy(v5 + 4, v17_pair.str);
-                v7 = v17_pair.mfn_hi;
-                v5[5] = v17_pair.mfn_lo;
-                v5[6] = v7;
-              }
-              sub_1904970(1, v5, v14, v13);
-LABEL_15:
-              ++a1[5];
-LABEL_16:
-              g4_std::string::Destroy(v17_pair.str);
-              return v5 + 5;
-            }
-            goto LABEL_27;
-          }
+            cur = cur->right;
         }
-LABEL_28:
-        sub_7F9730((int)(uintptr_t)(v15), v2, (int)(uintptr_t)(v17_pair.str));
-        v5 = v15[0];
-        goto LABEL_16;
-      }
-      return v5 + 5;
     }
-  }
-  g4_std::string::construct_copy(v17_pair.str, a2);
-  v10 = v2[5];
-  v17_pair.mfn_lo = 0;
-  v17_pair.mfn_hi = 0;
-  if ( v10 != 0 )
-  {
-    v5 = (uint32_t *)v2[4];
-    if ( (int)g4_std::string::compare_str(v5 + 4, v17_pair.str) < 0 )
-      goto LABEL_27;
-  }
-  goto LABEL_28;
-}
 
-// ----------------------------------------------------------------------------
-// Function: sub_81A520  (binary VA: 0x81a520)
-// Original: sub_81A520
-// ----------------------------------------------------------------------------
-int sub_81A520(int a1, int a2, int a3)
-{
-  int result;
-  uint16_t *v4;
-  unsigned int v5;
-  uint16_t *v6;
-  uint16_t *v7;
-  unsigned int v8;
-  uint16_t *v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14; // xmm0_4
-  int v15; // xmm0_4
-  int v16; // xmm0_4
-  int v17;
-
-  result = a2;
-  switch ( a3 )
-  {
-    case 1:
-      *(uint32_t *)a1 = *(uint32_t *)a2;
-      *(uint32_t *)(a1 + 4) = *(uint32_t *)(a2 + 4);
-      *(uint32_t *)(a1 + 8) = *(uint32_t *)(a2 + 8);
-      *(uint32_t *)(a1 + 12) = *(uint32_t *)(a2 + 12);
-      *(uint32_t *)(a1 + 16) = *(uint32_t *)(a2 + 16);
-      *(uint32_t *)(a1 + 20) = *(uint32_t *)(a2 + 20);
-      *(uint32_t *)(a1 + 24) = *(uint32_t *)(a2 + 24);
-      *(uint32_t *)(a1 + 28) = *(uint32_t *)(a2 + 28);
-      *(uint32_t *)(a1 + 32) = *(uint32_t *)(a2 + 32);
-      *(uint32_t *)(a1 + 36) = *(uint32_t *)(a2 + 36);
-      *(uint32_t *)(a1 + 40) = *(uint32_t *)(a2 + 40);
-      *(uint32_t *)(a1 + 44) = *(uint32_t *)(a2 + 44);
-      *(uint32_t *)(a1 + 48) = *(uint32_t *)(a2 + 48);
-      *(uint32_t *)(a1 + 52) = *(uint32_t *)(a2 + 52);
-      *(uint32_t *)(a1 + 56) = *(uint32_t *)(a2 + 56);
-      result = *(uint32_t *)(a2 + 60);
-      *(uint32_t *)(a1 + 60) = result;
-      return result;
-    case 2:
-      v4 = (uint16_t *)a1;
-      v5 = 64;
-      if ( (a1 & 1) != 0 )
-      {
-        *(uint8_t *)a1 = 0;
-        v4 = (uint16_t *)(a1 + 1);
-        LOBYTE(v5) = 63;
-      }
-      if ( ((uint8_t)(uintptr_t)(v4) & 2) != 0 )
-      {
-        *v4 = 0;
-        v5 -= 2;
-        ++v4;
-      }
-      result = 0;
-      memset(v4, 0, 4 * (v5 >> 2));
-      v6 = &v4[2 * (v5 >> 2)];
-      if ( (v5 & 2) != 0 )
-        *v6++ = 0;
-      if ( (v5 & 1) != 0 )
-        *(uint8_t *)v6 = 0;
-      *(uint32_t *)a1 = 1065353216;
-      *(uint32_t *)(a1 + 20) = 1065353216;
-      *(uint32_t *)(a1 + 40) = 1065353216;
-      *(uint32_t *)(a1 + 60) = 1065353216;
-      return result;
-    case 3:
-      *(uint32_t *)a1 = *(uint32_t *)a2;
-      *(uint32_t *)(a1 + 4) = *(uint32_t *)(a2 + 16);
-      *(uint32_t *)(a1 + 8) = *(uint32_t *)(a2 + 32);
-      *(uint32_t *)(a1 + 12) = *(uint32_t *)(a2 + 48);
-      *(uint32_t *)(a1 + 16) = *(uint32_t *)(a2 + 4);
-      *(uint32_t *)(a1 + 20) = *(uint32_t *)(a2 + 20);
-      *(uint32_t *)(a1 + 24) = *(uint32_t *)(a2 + 36);
-      *(uint32_t *)(a1 + 28) = *(uint32_t *)(a2 + 52);
-      *(uint32_t *)(a1 + 32) = *(uint32_t *)(a2 + 8);
-      *(uint32_t *)(a1 + 36) = *(uint32_t *)(a2 + 24);
-      *(uint32_t *)(a1 + 40) = *(uint32_t *)(a2 + 40);
-      *(uint32_t *)(a1 + 44) = *(uint32_t *)(a2 + 56);
-      *(uint32_t *)(a1 + 48) = *(uint32_t *)(a2 + 12);
-      *(uint32_t *)(a1 + 52) = *(uint32_t *)(a2 + 28);
-      *(uint32_t *)(a1 + 56) = *(uint32_t *)(a2 + 44);
-      result = *(uint32_t *)(a2 + 60);
-      *(uint32_t *)(a1 + 60) = result;
-      return result;
-    case 4:
-      result = sub_5F6220((float *)a2, (float *)a1);
-      if ( (uint8_t)result == 0 )
-        goto LABEL_13;
-      return result;
-    case 5:
-      if ( (uint8_t)sub_5F6220((float *)a2, (float *)a1) == 0 )
-        goto LABEL_13;
-      v10 = *(uint32_t *)(a1 + 4);
-      v17 = *(uint32_t *)(a1 + 44);
-      v11 = *(uint32_t *)(a1 + 8);
-      v12 = *(uint32_t *)(a1 + 12);
-      *(uint32_t *)(a1 + 4) = *(uint32_t *)(a1 + 16);
-      v13 = *(uint32_t *)(a1 + 24);
-      result = *(uint32_t *)(a1 + 28);
-      *(uint32_t *)(a1 + 8) = *(uint32_t *)(a1 + 32);
-      *(uint32_t *)(a1 + 16) = v10;
-      v14 = *(uint32_t *)(a1 + 48);
-      *(uint32_t *)(a1 + 32) = v11;
-      *(uint32_t *)(a1 + 12) = v14;
-      *(uint32_t *)(a1 + 48) = v12;
-      v15 = *(uint32_t *)(a1 + 36);
-      *(uint32_t *)(a1 + 36) = v13;
-      *(uint32_t *)(a1 + 24) = v15;
-      v16 = *(uint32_t *)(a1 + 52);
-      *(uint32_t *)(a1 + 52) = result;
-      *(uint32_t *)(a1 + 28) = v16;
-      *(uint32_t *)(a1 + 44) = *(uint32_t *)(a1 + 56);
-      *(uint32_t *)(a1 + 56) = v17;
-      return result;
-    case 6:
-LABEL_13:
-      v7 = (uint16_t *)a1;
-      v8 = 64;
-      if ( (a1 & 1) != 0 )
-      {
-        *(uint8_t *)a1 = 0;
-        v7 = (uint16_t *)(a1 + 1);
-        LOBYTE(v8) = 63;
-      }
-      if ( ((uint8_t)(uintptr_t)(v7) & 2) != 0 )
-      {
-        *v7 = 0;
-        v8 -= 2;
-        ++v7;
-      }
-      result = 0;
-      memset(v7, 0, 4 * (v8 >> 2));
-      v9 = &v7[2 * (v8 >> 2)];
-      if ( (v8 & 2) != 0 )
-      {
-        *v9++ = 0;
-        if ( (v8 & 1) != 0 )
-          goto LABEL_19;
-      }
-      else if ( (v8 & 1) != 0 )
-      {
-LABEL_19:
-        *(uint8_t *)v9 = 0;
-      }
-      return result;
-    default:
-      return result;
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: g4_std::Rb_tree_string_pair_string_const_297cc8::M_erase  (binary VA: 0x81b2d0)
-// Original: std::_Rb_tree<std::string,std::pair<std::string const,HudElement *>,std::_Select1st<std::pair<std::string const,HudElement *>>,std::less<std::string>,std::allocator<std::pair<std::string const,HudElement *>>>::_M_erase
-// ----------------------------------------------------------------------------
-void g4_std::Rb_tree_string_pair_string_const_297cc8::M_erase(const void *a1, uint32_t *a2)
-{
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  int v9;
-  int v10;
-  uint32_t *v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  uint32_t *v14;
-  uint32_t *v15;
-  uint32_t *v16;
-  uint32_t *v17;
-  uint32_t *v18;
-  uint32_t *v19;
-  uint32_t *v20;
-  uint32_t *v21;
-  uint32_t *v22;
-  uint32_t *v23;
-  uint32_t *v24;
-  uint32_t *v25;
-
-  if ( a2 != nullptr )
-  {
-    while ( 1 )
+    if (lower != &tree->header &&
+        g4_std::string::compare_str(key, &reinterpret_cast<StringCallbackRbNode *>(lower)->key) >= 0)
     {
-      v2 = (uint32_t *)a2[3];
-      v21 = v2;
-      if ( v2 != nullptr )
-      {
-        while ( 1 )
+        return &reinterpret_cast<StringCallbackRbNode *>(lower)->mfnLo;
+    }
+
+    StringCallbackRbNode *inserted = nullptr;
+    if (lower == &tree->header)
+    {
+        if (tree->count != 0 &&
+            g4_std::string::compare_str(&reinterpret_cast<StringCallbackRbNode *>(tree->header.right)->key, key) < 0)
         {
-          v3 = (uint32_t *)v2[3];
-          v22 = v3;
-          if ( v3 != nullptr )
-          {
-            while ( 1 )
-            {
-              v4 = (uint32_t *)v3[3];
-              v23 = v4;
-              if ( v4 != nullptr )
-              {
-                while ( 1 )
-                {
-                  v5 = (uint32_t *)v4[3];
-                  v24 = v5;
-                  if ( v5 != nullptr )
-                  {
-                    while ( 1 )
-                    {
-                      v6 = (uint32_t *)v5[3];
-                      v25 = v6;
-                      if ( v6 != nullptr )
-                      {
-                        while ( 1 )
-                        {
-                          v7 = (uint32_t *)v6[3];
-                          v20 = v7;
-                          if ( v7 != nullptr )
-                          {
-                            while ( 1 )
-                            {
-                              v8 = (uint32_t *)v7[3];
-                              v19 = v8;
-                              if ( v8 != nullptr )
-                              {
-                                while ( 1 )
-                                {
-                                  v9 = v8[3];
-                                  if ( v9 != 0 )
-                                  {
-                                    while ( 1 )
-                                    {
-                                      g4_std::Rb_tree_string_pair_string_const_297cc8::M_erase(
-                                        a1,
-                                        (uint32_t *)(*(void **)(v9 + 12)));
-                                      v10 = *(uint32_t *)(v9 + 8);
-                                      g4_std::string::Destroy(v9 + 16);
-                                      opDelete((void *)v9);
-                                      if ( v10 == 0 )
-                                        break;
-                                      v9 = v10;
-                                    }
-                                  }
-                                  v11 = (uint32_t *)v19[2];
-                                  g4_std::string::Destroy(v19 + 4);
-                                  opDelete(v19);
-                                  if ( v11 == nullptr )
-                                    break;
-                                  v19 = v11;
-                                  v8 = v11;
-                                }
-                              }
-                              v12 = (uint32_t *)v20[2];
-                              g4_std::string::Destroy(v20 + 4);
-                              opDelete(v20);
-                              if ( v12 == nullptr )
-                                break;
-                              v20 = v12;
-                              v7 = v12;
-                            }
-                          }
-                          v13 = (uint32_t *)v25[2];
-                          g4_std::string::Destroy(v25 + 4);
-                          opDelete(v25);
-                          if ( v13 == nullptr )
-                            break;
-                          v25 = v13;
-                          v6 = v13;
-                        }
-                      }
-                      v14 = (uint32_t *)v24[2];
-                      g4_std::string::Destroy(v24 + 4);
-                      opDelete(v24);
-                      if ( v14 == nullptr )
-                        break;
-                      v24 = v14;
-                      v5 = v14;
-                    }
-                  }
-                  v15 = (uint32_t *)v23[2];
-                  g4_std::string::Destroy(v23 + 4);
-                  opDelete(v23);
-                  if ( v15 == nullptr )
-                    break;
-                  v23 = v15;
-                  v4 = v15;
-                }
-              }
-              v16 = (uint32_t *)v22[2];
-              g4_std::string::Destroy(v22 + 4);
-              opDelete(v22);
-              if ( v16 == nullptr )
-                break;
-              v22 = v16;
-              v3 = v16;
-            }
-          }
-          v17 = (uint32_t *)v21[2];
-          g4_std::string::Destroy(v21 + 4);
-          opDelete(v21);
-          if ( v17 == nullptr )
-            break;
-          v21 = v17;
-          v2 = v17;
+            inserted = RbTreeInsertCallbackNode(tree, nullptr, tree->header.right, key, 0u, 0u);
         }
-      }
-      v18 = (uint32_t *)a2[2];
-      g4_std::string::Destroy(a2 + 4);
-      opDelete(a2);
-      if ( v18 == nullptr )
-        break;
-      a2 = v18;
-    }
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: g4_std::Rb_tree_int_pair_int_const_SwfHu_7ff11f::M_erase  (binary VA: 0x81b510)
-// Original: std::_Rb_tree<int,std::pair<int const,SwfHud::TouchedTargetInfo *>,std::_Select1st<std::pair<int const,SwfHud::TouchedTargetInfo *>>,std::less<int>,std::allocator<std::pair<int const,SwfHud::TouchedTargetInfo *>>>::_M_erase
-// ----------------------------------------------------------------------------
-void g4_std::Rb_tree_int_pair_int_const_SwfHu_7ff11f::M_erase(const void *a1, uint32_t *a2)
-{
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  int v9;
-  int v10;
-  uint32_t *v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  uint32_t *v14;
-  uint32_t *v15;
-  uint32_t *v16;
-  uint32_t *v17;
-  uint32_t *v18;
-  uint32_t *v19;
-  uint32_t *v20;
-  uint32_t *v21;
-  uint32_t *v22;
-  uint32_t *v23;
-  uint32_t *v24;
-  uint32_t *v25;
-
-  if ( a2 != nullptr )
-  {
-    while ( 1 )
-    {
-      v2 = (uint32_t *)a2[3];
-      v21 = v2;
-      if ( v2 != nullptr )
-      {
-        while ( 1 )
+        else
         {
-          v3 = (uint32_t *)v2[3];
-          v22 = v3;
-          if ( v3 != nullptr )
-          {
-            while ( 1 )
-            {
-              v4 = (uint32_t *)v3[3];
-              v23 = v4;
-              if ( v4 != nullptr )
-              {
-                while ( 1 )
-                {
-                  v5 = (uint32_t *)v4[3];
-                  v24 = v5;
-                  if ( v5 != nullptr )
-                  {
-                    while ( 1 )
-                    {
-                      v6 = (uint32_t *)v5[3];
-                      v25 = v6;
-                      if ( v6 != nullptr )
-                      {
-                        while ( 1 )
-                        {
-                          v7 = (uint32_t *)v6[3];
-                          v20 = v7;
-                          if ( v7 != nullptr )
-                          {
-                            while ( 1 )
-                            {
-                              v8 = (uint32_t *)v7[3];
-                              v19 = v8;
-                              if ( v8 != nullptr )
-                              {
-                                while ( 1 )
-                                {
-                                  v9 = v8[3];
-                                  if ( v9 != 0 )
-                                  {
-                                    while ( 1 )
-                                    {
-                                      g4_std::Rb_tree_int_pair_int_const_SwfHu_7ff11f::M_erase(
-                                        a1,
-                                        (uint32_t *)(*(void **)(v9 + 12)));
-                                      v10 = *(uint32_t *)(v9 + 8);
-                                      opDelete((void *)v9);
-                                      if ( v10 == 0 )
-                                        break;
-                                      v9 = v10;
-                                    }
-                                  }
-                                  v11 = (uint32_t *)v19[2];
-                                  opDelete(v19);
-                                  if ( v11 == nullptr )
-                                    break;
-                                  v19 = v11;
-                                  v8 = v11;
-                                }
-                              }
-                              v12 = (uint32_t *)v20[2];
-                              opDelete(v20);
-                              if ( v12 == nullptr )
-                                break;
-                              v20 = v12;
-                              v7 = v12;
-                            }
-                          }
-                          v13 = (uint32_t *)v25[2];
-                          opDelete(v25);
-                          if ( v13 == nullptr )
-                            break;
-                          v25 = v13;
-                          v6 = v13;
-                        }
-                      }
-                      v14 = (uint32_t *)v24[2];
-                      opDelete(v24);
-                      if ( v14 == nullptr )
-                        break;
-                      v24 = v14;
-                      v5 = v14;
-                    }
-                  }
-                  v15 = (uint32_t *)v23[2];
-                  opDelete(v23);
-                  if ( v15 == nullptr )
-                    break;
-                  v23 = v15;
-                  v4 = v15;
-                }
-              }
-              v16 = (uint32_t *)v22[2];
-              opDelete(v22);
-              if ( v16 == nullptr )
-                break;
-              v22 = v16;
-              v3 = v16;
-            }
-          }
-          v17 = (uint32_t *)v21[2];
-          opDelete(v21);
-          if ( v17 == nullptr )
-            break;
-          v21 = v17;
-          v2 = v17;
+            inserted = RbTreeInsertUniqueCallback(tree, key, 0u, 0u);
         }
-      }
-      v18 = (uint32_t *)a2[2];
-      opDelete(a2);
-      if ( v18 == nullptr )
-        break;
-      a2 = v18;
     }
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: g4_std::Rb_tree_pair_string_string_pair_8c4a8a::M_erase  (binary VA: 0x81b6c0)
-// Original: std::_Rb_tree<std::pair<std::string,std::string>,std::pair<std::pair<std::string,std::string> const,gameswf::CharacterHandle>,std::_Select1st<std::pair<std::pair<std::string,std::string> const,gameswf::CharacterHandle>>,std::less<std::pair<std::string,std::string>>,std::allocator<std::pair<std::pair<std::string,std::string> const,gameswf::CharacterHandle>>>::_M_erase
-// ----------------------------------------------------------------------------
-void g4_std::Rb_tree_pair_string_string_pair_8c4a8a::M_erase(const void *a1, uint32_t *a2)
-{
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  int v9;
-  int v10;
-  uint32_t *v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  uint32_t *v14;
-  uint32_t *v15;
-  uint32_t *v16;
-  uint32_t *v17;
-  uint32_t *v18;
-  uint32_t *v19;
-  uint32_t *v20;
-  uint32_t *v21;
-  uint32_t *v22;
-  uint32_t *v23;
-  uint32_t *v24;
-  uint32_t *v25;
-
-  if ( a2 != nullptr )
-  {
-    while ( 1 )
+    else if (g4_std::string::compare_str(key, &reinterpret_cast<StringCallbackRbNode *>(lower)->key) < 0)
     {
-      v2 = (uint32_t *)a2[3];
-      v21 = v2;
-      if ( v2 != nullptr )
-      {
-        while ( 1 )
+        if (lower == tree->header.left)
         {
-          v3 = (uint32_t *)v2[3];
-          v22 = v3;
-          if ( v3 != nullptr )
-          {
-            while ( 1 )
-            {
-              v4 = (uint32_t *)v3[3];
-              v23 = v4;
-              if ( v4 != nullptr )
-              {
-                while ( 1 )
-                {
-                  v5 = (uint32_t *)v4[3];
-                  v24 = v5;
-                  if ( v5 != nullptr )
-                  {
-                    while ( 1 )
-                    {
-                      v6 = (uint32_t *)v5[3];
-                      v25 = v6;
-                      if ( v6 != nullptr )
-                      {
-                        while ( 1 )
-                        {
-                          v7 = (uint32_t *)v6[3];
-                          v20 = v7;
-                          if ( v7 != nullptr )
-                          {
-                            while ( 1 )
-                            {
-                              v8 = (uint32_t *)v7[3];
-                              v19 = v8;
-                              if ( v8 != nullptr )
-                              {
-                                while ( 1 )
-                                {
-                                  v9 = v8[3];
-                                  if ( v9 != 0 )
-                                  {
-                                    while ( 1 )
-                                    {
-                                      g4_std::Rb_tree_pair_string_string_pair_8c4a8a::M_erase(
-                                        a1,
-                                        (uint32_t *)(*(void **)(v9 + 12)));
-                                      v10 = *(uint32_t *)(v9 + 8);
-                                      gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)(v9 + 24));
-                                      g4_std::string::Destroy(v9 + 20);
-                                      g4_std::string::Destroy(v9 + 16);
-                                      opDelete((void *)v9);
-                                      if ( v10 == 0 )
-                                        break;
-                                      v9 = v10;
-                                    }
-                                  }
-                                  v11 = (uint32_t *)v19[2];
-                                  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)(v19 + 6));
-                                  g4_std::string::Destroy(v19 + 5);
-                                  g4_std::string::Destroy(v19 + 4);
-                                  opDelete(v19);
-                                  if ( v11 == nullptr )
-                                    break;
-                                  v19 = v11;
-                                  v8 = v11;
-                                }
-                              }
-                              v12 = (uint32_t *)v20[2];
-                              gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)(v20 + 6));
-                              g4_std::string::Destroy(v20 + 5);
-                              g4_std::string::Destroy(v20 + 4);
-                              opDelete(v20);
-                              if ( v12 == nullptr )
-                                break;
-                              v20 = v12;
-                              v7 = v12;
-                            }
-                          }
-                          v13 = (uint32_t *)v25[2];
-                          gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)(v25 + 6));
-                          g4_std::string::Destroy(v25 + 5);
-                          g4_std::string::Destroy(v25 + 4);
-                          opDelete(v25);
-                          if ( v13 == nullptr )
-                            break;
-                          v25 = v13;
-                          v6 = v13;
-                        }
-                      }
-                      v14 = (uint32_t *)v24[2];
-                      gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)(v24 + 6));
-                      g4_std::string::Destroy(v24 + 5);
-                      g4_std::string::Destroy(v24 + 4);
-                      opDelete(v24);
-                      if ( v14 == nullptr )
-                        break;
-                      v24 = v14;
-                      v5 = v14;
-                    }
-                  }
-                  v15 = (uint32_t *)v23[2];
-                  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)(v23 + 6));
-                  g4_std::string::Destroy(v23 + 5);
-                  g4_std::string::Destroy(v23 + 4);
-                  opDelete(v23);
-                  if ( v15 == nullptr )
-                    break;
-                  v23 = v15;
-                  v4 = v15;
-                }
-              }
-              v16 = (uint32_t *)v22[2];
-              gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)(v22 + 6));
-              g4_std::string::Destroy(v22 + 5);
-              g4_std::string::Destroy(v22 + 4);
-              opDelete(v22);
-              if ( v16 == nullptr )
-                break;
-              v22 = v16;
-              v3 = v16;
-            }
-          }
-          v17 = (uint32_t *)v21[2];
-          gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)(v21 + 6));
-          g4_std::string::Destroy(v21 + 5);
-          g4_std::string::Destroy(v21 + 4);
-          opDelete(v21);
-          if ( v17 == nullptr )
-            break;
-          v21 = v17;
-          v2 = v17;
+            inserted = RbTreeInsertCallbackNode(tree, lower, lower, key, 0u, 0u);
         }
-      }
-      v18 = (uint32_t *)a2[2];
-      gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)(a2 + 6));
-      g4_std::string::Destroy(a2 + 5);
-      g4_std::string::Destroy(a2 + 4);
-      opDelete(a2);
-      if ( v18 == nullptr )
-        break;
-      a2 = v18;
-    }
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: g4_std::Rb_tree_string_pair_string_const_be8f6b::M_erase  (binary VA: 0x81ba00)
-// Original: std::_Rb_tree<std::string,std::pair<std::string const,bool (SwfHud::*)(void)>,std::_Select1st<std::pair<std::string const,bool (SwfHud::*)(void)>>,std::less<std::string>,std::allocator<std::pair<std::string const,bool (SwfHud::*)(void)>>>::_M_erase
-// ----------------------------------------------------------------------------
-void g4_std::Rb_tree_string_pair_string_const_be8f6b::M_erase(const void *a1, uint32_t *a2)
-{
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  int v9;
-  int v10;
-  uint32_t *v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  uint32_t *v14;
-  uint32_t *v15;
-  uint32_t *v16;
-  uint32_t *v17;
-  uint32_t *v18;
-  uint32_t *v19;
-  uint32_t *v20;
-  uint32_t *v21;
-  uint32_t *v22;
-  uint32_t *v23;
-  uint32_t *v24;
-  uint32_t *v25;
-
-  if ( a2 != nullptr )
-  {
-    while ( 1 )
-    {
-      v2 = (uint32_t *)a2[3];
-      v21 = v2;
-      if ( v2 != nullptr )
-      {
-        while ( 1 )
+        else
         {
-          v3 = (uint32_t *)v2[3];
-          v22 = v3;
-          if ( v3 != nullptr )
-          {
-            while ( 1 )
+            auto *before = reinterpret_cast<RbTreeNodeBase *>(static_cast<uintptr_t>(sub_1904940(lower)));
+            if (g4_std::string::compare_str(&reinterpret_cast<StringCallbackRbNode *>(before)->key, key) < 0)
             {
-              v4 = (uint32_t *)v3[3];
-              v23 = v4;
-              if ( v4 != nullptr )
-              {
-                while ( 1 )
-                {
-                  v5 = (uint32_t *)v4[3];
-                  v24 = v5;
-                  if ( v5 != nullptr )
-                  {
-                    while ( 1 )
-                    {
-                      v6 = (uint32_t *)v5[3];
-                      v25 = v6;
-                      if ( v6 != nullptr )
-                      {
-                        while ( 1 )
-                        {
-                          v7 = (uint32_t *)v6[3];
-                          v20 = v7;
-                          if ( v7 != nullptr )
-                          {
-                            while ( 1 )
-                            {
-                              v8 = (uint32_t *)v7[3];
-                              v19 = v8;
-                              if ( v8 != nullptr )
-                              {
-                                while ( 1 )
-                                {
-                                  v9 = v8[3];
-                                  if ( v9 != 0 )
-                                  {
-                                    while ( 1 )
-                                    {
-                                      g4_std::Rb_tree_string_pair_string_const_be8f6b::M_erase(
-                                        a1,
-                                        (uint32_t *)(*(void **)(v9 + 12)));
-                                      v10 = *(uint32_t *)(v9 + 8);
-                                      g4_std::string::Destroy(v9 + 16);
-                                      opDelete((void *)v9);
-                                      if ( v10 == 0 )
-                                        break;
-                                      v9 = v10;
-                                    }
-                                  }
-                                  v11 = (uint32_t *)v19[2];
-                                  g4_std::string::Destroy(v19 + 4);
-                                  opDelete(v19);
-                                  if ( v11 == nullptr )
-                                    break;
-                                  v19 = v11;
-                                  v8 = v11;
-                                }
-                              }
-                              v12 = (uint32_t *)v20[2];
-                              g4_std::string::Destroy(v20 + 4);
-                              opDelete(v20);
-                              if ( v12 == nullptr )
-                                break;
-                              v20 = v12;
-                              v7 = v12;
-                            }
-                          }
-                          v13 = (uint32_t *)v25[2];
-                          g4_std::string::Destroy(v25 + 4);
-                          opDelete(v25);
-                          if ( v13 == nullptr )
-                            break;
-                          v25 = v13;
-                          v6 = v13;
-                        }
-                      }
-                      v14 = (uint32_t *)v24[2];
-                      g4_std::string::Destroy(v24 + 4);
-                      opDelete(v24);
-                      if ( v14 == nullptr )
-                        break;
-                      v24 = v14;
-                      v5 = v14;
-                    }
-                  }
-                  v15 = (uint32_t *)v23[2];
-                  g4_std::string::Destroy(v23 + 4);
-                  opDelete(v23);
-                  if ( v15 == nullptr )
-                    break;
-                  v23 = v15;
-                  v4 = v15;
-                }
-              }
-              v16 = (uint32_t *)v22[2];
-              g4_std::string::Destroy(v22 + 4);
-              opDelete(v22);
-              if ( v16 == nullptr )
-                break;
-              v22 = v16;
-              v3 = v16;
+                inserted = (before->right == nullptr)
+                    ? RbTreeInsertCallbackNode(tree, nullptr, before, key, 0u, 0u)
+                    : RbTreeInsertCallbackNode(tree, lower, lower, key, 0u, 0u);
             }
-          }
-          v17 = (uint32_t *)v21[2];
-          g4_std::string::Destroy(v21 + 4);
-          opDelete(v21);
-          if ( v17 == nullptr )
-            break;
-          v21 = v17;
-          v2 = v17;
+            else
+            {
+                inserted = RbTreeInsertUniqueCallback(tree, key, 0u, 0u);
+            }
         }
-      }
-      v18 = (uint32_t *)a2[2];
-      g4_std::string::Destroy(a2 + 4);
-      opDelete(a2);
-      if ( v18 == nullptr )
-        break;
-      a2 = v18;
     }
-  }
+    else
+    {
+        inserted = RbTreeInsertUniqueCallback(tree, key, 0u, 0u);
+    }
+
+    return &inserted->mfnLo;
 }
 
-// ----------------------------------------------------------------------------
-// Function: g4_std::vector_pair_string_gameswf_ASVa_e7213d::M_insert_aux  (binary VA: 0x81bfa0)
-// Original: std::vector<std::pair<std::string,gameswf::ASValue>,GameAllocator<std::pair<std::string,gameswf::ASValue>>>::_M_insert_aux
-// ----------------------------------------------------------------------------
-int g4_std::vector_pair_string_gameswf_ASVa_e7213d::M_insert_aux(int *a1, int a2, int a3)
+// Binary VA: 0x81b2d0
+void g4_std::Rb_tree_string_pair_string_const_297cc8::M_erase(const void *tree, uint32_t *nodeRaw)
 {
-  int *v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v9;
-  unsigned int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  size_t v23;
-  unsigned int v24;
-  size_t v25;
-  int v26;
-  union { int *v27; int *v28; };
-  int v29;
-  int v30;
-  alignas(16) char v31[4];
-  alignas(4) uint8_t v32[40];
-
-  v3 = a1;
-  v4 = a1[1];
-  if ( v4 != a1[2] )
-  {
-    v5 = 0;
-    if ( v4 != 0 )
+    auto *node = reinterpret_cast<StringHudElemRbNode *>(nodeRaw);
+    while (node != nullptr)
     {
-      g4_std::string::construct_copy(a1[1], v4 - 16);
-      *(uint8_t *)(v4 + 4) = 0;
-      *(uint8_t *)(v4 + 5) = 0;
-      gameswf::ASValue::opAssign((gameswf::ASValue::Self *)(v4 + 4), (const gameswf::ASValue::Self *)(v4 - 12));
-      v5 = a1[1];
+        M_erase(tree, reinterpret_cast<uint32_t *>(node->base.right));
+        auto *left = reinterpret_cast<StringHudElemRbNode *>(node->base.left);
+        g4_std::string::Destroy(&node->key);
+        opDelete(node);
+        node = left;
     }
-    a1[1] = v5 + 16;
-    g4_std::string::construct_copy(v31, a3);
-    v32[0] = 0;
-    v32[1] = 0;
-    gameswf::ASValue::opAssign((gameswf::ASValue::Self *)v32, (const gameswf::ASValue::Self *)(a3 + 4));
-    v6 = a1[1] - 32;
-    v7 = (v6 - a2) >> 4;
-    if ( v7 > 0 )
-    {
-      while ( 1 )
-      {
-        g4_std::string::assign_str(v6, v6 - 16);
-        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)(v6 + 4), (const gameswf::ASValue::Self *)(v6 - 12));
-        if ( --v7 == 0 )
-          break;
-        v6 -= 16;
-      }
-    }
-    g4_std::string::assign_str(a2, v31);
-    gameswf::ASValue::opAssign((gameswf::ASValue::Self *)(a2 + 4), (const gameswf::ASValue::Self *)v32);
-    gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v32);
-    return ((g4_std::string::Destroy(v31)), (int)0);
-  }
-  v9 = *a1;
-  v10 = (v4 - *a1) >> 4;
-  if ( v10 != 0 )
-  {
-    v24 = 2 * v10;
-    if ( v10 > 2 * v10 || v24 > 0xFFFFFFF )
-    {
-      v30 = -16;
-      v11 = (a2 - v9) >> 4;
-      v12 = sub_4EB830(0xFFFFFFF0);
-      goto LABEL_12;
-    }
-    v30 = 32 * v10;
-    v11 = (a2 - v9) >> 4;
-    if ( v24 == 0 )
-    {
-      v13 = 16;
-      v29 = 0;
-      goto LABEL_13;
-    }
-  }
-  else
-  {
-    v30 = 16;
-    v11 = (a2 - v9) >> 4;
-  }
-  v12 = sub_4EB830(v30);
-LABEL_12:
-  v29 = v12;
-  v13 = v12 + 16;
-LABEL_13:
-  v14 = v29 + 16 * v11;
-  if ( v14 != 0 )
-  {
-    v26 = v13;
-    g4_std::string::construct_copy(v14, a3);
-    *(uint8_t *)(v14 + 4) = 0;
-    *(uint8_t *)(v14 + 5) = 0;
-    gameswf::ASValue::opAssign((gameswf::ASValue::Self *)(v14 + 4), (const gameswf::ASValue::Self *)(a3 + 4));
-    v13 = v26;
-  }
-  v15 = *a1;
-  if ( *a1 != a2 )
-  {
-    v16 = v29;
-    do
-    {
-      if ( v16 != 0 )
-      {
-        g4_std::string::construct_copy(v16, v15);
-        *(uint8_t *)(v16 + 4) = 0;
-        *(uint8_t *)(v16 + 5) = 0;
-        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)(v16 + 4), (const gameswf::ASValue::Self *)(v15 + 4));
-      }
-      v15 += 16;
-      v16 += 16;
-    }
-    while ( v15 != a2 );
-    v3 = a1;
-    v13 = v16 + 16;
-  }
-  v17 = v3[1];
-  v18 = v13;
-  if ( v17 != a2 )
-  {
-    v27 = v3;
-    v19 = v3[1];
-    v20 = a2;
-    do
-    {
-      if ( v18 != 0 )
-      {
-        g4_std::string::construct_copy(v18, v20);
-        *(uint8_t *)(v18 + 4) = 0;
-        *(uint8_t *)(v18 + 5) = 0;
-        gameswf::ASValue::opAssign((gameswf::ASValue::Self *)(v18 + 4), (const gameswf::ASValue::Self *)(v20 + 4));
-      }
-      v20 += 16;
-      v18 += 16;
-    }
-    while ( v19 != v20 );
-    v3 = v27;
-    v17 = v27[1];
-  }
-  v21 = *v3;
-  if ( *v3 != v17 )
-  {
-    v28 = v3;
-    v22 = v17;
-    v23 = v21;
-    do
-    {
-      gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)(v23 + 4));
-      v25 = v23;
-      v23 += 16;
-      g4_std::string::Destroy(v25);
-    }
-    while ( v22 != v23 );
-    v3 = v28;
-    v21 = *v28;
-  }
-  if ( v21 != 0 )
-    sub_4EB870(v21);
-  v3[1] = v18;
-  *v3 = v29;
-  v3[2] = v30 + v29;
-  return v30 + v29;
 }
 
+// Binary VA: 0x81b510
+void g4_std::Rb_tree_int_pair_int_const_SwfHu_7ff11f::M_erase(const void *tree, uint32_t *nodeRaw)
+{
+    auto *node = reinterpret_cast<IntPtrRbNode *>(nodeRaw);
+    while (node != nullptr)
+    {
+        M_erase(tree, reinterpret_cast<uint32_t *>(node->base.right));
+        auto *left = reinterpret_cast<IntPtrRbNode *>(node->base.left);
+        opDelete(node);
+        node = left;
+    }
+}
+
+// Binary VA: 0x81b6c0
+void g4_std::Rb_tree_pair_string_string_pair_8c4a8a::M_erase(const void *tree, uint32_t *nodeRaw)
+{
+    auto *node = reinterpret_cast<StringPairCharRbNode *>(nodeRaw);
+    while (node != nullptr)
+    {
+        M_erase(tree, reinterpret_cast<uint32_t *>(node->base.right));
+        auto *left = reinterpret_cast<StringPairCharRbNode *>(node->base.left);
+        gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&node->value));
+        g4_std::string::Destroy(&node->key.second);
+        g4_std::string::Destroy(&node->key.first);
+        opDelete(node);
+        node = left;
+    }
+}
+
+// Binary VA: 0x81ba00
+void g4_std::Rb_tree_string_pair_string_const_be8f6b::M_erase(const void *tree, uint32_t *nodeRaw)
+{
+    auto *node = reinterpret_cast<StringCallbackRbNode *>(nodeRaw);
+    while (node != nullptr)
+    {
+        M_erase(tree, reinterpret_cast<uint32_t *>(node->base.right));
+        auto *left = reinterpret_cast<StringCallbackRbNode *>(node->base.left);
+        g4_std::string::Destroy(&node->key);
+        opDelete(node);
+        node = left;
+    }
+}
+
+// Binary VA: 0x81bfa0
+// std::vector<std::pair<std::string, gameswf::ASValue>, GameAllocator<...>>::_M_insert_aux
+int g4_std::vector_pair_string_gameswf_ASVa_e7213d::M_insert_aux(int *vecRaw, int posRaw, int valRaw)
+{
+    struct StringASValuePair {
+        CowStrRaw     first;
+        SwfASValueRaw second;
+    };
+
+    auto *vec = reinterpret_cast<G4VectorRaw *>(vecRaw);
+    auto *pos = reinterpret_cast<StringASValuePair *>(static_cast<uintptr_t>(posRaw));
+    const auto *val = reinterpret_cast<const StringASValuePair *>(static_cast<uintptr_t>(valRaw));
+
+    auto *start = static_cast<StringASValuePair *>(vec->m_start);
+    auto *finish = static_cast<StringASValuePair *>(vec->m_finish);
+    auto *endOfStorage = static_cast<StringASValuePair *>(vec->m_endOfStorage);
+
+    auto constructPair = [](StringASValuePair *dst, const StringASValuePair *src) {
+        if (dst == nullptr)
+            return;
+        g4_std::string::construct_copy(&dst->first, &src->first);
+        dst->second.type = 0;
+        dst->second.flags = 0;
+        gameswf::ASValue::opAssign(
+            reinterpret_cast<gameswf::ASValue::Self *>(&dst->second),
+            reinterpret_cast<const gameswf::ASValue::Self *>(&src->second));
+    };
+
+    if (finish != endOfStorage)
+    {
+        constructPair(finish, finish - 1);
+        vec->m_finish = finish + 1;
+
+        StringASValuePair valCopy{};
+        constructPair(&valCopy, val);
+
+        auto *curEnd = static_cast<StringASValuePair *>(vec->m_finish);
+        for (auto *dst = curEnd - 2; dst > pos; --dst)
+        {
+            g4_std::string::assign_str(&dst->first, &(dst - 1)->first);
+            gameswf::ASValue::opAssign(
+                reinterpret_cast<gameswf::ASValue::Self *>(&dst->second),
+                reinterpret_cast<const gameswf::ASValue::Self *>(&(dst - 1)->second));
+        }
+
+        g4_std::string::assign_str(&pos->first, &valCopy.first);
+        gameswf::ASValue::opAssign(
+            reinterpret_cast<gameswf::ASValue::Self *>(&pos->second),
+            reinterpret_cast<const gameswf::ASValue::Self *>(&valCopy.second));
+        gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&valCopy.second));
+        g4_std::string::Destroy(&valCopy.first);
+        return 0;
+    }
+
+    const size_t oldSize = static_cast<size_t>(finish - start);
+    const size_t insertIndex = static_cast<size_t>(pos - start);
+    size_t newCapacity = (oldSize != 0) ? (2u * oldSize) : 1u;
+    if (newCapacity < oldSize || newCapacity > 0x0FFFFFFFu)
+        newCapacity = 0x0FFFFFFFu;
+
+    auto *newStart = (newCapacity != 0)
+        ? reinterpret_cast<StringASValuePair *>(
+              static_cast<uintptr_t>(sub_4EB830(newCapacity * sizeof(StringASValuePair))))
+        : nullptr;
+
+    if (newStart != nullptr)
+        constructPair(&newStart[insertIndex], val);
+
+    StringASValuePair *newFinish = newStart;
+    for (auto *src = start; src != pos; ++src, ++newFinish)
+        constructPair(newFinish, src);
+    ++newFinish;
+    for (auto *src = pos; src != finish; ++src, ++newFinish)
+        constructPair(newFinish, src);
+
+    for (auto *it = start; it != finish; ++it)
+    {
+        gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&it->second));
+        g4_std::string::Destroy(&it->first);
+    }
+
+    if (start != nullptr)
+        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(start)));
+
+    vec->m_start = newStart;
+    vec->m_finish = newFinish;
+    vec->m_endOfStorage = newStart + newCapacity;
+    return static_cast<int>(reinterpret_cast<uintptr_t>(vec->m_endOfStorage));
+}
+
+// ============================================================================
+// Stage 1 temporary ABI bridges for unmigrated external & Recovered/*.c callers
+// ============================================================================
+
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+uint32_t *sub_774460(uint32_t *self)
+{
+    reinterpret_cast<SwfHostInterface *>(self)->SwfHostInterface::~SwfHostInterface();
+    return self;
+}
+
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+float *sub_7F4ED0(float *result, float *lhs, float *rhs)
+{
+    return Matrix4x4Multiply(result, lhs, rhs);
+}
+
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+int *sub_7F53C0(int *outNode, int tree, int hintLeft, int parent, int *kvPair)
+{
+    auto *node = RbTreeInsertIntNode(
+        reinterpret_cast<RbTreeHeaderRaw *>(static_cast<uintptr_t>(tree)),
+        reinterpret_cast<RbTreeNodeBase *>(static_cast<uintptr_t>(hintLeft)),
+        reinterpret_cast<RbTreeNodeBase *>(static_cast<uintptr_t>(parent)),
+        kvPair[0],
+        reinterpret_cast<TouchedTargetInfo *>(static_cast<uintptr_t>(kvPair[1])));
+    *outNode = static_cast<int>(reinterpret_cast<uintptr_t>(node));
+    return outNode;
+}
+
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+int sub_7F92C0(int outPair, uint32_t *tree, int *kvPair)
+{
+    const IntInsertResult res = RbTreeInsertUniqueInt(
+        reinterpret_cast<RbTreeHeaderRaw *>(tree),
+        kvPair[0],
+        reinterpret_cast<TouchedTargetInfo *>(static_cast<uintptr_t>(kvPair[1])));
+    auto *outBytes = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(outPair));
+    *reinterpret_cast<uint32_t *>(outBytes) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(res.node));
+    outBytes[4] = res.inserted ? 1u : 0u;
+    return outPair;
+}
+
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+int sub_7F9B40(uint32_t *tree, int keyRaw)
+{
+    HudElement *&slot = RbTreeLookupOrInsertHudElem(
+        reinterpret_cast<RbTreeHeaderRaw *>(tree),
+        reinterpret_cast<const CowStrRaw *>(static_cast<uintptr_t>(keyRaw)));
+    return static_cast<int>(reinterpret_cast<uintptr_t>(&slot));
+}
+
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+void sub_7FB550(uint32_t *self, int controllerId, int outCharHandle)
+{
+    reinterpret_cast<Game::SwfHud *>(self)->SetTouchedTarget(
+        controllerId, reinterpret_cast<void *>(static_cast<uintptr_t>(outCharHandle)));
+}
+
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+void sub_7FB890(uint32_t *self, int controllerId, int charHandle, char isActive)
+{
+    SetTouchedTargetImpl(
+        reinterpret_cast<Game::SwfHud *>(self),
+        controllerId,
+        reinterpret_cast<const void *>(static_cast<uintptr_t>(charHandle)),
+        isActive != 0);
+}
+
+// Stage 1 temporary ABI bridge for SwfManager::LoadMenu (SwfHud::SwfHud is =default in SwfHud.h).
+int sub_8020E0(uint32_t *self)
+{
+    ConstructSwfHud(reinterpret_cast<Game::SwfHud *>(self));
+    return static_cast<int>(reinterpret_cast<uintptr_t>(reinterpret_cast<Game::SwfHud *>(self)->m_renderer));
+}
+
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+gameswf::CharacterHandle::Self *sub_8026F0(gameswf::CharacterHandle::Self *outHandle,
+                                           int self, char *elementName, char *subElementName)
+{
+    reinterpret_cast<Game::SwfHud *>(static_cast<uintptr_t>(self))->FindOrCacheCharacter(
+        outHandle, elementName, subElementName);
+    return outHandle;
+}
+
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+float *sub_808700(float *out, float *worldPos, char applyCameraOffset)
+{
+    return reinterpret_cast<float *>(ProjectWorldToScreen(
+        reinterpret_cast<G4Vec3f *>(out),
+        reinterpret_cast<const G4Vec3f *>(worldPos),
+        applyCameraOffset != 0));
+}
+
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+void sub_8096B0(int eventState)
+{
+    OnMouseDownEvent(reinterpret_cast<const gameswf::ASNativeEventState::Self *>(static_cast<uintptr_t>(eventState)));
+}
+
+// Stage 1 temporary ABI bridge for unmigrated callers (remove once migrated).
+uint32_t *sub_80AAD0(uint32_t *outXY, int self, float *worldPos, int *camera, char clamp)
+{
+    return reinterpret_cast<uint32_t *>(ProjectWorldPointToScreenPixels(
+        reinterpret_cast<Game::SwfHud *>(static_cast<uintptr_t>(self)),
+        reinterpret_cast<int32_t *>(outXY),
+        reinterpret_cast<const G4Vec3f *>(worldPos),
+        camera,
+        clamp != 0));
+}
+
+// Stage 1 temporary ABI bridge for SwfMinimapHud.cpp & unmigrated Recovered/*.c callers.
+int sub_819790(int dst, int src)
+{
+    CopyCharacterHandle(
+        reinterpret_cast<void *>(static_cast<uintptr_t>(dst)),
+        reinterpret_cast<const void *>(static_cast<uintptr_t>(src)));
+    return static_cast<int>(*reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(src) + 32));
+}
+
+// Stage 1 temporary ABI bridge for lib/gameswf & unmigrated Recovered/*.c callers.
+float *sub_819AF0(float *out, float *lhs, float *rhs)
+{
+    return Matrix4x4Multiply(out, lhs, rhs);
+}
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-11: Game Rendering & Glitch Subclasses) ===
 #include "Core/Utils/G4VtableBind.h"

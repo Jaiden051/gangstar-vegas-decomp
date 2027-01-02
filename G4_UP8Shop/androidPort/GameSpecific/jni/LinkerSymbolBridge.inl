@@ -9326,18 +9326,6 @@ __asm__(
   "  pop {r4, pc}\n"
   ".thumb\n"
 );
-// sub_80BDB0(...) -> sub_80BDB0(int, int*)
-__asm__(
-  ".section .text.g4_bridge_766,\"ax\",%progbits\n"
-  ".syntax unified\n"
-  ".arm\n"
-  ".balign 4\n"
-  ".globl _Z10sub_80BDB0z\n"
-  ".type _Z10sub_80BDB0z, %function\n"
-  "_Z10sub_80BDB0z:\n"
-  "  b _Z10sub_80BDB0iPi\n"
-  ".thumb\n"
-);
 // sub_A188C0(...) -> sub_A188C0(int)
 __asm__(
   ".section .text.g4_bridge_767,\"ax\",%progbits\n"
@@ -9588,18 +9576,6 @@ __asm__(
   ".type _Z10sub_8B6D20z, %function\n"
   "_Z10sub_8B6D20z:\n"
   "  b _Z10sub_8B6D20i\n"
-  ".thumb\n"
-);
-// sub_8132C0(...) -> sub_8132C0(int)
-__asm__(
-  ".section .text.g4_bridge_788,\"ax\",%progbits\n"
-  ".syntax unified\n"
-  ".arm\n"
-  ".balign 4\n"
-  ".globl _Z10sub_8132C0z\n"
-  ".type _Z10sub_8132C0z, %function\n"
-  "_Z10sub_8132C0z:\n"
-  "  b _Z10sub_8132C0i\n"
   ".thumb\n"
 );
 // sub_A98EB0(...) -> sub_A98EB0(unsigned int*)

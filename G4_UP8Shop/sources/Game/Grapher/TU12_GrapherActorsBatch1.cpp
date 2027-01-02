@@ -532,7 +532,8 @@ int (**sub_81EF50(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 int sub_81EF80(int a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_81ef80)((uint32_t)a1);
+  reinterpret_cast<RepairKit *>(static_cast<uintptr_t>(a1))->updateFont();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -541,7 +542,8 @@ int sub_81EF80(int a1)
 // ----------------------------------------------------------------------------
 int sub_81EFF0(int a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_81eff0)((uint32_t)a1);
+  reinterpret_cast<HealthPack *>(static_cast<uintptr_t>(a1))->updateFont();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -550,7 +552,8 @@ int sub_81EFF0(int a1)
 // ----------------------------------------------------------------------------
 int sub_81F080(int a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_81f080)((uint32_t)a1);
+  reinterpret_cast<HealthPack *>(static_cast<uintptr_t>(a1))->update(0);
+  return 0;
 }
 
 
@@ -571,7 +574,8 @@ int (**sub_81F1D0(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 int sub_81F260(int a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_81f260)((uint32_t)a1);
+  reinterpret_cast<AttackButton *>(static_cast<uintptr_t>(a1))->Poke();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -590,7 +594,8 @@ int sub_81F390(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_81F3F0(uint32_t *a1, int a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_81f3f0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
+  reinterpret_cast<AttackButton *>(a1)->update(a2);
+  return 0;
 }
 
 
@@ -611,7 +616,8 @@ int (**sub_81F520(uint32_t *a1))(int)
 // ----------------------------------------------------------------------------
 int sub_81F550(int a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_81f550)((uint32_t)a1);
+  reinterpret_cast<ArmorPack *>(static_cast<uintptr_t>(a1))->updateFont();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -698,7 +704,8 @@ int * sub_81FAD0_ea81fad0(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_81FB10(int a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_81fb10)((uint32_t)a1);
+  reinterpret_cast<RepairKit *>(static_cast<uintptr_t>(a1))->update(0);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -707,7 +714,8 @@ int sub_81FB10(int a1)
 // ----------------------------------------------------------------------------
 int sub_81FC80(int a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_81fc80)((uint32_t)a1);
+  reinterpret_cast<ArmorPack *>(static_cast<uintptr_t>(a1))->update(0);
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -1932,7 +1940,7 @@ int sub_822CB0_ea822cb0(grapher::ActorBase::Self *a1, int a2, grapher::ActorCont
 // ----------------------------------------------------------------------------
 void sub_822DF0(int a1)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_822df0)((uint32_t)a1);
+  reinterpret_cast<HealthPack *>(static_cast<uintptr_t>(a1))->OnProcessTouchRelease(0);
 }
 
 // ----------------------------------------------------------------------------
@@ -5213,7 +5221,8 @@ unsigned int sub_82BF00(uint32_t *a1, int a2, char *a3, int a4, char a5)
 // ----------------------------------------------------------------------------
 void sub_82C060(int a1, int a2, int a3)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_82c060)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
+  reinterpret_cast<DirectionIndicator *>(static_cast<uintptr_t>(a1))->UpdateValues(
+      a2, *reinterpret_cast<DirectionIndicator::TargetInfo *>(static_cast<uintptr_t>(a3)));
 }
 
 // ----------------------------------------------------------------------------
@@ -6150,7 +6159,9 @@ void sub_82F020(uint32_t *a1)
 // ----------------------------------------------------------------------------
 int sub_82F080(int a1, int a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_82f080)((uint32_t)a1, (uint32_t)a2);
+  reinterpret_cast<DirectionIndicator *>(static_cast<uintptr_t>(a1))->ResetTargetData(
+      *reinterpret_cast<DirectionIndicator::TargetInfo *>(static_cast<uintptr_t>(a2)));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------

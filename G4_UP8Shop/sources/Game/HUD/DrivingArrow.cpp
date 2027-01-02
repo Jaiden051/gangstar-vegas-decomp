@@ -3,14 +3,21 @@
 
 namespace {
 
+struct DrivingArrowEvent {
+    void    *vtable;
+    uint32_t eventId;
+    uint8_t  isRight;
+    uint8_t  pad[3];
+    float    steerValue;
+};
+
 void postDrivingArrowEvent(void *vtablePtr, uint32_t eventId, bool isRight, float steerValue)
 {
-    uint32_t ev[4];
-    *reinterpret_cast<void **>(ev) = vtablePtr;
-    ev[1] = eventId;
-    ev[2] = 0;
-    *reinterpret_cast<uint8_t *>(&ev[2]) = isRight ? 1u : 0u;
-    ev[3] = COERCE_UNSIGNED_INT(steerValue);
+    DrivingArrowEvent ev{};
+    ev.vtable = vtablePtr;
+    ev.eventId = eventId;
+    ev.isRight = isRight ? 1u : 0u;
+    ev.steerValue = steerValue;
 
     if (byte_20D5480 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5480)) != 0)
     {
@@ -19,7 +26,7 @@ void postDrivingArrowEvent(void *vtablePtr, uint32_t eventId, bool isRight, floa
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_A732E0), &dword_20D54A0, &unk_20D1280);
     }
     int *eventMgr = (byte_20D54A8 == 0) ? reinterpret_cast<int *>(&dword_20D54A0) : nullptr;
-    sub_A736A0(eventMgr, ev);
+    sub_A736A0(eventMgr, &ev);
 }
 
 } // namespace

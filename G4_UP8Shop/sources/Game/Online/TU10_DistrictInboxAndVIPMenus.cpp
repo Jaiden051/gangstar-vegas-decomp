@@ -17863,20 +17863,24 @@ int sub_79C3D0(int a1)
 
 // ----------------------------------------------------------------------------
 // Function: sub_79C460  (binary VA: 0x79c460)
-// Original: sub_79C460
+// Stage 1 temporary ABI bridge -> SwfHostInterface::getTexture
 // ----------------------------------------------------------------------------
 uint32_t * sub_79C460(uint32_t *a2, int a3, char *haystack, int a4)
 {
-  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_79c460)((uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)haystack);
+  G4GameSwfPtrSret res = reinterpret_cast<SwfHostInterface *>(static_cast<uintptr_t>(a3))->getTexture(haystack, reinterpret_cast<void *>(static_cast<uintptr_t>(a4)));
+  *a2 = res.v;
+  return a2;
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_79C7D0  (binary VA: 0x79c7d0)
-// Original: sub_79C7D0
+// Stage 1 temporary ABI bridge -> SwfHostInterface::v_getTexture
 // ----------------------------------------------------------------------------
 uint32_t * sub_79C7D0(uint32_t *a1, int a2, char *a3)
 {
-  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_79c7d0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
+  G4GameSwfPtrSret res = reinterpret_cast<SwfHostInterface *>(static_cast<uintptr_t>(a2))->v_getTexture(a3, nullptr);
+  *a1 = res.v;
+  return a1;
 }
 
 // ----------------------------------------------------------------------------

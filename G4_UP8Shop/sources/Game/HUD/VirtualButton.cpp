@@ -77,23 +77,16 @@ void VirtualButton::OnProcessTouchRelease(int /*touchId*/)
 }
 
 
-// ============================================================================
-// Moved verbatim from TU11_SwfHudAndMinimap.cpp (Stage 1 Wave 2A Move)
-// ============================================================================
-
-// ----------------------------------------------------------------------------
-// Function: sub_8014A0  (binary VA: 0x8014a0)
-// Original: VirtualButton::VirtualButton(GraphicHUD*, const char*, EvVButton::ButtonType::Type, bool, bool)
-// ----------------------------------------------------------------------------
-int sub_8014A0(uint32_t *a1, int a2, char *a3, int a4, char a5, uint8_t a6)
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+int sub_8014A0(uint32_t *self, int hud, char *name, int buttonType, char hasAlpha, uint8_t autoUnhighlight)
 {
-  new (a1) VirtualButton(
-      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
-      a3,
-      static_cast<EvVButton::ButtonType::Type>(a4),
-      a5 != 0,
-      a6 != 0);
-  return a4;
+    new (self) VirtualButton(
+        reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(hud)),
+        name,
+        static_cast<EvVButton::ButtonType::Type>(buttonType),
+        hasAlpha != 0,
+        autoUnhighlight != 0);
+    return buttonType;
 }
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===

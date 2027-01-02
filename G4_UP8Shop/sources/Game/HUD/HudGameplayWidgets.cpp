@@ -1,26 +1,52 @@
 #include "Core/Utils/DecompTypes.h"
-#include <new>
 #include "Core/Utils/G4SecureInt32.h"
+#include "VoxLegacyDecls.h"
+#include "Game/HUD/GraphicHUD.h"
 #include "Game/HUD/HudGameplayWidgets.h"
 
+#include <cmath>
 #include <cstdio>
 #include <cstring>
-
-extern "C" {
-int32_t g4r_81fc80(void *g4p_a1);
-int32_t g4r_81f550(void *g4p_a1);
-int32_t g4r_81f080(void *g4p_a1);
-int32_t g4r_81eff0(void *g4p_a1);
-void g4r_822df0(void *g4p_a1);
-int32_t g4r_81fb10(void *g4p_a1);
-int32_t g4r_81ef80(void *g4p_a1);
-int32_t g4r_81f3f0(uint32_t *g4p_a1, int32_t g4p_a2);
-int32_t g4r_81f260(void *g4p_a1);
-void g4r_82c060(void *g4p_a1, int32_t g4p_a2, void *g4p_a3);
-int32_t g4r_82f080(void *g4p_a1, void *g4p_a2);
-}
+#include <new>
 
 namespace {
+
+constexpr float kMenuSoundDelaySec = 0.05f;
+constexpr float kCentimetersToMeters = 0.01f;
+constexpr int32_t kMaxVisibleDistanceMeters = 1000;
+
+inline IGraphicHUD *AsGraphicHud(uint32_t rawHud)
+{
+    return reinterpret_cast<IGraphicHUD *>(static_cast<uintptr_t>(rawHud));
+}
+
+inline int GetPlayerCharacterInt()
+{
+    return sub_8F0680();
+}
+
+inline uint8_t *GetPlayerCharacterBytes()
+{
+    return reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(sub_8F0680())); // G4_PTR32
+}
+
+inline int32_t ReadSecureInt(const uint8_t *fieldPtr)
+{
+    return reinterpret_cast<const G4SecureInt32 *>(fieldPtr)->GetRawValue();
+}
+
+inline bool ShouldPulseForPercent(uint32_t percent)
+{
+    // Pulse when 1 <= percent <= 24 (original unsigned range check: percent <= 100 && (percent - 1) <= 23).
+    return (percent <= 100u && (percent - 1u) <= 23u);
+}
+
+inline int32_t GetHealthPackItemType()
+{
+    const uint8_t *player = GetPlayerCharacterBytes();
+    const uint8_t *config = *reinterpret_cast<const uint8_t *const *>(player + 1132);
+    return *reinterpret_cast<const int32_t *>(config + 76);
+}
 
 inline int *GetPlayerProfileSingleton()
 {
@@ -42,6 +68,53 @@ inline uint32_t *GetMenuManagerSingleton()
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_77E4C0), &unk_20D2D60, &unk_20D1280);
     }
     return (byte_20D2D64 == 0) ? reinterpret_cast<uint32_t *>(&unk_20D2D60) : nullptr;
+}
+
+inline int GetMissionManagerSingleton()
+{
+    if (byte_20D3C30 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D3C30)) != 0)
+    {
+        sub_630BF0(&dword_20D3C40);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D3C30));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_6467F0), &dword_20D3C40, &unk_20D1280);
+    }
+    return (byte_20D3C44 == 0)
+        ? static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D3C40)) // G4_PTR32
+        : 0;
+}
+
+inline int *GetSoundManagerSingleton()
+{
+    if (byte_20D4AB0 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4AB0)) != 0)
+    {
+        sub_ADB4E0(static_cast<int>(reinterpret_cast<uintptr_t>(&dword_20D4AC0))); // G4_PTR32
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4AB0));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_ADA1E0), &dword_20D4AC0, &unk_20D1280);
+    }
+    return (byte_20D4AC4 == 0) ? reinterpret_cast<int *>(&dword_20D4AC0) : nullptr;
+}
+
+inline const uint8_t *GetWorldStateSingleton()
+{
+    if (byte_20D4D70 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4D70)) != 0)
+    {
+        sub_5BEF40(&unk_20D4D80);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4D70));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_5BEE10), &unk_20D4D80, &unk_20D1280);
+    }
+    return (byte_20D4D84 == 0) ? unk_20D4D80 : nullptr;
+}
+
+void PlayMenuSound(const char *sfxName)
+{
+    alignas(4) uint8_t emitterStorage[44];
+    auto *emitter = reinterpret_cast<vox::EmitterHandle::Self *>(emitterStorage);
+    sub_AC4FE0(
+        emitter,
+        GetSoundManagerSingleton(),
+        reinterpret_cast<glf::Self *>(const_cast<char *>(sfxName)),
+        COERCE_INT(kMenuSoundDelaySec));
+    vox::EmitterHandle::Destroy(emitter);
 }
 
 } // namespace
@@ -67,17 +140,38 @@ ArmorPack::ArmorPack(GraphicHUD *hud, const char *name)
 // Binary VA: 0x81ef50 (D1) / 0x820af0 (D0)
 ArmorPack::~ArmorPack() = default;
 
-// Binary VA: 0x81fc80 (g4r_81fc80)
+// Binary VA: 0x81fc80
 void ArmorPack::update(int dt)
 {
     (void)dt;
-    g4r_81fc80(this);
+    if ((m_flags & FLAG_VISIBLE) != 0)
+    {
+        const uint8_t *player = GetPlayerCharacterBytes();
+        const int32_t currentArmor = ReadSecureInt(player + 1852);
+        const int32_t maxArmor = ReadSecureInt(GetPlayerCharacterBytes() + 1860);
+        const uint32_t armorPct = static_cast<uint32_t>((100 * currentArmor) / maxArmor);
+        const bool shouldPulse = ShouldPulseForPercent(armorPct);
+
+        if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+            ig->SetValue("pulse", shouldPulse ? 1.0f : 0.0f, m_name, nullptr);
+    }
+
+    const int32_t qty = sub_983CA0(GetPlayerCharacterInt());
+    if (m_cachedQty != qty)
+    {
+        m_cachedQty = sub_983CA0(GetPlayerCharacterInt());
+        const int32_t displayQty = sub_983CA0(GetPlayerCharacterInt());
+        if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+            ig->SetValue("qty", static_cast<float>(displayQty), m_name, nullptr);
+    }
 }
 
-// Binary VA: 0x81f550 (g4r_81f550)
+// Binary VA: 0x81f550
 void ArmorPack::updateFont()
 {
-    g4r_81f550(this);
+    const int32_t qty = sub_983CA0(GetPlayerCharacterInt());
+    if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+        ig->SetValue("qty", static_cast<float>(qty), m_name, nullptr);
 }
 
 // Binary VA: 0x822670 (kept in TU12)
@@ -108,24 +202,69 @@ HealthPack::HealthPack(GraphicHUD *hud, const char *name)
 // Binary VA: 0x81eec0 (D1) / 0x820be0 (D0)
 HealthPack::~HealthPack() = default;
 
-// Binary VA: 0x81f080 (g4r_81f080)
+// Binary VA: 0x81f080
 void HealthPack::update(int dt)
 {
     (void)dt;
-    g4r_81f080(this);
+    if ((m_flags & FLAG_VISIBLE) != 0)
+    {
+        const uint8_t *player = GetPlayerCharacterBytes();
+        const int32_t currentHealth = ReadSecureInt(player + 288);
+        const int32_t maxHealth = ReadSecureInt(GetPlayerCharacterBytes() + 280);
+        const uint32_t healthPct = static_cast<uint32_t>((100 * currentHealth) / maxHealth);
+        const bool shouldPulse = ShouldPulseForPercent(healthPct);
+
+        if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+            ig->SetValue("pulse", shouldPulse ? 1.0f : 0.0f, m_name, nullptr);
+    }
+
+    const int32_t itemType = GetHealthPackItemType();
+    const int32_t qty = sub_983B60(GetPlayerCharacterInt(), itemType);
+    if (m_cachedQty != qty)
+    {
+        m_cachedQty = qty;
+        if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+            ig->SetValue("qty", static_cast<float>(qty), m_name, nullptr);
+    }
 }
 
-// Binary VA: 0x81eff0 (g4r_81eff0)
+// Binary VA: 0x81eff0
 void HealthPack::updateFont()
 {
-    g4r_81eff0(this);
+    const int32_t itemType = GetHealthPackItemType();
+    const int32_t qty = sub_983B60(GetPlayerCharacterInt(), itemType);
+    if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+        ig->SetValue("qty", static_cast<float>(qty), m_name, nullptr);
 }
 
-// Binary VA: 0x822df0 (g4r_822df0)
+// Binary VA: 0x822df0
 void HealthPack::OnProcessTouchRelease(int touchId)
 {
     (void)touchId;
-    g4r_822df0(this);
+    const int32_t itemType = GetHealthPackItemType();
+    if (m_cachedQty <= 0)
+    {
+        G4CowStringRaw tutorialMissionName{ nullptr };
+        g4_std::string::construct_from_cstr(
+            reinterpret_cast<uint32_t *>(&tutorialMissionName),
+            const_cast<char *>("c1m03_shoptutorial"));
+        const bool canOpenShop = sub_64F550(
+            GetMissionManagerSingleton(),
+            reinterpret_cast<char **>(&tutorialMissionName));
+        g4_std::string::Destroy(&tutorialMissionName);
+
+        if (canOpenShop)
+        {
+            const int32_t itemIndex = sub_5B5830(GetPlayerProfileSingleton(), itemType);
+            PlayMenuSound("menu_pause");
+            char *menuName = *reinterpret_cast<char **>(static_cast<uintptr_t>(dword_20D92F0) + 32u);
+            sub_7A08C0(GetMenuManagerSingleton(), menuName, 1, itemIndex, itemType, -1);
+        }
+    }
+    else
+    {
+        sub_5B5CF0(GetPlayerProfileSingleton(), itemType);
+    }
 }
 
 // ============================================================================
@@ -149,17 +288,43 @@ RepairKit::RepairKit(GraphicHUD *hud, const char *name)
 // Binary VA: 0x81ee90 (D1) / 0x820c30 (D0)
 RepairKit::~RepairKit() = default;
 
-// Binary VA: 0x81fb10 (g4r_81fb10)
+// Binary VA: 0x81fb10
 void RepairKit::update(int dt)
 {
     (void)dt;
-    g4r_81fb10(this);
+    if ((m_flags & FLAG_VISIBLE) != 0)
+    {
+        const int player = GetPlayerCharacterInt();
+        const int vehicle = G4_VCALL<int>(player, 456);
+        if (vehicle != 0)
+        {
+            const uint8_t *vehicleBytes = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(vehicle));
+            const int32_t currentHealth = ReadSecureInt(vehicleBytes + 288);
+            const int32_t maxHealth = ReadSecureInt(vehicleBytes + 280);
+            const uint32_t healthPct = static_cast<uint32_t>((100 * currentHealth) / maxHealth);
+            const bool shouldPulse = ShouldPulseForPercent(healthPct);
+
+            if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+                ig->SetValue("pulse", shouldPulse ? 1.0f : 0.0f, m_name, nullptr);
+        }
+    }
+
+    const int32_t qty = sub_983D40(GetPlayerCharacterInt());
+    if (m_cachedQty != qty)
+    {
+        m_cachedQty = sub_983D40(GetPlayerCharacterInt());
+        const int32_t displayQty = sub_983D40(GetPlayerCharacterInt());
+        if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+            ig->SetValue("qty", static_cast<float>(displayQty), m_name, nullptr);
+    }
 }
 
-// Binary VA: 0x81ef80 (g4r_81ef80)
+// Binary VA: 0x81ef80
 void RepairKit::updateFont()
 {
-    g4r_81ef80(this);
+    const int32_t qty = sub_983D40(GetPlayerCharacterInt());
+    if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+        ig->SetValue("qty", static_cast<float>(qty), m_name, nullptr);
 }
 
 // Binary VA: 0x8221d0
@@ -168,7 +333,7 @@ void RepairKit::OnProcessTouchRelease(int touchId)
     (void)touchId;
     if (m_cachedQty <= 0)
     {
-        int itemCount = sub_5B5830(GetPlayerProfileSingleton(), 8);
+        const int itemCount = sub_5B5830(GetPlayerProfileSingleton(), 8);
         char *menuName = *reinterpret_cast<char **>(static_cast<uintptr_t>(dword_20D92F0) + 32u);
         sub_7A08C0(GetMenuManagerSingleton(), menuName, 1, itemCount, 8, -1);
     }
@@ -202,23 +367,82 @@ AttackButton::AttackButton(GraphicHUD *hud, const char *name, EvVButton::ButtonT
 // Binary VA: 0x81f520 (D1) / 0x820c80 (D0)
 AttackButton::~AttackButton() = default;
 
-// Binary VA: 0x81f3f0 (g4r_81f3f0)
+// Binary VA: 0x81f3f0
 void AttackButton::update(int dt)
 {
-    g4r_81f3f0(reinterpret_cast<uint32_t *>(this), dt);
+    if ((m_flags & (FLAG_VISIBLE | FLAG_USED)) == (FLAG_VISIBLE | FLAG_USED) && m_cachedWeapon != nullptr)
+    {
+        const int weaponInt = static_cast<int>(reinterpret_cast<uintptr_t>(m_cachedWeapon)); // G4_PTR32
+        if (sub_5B1A50(weaponInt))
+        {
+            const uint8_t *player = GetPlayerCharacterBytes();
+            const uint32_t chargeTimeMs = *reinterpret_cast<const uint32_t *>(player + 5536);
+            const int32_t progressPct = static_cast<int32_t>(
+                (static_cast<float>(chargeTimeMs) / static_cast<float>(m_maxHoldMs)) * 100.0f);
+            SetProgress(progressPct);
+        }
+        else
+        {
+            int32_t ammoPercent = 100;
+            if (!sub_5B1B10(weaponInt))
+            {
+                const int32_t curAmmo = sub_5B1900(weaponInt);
+                const int32_t maxAmmo = sub_5B2340(weaponInt);
+                // Original v1.8.2f behavior: truncates curAmmo / maxAmmo to int before scaling by 100.
+                ammoPercent = 100 * static_cast<int32_t>(static_cast<float>(curAmmo) / static_cast<float>(maxAmmo));
+            }
+            if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+                ig->SetValue("ammos", static_cast<float>(ammoPercent), m_name, nullptr);
+        }
+    }
+
+    ProgressButton::update(dt);
 }
 
-// Binary VA: 0x81f260 (g4r_81f260)
+// Binary VA: 0x81f260
 void AttackButton::Poke()
 {
-    g4r_81f260(this);
+    const int player = GetPlayerCharacterInt();
+    if (player == 0)
+        return;
+
+    auto *activeWeapon = reinterpret_cast<Weapon *>(static_cast<uintptr_t>(G4_VCALL<int>(player, 428)));
+    if (m_cachedWeapon == activeWeapon)
+        return;
+
+    if (activeWeapon != nullptr)
+    {
+        const int weaponInt = static_cast<int>(reinterpret_cast<uintptr_t>(activeWeapon)); // G4_PTR32
+        if (sub_5B1A50(weaponInt))
+        {
+            const int32_t weaponDefIdx = sub_5B1820(weaponInt);
+            if (weaponDefIdx >= 0 && static_cast<uint32_t>(weaponDefIdx) < dword_20D7DA0)
+            {
+                const char *iconName = *reinterpret_cast<const char *const *>(
+                    static_cast<uintptr_t>(dword_20D7D90) + (static_cast<uint32_t>(weaponDefIdx) << 6) + 20u);
+                if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+                {
+                    ig->SetValue("img", iconName, m_name, "weapon_img");
+                    if (IGraphicHUD *ig2 = AsGraphicHud(getIGraphicHud()))
+                        ig2->SetValue("mode", "punch", m_name, nullptr);
+                }
+            }
+        }
+        else
+        {
+            if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+                ig->SetValue("mode", "shoot", m_name, nullptr);
+        }
+    }
+
+    m_cachedWeapon = activeWeapon;
 }
 
 // Binary VA: 0x81f390
 void AttackButton::OnProcessTouchRelease(int touchId)
 {
     if ((m_flags & (FLAG_VISIBLE | FLAG_USED)) == (FLAG_VISIBLE | FLAG_USED))
-        sub_7FF990(this, 0);
+        SetProgress(0);
     ProgressButton::OnProcessTouchRelease(touchId);
 }
 
@@ -236,11 +460,7 @@ void FollowersHUD::VerifyLayout()
 FollowersHUD::FollowersHUD(GraphicHUD *hud, const char *name)
     : HudElement(hud, name, false, nullptr, false, true)
 {
-    sub_801C50(
-        m_graphicHud,
-        m_name,
-        1u,
-        0);
+    m_graphicHud->SetVisible(m_name, true, nullptr);
 }
 
 // Binary VA: 0x81eef0 (D1) / 0x820b90 (D0)
@@ -262,11 +482,10 @@ void FollowersHUD::OnAttachObject(int index)
 // Binary VA: 0x81e930
 void FollowersHUD::OnDetachObject(int index)
 {
-    uint32_t ig = getIGraphicHud();
-    if (ig != 0)
+    if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
     {
-        const uint32_t *entry = reinterpret_cast<const uint32_t *>(m_attachedObjects.m_start) + 2 * index;
-        G4_VCALL<void>(ig, 40, "visible", 0, m_name, entry[1]);
+        const char *const *entry = reinterpret_cast<const char *const *>(m_attachedObjects.m_start) + 2 * index;
+        ig->SetValue("visible", 0.0f, m_name, entry[1]);
     }
 }
 
@@ -321,11 +540,7 @@ DirectionIndicator::DirectionIndicator(GraphicHUD *hud, const char *name)
     , m_maxDistance(100.0f)
     , m_updateTimerMs(0)
 {
-    sub_801C50(
-        m_graphicHud,
-        name,
-        1u,
-        0);
+    m_graphicHud->SetVisible(name, true, nullptr);
 
     char mcName[60];
     for (int i = 0; i < 20; ++i)
@@ -360,9 +575,8 @@ DirectionIndicator::DirectionIndicator(GraphicHUD *hud, const char *name)
             m_targets.m_finish = finish + 1;
         }
 
-        uint32_t ig = getIGraphicHud();
-        if (ig != 0)
-            G4_VCALL<void>(ig, 40, "distanceDisplayed", 1065353216, mcName, 0);
+        if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+            ig->SetValue("distanceDisplayed", 1.0f, mcName, nullptr);
     }
 
     uint32_t *locMgr = *reinterpret_cast<uint32_t **>(static_cast<uintptr_t>(dword_20DDDC0) + 864u);
@@ -399,19 +613,14 @@ void DirectionIndicator::update(int dt)
     for (TargetInfo *it = begin; it != end; ++it)
     {
         if (it->m_targetHandle != nullptr
-            && static_cast<int>(((const G4SecureInt32 *)(uintptr_t)(reinterpret_cast<uint8_t *>(it->m_targetHandle) + 288u))->GetRawValue()) > 0)
+            && static_cast<int>(reinterpret_cast<const G4SecureInt32 *>(
+                   reinterpret_cast<uint8_t *>(it->m_targetHandle) + 288u)->GetRawValue()) > 0)
         {
             UpdateValues(dt, *it);
         }
         else if (!it->m_isFree)
         {
-            it->m_isFree = true;
-            sub_5F76C0(&it->m_targetHandle, 0);
-            sub_801C50(
-                m_graphicHud,
-                it->m_mcName.m_data,
-                0,
-                0);
+            ResetTargetData(*it);
         }
     }
 
@@ -441,13 +650,57 @@ void DirectionIndicator::OnDetachObject(int index)
     FreeTarget(obj);
 }
 
-// Binary VA: 0x82c060 (g4r_82c060)
+// Binary VA: 0x82c060
 void DirectionIndicator::UpdateValues(int dt, TargetInfo &info)
 {
-    g4r_82c060(
-        this,
-        dt,
-        &info);
+    (void)dt;
+    if (info.m_targetHandle == nullptr)
+        return;
+
+    const char *mcName = info.m_mcName.m_data;
+
+    G4Vec3f targetPos{};
+    G4_VCALL<void>(info.m_targetHandle, 52, &targetPos);
+
+    const int player = GetPlayerCharacterInt();
+    G4Vec3f playerPos{};
+    G4_VCALL<void>(player, 52, &playerPos);
+
+    const float dx = playerPos.x - targetPos.x;
+    const float dy = playerPos.y - targetPos.y;
+    const float dz = playerPos.z - targetPos.z;
+    const int32_t distMeters = static_cast<int32_t>(std::sqrt(dx * dx + dy * dy + dz * dz) * kCentimetersToMeters);
+
+    char distText[32];
+    std::memset(distText, 0, sizeof(distText));
+    const char *unitSuffix = reinterpret_cast<const char *>(static_cast<uintptr_t>(dword_20D66B0));
+    std::sprintf(distText, "%i %s", distMeters, unitSuffix);
+
+    if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+        ig->SetValue("distance", distText, mcName, nullptr);
+
+    const float proximityRatio = std::fmax((m_maxDistance - static_cast<float>(distMeters)) / m_maxDistance, 0.0f);
+
+    G4Vec3f screenTargetPos{};
+    G4_VCALL<void>(info.m_targetHandle, 52, &screenTargetPos);
+    const uint8_t *targetBytes = reinterpret_cast<const uint8_t *>(info.m_targetHandle);
+    const bool clampToScreen = (*reinterpret_cast<const int32_t *>(targetBytes + 204) != 7);
+    screenTargetPos.z = (info.m_maxHealth + screenTargetPos.z) - (std::fmin(proximityRatio, 1.0f) * info.m_field10);
+
+    m_graphicHud->SetWorldToScreenPosition(screenTargetPos, mcName, clampToScreen, nullptr);
+
+    const bool isInRange = (static_cast<float>(distMeters) < m_maxDistance);
+    if (!isInRange && m_graphicHud->GetValue("arrowDirection", mcName, nullptr, false) == 4)
+    {
+        if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+            ig->SetValue("arrowDirection", -1.0f, mcName, nullptr);
+    }
+
+    info.m_inRange = isInRange;
+
+    const uint8_t *worldState = GetWorldStateSingleton();
+    const bool showIndicator = (worldState[184] != 0 || distMeters <= kMaxVisibleDistanceMeters);
+    m_graphicHud->SetVisible(mcName, showIndicator, nullptr);
 }
 
 // Binary VA: 0x82d6c0 (kept in TU12)
@@ -459,12 +712,15 @@ void DirectionIndicator::InitTargetInfo(TargetInfo &info, LevelObject *obj)
         reinterpret_cast<uint32_t *>(obj));
 }
 
-// Binary VA: 0x82f080 (g4r_82f080)
+// Binary VA: 0x82f080
 void DirectionIndicator::ResetTargetData(TargetInfo &info)
 {
-    g4r_82f080(
-        this,
-        &info);
+    if (!info.m_isFree)
+    {
+        info.m_isFree = true;
+        sub_5F76C0(&info.m_targetHandle, 0);
+        m_graphicHud->SetVisible(info.m_mcName.m_data, false, nullptr);
+    }
 }
 
 // Binary VA: 0x82f810
@@ -476,16 +732,7 @@ void DirectionIndicator::FreeTarget(LevelObject *obj)
     {
         if (it->m_targetHandle == obj)
         {
-            if (!it->m_isFree)
-            {
-                it->m_isFree = true;
-                sub_5F76C0(&it->m_targetHandle, 0);
-                sub_801C50(
-                    m_graphicHud,
-                    it->m_mcName.m_data,
-                    0,
-                    0);
-            }
+            ResetTargetData(*it);
             return;
         }
     }

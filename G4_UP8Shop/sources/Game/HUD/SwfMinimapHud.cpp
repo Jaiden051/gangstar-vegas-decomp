@@ -9,25 +9,167 @@
 #include <cstring>
 #include <new>
 
-extern "C" void g4r_812060(uint32_t *g4p_a1, void *g4p_a2);
-extern "C" void g4r_80f8d0(void);
-void sub_80D190(int a1, gameswf::CharacterHandle::Self *a2);
-void sub_80F300(int a1, gameswf::CharacterHandle::Self *a2);
-int sub_80F5A0(int *a1, gameswf::CharacterHandle::Self *a2);
-void sub_80F630(int a1, gameswf::CharacterHandle::Self *a2, int a3);
-void sub_812060(gameswf::Self *a1, int a2);
-
 namespace {
+
+constexpr int32_t kInitialOverPoolIcons = 3;
+constexpr int32_t kInitialMaskedPoolIcons = 8;
+
+struct MinimapIconEntry {
+    G4SwfCharHandleRaw handle;    // +0x00..+0x23 (36 B)
+    uint8_t            isFree;    // +0x24
+    uint8_t            pad[3];    // +0x25..+0x27
+    uint32_t           objHandle; // +0x28 (Gangstar::Handle<LevelObject>)
+    float              invScaleX; // +0x2c
+    float              invScaleY; // +0x30
+};
+static_assert(sizeof(MinimapIconEntry) == 52, "MinimapIconEntry size mismatch");
+
+// ABI-exact 32-byte gameswf::String wrapper (byte 0 == 0xFF heap marker, byte 19 bit 0 == owned).
+struct ScopedSwfString {
+    alignas(4) uint8_t raw[32];
+
+    explicit ScopedSwfString(const char *cstr)
+    {
+        std::memset(raw, 0, sizeof(raw));
+        sub_776320(reinterpret_cast<gameswf::String::Self *>(raw),
+                   reinterpret_cast<gameswf::Self *>(const_cast<char *>(cstr)));
+    }
+
+    ~ScopedSwfString()
+    {
+        if (static_cast<uint8_t>(raw[0]) == 0xFFu && (raw[19] & 1u) != 0)
+        {
+            gameswf::Self *allocator = nullptr;
+            void *buffer = nullptr;
+            std::memcpy(&buffer, raw + 8, sizeof(buffer));
+            std::memcpy(&allocator, raw + 12, sizeof(allocator));
+            gameswf::free_internal(allocator, buffer, 0);
+        }
+    }
+
+    const gameswf::String::Self *asSelf() const
+    {
+        return reinterpret_cast<const gameswf::String::Self *>(raw);
+    }
+
+    gameswf::String::Self *asSelf()
+    {
+        return reinterpret_cast<gameswf::String::Self *>(raw);
+    }
+};
+
+// ABI-exact 12-byte gameswf::ASValue wrapper (avoid 8-byte alignment padding on ARM32).
+struct ScopedASValue {
+    uint16_t type;
+    uint16_t pad;
+    uint32_t payload[2];
+
+    ScopedASValue() : type(0), pad(0), payload{ 0u, 0u } {}
+
+    explicit ScopedASValue(double num) : type(2), pad(0), payload{ 0u, 0u }
+    {
+        std::memcpy(payload, &num, sizeof(num));
+    }
+
+    explicit ScopedASValue(bool flag) : type(1), pad(0), payload{ 0u, 0u }
+    {
+        *reinterpret_cast<uint8_t *>(payload) = flag ? 1u : 0u;
+    }
+
+    ~ScopedASValue()
+    {
+        gameswf::ASValue::dropRefs(asSelf());
+    }
+
+    gameswf::ASValue::Self *asSelf()
+    {
+        return reinterpret_cast<gameswf::ASValue::Self *>(this);
+    }
+
+    const gameswf::ASValue::Self *asSelf() const
+    {
+        return reinterpret_cast<const gameswf::ASValue::Self *>(this);
+    }
+};
+static_assert(sizeof(ScopedASValue) == 12, "ScopedASValue size mismatch");
+
+inline gameswf::CharacterHandle::Self *AsCharHandle(G4SwfCharHandleRaw &raw)
+{
+    return reinterpret_cast<gameswf::CharacterHandle::Self *>(&raw);
+}
+
+inline uint32_t ObjectToHandleNode(uint32_t objPtr)
+{
+    return (objPtr != 0) ? (objPtr + 12u) : 0u;
+}
+
+inline void SetCharNumberMember(gameswf::CharacterHandle::Self *handle, const char *propName, double value)
+{
+    ScopedASValue asVal(value);
+    ScopedSwfString key(propName);
+    gameswf::CharacterHandle::setMember(handle, key.asSelf(), asVal.asSelf());
+}
+
+inline void SetCharBoolMember(gameswf::CharacterHandle::Self *handle, const char *propName, bool value)
+{
+    ScopedASValue asVal(value);
+    ScopedSwfString key(propName);
+    gameswf::CharacterHandle::setMember(handle, key.asSelf(), asVal.asSelf());
+}
+
+inline float ReadGrandparentScale(gameswf::CharacterHandle::Self *handle, const char *propName)
+{
+    ScopedSwfString key(propName);
+    G4SwfCharHandleRaw parent{};
+    G4SwfCharHandleRaw grandParent{};
+    gameswf::CharacterHandle::getParent(AsCharHandle(parent), handle);
+    gameswf::CharacterHandle::getParent(AsCharHandle(grandParent), AsCharHandle(parent));
+
+    ScopedASValue outVal;
+    gameswf::CharacterHandle::getMember(
+        reinterpret_cast<gameswf::CharacterHandle::Self *>(&outVal),
+        reinterpret_cast<const gameswf::String::Self *>(AsCharHandle(grandParent)),
+        key.asSelf());
+    const float scale = static_cast<float>(gameswf::ASValue::toNumber(outVal.asSelf()));
+
+    gameswf::CharacterHandle::Destroy(AsCharHandle(grandParent));
+    gameswf::CharacterHandle::Destroy(AsCharHandle(parent));
+    return scale;
+}
+
+inline void CopyIconEntryConstruct(MinimapIconEntry *dst, const MinimapIconEntry *src)
+{
+    if (dst == nullptr)
+        return;
+    sub_819790(dst->handle.m_words, src->handle.m_words);
+    dst->isFree = src->isFree;
+    dst->objHandle = 0u;
+    sub_5F76C0(&dst->objHandle, ObjectToHandleNode(src->objHandle));
+    dst->invScaleX = src->invScaleX;
+    dst->invScaleY = src->invScaleY;
+}
+
+inline void CopyIconEntryAssign(MinimapIconEntry *dst, const MinimapIconEntry *src)
+{
+    G4SwfCharHandleRaw tmp{};
+    sub_819790(tmp.m_words, src->handle.m_words);
+    gameswf::CharacterHandle::opAssign(AsCharHandle(dst->handle), AsCharHandle(tmp));
+    gameswf::CharacterHandle::Destroy(AsCharHandle(tmp));
+    dst->isFree = src->isFree;
+    sub_5F76C0(&dst->objHandle, ObjectToHandleNode(src->objHandle));
+    dst->invScaleX = src->invScaleX;
+    dst->invScaleY = src->invScaleY;
+}
 
 void destroySwfMinimapEntries(G4VectorRaw &vec)
 {
-    char *cur = static_cast<char *>(vec.m_start);
-    char *const end = static_cast<char *>(vec.m_finish);
+    auto *cur = static_cast<MinimapIconEntry *>(vec.m_start);
+    auto *const end = static_cast<MinimapIconEntry *>(vec.m_finish);
     while (cur != end)
     {
-        sub_5F76C0(reinterpret_cast<uint32_t *>(cur + 40), 0);
-        gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(cur));
-        cur += 52;
+        sub_5F76C0(&cur->objHandle, 0);
+        gameswf::CharacterHandle::Destroy(AsCharHandle(cur->handle));
+        ++cur;
     }
 }
 
@@ -35,9 +177,206 @@ void freeSwfMinimapVector(G4VectorRaw &vec)
 {
     destroySwfMinimapEntries(vec);
     if (vec.m_start != nullptr)
-    {
         opDelete(vec.m_start);
+}
+
+void assignIconPool(G4SwfMinimapPool &dstPool, const G4SwfMinimapPool &srcPool)
+{
+    if (&dstPool != &srcPool)
+    {
+        auto *srcBegin = static_cast<const MinimapIconEntry *>(srcPool.m_entries.m_start);
+        auto *srcEnd = static_cast<const MinimapIconEntry *>(srcPool.m_entries.m_finish);
+        const size_t srcCount = static_cast<size_t>(srcEnd - srcBegin);
+
+        auto *dstBegin = static_cast<MinimapIconEntry *>(dstPool.m_entries.m_start);
+        auto *dstEnd = static_cast<MinimapIconEntry *>(dstPool.m_entries.m_finish);
+        auto *dstCapEnd = static_cast<MinimapIconEntry *>(dstPool.m_entries.m_endOfStorage);
+        const size_t dstCount = static_cast<size_t>(dstEnd - dstBegin);
+        const size_t dstCap = static_cast<size_t>(dstCapEnd - dstBegin);
+
+        if (srcCount > dstCap)
+        {
+            MinimapIconEntry *newBuf = nullptr;
+            if (srcCount != 0)
+            {
+                newBuf = reinterpret_cast<MinimapIconEntry *>(
+                    static_cast<uintptr_t>(sub_4EB830(static_cast<unsigned int>(srcCount * sizeof(MinimapIconEntry)))));
+                for (size_t i = 0; i < srcCount; ++i)
+                    CopyIconEntryConstruct(&newBuf[i], &srcBegin[i]);
+            }
+            destroySwfMinimapEntries(dstPool.m_entries);
+            if (dstBegin != nullptr)
+                sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(dstBegin))); // G4_PTR32
+            dstPool.m_entries.m_start = newBuf;
+            dstPool.m_entries.m_finish = newBuf + srcCount;
+            dstPool.m_entries.m_endOfStorage = newBuf + srcCount;
+        }
+        else if (srcCount > dstCount)
+        {
+            for (size_t i = 0; i < dstCount; ++i)
+                CopyIconEntryAssign(&dstBegin[i], &srcBegin[i]);
+            for (size_t i = dstCount; i < srcCount; ++i)
+                CopyIconEntryConstruct(&dstBegin[i], &srcBegin[i]);
+            dstPool.m_entries.m_finish = dstBegin + srcCount;
+        }
+        else
+        {
+            for (size_t i = 0; i < srcCount; ++i)
+                CopyIconEntryAssign(&dstBegin[i], &srcBegin[i]);
+            for (size_t i = srcCount; i < dstCount; ++i)
+            {
+                sub_5F76C0(&dstBegin[i].objHandle, 0);
+                gameswf::CharacterHandle::Destroy(AsCharHandle(dstBegin[i].handle));
+            }
+            dstPool.m_entries.m_finish = dstBegin + srcCount;
+        }
     }
+
+    G4SwfCharHandleRaw containerCopy{};
+    sub_819790(containerCopy.m_words, srcPool.m_container.m_words);
+    gameswf::CharacterHandle::opAssign(AsCharHandle(dstPool.m_container), AsCharHandle(containerCopy));
+    gameswf::CharacterHandle::Destroy(AsCharHandle(containerCopy));
+    dstPool.m_reserved = srcPool.m_reserved;
+}
+
+void createPoolIconIntoHandle(G4SwfMinimapPool &pool, gameswf::CharacterHandle::Self *outHandle, const char *symbolName)
+{
+    ScopedSwfString className(symbolName);
+    ScopedSwfString emptyPackage("");
+    G4SwfCharHandleRaw created{};
+    gameswf::RenderFX::createObject(
+        reinterpret_cast<gameswf::RenderFX::Self *>(&created),
+        reinterpret_cast<const gameswf::String::Self *>(static_cast<uintptr_t>(pool.m_reserved)),
+        emptyPackage.asSelf(),
+        className.asSelf());
+    gameswf::CharacterHandle::opAssign(outHandle, AsCharHandle(created));
+    gameswf::CharacterHandle::Destroy(AsCharHandle(created));
+
+    gameswf::CharacterHandle::setVisible(outHandle, false);
+
+    G4SwfCharHandleRaw childArg{};
+    sub_819790(childArg.m_words, outHandle);
+    gameswf::CharacterHandle::addChild(AsCharHandle(pool.m_container), AsCharHandle(childArg));
+    gameswf::CharacterHandle::Destroy(AsCharHandle(childArg));
+
+    G4SwfCharHandleRaw entryHandleCopy{};
+    sub_819790(entryHandleCopy.m_words, outHandle);
+
+    MinimapIconEntry entry{};
+    sub_819790(entry.handle.m_words, entryHandleCopy.m_words);
+    entry.isFree = 1;
+    entry.objHandle = 0;
+    sub_5F76C0(&entry.objHandle, 0);
+    entry.invScaleX = 1.0f;
+    entry.invScaleY = 1.0f;
+
+    auto *finish = static_cast<MinimapIconEntry *>(pool.m_entries.m_finish);
+    if (finish == static_cast<MinimapIconEntry *>(pool.m_entries.m_endOfStorage))
+    {
+        g4_std::vector_SwfMinimapHud_MinimapIco_0d9267::M_insert_aux(
+            reinterpret_cast<int *>(&pool.m_entries),
+            static_cast<int>(reinterpret_cast<uintptr_t>(finish)), // G4_PTR32
+            static_cast<int>(reinterpret_cast<uintptr_t>(&entry))); // G4_PTR32
+    }
+    else
+    {
+        CopyIconEntryConstruct(finish, &entry);
+        pool.m_entries.m_finish = finish + 1;
+    }
+
+    sub_5F76C0(&entry.objHandle, 0);
+    gameswf::CharacterHandle::Destroy(AsCharHandle(entry.handle));
+    gameswf::CharacterHandle::Destroy(AsCharHandle(entryHandleCopy));
+}
+
+int32_t acquirePoolSlotIntoHandle(G4SwfMinimapPool &pool, gameswf::CharacterHandle::Self *outHandle, const char *symbolName)
+{
+    auto *begin = static_cast<MinimapIconEntry *>(pool.m_entries.m_start);
+    auto *end = static_cast<MinimapIconEntry *>(pool.m_entries.m_finish);
+    int32_t idx = 0;
+    for (MinimapIconEntry *cur = begin; cur != end; ++cur, ++idx)
+    {
+        if (cur->isFree != 0)
+        {
+            cur->isFree = 0;
+            G4SwfCharHandleRaw copy{};
+            sub_819790(copy.m_words, cur->handle.m_words);
+            gameswf::CharacterHandle::opAssign(outHandle, AsCharHandle(copy));
+            gameswf::CharacterHandle::Destroy(AsCharHandle(copy));
+            return idx;
+        }
+    }
+
+    createPoolIconIntoHandle(pool, outHandle, symbolName);
+    auto *last = static_cast<MinimapIconEntry *>(pool.m_entries.m_finish) - 1;
+    last->isFree = 0;
+    return idx;
+}
+
+void initPoolFromContainer(G4SwfMinimapPool &pool, IGraphicHUD *hud, const char *containerName, int32_t initialCount)
+{
+    auto *renderFxRoot = (hud != nullptr)
+        ? reinterpret_cast<gameswf::Root::Self **>(reinterpret_cast<uint8_t *>(hud) + 4)
+        : nullptr;
+
+    G4SwfCharHandleRaw nullHandle{};
+    gameswf::CharacterHandle::Construct(AsCharHandle(nullHandle), static_cast<gameswf::Character::Self *>(nullptr));
+
+    G4SwfCharHandleRaw foundContainer{};
+    gameswf::RenderFX::find(
+        AsCharHandle(foundContainer),
+        renderFxRoot,
+        const_cast<char *>(containerName),
+        AsCharHandle(nullHandle));
+
+    G4SwfMinimapPool tempPool{};
+    tempPool.m_entries = { nullptr, nullptr, nullptr };
+    sub_819790(tempPool.m_container.m_words, foundContainer.m_words);
+    tempPool.m_reserved = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(renderFxRoot)); // G4_PTR32
+
+    assignIconPool(pool, tempPool);
+
+    gameswf::CharacterHandle::Destroy(AsCharHandle(tempPool.m_container));
+    destroySwfMinimapEntries(tempPool.m_entries);
+    if (tempPool.m_entries.m_start != nullptr)
+        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(tempPool.m_entries.m_start))); // G4_PTR32
+
+    gameswf::CharacterHandle::Destroy(AsCharHandle(foundContainer));
+    gameswf::CharacterHandle::Destroy(AsCharHandle(nullHandle));
+
+    for (int32_t i = 0; i < initialCount; ++i)
+    {
+        G4SwfCharHandleRaw tmp{};
+        gameswf::CharacterHandle::Construct(AsCharHandle(tmp), static_cast<gameswf::Character::Self *>(nullptr));
+        createPoolIconIntoHandle(pool, AsCharHandle(tmp), "MinimapIcon");
+        gameswf::CharacterHandle::Destroy(AsCharHandle(tmp));
+    }
+}
+
+double resolveMissionIconId(const uint32_t *obj)
+{
+    const uint8_t *missionStr = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(obj[102]));
+    if (*reinterpret_cast<const uint32_t *>(missionStr - 12) == 0)
+        return -1.0;
+
+    const uint32_t subObj = obj[101];
+    if (subObj == 0 || G4_VCALL<int>(subObj, 28) != 18)
+        return -1.0;
+
+    const int32_t missionIdx = G4_VCALL<int>(obj, 196);
+    if (missionIdx < 0 || static_cast<uint32_t>(missionIdx) >= static_cast<uint32_t>(dword_20D9980))
+        return -1.0;
+
+    const int32_t categoryIdx = *reinterpret_cast<const int32_t *>(dword_20D9970 + 164u * static_cast<uint32_t>(missionIdx) + 8u);
+    if (categoryIdx < 0 || static_cast<uint32_t>(categoryIdx) >= static_cast<uint32_t>(dword_20D9A20))
+        return -1.0;
+
+    if (*reinterpret_cast<const uint32_t *>(dword_20D9A10 + 32u * static_cast<uint32_t>(categoryIdx) + 12u) != 0)
+        return -1.0;
+
+    const int32_t missionIdx2 = G4_VCALL<int>(obj, 196);
+    return static_cast<double>(
+        *reinterpret_cast<const int32_t *>(dword_20D9970 + 164u * static_cast<uint32_t>(missionIdx2) + 24u));
 }
 
 } // namespace
@@ -56,15 +395,34 @@ void SwfMinimapHud::VerifyLayout()
     static_assert(offsetof(SwfMinimapHud, m_rootHandle) == 0x70, "SwfMinimapHud::m_rootHandle offset mismatch");
 }
 
-// Binary VA: 0x812060 [g4r]
+// Binary VA: 0x812060
 SwfMinimapHud::SwfMinimapHud(IGraphicHUD *hud)
+    : m_iconPool0{ { nullptr, nullptr, nullptr }, {}, 0u }
+    , m_iconPool1{ { nullptr, nullptr, nullptr }, {}, 0u }
+    , m_graphicHud(hud)
+    , m_rootHandle{}
 {
-    uint32_t *const words = reinterpret_cast<uint32_t *>(this);
-    const uint32_t savedVptr = words[0];
+    gameswf::CharacterHandle::Construct(AsCharHandle(m_iconPool0.m_container), static_cast<gameswf::Character::Self *>(nullptr));
+    gameswf::CharacterHandle::Construct(AsCharHandle(m_iconPool1.m_container), static_cast<gameswf::Character::Self *>(nullptr));
+    gameswf::CharacterHandle::Construct(AsCharHandle(m_rootHandle), static_cast<gameswf::Character::Self *>(nullptr));
 
-    g4r_812060(words, hud);
+    initPoolFromContainer(m_iconPool0, m_graphicHud, "icons_container_over", kInitialOverPoolIcons);
+    initPoolFromContainer(m_iconPool1, m_graphicHud, "icons_container_masked", kInitialMaskedPoolIcons);
 
-    words[0] = savedVptr;
+    auto *renderFxRoot = (m_graphicHud != nullptr)
+        ? reinterpret_cast<gameswf::Root::Self **>(reinterpret_cast<uint8_t *>(m_graphicHud) + 4)
+        : nullptr;
+    G4SwfCharHandleRaw nullHandle{};
+    gameswf::CharacterHandle::Construct(AsCharHandle(nullHandle), static_cast<gameswf::Character::Self *>(nullptr));
+    G4SwfCharHandleRaw circleHandle{};
+    gameswf::RenderFX::find(
+        AsCharHandle(circleHandle),
+        renderFxRoot,
+        const_cast<char *>("wanted_level_circle"),
+        AsCharHandle(nullHandle));
+    gameswf::CharacterHandle::opAssign(AsCharHandle(m_rootHandle), AsCharHandle(circleHandle));
+    gameswf::CharacterHandle::Destroy(AsCharHandle(circleHandle));
+    gameswf::CharacterHandle::Destroy(AsCharHandle(nullHandle));
 }
 
 // Binary VA: 0x80e610 (D1) / 0x80e760 (D0)
@@ -76,943 +434,290 @@ SwfMinimapHud::~SwfMinimapHud()
     destroySwfMinimapEntries(m_iconPool1.m_entries);
     m_iconPool1.m_entries.m_finish = m_iconPool1.m_entries.m_start;
 
-    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&m_rootHandle));
-    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&m_iconPool1.m_container));
+    gameswf::CharacterHandle::Destroy(AsCharHandle(m_rootHandle));
+    gameswf::CharacterHandle::Destroy(AsCharHandle(m_iconPool1.m_container));
     freeSwfMinimapVector(m_iconPool1.m_entries);
 
-    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&m_iconPool0.m_container));
+    gameswf::CharacterHandle::Destroy(AsCharHandle(m_iconPool0.m_container));
     freeSwfMinimapVector(m_iconPool0.m_entries);
 }
 
-// ============================================================================
-// Moved verbatim from TU11_SwfHudAndMinimap.cpp (Stage 1 Wave 2A Move)
-// ============================================================================
-// ----------------------------------------------------------------------------
-// Function: sub_801020  (binary VA: 0x801020)
-// Original: sub_801020
-// ----------------------------------------------------------------------------
-int sub_801020(int a1, float *a2, float a3, bool a4)
+// Binary VA: 0x801020
+void SwfMinimapHud::SetSearchRadius(bool visible, float x, float y, float radius)
 {
-  gameswf::CharacterHandle::Self *v4;
-  int result;
-  float v6; // xmm0_4
-  float v7; // xmm0_4
-  union { unsigned int v8; unsigned int v9; unsigned int v10; };
-  alignas(16) uint16_t v11[6];
-  alignas(4) uint16_t v12[6];
-  alignas(8) uint16_t v13[6];
-  void *v14[8];
-  void *v15[8];
-  void *v16[8];
+    gameswf::CharacterHandle::Self *circle = AsCharHandle(m_rootHandle);
+    if (gameswf::CharacterHandle::opEq(circle, static_cast<gameswf::Character::Self *>(nullptr)))
+        return;
 
-  v4 = (gameswf::CharacterHandle::Self *)(a1 + 112);
-  result = gameswf::CharacterHandle::opEq((gameswf::CharacterHandle::Self *)(a1 + 112), (gameswf::Character::Self *)nullptr);
-  if ( (uint8_t)result == 0 )
-  {
-    gameswf::CharacterHandle::setVisible(v4, a4);
-    result = a4;
-    if ( a4 )
+    gameswf::CharacterHandle::setVisible(circle, visible);
+    if (visible)
     {
-      v11[0] = 2;
-      *(double *)&v11[2] = a3;
-      sub_776320((gameswf::String::Self *)v14, (gameswf::Self *)"radius");
-      gameswf::CharacterHandle::setMember(v4, (const gameswf::String::Self *)v14, (const gameswf::ASValue::Self *)v11);
-      if ( LOBYTE(v14[0]) == 0xFF && (HIBYTE(v14[4]) & 1) != 0 )
-        gameswf::free_internal((gameswf::Self *)v14[3], v14[2], v8);
-      gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v11);
-      v6 = *a2;
-      v12[0] = 2;
-      *(double *)&v12[2] = v6;
-      sub_776320((gameswf::String::Self *)v15, (gameswf::Self *)"x");
-      gameswf::CharacterHandle::setMember(v4, (const gameswf::String::Self *)v15, (const gameswf::ASValue::Self *)v12);
-      if ( LOBYTE(v15[0]) == 0xFF && (HIBYTE(v15[4]) & 1) != 0 )
-        gameswf::free_internal((gameswf::Self *)v15[3], v15[2], v9);
-      gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v12);
-      v7 = a2[1];
-      v13[0] = 2;
-      *(double *)&v13[2] = v7;
-      sub_776320((gameswf::String::Self *)v16, (gameswf::Self *)"y");
-      gameswf::CharacterHandle::setMember(v4, (const gameswf::String::Self *)v16, (const gameswf::ASValue::Self *)v13);
-      if ( LOBYTE(v16[0]) == 0xFF && (HIBYTE(v16[4]) & 1) != 0 )
-        gameswf::free_internal((gameswf::Self *)v16[3], v16[2], v10);
-      return gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v13);
+        SetCharNumberMember(circle, "radius", static_cast<double>(radius));
+        SetCharNumberMember(circle, "x", static_cast<double>(x));
+        SetCharNumberMember(circle, "y", static_cast<double>(y));
     }
-  }
-  return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_80D190  (binary VA: 0x80d190)
-// Original: sub_80D190
-// ----------------------------------------------------------------------------
-void sub_80D190(int a1, gameswf::CharacterHandle::Self *a2)
+// Binary VA: 0x80d190
+void SwfMinimapHud::ReleaseIconSlot(void *slotData)
 {
-  gameswf::CharacterHandle::setVisible(a2, false);
-  *((uint8_t *)a2 + 36) = 1;
-  sub_5F76C0((uint32_t *)a2 + 10, 0);
+    auto *entry = static_cast<MinimapIconEntry *>(slotData);
+    gameswf::CharacterHandle::setVisible(AsCharHandle(entry->handle), false);
+    entry->isFree = 1;
+    sub_5F76C0(&entry->objHandle, 0);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_80D590  (binary VA: 0x80d590)
-// Original: sub_80D590
-// ----------------------------------------------------------------------------
-uint32_t * sub_80D590(uint32_t *a1)
+// Binary VA: 0x80d590
+void SwfMinimapHud::ReclaimStaleIcons()
 {
-  int v1;
-  uint32_t *result;
-  int v3;
-  int v4;
-  uint32_t *v5;
-
-  v1 = 0;
-  result = a1;
-  do
-  {
-    if ( v1 != 0 )
+    G4SwfMinimapPool *pools[2] = { &m_iconPool0, &m_iconPool1 };
+    for (G4SwfMinimapPool *pool : pools)
     {
-      v3 = result[14];
-      v4 = result[15];
-    }
-    else
-    {
-      v3 = result[1];
-      v4 = result[2];
-    }
-    while ( v4 != v3 )
-    {
-      if ( *(uint8_t *)(v3 + 36) == 0 && *(uint32_t *)(v3 + 40) == 0 )
-      {
-        v5 = result;
-        gameswf::CharacterHandle::setVisible((gameswf::CharacterHandle::Self *)v3, false);
-        *(uint8_t *)(v3 + 36) = 1;
-        sub_5F76C0((uint32_t *)(v3 + 40), 0);
-        result = v5;
-      }
-      v3 += 52;
-    }
-    ++v1;
-  }
-  while ( v1 != 2 );
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_80D620  (binary VA: 0x80d620)
-// Original: sub_80D620
-// ----------------------------------------------------------------------------
-void sub_80D620(uint32_t *a1)
-{
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  uint32_t *v5;
-  int i;
-
-  for ( i = 0; i != 2; ++i )
-  {
-    if ( i != 0 )
-    {
-      v1 = a1[14];
-      v2 = a1[15];
-    }
-    else
-    {
-      v1 = a1[1];
-      v2 = a1[2];
-    }
-    if ( v2 != v1 )
-    {
-      v3 = v1;
-      do
-      {
-        v4 = *(uint32_t *)(v3 + 40);
-        if ( v4 != 0 )
-          sub_C167D0(v4, -1);
-        gameswf::CharacterHandle::setVisible((gameswf::CharacterHandle::Self *)v3, false);
-        *(uint8_t *)(v3 + 36) = 1;
-        v5 = (uint32_t *)(v3 + 40);
-        v3 += 52;
-        sub_5F76C0(v5, 0);
-      }
-      while ( v2 != v3 );
-    }
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_80D790  (binary VA: 0x80d790)
-// Original: sub_80D790
-// ----------------------------------------------------------------------------
-void sub_80D790(int a1, int a2)
-{
-  char v2;
-  uint32_t *v3;
-  int v4;
-  int v5;
-
-  if ( a2 != 0 )
-  {
-    v2 = sub_C163D0(a2);
-    v3 = (uint32_t *)(a1 + 4);
-    v4 = *(uint32_t *)(a2 + 148);
-    if ( (v2 & 0x10) == 0 )
-      v3 = (uint32_t *)(a1 + 56);
-    if ( v4 >= 0 && v4 < (unsigned int)(-991146299 * (((int32_t)(v3[1] - *v3)) >> 2)) )
-    {
-      v5 = 52 * v4 + *v3;
-      gameswf::CharacterHandle::setVisible((gameswf::CharacterHandle::Self *)v5, false);
-      *(uint8_t *)(v5 + 36) = 1;
-      sub_5F76C0((uint32_t *)(v5 + 40), 0);
-      sub_C167D0(a2, -1);
-    }
-  }
-}
-
-
-
-// ============================================================================
-// ----------------------------------------------------------------------------
-// Function: sub_80E930  (binary VA: 0x80e930)
-// Original: sub_80E930
-// ----------------------------------------------------------------------------
-int * sub_80E930(int *a1, int *a2)
-{
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  char v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  int *v12;
-  int v13;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  unsigned int v21;
-  int v22;
-  int v23;
-  int v24;
-  bool v25;
-  int v26;
-  unsigned int v27;
-  char v28;
-  int v29;
-  int v30;
-  union { gameswf::CharacterHandle::Self *v31; gameswf::CharacterHandle::Self *v32; };
-  union { int v34; int v35; int v36; };
-  int v37;
-  int v39;
-  int v40;
-  int v41;
-  alignas(4) uint8_t v42[36];
-  alignas(8) uint8_t v43[36];
-  alignas(4) uint8_t v44[64];
-
-  if ( a2 != a1 )
-  {
-    v2 = *a1;
-    v37 = *a2;
-    v3 = a2[1];
-    v4 = (v3 - *a2) >> 2;
-    v40 = -991146299 * v4;
-    if ( -991146299 * v4 <= (unsigned int)(-991146299 * ((a1[2] - *a1) >> 2)) )
-    {
-      v41 = a1[1];
-      v15 = (v41 - v2) >> 2;
-      if ( v40 > (unsigned int)(-991146299 * v15) )
-      {
-        v21 = v37 + 4 * v15;
-        v36 = -991146299 * v15;
-        if ( -991146299 * v15 > 0 )
+        auto *cur = static_cast<MinimapIconEntry *>(pool->m_entries.m_start);
+        auto *end = static_cast<MinimapIconEntry *>(pool->m_entries.m_finish);
+        for (; cur != end; ++cur)
         {
-          v22 = v37;
-          do
-          {
-            sub_819790(v44, v22);
-            gameswf::CharacterHandle::opAssign(v2, (gameswf::CharacterHandle::Self *)v44);
-            gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v44);
-            *(uint8_t *)(v2 + 36) = *(uint8_t *)(v22 + 36);
-            v23 = *(uint32_t *)(v22 + 40);
-            v24 = v23 + 12;
-            if ( v23 == 0 )
-              v24 = 0;
-            sub_5F76C0((uint32_t *)(v2 + 40), v24);
-            v25 = v36-- == 1;
-            *(uint32_t *)(v2 + 44) = *(uint32_t *)(v22 + 44);
-            *(uint32_t *)(v2 + 48) = *(uint32_t *)(v22 + 48);
-            v22 += 52;
-            v2 += 52;
-          }
-          while ( !v25 );
-          v3 = a2[1];
-          v41 = a1[1];
-          v2 = *a1;
-          v21 = *a2 + ((v41 - *a1) & 0xFFFFFFFC);
+            if (cur->isFree == 0 && cur->objHandle == 0)
+                ReleaseIconSlot(cur);
         }
-        v26 = v41;
-        if ( v3 == v21 )
+    }
+}
+
+// Binary VA: 0x80d620
+void SwfMinimapHud::ClearAllIcons()
+{
+    G4SwfMinimapPool *pools[2] = { &m_iconPool0, &m_iconPool1 };
+    for (G4SwfMinimapPool *pool : pools)
+    {
+        auto *cur = static_cast<MinimapIconEntry *>(pool->m_entries.m_start);
+        auto *end = static_cast<MinimapIconEntry *>(pool->m_entries.m_finish);
+        for (; cur != end; ++cur)
         {
-          v13 = 52 * v40 + v2;
-          v12 = a1;
+            if (cur->objHandle != 0)
+                sub_C167D0(cur->objHandle, -1);
+            ReleaseIconSlot(cur);
+        }
+    }
+}
+
+// Binary VA: 0x80d790
+void SwfMinimapHud::ReleaseIconForObject(void *levelObj)
+{
+    if (levelObj == nullptr)
+        return;
+
+    const auto objInt = static_cast<int>(reinterpret_cast<uintptr_t>(levelObj)); // G4_PTR32
+    const bool isOverIcon = ((sub_C163D0(objInt) & 0x10) != 0);
+    G4SwfMinimapPool &pool = isOverIcon ? m_iconPool0 : m_iconPool1;
+
+    const int32_t iconIdx = *reinterpret_cast<const int32_t *>(reinterpret_cast<const uint8_t *>(levelObj) + 148u);
+    auto *begin = static_cast<MinimapIconEntry *>(pool.m_entries.m_start);
+    auto *end = static_cast<MinimapIconEntry *>(pool.m_entries.m_finish);
+    const size_t count = static_cast<size_t>(end - begin);
+
+    if (iconIdx >= 0 && static_cast<size_t>(iconIdx) < count)
+    {
+        ReleaseIconSlot(&begin[iconIdx]);
+        sub_C167D0(objInt, -1);
+    }
+}
+
+// Binary VA: 0x80f300
+int32_t SwfMinimapHud::CreatePoolIcon(G4SwfMinimapPool &pool, const char *iconName)
+{
+    G4SwfCharHandleRaw handle{};
+    gameswf::CharacterHandle::Construct(AsCharHandle(handle), static_cast<gameswf::Character::Self *>(nullptr));
+    createPoolIconIntoHandle(pool, AsCharHandle(handle), (iconName != nullptr) ? iconName : "MinimapIcon");
+    gameswf::CharacterHandle::Destroy(AsCharHandle(handle));
+
+    auto *begin = static_cast<const MinimapIconEntry *>(pool.m_entries.m_start);
+    auto *end = static_cast<const MinimapIconEntry *>(pool.m_entries.m_finish);
+    return static_cast<int32_t>(end - begin) - 1;
+}
+
+// Binary VA: 0x80f5a0
+int32_t SwfMinimapHud::AcquireIconSlot(G4SwfMinimapPool &pool, const char *iconName)
+{
+    G4SwfCharHandleRaw handle{};
+    gameswf::CharacterHandle::Construct(AsCharHandle(handle), static_cast<gameswf::Character::Self *>(nullptr));
+    const int32_t idx = acquirePoolSlotIntoHandle(pool, AsCharHandle(handle), (iconName != nullptr) ? iconName : "MinimapIcon");
+    gameswf::CharacterHandle::Destroy(AsCharHandle(handle));
+    return idx;
+}
+
+// Binary VA: 0x80f630
+int32_t SwfMinimapHud::CreatePoolIconAt(G4SwfMinimapPool &pool, int32_t /*index*/)
+{
+    return CreatePoolIcon(pool, "MinimapIcon");
+}
+
+// Binary VA: 0x80f8d0
+void SwfMinimapHud::UpdateIcon(const float *posAndRot, void *levelObj, bool usePool1, int32_t iconFrame)
+{
+    auto *objWords = static_cast<uint32_t *>(levelObj);
+    const int32_t existingIdx = static_cast<int32_t>(objWords[37]);
+
+    if (existingIdx >= 0)
+    {
+        G4SwfCharHandleRaw iconHandle{};
+        if (usePool1)
+        {
+            // Unmasked "over" icon (m_iconPool0): project from masked container space to world/over space.
+            float mat[6]{};
+            gameswf::CharacterHandle::getWorldMatrix(
+                reinterpret_cast<gameswf::CharacterHandle::Self *>(mat),
+                AsCharHandle(m_iconPool1.m_container));
+
+            auto *entries = static_cast<MinimapIconEntry *>(m_iconPool0.m_entries.m_start);
+            MinimapIconEntry &entry = entries[existingIdx];
+            const float wx = mat[0] * posAndRot[0] + mat[1] * posAndRot[1] + mat[2];
+            const float wy = posAndRot[0] * mat[3] + posAndRot[1] * mat[4] + mat[5];
+
+            sub_819790(iconHandle.m_words, entry.handle.m_words);
+            SetCharNumberMember(AsCharHandle(iconHandle), "x", static_cast<double>(wx * entry.invScaleX));
+            SetCharNumberMember(AsCharHandle(iconHandle), "y", static_cast<double>(wy * entry.invScaleY));
+            gameswf::CharacterHandle::Destroy(AsCharHandle(iconHandle));
         }
         else
         {
-          v27 = v21;
-          do
-          {
-            if ( v26 != 0 )
-            {
-              sub_819790(v26, v27);
-              v28 = *(uint8_t *)(v27 + 36);
-              *(uint32_t *)(v26 + 40) = 0;
-              *(uint8_t *)(v26 + 36) = v28;
-              v29 = *(uint32_t *)(v27 + 40);
-              v30 = v29 + 12;
-              if ( v29 == 0 )
-                v30 = 0;
-              sub_5F76C0((uint32_t *)(v26 + 40), v30);
-              *(uint32_t *)(v26 + 44) = *(uint32_t *)(v27 + 44);
-              *(uint32_t *)(v26 + 48) = *(uint32_t *)(v27 + 48);
-            }
-            v27 += 52;
-            v26 += 52;
-          }
-          while ( v3 != v27 );
-          v12 = a1;
-          v13 = *a1 + 52 * v40;
+            // Masked icon (m_iconPool1): counter-rotate against minimap rotation so icon stays upright.
+            auto *entries = static_cast<MinimapIconEntry *>(m_iconPool1.m_entries.m_start);
+            sub_819790(iconHandle.m_words, entries[existingIdx].handle.m_words);
+            SetCharNumberMember(AsCharHandle(iconHandle), "x", static_cast<double>(posAndRot[0]));
+            SetCharNumberMember(AsCharHandle(iconHandle), "y", static_cast<double>(posAndRot[1]));
+            gameswf::CharacterHandle::setRotation(AsCharHandle(iconHandle), static_cast<float>(-iconFrame));
+            gameswf::CharacterHandle::Destroy(AsCharHandle(iconHandle));
         }
-      }
-      else
-      {
-        if ( v40 > 0 )
-        {
-          v16 = v37;
-          v17 = v2;
-          v35 = v2;
-          v18 = -991146299 * v4;
-          do
-          {
-            sub_819790(v43, v16);
-            gameswf::CharacterHandle::opAssign(v17, (gameswf::CharacterHandle::Self *)v43);
-            gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v43);
-            *(uint8_t *)(v17 + 36) = *(uint8_t *)(v16 + 36);
-            v19 = *(uint32_t *)(v16 + 40);
-            v20 = v19 + 12;
-            if ( v19 == 0 )
-              v20 = 0;
-            sub_5F76C0((uint32_t *)(v17 + 40), v20);
-            *(uint32_t *)(v17 + 44) = *(uint32_t *)(v16 + 44);
-            *(uint32_t *)(v17 + 48) = *(uint32_t *)(v16 + 48);
-            v16 += 52;
-            v17 += 52;
-            --v18;
-          }
-          while ( v18 != 0 );
-          v2 = 52 * v40 + v35;
-        }
-        while ( v41 != v2 )
-        {
-          sub_5F76C0((uint32_t *)(v2 + 40), 0);
-          v32 = (gameswf::CharacterHandle::Self *)v2;
-          v2 += 52;
-          gameswf::CharacterHandle::Destroy(v32);
-        }
-        v12 = a1;
-        v13 = *a1 + 52 * v40;
-      }
+        return;
+    }
+
+    G4SwfCharHandleRaw iconHandle{};
+    gameswf::CharacterHandle::Construct(AsCharHandle(iconHandle), static_cast<gameswf::Character::Self *>(nullptr));
+
+    G4SwfMinimapPool &pool = usePool1 ? m_iconPool0 : m_iconPool1;
+    const int32_t slotIdx = acquirePoolSlotIntoHandle(pool, AsCharHandle(iconHandle), "MinimapIcon");
+
+    const int objInt = static_cast<int>(reinterpret_cast<uintptr_t>(levelObj)); // G4_PTR32
+    sub_C167D0(objInt, slotIdx);
+    gameswf::CharacterHandle::setVisible(AsCharHandle(iconHandle), true);
+
+    ScopedASValue args[2]{
+        ScopedASValue(static_cast<double>(G4_VCALL<int>(objWords, 172))),
+        ScopedASValue(resolveMissionIconId(objWords))
+    };
+    ScopedASValue invokeRet;
+    gameswf::CharacterHandle::invokeMethod(
+        reinterpret_cast<gameswf::CharacterHandle::Self *>(&invokeRet),
+        AsCharHandle(iconHandle),
+        reinterpret_cast<const gameswf::ASValue::Self *>("showIcon"),
+        args[0].asSelf(),
+        2u);
+
+    auto *entries = static_cast<MinimapIconEntry *>(pool.m_entries.m_start);
+    MinimapIconEntry &entry = entries[slotIdx];
+
+    if (usePool1)
+    {
+        float mat[6]{};
+        gameswf::CharacterHandle::getWorldMatrix(
+            reinterpret_cast<gameswf::CharacterHandle::Self *>(mat),
+            AsCharHandle(m_iconPool1.m_container));
+
+        const float wx = mat[0] * posAndRot[0] + mat[1] * posAndRot[1] + mat[2];
+        const float wy = posAndRot[0] * mat[3] + posAndRot[1] * mat[4] + mat[5];
+        SetCharNumberMember(AsCharHandle(iconHandle), "x", static_cast<double>(wx));
+        SetCharNumberMember(AsCharHandle(iconHandle), "y", static_cast<double>(wy));
+        SetCharBoolMember(AsCharHandle(iconHandle), "blink", true);
+
+        sub_5F76C0(&entry.objHandle, ObjectToHandleNode(static_cast<uint32_t>(objInt)));
+        entry.invScaleX = 1.0f / ReadGrandparentScale(AsCharHandle(iconHandle), "scaleX");
+        entry.invScaleY = 1.0f / ReadGrandparentScale(AsCharHandle(iconHandle), "scaleY");
     }
     else
     {
-      v39 = 0;
-      v34 = 0;
-      if ( -991146299 * v4 != 0 )
-      {
-        v39 = 4 * v4;
-        v34 = sub_4EB830(4 * v4);
-      }
-      if ( v37 != v3 )
-      {
-        v5 = v37;
-        v6 = v34;
-        do
-        {
-          if ( v6 != 0 )
-          {
-            sub_819790(v6, v5);
-            v7 = *(uint8_t *)(v5 + 36);
-            *(uint32_t *)(v6 + 40) = 0;
-            *(uint8_t *)(v6 + 36) = v7;
-            v8 = *(uint32_t *)(v5 + 40);
-            v9 = v8 + 12;
-            if ( v8 == 0 )
-              v9 = 0;
-            sub_5F76C0((uint32_t *)(v6 + 40), v9);
-            *(uint32_t *)(v6 + 44) = *(uint32_t *)(v5 + 44);
-            *(uint32_t *)(v6 + 48) = *(uint32_t *)(v5 + 48);
-          }
-          v5 += 52;
-          v6 += 52;
-        }
-        while ( v3 != v5 );
-      }
-      v10 = a1[1];
-      v11 = *a1;
-      if ( v10 != *a1 )
-      {
-        do
-        {
-          sub_5F76C0((uint32_t *)(v11 + 40), 0);
-          v31 = (gameswf::CharacterHandle::Self *)v11;
-          v11 += 52;
-          gameswf::CharacterHandle::Destroy(v31);
-        }
-        while ( v10 != v11 );
-        v11 = *a1;
-      }
-      if ( v11 != 0 )
-        sub_4EB870(v11);
-      v12 = a1;
-      v13 = v34 + v39;
-      *a1 = v34;
-      a1[2] = v34 + v39;
+        SetCharNumberMember(AsCharHandle(iconHandle), "x", static_cast<double>(posAndRot[0]));
+        SetCharNumberMember(AsCharHandle(iconHandle), "y", static_cast<double>(posAndRot[1]));
+        sub_5F76C0(&entry.objHandle, ObjectToHandleNode(static_cast<uint32_t>(objInt)));
     }
-    v12[1] = v13;
-  }
-  sub_819790(v42, a2 + 3);
-  gameswf::CharacterHandle::opAssign((int)(uintptr_t)(a1 + 3), (gameswf::CharacterHandle::Self *)v42);
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v42);
-  a1[12] = a2[12];
-  return a1;
+
+    gameswf::CharacterHandle::Destroy(AsCharHandle(iconHandle));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_80F300  (binary VA: 0x80f300)
-// Original: sub_80F300
-// ----------------------------------------------------------------------------
-void sub_80F300(int a1, gameswf::CharacterHandle::Self *a2)
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+int *sub_80E930(int *dstPool, int *srcPool)
 {
-  struct alignas(4) SwfStr {
-    uint8_t b[8];
-    void *p;
-    gameswf::Self *a;
-    uint8_t pad[3];
-    char flags;
-  };
-  struct alignas(4) MinimapIconData {
-    uint8_t handle[36];
-    char flag;
-    char pad[3];
-    int f40;
-    int f44;
-    int f48;
-  };
-  int v2;
-  gameswf::CharacterHandle::Self *v3;
-  int v4;
-  bool v5;
-  int v6;
-  char v7;
-  int v8;
-  SwfStr v10_str;
-  SwfStr v14_str;
-  alignas(4) uint8_t v18[36];
-  alignas(4) uint8_t v19[36];
-  alignas(4) uint8_t v20[36];
-  MinimapIconData v21_icon;
-
-  v2 = a1;
-  v3 = a2;
-  sub_776320((gameswf::String::Self *)&v14_str, (gameswf::Self *)"MinimapIcon");
-  sub_776320((gameswf::String::Self *)&v10_str, (gameswf::Self *)&unk_1B15112);
-  gameswf::RenderFX::createObject(
-    (gameswf::RenderFX::Self *)v18,
-    *(const gameswf::String::Self **)(v2 + 48),
-    (const gameswf::String::Self *)&v10_str, (const gameswf::String::Self *)(uintptr_t)(&v14_str));
-  gameswf::CharacterHandle::opAssign((int)(uintptr_t)(v3), (gameswf::CharacterHandle::Self *)v18);
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v18);
-  if ( v10_str.b[0] == 0xFF && (v10_str.flags & 1) != 0 )
-  {
-    gameswf::free_internal(v10_str.a, v10_str.p, 0);
-    if ( v14_str.b[0] != 0xFF )
-      goto LABEL_3;
-  }
-  else if ( v14_str.b[0] != 0xFF )
-  {
-    goto LABEL_3;
-  }
-  if ( (v14_str.flags & 1) != 0 )
-    gameswf::free_internal(v14_str.a, v14_str.p, 0);
-LABEL_3:
-  gameswf::CharacterHandle::setVisible(v3, false);
-  sub_819790(v19, v3);
-  gameswf::CharacterHandle::addChild(v2 + 12, (gameswf::CharacterHandle::Self *)v19);
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v19);
-  sub_819790(v20, v3);
-  sub_819790(v21_icon.handle, v20);
-  v21_icon.flag = 1;
-  v21_icon.f40 = 0;
-  sub_5F76C0(&v21_icon.f40, 0);
-  v4 = *(uint32_t *)(v2 + 4);
-  v5 = v4 == *(uint32_t *)(v2 + 8);
-  v21_icon.f44 = 1065353216;
-  v21_icon.f48 = 1065353216;
-  if ( v5 )
-  {
-    g4_std::vector_SwfMinimapHud_MinimapIco_0d9267::M_insert_aux(
-      v2,
-      v4,
-      v21_icon.handle);
-  }
-  else
-  {
-    v6 = 0;
-    if ( v4 != 0 )
-    {
-      sub_819790(v4, v21_icon.handle);
-      v7 = v21_icon.flag;
-      *(uint32_t *)(v4 + 40) = 0;
-      *(uint8_t *)(v4 + 36) = v7;
-      v8 = 0;
-      if ( v21_icon.f40 != 0 )
-        v8 = v21_icon.f40 + 12;
-      sub_5F76C0((uint32_t *)(v4 + 40), v8);
-      *(uint32_t *)(v4 + 44) = v21_icon.f44;
-      *(uint32_t *)(v4 + 48) = v21_icon.f48;
-      v6 = *(uint32_t *)(v2 + 4);
-    }
-    *(uint32_t *)(v2 + 4) = v6 + 52;
-  }
-  sub_5F76C0(&v21_icon.f40, 0);
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v21_icon.handle);
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v20);
+    assignIconPool(
+        *reinterpret_cast<G4SwfMinimapPool *>(dstPool),
+        *reinterpret_cast<const G4SwfMinimapPool *>(srcPool));
+    return dstPool;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_80F5A0  (binary VA: 0x80f5a0)
-// Original: sub_80F5A0
-// ----------------------------------------------------------------------------
-int sub_80F5A0(int *a1, gameswf::CharacterHandle::Self *a2)
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+void sub_80F630(int poolRaw, gameswf::CharacterHandle::Self *outHandle, int /*unused*/)
 {
-  int v2;
-  int v3;
-  int v4;
-  uint8_t v6[64];
-
-  v2 = 0;
-  v3 = *a1;
-  v4 = a1[1];
-  if ( *a1 == v4 )
-  {
-LABEL_6:
-    sub_80F300((int)(uintptr_t)(a1), a2);
-    *(uint8_t *)(a1[1] - 16) = 0;
-    return v2;
-  }
-  else
-  {
-    while ( *(uint8_t *)(v3 + 36) == 0 )
-    {
-      v3 += 52;
-      ++v2;
-      if ( v3 == v4 )
-        goto LABEL_6;
-    }
-    *(uint8_t *)(v3 + 36) = 0;
-    sub_819790(v6, v3);
-    gameswf::CharacterHandle::opAssign((int)(uintptr_t)(a2), (gameswf::CharacterHandle::Self *)v6);
-    gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v6);
-    return v2;
-  }
+    createPoolIconIntoHandle(
+        *reinterpret_cast<G4SwfMinimapPool *>(static_cast<uintptr_t>(poolRaw)),
+        outHandle,
+        "MinimapIcon");
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_80F630  (binary VA: 0x80f630)
-// Original: sub_80F630
-// ----------------------------------------------------------------------------
-void sub_80F630(int a1, gameswf::CharacterHandle::Self *a2, int a3)
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+int sub_80F8D0(long double /*phantom*/, uint32_t *self, float *posAndRot, uint32_t *levelObj, char usePool1, int iconFrame)
 {
-  struct alignas(4) SwfStr {
-    uint8_t b[8];
-    void *p;
-    gameswf::Self *a;
-    uint8_t pad[3];
-    char flags;
-  };
-  struct alignas(4) MinimapIconData {
-    uint8_t handle[36];
-    char flag;
-    char pad[3];
-    int f40;
-    int f44;
-    int f48;
-  };
-  int v5;
-  bool v6;
-  int v7;
-  char v8;
-  int v9;
-  SwfStr v11_str;
-  SwfStr v15_str;
-  alignas(4) uint8_t v19[36];
-  alignas(4) uint8_t v20[36];
-  alignas(4) uint8_t v21[36];
-  MinimapIconData v22_icon;
-
-  sub_776320((gameswf::String::Self *)&v15_str, (gameswf::Self *)"MinimapIcon");
-  sub_776320((gameswf::String::Self *)&v11_str, (gameswf::Self *)&unk_1B15112);
-  gameswf::RenderFX::createObject(
-    (gameswf::RenderFX::Self *)v21,
-    *(const gameswf::String::Self **)(a1 + 48),
-    (const gameswf::String::Self *)&v11_str, (const gameswf::String::Self *)(uintptr_t)(&v15_str));
-  gameswf::CharacterHandle::opAssign((int)(uintptr_t)(a2), (gameswf::CharacterHandle::Self *)v21);
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v21);
-  if ( v11_str.b[0] == 0xFF && (v11_str.flags & 1) != 0 )
-  {
-    gameswf::free_internal(v11_str.a, v11_str.p, 0);
-    if ( v15_str.b[0] != 0xFF )
-      goto LABEL_3;
-  }
-  else if ( v15_str.b[0] != 0xFF )
-  {
-    goto LABEL_3;
-  }
-  if ( (v15_str.flags & 1) != 0 )
-    gameswf::free_internal(v15_str.a, v15_str.p, 0);
-LABEL_3:
-  gameswf::CharacterHandle::setVisible(a2, false);
-  sub_819790(v20, a2);
-  gameswf::CharacterHandle::addChild(a1 + 12, (gameswf::CharacterHandle::Self *)v20);
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v20);
-  sub_819790(v19, a2);
-  sub_819790(v22_icon.handle, v19);
-  v22_icon.flag = 1;
-  v22_icon.f40 = 0;
-  sub_5F76C0(&v22_icon.f40, 0);
-  v5 = *(uint32_t *)(a1 + 4);
-  v6 = v5 == *(uint32_t *)(a1 + 8);
-  v22_icon.f44 = 1065353216;
-  v22_icon.f48 = 1065353216;
-  if ( v6 )
-  {
-    g4_std::vector_SwfMinimapHud_MinimapIco_0d9267::M_insert_aux(
-      a1,
-      v5,
-      v22_icon.handle);
-  }
-  else
-  {
-    v7 = 0;
-    if ( v5 != 0 )
-    {
-      sub_819790(v5, v22_icon.handle);
-      v8 = v22_icon.flag;
-      *(uint32_t *)(v5 + 40) = 0;
-      *(uint8_t *)(v5 + 36) = v8;
-      v9 = 0;
-      if ( v22_icon.f40 != 0 )
-        v9 = v22_icon.f40 + 12;
-      sub_5F76C0((uint32_t *)(v5 + 40), v9);
-      *(uint32_t *)(v5 + 44) = v22_icon.f44;
-      *(uint32_t *)(v5 + 48) = v22_icon.f48;
-      v7 = *(uint32_t *)(a1 + 4);
-    }
-    *(uint32_t *)(a1 + 4) = v7 + 52;
-  }
-  sub_5F76C0(&v22_icon.f40, 0);
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v22_icon.handle);
-  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v19);
+    reinterpret_cast<SwfMinimapHud *>(self)->UpdateIcon(posAndRot, levelObj, usePool1 != 0, iconFrame);
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_80F8D0  (binary VA: 0x80f8d0)
-// Original: sub_80F8D0
-// ----------------------------------------------------------------------------
-int sub_80F8D0(long double a1, uint32_t *a2, float *a3, uint32_t *a4, char a5, int a6)
+// Binary VA: 0x81ae00 (std::vector<SwfMinimapHud::MinimapIconData>::_M_insert_aux)
+void g4_std::vector_SwfMinimapHud_MinimapIco_0d9267::M_insert_aux(int *vecRaw, int posRaw, int elemRaw)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_80f8d0)((uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5, (uint32_t)a6);
+    auto *vec = reinterpret_cast<G4VectorRaw *>(vecRaw);
+    auto *pos = reinterpret_cast<MinimapIconEntry *>(static_cast<uintptr_t>(posRaw));
+    auto *src = reinterpret_cast<const MinimapIconEntry *>(static_cast<uintptr_t>(elemRaw));
+
+    auto *begin = static_cast<MinimapIconEntry *>(vec->m_start);
+    auto *finish = static_cast<MinimapIconEntry *>(vec->m_finish);
+    auto *endStorage = static_cast<MinimapIconEntry *>(vec->m_endOfStorage);
+
+    if (finish != endStorage)
+    {
+        if (finish != nullptr)
+            CopyIconEntryConstruct(finish, finish - 1);
+        vec->m_finish = finish + 1;
+
+        MinimapIconEntry srcCopy{};
+        CopyIconEntryConstruct(&srcCopy, src);
+
+        for (MinimapIconEntry *it = finish - 1; it > pos; --it)
+            CopyIconEntryAssign(it, it - 1);
+
+        CopyIconEntryAssign(pos, &srcCopy);
+        sub_5F76C0(&srcCopy.objHandle, 0);
+        gameswf::CharacterHandle::Destroy(AsCharHandle(srcCopy.handle));
+        return;
+    }
+
+    const size_t oldSize = static_cast<size_t>(finish - begin);
+    const size_t newCap = (oldSize != 0) ? (2u * oldSize) : 1u;
+    const size_t insertIdx = static_cast<size_t>(pos - begin);
+
+    auto *newBuf = reinterpret_cast<MinimapIconEntry *>(
+        static_cast<uintptr_t>(sub_4EB830(static_cast<unsigned int>(newCap * sizeof(MinimapIconEntry)))));
+
+    CopyIconEntryConstruct(&newBuf[insertIdx], src);
+    for (size_t i = 0; i < insertIdx; ++i)
+        CopyIconEntryConstruct(&newBuf[i], &begin[i]);
+    for (size_t i = insertIdx; i < oldSize; ++i)
+        CopyIconEntryConstruct(&newBuf[i + 1], &begin[i]);
+
+    destroySwfMinimapEntries(*vec);
+    if (begin != nullptr)
+        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(begin))); // G4_PTR32
+
+    vec->m_start = newBuf;
+    vec->m_finish = newBuf + oldSize + 1;
+    vec->m_endOfStorage = newBuf + newCap;
 }
-
-// ----------------------------------------------------------------------------
-// Function: sub_812060  (binary VA: 0x812060)
-// Original: sub_812060
-// ----------------------------------------------------------------------------
-void sub_812060(gameswf::Self *a1, int a2)
-{
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_812060)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: g4_std::vector_SwfMinimapHud_MinimapIco_0d9267::M_insert_aux  (binary VA: 0x81ae00)
-// Original: std::vector<SwfMinimapHud::MinimapIconData,GameAllocator<SwfMinimapHud::MinimapIconData>>::_M_insert_aux
-// ----------------------------------------------------------------------------
-void g4_std::vector_SwfMinimapHud_MinimapIco_0d9267::M_insert_aux(int *a1, int a2, int a3)
-{
-  int *v3;
-  int v4;
-  int v5;
-  char v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  size_t v11;
-  size_t v12;
-  int v13;
-  size_t v14;
-  size_t v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  unsigned int v21;
-  unsigned int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  char v31;
-  int v32;
-  int v33;
-  int v34;
-  int v35;
-  int v36;
-  int v37;
-  char v38;
-  int v39;
-  int v40;
-  int v41;
-  int v42;
-  gameswf::CharacterHandle::Self *v43;
-  union { int v44; int v45; };
-  union { int v46; int v47; };
-  union { size_t v48; int v49; };
-  union { size_t v50; int *v51; int *v52; };
-  alignas(4) uint8_t v53[36];
-  alignas(8) uint8_t v54[36];
-  alignas(4) uint8_t v55[36];
-  char v56;
-  int v57;
-  int v58;
-  int v59;
-
-  v3 = a1;
-  v4 = a1[1];
-  if ( v4 != a1[2] )
-  {
-    v5 = 0;
-    if ( v4 != 0 )
-    {
-      sub_819790(v4, v4 - 52);
-      v6 = *(uint8_t *)(v4 - 16);
-      *(uint32_t *)(v4 + 40) = 0;
-      *(uint8_t *)(v4 + 36) = v6;
-      v7 = *(uint32_t *)(v4 - 12);
-      v8 = 0;
-      if ( v7 != 0 )
-        v8 = v7 + 12;
-      sub_5F76C0((uint32_t *)(v4 + 40), v8);
-      *(uint32_t *)(v4 + 44) = *(uint32_t *)(v4 - 8);
-      *(uint32_t *)(v4 + 48) = *(uint32_t *)(v4 - 4);
-      v5 = a1[1];
-    }
-    a1[1] = v5 + 52;
-    sub_819790((int)(uintptr_t)(v55), a3);
-    v9 = *(uint32_t *)(a3 + 40);
-    v57 = 0;
-    v56 = *(uint8_t *)(a3 + 36);
-    v10 = 0;
-    if ( v9 != 0 )
-      v10 = v9 + 12;
-    sub_5F76C0(&v57, v10);
-    v11 = a1[1];
-    v58 = *(uint32_t *)(a3 + 44);
-    v59 = *(uint32_t *)(a3 + 48);
-    v48 = v11;
-    v46 = -991146299 * ((int)(v11 - 104 - a2) >> 2);
-    if ( v46 > 0 )
-    {
-      v12 = v11 - 116;
-      v13 = v11 - 52;
-      v14 = v11 - 120;
-      v15 = v11 - 68;
-      v50 = v12;
-      while ( 1 )
-      {
-        v16 = v13 - 52;
-        v44 = v13;
-        sub_819790((int)(uintptr_t)(v53), v13 - 104);
-        gameswf::CharacterHandle::opAssign(v16, (gameswf::CharacterHandle::Self *)v53);
-        gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v53);
-        *(uint8_t *)v15 = *(uint8_t *)v14;
-        v17 = *(uint32_t *)(v50 + v16 - v48 + 104);
-        v18 = v17 + 12;
-        if ( v17 == 0 )
-          v18 = 0;
-        sub_5F76C0((uint32_t *)(v44 - 12), v18);
-        *(uint32_t *)(v15 + 8) = *(uint32_t *)(v14 + 8);
-        *(uint32_t *)(v15 + 12) = *(uint32_t *)(v14 + 12);
-        v14 -= 52;
-        v15 -= 52;
-        if ( --v46 == 0 )
-          break;
-        v13 = v16;
-      }
-    }
-    sub_819790((int)(uintptr_t)(v54), (int)(uintptr_t)(v55));
-    gameswf::CharacterHandle::opAssign(a2, (gameswf::CharacterHandle::Self *)v54);
-    gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v54);
-    *(uint8_t *)(a2 + 36) = v56;
-    v19 = 0;
-    if ( v57 != 0 )
-      v19 = v57 + 12;
-    sub_5F76C0((uint32_t *)(a2 + 40), v19);
-    *(uint32_t *)(a2 + 44) = v58;
-    *(uint32_t *)(a2 + 48) = v59;
-    sub_5F76C0(&v57, 0);
-    gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v55);
-    return;
-  }
-  v20 = *a1;
-  v21 = -991146299 * ((v4 - *a1) >> 2);
-  if ( v21 != 0 )
-  {
-    v22 = 2 * v21;
-    if ( v21 > 2 * v21 || v22 > 0x4EC4EC4 )
-    {
-      v49 = -48;
-      v23 = -991146299 * ((a2 - v20) >> 2);
-    }
-    else
-    {
-      v49 = 104 * v21;
-      v23 = -991146299 * ((a2 - v20) >> 2);
-      if ( v22 == 0 )
-      {
-        v25 = 52;
-        v47 = 0;
-        goto LABEL_22;
-      }
-    }
-    v24 = sub_4EB830(v49);
-  }
-  else
-  {
-    v49 = 52;
-    v23 = -991146299 * ((a2 - v20) >> 2);
-    v24 = sub_4EB830(0x34u);
-  }
-  v47 = v24;
-  v25 = v24 + 52;
-LABEL_22:
-  v26 = v47 + 52 * v23;
-  if ( v26 != 0 )
-  {
-    v45 = v25;
-    sub_819790(v26, a3);
-    *(uint8_t *)(v26 + 36) = *(uint8_t *)(a3 + 36);
-    *(uint32_t *)(v26 + 40) = 0;
-    v27 = *(uint32_t *)(a3 + 40);
-    v28 = 0;
-    if ( v27 != 0 )
-      v28 = v27 + 12;
-    sub_5F76C0((uint32_t *)(v26 + 40), v28);
-    *(uint32_t *)(v26 + 44) = *(uint32_t *)(a3 + 44);
-    *(uint32_t *)(v26 + 48) = *(uint32_t *)(a3 + 48);
-    v25 = v45;
-  }
-  v29 = *a1;
-  if ( *a1 != a2 )
-  {
-    v30 = v47;
-    do
-    {
-      if ( v30 != 0 )
-      {
-        sub_819790(v30, v29);
-        v31 = *(uint8_t *)(v29 + 36);
-        *(uint32_t *)(v30 + 40) = 0;
-        *(uint8_t *)(v30 + 36) = v31;
-        v32 = *(uint32_t *)(v29 + 40);
-        v33 = v32 + 12;
-        if ( v32 == 0 )
-          v33 = 0;
-        sub_5F76C0((uint32_t *)(v30 + 40), v33);
-        *(uint32_t *)(v30 + 44) = *(uint32_t *)(v29 + 44);
-        *(uint32_t *)(v30 + 48) = *(uint32_t *)(v29 + 48);
-      }
-      v29 += 52;
-      v30 += 52;
-    }
-    while ( v29 != a2 );
-    v3 = a1;
-    v25 = v30 + 52;
-  }
-  v34 = v3[1];
-  v35 = v25;
-  if ( v34 != a2 )
-  {
-    v51 = v3;
-    v36 = a2;
-    v37 = v3[1];
-    do
-    {
-      if ( v35 != 0 )
-      {
-        sub_819790(v35, v36);
-        v38 = *(uint8_t *)(v36 + 36);
-        *(uint32_t *)(v35 + 40) = 0;
-        *(uint8_t *)(v35 + 36) = v38;
-        v39 = *(uint32_t *)(v36 + 40);
-        v40 = v39 + 12;
-        if ( v39 == 0 )
-          v40 = 0;
-        sub_5F76C0((uint32_t *)(v35 + 40), v40);
-        *(uint32_t *)(v35 + 44) = *(uint32_t *)(v36 + 44);
-        *(uint32_t *)(v35 + 48) = *(uint32_t *)(v36 + 48);
-      }
-      v36 += 52;
-      v35 += 52;
-    }
-    while ( v37 != v36 );
-    v3 = v51;
-    v34 = v51[1];
-  }
-  v41 = *v3;
-  if ( *v3 != v34 )
-  {
-    v52 = v3;
-    v42 = v34;
-    do
-    {
-      sub_5F76C0((uint32_t *)(v41 + 40), 0);
-      v43 = (gameswf::CharacterHandle::Self *)v41;
-      v41 += 52;
-      gameswf::CharacterHandle::Destroy(v43);
-    }
-    while ( v42 != v41 );
-    v3 = v52;
-    v41 = *v52;
-  }
-  if ( v41 != 0 )
-    sub_4EB870(v41);
-  v3[1] = v35;
-  *v3 = v47;
-  v3[2] = v49 + v47;
-}
-
 
 // === P3A_VTABLE_BIND_BEGIN (Moved from CoreAppBridges.cpp) ===
 #include "Core/Utils/G4VtableBind.h"

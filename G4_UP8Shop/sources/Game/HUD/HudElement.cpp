@@ -2,20 +2,17 @@
 #include "GlfLegacyDecls.h"
 #include "gameswf/GameSwfLegacyDecls.h"
 #include "Game/HUD/GraphicHUD.h"
-#include <new>
 #include "Game/HUD/HudElement.h"
+#include "Game/Persistence/Persistence.h"
 
 #include <cstring>
-
-// Recovered bodies (sources/Recovered/recovered_gameplay.c)
-extern "C" void g4r_80d500(void *g4p_a1, void *g4p_a2);
-extern "C" int32_t g4r_80edd0(void *g4p_a1, void *g4p_a2);
+#include <new>
 
 namespace {
 
 struct AttachedObjectEntry {
-    uint32_t handle;
-    uint32_t nameStr;
+    uint32_t       handle;
+    G4CowStringRaw nameStr;
 };
 
 struct DrivingArrowLayoutCheck : public HudElement {
@@ -23,7 +20,12 @@ struct DrivingArrowLayoutCheck : public HudElement {
     int32_t m_arrowDir;
 };
 
-int *getHudManagerForFeatureCheck()
+inline IGraphicHUD *AsGraphicHud(uint32_t rawHud)
+{
+    return reinterpret_cast<IGraphicHUD *>(static_cast<uintptr_t>(rawHud));
+}
+
+inline int *getHudManagerForFeatureCheck()
 {
     if (byte_20D4980 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4980)) != 0)
     {
@@ -32,6 +34,26 @@ int *getHudManagerForFeatureCheck()
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_835490), &dword_20D49A0, &unk_20D1280);
     }
     return (byte_20D49A8 == 0) ? reinterpret_cast<int *>(&dword_20D49A0) : nullptr;
+}
+
+inline uint32_t objectToHandleNode(uint32_t objPtr)
+{
+    return (objPtr != 0) ? (objPtr + 12u) : 0u;
+}
+
+void eraseAttachedObjectAt(G4VectorRaw &vec, AttachedObjectEntry *pos)
+{
+    auto *end = static_cast<AttachedObjectEntry *>(vec.m_finish);
+    for (AttachedObjectEntry *cur = pos + 1; cur < end; ++cur)
+    {
+        AttachedObjectEntry *dst = cur - 1;
+        sub_5F76C0(&dst->handle, objectToHandleNode(cur->handle));
+        g4_std::string::assign_str(&dst->nameStr, &cur->nameStr);
+    }
+    AttachedObjectEntry *last = end - 1;
+    vec.m_finish = last;
+    g4_std::string::Destroy(&last->nameStr);
+    sub_5F76C0(&last->handle, 0);
 }
 
 } // namespace
@@ -67,7 +89,7 @@ uint32_t HudElement::getIGraphicHud() const
 {
     if (m_graphicHud == nullptr)
         return 0;
-    return *reinterpret_cast<const uint32_t *>(reinterpret_cast<const uint8_t *>(m_graphicHud) + 4u);
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(m_graphicHud->m_impl)); // G4_PTR32
 }
 
 // Binary VA: 0x7fc920 (and 0x7f60a0 constprop)
@@ -96,29 +118,27 @@ HudElement::HudElement(GraphicHUD *hud, const char *name, bool isTouchable,
 
     if (m_graphicHud != nullptr)
     {
-        const void *parent = (parentName != nullptr) ? static_cast<const void *>(parentName)
-                                                     : static_cast<const void *>(unk_1B15112);
-        uint32_t iface = getIGraphicHud();
-        if (iface != 0)
-            G4_VCALL<void>(iface, 28, name, parent);
+        const char *parent = (parentName != nullptr) ? parentName : "";
+        if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+            ig->InitElement(name, parent);
 
-        iface = getIGraphicHud();
-        if (isTouchable && iface != 0)
-            G4_VCALL<void>(iface, 56, m_name, this, parentName);
+        if (isTouchable)
+        {
+            if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+                ig->RegisterTouchEvent(m_name, this, parentName);
+        }
 
         int32_t posX = -1;
         int32_t posY = -1;
         float posXf = -1.0f;
         float posYf = -1.0f;
-        iface = getIGraphicHud();
-        if (iface != 0)
+        if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
         {
-            posY = G4_VCALL<int>(iface, 76, "y", m_name, 0, 0);
+            posY = ig->GetValue("y", m_name, nullptr, false);
             posYf = static_cast<float>(posY);
-            iface = getIGraphicHud();
-            if (iface != 0)
+            if (IGraphicHUD *ig2 = AsGraphicHud(getIGraphicHud()))
             {
-                posX = G4_VCALL<int>(iface, 76, "x", m_name, 0, 0);
+                posX = ig2->GetValue("x", m_name, nullptr, false);
                 posXf = static_cast<float>(posX);
             }
         }
@@ -128,9 +148,8 @@ HudElement::HudElement(GraphicHUD *hud, const char *name, bool isTouchable,
         m_currentPosX = posX;
         m_currentPosY = posY;
 
-        iface = getIGraphicHud();
-        if (iface != 0)
-            G4_VCALL<void>(iface, 52, posXf, posYf, m_name, 0);
+        if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+            ig->SetPosition(posXf, posYf, m_name, nullptr);
     }
 
     if (hasAlpha)
@@ -242,9 +261,8 @@ void HudElement::processTouchRelease(int touchId)
     if (!isUsed(touchId) && m_autoUnhighlight)
     {
         const char *targetName = GetTargetName();
-        uint32_t iface = getIGraphicHud();
-        if (iface != 0)
-            G4_VCALL<void>(iface, 24, "released", 1, m_name, targetName);
+        if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+            ig->Execute("released", true, m_name, targetName);
     }
 }
 
@@ -320,9 +338,8 @@ void HudElement::SetAlpha(float alpha)
 {
     if ((m_flags & FLAG_HAS_ALPHA) != 0)
     {
-        uint32_t iface = getIGraphicHud();
-        if (iface != 0)
-            G4_VCALL<void>(iface, 48, m_name, COERCE_INT(alpha), 0);
+        if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+            ig->SetTransparency(m_name, alpha, nullptr);
         m_alpha = alpha;
     }
 }
@@ -339,9 +356,8 @@ void HudElement::blink(bool enable, bool force)
 // Binary VA: 0x7fcbe0
 void HudElement::hide()
 {
-    uint32_t iface = getIGraphicHud();
-    if (iface != 0)
-        G4_VCALL<void>(iface, 12, m_name, 0, 0);
+    if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+        ig->SetVisible(m_name, false, nullptr);
     m_flags &= ~(FLAG_VISIBLE | FLAG_USED);
     OnHide();
 }
@@ -356,9 +372,8 @@ void HudElement::show()
             return;
     }
 
-    uint32_t iface = getIGraphicHud();
-    if (iface != 0)
-        G4_VCALL<void>(iface, 12, m_name, 1, 0);
+    if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+        ig->SetVisible(m_name, true, nullptr);
     OnShow();
 }
 
@@ -374,16 +389,14 @@ void HudElement::SetCurrentPosition(int x, int y)
     G4Vector2i pos = OnGetCurrentPosition(x, y);
     int32_t outX = 0;
     int32_t outY = 0;
-    uint32_t iface = getIGraphicHud();
-    if (iface != 0)
-        G4_VCALL<void>(iface, 32, m_name, pos.x, pos.y, &outX, &outY, 1);
+    if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+        ig->GlobalToLocal(m_name, pos.x, pos.y, outX, outY, true);
 
     m_currentPosX = outX;
     m_currentPosY = outY;
 
-    iface = getIGraphicHud();
-    if (iface != 0)
-        G4_VCALL<void>(iface, 52, static_cast<float>(outX), static_cast<float>(outY), m_name, 0);
+    if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+        ig->SetPosition(static_cast<float>(outX), static_cast<float>(outY), m_name, nullptr);
 }
 
 // Binary VA: 0x7fd4d0
@@ -391,36 +404,32 @@ void HudElement::ResetPositionToDefault()
 {
     m_currentPosX = m_defaultPosX;
     m_currentPosY = m_defaultPosY;
-    uint32_t iface = getIGraphicHud();
-    if (iface != 0)
-        G4_VCALL<void>(iface, 52, static_cast<float>(m_defaultPosX), static_cast<float>(m_defaultPosY), m_name, 0);
+    if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+        ig->SetPosition(static_cast<float>(m_defaultPosX), static_cast<float>(m_defaultPosY), m_name, nullptr);
 }
 
 // Binary VA: 0x7fd530
 void HudElement::ShowHighlight()
 {
     const char *targetName = GetTargetName();
-    uint32_t iface = getIGraphicHud();
-    if (iface != 0)
-        G4_VCALL<void>(iface, 24, "pressed", 1, m_name, targetName);
+    if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+        ig->Execute("pressed", true, m_name, targetName);
 }
 
 // Binary VA: 0x7fd660
 void HudElement::HideHighlight()
 {
     const char *targetName = GetTargetName();
-    uint32_t iface = getIGraphicHud();
-    if (iface != 0)
-        G4_VCALL<void>(iface, 24, "released", 1, m_name, targetName);
+    if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+        ig->Execute("released", true, m_name, targetName);
 }
 
 // Binary VA: 0x7fd6c0
 void HudElement::Blink()
 {
     const char *targetName = GetTargetName();
-    uint32_t iface = getIGraphicHud();
-    if (iface != 0)
-        G4_VCALL<void>(iface, 24, "emphasis", 1, m_name, targetName);
+    if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+        ig->Execute("emphasis", true, m_name, targetName);
 }
 
 // Binary VA: 0x7fd720
@@ -435,7 +444,7 @@ void HudElement::SetFeatureId(int featureId)
 // Binary VA: 0x7fd760
 const char *HudElement::GetFeatureKey(bool alt) const
 {
-    const char *empty = reinterpret_cast<const char *>(unk_1B15112);
+    const char *empty = "";
     if (m_featureId < 0 || static_cast<uint32_t>(m_featureId) >= static_cast<uint32_t>(dword_20D9320))
         return empty;
 
@@ -473,297 +482,189 @@ const char *HudElement::DBG_GetVisibilitySource() const
     return nullptr;
 }
 
+// Binary VA: 0x80ed10
+void HudElement::PruneNullAttachedObjects()
+{
+    auto *cur = static_cast<AttachedObjectEntry *>(m_attachedObjects.m_start);
+    while (cur != static_cast<AttachedObjectEntry *>(m_attachedObjects.m_finish))
+    {
+        if (cur->handle != 0)
+            ++cur;
+        else
+            eraseAttachedObjectAt(m_attachedObjects, cur);
+    }
+}
+
 // Binary VA: 0x80d500
 void HudElement::DetachObject(LevelObject *obj)
 {
-    g4r_80d500(this, obj);
+    const uint32_t target = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)); // G4_PTR32
+    auto *begin = static_cast<AttachedObjectEntry *>(m_attachedObjects.m_start);
+    auto *end = static_cast<AttachedObjectEntry *>(m_attachedObjects.m_finish);
+    const ptrdiff_t count = end - begin;
+    for (ptrdiff_t idx = 0; idx < count; ++idx)
+    {
+        if (begin[idx].handle == target)
+        {
+            OnDetachObject(static_cast<int>(idx));
+            eraseAttachedObjectAt(m_attachedObjects, &begin[idx]);
+            return;
+        }
+    }
 }
 
 // Binary VA: 0x80edd0
 void HudElement::AttachObject(LevelObject *obj)
 {
-    g4r_80edd0(this, obj);
-}
+    PruneNullAttachedObjects();
+    DetachObject(obj);
 
+    AttachedObjectEntry newEntry{ 0u, { nullptr } };
+    g4_std::string::construct_from_cstr(
+        reinterpret_cast<uint32_t *>(&newEntry.nameStr),
+        const_cast<char *>(""));
+    const uint32_t objAddr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(obj)); // G4_PTR32
+    sub_5F76C0(&newEntry.handle, objectToHandleNode(objAddr));
 
-// ============================================================================
-// Moved verbatim from TU11_SwfHudAndMinimap.cpp (Stage 1 Wave 2A Move)
-// ============================================================================
-
-// ----------------------------------------------------------------------------
-// Function: sub_7F60A0  (binary VA: 0x7f60a0)
-// Original: HudElement::HudElement(GraphicHUD*, const char*, bool, nullptr, bool, bool) [constprop]
-// ----------------------------------------------------------------------------
-char * sub_7F60A0(int a1, int a2, char *src, char a4, char a5, char *a6)
-{
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) HudElement(
-      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
-      src,
-      a4 != 0,
-      nullptr,
-      a5 != 0,
-      (reinterpret_cast<uintptr_t>(a6) & 0xFFu) != 0);
-  return nullptr;
-}
-
-
-
-// ============================================================================
-// ----------------------------------------------------------------------------
-// Function: sub_7F8910  (binary VA: 0x7f8910)
-// Original: sub_7F8910
-// ----------------------------------------------------------------------------
-bool sub_7F8910()
-{
-  int *v0;
-  int v1;
-  bool result;
-
-  if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-  {
-    sub_82DAB0(&dword_20D49A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-    __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-  }
-  v0 = nullptr;
-  if ( byte_20D49A8 == 0 )
-    v0 = (int *)(&dword_20D49A0);
-  v1 = *(uint32_t *)(v0[3] + 112);
-  result = false;
-  if ( v1 != 0 )
-    return (*(uint8_t *)(v1 + 58) & 0x20) != 0;
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FC920  (binary VA: 0x7fc920)
-// Original: HudElement::HudElement(GraphicHUD*, const char*, bool, const char*, bool, bool)
-// ----------------------------------------------------------------------------
-char * sub_7FC920(int a1, int a2, char *src, char a4, void *a5, char a6, char *a7)
-{
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) HudElement(
-      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
-      src,
-      a4 != 0,
-      reinterpret_cast<const char *>(a5),
-      a6 != 0,
-      (reinterpret_cast<uintptr_t>(a7) & 0xFFu) != 0);
-  return nullptr;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FCB30  (binary VA: 0x7fcb30)
-// Original: HudElement::SetAlpha(float)
-// ----------------------------------------------------------------------------
-void sub_7FCB30(int a1, int a2)
-{
-  reinterpret_cast<HudElement *>(static_cast<uintptr_t>(a1))->HudElement::SetAlpha(COERCE_FLOAT(a2));
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FCBE0  (binary VA: 0x7fcbe0)
-// Original: HudElement::hide()
-// ----------------------------------------------------------------------------
-int sub_7FCBE0(int *a1)
-{
-  reinterpret_cast<HudElement *>(a1)->HudElement::hide();
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FCC60  (binary VA: 0x7fcc60)
-// Original: HudElement::show()
-// ----------------------------------------------------------------------------
-unsigned int sub_7FCC60(uint32_t *a1)
-{
-  reinterpret_cast<HudElement *>(a1)->HudElement::show();
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FD410  (binary VA: 0x7fd410)
-// Original: HudElement::SetCurrentPosition(int, int)
-// ----------------------------------------------------------------------------
-int sub_7FD410(uint32_t *a1, int a2, int a3)
-{
-  reinterpret_cast<HudElement *>(a1)->HudElement::SetCurrentPosition(a2, a3);
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FD530  (binary VA: 0x7fd530)
-// Original: HudElement::ShowHighlight()
-// ----------------------------------------------------------------------------
-int sub_7FD530(uint32_t *a1)
-{
-  reinterpret_cast<HudElement *>(a1)->HudElement::ShowHighlight();
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FD660  (binary VA: 0x7fd660)
-// Original: HudElement::HideHighlight()
-// ----------------------------------------------------------------------------
-int sub_7FD660(uint32_t *a1)
-{
-  reinterpret_cast<HudElement *>(a1)->HudElement::HideHighlight();
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FD6C0  (binary VA: 0x7fd6c0)
-// Original: HudElement::Blink()
-// ----------------------------------------------------------------------------
-int sub_7FD6C0(uint32_t *a1)
-{
-  reinterpret_cast<HudElement *>(a1)->HudElement::Blink();
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FD720  (binary VA: 0x7fd720)
-// Original: HudElement::SetFeatureId(int)
-// ----------------------------------------------------------------------------
-int sub_7FD720(int a1, int a2)
-{
-  reinterpret_cast<HudElement *>(static_cast<uintptr_t>(a1))->HudElement::SetFeatureId(a2);
-  return *reinterpret_cast<int *>(static_cast<uintptr_t>(a1) + 96u);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FD8E0  (binary VA: 0x7fd8e0)
-// Original: HudElement::DBG_SetVisibilitySource(const std::string&)
-// ----------------------------------------------------------------------------
-void sub_7FD8E0()
-{
-  ;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_80D500  (binary VA: 0x80d500)
-// Original: HudElement::DetachObject(LevelObject*)
-// ----------------------------------------------------------------------------
-void sub_80D500(uint32_t *a1, int a2)
-{
-  reinterpret_cast<HudElement *>(a1)->HudElement::DetachObject(
-      reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2)));
-}
-
-// Address:   0x80d840 (size: 176 bytes)
-// Symbol:    sub_80D840
-// Demangled: HudElement::~HudElement() [D1]
-// ============================================================================
-int (**sub_80D840(uint32_t *a1))(int)
-{
-  reinterpret_cast<HudElement *>(a1)->HudElement::~HudElement();
-  return nullptr;
-}
-
-
-// ============================================================================
-// ----------------------------------------------------------------------------
-// Function: sub_80ED10  (binary VA: 0x80ed10)
-// Original: sub_80ED10
-// ----------------------------------------------------------------------------
-char * sub_80ED10(int a1)
-{
-  char *v1;
-  char *result;
-  char *v3;
-  int v4;
-  int v5;
-  char *v6;
-
-  v1 = *(char **)(a1 + 64);
-  result = *(char **)(a1 + 68);
-  while ( v1 != result )
-  {
-    if ( *(uint32_t *)v1 != 0 )
+    auto *finish = static_cast<AttachedObjectEntry *>(m_attachedObjects.m_finish);
+    if (finish == static_cast<AttachedObjectEntry *>(m_attachedObjects.m_endOfStorage))
     {
-      v1 += 8;
+        g4_std::vector_pair_Gangstar_Handle_Lev_496130::M_insert_aux(
+            reinterpret_cast<int *>(&m_attachedObjects),
+            reinterpret_cast<uint32_t *>(finish),
+            reinterpret_cast<uint32_t *>(&newEntry));
     }
     else
     {
-      v3 = v1 + 8;
-      if ( v1 + 8 != result )
-      {
-        v4 = (result - v3) >> 3;
-        if ( v4 > 0 )
+        if (finish != nullptr)
         {
-          do
-          {
-            v5 = *(uint32_t *)v3 + 12;
-            if ( *(uint32_t *)v3 == 0 )
-              v5 = 0;
-            sub_5F76C0((uint32_t *)v3 - 2, v5);
-            g4_std::string::assign_str(v3 - 4, v3 + 4);
-            --v4;
-            v3 += 8;
-          }
-          while ( v4 != 0 );
-          result = *(char **)(a1 + 68);
+            finish->handle = 0u;
+            sub_5F76C0(&finish->handle, objectToHandleNode(newEntry.handle));
+            g4_std::string::construct_copy(&finish->nameStr, &newEntry.nameStr);
         }
-      }
-      v6 = result - 8;
-      *(uint32_t *)(a1 + 68) = (uint32_t)(uintptr_t)(result - 8);
-      g4_std::string::Destroy(result - 4);
-      sub_5F76C0(v6, 0);
-      result = *(char **)(a1 + 68);
+        m_attachedObjects.m_finish = finish + 1;
     }
-  }
-  return result;
+
+    g4_std::string::Destroy(&newEntry.nameStr);
+    sub_5F76C0(&newEntry.handle, 0);
+
+    const auto *begin = static_cast<const AttachedObjectEntry *>(m_attachedObjects.m_start);
+    const auto *newEnd = static_cast<const AttachedObjectEntry *>(m_attachedObjects.m_finish);
+    OnAttachObject(static_cast<int>(newEnd - begin) - 1);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_80EDD0  (binary VA: 0x80edd0)
-// Original: HudElement::AttachObject(LevelObject*)
-// ----------------------------------------------------------------------------
-int sub_80EDD0(uint32_t *a1, int a2)
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+char *sub_7F60A0(int self, int hud, char *name, char isTouchable, char hasAlpha, char *autoUnhighlight)
 {
-  reinterpret_cast<HudElement *>(a1)->HudElement::AttachObject(
-      reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2)));
-  return 0;
+    new (reinterpret_cast<void *>(static_cast<uintptr_t>(self))) HudElement(
+        reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(hud)),
+        name, isTouchable != 0, nullptr, hasAlpha != 0,
+        (reinterpret_cast<uintptr_t>(autoUnhighlight) & 0xFFu) != 0);
+    return nullptr;
 }
 
-// ----------------------------------------------------------------------------
-// Function: g4_std::vector_pair_Gangstar_Handle_Lev_496130::erase  (binary VA: 0x81a7d0)
-// Original: std::vector<std::pair<Gangstar::Handle<LevelObject,false>,std::string>,GameAllocator<std::pair<Gangstar::Handle<LevelObject,false>,std::string>>>::erase
-// ----------------------------------------------------------------------------
-uint32_t * g4_std::vector_pair_Gangstar_Handle_Lev_496130::erase(uint32_t *a1, int a2, int a3)
+// Stage 1 temporary ABI bridge for unmigrated callers (binary VA: 0x7f8910; checks CHudManager slot 28 modeMask bit 0x200000).
+bool sub_7F8910()
 {
-  uint32_t *v3;
-  int v4;
-  int v5;
-  int v6;
-  uint32_t *v7;
+    int *hudMgr = getHudManagerForFeatureCheck();
+    const uint8_t *slot28 = *reinterpret_cast<const uint8_t *const *>(static_cast<uintptr_t>(hudMgr[3]) + 112u);
+    return (slot28 != nullptr) && ((slot28[58] & 0x20u) != 0);
+}
 
-  v3 = (uint32_t *)(a3 + 8);
-  v4 = *(uint32_t *)(a2 + 4);
-  if ( v4 != a3 + 8 )
-  {
-    v5 = (v4 - (int)(uintptr_t)(v3)) >> 3;
-    if ( v5 > 0 )
-    {
-      do
-      {
-        v6 = *v3 + 12;
-        if ( *v3 == 0 )
-          v6 = 0;
-        sub_5F76C0(v3 - 2, v6);
-        g4_std::string::assign_str(v3 - 1, v3 + 1);
-        --v5;
-        v3 += 2;
-      }
-      while ( v5 != 0 );
-      v4 = *(uint32_t *)(a2 + 4);
-    }
-  }
-  v7 = (uint32_t *)(v4 - 8);
-  *(uint32_t *)(a2 + 4) = v4 - 8;
-  g4_std::string::Destroy(v4 - 4);
-  sub_5F76C0(v7, 0);
-  *a1 = a3;
-  return a1;
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+char *sub_7FC920(int self, int hud, char *name, char isTouchable, void *parentName, char hasAlpha, char *autoUnhighlight)
+{
+    new (reinterpret_cast<void *>(static_cast<uintptr_t>(self))) HudElement(
+        reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(hud)),
+        name, isTouchable != 0, reinterpret_cast<const char *>(parentName), hasAlpha != 0,
+        (reinterpret_cast<uintptr_t>(autoUnhighlight) & 0xFFu) != 0);
+    return nullptr;
+}
+
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+void sub_7FCB30(int self, int alphaBits)
+{
+    reinterpret_cast<HudElement *>(static_cast<uintptr_t>(self))->HudElement::SetAlpha(COERCE_FLOAT(alphaBits));
+}
+
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+int sub_7FCBE0(int *self)
+{
+    reinterpret_cast<HudElement *>(self)->HudElement::hide();
+    return 0;
+}
+
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+unsigned int sub_7FCC60(uint32_t *self)
+{
+    reinterpret_cast<HudElement *>(self)->HudElement::show();
+    return 0;
+}
+
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+int sub_7FD530(uint32_t *self)
+{
+    reinterpret_cast<HudElement *>(self)->HudElement::ShowHighlight();
+    return 0;
+}
+
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+int sub_7FD660(uint32_t *self)
+{
+    reinterpret_cast<HudElement *>(self)->HudElement::HideHighlight();
+    return 0;
+}
+
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+int sub_7FD6C0(uint32_t *self)
+{
+    reinterpret_cast<HudElement *>(self)->HudElement::Blink();
+    return 0;
+}
+
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+int sub_7FD720(int self, int featureId)
+{
+    auto *elem = reinterpret_cast<HudElement *>(static_cast<uintptr_t>(self));
+    elem->HudElement::SetFeatureId(featureId);
+    return *reinterpret_cast<int *>(static_cast<uintptr_t>(self) + 96u);
+}
+
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+void sub_7FD8E0()
+{
+}
+
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+void sub_80D500(uint32_t *self, int obj)
+{
+    reinterpret_cast<HudElement *>(self)->HudElement::DetachObject(
+        reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(obj)));
+}
+
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+int (**sub_80D840(uint32_t *self))(int)
+{
+    reinterpret_cast<HudElement *>(self)->HudElement::~HudElement();
+    return nullptr;
+}
+
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+int sub_80EDD0(uint32_t *self, int obj)
+{
+    reinterpret_cast<HudElement *>(self)->HudElement::AttachObject(
+        reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(obj)));
+    return 0;
+}
+
+// Binary VA: 0x81a7d0 (kept for unmigrated sources/Recovered callers until Orchestrator deletes g4r_80d500/g4r_80edd0)
+uint32_t *g4_std::vector_pair_Gangstar_Handle_Lev_496130::erase(uint32_t *outIter, int vecRaw, int posRaw)
+{
+    auto *vec = reinterpret_cast<G4VectorRaw *>(static_cast<uintptr_t>(vecRaw));
+    auto *pos = reinterpret_cast<AttachedObjectEntry *>(static_cast<uintptr_t>(posRaw));
+    eraseAttachedObjectAt(*vec, pos);
+    *outIter = static_cast<uint32_t>(posRaw);
+    return outIter;
 }
 
 

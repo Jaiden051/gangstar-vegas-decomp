@@ -2,7 +2,6 @@
 #include "GlfLegacyDecls.h"
 #include "gameswf/GameSwfLegacyDecls.h"
 #include "Game/HUD/GraphicHUD.h"
-#include <new>
 #include "Core/XmlData/XmlDataSchemas.h"
 #include "Game/Character/WantedLevelManager.h"
 #include "Game/HUD/HudWidgets.h"
@@ -11,15 +10,67 @@
 #include <cstring>
 #include <new>
 
-extern "C" {
-int32_t g4r_80c950(void *g4p_a1);
-}
-
 namespace {
 
 inline IGraphicHUD *AsGraphicHud(uint32_t rawHud)
 {
     return reinterpret_cast<IGraphicHUD *>(static_cast<uintptr_t>(rawHud));
+}
+
+inline int GetCameraManager()
+{
+    if (byte_20D4E40 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4E40)) != 0)
+    {
+        sub_9C9CC0(&unk_20D4E60);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4E40));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_992750), &unk_20D4E60, &unk_20D1280);
+    }
+    return (byte_20D4E64 == 0)
+        ? static_cast<int>(reinterpret_cast<uintptr_t>(&unk_20D4E60)) // G4_PTR32
+        : 0;
+}
+
+inline uint32_t *GetFactionManager()
+{
+    if (byte_20D5DE0 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5DE0)) != 0)
+    {
+        sub_787620(static_cast<int>(reinterpret_cast<uintptr_t>(&unk_20D5E00))); // G4_PTR32
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5DE0));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_7BEFE0), &unk_20D5E00, &unk_20D1280);
+    }
+    return (byte_20D5E04 == 0) ? reinterpret_cast<uint32_t *>(&unk_20D5E00) : nullptr;
+}
+
+struct SniperRaycastQuery {
+    void    *vtable;     // +0x00 (&off_204B138)
+    uint32_t flags;      // +0x04
+    uint32_t filterMask; // +0x08 (8)
+    uint8_t  unknown0C;  // +0x0c (1)
+    uint8_t  pad0D[3];
+    uint32_t unknown10;  // +0x10
+    G4Vec3f  start;      // +0x14
+    G4Vec3f  end;        // +0x20
+};
+
+struct SniperRaycastResult {
+    int32_t  unknown00;  // +0x00 (-1)
+    void    *hitBody;    // +0x04 (physics body / handle)
+    uint32_t pad08[9];   // +0x08..+0x2b
+    int32_t  unknown2C;  // +0x2c (-1)
+    int32_t  unknown30;  // +0x30 (-1)
+    uint32_t pad34[8];   // +0x34..+0x53
+};
+
+inline bool IsCharacterRtti(void *entity)
+{
+    const void *const *typeNode = G4_VCALL<const void *const *>(entity, 16);
+    while (typeNode != nullptr)
+    {
+        if (typeNode == reinterpret_cast<const void *const *>(&dword_20D75F0))
+            return true;
+        typeNode = reinterpret_cast<const void *const *>(typeNode[1]);
+    }
+    return false;
 }
 
 inline void postProgressButtonEvent(uint32_t eventAction, int32_t buttonType, int32_t durationMs, int32_t extraParam)
@@ -146,6 +197,13 @@ void WantedMeter::CheckShowOnHUDChange()
     Poke();
 }
 
+// Binary VA: 0x8015a0
+void WantedMeter::SetFrozen(bool frozen)
+{
+    if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+        ig->SetValue("frozen", frozen ? 1.0f : 0.0f, m_name, nullptr);
+}
+
 // ============================================================================
 // SniperHUD / SniperZoom / SniperCrosshair
 // ============================================================================
@@ -197,11 +255,76 @@ SniperCrosshair::SniperCrosshair(GraphicHUD *hud, const char *name)
 // Binary VA: 0x80dbb0 (D1) / 0x80da70 (D0)
 SniperCrosshair::~SniperCrosshair() = default;
 
-// Binary VA: 0x80c950 (g4r_80c950)
+// Binary VA: 0x80c950
 void SniperCrosshair::update(int dt)
 {
     (void)dt;
-    g4r_80c950(this);
+    if (!isVisible())
+        return;
+
+    G4Vec3f cameraOrigin{};
+    sub_974130(static_cast<int>(reinterpret_cast<uintptr_t>(&cameraOrigin)), GetCameraManager()); // G4_PTR32
+
+    G4Vec3f cameraTarget{};
+    sub_974210(reinterpret_cast<uint32_t *>(&cameraTarget), GetCameraManager());
+
+    const float dirX = cameraTarget.x - cameraOrigin.x;
+    const float dirY = cameraTarget.y - cameraOrigin.y;
+    const float dirZ = cameraTarget.z - cameraOrigin.z;
+
+    const int player = sub_8F0680();
+    const int activeWeapon = G4_VCALL<int>(player, 428);
+    const float weaponRange = static_cast<float>(sub_5B2260(activeWeapon));
+
+    SniperRaycastQuery query{};
+    query.vtable = &off_204B138;
+    query.flags = 0;
+    query.filterMask = 8;
+    query.unknown0C = 1;
+    query.unknown10 = 0;
+    query.start = cameraOrigin;
+    query.end.x = dirX * weaponRange + cameraOrigin.x;
+    query.end.y = dirY * weaponRange + cameraOrigin.y;
+    query.end.z = dirZ * weaponRange + cameraOrigin.z;
+
+    SniperRaycastResult hit{};
+    hit.unknown00 = -1;
+    hit.unknown2C = -1;
+    hit.unknown30 = -1;
+
+    const int physicsWorld = sub_6645E0();
+    if (G4_VCALL<uint8_t>(physicsWorld, 48, &query, &hit) != 0
+        && hit.hitBody != nullptr
+        && G4_VCALL<void *>(hit.hitBody, 256) != nullptr)
+    {
+        void *hitEntity = G4_VCALL<void *>(hit.hitBody, 256);
+        if (hitEntity != nullptr && IsCharacterRtti(hitEntity))
+        {
+            const int32_t playerFaction =
+                *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(sub_8F0680()) + 1892);
+            const int32_t targetFaction =
+                *reinterpret_cast<const int32_t *>(reinterpret_cast<const uint8_t *>(hitEntity) + 1892);
+            uint32_t *factionMgr = GetFactionManager();
+
+            if (playerFaction != targetFaction
+                && sub_7CD120(factionMgr, targetFaction, playerFaction) <= 0
+                && m_flag65)
+            {
+                if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+                    ig->SetValue("crosshairMode", "over", m_name, nullptr);
+                m_flag65 = false;
+            }
+        }
+    }
+    else if (!m_flag65)
+    {
+        if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+            ig->SetValue("crosshairMode", "out", m_name, nullptr);
+        m_flag65 = true;
+    }
+
+    if (hit.hitBody != nullptr)
+        sub_5459F0(&hit.hitBody, reinterpret_cast<uint8_t *>(hit.hitBody) + 4);
 }
 
 // ============================================================================
@@ -260,138 +383,81 @@ void ProgressButton::OnProcessTouchRelease(int touchId)
     postProgressButtonEvent(2u, static_cast<int32_t>(m_buttonType), m_touchDurationMs, m_extraParam);
 }
 
-
-// ============================================================================
-// Moved verbatim from TU11_SwfHudAndMinimap.cpp (Stage 1 Wave 2A Move)
-// ============================================================================
-
-// ----------------------------------------------------------------------------
-// Function: sub_7F7520  (binary VA: 0x7f7520)
-// Original: sub_7F7520
-// ----------------------------------------------------------------------------
-int sub_7F7520(uint32_t *a1, int a2)
+// Binary VA: 0x7ff990
+void ProgressButton::SetProgress(int32_t progress)
 {
-  reinterpret_cast<ProgressButton *>(a1)->ProgressButton::update(a2);
-  return 0;
+    if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+        ig->SetValue("value", static_cast<float>(progress), m_name, "progress");
 }
 
-// Address:   0x7ff910 (size: 118 bytes)
-// Symbol:    sub_7FF910
-// Demangled: sub_7FF910
-// ============================================================================
-int (**sub_7FF910(uint32_t *a1, int a2, char *a3, int a4, char a5))(int)
+// Binary VA: 0x7ffa00
+int32_t ProgressButton::GetProgress() const
 {
-  new (a1) ProgressButton(
-      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
-      a3,
-      static_cast<EvVButton::ButtonType::Type>(a4),
-      a5 != 0);
-  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205ACF4));
-}
-// ----------------------------------------------------------------------------
-// Function: sub_7FF990  (binary VA: 0x7ff990)
-// Original: sub_7FF990
-// ----------------------------------------------------------------------------
-int sub_7FF990(void *a1_raw, int a2)
-{
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  int result;
-
-  result = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 40, "value", (float)a2, a1 + 24, "progress");
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_7FFA00  (binary VA: 0x7ffa00)
-// Original: sub_7FFA00
-// ----------------------------------------------------------------------------
-int sub_7FFA00(int a1)
-{
-  int v1;
-
-  v1 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
-  if ( v1 != 0 )
-    return G4_VCALL<int>(v1, 76, "value", a1 + 24, "progress", 0);
-  else
+    if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+        return ig->GetValue("value", m_name, "progress", false);
     return -1;
 }
 
-
-
-// ============================================================================
-// Address:   0x800dc0 (size: 99 bytes)
-// Symbol:    sub_800DC0
-// Demangled: sub_800DC0
-// ============================================================================
-int (**sub_800DC0(uint32_t *a1, void *a2, char *a3, char a4, char a5, uint8_t a6))(int)
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+int sub_7F7520(uint32_t *self, int dt)
 {
-  new (a1) SniperHUD(
-      static_cast<GraphicHUD *>(a2), a3, a4 != 0, a5 != 0, a6 != 0);
-  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205AF74));
+    reinterpret_cast<ProgressButton *>(self)->ProgressButton::update(dt);
+    return 0;
 }
 
-
-// ============================================================================
-// Address:   0x800e30 (size: 96 bytes)
-// Symbol:    sub_800E30
-// Demangled: sub_800E30
-// ============================================================================
-int (**sub_800E30(uint32_t *a1, void *a2, char *a3))(int)
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+int (**sub_7FF910(uint32_t *self, int hud, char *name, int buttonType, char hasAlpha))(int)
 {
-  new (a1) SniperZoom(static_cast<GraphicHUD *>(a2), a3);
-  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205AFF4));
+    new (self) ProgressButton(
+        reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(hud)),
+        name,
+        static_cast<EvVButton::ButtonType::Type>(buttonType),
+        hasAlpha != 0);
+    return reinterpret_cast<int (**)(int)>(&off_205ACF4);
 }
 
-
-// ============================================================================
-// Address:   0x800e90 (size: 100 bytes)
-// Symbol:    sub_800E90
-// Demangled: sub_800E90
-// ============================================================================
-int (**sub_800E90(void *a1, void *a2, char *a3))(int)
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+int sub_7FF990(void *self, int progress)
 {
-  new (a1) SniperCrosshair(
-      static_cast<GraphicHUD *>(a2), a3);
-  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205B074));
-}
-// ----------------------------------------------------------------------------
-// Function: sub_801520  (binary VA: 0x801520)
-// Original: sub_801520
-// ----------------------------------------------------------------------------
-int sub_801520(uint32_t *a1, void *a2, char *a3)
-{
-  new (a1) WantedMeter(static_cast<GraphicHUD *>(a2), a3);
-  return dword_20D94A0;
+    static_cast<ProgressButton *>(self)->SetProgress(progress);
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_8015A0  (binary VA: 0x8015a0)
-// Original: sub_8015A0
-// ----------------------------------------------------------------------------
-int sub_8015A0(int a1, uint8_t a2)
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+int (**sub_800DC0(uint32_t *self, void *hud, char *name, char isTouchable, char hasAlpha, uint8_t autoUnhighlight))(int)
 {
-  int result;
-
-  result = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 40, "frozen", (float)((float)0 * 65536.0) + (float)a2, a1 + 24, 0);
-  return result;
+    new (self) SniperHUD(
+        static_cast<GraphicHUD *>(hud), name, isTouchable != 0, hasAlpha != 0, autoUnhighlight != 0);
+    return reinterpret_cast<int (**)(int)>(&off_205AF74);
 }
 
-// Address:   0x80dff0 (size: 34 bytes)
-// Symbol:    sub_80DFF0
-// Demangled: sub_80DFF0
-// ============================================================================
-int (**sub_80DFF0(uint32_t *a1))(int)
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+int (**sub_800E30(uint32_t *self, void *hud, char *name))(int)
 {
-  reinterpret_cast<ProgressButton *>(a1)->ProgressButton::~ProgressButton();
-  return nullptr;
+    new (self) SniperZoom(static_cast<GraphicHUD *>(hud), name);
+    return reinterpret_cast<int (**)(int)>(&off_205AFF4);
 }
 
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+int (**sub_800E90(void *self, void *hud, char *name))(int)
+{
+    new (self) SniperCrosshair(static_cast<GraphicHUD *>(hud), name);
+    return reinterpret_cast<int (**)(int)>(&off_205B074);
+}
 
-// ============================================================================
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+int sub_801520(uint32_t *self, void *hud, char *name)
+{
+    new (self) WantedMeter(static_cast<GraphicHUD *>(hud), name);
+    return dword_20D94A0;
+}
+
+// Stage 1 temporary ABI bridge for unmigrated sources/Recovered/*.c callers (remove once migrated).
+int (**sub_80DFF0(uint32_t *self))(int)
+{
+    reinterpret_cast<ProgressButton *>(self)->ProgressButton::~ProgressButton();
+    return nullptr;
+}
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
 #include "Core/Utils/G4VtableBind.h"

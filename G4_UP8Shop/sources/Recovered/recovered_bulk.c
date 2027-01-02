@@ -8521,7 +8521,7 @@ extern char g4rx_72f180[] __asm__("g4r_72f180");
 #define G4C_732c30 ((uint32_t * (*)(uint32_t *, int32_t, int32_t))((void *)g4sym_732c30))
 #define G4C_732ce0 ((int32_t (*)(void))((void *)g4sym_732ce0))
 #define G4C_732d00 ((int32_t (*)(int32_t))((void *)g4sym_732d00))
-extern char g4rx_733020[] __asm__("g4r_733020");
+extern char g4rx_733020[] __asm__("_ZN10SwfManager17InitializeGameSwfEv");
 #define G4C_733020 ((int32_t (*)(int32_t))((void *)g4rx_733020))
 #define G4C_733930 ((uint32_t (*)(int32_t, uint32_t))((void *)g4sym_733930))
 #define G4C_7349d0 ((int32_t * (*)(int32_t, char))((void *)g4sym_7349d0))

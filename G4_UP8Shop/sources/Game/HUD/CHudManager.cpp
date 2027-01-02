@@ -3,8 +3,52 @@
 
 #include <cstring>
 
-// Recovered body (sources/Recovered)
-extern "C" void g4r_82e9f0(void *g4p_a1);
+namespace {
+
+constexpr int kSlotOnFootAction = 6;   // +0x18
+constexpr int kSlotVehicleRadio = 9;   // +0x24
+constexpr int kSlotVehicleAction = 13; // +0x34
+constexpr int kSlotAimOrSprint = 25;   // +0x64
+constexpr int kSlotReloadOrFire = 26;  // +0x68
+
+struct ModeRbNode {
+    uint32_t    color;
+    ModeRbNode *parent;
+    ModeRbNode *left;
+    ModeRbNode *right;
+    uint32_t    key;
+};
+
+inline bool HasModeEntry(const G4RbTreeRaw &tree, uint32_t mode)
+{
+    const auto *endNode = reinterpret_cast<const ModeRbNode *>(&tree.m_headerColor);
+    const auto *cur = reinterpret_cast<const ModeRbNode *>(tree.m_parent);
+    const ModeRbNode *candidate = endNode;
+    while (cur != nullptr)
+    {
+        if (mode <= cur->key)
+        {
+            candidate = cur;
+            cur = cur->left;
+        }
+        else
+        {
+            cur = cur->right;
+        }
+    }
+    return (candidate != endNode && mode >= candidate->key);
+}
+
+inline void SetHudElementEnabled(CHudManager *mgr, HudElement *elem, bool enabled)
+{
+    sub_82A360(
+        static_cast<int>(reinterpret_cast<uintptr_t>(mgr)), // G4_PTR32
+        reinterpret_cast<int *>(elem),
+        enabled ? 1 : 0,
+        0);
+}
+
+} // namespace
 
 void CHudManager::VerifyLayout()
 {
@@ -71,7 +115,164 @@ CHudManager::~CHudManager()
 void CHudManager::update(int dt)
 {
     (void)dt;
-    g4r_82e9f0(this);
+    if (static_cast<uint8_t>(sub_62F450(0)) == 0 || !m_isLoaded || !m_isEnabled)
+        return;
+
+    const bool gamepadMode = (sub_5BC940()[4] != 0);
+    if (gamepadMode != m_prevGamepadMode)
+    {
+        if (m_isLoaded)
+        {
+            for (int i = 0; i < kNumElements; ++i)
+            {
+                if (m_elements[i] != nullptr)
+                    m_elements[i]->setUsed(false);
+            }
+            if (HasModeEntry(m_elementsByMode, m_currentMode))
+                sub_82CF90(static_cast<int>(reinterpret_cast<uintptr_t>(this)), 0); // G4_PTR32
+        }
+        if (!m_isHidden)
+            sub_82D0E0(static_cast<int>(reinterpret_cast<uintptr_t>(this)), 0); // G4_PTR32
+        m_prevGamepadMode = gamepadMode;
+    }
+
+    const int cutsceneMgr = *reinterpret_cast<const int *>(static_cast<uintptr_t>(dword_20DDDC0) + 868);
+    const bool inCutscene = sub_978260(cutsceneMgr);
+    const int player = sub_8F0680();
+    if (player == 0 || inCutscene)
+        return;
+
+    const uint8_t *playerBytes = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(player));
+    const uint32_t mode = m_currentMode;
+
+    if ((mode & 0x01u) != 0)
+    {
+        // On-foot mode: toggle aiming/weapon and melee/sprint controls based on character state.
+        const int activeWeapon = G4_VCALL<int>(player, 428);
+        const bool isDisabledByState =
+            (sub_9873E0(player)
+             && (static_cast<uint8_t>(sub_97EBD0(player)) != 0
+                 || playerBytes[3201] != 0
+                 || playerBytes[3202] != 0))
+            || (*reinterpret_cast<const int32_t *>(playerBytes + 1872) < 0)
+            || ((*reinterpret_cast<const uint32_t *>(playerBytes + 1876) & 5u) != 0);
+
+        if (isDisabledByState)
+        {
+            if (playerBytes[3904] != 0)
+            {
+                sub_981EE0(player, 0);
+                *reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(player) + 3904) = 0;
+            }
+            SetHudElementEnabled(this, m_elements[kSlotAimOrSprint], false);
+        }
+        else
+        {
+            const bool suppressAimBtn =
+                (activeWeapon != 0 && (sub_5B3050(activeWeapon), sub_5B1A50(activeWeapon))
+                 && static_cast<uint8_t>(sub_9878E0(player)) != 0)
+                || static_cast<uint8_t>(sub_97EBD0(player)) != 0
+                || playerBytes[3201] != 0
+                || playerBytes[3202] != 0;
+
+            SetHudElementEnabled(this, m_elements[kSlotAimOrSprint], !suppressAimBtn);
+
+            if (static_cast<uint8_t>(sub_97EBD0(player)) == 0
+                && static_cast<uint8_t>(sub_97EBD0(player)) == 0
+                && playerBytes[3201] == 0
+                && playerBytes[3202] == 0)
+            {
+                m_elements[kSlotOnFootAction]->CheckShowOnHUDChange();
+                return;
+            }
+        }
+        SetHudElementEnabled(this, m_elements[kSlotOnFootAction], false);
+        return;
+    }
+
+    if ((mode & 0x04u) != 0)
+    {
+        // Ground-vehicle mode: track wheel-contact hysteresis at +0x4c/+0x50 (tail of .bss singleton)
+        // to gate vehicle action, drive-by weapon, and radio HUD controls.
+        const int vehicle = G4_VCALL<int>(player, 456);
+        if (vehicle == 0)
+            return;
+
+        const uint8_t *vehicleBytes = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(vehicle));
+        const int physicsController = *reinterpret_cast<const int *>(vehicleBytes + 780);
+        const bool isGrounded = (G4_VCALL<uint8_t>(physicsController, 80) != 0);
+
+        // x86 proven: CHudManager::update reads/writes two trailing int32_t fields at +0x4c/+0x50
+        // in the static singleton storage beyond Phase 2 sizeof(CHudManager) == 0x4c.
+        auto *selfBytes = reinterpret_cast<uint8_t *>(this);
+        int32_t &groundedCounter = *reinterpret_cast<int32_t *>(selfBytes + 0x4c);
+        const int32_t groundedMax = *reinterpret_cast<const int32_t *>(selfBytes + 0x50);
+
+        int32_t nextCounter = groundedCounter + (isGrounded ? 1 : -1);
+        if (nextCounter < 0)
+            nextCounter = 0;
+        if (nextCounter > groundedMax)
+            nextCounter = groundedMax;
+        groundedCounter = nextCounter;
+
+        if (HudElement *actionBtn = m_elements[kSlotVehicleAction])
+        {
+            bool enableAction = false;
+            if (sub_5B5430(vehicle) != 0 && physicsController != 0)
+            {
+                if (groundedCounter > groundedMax / 2)
+                    enableAction = true;
+                else if (vehicleBytes[1135] != 0)
+                    enableAction = (G4_VCALL<uint8_t>(vehicle, 432) != 0);
+            }
+            SetHudElementEnabled(this, actionBtn, enableAction);
+        }
+
+        const int activeWeapon = G4_VCALL<int>(player, 428);
+        const bool weaponBlocked = sub_5B1A50(activeWeapon);
+        if (HudElement *weaponBtn = m_elements[kSlotReloadOrFire])
+            SetHudElementEnabled(this, weaponBtn, !weaponBlocked);
+
+        if (HudElement *radioBtn = m_elements[kSlotVehicleRadio])
+            SetHudElementEnabled(this, radioBtn, (vehicleBytes[190] == 0));
+        return;
+    }
+
+    if ((mode & 0x22u) != 0)
+    {
+        if (G4_VCALL<int>(player, 456) != 0)
+        {
+            const int activeWeapon = G4_VCALL<int>(player, 428);
+            const bool weaponBlocked = sub_5B1A50(activeWeapon);
+            if (HudElement *weaponBtn = m_elements[kSlotReloadOrFire])
+                SetHudElementEnabled(this, weaponBtn, !weaponBlocked);
+        }
+        return;
+    }
+
+    if ((mode & 0x08u) != 0)
+    {
+        const int32_t animState = *reinterpret_cast<const int32_t *>(playerBytes + 3668);
+        if (animState != 3 && animState != 4 && animState != 5)
+            sub_82E090(static_cast<int>(reinterpret_cast<uintptr_t>(this)), 1); // G4_PTR32 (forwards force=0)
+        return;
+    }
+
+    if ((mode & 0xE0004u) != 0)
+    {
+        const int vehicle = G4_VCALL<int>(player, 456);
+        if (vehicle != 0)
+        {
+            const uint8_t *vehicleBytes = reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(vehicle));
+            const uint8_t *driverNameData = *reinterpret_cast<const uint8_t *const *>(vehicleBytes + 408);
+            if (*reinterpret_cast<const int32_t *>(driverNameData - 12) != 0)
+            {
+                const int driver = *reinterpret_cast<const int *>(vehicleBytes + 404);
+                if (driver != 0 && G4_VCALL<int>(driver, 28) == 10)
+                    SetHudElementEnabled(this, m_elements[kSlotVehicleAction], false);
+            }
+        }
+    }
 }
 
 // Binary VA: 0x82aab0
